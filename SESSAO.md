@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 10/12/2026 20:02:27.** Transcript: `5cf47e5b-517f-4db3-8ad6-fe5716ed75e1.jsonl` (43.3 MB). Acoes na janela: **1292**.
+**Medido em 10/12/2026 20:08:01.** Transcript: `5cf47e5b-517f-4db3-8ad6-fe5716ed75e1.jsonl` (43.4 MB). Acoes na janela: **1294**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 20:06:26 | Bash | Espera única pelo próximo rc sem colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 20:06:22 | Read |  | `/tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/bikuahr59.output` |
 | 20:01:18 | Bash | Espera única pelo próximo rc sem colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 20:01:13 | Bash | Marca o comboio como colhido no RELATO | `cd ~/saas-hasner; python3 - <<'EOF' p='app/docs/RELATO.md'; s=open(p).read(); a='\n- 14:36 aval CERCA-DO-DEV-0612-1435'; assert s.count(a)==1 l='\n- 20:02 colhido INTERVALO-PRE-ASSINALADO-CONTRATO comboio_1945/r.rc (20:00 rc=0): inteira da arvore 3d14686ab (main cbb30a957 + FERIADO 0533b92e3 + INTERVALO 2f3ae5bd2) Ran 19917 OK (skipped=95, xfail=43); FERIADO ja pousada 0cf69a849; INTERVALO NAO POU ...` |
 | 20:01:05 | Bash | Lê o veredito do último laudo da INTERVALO | `cd ~/saas-hasner; F=logs/INTERVALO-PRE-ASSINALADO-CONTRATO/final; cat $F/r.rc; grep -m6 -i 'veredito\\|APROVA\\|REPROVA\\|bloque' $F/laudo_c5p.md \| cut -c1-400; grep -n 'INTERVALO' app/docs/RELATO.md \| sed -n '1,400p' \| grep -i 'laudo\\|opus final\\|pouso' \| tail -4 \| cut -c1-400` |
