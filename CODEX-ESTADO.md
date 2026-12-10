@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 14:45** · publicado em **10/12/2026 14:46** (UTC-3)
+> Ultima resposta processada: **10/12/2026 14:50** · publicado em **10/12/2026 14:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 14:50 · sessao 7a484dfcb166 · VERMELHO-DE-BASE-0612-2210 · construtor · origem=Code
+
+Apliquei a cura na cópia. Com `networkId`, o driver aguarda o loader de `Network.requestWillBeSent` do mesmo pedido. O loader antigo com cancelamento correlacionado preserva a medição. O loader novo e o vencimento do prazo continuam gerando falha. [smoke_feriado_chromium.js](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/core/tests/smoke_feriado_chromium.js:69) · [r.md](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/r.md:20) [nao verificado]
+
+- **RED antes da cura.** Os dois casos falharam porque o driver publicou `Invalid InterceptionId.` antes do evento de rede. A saída está no relato. [r.md](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/r.md:9)
+- **Mutantes.** Restaurar o fallback para o loader da pausa reproduziu a falha prematura. Remover a comparação com o loader anterior fez o caso de loader novo publicar sucesso indevido. Cada teste falhou com seu mutante. [r.md](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/r.md:22) [nao verificado]
+- **Verificação local.** Passaram 10 testes com o transporte simulado em V8 e 10 testes de encerramento executados diretamente em Python. O censo encontrou zero outros drivers. [r.md](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/r.md:26) · [censo](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/r.md:32) [nao verificado]
+
+O smoke de clique de feriado, os selos no Node real e a execução no contêiner ficam **[nao verificado]**. A regra geral do brief proíbe Docker, banco e `git commit`. O corpo do commit com `LEI-AKITA` e `OBRA` está no relato. [r.md](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/r.md:28) · [corpo do commit](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/r.md:34) [nao verificado]
 
 ## 10/12 14:45 · sessao bbbe4c36572b · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · construtor · origem=Code
 
@@ -329,50 +339,4 @@ Os mutantes retiram a leitura do desconto na grade, a união das janelas, a dura
 
 **Verificação parcial.** Passaram 23 testes em memória. Os três novos selos sem banco falharam por asserção na base e com seus mutantes. A suíte Django completa e a igualdade do TXT, `FechamentoMensal` e `DiaPago` na sombra seguem **[nao verificado]**. [Rodapé e comando da sonda](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:58) [nao verificado]
 
-## 10/12 12:56 · sessao e9e9946addd8 · VERMELHO-DE-BASE-0612-2210 · leitura · origem=Code
-
-RESUMO: vermelho | proximo: ancorar o selo no registro estável da Fatia 2 | onde: app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:257
-
-### 1. O que falha
-
-`Fatia2RegistroTest` sobe três diretórios a partir de `__file__` até `app/` e abre `docs/RELATO.md` em UTF-8. No ambiente do anexo, isso resolve para `/app/docs/RELATO.md`. O teste procura, em ordem, `url_autorizar_marcados`, `abaixo_limite` e `limite_decisao_rotulo`. Depois cobra `autorizar_he_marcados`. Cada `assertIn` aceita a palavra em qualquer ponto do documento vivo. A parte de registro depende do `RELATO.md`. A parte seguinte lê o template sem comentários, cobra a ausência do markup da Fatia 2 e confere os dois decoradores existentes e o endereço no motivo. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:55-61`, `:72-80`, `:254-282`
-
-Reproduzi a asserção em memória, com `unittest` e os arquivos da cópia. O texto atual falha em `limite_decisao_rotulo`, como no anexo. Os dois nomes anteriores já aparecem em notas sobre a própria falha. Acrescentar em memória só a nota avulsa do arquivo morto que enumera os quatro nomes fez o método passar inteiro. Isso demonstra que o teste pode passar sem encontrar o pedido de patch. `app/docs/RELATO.md:828`, `:873`, `:881`, `:987`, `app/docs/RELATO-ARQUIVO.md:34-36`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:254-282`
-
-### 2. Desde quando e quem moveu
-
-O registro local atribui **este vermelho** a `4c48a1995`, a aplicação da `RELATO-DIETA-0612-1820` em **06/12/2026 às 18:27**. A operação foi despachada para a **sessão**, autorizada pelo aval de Ronald, e moveu as linhas antigas do corpo para `RELATO-ARQUIVO.md`. O bloco arquivado guarda a view, a chave da URL e as duas chaves de limite. A inteira registrada do `main` em `d024d3176` já falhava às 22:25 de 06/12, na mesma linha, então com `url_autorizar_marcados`. `app/docs/PROMPTS.md:3603`, `app/docs/RELATO.md:665-669`, `:713`, `:822`, `:828`, `:987`, `app/docs/RELATO-ARQUIVO.md:44462-44464`, `:54351`, `:54438-54448`, `:54479-54482`
-
-A cópia está sem metadados Git. `git log` do teste e do documento retornou `not a git repository`. Autor Git, primeiro commit do teste e transição exata entre o pai verde e o commit vermelho ficam **[nao verificado]**. Há registro de uma quebra anterior da mesma classe em `fdd6f42c` em 05/10 e de outra rotação em 11/10. `app/docs/RELATO-ARQUIVO.md:32-40`, `:54316-54326`
-
-### 3. O contrato e o código atual
-
-| Nome | Contrato do pedido | Onde está hoje na cópia |
-|---|---|---|
-| `url_autorizar_marcados` | A view entrega a URL à barra, que habilita o POST de dias marcados. O pedido prevê `autorizar_he_marcados` chamando `decidir_he` por dia. `app/docs/RELATO-ARQUIVO.md:54351-54359`, `:54438-54448` | A chave está no comentário do template. O contexto e as URLs atuais não a oferecem. O clique no dia posta em `ponto:decidir_he`. `app/templates/ponto/gestao_he.html:213-217`, `:261`, `app/ponto/views.py:971-985`, `app/ponto/urls.py:17-27` |
-| `abaixo_limite` | Booleano por dia, entregue pronto à tira. Na opção (b) do pedido, o limite recorta o contador e o ato. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:19-22`, `app/docs/RELATO-ARQUIVO.md:54479-54482` | A chave está no comentário. Hoje `enriquecer` produz `acima` e `acima_sem_decisao` consultando `acima_do_limite`. `_tira` leva `estado` ao calendário. A ciência em lote consulta `so_acima=False`, e a autorização por período consulta `so_acima=True`. `app/templates/ponto/gestao_he.html:214`, `app/ponto/services/gestao_he.py:158-166`, `:295-310`, `app/ponto/portas/he.py:297-313`, `app/ponto/views.py:594-601`, `:664-671` |
-| `limite_decisao_rotulo` | Legenda pronta no contexto. O template usa a chave para exibir a legenda. `app/docs/RELATO-ARQUIVO.md:54479-54482`, `:54532-54539` | O nome está no comentário, sem chave no contexto atual. O cadastro efetivo é `Empresa.limite_decisao_he_min`, com padrão de 15 minutos. A porta de ponta pequena usa o comparador e grava `DecisaoHE.NAO` com origem `sistema`. `app/templates/ponto/gestao_he.html:215`, `app/ponto/views.py:962-985`, `app/colaboradores/models.py:82-89`, `app/ponto/portas/he.py:363-368`, `:409-412` |
-
-`autorizar_em_lote` também evoluiu desde o pedido. Hoje é usado pelo fluxo de período para um colaborador, com prévia por rubrica e chamada a `decidir_he` dia a dia. O pedido de dias marcados e o fluxo de período têm pontos de entrada distintos. `app/ponto/urls.py:22-25`, `app/ponto/services/autorizacao_he_periodo.py:256-277`, `app/ponto/portas/he.py:554-573`, `:642-643`, `app/docs/RELATO-ARQUIVO.md:54438`
-
-### 4. Cura pela origem e RED
-
-**Proposta.** Manter `Fatia2RegistroTest` ativo e trocar a leitura do diário por uma entrada versionada, fora da rotação, identificada por `GESTAO-HE-FATIA-2-LOTE-E-LIMITE`. Cobrar uma entrada única pelo ID, o pedido de patch identificável e as quatro ligações nos campos certos da entrada. Preservar a guarda do markup sem comentários e dos dois decoradores existentes, com o motivo apontando para a nova origem. Retargetar também a leitura irmã à mesma entrada e conferir a transição do selo de host, que extrai os nomes dos leitores do diário. A proposta preserva o teste e dispensa `skip` ou `xfail` novos. Há precedente de trocar a autoridade pelo produtor real do contexto quando a entrega pousar, em `competencia_rotulo`. `app/docs/BACKLOG.md:1438`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:236-243`, `:254-282`, `bin/tests/test_relato_guarda_pedido_de_patch.sh:261-289`, `app/docs/PROMPTS.md:3613`, `app/colaboradores/tests/test_ui_cal_competencia.py:197-211`
-
-**RED proposto.** Renomear `limite_decisao_rotulo` no campo da legenda da entrada e deixar a grafia correta numa nota do diário ou do arquivo morto. O teste deve falhar na ligação da legenda daquela obra. Como controle, mudar a prosa dos dois relatos com a entrada intacta deve deixar o teste verde. Outro mutante recoloca `he-barra` no markup ativo enquanto os selos da barra seguem pulados. A guarda da fronteira deve mordê-lo. Esses REDs da proposta ficam **[nao verificado]**. `app/docs/RELATO-ARQUIVO.md:34-36`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:254-282`
-
-**Censo em `app/`**
-
-| Documento | Leitura encontrada |
-|---|---|
-| `RELATO.md` | Leitura nominal no teste ativo e na classe irmã já pulada. A varredura de vocabulário também abre o documento. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:174-175`, `:236-243`, `:254-257`, `app/pautas/tests/test_contract_vocabulario.py:17-22`, `:27-45` |
-| `BACKLOG.md` | Selo do item de fila do Cron15, verificador avulso com `--mutante-selo padrao` e varredura de vocabulário. `app/core/tests/test_marca_cron15.py:93-95`, `app/chamados/tests/e4b_c4_verificar.py:187-215`, `app/pautas/tests/test_contract_vocabulario.py:27-45` |
-| `PROMPTS.md` | A varredura de vocabulário é o leitor encontrado. `app/pautas/tests/test_contract_vocabulario.py:17-22`, `:27-45` |
-
-O `RELATO.md` de `test_no_relato_tem_secao_pinada.py` é uma fixture temporária. Fora de `app/`, executei em memória o Python do selo de host. Ele encontrou um módulo com quatro contratos e acusou a mesma falta de `limite_decisao_rotulo`. `app/core/tests/test_no_relato_tem_secao_pinada.py:43-55`, `bin/tests/test_relato_guarda_pedido_de_patch.sh:261-283`, `:297-335`
-
-### 5. Padrão nomeado
-
-**Architecture Conformance Test** (*selo*). O significado a verificar é o vínculo entre a obra, o pedido e cada chave de interface. Na entrega da fatia, o selo pode verificar esse vínculo na saída real da view e no template renderizado. `app/docs/GLOSSARIO.md:15`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:37-45`, `:158-171`, `app/colaboradores/tests/test_ui_cal_competencia.py:197-211`
-
-_11371 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11372 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
