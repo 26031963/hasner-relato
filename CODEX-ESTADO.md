@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 18:22** · publicado em **10/12/2026 18:23** (UTC-3)
+> Ultima resposta processada: **10/12/2026 18:27** · publicado em **10/12/2026 18:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 18:27 · sessao 2b92e0435c8e · PAR-PELO-TURNO · construtor · origem=Code
+
+Entreguei a c26 em [app/r.md](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:1), com os contraexemplos, os RCs e a mensagem de commit proposta. [nao verificado]
+
+No Partido 19–07, o par 07:32–07:43 agora fecha em **11 minutos brutos = 0 trabalhados + 11 fora + 0 de pausa**, com base e HE zeradas. As alterações do motor ficaram nas linhas autorizadas, e a linha 3388 foi conferida byte a byte. [app/r.md:1] [app/r.md:7]
+
+Na sonda mensal em memória, o controle deu `rc=0` com a cura. A base e o mutante que restaura `return marco, fora, marco` deram `rc=1` em `_l093`, com `43 != 11`. [app/r.md:23] [app/r.md:27]
+
+Ruff 0.17.4 deu `rc=0`. O comando Django dos oito módulos deu `rc=1` antes da coleta por falta de `django.core.management`. A suíte completa, o Ruff fixado e a certificação pelo Code e pelo opus estão [nao verificado]. [app/r.md:33] [app/r.md:46] [nao verificado]
 
 ## 10/12 18:22 · sessao cf9ab74320b9 · EC141-JORNADA-42H-1012-1110 · leitura · origem=Code
 
@@ -523,11 +533,4 @@ LEI-AKITA: origem=L-061/DESENHO-ATELA-1012-1742, testemunha=lampada lavrada (mar
 OBRA: ATELA-PERGUNTA-PROPRIA-SEM-PAR
 ```
 
-## 10/12 17:49 · sessao ed7d71aed80b · - · - · origem=Ronald (tmux)
-
-- O comando pode manter os helpers legados para seus leitores e chamar o novo cálculo antes de observar o espelho. `pautas_discordantes` usa `.horas`, `.fase()`, `.cxr()` e `.dono()`, e os censos usam `.dono()`. [pautas_discordantes.py](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/ponto/management/commands/pautas_discordantes.py:85) [cadastro_realidade.py](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/escala/services/cadastro_realidade.py:1225)
-- A publicação precisa do carimbo de versão. O novo comparador deve acusar a alteração no realizado mesmo com carimbo de janela e publicar `lei falta: realizado x pago` quando só houver pago. [PROMPTS.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/docs/PROMPTS.md:3609) [espelho.py](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/ponto/services/espelho.py:437)
-- `padrao=selo` é termo aceito. Os 43 dias históricos têm distribuição 17/11/3/12. Contagens por motivo de `lei falta` nessa população ficam [nao verificado]. [PLANO-PADROES.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/docs/PLANO-PADROES.md:53) [GRADE-MESTRA.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/docs/GRADE-MESTRA.md:303)
-- Localizei o Ruff 0.17.4 em cache para execução offline e informei ao construtor o caminho. Django real não foi localizado. A configuração de CI aponta para PostgreSQL e cria diretórios temporários, de modo que a suíte Django fica [nao verificado]. [ci.py](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/config/settings/ci.py:8) [nao verificado]
-
-_11427 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11428 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

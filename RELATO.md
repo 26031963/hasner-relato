@@ -1310,6 +1310,13 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 18:23 aval RECIBO-DE-PARTIDA-V3-1012-1821 recebido (substitui o V2; PROMPTS): PAREI ! do recibo removido do topo; recibo logs/AVAL-CONFERIDO-NO-CENSO-0712-1345/final/laudo_partida_a6efb7f2.md (EXCECAO-DE-PARTIDA, handback literal do a6efb7f2986eb3aa6, digest ff8cc8db reconferido 18:22 na arvore e70054d1, 6 arquivos); pouso_b lancado 18:23 (merge --no-ff 6face2de7 + test_disjuntor.sh, arvore conferida == e70054d1, 4 selos, commit, deploy --sem-migrate)
 - 18:23 colhido INTERVALO-PRE-ASSINALADO-CONTRATO classifica_c36/r.rc (18:20 rc=0): 51/17340 diferentes; (a) efeito da obra confirmado 0, (b) outra obra 0, (c) suspeitos sem atribuicao 51 -- faltam insumos por dia (cadastro, batidas, marcos, pausa); proximo: sonda de insumos dos 51 na sombra
 - 18:24 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO insumos_c37: sonda de insumos dos 51 dias (cadastro, celula, batidas, marcos, teto antes/depois) -> Codex construtor na wt-...-173509 (logs/INTERVALO-PRE-ASSINALADO-CONTRATO/insumos_c37)
+- 18:26 colhido EC141-JORNADA-42H-1012-1110 DOSSIE_v3/r.rc (18:22 rc=0): bloqueia 3 (PA9, PA10, PA15 = unicos bloqueios de decisao); PA2/3/7/8/12 universo a medir; construir so depois do pouso PAR+INTERVALO
+- 18:26 DESPACHO EC141 sonda_v3: script do DOSSIE_v3 (126 linhas, so leitura) na sombra -> logs/EC141-JORNADA-42H-1012-1110/sonda_v3
+- 18:25 colhido EC141-JORNADA-42H-1012-1110 sonda_v3/r.rc (18:25 rc=0): sombra, competencia 16-31/12/2026: PA8 universo=0 (registrado sem vez); PA2, PA3, PA7, PA12 = 'a medir' porque o predicado pede lastro que o sistema NAO cadastra (postos em 44h e lotacoes; clausulas PA7; diferimentos e ciclos de repouso PA12; sonda_pa.py:38-49). DECIDIDO PELA LEI LEI-AKITA 12 (tudo tem cadastro): esses quatro nascem como cadastro na construcao do EC141, com a regra prudencial do DOSSIE_v3 item (1) valendo para o que for cadastrado; universo = o cadastro | contestavel
+- 18:26 aval PAR-PELA-REGRA-1012-1827 recebido (PROMPTS; item PAR-PELO-TURNO no BACKLOG): DESPACHO PAR recorte_main_c26: o recorte do Partido (43 fora num par de 11) ja existe no main 3a19d37ec? -> Codex leitura (logs/PAR-PELO-TURNO/recorte_main_c26); c26 segue construindo
+- 18:29 colhido PAR-PELO-TURNO construtor_c26/r.rc (18:28 rc=0): recorte do Partido 07:32-07:43 = 11 bruto = 0 trab + 11 fora + 0 HE; mutante `return marco, fora, marco` volta 43 (rc=1); ruff rc=0; sem commit ate o veredito do recorte_main_c26 (PAR-PELA-REGRA: existe no main -> fatia separada; nasceu na PAR -> commit na PAR + inteira)
+- 18:30 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_c26/r.rc (18:29 rc=1): 19938 testes, 1 FAIL test_reavaliar_feriado_pelo_juiz:105 ('aberto' != 'resolvido'); DESPACHO triagem_c26 -> Codex leitura (obra x base)
+- 18:30 colhido ORACULO-E6-43-DEFEITOS inteira_c18/r.rc (18:29 rc=1): 19892 testes, 11 FAIL (7 catraca test_medida_turno_do_par, reavaliar_feriado, contract_juiz_escala, contract_no_batida_date, e3_c8c); DESPACHO triagem_c18 -> Codex leitura
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
@@ -6609,6 +6616,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 18:29:40 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5a34416f76 (482 car., na trilha privada)
+
+**10/12 18:25:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e116afe073 (1500 car., na trilha privada)
 
 **10/12 18:23:00 disjuntor (NEGOU B3-MERGE)** -- agente principal -- Bash -- alvo sha1:0e6d35fac9 (2115 car., na trilha privada)
 
