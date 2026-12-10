@@ -1210,6 +1210,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 15:44 colhido PAR-PELO-TURNO construtor_c21/r.rc (15:42 rc=0): 2 RED7 0 HE e 0 indenizacao, hunk unico em :3093 (= :3086 liberada), mutante devolve 60 min/1 h; controle 12x36 1 par mantem 60 min -> commit a43124a94 na wt -> inteira_c21 pre-opus
 - 15:44 pouso DIA c25 NAO lancado: o classificador de permissoes recusou (merge+deploy com linha ERRO-BOBO escrita pela sessao); a linha ERRO-BOBO foi RETIRADA do topo no ato (memoria b3-nunca-escrevo-desenho); lancador pronto em logs/DIA-DA-BATIDA-JUIZ-UNICO/pouso_c25/ (lanca.sh, msg.txt, obra.txt 89 arquivos) -> espera Ronald soltar o B3 pela mao dele
 - 15:47 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c30/r.rc (15:44 rc=0): Comercial nas 2 liberadas (hoje :3695 piso 60->15, :3736 HE50 60->0), mutantes mordem, RED7 0 HE e 0 indenizacao; Partido :3420 fora (fatia 600x540); :2425 segue PEDE ! com assercao ativa (0 != 40, 1 vermelho esperado) -> commit 8d89b4d5d na wt -> inteira_c30 pre-opus
+- 15:50 colhido VERMELHO-DE-BASE-0612-2210 inteira_fav2/r.rc (15:49 rc=0): fb956f6a8 Ran 19782 OK (skipped=95, xf=43), nenhuma FAIL -> opus final fav2
+- 15:51 aval CUSTO-E-2425-1550: (1) pouso CUSTO i7 lancado logs/CUSTO-DE-COORDENACAO-TURNOS-1012-0235/pouso_i7/lanca.sh (conferir sombra, merge --no-ff 991c4de7d, cmp 2 arquivos, deploy --sem-migrate); (2) ! :2425 -> construtor_c31 INTERVALO; (3) B3 DIA aguarda rearme do terminal do Ronald
+- 15:53 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 pouso_i7/r.rc (15:51 rc=3): commit do merge recusado pela porta B3-MERGE (bin/ guardado, sem recibo APROVA-DIFF guardado=4736c8ff... em final/); merge abortado, main limpo -> opus final NOVO que grava laudo_i7.md
+- 15:53 aval do Ronald 1552 (terminal dele): pouso_c25 DIA lancado (sombra conferir rc=0 15:52, merge --no-ff 83c7e0991, cmp 89, deploy --sem-migrate)
+- 15:55 AGENTE NEGADO CUSTO-DE-COORDENACAO-TURNOS-1012-0235: general-purpose com PAPEL verificar recusado pelo disjuntor (verificar = subagent verificador, que nao grava); opus final NOVO i7 e opus final VERMELHO fav2 lancados como verificador com o digest guardado no handback -- o recibo em final/ so pela transcricao com aval (precedente laudo_porta_a, TRES-ESCONDIDAS-1012-1115 item 2)
+- 15:54 colhido DIA-DA-BATIDA-JUIZ-UNICO pouso_c25/r.rc (15:52 rc=3): merge recusado pela porta B3-MERGE por falta da linha OBRA: na msg; merge abortado; msg.txt ganhou OBRA: DIA-DA-BATIDA-JUIZ-UNICO -> pouso relancado
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
@@ -6509,6 +6515,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 15:52:56 disjuntor (NEGOU MODELO)** -- agente principal -- Agent general-purpose -- alvo sha1:85a07f07a4 (47 car., na trilha privada)
+
+**10/12 15:52:24 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:7070ccfe45 (993 car., na trilha privada)
+
+**10/12 15:49:56 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fdf09f6ace (214 car., na trilha privada)
 
 **10/12 15:41:39 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4140d0c96d (245 car., na trilha privada)
 
