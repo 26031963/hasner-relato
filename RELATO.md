@@ -1,6 +1,5 @@
 ESPERANDO: selos base PAREI-ESTACIONA-SO-A-OBRA c4 (e verificador FERIADO em agente) | pid=3004219 | arquivo=logs/PAREI-ESTACIONA-SO-A-OBRA/c4/base/r.rc
 
-PAREI: ! TOLERANCIA-E-NUCLEO-1012-1923 confere_c4 DIVERGE (numeracao das 4 linhas) | espera Ronald -- (19:26) as 4 linhas do aval (:2255 assinatura de _julgar_pontualidade, :2296 leitura dos marcos com e.date(), :3601 chamada Comercial, :3859 chamada 12x36) sao as da COPIA wt-codex-tolerancia-sem-leitor-180533 (base 66685c2ad, fora do main); no main cbb30a957 os mesmos 4 sitios estao em :2265 :2306 :3600 :3856. Os demais itens conferem (juiz dia_jornada, 6 comportamentos, PAR e INTERVALO vivos). Nada executado: c4 nao lancado; nucleo segue sem pouso (status quo). logs/TOLERANCIA-SEM-LEITOR/confere_c4/r.md
 PAREI: AVAL-CONFERIDO-NO-CENSO-0712-1345 nucleo DIVERGE | espera Ronald -- (19:12) confere_nucleo: merge sem conflito, mas 6 comportamentos fora do aval original (marco = 1o merge com OBRA ja acha cf96c8a8f; negativa sem aval da obra trava fila; cabecalho em bloco cercado vira exigivel; exige empatados e ilegiveis; dispensa antes do cabecalho recusada; citacao "aval nao confere" grava rc=1); logs/AVAL-CONFERIDO-NO-CENSO-0712-1345/confere_nucleo/r.md
 
 RESPONDIDA por TUDO-ANDA-1012-1745 (17:45; construtor_c18 em curso, oraculo R1 le a regra escrita e os casos da bateria): antes: PAREI: ORACULO-E6-43-DEFEITOS congelada (QUATRO-1012-1247 item 3) | espera Ronald -- (14:44) corte pedido na PERGUNTA DE DESENHO abaixo: o oraculo R1 passa a ler o que (regra escrita / casos da bateria) em vez do espelho? mapa do R1 independente entregue em logs/ORACULO-E6-43-DEFEITOS/mapa_oraculo_q4/r.md:1
@@ -1391,6 +1390,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 19:36 FERIADO-TESTE-RELOGIO-SOLTO-1012 final/laudo_v1.md APROVADO (arvore 1ab25d702, sem APROVA-DIFF: guardado=nenhum); ressalva 4: 4 vizinhos com 10/12 e relogio solto -> Codex vizinhos_c3; inteira_c2 na wt antes do pouso
 - 19:39 colhido ORACULO-E6-43-DEFEITOS inteira_c22/r.rc (19:38 rc=1): Ran 19895, FAILED failures=1 = so test_MORDE_celula_que_nao_leu_o_feriado_nao_decide (relogio solto; cura FERIADO-TESTE-RELOGIO-SOLTO-1012 0533b92e3 aprovada); ORACULO verde fora dele -> comboio com a FERIADO
 - 19:39 PAREI-ESTACIONA c4 base: main b3_solta 2 falhas (c_declaracao_de_duas_obras + controle, PRE-EXISTENTE no main cbb30a957); a c4 soma 1: mutante-rearma-sem-ok PermissionError no lock do estado -> investigar na c4; borda ainda rodando
+- 19:40 colhido FERIADO-TESTE-RELOGIO-SOLTO-1012 vizinhos_c3/r.rc (19:39 rc=0): RESUMO morde_amanha=0 seguro=4 nao_sei=0 (varredura_feriado_evento, furo_feriado_pelo_juiz, precedencia_vinculo_encerrado, a2_precedencia); ressalva 4 do laudo fechada; pouso espera so a inteira_c2
+- 19:43 DESPACHO BLOCO-1012-1942: TOLERANCIA c4 construtor, item 21 (sonda leitura), INTERVALO leitura do c39 -> Codex | comboio main+FERIADO+PAR+FOLHA(+ORACULO) inteira -> pista3 | nucleo congelado: motivo = aval BLOCO-1012-1942 (2), ate a homologacao da comp 11; 6 comportamentos + 2 diverge falsos = contrato da proxima versao
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
@@ -6690,6 +6691,14 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 19:46:16 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:50bdc36d17 (352 car., na trilha privada)
+
+**10/12 19:46:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ceb12e6c23 (327 car., na trilha privada)
+
+**10/12 19:41:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5444c1b351 (396 car., na trilha privada)
+
+**10/12 19:39:52 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:cc5ab465cb (510 car., na trilha privada)
 
 **10/12 19:26:23 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:89c320766b (140 car., na trilha privada)
 

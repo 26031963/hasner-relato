@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 19:31** · publicado em **10/12/2026 19:32** (UTC-3)
+> Ultima resposta processada: **10/12/2026 19:39** · publicado em **10/12/2026 19:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 19:39 · sessao 27c6b018acec · FERIADO-TESTE-RELOGIO-SOLTO-1012 · leitura · origem=Code
+
+**Os quatro vizinhos são `SEGURO` para essa virada.** A varredura chega a lavrar com o relógio solto, mas só depois de fechar o chamado, sobre uma célula que a fixture já marcou como folga. `app/chamados/tests/test_varredura_feriado_evento.py:50-70`, `app/chamados/tests/_dia_regularizado.py:5-14`, `app/chamados/models.py:1345-1352`, `app/ponto/services/cartorio.py:2239-2262`. Verificação em execução [nao verificado].
+
+- **`app/chamados/tests/test_varredura_feriado_evento.py` — `SEGURO`.** O arquivo está em `app/chamados/tests`. Usa **10/12/2026**, com controle em **11/12**, e **relógio preso: não**. Ao criar o chamado, o signal chega a `julgar_celula` e retorna porque a célula ainda não existe. `app/chamados/tests/test_varredura_feriado_evento.py:25-29,50-65,72-78` → `app/chamados/signals.py:195-201,222-230` → `app/ponto/services/cartorio.py:2239-2243`. **Depois das 17h e a partir de 11/12: lavra sim, asserts iguais.** A fixture primeiro grava `trabalha=False`. O `on_commit` do feriado chama `reavaliar_dias` → `encerrar` → `reconciliar` → `save` do status → signal → `julgar_celula`. A folga já satisfaz a guarda do fechamento e passa pelo teto no próprio dia a qualquer hora. O chamado de 11/12 fica fora do filtro do evento, e o vigia apenas consulta. `app/chamados/tests/test_varredura_feriado_evento.py:56-94`, `app/chamados/tests/_dia_regularizado.py:5-14`, `app/chamados/signals.py:342-353,222-230`, `app/chamados/services/feriado_reavaliar.py:44-61,64-89`, `app/chamados/models.py:669-684,310-313,1345-1352`, `app/ponto/services/cartorio.py:2244-2262`, `app/ponto/management/commands/reavaliar_ausencias_feriado.py:35-46`.
+
+- **`app/ponto/tests/test_furo_feriado_pelo_juiz.py` — `SEGURO`.** Usa **09 e 10/12/2026**. **Relógio global preso: não.** O funil recebe `agora` fixo às **09h** do dia testado. A fixture grava `nunca_bateu` diretamente, e só o carimbo dessa gravação lê a hora real. **Cartório temporal: não.** `CelulaDia.lavrar_veredito` delega à porta da célula, e `_abrir_chamado` retorna nos vetos de feriado, posto ou célula antes de criar um chamado. **Nos dois cortes, nenhuma lavra adicional e nenhum assert muda.** `app/ponto/tests/test_furo_feriado_pelo_juiz.py:35-42,55-86` → `app/escala/models.py:1832-1842` → `app/ponto/portas/celula.py:1280-1288`; `app/ponto/management/commands/detectar_ausencias.py:618-636,696` → `app/ponto/marcos.py:154-163`.
+
+- **`app/ponto/tests/test_precedencia_vinculo_encerrado.py` — `SEGURO`.** Usa **09, 10, 12, 14, 19, 20, 21, 26 e 31/12/2026**, entre dias consultados e limites dos vínculos. **Relógio preso: não. Cartório temporal: não.** Os asserts chamam `fatos_do_dia` ou `fatos_do_periodo`, que leem a vigência, o feriado e `cel.trabalha`. No caso com célula, o feriado é cadastrado antes de ela existir, e a regeneração do cadastro só seleciona células futuras já existentes. **Nos dois cortes, nenhuma lavra e nenhum assert muda.** `app/ponto/tests/test_precedencia_vinculo_encerrado.py:36-53,74-89,93-110,127-145` → `app/ponto/precedencia.py:242-271,333-387`; `app/core/signals.py:28-36` → `app/ponto/services/cadastro_futuro.py:63-85`.
+
+- **`app/ponto/tests/test_a2_precedencia.py` — `SEGURO`.** A base usa **09, 10 e 12/12/2026** e há casos em **11/12**. **Relógio preso: parcialmente.** Os casos do feriado rodam sem freeze. Quando a ausência aciona `julgar_celula`, ainda não há célula para lavrar. A classe que planta batidas congela a gravação em **06/12** e avança para **20/12** nas leituras. O teste que efetivamente lavra em lote roda com `hoje` e `agora` explícitos em **13/12**. **Nos dois cortes, a lavra do lote ocorre por construção e nenhum assert muda com a hora da máquina.** `app/ponto/tests/test_a2_precedencia.py:74-98,136-157,175-182,200-249,267-272,300-336,480-562` → `app/ponto/signals.py:97-105,158-174` → `app/ponto/services/cartorio.py:2239-2252`; lote → `app/ponto/services/cartorio.py:1035-1049,1431-1459`.
+
+**Censo adicional.** Em `app/ponto/tests`, os outros candidatos têm relógio controlado: `test_lastro_parte2_fecho_no_evento.py` e `test_lastro_parte3_fecho_na_pergunta.py` congelam em 15/12, `test_lote7_fato_de_ausencia_acorda_projecao.py` herda o freeze de 05/11, `test_residuo_alem_da_competencia.py` congela em 18/11 e `test_razao_sobra_c15n_sem_banco.py` usa relógio simulado e lavra simulada nesse cenário. `app/ponto/tests/test_lastro_parte2_fecho_no_evento.py:35-48`, `app/ponto/tests/test_lastro_parte3_fecho_na_pergunta.py:38-53`, `app/ponto/tests/test_lote7_fato_de_ausencia_acorda_projecao.py:56-61,326,419-432`, `app/ponto/tests/test_residuo_alem_da_competencia.py:14-20`, `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:24-25,66-88,343-375`. A busca estática em `app/escala/tests` retornou zero chamadas literais a `date` ou `datetime` com datas de 10 a 19/12/2026. Datas calculadas indiretamente nessa pasta [nao verificado].
+
+**Caso de referência, fora da contagem dos vizinhos.** No snapshot consultado, o freeze das 10h ainda não aparece no teste que espera `resolvido`. A célula `trabalha=True` já existe quando nasce o chamado. No fim do turno ou em dia passado, o `post_save` pode lavrar antes da reavaliação, e uma lâmpada apagada faz a guarda recusar o fechamento. `app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:35-42,68-79,94-105` → `app/chamados/signals.py:195-230` → `app/ponto/services/cartorio.py:2239-2262,1431-1459` → `app/chamados/juizes.py:567-575` → `app/chamados/models.py:1366-1373,805-806`.
+
+RESUMO: morde_amanha=0 seguro=4 nao_sei=0
 
 ## 10/12 19:31 · sessao c28b42dc5b7d · FERIADO-TESTE-RELOGIO-SOLTO-1012 · construtor · origem=Code
 
@@ -936,12 +954,4 @@ A planilha informa horas decimais e deixa em aberto a janela efetiva do Domínio
 
 Hash Git da cópia [nao verificado].
 
-## 10/12 19:05 · sessao 9bb138968508 · - · - · origem=Ronald (tmux)
-
-**4.** O opus final o9 aprovou condicionado ao `final_o9/selo_censo_3600.rc` com `rc=0` e pediu outro opus final para gravar o próprio `final/laudo_o9.md` com `APROVA-DIFF`. O RELATO registra a colheita às 05:15 com `rc=0` às 05:12. O selo verde está documentado, o conteúdo direto do `.rc` no vivo é [nao verificado]. `app/docs/RELATO.md:1497,1522`; `.gitignore:53`.
-
-Falta comprovar o laudo o9 e o recibo da árvore que pousará [nao verificado]. A porta que permite ao verificador final gravar seu próprio laudo está na cópia e o merge exige recibo com digest correspondente. A aprovação da árvore da porta `c7684e42e` é uma aprovação separada, registrada às 10:30. `.claude/agents/verificador.md:8`; `bin/disjuntor.py:2444-2447,2547-2549,2649-2662,3678`; `app/docs/RELATO.md:1366,1522`.
-
-Os menores do o9 são incluir `bin/gerar_estado.py:298-299` e `bin/rc_sem_colher.py:684-690` no quem-mais-le e calcular o digest da árvore de pouso contra `main`. A opção de digest usa `HEAD` por padrão, o que explica a base incorreta se chamada na worktree do construtor sem informar `main`. `app/docs/RELATO.md:1522`; `bin/disjuntor.py:2462-2474,4255-4256`.
-
-_11467 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11468 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
