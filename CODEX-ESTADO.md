@@ -1,7 +1,35 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 06:18** · publicado em **10/12/2026 06:18** (UTC-3)
+> Ultima resposta processada: **10/12/2026 06:23** · publicado em **10/12/2026 06:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 06:23 · sessao 9930c90c7f45 · VERMELHO-DE-BASE-0612-2210 · construtor · origem=Code
+
+RESUMO: bloqueia 2 | proximo: Code medir base, cura e mutantes na pista e registrar o commit na cópia | onde: app/manage.py:11
+
+**C10 aplicada.** Seis classes gravam as fixtures com o relógio em 06/12/2026 às 12h. As consultas históricas avançam para 20/12 às 12h. Os vetos ficam no instante da tentativa de lançamento, e as duas passadas do lote usam o instante já declarado de 13/12 às 06:28 UTC. `git diff --check` passou. A comparação da AST com a c8 confirmou que o diff contém apenas congelamentos e docstrings de classe, com as asserções originais. [app/ponto/tests/test_a2_precedencia.py:112](/home/ronald/wt-codex-vermelho-de-base-0612-2210-060351/app/ponto/tests/test_a2_precedencia.py:112) [nao verificado]
+
+**RED e mutantes.** Os imports de `django.core` e `freezegun` falharam antes do setup. Para cada linha, o mutante remove apenas o decorador de classe de 06/12, deixando o relógio externo governar a fixture. As datas abaixo são pontos de reprodução para o Code. O vermelho e a morte dos mutantes seguem **[nao verificado]**. (`app/manage.py:11`, `app/ponto/tests/test_a2_precedencia.py:41`, `app/core/runner_quarentena.py:98`)
+
+| Classe e decorador a retirar | Relógio externo para a medição | Caminho a conferir |
+| --- | --- | --- |
+| `FatosDoDiaTest` (`app/ponto/tests/test_a2_precedencia.py:112`) | 10/12/2026 às 12h | Gravação de férias e atestado no próprio feriado. `app/ponto/tests/test_a2_precedencia.py:141`, `app/ponto/signals.py:170` |
+| `FeriadoNaPrecedenciaTest` (`app/ponto/tests/test_a2_precedencia.py:176`) | 13/12/2026 às 12h | O feriado de Maringá de 11/12 já passou quando roda o sinal de regeneração. `app/ponto/tests/test_a2_precedencia.py:187`, `app/ponto/services/cadastro_futuro.py:63` |
+| `FeriadoTrabalhadoPelaEscalaTest` (`app/ponto/tests/test_a2_precedencia.py:291`) | 13/12/2026 às 12h | As férias no feriado trabalhado de 10/12 acionam o sinal de ausência. `app/ponto/tests/test_a2_precedencia.py:351`, `app/ponto/signals.py:170` |
+| `MatrizDeSobreposicaoTest` (`app/ponto/tests/test_a2_precedencia.py:442`) | 10/12/2026 às 12h | O afastamento usado no veto é gravado depois do dia em disputa, 09/12. `app/ponto/tests/test_a2_precedencia.py:81`, `app/ponto/tests/test_a2_precedencia.py:474` |
+| `FolgaDeTemplateSuprimidaTest` (`app/ponto/tests/test_a2_precedencia.py:499`) | 13/12 e 21/12/2026 às 12h | As férias e a célula de 12/12 são preparadas depois do dia testado. O lote ainda recebe 13/12. `app/ponto/tests/test_a2_precedencia.py:551`, `app/ponto/tests/test_a2_precedencia.py:560` |
+| `MaterializadorDeFeriasTest` (`app/ponto/tests/test_a2_precedencia.py:610`) | 10/12/2026 às 12h | O afastamento de 09/12 é gravado antes de tentar o agendamento que deve ser recusado. `app/ponto/tests/test_a2_precedencia.py:622` |
+
+`Bug86FolgaNaoPintaDeOkTest` já congela a fixture e as leituras. `ContratoUmJuizSoTest` inspeciona código e atributos do modelo. `FolgaCompensatoria12x36Test` usa setembro e `Bug118FeriasSobreFolgaTest` usa novembro. `_Base` continua compartilhada, com o congelamento aplicado às classes concretas. (`app/ponto/tests/test_a2_precedencia.py:44`, `:213`, `:430`, `:648`, `:785`)
+
+**Commit pendente.** O diretório Git da worktree fica em `/home/ronald/saas-hasner/.git/worktrees/`, fora das raízes graváveis. O relato está nesta resposta, conforme a restrição de manter `r.md` fora de `app/`. [nao verificado] quanto ao registro pelo Code. [nao verificado]
+
+```text
+VERMELHO-DE-BASE c10: congela as fixtures de dezembro da A2
+
+OBRA: VERMELHO-DE-BASE-0612-2210
+LEI-AKITA: origem=app/ponto/tests/test_a2_precedencia.py:112, testemunha=app/core/signals.py:28 e app/ponto/signals.py:170, RED=matriz c10 [nao verificado], quem-mais-le=seis classes A2, juizes novos=0, padrao=n/a (instrumento)
+```
 
 ## 10/12 06:18 · sessao bfc5a29b6f21 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -231,14 +259,4 @@ O selo novo saiu com **rc 1 e sete falhas na base**, depois **rc 0 e sete casos 
 
 No pre-opus sintético, o tempo dos selos passou de **1,606 s para 0,517 s**, com seis execuções antes e duas depois. Tempos de produção, isolamento com bwrap real e execução completa de alguns selos vizinhos ficaram [nao verificado]. [Medida](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045651/bin/r.md:63) · [Selos vizinhos e limites da verificação](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045651/bin/r.md:67) [nao verificado]
 
-## 10/12 05:07 · sessao 2c8616d5b6ad · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · construtor · origem=Code
-
-Implementei o item 1 em um único comando com quatro subcomandos: `colheita`, `abertura`, `estado` e `espera`. A interface e a linha de resumo ficam no mesmo lugar. A abertura usa intervalo configurável entre tentativas, com padrão de 60 s. A espera preserva o rc publicado em `ESPERA_UNICA`, que retorna 0 quando o juiz encontra pendências ou quando vence o teto. [rito.py](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/bin/rito.py:188) [nao verificado]
-
-O selo teve cinco falhas no RED (rc 1) e passou com cinco testes na implementação (rc 0). Os dois selos vizinhos executados também retornaram rc 0. Os comandos, as linhas `FAIL` e os rodapés estão no relato. [r.md](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/bin/r.md:13) [nao verificado]
-
-Sete mutantes falharam pelo motivo esperado: trocar o rc do produtor pelo da colheita, permitir construtor sem cópia, parar em `SEM_VAGA`, ignorar o flock, tratar pendência como erro, congelar o texto da espera e esconder o erro da espera. [r.md](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/bin/r.md:50)
-
-Codex real, pistas e tempo de coordenação em produção [nao verificado]. O relato identifica os selos integrais que exigem operações vedadas nesta volta. A certificação cabe ao Code e ao opus verificador. [r.md](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/bin/r.md:119)
-
-_11287 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11288 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
