@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 16:37** · publicado em **10/12/2026 16:37** (UTC-3)
+> Ultima resposta processada: **10/12/2026 16:49** · publicado em **10/12/2026 16:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 16:49 · sessao 404f0f6689ce · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+Entreguei a c33 na cópia. O diff ajusta três arquivos de teste e registra as regras, os resultados e os mutantes no [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:1). [nao verificado]
+
+| Classe | Resultado | RED → verde | [nao verificado]
+|---|---|---|
+| **1. HE e DSR no 12x36** | A c29 passou a ler os 240 min previstos do dia herdado. A saída às 05h dá zero HE e zero reflexo. Às 07h, são 120 min de HE e 2 h de reflexo. [Motor](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/motor_calculo_v2.py:3281) · [Teste](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_ramo2_heranca_vao.py:490) | rc 1, 2 falhas → rc 0, 4 subcasos | [nao verificado]
+| **1. Partido** | O aval V3 retirou da obra o desconto por duração. A segunda mede 532,6833 min até o marco e 36,65 min fora. A terça mede 537,95 min. [Regra e origem](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:7) · [Testes](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_ramo2b_c2_base_da_he.py:222) | rc 1, 2 falhas → rc 0, 3 testes | [nao verificado]
+| **2. Catraca** | Registrei 70 derivações e 125 ocorrências. Saíram as seis ocorrências de `_julgar_pontualidade`. `_previsto_do_dia` conserva uma. [Registro](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/core/tests/test_medida_turno_do_par.py:28) | rc 1, 5 falhas → rc 0, 43 testes | [nao verificado]
+| **3. Selo de chamados** | A baixa do contador compartilhado causava o RED. Com o registro atualizado, o selo passa também pela asserção específica de `CargaDaVida.__init__`. [Selo](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/chamados/tests/test_e3_c8c_sem_banco.py:153) | rc 1, 1 falha → rc 0, 9 testes | [nao verificado]
+
+**Mutantes em memória.** Repor `_jornada_do_dia(e)` voltou a inflar HE e DSR nos quatro subcasos, rc 1. Repor o hunk do Partido com `somente_duracao=True` retirou 60 min do trabalhado e fez falhar as duas asserções, rc 1. [Evidência](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:26)
+
+**Regressões.** Passaram em memória os 15 testes de `noturno_v4`, os 27 de `ramo2b_turno_que_cruza` e os dois de cobertura estática da O280. A execução integrada dos módulos parou na importação de `django.core`, rc 1. ORM, restante da O280 e produção [nao verificado]. A certificação cabe ao Code e ao opus verificador. [Execuções](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:31) [nao verificado]
+
+**PEDE ! na fatia 600 × 540.** A troca do leitor do piso do Partido precisa conciliar o dia do juiz com o selo byte a byte, conforme o aval que reservou essa linha à fatia. [Linha do motor](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/motor_calculo_v2.py:3421) · [Registro](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:9)
+
+## 10/12 16:49 · sessao 2936d6daace9 · PAR-PELO-TURNO · construtor · origem=Code
+
+O B-I28 passou nos três subtestes na sonda, de `rc=1` no c22 para `rc=0` no c23, com as asserções intactas. A janela e a pontualidade passaram a ler o dia publicado pelo laço mensal. O segundo par manteve 11 min trabalhados, com base de HE zero, HE zero e sem os deltas falsos de pontualidade. [Motor](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/motor_calculo_v2.py:2713) · [RED-CERTO](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:26) [nao verificado]
+
+Os três mutantes voltaram à data civil, um por vez. A troca na janela derrubou dois subtestes, a da pontualidade derrubou um e a da publicação mensal derrubou os três. Todos retornaram `rc=1` por asserção, com zero erros. [Mutantes](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:30)
+
+**PEDE !** O relato bruto contém os 4 min da primeira saída e uma segunda linha de 43 min, gerada pela guarda vigente da cauda. A sonda de `pontas_do_relato` com a célula de saída ausente devolveu só os 4 min. Limitar o relato bruto exige aval para a guarda de publicação. Os quatro leitores de C9 também pedem aval para trocar a fonte do sinal, e o selo do índice privado segue vermelho. [PEDE !](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:18)
+
+Na sonda, passaram 17 testes de RAMO2-B, 20 de Noturno V4, 27 de PAR e 43 da catraca. O diff registra **70 derivações de dia e B1 = 67**. O comando Django com os seis módulos parou no import de `django.core`, com `rc=1`. Suíte oficial e certificação Code/opus [nao verificado]. [Execuções](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:38) · [Mapa do aval](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:7) [nao verificado]
 
 ## 10/12 16:37 · sessao 889c2ed23ed7 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
 
@@ -223,20 +250,4 @@ Em V8 com transporte simulado, o RED teve **26 falhas** e a cura passou nos **12
 
 A execução direta parou com `FileNotFoundError` para `node`. Os selos em Node real e a suíte inteira ficam **[nao verificado]**, com certificação a cargo do Code e do opus verificador. A entrega está em [r.md](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/r.md:1), com o HEAD na base informada. [nao verificado]
 
-## 10/12 15:23 · sessao 168e8f2863c3 · PAR-PELO-TURNO · construtor · origem=Code
-
-**Bloqueia 1.** Registrei o `PEDE !` para a guarda de intrajornada do 12x36, fora dos trechos liberados. O único arquivo alterado foi `r.md`. [Pedido de aval](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:4)
-
-Na sonda em memória da fixture col1010, o par principal somou **746 min trabalhados, 0 HE e 60 min de indenização**. O `DiaPago` recebeu **0 HE e 1 h de indenização**. As duas asserções de indenização zero falharam. [Evidência](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:8)
-
-Os mutantes propostos são voltar ao C9 de `turnos_via_autoridade`, usar a batida como limite da base de HE, omitir o relato da cauda, somar a base encurtada em `trab_por_dia` e retirar a guarda de indenização a definir. Verde e execução dos mutantes [nao verificado]. A suite oficial parou na importação de `django.core`. [Mutantes e comandos](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:20) [nao verificado]
-
-## 10/12 15:22 · sessao bad5e61d79ee · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-**c28 bloqueada pelo aval V3.** Registrei em `r.md` os pedidos `PEDE ! 3685` e `PEDE ! 3724`. A sonda sem banco falhou por duas asserções no Comercial quando a data civil substituiu o dia do turno: **60 min de indenização em vez de 15** e **60 min de HE50 em vez de 0**, em casos distintos. [Pedidos de aval](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:9) · [Resultados da sonda](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:17)
-
-O Partido também consulta o piso pela data civil. Corrigir diretamente essa chamada conflita com a exigência de manter a classe byte a byte igual ao `main`. A retirada simulada de `:3328–3334` conferiu com o `main` e com o hash do selo. Registrei o caso 600 × 540 como fatia separada. [Conflito de escopo](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:13) · [Fatia e hash](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:31)
-
-O único arquivo escrito foi `app/r.md`. Ele descreve os mutantes do veto convertido em indenização, da volta à data civil e da comparação que gera HE na pausa 90 × 60. Cura, suíte integrada e execução dos mutantes [nao verificado]. [Casos e mutantes](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:24) · [Verificação da cópia](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:45)
-
-_11398 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11400 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
