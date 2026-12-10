@@ -1,7 +1,356 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 08:28** · publicado em **10/12/2026 08:28** (UTC-3)
+> Ultima resposta processada: **10/12/2026 08:34** · publicado em **10/12/2026 08:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 08:34 · sessao fb4470f3b2c1 · VERMELHO-DE-BASE-0612-2210 · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code roda a matriz 10/12, 13/12 e 21/12 com recibos RELOGIO | onde: app/ponto/tests/test_a2_precedencia.py:46
+
+LEI-AKITA: origem=anexo_tri.md item 4.1, testemunha=app/ponto/tests/test_a2_precedencia.py:60, RED=n/a (instrumento com zero testes novos), quem-mais-le=Code e Opus verificador, juizes novos=0, padrao=n/a (instrumento) [nao verificado]
+
+**Arquivo mudado** — somente [app/ponto/tests/test_a2_precedencia.py:37](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/ponto/tests/test_a2_precedencia.py:37). O conteúdo do `r.md` segue nesta resposta.
+
+- `grep -c '_INSTANTE_MEDIDA = ' ponto/tests/test_a2_precedencia.py` retornou `1`. A string completa `2026-12-10 12:00:00` também aparece uma vez. [test_a2_precedencia.py:46](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/ponto/tests/test_a2_precedencia.py:46)
+- `git diff --check` passou. A comparação por AST com `63d60c953` confirmou que, retiradas as sondas, os 40 testes têm os mesmos corpos, docstrings, asserções e congelamentos. A sonda ocupa a primeira instrução executável de cada teste. [test_a2_precedencia.py:134](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/ponto/tests/test_a2_precedencia.py:134)
+- A suite e os horários observados nas três datas estão [nao verificado]. O Python disponível na cópia não encontrou `freezegun`, declarado nas dependências. [requirements.txt:43](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/requirements.txt:43) [nao verificado]
+- **Mutante de medição descrito** — retirar `_relogio_medida.start()` e `_relogio_medida.stop()` e manter as sondas e os congelamentos próprios do Bug86. O efeito esperado é que os registros fora do Bug86 deixem de acompanhar as datas trocadas em `_INSTANTE_MEDIDA`. A execução do mutante fica [nao verificado]. [test_a2_precedencia.py:46](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/ponto/tests/test_a2_precedencia.py:46)
+
+### Chamadas de `_registra_relogio`
+
+A contagem é estática. As chamadas previstas incluem o setup compartilhado de `_Base`. No Bug86 são um `.setup`, três entradas de teste, três `.gravacao` e três `.leitura`. [test_a2_precedencia.py:69](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/ponto/tests/test_a2_precedencia.py:69) · [test_a2_precedencia.py:232](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/ponto/tests/test_a2_precedencia.py:232) [nao verificado]
+
+| Classe | Pontos no código da classe | Chamadas previstas | Onde |
+|---|---:|---:|---|
+| `_Base` | 1 | Compartilhada | `test_a2_precedencia.py:69` |
+| `FatosDoDiaTest` | 7 | 8 | `test_a2_precedencia.py:134` |
+| `FeriadoNaPrecedenciaTest` | 3 | 4 | `test_a2_precedencia.py:196` |
+| `Bug86FolgaNaoPintaDeOkTest` | 7 | 10 | `test_a2_precedencia.py:233` |
+| `FeriadoTrabalhadoPelaEscalaTest` | 4 | 5 | `test_a2_precedencia.py:320` |
+| `FolgaCompensatoria12x36Test` | 3 | 3 | `test_a2_precedencia.py:388` |
+| `MatrizDeSobreposicaoTest` | 6 | 7 | `test_a2_precedencia.py:469` |
+| `FolgaDeTemplateSuprimidaTest` | 4 | 5 | `test_a2_precedencia.py:527` |
+| `MaterializadorDeFeriasTest` | 2 | 3 | `test_a2_precedencia.py:635` |
+| `ContratoUmJuizSoTest` | 5 | 5 | `test_a2_precedencia.py:673` |
+| `Bug118FeriasSobreFolgaTest` | 6 | 6 | `test_a2_precedencia.py:779` |
+| **Total** | **48** | **56** | |
+
+### `git diff` inteiro
+
+```diff
+diff --git a/app/ponto/tests/test_a2_precedencia.py b/app/ponto/tests/test_a2_precedencia.py
+index a0d82aeff..459b49230 100644
+--- a/app/ponto/tests/test_a2_precedencia.py
++++ b/app/ponto/tests/test_a2_precedencia.py
+@@ -35,17 +35,39 @@ inteiro antes do GREEN -- primeiro veto que toca o cartorio, o Ronald e eu
+ lemos"). Cada teste aqui e' uma frase da lei que a casa ainda nao cumpre. [nao verificado]
+ """
+ import datetime
++import sys
+ 
+ from django.contrib.auth.models import User
+ from django.test import TestCase
++from django.utils import timezone
+ from freezegun import freeze_time
+ 
+ 
++_INSTANTE_MEDIDA = "2026-12-10 12:00:00"
++_relogio_medida = None
++
++
++def setUpModule():
++    global _relogio_medida
++    _relogio_medida = freeze_time(_INSTANTE_MEDIDA, tick=False)
++    _relogio_medida.start()
++
++
++def tearDownModule():
++    _relogio_medida.stop()
++
++
++def _registra_relogio(onde):
++    print(f'RELOGIO {onde} utc={timezone.now().isoformat()} '
++          f'local={timezone.localdate().isoformat()}', file=sys.stderr)
++
++
+ class _Base(TestCase):
+     """Um colaborador 5x2 em Londrina, com feriado municipal cadastrado."""
+ 
+     @classmethod
+     def setUpTestData(cls):
++        _registra_relogio(f'{cls.__name__}.setup')
+         from colaboradores.models import (Colaborador, Empresa, Municipio,
+                                           Posto, Praca)
+         from core.models import Feriado
+@@ -118,9 +140,11 @@ class FatosDoDiaTest(_Base):
+     """
+ 
+     def test_a_porta_existe(self):
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         from ponto.precedencia import fatos_do_dia   # noqa: F401
+ 
+     def test_dia_de_trabalho_simples(self):
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         from ponto.precedencia import fatos_do_dia
+         f = fatos_do_dia(self.colab, self.TRABALHO)
+         self.assertEqual(f['tipo_do_dia'], 'trabalho')
+@@ -128,12 +152,14 @@ class FatosDoDiaTest(_Base):
+ 
+     def test_MORDE_a_tabela_de_precedencia_e_UMA(self):
+         """A ordem em que os fatos se anulam, declarada em um lugar so."""
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         from ponto.precedencia import PRECEDENCIA
+         self.assertEqual(
+             list(PRECEDENCIA),
+             ['ferias', 'afastamento', 'atestado', 'feriado', 'folga', 'trabalho'])
+ 
+     def test_MORDE_ferias_vencem_o_feriado(self):
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         from ponto.precedencia import fatos_do_dia
+         self._ausencia('ferias', self.FERIADO)
+         f = fatos_do_dia(self.colab, self.FERIADO)
+@@ -141,6 +167,7 @@ class FatosDoDiaTest(_Base):
+         self.assertIn('feriado', f['suprimidos'])
+ 
+     def test_MORDE_atestado_vence_o_feriado(self):
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         from ponto.precedencia import fatos_do_dia
+         self._ausencia('atestado', self.FERIADO)
+         self.assertEqual(fatos_do_dia(self.colab, self.FERIADO)['tipo_do_dia'], 'atestado')
+@@ -148,6 +175,7 @@ class FatosDoDiaTest(_Base):
+     def test_MORDE_feriado_vence_a_folga_do_template(self):
+         """O dia ja nao era de trabalho -- mas o MOTIVO muda o pagamento, e por
+         isso o feriado tem de aparecer, nao a folga."""
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         from ponto.precedencia import fatos_do_dia
+         from core.models import Feriado
+         Feriado.objects.create(nome='Teste no sabado', data=self.FOLGA, [nao verificado]
+@@ -157,6 +185,7 @@ class FatosDoDiaTest(_Base):
+         self.assertIn('folga', f['suprimidos'])
+ 
+     def test_MORDE_folga_vence_a_jornada_prevista(self):
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         from ponto.precedencia import fatos_do_dia
+         self.assertEqual(fatos_do_dia(self.colab, self.FOLGA)['tipo_do_dia'], 'folga')
+ 
+@@ -169,10 +198,12 @@ class FeriadoNaPrecedenciaTest(_Base):
+     def test_MORDE_o_feriado_e_lido_pelo_MUNICIPIO_do_posto(self):
+         """A praca diz 'Londrina' aqui, mas o que vale e a FK Municipio. Este
+         selo existe porque a casa ja leu texto livre e errou em 30 pessoas."""
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         from ponto.precedencia import fatos_do_dia
+         self.assertEqual(fatos_do_dia(self.colab, self.FERIADO)['tipo_do_dia'], 'feriado')
+ 
+     def test_MORDE_feriado_de_OUTRO_municipio_nao_alcanca(self):
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         from core.models import Feriado
+         from ponto.precedencia import fatos_do_dia
+         outro = datetime.date(2026, 12, 11)    # sexta, dia de trabalho
+@@ -184,6 +215,7 @@ class FeriadoNaPrecedenciaTest(_Base):
+     def test_MORDE_a_precedencia_chama_eh_feriado_e_nao_reimplementa(self):
+         """Selo de CLASSE: a casa ja teve SETE copias da pergunta 'e feriado?',
+         duas delas erradas em direcoes opostas (BUG 80)."""
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         import inspect
+ 
+         from ponto import precedencia
+@@ -210,6 +242,10 @@ class Bug86FolgaNaoPintaDeOkTest(_Base):
+     do encerramento desses dias.
+     """
+ 
++    def setUp(self):
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}.gravacao')
++        super().setUp()
++
+     def _celula(self, data, trabalha, veredito):
+         from escala.models import CelulaDia
+         return CelulaDia.objects.create(
+@@ -218,11 +254,13 @@ class Bug86FolgaNaoPintaDeOkTest(_Base):
+             dna={'dna_versao': 0, 'marcos': None})
+ 
+     def test_MORDE_folga_com_veredito_concorde_sai_como_FOLGA(self):
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         # E4-CALENDARIO-L1 (L-111): `calendario.py::status_do_dia` morreu; o juiz do dia e o D4
+         # (`ponto/status_dia.py::status_do_dia_lavrado`). Sem lavra, a natureza A2 diz folga.
+         from ponto.status_dia import status_do_dia_lavrado
+         self._celula(self.FOLGA, False, 'concorde')
+         with freeze_time('2026-12-20 12:00'):
++            _registra_relogio(f'{type(self).__name__}.{self._testMethodName}.leitura')
+             self.assertEqual(status_do_dia_lavrado(self.colab, self.FOLGA)['status'], 'folga')
+ 
+     def _bateu(self, data):
+@@ -239,11 +277,13 @@ class Bug86FolgaNaoPintaDeOkTest(_Base):
+         E4-CALENDARIO-L1 (ADR 0002 D4): a voz do veredito agora chega pela COLUNA que o cartorio lavra junto dele
+         (`status_dia`); o leitor nao re-deriva 'ok' do veredito. Lavrado 'ok' -> 'ok'; o mesmo dia SEM lavra e
+         'sem_certidao' (fila do cartorio, D5) -- a troca e' do desenho, dono L-099 = ESTRUTURA (fila D5)."""
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         from escala.models import CelulaDia
+         from ponto.status_dia import status_do_dia_lavrado
+         cel = self._celula(self.TRABALHO, True, 'concorde')
+         self._bateu(self.TRABALHO)
+         with freeze_time('2026-12-20 12:00'):
++            _registra_relogio(f'{type(self).__name__}.{self._testMethodName}.leitura')
+             self.assertEqual(status_do_dia_lavrado(self.colab, self.TRABALHO)['status'], 'sem_certidao')
+             CelulaDia.objects.filter(pk=cel.pk).update(status_dia='ok')
+             self.assertEqual(status_do_dia_lavrado(self.colab, self.TRABALHO)['status'], 'ok')
+@@ -251,6 +291,7 @@ class Bug86FolgaNaoPintaDeOkTest(_Base):
+     def test_MORDE_o_rodape_conta_as_folgas_que_a_tela_mostra(self):
+         """L1: o rodape conta o que a tela mostra. Com o bug, folga concorde
+         entrava em 'dias cumpridos' e a contagem FOLGAS dava zero."""
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         # E4-CALENDARIO-L1 (L-111): `contar_por_status` morreu; o rodape e o `resumo` do proprio
+         # `contexto_calendario`, que conta o status que o D4 devolveu para cada dia da tela.
+         from escala.models import CelulaDia
+@@ -266,6 +307,7 @@ class Bug86FolgaNaoPintaDeOkTest(_Base):
+         # errada -- eu e' que tinha esquecido o feriado da propria fixture.
+         self._bateu(self.TRABALHO)
+         with freeze_time('2026-12-20 12:00'):
++            _registra_relogio(f'{type(self).__name__}.{self._testMethodName}.leitura')
+             c = contexto_calendario(self.colab, {'modo': 'custom', 'data_ini': self.TRABALHO.isoformat(),
+                                                  'data_fim': self.FOLGA.isoformat()})['resumo']
+         self.assertEqual(c['folgas'], 2, 'a contagem FOLGAS nao ve a folga da tela')
+@@ -302,6 +344,7 @@ class FeriadoTrabalhadoPelaEscalaTest(_Base):
+                                abrangencia='municipal', uf='PR', municipio='Londrina', fonte='teste') [nao verificado]
+ 
+     def test_MORDE_12x36_que_trabalha_em_feriado_segue_previsto(self):
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         from ponto.precedencia import fatos_do_dia
+         f = fatos_do_dia(self.vig, self.FERIADO)
+         self.assertEqual((f['faixa'], f['era_dia_previsto']), ('trabalho', True))
+@@ -310,6 +353,7 @@ class FeriadoTrabalhadoPelaEscalaTest(_Base):
+         self.assertTrue(f['fatos']['feriado_so_no_pagamento'])
+ 
+     def test_na_folga_dessa_escala_o_feriado_segue_vencendo(self):
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         from ponto.precedencia import fatos_do_dia
+         f = fatos_do_dia(self.vig, self.FERIADO_NA_FOLGA)
+         self.assertEqual(f['faixa'], 'feriado')
+@@ -319,6 +363,7 @@ class FeriadoTrabalhadoPelaEscalaTest(_Base):
+         """JV1 volta 4 (aval MANHA-0511 item 3, resposta (B)): o 12x36 nao esta em `CICLOS_FERIADO_VIRA_FOLGA`, entao
+         sem a clausula o plantao segue previsto e o feriado fica so no pagamento (L-086 intacta). O par que suprime
+         e o 5x2 sem a clausula (`FeriadoSuprimeOTrabalho` acima e `chamados/tests/test_jv1_volta4_posto_do_dia.py`)."""
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         from ponto.precedencia import fatos_do_dia
+         self.ec12.trabalha_em_feriado = False
+         self.ec12.save(update_fields=['trabalha_em_feriado'])
+@@ -328,6 +373,7 @@ class FeriadoTrabalhadoPelaEscalaTest(_Base):
+         self.assertTrue(f['fatos']['feriado_so_no_pagamento'])
+ 
+     def test_ferias_seguem_vencendo_o_dia_trabalhado(self):
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         from ponto.models import Ausencia
+         from ponto.precedencia import fatos_do_dia
+         # HJ-091: ferias so nascem do agendamento (a porta recusa a avulsa); o fato do dia e o que se testa aqui
+@@ -348,6 +394,7 @@ class FolgaCompensatoria12x36Test(TestCase):
+ 
+     @classmethod
+     def setUpTestData(cls):
++        _registra_relogio(f'{cls.__name__}.setup')
+         from colaboradores.models import Colaborador, Empresa, Posto, Praca
+         from escala.models import EscalaColaborador, TipoEscala
+         cls.emp = Empresa.objects.create(razao_social='A2C', cnpj='11222333000350', ativa=True)
+@@ -381,6 +428,7 @@ class FolgaCompensatoria12x36Test(TestCase):
+         medindo o EFEITO -- o abono em dia previsto nao vira folga --, e este mede EXISTENCIA.
+         Juiz paralelo nao precisa de chamador para competir: precisa de existir.
+         """
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         import ast
+         import inspect
+ 
+@@ -401,6 +449,7 @@ class FolgaCompensatoria12x36Test(TestCase):
+     def test_MORDE_abono_em_dia_previsto_continua_em_dia_previsto(self):
+         """O que NAO pode acontecer: a virada de fase mover o abono para uma
+         folga e o dia deixar de ser abonado."""
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         from ponto.precedencia import fatos_do_dia
+         from ponto.services.ausencia import criar_ausencia
+         from django.contrib.auth.models import User
+@@ -422,6 +471,7 @@ class MatrizDeSobreposicaoTest(_Base):
+     esta la. Silenciar deixa o admin achar que gravou."""
+ 
+     def test_MORDE_folga_avulsa_em_dia_de_ferias_recusa(self):
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         from ponto.precedencia import VetoDePrecedencia, veto_de_lancamento
+         self._ausencia('ferias', self.TRABALHO)
+         with self.assertRaises(VetoDePrecedencia) as e:
+@@ -432,6 +482,7 @@ class MatrizDeSobreposicaoTest(_Base):
+         self.assertIn('rias', str(e.exception).lower())
+ 
+     def test_MORDE_atestado_sobre_folga_avulsa_recusa(self):
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         from ponto.precedencia import VetoDePrecedencia, veto_de_lancamento
+         self._folga_avulsa(self.TRABALHO)
+         with self.assertRaises(VetoDePrecedencia) as e:
+@@ -439,12 +490,14 @@ class MatrizDeSobreposicaoTest(_Base):
+         self.assertIn('folga', str(e.exception).lower())
+ 
+     def test_MORDE_ferias_sobre_ferias_recusa(self):
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         from ponto.precedencia import VetoDePrecedencia, veto_de_lancamento
+         self._ausencia('ferias', self.TRABALHO)
+         with self.assertRaises(VetoDePrecedencia):
+             veto_de_lancamento(self.colab, 'ferias', self.TRABALHO)
+ 
+     def test_MORDE_ausencia_sobre_afastamento_recusa(self):
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         from ponto.precedencia import VetoDePrecedencia, veto_de_lancamento
+         self._ausencia('afastamento_inss', self.TRABALHO)
+         with self.assertRaises(VetoDePrecedencia):
+@@ -453,6 +506,7 @@ class MatrizDeSobreposicaoTest(_Base):
+ 
+     def test_MORDE_a_recusa_nomeia_o_fato_E_a_data(self):
+         """Mensagem que so diz 'conflito' obriga o admin a caçar."""
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         from ponto.precedencia import VetoDePrecedencia, veto_de_lancamento
+         self._ausencia('ferias', self.TRABALHO)
+         with self.assertRaises(VetoDePrecedencia) as e:
+@@ -462,6 +516,7 @@ class MatrizDeSobreposicaoTest(_Base):
+ 
+     def test_dia_livre_NAO_recusa(self):
+         """Guarda que barra tudo e cadeado, nao guarda."""
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         from ponto.precedencia import veto_de_lancamento
+         self.assertIsNone(veto_de_lancamento(self.colab, 'atestado', self.TRABALHO))
+ 
+@@ -474,10 +529,12 @@ class FolgaDeTemplateSuprimidaTest(_Base):
+     def test_MORDE_ferias_sobre_folga_do_TEMPLATE_nao_recusa(self):
+         """Recusar ferias porque 'aquele dia era folga da escala dele' seria
+         absurdo. A folga automatica simplesmente nao acontece."""
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         from ponto.precedencia import veto_de_lancamento
+         self.assertIsNone(veto_de_lancamento(self.colab, 'ferias', self.FOLGA))
+ 
+     def test_MORDE_a_ata_da_celula_diz_que_a_folga_foi_suprimida(self):
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         from escala.models import CelulaDia
+         from ponto.services.cartorio import aplicar_precedencia_na_celula
+         self._ausencia('ferias', self.FOLGA)
+@@ -508,6 +565,7 @@ class FolgaDeTemplateSuprimidaTest(_Base):
+         trazia a chave, a comparacao dava SEMPRE diferente: a lavra reescrevia e o
+         `julgada_em` andava, contra o contrato 2 da familia.
+         """
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         from escala.models import CelulaDia
+         from ponto.services.cartorio import (aplicar_precedencia_na_celula,
+                                              contadores, julgar_colab)
+@@ -562,6 +620,7 @@ class FolgaDeTemplateSuprimidaTest(_Base):
+         self.assertEqual(cel.veredito_em, veredito_em_1)
+ 
+     def test_MORDE_o_espelho_mostra_X_e_nunca_a_folga(self):
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         from ponto.precedencia import fatos_do_dia
+         self._ausencia('ferias', self.FOLGA)
+         f = fatos_do_dia(self.colab, self.FOLGA)
+@@ -576,6 +635,7 @@ class FolgaDeTemplateSuprimidaTest(_Base):
+ class MaterializadorDeFeriasTest(_Base):
+ 
+     def test_MORDE_o_materializador_consulta_o_veto(self):
++        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
+         import inspect
+ 
+         from ferias.models impor
+
+[truncado em 20000 de 25197 caracteres]
 
 ## 10/12 08:28 · sessao dd4b335afd36 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -529,25 +878,4 @@ OBRA: VERMELHO-DE-BASE-0612-2210
 LEI-AKITA: origem=app/ponto/tests/test_a2_precedencia.py:112, testemunha=app/core/signals.py:28 e app/ponto/signals.py:170, RED=matriz c10 [nao verificado], quem-mais-le=seis classes A2, juizes novos=0, padrao=n/a (instrumento)
 ```
 
-## 10/12 06:18 · sessao bfc5a29b6f21 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: verde 10 | proximo: Code rodar a suíte Django e certificar | onde: app/ponto/tests/test_he_intra_dobrada.py:442 e app/ponto/tests/test_he_intra_dobrada.py:535
-
-O diff contém apenas `test_he_intra_dobrada.py`. A matriz agora cobra **240 min trabalhados e 0 de desconto** com cadastro `07:00–19:00`, e **180 min trabalhados e 60 de desconto** com saída cadastrada às `17:30`, a exatamente 180 min da batida. O dublê da releitura usa os marcos `19:00–07:00` e preserva os asserts de 75 min por duração, zero de intra indenizada e base de HE sem a cauda. [Matriz](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_he_intra_dobrada.py:442) · [Dublê](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_he_intra_dobrada.py:535) · [Asserts da releitura](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_he_intra_dobrada.py:551)
-
-A execução local em `unittest`, com dependências do Django simuladas em memória, reproduziu os **4 erros e 2 falhas** da c13 e passou os **10 testes** da classe após a correção. Suíte Django, bateria O280 e certificação [nao verificado]. [Classe testada](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_he_intra_dobrada.py:211) [nao verificado]
-
-**Mutantes rodados em memória**
-
-- **Veto L-084 removido.** Removi o `if` que retorna `apurar_suprimido` quando ambas as pontas excedem o limite. O controle **240/0** falhou nos dois motores, com **180/60** observado. [Motor](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/motor_calculo_v2.py:2144) · [Controle](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_he_intra_dobrada.py:443)
-- **Resultado do recorte omitido.** Troquei `self._intervalos_na_janela(e, s, declaradas)` por `()`. O controle **180/60** falhou nos dois motores, com **240/0** observado. Em outro mutante, usar `declaradas` inteiras derrubou o caso parcial nos dois motores, com **180/60** em vez de **210/30**. [Motor](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/motor_calculo_v2.py:2156) · [Matriz](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_he_intra_dobrada.py:439)
-- **Desconto por duração zerado.** Troquei o retorno final por `(0, (), 0)`. Os quatro subcasos de 75 min falharam no assert da releitura. Nos casos com cauda, a base de HE subiu de **645** para **720** min. [Motor](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/motor_calculo_v2.py:2164) · [Assert](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_he_intra_dobrada.py:553)
-
-O commit ficou pendente porque a regra do construtor veda `git commit`. O corpo solicitado segue abaixo. [Regra do wrapper](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/bin/codex_pergunta.sh:894) · [Formato LEI-AKITA](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/CLAUDE.md:59) [nao verificado]
-
-```text
-OBRA: INTERVALO-PRE-ASSINALADO-CONTRATO
-LEI-AKITA: origem=app/ponto/tests/test_he_intra_dobrada.py:442 e :535, testemunha=L-084 e F9c em app/ponto/tests/test_o280_bateria_da_lei.py:3448, RED=controles 240/0 e 180/60 e releitura de 75 min, quem-mais-le=Motor12x36 e MotorComercial, juizes novos=0, padrao=n/a (instrumento)
-```
-
-_11306 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11307 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
