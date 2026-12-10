@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 05:46** · publicado em **10/12/2026 05:49** (UTC-3)
+> Ultima resposta processada: **10/12/2026 06:00** · publicado em **10/12/2026 06:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 06:00 · sessao 81193bc57106 · PAR-PELO-TURNO · construtor · origem=Code
+
+**PAR-PELO-TURNO c15 bloqueia em cinco pontos do motor.** Restaurei os trechos fora dos avais. O [r.md](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:33) registra os asserts que voltaram a falhar e as linhas da base que pedem aval: ata, 12x36, Turno Partido diário e semanal, e dobra do Comercial antes do recálculo mensal.
+
+O calculador lê o carimbo C9 do pareador, e a partição de folga usa esse sinal para impedir a promoção a HE100. Os três testes novos falharam na c14 e passaram na cópia editada em memória. O caso de folga em feriado caiu de **780 para 0 min de HE100**. [Carimbo](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/turnos.py:194) · [Testes RED](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:25) [nao verificado]
+
+- `calculador_reclassifica_c9` repõe o leitor da c14, que julga pelo próprio DNA. Os dois testes do calculador voltam a falhar. [Mutante](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/tests/test_par_pelo_turno.py:804) [nao verificado]
+- `folga_feriado_sem_c9` retira a guarda da partição. O teste volta a apurar 780 min de HE100. [Mutante](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/tests/test_par_pelo_turno.py:806) [nao verificado]
+- `dobra_12x36_c9` e `he_diaria_c9` encontram um alvo cada na c14 em memória e falham nos asserts esperados. [Bateria](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:31)
+
+Os `@@` do `git diff c865fd4a5 -- app/ponto/motor_calculo_v2.py` estão abaixo. O [diff sem contexto](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:9) mostra as linhas efetivamente alteradas dentro dos avais. A linha `2691` da base foi conferida byte a byte.
+
+```diff
+@@ -1933,17 +1933,19 @@ class MotorBase:
+@@ -3574,6 +3576,10 @@ class MotorComercial(MotorBase):
+@@ -3634,13 +3640,18 @@ class MotorComercial(MotorBase):
+```
+
+Em memória, a catraca passou **43/43** e a classe 19 passou **4/4**. A execução oficial dos quatro módulos parou na importação de `django.core`. Django real, produção e competências exportadas ficam **[nao verificado]**. O HEAD segue em `7073e820f`, sem commit conforme a proibição do brief. A etiqueta `OBRA` e a linha `LEI-AKITA` estão no relato. [Execução e entrega](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:45)
 
 ## 10/12 05:46 · sessao 7884b87c287d · PAR-PELO-TURNO · verificador · origem=Code
 
@@ -246,33 +266,4 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v chamados.tests.test_e4b_c4v7_me
 - **RED da checagem movida.** Remover o veto sob a trava ou trocar `if guardada:` por `if False:` fez o dia entrar no replanejamento. Nas duas execuções, o teste falhou no assert da lista vazia. [RED e mutante](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:25) [nao verificado]
 - **Módulo completo do dublê [nao verificado].** O import parou por falta de `django.test`. O commit ficou pendente pela proibição expressa do brief e pelo acesso somente de leitura aos metadados Git. A mensagem com `OBRA:` e `LEI-AKITA:` está no relato. [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:26) [nao verificado]
 
-## 10/12 04:34 · sessao 889d7f43ff15 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code roda a suíte da obra com Django e repete o mutante | onde: app/manage.py:11
-
-A c16 corrige o segundo POST sem PK. A saída fica pendente, ligada à entrada que o núcleo identificou, e o reenvio complementa a mesma justificativa. O POST usa `calado()` para evitar que a gravação pendente acione o cartório. As guardas de cobrança ambígua, entrada ausente ou divergente e rollback do vínculo continuam no fluxo. `app/ponto/views.py:1640`, `app/ponto/views.py:1682`, `app/ponto/views.py:1746`.
-
-**Rodada local.** Os 12 testes de c13, c14 e K6 sem banco passaram. `app/r.md:13`.
-
-```sh
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest \
-  ponto.tests.test_justificativa_entrada_c13 \
-  ponto.tests.test_justificativa_celula_c14 \
-  chamados.tests.test_fio_k6_sem_banco
-```
-
-A rodada abaixo parou antes da coleta com `ModuleNotFoundError: No module named 'django.core'`. C15 e C5-CANAL com Django real [nao verificado]. `app/manage.py:11`.
-
-```sh
-PYTHONDONTWRITEBYTECODE=1 python3 manage.py test \
-  ponto.tests.test_justificativa_sem_pk_c15 \
-  ponto.tests.test_justificativa_entrada_c13 \
-  ponto.tests.test_justificativa_celula_c14 \
-  chamados.tests.test_c5_canal --settings=config.settings.ci
-```
-
-**Mutante em memória.** Reverti apenas `with transaction.atomic(), contexto_cartorio:` para `with transaction.atomic():`. Com persistência e julgamento do cartório simulados, a cura passou e o mutante voltou a falhar no segundo POST com `'erro' != 'sucesso'` e a mensagem “Não há uma cobrança de turno com célula vinculada para esse dia.” O estado intermediário da fixture com Django real [nao verificado]. `app/ponto/views.py:1646`, `app/ponto/tests/test_justificativa_sem_pk_c15.py:129`.
-
-O relato inclui os leitores dos vínculos e a linha LEI-AKITA. [app/r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:36)
-
-_11279 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11280 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
