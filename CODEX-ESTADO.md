@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 12:51** · publicado em **10/12/2026 12:51** (UTC-3)
+> Ultima resposta processada: **10/12/2026 12:56** · publicado em **10/12/2026 12:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 12:56 · sessao e9e9946addd8 · VERMELHO-DE-BASE-0612-2210 · leitura · origem=Code
+
+RESUMO: vermelho | proximo: ancorar o selo no registro estável da Fatia 2 | onde: app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:257
+
+### 1. O que falha
+
+`Fatia2RegistroTest` sobe três diretórios a partir de `__file__` até `app/` e abre `docs/RELATO.md` em UTF-8. No ambiente do anexo, isso resolve para `/app/docs/RELATO.md`. O teste procura, em ordem, `url_autorizar_marcados`, `abaixo_limite` e `limite_decisao_rotulo`. Depois cobra `autorizar_he_marcados`. Cada `assertIn` aceita a palavra em qualquer ponto do documento vivo. A parte de registro depende do `RELATO.md`. A parte seguinte lê o template sem comentários, cobra a ausência do markup da Fatia 2 e confere os dois decoradores existentes e o endereço no motivo. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:55-61`, `:72-80`, `:254-282`
+
+Reproduzi a asserção em memória, com `unittest` e os arquivos da cópia. O texto atual falha em `limite_decisao_rotulo`, como no anexo. Os dois nomes anteriores já aparecem em notas sobre a própria falha. Acrescentar em memória só a nota avulsa do arquivo morto que enumera os quatro nomes fez o método passar inteiro. Isso demonstra que o teste pode passar sem encontrar o pedido de patch. `app/docs/RELATO.md:828`, `:873`, `:881`, `:987`, `app/docs/RELATO-ARQUIVO.md:34-36`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:254-282`
+
+### 2. Desde quando e quem moveu
+
+O registro local atribui **este vermelho** a `4c48a1995`, a aplicação da `RELATO-DIETA-0612-1820` em **06/12/2026 às 18:27**. A operação foi despachada para a **sessão**, autorizada pelo aval de Ronald, e moveu as linhas antigas do corpo para `RELATO-ARQUIVO.md`. O bloco arquivado guarda a view, a chave da URL e as duas chaves de limite. A inteira registrada do `main` em `d024d3176` já falhava às 22:25 de 06/12, na mesma linha, então com `url_autorizar_marcados`. `app/docs/PROMPTS.md:3603`, `app/docs/RELATO.md:665-669`, `:713`, `:822`, `:828`, `:987`, `app/docs/RELATO-ARQUIVO.md:44462-44464`, `:54351`, `:54438-54448`, `:54479-54482`
+
+A cópia está sem metadados Git. `git log` do teste e do documento retornou `not a git repository`. Autor Git, primeiro commit do teste e transição exata entre o pai verde e o commit vermelho ficam **[nao verificado]**. Há registro de uma quebra anterior da mesma classe em `fdd6f42c` em 05/10 e de outra rotação em 11/10. `app/docs/RELATO-ARQUIVO.md:32-40`, `:54316-54326`
+
+### 3. O contrato e o código atual
+
+| Nome | Contrato do pedido | Onde está hoje na cópia |
+|---|---|---|
+| `url_autorizar_marcados` | A view entrega a URL à barra, que habilita o POST de dias marcados. O pedido prevê `autorizar_he_marcados` chamando `decidir_he` por dia. `app/docs/RELATO-ARQUIVO.md:54351-54359`, `:54438-54448` | A chave está no comentário do template. O contexto e as URLs atuais não a oferecem. O clique no dia posta em `ponto:decidir_he`. `app/templates/ponto/gestao_he.html:213-217`, `:261`, `app/ponto/views.py:971-985`, `app/ponto/urls.py:17-27` |
+| `abaixo_limite` | Booleano por dia, entregue pronto à tira. Na opção (b) do pedido, o limite recorta o contador e o ato. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:19-22`, `app/docs/RELATO-ARQUIVO.md:54479-54482` | A chave está no comentário. Hoje `enriquecer` produz `acima` e `acima_sem_decisao` consultando `acima_do_limite`. `_tira` leva `estado` ao calendário. A ciência em lote consulta `so_acima=False`, e a autorização por período consulta `so_acima=True`. `app/templates/ponto/gestao_he.html:214`, `app/ponto/services/gestao_he.py:158-166`, `:295-310`, `app/ponto/portas/he.py:297-313`, `app/ponto/views.py:594-601`, `:664-671` |
+| `limite_decisao_rotulo` | Legenda pronta no contexto. O template usa a chave para exibir a legenda. `app/docs/RELATO-ARQUIVO.md:54479-54482`, `:54532-54539` | O nome está no comentário, sem chave no contexto atual. O cadastro efetivo é `Empresa.limite_decisao_he_min`, com padrão de 15 minutos. A porta de ponta pequena usa o comparador e grava `DecisaoHE.NAO` com origem `sistema`. `app/templates/ponto/gestao_he.html:215`, `app/ponto/views.py:962-985`, `app/colaboradores/models.py:82-89`, `app/ponto/portas/he.py:363-368`, `:409-412` |
+
+`autorizar_em_lote` também evoluiu desde o pedido. Hoje é usado pelo fluxo de período para um colaborador, com prévia por rubrica e chamada a `decidir_he` dia a dia. O pedido de dias marcados e o fluxo de período têm pontos de entrada distintos. `app/ponto/urls.py:22-25`, `app/ponto/services/autorizacao_he_periodo.py:256-277`, `app/ponto/portas/he.py:554-573`, `:642-643`, `app/docs/RELATO-ARQUIVO.md:54438`
+
+### 4. Cura pela origem e RED
+
+**Proposta.** Manter `Fatia2RegistroTest` ativo e trocar a leitura do diário por uma entrada versionada, fora da rotação, identificada por `GESTAO-HE-FATIA-2-LOTE-E-LIMITE`. Cobrar uma entrada única pelo ID, o pedido de patch identificável e as quatro ligações nos campos certos da entrada. Preservar a guarda do markup sem comentários e dos dois decoradores existentes, com o motivo apontando para a nova origem. Retargetar também a leitura irmã à mesma entrada e conferir a transição do selo de host, que extrai os nomes dos leitores do diário. A proposta preserva o teste e dispensa `skip` ou `xfail` novos. Há precedente de trocar a autoridade pelo produtor real do contexto quando a entrega pousar, em `competencia_rotulo`. `app/docs/BACKLOG.md:1438`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:236-243`, `:254-282`, `bin/tests/test_relato_guarda_pedido_de_patch.sh:261-289`, `app/docs/PROMPTS.md:3613`, `app/colaboradores/tests/test_ui_cal_competencia.py:197-211`
+
+**RED proposto.** Renomear `limite_decisao_rotulo` no campo da legenda da entrada e deixar a grafia correta numa nota do diário ou do arquivo morto. O teste deve falhar na ligação da legenda daquela obra. Como controle, mudar a prosa dos dois relatos com a entrada intacta deve deixar o teste verde. Outro mutante recoloca `he-barra` no markup ativo enquanto os selos da barra seguem pulados. A guarda da fronteira deve mordê-lo. Esses REDs da proposta ficam **[nao verificado]**. `app/docs/RELATO-ARQUIVO.md:34-36`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:254-282`
+
+**Censo em `app/`**
+
+| Documento | Leitura encontrada |
+|---|---|
+| `RELATO.md` | Leitura nominal no teste ativo e na classe irmã já pulada. A varredura de vocabulário também abre o documento. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:174-175`, `:236-243`, `:254-257`, `app/pautas/tests/test_contract_vocabulario.py:17-22`, `:27-45` |
+| `BACKLOG.md` | Selo do item de fila do Cron15, verificador avulso com `--mutante-selo padrao` e varredura de vocabulário. `app/core/tests/test_marca_cron15.py:93-95`, `app/chamados/tests/e4b_c4_verificar.py:187-215`, `app/pautas/tests/test_contract_vocabulario.py:27-45` |
+| `PROMPTS.md` | A varredura de vocabulário é o leitor encontrado. `app/pautas/tests/test_contract_vocabulario.py:17-22`, `:27-45` |
+
+O `RELATO.md` de `test_no_relato_tem_secao_pinada.py` é uma fixture temporária. Fora de `app/`, executei em memória o Python do selo de host. Ele encontrou um módulo com quatro contratos e acusou a mesma falta de `limite_decisao_rotulo`. `app/core/tests/test_no_relato_tem_secao_pinada.py:43-55`, `bin/tests/test_relato_guarda_pedido_de_patch.sh:261-283`, `:297-335`
+
+### 5. Padrão nomeado
+
+**Architecture Conformance Test** (*selo*). O significado a verificar é o vínculo entre a obra, o pedido e cada chave de interface. Na entrega da fatia, o selo pode verificar esse vínculo na saída real da view e no template renderizado. `app/docs/GLOSSARIO.md:15`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:37-45`, `:158-171`, `app/colaboradores/tests/test_ui_cal_competencia.py:197-211`
 
 ## 10/12 12:51 · sessao f93e9c7256e1 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · verificador · origem=Code
 
@@ -735,13 +781,4 @@ RESUMO: bloqueia 4 | proximo: corrigir os vetos residuais, completar o DIFF de f
 | **Feriado futuro — alcança o previsto corrente?** | **Sim, pela célula, quando a regeneração reescreve um dia da janela.** `_alvos_por_feriado` exclui datas futuras, mas o `post_save` entrega essas datas à regeneração. Mesmo com `recalculo=False`, o callback da célula agenda o mensal para os dias tocados. Em memória, com hoje em 10/12 e uma célula reescrita em 11/12, observei o pedido de relavra de dezembro. O mensal soma o previsto da grade da janela. Valor efetivamente alterado em ORM ou produção [nao verificado]. `app/core/signals.py:88-96`, `app/ponto/services/fechamento.py:2326-2346,1320-1326,1360-1363`, `app/ponto/services/cadastro_futuro.py:63-90`, `app/ponto/portas/celula.py:453-458,595-612,976-985`, `app/folha/export.py:331-340` |
 | **REDs, skips, catálogo e motor** | Rodei **71 testes sem banco**, verdes. Os cinco mutantes que executei falharam em asserções de rubrica, estado da lavra, universo do feriado, contagem do lote ou isolamento da Pauta. Os testes de DIFF com mock demonstram ordem e parâmetros. A tentativa adicional do recorte C7 que importa Django parou por falta de `django.db`. No patch fornecido, nenhum acréscimo de juiz em `core/juizes.py`, alteração de `motor_calculo_v2.py` ou termo de remendo adicionado. O registro de F6 segue na mesma entrada. A varredura dos testes listados encontrou zero marcadores de `skip`, `xfail` ou `expectedFailure`. Diff Git integral, identidade do SHA, inteira, execução em produção e importação no Domínio [nao verificado]. `app/ponto/tests/test_folha_online_defasagem_c10.py:142-218,245-326`, `app/ponto/tests/test_folha_online_defasagem_c7.py:112-188`, `app/chamados/tests/test_e4b_foto_empresa.py:8-12`, `app/chamados/tests/test_e4b_c4v14_memoria.py:51`, `app/core/juizes.py:80-81,319-325`, `app/ponto/services/fechamento.py:1101`, `app/folha/export.py:1262` |
 
-## 10/12 11:44 · sessao bff65eb6d2de · PAR-PELO-TURNO · construtor · origem=Code
-
-**A restaurado. B bloqueado por aval.** A entrega e a linha LEI-AKITA estão em [app/r.md:1](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:1).
-
-- **A — Contadores da ata.** Restaurei os dois incrementos da base antes da guarda C9. O RED devolveu `(0, 0)` com tipo divergente. Após o restauro, o teste passou com `(1, 1)` e preservou o par C9 do ensaio. Apagar cada incremento separadamente fez o teste falhar com `(0, 1)` e `(1, 0)`, respectivamente. Rodei o teste isolado, com resposta da ata simulada e configuração mínima do Django. [Motor:728](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/motor_calculo_v2.py:728) · [Teste:11](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/tests/test_selo_par_pelo_turno_escopo_e_camada.py:11) [nao verificado]
-- **B — Dependência de camada.** O selo AST segue vermelho nas quatro importações do motor. No controle sintético em memória, reinserir `from ponto.motor_calculo_v2 import MotorBase as _MB` fez o selo falhar pelo import com apelido. A extração da regra única exige editar a definição e o limiar da L-084, fora dos trechos liberados no brief. O censo registra os chamadores diretos, o empréstimo pelo calculador e os leitores do limiar. [Selo:43](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/tests/test_selo_par_pelo_turno_escopo_e_camada.py:43) · [Motor:2196](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/motor_calculo_v2.py:2196) · [Censo em r.md:11](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:11)
-
-A cópia ficou sem commit, conforme a proibição expressa no brief. Suite Django completa e efeito em produção [nao verificado]. [r.md:13](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:13) [nao verificado]
-
-_11351 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11352 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
