@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 17:35** · publicado em **10/12/2026 17:38** (UTC-3)
+> Ultima resposta processada: **10/12/2026 17:44** · publicado em **10/12/2026 17:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 17:44 · sessao dc862e33f523 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+Entreguei a cura e a mensagem de commit proposta com `LEI-AKITA` e `OBRA` no [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md). [nao verificado]
+
+- **Casos 1 e 2 — integração.** Reproduzi os dois erros em `c98970c44`. Os 10 testes da escala passaram com as fontes da main `3a19d37ec` em memória. O dublê intermitente agora atende ao contrato de `pausas_do_dia`, com os corpos dos testes idênticos aos da main por AST. [Classificação e cura](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:7)
+- **Caso 3 — base da main por comparação de código.** O teste e o caminho de reavaliação e fechamento coincidem nas árvores comparadas. A importação do Django bloqueou a execução do teste de feriado e dos demais módulos que dependem dele. O vermelho na main pura fica [nao verificado]. [Evidência do feriado](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:11) [nao verificado]
+- **Verificações locais.** Passaram 51 testes C.1, 43 da catraca e 10 do contrato de data, todos com `rc=0`. O Ruff 0.17.4 também passou com `rc=0`. A versão fixada 0.16.4 fica [nao verificado]. [Resultados](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:22) [nao verificado]
+
+**Mutantes.** Retirei isoladamente `pausas_do_dia`, cada um dos dois predicados do motor e `intervalo_indenizavel=True`. Cada remoção deu `rc=1` nos dois casos. Ao retirar a reserva das batidas fixas, os asserts originais falharam com entrada e saída invertidas. A certificação do Code e do opus fica [nao verificado]. [RED e mutantes](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:35)
 
 ## 10/12 17:35 · sessao 367138a76135 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
 
@@ -263,13 +273,4 @@ Os dois RED7 passaram em memória, com **746 + 295 min trabalhados, 0 HE e 0 ind
 
 HEAD em `806984830`, sem commit. Suíte Django, C9 com dobra na Gestão, banco de 244 min e certificação pelo Code e pelo opus [nao verificado]. [Escopo e retornos](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:20) · [Comandos](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:32)
 
-## 10/12 15:42 · sessao ac9f35eeda6f · PAR-PELO-TURNO · construtor · origem=Code
-
-A guarda do 12x36 na c21 passou nos dois RED7 com **0 HE e 0 indenização**. A mudança ficou na guarda autorizada da c20, linha 3093. Sem commit. [motor_calculo_v2.py:3093](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/motor_calculo_v2.py:3093) · [r.md:24](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:24) [nao verificado]
-
-- **RED-CERTO.** Na c20, as asserções falharam com 60 min no motor e 1 h no DiaPago. O mutante removeu `piso_sem_lastro` e restaurou `if duracao > 360:`. As duas falhas reapareceram pelos mesmos valores. [r.md:13](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:13)
-- **Controle.** O 12x36 com um único par e os casos de pausa na cauda mantiveram 60 min de indenização e 0 HE. A sonda local passou 23 testes com dublês. [r.md:8](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:8) · [r.md:19](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:19) [nao verificado]
-
-A suíte Django parou no import de `django.core`. Suíte oficial, certificação pelo Code e verificação pelo opus [nao verificado]. [r.md:20](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:20) [nao verificado]
-
-_11404 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11405 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
