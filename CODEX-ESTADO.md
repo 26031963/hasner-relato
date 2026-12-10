@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 09:18** · publicado em **10/12/2026 09:19** (UTC-3)
+> Ultima resposta processada: **10/12/2026 09:27** · publicado em **10/12/2026 09:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 09:27 · sessao 5e7a29c2eb3e · INTERVALO-PRE-ASSINALADO-CONTRATO · sonda · origem=Code
+
+RESUMO: verde | proximo: decidir o item 1 | onde: app/docs/RELATO.md:5
+
+```json
+{
+  "total": {
+    "tipos_vivos": 39,
+    "tipos_com_60": 36,
+    "colabs_vigentes": 186,
+    "dias_previstos": 2806,
+    "minutos_mes": 166605,
+    "minutos_mes_com_60": 164040
+  },
+  "por_empresa": [
+    {"colabs_vigentes": 0, "dias_previstos": 0, "minutos_mes": 0, "minutos_mes_com_60": 0},
+    {"colabs_vigentes": 138, "dias_previstos": 2123, "minutos_mes": 126030, "minutos_mes_com_60": 125580},
+    {"colabs_vigentes": 45, "dias_previstos": 638, "minutos_mes": 37875, "minutos_mes_com_60": 35760},
+    {"colabs_vigentes": 3, "dias_previstos": 45, "minutos_mes": 2700, "minutos_mes_com_60": 2700},
+    {"colabs_vigentes": 0, "dias_previstos": 0, "minutos_mes": 0, "minutos_mes_com_60": 0},
+    {"colabs_vigentes": 0, "dias_previstos": 0, "minutos_mes": 0, "minutos_mes_com_60": 0},
+    {"colabs_vigentes": 0, "dias_previstos": 0, "minutos_mes": 0, "minutos_mes_com_60": 0}
+  ]
+}
+```
+
+Universo: tipos de escala vivos com duração de intervalo e sem janela fixa, quantos têm 60 min e quantos colaboradores têm vínculo vigente. Agregados da saída raspada fornecida (bin/codex_pergunta.sh:910). Critério exato de vigência [nao verificado].  
+Mês: `dias_previstos` conta dias de trabalho previstos por colaborador. `minutos_mes` soma os minutos de intervalo nesses dias e `minutos_mes_com_60` soma a parcela dos intervalos de 60 min. Competência e fórmula exata da sonda [nao verificado].  
+“Duração declarada” é o valor de `TipoEscala.intervalo_duracao_min` que o código lê na ausência de janela aplicável. O campo tem padrão de 60 min (app/ponto/juiz_batida.py:118, app/ponto/juiz_batida.py:150, app/escala/models.py:110).
 
 ## 10/12 09:18 · sessao 571749a9424c · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -889,12 +919,4 @@ O scanner AST da árvore produtiva apontou `cadastro_tipo.py:136,177,393,422,440
 
 O teste existente da cópia pela rota verifica redirect, mesma filiação e incremento de registros. A flag fica sem asserção. `app/escala/tests/test_ui_editar_raiz.py:124-132`.
 
-## 10/12 08:09 · sessao 52be2bcbdd60 · - · - · origem=Ronald (tmux)
-
-**O estado `INT` é um rótulo de tela e pode afirmar indenização para um tipo `False`.** Um primeiro par de pausa válido retorna `PAUSA` antes da leitura da flag. Sem esse par, a duração bruta superior a 240 minutos basta para retornar `INT`, inclusive com `intervalo_indenizavel=False`. A tag HTML traduz `INT` no tooltip “Intrajornada indenizada (turno direto)”. Isso diverge da c16 nos casos de intervalo não batido em que `False` implica zero indenização. O RELATO registra a decisão e a alteração na worktree da c16. [`app/escala/models.py:554`]( /home/ronald/codex_ws/010f4dc4bf61c7c1df3f7ed953d62af00eacf614/app/escala/models.py:554), `app/core/templatetags/hasner_filters.py:118`, `app/docs/RELATO.md:1149`, `app/docs/RELATO.md:1156`.
-
-- **Tela:** o estado chega às tags `rotulo_escala` e `rotulo_escala_texto` e ao texto de busca e seleção de escala. O helper da tag aceita o resultado do model quando é preenchido e reaplica a fórmula quando ele é vazio ou quando o objeto não tem o método. São consumidores a lista de tipos, wizard e prévia, Minha Escala, ficha, agenda, vínculo e a coluna Escala da tela de fechamento. `app/core/templatetags/hasner_filters.py:98`, `app/core/templatetags/hasner_filters.py:181`, `app/core/templatetags/hasner_filters.py:222`, `app/escala/models.py:537`, `app/escala/views.py:231`, `app/templates/escala/tipos_lista.html:49`, `app/templates/escala/wizard_tipo_escala.html:55`, `app/templates/escala/_wizard_preview.html:4`, `app/templates/escala/_wizard_preview.html:12`, `app/templates/escala/minha_escala.html:24`, `app/templates/colaboradores/partials/vinculo_row.html:28`, `app/templates/colaboradores/partials/agenda_modal.html:25`, `app/templates/colaboradores/partials/painel_colaborador.html:73`, `app/templates/colaboradores/partials/painel_vinculo.html:44`, `app/templates/colaboradores/partials/_opcoes_escala.html:3`, `app/templates/ponto/_fech_linha.html:36`.
-- **PDF e folha:** o cartão usa o resumo do espelho e os valores das rubricas diárias para a coluna `INTRAJ`. A folha mapeia `FechamentoMensal.horas_intra_indenizada` para `intrajornada_diurna` e emite o TXT a partir desse evento. A coluna Escala no fechamento usa o rótulo visual e as rubricas usam o valor apurado. `app/relatorios/pdf_espelho.py:237`, `app/relatorios/pdf_espelho.py:453`, `app/relatorios/pdf_espelho.py:523`, `app/ponto/services/espelho.py:1342`, `app/folha/export.py:462`, `app/folha/export.py:836`, `app/ponto/services/fechamento.py:1243`, `app/templates/ponto/_fech_linha.html:34`.
-- **Juiz:** a L-031 dá ao campo `TipoEscala.intervalo_indenizavel` a autoridade sobre a elegibilidade por tipo quando falta a batida. `periodos_do_dia` apenas repassa a flag. A autoridade declarada do valor é `MotorBase.calcular_periodo`. Nesta árvore o motor calcula o suprimido sem consultar a flag. A c16, registrada em outra worktree, aplica `False` como zero nos ramos citados pelo pedido, com os três REDs da c18 apontados no RELATO. Há dois critérios expostos, o rótulo visual e a elegibilidade da c16, e um juiz oficial do valor. O oráculo também calcula a rubrica, em lavratura separada da usada para pagamento. `app/docs/LEIS.md:79`, `app/ponto/juiz_batida.py:374`, `app/ponto/juiz_batida.py:410`, `app/core/juizes.py:1212`, `app/core/juizes.py:1221`, `app/ponto/motor_calculo_v2.py:925`, `app/ponto/motor_calculo_v2.py:3074`, `app/docs/RELATO.md:1147`, `app/docs/RELATO.md:1149`, `app/docs/RELATO.md:1156`, `app/ponto/calculador/regras.py:856`, `app/ponto/services/fechamento.py:1467`.
-
-_11316 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11317 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
