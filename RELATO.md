@@ -1,6 +1,6 @@
 PAREI: censo-PAR-PELO-TURNO | espera Codex
 
-PAREI: ORACULO-E6-43-DEFEITOS congelada (QUATRO-1012-1247 item 3) | espera Ronald -- (14:44) corte pedido na PERGUNTA DE DESENHO abaixo: o oraculo R1 passa a ler o que (regra escrita / casos da bateria) em vez do espelho? mapa do R1 independente entregue em logs/ORACULO-E6-43-DEFEITOS/mapa_oraculo_q4/r.md:1
+RESPONDIDA por TUDO-ANDA-1012-1745 (17:45; construtor_c18 em curso, oraculo R1 le a regra escrita e os casos da bateria): antes: PAREI: ORACULO-E6-43-DEFEITOS congelada (QUATRO-1012-1247 item 3) | espera Ronald -- (14:44) corte pedido na PERGUNTA DE DESENHO abaixo: o oraculo R1 passa a ler o que (regra escrita / casos da bateria) em vez do espelho? mapa do R1 independente entregue em logs/ORACULO-E6-43-DEFEITOS/mapa_oraculo_q4/r.md:1
 RESPONDIDA por CUSTO-E-2425-1550 item 2 (15:51): ! INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c29 PEDE ! :2425 (pontualidade compartilhada Comercial/12x36 le o dia civil; caso Comercial: dia civil 0 min de atraso, dia do turno exige 40) | espera Ronald -- (15:38) linha nova fora do V3 e da RESPOSTAS-1012-1537; c30 segue com o resto
 RESPONDIDA por LEI-DO-DIA-NO-COMBOIO-1012-1638 (16:38): PAREI: CUSTO-DE-COORDENACAO-TURNOS-1012-0235 recibo | espera Ronald -- (15:55) porta B3-MERGE exige APROVA-DIFF em logs/<OBRA>/final/; opus final NOVO i7 APROVA guardado=4736c8ff... (subagents/agent-a0a1d43a7055b5bd5.jsonl:49); verificador nao grava e a sessao so transcreve com aval (precedente laudo_porta_a, TRES-ESCONDIDAS-1012-1115 item 2): pedido = aval para transcrever o handback literal em final/laudo_i7.md e relancar pouso_i7
 RESPONDIDA por LEI-DO-C9-NO-COMBOIO-1012-1657 (16:56): PAREI: ! PAR-PELO-TURNO c23 C9 e relato bruto fora da lei do dia | espera Ronald -- (16:50) commit 2a09f1f57 B-I28 verde na sonda pelo juiz do dia; FORA da lei (nao e leitura de data civil, e troca da FONTE do sinal C9): ata motor :737-742, 12x36 :3112-3115, Partido :3367-3369, Comercial :3568-3572 (selo indice privado test_selo_par_pelo_turno_escopo_e_camada:58-71 vermelho, 8 achados) e 2a linha bruta de 43 min do B-I28 (guarda de publicacao da cauda :1948-1950); logs/PAR-PELO-TURNO/construtor_c23/r_codex_na_copia.md
@@ -1281,6 +1281,13 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 17:35 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c36/r.rc (17:35 rc=2): PRE_CHECK achou o __pycache__ que o py_compile da sessao deixou na copia; apagado, c36 relancado
 - 17:41 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c21/r.rc (17:35 rc=0): Codex resolveu os 4 conflitos em tres vias na copia; merge da main refeito em copia nova (wt-...-integra-173724, main 3a19d37ec <- obra 3b1f4a4e9), diff -rq copia x integracao = 0 fora de bin/.claude (lado main); commit recusado pela B3-MERGE (migration 0079, digest 583721e2...) -> merge fica staged ate o APROVA-DIFF do opus final; sombra_c21 (DIFF de frota, folha_c21_sessao.sh) e inteira_c21 lancadas
 - 17:44 aval DESENHO-ATELA-1012-1742 recebido: autoridade = lampada lavrada (marcos.lampada_da_ponta); lastro._lastro_da_ponta, ramo sem_par e _lamps passam a le-la | DESPACHO DESENHO-ATELA-1012-1742: RED + cura + censo + mutantes -> Codex construtor_c25 (wt 055959, base 09785e07d) | integracao com a main (2 conflitos: disputa_emissao.py, escala/utils.py) -> Codex volta propria depois | opus final -> verificador | CADEIA-DO-CONTRATO-20 na vaga seguinte ao pouso
+- 17:45 aval TUDO-ANDA-1012-1745 recebido: construcao em paralelo em copia propria, so o pouso respeita a ordem e o arquivo comum; ORACULO descongela (contrato novo L-114), TOLERANCIA constroi ja, CADEIA na 1a vaga apos ATELA
+- 17:46 DESPACHO TUDO-ANDA-1012-1745: ORACULO-E6-43-DEFEITOS construtor_c18 -> Codex (wt-codex-oraculo-e6-43-defeitos-174316, pid 1468174) | TOLERANCIA-SEM-LEITOR construtor_c1 -> Codex (wt-codex-tolerancia-sem-leitor-174316, pid 1478715) | PAREI-ESTACIONA c2 -> opus (petrea)
+- 17:44 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c36/r.rc (17:44 rc=0): casos 1-2 integracao curados no duble e no apoio (51 C.1 OK, catraca 43, contrato 10, ruff 0, M1-M4 morrem); caso 3 base da main [nao verificado]; commit 2f3ae5bd2; inteira_c36 lancada pista3
+- 17:47 TOLERANCIA-SEM-LEITOR c1: 1a volta recusada pelo DISJUNTOR CENSO (wrapper_recusa_censo_1746.out); brief logs/TOLERANCIA-SEM-LEITOR/DOSSIE/brief_c1.md montado dos censos Codex c1/c2 (secoes 1,2,9 e 4); censo fechado; relancado
+- 17:49 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO diff_frota_c21/folha_c21.hDvqVA/hoje.rc (17:45 rc=0): parcial do sombra_c21 (grupos=14, hash_09 antes=depois 24f392fe); o rc do sombra_c21 decide
+- 17:49 colhido PAREI-ESTACIONA-SO-A-OBRA c2 (agente opus, 17:49): verde na wt-opus-parei-estaciona-c2 (28 selos rc 0; RED e M1-M3 morrem); test_handoff_sessao vermelho so na wt; test_claude_md_regras_preservadas JA vermelho no HEAD (8d6056b0) -> verificar e cura antes do pouso
+- 17:50 OBRAS PARADAS (TUDO-ANDA item 4): PAR-PELO-TURNO c25 -- decisao Ronald sobre anexo x censo | AVAL-CONFERIDO-NO-CENSO -- ! Ronald para o recibo do merge | CADEIA-DO-CONTRATO-20 -- pouso da ATELA | FOLHA -- sombra_c21 + inteira_c21 + opus final (APROVA-DIFF) | INTERVALO -- inteira_c36, depois sombra :2599 e opus final
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
@@ -6580,6 +6587,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 17:47:27 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:0ae3de283e (47 car., na trilha privada)
+
+**10/12 17:45:59 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:0ae3de283e (47 car., na trilha privada)
 
 **10/12 17:24:33 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:de6ab7a400 (40 car., na trilha privada)
 
