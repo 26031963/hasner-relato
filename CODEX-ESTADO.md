@@ -1,7 +1,60 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 14:33** · publicado em **10/12/2026 14:35** (UTC-3)
+> Ultima resposta processada: **10/12/2026 14:40** · publicado em **10/12/2026 14:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 14:40 · sessao 2ce5e45d2f9b · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · construtor · origem=Code
+
+RESUMO: bloqueia 2 | proximo: salvar r.md e finalizar o commit em ambiente autorizado | onde: bin/rito.py:86
+
+Mantive `estado prova` para a sessão receber os comandos de pendências e painel na saída e na prova, com execução direta pela sessão. [bin/rito.py:86](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/bin/rito.py:86)
+
+- **RED em `aef8c4c1a`** — `bash bin/tests/test_rito.sh` saiu com rc 1, sete testes e duas falhas. O AST encontrou a consulta de vagas e o subprocesso de `rc_sem_colher`. Os executáveis falsos registraram `python3 bin/rc_sem_colher.py --resumo` e o `git cat-file` das vagas. [bin/tests/test_rito.sh:160](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/bin/tests/test_rito.sh:160) [bin/tests/test_rito.sh:207](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/bin/tests/test_rito.sh:207)
+- **Cura** — rc 0, sete testes passaram. O caso de comportamento verificou os comandos impressos e zero chamadas registradas. [bin/tests/test_rito.sh:223](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/bin/tests/test_rito.sh:223) [nao verificado]
+- **Mutante** — reinseri `subprocess.run([sys.executable, 'bin/rc_sem_colher.py', '--resumo'], cwd=_raiz)` no início de `estado`. O selo saiu com rc 1 e os dois casos falharam. Removida a mutação, os sete testes voltaram a passar. [bin/rito.py:86](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/bin/rito.py:86) [bin/tests/test_rito.sh:191](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/bin/tests/test_rito.sh:191) [bin/tests/test_rito.sh:223](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/bin/tests/test_rito.sh:223) [nao verificado]
+
+O registro fica nesta resposta porque a lista de arquivos graváveis da obra exclui `r.md`. O diff ficou na worktree, sem stage nem commit. `git rev-parse --git-path index` apontou para `/home/ronald/saas-hasner/.git/worktrees/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/index`, na árvore viva. Hook de commit [nao verificado]. [nao verificado]
+
+```text
+OBRA: CUSTO-DE-COORDENACAO-TURNOS-1012-0235
+LEI-AKITA: origem=bin/rito.py::estado, testemunha=bin/rc_sem_colher.py e vercodex lidos pela sessao, RED=bin/tests/test_rito.sh::test_rito_sem_subprocess_de_consulta, quem-mais-le=bin/disjuntor.py::polling_nega/_alvos_de_consulta, ~/.local/bin/vercodex:165, bin/rc_sem_colher.py, juizes novos=0, padrao=n/a (instrumento)
+```
+
+## 10/12 14:38 · sessao 48f7b91d9477 · VERMELHO-DE-BASE-0612-2210 · leitura · origem=Code
+
+RESUMO: achado | bloqueia 1 | proximo: fixar a ordem dos eventos CDP no RED e corrigir a decisão de loader | onde: app/core/tests/smoke_feriado_chromium.js:68
+
+**1. Harness e diferença em relação a `57bd90790`**
+
+A ausência importa `CHROMIUM_JS` do smoke de feriado e executa o mesmo `smoke_feriado_chromium.js`. A chamada da ausência passa a URL da lista como `urlRecarga`. A chamada de `_mede` no teste de feriado passa, quando necessário, o arquivo de respostas, sem o argumento de recarga. A proteção em questão fica no JS compartilhado e a ausência já entra pelo ramo de recarga. `app/core/tests/test_smoke_clique_ausencia_efeito.py:18,152–168`; `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:34,561–571`; `app/core/tests/smoke_feriado_chromium.js:10,226–232`.
+
+Na cópia, `responde` reconhece o `GET` local de tipo `Other` cujo caminho termina em `/static/favicon.ico`, inclusive o caminho do anexo. Para esse pedido, guarda o loader do frame principal mesmo quando o GET da recarga já foi pausado. Essa é a diferença registrada para `57bd90790`. O diff Git do merge e a identidade do JS executado na f2c1 ficam **[nao verificado]**. `app/core/tests/smoke_feriado_chromium.js:181–202`; `app/docs/BACKLOG.md:2864`.
+
+**2. Como a ordem dos eventos pode tornar o erro fatal**
+
+O anexo mostra o `Invalid InterceptionId.` no `Fetch.fulfillRequest` do favicon. No JS, `confirmaInterceptacao` põe essa rejeição auxiliar em espera. Ao fim da leitura do pipe, `reavalia` usa o loader de `Network` se já estiver disponível e, caso contrário, usa o loader capturado na pausa. Se esse valor divergir do loader anterior à recarga, ou se o frame divergir, o driver publica a falha. Se loader e frame coincidirem, a rejeição só é descartada com cancelamento do mesmo pedido ou, sem `networkId`, com a troca confirmada de documento. Se continuar pendente até o prazo, também vira falha. O Python recebe `motivo` e falha na linha 168, antes de conferir efeito, chips e painel. `trecho_falha.txt:1`; `app/core/tests/smoke_feriado_chromium.js:43–55,62–85,88–109,115–132,242–248`; `app/core/tests/test_smoke_clique_ausencia_efeito.py:165–182`.
+
+A ordem dos eventos muda o resultado. Em memória, com o JS da cópia, fazer `Page.frameNavigated` chegar antes da pausa do favicon e o erro chegar antes do `Network.requestWillBeSent` correspondente produziu a mesma assinatura. O driver usou o loader novo capturado na pausa e encerrou antes que o evento de rede pudesse atribuir o pedido ao loader antigo. O recorte verde e a inteira vermelha são compatíveis com essa corrida. **[nao verificado]** qual ramo disparou na f2c1 e se carga, ordem entre testes ou outro fator alterou a sequência real. `app/core/tests/smoke_feriado_chromium.js:62–76,115–146,181–193`; `app/docs/RELATO.md:1170,1180`; `trecho_falha.txt:1`.
+
+**3. Censo por `Fetch.fulfillRequest` e `requestPaused`**
+
+O grep na cópia encontrou um único driver que recebe a pausa e envia o comando ao Chromium real. Os outros quatro arquivos de código encontrados implementam ou exercitam transportes simulados. Outros drivers com a mesma forma encontrados no censo: **0**. `app/core/tests/smoke_feriado_chromium.js:18–23,135–142,195–214`; `app/core/tests/chromium_cdp_de_teste.py:24,70–97`; `app/core/tests/test_smoke_chromium_interceptacao.py:49–54,142–162`; `app/core/tests/test_smoke_feriado_encerramento.py:38,95–107`; `app/core/tests/test_smoke_feriado_chromium_encerramento.py:283,311–331`.
+
+**4. Cura na origem e RED determinístico**
+
+Em `reavalia`, quando houver `networkId`, espere o loader do registro `Network` antes de decidir a qual documento pertence a rejeição. Use `loaderAoPausar` para essa decisão quando o pedido vier sem `networkId`. Preserve a exigência de cancelamento correlacionado para o pedido com ID de rede e o diagnóstico no prazo. Na simulação em memória, essa mudança recuperou a medição da recarga e manteve fatais os controles de loader novo confirmado e de GET principal rejeitado. `app/core/tests/smoke_feriado_chromium.js:62–85,95–109,144–146,188–193,242–248`.
+
+Acrescente o caso ao transporte de `test_smoke_chromium_interceptacao.py`. O RED existente pausa o favicon **sem** `networkId`, antes de entregar a troca de documento. No novo caso, aceite o GET e entregue o documento novo. Pause o favicon com `networkId`, mas entregue o `Invalid InterceptionId.` em uma leitura própria, antes de `Network.requestWillBeSent`. Na leitura seguinte, entregue o loader antigo e `Network.loadingFailed(canceled=true)` para aquele mesmo ID, seguidos da medição nova. Exija um único veredito com `pronto: true` e sem `motivo`. Essa sequência falhou no JS da cópia e passou com a mudança em memória. A execução com Chromium real e a inteira após a cura seguem **[nao verificado]**. `app/core/tests/test_smoke_chromium_interceptacao.py:37–39,49–66,100–106,123–135,195–214`; `app/core/tests/smoke_feriado_chromium.js:43–50,62–85,115–132`.
+
+## 10/12 14:37 · sessao 2a3514db2d35 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+A c27 corrige a origem de 19 ocorrências da c26. Em 17 casos, a asserção de conservação agora inclui a pausa descontada pela L-032. No lote, o dublê passou a fornecer os minutos noturnos de relógio. No feriado, a fixture declara pausa zero no DNA do dia e preserva os 60 minutos no tipo. A triagem por teste está no [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:3). [nao verificado]
+
+**Três falhas aguardam aval.** Nos dois testes R7, a sonda isolada reproduziu 60 minutos de HE50 ao comparar 720 de base com 660 de previsto. No selo do Partido, o bloco de desconto por duração da c25 explica toda a diferença de hash. Os dois sítios do motor e o selo ficaram intactos. [Limite da HE](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/motor_calculo_v2.py:2032) · [Bloco do Partido](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/motor_calculo_v2.py:3328) [nao verificado]
+
+**Recorte:** os cinco módulos pararam antes da execução por falta de `django.core`. Resultado integrado [nao verificado]. Nas sondas isoladas, retirar a pausa das duas somas reproduziu 17 falhas por 60 minutos, retirar o campo do dublê reproduziu `AttributeError`, e trocar o DNA do feriado para `intervalo_livre=True` reduziu a dobra de 540 para 480 minutos. [Recorte e mutantes](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:45)
+
+A entrega ficou no diff da cópia, sem commit pela proibição expressa no brief. A mensagem LEI-AKITA está no [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:67). [nao verificado]
 
 ## 10/12 14:33 · sessao 032f8650716e · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -332,45 +385,4 @@ RESUMO: bloqueia 3 | proximo: levar a guarda ao escritor da foto, unificar o uni
 
 Para o apply de frota em aberta, a sessão precisa provar **snapshot de reversão anterior por colaborador em `logs/`**, **hash antes/depois da 09 exportada por empresa**, e **prova da frota inteira no mesmo marco do RELATO**. A prova precisa reconciliar universo, processados, recusados e faltantes e mostrar o movimento por colaborador e rubrica. `NOVO − GRAVADO` é o que o apply escreve. O DIFF atual registra deltas em log e só agrega quem tem HOJE e NOVO. Para provar também a foto e os carimbos da 09, compare as linhas completas de `FechamentoMensal`, `DiaPago` e `FolgaDia` do escopo, além do TXT vigente. A regra local prevê, para o fluxo rotineiro do Espelho Online, lista no ato para a Pauta DP e volta por `git revert`. Reversão, frota, Pauta DP, igualdade antes/depois e produção estão [nao verificado]. `.claude/skills/dinheiro-e-exportacao/SKILL.md:20-39`, `app/ponto/services/diff_frota.py:7-12,124-135,148-167`, `app/ponto/management/commands/lavrar_dias_pagos.py:54-80`, `app/ponto/tests/test_folha_online_defasagem.py:114-118,395-421`, `app/escala/folgas.py:194-213`.
 
-## 10/12 12:51 · sessao c5633abb0547 · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | proximo: devolver a divergencia ao chat e conferir D3_OK da sonda antes do opus final | onde: logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/medida_d3_v3/r.md:1
-
-O bloqueio é da **ATELA**. O `rc=0` das 12:18 fechou a revisão do script. A sonda de impacto na sombra foi lançada às 12:21 e tem recibo próprio. O registro do QUATRO condiciona a execução dos quatro itens ao resumo verde. `app/docs/RELATO.md:1171` no hash auditado, `app/docs/RELATO.md:1162` no commit posterior `12ae66773`.
-
-Conferi o código no hash `6a9f0ea8f194710f1a7acd6c567857e0f7900785` e os logs no repositório vivo. Entrego o resultado no chat conforme a regra de somente leitura. O literal do QUATRO consta no registro posterior e substitui o CUSTO-DESENHO. O texto separado do PAR-E-ORACULO está [nao verificado]. `logs/CUSTO-DE-COORDENACAO-TURNOS-1012-0235/verif_aval_1247/lanca.sh:1`, `logs/CUSTO-DE-COORDENACAO-TURNOS-1012-0235/verif_aval_1247/q.md:14`, `app/docs/PROMPTS.md:3658` em `12ae66773`.
-
-**a. CUSTO item 1 — CONFERE a opção (b).** A lei citada manda seguir pelo caminho anterior em `LIMITE`, sem esperar nem repetir a chamada. **DIVERGE** atribuir a chamada direta só a essa lei. A escolha da sessão como chamadora também se apoia no `ANEXO-ENXUTO`, que julga a invocação visível. O desenho preserva a espera única de até cinco minutos pelo veredito de `rc_sem_colher`, a regra de polling e a saída curta com `rc` e motivo. Encapsular consultas repetidas em `rito.py estado` tiraria essas consultas da vista do disjuntor. `bin/codex_pergunta.sh:28–32`, `bin/disjuntor.py:2735–2744,3459–3527,3573–3578`, `CLAUDE.md:196–213`, `app/docs/RELATO.md:2,1432`.
-
-**b. CUSTO item 3 — CONFERE.** A cláusula vigente desde 04/12 às 00:45 reserva ao Opus a construção e o carimbo final do diff pétreo. O construtor abre em cópia `wt-*`. `fechada()` inclui selo de `bin/tests/` cujo texto na cópia ou na base nomeia `codex_pergunta.sh` inteiro. Um selo novo ainda ausente, listado sozinho, não abre o construtor Opus. `CLAUDE.md:191–193,239–249`, `bin/codex_pergunta.sh:293–302,347–357`.
-
-**c. Arquivos de impacto — CONFERE.** O hash contém `bin/suite_impacto_host.sh` e os dois selos `bin/tests/test_suite_impacto.sh` e `.py`. `suite_impacto_selos.py` está ausente do hash e aparece na candidata reprovada. O host atual percorre `test_*.sh`. A seleção pelos caminhos do diff é requisito da próxima volta. `bin/suite_impacto_host.sh:5–23`, `bin/tests/test_suite_impacto.sh:1–4`, `bin/tests/test_suite_impacto.py:59`, `app/docs/RELATO.md:1,3`, `logs/CUSTO-DE-COORDENACAO-TURNOS-1012-0235/verif_aval_1216/r.md:15`.
-
-**d. PAR-PELO-TURNO — CONFERE o desenho e as referências na candidata.** E3 **MOTOR PELO JUIZ** está escrita. SEIS-DECISOES item 1 exige C9 com juiz único. `_turnos_do_juiz` chama `ponto.turnos.turnos_de_batidas`, que usa o teto intrajornada de 3 h. `app/core/espelho_verdade.py:67–77`, `app/docs/BACKLOG.md:1508`, `app/docs/PROMPTS.md:3647`, `app/ponto/motor_calculo_v2.py:970–985`, `app/ponto/turnos.py:389,1177–1178,1544`.
-
-**DIVERGE como endereço no hash principal.** `_pares_c9` existe na candidata `2e0e451a4`, em `app/ponto/motor_calculo_v2.py:581`. Nela, o outro caminho publica o C9 do juiz em `app/ponto/services/fechamento.py:420–422`. O `!` de `:2196` identifica a constante da L‑084 na candidata, com a função em `:2198`. No hash auditado, a constante está em `:2184`, a função em `:2186` e `_pares_c9` está ausente. O achado B confirma o sítio do `!`, fora da lista de SEIS-DECISOES. O RELATO confirma DINHEIRO 1 a refazer antes do pouso. `app/ponto/motor_calculo_v2.py:578–582,2184–2202`, `app/docs/RELATO.md:7,1202`, `logs/PAR-PELO-TURNO/construtor_c17/r_construtor.md:9–11`.
-
-**e. ORACULO — CONFERE.** Os dois opus finais reprovaram como DESENHO, com a perda de independência do termômetro R1 em comum. A L‑114 define o papel e a cadência do termômetro. **DIVERGE** atribuir à L‑114 o congelamento na segunda reprovação. Congelar e pedir o mapa por Codex leitura são decisões do QUATRO. O laudo separado da segunda reprovação está [nao verificado]. `logs/ORACULO-E6-43-DEFEITOS/final/laudo_c8.md:1–3,9`, `logs/ORACULO-E6-43-DEFEITOS/PROXIMO.md:127–128`, `app/docs/RELATO.md:8`, `app/docs/LEIS.md:154`, `app/docs/PROMPTS.md:3658` em `12ae66773`.
-
-**f. ATELA — CONFERE o recibo e a dependência. DIVERGE “opus final já” com base nesse recibo.** `medida_d3_v3/r.rc` registra `rc=0 12:18:54`. O relatório manda rodar o lançador corrigido e conferir `D3_OK`. A execução na sombra exige a amostra da main e `D3_OK` da candidata. O resultado da candidata está [nao verificado]. O aval de 11:15 põe a sonda antes do opus final. O BACKLOG confirma a trava da CADEIA pela ATELA, e o RELATO confirma que o passo TIPO-NA-FONTE abre após o pouso dela. `logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/medida_d3_v3/r.rc:1`, `logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/medida_d3_v3/r.md:1,5`, `logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/sonda_d3_v3/lanca.sh:20–28`, `app/docs/PROMPTS.md:3651`, `app/docs/BACKLOG.md:1996`, `app/docs/RELATO.md:579,1171–1172`.
-
-**g. EXCECAO-DE-PARTIDA — CONFERE.** ECONOMIA-PRIMEIRO estende a exceção nominalmente aos itens 1 e 3 da CUSTO. Cada item tem opus final próprio e recibo transcrito pela sessão com `agent_id`. O aval de 12:07 reafirma esse escopo. `app/docs/PROMPTS.md:3651,3655–3656`.
-
-## 10/12 12:50 · sessao 0c583bcfba88 · - · - · origem=Ronald (tmux)
-
-**Prontidão permanece bloqueada pela ambiguidade do estado gravado.** Os três casos c13 cobrem foto guardada com carimbos nulos, foto guardada ausente e vencimento com foto existente. A autoridade K3 resolve esses casos diretamente. `app/core/juizes.py:181`, `app/folha/export.py:1212-1228`, `app/ponto/tests/test_folha_online_defasagem_c13.py:133-148`.
-
-O escritor atual pode gravar a foto nula com `derivado_em` válido quando a grade falha ou não há célula. Se um evento posterior fica sem lavra, vence `derivado_em`; a prontidão passa a tratar o mesmo registro como legado e lê a grade atual. Em memória, executei `prontidao` e `por_dia_da_grade` reais com 4 h trabalhadas gravadas e uma célula nova de 480/480 minutos. Antes da invalidação retornou `sem_foto`; depois, 100% e 8 h, mantendo 4 h gravadas. O vigia acusa vencimento pelo mesmo carimbo nulo. `app/ponto/services/fechamento.py:1320-1322,1364-1376,1396-1406,2030-2035,2073-2081,2244-2255`, `app/folha/export.py:1223-1228,1260-1283`, `app/ponto/services/dia_pago.py:406-444`.
-
-Na lista e no simulador gravado, a mesma foto passa pela mesma prontidão. Lista inicial e paginação compartilham o montador; faixa e ordenação usam o resultado de K3. Simulador `--lido` e cartão consultam a lavra destacada em abertas; na guardada, a leitura mensal retorna a linha gravada. Vigia da porta e retrato de DiaPago leem a grade e detectam divergência com o escalar, portanto a igualdade entre grade e escalar guardado permanece [nao verificado]. `app/ponto/views.py:1115,1183`, `app/ponto/services/fechamento_lista.py:90,116-135`, `app/folha/management/commands/simular_folha.py:72-90,124-131`, `app/ponto/services/fechamento.py:2133-2141`, `app/relatorios/cartao_pela_celula.py:55-70,110-115`, `app/folha/porta_export.py:128-151`, `app/ponto/services/dia_pago.py:504`.
-
-Reexecutei os 15 selos sem banco de c10 e E4B com resultado OK. Pago × devido mantém classificação, status e rubricas compartilhados; a lavra ordinária conserva carimbos quando idêntica; carimbos de aprovação e reabertura continuam passando pela guarda; E4B preserva o filtro de empresa no escritor e a prova específica. `app/folha/export.py:797-859,885-897`, `app/ponto/services/fechamento.py:1396-1406,1580-1638,1779-1784,2240-2255`, `app/ponto/tests/test_folha_online_defasagem_c10.py:123-242`, `app/chamados/services/foto_e4b.py:305-314`, `app/chamados/tests/test_e4b_foto_empresa.py:9`.
-
-## 10/12 12:50 · sessao aee7aa917600 · - · - · origem=Ronald (tmux)
-
-- **e. CONFERE.** Dois opus finais reprovaram DESENHO, com a perda de independência do termômetro R1 em comum. O c8 denunciou a leitura do juiz no item 5. O `verif_c15s` reencontrou o vício e o RELATO vincula expressamente a reprovação de `948396632` ao mesmo item. `logs/ORACULO-E6-43-DEFEITOS/final/laudo_c8.md:1`, `logs/ORACULO-E6-43-DEFEITOS/final/laudo_c8.md:9`, `logs/ORACULO-E6-43-DEFEITOS/verif_c15s/r.md:8`, `logs/ORACULO-E6-43-DEFEITOS/PROXIMO.md:127`, `app/docs/RELATO.md:8`. Laudo separado da segunda reprovação [nao verificado].
-- **e. DIVERGE se atribuir o congelamento à L-114.** A lei define R1 como termômetro obrigatório e reserva o certificado à bateria. O estado anterior era espera de DESENHO. Congelar e pedir o mapa de um oráculo independente são comandos do aval novo, registrado depois do hash auditado. `app/docs/LEIS.md:154`, `logs/ORACULO-E6-43-DEFEITOS/PROXIMO.md:128`, `app/docs/PROMPTS.md:3658` no clone vivo posterior.
-- **f. CONFERE o rc e a dependência.** `medida_d3_v3/r.rc` registra `rc=0 12:18:54`. A CADEIA aguarda a ATELA porque TIPO-NA-FONTE item 3 usa a porta da ata modificada pela ATELA. `logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/medida_d3_v3/r.rc:1`, `app/docs/BACKLOG.md:1996`, `app/docs/RELATO.md:579`, `app/docs/RELATO.md:599`.
-- **f. DIVERGE o opus final imediato com base nesse rc.** O rc é da revisão do script, cujo relatório manda rodar a sonda e conferir `D3_OK`. A sonda só foi lançada às 12:21 e tem rc próprio. O aval de 11:15 põe a medida na sombra antes do opus final. `logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/medida_d3_v3/r.md:1`, `logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/medida_d3_v3/r.md:5`, `logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/sonda_d3_v3/lanca.sh:20`, `app/docs/RELATO.md:1171`, `app/docs/PROMPTS.md:3651`. O clone vivo tinha amostra da main e início da c4. Resultado `D3_OK` da c24 [nao verificado]. `logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/sonda_d3_v3/main.log:5`, `logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/sonda_d3_v3/c4.log:1`.
-
-_11367 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11370 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
