@@ -1136,6 +1136,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 15:19 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c11/r.rc (15:16 rc=0) -- vermelho bloqueia 7: BOB pela L-032 = 106 trab/101 fora/0 HE (teste congela 166), oraculo noturno prorrogado 480x390, duracao com 2 leitores de cadastro, 8 pontos O280 alterados, G03 perdeu o controle, commit/DIFF [nao verificado] -> construtor_c12 Codex (wt 092125, anexo o laudo; O280 por conta da regra ponto a ponto).
 - 15:23 colhido ORACULO-E6-43-DEFEITOS inteira_c15/r.rc (15:23 rc=1): Ran 19781 FAILED 2 = Fatia2RegistroTest (base) + core.tests.test_smoke_clique_ausencia_efeito atestado_como_falta, Chromium Fetch.fulfillRequest (classe FLAKE-SMOKE-CHROMIUM, 10 inteiras com a assinatura); o diff nao toca template/static/ausencia -> modulo isolado flake_c15 na mesma wt (precedente flake_c2).
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
+- 03:31 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 construtor_o9/test_disjuntor.rc (03:30 rc=124): selo com MemoryMax=3G travou 900 s no mesmo ponto do OOM (fase de mutantes depois de 'b3_v4 falhas: []') -- ACHADO, nao verde; o9 pediu autopsia (mut_* vivo, memory.events, mesmo selo na base b601917a4)
+- 03:15 aval RETOMA-POS-QUEDA-TMUX-1012-0312 (SUBSTITUI o 0308) recebido: QUEDA por OOM GLOBAL 02:59:35 -- culpado = python3 do selo bin/tests/test_disjuntor.sh (fase de mutantes, depois de 'b3_v4 migra-ilegivel') no laco do construtor_o9 das 02:59:20 na wt-aval-conferido-no-censo; juiz rc_sem_colher.py medido inocente (maxrss 46 MB); o9 avisado: selo so com systemd-run MemoryMax=3G; cerca de memoria (user-1001.slice MemoryHigh=10G MemoryMax=11G, Ronald 03:11) registrada em INFRA.md e skill infra-operacional; o9 rodando, espera rearmada
 - 03:09 aval RETOMA-POS-QUEDA-TMUX-1012-0308 recebido: QUEDA da sessao tmux 03:0x matou construtor_o9 (AVAL-CONFERIDO) e a espera unica; o9 deixou na wt +21 linhas so de texto em bin/disjuntor.py sem commit, ruff rc=0 02:59, test_disjuntor.log parcial sem rc, sem entrega.rc; o9 RETOMADO pelo proprio transcript (mesmo escopo AVAL-CONFERIDO-ESCOPO-1012-0300), espera unica rearmada
 - 02:57 aval AVAL-CONFERIDO-ESCOPO-1012-0300 recebido (literal em PROMPTS.md): responde a pergunta do b3 AVAL-CONFERIDO-NO-CENSO-0712-1345 -- #G:censo do wrapper NAO cabe (L-004), vai como 1a fatia do item 4 da CUSTO-DE-COORDENACAO-TURNOS-1012-0235; topo marcado RESPONDIDA por AVAL-CONFERIDO-ESCOPO-1012-0300
 - 02:57 DESPACHO AVAL-CONFERIDO-ESCOPO-1012-0300: construtor_o9 opus na wt-aval-conferido-no-censo (bin/disjuntor.py petrea: docstring de _censo_nega com TODOS os chamadores, inclusive codex_pergunta.sh #G:censo, + quem-mais-le do commit; nada muda no que o censo nega; codex_pergunta.sh intocado) -> selos -> opus final o9 novo sobre a arvore nova | Codex 0 (LIMITE ate 04:27)
@@ -6126,6 +6128,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 03:14:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:96d29dac98 (598 car., na trilha privada)
 
 **10/12 03:12:15 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:0dd2d94a24 (623 car., na trilha privada)
 
