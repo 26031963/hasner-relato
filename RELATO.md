@@ -1141,6 +1141,7 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 15:19 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c11/r.rc (15:16 rc=0) -- vermelho bloqueia 7: BOB pela L-032 = 106 trab/101 fora/0 HE (teste congela 166), oraculo noturno prorrogado 480x390, duracao com 2 leitores de cadastro, 8 pontos O280 alterados, G03 perdeu o controle, commit/DIFF [nao verificado] -> construtor_c12 Codex (wt 092125, anexo o laudo; O280 por conta da regra ponto a ponto).
 - 15:23 colhido ORACULO-E6-43-DEFEITOS inteira_c15/r.rc (15:23 rc=1): Ran 19781 FAILED 2 = Fatia2RegistroTest (base) + core.tests.test_smoke_clique_ausencia_efeito atestado_como_falta, Chromium Fetch.fulfillRequest (classe FLAKE-SMOKE-CHROMIUM, 10 inteiras com a assinatura); o diff nao toca template/static/ausencia -> modulo isolado flake_c15 na mesma wt (precedente flake_c2).
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
+- 04:55 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR construtor_c19/r.rc (04:52 rc=0): RESUMO bloqueia 1 = medida da retencao por colaborador com foto raspada (folha/export.py:1273), vai ao verificador e opus; 3 bloqueios do verif_c18s curados com RED e mutantes; commit 6b991ee29 na wt; inteira_c19 na pista3 job 1210045443_6b991ee2; vaga livre: ordem toda travada (linha 04:50)
 - 04:50 colhido PAR-PELO-TURNO construtor_c14/r.rc (04:40 rc=0): cura em MotorBase._saida_efetiva dentro de motor:1935-1947 (PAR-CLASSE19), catraca 72->71->72; commit 7073e820f na wt; inteira_c14 na pista job 1210044619_7073e820
 - 04:50 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c12/r.rc (04:42 rc=0): RESUMO achado (2 lei no topo, 9 DECIDIDO PELA LEI L-032 contestaveis no O280); motor 2083-2151/3128/3600 sob o ! motor so nela (PROMPTS.md:2900); commit b4128159c na wt; inteira_c12 na pista job 1210044903_b4128159
 - 04:50 colhido ORACULO-E6-43-DEFEITOS construtor_c16/r.rc (04:45 rc=0): RESUMO bloqueia 1 = lei no topo (2a pausa fixa sem par); so boletim, 0 codigo; obra segue travada por lei, item 4 DESENHO reservado
@@ -6165,6 +6166,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 04:55:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b7b11e3dc2 (435 car., na trilha privada)
 
 **10/12 04:36:33 disjuntor (NEGOU CENSO)** -- agente principal -- Agent general-purpose -- alvo sha1:af792d34db (48 car., na trilha privada)
 
