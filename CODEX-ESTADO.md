@@ -1,7 +1,494 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 12:03** · publicado em **10/12/2026 12:06** (UTC-3)
+> Ultima resposta processada: **10/12/2026 12:19** · publicado em **10/12/2026 12:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 12:19 · sessao 037651aae5dd · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · verificador · origem=Code
+
+RESUMO: achado 3 | proximo: usar a clausula de 04/12, preservar a espera unica e conferir a selecao no diff do item 3 | onde: CLAUDE.md:239
+
+**A. Confirmado.** `CODE-CHAMA-CODEX-LIMITE` manda seguir pelo caminho anterior, via Sonnet, sem esperar a janela abrir e sem repetir a chamada. O wrapper emite a mesma instrução ao sair com `motivo=LIMITE`. No construtor, o número `75` também serve para outros motivos, como `SEM_VAGA` e `PAUSADO`. `bin/codex_pergunta.sh:28–32`, `bin/codex_pergunta.sh:462–466`, `bin/codex_pergunta.sh:1151–1156`
+
+1. **B. A data citada é histórica.** O corte de **28/11 às 17:35** foi registrado como “opus so bin/ hooks kernel migration e verifica”. A lápide preserva a formulação antiga “bin/ e kernel so opus” e registra sua substituição. O WRAPPER-2 foi contratado em **29/11 às 00:25** e pousou em **29/11**. A redação vigente é de **04/12 às 00:45**. Ela reserva ao Opus a construção e o carimbo final completo do diff que toca a pétrea. Entrada correspondente em `app/docs/CORTES.md`: [nao verificado]. `app/docs/PROMPTS.md:3258`, `app/docs/PROMPTS.md:3282`, `app/docs/BACKLOG.md:2030`, `app/docs/LAPIDES.md:922–942`, `CLAUDE.md:239–249`
+
+   **O destino do selo está correto.** `fechada()` abrange os 12 caminhos e qualquer selo em `bin/tests/` cujo conteúdo na cópia **ou** na base case com o nome de um deles. Para arquivos Python, o nome do módulo sem `.py` também conta. Manter `codex_pergunta.sh` inteiro no selo e encaminhá-lo ao Opus aplica a cláusula vigente. `bin/codex_pergunta.sh:293–302`, `bin/codex_pergunta.sh:347–357`, `CLAUDE.md:242–248`
+
+2. **C. Dois arquivos existem no archive e um está ausente.** O executor está em `bin/suite_impacto_host.sh:1`. O selo está em `bin/tests/test_suite_impacto.sh:1` e chama `bin/tests/test_suite_impacto.py` na linha 4. `suite_impacto_selos.py` está ausente da árvore entregue e é citado na reprovação da candidata, que não pousou. O conteúdo desse arquivo na candidata e a confirmação do SHA via Git ficam [nao verificado]. `bin/tests/test_suite_impacto.sh:4`, `app/docs/RELATO.md:2`, `app/docs/RELATO.md:1170`
+
+3. **D. A chamada direta é compatível. Um laço com teto, por si só, é insuficiente.** A opção (b) está registrada na pergunta do opus final. A sessão continua sendo a chamadora, como prevê o contrato herdado, e o wrapper já é um script em `bin/`. A chamada direta fica visível ao `ANEXO-ENXUTO`, que julga a invocação no texto do comando. `app/docs/RELATO.md:1`, `app/docs/BACKLOG.md:2892`, `app/docs/RELATO.md:1407`, `app/docs/RELATO.md:1416`, `bin/disjuntor.py:2729–2744`, `bin/disjuntor.py:3591–3603`
+
+   A execução sem alterar o disjuntor exige preservar a espera única de até cinco minutos pelo veredito de `bin/rc_sem_colher.py` e a regra de polling. `espera_nega` e `polling_nega` examinam o comando recebido pelo hook. Se `rito.py estado` encapsular consultas repetidas, o detector não as enxerga. O contrato também exige preservar o `rc` e o motivo da falha na saída curta. `CLAUDE.md:196–213`, `bin/disjuntor.py:3459–3527`, `bin/disjuntor.py:3567–3578`, `app/docs/RELATO.md:1416`, `app/docs/PROMPTS.md:3640`
+
+**E. A cobertura dos três caminhos é requisito da próxima volta.** No archive, `suite_impacto_host.sh` percorre a bateria `test_*.sh` sem receber o diff. Se o selo pétreo for novo, ele sozinho não abre um `Agent` Opus enquanto estiver ausente da raiz que o hook lê. Há precedente escrito para a própria sessão Opus construir em cópia. Isso permite executar a divisão do aval pela porta vigente. `bin/suite_impacto.py:275–279`, `bin/suite_impacto_host.sh:5–23`, `CLAUDE.md:191–193`, `bin/disjuntor.py:3434–3455`, `app/docs/RELATO.md:7693`
+
+## 10/12 12:18 · sessao d53c342ebf79 · ATELA-PERGUNTA-PROPRIA-SEM-PAR · leitura · origem=Code
+
+RESUMO: achado 2 | proximo: rodar o lançador corrigido e conferir D3_OK | onde: medida_d3_v2.py:39-40
+
+- O detector original procura `protesto_da_ponta_sem_par`. Na cópia c4, o trecho correspondente usa a variável local `protesto_da_ponta`. A ausência de um símbolo alternativo na `main` ficou [nao verificado]. O lançador abaixo associa `D3_ARVORE=main` à chamada de `0c47e98b6` e `D3_ARVORE=c4` à de `09785e07d`. Ele inclui a atribuição no início de cada cópia do Python. O `sombra.sh` executa essa cópia dentro do container, onde a variável é definida antes da leitura pelo script. `medida_d3_v2.py:39`, `app/ponto/supra_juiz.py:342-365`, `lanca_v2.sh:5-8`, `lanca_v2.sh:16-19`, `bin/sombra.sh:615-624`
+- O rótulo `sombra/medida_d3v2_main` gera `logs/sombra/medida_d3v2_main.out` no host. Como `logs/sombra` é montado em `/sombra`, o Python lê `/sombra/medida_d3v2_main.out`. `lanca_v2.sh:16-17`, `bin/sombra.sh:81`, `bin/sombra.sh:190`, `bin/sombra.sh:618-624`
+- Resultado da rodada corrigida, incluindo `D3_OK` [nao verificado].
+
+### `medida_d3.py`
+
+```python
+# medida_d3.py — conteúdo para bin/sombra.sh --rodar.
+import ast
+import io
+import logging
+import os
+from collections import Counter, defaultdict
+from contextlib import redirect_stderr, redirect_stdout
+from datetime import datetime
+from pathlib import Path
+
+from django.db import DatabaseError, connection, transaction
+from django.db.models.signals import post_save, pre_save
+from django.utils import timezone
+from freezegun import freeze_time
+
+from chamados.juizes import dia_do_fato, pergunta_viva
+from chamados.models import (
+    ChamadoColaborador, DecisaoPergunta, DisputaSupervisao,
+    FollowupChamado, PerguntaDisputa,
+)
+from chamados.services.fio import UniversoMudouSobATrava
+from colaboradores.models import Empresa
+from colaboradores.services.calendario import (
+    STATUS_QUE_PEDEM_DECISAO, contexto_calendario,
+)
+from escala.models import CelulaDia, EventoCelula
+from folha.export import competencia_entregue
+from folha.models import ExportacaoDominio
+from inteligencia.models import MetricaSnapshot
+from ponto.janelas import janela_atual, janela_fechamento
+from ponto.management.commands.detectar_ausencias import Command as Emissor
+from ponto.management.commands.lavrar_dias_pagos import Command as LavraPagos
+from ponto.models import Batida, DiaPago, FechamentoMensal
+from ponto.services.cartorio import contadores, julgar_colab
+from ponto.services.dia_decidido import EM_ABERTO, PALAVRA
+from ponto.services.esmeril_espelho import CHAVE_LAVRA_DE_PROD
+
+AGORA = datetime.fromisoformat("2026-12-06T16:14:00-03:00")
+SAIDA_MAIN = Path("/sombra/medida_d3v2_main.out")
+MARCADOR = "D3_AMOSTRA "
+ERRO_EXPORTADA = "D3_ESCRITA_EXPORTADA"
+
+
+class ReverterMedida(Exception):
+    pass
+
+
+class MedidaIncompleta(Exception):
+    pass
+
+
+def proteger_exportadas(janelas, exportada):
+    ids = defaultdict(set)
+    for pk, cid, dia in CelulaDia.objects.values_list("pk", "colaborador_id", "data").iterator():
+        if exportada(cid, dia):
+            ids["celula"].add(pk)
+
+    perguntas = PerguntaDisputa.objects.values_list(
+        "pk", "colaborador_id", "data_evento", "celula_id", "chamado_destino_id",
+    )
+    for pk, cid, dia, celula_id, chamado_id in perguntas.iterator():
+        if celula_id in ids["celula"] or exportada(cid, dia):
+            ids["pergunta"].add(pk)
+            if chamado_id is not None:
+                ids["chamado"].add(chamado_id)
+
+    for chamado in ChamadoColaborador.objects.select_related("celula").iterator():
+        if exportada(chamado.colaborador_id, dia_do_fato(chamado, fortes=True)):
+            ids["chamado"].add(chamado.pk)
+
+    with connection.cursor() as cur:
+        cur.execute("""
+            CREATE TEMP TABLE d3_janela (
+                colaborador_id bigint, inicio date, fim date
+            ) ON COMMIT DROP [nao verificado]
+        """)
+        cur.executemany("INSERT INTO d3_janela VALUES (%s, %s, %s)", janelas)
+        cur.execute("CREATE INDEX ON d3_janela (colaborador_id)")
+        cur.execute("""
+            CREATE TEMP TABLE d3_id (
+                tipo text, pk bigint, PRIMARY KEY (tipo, pk)
+            ) ON COMMIT DROP [nao verificado]
+        """)
+        cur.executemany(
+            "INSERT INTO d3_id VALUES (%s, %s)",
+            [(tipo, pk) for tipo, pks in ids.items() for pk in pks],
+        )
+        cur.execute("""
+            CREATE FUNCTION pg_temp.d3_guardar() RETURNS trigger
+            LANGUAGE plpgsql AS $$
+            DECLARE
+                linhas jsonb[] := ARRAY[]::jsonb[];
+                linha jsonb;
+            BEGIN
+                IF TG_NARGS = 0 THEN
+                    RAISE EXCEPTION 'D3_ESCRITA_EXPORTADA';
+                END IF;
+                IF TG_OP <> 'INSERT' THEN
+                    linhas := array_append(linhas, to_jsonb(OLD));
+                END IF;
+                IF TG_OP <> 'DELETE' THEN
+                    linhas := array_append(linhas, to_jsonb(NEW));
+                END IF;
+                FOREACH linha IN ARRAY linhas LOOP
+                    IF EXISTS (
+                        SELECT 1 FROM pg_temp.d3_janela j
+                        WHERE j.colaborador_id = (linha->>'colaborador_id')::bigint
+                          AND (linha->>TG_ARGV[0])::date BETWEEN j.inicio AND j.fim
+                    ) OR EXISTS (
+                        SELECT 1
+                        FROM unnest(TG_ARGV) AS campo(nome)
+                        JOIN pg_temp.d3_id i
+                          ON i.tipo = split_part(campo.nome, ':', 1)
+                         AND i.pk = (linha->>split_part(campo.nome, ':', 2))::bigint
+                        WHERE strpos(campo.nome, ':') > 0
+                    ) THEN
+                        RAISE EXCEPTION 'D3_ESCRITA_EXPORTADA';
+                    END IF;
+                END LOOP;
+                IF TG_OP = 'DELETE' THEN
+                    RETURN OLD;
+                END IF;
+                RETURN NEW;
+            END
+            $$
+        """)
+        # TRES-1745-0612 item 2 (L-113 + DINHEIRO 2): guarda estreita ao GRAVADO --
+        # ExportacaoDominio, DiaPago, FechamentoMensal so das competencias da GUARDA_COMPETENCIA
+        # (lida da autoridade) e CelulaDia/EventoCelula da janela exportada.
+        from ponto.services.fechamento import GUARDA_COMPETENCIA
+        cur.execute("CREATE TEMP TABLE d3_comp (mes int, ano int) ON COMMIT DROP") [nao verificado]
+        cur.executemany("INSERT INTO d3_comp VALUES (%s, %s)", sorted(GUARDA_COMPETENCIA))
+        if not GUARDA_COMPETENCIA:
+            raise MedidaIncompleta("GUARDA_COMPETENCIA vazia")
+        cur.execute("""
+            CREATE FUNCTION pg_temp.d3_guardar_comp() RETURNS trigger
+            LANGUAGE plpgsql AS $$
+            BEGIN
+                IF (TG_OP <> 'INSERT' AND EXISTS (
+                        SELECT 1 FROM pg_temp.d3_comp c WHERE c.mes = OLD.mes AND c.ano = OLD.ano))
+                   OR (TG_OP <> 'DELETE' AND EXISTS (
+                        SELECT 1 FROM pg_temp.d3_comp c WHERE c.mes = NEW.mes AND c.ano = NEW.ano)) THEN
+                    RAISE EXCEPTION 'D3_ESCRITA_EXPORTADA';
+                END IF;
+                IF TG_OP = 'DELETE' THEN
+                    RETURN OLD;
+                END IF;
+                RETURN NEW;
+            END
+            $$
+        """)
+        cur.execute(
+            "CREATE TRIGGER d3_guardar_comp BEFORE INSERT OR UPDATE OR DELETE ON "
+            + connection.ops.quote_name(FechamentoMensal._meta.db_table)
+            + " FOR EACH ROW EXECUTE FUNCTION pg_temp.d3_guardar_comp()"
+        )
+        guardas = (
+            (ExportacaoDominio, ()),
+            (DiaPago, ()),
+            (CelulaDia, ("data", "celula:id")),
+            (EventoCelula, ("data", "celula:celula_id")),
+        )
+        for modelo, campos in guardas:
+            tabela = connection.ops.quote_name(modelo._meta.db_table)
+            nivel = "ROW" if campos else "STATEMENT"
+            argumentos = ", ".join(repr(campo) for campo in campos)
+            cur.execute(
+                f"CREATE TRIGGER d3_guardar BEFORE INSERT OR UPDATE OR DELETE "
+                f"ON {tabela} FOR EACH {nivel} "
+                f"EXECUTE FUNCTION pg_temp.d3_guardar({argumentos})"
+            )
+
+
+def medir():
+    with connection.cursor() as cur:
+        cur.execute("SELECT current_database(), current_schema()")
+        if cur.fetchone() != ("sombra", "juliani"):
+            raise MedidaIncompleta("banco ou schema divergente")
+
+    hoje = timezone.localdate(AGORA)
+    empresas = Empresa.objects.in_bulk()
+    entregues = {
+        (eid, ano, mes)
+        for eid, ano, mes in ExportacaoDominio.objects.order_by().values_list(
+            "empresa_id", "ano", "mes"
+        ).distinct()
+        if competencia_entregue(eid, mes, ano)
+    }
+    comando = LavraPagos()
+
+    def hashes():
+        return {
+            (eid, ano, mes): comando._hash_dos_fechamentos(empresas[eid], mes, ano)
+            for eid, ano, mes in sorted(entregues)
+        }
+
+    hash_antes = hashes()
+    lavra = (
+        MetricaSnapshot.objects.filter(chave=CHAVE_LAVRA_DE_PROD, escopo="frota")
+        .order_by("-data_ref", "-pk").values_list("detalhe", flat=True).first()
+    )
+    lavra_md5 = (lavra or {}).get("md5")
+    if not lavra_md5:
+        raise MedidaIncompleta("marcador de lavra ausente")
+
+    cels_por_colab = defaultdict(list)
+    grupos = defaultdict(set)
+    destino_da_celula = {}
+    colabs = {}
+    cels = CelulaDia.objects.filter(
+        data__lt=hoje, colaborador__empresa_id__in=empresas,
+    ).select_related("colaborador__empresa").order_by("colaborador_id", "data")
+    for cel in cels.iterator():
+        colab = cel.colaborador
+        _, fim = janela_atual(cel.data, colab.empresa)
+        grupo = (colab.empresa_id, fim.year, fim.month)
+        if grupo in entregues:
+            continue
+        colabs[colab.pk] = colab
+        cels_por_colab[colab.pk].append(cel)
+        grupos[grupo].add(colab.pk)
+        destino_da_celula[cel.pk] = grupo
+
+    janelas_empresa = defaultdict(list)
+    for eid, ano, mes in sorted(entregues):
+        janelas_empresa[eid].append(janela_fechamento(mes, ano, empresas[eid]))
+    from colaboradores.models import Colaborador
+
+    janelas_colab = {
+        cid: janelas_empresa[eid]
+        for cid, eid in Colaborador.objects.values_list("pk", "empresa_id").iterator()
+        if eid in janelas_empresa
+    }
+
+    def exportada(cid, dia):
+        return dia is not None and any(
+            inicio <= dia <= fim for inicio, fim in janelas_colab.get(cid, ())
+        )
+
+    proteger_exportadas(
+        [(cid, ini, fim) for cid, janelas in janelas_colab.items() for ini, fim in janelas],
+        exportada,
+    )
+
+    nascidas = set()
+    vetos_exportada = []
+    recusas_repasse = 0
+
+    def registrar_nascimento(sender, instance, created, **kwargs):
+        if created and not instance.conversa:
+            nascidas.add(instance.pk)
+
+    def guardar_chamado(sender, instance, **kwargs):
+        if exportada(instance.colaborador_id, dia_do_fato(instance, fortes=True)):
+            vetos_exportada.append(1)
+            raise MedidaIncompleta(ERRO_EXPORTADA)
+
+    def detectar_veto(execute, sql, params, many, context):
+        try:
+            return execute(sql, params, many, context)
+        except DatabaseError as exc:
+            if ERRO_EXPORTADA in str(exc):
+                vetos_exportada.append(1)
+            raise
+
+    post_save.connect(registrar_nascimento, sender=PerguntaDisputa, weak=False)
+    pre_save.connect(guardar_chamado, sender=ChamadoColaborador, weak=False)
+    try:
+        with connection.execute_wrapper(detectar_veto):
+            for cid, fila in cels_por_colab.items():
+                try:
+                    with transaction.atomic():
+                        julgar_colab(
+                            colabs[cid], fila, hoje=hoje, agora=AGORA, apply_=True,
+                            emissor=Emissor(), out=contadores(), forcar=False,
+                        )
+                except UniversoMudouSobATrava:
+                    if not C4:
+                        raise
+                    recusas_repasse += 1
+
+            d = Counter()
+            for (eid, ano, mes), cids in sorted(grupos.items()):
+                for cid in sorted(cids):
+                    tela = contexto_calendario(
+                        colabs[cid], {"modo": "competencia", "mes": mes, "ano": ano},
+                        agora=AGORA,
+                    )
+                    for dia in tela["dias"]:
+                        if dia["data"] >= hoje:
+                            continue
+                        if not dia["em_aberto_perguntado"]:
+                            raise MedidaIncompleta("texto do calendario sem resposta")
+                        mostra = PALAVRA[EM_ABERTO] in dia["palavra_dia"]
+                        pede = dia["status"] in STATUS_QUE_PEDEM_DECISAO
+                        if mostra != pede:
+                            classe = (dia["status"], dia["veredito_dia"])
+                            d[(eid, ano, mes, "D1" if mostra else "D2", *classe)] += 1
+
+            estoque = defaultdict(set)
+            # A consulta descarta IDs de perguntas desfeitas por savepoint.
+            perguntas = PerguntaDisputa.objects.filter(pk__in=nascidas).select_related("celula")
+            for pergunta in perguntas.iterator():
+                cel = pergunta.celula
+                if cel is None or cel.pk not in destino_da_celula:
+                    continue
+                if (pergunta.colaborador_id, pergunta.data_evento) != (cel.colaborador_id, cel.data):
+                    continue
+                marco = (cel.ata or {}).get("batida_sem_par")
+                if (
+                    marco and marco["motivo"] == pergunta.motivo
+                    and "FURO_PARCIAL" in (cel.protestos or ())
+                    and pergunta_viva(pergunta, agora=AGORA)
+                ):
+                    estoque[destino_da_celula[cel.pk]].add(cel.pk)
+    finally:
+        pre_save.disconnect(guardar_chamado, sender=ChamadoColaborador)
+        post_save.disconnect(registrar_nascimento, sender=PerguntaDisputa)
+
+    hash_depois = hashes()
+    if vetos_exportada or hash_antes != hash_depois:
+        raise MedidaIncompleta(ERRO_EXPORTADA)
+
+    return {
+        "arvore": "c4" if C4 else "main",
+        "agora": AGORA.isoformat(),
+        "lavra_md5": lavra_md5,
+        "universo": {k: len(v) for k, v in sorted(grupos.items())},
+        "d": dict(d),
+        "estoque": {k: sorted(v) for k, v in estoque.items()},
+        "hash": hash_depois,
+        "recusas_repasse": recusas_repasse,
+    }
+
+
+def comparar(antes, depois):
+    if antes["arvore"] != "main":
+        raise MedidaIncompleta("referencia de main ausente")
+    for campo in ("agora", "lavra_md5", "universo", "hash"):
+        if antes[campo] != depois[campo]:
+            raise MedidaIncompleta(f"main x c4 divergem em {campo}")
+
+    print("D1_D2 empresa ano mes medida status veredito ante depois")
+    for k in sorted(antes["d"].keys() | depois["d"].keys(), key=repr):
+        print("D1_D2", *k, antes["d"].get(k, 0), depois["d"].get(k, 0))
+
+    print("ESTOQUE empresa ano mes main c4 passaram_a_ter deixaram_de_ter")
+    for k in depois["universo"]:
+        a = set(antes["estoque"].get(k, ()))
+        b = set(depois["estoque"].get(k, ()))
+        print("ESTOQUE", *k, len(a), len(b), len(b - a), len(a - b))
+
+    print("HASH_EXPORTADAS_N", len(depois["hash"]))
+    for k, hash_c4 in depois["hash"].items():
+        print("HASH_EXPORTADA", *k, antes["hash"][k], hash_c4)
+    print("RECUSAS_REPASSE", antes["recusas_repasse"], depois["recusas_repasse"])
+    print("D3_OK")
+
+
+try:
+    arvore = os.environ.get("D3_ARVORE")
+    if arvore not in ("main", "c4"):
+        raise MedidaIncompleta("D3_ARVORE deve ser main ou c4")
+    C4 = arvore == "c4"
+
+    logging.disable(logging.CRITICAL)
+    try:
+        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            with freeze_time(AGORA), transaction.atomic():
+                # schema da sombra atrasado (escala 0045 de 06/12 12:33): migra DENTRO do atomic revertido, sombra intacta
+                from django.db.migrations.executor import MigrationExecutor
+                _ex = MigrationExecutor(connection)
+                _plano = _ex.migration_plan(_ex.loader.graph.leaf_nodes())
+                MIGRADAS_NO_ATOMIC = [f"{m.app_label}.{m.name}" for m, _ in _plano]
+                if _plano:
+                    _ex.migrate(_ex.loader.graph.leaf_nodes())
+                resultado = medir()
+                raise ReverterMedida
+    except ReverterMedida:
+        pass
+    print("MIGRADAS_NO_ATOMIC", len(MIGRADAS_NO_ATOMIC), " ".join(MIGRADAS_NO_ATOMIC))
+
+    if C4:
+        [linha_main] = [
+            linha[len(MARCADOR):]
+            for linha in SAIDA_MAIN.read_text(encoding="utf-8").splitlines()
+            if linha.startswith(MARCADOR)
+        ]
+        comparar(ast.literal_eval(linha_main), resultado)
+    else:
+        print(MARCADOR + repr(resultado))
+except MedidaIncompleta as exc:
+    print("D3_FALHA", str(exc))
+    raise SystemExit(1) from None
+except Exception as exc:
+    import traceback; traceback.print_exc()
+    print("D3_FALHA", type(exc).__name__, str(exc)[:600].replace("\n"," | "))
+    raise SystemExit(1) from None
+```
+
+### `lanca.sh`
+
+```bash
+#!/usr/bin/env bash
+# sonda_d3 ATELA: medida D1/D2/estoque/hash exportada, main x c4, na sombra, sob UMA trava
+cd /home/ronald/saas-hasner || exit 9
+D=logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/sonda_d3_v2
+AM=/home/ronald/wt-sonda-d3v2-main; AC=/home/ronald/wt-sonda-d3v2-c24
+fim() { echo "rc=$1 $2 $(date +%H:%M:%S)" > $D/r.rc; exit $1; }
+for a in "$AM:0c47e98b6" "$AC:09785e07d"; do
+  p=${a%%:*}; h=${a##*:}
+  [ -e "$p" ] && rm -rf "${p:?}"
+  mkdir -p "$p" && git archive "$h" | tar -x -C "$p" || fim 2 "arvore $h"
+  mkdir -p "$p/app/logs" "$p/app/media"
+done
+preparar_script() {
+  printf 'import os\nos.environ["D3_ARVORE"] = "%s"\n' "$1" &&
+    cat "$D/medida_d3.py"
+}
+preparar_script main > logs/sombra/medida_d3v2_main.py || fim 2 copia_script_main
+preparar_script c4 > logs/sombra/medida_d3v2_c4.py || fim 2 copia_script_c4
+rm -f logs/sombra/medida_d3v2_main.out
+( . bin/sombra_trava.sh; trancar_sombra "ATELA sonda_d3_v2" || exit 3
+  SOMBRA_ARVORE="$AM/app" bin/sombra.sh --rodar medida_d3v2_main.py sombra/medida_d3v2_main > $D/main.log 2>&1
+  /bin/grep -q '^D3_AMOSTRA ' logs/sombra/medida_d3v2_main.out || exit 4
+  SOMBRA_ARVORE="$AC/app" bin/sombra.sh --rodar medida_d3v2_c4.py ATELA-PERGUNTA-PROPRIA-SEM-PAR/sonda_d3_v2/c4 > $D/c4.log 2>&1
+  /bin/grep -q '^D3_OK$' $D/c4.out || exit 5 )
+r=$?
+/bin/grep -e '^D1_D2' -e '^ESTOQUE' -e '^HASH_EXPORTADA' -e '^RECUSAS_REPASSE' -e '^D3_' $D/c4.out > $D/resumo.txt 2>/dev/null
+/bin/grep -c '^D3_AMOSTRA ' logs/sombra/medida_d3v2_main.out >> $D/resumo.txt 2>/dev/null
+fim $r "3=trava 4=main_sem_amostra 5=c4_sem_D3_OK"
+```
+
+## 10/12 12:16 · sessao 08f8a5f6e5c3 · - · - · origem=Ronald (tmux)
+
+- A edição do template passa pelo wizard e pelo Django Admin. Ambos precisam medir antes do `save`, simulando o cadastro e a regeneração no mesmo savepoint. O wizard propaga histórico e futuro. O admin propaga apenas futuras existentes. REDs distintos devem falhar ao retirar a medição de cada entrada. `escala/views_wizard.py:101-109`, `escala/admin.py:14-15`, `escala/services/cadastro_tipo.py:309-330`, `escala/services/cadastro_tipo.py:382-389`.
+- O feriado futuro precisa compartilhar o seletor da regeneração com a medição e consultar `alcanca` pelo vínculo do dia. A simulação precisa regenerar a célula, pois o previsto lê a grade materializada. O medidor atual ignora competências abertas, inclusive a do cenário descrito no laudo. REDs devem morder o corte pelo relógio, a perda do filtro municipal e a ausência de regeneração simulada. `core/signals.py:36-37`, `core/feriados.py:57-67`, `ponto/services/cadastro_futuro.py:63-90`, `ponto/services/diff_frota.py:119-126`, `escala/services/leitor_celula.py:478-493`.
+- O contrato de falha do feriado pode usar `engolir` por fora de um savepoint que abranja a medição inteira. Assim a falha fica registrada e os receptores posteriores continuam entregando o evento. O RED deve injetar a falha dentro do medidor real e conferir registro, persistência e entrega ao evento. `core/observ.py:75-91`, `core/signals.py:14-20`, `core/signals.py:78-108`.
+- `lavrar_foto_folgas --apply` precisa consultar novamente a guarda e a divergência sob as travas do TXT e do vínculo. O RED deve inserir uma entrega entre a seleção e a aplicação e verificar que o escritor ficou sem chamada. `escala/management/commands/lavrar_foto_folgas.py:125-129`, `escala/management/commands/lavrar_foto_folgas.py:162-171`, `ponto/services/fechamento.py:2381-2404`, `escala/folgas.py:173-176`.
+
+Edição de código e execução dos REDs neste recorte [nao verificado].
+
+## 10/12 12:15 · sessao 29f76a2b3117 · - · - · origem=Ronald (tmux)
+
+Reproduzi os dois defeitos de prontidão na base com a função e o juiz reais, dublês de TXT e grade, e execução sem banco. Em 09/2026 guardada, retirar `previsto_em` levou o resultado de 50% e 8 h para 100% e 4 h. Em 11/2026 liberada, `derivado_em=None` ainda permitiu apresentar 50% e 8 h como válidos. `folha/export.py:1215`, `folha/export.py:1265`, `ponto/services/fechamento.py:1891`, `ponto/services/fechamento.py:2033`.
+
+A foto guardada pode ser lida independentemente dos carimbos. Na liberada, o leitor precisa considerar a validade da lavra, inclusive ao receber a derivação destacada de `simular_folha --lido`. O ramo histórico da grade pode consumir a soma por dia que o escritor já usa. Os consumidores e as propostas de RED e mutante foram enviados ao construtor. `ponto/services/fechamento.py:1337`, `ponto/services/fechamento.py:1387`, `ponto/services/dia_pago.py:406`, `ponto/services/fechamento_lista.py:89`, `folha/management/commands/simular_folha.py:87`.
+
+## 10/12 12:15 · sessao b95a6c63db10 · - · - · origem=Ronald (tmux)
+
+C6.2 tem uma autoridade comum em `ponto/services/fechamento.py:1891`. Nos três comandos, a consulta precisa receber as empresas efetivamente selecionadas. Na reclassificação, a checagem sob trava precisa ocorrer também quando a consulta inicial liberar a competência. O teste de entrega concorrente já existe em `ponto/tests/test_feriado_guarda_c11n.py:151`.
+
+A lista e o POST do par compartilham `verbos_do_sinal`, em `ponto/services/par_relampago_na_lista.py:301`. O RED deve exigir que uma restauração com TXT vigente fora da guarda apareça na lista, conclua o POST e alcance a revisão mensal. A `competencia_exportada` também serve à classificação de sinais novos em `ponto/services/par_relampago_na_lista.py:220`, uma entrada distinta da restauração.
+
+A foto aditiva deve consultar F6 novamente sob `travar_entrega`, antes de chamar o escritor em `escala/management/commands/lavrar_foto_folgas.py:162`. O admin de TipoEscala tem uma segunda entrada de edição do template em `escala/services/cadastro_tipo.py:382`.
+
+Execução e mutantes [nao verificado].
 
 ## 10/12 12:03 · sessao 7ab2f33d38a2 · EC141-JORNADA-42H-1012-1110 · leitura · origem=Code
 
@@ -307,82 +794,4 @@ No `--apply`, restaurei o critério de `5aae4ee0c`: um turno aberto na janela pr
 
 O commit fica com o Code pela restrição do construtor. A mensagem com `OBRA` e `LEI-AKITA` está pronta. [Mensagem de commit](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:37) [nao verificado]
 
-## 10/12 10:47 · sessao 9055bb9c7a01 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-A cura está na cópia. **81 testes locais sem banco passaram.** Os dois REDs da Parte B falharam antes da cura. A tabela dos 19 vermelhos em escopo está no relatório, com a regra e a mudança de cada classe. [r.md:1](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:1) · [c11-provas.txt:188](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/c11-provas.txt:188) [nao verificado]
-
-- **Parte A.** As 19 expectativas estavam corretas. O evento agora vence o carimbo quando a relavra retorna zero. Os dublês de C7, revisão de batida e TXT foram ajustados aos contratos atuais. [r.md:5](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:5)
-- **Parte B.** O feriado usa a praça do vínculo no dia e a empresa selecionada, inclusive em competências antigas, sob a guarda existente. Datas futuras seguem pela porta das células. `invalidar_previsto` alcança toda competência liberada e usa a atualização em lote que trava as chaves da guarda. [r.md:20](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:20)
-
-**Mutantes em memória.** Invalidar só em caso de exceção conservou o carimbo antigo. Remover a checagem da empresa levou o feriado a duas competências da empresa de destino. Aceitar qualquer município incluiu quatro apurações fora da praça. Inverter o teste da guarda permitiu a escrita simulada em 09/2026. Reintroduzir o horizonte conservou o previsto de 08/2026. [r.md:25](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:25) [nao verificado]
-
-**Dois bloqueios de entrega.** Executei `bin/suite.sh --dir <wt> --only <rótulos> --seco`. O recorte real depende de rede ou Docker e banco, vedados pelo brief. O resultado dos módulos Django e a certificação pelo Code e pelo Opus ficam [nao verificado]. Os commits estão pendentes pela proibição de gravar o Git, com a mensagem `OBRA` e `LEI-AKITA` preparada. [Comando e log](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/c11-provas.txt:198) · [Mensagem de commit](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:41)
-
-## 10/12 10:38 · sessao 3fca588fd6de · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
-
-Corrigi o achado 2 da c24. `estado_da_lampada` agora devolve `None` por padrão quando falta `acesa`. Na ata sintética, `periodos_do_dia` e `marcos_apagados` reproduziram a leitura padrão do `main`. O censo dos 49 chamadores, com os modos antes e depois, está em [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/r.md:25).
-
-O export e a pergunta sem par usam o modo lavrado. O export já veta a liberação quando há `batida_sem_par` ou `nao_sei`. A pergunta lê o marcador gravado ou o estado lavrado da ponta nominal. [folha/export.py](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/folha/export.py:1274) [ponto/services/lastro.py](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/services/lastro.py:165)
-
-Os dois REDs falharam por asserção em `00df5477b` e passaram na cura. Cada mutante forçou `somente_lavrado=False` no respectivo leitor: ao compor os papéis de `periodos_do_dia` e ao ler a lâmpada em `marcos_apagados`. Ambos reproduziram as falhas esperadas. [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/r.md:15)
-
-Passaram 48 testes locais. A execução padrão dos testes que dependem de Django ficou limitada pela ausência de `django.test` e `django.db`. A suite integral, a certificação e a `sonda_d3` ficam [nao verificado]. [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/r.md:19) [nao verificado]
-
-## 10/12 09:41 · sessao 90768ddec20b · ATELA-PERGUNTA-PROPRIA-SEM-PAR · leitura · origem=Code
-
-RESUMO: verde | proximo: volta e verificador da c23 (00df5477b) | onde: logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/cura.log:2642
-
-### 1. Falhas por log
-
-O lançador rodou `--only ponto` nas cinco cópias. Cada execução retornou `rc=1`. O `rc=0` em `r.rc` registra o fim do laço. [lanca.sh:3](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/lanca.sh:3) · [lanca.sh:5](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/lanca.sh:5) · [parcial.txt:1](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/parcial.txt:1)
-
-| Log | Falhas |
-|---|---|
-| `base` (3) | [`test_RED_pulo_apos_o_supra_compara_o_marco_da_ata`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/base.log:2612), [`test_RED_pulo_nominal_em_dia_acontece_antes_do_supra`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/base.log:2632), [`Fatia2RegistroTest.test_MORDE_a_fatia_2_segue_REGISTRADA_com_o_pedido_de_patch`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/base.log:2652). |
-| `cura` (1) | [`Fatia2RegistroTest.test_MORDE_a_fatia_2_segue_REGISTRADA_com_o_pedido_de_patch`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/cura.log:2617). |
-| `m1656` (2) | [`test_RED_pulo_nominal_em_dia_acontece_antes_do_supra`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1656.log:2617) e [`Fatia2RegistroTest`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1656.log:2638). |
-| `m1743` (5) | [`test_RED_pulo_apos_o_supra_compara_o_marco_da_ata`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1743.log:2617), `LavraRazaoSobraTest.test_v2_contadores_conservam_o_universo` em três falhas ([subteste `atas_sem_razao=1`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1743.log:2653), [subteste `atas_sem_razao=2`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1743.log:2675) e [asserção final das atas legadas](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1743.log:2697)), mais [`Fatia2RegistroTest`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1743.log:2724). |
-| `migual` (3) | [`test_RED_pulo_apos_o_supra_compara_o_marco_da_ata`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/migual.log:2617), [`test_RED_pulo_nominal_em_dia_acontece_antes_do_supra`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/migual.log:2653) e [`Fatia2RegistroTest`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/migual.log:2689). |
-
-### 2. Falha de base
-
-A falha comum é **`Fatia2RegistroTest`, coberta pelo VERMELHO-DE-BASE**. A mesma asserção acusa a ausência de `limite_decisao_rotulo` no `RELATO` nas duas cópias. O `Bug86` de `ponto.tests.test_a2_precedencia` foi o vermelho de relógio identificado no `red_c9`. O `red_c10` registra zero falhas desse teste. [base.log:2672](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/base.log:2672) · [cura.log:2637](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/cura.log:2637) · [VERMELHO-DE-BASE/PROXIMO.md:5](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/PROXIMO.md:5) · [tri_red_c9/r.md:25](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/tri_red_c9/r.md:25)
-
-### 3. RED da ATELA
-
-- **Base e cura.** Os dois métodos falham na base pelo motivo certo. Ambos esperam uma chamada a `classificar_dia` e recebem zero, porque a base pula pela impressão em dia antes de chegar ao supra. O `TypeError` de preparo da rodada anterior foi superado. Os dois métodos passam na cura, cuja única falha é Fatia2. [base.log:2629](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/base.log:2629) · [base.log:2649](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/base.log:2649) · [cartorio.py da base:1560](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/base/app/ponto/services/cartorio.py:1560) · [tri_red_c9/r.md:5](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/tri_red_c9/r.md:5) · [cura.log:2642](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/cura.log:2642)
-- **`m1656` morre pelo motivo certo.** Ao desativar o pulo anterior ao supra, o caso nominal faz uma chamada a `classificar_dia` quando esperava zero. [cartorio.py de m1656:1656](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1656/app/ponto/services/cartorio.py:1656) · [m1656.log:2634](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1656.log:2634)
-- **`m1743` morre pelo motivo certo.** Sem o pulo posterior ao supra, o caso de marcos iguais retorna `(pulados, julgadas) = (0, 1)` quando esperava `(1, 0)`. As três falhas de `razao_sobra_lavra` são o efeito esperado da mesma guarda desativada. O horizonte conta zero onde esperava uma e duas atas, e as atas legadas são relavradas. [cartorio.py de m1743:1743](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1743/app/ponto/services/cartorio.py:1743) · [m1743.log:2643](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1743.log:2643) · [m1743.log:2672](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1743.log:2672) · [m1743.log:2694](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1743.log:2694) · [m1743.log:2720](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1743.log:2720)
-- **`migual` morre pelo motivo certo nos dois métodos.** Ao trocar a igualdade de `batida_sem_par` por `True`, o mutante pula quando o marco mudou entre as atas. Ambos obtêm `(1, 0)` e esperavam rejulgar, `(0, 1)`. A falha adicional no nominal era prevista na c23. [cartorio.py de migual:1744](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/migual/app/ponto/services/cartorio.py:1744) · [migual.log:2643](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/migual.log:2643) · [migual.log:2679](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/migual.log:2679) · [construtor_c23/r.md:18](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/construtor_c23/r.md:18)
-
-### 4. Encaminhamento
-
-**Sim. A c23 pode seguir para a volta e para o verificador.** O `red_c10` fecha o item ORM do handback. A medida de dinheiro da `sonda_d3` continua registrada como pendência de aval para fechar a obra. [PROXIMO.md:95](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/PROXIMO.md:95) · [cura.log:2642](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/cura.log:2642) · [handback_verificador.md:7](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/final_c5/handback_verificador.md:7) · [handback_verificador.md:6](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/final_c5/handback_verificador.md:6)
-
-## 10/12 09:39 · sessao fa3f2efd87c0 · VERMELHO-DE-BASE-0612-2210 · construtor · origem=Code
-
-Retirei os seis congelamentos da c10. A comparação estática confirmou que o Bug86 da c8 e os arquivos da c11 foram preservados. A worktree ficou sem commit, com o relato e a linha `LEI-AKITA` em `app/r.md`. [app/r.md:5](/home/ronald/wt-codex-vermelho-de-base-0612-2210-060351/app/r.md:5)
-
-O mutante remove os seis decoradores de classe e seus congelamentos internos, mantendo o relógio próprio do Bug86. Na triagem, os 40 testes passaram em cada rodada de 10/12, 13/12 e 21/12, com zero RED demonstrados para a c10. [tri_red_c13/r.md:13](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/tri_red_c13/r.md:13)
-
-A execução da suite nesta árvore ficou a cargo da sessão [nao verificado]. [app/r.md:17](/home/ronald/wt-codex-vermelho-de-base-0612-2210-060351/app/r.md:17) [nao verificado]
-
-## 10/12 09:33 · sessao 972d5adb772c · VERMELHO-DE-BASE-0612-2210 · leitura · origem=Code
-
-RESUMO: achado 1 | proximo: retirar os seis congelamentos do diff da c10 e rodar nova inteira | onde: logs/VERMELHO-DE-BASE-0612-2210/tri_red_c12/r.md:37
-
-**1. O relógio pegou nas três datas pedidas.** O lançador rodou só `ponto.tests.test_a2_precedencia` em cada cópia. As linhas `RELOGIO` confirmam o instante no setup e no corpo do teste. [lanca.sh:3](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/lanca.sh:3)
-
-| Cópia | Instante efetivo | Data local | Evidência |
-|---|---|---|---|
-| `d1012` | `2026-12-10T12:00:00+00:00` | `2026-12-10` | [d1012.log:5](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/d1012.log:5) |
-| `d1312` | `2026-12-13T12:00:00+00:00` | `2026-12-13` | [d1312.log:5](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/d1312.log:5) |
-| `d2112` | `2026-12-21T12:00:00+00:00` | `2026-12-21` | [d2112.log:5](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/d2112.log:5) |
-
-O Bug86 manteve o congelamento próprio da c8 nas três rodadas, com gravação em **06/12 às 12h UTC** e leitura em **20/12 às 12h UTC**. [d1012.log:18](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/d1012.log:18) · [d1012.log:20](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/d1012.log:20) · [d1312.log:18](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/d1312.log:18) · [d1312.log:20](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/d1312.log:20) · [d2112.log:18](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/d2112.log:18) · [d2112.log:20](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/d2112.log:20)
-
-**2. As seis classes ficaram verdes nas três datas medidas, antes dos congelamentos de `25af67f83`.** Na base instrumentada `63d60c953`, cada rodada registrou `Ran 40` e `OK`. O placar é **0 de 6 classes com RED demonstrado** para justificar a c10. Outras datas [nao verificado]. [handback_verificador.md:5](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/final_c11/handback_verificador.md:5) · [tri_red_c12/r.md:11](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/tri_red_c12/r.md:11) · [d1012.log:65](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/d1012.log:65) · [d1312.log:65](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/d1312.log:65) · [d2112.log:65](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/d2112.log:65)
-
-**3. O FAIL da ATELA se explica pelo relógio solto na fixture antiga do Bug86.** A rodada `--only ponto` usou `3f999cba7` mais o teste da ATELA, com a fixture anterior à c8. Ela gravava as batidas de 09/12 antes de congelar a leitura em 20/12. Em 10/12, o `post_save` podia acionar o cartório e lavrar `ok` antes da primeira asserção, que esperava `sem_certidao`. Foi essa a divergência registrada. A c8 passou a gravar em 06/12, quando o dia 09/12 ainda era futuro. O mesmo label isolado em `828717693` segue [nao verificado]. [tri_red_c12/r.md:15](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/tri_red_c12/r.md:15) · [tri_red_c12/r.md:17](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/tri_red_c12/r.md:17) · [base.log:2684](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/base.log:2684)
-
-_11337 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11342 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
