@@ -1,7 +1,129 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 08:03** · publicado em **10/12/2026 08:04** (UTC-3)
+> Ultima resposta processada: **10/12/2026 08:11** · publicado em **10/12/2026 08:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 08:11 · sessao 50cac87677ea · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: achado | proximo: testar a cópia persistida com True, False e o mutante sem a flag | onde: app/escala/services/cadastro_tipo.py:391
+
+## 1. Campos que `copiar_tipo` não preserva
+
+São **32 campos concretos** contando o `id` implícito. A cópia transfere 13 valores da origem, substitui cinco e deixa 14 fora da chamada. `template_pai` é copiado, portanto a cópia fica sob o mesmo pai. `noturno` também é copiado. `TipoEscala` não declara timestamps próprios. `app/escala/models.py:24`, `app/escala/models.py:47`, `app/escala/models.py:203`, `app/escala/models.py:871`, `app/escala/migrations/0001_initial.py:19`, `app/escala/services/cadastro_tipo.py:393`, `app/escala/services/cadastro_tipo.py:402`, `app/escala/services/cadastro_tipo.py:408`.
+
+| Campo | Classificação e resultado na cópia |
+|---|---|
+| `id` | Proposital. Novo registro com chave própria. `app/escala/migrations/0001_initial.py:19`, `app/escala/services/cadastro_tipo.py:393`. |
+| `codigo` | Proposital. Recebe `AUTO` e o `save()` gera o código hierárquico. `app/escala/services/cadastro_tipo.py:411`, `app/escala/models.py:761`. |
+| `descricao` | Proposital. Recebe `nome_novo`. `app/escala/services/cadastro_tipo.py:395`. |
+| `template_nome` | Proposital. Recebe `nome_novo`. `app/escala/services/cadastro_tipo.py:394`. |
+| `is_template` | Proposital. Forçado para `True`. `app/escala/services/cadastro_tipo.py:409`. |
+| `editavel` | Proposital. Forçado para `True`. `app/escala/services/cadastro_tipo.py:410`. |
+| `nivel` | Derivado de propósito. O `save()` recalcula pela filiação. `app/escala/models.py:155`, `app/escala/models.py:771`. |
+| `intervalo_modo` | Derivado de propósito. O `save()` recalcula pelos horários fixos e por `horarios_por_dia`. A perda desse mapa pode mudar o modo na cópia. `app/escala/models.py:103`, `app/escala/models.py:790`. |
+| `apelido` | Omissão nominal. Fica vazio pelo default. Intenção de limpar o apelido [nao verificado]. `app/escala/models.py:111`, `app/escala/models.py:114`. |
+| `data_ancora` | Omissão de campo legado. Fica nula. A fase cíclica vem da âncora do vínculo. Intenção de omitir [nao verificado]. `app/escala/models.py:135`, `app/escala/models.py:824`. |
+| `permite_hora_extra` | Omissão de configuração de alertas. Volta a `False`. `app/escala/models.py:58`, `app/escala/models.py:66`. |
+| `he_extra_antes_min` | Omissão de regra de HE fixa. Volta a `0`. `app/escala/models.py:78`. |
+| `he_extra_depois_min` | Omissão de regra de HE fixa. Volta a `0`. `app/escala/models.py:83`. |
+| `folga_calendario_padrao` | Omissão de configuração de folga. A FK fica nula e o novo tipo perde o calendário oferecido aos novos vínculos. `app/escala/models.py:89`, `app/colaboradores/services/vinculo.py:158`. |
+| `intervalo_indenizavel` | Omissão de regra de intervalo. Volta a `False` mesmo com origem `True`. `app/escala/models.py:108`, `app/escala/services/cadastro_tipo.py:393`. |
+| `intervalo_duracao_min` | Omissão de regra de intervalo. Volta a `60`. `app/escala/models.py:110`. |
+| `ciclo_dias` | Omissão de regra de jornada. Volta a `7`. `app/escala/models.py:122`, `app/escala/models.py:125`. |
+| `perfil_apuracao` | Omissão da referência de apuração. A FK fica nula. `app/escala/models.py:185`. |
+| `horarios_por_dia` | Omissão de regra de jornada e intervalo. O mapa fica nulo e a cópia perde os horários específicos por dia. `app/escala/models.py:198`, `app/escala/models.py:224`. |
+
+`blocos_ciclo` fica fora dos 32 por ser uma relação reversa. A cópia também perde esses blocos. `derivar_tipo` tem uma etapa explícita para cloná-los. O dossiê O148 já registrava as perdas do calendário padrão, dos horários por dia e da duração do intervalo. `app/escala/models.py:1524`, `app/escala/services/cadastro_tipo.py:393`, `app/escala/services/cadastro_tipo.py:441`, `app/docs/O148-COMPLEMENTO.md:22`.
+
+## 2. Escritores fora de testes [nao verificado]
+
+**Sim. O wizard é a outra criação ativa que deixa `False` sem perguntar**, inclusive ao criar sob pai `True`. Ele recebe horários e duração, usa ciclo e base do pai e grava o novo objeto com o default da flag. A ajuda do formulário ainda diz que deixar o horário vazio significa intrajornada indenizada. `app/escala/views_wizard.py:18`, `app/escala/views_wizard.py:108`, `app/escala/services/cadastro_tipo.py:154`, `app/escala/services/cadastro_tipo.py:177`, `app/escala/services/cadastro_tipo.py:309`, `app/escala/models.py:108`, `app/templates/escala/wizard_tipo_escala.html:89`.
+
+| Caminho | Operação e efeito na flag |
+|---|---|
+| View de cópia | Delega ao único `TipoEscala.objects.create` ativo encontrado. O argumento da flag está ausente. `app/escala/views.py:144`, `app/escala/services/cadastro_tipo.py:393`. |
+| Wizard e chamado de folga fixa | `salvar_tipo` instancia na criação e chama `tipo.save()`. A edição pelo wizard e a aceitação da folga fixa gravam a instância existente e preservam a flag. `app/escala/views_wizard.py:102`, `app/escala/services/cadastro_tipo.py:177`, `app/escala/services/cadastro_tipo.py:309`, `app/chamados/services/limbo_folgas.py:87`, `app/chamados/services/limbo_folgas.py:92`. |
+| Django admin | O `ModelAdmin` padrão expõe o booleano. O formulário permite marcar `True` e aceita a caixa desmarcada como `False`, sem exigir uma escolha explícita. O serviço salva o objeto do formulário. Renderização em execução [nao verificado]. `app/escala/admin.py:7`, `app/core/contratos_estruturais.py:344`, `app/escala/models.py:108`, `app/escala/services/cadastro_tipo.py:376`. |
+| Derivação automática | Carrega a origem inteira, limpa `pk` e `id`, aplica os ajustes e chama `novo.save()`. O chamador atual ajusta horários, duração ou folga e preserva a flag. `app/escala/services/cadastro_tipo.py:429`, `app/escala/services/cadastro_tipo.py:440`, `app/escala/services/escala_auto_executor.py:61`. |
+| Reclassificação de base | O `save(update_fields=...)` grava apenas `tipo_base` na linha existente. `app/escala/services/cadastro_tipo.py:136`, `app/ponto/management/commands/diff_reclassificar_partido.py:255`. |
+| Prévia do wizard | Segundo `TipoEscala(...)` literal encontrado. Uso em memória, sem `save()`. `app/escala/services/cadastro_tipo.py:420`, `app/escala/views_wizard.py:226`. |
+| Migration | A `0018` adicionou a flag com `default=False` às linhas existentes. O levantamento estático encontrou essa alteração de esquema e nenhum `RunPython` de dados para `TipoEscala`. `app/escala/migrations/0018_escala_universal_intervalo.py:18`, `app/core/censo_escritas.py:720`. |
+| Importação AEJ | O `get_or_create` legado omitia a flag. A rota atual responde HTTP 410. A sincronização externa via banco é documentada e sua escrita da flag fica [nao verificado]. `app/ponto/legacy/aej_importer.py.disabled:94`, `app/ponto/views.py:58`, `app/ponto/views.py:71`, `app/ponto/legacy/README.md:15`. |
+
+## 3. Quem lê `INT` e quem decide a indenização
+
+- **Tela.** `_estado_intervalo_canonico()` alimenta `nome_canonico_dropdown()` e o helper das tags `rotulo_escala` e `rotulo_escala_texto`. O helper aceita o retorno preenchido do model e reaplica a regra quando recebe `''` ou quando o objeto não tem o método. O HTML mostra o tooltip na lista de tipos, wizard e prévia, Minha Escala, ficha, agenda, vínculo e coluna Escala da tela de fechamento. Busca e seleção também leem o texto do dropdown. `app/escala/models.py:537`, `app/core/templatetags/hasner_filters.py:118`, `app/core/templatetags/hasner_filters.py:181`, `app/core/templatetags/hasner_filters.py:222`, `app/templates/escala/tipos_lista.html:49`, `app/templates/escala/wizard_tipo_escala.html:55`, `app/templates/escala/_wizard_preview.html:4`, `app/templates/escala/minha_escala.html:24`, `app/templates/colaboradores/partials/painel_colaborador.html:73`, `app/templates/colaboradores/partials/agenda_modal.html:25`, `app/templates/colaboradores/partials/painel_vinculo.html:44`, `app/templates/colaboradores/partials/_opcoes_escala.html:3`, `app/templates/ponto/_fech_linha.html:36`, `app/escala/views.py:231`.
+- **Motor, PDF e folha.** O motor desta árvore calcula o suprimido pelo mínimo, pela pausa gozada e pela tolerância, sem consultar `INT` nem a flag. Plantão chama o cálculo do 12x36. `periodos_do_dia` repassa a flag como dado. O PDF lê o resumo do espelho e os valores de `INTRAJ` das rubricas diárias. O fechamento grava o total do motor e o TXT emite `intrajornada_diurna` a partir desse total. O oráculo tem conta própria em sombra. `app/ponto/motor_calculo_v2.py:925`, `app/ponto/motor_calculo_v2.py:3074`, `app/ponto/motor_calculo_v2.py:3286`, `app/ponto/motor_calculo_v2.py:3540`, `app/ponto/motor_calculo_v2.py:3831`, `app/ponto/juiz_batida.py:410`, `app/relatorios/pdf_espelho.py:237`, `app/relatorios/pdf_espelho.py:523`, `app/ponto/services/fechamento.py:1243`, `app/folha/export.py:462`, `app/folha/export.py:836`, `app/ponto/calculador/regras.py:862`, `app/ponto/services/fechamento.py:1467`.
+- **Confronto com a c16.** Sim, o rótulo contradiz a c16 documentada. Um tipo `False`, das 07h às 19h e sem par fixo válido, recebe `INT` por passar de 240 minutos. A tela afirma “Intrajornada indenizada (turno direto)”, enquanto a c16 registrada no `RELATO` dá zero de indenização com `False` no ramo antigo. O inverso também mostra a diferença de critérios. Um primeiro par fixo válido produz `PAUSA` antes de consultar a flag, inclusive com `True`. O `RELATO` registra os três REDs da c18. Código da worktree c16 e laudo integral da `sonda_frota_c18` [nao verificado]. `app/escala/models.py:560`, `app/escala/models.py:574`, `app/core/templatetags/hasner_filters.py:120`, `app/docs/RELATO.md:1147`, `app/docs/RELATO.md:1149`, `app/docs/RELATO.md:1156`.
+- **Juiz único.** Para **“este tipo indeniza o intervalo não batido?”**, a L-031 dá a decisão a `TipoEscala.intervalo_indenizavel`. `True` habilita apenas o suprimido e `False` significa pré-assinalado, sem indenização. Para **“quanto vale este par?”**, a autoridade registrada é `MotorBase.calcular_periodo`. Nesta árvore, a decisão da L-031 ainda carece de leitor financeiro. No confronto com a c16, há dois critérios que dão respostas diferentes ao usuário, o cadastro na apuração e a heurística na tela. A heurística tem efeito de apresentação. `app/docs/LEIS.md:79`, `app/core/juizes.py:1221`, `app/ponto/motor_calculo_v2.py:925`, `app/docs/RELATO.md:1149`, `app/core/templatetags/hasner_filters.py:118`.
+
+## 4. REDs da cópia
+
+Use dois originais persistidos com a mesma jornada válida, por exemplo 12x36 das 07h às 19h, duração de 60 minutos e sem par fixo. Declare a flag explicitamente em cada origem. Chame `copiar_tipo`, confirme que nasceu outro `id` e recarregue a cópia do banco para ler o booleano. O teste atual da rota verifica a criação e a filiação, sem verificar o booleano. `app/escala/tests/test_cadastro_tipo_service.py:31`, `app/escala/services/cadastro_tipo.py:391`, `app/escala/tests/test_ui_editar_raiz.py:124`.
+
+| Caso | Base atual | Com a cura | Mutante que remove só a passagem da flag |
+|---|---|---|---|
+| Origem `True`, cópia deve persistir `True`. | **RED**, persiste `False`. | Verde. | **RED**, volta a persistir `False`. `app/escala/models.py:108`, `app/escala/services/cadastro_tipo.py:393`. |
+| Origem `False`, cópia deve persistir `False`. | Verde. | Verde. | Verde. Este controle derruba a implementação que fixa `True`. `app/escala/models.py:108`, `app/escala/services/cadastro_tipo.py:393`. |
+
+Resultados esperados por leitura estática. Execução dos REDs e do mutante [nao verificado].
+
+## 10/12 08:10 · sessao d25aa3ea726d · - · - · origem=Ronald (tmux)
+
+O censo encontrou 32 campos concretos, contando o `id` implícito. `copiar_tipo` transfere 13 valores da origem, substitui cinco e deixa 14 fora da chamada. [app/escala/models.py:24,47–211] [app/escala/migrations/0001_initial.py:19] [app/escala/services/cadastro_tipo.py:391–412]
+
+| Campo | Classificação |
+|---|---|
+| `id` | Identidade nova, atribuída ao inserir. `id` é `BigAutoField`. [app/escala/migrations/0001_initial.py:19] [app/escala/services/cadastro_tipo.py:393] |
+| `template_nome`, `descricao` | Renomeação explícita. Ambos recebem `nome_novo`. [app/escala/models.py:48,130] [app/escala/services/cadastro_tipo.py:394–395] |
+| `codigo` | Identidade nova por desenho. Recebe `AUTO` e o modelo gera o código hierárquico. [app/escala/models.py:47,761–770] [app/escala/services/cadastro_tipo.py:411] |
+| `is_template`, `editavel` | Metadados definidos explicitamente como `True`. [app/escala/models.py:126,177] [app/escala/services/cadastro_tipo.py:409–410] |
+| `nivel` | Metadado hierárquico recalculado com base no pai. [app/escala/models.py:155,771–775] |
+| `apelido` | Rótulo nominal, fica vazio. Intenção da omissão [nao verificado]. [app/escala/models.py:111–114] [app/escala/services/cadastro_tipo.py:393–412] |
+| `data_ancora` | Campo legado omitido, fica nulo. A fase do ciclo vem do vínculo. Intenção da omissão [nao verificado]. [app/escala/models.py:135–139,824–829] [app/ponto/motor_calculo_v2.py:2563–2574] |
+| `intervalo_modo` | Derivação deliberada dos horários escalares e `horarios_por_dia`. Pode mudar na cópia se a pausa só existia em `horarios_por_dia`. [app/escala/models.py:103,233–241,776–794] [app/escala/services/cadastro_tipo.py:393–412] |
+| `permite_hora_extra` | Omissão de configuração. Cai para `False`, reativando a sinalização de batida tardia quando a origem a dispensava. [app/escala/models.py:58–66] [app/ponto/management/commands/processar_alertas_turno.py:135] [app/escala/services/cadastro_tipo.py:393–412] |
+| `he_extra_antes_min`, `he_extra_depois_min` | Omissões de jornada. Cada autorização de extra fixa volta a zero. [app/escala/models.py:78–86,324] [app/escala/services/cadastro_tipo.py:393–412] |
+| `folga_calendario_padrao` | Omissão de folga. A FK fica nula e deixa de fornecer o calendário padrão para novos vínculos. [app/escala/models.py:87–93] [app/colaboradores/services/vinculo.py:152–163] [app/docs/O148-COMPLEMENTO.md:22–24] |
+| `intervalo_indenizavel` | Omissão de intervalo. A autorização `True` cai para `False`. [app/escala/models.py:106–108] [app/escala/services/cadastro_tipo.py:393–412] |
+| `intervalo_duracao_min` | Omissão de intervalo. A duração volta a 60. [app/escala/models.py:109–110] [app/docs/O148-COMPLEMENTO.md:22–24] |
+| `ciclo_dias` | Omissão de configuração do ciclo personalizado. O tamanho volta a sete. [app/escala/models.py:122–125,503,515–519] [app/escala/services/cadastro_tipo.py:393–412] |
+| `perfil_apuracao` | Omissão de configuração de apuração. A FK volta a nulo, que indica o perfil padrão no cadastro. [app/escala/models.py:185–192] [app/escala/services/cadastro_tipo.py:393–412] |
+| `horarios_por_dia` | Omissão de jornada. A cópia perde os horários e pausas específicos e, na personalizada, também perde a definição dos dias de trabalho. [app/escala/models.py:198–211,326–345,862–867] [app/docs/O148-COMPLEMENTO.md:22–24] |
+
+`template_pai` e `noturno` passam da origem para a cópia. A classe termina em `app/escala/models.py:868` e seus campos não incluem timestamps ou M2M. `blocos_ciclo` pertence à relação reversa de `TipoEscalaBloco`. `copiar_tipo` deixa esses registros na origem, enquanto `derivar_tipo` os duplica. [app/escala/services/cadastro_tipo.py:402,408,425–448] [app/escala/models.py:24,47–211,868,1515–1526]
+
+Para o RED, usar dois tipos 12x36 válidos e persistidos com 07h–19h e flag explicitamente `True` em um e `False` no outro. Em cada caso, chamar `copiar_tipo`, recarregar a nova linha e conferir sua PK distinta e sua flag persistida. A base e o mutante que remove a passagem do campo falham somente no `True`; a cura passa nos dois casos; o controle `False` também detecta uma cura que fixe `True`. A leitura da flag evita que `INT` mascare o defeito. O teste de rota existente cobre duplicação e redirecionamento. [app/escala/models.py:108,574,608–618] [app/escala/services/cadastro_tipo.py:391–412] [app/escala/views.py:144–152] [app/escala/tests/test_ui_editar_raiz.py:124–132] [nao verificado]
+
+O checkout lido ainda calcula indenização sem consumir a flag, no v2 e na releitura v3. Os registros da c16 descrevem a mudança no ramo antigo e a regra `False` sem indenização. O modelo e o rótulo HTML, inclusive no fechamento visual do ponto, seguem emitindo `INT` com `False` e turno direto acima de quatro horas. O PDF e a exportação consomem a rubrica calculada. [app/ponto/motor_calculo_v2.py:925–930,3068–3092,3831–3834] [app/ponto/calculador/periodo.py:307–331,768–771] [app/docs/RELATO.md:1149,1156] [app/docs/LEIS.md:79] [app/escala/models.py:554–576] [app/core/templatetags/hasner_filters.py:118–124,181–205] [app/templates/ponto/_fech_linha.html:36] [app/relatorios/pdf_espelho.py:453,533] [app/folha/porta_export.py:351] [app/folha/export.py:462]
+
+## 10/12 08:09 · sessao 60389c659c2d · - · - · origem=Ronald (tmux)
+
+**Outro nascimento silencioso ativo:** o wizard cria `TipoEscala` com `intervalo_indenizavel=False`, inclusive sob um pai `True`. O formulário pede horários e duração, o payload omite a flag e a porta só usa ciclo/base do pai no construtor. Na edição, a instância existente conserva a flag. O texto do wizard ainda promete “intrajornada indenizada” ao deixar o horário vazio. `app/templates/escala/wizard_tipo_escala.html:88-99`, `app/escala/views_wizard.py:18-60`, `app/escala/views_wizard.py:98-109`, `app/escala/services/cadastro_tipo.py:143-180`, `app/escala/services/cadastro_tipo.py:231-269`, `app/escala/services/cadastro_tipo.py:309`, `app/escala/models.py:108`.
+
+| Sítio | Operação e efeito na flag |
+|---|---|
+| Cópia da lista | Único `TipoEscala.objects.create` ativo encontrado. A view fornece origem e novo nome. A lista de argumentos omite a flag, o que aplica `False`. `app/escala/views.py:144-151`, `app/escala/services/cadastro_tipo.py:391-412`, `app/escala/models.py:108`. |
+| Wizard | Único construtor ativo encontrado com gravação pelo próprio serviço. Usa `TipoEscala(...)` na criação e `tipo.save()` na criação/edição. `app/escala/services/cadastro_tipo.py:177-180`, `app/escala/services/cadastro_tipo.py:308-309`. |
+| Django admin | `TipoEscalaAdmin` é `ModelAdmin` padrão, sem restrição da lista de campos. O booleano fica disponível no ModelForm como checkbox com valor inicial `False`, e a porta salva o objeto do formulário. Portanto permite `True`, mas aceita desmarcado sem escolha afirmativa. Renderização/POST em execução [nao verificado]. `app/escala/admin.py:7-15`, `app/escala/models.py:108`, `app/escala/services/cadastro_tipo.py:376-379`. |
+| Derivação automática | Carrega uma linha existente, limpa `pk`/`id`, aplica ajustes, grava e copia blocos. O chamador passa ajustes A7/A4/folga, preservando a flag. `app/escala/services/cadastro_tipo.py:425-449`, `app/escala/services/escala_auto_executor.py:61-84`, `app/escala/services/escala_auto_executor.py:101-103`. |
+| Reclassificação | `save(update_fields=['tipo_base'])` na linha existente. O comando pode simular com rollback ou aplicar com commit. `app/escala/services/cadastro_tipo.py:118-139`, `app/ponto/management/commands/diff_reclassificar_partido.py:253-255`, `app/ponto/management/commands/diff_reclassificar_partido.py:274-294`. |
+| Chamado de folga fixa | A view do chamado leva a `salvar_tipo` com uma instância carregada e payload da folga. Mantém a flag. `app/chamados/views.py:432`, `app/chamados/services/limbo_folgas.py:87-95`, `app/escala/services/cadastro_tipo.py:309`. |
+| Prévia do wizard | Segundo construtor literal encontrado, `TipoEscala(**campos)` em memória. A view retorna o fragmento sem gravação. `app/escala/services/cadastro_tipo.py:420-422`, `app/escala/views_wizard.py:226-266`. |
+| Importação AEJ | O `get_or_create` histórico omite a flag. O arquivo está desativado e a rota responde 410. Dump/psql externo é mencionado, comportamento externo [nao verificado]. `app/ponto/legacy/aej_importer.py.disabled:83-103`, `app/ponto/urls.py:9`, `app/ponto/views.py:55-72`, `app/ponto/legacy/README.md:13-17`. |
+| Migration | `0018` adiciona o booleano com `default=False`, preenchendo as linhas anteriores durante a alteração de esquema. Nenhum `RunPython` de `TipoEscala`, fixture ou escritor ativo de import encontrado no recorte local. `app/escala/migrations/0018_escala_universal_intervalo.py:12-27`, `app/core/portas.py:467-478`, `app/core/censo_escritas.py:720-743`. |
+
+O scanner AST da árvore produtiva apontou `cadastro_tipo.py:136,177,393,422,440`. A conferência manual acrescentou os `save()` de wizard e admin em `:309` e `:379`, que o scanner não atribuiu ao modelo. `app/core/censo_escritas.py:720-743`, `app/escala/services/cadastro_tipo.py:136`, `app/escala/services/cadastro_tipo.py:177`, `app/escala/services/cadastro_tipo.py:309`, `app/escala/services/cadastro_tipo.py:379`, `app/escala/services/cadastro_tipo.py:393`, `app/escala/services/cadastro_tipo.py:422`, `app/escala/services/cadastro_tipo.py:440`.
+
+O teste existente da cópia pela rota verifica redirect, mesma filiação e incremento de registros. A flag fica sem asserção. `app/escala/tests/test_ui_editar_raiz.py:124-132`.
+
+## 10/12 08:09 · sessao 52be2bcbdd60 · - · - · origem=Ronald (tmux)
+
+**O estado `INT` é um rótulo de tela e pode afirmar indenização para um tipo `False`.** Um primeiro par de pausa válido retorna `PAUSA` antes da leitura da flag. Sem esse par, a duração bruta superior a 240 minutos basta para retornar `INT`, inclusive com `intervalo_indenizavel=False`. A tag HTML traduz `INT` no tooltip “Intrajornada indenizada (turno direto)”. Isso diverge da c16 nos casos de intervalo não batido em que `False` implica zero indenização. O RELATO registra a decisão e a alteração na worktree da c16. [`app/escala/models.py:554`]( /home/ronald/codex_ws/010f4dc4bf61c7c1df3f7ed953d62af00eacf614/app/escala/models.py:554), `app/core/templatetags/hasner_filters.py:118`, `app/docs/RELATO.md:1149`, `app/docs/RELATO.md:1156`.
+
+- **Tela:** o estado chega às tags `rotulo_escala` e `rotulo_escala_texto` e ao texto de busca e seleção de escala. O helper da tag aceita o resultado do model quando é preenchido e reaplica a fórmula quando ele é vazio ou quando o objeto não tem o método. São consumidores a lista de tipos, wizard e prévia, Minha Escala, ficha, agenda, vínculo e a coluna Escala da tela de fechamento. `app/core/templatetags/hasner_filters.py:98`, `app/core/templatetags/hasner_filters.py:181`, `app/core/templatetags/hasner_filters.py:222`, `app/escala/models.py:537`, `app/escala/views.py:231`, `app/templates/escala/tipos_lista.html:49`, `app/templates/escala/wizard_tipo_escala.html:55`, `app/templates/escala/_wizard_preview.html:4`, `app/templates/escala/_wizard_preview.html:12`, `app/templates/escala/minha_escala.html:24`, `app/templates/colaboradores/partials/vinculo_row.html:28`, `app/templates/colaboradores/partials/agenda_modal.html:25`, `app/templates/colaboradores/partials/painel_colaborador.html:73`, `app/templates/colaboradores/partials/painel_vinculo.html:44`, `app/templates/colaboradores/partials/_opcoes_escala.html:3`, `app/templates/ponto/_fech_linha.html:36`.
+- **PDF e folha:** o cartão usa o resumo do espelho e os valores das rubricas diárias para a coluna `INTRAJ`. A folha mapeia `FechamentoMensal.horas_intra_indenizada` para `intrajornada_diurna` e emite o TXT a partir desse evento. A coluna Escala no fechamento usa o rótulo visual e as rubricas usam o valor apurado. `app/relatorios/pdf_espelho.py:237`, `app/relatorios/pdf_espelho.py:453`, `app/relatorios/pdf_espelho.py:523`, `app/ponto/services/espelho.py:1342`, `app/folha/export.py:462`, `app/folha/export.py:836`, `app/ponto/services/fechamento.py:1243`, `app/templates/ponto/_fech_linha.html:34`.
+- **Juiz:** a L-031 dá ao campo `TipoEscala.intervalo_indenizavel` a autoridade sobre a elegibilidade por tipo quando falta a batida. `periodos_do_dia` apenas repassa a flag. A autoridade declarada do valor é `MotorBase.calcular_periodo`. Nesta árvore o motor calcula o suprimido sem consultar a flag. A c16, registrada em outra worktree, aplica `False` como zero nos ramos citados pelo pedido, com os três REDs da c18 apontados no RELATO. Há dois critérios expostos, o rótulo visual e a elegibilidade da c16, e um juiz oficial do valor. O oráculo também calcula a rubrica, em lavratura separada da usada para pagamento. `app/docs/LEIS.md:79`, `app/ponto/juiz_batida.py:374`, `app/ponto/juiz_batida.py:410`, `app/core/juizes.py:1212`, `app/core/juizes.py:1221`, `app/ponto/motor_calculo_v2.py:925`, `app/ponto/motor_calculo_v2.py:3074`, `app/docs/RELATO.md:1147`, `app/docs/RELATO.md:1149`, `app/docs/RELATO.md:1156`, `app/ponto/calculador/regras.py:856`, `app/ponto/services/fechamento.py:1467`.
 
 ## 10/12 08:03 · sessao 4095fc02d183 · INTERVALO-PRE-ASSINALADO-CONTRATO · sonda · origem=Code
 
@@ -310,84 +432,4 @@ A L-032 manda descontar a pausa cadastrada. A L-084 recusa os marcos de pontuali
 
 O commit ficou pendente pela proibição explícita de `git commit` nas regras do brief. O assunto proposto e a linha `LEI-AKITA` com `padrao=juiz unico` estão no relatório. [Mensagem proposta](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/r.md:38) [nao verificado]
 
-## 10/12 06:00 · sessao 81193bc57106 · PAR-PELO-TURNO · construtor · origem=Code
-
-**PAR-PELO-TURNO c15 bloqueia em cinco pontos do motor.** Restaurei os trechos fora dos avais. O [r.md](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:33) registra os asserts que voltaram a falhar e as linhas da base que pedem aval: ata, 12x36, Turno Partido diário e semanal, e dobra do Comercial antes do recálculo mensal.
-
-O calculador lê o carimbo C9 do pareador, e a partição de folga usa esse sinal para impedir a promoção a HE100. Os três testes novos falharam na c14 e passaram na cópia editada em memória. O caso de folga em feriado caiu de **780 para 0 min de HE100**. [Carimbo](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/turnos.py:194) · [Testes RED](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:25) [nao verificado]
-
-- `calculador_reclassifica_c9` repõe o leitor da c14, que julga pelo próprio DNA. Os dois testes do calculador voltam a falhar. [Mutante](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/tests/test_par_pelo_turno.py:804) [nao verificado]
-- `folga_feriado_sem_c9` retira a guarda da partição. O teste volta a apurar 780 min de HE100. [Mutante](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/tests/test_par_pelo_turno.py:806) [nao verificado]
-- `dobra_12x36_c9` e `he_diaria_c9` encontram um alvo cada na c14 em memória e falham nos asserts esperados. [Bateria](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:31)
-
-Os `@@` do `git diff c865fd4a5 -- app/ponto/motor_calculo_v2.py` estão abaixo. O [diff sem contexto](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:9) mostra as linhas efetivamente alteradas dentro dos avais. A linha `2691` da base foi conferida byte a byte.
-
-```diff
-@@ -1933,17 +1933,19 @@ class MotorBase:
-@@ -3574,6 +3576,10 @@ class MotorComercial(MotorBase):
-@@ -3634,13 +3640,18 @@ class MotorComercial(MotorBase):
-```
-
-Em memória, a catraca passou **43/43** e a classe 19 passou **4/4**. A execução oficial dos quatro módulos parou na importação de `django.core`. Django real, produção e competências exportadas ficam **[nao verificado]**. O HEAD segue em `7073e820f`, sem commit conforme a proibição do brief. A etiqueta `OBRA` e a linha `LEI-AKITA` estão no relato. [Execução e entrega](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:45)
-
-## 10/12 05:46 · sessao 7884b87c287d · PAR-PELO-TURNO · verificador · origem=Code
-
-RESUMO: bloqueia 4 | proximo: restringir o diff do motor, consumir o C9 do pareador e provar zero HE também na folga em feriado | onde: app/ponto/motor_calculo_v2.py:578
-
-**REPROVA — PAR-PELO-TURNO c14, `7073e820f`.**
-
-1. **Escopo literal — bloqueia.** O bloco da classe 19 cabe no intervalo `1935–1947` da base, que corresponde à alteração em `1944–1957` na c14. O diff integral também muda a captura do C9, a substituição de períodos pela ata e o cálculo de 12x36 e Turno Partido. Esses trechos ficam fora dos dois avais especificados. A guarda da ata chega a pular a substituição do dia inteiro quando encontra um C9 com outras pontas. A linha `2691` da base está intacta e corresponde à `2702` na c14. `app/docs/PROMPTS.md:3612`, `app/ponto/motor_calculo_v2.py:578`, `:736`, `:1944`, `:2702`, `:3132`, `:3385`, `:3464`.
-
-2. **Os quatro bloqueios do verif_c8**, conforme o registro em `app/docs/RELATO.md:1067` no commit `cbdb7e22e`.
-
-   - **Guarda do Comercial — cura funcional, escopo reprovado pelo literal pedido.** O teste agora captura a HE antes do recálculo mensal, o que permite distinguir a remoção da guarda no caso de feriado. A guarda está em `calcular_periodo`. O aval das 13h05 nomeava `calcular_mes`. O registro das 13h30 substituiu o aval e corrigiu o nome do método. Mesmo com essa correção, sobram os hunks do item 1. `app/ponto/tests/test_motor_he_c9.py:93`, `:103`, `:110`, `app/ponto/motor_calculo_v2.py:3578`, `app/docs/PROMPTS.md:3631` e `:3632` no commit `709504167`.
-   - **Banco do Comercial — curado na origem.** `trab_por_dia` voltou a somar todos os períodos para o banco. O filtro C9 agora atua na lista do recálculo diário. O teste fixa saldo de `5,2 h` com HE zero, em dia comum e feriado. `app/ponto/motor_calculo_v2.py:3640`, `:3654`, `:3752`, `app/ponto/tests/test_motor_he_c9.py:127`.
-   - **Calculador — bloqueia.** Saiu a chamada indireta a `_c9_do_par`. Entrou outra classificação, que recompõe o vão, o teto e a L-084 com `180` literal. Sem célula ou sem marcos, a chamada cai na regra integral, que pode recriar HE sobre o trabalhado quando há previsto positivo. Os testes novos fornecem célula com DNA. `app/ponto/calculador/alimentacao.py:604`, `:614`, `:620`, `:628`, `:660`, `app/ponto/calculador/regras.py:869`, `app/ponto/tests/test_motor_he_c9.py:55`.
-   - **Classe 19 — curada nos casos cobertos.** O controle 07h→00h fecha no teto exato, sem C9, e cobra 1.020 min trabalhados, 120 min noturnos, base de HE de 780 min, zero HE automática e 240 min na Gestão. O teste de feriado força `feriado_em_dobra=False`. `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:482`, `:499`, `:505`, `:510`, `:522`.
-
-3. **`j['dia']` e a virada — correto com dia julgado disponível.** `_saida_efetiva` monta a meia-noite seguinte a partir do dia recebido. O ensaio em memória de 30/11 às 07h a 01/12 à 01h, com feriado somente em 01/12, devolveu 1.080 min trabalhados, base de 780 min e relato de 300 min em **30/11**. Quando falta a chave no mapa, `_dia_do_turno_do_par` ainda fornece a data civil da entrada. No feriado do próprio turno com dobra ativa, o controle 07h→00h devolveu base integral de 1.020 min e relato vazio. Esse ramo preserva a dobra direta da L-097 e fica fora da prova de zero HE da classe 19. `app/ponto/motor_calculo_v2.py:996`, `:1061`, `:1728`, `:1840`, `:1947`, `:1953`, `:3134`, `app/docs/LEIS.md:115`.
-
-4. **Juiz único e mutantes — bloqueia.** O juiz de **dia** continua sendo o pareador. Para **C9**, há dois julgamentos: o carimbo do pareador e a reclassificação do calculador. O leitor `pares_separados_pelo_teto` também volta a medir o vão pelas pontas. No hunk novo de `alimentacao.py` inexiste import direto do motor. No pacote `calculador`, `periodo.py` e `regras.py` já o importam, e `alimentacao.py` ainda chega à fábrica por `get_motor_cct`. Na bateria versionada, `dobra_12x36_c9` e `he_diaria_c9` encontram **dois alvos cada**. O executor exige um e aborta antes de rodar o teste. A mordida dos mutantes específicos de Comercial e calculador na c14 fica **[nao verificado]**. `app/ponto/turnos.py:177`, `:203`, `:207`, `:326`, `app/ponto/calculador/alimentacao.py:438`, `:454`, `:600`, `:614`, `app/ponto/calculador/periodo.py:159`, `app/ponto/calculador/regras.py:35`, `app/core/regua_cct.py:434`, `app/ponto/tests/test_par_pelo_turno.py:784`, `:787`, `:822`.
-
-5. **C9 acima do teto — bloqueia a garantia de zero HE.** A Gestão mostra a conferência da lavra e a mantém fora dos totais de HE. O Comercial exclui o par carimbado da HE por período e no recálculo diário. Já a partição de **folga em feriado** pode promover o período a HE100 a partir do ciclo e do dia, mesmo com HE zero no período do motor. O fechamento soma a dobra promovida. A ocorrência em produção e a preservação das exportadas em produção ficam **[nao verificado]**. O teste da 09 cobre a guarda, as escritas e os hashes em uma fixture. `app/ponto/services/gestao_he.py:69`, `app/ponto/views.py:978`, `app/ponto/motor_calculo_v2.py:3578`, `:3654`, `:2787`, `app/ponto/calculador/regras.py:404`, `:424`, `:450`, `app/ponto/services/fechamento.py:1196`, `:1205`, `app/ponto/tests/test_par_pelo_turno.py:582`, `:624`, `:631`.
-
-6. **Smoke de ausência — sem efeito direto demonstrado.** O diff de `views.py` só altera `gestao_he`. Comparei na base e na c14 as três views chamadas pelo smoke e os auxiliares diretos de ausência em `turnos.py`. Os corpos coincidem. Existe caminho indireto do `save` ao pareador via cartório, condicionado à existência de célula, que a fixture do smoke não cria. A sessão registrou falha do interceptador Chromium em `favicon.ico` depois do POST 204, seguida de `Ran 3 OK` isolado no mesmo SHA. A inteira teve 19.821 testes e três falhas, duas reproduzidas na CUSTO i3 sem a PAR. O padrão é compatível com intermitência do interceptador. Causalidade pelo diff **[nao verificado]**. `app/ponto/views.py:964`, `:2102`, `:2213`, `:2938`, `app/ponto/turnos.py:2678`, `:2980`, `:3454`, `app/ponto/signals.py:174`, `app/ponto/services/cartorio.py:1261`, `:2241`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:99`, `:138`, `:161`, `app/docs/RELATO.md:1145`, `:1146`, `:1154` no commit `c6037eeb6`.
-
-## 10/12 05:46 · sessao 09a16803bb94 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-A c13 está na cópia. O motor consulta a L-084 com as pontas reais antes de descontar a pausa. No ensaio isolado do F9c, o resultado passou de **240 trabalhados e 60 descontados** para **300 trabalhados e 0 descontados**. [Motor](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/motor_calculo_v2.py:2139) · [Relato](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:5) [nao verificado]
-
-**Ficou um `lei:` na v3 F2 dia único.** O enunciado cita os 60 minutos padrão que a fixture grava. A L-031/L-032 dá **360 − 60 = 300**, e o assert pede **360**. Preservei a fixture e o assert desse caso. Na v3 F2 janela importada, li “O MESMO dia do F2” como referência ao cadastro sem pausa do F2 e usei `_dia_sem_pausa`, assim como nos outros três casos que declaram pausa zero. [Contas por caso](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:8)
-
-No O62, a consulta pela data vale para o cenário com grade por dia da semana. O ensaio isolado devolveu **90 min na sexta e 60 no sábado**, ambos de janela declarada, e preservou a leitura por duração no vizinho. Completei os dublês do ramo2 e registrei a função na catraca. [O62, ramo2 e catraca](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:16)
-
-Os mutantes retiram o veto da L-084, restauram `dia_de('B6')` separadamente em cada uma das quatro fixtures, restauram a chamada do O62 com `pausas=()`, retiram `eh_dia_trabalho` do dublê ou removem a entrada da catraca. Os **43 testes da catraca** passaram em memória. O novo RED noturno passou na c13 e falhou na c12 e no mutante com **240/60** em vez de **300/0**. [Mutantes e resultados](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:22) [nao verificado]
-
-O recorte Django parou antes da coleta por falta de `django.core`. Os módulos completos `test_o280_bateria_da_lei`, `test_o62_pausa_sem_marco_no_dia`, `test_ramo2_heranca_vao`, `test_he_intra_dobrada`, `test_bob_dia_pago_se_contradiz` e `test_noturno_desconta_intervalo` ficam **[nao verificado]**. A certificação segue com o Code e o opus. [Execução](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:35)
-
-## 10/12 05:33 · sessao 89600e560272 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: bloqueia 10 | proximo: conferir pai e main e corrigir a origem dos descontos de 60 min | onde: app/ponto/motor_calculo_v2.py:2083
-
-Os 10 são as ocorrências em triagem, além dos dois vermelhos de base informados. A cópia vem de `git archive` e o Git não encontrou o repositório. As causas abaixo foram rastreadas na cópia e no anexo. A atribuição exata ao diff pai→`b4128159` e a reprodução no `main` correspondente ficam **[nao verificado]**. `bin/codex_pergunta.sh:860`
-
-### Bateria da lei · 7 falhas
-
-A LEI-AKITA 13 manda conferir a regra aplicada ao cadastro e às batidas. Os sete vermelhos recaem sobre minutos trabalhados ou rubricas que leem esse valor. A v3 herda a pré-assinalação do motor pelo carimbo do período. `CLAUDE.md:39`, `app/ponto/motor_calculo_v2.py:3141`, `app/ponto/calculador/periodo.py:746`
-
-| Casos | Causa e leitura da regra | Cura proposta |
-|---|---|---|
-| **F2**, **v3 F2 dia único**, **v3 F2 janela importada**, **F11r** e **v3 B-I27c** | Mesmo efeito da pré-assinalação no **B6**. O cenário diz “sem pausa”, mas o cadastro omite a duração, recebe `60` por padrão e é salvo em modo duração. O motor desconta esses 60. Os três F2 dão **300 em vez de 360** de trabalho. No F11r a mesma perda chega à dobra. No B-I27c dá **90 em vez de 150**, com atraso e antecipada ainda em **0**. `app/ponto/tests/test_o280_bateria_da_lei.py:1167`, `app/escala/models.py:110`, `app/escala/models.py:790`, `app/ponto/juiz_batida.py:144`, `app/ponto/motor_calculo_v2.py:2148`, `app/ponto/motor_calculo_v2.py:1999`, `app/ponto/tests/test_o280_bateria_da_lei.py:4294` | Fazer a **entrada dos cinco cenários** declarar dia sem pausa pelo `_dia_sem_pausa('B6')`, já usado na própria bateria. Preservar os asserts, o F2b pinado e o desconto por duração de casos que de fato a declaram. O I26-A3 cobra explicitamente 60 min de desconto e atraso zero no mesmo caso. `app/ponto/tests/test_o280_bateria_da_lei.py:1259`, `app/ponto/tests/test_o280_bateria_da_lei.py:1399`, `app/ponto/tests/test_o280_bateria_da_lei.py:5685` |
-| **F9c** e **v3 F9c** | **Erro do motor contra a L-084.** As duas pontas estão a **210 min** dos marcos. O cadastro deixa de descrever o dia, mas a pré-assinalação ainda recorta 12h–13h do par 10h30–15h30. Resultado **240 trabalhados e 60 descontados**, quando a bateria exige **300 e 0**. O caso tem janela de pausa declarada e a questão do T8 é sobre dia sem esse marco. `app/docs/LEIS.md:116`, `app/ponto/tests/test_o280_bateria_da_lei.py:3451`, `app/ponto/tests/test_o280_bateria_da_lei.py:4120`, `app/ponto/motor_calculo_v2.py:2138` | Fazer `_intervalo_pre_assinalado` consumir o juízo L-084 sobre as pontas reais antes de recortar a pausa. Reusar `_cadastro_nao_descreve` com os marcos do dia da jornada, inclusive com a janela de HE desligada. Corrigir antes do carimbo corrige também a releitura v3. `app/ponto/motor_calculo_v2.py:1704`, `app/ponto/motor_calculo_v2.py:2083`, `app/ponto/motor_calculo_v2.py:2253`, `app/ponto/calculador/periodo.py:746` |
-
-A pergunta aberta do **T8** está em `app/docs/RELATO-ARQUIVO.md:695`. Ela é sobre **cobrar atraso com uma ponta longe num dia sem marco de intervalo**. A bateria registra a regra vigente de **zero** enquanto a pergunta segue aberta. O B-I27c ficou vermelho no **trabalhado**. O pino do F2b trata de outra pergunta, a indenização de 15 min na faixa de 4h–6h. `app/docs/RELATO-ARQUIVO.md:701`, `app/ponto/calculador/regras.py:263`, `app/ponto/tests/test_o280_bateria_da_lei.py:4296`, `app/ponto/tests/test_o280_bateria_da_lei.py:1400`
-
-### Outras 3 ocorrências
-
-- **O62 · `PausaSemMarcoNoDiaTest`.** O juiz passa `pausas=()` com DNA livre. Isso pula a consulta do template pela data e cai nos 60 min por duração nos dois dias. Em leitura isolada do helper, a consulta com data deu **90 na sexta e 60 no sábado**, ambos `janela declarada`. A cura proposta é alimentar o cenário de janelas com DNA fixo e as pausas de cada data vindas de `TipoEscala.pausas_do_dia`, com a ata correspondente. O teste vizinho exige que DNA livre continue elegendo duração, e o RELATO registra a precedência geral como questão do O62-b. `app/ponto/juiz_batida.py:127`, `app/ponto/juiz_batida.py:369`, `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:90`, `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:155`, `app/escala/models.py:281`, `app/docs/RELATO.md:4182`
-- **`CatracaTurnoDoParTest`.** O censo AST da cópia confirmou uma única entrada ausente no registro, `ponto/juiz_batida.py::_janela_cadastrada_no_template`. Se a extração ficar, registrar a função na lista de composição no mesmo commit, com a igualdade do teste intacta. `app/ponto/juiz_batida.py:150`, `app/core/medida_turno_do_par.py:442`, `app/core/tests/test_medida_turno_do_par.py:142`, `app/core/tests/test_medida_turno_do_par.py:527`
-- **`HerancaDoVaoTest` · ramo2.** O espelho chega à pré-assinalação com um `SimpleNamespace` sem `eh_dia_trabalho` e aborta antes de chamar o PDF. Completar os vínculos do cenário com o contrato de trabalho e pausas do dia, mantendo as duas leituras e os totais esperados. O motor mensal já verifica se `eh_dia_trabalho` é chamável, enquanto a pré-assinalação o chama diretamente. `app/ponto/tests/test_ramo2_heranca_vao.py:615`, `app/ponto/tests/test_ramo2_heranca_vao.py:673`, `app/ponto/motor_calculo_v2.py:2128`, `app/ponto/motor_calculo_v2.py:2681`
-
-**Base conhecida.** `Fatia2RegistroTest` já consta como vermelho no `main`. A cura registrada é fazer o selo ler também o RELATO arquivado. `Bug86FolgaNaoPintaDeOkTest` é base informada no pedido, com reprodução no `main` **[nao verificado]**. A triagem desse caso começa pela origem da lavra de `status_dia` após criar as batidas, pois o leitor devolve a coluna quando ela está preenchida. `app/docs/RELATO.md:682`, `app/docs/RELATO.md:788`, `app/ponto/tests/test_a2_precedencia.py:238`, `app/ponto/signals.py:158`, `app/ponto/status_dia.py:286`
-
-_11296 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11300 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
