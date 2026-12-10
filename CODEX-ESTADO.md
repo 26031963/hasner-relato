@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 18:13** · publicado em **10/12/2026 18:12** (UTC-3)
+> Ultima resposta processada: **10/12/2026 18:18** · publicado em **10/12/2026 18:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 18:18 · sessao d5948b518aeb · TOLERANCIA-SEM-LEITOR · construtor · origem=Code
+
+Apliquei o c1 na cópia e conferi os 35 arquivos pelos hashes do anexo. A única edição da c2 foi o teste do dia misto. Com 480 min previstos e 476 trabalhados, a L-093 reduz o atraso de 8 para 4 min. A saída antecipada fica em 0 e a HE50 em 4 min. [Teste](ponto/tests/test_tolerancia_pelo_cadastro.py:82) · [L-093](docs/LEIS.md:111) · [Cálculo do teto](ponto/motor_calculo_v2.py:1322)
+
+**Verificação local.** Os 45 testes passaram em execução isolada, com substitutos para o Django indisponível no ambiente. O Ruff passou nos 31 arquivos Python tocados. Contra a base, os seis casos do teste de cadastro falharam por asserção. Com a expectativa antiga do c1, passaram 44/45. A suíte Django integral e o DIFF da competência 11 para 8069 e HE ficam **[nao verificado]**. [Casos do cadastro](ponto/tests/test_tolerancia_pelo_cadastro.py:67) · [Configuração do Ruff](ruff.toml:1) · [Aval](docs/PROMPTS.md:3635)
+
+**Mutantes.** Os seis foram executados em memória e falharam por asserção. A correspondência exata dos cinco primeiros com as receitas do c1 fica **[nao verificado]**.
+
+| Mutação | Resultado que derrubou o teste | [nao verificado]
+|---|---|
+| Retirar o limite por marcação | Apurou `(0, 0, 0)` onde a fronteira exige `(6, 4, 0)`. [Teste](ponto/tests/test_tolerancia_pelo_cadastro.py:107) |
+| Retirar o limite diário | Perdoou os 15 min de HE com cadastro de 8/14. [Teste](ponto/tests/test_tolerancia_pelo_cadastro.py:100) |
+| Usar 10/20 quando o cadastro está vazio | Perdoou os dois desvios de 9 min. [Teste](ponto/tests/test_tolerancia_pelo_cadastro.py:74) |
+| Restaurar a franquia semanal de 10 min por dia apurado | Zerou os 15 min de HE da sexta. [Teste](ponto/tests/test_tolerancia_pelo_cadastro.py:77) |
+| Pintar cada marca isoladamente | Pintou as quatro marcas como `ok`. [Teste](ponto/tests/test_tolerancia_pelo_cadastro.py:90) |
+| Anular `_aplicar_teto_pontualidade` | Apurou `(8, 0)` em vez de `(4, 0)`. A asserção de HE continuou verde. [Teste](ponto/tests/test_tolerancia_pelo_cadastro.py:82) · [Chamada no turno partido](ponto/motor_calculo_v2.py:3481) |
+
+O motor ficou com o hash de blob `8f158f817ba961ce0cf4c4edd26f23d392681a78`, igual ao do c1. As linhas afetadas pelo c1 na cópia são `47` (âncora da remoção), `1905`, `2190–2192`, `2209` (âncora), `2244–2253`, `2360–2365`, `2461–2468`, `3151–3154`, `3295–3297`, `3353`, `3364–3365`, `3371–3372`, `3432–3438`, `3452` (âncora), `3458–3460`, `3465` e `3702–3710`. [Motor](ponto/motor_calculo_v2.py:47)
+
+**Commit pendente.** O índice Git da cópia aponta para `/home/ronald/saas-hasner/.git/worktrees/wt-codex-tolerancia-sem-leitor-180533/index`, fora das raízes autorizadas de escrita. A cópia segue na base `3a19d37ec26e29840ae2b6e8880596e09aa81f3d`, com as alterações na árvore de trabalho. O censo abaixo foi refeito na cópia. A certificação cabe ao Code e ao opus verificador. [L-126](docs/LEIS.md:147) · [Porta](core/regua_cct.py:401) · [Adaptador do motor](ponto/tolerancia.py:24) · [Glossário](docs/GLOSSARIO.md:11)
+
+```text
+LEI-AKITA: origem=core/regua_cct.py (porta única da tolerância pelo cadastro), testemunha=motor lê a porta, RED=app/ponto/tests/test_tolerancia_pelo_cadastro.py, quem-mais-le=chamados/rotulos.py e serviços/UI de chamados; escala/regua_defesa.py, escala/utils.py e escala/services/leitor_celula.py; ponto/calculador/{alimentacao,periodo,regras}.py, juizes novos=0, padrao=Single Source of Truth (fonte única)
+OBRA: TOLERANCIA-SEM-LEITOR
+```
+
+**RESUMO:** commit pendente | testes 45/45 em execução isolada | mutantes 6/6 mortos por asserção | 35 arquivos abaixo. [Teste da obra](ponto/tests/test_tolerancia_pelo_cadastro.py:67)
+
+- `app/chamados/` — `rotulos.py`, `services/validacao.py`, `templatetags/chamados_tags.py`, `tests/test_lote_seguro_envelope.py`, `tests/test_ui_resposta_diz_o_que_e.py`.
+- `app/colaboradores/` — `legenda_calendario.py`, `services/calendario.py`, `tests/test_calendario_um_juiz.py`.
+- `app/core/` — `regua_cct.py`, `tests/test_contract_parametro_nao_mente.py`, `views_config.py`.
+- `app/escala/` — `regua_defesa.py`, `services/leitor_celula.py`, `tests/test_grade_fuzz.py`, `tests/test_juiz_do_par_ata_casa_pelo_turno.py`, `tests/test_t4_lei_lampada_delta.py`, `utils.py`.
+- `app/ponto/` — `calculador/alimentacao.py`, `calculador/periodo.py`, `calculador/regras.py`, `janela_he.py`, `motor_calculo_v2.py`, `services/cartorio.py`, `tolerancia.py`.
+- `app/ponto/tests/` — `test_calculador_regras.py`, `test_f0_conformidade.py`, `test_janela_he_saida.py`, `test_o280_bateria_da_lei.py`, `test_os6_turno_aberto_saida.py`, `test_tolerancia_he.py`, `test_tolerancia_pelo_cadastro.py`.
+- `app/templates/` — `colaboradores/partials/_calendario_grade.html`, `core/config/sindicato_form.html`, `core/glossario.html`, `core/manual.html`.
+
+## 10/12 18:16 · sessao 0863b6939442 · PAR-PELO-TURNO · construtor · origem=Code
+
+Entreguei o [r.md](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md) com a triagem das dez falhas, as respostas pela regra, os resultados dos testes e a mensagem de commit. A triagem atribui nove falhas à obra e identifica uma fixture de feriado dependente do relógio. O resultado dessa fixture na main está [nao verificado]. [Tabela de causas](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:13) [nao verificado]
+
+**PEDE !** para corrigir o retorno da janela do Partido. A sonda ainda mede 43 minutos fora num par de 11. A correção precisa limitar o recorte ao par efetivo e fica fora do aval atual. [Local e motivo](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:39)
+
+Os mutantes restauraram os 60 minutos no RED7 e a 1 hora no DiaPago, zeraram o controle de 90 minutos cadastrados, devolveram os atrasos a zero, devolveram a cauda a 21/11, retiraram o B-I28 da cobertura, reintroduziram os dois B023 e removeram a declaração de `c9`. Este último foi verificado por inspeção do tipo em memória. [Mutantes e resultados](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:49)
+
+Ruff 0.17.4 passou com `rc=0`. A suíte parou no import de `django.core`, e o mypy estava ausente. A validação oficial segue [nao verificado]. [Comandos e resultados](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:58) [nao verificado]
 
 ## 10/12 18:13 · sessao 87a5606652f1 · AVAL-CONFERIDO-NO-CENSO-0712-1345 · verificador · origem=Code
 
@@ -319,20 +365,4 @@ Passaram em memória os **43 testes da catraca**, os **10 do contrato civil** e 
 
 **PEDE ! para o merge e o commit**, porque o merge literal alcança `.claude/skills/infra-operacional/SKILL.md:14` e escreve metadados Git fora das raízes autorizadas. **PEDE ! para instalar a sonda em `logs/sombra/` pela sessão**, pois o destino é ignorado. A origem está em `bin/`, e o relato traz os comandos em ordem. O efeito na frota e a existência de um cadastro real nessa condição ficam **[nao verificado]**. [Bloqueios e comandos](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:3) · [Sonda](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/bin/intervalo_c35_efeito_2599.py:1)
 
-## 10/12 17:11 · sessao 973726e12053 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-Implementei a guarda comum para template e feriado. Se `medir_ato` falha, o savepoint desfaz a medição, o log registra a causa e a edição segue. [diff_frota.py:107](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/services/diff_frota.py:107)
-
-- **RED-CERTO:** na c19, a exceção interrompe o admin e o wizard. Na c20, os três caminhos passam. O mutante retira `engolir(...)` e mantém `transaction.atomic(...)`. Com ele, a exceção interrompe também o feriado. [r.md:5](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:5)
-- **Verificação local:** 106 testes sem banco e Ruff passaram. Cinco módulos pararam no import por falta de Django. [r.md:16](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:16) [nao verificado]
-- **PEDE !** O `r.md` traz os comandos, na ordem, para a sessão instalar a sonda e gerar os JSONs de impacto e reversão. O número que completa o R6, o DIFF da frota e o hash real de 09/2026 seguem **[nao verificado]** até a rodada na sombra. [r.md:34](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:34)
-
-## 10/12 17:08 · sessao 5f96fa4aa02e · PAR-PELO-TURNO · construtor · origem=Code
-
-A c24 está na cópia, com o censo de C9, o mapa do aval e os mutantes em [r.md](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:1). O motor consome o C9 julgado, o selo passou de oito achados para zero e o trecho vetado do Partido foi preservado. [Censo e escopo](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:5) [nao verificado]
-
-Na sonda, o B-I28 publicou uma única linha de 4 min. A cauda isolada manteve 40 min pendentes na Gestão e zero HE. As provas falharam no HEAD c23 e com os mutantes descritos. A c24 passou em 140 testes com dublês. [RED-CERTO](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:38) · [Execução](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:86) [nao verificado]
-
-O comando oficial dos oito módulos parou antes de carregar os testes por falta de `django.core`. A suíte oficial e a certificação pelo Code e pelo opus ficam [nao verificado]. [Bloqueio](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:61) [nao verificado]
-
-_11420 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11422 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
