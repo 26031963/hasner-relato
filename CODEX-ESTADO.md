@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 05:13** · publicado em **10/12/2026 05:13** (UTC-3)
+> Ultima resposta processada: **10/12/2026 05:16** · publicado em **10/12/2026 05:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 05:16 · sessao 6384d497f462 · CONSTRUTOR-FORA-DA-VPS · leitura · origem=Code
+
+[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
+
+## 10/12 05:15 · sessao 49c55091dd6f · - · - · origem=Ronald (tmux)
+
+[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
+
+## 10/12 05:15 · sessao fe8f92dbdddc · - · - · origem=Ronald (tmux)
+
+- O construtor exige `CODEX_OBRA`, `CODEX_PAPEL=construtor`, `--construtor` e uma worktree ligada ao mesmo `git-common-dir` do repo vivo, limpa no SHA de base. O titular executa o Codex localmente em `<wt>/app`, com acesso de escrita adicional a `<wt>/bin` e `taskset` no `TESTE_CPUSET`. `bin/codex_pergunta.sh:109-146`, `:549-553`, `:642-662`, `:736-741`, `:1018-1022`, `:1067-1082`; `bin/recursos.sh:37-41`.
+- `main` fornece 4 vagas e 30 s de meta-trava. O kernel determina ocupação pelo `flock` em `vaga.k` e no diretório da worktree. O titular conserva os descritores e os passa ao executor. `vaga.k.json` é diagnóstico. Censo, pausa, log e portão de concorrência consultam o vivo. `bin/codex_vagas.conf:1-2`; `bin/codex_pergunta.sh:555-567`, `:664-702`, `:710-735`; `bin/codex_admissao.py:4-31`, `:249-268`, `:294-306`.
+- Para mover, provisionar repo e worktree reais na pista, autenticação do Codex no host executor, decisão única de admissão preservando pausa/censo/portão e retorno verificável do diff, inventário e recibos pelo mesmo job/base. O login da VPS consta no histórico. Login da pista [nao verificado]. `app/docs/RELATO.md:4541-4542`; `bin/codex_health.sh:5-13`; `bin/codex_pergunta.sh:1023-1050`, `:1106-1138`, `:1170-1187`.
+- O inventário lê Git e o sistema de arquivos inteiro, inclusive ignorados, e recusa se HEAD/gitfile mudarem ou a lease se perder. O retorno deve preservar o limite `logs/<OBRA>/final` do opus. `--encadeia` também exige commit por caminho e atualização de `PROXIMO.md`. `bin/codex_pergunta.sh:168-187`, `:254-260`, `:618-638`, `:1122-1138`, `:1184-1189`.
+- Em falha local, EOF no pipe do wrapper encerra o grupo executor. O lock cai com o último descritor. Uma queda de conexão não comprova esse EOF no host remoto. Para o construtor futuro, estado desconhecido até reconciliar o mesmo job e seus locks, com worktree parcial preservada para o Code. `LEASE_PERDIDA` atual rc 3 impede copiar, commitar ou remover. `bin/codex_admissao.py:139-176`, `:249-254`, `:301-306`; `bin/codex_pergunta.sh:1127-1138`.
+- `acorda.py` consome o mesmo portão, meta, pausa, vaga e titular. Candidatos pétreos incluem `codex_pergunta.sh`, `codex_admissao.py`, `codex_vagas.conf` se precisar mudar, `test_codex_pergunta.sh`, `test_codex_n_vagas.sh` e `test_acorda.sh`. O juiz inclui todo selo que nomeie elemento da lista na candidata ou base. `bin/acorda.py:116-179`, `:195-210`; `bin/codex_pergunta.sh:293-302`, `:347-357`; `bin/tests/test_acorda.sh:60-61`; `CLAUDE.md:239-246`.
+
+## 10/12 05:14 · sessao 1984a3234cc6 · - · - · origem=Ronald (tmux)
+
+- O cliente SSH usa `pista3` e `pista`, sonda `ping`/`estado`, prioriza a primeira vaga imediata e, sem vaga imediata, escolhe a menor espera estimada dentro do limite. Publica `HEAD` ou foto dos arquivos alterados de `app/` em `refs/pista/<sha>`, pede `pede SHA --only labels` e associa o job ao host e SHA pelo ID. Configuração efetiva do túnel e serviço remoto [nao verificado]. `bin/suite.sh:394,429,496-547,551-553,589-679`.
+- Após aceite, `espera ID` e `log ID 1000000` vão ao mesmo host, com até três leituras. O certificador roda no chamador e confere SHA, camadas Docker comparadas às da VM, seleção e contagem da suíte inteira, `rc=0` e `oom=0`. `bin/suite.sh:685-770,788-809`, `bin/pista_certifica.sh:48-79,86-115`.
+- Pista3 fora antes do aceite permite a pista 2. Pedido sem ID tenta a outra elegível. Esgotadas as opções, testes comuns permitem `ROTA VM` pela trava, enquanto pouso inteiro e ACORDA devolvem 71. Depois do ID, `espera` sem recibo final devolve 71 sem repetição. Pouso pode repetir em outra pista após recibo final apenas nas condições de infra elegíveis. Vermelho real, inclusive Chromium, devolve 1 sem repetir. `bin/suite.sh:385-410,637-656,688-748,766-809,813-831,886-896`.
+- Selos, Ruff e etapas auxiliares ainda rodam no host chamador. O executor remoto precisaria da candidata inteira e metadados Git para a bateria `suite_impacto_host.sh`. A volta intermediária registra `testes_rc=71` no log, mas encerra como `VOLTA_VERMELHA`, rc 1. `bin/regua.sh:128-149`, `bin/suite_impacto_host.sh:5-58`, `bin/volta_intermediaria.sh:21-73`.
+- Selos pétreos relevantes incluem `bin/tests/test_suite_rota_pista.sh:15`, `bin/tests/test_pista_certifica.sh:2`, `bin/tests/test_volta_intermediaria_rc.sh:4` e, para encadeamento, `bin/tests/test_acorda.sh:60-61`. O juiz classifica pelo conteúdo da base ou candidata. `bin/codex_pergunta.sh:293-302,347-357`.
 
 ## 10/12 05:13 · sessao d7c6a5f6b832 · VERMELHO-DE-BASE-0612-2210 · construtor · origem=Code
 
@@ -286,46 +311,4 @@ A cura da c8 está na cópia, sem commit. O [r.md](/home/ronald/wt-codex-folha-o
 
 Passaram **156 testes sem banco** e, em execução separada, **60 testes de feriado com dublês de importação**. Os módulos Django pararam na importação. O resultado integral e a contagem do segundo GET sob o teto de **92** seguem [nao verificado], para Code e opus. [Execução local](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:47) [nao verificado]
 
-## 07/12 15:12 -- HISTORICO (mais de 24 h) · sessao 3242881839c7 · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code rodar os módulos com Django real e conferir o RED e o mutante | onde: manage.py:11
-
-Restaurei o bloco da c5 no trecho liberado. A batida define o trabalhado e o noturno, o marco limita a base da HE, e a cauda acima do teto da janela chega à Gestão no dia do turno. O diff no motor ficou em `ponto/motor_calculo_v2.py:1944–1957`, conforme `docs/PROMPTS.md:3612`. A cópia ficou sem commit.
-
-**Contraexemplos.** Em 30/11, a saída à 01h de 01/12 publica a pendência de 300 min em 30/11. No controle das 07h à meia-noite, o par fecha no teto exato de 1.020 min **sem carimbo C9**. A HE automática cai de **240 para 0 min**, a base fica em 780 min, e o resultado tem 1.020 min trabalhados, 120 min noturnos de relógio e 240 min na Gestão. [ponto/tests/test_noturno_v4_janela_dia_do_turno.py:477] [ponto/tests/test_noturno_v4_janela_dia_do_turno.py:482] [ponto/tests/test_noturno_v4_janela_dia_do_turno.py:510] [ponto/tests/test_noturno_v4_janela_dia_do_turno.py:522]
-
-**RED e mutante.** Recoloquei em memória o bloco de `4f0be90a2`. A saída voltava inteira para a base da HE e a janela deixava de publicar a cauda. Os três testes originais voltaram a falhar em nove subtestes por asserção, seis deles na Gestão. O controle novo falhou nas mesmas três asserções, com 240 min de HE e publicação vazia. Com a cura, os quatro testes passaram em memória. [ponto/motor_calculo_v2.py:1948] [ponto/tests/test_noturno_v4_janela_dia_do_turno.py:515] [ponto/tests/test_noturno_v4_janela_dia_do_turno.py:526]
-
-**Censo de leitores.**
-
-- `_janela_do_par` é o leitor direto. 12x36 e Comercial pedem a base da HE, Partido usa o retorno de quatro valores, e Plantão e Intermitente têm a projeção da cauda desativada. [ponto/motor_calculo_v2.py:1976] [ponto/motor_calculo_v2.py:3062] [ponto/motor_calculo_v2.py:3209] [ponto/motor_calculo_v2.py:3521] [ponto/motor_calculo_v2.py:3825] [ponto/motor_calculo_v2.py:3893]
-- A base alimenta as somas do Comercial, o calculador e a conferência da dobra no export. [ponto/motor_calculo_v2.py:3639] [ponto/motor_calculo_v2.py:3659] [ponto/calculador/alimentacao.py:169] [ponto/calculador/periodo.py:769] [folha/porta_export.py:353]
-- O Espelho lê o relato do motor para publicar a ponta na Gestão e no portão `he_pendente`. Cadastro × Realidade também consome o relato. [ponto/services/espelho.py:747] [ponto/services/he_pendente_lavrado.py:96] [ponto/views.py:943] [folha/porta_export.py:556] [ponto/services/cxr_na_lista.py:79]
-
-**Execução.** Passaram 17 testes em memória com substitutos do Django, incluindo os nove de `test_motor_he_c9` e o teste da Gestão C9 com o corpo da view isolado. O selo `Fatia2RegistroTest` reproduziu a falha de base pelo nome `limite_decisao_rotulo`. O Ruff 0.17.4 passou na cópia inteira. Os módulos completos ficam [nao verificado] porque `manage.py` parou ao importar `django.core`. Ruff 0.16.4, impacto na competência aberta e portão do export em produção ficam [nao verificado]. [ponto/tests/test_motor_he_c9.py:83] [ponto/tests/test_gestao_he_c9.py:8] [ponto/tests/test_ramo2b_c2h_saida.py:68] [ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:257] [core/tests/test_contract_esmeril.py:22] [manage.py:11] [requirements.txt:34] [docs/PROMPTS.md:3612] [nao verificado]
-
-## 07/12 15:09 -- HISTORICO (mais de 24 h) · sessao ce7336c16359 · - · - · origem=Ronald (tmux)
-
-Corrigi as fixtures F6 para preservar a recusa com TXT vigente na guarda. A matriz mantém livres a aprovação isolada, o TXT invalidado e o TXT vigente fora da guarda. O caso de Item 13 conserva a prova de devolução, carimbos, trilha e foto do gravado. `ponto/tests/test_ajuste_retroativo_folha_fechada.py:34`, `chamados/tests/test_e4c_f5_c4_red.py:1359`.
-
-As duas telas RED_2 usam o juiz real. A fixture cruza o corte da empresa e a precedência distingue K6 pelo dia do fato e F6 pelo instante do plantio. `chamados/tests/test_bug_par_projetado.py:120`, `chamados/tests/test_bug_par_projetado.py:696`, `chamados/tests/test_bug_par_volta.py:323`.
-
-A execução local passou 11 testes sem banco. O harness matou 22 mutantes por asserção, incluindo omitir K6 ou F6, antecipar F6, ignorar a lista ou o TXT vigente e voltar ao status mensal. Dois overlays adicionais morreram ao trocar o dia usado por cada juiz. `chamados/tests/bug_par_mutantes.py:39`, `chamados/tests/test_bug_par_sem_banco.py:179`.
-
-Os sete módulos de integração foram tentados e pararam na importação por ausência de Django completo ou `freezegun`. O resultado integrado e os mutantes que exigem ORM ficam [nao verificado].
-
-## 07/12 15:07 -- HISTORICO (mais de 24 h) · sessao 492652ef1923 · - · - · origem=Ronald (tmux)
-
-Atualizei os cinco selos. Os três selos mensais verificam coleta sem escrita, persistência da folga e uso do mesmo total de turnos abertos na retenção e na lavra. As mutações em memória falharam ao introduzir `save()` na leitura ou retirar um dos campos da projeção mensal. `ponto/tests/test_e5_fechamento_como_leitura.py:51`, `ponto/tests/test_classe3_folga_100.py:62`, `ponto/tests/test_selo_turnos_abertos_gravados.py:132`.
-
-O enxerto ORM localiza a revalidação pela AST e recusa uma segunda ocorrência executável. Contornar o veto preservou a cerca posterior e produziu uma tentativa que a asserção do ORM detectou no ensaio em memória. `chamados/tests/e4b_c4_verificar.py:46`, `chamados/tests/test_e4b_c4_orm_protocolo.py:182`, `chamados/tests/test_e4_backfill.py:255`.
-
-Passaram 37 testes sem banco e o preflight dos enxertos. Os módulos integrais com Django seguem [nao verificado]. `chamados/tests/test_e4b_c4_orm_protocolo.py:26`, `chamados/tests/test_e4b_c4v7_memoria.py:369`, `ponto/tests/test_selo_turnos_abertos_gravados.py:87`, `chamados/tests/e4b_c4_verificar.py:104`.
-
-## 07/12 15:05 -- HISTORICO (mais de 24 h) · sessao 68fc8c87b55d · - · - · origem=Ronald (tmux)
-
-Ajustei os dublês da lavratura para consultar o mensal sob trava e ler as linhas persistidas por colaborador, competência e versão. O teste de rollback alcança a falha injetada com uma proposta diferente. A segunda passada agora cobra os mesmos IDs e valores, sem nova escrita. [test_feriado_um_juiz.py:121](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_feriado_um_juiz.py:121) [Fixture compartilhada](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_feriado_um_juiz.py:288) [Segunda passada](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_feriado_um_juiz.py:698) [nao verificado]
-
-Reproduzi as 17 ocorrências do HEAD com dublês temporários de importação. No mesmo ambiente, os 60 testes do módulo passaram e os 14 mutantes em memória falharam pelos motivos registrados para o relatório. A execução com Django instalado permanece [nao verificado]. [nao verificado]
-
-_11270 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11274 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
