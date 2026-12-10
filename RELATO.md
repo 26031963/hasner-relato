@@ -1321,6 +1321,15 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 18:32 PAR c26 commit 5b523447a na wt 104635 (motor :1960 :1977-1985, aval PAR-RECORTE); inteira_c25 cancelada (job 1210181917_93a4e865); inteira_c26 lancada
 - 18:34 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR triagem_c26/r.rc (18:33 rc=0): RESUMO a=0 b=1 c=0 -- test_reavaliar_feriado_pelo_juiz:105 VERMELHO-DE-BASE (relogio solto: depois das 17h o cartorio lavra a ata; falha no main) -> ATELA vai ao opus final (laudo em final/laudo_c26.md)
 - 18:34 DESPACHO VERMELHO-DE-BASE-0612-2210 relogio_feriado_c1: cura do relogio solto do teste (bug no caminho, LEI-AKITA 6) -> Codex construtor (wt nova sobre 3a19d37ec)
+- 18:36 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 pouso_b/r.rc (18:34 rc=0): NO AR -- merge cf96c8a8f (arvore e70054d14 = a aprovada, digest ff8cc8db, 6 arquivos), deploy ok 18:34:52; metade 1 do pronto do RECIBO-DE-PARTIDA-V3 cumprida; metade 2 = 1o recibo de CUSTO pelo verificador: CUSTO-DE-COORDENACAO-TURNOS-1012-0235 i7 (991c4de7d, merge-tree limpo sobre cf96c8a8f = 12315cef6, guardado=4736c8ff) -> opus final pela porta nova.
+- 18:37 colhido INTERVALO-PRE-ASSINALADO-CONTRATO insumos_c37/r.rc (18:35 rc=0): sonda de insumos entregue (bin/intervalo_c37_insumos.py na wt, instrumento de medida, nao commitado) -> sombra_c37 lancada (51 pares, antes x depois, agora=18:07:23).
+- 18:37 colhido ORACULO-E6-43-DEFEITOS triagem_c18/r.rc (18:36 rc=0): a=10 b=1 c=0; (a) = pareador A1 novo em oraculo_r1.py:174 (pareadores 9->10) + carregar_periodo; (b) reavaliar_feriado = VERMELHO-DE-BASE (fatia relogio_feriado_c1). construtor_c19 lancado: cura no codigo (ler pares da autoridade), proibido subir catraca.
+- 18:38 colhido ORACULO-E6-43-DEFEITOS construtor_c19/r.rc (18:37 rc=2): PRE_CHECK, wt suja por app/r.md (rascunho da c18, 18:04) -> movido a logs, c19 relancado.
+- 18:39 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR verificador final c26: APROVA, recibo final/laudo_c26.md guardado=a6ed9bbd (= digest do merge-tree 1261986a sobre cf96c8a8f); pouso ESPERA a ordem: posicao 19 da ORDEM-VIVA, arquivo em comum com PAR (14) e INTERVALO (5) -- TUDO-ANDA-1012-1745. 4 obs nao bloqueantes no laudo (kwarg conferir_tipo_nominal sem uso; vigia_pareador_celula.py:108 por posicao; D3 remedir pos-deploy).
+- 18:39 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 verificador final i7: APROVA, recibo final/laudo_i7.md guardado=4736c8ff -- 1o recibo de CUSTO pelo verificador pela porta nova (pronto do RECIBO-DE-PARTIDA-V3). pouso_i7b lancado (merge sobre cf96c8a8f, deploy --sem-migrate).
+- 18:39 colhido INTERVALO-PRE-ASSINALADO-CONTRATO sombra_c37/r.rc (18:38 rc=0): 51 linhas de insumos antes x depois (logs/INTERVALO-PRE-ASSINALADO-CONTRATO/insumos_51); ex col1031 27/11: pausa pre-assinalada 60 aplicada + atraso 0 -> 11,62 (entrada 19:11 x hi 19:00). classifica_c37 (Codex) pela regra lancado.
+- 18:41 colhido VERMELHO-DE-BASE-0612-2210 relogio_feriado_c1/r.rc (18:38 rc=0): freeze_time nas 2 classes (reavaliar_feriado, e4_1 cron); commit 394d92461 na wt 183357; Django nao rodou no Codex -> inteira_c1 lancada 18:41
+- 18:41 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 pouso_i7b/r.rc (18:39 rc=0): pousado cbb30a957, deploy ok 18:39:29; NO AR SEM EFEITO ate o primeiro uso real do bin/rito.py
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
@@ -6620,6 +6629,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 18:41:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:17c41077c6 (316 car., na trilha privada)
 
 **10/12 18:29:40 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5a34416f76 (482 car., na trilha privada)
 

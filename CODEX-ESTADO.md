@@ -1,7 +1,98 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 18:35** · publicado em **10/12/2026 18:34** (UTC-3)
+> Ultima resposta processada: **10/12/2026 18:38** · publicado em **10/12/2026 18:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 18:38 · sessao 1e8f97340708 · VERMELHO-DE-BASE-0612-2210 · construtor · origem=Code
+
+Congelei o relógio às **16h de São Paulo no dia de cada fixture**. A mudança cobre `ReavaliarFeriadoPerguntaAoJuizTest` e o vizinho `CronLeOJuizNaoALavraTest`, que também cria uma célula de trabalho antes de abrir o chamado. O diff contém somente esses dois arquivos de teste. A comparação da AST com a base confirmou que as fixtures e as asserções foram preservadas. [test_reavaliar_feriado_pelo_juiz.py:24](/home/ronald/wt-codex-vermelho-de-base-0612-2210-183357/app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:24) · [test_e4_1_cron_le_o_juiz_nao_a_lavra.py:31](/home/ronald/wt-codex-vermelho-de-base-0612-2210-183357/app/ponto/tests/test_e4_1_cron_le_o_juiz_nao_a_lavra.py:31) [nao verificado]
+
+### Reprodução e mutante
+
+O teste Django isolado, o arquivo completo e os vizinhos pararam na importação de `django.core`, todos com **rc 1**. O RED original `'aberto' != 'resolvido'` consta no anexo. A reprodução dessa asserção e o resultado da suíte Django nesta cópia ficam **[nao verificado]**. [app/manage.py:11](/home/ronald/wt-codex-vermelho-de-base-0612-2210-183357/app/manage.py:11) · [app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:108](/home/ronald/wt-codex-vermelho-de-base-0612-2210-183357/app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:108) [nao verificado]
+
+A sonda sem banco executou o signal e o corte temporal do código da cópia, com um dublê para registrar a chamada à lavra. A leitura de `_celula_furada()` retornou `None` com ata vazia e `True` com a ata de trabalho e lâmpada apagada fornecida à sonda. A guarda só consulta o feriado quando essa leitura retorna `None`. [app/chamados/signals.py:222](/home/ronald/wt-codex-vermelho-de-base-0612-2210-183357/app/chamados/signals.py:222) · [app/ponto/services/cartorio.py:2247](/home/ronald/wt-codex-vermelho-de-base-0612-2210-183357/app/ponto/services/cartorio.py:2247) · [app/chamados/juizes.py:559](/home/ronald/wt-codex-vermelho-de-base-0612-2210-183357/app/chamados/juizes.py:559) · [app/chamados/models.py:1366](/home/ronald/wt-codex-vermelho-de-base-0612-2210-183357/app/chamados/models.py:1366)
+
+| Sonda nas duas fixtures | Chamada à lavra | rc |
+|---|---:|---:|
+| Base às 16h59 | 0 | 0 |
+| Base às 17h01 | 1 | 1 |
+| Relógio externo às 17h01 e instante da fixture às 16h | 0 | 0 |
+| Mutante com relógio externo às 17h01 | 1 | 1 |
+
+O **mutante** elimina somente o `@freeze_time(...)` da classe sob prova, deixando o signal ler o relógio externo. A sonda ignorou o decorador em memória e falhou nas duas fixtures pela chamada à lavra. A queda do mutante na asserção Django permanece **[nao verificado]**. [app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:24] [app/ponto/tests/test_e4_1_cron_le_o_juiz_nao_a_lavra.py:31]
+
+### Censo dos vizinhos
+
+- **Corrigido** `test_e4_1_cron_le_o_juiz_nao_a_lavra` cria célula de trabalho em data fixa e abre `batida_ausente` antes de chamar a mesma reavaliação. [app/ponto/tests/test_e4_1_cron_le_o_juiz_nao_a_lavra.py:51] [app/ponto/tests/test_e4_1_cron_le_o_juiz_nao_a_lavra.py:58] [app/ponto/tests/test_e4_1_cron_le_o_juiz_nao_a_lavra.py:88]
+- `test_varredura_feriado_evento` abre o chamado antes de preparar a célula de folga. `test_reavaliar_catalogo_premissa` usa data relativa e prepara `trabalha=False` no caso de fechamento. `test_c5_emissores` usa D−2. `test_furo_feriado_pelo_juiz` passa `agora` ao funil. `test_precedencia_folga_de_calendario_e_do_vinculo` consulta a precedência diretamente. [app/chamados/tests/test_varredura_feriado_evento.py:50] [app/ponto/tests/test_reavaliar_catalogo_premissa.py:40] [app/ponto/tests/test_reavaliar_catalogo_premissa.py:77] [app/chamados/tests/test_c5_emissores.py:46] [app/ponto/tests/test_furo_feriado_pelo_juiz.py:55] [app/ponto/tests/test_precedencia_folga_de_calendario_e_do_vinculo.py:41]
+- `test_e2_celula_regenerada_reavalia` e os quatro vizinhos JV1 já usam `@freeze_time`. [app/chamados/tests/test_e2_celula_regenerada_reavalia.py:39] [app/chamados/tests/test_jv1_feriado_vira_vigia.py:38] [app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:124] [app/chamados/tests/test_jv1_volta3_municipio_e_quem_chegou.py:21] [app/chamados/tests/test_jv1_volta4_posto_do_dia.py:63]
+
+### Comandos na cópia
+
+As quatro invocações Django abaixo retornaram **rc 1** no mesmo import. `git diff --check` retornou **rc 0**. Três testes estruturais dos vizinhos rodaram com `unittest`, sem Django, com **rc 0**. [app/manage.py:11] [app/ponto/tests/test_e4_1_cron_le_o_juiz_nao_a_lavra.py:150] [app/chamados/tests/test_c5_emissores.py:27] [nao verificado]
+
+```bash
+alvo=ponto.tests.test_reavaliar_feriado_pelo_juiz
+caso="$alvo.ReavaliarFeriadoPerguntaAoJuizTest.test_MORDE_celula_que_nao_leu_o_feriado_nao_decide"
+PYTHONDONTWRITEBYTECODE=1 CONGELAR_EM='2026-12-10 16:59:00-03:00' python3 manage.py test "$caso" --settings=config.settings.ci --noinput
+PYTHONDONTWRITEBYTECODE=1 CONGELAR_EM='2026-12-10 17:01:00-03:00' python3 manage.py test "$caso" --settings=config.settings.ci --noinput
+PYTHONDONTWRITEBYTECODE=1 CONGELAR_EM='2026-12-10 17:01:00-03:00' python3 manage.py test "$alvo" --settings=config.settings.ci --noinput
+PYTHONDONTWRITEBYTECODE=1 python3 manage.py test \
+  ponto.tests.test_e4_1_cron_le_o_juiz_nao_a_lavra \
+  ponto.tests.test_reavaliar_catalogo_premissa \
+  ponto.tests.test_furo_feriado_pelo_juiz \
+  ponto.tests.test_precedencia_folga_de_calendario_e_do_vinculo \
+  chamados.tests.test_varredura_feriado_evento \
+  chamados.tests.test_e2_celula_regenerada_reavalia \
+  chamados.tests.test_c5_emissores \
+  chamados.tests.test_jv1_feriado_vira_vigia \
+  chamados.tests.test_jv1_volta2_lugar_e_ciclo \
+  chamados.tests.test_jv1_volta3_municipio_e_quem_chegou \
+  chamados.tests.test_jv1_volta4_posto_do_dia \
+  --settings=config.settings.ci --noinput
+git diff --check
+```
+
+### Mensagem de commit proposta [nao verificado]
+
+```text
+Fixa o relógio das fixtures de reavaliação de feriado e folga
+
+LEI-AKITA: origem=app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:24, testemunha=app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:108, RED=anexo registra aberto != resolvido; sonda da lavra rc 0 às 16h59 e rc 1 às 17h01; RED Django [nao verificado], quem-mais-le=E4-1 corrigido; catálogo de premissa + furo pelo juiz + precedência de folga + evento de feriado + E2 + C5 + JV1 voltas 1–4 revistos, juizes novos=0, padrao=n/a (instrumento)
+OBRA: VERMELHO-DE-BASE-0612-2210
+```
+
+## 10/12 18:36 · sessao 215a3c96177c · ORACULO-E6-43-DEFEITOS · leitura · origem=Code
+
+RESUMO: a=10 b=1 c=0.
+
+| Teste | Classe | Prova arquivo:linha | [nao verificado]
+|---|---|---|
+| `test_a_classificar_publicado_sem_entrar_como_criterio_amplo` | (a) EFEITO-DA-OBRA | O censo da obra acrescenta quatro entradas a `B2_menos_B1`: `_janelas_pausa`, `_atribuir_dias`, `_examinar` e `carregar_periodo`. A lista congelada é a do main. `app/ponto/oraculo_r1.py:61`, `app/ponto/oraculo_r1.py:81`, `app/ponto/oraculo_r1.py:224`, `app/ponto/oraculo_r1_dados.py:151`, `app/core/tests/test_medida_turno_do_par.py:626` |
+| `test_CATRACA_linhas_reais_congeladas_exigem_registro_no_mesmo_commit` | (a) EFEITO-DA-OBRA | O único delta no mapa por função e critério é uma ocorrência nova de `_pares_e_pausas/A1`. `_pares_marcados/A1` continua com uma ocorrência. `app/ponto/oraculo_r1.py:174`, `app/ponto/turnos.py:795`, `app/core/tests/test_medida_turno_do_par.py:253`, `app/core/tests/test_medida_turno_do_par.py:543` |
+| `test_CATRACA_numeros_exatos_e_registro_no_mesmo_commit` | (a) EFEITO-DA-OBRA | O `range` com passo 2 de `_pares_e_pausas` acrescenta um A1. Main → obra: A1 `6→7`, `pareadores` `9→10`, `derivacoes_de_dia` `55→55`. A primeira asserção barra `10 > 9`. `app/ponto/oraculo_r1.py:174`, `app/core/medida_turno_do_par.py:185`, `app/core/medida_turno_do_par.py:425`, `app/core/tests/test_medida_turno_do_par.py:130`, `app/core/tests/test_medida_turno_do_par.py:492` |
+| `test_MORDE_candidato_amplo_novo_e_publicado_sem_travar_a_catraca` | (a) EFEITO-DA-OBRA | O mutante acrescenta candidatos amplos sobre a árvore real. O A1 da obra faz `_catraca(mutant)` falhar com `10 > 9` antes das asserções de publicação. `app/core/tests/test_medida_turno_do_par.py:504`, `app/core/tests/test_medida_turno_do_par.py:777`, `app/core/medida_turno_do_par.py:435`, `app/ponto/oraculo_r1.py:174` |
+| `test_MORDE_celula_que_nao_leu_o_feriado_nao_decide` | (b) VERMELHO-DE-BASE | No main `3a19d37ec`, a fixture fixa 10/12/2026, cria célula `trabalha=True` com marcos 08h–17h, sem batidas, e abre o chamado. O `post_save` chama o cartório com relógio real. Passado o turno, a grade lê a célula como trabalho e o cartório pode gravar a ata com lâmpadas apagadas. A reavaliação identifica o feriado, mas a porta de fechamento lê `_celula_furada=True` antes de recorrer a `espurios` e conserva `aberto`. O instante efetivo da rodada é [nao verificado]. `app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:42`, `app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:94`, `app/chamados/signals.py:230`, `app/ponto/services/cartorio.py:2230`, `app/ponto/services/cartorio.py:2247`, `app/escala/models.py:1105`, `app/escala/utils.py:1739`, `app/ponto/services/cartorio.py:1431`, `app/chamados/services/feriado_reavaliar.py:37`, `app/chamados/services/feriado_reavaliar.py:52`, `app/chamados/juizes.py:574`, `app/chamados/models.py:1366`, `app/chamados/models.py:805`, `app/chamados/models.py:838` |
+| `test_MORDE_chamada_morta_no_juiz_exige_registro_da_composicao` | (a) EFEITO-DA-OBRA | `_catraca(mutant)` encontra `10 > 9` antes da asserção que cobra o registro da composição do mutante. O censo da obra sem mutação mantém a composição do main. `app/ponto/oraculo_r1.py:174`, `app/core/tests/test_medida_turno_do_par.py:501`, `app/core/tests/test_medida_turno_do_par.py:634`, `app/core/medida_turno_do_par.py:442` |
+| `test_MORDE_numero_curado_pede_registro_no_mesmo_commit` (`derivacoes_de_dia`) | (a) EFEITO-DA-OBRA | O mutante baixa `55→54`, mas `_catraca` verifica `pareadores` primeiro. O `10 > 9` produz `SUBIU` antes da mensagem `MESMO commit` esperada pelo subteste. `app/ponto/oraculo_r1.py:174`, `app/core/tests/test_medida_turno_do_par.py:130`, `app/core/tests/test_medida_turno_do_par.py:489`, `app/core/tests/test_medida_turno_do_par.py:916` |
+| `test_MORDE_numero_curado_pede_registro_no_mesmo_commit` (`pareadores`) | (a) EFEITO-DA-OBRA | O mutante baixa `10→9` e coincide com o registro. Na base, a mesma mutação baixa `9→8` e dispara `DESCEU`, com a mensagem `MESMO commit`. `app/ponto/oraculo_r1.py:174`, `app/core/tests/test_medida_turno_do_par.py:130`, `app/core/tests/test_medida_turno_do_par.py:494`, `app/core/tests/test_medida_turno_do_par.py:916` |
+| `test_o_censo_e_a_lista_congelada_nos_dois_sentidos` | (a) EFEITO-DA-OBRA | `carregar_periodo` acrescenta à consulta ORM as duas bordas da vigência. O censo encontra exatamente essa função a mais na obra. No main, as duas diferenças de conjuntos são vazias. `app/ponto/oraculo_r1_dados.py:162`, `app/core/censo_pergunta2.py:74`, `app/escala/tests/test_contract_juiz_escala.py:370` |
+| `test_registro_por_sitio` | (a) EFEITO-DA-OBRA | A obra acrescenta o sítio `carregar_periodo [1] agora_local.date()`. O detector reconhece `agora_local` explicitamente. Há um sítio novo e zero obsoletos, ante zero nos dois sentidos no main. `app/ponto/oraculo_r1_dados.py:150`, `app/ponto/tests/test_contract_no_batida_date.py:52`, `app/ponto/tests/test_contract_no_batida_date.py:467` |
+| `test_selo_turno_sem_derivacao_nova` | (a) EFEITO-DA-OBRA | O selo mede a árvore real e chama a mesma `_catraca`. O teste isolado passa no main e falha na obra com `pareadores` `10 > 9`, antes da asserção específica de C8. `app/chamados/tests/test_e3_c8c_sem_banco.py:153`, `app/core/tests/test_medida_turno_do_par.py:492`, `app/ponto/oraculo_r1.py:174` |
+
+**Curas no mesmo commit** [nao verificado]
+
+1. **Publicação `CLASSIFICAR`.** Após a cura de código, regenere o retrato exato. Se os quatro sítios permanecerem, inclua-os em `B2_menos_B1`. Preserve as asserções que mantêm A2 e B2 fora dos contadores. `app/core/tests/test_medida_turno_do_par.py:318`, `app/core/tests/test_medida_turno_do_par.py:625`
+2. **Catraca de ocorrências.** Depois de curar o A1 excedente, registre em `CONTAGENS_REGISTRADAS` o mapa exato da árvore final. Se houver troca de identidade, retire o sítio curado e registre a ocorrência do substituto. Preserve a igualdade dos mapas. `app/core/tests/test_medida_turno_do_par.py:253`, `app/core/tests/test_medida_turno_do_par.py:543`
+3. **Catraca numérica.** Elimine uma derivação A1 efetiva para manter `pareadores=9` e `A1=6`. Para preservar o pareamento independente do R1, um candidato à migração é o pareamento de pausas do vigia, que já recebe turnos da autoridade. A equivalência dessa migração é [nao verificado]. Registre a troca em `REGISTRO` e `CONTAGENS_REGISTRADAS`. `app/core/tests/test_medida_turno_do_par.py:130`, `app/core/tests/test_medida_turno_do_par.py:187`, `app/core/tests/test_medida_turno_do_par.py:253`, `app/ponto/management/commands/vigiar_motor_autoridade.py:65`, `app/ponto/management/commands/vigiar_motor_autoridade.py:85`, `app/ponto/tests/test_oraculo_r1_independencia.py:11`
+4. **Mutante de candidato amplo.** Aplique a cura do A1 na árvore real. Preserve as asserções que exigem a publicação de `novo.py::civil` e `novo.py::adaptador` nas listas amplas. `app/ponto/oraculo_r1.py:174`, `app/core/tests/test_medida_turno_do_par.py:777`
+5. **Mutante da chamada morta.** Aplique a cura do A1 na árvore real. Preserve a exigência de que a chamada morta altere a composição e faça `_composicao` pedir registro. `app/ponto/oraculo_r1.py:174`, `app/core/tests/test_medida_turno_do_par.py:634`
+6. **Mutante de baixa em `derivacoes_de_dia`.** Restabeleça primeiro `pareadores=9` por cura de código. Assim a baixa sintética `55→54` chega à asserção `DESCEU` do próprio contador. `app/core/tests/test_medida_turno_do_par.py:130`, `app/core/tests/test_medida_turno_do_par.py:489`, `app/core/tests/test_medida_turno_do_par.py:916`
+7. **Mutante de baixa em `pareadores`.** Restabeleça a medição real em `9`. Preserve a mutação de uma unidade, que deve produzir `8` e exigir registro. `app/core/tests/test_medida_turno_do_par.py:130`, `app/core/tests/test_medida_turno_do_par.py:494`, `app/core/tests/test_medida_turno_do_par.py:916`
+8. **Censo da pergunta 2.** Use a porta de vigência `q_vinculo_cobre_a_data(inicio, fim=final)` se o desenho preservar a fronteira de dados crus. Se a consulta independente ficar, declare `ponto/oraculo_r1_dados.py::carregar_periodo` com o motivo explícito da projeção no censo. Preserve a comparação nos dois sentidos e `COPIAS=0`. `app/escala/alimentacao.py:227`, `app/ponto/tests/test_oraculo_r1_independencia.py:11`, `app/core/censo_pergunta2.py:34`, `app/escala/tests/test_contract_juiz_escala.py:370`
+9. **Registro por sítio.** Registre a chave exata `ponto/oraculo_r1_dados.py | carregar_periodo | 1 | agora_local.date()` como `P`, com dono e motivo. Ela projeta o dia civil do relógio do ato para decidir o fallback de duração do cadastro. `app/ponto/oraculo_r1_dados.py:104`, `app/ponto/oraculo_r1_dados.py:151`, `app/ponto/oraculo_r1_dados.py:205`, `app/ponto/tests/test_contract_no_batida_date.py:144`, `app/ponto/tests/test_contract_no_batida_date.py:427`
+10. **Selo C8.** Aplique a cura comum do A1 e rode o selo com o censo da árvore final. Preserve a chamada a `_catraca` e a asserção sobre `CargaDaVida.__init__`. `app/ponto/oraculo_r1.py:174`, `app/chamados/tests/test_e3_c8c_sem_banco.py:153`
 
 ## 10/12 18:35 · sessao f0e2f8220a8f · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -452,24 +543,4 @@ Implementei o R1 independente. O comando calcula a jornada com batidas cruas, ca
 - **Mutantes:** os 20 falharam por asserção, `rc=1`. Um introduziu um import tardio do espelho com alias e acionou o selo AST. Outro esvaziou as janelas fixas faltantes e derrubou os gabaritos de 480, 300 e 510 minutos. [Tabela de mutantes](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:35)
 - **[nao verificado]** Suíte Django real e recontagem dos 43 dias em produção. Os nove módulos vizinhos pararam na importação de `django.test`. O `r.md` registra a matriz histórica, as contagens locais de `lei falta` e a mensagem de commit com `LEI-AKITA` e `OBRA`. [Limites da execução](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:31) · [Matriz e mensagem](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:60) [nao verificado]
 
-## 10/12 18:04 · sessao b7928e4fcf45 · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
-
-Integrei a ATELA c26 na cópia de trabalho, sem commit. O repasse usa `dia_do_turno_da_batida` para a batida de origem e grava `origem_marco='batida_sem_par'` quando a ata sustenta a cobrança. A grade preserva as ocorrências repetidas, e a prova de `hi/hf` lê a lâmpada lavrada. [Resolução e conferência em r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-175353/app/r.md:3) [nao verificado]
-
-**Verificação local:** 132 testes pedidos e 199 adicionais passaram sem banco. O Ruff passou nos 67 arquivos Python do diff final. [Contagens em r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-175353/app/r.md:16) [nao verificado]
-
-**RED-CERTO:** cinco mutantes falharam por asserção. Eles usaram o dia civil no repasse, omitiram a origem `batida_sem_par`, leram a ponta pela posição da ata, deixaram batidas retratadas entrarem no dedup ou enviaram ocorrências repetidas para a primeira coluna. [Mutantes e motivos do RED](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-175353/app/r.md:38)
-
-**[nao verificado]** Os dois testes ORM, a migração e os dados de produção. A certificação e os demais mutantes ficam com o Code e o Opus. [Limites da verificação](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-175353/app/r.md:50) [nao verificado]
-
-## 10/12 18:03 · sessao 36ba0ead5401 · TOLERANCIA-SEM-LEITOR · construtor · origem=Code
-
-**PAREI na L-093.** No dia misto, a cópia apura 4 min de HE, mas o teto vigente reduz o atraso de 8 para 4 min. O RED continua exigindo **8 min de atraso e 4 min de HE**. O ajuste desse teto depende de aval específico. [RED do dia misto](/home/ronald/wt-codex-tolerancia-sem-leitor-174316/app/ponto/tests/test_tolerancia_pelo_cadastro.py:82) · [Teto da L-093](/home/ronald/wt-codex-tolerancia-sem-leitor-174316/app/ponto/motor_calculo_v2.py:1322)
-
-A cópia tem uma porta única de tolerância do sindicato por dia da jornada, com piso 5/10 para cadastro vazio. Os casos principais passaram de **0/0 para 9/9 min de atraso e saída antecipada** e de **0 para 15 min de HE50 no semanal**. [Porta do cadastro](/home/ronald/wt-codex-tolerancia-sem-leitor-174316/app/core/regua_cct.py:401) · [Casos principais](/home/ronald/wt-codex-tolerancia-sem-leitor-174316/app/ponto/tests/test_tolerancia_pelo_cadastro.py:68)
-
-- **Verificação local:** 44 de 45 testes passaram. Ruff passou. Cada um dos cinco mutantes isolados falhou por asserção, com `rc 1`. A suíte Django completa está **[nao verificado]**. [Resultados e mutantes](/home/ronald/wt-codex-tolerancia-sem-leitor-174316/app/r.md:7) [nao verificado]
-- **Juliani:** o aval registra 5/10 pela tela. O valor efetivo atual está **[nao verificado]**. [Aval](/home/ronald/wt-codex-tolerancia-sem-leitor-174316/app/docs/PROMPTS.md:3635)
-- O `r.md` reúne o censo, a tabela de REDs, a receita do DIFF da competência 11 para 8069 e HE e a mensagem de commit proposta. O alcance histórico da regra de dinheiro em fato novo segue pendente. [Relatório da volta](/home/ronald/wt-codex-tolerancia-sem-leitor-174316/app/r.md) [nao verificado]
-
-_11431 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11433 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
