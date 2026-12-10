@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 07:55** · publicado em **10/12/2026 07:57** (UTC-3)
+> Ultima resposta processada: **10/12/2026 08:03** · publicado em **10/12/2026 08:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 08:03 · sessao 4095fc02d183 · INTERVALO-PRE-ASSINALADO-CONTRATO · sonda · origem=Code
+
+RESUMO: achado 2 | proximo: medir a c16 na sombra por competência e conferir a origem dos False | onde: app/escala/models.py:574, app/escala/services/cadastro_tipo.py:393
+
+As contagens vêm do raspado fornecido. A reexecução de `sonda_frota_c18.py` está [nao verificado]. Na cópia, `motor_calculo_v2.py:2124–2132` comenta o recorte de intervalos à janela efetiva. A leitura da flag pela c16 foi analisada conforme a descrição da tarefa. [app/ponto/motor_calculo_v2.py:2124](/home/ronald/codex_ws/8679cbf73b919a35463a4b31e80a338f5cbaec79/app/ponto/motor_calculo_v2.py:2124)
+
+### (a) Vínculos vivos em `False`
+
+| Empresa | Vínculos | Fonte |
+|---|---:|---|
+| 1 | 2 | Raspado (2) [nao verificado] |
+| 2 | 324 | Raspado (2) [nao verificado] |
+| 3 | 62 | Raspado (2) [nao verificado] |
+| 4 | 17 | Raspado (2) [nao verificado] |
+| **Total** | **405** | Soma do raspado (2) [nao verificado] |
+
+O raspado (2b) informa **405 colaboradores só `False`** e **0 com ambas as flags** [nao verificado].
+
+### (b) Teto de intrajornada indenizada gravada para colaboradores só `False`
+
+| Recorte | Dias | Colaboradores | Horas | Fonte |
+|---|---:|---:|---:|---|
+| 10/2026 | [nao verificado] | 158 | 582,30 | `FechamentoMensal`, raspado (4) [nao verificado] |
+| 11/2026 | [nao verificado] | 191 | 702,22 | `FechamentoMensal`, raspado (4) [nao verificado] |
+| 12/2026 | [nao verificado] | 165 | 438,66 | `FechamentoMensal`, raspado (4) [nao verificado] |
+| Janela de 60 dias | 3.100 | 251 | 2.612,97 | `DiaPago`, raspado (3) [nao verificado] |
+
+As três competências somam **1.723,18 h**. Os dias por competência, o total de colaboradores distintos no trimestre, a quitação em folha e a parcela que a c16 efetivamente zeraria estão [nao verificado].
+
+### (c) Outro leitor da flag
+
+**Sim.** Sem pausa fixa válida, `_estado_intervalo_canonico()` pode devolver `INT` com `False` se a jornada passar de 240 minutos. O filtro de interface repete a condição e exibe “Intrajornada indenizada (turno direto)”. Com a c16 descrita, o rótulo pode indicar indenização para uma escala cujo `False` zera a indenização nos ramos afetados. A incidência em produção está [nao verificado]. [app/escala/models.py:554](/home/ronald/codex_ws/8679cbf73b919a35463a4b31e80a338f5cbaec79/app/escala/models.py:554), [app/core/templatetags/hasner_filters.py:203](/home/ronald/codex_ws/8679cbf73b919a35463a4b31e80a338f5cbaec79/app/core/templatetags/hasner_filters.py:203), [app/core/templatetags/hasner_filters.py:120](/home/ronald/codex_ws/8679cbf73b919a35463a4b31e80a338f5cbaec79/app/core/templatetags/hasner_filters.py:120)
+
+### (d) Indício de `False` por default
+
+**Sim.** A migração adiciona a flag com default `False`, e `copiar_tipo()` cria a cópia sem passar a flag da origem. Assim, até uma cópia de um tipo `True` nasce `False` por esse caminho. Quantos vínculos vivos receberam o valor assim está [nao verificado]. [app/escala/migrations/0018_escala_universal_intervalo.py:18](/home/ronald/codex_ws/8679cbf73b919a35463a4b31e80a338f5cbaec79/app/escala/migrations/0018_escala_universal_intervalo.py:18), [app/escala/models.py:108](/home/ronald/codex_ws/8679cbf73b919a35463a4b31e80a338f5cbaec79/app/escala/models.py:108), [app/escala/services/cadastro_tipo.py:391](/home/ronald/codex_ws/8679cbf73b919a35463a4b31e80a338f5cbaec79/app/escala/services/cadastro_tipo.py:391)
+
+O raspado (1) traz **344 `False` e 63 `True`**. O ciclo `12x36` tem **103 `False` e 35 `True`**, `24x48` tem **2 e 2**, e `intermitente` tem **11 e 0** [nao verificado]. O recorte por `tipo_base='plantao'`, o cruzamento por ciclo com vínculos vivos e a origem de cada `False` em uso estão [nao verificado]. [app/escala/models.py:159](/home/ronald/codex_ws/8679cbf73b919a35463a4b31e80a338f5cbaec79/app/escala/models.py:159)
 
 ## 10/12 07:55 · sessao cfd78d220183 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -351,14 +390,4 @@ A pergunta aberta do **T8** está em `app/docs/RELATO-ARQUIVO.md:695`. Ela é so
 
 **Base conhecida.** `Fatia2RegistroTest` já consta como vermelho no `main`. A cura registrada é fazer o selo ler também o RELATO arquivado. `Bug86FolgaNaoPintaDeOkTest` é base informada no pedido, com reprodução no `main` **[nao verificado]**. A triagem desse caso começa pela origem da lavra de `status_dia` após criar as batidas, pois o leitor devolve a coluna quando ela está preenchida. `app/docs/RELATO.md:682`, `app/docs/RELATO.md:788`, `app/ponto/tests/test_a2_precedencia.py:238`, `app/ponto/signals.py:158`, `app/ponto/status_dia.py:286`
 
-## 10/12 05:23 · sessao d6708b5f245a · PAR-PELO-TURNO · leitura · origem=Code
-
-RESUMO: achado | proximo: conferir o diff da base main ate 7073e820 e repetir o smoke isolado no mesmo SHA | onde: app/core/tests/test_smoke_clique_ausencia_efeito.py:168
-
-**O FAIL observado é do interceptador CDP do próprio teste, com assinatura de flake.** O driver intercepta as requisições de `smoke.invalid`, chama `Fetch.fulfillRequest` e publica a rejeição do Chromium em `motivo`. O anexo mostra `Invalid InterceptionId.` para o `favicon.ico`, com `pronto: false` enquanto a sonda aguardava o GET após o clique. A causa exata de o ID ter ficado inválido está [nao verificado]. `app/core/tests/smoke_feriado_chromium.js:88–106,181–211,227–232` · `app/core/tests/test_smoke_clique_ausencia_efeito.py:35–39,167–168`
-
-**O POST real já tinha passado.** Antes de abrir o Chromium, o cliente Django confirmou `204`, o aviso de sucesso e o registro como `falta` aprovada. O traceback para na checagem de `motivo`, antes das asserções de efeito, chips e painel. `app/core/tests/test_smoke_clique_ausencia_efeito.py:132–146,161–182`
-
-**Alcance do diff da PAR: [nao verificado].** A cópia não contém histórico Git para comparar com `main`. No código disponível, a edição passa pelo serviço de ausência, a lista e o painel consultam `turnos.cobre_parte_do_dia`, e a coluna Efeito e os chips usam o veredito por tipo e status do catálogo. O template dispara o reload e a base declara o favicon. O motor lê os pares C9, mas a participação desse trecho na execução observada está [nao verificado]. `app/ponto/views.py:2114–2121,2207–2210,2347–2360,2981–2990` · `app/ponto/services/dia_decidido.py:508–536` · `app/templates/ponto/ausencias.html:261–272` · `app/templates/base.html:9` · `app/ponto/motor_calculo_v2.py:578–585`
-
-_11295 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11296 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
