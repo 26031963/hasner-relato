@@ -1,7 +1,18 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 15:06** · publicado em **10/12/2026 15:08** (UTC-3)
+> Ultima resposta processada: **10/12/2026 15:12** · publicado em **10/12/2026 15:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 15:12 · sessao b0dc9c0e05f9 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+Entreguei a c16 na cópia, sem commit. O [relato `app/r.md`](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:1) classifica os 15 blocos da c15, registra as correções e lista os comandos com seus códigos de saída. A falha conhecida de `Fatia2RegistroTest` foi reproduzida e ficou fora do escopo. [Classificação das falhas](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:8)
+
+Os dois testes novos passaram com a cura e falharam por asserção na c15 e com estes mutantes: [nao verificado]
+
+- **Feriado** — mover a regeneração futura para dentro de `if mudou` faz o Salvar deixar de reconciliar a célula quando a data e a abrangência já estão gravadas. [Teste do feriado](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_folha_online_defasagem_c13.py:223) [nao verificado]
+- **Foto E4B** — retirar o repasse de `agora` ou voltar a usar `timezone.now()` no carimbo em memória produz um delta monetário falso. [Teste da foto](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/chamados/tests/test_e4b_c4v7_memoria.py:562) [nao verificado]
+
+Os oito subcasos da Razão da Sobra passaram. Os dois casos ORM, o Ruff integral e a suíte completa ficam **[nao verificado]** nesta cópia. A certificação fica com o Code e o opus verificador. [Resultados locais](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:38) [nao verificado]
 
 ## 10/12 15:06 · sessao c07623490a1e · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -361,28 +372,4 @@ A fronteira de entrada é o cadastro congelado em `CelulaDia.dna` e os fatos de 
 
 [truncado em 20000 de 23325 caracteres]
 
-## 10/12 13:44 · sessao 45b70fd9764b · - · - · origem=Ronald (tmux)
-
-**Dados crus e decisões escritas**
-
-| Parcela | Dados crus | Regra |
-|---|---|---|
-| Universo apurável | `Batida.pk`, `colaborador`, `timestamp`, `tipo`, `is_intervalo`, `escala`, `origem`, `pergunta_origem`, `retratada_em`; instante de corte único e fuso. `app/ponto/models.py:25–48,65–76`, `app/config/settings/base.py:94–96` | Retratação exclui da apuração; pendência do DP conta; proximidade temporal por si não apaga marca. `CLAUDE.md:133–136`, `app/docs/PROMPTS.md:1477`, `app/ponto/turnos.py:2997–3029`; L-073 exige instante ou fato encerrado. `app/docs/LEIS.md:100` |
-| Cadastro do dia | `CelulaDia.colaborador`, `data`, `trabalha` triestado, `origem`, `escala_geradora`, `dna.marcos` (`hi/hf`, `hii/hfi`, `hii2/hfi2`), `dna.intervalo_livre`, `tipo_ciclo`, `minutos_jornada`, versão e IDs. `app/escala/models.py:1656–1667,1692–1712`, `app/ponto/management/commands/gerar_celulas.py:73–112` | L-020 congela o declarado; O69 identifica a geradora; corte E1 exige que cubra o dia mesmo se hoje inativa. Geradora fora da vigência → CADASTRO. `app/docs/LEIS.md:71–72`, `app/docs/PROMPTS.md:177,1409` |
-| Sem célula/geradora | `EscalaColaborador.colaborador/posto/tipo_escala/data_inicio/data_fim/ativa/folga_calendario/trabalha_em_feriado/data_ancora_colaborador`; `TipoEscala` horários, pausa fixa dupla, duração, modo, indenizabilidade, ciclo, âncora, semana e `horarios_por_dia`; `TipoEscalaBloco` e `FolgaDia` quando aplicáveis. `app/escala/models.py:49–57,94–144,198–211,872–899,985–1002,1524–1531,1593–1609` | Janela de vigência histórica, âncora declarada e exclusão de inativo sem fim; presença de DNA sem pausa e ausência de DNA são estados distintos. `app/docs/TICKETS.md:1016`, `app/docs/LEIS.md:71–72,157`, `app/ponto/juiz_batida.py:379–399` |
-| Dia e pares | Instantes vigentes, bordas e pausas declaradas do dia e dias contíguos. `app/ponto/models.py:25–32,65–76`, `app/escala/models.py:1656–1667,1692–1712` | Cauda pertence à data de início (L-085); papel pelo instante contra o marco (L-087); só pares fechados valem, uma última E solta preserva o parcial (BUG-144); com pausa fechada anterior a última é saída por posição (L-115). Sem marco na folga, o caso E,E,S,S tem corte próprio BATIDA/lista do admin. `app/docs/LEIS.md:117,119,153`, `app/docs/TICKETS.md:1006`, `app/docs/PROMPTS.md:1483,1666` |
-| Vão e afastamento do cadastro | Bordas do dia, instantes reais e o fato de cobertura/troca/autorização. `app/escala/models.py:1656–1667`, `app/ponto/models.py:25–32,1063–1110,1319–1328,1354–1358` | L-084 classifica turno íntegro com **ambas** as pontas a mais de 3 h, preservando trabalho. O276 põe teto de fechamento no previsto +4 h, com regra de lastro e par além do teto órfão/aberto. A regra de vão de 6 h é específica de herança, com corte próprio. `app/docs/LEIS.md:116`, `app/docs/PROMPTS.md:1230,1238,1484,3481,3497–3498` |
-| Pausas e realizado | Pares de pausa provados, janelas fixas individuais e duração declarada. `app/escala/models.py:49–57,94–110,1656–1667` | L-032, CLT arts. 71 §2 e 74 §2: repouso sai da jornada; pausa batida válida usa o real; sem par, fixo usa a janela declarada no trecho contado; a segunda janela fixa continua devida mesmo se a primeira foi batida. Gabaritos 480, 300 e 510/90. Duração sem janela, inclusive 60 padrão, decidida em 10/12. `app/docs/LEIS.md:80–81`, `app/docs/PROMPTS.md:3647,3651`, `app/docs/RELATO.md:18,42,1231`. [CLT compilada](https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art71) |
-| Indenização, HE e noturno, se medidos separadamente | `TipoEscala.intervalo_indenizavel` e extras declaradas; `Empresa` janela/vigência; `DecisaoHE.estado/revogada_em`; CCT vigente e aplicação. `app/escala/models.py:67–110`, `app/colaboradores/models.py:58–121`, `app/ponto/models.py:1319–1336,1354–1358`, `app/core/models.py:38–74,119–156` | Piso geral CLT art. 71 é 0 até 4 h, 15 min acima de 4 até 6 h, 60 min acima de 6 h; §4 indeniza o período mínimo suprimido com adicional de 50%; art. 611-A III admite regra negocial com piso de 30 min acima de 6 h. L-031 separa indenização do pré-assinalado, com leitura da flag descrita como adiada em parte. L-097 emendada faz a cauda fechada contar em trabalho/noturno e classifica a HE. Pausa livre sem posição tem faixa de noturno pelo aval. `app/docs/LEIS.md:79,115`, `app/docs/PROMPTS.md:3626`. [CLT compilada](https://planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#art71) |
-
-`CelulaDia.ata`, veredito, protestos, `TurnoApurado`, `DiaPago`, `pago_h` e `realizado_janela_descontada` são saídas julgadas. Em particular, a ata transporta papéis e `minutos_realizados`, logo ler seus papéis para produzir o esperado traz o julgamento da grade. `app/escala/models.py:1783–1791`, `app/ponto/models.py:318–354,1216–1226`, `app/ponto/services/espelho.py:808–837`, `app/ponto/turnos.py:1744–1779`.
-
-**Lei falta / riscos**
-
-- **Lei falta para desempates que mudam o valor** entre pausas/turnos igualmente plausíveis, especialmente duas marcas no mesmo minuto ou mais de uma atribuição ao mesmo marco. A ordem e a menor distância têm descrição escrita, mas a preferência pelo primeiro empate e a desistência do mapa por colisão são visíveis no código. `app/escala/utils.py:514–521,541–564,647–675`, `app/ponto/turnos.py:1744–1760`.
-- **Lei falta para generalizar o fallback por tipo gravado** a todos os dias com ata muda, falta de célula, turno partido ou ata desalinhada. A própria L-087 declara a dívida. Folga sem marco com E,E,S,S tem resposta específica. `app/docs/LEIS.md:119,179`, `app/docs/PROMPTS.md:1483`, `app/ponto/turnos.py:825–857`.
-- **Lei falta para reutilizar os cortes heurísticos do E6** (`gap >= 8h` par, `gap > 14h`, vão >14h) como separadores universais. Os cortes escritos são condicionais à jornada e ao lastro. `app/ponto/calculador/nucleo.py:196–229`, `app/docs/PROMPTS.md:1238,1484,3497–3498`. O uso de 26h quando faltar DNA foi registrado como contestável. `app/docs/RELATO.md:895`.
-- **Lei falta para tratar `pago_h` como o mesmo valor que o realizado.** O fallback está registrado como comportamento do instrumento, mas seus insumos são folha, folga e folga-feriado; a tela arredonda a duas casas. O campo `realizado_janela_descontada` também é uma saída e atualmente absolve a diferença declarada ±10 min, que precisa ser distinguida da aritmética do esperado. `app/docs/TICKETS.md:262`, `app/ponto/services/espelho.py:437–448,808–837`, `app/ponto/services/dia_pago.py:913–944`, `app/ponto/management/commands/e6_oraculo.py:236–239,263–269,354–366`.
-- **Falta dado histórico quando a duração/flag do template mudou sem trilha acessível.** O DNA congela o modo, marcos e outros campos, sem congelar duração/indenizabilidade. A posição da pausa livre desconhecida é tratada pela faixa do aval, e não pelo palpite de um horário. `app/ponto/management/commands/gerar_celulas.py:104–112`, `app/ponto/juiz_batida.py:379–399,405–410`, `app/docs/RELATO.md:4775`, `app/docs/PROMPTS.md:3626`.
-
-_11377 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11378 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
