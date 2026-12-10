@@ -1,7 +1,385 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 19:21** · publicado em **10/12/2026 19:21** (UTC-3)
+> Ultima resposta processada: **10/12/2026 19:26** · publicado em **10/12/2026 19:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 19:26 · sessao 20fda8b7e110 · FERIADO-TESTE-RELOGIO-SOLTO-1012 · leitura · origem=Code
+
+RESUMO: defeito=teste origem=app/ponto/services/cartorio.py:2251 testes_que_mordem=1 [nao verificado]
+
+## Origem e regra
+
+O relógio muda **a ata que o fechamento encontra**. Ao criar o chamado, o `post_save` tira o dia do `contexto_json` e chama `julgar_celula`. O cartório lê `_tz.localdate()` na linha 2230. Quando `data == hoje` e a célula indica trabalho, compara `_tz.now()` com o fim do turno na linha 2251. A fixture tem jornada 08h–17h. Às 15h, o cartório retorna antes da lavra. Às 19h, entra na lavra, que grava lâmpadas apagadas para a célula de trabalho sem batidas. `app/chamados/signals.py:195` · `app/chamados/signals.py:227` · `app/chamados/juizes.py:118` · `app/ponto/services/cartorio.py:2230` · `app/ponto/services/cartorio.py:2247` · `app/ponto/services/cartorio.py:1431` · `app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:35`
+
+`reavaliar_dias` seleciona o chamado nos dois horários. `fatos_do_dia` usa a data do fato, o feriado e o vínculo que cobria o dia. O que muda é `reconciliar()`: sem `lampadas` na ata, `_celula_furada` devolve `None` e `premissa_regularizada` consulta `espurios`. Com uma lâmpada `acesa is False`, `_celula_furada` devolve `True` e a guarda recusa o fechamento antes dessa consulta. Os anexos mostram o efeito na linha 105: `resolvido` às 15h na sonda e `aberto` às 19h. `app/chamados/services/feriado_reavaliar.py:31` · `app/ponto/precedencia.py:341` · `app/ponto/precedencia.py:376` · `app/chamados/juizes.py:571` · `app/chamados/models.py:1366` · `app/chamados/models.py:805` · `app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:105`
+
+**O defeito é do teste.** O teto temporal permite lavrar no próprio dia após o fim do turno. Para uma data passada, a guarda de entrada exclusiva de `data == hoje` fica fora do caminho. O cartório ainda trata o turno da véspera que continua em curso. A guarda de fechamento dá precedência à ata conclusiva, conforme a regra da célula soberana. O teste cria uma célula sem ata e deixa a hora real decidir se ela chega lavrada à reavaliação. Fixar o relógio no dia seguinte, por si só, também permite a lavra. Os campos `auto_now` e `auto_now_add` são carimbos neste caso. O ramo que muda a partida é o de `localdate()` e `now()`. `app/docs/LEIS.md:71` · `app/docs/LEIS.md:100` · `app/ponto/services/cartorio.py:1542` · `app/ponto/services/cartorio.py:2230` · `app/ponto/services/cartorio.py:2247` · `app/chamados/models.py:80` · `app/escala/models.py:1713`
+
+## Outros testes [nao verificado]
+
+No recorte de **3 a 17/12/2026**, o único teste identificado com a mesma combinação de data fixa, célula de trabalho antes do `post_save` e expectativa de fechamento pela reavaliação é o da linha 94. A falha executada consta do anexo na linha 105. O alcance fora desse recorte e o resultado de uma nova suíte ficam [nao verificado]. `app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:42` · `app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:94` · `app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:105`
+
+- **Mesma classe.** Os dois testes de troca de escala criam o chamado sem montar a célula de trabalho da linha 99. O teste do dia comum grava 09/12, mas `_reavaliar()` envia só 10/12. Esse `aberto` cobre o recorte por data. `app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:59` · `app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:75` · `app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:81` · `app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:87` · `app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:107` · `app/chamados/services/feriado_reavaliar.py:81`
+- **Mesmo feriado, outras fixtures.** `test_varredura_feriado_evento` usa 10/12 com relógio solto, mas prepara `trabalha=False` antes do evento. `test_furo_feriado_pelo_juiz` passa 09h explicitamente ao emissor e verifica vetos antes da criação do chamado. `test_precedencia_vinculo_encerrado` verifica o veredito do dia diretamente. `app/chamados/tests/test_varredura_feriado_evento.py:26` · `app/chamados/tests/test_varredura_feriado_evento.py:50` · `app/chamados/tests/test_varredura_feriado_evento.py:56` · `app/ponto/tests/test_furo_feriado_pelo_juiz.py:55` · `app/ponto/management/commands/detectar_ausencias.py:618` · `app/ponto/tests/test_precedencia_vinculo_encerrado.py:57`
+- **Mesmo serviço, relógios diferentes.** E2 e JV1 já congelam o relógio. `test_paridade_dia_nao_trabalho_fecha` usa `localdate()` em chamadas separadas para criar, regularizar e reavaliar. A virada de meia-noite pode trocar o dia entre essas etapas, uma exposição distinta do caso das 19h. `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:39` · `app/chamados/tests/test_e2_celula_regenerada_reavalia.py:196` · `app/chamados/tests/test_jv1_feriado_vira_vigia.py:38` · `app/ponto/tests/test_reavaliar_catalogo_premissa.py:40` · `app/ponto/tests/test_reavaliar_catalogo_premissa.py:77`
+
+## Cura proposta e RED-CERTO
+
+Congelar `ReavaliarFeriadoPerguntaAoJuizTest` com `freezegun` em **10/12/2026 às 15h de `America/Sao_Paulo`**, desde a preparação até a leitura final. No caso da célula de trabalho, conferir logo após criar o chamado que a ata ainda está sem `lampadas`, depois exigir `resolvido`. Isso fixa a pré-condição que faz o selo consultar o juiz do feriado. O `agora=` de `julgar_celula` só chega ao corpo depois das leituras do teto. `app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:22` · `app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:94` · `app/requirements.txt:43` · `app/config/settings/base.py:94` · `app/ponto/services/cartorio.py:2230` · `app/ponto/services/cartorio.py:2260`
+
+O **RED do incidente** é a mesma fixture às 19h, com a asserção original falhando em `aberto != resolvido`. O **RED do selo corrigido** é rodar às 15h com o mutante que troca a consulta a `fatos_do_dia` por `CelulaDia.trabalha`. A célula diz trabalho, o chamado fica aberto e a asserção precisa falhar. O verde com o congelamento e a execução do mutante ficam [nao verificado]. O hash da cópia também fica [nao verificado], pois ela veio sem metadados Git. `app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:99` · `app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:105` · `app/chamados/services/feriado_reavaliar.py:34`
+
+## CENSO
+
+escritores:
+
+- `app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:42` -- fixa o feriado da fixture, cria a célula de trabalho na linha 99 e abre o chamado com a data do fato na linha 70.
+- `app/ponto/portas/celula.py:1280` -- grava a ata com as lâmpadas e o veredito. `app/ponto/portas/celula.py:1373` persiste a lavra e `app/ponto/portas/celula.py:1397` carimba a chave `ata.precedencia`.
+- `app/chamados/models.py:242` -- grava `status_local` pela porta de estado. `app/chamados/services/feriado_reavaliar.py:54` aciona a nota e a trilha após o fechamento.
+
+leitores:
+
+- `app/chamados/signals.py:230` -- chama o cartório na criação e na mudança de estado do chamado. Batida e ausência chegam ao mesmo cartório por `app/ponto/signals.py:105`, e o vigia de hora por `app/ponto/services/vigia_de_hora.py:183`.
+- `app/chamados/signals.py:352` -- reavalia o dia do feriado após o commit. `app/ponto/portas/celula.py:606` reavalia os dias tocados da célula, inclusive pelas portas de mudança da regra do vínculo e do município do posto em `app/colaboradores/services/vinculo.py:913` e `app/colaboradores/services/vinculo.py:962`.
+- `app/ponto/management/commands/reavaliar_ausencias_feriado.py:38` -- o vigia lê `universo` e `espurios`. O emissor lê `fatos_do_dia` em `app/ponto/management/commands/detectar_ausencias.py:619` e o cartório lê o mesmo veredito para carimbar a precedência em `app/ponto/services/cartorio.py:2213`.
+- `app/chamados/models.py:1366` -- lê a ata e consulta `espurios` quando a célula fica sem resposta. O coletor é lido pelo fecho humano em `app/chamados/models.py:196`, pelo fecho automático em `app/chamados/models.py:805` e pela guarda de reabertura em `app/chamados/models.py:1416`.
+
+DECISOES:
+
+- Prender o relógio na classe de teste, antes da criação do chamado, e conferir que a célula chega sem lâmpadas à reavaliação. A regra temporal e a autoridade da ata sustentam esse recorte. `app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:22` · `app/ponto/services/cartorio.py:2247` · `app/chamados/juizes.py:571`
+
+perguntas de lei: 0
+
+## 10/12 19:26 · sessao b178e20b461f · TOLERANCIA-SEM-LEITOR · leitura · origem=Code
+
+RESUMO: DIVERGE itens_divergentes=1
+
+| item | vivo (arquivo:linha) | confere? |
+|---|---|---|
+| (a) Quatro linhas do motor | **`:2255`** registra `delta_entrada_min` no diagnóstico de cadastro. A assinatura de `_julgar_pontualidade` está em **`:2265`**. `app/ponto/motor_calculo_v2.py:2255`, `app/ponto/motor_calculo_v2.py:2265`<br>**`:2296`** devolve `periodo` quando não há escala. A leitura dos marcos com `_md(e.date())` está em **`:2306`**. `app/ponto/motor_calculo_v2.py:2295`, `app/ponto/motor_calculo_v2.py:2306`<br>**`:3601`** está em branco. A chamada do Comercial a `_julgar_pontualidade` está em **`:3600`**. `app/ponto/motor_calculo_v2.py:3600`, `app/ponto/motor_calculo_v2.py:3601`<br>**`:3859`** declara `MotorTurnoPartidoNoturno`. A chamada do 12x36 com escala está em **`:3856`**. `app/ponto/motor_calculo_v2.py:3856`, `app/ponto/motor_calculo_v2.py:3859` | **DIVERGE.** Os quatro endereços do aval apontam para outros trechos na cópia. `x_aval.txt:1`, `x_c3.md:3`, `x_c3.md:5` |
+| (b) Juiz e assinatura | O motor consulta `turnos_de_batidas` por `_turnos_do_juiz` e mapeia as entradas para `data_turno` em `_dia_do_turno`. O cálculo mensal já passa `dia_jornada=data_jornada`. Comercial e 12x36 com escala já recebem `*, dia_jornada=None`. Nas chamadas reais, `:3600` e `:3856`, o repasse seria `dia_jornada=dia_jornada`, com a assinatura `_julgar_pontualidade(self, periodo, entrada, saida, e, *, dia_jornada=None)`. Para cálculo avulso, o leitor existente é `_dia_do_turno_do_par(entrada)`. `app/ponto/turnos.py:1526`, `app/ponto/motor_calculo_v2.py:970`, `app/ponto/motor_calculo_v2.py:987`, `app/ponto/motor_calculo_v2.py:1039`, `app/ponto/motor_calculo_v2.py:2743`, `app/ponto/motor_calculo_v2.py:3500`, `app/ponto/motor_calculo_v2.py:3600`, `app/ponto/motor_calculo_v2.py:3845`, `app/ponto/motor_calculo_v2.py:3856` | **Confere.** |
+| (c) Escopo literal do `!` | O aval repete exatamente os quatro números pedidos pelo c3, `:2255 :2296 :3601 :3859`. A divergência desses números com o código está em (a). `x_aval.txt:1`, `x_c3.md:3`, `x_c3.md:5`, `x_parei.txt:3` | **Confere no texto.** |
+| (d) Seis comportamentos do núcleo | 1. Marco anterior ao pouso do núcleo.<br>2. Negativa sem aval vinculado à obra.<br>3. Cabeçalho citado vira aval exigível.<br>4. Exigência além do aval mais recente.<br>5. Restrição de posição da dispensa.<br>6. Citação do rito vira veredicto vermelho.<br>Os seis estão nomeados no laudo, e o aval manda congelar o núcleo até depois da homologação da comp 11. `x_nucleo.md:43–48`, `x_aval.txt:1` | **Confere.** | [nao verificado]
+| (e) PAR e INTERVALO | `PAR-PELO-TURNO` e `INTERVALO-PRE-ASSINALADO-CONTRATO` constam como obras vivas no recorte. O aval das 17:45 põe o pouso da tolerância depois do comboio PAR+INTERVALO. `x_vivo.txt` (`PROMPTS.md:3677`, `PROMPTS.md:3651`, `BACKLOG.md:2867`, `PROMPTS.md:3676`) | **Confere.** | [nao verificado]
+
+A conferência usou a cópia fornecida. A identidade do objeto Git do `HEAD` é [nao verificado].
+
+## 10/12 19:23 · sessao 46965ed70e88 · INVENTARIO-PELA-REGRA · leitura · origem=Code
+
+RESUMO: CONFERE bug=1 cadastro=0 dp=0 unidade=0 igual=0 nao_sei=9
+
+O aval V2 corresponde ao registro de 19:05 no PROMPTS vivo, e o BACKLOG vivo registra a rodada V2 às 19:06. O V2 substitui o aval de 18:45. A classificação conta um caso por ID. O único `bug` confirmado neste recorte é a perda da pausa de 16/11 no ID 868. `x_aval.txt:1`, `x_vivo.txt:3686`, `x_vivo.txt:2860`, `x_saida_sonda.jsonl:29`, `x_contraprova_independente.md:35`, `app/docs/BACKLOG.md:2510`
+
+Usei em J o `fechamento_em_memoria_h` da linha `tipo=total`. Os dez totais coincidem com `hasner_aberto_h` e têm status `aberto`. A versão definitiva da folha, a janela efetiva do Domínio e a unidade dos valores da rubrica 243 no Domínio estão [nao verificado]. O hash Git da cópia está [nao verificado]. Os deltas abaixo são Hasner menos a referência indicada, com a duração arredondada ao minuto. Para a rubrica 243, o delta contra F é aritmético e a duração indicada só se aplica se F estiver em horas. Onde a contraprova mostra `—` no Domínio, o zero de F é apenas o valor histórico exibido na planilha. `x_saida_sonda.jsonl:34,66,98,130,162,194,226,258,290,322`, `x_planilha.txt:3-12,41-43,47`, `x_contraprova_independente.md:15-16,22-30,40-50`
+
+### Confronto dos dez casos
+
+| Caso / ID / rubrica | Hasner pós-pouso | Domínio F e delta | Contraprova independente e classe | [nao verificado]
+|---|---:|---|---|
+| **1 / 868 / 25** | **112,29 h** | 109,76 h. **+2h32 (+2,53 h)**. | **`bug` — `MOTOR-LE-O-TURNO`** pela pausa perdida em 16/11. Contra o cenário de 103,2089 h, ainda sem 14/11, **+9h05 (+9,0811 h)**. Contra 102,0661 h, com mais 60 min de pausa em 18/11, **+10h13 (+10,2239 h)**. O total independente definitivo está [nao verificado]. `x_planilha.txt:3`, `x_saida_sonda.jsonl:27-34`, `x_contraprova_independente.md:26,34-38`, `app/docs/BACKLOG.md:2510` |
+| **6 / 252 / 243** | **8,32 h** | 64,00. **−55,68** (−55h41 se F estiver em horas). | **`nao_sei`**. Contra a supressão aritmética de 6,6983 h com mínimo de 60 min, **+1h37 (+1,6217 h)**. Contra 2,1983 h com 30 min, **+6h07 (+6,1217 h)**. O corte de 15 min explica a diferença no cálculo. Faltam a regra aplicável às pausas curtas e a composição e unidade dos 64 do DP [nao verificado]. Obra da rubrica `INTERVALO-PRE-ASSINALADO-CONTRATO`. `x_planilha.txt:8,42`, `x_saida_sonda.jsonl:182-194`, `x_contraprova_independente.md:46,56-67`, `app/ponto/turnos.py:478-482,525-529`, `app/docs/BACKLOG.md:2863` |
+| **10 / 263 / 243** | **8,00 h** | 0,00. **+8,00** (+8h00 se F estiver em horas). | **`nao_sei`**. Nos 15 dias com quatro marcas alternadas, o motor dá 0 h. Contra os 7,4697 min brutos do cenário de 60 min, **−0h07 (−0,1245 h)** no mesmo subconjunto. No cenário de 30 min, **0h00 (0,00 h)** nesse subconjunto. Falta resolver as marcas irregulares e confirmar o intervalo dos oito dias que geraram a rubrica [nao verificado]. Obra da rubrica `INTERVALO-PRE-ASSINALADO-CONTRATO`. `x_planilha.txt:12,42`, `x_saida_sonda.jsonl:291-322`, `x_contraprova_independente.md:50,74`, `app/docs/BACKLOG.md:2863` |
+| **8 / 835 / 243** | **15,00 h** | 0,00. **+15,00** (+15h00 se F estiver em horas). | **`nao_sei`**. Contra supressão integral nos 15 plantões previstos, **0h00 (0,00 h)**. Incluindo também 15/11, se comprovados trabalho e supressão, **−1h00 (−1,00 h)**. Faltam o gozo efetivo dos intervalos e a confirmação do plantão em folga [nao verificado]. Obra da rubrica `INTERVALO-PRE-ASSINALADO-CONTRATO`. `x_planilha.txt:10,42`, `x_saida_sonda.jsonl:227-258`, `x_contraprova_independente.md:48,73`, `app/docs/BACKLOG.md:2863` |
+| **9 / 190 / 243** | **14,00 h** | 0,00. **+14,00** (+14h00 se F estiver em horas). | **`nao_sei`**. Contra o cenário de 14 pausas integralmente suprimidas e indenizáveis, **0h00 (0,00 h)**. Em 05/11 a sonda mostra ausência, sem batidas e com 0 h. Faltam os espelhos ou outra evidência do gozo e da condição de indenização nos 14 plantões [nao verificado]. Obra da rubrica `INTERVALO-PRE-ASSINALADO-CONTRATO`. `x_planilha.txt:11,42`, `x_saida_sonda.jsonl:259-290`, `x_contraprova_independente.md:49,73`, `app/docs/BACKLOG.md:2863` |
+| **2 / 982 / 25** | **105,00 h** | 0,00 h. **+105h00 (+105,00 h)**. | **`nao_sei`**. Contra 15 × 7 h em hora cheia, **0h00 (0,00 h)**, condicionado à aplicação da CCT e à ausência de pausa noturna usufruída. Faltam o gozo da pausa, a confirmação do vínculo e a origem do zero no Domínio [nao verificado]. `x_planilha.txt:4`, `x_saida_sonda.jsonl:35-66`, `x_contraprova_independente.md:18,27,71`, `x_classe_c1.md:6` |
+| **3 / 980 / 25** | **0,00 h** | 102,90 h. **−102h54 (−102,90 h)**. | **`nao_sei`**. A V2 entrega o total do ID 980 e 31 dias sem marcas na base consultada. A contraprova também encontrou zero marcas e 16 dias previstos. O total independente de trabalho e a origem dos 102,90 h estão [nao verificado]. `x_planilha.txt:5`, `x_saida_sonda.jsonl:67-98`, `x_contraprova_independente.md:28,75`, `x_classe_c1.md:7` |
+| **4 / 499 / 25** | **0,00 h** | 96,00 h. **−96h00 (−96,00 h)**. | **`nao_sei`**. As duas fontes mostram 16 dias previstos e nenhuma marca. As 96 h equivalem aritmeticamente a 16 plantões de 6 h noturnas de relógio com pausa de 1 h. O trabalho nesses plantões e a origem do lançamento estão [nao verificado]. `x_planilha.txt:6`, `x_saida_sonda.jsonl:99-130`, `x_contraprova_independente.md:18,29,75`, `x_classe_c1.md:16` |
+| **5 / 85 / 25** | **81,44 h** | 0,00 h. **+81h26 (+81,44 h)**. | **`nao_sei`**. Contra 81,79 h com extensão integral e sem pausa noturna, **−0h21 (−0,35 h)**. Contra 64,00 h reduzidas sem extensão e sem pausa, **+17h26 (+17,44 h)**. A diferença de cerca de 21 min no primeiro cenário coincide com o recorte das saídas efetivas para 07:00 em 21/10 e 06/11, aplicado o fator 8/7. Faltam a regra aplicável ao vínculo intermitente, as pausas e a origem do zero no Domínio [nao verificado]. `x_planilha.txt:7`, `x_saida_sonda.jsonl:131,147,161-162`, `x_contraprova_independente.md:30,76` | [nao verificado]
+| **7 / 186 / 243** | **0,00 h** | 18,00. **−18,00** (−18h00 se F estiver em horas). | **`nao_sei`**. As duas fontes mostram 18 dias previstos e nenhuma marca na base. Faltam o espelho ou documento de indenização e a natureza e unidade das 18 referências [nao verificado]. `x_planilha.txt:9,42`, `x_saida_sonda.jsonl:195-226`, `x_contraprova_independente.md:47,75` |
+
+### Evidência dos quatro sinais de excesso
+
+- **868, noturno.** Nos nove `E/E/E/S`, o motor aceitou a janela entre as duas marcas internas e somou **60,9470 h**, o mesmo subtotal do cenário condicional independente. Em **14/11**, `E/S/S`, o motor tomou as pontas externas, registrou 420 min e pagou **8,0000 h**. O papel da saída à 01:00 e o retorno estão [nao verificado]. Em **16/11**, `E/S/E/S`, a pausa de **56min36s** ficou fora de `pausas_aceitas`. O motor apurou **8,0000 h**, contra **6,9219 h** com o desconto, excesso localizado de **+1h05 (+1,0781 h)**. O desvio mensal de cerca de 9 h combina as **8 h sem contraprova conclusiva de 14/11** e a **pausa perdida em 16/11**. O ponto exato do pareamento em que a pausa se perdeu está [nao verificado]. `x_saida_sonda.jsonl:3-19,27-34`, `x_contraprova_independente.md:34-38`, `app/ponto/motor_calculo_v2.py:2167-2181`, `app/docs/BACKLOG.md:2510`
+- **252, intrajornada.** O motor aceitou **22,7625 min em 12/11** e **18,3186 min em 16/11**. Nos outros sete dias, as pausas entre **12,8141 e 14,6437 min** somaram **97,0202 min** e entraram como zero gozado. Essa soma explica integralmente o desvio entre **8,315315 h** do motor antes do arredondamento e **6,698312 h** do cenário independente de 60 min. O código aplica piso de 15 min ao reconhecimento da pausa. O BACKLOG da obra registra o tratamento do intervalo pré-assinalado sem batida e preserva o tratamento atual da batida curta. `x_saida_sonda.jsonl:182-194`, `x_contraprova_independente.md:56-67`, `app/ponto/turnos.py:478-482,525-529`, `app/docs/BACKLOG.md:2863`
+- **263, intrajornada.** As **8 h** vieram de **21–23 e 26–29/10 e 03/11**, 1 h por dia com zero gozado na conta. Em **30 e 31/10**, também houve marca extra, mas o motor reconheceu pausas de **63,0021** e **78,9561 min**, com rubrica zero. Os **7,4697 min** da contraprova pertencem ao grupo com quatro marcas alternadas. Nesse grupo, o código zera a supressão diária de até 10 min e a sonda registra zero. A aplicação correta da tolerância ao caso permanece [nao verificado]. `x_saida_sonda.jsonl:291-322`, `x_contraprova_independente.md:50`, `app/ponto/motor_calculo_v2.py:66-69,3080-3086,3538-3543`
+- **835 e 190, intrajornada.** Nos dias que somaram a rubrica, a sonda mostra só as batidas externas e **60 min devidos, 0 min gozados na conta e 60 min indenizados** por dia. No 835, o template atual aponta intervalo indenizável. Em **15/11**, a sonda marcou folga trabalhada e usou a entrada como ambas as pontas do período efetivo, com rubrica zero. No 190, **05/11** aparece como ausência e a contraprova registra atestado aprovado. O código da cópia não consulta `intervalo_indenizavel` nessa decisão. O gozo histórico e os requisitos para enquadrar esses dias no contrato da obra estão [nao verificado]. `x_saida_sonda.jsonl:227-290`, `x_contraprova_independente.md:48-49`, `app/ponto/motor_calculo_v2.py:925-935,3064-3092`, `app/docs/BACKLOG.md:2863`
+
+### Memória diária e células para gravação
+
+O CSV usa vírgula decimal. Na aba `Memoria`, cada célula de caso traz `batidas locais | célula de escala | motor_h`. O sinal `+` marca batida no dia seguinte e `∅` indica lista de batidas vazia na sonda. As horas diárias aparecem com até seis casas decimais. Para rastrear cada célula diária, a linha do anexo é **linha da aba + 1 + 32 × (caso − 1)**. A legenda usa `tipo_ata/tipo` e os horários dos marcos em ordem. `x_saida_sonda.jsonl:3-322`, `x_planilha.txt:2,43-44`
+
+```csv
+aba;celula;valor
+Amostra 10 casos;J2;112,29
+Amostra 10 casos;M2;bug | MOTOR-LE-O-TURNO | 16/11 pausa de 56min36s sem desconto (+1,0781 h). Papel das marcas de 14/11 [nao verificado]. x_saida_sonda.jsonl:27-34
+Amostra 10 casos;J3;105,00
+Amostra 10 casos;M3;nao_sei | 105 h no cenário de hora cheia e sem pausa noturna. Pausas, vínculo e origem do zero no DP [nao verificado]. x_contraprova_independente.md:27
+Amostra 10 casos;J4;0,00
+Amostra 10 casos;M4;nao_sei | ID apurado na V2, sem marcas na base. Espelho alternativo e origem das 102,90 h [nao verificado]. x_saida_sonda.jsonl:67-98 x_contraprova_independente.md:28
+Amostra 10 casos;J5;0,00
+Amostra 10 casos;M5;nao_sei | 16 previstos sem marcas na base. Espelho e origem das 96 h [nao verificado]. x_contraprova_independente.md:29
+Amostra 10 casos;J6;81,44
+Amostra 10 casos;M6;nao_sei | Diferença de −0,35 h frente à extensão bruta. Regra do vínculo, pausas e origem do zero no DP [nao verificado]. x_saida_sonda.jsonl:131-162 x_contraprova_independente.md:30
+Amostra 10 casos;J7;8,32
+Amostra 10 casos;M7;nao_sei | INTERVALO-PRE-ASSINALADO-CONTRATO | Corte de 15 min excluiu sete pausas (97,0202 min). Regra aplicável e composição e unidade dos 64 do DP [nao verificado]. x_saida_sonda.jsonl:182-194 app/ponto/turnos.py:478-482,525-529
+Amostra 10 casos;J8;0,00
+Amostra 10 casos;M8;nao_sei | 18 previstos sem marcas na base. Espelho, fundamento e unidade das 18 referências [nao verificado]. x_contraprova_independente.md:47
+Amostra 10 casos;J9;15,00
+Amostra 10 casos;M9;nao_sei | INTERVALO-PRE-ASSINALADO-CONTRATO | 15 × 1 h em dias previstos. Gozo e plantão de 15/11 [nao verificado]. x_saida_sonda.jsonl:227-258 x_contraprova_independente.md:48
+Amostra 10 casos;J10;14,00
+Amostra 10 casos;M10;nao_sei | INTERVALO-PRE-ASSINALADO-CONTRATO | 14 × 1 h com pares externos. Gozo e condição de indenização [nao verificado]. x_saida_sonda.jsonl:259-290 x_contraprova_independente.md:49
+Amostra 10 casos;J11;8,00
+Amostra 10 casos;M11;nao_sei | INTERVALO-PRE-ASSINALADO-CONTRATO | 8 × 1 h em dias de sequência irregular. Papéis das marcas e gozo [nao verificado]. x_saida_sonda.jsonl:291-322
+Memoria;A1;Dia da jornada
+Memoria;B1;Caso 1 | ID 868 | rubrica 25
+Memoria;C1;Caso 2 | ID 982 | rubrica 25
+Memoria;D1;Caso 3 | ID 980 | rubrica 25
+Memoria;E1;Caso 4 | ID 499 | rubrica 25
+Memoria;F1;Caso 5 | ID 85 | rubrica 25
+Memoria;G1;Caso 6 | ID 252 | rubrica 243
+Memoria;H1;Caso 7 | ID 186 | rubrica 243
+Memoria;J1;Caso 8 | ID 835 | rubrica 243
+Memoria;K1;Caso 9 | ID 190 | rubrica 243
+Memoria;L1;Caso 10 | ID 263 | rubrica 243
+Memoria;A2;2026-10-21
+Memoria;A3;2026-10-22
+Memoria;A4;2026-10-23
+Memoria;A5;2026-10-24
+Memoria;A6;2026-10-25
+Memoria;A7;2026-10-26
+Memoria;A8;2026-10-27
+Memoria;A9;2026-10-28
+Memoria;A10;2026-10-29
+Memoria;A11;2026-10-30
+Memoria;A12;2026-10-31
+Memoria;A13;2026-11-01
+Memoria;A14;2026-11-02
+Memoria;A15;2026-11-03
+Memoria;A16;2026-11-04
+Memoria;A17;2026-11-05
+Memoria;A18;2026-11-06
+Memoria;A19;2026-11-07
+Memoria;A20;2026-11-08
+Memoria;A21;2026-11-09
+Memoria;A22;2026-11-10
+Memoria;A23;2026-11-11
+Memoria;A24;2026-11-12
+Memoria;A25;2026-11-13
+Memoria;A26;2026-11-14
+Memoria;A27;2026-11-15
+Memoria;A28;2026-11-16
+Memoria;A29;2026-11-17
+Memoria;A30;2026-11-18
+Memoria;A31;2026-11-19
+Memoria;A32;2026-11-20
+Memoria;B2;E18:57:46.584 E+02:03:03.137 E+02:56:06.433 S+06:56:30.828 | T1 | 6,989430
+Memoria;B3;∅ | F | 0
+Memoria;B4;E18:58:57.480 E+01:46:43.224 E+02:45:19.024 S+06:53:46.993 | T1 | 6,883873
+Memoria;B5;∅ | F | 0
+Memoria;B6;E18:58:20.600 E+01:45:07.829 E+02:37:24.070 S+06:53:11.062 | T1 | 7,004368
+Memoria;B7;∅ | F | 0
+Memoria;B8;E18:59:46.223 E+01:47:22.944 E+02:49:33.190 S+06:51:44.696 | T1 | 6,815795
+Memoria;B9;∅ | F | 0
+Memoria;B10;E18:45:42.547 E+01:50:53.666 E+03:25:19.651 S+07:00:28.996 | T1 | 6,201275
+Memoria;B11;∅ | F | 0
+Memoria;B12;E18:54:38.662 E+02:11:53.919 E+03:25:56.003 S+06:55:21.024 | T1 | 6,589815
+Memoria;B13;∅ | F | 0
+Memoria;B14;E18:58:59.062 E+01:46:38.814 E+02:49:08.215 S+06:51:11.910 | T1 | 6,809714
+Memoria;B15;∅ | F | 0
+Memoria;B16;E19:14:45.947 E+01:55:06.241 E+02:53:15.611 S+06:59:02.386 | T1 | 6,892263
+Memoria;B17;∅ | F | 0
+Memoria;B18;E18:45:32.283 E+02:00:05.923 E+03:05:10.416 S+06:53:05.567 | T1 | 6,760478
+Memoria;B19;∅ | F | 0
+Memoria;B20;E18:57:56.596122 S+03:00:00 E+04:00:00 S+07:00:00 | T2 | 6,857143
+Memoria;B21;∅ | F | 0
+Memoria;B22;E19:02:41.698 S+01:45:55.764 E+02:40:57.033 S+06:51:36.943 | T2 | 6,951978
+Memoria;B23;∅ | F | 0
+Memoria;B24;E18:57:15.612976 S+02:43:07.753764 E+03:52:45.460641 S+06:45:07.125765 | T2 | 6,673744
+Memoria;B25;∅ | F | 0
+Memoria;B26;E18:42:28.063 S+01:00:00 S+07:03:40.659 | T2 | 8
+Memoria;B27;∅ | F | 0
+Memoria;B28;E19:16:15.037 S+03:39:16.930367 E+04:35:52.976216 S+06:49:36.116763 | T2 | 8
+Memoria;B29;∅ | F | 0
+Memoria;B30;E19:03:41.300 S+06:46:55.948 | T2 | 8
+Memoria;B31;∅ | F | 0
+Memoria;B32;E19:00:00 S+01:00:00 E+02:00:00 S+07:00:00 | T2 | 6,857143
+Memoria;C2;∅ | F | 0
+Memoria;C3;E18:01:18.975 S+06:00:49.736 | T3 | 7
+Memoria;C4;∅ | F | 0
+Memoria;C5;E18:14:46.695778 S+06:03:21.366340 | T3 | 7
+Memoria;C6;∅ | F | 0
+Memoria;C7;E18:02:47.694 S+06:00:17.269 | T3 | 7
+Memoria;C8;∅ | F | 0
+Memoria;C9;E17:10:02.955 S+06:00:33.384 | T3 | 7
+Memoria;C10;∅ | F | 0
+Memoria;C11;E17:57:56.166 S+06:00:05 | T3 | 7
+Memoria;C12;∅ | F | 0
+Memoria;C13;E17:52:42.013 S+06:01:06.898 | T3 | 7
+Memoria;C14;∅ | F | 0
+Memoria;C15;E17:56:25.644 S+06:00:24.514 | T3 | 7
+Memoria;C16;∅ | F | 0
+Memoria;C17;E17:45:32.613 S+05:56:23.321 | T3 | 7
+Memoria;C18;∅ | F | 0
+Memoria;C19;E17:55:24.432 S+06:00:30.279 | T3 | 7
+Memoria;C20;∅ | F | 0
+Memoria;C21;E17:55:50.280 S+06:00:27.423 | T3 | 7
+Memoria;C22;∅ | F | 0
+Memoria;C23;E17:55:08.605 S+06:03:31.477 | T3 | 7
+Memoria;C24;∅ | F | 0
+Memoria;C25;E17:54:04.611 S+06:00:16.714 | T3 | 7
+Memoria;C26;∅ | F | 0
+Memoria;C27;E17:51:48.139 S+06:00:44.836 | T3 | 7
+Memoria;C28;∅ | F | 0
+Memoria;C29;E17:55:51.074 S+06:00:37.819 | T3 | 7
+Memoria;C30;∅ | F | 0
+Memoria;C31;E17:49:04.929 S+06:00:10.764 | T3 | 7
+Memoria;C32;∅ | F | 0
+Memoria;D2;∅ | T4 | 0
+Memoria;D3;∅ | T2 | 0
+Memoria;D4;∅ | F | 0
+Memoria;D5;∅ | T2 | 0
+Memoria;D6;∅ | F | 0
+Memoria;D7;∅ | T2 | 0
+Memoria;D8;∅ | F | 0
+Memoria;D9;∅ | T2 | 0
+Memoria;D10;∅ | F | 0
+Memoria;D11;∅ | T2 | 0
+Memoria;D12;∅ | F | 0
+Memoria;D13;∅ | T2 | 0
+Memoria;D14;∅ | F | 0
+Memoria;D15;∅ | T2 | 0
+Memoria;D16;∅ | F | 0
+Memoria;D17;∅ | T2 | 0
+Memoria;D18;∅ | F | 0
+Memoria;D19;∅ | T2 | 0
+Memoria;D20;∅ | F | 0
+Memoria;D21;∅ | T2 | 0
+Memoria;D22;∅ | F | 0
+Memoria;D23;∅ | T2 | 0
+Memoria;D24;∅ | F | 0
+Memoria;D25;∅ | T2 | 0
+Memoria;D26;∅ | F | 0
+Memoria;D27;∅ | T2 | 0
+Memoria;D28;∅ | F | 0
+Memoria;D29;∅ | T2 | 0
+Memoria;D30;∅ | F | 0
+Memoria;D31;∅ | T2 | 0
+Memoria;D32;∅ | F | 0
+Memoria;E2;∅ | T5 | 0
+Memoria;E3;∅ | F | 0
+Memoria;E4;∅ | T5 | 0
+Memoria;E5;∅ | F | 0
+Memoria;E6;∅ | T5 | 0
+Memoria;E7;∅ | F | 0
+Memoria;E8;∅ | T5 | 0
+Memoria;E9;∅ | F | 0
+Memoria;E10;∅ | T5 | 0
+Memoria;E11;∅ | F | 0
+Memoria;E12;∅ | T5 | 0
+Memoria;E13;∅ | F | 0
+Memoria;E14;∅ | T5 | 0
+Memoria;E15;∅ | F | 0
+Memoria;E16;∅ | T5 | 0
+Memoria;E17;∅ | F | 0
+Memoria;E18;∅ | T5 | 0
+Memoria;E19;∅ | F | 0
+Memoria;E20;∅ | T5 | 0
+Memoria;E21;∅ | F | 0
+Memoria;E22;∅ | T5 | 0
+Memoria;E23;∅ | F | 0
+Memoria;E24;∅ | T5 | 0
+Memoria;E25;∅ | F | 0
+Memoria;E26;∅ | T5 | 0
+Memoria;E27;∅ | F | 0
+Memoria;E28;∅ | T5 | 0
+Memoria;E29;∅ | F | 0
+Memoria;E30;∅ | T5 | 0
+Memoria;E31;∅ | F | 0
+Memoria;E32;∅ | T5 | 0
+Memoria;F2;E18:51:38.797 S+07:17:39.235 | TF | 10,285714
+Memoria;F3;∅ | F | 0
+Memoria;F4;E18:53:26.300 S+06:57:25.232 | TF | 10,236582
+Memoria;F5;∅ | F | 0
+Memoria;F6;∅ | F | 0
+Memoria;F7;∅ | F | 0
+Memoria;F8;∅ | F | 0
+Memoria;F9;∅ | F | 0
+Memoria;F10;E18:50:36.311 S+06:55:05.920 | TF | 10,192356
+Memoria;F11;∅ | F | 0
+Memoria;F12;∅ | F | 0
+Memoria;F13;∅ | F | 0
+Memoria;F14;E18:51:11.057 S+06:53:51.476 | TF | 10,168723
+Memoria;F15;∅ | F | 0
+Memoria;F16;∅ | F | 0
+Memoria;F17;∅ | F | 0
+Memoria;F18;E20:50:11.092 S+07:00:45.659 | TF | 10,285714
+Memoria;F19;∅ | F | 0
+Memoria;F20;∅ | F | 0
+Memoria;F21;∅ | F | 0
+Memoria;F22;E20:50:07.871 S+06:57:09.956 | TF | 10,231732
+Memoria;F23;∅ | F | 0
+Memoria;F24;E20:50:50.449 S+06:59:24.271 | TF | 10,274372
+Memoria;F25;∅ | F | 0
+Memoria;F26;∅ | F | 0
+Memoria;F27;∅ | F | 0
+Memoria;F28;∅ | F | 0
+Memoria;F29;∅ | F | 0
+Memoria;F30;∅ | F | 0
+Memoria;F31;∅ | F | 0
+Memoria;F32;E17:25:04.136 S+06:32:42.005 | TF | 9,765716
+Memoria;G2;∅ | A6 | 0
+Memoria;G3;∅ | A6 | 0
+Memoria;G4;∅ | A6 | 0
+Memoria;G5;∅ | AF | 0
+Memoria;G6;∅ | AF | 0
+Memoria;G7;∅ | A6 | 0
+Memoria;G8;∅ | A6 | 0
+Memoria;G9;∅ | A6 | 0
+Memoria;G10;∅ | A6 | 0
+Memoria;G11;∅ | A6 | 0
+Memoria;G12;∅ | AF | 0
+Memoria;G13;∅ | AF | 0
+Memoria;G14;∅ | AF | 0
+Memoria;G15;∅ | A6 | 0
+Memoria;G16;∅ | A6 | 0
+Memoria;G17;∅ | A6 | 0
+Memoria;G18;∅ | A6 | 0
+Memoria;G19;∅ | AF | 0
+Memoria;G20;∅ | F | 0
+Memoria;G21;E06:53:57.190 S12:38:57.361 E12:52:30.695 S17:04:04.027 | T6 | 1
+Memoria;G22;E06:56:29.306 S12:39:15.756 E12:52:43.532 S17:07:30.572 | T6 | 1
+Memoria;G23;E06:54:01.943 S12:39:59.039 E12:52:47.886 S17:04:51.953 | T6 | 1
+Memoria;G24;E06:53:17.257 S12:37:42.666 E13:00:28.415 S17:04:04.605 | T6 | 0,620625
+Memoria;G25;E06:52:35.558 S12:35:52.884 E12:49:49.424 S17:03:14.197 | T6 | 1
+Memoria;G26;∅ | F | 0
+Memoria;G27;∅ | F | 0
+Memoria;G28;E06:51:57.631 S12:47:25.038 E13:05:44.154 S17:05:35.821 | T6 | 0,694690
+Memoria;G29;E06:52:58.291 S12:50:38.567 E13:05:17.190 S17:05:21.791 | T6 | 1
+Memoria;G30;E06:51:08.344 S12:37:14.842 E12:51:21.893 S17:01:03.662 | T6 | 1
+Memoria;G31;E06:53:57.430 S12:35:45.352 E12:50:14.392 S17:07:21.630 | T6 | 1
+Memoria;G32;∅ | F | 0
+Memoria;H2;∅ | T7 | 0
+Memoria;H3;∅ | T7 | 0
+Memoria;H4;∅ | F | 0
+Memoria;H5;∅ | F | 0
+Memoria;H6;∅ | F | 0
+Memoria;H7;∅ | T7 | 0
+Memoria;H8;∅ | T7 | 0
+Memoria;H9;∅ | T7 | 0
+Memoria;H10;∅ | T7 | 0
+Memoria;H11;∅ | F | 0
+Memoria;H12;∅ | F | 0
+Memoria;H13;∅ | F | 0
+Memoria;H14;∅ | T7 | 0
+Memoria;H15;∅ | T7 | 0
+Memoria;H16;∅ | T7 | 0
+Memoria;H17;∅ | T7 | 0
+Memoria;H18;∅ | F | 0
+Memoria;H19;∅ | F | 0
+Memoria;H20;∅ | F | 0
+Memoria;H21;∅ | T7 | 0
+Memoria;H22;∅ | T7 | 0
+Memoria;H23;∅ | T7 | 0
+Memoria;H24;∅ | T7 | 0
+Memoria;H25;∅ | F | 0
+Memoria;H26;∅ | F | 0
+Memoria;H27;∅ | F | 0
+Memoria;H28;∅ | T7 | 0
+Memoria;H29;∅ | T7 | 0
+Memoria;H30;∅ | T7 | 0
+Memoria
+
+[truncado em 20000 de 25539 caracteres]
 
 ## 10/12 19:21 · sessao c84f26210ffe · INVENTARIO-PELA-REGRA · leitura · origem=Code
 
@@ -623,366 +1001,4 @@ O aval substituiu a F0. A regra da cópia usa os dois valores da **CCT vigente p
 
 [truncado em 20000 de 20521 caracteres]
 
-## 10/12 19:01 · sessao e90d0f3b9914 · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: vermelho -- 3 testes [nao verificado]
-
-A execução dos três arquivos na cópia encontrou erros de importação do Django. O resultado completo fica [nao verificado]. Os três casos alterados passaram em sondas isoladas, com substitutos de Django e do cadastro em memória. [r.md](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:7)
-
-- **Item 1.** `fora_janela` passou de 130 para **90 min**. Os 146 min trabalhados mais os 90 fora fecham os **236 min** do juiz. [Teste BOB](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/tests/test_bob_dia_pago_se_contradiz.py:215) [nao verificado]
-- **Item 2.** O par efetivo ficou em **18:30–18:30**, com 60 min brutos, 0 trabalhados, 60 fora e 0 HE. O teste confere o balanço do censo e injeta **19:00–18:30** pelo gancho `antes`. Ao trocar `if s_ < e:` por `if False and s_ < e:` em memória, o teste falhou com `(0, 1) != (1, 0)`. [Teste O280](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/tests/test_o280_bateria_da_lei.py:5041) · [Portão](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/calculador/periodo.py:702) [nao verificado]
-- **Item 5.** A antecipada passou de 7 para **7,5 h** no mensal e na linha do dia. Pela L-093, 480 − 30 = **450 min**. A recusa por falta de dono continua coberta. [Teste do feriado](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/tests/test_feriado_um_juiz.py:503) [nao verificado]
-
-## 10/12 19:00 · sessao a42945ed6af8 · ORACULO-E6-43-DEFEITOS · leitura · origem=Code
-
-RESUMO: regra=480 erra=autoridade dono=ORACULO-E6-43-DEFEITOS
-
-1. **Pela regra, o dia vale 480 min.** Das 08:00 às 17:00 são 540 min de presença, dos quais saem os 60 min da pausa fixa cadastrada. A CLT, art. 71 §2º, exclui o descanso da duração do trabalho. A **L-032** manda descontar a pausa cadastrada, com amparo na pré-assinalação do art. 74 §2º. A **L-087** dá à ata, quando ela responde, a decisão sobre o papel de cada batida contra o DNA congelado. Se a ata se cala sobre o `E→E`, a janela fixa ainda dá os mesmos 480 min. [CLT art. 71 §2º na cópia](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/ponto/tests/test_o280_bateria_da_lei.py:2061) · [LEIS.md:80](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/docs/LEIS.md:80) · [LEIS.md:119](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/docs/LEIS.md:119) · [turnos.py:743](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/ponto/turnos.py:743)
-
-2. **Os 540 min do lado da autoridade no mutante estão errados.** A absorção põe as duas batidas no miolo. `_pares_marcados` devolve `[]` para esse `E→E` sem respaldo da ata, conforme o contrato de pausas batidas e o teste que protege esse veto. O erro é usar essa lista como resposta completa para o líquido. `realizado_dos_turnos` já desconta a janela fixa nesse caminho. O `DIF -60` é falso para o caso do anexo. Os 480 min fixados no teste coincidem com a regra. O resultado do motor real com alimentação de produção é [nao verificado]. [turnos.py:1370](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/ponto/turnos.py:1370) · [turnos.py:858](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/ponto/turnos.py:858) · [test_r1_pausa_de_autoridade_mista.py:191](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/ponto/tests/test_r1_pausa_de_autoridade_mista.py:191) · [turnos.py:739](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/ponto/turnos.py:739) · [vigiar_motor_autoridade.py:90](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/ponto/management/commands/vigiar_motor_autoridade.py:90)
-
-3. **No `cbb30a957`, a mesma condição já existe.** Reproduzi em memória, na cópia e no snapshot do main, o miolo carimbado, a lista vazia, os 540 min ao descontar só os pares e os 480 min em `realizado_dos_turnos`. Com as duas pontas declaradas pela ata, ambos os cálculos dão 480. O vigia do main ainda usa o laço próprio. A troca direta também deixaria em 540 o controle com pausa cadastrada e sem batidas internas. Pela **L-002** e pela **L-110**, a cura comprovada é desta obra de instrumento: o vigia deve ler o realizado com o cadastro da pausa e certificar a troca pelo caso de 480. Uma mudança no reconhecimento de pausas batidas seria uma fatia de produto à parte. O aval vigente de `PAR-PELO-TURNO` trata do C9 e preserva o separador de pausa por classe. [turnos.py:794](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/app/ponto/turnos.py:794) · [turnos.py:739](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/app/ponto/turnos.py:739) · [vigiar_motor_autoridade.py:74](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/app/ponto/management/commands/vigiar_motor_autoridade.py:74) · [LEIS.md:60](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/docs/LEIS.md:60) · [LEIS.md:136](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/docs/LEIS.md:136) · [GRADE-MESTRA.md:303](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/docs/GRADE-MESTRA.md:303) · [BACKLOG.md:2150](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/docs/BACKLOG.md:2150) · [PROMPTS.md:3658](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/docs/PROMPTS.md:3658)
-
-   **Censo dos leitores operacionais.** Se alguém passasse a emitir `12:00→13:00` como pausa **batida** em `_pares_marcados`, estes seriam os efeitos no caso:
-
-   | Leitor | Efeito |
-   |---|---|
-   | `intervalos_do_turno` e `pausas_abaixo_do_piso` | O primeiro passaria a devolver o par de 60 min. O segundo continuaria vazio, assim como a contribuição do caso ao contador de pausas curtas. [turnos.py:528](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/ponto/turnos.py:528) · [turnos.py:548](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/ponto/turnos.py:548) · [piso_intervalo.py:56](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/ponto/services/piso_intervalo.py:56) |
-   | `_borda_posicional` e `realizado_dos_turnos` | A guarda posicional passaria a encontrar uma pausa marcada. A saída já está fechada às 17:00. O realizado continuaria em 480, com `janela_descontada` passando de 60 para 0. [turnos.py:662](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/ponto/turnos.py:662) · [turnos.py:678](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/ponto/turnos.py:678) · [turnos.py:739](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/ponto/turnos.py:739) |
-   | Adaptador e motor | O adaptador passaria a entregar ao cálculo do período um intervalo de 60 min associado à entrada das 08:00. O motor também lê os pares nos ramos de crédito de turno aberto e de vão entre períodos, fora da figura de um único turno fechado. Efeito em folha [nao verificado]. [adaptador_motor.py:81](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/ponto/adaptador_motor.py:81) · [motor_calculo_v2.py:2743](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/ponto/motor_calculo_v2.py:2743) · [motor_calculo_v2.py:2831](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/ponto/motor_calculo_v2.py:2831) · [motor_calculo_v2.py:3278](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/ponto/motor_calculo_v2.py:3278) |
-   | Alinhador da escala | As duas marcas internas passariam de soltas a papéis `S` e `E` do mesmo par no caminho que recebe o turno. [escala/utils.py:455](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/escala/utils.py:455) · [escala/utils.py:467](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/escala/utils.py:467) |
-
-4. **Bloco ímpar. Vale a soma dos pares fechados.** Pela **BUG-144** e pelo corte **R3**, a última entrada solta fica fora da soma e o dia conserva o parcial com o estado «Em aberto». A **L-115** prevê a exceção de saída posicional após pausa fechada. No exemplo sintético `08:00 E, 12:00 S, 13:00 E`, o parcial é **240 min**. `minutos_do_oraculo` soma os 240 e marca o ímpar. `e6_piso_autopsia` pula o bloco inteiro e perde os 240, portanto contraria a regra. [turnos.py:553](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/ponto/turnos.py:553) · [PROMPTS.md:376](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/docs/PROMPTS.md:376) · [LEIS.md:153](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/docs/LEIS.md:153) · [nucleo.py:244](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/ponto/calculador/nucleo.py:244) · [e6_piso_autopsia.py:89](/home/ronald/codex_ws/2fd7b4eec4f1247ac47398005326a53e980dd942/app/ponto/management/commands/e6_piso_autopsia.py:89)
-
-## 10/12 18:59 · sessao 109f8597877a · INVENTARIO-PELA-REGRA · leitura · origem=Code
-
-RESUMO: sonda pronta | bloqueio da linha histórica individual por falta de chave admitida no TXT (`CLAUDE.md:122`, `app/folha/export.py:34-45`)
-
-```python
-import hashlib
-import logging
-import re
-import unicodedata
-from collections import defaultdict
-from contextlib import contextmanager
-from datetime import date, timedelta
-from functools import lru_cache
-from unittest.mock import patch
-
-from django.utils import timezone
-
-from colaboradores.models import Colaborador
-from core.regua_cct import fonte_da_regua, impressao_da_regua
-from escala.alimentacao import vinculos_dos_dias
-from folha.export import (
-    STATUS_NO_TXT, _rubricas_map, classificar_export, janela_competencia,
-    montar_linhas_export, partes_da_linha, validar_layout_dominio,
-)
-from folha.models import ExportacaoDominio
-from folha.pdf_export import _fmt
-from ponto.calculador import regras
-from ponto.models import FechamentoMensal
-from ponto.motor_calculo_v2 import FATOR_HORA_NOTURNA
-from ponto.services import fechamento
-from ponto.services.espelho import autoridade_do_periodo
-from ponto.turnos import turnos_do_colab
-
-ANO, MES = 2026, 11
-INI, FIM = date(2026, 10, 21), date(2026, 11, 20)
-CORTE = date(2026, 12, 3)
-COMP, RUB = "202611", "0025"
-EMPRESAS = {"ja": 2, "jsp": 3}
-NV = "[nao verificado]"
-CASOS = (
-    (1, "jsp", "d0ae1834428cbc6b5aa892d0b52a6e01b729071686b825c6124482f3c7968efc"),
-    (2, "ja", "dc383f7f1dd27a23fc66009cb642d4aef5db1ab92d9e1a4d93f7187bf47fb7e4"),
-    (3, "jsp", "62a820b642c10bb7fe807748e7bd9082e81c7d69a4542e1f543dd88670b8d1f8"),
-    (4, "ja", "c89c30a620b6852ec45c50360ffd67cbf87967dddf719ebfe1b5cf9ee1a3030d"),
-    (5, "jsp", "3a881d1b5f155c127e974f9d9e7dc158cf8bc93a122c47a878a37e2008908bf7"),
-)
-
-
-def norm(nome):
-    decomposicao = unicodedata.normalize("NFKD", nome)
-    sem_acento = "".join(c for c in decomposicao if not unicodedata.combining(c))
-    return " ".join(sem_acento.upper().split())
-
-
-@lru_cache(maxsize=1)
-def indice():
-    alvos = {chave for _, _, chave in CASOS}
-    pares = defaultdict(list)
-    consulta = Colaborador.objects.order_by().values_list("pk", "nome", "empresa_id")
-    for pk, nome, empresa_id in consulta.iterator():
-        chave = hashlib.sha256(norm(nome).encode("utf-8")).hexdigest()
-        if chave in alvos:
-            pares[chave].append((pk, empresa_id))
-    return pares
-
-
-def limpar(texto, colab):
-    texto = str(texto)
-    if colab is not None and colab.nome:
-        for nome in {colab.nome, norm(colab.nome)}:
-            texto = re.sub(re.escape(nome), "[nome]", texto, flags=re.IGNORECASE)
-    texto = re.sub(r"(?<!\d)\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?!\d)", "[CPF]", texto)
-    return " ".join(texto.split())
-
-
-def erro(caso, etapa, exc, colab=None):
-    causa = exc.__cause__ or exc
-    print(f"ERRO caso {caso}: {type(causa).__name__} {etapa} {limpar(causa, colab)}")
-
-
-@contextmanager
-def observar_fatias(colab, dados):
-    apurar = fechamento.apurar_por_fatia
-
-    def observar_apuracao(c, ini, fim, batidas, escalas, celulas, montar, **kwargs):
-        motores = []
-
-        def observar_motor(vinculo, de, ate):
-            motor = montar(vinculo, de, ate)
-            motores.append((vinculo.pk, de, ate, motor, impressao_da_regua(motor)))
-            return motor
-
-        ap = apurar(c, ini, fim, batidas, escalas, celulas, observar_motor, **kwargs)
-        if c.pk == colab.pk:
-            dados.update(ap=ap, janela=(ini, fim), motores=motores)
-        return ap
-
-    with patch.object(fechamento, "apurar_por_fatia", observar_apuracao):
-        yield
-
-
-def ler_mensal(colab, dados):
-    particionar = regras.particionar_ft
-
-    def observar_folgas(c, resultado, *args, **kwargs):
-        particao = particionar(c, resultado, *args, **kwargs)
-        if c.pk == colab.pk and dados.get("ap") and dados["ap"].resultado is resultado:
-            dados["feriados"] = {id(f.periodo): f for f in particao[1]}
-        return particao
-
-    with observar_fatias(colab, dados), patch.object(regras, "particionar_ft", observar_folgas):
-        return fechamento.recalcular_fechamento_mes(
-            MES, ANO, empresa_id=colab.empresa_id, colaborador_ids=[colab.pk],
-            somente_leitura=True, retornar_objeto=True, propagar_falha=True,
-        ).get(colab.pk)
-
-
-def medir_dia(periodos, feriados):
-    relogio = legais = 0.0
-    for p in periodos:
-        rel, leg = p.minutos_noturnos_relogio, p.minutos_noturnos_legais
-        f = feriados.get(id(p))
-        if f is not None and f.minutos_noturnos_legais != leg:
-            rel, leg = f.minutos_noturnos, f.minutos_noturnos_legais
-        relogio += rel
-        legais += leg
-    return relogio, legais / 60
-
-
-def local(batida):
-    if batida is None:
-        return "—"
-    return timezone.localtime(batida.timestamp).isoformat(timespec="seconds")
-
-
-def rotulo_fator(motor):
-    fator = motor.fator_hora_noturna
-    if fator == FATOR_HORA_NOTURNA:
-        return "8/7"
-    return format(fator, "g")
-
-
-def memoria(colab, dados):
-    dados_dia = dados
-    mesma_janela = dados.get("janela") == (INI, FIM)
-    aut = None
-    if not mesma_janela:
-        dados_dia = {}
-        with observar_fatias(colab, dados_dia):
-            aut = autoridade_do_periodo(colab, INI, FIM, competencia=(ANO, MES))
-    ap = dados_dia.get("ap")
-    if ap is None:
-        resultado = aut.resultado
-        cobertos, contexto_ft = set(), aut.contexto_por_periodo_ft or {}
-    else:
-        resultado = ap.resultado
-        cobertos, contexto_ft = ap.dias_cobertos, ap.contexto_por_periodo_ft
-
-    feriados = dados_dia.get("feriados", {})
-    comparavel = mesma_janela and "feriados" in dados_dia
-    if comparavel:
-        fonte = "fechamento"
-    elif mesma_janela:
-        fonte = f"motor, ajuste mensal {NV}"
-    else:
-        fonte = "espelho, total bruto do motor"
-
-    dias = [INI + timedelta(days=i) for i in range((FIM - INI).days + 1)]
-    vinculos = vinculos_dos_dias((colab.pk, d) for d in dias)
-    periodos, turnos = defaultdict(list), defaultdict(list)
-    for p in resultado.periodos + resultado.periodos_ft:
-        periodos[resultado.dia_da_jornada[id(p)]].append(p)
-    for turno in turnos_do_colab(colab, INI, FIM):
-        turnos[turno.data_turno].append(turno)
-
-    print(f"Memoria diaria fonte={fonte}")
-    print("Data\tPosto/escala\tCCT\tEntrada real\tSaida real\tNoturno real (min)\tFator\tNoturno devido (h)")
-    totais = []
-    for dia in dias:
-        vinculo = vinculos[colab.pk, dia]
-        posto = f"{vinculo.posto.nome} / {vinculo.tipo_escala.descricao}" if vinculo else "—"
-        motores = []
-        if ap is not None and dia in cobertos:
-            candidatos = [(pk, m) for pk, de, ate, m, carimbo in dados_dia["motores"]
-                          if de <= dia <= ate and carimbo == ap.regua_por_dia.get(dia)]
-            do_vinculo = [m for pk, m in candidatos if pk == getattr(vinculo, "pk", None)]
-            motores = do_vinculo or [m for _, m in candidatos]
-        elif aut is not None and ap is None:
-            motores = [aut.motor]
-
-        motores.extend(contexto_ft[id(p)][0] for p in periodos[dia] if id(p) in contexto_ft)
-        ccts = {fonte_da_regua(m) or NV for m in motores}
-        fatores = {rotulo_fator(m) for m in motores}
-        if not mesma_janela and not ccts:
-            ccts = {origem or NV for de, ate, origem, _ in aut.regua_por_fatia if de <= dia <= ate}
-
-        reais = turnos[dia]
-        rel, h = medir_dia(periodos[dia], feriados)
-        apurado = bool(periodos[dia]) or dia in cobertos
-        if apurado:
-            totais.append(h)
-        print(
-            dia, limpar(posto, colab), limpar(" / ".join(sorted(ccts)) or NV, colab),
-            ",".join(local(t.entrada) for t in reais) or "—",
-            ",".join(local(t.saida) for t in reais) or "—",
-            f"{rel:.9f}" if any(p.saida is not None for p in periodos[dia]) else "—",
-            " / ".join(sorted(fatores)) or NV, f"{h:.9f}" if apurado else "—", sep="\t",
-        )
-
-    total = sum(totais) if totais or comparavel else None
-    print("Total memoria (h)", f"{total:.9f}" if total is not None else NV)
-    return total, comparavel
-
-
-def pos_pouso(colab, mensal, total, comparavel):
-    empresa = colab.empresa
-    ini, fim = janela_competencia(empresa, MES, ANO)
-    if mensal is None:
-        print(f"Hasner pos-pouso apuracao={NV} txt=SEM_FECHAMENTO_LIDO janela={ini}/{fim}") [nao verificado]
-        return
-
-    horas = float(mensal.horas_noturnas)
-    delta = f"{horas - round(total, 2):+.2f}" if comparavel and total is not None else NV
-    print(f"Hasner pos-pouso apuracao_h={horas:.2f} delta_mensal_memoria_h={delta} janela={ini}/{fim}") [nao verificado]
-
-    gravados = FechamentoMensal.objects.filter(
-        colaborador__empresa=empresa, mes=MES, ano=ANO, status__in=STATUS_NO_TXT,
-    )
-    if not gravados.exists():
-        print("TXT rubrica=25 SEM_FECHAMENTO_GRAVADO_HABILITANTE")
-        return
-    abertos = dict(gravados.filter(colaborador_id=colab.pk)
-                   .values_list("colaborador_id", "turnos_abertos"))
-    itens = classificar_export(empresa, MES, ANO, fechamentos=[mensal], abertos_gravados=abertos)
-    if itens[0]["status"] != "entra":
-        print(f"TXT rubrica=25 SEM_LINHA motivo={itens[0]['motivo']}")
-        return
-
-    linhas, _ = montar_linhas_export(empresa, MES, ANO, itens=itens, fechamentos=[mensal])
-    falhas = validar_layout_dominio(linhas)
-    if falhas:
-        raise ValueError(f"layout do TXT do caso com {len(falhas)} falha(s)")
-    valores = []
-    for linha in linhas:
-        p = partes_da_linha(linha)
-        if p and p["reg"] == "10" and p["competencia"] == COMP and p["rubrica"] == RUB:
-            valores.append(p["valor"])
-    if not valores:
-        print("TXT rubrica=25 SEM_LINHA")
-        return
-
-    tipos = {r.tipo for r in _rubricas_map(empresa).values() if r.codigo_fopag.zfill(4) == RUB}
-    tipo = next(iter(tipos)) if len(tipos) == 1 else None
-    valores_fmt = " / ".join(_fmt(valor, tipo) for valor in valores)
-    print(f"TXT rubrica=25 valores={valores_fmt}")
-
-
-def historico(colab):
-    arquivos = ExportacaoDominio.objects.filter(
-        empresa_id=colab.empresa_id, mes=MES, ano=ANO, gerado_em__date=CORTE,
-    )
-    if not arquivos.exists():
-        print("Hasner 03/12 SEM_EXPORTACAO_REGISTRADA")
-    elif not arquivos.exclude(conteudo="").exists():
-        print(f"Hasner 03/12 SEM_CONTEUDO rubrica=25 {NV}")
-    else:
-        print(f"Hasner 03/12 EXPORTACAO_REGISTRADA rubrica=25 {NV} SEM_CHAVE_NO_TXT")
-
-
-def main():
-    nivel = logging.root.manager.disable
-    logging.disable(logging.CRITICAL)
-    try:
-        for caso, empresa, chave in CASOS:
-            colab = None
-            try:
-                pares = indice().get(chave, ())
-                if len(pares) != 1 or pares[0][1] != EMPRESAS[empresa]:
-                    estado = "AMBIGUO" if len(pares) > 1 else "SEM_PAR"
-                    print(f"CASO {caso} empresa={empresa} rubrica=25 match={estado} col=-")
-                    continue
-                colab = Colaborador.objects.select_related("empresa").get(
-                    pk=pares[0][0], empresa_id=EMPRESAS[empresa],
-                )
-                print(f"CASO {caso} empresa={empresa} rubrica=25 match=ok col={colab.pk}")
-
-                dados, mensal = {}, None
-                try:
-                    mensal = ler_mensal(colab, dados)
-                except Exception as exc:
-                    erro(caso, "apuracao", exc, colab)
-
-                total, comparavel = None, False
-                try:
-                    total, comparavel = memoria(colab, dados)
-                except Exception as exc:
-                    erro(caso, "memoria", exc, colab)
-
-                try:
-                    pos_pouso(colab, mensal, total, comparavel)
-                except Exception as exc:
-                    erro(caso, "TXT atual", exc, colab)
-
-                historico(colab)
-            except Exception as exc:
-                erro(caso, "identificacao ou historico", exc, colab)
-    finally:
-        logging.disable(nivel)
-
-
-main()
-```
-
-**Identificação.** Os cinco hashes vêm do gabarito anexado. O caso 2 tem hash na linha da rubrica 243 e o caso 5 tem o mesmo hash nas três linhas de outras rubricas. A busca conta homônimos normalizados no tenant antes de conferir a empresa do par único, conforme o modelo anexado. `x_gabarito_hash_10casos.tsv:2-12`, `app/colaboradores/models.py:319-321`, `CLAUDE.md:122`.
-
-| Coluna | Fonte |
-|---|---|
-| Data | `ResultadoMes.dia_da_jornada` agrupa os períodos do motor. `Turno.data_turno` agrupa as marcações apresentadas. `app/ponto/motor_calculo_v2.py:3011`, `app/ponto/turnos.py:319-331`, `app/ponto/turnos.py:3231-3236` |
-| Posto/escala | `vinculos_dos_dias` chama `vinculo_do_dia` com as células e vigências. A coluna lê o posto e a descrição da escala do vínculo. `app/escala/alimentacao.py:281-298`, `app/escala/alimentacao.py:346-370`, `app/escala/models.py:48`, `app/escala/models.py:871-874` |
-| CCT | `fonte_da_regua` lê a origem registrada no motor da fatia. `regua_para` consulta o vínculo da data e resolve a `AplicacaoConvencao` pela empresa, praça e vigência. `app/core/regua_cct.py:251-275`, `app/core/regua_cct.py:328-366`, `app/core/regua_cct.py:479-508`, `app/ponto/services/fechamento.py:342-348` |
-| Entrada real e Saída real | `turnos_do_colab` lê `batidas_apuraveis` e devolve as pontas julgadas. A sonda apresenta as pontas na ordem dos turnos, com `timezone.localtime` e data completa para mostrar a virada. `app/ponto/turnos.py:319-331`, `app/ponto/turnos.py:1862-1877`, `app/ponto/turnos.py:2999-3031`, `app/ponto/turnos.py:3163-3170`, `CLAUDE.md:123-124` |
-| Noturno real, Fator e Noturno devido | `MotorBase.calcular_noturnas` devolve minutos de relógio e legais, já com os intervalos julgados e a regra de prorrogação. `_escrever_noturnas` publica os dois no período. O fator vem de `motor.fator_hora_noturna`. Quando a promoção de folga em feriado altera o noturno legal, a sonda lê o ajuste devolvido por `particionar_ft`, o mesmo que entra no mensal. `app/ponto/motor_calculo_v2.py:44-46`, `app/ponto/motor_calculo_v2.py:1089-1125`, `app/core/regua_cct.py:458-472`, `app/ponto/calculador/regras.py:432-450`, `app/ponto/services/fechamento.py:1187-1214` |
-
-**Hasner pós-pouso.** Na cópia, a competência 11 recalcula em memória. O mensal gravado fornece os campos iniciais, a existência de fechamento habilitante e os turnos abertos usados na classificação. A rubrica `adicional_noturno` vem de `horas_noturnas` do objeto recalculado. A sonda passa esse objeto pelo classificador, pelo montador e pelo validador de layout do TXT para o caso. A liberação da empresa inteira pela porta HTTP fica [nao verificado]. Se a janela efetiva da empresa divergir da janela pedida, a memória usa a autoridade do espelho para o recorte fixo e o delta mensal fica [nao verificado]. `app/folha/views.py:133-188`, `app/folha/views.py:231-248`, `app/ponto/services/fechamento.py:39-53`, `app/ponto/services/fechamento.py:766-784`, `app/ponto/services/fechamento.py:1139-1156`, `app/folha/export.py:461`, `app/folha/export.py:795-850`, `app/ponto/services/espelho.py:1199-1234`.
-
-**Histórico de 03/12.** `ExportacaoDominio` guarda empresa, competência, data de geração e cópia fiel do TXT. O registro `10` identifica a pessoa por `codigo_dominio` e carrega competência, rubrica e valor. O PDF acrescenta o nome consultando a matrícula no cadastro atual. Por isso, a sonda verifica a existência da exportação e do conteúdo em 03/12, e o valor individual continua [nao verificado] sob a chave exigida. `app/folha/models.py:75-86`, `app/folha/models.py:173-188`, `app/folha/export.py:34-45`, `app/folha/export.py:246-252`, `app/folha/export.py:829-843`, `app/folha/pdf_export.py:144-150`, `CLAUDE.md:122`.
-
-**Casos 8 e 9.** `1979` e `379` ficam `SEM_NOME`. O Hasner tem CPF único e nome completo no cadastro. Uma fonte do Domínio com CPF ou nome completo permitiria aplicar a chave prevista na regra. O TXT da folha carrega matrícula. `x_planilha.txt:10-11`, `x_gabarito_hash_10casos.tsv:1-12`, `app/colaboradores/models.py:311-321`, `app/folha/export.py:34-45`, `CLAUDE.md:122`.
-
-**Verificação.** Sintaxe e verificações com objetos simulados passaram. Execução no tenant, valores de produção e hash Git da cópia [nao verificado]. O conteúdo de `r.md` está nesta resposta. O envelope chama o shell `juliani` e mantém sua própria trilha operacional. `bin/sonda_leitura.sh:235-250`.
-
-_11463 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11466 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

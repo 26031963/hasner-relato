@@ -1,6 +1,6 @@
-PAREI: censo-FERIADO-TESTE-RELOGIO-SOLTO-1012 | espera Codex
+ESPERANDO: Codex construtor_c2 FERIADO-TESTE-RELOGIO-SOLTO-1012 | pid=2953517 | arquivo=logs/FERIADO-TESTE-RELOGIO-SOLTO-1012/construtor_c2/r.rc
 
-PAREI: ! TOLERANCIA-SEM-LEITOR c3 motor :2255 :2296 :3601 :3859 | espera Ronald -- (19:12) aval 0712-1445 libera so os consumidores de TOLERANCIA_*; cura do grupo 12 precisa passar dia_jornada (:3601 :3859 -> assinatura :2255 -> leitura da celula :2296); logs/TOLERANCIA-SEM-LEITOR/construtor_c3/r.md
+PAREI: ! TOLERANCIA-E-NUCLEO-1012-1923 confere_c4 DIVERGE (numeracao das 4 linhas) | espera Ronald -- (19:26) as 4 linhas do aval (:2255 assinatura de _julgar_pontualidade, :2296 leitura dos marcos com e.date(), :3601 chamada Comercial, :3859 chamada 12x36) sao as da COPIA wt-codex-tolerancia-sem-leitor-180533 (base 66685c2ad, fora do main); no main cbb30a957 os mesmos 4 sitios estao em :2265 :2306 :3600 :3856. Os demais itens conferem (juiz dia_jornada, 6 comportamentos, PAR e INTERVALO vivos). Nada executado: c4 nao lancado; nucleo segue sem pouso (status quo). logs/TOLERANCIA-SEM-LEITOR/confere_c4/r.md
 PAREI: AVAL-CONFERIDO-NO-CENSO-0712-1345 nucleo DIVERGE | espera Ronald -- (19:12) confere_nucleo: merge sem conflito, mas 6 comportamentos fora do aval original (marco = 1o merge com OBRA ja acha cf96c8a8f; negativa sem aval da obra trava fila; cabecalho em bloco cercado vira exigivel; exige empatados e ilegiveis; dispensa antes do cabecalho recusada; citacao "aval nao confere" grava rc=1); logs/AVAL-CONFERIDO-NO-CENSO-0712-1345/confere_nucleo/r.md
 
 RESPONDIDA por TUDO-ANDA-1012-1745 (17:45; construtor_c18 em curso, oraculo R1 le a regra escrita e os casos da bateria): antes: PAREI: ORACULO-E6-43-DEFEITOS congelada (QUATRO-1012-1247 item 3) | espera Ronald -- (14:44) corte pedido na PERGUNTA DE DESENHO abaixo: o oraculo R1 passa a ler o que (regra escrita / casos da bateria) em vez do espelho? mapa do R1 independente entregue em logs/ORACULO-E6-43-DEFEITOS/mapa_oraculo_q4/r.md:1
@@ -1380,6 +1380,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 19:23 colhido PAR-PELO-TURNO inteira_c27/r.rc (19:20 rc=1): 19834 testes, 2 falhas, nenhuma da PAR: (1) test_MORDE_celula_que_nao_leu_o_feriado_nao_decide = relogio solto, falha no main (obra FERIADO-TESTE-RELOGIO-SOLTO-1012); (2) test_tela_gestao_he_fatia2_lote_limite le docs/RELATO.md da wt, base velha c865fd4a5 sem limite_decisao_rotulo (main cbb30a957 tem) -> some na copia do comboio sobre o main
 - 19:23 colhido FERIADO-TESTE-RELOGIO-SOLTO-1012 construtor_c1/r.rc (19:20 rc=2): DISJUNTOR CENSO sem brief -> censo_c1 (Codex leitura) lancado; construtor depois do brief
 - 19:25 colhido INVENTARIO-PELA-REGRA mapa_folha_online_c1/r.rc (19:21 rc=0): MAPA-FOLHA-ONLINE-1012-1912 PRONTO -- CONFERE escritores=19 eventos=29 portas=11 | coberto=37 obra=18 sem_dono=4 (sem dono, so registro: escritor 16 bin/restore_o263_comp10.py e 17 bin/restore_relavratura_10_2026.py gravam Mensal+DiaPago direto no ORM; evento 21 transferencia de empresa/posto e 22 reativacao nao chamam recalculo). M1 defasagem gravado x recalculo pela funcao real recalcular_fechamento_mes(somente_leitura) na sombra, comp 11 inteira; M2 TXT sem passo manual. Mapa: logs/INVENTARIO-PELA-REGRA/MAPA-FOLHA-ONLINE-1012.md
+- 19:24 DESPACHO TOLERANCIA-E-NUCLEO-1012-1923: conferencia do aval contra o vivo -> Codex (logs/TOLERANCIA-SEM-LEITOR/confere_c4) | construtor_c4 TOLERANCIA -> Codex apos CONFERE | nucleo AVAL-CONFERIDO: congelar (sessao, docs) apos CONFERE
+- 19:27 colhido INVENTARIO-PELA-REGRA contraprova_classe_v2_c2/r.rc (19:23 rc=0): CONFERE; resumo por classe dos 10 casos: bug=1 (ID 868 rubrica 25, pausa de 56min36s em 16/11 sem desconto, +1,0781 h; dono MOTOR-LE-O-TURNO), cadastro=0, dp=0, unidade=0, igual=0, nao_sei=9 (243: 252/263/835/190/186 -> dono INTERVALO-PRE-ASSINALADO-CONTRATO, reconferir apos o pouso dela; 25: 982/980/499/85 sem espelho/origem do DP). Celulas J+M e aba Memoria em contraprova_classe_v2_c2/celulas.csv (392 linhas); gravacao na planilha logs/CONTRAPROVA-COMP11 a seguir, coluna I intocada
+- 19:26 colhido TOLERANCIA-SEM-LEITOR confere_c4/r.rc (19:26 rc=0): DIVERGE itens_divergentes=1 -- numeracao das 4 linhas e da copia, nao do main; pelo aval volta ao chat sem executar (PAREI no topo)
+- 19:27 colhido FERIADO-TESTE-RELOGIO-SOLTO-1012 censo_c1/r.rc (19:26 rc=0): defeito=teste origem=app/ponto/services/cartorio.py:2251 (teto temporal lavra apos 17h do proprio dia) testes_que_mordem=1; brief.md gravado; construtor_c2 lancado (relogio preso no FERIADO 10:00, nao no dia seguinte)
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
@@ -6679,6 +6683,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 19:26:23 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:89c320766b (140 car., na trilha privada)
+
+**10/12 19:25:15 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:16ccbc5317 (3296 car., na trilha privada)
 
 **10/12 19:20:46 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:348338dc0b (394 car., na trilha privada)
 
