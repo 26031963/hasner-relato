@@ -1,7 +1,42 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **07/12/2026 15:16** · publicado em **08/12/2026 15:16** (UTC-3)
+> Ultima resposta processada: **10/12/2026 04:30** · publicado em **10/12/2026 04:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 04:30 · sessao 4a45b1e7ce80 · CODEX-VOLTA-CHEIO-1012-0350 · censo · origem=Code
+
+RESUMO: bloqueia 2 | proximo: ajustar os dois selos e provisionar vaga.5 antes do pouso | onde: bin/tests/test_codex_n_vagas.sh:355
+
+## leitores
+
+- **Wrapper e titular.** A abertura lê `vagas_codex` do blob de `refs/heads/main` da viva e obtém o universo pelo `codex_admissao.py --universo` ao lado do wrapper. Valida `N`, enumera os inodes, usa o JSON diagnóstico da vaga escolhida e relê `N` na M6. O titular valida `N` na abertura e no `CONFERE`, abre e conta todo o `UNIVERSO` e escolhe a menor vaga livre `<= N`. (`bin/codex_pergunta.sh:556–565`, `:672–710`, `:1033–1037`; `bin/codex_admissao.py:64–68`, `:194–216`, `:224–269`, `:310–313`)
+- **Outros consumidores.** `acorda.py` lê o mesmo blob e usa `n_fora`, titular e `CONFERE`. `rc_sem_colher.py` percorre `A.UNIVERSO` e cruza JSON e flock sob `meta.lock`. O ESTADO agrupa `vagas.log` pelo `k` do evento. `pausar.sh` usa a meta-trava. Disjuntor e Stop atuam no censo de abertura, na cerca de arquivos e na prova do processo de censo vivo, conforme suas respectivas entradas. (`bin/acorda.py:158–180`; `bin/rc_sem_colher.py:695–723`; `bin/codex_vagas_estado.py:18–57`; `bin/gerar_estado.py:281–286`; `bin/pausar.sh:23–30`; `bin/disjuntor.py:3346–3360`, `:4064–4070`; `bin/hook_stop_fila1.py:813–867`)
+- **Selos que quebram com o giro.** `test_codex_n_vagas.sh` trata `5` como inválido na abertura e na M6, espera a faixa `1..4` e ancora o mutante no literal `4`. O caso `c_teto` ainda prova quatro sob `N=4`. Os demais `vaga.4` exercitam casos específicos de contagem, I/O e M6. `test_acorda.sh` copia o conf real, mas provisiona só `1 2 3 4`, então a admissão falha ao abrir a quinta. (`bin/tests/test_codex_n_vagas.sh:313–336`, `:353–356`, `:438–446`, `:834–838`, `:854–861`, `:1210`, `:1252–1259`; `bin/tests/test_acorda.sh:65–71`, `:179–186`; `bin/codex_admissao.py:229–238`)
+- **Demais selos.** O de fonte única passou com `4` e com `5` simulado em memória. O bloco de lista fechada passou e verifica os 12 caminhos e seus selos. Os casos delegados usam `N=1` e provisionam via `--universo`. As fixtures de colheita cobrem vagas específicas ou provisionam `1..9`. (`bin/tests/test_teto_construtores_fonte_unica.sh:33–76`; `bin/tests/test_wrapper2_lista_fechada.sh:18–44`, `:65–70`; `bin/tests/test_codex_pergunta.sh:114–122`, `:488`; `bin/tests/test_colher_rc.sh:128–144`; `bin/tests/test_rc_sem_colher.sh:385–391`, `:601–611`, `:977–981`; `bin/tests/test_rc_sem_colher_trava_vencida.sh:101–105`)
+
+## escritores
+
+- Publicar juntos `vagas_codex=5` e `TETO_CONSTRUTORES = 5 #V:teto`. `UNIVERSO` já deriva `1..5`. Os outros literais `4` relevantes estão nos dois selos acima. O pouso segue o rito de lista fechada, com opus construtor, opus final e `APROVA-DIFF`. (`bin/codex_vagas.conf:1`; `bin/codex_admissao.py:51–55`; `bin/tests/test_codex_n_vagas.sh:325–356`, `:854–861`, `:1210`; `bin/tests/test_acorda.sh:71`; `bin/codex_pergunta.sh:297–302`; `app/docs/RELATO.md:1140`)
+
+## DECISOES
+
+- **Provisão primeiro.** O Code provisiona `logs/vagas/vaga.5` na viva, com trilha, antes de ativar o titular novo e publicar `N=5` na `main`. Usar arquivo regular legível, de inode estável, com um único link. O wrapper publica `vaga.5.json` atomicamente na primeira admissão da vaga. Com `5` no conf e titular antigo, a abertura recusa `2 PRE_CHECK` e uma chamada antiga ainda na M6 recusa `2 REVALIDACAO`. Com titular novo e inode ausente, a abertura recusa `2 PRE_CHECK` mesmo sob `N=4`. A quinta provisionada antecipadamente fica fora do universo antigo. Com universo novo e `N=4`, ela entra na contagem se estiver presa, mas a escolha segue limitada a `1..4`. (`app/docs/PROMPTS.md:3645`; `bin/codex_pergunta.sh:382–384`, `:403–427`, `:556–564`, `:672–680`, `:744–748`, `:1025–1037`; `bin/codex_admissao.py:71–82`, `:203–215`, `:233–251`)
+- **Prova do giro.** Derivar a faixa inválida e a provisão de teste do universo. Provar cinco leases juntas e a sexta construtora em `75 SEM_VAGA`, com o mutante `5 → 4` impedindo a quinta. A rajada real precisa passar pelo portão de janela, `/health/` e lease legada. Execução ponta a ponta e estado da viva [nao verificado]. (`bin/tests/test_codex_n_vagas.sh:104–106`, `:325–336`, `:353–356`, `:854–861`, `:1210`; `bin/tests/test_acorda.sh:65–71`; `bin/codex_pergunta.sh:702–735`; `bin/codex_admissao.py:51–53`)
+- **`CODEX_TETO=6`.** Todos os papéis disputam `slot.1` a `slot.6` por `flock` no mesmo `LOGD`. Cinco construtores em execução deixam um slot para leitura ou censo. Com os seis tomados, a 7ª chamada de leitura espera pelo gate e por um slot. Se for construtora e as cinco leases já estiverem tomadas, recebe `75 SEM_VAGA` antes do gate. Se tiver lease e vencer o prazo esperando gate ou slot, recebe `75 ESPERA_SLOT`. (`app/docs/PROMPTS.md:3645`; `bin/codex_pergunta.sh:143`, `:167`, `:694–710`, `:931–969`)
+
+## perguntas de lei
+
+0. O aval fixa cinco vagas, provisão com trilha e teto total de seis. (`app/docs/PROMPTS.md:3645`)
+
+## 10/12 04:29 · sessao 804a04a4980f · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · censo · origem=Code
+
+RESUMO: bloqueia 1 | proximo: confirmar o delta c8 e mover a checagem extra para fora do módulo selado | onde: app/chamados/tests/test_e4c_f5_duble_conforme.py:62
+
+1. **Causa exata.** `self.assertEqual(_contar_asserts(fonte), esperado, 'contagem de asserts')` recebeu **78 nós na AST** de `test_e4b_c4v7_memoria.py` e esperava **77** de `ASSERTS_MAIN`. Reproduzi `78 != 77` aplicando o contador original à cópia em memória. O teste lê o arquivo e conta `assert` e chamadas `self.assert*`. `app/chamados/tests/test_e4c_f5_duble_conforme.py:35,41,62,93`
+
+2. **Classe (a), descompasso de registro do dublê.** A falha é determinística para a fonte lida. O registro já contabiliza os cinco asserts da Pauta DP do c5. A cópia veio sem metadados Git, e o anexo traz o traceback. **Se o 78º nó veio do diff da obra, qual é o trecho e se a omissão é do mesmo commit** ficam **[nao verificado]**. `app/chamados/tests/test_e4c_f5_duble_conforme.py:35,41,93` · `app/chamados/tests/test_e4b_c4v7_memoria.py:526–535`
+
+3. **Cura mínima para o construtor_c9.** Compare a base da obra com `ae3a328a5` nos dois arquivos. Se o delta introduziu a checagem extra, mova-a intacta para um teste sem banco fora de `ASSERTS_MAIN`, reaproveitando a fixture. Restaure no módulo selado a contagem de 77 pela fonte e rode o selo e o teste que recebeu a checagem. Preserve o assert do selo, o 77 e a execução de ambos os testes. A cópia registra esse mesmo procedimento para outro módulo selado. `app/chamados/tests/test_e4c_f5_duble_conforme.py:35,62,89–93` · `app/chamados/tests/test_sentinela_volta5_sem_banco.py:1–4` · `app/docs/RELATO.md:4148`
 
 ## 07/12 15:16 -- HISTORICO (mais de 24 h) · sessao e8ec2644f11a · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -427,51 +462,4 @@ Em memória, com dublês de infraestrutura, passaram os dez casos recuperados pe
 
 O `manage.py test` parou ao importar `django.core`. O recorte com Django real, os módulos completos de HE e O280 e a inteira da c11 ficam [nao verificado]. A certificação cabe ao Code e ao opus verificador. [Bloqueio registrado](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:21).
 
-## 07/12 14:32 -- HISTORICO (mais de 24 h) · sessao 5324029be82e · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: exigir vínculo inequívoco no POST sem PK e validar a entrada antes de salvar uma saída | onde: app/ponto/views.py:1663
-
-## 1. Os bloqueios da c12 foram curados na origem para o POST com PK
-
-- **Seleção após 48h.** O GET limita as opções a 48h. O POST procura a PK no histórico julgado pelo núcleo e exige que o turno continue aberto. Reexecutei o teste contra a cópia do pai `64b1a8b59`. Na avulsa, o pai aprovou com FK vazia e zero chamadas ao escritor. No lote, chamou o escritor, mas a FK também ficou vazia. Na c14, os dois modos preservam a PK e chamam o escritor uma vez para a saída da manhã seguinte. O controle adicional cobre entrada retratada ou fechada entre GET e POST e exige recusa sem criar justificativa. `app/ponto/views.py:1606`, `app/ponto/views.py:1647`, `app/ponto/tests/test_justificativa_entrada_c13.py:148`, `app/ponto/tests/test_justificativa_entrada_c13.py:163`, `app/ponto/tests/test_justificativa_entrada_c13.py:221`.
-- **Dois turnos no mesmo dia.** O `<select>` agora envia a PK. Reexecutei o teste no pai e obtive a PK das 06h e **15h** nos dois modos. Na c14, a escolha das 19h chega ao DP com **2h**. No caso adicional em memória, escolhi 19h, informei saída às 06h do dia seguinte e enviei uma `data_turno` divergente. A avulsa recebeu a PK das 19h, o dia de início e **11h**. Com a saída inserida na alimentação do núcleo, o turno das 19h fechou e o das 06h ficou aberto. `app/templates/ponto/justificativa_form.html:28`, `app/ponto/views.py:1657`, `app/ponto/tests/test_justificativa_entrada_c13.py:176`, `app/ponto/turnos.py:3139`.
-
-## 2. O POST sem PK ainda tem dois bloqueios
-
-1. **Escolhe a cobrança de menor PK e pode devolver sucesso com vínculos divergentes.** O filtro exige cobrança viva do colaborador, módulo do catálogo e célula ligada no dia julgado. `order_by('pk')` seguido de `next()` resolve qualquer empate. Com duas cobranças elegíveis na mesma célula, o POST escolheu a primeira. Com uma pendente cuja origem era a segunda, o POST manteve essa origem e apontou a primeira cobrança para a mesma justificativa. Com a primeira já apontando para outra justificativa, a porta de vínculo devolveu `False` e o POST ainda respondeu sucesso. Reproduzi os três estados em memória. Os testes c14 têm uma única cobrança elegível. Incidência em produção [nao verificado]. `app/ponto/views.py:1660`, `app/ponto/views.py:1689`, `app/ponto/views.py:1703`, `app/chamados/services/vinculos.py:81`, `app/ponto/tests/test_justificativa_celula_c14.py:16`.
-2. **Aceita uma saída sem identificar a entrada que ela encerra.** Com uma única cobrança elegível, enviei `saida_informada` sem PK. O POST devolveu sucesso e gravou a saída com FK vazia. Avulsa e lote recusaram depois, com zero chamadas ao escritor. Com uma pendente já ligada às 06h e uma saída informada às 21h para o turno das 19h, o mesmo POST conservou a FK das 06h. As duas aprovações chamaram o escritor e a avulsa avisou **15h**. Os testes c14 enviam descrição sem saída. `app/ponto/views.py:1640`, `app/ponto/views.py:1683`, `app/ponto/views.py:1693`, `app/ponto/services/justificativa.py:132`, `app/ponto/services/justificativa.py:186`, `app/ponto/views.py:1849`, `app/ponto/tests/test_justificativa_celula_c14.py:43`.
-
-A regressão original da c13 está documentada no teste C5, que enviava só o dia e falhava ao buscar a justificativa. Os dois testes c14 passaram localmente e cobrem a precedência da célula e a preservação da entrada existente. A execução desses dois testes contra o commit exato `12f47d706` consta do anexo. Reexecução independente nesse commit [nao verificado]. `app/chamados/tests/test_c5_canal.py:56`, `app/ponto/tests/test_justificativa_celula_c14.py:49`, `app/ponto/tests/test_justificativa_celula_c14.py:61`.
-
-## 3. Leitores e dinheiro
-
-- O painel lê o chamado de origem e a hora da entrada. A materialização retroativa compara a saída com essa hora, e o Resolver exige entrada apurável. O encerramento usa `chamado_origem`, enquanto a premissa do chamado e a retratação também consultam o ponteiro inverso. Os testes novos param na chamada simulada ao escritor ou na gravação simulada dos ponteiros. Cobertura desses leitores com ponteiros divergentes [nao verificado]. `app/ponto/views.py:1737`, `app/templates/ponto/partials/painel_justificativa.html:128`, `app/ponto/services/justificativa.py:487`, `app/ponto/services/veredito_celula.py:322`, `app/ponto/services/justificativa.py:33`, `app/ponto/services/justificativa.py:274`, `app/chamados/models.py:1333`.
-- O fechamento lê `status='aprovada'` e `data_turno`. A aprovação invalida o carimbo e uma batida criada aciona o recálculo. O mesmo resultado alimenta o mensal e o `DiaPago`. O TXT lê os valores do mensal. O delta provado aqui é de vínculo, aprovação e chamadas ao escritor. Horas pagas, reais, linhas de `DiaPago` e bytes do TXT [nao verificado]. `app/ponto/services/fechamento.py:871`, `app/ponto/services/fechamento.py:1420`, `app/ponto/services/fechamento.py:2006`, `app/ponto/registro_batida.py:221`, `app/folha/export.py:823`.
-
-## 4. Diff, testes e LEI-AKITA [nao verificado]
-
-- Na comparação das cópias c12 → c14, os dez arquivos alterados reutilizam o núcleo, o juiz de dia do chamado e os escritores existentes. O ramo sem PK é novo. O `except Exception` interno saiu, entrou `except IntegrityError` e a captura genérica da casca continua. Nesse recorte, zero alterações em `motor_calculo_v2.py` ou nas portas da exportada. No acumulado, o passivo usa o dia canônico para classificar a competência e pode chamar a regeneração em exportada. `app/ponto/views.py:1589`, `app/ponto/views.py:1641`, `app/ponto/views.py:1703`, `app/ponto/services/justificativa.py:202`, `app/chamados/services/passivo_validado.py:369`, `app/chamados/services/passivo_validado.py:523`.
-- No mesmo recorte, zero testes apagados e zero marcas novas de `skip` ou `xfail`. O lote ganhou a exigência de duas chamadas ao escritor. O GET ganhou a asserção da PK. Dedup e vínculo na virada passaram de `data_turno` para `entrada_pk`, retirando desses testes a cobertura do envio legado com cobrança sem célula. Rodei **81 testes sem banco**, todos verdes. Reproduzi o vermelho da Fatia 2 no mesmo assert nas duas cópias. A inteira fornecida reporta **19.818 testes, 1 falha, 95 skips e 43 expected failures**. Inteira independente e comparação direta com o `main` [nao verificado]. `app/ponto/tests/test_lote_justificativas_honesto.py:47`, `app/ponto/tests/test_turnos_abertos_nucleo.py:79`, `app/ponto/tests/test_justificativa_dedup.py:56`, `app/ponto/tests/test_vinculo_justificativa_cross_day.py:48`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:254`.
-- **Single Source of Truth** descreve a c13 para a identidade e o dia do turno selecionado. Descreve a c14 para o dia da cobrança, que vem da célula via `dia_do_fato`. A identidade da cobrança continua decidida localmente pela menor PK, inclusive quando o vínculo já gravado aponta para outra. A linha LEI-AKITA foi avaliada pelos anexos. Texto literal dos dois commits [nao verificado]. `app/docs/GLOSSARIO.md:11`, `app/docs/LEIS.md:144`, `app/ponto/views.py:1657`, `app/chamados/juizes.py:103`, `app/ponto/views.py:1663`, `app/ponto/views.py:1689`.
-
-**REPROVA** (`app/ponto/views.py:1663`, `app/ponto/views.py:1685`).
-
-## 07/12 14:26 -- HISTORICO (mais de 24 h) · sessao 84fdaab9da08 · PAR-PELO-TURNO · construtor · origem=Code
-
-Entreguei a c11 na cópia, com os hunks, resultados e a linha LEI-AKITA em [app/r.md](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:1).
-
-O Comercial usa o carimbo C9 para zerar a HE automática por período e excluir o par da soma e da lista mensais de HE. O calculador aplica o predicado de forma independente. `trab_por_dia` e o bloco semanal do banco estão byte a byte iguais ao main. `app/ponto/motor_calculo_v2.py:3576`, `app/ponto/motor_calculo_v2.py:3634`, `app/ponto/motor_calculo_v2.py:3652`, `app/ponto/motor_calculo_v2.py:3733`, `app/ponto/calculador/alimentacao.py:600`
-
-**Dois achados da comparação literal.** O main bruto devolveu −0,8 h no dia comum e −8,8 h no feriado porque ainda debitava a HE paga. Aplicando a fórmula do main com HE zero, a c11 devolveu **+5,2 h nos dois casos** (`840 − 0 − 528 = 312 min`). O diff total contra o main contém 11 hunks herdados fora do Comercial. Os quatro hunks desta volta estão nas âncoras autorizadas da c10. `app/ponto/tests/test_motor_he_c9.py:127`, `app/r.md:9`, `app/r.md:14`
-
-**Ensaio em memória.** Passaram 26 testes. Os REDs falharam nas bases pelas rubricas esperadas, e a classe 19 repetiu as mesmas nove falhas da c7. `app/r.md:41`, `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:470`
-
-Os sete mutantes falharam por asserção, com zero erros. `app/r.md:57`
-
-- Retirar a guarda de `calcular_periodo` restaurou a HE por par no dia comum e no feriado. Repor a lista integral da dobra restaurou 780 min de dobra ao C9. Repor a soma integral lançou 120/300 min de HE50/HE100 no par regular. `app/ponto/tests/test_motor_he_c9.py:103`, `app/ponto/tests/test_motor_he_c9.py:124`
-- Desligar o bloco C9 do calculador restaurou a HE comum e a dobra e o split do feriado misto. Os mutantes que conservaram só a dobra bruta ou só as pontas C9 falharam nas respectivas rubricas. `app/ponto/tests/test_motor_he_c9.py:155`, `app/ponto/tests/test_motor_he_c9.py:175`
-- Filtrar `trab_por_dia` manteve a HE zerada e derrubou os dois saldos de +5,2 h para −8,8 h. `app/ponto/tests/test_motor_he_c9.py:139`
-
-Django real, suíte inteira, Ruff, certificação do Code e opus final **[nao verificado]**. [nao verificado]
-
-_11256 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11258 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
