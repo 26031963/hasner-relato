@@ -1366,6 +1366,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 19:12 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 confere_nucleo/r.rc (19:07 rc=0): DIVERGE itens=5 conflito=nenhum fora_do_aval=6 -> volta ao chat sem executar (aval NUCLEO)
 - 19:14 colhido ORACULO-E6-43-DEFEITOS construtor_c22/r.rc (19:09 rc=0): RED vermelho, cura, 3/3; vigia le realizado_do_dia -> inteira_c22
 - 19:11 colhido INTERVALO-PRE-ASSINALADO-CONTRATO classifica_c39/r.rc (19:10 rc=0): os 5 D truncados sao A=5; placar c38+c39 = A=45 B=2 C=3 D=1 (col87 x 02/12 E/E/S); B+C no construtor_c39
+- 19:13 DESPACHO MAPA-FOLHA-ONLINE-1012-1912: conferencia do aval + mapa (escritores, eventos, export) + 2 medidores -> Codex leitura (mapa_folha_online_c1) | nada -> sonnet | nada -> opus
+- 19:14 DESPACHO C7-HOMOLOGADA-1012-1913: conferencia do aval contra o vivo -> Codex leitura (confere_homologa); registro (PROXIMO, RELATO, tirar PAREI) -> sessao depois do CONFERE
+- 19:15 colhido INVENTARIO-PELA-REGRA contraprova_v2_c3/r.rc (19:12 rc=0): CONFERE sonda=194 pre_quadro=10; sonda (leitor, read only, sem nome/CPF) -> sonda_v2_c3 por bin/sonda_leitura.sh
+- 19:15 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO inteira_c23/r.rc (19:12 rc=1): 19971 testes, 1 falha test_MORDE_celula_que_nao_leu_o_feriado_nao_decide (aberto != resolvido) -> construtor_c24 lancado na mesma wt
+- 19:17 colhido INVENTARIO-PELA-REGRA sonda_v2_c3/r.rc (19:13 rc=0): 322 linhas, erro.log 0 -> contraprova_classe_v2_c1 (Codex leitura) lancada
+- 19:17 colhido C7-TELA-ADMIN-ENCERRA confere_homologa/r.rc (19:14 rc=0): DIVERGE itens=1 (so a literalidade da linha do PAREI; smoke, caso e codigo conferem) -> volta ao chat, nada escrito
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
@@ -6665,6 +6671,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 19:13:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6f857bb384 (359 car., na trilha privada)
 
 **10/12 19:10:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:dfe91bd829 (368 car., na trilha privada)
 
