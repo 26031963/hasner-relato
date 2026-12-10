@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 04:55** · publicado em **10/12/2026 04:55** (UTC-3)
+> Ultima resposta processada: **10/12/2026 05:07** · publicado em **10/12/2026 05:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 05:07 · sessao 2c8616d5b6ad · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · construtor · origem=Code
+
+Implementei o item 1 em um único comando com quatro subcomandos: `colheita`, `abertura`, `estado` e `espera`. A interface e a linha de resumo ficam no mesmo lugar. A abertura usa intervalo configurável entre tentativas, com padrão de 60 s. A espera preserva o rc publicado em `ESPERA_UNICA`, que retorna 0 quando o juiz encontra pendências ou quando vence o teto. [rito.py](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/bin/rito.py:188) [nao verificado]
+
+O selo teve cinco falhas no RED (rc 1) e passou com cinco testes na implementação (rc 0). Os dois selos vizinhos executados também retornaram rc 0. Os comandos, as linhas `FAIL` e os rodapés estão no relato. [r.md](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/bin/r.md:13) [nao verificado]
+
+Sete mutantes falharam pelo motivo esperado: trocar o rc do produtor pelo da colheita, permitir construtor sem cópia, parar em `SEM_VAGA`, ignorar o flock, tratar pendência como erro, congelar o texto da espera e esconder o erro da espera. [r.md](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/bin/r.md:50)
+
+Codex real, pistas e tempo de coordenação em produção [nao verificado]. O relato identifica os selos integrais que exigem operações vedadas nesta volta. A certificação cabe ao Code e ao opus verificador. [r.md](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/bin/r.md:119)
 
 ## 10/12 04:55 · sessao 0092784e28e3 · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · censo · origem=Code
 
@@ -322,12 +332,4 @@ A sonda agora aguarda a atualização da lista, usa “Pra mim” já carregada 
 
 **Rodadas reais.** As duas chamadas, isolada e com os smokes vizinhos, pararam na importação de `django.core`. A execução em Chromium e a certificação do RED ficam pendentes com o Code. `app/manage.py:11` · `app/pautas/tests/test_smoke_clique_pauta_lida.py:128`
 
-## 07/12 14:59 -- HISTORICO (mais de 24 h) · sessao e77dff174e89 · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code rodar o módulo E6 com Django para certificar | onde: ponto/tests/test_e6_quatro_regras_do_oraculo.py:31
-
-- **B023.** Amarrei a lista de cada iteração ao argumento `respostas` de `ler_espelho`. O Ruff 0.17.4, disponível localmente, reproduziu B023 na base e passou na árvore corrigida. O mutante que remove o argumento e volta a capturar `espelhos_do_comando` falhou com o mesmo B023. `ponto/tests/test_e6_quatro_regras_do_oraculo.py:728` · `core/tests/test_contract_esmeril.py:22` · `requirements.txt:34`
-- **Catraca.** A c14 herdou o registro defasado da c13. Retirei apenas `bordas_do_realizado` de `CLASSIFICAR`: a c13 restaurou `localdate()` sem argumento, como na main, e a regra B2 exige argumento para essa chamada. `cxr_na_lista::medir` já constava do registro e segue em B2−B1 porque `localtime(agora).date()` extrai o dia civil para a competência. A lista medida ficou com 118 itens, com os contadores em 9 pareadores e 71 derivações. `ponto/services/bordas_realizado.py:60` · `ponto/services/cxr_na_lista.py:60` · `core/medida_turno_do_par.py:216` · `core/tests/test_medida_turno_do_par.py:453`
-- **RED e execução.** A catraca falhou na base pela divergência do registro. Após a correção, seus 43 testes passaram pelo modo `unittest` em memória documentado no módulo. O mutante que reinsere `bordas_do_realizado` falhou na mesma asserção. O módulo E6 parou no import de `django.utils`, ausente neste ambiente. A execução dos testes desse módulo fica [nao verificado]. `core/tests/test_medida_turno_do_par.py:39` · `core/tests/test_medida_turno_do_par.py:655` · `ponto/tests/test_e6_quatro_regras_do_oraculo.py:31`
-
-_11267 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11268 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
