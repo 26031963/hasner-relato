@@ -1143,6 +1143,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 15:19 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c11/r.rc (15:16 rc=0) -- vermelho bloqueia 7: BOB pela L-032 = 106 trab/101 fora/0 HE (teste congela 166), oraculo noturno prorrogado 480x390, duracao com 2 leitores de cadastro, 8 pontos O280 alterados, G03 perdeu o controle, commit/DIFF [nao verificado] -> construtor_c12 Codex (wt 092125, anexo o laudo; O280 por conta da regra ponto a ponto).
 - 15:23 colhido ORACULO-E6-43-DEFEITOS inteira_c15/r.rc (15:23 rc=1): Ran 19781 FAILED 2 = Fatia2RegistroTest (base) + core.tests.test_smoke_clique_ausencia_efeito atestado_como_falta, Chromium Fetch.fulfillRequest (classe FLAKE-SMOKE-CHROMIUM, 10 inteiras com a assinatura); o diff nao toca template/static/ausencia -> modulo isolado flake_c15 na mesma wt (precedente flake_c2).
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
+- 06:51 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c15/r.rc (06:48 rc=0): F2 da v3 passa a _dia_sem_pausa('B6'), esperado intacto (trab 360, intra 0); commit 0b5d12e14 na wt; inteira_c15 lancada (pista3)
+- 06:52 ATELA-PERGUNTA-PROPRIA-SEM-PAR opus final final_c4 REPROVA arvore=7c5e8bd8 CLASSE ACHADO, 4 itens: (1) sonda_d3 de dinheiro nao ve c20/c21, sem reversao; (2) regua_defesa.py:695-728 desfazer_corroboracao sem try por colaborador; (3) sem RED ORM dos pulos _em_dia cartorio.py:435/503; (4) leitor_celula._celulas_da_ata ata legada None->bool. construtor_c22 lancado p/ 2-4; item 1 espera aval do Ronald (sonda_d3 PARADA, linha 53); B3 solta so com opus final novo
 - 06:46 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_c21b/r.rc (06:44 rc=1): Ran 19827, FAILED failures=1 -- so Fatia2 (base permitida). Opus final final_c4 lancado (tree 7c5e8bd8, sha 88b69ea39); o diff tem migration 0060, entao o merge tambem espera a lei do recibo APROVA-DIFF
 - 06:42 colhido INTERVALO-PRE-ASSINALADO-CONTRATO inteira_c14/r.rc (06:39 rc=1): Ran 19790, FAILED failures=3 -- Fatia2 (base), Bug86 (wt sem a c8) e V3Familia1Test F2 (trab 300 x 360: o F2 da v3 ficou em dia_de, a c13 migrou so o do v2). c8 na wt a55851234; construtor_c15 lancado (F2 + classe dia_de em B6/PL)
 - 06:28 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_c21/r.rc (06:25 rc=1): Ran 19827 FAILED 2 = Fatia2RegistroTest (base permitida) + Bug86 (base, curado pela c8 ja no main) -> c8 aplicada na wt (88b69ea39), inteira_c21b lancada; PAR sem passo ate o `!` (linha no PROXIMO.md)
@@ -6224,6 +6226,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 06:49:44 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fd6f3c0874 (676 car., na trilha privada)
 
 **10/12 05:59:29 disjuntor (NEGOU B3-MERGE)** -- agente principal -- Bash -- alvo sha1:979a300dc9 (1118 car., na trilha privada)
 
