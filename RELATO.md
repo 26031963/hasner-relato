@@ -1145,6 +1145,15 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 15:19 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c11/r.rc (15:16 rc=0) -- vermelho bloqueia 7: BOB pela L-032 = 106 trab/101 fora/0 HE (teste congela 166), oraculo noturno prorrogado 480x390, duracao com 2 leitores de cadastro, 8 pontos O280 alterados, G03 perdeu o controle, commit/DIFF [nao verificado] -> construtor_c12 Codex (wt 092125, anexo o laudo; O280 por conta da regra ponto a ponto).
 - 15:23 colhido ORACULO-E6-43-DEFEITOS inteira_c15/r.rc (15:23 rc=1): Ran 19781 FAILED 2 = Fatia2RegistroTest (base) + core.tests.test_smoke_clique_ausencia_efeito atestado_como_falta, Chromium Fetch.fulfillRequest (classe FLAKE-SMOKE-CHROMIUM, 10 inteiras com a assinatura); o diff nao toca template/static/ausencia -> modulo isolado flake_c15 na mesma wt (precedente flake_c2).
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
+- 09:30 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c10/r.rc (09:12 rc=0): achado; commit b1aa28b63 na wt -210708 (27 arq); ORM/suite [nao verificado] -> volta_c10 (base c7f51db7a)
+- 09:30 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_c19/r.rc (09:14 rc=0): erro_entrada_da_saida fora (L-004); commit 9c0c3ed31 wt -185631 -> volta_c19 (base 5aae4ee0c)
+- 09:30 colhido ORACULO-E6-43-DEFEITOS construtor_c17/r.rc (09:16 rc=0): L-032 em espelho.py:253 e bordas_realizado.py:76; commit fecf14bbb wt -190242 -> volta_c17 (base eff4a728f)
+- 09:30 colhido PAR-PELO-TURNO construtor_c16/r.rc (09:18 rc=0): ler_c9 predicado unico, motor :581 :737 (verificador confere escopo literal do aval); :2691 intacta; commit 2c2d823fd wt -104635 -> volta_c16 (base c865fd4a5)
+- 09:30 colhido VERMELHO-DE-BASE-0612-2210 red_c13/r.rc (09:13 rc=0): d1012 d1312 d2112 Ran 40 OK cada; linhas RELOGIO -> Codex leitura
+- 09:30 colhido INTERVALO-PRE-ASSINALADO-CONTRATO sonda_c21/r1.rc (09:18 rc=4): assinatura intervalo_cadastrado(tipo_escala, dia) errada na sonda; corrigida e relancada
+- 09:30 colhido INTERVALO-PRE-ASSINALADO-CONTRATO sonda_c21/r.rc (09:27 rc=0): sombra: 39 tipos vivos com duracao sem janela, 36 com 60; 186 colabs vigentes; 2806 dias previstos; 164040 de 166605 min/mes sao do default 60 -> pergunta ao Ronald (item 1 SEIS-DECISOES)
+- 09:30 voltas intermediarias relancadas com base certa (1o lance rc=2 por base vazia, em falsa/): volta_c16 volta_c17 volta_c19 volta_c10
+- 09:30 CUSTO item 4 opus: fatia 1 dc6248683 na wt-custo-item4; fatia 2 em curso
 - 09:18 aval CUSTO-TURNOS-JA-1012-0913 recebido. DESPACHO CUSTO-TURNOS-JA-1012-0913: item 4 (codex_pergunta.sh, petrea) -> opus construtor wt nova | itens 1,3 -> opus final apos porta (a) | item 2 espera AVAL-CONFERIDO
 - 09:18 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 inteira_i1/r.rc (05:33 rc=1): Ran 19776, falhas so Fatia2RegistroTest e Bug86FolgaNaoPintaDeOkTest (base: falha igual nas inteiras ATELA c19-c22; diff i1 so bin/rito.py+selo) -> verde de pouso
 - 09:18 colhido INTERVALO-PRE-ASSINALADO-CONTRATO leitura_sonda_c20/r.rc (09:09 rc=0): sonda.py extraida (99 linhas, so leitura, guarda sombra, saida so agregados) -> lancada na sombra (sonda_c21)

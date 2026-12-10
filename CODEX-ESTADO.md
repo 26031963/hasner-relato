@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 09:27** · publicado em **10/12/2026 09:27** (UTC-3)
+> Ultima resposta processada: **10/12/2026 09:33** · publicado em **10/12/2026 09:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 09:33 · sessao 972d5adb772c · VERMELHO-DE-BASE-0612-2210 · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: retirar os seis congelamentos do diff da c10 e rodar nova inteira | onde: logs/VERMELHO-DE-BASE-0612-2210/tri_red_c12/r.md:37
+
+**1. O relógio pegou nas três datas pedidas.** O lançador rodou só `ponto.tests.test_a2_precedencia` em cada cópia. As linhas `RELOGIO` confirmam o instante no setup e no corpo do teste. [lanca.sh:3](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/lanca.sh:3)
+
+| Cópia | Instante efetivo | Data local | Evidência |
+|---|---|---|---|
+| `d1012` | `2026-12-10T12:00:00+00:00` | `2026-12-10` | [d1012.log:5](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/d1012.log:5) |
+| `d1312` | `2026-12-13T12:00:00+00:00` | `2026-12-13` | [d1312.log:5](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/d1312.log:5) |
+| `d2112` | `2026-12-21T12:00:00+00:00` | `2026-12-21` | [d2112.log:5](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/d2112.log:5) |
+
+O Bug86 manteve o congelamento próprio da c8 nas três rodadas, com gravação em **06/12 às 12h UTC** e leitura em **20/12 às 12h UTC**. [d1012.log:18](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/d1012.log:18) · [d1012.log:20](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/d1012.log:20) · [d1312.log:18](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/d1312.log:18) · [d1312.log:20](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/d1312.log:20) · [d2112.log:18](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/d2112.log:18) · [d2112.log:20](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/d2112.log:20)
+
+**2. As seis classes ficaram verdes nas três datas medidas, antes dos congelamentos de `25af67f83`.** Na base instrumentada `63d60c953`, cada rodada registrou `Ran 40` e `OK`. O placar é **0 de 6 classes com RED demonstrado** para justificar a c10. Outras datas [nao verificado]. [handback_verificador.md:5](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/final_c11/handback_verificador.md:5) · [tri_red_c12/r.md:11](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/tri_red_c12/r.md:11) · [d1012.log:65](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/d1012.log:65) · [d1312.log:65](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/d1312.log:65) · [d2112.log:65](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c13/d2112.log:65)
+
+**3. O FAIL da ATELA se explica pelo relógio solto na fixture antiga do Bug86.** A rodada `--only ponto` usou `3f999cba7` mais o teste da ATELA, com a fixture anterior à c8. Ela gravava as batidas de 09/12 antes de congelar a leitura em 20/12. Em 10/12, o `post_save` podia acionar o cartório e lavrar `ok` antes da primeira asserção, que esperava `sem_certidao`. Foi essa a divergência registrada. A c8 passou a gravar em 06/12, quando o dia 09/12 ainda era futuro. O mesmo label isolado em `828717693` segue [nao verificado]. [tri_red_c12/r.md:15](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/tri_red_c12/r.md:15) · [tri_red_c12/r.md:17](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/tri_red_c12/r.md:17) · [base.log:2684](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/base.log:2684)
 
 ## 10/12 09:27 · sessao 5e7a29c2eb3e · INTERVALO-PRE-ASSINALADO-CONTRATO · sonda · origem=Code
 
@@ -899,24 +917,4 @@ Para o RED, usar dois tipos 12x36 válidos e persistidos com 07h–19h e flag ex
 
 O checkout lido ainda calcula indenização sem consumir a flag, no v2 e na releitura v3. Os registros da c16 descrevem a mudança no ramo antigo e a regra `False` sem indenização. O modelo e o rótulo HTML, inclusive no fechamento visual do ponto, seguem emitindo `INT` com `False` e turno direto acima de quatro horas. O PDF e a exportação consomem a rubrica calculada. [app/ponto/motor_calculo_v2.py:925–930,3068–3092,3831–3834] [app/ponto/calculador/periodo.py:307–331,768–771] [app/docs/RELATO.md:1149,1156] [app/docs/LEIS.md:79] [app/escala/models.py:554–576] [app/core/templatetags/hasner_filters.py:118–124,181–205] [app/templates/ponto/_fech_linha.html:36] [app/relatorios/pdf_espelho.py:453,533] [app/folha/porta_export.py:351] [app/folha/export.py:462]
 
-## 10/12 08:09 · sessao 60389c659c2d · - · - · origem=Ronald (tmux)
-
-**Outro nascimento silencioso ativo:** o wizard cria `TipoEscala` com `intervalo_indenizavel=False`, inclusive sob um pai `True`. O formulário pede horários e duração, o payload omite a flag e a porta só usa ciclo/base do pai no construtor. Na edição, a instância existente conserva a flag. O texto do wizard ainda promete “intrajornada indenizada” ao deixar o horário vazio. `app/templates/escala/wizard_tipo_escala.html:88-99`, `app/escala/views_wizard.py:18-60`, `app/escala/views_wizard.py:98-109`, `app/escala/services/cadastro_tipo.py:143-180`, `app/escala/services/cadastro_tipo.py:231-269`, `app/escala/services/cadastro_tipo.py:309`, `app/escala/models.py:108`.
-
-| Sítio | Operação e efeito na flag |
-|---|---|
-| Cópia da lista | Único `TipoEscala.objects.create` ativo encontrado. A view fornece origem e novo nome. A lista de argumentos omite a flag, o que aplica `False`. `app/escala/views.py:144-151`, `app/escala/services/cadastro_tipo.py:391-412`, `app/escala/models.py:108`. |
-| Wizard | Único construtor ativo encontrado com gravação pelo próprio serviço. Usa `TipoEscala(...)` na criação e `tipo.save()` na criação/edição. `app/escala/services/cadastro_tipo.py:177-180`, `app/escala/services/cadastro_tipo.py:308-309`. |
-| Django admin | `TipoEscalaAdmin` é `ModelAdmin` padrão, sem restrição da lista de campos. O booleano fica disponível no ModelForm como checkbox com valor inicial `False`, e a porta salva o objeto do formulário. Portanto permite `True`, mas aceita desmarcado sem escolha afirmativa. Renderização/POST em execução [nao verificado]. `app/escala/admin.py:7-15`, `app/escala/models.py:108`, `app/escala/services/cadastro_tipo.py:376-379`. |
-| Derivação automática | Carrega uma linha existente, limpa `pk`/`id`, aplica ajustes, grava e copia blocos. O chamador passa ajustes A7/A4/folga, preservando a flag. `app/escala/services/cadastro_tipo.py:425-449`, `app/escala/services/escala_auto_executor.py:61-84`, `app/escala/services/escala_auto_executor.py:101-103`. |
-| Reclassificação | `save(update_fields=['tipo_base'])` na linha existente. O comando pode simular com rollback ou aplicar com commit. `app/escala/services/cadastro_tipo.py:118-139`, `app/ponto/management/commands/diff_reclassificar_partido.py:253-255`, `app/ponto/management/commands/diff_reclassificar_partido.py:274-294`. |
-| Chamado de folga fixa | A view do chamado leva a `salvar_tipo` com uma instância carregada e payload da folga. Mantém a flag. `app/chamados/views.py:432`, `app/chamados/services/limbo_folgas.py:87-95`, `app/escala/services/cadastro_tipo.py:309`. |
-| Prévia do wizard | Segundo construtor literal encontrado, `TipoEscala(**campos)` em memória. A view retorna o fragmento sem gravação. `app/escala/services/cadastro_tipo.py:420-422`, `app/escala/views_wizard.py:226-266`. |
-| Importação AEJ | O `get_or_create` histórico omite a flag. O arquivo está desativado e a rota responde 410. Dump/psql externo é mencionado, comportamento externo [nao verificado]. `app/ponto/legacy/aej_importer.py.disabled:83-103`, `app/ponto/urls.py:9`, `app/ponto/views.py:55-72`, `app/ponto/legacy/README.md:13-17`. |
-| Migration | `0018` adiciona o booleano com `default=False`, preenchendo as linhas anteriores durante a alteração de esquema. Nenhum `RunPython` de `TipoEscala`, fixture ou escritor ativo de import encontrado no recorte local. `app/escala/migrations/0018_escala_universal_intervalo.py:12-27`, `app/core/portas.py:467-478`, `app/core/censo_escritas.py:720-743`. |
-
-O scanner AST da árvore produtiva apontou `cadastro_tipo.py:136,177,393,422,440`. A conferência manual acrescentou os `save()` de wizard e admin em `:309` e `:379`, que o scanner não atribuiu ao modelo. `app/core/censo_escritas.py:720-743`, `app/escala/services/cadastro_tipo.py:136`, `app/escala/services/cadastro_tipo.py:177`, `app/escala/services/cadastro_tipo.py:309`, `app/escala/services/cadastro_tipo.py:379`, `app/escala/services/cadastro_tipo.py:393`, `app/escala/services/cadastro_tipo.py:422`, `app/escala/services/cadastro_tipo.py:440`.
-
-O teste existente da cópia pela rota verifica redirect, mesma filiação e incremento de registros. A flag fica sem asserção. `app/escala/tests/test_ui_editar_raiz.py:124-132`.
-
-_11317 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11318 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
