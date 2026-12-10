@@ -1,7 +1,16 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 13:56** · publicado em **10/12/2026 14:00** (UTC-3)
+> Ultima resposta processada: **10/12/2026 14:27** · publicado em **10/12/2026 14:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 14:27 · sessao eeb93400266a · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · construtor · origem=Code
+
+Removi de `rito estado` as consultas SSH a `pista` e `pista3`. O subcomando continua gravando pendências e vagas no arquivo de prova. `rc_sem_colher.py --resumo` e a sondagem de vagas ficam fora da contagem do polling. A consulta direta `ssh pista estado` entra na contagem, que só reconhece o host literal `pista`. [bin/rito.py:111](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/bin/rito.py:111) · [bin/disjuntor.py:3459](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/bin/disjuntor.py:3459)
+
+- **RED na i4.** Os dois casos novos falharam. O AST encontrou o `ssh estado` e o SSH falso registrou `pista estado` e `pista3 estado`. [bin/tests/test_rito.sh:177](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/bin/tests/test_rito.sh:177)
+- **Mutante.** Recoloquei em `estado` a chamada `timeout -k 5 30 ssh -o BatchMode=yes pista estado`. Os dois casos voltaram a falhar. Após restaurar a cura, os **8 testes** passaram. [app/r.md:8](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/app/r.md:8) [nao verificado]
+
+O `HEAD` ficou na base exigida pela regra da cópia. A mensagem de commit com `OBRA` e `LEI-AKITA` está no relatório. A certificação do Code e do opus segue pendente [nao verificado]. [bin/codex_pergunta.sh:353](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/bin/codex_pergunta.sh:353) · [app/r.md:13](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/app/r.md:13) [nao verificado]
 
 ## 10/12 13:56 · sessao 07a4c37e9e8a · VERMELHO-DE-BASE-0612-2210 · leitura · origem=Code
 
@@ -366,12 +375,4 @@ Reexecutei os 15 selos sem banco de c10 e E4B com resultado OK. Pago × devido m
 - **CONFERE na candidata.** O `!` do achado B pede o limiar da L‑084 em `:2196` e a função em `:2198` para sanar a dependência de `turnos.py` em relação ao motor. No hash pedido, o limiar está em `:2184` e a função em `:2186`. SEIS-DECISOES não incluía esse sítio. [logs/PAR-PELO-TURNO/construtor_c17/r_construtor.md:9](/home/ronald/saas-hasner/logs/PAR-PELO-TURNO/construtor_c17/r_construtor.md:9) [app/ponto/motor_calculo_v2.py:2184](/home/ronald/codex_ws/6a9f0ea8f194710f1a7acd6c567857e0f7900785/app/ponto/motor_calculo_v2.py:2184) [app/docs/PROMPTS.md:3647](/home/ronald/codex_ws/6a9f0ea8f194710f1a7acd6c567857e0f7900785/app/docs/PROMPTS.md:3647)
 - **CONFERE.** O relato da reprovação de desenho registra DINHEIRO 1 a refazer sobre `2e0e451a4`. O aval PAR-CLASSE19 já exigia a medida na sombra antes do pouso. [app/docs/RELATO.md:7](/home/ronald/codex_ws/6a9f0ea8f194710f1a7acd6c567857e0f7900785/app/docs/RELATO.md:7) [app/docs/PROMPTS.md:3612](/home/ronald/codex_ws/6a9f0ea8f194710f1a7acd6c567857e0f7900785/app/docs/PROMPTS.md:3612)
 
-## 10/12 12:46 · sessao 507a9749844a · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-Migrei os três pontos do parecer e a quarta cópia encontrada no lado materializado do desempate. Os quatro agora usam `chave_do_turno`. A comparação em memória preservou a chave até o segundo e os resultados de A4t, I4b e do desempate. [r.md:7](/home/ronald/wt-codex-dia-da-batida-juiz-unico-123551/app/r.md:7) · [r.md:60](/home/ronald/wt-codex-dia-da-batida-juiz-unico-123551/app/r.md:60)
-
-O selo AST falhou na base (`rc=1`), passou com a correção (`rc=0`) e voltou a falhar (`rc=1`) quando o mutante reintroduziu em memória a leitura direta do carimbo e `str(raw)[:19].replace('T', ' ')` em `_entrada`. Também passaram 86 testes da c21 sem banco. [r.md:34](/home/ronald/wt-codex-dia-da-batida-juiz-unico-123551/app/r.md:34) · [r.md:62](/home/ronald/wt-codex-dia-da-batida-juiz-unico-123551/app/r.md:62) [nao verificado]
-
-O censo, os comandos e o rodapé RED-CERTO estão no [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-123551/app/r.md:1). Suíte inteira, certificação pelo Code, verificação pelo opus e produção [nao verificado]. [nao verificado]
-
-_11365 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11366 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
