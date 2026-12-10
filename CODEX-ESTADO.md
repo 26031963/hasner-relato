@@ -1,7 +1,16 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 15:44** · publicado em **10/12/2026 15:46** (UTC-3)
+> Ultima resposta processada: **10/12/2026 15:57** · publicado em **10/12/2026 15:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 15:57 · sessao cbf8ff599d60 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+**c31 bloqueada pelo aval.** A linha `:2425` da base abre o bloco da saída prevista. O RED de 40 min exige duas leituras anteriores. O motor segue idêntico à c30 e a asserção continua ativa, marcada `PENDENTE DO !`. [motor_calculo_v2.py](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/motor_calculo_v2.py:2561) · [teste Comercial](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_ramo2b_turno_que_cruza.py:379) [nao verificado]
+
+- **PEDE ! `:2305–2306` e `:2346` da base c29** para consultar os marcos e ancorar a entrada no dia do juiz. Em memória, Comercial e 12x36 com escala passaram de `(0, 0)` para `(40, 0)`. O mutante que restaura `e.date()` nas duas leituras voltou a `(0, 0)` e derrubou a asserção. [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:9) · [RED e mutante](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:14)
+- **PEDE ! `:2371` e `:2454` da base c29** para usar o mesmo dia na volta da pausa e na saída do turno que cruza. As sondas isoladas mediram 210 min de atraso indevido na volta e 1.420 min de antecipação indevida na saída. [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:11)
+
+Quinze verificações de regressão passaram em memória na c30 e na simulação. A suíte Django parou na importação de `django.core`. Execução integrada [nao verificado]. O `RESUMO` e a `LEI-AKITA` estão no `r.md`. [Regressões](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:27) · [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:1) [nao verificado]
 
 ## 10/12 15:44 · sessao 902224867f69 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -294,12 +303,4 @@ A c27 corrige a origem de 19 ocorrências da c26. Em 17 casos, a asserção de c
 
 A entrega ficou no diff da cópia, sem commit pela proibição expressa no brief. A mensagem LEI-AKITA está no [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:67). [nao verificado]
 
-## 10/12 14:33 · sessao 032f8650716e · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-O ramo E passou a consultar `_motivo_da_lei` com `dia_do_turno_da_batida(colab, tentativa=(ts_efetivo, tipo))` nas duas portas, usando o mesmo juiz do ramo S. O censo encontrou duas chamadas com data civil na base e zero após a cura. A dívida do registro caiu de 51 para 49 sítios. [api/views.py:645](/home/ronald/wt-codex-dia-da-batida-juiz-unico-123551/app/api/views.py:645) · [api/views_core.py:634](/home/ronald/wt-codex-dia-da-batida-juiz-unico-123551/app/api/views_core.py:634) · [Registro e censo](/home/ronald/wt-codex-dia-da-batida-juiz-unico-123551/app/r.md:5) [nao verificado]
-
-Os quatro REDs falharam na base pelo motivo esperado. Tanto a entrada offline das 23h50 quanto a entrada noturna das 03h00 consultavam 21/11 quando o dia do turno era 20/11. Com a cura, passaram os 34 testes da rodada focada. O mutante restaurou `agora_local.date()` apenas em `api/views.py:645`, em memória. Os dois REDs dessa porta voltaram a falhar e os dois da gêmea passaram. [Testes](/home/ronald/wt-codex-dia-da-batida-juiz-unico-123551/app/api/tests/test_dia_batida_c1.py:85) · [Resultados](/home/ronald/wt-codex-dia-da-batida-juiz-unico-123551/app/r.md:9)
-
-O P95 ficou sem medida porque o comando exige um banco de sombra e o brief veda acesso a banco. A rodada ampliada teve um erro por ausência de `django.db`. O commit ficou pendente pela vedação do brief e pelo Git somente leitura. A linha `LEI-AKITA` está pronta no relatório. A certificação segue com Code e opus [nao verificado]. [Pendências e corpo do commit](/home/ronald/wt-codex-dia-da-batida-juiz-unico-123551/app/r.md:15) [nao verificado]
-
-_11386 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11387 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
