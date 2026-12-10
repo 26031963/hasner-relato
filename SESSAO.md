@@ -6,10 +6,19 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 10/12/2026 20:35:51.** Transcript: `5cf47e5b-517f-4db3-8ad6-fe5716ed75e1.jsonl` (45.7 MB). Acoes na janela: **1353**.
+**Medido em 10/12/2026 20:41:22.** Transcript: `5cf47e5b-517f-4db3-8ad6-fe5716ed75e1.jsonl` (45.8 MB). Acoes na janela: **1362**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 20:39:52 | Bash | Rearma a espera única | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 20:39:47 | Bash |  | `cd ~/saas-hasner; H=$(date +%H:%M); mkdir -p logs/PAREI-ESTACIONA-SO-A-OBRA/c6; echo "- $H construtor opus c6 lancado (agente, wt-opus-parei-estaciona-c4): 5 achados do opus final c5 + regressao topo-so-cabeca do censo_vaga; selos em c6/selos/" >> logs/PAREI-ESTACIONA-SO-A-OBRA/PROXIMO.md; python3 - <<'EOF' p='app/docs/RELATO.md'; s=open(p).read() old='ESPERANDO: censo_vaga PAREI-ESTACIONA-SO-A-OB ...` |
+| 20:39:42 | Agent | Construir c6 PAREI-ESTACIONA | `PAPEL: construir OBRA: PAREI-ESTACIONA-SO-A-OBRA (volta c6) ARQUIVOS: CLAUDE.md, bin/disjuntor.py, bin/hook_stop_fila1.py, bin/tests/claude_md_linhas.ref, bin/tests/test_parei_estaciona_so_a_obra.sh, bin/tests/test_censo_antes_da_vaga.sh Responda em portugues. Leia /home/ronald/saas-hasner/CLAUDE.md e a skill .claude/skills/cura-e-selos/SKILL.md antes de agir. COPIA: trabalhe SO na worktree /home/ ...` |
+| 20:39:22 | Bash |  | `cd ~/saas-hasner; python3 - <<'EOF' p='logs/FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO/PROXIMO.md'; s=open(p).read() old='- travada por: Codex LIMITE ate 10/12 04:27 (aval FINALIZA-O-QUE-DER-0712-1540 proibe relancar antes)\n' assert s.count(old)==1 new='- travada por: B3 FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO c25 (opus final REPROVA DESENHO: POST sincrono de 132-430 s sem decisao; DIFF de frota sem regime, reg ...` |
+| 20:39:19 | Bash |  | `cd ~/saas-hasner; grep -n "^- travada por\\|^- estado" logs/FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO/PROXIMO.md \| head; head -3 logs/FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO/PROXIMO.md \| cut -c1-150` |
+| 20:39:18 | TaskStop |  | `-` |
+| 20:39:14 | ToolSearch |  | `-` |
+| 20:39:14 | Bash |  | `cd ~/saas-hasner; H=$(date +%H:%M); python3 - "$H" <<'EOF' import sys h=sys.argv[1] p='app/docs/RELATO.md'; s=open(p).read() a='\n- 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5' assert s.count(a)==1 l=f"\n- {h} colhido PAREI-ESTACIONA-SO-A-OBRA c5/censo_vaga/r.rc (20:31 rc=2): test_censo_antes_da_vaga c5 rc=2 (4 falhas: topo-so-cabeca 'RELATO sem painel: faixa vazia, esperado  ...` |
+| 20:39:02 | Bash |  | `cd ~/saas-hasner; C=logs/PAREI-ESTACIONA-SO-A-OBRA/c5/censo_vaga; cat $C/r.rc; date -r $C/r.rc +%H:%M; echo "== base"; grep FALHA $C/base.log \| grep -v mutante \| head -5; grep -c "mutante" $C/base.log; tail -2 $C/base.log \| cut -c1-200; echo "== c5"; grep FALHA $C/c5.log \| grep -v mutante \| head -5; tail -2 $C/c5.log \| cut -c1-200; date +%H:%M` |
 | 20:31:59 | Bash | Aguarda a janela do disjuntor de polling vencer | `/usr/bin/sleep 420; date +%H:%M` |
 | 20:31:50 | Bash |  | `cd ~/saas-hasner; D=logs/PAREI-ESTACIONA-SO-A-OBRA/c5/censo_vaga; cat $D/r.rc; echo "== falhas base (nao-mutante)"; grep FALHA $D/base.log \| grep -v mutante \| head -5; echo "== falhas c5 (nao-mutante)"; grep FALHA $D/c5.log \| grep -v mutante \| head -5` |
 | 20:31:47 | Bash |  | `tail -4 /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/bkl7ypurl.output; date +%H:%M` |
