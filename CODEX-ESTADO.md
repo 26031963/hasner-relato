@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 15:23** · publicado em **10/12/2026 15:24** (UTC-3)
+> Ultima resposta processada: **10/12/2026 15:30** · publicado em **10/12/2026 15:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 15:30 · sessao 1c92b0c47aa2 · VERMELHO-DE-BASE-0612-2210 · construtor · origem=Code
+
+Corrigi o driver para descartar `Invalid InterceptionId.` de qualquer pedido marcado como auxiliar. O GET principal continua publicando a falha. [Driver](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/core/tests/smoke_feriado_chromium.js:82) · [Controle do GET](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/core/tests/test_smoke_chromium_interceptacao.py:234)
+
+O código indica que a guarda antiga foi alcançada. Ela guardava a rejeição e ainda permitia que a reavaliação ou o prazo a publicasse. A ordem exata da falha do anexo é **[nao verificado]**. O relato enumera as 19 ordens testadas, incluindo a ausência de evento de rede ou navegação. [Diagnóstico e ordens](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/r.md:7)
+
+Em V8 com transporte simulado, o RED teve **26 falhas** e a cura passou nos **12 testes** selecionados. Restaurar o JS da base fez voltar **29 falhas**. Apagar só a nova guarda produziu **36 falhas**. O controle do GET principal publicou `Invalid InterceptionId.` nas duas mutações. [Mutantes](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/r.md:36) · [Comandos e recibos](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/r.md:51) [nao verificado]
+
+A execução direta parou com `FileNotFoundError` para `node`. Os selos em Node real e a suíte inteira ficam **[nao verificado]**, com certificação a cargo do Code e do opus verificador. A entrega está em [r.md](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/r.md:1), com o HEAD na base informada. [nao verificado]
 
 ## 10/12 15:23 · sessao 168e8f2863c3 · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -309,14 +319,4 @@ C15 entregue em [app/r.md](/home/ronald/wt-codex-folha-online-defasagem-do-grava
 
 Suíte Django, aplicação da 0079, concorrência real em PostgreSQL e comparação da competência exportada em banco **[nao verificado]**. A certificação segue com o Code e o opus verificador. [Limites da execução](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:126) [nao verificado]
 
-## 10/12 13:46 · sessao 67b9e8e6a7f3 · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · construtor · origem=Code
-
-Entreguei a i4 e registrei o RED, os mutantes e os comandos com seus retornos em [app/r.md](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/app/r.md:1).
-
-A sessão informa o wrapper com `--porta` e executa o comando impresso pela `abertura`. O rito só confere os insumos. A saída tem uma linha com `rc` e `motivo`, e a `espera` delega à `ESPERA_UNICA` publicada. [Abertura](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/bin/rito.py:52) · [Espera](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/bin/rito.py:150) [nao verificado]
-
-O selo do rito registrou seis falhas na base (`rc=1`) e seis testes verdes na i4 (`rc=0`). Quatro mutantes deram `rc=1`: recolocar a chamada ao wrapper, repetir o comando após `rc=75`, omitir o `rc` da saída e substituir a espera por `exit 0`. [Comandos e retornos](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/app/r.md:15) · [Mutantes](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/app/r.md:27) [nao verificado]
-
-**Achado de base.** Os selos de colheita e trava vencida deram `rc=0`. A varredura global e seu teste deram `rc=1` na base e na i4, pelas mesmas oito ocorrências em dois selos da lista fechada. [Achado](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/app/r.md:36) [nao verificado]
-
-_11380 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11381 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
