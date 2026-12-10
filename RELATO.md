@@ -1138,6 +1138,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 15:19 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c11/r.rc (15:16 rc=0) -- vermelho bloqueia 7: BOB pela L-032 = 106 trab/101 fora/0 HE (teste congela 166), oraculo noturno prorrogado 480x390, duracao com 2 leitores de cadastro, 8 pontos O280 alterados, G03 perdeu o controle, commit/DIFF [nao verificado] -> construtor_c12 Codex (wt 092125, anexo o laudo; O280 por conta da regra ponto a ponto).
 - 15:23 colhido ORACULO-E6-43-DEFEITOS inteira_c15/r.rc (15:23 rc=1): Ran 19781 FAILED 2 = Fatia2RegistroTest (base) + core.tests.test_smoke_clique_ausencia_efeito atestado_como_falta, Chromium Fetch.fulfillRequest (classe FLAKE-SMOKE-CHROMIUM, 10 inteiras com a assinatura); o diff nao toca template/static/ausencia -> modulo isolado flake_c15 na mesma wt (precedente flake_c2).
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
+- 04:32 opus final o9 AVAL-CONFERIDO (agente verificador, so leitura): aprova CONDICIONADO a final_o9/selo_censo_3600.rc rc=0; laudo NAO gravado (o tipo verificador nao escreve) e a sessao nao grava laudo em nome dele -- com o rc=0, novo opus final que grava o proprio laudo_o9.md e o APROVA-DIFF; menores: quem-mais-le sem bin/gerar_estado.py:298 e bin/rc_sem_colher.py:685, digest do construtor_o9 saiu com base=HEAD (o certo e contra main)
+- 04:31 aval INTERVALO-NA-VAGA-1012-0440 recebido: construtor_c12 JA na vaga 2 desde 04:29 (vagas.log 10/12 04:29 INTERVALO vaga 2; pid 185195; q.md da RETOMADA 15:36; censo nao pedido pelo portao)
+- 04:31 por que nao entrou as 04:27: o wrapper recusou PRE_CHECK rc=2 -- wt 092125 suja da volta LIMITE 07/12 15:28 (9 arquivos); diff guardado em construtor_c12/limite_1533/, wt nova 042825 de 607ab9d6f, relancado 04:28 (precheck_0427/)
 - 04:30 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO triagem_c9/r.rc (04:29 rc=0): bloqueia 1 -- DublePerguntaConforme conta 78 asserts em test_e4b_c4v7_memoria.py x 77 no registro (classe: descompasso de registro do duble)
 - 04:30 PUXADA FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c9 -> vaga Codex (wt 210708 ae3a328a5; sobra app/r.md da volta 07/12 15:11 movida para construtor_c9/sobra_wt_app_r.md). Construtores vivos: c16 DIA, c12 INTERVALO, c9 FOLHA; censo_g1 e triagem_c14 em leitura (5 de 6 chamadas)
 - 04:28 colhido CODEX-VOLTA-CHEIO-1012-0350 censo_g1/r.rc (04:27 rc=75): LIMITE "try again at 4:27 AM" (logs/codex/limite.log) -- o lancador nao reconhecia a linha "LIMITE (rc=75)" e saiu; relancado com retry 60 s (volta guardada em censo_g1/limite_0427/)
@@ -6145,6 +6148,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 04:36:33 disjuntor (NEGOU CENSO)** -- agente principal -- Agent general-purpose -- alvo sha1:af792d34db (48 car., na trilha privada)
 
 **10/12 03:56:15 disjuntor (NEGOU CENSO)** -- agente principal -- Agent general-purpose -- alvo sha1:c5104dd466 (46 car., na trilha privada)
 

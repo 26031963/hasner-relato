@@ -1,7 +1,69 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 04:30** · publicado em **10/12/2026 04:30** (UTC-3)
+> Ultima resposta processada: **10/12/2026 04:34** · publicado em **10/12/2026 04:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 04:34 · sessao 85599c9a945a · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+RESUMO: verde 30 | proximo: Code roda o selo no Django e opus verifica | onde: app/chamados/tests/test_e4c_f5_duble_conforme.py:93
+
+O 78º assert veio da obra. O `git log -p` mostra que `ae3a328a5` acrescentou a checagem de replanejamento na linha 398 da c8. O contador do selo deu 72 no merge-base com `main`, 77 no pai da c8 e 78 na c8. [Prova Git e comandos](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:5)
+
+O docstring define o selo dos asserts dos harnesses migrados, e o teste compara a contagem da AST com `ASSERTS_MAIN`. Movi a checagem para o módulo sem banco da guarda, reaproveitando o cenário de entrega após a reversão. O módulo selado voltou a 77 e o registro segue em 77. [Contrato do selo](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/chamados/tests/test_e4c_f5_duble_conforme.py:1) · [Teste da guarda](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/chamados/tests/test_e4_backfill_guarda_competencia.py:177) [nao verificado]
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v chamados.tests.test_e4b_c4v7_memoria chamados.tests.test_e4_backfill_guarda_competencia
+```
+
+- **30 testes passaram, rc 0.** O selo de contagem passou em memória com a c9. Acrescentar `assert True` ao módulo selado deu `78 != 77`. Remover `self.assertGreater(corte, 0)` deu `76 != 77`. [Execuções](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:23) [nao verificado]
+- **RED da checagem movida.** Remover o veto sob a trava ou trocar `if guardada:` por `if False:` fez o dia entrar no replanejamento. Nas duas execuções, o teste falhou no assert da lista vazia. [RED e mutante](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:25) [nao verificado]
+- **Módulo completo do dublê [nao verificado].** O import parou por falta de `django.test`. O commit ficou pendente pela proibição expressa do brief e pelo acesso somente de leitura aos metadados Git. A mensagem com `OBRA:` e `LEI-AKITA:` está no relato. [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:26) [nao verificado]
+
+## 10/12 04:34 · sessao 889d7f43ff15 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code roda a suíte da obra com Django e repete o mutante | onde: app/manage.py:11
+
+A c16 corrige o segundo POST sem PK. A saída fica pendente, ligada à entrada que o núcleo identificou, e o reenvio complementa a mesma justificativa. O POST usa `calado()` para evitar que a gravação pendente acione o cartório. As guardas de cobrança ambígua, entrada ausente ou divergente e rollback do vínculo continuam no fluxo. `app/ponto/views.py:1640`, `app/ponto/views.py:1682`, `app/ponto/views.py:1746`.
+
+**Rodada local.** Os 12 testes de c13, c14 e K6 sem banco passaram. `app/r.md:13`.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest \
+  ponto.tests.test_justificativa_entrada_c13 \
+  ponto.tests.test_justificativa_celula_c14 \
+  chamados.tests.test_fio_k6_sem_banco
+```
+
+A rodada abaixo parou antes da coleta com `ModuleNotFoundError: No module named 'django.core'`. C15 e C5-CANAL com Django real [nao verificado]. `app/manage.py:11`.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 manage.py test \
+  ponto.tests.test_justificativa_sem_pk_c15 \
+  ponto.tests.test_justificativa_entrada_c13 \
+  ponto.tests.test_justificativa_celula_c14 \
+  chamados.tests.test_c5_canal --settings=config.settings.ci
+```
+
+**Mutante em memória.** Reverti apenas `with transaction.atomic(), contexto_cartorio:` para `with transaction.atomic():`. Com persistência e julgamento do cartório simulados, a cura passou e o mutante voltou a falhar no segundo POST com `'erro' != 'sucesso'` e a mensagem “Não há uma cobrança de turno com célula vinculada para esse dia.” O estado intermediário da fixture com Django real [nao verificado]. `app/ponto/views.py:1646`, `app/ponto/tests/test_justificativa_sem_pk_c15.py:129`.
+
+O relato inclui os leitores dos vínculos e a linha LEI-AKITA. [app/r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:36)
+
+## 10/12 04:31 · sessao aadd58b9da2e · PAR-PELO-TURNO · censo · origem=Code
+
+RESUMO: bloqueia 7 | proximo: registrar os dois sítios e manter o bloqueio da alta de B1 no c14 | onde: app/ponto/motor_calculo_v2.py:1948
+
+Sete falhas têm a mesma origem na obra. O trecho causal em c13 é `virou = projeta_base and j['marco_saida'].date() <= dia < saida.date()`. As duas chamadas geram **duas ocorrências B1 na mesma linha e um item B1 novo**, pois o contador agrupa por função. Na cópia, neutralizar só essa expressão em memória devolveu `B1=68`, `derivacoes_de_dia=71` e `131` ocorrências de derivação. A redação anterior do hunk Git está [nao verificado]. [app/ponto/motor_calculo_v2.py:1948](/home/ronald/codex_ws/92ba6be79fa65bb8ceb5d944628c0342715cf6b2/app/ponto/motor_calculo_v2.py:1948) · `app/core/medida_turno_do_par.py:197,398,425` · `app/core/tests/test_medida_turno_do_par.py:126,578`
+
+1. **`test_CATRACA_linhas_reais_congeladas_exigem_registro_no_mesmo_commit` — sim, classe (a).** `assertEqual(registradas, self._ocorrencias(medida))` esperava a chave `(_saida_efetiva, B1)` ausente e obteve a chave com **2** ocorrências. Foi a única diferença entre os dicionários. `MotorBase.calcular_mes` mediu **3**, como registrado. O total de ocorrências de derivação foi **131 → 133**. Cura do B1 descrita abaixo. `app/core/tests/test_medida_turno_do_par.py:323,578,589,594` · `app/ponto/motor_calculo_v2.py:1948`
+2. **`test_CATRACA_numeros_exatos_e_registro_no_mesmo_commit` — sim, classe (a).** `assertLessEqual(measured, registered)` esperava **≤ 71** e obteve **72** em `derivacoes_de_dia`. O assert seguinte exige **≥ 71**, e o teste também confere o critério e a identidade dos itens. Cura do B1 descrita abaixo. `app/core/tests/test_medida_turno_do_par.py:126,527,529,563,564,572` · `app/ponto/motor_calculo_v2.py:1948`
+3. **`test_MORDE_candidato_amplo_novo_e_publicado_sem_travar_a_catraca` — sim, classe (a).** A chamada `_catraca(mutant)` esperava **≤ 71** e obteve **72**. A falha vem do B1 da árvore real, antes dos asserts que procuram `civil` em B2 e `adaptador` em A2. Corrigir a origem comum devolve o teste à verificação dos candidatos. `app/core/tests/test_medida_turno_do_par.py:527,539,812,816,817` · `app/ponto/motor_calculo_v2.py:1948`
+4. **`test_MORDE_chamada_morta_no_juiz_exige_registro_da_composicao` — sim, classe (a).** A chamada `_catraca(mutant)` esperava **≤ 71** e obteve **72**, antes do assert que exige registrar a composição alterada pela chamada morta. A cura é a mesma do B1 da árvore real. `app/core/tests/test_medida_turno_do_par.py:527,548,669,672,675` · `app/ponto/motor_calculo_v2.py:1948`
+5. **`test_MORDE_numero_curado_pede_registro_no_mesmo_commit` — sim, classe (a).** Para `derivacoes_de_dia`, `assertRaisesRegex(AssertionError, 'MESMO commit')` esperava a exceção de baixa e obteve **nenhuma**. O mutante parte de **72**, subtrai **1** e entrega **71**, que satisfaz os dois asserts da catraca. Com a origem curada, o mutante volta a medir **70** contra **71** e aciona `DESCEU`. `app/core/tests/test_medida_turno_do_par.py:126,527,529,951,955,956` · `app/ponto/motor_calculo_v2.py:1948`
+6. **`test_registro_por_sitio` — sim, classe (a).** `assertEqual((novos, obsoletos), ([], []))` esperava **zero novos e zero obsoletos**. Obteve **dois novos e zero obsoletos**, ambos em `MotorBase._saida_efetiva`, ordinal **1** de cada expressão, `j['marco_saida'].date()` e `saida.date()`. A cura permitida no c14 é registrar os dois sob `@ ponto/motor_calculo_v2.py | ponto`, com classe **P** e motivo para cada projeção civil em torno de `j['dia']`. Conferi em memória que os dois registros zeram a diferença do contrato. `app/ponto/tests/test_contract_no_batida_date.py:146,358,481,507,526` · `app/ponto/motor_calculo_v2.py:1946,1948`
+7. **`test_selo_turno_sem_derivacao_nova` — sim, classe (a).** O selo mede as fontes reais e chama a mesma `_catraca(c)`. O `assertLessEqual` esperava **≤ 71** e obteve **72**, antes do assert sobre `CargaDaVida.__init__`. A cura é na origem comum do B1. `app/chamados/tests/test_e3_c8c_sem_banco.py:153,157,162,163` · `app/core/tests/test_medida_turno_do_par.py:527` · `app/ponto/motor_calculo_v2.py:1948`
+8. **`test_falha_ao_calcular_saldo_recolhe_filho_sem_espera_natural` — fora das sete atribuídas à obra.** `assertRaises(RuntimeError)` esperava a exceção original injetada no relógio. Obteve `AssertionError: Prazo de 0.03 s excedido no cenário relógio falhou.` A espera por `pronta` venceu antes de observar a partida do filho. O teste lança Python com `sleep(0.16)`. Na cópia, passou isolado e reproduziu a mesma falha quando atrasei a thread em memória. O mecanismo de tempo/processo está demonstrado. O verde nominal desse teste na base exata de c13 e a comparação dos arquivos do smoke com essa base estão [nao verificado], portanto a classe **(c)** fica pendente. A cura mínima no teste é sincronizar a publicação de `pronta` no cenário do relógio, preservando o subprocesso, a exceção original, o `SIGKILL` e os limites existentes. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:56,66,70,73,76` · `app/core/tests/smoke_processo.py:27,30,48,52,54`
+
+**Limite do c14 para os itens 1–5 e 7.** A regra escrita é **“Subiu = RED”** e **“Alta ou par novo barra”**. A baixa e a revisão de identidade exigem registro no mesmo commit. Assim, o registro por sítio resolve o item 6, e a alta de B1 continua bloqueada. A cura na origem seria usar o dia já recebido e a comparação com a meia-noite, como em `janela_he`, no ponto que hoje faz as duas projeções. Esse ponto fica no motor vedado pelo escopo do c14. `app/core/tests/test_medida_turno_do_par.py:28,36,527,529,574,589` · `app/ponto/janela_he.py:173,183` · `app/ponto/motor_calculo_v2.py:1946,1948`
 
 ## 10/12 04:30 · sessao 4a45b1e7ce80 · CODEX-VOLTA-CHEIO-1012-0350 · censo · origem=Code
 
@@ -424,42 +486,4 @@ Casos sintéticos para apuração em dia previsto e não feriado, sem abono, com
 - Campos. `horas_atraso`, `horas_saida_antecipada`, HE50, HE100 e subconjuntos. 8069 é `rubrica_atraso_parcial(atraso, saida_antecipada)`, e a HE100 normal no TXT é o total menos feriado. Distinguir `NOVO−HOJE` de `HOJE−GRAVADO` e checar mudanças fora das rubricas esperadas. `app/ponto/services/fechamento.py:1188-1193,1231-1241`; `app/folha/export.py:400-416,437-466`; `app/ponto/services/diff_frota.py:7-12,101-126`.
 - RED de +15 HE. Comercial e 12x36 já pagam 15 se a saída ingressa na base e o excedente líquido é 15. A janela ativa sem autorização pode zerar antes da tolerância. O caso pedido de 0→15 precisa de condição adicional verificável. Caso que diferencia o comportamento puro em 5/10 é uma saída autorizada isolada de +6, hoje zerada pelo teto só diário. CCT 10/20 com três marcas de +5 que gerem 15 de excedente oferece o controle inverso contra o teto fixo atual. `app/ponto/motor_calculo_v2.py:1925-1948,3146-3165,3701-3714`; `app/core/regua_cct.py:39-46,374-380`.
 
-## 07/12 14:45 -- HISTORICO (mais de 24 h) · sessao f5badeb672e3 · - · - · origem=Ronald (tmux)
-
-O censo encontrou estes leitores vivos fora de `motor_calculo_v2.py` e `_match_marcos`:
-
-| Leitor | Regra vigente e impacto |
-|---|---|
-| Oráculos `ponto/calculador` | `periodo.py` e `regras.py` importam `TOLERANCIA_HE_MIN_DIA` e recalculam o excesso diário, zerando até o teto. Ambos precisam ler a autoridade do dia. A pontualidade delega a `MotorBase.aplicar_tolerancia`, com contexto próprio e gate de volta do intervalo. `app/ponto/calculador/periodo.py:159,385-415,458-471,847-851`; `app/ponto/calculador/regras.py:114,117,261-274,506,869-873`. |
-| Volta do intervalo | `cumpriu_a_volta_do_intervalo` importa `TOLERANCIA_CONFORMIDADE_MIN`, exige que a batida ocupe `hfi` e compara o delta assinado `<=` ao limite. Tanto motor como oráculo leem essa resposta. `app/escala/regua_defesa.py:462-498`; `app/ponto/motor_calculo_v2.py:2361-2372`; `app/ponto/calculador/regras.py:240-274`. |
-| Pintura da ata já lavrada | `_celulas_da_ata` calcula o delta da foto e chama a mesma `status_do_delta` usada pela grade viva. O construtor precisa cobrir os dois caminhos e respeitar a foto histórica. `app/escala/services/leitor_celula.py:77-116,170-188,515-545`; `app/escala/utils.py:299-327`; `app/docs/LEIS.md:145,156`. |
-| Chamados, lote seguro | `_envelope_lote_min` importa a constante de conformidade. `classe_do_lote` usa delta por marcação e manda para revisão acima do teto, além dos outros vetos. Os rótulos e os nomes expostos por `__getattr__` leem o mesmo envelope. `app/chamados/services/validacao.py:1233-1254,1265-1279,1320-1336`. A referência `:610` do backlog ficou desatualizada. Hoje é `perg.fechar_por_admin(autor)`. `app/docs/BACKLOG.md:1833`; `app/chamados/services/validacao.py:606-610`. |
-| Chamados, promessa visual de folha | `frase_da_resposta` importa a constante quando nenhum limite é fornecido e promete desconto se `folha_julga` e o delta ultrapassa o teto. Os dois filtros de template atuais deixam cair nesse default. `app/chamados/rotulos.py:114-135,154-168`; `app/chamados/templatetags/chamados_tags.py:199-208,226-235`. A classe A/B de resposta responde outra pergunta com `TOLERANCIA_MINUTOS`. `app/chamados/juizes.py:2103-2109`; `app/ponto/motor_calculo_v2.py:47-59`. |
-| Calendário | O selo reaplica `TOLERANCIA_HE_MIN_DIA` ao total de HE que já veio do `DiaPago`. Com teto por cadastro, pode ocultar HE já julgada. A legenda e o tooltip ainda cravam 10 min. `app/colaboradores/services/calendario.py:61-74,779-793,806-813`; `app/ponto/services/dia_pago.py:947-975`; `app/colaboradores/legenda_calendario.py:12`; `app/templates/colaboradores/partials/_calendario_grade.html:117`. |
-
-Os leitores finais herdam o valor apurado. O espelho soma os valores já julgados e lê a lavra/fonte da folha, enquanto as lâmpadas herdam a grade. A pendência visual responde à janela de HE e usa cadastro da Empresa e extra declarada. `app/ponto/services/espelho.py:112-116,692-697,726-755,831,1340-1349`. O PDF consome o espelho e imprime seus totais. `app/relatorios/pdf_espelho.py:238-246,435-452`. A Gestão de HE lê o retrato e a lavratura; seu `limite_decisao_he_min` classifica quem decide pendência. `app/ponto/services/gestao_he.py:8-15,240-247,278-279,295-321`; `app/ponto/views.py:962`. O fechamento grava HE do motor e abate do atraso o crédito do próprio dia. `app/ponto/services/fechamento.py:413-418,1188-1193,1228-1241`. O export lê valores de fechamento e soma atraso e saída antecipada para 8069. A porta usa 0,015 h para conciliação entre números já publicados e o limite da Empresa para pendências. `app/folha/export.py:400-416,437-466`; `app/folha/porta_export.py:245,278-282,512-519,717-727`.
-
-Há literais vizinhos que respondem perguntas diferentes. A triagem sinaliza fora de uma janela de 10 min e cita Art. 58, mas seu contrato prevê aceitar a batida. O esmeril A6 só agrupa recorrências de HE a partir de 10 min em blocos aproximados de 10. A janela de HE preserva um default `piso_min=10` e cita o artigo, mas a produção do espelho passa o piso da Empresa. A documentação da UI repete 5 min e o manual chega a dizer «10 min por turno». `app/ponto/services/triagem_batida.py:390-412,428-429`; `app/ponto/services/esmeril_espelho.py:168-189`; `app/ponto/janela_he.py:72-82,107-118`; `app/ponto/services/espelho.py:728-735`; `app/templates/core/glossario.html:100-102`; `app/templates/core/manual.html:131,368`.
-
-## 07/12 14:43 -- HISTORICO (mais de 24 h) · sessao aed06751549e · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-A cura c15 está na cópia. O POST sem PK recusa cobrança ambígua, origem divergente e saída sem entrada inequívoca. Se a pendente aponta para outra entrada, a recusa ocorre antes do `save`. Se a porta de vínculo devolve `False`, a transação reverte a criação ou atualização da pendente. [views.py:1670](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/views.py:1670), [views.py:1735](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/views.py:1735)
-
-**RED-CERTO em memória.** Os seis testes novos falharam na base com oito falhas de asserção, contando os subcasos, e passaram após a cura. Passaram também os 81 testes do recorte sem banco, incluindo c13, c14 e K6. O Ruff 0.17.4 passou nos dois arquivos Python com o `ruff.toml` da cópia. [r.md:10](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:10), [r.md:38](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:38) [nao verificado]
-
-Os sete mutantes falharam como esperado ao remover a recusa da segunda cobrança, aceitar origem divergente, ignorar o `False`, omitir o rollback, aceitar saída sem pareamento, permitir a troca silenciosa de entrada e descartar a FK julgada ou chamar de novo a porta para um vínculo já feito. A matriz do relato registra cada mutação e sua asserção. [r.md:23](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:23)
-
-**Bloqueia 1.** Django real, incluindo `chamados.tests.test_c5_canal::test_03`, ficou [nao verificado]. O runner parou no import de `django.core`. O relato lista os módulos pendentes, os leitores que continuam vendo o estado anterior ao POST recusado e a linha LEI-AKITA completa com `juizes novos=0`. [manage.py:11](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/manage.py:11), [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:1)
-
-## 07/12 14:38 -- HISTORICO (mais de 24 h) · sessao 4c8c9ab296d8 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-Corrigi as duas regressões da c10 na cópia. O [relato da c11](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:1) contém os resultados, os mutantes e a [linha LEI-AKITA completa](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:40) com `juizes novos=0` e `padrao=fonte unica`.
-
-- **Selo estrutural.** A c10 trocou a leitura direta por `getattr`, e o selo encontrou zero acessos de atributo. Restaurei a leitura direta no vínculo do dia com tratamento para a flag ausente. Reintroduzir `getattr` derruba o selo com `0 != 1`. Remover o tratamento reproduz o `AttributeError` no teste da c10. `app/ponto/motor_calculo_v2.py:2126`, `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:162`, `app/ponto/tests/test_he_intra_dobrada.py:418`.
-- **Ruff.** O lambda da c10 capturava `hi`, `hf` e `pausa` do laço. Fixei a tupla no argumento padrão. Reverter essa linha reproduz os três B023. O Ruff 0.17.4 passou nos 17 arquivos Python da obra e em todo `app/`. A versão 0.16.4 do manifesto fica [nao verificado]. `app/ponto/tests/test_he_intra_dobrada.py:406`, `app/core/tests/test_contract_esmeril.py:22`, `app/requirements.txt:34`.
-
-Em memória, com dublês de infraestrutura, passaram os dez casos recuperados pela c10, o selo estrutural, os oito testes de pré-assinalação e a catraca de turno. A sonda mensal do vão C9 devolveu zero trabalhado e zero HE nos dois motores. [Resultados e referências](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:18). [nao verificado]
-
-O `manage.py test` parou ao importar `django.core`. O recorte com Django real, os módulos completos de HE e O280 e a inteira da c11 ficam [nao verificado]. A certificação cabe ao Code e ao opus verificador. [Bloqueio registrado](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-092125/app/r.md:21).
-
-_11258 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11261 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
