@@ -1,3 +1,5 @@
+PAREI: censo-FERIADO-TESTE-RELOGIO-SOLTO-1012 | espera Codex
+
 PAREI: ! TOLERANCIA-SEM-LEITOR c3 motor :2255 :2296 :3601 :3859 | espera Ronald -- (19:12) aval 0712-1445 libera so os consumidores de TOLERANCIA_*; cura do grupo 12 precisa passar dia_jornada (:3601 :3859 -> assinatura :2255 -> leitura da celula :2296); logs/TOLERANCIA-SEM-LEITOR/construtor_c3/r.md
 PAREI: AVAL-CONFERIDO-NO-CENSO-0712-1345 nucleo DIVERGE | espera Ronald -- (19:12) confere_nucleo: merge sem conflito, mas 6 comportamentos fora do aval original (marco = 1o merge com OBRA ja acha cf96c8a8f; negativa sem aval da obra trava fila; cabecalho em bloco cercado vira exigivel; exige empatados e ilegiveis; dispensa antes do cabecalho recusada; citacao "aval nao confere" grava rc=1); logs/AVAL-CONFERIDO-NO-CENSO-0712-1345/confere_nucleo/r.md
 
@@ -1372,6 +1374,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 19:15 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO inteira_c23/r.rc (19:12 rc=1): 19971 testes, 1 falha test_MORDE_celula_que_nao_leu_o_feriado_nao_decide (aberto != resolvido) -> construtor_c24 lancado na mesma wt
 - 19:17 colhido INVENTARIO-PELA-REGRA sonda_v2_c3/r.rc (19:13 rc=0): 322 linhas, erro.log 0 -> contraprova_classe_v2_c1 (Codex leitura) lancada
 - 19:17 colhido C7-TELA-ADMIN-ENCERRA confere_homologa/r.rc (19:14 rc=0): DIVERGE itens=1 (so a literalidade da linha do PAREI; smoke, caso e codigo conferem) -> volta ao chat, nada escrito
+- 19:18 colhido INVENTARIO-PELA-REGRA contraprova_classe_v2_c1/r.rc (19:17 rc=0): DIVERGE de ambiente (BACKLOG/PROMPTS do HEAD sem o aval V2) -> v2_c2 com x_vivo.txt
+- 19:21 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c24/r.rc (19:19 rc=0): origem=main -- test_MORDE_celula_que_nao_leu_o_feriado_nao_decide falha no main cbb30a957 (FERIADO fixo 10/12/2026 = hoje, relogio solto); FOLHA sem culpa
+- 19:21 DESPACHO FERIADO-TESTE-RELOGIO-SOLTO-1012 (bug no caminho, LEI-AKITA 6): origem+cura+RED -> Codex construtor_c1
+- 19:23 colhido PAR-PELO-TURNO inteira_c27/r.rc (19:20 rc=1): 19834 testes, 2 falhas, nenhuma da PAR: (1) test_MORDE_celula_que_nao_leu_o_feriado_nao_decide = relogio solto, falha no main (obra FERIADO-TESTE-RELOGIO-SOLTO-1012); (2) test_tela_gestao_he_fatia2_lote_limite le docs/RELATO.md da wt, base velha c865fd4a5 sem limite_decisao_rotulo (main cbb30a957 tem) -> some na copia do comboio sobre o main
+- 19:23 colhido FERIADO-TESTE-RELOGIO-SOLTO-1012 construtor_c1/r.rc (19:20 rc=2): DISJUNTOR CENSO sem brief -> censo_c1 (Codex leitura) lancado; construtor depois do brief
+- 19:25 colhido INVENTARIO-PELA-REGRA mapa_folha_online_c1/r.rc (19:21 rc=0): MAPA-FOLHA-ONLINE-1012-1912 PRONTO -- CONFERE escritores=19 eventos=29 portas=11 | coberto=37 obra=18 sem_dono=4 (sem dono, so registro: escritor 16 bin/restore_o263_comp10.py e 17 bin/restore_relavratura_10_2026.py gravam Mensal+DiaPago direto no ORM; evento 21 transferencia de empresa/posto e 22 reativacao nao chamam recalculo). M1 defasagem gravado x recalculo pela funcao real recalcular_fechamento_mes(somente_leitura) na sombra, comp 11 inteira; M2 TXT sem passo manual. Mapa: logs/INVENTARIO-PELA-REGRA/MAPA-FOLHA-ONLINE-1012.md
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
@@ -6671,6 +6679,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 19:20:46 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:348338dc0b (394 car., na trilha privada)
+
+**10/12 19:20:22 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:b1cd7dde72 (58 car., na trilha privada)
 
 **10/12 19:13:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6f857bb384 (359 car., na trilha privada)
 
