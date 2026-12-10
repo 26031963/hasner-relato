@@ -2895,6 +2895,7 @@
 | CONSTRUTOR-FORA-DA-VPS-1012-0352 | fila 1, instrumento (aval 10/12 03:52, literal em PROMPTS.md; atras da CUSTO-DE-COORDENACAO-TURNOS-1012-0235): construtores Codex, testes, sombra e scripts pesados fora da VPS (pista3 ou pista 2) | 03:55 amostrador pid 4144489 armado p/ 04:27-05:27 -> medida_antes.md; mapa Codex na 6a chamada; construir opus pos-pouso CUSTO-TURNOS | ABERTA |
 | CODEX-VOLTA-CHEIO-1012-0350 | fila 1, instrumento (aval 10/12 03:50, literal em PROMPTS.md; substitui o CODEX-VOLTOU-1012-0430): 5 vagas de construtor Codex, vaga.5 com trilha, encher na ordem viva | 03:55 dial VIVO na main = 4 (vagas_codex=4, TETO_CONSTRUTORES=4 bin/codex_admissao.py:54); giro para 5 = diff petrea, opus constroi + opus final | ABERTA |
 | INTERVALO-NA-VAGA-1012-0440 | fila 1, comboio (aval 10/12 04:40, literal em PROMPTS.md): construtor_c12 da INTERVALO pelo RETOMADA do PROXIMO.md na proxima vaga | 04:31 construtor_c12 na vaga 2 desde 04:29 (pid 185195, wt 042825, q.md da RETOMADA); 04:27 recusado PRE_CHECK rc=2 por wt 092125 suja | CUMPRIDA |
+| HOOK-STOP-9G-1012-1335 | fila 1, instrumento petrea (aval 10/12 13:35, literal em PROMPTS.md; entra depois do QUATRO-SIM): hook_stop_fila1.py RSS 9,5 GB; achar o que cresce, curar, provar ou negar o OOM 03:00 (pid 3834604), registro duplo; cerca prlimit 4G intocada | 13:40 registrada; opus constroi em wt-* depois do QUATRO-SIM | ABERTA |
 <!-- OBRAS:FIM -->
 
 ## Contagem por portao
