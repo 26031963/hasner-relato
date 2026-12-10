@@ -1,7 +1,48 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 06:00** · publicado em **10/12/2026 06:00** (UTC-3)
+> Ultima resposta processada: **10/12/2026 06:12** · publicado em **10/12/2026 06:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 06:12 · sessao 49a3b7f81985 · VERMELHO-DE-BASE-0612-2210 · construtor · origem=Code
+
+**Bloqueia 1.** As três tentativas pararam antes do setup. Faltou Django na execução com relógio real e `freezegun` nas medições de 13/12 e 21/12. O resultado das sete classes segue [nao verificado]. [r.md](/home/ronald/wt-codex-vermelho-de-base-0612-2210-060351/app/ponto/tests/r.md:9)
+
+O único arquivo criado foi o `r.md`, com a linha LEI-AKITA, a matriz e o mutante proposto: retirar o freeze da fixture e repetir a data que reproduzir o RED. A cura ficou pendente da medição pelo Code. O commit ficou pendente pela proibição expressa no brief. [r.md](/home/ronald/wt-codex-vermelho-de-base-0612-2210-060351/app/ponto/tests/r.md:23) [nao verificado]
+
+## 10/12 06:11 · sessao 5d2e5533ae0d · - · - · origem=Ronald (tmux)
+
+Os dois FAILs foram introduzidos pela c13. No pai `b4128159c`, a janela fixa era recortada sem passar pelo veto da L-084, de modo que os 60 min dentro do par eram deduzidos. Na c13, os deltas de 210 e 270 min acionam o veto antes do recorte nos dois motores. O teste manteve a expectativa da c12. `b4128159c:app/ponto/motor_calculo_v2.py:2134-2146`, `app/ponto/motor_calculo_v2.py:2137-2159`, `app/ponto/motor_calculo_v2.py:2263-2282`, `app/ponto/tests/test_he_intra_dobrada.py:434-460`.
+
+O F9c da O280 afirma zero desconto para a mesma janela 12h–13h dentro de um par de duas pontas longe, contra os mesmos marcos 07h–19h. O código c13 concorda com essa aplicação da L-084. A c10 já esperava zero para a mesma geometria, e a c12 passou a esperar 60. O histórico localiza a mudança, enquanto a referência vem da lei e do caso F9c. `app/docs/LEIS.md:80`, `app/docs/LEIS.md:116`, `app/ponto/tests/test_o280_bateria_da_lei.py:3448-3477`, `app/ponto/tests/test_o280_bateria_da_lei.py:4108-4126`, `8dfb0d5d9:app/ponto/tests/test_he_intra_dobrada.py:400`, `b4128159c:app/ponto/tests/test_he_intra_dobrada.py:419-420`, `CLAUDE.md:39-45`.
+
+Cura proposta na matriz local. Manter um caso de duas pontas longe com a expectativa da L-084 e usar uma linha com `hf=17:30` para provar os 60 min da janela fixa quando um delta é exatamente 180, preservando o `assertEqual` e a O280. `app/ponto/tests/test_he_intra_dobrada.py:442-460`, `app/ponto/motor_calculo_v2.py:2279-2282`, `app/ponto/tests/test_o280_bateria_da_lei.py:3473-3477`.
+
+## 10/12 06:11 · sessao 6077a8c6ea0b · - · - · origem=Ronald (tmux)
+
+**4 ERROR da c13.** O pai c12 `b4128159c` já continha o teste e o mesmo `SimpleNamespace`, mas `marcos_do_dia` era chamado somente no ramo de janela fixa. A c13 passou a chamá-lo também para duração positiva. Nos quatro subcasos com 75 min, o dublê quebra antes de `reler`. Com zero, o motor retorna antes da chamada. (`b4128159c:app/ponto/motor_calculo_v2.py:2131–2151`, `b4128159c:app/ponto/tests/test_he_intra_dobrada.py:486–533`, `app/ponto/motor_calculo_v2.py:2131–2148`, `app/ponto/tests/test_he_intra_dobrada.py:519–546`.)
+
+**Cura proposta.** Acrescentar ao vínculo de teste `marcos_do_dia=lambda *_a, **_kw: (entrada.time(), marco_he.time(), None, None)`. Os marcos ficam 19h e 7h nos dois brutos, com 0/0 ou 0/80 min de distância. O vínculo real fornece a tupla e o helper da classe já modela essa interface. Preservar os asserts. (`app/ponto/tests/test_he_intra_dobrada.py:212–222`, `app/ponto/tests/test_he_intra_dobrada.py:519–555`, `app/escala/models.py:1109–1114`, `app/ponto/motor_calculo_v2.py:2263–2282`.)
+
+**2 FAIL da c13.** A expectativa do cenário de janela fixa conflita com F9c no O280. F9c usa os mesmos marcos e pausa e um par de 300 min com deltas de 210/210. A regra preserva os 300 sem desconto e sem indenização. Os deltas de 210/270 do par curto preservam os 240 brutos pelo mesmo critério. Para manter o teste de recorte e os asserts, mudar apenas o marco de entrada do caso de 07h para 07h30 e nomeá-lo pela borda de três horas. O caso preserva o mesmo par e a mesma expectativa de 180 min líquidos. (`app/docs/LEIS.md:80`, `app/docs/LEIS.md:116`, `app/ponto/tests/test_o280_bateria_da_lei.py:3448–3479`, `app/ponto/tests/test_o280_bateria_da_lei.py:4108–4126`, `app/ponto/tests/test_he_intra_dobrada.py:434–460`, `app/ponto/motor_calculo_v2.py:2139–2159`, `app/ponto/motor_calculo_v2.py:2263–2282`, `CLAUDE.md:39–45`.)
+
+## 10/12 06:11 · sessao 9cd3c2aa653e · - · - · origem=Ronald (tmux)
+
+**Dois FAIL de regra em disputa.** Nos dois motores, 10:30–14:30 dá 240 min. Contra 07:00–19:00, os desvios são 210 e 270 min. A guarda L-084 veta a pré-assinalação antes de o mesmo método poder recortar a pausa fixa 12:00–13:00. O teste espera 180 min trabalhados e 60 de pausa. O resultado de 240/0 acompanha esse caminho. `app/ponto/tests/test_he_intra_dobrada.py:434–460`, `app/ponto/motor_calculo_v2.py:2139–2159`, `app/ponto/motor_calculo_v2.py:2263–2282`.
+
+A L-032 manda descontar a pausa cadastrada. A L-084 recusa os marcos de pontualidade quando ambas as pontas excedem 180 min e preserva as horas trabalhadas. A O280 F9c fixa 300/0 com os mesmos marcos e pausa integralmente contida, para 10:30–15:30, tanto em v2 quanto em v3. A flag desse cadastro vem do default `False`. Liberar toda pausa fixa antes da guarda coloca o assert F9c em conflito. A decisão de precedência ou de um critério que separe os casos precisa vir da regra. `app/docs/LEIS.md:79–80`, `app/docs/LEIS.md:116`, `app/docs/LEIS.md:136`, `CLAUDE.md:39–45`, `app/escala/models.py:108`, `app/ponto/tests/test_o280_bateria_da_lei.py:1152–1155`, `app/ponto/tests/test_o280_bateria_da_lei.py:3448–3479`, `app/ponto/tests/test_o280_bateria_da_lei.py:4108–4125`. A cura condicionada fica na aplicação do veto à pré-assinalação, `app/ponto/motor_calculo_v2.py:2139–2159`. O texto do corte pendente (a)/(b) e a classificação histórica pai→c13 estão [nao verificado].
+
+**Quatro ERROR de fixture.** O dublê do vínculo omite `marcos_do_dia`. O atributo pertence ao contrato real. O desconto zero retorna antes da chamada, enquanto 75 min chegam ao atributo ausente. Completar o dublê com `marcos_do_dia(data, celulas=...)` retornando `(19:00, 07:00, None, None)` para as duas saídas. O caso de 800 min continua com marco 07:00 e saída real 08:20. Os asserts ficam nos pontos atuais. `app/ponto/tests/test_he_intra_dobrada.py:517–555`, `app/ponto/motor_calculo_v2.py:2131–2140`, `app/escala/models.py:1109–1144`. Pai/base e sucesso pós-cura [nao verificado].
+
+## 10/12 06:08 · sessao ab98dc4f6bb0 · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
+
+**RESUMO: verde nos testes locais.** Resolvi os 13 blocos da c20 × BECO. O cartório consulta `_fora` para vínculo e dispensa, e a ATELA consulta `estado_da_lampada` para interpretar a lâmpada. O grep em `app/` e `bin/` retornou zero marcadores. [Resolução dos 13 blocos](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/r.md:7) · [Veredito](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/r.md:23) [nao verificado]
+
+**Testes:** 176 passaram sem banco, incluindo os cinco alvos pedidos e o O66 em memória. Outros 34 passaram com a base de testes Django substituída em memória. Os testes com banco e a inteira ficam **[nao verificado]**. [Resultados](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/r.md:24) [nao verificado]
+
+- **Mutante K9:** retirar a guarda da precedência fez o novo teste falhar ao detectar uma gravação na célula bloqueada. [RED K9](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/r.md:33) [nao verificado]
+- **Mutante OS6:** remontar a ata na lavra fez o teste falhar ao contar duas chamadas à dispensa. [RED OS6](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/r.md:34) [nao verificado]
+
+O commit ficou pendente pela proibição explícita de `git commit` nas regras do brief. O assunto proposto e a linha `LEI-AKITA` com `padrao=juiz unico` estão no relatório. [Mensagem proposta](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/r.md:38) [nao verificado]
 
 ## 10/12 06:00 · sessao 81193bc57106 · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -206,64 +247,4 @@ Na reversão em memória, o colaborador sintético com pausa apagada e ponta sem
 
 A evidência e a linha LEI-AKITA estão no `r.md`. A entrega ficou na cópia de trabalho, conforme a proibição de commit do brief. A certificação cabe ao Code e ao opus. [Relato](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-193658/app/r.md:1) [nao verificado]
 
-## 10/12 04:45 · sessao d8b1e682f373 · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
-
-**Volta c16 bloqueada por uma decisão de lei.** Registrei a pergunta e a linha LEI-AKITA no [r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:1).
-
-Em casos sintéticos, com duas pausas fixas e só a primeira batida, o cálculo usado pela grade dá **480 min** e o do espelho dá **540 min**. Com uma pausa de 12:00 a 13:00 e entrada às 12:30, dão **300 e 330 min**. O corte precisa fixar o desconto da segunda janela sem par e o desconto dos 30 minutos de sobreposição no segundo caso. [Casos e efeito no abono](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:5)
-
-O mutante descrito troca apenas o desconto dos 60 min da janela sem par. RED-CERTO e suíte [nao verificado]. O `r.md` foi a única alteração. O HEAD segue na base devido à proibição de `git commit` no brief. [Registro da parada](/home/ronald/wt-codex-oraculo-e6-43-defeitos-190242/app/r.md:24) [nao verificado]
-
-## 10/12 04:42 · sessao 2c6a3cd95982 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-A correção c12 está na cópia, com as contas e os resultados em [app/r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:1). As sondas em memória deram **106 min trabalhados, 101 fora da janela, zero HE e zero intra** no BOB, **480 min noturnos** no motor e no oráculo, **75 min de pausa** no motor e na ata e **`trab=645.0`** no DIFF. [Contas da regra](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:9)
-
-Os oito valores da O280 conferiram com o cadastro das fixtures. O I26-A3 também passou de 300 para 240 min trabalhados pela pausa de 60 min. A pergunta sobre o atraso permanece aberta. O G03 cobra exatamente **8 h** no controle e **360 ÷ 52,5 h** no plantão assumido. [O280](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:18) · [G03](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_o10b_editar_dia_troca.py:170) [nao verificado]
-
-Os mutantes falharam em memória ao exigir a janela inteira, ignorar a pausa após o corte, bloquear a duração em par curto ou descontá-la quando excede o par, abandonar a apuração por flag ausente, ler a janela viva na ata, recompor o noturno por segmentos, desligar a pré-assinalação na O280, aplicá-la à folga do G03 ou imprimir o bruto no DIFF. [RED e mutantes](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:32)
-
-A execução nativa dos seis módulos pedidos e dos vizinhos adicionais parou na importação de `django.core`, antes da coleta. A certificação pelo Code e pelo Opus, o commit e o DIFF da competência 11 ficam **[nao verificado]**. [Execução e pendências](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:43) [nao verificado]
-
-## 10/12 04:40 · sessao 63dba1aeedfd · PAR-PELO-TURNO · construtor · origem=Code
-
-A cura ficou no bloco autorizado de `MotorBase._saida_efetiva`. A virada usa `j['dia']` para montar a meia-noite seguinte e verificar `marco_saida < virada <= saida`. [motor_calculo_v2.py:1949](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/motor_calculo_v2.py:1949)
-
-- **RED → verde → mutante:** `derivacoes_de_dia` mediu **72 → 71 → 72**. Com a cura, 54 testes passaram com `unittest` no lugar de `SimpleTestCase`, e o selo por sítio ficou com zero novos e zero obsoletos. O mutante reintroduziu `j['marco_saida'].date() <= dia < saida.date()` em memória e fez as duas catracas e o selo falharem de novo. [r.md:7](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:7) [nao verificado]
-- **Classe 19:** quatro casos passaram com o adaptador sem banco. O Noturno v4 completo e a bateria de nove casos de Gestão ficam **[nao verificado]**. A execução nativa parou na importação de `django.test`. [r.md:15](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:15)
-- **Item 8:** o teste apontado passou isolado. O módulo completo encontrou falta do executável `node`. [r.md:17](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:17) [nao verificado]
-
-O HEAD ficou na base c13 pela proibição de `git commit` no brief. A mensagem com `OBRA` e `LEI-AKITA` está no relatório para o Code. [r.md:19](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:19) [nao verificado]
-
-## 10/12 04:39 · sessao dc969479d0be · CODEX-VOLTA-CHEIO-1012-0350 · censo · origem=Code
-
-RESUMO: bloqueia 2 | proximo: ajustar os dois selos e provisionar vaga.5 antes do pouso | onde: bin/tests/test_codex_n_vagas.sh:355
-leitores:
-- **Wrapper e titular.** A abertura lê `vagas_codex` do blob de `refs/heads/main` da viva e obtém o universo pelo `codex_admissao.py --universo` ao lado do wrapper. Valida `N`, enumera os inodes, usa o JSON diagnóstico da vaga escolhida e relê `N` na M6. O titular valida `N` na abertura e no `CONFERE`, abre e conta todo o `UNIVERSO` e escolhe a menor vaga livre `<= N`. (bin/codex_pergunta.sh:556-565, bin/codex_pergunta.sh:672-710, bin/codex_pergunta.sh:744-748, bin/codex_pergunta.sh:1033-1037, bin/codex_admissao.py:64-68, bin/codex_admissao.py:194-216, bin/codex_admissao.py:224-269, bin/codex_admissao.py:270-277, bin/codex_admissao.py:310-313)
-- **Outros consumidores.** `acorda.py` lê o mesmo blob e usa `n_fora`, titular e `CONFERE`. `rc_sem_colher.py` percorre `A.UNIVERSO` e cruza JSON e flock sob `meta.lock`. O ESTADO agrupa `vagas.log` pelo `k` do evento. `pausar.sh` usa a meta-trava. O Disjuntor julga o censo de abertura e aplica a cerca de arquivos. O Stop verifica o processo de censo vivo. (bin/acorda.py:158-180, bin/rc_sem_colher.py:695-723, bin/codex_vagas_estado.py:18-57, bin/gerar_estado.py:281-286, bin/pausar.sh:23-30, bin/disjuntor.py:3346-3360, bin/disjuntor.py:4064-4070, bin/hook_stop_fila1.py:813-868)
-- **Selos que quebram com o giro.** `test_codex_n_vagas.sh` trata `5` como inválido na abertura e na M6, espera a faixa `1..4` e ancora o mutante no literal `4`. O caso `c_teto` ainda prova quatro sob `N=4`. Os demais `vaga.4` exercitam casos específicos de contagem, I/O e M6. `test_acorda.sh` copia o conf real e provisiona só `1 2 3 4`, então a admissão falha ao abrir a quinta com o universo novo. (bin/tests/test_codex_n_vagas.sh:313-336, bin/tests/test_codex_n_vagas.sh:353-356, bin/tests/test_codex_n_vagas.sh:438-446, bin/tests/test_codex_n_vagas.sh:834-838, bin/tests/test_codex_n_vagas.sh:854-861, bin/tests/test_codex_n_vagas.sh:1210, bin/tests/test_codex_n_vagas.sh:1252-1259, bin/tests/test_acorda.sh:65-71, bin/tests/test_acorda.sh:179-186, bin/codex_admissao.py:229-238)
-- **Demais selos.** O de fonte única passou com `4` e com `5` simulado em memória. O bloco de lista fechada passou e verifica os 12 caminhos e seus selos. Os casos delegados usam `N=1` e provisionam via `--universo`. As fixtures de colheita cobrem vagas específicas ou provisionam `1..9`. (bin/tests/test_teto_construtores_fonte_unica.sh:33-76, bin/tests/test_wrapper2_lista_fechada.sh:18-44, bin/tests/test_wrapper2_lista_fechada.sh:65-70, bin/tests/test_codex_pergunta.sh:114-122, bin/tests/test_codex_pergunta.sh:488, bin/tests/test_colher_rc.sh:128-144, bin/tests/test_rc_sem_colher.sh:385-391, bin/tests/test_rc_sem_colher.sh:601-611, bin/tests/test_rc_sem_colher.sh:977-981, bin/tests/test_rc_sem_colher_trava_vencida.sh:101-105)
-escritores:
-- Publicar juntos `vagas_codex=5` e `TETO_CONSTRUTORES = 5 #V:teto`. Com esse teto, a fórmula de `UNIVERSO` produz `1..5`. Os outros literais `4` relevantes estão nos dois selos acima. O pouso segue o rito de lista fechada, com opus construtor, opus final e `APROVA-DIFF`. (bin/codex_vagas.conf:1, bin/codex_admissao.py:51-55, bin/tests/test_codex_n_vagas.sh:325-356, bin/tests/test_codex_n_vagas.sh:854-861, bin/tests/test_codex_n_vagas.sh:1210, bin/tests/test_acorda.sh:71, bin/codex_pergunta.sh:297-302, app/docs/RELATO.md:1156)
-DECISOES:
-- **Provisão primeiro.** O aval fixa cinco vagas, provisão com trilha e teto total de seis. O Code provisiona `logs/vagas/vaga.5` na viva, com trilha, antes de ativar o titular novo e publicar `N=5` na `main`. Usar arquivo regular legível, de inode estável, com um único link. O wrapper publica `vaga.5.json` atomicamente na primeira admissão da vaga. Com `5` no conf e titular antigo, a abertura recusa `2 PRE_CHECK` e uma chamada antiga ainda na M6 recusa `2 REVALIDACAO`. Com titular novo e inode ausente, a abertura recusa `2 PRE_CHECK` mesmo sob `N=4`. A quinta provisionada antecipadamente fica fora do universo antigo. Com universo novo e `N=4`, ela entra na contagem se estiver presa, e a escolha segue limitada a `1..4`. (app/docs/PROMPTS.md:3645, bin/codex_pergunta.sh:189, bin/codex_pergunta.sh:377-384, bin/codex_pergunta.sh:403-427, bin/codex_pergunta.sh:556-564, bin/codex_pergunta.sh:672-680, bin/codex_pergunta.sh:709, bin/codex_pergunta.sh:744-748, bin/codex_pergunta.sh:1025-1037, bin/codex_admissao.py:54-55, bin/codex_admissao.py:71-82, bin/codex_admissao.py:203-215, bin/codex_admissao.py:233-251)
-- **Prova do giro.** Derivar a faixa inválida e a provisão de teste do universo. Provar cinco leases juntas e a sexta construtora em `75 SEM_VAGA`, com o mutante `5 → 4` impedindo a quinta. A rajada real precisa passar pelo portão de janela, `/health/` e lease legada. Execução ponta a ponta e estado da viva [nao verificado]. (bin/tests/test_codex_n_vagas.sh:104-106, bin/tests/test_codex_n_vagas.sh:325-336, bin/tests/test_codex_n_vagas.sh:353-356, bin/tests/test_codex_n_vagas.sh:854-861, bin/tests/test_codex_n_vagas.sh:1210, bin/tests/test_acorda.sh:65-71, bin/codex_pergunta.sh:702-735, bin/codex_admissao.py:51-53)
-- **`CODEX_TETO=6`.** Todos os papéis disputam `slot.1` a `slot.6` por `flock` no mesmo `LOGD`. Cinco construtores em execução deixam um slot para leitura ou censo. Com os seis tomados, a 7ª chamada de leitura espera pelo gate e por um slot. Se for construtora e as cinco leases já estiverem tomadas, recebe `75 SEM_VAGA` antes do gate. Se tiver lease e vencer o prazo esperando gate ou slot, recebe `75 ESPERA_SLOT`. (app/docs/PROMPTS.md:3645, bin/codex_pergunta.sh:143, bin/codex_pergunta.sh:167, bin/codex_pergunta.sh:694-710, bin/codex_pergunta.sh:919-969)
-perguntas de lei: 0
-
-## 10/12 04:34 · sessao 85599c9a945a · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-RESUMO: verde 30 | proximo: Code roda o selo no Django e opus verifica | onde: app/chamados/tests/test_e4c_f5_duble_conforme.py:93
-
-O 78º assert veio da obra. O `git log -p` mostra que `ae3a328a5` acrescentou a checagem de replanejamento na linha 398 da c8. O contador do selo deu 72 no merge-base com `main`, 77 no pai da c8 e 78 na c8. [Prova Git e comandos](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:5)
-
-O docstring define o selo dos asserts dos harnesses migrados, e o teste compara a contagem da AST com `ASSERTS_MAIN`. Movi a checagem para o módulo sem banco da guarda, reaproveitando o cenário de entrega após a reversão. O módulo selado voltou a 77 e o registro segue em 77. [Contrato do selo](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/chamados/tests/test_e4c_f5_duble_conforme.py:1) · [Teste da guarda](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/chamados/tests/test_e4_backfill_guarda_competencia.py:177) [nao verificado]
-
-```sh
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v chamados.tests.test_e4b_c4v7_memoria chamados.tests.test_e4_backfill_guarda_competencia
-```
-
-- **30 testes passaram, rc 0.** O selo de contagem passou em memória com a c9. Acrescentar `assert True` ao módulo selado deu `78 != 77`. Remover `self.assertGreater(corte, 0)` deu `76 != 77`. [Execuções](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:23) [nao verificado]
-- **RED da checagem movida.** Remover o veto sob a trava ou trocar `if guardada:` por `if False:` fez o dia entrar no replanejamento. Nas duas execuções, o teste falhou no assert da lista vazia. [RED e mutante](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:25) [nao verificado]
-- **Módulo completo do dublê [nao verificado].** O import parou por falta de `django.test`. O commit ficou pendente pela proibição expressa do brief e pelo acesso somente de leitura aos metadados Git. A mensagem com `OBRA:` e `LEI-AKITA:` está no relato. [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:26) [nao verificado]
-
-_11280 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11285 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
