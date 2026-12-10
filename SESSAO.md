@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 10/12/2026 03:31:19.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1699.9 MB). Acoes na janela: **99**.
+**Medido em 10/12/2026 03:39:16.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1700.0 MB). Acoes na janela: **101**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 03:38:49 | Bash | Espera única pelo próximo rc a colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo r=$r; date +%H:%M; [ $r  ...` |
+| 03:38:26 | Bash | Colher a espera, o juiz e os rcs do o9 | `cd /home/ronald/saas-hasner; echo "== espera"; tail -3 /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/bghqmfuk7.output; echo "== juiz"; python3 bin/rc_sem_colher.py 2>&1 \| head -8; echo "juiz=${PIPESTATUS[0]}"; D=logs/AVAL-CONFERIDO-NO-CENSO-0712-1345/construtor_o9; for f in $D/*.rc; do echo "$(basename $f): $(cat $f)"; done; tail -3 $D/progresso.txt \| cut - ...` |
 | 03:31:10 | Bash | Espera única pelo próximo rc a colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo r=$r; date +%H:%M; [ $r  ...` |
 | 03:31:06 | Bash | Marcar a colheita no RELATO e commitar | `cd /home/ronald/saas-hasner; H=$(date +%H:%M); export H; python3 - <<'PY' import os H=os.environ['H']; p='app/docs/RELATO.md'; s=open(p).read() A='- 14:36 aval CERCA-DO-DEV-0612-1435 recebido\n'; assert s.count(A)==1 s=s.replace(A, A+f"- {H} colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 construtor_o9/test_disjuntor.rc (03:30 rc=124): selo com MemoryMax=3G travou 900 s no mesmo ponto do OOM (fase de mu ...` |
 | 03:31:01 | SendMessage |  | `-` |
