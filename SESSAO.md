@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 10/12/2026 05:49:02.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1730.8 MB). Acoes na janela: **371**.
+**Medido em 10/12/2026 05:54:56.** Transcript: `5337e17f-eea4-4a20-bdaf-df9d13c1e5be.jsonl` (1730.9 MB). Acoes na janela: **373**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 05:53:31 | Bash | Espera única pelo juiz de rc | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo r=$r; date +%H:%M; [ $r  ...` |
+| 05:53:26 | Bash | Colher saída da espera e juiz | `cd /home/ronald/saas-hasner; cat /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/b88zioxis.output; python3 bin/rc_sem_colher.py; date +%H:%M` |
 | 05:48:23 | Bash | Espera única pelo juiz de rc | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; echo r=$r; date +%H:%M; [ $r  ...` |
 | 05:48:19 | Bash | Ver estado de CADEIA e ACORDA | `cd /home/ronald/saas-hasner; for o in $(ls -d logs/*CADEIA* logs/ACORDA* 2>/dev/null); do echo "== $o"; tail -n 2 $o/PROXIMO.md 2>/dev/null \| cut -c1-220; done` |
 | 05:48:14 | Bash | Registrar colheita no RELATO e commitar | `cd /home/ronald/saas-hasner; test -e .git/MERGE_HEAD && exit 1; H=$(date +%H:%M); python3 - "$H" <<'EOF' import sys h=sys.argv[1] p='app/docs/RELATO.md'; s=open(p,encoding='utf-8').read() a='; L-032/L-093 (LEIS.md:80,111) lidas, nao decidem pontualidade nem dia em aberto;' assert s.count(a)==1 s=s.replace(a,'; (c) v3 F2 dia unico: B6 21:00-03:00 sem janela, duracao 60 (o caso ESCREVE "60, o defaul ...` |
