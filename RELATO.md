@@ -1233,6 +1233,7 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 16:11 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c18/r.rc (16:09 rc=0): 4 bloqueios do verif_c17 curados, RED 4 casos na base + 6 mutantes mordem, 160 testes em memoria OK -> commit d39083512 na wt -> inteira_c18
 - 16:14 aval PONTUALIDADE-DIA-DO-TURNO-1012-1612 recebido. DESPACHO PONTUALIDADE-1612: construcao dos 5 sitios da pontualidade (:2441-2442 :2482 :2507 :2590 :2599 c30) + RED + efeito :2599 -> Codex construtor_c32 | conferencia do resultado -> verificador depois da inteira
 - 16:14 PRE-APROVADO (a): inteira_c30 da INTERVALO cancelada na pista (job 1210154458_8d89b4d5), superada pela c32; wt devolvida ao HEAD 8d89b4d5d (docstring c31 guardada em construtor_c31/diff_docstring_c31.patch)
+- 16:19 colhido PAR-PELO-TURNO inteira_c21/r.rc (16:16 rc=1): Ran 19832 failures=9 errors=2; base so Fatia2; 10 da obra (RED7 x2, B_I28, mypy, CATRACA turno_do_par, par_pelo_turno pontas 288, selos ata e c9 privado, heranca_vao, flip_auto) -> construtor_c22
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)

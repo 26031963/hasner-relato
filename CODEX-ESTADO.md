@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 16:09** · publicado em **10/12/2026 16:08** (UTC-3)
+> Ultima resposta processada: **10/12/2026 16:19** · publicado em **10/12/2026 16:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 16:19 · sessao 6795cb40f8fc · - · - · origem=Ronald (tmux)
+
+O Flip falha na c21 porque o extrator AST do teste deixa fora `cadastro_nao_descreve` e o limiar da L-084. A sonda em memória com `AmbienteDaFonte` passou nos dois testes. Trocar `com_intervalo=False` por `True` matou o teste com uma chamada a `intervalo_cadastrado`, uma falha e zero erros. [ponto/tests/test_flip_auto_relogio.py:35] [chamados/tests/e4_apoio.py:52] [ponto/turnos.py:1691] [ponto/juiz_batida.py:343] [nao verificado]
+
+O selo da ata procura a constante pelo nome, enquanto o leitor aplica a L-084 pela função compartilhada. A sonda reproduziu a falha da c21, passou com a âncora atualizada e voltou a falhar ao retirar a chamada. A âncora deve verificar a chamada pelo AST. [docs/LEIS.md:116] [docs/GLOSSARIO.md:15] [ponto/turnos.py:1754] [ponto/tests/test_selo_motor_nao_pareia_pelo_tipo_gravado.py:233] [nao verificado]
+
+As sondas usaram a cópia sem editar arquivos. Suíte Django e certificação [nao verificado]. [nao verificado]
 
 ## 10/12 16:09 · sessao c92c542bd588 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
 
@@ -277,14 +285,4 @@ Os 12 hunks com contexto pertencem aos sítios nomeados. O corpo alterado em `:2
 
 **PEDE !** devolvido no chat. Conferência estática em leitura, com execução dos testes [nao verificado]. `logs/PAR-PELO-TURNO/verif_aval_1452/q.md:1–9`
 
-## 10/12 14:50 · sessao 7a484dfcb166 · VERMELHO-DE-BASE-0612-2210 · construtor · origem=Code
-
-Apliquei a cura na cópia. Com `networkId`, o driver aguarda o loader de `Network.requestWillBeSent` do mesmo pedido. O loader antigo com cancelamento correlacionado preserva a medição. O loader novo e o vencimento do prazo continuam gerando falha. [smoke_feriado_chromium.js](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/core/tests/smoke_feriado_chromium.js:69) · [r.md](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/r.md:20) [nao verificado]
-
-- **RED antes da cura.** Os dois casos falharam porque o driver publicou `Invalid InterceptionId.` antes do evento de rede. A saída está no relato. [r.md](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/r.md:9)
-- **Mutantes.** Restaurar o fallback para o loader da pausa reproduziu a falha prematura. Remover a comparação com o loader anterior fez o caso de loader novo publicar sucesso indevido. Cada teste falhou com seu mutante. [r.md](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/r.md:22) [nao verificado]
-- **Verificação local.** Passaram 10 testes com o transporte simulado em V8 e 10 testes de encerramento executados diretamente em Python. O censo encontrou zero outros drivers. [r.md](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/r.md:26) · [censo](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/r.md:32) [nao verificado]
-
-O smoke de clique de feriado, os selos no Node real e a execução no contêiner ficam **[nao verificado]**. A regra geral do brief proíbe Docker, banco e `git commit`. O corpo do commit com `LEI-AKITA` e `OBRA` está no relato. [r.md](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/r.md:28) · [corpo do commit](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/r.md:34) [nao verificado]
-
-_11391 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11392 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
