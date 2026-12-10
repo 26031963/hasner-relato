@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 13:47** · publicado em **10/12/2026 13:48** (UTC-3)
+> Ultima resposta processada: **10/12/2026 13:52** · publicado em **10/12/2026 13:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 13:52 · sessao 0a588d6bfa12 · PAR-PELO-TURNO · leitura · origem=Code
+
+RESUMO: bloqueia 4 | proximo: encerrar a leitura | onde: app/ponto/motor_calculo_v2.py:2605
+LEI-AKITA: origem=n/a, testemunha=git show, RED=n/a, quem-mais-le=n/a, juizes novos=0, padrao=n/a (medida)
+
+**Os dois pedidos estão fora dos sítios dos avais listados.** São quatro trechos distintos: os dois pedidos e três hunks fora, com o leitor mensal contado uma vez. As linhas abaixo são da base `0ebeb40bd`, salvo indicação de outra árvore. `app/docs/PROMPTS.md:3647`, `app/docs/PROMPTS.md:3660`, `app/ponto/motor_calculo_v2.py:2605`, `app/ponto/motor_calculo_v2.py:2656`, `app/ponto/motor_calculo_v2.py:1936`, `app/ponto/motor_calculo_v2.py:3576`, `app/ponto/motor_calculo_v2.py:3637`.
+
+1. **Passar os turnos julgados à guarda da ata — sítio novo.** Em `MotorBase.calcular_mes`, `:2616` do c18 corresponde a `:2605` da base, onde começa o bloco que entrega o mapa à montagem (`:2605–2609`). A publicação em `:2667` do c18 corresponde a `:2656` da base. O pedido incide no escritor em `calcular_mes`. O sítio liberado em `:732` é o leitor em `_periodos_pelo_marco`, e `:578` fica em `_periodos_via_autoridade`. `app/ponto/motor_calculo_v2.py:2518`, `app/ponto/motor_calculo_v2.py:2605`, `app/ponto/motor_calculo_v2.py:2656`, `app/ponto/motor_calculo_v2.py:732`, `app/ponto/motor_calculo_v2.py:578`.
+2. **Migrar o leitor mensal do Comercial — sítio novo.** Em `MotorComercial.calcular_mes`, `:3671` do c18 é uma inserção após `:3637` da base. O filtro entra após `:3641`. A referência a `:3672` confere no c17 (`39ae0248d`). Na base `0ebeb40bd`, `:3672` é `ultimo.alertas.append(...)`. O sítio liberado em `:3564` pertence a `MotorComercial.calcular_periodo`, no ramo de feriado. `app/ponto/motor_calculo_v2.py:3672` (`39ae0248d`), `app/ponto/motor_calculo_v2.py:3602`, `app/ponto/motor_calculo_v2.py:3637`, `app/ponto/motor_calculo_v2.py:3641`, `app/ponto/motor_calculo_v2.py:3672`, `app/ponto/motor_calculo_v2.py:3564` (base).
+
+**Diff do motor, hunk a hunk**
+
+| Hunk na base | Linhas alteradas ou âncora da inserção | Sítio nos avais listados |
+|---|---|---|
+| `-575,7` | `app/ponto/motor_calculo_v2.py:578` | SEIS `:578`, montagem via autoridade |
+| `-730,6` | Após `app/ponto/motor_calculo_v2.py:732` | SEIS `:732`, guarda da ata |
+| `-1933,17` | `app/ponto/motor_calculo_v2.py:1936–1943` e `:1945–1946` | **FORA** — `MotorBase._saida_efetiva` |
+| `-2181,7` | `app/ponto/motor_calculo_v2.py:2184` | QUATRO `:2184`, constante da L-084 |
+| `-2196,10` | `app/ponto/motor_calculo_v2.py:2199–2202` | QUATRO `:2186`, corpo de `_cadastro_nao_descreve` |
+| `-3118,6` | Após `app/ponto/motor_calculo_v2.py:3120` | SEIS `:3120`, guarda antes da dobra no 12x36 |
+| `-3369,10` | Antes de `app/ponto/motor_calculo_v2.py:3372` e após `:3375` | SEIS `:3372–3377`, HE diária do Partido |
+| `-3446,16` | `app/ponto/motor_calculo_v2.py:3449–3452`, `:3454–3455` e `:3458` | SEIS `:3449–3470`, soma semanal do Partido |
+| `-3463,11` | `app/ponto/motor_calculo_v2.py:3466–3470` | SEIS `:3449–3470`, seleção do último período elegível |
+| `-3561,6` | Antes de `app/ponto/motor_calculo_v2.py:3564` | SEIS `:3564`, guarda de feriado por período |
+| `-3574,6` | Após `app/ponto/motor_calculo_v2.py:3576` | **FORA** — segunda leitura de C9, no ramo de HE normal por período |
+| `-3634,11` | Após `app/ponto/motor_calculo_v2.py:3636`, `:3637` e `:3641` | **FORA** — leitor mensal do Comercial, o mesmo do pedido 2 |
+
+As marcações **SEIS** indicam coincidência de sítio. A condição de juiz único segue pendente no c18: o escritor ainda monta `_pares_c9` a partir de `turnos_via_autoridade`, e a guarda ainda lê esse índice. O **FORA** da tabela se refere aos dois avais da pergunta. A base também registra avais anteriores para a classe 19 e para o Comercial. `app/docs/PROMPTS.md:3647`, `app/docs/PROMPTS.md:3658`, `app/ponto/motor_calculo_v2.py:580` e `:739` (c18), `app/docs/PROMPTS.md:3612`, `app/docs/PROMPTS.md:3632`.
 
 ## 10/12 13:47 · sessao 836521ac5614 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -339,26 +368,4 @@ Entreguei a c13 com as quatro correções do laudo e a revalidação da guarda a
 
 A execução ampliada encontrou um erro de ambiente por falta de `django.db`. ORM, PostgreSQL e produção [nao verificado]. A certificação segue com Code e opus. [Limites da execução](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:112)
 
-## 10/12 12:35 · sessao 6680ff11da0b · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: bloqueia 6 | proximo: alinhar grade e HE ao desconto do motor, corrigir o noturno e cobrir o dia sem janela no partido | onde: app/escala/utils.py:1756
-
-A c24 corrige o leitor compartilhado da ata e do motor no caso central. Na sonda em memória, o DNA antigo com bordas passou de **0 para 60**, o DNA de duração com grade passou de **90 para 60 na ata**, e o zero explícito permaneceu em **0**. A c24 remove a consulta paralela ao template pela ata. A íntegra do `verif_c23` está [nao verificado]. A correspondência dos quatro pontos abaixo segue o anexo do construtor. `app/ponto/juiz_batida.py:128`, `app/ponto/juiz_batida.py:372`, `app/ponto/motor_calculo_v2.py:2136`.
-
-1. **Célula, espelho e folha ainda divergem.** Para 19h–07h com 60 por duração, o motor elegível apura 660. A grade soma os segmentos entre marcos e entrega 720 de previsto. Também calcula o realizado sem passar o desconto por par. O cartório grava esses números, o leitor da célula os prefere e o fechamento os usa em `minutos_previstos` e `minutos_realizados`. Isso alcança atas novas. O realizado do espelho recebe o carimbo por duração, mas exclui os carimbos com janelas e pode subtrair só a primeira pausa fixa. Há também desconto duplo na interseção de janelas sobrepostas, caso cheguem ao motor. Duas janelas de 60 com 30 de sobreposição somam 120 no trabalhado, embora cubram 90. Ocorrência em produção [nao verificado]. `app/escala/utils.py:1756`, `app/escala/utils.py:2182`, `app/ponto/services/cartorio.py:768`, `app/escala/services/leitor_celula.py:527`, `app/ponto/services/fechamento.py:1293`, `app/ponto/services/fechamento.py:1306`, `app/ponto/services/espelho.py:276`, `app/escala/models.py:1174`, `app/ponto/motor_calculo_v2.py:2158`, `app/ponto/motor_calculo_v2.py:2257`.
-
-   O **PDF** exibe `pago_h` e rubricas de `DiaPago`. O **TXT** novo usa a apuração do fechamento e converte `horas_noturnas` em adicional. Essas duas portas propagam os valores apurados sem uma segunda subtração da pausa. O pago lavrado soma os minutos do motor, enquanto os campos de grade do mensal seguem o caminho acima. `app/relatorios/pdf_espelho.py:598`, `app/relatorios/pdf_espelho.py:606`, `app/ponto/services/espelho.py:832`, `app/ponto/services/dia_pago.py:202`, `app/folha/views.py:182`, `app/folha/views.py:237`, `app/folha/export.py:461`.
-
-2. **Previsto e HE ainda têm leitores que ignoram a duração.** Sem célula, a sonda de 19h–07h devolveu **720 de previsto e 0 de desconto embutido**, embora o leitor usado pelo motor devolva 60 para o tipo em modo duração. Mesmo com célula, o comercial mensal recompõe o limite pelos marcos e só tira pausa com `hii/hfi`. Com recorte de HE desativado, horário 08h–17h, batidas 08h–18h e pausa de 60, a leitura do código dá **540 trabalhados, limite 540 e HE zero** no comercial. O previsto líquido é 480 e o oráculo calcula 60 de HE. `app/escala/utils.py:2371`, `app/escala/utils.py:2378`, `app/ponto/motor_calculo_v2.py:2136`, `app/ponto/motor_calculo_v2.py:3740`, `app/ponto/motor_calculo_v2.py:3810`, `app/ponto/calculador/alimentacao.py:609`, `app/ponto/calculador/regras.py:873`.
-
-3. **A correção do noturno é parcial.** Nos dois motores, `_fim_da_medida_noturna` altera apenas a saída passada ao escritor do adicional. Trabalhado e base da HE já estão gravados, e o split da HE usa a saída do período ou seu marco próprio. Em memória, 22h–05h com desconto de 60 deu **360** noturnos. O par curto 22h–02h deu **180**, zero declarado manteve **420** em 22h–05h e a janela fixa 01h–02h em 19h–07h deu **360**, tanto pré-assinalada quanto com `intervalos_do_motor` de pausa batida. `app/ponto/motor_calculo_v2.py:1120`, `app/ponto/motor_calculo_v2.py:1135`, `app/ponto/motor_calculo_v2.py:2169`, `app/ponto/motor_calculo_v2.py:3200`, `app/ponto/motor_calculo_v2.py:3666`.
-
-   No par misto 21h45–05h, restam **375 trabalhados**, mas o motor conserva **420 noturnos**. A posição da pausa pode ser desconhecida, porém pelo menos 45 min têm de sair do noturno. A igualdade exata também falhou em memória para 22h00min01s–04h59min59s, um par inteiramente noturno. E `reler(..., cct=...)` volta a medir o par bruto com janelas vazias, recolocando os **420** no caso inteiro que o motor havia baixado para **360**. A porta `rubricas_por_dia` conserva o carimbo, portanto a falha é específica da outra releitura. `app/ponto/motor_calculo_v2.py:2173`, `app/ponto/calculador/periodo.py:776`, `app/ponto/calculador/alimentacao.py:173`, `app/ponto/calculador/regras.py:713`.
-
-4. **Turno partido bloqueia quando o dia cai na regra de duração.** O vão fixo cadastrado acima de 2 h, enquanto janela efetiva do dia, fica em fila para o item específico de duração sem janela. A lacuna desta obra aparece quando o **template** tem esse vão e define o roteamento, mas o **DNA do dia** tem só as bordas e declara 60 por duração. Exemplo de código: template 08h–18h com janela 11h–14h, DNA antigo só com 08h/18h e par único. O leitor declara 60 e o partido mantém **600**, em vez de **540**. Incidência na frota [nao verificado]. `app/ponto/juiz_batida.py:135`, `app/escala/servico_jornada.py:159`, `app/ponto/motor_calculo_v2.py:4077`, `app/ponto/motor_calculo_v2.py:4110`, `app/ponto/motor_calculo_v2.py:3304`.
-
-5. **RED-CERTO e inteira pendentes.** Para `:119`, a sonda do leitor confirmou o RED da regra na c22. Para `:162`, a c22 mede 420 noturnos onde se cobram 360. Na main, pelo diff fornecido, a asserção de **360 trabalhados e 60 descontados** vem antes da asserção de noturno e já deve cair pela ausência da pré-assinalação. RED executado na main e GREEN Django na c24 [nao verificado]. O I26-A2 ainda cobra 640/60 com pontualidade zero e é idêntico na c22 e na c24. Há uma contradição concreta na inteira: outro teste exige **720 previstos** para o mesmo formato de DNA antigo, mas o leitor c24 devolve **660**, antes de o teste chamar o motor. A hipótese de um único vermelho herdado fica [nao verificado]. `app/ponto/tests/test_noturno_desconta_intervalo.py:153`, `app/ponto/tests/test_noturno_desconta_intervalo.py:179`, `app/ponto/tests/test_noturno_desconta_intervalo.py:181`, `app/ponto/tests/test_o280_bateria_da_lei.py:5669`, `app/ponto/tests/test_he_intra_dobrada.py:126`, `app/ponto/tests/test_he_intra_dobrada.py:131`, `app/escala/utils.py:2371`.
-
-6. **Exportada protegida no código, igualdade de dados [nao verificado].** O download histórico serve `ExportacaoDominio.conteudo`. Para empresas com 09/2026 guardada, a leitura padrão devolve o mensal gravado e o recálculo barra a escrita. As portas de fechamento e TXT são idênticas entre c22 e c24. O anexo traz a sonda, sem as linhas `C24_EXPORT` que comprovariam a igualdade do TXT vigente e remontado, de `FechamentoMensal` e de `DiaPago`. `app/folha/views.py:536`, `app/folha/views.py:549`, `app/ponto/services/fechamento.py:39`, `app/ponto/services/fechamento.py:766`, `app/ponto/services/fechamento.py:1085`.
-
-_11363 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11364 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
