@@ -1,7 +1,55 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 10:52** · publicado em **10/12/2026 10:56** (UTC-3)
+> Ultima resposta processada: **10/12/2026 11:25** · publicado em **10/12/2026 11:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 11:25 · sessao 5351bfd4060c · - · - · origem=Ronald (tmux)
+
+O mapa verificou dois usos diretos de 44 h no motor. O `MotorComercial` usa 2.640 minutos no banco semanal, com proporção baseada nos dias de trabalho do vínculo. Seu limite de HE é diário e vem dos marcos. O `MotorTurnoPartido` usa 2.640 minutos quando recebe `semanal_44`. A fábrica usada pelo fechamento resolve `relogio` ou `legais`, e o censo textual só achou quem passa `semanal_44` explicitamente nos testes. `app/ponto/motor_calculo_v2.py:3405-3476,3493,3676-3749`, `app/core/regua_cct.py:39-54,374-379,428-459`, `app/docs/RELATO-ARQUIVO.md:32159`.
+
+Banco, HE semanal e DSR usam seg–dom. O fechamento monta um motor por fatia de vigência, resolve a régua pelo primeiro dia da fatia e soma os DSRs e bancos parciais. Cortar o vínculo no dia 16 pode contar a mesma semana duas vezes para DSR e comparar cada trecho contra 2.640 no ramo de HE semanal. A instância que calcula banco também pode consultar dias fora da sua vigência. `app/ponto/motor_calculo_v2.py:2875-2949,3446-3476,3725-3749,3758-3798`, `app/ponto/services/fechamento.py:120-124,278-284,413-433,935-952`, `app/escala/models.py:1080-1107`.
+
+O previsto mensal do 12x36 soma os minutos previstos na grade, incluindo dias de trabalho e de ausência. O previsto diário vem dos marcos e das pausas do vínculo. A HE é calculada pelo previsto do plantão. Quinze plantões de 12 h com uma hora de pausa somam 165 h líquidas, enquanto dezesseis somam 176 h. A alternância dá média semanal bruta de 42 h em duas semanas, mas 48 h e 36 h por semana seg–dom. A cl. 38-d de Londrina só comprova a duração da hora noturna do 12x36. A cl. 3 citada fixa pisos para a jornada legal. Um divisor salarial próprio [nao verificado]. `app/ponto/services/fechamento.py:1253-1265,1288-1309,1328-1331`, `app/escala/utils.py:2397-2415,2432,2446-2461`, `app/escala/models.py:1282-1306`, `app/ponto/motor_calculo_v2.py:3134-3167`, `app/core/regua_cct.py:127-149`.
+
+O DSR usa faltas nos dias obrigatórios e, nas semanas elegíveis, divide HE sem dobra de feriado pelos dias trabalhados e multiplica pelos dias restantes no recorte. Comercial recalcula o reflexo depois de apurar HE. Partido fecha o DSR no `super()` antes de gravar HE e retorna sem nova passada. O TXT importa HE e adicional e deixa o reflexo para o Domínio. A falta decidida no fechamento vem de `Ausencia.minutos`, preenchido a partir do previsto quando a falta aprovada ainda tem zero. A exportação rateia o total registrado igualmente pelos dias do registro para a lavra e envia contagem e datas na 8792. `app/ponto/motor_calculo_v2.py:2859-2949,3189-3220,3438-3481,3751-3798`, `app/folha/export.py:113-143,215-220,467-474`, `app/ponto/models.py:881-900`, `app/ponto/services/fechamento.py:1123-1138,1242`.
+
+O divisor 220 é texto e padrão de configuração arquivada, com leitura de exibição e recusa do POST. A ocorrência 440 em teste é o resultado de marcos cadastrados com 500 minutos brutos e 60 de pausa. `app/core/views_config.py:458-466,482-507`, `app/core/configuracao_efeito.py:39-51`, `app/templates/core/manual.html:127,131,356`, `app/templates/core/glossario.html:95,107,129`, `app/ponto/tests/test_bob_dia_pago_se_contradiz.py:61-76,242-244`.
+
+O Natal pertence à competência 01/2027 com corte dia 21. Seu dia é o início resolvido do plantão, o 12x36 simples admite HE normal do próprio plantão, e a dobra convencional depende do campo cadastrado. No ramo `semanal_44`, a soma exclui a data sempre que `eh_feriado` responde verdadeiro. O corte sobre tolerância semanal já foi registrado por dia antes da reconciliação e o código ainda usa `10×dias`. `app/ponto/janelas.py:22-45,48-75`, `app/core/views_config.py:122`, `app/ponto/motor_calculo_v2.py:1017-1037,3134-3167,3454-3465`, `app/core/regua_cct.py:473-479`, `app/docs/RELATO.md:1128-1130`.
+
+## 10/12 11:24 · sessao a4681836119e · INTERVALO-PRE-ASSINALADO-CONTRATO · sonda · origem=Code
+
+RESUMO: achado | proximo: encaminhar o tipo 471 para revisão cadastral pelo admin [nao verificado] | onde: app/docs/PROMPTS.md:3651
+
+Tabela **TIPOS** da saída raspada fornecida para 10/12/2026. Reexecução na sombra [nao verificado].
+
+| tipo_pk | codigo | descricao | inicio_fim | span_min | trabalho_com_60_min | horarios_por_dia_preenchido | colabs_vigentes |
+|---:|---|---|---|---:|---:|---|---:|
+| 471 | `72` | busines2 | 07:30-13:30 | 360 | 300 | `false` | 1 |
+
+**Totais da saída fornecida:** `n_tipos = 1`, `n_colabs = 1` [nao verificado].
+
+Universo solicitado: tipos com vínculo vigente em 10/12/2026 e `intervalo_duracao_min = 60`. Campos em `app/escala/models.py:875` e `app/escala/models.py:110`.  
+Recorte solicitado: sem janela fixa nem intervalo declarado em `horarios_por_dia`, com `span_min − 60 ≤ 360 min` [nao verificado].  
+Limite: `horarios_por_dia_preenchido` só marca se o campo está preenchido. O conteúdo de cada dia fica sem leitura [nao verificado].
+
+## 10/12 11:24 · sessao 7d7f1d355e58 · - · - · origem=Ronald (tmux)
+
+- O divisor 220 aparece como parâmetro arquivado e em textos da interface. A tela lê `ParametroSistema.valor` ou exibe 220, recusa POST e informa que o Domínio aplica o divisor. O glossário também cita 180 para 36 h e 220 h no piso de Londrina de 2025. [app/core/views_config.py:458–507; app/core/configuracao_efeito.py:41–61; app/templates/core/manual.html:127–131,356–357; app/templates/core/glossario.html:94–108,127–130]
+- O TXT emite quantidades de HE, feriado, adicional noturno e falta parcial. O Domínio calcula o reflexo de DSR a partir de HE e adicional noturno. A falta integral 8792 usa quantidade de dias e suas datas, a partir das ausências decididas. O sistema grava contagem de semanas DSR e horas de reflexo, estas também na linha de ajuste do `DiaPago`. [app/folha/export.py:169–185,215–221,453–475,836–848; app/ponto/services/fechamento.py:1346–1349; app/ponto/services/dia_pago.py:381–387; app/docs/FILA.md:53–58]
+- O previsto da competência soma minutos dos dias de trabalho e ausência da grade soberana. `Motor12x36` calcula HE por plantão e herda a apuração de `MotorBase`; um divisor mensal de 220 no 12x36 ficou [nao verificado]. Com corte 21, 30 dias e alternância sem exceções, a competência 12 tem 15 plantões. Se forem 720 min brutos com 60 min de pausa por plantão, são 180 h brutas e 165 h líquidas. Em dezembro civil há 15 ou 16 plantões conforme a fase, ou 165/176 h líquidas nesse exemplo. [app/ponto/janelas.py:22–33; app/escala/models.py:824–829,948–954; app/folha/export.py:1203–1235; app/ponto/motor_calculo_v2.py:3024–3189]
+- A CCT de Londrina PR000251/2026, com vigência de 01/02/2026 a 31/01/2028, dá hora noturna de 60 min no 12x36 e preserva o adicional de 20%. O lastro também menciona piso para jornada legal na cláusula 3 e janela 22h–05h na cláusula 10. Jornada semanal ou divisor convencional próprio e precedência sobre a EC ficaram [nao verificado]. A CCT é escolhida por regime da empresa, `AplicacaoConvencao`, praça do vínculo e vigência do sindicato. [app/core/regua_cct.py:127–150,231–275,321–380; .claude/skills/cct-vigilantes-londrina/SKILL.md:11–37]
+- `semanal_44` é opção do motor e é consumida apenas pelo turno partido. O piso usa `relogio` e a CCT resolvida força `legais`. Chamadores explícitos encontrados são de teste. A fábrica produtiva escolhe a régua na data inicial da fatia. Cortar uma semana em duas fatias sem nova composição pode repetir a contagem do mesmo DSR, pois cada fatia apura semana e o mensal soma os contadores. [app/core/regua_cct.py:39–54,374–380,428–459; app/ponto/motor_calculo_v2.py:841–847,2875–2949,3405–3409,3446–3476; app/ponto/tests/test_regua_excedente.py:75–105; app/ponto/services/fechamento.py:120–124,341–348,409–433,935–951]
+- Com corte 21, 25/12 fica em 01/2027. A bateria fixa Natal no plantão 12x36 previsto sem cláusula de dobra com 660 min previstos e trabalhados, sem dobra. A jornada iniciada em 24/12 pertence à véspera pela L-085. A possibilidade de cláusula convencional de 420 min de dobra pelas horas civis de 25/12 já está em aberto no CMP-07. [app/ponto/janelas.py:22–45,48–69; app/folha/tests/test_inventario_competencia.py:270–303; app/docs/LEIS.md:117–118; app/docs/FILA.md:31–33]
+- O texto do parecer C8 ficou [nao verificado]. A menção ligada a esta obra aparece no aval e no backlog. [app/docs/PROMPTS.md:3650; app/docs/BACKLOG.md:1997]
+
+## 10/12 11:24 · sessao 084e6c273111 · - · - · origem=Ronald (tmux)
+
+- A referência semanal nasce em duas constantes do motor. `44 * 60` alimenta o banco comercial e `2640.0` o ramo explícito de HE semanal do turno partido. O piso usa `relogio`, a CCT ativa injeta `legais` e a busca de chamadores produtivos não encontrou quem passe `semanal_44`. `app/ponto/motor_calculo_v2.py:3405-3409,3446-3476,3493,3717-3749` `app/core/regua_cct.py:40,374-379,428-459`
+- `TipoEscala` guarda marcos e minutos diários. Wizard, admin, cópia e derivação escrevem o template. `EscalaColaborador` guarda vigência e FK e pode trocar o template na data. A célula geradora válida e a vigência alimentam o juiz diário. Sindicato guarda vigência convencional. Empresa guarda regime e já tem um exemplo de vigência de outra política em `janela_he_desde`. Candidatas para a referência são a política trabalhista vigente para o geral, o vínculo para o contratual e a aplicação da CCT para exceção comprovada. `app/escala/models.py:49-56,135-144,198-211,871-877` `app/escala/services/cadastro_tipo.py:271-309,376-407,425-448` `app/colaboradores/services/vinculo.py:53-55,261-301,972-989,1110-1124` `app/escala/alimentacao.py:240-298` `app/core/models.py:34-74,119-170` `app/colaboradores/models.py:117-122,146-157`
+- O previsto mensal 12x36 soma os minutos dos dias de trabalho e ausência da grade. O divisor 220 da configuração é somente leitura e o Domínio valoriza as referências exportadas. A CCT localizada trata da duração da hora noturna 12x36 e do adicional. Divisor convencional superior permanece [nao verificado]. `app/ponto/services/fechamento.py:1251-1265,1288-1294,1328-1331` `app/folha/export.py:1147-1152,1167-1173,1203-1234` `app/core/views_config.py:458-466,483-507` `app/core/configuracao_efeito.py:41-60` `app/core/regua_cct.py:129-150` `app/docs/RELATO.md:3954`
+- O desenho da sonda usa transação `READ ONLY`, a autoridade de vínculo em lote, o seletor `get_motor_cct` e conjuntos de pessoas na memória para imprimir apenas contagens. Dezembro civil e competência 12 são recortes distintos. Com corte 21, o Natal entra na competência 01/2027. `bin/sonda_leitura.sh:235-240` `app/config/settings/sombra.py:29,47-60` `app/escala/alimentacao.py:346-370` `app/ponto/services/fechamento.py:935-952` `app/ponto/janelas.py:22-45,48-69`
+- A volta C8 documenta o achado FOL-14, aviso ao DP e preservação do TXT anterior. O parecer integral permanece [nao verificado]. `app/docs/FILA.md:11,22` `app/docs/RELATO.md:7869,7873`
 
 ## 10/12 10:52 · sessao 385bdacad02a · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -367,416 +415,4 @@ O primeiro número da Pauta agora vem do TXT vigente e o RED verifica 8 → 10 �
 
 Os quatro módulos sem banco executados passaram, 26 casos. Suíte inteira, produção e identidade Git da cópia [nao verificado]. [nao verificado]
 
-## 10/12 08:34 · sessao fb4470f3b2c1 · VERMELHO-DE-BASE-0612-2210 · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: Code roda a matriz 10/12, 13/12 e 21/12 com recibos RELOGIO | onde: app/ponto/tests/test_a2_precedencia.py:46
-
-LEI-AKITA: origem=anexo_tri.md item 4.1, testemunha=app/ponto/tests/test_a2_precedencia.py:60, RED=n/a (instrumento com zero testes novos), quem-mais-le=Code e Opus verificador, juizes novos=0, padrao=n/a (instrumento) [nao verificado]
-
-**Arquivo mudado** — somente [app/ponto/tests/test_a2_precedencia.py:37](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/ponto/tests/test_a2_precedencia.py:37). O conteúdo do `r.md` segue nesta resposta.
-
-- `grep -c '_INSTANTE_MEDIDA = ' ponto/tests/test_a2_precedencia.py` retornou `1`. A string completa `2026-12-10 12:00:00` também aparece uma vez. [test_a2_precedencia.py:46](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/ponto/tests/test_a2_precedencia.py:46)
-- `git diff --check` passou. A comparação por AST com `63d60c953` confirmou que, retiradas as sondas, os 40 testes têm os mesmos corpos, docstrings, asserções e congelamentos. A sonda ocupa a primeira instrução executável de cada teste. [test_a2_precedencia.py:134](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/ponto/tests/test_a2_precedencia.py:134)
-- A suite e os horários observados nas três datas estão [nao verificado]. O Python disponível na cópia não encontrou `freezegun`, declarado nas dependências. [requirements.txt:43](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/requirements.txt:43) [nao verificado]
-- **Mutante de medição descrito** — retirar `_relogio_medida.start()` e `_relogio_medida.stop()` e manter as sondas e os congelamentos próprios do Bug86. O efeito esperado é que os registros fora do Bug86 deixem de acompanhar as datas trocadas em `_INSTANTE_MEDIDA`. A execução do mutante fica [nao verificado]. [test_a2_precedencia.py:46](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/ponto/tests/test_a2_precedencia.py:46)
-
-### Chamadas de `_registra_relogio`
-
-A contagem é estática. As chamadas previstas incluem o setup compartilhado de `_Base`. No Bug86 são um `.setup`, três entradas de teste, três `.gravacao` e três `.leitura`. [test_a2_precedencia.py:69](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/ponto/tests/test_a2_precedencia.py:69) · [test_a2_precedencia.py:232](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/ponto/tests/test_a2_precedencia.py:232) [nao verificado]
-
-| Classe | Pontos no código da classe | Chamadas previstas | Onde |
-|---|---:|---:|---|
-| `_Base` | 1 | Compartilhada | `test_a2_precedencia.py:69` |
-| `FatosDoDiaTest` | 7 | 8 | `test_a2_precedencia.py:134` |
-| `FeriadoNaPrecedenciaTest` | 3 | 4 | `test_a2_precedencia.py:196` |
-| `Bug86FolgaNaoPintaDeOkTest` | 7 | 10 | `test_a2_precedencia.py:233` |
-| `FeriadoTrabalhadoPelaEscalaTest` | 4 | 5 | `test_a2_precedencia.py:320` |
-| `FolgaCompensatoria12x36Test` | 3 | 3 | `test_a2_precedencia.py:388` |
-| `MatrizDeSobreposicaoTest` | 6 | 7 | `test_a2_precedencia.py:469` |
-| `FolgaDeTemplateSuprimidaTest` | 4 | 5 | `test_a2_precedencia.py:527` |
-| `MaterializadorDeFeriasTest` | 2 | 3 | `test_a2_precedencia.py:635` |
-| `ContratoUmJuizSoTest` | 5 | 5 | `test_a2_precedencia.py:673` |
-| `Bug118FeriasSobreFolgaTest` | 6 | 6 | `test_a2_precedencia.py:779` |
-| **Total** | **48** | **56** | |
-
-### `git diff` inteiro
-
-```diff
-diff --git a/app/ponto/tests/test_a2_precedencia.py b/app/ponto/tests/test_a2_precedencia.py
-index a0d82aeff..459b49230 100644
---- a/app/ponto/tests/test_a2_precedencia.py
-+++ b/app/ponto/tests/test_a2_precedencia.py
-@@ -35,17 +35,39 @@ inteiro antes do GREEN -- primeiro veto que toca o cartorio, o Ronald e eu
- lemos"). Cada teste aqui e' uma frase da lei que a casa ainda nao cumpre. [nao verificado]
- """
- import datetime
-+import sys
- 
- from django.contrib.auth.models import User
- from django.test import TestCase
-+from django.utils import timezone
- from freezegun import freeze_time
- 
- 
-+_INSTANTE_MEDIDA = "2026-12-10 12:00:00"
-+_relogio_medida = None
-+
-+
-+def setUpModule():
-+    global _relogio_medida
-+    _relogio_medida = freeze_time(_INSTANTE_MEDIDA, tick=False)
-+    _relogio_medida.start()
-+
-+
-+def tearDownModule():
-+    _relogio_medida.stop()
-+
-+
-+def _registra_relogio(onde):
-+    print(f'RELOGIO {onde} utc={timezone.now().isoformat()} '
-+          f'local={timezone.localdate().isoformat()}', file=sys.stderr)
-+
-+
- class _Base(TestCase):
-     """Um colaborador 5x2 em Londrina, com feriado municipal cadastrado."""
- 
-     @classmethod
-     def setUpTestData(cls):
-+        _registra_relogio(f'{cls.__name__}.setup')
-         from colaboradores.models import (Colaborador, Empresa, Municipio,
-                                           Posto, Praca)
-         from core.models import Feriado
-@@ -118,9 +140,11 @@ class FatosDoDiaTest(_Base):
-     """
- 
-     def test_a_porta_existe(self):
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         from ponto.precedencia import fatos_do_dia   # noqa: F401
- 
-     def test_dia_de_trabalho_simples(self):
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         from ponto.precedencia import fatos_do_dia
-         f = fatos_do_dia(self.colab, self.TRABALHO)
-         self.assertEqual(f['tipo_do_dia'], 'trabalho')
-@@ -128,12 +152,14 @@ class FatosDoDiaTest(_Base):
- 
-     def test_MORDE_a_tabela_de_precedencia_e_UMA(self):
-         """A ordem em que os fatos se anulam, declarada em um lugar so."""
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         from ponto.precedencia import PRECEDENCIA
-         self.assertEqual(
-             list(PRECEDENCIA),
-             ['ferias', 'afastamento', 'atestado', 'feriado', 'folga', 'trabalho'])
- 
-     def test_MORDE_ferias_vencem_o_feriado(self):
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         from ponto.precedencia import fatos_do_dia
-         self._ausencia('ferias', self.FERIADO)
-         f = fatos_do_dia(self.colab, self.FERIADO)
-@@ -141,6 +167,7 @@ class FatosDoDiaTest(_Base):
-         self.assertIn('feriado', f['suprimidos'])
- 
-     def test_MORDE_atestado_vence_o_feriado(self):
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         from ponto.precedencia import fatos_do_dia
-         self._ausencia('atestado', self.FERIADO)
-         self.assertEqual(fatos_do_dia(self.colab, self.FERIADO)['tipo_do_dia'], 'atestado')
-@@ -148,6 +175,7 @@ class FatosDoDiaTest(_Base):
-     def test_MORDE_feriado_vence_a_folga_do_template(self):
-         """O dia ja nao era de trabalho -- mas o MOTIVO muda o pagamento, e por
-         isso o feriado tem de aparecer, nao a folga."""
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         from ponto.precedencia import fatos_do_dia
-         from core.models import Feriado
-         Feriado.objects.create(nome='Teste no sabado', data=self.FOLGA, [nao verificado]
-@@ -157,6 +185,7 @@ class FatosDoDiaTest(_Base):
-         self.assertIn('folga', f['suprimidos'])
- 
-     def test_MORDE_folga_vence_a_jornada_prevista(self):
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         from ponto.precedencia import fatos_do_dia
-         self.assertEqual(fatos_do_dia(self.colab, self.FOLGA)['tipo_do_dia'], 'folga')
- 
-@@ -169,10 +198,12 @@ class FeriadoNaPrecedenciaTest(_Base):
-     def test_MORDE_o_feriado_e_lido_pelo_MUNICIPIO_do_posto(self):
-         """A praca diz 'Londrina' aqui, mas o que vale e a FK Municipio. Este
-         selo existe porque a casa ja leu texto livre e errou em 30 pessoas."""
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         from ponto.precedencia import fatos_do_dia
-         self.assertEqual(fatos_do_dia(self.colab, self.FERIADO)['tipo_do_dia'], 'feriado')
- 
-     def test_MORDE_feriado_de_OUTRO_municipio_nao_alcanca(self):
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         from core.models import Feriado
-         from ponto.precedencia import fatos_do_dia
-         outro = datetime.date(2026, 12, 11)    # sexta, dia de trabalho
-@@ -184,6 +215,7 @@ class FeriadoNaPrecedenciaTest(_Base):
-     def test_MORDE_a_precedencia_chama_eh_feriado_e_nao_reimplementa(self):
-         """Selo de CLASSE: a casa ja teve SETE copias da pergunta 'e feriado?',
-         duas delas erradas em direcoes opostas (BUG 80)."""
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         import inspect
- 
-         from ponto import precedencia
-@@ -210,6 +242,10 @@ class Bug86FolgaNaoPintaDeOkTest(_Base):
-     do encerramento desses dias.
-     """
- 
-+    def setUp(self):
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}.gravacao')
-+        super().setUp()
-+
-     def _celula(self, data, trabalha, veredito):
-         from escala.models import CelulaDia
-         return CelulaDia.objects.create(
-@@ -218,11 +254,13 @@ class Bug86FolgaNaoPintaDeOkTest(_Base):
-             dna={'dna_versao': 0, 'marcos': None})
- 
-     def test_MORDE_folga_com_veredito_concorde_sai_como_FOLGA(self):
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         # E4-CALENDARIO-L1 (L-111): `calendario.py::status_do_dia` morreu; o juiz do dia e o D4
-         # (`ponto/status_dia.py::status_do_dia_lavrado`). Sem lavra, a natureza A2 diz folga.
-         from ponto.status_dia import status_do_dia_lavrado
-         self._celula(self.FOLGA, False, 'concorde')
-         with freeze_time('2026-12-20 12:00'):
-+            _registra_relogio(f'{type(self).__name__}.{self._testMethodName}.leitura')
-             self.assertEqual(status_do_dia_lavrado(self.colab, self.FOLGA)['status'], 'folga')
- 
-     def _bateu(self, data):
-@@ -239,11 +277,13 @@ class Bug86FolgaNaoPintaDeOkTest(_Base):
-         E4-CALENDARIO-L1 (ADR 0002 D4): a voz do veredito agora chega pela COLUNA que o cartorio lavra junto dele
-         (`status_dia`); o leitor nao re-deriva 'ok' do veredito. Lavrado 'ok' -> 'ok'; o mesmo dia SEM lavra e
-         'sem_certidao' (fila do cartorio, D5) -- a troca e' do desenho, dono L-099 = ESTRUTURA (fila D5)."""
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         from escala.models import CelulaDia
-         from ponto.status_dia import status_do_dia_lavrado
-         cel = self._celula(self.TRABALHO, True, 'concorde')
-         self._bateu(self.TRABALHO)
-         with freeze_time('2026-12-20 12:00'):
-+            _registra_relogio(f'{type(self).__name__}.{self._testMethodName}.leitura')
-             self.assertEqual(status_do_dia_lavrado(self.colab, self.TRABALHO)['status'], 'sem_certidao')
-             CelulaDia.objects.filter(pk=cel.pk).update(status_dia='ok')
-             self.assertEqual(status_do_dia_lavrado(self.colab, self.TRABALHO)['status'], 'ok')
-@@ -251,6 +291,7 @@ class Bug86FolgaNaoPintaDeOkTest(_Base):
-     def test_MORDE_o_rodape_conta_as_folgas_que_a_tela_mostra(self):
-         """L1: o rodape conta o que a tela mostra. Com o bug, folga concorde
-         entrava em 'dias cumpridos' e a contagem FOLGAS dava zero."""
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         # E4-CALENDARIO-L1 (L-111): `contar_por_status` morreu; o rodape e o `resumo` do proprio
-         # `contexto_calendario`, que conta o status que o D4 devolveu para cada dia da tela.
-         from escala.models import CelulaDia
-@@ -266,6 +307,7 @@ class Bug86FolgaNaoPintaDeOkTest(_Base):
-         # errada -- eu e' que tinha esquecido o feriado da propria fixture.
-         self._bateu(self.TRABALHO)
-         with freeze_time('2026-12-20 12:00'):
-+            _registra_relogio(f'{type(self).__name__}.{self._testMethodName}.leitura')
-             c = contexto_calendario(self.colab, {'modo': 'custom', 'data_ini': self.TRABALHO.isoformat(),
-                                                  'data_fim': self.FOLGA.isoformat()})['resumo']
-         self.assertEqual(c['folgas'], 2, 'a contagem FOLGAS nao ve a folga da tela')
-@@ -302,6 +344,7 @@ class FeriadoTrabalhadoPelaEscalaTest(_Base):
-                                abrangencia='municipal', uf='PR', municipio='Londrina', fonte='teste') [nao verificado]
- 
-     def test_MORDE_12x36_que_trabalha_em_feriado_segue_previsto(self):
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         from ponto.precedencia import fatos_do_dia
-         f = fatos_do_dia(self.vig, self.FERIADO)
-         self.assertEqual((f['faixa'], f['era_dia_previsto']), ('trabalho', True))
-@@ -310,6 +353,7 @@ class FeriadoTrabalhadoPelaEscalaTest(_Base):
-         self.assertTrue(f['fatos']['feriado_so_no_pagamento'])
- 
-     def test_na_folga_dessa_escala_o_feriado_segue_vencendo(self):
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         from ponto.precedencia import fatos_do_dia
-         f = fatos_do_dia(self.vig, self.FERIADO_NA_FOLGA)
-         self.assertEqual(f['faixa'], 'feriado')
-@@ -319,6 +363,7 @@ class FeriadoTrabalhadoPelaEscalaTest(_Base):
-         """JV1 volta 4 (aval MANHA-0511 item 3, resposta (B)): o 12x36 nao esta em `CICLOS_FERIADO_VIRA_FOLGA`, entao
-         sem a clausula o plantao segue previsto e o feriado fica so no pagamento (L-086 intacta). O par que suprime
-         e o 5x2 sem a clausula (`FeriadoSuprimeOTrabalho` acima e `chamados/tests/test_jv1_volta4_posto_do_dia.py`)."""
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         from ponto.precedencia import fatos_do_dia
-         self.ec12.trabalha_em_feriado = False
-         self.ec12.save(update_fields=['trabalha_em_feriado'])
-@@ -328,6 +373,7 @@ class FeriadoTrabalhadoPelaEscalaTest(_Base):
-         self.assertTrue(f['fatos']['feriado_so_no_pagamento'])
- 
-     def test_ferias_seguem_vencendo_o_dia_trabalhado(self):
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         from ponto.models import Ausencia
-         from ponto.precedencia import fatos_do_dia
-         # HJ-091: ferias so nascem do agendamento (a porta recusa a avulsa); o fato do dia e o que se testa aqui
-@@ -348,6 +394,7 @@ class FolgaCompensatoria12x36Test(TestCase):
- 
-     @classmethod
-     def setUpTestData(cls):
-+        _registra_relogio(f'{cls.__name__}.setup')
-         from colaboradores.models import Colaborador, Empresa, Posto, Praca
-         from escala.models import EscalaColaborador, TipoEscala
-         cls.emp = Empresa.objects.create(razao_social='A2C', cnpj='11222333000350', ativa=True)
-@@ -381,6 +428,7 @@ class FolgaCompensatoria12x36Test(TestCase):
-         medindo o EFEITO -- o abono em dia previsto nao vira folga --, e este mede EXISTENCIA.
-         Juiz paralelo nao precisa de chamador para competir: precisa de existir.
-         """
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         import ast
-         import inspect
- 
-@@ -401,6 +449,7 @@ class FolgaCompensatoria12x36Test(TestCase):
-     def test_MORDE_abono_em_dia_previsto_continua_em_dia_previsto(self):
-         """O que NAO pode acontecer: a virada de fase mover o abono para uma
-         folga e o dia deixar de ser abonado."""
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         from ponto.precedencia import fatos_do_dia
-         from ponto.services.ausencia import criar_ausencia
-         from django.contrib.auth.models import User
-@@ -422,6 +471,7 @@ class MatrizDeSobreposicaoTest(_Base):
-     esta la. Silenciar deixa o admin achar que gravou."""
- 
-     def test_MORDE_folga_avulsa_em_dia_de_ferias_recusa(self):
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         from ponto.precedencia import VetoDePrecedencia, veto_de_lancamento
-         self._ausencia('ferias', self.TRABALHO)
-         with self.assertRaises(VetoDePrecedencia) as e:
-@@ -432,6 +482,7 @@ class MatrizDeSobreposicaoTest(_Base):
-         self.assertIn('rias', str(e.exception).lower())
- 
-     def test_MORDE_atestado_sobre_folga_avulsa_recusa(self):
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         from ponto.precedencia import VetoDePrecedencia, veto_de_lancamento
-         self._folga_avulsa(self.TRABALHO)
-         with self.assertRaises(VetoDePrecedencia) as e:
-@@ -439,12 +490,14 @@ class MatrizDeSobreposicaoTest(_Base):
-         self.assertIn('folga', str(e.exception).lower())
- 
-     def test_MORDE_ferias_sobre_ferias_recusa(self):
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         from ponto.precedencia import VetoDePrecedencia, veto_de_lancamento
-         self._ausencia('ferias', self.TRABALHO)
-         with self.assertRaises(VetoDePrecedencia):
-             veto_de_lancamento(self.colab, 'ferias', self.TRABALHO)
- 
-     def test_MORDE_ausencia_sobre_afastamento_recusa(self):
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         from ponto.precedencia import VetoDePrecedencia, veto_de_lancamento
-         self._ausencia('afastamento_inss', self.TRABALHO)
-         with self.assertRaises(VetoDePrecedencia):
-@@ -453,6 +506,7 @@ class MatrizDeSobreposicaoTest(_Base):
- 
-     def test_MORDE_a_recusa_nomeia_o_fato_E_a_data(self):
-         """Mensagem que so diz 'conflito' obriga o admin a caçar."""
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         from ponto.precedencia import VetoDePrecedencia, veto_de_lancamento
-         self._ausencia('ferias', self.TRABALHO)
-         with self.assertRaises(VetoDePrecedencia) as e:
-@@ -462,6 +516,7 @@ class MatrizDeSobreposicaoTest(_Base):
- 
-     def test_dia_livre_NAO_recusa(self):
-         """Guarda que barra tudo e cadeado, nao guarda."""
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         from ponto.precedencia import veto_de_lancamento
-         self.assertIsNone(veto_de_lancamento(self.colab, 'atestado', self.TRABALHO))
- 
-@@ -474,10 +529,12 @@ class FolgaDeTemplateSuprimidaTest(_Base):
-     def test_MORDE_ferias_sobre_folga_do_TEMPLATE_nao_recusa(self):
-         """Recusar ferias porque 'aquele dia era folga da escala dele' seria
-         absurdo. A folga automatica simplesmente nao acontece."""
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         from ponto.precedencia import veto_de_lancamento
-         self.assertIsNone(veto_de_lancamento(self.colab, 'ferias', self.FOLGA))
- 
-     def test_MORDE_a_ata_da_celula_diz_que_a_folga_foi_suprimida(self):
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         from escala.models import CelulaDia
-         from ponto.services.cartorio import aplicar_precedencia_na_celula
-         self._ausencia('ferias', self.FOLGA)
-@@ -508,6 +565,7 @@ class FolgaDeTemplateSuprimidaTest(_Base):
-         trazia a chave, a comparacao dava SEMPRE diferente: a lavra reescrevia e o
-         `julgada_em` andava, contra o contrato 2 da familia.
-         """
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         from escala.models import CelulaDia
-         from ponto.services.cartorio import (aplicar_precedencia_na_celula,
-                                              contadores, julgar_colab)
-@@ -562,6 +620,7 @@ class FolgaDeTemplateSuprimidaTest(_Base):
-         self.assertEqual(cel.veredito_em, veredito_em_1)
- 
-     def test_MORDE_o_espelho_mostra_X_e_nunca_a_folga(self):
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         from ponto.precedencia import fatos_do_dia
-         self._ausencia('ferias', self.FOLGA)
-         f = fatos_do_dia(self.colab, self.FOLGA)
-@@ -576,6 +635,7 @@ class FolgaDeTemplateSuprimidaTest(_Base):
- class MaterializadorDeFeriasTest(_Base):
- 
-     def test_MORDE_o_materializador_consulta_o_veto(self):
-+        _registra_relogio(f'{type(self).__name__}.{self._testMethodName}')
-         import inspect
- 
-         from ferias.models impor
-
-[truncado em 20000 de 25197 caracteres]
-
-## 10/12 08:28 · sessao dd4b335afd36 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: rodar OrdemBatidaF4e em PostgreSQL e identificar o SQL da espera | onde: app/ponto/tests/test_f4e_ordem_batida.py:296
-
-LEI-AKITA: origem=app/chamados/services/passivo_validado.py:105 + app/api/views.py:1969 + app/chamados/services/regularizacao_ext.py:104, testemunha=app/ponto/turnos.py:2985 + app/chamados/juizes.py:90 + app/chamados/models.py:3190, RED=app/core/tests/test_medida_turno_do_par.py:908 + app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:107 + app/ponto/tests/test_f4e_ordem_batida.py:296, quem-mais-le=app/chamados/services/passivo_validado.py:373 e :497 + app/ponto/views.py:1666 + app/chamados/tests/test_e3_c8c_sem_banco.py:153, juizes novos=0, padrao=n/a (instrumento)
-
-- **Catraca.** O censo real do pai da c17 e da cópia mediu **56 → 55 derivações, 53 → 52 B1 e 110 → 109 ocorrências**. Registrei a única baixa, em `_dia_admitido_no_lote`, e retirei sua entrada `P`. Passaram os cinco casos apontados da catraca, o contrato por sítio e o selo C8c. O `MORDE_dia_novo_sobe_contador_2` injetou `copia.date()`, levou o total a 56 e recebeu `SUBIU`. Apagar a asserção do teto em memória fez o MORDE falhar pela ausência de `SUBIU`. `app/core/medida_turno_do_par.py:447`, `app/core/tests/test_medida_turno_do_par.py:130`, `app/core/tests/test_medida_turno_do_par.py:908`, `app/ponto/tests/test_contract_no_batida_date.py:472`, `app/chamados/tests/test_e3_c8c_sem_banco.py:153`.
-- **POST.** Vinculei as duas variáveis do laço por argumentos padrão e apliquei `patch.object` ao atributo `vinculos` do pacote pai. Os três testes do módulo passaram, inclusive com o vínculo real pré-carregado. Voltar o mock para `sys.modules` reproduziu os dois `AttributeError`. Apagar a recusa da segunda cobrança fez o subcaso ambíguo retornar HTTP 200 em vez de 400. `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:107`, `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:144`, `app/ponto/services/justificativa.py:32`.
-- **F4e.** A falha agora exibe o SQL observado, os PIDs do observador, do dono, da sessão em espera e dos bloqueadores, além dos comandos e parâmetros iniciados pela correção. O ensaio com observador simulado mostrou esses dados na asserção. Apagar a captura dos comandos em memória fez o ensaio perder o SQL iniciado. A trava explícita do colaborador usa `FOR NO KEY UPDATE`, que `_operacao` já reconhece. Mantive o classificador e as asserções de ordem. O SQL que produziu `None` e a ordem efetiva da espera estão **[nao verificado]**. `app/chamados/models.py:3190`, `app/ponto/tests/test_f4e_ordem_batida.py:88`, `app/ponto/tests/test_f4e_ordem_batida.py:233`, `app/ponto/tests/test_f4e_ordem_batida.py:296`.
-
-**Execução local.** Passaram 65 testes sem banco. A catraca e o contrato por sítio rodaram com `unittest.TestCase` em memória. O Ruff 0.17.4 passou em `app/` com `app/ruff.toml`. A versão fixada 0.16.4, os seis testes de `OrdemBatidaF4e` que exigem PostgreSQL e a suíte inteira ficaram **[nao verificado]**. `app/core/tests/test_medida_turno_do_par.py:44`, `app/ponto/tests/test_contract_no_batida_date.py:471`, `app/chamados/tests/test_e3_c8c_sem_banco.py:153`, `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:24`, `app/ruff.toml:4`, `app/requirements.txt:34`, `app/ponto/tests/test_f4e_ordem_batida.py:152`.
-
-**Arquivos mudados**
-
-- [app/core/tests/test_medida_turno_do_par.py](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/core/tests/test_medida_turno_do_par.py:130)
-- [app/ponto/tests/test_contract_no_batida_date.py](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/tests/test_contract_no_batida_date.py:197)
-- [app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:140)
-- [app/ponto/tests/test_f4e_ordem_batida.py](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/tests/test_f4e_ordem_batida.py:233)
-
-## 10/12 08:26 · sessao aed0b0310e35 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code roda RED_base, GREEN e mutantes antes do opus verificador | onde: app/escala/services/cadastro_tipo.py:430
-
-LEI-AKITA: origem=app/escala/services/cadastro_tipo.py:430, testemunha=app/escala/models.py:108 e app/escala/models.py:1524, RED=app/escala/tests/test_cadastro_tipo_service.py:128 e app/escala/tests/test_cadastro_tipo_service.py:162, quem-mais-le=app/escala/views.py:144 e app/escala/services/escala_auto_executor.py:61, juizes novos=0, padrao=escritor unico (app/docs/GLOSSARIO.md:12)
-
-`copiar_tipo` e `derivar_tipo` usam a mesma função para reler o registro inteiro e gravar a nova escala e seus blocos em uma transação. A cópia recebe código e nome próprios, mantém o mesmo pai e nasce editável, com apelido vazio e data-âncora nula. A derivação continua aplicando seus ajustes, inclusive o deslocamento dos blocos. `app/escala/services/cadastro_tipo.py:391`, `app/escala/services/cadastro_tipo.py:415`, `app/escala/services/cadastro_tipo.py:430`
-
-**RED-CERTO**
-
-- O teste de regras recarrega a cópia persistida e confere `True`, `False` e os demais campos omitidos. No HEAD, o RED esperado é `False` para a origem `True`, além dos valores padrão nos campos omitidos. O caso `False` também detecta uma implementação que force `True`. `app/escala/tests/test_cadastro_tipo_service.py:128`, `app/escala/models.py:66`, `app/escala/models.py:108`
-- O teste de ciclo espera 12 dias e três blocos com chaves distintas das originais. No HEAD, o RED esperado é ciclo de 7 dias e lista de blocos vazia. `app/escala/tests/test_cadastro_tipo_service.py:162`, `app/escala/models.py:125`
-- **Mutantes para o Code.** Restaurar a lista antiga só em `copiar_tipo` deve derrubar os dois testes. Isoladamente, forçar `intervalo_indenizavel=False` na cópia deve derrubar o caso `True`, e remover o laço de clonagem deve derrubar a asserção dos três blocos. `app/escala/services/cadastro_tipo.py:391`, `app/escala/services/cadastro_tipo.py:439`, `app/escala/tests/test_cadastro_tipo_service.py:155`, `app/escala/tests/test_cadastro_tipo_service.py:181`
-
-**Quem mais clona.** A busca na cópia encontrou a rota manual e o executor de ajuste automático, ambos atendidos pela função comum. O wizard cria pelo cadastro, a prévia só instancia em memória, o admin salva o objeto do formulário e o importador AEJ desativado criava pelo código importado. `app/escala/views.py:144`, `app/escala/services/escala_auto_executor.py:61`, `app/escala/services/cadastro_tipo.py:177`, `app/escala/services/cadastro_tipo.py:410`, `app/escala/admin.py:11`, `app/ponto/legacy/aej_importer.py.disabled:94`, `app/ponto/views.py:58`
-
-**Arquivos mudados**
-
-- `app/escala/services/cadastro_tipo.py:391`
-- `app/escala/tests/test_cadastro_tipo_service.py:128`
-
-Conferi a sintaxe dos dois arquivos e o `git diff --check`. Suite Django, RED na base e execução dos mutantes: [nao verificado]. [nao verificado]
-
-## 10/12 08:24 · sessao 0f93f5463244 · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code rodar os dois testes ORM em 828717693, na c23 e nos mutantes | onde: app/ponto/tests/test_atela_pergunta_sem_par_orm.py:43
-
-LEI-AKITA: origem=app/ponto/services/cartorio.py:1656 e :1743, testemunha=contadores de `julgar_colab` e chamadas ao `classificar_dia` real em app/ponto/tests/test_atela_pergunta_sem_par_orm.py:43 e :85, RED=`test_RED_pulo_nominal_em_dia_acontece_antes_do_supra` e `test_RED_pulo_apos_o_supra_compara_o_marco_da_ata`, quem-mais-le=`processar_cartorio` (app/ponto/management/commands/processar_cartorio.py:68), `julgar_celula` (app/ponto/services/cartorio.py:2481), `regua_defesa` (app/escala/regua_defesa.py:695), `celula_veredito_velho` (app/ponto/management/commands/celula_veredito_velho.py:172), `lavrar_status_competencia` (app/ponto/management/commands/lavrar_status_competencia.py:56) e o teste vizinho `test_razao_sobra_lavra` (app/ponto/tests/test_razao_sobra_lavra.py:83), juizes novos=0, padrao=n/a (instrumento)
-
-**Arquivo modificado**
-
-- Retirei `reler_lote=True` do helper e mantive `apply_=False`. Conferi em memória que a chamada cabe nas duas assinaturas. Os testes observam os pulos com `apply_=False`, pois a releitura só roda com `apply_ and reler_lote`. A execução ORM fica [nao verificado]. [Teste ORM:43](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/tests/test_atela_pergunta_sem_par_orm.py:43) · `828717693:app/ponto/services/cartorio.py:992` · [Cartório:1075](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/services/cartorio.py:1075)
-
-**Primeira asserção esperada na base `828717693`**
-
-- `pulo_nominal` — `classificar.assert_called_once()` na linha 101. Preservei os controles de impressão igual e de batida alterada. Na terceira passagem, o teste restaura a saída original e acrescenta `batida_sem_par` apenas à ata antiga. A base pula pela impressão igual e faz zero chamadas. A cura consulta o supra uma vez e rejulga porque o marco desapareceu da ata nova. [Teste ORM:96](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/tests/test_atela_pergunta_sem_par_orm.py:96) · `828717693:app/ponto/services/cartorio.py:1560` · [Cartório:1656](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/services/cartorio.py:1656) · [Cartório:1743](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/services/cartorio.py:1743)
-- `pulo_apos` — `classificar.assert_called_once()` na linha 110. Com só a entrada e a impressão igual, a base faz zero chamadas. A cura consulta o supra uma vez com `ponta_sem_par='S'` e então pula, pois as duas atas têm o mesmo valor para o marco. [Teste ORM:110](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/tests/test_atela_pergunta_sem_par_orm.py:110) · `828717693:app/ponto/services/cartorio.py:1560` · [Cartório:1730](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/services/cartorio.py:1730)
-
-**Mutantes para o Code rodar na c23** [nao verificado]
-
-- `m1656` — trocar a guarda anterior ao supra por `if False`. O nominal deve falhar na linha 88 por uma chamada indevida. Para isolar o caso novo, remover só a condição que exige ata anterior sem `batida_sem_par` deve derrubar a linha 101 por zero chamadas. [Cartório:1656](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/services/cartorio.py:1656) · [Teste ORM:88](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/tests/test_atela_pergunta_sem_par_orm.py:88) · [Teste ORM:101](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/tests/test_atela_pergunta_sem_par_orm.py:101) [nao verificado]
-- `m1743` — trocar a guarda posterior ao supra por `if False`. `pulo_apos` deve falhar na linha 112 com `(0, 1)` em vez de `(1, 0)`. [Cartório:1743](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/services/cartorio.py:1743) · [Teste ORM:112](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/tests/test_atela_pergunta_sem_par_orm.py:112) [nao verificado]
-- `migual` — trocar só a igualdade de `batida_sem_par` por `True`. Deve produzir `(1, 0)` onde se espera `(0, 1)` na linha 120 de `pulo_apos` e na linha 102 do nominal. [Cartório:1744](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/services/cartorio.py:1744) · [Teste ORM:120](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/tests/test_atela_pergunta_sem_par_orm.py:120) · [Teste ORM:102](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/tests/test_atela_pergunta_sem_par_orm.py:102) [nao verificado]
-
-_11323 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11327 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
