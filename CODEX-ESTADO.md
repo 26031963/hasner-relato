@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 09:41** · publicado em **10/12/2026 09:40** (UTC-3)
+> Ultima resposta processada: **10/12/2026 10:38** · publicado em **10/12/2026 10:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 10:38 · sessao 3fca588fd6de · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
+
+Corrigi o achado 2 da c24. `estado_da_lampada` agora devolve `None` por padrão quando falta `acesa`. Na ata sintética, `periodos_do_dia` e `marcos_apagados` reproduziram a leitura padrão do `main`. O censo dos 49 chamadores, com os modos antes e depois, está em [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/r.md:25).
+
+O export e a pergunta sem par usam o modo lavrado. O export já veta a liberação quando há `batida_sem_par` ou `nao_sei`. A pergunta lê o marcador gravado ou o estado lavrado da ponta nominal. [folha/export.py](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/folha/export.py:1274) [ponto/services/lastro.py](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/services/lastro.py:165)
+
+Os dois REDs falharam por asserção em `00df5477b` e passaram na cura. Cada mutante forçou `somente_lavrado=False` no respectivo leitor: ao compor os papéis de `periodos_do_dia` e ao ler a lâmpada em `marcos_apagados`. Ambos reproduziram as falhas esperadas. [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/r.md:15)
+
+Passaram 48 testes locais. A execução padrão dos testes que dependem de Django ficou limitada pela ausência de `django.test` e `django.db`. A suite integral, a certificação e a `sonda_d3` ficam [nao verificado]. [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/r.md:19) [nao verificado]
 
 ## 10/12 09:41 · sessao 90768ddec20b · ATELA-PERGUNTA-PROPRIA-SEM-PAR · leitura · origem=Code
 
@@ -827,39 +837,4 @@ Na fixture antiga, as batidas de 09/12 são gravadas antes de entrar no `freeze_
 
 4. **Feche a c10 pelo placar.** Para cada falha de teste atribuída ao relógio na BASE, rode o mesmo label e instante em `25af67f83` para provar o GREEN. Retire a cura daquela classe em uma cópia mutante e exija a volta da mesma falha. Se as seis classes passarem nas três datas com a sonda confirmada, retire os seis congelamentos do diff da c10. Feche com o campo `RED=` apoiado nos logs, nova inteira e novo verificador. [construtor_c9/q.md:6](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/construtor_c9/q.md:6) · [handback_verificador.md:2](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/final_c11/handback_verificador.md:2)
 
-## 10/12 08:16 · sessao d7f32b76680c · ATELA-PERGUNTA-PROPRIA-SEM-PAR · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: repetir o RED ORM na base identificada com chamada compativel | onde: logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/base.log:2634
-
-### 1. Os dois `ERROR` da base
-
-**Motivo errado para o RED dos pulos.** Tanto `pulo_apos` quanto `pulo_nominal` param ao preparar a ata. O helper chama `julgar_colab` com `reler_lote=True`, mas a assinatura da base rejeita esse argumento. É uma incompatibilidade de API no preparo, antes de o cartório executar os pulos ou de o teste chegar às asserções. A cura aceita o argumento e só o usa com `apply_=True`. O teste passa `apply_=False`. [base.log:2634](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/base.log:2634) · [base.log:2657](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/base.log:2657) · [teste ORM:45](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/base/app/ponto/tests/test_atela_pergunta_sem_par_orm.py:45) · [cartório da base:992](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/base/app/ponto/services/cartorio.py:992) · [cartório da cura:1075](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/m1743/app/ponto/services/cartorio.py:1075)
-
-### 2. Os três mutantes morrem pelo motivo certo
-
-A comparação das cópias com `c4f6c8293` encontrou uma única alteração de conteúdo em cada uma, na guarda de `cartorio.py` indicada abaixo. [m1656:1656](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/m1656/app/ponto/services/cartorio.py:1656) · [m1743:1743](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/m1743/app/ponto/services/cartorio.py:1743) · [migual:1744](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/migual/app/ponto/services/cartorio.py:1744)
-
-| Mutante | Mudança e asserção que o mata |
-|---|---|
-| `m1656` | Troca a guarda do pulo **antes** do supra por `if False`. O pulo posterior ainda produz `(1, 0)`, mas `pulo_nominal` detecta uma chamada a `classificar_dia` quando esperava zero. [m1656.log:2627](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/m1656.log:2627) · [m1656.log:2633](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/m1656.log:2633) |
-| `m1743` | Troca a guarda do pulo **depois** do supra por `if False`. `pulo_apos` obtém `(0, 1)` onde os marcos iguais deveriam produzir `(1, 0)`. [m1743.log:2627](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/m1743.log:2627) · [m1743.log:2642](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/m1743.log:2642) |
-| `migual` | Preserva `_em_dia` e `not forcar`, mas troca por `True` a igualdade de `batida_sem_par`. `pulo_apos` obtém `(1, 0)` quando a ata antiga tem o marco e a nova já não tem. O esperado era rejulgar, `(0, 1)`. [teste ORM:105](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/base/app/ponto/tests/test_atela_pergunta_sem_par_orm.py:105) · [migual.log:2642](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/migual.log:2642) |
-
-Nenhum verde indevido entre os dois REDs. `pulo_apos` ainda tem sua guarda em `m1656`. Nos outros dois mutantes, o caso nominal ainda sai pela guarda anterior ao supra. [m1656/cartorio.py:1742](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/m1656/app/ponto/services/cartorio.py:1742) · [m1743/cartorio.py:1656](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/m1743/app/ponto/services/cartorio.py:1656) · [migual/cartorio.py:1656](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/migual/app/ponto/services/cartorio.py:1656)
-
-### 3. `razao_sobra_lavra` em `m1743`
-
-**Efeito esperado no vizinho que usa a mesma guarda.** O teste retira `razoes_orfas` de atas já carimbadas e espera que elas permaneçam puladas e sejam contadas no horizonte. Sem o segundo pulo, o lote com `apply_=True` relavra as atas antes de medir o horizonte. O log mostra contagem `0` onde esperava `1` e `2`, e confirma que as atas legadas mudaram. Na `inteira_c22`, a única falha foi Fatia2. [teste V2:83](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/m1743/app/ponto/tests/test_razao_sobra_lavra.py:83) · [teste V2:123](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/m1743/app/ponto/tests/test_razao_sobra_lavra.py:123) · [m1743.log:2671](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/m1743.log:2671) · [m1743.log:2693](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/m1743.log:2693) · [m1743.log:2720](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/m1743.log:2720) · [inteira_c22/suite.log:8210](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/inteira_c22/suite.log:8210)
-
-### 4. Bug86
-
-**É o mesmo vermelho de relógio da VERMELHO-DE-BASE, fora da ATELA.** O traceback cai no mesmo método, na linha 241, com `'ok' != 'sem_certidao'`. A cópia cria a célula e as batidas de 09/12 antes de congelar a leitura. A sonda da VERMELHO-DE-BASE registrou que o `post_save` já tinha lavrado `ok` ao criar a saída com o relógio em 10/12. [base.log:2672](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/base.log:2672) · [base.log:2684](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/base.log:2684) · [teste da cópia:238](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/base/app/ponto/tests/test_a2_precedencia.py:238) · [sonda VERMELHO-DE-BASE:7](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/construtor_c8/sobra_wt_bin_r.md:7)
-
-**A cópia é anterior à reaplicação da cura do Bug86.** Comparei os 4.964 arquivos rastreados de `red_c9/base`. O conteúdo coincide com a árvore de `eb3ef00c7`, mais o teste ORM. O hash pedido, `828717693`, já tem o congelamento da fixture em 06/12. O `lanca.sh` só roda as cópias existentes. [RELATO.md:1188](/home/ronald/saas-hasner/app/docs/RELATO.md:1188) · [RELATO.md:1175](/home/ronald/saas-hasner/app/docs/RELATO.md:1175) · [teste no hash pedido:200](/home/ronald/codex_ws/828717693b083b0b1f704c939abe72c933d94138/app/ponto/tests/test_a2_precedencia.py:200) · [lanca.sh:2](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/lanca.sh:2)
-
-### 5. O que falta para devolver
-
-1. **Fechar o RED na base.** Usar uma base com hash registrado e rodar os dois métodos com a chamada compatível, retirando `reler_lote=True` do helper. Registrar a primeira asserção atingida por cada método. Pela leitura, a base já pula antes do supra com impressão igual. Isso pode manter o nominal verde e derrubar `pulo_apos` na contagem de chamadas. O resultado dessa execução está [nao verificado]. As três mortes por asserção já estão demonstradas. [teste ORM:45](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/base/app/ponto/tests/test_atela_pergunta_sem_par_orm.py:45) · [cartório da base:1560](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/base/app/ponto/services/cartorio.py:1560) · [teste ORM:101](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/base/app/ponto/tests/test_atela_pergunta_sem_par_orm.py:101) · [handback:7](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/final_c5/handback_verificador.md:7)
-2. **Para fechar o handback inteiro**, a medida de dinheiro da `sonda_d3` segue pendente no registro e seu relance espera o aval indicado ali. [handback:6](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/final_c5/handback_verificador.md:6)
-
-_11320 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11321 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
