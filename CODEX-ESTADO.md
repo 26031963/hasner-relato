@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 18:05** · publicado em **10/12/2026 18:07** (UTC-3)
+> Ultima resposta processada: **10/12/2026 18:13** · publicado em **10/12/2026 18:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 18:13 · sessao 87a5606652f1 · AVAL-CONFERIDO-NO-CENSO-0712-1345 · verificador · origem=Code
+
+1. **DIVERGE na referência.** A premissa confere. No `main`, `.claude/agents/verificador.md:4` lista as ferramentas sem `Write` e `:7` proíbe expressamente a escrita. A linha `:8` manda ler as leis e a `:11` pede conferir quem mais lê. `x_aval.md:1`, `x_medido.md:28–35`.
+
+2. **CONFERE.** O `APROVADO` contém a linha literal abaixo. A medição e o recálculo em memória com `digest_guardado`, usando os registros reconstruídos da cópia e do patch, deram o mesmo SHA-256. `x_aprovado_a6efb7f2.md:1–4`, `x_medido.md:18–23`, `bin/disjuntor.py:2451–2474`.
+
+   ```text
+   APROVA-DIFF AVAL-CONFERIDO-NO-CENSO-0712-1345 guardado=ff8cc8dbfbb9b0d84384f6e275dc7c9929397d97cdf1eed0fdde18bdac868e08
+   ```
+
+3. **DIVERGE.** As duas proibições do aval são incompatíveis para esse merge. `x_aval.md:1`, `x_medido.md:2–23`.
+
+   | Arquivo | `main...6face2de7` | Merge staged |
+   |---|---|---|
+   | `.claude/agents/verificador.md` | Sim | Sim |
+   | `.claude/skills/codex-e-agentes/SKILL.md` | Sim | Sim |
+   | `bin/disjuntor.py` | Sim | Sim |
+   | `bin/tests/test_verificador_grava_so_laudo.sh` | Sim | Sim |
+   | `bin/tests/test_wrapper2_lista_fechada.sh` | Sim | Sim |
+   | `bin/tests/test_disjuntor.sh` | — | Sim |
+
+   Fonte dos caminhos: `x_medido.md:2–16`.
+
+   O sexto arquivo tem o mesmo blob `239eed96e` no `main`, em `6face2de7` e na base comum. O staged traz o blob `98974fd9b`, com o `cd` para o diretório neutro e o caso `cwd_neutro`. Esse delta entra no digest `ff8cc8db…`. Retirar apenas esse delta dá `b0519031a084635952d644537e95a277e5e16c9f8c221e3147863dd2814686f3`. Portanto, pousar o staged com o digest aprovado excede os cinco arquivos, e limitar o merge aos cinco invalida o recibo aprovado. `x_medido.md:17–23`, `x_diff_staged.patch` (hunks de `bin/tests/test_disjuntor.sh`, linhas novas 38–42 e 1844–1850), `bin/disjuntor.py:2452,2462–2474,2547–2558`.
+
+4. **CONFERE quanto à nova porta.** A cópia dá `Write` ao verificador final para o laudo da própria obra. A guarda depende de o disjuntor estar ligado. Estado da chave, autoria e horário do `APROVADO` no transcript, deploy e recibos posteriores de CUSTO e VERMELHO-DE-BASE: [nao verificado]. `.claude/agents/verificador.md:4,8`, `bin/disjuntor.py:3678–3680,3779–3783`, `x_aval.md:1`.
+
+VEREDITO: DIVERGE o digest aprovado exige um sexto arquivo fora do escopo do aval (`x_aval.md:1`, `x_medido.md:2–23`).
 
 ## 10/12 18:05 · sessao cc99edd01331 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · censo · origem=Code
 
@@ -306,21 +335,4 @@ Na sonda, o B-I28 publicou uma única linha de 4 min. A cauda isolada manteve 40
 
 O comando oficial dos oito módulos parou antes de carregar os testes por falta de `django.core`. A suíte oficial e a certificação pelo Code e pelo opus ficam [nao verificado]. [Bloqueio](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:61) [nao verificado]
 
-## 10/12 16:49 · sessao 404f0f6689ce · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-Entreguei a c33 na cópia. O diff ajusta três arquivos de teste e registra as regras, os resultados e os mutantes no [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:1). [nao verificado]
-
-| Classe | Resultado | RED → verde | [nao verificado]
-|---|---|---|
-| **1. HE e DSR no 12x36** | A c29 passou a ler os 240 min previstos do dia herdado. A saída às 05h dá zero HE e zero reflexo. Às 07h, são 120 min de HE e 2 h de reflexo. [Motor](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/motor_calculo_v2.py:3281) · [Teste](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_ramo2_heranca_vao.py:490) | rc 1, 2 falhas → rc 0, 4 subcasos | [nao verificado]
-| **1. Partido** | O aval V3 retirou da obra o desconto por duração. A segunda mede 532,6833 min até o marco e 36,65 min fora. A terça mede 537,95 min. [Regra e origem](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:7) · [Testes](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_ramo2b_c2_base_da_he.py:222) | rc 1, 2 falhas → rc 0, 3 testes | [nao verificado]
-| **2. Catraca** | Registrei 70 derivações e 125 ocorrências. Saíram as seis ocorrências de `_julgar_pontualidade`. `_previsto_do_dia` conserva uma. [Registro](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/core/tests/test_medida_turno_do_par.py:28) | rc 1, 5 falhas → rc 0, 43 testes | [nao verificado]
-| **3. Selo de chamados** | A baixa do contador compartilhado causava o RED. Com o registro atualizado, o selo passa também pela asserção específica de `CargaDaVida.__init__`. [Selo](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/chamados/tests/test_e3_c8c_sem_banco.py:153) | rc 1, 1 falha → rc 0, 9 testes | [nao verificado]
-
-**Mutantes em memória.** Repor `_jornada_do_dia(e)` voltou a inflar HE e DSR nos quatro subcasos, rc 1. Repor o hunk do Partido com `somente_duracao=True` retirou 60 min do trabalhado e fez falhar as duas asserções, rc 1. [Evidência](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:26)
-
-**Regressões.** Passaram em memória os 15 testes de `noturno_v4`, os 27 de `ramo2b_turno_que_cruza` e os dois de cobertura estática da O280. A execução integrada dos módulos parou na importação de `django.core`, rc 1. ORM, restante da O280 e produção [nao verificado]. A certificação cabe ao Code e ao opus verificador. [Execuções](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:31) [nao verificado]
-
-**PEDE ! na fatia 600 × 540.** A troca do leitor do piso do Partido precisa conciliar o dia do juiz com o selo byte a byte, conforme o aval que reservou essa linha à fatia. [Linha do motor](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/motor_calculo_v2.py:3421) · [Registro](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:9)
-
-_11419 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11420 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
