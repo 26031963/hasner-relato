@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 09:33** · publicado em **10/12/2026 09:34** (UTC-3)
+> Ultima resposta processada: **10/12/2026 09:41** · publicado em **10/12/2026 09:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 09:41 · sessao 90768ddec20b · ATELA-PERGUNTA-PROPRIA-SEM-PAR · leitura · origem=Code
+
+RESUMO: verde | proximo: volta e verificador da c23 (00df5477b) | onde: logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/cura.log:2642
+
+### 1. Falhas por log
+
+O lançador rodou `--only ponto` nas cinco cópias. Cada execução retornou `rc=1`. O `rc=0` em `r.rc` registra o fim do laço. [lanca.sh:3](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/lanca.sh:3) · [lanca.sh:5](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/lanca.sh:5) · [parcial.txt:1](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/parcial.txt:1)
+
+| Log | Falhas |
+|---|---|
+| `base` (3) | [`test_RED_pulo_apos_o_supra_compara_o_marco_da_ata`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/base.log:2612), [`test_RED_pulo_nominal_em_dia_acontece_antes_do_supra`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/base.log:2632), [`Fatia2RegistroTest.test_MORDE_a_fatia_2_segue_REGISTRADA_com_o_pedido_de_patch`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/base.log:2652). |
+| `cura` (1) | [`Fatia2RegistroTest.test_MORDE_a_fatia_2_segue_REGISTRADA_com_o_pedido_de_patch`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/cura.log:2617). |
+| `m1656` (2) | [`test_RED_pulo_nominal_em_dia_acontece_antes_do_supra`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1656.log:2617) e [`Fatia2RegistroTest`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1656.log:2638). |
+| `m1743` (5) | [`test_RED_pulo_apos_o_supra_compara_o_marco_da_ata`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1743.log:2617), `LavraRazaoSobraTest.test_v2_contadores_conservam_o_universo` em três falhas ([subteste `atas_sem_razao=1`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1743.log:2653), [subteste `atas_sem_razao=2`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1743.log:2675) e [asserção final das atas legadas](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1743.log:2697)), mais [`Fatia2RegistroTest`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1743.log:2724). |
+| `migual` (3) | [`test_RED_pulo_apos_o_supra_compara_o_marco_da_ata`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/migual.log:2617), [`test_RED_pulo_nominal_em_dia_acontece_antes_do_supra`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/migual.log:2653) e [`Fatia2RegistroTest`](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/migual.log:2689). |
+
+### 2. Falha de base
+
+A falha comum é **`Fatia2RegistroTest`, coberta pelo VERMELHO-DE-BASE**. A mesma asserção acusa a ausência de `limite_decisao_rotulo` no `RELATO` nas duas cópias. O `Bug86` de `ponto.tests.test_a2_precedencia` foi o vermelho de relógio identificado no `red_c9`. O `red_c10` registra zero falhas desse teste. [base.log:2672](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/base.log:2672) · [cura.log:2637](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/cura.log:2637) · [VERMELHO-DE-BASE/PROXIMO.md:5](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/PROXIMO.md:5) · [tri_red_c9/r.md:25](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/tri_red_c9/r.md:25)
+
+### 3. RED da ATELA
+
+- **Base e cura.** Os dois métodos falham na base pelo motivo certo. Ambos esperam uma chamada a `classificar_dia` e recebem zero, porque a base pula pela impressão em dia antes de chegar ao supra. O `TypeError` de preparo da rodada anterior foi superado. Os dois métodos passam na cura, cuja única falha é Fatia2. [base.log:2629](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/base.log:2629) · [base.log:2649](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/base.log:2649) · [cartorio.py da base:1560](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/base/app/ponto/services/cartorio.py:1560) · [tri_red_c9/r.md:5](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/tri_red_c9/r.md:5) · [cura.log:2642](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/cura.log:2642)
+- **`m1656` morre pelo motivo certo.** Ao desativar o pulo anterior ao supra, o caso nominal faz uma chamada a `classificar_dia` quando esperava zero. [cartorio.py de m1656:1656](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1656/app/ponto/services/cartorio.py:1656) · [m1656.log:2634](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1656.log:2634)
+- **`m1743` morre pelo motivo certo.** Sem o pulo posterior ao supra, o caso de marcos iguais retorna `(pulados, julgadas) = (0, 1)` quando esperava `(1, 0)`. As três falhas de `razao_sobra_lavra` são o efeito esperado da mesma guarda desativada. O horizonte conta zero onde esperava uma e duas atas, e as atas legadas são relavradas. [cartorio.py de m1743:1743](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1743/app/ponto/services/cartorio.py:1743) · [m1743.log:2643](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1743.log:2643) · [m1743.log:2672](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1743.log:2672) · [m1743.log:2694](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1743.log:2694) · [m1743.log:2720](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/m1743.log:2720)
+- **`migual` morre pelo motivo certo nos dois métodos.** Ao trocar a igualdade de `batida_sem_par` por `True`, o mutante pula quando o marco mudou entre as atas. Ambos obtêm `(1, 0)` e esperavam rejulgar, `(0, 1)`. A falha adicional no nominal era prevista na c23. [cartorio.py de migual:1744](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/migual/app/ponto/services/cartorio.py:1744) · [migual.log:2643](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/migual.log:2643) · [migual.log:2679](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/migual.log:2679) · [construtor_c23/r.md:18](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/construtor_c23/r.md:18)
+
+### 4. Encaminhamento
+
+**Sim. A c23 pode seguir para a volta e para o verificador.** O `red_c10` fecha o item ORM do handback. A medida de dinheiro da `sonda_d3` continua registrada como pendência de aval para fechar a obra. [PROXIMO.md:95](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/PROXIMO.md:95) · [cura.log:2642](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c10/cura.log:2642) · [handback_verificador.md:7](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/final_c5/handback_verificador.md:7) · [handback_verificador.md:6](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/final_c5/handback_verificador.md:6)
+
+## 10/12 09:39 · sessao fa3f2efd87c0 · VERMELHO-DE-BASE-0612-2210 · construtor · origem=Code
+
+Retirei os seis congelamentos da c10. A comparação estática confirmou que o Bug86 da c8 e os arquivos da c11 foram preservados. A worktree ficou sem commit, com o relato e a linha `LEI-AKITA` em `app/r.md`. [app/r.md:5](/home/ronald/wt-codex-vermelho-de-base-0612-2210-060351/app/r.md:5)
+
+O mutante remove os seis decoradores de classe e seus congelamentos internos, mantendo o relógio próprio do Bug86. Na triagem, os 40 testes passaram em cada rodada de 10/12, 13/12 e 21/12, com zero RED demonstrados para a c10. [tri_red_c13/r.md:13](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/tri_red_c13/r.md:13)
+
+A execução da suite nesta árvore ficou a cargo da sessão [nao verificado]. [app/r.md:17](/home/ronald/wt-codex-vermelho-de-base-0612-2210-060351/app/r.md:17) [nao verificado]
 
 ## 10/12 09:33 · sessao 972d5adb772c · VERMELHO-DE-BASE-0612-2210 · leitura · origem=Code
 
@@ -823,98 +862,4 @@ Nenhum verde indevido entre os dois REDs. `pulo_apos` ainda tem sua guarda em `m
 1. **Fechar o RED na base.** Usar uma base com hash registrado e rodar os dois métodos com a chamada compatível, retirando `reler_lote=True` do helper. Registrar a primeira asserção atingida por cada método. Pela leitura, a base já pula antes do supra com impressão igual. Isso pode manter o nominal verde e derrubar `pulo_apos` na contagem de chamadas. O resultado dessa execução está [nao verificado]. As três mortes por asserção já estão demonstradas. [teste ORM:45](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/base/app/ponto/tests/test_atela_pergunta_sem_par_orm.py:45) · [cartório da base:1560](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/base/app/ponto/services/cartorio.py:1560) · [teste ORM:101](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/base/app/ponto/tests/test_atela_pergunta_sem_par_orm.py:101) · [handback:7](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/final_c5/handback_verificador.md:7)
 2. **Para fechar o handback inteiro**, a medida de dinheiro da `sonda_d3` segue pendente no registro e seu relance espera o aval indicado ali. [handback:6](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/final_c5/handback_verificador.md:6)
 
-## 10/12 08:11 · sessao 50cac87677ea · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: achado | proximo: testar a cópia persistida com True, False e o mutante sem a flag | onde: app/escala/services/cadastro_tipo.py:391
-
-## 1. Campos que `copiar_tipo` não preserva
-
-São **32 campos concretos** contando o `id` implícito. A cópia transfere 13 valores da origem, substitui cinco e deixa 14 fora da chamada. `template_pai` é copiado, portanto a cópia fica sob o mesmo pai. `noturno` também é copiado. `TipoEscala` não declara timestamps próprios. `app/escala/models.py:24`, `app/escala/models.py:47`, `app/escala/models.py:203`, `app/escala/models.py:871`, `app/escala/migrations/0001_initial.py:19`, `app/escala/services/cadastro_tipo.py:393`, `app/escala/services/cadastro_tipo.py:402`, `app/escala/services/cadastro_tipo.py:408`.
-
-| Campo | Classificação e resultado na cópia |
-|---|---|
-| `id` | Proposital. Novo registro com chave própria. `app/escala/migrations/0001_initial.py:19`, `app/escala/services/cadastro_tipo.py:393`. |
-| `codigo` | Proposital. Recebe `AUTO` e o `save()` gera o código hierárquico. `app/escala/services/cadastro_tipo.py:411`, `app/escala/models.py:761`. |
-| `descricao` | Proposital. Recebe `nome_novo`. `app/escala/services/cadastro_tipo.py:395`. |
-| `template_nome` | Proposital. Recebe `nome_novo`. `app/escala/services/cadastro_tipo.py:394`. |
-| `is_template` | Proposital. Forçado para `True`. `app/escala/services/cadastro_tipo.py:409`. |
-| `editavel` | Proposital. Forçado para `True`. `app/escala/services/cadastro_tipo.py:410`. |
-| `nivel` | Derivado de propósito. O `save()` recalcula pela filiação. `app/escala/models.py:155`, `app/escala/models.py:771`. |
-| `intervalo_modo` | Derivado de propósito. O `save()` recalcula pelos horários fixos e por `horarios_por_dia`. A perda desse mapa pode mudar o modo na cópia. `app/escala/models.py:103`, `app/escala/models.py:790`. |
-| `apelido` | Omissão nominal. Fica vazio pelo default. Intenção de limpar o apelido [nao verificado]. `app/escala/models.py:111`, `app/escala/models.py:114`. |
-| `data_ancora` | Omissão de campo legado. Fica nula. A fase cíclica vem da âncora do vínculo. Intenção de omitir [nao verificado]. `app/escala/models.py:135`, `app/escala/models.py:824`. |
-| `permite_hora_extra` | Omissão de configuração de alertas. Volta a `False`. `app/escala/models.py:58`, `app/escala/models.py:66`. |
-| `he_extra_antes_min` | Omissão de regra de HE fixa. Volta a `0`. `app/escala/models.py:78`. |
-| `he_extra_depois_min` | Omissão de regra de HE fixa. Volta a `0`. `app/escala/models.py:83`. |
-| `folga_calendario_padrao` | Omissão de configuração de folga. A FK fica nula e o novo tipo perde o calendário oferecido aos novos vínculos. `app/escala/models.py:89`, `app/colaboradores/services/vinculo.py:158`. |
-| `intervalo_indenizavel` | Omissão de regra de intervalo. Volta a `False` mesmo com origem `True`. `app/escala/models.py:108`, `app/escala/services/cadastro_tipo.py:393`. |
-| `intervalo_duracao_min` | Omissão de regra de intervalo. Volta a `60`. `app/escala/models.py:110`. |
-| `ciclo_dias` | Omissão de regra de jornada. Volta a `7`. `app/escala/models.py:122`, `app/escala/models.py:125`. |
-| `perfil_apuracao` | Omissão da referência de apuração. A FK fica nula. `app/escala/models.py:185`. |
-| `horarios_por_dia` | Omissão de regra de jornada e intervalo. O mapa fica nulo e a cópia perde os horários específicos por dia. `app/escala/models.py:198`, `app/escala/models.py:224`. |
-
-`blocos_ciclo` fica fora dos 32 por ser uma relação reversa. A cópia também perde esses blocos. `derivar_tipo` tem uma etapa explícita para cloná-los. O dossiê O148 já registrava as perdas do calendário padrão, dos horários por dia e da duração do intervalo. `app/escala/models.py:1524`, `app/escala/services/cadastro_tipo.py:393`, `app/escala/services/cadastro_tipo.py:441`, `app/docs/O148-COMPLEMENTO.md:22`.
-
-## 2. Escritores fora de testes [nao verificado]
-
-**Sim. O wizard é a outra criação ativa que deixa `False` sem perguntar**, inclusive ao criar sob pai `True`. Ele recebe horários e duração, usa ciclo e base do pai e grava o novo objeto com o default da flag. A ajuda do formulário ainda diz que deixar o horário vazio significa intrajornada indenizada. `app/escala/views_wizard.py:18`, `app/escala/views_wizard.py:108`, `app/escala/services/cadastro_tipo.py:154`, `app/escala/services/cadastro_tipo.py:177`, `app/escala/services/cadastro_tipo.py:309`, `app/escala/models.py:108`, `app/templates/escala/wizard_tipo_escala.html:89`.
-
-| Caminho | Operação e efeito na flag |
-|---|---|
-| View de cópia | Delega ao único `TipoEscala.objects.create` ativo encontrado. O argumento da flag está ausente. `app/escala/views.py:144`, `app/escala/services/cadastro_tipo.py:393`. |
-| Wizard e chamado de folga fixa | `salvar_tipo` instancia na criação e chama `tipo.save()`. A edição pelo wizard e a aceitação da folga fixa gravam a instância existente e preservam a flag. `app/escala/views_wizard.py:102`, `app/escala/services/cadastro_tipo.py:177`, `app/escala/services/cadastro_tipo.py:309`, `app/chamados/services/limbo_folgas.py:87`, `app/chamados/services/limbo_folgas.py:92`. |
-| Django admin | O `ModelAdmin` padrão expõe o booleano. O formulário permite marcar `True` e aceita a caixa desmarcada como `False`, sem exigir uma escolha explícita. O serviço salva o objeto do formulário. Renderização em execução [nao verificado]. `app/escala/admin.py:7`, `app/core/contratos_estruturais.py:344`, `app/escala/models.py:108`, `app/escala/services/cadastro_tipo.py:376`. |
-| Derivação automática | Carrega a origem inteira, limpa `pk` e `id`, aplica os ajustes e chama `novo.save()`. O chamador atual ajusta horários, duração ou folga e preserva a flag. `app/escala/services/cadastro_tipo.py:429`, `app/escala/services/cadastro_tipo.py:440`, `app/escala/services/escala_auto_executor.py:61`. |
-| Reclassificação de base | O `save(update_fields=...)` grava apenas `tipo_base` na linha existente. `app/escala/services/cadastro_tipo.py:136`, `app/ponto/management/commands/diff_reclassificar_partido.py:255`. |
-| Prévia do wizard | Segundo `TipoEscala(...)` literal encontrado. Uso em memória, sem `save()`. `app/escala/services/cadastro_tipo.py:420`, `app/escala/views_wizard.py:226`. |
-| Migration | A `0018` adicionou a flag com `default=False` às linhas existentes. O levantamento estático encontrou essa alteração de esquema e nenhum `RunPython` de dados para `TipoEscala`. `app/escala/migrations/0018_escala_universal_intervalo.py:18`, `app/core/censo_escritas.py:720`. |
-| Importação AEJ | O `get_or_create` legado omitia a flag. A rota atual responde HTTP 410. A sincronização externa via banco é documentada e sua escrita da flag fica [nao verificado]. `app/ponto/legacy/aej_importer.py.disabled:94`, `app/ponto/views.py:58`, `app/ponto/views.py:71`, `app/ponto/legacy/README.md:15`. |
-
-## 3. Quem lê `INT` e quem decide a indenização
-
-- **Tela.** `_estado_intervalo_canonico()` alimenta `nome_canonico_dropdown()` e o helper das tags `rotulo_escala` e `rotulo_escala_texto`. O helper aceita o retorno preenchido do model e reaplica a regra quando recebe `''` ou quando o objeto não tem o método. O HTML mostra o tooltip na lista de tipos, wizard e prévia, Minha Escala, ficha, agenda, vínculo e coluna Escala da tela de fechamento. Busca e seleção também leem o texto do dropdown. `app/escala/models.py:537`, `app/core/templatetags/hasner_filters.py:118`, `app/core/templatetags/hasner_filters.py:181`, `app/core/templatetags/hasner_filters.py:222`, `app/templates/escala/tipos_lista.html:49`, `app/templates/escala/wizard_tipo_escala.html:55`, `app/templates/escala/_wizard_preview.html:4`, `app/templates/escala/minha_escala.html:24`, `app/templates/colaboradores/partials/painel_colaborador.html:73`, `app/templates/colaboradores/partials/agenda_modal.html:25`, `app/templates/colaboradores/partials/painel_vinculo.html:44`, `app/templates/colaboradores/partials/_opcoes_escala.html:3`, `app/templates/ponto/_fech_linha.html:36`, `app/escala/views.py:231`.
-- **Motor, PDF e folha.** O motor desta árvore calcula o suprimido pelo mínimo, pela pausa gozada e pela tolerância, sem consultar `INT` nem a flag. Plantão chama o cálculo do 12x36. `periodos_do_dia` repassa a flag como dado. O PDF lê o resumo do espelho e os valores de `INTRAJ` das rubricas diárias. O fechamento grava o total do motor e o TXT emite `intrajornada_diurna` a partir desse total. O oráculo tem conta própria em sombra. `app/ponto/motor_calculo_v2.py:925`, `app/ponto/motor_calculo_v2.py:3074`, `app/ponto/motor_calculo_v2.py:3286`, `app/ponto/motor_calculo_v2.py:3540`, `app/ponto/motor_calculo_v2.py:3831`, `app/ponto/juiz_batida.py:410`, `app/relatorios/pdf_espelho.py:237`, `app/relatorios/pdf_espelho.py:523`, `app/ponto/services/fechamento.py:1243`, `app/folha/export.py:462`, `app/folha/export.py:836`, `app/ponto/calculador/regras.py:862`, `app/ponto/services/fechamento.py:1467`.
-- **Confronto com a c16.** Sim, o rótulo contradiz a c16 documentada. Um tipo `False`, das 07h às 19h e sem par fixo válido, recebe `INT` por passar de 240 minutos. A tela afirma “Intrajornada indenizada (turno direto)”, enquanto a c16 registrada no `RELATO` dá zero de indenização com `False` no ramo antigo. O inverso também mostra a diferença de critérios. Um primeiro par fixo válido produz `PAUSA` antes de consultar a flag, inclusive com `True`. O `RELATO` registra os três REDs da c18. Código da worktree c16 e laudo integral da `sonda_frota_c18` [nao verificado]. `app/escala/models.py:560`, `app/escala/models.py:574`, `app/core/templatetags/hasner_filters.py:120`, `app/docs/RELATO.md:1147`, `app/docs/RELATO.md:1149`, `app/docs/RELATO.md:1156`.
-- **Juiz único.** Para **“este tipo indeniza o intervalo não batido?”**, a L-031 dá a decisão a `TipoEscala.intervalo_indenizavel`. `True` habilita apenas o suprimido e `False` significa pré-assinalado, sem indenização. Para **“quanto vale este par?”**, a autoridade registrada é `MotorBase.calcular_periodo`. Nesta árvore, a decisão da L-031 ainda carece de leitor financeiro. No confronto com a c16, há dois critérios que dão respostas diferentes ao usuário, o cadastro na apuração e a heurística na tela. A heurística tem efeito de apresentação. `app/docs/LEIS.md:79`, `app/core/juizes.py:1221`, `app/ponto/motor_calculo_v2.py:925`, `app/docs/RELATO.md:1149`, `app/core/templatetags/hasner_filters.py:118`.
-
-## 4. REDs da cópia
-
-Use dois originais persistidos com a mesma jornada válida, por exemplo 12x36 das 07h às 19h, duração de 60 minutos e sem par fixo. Declare a flag explicitamente em cada origem. Chame `copiar_tipo`, confirme que nasceu outro `id` e recarregue a cópia do banco para ler o booleano. O teste atual da rota verifica a criação e a filiação, sem verificar o booleano. `app/escala/tests/test_cadastro_tipo_service.py:31`, `app/escala/services/cadastro_tipo.py:391`, `app/escala/tests/test_ui_editar_raiz.py:124`.
-
-| Caso | Base atual | Com a cura | Mutante que remove só a passagem da flag |
-|---|---|---|---|
-| Origem `True`, cópia deve persistir `True`. | **RED**, persiste `False`. | Verde. | **RED**, volta a persistir `False`. `app/escala/models.py:108`, `app/escala/services/cadastro_tipo.py:393`. |
-| Origem `False`, cópia deve persistir `False`. | Verde. | Verde. | Verde. Este controle derruba a implementação que fixa `True`. `app/escala/models.py:108`, `app/escala/services/cadastro_tipo.py:393`. |
-
-Resultados esperados por leitura estática. Execução dos REDs e do mutante [nao verificado].
-
-## 10/12 08:10 · sessao d25aa3ea726d · - · - · origem=Ronald (tmux)
-
-O censo encontrou 32 campos concretos, contando o `id` implícito. `copiar_tipo` transfere 13 valores da origem, substitui cinco e deixa 14 fora da chamada. [app/escala/models.py:24,47–211] [app/escala/migrations/0001_initial.py:19] [app/escala/services/cadastro_tipo.py:391–412]
-
-| Campo | Classificação |
-|---|---|
-| `id` | Identidade nova, atribuída ao inserir. `id` é `BigAutoField`. [app/escala/migrations/0001_initial.py:19] [app/escala/services/cadastro_tipo.py:393] |
-| `template_nome`, `descricao` | Renomeação explícita. Ambos recebem `nome_novo`. [app/escala/models.py:48,130] [app/escala/services/cadastro_tipo.py:394–395] |
-| `codigo` | Identidade nova por desenho. Recebe `AUTO` e o modelo gera o código hierárquico. [app/escala/models.py:47,761–770] [app/escala/services/cadastro_tipo.py:411] |
-| `is_template`, `editavel` | Metadados definidos explicitamente como `True`. [app/escala/models.py:126,177] [app/escala/services/cadastro_tipo.py:409–410] |
-| `nivel` | Metadado hierárquico recalculado com base no pai. [app/escala/models.py:155,771–775] |
-| `apelido` | Rótulo nominal, fica vazio. Intenção da omissão [nao verificado]. [app/escala/models.py:111–114] [app/escala/services/cadastro_tipo.py:393–412] |
-| `data_ancora` | Campo legado omitido, fica nulo. A fase do ciclo vem do vínculo. Intenção da omissão [nao verificado]. [app/escala/models.py:135–139,824–829] [app/ponto/motor_calculo_v2.py:2563–2574] |
-| `intervalo_modo` | Derivação deliberada dos horários escalares e `horarios_por_dia`. Pode mudar na cópia se a pausa só existia em `horarios_por_dia`. [app/escala/models.py:103,233–241,776–794] [app/escala/services/cadastro_tipo.py:393–412] |
-| `permite_hora_extra` | Omissão de configuração. Cai para `False`, reativando a sinalização de batida tardia quando a origem a dispensava. [app/escala/models.py:58–66] [app/ponto/management/commands/processar_alertas_turno.py:135] [app/escala/services/cadastro_tipo.py:393–412] |
-| `he_extra_antes_min`, `he_extra_depois_min` | Omissões de jornada. Cada autorização de extra fixa volta a zero. [app/escala/models.py:78–86,324] [app/escala/services/cadastro_tipo.py:393–412] |
-| `folga_calendario_padrao` | Omissão de folga. A FK fica nula e deixa de fornecer o calendário padrão para novos vínculos. [app/escala/models.py:87–93] [app/colaboradores/services/vinculo.py:152–163] [app/docs/O148-COMPLEMENTO.md:22–24] |
-| `intervalo_indenizavel` | Omissão de intervalo. A autorização `True` cai para `False`. [app/escala/models.py:106–108] [app/escala/services/cadastro_tipo.py:393–412] |
-| `intervalo_duracao_min` | Omissão de intervalo. A duração volta a 60. [app/escala/models.py:109–110] [app/docs/O148-COMPLEMENTO.md:22–24] |
-| `ciclo_dias` | Omissão de configuração do ciclo personalizado. O tamanho volta a sete. [app/escala/models.py:122–125,503,515–519] [app/escala/services/cadastro_tipo.py:393–412] |
-| `perfil_apuracao` | Omissão de configuração de apuração. A FK volta a nulo, que indica o perfil padrão no cadastro. [app/escala/models.py:185–192] [app/escala/services/cadastro_tipo.py:393–412] |
-| `horarios_por_dia` | Omissão de jornada. A cópia perde os horários e pausas específicos e, na personalizada, também perde a definição dos dias de trabalho. [app/escala/models.py:198–211,326–345,862–867] [app/docs/O148-COMPLEMENTO.md:22–24] |
-
-`template_pai` e `noturno` passam da origem para a cópia. A classe termina em `app/escala/models.py:868` e seus campos não incluem timestamps ou M2M. `blocos_ciclo` pertence à relação reversa de `TipoEscalaBloco`. `copiar_tipo` deixa esses registros na origem, enquanto `derivar_tipo` os duplica. [app/escala/services/cadastro_tipo.py:402,408,425–448] [app/escala/models.py:24,47–211,868,1515–1526]
-
-Para o RED, usar dois tipos 12x36 válidos e persistidos com 07h–19h e flag explicitamente `True` em um e `False` no outro. Em cada caso, chamar `copiar_tipo`, recarregar a nova linha e conferir sua PK distinta e sua flag persistida. A base e o mutante que remove a passagem do campo falham somente no `True`; a cura passa nos dois casos; o controle `False` também detecta uma cura que fixe `True`. A leitura da flag evita que `INT` mascare o defeito. O teste de rota existente cobre duplicação e redirecionamento. [app/escala/models.py:108,574,608–618] [app/escala/services/cadastro_tipo.py:391–412] [app/escala/views.py:144–152] [app/escala/tests/test_ui_editar_raiz.py:124–132] [nao verificado]
-
-O checkout lido ainda calcula indenização sem consumir a flag, no v2 e na releitura v3. Os registros da c16 descrevem a mudança no ramo antigo e a regra `False` sem indenização. O modelo e o rótulo HTML, inclusive no fechamento visual do ponto, seguem emitindo `INT` com `False` e turno direto acima de quatro horas. O PDF e a exportação consomem a rubrica calculada. [app/ponto/motor_calculo_v2.py:925–930,3068–3092,3831–3834] [app/ponto/calculador/periodo.py:307–331,768–771] [app/docs/RELATO.md:1149,1156] [app/docs/LEIS.md:79] [app/escala/models.py:554–576] [app/core/templatetags/hasner_filters.py:118–124,181–205] [app/templates/ponto/_fech_linha.html:36] [app/relatorios/pdf_espelho.py:453,533] [app/folha/porta_export.py:351] [app/folha/export.py:462]
-
-_11318 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11320 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
