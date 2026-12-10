@@ -1145,6 +1145,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 15:19 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c11/r.rc (15:16 rc=0) -- vermelho bloqueia 7: BOB pela L-032 = 106 trab/101 fora/0 HE (teste congela 166), oraculo noturno prorrogado 480x390, duracao com 2 leitores de cadastro, 8 pontos O280 alterados, G03 perdeu o controle, commit/DIFF [nao verificado] -> construtor_c12 Codex (wt 092125, anexo o laudo; O280 por conta da regra ponto a ponto).
 - 15:23 colhido ORACULO-E6-43-DEFEITOS inteira_c15/r.rc (15:23 rc=1): Ran 19781 FAILED 2 = Fatia2RegistroTest (base) + core.tests.test_smoke_clique_ausencia_efeito atestado_como_falta, Chromium Fetch.fulfillRequest (classe FLAKE-SMOKE-CHROMIUM, 10 inteiras com a assinatura); o diff nao toca template/static/ausencia -> modulo isolado flake_c15 na mesma wt (precedente flake_c2).
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
+- 10:24 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_c23/r.rc (10:21 rc=1): Ran 19831, FAILED failures=1 (so Fatia2RegistroTest, vermelho de base), skipped=95, xfail=43 -> opus final lancado sobre arvore=abc9a1f42 (00df5477b)
+- 10:24 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 construtor opus da cura da porta (a): 6face2de7 (tree c7684e42e) cura os 3 achados; RED em 04d43e5bf rc=2 (10 vermelhos), 4 selos rc=0 na copia, mutantes mordem (scratchpad/laudo/v3_*) -> opus final novo lancado (ERRO-BOBO se APROVA)
 - 10:21 colhido ORACULO-E6-43-DEFEITOS inteira_c17/r.rc (10:20 rc=1): Ran 19783, FAILED failures=2 (Fatia2RegistroTest de base + Bug86FolgaNaoPintaDeOkTest, o mesmo da PAR c16: pergunta 3), skipped=95, xfail=43; opus final segura ate a pergunta 3
 - 10:15 colhido VERMELHO-DE-BASE-0612-2210 pouso_c15/r.rc (10:12 rc=0): POUSADA merge 57bd90790 tree f07d902ca, cmp ok nos 2 arquivos, deploy ok 10:12:11; AVISO B3 mao dupla na trilha
 - 10:15 colhido PAR-PELO-TURNO inteira_c16/r.rc (10:13 rc=1): Ran 19825, FAILED failures=2 (Fatia2RegistroTest de base + Bug86FolgaNaoPintaDeOkTest, pergunta 3 aberta), skipped=95, xfail=42 (base 43); opus final segura ate a pergunta 3
@@ -6308,6 +6310,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 10:21:36 disjuntor (NEGOU CHAVE)** -- agente a993c890bf9d27689 -- Bash -- alvo sha1:943108eada (3226 car., na trilha privada)
 
 **10/12 07:38:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1cbada40fe (614 car., na trilha privada)
 
