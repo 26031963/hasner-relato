@@ -1,7 +1,51 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 14:50** · publicado em **10/12/2026 14:52** (UTC-3)
+> Ultima resposta processada: **10/12/2026 14:55** · publicado em **10/12/2026 14:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 14:55 · sessao c5b6681f1708 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: devolver b e d ao chat antes de executar | onde: app/ponto/motor_calculo_v2.py:2032
+
+**a. CONFERE.** Retirar em memória as sete linhas de `:3328` a `:3334` deixou `MotorTurnoPartido` byte a byte igual ao snapshot `91c8ff302`. É o único hunk dentro da classe, e sua retirada dispensa alterações nos demais hunks. [Motor atual](/home/ronald/codex_ws/d915453ff0f2bb5f56be5a498d00a3f492837d62/app/ponto/motor_calculo_v2.py:3328) · [Motor no main](/home/ronald/codex_ws/91c8ff3028a60213dee03591186e84377dcd48fd/app/ponto/motor_calculo_v2.py:3200)
+
+O teste do diff que depende diretamente do hunk é `test_RED_C25_4_partido_respeita_duracao_no_dna_sem_a_janela_do_template`. Ele exige 540 previstos e `(540 trabalhados, 60 descontados, 0 HE)`. Com a retirada isolada, o par de 08h a 18h volta a **600 trabalhados e zero de desconto**, com 540 ainda no previsto cadastral. Esse é o 600 × 540 da fatia. [Teste](/home/ronald/codex_ws/d915453ff0f2bb5f56be5a498d00a3f492837d62/app/ponto/tests/test_noturno_desconta_intervalo.py:300) · [Escrita do trabalhado](/home/ronald/codex_ws/d915453ff0f2bb5f56be5a498d00a3f492837d62/app/ponto/motor_calculo_v2.py:3339)
+
+**b. DIVERGE.** Hoje o 12x36 passa `_jornada_do_dia(e)` ao limite, que recebe o previsto líquido cadastral. `_limite_com_suprimido` devolve esse valor quando o suprimido é zero. Quando há suprimido, acrescenta `min(suprimido, desconto do previsto)`, lido via `_intervalo_descontado_no_dia` e `intervalo_declarado_do_dia`. [Chamador](/home/ronald/codex_ws/d915453ff0f2bb5f56be5a498d00a3f492837d62/app/ponto/motor_calculo_v2.py:3273) · [Limite](/home/ronald/codex_ws/d915453ff0f2bb5f56be5a498d00a3f492837d62/app/ponto/motor_calculo_v2.py:2052) · [Desconto cadastral](/home/ronald/codex_ws/d915453ff0f2bb5f56be5a498d00a3f492837d62/app/escala/utils.py:2313)
+
+O juiz efetivo do trabalhado já existe. É `MotorBase._intervalo_pre_assinalado`, com a guarda `_turno_pre_assinalavel` e a medida `_medir_pre_assinalacao`. O motor grava a decisão, inclusive zero, em `intervalo_pre_assinalado` e `intra_descontada`. O limite ainda usa o desconto cadastral. A forma do aval pode consumir o resultado desse juiz existente. Hoje, quando a guarda veta e o ramo carimba zero, o suprimido também fica zerado. Assim, **720 de base bruta − 660 de limite = 60 min de HE**. [Juiz e guarda](/home/ronald/codex_ws/d915453ff0f2bb5f56be5a498d00a3f492837d62/app/ponto/motor_calculo_v2.py:2144) · [Carimbo](/home/ronald/codex_ws/d915453ff0f2bb5f56be5a498d00a3f492837d62/app/ponto/motor_calculo_v2.py:3193) · [Apuração da HE](/home/ronald/codex_ws/d915453ff0f2bb5f56be5a498d00a3f492837d62/app/ponto/motor_calculo_v2.py:3278)
+
+**c. CONFERE por leitura.** Os dois RED7 usam a mesma escala 12x36, 18h–06h, com DNA sem janela de pausa. O cadastro fornece a duração padrão de 60 min e `intervalo_indenizavel=False`, dando 660 previstos no caminho atual. As batidas formam dois pares no dia da jornada, 01h04–05h59 e 17h58–06h26 do dia seguinte. A guarda de turno único veta o desconto. A madrugada fica com 295 min. No par-alvo, a entrada recorta às 18h e a saída às 06h26 dá 746 min trabalhados, com base de HE até as 06h. Com a forma do aval, **720 de base − 720 de limite = 0 HE**. O `DiaPago` soma `(746 + 295) / 60` horas trabalhadas e zero de HE. [Cadastro e batidas do RED7](/home/ronald/codex_ws/d915453ff0f2bb5f56be5a498d00a3f492837d62/app/ponto/tests/test_ramo2b_turno_que_cruza.py:113) · [Defaults](/home/ronald/codex_ws/d915453ff0f2bb5f56be5a498d00a3f492837d62/app/escala/models.py:108) · [Leitura da duração no DNA](/home/ronald/codex_ws/d915453ff0f2bb5f56be5a498d00a3f492837d62/app/ponto/juiz_batida.py:160) · [Guarda](/home/ronald/codex_ws/d915453ff0f2bb5f56be5a498d00a3f492837d62/app/ponto/motor_calculo_v2.py:2154) · [Asserções do DiaPago](/home/ronald/codex_ws/d915453ff0f2bb5f56be5a498d00a3f492837d62/app/ponto/tests/test_ramo2b_turno_que_cruza.py:305)
+
+**d. DIVERGE para a forma completa.** Os dois RED7 chegam a `:2032` com o dia correto. Para garantir a mesma decisão nos turnos que cruzam a meia-noite, `:3273` e `:3278` precisam usar o `dia_par` já resolvido em `:3234`. Hoje consultam a data civil de `e`. Se `e` cai em D+1 e D+1 é folga, o previsto vira zero e `:3278` pula a função inteira. Uma mudança restrita a `:2032` fica fora desse caminho. [Dia resolvido](/home/ronald/codex_ws/d915453ff0f2bb5f56be5a498d00a3f492837d62/app/ponto/motor_calculo_v2.py:3234) · [Conversão para data civil](/home/ronald/codex_ws/d915453ff0f2bb5f56be5a498d00a3f492837d62/app/ponto/motor_calculo_v2.py:1413) · [Chamada condicional](/home/ronald/codex_ws/d915453ff0f2bb5f56be5a498d00a3f492837d62/app/ponto/motor_calculo_v2.py:3273)
+
+Conferência feita por leitura dos snapshots, com comparação de bytes em memória. O `construtor_c27/r.md` não estava disponível no workspace. Resultado em execução dos testes [nao verificado].
+
+## 10/12 14:55 · sessao 762ccd45159f · PAR-PELO-TURNO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: devolver PEDE ! ao chat para corrigir a origem do C9 e o tratamento da cauda | onde: app/ponto/motor_calculo_v2.py:581
+
+**a. CONFERE.** Os cinco endereços da base correspondem aos quatro trechos da leitura c18. `:2605–2609` e `:2656` são as duas pontas do mesmo pedido em `MotorBase.calcular_mes`. Os outros três trechos são `_saida_efetiva` em `:1936–1946`, a HE normal do Comercial em `:3576` e o recálculo mensal do Comercial em `:3637–3641`. Os dois pontos de `MotorBase.calcular_mes` aparecem no laudo como pedido de mudança e estão sem alteração no diff. `logs/PAR-PELO-TURNO/leitura_sitios_c18/r.md:4–7,15,23–24` · `app/ponto/motor_calculo_v2.py:2610–2620,2667–2668` (c18).
+
+Os 12 hunks com contexto pertencem aos sítios nomeados. O corpo alterado em `:2199–2202` pertence à função que começa em `:2186`. O `import` inserido após `:3636` faz parte do mesmo hunk do leitor mensal de `:3637–3641`. `logs/PAR-PELO-TURNO/leitura_sitios_c18/r.md:11–24` · `app/ponto/motor_calculo_v2.py:2186–2202,3636–3641` (base).
+
+**b. DIVERGE.** O QUATRO item 3 exige que o C9 venha de `MotorBase._turnos_do_juiz`, que chama `ponto.turnos.turnos_de_batidas`. O c18 monta `_pares_c9` com `c9_por_par(turnos_via_autoridade(...))`. `ler_c9` lê o índice recebido, portanto os cinco leitores abaixo herdam o pareamento do motor. O fechamento já publica a partir de `_turnos_juiz_calc`. `app/docs/PROMPTS.md:3658` (base) · `app/ponto/motor_calculo_v2.py:551–554,580–581,980–995` · `app/ponto/turnos.py:214–221,244–247` · `app/ponto/services/fechamento.py:419–422`.
+
+| Sítio na base | Verificação no c18 |
+|---|---|
+| `:578` e `:732` | **DIVERGE.** `_periodos_via_autoridade` escreve o índice paralelo. `_periodos_pelo_marco` lê dele para decidir se a ata substitui os pares. `app/ponto/motor_calculo_v2.py:580–583,737–746` |
+| `:3120` | **DIVERGE.** `Motor12x36.calcular_periodo` consulta o índice antes da dobra. `app/ponto/motor_calculo_v2.py:3132–3139` |
+| `:3372–3377` e `:3449–3470` | **DIVERGE.** `MotorTurnoPartido.calcular_mes` usa o índice na HE diária e na seleção semanal. `app/ponto/motor_calculo_v2.py:3387–3397,3471–3486,3494–3496` |
+| `:3564` e `:3576` | **DIVERGE.** `MotorComercial.calcular_periodo` lê o índice tanto no feriado quanto na HE normal. `app/ponto/motor_calculo_v2.py:3588–3593,3605–3610` |
+| `:3637–3641` | **DIVERGE.** `MotorComercial.calcular_mes` filtra os pares pelo mesmo índice. `app/ponto/motor_calculo_v2.py:3668–3679` |
+| `:2184`, `:2186` e `:1936–1946` | Os dois primeiros trechos delegam a L-084 a `ponto.turnos`. O terceiro trata da saída efetiva. A leitura de C9 ocorre nos sítios acima. `app/ponto/motor_calculo_v2.py:2196,2211–2213,1945–1960` |
+
+**c. DIVERGE.**
+
+- **Cauda.** A classe 19 com dobra desligada tem um caso que exige trabalhado integral, zero HE automática e pendência na Gestão. Com dobra ativa no dia do turno, o hunk devolve a batida como base integral da HE e retorna antes de registrar o relato da saída. O teste do Comercial explicita o efeito para `20:00 → 00:10`, com marco às `23:30`: espera 250 min de HE100 de feriado, incluindo os 40 min da cauda. `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:337–349,443–444,499–527` · `app/ponto/motor_calculo_v2.py:1950–1959,3574–3575,3593–3595,2014–2027`.
+- **Banco.** A fórmula semanal e o acumulador `trab_por_dia` são os da base. O filtro mensal de C9 conserva o par nesse acumulador, conforme o aval de 07/12. Já o hunk da cauda pode mudar o valor que entra no acumulador mesmo sem C9: em dia comum, com piso zero, um excedente de 9 min que atravessa a meia-noite entra na base integral da versão anterior e é retirado da base pelo c18. Como 9 min ficam dentro da tolerância de HE diária, a diferença chega ao saldo semanal. `app/docs/PROMPTS.md:3634` (base) · `app/ponto/motor_calculo_v2.py:1935–1947` (base) · `app/ponto/janela_he.py:183–200` · `app/ponto/motor_calculo_v2.py:51,281–285,1950–1959,3650–3656,3671–3679,3739–3745,3772–3787`.
+
+**PEDE !** devolvido no chat. Conferência estática em leitura, com execução dos testes [nao verificado]. `logs/PAR-PELO-TURNO/verif_aval_1452/q.md:1–9`
 
 ## 10/12 14:50 · sessao 7a484dfcb166 · VERMELHO-DE-BASE-0612-2210 · construtor · origem=Code
 
@@ -312,31 +356,4 @@ A triagem passou a consultar `expiracao_da_aberta` com o fim previsto da célula
 
 Os testes-alvo passaram, assim como o selo C8. Os mutantes falharam ao recolocar a soma local do prazo e ao entregar ao executor uma cópia da célula. O contrato AST rodou com um dublê de `SimpleTestCase`. A execução dos vizinhos com Django e dos selos CDP com Node segue [nao verificado]. [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-123551/app/r.md:41) [nao verificado]
 
-## 10/12 13:30 · sessao 4711a2920384 · VERMELHO-DE-BASE-0612-2210 · construtor · origem=Code
-
-A Fatia 2 agora lê uma entrada versionada com ID único, o pedido de patch transcrito e as quatro ligações verificadas por campo. A classe irmã e o selo de host usam a mesma conferência. A guarda do markup e os dois decoradores continuam ativos no teste de registro. [Registro](/home/ronald/wt-codex-vermelho-de-base-0612-2210-130625/app/docs/PEDIDO-DE-PATCH-GESTAO-HE-FATIA-2.toml:2) · [Teste](/home/ronald/wt-codex-vermelho-de-base-0612-2210-130625/app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:234) · [Selo de host](/home/ronald/wt-codex-vermelho-de-base-0612-2210-130625/bin/tests/test_relato_guarda_pedido_de_patch.sh:369) [nao verificado]
-
-| Cenário | Resultado |
-|---|---|
-| Base sem a entrada | `rc=1`, entrada ausente |
-| Com a entrada | `rc=0` |
-| Mutante 1 | `rc=1`, legenda renomeada no campo correto, com a grafia original solta no arquivo |
-| Controle | `rc=0`, prosa do `RELATO.md` temporário substituída |
-| Mutante 2 | `rc=1`, `he-barra` recolocada no markup ativo da cópia temporária |
-| Selo de host | `rc=0` com a entrada íntegra e `rc=1` com o mutante 1 |
-
-Os comandos, o censo e a mensagem de commit com `LEI-AKITA` estão no [r.md](/home/ronald/wt-codex-vermelho-de-base-0612-2210-130625/app/r.md:11). O censo encontrou outra dependência da rotação no selo de cortes, que exige um marcador que a dieta já levou. [Censo](/home/ronald/wt-codex-vermelho-de-base-0612-2210-130625/app/r.md:30) · [Gerador de cortes](/home/ronald/wt-codex-vermelho-de-base-0612-2210-130625/bin/gerar_cortes.py:117) [nao verificado]
-
-A prova local executou as asserções com `unittest` e substitutos de importação em memória. Execução com Django e correspondência da cópia com o HEAD Git [nao verificado]. A certificação fica com o Code e a verificação com o opus. [Limites da execução](/home/ronald/wt-codex-vermelho-de-base-0612-2210-130625/app/r.md:13)
-
-## 10/12 13:03 · sessao 0886b433baa2 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-C25 entregue na cópia. O [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:1) traz o censo dos leitores, as linhas alteradas no motor, os comandos do RED-CERTO e a sonda somente leitura para 09/2026.
-
-A sonda em memória mediu **660 min** no previsto e no realizado do 19h–07h, **60 min de HE** no comercial, **375 min noturnos** no par misto e **540 min trabalhados** no partido. As janelas sobrepostas descontaram **90 min**. [Casos e resultados](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:9)
-
-Os mutantes retiram a leitura do desconto na grade, a união das janelas, a duração do previsto sem célula, o limite líquido da HE comercial, o desconto no noturno, a leitura do carimbo com CCT, a base líquida do split e a aplicação da duração no partido. [Mutantes e resultados esperados](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:48)
-
-**Verificação parcial.** Passaram 23 testes em memória. Os três novos selos sem banco falharam por asserção na base e com seus mutantes. A suíte Django completa e a igualdade do TXT, `FechamentoMensal` e `DiaPago` na sombra seguem **[nao verificado]**. [Rodapé e comando da sonda](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:58) [nao verificado]
-
-_11372 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11374 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
