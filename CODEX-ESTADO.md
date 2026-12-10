@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 08:16** · publicado em **10/12/2026 08:16** (UTC-3)
+> Ultima resposta processada: **10/12/2026 08:19** · publicado em **10/12/2026 08:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 08:19 · sessao 0bf970bc5022 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: bloqueia 11 | proximo: registrar a baixa da catraca, corrigir o teste do POST e capturar a consulta bloqueada na F4e | onde: app/core/tests/test_medida_turno_do_par.py:494
+
+Pelo placar fornecido, a `inteira_c17` fez 19.827 testes e teve 10 FAIL e 2 ERROR, dos quais só `Fatia2RegistroTest` é vermelho permitido. O anexo transcreve 9 FAIL e 2 ERROR. O traceback da pista para o C8c está [nao verificado], mas reproduzi a falha na cópia. A comparação Git com o pai de `2aac09d98` e com `ca8c1116b` está [nao verificado] porque a cópia veio sem histórico Git. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:257`, `app/chamados/tests/test_e3_c8c_sem_banco.py:162`.
+
+### Dia do passivo e registros da catraca — 7 FAIL
+
+A causa comum é a retirada da projeção civil de `_dia_admitido_no_lote`. Sem `data_evento`, a função agora consulta `dia_do_turno_da_batida` pelo slot ou pela batida de origem e recusa quando o juiz não devolve dia. O censo da cópia mediu **56 → 55 derivações**, **53 → 52 B1** e **110 → 109 ocorrências**, com uma única baixa em `_dia_admitido_no_lote`. O `timezone.localdate(ts)` em `reparar` já tem entrada própria e mede divergência de competência. A atribuição à c17 é inferida desse encaixe com os tracebacks e da c16b informada. `app/chamados/services/passivo_validado.py:105`, `app/chamados/services/passivo_validado.py:381`, `app/core/tests/test_medida_turno_do_par.py:128`, `app/core/tests/test_medida_turno_do_par.py:270`.
+
+| Falha | Causa |
+|---|---|
+| `CATRACA_linhas_reais_congeladas` | O dicionário congelado ainda exige uma ocorrência no sítio retirado. `app/core/tests/test_medida_turno_do_par.py:270`, `app/core/tests/test_medida_turno_do_par.py:554` |
+| `CATRACA_numeros_exatos` | A medição 55 cai na asserção `DESCEU` contra o registro 56. `app/core/tests/test_medida_turno_do_par.py:494`, `app/core/tests/test_medida_turno_do_par.py:528` |
+| `MORDE_candidato_amplo_novo` | O mutante deve entrar só na lista de candidatos. A chamada à catraca cai em 55 contra 56 antes de conferir a lista. `app/core/tests/test_medida_turno_do_par.py:777`, `app/core/tests/test_medida_turno_do_par.py:781` |
+| `MORDE_chamada_morta_no_juiz` | A mesma baixa derruba a catraca antes da asserção sobre a composição. `app/core/tests/test_medida_turno_do_par.py:634`, `app/core/tests/test_medida_turno_do_par.py:637` |
+| `MORDE_dia_novo_sobe_contador_2` | O mutante soma uma derivação, chega a 56 e empata com o registro velho. Por isso `SUBIU` não dispara. `app/core/tests/test_medida_turno_do_par.py:908`, `app/core/tests/test_medida_turno_do_par.py:492` |
+| `test_registro_por_sitio` | O detector encontra zero sítios novos e uma entrada obsoleta, a projeção civil de `_dia_admitido_no_lote`. `app/ponto/tests/test_contract_no_batida_date.py:198`, `app/ponto/tests/test_contract_no_batida_date.py:478` |
+| `C8cSemBanco.test_selo_turno_sem_derivacao_nova` | O teste carrega a mesma catraca. Na cópia, cai em `55 < 56` antes de checar a ausência da derivação em `CargaDaVida`. `app/chamados/tests/test_e3_c8c_sem_banco.py:153`, `app/chamados/tests/test_e3_c8c_sem_banco.py:162` |
+
+**Cura mínima.** Registrar no mesmo commit `derivacoes_de_dia=55` e `B1=52`, retirar só a chave de `_dia_admitido_no_lote` de `REGISTRO` e `CONTAGENS_REGISTRADAS` e excluir a entrada `P` obsoleta do contrato por sítio. Com essas mudanças só em memória, os sete casos acima e os controles de composição e candidatos passaram. `app/core/tests/test_medida_turno_do_par.py:128`, `app/core/tests/test_medida_turno_do_par.py:203`, `app/core/tests/test_medida_turno_do_par.py:270`, `app/ponto/tests/test_contract_no_batida_date.py:198`.
+
+### Teste do POST de justificativa — 1 FAIL e 2 ERROR [nao verificado]
+
+- **`test_ruff_zero`.** Os dois `B023` vêm do mesmo `lambda`, que captura `busca_legada` e `candidatas` do laço. Vincular os dois valores como argumentos padrão na criação do callback cura na origem. `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:145`, `app/core/tests/test_contract_esmeril.py:24`.
+- **Subcasos “dia da célula” e “dia declarado sem célula”.** O teste troca a entrada em `sys.modules`, mas a view lê `vinculos` no pacote pai `chamados.services`. Com esse atributo já carregado, a view chama a função real, que encontra um `SimpleNamespace` sem `justificativa_relacionada_id`. Reproduzi os dois erros com o pacote pai pré-carregado. A cura mínima é aplicar `patch.object` ao atributo `vinculos` do pacote pai no teste. Com essa troca e a captura do laço em memória, passaram os dois subcasos e o controle que exige HTTP 400 para cobrança ambígua. `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:129`, `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:146`, `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:152`, `app/api/views.py:1969`, `app/chamados/services/vinculos.py:84`.
+
+Os três bloqueios são atribuíveis, por inferência, à cobertura do POST na c17, dada a c16b informada. A introdução exata de cada linha pelo diff está [nao verificado]. `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:106`, `app/api/views.py:1925`.
+
+### F4e — 1 FAIL
+
+`test_flip_automatico_e_correcao` recebeu `None` onde exigia `('trava', 'colaboradores_colaborador')`. Nesse cenário, o observador só retorna depois de encontrar o PID do flip entre os bloqueadores da correção. O `None` vem de `_operacao`, que não classificou a consulta observada. A F4e já fazia parte da obra. O SQL efetivo e a atribuição da falha à c17, à base ou a outra obra estão [nao verificado]. `app/ponto/tests/test_f4e_ordem_batida.py:88`, `app/ponto/tests/test_f4e_ordem_batida.py:230`, `app/ponto/tests/test_f4e_ordem_batida.py:283`, `app/docs/RELATO.md:3275`.
+
+**Cura mínima condicionada à evidência.** Expor no erro o SQL observado, os PIDs e os comandos iniciados pela correção. Se o SQL confirmar a trava do colaborador, ajustar só `_operacao` para reconhecer a forma observada. Se revelar uma espera fora de ordem, corrigir a porta responsável, preservando Colaborador antes de Batida e as asserções da F4e. A execução em PostgreSQL e a inteira após as curas estão [nao verificado]. `app/ponto/tests/test_f4e_ordem_batida.py:126`, `app/ponto/tests/test_f4e_ordem_batida.py:237`, `app/ponto/tests/test_f4e_ordem_batida.py:283`, `app/ponto/services/flip_batida.py:20`, `app/chamados/services/regularizacao_ext.py:104`.
+
+### Vermelho permitido — Fatia2
+
+O teste falha porque o `RELATO.md` lido na pista perdeu a menção a `url_autorizar_marcados`. É o vermelho de base permitido no pedido. Fica fora da cura da c17. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:60`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:254`.
 
 ## 10/12 08:16 · sessao 84276d768709 · VERMELHO-DE-BASE-0612-2210 · leitura · origem=Code
 
@@ -480,12 +519,4 @@ O F9c da O280 afirma zero desconto para a mesma janela 12h–13h dentro de um pa
 
 Cura proposta na matriz local. Manter um caso de duas pontas longe com a expectativa da L-084 e usar uma linha com `hf=17:30` para provar os 60 min da janela fixa quando um delta é exatamente 180, preservando o `assertEqual` e a O280. `app/ponto/tests/test_he_intra_dobrada.py:442-460`, `app/ponto/motor_calculo_v2.py:2279-2282`, `app/ponto/tests/test_o280_bateria_da_lei.py:3473-3477`.
 
-## 10/12 06:11 · sessao 6077a8c6ea0b · - · - · origem=Ronald (tmux)
-
-**4 ERROR da c13.** O pai c12 `b4128159c` já continha o teste e o mesmo `SimpleNamespace`, mas `marcos_do_dia` era chamado somente no ramo de janela fixa. A c13 passou a chamá-lo também para duração positiva. Nos quatro subcasos com 75 min, o dublê quebra antes de `reler`. Com zero, o motor retorna antes da chamada. (`b4128159c:app/ponto/motor_calculo_v2.py:2131–2151`, `b4128159c:app/ponto/tests/test_he_intra_dobrada.py:486–533`, `app/ponto/motor_calculo_v2.py:2131–2148`, `app/ponto/tests/test_he_intra_dobrada.py:519–546`.)
-
-**Cura proposta.** Acrescentar ao vínculo de teste `marcos_do_dia=lambda *_a, **_kw: (entrada.time(), marco_he.time(), None, None)`. Os marcos ficam 19h e 7h nos dois brutos, com 0/0 ou 0/80 min de distância. O vínculo real fornece a tupla e o helper da classe já modela essa interface. Preservar os asserts. (`app/ponto/tests/test_he_intra_dobrada.py:212–222`, `app/ponto/tests/test_he_intra_dobrada.py:519–555`, `app/escala/models.py:1109–1114`, `app/ponto/motor_calculo_v2.py:2263–2282`.)
-
-**2 FAIL da c13.** A expectativa do cenário de janela fixa conflita com F9c no O280. F9c usa os mesmos marcos e pausa e um par de 300 min com deltas de 210/210. A regra preserva os 300 sem desconto e sem indenização. Os deltas de 210/270 do par curto preservam os 240 brutos pelo mesmo critério. Para manter o teste de recorte e os asserts, mudar apenas o marco de entrada do caso de 07h para 07h30 e nomeá-lo pela borda de três horas. O caso preserva o mesmo par e a mesma expectativa de 180 min líquidos. (`app/docs/LEIS.md:80`, `app/docs/LEIS.md:116`, `app/ponto/tests/test_o280_bateria_da_lei.py:3448–3479`, `app/ponto/tests/test_o280_bateria_da_lei.py:4108–4126`, `app/ponto/tests/test_he_intra_dobrada.py:434–460`, `app/ponto/motor_calculo_v2.py:2139–2159`, `app/ponto/motor_calculo_v2.py:2263–2282`, `CLAUDE.md:39–45`.)
-
-_11302 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11303 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
