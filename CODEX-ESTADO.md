@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 16:24** · publicado em **10/12/2026 16:24** (UTC-3)
+> Ultima resposta processada: **10/12/2026 16:26** · publicado em **10/12/2026 16:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 16:26 · sessao 792e07cf41e3 · PAR-PELO-TURNO · construtor · origem=Code
+
+A c22 tratou oito das dez falhas da obra. Sete passaram em sondas locais. A oitava recebeu a anotação de tipo na origem e o mypy fica [nao verificado]. A classificação das dez falhas, os resultados e o mapa do aval estão no [r.md](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:4).
+
+Os dois RED7 chegaram a **0 HE e 0 indenização** no motor e no DiaPago. As sondas também confirmaram **244 minutos no banco** e, em dia de dobra, **40 minutos trabalhados na cauda, 0 HE na cauda e 40 minutos pendentes na Gestão**. [app/r.md:32,38–39]
+
+**PEDE !** Duas falhas seguem ativas. [app/r.md:19]
+
+- **B-I28** ainda gera 11 minutos de HE50 e um falso Cadastro x Realidade. A janela e a pontualidade precisam receber o dia da jornada já resolvido pelo cálculo mensal. [app/ponto/motor_calculo_v2.py:1729,2321,2361,2386,2445–2480,2759–2761]
+- **Selo C9** ainda detecta o índice privado. A migração exige aval para os leitores da ata, 12x36, Partido e Comercial por período. [app/ponto/motor_calculo_v2.py:737–742,3158–3161,3413–3415,3614–3618]
+
+**Mutantes executados.** Repor o acesso direto à coleção de caudas restaurou o erro do Comercial. Voltar a consultar o intervalo no Flip e retirar a chamada L-084 da ata derrubaram os selos. Repor a guarda anterior do RED7 devolveu 60 minutos de indenização no motor e 1 hora no DiaPago. Omitir a função do cadastro da composição derrubou a catraca. Esvaziar a C9 mensal devolveu 288 minutos de HE. Ignorar a cauda no banco devolveu 235 minutos. Usar a batida como limite da HE ou voltar a exigir estouro do teto no relato derrubou as provas de dobra e pendência. [app/r.md:26–39]
+
+A execução dos módulos pedidos parou no import de `django.core`. A suíte Django, a execução do mutante de tipagem e a certificação Code/opus ficam [nao verificado]. [app/r.md:49–51] [nao verificado]
+
+## 10/12 16:25 · sessao 6ad99361c67b · - · - · origem=Ronald (tmux)
+
+Sondas sem banco concluídas. Nenhum arquivo editado.
+
+- DSR Comercial reproduziu o `AttributeError` na c21, passou na cópia e voltou a falhar com o mutante que lê `_caudas_na_virada` diretamente. [ponto/tests/test_ramo2_heranca_vao.py:545] [nao verificado]
+- Banco Comercial manteve 244 minutos. O mutante que ignora a cauda devolveu 235. [ponto/tests/test_motor_he_c9.py:134]
+- As duas provas de dobra passaram na cópia. Devolver a batida como limite da HE causou duas falhas. Voltar a exigir que a cauda exceda o teto para registrar a pendência causou outras duas. [ponto/tests/test_noturno_v4_janela_dia_do_turno.py:443] [ponto/tests/test_noturno_v4_janela_dia_do_turno.py:482]
+- A classe `ParPeloTurnoTest` passou com 27 testes. Apagar o índice C9 do cálculo mensal restabeleceu os 288 minutos de HE na prova de geometria. Os dois testes de integração ficam [nao verificado]. [ponto/tests/test_par_pelo_turno.py:417] [ponto/tests/test_par_pelo_turno.py:520] [nao verificado]
+- B-I28 reproduziu `2 != 1` na c21. Na cópia, as três asserções ativas identificaram a acusação falsa de cadastro, a base da HE ausente e os 11 minutos de HE50. [ponto/tests/test_o280_bateria_da_lei.py:5135]
 
 ## 10/12 16:24 · sessao 89a887fd7879 · - · - · origem=Ronald (tmux)
 
@@ -202,59 +227,4 @@ Os dois testes novos passaram com a cura e falharam por asserção na c15 e com 
 
 Os oito subcasos da Razão da Sobra passaram. Os dois casos ORM, o Ruff integral e a suíte completa ficam **[nao verificado]** nesta cópia. A certificação fica com o Code e o opus verificador. [Resultados locais](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:38) [nao verificado]
 
-## 10/12 15:06 · sessao c07623490a1e · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | proximo: conferir a linha LEI-AKITA no corpo de 83c7e0991 | onde: CLAUDE.md:60
-
-**1. CONFERE a cura do achado do opus nas duas portas.** E e S passam para `_motivo_da_lei` o resultado de `dia_do_turno_da_batida(colab, tentativa=(ts_efetivo, tipo))`, depois da decisão de tipo e antes da gravação. No ramo E, a consulta depende de haver turno aberto fora do intervalo e de `orfao_14h` ainda estar ausente. `app/api/views.py:575,628,642,645,660` · `app/api/views_core.py:559,617,631,634,649`
-
-- **23h50 offline e 03h00 no noturno.** Os quatro casos passaram na cópia. Ao restaurar em memória `agora_local.date()` em cada porta separadamente, falharam os dois casos daquela porta. O cenário das 03h00 chega com dez minutos de atraso e exercita a tipagem retroativa. Ao vivo, um aberto fora do intervalo pode converter E em S antes dessa guarda. `app/api/tests/test_dia_batida_c1.py:58,85,89,92,97,100` · `app/ponto/turnos.py:2569,2573`
-- **Atraso acima de 24h, sem escala e D+1 folga.** Em ambas as portas, a sonda em memória registrou consulta a **D** para E de D às 23h50 recebida 25h20 depois, a **D+1** para E às 03h00 sem escala e a **D** para E às 03h00 com o noturno 19h–07h, volta de pausa às 03h00 e D+1 sem marcos. A janela do aparelho aceita até 48h. O ensaio de folga simulou os marcos e substituiu a resposta da lei por um `Mock`. A classificação com ata e banco reais fica [nao verificado]. `app/api/hora_do_aparelho.py:63,141,153` · `app/ponto/turnos.py:1292,1903,1927,1954` · `app/escala/servico_jornada.py:308,310` · `app/ponto/tests/dia_batida_c1_apoio.py:115,145`
-- **Limite da cura.** Com E às 19h, tentativa E às 23h50 e S às 06h50 já gravada quando chega a tentativa offline, a sonda viu **zero** chamadas à lei nas duas portas. A guarda anterior consulta `turno_aberto_de`, cuja chamada avulsa usa a janela civil sem passar o corte `ate`. A S posterior pode fechar o par antes de a porta chegar à consulta do dia. Esse comportamento já existia no trecho preservado pelo patch. `app/api/views.py:642,645` · `app/api/views_core.py:631,634` · `app/ponto/turnos.py:2261,2282,2358`
-
-**2. CONFERE que é leitura. A tentativa pode mudar outros pares na simulação.** Com E gravada às 19h de D e S gravada às 06h50 de D+1, sem escala, incluir E tentativa às 04h de D+1 separou o par e moveu a S para D+1 no resultado com `com_turnos=True`. A leitura seguinte sem tentativa devolveu o par original, em D. O juiz monta uma lista local com a tentativa sem PK, carimba atributos transitórios nas instâncias carregadas e pareia sobre cópias por segmento. A chamada das APIs recebe só o dia da tentativa, não fornece os caches opcionais e não persiste o resultado. `app/ponto/turnos.py:365,1424,1497,1907,1954,3085,3098,3103,3163,3183,3207` · `app/api/views.py:645` · `app/api/views_core.py:634`
-
-**3. CONFERE zero chamadores de produção de `_motivo_da_lei` com data civil. DIVERGE de um zero geral no repo.** São quatro chamadas nos dois wrappers da API. O PWA chama `motivo_da_lei` diretamente, também com o dia da tentativa. As chamadas com data literal são testes do wrapper. A API ainda usa data civil provisória no contexto da S e a substitui pelo dia julgado ou remove o contexto antes da emissão. `app/api/views.py:389,628,631,645,738,746` · `app/api/views_core.py:373,617,620,634,727,735` · `app/ponto/services/triagem_batida.py:653,654` · `app/api/tests/test_hx_porta_consulta_lei.py:18,24,29`
-
-A varredura AST de `app/` bateu com o registro sem sítios novos ou obsoletos. São **49 J** de juízo, **84 P** de carga/geometria e **56 E** de exibição/diagnóstico. O patch retira dois J do registro. Os 49 J restantes estão abaixo, incluindo os dois contextos provisórios da API. `app/ponto/tests/test_contract_no_batida_date.py:144,151,157,427,446,466` · `app/core/medida_turno_do_par.py:231`
-
-| Área | Sítios J na cópia |
-|---|---|
-| API | `app/api/views.py:631` · `app/api/views_core.py:620` |
-| Chamados | `app/chamados/juizes.py:174,283` · `app/chamados/services/desvio_escala.py:65` · `app/chamados/services/disputa_emissao.py:730,731` · `app/chamados/services/limbo_folgas.py:36,158` (dois na 158) · `app/chamados/services/materializacao.py:452` |
-| Escala e folha | `app/escala/utils.py:187,1958` · `app/folha/export.py:518` |
-| Ponto | `app/ponto/calculador/nucleo.py:141,241` · `app/ponto/janelas.py:96` · `app/ponto/motor_calculo_v2.py:626,734,735,1054,1399,1485,2306,2346,2371,2451,2453,2463,2663,2691` · `app/ponto/propositor.py:364` |
-| Serviços de ponto | `app/ponto/services/cartorio.py:1337` · `app/ponto/services/credito_parcial.py:77` · `app/ponto/services/dia_pago.py:132` · `app/ponto/services/esmeril_espelho.py:179,186` · `app/ponto/services/fechamento.py:253,1005,1051,1892` (dois na 1892) |
-| Comandos de ponto | `app/ponto/management/commands/detectar_par_relampago.py:181` · `app/ponto/management/commands/diff_calculador.py:244` · `app/ponto/management/commands/e6_piso_autopsia.py:91` · `app/ponto/management/commands/emitir_furo_retroativo.py:71` · `app/ponto/management/commands/marcar_abandono_provisorio.py:56` · `app/ponto/management/commands/reconciliar_grade.py:90` · `app/ponto/management/commands/supra_juiz.py:121` |
-
-Fora do universo desse selo, há contagens civis nos instrumentos `bin/r3_turno_aberto_alcanca.py:62` e `bin/censo_folha.py:24`. Alcance de leitores dinâmicos, [nao verificado].
-
-**4. CONFERE as duas ressalvas.** O custo subiu quando a guarda do ramo E passa. O diff acrescenta **uma execução do carregador**, com três consultas explícitas na carga principal — histórico apurável inteiro, células e vínculos — e uma quarta se faltarem vínculos geradores. Na retroativa que continua E, já houve uma consulta ao juiz antes da tipagem e a segunda recarrega os dados. Total líquido de SQL e p95 do endpoint, [nao verificado]. O comando da sombra mede `registrar_batida` diretamente e, assim, fica fora do trecho novo da view. O nome `expiracao_da_aberta` segue no leitor com `fim_previsto=j_fim`. `app/api/views.py:590,645` · `app/api/views_core.py:574,634` · `app/ponto/turnos.py:3165,3169,3209,3222` · `app/escala/alimentacao.py:77,150,159` · `app/ponto/management/commands/medir_p95_juiz_unico.py:30,92` · `app/ponto/services/triagem_batida.py:424`
-
-**5. CONFERE o escopo do patch anexado.** A mudança de produção só acrescenta leituras do juiz existente. O escritor continua sendo `registrar_batida`. O patch não acrescenta fallback ou `except` genérico, não toca `motor_calculo_v2.py` nem exportação, e não afrouxa, apaga ou marca testes com `skip` ou `xfail`. A mudança numérica é a retirada de um ordinal em cada registro da API, correspondente aos dois usos removidos. O `except Exception` já existente em `motivo_da_lei` envolve `classificar_falta`. A nova avaliação do argumento pelo juiz ocorre antes desse `try`. Integridade da competência exportada em produção, [nao verificado]. `app/api/views.py:645,660` · `app/api/views_core.py:634,649` · `app/escala/servico_jornada.py:565,568` · `app/api/tests/test_dia_batida_c1.py:58,85` · `app/ponto/tests/test_contract_no_batida_date.py:151,157`
-
-**6. CONFERE o padrão realizado. Campo literal do commit, [nao verificado].** O diff realiza **Single Source of Truth / um juiz por pergunta** ao fazer os dois leitores restantes consultarem a fonte existente. A cópia não expõe o corpo de `83c7e0991`, então o valor literal de `padrao=` e o vínculo do patch ao commit ficam [nao verificado]. Esse é o bloqueio de certificação. A regra exige a linha no próprio commit. `app/docs/PLANO-PADROES.md:55` · `app/api/views.py:645` · `app/api/views_core.py:634` · `CLAUDE.md:58,60,65`
-
-A inteira informada terminou `FAILED`, com **19.877 testes e uma falha**. Na cópia, a execução isolada do selo reproduziu o assert de nome do `RELATO` na linha 257, por `limite_decisao_rotulo`. O mesmo assert está documentado como vermelho de base e o aval admite variação no nome ausente. O log bruto da pista3 fica [nao verificado]. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:60,61,255,257` · `app/docs/RELATO.md:827,878` · `app/docs/PROMPTS.md:3616`
-
-## 10/12 15:04 · sessao 1b8ba0b8d4e6 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: devolver b e c ao chat para revisão do aval | onde: app/ponto/motor_calculo_v2.py:2032,3206
-
-**a. CONFERE.** Comparei os bytes com `91c8ff302` e com `main`. Retirar `:3328–3334` deixa `MotorTurnoPartido` idêntico aos dois. Os demais pontos da V2 ficam fora da classe. `MotorTurnoPartidoNoturno` já é idêntico, e o hash do Partido após a retirada coincide com o selo. `app/ponto/motor_calculo_v2.py:3298`, `:3328`, `:3615`, `:4010` · `app/ponto/tests/test_ramo2b_c2u_escopo.py:72`
-
-**b. DIVERGE.** O veto fica no `pode_descontar` local. O retorno `(0, (), 0)` também representa outros motivos, e o período grava só `intervalo_pre_assinalado=True` e `intra_descontada=0`. Em `:2032` há os turnos do juiz para repetir a consulta à guarda existente, mas o resultado específico do veto não chega ali. No RED7, o suprimido indenizado fica em zero e o limite atual fica em **660**. Se os 60 do veto chegarem ao cálculo do limite, ele sobe a **720**. Gravá-los em `minutos_intrajornada_indenizada` também lançaria **1 h de indenização** no `DiaPago`. `app/ponto/motor_calculo_v2.py:2052`, `:2070`, `:2121`, `:2144`, `:2175`, `:2775`, `:3193` · `app/ponto/services/dia_pago.py:210`
-
-A regra restrita ao veto ainda deixa nascer HE **com desconto efetivo**. Exemplo por leitura: turno único 07h–19h, template com pausa fixa de 90 min e DNA sem `marcos` com `intervalo_livre=True`. O previsto herda a janela fixa do template e desconta 90, chegando a **630**. A pré-assinalação usa a duração de 60 e deixa **660** na base. A guarda passa e o motor gera **30 min de HE50**, embora as batidas coincidam com as bordas contratadas. `app/escala/models.py:1135`, `:1213` · `app/escala/utils.py:2343`, `:2357` · `app/ponto/juiz_batida.py:154`, `:172` · `app/ponto/motor_calculo_v2.py:2154`, `:2205`, `:3193`, `:3278`
-
-**c. DIVERGE.** Passar `dia_par` em `:3273` e `:3278` corrige as duas chamadas diretas. Antes delas, `:3206` ainda passa `e` para `_intra_minima`, que consulta o previsto pela data civil em `:1413`. Esse mínimo pode alterar o suprimido que entra no limite. Como `dia_par` só é resolvido em `:3234`, as duas trocas de argumento deixam esse caminho aberto. `app/ponto/motor_calculo_v2.py:1413`, `:2092`, `:3206`, `:3210`, `:3222`, `:3234`, `:3273`, `:3278`
-
-**d. PRONTO condicional para os dois RED7.** Ambos usam o caso col1010. Com **720 de base − 720 de limite**, o primeiro passa de **60 para 0 min de HE50** e o segundo de **1 para 0 h de HE** no `DiaPago`. Os **746 + 295 min trabalhados** ficam como o teste exige. O log da c27 confirma os 60 min na base atual. Execução da V2 [nao verificado]. `app/ponto/tests/test_ramo2b_turno_que_cruza.py:117`, `:272`, `:305` · `app/ponto/services/dia_pago.py:202` · `logs/INTERVALO-PRE-ASSINALADO-CONTRATO/construtor_c27/r.md:3`
-
-- O teste c25 `test_RED_C25_4_partido_respeita_duracao_no_dna_sem_a_janela_do_template` muda com a retirada do hunk. São **540 → 600 min trabalhados**, **60 → 0 min de pausa descontada** e **0 → 60 min de HE50** pela régua atual, com o previsto em **540**. É a fatia do Partido registrada no aval. `app/ponto/tests/test_noturno_desconta_intervalo.py:300`, `:315` · `app/ponto/motor_calculo_v2.py:3339`, `:3396`, `:3547`, `:3563`, `:3573`
-- O controle c25 do Comercial deve conservar **60 min de HE50**. Já desconta 60 da base e compara **540 trabalhados com 480 previstos**. Somar 60 ao limite desse dia apagaria HE efetiva. `app/ponto/tests/test_noturno_desconta_intervalo.py:227`, `:238`, `:244`
-- O caso com dobra ativa tem caminho próprio. O 12x36 chama `_escrever_dobra_do_dia` antes de chegar ao limite diário. A verificação integrada de **pendência na Gestão e 0 HE** depende da forma do item (1) [nao verificado]. `app/ponto/motor_calculo_v2.py:2016`, `:3248`, `:3278`
-
-Laudo entregue no chat, em modo só leitura. Resultado integrado dos demais testes da c25–c27 [nao verificado]. [nao verificado]
-
-_11395 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11397 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
