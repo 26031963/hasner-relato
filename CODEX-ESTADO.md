@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 06:23** · publicado em **10/12/2026 06:23** (UTC-3)
+> Ultima resposta processada: **10/12/2026 06:48** · publicado em **10/12/2026 06:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 06:48 · sessao 87d728ad0d7d · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+**(a) O F2 da v3 era o único caso da classe que ainda precisava migrar para `_dia_sem_pausa`.** De 21:00 a 03:00 são 360 minutos, na faixa em que o Art. 71 §1 exige 15 minutos de intervalo. Os 300 minutos do anexo vêm dos 60 minutos de pausa cadastrada no template B6. A L-032 aplica esse desconto e a v3 preserva o valor carimbado pelo motor. [Piso legal](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/escala/models.py:6) · [Desconto](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/motor_calculo_v2.py:3137) · [Releitura](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/calculador/periodo.py:746)
+
+A fixture agora declara só as bordas do turno, e a asserção continua exigindo **360 minutos em um par fechado**. A varredura dos 15 módulos de teste da obra está no relatório. Os dois F2b afirmam indenização, e o B-O276 com `PL` afirma um turno aberto. [Correção](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_o280_bateria_da_lei.py:3684) · [Varredura](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:9) [nao verificado]
+
+**Verificação local.** Ruff 0.17.4 passou. Na sonda sem banco, com dublês, a base deu 300 e a cura deu 360. O mutante desativa a guarda que respeita `intervalo_livre=False` no DNA, fazendo o cálculo voltar à duração do template e falhar em 300 contra 360. Suite Django e certificação pelo Code e pelo opus [nao verificado]. [Guarda mutada](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/juiz_batida.py:134) · [Verificação](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:16) [nao verificado]
+
+O commit ficou pendente pela proibição expressa no brief. A mensagem com `OBRA` e `LEI-AKITA` está no [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:21). [nao verificado]
 
 ## 10/12 06:23 · sessao 9930c90c7f45 · VERMELHO-DE-BASE-0612-2210 · construtor · origem=Code
 
@@ -247,16 +257,4 @@ LEI-AKITA: origem=app/core/tests/test_medida_turno_do_par.py:128, testemunha=app
 - **Cura e mutantes.** Os três casos Bug 86 criam a fixture em 06/12 e leem em 20/12, com as mesmas asserções. Retirar o congelamento ou gravar `status_dia='ok'` antes da primeira asserção reproduziu a falha na sonda. O censo inclui `FOLGA` e `FERIADO_NA_FOLGA`. [Teste alterado](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/ponto/tests/test_a2_precedencia.py:200) · [Censo e mutantes](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/ponto/tests/r.md:15) [nao verificado]
 - **Arquivo inteiro.** A tentativa de rodar somente `test_a2_precedencia.py` parou antes da coleta por falta de `django.core`. O resultado integrado dos 40 testes está [nao verificado]. [Registro da execução](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/ponto/tests/r.md:31) [nao verificado]
 
-## 10/12 05:10 · sessao 14e3b6a1262f · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir o RED-CERTO e rodar a suite da candidata commitada | onde: bin/r.md:1
-
-A volta intermediária e o pre-opus selecionam os selos de host pelo diff entre a base da volta e `HEAD`, com as bordas do JUIZ-FECHADA. Selo alterado entra por si, remoção fica registrada e dispara todos os selos existentes, e seleção vazia roda o global. No pouso, o glob inteiro roda uma vez. [Seleção dos selos](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045651/bin/suite_impacto_selos.py:76) [nao verificado]
-
-A chamada avulsa `suite.sh --motivo` mantém a rota Django. Na chamada direta, `--volta <base>` aciona o gate de host. A volta da obra já fornece a base. [Chamada direta](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045651/bin/suite.sh:255) · [Volta da obra](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045651/bin/volta_intermediaria.sh:34) [nao verificado]
-
-O selo novo saiu com **rc 1 e sete falhas na base**, depois **rc 0 e sete casos verdes**. Os sete mutantes devolveram rc 1 ao restaurar o glob no pre-opus, ignorar o selo alterado, recortar o pouso, retirar o global, ignorar o efeito da remoção, ler só `HEAD` ou trocar o rc real por 1. [Comandos, falhas e rodapés](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045651/bin/r.md:16) [nao verificado]
-
-No pre-opus sintético, o tempo dos selos passou de **1,606 s para 0,517 s**, com seis execuções antes e duas depois. Tempos de produção, isolamento com bwrap real e execução completa de alguns selos vizinhos ficaram [nao verificado]. [Medida](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045651/bin/r.md:63) · [Selos vizinhos e limites da verificação](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045651/bin/r.md:67) [nao verificado]
-
-_11288 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11289 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
