@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 05:23** · publicado em **10/12/2026 05:24** (UTC-3)
+> Ultima resposta processada: **10/12/2026 05:33** · publicado em **10/12/2026 05:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 05:33 · sessao 89600e560272 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: bloqueia 10 | proximo: conferir pai e main e corrigir a origem dos descontos de 60 min | onde: app/ponto/motor_calculo_v2.py:2083
+
+Os 10 são as ocorrências em triagem, além dos dois vermelhos de base informados. A cópia vem de `git archive` e o Git não encontrou o repositório. As causas abaixo foram rastreadas na cópia e no anexo. A atribuição exata ao diff pai→`b4128159` e a reprodução no `main` correspondente ficam **[nao verificado]**. `bin/codex_pergunta.sh:860`
+
+### Bateria da lei · 7 falhas
+
+A LEI-AKITA 13 manda conferir a regra aplicada ao cadastro e às batidas. Os sete vermelhos recaem sobre minutos trabalhados ou rubricas que leem esse valor. A v3 herda a pré-assinalação do motor pelo carimbo do período. `CLAUDE.md:39`, `app/ponto/motor_calculo_v2.py:3141`, `app/ponto/calculador/periodo.py:746`
+
+| Casos | Causa e leitura da regra | Cura proposta |
+|---|---|---|
+| **F2**, **v3 F2 dia único**, **v3 F2 janela importada**, **F11r** e **v3 B-I27c** | Mesmo efeito da pré-assinalação no **B6**. O cenário diz “sem pausa”, mas o cadastro omite a duração, recebe `60` por padrão e é salvo em modo duração. O motor desconta esses 60. Os três F2 dão **300 em vez de 360** de trabalho. No F11r a mesma perda chega à dobra. No B-I27c dá **90 em vez de 150**, com atraso e antecipada ainda em **0**. `app/ponto/tests/test_o280_bateria_da_lei.py:1167`, `app/escala/models.py:110`, `app/escala/models.py:790`, `app/ponto/juiz_batida.py:144`, `app/ponto/motor_calculo_v2.py:2148`, `app/ponto/motor_calculo_v2.py:1999`, `app/ponto/tests/test_o280_bateria_da_lei.py:4294` | Fazer a **entrada dos cinco cenários** declarar dia sem pausa pelo `_dia_sem_pausa('B6')`, já usado na própria bateria. Preservar os asserts, o F2b pinado e o desconto por duração de casos que de fato a declaram. O I26-A3 cobra explicitamente 60 min de desconto e atraso zero no mesmo caso. `app/ponto/tests/test_o280_bateria_da_lei.py:1259`, `app/ponto/tests/test_o280_bateria_da_lei.py:1399`, `app/ponto/tests/test_o280_bateria_da_lei.py:5685` |
+| **F9c** e **v3 F9c** | **Erro do motor contra a L-084.** As duas pontas estão a **210 min** dos marcos. O cadastro deixa de descrever o dia, mas a pré-assinalação ainda recorta 12h–13h do par 10h30–15h30. Resultado **240 trabalhados e 60 descontados**, quando a bateria exige **300 e 0**. O caso tem janela de pausa declarada e a questão do T8 é sobre dia sem esse marco. `app/docs/LEIS.md:116`, `app/ponto/tests/test_o280_bateria_da_lei.py:3451`, `app/ponto/tests/test_o280_bateria_da_lei.py:4120`, `app/ponto/motor_calculo_v2.py:2138` | Fazer `_intervalo_pre_assinalado` consumir o juízo L-084 sobre as pontas reais antes de recortar a pausa. Reusar `_cadastro_nao_descreve` com os marcos do dia da jornada, inclusive com a janela de HE desligada. Corrigir antes do carimbo corrige também a releitura v3. `app/ponto/motor_calculo_v2.py:1704`, `app/ponto/motor_calculo_v2.py:2083`, `app/ponto/motor_calculo_v2.py:2253`, `app/ponto/calculador/periodo.py:746` |
+
+A pergunta aberta do **T8** está em `app/docs/RELATO-ARQUIVO.md:695`. Ela é sobre **cobrar atraso com uma ponta longe num dia sem marco de intervalo**. A bateria registra a regra vigente de **zero** enquanto a pergunta segue aberta. O B-I27c ficou vermelho no **trabalhado**. O pino do F2b trata de outra pergunta, a indenização de 15 min na faixa de 4h–6h. `app/docs/RELATO-ARQUIVO.md:701`, `app/ponto/calculador/regras.py:263`, `app/ponto/tests/test_o280_bateria_da_lei.py:4296`, `app/ponto/tests/test_o280_bateria_da_lei.py:1400`
+
+### Outras 3 ocorrências
+
+- **O62 · `PausaSemMarcoNoDiaTest`.** O juiz passa `pausas=()` com DNA livre. Isso pula a consulta do template pela data e cai nos 60 min por duração nos dois dias. Em leitura isolada do helper, a consulta com data deu **90 na sexta e 60 no sábado**, ambos `janela declarada`. A cura proposta é alimentar o cenário de janelas com DNA fixo e as pausas de cada data vindas de `TipoEscala.pausas_do_dia`, com a ata correspondente. O teste vizinho exige que DNA livre continue elegendo duração, e o RELATO registra a precedência geral como questão do O62-b. `app/ponto/juiz_batida.py:127`, `app/ponto/juiz_batida.py:369`, `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:90`, `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:155`, `app/escala/models.py:281`, `app/docs/RELATO.md:4182`
+- **`CatracaTurnoDoParTest`.** O censo AST da cópia confirmou uma única entrada ausente no registro, `ponto/juiz_batida.py::_janela_cadastrada_no_template`. Se a extração ficar, registrar a função na lista de composição no mesmo commit, com a igualdade do teste intacta. `app/ponto/juiz_batida.py:150`, `app/core/medida_turno_do_par.py:442`, `app/core/tests/test_medida_turno_do_par.py:142`, `app/core/tests/test_medida_turno_do_par.py:527`
+- **`HerancaDoVaoTest` · ramo2.** O espelho chega à pré-assinalação com um `SimpleNamespace` sem `eh_dia_trabalho` e aborta antes de chamar o PDF. Completar os vínculos do cenário com o contrato de trabalho e pausas do dia, mantendo as duas leituras e os totais esperados. O motor mensal já verifica se `eh_dia_trabalho` é chamável, enquanto a pré-assinalação o chama diretamente. `app/ponto/tests/test_ramo2_heranca_vao.py:615`, `app/ponto/tests/test_ramo2_heranca_vao.py:673`, `app/ponto/motor_calculo_v2.py:2128`, `app/ponto/motor_calculo_v2.py:2681`
+
+**Base conhecida.** `Fatia2RegistroTest` já consta como vermelho no `main`. A cura registrada é fazer o selo ler também o RELATO arquivado. `Bug86FolgaNaoPintaDeOkTest` é base informada no pedido, com reprodução no `main` **[nao verificado]**. A triagem desse caso começa pela origem da lavra de `status_dia` após criar as batidas, pois o leitor devolve a coluna quando ela está preenchida. `app/docs/RELATO.md:682`, `app/docs/RELATO.md:788`, `app/ponto/tests/test_a2_precedencia.py:238`, `app/ponto/signals.py:158`, `app/ponto/status_dia.py:286`
 
 ## 10/12 05:23 · sessao d6708b5f245a · PAR-PELO-TURNO · leitura · origem=Code
 
@@ -257,14 +282,4 @@ RESUMO: bloqueia 2 | proximo: ajustar os dois selos e provisionar vaga.5 antes d
 
 0. O aval fixa cinco vagas, provisão com trilha e teto total de seis. (`app/docs/PROMPTS.md:3645`)
 
-## 10/12 04:29 · sessao 804a04a4980f · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · censo · origem=Code
-
-RESUMO: bloqueia 1 | proximo: confirmar o delta c8 e mover a checagem extra para fora do módulo selado | onde: app/chamados/tests/test_e4c_f5_duble_conforme.py:62
-
-1. **Causa exata.** `self.assertEqual(_contar_asserts(fonte), esperado, 'contagem de asserts')` recebeu **78 nós na AST** de `test_e4b_c4v7_memoria.py` e esperava **77** de `ASSERTS_MAIN`. Reproduzi `78 != 77` aplicando o contador original à cópia em memória. O teste lê o arquivo e conta `assert` e chamadas `self.assert*`. `app/chamados/tests/test_e4c_f5_duble_conforme.py:35,41,62,93`
-
-2. **Classe (a), descompasso de registro do dublê.** A falha é determinística para a fonte lida. O registro já contabiliza os cinco asserts da Pauta DP do c5. A cópia veio sem metadados Git, e o anexo traz o traceback. **Se o 78º nó veio do diff da obra, qual é o trecho e se a omissão é do mesmo commit** ficam **[nao verificado]**. `app/chamados/tests/test_e4c_f5_duble_conforme.py:35,41,93` · `app/chamados/tests/test_e4b_c4v7_memoria.py:526–535`
-
-3. **Cura mínima para o construtor_c9.** Compare a base da obra com `ae3a328a5` nos dois arquivos. Se o delta introduziu a checagem extra, mova-a intacta para um teste sem banco fora de `ASSERTS_MAIN`, reaproveitando a fixture. Restaure no módulo selado a contagem de 77 pela fonte e rode o selo e o teste que recebeu a checagem. Preserve o assert do selo, o 77 e a execução de ambos os testes. A cópia registra esse mesmo procedimento para outro módulo selado. `app/chamados/tests/test_e4c_f5_duble_conforme.py:35,62,89–93` · `app/chamados/tests/test_sentinela_volta5_sem_banco.py:1–4` · `app/docs/RELATO.md:4148`
-
-_11276 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11277 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
