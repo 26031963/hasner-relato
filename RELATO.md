@@ -1142,6 +1142,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 15:19 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c11/r.rc (15:16 rc=0) -- vermelho bloqueia 7: BOB pela L-032 = 106 trab/101 fora/0 HE (teste congela 166), oraculo noturno prorrogado 480x390, duracao com 2 leitores de cadastro, 8 pontos O280 alterados, G03 perdeu o controle, commit/DIFF [nao verificado] -> construtor_c12 Codex (wt 092125, anexo o laudo; O280 por conta da regra ponto a ponto).
 - 15:23 colhido ORACULO-E6-43-DEFEITOS inteira_c15/r.rc (15:23 rc=1): Ran 19781 FAILED 2 = Fatia2RegistroTest (base) + core.tests.test_smoke_clique_ausencia_efeito atestado_como_falta, Chromium Fetch.fulfillRequest (classe FLAKE-SMOKE-CHROMIUM, 10 inteiras com a assinatura); o diff nao toca template/static/ausencia -> modulo isolado flake_c15 na mesma wt (precedente flake_c2).
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
+- 05:22 colhido PAR-PELO-TURNO inteira_c14/r.rc (05:20 rc=1)
+- 05:22 PAR inteira_c14 sha 7073e820 Ran 19821 FAILED (failures=3): Fatia2 e Bug86 de base (Bug86 curado pela c8 em voo) + SmokeCliqueAusenciaEfeitoTest (motivo Chromium Fetch.fulfillRequest favicon.ico; ausente na inteira ATELA c19) -> triagem_c14 Codex leitura (infra x efeito do diff)
 - 05:18 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_c19/r.rc (05:17 rc=1)
 - 05:18 ATELA inteira_c19 FAILED 3 (Ran 19785): Fatia2 (base), Bug86 (base, cura c8) e CatracaTurnoDoPar composicao (desta obra: a c19 trocou leitores para estado_da_lampada) -> construtor_c20 registra a composicao ou para se for derivacao nova; PUXADA ATELA c20 -> vaga livre
 - 05:17 colhido VERMELHO-DE-BASE-0612-2210 construtor_c8/r.rc (05:13 rc=0)
@@ -6184,6 +6186,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 05:21:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:03b60531fc (331 car., na trilha privada)
 
 **10/12 05:13:57 disjuntor (NEGOU MODELO)** -- agente principal -- Agent general-purpose -- alvo sha1:7a07b1d682 (45 car., na trilha privada)
 
