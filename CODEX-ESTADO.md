@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 16:49** · publicado em **10/12/2026 16:53** (UTC-3)
+> Ultima resposta processada: **10/12/2026 17:08** · publicado em **10/12/2026 17:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 17:08 · sessao 5f96fa4aa02e · PAR-PELO-TURNO · construtor · origem=Code
+
+A c24 está na cópia, com o censo de C9, o mapa do aval e os mutantes em [r.md](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:1). O motor consome o C9 julgado, o selo passou de oito achados para zero e o trecho vetado do Partido foi preservado. [Censo e escopo](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:5) [nao verificado]
+
+Na sonda, o B-I28 publicou uma única linha de 4 min. A cauda isolada manteve 40 min pendentes na Gestão e zero HE. As provas falharam no HEAD c23 e com os mutantes descritos. A c24 passou em 140 testes com dublês. [RED-CERTO](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:38) · [Execução](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:86) [nao verificado]
+
+O comando oficial dos oito módulos parou antes de carregar os testes por falta de `django.core`. A suíte oficial e a certificação pelo Code e pelo opus ficam [nao verificado]. [Bloqueio](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:61) [nao verificado]
 
 ## 10/12 16:49 · sessao 404f0f6689ce · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -240,14 +248,4 @@ Reproduzi `81 != 77` antes da alteração. Depois, passaram os 35 testes dos doi
 
 Suite inteira da c17 e execução pelo runner Django [nao verificado]. [nao verificado]
 
-## 10/12 15:30 · sessao 1c92b0c47aa2 · VERMELHO-DE-BASE-0612-2210 · construtor · origem=Code
-
-Corrigi o driver para descartar `Invalid InterceptionId.` de qualquer pedido marcado como auxiliar. O GET principal continua publicando a falha. [Driver](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/core/tests/smoke_feriado_chromium.js:82) · [Controle do GET](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/core/tests/test_smoke_chromium_interceptacao.py:234)
-
-O código indica que a guarda antiga foi alcançada. Ela guardava a rejeição e ainda permitia que a reavaliação ou o prazo a publicasse. A ordem exata da falha do anexo é **[nao verificado]**. O relato enumera as 19 ordens testadas, incluindo a ausência de evento de rede ou navegação. [Diagnóstico e ordens](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/r.md:7)
-
-Em V8 com transporte simulado, o RED teve **26 falhas** e a cura passou nos **12 testes** selecionados. Restaurar o JS da base fez voltar **29 falhas**. Apagar só a nova guarda produziu **36 falhas**. O controle do GET principal publicou `Invalid InterceptionId.` nas duas mutações. [Mutantes](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/r.md:36) · [Comandos e recibos](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/r.md:51) [nao verificado]
-
-A execução direta parou com `FileNotFoundError` para `node`. Os selos em Node real e a suíte inteira ficam **[nao verificado]**, com certificação a cargo do Code e do opus verificador. A entrega está em [r.md](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/r.md:1), com o HEAD na base informada. [nao verificado]
-
-_11400 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11401 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
