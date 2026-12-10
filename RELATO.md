@@ -1257,6 +1257,13 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 16:56 aval LEI-DO-C9-NO-COMBOIO-1012-1657 recebido. DESPACHO LEI-DO-C9-NO-COMBOIO-1012-1657: PAR C9 4 leitores + guarda da cauda :1948-1950 + selo de escopo -> Codex construtor_c24 (lancado) | FOLHA opus final ja em curso (verificador) | INTERVALO inteira_c34 segue
 - 16:58 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO opus final c19 (fadaa8fbe, tree 4ea3d8ae2): REPROVA ACHADO -- (1) falta DIFF de impacto de frota antes do pouso (aval DESENHO-FOLHA-E-DIA-0712-1205 item 1); (2) aviso de custo R6 apagado, custo de medir_ato sincrono no POST sem numero (~290 s/ato estimado), medicao do template propaga falha contra cadastro_tipo.py:318; itens 1,2,3,5 do laudo_c4p e 4 bloqueios do verif_c17 curados; resumo logs/FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO/final_c19/resumo_reprova.md
 - 16:58 DESPACHO FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO c20: guarda de falha da medicao (RED) + script de custo medido + scripts de DIFF de frota GRAVADO/HOJE/NOVO -> Codex construtor_c20 | rodada na sombra -> sessao por lanca.sh destacado | POST acima de 30 s medido -> pergunta ao Ronald com o numero
+- 17:00 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 verificador_grava_final/test_disjuntor.rc (17:00 rc=0): test_disjuntor verde sobre o merge de 6face2de7 na wt do construtor opus (as 37 FALHA curadas); construtor segue com os outros selos
+- 17:02 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 verificador_grava_final/test_verificador_grava_so_laudo.rc (17:02 rc=0): selo do laudo so em final/ verde no merge; construtor opus segue
+- 17:02 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 verificador_grava_final/test_agente_no_modelo.rc (17:02 rc=0): verde no merge; falta test_wrapper2_lista_fechada
+- 17:02 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 verificador_grava_final/test_wrapper2_lista_fechada.rc (17:02 rc=0): 4 selos verdes no merge de 6face2de7; espera o commit e o relato do construtor opus
+- 17:04 colhido INTERVALO-PRE-ASSINALADO-CONTRATO inteira_c34/r.rc (17:03 rc=1): Ran 19816, failures=1 so a da base (Fatia2RegistroTest lote_limite, igual FOLHA c19 e INTERVALO c32); merge-tree com main 3a19d37ec = 1 conflito na catraca core/tests/test_medida_turno_do_par.py
+- 17:04 DESPACHO INTERVALO c35: merge da main na copia + catraca pela medida + sonda sombra do efeito :2599 -> Codex construtor_c35 | PAR c24 ainda no Codex: comboio nao fica pronto em 30 min, INTERVALO segue sozinha (RAIAS item 4) | depois: inteira na arvore mergeada + opus final
+- 17:04 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 construtor opus: merge de 6face2de7 staged na wt-opus-verificador-grava-final, causa das 37 FALHA = selo herdava cwd dentro de merge em curso (aprovacao_do_guardado le MERGE_HEAD do cwd); cura no selo (cwd neutro + caso cwd_neutro), 4 selos verdes; commit recusado pela B3-MERGE (falta recibo do digest ff8cc8db) -> opus final (verificador) lancado sobre o merge
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
@@ -6556,6 +6563,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 17:05:17 disjuntor (NEGOU CHAVE)** -- agente a6efb7f2986eb3aa6 -- Bash -- alvo sha1:f993fc0997 (133 car., na trilha privada)
+
+**10/12 17:02:22 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e5d2b1bf6a (459 car., na trilha privada)
 
 **10/12 16:02:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9afc66093c (116 car., na trilha privada)
 
