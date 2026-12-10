@@ -1,7 +1,18 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 10:38** · publicado em **10/12/2026 10:37** (UTC-3)
+> Ultima resposta processada: **10/12/2026 10:47** · publicado em **10/12/2026 10:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 10:47 · sessao 9055bb9c7a01 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+A cura está na cópia. **81 testes locais sem banco passaram.** Os dois REDs da Parte B falharam antes da cura. A tabela dos 19 vermelhos em escopo está no relatório, com a regra e a mudança de cada classe. [r.md:1](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:1) · [c11-provas.txt:188](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/c11-provas.txt:188) [nao verificado]
+
+- **Parte A.** As 19 expectativas estavam corretas. O evento agora vence o carimbo quando a relavra retorna zero. Os dublês de C7, revisão de batida e TXT foram ajustados aos contratos atuais. [r.md:5](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:5)
+- **Parte B.** O feriado usa a praça do vínculo no dia e a empresa selecionada, inclusive em competências antigas, sob a guarda existente. Datas futuras seguem pela porta das células. `invalidar_previsto` alcança toda competência liberada e usa a atualização em lote que trava as chaves da guarda. [r.md:20](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:20)
+
+**Mutantes em memória.** Invalidar só em caso de exceção conservou o carimbo antigo. Remover a checagem da empresa levou o feriado a duas competências da empresa de destino. Aceitar qualquer município incluiu quatro apurações fora da praça. Inverter o teste da guarda permitiu a escrita simulada em 09/2026. Reintroduzir o horizonte conservou o previsto de 08/2026. [r.md:25](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:25) [nao verificado]
+
+**Dois bloqueios de entrega.** Executei `bin/suite.sh --dir <wt> --only <rótulos> --seco`. O recorte real depende de rede ou Docker e banco, vedados pelo brief. O resultado dos módulos Django e a certificação pelo Code e pelo Opus ficam [nao verificado]. Os commits estão pendentes pela proibição de gravar o Git, com a mensagem `OBRA` e `LEI-AKITA` preparada. [Comando e log](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/c11-provas.txt:198) · [Mensagem de commit](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:41)
 
 ## 10/12 10:38 · sessao 3fca588fd6de · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
 
@@ -797,44 +808,4 @@ Os três bloqueios são atribuíveis, por inferência, à cobertura do POST na c
 
 O teste falha porque o `RELATO.md` lido na pista perdeu a menção a `url_autorizar_marcados`. É o vermelho de base permitido no pedido. Fica fora da cura da c17. `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:60`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:254`.
 
-## 10/12 08:16 · sessao 84276d768709 · VERMELHO-DE-BASE-0612-2210 · leitura · origem=Code
-
-RESUMO: achado 1 | proximo: repetir a matriz na pista com prova do relogio no setup e conferir quais classes justificam a c10 | onde: logs/VERMELHO-DE-BASE-0612-2210/final_c11/handback_verificador.md:2
-
-### 1. O relógio do `red_c12`
-
-**Sim, as cópias deslocavam o relógio Python das classes medidas.** Comparei os arquivos das três cópias com `63d60c953`. O único arquivo diferente era `test_a2_precedencia.py`. Cada cópia acrescentava nove decoradores `@freeze_time`, incluindo as seis classes da c10, com `2026-12-10 12:00`, `2026-12-13 12:00` e `2026-12-21 12:00`, respectivamente. `Bug86` manteve o próprio congelamento de 06/12 e as leituras de 20/12. O lançador escolhia a cópia por `--dir`, sem configurar variável de relógio ou chamar `faketime`. [d1012:112](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c12/d1012/app/ponto/tests/test_a2_precedencia.py:112) · [d1312:112](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c12/d1312/app/ponto/tests/test_a2_precedencia.py:112) · [d2112:112](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c12/d2112/app/ponto/tests/test_a2_precedencia.py:112) · [Bug86 na cópia:202](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c12/d1012/app/ponto/tests/test_a2_precedencia.py:202) · [lanca.sh:3](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c12/lanca.sh:3)
-
-Cada log identifica a cópia e a queda para `ROTA VM`. Nessa rota, `suite.sh` monta o `app/` do `--dir` em `/app`. Os três logs registram `Ran 40` e `OK`. Isso dá evidência indireta do deslocamento, pelo código montado e executado. Os valores efetivos de `timezone.now()` e `timezone.localdate()` durante o setup ficaram **[nao verificado]**. O `rc=0` do arquivo `r.rc` é literal no lançador. Os retornos individuais estão em `parcial.txt`. [d1012.log:1](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c12/d1012.log:1) · [d1312.log:1](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c12/d1312.log:1) · [d2112.log:1](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c12/d2112.log:1) · [suite.sh:845](/home/ronald/saas-hasner/bin/suite.sh:845) · [suite.sh:890](/home/ronald/saas-hasner/bin/suite.sh:890) · [parcial.txt:1](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c12/parcial.txt:1) · [lanca.sh:6](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/red_c12/lanca.sh:6)
-
-### 2. A árvore do RED da c10
-
-**`63d60c953` já é a c8 e é a base certa para testar a c10.** Ela congela o Bug86. O filho `25af67f83` acrescenta o congelamento das outras seis classes. O RED pedido é em `63d60c953`, com o relógio de medição em **10/12, 13/12 e 21/12 de 2026, às 12h**, mantendo a c8. O `red_c12` devolveu três verdes nessa base instrumentada. Até aqui, há zero classes com RED demonstrado para justificar a c10. [inteira_c8/suite.log:3](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/inteira_c8/suite.log:3) · [diff_c8.patch:17](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/inteira_c8/diff_c8.patch:17) · [diff da c10:208](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/final_c11/diff.patch:208) · [handback_verificador.md:2](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/final_c11/handback_verificador.md:2) · [PROXIMO.md:15](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/PROXIMO.md:15)
-
-### 3. Por que a ATELA caiu em Bug86
-
-**A cópia que falhou era `3f999cba7` mais `test_atela_pergunta_sem_par_orm.py`.** Comparei o conteúdo de todos os arquivos. Já `828717693` e `63d60c953` têm `test_a2_precedencia.py` idêntico, com blob `a0d82aeff`. A cópia da ATELA tinha o blob anterior à c8, `4c8dcebcf`. O `FAIL` prova o vermelho nessa cópia antiga. A execução do mesmo label em `828717693` está **[nao verificado]**. [diff_c8.patch:2](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/inteira_c8/diff_c8.patch:2) · [fixture da ATELA:199](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/base/app/ponto/tests/test_a2_precedencia.py:199) · [teste acrescentado:16](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/base/app/ponto/tests/test_atela_pergunta_sem_par_orm.py:16) · [fixture de `828717693`:200](/home/ronald/codex_ws/828717693b083b0b1f704c939abe72c933d94138/app/ponto/tests/test_a2_precedencia.py:200) · [base.log:2660](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/base.log:2660)
-
-Na fixture antiga, as batidas de 09/12 são gravadas antes de entrar no `freeze_time` da leitura de 20/12. Em 10/12 o dia já passou, e o `post_save` da batida chama o cartório, que pode lavrar `ok` antes da primeira asserção. É o caminho apontado pela sonda da c8 e coerente com o log, que registrou `'ok' != 'sem_certidao'`. Com a c8, a gravação ocorre em 06/12, quando o cartório retorna para dia futuro. Em 20/12, o teste então verifica `sem_certidao`, grava `ok` explicitamente e verifica `ok`. [fixture antiga:238](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/base/app/ponto/tests/test_a2_precedencia.py:238) · [signals.py:158](/home/ronald/saas-hasner/app/ponto/signals.py:158) · [cartorio.py:2239](/home/ronald/saas-hasner/app/ponto/services/cartorio.py:2239) · [sonda c8:3](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/construtor_c8/r.md:3) · [base.log:2684](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/base.log:2684) · [fixture c8:244](/home/ronald/codex_ws/828717693b083b0b1f704c939abe72c933d94138/app/ponto/tests/test_a2_precedencia.py:244)
-
-### 4. Roteiro para o Code
-
-1. **BASE_1012, BASE_1312, BASE_2112.** Use três worktrees de `63d60c953` do mesmo repositório, com a c8 intacta. Nas cópias de medição, aplique um `freeze_time` externo às classes via `setUpModule`, com limpeza de módulo, nas três datas às `12:00`. Registre o instante UTC e a data local dentro do processo, antes da primeira gravação do setup e no corpo do teste. Confirme que Bug86 continua em 06/12 na gravação e 20/12 na leitura. Rode `bin/suite.sh --dir <copia> --parallel 1 --only ponto.tests.test_a2_precedencia --espera 3600`. Guarde SHA da foto, recibo, relógio, `Ran` e veredito de cada rodada. [handback_verificador.md:2](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/final_c11/handback_verificador.md:2) · [suite.sh:559](/home/ronald/saas-hasner/bin/suite.sh:559) · [suite.sh:607](/home/ronald/saas-hasner/bin/suite.sh:607) · [suite.sh:665](/home/ronald/saas-hasner/bin/suite.sh:665)
-
-2. **Placar por classe.** Use `ponto.tests.test_a2_precedencia.<Classe>` para isolar cada ocorrência. O esperado é **OK nas três datas** para cada classe abaixo, pela evidência dos três `OK` do c12. A confirmação com relógio registrado segue **[nao verificado]**. As datas em destaque são as hipóteses do construtor a conferir primeiro. [PROXIMO.md:15](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/PROXIMO.md:15) · [construtor_c10/r.md:5](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/construtor_c10/r.md:5)
-
-   | Classe | Esperado em 10/12, 13/12 e 21/12 | Hipótese a conferir |
-   |---|---|---|
-   | `FatosDoDiaTest` | OK / OK / OK | **10/12**, férias e atestado no feriado. [r.md:9](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/construtor_c10/r.md:9) |
-   | `FeriadoNaPrecedenciaTest` | OK / OK / OK | **13/12**, feriado de outro município em 11/12. [r.md:10](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/construtor_c10/r.md:10) |
-   | `FeriadoTrabalhadoPelaEscalaTest` | OK / OK / OK | **13/12**, férias no feriado trabalhado. [r.md:11](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/construtor_c10/r.md:11) |
-   | `MatrizDeSobreposicaoTest` | OK / OK / OK | **10/12**, veto sobre fatos de 09/12. [r.md:12](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/construtor_c10/r.md:12) |
-   | `FolgaDeTemplateSuprimidaTest` | OK / OK / OK | **13/12 e 21/12**, férias de 12/12 e as duas lavras do lote. [r.md:13](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/construtor_c10/r.md:13) |
-   | `MaterializadorDeFeriasTest` | OK / OK / OK | **10/12**, recusa do agendamento sobre afastamento. [r.md:14](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/construtor_c10/r.md:14) |
-   | `Bug86FolgaNaoPintaDeOkTest` | OK / OK / OK | Controle com a c8. [fixture c8:200](/home/ronald/codex_ws/828717693b083b0b1f704c939abe72c933d94138/app/ponto/tests/test_a2_precedencia.py:200) |
-
-3. **Controle Bug86 às 12h de 10/12.** Rode `ponto.tests.test_a2_precedencia.Bug86FolgaNaoPintaDeOkTest.test_MORDE_trabalho_com_veredito_concorde_continua_OK` em `3f999cba7` e em `828717693`. Esperado `FAIL` com `'ok' != 'sem_certidao'` na primeira e `OK` na segunda **[nao verificado]** nesse par isolado. [base.log:2684](/home/ronald/saas-hasner/logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/red_c9/base.log:2684) · [fixture de `828717693`:244](/home/ronald/codex_ws/828717693b083b0b1f704c939abe72c933d94138/app/ponto/tests/test_a2_precedencia.py:244)
-
-4. **Feche a c10 pelo placar.** Para cada falha de teste atribuída ao relógio na BASE, rode o mesmo label e instante em `25af67f83` para provar o GREEN. Retire a cura daquela classe em uma cópia mutante e exija a volta da mesma falha. Se as seis classes passarem nas três datas com a sonda confirmada, retire os seis congelamentos do diff da c10. Feche com o campo `RED=` apoiado nos logs, nova inteira e novo verificador. [construtor_c9/q.md:6](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/construtor_c9/q.md:6) · [handback_verificador.md:2](/home/ronald/saas-hasner/logs/VERMELHO-DE-BASE-0612-2210/final_c11/handback_verificador.md:2)
-
-_11321 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11322 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
