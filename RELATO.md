@@ -1349,6 +1349,15 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 18:57 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c23/r.rc (18:55 rc=0): verde -- 3 entradas (main, medir_com_rollback, medir_frota) em CLASSIFICAR B2_menos_B1, 3 mutantes mordem; commit d3d327786 na wt 185104 -> inteira_c23 na pista3 18:57 (1o lance recusado: motivo com sufixo)
 - 18:59 colhido PAREI-ESTACIONA-SO-A-OBRA ver_c3/r.rc (18:56 rc=0): bloqueia 4 -- (1) rc_sem_colher.ociosas suprime pela 1a linha (rc_sem_colher.py:679/687/780, selo :1210 protege janela[:1]); (2) alarme x Stop divergem no censo (alarme_sessao_ociosa.py:142 x hook_stop_fila1.py:949/963/1723); (3) recortes paralelos vivos (disjuntor.py:1233/2112, handoff_sessao.sh:106/148, disco_estado.py:426, hook_stop_fila1.py:540/1403/1658); (4) corte pelo diario tira lei: viva e 2o # RELATO atravessa; RED/mutantes aquem da classe -> volta c4 (petrea, construtor opus)
 - 18:59 colhido INTERVALO-PRE-ASSINALADO-CONTRATO sombra_c38/r.rc (18:55 rc=1): INSUMOS_JSON=0 antes -- causa: django_tenants tenant_command faz del argv[1], dentro do shell argv[1]=='shell' e a guarda da sonda c38 nao chamava main(); guarda aceita ['shell'] na copia sombra_c38, relancada 18:59 (rc velho em r.rc.guarda_1855)
+- 19:00 DESPACHO PAREI-ESTACIONA-SO-A-OBRA c4: 4 achados ver_c3 -> opus construtor (petrea; wt-opus-parei-estaciona-c4 de cbb30a957 + cherry-pick 5c703ca9c; RED por classe com AST em todo bin/) | ver_c4 -> Codex | opus final -> verificador
+- 19:01 colhido INVENTARIO-PELA-REGRA contraprova_c1/r.rc (18:59 rc=0): sonda pronta (casos 1-5 rubrica 25, match por hash do nome completo); valor individual do TXT 03/12 fica [nao verificado] porque o TXT so tem codigo_dominio (matricula, CLAUDE.md:122) -- o exportado vem da propria planilha; casos 8 e 9 SEM_NOME; sonda rodando por bin/sonda_leitura.sh em contraprova_sonda_c1/
+- 19:01 colhido ORACULO-E6-43-DEFEITOS regra_c21/r.rc (19:00 rc=0): regra=480 erra=autoridade (vigia usa _pares_marcados como liquido) dono=esta obra -> construtor_c22 lancado 19:01 (vigia le realizado_dos_turnos, RED EEES 480 + controle sem batida interna)
+- 19:02 colhido INTERVALO-PRE-ASSINALADO-CONTRATO sombra_c38/r.rc (19:01 rc=0): 51 pares com trabalhado real e batidas (antes 380 KB, depois 388 KB); comparar 51 linhas -> classifica_c38 (Codex) lancado
+- 19:02 colhido INVENTARIO-PELA-REGRA contraprova_sonda_c1/r.rc (19:01 rc=0): sonda noturno em prod (leitor): caso1 112,29h TXT SEM_LINHA; caso2 105,00 (=Hasner 03/12); caso3 SEM_PAR; caso4 0h x Dominio 96; caso5 81,44 (=Hasner 03/12); 03/12 SEM_EXPORTACAO_REGISTRADA nos 5 -> contraprova_classe_c1 (Codex) lancado
+- 19:04 aval AVAL-CONFERIDO-NUCLEO-1012-1902 recebido; DESPACHO AVAL-CONFERIDO-NUCLEO-1012-1902: conferencia do aval contra o vivo (4eb886264 fora do main, condicao do o9, PROXIMO.md) -> Codex leitura confere_nucleo | construtor opus (petrea) so depois do CONFERE
+- 19:06 colhido PAR-PELO-TURNO construtor_c27/r.rc (19:01 rc=0): 3 expectativas (BOB fora_janela 90, O280 par 18:30, feriado 7,5 h) na wt sem commit; run local com import Django [nao verificado] -> commit na wt + inteira_c27
+- 19:06 colhido TOLERANCIA-SEM-LEITOR triagem_c2/r.rc (19:02 rc=0): a=14 b=1 c=49 grupos=16 -> construtor_c3 (Codex) cura os 14 grupos (c) na origem e ajusta os 14 (a)
+- 19:06 aval CONTRAPROVA-10-CASOS-V2-1012-1905 recebido; DESPACHO CONTRAPROVA-10-CASOS-V2-1012-1905: conferencia do aval + sonda da memoria diaria -> Codex leitura contraprova_v2_c2 | sonda roda pela sessao (bin/sonda_leitura.sh) | xlsx montado depois
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
@@ -6648,6 +6657,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 19:01:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0d455d4c21 (383 car., na trilha privada)
 
 **10/12 18:44:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b9991463b1 (235 car., na trilha privada)
 
