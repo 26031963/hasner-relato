@@ -1,7 +1,129 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 08:46** · publicado em **10/12/2026 08:48** (UTC-3)
+> Ultima resposta processada: **10/12/2026 09:12** · publicado em **10/12/2026 09:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 09:12 · sessao 2a78dddd0fc6 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir os REDs e rodar os módulos ORM, depois opus verificador | onde: app/r.md:32
+
+A cura c10 está no diff da cópia. No censo AST dos caminhos mensais e consumidores pedidos, os vetos paralelos passaram de **4 para 0**. O censo amplo também registra os três gates de admissão A07. [Censo e referências](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:12)
+
+**135 testes sem banco passaram.** Os mutantes observados retiraram a GUARDA, restauraram o veto por K6 ou status, apagaram o DIFF prévio, retiraram a classificação ou o filtro de status da Pauta, suprimiram a Pauta mensal nas folgas, recolocaram a invalidação incondicional ou os dois disparos de férias e retiraram o filtro de empresa da foto E4B. O selo E4B ficou em **77 asserts**. [REDs e mutantes](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:18) · [Comandos e resultados](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:30) [nao verificado]
+
+A execução de integração parou na importação do Django. ORM, suíte inteira, DIFF de impacto em sombra e produção [nao verificado]. O commit ficou pendente pela proibição expressa no brief. O corpo com `OBRA` e `LEI-AKITA` está no [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:69). [nao verificado]
+
+## 10/12 09:09 · sessao 5f6064467f8b · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: verde 0 | proximo: executar a sonda na sombra | onde: app/config/settings/sombra.py:49
+
+```python
+import json
+
+from django.db import connection, transaction
+from django.utils import timezone
+from django_tenants.utils import schema_context
+
+if (connection.settings_dict["NAME"], connection.settings_dict["HOST"]) != (
+    "sombra", "sombra_db"
+):
+    raise SystemExit(2)
+
+with schema_context("juliani"), transaction.atomic():
+    with connection.cursor() as cursor:
+        cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+
+    from colaboradores.models import Empresa
+    from escala.alimentacao import (
+        escalas_do_periodo_por_colab,
+        q_vinculo_cobre_a_data,
+        vinculo_do_dia,
+    )
+    from escala.models import CelulaDia, EscalaColaborador, TipoEscala
+    from ponto.janelas import janela_atual
+    from ponto.juiz_batida import intervalo_cadastrado
+
+    hoje = timezone.localdate()
+    vinculos_hoje = EscalaColaborador.objects.filter(q_vinculo_cobre_a_data(hoje))
+    tipos_em_uso = TipoEscala.objects.filter(
+        pk__in=vinculos_hoje.order_by().values("tipo_escala_id"),
+        intervalo_duracao_min__gt=0,
+    )
+    duracao_por_tipo = {
+        tipo.pk: tipo.intervalo_duracao_min
+        for tipo in tipos_em_uso
+        if not tipo.pausas_cadastradas() and not tipo._hpd_declara_intervalo()
+    }
+    vinculos_alvo = vinculos_hoje.filter(tipo_escala_id__in=duracao_por_tipo)
+
+    por_empresa = []
+    colabs_total = set()
+    for empresa in Empresa.objects.only("dia_inicio_competencia").order_by("pk"):
+        inicio, fim = janela_atual(hoje, empresa)
+        colabs = set(
+            vinculos_alvo.filter(colaborador__empresa=empresa)
+            .order_by()
+            .values_list("colaborador_id", flat=True)
+            .distinct()
+        )
+        colabs_total.update(colabs)
+
+        celulas = {
+            (celula.colaborador_id, celula.data): celula
+            for celula in CelulaDia.objects.filter(
+                colaborador_id__in=colabs, data__range=(inicio, fim), trabalha=True
+            ).only("colaborador", "data", "escala_geradora", "dna").order_by()
+        }
+        vinculos = escalas_do_periodo_por_colab(
+            colabs, inicio, fim,
+            mais={celula.escala_geradora_id for celula in celulas.values()},
+        )
+
+        dias_previstos = minutos_mes = minutos_mes_com_60 = 0
+        for (colab, dia), celula in celulas.items():
+            vinculo = vinculo_do_dia(colab, dia, vinculos.get(colab, ()), celulas=celulas)
+            if vinculo is None or vinculo.tipo_escala_id not in duracao_por_tipo:
+                continue
+            pausas = tuple(
+                (inicio_pausa, fim_pausa)
+                for inicio_pausa, fim_pausa in vinculo.pausas_do_dia(dia, celulas=celulas)
+                if inicio_pausa != fim_pausa
+            )
+            minutos, fonte = intervalo_cadastrado(
+                vinculo.tipo_escala, dna=celula.dna or {}, pausas=pausas
+            )
+            if fonte == "duracao declarada":
+                dias_previstos += 1
+                minutos_mes += minutos
+                if minutos == 60:
+                    minutos_mes_com_60 += minutos
+
+        por_empresa.append({
+            "colabs_vigentes": len(colabs),
+            "dias_previstos": dias_previstos,
+            "minutos_mes": minutos_mes,
+            "minutos_mes_com_60": minutos_mes_com_60,
+        })
+
+resultado = {
+    "total": {
+        "tipos_vivos": len(duracao_por_tipo),
+        "tipos_com_60": sum(minutos == 60 for minutos in duracao_por_tipo.values()),
+        "colabs_vigentes": len(colabs_total),
+        "dias_previstos": sum(linha["dias_previstos"] for linha in por_empresa),
+        "minutos_mes": sum(linha["minutos_mes"] for linha in por_empresa),
+        "minutos_mes_com_60": sum(linha["minutos_mes_com_60"] for linha in por_empresa),
+    },
+    "por_empresa": por_empresa,
+}
+print(json.dumps(resultado, indent=2))
+```
+
+- `tipos_vivos` conta tipos com duração positiva, sem par fixo completo nos campos do modelo ou em `horarios_por_dia`, e com pelo menos um vínculo que cobre a data da coleta. `app/escala/models.py:110`, `app/escala/models.py:233`, `app/escala/models.py:262`, `app/escala/models.py:871`, `app/escala/alimentacao.py:227`.
+- `tipos_com_60` conta, desse conjunto, os tipos com 60 gravado. O default e o preenchimento explícito com 60 produzem o mesmo valor. `app/escala/models.py:110`, `app/escala/services/cadastro_tipo.py:240`.
+- `colabs_vigentes` conta pessoas distintas com vínculo que cobre hoje e aponta para um desses tipos. Cada posição em `por_empresa` representa uma empresa, agrupada pelo vínculo do colaborador com a empresa. `app/escala/alimentacao.py:227`, `app/colaboradores/models.py:321`.
+- `dias_previstos` conta células gravadas com `trabalha=True` desses colaboradores na janela corrente de cada empresa, quando o vínculo do dia aponta para um tipo do conjunto e o leitor escolhe a duração. `app/ponto/janelas.py:72`, `app/escala/models.py:1696`, `app/escala/alimentacao.py:281`, `app/ponto/juiz_batida.py:127`.
+- `minutos_mes` soma um intervalo cadastrado por dia contado. `minutos_mes_com_60` soma a parcela dos dias em que o leitor devolve 60 por duração. O motor consulta esse leitor com o DNA e as pausas do dia. Valores da sonda [nao verificado]. `app/ponto/juiz_batida.py:144`, `app/ponto/motor_calculo_v2.py:2134`.
 
 ## 10/12 08:46 · sessao 4ea0c0c81f38 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · verificador · origem=Code
 
@@ -885,25 +1007,4 @@ A PWA usa o serviço extraído do web e aceita uma cobrança única sem célula 
 
 **Execução local.** 77 testes nos módulos tocados e 29 regressões adicionais passaram sem banco. Suite inteira, integração com banco e incidência em produção `[nao verificado]`. A certificação segue com Code e opus. `app/docs/LEIS.md:147`
 
-## 10/12 07:48 · sessao 5016e3c51173 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: bloqueia 2 | proximo: decidir o destino dos gemeos medidos F7e e F10h | onde: ponto/tests/test_o280_bateria_da_lei.py:3885
-
-- **F7e** exige 60 min de indenização apesar de 30 min de descanso gozado. A regra do caso pede 30 min de indenização. [Asserção F7e](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_o280_bateria_da_lei.py:3885) · [L-031](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/docs/LEIS.md:79)
-- **F10h** exige 60 min de indenização e 600 min em dobra apesar de 60 min de descanso gozado. A regra pede zero de intra e 660 min em dobra. O `expectedFailure` permanece porque o sucesso inesperado veio do `False` da fixture, enquanto o reconhecimento da pausa segue em obra própria. [Asserção F10h](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_o280_bateria_da_lei.py:1662) · [Corte da obra](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/docs/BACKLOG.md:2116)
-
-O **mutante isolado** troca o valor de `sem_desconto` por `apurar_suprimido`. Em memória, a troca fez os três cenários com `False` voltarem ao retorno da c15. O RED integrado e o resultado dos seis módulos estão **[nao verificado]**. O runner parou no import de `django.core`. [Mutante](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/motor_calculo_v2.py:2128) · [Ponto de falha do runner](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/manage.py:11)
-
-Apliquei a parada do brief antes de alterar código, fixtures ou asserções. O único arquivo criado foi o [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/docs/intervalo-pre-assinalado-contrato/r.md:1), com a tabela por falha e a linha LEI-AKITA. [nao verificado]
-
-## 10/12 07:22 · sessao e20d14700ba8 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-Implementei os itens 1 e 4. O 12x36 e o Comercial leem `TipoEscala.intervalo_indenizavel` no vínculo do dia, no mesmo ponto. Com `False`, o par longo sem pausa batida recebe zero de indenização mesmo sob veto da L-084 ou com dois turnos no dia. O calculador lê esse zero no carimbo. Removi o `except AttributeError` e deixei a flag explícita no dublê. [Motor](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/motor_calculo_v2.py:2124) · [Leitor do carimbo](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/calculador/alimentacao.py:172) · [Dublê](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_he_intra_dobrada.py:511)
-
-No ensaio isolado com dublês do Django, os quatro subcasos `False` falharam antes da cura com `60 != 0`. Após a cura, passaram os oito subcasos, com 60 minutos nos controles `True`. O mutante em memória substituiu `vinculo.tipo_escala.intervalo_indenizavel is not False` por `True` e reproduziu as quatro falhas. O mutante inverso fez os quatro controles falharem com `0 != 60`. [Teste](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_he_intra_dobrada.py:464) · [Relato](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:1) [nao verificado]
-
-As suítes `ponto.tests.test_he_intra_dobrada` e `ponto.tests.test_o280_bateria_da_lei` pararam antes da coleta por falta de `django.core`. C9, DIFF da competência 11, reversão e certificação pelo Code e pelo opus seguem [nao verificado]. [Entrada do runner](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/manage.py:11)
-
-LEI-AKITA: origem=app/escala/models.py:108, testemunha=app/ponto/tests/test_he_intra_dobrada.py:464, RED=app/ponto/tests/test_he_intra_dobrada.py:492, quem-mais-le=app/ponto/motor_calculo_v2.py:3146 e app/ponto/motor_calculo_v2.py:3618 + app/ponto/juiz_batida.py:419 + app/escala/models.py:574 + carimbo em app/ponto/calculador/alimentacao.py:172, juizes novos=0, padrao=fonte unica
-
-_11311 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11313 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
