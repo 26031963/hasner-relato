@@ -1330,6 +1330,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 18:39 colhido INTERVALO-PRE-ASSINALADO-CONTRATO sombra_c37/r.rc (18:38 rc=0): 51 linhas de insumos antes x depois (logs/INTERVALO-PRE-ASSINALADO-CONTRATO/insumos_51); ex col1031 27/11: pausa pre-assinalada 60 aplicada + atraso 0 -> 11,62 (entrada 19:11 x hi 19:00). classifica_c37 (Codex) pela regra lancado.
 - 18:41 colhido VERMELHO-DE-BASE-0612-2210 relogio_feriado_c1/r.rc (18:38 rc=0): freeze_time nas 2 classes (reavaliar_feriado, e4_1 cron); commit 394d92461 na wt 183357; Django nao rodou no Codex -> inteira_c1 lancada 18:41
 - 18:41 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 pouso_i7b/r.rc (18:39 rc=0): pousado cbb30a957, deploy ok 18:39:29; NO AR SEM EFEITO ate o primeiro uso real do bin/rito.py
+- 18:47 colhido ORACULO-E6-43-DEFEITOS construtor_c19/r.rc (18:43 rc=0): parcial 3/9 da triagem; R1 pela autoridade NAO equivalente (ESES 1 turno x EEEE 0) -> R1 fica independente; commit parcial na wt; DECIDIDO PELA LEI selo oraculo_r1_independencia: A1 sai do vigia (vigiar_motor_autoridade:65), construtor_c20 lancado | contestavel
+- 18:47 colhido INTERVALO-PRE-ASSINALADO-CONTRATO classifica_c37/r.rc (18:44 rc=0): RESUMO A=20 B=0 C=0 D=31 (5 A pela data do turno L-085, 15 A pela pausa pre-assinalada; 31 D previsto liquido certo, desconto final sem trabalhado real no recorte) -> insumos_c38 lancado (trabalhado real + batidas + termos da L-093)
+- 18:48 colhido PAR-PELO-TURNO inteira_c26/r.rc (18:45 rc=1): 19834 testes, failures=5 (bob caso4b cauda, o280 V3 P4c, reavaliar_feriado [base relogio], fatia2_lote_limite, feriado_um_juiz RED_c10) -> triagem_c26 Codex lancada
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
@@ -6629,6 +6632,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 18:44:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b9991463b1 (235 car., na trilha privada)
 
 **10/12 18:41:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:17c41077c6 (316 car., na trilha privada)
 

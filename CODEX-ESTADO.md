@@ -1,7 +1,115 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 18:38** · publicado em **10/12/2026 18:42** (UTC-3)
+> Ultima resposta processada: **10/12/2026 18:44** · publicado em **10/12/2026 18:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 18:44 · sessao 9d5818921635 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: A=20 B=0 C=0 D=31
+
+A sonda permite atribuir a mudança nos 51 pares. Em 20, o depois corrige a pontualidade pela data do turno ou pela pausa aplicada no trabalhado. Nos outros 31, o depois corrige o **previsto líquido**, mas o recorte não traz o trabalhado real e as batidas necessários para confirmar o **desconto final** pela regra. `x_comparar_51.jsonl:1–51`, `app/docs/LEIS.md:79–80,111,117,136`, `app/ponto/motor_calculo_v2.py:1332–1358`.
+
+### Régua aplicada [nao verificado]
+
+- **Tolerância.** O art. 58 § 1º estabelece 5 minutos por marcação e 10 no dia. Para desconto de pontualidade, as duas versões usam a decisão mais benéfica da casa de **10 minutos por marcação**. Passado o limite, conta a ponta inteira. Os campos de tolerância da régua CCT, da praça e de parâmetros do sistema não alimentam esse cálculo. A cláusula 38-d dos vigilantes de Londrina documentada na cópia trata da duração da hora noturna no 12x36. A convenção vigente e eventual cláusula específica de tolerância de cada par estão [nao verificado]. `app/ponto/tests/test_o280_bateria_da_lei.py:3387–3418`, `3a19d37ec/app/ponto/motor_calculo_v2.py:60,2259–2263`, `app/ponto/motor_calculo_v2.py:52–61,2395–2399`, `app/core/configuracao_efeito.py:52–56,79–93`, `app/core/regua_cct.py:72–88,127–139,328–374`.
+- **Intervalo e teto.** A pausa declarada sai do previsto. No realizado, a pausa batida segue o registro do dia, e a pré-assinalada elegível sai do par pelo cadastro. O art. 71 distingue o piso do intervalo da indenização pelo período suprimido. A L-093 vem depois do julgamento das pontas e do abono. Limita a soma a `max(0, previsto líquido − trabalhado real)`, incluindo no trabalhado os minutos fora da janela de HE e preservando a proporção entre atraso e antecipação. Um valor final abaixo de 10 minutos pode, portanto, vir de uma ponta bruta acima de 10. `app/escala/models.py:6–21`, `app/docs/LEIS.md:79–80,111`, `app/escala/utils.py:2353–2372`, `app/ponto/motor_calculo_v2.py:1286–1358,2117–2222,3206–3234`.
+
+### 1. A data do marco de entrada mudou — 5 pares A
+
+O main consultava o vínculo e montava a entrada prevista pela **data civil da batida**. Nesses cinco pares, o marco ficava na noite seguinte à entrada efetiva, produzindo zero de atraso bruto. A obra usa o **dia do turno do juiz**, como manda a L-085. A sonda já mostra a diferença antes do teto, e o estágio após abono conserva o bruto posterior. A L-093 reduz os cinco valores. A L-084 exige duas pontas a mais de três horas para rejeitar o horário do turno. `3a19d37ec/app/ponto/motor_calculo_v2.py:2301–2306,2344–2350,2368–2373`, `app/ponto/motor_calculo_v2.py:1045–1060,2322–2338,2437–2443,2481–2487,2507–2509,2577–2597`, `app/docs/LEIS.md:111,116–117`, `x_comparar_51.jsonl:3–4,26,30,49`.
+
+**Exemplo.** Em **col218 21/11**, a entrada prevista mudou de `22/11 21:00` para `21/11 21:00`. O novo marco dá **382,06 min brutos**, limitados a **321,78 min**. A pausa aplicada permaneceu sem delta. Em **col857 28/11**, a pausa também mudou, mas é a data do marco que faz a ponta bruta passar de **0** para **237,51 min**, antes de o teto baixar o valor para **236,72 min**. `x_comparar_51.jsonl:3,30`, `app/ponto/motor_calculo_v2.py:1332–1358,2441–2443,2481–2487`.
+
+| Par | Atraso bruto antes → depois | Atraso final antes → depois | Fonte |
+|---|---:|---:|---|
+| col218 21/11 | 0 → 382,06 | 0 → **321,78** | `x_comparar_51.jsonl:3` |
+| col218 30/11 | 0 → 389,12 | 0 → **328,99** | `x_comparar_51.jsonl:4` |
+| col601 22/11 | 0 → 85,43 | 0 → **84,73** | `x_comparar_51.jsonl:26` |
+| col857 28/11 | 0 → 237,51 | 0 → **236,72** | `x_comparar_51.jsonl:30` |
+| col922 24/11 | 0 → 300,00 | 0 → **237,43** | `x_comparar_51.jsonl:49` |
+
+### 2. A pausa pré-assinalada reduziu o trabalhado — 15 pares A
+
+A sonda registra **60 minutos de pausa aplicada** e **60 minutos a menos de trabalhado** em cada par. O caminho exige vínculo com `intervalo_indenizavel=False`, turno elegível e janela declarada dentro do par. As mudanças de chamadas de marcos nesses registros acompanham a leitura adicional da pausa. O delta de pontualidade aparece na saída da L-093, após mudar o trabalhado. Com o previsto e os demais insumos do teto mantidos, retirar esses 60 minutos do trabalhado aumenta o déficit em até 60 minutos. `x_comparar_51.jsonl:1–2,5–8,27–29,31–32,35–36,50–51`, `app/docs/LEIS.md:79–80,111`, `app/ponto/motor_calculo_v2.py:1332–1358,2117–2222,3201–3205,3671–3675`.
+
+**Col1031 27/11 dava zero pelo teto do main.** A entrada às `19:11:37` contra `19:00` dá **11,62 min** e supera a tolerância de 10 min nas duas versões. O plantão `19:00–07:00` com a pausa `23:00–00:00` dá **660 min previstos**. Antes, os **703,25305 min** de trabalhado já superavam o previsto e o teto era **0**. Depois, ao deduzir a pausa contratual, sobram **643,25305 min** de trabalhado e a diferença para o previsto é **16,74695 min**, suficiente para comportar os **11,62 min** de atraso. A diferença vem do cômputo da pausa no trabalhado. `x_comparar_51.jsonl:1`, `3a19d37ec/app/escala/utils.py:2459–2474`, `3a19d37ec/app/ponto/motor_calculo_v2.py:2259–2263,3068–3096`, `app/ponto/motor_calculo_v2.py:1348–1358,2395–2399,3201–3205`.
+
+| Par | Atraso / antecipação antes → depois, em min | Fonte |
+|---|---:|---|
+| col1031 27/11 | 0 / 0 → **11,62 / 0** | `x_comparar_51.jsonl:1` |
+| col1061 27/11 | 0 / 0 → **12,23 / 0** | `x_comparar_51.jsonl:2` |
+| col331 02/12 | 0 / 0 → **18,51 / 14,25** | `x_comparar_51.jsonl:5` |
+| col363 30/11 | 0 / 148,33 → **0 / 208,33** | `x_comparar_51.jsonl:6` |
+| col416 22/11 | 0 / 0 → **28,92 / 0** | `x_comparar_51.jsonl:7` |
+| col416 06/12 | 0 / 0 → **0 / 9,61** | `x_comparar_51.jsonl:8` |
+| col788 24/11 | 0 / 0 → **16,82 / 0** | `x_comparar_51.jsonl:27` |
+| col788 27/11 | 0 / 0 → **42,91 / 0** | `x_comparar_51.jsonl:28` |
+| col788 29/11 | 0 / 0 → **8,61 / 0** | `x_comparar_51.jsonl:29` |
+| col860 06/12 | 0 / 0 → **0,07 / 0** | `x_comparar_51.jsonl:31` |
+| col860 08/12 | 0 / 0 → **0,59 / 0** | `x_comparar_51.jsonl:32` |
+| col868 22/11 | 0 / 0 → **9,22 / 0** | `x_comparar_51.jsonl:35` |
+| col868 28/11 | 0 / 0 → **12,33 / 0** | `x_comparar_51.jsonl:36` |
+| col952 07/12 | 0 / 292,48 → **0 / 352,48** | `x_comparar_51.jsonl:50` |
+| col983 04/12 | 0 / 0 → **0,77 / 0** | `x_comparar_51.jsonl:51` |
+
+### 3. A pausa por duração reduziu apenas o previsto — 31 pares D
+
+São **19 pares com redução de 60 min** e **12 com redução de 70 min**. O main deduzia janelas fixas do previsto e ignorava a pausa por duração. A obra passa a ler a duração declarada do vínculo e do DNA do dia e a deduzi-la quando `intervalo_indenizavel=False`. Por isso, o previsto vai de **480 para 420** em col522 e col865 e de **500 para 430** em col87. A L-032 e o aval sobre pausa por duração confirmam o **previsto do depois**. A redução do previsto baixa o teto da L-093 e explica todos os deltas deste grupo. `x_comparar_51.jsonl:9–25,33–34,37–48`, `3a19d37ec/app/escala/utils.py:2384–2388,2459–2474`, `app/ponto/juiz_batida.py:135–175`, `app/escala/utils.py:2353–2372`, `app/docs/PROMPTS.md:3651`, `app/docs/LEIS.md:80,111`.
+
+**Exemplo.** Em **col865 06/12**, a antecipação cai de **60,85 para 0,85 min** quando o previsto perde 60 min e o trabalhado fica igual na comparação. Para validar **0,85** pela regra, falta confirmar, pelas batidas e seus papéis, o trabalhado real, inclusive fora da janela, e por que a pausa declarada não produziu desconto adicional no realizado. O carimbo `pausa_pre_assinalada=false` informa o caminho da apuração e não distingue, sozinho, pausa já batida de período inelegível. Também faltam as pontas brutas após eventual abono para refazer o rateio independentemente. Por isso, o valor devido fica [nao verificado] nos 31 pares. `x_comparar_51.jsonl:9–25,33–34,37–48`, `app/ponto/motor_calculo_v2.py:1297–1358,2117–2177,3658–3683`.
+
+| Par | Atraso / antecipação observados antes → depois, em min | Fonte |
+|---|---:|---|
+| col522 21/11 | 0 / 13,23 → 0 / 0 | `x_comparar_51.jsonl:9` |
+| col522 22/11 | 0 / 14,93 → 0 / 0 | `x_comparar_51.jsonl:10` |
+| col522 23/11 | 0 / 14,90 → 0 / 0 | `x_comparar_51.jsonl:11` |
+| col522 24/11 | 0 / 14,92 → 0 / 5,46 | `x_comparar_51.jsonl:12` |
+| col522 25/11 | 0 / 14,43 → 0 / 2,84 | `x_comparar_51.jsonl:13` |
+| col522 26/11 | 0 / 14,96 → 0 / 0,45 | `x_comparar_51.jsonl:14` |
+| col522 28/11 | 0 / 14,85 → 0 / 0 | `x_comparar_51.jsonl:15` |
+| col522 29/11 | 0 / 14,92 → 0 / 0 | `x_comparar_51.jsonl:16` |
+| col522 30/11 | 0 / 14,94 → 0 / 0,19 | `x_comparar_51.jsonl:17` |
+| col522 01/12 | 0 / 14,94 → 0 / 0,57 | `x_comparar_51.jsonl:18` |
+| col522 02/12 | 0 / 14,96 → 0 / 0 | `x_comparar_51.jsonl:19` |
+| col522 03/12 | 0 / 14,93 → 0 / 0 | `x_comparar_51.jsonl:20` |
+| col522 05/12 | 0 / 14,94 → 0 / 0 | `x_comparar_51.jsonl:21` |
+| col522 06/12 | 0 / 14,71 → 0 / 0,05 | `x_comparar_51.jsonl:22` |
+| col522 07/12 | 0 / 14,62 → 0 / 0 | `x_comparar_51.jsonl:23` |
+| col522 08/12 | 0 / 14,92 → 0 / 1,86 | `x_comparar_51.jsonl:24` |
+| col522 09/12 | 0 / 14,85 → 0 / 0 | `x_comparar_51.jsonl:25` |
+| col865 21/11 | 0 / 10,93 → 0 / 0,63 | `x_comparar_51.jsonl:33` |
+| col865 06/12 | 0 / 60,85 → 0 / 0,85 | `x_comparar_51.jsonl:34` |
+| col87 21/11 | 0 / 41,19 → 0 / 0 | `x_comparar_51.jsonl:37` |
+| col87 23/11 | 0 / 38,04 → 0 / 0 | `x_comparar_51.jsonl:38` |
+| col87 24/11 | 0 / 45,72 → 0 / 0 | `x_comparar_51.jsonl:39` |
+| col87 26/11 | 0 / 52,70 → 0 / 0 | `x_comparar_51.jsonl:40` |
+| col87 28/11 | 0 / 55,80 → 0 / 0 | `x_comparar_51.jsonl:41` |
+| col87 30/11 | 0 / 54,91 → 0 / 0 | `x_comparar_51.jsonl:42` |
+| col87 01/12 | 0 / 66,09 → 0 / 0 | `x_comparar_51.jsonl:43` |
+| col87 02/12 | 34,25 / 179,91 → 23,05 / 121,10 | `x_comparar_51.jsonl:44` |
+| col87 04/12 | 0 / 80,10 → 0 / 10,10 | `x_comparar_51.jsonl:45` |
+| col87 05/12 | 0 / 109,06 → 0 / 39,06 | `x_comparar_51.jsonl:46` |
+| col87 07/12 | 0 / 65,21 → 0 / 0 | `x_comparar_51.jsonl:47` |
+| col87 09/12 | 0 / 58,22 → 0 / 0 | `x_comparar_51.jsonl:48` |
+
+## 10/12 18:43 · sessao b53f31f3af27 · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
+
+**Entrega parcial na worktree, sobre `16e92fa706735ccb1841a8c2786e6eebb94c8e5c`.** Três dos dez resultados da triagem passaram. Os sete restantes dependem da cura do A1. [Publicação](core/tests/test_medida_turno_do_par.py:629) · [Censo](escala/tests/test_contract_juiz_escala.py:370) · [Registro por sítio](ponto/tests/test_contract_no_batida_date.py:470) · [Catraca](core/tests/test_medida_turno_do_par.py:495)
+
+A troca pelo pareador que o vigia usa **não foi equivalente**. Na sonda em memória, com os mesmos instantes `08:00, 12:00, 13:00, 17:00`, a autoridade fechou um turno para `ESES` e zero para `EEEE`. O R1 recebe apenas PK e instante e, para essa entrada, devolveu dois pares e 480 minutos. A autoridade usa o papel da ata quando disponível e recorre ao tipo gravado. Mantive o A1 excedente visível na catraca: `pareadores=10`, `A1=7`, `derivacoes_de_dia=55`. Os tetos e `CONTAGENS_REGISTRADAS` seguem congelados. [Vigia](ponto/management/commands/vigiar_motor_autoridade.py:65) · [Autoridade](ponto/turnos.py:1384) · [Entrada do R1](ponto/oraculo_r1_dados.py:155) · [A1 excedente](ponto/oraculo_r1.py:174) · [Tetos e contagens](core/tests/test_medida_turno_do_par.py:130)
+
+- `carregar_periodo` passou a chamar `q_vinculo_cobre_a_data(inicio, fim=final)` e inclui os vínculos que as células nomeiam explicitamente, preservando a leitura da geradora. O selo de independência admite esse símbolo apenas no carregador. O consumidor de produção encontrado é `e6_oraculo`, que usa a projeção antes de ler e comparar o espelho. [Consulta](ponto/oraculo_r1_dados.py:164) · [Geradora](ponto/oraculo_r1_dados.py:32) · [Selo](ponto/tests/test_oraculo_r1_independencia.py:76) · [Consumidor](ponto/management/commands/e6_oraculo.py:318)
+- `B2_menos_B1` ganhou as quatro entradas medidas na árvore final. As asserções que mantêm A2 e B2 fora dos contadores foram preservadas. `agora_local.date()` ficou registrado como `P`, com dono `ponto`, pelo uso do dia civil do ato no fallback da duração da pausa. [Retrato](core/tests/test_medida_turno_do_par.py:425) · [Asserções](core/tests/test_medida_turno_do_par.py:632) · [Registro](ponto/tests/test_contract_no_batida_date.py:347)
+
+**Resultados locais, sem banco.** Para a triagem, usei `unittest.TestCase` no lugar de `SimpleTestCase`, conforme o molde em memória do contrato. [Molde](core/tests/test_medida_turno_do_par.py:43)
+
+| Recorte | Resultado |
+|---|---|
+| Triagem c18 | `Ran 9 tests — FAILED (failures=7)`. Passaram `CLASSIFICAR`, pergunta 2 (`COPIAS=0`) e registro por sítio. As duas catracas, os dois `MORDE` individuais, os dois subcasos de `MORDE_numero_curado` e o selo C8 ficaram vermelhos. [Catracas](core/tests/test_medida_turno_do_par.py:531) · [Subcasos](core/tests/test_medida_turno_do_par.py:920) · [C8](chamados/tests/test_e3_c8c_sem_banco.py:153) |
+| `ponto/tests/test_oraculo*` | `Ran 15 tests — OK`. [Bateria](ponto/tests/test_oraculo_r1_bateria.py:41) · [Selo](ponto/tests/test_oraculo_r1_independencia.py:119) |
+| Ruff 0.17.4 | `All checks passed!` nos cinco arquivos do diff. [Configuração](ruff.toml:1) |
+
+**RED local da projeção.** O teste ampliado falhou sobre a c18 na asserção do predicado enviado à consulta. Os dois mutantes em memória também falharam nessa asserção: um remove `Q(pk__in=geradoras)` e o outro remove `q_vinculo_cobre_a_data(...)`. A certificação fica com Code e opus. [Regra](ponto/oraculo_r1_dados.py:168) · [Asserção](ponto/tests/test_oraculo_r1_bateria.py:356)
 
 ## 10/12 18:38 · sessao 1e8f97340708 · VERMELHO-DE-BASE-0612-2210 · construtor · origem=Code
 
@@ -525,22 +633,4 @@ OBRA: FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO
 - A linha que conserva o `aberto` inicial é `return not _f` em `app/chamados/models.py:1368` nos seis hashes. `_celula_furada` retorna `True` com lâmpada apagada, então o coletor sai com `False` antes de ouvir o juiz do feriado. Sem ata, `_celula_furada` retorna `None` e o coletor alcança `espurios`. `bdfad18fe7` introduziu a linha. `7f69762793` introduziu o conflito no fechamento por sistema ao conectar o gate ao `reconciliar` e consultar `espurios` só depois desse retorno. [app/chamados/juizes.py:571](/home/ronald/codex_ws/3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/chamados/juizes.py:571), [app/chamados/models.py:1368](/home/ronald/codex_ws/3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/chamados/models.py:1368), [app/chamados/models.py:805](/home/ronald/codex_ws/3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/chamados/models.py:805)
 - **(b)** explica a diferença entre as rodadas. O código compartilhado também expõe **(a)**, com sítio para obra própria no coletor da premissa em `app/chamados/models.py:1366–1373`. A hora efetiva do método em cada suíte, uma execução isolada da MAIN e efeitos em produção ficam [nao verificado].
 
-## 10/12 18:05 · sessao a594b72f1ce3 · - · - · origem=Ronald (tmux)
-
-**(b) Relógio solto no teste, expondo (a) uma divergência já presente na MAIN.** O teste fixa o feriado em 10/12/2026 e a escala das 08h às 17h. Cria a célula `trabalha=True` antes do chamado. Ao nascer, o chamado aciona o cartório sincronamente. O cartório pula o dia futuro e, no próprio dia, a célula de trabalho antes do fim do turno. Às 17h no fuso configurado `America/Sao_Paulo`, esse bloqueio termina. O instante efetivo de cada execução é [nao verificado]. `3a19d37ec`, `1bed50241`, `16850fd53`, `608330adc`, `e2111b99b`, `6cac8e3a6`. [Fixture](/home/ronald/codex_ws/3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:35), [signal](/home/ronald/codex_ws/3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/chamados/signals.py:222), [cartório](/home/ronald/codex_ws/3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/ponto/services/cartorio.py:2230), [fuso](/home/ronald/codex_ws/3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/config/settings/base.py:94).
-
-O juiz do dia inclui o feriado, e `espurios` seleciona o chamado. O cartório, por sua vez, lavra a ata da célula de trabalho sem batidas com lâmpadas apagadas. O campo `ata['precedencia']` recebe o resultado de feriado depois, enquanto `_celula_furada` lê `ata.tipo_dia` e as lâmpadas. Sem ata, devolve `None` e o coletor consulta `espurios`. Com lâmpada apagada, devolve `True` e `premissa_regularizada` sai em `app/chamados/models.py:1368` com `False`, antes de consultar o feriado. `models.py:838` recusa o fecho, `:680-683` pula a gravação e o chamado conserva o `aberto` de `teste:72`. [Juiz do dia](/home/ronald/codex_ws/3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/ponto/precedencia.py:376), [seleção](/home/ronald/codex_ws/3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/chamados/services/feriado_reavaliar.py:34), [lavra](/home/ronald/codex_ws/3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/ponto/services/cartorio.py:1431), [precedência gravada](/home/ronald/codex_ws/3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/ponto/portas/celula.py:1397), [leitor da ata](/home/ronald/codex_ws/3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/chamados/juizes.py:571), [retorno](/home/ronald/codex_ws/3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/chamados/models.py:1366).
-
-`bdfad18fe7fc299c5664af8a5d9a3a1e14a35a3e` introduziu o retorno antecipado. `7f69762793e226761f2c591119ceecd2b4221da2` ligou a ordem ao `reconciliar()` e pôs a consulta ao feriado abaixo dele. Ambos são ancestrais dos seis hashes. O sítio da obra própria é a leitura da premissa do fechamento em `app/chamados/models.py:1366-1373`, ligada ao gate em `:805-806`. [Coletor](/home/ronald/codex_ws/3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/chamados/models.py:1366), [gate](/home/ronald/codex_ws/3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/chamados/models.py:805).
-
-A interseção dos commits alcançáveis nas três obras e ausentes em `16850fd53` é vazia. O `merge-base --octopus` das três, com ou sem `16850fd53`, é `91c8ff3028a60213dee03591186e84377dcd48fd`. A consulta Git foi somente leitura. O anexo comprova apenas a asserção de status em `teste:105`. A execução em cada árvore, o estado intermediário da ata e o impacto em produção são [nao verificado]. [Asserção](/home/ronald/codex_ws/3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:105).
-
-## 10/12 18:04 · sessao cc84f1a38095 · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
-
-Implementei o R1 independente. O comando calcula a jornada com batidas cruas, cadastro e regra escrita, depois compara o resultado com o realizado publicado no espelho. A saída lista divergências e registra `lei falta` por motivo, sem valor pontual para a parcela indefinida. [Leitura dos dados](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/ponto/oraculo_r1_dados.py:140) · [Comando](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/ponto/management/commands/e6_oraculo.py:318) [nao verificado]
-
-- **RED na base:** 15 testes, 22 falhas de asserção, `rc=1`. **Na candidata:** 15 testes passaram, `rc=0`. Ruff na árvore inteira passou, `rc=0`. [Resultados](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:18) [nao verificado]
-- **Mutantes:** os 20 falharam por asserção, `rc=1`. Um introduziu um import tardio do espelho com alias e acionou o selo AST. Outro esvaziou as janelas fixas faltantes e derrubou os gabaritos de 480, 300 e 510 minutos. [Tabela de mutantes](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:35)
-- **[nao verificado]** Suíte Django real e recontagem dos 43 dias em produção. Os nove módulos vizinhos pararam na importação de `django.test`. O `r.md` registra a matriz histórica, as contagens locais de `lei falta` e a mensagem de commit com `LEI-AKITA` e `OBRA`. [Limites da execução](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:31) · [Matriz e mensagem](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:60) [nao verificado]
-
-_11433 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11435 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
