@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 06:48** · publicado em **10/12/2026 06:47** (UTC-3)
+> Ultima resposta processada: **10/12/2026 07:01** · publicado em **10/12/2026 07:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 07:01 · sessao 4ee3b2e3503e · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
+
+C22 entregue na wt com os itens 2, 3 e 4 do `final_c4`. O resumo e a linha `LEI-AKITA` estão no [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/r.md:1).
+
+- **Item 2.** O comando aceita `--vinculo` repetido, registra e conta `UniversoMudouSobATrava` e segue para o próximo vínculo. O RED falhou na base e passou com a cura. Os mutantes que deixam a recusa escapar, capturam `RuntimeError` ou zeram o incremento falharam. [Comando](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/escala/management/commands/desfazer_corroboracao_regua.py:39) · [RED](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/escala/tests/test_desfazer_corroboracao_regua_sem_banco.py:15) [nao verificado]
+- **Item 3.** Os dois testes ORM cobrem cada pulo `_em_dia` e seu caso vizinho. Os mutantes removem cada guarda e, no segundo pulo, retiram também a comparação do marco para testar a fronteira. A execução parou no import de `django.test`. RED, mutantes e verde ORM [nao verificado]. [Testes ORM](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/tests/test_atela_pergunta_sem_par_orm.py:82) · [Mutantes no r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/r.md:12) [nao verificado]
+- **Item 4.** Ata legada sem `acesa` volta a entregar `acesa_lavrada=None`, e `tarefa_do_dia` responde `lampada_nao_sabe`. O teste passou com a cura e com o leitor da main. O mutante que volta a atribuir `_a` a `acesa_lavrada` falhou. [Leitor](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/escala/services/leitor_celula.py:193) · [RED](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/tests/test_c19_pergunta_propria.py:64) [nao verificado]
+
+**Veredito local:** `Ran 189 tests` · `OK (skipped=4)` · rc 0. A reexecução focada terminou com `Ran 22 tests` · `OK` · rc 0. [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/r.md:18)
+
+O commit ficou pendente. O brief proíbe `git commit`, e o diretório Git efetivo da wt fica na árvore viva, fora das raízes graváveis. Os dois arquivos novos de teste estão na cópia para inclusão pelo Code. [r.md](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/r.md:20) [nao verificado]
 
 ## 10/12 06:48 · sessao 87d728ad0d7d · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -249,12 +261,4 @@ LEI-AKITA: origem=app/core/tests/test_medida_turno_do_par.py:128, testemunha=app
 - Selos, Ruff e etapas auxiliares ainda rodam no host chamador. O executor remoto precisaria da candidata inteira e metadados Git para a bateria `suite_impacto_host.sh`. A volta intermediária registra `testes_rc=71` no log, mas encerra como `VOLTA_VERMELHA`, rc 1. `bin/regua.sh:128-149`, `bin/suite_impacto_host.sh:5-58`, `bin/volta_intermediaria.sh:21-73`.
 - Selos pétreos relevantes incluem `bin/tests/test_suite_rota_pista.sh:15`, `bin/tests/test_pista_certifica.sh:2`, `bin/tests/test_volta_intermediaria_rc.sh:4` e, para encadeamento, `bin/tests/test_acorda.sh:60-61`. O juiz classifica pelo conteúdo da base ou candidata. `bin/codex_pergunta.sh:293-302,347-357`.
 
-## 10/12 05:13 · sessao d7c6a5f6b832 · VERMELHO-DE-BASE-0612-2210 · construtor · origem=Code
-
-**Cura aplicada. Execução integrada bloqueada.** O `r.md` registra o RED, o censo, os mutantes e a linha LEI-AKITA. [r.md](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/ponto/tests/r.md:1) [nao verificado]
-
-- **Causa.** Na sonda sem banco, o teste original falhou em 10/12 com `'ok' != 'sem_certidao'` e passou com a fixture em 06/12. O sinal da batida chama o cartório, que pode lavrar o dia já encerrado antes da leitura. O percurso ORM completo está [nao verificado]. [Evidência do RED](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/ponto/tests/r.md:7) [nao verificado]
-- **Cura e mutantes.** Os três casos Bug 86 criam a fixture em 06/12 e leem em 20/12, com as mesmas asserções. Retirar o congelamento ou gravar `status_dia='ok'` antes da primeira asserção reproduziu a falha na sonda. O censo inclui `FOLGA` e `FERIADO_NA_FOLGA`. [Teste alterado](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/ponto/tests/test_a2_precedencia.py:200) · [Censo e mutantes](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/ponto/tests/r.md:15) [nao verificado]
-- **Arquivo inteiro.** A tentativa de rodar somente `test_a2_precedencia.py` parou antes da coleta por falta de `django.core`. O resultado integrado dos 40 testes está [nao verificado]. [Registro da execução](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/ponto/tests/r.md:31) [nao verificado]
-
-_11289 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11290 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
