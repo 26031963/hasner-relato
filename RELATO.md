@@ -1142,6 +1142,14 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 15:19 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c11/r.rc (15:16 rc=0) -- vermelho bloqueia 7: BOB pela L-032 = 106 trab/101 fora/0 HE (teste congela 166), oraculo noturno prorrogado 480x390, duracao com 2 leitores de cadastro, 8 pontos O280 alterados, G03 perdeu o controle, commit/DIFF [nao verificado] -> construtor_c12 Codex (wt 092125, anexo o laudo; O280 por conta da regra ponto a ponto).
 - 15:23 colhido ORACULO-E6-43-DEFEITOS inteira_c15/r.rc (15:23 rc=1): Ran 19781 FAILED 2 = Fatia2RegistroTest (base) + core.tests.test_smoke_clique_ausencia_efeito atestado_como_falta, Chromium Fetch.fulfillRequest (classe FLAKE-SMOKE-CHROMIUM, 10 inteiras com a assinatura); o diff nao toca template/static/ausencia -> modulo isolado flake_c15 na mesma wt (precedente flake_c2).
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
+- 05:29 colhido INTERVALO-PRE-ASSINALADO-CONTRATO inteira_c12/r.rc (05:23 rc=1)
+- 05:29 colhido PAR-PELO-TURNO triagem_c14/r.rc (05:23 rc=0)
+- 05:29 INTERVALO inteira_c12 sha b4128159 Ran 19789 FAILED (failures=11, errors=1): Fatia2+Bug86 base; 7 da bateria test_o280, catraca, o62 e ERROR ramo2 heranca -> triagem_c12 Codex (diff x base x lei T8 em aberto)
+- 05:29 PAR triagem_c14 achado: smoke de ausencia = interceptador CDP do teste (favicon), POST 204 ja tinha passado; diff toca turnos.py/views.py, alcance [nao verificado] -> smoke_c14 isolado (--only) no sha 7073e820
+- 05:29 ORACULO ociosa = travada por lei (topo); FOLHA = travada pelo pouso do c8
+- 05:25 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR construtor_c20/r.rc (05:22 rc=0)
+- 05:26 ATELA c20 verde: catraca registra ponto/marcos.py::estado_da_lampada (53 itens, 0 derivacao nova, 9 pareadores e 71 derivacoes iguais), commit wt 657b851a -> inteira_c20 na pista3
+- 05:28 CONSTRUTOR-FORA-DA-VPS PRONTO da fatia: medida_antes.md (59 amostras; slice CPU med 237/max 300 de 400; RAM med 8217/max 10240 MB, 32 amostras >9 GB com 0 construtores; construtor ~5 min por volta) + mapa_c1; construcao espera o pouso da CUSTO
 - 05:22 colhido PAR-PELO-TURNO inteira_c14/r.rc (05:20 rc=1)
 - 05:22 PAR inteira_c14 sha 7073e820 Ran 19821 FAILED (failures=3): Fatia2 e Bug86 de base (Bug86 curado pela c8 em voo) + SmokeCliqueAusenciaEfeitoTest (motivo Chromium Fetch.fulfillRequest favicon.ico; ausente na inteira ATELA c19) -> triagem_c14 Codex leitura (infra x efeito do diff)
 - 05:18 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_c19/r.rc (05:17 rc=1)
