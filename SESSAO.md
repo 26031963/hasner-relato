@@ -6,10 +6,21 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 10/12/2026 20:30:18.** Transcript: `5cf47e5b-517f-4db3-8ad6-fe5716ed75e1.jsonl` (45.5 MB). Acoes na janela: **1342**.
+**Medido em 10/12/2026 20:35:51.** Transcript: `5cf47e5b-517f-4db3-8ad6-fe5716ed75e1.jsonl` (45.7 MB). Acoes na janela: **1353**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 20:31:59 | Bash | Aguarda a janela do disjuntor de polling vencer | `/usr/bin/sleep 420; date +%H:%M` |
+| 20:31:50 | Bash |  | `cd ~/saas-hasner; D=logs/PAREI-ESTACIONA-SO-A-OBRA/c5/censo_vaga; cat $D/r.rc; echo "== falhas base (nao-mutante)"; grep FALHA $D/base.log \| grep -v mutante \| head -5; echo "== falhas c5 (nao-mutante)"; grep FALHA $D/c5.log \| grep -v mutante \| head -5` |
+| 20:31:47 | Bash |  | `tail -4 /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/bkl7ypurl.output; date +%H:%M` |
+| 20:31:46 | Bash |  | `cd ~/saas-hasner; echo "== espera"; tail -4 /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/bkl7ypurl.output; echo "== censo"; D=logs/PAREI-ESTACIONA-SO-A-OBRA/c5/censo_vaga; ls $D; grep -E "topo-so-cabeca" $D/base.log \| head -2; date +%H:%M` |
+| 20:30:49 | Bash | Rearma a espera única | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 20:30:44 | Bash |  | `cd ~/saas-hasner; python3 - <<'EOF' p='logs/PAR-PELO-TURNO/PROXIMO.md'; s=open(p).read() old='- travada por: B3 PAR-PELO-TURNO c29 (opus final REPROVA DESENHO final/laudo_c29.md: piso_sem_lastro do motor :3062-3082; espera Ronald)\n' assert s.count(old)==1 new='- travada por: B3 PAR-PELO-TURNO c29 (opus final REPROVA DESENHO, laudo c29: piso_sem_lastro do motor :3062-3082; espera Ronald)\n' open(p ...` |
+| 20:30:40 | Bash |  | `cd ~/saas-hasner; sed -n 87,100p bin/rc_sem_colher.py` |
+| 20:30:38 | Bash |  | `tail -5 /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/beko2jhmc.output; date +%H:%M` |
+| 20:30:36 | Bash |  | `cd ~/saas-hasner; D=logs/PAREI-ESTACIONA-SO-A-OBRA/c5/censo_vaga; echo "== espera"; tail -5 /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/beko2jhmc.output; echo "== r.rc"; cat $D/r.rc 2>/dev/null; echo "== base"; grep -E "topo-so-cabeca\|controle-casos_topo" $D/base.log \| tail -3; tail -3 $D/base.log \| cut -c1-200; echo "== c5 fim"; tail -3 $D/c5.log \| cut ...` |
+| 20:30:29 | Bash | Rearma a espera única | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 20:30:24 | Bash |  | `cd ~/saas-hasner; grep -n "def _motivo_trava" -A8 bin/rc_sem_colher.py \| head -12; python3 - <<'EOF' p='logs/PAR-PELO-TURNO/PROXIMO.md'; s=open(p).read() old='- travada por: Codex LIMITE ate 10/12 04:27 (aval FINALIZA-O-QUE-DER-0712-1540 proibe relancar antes)\n' assert s.count(old)==1 new='- travada por: B3 PAR-PELO-TURNO c29 (opus final REPROVA DESENHO final/laudo_c29.md: piso_sem_lastro do mot ...` |
 | 20:30:18 | Bash |  | `cd ~/saas-hasner; grep -rn "def proximo_colhido" bin/ \| head; f=$(grep -rln "def proximo_colhido" bin/ \| head -1); grep -n "def proximo_colhido" -A30 $f \| head -40` |
 | 20:30:16 | Bash |  | `cd ~/saas-hasner; grep -n "def proximo_colhido" -A30 bin/colher_rc.py \| head -45; head -5 logs/PAR-PELO-TURNO/PROXIMO.md \| cut -c1-200` |
 | 20:30:14 | Bash |  | `cd ~/saas-hasner; grep -n "SEM PROXIMA" -B3 -A12 bin/rc_sem_colher.py \| head -60` |
