@@ -1,7 +1,21 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 13:52** · publicado em **10/12/2026 13:54** (UTC-3)
+> Ultima resposta processada: **10/12/2026 13:56** · publicado em **10/12/2026 14:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 13:56 · sessao 07a4c37e9e8a · VERMELHO-DE-BASE-0612-2210 · leitura · origem=Code
+
+RESUMO: vermelho 1 | proximo: obter o traceback completo e o diff da f2c1 | onde: suite_f2c1.log:8189
+
+**1. Erro exato — [nao verificado].** O trecho raspado traz o cabeçalho `FAIL: test_salvar_atestado_como_falta_atualiza_efeito_chips_e_painel`. A linha 176 informada no pedido é a chamada a `_salva_pelo_painel`. Dentro dela, o teste verifica os GETs, o POST `204` com toast de sucesso, a gravação como `falta` e a resposta do Chromium. As asserções de efeito, chips e painel vêm depois que o helper retorna. A mensagem e a asserção que falhou ficaram fora do trecho fornecido. `suite_f2c1.log:8189`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:119`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:138`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:165`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:176`.
+
+**2. Diff ou base — causa da f2c1 [nao verificado].** A cura registrada propõe uma entrada versionada para o contrato de nomes que o `Fatia2RegistroTest` ainda procura no `RELATO.md` nesta cópia. O smoke lê as rotas de lista, edição e painel de ausências, além do JavaScript que dispara a recarga. São caminhos distintos no código inspecionado. A lista de arquivos efetivamente alterados no SHA `e4dd97e6` e a sobreposição com o smoke ficam [nao verificado]: a cópia veio sem histórico Git e o material fornecido não inclui o diff. `app/docs/RELATO.md:1179`, `app/docs/RELATO.md:1181`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:255`, `app/ponto/urls.py:53`, `app/ponto/urls.py:72`, `app/ponto/urls.py:78`, `app/templates/ponto/ausencias.html:261`.
+
+Há precedente de instabilidade nesse smoke com `Invalid InterceptionId.` no favicon, e a cópia já contém o tratamento de loader associado à correção anterior. O Chromium usa CDP por pipes locais, com prazo interno de 30 s e externo de 120 s. Isso dá uma hipótese concreta de falha do instrumento. A recorrência do erro de CDP, o estouro de prazo e a recusa da rota de edição nesta rodada ficam [nao verificado]. `app/docs/RELATO.md:1357`, `app/docs/BACKLOG.md:2864`, `app/core/tests/smoke_feriado_chromium.js:18`, `app/core/tests/smoke_feriado_chromium.js:186`, `app/core/tests/smoke_feriado_chromium.js:242`, `app/core/tests/smoke_processo.py:12`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:140`.
+
+**3. Peso de c15, c18 e c26.** O `RELATO` registra o despacho das três inteiras na pista3. A ausência desse `FAIL` nelas vem do pedido e fica [nao verificado] sem os respectivos resultados. Se as três executaram o mesmo smoke, isso pesa contra uma falha constante comum às cópias. Como são outras árvores, os resultados são compatíveis tanto com intermitência quanto com uma diferença específica da f2c1. O controle que decide é comparar a base da f2c1 e `e4dd97e6` na mesma pista, imagem e configuração, com o traceback integral. `app/docs/RELATO.md:1165`, `app/docs/RELATO.md:1169`, `app/docs/RELATO.md:1181`, `suite_f2c1.log:8189`.
+
+LEI-AKITA: origem=n/a, testemunha=suite.log, RED=n/a, quem-mais-le=n/a, juizes novos=0, padrao=n/a (medida) [nao verificado]
 
 ## 10/12 13:52 · sessao 0a588d6bfa12 · PAR-PELO-TURNO · leitura · origem=Code
 
@@ -360,12 +374,4 @@ O selo AST falhou na base (`rc=1`), passou com a correção (`rc=0`) e voltou a 
 
 O censo, os comandos e o rodapé RED-CERTO estão no [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-123551/app/r.md:1). Suíte inteira, certificação pelo Code, verificação pelo opus e produção [nao verificado]. [nao verificado]
 
-## 10/12 12:36 · sessao 287572eba1ac · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-Entreguei a c13 com as quatro correções do laudo e a revalidação da guarda antes de gravar a foto de folgas. O `r.md` reúne a linha LEI-AKITA, o censo de leitores, os arquivos alterados e os comandos. [Relatório da c13](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:10)
-
-**Verificação local:** 283 testes sem banco passaram. Os 13 testes novos falharam na base pelos motivos esperados, e os 18 mutantes foram rejeitados. [REDs e rodapés](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:22) [nao verificado]
-
-A execução ampliada encontrou um erro de ambiente por falta de `django.db`. ORM, PostgreSQL e produção [nao verificado]. A certificação segue com Code e opus. [Limites da execução](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:112)
-
-_11364 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11365 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

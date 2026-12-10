@@ -1162,6 +1162,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 15:19 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c11/r.rc (15:16 rc=0) -- vermelho bloqueia 7: BOB pela L-032 = 106 trab/101 fora/0 HE (teste congela 166), oraculo noturno prorrogado 480x390, duracao com 2 leitores de cadastro, 8 pontos O280 alterados, G03 perdeu o controle, commit/DIFF [nao verificado] -> construtor_c12 Codex (wt 092125, anexo o laudo; O280 por conta da regra ponto a ponto).
 - 15:23 colhido ORACULO-E6-43-DEFEITOS inteira_c15/r.rc (15:23 rc=1): Ran 19781 FAILED 2 = Fatia2RegistroTest (base) + core.tests.test_smoke_clique_ausencia_efeito atestado_como_falta, Chromium Fetch.fulfillRequest (classe FLAKE-SMOKE-CHROMIUM, 10 inteiras com a assinatura); o diff nao toca template/static/ausencia -> modulo isolado flake_c15 na mesma wt (precedente flake_c2).
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
+- 14:01 colhido DIA-DA-BATIDA-JUIZ-UNICO inteira_c24/r.rc (13:55 rc=1): Ran 19873 FAILED (failures=1) = so Fatia2RegistroTest (vermelho de base permitido); regressoes da c23 curadas -> opus final NOVO c24 em voo (laudo em final/laudo_c24.md se aprovar)
+- 14:01 colhido VERMELHO-DE-BASE-0612-2210 leitura_smoke_f2c1/r.rc (13:56 rc=0): vermelho 1 sem traceback no trecho; hipotese instrumento (CDP Chromium, precedente RELATO:1357); smoke nao falha nas inteiras c15/c18/c26/c24 -> recorte_core_f2c1 (pista3) para separar instavel x regressao
+- 14:01 REPROVA CUSTO-DE-COORDENACAO-TURNOS-1012-0235 i4 (opus final, classe ACHADO, arvore=f8f7ff22f): bin/rito.py:144-146 `estado` encapsula `ssh pista estado` fora de bin/disjuntor.py:3475-3480/3522 (polling_nega); fere QUATRO item 1 'nao encapsula consulta repetida'. Mao dupla (bin/ comum): AVISO B3 vai a lista. -> construtor_i5 (Codex, wt 045650) cura no rito + RED no test_rito.sh; depois opus final NOVO com ERRO-BOBO
+- 14:01 DESPACHO 1401: construtor_i5 CUSTO -> Codex | opus final DIA c24 -> opus | recorte_core_f2c1 -> pista3
 - 13:54 colhido PAR-PELO-TURNO leitura_sitios_c18/r.rc (13:52 rc=0): bloqueia 4 -> PAREI ! no topo (4 trechos fora dos sitios); construtor segue devendo o juiz unico (_pares_c9 sai)
 - 13:54 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 selo_i4/r.rc (13:49 rc=0): test_rito.sh verde na wt i4 (4fee4ffc7) -> proximo opus final novo do item 1 (EXCECAO-DE-PARTIDA)
 - 13:54 colhido VERMELHO-DE-BASE-0612-2210 inteira_f2c1/r.rc (13:53 rc=1): Ran 19778, FAILED (failures=1); Fatia2RegistroTest PASSOU (0 falhas dele); a unica falha e core.tests.test_smoke_clique_ausencia_efeito (linha 176) -- ausente nas inteiras c15/c18/c26 de 13:49 -> Codex leitura_smoke_f2c1 (causa: diff ou instavel)
@@ -6444,6 +6448,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 13:58:55 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5ac401f97c (186 car., na trilha privada)
+
+**10/12 13:56:33 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:668d90685b (257 car., na trilha privada)
 
 **10/12 13:54:18 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c0541a39f3 (400 car., na trilha privada)
 
