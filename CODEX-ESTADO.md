@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 14:40** · publicado em **10/12/2026 14:41** (UTC-3)
+> Ultima resposta processada: **10/12/2026 14:45** · publicado em **10/12/2026 14:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 14:45 · sessao bbbe4c36572b · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code conferir o RED e registrar o commit pela via autorizada | onde: bin/tests/test_rito.sh:162
+
+Mantive `estado` como guia para a sessão porque ele publica `python3 bin/rc_sem_colher.py --resumo` e `vercodex` na saída e na prova, deixando a execução a cargo da sessão. `bin/rito.py:86`
+
+- **RED na base `aef8c4c1a`** — `rc=1`, duas falhas. O AST encontrou `subprocess.run` no `estado` da base, em `bin/rito.py:124`. Os executáveis falsos registraram uma chamada a `python3` e duas a `git`. `bin/tests/test_rito.sh:162,185`
+- **Verde** — `bash bin/tests/test_rito.sh` passou com sete testes e `rc=0`, também após a restauração. O `grep` dos 12 nomes retornou `1`, sem ocorrências no selo. `bin/tests/test_rito.sh:1`
+- **Mutante** — reinseri `subprocess.run([sys.executable, 'bin/rc_sem_colher.py', '--resumo'], cwd=_raiz)` no início de `estado`. O AST apontou a chamada e o executável falso a registrou. Ambos os testes falharam com `rc=1`. `bin/rito.py:86`, `bin/tests/test_rito.sh:183,205`
+
+O diff está na cópia, sem stage ou commit. O índice e os metadados do Git ficam fora das raízes graváveis. Hook de commit [nao verificado]. Este relato fica na resposta porque gravar `r.md` acrescentaria um terceiro arquivo ao escopo. [nao verificado]
+
+```text
+OBRA: CUSTO-DE-COORDENACAO-TURNOS-1012-0235
+
+LEI-AKITA: origem=bin/rito.py::estado, testemunha=bin/rc_sem_colher.py e vercodex lidos pela sessao, RED=bin/tests/test_rito.sh::test_estado_publica_consultas_sem_executar, quem-mais-le=bin/disjuntor.py::polling_nega/_alvos_de_consulta, ~/.local/bin/vercodex:165, bin/rc_sem_colher.py, juizes novos=0, padrao=n/a (instrumento)
+```
 
 ## 10/12 14:40 · sessao 2ce5e45d2f9b · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · construtor · origem=Code
 
@@ -357,32 +375,4 @@ O `RELATO.md` de `test_no_relato_tem_secao_pinada.py` é uma fixture temporária
 
 **Architecture Conformance Test** (*selo*). O significado a verificar é o vínculo entre a obra, o pedido e cada chave de interface. Na entrega da fatia, o selo pode verificar esse vínculo na saída real da view e no template renderizado. `app/docs/GLOSSARIO.md:15`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:37-45`, `:158-171`, `app/colaboradores/tests/test_ui_cal_competencia.py:197-211`
 
-## 10/12 12:51 · sessao f93e9c7256e1 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · verificador · origem=Code
-
-RESUMO: bloqueia 3 | proximo: levar a guarda ao escritor da foto, unificar o universo do feriado futuro e corrigir o estado da projeção vencida na origem | onde: app/escala/folgas.py:173, app/ponto/services/cadastro_futuro.py:88, app/folha/export.py:1223
-
-### Bloqueios
-
-1. **Foto de folgas.** No comando, a corrida entre seleção e entrega ficou fechada pelo código. O `--apply` adquire a mesma trava de Empresa usada na emissão do TXT, relê o colaborador e o vínculo e consulta o F6 nas duas pontas do mês antes de escrever. A guarda exige a chave de 09/2026 e TXT vigente da empresa. A corrida real em PostgreSQL está [nao verificado]. `app/escala/management/commands/lavrar_foto_folgas.py:90-98,165-176`, `app/ponto/services/fechamento.py:39-45,1893-1905,2383-2406`, `app/folha/export.py:601-613`, `app/folha/views.py:265`.
-
-   A proteção ficou no comando. O escritor comum tranca o vínculo e pode apagar ou inserir `FolgaDia` antes de chegar à guarda da relavra. A tela de escala, o drawer do colaborador e a cópia da folga padrão chegam a esse escritor diretamente. Se o mês solicitado intersectar a 09 guardada, essas portas ainda podem mudar a foto. Há também uma ordem inversa de travas: o comando toma Colaborador antes do vínculo, e o escritor comum pode tomar o vínculo antes de pedir Colaborador quando há cobrança viva. A ocorrência dessas duas situações em produção está [nao verificado]. `app/escala/folgas.py:162-176,194-234,305-311`, `app/escala/views.py:410-415`, `app/colaboradores/views.py:245-253`, `app/colaboradores/services/vinculo.py:152-167`, `app/ponto/portas/celula.py:270-278`.
-
-2. **Feriado futuro.** O DIFF e a regeneração compartilham o seletor, mas alimentam a juíza só com a geradora da célula. Reproduzi em memória uma célula futura gerada, com geradora nula e vínculo vigente em Londrina. Para um feriado municipal ali, a autoridade usada pelo mensal devolveu a data e o seletor futuro devolveu zero alvos. A divergência tira o caso tanto do DIFF quanto do evento. O teste de −480 minutos usa células com geradora e substitui a seleção do vínculo, a regeneração e o mensal por dublês. Movimento real em banco [nao verificado]. `app/escala/models.py:1701-1707`, `app/escala/alimentacao.py:281-298`, `app/core/feriados.py:147-164`, `app/ponto/services/fechamento.py:885-892`, `app/ponto/services/cadastro_futuro.py:82-109`, `app/ponto/tests/test_folha_online_defasagem_c13.py:238-285`.
-
-3. **Prontidão.** Os três casos novos passam na autoridade K3. Continua possível o próprio escritor gravar foto nula com `derivado_em` válido quando a grade falha ou só traz `sem_celula`. Se o próximo evento fica sem lavra, a invalidação apaga esse carimbo. A prontidão passa a ler a grade atual como se a linha fosse legada. Em memória, a mesma linha com 4 h gravadas passou de `sem_foto` a **100% e 8 h previstas**, enquanto o vigia a classifica como vencida. A origem precisa distinguir a linha legada da projeção moderna vencida. `app/core/juizes.py:339`, `app/ponto/tests/test_folha_online_defasagem_c13.py:133-148`, `app/ponto/services/fechamento.py:1320-1322,1364-1376,1396-1406,2029-2035,2073-2081,2244-2255`, `app/folha/export.py:1223-1228,1260-1283`.
-
-### Pendências da c11 e censo
-
-- **Vetos residuais curados na autoridade comum.** Os três comandos e a revisão do par consultam a guarda por empresa. Lista, PDF de Cadastro × Realidade e POST compartilham o veredito da revisão. Estoque e detector continuam consultando a entrega para classificar o sinal. Ajuste, flip e materialização continuam lendo o F6. O mensal e `DiaPago` continuam protegidos na escrita ordinária. A REGEN nominal de setembro é uma porta distinta, restrita a `previsto_em` e `atualizado_em`. `app/ponto/management/commands/celula_veredito_velho.py:63-72,159-163`, `app/ponto/management/commands/diff_reclassificar_partido.py:73-84,237-255`, `app/ponto/management/commands/aplicar_09_corte_b.py:185-195`, `app/ponto/services/par_relampago_na_lista.py:205-209,329-354,427-439`, `app/escala/services/cadastro_realidade.py:406-415,768`, `app/ponto/registro_batida.py:179-195`, `app/ponto/services/flip_batida.py:17-26`, `app/chamados/services/materializacao.py:866-886`, `app/ponto/services/fechamento.py:30-34,1112-1143,1641-1658`.
-- **Medição e falha do feriado.** Wizard e admin medem antes do `save`, usando o mesmo medidor de frota e as portas de regeneração. O `pre_save` e o `pre_delete` do feriado isolam a falha do DIFF em savepoint e a registram. A reavaliação de faltas usa o juiz do dia e recorta o evento pela praça do vínculo. O vigia continua contando faltas espúrias no seu universo por empresa. `app/escala/services/cadastro_tipo.py:309-314,356-384,424-433`, `app/core/signals.py:14-36,64-72,83-93`, `app/core/observ.py:73-91`, `app/chamados/services/feriado_reavaliar.py:24-41,81-96`, `app/ponto/management/commands/reavaliar_ausencias_feriado.py:35-46`.
-- **Mesmo número de prontidão quando a entrada é a mesma.** Lista e simulador sobre o gravado chamam K3. `--lido` pode obter uma projeção nova em aberta e mostrar percentual quando a lista acusa vencimento. O espelho e o PDF também podem conservar horas previstas vivas quando a foto guardada vem nula. Nesse caso, o badge declara `sem_foto`. `app/ponto/services/fechamento_lista.py:76-90`, `app/folha/management/commands/simular_folha.py:72-90,124-131`, `app/ponto/services/fechamento.py:1393-1395,2133-2141`, `app/ponto/services/espelho.py:1314-1322`, `app/relatorios/cartao_pela_celula.py:189-199`, `app/relatorios/pdf_espelho.py:282-285`, `app/folha/export.py:1223-1225`.
-
-### RED-CERTO
-
-**29 testes sem banco passaram**, incluindo os 13 novos, a faixa do par e 15 regressões anteriores. Na reconstrução em memória dos trechos c11 pelo diff anexo, caíram os 13, com **15 falhas de asserção e zero erros**. Os **18 mutantes** reproduzidos morreram por asserção no selo correspondente. O teste da foto prova a ordem e o veto com dublês. O de template prova a simulação antes do `save`. Os contraexemplos acima ficam fora desses selos. A execução contra o objeto Git `ee7b53669`, a identidade Git da cópia, a suíte inteira e os selos ORM estão [nao verificado]. `app/chamados/tests/e4_catracas.py:5-9`, `app/ponto/tests/test_folha_online_defasagem_c13.py:63-157,209-322,326-402`, `app/ponto/tests/test_juiz_unico_eventos.py:213`, `app/ponto/tests/test_folha_online_defasagem_c10.py:123-242`, `app/chamados/tests/test_e4b_foto_empresa.py:8-12`.
-
-### DINHEIRO 1
-
-Para o apply de frota em aberta, a sessão precisa provar **snapshot de reversão anterior por colaborador em `logs/`**, **hash antes/depois da 09 exportada por empresa**, e **prova da frota inteira no mesmo marco do RELATO**. A prova precisa reconciliar universo, processados, recusados e faltantes e mostrar o movimento por colaborador e rubrica. `NOVO − GRAVADO` é o que o apply escreve. O DIFF atual registra deltas em log e só agrega quem tem HOJE e NOVO. Para provar também a foto e os carimbos da 09, compare as linhas completas de `FechamentoMensal`, `DiaPago` e `FolgaDia` do escopo, além do TXT vigente. A regra local prevê, para o fluxo rotineiro do Espelho Online, lista no ato para a Pauta DP e volta por `git revert`. Reversão, frota, Pauta DP, igualdade antes/depois e produção estão [nao verificado]. `.claude/skills/dinheiro-e-exportacao/SKILL.md:20-39`, `app/ponto/services/diff_frota.py:7-12,124-135,148-167`, `app/ponto/management/commands/lavrar_dias_pagos.py:54-80`, `app/ponto/tests/test_folha_online_defasagem.py:114-118,395-421`, `app/escala/folgas.py:194-213`.
-
-_11370 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11371 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
