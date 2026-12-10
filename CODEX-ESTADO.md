@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 17:11** · publicado em **10/12/2026 17:15** (UTC-3)
+> Ultima resposta processada: **10/12/2026 17:20** · publicado em **10/12/2026 17:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 17:20 · sessao 58381b63f4e2 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+A catraca mediu **54 derivações** na integração em memória, ante **70** na c33 e **55** na main. O relato traz as baixas de cada lado, a conferência dos três auto-merges e o patch da catraca pronto para aplicar. [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:9)
+
+Passaram em memória os **43 testes da catraca**, os **10 do contrato civil** e os recortes registrados no relato. O Ruff passou nos **89 Python** alterados pela integração e na sonda. O mutante que repõe a data civil da entrada no ramo que não cruza derrubou o teste existente: a antecipação passou de **0 para 1.405 min**. A suíte Django completa fica [nao verificado]. [Testes e RED](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:77) [nao verificado]
+
+**PEDE ! para o merge e o commit**, porque o merge literal alcança `.claude/skills/infra-operacional/SKILL.md:14` e escreve metadados Git fora das raízes autorizadas. **PEDE ! para instalar a sonda em `logs/sombra/` pela sessão**, pois o destino é ignorado. A origem está em `bin/`, e o relato traz os comandos em ordem. O efeito na frota e a existência de um cadastro real nessa condição ficam **[nao verificado]**. [Bloqueios e comandos](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:3) · [Sonda](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/bin/intervalo_c35_efeito_2599.py:1)
 
 ## 10/12 17:11 · sessao 973726e12053 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
 
@@ -233,16 +241,4 @@ A suíte Django parou no import de `django.core`. Suíte oficial, certificação
 
 A sonda usou pares e entradas do juiz fornecidos em memória. `django.test` está indisponível na cópia. Suíte Django, pareamento integrado, ORM e produção [nao verificado]. A certificação fica com o Code e o opus verificador. [r.md:18](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:18) · [r.md:47](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:47) [nao verificado]
 
-## 10/12 15:35 · sessao d7c6a2081ba3 · PAR-PELO-TURNO · construtor · origem=Code
-
-Volta c20 entregue nas linhas liberadas, com o HEAD em `58b1ce01c` e o mapa das alterações no [r.md](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:23).
-
-- Todos os leitores do motor usam o C9 dos turnos já julgados em `calcular_mes`. A montagem avulsa usa um índice vazio. [Motor](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/motor_calculo_v2.py:581)
-- O feriado de 20:00 a 00:10 ficou com **250 min trabalhados, 210 min de HE100 e 40 min pendentes na Gestão**. Antes, os 250 min entravam na HE100. A prova da cauda isolada registrou **40 min pendentes e 0 HE**. [Testes da dobra](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:443) [nao verificado]
-- O banco semanal recebeu **244 min** no caso 20:00–00:04 com marco 23:55. A base da HE ficou em 235 min. [Teste do banco](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/tests/test_motor_he_c9.py:134) [nao verificado]
-
-A sonda com dublês passou em **44 testes**. Quatro mutantes falharam por asserção ao voltar a indexar C9 por `turnos_via_autoridade`, devolver a batida como fim da base de HE, relatar só acima do teto ou somar a base encurtada no banco. A suíte oficial ficou [nao verificado] porque o CLI falhou no import de `django.core`. [RED-CERTO e comandos](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:31) [nao verificado]
-
-**PENDENTE DO !** Os dois RED7 chegaram com HE zero e falharam na asserção de indenização zero. O motor ainda produziu **60 min** no par e o DiaPago, **1 h**. As duas asserções seguem ativas. [Guarda pendente e resultados](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:4)
-
-_11402 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11403 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
