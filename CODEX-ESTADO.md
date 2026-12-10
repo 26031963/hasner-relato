@@ -1,7 +1,70 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 08:19** · publicado em **10/12/2026 08:22** (UTC-3)
+> Ultima resposta processada: **10/12/2026 08:28** · publicado em **10/12/2026 08:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 08:28 · sessao dd4b335afd36 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: rodar OrdemBatidaF4e em PostgreSQL e identificar o SQL da espera | onde: app/ponto/tests/test_f4e_ordem_batida.py:296
+
+LEI-AKITA: origem=app/chamados/services/passivo_validado.py:105 + app/api/views.py:1969 + app/chamados/services/regularizacao_ext.py:104, testemunha=app/ponto/turnos.py:2985 + app/chamados/juizes.py:90 + app/chamados/models.py:3190, RED=app/core/tests/test_medida_turno_do_par.py:908 + app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:107 + app/ponto/tests/test_f4e_ordem_batida.py:296, quem-mais-le=app/chamados/services/passivo_validado.py:373 e :497 + app/ponto/views.py:1666 + app/chamados/tests/test_e3_c8c_sem_banco.py:153, juizes novos=0, padrao=n/a (instrumento)
+
+- **Catraca.** O censo real do pai da c17 e da cópia mediu **56 → 55 derivações, 53 → 52 B1 e 110 → 109 ocorrências**. Registrei a única baixa, em `_dia_admitido_no_lote`, e retirei sua entrada `P`. Passaram os cinco casos apontados da catraca, o contrato por sítio e o selo C8c. O `MORDE_dia_novo_sobe_contador_2` injetou `copia.date()`, levou o total a 56 e recebeu `SUBIU`. Apagar a asserção do teto em memória fez o MORDE falhar pela ausência de `SUBIU`. `app/core/medida_turno_do_par.py:447`, `app/core/tests/test_medida_turno_do_par.py:130`, `app/core/tests/test_medida_turno_do_par.py:908`, `app/ponto/tests/test_contract_no_batida_date.py:472`, `app/chamados/tests/test_e3_c8c_sem_banco.py:153`.
+- **POST.** Vinculei as duas variáveis do laço por argumentos padrão e apliquei `patch.object` ao atributo `vinculos` do pacote pai. Os três testes do módulo passaram, inclusive com o vínculo real pré-carregado. Voltar o mock para `sys.modules` reproduziu os dois `AttributeError`. Apagar a recusa da segunda cobrança fez o subcaso ambíguo retornar HTTP 200 em vez de 400. `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:107`, `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:144`, `app/ponto/services/justificativa.py:32`.
+- **F4e.** A falha agora exibe o SQL observado, os PIDs do observador, do dono, da sessão em espera e dos bloqueadores, além dos comandos e parâmetros iniciados pela correção. O ensaio com observador simulado mostrou esses dados na asserção. Apagar a captura dos comandos em memória fez o ensaio perder o SQL iniciado. A trava explícita do colaborador usa `FOR NO KEY UPDATE`, que `_operacao` já reconhece. Mantive o classificador e as asserções de ordem. O SQL que produziu `None` e a ordem efetiva da espera estão **[nao verificado]**. `app/chamados/models.py:3190`, `app/ponto/tests/test_f4e_ordem_batida.py:88`, `app/ponto/tests/test_f4e_ordem_batida.py:233`, `app/ponto/tests/test_f4e_ordem_batida.py:296`.
+
+**Execução local.** Passaram 65 testes sem banco. A catraca e o contrato por sítio rodaram com `unittest.TestCase` em memória. O Ruff 0.17.4 passou em `app/` com `app/ruff.toml`. A versão fixada 0.16.4, os seis testes de `OrdemBatidaF4e` que exigem PostgreSQL e a suíte inteira ficaram **[nao verificado]**. `app/core/tests/test_medida_turno_do_par.py:44`, `app/ponto/tests/test_contract_no_batida_date.py:471`, `app/chamados/tests/test_e3_c8c_sem_banco.py:153`, `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:24`, `app/ruff.toml:4`, `app/requirements.txt:34`, `app/ponto/tests/test_f4e_ordem_batida.py:152`.
+
+**Arquivos mudados**
+
+- [app/core/tests/test_medida_turno_do_par.py](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/core/tests/test_medida_turno_do_par.py:130)
+- [app/ponto/tests/test_contract_no_batida_date.py](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/tests/test_contract_no_batida_date.py:197)
+- [app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:140)
+- [app/ponto/tests/test_f4e_ordem_batida.py](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/ponto/tests/test_f4e_ordem_batida.py:233)
+
+## 10/12 08:26 · sessao aed0b0310e35 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code roda RED_base, GREEN e mutantes antes do opus verificador | onde: app/escala/services/cadastro_tipo.py:430
+
+LEI-AKITA: origem=app/escala/services/cadastro_tipo.py:430, testemunha=app/escala/models.py:108 e app/escala/models.py:1524, RED=app/escala/tests/test_cadastro_tipo_service.py:128 e app/escala/tests/test_cadastro_tipo_service.py:162, quem-mais-le=app/escala/views.py:144 e app/escala/services/escala_auto_executor.py:61, juizes novos=0, padrao=escritor unico (app/docs/GLOSSARIO.md:12)
+
+`copiar_tipo` e `derivar_tipo` usam a mesma função para reler o registro inteiro e gravar a nova escala e seus blocos em uma transação. A cópia recebe código e nome próprios, mantém o mesmo pai e nasce editável, com apelido vazio e data-âncora nula. A derivação continua aplicando seus ajustes, inclusive o deslocamento dos blocos. `app/escala/services/cadastro_tipo.py:391`, `app/escala/services/cadastro_tipo.py:415`, `app/escala/services/cadastro_tipo.py:430`
+
+**RED-CERTO**
+
+- O teste de regras recarrega a cópia persistida e confere `True`, `False` e os demais campos omitidos. No HEAD, o RED esperado é `False` para a origem `True`, além dos valores padrão nos campos omitidos. O caso `False` também detecta uma implementação que force `True`. `app/escala/tests/test_cadastro_tipo_service.py:128`, `app/escala/models.py:66`, `app/escala/models.py:108`
+- O teste de ciclo espera 12 dias e três blocos com chaves distintas das originais. No HEAD, o RED esperado é ciclo de 7 dias e lista de blocos vazia. `app/escala/tests/test_cadastro_tipo_service.py:162`, `app/escala/models.py:125`
+- **Mutantes para o Code.** Restaurar a lista antiga só em `copiar_tipo` deve derrubar os dois testes. Isoladamente, forçar `intervalo_indenizavel=False` na cópia deve derrubar o caso `True`, e remover o laço de clonagem deve derrubar a asserção dos três blocos. `app/escala/services/cadastro_tipo.py:391`, `app/escala/services/cadastro_tipo.py:439`, `app/escala/tests/test_cadastro_tipo_service.py:155`, `app/escala/tests/test_cadastro_tipo_service.py:181`
+
+**Quem mais clona.** A busca na cópia encontrou a rota manual e o executor de ajuste automático, ambos atendidos pela função comum. O wizard cria pelo cadastro, a prévia só instancia em memória, o admin salva o objeto do formulário e o importador AEJ desativado criava pelo código importado. `app/escala/views.py:144`, `app/escala/services/escala_auto_executor.py:61`, `app/escala/services/cadastro_tipo.py:177`, `app/escala/services/cadastro_tipo.py:410`, `app/escala/admin.py:11`, `app/ponto/legacy/aej_importer.py.disabled:94`, `app/ponto/views.py:58`
+
+**Arquivos mudados**
+
+- `app/escala/services/cadastro_tipo.py:391`
+- `app/escala/tests/test_cadastro_tipo_service.py:128`
+
+Conferi a sintaxe dos dois arquivos e o `git diff --check`. Suite Django, RED na base e execução dos mutantes: [nao verificado]. [nao verificado]
+
+## 10/12 08:24 · sessao 0f93f5463244 · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code rodar os dois testes ORM em 828717693, na c23 e nos mutantes | onde: app/ponto/tests/test_atela_pergunta_sem_par_orm.py:43
+
+LEI-AKITA: origem=app/ponto/services/cartorio.py:1656 e :1743, testemunha=contadores de `julgar_colab` e chamadas ao `classificar_dia` real em app/ponto/tests/test_atela_pergunta_sem_par_orm.py:43 e :85, RED=`test_RED_pulo_nominal_em_dia_acontece_antes_do_supra` e `test_RED_pulo_apos_o_supra_compara_o_marco_da_ata`, quem-mais-le=`processar_cartorio` (app/ponto/management/commands/processar_cartorio.py:68), `julgar_celula` (app/ponto/services/cartorio.py:2481), `regua_defesa` (app/escala/regua_defesa.py:695), `celula_veredito_velho` (app/ponto/management/commands/celula_veredito_velho.py:172), `lavrar_status_competencia` (app/ponto/management/commands/lavrar_status_competencia.py:56) e o teste vizinho `test_razao_sobra_lavra` (app/ponto/tests/test_razao_sobra_lavra.py:83), juizes novos=0, padrao=n/a (instrumento)
+
+**Arquivo modificado**
+
+- Retirei `reler_lote=True` do helper e mantive `apply_=False`. Conferi em memória que a chamada cabe nas duas assinaturas. Os testes observam os pulos com `apply_=False`, pois a releitura só roda com `apply_ and reler_lote`. A execução ORM fica [nao verificado]. [Teste ORM:43](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/tests/test_atela_pergunta_sem_par_orm.py:43) · `828717693:app/ponto/services/cartorio.py:992` · [Cartório:1075](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/services/cartorio.py:1075)
+
+**Primeira asserção esperada na base `828717693`**
+
+- `pulo_nominal` — `classificar.assert_called_once()` na linha 101. Preservei os controles de impressão igual e de batida alterada. Na terceira passagem, o teste restaura a saída original e acrescenta `batida_sem_par` apenas à ata antiga. A base pula pela impressão igual e faz zero chamadas. A cura consulta o supra uma vez e rejulga porque o marco desapareceu da ata nova. [Teste ORM:96](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/tests/test_atela_pergunta_sem_par_orm.py:96) · `828717693:app/ponto/services/cartorio.py:1560` · [Cartório:1656](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/services/cartorio.py:1656) · [Cartório:1743](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/services/cartorio.py:1743)
+- `pulo_apos` — `classificar.assert_called_once()` na linha 110. Com só a entrada e a impressão igual, a base faz zero chamadas. A cura consulta o supra uma vez com `ponta_sem_par='S'` e então pula, pois as duas atas têm o mesmo valor para o marco. [Teste ORM:110](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/tests/test_atela_pergunta_sem_par_orm.py:110) · `828717693:app/ponto/services/cartorio.py:1560` · [Cartório:1730](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/services/cartorio.py:1730)
+
+**Mutantes para o Code rodar na c23** [nao verificado]
+
+- `m1656` — trocar a guarda anterior ao supra por `if False`. O nominal deve falhar na linha 88 por uma chamada indevida. Para isolar o caso novo, remover só a condição que exige ata anterior sem `batida_sem_par` deve derrubar a linha 101 por zero chamadas. [Cartório:1656](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/services/cartorio.py:1656) · [Teste ORM:88](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/tests/test_atela_pergunta_sem_par_orm.py:88) · [Teste ORM:101](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/tests/test_atela_pergunta_sem_par_orm.py:101) [nao verificado]
+- `m1743` — trocar a guarda posterior ao supra por `if False`. `pulo_apos` deve falhar na linha 112 com `(0, 1)` em vez de `(1, 0)`. [Cartório:1743](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/services/cartorio.py:1743) · [Teste ORM:112](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/tests/test_atela_pergunta_sem_par_orm.py:112) [nao verificado]
+- `migual` — trocar só a igualdade de `batida_sem_par` por `True`. Deve produzir `(1, 0)` onde se espera `(0, 1)` na linha 120 de `pulo_apos` e na linha 102 do nominal. [Cartório:1744](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/services/cartorio.py:1744) · [Teste ORM:120](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/tests/test_atela_pergunta_sem_par_orm.py:120) · [Teste ORM:102](/home/ronald/wt-codex-atela-pergunta-propria-sem-par-055959/app/ponto/tests/test_atela_pergunta_sem_par_orm.py:102) [nao verificado]
 
 ## 10/12 08:19 · sessao 0bf970bc5022 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -487,36 +550,4 @@ OBRA: INTERVALO-PRE-ASSINALADO-CONTRATO
 LEI-AKITA: origem=app/ponto/tests/test_he_intra_dobrada.py:442 e :535, testemunha=L-084 e F9c em app/ponto/tests/test_o280_bateria_da_lei.py:3448, RED=controles 240/0 e 180/60 e releitura de 75 min, quem-mais-le=Motor12x36 e MotorComercial, juizes novos=0, padrao=n/a (instrumento)
 ```
 
-## 10/12 06:13 · sessao f787f4f8e4b5 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: bloqueia 2 | proximo: completar o dublê da releitura e alinhar o caso de janela fixa à L-084 | onde: app/ponto/tests/test_he_intra_dobrada.py:527 e app/ponto/tests/test_he_intra_dobrada.py:442
-
-Os **seis subcasos são efeito do diff da c13** `c6aff0b9d` sobre o pai c12 `b4128159c`. A inteira da c12 teve dois vermelhos no **F9c da O280**, outra classe de teste. Os seis de `PausaPreAssinaladaComCaudaTest` aparecem na inteira da c13. `a61f86afb:app/docs/RELATO.md:1147`, `a61f86afb:app/docs/RELATO.md:1161`, `a61f86afb:app/docs/RELATO.md:1166`.
-
-**4 ERROR — dublê incompleto.** Em `test_RED_releitura_preserva_a_pre_assinalacao_sem_janela`, os quatro subcasos são `Motor12x36` e `MotorComercial`, cada um com bruto 720 e 800 e desconto 75. Na c12, só a janela fixa chamava `marcos_do_dia`. A c13 passou a chamar o método também para duração positiva. O `SimpleNamespace` omite esse atributo, que faz parte da interface do vínculo real. A exceção acontece antes de `reler`. Os subcasos de desconto zero retornam antes da nova chamada. `b4128159c:app/ponto/motor_calculo_v2.py:2131–2151`, `app/ponto/motor_calculo_v2.py:2131–2148`, `app/ponto/tests/test_he_intra_dobrada.py:519–546`, `app/escala/models.py:1109–1114`.
-
-Cura proposta em `app/ponto/tests/test_he_intra_dobrada.py:527`. Acrescentar ao dublê `marcos_do_dia=lambda *_a, **_kw: (entrada.time(), marco_he.time(), None, None)`. Assim, o marco cadastrado segue às 07:00 inclusive quando a saída real é às 08:20. O teste continua cobrando 75 min por duração, zero de intra indenizada e a base de HE sem a cauda. `app/ponto/tests/test_he_intra_dobrada.py:519–555`, `app/docs/LEIS.md:79–80`.
-
-**2 FAIL — expectativa da janela fixa fora do dia descrito pelo cadastro.** Nos dois motores, o par 10:30–14:30 tem 240 min. Contra os marcos 07:00–19:00, os desvios são 210 e 270 min. A c12 recortava a janela 12:00–13:00 e descontava 60 min, chegando aos 180 esperados pelo teste. A c13 aplica antes o veto da L-084, que exige as duas pontas estritamente acima de 180 min. O resultado é 240 min trabalhados, zero desconto, zero indenização, zero fora da janela e nenhuma pausa no carimbo. `b4128159c:app/ponto/motor_calculo_v2.py:2134–2146`, `app/ponto/motor_calculo_v2.py:2139–2159`, `app/ponto/motor_calculo_v2.py:2263–2282`, `app/ponto/motor_calculo_v2.py:3139–3159`, `app/ponto/motor_calculo_v2.py:3611–3629`, `app/ponto/tests/test_he_intra_dobrada.py:434–460`.
-
-Pela **LEI-AKITA 13**, a referência é a regra aplicada ao cadastro e às batidas. A L-032 manda descontar a pausa cadastrada. Para a geometria em que a L-084 recusa os dois marcos, o **F9c da O280** explicita a aplicação: mesmos marcos 07:00–19:00, mesma pausa 12:00–13:00 integralmente contida, par 10:30–15:30 e **300 min trabalhados, zero desconto**, em v2 e v3. A c13 segue essa leitura. O item (a) do RELATO trata de **pontualidade T8 com uma ponta longe e duração sem janela**. O item (b) trata de **saída futura e dono do dia em aberto**. O item (c), do v3 F2, trata do **default de 60 min sem janela**. São cenários distintos dos dois FAIL. `CLAUDE.md:39–45`, `app/docs/LEIS.md:80`, `app/docs/LEIS.md:116`, `app/ponto/tests/test_o280_bateria_da_lei.py:3448–3477`, `app/ponto/tests/test_o280_bateria_da_lei.py:4108–4125`, `a61f86afb:app/docs/RELATO.md:5`.
-
-Cura proposta em `app/ponto/tests/test_he_intra_dobrada.py:442–460`. Manter o caso de duas pontas longe como controle de 240 min e zero pausa. Acrescentar na mesma matriz o controle de recorte com saída cadastrada às **17:30**. Os desvios ficam em 210 e exatamente 180 min, a janela 12:00–13:00 cabe no par e o resultado fica em **180 trabalhados e 60 descontados**. O mesmo `assertEqual` cobre as duas linhas e os asserts da O280 ficam intactos. `app/ponto/motor_calculo_v2.py:2144–2159`, `app/ponto/motor_calculo_v2.py:2279–2282`, `app/ponto/tests/test_he_intra_dobrada.py:442–460`, `app/ponto/tests/test_o280_bateria_da_lei.py:3473–3477`.
-
-O replay em memória do helper confirmou o erro com o dublê original, o retorno dos 75 min com o dublê completo e o desconto de 60 min no controle de 180. Classe completa e inteira pós-cura [nao verificado]. `app/ponto/motor_calculo_v2.py:2131–2164`.
-
-## 10/12 06:12 · sessao 49a3b7f81985 · VERMELHO-DE-BASE-0612-2210 · construtor · origem=Code
-
-**Bloqueia 1.** As três tentativas pararam antes do setup. Faltou Django na execução com relógio real e `freezegun` nas medições de 13/12 e 21/12. O resultado das sete classes segue [nao verificado]. [r.md](/home/ronald/wt-codex-vermelho-de-base-0612-2210-060351/app/ponto/tests/r.md:9)
-
-O único arquivo criado foi o `r.md`, com a linha LEI-AKITA, a matriz e o mutante proposto: retirar o freeze da fixture e repetir a data que reproduzir o RED. A cura ficou pendente da medição pelo Code. O commit ficou pendente pela proibição expressa no brief. [r.md](/home/ronald/wt-codex-vermelho-de-base-0612-2210-060351/app/ponto/tests/r.md:23) [nao verificado]
-
-## 10/12 06:11 · sessao 5d2e5533ae0d · - · - · origem=Ronald (tmux)
-
-Os dois FAILs foram introduzidos pela c13. No pai `b4128159c`, a janela fixa era recortada sem passar pelo veto da L-084, de modo que os 60 min dentro do par eram deduzidos. Na c13, os deltas de 210 e 270 min acionam o veto antes do recorte nos dois motores. O teste manteve a expectativa da c12. `b4128159c:app/ponto/motor_calculo_v2.py:2134-2146`, `app/ponto/motor_calculo_v2.py:2137-2159`, `app/ponto/motor_calculo_v2.py:2263-2282`, `app/ponto/tests/test_he_intra_dobrada.py:434-460`.
-
-O F9c da O280 afirma zero desconto para a mesma janela 12h–13h dentro de um par de duas pontas longe, contra os mesmos marcos 07h–19h. O código c13 concorda com essa aplicação da L-084. A c10 já esperava zero para a mesma geometria, e a c12 passou a esperar 60. O histórico localiza a mudança, enquanto a referência vem da lei e do caso F9c. `app/docs/LEIS.md:80`, `app/docs/LEIS.md:116`, `app/ponto/tests/test_o280_bateria_da_lei.py:3448-3477`, `app/ponto/tests/test_o280_bateria_da_lei.py:4108-4126`, `8dfb0d5d9:app/ponto/tests/test_he_intra_dobrada.py:400`, `b4128159c:app/ponto/tests/test_he_intra_dobrada.py:419-420`, `CLAUDE.md:39-45`.
-
-Cura proposta na matriz local. Manter um caso de duas pontas longe com a expectativa da L-084 e usar uma linha com `hf=17:30` para provar os 60 min da janela fixa quando um delta é exatamente 180, preservando o `assertEqual` e a O280. `app/ponto/tests/test_he_intra_dobrada.py:442-460`, `app/ponto/motor_calculo_v2.py:2279-2282`, `app/ponto/tests/test_o280_bateria_da_lei.py:3473-3477`.
-
-_11303 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11306 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
