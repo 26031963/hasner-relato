@@ -1,7 +1,63 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 17:53** · publicado em **10/12/2026 17:55** (UTC-3)
+> Ultima resposta processada: **10/12/2026 18:01** · publicado em **10/12/2026 18:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 18:01 · sessao d9c50220b9f2 · PAR-PELO-TURNO · censo · origem=Code
+
+RESUMO: achado | proximo: conferir as leituras residuais de data civil no diff contra 3a19d37ec | onde: app/ponto/motor_calculo_v2.py:3149
+leis lidas: app/docs/LEIS.md:76,79–80,83,100,111,113,115–119,153 · app/docs/CORTES.md:645,654,658,665 · app/docs/PROMPTS.md:2852,3028,3612,3618,3622
+
+A linha da PAR nesta cópia é `app/docs/BACKLOG.md:2141`. A linha `app/docs/BACKLOG.md:2150` é [nome]-FERIADO-PELA-TELA. A cópia veio sem metadados Git. Merge-base, identidade Git da HEAD e lista exata de hunks desde `3a19d37ec` [nao verificado]. Os quatro avais de 10/12 foram lidos no anexo fornecido. A localização deles na árvore [nao verificado]. `app/docs/PROMPTS.md:3628` encerra o registro disponível em 07/12.
+
+### Mapa curto da cópia
+
+- **Pareamento e C9.** O pareador fecha pelas batidas e pelo dia julgado. Acima do previsto + 4 h, um par válido pode receber C9, sujeito à L-084. O envelope de 26 h continua separando as pontas. O motor leva o carimbo do juiz para a apuração de HE. `app/ponto/turnos.py:61,200–211,352–380,1479–1509` · `app/ponto/motor_calculo_v2.py:2717–2725`.
+- **Cauda e pontualidade.** O motor publica o dia resolvido do par para a janela e a pontualidade. Na cauda tratada pelo 12x36 e pelo Comercial, a saída efetiva conserva a batida e a base da HE para no marco. A guarda suprime a repetição do relato para o mesmo marco. O banco Comercial soma o par integral na virada com marco antes da meia-noite. `app/ponto/motor_calculo_v2.py:1717–1736,1936–1958,1976–1984,2305–2317,2434–2445,2717–2725,3035–3045,3521–3526,3640–3645`.
+- **Gestão de HE.** A tela mostra a conferência C9 da lavra do teto e a pendência da janela do retrato de HE. O teste da cauda inteira em dia de dobra exige 40 min trabalhados, 0 HE e 40 min pendentes na competência. `app/ponto/views.py:962–978` · `app/templates/ponto/gestao_he.html:42–60` · `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:482–505`.
+- **Achado de implementação.** O 12x36 recebe `dia_jornada` e o usa para feriado, mas o limite da HE comum passa a entrada efetiva a `_jornada_do_dia`, que consulta sua data civil. A intrajornada também tem chamadas por instante no 12x36, no Partido e no Comercial. São leituras residuais sob a decisão do dia do juiz. Efeito em rubricas ou em produção [nao verificado]. `app/ponto/motor_calculo_v2.py:1401,1447,2089,3077,3108–3109,3149–3155,3289,3552`.
+
+escritores:
+
+- **Par e vão bruto.** `parear_turnos` escolhe as pontas. `_mk` instancia `Turno`, atribui `data_turno`, mede o vão entre as pontas e chama `_c9_do_par`, que decide o sinal. `recompute_turnos` grava a geometria em `TurnoMaterializado`. `app/ponto/turnos.py:200–211,352–380,1222,1540–1559` · `app/ponto/nucleo.py:40–63`.
+- **Par de cálculo.** `periodos_de_turnos` projeta pontas e intervalos. `_periodos_pelo_marco` pode substituir a projeção pelas pontas julgadas da ata, com uma guarda que preserva o par C9. `MotorBase.calcular_mes` publica o dia final por período após herança e virada. `app/ponto/adaptador_motor.py:61–82` · `app/ponto/motor_calculo_v2.py:626–668,736–743,2634–2670,2717–2725`.
+- **Projeções de C9.** O motor copia o sinal para `PeriodoCalculo`. O fechamento o republica nos períodos normais e de folga trabalhada. `teto_na_lista.lavrar` grava o retrato de conferência derivado dos turnos julgados. `app/ponto/motor_calculo_v2.py:2720–2724` · `app/ponto/services/fechamento.py:419–422` · `app/ponto/turnos.py:244–257` · `app/ponto/services/teto_na_lista.py:51–69,91–98`.
+- **Duração e pendência.** `realizado_dos_turnos` mede o realizado por dia do turno. 12x36, Partido e Comercial escrevem `minutos_trabalhados` do período. O motor grava a base de HE e credita a parte fechada do dia aberto. A saída fora da janela alimenta o relato, cuja pendência chega ao retrato lavrado. `app/ponto/turnos.py:739–803` · `app/ponto/motor_calculo_v2.py:1945–1958,1987–2003,2829–2836,3094,3208,3562–3563` · `app/ponto/services/he_pendente_lavrado.py:74–107,236–255`.
+
+leitores:
+
+- **Motor e calculador.** A guarda da ata lê C9 pelo índice do juiz. O 12x36 recebe o sinal por argumento, inclusive no caminho reutilizado pelo Plantão. O Partido o lê na apuração diária e semanal. O Comercial o lê por par e no agregado diário. O calculador consome o carimbo em segmentos, HE, dobra e folga trabalhada. Motor e Gestão chegam ao mesmo pareador com alimentações diferentes de ata. A equivalência dos pares nas duas entradas [nao verificado]. `app/ponto/motor_calculo_v2.py:626–629,736–743,977–992,3122–3127,3375–3387,3456–3474,3571–3595,3657–3679,3864–3879` · `app/ponto/calculador/alimentacao.py:90–102,175–182,416,558–564` · `app/ponto/calculador/regras.py:402–427` · `app/ponto/turnos.py:1574–1592,1946–1950,1994–2006`.
+- **Gestão de HE.** `conferencias_c9` lê a lavra do teto. A lista de pendências lê o retrato de `he_pendente`, alimentado pelo espelho. `app/ponto/services/gestao_he.py:69–96` · `app/ponto/services/he_pendente_lavrado.py:74–107,311–317` · `app/ponto/views.py:923–978`.
+- **Ata e espelho.** A grade da ata lê `turnos_do_colab` pelo dia julgado. O espelho lê o dia do período e da batida, combina o recorte da janela com o relato do motor e apresenta o valor lavrado em `DiaPago`. `app/escala/utils.py:1691–1717,1822–1824` · `app/ponto/services/espelho.py:347–352,449–454,467–475,617–622,728–749,823–831`.
+- **DiaPago.** O fechamento passa períodos e `dia_da_jornada`. A lavra soma trabalhado, HE e indenização por dia e persiste as rubricas. A versão `oraculo` usa os insumos do calculador e a mesma porta de lavra. `app/ponto/services/fechamento.py:1427–1445,1471–1511` · `app/ponto/services/dia_pago.py:126–132,197–210,377–395`.
+- **Chamados.** Completude, virada e emissão de órfã leem a geometria do juiz. O reconciliador lê `TurnoMaterializado`. A fila por causa também consulta diretamente o pareador para marcar dias com turno. `app/chamados/juizes.py:437–461,2382–2412` · `app/chamados/services/disputa_emissao.py:721–732,790–798` · `app/chamados/reconciliador.py:83–115,140–155` · `app/chamados/services/fila_por_causa.py:186–200`.
+
+### Leis herdadas e padrão
+
+- **Geometria.** O V6 mantém antecipação e prorrogação na jornada, os separadores por classe e o envelope de 26 h. O teto previsto + 4 h passa a sinalizar C9. A L-025 delimita as batidas apuráveis, a L-087 dá à ata o papel da batida e a L-115 permite a saída posicional depois de pausa fechada. A L-085 fixa o dia de início, inclusive na virada. O corte RAMO2-LEI-A registra a herança no feriado com vão inferior a 6 h. `app/docs/PROMPTS.md:2852` · `app/docs/LEIS.md:76,117,119,153` · `app/docs/CORTES.md:658,665`.
+- **Rubricas.** L-084 exige as duas pontas distantes para recusar o cadastro. L-093 limita a soma dos descontos de pontualidade. L-097 emendada separa trabalhado e noturno da HE pendente e ancora a janela no dia do turno. C9 em feriado segue para conferência com 0 HE automática. L-031 dá ao cadastro a decisão sobre indenização. L-095 dá à lavra a autoridade sobre o valor do dia. `app/docs/LEIS.md:79,111,113,115–118` · `app/docs/CORTES.md:654` · `app/docs/PROMPTS.md:3612,3618,3622`.
+- **Padrão nomeado:** *single source of truth / um juiz por pergunta*, com *juiz único / escritor único* para o carimbo C9. `app/docs/PLANO-PADROES.md:49,55–58` · `app/docs/GLOSSARIO.md:12` · `app/ponto/turnos.py:200–211,352–380`.
+
+decisoes:
+
+- **DOIS-BANG-V3-1012-1520**, anexo 15:18. “Substitui DOIS-BANG-V2 [...] inteiro”. Na PAR, C9 vem do juiz em todos os leitores. A cauda que vira entra inteira no trabalhado, com 0 HE automática e pendência inclusive em dia de dobra. Em dia sem C9, `trab_por_dia` deve reproduzir a base de referência. O caso 20:00–00:04 exige 244 min de banco e tem 235 min de base de HE. Para INTERVALO, o hunk 600×540 do Partido vai para fatia própria. Veto da guarda exige 0 HE e 0 indenização. O verificador confere o resultado. `app/docs/LEIS.md:79,115,117` · `app/ponto/tests/test_motor_he_c9.py:196–219` · `app/ponto/tests/test_ramo2b_turno_que_cruza.py:266–268,294–306`.
+- **RESPOSTAS-1012-1537**, anexo 15:36. “`! PAR :3086/:3103 e INTERVALO Comercial :3685/:3724 so para o resultado do V3`”. São referências do aval. O hunk Partido `:3420` segue na fatia 600×540. O mesmo aval condiciona B3 DIA ao APROVA citado ou a novo final e retém o merge da CUSTO até o opus final. Estado desses portões [nao verificado].
+- **LEI-DO-DIA-NO-COMBOIO-1012-1638**, anexo 16:38. “`! [...] em qualquer linha do motor que le o dia do turno pela data civil`”. Cobre janela e pontualidade do B-I28. O critério é base vazia no segundo par, 0 HE e um único relato de 4 min. A decisão sobre os recibos pertence à obra de verificação citada no anexo. Estado dos recibos [nao verificado]. `app/docs/LEIS.md:115,117` · `app/docs/CORTES.md:654,665` · `app/ponto/tests/test_o280_bateria_da_lei.py:5150–5164`.
+- **LEI-DO-C9-NO-COMBOIO-1012-1657**, anexo 16:56. “`C9 vem do juiz do turno`” e o `!` alcança qualquer leitor do motor que tire o sinal de outra fonte. Cobre ata, 12x36, Partido, Comercial e a guarda da cauda que deve eliminar o segundo relato bruto de 43 min, com atualização do selo. Fora da lei do dia e da lei do C9, o aval pede `!` com linha e motivo. `app/docs/PROMPTS.md:3618,3622` · `app/ponto/motor_calculo_v2.py:736–743,1945–1958,3122,3375–3387,3571–3595` · `app/ponto/tests/test_selo_par_pelo_turno_escopo_e_camada.py:10–43,46–74`.
+
+**Fechamento do censo.** Os testes citados documentam as asserções de aceite. Execução, paridade com a base e efeitos em produção [nao verificado]. O contrato responde às questões de lei do escopo. O achado é de implementação da regra já decidida. `app/docs/PROMPTS.md:3028` · `app/docs/LEIS.md:117` · `app/ponto/motor_calculo_v2.py:3149`.
+
+perguntas de lei:
+
+## 10/12 17:59 · sessao aa14b19bb333 · - · - · origem=Ronald (tmux)
+
+A linha da obra nesta cópia é `app/docs/BACKLOG.md:2141`. `app/docs/BACKLOG.md:2150` é [nome]-FERIADO-PELA-TELA. Os quatro avais de 10/12 são verificáveis pelo anexo fornecido, com localização na árvore [nao verificado]. `app/docs/PROMPTS.md:3628` encerra o arquivo em 07/12.
+
+As leis herdadas são L-025 `app/docs/LEIS.md:76`, L-031 `app/docs/LEIS.md:79`, L-093 `app/docs/LEIS.md:111`, L-097 emendada `app/docs/LEIS.md:115`, L-084 `app/docs/LEIS.md:116`, L-085 `app/docs/LEIS.md:117` e L-087 `app/docs/LEIS.md:119`. `app/docs/PROMPTS.md:2852` fixa o contrato histórico V6, com separadores por classe, teto previsto + 4 h convertido em C9 e envelope de 26 h. `app/docs/CORTES.md:654` ancora a janela no dia do turno e `app/docs/CORTES.md:658` registra a herança do feriado. `app/docs/PROMPTS.md:3612` explicita trabalhado e noturno integrais, pendência e zero HE automática da cauda. `app/docs/PROMPTS.md:3618` e `app/docs/PROMPTS.md:3622` aplicam a conferência de C9 também em feriado. O padrão nomeado é *single source of truth / um juiz por pergunta*. `app/docs/PLANO-PADROES.md:49`, `app/docs/PLANO-PADROES.md:55`.
+
+O anexo resolve as questões de lei no escopo. A consulta de previsto do 12x36 ainda oferece um achado de implementação. `Motor12x36` passa a entrada efetiva a `_jornada_do_dia` e a chamada usa `.date()` mesmo quando a apuração recebeu `dia_jornada`. `app/ponto/motor_calculo_v2.py:3149`, `app/ponto/motor_calculo_v2.py:1447`, `app/ponto/motor_calculo_v2.py:1401`. A intrajornada também tem chamadas por instante nesses ramos. `app/ponto/motor_calculo_v2.py:3077`, `app/ponto/motor_calculo_v2.py:3289`, `app/ponto/motor_calculo_v2.py:3552`, `app/ponto/motor_calculo_v2.py:2089`. Impacto medido [nao verificado].
+
+Os resultados exigidos estão escritos como asserções nos casos col1010 e DiaPago (`app/ponto/tests/test_ramo2b_turno_que_cruza.py:266`, `app/ponto/tests/test_ramo2b_turno_que_cruza.py:294`), cauda em dobra (`app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:482`), banco de 244 min (`app/ponto/tests/test_motor_he_c9.py:196`) e B-I28 (`app/ponto/tests/test_o280_bateria_da_lei.py:5150`). Resultado de execução [nao verificado].
 
 ## 10/12 17:53 · sessao 08c61dafac5d · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
 
@@ -262,27 +318,4 @@ O selo da ata procura a constante pelo nome, enquanto o leitor aplica a L-084 pe
 
 As sondas usaram a cópia sem editar arquivos. Suíte Django e certificação [nao verificado]. [nao verificado]
 
-## 10/12 16:09 · sessao c92c542bd588 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-**c18 entregue na cópia, sem commit.** Na base `6c0e95da1`, os quatro testes novos falharam por asserção, com zero erros. Com a cura, os quatro passaram. Os seis mutantes abaixo voltaram a falhar, cada um por asserção. [r.md:12](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:12)
-
-1. **Foto de folgas.** `--apply` preservou a foto do calendário anterior, inseriu uma data e contou uma inclusão. O mutante que passou `manda` ao reconciliador no ramo aditivo voltou a substituir a foto e contar duas inclusões. [escala/folgas.py:234](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/escala/folgas.py:234) [nao verificado]
-2. **Salvar feriado sem mudar data ou praça.** O `pre_save` agora chama o DIFF com o mesmo seletor futuro usado no `post_save`. O mutante que pôs `_medir_feriado` dentro de `if mudou` voltou a regenerar com zero chamadas à medição. [core/signals.py:62](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/core/signals.py:62)
-3. **Feriado nacional com geradora vencida.** O nacional chega ao mensal sem praça, e a célula conserva a geradora nomeada. Estadual e municipal ficam fora. Exigir vínculo para selecionar o dia voltou a produzir zero alvos. Retirar `tocados.update(dias)` preservou o alvo e suprimiu a entrega ao mensal. [ponto/services/cadastro_futuro.py:88](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/services/cadastro_futuro.py:88)
-4. **Cartão e K3.** O cartão lê `sem_foto` do K3 para limpar previsto e saldo na guardada. O mutante que voltou a testar `minutos_previstos is None` fez zero chamadas ao juiz. Na competência liberada, a foto anterior à 0079 com previsto gravado e os dois carimbos nulos já recebe `projecao_vencida`, com `pct=None`. Retirar `or tem_foto` fez o caso cair em `legado`. [relatorios/cartao_pela_celula.py:61](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/relatorios/cartao_pela_celula.py:61) · [ponto/services/fechamento.py:630](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/services/fechamento.py:630)
-
-**Testes locais.** Passaram 160 testes em memória, incluindo os módulos tocados, c13 e c14. Os seis casos de `test_e4c_f5_duble_conforme` passaram com as declarações do modelo extraídas por AST. A execução direta parou no import de `django.test`. `ASSERTS_MAIN` ficou em 81 para `test_e4b_c4v7_memoria`. [r.md:13](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:13) · [r.md:14](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:14) [nao verificado]
-
-O resumo e a linha LEI-AKITA estão no [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:1). DIFF da frota, efeito monetário em produção, igualdade da 09/2026 no banco e certificação pelo Code e pelo opus [nao verificado].
-
-## 10/12 16:01 · sessao e7452c54f41d · DIA-DA-BATIDA-JUIZ-UNICO · sonda · origem=Code
-
-RESUMO: verde | bloqueia 0 | proximo: encerrar o smoke de leitura | onde: app/ponto/turnos.py:3077
-
-1. **`ERRO` ou `None`.** Nenhum aparece na saída fornecida. `281 delta_0 + 261 delta_1 = 542`, o total de noturnas informado no anexo. O tratamento de falhas pelo `smoke_dia.py` e a correspondência entre a revisão da cópia e o deploy [nao verificado]. Na cópia, o juiz retorna `None` se a batida gravada vier sem PK ou se a PK faltar no mapa, como pode ocorrer com uma retratada. [app/ponto/turnos.py:3092](/home/ronald/codex_ws/1bed5024141b6f73d10d610ee5ddf5d53d22c87d/app/ponto/turnos.py:3092), [app/ponto/turnos.py:3101](/home/ronald/codex_ws/1bed5024141b6f73d10d610ee5ddf5d53d22c87d/app/ponto/turnos.py:3101)
-
-2. **`delta_1` é coerente com a L-085.** Nos exemplos do anexo, as marcas de 08/12 entre 00:00 e 00:59 receberam 07/12, o dia do turno informado. A regra atribui a madrugada ao dia em que o turno começou. O anexo só mostra `{0,1}`. Fora desse conjunto, o delta por si só não comprova defeito. Um ensaio em memória com o juiz da cópia retornou `delta=2` para uma entrada às 23:30 e saída 25 horas depois, dentro do limite de 26 horas aplicado sem marcos. [app/docs/LEIS.md:117](/home/ronald/codex_ws/1bed5024141b6f73d10d610ee5ddf5d53d22c87d/app/docs/LEIS.md:117), [app/ponto/turnos.py:390](/home/ronald/codex_ws/1bed5024141b6f73d10d610ee5ddf5d53d22c87d/app/ponto/turnos.py:390), [app/ponto/turnos.py:1440](/home/ronald/codex_ws/1bed5024141b6f73d10d610ee5ddf5d53d22c87d/app/ponto/turnos.py:1440)
-
-3. **As duas portas consultam o mesmo juiz.** Quando as guardas de E ou S chegam a `_motivo_da_lei`, ambas passam o dia devolvido por `dia_do_turno_da_batida(colab, tentativa=(ts_efetivo, tipo))`. Os 12 testes locais da classe passaram, incluindo consultas noturnas de E e S nas duas portas. Para os exemplos reais, se a consulta chegou a ocorrer e recebeu 07/12 no momento da tentativa [nao verificado]. A sonda informa o dia das batidas já gravadas. [app/api/views.py:628](/home/ronald/codex_ws/1bed5024141b6f73d10d610ee5ddf5d53d22c87d/app/api/views.py:628), [app/api/views.py:645](/home/ronald/codex_ws/1bed5024141b6f73d10d610ee5ddf5d53d22c87d/app/api/views.py:645), [app/api/views_core.py:617](/home/ronald/codex_ws/1bed5024141b6f73d10d610ee5ddf5d53d22c87d/app/api/views_core.py:617), [app/api/views_core.py:634](/home/ronald/codex_ws/1bed5024141b6f73d10d610ee5ddf5d53d22c87d/app/api/views_core.py:634), [app/api/tests/test_dia_batida_c1.py:15](/home/ronald/codex_ws/1bed5024141b6f73d10d610ee5ddf5d53d22c87d/app/api/tests/test_dia_batida_c1.py:15)
-
-_11409 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11411 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
