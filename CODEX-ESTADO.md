@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 16:01** · publicado em **10/12/2026 16:03** (UTC-3)
+> Ultima resposta processada: **10/12/2026 16:09** · publicado em **10/12/2026 16:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 16:09 · sessao c92c542bd588 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+**c18 entregue na cópia, sem commit.** Na base `6c0e95da1`, os quatro testes novos falharam por asserção, com zero erros. Com a cura, os quatro passaram. Os seis mutantes abaixo voltaram a falhar, cada um por asserção. [r.md:12](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:12)
+
+1. **Foto de folgas.** `--apply` preservou a foto do calendário anterior, inseriu uma data e contou uma inclusão. O mutante que passou `manda` ao reconciliador no ramo aditivo voltou a substituir a foto e contar duas inclusões. [escala/folgas.py:234](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/escala/folgas.py:234) [nao verificado]
+2. **Salvar feriado sem mudar data ou praça.** O `pre_save` agora chama o DIFF com o mesmo seletor futuro usado no `post_save`. O mutante que pôs `_medir_feriado` dentro de `if mudou` voltou a regenerar com zero chamadas à medição. [core/signals.py:62](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/core/signals.py:62)
+3. **Feriado nacional com geradora vencida.** O nacional chega ao mensal sem praça, e a célula conserva a geradora nomeada. Estadual e municipal ficam fora. Exigir vínculo para selecionar o dia voltou a produzir zero alvos. Retirar `tocados.update(dias)` preservou o alvo e suprimiu a entrega ao mensal. [ponto/services/cadastro_futuro.py:88](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/services/cadastro_futuro.py:88)
+4. **Cartão e K3.** O cartão lê `sem_foto` do K3 para limpar previsto e saldo na guardada. O mutante que voltou a testar `minutos_previstos is None` fez zero chamadas ao juiz. Na competência liberada, a foto anterior à 0079 com previsto gravado e os dois carimbos nulos já recebe `projecao_vencida`, com `pct=None`. Retirar `or tem_foto` fez o caso cair em `legado`. [relatorios/cartao_pela_celula.py:61](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/relatorios/cartao_pela_celula.py:61) · [ponto/services/fechamento.py:630](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/services/fechamento.py:630)
+
+**Testes locais.** Passaram 160 testes em memória, incluindo os módulos tocados, c13 e c14. Os seis casos de `test_e4c_f5_duble_conforme` passaram com as declarações do modelo extraídas por AST. A execução direta parou no import de `django.test`. `ASSERTS_MAIN` ficou em 81 para `test_e4b_c4v7_memoria`. [r.md:13](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:13) · [r.md:14](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:14) [nao verificado]
+
+O resumo e a linha LEI-AKITA estão no [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/r.md:1). DIFF da frota, efeito monetário em produção, igualdade da 09/2026 no banco e certificação pelo Code e pelo opus [nao verificado].
 
 ## 10/12 16:01 · sessao e7452c54f41d · DIA-DA-BATIDA-JUIZ-UNICO · sonda · origem=Code
 
@@ -274,22 +287,4 @@ Apliquei a cura na cópia. Com `networkId`, o driver aguarda o loader de `Networ
 
 O smoke de clique de feriado, os selos no Node real e a execução no contêiner ficam **[nao verificado]**. A regra geral do brief proíbe Docker, banco e `git commit`. O corpo do commit com `LEI-AKITA` e `OBRA` está no relato. [r.md](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/r.md:28) · [corpo do commit](/home/ronald/wt-codex-vermelho-de-base-0612-2210-144435/app/r.md:34) [nao verificado]
 
-## 10/12 14:45 · sessao bbbe4c36572b · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code conferir o RED e registrar o commit pela via autorizada | onde: bin/tests/test_rito.sh:162
-
-Mantive `estado` como guia para a sessão porque ele publica `python3 bin/rc_sem_colher.py --resumo` e `vercodex` na saída e na prova, deixando a execução a cargo da sessão. `bin/rito.py:86`
-
-- **RED na base `aef8c4c1a`** — `rc=1`, duas falhas. O AST encontrou `subprocess.run` no `estado` da base, em `bin/rito.py:124`. Os executáveis falsos registraram uma chamada a `python3` e duas a `git`. `bin/tests/test_rito.sh:162,185`
-- **Verde** — `bash bin/tests/test_rito.sh` passou com sete testes e `rc=0`, também após a restauração. O `grep` dos 12 nomes retornou `1`, sem ocorrências no selo. `bin/tests/test_rito.sh:1`
-- **Mutante** — reinseri `subprocess.run([sys.executable, 'bin/rc_sem_colher.py', '--resumo'], cwd=_raiz)` no início de `estado`. O AST apontou a chamada e o executável falso a registrou. Ambos os testes falharam com `rc=1`. `bin/rito.py:86`, `bin/tests/test_rito.sh:183,205`
-
-O diff está na cópia, sem stage ou commit. O índice e os metadados do Git ficam fora das raízes graváveis. Hook de commit [nao verificado]. Este relato fica na resposta porque gravar `r.md` acrescentaria um terceiro arquivo ao escopo. [nao verificado]
-
-```text
-OBRA: CUSTO-DE-COORDENACAO-TURNOS-1012-0235
-
-LEI-AKITA: origem=bin/rito.py::estado, testemunha=bin/rc_sem_colher.py e vercodex lidos pela sessao, RED=bin/tests/test_rito.sh::test_estado_publica_consultas_sem_executar, quem-mais-le=bin/disjuntor.py::polling_nega/_alvos_de_consulta, ~/.local/bin/vercodex:165, bin/rc_sem_colher.py, juizes novos=0, padrao=n/a (instrumento)
-```
-
-_11390 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11391 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
