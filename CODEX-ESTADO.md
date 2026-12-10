@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 14:27** · publicado em **10/12/2026 14:28** (UTC-3)
+> Ultima resposta processada: **10/12/2026 14:33** · publicado em **10/12/2026 14:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 14:33 · sessao 032f8650716e · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+O ramo E passou a consultar `_motivo_da_lei` com `dia_do_turno_da_batida(colab, tentativa=(ts_efetivo, tipo))` nas duas portas, usando o mesmo juiz do ramo S. O censo encontrou duas chamadas com data civil na base e zero após a cura. A dívida do registro caiu de 51 para 49 sítios. [api/views.py:645](/home/ronald/wt-codex-dia-da-batida-juiz-unico-123551/app/api/views.py:645) · [api/views_core.py:634](/home/ronald/wt-codex-dia-da-batida-juiz-unico-123551/app/api/views_core.py:634) · [Registro e censo](/home/ronald/wt-codex-dia-da-batida-juiz-unico-123551/app/r.md:5) [nao verificado]
+
+Os quatro REDs falharam na base pelo motivo esperado. Tanto a entrada offline das 23h50 quanto a entrada noturna das 03h00 consultavam 21/11 quando o dia do turno era 20/11. Com a cura, passaram os 34 testes da rodada focada. O mutante restaurou `agora_local.date()` apenas em `api/views.py:645`, em memória. Os dois REDs dessa porta voltaram a falhar e os dois da gêmea passaram. [Testes](/home/ronald/wt-codex-dia-da-batida-juiz-unico-123551/app/api/tests/test_dia_batida_c1.py:85) · [Resultados](/home/ronald/wt-codex-dia-da-batida-juiz-unico-123551/app/r.md:9)
+
+O P95 ficou sem medida porque o comando exige um banco de sombra e o brief veda acesso a banco. A rodada ampliada teve um erro por ausência de `django.db`. O commit ficou pendente pela vedação do brief e pelo Git somente leitura. A linha `LEI-AKITA` está pronta no relatório. A certificação segue com Code e opus [nao verificado]. [Pendências e corpo do commit](/home/ronald/wt-codex-dia-da-batida-juiz-unico-123551/app/r.md:15) [nao verificado]
 
 ## 10/12 14:27 · sessao eeb93400266a · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · construtor · origem=Code
 
@@ -365,14 +373,4 @@ Reexecutei os 15 selos sem banco de c10 e E4B com resultado OK. Pago × devido m
 - **f. CONFERE o rc e a dependência.** `medida_d3_v3/r.rc` registra `rc=0 12:18:54`. A CADEIA aguarda a ATELA porque TIPO-NA-FONTE item 3 usa a porta da ata modificada pela ATELA. `logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/medida_d3_v3/r.rc:1`, `app/docs/BACKLOG.md:1996`, `app/docs/RELATO.md:579`, `app/docs/RELATO.md:599`.
 - **f. DIVERGE o opus final imediato com base nesse rc.** O rc é da revisão do script, cujo relatório manda rodar a sonda e conferir `D3_OK`. A sonda só foi lançada às 12:21 e tem rc próprio. O aval de 11:15 põe a medida na sombra antes do opus final. `logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/medida_d3_v3/r.md:1`, `logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/medida_d3_v3/r.md:5`, `logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/sonda_d3_v3/lanca.sh:20`, `app/docs/RELATO.md:1171`, `app/docs/PROMPTS.md:3651`. O clone vivo tinha amostra da main e início da c4. Resultado `D3_OK` da c24 [nao verificado]. `logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/sonda_d3_v3/main.log:5`, `logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/sonda_d3_v3/c4.log:1`.
 
-## 10/12 12:50 · sessao 98448873667b · - · - · origem=Ronald (tmux)
-
-**d — PAR-PELO-TURNO**
-
-- **CONFERE.** A E3 MOTOR PELO JUIZ está escrita no programa ESPELHO-VERDADE. A regra manda o motor receber do juiz e exige DIFF e `!`. O item 1 de SEIS-DECISOES libera seis sítios sob o predicado C9 juiz único. [app/docs/BACKLOG.md:1508](/home/ronald/codex_ws/6a9f0ea8f194710f1a7acd6c567857e0f7900785/app/docs/BACKLOG.md:1508) [app/docs/PROMPTS.md:3647](/home/ronald/codex_ws/6a9f0ea8f194710f1a7acd6c567857e0f7900785/app/docs/PROMPTS.md:3647)
-- **CONFERE.** `_turnos_do_juiz` chama `ponto.turnos.turnos_de_batidas`, que delega a `parear_turnos` com o teto padrão de três horas para a pausa por duração. [app/ponto/motor_calculo_v2.py:970](/home/ronald/codex_ws/6a9f0ea8f194710f1a7acd6c567857e0f7900785/app/ponto/motor_calculo_v2.py:970) [app/ponto/turnos.py:1544](/home/ronald/codex_ws/6a9f0ea8f194710f1a7acd6c567857e0f7900785/app/ponto/turnos.py:1544) [app/ponto/turnos.py:1177](/home/ronald/codex_ws/6a9f0ea8f194710f1a7acd6c567857e0f7900785/app/ponto/turnos.py:1177) [app/ponto/turnos.py:389](/home/ronald/codex_ws/6a9f0ea8f194710f1a7acd6c567857e0f7900785/app/ponto/turnos.py:389)
-- **CONFERE na candidata; DIVERGE como localização no hash pedido.** Na candidata `cb6ed871e`, o motor grava `_pares_c9` em `app/ponto/motor_calculo_v2.py:581` e o fechamento publica o C9 do juiz em `app/ponto/services/fechamento.py:422`. O hash pedido chama `turnos_via_autoridade` diretamente em `app/ponto/motor_calculo_v2.py:578` e não contém `_pares_c9`. [app/docs/RELATO.md:7](/home/ronald/codex_ws/6a9f0ea8f194710f1a7acd6c567857e0f7900785/app/docs/RELATO.md:7)
-- **CONFERE na candidata.** O `!` do achado B pede o limiar da L‑084 em `:2196` e a função em `:2198` para sanar a dependência de `turnos.py` em relação ao motor. No hash pedido, o limiar está em `:2184` e a função em `:2186`. SEIS-DECISOES não incluía esse sítio. [logs/PAR-PELO-TURNO/construtor_c17/r_construtor.md:9](/home/ronald/saas-hasner/logs/PAR-PELO-TURNO/construtor_c17/r_construtor.md:9) [app/ponto/motor_calculo_v2.py:2184](/home/ronald/codex_ws/6a9f0ea8f194710f1a7acd6c567857e0f7900785/app/ponto/motor_calculo_v2.py:2184) [app/docs/PROMPTS.md:3647](/home/ronald/codex_ws/6a9f0ea8f194710f1a7acd6c567857e0f7900785/app/docs/PROMPTS.md:3647)
-- **CONFERE.** O relato da reprovação de desenho registra DINHEIRO 1 a refazer sobre `2e0e451a4`. O aval PAR-CLASSE19 já exigia a medida na sombra antes do pouso. [app/docs/RELATO.md:7](/home/ronald/codex_ws/6a9f0ea8f194710f1a7acd6c567857e0f7900785/app/docs/RELATO.md:7) [app/docs/PROMPTS.md:3612](/home/ronald/codex_ws/6a9f0ea8f194710f1a7acd6c567857e0f7900785/app/docs/PROMPTS.md:3612)
-
-_11366 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11367 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
