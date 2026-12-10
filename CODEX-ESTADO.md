@@ -1,7 +1,24 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 13:03** · publicado em **10/12/2026 13:08** (UTC-3)
+> Ultima resposta processada: **10/12/2026 13:30** · publicado em **10/12/2026 13:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 13:30 · sessao 4711a2920384 · VERMELHO-DE-BASE-0612-2210 · construtor · origem=Code
+
+A Fatia 2 agora lê uma entrada versionada com ID único, o pedido de patch transcrito e as quatro ligações verificadas por campo. A classe irmã e o selo de host usam a mesma conferência. A guarda do markup e os dois decoradores continuam ativos no teste de registro. [Registro](/home/ronald/wt-codex-vermelho-de-base-0612-2210-130625/app/docs/PEDIDO-DE-PATCH-GESTAO-HE-FATIA-2.toml:2) · [Teste](/home/ronald/wt-codex-vermelho-de-base-0612-2210-130625/app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:234) · [Selo de host](/home/ronald/wt-codex-vermelho-de-base-0612-2210-130625/bin/tests/test_relato_guarda_pedido_de_patch.sh:369) [nao verificado]
+
+| Cenário | Resultado |
+|---|---|
+| Base sem a entrada | `rc=1`, entrada ausente |
+| Com a entrada | `rc=0` |
+| Mutante 1 | `rc=1`, legenda renomeada no campo correto, com a grafia original solta no arquivo |
+| Controle | `rc=0`, prosa do `RELATO.md` temporário substituída |
+| Mutante 2 | `rc=1`, `he-barra` recolocada no markup ativo da cópia temporária |
+| Selo de host | `rc=0` com a entrada íntegra e `rc=1` com o mutante 1 |
+
+Os comandos, o censo e a mensagem de commit com `LEI-AKITA` estão no [r.md](/home/ronald/wt-codex-vermelho-de-base-0612-2210-130625/app/r.md:11). O censo encontrou outra dependência da rotação no selo de cortes, que exige um marcador que a dieta já levou. [Censo](/home/ronald/wt-codex-vermelho-de-base-0612-2210-130625/app/r.md:30) · [Gerador de cortes](/home/ronald/wt-codex-vermelho-de-base-0612-2210-130625/bin/gerar_cortes.py:117) [nao verificado]
+
+A prova local executou as asserções com `unittest` e substitutos de importação em memória. Execução com Django e correspondência da cópia com o HEAD Git [nao verificado]. A certificação fica com o Code e a verificação com o opus. [Limites da execução](/home/ronald/wt-codex-vermelho-de-base-0612-2210-130625/app/r.md:13)
 
 ## 10/12 13:03 · sessao 0886b433baa2 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -745,14 +762,4 @@ RESUMO: bloqueia 4 | proximo: alinhar os leitores da pausa, corrigir o noturno e
 
 **Escopo do motor.** O diff concentra as mudanças executáveis no carimbo de `PeriodoCalculo`, no helper de pré-assinalação e nos corpos de `calcular_periodo` do 12x36 e do comercial. Plantão e intermitente também alcançam o corpo alterado por delegação ou herança. O aval literal desses efeitos indiretos segue [nao verificado]. `app/ponto/motor_calculo_v2.py:264`, `app/ponto/motor_calculo_v2.py:2083`, `app/ponto/motor_calculo_v2.py:3142`, `app/ponto/motor_calculo_v2.py:3614`, `app/ponto/motor_calculo_v2.py:3933`, `app/ponto/motor_calculo_v2.py:3970`.
 
-## 10/12 11:57 · sessao a8df2fcd3a22 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-A falha era **preexistente à obra**. O driver e o smoke de ausência são idênticos entre `5aae4ee0c`, base da C.1, e `9760cc493`. A sequência CDP que invalidou o ID na c20 segue [nao verificado]. [Comparação da base](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:3)
-
-Corrigi o driver compartilhado. Ele descarta `Invalid InterceptionId.` de pedidos acessórios sem resposta configurada e continua exigindo o aceite do GET pós-clique e a medição no novo documento. A asserção da ausência segue na linha 168. O censo registrou três smokes de tela e três módulos com dublês. [Driver](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/core/tests/smoke_feriado_chromium.js:61) · [Asserção](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/core/tests/test_smoke_clique_ausencia_efeito.py:168) · [Censo](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:7)
-
-**RED e mutante.** Antes da cura, o dublê CDP reproduziu o erro em `motivo`. Com a cura, os sete métodos passaram usando 25 saídas do dublê em V8. O mutante restaurou apenas o driver de `9760cc493`, repondo a publicação imediata do erro sem recarga e a espera por loader e cancelamento com recarga. Os sete subcasos voltaram a falhar em `assertIsNone(motivo)`. [Evidência](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:12)
-
-O runner nativo parou por falta de Node. Chromium real, inteira e certificação seguem [nao verificado]. A entrega ficou sem commit pelo veto do brief. A mensagem com `OBRA` e `LEI-AKITA` está no [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-185631/app/r.md:18). [nao verificado]
-
-_11353 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11354 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
