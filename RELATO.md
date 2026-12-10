@@ -1,5 +1,3 @@
-PAREI: ! PAR-PELO-TURNO recorte do Partido: par 07:32-07:43 com marco 07:00 da 43 min fora num par de 11 (regra: 11 total, 0 trab, 11 fora, 0 HE); cura em motor :1960 (return marco, fora, marco) e :1977-1985 (_janela_do_par) limita o recorte ao par efetivo; fora da LEI-DO-C9 (so :1948-1950) e da LEI-DO-DIA | espera Ronald
-PAREI: ! RECIBO-DE-PARTIDA-V2-1012-1810 diverge (6o arquivo bin/tests/test_disjuntor.sh no digest ff8cc8db) | espera Ronald
 
 RESPONDIDA por TUDO-ANDA-1012-1745 (17:45; construtor_c18 em curso, oraculo R1 le a regra escrita e os casos da bateria): antes: PAREI: ORACULO-E6-43-DEFEITOS congelada (QUATRO-1012-1247 item 3) | espera Ronald -- (14:44) corte pedido na PERGUNTA DE DESENHO abaixo: o oraculo R1 passa a ler o que (regra escrita / casos da bateria) em vez do espelho? mapa do R1 independente entregue em logs/ORACULO-E6-43-DEFEITOS/mapa_oraculo_q4/r.md:1
 RESPONDIDA por CUSTO-E-2425-1550 item 2 (15:51): ! INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c29 PEDE ! :2425 (pontualidade compartilhada Comercial/12x36 le o dia civil; caso Comercial: dia civil 0 min de atraso, dia do turno exige 40) | espera Ronald -- (15:38) linha nova fora do V3 e da RESPOSTAS-1012-1537; c30 segue com o resto
@@ -1308,6 +1306,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 18:18 colhido PAR-PELO-TURNO construtor_c25/r.rc (18:16 rc=0): 9 de 10 falhas da inteira_c24 curadas (RED7 par+DiaPago, B-I28, pontualidade 5/12, feriado 20/11, ruff, mypy), commit 7f7bd7510 na wt 104635; fica Partido 43!=11 = PEDE ! motor :1960 :1977-1985 (r.md:39-41), fora da LEI-DO-C9 (:1948-1950) e da LEI-DO-DIA (nao le data civil) -> PAREI ! no topo; inteira_c25 lancada para certificar as 9
 - 18:19 colhido TOLERANCIA-SEM-LEITOR construtor_c2/r.rc (18:18 rc=0): dia misto 480/476 -> atraso 4 (L-093), 45 testes isolados, 6/6 mutantes; Codex sem escrita no indice -> Code commitou 66685c2ad na wt 180533 (35 arq); inteira_c2 lancada; pouso depois do comboio PAR+INTERVALO (TUDO-ANDA)
 - 18:19 superado PAR-PELO-TURNO inteira_c25/r.rc (18:18 rc=2): suite recusou motivo com sufixo c25; relancada com "pre-opus PAR-PELO-TURNO"
+- 18:20 aval PAR-RECORTE-1012-1820 recebido: PAREI ! do recorte do Partido respondido; DESPACHO PAR-PELO-TURNO: construtor_c26 -> Codex (so :1960 :1977-1985, 11 total/0 trab/11 fora/0 HE, mutante do return antigo)
+- 18:23 aval RECIBO-DE-PARTIDA-V3-1012-1821 recebido (substitui o V2; PROMPTS): PAREI ! do recibo removido do topo; recibo logs/AVAL-CONFERIDO-NO-CENSO-0712-1345/final/laudo_partida_a6efb7f2.md (EXCECAO-DE-PARTIDA, handback literal do a6efb7f2986eb3aa6, digest ff8cc8db reconferido 18:22 na arvore e70054d1, 6 arquivos); pouso_b lancado 18:23 (merge --no-ff 6face2de7 + test_disjuntor.sh, arvore conferida == e70054d1, 4 selos, commit, deploy --sem-migrate)
+- 18:23 colhido INTERVALO-PRE-ASSINALADO-CONTRATO classifica_c36/r.rc (18:20 rc=0): 51/17340 diferentes; (a) efeito da obra confirmado 0, (b) outra obra 0, (c) suspeitos sem atribuicao 51 -- faltam insumos por dia (cadastro, batidas, marcos, pausa); proximo: sonda de insumos dos 51 na sombra
+- 18:24 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO insumos_c37: sonda de insumos dos 51 dias (cadastro, celula, batidas, marcos, teto antes/depois) -> Codex construtor na wt-...-173509 (logs/INTERVALO-PRE-ASSINALADO-CONTRATO/insumos_c37)
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
@@ -6607,6 +6609,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 18:23:00 disjuntor (NEGOU B3-MERGE)** -- agente principal -- Bash -- alvo sha1:0e6d35fac9 (2115 car., na trilha privada)
 
 **10/12 18:17:48 disjuntor (NEGOU CHAVE)** -- agente ac51c91e3cb4df401 -- Bash -- alvo sha1:44a495d5ac (1399 car., na trilha privada)
 

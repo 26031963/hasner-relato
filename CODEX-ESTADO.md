@@ -1,7 +1,252 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 18:18** · publicado em **10/12/2026 18:18** (UTC-3)
+> Ultima resposta processada: **10/12/2026 18:22** · publicado em **10/12/2026 18:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 18:22 · sessao cf9ab74320b9 · EC141-JORNADA-42H-1012-1110 · leitura · origem=Code
+
+RESUMO: bloqueia 3 | proximo: levar PA9, PA10 e PA15 à decisão e medir a frota | onde: app/docs/RELATO.md:21
+
+# Dossiê v3 · EC141-JORNADA-42H-1012-1110
+
+**PA9, PA10 e PA15 são os únicos bloqueios de decisão.** A construção fica condicionada ao pouso de PAR+INTERVALO e a competência exportada fica fora de intervenção. O pouso efetivo está [nao verificado]. Esta é a versão em texto do `r.md`. `x_aval.md:1` · `app/docs/PROMPTS.md:3650–3652`
+
+**PA2, PA3, PA7, PA8 e PA12 estão com universo a medir.** O dado fornecido traz os cenários e as memórias, sem contagem de frota [nao verificado]. Após a medição, **0 = registrado sem vez** e **N > 0 = aplica-se a regra decidida aos casos abrangidos**. As decisões de PA1, PA4 e PA5 fixam o critério e usam o cadastro dos RED abaixo. O instrumento e a grade de vínculos reais da Juliani estão [nao verificado]. `x_aval.md:1` · `app/docs/LEIS.md:64,136` · `app/core/regua_cct.py:231–275,328–380`
+
+**Fontes.** `03` é o encaminhamento Häsner WK. `04` é o adendo Häsner WK. As páginas citadas são as dos pareceres indicadas nesses anexos. Os RED são casos sintéticos pela regra. A execução no Django da Juliani está [nao verificado]. `app/docs/PROMPTS.md:3652` · `app/docs/LEIS.md:136,154`
+
+## PA1–PA8
+
+### PA1 · Piso especial em vínculo parcial
+
+**DECIDIDO PELA LEI aval item 4 + 04 C2 §4 pp. 3–4 + L-006/L-021: B quando a projeção regular comprovada cabe no teto mensal, A quando o piso condicionado não se sustenta | contestavel** `x_aval.md:1` · `app/docs/LEIS.md:64,72` · `app/escala/alimentacao.py:240–298` · `app/escala/utils.py:2384–2440`
+
+**Por quê e RED.** Instrumento aplicável confirma 12×36 diurna válida. A grade vigente, com marcos e pausas, confirma **15 plantões de 12 h** na projeção de 30 dias e **oito plantões batidos de 12 h líquidas** nos 15 dias de vínculo. `15×12 = 180 h = 42×30/7`. O piso condicionado cobre as `8×12 = 96 h`, com **0 HE mensal**. A memória divergente de C2 fica registrada. Sem a condição comprovada, `96−42×15/7 = 6 h` de HE mensal. Na fase de 40 h, a projeção de 180 h supera o teto completo e o proporcional dá `96−40×15/7 = 10h17min08,571s`. `x_aval.md:1` · `04 C2 §4 pp. 3–4` · `app/core/regua_cct.py:231–275,328–380` · `app/escala/utils.py:2384–2440` · `app/ponto/services/fechamento.py:1288–1294`
+
+### PA2 · Segundo repouso em contrato público
+
+**DECIDIDO PELA LEI 04 C8 §10 pp. 9–10: A, segundo repouso desde 16/12 mesmo com a transição contratual da carga semanal | contestavel** `x_aval.md:1` · `app/colaboradores/models.py:219–231` · `app/ponto/motor_calculo_v2.py:2875–2915`
+
+**Regra no código.** No vínculo alocado a posto público com marco de redução documentado, manter a vigência contratual do teto semanal e exigir dois repousos desde 16/12. `04 C8 §10 pp. 9–10` · `app/escala/alimentacao.py:240–298` · `app/ponto/motor_calculo_v2.py:2875–2915`
+
+**RED.** Contrato comprovadamente a 44 h até o marco de 14/04/2027. Em 21–27/12, seis dias batidos `E08 S12 E13 S16:20` e um repouso fruído. São **44 h trabalhadas**, teto de **44 h** e `2−1 = 1` **repouso faltante**. **Universo a medir** [nao verificado]. `04 C8 §10 pp. 9–10` · `app/ponto/motor_calculo_v2.py:2875–2915`
+
+### PA3 · Mesmo vínculo em dois postos no mesmo dia
+
+**DECIDIDO PELA LEI 04 C8 §10 pp. 9–10: A, somar o trabalho do vínculo e aplicar o menor limite diário comprovado | contestavel** `x_aval.md:1` · `03 Q13 §2, parecer p. 9` · `app/escala/alimentacao.py:240–298` · `app/ponto/services/fechamento.py:413–435,935–952`
+
+**Regra no código.** Para dois trechos documentados no mesmo vínculo e dia, carregar o limite válido de cada posto na entrada da apuração e comparar a soma das horas com o menor deles. `04 C8 §10 pp. 9–10` · `app/ponto/models.py:84–103` · `app/ponto/services/fechamento.py:413–435,935–952`
+
+**RED.** Posto A com limite de 528 min, `E08 S12:18`. Posto B com limite de 504 min, `E13:18 S17:36`. Com os dois trechos admitidos, `258+258 = 516 min` e `516−504 = 12 min` de HE diária. **Universo a medir** [nao verificado]. `04 C8 §10 pp. 9–10` · `app/ponto/models.py:84–103` · `app/ponto/services/fechamento.py:935–952`
+
+### PA4 · Atribuição do excedente às horas concretas
+
+**DECIDIDO PELA LEI aval item 4 + L-006 + 04 C1/C5/C7: aplicar a cláusula vigente por matéria e usar A, última faixa elegível, quando o instrumento silencia sobre a atribuição | contestavel** `x_aval.md:1` · `app/docs/LEIS.md:64,115,136` · `app/core/regua_cct.py:231–275,328–380` · `app/ponto/motor_calculo_v2.py:3466–3476`
+
+**Por quê e RED.** O cadastro identifica a aplicação convencional e as batidas identificam a faixa trabalhada. A atribuição à última faixa elegível é a decisão técnica subsidiária, coerente com a atribuição ao último período no ramo semanal da cópia. No RED, há **60 min semanais residuais** e duas pontas admitidas de **60 min apurados** cada. A ponta diurna é a 50% e a última, noturna, é a 75% pelo instrumento do caso. Resultado **60 min de HE a 75%**, uma vez, mais o adicional noturno próprio. Se ambos os percentuais incidem na mesma hora e o instrumento silencia, `max(50,75) = 75%` para aquela hora. A cláusula concreta e a rubrica de 75% no Domínio estão [nao verificado]. `04 C1 §3, C5 §7 p. 7, C7 §9 pp. 8–9` · `app/ponto/motor_calculo_v2.py:3466–3476,3708–3715` · `app/folha/export.py:441–475`
+
+**RED de repouso.** Repouso trabalhado sem compensação, `E08 S12 E13 S17`. Os **60 min** de HE diária do controle estão dentro dos **480 min** já classificados em dobro pelo mesmo fato. Resultado **480 min em dobro e 0 min de HE repetida**. Uma HE autônoma fora dessa faixa conserva seu fundamento. `04 C5 §7 p. 7 e C7 §9 pp. 8–9` · `app/docs/LEIS.md:118` · `app/folha/export.py:453–461`
+
+### PA5 · Referência do banco na semana mista
+
+**DECIDIDO PELA LEI aval item 4 + L-006 + 04 C1/C7: B quando o instrumento válida a carga da grade como referência de compensação, A quando determina o teto legal proporcional | contestavel** `x_aval.md:1` · `app/docs/LEIS.md:64,136` · `app/core/regua_cct.py:231–275,328–380` · `app/ponto/motor_calculo_v2.py:3717–3749`
+
+**Por quê e RED.** O teto de C1 decide a HE semanal. O instrumento do banco define a referência do saldo. No RED de B, a grade válida e pactuada é `2×528+3×504 = 2.568 min`. Segunda e terça têm chegada batida 9 min após o marco, e os demais marcos são cumpridos. Após tolerância, são **2.550 min**, **0 min de HE paga** e `2.550−2.568 = −18 min` de saldo. Se a cláusula estabelece a referência de C1, `2.550−2.554 2/7 = −4min17,143s`. Um débito depende de título válido e referência demonstrada. `compensacao_autorizada` e `compensacao_janela` são campos de cadastro marcados sem efeito no cálculo da cópia. Referência contratual real [nao verificado]. `03 Q10/T3 §2` · `04 C1 §3 pp. 2–3 e C7 §9 pp. 8–9` · `app/core/models.py:65–69` · `app/core/regua_cct.py:72–79` · `app/ponto/motor_calculo_v2.py:3717–3749`
+
+### PA6 · Prorrogação da 12×36 e pós-05h
+
+**DECIDIDO PELA LEI 04 C3 §5 pp. 4–5: A, preservar a 12×36 válida, classificar a prorrogação real como HE diária e usar a semana como alerta | contestavel** `x_aval.md:1` · `app/ponto/motor_calculo_v2.py:3093–3167`
+
+**Regra no código.** Comparar a duração computada ao previsto do plantão, manter cenário de descaracterização informativo e contar o pós-05h em relógio no piso da 12×36, ressalvada norma aplicável. `04 C3 §5 pp. 4–5` · `app/docs/LEIS.md:83–84` · `app/core/regua_cct.py:153–168,467–479` · `app/ponto/motor_calculo_v2.py:3141–3167`
+
+**RED.** Quatro plantões diurnos com **12, 12, 12 e 13 h líquidas batidas**, última hora autorizada e residual mensal zero. `49−48 = 1 h` de HE diária e **0 HE semanal autônoma**. No controle noturno com `S07`, o trecho 05h–07h soma **120 min computados e 0 min sujeitos a adicional nesse trecho** pelo piso. Se a norma válida estende redução e adicional, são `120×8/7 = 137min08,571s` computados e **120 min de relógio sujeitos a adicional**. `03 Q2 §2, parecer pp. 4–5` · `04 C3 §5 pp. 4–5` · `app/core/regua_cct.py:153–168` · `app/ponto/motor_calculo_v2.py:3093–3167`
+
+### PA7 · Banco na 12×36
+
+**DECIDIDO PELA LEI 04 C7 §9 pp. 8–9: A, compensar só o excedente estrutural por folga adicional expressamente autorizada e pagar a prorrogação real | contestavel** `x_aval.md:1` · `app/ponto/motor_calculo_v2.py:3141–3167,3717–3749`
+
+**Regra no código.** Destinar o residual mensal estrutural da 12×36 a folga adicional somente com cláusula expressa e prazo. Encaminhar prorrogação real, saldo vencido ou saldo de rescisão ao pagamento cabível. `04 C7 §9 pp. 8–9` · `app/ponto/models.py:342,471` · `app/ponto/motor_calculo_v2.py:3141–3167,3717–3749`
+
+**RED.** 12×36 com autorização coletiva expressa. O mês tem **4 h estruturais residuais** e dois finais de plantão batidos uma hora além do marco, já admitidos como **2 h de prorrogação real**. São **4 h a compensar por folga adicional e 2 h a pagar**. Vencidas as 4 h sem fruição, **6 h a pagar no total**. Sem cláusula expressa, **6 h a pagar e 0 h a compensar**. **Universo a medir** [nao verificado]. `04 C7 §9 pp. 8–9` · `app/docs/LEIS.md:115` · `app/ponto/motor_calculo_v2.py:3141–3167`
+
+### PA8 · Tolerância coletiva
+
+**DECIDIDO PELA LEI RESPOSTAS-COERENCIA-1.4 + 04 C4 §6 pp. 5–6: B, 5 min por marcação e 10 min absolutos no dia | contestavel** `app/docs/CORTES.md:529` · `app/core/regua_cct.py:39–46,72–79` · `app/ponto/motor_calculo_v2.py:2204–2263`
+
+**RED.** Marcos `E08 S12 E13 S17`, cadastro convencional hipotético de 7/14 e batidas `E07:54 S12 E13 S17:06`. Pontas de trabalho efetivo e admitido. `6>5` e `6+6>10` levam **12 min integrais** à apuração de HE. O censo mede a **declaração convencional selecionada** acima de 5/10. Na cópia, esses parâmetros ficam fora dos campos injetados no motor. **Universo a medir** [nao verificado]. `04 C4 §6 pp. 5–6` · `app/docs/CORTES.md:529` · `app/docs/LEIS.md:115` · `app/core/models.py:59–62` · `app/core/regua_cct.py:72–89,458–478`
+
+## PA9–PA16
+
+### PA9 · Aberto — divisor e precisão no Domínio
+
+**A.** Salário de R$ 2.200 e 1 h de HE50 em cada fase. Por origem, `2.200/220×1,5 + 2.200/210×1,5 = R$ 30,71` após arredondamento. **B.** Se o contrato aceita um divisor por competência, `2×2.200/220×1,5 = R$ 30,00` e **R$ 0,71** por ajuste homologado. Para `96/7 min`, os controles são **14 min**, **0,2286 h** ou **0,23 h**, que equivalem a **13min48s**. Contrato homologado e caminho efetivo no Domínio [nao verificado]. `03 Q5 §2, parecer p. 6` · `04 C4 §6 e C8 §10` · `app/core/views_config.py:458–466,496–507` · `app/ponto/services/fechamento.py:1189` · `app/folha/export.py:34–45,825–843`
+
+### PA10 · Aberto — liquidação após o corte
+
+Corte 21, competência 12 aberta até 20/12 e especial com 200 h computadas em dezembro civil. `200−(44×15/7+42×16/7) = 9h42min51,429s`. **A.** Levar o saldo uma vez à 01, com origem dezembro. **B.** Encaminhar as **9h42min51,429s** por fluxo de diferença aprovado e lançar **0 h** no TXT ordinário da 01. Borda de integração `20/12 19h → 21/12 07h`, sem pausa. São **12 h na 12** pela identidade do turno, ou **5 h na 12 e 7 h na 01** se a integração exigir segmentação. Homologação [nao verificado]. `03 Q7/T1 §2, parecer p. 8` · `04 C1 §3 pp. 2–3 e C3 §5` · `app/docs/LEIS.md:117` · `app/ponto/janelas.py:22–45,66–69` · `app/ponto/services/fechamento.py:413–435`
+
+### PA11 · DSR do horista e reflexo na folha
+
+**DECIDIDO PELA LEI INVENTARIO-LEIS-2711-1935 + L-088/L-095: primeiro DSR preservado no ponto, liquidação e reflexo na folha, zero evento próprio de DSR no TXT do ponto | contestavel** `app/docs/PROMPTS.md:3170` · `app/docs/RELATO-ARQUIVO.md:56814` · `app/docs/LEIS.md:113,120` · `app/folha/export.py:453–475`
+
+**RED.** Horista admitido sábado, `E08 S12`, domingo de repouso e zero batidas. São **240 min trabalhados no sábado**, **um repouso elegível**, **zero falta, desconto ou cobrança no domingo** e **zero evento DSR no TXT**. O corte deixa a liquidação fora do TXT do ponto. Os divisores `240/6 = 40 min` e `240/1 = 240 min` seguem sem gabarito de pagamento no material [nao verificado]. Para **60 min de HE**, cinco dias trabalhados e dois repousos, o indicador interno do motor é `60/5×2 = 24 min`. A memória de **10 min** vem de `1/6` no 03. Com falta decidida, o cenário preserva os **dois repousos físicos** e as HE autônomas e registra **uma semana com efeito remuneratório de DSR**. Liquidação efetiva no Domínio [nao verificado]. `03 Q11/T1 §2` · `04 C5 §7 p. 7 e C6 §8 pp. 7–8` · `app/docs/FILA.md:34,53,57` · `app/folha/tests/test_inventario_competencia.py:313–345` · `app/ponto/motor_calculo_v2.py:3770–3798` · `app/folha/export.py:467–475`
+
+### PA12 · Diferimento e sétimo dia
+
+**DECIDIDO PELA LEI 04 C5 §7 pp. 6–7: A exclusivamente com os requisitos documentados da exceção, B na regra geral | contestavel** `x_aval.md:1` · `03 Q6 §2, parecer pp. 6–8` · `app/ponto/motor_calculo_v2.py:2859–2949` · `app/folha/export.py:419–475`
+
+**RED.** Categoria fora dos regimes enumerados, referência de **8 h**, um segundo repouso por fruir na virada. Com cláusula expressa apoiada na cautelar, quantidade, prazo e trilha, fica **1 dia pendente** e **0 dia em dobro** se fruído a tempo. Sem exceção aplicável, **1 dia vencido**, referência **8 h em dobro** na premissa do caso. No ciclo especial comprovadamente abrangido, oito dias com `E08 S12 E13 S17` e seis repousos imediatos no retorno dão `6≥ceil(2×14/7)=4` e `64/2=32 h/sem`. Com os demais requisitos cumpridos, **zero ocorrência autônoma de sétimo dia** pelo critério de ciclo de C5. Pela regra geral, o sétimo dia gera **uma ocorrência de 8 h**, preservada após a folga. **Universo a medir** [nao verificado]. `04 C5 §§7,12 pp. 6–7` · `app/escala/models.py:116–125,1593–1608` · `app/ponto/motor_calculo_v2.py:2859–2949`
+
+### PA13 · Falta já decidida
+
+**DECIDIDO PELA LEI L-039/L-088 + juiz da ausência: A, preservar os minutos positivos decididos e usar o rateio vigente para a faixa | contestavel** `app/docs/LEIS.md:87,120` · `app/ponto/models.py:881–900` · `app/folha/export.py:95–143,169–185`
+
+**RED.** Competência 12 aberta, 16/12 sem batidas, falta aprovada com **528 min** gravados e grade vigente de **504 min**. A lavra recebe **528 min** e a 8792 recebe **1 dia**, com data 16/12. No controle da mesma ausência decidida com **1.032 min em dois dias**, o rateio dá **516/516 min**. Para falta aprovada com zero a derivar, o juiz usa o previsto do dia. `app/ponto/models.py:881–900` · `app/ponto/services/fechamento.py:1123–1138` · `app/folha/export.py:95–143,169–185,215–221`
+
+### PA14 · Gala ou nojo
+
+**DECIDIDO PELA LEI 04 C6 §8 pp. 7–8: B, abonar pelo título e proporcionalizar o teto pelo dia de gala ou nojo | contestavel** `x_aval.md:1` · `03 Q3 §2, parecer p. 5` · `app/ponto/models.py:565–585,663–707` · `app/ponto/services/fechamento.py:1288–1294`
+
+**Regra no código.** Usar o título aprovado e a data do fato. Para um dia de gala ou nojo, aplicar a proporcionalização prudencial de C6 e manter o trabalho computado restrito ao realizado. `04 C6 §8 pp. 7–8` · `app/ponto/models.py:746–762` · `app/ponto/services/fechamento.py:1288–1294`
+
+**RED.** Regime especial em mês de 30 dias na fase de 42 h, um dia abonado de gala ou nojo sem batidas, demais pares somando **176 h computadas** e zero HE diária. `42×29/7 = 174 h`, logo **2 h de HE mensal**. Abono do dia pelo título e **0 h de trabalho fictício**. `04 C6 §8 pp. 7–8` · `app/ponto/models.py:565–585,746–762`
+
+### PA15 · Aberto — dobra convencional no Natal
+
+Vigilante 12×36 previsto, `24/12 19h → 25/12 07h`, pausa 21h–22h. **A.** L-085/L-086 e regra geral do plantão previsto, **0 min de dobra**. **B.** Se comprovada cláusula cobrindo as horas civis de 25/12, **420 min de dobra**, com **300 min** coincidentes com a janela da 0025. Controle diurno previsto no feriado, **660 min líquidos** e **0 min de dobra** pela regra geral, ou a quantidade coberta pela cláusula. A cl. 38-d disponível trata de hora noturna de 60 min e preserva o adicional. Cláusula concreta de dobra e sua base [nao verificado]. `app/docs/LEIS.md:117–118` · `app/docs/FILA.md:31–33` · `app/core/regua_cct.py:127–150,473–478` · `app/folha/export.py:363–397,419–475`
+
+### PA16 · Competência 12 exportada
+
+**DECIDIDO PELA LEI aval da obra + CLAUDE.md PARADA 3 + L-092 + DINHEIRO 2/3: B, Pauta DP informativa com os dois números e competência exportada intocada | contestavel** `x_aval.md:1` · `app/docs/PROMPTS.md:3650–3652` · `CLAUDE.md:174–179` · `app/docs/LEIS.md:125,155–156` · `.claude/skills/dinheiro-e-exportacao/SKILL.md:30–44`
+
+**RED.** Empresa com 12 entregue segundo K6. As batidas do controle da semana mista dão **14 min de HE devida** no formato sintético em minutos. O TXT vigente tem **0 min entregues**. A Pauta DP informa **0 min entregues, 14 min devidos, diferença +14 min**. Resultado operacional **0 alteração do gravado, 0 reemissão e 0 TXT novo**. O rótulo **pago** exige evidência de liquidação. O aval desta obra mantém a proibição também fora de `GUARDA_COMPETENCIA`. `04 C1 §3 pp. 2–3` · `app/docs/PROMPTS.md:3650` · `app/folha/export.py:661–683` · `app/ponto/services/fechamento.py:1801–1831` · `app/pautas/models.py:74–89` · `.claude/skills/dinheiro-e-exportacao/SKILL.md:30–44`
+
+## Predicados de censo
+
+A sonda mede exposição de **16 a 31/12/2026** no schema Juliani, uma vez por pessoa e empresa em cada PA. Usa o universo das competências 12 e 01, recorta as datas do vínculo e resolve o cadastro de cada dia pelo juiz `vinculo_do_dia`, com a geradora da célula. O recorte e a deduplicação são critérios desta sonda. `app/config/crons.py:18` · `app/ponto/services/fechamento.py:505–566` · `app/colaboradores/models.py:321–325` · `app/escala/alimentacao.py:54–80,138–156,240–298`
+
+| PA | Predicado e limite da evidência |
+|---|---|
+| **PA2** | `EscalaColaborador.posto_id` do vínculo do dia, ou lotação efetiva documentada para o dia, intersecta `Posto.pk` amparado por contrato público ainda a 44 h naquela data. O cadastro de posto e praça fornece a chave. Contrato abrangido, aditivo, eficácia e PNCP exigem lastro documental [nao verificado]. `app/escala/models.py:871–877` · `app/colaboradores/models.py:219–231` · `04 C8 §10 pp. 9–10` |
+| **PA3** | Mesmo `EscalaColaborador.pk` e dia, dois postos efetivos distintos comprovados, com pelo menos um posto ainda a 44 h e outro no calendário geral. As chaves de evidência são `Batida.posto_efetivo_id`, `Batida.ordem_substituicao_id` e `OrdemSubstituicao.posto_id/data_inicio/data_fim/status`. Quem conferir batidas usa `batidas_apuraveis`, com `retratada_em IS NULL`. A lotação intradiária exige dois trechos comprovados. O juiz diário devolve um vínculo por dia. `app/ponto/models.py:84–103,1054–1101` · `app/ponto/turnos.py:2999–3031` · `app/escala/alimentacao.py:240–298` |
+| **PA7** | `vinculo_do_dia(...).tipo_escala.tipo_ciclo == '12x36'` e autorização coletiva expressa de folga adicional estrutural vigente no dia. `Sindicato.compensacao_autorizada` e `compensacao_janela` servem à triagem. O saldo escalar gravado não comprova cláusula, prazo nem destinação de prorrogação. `app/escala/models.py:24–34,116–125,871–877` · `app/core/models.py:65–69` · `app/core/regua_cct.py:72–79` · `app/ponto/models.py:342,471` · `04 C7 §9 pp. 8–9` |
+| **PA8** | `regua_para(colab, dia)` retorna `tolerancia_marcacao_min > 5` **ou** `tolerancia_dia_min > 10`. Com regime `cct`, o juiz consulta `AplicacaoConvencao.ativo=True`, empresa, praça quando aplicável e vigência inclusiva de `Sindicato.cct_vigencia_inicio/fim`. A aplicação específica vence e o empate cai no piso. `app/core/models.py:34–39,59–62,143–156` · `app/core/regua_cct.py:231–275,328–380` |
+| **PA12** | No vínculo vigente, há segundo repouso identificado com gozo previsto em mês posterior, ou ciclo de categoria abrangida identificado com permanência fora da base superior a sete dias. `TipoEscala.tipo_ciclo/ciclo_dias`, `CelulaDia.trabalha` e `FolgaDia.data` dão o desenho da escala. Categoria legal, base, cláusula, natureza do repouso e prazo exigem lastro [nao verificado]. O rótulo `FD` é informativo. `app/escala/models.py:116–1
+
+[truncado em 20000 de 27328 caracteres]
+
+## 10/12 18:20 · sessao e3a10ce60f49 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: achado 51 | proximo: recuperar os insumos anonimizados e isolar marcos, previsto e pausa, a começar por col218 | onde: app/ponto/motor_calculo_v2.py:2441
+
+**(a) Efeito da obra pela regra do contrato: 0 confirmados. (b) Efeito de outra obra da integração: 0 confirmados. (c) Suspeitos por falta de atribuição: 51.** Os 51 deltas estão no recorte. O ramo executado, o valor devido pela regra e o dono L-099 de cada dia seguem [nao verificado]. Pela L-110, a comparação antes/depois mede impacto. A memória do valor devido exige o cadastro e as batidas do dia. `x_diferentes.jsonl:1–51`, `app/docs/LEIS.md:122,136`.
+
+Comparei em leitura as cópias `3a19d37ec` e `2f3ae5bd2`. As referências aos JSONL numeram as linhas do texto fornecido. O detalhe traz totais, datas civis e vínculo quando `nao_cruza` tem registro. Para os 51 dias, os horários das batidas, o DNA e os marcos vigentes, a pausa aplicada, os minutos trabalhados e os abonos estão [nao verificado]. A sonda indicada também ficou [nao verificado] nos dois caminhos informados. `x_detalhe_51.jsonl:1–102`.
+
+### O que mudou no código
+
+- **Teto da pontualidade — L-031, L-032 e L-093.** No main, o previsto descontava janelas fixas e excluía a pausa por duração. Na integração, a leitura do DNA e do vínculo permite descontar a duração declarada com `intervalo_indenizavel=False` e mede a união das janelas fixas. No 12x36 e no Comercial, a pré-assinalação também pode reduzir o trabalhado de um turno elegível. O caso de código com escala `19:00–07:00`, duas batidas e pausa por duração de 60 min dá **660 min previstos e 660 trabalhados**. Retirar os mesmos 60 min dos dois lados conserva o teto. Retirar só do previsto pode baixá-lo. Retirar só do trabalhado pode subi-lo. A releitura v3 também passa a usar os minutos trabalhados carimbados. `3a19d37ec/app/escala/utils.py:2384,2459`, `app/escala/utils.py:2353–2372`, `app/ponto/motor_calculo_v2.py:2117–2222,3201–3205,3671–3675`, `app/ponto/calculador/periodo.py:747,812–818`, `app/ponto/tests/test_noturno_desconta_intervalo.py:119–157`.
+- **Marcos da pontualidade — L-085.** O main buscava os marcos pela data da entrada efetiva e usava uma heurística para datar a saída noturna. A integração usa o dia do turno do juiz na consulta da escala, na entrada, no teste de volta da pausa e na saída. O caso de código com turno às `23:30` e entrada às `00:10` do dia seguinte dá **40 min de atraso**. O aval registra essa mudança na própria INTERVALO. O RELATO também registra quatro dos dias do recorte como casos anteriores de **MOTOR-LE-O-TURNO**, por E6 zero e espelho no dia da véspera. A causa daquele diagnóstico e a causa numérica da c36 só podem ser vinculadas com os insumos do dia [nao verificado]. `3a19d37ec/app/ponto/motor_calculo_v2.py:2306,2346,2371,2451,2463`, `app/ponto/motor_calculo_v2.py:2441–2443,2481–2487,2507–2509,2577–2597`, `app/ponto/tests/test_ramo2b_turno_que_cruza.py:381–395`, `app/docs/PROMPTS.md:3669`, `app/docs/RELATO.md:695–696`.
+
+### (c) Os 51 dias
+
+A memória calculável com o recorte é o **déficit mínimo compatível com a saída observada**. Para cada dia, se o teto L-093 foi aplicado com previsto conhecido, `previsto líquido − trabalhado real` precisa cobrir a soma de atraso e antecipação positivos, à precisão do arredondamento por período. O trabalhado real para esse teto inclui os minutos fora da janela de HE. `—` indica que a saída zero não estabelece um mínimo positivo. `app/docs/LEIS.md:111`, `app/ponto/motor_calculo_v2.py:1332–1358`.
+
+**Teto primeiro** identifica os 21 dias em que o registro posterior de `nao_cruza` dá a mesma data para entrada civil, saída civil e dia do turno. Para o par registrado, se a entrada efetiva também caiu nessa data e os marcos foram os mesmos, a troca de âncora por si só não explica o delta. **Marcos e teto** indica os 30 dias com lista vazia no depois. Em quatro deles, **Véspera e teto** indica a pista nominal do RELATO. Em cada linha, a coluna indica o caminho a conferir, com execução [nao verificado]. `x_detalhe_51.jsonl:52–102`, `app/ponto/motor_calculo_v2.py:2441–2443,2481–2487`, `app/ponto/tests/test_ramo2b_turno_que_cruza.py:432–453`, `app/docs/RELATO.md:696`.
+
+| Colaborador e dia | Atraso / antecipação antes → depois, em min | Déficit mínimo depois, se aplicado o teto | Caminho a conferir | Fonte | [nao verificado]
+|---|---:|---:|---|---|
+| col1031 27/11 | 0 / 0 → 11,62 / 0 | 11,62 | Marcos e teto | `x_diferentes.jsonl:1` |
+| col1061 27/11 | 0 / 0 → 12,23 / 0 | 12,23 | Teto primeiro | `x_diferentes.jsonl:2` |
+| col218 21/11 | 0 / 0 → 321,78 / 0 | 321,78 | Véspera e teto | `x_diferentes.jsonl:3` |
+| col218 30/11 | 0 / 0 → 328,99 / 0 | 328,99 | Véspera e teto | `x_diferentes.jsonl:4` |
+| col331 02/12 | 0 / 0 → 18,51 / 14,25 | 32,76 | Teto primeiro | `x_diferentes.jsonl:5` |
+| col363 30/11 | 0 / 148,33 → 0 / 208,33 | 208,33 | Teto primeiro | `x_diferentes.jsonl:6` |
+| col416 22/11 | 0 / 0 → 28,92 / 0 | 28,92 | Marcos e teto | `x_diferentes.jsonl:7` |
+| col416 06/12 | 0 / 0 → 0 / 9,61 | 9,61 | Marcos e teto | `x_diferentes.jsonl:8` |
+| col522 21/11 | 0 / 13,23 → 0 / 0 | — | Marcos e teto | `x_diferentes.jsonl:9` |
+| col522 22/11 | 0 / 14,93 → 0 / 0 | — | Marcos e teto | `x_diferentes.jsonl:10` |
+| col522 23/11 | 0 / 14,90 → 0 / 0 | — | Marcos e teto | `x_diferentes.jsonl:11` |
+| col522 24/11 | 0 / 14,92 → 0 / 5,46 | 5,46 | Marcos e teto | `x_diferentes.jsonl:12` |
+| col522 25/11 | 0 / 14,43 → 0 / 2,84 | 2,84 | Marcos e teto | `x_diferentes.jsonl:13` |
+| col522 26/11 | 0 / 14,96 → 0 / 0,45 | 0,45 | Marcos e teto | `x_diferentes.jsonl:14` |
+| col522 28/11 | 0 / 14,85 → 0 / 0 | — | Marcos e teto | `x_diferentes.jsonl:15` |
+| col522 29/11 | 0 / 14,92 → 0 / 0 | — | Marcos e teto | `x_diferentes.jsonl:16` |
+| col522 30/11 | 0 / 14,94 → 0 / 0,19 | 0,19 | Marcos e teto | `x_diferentes.jsonl:17` |
+| col522 01/12 | 0 / 14,94 → 0 / 0,57 | 0,57 | Marcos e teto | `x_diferentes.jsonl:18` |
+| col522 02/12 | 0 / 14,96 → 0 / 0 | — | Marcos e teto | `x_diferentes.jsonl:19` |
+| col522 03/12 | 0 / 14,93 → 0 / 0 | — | Marcos e teto | `x_diferentes.jsonl:20` |
+| col522 05/12 | 0 / 14,94 → 0 / 0 | — | Marcos e teto | `x_diferentes.jsonl:21` |
+| col522 06/12 | 0 / 14,71 → 0 / 0,05 | 0,05 | Marcos e teto | `x_diferentes.jsonl:22` |
+| col522 07/12 | 0 / 14,62 → 0 / 0 | — | Marcos e teto | `x_diferentes.jsonl:23` |
+| col522 08/12 | 0 / 14,92 → 0 / 1,86 | 1,86 | Marcos e teto | `x_diferentes.jsonl:24` |
+| col522 09/12 | 0 / 14,85 → 0 / 0 | — | Marcos e teto | `x_diferentes.jsonl:25` |
+| col601 22/11 | 0 / 0 → 84,73 / 0 | 84,73 | Véspera e teto | `x_diferentes.jsonl:26` |
+| col788 24/11 | 0 / 0 → 16,82 / 0 | 16,82 | Teto primeiro | `x_diferentes.jsonl:27` |
+| col788 27/11 | 0 / 0 → 42,91 / 0 | 42,91 | Marcos e teto | `x_diferentes.jsonl:28` |
+| col788 29/11 | 0 / 0 → 8,61 / 0 | 8,61 | Teto primeiro | `x_diferentes.jsonl:29` |
+| col857 28/11 | 0 / 0 → 236,72 / 0 | 236,72 | Véspera e teto | `x_diferentes.jsonl:30` |
+| col860 06/12 | 0 / 0 → 0,07 / 0 | 0,07 | Marcos e teto | `x_diferentes.jsonl:31` |
+| col860 08/12 | 0 / 0 → 0,59 / 0 | 0,59 | Marcos e teto | `x_diferentes.jsonl:32` |
+| col865 21/11 | 0 / 10,93 → 0 / 0,63 | 0,63 | Teto primeiro | `x_diferentes.jsonl:33` |
+| col865 06/12 | 0 / 60,85 → 0 / 0,85 | 0,85 | Teto primeiro | `x_diferentes.jsonl:34` |
+| col868 22/11 | 0 / 0 → 9,22 / 0 | 9,22 | Marcos e teto | `x_diferentes.jsonl:35` |
+| col868 28/11 | 0 / 0 → 12,33 / 0 | 12,33 | Marcos e teto | `x_diferentes.jsonl:36` |
+| col87 21/11 | 0 / 41,19 → 0 / 0 | — | Teto primeiro | `x_diferentes.jsonl:37` |
+| col87 23/11 | 0 / 38,04 → 0 / 0 | — | Teto primeiro | `x_diferentes.jsonl:38` |
+| col87 24/11 | 0 / 45,72 → 0 / 0 | — | Teto primeiro | `x_diferentes.jsonl:39` |
+| col87 26/11 | 0 / 52,70 → 0 / 0 | — | Teto primeiro | `x_diferentes.jsonl:40` |
+| col87 28/11 | 0 / 55,80 → 0 / 0 | — | Teto primeiro | `x_diferentes.jsonl:41` |
+| col87 30/11 | 0 / 54,91 → 0 / 0 | — | Teto primeiro | `x_diferentes.jsonl:42` |
+| col87 01/12 | 0 / 66,09 → 0 / 0 | — | Teto primeiro | `x_diferentes.jsonl:43` |
+| col87 02/12 | 34,25 / 179,91 → 23,05 / 121,10 | 144,15 | Teto primeiro | `x_diferentes.jsonl:44` |
+| col87 04/12 | 0 / 80,10 → 0 / 10,10 | 10,10 | Teto primeiro | `x_diferentes.jsonl:45` |
+| col87 05/12 | 0 / 109,06 → 0 / 39,06 | 39,06 | Teto primeiro | `x_diferentes.jsonl:46` |
+| col87 07/12 | 0 / 65,21 → 0 / 0 | — | Teto primeiro | `x_diferentes.jsonl:47` |
+| col87 09/12 | 0 / 58,22 → 0 / 0 | — | Teto primeiro | `x_diferentes.jsonl:48` |
+| col922 24/11 | 0 / 0 → 237,43 / 0 | 237,43 | Marcos e teto | `x_diferentes.jsonl:49` |
+| col952 07/12 | 0 / 292,48 → 0 / 352,48 | 352,48 | Teto primeiro | `x_diferentes.jsonl:50` |
+| col983 04/12 | 0 / 0 → 0,77 / 0 | 0,77 | Teto primeiro | `x_diferentes.jsonl:51` |
+
+### Memória de cálculo dos padrões mais discriminantes
+
+- **col218, 21/11 e 30/11.** O caso histórico no código documenta escala `21:00–05:00` em outubro. Para os dois dias pedidos, cadastro e batidas [nao verificado]. **Se** o previsto líquido fosse 480 min, `480 − 321,78 = 158,22` e `480 − 328,99 = 151,01` seriam os máximos trabalhados admitidos pelos resultados, à precisão do anexo. Pela L-084, se ambas as pontas reconhecidas estiverem a mais de 180 min dos seus marcos, o dia vale **0 / 0**. Se só a entrada estiver distante e ela for reconhecida como início, o atraso pode ultrapassar 180 min e ainda fica sujeito ao teto. A guarda de volta da pausa ou de entrada longe em dia sem marcos de pausa também pode retirar o marco de entrada. Com marcos, previsto e pontualidade bruta fixos, tirar só 60 ou 70 min do trabalhado elevaria o teto em até 60 ou 70 min. Essa hipótese isolada fica aquém dos dois saltos. A antecipação de col218 é **0 → 0** nos dois dias. `x_diferentes.jsonl:3–4`, `app/ponto/tests/test_filtro_do_marco_pelo_dia_da_jornada.py:7`, `app/docs/LEIS.md:111,116`, `app/ponto/motor_calculo_v2.py:2335–2338,2362–2399,2507–2537`.
+- **col87, 12 dias.** Há um caso histórico de `10:00–18:20` com 70 min por duração. Nos dias do anexo, cadastro, batidas e pausa gozadas [nao verificado]. Se só o previsto cai 70 min, o trabalhado e as pontas brutas ficam iguais e o teto limita os resultados, os nove valores anteriores abaixo de 70 vão a zero. Em 04/12, `80,10 − 70 = 10,10`. Em 05/12, `109,06 − 70 = 39,06`. Em 02/12, a soma cai de `214,16` para `144,15`. Ratear `214,16 − 70 = 144,16` na proporção dos dois valores anteriores publicados dá aproximadamente **23,06 / 121,10**, contra **23,05 / 121,10** no anexo. A diferença de um centésimo fica [nao verificado] sem os valores por período. `x_diferentes.jsonl:37–48`, `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:44–49,76–89`, `app/ponto/motor_calculo_v2.py:1348–1358`.
+- **col363, col952 e col865.** Com bruto suficiente e teto ativo nos dois lados, reduzir só o trabalhado em 60 min reproduz `148,33 + 60 = 208,33` e `292,48 + 60 = 352,48`. Reduzir só o previsto em 60 reproduz `60,85 − 60 = 0,85` para col865 em 06/12. Essas contas determinam o movimento necessário no teto sob as hipóteses. A pausa, o previsto e as batidas efetivos estão [nao verificado]. `x_diferentes.jsonl:6,34,50`, `app/ponto/motor_calculo_v2.py:1332–1358`.
+- **col522 e os valores abaixo de 10 min.** São 17 quedas de antecipação de col522, com dez zeros e sete resíduos de **0,05 a 5,46 min**. Se todos os valores anteriores fossem o próprio teto e a única mudança fosse tirar 15 min do previsto, os 17 zerariam. Para os sete resíduos, essa hipótese precisa de outro insumo. No conjunto, 15 linhas têm valor positivo posterior inferior a 10 min. Na via que escreve `:2599`, uma ponta bruta precisa superar 10 min. Abono parcial e teto podem deixar valores menores. Qual redução ocorreu em cada linha está [nao verificado]. `x_diferentes.jsonl:8–25,29,31–35,51`, `app/ponto/motor_calculo_v2.py:60,1297–1318,1332–1358,2395–2399,2597–2606`.
+
+Para fechar a atribuição, o recorte mínimo por dia e por árvore é o vínculo e o DNA que decidiram o previsto, as batidas com segundos e o papel de cada uma, o dia do turno, os marcos usados, a pausa aplicada, o trabalhado com os minutos fora da janela, o abono e as duas pontas antes e depois do teto. Com esses campos é possível calcular o valor pela regra e isolar as mudanças de marcos, de previsto e de trabalhado sobre os mesmos insumos. `app/docs/LEIS.md:122,136`, `app/escala/utils.py:2340–2372`, `app/ponto/motor_calculo_v2.py:1297–1358,2151–2177,2362–2399,2441–2443`.
+
+## 10/12 18:19 · sessao be6d73a81925 · - · - · origem=Ronald (tmux)
+
+A cópia permite localizar os mecanismos do diff. A pré-assinalação muda o previsto e o trabalhado que alimentam o teto da L-093. A mudança de data troca a referência civil pelo dia do turno na consulta de marcos, na entrada, na volta da pausa e na saída. `app/escala/utils.py:2353–2372`, `app/ponto/motor_calculo_v2.py:1332–1358`, `:2441–2443`, `:2481–2484`, `:2507–2509`, `:2577–2593`, `:3201–3205`, `:3671–3675`.
+
+O recorte traz 21 linhas com `nao_cruza` preenchido no depois e 30 vazias. O vínculo e as datas civis coincidentes das 21 ajudam a priorizar a investigação pelo teto. Horários, marcos, pausas, abatimentos e identidade dos períodos antes/depois estão `[nao verificado]`. O arquivo da sonda indicado está `[nao verificado]`.
+
+As 12 linhas de col87 são compatíveis com uma redução de 70 min no teto, com 0,01 min de diferença no total proporcional de 02/12. As linhas de col363 e col952 sobem 60 min e a de col865 em 06/12 cai 60 min. São assinaturas compatíveis com alteração do previsto ou do trabalhado. A atribuição pelo cadastro e pelas batidas permanece `[nao verificado]`. `x_diferentes.jsonl:6`, `:34`, `:37–48`, `:50`, `app/ponto/motor_calculo_v2.py:1332–1358`.
+
+O histórico da cópia registra a hipótese MOTOR-LE-O-TURNO para as mesmas datas de col218, col601 e col857, em uma apuração anterior. Também registra o escopo posterior da mudança de pontualidade dentro de INTERVALO. O nexo de cada número da c36 continua `[nao verificado]`. `app/docs/RELATO.md:2–4`, `:695–696`, `app/docs/PROMPTS.md:3669`, `app/core/tests/test_medida_turno_do_par.py:31–32`.
+
+Os 321,78 e 328,99 min de col218 exigem, caso o teto tenha previsto disponível, um déficit de pelo menos esses valores dentro da precisão de arredondamento. A L-084 admite uma ponta distante e zera com ambas acima de 180 min. Sem marcos e batidas, o valor devido e seu dono ficam `[nao verificado]`. `x_diferentes.jsonl:3–4`, `app/docs/LEIS.md:111`, `:116`, `:122`, `:136`, `app/ponto/motor_calculo_v2.py:2322–2338`, `:2359–2399`.
+
+## 10/12 18:19 · sessao bd3ca1686e53 · - · - · origem=Ronald (tmux)
+
+Os dados sustentam 51 diferenças, com 0 atribuições individuais confirmadas a (a) ou (b) e 51 memórias pendentes. A classificação operacional é (c) SUSPEITO por insuficiência de evidência, com causa e número esperado [nao verificado]. O anexo numerado por linha permite citar cada saída. O detalhe colado contém totais, datas civis e vínculo parcial, sem períodos, marcos, batidas, pausas, totais usados no teto ou abonos. A reconstrução por esses insumos é exigida pela L-110. `app/docs/LEIS.md:136`.
+
+- O teto existente recebe dois insumos alterados no diff. O previsto líquido usa a pausa por duração quando a flag é `False`, ou a janela cadastrada. A nova apuração desconta a pausa efetiva em 12x36 e Comercial. A L-093 limita ao `max(0, P − T)` e rateia. Descontar a mesma duração em `P` e `T` preserva o teto. Só diminuir `P` pode reduzir a incidência, só diminuir `T` pode aumentá-la. `app/escala/utils.py:2353`, `app/ponto/motor_calculo_v2.py:2117`, `app/ponto/motor_calculo_v2.py:3186`, `app/ponto/motor_calculo_v2.py:3658`, `app/ponto/motor_calculo_v2.py:1332`.
+- A outra mudança na pontualidade troca a data civil pelo dia do turno para consultar marcos, datar a entrada, reconhecer a volta e datar a saída. O histórico atribui esses hunks à própria INTERVALO, embora o caso de teste esteja no arquivo de RAMO2-B. O controle do teste usa ambas as batidas civis no mesmo dia do turno e produz `(20,20)`. Os 21 `nao_cruza` do recorte mostram essa igualdade de datas, sem horários, e as 30 listas vazias deixam a geometria [nao verificado]. `app/ponto/motor_calculo_v2.py:2441`, `app/ponto/motor_calculo_v2.py:2481`, `app/ponto/motor_calculo_v2.py:2507`, `app/ponto/motor_calculo_v2.py:2577`, `app/docs/PROMPTS.md:3669`, `app/docs/RELATO.md:4`, `app/ponto/tests/test_ramo2b_turno_que_cruza.py:432`, `app/ponto/tests/test_ramo2b_turno_que_cruza.py:446`.
+- O caminho de releitura também muda o trabalhado usado no teto para os dias carimbados. A identidade do leitor empregado pela sonda está [nao verificado]. `app/ponto/calculador/alimentacao.py:173`, `app/ponto/calculador/alimentacao.py:525`, `app/ponto/calculador/alimentacao.py:552`, `app/ponto/calculador/alimentacao.py:608`, `app/ponto/calculador/regras.py:959`.
+- `col218` tem casos históricos com 21–05 sem marcos de pausa em 15/10 e turno 21–05 em 14/11. Para as datas solicitadas, só se pode calcular condicionalmente. No cenário de uma ponta com E≈02:21:46,8 ou ≈02:28:59,4 D+1 e marco de 21:00 D, os brutos equivalem a 321,78 e 328,99. A guarda T8 retira o marco de entrada se o par não traz marcos de pausa e a entrada efetiva está ≥180 min do início. Com pontas válidas, a L-084 aceita uma ponta afastada e recusa duas superiores a 180 min. A L-093 exige teto pelo menos tão alto quanto os agregados publicados. A hipótese isolada de reduzir `T` em 60/70 com `P` e bruto fixos não explica os saltos. `app/ponto/tests/test_filtro_do_marco_pelo_dia_da_jornada.py:7`, `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:206`, `app/ponto/motor_calculo_v2.py:2512`, `app/ponto/motor_calculo_v2.py:2335`, `app/ponto/motor_calculo_v2.py:1350`.
+- Os −70 de `col87` e +60 de `col363`/`col952` são compatíveis com uma mudança de teto nesses valores sob hipótese de bruto suficiente e saturação nos dois lados. Há evidência histórica de um contrato 10–18h20 com 70 min de duração para `col87` em outra data. Os dados das datas pedidas e as duas memórias de cálculo seguem [nao verificado]. `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:44`, `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:76`, `app/ponto/motor_calculo_v2.py:1348`.
+
+## 10/12 18:19 · sessao 691014c36697 · - · - · origem=Ronald (tmux)
+
+Os 51 registros mostram que a pontualidade mudou. As batidas, os marcos, o previsto e o trabalhado de cada dia permanecem [nao verificado]. Assim, há **0 casos (a) comprovados, 0 casos (b) comprovados e 51 casos (c) pendentes de atribuição**, sem erro de cálculo demonstrado. A L-110 exige aplicar a regra ao cadastro e às batidas. `app/docs/LEIS.md:136`
+
+- **Via contratual.** O previsto passa a descontar a duração declarada quando `intervalo_indenizavel=False`. O trabalhado pode descontar a pausa pré-assinalada pelo vínculo do dia. A diferença entre os dois efeitos passa pelo teto de pontualidade. `app/escala/utils.py:2353`, `app/ponto/motor_calculo_v2.py:2117`, `app/ponto/motor_calculo_v2.py:3198`, `app/ponto/motor_calculo_v2.py:3670`, `app/ponto/motor_calculo_v2.py:1348`
+- **Via da pontualidade.** A integração troca a data civil pela data do turno na seleção de marcos, na entrada prevista, na avaliação da volta da pausa e na saída prevista. O aval identifica essa mudança como intervenção da própria obra em pontualidade Comercial/12x36. A associação a outra obra é [nao verificado]. `app/ponto/motor_calculo_v2.py:2441`, `app/ponto/motor_calculo_v2.py:2481`, `app/ponto/motor_calculo_v2.py:2507`, `app/ponto/motor_calculo_v2.py:2578`, `app/docs/PROMPTS.md:3669`
+- **Col218.** O relato associa os dois dias historicamente a um turno de véspera. A sonda fornecida registrou atrasos de 321,78 e 328,99 min, ambos com antecipação zero. O valor esperado permanece [nao verificado]. A L-084 permite cobrar uma única ponta distante e zera ambas se ambas estiverem mais de 180 min afastadas. Uma saída tardia também pode ter antecipação zero. A L-093 ainda limita a cobrança pelo déficit real do dia. `app/docs/RELATO.md:696`, `app/docs/LEIS.md:116`, `app/ponto/motor_calculo_v2.py:2362`, `app/ponto/motor_calculo_v2.py:1348`
+- **Col87.** O precedente de 30/08 tem duração de 70 min. No recorte, o teto cair 70 min com o trabalhado mantido é compatível com os zeros, com `80,10−70=10,10`, com `109,06−70=39,06` e com a redução conjunta de 70,01 min em 02/12, que preserva aproximadamente a proporção das duas pontas. A permanência do cadastro e as batidas das datas medidas ficam [nao verificado]. `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:44`, `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:76`, `app/ponto/motor_calculo_v2.py:1348`
 
 ## 10/12 18:18 · sessao d5948b518aeb · TOLERANCIA-SEM-LEITOR · construtor · origem=Code
 
@@ -285,84 +530,4 @@ OBRA: ATELA-PERGUNTA-PROPRIA-SEM-PAR
 - `padrao=selo` é termo aceito. Os 43 dias históricos têm distribuição 17/11/3/12. Contagens por motivo de `lei falta` nessa população ficam [nao verificado]. [PLANO-PADROES.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/docs/PLANO-PADROES.md:53) [GRADE-MESTRA.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/docs/GRADE-MESTRA.md:303)
 - Localizei o Ruff 0.17.4 em cache para execução offline e informei ao construtor o caminho. Django real não foi localizado. A configuração de CI aponta para PostgreSQL e cria diretórios temporários, de modo que a suíte Django fica [nao verificado]. [ci.py](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/config/settings/ci.py:8) [nao verificado]
 
-## 10/12 17:48 · sessao 68c83651ec7d · - · - · origem=Ronald (tmux)
-
-O carregador pode projetar as identidades e os instantes de `Batida`, converter com `timezone.localtime` e aplicar a retratação pelo fato de origem. A célula prevalece pelo DNA congelado. A geradora só responde dentro da vigência e uma geradora inválida deixa o dia sem vínculo. O fallback aritmético parte do cadastro vigente quando falta célula. `ponto/models.py:25-32`, `ponto/models.py:67-70`, `escala/models.py:1692-1713`, `escala/alimentacao.py:281-298`, `../CLAUDE.md:123-130`.
-
-O DNA do gerador congela modo, jornada e marcos, inclusive a segunda pausa, mas a duração e a flag de indenização históricas exigem evidência adicional. Para o fallback, a foto de `FolgaDia` prevalece sobre a âncora no mês e um override por dia da semana substitui as pausas do template. `ponto/management/commands/gerar_celulas.py:88-113`, `escala/models.py:298-307`, `escala/models.py:1282-1321`.
-
-A aplicação convencional vigente segue o regime da empresa e a precedência da praça. O empate no nível mais específico usa piso legal e gera contador. `colaboradores/models.py:146-157`, `core/models.py:119-125`, `core/regua_cct.py:253-275`.
-
-Django executável e Ruff ficaram [nao verificado]. A relação nominal completa dos 43 e a contagem de `lei falta` em produção permanecem [nao verificado].
-
-## 10/12 17:48 · sessao e4965a7f7a24 · - · - · origem=Ronald (tmux)
-
-- **Madrugada.** L-085 leva a saída ao dia de início. O plantão 19h–07h vale 720 minutos e a folga seguinte vale zero. BUG-145 cobre a entrada faltante com véspera que cruza a meia-noite, sem turno fechado, e marca a mais de 90 minutos do início. O caso O195 preserva os segundos e atribui as marcas da madrugada à véspera. `docs/LEIS.md:117`, `docs/TICKETS.md:1007`, `ponto/tests/test_bateria_lavratura.py:501`, `ponto/tests/test_o195_dia_do_turno_por_envelope.py:113`.
-- **Pareamento.** L-087 decide pelo instante contra o marco. L-115 fecha na última marca após pausa fechada. Os gabaritos são 550 e 421 minutos, com 60 de pausa. A entrada solta sem pausa fechada mantém 480 minutos em aberto pelo BUG-144. `docs/LEIS.md:119`, `docs/LEIS.md:153`, `docs/TICKETS.md:1006`, `ponto/tests/test_bateria_lavratura.py:1324`.
-- **Vão.** L-084 preserva o trabalhado e sinaliza cadastro quando ambas as pontas distam mais de três horas. O corte V6 desloca o teto previsto+4 h para C9 e preserva os recortes por classe. A cauda 20h–00h04, com marco 23h55, vale 244 minutos, com HE automática zero e pendência na Gestão. A autorização geral do corte 8/14 h permanece [nao verificado]. `docs/LEIS.md:116`, `docs/PROMPTS.md:2852`, `docs/PROMPTS.md:3667`, `ponto/tests/test_e6_turno_nao_cresce_sem_fim.py:101`.
-- **Pausa e precisão.** Os casos literais 541/545 e 434 exigem medir pelas pontas no minuto civil e preservar os segundos nas marcas de entrada. O62 distingue duração cadastrada de dia fixo sem janela. O aval de 10/12 inclui o default 60 quando há pausa declarada por duração. `ponto/tests/test_bateria_lavratura.py:77`, `ponto/tests/test_bateria_lavratura.py:158`, `ponto/tests/test_r1_pausa_de_autoridade_mista.py:73`, `ponto/tests/test_realizado_do_dia_autoridade.py:100`, `ponto/tests/test_o62_pausa_sem_marco_no_dia.py:10`, `docs/PROMPTS.md:3651`.
-- **Contagem.** A classificação histórica é 17/11/3/12. Os 12 são atribuídos ao col252 e à L-032. A contagem de `lei falta` por classe em produção permanece [nao verificado]. `docs/GRADE-MESTRA.md:303`, `docs/RELATO-ARQUIVO.md:45488`.
-
-## 10/12 17:44 · sessao dc862e33f523 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-Entreguei a cura e a mensagem de commit proposta com `LEI-AKITA` e `OBRA` no [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md). [nao verificado]
-
-- **Casos 1 e 2 — integração.** Reproduzi os dois erros em `c98970c44`. Os 10 testes da escala passaram com as fontes da main `3a19d37ec` em memória. O dublê intermitente agora atende ao contrato de `pausas_do_dia`, com os corpos dos testes idênticos aos da main por AST. [Classificação e cura](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:7)
-- **Caso 3 — base da main por comparação de código.** O teste e o caminho de reavaliação e fechamento coincidem nas árvores comparadas. A importação do Django bloqueou a execução do teste de feriado e dos demais módulos que dependem dele. O vermelho na main pura fica [nao verificado]. [Evidência do feriado](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:11) [nao verificado]
-- **Verificações locais.** Passaram 51 testes C.1, 43 da catraca e 10 do contrato de data, todos com `rc=0`. O Ruff 0.17.4 também passou com `rc=0`. A versão fixada 0.16.4 fica [nao verificado]. [Resultados](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:22) [nao verificado]
-
-**Mutantes.** Retirei isoladamente `pausas_do_dia`, cada um dos dois predicados do motor e `intervalo_indenizavel=True`. Cada remoção deu `rc=1` nos dois casos. Ao retirar a reserva das batidas fixas, os asserts originais falharam com entrada e saída invertidas. A certificação do Code e do opus fica [nao verificado]. [RED e mutantes](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:35)
-
-## 10/12 17:35 · sessao 367138a76135 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-A integração em três vias da main `3a19d37ec` foi aplicada aos arquivos permitidos da cópia. Os quatro conflitos do anexo estão resolvidos. **PEDE !** O merge Git e o commit ficam com a sessão que pode escrever os metadados Git e integrar `.claude/`, `bin/disjuntor.py` e os três selos protegidos. A base da cópia segue em `3b1f4a4e9`, conforme as restrições do brief. [CLAUDE.md:224](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/CLAUDE.md:224) · [test_acorda.sh:764](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/bin/tests/test_acorda.sh:764) · [test_b3_solta_sozinho.sh:13](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/bin/tests/test_b3_solta_sozinho.sh:13) · [test_rc_sem_colher.sh:3](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/bin/tests/test_rc_sem_colher.sh:3)
-
-### Resolução dos conflitos
-
-- **`materializacao.py`** — A main define os pares `(instante, pergunta)` e o dia do turno de cada plantio. A obra mantém K6 antes de F6 e reutiliza o memo da guarda no plantio simples e nas duas metades do intervalo. [materializacao.py:931](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/chamados/services/materializacao.py:931) · [materializacao.py:1036](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/chamados/services/materializacao.py:1036) · [materializacao.py:1061](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/chamados/services/materializacao.py:1061)
-- **`test_bug_par_projetado.py`** — O dublê encaminha `data_turno` da main e `memo` da obra. A recusa usa a mensagem da guarda e o teste continua exigindo a reversão do par inteiro. [test_bug_par_projetado.py:724](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/chamados/tests/test_bug_par_projetado.py:724) [nao verificado]
-- **`test_bug_par_sem_banco.py`** — A fixture da obra conserva a janela e a guarda reais. Os slots da main alimentam o teste que exige K6 primeiro e F6 no plantio. [test_bug_par_sem_banco.py:146](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/chamados/tests/test_bug_par_sem_banco.py:146) [nao verificado]
-- **`janelas.py`** — A main define os dois dias consultados. A obra define o veto pelo corte da empresa, `GUARDA_COMPETENCIA` e TXT vigente, com memo por competência. [janelas.py:87](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/janelas.py:87) · [fechamento.py:1909](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/services/fechamento.py:1909)
-
-Na revisão dos auto-merges, conferi a testemunha no fio, a âncora do passivo, o dia do evento no escritor de batida e o recálculo na aprovação de justificativas. A main termina em `0078`, portanto a migração da obra fica em `0079`, com a dependência existente. [fio.py:362](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/chamados/services/fio.py:362) · [passivo_validado.py:105](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/chamados/services/passivo_validado.py:105) · [registro_batida.py:208](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/registro_batida.py:208) · [views.py:1919](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/views.py:1919) · [0079_fechamentomensal_projecao_lavrada.py:5](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/migrations/0079_fechamentomensal_projecao_lavrada.py:5)
-
-### Sombra
-
-**PEDE !** A execução cabe à sessão operadora porque usa Docker, o banco lateral e os diretórios de montagem e saída. O lançador arquiva a main pelo hash fixo, prepara `app/logs` e `app/media`, usa a cópia integrada no lado `novo` e mantém a trava nas duas rodadas. Cada sonda grava seu próprio rc. Na simulação, o wrapper voltou zero sem JSON e o lançador gravou `c21.rc=1`. [folha_c21_sessao.sh:56](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/scripts/folha_c21_sessao.sh:56) · [folha_c21_sessao.sh:66](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/scripts/folha_c21_sessao.sh:66) · [folha_c21_sessao.sh:98](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/scripts/folha_c21_sessao.sh:98)
-
-```bash
-COPIA=/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708
-bash "$COPIA/app/scripts/folha_c21_sessao.sh" \
-  /home/ronald/saas-hasner "$COPIA"
-```
-
-A sonda exige `sombra_db/sombra`, schema `juliani`. Ela aplica `0079` na mesma transação PostgreSQL da medição e confere que o catálogo ganhou exatamente a coluna e o registro esperados. O rollback desfaz ambos por serem escritas transacionais. No sucesso ele é explícito. Na exceção ele ocorre na saída do `atomic`. A sonda relê o catálogo após a transação, e a sessão compara os catálogos antes e depois por uma conexão independente. `--conferir` exige `diverge=0` no carimbo nas duas pontas. A igualdade do catálogo comprova o retorno ao retrato inicial da sombra. A comparação fresca com o catálogo de prod segue [nao verificado]. [folha_c20_custo_e_diff.py:232](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/scripts/folha_c20_custo_e_diff.py:232) · [folha_c20_custo_e_diff.py:256](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/scripts/folha_c20_custo_e_diff.py:256) · [folha_c21_sessao.sh:19](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/scripts/folha_c21_sessao.sh:19) · [sombra.sh:542](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/bin/sombra.sh:542)
-
-### Testes e RED-CERTO [nao verificado]
-
-A bateria abaixo passou com **198 testes**. A varredura por módulo da obra e da integração teve **722 testes em 57 módulos verdes**. Outros 67 módulos ficaram limitados por Django ou freezegun e três por Node. Ruff 0.17.4 e compilação em memória passaram nos **130 arquivos Python tocados**. [test_folha_online_defasagem.py:5](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_folha_online_defasagem.py:5) · [test_flip_auto.py:1](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_flip_auto.py:1) · [test_smoke_feriado_encerramento.py:125](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/core/tests/test_smoke_feriado_encerramento.py:125) · [ruff.toml:1](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ruff.toml:1) [nao verificado]
-
-```bash
-cd /home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest \
-  ponto.tests.test_folha_online_defasagem_{c10,c13,c14,c18,c21,c3_sem_banco,c5_sem_banco,c7} \
-  ponto.tests.test_cadastro_futuro_{sem_banco,c3} \
-  chamados.tests.test_{bug_par_sem_banco,dia_batida_c1,e4c_f8_competencia_guardada_do_dia} \
-  ponto.tests.test_{dia_batida_c1,dia_batida_leitores_c4,dia_batida_leitores_c10,justificativa_entrada_c13}
-```
-
-- **Overnight.** Restringir o laço ao dia local ou ao dia do turno matou, por asserção, o subcaso em que só a outra competência estava guardada. [test_folha_online_defasagem_c7.py:190](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_folha_online_defasagem_c7.py:190)
-- **Snapshot.** Trocar `.values(*campos)` por `.values()` reintroduziu `projecao_lavrada` no retrato comum e matou o teste por diferença no conteúdo. [test_folha_online_defasagem_c21.py:13](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_folha_online_defasagem_c21.py:13) [nao verificado]
-- **Migração temporária.** Remover `aplicar_migracao_temporaria()` matou os dois subcasos pela falta da coluna e do registro durante a medição. Remover `transaction.set_rollback(True)` matou o subcaso de sucesso pela divergência após a saída da transação. [test_folha_online_defasagem_c21.py:26](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/ponto/tests/test_folha_online_defasagem_c21.py:26)
-
-**PEDE ! R6.** `N`, segundos, ms/colab, DIFF real, hash real de setembro, rollback no PostgreSQL da sombra e efeitos sobre sequências seguem [nao verificado]. A sessão coleta `C20 CUSTO template`. A certificação do RED-CERTO fica com o Code e o opus verificador. [cadastro_tipo.py:313](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/escala/services/cadastro_tipo.py:313) · [folha_c20_custo_e_diff.py:191](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210708/app/scripts/folha_c20_custo_e_diff.py:191)
-
-## 10/12 17:20 · sessao 58381b63f4e2 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-A catraca mediu **54 derivações** na integração em memória, ante **70** na c33 e **55** na main. O relato traz as baixas de cada lado, a conferência dos três auto-merges e o patch da catraca pronto para aplicar. [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:9)
-
-Passaram em memória os **43 testes da catraca**, os **10 do contrato civil** e os recortes registrados no relato. O Ruff passou nos **89 Python** alterados pela integração e na sonda. O mutante que repõe a data civil da entrada no ramo que não cruza derrubou o teste existente: a antecipação passou de **0 para 1.405 min**. A suíte Django completa fica [nao verificado]. [Testes e RED](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:77) [nao verificado]
-
-**PEDE ! para o merge e o commit**, porque o merge literal alcança `.claude/skills/infra-operacional/SKILL.md:14` e escreve metadados Git fora das raízes autorizadas. **PEDE ! para instalar a sonda em `logs/sombra/` pela sessão**, pois o destino é ignorado. A origem está em `bin/`, e o relato traz os comandos em ordem. O efeito na frota e a existência de um cadastro real nessa condição ficam **[nao verificado]**. [Bloqueios e comandos](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:3) · [Sonda](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/bin/intervalo_c35_efeito_2599.py:1)
-
-_11422 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11427 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
