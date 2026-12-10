@@ -1,3 +1,5 @@
+PAREI: ! TOLERANCIA-SEM-LEITOR c3 motor :2255 :2296 :3601 :3859 | espera Ronald -- (19:12) aval 0712-1445 libera so os consumidores de TOLERANCIA_*; cura do grupo 12 precisa passar dia_jornada (:3601 :3859 -> assinatura :2255 -> leitura da celula :2296); logs/TOLERANCIA-SEM-LEITOR/construtor_c3/r.md
+PAREI: AVAL-CONFERIDO-NO-CENSO-0712-1345 nucleo DIVERGE | espera Ronald -- (19:12) confere_nucleo: merge sem conflito, mas 6 comportamentos fora do aval original (marco = 1o merge com OBRA ja acha cf96c8a8f; negativa sem aval da obra trava fila; cabecalho em bloco cercado vira exigivel; exige empatados e ilegiveis; dispensa antes do cabecalho recusada; citacao "aval nao confere" grava rc=1); logs/AVAL-CONFERIDO-NO-CENSO-0712-1345/confere_nucleo/r.md
 
 RESPONDIDA por TUDO-ANDA-1012-1745 (17:45; construtor_c18 em curso, oraculo R1 le a regra escrita e os casos da bateria): antes: PAREI: ORACULO-E6-43-DEFEITOS congelada (QUATRO-1012-1247 item 3) | espera Ronald -- (14:44) corte pedido na PERGUNTA DE DESENHO abaixo: o oraculo R1 passa a ler o que (regra escrita / casos da bateria) em vez do espelho? mapa do R1 independente entregue em logs/ORACULO-E6-43-DEFEITOS/mapa_oraculo_q4/r.md:1
 RESPONDIDA por CUSTO-E-2425-1550 item 2 (15:51): ! INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c29 PEDE ! :2425 (pontualidade compartilhada Comercial/12x36 le o dia civil; caso Comercial: dia civil 0 min de atraso, dia do turno exige 40) | espera Ronald -- (15:38) linha nova fora do V3 e da RESPOSTAS-1012-1537; c30 segue com o resto
@@ -1358,6 +1360,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 19:06 colhido PAR-PELO-TURNO construtor_c27/r.rc (19:01 rc=0): 3 expectativas (BOB fora_janela 90, O280 par 18:30, feriado 7,5 h) na wt sem commit; run local com import Django [nao verificado] -> commit na wt + inteira_c27
 - 19:06 colhido TOLERANCIA-SEM-LEITOR triagem_c2/r.rc (19:02 rc=0): a=14 b=1 c=49 grupos=16 -> construtor_c3 (Codex) cura os 14 grupos (c) na origem e ajusta os 14 (a)
 - 19:06 aval CONTRAPROVA-10-CASOS-V2-1012-1905 recebido; DESPACHO CONTRAPROVA-10-CASOS-V2-1012-1905: conferencia do aval + sonda da memoria diaria -> Codex leitura contraprova_v2_c2 | sonda roda pela sessao (bin/sonda_leitura.sh) | xlsx montado depois
+- 19:07 colhido INVENTARIO-PELA-REGRA contraprova_v2_c2/r.rc (19:06 rc=0): RESUMO DIVERGE so porque logs/ nao existe na copia do Codex (nao versionado); vivo tem os 2 insumos (ls 19:04) -> contraprova_v2_c3 com o vivo anexado, sem executar antes de CONFERE
+- 19:09 colhido INTERVALO-PRE-ASSINALADO-CONTRATO classifica_c38/r.rc (19:07 rc=0): A=40 B=2 (col218 x 21/11 volta da pausa vira entrada atrasada) C=3 (col1031 x 27/11, col416 x 22/11 ponta de saida perdoada) D=6 (1 ambiguo col87 x 02/12; 5 por anexo truncado) -> construtor_c39 (B+C) e classifica_c39 (5 D, anexo menor)
+- 19:12 colhido TOLERANCIA-SEM-LEITOR construtor_c3/r.rc (19:07 rc=0): PAREI antes de editar -- grupo 12 exige motor :2255 :2296 :3601 :3859 (dia_jornada ate a leitura da celula), fora do aval 0712-1445
+- 19:12 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 confere_nucleo/r.rc (19:07 rc=0): DIVERGE itens=5 conflito=nenhum fora_do_aval=6 -> volta ao chat sem executar (aval NUCLEO)
+- 19:14 colhido ORACULO-E6-43-DEFEITOS construtor_c22/r.rc (19:09 rc=0): RED vermelho, cura, 3/3; vigia le realizado_do_dia -> inteira_c22
+- 19:11 colhido INTERVALO-PRE-ASSINALADO-CONTRATO classifica_c39/r.rc (19:10 rc=0): os 5 D truncados sao A=5; placar c38+c39 = A=45 B=2 C=3 D=1 (col87 x 02/12 E/E/S); B+C no construtor_c39
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
@@ -6657,6 +6665,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 19:10:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:dfe91bd829 (368 car., na trilha privada)
+
+**10/12 19:06:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:34e2052345 (2080 car., na trilha privada)
 
 **10/12 19:01:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0d455d4c21 (383 car., na trilha privada)
 
