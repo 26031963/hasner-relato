@@ -1141,6 +1141,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 15:19 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c11/r.rc (15:16 rc=0) -- vermelho bloqueia 7: BOB pela L-032 = 106 trab/101 fora/0 HE (teste congela 166), oraculo noturno prorrogado 480x390, duracao com 2 leitores de cadastro, 8 pontos O280 alterados, G03 perdeu o controle, commit/DIFF [nao verificado] -> construtor_c12 Codex (wt 092125, anexo o laudo; O280 por conta da regra ponto a ponto).
 - 15:23 colhido ORACULO-E6-43-DEFEITOS inteira_c15/r.rc (15:23 rc=1): Ran 19781 FAILED 2 = Fatia2RegistroTest (base) + core.tests.test_smoke_clique_ausencia_efeito atestado_como_falta, Chromium Fetch.fulfillRequest (classe FLAKE-SMOKE-CHROMIUM, 10 inteiras com a assinatura); o diff nao toca template/static/ausencia -> modulo isolado flake_c15 na mesma wt (precedente flake_c2).
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
+- 05:13 colhido DIA-DA-BATIDA-JUIZ-UNICO inteira_c16/r.rc (05:03 rc=1) -- mesma leitura da linha 05:08 (Bug86 de base), reenvia depois da cura c8
+- 05:13 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 construtor_i1/r.rc (05:07 rc=0): RESUMO verde, bin/rito.py + bin/tests/test_rito.sh, commit da23370 na wt; inteira_i1 na pista3 (job 1210051241_da233705)
+- 05:13 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 construtor_i3/r.rc (05:10 rc=0): RESUMO verde, selos de host pelo diff (8 arquivos bin/, fora da petrea), commit a8f40a3 na wt; inteira_i3 na pista3 (job 1210051241_a8f40a3f)
+- 05:13 PUXADA CONSTRUTOR-FORA-DA-VPS mapa_c1 (leitura, 6a chamada do teto, fora das vagas): mapa curto do aval 0352 item 2; vagas de construtor livres sem obra pronta: DIA/FOLHA esperam a cura do Bug86, PAR/INTERVALO/ATELA na pista, ORACULO lei, CADEIA por ATELA, ACORDA B3, CUSTO item 4 e B1 sao do opus
 - 05:08 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO inteira_c9/r.rc (05:03 rc=1) e colhido DIA-DA-BATIDA-JUIZ-UNICO inteira_c16/r.rc (05:03 rc=1): as duas FAILED 2 = Fatia2 (base permitida) + Bug86FolgaNaoPintaDeOkTest.test_MORDE_trabalho_com_veredito_concorde_continua_OK (test_a2_precedencia.py:241 'ok'!='sem_certidao'), vermelho de BASE fora da allowlist (main 06/12 passava; hipotese relogio solto, TRABALHO=09/12 ja passou). LEI-AKITA 6: PUXADA VERMELHO-DE-BASE-0612-2210 construtor_c8 -> vaga livre (pid 707424); c9 e c16 reenviam a inteira depois do pouso da cura.
 - 05:02 colhido CODEX-VOLTA-CHEIO-1012-0350 construtor_giro/r.rc (04:59 rc=1): bloqueia 1 = selo inteiro test_codex_n_vagas.sh ainda rodando (pid 335468); commit 9869d28de na wt-giro5-035600 (conf 5, TETO 5, selos sem literal 4); RED e mutante 5->4 vermelhos, acorda verde; vigia grava construtor_giro/verde_n_vagas.rc no fim do pid
 - 04:58 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 censo_c1/r.rc (04:55 rc=0): RESUMO achado, perguntas de lei 0; DECISOES: itens 1 e 3 -> Codex construtor em bin/ comum, item 4 e B1 -> opus (petrea)
@@ -6171,6 +6175,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 05:13:57 disjuntor (NEGOU MODELO)** -- agente principal -- Agent general-purpose -- alvo sha1:7a07b1d682 (45 car., na trilha privada)
 
 **10/12 04:55:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b7b11e3dc2 (435 car., na trilha privada)
 

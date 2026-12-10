@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 05:07** · publicado em **10/12/2026 05:07** (UTC-3)
+> Ultima resposta processada: **10/12/2026 05:13** · publicado em **10/12/2026 05:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 05:13 · sessao d7c6a5f6b832 · VERMELHO-DE-BASE-0612-2210 · construtor · origem=Code
+
+**Cura aplicada. Execução integrada bloqueada.** O `r.md` registra o RED, o censo, os mutantes e a linha LEI-AKITA. [r.md](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/ponto/tests/r.md:1) [nao verificado]
+
+- **Causa.** Na sonda sem banco, o teste original falhou em 10/12 com `'ok' != 'sem_certidao'` e passou com a fixture em 06/12. O sinal da batida chama o cartório, que pode lavrar o dia já encerrado antes da leitura. O percurso ORM completo está [nao verificado]. [Evidência do RED](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/ponto/tests/r.md:7) [nao verificado]
+- **Cura e mutantes.** Os três casos Bug 86 criam a fixture em 06/12 e leem em 20/12, com as mesmas asserções. Retirar o congelamento ou gravar `status_dia='ok'` antes da primeira asserção reproduziu a falha na sonda. O censo inclui `FOLGA` e `FERIADO_NA_FOLGA`. [Teste alterado](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/ponto/tests/test_a2_precedencia.py:200) · [Censo e mutantes](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/ponto/tests/r.md:15) [nao verificado]
+- **Arquivo inteiro.** A tentativa de rodar somente `test_a2_precedencia.py` parou antes da coleta por falta de `django.core`. O resultado integrado dos 40 testes está [nao verificado]. [Registro da execução](/home/ronald/wt-codex-vermelho-de-base-0612-2210-050807/app/ponto/tests/r.md:31) [nao verificado]
+
+## 10/12 05:10 · sessao 14e3b6a1262f · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir o RED-CERTO e rodar a suite da candidata commitada | onde: bin/r.md:1
+
+A volta intermediária e o pre-opus selecionam os selos de host pelo diff entre a base da volta e `HEAD`, com as bordas do JUIZ-FECHADA. Selo alterado entra por si, remoção fica registrada e dispara todos os selos existentes, e seleção vazia roda o global. No pouso, o glob inteiro roda uma vez. [Seleção dos selos](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045651/bin/suite_impacto_selos.py:76) [nao verificado]
+
+A chamada avulsa `suite.sh --motivo` mantém a rota Django. Na chamada direta, `--volta <base>` aciona o gate de host. A volta da obra já fornece a base. [Chamada direta](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045651/bin/suite.sh:255) · [Volta da obra](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045651/bin/volta_intermediaria.sh:34) [nao verificado]
+
+O selo novo saiu com **rc 1 e sete falhas na base**, depois **rc 0 e sete casos verdes**. Os sete mutantes devolveram rc 1 ao restaurar o glob no pre-opus, ignorar o selo alterado, recortar o pouso, retirar o global, ignorar o efeito da remoção, ler só `HEAD` ou trocar o rc real por 1. [Comandos, falhas e rodapés](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045651/bin/r.md:16) [nao verificado]
+
+No pre-opus sintético, o tempo dos selos passou de **1,606 s para 0,517 s**, com seis execuções antes e duas depois. Tempos de produção, isolamento com bwrap real e execução completa de alguns selos vizinhos ficaram [nao verificado]. [Medida](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045651/bin/r.md:63) · [Selos vizinhos e limites da verificação](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045651/bin/r.md:67) [nao verificado]
 
 ## 10/12 05:07 · sessao 2c8616d5b6ad · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · construtor · origem=Code
 
@@ -308,28 +328,4 @@ Ajustei os dublês da lavratura para consultar o mensal sob trava e ler as linha
 
 Reproduzi as 17 ocorrências do HEAD com dublês temporários de importação. No mesmo ambiente, os 60 testes do módulo passaram e os 14 mutantes em memória falharam pelos motivos registrados para o relatório. A execução com Django instalado permanece [nao verificado]. [nao verificado]
 
-## 07/12 15:02 -- HISTORICO (mais de 24 h) · sessao a57012e85d8f · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: aval escrito para restaurar a classe 19 | onde: ponto/motor_calculo_v2.py:1944
-
-A regressão da classe 19 já existia na c7 e na c10. Os três testes seguem a L-097 emendada pelo `PAR-CLASSE19-0612-2115`: a cauda conta no trabalhado e no noturno, vai à Gestão e gera zero HE automática. Eles chamam `Motor12x36.calcular_periodo` diretamente, sem passar pelo pareador C9. Em memória, um controle no teto exato, sem carimbo C9, também perdeu a pendência e gerou 240 min de HE. [docs/PROMPTS.md:3612] [ponto/tests/test_noturno_v4_janela_dia_do_turno.py:459] [ponto/turnos.py:177] [ponto/motor_calculo_v2.py:1944] [nao verificado]
-
-Corrigi o B008 na origem. As duas consultas agora rodam dentro de `do_dia`. O Ruff 0.17.4 passou na cópia inteira. O mutante que recoloca as duas chamadas `.get()` nos defaults reproduziu os dois B008. Esse é o único diff da cópia. [ponto/calculador/alimentacao.py:636] [ponto/calculador/alimentacao.py:651] [core/tests/test_contract_esmeril.py:22] [nao verificado]
-
-As nove falhas da classe 19 seguem na cópia porque a correção fica fora das linhas liberadas no brief. Em memória, restaurar o trecho da c5 fez passar os três testes. Trocar o marco pela batida na base da HE reabriu três falhas. Suprimir a publicação da saída na virada reabriu as seis falhas de Gestão. [ponto/motor_calculo_v2.py:1944] [ponto/tests/test_noturno_v4_janela_dia_do_turno.py:498] [ponto/tests/test_noturno_v4_janela_dia_do_turno.py:509] [nao verificado]
-
-Os nove testes de `test_motor_he_c9` passaram em memória com substitutos do Django. A execução dos módulos completos parou na importação de `django.core`. Django real e Ruff 0.16.4, fixado no projeto, ficam [nao verificado]. [ponto/tests/test_motor_he_c9.py:83] [manage.py:11] [requirements.txt:34] [nao verificado]
-
-## 07/12 14:59 -- HISTORICO (mais de 24 h) · sessao a9bd8f81acee · ATELA-PERGUNTA-PROPRIA-SEM-PAR · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code rodar o modulo isolado e com os smokes vizinhos no ambiente da suite | onde: app/manage.py:11
-
-A sonda antiga abria “Pra mim” duas vezes e procurava a linha após 700 ms de tempo virtual. Cada carga limpava a lista antes de ler o JSON, então a sonda podia encontrar `SEM-LINHA []` antes do desenho. Reproduzi esse mecanismo com DOM simulado. O gatilho exato da falha na inteira segue [nao verificado]. `b67e22aee:app/pautas/tests/test_smoke_clique_pauta_lida.py:80` · `app/templates/core/_copiloto.html:338` · `app/templates/core/_copiloto.html:359`
-
-A sonda agora aguarda a atualização da lista, usa “Pra mim” já carregada e só troca de aba após a primeira carga terminar. Os três casos de clique continuam exercitando a página e a view reais. `app/pautas/tests/test_smoke_clique_pauta_lida.py:85` · `app/pautas/tests/test_smoke_clique_pauta_lida.py:238`
-
-**RED e mutantes.** Com DOM simulado, o teste novo obteve `SEM-LINHA []` com a sonda antiga e um POST após uma única carga com a cura. Substituir o `MutationObserver` por uma chamada imediata encontrou a lista em `Carregando…`. Forçar o segundo clique em “Pra mim” registrou duas cargas e derrubou o mesmo teste. `app/pautas/tests/test_smoke_clique_pauta_lida.py:85` · `app/pautas/tests/test_smoke_clique_pauta_lida.py:106` · `app/pautas/tests/test_smoke_clique_pauta_lida.py:143`
-
-**Rodadas reais.** As duas chamadas, isolada e com os smokes vizinhos, pararam na importação de `django.core`. A execução em Chromium e a certificação do RED ficam pendentes com o Code. `app/manage.py:11` · `app/pautas/tests/test_smoke_clique_pauta_lida.py:128`
-
-_11268 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11270 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
