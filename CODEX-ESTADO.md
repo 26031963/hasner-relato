@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 15:36** · publicado em **10/12/2026 15:36** (UTC-3)
+> Ultima resposta processada: **10/12/2026 15:44** · publicado em **10/12/2026 15:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 15:44 · sessao 902224867f69 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+A c30 corrige o Comercial nas duas linhas autorizadas. Na sonda, o piso passou de **60 para 15 min de indenização**, e o limite avulso passou de **60 para 0 min de HE50**, tanto com dia explícito quanto pelo mapa do juiz. [Motor](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/motor_calculo_v2.py:3695) · [Relato e LEI-AKITA](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:1) [nao verificado]
+
+- **RED-CERTO do piso.** Na c29, a asserção falhou com `60 != 15`. O mutante que volta a passar `e` para `_intra_minima` reproduziu a falha nos dois subtestes. [Teste do piso](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_ramo2b_turno_que_cruza.py:359) [nao verificado]
+- **RED-CERTO do limite.** Na c29, a asserção falhou com `60 != 0` em HE50. O mutante que troca `dia_par` por `e` em `_limite_com_suprimido` reproduziu a falha nos dois subtestes. [Teste do limite](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_ramo2b_turno_que_cruza.py:368) [nao verificado]
+
+Os dois RED7 passaram em memória, com **746 + 295 min trabalhados, 0 HE e 0 indenização**, inclusive na lavratura do `DiaPago`. O teste do Partido `! 3420` saiu da suíte e ficou descrito na fatia **600 × 540**. [RED7 e controles](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:17) · [Fatia do Partido](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:22) [nao verificado]
+
+**PEDE ! 2425.** Ronald, você libera usar o dia do juiz para selecionar os marcos e ancorar a pontualidade compartilhada pelo Comercial e pelo 12x36 com escala? O teste segue com asserção ativa. Mediu **0 min de atraso** e exige **40**, com saída antecipada em zero. [Leitor dos marcos](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/motor_calculo_v2.py:2442) · [Asserção pendente](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/ponto/tests/test_ramo2b_turno_que_cruza.py:379) [nao verificado]
+
+HEAD em `806984830`, sem commit. Suíte Django, C9 com dobra na Gestão, banco de 244 min e certificação pelo Code e pelo opus [nao verificado]. [Escopo e retornos](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:20) · [Comandos](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-042825/app/r.md:32)
+
+## 10/12 15:42 · sessao ac9f35eeda6f · PAR-PELO-TURNO · construtor · origem=Code
+
+A guarda do 12x36 na c21 passou nos dois RED7 com **0 HE e 0 indenização**. A mudança ficou na guarda autorizada da c20, linha 3093. Sem commit. [motor_calculo_v2.py:3093](/home/ronald/wt-codex-par-pelo-turno-104635/app/ponto/motor_calculo_v2.py:3093) · [r.md:24](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:24) [nao verificado]
+
+- **RED-CERTO.** Na c20, as asserções falharam com 60 min no motor e 1 h no DiaPago. O mutante removeu `piso_sem_lastro` e restaurou `if duracao > 360:`. As duas falhas reapareceram pelos mesmos valores. [r.md:13](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:13)
+- **Controle.** O 12x36 com um único par e os casos de pausa na cauda mantiveram 60 min de indenização e 0 HE. A sonda local passou 23 testes com dublês. [r.md:8](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:8) · [r.md:19](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:19) [nao verificado]
+
+A suíte Django parou no import de `django.core`. Suíte oficial, certificação pelo Code e verificação pelo opus [nao verificado]. [r.md:20](/home/ronald/wt-codex-par-pelo-turno-104635/app/r.md:20) [nao verificado]
 
 ## 10/12 15:36 · sessao 085cc4299ae9 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -280,27 +302,4 @@ Os quatro REDs falharam na base pelo motivo esperado. Tanto a entrada offline da
 
 O P95 ficou sem medida porque o comando exige um banco de sombra e o brief veda acesso a banco. A rodada ampliada teve um erro por ausência de `django.db`. O commit ficou pendente pela vedação do brief e pelo Git somente leitura. A linha `LEI-AKITA` está pronta no relatório. A certificação segue com Code e opus [nao verificado]. [Pendências e corpo do commit](/home/ronald/wt-codex-dia-da-batida-juiz-unico-123551/app/r.md:15) [nao verificado]
 
-## 10/12 14:27 · sessao eeb93400266a · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · construtor · origem=Code
-
-Removi de `rito estado` as consultas SSH a `pista` e `pista3`. O subcomando continua gravando pendências e vagas no arquivo de prova. `rc_sem_colher.py --resumo` e a sondagem de vagas ficam fora da contagem do polling. A consulta direta `ssh pista estado` entra na contagem, que só reconhece o host literal `pista`. [bin/rito.py:111](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/bin/rito.py:111) · [bin/disjuntor.py:3459](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/bin/disjuntor.py:3459)
-
-- **RED na i4.** Os dois casos novos falharam. O AST encontrou o `ssh estado` e o SSH falso registrou `pista estado` e `pista3 estado`. [bin/tests/test_rito.sh:177](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/bin/tests/test_rito.sh:177)
-- **Mutante.** Recoloquei em `estado` a chamada `timeout -k 5 30 ssh -o BatchMode=yes pista estado`. Os dois casos voltaram a falhar. Após restaurar a cura, os **8 testes** passaram. [app/r.md:8](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/app/r.md:8) [nao verificado]
-
-O `HEAD` ficou na base exigida pela regra da cópia. A mensagem de commit com `OBRA` e `LEI-AKITA` está no relatório. A certificação do Code e do opus segue pendente [nao verificado]. [bin/codex_pergunta.sh:353](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/bin/codex_pergunta.sh:353) · [app/r.md:13](/home/ronald/wt-codex-custo-de-coordenacao-turnos-1012-0235-045650/app/r.md:13) [nao verificado]
-
-## 10/12 13:56 · sessao 07a4c37e9e8a · VERMELHO-DE-BASE-0612-2210 · leitura · origem=Code
-
-RESUMO: vermelho 1 | proximo: obter o traceback completo e o diff da f2c1 | onde: suite_f2c1.log:8189
-
-**1. Erro exato — [nao verificado].** O trecho raspado traz o cabeçalho `FAIL: test_salvar_atestado_como_falta_atualiza_efeito_chips_e_painel`. A linha 176 informada no pedido é a chamada a `_salva_pelo_painel`. Dentro dela, o teste verifica os GETs, o POST `204` com toast de sucesso, a gravação como `falta` e a resposta do Chromium. As asserções de efeito, chips e painel vêm depois que o helper retorna. A mensagem e a asserção que falhou ficaram fora do trecho fornecido. `suite_f2c1.log:8189`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:119`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:138`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:165`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:176`.
-
-**2. Diff ou base — causa da f2c1 [nao verificado].** A cura registrada propõe uma entrada versionada para o contrato de nomes que o `Fatia2RegistroTest` ainda procura no `RELATO.md` nesta cópia. O smoke lê as rotas de lista, edição e painel de ausências, além do JavaScript que dispara a recarga. São caminhos distintos no código inspecionado. A lista de arquivos efetivamente alterados no SHA `e4dd97e6` e a sobreposição com o smoke ficam [nao verificado]: a cópia veio sem histórico Git e o material fornecido não inclui o diff. `app/docs/RELATO.md:1179`, `app/docs/RELATO.md:1181`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:255`, `app/ponto/urls.py:53`, `app/ponto/urls.py:72`, `app/ponto/urls.py:78`, `app/templates/ponto/ausencias.html:261`.
-
-Há precedente de instabilidade nesse smoke com `Invalid InterceptionId.` no favicon, e a cópia já contém o tratamento de loader associado à correção anterior. O Chromium usa CDP por pipes locais, com prazo interno de 30 s e externo de 120 s. Isso dá uma hipótese concreta de falha do instrumento. A recorrência do erro de CDP, o estouro de prazo e a recusa da rota de edição nesta rodada ficam [nao verificado]. `app/docs/RELATO.md:1357`, `app/docs/BACKLOG.md:2864`, `app/core/tests/smoke_feriado_chromium.js:18`, `app/core/tests/smoke_feriado_chromium.js:186`, `app/core/tests/smoke_feriado_chromium.js:242`, `app/core/tests/smoke_processo.py:12`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:140`.
-
-**3. Peso de c15, c18 e c26.** O `RELATO` registra o despacho das três inteiras na pista3. A ausência desse `FAIL` nelas vem do pedido e fica [nao verificado] sem os respectivos resultados. Se as três executaram o mesmo smoke, isso pesa contra uma falha constante comum às cópias. Como são outras árvores, os resultados são compatíveis tanto com intermitência quanto com uma diferença específica da f2c1. O controle que decide é comparar a base da f2c1 e `e4dd97e6` na mesma pista, imagem e configuração, com o traceback integral. `app/docs/RELATO.md:1165`, `app/docs/RELATO.md:1169`, `app/docs/RELATO.md:1181`, `suite_f2c1.log:8189`.
-
-LEI-AKITA: origem=n/a, testemunha=suite.log, RED=n/a, quem-mais-le=n/a, juizes novos=0, padrao=n/a (medida) [nao verificado]
-
-_11384 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11386 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
