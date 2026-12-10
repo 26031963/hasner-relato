@@ -1225,6 +1225,11 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 15:57 construtor_fav3 VERMELHO lancado (Codex, wt-codex-vermelho-de-base-0612-2210-155600 = 1bed50241 + e4dd97e64): so os selos sobre o JS do main, erro-cdp na forma do main, RED em Node real ou CARACTERIZACAO declarada
 - 15:59 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c31/r.rc (15:57 rc=0): PEDE ! motor :2305-2306, :2346, :2371, :2454 (base c29); motor intocado, so docstring do teste -> PAREI ! no topo
 - 16:01 smoke_prod_c25 DIA lancado (Codex sonda, LEITURA prod, role leitor): dia_do_turno_da_batida sobre batidas noturnas apuraveis de 3 dias, erro/None/delta
+- 16:01 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO verif_c17/r.rc (15:59 rc=0): bloqueia 4 (foto aditiva apaga, feriado Salvar sem DIFF, nacional fora do seletor futuro, cartao reclassifica guardada) -> construtor_c18 Codex
+- 16:02 colhido DIA-DA-BATIDA-JUIZ-UNICO smoke_prod_c25/r.rc (16:01 rc=0): VERDE em prod -- 542 batidas noturnas 3d pelo juiz dia_do_turno_da_batida, 281 delta_0 + 261 delta_1, 0 ERRO/None (turnos.py:3077) -> docs de marco
+- 16:02 colhido VERMELHO-DE-BASE-0612-2210 construtor_fav3/r.rc (16:00 rc=0): 26 casos P/R/W/F, driver intocado, CARACTERIZACAO (node rc 127 fora do conteiner) -> commit a7eb5fc72 na wt 155600 -> inteira_fav3 pre-opus
+- 16:02 superado VERMELHO-DE-BASE-0612-2210 inteira_fav3/r.rc (16:02 rc=2): suite.sh recusou o --motivo com sufixo fav3 (forma literal 'pre-opus <OBRA>') -> relancada com o motivo literal
+- 16:03 MARCO DIA-DA-BATIDA-JUIZ-UNICO c25 FECHADO: LEI-AKITA origem=ponto/turnos.py::dia_do_turno_da_batida (:3077), testemunha=juiz do turno, RED=c24/c25 (ramo E das duas portas), padrao=juiz unico | api/views.py:628,:645 leem o juiz | merge 1bed50241 arvore a2e7ae55d, deploy 15:54:06 | PROVA prod: smoke_prod_c25/r.md 542 noturnas 0 erro, delta so 0/1 (L-085) | INCOMPLETO: nenhum desta fatia; DIA-CHAO-S148-APP segue linha propria
 - 14:36 aval CERCA-DO-DEV-0612-1435 recebido
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
@@ -6524,6 +6529,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 16:02:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9afc66093c (116 car., na trilha privada)
+
+**10/12 16:01:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:bf31987f2e (479 car., na trilha privada)
 
 **10/12 15:58:01 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:df53bc6325 (394 car., na trilha privada)
 
