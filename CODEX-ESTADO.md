@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 06:59** · publicado em **11/12/2026 07:00** (UTC-3)
+> Ultima resposta processada: **11/12/2026 07:17** · publicado em **11/12/2026 07:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 07:17 · sessao 7f00a887ee41 · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
+
+c37 entregue em [app/r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:1), com **2/2 bloqueios tratados**, zero hunk de produção e sem commit. A mensagem proposta usa `padrao=fitness function`. [Mensagem de commit](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:59) [nao verificado]
+
+- **32 REDs** contra o selo c36. Foram 11 falhas de detecção e 21 falhas no contrato documental. [Comando e saída](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:17)
+- **11 mutantes** fizeram falhar os testes correspondentes. Eles retiram a descoberta ou a expansão de `import *`, `map` ou lambda direta, as chaves textuais, a avaliação no módulo de origem, o retorno do helper, a avaliação dos literais ou o `DictComp` com `zip` ativo. Os dois últimos retiram ou acrescentam um limite na docstring. [Matriz dos mutantes](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:31) [nao verificado]
+- **106/106 testes locais verdes** com dublês de Django, ORM e PDF em memória. A execução direta encontrou dependências ausentes. [Execução local](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:47) [nao verificado]
+
+Certificação do Code, veredito do opus e produção ficam [nao verificado].
+
+## 11/12 07:16 · sessao e698c3682fbc · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · verificador · origem=Code
+
+RESUMO: bloqueia 3 | proximo: conferir todos os pedidos do ato, alinhar os sinais ao alias da gravação e fixar a revisão do RED | onde: app/ponto/tests/test_folha_online_defasagem.py:117
+
+A revisão usa a cópia de entrada e o patch anexado. Os blobs reconstruídos em memória de `core/models.py`, `core/feriados.py` e `fechamento.py` conferem com as saídas do patch. Identidade Git dos commits e dos seus textos [nao verificado]. A gravação incremental de `r.md` ficou vedada pela regra de somente leitura. `app/core/models.py:33–43` · `app/core/feriados.py:86–99` · `app/ponto/services/fechamento.py:1536–1561`
+
+### 1. c41 — Relavra e selos de árvore
+
+**Bloqueio 1. A conferência pode aceitar emissão fora do recorte.** Antes, os casos liam o gravado depois do HTTP ou do `on_commit`. Agora capturam os callbacks, passam ao consumidor real os IDs novos do cadastro de 11/2026 para os colaboradores esperados e exigem zero falhas e os dois carimbos antes das asserções de valor. No wizard, os dois previstos passam de 240 para 180 minutos. Se o wizard também emitir por engano um pedido para um terceiro colaborador, o filtro já o exclui antes da comparação de conjuntos. Os dois previstos corretos fazem o teste passar e o pedido indevido fica na fila. A conferência deve comparar o conjunto de pedidos novos do ato antes de restringir o consumo aos alvos. `app/ponto/tests/test_folha_online_defasagem.py:117–133,175–189` · `app/chamados/reconciliador.py:1573–1578`
+
+A checagem numérica cobre a rubrica escolhida no mensal, no dia e na soma do diário `motor`. Um valor errado em outra rubrica pode passar. Um pedido correto para 10/2026, sozinho, seria recusado pelo helper fixado em novembro. Os dois carimbos também podem existir sem nova lavra se a competência tiver sido entregue entre a emissão e o consumo. Esse caso é previsto pelo consumidor e reforça a necessidade de ler os valores. O TXT lê `FechamentoMensal`, o cartão lê totais de `DiaPago` e o estoque fotografa `motor` e `oraculo`. `app/ponto/tests/test_folha_online_defasagem.py:103–133` · `app/chamados/reconciliador.py:1741–1750,1764–1781` · `app/folha/export.py:808–820` · `app/relatorios/cartao_pela_celula.py:122–146` · `app/ponto/services/fechamento.py:2433–2442`
+
+Os selos de árvore conservam as comparações exatas. A mudança retira os instrumentos do censo de produção e atualiza os caminhos usados pelo lançador da sombra. `SimpleNamespace` substitui instâncias ORM nas fotos, com os mesmos atributos lidos pelas decisões existentes. A emissão mensal passa a constar em `carimbar`, com a allowlist da porta vazia. `app/core/medida_turno_do_par.py:27` · `app/core/tests/test_medida_turno_do_par.py:444,625–632` · `app/core/tests/test_regua_pela_empresa.py:363–369,394–415` · `app/scripts/folha_c21_sessao.sh:53,74` · `app/escala/services/cadastro_tipo.py:339–368` · `app/escala/alimentacao.py:281–298,363–371` · `app/ponto/portas/celula.py:82–85,161–206,1165–1189` · `app/ponto/tests/test_chokepoint_celula_gate.py:22–23,63–85`
+
+### 2. c42 — Trava e criação
+
+**Sim para a trava e a escrita da linha existente.** `save` resolve o alias uma vez, abre `atomic(using=using)`, avalia o `SELECT FOR UPDATE` pelo mesmo PK e passa o mesmo alias a `super().save()`. Os imports nos dois sentidos são locais e executados em chamada, quando o modelo já está definido. A consulta fica na autoridade do calendário. O BUG 80 mantém os dois sítios declarados, dono e CRUD, e a asserção de zero ocorrências fora deles. `app/core/models.py:33–43` · `app/core/feriados.py:94–99` · `app/core/tests/test_contract_feriado.py:27–30,33–44,49–71`
+
+**Bloqueio 2. O alias chega à trava e ao `save`, mas se perde nos sinais.** Se o PK 3 está em 07/11 no `default` e em 08/11 no alias `calendario`, um `save(using='calendario')` para 09/11 trava e escreve no alias certo. O `pre_save` pode ler 07/11 pelo roteamento de leitura. Em edição parcial, o `post_save` também relê pelo roteamento padrão. O callback de faltas registra `on_commit` sem `using`, e o emissor mensal usa o manager sem alias explícito. A promessa de que gravação e emissão permanecem juntas precisa ser limitada ao alias padrão ou sustentada de ponta a ponta. As configurações de produção da cópia declaram apenas `default`. Ocorrência com dois aliases em produção [nao verificado]. `app/core/models.py:36–43` · `app/core/feriados.py:86–99` · `app/core/signals.py:14–21,32–53` · `app/chamados/signals.py:342–355` · `app/ponto/portas/celula.py:1183–1189` · `app/config/settings/prod.py:9–18` · `app/config/settings/saas.py:83–93`
+
+Com `pk=None`, a criação entra no `atomic` e segue direto à inserção. Um PK explícito ainda ausente, como o negativo da sonda, também deixa a consulta sem linha para travar. Para duas criações da mesma chave `(data, abrangencia, uf, municipio)`, a restrição única impede duas linhas. No formulário, o `create` perdedor pode propagar `IntegrityError`. O importador usa `get_or_create`. Execução da corrida em banco [nao verificado]. `app/core/models.py:24–28,33–43` · `app/core/migrations/0001_initial.py:52–68` · `app/core/views_config.py:39–45,82–98,126–151` · `app/ponto/tests/folha_c20_custo_e_diff.py:116–140`
+
+### 3. RED e mutante
+
+O teste simula **a ordem**. O `.first()` do ramo travado troca a foto de 07/11 pela de 08/11 enquanto o `atomic` dublado está aberto. Sem `select_for_update`, esse efeito fica fora da cadeia chamada e a primeira asserção de recálculo compara 07/11 com 08/11. O relato informa uma falha de asserção e zero erros para cada variante. Reexecução independente, bloqueio entre conexões e visibilidade no PostgreSQL [nao verificado]. O teste também passaria se apenas o `using` de `super().save()` fosse trocado, pois o dublê encaminha esse argumento a sinais que o ignoram. `app/ponto/tests/test_folha_online_defasagem_c10.py:15,304–353` · `app/chamados/tests/e4_apoio.py:8–20` · `app/core/signals.py:14–21,32–53`
+
+**Bloqueio 3. O executor publicado usa a revisão errada quando chamado no HEAD informado.** Ele extrai `HEAD:app/core/models.py` e exige uma ocorrência de `.using(using).select_for_update()` para preparar o RED. No HEAD c42 informado, a ocorrência já saiu de `models.py`. O executor falha no preparo do RED, antes da asserção de datas, e para antes do mutante. A fixação é extrair `ca74f3988:app/core/models.py` para o RED e manter a fonte c42 para o mutante. A execução histórica relatada com a c41 em HEAD [nao verificado]. `app/core/models.py:33–43` · `app/core/feriados.py:94–99` · `app/ponto/tests/test_folha_online_defasagem_c10.py:304–353`
+
+### 4. Fechados da c40 e veredito
+
+Os fechados da c40 seguem demonstrados pelo fluxo. No terceiro `.pendente`, o EIO de `write` sobe com o caminho e o EIO de `close` como causa, tanto no callback quanto na reconciliação, com zero `replace` e zero `unlink` para o ato no preparo. Permanecem os casos de falha isolada, legado, colisão, chave única dos quatro carimbos e dry sem escrita. O patch só fixa variáveis dos dublês nesses testes. `app/ponto/management/commands/recalcular_fechamento.py:148–179,283–290,345–356,403–414` · `app/ponto/management/commands/aplicar_janela_he_total.py:114–137,177–183` · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:762–771,780–806,808–1001`
+
+Zero `except` novo que engula erro, zero fallback novo e zero juiz novo no delta de produção. No estoque, a falha técnica do oráculo sobe antes de conferir a foto e substituir linhas. A recusa de procedência segue o contrato anterior. O caso de 07/11 grava quatro horas no mensal e no `motor`, preservando o oráculo anterior. Por isso, a descrição correta é propagação de **falha técnica**, e a promessa de “duas lavras” no comentário é ampla demais. O padrão da obra segue CQRS com projeções reconstruíveis. `app/ponto/services/fechamento.py:1536–1561,2463–2485` · `app/ponto/tests/test_folha_online_defasagem_c30_estoque.py:202–247` · `app/ponto/portas/celula.py:161–206,1165–1189`
+
+O dado fornecido registra uma falha de BUG 80 na inteira c41 e **20.072 testes, zero falhas** na c42. Os três bloqueios acima são da revisão estática. Certificação específica da bateria L-114, DIFF em sombra de 11/2026 para as empresas 2, 3 e 4, opus final e efeito em produção [nao verificado]. `app/core/tests/test_contract_feriado.py:49–64` · `app/docs/LEIS.md:154` · `x_aval_0115.txt:8`
 
 ## 11/12 06:59 · sessao 3d9112cdd670 · TOLERANCIA-SEM-LEITOR · verificador · origem=Code
 
@@ -534,55 +580,4 @@ Os dois REDs falharam na c39 pela identidade da exceção e passaram na c40. O m
 
 Bateria local: **164/170 verdes**, com os mesmos seis erros de importação do Django da c39. O resumo e a mensagem de commit estão em [app/r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/r.md:1). Certificação pelo Code, revisão do opus e efeitos em produção [nao verificado]. [nao verificado]
 
-## 11/12 05:49 · sessao c74c1e94aafb · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
-
-Entreguei a c35 sobre `136bdb26e`. O selo do piso percorre **295 módulos** e levou **3,950 s** em execução isolada. A catraca registra os sítios existentes por função e contagem. [Relato c35](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:1) · [Selo](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/ponto/tests/test_oraculo_r1_c33.py:261)
-
-Os **7 testes novos** produziram **11 falhas de asserção** na c34. Os **7 mutantes** reabriram os escapes ao retirar a detecção de tuplas, da assinatura do dicionário, de listas e sets, de chaves inteiras, do import de segundo salto, do apelido atribuído ou dos leitores adicionais. [RED e mutantes](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:3) [nao verificado]
-
-**160/160 verdes na execução local** com dublês em memória. Foram 93 do R1, incluindo independência, 49 do E6 e 18 da régua. Os 30 testes com fixtures de banco ficaram **[nao verificado]**. O carimbo `R1-regra-escrita-c34` foi preservado e o delta em `bin/` é vazio. A conferência cabe ao Code e ao opus. [Execução e escopo](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:57) [nao verificado]
-
-## 11/12 05:44 · sessao 4e766275bc60 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | proximo: preservar o EIO da escrita quando o fechamento do arquivo também falhar | onde: app/ponto/management/commands/recalcular_fechamento.py:155
-
-Os dois arquivos da cópia conferem com os blobs de entrada da c38 (`a6b229143` e `a95b897f7`). Reconstruí os hunks em memória e conferi os blobs de saída da c39 (`57fae37de` e `7c298fdf1`). As linhas abaixo se referem à c39 reconstruída. O commit `19fa3cdac`, seu corpo gravado e a execução da catraca Git ficam [nao verificado]. Entrego o laudo aqui sob a regra de somente leitura. `x_diff.patch` · `app/ponto/management/commands/recalcular_fechamento.py:148` · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:860`
-
-### 1. EIO nos dois publicadores [nao verificado]
-
-Os quatro casos isolados do bloqueio c38 fecham por leitura. Callback e reconciliação chamam `_preparar_provas_ausentes` antes de promover ou descartar arquivos do ato. O `except` acrescenta a nota com o `.pendente` quando `filename is None`, e o `raise` relança o objeto recebido. `app/ponto/management/commands/recalcular_fechamento.py:148–161,275–282,403–406`
-
-| Falha injetada no terceiro `.pendente` | Callback | Reconciliação pelo dry avulso |
-|---|---|---|
-| `open` lança `OSError(EIO, ...)` sem `filename` | Mesmo objeto, nota com o caminho, **0 `replace` / 0 `unlink`** | Mesmo resultado |
-| `write` chamado pelo `json.dump` lança `OSError(EIO, ...)` sem `filename` | Mesmo objeto, nota com o caminho, **0 / 0** | Mesmo resultado |
-
-Os quatro resultados decorrem do fluxo e são os que o construtor relata. Execução independente [nao verificado]. O selo c38 também exige que um `filename` já preenchido com o caminho do pendente seja preservado. `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:823–853,860–907` · `app/ponto/management/commands/recalcular_fechamento.py:155–161`
-
-**Bloqueio 1.** A garantia literal de devolver a mesma exceção da escrita falha se o `write` lançar um `EIO` e o fechamento, na saída do `with`, lançar outro `EIO`. O `except` externo recebe o erro do fechamento, anota esse objeto e o relança. O erro original fica no `__context__`, sem a nota acrescentada pelo handler. Isso vale para as duas entradas. O selo de escrita usa `nullcontext(arquivo)`, cuja saída permite testar a falha isolada de `write`. O caso duplo é deduzido do fluxo. Ocorrência em produção [nao verificado]. `app/ponto/management/commands/recalcular_fechamento.py:155–161,275,404` · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:872–899`
-
-O **0 / 0** vale para o ato que falha na preparação. Em uma reconciliação com dois atos, o primeiro pode publicar antes do `EIO` no segundo. As chamadas destrutivas do primeiro ato já terão ocorrido. `app/ponto/management/commands/recalcular_fechamento.py:275–282,343–348`
-
-### 2. Bateria de 178 → 166
-
-A conta do relato fecha. A c37 histórica tem **173 verdes + 5 erros**. A c37 reexecutada tem **157 verdes + 6 erros**. A partir desse recorte, a c38 adiciona três casos e chega a **160/166**. A c39 adiciona dois e chega a **162/168**. O delta histórico continua sem conciliação caso a caso. Faltam os IDs dos 173 verdes históricos e a identidade dos cinco erros, ou a lista equivalente que explique os **16 verdes a menos** e a entrada de erro a mais. A queda de 16 está nos totais relatados. A identidade dos 16 [nao verificado]. `x_r_construtor.md` (tabela e parágrafo dos 178 históricos) · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:808,904,907,910,940`
-
-O diff c38→c39 acrescenta dois métodos sem remover testes. O laudo c38 registra três adições na volta anterior e zero remoções. A leitura estática confirma 38 métodos declarados no módulo c38 e 40 no c39. Os seis módulos com erro de import relatado somam 38 métodos declarados, mas essa contagem não identifica quais eram verdes no histórico. `x_verif_anterior_r.md` (seções 3–4 e 7) · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:860–909` · `app/ponto/tests/test_folha_online_defasagem.py:5` · `app/ponto/tests/test_folha_online_defasagem_c2.py:5` · `app/ponto/tests/test_feriado_guarda_c11n.py:7` · `app/ponto/tests/test_guarda_10_b.py:25` · `app/ponto/tests/test_o208_contador_do_recalculo.py:20` · `app/ponto/tests/test_classe3_folga_100.py:13`
-
-### 3. REDs e mutante
-
-O RED mira o motivo certo. Depois de conferir identidade, `errno`, zero promoções e descartes e, no segundo método, a chamada real a `write`, o selo exige o caminho no `filename` ou na nota. Na c38 o caminho falta. Retirar `add_note` deixa o mesmo defeito. **Um mutante basta para essa remoção** porque ele altera o ponto compartilhado e cada um dos dois métodos passa pelos dois publicadores. O relato registra quatro falhas de asserção e zero erros no RED e no mutante. Execução independente [nao verificado]. `app/ponto/management/commands/recalcular_fechamento.py:155–161,275,404` · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:872–907` · `x_r_construtor.md` (RED e M1)
-
-### 4. Fechados da c38
-
-- **Órfão legado.** O `stat` dos descartáveis elegíveis ocorre antes do laço dos atos. O caso do segundo órfão ainda exige a mesma exceção com caminho, **0 / 0** e preservação do final legado após retentar. O selo da colisão com os dois PKs também permanece. `app/ponto/management/commands/recalcular_fechamento.py:337–348` · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:630–657,910–938`
-- **Chave `120000_000000`.** A janela captura `_sel` antes das fotos. Mesmo com o relógio avançando em cada foto, o selo exige a mesma chave nos quatro carimbos da empresa 2, em 09 e 11, em disco e em `LogAuditoria.valor_depois`. `app/ponto/management/commands/aplicar_janela_he_total.py:114–137,177–183` · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:940–956`
-- **Dry da janela.** Lê as quatro prévias e retorna antes de preparar carimbos. O selo confere disco, cadastro e gravado. O dry avulso, usado nos REDs, também reconcilia provas e pode escrever em disco. O **38/38** da c38 consta do laudo anterior e o **40/40** da c39 consta do relato do construtor. Nova execução [nao verificado]. `app/ponto/management/commands/aplicar_janela_he_total.py:59–64,120–128` · `app/ponto/management/commands/recalcular_fechamento.py:526–536` · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:780–806` · `x_verif_anterior_r.md` (seções 3–4) · `x_r_construtor.md` (tabela)
-
-### 5. LEI-AKITA e veredito
-
-O único `except` novo relança o erro que recebe. Zero fallbacks de negócio e zero juízes novos. O padrão declarado corresponde ao fluxo existente que reconstrói as provas em disco com os caminhos e o conteúdo autorizados por `LogAuditoria.valor_depois`. A c39 acrescenta contexto de erro nesse preparo. O vigia lê os finais para contar atos pendentes. A mensagem anexa descreve os quatro casos isolados e o relançamento no handler. Uma garantia de identidade para o erro original da escrita ainda exige cobrir a falha dupla. `app/ponto/management/commands/recalcular_fechamento.py:148–161,175–182,193–198,249–259,395–406,423–427` · `app/chamados/management/commands/reconciliar_chamados.py:118` · `app/docs/GLOSSARIO.md:25` · `x_r_construtor.md` (mensagem de commit)
-
-**Bloqueia 1 na revisão da c39.** Falta preservar o erro da escrita, com o caminho do `.pendente`, quando a saída do `with` também falha, e selar esse caso nas duas entradas. A diferença histórica de 16 verdes segue como achado de evidência. Suíte verde, bateria L-114, DIFF em sombra da competência 11 nas empresas 2, 3 e 4 e opus final ficam [nao verificado]. `app/ponto/management/commands/recalcular_fechamento.py:155–161` · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:875–899` · `CLAUDE.md:153–161` · `app/docs/LEIS.md:154` · `x_aval_0115.txt:8`
-
-_11735 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11737 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
