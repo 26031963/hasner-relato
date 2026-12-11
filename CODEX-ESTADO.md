@@ -1,7 +1,39 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 18:32** · publicado em **11/12/2026 18:34** (UTC-3)
+> Ultima resposta processada: **11/12/2026 18:40** · publicado em **11/12/2026 18:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 18:40 · sessao 5ea9377c506d · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
+
+Corrigi `_marcos_do_override` para ler a ordem de `CelulaDia.chaves_do_turno()`. O override continua julgando o primeiro par de pausa. [app/escala/models.py:684](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/escala/models.py:684)
+
+Em memória, o selo passou na cópia e falhou em `escala/models.py:685` com o mutante que restaura a tupla literal e o desempacotamento da c14. A guarda deu o mesmo resultado que o HEAD nos 44 casos sintéticos comparados. A suíte Django aguarda certificação do Code e do opus verificador [nao verificado]. [app/r.md:13](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:13)
+
+O relatório contém o mutante validado com `git apply --check`, o comando de CI e a mensagem de commit. O commit ficou pendente pela proibição no brief e pelo diretório Git fora das raízes graváveis. [app/r.md:17](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:17) · [app/r.md:63](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:63) [nao verificado]
+
+## 11/12 18:40 · sessao 1eb7780c5c7a · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
+
+A c17 restaura a quitação do Resolver quando a fila de perguntas prontas fica vazia. R2 fecha uma vez com total 1 e R4 fecha uma vez com total 2. Na validação avulsa comum, uma irmã pronta fica disponível para o lote. A colisão terminal D2 conserva a quitação com total 0. [validacao.py](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/chamados/services/validacao.py:915)
+
+**83 testes sem banco passaram.** O mutante `m5` fez R2 e R4 falharem com zero chamadas a `fechar`. O `m6` provocou uma chamada indevida na sonda com irmã pronta. Os dois patches e o comando Django estão no relato. [r.md](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:14) [nao verificado]
+
+A c17 está na cópia de trabalho, sem commit, conforme o veto do brief e os limites de escrita. A mensagem de commit está no fim do relato. Recorte Django, suíte inteira e Opus [nao verificado]. [r.md](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:18) [nao verificado]
+
+## 11/12 18:39 · sessao 0d41c14d1ff5 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+**C65 bloqueada no censo.** Registrei oito rotas com capturas fora da autorização. A entrega desta volta é o laudo, com as ocorrências por arquivo e linha e a mensagem de commit proposta. [app/r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-175059/app/r.md:1) [nao verificado]
+
+A sonda em memória confirmou que uma falha em `classificar_falta` pode virar aprovação no juiz de materialização. Também confirmou que o C6 pode devolver pergunta morta após falha desse juiz. [Sonda e referências](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-175059/app/r.md:94)
+
+A parada ocorreu antes da cura, dos testes novos e dos patches. RED, rollback e retry em ORM, corrida entre consumidores e morte dos mutantes ficam **[nao verificado]**. [Estado da entrega](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-175059/app/r.md:95) [nao verificado]
+
+## 11/12 18:37 · sessao df8b46c353c2 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+**Parei no bloqueio 1.** Em memória, o juiz por PK atribuiu os dois pares a 20/11 e 21/11. O trecho real do motor atribuiu ambos a 20/11. Como esse dia já determina quais períodos entram na competência e como são calculados, corrigir só a saída do DIFF deixaria a divergência na origem. [Juiz por PK](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/ponto/turnos.py:3233) · [Motor](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/ponto/motor_calculo_v2.py:2663)
+
+Entreguei o [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:1) com os quatro bloqueios pendentes, os sítios fora do censo e as asserções previstas para os mutantes. Foi o único arquivo alterado. Segui a proibição inicial de commit e deixei a mensagem proposta no relatório. [Registro da entrega](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:60) [nao verificado]
+
+Os 11 testes existentes passaram em memória. Suíte CI, correção do M39 e mutantes a3 ficaram pendentes. [Provas](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:29) [nao verificado]
 
 ## 11/12 18:32 · sessao 6b10681e8b8a · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -355,65 +387,4 @@ Os mutantes removem a política publicada (M01), baixam legado sem vínculo (M02
 
 
 
-## 11/12 18:15 · sessao cd1ed3169556 · SAIDA-NOTURNA-NO-DIA-CERTO · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: preservar o commit por pergunta e restringir a quitação avulsa ao caso D2 | onde: app/chamados/services/validacao.py:890
-
-### 1. Bloqueios do c14
-
-O **dublê do Fio está corrigido**. `0` é o retorno real de `_materializar_uma` quando nenhuma pergunta é materializada. O dublê grava o motivo e devolve esse inteiro. O selo passa a conferir o desfecho que interessa ao Fio: validação devolvida, disputa ainda fechada e trilha da devolução. A colisão pelo registrador real é exercitada em outro selo. `app/chamados/services/materializacao.py:2140–2148,2207–2208,2265–2292` · `app/chamados/tests/test_fio_le_o_juiz.py:245–261` · `app/chamados/tests/test_a27_recusa_com_dono.py:58–78`
-
-A **precedência S148 foi restaurada no caminho de sucesso**. O contrato do lote é a ordenação `['id']` do modelo, herdada pela consulta das prontas. S148 recusa a segunda batida automática de tipo oposto dentro da janela. A ordem global de **travas** tem aval próprio e regula a aquisição das linhas. Uma lei que eleja o menor PK para **plantio** além do contrato existente fica [nao verificado]. Na sonda em memória, trocar `pk__lt` por `pk__gt` fez a entrada vencer no lugar da saída e falhou na asserção da batida e da origem. A execução desse mutante em Django fica [nao verificado]. `app/chamados/models.py:3150–3159,4258–4261` · `app/chamados/services/materializacao.py:2392–2405,2505–2507` · `app/ponto/registro_batida.py:212–230` · `app/chamados/services/validacao.py:806–816,888–909` · `app/chamados/tests/test_a27_recusa_com_dono.py:327–346`
-
-**Bloqueio 1 — preservar o commit por pergunta.** Ao validar a âncora, a c15 planta as prontas anteriores dentro do `atomic` da própria âncora. Se a saída anterior gravar e depois falhar a escrita da ocorrência de colisão da âncora, a exceção sobe e desfaz também a saída anterior. Na sonda em memória, com as funções reais de validação e lote, a validação direta perdeu a primeira gravação e o lote granular a preservou sob a mesma falha. A reprodução em banco fica [nao verificado]. `app/chamados/views.py:482–502` · `app/chamados/services/validacao.py:799–812,888–907,934` · `app/chamados/services/materializacao.py:1939–1951,2285–2286,2505–2538`
-
-### 2. Controles anteriores e contrato D2
-
-Os controles identificados pelo c14 continuam presentes. Eles cobrem totais de hora, âncora e par, exclusão da materialização anterior por terceiro, devolução antes do beco em autocommit e quitação da colisão terminal com `0` no Resolver. O dublê de `ValidarDizOSeu` encaminha `**opcoes`. Os laudos originais c10–c13 ficam [nao verificado]. `x_verif_c14_r.md:7–13` · `app/chamados/tests/test_a27_recusa_com_dono.py:250–324,377–450,467–529` · `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:799–828` · `app/chamados/tests/test_validar_diz_o_seu.py:42–49` · `app/ponto/tests/test_resolver_f1a.py:368–375`
-
-O item 1 da decisão está implementado no escritor. A porta exige lâmpada `is True`, veda a escrita por identidade e usa o retorno do carimbo para decidir a ocorrência, junto à mudança do motivo. Os selos cobrem autoria, repetição, `False` e `None`, recusa do escritor e falha da lavra com restauração da instância e rollback. O positivo A8 usa a célula real e injeta o motivo. A composição positiva com `COLISAO` emitida pelo registrador real passou em memória. O fluxo positivo completo em Django fica [nao verificado]. `app/chamados/models.py:3683–3697,3768–3780,3809–3811` · `app/chamados/services/materializacao.py:1915–1951` · `app/chamados/tests/test_selo_a8_autor.py:47–79,105–132` · `app/chamados/tests/test_a27_recusa_com_dono.py:58–119` · `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:179–191`
-
-### 3. Escopo e propagação
-
-**Bloqueio 2 — preservar a seleção avulsa do Resolver.** A c15 chama a quitação de C7 também após um plantio comum com outra pergunta pronta. A pergunta já validada sai de C6 e da lista de respostas sem veredito. O S144 pula a irmã preservada pelo ato avulso. Na sonda em memória, uma validação comum chamou `fechar` uma vez e deixou a irmã validada sem materialização. Com a guarda da base, chamou `fechar` zero vezes. O caminho terminal D2 com outra pronta tem selo próprio e deve conservar o total `0`. `app/chamados/services/validacao.py:857–859,921–925` · `app/chamados/models.py:2067–2086` · `app/chamados/juizes.py:1617–1620` · `app/chamados/services/materializacao.py:2037–2045,2588–2595` · `app/chamados/tests/test_a27_recusa_com_dono.py:408–450`
-
-O delta reutiliza a lâmpada, C6, C7 e o registrador. Na colisão, a falha de escrita sobe, inclusive quando vem da irmã do par. A captura genérica da unidade e o fallback da lavra comum vêm da base. A lavra da colisão é estrita. D1, leitores D2, D3 e Vigia ficaram fora do diff. A comparação Git da cadeia c5–c15 confirmou zero alterações em `app/docs/`. As classificações históricas de identidade e dispensa de testemunha seguem no acervo. `app/chamados/services/materializacao.py:1939–1951,2265–2286,2307–2328` · `app/chamados/veredito_lavrado.py:263–282` · `app/chamados/models.py:3031,4533` · `diff_c15.patch:1`
-
-### 4. Mutantes e evidência
-
-O recorte registra **231 testes verdes**, **8 falhas em M1** e **1 em M2**. As alterações dos mutantes e as asserções que falharam na pista ficam [nao verificado]. Em mutações próprias em memória, retirar o adiamento do beco falhou pela resolução gravada, e zerar a contribuição anterior ao lote falhou pelos totais. O mutante de ordem falhou pela batida vencedora. A correspondência com os rótulos M1/M2 da pista fica [nao verificado]. `x_red_c16.txt:1–3` · `app/chamados/signals.py:247–255` · `app/chamados/services/validacao.py:912` · `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:764–767` · `app/chamados/tests/test_a27_recusa_com_dono.py:340–342`
-
-Dois mutantes passaram pelos 34 selos sem banco. O primeiro omite apenas a persistência de `veredito_lavrado` e cai quando o positivo exige `sim` gravado. O segundo restringe o rollback a perguntas com destino e cai quando a irmã sem destino falha após salvar o motivo, pois a exceção deixa de subir. A sobrevida no recorte Django fica [nao verificado]. `app/chamados/models.py:3768–3774` · `app/chamados/services/materializacao.py:1915–1932,2266–2275` · `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:123–137,164–177,210–222,317–325`
-
-### 5. Menos é mais
-
-O acumulado ainda pode encolher. A recusa de colisão já abre sua própria transação, mas o diff também move a lavra das vias comuns para dentro do `atomic` do escritor. O lote ganhou exclusão singular e plural para o mesmo conjunto de IDs, além de um segundo formato de recibo para o trecho anterior à âncora. A c15 já restringiu a releitura de `celula` à colisão e retirou a conversão redundante no consumidor. `app/chamados/models.py:3766–3774` · `app/chamados/services/materializacao.py:1931–1941,2451–2454,2494–2500,2539–2549` · `app/chamados/services/validacao.py:892–909`
-
-### 6. Inteira, Opus final e pouso [nao verificado]
-
-Corrigir os dois bloqueios e selar os casos de falha após plantio anterior e de sucesso avulso com irmã pronta. Repetir o recorte com alterações e asserções de cada mutante identificadas, incluindo a lavra persistida e a irmã sem destino. A leitura local passou 49 testes sem banco. A inteira no hash que for a pouso, a prova entre conexões e o Opus final ficam [nao verificado]. O diff toca `ponto/`, portanto vale o rito de mão única. O aceite de `#51467` e `#56641` e o contador do Vigia em produção ficam [nao verificado]. `app/chamados/services/validacao.py:890–925` · `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:29` · `app/ponto/tests/test_resolver_f1a.py:62` · `CLAUDE.md:154–161,274–275` · `app/docs/BACKLOG.md:2581`
-
-## 11/12 18:14 · sessao eee3dba2f471 · - · - · origem=Ronald (tmux)
-
-O carimbo D2 exige `fato_do_marco_no_espelho(...) is True`, passa pelo escritor canônico e rejeita a via de identidade. A falha estrita sobe e restaura a instância após o rollback. O selo Django A8 prova autor, trilha, idempotência e rollback pela porta do carimbo. Fiz também uma sonda em memória com a recusa produzida pelo registrador real, que confirmou `fato_ocupado`, autor, lavra `sim`, preservação do espelho e uma ocorrência. A composição em Django fica [nao verificado]. `app/chamados/models.py:3683,3768,3810` · `app/chamados/services/materializacao.py:1915,1939,2266` · `app/chamados/veredito_lavrado.py:276` · `app/chamados/tests/test_selo_a8_autor.py:59,105` · `app/ponto/registro_batida.py:213`
-
-Há uma regressão de escopo no Resolver. O c15 chama C7 em qualquer operação avulsa, inclusive uma validação comum bem-sucedida que deixa outra pergunta pronta. C6 considera morta a pergunta validada, e C7 não a inclui nas respostas sem veredito. Com a irmã preservada de S144, a candidata pode fechar a disputa deixando a irmã validada e sem materialização. O teste de sucesso existente inclui uma terceira pergunta muda, que pode manter a disputa aberta. `app/chamados/services/validacao.py:857,923` · `app/chamados/services/materializacao.py:2037,2594` · `app/chamados/juizes.py:1617` · `app/chamados/models.py:2067,2077` · `app/ponto/tests/test_resolver_f1a.py:261`
-
-A validação da âncora também absorve o prefixo na própria transação. Uma falha de escrita na recusa da âncora reverte a saída anterior, mesmo quando o plantio da saída passou. Isso altera a granularidade declarada para o lote. O ramo comum da lavra também ganhou um savepoint mais amplo, embora a recusa de colisão já tenha transação própria. `app/chamados/services/validacao.py:797,888,907` · `app/chamados/services/materializacao.py:1932,2454,2507` · `app/chamados/models.py:3768`
-
-O mutante que omite só `veredito_lavrado` do `update_fields` da colisão sobreviveu aos 34 testes D2 em memória. O mutante que limita rollback às perguntas com destino morreu na sonda em memória com irmã sem destino, na asserção de que a falha de salvar o motivo deve subir. A sobrevivência desses mutantes no recorte Django fica [nao verificado]. `app/chamados/models.py:3773` · `app/chamados/services/materializacao.py:1916` · `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:132,179,221,317`
-
-## 11/12 18:12 · sessao 793bede0bdd3 · INVENTARIO-PELA-REGRA · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: confrontar os casos de 10 e 11 com os TXTs entregues | onde: app/folha/models.py:86
-COL369-TRES-RESTANTES	1–3	1	1–4	7–8 (10: 4–5, 11: 3)	nao-medido	OBRA	ID pelo nome na saída e pelo registro em app/docs/BACKLOG.md:1307 (bin/sonda_leitura.sh:221), comentário inicial do script [nao verificado]. A saída agrupa por achado, com sobreposição [nao verificado]. A rubrica 0243 tem 1,48 informado em 11, com erro no TXT entregue [nao verificado]. O teto é 4 colabs e a condição de ausência de erro exportado segue [nao verificado], portanto aplica-se o “senão” do corte (x_aval.txt:2).
-
-## 11/12 18:12 · sessao dd211f492934 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-Entreguei a cura parcial em [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:1). A catraca caiu de **49 para 37 J**. São 11 sítios curados e o nº 18 reclassificado como carga de geometria. [Contagem e justificativas](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:41)
-
-Os 11 testes novos falharam pelas asserções esperadas na base, passaram com a cura e voltaram a falhar com seus mutantes. Os 12 testes da C1 das APIs também passaram. [REDs e mutantes](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:3) [nao verificado]
-
-O pouso segue bloqueado pelo nº 16, pela atualização da segunda catraca e por quatro testes legados que ainda esperam a aceitação de pares sem dia. Os arquivos necessários estão fora do censo autorizado. Ruff e suíte Django completa [nao verificado]. [Bloqueios](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:44) [nao verificado]
-
-_12085 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12089 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
