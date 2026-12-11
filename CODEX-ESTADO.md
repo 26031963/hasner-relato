@@ -1,7 +1,21 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 03:15** · publicado em **11/12/2026 03:15** (UTC-3)
+> Ultima resposta processada: **11/12/2026 03:21** · publicado em **11/12/2026 03:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 03:21 · sessao db727b583522 · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: c42 110cfa159a82e15a26b469890f37167a1055d69d | bloqueios do verificador curados 3/3 | RED 5 | mutantes 6 | testes locais 155 verdes/170 | proximo: Code conferir REDs e mutantes, repetir verificador e rodar bateria L-114
+
+- **Pausa.** O fecho leva o gozo julgado à rubrica. O caso de 60 min de pausa deu **540 min trabalhados e zero indenizados**. Com 30 min de gozo, deu **570 trabalhados e 30 indenizados**. [test_par_pelo_turno_c42.py](/home/ronald/wt-codex-par-pelo-turno-213146/app/ponto/tests/test_par_pelo_turno_c42.py:12)
+- **C9.** A lista e o calculador leram o mesmo sinal para `11–20`, com **540 min ante teto de 480** e **zero HE**. O contraexemplo `11–19`, no teto exato, ficou sem C9. [test_par_pelo_turno_c42.py](/home/ronald/wt-codex-par-pelo-turno-213146/app/ponto/tests/test_par_pelo_turno_c42.py:40)
+- **Noturno e DSR.** O Comercial voltou a chamar diretamente o escritor único. Ajustei a fixture de DSR para alimentar previstos por dia. Ela exige os dois trechos no dia julgado, **120 min de HE na cauda** e **2 h de reflexo**, com as duas datas originais. [motor_calculo_v2.py](/home/ronald/wt-codex-par-pelo-turno-213146/app/ponto/motor_calculo_v2.py:3528) [test_ramo2_heranca_vao.py](/home/ronald/wt-codex-par-pelo-turno-213146/app/ponto/tests/test_ramo2_heranca_vao.py:498)
+
+Os seis mutantes em memória foram detectados: retirar o gozo publicado fez a intra voltar a 60 min, retirar o carimbo posicional apagou C9 no calculador, ler os turnos brutos apagou C9 na lista, mover a chamada do noturno derrubou os dois selos AST, consultar o previsto civil zerou a HE da cauda e zerar o reflexo derrubou a asserção de 2 h. [r.md](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:11) [nao verificado]
+
+**Testes.** `test_noturno_sitio_unico` deu **7/7**. `test_ramo2_heranca_vao` deu **33/38**, com quatro impedimentos de importação e um teste que exige banco. Os dez REDs da c41 falharam com os módulos da c40 em memória e passaram na c42. Também passaram os controles **438**, **146/90**, **385/62/0**, **746/0/90**, **745/0/75**, **40/0/35** e **540/0/540** nas duas viradas. [r.md](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:24) [nao verificado]
+
+**Quem mais lê.** Partido, calculador, oráculo, DiaPago, espelho e fechamento consomem os fatos ou rubricas publicados. A lista do teto alimenta a Gestão de HE. A mensagem de commit está pronta no `r.md`, conforme a restrição do brief. Suíte Django, bateria L-114, DIFF sombra, verificador e Opus final [nao verificado]. [r.md](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:32) [nao verificado]
 
 ## 11/12 03:15 · sessao f0eb27066f72 · TOLERANCIA-SEM-LEITOR · verificador · origem=Code
 
@@ -710,18 +724,4 @@ Somam-se aos três bloqueios abertos **o afrouxamento de um teste** e **a mudan�
 - **`motor_calculo_v2.py`** é o ponto comum informado para **PAR**, **INTERVALO** e **ORÁCULO**. A c12 também mexe em `calculador/alimentacao.py`, `periodo.py` e `regras.py`. Com **FOLHA-ONLINE**, o ponto comum é `services/fechamento.py`. `recalcular_fechamento.py` é chamador afetado e está fora do diff c12. Conflitos textuais nas outras candidatas e composição final do comboio [nao verificado]. `x_stat.txt:1` · `x_stat.txt:6` · `x_stat.txt:9` · `app/docs/PROMPTS.md:3628` · `app/docs/PROMPTS.md:3667` · `app/ponto/management/commands/recalcular_fechamento.py:130`
 - O 0215 aceita o pré-cura com **611 comparados**, atribui os **+7 turnos abertos** à defasagem do gravado da FOLHA-ONLINE e registra **11 desligados** fora do universo pelo filtro. O certificado integrado, o DIFF da **candidata** na competência 11 por empresa **2, 3 e 4** e o opus final ficam [nao verificado]. `x_aval_0215.txt:1` · `app/ponto/services/fechamento.py:555` · `app/docs/LEIS.md:154` · `x_aval_0115.txt:8`
 
-## 11/12 02:40 · sessao a25605898a3f · - · - · origem=Ronald (tmux)
-
-Os três bloqueios da c10 seguem abertos. A c12 remove o teto de HE condicionado à pausa, mas assume a apuração de intervalo no 12×36 e Comercial, que pertence à INTERVALO. A publicação alcança a HE50 positiva lavrada e o C9 de par separado pelo teto, porém as causas sem minutos não chegam à trava, e o leitor do C9 exclui pares fechados. A seleção segue incompleta no Partido, nos pintores e na validação. `app/ponto/motor_calculo_v2.py:2062,3117,3593` [c12] · `app/docs/BACKLOG.md:2863` · `app/ponto/services/dia_pago.py:1037` [c12] · `app/ponto/turnos.py:190` · `app/folha/porta_export.py:190` · `app/ponto/motor_calculo_v2.py:3373` · `app/escala/utils.py:811,2206` · `app/chamados/rotulos.py:131`
-
-SDF é lacuna de CADASTRO do DP. O ciclo semanal e seus dias cadastrados não identificam a exceção legal, e `trabalha_em_feriado` se aplica genericamente a vínculos weekday. O cadastro específico da O275 consta como retido em outra raia. INTERVALO é dona do leitor para zerar a indenização quando o cadastro existir. O nome serve à lista de homologação. `app/docs/LEIS.md:64,122` · `app/escala/models.py:36,140,896,1401` · `app/docs/BACKLOG.md:1745,1747,2863` · `x_aval_0115.txt:4`
-
-Cauda fechada com dobra, dia do par, falta e DSR, comparação c36 e publicação C9 sem veredito são da PAR. A TOLERÂNCIA consome o dia e a seleção do juiz e mantém as pendências e o decidido. A cura da origem do sumiço no mensal faz parte da conferência, enquanto a defasagem do gravado e a operação do serviço mensal são da FOLHA. A prova c36 e DSR ponta a ponta [nao verificado]. `app/docs/PROMPTS.md:3667` · `app/docs/BACKLOG.md:1834,2150,2589` · `x_lei_0120_r.md:22–24` · `x_aval_0215.txt:1`
-
-A solução mensal altera inclusive o caminho de somente leitura de exportadas fora da guarda. `_exportadas` só é preenchido para escrita, logo a c12 relança toda falha em leitura. A propagação também alcança escrita não exportada, com atomic por colaborador, podendo interromper o lote depois de gravar os anteriores. `app/ponto/services/fechamento.py:725,734,772,1079` · `app/ponto/services/fechamento.py:1554` [c12] · `app/ponto/views.py:1276` · `app/ponto/management/commands/recalcular_fechamento.py:130`
-
-Dois REDs executados em memória sobre as funções da base com dublês: os 30 min lavrados de HE50 junto à mesma rubrica pendente voltam `(None, None)` e a leitura de marcos com um dia conhecido ao lado de `None` falha ao ordenar, antes de consultar o dia conhecido. `app/ponto/services/dia_pago.py:1037` · `app/ponto/tests/test_tolerancia_c11.py:182` · `app/ponto/calculador/alimentacao.py:212` · `app/ponto/tests/test_tolerancia_c11.py:317` [c12]
-
-O SHA do Partido recalculado em memória confere com o esperado c12 e o Noturno dá o mesmo SHA nos dois lados. A troca A6 retira o primeiro par histórico, que dá 14 min na função viva de tolerância quando alimentada com a nova régua, e põe um caso diferente, que dá zero. O primeiro par está fora da tolerância 5/10. A execução integral desses testes [nao verificado]. `app/ponto/tests/test_ramo2b_c2u_escopo.py:77` · `app/ponto/tests/test_a6_12x36_tolerancia.py:40` · `app/ponto/tolerancia.py:29` · `app/core/regua_cct.py:387` · `app/docs/CORTES.md:529`
-
-_11653 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11654 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
