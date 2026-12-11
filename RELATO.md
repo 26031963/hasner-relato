@@ -1898,6 +1898,11 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 12:38 colhido PAR-PELO-TURNO recorte_p5/r.rc (12:36 rc=0): candidata 1aff01550 Ran 729 OK (expected failures=12), base HEAD~1 rc=1; verif_p5 (Codex verificador, LACO contra verif_p3 onde motor_calculo_v2.py:3365 bloqueia 4) lancado
 - 12:38 colhido ORACULO-E6-43-DEFEITOS recorte_c42/r.rc (12:36 rc=1): Ran 71 errors=1, test_oraculo_r1_bateria test_projecao_crua_retratacao_e_fuso_no_corte ImportError django.db.models (vazamento provavel da observacao c33-c39 em sys.modules); construtor_c43 lancado na wt -174316 (cura na origem + itens do v3 restantes)
 - 12:39 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 construtor_c3/r.rc (12:37 rc=0): fixture do vinculo curto inicia no dia da celula (08/11); commit 2c68bb697 so no teste; recorte_c3 lancado (7 labels + base producao f02977b26)
+- 12:41 colhido HOOK-STOP-9G-1012-1335 passo_1235/r.rc (12:40 rc=0): RESUMO achado bloqueia 0, proximo = Opus construtor v4 em wt nova de f02977b26; AVAL-CONFERIDO fatia 2 (95746e717) espera; 8 achados listados
+- 12:41 DESPACHO HOOK-STOP-9G-1012-1335: construtor v4 -> opus (petrea bin/disjuntor.py, bin/hook_stop_fila1.py; wt /home/ronald/wt-opus-hook-stop-9g-v4 em f02977b26; saidas em logs/HOOK-STOP-9G-1012-1335/v4/)
+- 12:43 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 recorte_c3 (12:40 rc=0): candidata 2c68bb697 7 labels verdes, base f02977b26 rc=1 (RED-CERTO); verif_c3 Codex lancado sobre 2c68bb697 (LACO contra verif_c1 na colheita)
+- 12:43 colhido COMPETENCIA-PAGA-UM-JUIZ construtor_f3 (12:43 rc=0): commit 6c61c50ac (admin fechado no censo, trilha carga_id; m4 da f2 reforcado); recorte_f3 lancado (11 labels candidata, base e817ef6e1 RED, 8 mutantes)
+- 12:44 aval EC141-PA9-PA10-1112-1250 (corte Ronald) RESPONDIDA por: PA9 (TXT so horas; Dominio Horas mes 210 em 16/12, troca pelo DP antes de dezembro) e PA10 (opcao A, L-026, folha seguinte com origem dezembro); EC141 segue esperando PA15 ja respondida (motor_0815: CCT=0) e o pouso PAR+INTERVALO
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7196,6 +7201,14 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 12:43:20 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:eaf8a95db6 (320 car., na trilha privada)
+
+**11/12 12:42:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:06c21a89a3 (489 car., na trilha privada)
+
+**11/12 12:42:23 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4f0b9d3a5f (319 car., na trilha privada)
+
+**11/12 12:40:16 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3a4ad15bbb (559 car., na trilha privada)
 
 **11/12 09:40:06 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:61b805e373 (452 car., na trilha privada)
 
