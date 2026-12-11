@@ -1,7 +1,357 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 17:13** · publicado em **11/12/2026 17:13** (UTC-3)
+> Ultima resposta processada: **11/12/2026 17:19** · publicado em **11/12/2026 17:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 17:19 · sessao 13855eca4b2f · INVENTARIO-PELA-REGRA · leitura · origem=Code
+
+RESUMO: bloqueia 20 | proximo: conferir as sondas com envelope somente leitura | onde: bin/sonda_leitura.sh:140
+
+NAO-ACONTECE 4 · SAIDA-SIMPLES 2 · OBRA 0 · PENDENTE-SONDA 20 · total 26
+
+```tsv
+id	acontece	numero	veredito	prova
+E1-PERGUNTA-AO-DP-CONTADOR	ACONTECE: casos escritos; confirmação do DP pendente	3 casos; alcance e export [nao verificado]	SAIDA-SIMPLES	JÁ: C17 HE 0/intra 60; ORIGEM: resposta escrita do DP/contador. app/docs/RELATO-ARQUIVO.md:48352 app/docs/BACKLOG.md:1032
+O179	[nao verificado]	3 colabs históricos; 9.900 min previstos por colab	PENDENTE-SONDA	app/docs/BACKLOG.md:1618 app/ponto/turnos.py:1864
+O180	[nao verificado]	102 colabs / 2.986 células históricos	PENDENTE-SONDA	app/docs/BACKLOG.md:1619 app/escala/alimentacao.py:213. A origem documentada é cadastro.
+O216	[nao verificado]	15 e 73 são os grupos antigos; recontagem [nao verificado]	PENDENTE-SONDA	app/docs/BACKLOG.md:1652 app/ponto/turnos.py:1864. Falta a foto nominal dos grupos.
+RETIFICACAO-DA-10-8069-PRIMEIRO	[nao verificado]	8069: candidato histórico ≤10,67 h / 8 dias	PENDENTE-SONDA	app/docs/RELATO-ARQUIVO.md:51539 e :51551. 8069 é desconto. TXT e causa atuais [nao verificado].
+LOTE-VAZA-ENTRE-COLABS	[nao verificado]	1 colab-dia histórico; 0 x 7,86 h	PENDENTE-SONDA	app/docs/RELATO-ARQUIVO.md:49892 app/ponto/services/fechamento.py:627
+GRADE-09-PAUTA	[nao verificado]	ensaio histórico: 11 células; entrega da pauta [nao verificado]	PENDENTE-SONDA	app/docs/RELATO-ARQUIVO.md:54805 app/docs/BACKLOG.md:1089. Sonda análoga em 10/11.
+COL309-SETEMBRO	NAO-ACONTECE: regeneração aplicada e classe medida	1 colab / 27 células regeneradas	NAO-ACONTECE	app/docs/RELATO-ARQUIVO.md:48814, :48815 e :48818. Recálculo saiu em ato próprio.
+CHAMADO-NASCE-EM-EXPORTADA	[nao verificado]	1 chamado histórico; alcance atual [nao verificado]	PENDENTE-SONDA	app/docs/BACKLOG.md:1288 app/chamados/juizes.py:2668 app/chamados/models.py:1276
+COL369-TRES-RESTANTES	[nao verificado]	1 colab histórico; 3 achados	PENDENTE-SONDA	app/docs/BACKLOG.md:1307 app/ponto/tests/test_e3_completa_o_marco_manda.py:87. O selo cobre o papel do marco.
+LOTE-1-PENDENTES	[nao verificado]	item 1 entregue: 42 colab-mês históricos; itens 2–5 [nao verificado]	PENDENTE-SONDA	app/docs/BACKLOG.md:1448 app/escala/services/fase_12x36.py:197
+O147	[nao verificado]	3 colabs históricos; diferença em minutos [nao verificado]	PENDENTE-SONDA	app/docs/BACKLOG.md:1585 app/folha/export.py:400. Sonda análoga em 10/11.
+REGEN-EXPORTADA-SEM-EFEITO	NAO-ACONTECE: a classe pré-aprovada expirou	janela até 25/10/2026 08:00	NAO-ACONTECE	app/docs/PROMPTS.md:1436 app/docs/BACKLOG.md:1697. O180 mede o estoque de células fora do vínculo.
+O314	[nao verificado]	28 linhas no recorte histórico; dobra [nao verificado]	PENDENTE-SONDA	app/docs/BACKLOG.md:1785 app/folha/export.py:125 app/ponto/services/fechamento.py:887
+COL30-FORA-DOS-TRES-CONJUNTOS-DA-FOLHA	[nao verificado]	1 colab faltava nas duas prévias históricas	PENDENTE-SONDA	app/docs/BACKLOG.md:1829 app/folha/management/commands/simular_folha.py:129
+ABRANGENCIA-DOS-QUATRO-INSTRUMENTOS-SEM-PDF	ACONTECE: conferência documental dos quatro segue sem prova na cópia	4 instrumentos; colabs/dias atuais e export [nao verificado]	SAIDA-SIMPLES	JÁ: a régua lê cadastro; ORIGEM: anexar fontes e conferir enquadramento com DP. app/core/regua_cct.py:366 app/docs/BACKLOG.md:1830
+H12H06-SEPARA-E-CRONTAB	NAO-ACONTECE: etapa A e cron feitos; etapa B aplicada	22 colabs no pré/pós; 28 ausências aplicadas; repetição 0	NAO-ACONTECE	app/docs/BACKLOG.md:2091 e :2094 app/docs/RELATO-ARQUIVO.md:48638 e :48642
+GATE-EXPORT-10	[nao verificado]	58 colabs / 184 dias / 124,45 h históricos	PENDENTE-SONDA	app/docs/RELATO-ARQUIVO.md:49569 e :46300. Fecho manual registrado; TXT vigente atual [nao verificado].
+O294	[nao verificado]	2 matrículas históricas; autoria [nao verificado]	PENDENTE-SONDA	app/docs/BACKLOG.md:1765 app/folha/services/vigia_txt.py:120. Sonda análoga em 10/11.
+APLICACAO-ATIVA-EM-EMPRESA-SEM-CCT	[nao verificado]	contagem histórica da aplicação: 1 → 0	PENDENTE-SONDA	app/docs/BACKLOG.md:1828 app/core/regua_cct.py:353. Com regime fora de CCT, a régua usa o piso.
+CENSO-PRATICA-DECLARADA-X-LEI-E-CCT	[nao verificado]	colabs, dias e horas por rubrica [nao verificado]	PENDENTE-SONDA	app/docs/BACKLOG.md:1843 app/core/regua_cct.py:153. JSP é mensurável; faltam fontes para as hipóteses CCT.
+HJ-INGESTAO-0511	NAO-ACONTECE: ingestão e classificação publicadas	80 unidades; 50 casadas; 30 sem pessoa/dia	NAO-ACONTECE	app/docs/RELATO-ARQUIVO.md:55377 a :55393. Os encaminhamentos por unidade seguem separados.
+ESPURIA-E-O-QUE-E	[nao verificado]	477 dias prod; 466 sombra; 72 casos de estrutura na sombra	PENDENTE-SONDA	app/docs/RELATO-ARQUIVO.md:47608 a :47614 app/ponto/motor_calculo_v2.py:717
+AUDITORIA-0911	[nao verificado]	universos históricos 1.177 / 4.323 / 7.716; resíduos atuais [nao verificado]	PENDENTE-SONDA	app/docs/BACKLOG.md:2733 app/docs/RELATO-ARQUIVO.md:47137 app/chamados/services/materializacao.py:603
+BUG-APP-SESSAO-401	[nao verificado]	1 caso histórico / 3 plantões; alcance atual [nao verificado]	PENDENTE-SONDA	app/api/credencial.py:216 app/docs/RELATO-ARQUIVO.md:19745. API distingue o 401; aviso ao usuário depende de smoke.
+CARIMBO-QUE-A-CELULA-DESMENTE	[nao verificado]	colabs, dias e efeito em folha [nao verificado]	PENDENTE-SONDA	app/docs/BACKLOG.md:1802 app/chamados/reconciliador.py:753 app/ponto/tests/test_o261e_f1c4_ressuscita_pergunta_ao_c6.py:156
+```
+
+A cópia segue o formato de `git archive` do wrapper. A identidade do hash e a execução das sondas em PROD ficam [nao verificado]. O envelope padrão escreve arquivos de apoio e altera a role e os grants. Os blocos abaixo são para um envelope já provisionado que só lê. Outubro e novembro seguem o corte de cada empresa, inclusive quando outubro recebe dias civis de setembro. O recorte análogo deixa os fatos específicos da competência 09 pendentes. `bin/codex_pergunta.sh:860` `bin/codex_pergunta.sh:877` `bin/sonda_leitura.sh:121` `bin/sonda_leitura.sh:140` `bin/sonda_leitura.sh:157` `app/ponto/janelas.py:22`
+
+```python
+# O179
+from collections import defaultdict
+from django.utils import timezone
+from folha.export import janela_competencia
+from ponto.models import FechamentoMensal
+from ponto.turnos import batidas_apuraveis, realizado_do_dia, turnos_do_colab
+
+for mes in (10, 11):
+    grupos = defaultdict(list)
+    for f in FechamentoMensal.objects.filter(
+        ano=2026, mes=mes, minutos_previstos__gt=0, horas_trabalhadas=0
+    ).select_related("colaborador__empresa").iterator():
+        c = f.colaborador
+        ini, fim = janela_competencia(c.empresa, mes, 2026)
+        ts = turnos_do_colab(c, ini, fim)
+        pares = {t.data_turno for t in ts}
+        dias = pares | set(batidas_apuraveis(c).filter(
+            timestamp__date__range=(ini, fim)).dates("timestamp", "day"))
+        if dias:
+            minutos = sum(realizado_do_dia(c, d, turnos=ts).minutos or 0 for d in pares)
+            grupos["par_com_horas" if minutos else "sem_horas_pareadas"].append(
+                (c.pk, len(dias), f.minutos_previstos, minutos))
+    for classe, rows in grupos.items():
+        print(mes, classe, len({r[0] for r in rows}),
+              sum(r[1] for r in rows), sum(r[2] for r in rows), sum(r[3] for r in rows))
+    if not grupos:
+        print(mes, "candidatos", 0, 0, 0, 0)
+```
+
+```python
+# O180
+from collections import defaultdict
+from django.db.models import F
+from colaboradores.models import Empresa
+from escala.models import CelulaDia
+from folha.export import competencia_fechada_para_celula, janela_competencia
+
+for mes in (10, 11):
+    grupos = defaultdict(set)
+    for emp in Empresa.objects.all():
+        ini, fim = janela_competencia(emp, mes, 2026)
+        qs = CelulaDia.objects.filter(colaborador__empresa=emp, data__range=(ini, fim),
+                                     data__gt=F("escala_geradora__data_fim"))
+        for cid, dia in qs.values_list("colaborador_id", "data").iterator():
+            grupo = tuple(competencia_fechada_para_celula(emp.pk, mes, 2026, cid, fontes=True))
+            grupos[grupo].add((cid, dia))
+    for grupo, pares in grupos.items():
+        print(mes, grupo or "aberta", len({c for c, _ in pares}), len(pares))
+    if not grupos:
+        print(mes, "candidatas", 0, 0)
+```
+
+```python
+# O216
+# Reconta a foto disponível. A composição dos grupos originais fica [nao verificado].
+from collections import Counter, defaultdict
+from colaboradores.models import Empresa
+from folha.export import janela_competencia
+from ponto.models import DiaPago, TurnoMaterializado
+from ponto.turnos import realizado_do_dia, turnos_do_colab
+
+for mes in (10, 11):
+    grupos = defaultdict(dict)
+    for emp in Empresa.objects.all():
+        ini, fim = janela_competencia(emp, mes, 2026)
+        pagos = DiaPago.objects.filter(colaborador__empresa=emp, ano=2026, mes=mes,
+                                       tipo="dia", versao="motor").select_related("colaborador")
+        for c in {p.colaborador_id: p.colaborador for p in pagos}.values():
+            velho = Counter(TurnoMaterializado.objects.filter(colaborador=c, data_turno__range=(ini, fim))
+                            .values_list("data_turno", "entrada_id", "saida_id"))
+            ts = turnos_do_colab(c, ini, fim)
+            novo = Counter((t.data_turno, getattr(t.entrada, "pk", None),
+                            getattr(t.saida, "pk", None)) for t in ts)
+            for d in {k[0] for k in (velho - novo) + (novo - velho)}:
+                grupos["pareamento_diverge"][c.pk, d] = realizado_do_dia(c, d, turnos=ts).minutos or 0
+            for p in pagos.filter(colaborador=c, minutos_realizados=0):
+                r = realizado_do_dia(c, p.data, turnos=ts)
+                chave = "zero_sem_turno" if r.sem_turno else "zero_com_turno"
+                grupos[chave][c.pk, p.data] = r.minutos or 0
+    for chave in ("pareamento_diverge", "zero_sem_turno", "zero_com_turno"):
+        pares = grupos[chave]
+        print(mes, chave, len({c for c, _ in pares}), len(pares), sum(pares.values()))
+```
+
+```python
+# RETIFICACAO-DA-10-8069-PRIMEIRO
+# Vigente x cálculo em memória. Diferença é candidata; a atribuição de causa fica [nao verificado].
+import logging
+from colaboradores.models import Empresa
+from folha.export import (agregar_export_dominio, competencia_entregue, eventos_do_fechamento_da_competencia,
+                          rubrica_atraso_parcial)
+from ponto.models import DiaPago
+from ponto.services.fechamento import recalcular_fechamento_mes
+
+logging.disable(logging.CRITICAL)
+for mes in (10, 11):
+    for emp in Empresa.objects.filter(pk__in=(2, 3, 4)):
+        txt = competencia_entregue(emp.pk, mes, 2026, registro=True)
+        if txt is None or not txt.conteudo:
+            print(mes, emp.pk, "TXT_comparavel", 0)
+            continue
+        pago = agregar_export_dominio(txt.conteudo.splitlines())
+        devido = recalcular_fechamento_mes(mes, 2026, empresa_id=emp.pk, somente_leitura=True,
+                                            calcular_devido=True, retornar_objeto=True, propagar_falha=True)
+        for rub, evento in (("8069", "atraso_diurno"), ("0243", "intrajornada_diurna")):
+            dif = {}
+            for cid, f in devido.items():
+                mat = (f.colaborador.codigo_dominio or "").strip().zfill(10)
+                if mat in pago:
+                    esperado = dict(eventos_do_fechamento_da_competencia(f)).get(evento, 0)
+                    delta = round(esperado * 100) - pago[mat].get(rub, 0)
+                    if delta:
+                        dif[cid] = delta / 100
+            dias = DiaPago.objects.filter(ano=2026, mes=mes, tipo="dia", versao="motor",
+                                          colaborador_id__in=dif)
+            n = sum(bool(rubrica_atraso_parcial(d.horas_atraso, d.horas_saida_antecipada)
+                         if rub == "8069" else d.horas_intra_indenizada) for d in dias)
+            print(mes, emp.pk, rub, len(dif), n,
+                  round(sum(v for v in dif.values() if v > 0), 2),
+                  round(sum(v for v in dif.values() if v < 0), 2))
+```
+
+```python
+# LOTE-VAZA-ENTRE-COLABS
+# Compara os períodos do motor em memória, antes da escrita de DiaPago.
+import logging
+from collections import Counter
+from unittest.mock import patch
+from django.utils import timezone
+from colaboradores.models import Empresa
+from ponto.calculador.nucleo import periodos_do_resultado
+from ponto.services import fechamento as f
+from ponto.services.dia_pago import _dia_de
+
+logging.disable(logging.CRITICAL)
+original = f.apurar_por_fatia
+agora = timezone.now()
+
+def apurar(mes, emp, ids=None):
+    vistos = {}
+
+    def observar(colab, *args, **kwargs):
+        ap = original(colab, *args, **kwargs)
+        vistos[colab.pk] = ap.resultado
+        return ap
+
+    with patch.object(f, "apurar_por_fatia", observar):
+        mensais = f.recalcular_fechamento_mes(
+            mes, 2026, empresa_id=emp.pk, colaborador_ids=ids, somente_leitura=True,
+            calcular_devido=True, agora=agora, propagar_falha=True)
+    dias = Counter()
+    for cid, r in vistos.items():
+        for p in periodos_do_resultado(r):
+            dias[cid, _dia_de(p, r.dia_da_jornada)] += p.minutos_trabalhados
+    return mensais, dias
+
+for mes in (10, 11):
+    distintos, pares, delta = set(), set(), 0
+    for emp in Empresa.objects.filter(ativa=True):
+        lote, dias_lote = apurar(mes, emp)
+        for cid in lote:
+            _, solo = apurar(mes, emp, [cid])
+            dias = {k for k in dias_lote if k[0] == cid} | set(solo)
+            for k in dias:
+                d = solo[k] - dias_lote[k]
+                if abs(d) > 0.01:
+                    distintos.add(cid)
+                    pares.add(k)
+                    delta += abs(d)
+    print(mes, "trabalhadas_min_delta_absoluto", len(distintos), len(pares), round(delta, 2))
+```
+
+```python
+# GRADE-09-PAUTA
+# Recorte análogo. Mostra gravado x devido em 10/11; entrega histórica [nao verificado].
+import logging
+from collections import defaultdict
+from colaboradores.models import Empresa
+from folha.export import competencia_entregue, eventos_do_fechamento_da_competencia
+from ponto.models import DiaPago, FechamentoMensal
+from ponto.services.fechamento import recalcular_fechamento_mes
+
+logging.disable(logging.CRITICAL)
+for mes in (10, 11):
+    grupos = defaultdict(dict)
+    for emp in Empresa.objects.all():
+        if not competencia_entregue(emp.pk, mes, 2026):
+            continue
+        antes = FechamentoMensal.objects.filter(ano=2026, mes=mes, colaborador__empresa=emp)
+        depois = recalcular_fechamento_mes(mes, 2026, empresa_id=emp.pk, somente_leitura=True,
+                                            calcular_devido=True, retornar_objeto=True, propagar_falha=True)
+        for f in antes.select_related("colaborador"):
+            d = depois.get(f.colaborador_id)
+            if d is None:
+                continue
+            pago = dict(eventos_do_fechamento_da_competencia(f))
+            devido = dict(eventos_do_fechamento_da_competencia(d))
+            for rub in pago.keys() | devido.keys():
+                delta = round(devido.get(rub, 0) - pago.get(rub, 0), 2)
+                if delta:
+                    grupos[rub][f.colaborador_id] = delta
+    for rub, dif in grupos.items():
+        dias = DiaPago.objects.filter(ano=2026, mes=mes, tipo="dia", versao="motor",
+                                      colaborador_id__in=dif).count()
+        print(mes, rub, len(dif), dias, round(sum(dif.values()), 2))
+    if not grupos:
+        print(mes, "rubricas_com_delta_mensal", 0)
+```
+
+```python
+# CHAMADO-NASCE-EM-EXPORTADA
+from collections import defaultdict
+from datetime import date
+from django.db.models import Q
+from chamados.juizes import competencia_do_chamado
+from chamados.models import ChamadoColaborador
+from folha.models import ExportacaoDominio
+
+emissores = {"batida_ausente", "turno_aberto", "disputa_supervisao", "disputa_supervisao_manual",
+             "sem_previsao_escala", "ausencia_colab", "justificativa", "justificativa_colab",
+             "app_colaborador", "batida_fora_horario", "regularizacao_externa"}
+grupos = defaultdict(set)
+exports = ExportacaoDominio.objects.filter(ano=2026, mes__in=(10, 11))
+for ch in ChamadoColaborador.objects.filter(criado_em__date__gte=date(2026, 9, 2)).select_related(
+    "colaborador__empresa", "celula"
+).iterator():
+    cc = competencia_do_chamado(ch)
+    if not cc or cc.ano != 2026 or cc.mes not in (10, 11):
+        continue
+    vigente_no_ato = exports.filter(empresa_id=ch.colaborador.empresa_id, mes=cc.mes,
+                                     gerado_em__lte=ch.criado_em).filter(
+        Q(invalidada_em=None) | Q(invalidada_em__gt=ch.criado_em)).exists()
+    if vigente_no_ato:
+        origem = ch.modulo_origem if ch.modulo_origem in emissores else "outros"
+        grupos[cc.mes, origem].add((ch.colaborador_id, cc.dia))
+for mes in (10, 11):
+    linhas = [(origem, pares) for (m, origem), pares in grupos.items() if m == mes]
+    for origem, pares in linhas or [("total", set())]:
+        print(mes, origem, len({c for c, _ in pares}), len(pares))
+```
+
+```python
+# COL369-TRES-RESTANTES
+from django.db.models import F
+from colaboradores.models import Colaborador
+from escala.models import CelulaDia, EscalaColaborador
+from folha.export import janela_competencia
+from ponto.juiz_batida import periodos_do_dia
+from ponto.models import DiaPago
+
+for c in Colaborador.objects.filter(pk=369).select_related("empresa"):
+    for mes in (10, 11):
+        ini, fim = janela_competencia(c.empresa, mes, 2026)
+        celulas = CelulaDia.objects.filter(colaborador=c, data__range=(ini, fim))
+        dias_tipo = set()
+        for cel in celulas.filter(escala_geradora__isnull=False).select_related("escala_geradora__tipo_escala"):
+            r = periodos_do_dia(cel, cel.escala_geradora.tipo_escala, conferir_tipo_nominal=True)
+            if any(p.get("tipo_divergente") for p in r.get("papeis", ())):
+                dias_tipo.add(cel.data)
+        pagos = DiaPago.objects.filter(colaborador=c, ano=2026, mes=mes, versao="motor", tipo="dia")
+        zero = list(pagos.filter(horas_trabalhadas__gt=0, minutos_realizados=0))
+        intra = list(pagos.filter(data__in=dias_tipo))
+        dias_vig = celulas.filter(escala_geradora__data_fim__lt=F("escala_geradora__data_inicio")).count()
+        inv = EscalaColaborador.objects.filter(colaborador=c, data_inicio__range=(ini, fim),
+                                                data_fim__lt=F("data_inicio")).exists()
+        print(mes, "0243_tipo_divergente", int(bool(dias_tipo)), len(dias_tipo),
+              round(sum(d.horas_intra_indenizada for d in intra), 2))
+        print(mes, "trabalhadas_realizado_zero", int(bool(zero)), len(zero),
+              round(sum(d.horas_trabalhadas for d in zero), 2))
+        print(mes, "vinculo_invertido_na_janela_ou_na_celula", int(inv or dias_vig > 0), dias_vig)
+```
+
+```python
+# LOTE-1-PENDENTES
+# (2) Contrafactual usa o cadastro atual. Datas, pautas e autorizações fora do recorte ficam [nao verificado].
+import logging
+from collections import defaultdict
+from unittest.mock import patch
+from core import regua_cct
+from colaboradores.models import Empresa
+from escala.services.fase_12x36 import dias_de_fase_as_of
+from folha.export import eventos_do_fechamento_da_competencia, janela_competencia
+from ponto.models import Ausencia, DiaPago, FechamentoMensal
+from ponto.services.fechamento import recalcular_fechamento_mes
+from ponto.turnos import batidas_apuraveis, datas_da_ausencia
+
+logging.disable(logging.CRITICAL)
+original = regua_cct.regua_para
+
+def forcar_clt(c, *args, **kwargs):
+    empresa = c.empresa
+    anterior = empresa.regime_trabalhista
+    empresa.regime_trabalhista = "clt"
+    try:
+        return original(c, *args, **kwargs)
+    finally:
+        empresa.regime_trabalhista = anterior
+
+for mes in (10, 11):
+    grupos = defaultdict(set)
+    fase = set()
+    fora_admissao = set()
+    f
+
+[truncado em 20000 de 40943 caracteres]
+
+## 11/12 17:14 · sessao ccf455bc9ea7 · INVENTARIO-PELA-REGRA · sonda · origem=Code
+
+RESUMO: bloqueia 1 | proximo: obter TXT comparavel de SDF e intermitente nas competencias 10 e 11 | onde: app/docs/BACKLOG.md:1747
+O277	0	0	0	0	nao-medido	OBRA	app/docs/BACKLOG.md:1747 define o recorte SDF e intermitente. Na sonda, ambos zeram em 10, 11 e 10+11. Os 125 colabs e 281 dias são de semanal_sem_flag_sdf. Com sem_txt_comparavel, a condição de ausência de dinheiro errado exportado fica [nao verificado]. Aplica-se o «senao OBRA» do corte em x_aval.txt:2. Comentário de O277.py:1 [nao verificado].
 
 ## 11/12 17:13 · sessao 0ef81f25f8c0 · INVENTARIO-PELA-REGRA · sonda · origem=Code
 
@@ -361,370 +711,4 @@ AVISO-ENTRADA-ANTECIPADA	NAO-ACONTECE	app/docs/BACKLOG.md:1273 e app/api/views.p
 AVISO-ESPURIA-JANELA (desenho)	NAO-ACONTECE	app/docs/BACKLOG.md:1274 e app/api/views.py:813. “Folha” identifica quem aprova o desenho do aviso no app.	-
 ```
 
-## 11/12 17:00 · sessao 06ae01f247e4 · - · - · origem=Ronald (tmux)
-
-```tsv
-id	veredito	prova	sonda_se_medir
-PORTAO-FATURAMENTO-RESTO	ACONTECE	bin/gerar_estado.py:420 publica os dois placares, sem o N/15 e a sequência exigidos em app/docs/LEIS.md:141.	-
-O285	ACONTECE	bin/simular_folha.sh:73 força recálculo na sombra. app/folha/management/commands/simular_folha.py:123 grava e :130 oferece leitura.	-
-O293	ACONTECE	app/folha/porta_export.py:798 separa as falhas. :817 grava a soma e :819 monta detalhe sem as duas parcelas.	-
-O294	MEDIR	[nao verificado] app/folha/models.py:75 e app/folha/services/vigia_txt.py:253 dão a comparação, sem atribuir o episódio histórico.	11/2026 emp4: ExportacaoDominio.conteudo vigente × TXT do FechamentoMensal. 0270→0243 confirma recidiva, igual limpa o recorte, sem exportação é inconclusivo.
-O299	NAO-ACONTECE	bin/gerar_backlog_topo.py:31 rotula obras. “Dinheiro” está na nota de escopo em app/docs/BACKLOG.md:1770.	-
-O301	NAO-ACONTECE	app/ponto/tests/test_o280_bateria_da_lei.py:1114 guarda IDs de testes. “Dinheiro” está na nota de escopo em app/docs/BACKLOG.md:1772.	-
-O302	NAO-ACONTECE	bin/suite.sh:895 executa testes. “Dinheiro” está na nota de escopo em app/docs/BACKLOG.md:1773.	-
-O303	NAO-ACONTECE	app/ponto/motor_calculo_v2.py:3062, :3204 e :3526 carimbam períodos fechados. “Segurança” é o invariante para o selo de testes em app/docs/BACKLOG.md:1774.	-
-CITACAO-POR-LINHA-DERIVA	NAO-ACONTECE	app/docs/BACKLOG.md:1793 cita “fechamento” como trecho do código localizado por referência antiga. A obra trata de citações.	-
-TRAVA-FILA1-STRING-E-TRUTHY	NAO-ACONTECE	bin/gerar_avais.py:60 ordena avais. “Export” é o ID de exemplo e “falta” refere-se à guarda da fila em app/docs/BACKLOG.md:1811.	-
-CELULA-DE-ESTADO-TEM-FORMA	NAO-ACONTECE	bin/hook_stop_fila1.py:427 lê a forma do backlog. “Fechamento” é estado da obra e “falta” é a guarda de formato em app/docs/BACKLOG.md:1812.	-
-REVERSAO-DA-10-NAO-COBRE-O-CARIMBO-DO-ESPELHO	ACONTECE	bin/snapshot_relavratura_10_2026.py:31 e bin/restore_relavratura_10_2026.py:81 usam lista fixa, omitindo os carimbos de app/ponto/services/fechamento.py:1411.	-
-APLICACAO-ATIVA-EM-EMPRESA-SEM-CCT	MEDIR	[nao verificado] app/core/services/aplicacao_convencao.py:120 admite criar ativo. app/core/regua_cct.py:363 ignora aplicação de empresa fora do regime CCT.	11/2026: core_aplicacaoconvencao ativo, empresa.regime_trabalhista≠cct e convenção vigente em novembro. >0 confirma cadastro ativo ignorado, 0 limpa o recorte.
-```
-
-## 11/12 16:58 · sessao e823c764a224 · INVENTARIO-PELA-REGRA · leitura · origem=Code
-
-RESUMO: achado 16 | proximo: rodar sondas de 10 e 11 | onde: bin/codex_pergunta.sh:10
-
-```tsv
-id	numero	fonte	veredito	prova
-JUIZ-DE-DONO-DO-DIA	394 dias-colab em 787 perguntas vivas no censo publicado. Colabs distintos sem dono publicado em 10/11 [nao verificado]	RELATO + sonda	PENDENTE-SONDA	app/docs/RELATO-ARQUIVO.md:49373, app/docs/BACKLOG.md:1231, app/escala/services/cadastro_realidade.py:1245
-O54	4 dias-colab atribuídos na competência 11. Outra triagem nomeia 2 colabs em 2 dias de novembro civil. União, resíduo da frota e delta atribuível no TXT [nao verificado]	RELATO + sonda	PENDENTE-SONDA	app/docs/RELATO.md:696,1612, app/core/espelho_verdade.py:76, app/folha/porta_export.py:26
-PRE-MAPA-E4D	25 campos, 1.697 leitores detectados, 1.588 descobertos, 48 perguntas e 25 portas. Zero alteração de produção pelo instrumento. Execução histórica rc=0 e zero erro de parse. Reprodução nesta cópia [nao verificado]	RELATO + BACKLOG	SAIDA-SIMPLES	app/docs/RELATO-ARQUIVO.md:48490,48491,48493,48494,48495,48518,48519, app/docs/BACKLOG.md:2556
-JV1-MERGE-FILA	7/7 empresas no corte 21 na medição registrada. Efeito do resíduo dos cortes 2/28 em colabs, dias e rubricas de 10/11 [nao verificado]	código + sonda	PENDENTE-SONDA	app/ponto/services/fechamento.py:793,803,815,854, app/docs/BACKLOG.md:2774
-FIO-E0-V4-E3-LEITORES	232 dias-colab no universo histórico. BACKLOG registra absorção por 90f3fa66b. Colabs distintos e dias na divergência atual [nao verificado]	BACKLOG + sonda	PENDENTE-SONDA	app/docs/BACKLOG.md:2542,2553, app/docs/RELATO-ARQUIVO.md:46560, app/chamados/services/tarefa_do_dia.py:876
-SILENCIO-VENCIDO-VOLTA	12 chamados vencidos no censo inicial, 11 em outra medição da coorte. Identidade das coortes, colabs distintos e dias em 10/11 [nao verificado]	BACKLOG + RELATO + sonda	PENDENTE-SONDA	app/docs/BACKLOG.md:915, app/docs/RELATO-ARQUIVO.md:46533, app/chamados/services/painel.py:190,328, app/chamados/services/verbos.py:51
-O10	16 lançamentos, 12 aprovados e 33,22 h na 0200 na prévia histórica. Em 11 há 12 registros-dia classificados como ausência por troca aprovada. Colabs distintos e erro atribuível no TXT de 10/11 [nao verificado]	RELATO + sonda	PENDENTE-SONDA	app/docs/RELATO-ARQUIVO.md:16325,19789,46683, app/ponto/portas/celula.py:819, app/folha/export.py:224,310
-O58	1.709 espelhos livres sem hash no censo histórico. Total sem hash 1.716/1.720, contando 7 emitidos por competência. Colabs distintos e dias de emissões livres em 10/11 [nao verificado]	RELATÓRIOS-PLANO + sonda	PENDENTE-SONDA	app/docs/RELATORIOS-PLANO.md:464, app/relatorios/models.py:49, app/relatorios/services.py:112
-O243	5/7 famílias com censo declarado. Faltam ausência/férias e folha/export. Placar estrutural publicado 19/20. Zero impacto direto na folha pelo censo. Top 30 por duração e certidões de equivalência [nao verificado]	censo da cópia + RELATO	SAIDA-SIMPLES	bin/esmeril_familias.py:3,35,55, app/docs/RELATO.md:1060, app/docs/BACKLOG.md:1658
-INTERVALO-DECLARADO	84 colabs, 132 dias e 131,4 h de intra indenizada na competência 10. Efeito exato de cada aprovação e erro no TXT [nao verificado]	CORTES + BACKLOG	OBRA	app/docs/CORTES.md:424, app/docs/BACKLOG.md:1688, app/chamados/services/validacao.py:811
-INTERMITENTE-K-FORA-DO-DNA	A largura tem 2, 4 ou 6 marcos. Colabs e dias históricos que mudam de largura quando o template ganha ou perde uma pausa [nao verificado]	código + sonda	PENDENTE-SONDA	app/escala/utils.py:1441,1483,1519, app/docs/BACKLOG.md:1712
-O277	Intermitente em 10 então aberta: 3 colabs, 3 dias e 35,64 h de dobra. O histórico documenta 24,60 h pagas a 2 colabs em competência exportada. SDF e conciliação por rubrica com o TXT de 10/11 [nao verificado]	RELATO + sonda	PENDENTE-SONDA	app/docs/RELATO-ARQUIVO.md:902,904,45028, app/docs/BACKLOG.md:1747,2489, app/docs/CORTES.md:624
-JANELA-DO-NOTURNO-CRAVADA	Janela fixa de 22h a 05h. Os 3.057 dias publicados misturam posição da pausa e regra noturna. Colabs, dias e delta isolado da rubrica 0025 [nao verificado]	código + RELATO + sonda	PENDENTE-SONDA	app/ponto/motor_calculo_v2.py:99,1089, app/core/models.py:72, app/docs/BACKLOG.md:1832, app/docs/RELATO.md:58
-TOLERANCIA-SEM-LEITOR	Fixture semanal de 0 para 15 min de HE. Colabs, dias e delta de atraso e HE na frota de 10/11 [nao verificado]	RELATO + sonda	PENDENTE-SONDA	app/core/models.py:59, app/core/regua_cct.py:72, app/ponto/motor_calculo_v2.py:2259,3464, app/docs/RELATO.md:1157,1158,1165
-ESMERIL-SEM-BORDA	10 sítios no inventário de janelas. Colabs e dias efetivamente perdidos ou duplicados em 10/11 [nao verificado]	RELATO + sonda	PENDENTE-SONDA	app/docs/RELATO-ARQUIVO.md:47581, app/ponto/turnos.py:2931, app/ponto/services/dia_do_colab.py:57, app/ponto/services/abriu_nao_bateu.py:165
-ESMERIL-SEM-DIAS-PREVISTOS	2 colabs e 9 dias excedentes na amostra histórica da competência 08. Frota e eventual efeito no TXT de 10/11 [nao verificado]	RELATO + sonda	PENDENTE-SONDA	app/docs/RELATO-ARQUIVO.md:47572,47586, app/ponto/services/fechamento.py:1291,1329, app/docs/BACKLOG.md:2270
-```
-
-As sondas usam a janela de apuração de cada empresa e contam pares `(colab, dia)`. `10+11` deduplica os colaboradores entre competências. No cruzamento com o TXT, a rubrica é mensal. O delta mensal e a atribuição a um dia precisam de provas próprias. Execução das sondas [nao verificado]. `app/ponto/janelas.py:22,66`, `app/folha/export.py:224,310,661`, `bin/codex_pergunta.sh:21`, `bin/sonda_leitura.sh:235`.
-
-```python
-# JUIZ-DE-DONO-DO-DIA
-# app/chamados/models.py:4058, app/chamados/juizes.py:971,
-# app/escala/services/cadastro_realidade.py:1245
-from django.utils import timezone
-from chamados.juizes import pergunta_viva
-from chamados.models import PerguntaDisputa as P
-from colaboradores.models import Empresa
-from escala.services.cadastro_realidade import dias_na_lista, lista
-from ponto.janelas import janela_fechamento
-
-agora = timezone.now()
-donos = dias_na_lista(lista(agora=agora, falha_da_c5_sobe=True))
-total = set()
-for mes in (10, 11):
-    sem_dono = set()
-    for empresa in Empresa.objects.only("dia_inicio_competencia"):
-        janela = janela_fechamento(mes, 2026, empresa)
-        perguntas = P.objects.filter(
-            P.q_vivas(), colaborador__empresa=empresa, data_evento__range=janela,
-            conversa=False, via_resolucao__in=(P.VIA_ADESAO, P.VIA_CADASTRO_FOLGA),
-        ).select_related("colaborador__empresa", "disputa", "chamado_destino", "celula")
-        for p in perguntas:
-            if pergunta_viva(p, agora=agora):
-                chave = p.colaborador_id, p.data_evento
-                if donos.get((chave[0], str(chave[1]))) not in ("CADASTRO", "BATIDA", "ESTRUTURA"):
-                    sem_dono.add(chave)
-    total |= sem_dono
-    print(mes, "sem_dono_na_lista", len({c for c, _ in sem_dono}), len(sem_dono))
-print("10+11", len({c for c, _ in total}), len(total))
-```
-
-```python
-# O54
-# Triagem da E3: divergência estrutural no E6 também vista no espelho x DiaPago.
-# A identidade causal O54 continua [nao verificado] sem a triagem da geometria.
-# app/ponto/management/commands/e6_oraculo.py:328,365,378
-# app/folha/porta_export.py:113, app/folha/export.py:310,795,1100
-from collections import Counter
-from django.utils import timezone
-from colaboradores.models import Empresa
-from folha.export import (
-    _rubricas_map, agregar_export_dominio, competencia_entregue, montar_linhas_export,
-)
-from folha.porta_export import dias_fora_do_dia_pago
-from ponto.janelas import janela_fechamento
-from ponto.management.commands.e6_oraculo import (
-    InsumosDoDono, diferenca_e_a_janela_declarada, minutos_do_espelho,
-)
-from ponto.models import FechamentoMensal
-from ponto.services.espelho import espelho_do_colab
-
-agora = timezone.now()
-hoje = timezone.localtime(agora).date()
-total = set()
-for mes in (10, 11):
-    pares, sem_txt = set(), set()
-    soma = Counter()
-    for empresa in Empresa.objects.filter(ativa=True):
-        ini, fim = janela_fechamento(mes, 2026, empresa)
-        candidatos = {}
-        fechamentos = FechamentoMensal.objects.filter(
-            colaborador__empresa=empresa, mes=mes, ano=2026,
-        ).select_related("colaborador__empresa")
-        for f in fechamentos.iterator():
-            c = f.colaborador
-            esp = espelho_do_colab(c, hoje, ini, fim, agora=agora)
-            ins = InsumosDoDono(c, ini, fim, hoje, espelho=esp, agora=agora)
-            divergencias, motivo = dias_fora_do_dia_pago(c, mes, 2026, ini, fim)
-            if motivo:
-                continue
-            lavrado = {r["dia"] for r in divergencias}
-            for dia in esp["dias"]:
-                d = dia["data"]
-                chave = str(d)[:10]
-                if chave not in lavrado or dia.get("isencao") or dia.get("ausencia") is not None:
-                    continue
-                minutos, _ = minutos_do_espelho(dia)
-                if minutos is None:
-                    continue
-                delta = ins.oraculo.minutos.get(chave, 0) - minutos
-                if abs(delta) > 10 and not diferenca_e_a_janela_declarada(delta, dia):
-                    if ins.dono(d) == "ESTRUTURA":
-                        pares.add((c.pk, d))
-                        candidatos[c.pk] = (c.codigo_dominio or "").strip().zfill(10)
-        if not candidatos:
-            continue
-        vigente = competencia_entregue(empresa.pk, mes, 2026, registro=True)
-        if not vigente or (not vigente.conteudo and vigente.total_linhas):
-            sem_txt.update(candidatos)
-            continue
-        antes = agregar_export_dominio(vigente.conteudo.splitlines())
-        depois = agregar_export_dominio(montar_linhas_export(empresa, mes, 2026)[0])
-        codigos = {r.codigo_fopag.zfill(4) for r in _rubricas_map(empresa).values()
-                   if r.tipo == "horas"}
-        for mat in set(candidatos.values()) - {"0000000000"}:
-            for rubrica in codigos:
-                soma[rubrica] += depois.get(mat, {}).get(rubrica, 0) - antes.get(mat, {}).get(rubrica, 0)
-    total |= pares
-    print(mes, "candidatos", len({c for c, _ in pares}), len(pares), "sem_txt", len(sem_txt),
-          "gravado_atual_menos_txt_h", {k: v / 100 for k, v in soma.items() if v})
-print("10+11", len({c for c, _ in total}), len(total))
-```
-
-```python
-# JV1-MERGE-FILA
-# app/ponto/services/fechamento.py:627,647,804,815,859
-# app/ponto/services/espelho.py:52, app/folha/export.py:419
-from collections import Counter
-from unittest.mock import patch
-from colaboradores.models import Empresa
-from core import feriados
-from escala.alimentacao import celulas_do_periodo
-from folha.export import eventos_do_fechamento_da_competencia
-from ponto.janelas import corte_da_empresa
-from ponto.services import fechamento as f
-from ponto.services.espelho import somar_periodos
-
-ler_feriados, apurar = feriados.feriados_do_colab, f.apurar_por_fatia
-extremas = [e.pk for e in Empresa.objects.only("dia_inicio_competencia")
-            if corte_da_empresa(e) in (2, 28)]
-total = set()
-for mes in (10, 11):
-    ids = list(f.universo_da_competencia(mes, 2026).filter(
-        empresa_id__in=extremas).values_list("pk", flat=True))
-
-    def rodada(incluir_bordas):
-        dias = {}
-
-        def bordas(c, ini, fim, **kw):
-            if incluir_bordas and kw.get("celulas") is not None:
-                for d in (ini, fim):
-                    kw["celulas"].update(celulas_do_periodo([c.pk], d, d))
-            return ler_feriados(c, ini, fim, **kw)
-
-        def captar(c, ini, fim, *args, **kw):
-            ap = apurar(c, ini, fim, *args, **kw)
-            for d in set(ap.resultado.dia_da_jornada.values()):
-                if ini <= d <= fim:
-                    dias[c.pk, d] = somar_periodos(ap.resultado, dentro=(d, d))
-            return ap
-
-        with patch.object(feriados, "feriados_do_colab", bordas), patch.object(f, "apurar_por_fatia", captar):
-            r = f.recalcular_fechamento_mes(
-                mes, 2026, colaborador_ids=ids, somente_leitura=True,
-                calcular_devido=True, retornar_objeto=True, propagar_falha=True,
-            ) if ids else {}
-        return dias, {i: dict(eventos_do_fechamento_da_competencia(x)) for i, x in r.items()}
-
-    d0, r0 = rodada(False)
-    d1, r1 = rodada(True)
-    pares = {k for k in d0.keys() | d1.keys() if d0.get(k) != d1.get(k)}
-    afetados = {c for c, _ in pares}
-    soma = Counter()
-    for c in r0.keys() & r1.keys():
-        for rubrica in r0[c].keys() | r1[c].keys():
-            delta = round(r1[c].get(rubrica, 0) - r0[c].get(rubrica, 0), 2)
-            if delta:
-                afetados.add(c)
-                soma[rubrica] += delta
-    total |= afetados
-    print(mes, len(afetados), len(pares), "sem_par_mensal", len(set(ids) - (r0.keys() & r1.keys())),
-          "delta_h", {k: round(v, 2) for k, v in soma.items()})
-print("10+11", len(total))
-```
-
-```python
-# FIO-E0-V4-E3-LEITORES
-# SILENCIO-VENCIDO-VOLTA
-# O silêncio vencido é subconjunto da divergência. app/docs/RELATO-ARQUIVO.md:46560
-# app/chamados/services/painel.py:158,316,328, app/chamados/services/verbos.py:51
-# app/chamados/services/tarefa_do_dia.py:876, app/chamados/juizes.py:2668
-from collections import defaultdict
-from django.utils import timezone
-from chamados.catalogo.motor import COBRANCA
-from chamados.juizes import competencia_do_chamado
-from chamados.models import ChamadoColaborador
-from chamados.services.painel import qs_na_fila
-from chamados.services.tarefa_do_dia import tarefa_do_dia
-from chamados.services.verbos import FORA_DA_LISTA_PADRAO, HISTORICO, particionar_verbos
-
-agora = timezone.now()
-base = ChamadoColaborador.objects.filter(status_local__in=COBRANCA).order_by()
-contados = set(qs_na_fila(_base=base, agora=agora).values_list("pk", flat=True))
-verbos = particionar_verbos(base, agora=agora)["mapa"]
-listados = {pk for pk, v in verbos.items() if v not in FORA_DA_LISTA_PADRAO}
-grupos = defaultdict(set)
-tarefas = {}
-for ch in base.filter(pk__in=contados ^ listados).select_related("colaborador__empresa", "celula"):
-    comp = competencia_do_chamado(ch)
-    if comp is None or comp.ano != 2026 or comp.mes not in (10, 11):
-        continue
-    par = ch.colaborador_id, comp.dia
-    grupos[comp.mes, "divergencia_lista_contador"].add(par)
-    if par not in tarefas:
-        tarefas[par] = tarefa_do_dia(ch.colaborador, comp.dia, agora)["verbos"]
-    if (ch.pk in tarefas[par]) != (ch.pk in contados):
-        grupos[comp.mes, "divergencia_tarefa_contador"].add(par)
-    if ch.pk in contados and verbos.get(ch.pk) == HISTORICO and ch.silenciado_ate <= agora:
-        grupos[comp.mes, "silencio_vencido_omitido"].add(par)
-
-for classe in ("divergencia_lista_contador", "divergencia_tarefa_contador", "silencio_vencido_omitido"):
-    a, b = grupos[10, classe], grupos[11, classe]
-    for comp, pares in ((10, a), (11, b), ("10+11", a | b)):
-        print(comp, classe, len({c for c, _ in pares}), len(pares))
-```
-
-```python
-# O10
-# 0200 no TXT é exposição mensal. SOLO segue sem par comprovado.
-# app/ponto/portas/celula.py:819, app/ponto/models.py:328, app/folha/export.py:310,661
-from collections import defaultdict
-from datetime import date
-from functools import lru_cache
-from django.db.models import Q
-from colaboradores.models import Colaborador
-from core.models import LogAuditoria
-from folha.export import agregar_export_dominio, competencia_entregue
-from ponto.janelas import janela_fechamento, periodo_apuracao
-from ponto.models import Ausencia, DiaPago
-
-@lru_cache(None)
-def txt(empresa_id, mes):
-    r = competencia_entregue(empresa_id, mes, 2026, registro=True)
-    return agregar_export_dominio(r.conteudo.splitlines()) if r and r.conteudo else None
-
-lo, hi = periodo_apuracao(10, 2026, 2)[0], periodo_apuracao(11, 2026, 28)[1]
-cartas, pares = set(), set()
-trilha = LogAuditoria.objects.filter(acao="trocar_plantao", modelo="Ausencia").filter(
-    Q(valor_depois__cedente__data__range=(lo.isoformat(), hi.isoformat())) |
-    Q(valor_depois__substituto__data__range=(lo.isoformat(), hi.isoformat())),
-)
-for reg in trilha.values_list("valor_depois", flat=True):
-    for papel in ("cedente", "substituto"):
-        lado = (reg or {}).get(papel)
-        if lado:
-            cartas.add(lado["ausencia_id"])
-            pares.add((papel, lado["colaborador_id"], date.fromisoformat(lado["data"])))
-pedidos = Ausencia.objects.filter(tipo="troca_de_plantao", data__range=(lo, hi))
-for c, d in pedidos.exclude(status="rejeitada").exclude(pk__in=cartas).values_list("colaborador_id", "data"):
-    pares.add(("pedido_sem_par", c, d))
-colabs = Colaborador.objects.select_related("empresa").in_bulk({c for _, c, _ in pares})
-total = set()
-for mes in (10, 11):
-    grupos = defaultdict(set)
-    for papel, c, d in pares:
-        if c in colabs:
-            ini, fim = janela_fechamento(mes, 2026, colabs[c].empresa)
-            if ini <= d <= fim:
-                grupos[papel].add((c, d))
-    dias_pagos = {(r.colaborador_id, r.data): r for r in DiaPago.objects.filter(
-        ano=2026, mes=mes, versao="motor", tipo=DiaPago.TIPO_DIA, colaborador_id__in=colabs)}
-    for papel in ("cedente", "substituto", "pedido_sem_par"):
-        dias = grupos[papel]
-        total |= dias
-        ids = {c for c, _ in dias}
-        linhas = [dias_pagos[k] for k in dias & dias_pagos.keys()]
-        mensal, sem_txt = 0, 0
-        for c in ids:
-            col = colabs[c]
-            arquivo = txt(col.empresa_id, mes)
-            sem_txt += arquivo is None
-            mat = (col.codigo_dominio or "").strip().zfill(10)
-            mensal += (arquivo or {}).get(mat, {}).get("0200", 0)
-        print(mes, papel, len(ids), len(dias), "sem_lavra", len(dias - dias_pagos.keys()),
-              "sem_txt", sem_txt, {"0200_txt_mensal_h": mensal / 100,
-              "folga_trabalhada_h": round(sum(r.horas_folga_trabalhada for r in linhas), 2),
-              "adicional_noturno_h": round(sum(r.horas_noturnas for r in linhas), 2),
-              "intrajornada_h": round(sum(r.horas_intra_indenizada for r in linhas), 2)})
-print("10+11", len({c for c, _ in total}), len(total))
-```
-
-```python
-# O58
-# app/relatorios/models.py:23,32,49,56, app/relatorios/services.py:112
-from datetime import timedelta
-from django.db.models import Q
-from colaboradores.models import Colaborador
-from ponto.janelas import janela_fechamento, periodo_apuracao
-from relatorios.models import RegistroPDFAuditavel as R
-
-lo, hi = periodo_apuracao(10, 2026, 2)[0], periodo_apuracao(11, 2026, 28)[1]
-registros = list(R.objects.filter(
-    Q(hash_sha256__isnull=True) | Q(hash_sha256=""),
-    tipo=R.ESPELHO_LIVRE, data_inicio__lte=hi, data_fim__gte=lo,
-).exclude(colaborador_id=None).values_list("colaborador_id", "data_inicio", "data_fim"))
-colabs = Colaborador.objects.select_related("empresa").in_bulk({c for c, _, _ in registros})
-total = set()
-for mes in (10, 11):
-    pares = set()
-    for c, a, b in registros:
-        if c not in colabs:
-            continue
-        ini, fim = janela_fechamento(mes, 2026, colabs[c].empresa)
-        a, b = max(a, ini), min(b, fim)
-        pares.update((c, a + timedelta(days=i)) for i in range((b - a).days + 1))
-    total |= pares
-    print(mes, len({c for c, _ in pares}), len(pares))
-print("10+11", len({c for c, _ in total}), len(total),
-      "colabs_sem_empresa_atribuivel", len({c for c, _, _ in registros} - colabs.keys()))
-```
-
-```python
-# INTERVALO-DECLARADO
-# Complemento ao censo de 84 colabs. Mede a ATA atual e a lavra após validação.
-# Antes/depois da mesma validação e histórico de retorno no ato [nao verificado].
-# app/escala/models.py:1663,1791, app/ponto/marcos.py:12,20
-# app/chamados/services/validacao.py:811, app/ponto/models.py:340
-from chamados.models import DecisaoPergunta
-from colaboradores.models import Empresa
-from escala.models import CelulaDia
-from ponto.janelas import janela_fechamento
-from ponto.marcos import chaves_de_ocorrencia, estado_da_lampada
-from ponto.models import Batida, DiaPago
-
-for mes in (10, 11):
-    abertas, validadas = set(), set()
-    for empresa in Empresa.objects.only("dia_inicio_compe
-
-[truncado em 20000 de 37861 caracteres]
-
-_12026 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12028 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
