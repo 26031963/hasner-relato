@@ -1,7 +1,76 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 07:17** · publicado em **11/12/2026 07:19** (UTC-3)
+> Ultima resposta processada: **11/12/2026 07:21** · publicado em **11/12/2026 07:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 07:21 · sessao 939b3d26e568 · ORACULO-E6-43-DEFEITOS · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: fechar os escapes de reexportação estática e de tabela no ramo com previsto | onde: app/ponto/tests/test_oraculo_r1_c33.py:286
+
+A cópia contém o selo anterior. Li a c37 pelo `x_diff.patch` e fiz os contraexemplos por rastreamento estático. O vínculo com `944456f14`, a execução da suíte e os resultados em produção ficam [nao verificado]. Entrego o laudo aqui porque a regra de somente leitura impede gravar o `r.md` incremental. `app/ponto/tests/test_oraculo_r1_c33.py:3` · `x_diff.patch:1`
+
+### 1. Os dois bloqueios
+
+**B1 — A estrela direta e a cadeia com `__all__` literal estão cobertas. Uma reexportação com `__all__` importado ainda escapa.** Neste exemplo, `__all__` é uma lista literal em outro módulo da cópia. `exportados()` avalia a lista com vínculos globais apenas de `ponte`, perde `nomes.PUBLICOS` e devolve `()`. O selo seleciona `leitor` como candidato por causa da estrela, mas deixa a chamada a `oficial` sem resolução. `app/ponto/tests/test_oraculo_r1_c37.py:109` · `app/ponto/tests/test_oraculo_r1_c33.py:149` · `app/ponto/tests/test_oraculo_r1_c33.py:286`
+
+```python
+# nomes.py
+PUBLICOS = ['oficial']
+
+# ponte.py
+from nomes import PUBLICOS
+from escala.models import piso_intervalo_art71 as oficial
+__all__ = PUBLICOS
+
+# leitor.py
+from ponte import *
+
+def ler(jornada):
+    return oficial(jornada)
+```
+
+A mesma lacuna aparece com um apelido de **módulo**. Se `ponte` tem `import escala.models as modelos`, o consumidor que faz `from ponte import *` e chama `modelos.piso_intervalo_art71(jornada)` fica com a referência `ponte.modelos.piso_intervalo_art71`. O resolvedor procura o módulo `ponte.modelos` e perde o vínculo `modelos` definido em `ponte`. Ambos são defeitos de completude da descoberta estática anunciada. O censo atual abaixo não depende dessas formas. `app/core/medida_turno_do_par.py:100` · `app/ponto/tests/test_oraculo_r1_c33.py:235` · `app/ponto/tests/test_oraculo_r1_c33.py:305`
+
+**B2 — O `tuple(map(lambda ...))` da c36 está coberto. A mesma tabela escapa com um apelido do `map`.** `_chamada` exige que o nome escrito pertença ao conjunto de funções aceitas. `projetar` é rejeitado mesmo quando resolve para `builtins.map`. A tupla interna contém apenas `0, 1, 4`, e a chamada oficial continua uma vez no mesmo sítio. O selo aceita a troca do cálculo legal no ramo com previsto. Esse é um bloqueio da regra que o selo deve guardar. A tabela é estática, a lambda é direta e o código usa operações que o avaliador já conhece. `app/ponto/tests/test_oraculo_r1_c37.py:140` · `app/ponto/tests/test_oraculo_r1_c33.py:535` · `app/ponto/tests/test_oraculo_r1_c33.py:624` · `app/core/regua_cct.py:185` · `CLAUDE.md:14`
+
+```python
+from builtins import map as projetar
+
+_PISOS = tuple(projetar(lambda n: 15 * n, (0, 1, 4)))
+
+# Em _piso_intrajornada, no lugar da atribuição a legal
+legal = (
+    _PISOS[2 if previsto > 360 else 1 if previsto > 240 else 0]
+    if previsto
+    else piso_intervalo_art71(int(bruto))
+)
+```
+
+### 2. Censo, determinismo e custo
+
+**Nenhum falso vermelho de leitor identificado por leitura.** As 11 chamadas diretas em sete sítios batem com o contador. São cinco sítios de produção, com uma chamada cada, e dois de teste, com cinco e uma. A composição tem os três chamadores esperados. O relato informa o mesmo universo de 300 módulos nas duas versões e 106/106 verdes com dublês. O resultado de execução fica [nao verificado]. `app/ponto/tests/test_oraculo_r1_c33.py:56` · `app/core/regua_cct.py:189` · `app/escala/models.py:594` · `app/ponto/calculador/periodo.py:208` · `app/ponto/calculador/regras.py:676` · `app/ponto/motor_calculo_v2.py:2084` · `app/escala/tests/test_w6x1_horario_por_dia.py:30` · `app/ponto/tests/test_inventario_escala.py:486` · `app/core/regua_cct.py:228` · `app/core/regua_cct.py:400` · `app/core/regua_cct.py:478` · `x_r_construtor.md:11` · `x_r_construtor.md:49`
+
+**Determinismo geral, não.** A ordem dos módulos é estabilizada, mas o avaliador aceita conjuntos e o `map` combina as origens com `zip`. Um conjunto de quatro chaves textuais mapeadas para `0, 15, 60, 30`, combinado com uma segunda origem de três itens, pode incluir ou descartar um piso conforme a ordem do conjunto. Incidência desse caso na cópia atual [nao verificado]. **Custo isolado [nao verificado].** Os 135,654 s informados são da família com dublês. O `map` materializa o resultado sem teto, inclusive com uma origem como `range(1_000_000_000)`. `app/ponto/tests/test_oraculo_r1_c33.py:187` · `app/ponto/tests/test_oraculo_r1_c33.py:425` · `app/ponto/tests/test_oraculo_r1_c33.py:526` · `x_r_construtor.md:49`
+
+### 3. RED e mutantes
+
+O **RED 32 é coerente por leitura** com 11 rejeições ausentes, 20 fronteiras ausentes da docstring da base e uma divergência na igualdade da lista. O `DictComp` já tinha cobertura na c36. A nova expressão exige a ocorrência da própria compreensão, enquanto o `zip` interno só produz limiares e fatores. O executor confere o total de falhas e imprime os motivos, de modo que o total sozinho não certifica a distribuição. Execução [nao verificado]. `x_r_construtor.md:19` · `x_r_construtor.md:29` · `app/ponto/tests/test_oraculo_r1_c36.py:51` · `app/ponto/tests/test_oraculo_r1_c36.py:110` · `app/ponto/tests/test_oraculo_r1_c37.py:165`
+
+| Mutantes | Conferência por leitura |
+|---|---|
+| Seleção por estrela e expansão dos vínculos | A primeira mutação perde a cadeia pela ponte sem menção ao nome. A segunda perde os três positivos e os dois controles com publicação explícita. Motivos coerentes. `x_r_construtor.md:35` · `app/ponto/tests/test_oraculo_r1_c37.py:109` |
+| `map` e chamada direta de lambda | Cada mutação derruba a expressão que depende do seu ramo. `x_r_construtor.md:37` · `app/ponto/tests/test_oraculo_r1_c37.py:140` |
+| Texto e vínculo de origem | As falhas esperadas são coerentes. O primeiro mutante remove todos os valores textuais vinculados. O segundo recusa toda `_Expressao` de outro módulo. A compreensão da fixture usa apenas literais e o iterador local, então ela também funcionaria no consumidor se fosse avaliada ali. Falta uma constante com valores diferentes na origem e no consumidor para provar qual escopo foi usado. `x_r_construtor.md:39` · `x_r_construtor.md:40` · `app/ponto/tests/test_oraculo_r1_c37.py:153` |
+| Helper e literal aritmético | As duas ocorrências exigidas distinguem a chamada do helper da tupla retornada. O mutante do literal retira toda a avaliação adicional de coleções literais, inclusive casos além da aritmética. `x_r_construtor.md:41` · `app/ponto/tests/test_oraculo_r1_c37.py:159` |
+| `DictComp`, remoção de `settings` e limite adicional | A asserção de ocorrência isola a compreensão com `zip` ativo. Os dois mutantes documentais atingem as asserções declaradas. `x_r_construtor.md:43` · `app/ponto/tests/test_oraculo_r1_c36.py:51` · `app/ponto/tests/test_oraculo_r1_c36.py:110` · `app/ponto/tests/test_oraculo_r1_c37.py:180` |
+
+### 4. O que segue fechado
+
+O delta c37 toca três arquivos de teste. Há zero `except` novo que engula erro, zero fallback de produção, zero juiz novo e zero hunk no motor financeiro. As listas de ocorrências aceitas e as asserções finais seguem iguais. O fecho transitivo e o teste do censo importado pelo leitor seguem presentes. O acumulado inclui alterações em régua, juiz e turnos, cujo efeito financeiro fica [nao verificado]. `x_diff.patch:1` · `app/ponto/tests/test_oraculo_r1_c33.py:699` · `app/ponto/tests/test_oraculo_r1_c36.py:28` · `app/ponto/tests/test_oraculo_r1_c36.py:36` · `x_stat.txt:1` · `x_stat.txt:3` · `x_stat.txt:30`
+
+O requisito de padrão da mensagem proposta está fechado. `padrao=fitness function` aparece uma vez e corresponde à ampliação do selo. O campo `RED=` inclui o `DictComp` isolado, embora o relato o registre verde na base. Identifique-o na mensagem como prova por mutação e qualifique o alcance da cobertura aos casos demonstrados. O corpo efetivo do commit fica [nao verificado]. `x_r_construtor.md:29` · `x_r_construtor.md:66` · `app/docs/LEIS.md:144` · `app/docs/PLANO-PADROES.md:57`
+
+**Bloqueia 2.** Fechar a reexportação estaticamente resolvível e a tabela por `map` com apelido, com testemunhas que cobrem a chamada e a tabela nos sítios exatos. Os dois achados são do selo. O censo da cópia não mostrou leitor atual usando essas formas. Bateria L-114, DIFF sombra das empresas 2, 3 e 4 e opus final ficam [nao verificado]. `app/ponto/tests/test_oraculo_r1_c33.py:286` · `app/ponto/tests/test_oraculo_r1_c33.py:535` · `app/ponto/tests/test_oraculo_r1_c33.py:699` · `app/docs/LEIS.md:154` · `x_aval_0115.txt:8`
 
 ## 11/12 07:17 · sessao 7f00a887ee41 · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
 
@@ -572,12 +641,4 @@ O dublê novo é um `MagicMock(spec=StringIO)` com saída de contexto que chama 
 
 **Verde para a volta c40.** Ficam [nao verificado] a suíte verde, a bateria L-114 em banco de teste, o DIFF em sombra de 11/2026 para as empresas 2, 3 e 4, o opus final e qualquer ocorrência em produção. `CLAUDE.md:153–161` · `app/docs/LEIS.md:154` · `x_aval_0115.txt:8` · `x_r_construtor.md:28`
 
-## 11/12 05:51 · sessao 170ce2f771be · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-Entreguei a c40 sem commit, com 1/1 bloqueio curado. Callback e reconciliação propagam o EIO original da escrita com o caminho do `.pendente` e encadeiam o EIO do `close` como causa. [recalcular_fechamento.py](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/ponto/management/commands/recalcular_fechamento.py:148) [nao verificado]
-
-Os dois REDs falharam na c39 pela identidade da exceção e passaram na c40. O mutante `principal = erro` fez o EIO do `close` voltar a sobrescrever o da escrita e derrubou os dois selos na mesma asserção. [testes](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/ponto/tests/test_folha_online_defasagem_c27_comando.py:914) [nao verificado]
-
-Bateria local: **164/170 verdes**, com os mesmos seis erros de importação do Django da c39. O resumo e a mensagem de commit estão em [app/r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/r.md:1). Certificação pelo Code, revisão do opus e efeitos em produção [nao verificado]. [nao verificado]
-
-_11737 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11738 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
