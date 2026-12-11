@@ -1,3 +1,5 @@
+lei: INTERVALO-PRE-ASSINALADO-CONTRATO -- pausa BATIDA curta (ex. 20 de 60 min) com intervalo_indenizavel=False: hoje o motor indeniza 40 min (motor_calculo_v2.py:2146,3232; periodo.py:737; test_he_intra_dobrada.py:90); L-031 (LEIS.md:79) fala so do intervalo NAO batido e o aval 2130 (c) diz "indenizacao SO pela flag" -> nao responde se art. 71 par. 4 vale para pausa batida curta. Esteira segue; c41b so registra, nao muda comportamento
+
 PAREI: censo-FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO | espera Codex
 
 PAREI: B3 ATELA-PERGUNTA-PROPRIA-SEM-PAR | espera Ronald -- opus final de pouso APROVA (logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/final/laudo_pouso.md, arvore acc6adcd8, APROVA-DIFF a6ed9bbd) com ERRO-BOBO (A-D do final_c3 curados), mas estado_b3 = PARADA: as 2 reprovacoes (a9fccc3d, af071471) sao de sessao anterior e o juiz nao as le daqui (_candidata_solta None). Frase pronta: `libera B3 ATELA-PERGUNTA-PROPRIA-SEM-PAR`. So a obra para; inteira_pouso segue na pista3 (job 1210213709_30994fd0); pouso = logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/pouso/lanca.sh
@@ -1460,6 +1462,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 21:50 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO verif_c26/r.rc (21:46 rc=0): bloqueia 4 (falha mensal gasta tentativa de celula; pedido mensal mascara alarme; DIFF aceita alvo sem leitura NOVA; mutante dos seis atos sobrevive); construtor_c27 lancado 21:48
 - 21:55 colhido TOLERANCIA-SEM-LEITOR construtor_c5/r.rc (21:51 rc=0): grupos c 14/14, a 14/14, vias civis 0, invariantes a/b ok e (c) viola NA BASE (indenizacao sem a flag, curada pelo comboio PAR/INTERVALO); commit na wt 61d239e6c; verif_c5 Codex lancado; pousa depois do comboio
 - 21:55 aval ATELA-SOLTA-1012-2152 (libera B3 ATELA-PERGUNTA-PROPRIA-SEM-PAR): pouso/lanca.sh depois da inteira_pouso verde (pista3 job 1210213709_30994fd0 em curso)
+- 21:54 colhido PAR-PELO-TURNO verif_c30/r.rc (21:53 rc=0): bloqueia 4 -- (1) pontualidade cai na data civil sem dia julgado + defaults getattr/do_dia; (2) L-031/L-032 so no ramo >=2 pares, calculador nao recebe o desconto (745/0/75 x regra 670/75/0; 865 x 790); (3) tolerancia 10/marcacao x REGUA_LEGAL 5 (conferir se base, dono TOLERANCIA); (4) except em bin/disjuntor.py e do main, fora do escopo -> construtor_c31 lancado 21:54
+- 21:57 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c40/r.rc (21:54 rc=0): bloqueia 5 -- (a) realizado_dos_turnos mede a pausa por conta propria (720 x 660); (b) data civil na atribuicao + mapa mensal vaza no avulso (40 x 0); (b/c) piso lido no construtor (60 x 90); (c) pausa batida curta com flag False indeniza 40 = pergunta de lei ao Ronald; (c) art.58 par.1 ignora marcacoes de pausa (12 min -> 0) -> construtor_c41 lancado 21:57 (item 4 so registra); divergencia de invariante levada ao chat (aval 2130)
+- 21:56 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_pouso/r.rc (21:55 rc=0): pista 1210213709_30994fd0 sha 30994fd09 Ran 19938 OK oom=0 certifica_rc=0; estado_b3 segue PARADA -> pouso/lanca.sh espera o rearme do Ronald no terminal
+- 21:56 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c41/r.rc (21:55 rc=2): PRE_CHECK, app/r.md nao rastreado na wt (sobra de volta anterior) -> removido, relancado construtor_c41b
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -6758,6 +6764,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 21:56:40 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9fc8bded96 (400 car., na trilha privada)
+
+**10/12 21:55:39 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7f9d92ea81 (454 car., na trilha privada)
 
 **10/12 21:48:08 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:1b7cfba6b7 (59 car., na trilha privada)
 
