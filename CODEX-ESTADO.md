@@ -1,7 +1,97 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 16:15** · publicado em **11/12/2026 16:14** (UTC-3)
+> Ultima resposta processada: **11/12/2026 16:21** · publicado em **11/12/2026 16:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 16:21 · sessao 38d811066e52 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
+
+Entreguei a F11 com a integração de K10 no fechamento e no fio, o veto compartilhado entre HTML e API, a cobrança individual e a conferência do TXT. O relatório reúne os testes da lavra e do D3, 15 labels existentes e 42 diffs de mutação com as asserções esperadas. [Entrega F11](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/r.md:1) [nao verificado]
+
+Conferi a aplicação dos 42 diffs sobre o HEAD. As sondas em memória reproduziram o truncamento do TXT e a chamada por alias que escapava ao espião anterior. [RED-CERTO](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/r.md:12)
+
+O `manage.py` parou ao importar `django.core`. RED por asserção, candidata e queda dos mutantes no CI **[nao verificado]**. A certificação fica com o Code e o opus. [Falha de importação](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/manage.py:11)
+
+## 11/12 16:17 · sessao 41bee9734de6 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · leitura · origem=Code
+
+RESUMO: achado | proximo: completar a guarda existente e ligar a lista do DP, com a exceção SDF dependente do cadastro O275 | onde: app/escala/models.py:578
+
+### A. O motor do HEAD já aplica o piso
+
+**Sim.** `MotorBase._intra_minima` lê o previsto do dia e devolve `max(self.intrajornada_cadastrada, piso_intervalo_art71(previsto))`. A tabela já devolve 60 acima de 360 minutos. O teste existente fixa uma jornada prevista de 720 minutos com pausa cadastrada de 15 e espera 60. [app/ponto/motor_calculo_v2.py:2058](/home/ronald/codex_ws/7f73a7391c96f750cd43a91eef97c7acc2b70baa/app/ponto/motor_calculo_v2.py:2058), `app/escala/models.py:17`, `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:126`.
+
+Os 60 são o **mínimo devido** na apuração. O motor desconta a pausa gozada ao calcular o suprimido. Há uma precedência expressa para `PerfilApuracao`: o teste com perfil de 45 minutos espera 45. O diff antigo em `juiz_batida.py` só muda a leitura da pausa declarada, inclusive quando há uma única pausa no horário daquele dia. O código antigo de pauta consultava o piso existente em outro arquivo. `app/ponto/motor_calculo_v2.py:2082`, `app/ponto/motor_calculo_v2.py:3075`, `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:105`, `b1de69a69:app/ponto/juiz_batida.py:158`, `b1de69a69:app/chamados/services/fabrica_da_celula.py:412`.
+
+### B. TipoEscala, jornada e exceções
+
+- **Cadastro.** `TipoEscala` guarda `hora_inicio`, `hora_fim`, `minutos_jornada`, até dois pares de pausa fixa, `intervalo_modo`, `intervalo_duracao_min` e `intervalo_indenizavel`, que é `False` por padrão. O comentário da flag cita a previsão de indenização do art. 59-A para 12x36. O wizard recebe as janelas e a duração, mas hoje não recebe a flag de indenização. `app/escala/models.py:24`, `app/escala/models.py:49`, `app/escala/models.py:94`, `app/escala/models.py:106`, `app/escala/views_wizard.py:18`.
+- **Jornada diária.** A função que o motor usa é `minutos_previstos_do_dia(colab, data, ...)`. Ela resolve vínculo e dia de trabalho, lê os marcos e desconta as pausas do dia. Em modo duração, o previsto atual vem sem o desconto de `intervalo_duracao_min`. O campo `minutos_jornada` tem uma derivação própria na criação de alguns tipos e pode divergir do previsto diário. Para validar um tipo ainda sem vínculo, a proposta é extrair e compartilhar o núcleo da conta já existente, alimentado por `TipoEscala.marcos_do_dia` e `pausas_do_dia`, preservando a semântica atual do previsto. `app/ponto/motor_calculo_v2.py:1375`, `app/escala/utils.py:2391`, `app/escala/utils.py:2421`, `app/escala/utils.py:2452`, `app/escala/utils.py:2466`, `app/escala/services/cadastro_tipo.py:271`.
+- **W6x1 e horários por dia.** Sim, vale por dia de trabalho. `horarios_por_dia` substitui os marcos do dia da semana, inclusive a pausa. A guarda já chama o juiz para cada override, mas usa a duração bruta, aceita `intervalo=None` sem julgar o piso e, no horário padrão fixo, só mede a primeira pausa. A lista e a recusa precisam compartilhar a mesma leitura da jornada e da pausa declarada. `app/escala/models.py:200`, `app/escala/models.py:281`, `app/escala/models.py:326`, `app/escala/models.py:593`, `app/escala/models.py:607`, `app/escala/models.py:667`.
+- **SDF.** O HEAD tem dias fixos da semana e `trabalha_em_feriado` no **vínculo**. O corte O277 aponta para o cadastro O275 no **tipo**, cujo pouso consta como retido. O comentário “SDF etc.” do motor descreve dias fixos, sem fornecer uma identificação de SDF. A L-031 viva trata de `intervalo_indenizavel`. Ela responde sobre indenização e não identifica SDF. O anexo 1615 já decide a exceção, e o 0912 veda inferi-la por empresa ou texto. Falta o cadastro com leitor para exercer essa exceção no HEAD. `app/escala/models.py:140`, `app/escala/models.py:896`, `app/ponto/motor_calculo_v2.py:2584`, `app/docs/PROMPTS.md:1239`, `app/docs/BACKLOG.md:1745`, `app/docs/LEIS.md:79`, `x_aval_1615.txt:1`, `x_aval_0912.txt:1`.
+
+### C. Escritas e lugar da validação
+
+A porta canônica é **`app/escala/services/cadastro_tipo.py`**. O mapa registra ali `TipoEscala` e `TipoEscalaBloco`, com selo de escrita fora da porta e allowlist vazia. Estes são os caminhos encontrados na cópia. `app/core/portas.py:467`, `app/escala/tests/test_chokepoint_escala_gate.py:27`, `app/escala/tests/test_chokepoint_escala_gate.py:53`.
+
+| Caminho | Escrita identificada |
+|---|---|
+| Formulário web | Wizard de criação e edição → `wizard_salvar` → `salvar_tipo` → `tipo.save()`. O preview monta o objeto em memória. `app/escala/urls.py:21`, `app/escala/views_wizard.py:98`, `app/escala/views_wizard.py:226`, `app/escala/services/cadastro_tipo.py:309`. |
+| Django admin | `ModelForm` e `save_model` → `salvar_tipo_no_admin` → `tipo.save()`. `app/escala/admin.py:7`, `app/escala/services/cadastro_tipo.py:376`. |
+| Outras views | Copiar → `copiar_tipo` → `objects.create()`. Excluir no app → `excluir_tipo` → `delete()`. Aceitar a sugestão de folga grava no template por `salvar_tipo`. `app/escala/views.py:144`, `app/escala/views.py:180`, `app/escala/services/cadastro_tipo.py:391`, `app/escala/services/cadastro_tipo.py:415`, `app/chamados/services/limbo_folgas.py:74`. |
+| Commands e criação programática | `ajustar_escalas_auto` → `aplicar_no_vinculo` → `derivar_tipo`, que salva um tipo novo e copia os blocos. `diff_reclassificar_partido` → `reclassificar_base` → `save(update_fields=['tipo_base'])` no ensaio. `app/escala/management/commands/ajustar_escalas_auto.py:93`, `app/escala/services/escala_auto_executor.py:61`, `app/escala/services/escala_auto_executor.py:101`, `app/escala/services/cadastro_tipo.py:425`, `app/ponto/management/commands/diff_reclassificar_partido.py:253`, `app/escala/services/cadastro_tipo.py:118`. |
+| API, serializer, fixture e migração de dados | Na cópia, a API de escala v2 é GET e a v1 retorna 410. A busca não encontrou serializer gravador, fixture de dados ou migração de dados que escreva `TipoEscala`. A migração de intervalo altera o esquema, e o `get_or_create` do importador AEJ está em arquivo `.disabled`. O censo AST tem limites para chamadas indiretas e exclui migrações e testes. `app/api/views.py:856`, `app/api/views.py:886`, `app/escala/migrations/0018_escala_universal_intervalo.py:12`, `app/ponto/legacy/aej_importer.py.disabled:94`, `app/core/censo_escritas.py:43`. |
+
+**Encaixe:** completar `_validar_intervalo_piso_legal`, chamado por `TipoEscala.clean()`. O `save()` já deriva o modo e chama `full_clean()` antes da escrita. A validação do admin e a do `save()` precisam julgar o mesmo modo efetivo, pois o formulário chega primeiro. A tela apresenta a recusa e a lista usa o mesmo veredito. Isso cobre os caminhos de `save()` acima. Escritas em lote, carga crua e SQL escapam desse ponto, portanto os caminhos operacionais seguem pela porta declarada. Pela AKITA 7 e 12, a exceção SDF depende de cadastro com leitor. `app/escala/models.py:347`, `app/escala/models.py:578`, `app/escala/models.py:776`, `app/escala/services/cadastro_tipo.py:376`, `app/core/portas.py:477`, `CLAUDE.md:26`, `CLAUDE.md:37`.
+
+### D. Mensagem
+
+Já há padrão no próprio `TipoEscala`: `ValidationError` informa intervalo declarado, mínimo, jornada e “Art.71 CLT”. `Sindicato.clean()` também associa mensagens com fundamento legal aos campos. Para 6h01, a mensagem deve preservar o minuto, pois o formato atual usa `jornada // 60` e exibiria 6h. Exemplo de recusa: “Jornada prevista de 6h01 com intervalo de 59 min. O mínimo é 60 min (CLT, art. 71).” O wizard já devolve as mensagens da exceção. `app/escala/models.py:597`, `app/core/models.py:76`, `app/escala/views_wizard.py:107`.
+
+### E. Vigência e lista única do DP
+
+`escala_vigente` carrega e pergunta a `vinculo_do_dia`. A geradora da célula prevalece dentro das datas do vínculo. Sem geradora, entram os vínculos que cobrem a data, inclusive encerrados com fim declarado. O desempate é por `ativa` e depois pelo início mais recente. `app/escala/servico_jornada.py:15`, `app/escala/servico_jornada.py:38`, `app/escala/alimentacao.py:213`, `app/escala/alimentacao.py:281`.
+
+**Um lugar: Relatórios → Pendências de cadastro.** A tela staff já apresenta motivo e ação corretiva, inclusive ocorrências vindas de outra autoridade de cadastro. Proponho incluir ali uma seção com **uma linha por `TipoEscala.pk`**, dias afetados, minutos declarados e devidos, e link para o wizard quando o tipo for editável. O recorte atual é por colaborador e tem uma triagem de apuração. A seção de escalas deve receber o resultado da guarda compartilhada, pois um cadastro abaixo do piso pode continuar apurável. `app/relatorios/urls.py:38`, `app/relatorios/views_pend.py:54`, `app/relatorios/views_pend.py:75`, `app/relatorios/pendencias.py:120`, `app/templates/relatorios/pendencias_cadastro.html:31`, `app/templates/escala/tipos_lista.html:58`, `app/ponto/motor_calculo_v2.py:2084`.
+
+### F. Primeira linha do contrato da ABRANGÊNCIA
+
+Hoje há `Sindicato` com vigência e campos de cláusula, e `AplicacaoConvencao` ligando sindicato à empresa e à praça. A régua lê a vigência do sindicato. Já existe `Sindicato.intrajornada_minima_min`, inclusive com referência ao art. 611-A, mas o campo está marcado como sem efeito no cálculo. O cadastro único de cláusulas por vigência, com referência pela empresa e pela escala e sobrescrita explícita, é o contrato futuro do anexo 0915. `app/core/models.py:34`, `app/core/models.py:63`, `app/core/models.py:143`, `app/core/regua_cct.py:253`, `app/core/regua_cct.py:72`, `x_aval_0915.txt:1`.
+
+A **primeira linha é documental**: “CLT art. 71 — jornada acima de 6h exige intervalo de ao menos 60 min no cadastro da escala, com as exceções expressas de indenização e SDF.” A linha deve ser registrada no contrato da ABRANGÊNCIA, no item do BACKLOG que o aval indica, com `app/docs/cct/` como endereço previsto. Na cópia, o item existe, o diretório está ausente e a linha do contrato não consta no item. O registro documental cabe no escopo do 1615. A construção do cadastro fica com a ABRANGÊNCIA. `x_aval_1615.txt:1`, `x_aval_0915.txt:1`, `app/docs/BACKLOG.md:1827`, `app/docs/BACKLOG.md:1830`.
+
+### G. Worktree antiga, por arquivo
+
+Referências em `b1de69a69`, no recorte a partir de `f02977b26`. A reutilização é dos casos de cadastro e das autoridades de leitura que eles exercitam. `b1de69a69:app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:136`, `x_aval_1615.txt:1`.
+
+| Arquivo na wt antiga | Destino |
+|---|---|
+| `app/ponto/juiz_batida.py:136` | Aproveitar o caso de uma pausa única declarada no dia. O diff de leitura fica fora da obra. |
+| `app/chamados/services/fabrica_da_celula.py:377` | Sai o enxerto inteiro de emissão, travas, K6 e pauta. Aproveitar a referência ao previsto diário e ao piso em `:391`. |
+| `app/chamados/reconciliador.py:1613` | Saem o acionamento por eventos e o tratamento de falhas da pauta por data. |
+| `app/pautas/services.py:303` | Saem o reacendimento, o fecho local e o parâmetro de trilha acrescentado em `:423`. |
+| `app/pautas/tests/test_reacender_pauta_pelo_sistema.py:31` | Sai a suíte de reacendimento. |
+| `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:136` | Reescrever como casos de cadastro e lista: molde 590, pausa fixa válida, override com pausa única e previsto líquido de 360 (`:202`). Saem os testes de emissão, reabertura e entrega (`:281`, `:350`). |
+| `app/chamados/tests/test_os6_relogio_memoria.py:656` | Sai o mock da emissão. |
+| `app/core/tests/test_medida_turno_do_par.py:353` | Sai a entrada da emissão no censo de leitores. |
+| `app/ponto/tests/test_e4b_c5_sem_banco.py:202` | Sai o mock da emissão. |
+| `app/ponto/tests/test_os6_turno_aberto_saida.py:483` | Sai o mock da emissão. |
+
+### H. Casos RED para a entrega
+
+| Caso | Resultado esperado |
+|---|---|
+| 8h previstas, pausa 30, sem exceção | Recusa com valores e art. 71. `app/escala/models.py:17`, `x_aval_1615.txt:1`. |
+| 8h, pausa 30, `intervalo_indenizavel=True` | Salva se o restante do cadastro estiver válido. A guarda atual ainda não lê a flag. `x_aval_1615.txt:1`, `app/escala/models.py:108`, `app/escala/models.py:593`. |
+| 8h, pausa 30, SDF declarado | Salva quando o cadastro SDF com leitor estiver disponível. O caso depende do O275 no HEAD. `x_aval_1615.txt:1`, `app/docs/BACKLOG.md:1745`, `app/docs/PROMPTS.md:1239`. |
+| 6h exatas **previstas**, pausa 15 | Salva. Montar o caso pelo previsto líquido para detectar o uso indevido do bruto pela guarda atual. `app/escala/tests/test_w6x1_horario_por_dia.py:29`, `app/escala/utils.py:2391`, `app/escala/models.py:607`. |
+| 6h01 previstas, pausa 59 | Recusa e identifica 6h01 na mensagem. `app/escala/models.py:17`, `app/escala/models.py:597`. |
+| 157, `pk=590`, 720 min e pausa 0 no dado fornecido | Recusa uma edição que mantenha a infração, inclusive se mudar apenas o nome. Salva a correção válida. Isso decorre do corte de cadastro e do `full_clean()` no ato de salvar. Flags e editabilidade reais da 157 [nao verificado]. `x_aval_0912.txt:1`, `x_aval_1615.txt:1`, `app/escala/models.py:798`, `app/escala/services/cadastro_tipo.py:147`. |
+| Lista com 157 vigente e vários vínculos que a apontam | Devolve a 157 uma vez. Exclui escalas válidas, escalas que atendam às exceções e tipos sem vínculo vigente. Um override longo sem pausa deve aparecer mesmo se o horário padrão for válido. `x_aval_1615.txt:1`, `app/escala/alimentacao.py:213`, `app/escala/models.py:298`, `app/escala/models.py:595`. |
+
+### I. Consulta para a função real
+
+Para a lista, carregar em lote os vínculos dos colaboradores ativos do recorte do DP, com a data de referência da tela, `tipo_escala` e as geradoras das células dessa data. Usar `escalas_do_periodo_por_colab(ids, hoje, hoje, mais=geradoras)` e `vinculo_do_dia` para selecionar quem responde. Em seguida, deduplicar por `tipo_escala_id` e chamar a mesma validação do cadastro para os horários de trabalho que o tipo declara, incluindo os overrides. O teste de insuficiência fica na autoridade do cadastro, fora de filtros SQL por `minutos_jornada` ou `intervalo_duracao_min`. `app/relatorios/views_pend.py:14`, `app/escala/alimentacao.py:107`, `app/escala/alimentacao.py:150`, `app/escala/alimentacao.py:281`, `app/escala/models.py:281`, `app/escala/models.py:326`, `CLAUDE.md:29`.
+
+A 157 é o caso indicado no dado fornecido. A lista efetiva de produção, a vigência e as flags atuais da 157 ficam **[nao verificado]**. A exceção SDF já foi decidida no corte. O que falta é o cadastro que a identifica, uma dependência de implementação sob a L-117. `x_aval_1615.txt:1`, `app/docs/BACKLOG.md:1745`, `app/docs/LEIS.md:138`.
 
 ## 11/12 16:15 · sessao 81da5e6931c3 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
 
@@ -856,20 +946,4 @@ A HE comum do Comercial mensal usa a **soma** do suprimido por dia. `DiaPago`, o
 
 O resultado mensal do caso 15 pela porta normal, a identidade da cópia com o hash informado e os efeitos em produção seguem [nao verificado]. [x_matriz_r.md:64]
 
-## 11/12 15:27 · sessao bde82703d719 · - · - · origem=Ronald (tmux)
-
-Nenhuma candidata lida escolhe o `PeriodoCalculo` destinatário do déficit. L-031/L-032 e o §4 fixam exigibilidade, desconto e indenização do suprimido. O contrato V2 e o complemento 0912 fixam o tratamento do intervalo curto. L-020 e L-085 fixam o DNA e o dia. O juiz único define a autoridade pelo par. L-007/L-095 fixam publicação e lavra. A lâmpada 4a fixa a fonte dos fatos e sua leitura. O corte de feriado fixa a prioridade de abatimento, e K1 fixa `440 + 30` para a própria figura. [app/docs/LEIS.md:65,71,79–80,110,113,115] [app/docs/CORTES.md:403,424,658,665] [app/docs/BACKLOG.md:2128,2337,2863] [app/docs/PROMPTS.md:2956,3419,3651,3667] [CLAUDE.md:126–132] [.claude/skills/crons-e-tabuleiro/SKILL.md:11–15] [x_laco_p7_r.md:10–12]
-
-As duas opções do anexo, aplicadas aos três blocos físicos `240/105/135`, distribuem I indenizado `0/15/15` ou `0/0/30`. O Comercial soma I no limite diário, enquanto a dobra lê I de cada par. Em controle hipotético de três períodos diurnos com dobra, seguem `240/90/120` e `240/105/105`, ambos somando 450. A primeira opção requer a identidade de cada janela até a escrita e corre risco de associação ou contagem incorreta. A segunda requer provar os efeitos de concentrar I na HE e na dobra de cada bloco. A rubrica diária I conserva os 30 se só mudar sua distribuição. [x_matriz_r.md:44] [x_laco_p7_r.md:10–12] [app/ponto/motor_calculo_v2.py:793–812,2002–2015,2038–2056,3700–3715] [app/ponto/services/dia_pago.py:197–210] [nao verificado]
-
-A cópia escolhe marcos do template quando o template declara intervalo 2, e o mapa alternativo transporta só quatro marcos apesar de o DNA congelar os dois pares. O114 identifica esse contorno e registra sua retirada em outra fatia. A rotina de dobra consome a intra já escrita por par, e o Comercial grava a diferença no objeto que contém as pausas reconhecidas. A flag segue sem leitura nesse cálculo, de modo que acertar o total com `True` não prova a regra do cadastro. O resultado mensal do caso 15 permanece [nao verificado]. [app/ponto/motor_calculo_v2.py:925–935,975–985,1994–2015,3530–3550] [app/escala/utils.py:85–109,112–147] [app/ponto/management/commands/gerar_celulas.py:89–103] [app/docs/PROMPTS.md:343] [x_matriz_r.md:64]
-
-## 11/12 15:26 · sessao 0996fecde4a3 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
-
-Corrigi as duas fixtures da F9. A escala agora tem `descricao`, e o retrato usa o instante fixo `_ts(D, 21)` em `lavrado_em`. [Teste da lavra](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/ponto/tests/test_contract_competencia_lavrada.py:118) · [Teste da fila](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/chamados/tests/test_competencia_paga_f7_fila.py:114) [nao verificado]
-
-As sondas com dublês rejeitaram os cinco sobreviventes nas asserções existentes. **M1b** duplica a consulta, **M2b** troca `barrados_lavra`, **M2** sobrescreve a fonte da trilha, **mx13** oferece o link ao usuário recusado pelo GET e **mx6** suprime a fonte na mensagem final. [Resultados por asserção](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/r.md:9)
-
-O `r.md` reúne o comando com os 12 labels e os 20 patches da F8, todos conferidos com `git apply --check`. Os 43 testes auxiliares passaram. O recorte Django ficou **[nao verificado]** porque a execução local parou ao importar `django.core`. A certificação no CI fica com o Code e o opus. [Entrega](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/r.md:17) [nao verificado]
-
-_11981 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11983 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
