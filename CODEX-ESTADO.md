@@ -1,7 +1,16 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 10:03** · publicado em **11/12/2026 10:03** (UTC-3)
+> Ultima resposta processada: **11/12/2026 12:37** · publicado em **11/12/2026 12:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 12:37 · sessao 128e12fcbe7e · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
+
+Entreguei a c3 sem commit. O vínculo curto agora começa na data da própria célula, 08/11, e o longo começa em 06/11. O import da fábrica ficou no ponto em que é usado, permitindo que a base pré-c1 carregue o teste. [Fixture corrigida](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-092400/app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:123) · [Import](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-092400/app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:229) [nao verificado]
+
+- **RED em `HEAD~2` [nao verificado].** A asserção `self.assertEqual(pautas.count(), 1, ...)` deve falhar com `0 != 1` após o consumo do dia elegível do vínculo longo. [Asserção](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-092400/app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:94)
+- **Mutante [nao verificado].** Trocar o previsto líquido pela amplitude bruta eleva a jornada de 360 para 390 minutos e o piso de 15 para 60. A pauta indevida deve derrubar a asserção de ausência de pauta no dia curto. [Asserção](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-092400/app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:132)
+
+Conferi a sintaxe e os cálculos em memória. O relatório traz os labels da bateria Django e a mensagem de commit. A execução pelo Code e a verificação pelo Opus seguem pendentes. [r.md](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-092400/app/r.md:1) [nao verificado]
 
 ## 11/12 10:03 · sessao 94650b114b2f · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
 
@@ -312,20 +321,4 @@ O lote trava Empresa antes de Colaborador. A relavra publica os vetos já reconh
 
 **Bloqueio restante.** O consumo de `competencia_ja_paga` depende do pouso da obra dona. O ponto exato fica imediatamente antes de `reabrir_para_correcao`. [Integração do juiz](/home/ronald/wt-codex-saida-noturna-no-dia-certo-080503/app/r.md:13) [nao verificado]
 
-## 11/12 09:46 · sessao ce4660cb4937 · - · - · origem=Ronald (tmux)
-
-**A cura do item 3 é parcial.** A rejunção da fila marcada passa a propagar a falha e o consumidor registra a tentativa sem dar baixa. A trilha de estado, a precedência, a regeneração e os três POSTs também ganham propagação nas fronteiras alteradas. `app/chamados/reconciliador.py:1634` · `app/chamados/reconciliador.py:1651` · `app/chamados/reconciliador.py:1661` · `app/chamados/reconciliador.py:1811` · `app/chamados/models.py:310` · `app/ponto/services/cartorio.py:2279` · `app/ponto/portas/celula.py:478` · `app/core/views_config.py:81` · `app/core/views_config.py:96` · `app/core/views_config.py:204`
-
-- Confirmei em memória que a relavra S2 do mesmo escritor ainda captura `RuntimeError` em frota estrita. Com uma pergunta apontando para o chamado, `_gravar_estado` chamou `save`, tentou a relavra, registrou o erro por `engolir` e retornou com estado em memória `resolvido`. Persistência ORM [nao verificado]. O receiver S143 também captura as falhas do escritor de perguntas após o save. O caminho do feriado chama esse mesmo gate e, se ele concluir, grava nota e trilha do encerramento. `app/chamados/models.py:314` · `app/chamados/models.py:323` · `app/core/observ.py:86` · `app/chamados/signals.py:114` · `app/chamados/services/feriado_reavaliar.py:52`
-- O diff acrescenta zero cláusulas `except`. O modo estrito está restrito à chave conexão/schema/colaborador e aos pontos que consultam a frota ou recebem o parâmetro. A fila reabre a frota para eventos com despacho suspenso. Um feriado exclusivamente futuro tem frota estrita no ato e evento comum na fila. A trilha de órfãs no consumidor ainda chama `evento` sem modo estrito, cujo erro pode virar `None`. `app/ponto/services/frota_mensal.py:35` · `app/chamados/reconciliador.py:1545` · `app/ponto/services/cadastro_futuro.py:118` · `app/ponto/portas/celula.py:1136` · `app/chamados/reconciliador.py:1373` · `app/core/observ.py:110` · `app/core/observ.py:153`
-- Leitores do estado incluem transição humana, reconciliação, cancelamento, análise, reabertura, encerramento e vigia da trilha. A falha do escritor pode chegar às retratações do lote estrito. O teste de fila em memória substitui essas retratações e o ORM injeta falha na rejunção. `app/chamados/models.py:478` · `app/chamados/models.py:684` · `app/chamados/models.py:856` · `app/chamados/models.py:874` · `app/chamados/models.py:1510` · `app/chamados/models.py:1786` · `app/chamados/services/vigia_loop.py:114` · `app/chamados/reconciliador.py:1817` · `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:39` · `app/ponto/tests/test_folha_online_defasagem.py:675`
-- O cron lê a contagem e a pendência. A fábrica e a ponta pequena ficam depois da rejunção. O cartório também é chamado pelos signals, pelo c2, pela vigia, pela cobrança e pelo pós-vínculo. O c2 conserva a captura que devolve contexto mínimo; a execução desse caminho sob frota estrita [nao verificado]. `app/config/crons.py:394` · `app/chamados/management/commands/consumir_eventos_celula.py:68` · `app/chamados/reconciliador.py:1638` · `app/chamados/reconciliador.py:1648` · `app/chamados/signals.py:234` · `app/ponto/signals.py:105` · `app/chamados/reconciliador.py:892` · `app/chamados/reconciliador.py:899` · `app/ponto/services/vigia_de_hora.py:183` · `app/chamados/services/cobrar_dia.py:41` · `app/colaboradores/services/pos_vinculo.py:80`
-- Os três POSTs recebem a exceção da auditoria e têm um selo em memória. Outros chamadores da auditoria usam o default ordinário, incluindo exportação, HE e sindicato. A importação nacional chama indiretamente o escritor estrito da regeneração e transforma a exceção em resposta de erro. O teste antigo de importação substitui a regeneração inteira e não exercita essa nova fronteira. Os demais chamadores da regeneração incluem escala, folgas, vínculo e geração. `app/core/urls.py:42` · `app/ponto/tests/test_feriado_recorte_sem_banco.py:330` · `app/core/auditoria.py:9` · `app/folha/views.py:258` · `app/ponto/portas/he.py:449` · `app/core/views_config.py:259` · `app/core/views_config.py:146` · `app/core/views_config.py:178` · `app/core/signals.py:50` · `app/ponto/services/cadastro_futuro.py:124` · `app/ponto/tests/test_cadastro_futuro_c3.py:233` · `app/escala/signals.py:73` · `app/escala/folgas.py:365` · `app/colaboradores/services/vinculo.py:915` · `app/ponto/management/commands/gerar_celulas.py:323`
-
-Três mutações sobreviveram, separadamente, a 27 testes em memória. A sobrevivência no recorte de 296 fica [nao verificado]. `app/chamados/tests/e4_catracas.py:5` · `app/ponto/tests/test_feriado_recorte_sem_banco.py:20` · `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:25`
-
-- `_candidatos(colab, estrito=estrito)` → `_candidatos(colab)`, voltando a ignorar falhas de seleção do candidato. `app/chamados/rejuncao.py:90` · `app/chamados/rejuncao.py:105`
-- `erro=' | '.join(falhas)[:500]` → `erro=' | '.join(falhas)`, retirando o limite do texto gravado na falha de célula. `app/chamados/reconciliador.py:1661`
-- `reconciliar_chamados_colab(Colaborador.objects.get(pk=colab_id))` → `return None`, eliminando a reconciliação do pai no callback. `app/chamados/signals.py:397`
-
-_11844 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11845 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
