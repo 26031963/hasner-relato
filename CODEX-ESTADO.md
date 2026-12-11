@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 05:44** · publicado em **11/12/2026 05:45** (UTC-3)
+> Ultima resposta processada: **11/12/2026 05:51** · publicado em **11/12/2026 05:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 05:51 · sessao 170ce2f771be · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+Entreguei a c40 sem commit, com 1/1 bloqueio curado. Callback e reconciliação propagam o EIO original da escrita com o caminho do `.pendente` e encadeiam o EIO do `close` como causa. [recalcular_fechamento.py](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/ponto/management/commands/recalcular_fechamento.py:148) [nao verificado]
+
+Os dois REDs falharam na c39 pela identidade da exceção e passaram na c40. O mutante `principal = erro` fez o EIO do `close` voltar a sobrescrever o da escrita e derrubou os dois selos na mesma asserção. [testes](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/ponto/tests/test_folha_online_defasagem_c27_comando.py:914) [nao verificado]
+
+Bateria local: **164/170 verdes**, com os mesmos seis erros de importação do Django da c39. O resumo e a mensagem de commit estão em [app/r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/r.md:1). Certificação pelo Code, revisão do opus e efeitos em produção [nao verificado]. [nao verificado]
+
+## 11/12 05:49 · sessao c74c1e94aafb · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
+
+Entreguei a c35 sobre `136bdb26e`. O selo do piso percorre **295 módulos** e levou **3,950 s** em execução isolada. A catraca registra os sítios existentes por função e contagem. [Relato c35](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:1) · [Selo](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/ponto/tests/test_oraculo_r1_c33.py:261)
+
+Os **7 testes novos** produziram **11 falhas de asserção** na c34. Os **7 mutantes** reabriram os escapes ao retirar a detecção de tuplas, da assinatura do dicionário, de listas e sets, de chaves inteiras, do import de segundo salto, do apelido atribuído ou dos leitores adicionais. [RED e mutantes](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:3) [nao verificado]
+
+**160/160 verdes na execução local** com dublês em memória. Foram 93 do R1, incluindo independência, 49 do E6 e 18 da régua. Os 30 testes com fixtures de banco ficaram **[nao verificado]**. O carimbo `R1-regra-escrita-c34` foi preservado e o delta em `bin/` é vazio. A conferência cabe ao Code e ao opus. [Execução e escopo](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:57) [nao verificado]
 
 ## 11/12 05:44 · sessao 4e766275bc60 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · verificador · origem=Code
 
@@ -484,55 +500,4 @@ RESUMO: vermelho | bloqueia 2 | proximo: corrigir o selo do piso e o carimbo da 
 
 7. **Veredito.** Devolver os dois bloqueios ao construtor. Após a cura e o verificador sem bloqueio, segue bateria L-114, DIFF sombra da competência 11 nas empresas 2, 3 e 4, opus final e pouso próprio do instrumento depois do comboio. Bateria com banco, DIFF, opus e incidência em produção ficam [nao verificado]. Laudo entregue nesta resposta, em somente leitura, com duas sondas em memória. `app/docs/LEIS.md:131,154` · `app/docs/RELATO.md:707` · `x_aval_0115.txt:7,8` · `x_aval_0245.txt:1`
 
-## 11/12 05:09 · sessao f1b5533005bd · - · - · origem=Ronald (tmux)
-
-Bateria em memória da candidata: **150 verdes/177 executados**, com os mesmos 27 métodos fora do verde na base `ab07de1c4` (**142/169**). A comparação nominal e por mensagem deu delta vazio. Além desses totais, 31 métodos exigiam ORM. [ponto/tests/test_ramo2_heranca_vao.py:115] [ponto/tests/test_ramo2b_c2_base_da_he.py:124] [ponto/tests/test_ramo2b_turno_que_cruza.py:170]
-
-- PAR c3x/c4x **70/70**, contrato **14/14**, herança **36/37**, Ramo2b **30/56**. Os dois casos de troca de vínculo ficaram verdes na base e na candidata. O único caso fora do verde em herança foi a API dependente de `rest_framework`. [ponto/tests/test_contract_juiz_batida.py:355] [ponto/tests/test_ramo2_heranca_vao.py:292] [ponto/tests/test_ramo2_heranca_vao.py:453] [ponto/tests/test_ramo2_heranca_vao.py:457] [nao verificado]
-- Executei sete REDs contra o motor original, com **16 falhas de asserção e zero erros**, e oito mutantes em memória mortos por asserção. A oitava prova RED e o nono mutante foram executados pelo construtor principal. [ponto/tests/test_par_pelo_turno_c32.py:296] [ponto/tests/test_par_pelo_turno_c39.py:68] [ponto/tests/test_par_pelo_turno_c44.py:171] [ponto/tests/test_par_pelo_turno_c44.py:214] [nao verificado]
-- A sonda executou o código de cálculo da cópia, com fronteiras de Django, ORM e ReportLab dubladas. Suíte Django completa, banco e produção [nao verificado]. [nao verificado]
-
-## 11/12 05:06 · sessao 3f869003ea40 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | proximo: distinguir final ausente de falha de I/O e selar os dois casos | onde: app/ponto/management/commands/recalcular_fechamento.py:151
-
-As linhas marcadas **c36** são do destino de `x_diff.patch`. A cópia disponível contém a versão anterior dos trechos examinados. Reconstituí os hunks de produção em memória para as duas sondas. A identidade dos objetos Git e o corpo efetivo de `d04e1ae7d` ficam [nao verificado]. `x_diff.patch:1` · `app/ponto/management/commands/recalcular_fechamento.py:98` · `app/ponto/management/commands/recalcular_fechamento.py:135`
-
-### 1. Bloqueios da c35
-
-| Bloqueio | Veredito e caso |
-|---|---|
-| **B1. Dois donos no mesmo caminho legado** | **Fechado.** Com o final de `teste pk=1` e o pendente de `outro pk=2`, a reconciliação cruza as duas trilhas e recusa com o caminho e ambos os PKs antes de publicar ou apagar. A sonda preservou o final, o pendente de B e o órfão da rodada. A recusa também ocorreu sem o pendente de B. Com conteúdo igual nas duas trilhas, a rodada conservou o pendente autorizado. `app/ponto/management/commands/recalcular_fechamento.py:186–202,279–305` **c36** · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:616–643` **c36** |
-| **B2. Conteúdo do final e erro de leitura** | **Mal fechado.** Final íntegro e reformatado passa. Final divergente ou truncado entra na contagem e é recusado pelo publicador. Um `PermissionError` de `open` sobe quando o arquivo chega a ser aberto. A segunda sonda injetou `EIO` em `stat`. `exists` devolveu falso, o vigia classificou a prova como ausente e o publicador chegou a chamar `replace` para o endereço do final. Com um final ausente antes de outro cujo `open` falharia, o `any` encerrou a leitura no primeiro. O selo cobre o erro de `open` com os caminhos presentes. `app/ponto/management/commands/recalcular_fechamento.py:103–131,151–153,214` **c36** · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:645–675` **c36** · `/usr/lib/python3.12/genericpath.py:16–22` |
-| **B3. Referências `RED=`** | **Fechado na mensagem fornecida.** As três referências resolvem para métodos de `JanelaHeTest` adicionados pelo patch. Presença da linha na mensagem efetiva do commit [nao verificado]. `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:616,645,677` **c36** · `CLAUDE.md:58–60` |
-
-### 2. Menores da c35
-
-**Os dois voltaram.** O selo de cadastro legado compara o diário inteiro, incluindo a linha da competência entregue, e o mensal inteiro com a única diferença esperada em `turnos_abertos`. A fixture da limpeza volta a criar um final legado preexistente sem ato e exige que seu conteúdo sobreviva ao descarte do pendente órfão. `app/ponto/tests/test_folha_online_defasagem_c30_estoque.py:448–456,479–487` **c36** · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:541–562` **c36**
-
-### 3. Deleções
-
-Os hunks c35→c36 preservam os métodos de teste e não introduzem `skip`. A extração de `rodar_vigia` mantém as asserções dos três resíduos e da fila geral. O teste de alarme conserva a checagem do código 2 de forma explícita. As trocas nas expectativas do estoque e da limpeza acrescentam as comparações do item 2. `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:183–241` **c36** · `app/ponto/tests/test_folha_online_defasagem_c30_estoque.py:479–487` **c36** · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:541–562` **c36**
-
-### 4. LEI-AKITA
-
-`JSONDecodeError` e `UnicodeDecodeError` viram `CommandError` com caminho e mensagem da causa. O publicador levanta a recusa e o vigia conta o ato. O erro engolido do B2 ocorre antes, em `exists`. A c36 ancora endereços e compara JSON pela mesma função nos dois leitores. O conteúdo autorizado vem de `LogAuditoria.valor_depois`, inclusive no callback. A janela ainda gera, no dry, o carimbo `antes` diretamente em disco e o apresenta como arquivo de volta. Essa segunda via preexistente fica fora da trilha de publicação confirmada. `CLAUDE.md:11–16` · `app/ponto/management/commands/recalcular_fechamento.py:99–131,143–153,335–351` **c36** · `app/ponto/management/commands/aplicar_janela_he_total.py:121–141` · `/usr/lib/python3.12/genericpath.py:16–22`
-
-### 5. Quem mais lê
-
-- **Avulso, janela e callback.** A recusa alcança dry e apply dos dois comandos pela reconciliação. A janela continua passando `provas_do_lote` ao avulso. O callback chama o publicador com os caminhos por schema e UUID e lê o conteúdo da trilha. Os selos de c11n, guarda 10 B e O208 chamam o avulso ou importam `RUBRICAS` e `foto`. As assinaturas seguem compatíveis por leitura. A tela homônima chama o serviço mensal diretamente. Execução integrada [nao verificado]. `app/ponto/management/commands/recalcular_fechamento.py:324–351,364,468–473` **c36** · `app/ponto/management/commands/aplicar_janela_he_total.py:60–71,176–178` · `app/ponto/tests/test_feriado_guarda_c11n.py:73–87` · `app/ponto/tests/test_guarda_10_b.py:118–135` · `app/ponto/tests/test_o208_contador_do_recalculo.py:24–25` · `app/ponto/views.py:1263–1277`
-- **Cron e vigia.** O cron da cópia chama `reconciliar_chamados --alarme` em `juliani`. O wrapper registra e repassa o código 2, carimba a execução e o placar o conta como alarme de negócio. O contador lista atos do schema corrente e só roda na chamada sem `--colab`. Uma colisão entre dois outros tenants, sem ato de `juliani` no endereço, fica fora desse cron. Agendamento e cobertura efetivos em produção [nao verificado]. `app/config/crons.py:18,395,1543–1546,1941–1945` · `bin/cron_run.sh:11–38` · `app/core/management/commands/pipeline_placar.py:73–80` · `app/ponto/management/commands/recalcular_fechamento.py:204–214` **c36** · `app/chamados/management/commands/reconciliar_chamados.py:118–148`
-
-### 6. REDs, mutantes e imports
-
-**Sonda 1, em memória.** Reproduzi os casos dos três REDs com os dublês da cópia. Na base disponível deram **4, 3 e 2 falhas de asserção**, sem erros, nessa ordem. A colisão perdeu arquivos ou omitiu o outro PK. O vigia deu zero para final divergente ou truncado e deixou de abrir o arquivo. A colisão também deu zero quando o final coincidia com o dono local. Os três casos passaram com a c36 reconstituída. M1 mordeu o descarte antecipado, M2 a omissão do outro dono, M3 a leitura só por presença e M4 o falso zero no schema cujo final coincide. Deram **4, 3, 3 e 1** falhas, sem erros. A sonda exerceu o leitor retornado ao vigia. O código 2 foi conferido no comando e nas asserções do anexo. `app/chamados/tests/e4_catracas.py:5–9` · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:616–695` **c36** · `app/chamados/management/commands/reconciliar_chamados.py:131–148`
-
-**Sonda 2, em memória.** Confirmou a distinção do B2 entre `EIO` em `stat`, `PermissionError` em `open` e busca que para no primeiro final ausente. O `replace` foi observado em dublê. `app/ponto/management/commands/recalcular_fechamento.py:103–131,151–153` **c36** · `/usr/lib/python3.12/genericpath.py:16–22`
-
-**Os cinco imports encobrem selos da obra.** Incluem relavra por template, feriado e regime, via genérica de competência exportada, restauração e publicação do avulso sob `atomic`, janela HE em duas empresas e lavra/exportação da folga. A rodada completa de 170/175 é a relatada pelo construtor. Sua reprodução, a bateria L-114 em banco e o DIFF em sombra da competência 11 ficam [nao verificado]. `x_r_construtor.md:1` · `app/ponto/tests/test_folha_online_defasagem.py:5,145,286,336` · `app/ponto/tests/test_folha_online_defasagem_c2.py:5,163` · `app/ponto/tests/test_feriado_guarda_c11n.py:7,73–87,223–241` · `app/ponto/tests/test_guarda_10_b.py:25,118–135` · `app/ponto/tests/test_classe3_folga_100.py:13,52–97` · `app/docs/LEIS.md:154` · `x_aval_0115.txt:8`
-
-### 7. Mensagem e padrão
-
-A mensagem fornecida descreve a recusa por colisão, a validação do final e o alarme. Traz exatamente um `padrao=CQRS com projecoes reconstruiveis`, termo do glossário e compatível com a reconstrução do disco pela trilha confirmada. A ressalva é a preservação do final quando o teste de existência sofre erro de I/O, reproduzida no B2. `x_r_construtor.md:1` · `app/docs/GLOSSARIO.md:25` · `bin/tests/test_lei_akita.sh:338–355` · `app/ponto/management/commands/recalcular_fechamento.py:115–131,279–305,345–351` **c36**
-
-_11716 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11718 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
