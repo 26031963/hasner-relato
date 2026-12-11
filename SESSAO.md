@@ -6,7 +6,7 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 11/12/2026 12:26:01.** Transcript: `5cf47e5b-517f-4db3-8ad6-fe5716ed75e1.jsonl` (164.0 MB). Acoes na janela: **1714**.
+**Medido em 11/12/2026 12:31:41.** Transcript: `5cf47e5b-517f-4db3-8ad6-fe5716ed75e1.jsonl` (164.0 MB). Acoes na janela: **1712**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
@@ -1722,5 +1722,3 @@ porque comando do Code ja carregou nome real numa sonda._
 | 00:43:25 | Bash | Espera única pelo próximo rc sem colher | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 00:43:18 | Bash | Marcar handback do v8b no RELATO, BACKLOG e PROXIMO | `cd /home/ronald/saas-hasner; H=$(date +%H:%M); python3 - "$H" <<'EOF' import sys H=sys.argv[1] p='app/docs/RELATO.md'; s=open(p).read() a='\n- 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5' assert s.count(a)==1 l=f'\n- {H} colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 construtor v8b (agente opus): vermelho, barrado pelo B1 do disjuntor (20069 tokens/30 min sem arquivo); wt wt-aval- ...` |
 | 00:42:18 | Bash | Ver estado do RED e da wt da fatia A | `cd /home/ronald/saas-hasner; date +%H:%M; D=logs/AVAL-CONFERIDO-NO-CENSO-0712-1345/construtor_v8b; ls $D; cat $D/red.rc 2>/dev/null; tail -5 $D/red.log \| cut -c1-200; ls -la /tmp/claude-1001/s/017628376884/scratchpad/cura_v8b.py; git -C /home/ronald/wt-aval-conferido-v7 status --short \| head` |
-| 00:30:58 | Bash | Marcar PAREI da TOLERANCIA e ver opus v8b | `cd /home/ronald/saas-hasner; H=$(date +%H:%M); H=$H python3 - <<'EOF' import os H=os.environ['H']; O='TOLERANCIA-SEM-LEITOR' p='app/docs/RELATO.md'; s=open(p).read() anc0='PAREI: ! INTERVALO-PRE-ASSINALADO-CONTRATO CONFERE-NOITE' assert s.count(anc0)==1 new=(f'PAREI: ! {O} CONFERE-NOITE \| espera Ronald -- confere_noite ({H}; 00:30 rc=0, achado 13) DIVERGE de 0015/2130: flag so no nao batido x "so ...` |
-| 00:30:50 | Bash | Colher conferencia da TOLERANCIA | `cd /home/ronald/saas-hasner; date +%H:%M; tail -4 /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/b6nv0qh8v.output \| cut -c1-300; D=logs/TOLERANCIA-SEM-LEITOR/confere_noite; cat $D/r.rc 2>/dev/null; head -1 $D/r.md 2>/dev/null \| cut -c1-300; grep 'DIVERGENCIA' $D/r.md 2>/dev/null \| cut -c1-380 \| head -12; tail -2 $D/wrapper.out \| cut -c1-200` |
