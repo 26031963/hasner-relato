@@ -1561,6 +1561,7 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 00:21 colhido INTERVALO-PRE-ASSINALADO-CONTRATO confere_noite/r.rc (00:20 rc=0): achado 16 -> PAREI ! no topo, c46 nao relanca
 - 00:25 colhido TOLERANCIA-SEM-LEITOR verif_c10/r.rc (00:25 rc=0): bloqueia 3 (pausa fora do escopo motor:3190, pendencia perde decidido/TXT dia_pago.py:1037, defaults sem juiz). DESPACHO TOLERANCIA-SEM-LEITOR: confere_noite -> Codex (CONFERE-NOITE vale antes da proxima volta; 0015 e aval do comboio)
 - 00:30 colhido TOLERANCIA-SEM-LEITOR confere_noite/r.rc (00:30 rc=0): achado 13 -> PAREI ! no topo
+- 00:43 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 construtor v8b (agente opus): vermelho, barrado pelo B1 do disjuntor (20069 tokens/30 min sem arquivo); wt wt-aval-conferido-v7 so com casos RED em test_censo_antes_da_vaga.sh; cura pronta em scratchpad/cura_v8b.py (itens 1-3, B1 fora); RED rodando em construtor_v8b/red.log, sem red.rc ainda
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -6859,6 +6860,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 00:41:43 disjuntor (NEGOU B1)** -- agente a4a3bf6bc429cfd04 -- Bash -- alvo sha1:24bdcc60bd (180 car., na trilha privada)
 
 **11/12 00:25:26 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7b94b30384 (304 car., na trilha privada)
 
