@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 09:19** · publicado em **11/12/2026 09:19** (UTC-3)
+> Ultima resposta processada: **11/12/2026 09:23** · publicado em **11/12/2026 09:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 09:23 · sessao 7057db9b9113 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
+
+**Bloqueia 1.** A c3 está na cópia, com a fixture corrigida e os selos dos bloqueios 2 a 6 preparados. O pouso depende de `COMPETENCIA-PAGA-UM-JUIZ`. O ponto de consumo do juiz e o teste futuro da lista `colNN/#pk` estão no recibo. [app/r.md:1] [app/r.md:42] [app/r.md:44] [nao verificado]
+
+**Sem banco**, passaram 40 testes. Contra a base `d123f89c`, cinco sondas deram sete falhas de asserção e zero erros. Caíram dez mutantes: D1 sem o juiz da resposta, sem o veto ou sem a célula de D; D2 com encerramento sem luz, lavra tolerante ou ocorrência repetida; D3 sem a trava de Empresa ou sem a guarda do gravado; vigia sem alarme de apagada ou com `sem_lampada` zerado. [app/r.md:19] [app/r.md:23] [app/r.md:52]
+
+**Django e teto SQL [nao verificado].** O comando local parou em `import django.core`, antes da coleta. Os labels exatos do recorte e as asserções para a pista estão no recibo. [app/manage.py:11] [app/r.md:30] [app/r.md:48]
+
+[Recibo da c3 e mensagem de commit](/home/ronald/wt-codex-saida-noturna-no-dia-certo-080503/app/r.md:1) [nao verificado]
 
 ## 11/12 09:19 · sessao 5e2ef2a76735 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · censo · origem=Code
 
@@ -520,39 +530,4 @@ Reproduzi, em memória, **170 executados, 12 erros em dez métodos e zero falhas
 
 Os dois erros adicionais relatados para a guarda são de **importação dos módulos**, fora dos 170. A régua exige Django com as dependências do projeto, PostgreSQL de teste e os rótulos completos. Para certificar a volta, a bateria precisa incluir os cinco vizinhos nomeados, os REDs ORM de C9/feriado, 4b, C11 e virada, o negativo do plantão sem C9, o DNA parcial, a folga comum sem dobra, a retratada e a guarda da 09/2026. A execução dessa régua fica [nao verificado]. `p2_r.md` `app/requirements.txt:12–28` `app/config/settings/ci.py:6–18,22–33` `bin/regua.sh:23,168–169` `app/docs/LEIS.md:154`
 
-## 11/12 08:46 · sessao fd426032c480 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
-
-RESUMO: bloqueia 2 | proximo: Code rodar a bateria Django e conferir o recorte de pagamento externo antes do Opus | onde: app/r.md:35
-
-```text
-Corrige o texto da saída noturna e exige lastro na colisão
-
-Conserva o dia e a célula do turno e grava no texto a data civil da saída.
-Exige a lâmpada do próprio marco para encerrar uma colisão e devolve
-a validação sem lastro ao admin. Reabre a saída legada elegível com foto
-da decisão e publica no vigia as contagens de apagada e sem_lampada.
-[app/chamados/services/disputa_emissao.py:848] [app/chamados/models.py:3431]
-[app/chamados/services/materializacao.py:1900] [app/chamados/services/relavra_via.py:246]
-[app/chamados/services/vigia_fio.py:871]
-
-Os 24 testes sem banco passaram. [app/r.md:29] [nao verificado]
-
-- Apagar a projeção devolveu o texto antigo no nascimento.
-- Retornar no dedup deixou a porta com 0 chamadas em vez de 1.
-- Encerrar toda colisão carimbou com False e None, onde se esperava 0.
-- Vetar toda colisão fez 0 chamadas à porta com True, em vez de 1.
-- Consultar o C6 antes da relavra devolveu 0 reaberturas em vez de 1.
-- Omitir None deixou sem_lampada em 0 quando se esperava 1.
-[app/r.md:18]
-
-O runner parou na importação de Django. O aceite integrado de #51467 e
-#56641, o teto SQL e o contador em frota ficam [nao verificado].
-A lista do DP para pagamento externo também fica [nao verificado].
-[app/r.md:31] [app/r.md:35] [app/docs/BACKLOG.md:2504]
-
-OBRA: SAIDA-NOTURNA-NO-DIA-CERTO
-quem-mais-le: app, C6, fio, Resolver, PDF e vigia (app/r.md:12)
-LEI-AKITA: origem=app/docs/RELATO-ARQUIVO.md:46564, testemunha=app/chamados/juizes.py:1040, RED=app/chamados/tests/test_saida_noturna_sem_banco.py:31, quem-mais-le=app/r.md:12, juizes novos=0, padrao=juiz unico
-```
-
-_11811 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11812 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

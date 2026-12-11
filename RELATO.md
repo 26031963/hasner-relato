@@ -1,9 +1,6 @@
-PAREI: censo-COMPETENCIA-PAGA-UM-JUIZ | espera Codex
-PAREI: censo-INTERVALO-ABAIXO-DO-MINIMO-1112-0912 | espera Codex
 
 PAREI: ! motor_calculo_v2.py FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO C45-PAR-EM-FERIADO | espera Ronald -- construtor_c45 (08:12 rc=0, achado): cura so em app/ponto/motor_calculo_v2.py:2732 (MotorBase.calcular_mes resolve folga_do_vinculo pelo dia da jornada, folga de feriado por feriado_vira_folga + juiz de dobra, antes de publicar _folga_do_par); hoje o par de 240 min fica em periodos e nao em periodos_ft: cadastro de 09/11 da normais 8 h (esperado 4 h) e HE100 4 h, os dois dias 8 h (esperado 0 h); sonda 3 de 3 RED pelo motivo certo; fixture 6x1 de test_folha_online_defasagem.py:61/76/326 declara trabalha_em_feriado=False. O `!` do comboio (COMBOIO-PELA-REGRA-1012-2130) vale so para PAR/INTERVALO/TOLERANCIA; PARADA 2 exige `!` para o motor. Laudo logs/FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO/construtor_c45/wt_app_r.md -- 08:25 laco_suite_0820 (REDUZIR, base c42): este ! deixa de travar a candidata reduzida e segue como condicao da fatia de feriado (motor:2732); recorte_c42 Codex leitura identifica a candidata -- RESPONDIDA por FOLHA-SEM-MOTOR-1112-0830 (08:31): corte Ronald, nao ha ! de motor para a FOLHA; feriado motor:2732 vai ao dono registrado
 
-PAREI: censo-SAIDA-NOTURNA-NO-DIA-CERTO | espera Codex
 
 PAREI: censo-AVAL-CONFERIDO-NO-CENSO-0712-1345 | espera Codex
 
@@ -1858,6 +1855,13 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 09:15 aval CCT-CADASTRO-CONTRATO-1112-0915 registrado: contrato de 5 itens na linha ABRANGENCIA-DOS-QUATRO-INSTRUMENTOS-SEM-PDF do BACKLOG; commit depois do pouso_f2 (merge em curso na main)
 - 09:17 colhido PAR-PELO-TURNO verif_p3/r.rc (09:16 rc=0): bloqueia 4 (1 RESOLVIDO; SEGUEM 3 intra Partido com C9, 5 autorizacao noturna + dobra dia_pago quebra C11, 6 _extra_declarada engole ValueError e feriado por data civil, 8 escopo alimentacao/regras/dia_pago); onde motor_calculo_v2.py:3365 = mesmo arquivo do p2 mas 5->4 caiu: LACO nao dispara; DESPACHO PAR-PELO-TURNO: construtor p4 -> Codex (bloqueios + 7 falhas do recorte_p3)
 - 09:20 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c47/r.rc (09:18 rc=0): bloqueia 1 (so a prova ORM na pista: test_folha_online_defasagem.py:7); 444 em memoria OK, 16 mutantes mordem; migration 0047 despacho_suspenso. Commit b920ff104 na wt; verif_c47 e recorte_c47 (17 labels) lancados.
+- 09:21 colhido COMPETENCIA-PAGA-UM-JUIZ censo_f1/r.rc (09:19 rc=0): achado, CENSO fechado (brief_f1.md, 0 perguntas de lei); construtor_f1 relancado com o brief. Achado de pouso: literal do juiz competencia_ja_paga nao esta no CORTES.md -- registrar antes do registro formal (integracao).
+- 09:21 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 censo_c1/r.rc (09:19 rc=0): achado, CENSO fechado (brief_c1.md, 0 perguntas de lei); numero ja sai pelo motor sem edita-lo; construtor_c1 lancado (wt-codex-intervalo-abaixo-do-minimo-092200, f02977b26): RED 590 + pauta ao DP pela fabrica, motor intocado.
+- 09:22 PAREI censo-SAIDA-NOTURNA-NO-DIA-CERTO retirado do topo: velho (censo_c1 colhido, c1/c2 colhidos, construtor_c3 em voo desde 09:03).
+- 09:23 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO recorte_c47/r.rc (09:20 rc=1): 286 testes, 2 ERROR em ponto.tests.test_feriado_recorte_sem_banco (stub de escala.models sem TipoEscala; a lavra importa detectar_ausencias) -- defeito de montagem do teste; vai a c48 com o verif_c47. LACO suite: nao (recorte_c46 126 OK).
+- 09:25 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c3/r.rc (09:23 rc=0): bloqueia 1 (receber COMPETENCIA-PAGA-UM-JUIZ, relavra_via.py:272); commit 93468e59d na wt -080503 (19 arquivos +519/-130); verif_c3 e recorte_c3 lancados
+- 09:25 INTERVALO-ABAIXO-DO-MINIMO-1112-0912 construtor_c1 relancado na wt /home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-092400 (f02977b26); a volta0 deu rc=2 PRE_CHECK por nome de wt sem o id inteiro
+- 09:26 colhido SAIDA-NOTURNA-NO-DIA-CERTO recorte_c3/r.rc (09:26 rc=1): 214/216; 2 falhas nos testes da obra (sem_banco D2: stub de chamados.models sem FollowupChamado; D2 legado luz=True: cartao sem 'ja havia batida registrada'); recorte_c1 tinha 7 falhas em outros testes, LACO nao dispara; c4 espera verif_c3
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7156,6 +7160,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 09:23:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4e46132cec (622 car., na trilha privada)
 
 **11/12 09:14:15 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a8b0eef21c (603 car., na trilha privada)
 
