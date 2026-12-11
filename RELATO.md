@@ -1587,6 +1587,13 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 01:10 colhido TOLERANCIA-SEM-LEITOR confere_0115/r.rc (01:10 rc=0) achado 5 (classe AVAL)
 - 01:11 colhido INTERVALO-PRE-ASSINALADO-CONTRATO confere_0115/r.rc (01:11 rc=0) achado 3 (classe AVAL)
 - 01:17 aval LEI-PELO-CODEX-1112-0120 recebido (logs/AVAIS-1112/lei_pelo_codex_1112_0120.txt); DESPACHO LEI-PELO-CODEX-1112-0120: resposta pela lei das divergencias do confere_0115 das 5 obras -> Codex (lei_0120 x5) | nucleo AVAL-CONFERIDO fatia A (verde v8c rodando) -> opus final quando verde; 5 PAREI CONFERE-0115 RESPONDIDOS pela regra nova
+- 01:21 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO lei_0120/r.rc (01:20 rc=0): RESUMO verde, 0 lacuna; AVAL CORRIGIDO PELA LEI: TXT refeito pela L-113 se o export mudou (LEIS.md:157-158), porta do export = classificar_export+montar_linhas_export (export.py:869); censo_c28 lancado (brief c27 refeito da copia 591e2e6a3, base lei_0120 INSTRUCAO itens 1-8)
+- 01:21 colhido INTERVALO-PRE-ASSINALADO-CONTRATO lei_0120/r.rc (01:20 rc=0): RESUMO verde, 0 lacuna, 3/3 pela lei: devido por pausa = EscalaColaborador.pausas_do_dia com DNA da celula (L-020/L-031); DNA sem chave = (0,dna sem modo de intervalo) do juiz (juiz_batida.py:399-419); porta = montar_linhas_export
+- 01:21 colhido PAR-PELO-TURNO lei_0120/r.rc (01:20 rc=0): RESUMO verde, 0 lacuna, 5/5 pela lei: montar_linhas_export; sem dia julgado = nao sei, com dia a pendencia L-097 segura a HE; D+1 so nos sitios da fatia (:2691 e da VAO-DA-JORNADA-JUIZ); pausas_do_dia com DNA; nao batido = deduz cadastrado, intra 0 (contrato V2 BACKLOG:2863)
+- 01:21 colhido TOLERANCIA-SEM-LEITOR lei_0120/r.rc (01:20 rc=0): RESUMO verde, 0 lacuna, 5/5 pela lei: pausas_do_dia com DNA; DNA sem chave = par tecnico + nao sei; montar_linhas_export; corte 529 = DIFF pre-cura da comp 11 ANTES da cura + DIFF da candidata; TXT refeito pela L-113
+- 01:21 colhido ORACULO-E6-43-DEFEITOS lei_0120/r.rc (01:20 rc=0): RESUMO verde, 0 lacuna, 3/3 pela lei: montar_linhas_export; DNA sem chave = None com motivo no R1; TXT refeito pela L-113, documental nesta volta
+- 01:22 DESPACHO LEI-PELO-CODEX-1112-0120 voltas: INTERVALO c47, PAR c38, ORACULO c25, TOLERANCIA c11 -> Codex construtor (q.md = 0115 corrigido pelo lei_0120 + INSTRUCAO AO CONSTRUTOR + bloqueios do ultimo verificador) | FOLHA c27 depois do censo_c28 | TOLERANCIA: corte 529 = DIFF sombra comp 11 do corpo de hoje ANTES do pouso da cura, alem do DIFF da candidata (lei_0120 item 4)
+- 01:23 aval NUCLEO-B1-1112-0125 (AVAL-CONFERIDO-NO-CENSO-0712-1345): ordem v8c verde -> commit -> construtor B1 -> RED -> verde -> opus final unico A+B1 -> pouso; PROXIMO.md reescrito com a ordem no topo (historia preservada abaixo)
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -6885,6 +6892,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 01:22:16 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1721327ae3 (1427 car., na trilha privada)
 
 **11/12 01:11:20 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:aa77e5af47 (602 car., na trilha privada)
 
