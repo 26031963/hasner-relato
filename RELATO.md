@@ -1708,6 +1708,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 05:20 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO verif_c37/r.rc (05:19 rc=0): bloqueia 1 (.pendente de final ausente fora da classificacao; EIO depois de 2 replace) -> construtor_c38
 - 05:24 colhido TOLERANCIA-SEM-LEITOR construtor_c17/r.rc (05:23 rc=0): 5/5, RED 16, mutantes 15, 179/182; commit 7c71dd51a; verif_c17 lancado (base c15 ee4d138b0)
 - 05:25 colhido ORACULO-E6-43-DEFEITOS construtor_c34/r.rc (05:25 rc=0): 2/2, RED 3, mutantes 3, 313/313; bin/ = ruido de juncao (delta vazio); commit 136bdb26e; verif_c34 lancado
+- 05:28 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c38/r.rc (05:28 rc=0): c38 1/1, RED 3, mutantes 6, 160/166 (6 so ambiente); commit 5509142c0 na wt; verif_c38 lancado (base c301becec)
+- 05:33 colhido ORACULO-E6-43-DEFEITOS verif_c34/r.rc (05:32 rc=0): bloqueia 1 -- selo do piso escapa por tupla indexada e por universo raso (1 salto; servico_jornada e calculador fora); B2 carimbo ok; construtor_c35 lancado sobre 136bdb26e
+- 05:33 colhido PAR-PELO-TURNO construtor_c47/r.rc (05:32 rc=0): c47 3/3, RED 5, mutantes 8, 150/181 (31 iguais a c45); commit 148a4aea7; tocou escala/models.py::pausas_do_dia (somente_dna) e tirou veto de cardinalidade -- cobrado no verif_c47 lancado
+- 05:34 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO verif_c38/r.rc (05:33 rc=0): bloqueia 1 -- EIO sem filename no open/write do .pendente sai sem caminho (0 replace/0 unlink ok); 178->166 sem remocao no diff; construtor_c39 lancado sobre 5509142c0
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7006,6 +7010,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 05:33:09 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:28bf206be3 (260 car., na trilha privada)
+
+**11/12 05:28:22 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:984c2dc1b8 (256 car., na trilha privada)
 
 **11/12 05:04:23 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9412162e77 (280 car., na trilha privada)
 
