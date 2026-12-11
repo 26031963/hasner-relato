@@ -1910,6 +1910,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 12:50 colhido SAIDA-NOTURNA-NO-DIA-CERTO recorte_c5 (12:49 rc=01): candidata 326 OK (+1 rotulo inexistente), base producao f02977b26 com testes novos FAILED 14 = RED-CERTO; mutantes_c5 lancado (13 patches do r.md)
 - 12:50 colhido ORACULO-E6-43-DEFEITOS construtor_c43 (12:49 rc=0): 7/8 itens, vazamento curado nao; commit 4b5bf0854 (so test_oraculo_r1_c39); recorte_c43 lancado (12 labels)
 - 12:50 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO censo_c51 (12:49 rc=0): bloqueia 1, falta fechar cargas indiretas do cartorio (cartorio.py:2262) e da retomada; censo_c52 lancado so nessa lacuna; construtor so com fecho exaustivo
+- 12:52 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 verif_c3 (12:49 rc=0): bloqueia 3, onde fabrica_da_celula.py:405 = mesmo arquivo do verif_c1 (:403, bloqueia 3) -> LACO (item c) disparado: laco_c3 Codex leitura decide A/B/C; sem construtor ate a decisao
+- 12:52 colhido ORACULO-E6-43-DEFEITOS recorte_c43 (12:51 rc=1): 70 OK, 1 erro = o mesmo do recorte_c42 (bateria test_projecao_crua_retratacao_e_fuso_no_corte, patch.dict de django.db.models x ParametroSistema.filter em regua_cct.py:469; arquivo fora do censo c43) -> construtor_c44 lancado com censo so test_oraculo_r1_bateria.py
+- 12:53 colhido COMPETENCIA-PAGA-UM-JUIZ recorte_f3 (12:52 rc=0): candidata 6c61c50ac 104 OK, 8/8 mutantes mortos (m1-m8), 0 sobreviventes; a base do f3 nao vale como RED (checkout voltou os testes) -> base_f3b lancada: producao e817ef6e1 (censo_escritas.py, competencia_paga.py) + testes 6c61c50ac
+- 12:54 colhido COMPETENCIA-PAGA-UM-JUIZ base_f3b (12:54 rc=1): producao e817ef6e1 + testes 6c61c50ac FAILED 6 por assercao (desfazer/foto, carga_id x2, gate do admin x3) = RED-CERTO; verif_f3 Codex lancado sobre 6c61c50ac
+- 12:55 colhido ORACULO-E6-43-DEFEITOS construtor_c44 (12:54 rc=0): verde; commit df794213f (so test_oraculo_r1_bateria.py: patch de ParametroSistema.objects.filter na janela do patch.dict); recorte_c44 (12 labels + mutante sem o patch) lancado
+- 12:57 colhido ORACULO-E6-43-DEFEITOS recorte_c44 (12:56 rc=0): candidata df794213f Ran 71 OK (skipped=1); mutante sem o patch do ParametroSistema = FAILED errors=1 no mesmo teste; RED-CERTO ok, wt limpa. verif_c44 Codex verificador lancado sobre df794213f (diff 6e99ed103..df794213f; LACO contra verif_c41 bloqueia 4).
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7208,6 +7214,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 12:52:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7dfc117fd4 (242 car., na trilha privada)
 
 **11/12 12:43:20 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:eaf8a95db6 (320 car., na trilha privada)
 

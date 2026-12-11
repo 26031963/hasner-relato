@@ -1,7 +1,73 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 12:49** · publicado em **11/12/2026 12:50** (UTC-3)
+> Ultima resposta processada: **11/12/2026 12:56** · publicado em **11/12/2026 12:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 12:56 · sessao ba495fbb9ec2 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · leitura · origem=Code
+
+RESUMO: bloqueia 3 | proximo: registrar reducao de escopo e separar a correcao do passivo antes do c4 | onde: app/chamados/services/fabrica_da_celula.py:405
+
+**DECIDIDO PELA LEI L-004 e PARADA 3(c): B — reduzir escopo | contestavel.** O LAÇO disparou porque c1 e c3 apontam para o mesmo arquivo e ambos registram três bloqueios. A fatia fica com a leitura correta do intervalo e a emissão inicial da pendência ao DP. A ordem do ensaio vai para a O317. O encerramento e a recorrência automáticos saem da fatia. O Code confere, aplica e registra a decisão antes de abrir construtor. `x_verif_c1_r.md:1` `x_verif_c3_r.md:1` `app/docs/LEIS.md:62` `app/docs/BACKLOG.md:1797` `CLAUDE.md:193`
+
+O corte 0912 decide **60 min devidos e pendência de cadastro** para o molde 720/0, com veto em competência exportada e qualquer ramo SDF reservado à SDF-CADASTRO. O ! de motor do 2130 vale para PAR, INTERVALO-PRE-ASSINALADO-CONTRATO e TOLERÂNCIA nos seus respectivos escopos. A escrita da intra cabe ao INTERVALO-PRE-ASSINALADO-CONTRATO, com indenização decidida pela flag e escritor único para C9. A pauta informa o devido, sem efeito na apuração. `x_aval_0912.txt:1` `x_aval_2130.txt:1` `app/docs/LEIS.md:65` `app/docs/LEIS.md:79` `app/docs/LEIS.md:80` `app/docs/BACKLOG.md:2150` `app/docs/BACKLOG.md:2863` `app/chamados/services/fabrica_da_celula.py:429`
+
+### 1. Leitura do intervalo cadastrado — fica
+
+**Lei suficiente.** A fábrica deve ler a escala vigente do dia julgado, o previsto líquido e os minutos do leitor `intervalo_cadastrado`, e entregar esses minutos ao validador de piso existente. A L-002 e a L-032 dão a autoridade. O leitor distingue janela fixa de duração gravada, e o validador já aceita os dois insumos em minutos. `app/docs/LEIS.md:60` `app/docs/LEIS.md:80` `app/escala/servico_jornada.py:60` `app/ponto/juiz_batida.py:136` `app/ponto/juiz_batida.py:169` `app/escala/models.py:578`
+
+**Por que persistiu.** A correção migrou a jornada para o previsto líquido. O c3 corrigiu a fixture do turno curto, mas a fábrica continuou lendo `intervalo_duracao_min` diretamente. A fixture positiva ainda espera pauta com janela 05:00–06:00 e duração gravada zero, embora o leitor devolva 60 min cadastrados. Assim, a prova pegava a volta à amplitude bruta e aceitava o falso positivo da janela fixa. `app/chamados/services/fabrica_da_celula.py:398` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:43` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:103` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:123` `x_c3_r.md:3`
+
+### 2. Ordem do ensaio — sai para O317
+
+**Decisão técnica, sem lacuna de lei.** A O317 é dona do comando e do serviço de plantio. Levar juntos o ajuste de ordem no passivo e o RED do ensaio. No `atomic` externo, as Empresas do recorte precisam estar travadas por PK antes do primeiro Colaborador. A releitura da empresa e do K6 por par continua valendo. O ensaio deve alcançar o segundo par exportado de outra empresa, colher o resultado de ambos dentro da transação e provar o rollback. Há precedente de pré-trava por PK no ensaio de reclassificação. `app/docs/BACKLOG.md:1797` `.claude/skills/paradas-e-avais/SKILL.md:40` `app/chamados/management/commands/materializar_passivo_validado.py:92` `app/chamados/services/passivo_validado.py:427` `app/folha/export.py:643` `app/ponto/management/commands/diff_reclassificar_partido.py:235`
+
+**Por que persistiu.** A correção fechou a inversão no par isolado. O teste chama `reparar` com uma empresa e simula o plantio. No comando real, o primeiro par deixa o registro de Colaborador vivo no `atomic` externo. Se a Empresa B ainda não foi travada, a segunda entrada levanta `EntregaNaoTravada` e aborta o ensaio. A separação preserva a dependência: o c4 precisa partir de uma base com a ordem compatível no passivo. Retirar só a metade do passivo reabre o ciclo com o consumidor e a REGEN. `app/chamados/tests/test_e4c_f5_passivo_releitura.py:62` `app/chamados/management/commands/materializar_passivo_validado.py:102` `app/chamados/services/trava_do_colaborador.py:19` `app/chamados/services/passivo_validado.py:430` `app/chamados/reconciliador.py:1605` `app/ponto/portas/celula.py:263`
+
+### 3. Encerramento da pauta — sai a automação, fica a emissão inicial
+
+**Lacuna real para automatizar.** Falta definir qual fato comprova que cessou a deficiência de toda a pauta e o que distingue uma reincidência de um replay depois do fecho. O 0912 manda encaminhar a pendência. A L-099 exige coerência e idempotência, mas não define o ciclo da pendência. A L-007 e a P2b regem quem escreve e o que é pauta viva. A porta de fecho pelo sistema pressupõe um contador que zerou. A L-118 trata pendentes de `core/juizes.py` com saída escrita. O corte do passado sem turno trata outro motivo, e o corte de motivo novo trata reabertura de disputa. Nenhum deles fornece a condição de fecho ou de recorrência desta pauta. Na fatia reduzida, vale o fecho pelo destinatário já disponível na P2b. Isso exige ação do DP. Automatizar exigiria definir e provar o universo que zerou e identificar uma ocorrência nova. `x_aval_0912.txt:1` `app/docs/LEIS.md:65` `app/docs/LEIS.md:122` `app/docs/LEIS.md:139` `app/docs/CORTES.md:516` `app/docs/CORTES.md:622` `app/pautas/models.py:45` `app/pautas/services.py:255` `app/pautas/services.py:279`
+
+**Por que persistiu.** A fábrica decide por dia, fecha por vínculo e competência e deduplica pelo sufixo da última cabeça. Com 30 min cadastrados, um dia de 360 min pode fechar a pauta aberta pelo dia longo ainda deficiente. Com `0 → 60 → 0`, o sufixo antigo cala a nova observação. Os testes cobrem mudanças de minutos e um fecho simples, sem essas duas sequências. Saem também os fechamentos por substituição de texto, que usam a mesma transição automática. `app/chamados/services/fabrica_da_celula.py:304` `app/chamados/services/fabrica_da_celula.py:420` `app/chamados/services/fabrica_da_celula.py:431` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:170` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:204`
+
+### Censo fechado da fatia reduzida
+
+- **Escrita do c4:** `app/chamados/services/fabrica_da_celula.py:383` para leitura e emissão inicial, `app/chamados/reconciliador.py:1605` para limitar a trava à emissão nova e `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:103` para os selos. Autoridades lidas: `app/escala/servico_jornada.py:60`, `app/escala/utils.py:2421`, `app/ponto/juiz_batida.py:136`, `app/escala/models.py:578`, `app/ponto/services/fechamento.py:1925`, `app/folha/export.py:661` e `app/pautas/services.py:176`. Leitores a conferir: consumidor, fábrica antiga, HE, baixa do outbox e aba/contador do DP. `app/chamados/reconciliador.py:1605` `app/chamados/reconciliador.py:1617` `app/pautas/views.py:29`
+- **Pronto do c4:** RED e verde para janela fixa de 60 com campo zero sem pauta, duração realmente insuficiente com pauta, molde 720/0 com 60 devidos e turno líquido de 360 com 30 cadastrados sem pauta. Repetição do mesmo fato gera uma única cabeça pela porta de Pauta. Um dia curto posterior preserva a cabeça do dia longo. K6 veta a escrita da obra com TXT vigente no corte efetivo e permite a emissão com TXT invalidado. A regressão do ensaio é comprovada na O317 antes da integração. Suite inteira e opus final são condições de pouso. `app/docs/LEIS.md:136` `CLAUDE.md:158` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:110` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:117` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:154` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:194` `app/folha/export.py:693`
+
+Na pk 590 real, o anexo informa código 157, 720 min de trabalho e intervalo 0. Janela, flag, dias atingidos, corte efetivo, TXT vigente e pauta emitida em produção [nao verificado]. A suíte inteira, a concorrência em PostgreSQL e a identidade Git do hash também ficam [nao verificado]. `x_aval_0912.txt:1` [nao verificado]
+
+## 11/12 12:54 · sessao 93ac8615dbfd · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
+
+RESUMO: verde | proximo: Code repetir os 12 labels e o mutante com Django, depois encaminhar ao opus | onde: app/ponto/tests/test_oraculo_r1_bateria.py:363
+
+Este é o conteúdo de `r.md`, entregue aqui para respeitar o censo. O único arquivo alterado foi `app/ponto/tests/test_oraculo_r1_bateria.py`. A consulta de `ParametroSistema` retorna ausência de registro durante o `patch.dict`, e todas as asserções originais foram preservadas. `app/ponto/tests/test_oraculo_r1_bateria.py:361` · `app/ponto/tests/test_oraculo_r1_bateria.py:369`
+
+**RED e cura.** Na sonda com dublês, a base e o mutante tiveram um único erro em 14 testes. O teste `test_projecao_crua_retratacao_e_fuso_no_corte` voltou a falhar com `ImportError: cannot import name 'Model' from 'django.db.models'` ao consultar o switch. Com a cura, passaram os 14 testes. `x_recorte_c43_erro.txt:3` · `app/ponto/tests/test_oraculo_r1_bateria.py:268` · `app/core/regua_cct.py:469`
+
+**Django real e certificação** [nao verificado]. O Python local falhou no import de `django.core.management`. `app/manage.py:11`
+
+### Mutante
+
+```text
+Em app/ponto/tests/test_oraculo_r1_bateria.py:363, retirar apenas
+patch.object(ParametroSistema.objects, 'filter') e sua configuração
+filtro_parametros.return_value.first.return_value = None.
+Fechar o with após o patch de vínculo. Preservar o patch.dict e as asserções.
+RED esperado: ImportError de Model na consulta em app/core/regua_cct.py:469.
+```
+
+### Mensagem de commit [nao verificado]
+
+```text
+Isolar a consulta do switch de CCT na bateria do oráculo
+
+Simular a ausência do parâmetro durante a substituição dos módulos
+em app/ponto/tests/test_oraculo_r1_bateria.py:361.
+
+OBRA: ORACULO-E6-43-DEFEITOS
+quem-mais-le: consulta do switch em app/core/regua_cct.py:469
+LEI-AKITA: origem=app/ponto/tests/test_oraculo_r1_bateria.py:351, testemunha=app/ponto/tests/test_oraculo_r1_bateria.py:268, RED=app/core/regua_cct.py:469, quem-mais-le=app/ponto/oraculo_r1_dados.py:244, juizes novos=0, padrao=n/a (instrumento)
+```
 
 ## 11/12 12:49 · sessao 072e15b56dac · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · verificador · origem=Code
 
@@ -377,36 +443,4 @@ A regeneração futura consulta a competência protegida pelo alias padrão. A p
 
 A sonda em memória executou as funções reais com dublês dos gerenciadores e holerite publicado apenas no alias secundário. A guarda devolveu `[]` para a competência de 11/2026, com uma falha de asserção e zero erros. `stdin:54` · `app/ponto/management/commands/gerar_celulas.py:178` · ORM [nao verificado].
 
-## 11/12 09:59 · sessao 75c80bed1870 · SAIDA-NOTURNA-NO-DIA-CERTO · leitura · origem=Code
-
-RESUMO: bloqueia 5 | proximo: Code confere o recorte do carimbo D2 e registra a espera de D3 pelo juiz de pagamento | onde: app/chamados/services/relavra_via.py:276
-
-**DECIDIDO PELA LEI CLAUDE.md 7b, PARADA 3, e L-099: (B) REDUZIR ESCOPO | contestavel.** O laço disparou pelo arquivo repetido e pela contagem de 5 → 5. O Code confere a seleção, aplica a decisão e registra uma linha no RELATO antes de abrir outro construtor. `x_verif_c3_r.md:1` · `x_verif_c4_r.md:1` · `CLAUDE.md:192–200` · `app/docs/LEIS.md:122`
-
-**A menor fatia candidata a pouso próprio é o carimbo de colisão D2.** A c4 demonstrou a exigência de lâmpada `True`, o uso do escritor canônico, a propagação da falha de lavra e a ocorrência condicionada ao carimbo aceito ou à mudança real do motivo. Esse ato pode ser certificado pela porta de materialização, independentemente da projeção D1, dos leitores do passivo e da reabertura D3. A seleção do delta e a certificação Django da árvore isolada ficam [nao verificado]. O pouso depende dessa prova e da suíte inteira verde no hash candidato. A SAIDA completa segue aberta, com D1, D2 e D3 ainda devidos no BACKLOG. `app/chamados/services/materializacao.py:1902–1926` (cópia) · `app/chamados/services/materializacao.py:1914–1933` (c4) · `app/chamados/models.py:3788–3819` (c4) · `app/docs/LEIS.md:131,154` · `app/docs/BACKLOG.md:2581`
-
-| Bloqueio | Natureza e destino |
-|---|---|
-| **1. D3 — paga fora** | **Produto, ESTRUTURA.** O K9 cobre TXT vigente e holerite publicado. A c4 ainda permite chegar à reabertura quando o único fato é o pagamento externo. A autoridade cabe à **COMPETENCIA-PAGA-UM-JUIZ**. A integração na SAIDA espera o pouso e a disponibilidade do juiz na base, para consultá-lo sob trava antes de `reabrir_para_correcao`. Até lá, o ramo novo de reabertura D3 fica fora da candidata e a pendência fica registrada como dependência de código. `app/folha/export.py:702–730` · `app/chamados/services/relavra_via.py:265–279` (c4) · `app/docs/BACKLOG.md:2504` · `app/docs/CORTES.md:581,598` · `CLAUDE.md:189–197` |
-| **2. D3 — lista ao DP** | **Produto, ESTRUTURA.** Fica na entrega D3, junto ao veto. O `WARNING` prova emissão no console. A aba do DP lê pautas destinadas ao departamento. O corte admite a lista textual `colNN/#pk` entregue ao DP junto das listas de competência paga, sem escrita pela relavra. O aceite precisa observar a entrega pelo fluxo do DP. Recebimento na c4 [nao verificado]. `app/chamados/services/relavra_via.py:269–275,302–305` (c4) · `app/config/settings/saas.py:155–158,183` · `app/pautas/services.py:328–346` · `app/docs/CORTES.md:598` |
-| **3. D1 — tarde rotulada como manhã** | **Produto, ESTRUTURA.** Fatia própria da projeção D1, com o veto e a lavra estrita da reemissão preservados no recorte D1. A sonda da c4 reproduziu “manhã” para saída às 15h de D+1 num plantão de 24h. A projeção deve usar a data e a hora do marco pela cadeia da célula soberana. `app/chamados/services/disputa_emissao.py:845–871` (c4) · `app/chamados/models.py:3514–3575` (c4) · `app/escala/models.py:634–635` · `app/docs/LEIS.md:71,122` |
-| **4. D2 — desfechos contraditórios** | **Produto, ESTRUTURA.** Fatia própria dos leitores D2. O explicador manda corrigir enquanto o desenlace pode anunciar “Tudo resolvido”. A carga também exclui disputa fechada sem container, mesmo quando a pergunta tem chamado-destino próprio. O aceite deve passar pela carga real e conferir cabeçalho, recibo e ação na mesma pergunta. `app/chamados/services/explicador.py:102–109` (c4) · `app/chamados/services/desenlace.py:62–82` · `app/chamados/services/fio.py:137–150,330–345` |
-| **5. Certificação Django** | **Instrumento de prova.** As duas falhas de HTML, para `False` e `None`, são evidência do sintoma D2. A causa exata dessas duas execuções [nao verificado]. A terceira falha é do contrato carimbo × contadores do Vigia. O trecho termina antes da comparação, portanto as chaves ou valores divergentes e o lado que precisa de correção ficam [nao verificado]. A correção da prova do Vigia tem trilha própria. Cada fatia responde pela sua bateria e pela inteira verde. `x_recorte_c4_falhas.txt:3,19,35` · `app/chamados/tests/test_saida_noturna_no_dia_certo.py:280` (c4) · `app/chamados/tests/test_o261_vigia_fio.py:936–981` · `app/docs/LEIS.md:131,154` |
-
-### Contrato para o construtor
-
-1. **Carimbo D2, primeiro recorte.** Pela porta real, cobrir `True` com `fato_ocupado` e autor, `False` e `None` sem terminal, recusa do escritor e repetição sem duplicar ocorrência. Injetar falha na lavra e conferir exceção, restauração da instância e rollback no banco. `app/chamados/services/materializacao.py:1914–1933` (c4) · `app/chamados/models.py:3788–3819` (c4)
-2. **D1.** Cobrir saída civil D+1 de manhã e às 15h em plantão de 24h, com a célula e a chave do turno em D. Exercitar as duas emissões, a canônica respondida e validada, veto antes da costura, reuso do PK e rollback da reemissão se a lavra falhar. `app/chamados/models.py:3349–3355,3514–3575` (c4) · `app/chamados/services/disputa_emissao.py:845–871` (c4)
-3. **Leitores D2.** Renderizar disputa fechada com e sem container, pelo chamado-destino, com `True`, `False` e `None`. Conferir a pergunta pelo PK, o aviso no próprio item, o desfecho coerente no cabeçalho e a ação da supervisão. Exercitar a recusa da validação direta e o encaminhamento do passivo pela competência. `app/chamados/services/fio.py:137–150,330–345` · `app/chamados/services/passivo_validado.py:354–389` (c4) · `app/templates/chamados/partials/modal_fio.html:162,237–239`
-4. **D3, após o juiz.** Cobrir aberta, TXT vigente, holerite publicado e paga fora como única evidência. Pela porta real do cartório, provar Empresa antes de Colaborador, releitura sob trava, veto antes da reabertura e trilha no mesmo PK no caso elegível. A correção automática coberta pelo corte vai ao admin em aberta e à lista do DP em entregue ou paga fora. Selar a entrega deduplicada, inclusive quando a tranca do dia também barra, e preservar integralmente o gravado da exportada guardada. `app/chamados/services/relavra_via.py:237–305` (c4) · `app/folha/export.py:643,702–730` · `app/docs/CORTES.md:598` · `app/docs/LEIS.md:155` · `CLAUDE.md:170–173`
-5. **Vigia e pronto.** Comparar o JSON aos contadores reais da mesma rodada, com controles para lâmpada apagada, indeterminada e acesa, e provar `--alarme` com saída 2. Cada pouso exige RED/GREEN e mutantes pertinentes, bateria Django pelas portas reais e inteira verde na árvore exata, com rito B3 quando aplicável. Para fechar a SAIDA completa, cumprir também o censo, o contador esperado em zero e o aceite de `#51467` e `#56641`; esses resultados de produção ficam [nao verificado]. `app/chamados/tests/test_o261_vigia_fio.py:892–981` · `app/chamados/management/commands/vigiar_fio_morto.py:273–320` (c4) · `CLAUDE.md:153–161` · `app/docs/LEIS.md:154` · `app/docs/BACKLOG.md:2581`
-
-## 11/12 09:59 · sessao a720ac754588 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
-
-A c2 ficou na cópia, sem commit. Corrigi a leitura do previsto pela grade, a ordem Empresa → Colaborador no passivo e os dublês das regressões. A pauta acompanha a mudança do intervalo cadastrado e encerra pela porta de pautas quando a nova leitura atende ao piso em competência aberta. [Relatório da c2](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-092400/app/r.md:1) [nao verificado]
-
-Em memória, passaram 90 testes existentes, os quatro cenários novos falharam na base pelos motivos esperados e os cinco mutantes do laudo foram detectados. O relatório contém o comando Django, as substituições dos mutantes e a mensagem de commit. [Provas](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-092400/app/r.md:12) [nao verificado]
-
-A bateria Django ficou [nao verificado] porque o ambiente local não carregou `django.core`. Também ficaram [nao verificado] os casos de pisos diferentes no mesmo vínculo e de retorno aos mesmos valores depois de uma correção. A certificação fica com o Code e o opus verificador. [Escopo da prova](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-092400/app/r.md:10)
-
-_11856 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11858 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
