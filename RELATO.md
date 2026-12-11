@@ -2021,6 +2021,11 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 14:50 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 recorte_c9/r.rc (14:42 rc=0): verde, m1/m2 mortos; construtor_c10 (UNIDADE-DA-PAUTA opcao a, chave colab+vinculo+piso, reacende com trilha) lancado 14:47.
 - 14:50 colhido HOOK-STOP-9G-1012-1335 laco_c4/r.rc (14:44 rc=0): DECIDIDO PELA LEI L-004, L-081, CLAUDE.md 7b PARADA 3(c): CONTINUAR com a corrigenda C5 (C5.1-C5.4 em logs/avais/HOOK-STOP-V4-1012-2056/x_contrato_c5.md) | contestavel; reconferencia v9 lancada 14:46.
 - 14:50 colhido PAR-PELO-TURNO recorte_p10/r.rc (14:43 rc=11): candidata 2 FAIL (test_ramo2b_turno_que_cruza.py:296 cauda 12.4333 != 17.35; selo de hash c2u_escopo.py:81), base 1 ERROR por AttributeError (RED de motivo errado); construtor_p11 lancado 14:48.
+- 14:51 colhido HOOK-STOP-9G-1012-1335 avais/HOOK-STOP-V4-1012-2056/r.rc (14:50 rc=0): confere_v9 vermelho so de ancoragem (C5 citava enderecos da main, Q2-Q6 conferem); corrigido no texto como C5.5 (ancoras da copia bcb93dbcd tiradas do proprio Q1), sem mudar metodo/universo/aceite; reconferencia v10 lancada 14:51.
+- 14:51 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO recorte_c57/r.rc (14:50 rc=1): 231 testes, 9 FAIL + 20 ERROR + 23 skip (c48 tinha 296 OK); DESPACHO FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO: leitura do log + causa por grupo + rota dos selos de 2 aliases + brief c58 -> Codex (leitura_recorte_c57, 14:51).
+- 14:53 colhido ORACULO-E6-43-DEFEITOS construtor_c49/r.rc (14:51 rc=0): bloqueia 1 = rodar recorte ORM; commit 7678136d0 na wt 174316 (padrao=fitness function); recorte_c49 (12 labels) lancado.
+- 14:53 colhido SAIDA-NOTURNA-NO-DIA-CERTO laco_c9/r.rc (14:51 rc=0): conferido DECIDIDO PELA LEI L-001 e LEI-AKITA 6: CONTINUAR | contestavel (validacao.py:849, ESTRUTURA L-099, D2); construtor_c10 lancado com o delta exato (materializadas_antes_do_lote inteiro) e 3 selos; censo FECHADO.
+- 14:53 colhido PAR-PELO-TURNO construtor_p11/r.rc (14:50 rc=0): achado 1 -- RED7 12x36: par 295 min atribuido a 04/11 por turnos.py:1266 (_vespera cai no template, fixture so tem celula de 05/11); motor publica 746 min = 12,4333 h vs gabarito 17,35; DESPACHO PAR-PELO-TURNO: gabarito x atribuicao x fixture pela lei viva -> Codex (decisao_p11).
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7319,6 +7324,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 14:53:21 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b81fb80bf2 (300 car., na trilha privada)
 
 **11/12 14:32:09 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f63d7f8c79 (219 car., na trilha privada)
 
