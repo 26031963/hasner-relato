@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 16:07** · publicado em **11/12/2026 16:08** (UTC-3)
+> Ultima resposta processada: **11/12/2026 16:15** · publicado em **11/12/2026 16:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 16:15 · sessao 81da5e6931c3 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
+
+Implementei a cura D2. O Resolver entrega a contribuição do próprio plantio à quitação granular antes do callback do beco, mesmo com outra pergunta pronta. C7 decide o fechamento e `DisputaSupervisao.fechar` persiste a resolução. [validacao.py](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/chamados/services/validacao.py:896) · [models.py](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/chamados/models.py:2323)
+
+**65 testes sem banco passaram.** No HEAD, o novo teste da colisão terminal recebeu `HX-BECO` em vez da resolução granular com `0`. Os três mutantes estão em diffs aplicáveis. [r.md](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:9) [nao verificado]
+
+- **m1** restaura o desvio quando há outra pergunta pronta e volta a produzir `HX-BECO`. [r.md](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:37)
+- **m2** restaura a assinatura antiga do dublê e reproduz o `TypeError` no repasse das opções. [r.md](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:64)
+- **m3** zera só a contribuição do Resolver. A batida continua gravada e o selo falha porque `fechar` recebe `0` em vez de `1`. [r.md](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:83)
+
+O selo Django usa a recusa e a lâmpada injetadas. A execução Django, a suíte inteira e a produção ficam [nao verificado]. O comando para o Code e a mensagem de commit estão no relato. [Selo Django](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/chamados/tests/test_a27_recusa_com_dono.py:387) · [r.md](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:16) [nao verificado]
 
 ## 11/12 16:07 · sessao 8234d6036776 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
 
@@ -860,14 +872,4 @@ As sondas com dublês rejeitaram os cinco sobreviventes nas asserções existent
 
 O `r.md` reúne o comando com os 12 labels e os 20 patches da F8, todos conferidos com `git apply --check`. Os 43 testes auxiliares passaram. O recorte Django ficou **[nao verificado]** porque a execução local parou ao importar `django.core`. A certificação no CI fica com o Code e o opus. [Entrega](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/r.md:17) [nao verificado]
 
-## 11/12 15:26 · sessao c8cd82c1661a · - · - · origem=Ronald (tmux)
-
-Não há destinatário geral escrito para o déficit. A L-031 decide se indeniza e limita ao suprimido. A L-032 decide desconto e natureza da pausa. A L-020 e a L-085 fixam DNA e dia julgado. A L-086 e a L-097 classificam HE e dobra. A L-002, a L-007 e a L-095 fixam autoridade, escritor e leitores. A lâmpada 4a publica o fato do marco. Nenhuma dessas regras escolhe o `PeriodoCalculo` que recebe o déficit. `app/docs/LEIS.md:60,65,71,79–80,113,115,117–118` · `.claude/skills/estrutural/SKILL.md:11–14` · `.claude/skills/crons-e-tabuleiro/SKILL.md:11–15`
-
-O corte do miolo disciplina pergunta e validação da pausa. O contrato V2 disciplina desconto e indenização do intervalo curto. O 0912, conforme o anexo, disciplina mínimo, flag e pauta ao DP. O114, O119 e O177 determinam capturar e somar as duas pausas, sem indicar o destinatário. O corte de dobra disciplina a dedução do suprimido previamente apurado, e K1 resolve os valores do seu caso específico. `app/docs/CORTES.md:424` · `app/docs/BACKLOG.md:1395,1406,1616,2128,2337,2863,2884` · `app/docs/PROMPTS.md:2956,3016` · `x_laco_p7_r.md:10–12`
-
-As duas opções do anexo são sucessor de cada janela, com 15/15 nos blocos seguintes, ou sucessor do último vão, com 0/30. Os 30 minutos diários permanecem na rubrica de intra. A dobra existente lê o suprimido de cada período e pode mudar a partição da HE100 e seu recorte noturno. A HE diária que soma o suprimido enxerga o mesmo total. `x_matriz_r.md:44` · `x_laco_p7_r.md:10–12` · `app/ponto/motor_calculo_v2.py:774–812,1994–2015,2038–2056` · `app/ponto/services/dia_pago.py:139–156,197–210` · `app/folha/export.py:462`
-
-O motor usa template, sem consultar o mapa de DNA, quando `marcos_do_template` obtém quatro marcos internos. Isso contraria a soberania do DNA se os marcos vivos e congelados divergirem. Os marcos vivos e a execução mensal da figura fornecida seguem [nao verificado]. O Comercial calcula e escreve no período apurado sem ler a flag, divergência de implementação com a L-031 sem delta demonstrado no caso 15, cuja flag é verdadeira. O Partido lança no sucessor de cada vão usando o mínimo diário em cada iteração. Esse comportamento de outra classe não resolve a regra geral. `app/ponto/motor_calculo_v2.py:515–522,925–937,975–985,3268–3293,3530–3549` · `app/docs/LEIS.md:71,79` · `x_matriz_r.md:44,64`
-
-_11980 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11981 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
