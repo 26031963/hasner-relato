@@ -2102,6 +2102,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 16:20 opus final MENOS-E-MAIS-1112-1615 + ENTRADA-DE-OBRA-1112-1620 APROVADO (logs/MENOS-E-MAIS-1112-1615/final/laudo_1.md, APROVA-DIFF guardado=fb1a5dc9); pouso depois da HOOK-STOP-9G.
 - 16:22 colhido COMPETENCIA-PAGA-UM-JUIZ construtor_f11/r.rc (16:21 rc=0) achado (so RED/mutantes [nao verificado] no sandbox): commit 96b11b241 na wt; 42 mx extraidos, todos aplicam sobre F9 2db0fb2c5 (diff F9->F11 mutado); recorte_f11 lancado (volta os arquivos do mx ao F9, aplica, roda 15 labels, devolve), espera SAIDA recorte_c14.
 - 16:28 aval INVENTARIO-CONCILIA-GRADE-1112-1630 (corte): fatia so leitura da INVENTARIO-PELA-REGRA, nao e obra nova (ENTRADA-DE-OBRA nao se aplica: as 3 perguntas vem DEPOIS, sobre as VIVAS). DESPACHO INVENTARIO-CONCILIA-GRADE-1112-1630: conciliacao dos 469 ids em 4 faixas (118/118/118/115) -> Codex leitura (logs/INVENTARIO-PELA-REGRA/concilia_grade/f1..f4, anexos x_ids.tsv + x_git.txt com 14179 commits filtrados por id e marcados [main]/[fora-main]) | atualizar GRADE-MESTRA.json pela tabela -> sessao (doc) | corte ENTRADA-DE-OBRA nas VIVAS -> Codex leitura depois. DECIDIDO (PARADA 5, contestavel): MORTA = ultima mexida antes de 2026-11-11 (30 dias) e sem dono; a data vai na tabela.
+- 16:32 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 construtor_c12/r.rc (16:29 rc=0): trava art. 71 no TipoEscala.clean (escala/models.py:577) + lista unica ao DP (relatorios/pendencias.py:135); RED e mutantes [nao verificado] no sandbox; commit 2e497e522 na wt; 10 mutantes aplicam; recorte_c12 (9 labels + RED na base + mx1-10) encadeado apos COMPETENCIA recorte_f11. Msg do commit sem linha LEI-AKITA completa: corrigir no merge.
+- 16:32 DESPACHO CONGELA-ORACULO-1112-1635: nenhum -> Codex/sonnet/opus (congelamento). ORACULO-E6-43-DEFEITOS congelada inteira ate o pouso do comboio PAR+INTERVALO+TOLERANCIA; recorte_c52 parado antes de rodar qualquer suite (pid 2871383, so esperava o p14), wt-codex-oraculo-e6-43-defeitos-174316 limpa e intacta, laudos intactos; r.rc gravado 'congelado' para a FOLHA recorte_c59 seguir na cadeia.
+- 16:32 superado ORACULO-E6-43-DEFEITOS recorte_c52/r.rc (16:32 rc=congelado) -- CONGELA-ORACULO-1112-1635
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7400,6 +7403,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 16:36:01 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:955309767e (217 car., na trilha privada)
 
 **11/12 16:07:18 disjuntor (NEGOU B1)** -- agente a91b1b31504b4da44 -- Bash -- alvo sha1:088b252365 (193 car., na trilha privada)
 

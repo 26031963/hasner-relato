@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 16:21** · publicado em **11/12/2026 16:21** (UTC-3)
+> Ultima resposta processada: **11/12/2026 16:29** · publicado em **11/12/2026 16:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 16:29 · sessao b30720266eff · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
+
+Implementei a trava no cadastro e a lista do DP. A validação usa a jornada líquida prevista de cada dia de trabalho, mede todas as pausas e respeita `intervalo_indenizavel`. A lista usa o mesmo veredito, mostra uma linha por tipo vigente e oferece o link do wizard para tipos editáveis. [Cadastro](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/escala/models.py:577) · [Lista do DP](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/relatorios/pendencias.py:135)
+
+O [r.md](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md) contém o censo de escrita e cron, os casos RED, o comando de CI e dez mutantes aplicáveis. Eles exercitam a supressão da recusa, a retirada da exceção, o uso da jornada bruta, a perda do minuto na mensagem, a omissão da segunda pausa, o apagamento do zero, a dispensa do override sem pausa, a duplicação por vínculo, a perda da precedência da célula geradora e o desconto de uma única pausa no previsto. [Mutantes](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:59)
+
+A comparação isolada reproduziu o mesmo previsto do HEAD em 20.000 entradas. O runner parou no import de `django.core`. RED, persistência e renderização pelo Django seguem **[nao verificado]** para a certificação do Code e do opus. [Evidências](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:28)
 
 ## 11/12 16:21 · sessao 38d811066e52 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
 
@@ -905,45 +913,4 @@ O leitor estrito propaga cadastro malformado. O `ValidationError` capturado é a
 
 Os dez blobs da cópia conferem com os índices do diff fornecido. Os 27 testes OK são do recorte anexado. Minha execução foi em memória, com dublês. Identidade do commit inteiro e competência, TXT, pauta e pagamento efetivos da pk 590 em produção [nao verificado]. `x_diff_base_c10.patch:1` `x_recorte_c10.txt:1` `x_aval_0912.txt:1` [nao verificado]
 
-## 11/12 15:27 · sessao fd8edc14da11 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: subir ao Ronald as duas opcoes de atribuicao da lacuna 15 | onde: app/ponto/motor_calculo_v2.py:2009
-
-**Nenhuma das regras lidas escolhe o período que recebe o déficit.** Para o caso 15, a matriz fixa **T 480, HE50/100 0/0, dobra 0 e I 60/30** no dia. São 510 minutos entre as pontas, 30 gozados e 30 suprimidos dos 60 devidos. O aval remete à INTERVALO a escolha do destinatário, que segue em aberto. [x_matriz_r.md:44] [x_aval_1525.txt:1] [x_laco_p7_r.md:10–12]
-
-### 1. Leis e cortes candidatos
-
-| Candidata | Leitura |
-|---|---|
-| CLT art. 71, § 4º | **Não responde porque** fixa a indenização do tempo suprimido, com acréscimo de 50%, sem definir em qual objeto `PeriodoCalculo` lançar o valor. Leitura pela regra reproduzida na cópia. [app/docs/LEIS.md:79] [app/ponto/tests/test_o280_bateria_da_lei.py:1393–1402] |
-| L-031 | **Não responde porque** a flag decide a exigibilidade e limita a indenização ao suprimido. A lei não escolhe o bloco destinatário. [app/docs/LEIS.md:79] [app/docs/PROMPTS.md:3419] |
-| L-032 | **Não responde porque** manda descontar o intervalo cadastrado e reconhecer a batida dentro do envelope como pausa. A regra não distribui o déficit entre blocos. [app/docs/LEIS.md:80] |
-| Célula soberana, L-020 e L-085 | **Não respondem porque** o DNA congelado fixa os marcos e o juiz fixa o dia da jornada. Os dois vãos podem pertencer ao mesmo dia sem que se saiba qual período recebe a indenização. [app/docs/LEIS.md:71,117] [CLAUDE.md:125–132] [app/docs/CORTES.md:665] |
-| L-088, L-091 e L-115 | **Não respondem porque** tratam, respectivamente, de falta e furo, do regime definido pela geometria e do papel posicional da última batida. [app/docs/LEIS.md:120,124,153] |
-| Juiz único e L-002 | **Não respondem porque** o corte dá a `calcular_periodo` a pergunta sobre o valor do par e manda ler o dia pelo `data_turno`. Unificar a autoridade não define a imputação entre pares. [app/docs/LEIS.md:60] [app/docs/CORTES.md:403] [.claude/skills/estrutural/SKILL.md:11–14] |
-| Escritor único, L-007 e L-095 | **Não respondem porque** exigem uma escrita canônica e uma lavra financeira por dia, consumida pelos leitores. O período em que o escritor lança a intra segue em aberto. [app/docs/LEIS.md:65,113] [CLAUDE.md:26–28] |
-| Lâmpada 4a, L-061 e corte do miolo | **Não respondem porque** a ata publica os marcos de saída e retorno, aciona a pergunta e dá consequência à validação do dia. Isso resolve o reconhecimento da pausa, sem escolher o período que recebe o déficit. [app/docs/LEIS.md:95] [app/docs/CORTES.md:424] [.claude/skills/crons-e-tabuleiro/SKILL.md:11–15] |
-| Contrato V2 da INTERVALO, complemento 0912 e O114/O119/O177 | **Não respondem porque** tratam do desconto, do intervalo batido curto, do mínimo diário, da flag, da pendência ao DP e da leitura das duas pausas. Nenhum desses critérios atribui o déficit a um bloco. [app/docs/BACKLOG.md:1395,1406,1616,2863] [app/docs/PROMPTS.md:3651] [x_laco_p7_r.md:10–12] |
-| L-086, L-097, cortes de dobra e K1 | **Não respondem porque** definem quando dobra, como o suprimido já apurado sai da HE100 e, no K1, o resultado de **440 de dobra + 30 de intra** daquela figura. Não definem onde lançar os 30 quando há dois vãos. [app/docs/LEIS.md:115,118] [app/docs/BACKLOG.md:2128,2337] [app/docs/PROMPTS.md:2956,3016] |
-| L-110, L-117 e rito do despacho | **Não respondem porque** a regra escrita é a referência, e uma lacuna real sobe com duas opções e seus custos. O comportamento atual do motor não encerra a escolha. [app/docs/LEIS.md:136,138] [CLAUDE.md:174–184,199–202] |
-
-### 2–3. As duas opções do anexo
-
-Os três blocos de trabalho são **08–12, 12:15–14 e 14:15–16:30**, com **T 240/105/135**. Na figura sem feriado, ambas as opções mantêm **HE50/100 0/0 e dobra 0 em cada bloco**. A comparação distribui os **30 minutos indenizados**. Os **60 devidos** são o total do dia. [x_matriz_r.md:44] [x_laco_p7_r.md:10–12]
-
-| Opção | Lançamento e custo |
-|---|---|
-| **A. Lançar cada déficit no período que sucede sua janela** | **I indenizado por bloco 0/15/15.** A apuração precisa transportar a identidade de cada janela até o escritor. A releitura precisa consumir a atribuição publicada, pois hoje reescreve I. Os leitores da dobra por período recebem a partição em dois blocos. O risco é perder a associação janela–bloco ou aplicar o mínimo diário inteiro a cada vão. Na variante com os mesmos três blocos diurnos sujeitos à dobra, a função atual daria **HE100 de feriado 240/90/120**. [x_laco_p7_r.md:10–12] [app/ponto/calculador/periodo.py:747–771] [app/ponto/motor_calculo_v2.py:793–812,1994–2015,3268–3293] | [nao verificado]
-| **B. Lançar todo o déficit no período que sucede o último vão** | **I indenizado por bloco 0/0/30.** O escritor precisa identificar o último vão reconhecido, e a releitura precisa preservar o lançamento único. Os leitores da dobra por período passam a receber os 30 em um bloco. O custo é conferir a HE100 de feriado e sua parcela noturna por bloco, pois a dedução pode atingir outro trecho. Na mesma variante diurna, a função atual daria **HE100 de feriado 240/105/105**. [x_laco_p7_r.md:10–12] [app/ponto/calculador/periodo.py:747–771] [app/ponto/motor_calculo_v2.py:793–812,1994–2015] |
-
-A HE comum do Comercial mensal usa a **soma** do suprimido por dia. `DiaPago`, o fechamento mensal e o TXT também somam ou leem a intra agregada. Mover os mesmos 30 minutos entre blocos do mesmo dia preserva esses totais. A dobra do motor, a promoção da folga-feriado e o vigia do export recebem I por período. Na variante diurna acima, a partição muda e a dobra soma **450** nas duas opções. Impacto em produção e censo completo dos leitores [nao verificado]. [app/ponto/motor_calculo_v2.py:1994–2015,2038–2056,3700–3715] [app/ponto/services/dia_pago.py:139–156,197–210] [app/ponto/services/fechamento.py:1200–1210,1243] [app/folha/porta_export.py:344–366] [app/folha/export.py:462]
-
-### 4. O que faz o código da cópia
-
-- **Marcos — `975–985`.** Se o **template** tem quatro marcos internos, a guarda pula o mapa de DNA na consulta do juiz. A montagem Comercial repete a guarda, embora a ata ainda possa fornecer os papéis e as duas pausas. Quando o template diverge do DNA congelado e comanda o pareamento, há divergência da L-020. Os marcos vivos do template do caso 15 estão [nao verificado]. [app/ponto/motor_calculo_v2.py:515–554,717–769,975–985] [app/ponto/turnos.py:1513–1523] [app/docs/LEIS.md:71]
-- **Intra no Comercial.** Se a montagem entregar **um** período `08–16:30` com as duas pausas internas, o ramo desconta **30**, calcula **T 480** e, com mínimo de **60**, grava **I indenizado 30 nesse único período**. Ele calcula por par e grava sem ler `intervalo_indenizavel`. Com a flag verdadeira do caso 15, essa omissão não muda os 30 nessa leitura condicional. Com a flag falsa do controle do caso 12, a matriz registra **30 em vez de 0**. O lançamento no sucessor que existe no Partido usa o mínimo diário dentro do laço dos vãos. É comportamento daquele ramo, sem corte que o torne resposta geral. [app/ponto/adaptador_motor.py:79–82] [app/ponto/motor_calculo_v2.py:925–935,2058–2084,3268–3293,3525–3551] [x_matriz_r.md:44,61,64]
-- **Dobra — `774–812` e `1994–2015`.** O escritor lê a base e o suprimido já gravado de cada período. A função tira primeiro do diurno do próprio período, depois do diurno dos demais e por fim do noturno. Isso executa a dedução da dobra, mas deixa a escolha do destinatário a cargo de quem escreveu I antes. [app/docs/PROMPTS.md:2956] [app/ponto/motor_calculo_v2.py:774–812,1994–2015]
-
-O resultado mensal do caso 15 pela porta normal, a identidade da cópia com o hash informado e os efeitos em produção seguem [nao verificado]. [x_matriz_r.md:64]
-
-_11983 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11984 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
