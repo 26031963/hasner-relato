@@ -1765,6 +1765,14 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 07:51 DESPACHO LACO-PARA-SOZINHO-1112-0750: decisao ORACULO -> Codex (leitura) | conferencia 0745+0750 contra CLAUDE.md/LEIS.md -> Codex (leitura) | linha no CLAUDE.md (0120+0745+0750) -> opus PETREA em wt
 - 07:51 LACO-PARA-SOZINHO disparo ORACULO-E6-43-DEFEITOS: verif_c36 onde=app/ponto/tests/test_oraculo_r1_c33.py:479 bloqueia 2 -> verif_c37 onde=app/ponto/tests/test_oraculo_r1_c33.py:286 bloqueia 2; mesmo arquivo, bloqueios nao cairam: nenhum construtor novo; decisao -> Codex (leitura) logs/ORACULO-E6-43-DEFEITOS/decisao_0750/
 - 07:51 colhido ORACULO-E6-43-DEFEITOS construtor_c38/r.rc (07:49 rc=0): c38 entregue sem commit (selo c33/c37 + c38 novo), fica na wt ate a decisao_0750
+- 07:52 FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c44 lancado (Codex, wt 7982237a2) com os 2 bloqueios do verif_c43; LACO-PARA-SOZINHO nao dispara: verif_c42 e verif_c43 no mesmo arquivo (test_folha_online_defasagem.py) mas bloqueios cairam 3 -> 2
+- 07:52 conferencias Codex lancadas: logs/avais/AVAL-DO-CHAT-VIRA-PERGUNTA-1112-0745 e logs/avais/LACO-PARA-SOZINHO-1112-0750 (contra CLAUDE.md e LEIS.md vivos; pergunta tambem onde mora a LEI-PELO-CODEX-1112-0120, ausente do CLAUDE.md)
+- 07:53 PAR-PELO-TURNO construtor_p1 lancado (Codex, wt-codex-par-pelo-turno-075322 sobre 983d7c874) pelo contrato lC (secoes 1-3 da PAR); INTERVALO e TOLERANCIA sem construtor ate a arvore da PAR
+- 07:53 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 construtor_f2/red_b2.rc (07:53 rc=3): RED intermediario do construtor opus f2 (vermelho esperado antes da cura); entrega segue em construtor_f2/r.rc
+- 07:56 colhido AVAL-DO-CHAT-VIRA-PERGUNTA-1112-0745 confere/r.rc (07:55 rc=0) -- conferencia vermelho (bin/disjuntor.py:3739): redacao deve preservar `!`, escopo literal, B3, L-117; corrigida em logs/AVAIS-1112/linha_claude_md_0120_0745_0750.txt; DECIDIDO PELA LEI 0120 (divergencia corrige e registra); reconferencia v2 lancada 07:56
+- 07:56 colhido LACO-PARA-SOZINHO-1112-0750 confere/r.rc (07:55 rc=0) -- conferencia vermelho (CLAUDE.md:174): lugar = 7b PARADA E AUTONOMIA apos item 3; zero instrumento; mesma linha corrigida; reconferencia v2 lancada 07:56; depois dela, construtor opus PETREA grava a linha no CLAUDE.md
+- 07:56 colhido ORACULO-E6-43-DEFEITOS decisao_0750/r.rc (07:55 rc=0) -- DECIDIDO PELA LEI (Codex leitura, LACO-PARA-SOZINHO): REDESENHAR o selo do piso -- provar a ORIGEM do valor (previsto -> piso_intervalo_art71 -> _piso_intrajornada -> saida) com NAO VARRE declarado, nao crescer por sintaxe; 5 contraexemplos na c38 | contestavel; c38 commitada na wt 1c221603e como evidencia; verif_desenho_0750 (Codex verificador do contrato) lancado 07:56; construtor c39 so depois
+- 07:56 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO inteira_c43/r.rc (07:55 rc=1) -- 20073 testes, 3 failures, todas em ponto.tests.test_folha_online_defasagem (feriado reclassifica/recompoe horas_trabalhadas, rubrica horas_trabalhadas); vai ao verif_c44; c44 em voo
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7063,6 +7071,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 07:51:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2635b0be18 (214 car., na trilha privada)
 
 **11/12 07:49:10 disjuntor (NEGOU CENSO)** -- agente principal -- Agent general-purpose -- alvo sha1:bf667b2f01 (46 car., na trilha privada)
 

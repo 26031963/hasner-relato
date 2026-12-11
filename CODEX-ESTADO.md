@@ -1,7 +1,103 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 07:49** · publicado em **11/12/2026 07:49** (UTC-3)
+> Ultima resposta processada: **11/12/2026 07:55** · publicado em **11/12/2026 07:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 07:55 · sessao 911814f82833 · ORACULO-E6-43-DEFEITOS · leitura · origem=Code
+
+RESUMO: redesenhar | proximo: Code registra o contrato de origem do piso e passa o desenho ao verificador | onde: app/ponto/tests/test_oraculo_r1_c33.py:666
+
+**DECIDIDO PELA LEI — redesenhar o selo do piso na própria ORACULO.** A ação desta colheita é registrar o desenho, com a c38 como evidência e sem abrir construtor. Os laudos deram **2 → 2** no mesmo arquivo, embora um dos dois bloqueios tenha mudado de classe. O corte das 07:50 delega esta decisão à leitura. A L-123 exige curar a classe, e a LEI-AKITA exige guardar a autoridade na origem e deixar legível quem decide. `x_aval_0750.txt:1` · `x_backlog_linha.txt:2871` · `app/docs/LEIS.md:144` · `CLAUDE.md:11` · `CLAUDE.md:35`
+
+### Os quatro bloqueios
+
+| Laudo | Bloqueio | Classe |
+|---|---|---|
+| c36 B1 | Estrela perde leitores e construções estáticas de tabela passam pela catraca. | Cobertura do selo da fonte única. `x_verif_c36_r.md:7` · `x_verif_c36_r.md:9` |
+| c36 B2 | O quesito da volta pedia o padrão realizado no campo `padrao=`. A lei geral aceita `n/a (instrumento)` nesse tipo de delta. A c37 propôs `fitness function`. | Conduta e mensagem de commit. `x_verif_c36_r.md:53` · `x_r_c37.md:15` · `app/docs/LEIS.md:144` · `app/docs/PLANO-PADROES.md:57` |
+| c37 B1 | `__all__` importado e reexportação de apelido de módulo ainda perdem o leitor. | Cobertura do selo da fonte única. `x_verif_c37_r.md:7` · `x_verif_c37_r.md:25` |
+| c37 B2 | Um apelido de `map` deixa passar a segunda tabela com a chamada oficial ainda presente. | Cobertura do selo da fonte única. `x_verif_c37_r.md:27` · `app/core/regua_cct.py:189` |
+
+**São duas classes em sentido estrito.** Três bloqueios pertencem ao selo, em duas frentes recorrentes: descobrir quem lê o piso e provar de onde vem o piso usado. O quarto é da mensagem. A c37 cobriu as formas apontadas pela c36 e propôs o padrão cadastrado. O laudo seguinte encontrou outras formas nas mesmas duas frentes. Esse histórico mostra por que ampliar o avaliador a cada sintaxe descoberta ainda deixa a obrigação central em aberto. `x_log_obra.txt:1` · `x_r_c37.md:5` · `x_r_c37.md:15` · `x_verif_c37_r.md:7` · `x_verif_c37_r.md:27` · `app/docs/LEIS.md:144`
+
+**A c38 fecha os casos apontados e cobre variantes.** Ela recusa o `__all__` importado, resolve a ponte modular simples e reconhece o apelido de `builtins.map`. Também recusa algumas expressões opacas e impõe teto de avaliação. O fechamento de classe segue aberto: o selo aceita alternativas constantes e, em outros pontos, ainda conta chamadas sem verificar se o valor delas chega ao resultado. O relato registra 53 falhas no RED, 17 mutantes e 118/118 com dublês. A reprodução independente desses números fica [nao verificado]. `x_r_c38.md:1` · `x_r_c38.md:13` · `app/ponto/tests/test_oraculo_r1_c33.py:624` (c37) · `app/ponto/tests/test_oraculo_r1_c33.py:943` (c38, patch) · `app/docs/GLOSSARIO.md:15`
+
+### Cinco escapes adicionais demonstráveis por leitura
+
+São **cinco contraexemplos estáticos** que preservam as contagens esperadas. A contagem é um limite inferior. A execução dos contraexemplos, o total exaustivo e a incidência na árvore atual ou em produção ficam [nao verificado]. O censo relatado de **9 estrelas e 0 publicações não literais** mede outro universo. `app/ponto/tests/test_oraculo_r1_c33.py:699` (c37) · `app/ponto/tests/test_oraculo_r1_c33.py:1011` (c38, patch) · `x_r_c38.md:17`
+
+| # | Contraexemplo e motivo do verde | [nao verificado]
+|---|---|
+| 1 | **Reexportar a função por uma expressão condicional constante.** A ponte publica um apelido em `__all__` literal e o atribui por uma condicional com teste sempre verdadeiro. A estrela passa pela enumeração. O vínculo termina em `_Expressao`, e a descoberta deixa de reconhecer a chamada pelo apelido. `app/ponto/tests/test_oraculo_r1_c33.py:149` (c37) · `app/ponto/tests/test_oraculo_r1_c33.py:419` · `app/ponto/tests/test_oraculo_r1_c33.py:488` (c38, patch) |
+| 2 | **Sobrescrever `legal` depois da chamada oficial.** A primeira atribuição passa como chamada oficial. Uma segunda, com valor constante de 7, passa como expressão resolvida e determina o valor usado pela composição. `app/core/regua_cct.py:189` · `app/ponto/tests/test_oraculo_r1_c33.py:913` · `app/ponto/tests/test_oraculo_r1_c33.py:943` (c38, patch) |
+| 3 | **Devolver um piso por retorno antecipado no ramo com previsto.** Um retorno direto de 7 após a atribuição oficial passa porque, ao encontrar uma gravação de `legal`, a coleta verifica as gravações e deixa de examinar os retornos como saídas do piso. `app/core/regua_cct.py:189` · `app/ponto/tests/test_oraculo_r1_c33.py:921` (c38, patch) |
+| 4 | **Recriar as faixas por aritmética escalar.** Alternativas calculadas como múltiplos de 15 passam uma a uma. Sem o literal 60 ou uma coleção com a assinatura buscada, o selo aceita até trocar o limiar de 360 por 359. A divergência aparece aos 360 minutos. `app/escala/models.py:17` · `app/ponto/tests/test_oraculo_r1_c33.py:878` · `app/ponto/tests/test_oraculo_r1_c33.py:893` (c38, patch) |
+| 5 | **Sobrescrever `previsto` antes da chamada oficial.** Atribuir 1 ao parâmetro preserva a chamada e a forma do argumento que o selo aceita. A autoridade recebe 1 no lugar do previsto original e devolve zero. `app/core/regua_cct.py:185` · `app/escala/models.py:17` · `app/ponto/tests/test_oraculo_r1_c33.py:932` (c38, patch) |
+
+### Contrato para o verificador
+
+- **Guardar a origem do valor no caminho real.** Na composição existente, cobrar que o previsto recebido governe a consulta quando presente, que o bruto seja usado quando faltar previsto e que o resultado da autoridade alimente a escolha entre legal, cadastro e CCT. O AST deve provar essa ligação desde o argumento até a saída, com diagnóstico quando a origem ficar opaca nesse caminho. A autoridade é `escala.models.piso_intervalo_art71` e a composição permanece em `core.regua_cct._piso_intrajornada`. Isso aplica LEI-AKITA 1, 2 e 11 e a L-034 emendada. `CLAUDE.md:11` · `CLAUDE.md:14` · `CLAUDE.md:35` · `app/docs/LEIS.md:82` · `app/escala/models.py:6` · `app/core/regua_cct.py:185`
+- **Preservar o censo com alcance explícito.** Manter o fecho transitivo dos leitores reconhecidos, os **7 sítios com 11 chamadas** e os **3 chamadores da composição** como referências a conferir. A interpretação geral de Python sai do contrato mecânico. Em `NAO VARRE`, declarar efeitos interprocedurais e publicação por execução de código, bem como as fontes dinâmicas já descritas. Esses limites ficam documentados no próprio selo e entram na revisão dos sítios tocados. O B5J já usa esse desenho. `CLAUDE.md:29` · `CLAUDE.md:133` · `app/ponto/tests/test_tripwire_b5j_universo_de_apuracao.py:26` · `app/ponto/tests/test_oraculo_r1_c33.py:56` · `app/ponto/tests/test_oraculo_r1_c33.py:704`
+- **Cobrar RED pela regra e pela ligação à autoridade.** Levar os cinco contraexemplos ao verificador, com casos de limite em 240/241 e 360/361 minutos, previsto diferente do bruto, bruto na ausência de previsto e precedência de cadastro/CCT. Uma testemunha com retorno controlado da autoridade prova que o retorno é consumido. Os valores da regra se conferem pela função real e pela bateria. Registrar `padrao=fitness function` e identificar separadamente os REDs contra a base e as provas por mutação. `CLAUDE.md:22` · `CLAUDE.md:29` · `app/docs/LEIS.md:144` · `app/docs/LEIS.md:154` · `app/escala/tests/test_w6x1_horario_por_dia.py:30` · `app/ponto/tests/test_oraculo_r1_c25.py:56` · `app/ponto/tests/test_oraculo_r1_c30.py:48`
+
+A escolha é técnica e está coberta pela lei existente. O corte das 07:50 vale como ordem conforme o aval das 07:45. A orientação das 01:20 e a conferência anterior mantêm a lei viva como referência. A inscrição literal dos três avais no `CLAUDE.md` da cópia fica [nao verificado]. Para esta decisão, as referências vivas são L-032 em `app/docs/LEIS.md:80`, L-034 em `app/docs/LEIS.md:82`, L-105 em `app/docs/LEIS.md:131` e L-114 em `app/docs/LEIS.md:154`. `x_aval_0120.txt:1` · `x_aval_0745.txt:1` · `x_aval_0750.txt:1` · `CLAUDE.md:174` · `app/docs/LEIS.md:138`
+
+O Code registra o disparo no `CLAUDE.md` e no `RELATO`. O pouso segue próprio de instrumento, depois do comboio, com bateria pela regra, verificador sem bloqueio, DIFF sombra da comp. 11 por empresa 2, 3 e 4, e opus final. O escopo desta decisão é o selo e suas provas, com competência não exportada para a sombra e o motor financeiro preservado. Bateria, DIFF, opus e impacto em produção ficam [nao verificado]. `x_aval_0750.txt:1` · `x_aval_0115.txt:7` · `x_aval_0115.txt:8` · `app/docs/LEIS.md:131` · `app/docs/LEIS.md:154` · `CLAUDE.md:119` · `CLAUDE.md:170`
+
+A primeira linha do `r.md` é o `RESUMO` acima. `x_aval_0750.txt:1`
+
+## 11/12 07:55 · sessao 1a5f44f4c5b8 · LACO-PARA-SOZINHO-1112-0750 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir a redação e despachar a leitura do ORACULO | onde: CLAUDE.md:174
+
+**1. Conformidade.** O 0750 cabe como condição da colheita para decidir o próximo passo da obra. A redação precisa preservar o `!`, o escopo literal, a conferência do Code e a liberação própria do B3. O `corte Ronald` do 0750 manda fazer a leitura do ORACULO. O anexo autoriza esse passo e deixa a construção condicionada à decisão pela lei viva. `x_aval.txt:1` · `CLAUDE.md:31–34` · `CLAUDE.md:170–184` · `.claude/skills/cura-e-selos/SKILL.md:35–37` · `.claude/skills/paradas-e-avais/SKILL.md:19–39`
+
+**2. Onde gravar.** A 0120 **ainda não está escrita como regra completa** no `CLAUDE.md`, nas skills ou no `LEIS.md` vivo. Já estão escritas a precedência da lei, a triagem de lacuna e a decisão técnica do Code. A 0120 acrescenta a consulta ao Codex antes da subida e as duas opções com custo. O lugar dos três avais juntos é **§7b MODO DE TRABALHO → PARADA E AUTONOMIA → item 3**, após `CLAUDE.md:184`. A tabela **ONDE MORA CADA BLOCO** atribui os itens 1–3 ao próprio `CLAUDE.md`. O rito de despacho continua no bloco **DE TODO PROMPT → CODEX item 2**, por remissão. `x_aval_lei_0120.txt:1` · `x_aval_0745.txt:1` · `x_aval_0750.txt:1` · `CLAUDE.md:109–111` · `CLAUDE.md:174–184` · `CLAUDE.md:220–235` · `CLAUDE.md:254–257` · `x_leis_vivo_diff.patch:5` · `x_leis_vivo_diff.patch:14`
+
+**Redação sugerida em uma linha**, com remissões às regras que já existem. `CLAUDE.md:109–111` · `CLAUDE.md:174–184` · `x_aval_lei_0120.txt:1` · `x_aval_0745.txt:1` · `x_aval_0750.txt:1`
+
+> **0120 / 0745 / 0750.** Antes de subir questão de lei, para aval de chat sobre ordem ou escopo como hipótese (ressalvados `corte Ronald` e `!` literais), e já na colheita se dois verificadores consecutivos da mesma obra apontarem o mesmo arquivo em `onde:` sem queda de bloqueios, o Code despacha Codex leitura pelo item 2, confere as fontes e aplica a lei viva. No último caso, segura a abertura de construtor até decidir entre continuar, reduzir escopo ou redesenhar e registra uma linha no RELATO por disparo. Corrige e registra divergências. Só sobe lacuna real, com duas opções e custo de cada, observados PARADA 2–5 e B3.
+
+**3. Instrumento.** O 0750 exige **zero script, instrumento ou juiz novo**. A colheita existente já lê o `RESUMO` e abre o laudo quando o veredito pede. O Code compara o arquivo de `onde:` e a contagem explícita de bloqueios. Se faltar um desses dados, o gatilho fica `[nao verificado]`. A primeira vaga de Opus para o núcleo AVAL-CONFERIDO é uma prioridade pontual da 0120. O registro em `CLAUDE.md`, quando executado, é da pétrea e cabe ao Opus. `x_aval_0750.txt:1` · `x_aval_lei_0120.txt:1` · `.claude/skills/relato-e-pendentes/SKILL.md:28–38` · `.claude/skills/codex-e-agentes/SKILL.md:59` · `CLAUDE.md:239–249`
+
+**4. Divergências e correções pela lei**
+
+- **“O Code aplica a decisão do Codex.”** Antes de aplicar, registrar `DESPACHO <id>` no RELATO e conferir os `arquivo:linha` citados. Com resposta escrita, registrar `DECIDIDO PELA LEI … | contestavel` e seguir. Encaixe técnico segue pelo item 5. Se as leis candidatas deixarem a questão sem resposta, inclusive quando forem inconciliáveis, registrar `lei:` no topo com números, por que cada candidata fica aquém, duas opções e custo de cada. A fila segue. A L-117 veda ao Code propor ou numerar lei nova por iniciativa própria até 20/20. `CLAUDE.md:174–184` · `CLAUDE.md:220–235` · `.claude/skills/cura-e-selos/SKILL.md:35–37` · `.claude/skills/paradas-e-avais/SKILL.md:40–46` · `app/docs/LEIS.md:140` no vivo
+- **“Reduzir escopo ou redesenhar.”** A decisão fica dentro do aval literal. Condição que falhou dá `PAROU` com o número. Atos da PARADA 2 continuam exigindo `!` do Ronald, e a 0120 exclui tocar competência exportada. O 0745 preserva o `corte Ronald` e o `!` nos seus limites literais. `CLAUDE.md:31–32` · `CLAUDE.md:170–173` · `x_aval_lei_0120.txt:1` · `x_aval_0745.txt:1`
+- **Duas devoluções e B3.** A cópia traz precedentes de duas reprovações da mesma classe para ORACULO e NOTURNO, além do rito temporário da MADRUGADA. O critério geral do 0750 é o mesmo arquivo de `onde:` com contagem que não caiu. O B3 dispara na primeira reprovação final ou na terceira volta Codex procedente e segura o merge de mão única. Para DESENHO, vale a resposta de Ronald pelo rito do B3. Para ACHADO, a soltura por `ERRO-BOBO` exige Opus final novo e independente sobre a árvore aprovada. `app/docs/PROMPTS.md:3461` · `app/docs/PROMPTS.md:3658` · `app/docs/CORTES.md:652` · `x_aval_0750.txt:1` · `bin/disjuntor.py:151–152` · `bin/disjuntor.py:2383–2402` · `.claude/skills/paradas-e-avais/SKILL.md:19–39`
+- **Divergência de aval e recibo.** O texto anterior de AVAL-CONFERIDO ainda diz que divergência volta ao chat. Pelo 0120, divergência respondida pela lei se corrige e se registra. A conferência do texto corrigido e o recibo continuam exigíveis quando a porta se aplicar. A ativação dessa porta no ambiente real fica `[nao verificado]`. `x_aval_lei_0120.txt:1` · `app/docs/PROMPTS.md:3633` · `bin/disjuntor.py:3273–3284` · `bin/disjuntor.py:3730–3743`
+- **ORACULO agora.** O dado fornecido declara `verif_c36` e `verif_c37`, ambos em `test_oraculo_r1_c33.py`, com **2 → 2**. Isso dispara a leitura prevista pelo 0750. O RELATO da cópia registra congelamento e uma pergunta de DESENHO sobre a independência do oráculo. O próximo despacho é Codex leitura, com uma linha no RELATO pelo disparo. Os dois laudos integrais, a situação atual do B3 e o vínculo Git independente da cópia com o hash informado ficam `[nao verificado]`. `x_aval.txt:1` · `app/docs/RELATO.md:1` · `app/docs/RELATO.md:24` · `CLAUDE.md:220–224` · `.claude/skills/codex-e-agentes/SKILL.md:16–19`
+
+**A PRIMEIRA linha do `r.md` é o `RESUMO`.** `.claude/skills/codex-e-agentes/SKILL.md:59` · `bin/disjuntor.py:3737–3739`
+
+## 11/12 07:55 · sessao d42950de7567 · AVAL-DO-CHAT-VIRA-PERGUNTA-1112-0745 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir a redação para preservar as travas vigentes e reconferir | onde: bin/disjuntor.py:3739
+
+Conferência somente por leitura. O hash do arquivo-base `app/docs/LEIS.md` bate com o prefixo `217d855b3` do patch fornecido. As referências ao LEIS abaixo usam a numeração da cópia. O patch acrescenta as duas linhas de L-031 e a seção de CCT, sem alterar as regras de conduta citadas. O vínculo Git da cópia com `983d7c874` fica [nao verificado]. `x_leis_vivo_diff.patch:2` · `x_leis_vivo_diff.patch:5` · `x_leis_vivo_diff.patch:14`
+
+## 1. Divergências e correção pela lei
+
+| Ponto | Correção pela lei |
+|---|---|
+| **0120/0745 — corrigir a divergência e seguir.** O texto conflita com o rito do AVAL-CONFERIDO quando o aval é exigível. A porta pede conferência verde com recibo válido ou dispensa literal do Ronald. | Registrar a divergência e seguir com as obras independentes. Corrigir pela lei e reconferir o texto aplicável antes de abrir o construtor sujeito à porta. O recibo sai pelo escritor existente, com prova da chamada real. A ativação da porta em produção fica [nao verificado]. `x_aval_lei_0120.txt:1` · `x_aval_0745.txt:1` · `app/docs/PROMPTS.md:3633` · `bin/disjuntor.py:3273` · `bin/disjuntor.py:3530` · `bin/disjuntor.py:3735` |
+| **0745 — ordem e escopo.** Tratar o aval de chat como hipótese cabe na consulta. A decisão do Codex só pode ser aplicada dentro do escopo autorizado. | Para ordem, usar a ORDEM VIVA e as dependências de código. O Code confere as referências do Codex, decide o encaixe técnico e registra no RELATO. Para escopo, aplicar o aval ao pé da letra. Condição que falhou dá `PAROU` com o número. Preservar os atos reservados ao `!` do Ronald e o veto a tocar exportada nesta obra. `x_aval_0745.txt:1` · `x_aval_lei_0120.txt:1` · `CLAUDE.md:31` · `CLAUDE.md:170` · `app/docs/LEIS.md:62` · `.claude/skills/paradas-e-avais/SKILL.md:40` · `.claude/skills/fila-e-dossie/SKILL.md:25` · `.claude/skills/cura-e-selos/SKILL.md:35` |
+| **0120/0745/0750 — “só lacuna real” e “PAREI só em lei ou !”.** A frase precisa preservar a pergunta de desenho da PARADA 4 e as liberações do B3. | Se a lei escrita responde, registrar `DECIDIDO PELA LEI`. Se falta lei, há predicado novo ou as candidatas deixam a questão sem resposta, citar cada uma, pôr `lei:` no topo do RELATO com números, duas opções e custo, e seguir a fila independente. Para desenho, usar a pergunta e a liberação próprias da PARADA 4. Pela L-117, até 20/20 o Code pode levar opções ao Ronald e lei nova só nasce de corte literal dele. `CLAUDE.md:174` · `.claude/skills/paradas-e-avais/SKILL.md:20` · `.claude/skills/paradas-e-avais/SKILL.md:35` · `app/docs/LEIS.md:138` · `x_aval_lei_0120.txt:1` |
+| **0750 — duas devoluções.** Já há precedentes de segunda reprovação da **mesma classe** no corte do NOTURNO, no contrato da ACORDA e no aval temporário MADRUGADA. A L-126 também registra passagem ao opus na segunda reprovação. O 0750 traz um critério diferente, com duas colheitas consecutivas da mesma obra, mesmo arquivo em `onde:` e bloqueios sem queda. | Quando o critério do 0750 bater, suspender a próxima abertura de construtor até o Code conferir a leitura do Codex e registrar se vai continuar, reduzir ou redesenhar. O B3 segue com seus próprios limiares, primeira reprovação do opus final ou terceira volta Codex procedente. Ele segura o **merge de mão única**, com aviso para mão dupla e liberação pelo rito existente. `app/docs/CORTES.md:652` · `app/docs/RELATO.md:3871` · `app/docs/PROMPTS.md:3461` · `app/docs/LEIS.md:147` · `x_aval_0750.txt:1` · `bin/disjuntor.py:151` · `bin/disjuntor.py:2385` · `bin/disjuntor.py:2675` |
+
+## 2. Onde gravar e como despachar
+
+A **LEI-PELO-CODEX-1112-0120 ainda não está escrita como regra completa** no `CLAUDE.md`, nas skills ou no `LEIS.md` da cópia. Já estão escritos a consulta à lei antes de escalar, a continuidade da fila, o despacho ao Codex e a conferência das referências pelo Code. A colocação indicada é **`CLAUDE.md`, seção 7b, bloco PARADA E AUTONOMIA, junto ao item 3**, conforme a tabela **ONDE MORA CADA BLOCO**. O **CODEX item 2 — DESPACHO** permanece no bloco **DE TODO PROMPT**, com decomposição e linha no RELATO antes do trabalho. `x_aval_0745.txt:1` · `x_lei_0120_r.md:1` · `CLAUDE.md:109` · `CLAUDE.md:111` · `CLAUDE.md:174` · `CLAUDE.md:220` · `CLAUDE.md:254` · `.claude/skills/cura-e-selos/SKILL.md:35` · `app/docs/LEIS.md:138`
+
+**As três cabem numa linha**, por remissão às regras existentes. A linha pode acrescentar a consulta ao Codex de leitura antes de escalar, as duas opções com custo, o tratamento de ordem e escopo do chat como hipótese salvo corte literal ou `!`, e a condição das duas colheitas com uma linha no RELATO por disparo. A primeira vaga de opus do núcleo AVAL-CONFERIDO é a prioridade operacional do 0120. Para gravar a linha no `CLAUDE.md`, o despacho é Codex para a conferência e opus para a alteração em cópia e a verificação final, conforme a cláusula pétrea. `x_aval_lei_0120.txt:1` · `x_aval_0745.txt:1` · `x_aval_0750.txt:1` · `CLAUDE.md:220` · `CLAUDE.md:239`
+
+## 3. Instrumento e caso imediato
+
+**Nenhum instrumento, script ou juiz novo é exigido.** O 0750 manda aplicar a condição na colheita existente. Ela já lê o `RESUMO` e abre o laudo completo em caso de bloqueio ou vermelho. A contagem pode vir dali quando faltar na primeira linha. Sem arquivo ou contagem comprovável nos dois laudos, o disparo fica [nao verificado]. `x_aval_0750.txt:1` · `.claude/skills/codex-e-agentes/SKILL.md:59` · `.claude/skills/relato-e-pendentes/SKILL.md:28` · `CLAUDE.md:70`
+
+**ORACULO-E6-43-DEFEITOS** entra agora na leitura por corte expresso do 0750. O anexo informa `verif_c36` e `verif_c37`, mesmo `test_oraculo_r1_c33.py` e **2 → 2 bloqueios**. Os laudos originais, o disparo efetivo e a decisão resultante ficam [nao verificado]. A cópia registra o congelamento e a pergunta de desenho, portanto o encaminhamento nesta conferência é a leitura prevista no corte, com o merge sujeito ao B3. `x_aval_0750.txt:1` · `app/docs/RELATO.md:1` · `app/docs/RELATO.md:24` · `bin/disjuntor.py:2398`
+
+**A PRIMEIRA linha do `r.md` é o RESUMO.** `.claude/skills/codex-e-agentes/SKILL.md:59` · `bin/disjuntor.py:3738`
 
 ## 11/12 07:49 · sessao 742c8d287ac9 · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
 
@@ -573,30 +669,4 @@ O delta reutiliza o pareador e deixa `GUARDA_COMPETENCIA` fora dos hunks. O aval
 
 O pré-DIFF raspado registra **611 comparados**, deriva zero em atraso, saída antecipada, HE e falta, **+7 turnos abertos** atribuídos ao gravado anterior e **11 desligados** excluídos pelo filtro. Bateria integrada L-114 após a PAR, DIFF de impacto da c19 na competência 11 das empresas 2, 3 e 4, e opus final [nao verificado]. `x_aval_0215.txt:1` · `x_aval_0245.txt:1` · `x_aval_2130.txt:1` · `app/docs/LEIS.md:154`
 
-## 11/12 06:59 · sessao ef4f13b28a73 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-A c42 move a trava de `Feriado.save` para `core.feriados`. A consulta trava o mesmo PK, no mesmo alias e dentro da transação do `save`, antes de o `pre_save` ler a versão anterior. O selo BUG 80 passou com a allowlist vazia. [core/feriados.py](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/core/feriados.py:94) · [core/models.py](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/core/models.py:33) · [selo BUG 80](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/core/tests/test_contract_feriado.py:49) [nao verificado]
-
-**RED e mutante.** A localização do teste de corrida anterior ficou [nao verificado]. Acrescentei um teste determinístico sem banco. Com a cura, ele passou. Ao retirar apenas `select_for_update()` em memória, ele falhou pelo mesmo motivo do RED sobre a c41 sem trava: o recálculo recebeu 07/11 como data anterior, quando deveria receber 08/11. [Teste de corrida](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/ponto/tests/test_folha_online_defasagem_c10.py:304) · [Comandos e resultados](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/r.md:14) [nao verificado]
-
-Passaram 123 testes sem banco, 12 testes estruturais e o Ruff 0.17.4 nos arquivos tocados. O ambiente local falhou ao importar Django. O selo integral, a integração com PostgreSQL e o Ruff 0.16.4 ficam [nao verificado]. [Bateria](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/r.md:74) [nao verificado]
-
-O relato com a mensagem de commit está em [bin/r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/bin/r.md:1), com cópia idêntica em [app/r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/r.md:1). [nao verificado]
-
-## 11/12 06:53 · sessao 46b68308a8c2 · TOLERANCIA-SEM-LEITOR · construtor · origem=Code
-
-Entreguei a c19 na cópia, sem commit. Os cinco itens têm correção local registrada, com **11 testes vermelhos na c18** e **13 mutantes derrubados por asserção**. O `r.md` traz os comandos, as saídas e a mensagem de commit. [r.md](/home/ronald/wt-codex-tolerancia-sem-leitor-044054/app/r.md:1) [nao verificado]
-
-Os mutantes repuseram o desconto da ficha vigente, a precedência ou duplicação da ponta da grade, o riscado de 61 min, a seleção sem corte, a pintura por delta, a indenização no zero declarado, o retorno ao previsto sem limite publicado, a data do agregado no Partido e a perda da causa de HE. [Mutantes executados](/home/ronald/wt-codex-tolerancia-sem-leitor-044054/app/r.md:53) [nao verificado]
-
-O recorte ampliado teve **92 verdes de 108**, com dois métodos já vermelhos na c18, 13 interrompidos por dependências do ambiente e um `expectedFailure` da INTERVALO. Esse selo preserva a expectativa **20/10** e mede **20/40** na cópia. [Resultados locais](/home/ronald/wt-codex-tolerancia-sem-leitor-044054/app/r.md:51) · [Selo da virada](/home/ronald/wt-codex-tolerancia-sem-leitor-044054/app/ponto/tests/test_tolerancia_c11.py:38)
-
-Integração sobre a PAR, bateria L-114, DIFF de impacto e opus final [nao verificado]. [Aceite pendente](/home/ronald/wt-codex-tolerancia-sem-leitor-044054/app/r.md:73)
-
-## 11/12 06:47 · sessao e1df88e1fe1a · - · - · origem=Ronald (tmux)
-
-Revisei a valoração e rodei as provas em memória. A ata e Cadastro × Realidade passaram de 60 para 30 min de desconto e de 480 para 510 min líquidos, respectivamente. A pausa da virada permaneceu `expectedFailure`, com 20/40 medidos ante 20/10 esperados pela INTERVALO. [juiz_batida.py](/home/ronald/wt-codex-tolerancia-sem-leitor-044054/app/ponto/juiz_batida.py:368) · [cadastro_realidade.py](/home/ronald/wt-codex-tolerancia-sem-leitor-044054/app/escala/services/cadastro_realidade.py:303) · [test_tolerancia_c11.py](/home/ronald/wt-codex-tolerancia-sem-leitor-044054/app/ponto/tests/test_tolerancia_c11.py:38) [nao verificado]
-
-Enviei ao agente principal as saídas dos REDs e dos dez mutantes, os comandos de reprodução e o diagnóstico dos fixtures legados sem publicação do limite. A certificação integrada e o DIFF de impacto estão [nao verificado].
-
-_11751 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11754 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
