@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 21:45** · publicado em **10/12/2026 21:45** (UTC-3)
+> Ultima resposta processada: **10/12/2026 21:51** · publicado em **10/12/2026 21:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 21:51 · sessao 0f3d1683dc52 · TOLERANCIA-SEM-LEITOR · construtor · origem=Code
+
+RESUMO: c5 66685c2add391dcf655b352bcb9450425fd70274 | grupos_c curados 14/14 | a ajustados 14/14 | vias civis restantes 0 | invariantes a=ok b=ok c=viola | testes locais 205 verdes/205
+
+A tolerância recebe o dia julgado, inclusive no crédito de pares de turno aberto. Sem esse dia, `Rubricas.nao_decide` registra a pendência. No 12x36, 07:40 − 07:00 dá **40 min integrais**, acima dos limites de 5 por marcação e 10 no dia. [Motor](/home/ronald/wt-codex-tolerancia-sem-leitor-180533/app/ponto/motor_calculo_v2.py:2281) · [Crédito de turno aberto](/home/ronald/wt-codex-tolerancia-sem-leitor-180533/app/ponto/motor_calculo_v2.py:2838) · [Teste 12x36](/home/ronald/wt-codex-tolerancia-sem-leitor-180533/app/ponto/tests/test_12x36_atraso_pela_autoridade.py:129) [nao verificado]
+
+Os sete RED falharam por asserção na base, passaram na cópia e voltaram a falhar com seus mutantes. Os mutantes restauram a consulta civil da CCT, devolvem zero no lugar da pendência, leem marcos pela data civil, omitem `_d_a` no crédito, reduzem o teto diário às pontas do par, somam o déficit à HE ou lançam o saldo semanal sem os tetos diários. Os 205 testes são do recorte local com dublês de Django e sem banco. [RED e mutantes](/home/ronald/wt-codex-tolerancia-sem-leitor-180533/app/r.md:31) [nao verificado]
+
+O **c9** mantém um escritor. O invariante **(c)** segue violado nesta base, que ainda indeniza sem consultar `intervalo_indenizavel`. A causa do vermelho preexistente do grupo **b16**, a suíte Django, Ruff, a sombra e o opus final ficam [nao verificado]. A entrega está na cópia, sem commit, com a mensagem `OBRA` e `LEI-AKITA` em `r.md`. [Invariantes](/home/ronald/wt-codex-tolerancia-sem-leitor-180533/app/r.md:22) · [b16](/home/ronald/wt-codex-tolerancia-sem-leitor-180533/app/r.md:20) · [Mensagem de commit](/home/ronald/wt-codex-tolerancia-sem-leitor-180533/app/r.md:49) [nao verificado]
+
+## 10/12 21:47 · sessao 528c36eabeed · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: c30 dee0fb5ec4b999bed2dc196bdfd1112b8c695f5c | RED7=0 flag_true=60 | c9 escritor=MotorBase.calcular_mes | invariantes a=ok b=ok c=ok | testes locais 80 verdes/80
+
+No RED7, `False` desconta a pausa cadastrada e indeniza **0 min**. Com `True` e zero gozo, a indenização é de **60 ou 90 min**, conforme o cadastro. Sem dia julgado, a rubrica entra em `Rubricas.nao_decide`. [Cálculo do intervalo](/home/ronald/wt-codex-par-pelo-turno-213146/app/ponto/motor_calculo_v2.py:3066) · [Recusa da rubrica](/home/ronald/wt-codex-par-pelo-turno-213146/app/ponto/calculador/regras.py:728)
+
+`MotorBase.calcular_mes` carimba o C9 antes de distribuir os períodos. O fechamento compõe os objetos já carimbados. [Escritor](/home/ronald/wt-codex-par-pelo-turno-213146/app/ponto/motor_calculo_v2.py:2732) · [Composição](/home/ronald/wt-codex-par-pelo-turno-213146/app/ponto/services/fechamento.py:419)
+
+**Mutantes executados**
+
+- Forçar indenização com `False` voltou a pagar 90 min. Zerar o desconto devolveu 746 min trabalhados ante 656 esperados. [RED7 False](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:16)
+- Bloquear o ramo `True` zerou os dois valores. Restaurar o veto ao cadastro de 60 min zerou esse subcaso. [RED7 True](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:17)
+- Ignorar uma pausa diária única leu 60 min da janela geral ante 90 min do dia. [Pausa diária](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:18)
+- Remover a recusa por falta de dia julgado voltou a indenizar 90 min. Ignorar o sinal em `Rubricas` voltou a afirmar 1,50 h. [Dia sem veredito](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:19)
+- Restaurar `publicar_c9_nos_periodos` devolveu dois escritores ao tripwire. [C9](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:20)
+
+Os 80 testes locais rodaram em memória, sem banco, com substitutos para importações do Django. A suíte Django com banco, a paridade com o oráculo, o DIFF na sombra e a certificação por Code e opus seguem [nao verificado]. A mensagem de commit está preparada no relatório. O SHA acima é o da base. [Relatório da c30](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:22) [nao verificado]
+
+## 10/12 21:46 · sessao e7c38356e79b · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · verificador · origem=Code
+
+RESUMO: bloqueia 4 | proximo: corrigir o lote e os leitores do O-OUTBOX, fechar o DIFF por colaborador e repetir os selos na sombra | onde: app/chamados/reconciliador.py:1590
+
+### Bloqueios
+
+1. **Uma falha mensal gasta a tentativa de um evento de célula saudável.** Reproduzi com dois eventos do mesmo colaborador. O pedido mensal falhou, a reconciliação da célula teve zero chamadas e o consumidor incrementou `tentativas` nos dois IDs. Se os dois permanecerem juntos por cinco rodadas com a mesma falha, ambos saem da fila viva. Há um caminho concreto para um pedido sem lavra: o produtor seleciona mensais gravados, enquanto o escritor exclui do universo quem foi desligado antes da janela. `app/chamados/reconciliador.py:1433`, `app/chamados/reconciliador.py:1470`, `app/chamados/reconciliador.py:1582`, `app/chamados/reconciliador.py:1672`, `app/ponto/services/fechamento.py:555`, `app/ponto/services/fechamento.py:2317`.
+2. **Pedido mensal mascara alarmes de célula.** O consumidor só reconcilia eventos com `celula_id`, mas os vigias de órfãs, de chamados e de lastro contam qualquer pendência do colaborador. Em memória, a mesma falta com lastro aceso produziu **1 alarme sem pendência e 0 com apenas o pedido mensal**. Semeadura e vigia de hora já filtram por célula. `app/chamados/reconciliador.py:1418`, `app/chamados/reconciliador.py:1525`, `app/chamados/reconciliador.py:1593`, `app/chamados/management/commands/reconciliar_chamados.py:69`, `app/ponto/services/lastro.py:464`, `app/ponto/services/vigia_de_hora.py:108`.
+3. **O DIFF aceita um alvo sem leitura NOVO.** O consolidador valida a presença da chave empresa/competência. Reproduzi a aprovação com os seis atos e `depois={}` para todos os alvos. O relatório classifica a linha como `ausentes`, registra zero erros e pode concluir com sucesso. A sonda também mede os pedidos emitidos dentro do ensaio e desfaz a transação, deixando de fora os callbacks pós-commit e a baixa financeira real. `app/scripts/folha_c20_juntar_diff.py:37`, `app/scripts/folha_c20_juntar_diff.py:130`, `app/scripts/folha_c20_juntar_diff.py:181`, `app/scripts/folha_c20_custo_e_diff.py:143`, `app/scripts/folha_c20_custo_e_diff.py:172`, `app/chamados/signals.py:348`.
+4. **O selo dos seis atos deixa sobreviver o mutante da própria exigência.** Removi só a comparação do conjunto de atos e o teste continuou verde. Ele sempre monta os seis e exercita competência fora da frota e grupo sem leitura. Falta o caso que retira um ato e exige a recusa. `app/scripts/folha_c20_juntar_diff.py:121`, `app/ponto/tests/test_folha_online_defasagem_c26.py:170`.
+
+### Conferência do desenho e do dinheiro
+
+- **O recálculo mensal saiu do POST nos caminhos conferidos.** Regime, régua e convenção gravam o cadastro e emitem pedidos. Feriado entrega o passado e o futuro, e o wizard de template inclui a competência exportada mesmo quando a célula é pulada. Regeneração de células e callbacks de chamados ainda podem custar tempo ao request. Tempo real do POST [nao verificado]. `app/colaboradores/services/estrutura.py:18`, `app/core/views_config.py:260`, `app/core/services/aplicacao_convencao.py:127`, `app/core/services/aplicacao_convencao.py:165`, `app/core/signals.py:41`, `app/ponto/services/cadastro_futuro.py:106`, `app/escala/services/cadastro_tipo.py:356`, `app/chamados/signals.py:355`.
+- **A fila e o escritor são os existentes.** O pedido sem célula guarda empresa e competência julgada, usa a mesma tabela com a migração `0046` e chega a `recalcular_fechamento_mes`. O consumidor confere a empresa sob trava e pede propagação da falha. Nos trechos do patch, nenhum juiz, default monetário ou `except` que engula erro foi acrescentado. A exceção do consumidor registra a falha e mantém o lote pendente. `app/ponto/portas/celula.py:1115`, `app/escala/migrations/0046_eventocelula_sem_celula.py:4`, `app/config/crons.py:394`, `app/chamados/reconciliador.py:1611`, `app/chamados/reconciliador.py:1646`, `app/ponto/services/fechamento.py:2403`.
+- **L-113 preservada no caminho do escritor.** A guarda de 09/2026 está em `fechamento.py:39`, fora dos hunks fornecidos. Na exportada liberada, o escritor abre Pauta DP se o gravado mudar. O selo c2 exige **8 → 10,29 h** em novembro, a foto integral de setembro igual e a Pauta de novembro. A execução desse selo com Django e banco ficou [nao verificado]. `app/ponto/services/fechamento.py:39`, `app/ponto/services/fechamento.py:660`, `app/ponto/services/fechamento.py:1131`, `app/ponto/services/fechamento.py:1527`, `app/ponto/tests/test_folha_online_defasagem_c2.py:163`.
+- **Itens 2–4 do c25.** Os seis atos e as competências sem TXT entraram na sonda, com a lacuna de cobertura do bloqueio 3. O motor de DIFF preserva nulo e fechamento ausente. Por exemplo, `GRAVADO=ausente`, `HOJE=8`, `NOVO=10` dá efeito `+2` e `apply` ausente. O anexo traz a linha `LEI-AKITA` proposta com `padrao=escritor unico`. A mensagem do commit e a identidade Git da cópia, que veio sem `.git`, estão [nao verificado]. `app/scripts/folha_c20_custo_e_diff.py:75`, `app/scripts/folha_c20_custo_e_diff.py:195`, `app/ponto/services/diff_frota.py:36`, `app/ponto/services/diff_frota.py:65`, `app/ponto/services/diff_frota.py:178`.
+
+### RED-CERTO e leitores
+
+**Testes.** Rodei 70 selos sem banco da obra, com 70 verdes, incluindo os oito c26. Ao reintroduzir em memória os trechos relevantes do patch anterior, obtive **8 falhas por asserção e 0 erros**. Em dez mutações isoladas, nove morreram e a do bloqueio 4 sobreviveu. Execução no checkout integral de `ce776a7dd` [nao verificado]. A rodada ampliada encontrou falta de Django e Node, incluindo falha de importação do c2 e do teste de integração do O-OUTBOX. `app/ponto/tests/test_folha_online_defasagem_c26.py:18`, `app/ponto/tests/test_folha_online_defasagem_c26.py:170`, `app/ponto/tests/test_folha_online_defasagem_c2.py:5`, `app/ponto/tests/test_o_outbox_celula.py:10`, `app/core/tests/test_smoke_feriado_encerramento.py:125`.
+
+**Quem lê o número.** Lista de fechamento e exportação leem `FechamentoMensal`. O cartão lê as rubricas online fora da guarda e usa o gravado na guardada. Entre o commit e o consumo, lista e cartão podem divergir na mesma rubrica. Pauta DP lê o pago do TXT vigente e o devido do mensal, e registra também a mudança do gravado. A foto E4B inclui os pedidos sem célula e atribui seu alcance pela data e empresa corrente do colaborador. `diff_col900`, `diff_janela_he_total` e `diff_passivo_s84` usam o motor de DIFF compartilhado e passam a excluir pares sem valor de um dos lados. `app/ponto/views.py:1158`, `app/folha/export.py:808`, `app/relatorios/cartao_pela_celula.py:55`, `app/ponto/services/fechamento.py:2149`, `app/folha/export.py:823`, `app/chamados/services/passivo_validado.py:199`, `app/chamados/services/foto_e4b.py:239`, `app/chamados/services/foto_e4b.py:280`, `app/ponto/management/commands/diff_col900.py:78`, `app/ponto/management/commands/diff_janela_he_total.py:109`, `app/ponto/management/commands/diff_passivo_s84.py:87`.
+
+### O que a sessão precisa provar antes do opus
+
+- No mesmo retrato da sombra, reconciliar **por ato, empresa, competência e colaborador** o universo esperado, os pedidos emitidos e as leituras. Cobrir novembro aberto, janeiro futuro, mensal sem TXT e mensal sem célula. Publicar `GRAVADO / HOJE / NOVO` por rubrica, com cada ausência ou veto explicado e com `diff.json` e `reversao.json`. O lançador fixa `3a19d37ec` como HOJE, então registrar os dois SHAs e identificar a comparação com `ce776a7dd` à parte. `app/scripts/folha_c20_custo_e_diff.py:75`, `app/scripts/folha_c20_custo_e_diff.py:153`, `app/scripts/folha_c20_juntar_diff.py:161`, `app/scripts/folha_c21_sessao.sh:9`, `app/scripts/folha_c21_sessao.sh:122`.
+- Em ensaio que execute os callbacks e drene o consumidor, medir o POST até a resposta e a fila até a baixa. Conferir `FechamentoMensal`, `DiaPago` e os valores da Pauta contra o TXT vigente na exportada liberada. Incluir repetição sem mudança, falha mensal com evento de célula no mesmo lote e troca de empresa. Em 09/2026, comparar mensal integral, `DiaPago` e TXT antes e depois. O hash atual cobre só o mensal e exclui `projecao_lavrada`. Confirmar a reversão das migrações e do catálogo. Execução e números da sombra c26 [nao verificado]. `app/chamados/reconciliador.py:1590`, `app/chamados/reconciliador.py:1646`, `app/chamados/services/passivo_validado.py:199`, `app/scripts/folha_c20_custo_e_diff.py:40`, `app/scripts/folha_c20_custo_e_diff.py:264`, `app/scripts/folha_c21_sessao.sh:37`.
 
 ## 10/12 21:45 · sessao a8daccde4d28 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -442,136 +499,4 @@ A fila existente comporta o desenho do aval. O cron chama o comando a cada minut
 - O desenho pode preservar a linha da guarda ao manter o escritor. O veto da regeneração de **célula** é outro caminho, que consulta TXT ou holerite e pula dias. O template passado chama essa porta e entrega apenas as competências dos dias tocados ao mensal. Se o construtor ligar só as células emitidas, essa rota não entrega o alvo de uma exportada fora da guarda cujos dias já tenham sido pulados. (`app/ponto/services/fechamento.py:728`, `app/escala/services/cadastro_tipo.py:402`, `app/folha/export.py:704`, `app/ponto/portas/celula.py:115`, `app/ponto/portas/celula.py:254`, `app/ponto/portas/celula.py:335`, `app/ponto/portas/celula.py:509`)
 - O produtor de pedidos atual exige célula representativa, e o consumidor deriva a competência do cadastro do colaborador na hora. A migração precisa transportar fielmente o escopo existente, que inclui casos de feriado sem vínculo e o vínculo com a empresa do fato. A medição em `diff_frota` lê HOJE antes de simular a mutação, portanto mover o processamento exige preservar essa ordem para atender a L-113. (`app/ponto/portas/celula.py:1093`, `app/chamados/reconciliador.py:1648`, `app/ponto/services/cadastro_futuro.py:113`, `app/ponto/services/fechamento.py:2244`, `app/ponto/services/diff_frota.py:63`, `app/docs/LEIS.md:155`)
 
-## 10/12 21:11 · sessao 80d1ebf3a120 · TOLERANCIA-SEM-LEITOR · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: devolver o item (4) ao chat | onde: app/ponto/motor_calculo_v2.py:2250
-
-**DIVERGE no item (4).** A chamada do crédito pode receber `_d_a` diretamente. A cópia ainda usa data civil tanto no fallback de `aplicar_tolerancia` quanto na seleção da régua que `_julgar_pontualidade` entrega pronta ao método. `x_aval.txt:1` · `app/ponto/motor_calculo_v2.py:2250,2361–2362,2466–2467,2801–2806,2836`
-
-### Repasse de `_d_a`
-
-Em `:2801`, `_d_a` é a chave do dia publicado para o período aberto. O laço pula `None` e só monta os pares a partir dos turnos com `t.data_turno == _d_a`. Em `:2836`, `calcular_periodo` já aceita o argumento nomeado `dia_jornada`, então a chamada pode passar `dia_jornada=_d_a` sem nova derivação. `app/ponto/motor_calculo_v2.py:2740–2742,2795–2806,2817–2836,3018,3042,3186,3501,3834–3849`
-
-### Ausência do dia do juiz
-
-- **Hoje.** `aplicar_tolerancia` tenta `dia_jornada` e depois o mapa do juiz pela entrada. Se ambos faltam e a tolerância precisa ser buscada, `:2250` usa `localizar(referencia).date()`. `app/ponto/motor_calculo_v2.py:2244–2253`
-- **Se retirar só esse fallback.** Para colaborador em regime CCT, `None` chega a `regua_para`, que levanta `TypeError`. No fechamento, o tratamento registra a falha e pula o colaborador, ou relança com `propagar_falha=True`. Nos demais regimes, o juiz da tolerância usa `REGUA_LEGAL` e a comparação ainda pode gerar desconto. Uma tolerância já fornecida também pula a consulta. A recusa L-084 e o caso sem referência retornam antes desse trecho. `app/ponto/tolerancia.py:24–30` · `app/core/regua_cct.py:318–321,401–411` · `app/ponto/motor_calculo_v2.py:2226–2253` · `app/ponto/services/fechamento.py:1529–1537`
-- **Sem lei nova.** Se falta o dia necessário ao julgamento, cabe expor a ausência e deixar a pontualidade sem decisão e sem desconto calculado. O calculador já segue esse precedente, retirando as duas rubricas e registrando o motivo quando recebe pontualidade sem `dia=`. Apagar só o fallback de `:2250` deixa a segunda via civil ativa em `:2361`, que usa a primeira posição da tupla de `:1040`. `x_aval.txt:1` · `app/ponto/calculador/regras.py:963–983` · `app/ponto/motor_calculo_v2.py:1033–1040,2361–2362,2466–2467`
-
-### Todos os chamadores na cópia
-
-| Chamador | Dia fornecido |
-|---|---|
-| `_julgar_pontualidade`, via Comercial e 12x36 com escala | **Não.** Passa só a tolerância, consultada antes com um dia que pode ser civil. `app/ponto/motor_calculo_v2.py:2361–2362,2466–2467,3601,3859` |
-| Zona 5 de `MotorTurnoPartido`, herdada pelo Partido Noturno | **Sim.** Passa o `dia` do mapa publicado. Esse mapa ainda admite data civil se faltar a chave do juiz. `app/ponto/motor_calculo_v2.py:2661,2742,3009,3238–3249,3316–3319,3370–3372,3862–3869` |
-| `pontualidade_do_dia` do calculador, pelo método emprestado, chamado por `pontualidade_no_dia` e `do_dia` | **Sim.** Encaminha o `dia` recebido e a tolerância. `app/ponto/calculador/regras.py:114,276–279,965–969` · `app/ponto/calculador/periodo.py:464–466` |
-| Dois testes diretos da L-084 | **Não por argumento.** Ambos alimentam o mapa com o dia do juiz. `app/ponto/tests/test_l084_acusa_com_dia.py:22–39` |
-| Espião do teste 12x36 | **Não.** Repassa os argumentos do caminho avulso, que fornece a tolerância sem `dia_jornada`. `app/ponto/tests/test_12x36_atraso_pela_autoridade.py:47–58` · `app/ponto/motor_calculo_v2.py:2466–2467` |
-
-Ocorrência, impacto e visibilidade para o operador em produção [nao verificado].
-
-## 10/12 21:01 · sessao 791315ca7c48 · HOOK-STOP-9G-1012-1335 · leitura · origem=Code
-
-RESUMO: vermelho | bloqueia 2 | proximo: devolver ao chat para fechar o censo e integrar a porta do laudo do main | onde: bin/disjuntor.py:1092
-
-### 1. Os sítios existem
-
-| Sítio | Linha real em `a78af99f9` |
-|---|---|
-| B3 `_b3_le_arquivo` | `bin/disjuntor.py:964–992`. O `for bl in fh` está em `:974`. |
-| B3 `_linhas` | `bin/disjuntor.py:463–471`. O B3 chama em `:796`. |
-| `_cache_do_dia` | `bin/disjuntor.py:3926`. Abre em `:3936` e varre em `:3937`. |
-| `gerar_sessao.py` | `bin/gerar_sessao.py:45–76`. Abre em `:48` e varre em `:49`. `bin/relato.sh:57` chama o leitor. O timer de cinco minutos está em `bin/hasner-relato.timer:6`. |
-| `_cursor_le` | `bin/disjuntor.py:1065–1106`. |
-| `_cursor_guarda` | `bin/disjuntor.py:1115–1135`. A condição que conserva a posição maior está em `:1125–1128`. |
-| `_cursor_cod` | `bin/disjuntor.py:1039–1062`. |
-
-### 2. Censo de leitores
-
-| Leitor de transcript na cópia | Alcance da leitura |
-|---|---|
-| B3 `_veredito_e_obra` → `_linhas` | Sem teto. Pode encerrar cedo se o agente sai da regra do B3. `bin/disjuntor.py:463–471,787–799,1561–1565` |
-| B3 `_veredito_incremental` → `_b3_le_arquivo` | Retoma posição própria e varre o restante sem teto. `bin/disjuntor.py:964–999,1565` |
-| `agentes_sem_entrega` e `medir_b1` com estado | Cursor compartilhado, 128 MiB nominais por chamada. `bin/disjuntor.py:519–537,626–635,679,1035,1144–1156` |
-| `medir_b1` sem estado | Mesmo mecanismo, com `1 << 62` e sem persistência. Na prática, leitura integral. `bin/disjuntor.py:617–631` |
-| `ultima_fala`, usada também para inferir o modelo da sessão e a ausência do operador | Cauda nominal de 4 MiB, em leitor próprio. O `read()` lê até o EOF após o `seek`, inclusive bytes anexados nesse intervalo. `bin/disjuntor.py:2844–2857,3529–3533`, `bin/orcamento_contexto.py:95–104` |
-| `_agentes_24h` | Cabeça de até 4 MiB por agente, em leitor próprio. `bin/disjuntor.py:4217–4241` |
-| `_cache_do_dia` | Inteiro em fluxo por arquivo selecionado pelo mtime. Inclui sessões principais e subagentes. O filtro por dia é aplicado aos registros durante a varredura. `bin/disjuntor.py:3926–3957` |
-| `gerar_sessao.acoes` | Inteiro em fluxo. A janela de horas filtra registros depois da leitura. `bin/gerar_sessao.py:33–35,45–76,79–99` |
-| `orcamento_contexto.medir_contexto` e `inicio_do_transcript` | Cauda nominal de 4 MiB com `read()` até EOF para contexto. Cabeça com teto de 4 MiB para o início. São dois leitores próprios. `bin/orcamento_contexto.py:64–65,114–125,161–180` |
-| `piso_do_ciclo` → `_varrer_pisos` | Cursor de 128 MiB nominais. Retorna `None` enquanto a leitura é parcial. `bin/orcamento_contexto.py:346–366` |
-| `semear_pisos` → `_varrer_pisos(integral=True)` | CLI que seleciona arquivos por data e usa `1 << 62`, na prática integral. `bin/orcamento_contexto.py:348–352,378–395,487–489` |
-| `hook_stop_fila1.py` | Delega conteúdo ao disjuntor e ao orçamento nos caminhos de agentes, piso, contexto, B3 e B4. `bin/hook_stop_fila1.py:1197–1208,1343–1351,1374,1624–1642,1769–1774` |
-| Sessões Codex em `codex_limite_estado.py` | `ler_semanal` examina até 40 arquivos, cada um inteiro em fluxo. `leituras_semanais` e `tokens_por_papel` também varrem inteiros os arquivos selecionados. `bin/codex_limite_estado.py:99–124,131–160,185–213` |
-| Sessões Codex em `gerar_codex_estado.py` | `respostas` carrega cada arquivo inteiro com `read_text()` antes de selecionar respostas finais. `bin/gerar_codex_estado.py:77–104,162–165` |
-| Eventos JSONL do wrapper Codex | `grep -m1` procura o primeiro `thread_id` sem teto de bytes. O leitor de erros também pode varrer o arquivo até EOF. `bin/codex_pergunta.sh:995–1005,1144–1150,1169` |
-
-O próprio cursor tem uma exceção ao teto. Quando a primeira linha do trecho excede o orçamento, `_cursor_le` chama `readline()` sem limite para terminá-la. Logo, encaminhar todos ao cursor atual ainda deixaria uma leitura potencialmente integral em uma chamada. **Divergência do item 2.** `bin/disjuntor.py:1030–1035,1077–1095`
-
-`alarme_sessao_ociosa.py` e `retencao_disco.py` consultam metadados dos JSONL. Em `bin/tests/`, há leituras integrais de fixtures e uma prova que lê o JSONL inteiro da chamada Codex. Um grep que inclua selos precisa levar esses sítios em conta. `bin/alarme_sessao_ociosa.py:48–63`, `bin/retencao_disco.py:344–354`, `bin/tests/test_agente_no_modelo.sh:56–61`, `bin/tests/test_disjuntor.sh:185–190`, `bin/tests/test_orcamento_contexto.sh:83–88,540–543,616–621,690–692`, `bin/tests/test_b3_solta_sozinho.sh:1411–1417,1454–1464`, `bin/tests/prova_codex_pergunta_real.sh:214–230`
-
-Os demais leitores de JSONL encontrados em `bin/` e `app/` leem registros operacionais. São integrais os de CPU, esperas de sombra, corridas de cron, eventos de esteira, histórico do vigia, lotes e registros de reversão de férias e ponto. A esteira inclusive carrega o arquivo inteiro antes de selecionar as últimas 200 linhas. `bin/cpu_prod.sh:49–57`, `bin/sombra_trava.sh:42–57`, `bin/crons_duracao.py:58–73`, `bin/placar_code.sh:518,534`, `app/core/management/commands/pipeline_placar.py:57–70`, `app/core/services/crons_quebrados.py:20–35`, `app/config/esteira.py:22–36`, `app/core/esteira_vigia.py:108–114,710–716`, `app/core/integrador_lote.py:223–239`, `app/ferias/management/commands/realinhar_concedidos_ferias.py:44–60`, `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:220–222`
-
-### 3. Identidade do código
-
-`_b3_codigo` usa o SHA-256 do `disjuntor.py` inteiro, reduzido a 16 hexadecimais. `_cursor_cod` usa bytecode, nomes e constantes das funções recebidas, sem seguir referências como `_b3_registros`, `COPIA_RE` e `_iso`. Dá para usar a mesma regra de SHA do arquivo e manter o juiz `_b3_passo`. Para o piso, a identidade precisa abranger também `orcamento_contexto.py`, onde vivem as funções que interpretam os registros. Essa unificação cabe no código dos leitores. `bin/disjuntor.py:589–608,819–844,900–904,1011–1014,1039–1062`, `bin/orcamento_contexto.py:297–329,346–352`, `app/docs/PROMPTS.md:3604`
-
-### 4. Truncamento e inode
-
-O cursor grava `dev`, `ino`, `tam` e `pos`. `_b3_retoma` rejeita troca de dispositivo/inode, arquivo menor que o tamanho guardado e guarda de prefixo inválida. `_cursor_le` então começa do byte zero. A troca de inode também permite salvar a nova entrada. **No truncamento no mesmo inode, o reinício pode se perder**. `_cursor_guarda` conserva a posição antiga maior quando código, dispositivo e inode coincidem, mesmo que a entrada tenha acabado de ser rejeitada. A chamada seguinte pode reler o mesmo prefixo. `bin/disjuntor.py:935–961,1071–1075,1100–1102,1125–1128`
-
-### 5. Achados 5–8 do laudo
-
-- **Mutante b.** O ponto é `completo = not fh.read(1)` em `bin/disjuntor.py:1079–1081`. A sobrevivência consta no laudo transcrito e a execução é **[nao verificado]**. O selo do cursor cobre avanço, append e B1 com leitura parcial. A métrica dele é `rchar`, medida de leitura, distinta de RSS. `x_laudo_v3.md:7,11`, `bin/tests/test_leitura_transcript_com_teto.sh:45–55,104–154,175–203`
-- **Regex.** O sentinela parcial vai na frente da lista. A regex captura `nao-sei` como ID e monta `agent-nao-sei.jsonl` sem conferir se o caminho existe. `bin/disjuntor.py:487,531–537`, `bin/hook_stop_fila1.py:1206–1208,1455–1460`
-- **B1 parcial.** A saída `disparo=False`, `nao sei`, está em **`bin/disjuntor.py:634–635`**. `:637–638` é o caso sem cópia. A medição parcial atualiza `checado` e aguarda a janela de reavaliação. Um B1 já disparado é preservado. `bin/disjuntor.py:634–638,672–685`
-- **Quem chama `python3 -`.** Na cópia auditada e no anexo, a autoria do processo específico é **[nao verificado]**. No main indicado, o RELATO atribui o processo de 14:03:19 ao Bash da própria sessão, que importou `disjuntor` e chamou `agentes_sem_entrega` sobre o transcript real. É uma atribuição registrada, com a execução **[nao verificado]**. `x_laudo_v3.md:10`, `0cf69a849:app/docs/RELATO.md:1236`
-
-### 6. Contenção
-
-- O Stop global tem `prlimit --as=4294967296`. A cerca do PreToolUse está em `~/cerca_hook.sh`, que aplica 4 GiB e devolve `2` se o Python sair com código diferente de `0` ou `2`. A cerca do slice está documentada no systemd com `MemoryHigh=10G` e `MemoryMax=11G`. `~/.claude/settings.json:14`, `~/cerca_hook.sh:2–6`, `app/docs/INFRA.md:20–24`
-- A `.claude/settings.json` versionada, tanto na cópia quanto no main indicado, chama o Stop e o PreToolUse diretamente. O V3 registra os dois Stops sob `prlimit` e o PreToolUse sob `~/cerca_hook.sh`. A configuração efetivamente carregada é **[nao verificado]**. Os itens do V4 podem ser implementados nos leitores sem alterar os comandos de contenção. **Sem divergência no item 6 pelo critério pedido.** `.claude/settings.json:9,68`, `0cf69a849:.claude/settings.json:9,68`, `0cf69a849:app/docs/PROMPTS.md:3663`, `x_aval.txt:1`
-
-### 7. PETREA e construtor
-
-O diff previsto tem arquivos de ambas as classes. `bin/disjuntor.py` e `bin/hook_stop_fila1.py` estão na JUIZ-FECHADA. `bin/gerar_sessao.py` e `bin/orcamento_contexto.py` ficam na alçada do Codex quando tratados isoladamente. A cláusula manda **Opus construtor e Opus final completo** para o diff conjunto, porque ele toca PETREA. A vaga Opus do aval confere. `bin/codex_pergunta.sh:293–302`, `CLAUDE.md:239–249`, `x_aval.txt:1`
-
-### 8. Integração com o main
-
-`git merge-base --is-ancestor` devolveu `1`. A base comum é `0ebeb40bdf68c13957da729e50b2fda964e858aa`. O ensaio de merge em leitura marcou **dois arquivos alterados dos dois lados**, sem marcadores de conflito: `bin/disjuntor.py` e `bin/tests/test_disjuntor.sh`. O main trouxe a porta do laudo e o caso de teste com CWD neutro em `cf96c8a8f`. `0cf69a849:bin/disjuntor.py:2583–2653,3678–3680`, `0cf69a849:bin/tests/test_disjuntor.sh:38–42,1844–1851`
-
-**Divergência do item 8.** Na integração, a porta do laudo traz mais um leitor sem teto, `_final_do_agente` → `_linhas`. Ele procura o primeiro registro `user` e pode varrer até EOF. A integração do V4 precisa incluir esse chamador e preservar a decisão sobre a obra do verificador final. `0cf69a849:bin/disjuntor.py:2583–2599,2649–2653`
-
-**Veredito: DIVERGE nos itens 2 e 8.** O censo excede a lista do aval, o cursor ainda admite uma linha sem teto e o main acrescenta um leitor na porta do laudo. `x_aval.txt:1`, `bin/disjuntor.py:1092`, `bin/gerar_codex_estado.py:77–85`, `0cf69a849:bin/disjuntor.py:2583–2599`
-
-## 10/12 20:50 · sessao eb7bb7c93b48 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · leitura · origem=Code
-
-RESUMO: vermelho | proximo: decidir no chat o alcance do veto a exportadas | onde: app/ponto/tests/test_folha_online_defasagem_c2.py:157
-
-**DIVERGE no item (2) do aval.** A fila assíncrona já existe e já chama o escritor canônico. A divergência é com a proibição literal de tocar competência exportada. O código protege a competência **guardada** e permite relavrar uma exportada fora da guarda. Há um teste que exige exatamente isso na edição de regime. (`app/config/crons.py:394`, `app/chamados/reconciliador.py:1650`, `app/ponto/services/fechamento.py:1909`, `app/ponto/tests/test_folha_online_defasagem_c2.py:157`)
-
-### 1. O que roda dentro do POST e quanto custou
-
-- **Template.** `wizard_salvar` chama `salvar_tipo`, que mede antes do `save` com `_medir_edicao_template` e `incluir_abertas=True`. Depois do `save`, a regeneração de células passadas e futuras entrega as competências tocadas ao mensal via `invalidar_mensal_da_frota`. No Django Admin, `save_model` chama `salvar_tipo_no_admin`, que também mede antes do `save`, com o recorte futuro. (`app/escala/views_wizard.py:95`, `app/escala/services/cadastro_tipo.py:309`, `app/escala/services/cadastro_tipo.py:388`, `app/escala/services/cadastro_tipo.py:401`, `app/escala/services/cadastro_tipo.py:415`, `app/escala/admin.py:11`, `app/escala/services/cadastro_tipo.py:428`, `app/ponto/portas/celula.py:122`)
-- **Regime, régua sindical e convenção.** Os POSTs passam por `form_empresa` → `atualizar_empresa`, por `form_sindicato` e por `form_aplicacao` → serviço de convenção. Os três medem antes da escrita e chamam `recalcular_por_cadastro_da_empresa` depois. O serviço percorre os mensais do horizonte e registra o recálculo em `transaction.on_commit`, ainda no processamento do request. (`app/colaboradores/views.py:546`, `app/colaboradores/services/estrutura.py:18`, `app/core/views_config.py:327`, `app/core/views_config.py:408`, `app/core/services/aplicacao_convencao.py:100`, `app/core/services/aplicacao_convencao.py:130`, `app/core/services/aplicacao_convencao.py:169`, `app/ponto/services/fechamento.py:2294`, `app/ponto/services/fechamento.py:2317`)
-- **Feriado.** `form_feriado` salva ou cria e `excluir_feriado` apaga. Os sinais `pre_save` e `pre_delete` executam `_medir_feriado`. Os sinais posteriores regeneram células futuras e chamam `recalcular_por_feriado` para hoje e passado. Em `post_save`, esse último passo depende de mudança de data ou abrangência geográfica. O recálculo mensal passa pelo mesmo `on_commit`. (`app/core/views_config.py:39`, `app/core/views_config.py:70`, `app/core/views_config.py:83`, `app/core/views_config.py:185`, `app/core/views_config.py:201`, `app/core/signals.py:38`, `app/core/signals.py:84`, `app/core/signals.py:97`, `app/core/signals.py:121`, `app/ponto/services/fechamento.py:2294`, `app/ponto/services/fechamento.py:2344`)
-
-O laudo cita `sombra_c21/sombra.log` para **132,3 s** no template (N=40, com **120,8 s** em `medir_ato`), **430,2 s** no feriado nacional (N=578) e **252,8 s** no municipal (N=346). O cronômetro da sonda envolve `salvar_tipo` para template e somente o `pre_save` para feriado. A transação do ensaio sofre rollback, então esses tempos não incluem a execução dos callbacks pós-commit nem medem um POST HTTP completo. Log bruto e latência em produção **[nao verificado]**. (`x_laudo_c25.md:6`, anexo colado, `app/scripts/folha_c20_custo_e_diff.py:151`, `app/scripts/folha_c20_custo_e_diff.py:169`, `app/scripts/folha_c20_custo_e_diff.py:206`)
-
-### 2. Fila existente e escritor único
-
-O escritor canônico do gravado é `recalcular_fechamento_mes`. O **O-OUTBOX** já persiste `EventoCelula.pedido_recalculo`. O cron `consumir_eventos_celula`, configurado a cada minuto, consome esse pedido e chama o escritor diretamente. O encaixe existente cobre regeneração com cobrança e célula representativa. Os fluxos de frota auditados ainda chamam `recalcular_por_evento`, e há alvo de feriado sem vínculo reconhecido. Reaproveitar o consumidor preserva o escritor e pode dispensar cron, worker e juiz novos, mas exige ligar os produtores e cobrir os alvos do mensal que não passam pelo emissor de célula. Mover só a lavra deixaria a medição longa no POST. Ativação do cron no host **[nao verificado]**. (`app/ponto/services/fechamento.py:674`, `app/ponto/services/fechamento.py:1411`, `app/escala/models.py:1879`, `app/config/crons.py:394`, `app/chamados/reconciliador.py:1635`, `app/ponto/portas/celula.py:280`, `app/ponto/portas/celula.py:1093`, `app/ponto/services/cadastro_futuro.py:113`, `app/ponto/services/fechamento.py:2338`, `app/core/signals.py:72`)
-
-### 3. Itens 2–4 do laudo
-
-- **DIFF de frota incompleto, confirmado.** O relatório C21 exige exatamente template, nacional e municipal. Regime, régua e convenção têm medição no ato, mas ficam fora desse relatório e dos tempos apresentados. A leitura de frota cobre a janela corrente e a guardada. Os alvos extras só entram na lista de competências fora do relatório. O laudo lista `2/2026-11`, `2/2027-01`, `3/2026-11` e `4/2026-11` para template. Valores dessas competências **[nao verificado]**. (`app/ponto/services/fechamento.py:2329`, `app/scripts/folha_c20_custo_e_diff.py:87`, `app/scripts/folha_c20_juntar_diff.py:121`, `app/scripts/folha_c20_juntar_diff.py:150`, `x_laudo_c25.md:7`, anexo colado)
-- **Nulo vira zero, confirmado em `diff_frota.py`.** `num(None)` dá `0.0` e `gravado.setdefault` preenche todos os campos com zero quando falta a linha do colaborador. Havendo HOJE e NOVO, `somar` calcula deriva e apply sobre essa base artificial. O consolidador C21 preserva os pares ausentes em seu próprio relatório. (`app/ponto/services/diff_frota.py:36`, `app/ponto/services/diff_frota.py:66`, `app/ponto/services/diff_frota.py:160`, `app/scripts/folha_c20_juntar_diff.py:50`)
-- **LEI-AKITA.** O rótulo `padrao=n/a (medida)`, atribuído pelo laudo a `d3d327786`, é incompatível com o comportamento lido. Os caminhos persistem rubricas pelo escritor mensal. A regra reserva `n/a (medida)` a medição e exige que o commit da cura declare o padrão realizado. O corpo de `d3d327786`, seu diff exato e a ausência da linha em `608330adc` ficam **[nao verificado]**. A cópia é fornecida como arquivo da árvore, sem histórico Git para essa conferência. (`x_laudo_c25.md:9`, anexo colado, `CLAUDE.md:58`, `app/ponto/services/fechamento.py:1411`, `app/ponto/services/fechamento.py:2338`, `bin/codex_pergunta.sh:34`)
-
-### 4. Exportada e decisão antes de executar
-
-A `GUARDA_COMPETENCIA` tem uma entrada para **09/2026** e veta a escrita quando a empresa tem TXT vigente. O veto também protege o carimbo de invalidação. Fora da guarda, o mensal pode mudar sob a L-113 e emitir Pauta DP quando houver diferença. O teste de regime exige mudança em **11/2026 com TXT vigente** e preservação de **09/2026**. O laudo relata hash de 09 idêntico na sombra. Escrita efetiva em exportada em produção **[nao verificado]**. (`app/ponto/services/fechamento.py:39`, `app/ponto/services/fechamento.py:1909`, `app/ponto/services/fechamento.py:2038`, `app/ponto/services/fechamento.py:1527`, `app/ponto/tests/test_folha_online_defasagem_c2.py:157`, `x_laudo_c25.md:15`, anexo colado)
-
-A decisão é se o aval veta **toda competência com TXT vigente** ou **somente a guardada**. Reusar a fila, por si só, conserva o comportamento atual do escritor. A conferência foi somente leitura e o relatório fica no chat. (`app/chamados/reconciliador.py:1650`, `app/ponto/services/fechamento.py:1909`, `bin/codex_pergunta.sh:899`)
-
-_11500 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11503 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
