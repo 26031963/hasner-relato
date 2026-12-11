@@ -191,7 +191,8 @@ PARADA E AUTONOMIA (funde PAREI-DE-LEI-NAO-DEVOLVE-TURNO, PAREI-SO-LEI, AUTONOMI
      texto que diga `corte Ronald` (decisao do proprio Ronald) ou `!` dele, que valem como ordem nos seus limites; o
      Code decide o encaixe tecnico pela ORDEM VIVA e pelas dependencias de codigo e registra no RELATO (PARADA 5); (c)
      na colheita de todo verificador, se o arquivo do `onde:` da primeira linha `RESUMO` for o mesmo do verificador
-     anterior da mesma obra e a contagem de bloqueios nao tiver caido, o Code despacha ali mesmo Codex leitura pelo
+     anterior da mesma obra e a contagem de bloqueios nao tiver caido, ou se os mesmos testes falharem na suite inteira
+     em duas voltas seguidas da mesma obra (LACO-SUITE-1112-0820, `corte Ronald`), o Code despacha ali mesmo Codex leitura pelo
      mesmo rito para decidir pela lei viva e pelos laudos entre continuar, reduzir escopo ou redesenhar, e a obra fica
      sem construtor novo ate o Code conferir e aplicar a decisao e registrar uma linha no RELATO por disparo; arquivo ou
      contagem sem prova em qualquer dos dois laudos fica `[nao verificado]` e nao dispara; a condicao usa a colheita
