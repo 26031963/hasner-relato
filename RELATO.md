@@ -2171,6 +2171,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 18:15 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_resto35a2/r.rc (18:14 rc=2): PRE_CHECK, wt suja com a obra do resto35a; commitada na wt (ff36d814e, msg do construtor) e resto35a2 relancado sobre ela
 - 18:16 colhido SAIDA-NOTURNA-NO-DIA-CERTO verif_c15/r.rc (18:15 rc=0): r.md vazio, laudo do jsonl em verif_c15/r_jsonl.md: bloqueia 2 (commit por pergunta; quitacao avulsa so no D2), onde validacao.py:890 != test_fio_le_o_juiz.py:251 do c14 -> laco (c) nao dispara; DESPACHO SAIDA-NOTURNA-NO-DIA-CERTO construtor_c16 -> Codex
 - 18:17 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c62/r.rc (18:15 rc=0): bloqueia 3 (laudo na wt, movido a construtor_c62/wt_app_r.md; 12 mutantes em construtor_c62/mutantes), parcial commitada na wt 60fcf576d; os 3 bloqueios pedem sitios fora do censo (core/signals.py:41, lastro.py:425, cadastro_futuro.py:118, fechamento.py:2569...) = decisao de ESCOPO; DESPACHO FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO decisao_1825 (ampliar censo x reduzir escopo) -> Codex leitura; sem construtor ate aplicar
+- 18:19 colhido COMPETENCIA-PAGA-UM-JUIZ construtor_f13/r.rc (18:15 rc=0): bloqueia 1, onde app/chamados/views_cobrar.py:59 -- PAROU no item 1: acao existente exige PK de chamado; pergunta sem ancora nao tem alvo; itens 2-5 nada construido; laudo em construtor_f13/wt_app_r.md, wt limpa. DESPACHO COMPETENCIA-PAGA-UM-JUIZ decisao_1820: decisao de escopo (A: so com ancora / B) + brief f14 -> Codex leitura (LEI-PELO-CODEX)
+- 18:22 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_resto35a2/r.rc (18:21 rc=0): achado -- bloqueios 2 e 3 fechados so em testes (selo medida 55->50 derivacoes; 4 legados), 103 testes em memoria, manage.py [nao verificado]; commit b64b0f2c7 na wt. DESPACHO DIA-DA-BATIDA-JUIZ-UNICO recorte_resto35a2: candidata 6 modulos + 11 mutantes (M01..M39) na pista3
+- 18:23 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO decisao_1825/r.rc (18:21 rc=0): DECIDIDO PELA LEI L-001, L-007, L-099 e PARADA 3: (C) manter contrato e dividir em voltas | contestavel -- referencias conferidas (BACKLOG.md:2589, CORTES.md:502, celula.py:665, rejuncao.py:88, reconciliador.py:1812); calendario e isolamento completo = fatia seguinte. DESPACHO FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c63: cadeia da celula publicada, censo 8 producao + 4 prova -> Codex construtor
+- 18:23 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 construtor_c14/r.rc (18:21 rc=0): achado -- 3 fixtures (PERSO_MT, O263_COM/COM2) com intervalo_indenizavel=True, so testes; commit 53cc09c98 na wt. DESPACHO INTERVALO-ABAIXO-DO-MINIMO-1112-0912 recorte_c14: 3 modulos e, se verde, inteira pre-opus na pista3
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7469,6 +7473,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 18:17:29 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b940203e48 (345 car., na trilha privada)
+
+**11/12 18:17:26 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c0833e22fd (360 car., na trilha privada)
 
 **11/12 18:13:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6a7d89a0b2 (303 car., na trilha privada)
 
