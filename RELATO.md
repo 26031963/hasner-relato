@@ -1444,6 +1444,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 21:25 colhido INTERVALO-PRE-ASSINALADO-CONTRATO confere_2120/r.rc (21:24 rc=0): DIVERGE alcance (motor alem de :1247/:2395); casos fora da GUARDA; volta ao chat sem executar
 - 21:32 DESPACHO COMBOIO-PELA-REGRA-1012-2130: PAR c30, INTERVALO c40, TOLERANCIA c5 -> Codex construtor (vagas 4/3/2; PAR em wt nova wt-codex-par-pelo-turno-213146, a 195130 tinha app/logs+media); conferencia das 4 invariantes no resultado -> Codex; DIFF sombra + opus final antes do pouso; TOLERANCIA pousa depois do comboio
 - 21:33 ATELA-PERGUNTA-PROPRIA-SEM-PAR separa do comboio PAR/INTERVALO (RAIAS 4: eles voltaram a construtor pelo 2130, >30 min): inteira_pouso na wt-atela-pouso-212839 (merge 01705c77c sobre main 0cf69a849, arvore acc6adcd8, digest = APROVA-DIFF do laudo_c26); conta RESERVA-P2: pista3 e pista 2 sem run vivo (ultimos fim rc), trava livre desde 09:27
+- 21:39 colhido PAREI-ESTACIONA-SO-A-OBRA c6m/r.rc (21:31 rc=0): 7/8 selos rc=0; test_claude_md_regras_preservadas rc=1 = vermelho de base do main 0cf69a849 (obra CLAUDE-MD-LINHA-SUMIDA-1012) -> opus final da c6
+- 21:37 ATELA inteira_pouso rc=3 (21:33/21:35): suite.sh exige raiz commitada; merge na wt recusado pelo B3 (julga_b3: reprovacoes a9fccc3d DESENHO respondida 1742 + af071471 ACHADO final_c3, laudo_c26 sem ERRO-BOBO e de outra arvore) -> commit 30994fd09 (arvore acc6adcd, read-tree, hooks verdes, ref atela-pouso-acc6adcd); inteira_pouso relancada 21:37; opus final NOVO sobre acc6adcd lancado
+- 21:38 DESPACHO NUCLEO-ANDA-1012-2137: contrato v-proxima (8 itens, confere o aval contra o vivo antes) -> Codex leitura logs/AVAL-CONFERIDO-NO-CENSO-0712-1345/contrato_vprox | construtor -> opus apos PAREI-ESTACIONA c6 e HOOK-STOP v4
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -6742,6 +6745,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 21:36:54 disjuntor (NEGOU B3-MERGE)** -- agente principal -- Bash -- alvo sha1:92f0b5016f (376 car., na trilha privada)
 
 **10/12 21:33:45 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c50d18edf4 (340 car., na trilha privada)
 
