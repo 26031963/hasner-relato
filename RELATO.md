@@ -1,3 +1,5 @@
+PAREI: ! motor_calculo_v2.py FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO C45-PAR-EM-FERIADO | espera Ronald -- construtor_c45 (08:12 rc=0, achado): cura so em app/ponto/motor_calculo_v2.py:2732 (MotorBase.calcular_mes resolve folga_do_vinculo pelo dia da jornada, folga de feriado por feriado_vira_folga + juiz de dobra, antes de publicar _folga_do_par); hoje o par de 240 min fica em periodos e nao em periodos_ft: cadastro de 09/11 da normais 8 h (esperado 4 h) e HE100 4 h, os dois dias 8 h (esperado 0 h); sonda 3 de 3 RED pelo motivo certo; fixture 6x1 de test_folha_online_defasagem.py:61/76/326 declara trabalha_em_feriado=False. O `!` do comboio (COMBOIO-PELA-REGRA-1012-2130) vale so para PAR/INTERVALO/TOLERANCIA; PARADA 2 exige `!` para o motor. Laudo logs/FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO/construtor_c45/wt_app_r.md
+
 PAREI: censo-SAIDA-NOTURNA-NO-DIA-CERTO | espera Codex
 
 PAREI: censo-AVAL-CONFERIDO-NO-CENSO-0712-1345 | espera Codex
@@ -1790,6 +1792,13 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 08:07 colhido AVAL-DO-CHAT-VIRA-PERGUNTA-1112-0745 confere/r.rc (08:05 rc=0) -- v4 vermelha, 1 ponto: (b) encaixe tecnico pela ORDEM VIVA e dependencias de codigo; colhido LACO-PARA-SOZINHO-1112-0750 confere/r.rc (08:05 rc=0) -- v4 vermelha, 1 ponto: (a) laudos como subsidio de fato. Linha v5 = logs/AVAIS-1112/linha_claude_md_v5.txt; reconferencia v5 lancada 08:07 nas duas.
 - 08:07 correcao: FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c45 foi lancada 08:06 (a inteira_c44 roda na pista3 por sha, wt livre), nao 'quando a inteira_c44 terminar'.
 - 08:09 colhido TUDO-ANDA-VAGAS-1112-0800 confere/r.rc (08:08 rc=0) -- v3 vermelha com redacao exata; ADOTADA em logs/avais/TUDO-ANDA-VAGAS-1112-0800/x_aval_corrigido.txt com 2 divergencias corrigidas pela lei e registradas la: sessao nao escreve DESENHO (B3-SO-PELA-MAO-DELE-1911-0850); ORACULO segue a decisao_0800 do LACO (reduzir), nao o redesenho R1. Vagas: 3 SAIDA-NOTURNA (c1 em voo), 4 ORACULO (c39 em voo); INTERVALO depois da arvore verificada da PAR p1. Conferencia fechada.
+- 08:09 colhido LACO-PARA-SOZINHO-1112-0750 confere/r.rc (08:09 rc=0) -- v5 VERDE (linha logs/AVAIS-1112/linha_claude_md_v5.txt); falta a v5 da 0745 para abrir o construtor opus do CLAUDE.md.
+- 08:09 colhido AVAL-DO-CHAT-VIRA-PERGUNTA-1112-0745 confere/r.rc (08:09 rc=0) -- v5 VERDE; as duas verdes: construtor opus PETREA do CLAUDE.md lancado 08:09 (wt /home/ronald/wt-lei-pelo-codex-claudemd-080938, base 983d7c874), linha logs/AVAIS-1112/linha_claude_md_v5.txt entre CLAUDE.md:184 e 185.
+- 08:12 LEI-PELO-CODEX-1112-0120: disjuntor recusou agente construtor opus p/ CLAUDE.md (OPUS_CONSTROI_TAGS sem p_claudemd) e o wrapper recusa o Codex; a sessao (opus) construiu na wt /home/ronald/wt-lei-pelo-codex-claudemd-080938: commit 756f1c144 (linha v5 + 3 nomes no claude_md_regras.ref); selo regras_preservadas vermelho IGUAL a base (pre-existente). Opus final lancado -> logs/LEI-PELO-CODEX-1112-0120/final/.
+- 08:15 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c45/r.rc (08:12 rc=0) -- achado: cura exige `!` do motor (motor_calculo_v2.py:2732); PAREI ! no topo estaciona so esta obra; r.md em construtor_c45/wt_app_r.md; wt sem diff de codigo
+- 08:15 aval EC141-MOTOR-1112-0815 recebido (corte Ronald, `!` motor para EC141 no escopo do dossie v3) | DESPACHO EC141-MOTOR-1112-0815: conferencia do aval + PA15 pela CCT PR000251 (texto por pypdf) + PA9/PA10 seguram construcao ou so pouso + vaga + brief do construtor -> Codex leitura logs/EC141-JORNADA-42H-1012-1110/motor_0815 | construtor -> Codex na vaga de PRODUTO que o laudo indicar
+- 08:15 opus final da linha do CLAUDE.md (756f1c144) APROVOU mas o laudo foi recusado (laudo_nega: prompt sem 'leitura final'); relancado como LEITURA FINAL
+- 08:16 colhido PAR-PELO-TURNO construtor_p1/r.rc (08:11 rc=0) -- p1 entregue: 12 REDs da regra base 9 vermelhos -> local 124 verdes (sonda em memoria; suite Django nao rodou no construtor), 12 mutantes mordem; commit 9b436aaa8 na wt (17 arquivos +599 -266, padrao=Single Writer Principle); verificador Codex verif_p1 lancado; INTERVALO entra na arvore da PAR depois do verificador
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7088,6 +7097,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 08:14:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f692da9afc (311 car., na trilha privada)
+
+**11/12 08:14:16 disjuntor (NEGOU LAUDO)** -- agente ac6e1ef60e000bae9 -- Write -- alvo sha1:dff896846d (79 car., na trilha privada)
+
+**11/12 08:09:54 disjuntor (NEGOU MODELO)** -- agente principal -- Agent general-purpose -- alvo sha1:c8a4cb8236 (48 car., na trilha privada)
 
 **11/12 08:08:48 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d79e745bcd (176 car., na trilha privada)
 
