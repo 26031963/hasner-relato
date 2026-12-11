@@ -1679,6 +1679,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 04:02 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c33/r.rc (04:01 rc=0): 4 bloqueios tratados, RED 13, mutantes 17, 387/389 locais (2 HTML sem django.template); commit 4b081a848; verif_c33 lancado
 - 04:04 colhido ORACULO-E6-43-DEFEITOS construtor_c30/r.rc (04:02 rc=0): 3/3 bloqueios do verif_c29b curados, RED 5, mutantes 5, 139 locais; commit 6f00f4412 na wt; verif_c30 lancado (escopo turnos/juiz_batida/periodo x aval 0245 perguntado)
 - 04:07 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO verif_c33/r.rc (04:07 rc=0): bloqueia 3 (prova reconstruida pelo banco + ordem de travas; volta do estoque com foto antiga sobre lavra ratificadora; pedidos legados c31/c32 sem tratamento); construtor_c34 lancado sobre 4b081a848
+- 04:09 colhido ORACULO-E6-43-DEFEITOS verif_c30/r.rc (04:08 rc=0): bloqueia 2 (B2 R1 recompoe cadeia e ignora envelope 90 na janela 15-16; B3 R1 ainda escolhe piso CCT x cadastro); escopo financeiro FECHADO (blobs iguais a 3a19d37ec); arquivo comum com a PAR: ponto/turnos.py; construtor_c31 lancado sobre 6f00f4412
+- 04:11 colhido TOLERANCIA-SEM-LEITOR construtor_c15/r.rc (04:11 rc=0): 4/5 curados (5 = selos 20/10 e C9 dependem de PAR/INTERVALO), RED 17, mutantes 18, 215/224 locais; achado Comercial sem cauda HE 130->0 (limite 480->previsto 660) vai ao verificador; commit ee4d138b0, verif_c15 lancado
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -6977,6 +6979,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 04:09:09 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a51663fffc (134 car., na trilha privada)
 
 **11/12 03:56:45 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9ebfc33a7f (129 car., na trilha privada)
 
