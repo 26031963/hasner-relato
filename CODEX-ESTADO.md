@@ -1,7 +1,41 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 15:35** · publicado em **11/12/2026 15:36** (UTC-3)
+> Ultima resposta processada: **11/12/2026 15:40** · publicado em **11/12/2026 15:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 15:40 · sessao df522acf9b6a · SAIDA-NOTURNA-NO-DIA-CERTO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | proximo: corrigir e selar a quitação do lote direto em autocommit | onde: app/chamados/services/materializacao.py:2525
+
+### 1. Os dois bloqueios do c10
+
+**(a) Resolvido na validação direta. Ainda falha no lote chamado diretamente.** A validação direta retém os callbacks do beco da própria disputa até a quitação. A hora avulsa contribui `1`, o par confirmado contribui `2` e a âncora recusada contribui `0`. O `TransactionTestCase` com pai resolvido exige autocommit ativo, uma batida vinculada e resolução granular com `1`. O selo em memória compara também o total do recibo com a resolução persistida. `app/chamados/services/validacao.py:720–741,798–799,874–907` · `app/chamados/signals.py:242–255` · `app/chamados/tests/test_a27_recusa_com_dono.py:334–356` · `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:701–712`
+
+**Bloqueio remanescente.** Na chamada direta ao lote, o commit de cada pergunta pode liberar o beco antes da quitação. Se o pai está resolvido e C7 autoriza o fechamento, o beco grava `HX-BECO` e a quitação encontra a disputa fechada. Adaptei o selo em memória para chamar o lote diretamente e reproduzi `materializadas=1`, `disputa_fechada=True` e resolução `HX-BECO`. O teste Django do lote direto cobre a recusa com total `0` e permite o beco primeiro no dia trancado. O caso positivo do lote direto em Django fica [nao verificado]. `app/chamados/services/materializacao.py:2305–2325,2493–2532` · `app/chamados/services/becos.py:25–35,56–61` · `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:617–662` · `app/chamados/tests/test_a27_recusa_com_dono.py:358–419`
+
+**(b) Resolvido no contador do lote.** A releitura sob trava pula a pergunta já materializada com contribuição zero. A unidade devolve o total do próprio plantio após o carimbo da principal, incluindo a irmã quando o par grava. O selo de terceiro exige zero chamadas de plantio e `0` no recibo e na quitação. Os controles sem colisão exigem `1` para hora avulsa e âncora, `2` para âncora mais lote e `2` para o par plantado pelo lote. A reprodução com duas conexões reais fica [nao verificado]. `app/chamados/services/materializacao.py:1616–1632,1789–1790,2254–2262,2497–2516` · `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:733–761` · `app/chamados/tests/test_a27_recusa_com_dono.py:250–325` · `app/chamados/tests/test_bug_par_projetado.py:157–166`
+
+### 2. Contrato do carimbo
+
+**Cumprido nos casos selados.** A recusa relê a célula e chama `PerguntaDisputa.carimbar` com autor e lavra estrita. O escritor exige `is True` da lâmpada do próprio marco, recusa `False` e `None` e veda `fato_ocupado` pela porta de identidade. A ocorrência depende de carimbo aceito ou mudança real do motivo. O A8 repete a recusa e exige uma única ocorrência com autor. A quitação e o beco passam o texto a `DisputaSupervisao.fechar`, que persiste a resolução junto do fechamento. `app/chamados/services/materializacao.py:1934–1947,2319–2324` · `app/chamados/models.py:3683–3697,3810–3811,2323–2334` · `app/chamados/services/becos.py:59–61` · `app/chamados/tests/test_selo_a8_autor.py:59–79` · `app/chamados/tests/test_a27_recusa_com_dono.py:58–79,102–121`
+
+A falha da colisão restaura a instância após o rollback da recusa e sobe pelo plantio. Os testes do par exigem a mesma exceção, a foto restaurada da irmã e o estado anterior de perguntas, atos, ocorrências e batidas. O `True` do A8 entra pela porta da recusa com motivo de colisão fornecido pelo teste. A combinação de lâmpada `True` com colisão produzida pelo registrador real fica [nao verificado]. `app/chamados/services/materializacao.py:1915–1932,2263–2283` · `app/chamados/veredito_lavrado.py:273–282` · `app/chamados/tests/test_bug_par_projetado.py:1087–1114` · `app/chamados/tests/test_selo_a8_autor.py:59–69`
+
+### 3. Escopo e tratamento de erros
+
+O diff acumulado fornecido deixa D1, leitores D2, D3 e `vigia_fio` fora. A mudança transversal é a ordem do callback para validações diretas em geral, inclusive sem colisão. O c11 acrescenta `try/finally` para liberar os callbacks retidos. No acumulado, o tratamento marcado relança a falha de colisão, e a lavra estrita relança antes do fallback legado. O código reutiliza a lâmpada existente e C7. Os blobs alterados conferem com os índices dos patches. A identidade Git integral e o delta em `app/docs` ficam [nao verificado], pois a cópia veio sem `.git` e o diff acumulado exclui `app/docs`. `diff_c11.patch:1` · `diff_c11_so.patch:1` · `app/chamados/services/validacao.py:720–732,798–799` · `app/chamados/services/materializacao.py:2263–2272,2304–2325` · `app/chamados/models.py:3692–3697` · `app/chamados/veredito_lavrado.py:273–282`
+
+### 4. Chamadores e defaults
+
+Regularizar, Fio e backfill entram diretamente no lote. O `0` inicial é correto para eles. A validação direta passa sua contribuição explícita e exclui por PK a âncora já tentada. O defeito de autocommit dos chamadores diretos está na ordem do callback. `models.py` reexporta a porta. `app/chamados/services/acoes_disputa.py:146–150` · `app/chamados/services/fio.py:941–945` · `app/chamados/management/commands/backfill_fio_morto_e4b.py:233–235` · `app/chamados/services/validacao.py:874–886,907` · `app/chamados/services/materializacao.py:2448–2449,2522–2525` · `app/chamados/models.py:5422`
+
+A irmã e o passivo consomem o retorno da unidade por veracidade. O passivo conta a irmã na releitura do próprio grupo e passa seu total por disputa. O Resolver usa `somente_pergunta=True` e quita dentro do `atomic`. Nesse caminho, a contagem ainda vem do campo `materializada_em` e do par. Portanto, um carimbo terminal com plantio `0` pode contribuir `1` à resolução do Resolver. A reprodução pela porta do Resolver fica [nao verificado]. `app/chamados/services/materializacao.py:1985–1996,2204–2205,2282–2289` · `app/chamados/services/passivo_validado.py:476–483,609–625` · `app/ponto/services/veredito_celula.py:310–314` · `app/chamados/services/validacao.py:895–898`
+
+### 5. Mutantes e certificação
+
+Rodei **73 testes sem banco**, todos verdes na candidata. No módulo D2, M1, M2 e M3 deram uma falha de regra cada, com zero erros. M1 preservou o recibo `1` e perdeu a resolução granular para `HX-BECO`. M2 contou `1` apesar de zero chamadas de plantio. M3 tentou o mesmo PK duas vezes com `DATA_EM_DISPUTA`. O recorte com banco registra **159 OK** e **2, 3 e 1 falhas** nos mutantes. A atribuição das falhas adicionais desse recorte fica [nao verificado]. `app/r.md:19–25` · `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:697–712,727–761` · `x_red_c11.txt:1–4`
+
+**Sobrevivente relevante.** Retive o callback apenas para `tipo_resposta='hora'` e os 73 testes sem banco continuaram verdes. Ao reaplicar o selo de pai resolvido a uma âncora `data_hora` bem-sucedida, a candidata gravou o total `1` e o mutante gravou `HX-BECO` com o mesmo recibo `1`. O resultado desse mutante no recorte Django, a suíte inteira na árvore exata e a incidência em produção ficam [nao verificado]. `app/chamados/services/validacao.py:798,874–886` · `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:701–728` · `app/chamados/tests/test_a27_recusa_com_dono.py:250–265,334–356` · `CLAUDE.md:158–159`
 
 ## 11/12 15:35 · sessao 40f214057a95 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
 
@@ -893,12 +927,4 @@ Na c9, os selos de `hora` avulsa e do par falharam com total `0`. Na c10, **53 t
 
 Um teste auxiliar parou no import de `django.db.models.Prefetch`. A bateria Django, a suíte inteira, a certificação pelo Code e pelo opus e os resultados de produção ficam [nao verificado]. [r.md](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:103) [nao verificado]
 
-## 11/12 14:59 · sessao b6aa65ed93ea · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
-
-Entreguei a F8 em [r.md](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/r.md:1), com o selo comportamental da lavra, a decisão compartilhada da fila, a conferência do TXT no FURO4 e o registro de `competencia_ja_paga`. O relatório inclui o comando do CI, 20 patches de mutação e a mensagem de commit. [nao verificado]
-
-Passaram 43 testes sem banco. Os 20 patches passaram em `git apply --check` e foram rejeitados em sondas com dublês. O RED-CERTO pelas portas Django e a persistência seguem **[nao verificado]**. A cópia parou ao importar `django.core`, antes de carregar a suíte. [Execução](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/r.md:14) · [manage.py](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/manage.py:11) [nao verificado]
-
-O POST do app retorna HTTP 409 se a empresa do colaborador mudar enquanto aguarda a trava. [api/views.py](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/api/views.py:2612)
-
-_11967 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11968 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
