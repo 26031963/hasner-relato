@@ -1996,6 +1996,14 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 14:23 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 construtor_c8/r.rc (14:21 rc=0): bloqueia 1 so "Code executar a suite Django"; commit 40a0ebaeb (fabrica_da_celula.py + teste, padrao=idempotencia pela chave do fato), 3 mutantes; recorte_c8 lancado
 - 14:23 colhido PAR-PELO-TURNO construtor_p9/r.rc (14:20 rc=0): bloqueia 2 -- provas corrigidas (commit a78fe1fa3, so testes) e conflito da cauda do Partido: 12 testes da main encarnam o corte RAMO2-PARTIDO-2611-1812 contra o item 3 da p8 (L-097(b)). DESPACHO PAR-laco_p9: pergunta de lei -> Codex leitura (LEI-PELO-CODEX (a)), antes de subir
 - 14:24 colhido COMPETENCIA-PAGA-UM-JUIZ recorte_f7/r.rc (14:24 rc=010): candidata 173d658ae 297 OK; base producao HEAD~1 FAILED 4+4; m1-m7 mortos (m6/m7 pela ValueError que o teste exige). verif_f7 lancado
+- 14:26 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c56/r.rc (14:24 rc=124): TIMEOUT sem r.md; diff parcial nao commitado de 48 arquivos (+1506/-465, migration 0048) guardado em construtor_c56/parcial_c56.patch; recorte sem banco 74 OK, REDs ORM [nao verificado]. c57 lancada na mesma copia: nao amplia, reverte o que nao tem censo, roda os REDs ORM, r.md primeiro
+- 14:26 colhido HOOK-STOP-9G-1012-1335 logs/avais/HOOK-STOP-V4-1012-2056/r.rc (14:24 rc=0): confere do C2 vermelho -- ancoras do aval literal deslocadas, identidade "sha do arquivo", grep como prova de pronto, 39 selos (nao 37). CORRIGENDA C3 escrita (x_contrato_c3.md) e reconferencia lancada
+- 14:29 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 recorte_c8/r.rc (14:25 rc=010): candidata 40a0ebaeb 443 OK; m2 m3 mortos (failures=1); m1 e base rc=1 com MaybeEncodingError do runner paralelo, dentro AssertionError de negocio (EntregaNaoTravada empresa mudou x nao travada) = morrem pela assercao; verif_c8 lancado (Codex verificador, 6 perguntas)
+- 14:29 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c57/c57_prechk.rc (14:26 rc=2): PRE_CHECK wt nao limpa (parcial da c56); Code commitou o parcial como checkpoint 2080b76ef na wt e relancou a c57 (q.md cita o checkpoint)
+- 14:29 colhido PAR-PELO-TURNO laco_p9/r.rc (14:26 rc=0): bloqueia 2 | DECIDIDO PELA LEI L-097(b): opcao (a) -- cauda do Partido que atravessa o marco entra no trabalhado e no noturno, base de HE fecha no marco, cauda pendente na Gestao com 0 HE automatica | contestavel (RAMO2-PARTIDO-2611-1812 superado para a PAR, LEIS.md:115); proximo construtor_p10
+- 14:29 DESPACHO PAR-PELO-TURNO: construtor_p10 -> Codex construtor (opcao (a) L-097(b), 8 gabaritos, mutante P8-3, CENSO fechado)
+- 14:32 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c9/r.rc (14:27 rc=0): RESUMO verde, ancora materializada conta no n_mat do lote (validacao.py:848, materializacao.py:2477); commit 4d98178be na wt; recorte_c9 lancado (candidata, m1 n_mat=0, m2 ancora_materializada=False, base HEAD~1)
+- 14:32 colhido HOOK-STOP-V4-1012-2056 confere_v7.rc (14:29 rc=0): reconferencia C3 VERMELHO (onde bin/disjuntor.py:920; C3.1 ancoras, C3.2 condicional, C3.3 universo do grep); LACO (c) nao dispara: mesmo arquivo do onde, divergencias 4->3; CORRIGENDA C4 (C4.2 = PARADA 5: identidade do B3 pela regra da main, sha256[:16], numa so funcao _codigo sobre disjuntor.py+orcamento_contexto.py); reconferencia C4 relancada com x_main_b3_codigo.txt
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7294,6 +7302,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 14:32:09 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f63d7f8c79 (219 car., na trilha privada)
+
+**11/12 14:28:23 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a92c6dd68e (231 car., na trilha privada)
 
 **11/12 13:42:09 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:cb45fb9eee (178 car., na trilha privada)
 
