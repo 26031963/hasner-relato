@@ -1667,6 +1667,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 03:25 colhido ORACULO-E6-43-DEFEITOS construtor_c29/r.rc (03:25 rc=0): 4/4 declarados, RED 6, mutantes 10, 112/112; juiz_batida.py identico a 3cf65d345; achado relogio civil (piso 60x90, intra 0x30) para INTERVALO; commitada 6c4e57e2e (padrao=fonte unica). verif_c29 lancado sobre 6121706a9
 - 03:33 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c32/r.rc (03:32 rc=0): 4/4, RED 10, mutantes 14, 403/403; commit e1386ef2a na wt (padrao=CQRS com projecoes reconstruiveis); verif_c32 lancado
 - 03:33 colhido PAR-PELO-TURNO verif_c42/r.rc (03:32 rc=124): teto do papel estourou em sonda de mutante, r.md vazio; verif_c42b relancado com teto de 2 sondas
+- 03:37 colhido ORACULO-E6-43-DEFEITOS verif_c29/r.rc (03:36 rc=124): teto do papel estourou sem laudo; verif_c29b relancado com teto de 2 sondas
+- 03:38 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 construtor_v8d/verde_b1.rc (03:37 rc=2): disjuntor 0, censo 2 sobreviventes -- aval-pouso-fora-da-raiz (caso raiz-dentro-de-outro-repo-diagnostica passa a conferir o motivo 'nao e a raiz do repo') e aval-ilegivel-candidata-de-toda-obra (EQUIVALENTE apos B1, retirado com prova no selo); verde_b1 relancado
+- 03:41 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO verif_c32/r.rc (03:39 rc=0): bloqueia 4 (sonda e selos c27/c30 fecharam; publicacao e estoque mal fechados; veto do oraculo e regressao de selos novos); construtor_c33 lancado sobre e1386ef2a com decisao tecnica CQRS (banco autoridade, JSON projecao + reconciliador)
+- 03:41 colhido PAR-PELO-TURNO verif_c42b/r.rc (03:40 rc=0): bloqueia 1 (escopo: valoracao da pausa e da INTERVALO, L-115); C9 e selos fechados; construtor_c43 lancado sobre 375d89409
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -6965,6 +6969,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 03:40 vigia da esteira** -- esteira em espera de janela: 0 fatias prontas, reabre 04:45.
 
 **11/12 03:31:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9c79a96482 (220 car., na trilha privada)
 
