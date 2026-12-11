@@ -1,7 +1,99 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 22:26** · publicado em **10/12/2026 22:27** (UTC-3)
+> Ultima resposta processada: **10/12/2026 22:31** · publicado em **10/12/2026 22:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 22:31 · sessao 9b23072a8019 · AVAL-CONFERIDO-NO-CENSO-0712-1345 · leitura · origem=Code
+
+RESUMO: verde | proximo: construtor opus na fila normal | onde: x_aval_2224.txt:1 [nao verificado]
+
+## PASSO 0
+
+- **Confere o `bloqueia 2`.** O BACKLOG vivo e a colheita das 22:10 registram os dois bloqueios do aval das 22:06. A resposta das 21:38 parou no passo 0, e o núcleo ainda permite que uma falha de fonte ou uma linha sem ID negue todas as aberturas da fila 1. A mesma conferência registrou o falso vermelho de citação. O `rc=0` das 22:09 é da execução da leitura, cujo veredito foi `bloqueia 2`. `x_vivo_docs_logs.md:2`, `x_proximo_obra.md:79–81`, `x_contrato_vprox_r.md:1–5`, `x_confere_2206_r.md:1–7`, `4eb886264:bin/disjuntor.py:3420–3431,3447–3509`.
+- **Confere a falta do vivo às 21:38.** O laudo anterior leu `app/docs` da cópia, cujo `PROMPTS.md` terminava às 15:52. O que faltou foi o `app/docs` **vivo** e o `logs/` da obra, como diz o literal das 22:24. O recorte atual traz o BACKLOG, o topo do RELATO, linhas do `PROMPTS.md` até o aval das 22:06 e a trilha da obra. `x_aval_2224.txt:1`, `x_contrato_vprox_r.md:3–5`, `app/docs/PROMPTS.md:3670` (cópia), `x_vivo_docs_logs.md:1–15,146–152`, `x_proximo_obra.md:76–81`.
+- **Confere a lista dos oito itens.** Os itens 1–6 correspondem à seção **FORA** da conferência do núcleo. Os itens 7 e 8 são, respectivamente, a falta de `logs/` na cópia e o BACKLOG defasado. Aplica-se o aval `NUCLEO-CONTRATO-1012-2224`, com construtor na fila normal e pouso pelo rito, sem condição de homologação da comp 11. `x_contrato_vprox_q.md:5–10`, `x_confere_nucleo_r.md:43–48`, `x_bloco_1942.txt:1`, `x_aval_2224.txt:1`. [nao verificado]
+- **Costura obrigatória com a main `1f4cf8534`.** As âncoras dos cinco hunks de `disjuntor.py` aparecem uma vez cada na cópia, a partir de `:68`, `:3006`, `:3242`, `:3270` e `:4246`. As oito âncoras do selo também aparecem uma vez cada. Três sítios do selo moveram de `:829`, `:839` e `:968` para `:834`, `:844` e `:977`. Integrar pelos símbolos atuais, preservando o teste do topo da c6 e o gerador `linhas_do_topo`. No RED de B1, conferir a espera por arquivo contra o Stop atual. A compatibilidade textual está conferida nos contextos, e o merge de três árvores está [nao verificado]. `x_vivo_docs_logs.md:277–282`, `x_nucleo_diff.patch:1–27,420–450`, `bin/disjuntor.py:68,3006,3242,3270,4246`, `bin/tests/test_censo_antes_da_vaga.sh:49,250,278,308,412,422–427,834,844,977`, `bin/hook_stop_fila1.py:540–554,910–940`.
+
+## 1. Marco da exigência
+
+- **(a) Decisão — mudar para o pouso efetivo do núcleo.** Identificar o merge `--no-ff` de ativação na cadeia de primeiro pai pela linha `OBRA:` e por uma marca explícita no corpo, `AVAL: NUCLEO-CONTRATO-1012-2224`. Usar o `PROMPTS.md` desse merge como fotografia dos avais já publicados, inclusive os que estiverem só no vivo durante a preparação do pouso. Conferir essa fotografia no ato do pouso. Manter a comparação por ocorrências para distinguir uma linha anterior de uma republicação posterior. A inexistência comprovada do merge de ativação significa que a exigência ainda não começou. `app/docs/PROMPTS.md:3633`, `app/docs/LEIS.md:133,145`, `4eb886264:bin/disjuntor.py:3203–3225,3479–3496`.
+- **(b) Princípio e lei —** (1), só a obra para. O aval original aplica a L-124 ao corte desta porta. A marca identifica tecnicamente o pouso do núcleo dentro do rito da L-107. `x_aval_2224.txt:1`, `app/docs/PROMPTS.md:3633`, `app/docs/LEIS.md:133,145`.
+- **(c) PRE-MORTEM —** B recebe aval entre `cf96c8a8f` e a ativação do núcleo. Se o corte usar o primeiro `OBRA:` ou um `PROMPTS.md` atrasado, B passa a dever conferência retroativa. `x_proximo_obra.md:76–77`, `4eb886264:bin/disjuntor.py:3203–3225,3479–3496`.
+- **(d) Núcleo —** `_pouso_conferido`, a comparação no `_aval_nao_conferido` e a fixture de pouso do selo. `4eb886264:bin/disjuntor.py:3203–3225,3479–3496`, `4eb886264:bin/tests/test_censo_antes_da_vaga.sh:573–583`.
+- **(e) RED —** Dois merges com o mesmo `OBRA:`, marca de ativação só no segundo e aval de B na fotografia do segundo → B passa sem recibo. Acrescentar um aval posterior de B sem recibo nem dispensa → B é negada pelo ID posterior. Acrescentar outro merge da mesma obra sem a marca → o corte continua no segundo. `4eb886264:bin/tests/test_censo_antes_da_vaga.sh:566–583`, `app/docs/PROMPTS.md:3633`.
+
+## 2. Vínculo entre aval e obra
+
+- **(a) Decisão — remover a candidatura universal.** Só entra na seleção um aval com ID inteiro legível e vínculo demonstrável com a obra julgada. Linha sem ID legível gera `CENSO-AVAL` com `PROMPTS.md:<linha>` e motivo. A seleção continua sobre os avais legíveis da obra. `x_aval_2224.txt:1`, `4eb886264:bin/disjuntor.py:3278–3293,3456–3509`.
+- **(b) Princípio e lei —** (1), só a obra para. L-004 e o aval original restringem a negativa ao aval mais recente da própria obra. A PARADA 7b item 1 exige trava nomeada. `app/docs/LEIS.md:62`, `app/docs/PROMPTS.md:3633`, `CLAUDE.md:168–169`.
+- **(c) PRE-MORTEM —** Uma tabela traz `aval Ronald:` com campo vazio. Se a entrada sem ID voltar à lista de candidatos, A e B recebem a mesma recusa ainda que só A tenha pendência demonstrada. `4eb886264:bin/disjuntor.py:3467–3475,3487–3506`.
+- **(d) Núcleo —** `_aval_nao_conferido`, pré-filtro, montagem dos candidatos e retorno associado a `aval is None`. `_vinculo` continua sendo a referência para o vínculo por ID inteiro. `4eb886264:bin/disjuntor.py:3284–3293,3447–3509`.
+- **(e) RED —** A tem aval posterior ao pouso sem recibo, B tem brief conforme e nenhum aval exigível, e `PROMPTS.md` contém uma tabela sem ID → diagnóstico da linha, negativa de A pelo ID de A e passagem de B. Trocar a tabela por uma linha que só menciona `B-OUTRA` → B continua elegível. `4eb886264:bin/tests/test_censo_antes_da_vaga.sh:503–515,560–565`.
+
+## 3. Cabeçalho em bloco cercado
+
+- **(a) Decisão — remover da seleção cabeçalhos dentro de cercas de crases ou tis.** Usar o mesmo reconhecimento de linhas fora de cerca no censo, na fotografia do pouso, na dispensa e na prova de vínculo do escritor. Uma cerca sem fecho mantém o trecho até o fim fora da seleção e fica registrada com sua linha. `x_aval_2224.txt:1`, `4eb886264:bin/disjuntor.py:3228–3251,3278–3281,3304–3353,3481–3486`.
+- **(b) Princípio e lei —** (4), na dúvida registra. L-004 limita a cobrança ao aval emitido, e LEI-AKITA 2 e 11 sustentam uma leitura comum para os consumidores. `app/docs/LEIS.md:62`, `CLAUDE.md:14–16,35–36`, `app/docs/PROMPTS.md:3633`, `x_aval_2224.txt:1`.
+- **(c) PRE-MORTEM —** Uma cerca de quatro crases contém uma linha de três crases antes do exemplo. Se ela fechar cedo, o exemplo vira aval exigível ou prova indevida de vínculo para o escritor. `4eb886264:bin/disjuntor.py:3242–3251,3278–3281,3345–3353`.
+- **(d) Núcleo —** `_cabecalhos_aval`, o reconhecimento de cerca hoje em `_aval_sem_confere`, os consumidores em `_prova_conferencia` e `_aval_nao_conferido`. `4eb886264:bin/disjuntor.py:3242–3251,3278–3281,3345–3353,3459–3461,3481–3486`.
+- **(e) RED —** Único cabeçalho de A dentro de cerca de quatro crases, com uma linha interna de três → A passa pelo censo do aval e o exemplo não prova vínculo de uma chamada feita como A. Mover o cabeçalho para depois do fecho correto → o aval sem recibo barra A. Repetir com tis e com cerca sem fecho → o trecho citado fica fora da seleção. `4eb886264:bin/tests/test_censo_antes_da_vaga.sh:500–502,597–603`, `4eb886264:bin/disjuntor.py:3345–3353`.
+
+## 4. Um único aval mais recente
+
+- **(a) Decisão — mudar para uma única seleção por obra.** Entre carimbos legíveis, vale o maior, com ano independente do relógio da consulta. No empate, vale a última publicação quando a ordem estiver comprovada, como num trecho do `PROMPTS.md` acrescentado em ordem. Um ID legível pode ter carimbo ilegível. Quando a publicação mais recente estiver demonstrada, inclusive se houver um único candidato, aceitar o recibo para o ID exato que possa nomear um diretório com segurança, ou a dispensa literal para esse ID. Se a ordem entre candidatos ficar indeterminada, registrar os IDs e linhas e pedir correção do registro da obra. ID partido ou ambíguo só gera diagnóstico. `app/docs/PROMPTS.md:3633`, `app/docs/LEIS.md:68`, `x_aval_2224.txt:1`, `4eb886264:bin/disjuntor.py:3184–3200,3252–3255,3403–3404,3490–3509`.
+- **(b) Princípio e lei —** (1) e (4). O singular «aval mais recente» vem do aval original. A L-010 sustenta a ordem quando o registro comprova a publicação. Usar a última publicação como desempate e distinguir ID de carimbo são decisões técnicas do contrato. `app/docs/PROMPTS.md:3633`, `app/docs/LEIS.md:62,68,138`, `.claude/skills/paradas-e-avais/SKILL.md:40–45`.
+- **(c) PRE-MORTEM —** Dois avais de A têm o mesmo minuto e só o segundo foi conferido. Cobrar ambos ressuscita o primeiro. Recortar `DESENHO ALFA` e `DESENHO BETA` para `DESENHO` faria dois registros lerem o mesmo recibo. `4eb886264:bin/disjuntor.py:3252–3255,3490–3509`, `4eb886264:bin/tests/test_censo_antes_da_vaga.sh:526–543`.
+- **(d) Núcleo —** Extração e validação do ID no censo e no escritor, resolução do carimbo e seleção em `_aval_nao_conferido`. Usar a mesma identidade na dispensa, no caminho do recibo e na prova do escritor. `4eb886264:bin/disjuntor.py:3171–3200,3228–3255,3345–3353,3403–3404,3490–3509`.
+- **(e) RED —** Dois avais empatados na ordem comprovada → recibo válido só do segundo libera A, recibo só do primeiro deixa A negada pelo segundo. Um aval posterior comprovado com ID íntegro `AVAL-A-SEM-DATA` e recibo válido próprio → A passa. Dois candidatos sem ordem demonstrável, ou dois campos partidos com o mesmo prefixo → diagnóstico com as linhas, sem exigir recibos por aproximação. `4eb886264:bin/tests/test_censo_antes_da_vaga.sh:503–505,526–543`, `app/docs/PROMPTS.md:3633`.
+
+## 5. Dispensa antes do cabeçalho
+
+- **(a) Decisão — mudar para aceitar a linha literal de Ronald antes ou depois do cabeçalho.** Exigir linha fora de cerca, ID inteiro idêntico e motivo não vazio. A autoria segue o rito de publicação do `PROMPTS.md`. `app/docs/PROMPTS.md:3633`, `4eb886264:bin/disjuntor.py:3228–3251`.
+- **(b) Princípio e lei —** (4), na dúvida registra. A L-004 manda aplicar as condições literais do aval original, que fixa a forma da dispensa e não condiciona sua posição. `x_aval_2224.txt:1`, `app/docs/LEIS.md:62,68`, `app/docs/PROMPTS.md:3633`.
+- **(c) PRE-MORTEM —** Ronald publica a dispensa e o registro do cabeçalho vem depois. `j > i` barra a abertura. Aceitar por prefixo, por outro lado, deixa a dispensa de `AVAL-A` alcançar `AVAL-A-OUTRO`. `4eb886264:bin/disjuntor.py:3242–3251`.
+- **(d) Núcleo —** `_aval_sem_confere`, com a condição de posição removida e a leitura fora de cerca compartilhada com o item 3. Inverter o teste e o mutante da dispensa antecipada. `4eb886264:bin/disjuntor.py:3228–3251`, `4eb886264:bin/tests/test_censo_antes_da_vaga.sh:490–498,1455–1465`.
+- **(e) RED —** A sem recibo e a mesma dispensa literal fora de cerca → passa tanto antes quanto depois do cabeçalho. Dispensa em cerca, para outro ID ou com motivo vazio → A continua negada. `4eb886264:bin/tests/test_censo_antes_da_vaga.sh:490–498`.
+
+## 6. Veredito da conferência
+
+- **(a) Decisão — mudar para ler exclusivamente o veredito da primeira linha de `r.md`.** Manter `RESUMO: verde` e a forma compatível `RESUMO: confere` como positivos. O verificador declara divergência real na primeira linha e cita a evidência no corpo. A prova da chamada e o hash do laudo inteiro continuam sendo exigidos para o verde. `x_aval_2224.txt:1`, `.claude/skills/codex-e-agentes/SKILL.md:59`, `4eb886264:bin/disjuntor.py:3389–3431`.
+- **(b) Princípio e lei —** (2), sem falso positivo. O aval `NUCLEO-CONTRATO-1012-2224` decide a autoridade da linha própria. `CODEX-FECHA-A-VOLTA-VIVA-0303-0110` fixa essa linha no contrato de saída. `x_aval_2224.txt:1`, `.claude/skills/codex-e-agentes/SKILL.md:59`.
+- **(c) PRE-MORTEM —** Um laudo verde cita `aval não confere: <o que>` para documentar o rito. Uma busca no corpo grava `rc=1` e barra A sem divergência. `4eb886264:bin/disjuntor.py:3389–3399,3420–3431`.
+- **(d) Núcleo —** `grava_confere`, o regex de busca no corpo e o texto da orientação de `_censo_nega` para o Codex verificador. `4eb886264:bin/disjuntor.py:3171–3182,3389–3431,3557–3570`.
+- **(e) RED —** Mesmo corpo citando a frase, com prova válida → primeira linha verde grava `rc=0`, primeira linha vermelha grava `rc=1`. Preâmbulo seguido de `RESUMO: verde` → `rc=1`. Verde na primeira linha sem prova → `rc=2`, sem gravação. `4eb886264:bin/tests/test_censo_antes_da_vaga.sh:369–400`, `4eb886264:bin/disjuntor.py:3420–3431`.
+
+## 7. Anexo vivo de `logs/`
+
+- **(a) Decisão — mudar a chamada de conferência para anexar o recorte vivo da obra.** A sessão passa pelo `--anexo` existente o `PROXIMO.md`, os trechos e recibos pertinentes ao aval, com caminhos e linhas de origem, hora da coleta e identificação do HEAD. A pergunta nomeia o ID inteiro nos primeiros 240 caracteres. Um recorte entregue mas sem evidência para uma afirmação produz `[nao verificado]` naquele ponto. Se essa evidência for necessária ao veredito, a conferência registra `achado`; falha de preparação ou envio do anexo sobe à sessão. `x_aval_2224.txt:1`, `bin/codex_pergunta.sh:163–166,842–858,872–884,903–910`, `4eb886264:bin/disjuntor.py:3304–3326`.
+- **(b) Princípio e lei —** (3), conferir com o vivo anexado. O `BLOCO-1012-1942` item 2 identifica o falso `DIVERGE`, e o aval original exige conferir arquivo, método e lei contra o vivo. `x_bloco_1942.txt:1`, `x_aval_2224.txt:1`, `app/docs/PROMPTS.md:3633`.
+- **(c) PRE-MORTEM —** A cópia não contém `logs/`. O verificador declara que o `PROXIMO.md` vivo não cita o núcleo, embora a linha das 19:04 o cite. Um anexo truncado antes da evidência poderia repetir a mesma conclusão. `x_contrato_vprox_r.md:3–5`, `x_proximo_obra.md:77`, `.gitignore:53`, `bin/codex_pergunta.sh:884`.
+- **(d) Núcleo —** Corrigir a instrução de lançamento em `_censo_nega` e a condição do brief junto de `_prova_conferencia`. A entrega fica na chamada da sessão pelo wrapper existente. `4eb886264:bin/disjuntor.py:3304–3326,3557–3570`, `bin/codex_pergunta.sh:115,872–884`.
+- **(e) RED —** Cópia sem `logs/` e anexo com a linha das 19:04 → laudo cita `PROXIMO.md` e confirma a menção a `4eb886264`. Retirar só essa linha do recorte → menção fica `[nao verificado]`, sem `DIVERGE` por ausência na cópia. Verificar no insumo entregue ao Codex que o trecho e suas referências chegaram após a raspagem. `x_proximo_obra.md:77`, `bin/codex_pergunta.sh:880–884,903–910`.
+
+## 8. Anexo vivo de `app/docs`
+
+- **(a) Decisão — mudar a conferência para usar o BACKLOG, o topo e as linhas pertinentes do RELATO e o `PROMPTS.md` vivos do mesmo recorte, acompanhados do literal do aval vigente.** Localizar a obra por ID inteiro. Usar a ordem e o estado registrados no vivo e aplicar a substituição expressa no literal. A cópia continua sendo a fonte para conferir código. `x_aval_2224.txt:1`, `x_vivo_docs_logs.md:1–15`, `app/docs/PROMPTS.md:3700,3704` (vivo anexado), `app/docs/BACKLOG.md:2891` (cópia).
+- **(b) Princípio e lei —** (3), com L-010 e PARADA item 7. A fila segue a ORDEM VIVA e depois o bloco OBRAS. O aval das 22:24 manda seguir a fila normal. `app/docs/LEIS.md:68`, `.claude/skills/fila-e-dossie/SKILL.md:11–13,25–29`, `x_aval_2224.txt:1`.
+- **(c) PRE-MORTEM —** A linha local diz `ABERTA` e o topo do RELATO ainda reproduz o congelamento histórico. Tomar um desses registros como estado vigente desfaz o aval das 22:24. Casar só pelo número da linha pode pegar outra obra quando o BACKLOG cresce. `app/docs/BACKLOG.md:2891` (cópia), `x_vivo_docs_logs.md:2,15`, `x_aval_2224.txt:1`.
+- **(d) Núcleo —** O mesmo sítio de lançamento do item 7, em `_censo_nega`. A mudança é no insumo da conferência de leitura. A admissão continua a consultar o BACKLOG vivo pela sua entrada atual. `4eb886264:bin/disjuntor.py:3557–3570`, `bin/disjuntor.py:4190–4210`.
+- **(e) RED —** Cópia com `ABERTA`, BACKLOG vivo registrando `confere_2206 bloqueia 2` e literal das 22:24 → laudo encontra a obra pelo ID, cita a linha viva e adota fila normal sem a trava da comp 11. Deslocar a linha do BACKLOG vivo por uma inserção → a mesma obra e o mesmo veredito são encontrados. `app/docs/BACKLOG.md:2891` (cópia), `x_vivo_docs_logs.md:2`, `x_aval_2224.txt:1`.
+
+## B1. Falha de fonte e isolamento da fila
+
+- **(a) Decisão — mudar o retorno dos casos de fonte indisponível.** `PROMPTS.md` ilegível e Git indisponível ou ilegível geram diagnóstico distinto de «fonte lida, sem pendência». A indisponibilidade, por si, não produz negativa de aval, recibo verde ou `PAREI`. Aval pós-pouso demonstrado, selecionado e vinculado a A, sem recibo válido nem dispensa, gera `NEG_AVAL` só para A e orienta `ESPERANDO` por `logs/avais/<ID>/confere.rc`. Falha inesperada sobe como erro operacional, sem repetir a leitura na recuperação do Agent nem convertê-la em `NEG_CENSO`. Reusar os tratamentos existentes apenas para os resultados de indisponibilidade previstos. Falha de gravação do diagnóstico também sobe. `x_aval_2224.txt:1`, `4eb886264:bin/disjuntor.py:3447–3509,3557–3577`, `bin/disjuntor.py:216–224,3285–3286,3317–3333,3795–3810`.
+- **(b) Princípio e lei —** (1), só a obra para. PARADA 7b itens 1 e 3, fila 1 item 7 e L-004. LEI-AKITA 1 veda fonte substituta. `CLAUDE.md:11–13,168–176`, `.claude/skills/fila-e-dossie/SKILL.md:11–13`, `app/docs/LEIS.md:62`, `x_aval_2224.txt:1`.
+- **(c) PRE-MORTEM —** `PROMPTS.md` vira diretório ou Git falha em toda chamada. A indisponibilidade cai no tratamento genérico do brief, recusa A e B e escreve `PAREI: censo-...` em série. Na direção oposta, simular arquivo vazio perderia a evidência da falha. `4eb886264:bin/disjuntor.py:3447–3475`, `bin/disjuntor.py:324–353,3285–3286,3795–3810`.
+- **(d) Núcleo —** `_pouso_conferido`, `_aval_nao_conferido`, costura em `_censo_nega` e passagem pelo tratamento já existente nas entradas Agent e CLI. Preservar `NEG_AVAL` como motivo próprio e a gramática da espera do Stop atual. `4eb886264:bin/disjuntor.py:3203–3225,3447–3509,3557–3577`, `bin/disjuntor.py:3733,3795–3810,4205–4218`, `bin/hook_stop_fila1.py:863,910–940`.
+- **(e) RED —** Nas duas entradas, com briefs conformes e fontes legíveis → A sem recibo é negada, B sem aval exigível passa e o verificador de A pode rodar. Tornar `PROMPTS.md` ilegível e, separadamente, tornar Git ilegível com candidato vinculado → cada falha deixa diagnóstico, sem negativa causada só pela fonte e sem `PAREI` novo. Restaurar as fontes → A volta a ser negada pelo próprio ID. Injetar erro inesperado no juiz → erro visível, sem aprovação fictícia. No caso de negativa válida, a espera com produtor, PID e caminho reais é legível pelo Stop da c6 e os papéis `censo` e `leitura` continuam sendo os que provam `PAREI censo`. `4eb886264:bin/tests/test_censo_antes_da_vaga.sh:586–622,737–770,873–896`, `bin/disjuntor.py:163,3301–3314`, `bin/hook_stop_fila1.py:863,910–940`.
+
+## B2. Escrita do recibo sem falso vermelho
+
+- **(a) Decisão — remover `_NAO_CONFERE_RE` da classificação.** `--grava-confere` continua escritor único. Veredito positivo com prova válida grava atomicamente `rc=0` e SHA-256 do `r.md`. Veredito não verde grava `rc=1`. Verde sem prova retorna `rc=2` sem escrever. O leitor do censo continua exigindo o formato canônico e a correspondência com o hash corrente. `4eb886264:bin/disjuntor.py:3256–3275,3389–3444,4544–4547`.
+- **(b) Princípio e lei —** (2), autoridade da primeira linha. LEI-AKITA 7 preserva o escritor único e a trilha. O aval original exige conferência por Codex verificador. `x_aval_2224.txt:1`, `CLAUDE.md:26–28`, `app/docs/PROMPTS.md:3633`.
+- **(c) PRE-MORTEM —** Tirar a busca no corpo e retirar junto a prova do wrapper permite que um `r.md` manual grave verde. Se o leitor deixar de comparar o hash, editar o laudo depois da conferência mantém um recibo válido para conteúdo diferente. `4eb886264:bin/disjuntor.py:3256–3275,3328–3386,3420–3431`.
+- **(d) Núcleo —** `grava_confere`, seu docstring e os testes e mutantes que hoje exigem vermelho por citação. Man
+
+[truncado em 20000 de 23270 caracteres]
 
 ## 10/12 22:26 · sessao 67d178a354fb · TOLERANCIA-SEM-LEITOR · verificador · origem=Code
 
@@ -583,30 +675,4 @@ O encanamento mínimo que proponho é transportar **as datas** pelo resultado:
 
 Os dois `!` localizam os defeitos. Uma edição restrita a essas duas linhas deixaria a V3 sem o sinal de B e C sem o julgamento diário. A bateria V3 ainda espera **zero para 7 min de atraso** no F9, sob a régua antiga. A correspondência desse teste com os cinco pares e o resultado pós-cura estão [nao verificado]. `x_aval.txt:2,5`, `app/ponto/calculador/regras.py:274–294`, `app/ponto/motor_calculo_v2.py:1194–1202,1247,1332–1358,2395–2399`, `app/ponto/tests/test_o280_bateria_da_lei.py:4086–4107`.
 
-## 10/12 21:24 · sessao 50e9118ff6ea · TOLERANCIA-SEM-LEITOR · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: devolver o item (4) ao chat | onde: app/ponto/motor_calculo_v2.py:2250
-
-**DIVERGE no item (4) do aval 2120.** A cópia ainda escolhe a régua por data civil quando falta o dia do juiz. A supressão isolada de `:2250` deixa outra via civil ativa e, quando `None` chega à régua CCT, produz uma falha em vez de uma pendência. `x_aval.txt:1–2` · `app/ponto/motor_calculo_v2.py:2247–2253,2360–2365` · `app/core/regua_cct.py:318–321,401–405`
-
-1. **Repasse de `_d_a`.** Em `:2801`, `_d_a` é a chave do período aberto. O laço pula `None` e só monta os pares a partir de turnos cujo `t.data_turno` coincide com a chave. Em `:2836`, a chamada ainda omite `dia_jornada=_d_a`, embora `calcular_periodo` já aceite o argumento. `app/ponto/motor_calculo_v2.py:2795–2806,2817–2836,3018,3501,3848–3849`
-
-2. **Mecanismo existente de “não sei”.** No motor, `PeriodoCalculo.alertas` já declara **“pontualidade não julgada”** no teto temporal para turno aberto ou par nulo. É um canal existente para explicar por que os minutos ficaram zerados. Para falta do dia especificamente, `Rubricas.nao_decide` já registra a causa e remove `horas_atraso` e `horas_saida_antecipada` em `do_dia`. O caminho de `aplicar_tolerancia` ainda não usa essa sinalização. Na célula, `CelulaDia.trabalha=None` indica dúvida sobre trabalho ou folga em uma data identificada. `app/ponto/motor_calculo_v2.py:212–213,248,1244–1257,2244–2253` · `app/ponto/calculador/regras.py:672–677,963–989` · `app/escala/models.py:1696–1699`
-
-3. **Todos os chamadores de `aplicar_tolerancia` na cópia.**
-
-   | Chamador | Cobertura pelo aval 2120 |
-   |---|---|
-   | `_julgar_pontualidade`, via Comercial e 12x36 com escala | **Diverge.** Em `:2361–2362`, a régua já é escolhida com `[0]` de `_dia_do_turno_do_par`, que cai na data civil quando falta a chave. A chamada de `:2466–2467` recebe só a régua pronta. Havendo pontas alinhadas, `:2462–2464` julga com essa mesma régua sem passar por `aplicar_tolerancia`. Os dois chamadores também omitem `dia_jornada` ao entrar em `_julgar_pontualidade`. `app/ponto/motor_calculo_v2.py:1038–1040,2255,2360–2365,2461–2467,3601,3848–3859` |
-   | Zona 5 de `MotorTurnoPartido`, herdada pelo Partido Noturno | **Coberto quando o dia vem do juiz. Diverge quando vem do fallback.** Passa `dia_jornada=dia` e a régua pronta, mas o mapa publicado que alimenta os dois ainda pode receber a data civil da entrada e propagar o dia anterior por herança. `app/ponto/motor_calculo_v2.py:2661–2689,2740–2742,3009,3238–3249,3316–3324,3364–3374,3862–3869` |
-   | `pontualidade_do_dia`, via `do_dia` e `pontualidade_no_dia` | **Coberto com dia julgado.** O método emprestado recebe `dia_jornada=dia`. Sem `dia=`, `do_dia` já usa `Rubricas.nao_decide`. O fluxo mensal de `pontualidade_no_dia` exclui períodos sem chave e incrementa `Censo.sem_dia`. Nos dois fluxos, a procedência do dia preenchido depende do mapa do motor, que ainda admite fallback civil. `app/ponto/calculador/regras.py:114,276–279,963–983` · `app/ponto/calculador/alimentacao.py:275–280,627–633` · `app/ponto/calculador/periodo.py:464–467,592–613,808–813` · `app/ponto/motor_calculo_v2.py:2661,2742,3009` |
-   | Duas chamadas diretas dos testes L-084 | **Cobertas.** Ambas alimentam `_dia_turno_juiz_calc` com o dia da entrada. `app/ponto/tests/test_l084_acusa_com_dia.py:22–39` |
-   | Espião do teste avulso de 12x36 | **Diverge.** Repassa os argumentos do ramo sem dia julgado e o teste exige 40 minutos de atraso. `app/ponto/tests/test_12x36_atraso_pela_autoridade.py:41–58` · `app/ponto/motor_calculo_v2.py:2360–2362,2466–2467` |
-
-   **CCT após retirar apenas `:2250`.** Com referência, sem dia e sem régua pronta, passar `None` a `tolerancia_no_motor` faz `regua_para` levantar `TypeError` no regime CCT. O fechamento registra a falha e pula o colaborador, ou levanta `RuntimeError` encadeado com `propagar_falha=True`. Nos demais regimes, `REGUA_LEGAL` ainda permite julgar. Uma régua já fornecida pula a busca do dia e também pode produzir desconto. **Todos esses caminhos divergem quando falta dia julgado.** `app/ponto/motor_calculo_v2.py:2244–2253` · `app/ponto/tolerancia.py:24–30` · `app/core/regua_cct.py:318–321,401–411` · `app/ponto/services/fechamento.py:1529–1537`
-
-4. **Outras contradições no vivo.** `_julgar_pontualidade` usa `e.date()` para buscar os marcos e ancora os previstos de entrada e saída em datas civis, mesmo quando a seleção da régua encontra um dia julgado. A busca de tolerância auditada passa por `tolerancia_no_motor`, sem chamada a `get_default()` nesse caminho. `app/ponto/motor_calculo_v2.py:2247–2250,2291–2298,2334–2337,2360–2365,2440–2459` · `app/ponto/tolerancia.py:24–30` · `app/core/regua_cct.py:401–411`
-
-Ocorrência, impacto e visibilidade da pendência em produção [nao verificado].
-
-_11515 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11516 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
