@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 06:31** · publicado em **11/12/2026 06:36** (UTC-3)
+> Ultima resposta processada: **11/12/2026 06:42** · publicado em **11/12/2026 06:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 06:42 · sessao 1da9068b5c9e · - · - · origem=Ronald (tmux)
+
+Confirmei os dois REDs do item 4 com `PYTHONDONTWRITEBYTECODE=1 python3 -`, usando `unittest` e dublês em memória.
+
+- `intervalo_livre=False` sem janela congelada retornou **60 indenizados** em ambos os motores, contra os **0** exigidos para 07:00–19:00. `app/ponto/tests/test_tolerancia_c11.py:279`
+- A chave ausente em `limites_he_por_dia` produziu quatro falhas `KeyError not raised`, no calculador e na releitura para as chegadas 19:50 e 20:20. Os controles com limite publicado passaram nas asserções de 480 e nas faixas de HE. `app/ponto/tests/test_tolerancia_c18.py:133`
+- A publicação atual do mapa vem apenas dos períodos normais no Comercial. A leitura estrita exige cobrir também o universo de dias visitados pelos consumidores, ou publicar causa para limite ausente. `app/ponto/motor_calculo_v2.py:3710` · `app/ponto/calculador/alimentacao.py:539` · `app/ponto/calculador/periodo.py:864`
+
+## 11/12 06:40 · sessao e0bd5ccf09b4 · - · - · origem=Ronald (tmux)
+
+A grade legada pode usar `turnos_para_grade` com o mesmo início, o mesmo mapa de atas com `janela_com_pad` e o mesmo corte da carga que a grade por turno. A segunda consulta da grade por turno, feita com a ata recém-montada, alimenta o realizado e deve ser preservada. `app/escala/utils.py:1115` · `app/escala/utils.py:1637` · `app/escala/utils.py:2090` · `app/ponto/turnos.py:3224` · `app/ponto/turnos.py:3379`
+
+Calendário e exportação compartilham `grade_da_celula`. Quando a seleção mensal está ausente, esse leitor deve deixar o status ausente e conservar os status lavrados. O selo de paridade pode alimentar um turno fechado em `carga.turnos` e dois em `turnos_para_grade`, exigindo que ambas as flags publiquem as quatro marcas sem perdão. `app/colaboradores/services/calendario.py:466` · `app/folha/export.py:338` · `app/escala/services/leitor_celula.py:188` · `app/escala/services/leitor_celula.py:550` · `app/ponto/tests/test_tolerancia_c15.py:36`
+
+## 11/12 06:38 · sessao 3b4726db1254 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+Entreguei a c41 sem commit. Confirmei localmente a cura de **9 das 18 falhas**. O recorte local fechou com **239/239 testes verdes, 9 REDs reproduzidos e 7 mutantes detectados**. A mensagem de commit e a classificação das 18 falhas estão no relato. [app/r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/r.md:1) [nao verificado]
+
+Os mutantes voltam à trava de feriado com raiz opaca, recriam `CelulaDia` nas duas previsões, retiram a emissão mensal de `carimbar`, recolocam o `raise` dentro do tratamento do oráculo, suprimem a propagação no estoque ou deixam o dublê de feriado apenas em `sys.modules`. [Mutantes](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/r.md:36)
+
+As outras **9 falhas** receberam a correção nos testes para consumir a fila do ato e conferir os dois carimbos antes de ler o gravado. A execução da classe com os módulos vizinhos e a suíte inteira ficam **[nao verificado]**. O ambiente local falhou no import de `django.contrib`. [Cura nos testes](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/ponto/tests/test_folha_online_defasagem.py:117) · [Bateria pendente](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/r.md:54) [nao verificado]
 
 ## 11/12 06:31 · sessao 734b9517589f · PAR-PELO-TURNO · verificador · origem=Code
 
@@ -665,62 +687,4 @@ A mensagem fornecida referencia três métodos existentes no formato `arquivo::C
 
 **A c38 volta ao construtor pelo caminho perdido no `EIO` de preparação.** A liberação para bateria L-114, DIFF sombra da competência 11 nas empresas 2, 3 e 4 e opus final fica pendente da cura e do selo nas duas entradas. As três etapas ficam [nao verificado]. `app/ponto/management/commands/recalcular_fechamento.py:148–155,269,398` (c38) · `app/docs/LEIS.md:154` · `x_aval_0115.txt:8`
 
-## 11/12 05:32 · sessao 01898eaae7a1 · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: c47 7fdc19c87 | bloqueios curados 3/3 | RED 5 | mutantes 8 | testes locais 150 verdes/181 | proximo: Code confere os REDs, roda a suíte Django e encaminha ao Opus verificador | onde: ponto/motor_calculo_v2.py:3352
-
-- **K1:** o Partido lança **30 min de intra**. O DiaPago lê esse saldo e a dobra integrada fica em **440 min**, sobre 470 trabalhados. [Prova do K1](/home/ronald/wt-codex-par-pelo-turno-213146/app/ponto/tests/test_feriado_um_juiz_porta.py:17)
-- **Vãos e DNA:** 60 devidos com gozos de 20 + 20 deixam **20 min** no último bloco. A matriz voltou a conferir período, total mensal e calculador. Na célula sem pausa, são **720 trabalhados, zero desconto e 60 de intra nos contínuos** pelo piso vigente. [Matriz c44](/home/ronald/wt-codex-par-pelo-turno-213146/app/ponto/tests/test_par_pelo_turno_c44.py:65)
-- **12×36:** a guarda usa o dia julgado. Na prova, o trecho de 300 min fica com **280 trabalhados e 20 descontados** quando D+1 segue aberto. [Prova da guarda](/home/ronald/wt-codex-par-pelo-turno-213146/app/ponto/tests/test_par_pelo_turno_c39.py:69)
-
-Os oito mutantes falharam por asserção. Eles recolocam o veto da folga, cobram o devido por vão, exigem um único vão nos contínuos, vetam múltiplas declarações, restauram os 135 do template, passam o dia herdado à guarda ou forçam 135 separadamente no mensal e no calculador. [RED-CERTO](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:12)
-
-As **31 falhas locais** já ocorriam em `ab07de1c4` e estão nomeadas no relato. Os **97 métodos com ORM**, incluindo o K1 persistido, e a suíte Django integral ficam [nao verificado]. A mensagem de commit está no fim do [r.md](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md).
-
-## 11/12 05:32 · sessao b95f4f22c6a2 · ORACULO-E6-43-DEFEITOS · verificador · origem=Code
-
-RESUMO: bloqueia 1 | proximo: corrigir os dois escapes do selo do piso e repetir a verificacao | onde: app/ponto/tests/test_oraculo_r1_c33.py:137
-
-Verifiquei a c34 reconstruída em memória a partir da cópia c33. Os três blobs resultantes conferem com os IDs do patch. Os três testes da c34 passaram em memória com dublês nas bordas. O vínculo com o commit `136bdb26e` e a execução dos `313/313` ficam [nao verificado]. `x_diff.patch:1` · `app/ponto/tests/test_oraculo_r1_c34.py:29,44,70`
-
-1. **B1 — bloqueia.** O selo rejeitou a tabela desempacotada `ZERO, QUINZE, SESSENTA = 0, 15, 60` nos três sítios do teste e rejeitou os dois apelidos por atribuição, inclusive o que vem de `import ... as comum`. Em memória, acrescentei `PISOS = (0, 15, 60)` e uma função que devolve `PISOS[2 if minutos > 360 else 1 if minutos > 240 else 0]`. Liguei essa função ao ramo com previsto de `_piso_intrajornada` e mantive a chamada oficial no ramo sem previsto. **O selo passou com a segunda tabela em uso.** O detector só resolve inteiros avulsos e referências simples. `app/ponto/tests/test_oraculo_r1_c34.py:29,44` · `app/ponto/tests/test_oraculo_r1_c33.py:52,137,153` (c34) · `app/core/regua_cct.py:185,189` · `app/escala/models.py:17`
-
-   O próprio teste define o universo. São a régua, o comando `e6_oraculo`, os arquivos `ponto/oraculo_r1*.py` e um salto de imports locais dessas entradas, inclusive imports em funções. Contei **21 módulos**. O laço termina nas entradas e deixa dependências transitivas da consulta de fora. Injetei a tabela desempacotada em `escala.servico_jornada`, que `ponto.turnos` importa, e **o selo passou de novo**. Os leitores de `piso_intervalo_art71` em `ponto.calculador.periodo` e `ponto.calculador.regras` também ficam fora desse universo. `app/ponto/tests/test_oraculo_r1_c33.py:11,25,39` (c34) · `app/ponto/management/commands/e6_oraculo.py:265` · `app/ponto/turnos.py:848,851` · `app/ponto/calculador/periodo.py:208` · `app/ponto/calculador/regras.py:675`
-
-2. **B2 — carimbo corrigido.** Reproduzi a publicação de `560` com `R1-regra-escrita-c34` e a falha do teste ao repor o carimbo c32. A abstenção histórica foi fornecida ao teste como amostra. O comando lê `VERSAO` e grava o valor no cabeçalho textual e na coluna do CSV. A comparação do comando usa o realizado do espelho. O placar lê outro artefato, `e6_placar.json`, e exibe a última rodada sem consultar a versão. `app/ponto/oraculo_r1.py:6` (c34) · `app/ponto/tests/test_oraculo_r1_c34.py:70,81,96` · `app/ponto/management/commands/e6_oraculo.py:262,281,294,396,445` · `bin/gerar_estado.py:146,166,172`
-
-   Um CSV c32 preservado conserva seu valor e carimbo. Reusar seu caminho em `--csv` sobrescreve o arquivo. O corte exige guardar o anterior, recalcular o histórico com a versão nova e comparar dentro da mesma versão. A execução desse arquivamento e recálculo, a comparação histórica e eventual persistência do carimbo em banco ficam [nao verificado]. `app/ponto/management/commands/e6_oraculo.py:252,445` · `app/docs/PROMPTS.md:3609`
-
-3. **Proveniência de `bin/`.** O patch c33→c34 fornecido tem delta vazio em `bin/`. Calculei os seis IDs dos blobs da cópia, abaixo. A igualdade com `0cf69a849` ou main posterior e o delta histórico íntegro da obra ficam [nao verificado], pois faltam as árvores Git de referência. Divergência de blob contra main [nao verificado]. `x_diff.patch:1` · `x_stat.txt:31–36`
-
-   | Caminho na cópia | ID abreviado |
-   |---|---|
-   | `bin/disjuntor.py:2566` | `93914e9a43` |
-   | `bin/rito.py:1` | `e7857d344c` |
-   | `bin/tests/test_disjuntor.sh:38` | `98974fd9b2` |
-   | `bin/tests/test_rito.sh:1` | `74cac29997` |
-   | `bin/tests/test_verificador_grava_so_laudo.sh:1` | `7c274fb151` |
-   | `bin/tests/test_wrapper2_lista_fechada.sh:121` | `3784351c3c` |
-
-4. **Escopo.** Na c34, o único hunk de produção troca `VERSAO`. Zero hunk no motor financeiro, em `classificar_export` ou `montar_linhas_export`, zero juiz novo e zero default decisório acrescentado. No acumulado, o stat inclui régua, juiz de batida e turnos. A equivalência financeira dessas mudanças compartilhadas fica [nao verificado]. `x_diff.patch:1` · `app/ponto/oraculo_r1.py:6` · `app/folha/export.py:795,869` · `x_stat.txt:3,5,29`
-
-5. **Deleções.** Na c34, zero teste removido, expectativa funcional trocada ou skip novo. O selo troca a contagem de um leitor por listas exatas de consumidores e mantém a exigência de que a composição seja alcançada por `regua_para`. No acumulado, o stat mostra quatro linhas removidas da catraca de data. A igualdade exata entre os sítios detectados e o registro passou na cópia, assim como as duas checagens de composição e contagem da catraca de turno. O conteúdo das quatro deleções e a auditoria de todas as mudanças de testes contra `3a19d37ec` ficam [nao verificado]. `app/ponto/tests/test_oraculo_r1_c33.py:153–164` (c34) · `x_stat.txt:4,13,27` · `app/ponto/tests/test_contract_no_batida_date.py:462` · `app/core/tests/test_medida_turno_do_par.py:504,530`
-
-6. **LEI-AKITA.** A mensagem anexada tem exatamente um `padrao=Single Source of Truth`, termo do glossário. O diff protege a fonte única do piso com o selo e publica o mesmo carimbo a partir de uma constante. A proteção do piso segue incompleta pelo B1. Os três `arquivo::função` de `RED` resolvem no patch e reproduzi as falhas na base em memória. O corpo efetivo do commit e a referência `app/r.md` ficam [nao verificado]. `CLAUDE.md:59–66` · `app/docs/GLOSSARIO.md:11` · `app/ponto/tests/test_oraculo_r1_c33.py:153–164` (c34) · `app/ponto/tests/test_oraculo_r1_c34.py:29,44,70`
-
-7. **Para a bateria e o opus final.** Curar o B1 com regressões para os dois escapes e conferir a proveniência de `bin/` e as deleções acumuladas com os objetos Git. Falta a bateria L-114 pela regra, em banco de teste e com escalas canônicas. Antes do opus final, falta o DIFF sombra da competência 11 por empresa 2, 3 e 4, com tabela, CSV e `rc_sombra` da mesma rodada, totais conciliados e teto de 2.400 s. Falta também a evidência de preservação da série antiga e recálculo por versão. O instrumento tem pouso próprio depois do comboio. `app/docs/LEIS.md:131,154` · `app/docs/RELATO.md:707` · `app/docs/PROMPTS.md:3609` · `x_aval_0115.txt:7,8` · `x_aval_0245.txt:1`
-
-## 11/12 05:28 · sessao af3dcd5cd663 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-**c38 entregue na cópia.** O `EIO` no terceiro `.pendente` sobe com o caminho e causa zero `replace` e zero `unlink` no callback e na reconciliação. O erro no órfão legado também sobe antes da publicação e do descarte. A janela voltou a capturar `_sel` antes das fotos, preservando a chave no disco e na trilha. [r.md:3](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/r.md:3)
-
-**160 verdes/166.** Os seis erros foram de importação de Django no ambiente: `test_folha_online_defasagem`, `test_folha_online_defasagem_c2`, `test_feriado_guarda_c11n`, `test_guarda_10_b`, `test_o208_contador_do_recalculo` e `test_classe3_folga_100`. Zero falhas de asserção na bateria. [r.md:37](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/r.md:37)
-
-Os **3 REDs** falharam na c37 e passaram na c38. Os **6 mutantes** morreram por asserção:
-
-- M1 pulou o `stat` do pendente quando o final estava ausente. M2 e M3 voltaram a preparar cada pendente na hora da promoção, respectivamente na reconciliação e no callback. [r.md:25](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/r.md:25)
-- M4 usou `exists` para o órfão legado. M5 adiou o `stat` do órfão até depois da publicação. M6 moveu `_sel` para depois das fotos. [r.md:28](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/r.md:28)
-
-O preparo pode regravar pendentes anteriores se uma abertura posterior falhar. O RED verifica zero promoções e descartes e confere os conteúdos do cenário. A mensagem de commit está no fim do relato. Conferência do Code e verificação do opus [nao verificado]. [r.md:9](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/r.md:9) · [Mensagem de commit](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/r.md:52) [nao verificado]
-
-_11728 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11731 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
