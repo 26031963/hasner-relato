@@ -1732,6 +1732,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 06:26 colhido PAR-PELO-TURNO construtor_c49/r.rc (06:25 rc=0): c49 commitada cdcc90dfe (4/4, RED 6, mutantes 10, 175/217 locais); verif_c49 lancado
 - 06:32 colhido PAR-PELO-TURNO verif_c49/r.rc (06:31 rc=0): bloqueia 4 -- recorte com valoracao (zero gozo de vao sem marca), veredito sem pausa, 135 do template no lugar do DNA 60, placar 42 fora do verde; construtor_c50 lancado
 - 06:38 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c41/r.rc (06:38 rc=0): c41 commitada ca74f3988 (9/18 confirmadas local, 9 de teste Django a provar na inteira; RED 9, mutantes 7, 239/239 local; scripts c20 sairam de app/scripts para ponto/tests); inteira_c41 lancada
+- 06:50 AVAL-CONFERIDO-NO-CENSO-0712-1345 v8e verde (test_censo_antes_da_vaga rc=0 com 3 mutantes novos vermelhos; test_disjuntor rc=0); commitada 7712d0b82 na wt-aval-conferido-v7; opus final A+B1 (2a leitura) lancado
+- 06:51 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO inteira_c41/r.rc (06:51 rc=1): 20071 testes, failures=1 (de 18 na c40): selo BUG 80 test_contract_feriado acusa core/models.py:39 Feriado.objects (select_for_update da c41 em Feriado.save); construtor_c42 lancado para levar a trava a core.feriados sem allowlist
+- 06:52 AVAL-CONFERIDO-NO-CENSO-0712-1345 opus final A+B1 (2a leitura) APROVADO: final/laudo_a_b1.md, APROVA-DIFF guardado=ada2a4d4..., merge-tree a0ef694b; pouso_c lancado (merge 7712d0b82 + selos rapidos + deploy --sem-migrate)
+- 06:54 colhido TOLERANCIA-SEM-LEITOR construtor_c19/r.rc (06:53 rc=0): c19 commitada 5ef852250 (5/5 declarados, RED 11, mutantes 13, 92/108 locais: 18 subcasos ditos preexistentes + 13 interrompidos por ORM); verif_c19 lancado
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7030,6 +7034,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 06:51:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0cc8094e27 (427 car., na trilha privada)
 
 **11/12 06:46:53 disjuntor (NEGOU B1)** -- agente aeb698bb1a20545d6 -- Bash -- alvo sha1:2ab18f6a9e (119 car., na trilha privada)
 
