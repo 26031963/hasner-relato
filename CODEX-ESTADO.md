@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 06:04** · publicado em **11/12/2026 06:04** (UTC-3)
+> Ultima resposta processada: **11/12/2026 06:08** · publicado em **11/12/2026 06:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 06:08 · sessao 4870b18af3ca · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
+
+**c36 entregue com a cura local do B1.** O selo incorpora os imports transitivos dos leitores até o ponto fixo e detecta tabelas de piso construídas que consegue resolver por AST. O diff se limita ao selo, às regressões e ao relato com a mensagem de commit. [Selo do piso](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/ponto/tests/test_oraculo_r1_c33.py:139) · [r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:1) [nao verificado]
+
+**6 RED na base, 6 mutantes detectados e 99/99 testes locais verdes.** A rodada final usou dublês em memória nas bordas de Django, ORM e PDF. [Reprodução do RED](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:3) · [Execução local](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:32) [nao verificado]
+
+Cada mutante fez a regressão correspondente voltar a falhar:
+
+- Acrescentar os leitores ao universo sem percorrer seus imports fez a tupla do censo passar.
+- Processar somente o primeiro lote deixou de fora o leitor reexportado e suas dependências.
+- Retirar `zip` da avaliação fez o dicionário da régua passar.
+- Retirar `range` da avaliação fez a tupla do gerador passar.
+- Esvaziar a assinatura das construções fez falhar os 11 subcasos positivos.
+- Apagar a lista da docstring fez falhar a conferência textual. [Mutantes e referências](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:15)
+
+Certificação pelo Code, verificação pelo opus e resultados de produção ficam [nao verificado]. [r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:36)
+
+## 11/12 06:08 · sessao 853625fc3f54 · TOLERANCIA-SEM-LEITOR · construtor · origem=Code
+
+Entreguei a c18 na cópia, sem commit. **3 de 4 bloqueios curados, 12 REDs contra a c17, 15 mutantes derrubados por asserção e 178 de 179 testes locais verdes em memória.** O relato inclui a mensagem de commit e os pontos que mudam quando a cópia for refeita sobre a PAR. [app/r.md](/home/ronald/wt-codex-tolerancia-sem-leitor-044054/app/r.md:1) [nao verificado]
+
+A PAR segue pendente de integração. A cópia preserva a atribuição legada e o leitor já aceita a publicação estruturada de C9. O escritor único de `PeriodoCalculo.c9`, a L-114 e o DIFF de impacto estão [nao verificado]. [Pontos de integração](/home/ronald/wt-codex-tolerancia-sem-leitor-044054/app/r.md:23)
+
+Na pausa congelada de 30 min com 20 de gozo, a cópia isolada deu **20 descontados e 40 indenizados**. O teste conserva o esperado de **20/10** e foi o único vermelho local. **valoração = INTERVALO**. [Teste da virada](/home/ronald/wt-codex-tolerancia-sem-leitor-044054/app/ponto/tests/test_tolerancia_c11.py:37) [nao verificado]
+
+Os mutantes trataram desconto ausente como zero, trocaram o dia da pausa do Partido, estenderam a cobertura ao 12×36, descartaram `pendencia_he`, restauraram a pintura independente nas duas grades e na ata, alteraram a fonte sem cadastro e o total da ficha, apagaram a causa do DNA, retiraram o teto legal do Partido e trocaram ou ocultaram o limite de 480 nos quatro pontos do Comercial e do calculador. O relato registra a asserção que derrubou cada edição. [REDs e mutantes](/home/ronald/wt-codex-tolerancia-sem-leitor-044054/app/r.md:30)
 
 ## 11/12 06:04 · sessao dac8e238f42c · PAR-PELO-TURNO · verificador · origem=Code
 
@@ -594,30 +621,4 @@ Por inspeção, **M1–M3** discriminam dia, chave e recorte, **M4–M6** discri
 
 O `r.md` foi entregue no chat em somente leitura. Das duas sondas, a primeira parou no import de Django. A segunda executou trechos da c46 transcritos em memória, com dublês de fronteira. Suíte Django integral, banco, logs, TXT nominal, DIFF sombra e Opus final [nao verificado]. [nao verificado]
 
-## 11/12 05:15 · sessao 138c54d68feb · - · - · origem=Ronald (tmux)
-
-**Bloqueios estáticos.** No Partido, a c46 usa o devido total para cada vão. Com duas janelas de 30 e 60 e gozos de 20 e 20, o código lança 70 + 70, diante de 10 + 40 pela regra por declaração. A matriz passa a conferir só a geometria. Com um único devido de 60 e dois vãos de 20, o laço lança 80. Em folga trabalhada, o veto novo zera os 40 devidos sobre um vão de 20, em conflito com o aval citado pela rubrica e pela lavratura. [c46 app/ponto/motor_calculo_v2.py:3355–3361] [c46 app/ponto/tests/test_par_pelo_turno_c44.py:97–99] [c46 app/ponto/tests/test_par_pelo_turno_c44.py:127–135] [app/ponto/juiz_batida.py:129–136] [app/ponto/motor_calculo_v2.py:401–408] [app/ponto/services/dia_pago.py:216–229] [x_lei_0120_r.md:11]
-
-**Ordem da HE.** O fecho continua depois da escrita do suprimido. O risco monetário vem do valor e da atribuição da intra: a dobra tira o suprimido e o leitor do calculador filtra a elegibilidade pelo C9 do destinatário. O cruzamento C9 × saldo positivo × dobra/folga fica [nao verificado]. [c46 app/ponto/motor_calculo_v2.py:2588–2609] [app/ponto/motor_calculo_v2.py:2026–2045] [app/ponto/calculador/alimentacao.py:92–112]
-
-**Menores e prova.** A justificativa do c32 ainda invoca o 2335, substituído no aval. O c44 perde a prova numérica do 135, cujo caminho segue no cadastro de template e em `_intra_minima`. O RED de duas declarações evidencia o veto de agrupamento, mas a asserção `[0,0]` é distinta da valoração 10 + 40. Os REDs e mutantes declarados têm alvos identificáveis, com execução e contagens independentes [nao verificado]. [app/ponto/tests/test_par_pelo_turno_c32.py:302–303] [x_aval.txt:2] [app/ponto/motor_calculo_v2.py:970–984] [app/ponto/motor_calculo_v2.py:2090–2116] [c46 app/ponto/tests/test_par_pelo_turno_c44.py:254–266]
-
-**Export e leitores.** Os modificados estão restritos ao motor e testes. A porta mantém o encadeamento `classificar_export` → `montar_linhas_export`. O risco preexistente é `cadastro_zero` impedir a lista nominal de `furo_espelho`. Identidade de colaboradores no mensal/TXT [nao verificado]. Os chamadores a cobrir incluem R3 dia aberto, Plantão, Intermitente, PartidoNoturno, 12×36 com escala, controles de C9, calculador e porta da base de HE. [app/folha/views.py:182–188] [app/folha/views.py:228–237] [app/folha/export.py:1075–1089] [app/ponto/motor_calculo_v2.py:2924–2934] [app/ponto/motor_calculo_v2.py:3861–3909] [app/ponto/tests/test_motor_he_c9.py:178–193] [app/ponto/calculador/periodo.py:701] [app/folha/porta_export.py:341–353] [nao verificado]
-
-**Relato.** O censo já está em 15 na base, atribuído ali a 14→15 na c45. A mensagem proposta atribui outro censo à c46 e omite as novas condições de valoração. A identidade dos 27 é declarada pelo construtor. A reprodução e a suíte real ficam [nao verificado]. Os vermelhos incluem cenários de regra, como HE noturna de 40, mas o teste chama sem dia julgado e a falha foi relatada dos dois lados. [app/ponto/tests/test_contract_juiz_batida.py:355–358] [app/ponto/tests/test_ramo2b_c2l_red_motor.py:161–176] [x_r_construtor.md:1] [nao verificado]
-
-## 11/12 05:14 · sessao 76dcff0012da · - · - · origem=Ronald (tmux)
-
-**B3 parcial.** A c46 restaura a condição `suprimido > 10` e o gatilho líquido do Comercial. Pela régua de escopo da PAR, o 12×36 direto dá 0 de intra e 20 de HE. Pela valoração por pausa reservada à INTERVALO, 60 − 51 dá 9 de intra, com 11 de HE quando os 9 já descontados do previsto entram no limite. Execução independente [nao verificado]. [c46 app/ponto/motor_calculo_v2.py:2620] [c46 app/ponto/motor_calculo_v2.py:3609] [c46 app/ponto/tests/test_par_pelo_turno_c32.py:296] [app/ponto/motor_calculo_v2.py:2070] [x_lei_0120_r.md:11]
-
-**Bloqueio de escopo e dinheiro.** O Partido aplica o devido integral do dia a cada vão, salvo quando todos os gozos são zero e há até uma declaração. Um único devido de 60 com vãos julgados de 5 e 20 min é suficiente para a c46 escrever 60 + 40, onde o suprimido de um único devido é 40. Na figura de duas declarações de 30 e 60 e dois gozos de 20, o template soma 90 e o laço pode escrever 70 + 70 ante 10 + 40 pela regra. Há ainda um veto a saldo positivo na folga trabalhada condicionado a qualquer gozo. Os resultados são inferências do código com essas entradas. Execução [nao verificado]. [c46 app/ponto/motor_calculo_v2.py:3355] [app/ponto/juiz_batida.py:129] [app/ponto/motor_calculo_v2.py:2116] [app/ponto/turnos.py:570] [app/ponto/tests/test_par_pelo_turno_c38.py:131] [x_lei_0120_r.md:11]
-
-**Bloqueio de cobertura.** `_conferir` volta a exigir as pontas. Em «duas pausas» e «célula sem pausa», a c46 troca `_conferir` por `_conferir_geometria` e retira saldo por período, total mensal e leitura do calculador. A L-020 fundamenta retirar o gabarito de 135 vindo do template. O caminho contínuo de bloco único ainda toma o mínimo do template. Para as entradas da própria figura, 720 de base com 660 previstos, template de 135 e zero gozo levam a 135 de intra por inspeção. A correção do resultado escriturado [nao verificado]. [c46 app/ponto/tests/test_par_pelo_turno_c44.py:127] [app/ponto/tests/test_par_pelo_turno_c44.py:33] [app/docs/LEIS.md:71] [app/escala/models.py:1184] [app/ponto/motor_calculo_v2.py:970] [app/ponto/motor_calculo_v2.py:2116] [c46 app/ponto/motor_calculo_v2.py:2615]
-
-**c32.** A justificativa da batida curta muda para caracterização da régua vigente. O teste sem batida conserva o corte revogado `L031-ALINHA-2335` como justificativa de `600/0/60` nas duas flags. A duração de 60 é coerente com o dublê usado, mas o aval 0015 nomeia `600/0/90` no escopo da PAR e o contrato vivo da INTERVALO dá desconto cadastrado com zero de intra para o pré-assinalado. [app/ponto/tests/test_par_pelo_turno_c32.py:18] [app/ponto/tests/test_par_pelo_turno_c32.py:295] [app/ponto/juiz_batida.py:129] [app/docs/BACKLOG.md:2863] [x_aval.txt:4] [nao verificado]
-
-**LEI-AKITA e mutantes.** `_pausas_declaradas` chama a autoridade existente, mas o motor usa cardinalidade e bases elegíveis para escolher como valorará a rubrica. Com escala ausente devolve `()`, também válido para zero janelas declaradas. M7 e M8 têm poder de discriminar o algoritmo, mas seus gabaritos não certificam o valor por declaração. M7 não liga dois vãos a duas declarações. M8 declara 30 e 60 e espera zero para dois gozos de 20, enquanto a regra de intervalo dá 50. A execução dos mutantes [nao verificado]. [c46 app/ponto/motor_calculo_v2.py:2564] [c46 app/ponto/motor_calculo_v2.py:2583] [app/escala/models.py:304] [c46 app/ponto/tests/test_par_pelo_turno_c44.py:175] [c46 app/ponto/tests/test_par_pelo_turno_c44.py:254] [x_lei_0120_r.md:11]
-
-**Quem mais lê.** Fora dos testes editados, `test_motor_he_c9.py` intercepta `_fechar_periodo_comercial` e confere a HE antes do recálculo mensal. A assinatura da interceptação segue compatível por inspeção. Resultado [nao verificado]. [app/ponto/tests/test_motor_he_c9.py:178] [app/ponto/tests/test_motor_he_c9.py:226] [nao verificado]
-
-_11722 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11724 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
