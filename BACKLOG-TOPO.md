@@ -26,7 +26,7 @@ lista — ela e o que esta EM PE._
 | **O15** | PAUTA-DP-DIAS-EM-ABERTO | **FECHADA: esta VIVA em prod, confirmado |
 | **O16** | PORTAS-SEM-CAUSA-CONHECIDA | **FECHADA: conferido hoje, a classe DESA |
 | **O17** | TRAVA-A-VAZIA-8H | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O18** | PARADAS-NAO-SAO-PARADAS | espera aval |
+| **O18** | PARADAS-NAO-SAO-PARADAS | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O19** | BO-APP-ANDROID-ATESTADO | espera `!` |
 | **O20** | CONTRATO-VARRE-COMENTARIO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O21** | ROTULO-DO-DIA-DECIDIDO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
