@@ -1628,6 +1628,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 02:11 aval TOLERANCIA-529-1112-0215 (opcao a): TOLERANCIA segue a cura (c12), DIFF de novo no Pronto; +7 turnos_abertos emp 2 vira achado da FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO (vai no q.md da c29); guarda 09/10 RESPONDIDA (so 09, LEIS.md:158)
 - 02:11 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO verif_c28/r.rc (02:10 rc=0) bloqueia 4: sonda x atomic(durable) do consumidor + omissao de template na expectativa (1,6), via exportada perdeu recusa de motivo vazio/autoria/atomic/propagar_falha (5,8 = bloqueio 4 da PAR), delecao dos 2 testes de motivo; fechados 2,3,4 -> construtor_c29
 - 02:12 TOLERANCIA-SEM-LEITOR c11 commitada na wt 4dd0211f7 (msg.txt corrigido depois do commit: a linha 'verif_c11' do corpo e do molde, nao existe verif_c11) -> construtor_c12 (cura) lancado; FOLHA c28 commitada 652cce19f -> construtor_c29 lancado
+- 02:17 colhido ORACULO-E6-43-DEFEITOS verif_c26/r.rc (02:17 rc=0) bloqueia 6: B2 fecho/posicao, B3 intra_do_perfil sem alimentacao, B5 resposta x pausa, B7 2a pausa 540x480, teste CCT afrouxado, intervalo_cadastrado alcanca o motor (piso 0->60); fechados B1,B4,B6,B8 -> c26 commitada 42ebb02e2 (OBRA corrigida: q.md da c26 dizia PAR-PELO-TURNO, mesmo defeito do molde da c48 do INTERVALO) -> construtor_c27
+- 02:19 colhido PAR-PELO-TURNO construtor_c40/r.rc (02:18 rc=0): c40 commitada c7147f4a8 (L-115 no mapa mensal, 84/84 locais); verif_c40 lancado sobre 207387f59 (c39+c40), bloqueio 4 avisado como transferido a FOLHA
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -6926,6 +6928,14 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 02:19:42 disjuntor (NEGOU B1)** -- agente afb23d3912f3bf476 -- ToolSearch -- alvo sha1:da39a3ee5e (0 car., na trilha privada)
+
+**11/12 02:19:35 disjuntor (NEGOU B1)** -- agente afb23d3912f3bf476 -- Read -- alvo sha1:3d37eecbc7 (101 car., na trilha privada)
+
+**11/12 02:19:13 disjuntor (NEGOU B1)** -- agente afb23d3912f3bf476 -- Write -- alvo sha1:1939f5775d (83 car., na trilha privada)
+
+**11/12 02:19:04 disjuntor (NEGOU B1)** -- agente afb23d3912f3bf476 -- Bash -- alvo sha1:a742b926de (212 car., na trilha privada)
 
 **11/12 01:48:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7e7d7388e9 (486 car., na trilha privada)
 
