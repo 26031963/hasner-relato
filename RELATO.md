@@ -2046,6 +2046,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 15:14 laco (c) SAIDA verif_c10: onde muda de arquivo (c9 validacao.py:849 -> c10 materializacao.py:2525), nao dispara; construtor_c11 lancado (beco antes do total, lote conta so o que plantou, mutante excluir_pergunta_id)
 - 15:15 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c58/r.rc (15:14 rc=0): bloqueia 1 = ORM nao rodado pelo Codex; commit 390fce5f1 (padrao=Transactional Outbox), 16 mutantes; recorte_c58 enfileirado apos PAR recorte_p12. Rota (c) dos 23 selos de dois aliases (C56_DOIS_ALIASES=1 + config.settings.ci_tenants) NAO cabe no bin/suite.sh (settings fixo em ci, :896): fica [nao verificado] ate rota
 - 15:15 colhido PAR-PELO-TURNO push_auditoria/r.rc (15:13 rc=1): regua_tickets RED, E4C-F8-FILA-POS-POUSO (merge afd0dd520 de 06/12) sem linha no TICKETS; linha aberta NO AR 06/12, regua OK; push relancado (push_2.log)
+- 15:18 colhido PAR-PELO-TURNO push_auditoria/r.rc (15:15 rc=1): push 3 RED em bin/tests/test_lei_protege_sitio.sh -- range origin/main..7a4b64450 (1332 commits ja na main local) toca sitios PROTEGE de L-103/L-104/L-112/L-125/L-129 sem citar; leis lidas no LEIS.md; cura = commit vazio d94074a02 na wt da PAR citando as cinco (main intocada); push 4 lancado 15:17 (log push_3.log/r_3.rc.txt)
+- 15:18 colhido ORACULO-E6-43-DEFEITOS construtor_c50/r.rc (15:15 rc=0): bloqueia 1 onde test_oraculo_r1_c34.py:11 (c34/c35 fora do censo de escrita exigem a descoberta antiga); itens 4-5 do Contrato B em c39 (DNA 460->440, 361 min 60/60), mutantes M8-M10; ORM nao rodou; commit e335ba7d3; construtor_c51 lancado 15:18 (c34+c35 no censo, itens 1-3)
+- 15:20 colhido PAR-PELO-TURNO push_auditoria/r.rc (15:17 rc=1): push 4 mesmo RED -- o selo test_lei_protege_sitio.sh:86 mede origin/main..HEAD da arvore principal, nao o sha empurrado; cura no range que o selo mede: commit vazio 7f73a7391 na main citando L-103/L-104/L-112/L-125/L-129 (o push da main exigiria o mesmo); push 5 lancado 15:20
+- 15:20 colhido COMPETENCIA-PAGA-UM-JUIZ recorte_f8/r.rc (15:19 rc=10): candidata errors=5 de fixture (TipoEscala sem descricao em test_contract_competencia_lavrada.py:118; RetratoFolha sem lavrado_em em test_competencia_paga_f7_fila.py:114); sobreviventes M1b, M2b, M2, mx13, mx6; construtor_f9 lancado 15:20 (fixture pelo cadastro + os 5 caem; producao intocada)
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7344,6 +7348,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 15:22:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7daad76f15 (791 car., na trilha privada)
+
+**11/12 15:19:28 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d25ac68f00 (297 car., na trilha privada)
 
 **11/12 15:15:55 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:55979eb3b0 (329 car., na trilha privada)
 

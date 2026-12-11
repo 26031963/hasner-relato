@@ -1,7 +1,78 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 15:15** · publicado em **11/12/2026 15:14** (UTC-3)
+> Ultima resposta processada: **11/12/2026 15:20** · publicado em **11/12/2026 15:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 15:20 · sessao 108b41bc05b1 · PAR-PELO-TURNO · leitura · origem=Code
+
+RESUMO: achado 5 | proximo: fixar o RED de teto C9, cauda do Partido e vespera em folga | onde: app/ponto/turnos.py:1453
+
+## 1. Mapa curto
+
+- **Universo e par.** `batidas_apuraveis` exclui retratadas. `parear_turnos` ordena as marcas, usa o papel da ata quando disponível e decide as pontas, a pausa e os estados aberto e órfão. `turnos_do_colab` alimenta o pareador com vínculo, ata e DNA. A cópia entregue veio sem metadados Git. Identidade do hash [nao verificado]. `app/ponto/turnos.py:1177–1204,1864–1879,1910–1912,1956–1968,3001–3033`
+- **Dia do turno.** `_data_do_turno` é o juiz, inclusive da saída sem entrada. `_vespera` fornece os marcos e `_mk` grava a resposta em `Turno.data_turno`. O DNA é congelado por `montar_dna`. Se o mapa inteiro for vazio, a cópia volta aos marcos do template. `app/ponto/turnos.py:292–325,1283–1290` · `app/ponto/management/commands/gerar_celulas.py:73–109`
+- **Motor.** `_turnos_do_juiz` lê a geometria via `turnos_de_batidas` e `_dia_do_turno` projeta o dia por instante. `turnos_via_autoridade` chama o mesmo pareador com parâmetros de classe e pode receber papéis da ata. `MotorBase.calcular_mes` monta os períodos, ainda aplica data civil e herança em caminhos próprios, recorta a competência e publica `resultado.dia_da_jornada`. `app/ponto/motor_calculo_v2.py:501–559,970–998,2594–2609,2629–2638,2659–2716,3011`
+- **Fechamento e lavra.** `apurar_por_fatia` filtra o lote e chama o motor por vigência. `recalcular_fechamento_mes` lê o resultado e passa períodos, rubricas e mapa a `dia_pago.lavrar`. `_dia_de` lê o mapa e ainda usa a data da entrada quando falta a chave. `lavrar` agrega e grava `DiaPago`. `app/ponto/services/fechamento.py:252–256,397–418,1187–1208,1424–1441` · `app/ponto/services/dia_pago.py:126–132,197–210,372–395`
+
+| Guarda | Sítio e proteção | Voltas documentadas |
+|---|---|---|
+| **Envelope de 26 h** | Limite físico de fecho preservado no V6. Acima dele, a saída fica órfã e a entrada aberta. `app/ponto/turnos.py:389–390,1437–1463` · `app/docs/PROMPTS.md:2852` | p1 discutiu fecho posicional e prova da virada. Bloqueio autônomo do limite de 26 h [nao verificado]. `x_verif_p1_r.md:1` |
+| **Teto do dia** | Bordas previstas +4 h. A cópia separa e carimba o par que cabia nas 26 h. O V6 manda fechar e sinalizar C9. A L-084 afasta o teto quando as duas pontas estão longe. `app/ponto/turnos.py:73–89,1437–1463` · `app/docs/PROMPTS.md:2852` | p1–p2, escolha do par, DNA parcial e Plantão. p3 relata resolução dessas figuras. p7 achou negativo de igualdade no marco ainda sem prova. `x_verif_p1_r.md:1` · `x_verif_p2_r.md:1` · `x_verif_p3_r.md:7–9` · `x_verif_p7_r.md:7` |
+| **`len(mi)>2` e separador por classe** | Segundo intervalo mantém o template porque o mapa DNA lido ali tem quatro posições. O outro caminho passa os separadores Base 3 h, Partido 0 e Plantão 8 h. `app/ponto/motor_calculo_v2.py:519–529,552–555,975–985,3171–3173,3805–3806` · `app/ponto/turnos.py:1942–1967` | p2 bloqueou por DNA parcial e Plantão de **1.080 → 0 min**. p3 relata resolução. Um bloqueio específico de `len(mi)>2` [nao verificado]. `x_verif_p2_r.md:1` · `x_verif_p3_r.md:7–9` |
+| **`preservar_cauda`** | Na cópia, a guarda equivalente exige `com_base_da_he`, flag da classe e travessia. Conserva trabalho/noturno e mede a base até o marco. Partido chama sem a opção. `app/ponto/motor_calculo_v2.py:1935–1973,3195–3208` | p5 bloqueou D1 **0 × 11**. p7 e laço p9 bloquearam a travessia **240 × 283**. p12 relata mutante e prova em memória na candidata. `x_verif_p5_r.md:10` · `x_verif_p7_r.md:5` · `x_laco_p9_r.md:1–5` · `x_r_construtor_p12.md:15–24` |
+| **Janela de HE** | `janela_he` recorta pontas e desconta a extra declarada da sobra. O motor lê marco, empresa e decisão. A cópia ainda transforma falhas de leitura em janela ausente ou consulta indisponível. `app/ponto/janela_he.py:85–138,150–200` · `app/ponto/motor_calculo_v2.py:1544–1595,1715–1737` | p1–p3, p5 e p7 bloquearam por base/banco, autorização, falha silenciosa ou desacordo de leitores. `x_verif_p1_r.md:1` · `x_verif_p2_r.md:1` · `x_verif_p3_r.md:1` · `x_verif_p5_r.md:8–9` · `x_verif_p7_r.md:4–7` |
+| **Intra mínima** | `_intra_minima` combina previsto, cadastro e piso. A cópia escreve o déficit nos motores. O comboio condiciona indenização à flag e reserva a valoração à INTERVALO. `app/ponto/motor_calculo_v2.py:2058–2084,3075–3092,3274–3293,3533–3549` · `x_aval_2130.txt:1` | p1–p3, p5 e p7 bloquearam por perda ou reescrita da intra, valor com flag falsa ou dia incorreto na consulta. `x_verif_p1_r.md:1` · `x_verif_p3_r.md:1` · `x_verif_p5_r.md:7` · `x_verif_p7_r.md:3` |
+| **C9** | A cópia publica a **separação** em `pares_separados_pelo_teto`. O contrato pede o par fechado sinalizado pelo juiz e um escritor de `PeriodoCalculo.c9`, com HE automática zero no C9 retido. `app/ponto/turnos.py:172–219,1453–1463` · `app/docs/PROMPTS.md:2852,3618,3658,3667` · `x_aval_2130.txt:1` | p1–p2, origem, perda do par e destino; p3/p5/p7, efeitos em HE, feriado, intra e leitores. A atribuição descrita nos laudos é da tentativa. `x_verif_p1_r.md:1` · `x_verif_p2_r.md:1` · `x_verif_p3_r.md:1` · `x_verif_p5_r.md:7–9` · `x_verif_p7_r.md:3–7` |
+| **Selos SHA e tripwires** | Os dois SHA dos corpos Partido conferem na cópia. Protegem os bytes. Os tripwires protegem o universo sem retratadas e registram os sítios de projeção civil. `app/ponto/tests/test_ramo2b_c2u_escopo.py:72–79` · `app/ponto/tests/test_tripwire_b5j_universo_de_apuracao.py:194–219` · `app/ponto/tests/test_tripwire_bocais_apuracao.py:6–36` · `app/ponto/tests/test_contract_no_batida_date.py:466–485` | SHA apontado em p1, voltando como item de certificação no laço p9 e em p11/p12. Retratada bloqueou p1 e foi dada por resolvida em p2. Uma quebra nominal de tripwire [nao verificado]. `x_verif_p1_r.md:1` · `x_verif_p2_r.md:1` · `x_laco_p9_r.md:38–42` · `x_decisao_p11_r.md:19` · `x_r_construtor_p12.md:1–7` |
+
+- **Volume e rubricas.** O alcance funcional inclui Comercial, contínuo noturno, 12×36, Partido, Partido Noturno, Plantão e Intermitente. Os separadores e as exceções de cauda e feriado continuam por classe e ciclo. Podem mudar trabalhado, noturno legal, HE50/100 e seus recortes noturnos, dobra de feriado, folga trabalhada, atraso/antecipada, falta e DSR quando o dia muda. A PAR entrega a geometria da pausa. A valoração de devido, desconto e indenização fica na INTERVALO. O banco semanal sem C9 é controle do corte. `app/ponto/motor_calculo_v2.py:1950–1958,2864–2907,3805–3885,3939–3996` · `app/ponto/services/dia_pago.py:197–210,249–283,380–386` · `app/docs/PROMPTS.md:2852,3667` · `x_laco_p7_r.md:9–12`
+- **Contagem.** Vínculos distintos por classe e ciclo, dias afetados e delta por rubrica [nao verificado]. Para medir o recorte do teto, `teto_na_lista.medir` já retorna vínculo, template e dia. Para medir toda a PAR, a unidade é vínculo vigente × dia julgado, agrupada pela classe de `get_motor_cct` e pelo ciclo, com antes/depois por rubrica via `apurar_por_fatia` na sombra. Bloqueios específicos das voltas sem laudo correspondente [nao verificado]. `app/ponto/services/teto_na_lista.py:41–99` · `app/core/regua_cct.py:428` · `app/escala/alimentacao.py:240` · `app/ponto/services/fechamento.py:167,397–420` · `app/docs/LEIS.md:154` · `x_aval_1515.txt:1`
+
+## 2. Matriz pela lei viva
+
+Figuras de teste escolhidas para esta leitura. **D** é o dia previsto, `+1` é o seguinte. Salvo indicação, CLT, régua de excedente por relógio, janela ativa com piso zero, sem autorização, sem feriado e DNA com os marcos indicados. **T** = trabalhado, **N** = noturno relógio/legal, **I** = devido/indenizado, **F/A** = falta/atraso. Tudo em minutos. **Aberto** indica que a regra manda publicar a pendência sem fechar o total do dia. A coluna de lei fundamenta os números. `CLAUDE.md:39–49` · `app/docs/LEIS.md:71,79–83,110–118,136` · `app/docs/CORTES.md:429,529`
+
+| Nº e tipo | Cadastro, marcos e DNA | Batidas locais | Dia | Rubricas esperadas | Lei |
+|---|---|---|---|---|---|
+| 1. Diurno simples | Comercial 5×2, `08–12` | `08E 12S` | D | T **240**, HE50/100 **0/0**, N **0/0**, I **0/0**, F/A **0/0** | CLT art. 71, piso até 4 h registrado em `app/escala/models.py:6–21` · L-085/088/097 `app/docs/LEIS.md:110,115,117` |
+| 2. Noturno que cruza | Contínuo 6×1, `22–02` | `22E +1 02S` | D | T **240**, HE **0/0**, N **240 / 1920÷7**, I **0/0**, F/A **0/0** | CLT art. 73 §§1º–2º, L-035 `app/docs/LEIS.md:83` · CLT art. 71 `app/escala/models.py:6–21` · L-085/088/097 `app/docs/LEIS.md:110,115,117` |
+| 3. Partido diurno | Partido 6×1, `08–19`, vão `12–15` | `08E 12S 15E 19S` | D, dois blocos | T **480**, HE **0/0**, N **0/0**, I **180/0**, F/A **0/0** | L-031/032/085/088/091/097 `app/docs/LEIS.md:79–80,110,115,117,124` · V6 `app/docs/PROMPTS.md:2852` |
+| 4. Partido noturno | Partido 6×1, `19–07`, vão `00–03`, previsto compensado **540** | `19E +1 00S 03E 07S` | D, dois blocos | T **540**, HE **0/0**, N **360 / 2880÷7**, I **180/0**, F/A **0/0** | L-031/032/035/085/088/097 `app/docs/LEIS.md:79–83,110,115,117` · V6 `app/docs/PROMPTS.md:2852` |
+| 5. 12×36 | CLT, `19–07`, pausa `01–02`, plantão previsto | `19E +1 01S 02E 07S` | D | T **660**, HE **0/0**, N **360 / 2880÷7**, I **60/0**, F/A **0/0** | CLT arts. 59-A, 71 e 73, L-031/032/035/085/088/097 `app/docs/LEIS.md:79–83,110,115,117` |
+| 6. Saída órfã, véspera de trabalho | 12×36, D−1 `18–06`, DNA com marcos, sem outra marca | D `06:00:29 S` | **D−1**, dentro do envelope da véspera | **Aberto**, nenhum par fechado. T, HE, N, I e F/A sem total de dia | L-020/085/088 `app/docs/LEIS.md:71,110,117` · corte da órfã `app/docs/PROMPTS.md:1492` · O195 ramo B `app/ponto/turnos.py:288–305` |
+| 7. Saída órfã, véspera de folga | 12×36, D−1 folga sem marcos. Controle A com DNA de D. Controle B com ambas as células em folga e mapa vazio | D `06:00:29 S` | **D** nos dois controles | **Aberto**, nenhum par fechado. T, HE, N, I e F/A sem total de dia | L-020/085/088 `app/docs/LEIS.md:71,110,117` · cortes do dia e da órfã `app/docs/CORTES.md:665` · `app/docs/PROMPTS.md:1492` |
+| 8. Par <1 min | Comercial, `08–12` | `08:00:00 E 08:00:30 S` | D | **0** min creditáveis desse par. Dia **aberto**, sem totais de rubrica | O316, B13/B14 `app/docs/PROMPTS.md:1259` · L-088 `app/docs/LEIS.md:110` |
+| 9. Par em feriado | Comercial 6×1, escala certa, template `07–15`, folga causada pelo feriado, DNA sem marcos, consulta vazia confirmada | `07E 11S` | D | T **240**, HE50 **0**, HE100 **240 de feriado**, N **0/0**, I **0/0**, F/A **0/0** | CLT art. 71 `app/escala/models.py:6–21` · L-085/086/088/093/097 `app/docs/LEIS.md:110–118` · BO-B(3) `app/docs/PROMPTS.md:1370` |
+| 10. Partido atravessa o marco | Cadastro do caso 4 | `19E +1 00S 03E 07:43S` | D, dois blocos | T **583** = 300+283, HE **0/0**, N **403 / 3224÷7**, I **180/0**, F/A **0/0**. Base **240** no segundo bloco, **43** pendentes | L-031/032/035/085/088/097(b) `app/docs/LEIS.md:79–83,110,115,117` · corte da cauda `app/docs/PROMPTS.md:2869,3667` |
+| 11. Extra declarada | Comercial `08–17`, pausa `12–13`, DNA declara **60 depois**, previsto **480** | `08E 12S 13E 18S` | D | T **540**, HE **60/0**, N **0/0**, I **60/0**, F/A **0/0** | O146, extra autorizada pela escala `app/docs/PROMPTS.md:1103` · CLT art. 59 §1º · L-031/032/085/088/097 `app/docs/LEIS.md:79–80,110,115,117` |
+| 12. Intervalo abaixo do mínimo | Comercial `08–16:30`, cadastro e pausa batida `12–12:30`. Controle com cada valor da flag | `08E 12S 12:30E 16:30S` | D | T **480**, HE **0/0**, N **0/0**, I **60/0** com flag falsa ou **60/30** com verdadeira, F/A **0/0**. Pendência DP pelo cadastro | CLT art. 71 e L-031/032/085/088 `app/escala/models.py:6–21` · `app/docs/LEIS.md:79–80,110,117` · `x_aval_2130.txt:1` · corte 0912 transcrito em `x_laco_p5_r.md:10` |
+| 13. Tolerância art. 58 §1º | Comercial `08–12`, tolerância legal **5 por marca/10 no dia** | `08:09E 12S` | D | T **231**, HE **0/0**, N **0/0**, I **0/0**, F/A **0/9** | CLT art. 58 §1º `app/docs/CORTES.md:529` · L-088/093 `app/docs/LEIS.md:110–111` |
+| 14. Acima do teto diário, dentro de 26 h | Contínuo noturno 6×1, `20–00`, previsto **240**, sem pausa batida, flag falsa | `20E +1 05S` | **D**, par fechado | T **540**, HE **0/0**, N **420/480**, I **60/0**, F/A **0/0**. C9 **540/480**, cauda de **300** para conferência | V6 e cauda `app/docs/PROMPTS.md:2852,3667` · CLT arts. 71 e 73, L-031/035/085/088/097 `app/escala/models.py:6–21` · `app/docs/LEIS.md:79,83,110,115,117` |
+| 15. Déficit com dois vãos | Comercial `08–16:30`, DNA com pausas `12–12:30` e `14–14:30`, flag verdadeira | `08E 12S 12:15E 14S 14:15E 16:30S` | D | T **480**, HE do dia **0/0**, N **0/0**, I do dia **60/30**, F/A **0/0**. **LACUNA: qual período recebe o déficit quando a atribuição altera HE ou dobra por período** | CLT art. 71, L-031/032/085/088 `app/escala/models.py:6–21` · `app/docs/LEIS.md:79–80,110,117` · `app/docs/CORTES.md:424` · `x_laco_p7_r.md:10–12` |
+
+**Resultado na cópia.** As sondas executaram o pareador e o motor em memória, com cadastro, fuso e consultas alimentados por dublês. A execução em Django, a persistência e a produção seguem [nao verificado]. `app/ponto/motor_calculo_v2.py:2518–2555,2594–2609` · `app/ponto/services/dia_pago.py:391–395`
+
+| Nº | Main hoje e comparação |
+|---|---|
+| 1 | **BATE.** `MotorComercial.calcular_mes`, D, **240**, demais rubricas medidas zero. `app/ponto/motor_calculo_v2.py:3500–3555,3602–3618` |
+| 2 | **BATE.** `Motor12x36ComEscala.calcular_periodo` pelo mensal, D, **240**, N **240 / 274,285714** e HE zero. O ciclo da figura é 6×1. `app/ponto/motor_calculo_v2.py:3044–3098,3845–3856,3959–3960` |
+| 3 | **BATE.** `MotorTurnoPartido.calcular_mes`, **240+240** em D, HE e indenização zero. O devido de **180** sai da régua de intervalo, sem rubrica própria de devido na linha. `app/ponto/motor_calculo_v2.py:2058–2084,3211–3220,3250–3293` · `app/ponto/services/dia_pago.py:34–46` |
+| 4 | **BATE.** `MotorTurnoPartidoNoturno` herda o mensal do Partido. **300+240** em D, N **360 / 411,428571**, HE e indenização zero. `app/ponto/motor_calculo_v2.py:3211–3220,3241–3293,3859–3866` |
+| 5 | **BATE.** `Motor12x36ComEscala` publica **660**, **60** descontados, N **360 / 411,428571**, HE e indenização zero, em D. `app/ponto/motor_calculo_v2.py:3053–3098,3845–3856` |
+| 6 | **BATE** no dia e na geometria. `parear_turnos` publica órfã em **D−1** e `periodos_de_turnos` só leva anomalia. Falta e retenção no fechamento [nao verificado]. `app/ponto/turnos.py:292–305,1500–1504` · `app/ponto/adaptador_motor.py:60–70` |
+| 7 | **BATE** com mapa não vazio sem a véspera. **DIVERGE** com mapa vazio: **D−1 em vez de D**. O carregador também reduz `{}` a `None`. Nenhum par fecha. `app/ponto/turnos.py:1283–1290,1500–1504,3230–3237` |
+| 8 | **BATE** no par. `parear_turnos` publica uma entrada aberta e uma órfã, **0 par fechado**. Fechamento do dia [nao verificado]. `app/ponto/turnos.py:124–138,1488–1504` |
+| 9 | **BATE** nos minutos do par com certeza e consulta vazia alimentadas. O mensal conserva **240** e a classificação da folga-feriado leva **240** à dobra. A asserção escrita da lavra cobra **4 h** na rubrica de feriado. Execução ORM [nao verificado]. `app/ponto/motor_calculo_v2.py:1637–1654` · `app/ponto/calculador/regras.py:424–450` · `app/ponto/services/dia_pago.py:261–274` · `app/ponto/tests/test_feriado_um_juiz_porta.py:601–607` |
+| 10 | **DIVERGE.** `MotorTurnoPartidoNoturno` publica **540 em vez de 583**, N **360/411,428571 em vez de 403/460,571429**. No segundo bloco são **240 em vez de 283**, com **43 fora da janela** e base implícita de 240. HE continua zero. `app/ponto/motor_calculo_v2.py:1944–1973,3195–3208,3859–3866` |
+| 11 | **BATE.** `MotorComercial.calcular_mes` publica **540**, HE **60/0**, desconto **60** e indenização zero. `app/ponto/janela_he.py:191–200` · `app/ponto/motor_calculo_v2.py:3509–3555,3697–3716` |
+| 12 | **DIVERGE** com flag falsa: `MotorComercial.calcular_periodo` escreve **30 em vez de 0**. Com flag verdadeira, escreve os **30** esperados. T **480** nos dois. Pendência DP [nao verificado]. `app/ponto/motor_calculo_v2.py:925–937,3530–3551` |
+| 13 | **DIVERGE.** T **231**, atraso **0 em vez de 9**. `aplicar_tolerancia` só lança atraso acima da constante atual de **10** por marcação. `app/ponto/motor_calculo_v2.py:58–61,2259–2263,2468–2476,3592–3600` |
+| 14 | **DIVERGE.** `parear_turnos` separa a entrada em D da saída órfã em D+1. O mensal entrega período aberto de **0 em vez de 540** e **nenhum par fechado sinalizado**. `app/ponto/turnos.py:1437–1463` · `app/ponto/adaptador_motor.py:60–73` · `app/ponto/motor_calculo_v2.py:3044–3049` |
+| 15 | **[nao verificado]** pela porta mensal com duplo intervalo. A cópia escolhe o template no guarda de segundo intervalo, e a dobra consome o suprimido por período. `app/ponto/motor_calculo_v2.py:975–985,774–812,1994–2015` |
+
+**DIVERGE** — **7** dia da órfã com mapa vazio, **10** trabalho e noturno da cauda, **12** intra com flag falsa, **13** atraso e **14** fecho e C9. **LACUNA** — **15**, período destinatário do déficit quando a escolha muda HE ou dobra por período. `app/ponto/turnos.py:1283–1290,1453–1463` · `app/ponto/motor_calculo_v2.py:2259–2263,3195–3208,3538–3549` · `x_laco_p7_r.md:10–12`
+
+**RED da próxima PAR** — **6/7** juntos, cobrindo véspera prevista, folga com mapa não vazio e mapa vazio. **10** junto de D1, que deve publicar **11 trabalhados, base zero e 11 pendentes**. **14** com negativos de teto exato, acima de 26 h e saída retratada. Usar o RED7 de 05/11 como controle de integração: com DNA válido em D, a sonda da cópia entregou **295+746 = 1.041 min** ao mapa, com HE zero. Com mapa vazio, entregou **746**. A sonda também devolveu **60 de intra** no plantão sem pausa batida, o mesmo defeito de flag do caso 12. Manter **12/15** na INTERVALO e **13** na TOLERÂNCIA. `app/ponto/tests/test_ramo2b_turno_que_cruza.py:113–121,291–302` · `app/ponto/turnos.py:1283–1290,1453–1463,3020–3026` · `app/ponto/motor_calculo_v2.py:2713–2716,3075–3092` · `x_laco_p5_r.md:27–37` · `x_aval_0740.txt:1` · `x_aval_2130.txt:1`
 
 ## 11/12 15:15 · sessao 32c07c54991c · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
 
@@ -546,286 +617,4 @@ Na sonda em memória, com plantio e sucesso do par simulados, a c9 entregou **0*
 
 A decisão anterior segue delimitando a fatia do carimbo D2. O fechamento da obra completa segue com D1, leitores D2, D3 e vigia esperado em **0**. Para D3, vale a dependência do juiz de pagamento e o destino do corte para o DP. Aceite em produção de `#51467` e `#56641` e valor atual do vigia [nao verificado]. **Perguntas de lei: 0.** (`x_decisao_0957_r.md:5` · `app/docs/BACKLOG.md:2504` · `app/docs/BACKLOG.md:2581` · `app/docs/CORTES.md:581` · `app/docs/CORTES.md:598` · `app/docs/LEIS.md:138`)
 
-## 11/12 14:51 · sessao 38a3812a898d · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: rodar o recorte com Django e ORM de teste | onde: app/ponto/tests/test_oraculo_r1_c39.py:13
-
-O diff da c49 contém apenas [test_oraculo_r1_c36.py](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/ponto/tests/test_oraculo_r1_c36.py:17). A c36 usa o mesmo resolvedor estático da c48. Agora confere a inicialização transitiva a partir da entrada, a origem da publicação opaca e o ponto de delegação assíncrona. O controle com callback neutro exige inventário vazio. A asserção da fronteira `NAO VARRE` continua ativa. `juizes novos=0`. `app/ponto/tests/test_oraculo_r1_c37.py:23` · `app/ponto/tests/test_oraculo_r1_c36.py:17` · `app/ponto/tests/test_oraculo_r1_c36.py:26` · `app/ponto/tests/test_oraculo_r1_c36.py:44` · `app/ponto/tests/test_oraculo_r1_c36.py:57`
-
-Retirei o caso que esperava duas contagens pela execução repetida de uma única expressão. A unidade do censo estático é a expressão no fonte. A c38 exige multiplicidade 2 quando duas expressões compartilham a mesma linha. Na base `b4ba79e3ea600f65e17741a02d7d4943c035e475`, reproduzi os três REDs da c36, todos com `AssertionError not raised`. `app/ponto/tests/test_oraculo_r1_c36.py:26`, `:37` e `:53` na base · `app/ponto/tests/test_oraculo_r1_c33.py:305` · `app/ponto/tests/test_oraculo_r1_c38.py:173`
-
-## Execução local
-
-- **30 testes passaram** em `python3 -B -m unittest` com Python 3.12.3 e `PYTHONDONTWRITEBYTECODE=1`. O recorte incluiu o inventário da cópia, os selos estáticos c34–c38 e os quatro testes de independência. O inventário conferiu 11 chamadas do piso em sete sítios e três chamadores da composição. `app/ponto/tests/test_oraculo_r1_c33.py:24` · `app/ponto/tests/test_oraculo_r1_c33.py:486` · `app/ponto/tests/test_oraculo_r1_c34.py:15` · `app/ponto/tests/test_oraculo_r1_c35.py:8` · `app/ponto/tests/test_oraculo_r1_c36.py:16` · `app/ponto/tests/test_oraculo_r1_c37.py:46` · `app/ponto/tests/test_oraculo_r1_c38.py:77` · `app/ponto/tests/test_oraculo_r1_independencia.py:180`
-- **18 testes adicionais passaram em sondas em memória**, com dublês das interfaces de Django. Foram a ocupação posicional da c33, o CSV da c34, os 14 da bateria e os dois testes de `argv`. A execução direta esbarrou em `django.utils` e `django.db`. `app/ponto/tests/test_oraculo_r1_c33.py:466` · `app/ponto/tests/test_oraculo_r1_c34.py:43` · `app/ponto/tests/test_oraculo_r1_bateria.py:41` · `app/ponto/turnos.py:39` · `app/core/tests/test_ambiente_do_run.py:62`
-- **Pendem os 10 testes da c39 e o recibo de ambiente com PostgreSQL.** O carregamento direto de ambos os módulos parou com `ModuleNotFoundError: No module named 'django.db'`. A contagem efetiva, os skips e o resultado do recorte com Django e ORM ficam [nao verificado]. `app/ponto/tests/test_oraculo_r1_c39.py:13` · `app/core/tests/test_ambiente_do_run.py:26` · `app/core/tests/test_ambiente_do_run.py:44`
-
-## RED-CERTO da c36
-
-Cada alteração abaixo foi aplicada isoladamente em memória. Os caminhos `segundo.py`, `primeiro.py` e `leitor.py` são nomes das fontes da fixture. `app/ponto/tests/test_oraculo_r1_c36.py:17`
-
-```text
-T1 — Ignorar os imports simples em importar, iterando sobre () em vez de no.names.
-app/ponto/tests/test_oraculo_r1_c33.py:177 · app/ponto/tests/test_oraculo_r1_c36.py:24
-Inventário em segundo.py:2 <module>, esperado 1, observado 0.
-
-T2 — Passar todos os módulos da fixture a contar em _censo_fontes.
-app/ponto/tests/test_oraculo_r1_c33.py:426 · app/ponto/tests/test_oraculo_r1_c36.py:24
-Inventário em fora_da_entrada.py:2 <module>, esperado 0, observado 1.
-
-P1 — Diagnosticar a publicação opaca no consumidor, usando self.origem(escopo, no).
-app/ponto/tests/test_oraculo_r1_c33.py:308 · app/ponto/tests/test_oraculo_r1_c36.py:27
-assertRaisesRegex esperava "publicação opaca: segundo.py:2",
-observou "publicação opaca: primeiro.py:2".
-
-O1 — Suprimir a rejeição do alvo opaco em chamar.
-app/ponto/tests/test_oraculo_r1_c33.py:308 · app/ponto/tests/test_oraculo_r1_c36.py:27
-assertRaisesRegex esperava "publicação opaca: segundo.py:2",
-observou "AssertionError not raised".
-
-COMP — Excluir _REGUA do reconhecimento de _Autoridade em bloco.
-app/ponto/tests/test_oraculo_r1_c33.py:353 · app/ponto/tests/test_oraculo_r1_c36.py:35
-Inventário em core/regua_cct.py:2 <module>, esperado 1, observado 0.
-
-A1 — Retirar asyncio.to_thread de _DELEGADORES.
-D1 — Substituir a condição de opacidade em contar por False.
-app/ponto/tests/test_oraculo_r1_c33.py:41 e :421 · app/ponto/tests/test_oraculo_r1_c36.py:51
-Cada mutante deu "AssertionError not raised" onde assertRaisesRegex
-esperava "delegação assíncrona opaca: leitor.py:6".
-
-A2 — Usar callback.origem no diagnóstico em contar.
-app/ponto/tests/test_oraculo_r1_c33.py:422 · app/ponto/tests/test_oraculo_r1_c36.py:51
-assertRaisesRegex esperava "delegação assíncrona opaca: leitor.py:6",
-observou "delegação assíncrona opaca: leitor.py:5".
-
-D2 — Substituir a condição de opacidade em contar por True.
-app/ponto/tests/test_oraculo_r1_c33.py:421 · app/ponto/tests/test_oraculo_r1_c36.py:53
-Controle neutro esperava inventário vazio, recebeu
-"delegação assíncrona opaca: leitor.py:6" antes de conferir o inventário.
-
-DOC — Remover "publicação por execução" da docstring da c33.
-app/ponto/tests/test_oraculo_r1_c33.py:3 · app/ponto/tests/test_oraculo_r1_c36.py:58
-assertEqual esperava os seis limites, observou a lista sem esse item.
-```
-
-## Mutantes do contrato
-
-Reexecutei os mutantes estáticos da c48, um por vez em memória. As referências indicam os testes que registraram os REDs. `app/ponto/tests/test_oraculo_r1_c33.py:453` · `app/ponto/tests/test_oraculo_r1_c38.py:77`
-
-```text
-D1 — Desligar a checagem de delegação em contar.
-app/ponto/tests/test_oraculo_r1_c38.py:83 e :110
-assertRaisesRegex, origem esperada leitor.py:13 nos dois finalizadores
-e entrada.py:5 no callback embrulhado → AssertionError not raised nos três.
-
-D2 — Reprovar toda delegação em contar.
-app/ponto/tests/test_oraculo_r1_c38.py:102 e :107
-Inventário esperado de uma chamada nos dois alvos resolvidos e zero no neutro
-→ rejeição em entrada.py:5 nos dois alvos e leitor.py:12 no neutro.
-
-U1 — Mover todos os imports para o início de cada bloco.
-app/ponto/tests/test_oraculo_r1_c38.py:160 e :204
-Inventário da reimportação posterior, leitor.py:2 no módulo e :3 na função, 1 → 0.
-assertRaisesRegex, publicação opaca em ponte.py:3 → AssertionError not raised nos dois.
-
-U2 — Ignorar o import do neutro.
-app/ponto/tests/test_oraculo_r1_c38.py:160 e :207
-Inventário da reimportação anterior, leitor.py:3 no módulo e :4 na função, 0 → 1.
-Controle da ponte anterior, inventário vazio → publicação opaca em ponte.py:3 nos dois.
-
-I1 — Devolver _AUSENTE para índice literal em resolver.
-app/ponto/tests/test_oraculo_r1_c38.py:167
-Inventário em leitor.py:2, índices 0 e -1, 1 → 0.
-
-I2 — Excluir aliases de módulo dos nomes públicos em estrela.
-app/ponto/tests/test_oraculo_r1_c38.py:167
-Inventário em leitor.py:2, atributo direto e índices 0 e -1, 1 → 0.
-
-I3 — Transformar a sequência literal importada em _Opaco.
-app/ponto/tests/test_oraculo_r1_c38.py:122
-Inventário esperado de uma chamada em leitor.py:2 nas quatro formas de __all__
-→ publicação opaca em ponte.py:2 em todas.
-
-I4 — Reprovar estrela de módulo externo.
-app/ponto/tests/test_oraculo_r1_c38.py:137
-Inventário vazio esperado → estrela externa: externo.
-
-I5 — Suprimir a gravação no atributo de módulo em gravar.
-app/ponto/tests/test_oraculo_r1_c38.py:181
-A chamada capturada em leitor.py:6 permaneceu 1. A de leitor.py:7 foi de 0 → 1.
-
-O1 — Suprimir a rejeição do alvo opaco em chamar.
-app/ponto/tests/test_oraculo_r1_c38.py:222 e :230
-assertRaisesRegex esperava ponte.py:2 no alias, leitor.py:2 nos dois casos
-locais e ponte.py:3 ou :2 nas estrelas → AssertionError not raised nos cinco.
-
-O2 — Aceitar um nome ausente de __all__ em estrela.
-app/ponto/tests/test_oraculo_r1_c38.py:240
-assertRaisesRegex esperava publicação inválida em ponte.py, nome 'ausente'
-→ AssertionError not raised.
-
-C1 — Atribuir 1 ao contador por sítio em chamar em vez de acumular.
-app/ponto/tests/test_oraculo_r1_c38.py:178
-Duas expressões em leitor.py:2, 2 → 1.
-
-Alias extra — Importar piso_intervalo_art71 como _piso_capturado e chamá-lo
-na linha 395 de core/regua_cct.py, somente na fonte em memória.
-app/ponto/tests/test_oraculo_r1_c33.py:488
-Inventário em core/regua_cct.py:395, regua_para, 0 → 1.
-```
-
-Os resultados abaixo são os relatados pela sonda em memória da c48 e correspondem às asserções da c39. Na c49, original e mutantes da c39 pelo ORM ficam [nao verificado]. `x_c48_r.md` fornecido · `app/ponto/tests/test_oraculo_r1_c39.py:51` · `app/ponto/tests/test_oraculo_r1_c39.py:231`
-
-```text
-M1 — Usar bruto no devido, switches 0 e 1. app/ponto/tests/test_oraculo_r1_c39.py:276
-Jornada entregue à autoridade de piso devido, [300] → [480].
-
-M2 — Usar previsto zero diretamente no devido, switches 0 e 1.
-app/ponto/tests/test_oraculo_r1_c39.py:290
-Jornada entregue à autoridade de piso devido, [480] → [0].
-
-M3 — Passar praça None. M4 — Consultar a régua no fechamento. Switch 1.
-app/ponto/tests/test_oraculo_r1_c39.py:317 e :325
-Cada mutante: par devido/motivo (30, CCT da praça) → (100, CCT da empresa).
-Contador {'CCT da praça': 1} → {'CCT da empresa': 1}.
-
-M5 — Substituir a autoridade por tabela via map com apelido, switches 0 e 1.
-app/ponto/tests/test_oraculo_r1_c39.py:460
-Com retorno 35 ou 45, devido 35 ou 45 → 30. Motivo vazio no switch 0
-ou legal (empresa sem regime declarado: Empresa E6) no switch 1
-→ duracao declarada. Contador {} ou {motivo legal: 1}
-→ {'duracao declarada': 1}. O controle 20 → 30 consta em :440.
-
-M6 — Retirar ativo=True. Switch 1. app/ponto/tests/test_oraculo_r1_c39.py:371
-Aplicação selecionada, empresa → praça. Em :372, par devido/motivo
-(100, CCT da empresa) → (30, CCT da praça), com a mesma troca no contador.
-
-M7 — Suprimir previsto = int(bruto_min) no aplicado, switches 0 e 1. [nao verificado]
-app/ponto/tests/test_oraculo_r1_c39.py:297
-Piso aplicado no CSV, {'60'} → {'0'}. Devido permaneceu 60. [nao verificado]
-
-Vínculo — Consultar o vínculo no fechamento. Switch 1.
-app/ponto/tests/test_oraculo_r1_c39.py:340 e :342
-Praça consultada, praça do dia → praça do fechamento. Par e contador como M3.
-
-Vigência — Retirar o limite inicial da convenção. Switch 1.
-app/ponto/tests/test_oraculo_r1_c39.py:357
-Par devido/motivo e contador como M6.
-
-Bordas — Consultar 240 aos 241 e 361 aos 360 só no aplicado, isoladamente, [nao verificado]
-nos dois switches. app/ponto/tests/test_oraculo_r1_c39.py:393
-Piso aplicado no CSV, {'15'} → {'0'} aos 241 e {'15'} → {'60'} aos 360. [nao verificado]
-Devido permaneceu 15.
-
-Independência — Entregar ao comparador o valor do espelho no lugar do R1.
-app/ponto/tests/test_oraculo_r1_c39.py:413
-R1 e espelho entregues ao comparador, [(460, 123)] → [(123, 123)].
-```
-
-## Recorte para o Code
-
-A lista contém 59 métodos nominais. O comando é o recorte da cópia para a pista. `bin/suite.sh:26` · `app/ponto/tests/test_oraculo_r1_c36.py:16` · `app/core/tests/test_ambiente_do_run.py:43`
-
-```bash
-bin/suite.sh --dir /home/ronald/wt-codex-oraculo-e6-43-defeitos-174316 --only "ponto.tests.test_oraculo_r1_c33 ponto.tests.test_oraculo_r1_c34 ponto.tests.test_oraculo_r1_c35 ponto.tests.test_oraculo_r1_c36 ponto.tests.test_oraculo_r1_c37 ponto.tests.test_oraculo_r1_c38 ponto.tests.test_oraculo_r1_c39 ponto.tests.test_oraculo_r1_bateria ponto.tests.test_oraculo_r1_independencia core.tests.test_ambiente_do_run" -- --verbosity 2
-```
-
-A partir de `app/`, o comando local para a c36 é `PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v ponto.tests.test_oraculo_r1_c36`. Para selecionar uma asserção do RED, use o ID completo do método abaixo com a substituição indicada para o mutante. `app/ponto/tests/test_oraculo_r1_c36.py:16`
-
-```text
-app/ponto/tests/test_oraculo_r1_c33.py:465 — RegraC33Test
-  test_ocupacao_posicional_preserva_o_menor_custo_e_abstem_no_empate
-  test_piso_legal_e_precedencia_passam_pela_regua_comum
-
-app/ponto/tests/test_oraculo_r1_c34.py:15 — SeloDoPisoC34Test
-  test_selo_rejeita_precedencia_por_apelido_atribuido
-app/ponto/tests/test_oraculo_r1_c34.py:31 — SerieDoE6C34Test
-  test_csv_publica_560_com_carimbo_distinto_do_historico
-
-app/ponto/tests/test_oraculo_r1_c35.py:8 — SeloDoPisoC35Test
-  test_rejeita_apelido_atribuido_na_dependencia_transitiva
-  test_rejeita_leitura_adicional_nos_leitores_exercitados
-
-app/ponto/tests/test_oraculo_r1_c36.py:16 — SeloDoPisoC36Test
-  test_resolve_inicializacao_transitiva_a_partir_da_entrada
-  test_incompletude_na_inicializacao_sobe_com_a_origem
-  test_resolve_a_autoridade_e_a_composicao_na_propria_inicializacao
-  test_delegacao_opaca_so_reprova_com_vinculo_ao_piso
-  test_docstring_declara_o_que_o_selo_nao_varre
-
-app/ponto/tests/test_oraculo_r1_c37.py:46 — SeloDoPisoC37Test
-  test_descobre_e_conta_chamadas_por_import_estrela
-  test_import_estrela_respeita_ocultacao
-
-app/ponto/tests/test_oraculo_r1_c38.py:77 — SeloDoPisoC38Test
-  test_delegacao_opaca_na_finalizacao_aponta_o_inicio_da_thread
-  test_fugas_do_censo_estatico_apontam_o_consumidor
-  test_delegacao_com_alvo_resolvido_conta_o_sitio_sem_executar
-  test_delegacao_opaca_sem_vinculo_com_o_piso_fica_fora_do_censo
-  test_callback_opaco_de_leitor_aponta_a_delegacao
-  test_estrela_com_all_literal_importado
-  test_estrela_externa_e_ciclo_sem_vinculo_preservam_o_neutro
-  test_reimportacao_anterior_ou_posterior_no_modulo_e_na_funcao
-  test_apelido_de_modulo_reexportado_e_tupla_indexada
-  test_conta_duas_expressoes_na_mesma_linha
-  test_from_captura_o_nome_e_atributo_le_o_vinculo_atual
-  test_reimportacao_anterior_ou_posterior_a_publicacao_opaca
-  test_publicacao_opaca_consumida_aponta_a_origem
-  test_estrela_consumida_com_publicacao_opaca_aponta_a_origem
-  test_estrela_com_publicacao_invalida_identifica_o_modulo
-
-app/ponto/tests/test_oraculo_r1_c39.py:80 — PisoNoE6Test
-  test_leitor_devolve_300_e_a_autoridade_recebe_previsto_em_vez_de_bruto_480
-  test_celula_sem_geradora_nem_vinculo_publica_piso_devido_e_aplicado_sobre_bruto_480
-  test_praca_vigente_so_no_dia_trabalhado_vence_empresa
-  test_vinculo_do_dia_trabalhado_fornece_praca_quando_o_posto_muda_no_fechamento
-  test_praca_com_vigencia_futura_cede_para_convencao_da_empresa_no_dia
-  test_convencao_inativa_da_praca_cede_para_convencao_ativa_da_empresa
-  test_quatro_bordas_do_art71_nos_dois_estados_do_switch
-  test_r1_entregue_ao_comparador_e_publicado_no_csv_depende_do_cadastro
-  test_precedencia_dos_valores_e_empate_de_aplicacoes_cct
-  test_retorno_da_autoridade_muda_piso_devido_e_pode_mudar_o_vencedor
-
-app/ponto/tests/test_oraculo_r1_bateria.py:41 — BateriaR1
-  test_madrugada_na_borda_da_competencia
-  test_madrugada_sem_entrada_e_com_volta
-  test_pareamento_l115_posicao_e_controle_bug144
-  test_vao_c9_e_duas_pontas_do_cadastro
-  test_pausa_fixa_individual_e_recortada
-  test_pausa_por_duracao_e_fixo_sem_janela
-  test_abstem_no_residuo_sem_bordas
-  test_pausa_livre_no_noturno_da_faixa_sem_numero_pontual
-  test_comparador_expoe_mudanca_e_pago_sozinho_fica_sem_numero
-  test_intermitente_sem_marcos_preserva_os_instantes_sem_atribuir_a_vespera
-  test_pausa_mista_col114_do_cru
-  test_l073_espera_o_instante_final_do_plantao
-  test_celula_congelada_com_geradora_fora_da_vigencia
-  test_projecao_crua_retratacao_e_fuso_no_corte
-
-app/ponto/tests/test_oraculo_r1_independencia.py:180 — SeloR1
-  test_fronteira_do_valor_e_dos_dados
-  test_a_porta_do_piso_protege_a_mesma_leitura_e_a_mesma_instancia
-  test_a_leitura_do_piso_exige_o_dia_e_o_bruto_da_consulta
-  test_a_leitura_do_piso_proibe_a_substituicao
-
-app/core/tests/test_ambiente_do_run.py:43 — AmbienteDoRunTest
-  test_imprime_o_ambiente_do_run
-  test_argv_do_test_e_o_que_vem_depois_de_test
-  test_argv_que_nao_cabe_numa_palavra_nao_se_representa
-```
-
-## Mensagem de commit para `r.md` [nao verificado]
-
-O laudo está nesta resposta, conforme o censo fechado de escrita do brief e o formato da c48. `app/ponto/tests/test_oraculo_r1_c36.py:17`
-
-```text
-Alinhar os selos da c36 ao censo estático do piso
-
-OBRA: ORACULO-E6-43-DEFEITOS
-
-quem-mais-le: app/ponto/tests/test_oraculo_r1_c34.py:22, app/ponto/tests/test_oraculo_r1_c35.py:12, app/ponto/tests/test_oraculo_r1_c37.py:28 e app/ponto/tests/test_oraculo_r1_c38.py:86 usam o mesmo censo por ponto de uso.
-
-LEI-AKITA: origem=app/ponto/tests/test_oraculo_r1_c33.py:415, testemunha=app/ponto/tests/test_oraculo_r1_c36.py:17, RED=app/ponto/tests/test_oraculo_r1_c36.py:27 e app/ponto/tests/test_oraculo_r1_c36.py:51, quem-mais-le=app/ponto/tests/test_oraculo_r1_c37.py:28, juizes novos=0, padrao=fitness function
-```
-
-_11958 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11959 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
