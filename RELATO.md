@@ -1610,6 +1610,13 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 01:45 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 construtor_v8c/verde.rc (01:44 rc=2): censo=2 (1 falha: mutante aval-git-sem-candidato seguiu verde, verde.log:95), disjuntor=0
 - 01:45 DESPACHO AVAL-CONFERIDO-NO-CENSO-0712-1345: v8d -> opus construtor (troca o mutante, verde, commit v8c; B1 RED->cura->verde), ordem NUCLEO-B1-1112-0125
 - 01:47 colhido TOLERANCIA-SEM-LEITOR diff_precura_c11b/r.rc (01:47 rc=0) vermelho: +7,00 turnos_abertos emp 2 -> PAREI ! DIFF-PRE-CURA-529 no topo (corte 529 literal)
+- 01:49 colhido PAR-PELO-TURNO verif_c38/r.rc (01:48 rc=0) bloqueia 4 (R3 perde saidas L-115; data civil em _previsto_do_dia; cobertura apagada; inv (b) falha) -> construtor_c39 lancado
+- 01:49 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO verif_c27b/r.rc (01:48 rc=0) bloqueia 5 (sonda sem universo; lote parcial no simular_folha; mensais so materializados; teste c7 afrouxado; item 7 fora do escopo) -> construtor_c28 lancado
+- 01:50 c39/c28 1o lance rc=2 PRE_CHECK (wt suja com a volta anterior): c38 commitada na wt 207387f59, c27 em dedd85b1a, r.md das wts movidos a logs/; relancados (Codex rodando)
+- 01:53 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c47/r.rc (01:49 rc=0) bloqueia 11 -> c47 commitada e95486952 na wt; construtor_c48 relancado (o 1o lance deu rc=2 PRE_CHECK, wt suja)
+- 01:53 colhido ORACULO-E6-43-DEFEITOS verif_c25/r.rc (01:49 rc=0) bloqueia 8 -> c25 commitada 9aa4f89c4 na wt; construtor_c26 relancado (o 1o lance deu rc=2 PRE_CHECK)
+- 01:53 superado INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c48/r.rc (01:51 rc=2) relancado com a wt limpa
+- 01:53 superado ORACULO-E6-43-DEFEITOS construtor_c26/r.rc (01:51 rc=2) relancado com a wt limpa
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
