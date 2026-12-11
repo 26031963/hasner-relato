@@ -1,7 +1,68 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 18:45** · publicado em **11/12/2026 18:50** (UTC-3)
+> Ultima resposta processada: **11/12/2026 18:56** · publicado em **11/12/2026 18:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 18:56 · sessao 7d54f0eeb4e7 · - · - · origem=Ronald (tmux)
+
+ok
+
+## 11/12 18:55 · sessao 3e9b3288bc0b · - · - · origem=Ronald (tmux)
+
+ok
+
+## 11/12 18:55 · sessao 22a4501be801 · - · - · origem=Ronald (tmux)
+
+ok
+
+## 11/12 18:55 · sessao 047ad3cebf1a · - · - · origem=Ronald (tmux)
+
+ok
+
+## 11/12 18:53 · sessao 5f0534ac9516 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+**Volta a4 entregue na cópia. Pouso bloqueado.** O desvio recorta e agrupa pelo dia julgado, a autópsia atribui cada par ao dia da entrada e o cartório usa o dia julgado da primeira batida viva como piso de adesão. A grade e o propositor também passaram a selecionar pelas PKs julgadas. [Relato MENOS-E-MAIS](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:11) [nao verificado]
+
+**72 testes passaram em memória e os 8 mutantes falharam nas asserções previstas.** Os mutantes restauram o recorte civil e o minuto civil do desvio, aplicam um dia único ao grupo da autópsia, retiram seu desempate por PK, restauram o piso civil do cartório, incluem retratadas na grade ou no propositor e revertem `P` para `J` no par-relâmpago. [Asserções e patches](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:41) [nao verificado]
+
+**PAREI !** O bloqueio 1 segue estacionado no motor. A nova leitura de adesão também expôs dublês legados fora do censo que precisam de adaptação antes do pouso. A régua CI e o impacto em produção ficam [nao verificado]. O commit ficou pendente pela proibição inicial do brief. [Bloqueio 1](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:7) · [Sítios fora do censo](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:29) · [Comando CI e mensagem de commit](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:58) [nao verificado]
+
+## 11/12 18:52 · sessao 3b67026e3f7c · SAIDA-NOTURNA-NO-DIA-CERTO · verificador · origem=Code
+
+RESUMO: bloqueia 3 | proximo: corrigir a quitacao avulsa do Resolver e reduzir o delta ao carimbo D2 | onde: app/chamados/services/validacao.py:915
+
+### 1. Achado da c15 e quitação do Resolver
+
+**O caso de `:461` foi resolvido na origem.** A validação solta a transação da âncora antes de plantar as perguntas anteriores. Cada uma tem seu próprio `atomic`. A âncora volta a ler as guardas sob nova trava. O teste injeta falha depois de gravar a ocorrência da âncora e exige que suba a mesma exceção, que a saída anterior permaneça gravada e que a âncora e sua ocorrência voltem ao estado anterior. `app/chamados/services/validacao.py:851` · `app/chamados/services/materializacao.py:2460` · `app/chamados/tests/test_a27_recusa_com_dono.py:461` · `app/chamados/tests/test_a27_recusa_com_dono.py:492`
+
+**Fila vazia autoriza a chamada ao C7.** Uma pergunta muda ainda viva ou uma resposta sem veredito pode ficar fora da fila de prontas e ainda barrar o fechamento. Uma pergunta de outra disputa fica fora do universo deste fechamento e também da eleição da outra metade do intervalo, que exige a mesma disputa. `app/chamados/services/materializacao.py:2397` · `app/chamados/services/materializacao.py:2310` · `app/chamados/models.py:2077` · `app/chamados/models.py:2272` · `app/chamados/services/materializacao.py:150`
+
+1. **Bloqueio 1 — o Resolver perde a quitação de pergunta já materializada cuja validação ainda está devida.** Uma pergunta de horário respondida, materializada, sem validação e ainda viva por discordar da luz pode entrar no Resolver. A validação fica gravada, mas a c17 pula todo o bloco que contém a chamada ao C7. Com a disputa aberta e sem pai resolvido, o beco também não fecha. Na sonda em memória, a c17 validou e fez zero chamadas a `fechar`. A guarda da main, recolocada em memória, fez uma. `app/ponto/services/veredito_celula.py:275` · `app/chamados/juizes.py:1637` · `app/chamados/services/validacao.py:868` · `app/chamados/services/validacao.py:894` · `app/chamados/services/validacao.py:915` · `app/chamados/services/becos.py:33`
+2. **Bloqueio 2 — o atalho terminal D2 pode tirar do Regularizar uma irmã ainda pronta.** O `or fato_ocupado` chama o C7 mesmo com outra pergunta validada e sem plantio. O C6 já considera a irmã validada fora das vivas. O próprio A27 exige que a irmã siga sem materialização e que a disputa feche com total zero. O atalho também vale com pai aberto ou ausente, caso em que o beco não fecharia. Reproduzi em memória a variante sem pai. A ação Regularizar do Fio procura disputa aberta, portanto perde a rota para essa irmã. `app/chamados/services/validacao.py:916` · `app/chamados/juizes.py:1619` · `app/chamados/tests/test_a27_recusa_com_dono.py:570` · `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:753` · `app/chamados/services/becos.py:33` · `app/chamados/services/fio.py:826`
+
+### 2. Bloqueios anteriores e contrato da decisão
+
+**O item 1 está coberto na porta do carimbo.** A recusa relê a célula, exige `True` no juiz existente e usa `carimbar` com autor. `False` e `None` deixam o carimbo vazio. A ocorrência depende do aceite ou de mudança real do motivo. Os selos cobrem a recusa do escritor, a repetição, a restauração da instância e o rollback após falha de lavra. O positivo com banco chama o escritor real com motivo montado e ata preparada. A prova positiva desde uma colisão real no S148 até o carimbo fica [nao verificado]. `app/chamados/services/materializacao.py:1934` · `app/chamados/models.py:3692` · `app/chamados/models.py:3810` · `app/chamados/tests/test_selo_a8_autor.py:59` · `app/chamados/tests/test_selo_a8_autor.py:105` · `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:114` · `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:179`
+
+A cópia também contém os selos da devolução da âncora sob a mesma trava, da lavra persistida, da falha da irmã sem destino e da colisão entre metades revertidas. A conferência integral dos bloqueios c10–c15 fica [nao verificado]. O anexo `x_verif_c15_r.md` veio vazio e os relatos c10–c14 não foram fornecidos. `app/chamados/tests/test_a27_recusa_com_dono.py:288` · `app/chamados/tests/test_a27_recusa_com_dono.py:119` · `app/chamados/tests/test_a27_recusa_com_dono.py:569` · `app/chamados/services/materializacao.py:1738`
+
+### 3. Exceções e alcance do diff
+
+O caminho novo da colisão propaga falha de leitura ou escrita. A lavra estrita relança, a recusa restaura a instância e a unidade do par relança a falha marcada. O tratamento genérico de erros e o `engolir` do beco já existiam no diff fornecido. O carimbo usa o juiz da lâmpada existente e a quitação continua usando C7. Alterações em `app/docs/` ficam [nao verificado] porque o diff acumulado fornecido exclui esse diretório e a cópia veio sem metadados Git. `app/chamados/veredito_lavrado.py:276` · `app/chamados/services/materializacao.py:1923` · `app/chamados/services/materializacao.py:2266` · `app/chamados/signals.py:247` · `app/chamados/juizes.py:1039` · `app/chamados/models.py:2077`
+
+### 4. Mutantes
+
+**m5 e m6 morreram por asserção de negócio nas sondas em memória.** m5 gravou as batidas e recebeu zero chamadas a `fechar` em R2 e R4. m6 recebeu uma chamada com irmã pronta e C7 liberado, quando a asserção exigia zero. O recorte fornecido registra 256 verdes e, respectivamente, duas e uma falhas nos mutantes. As asserções exatas da execução com banco ficam [nao verificado]. `app/ponto/tests/test_resolver_f1a.py:290` · `app/ponto/tests/test_resolver_f1a.py:373` · `app/chamados/tests/test_a27_recusa_com_dono.py:517` · `x_red_c17.txt:10` · `x_red_c17.txt:11` · `x_red_c17.txt:12`
+
+**Sobra um mutante relevante.** Restringir a consulta da fila a `tipo_resposta='data_hora'` passou nos 48 testes sem banco selecionados. O A27 avulso usa justamente uma âncora como irmã. O R1 tem irmã `hora`, mas seu dublê do C7 já impede o fechamento. A sonda com irmã `hora` pronta e C7 liberado passou na c17 e matou o mutante em `assert_not_called`. `app/chamados/services/validacao.py:918` · `app/chamados/tests/test_a27_recusa_com_dono.py:507` · `app/ponto/tests/test_resolver_f1a.py:90` · `app/ponto/tests/test_resolver_f1a.py:261`
+
+### 5. Menos é mais
+
+3. **Bloqueio 3 — a lavra comum mudou de transação fora do recorte.** O diff acumulado move a lavra de todas as vias para dentro do `atomic` do registro. A recusa D2 já dispõe de transação própria envolvendo carimbo, motivo e ocorrência. Dá para confinar a mudança à colisão. O adiamento do beco e a nova contagem também alcançam lotes sem colisão. Sua necessidade no recorte mínimo fica [nao verificado]. `app/chamados/models.py:3768` · `app/chamados/services/materializacao.py:1932` · `app/chamados/services/materializacao.py:1945` · `app/chamados/services/materializacao.py:2523` · `app/chamados/signals.py:248`
+
+### 6. Inteira, Opus e pouso [nao verificado]
+
+**Ainda não.** Corrigir os três bloqueios e selar pela porta do Resolver tanto o legado já materializado quanto a irmã que precisa continuar acessível pelo Regularizar. Repetir m1–m6 na candidata corrigida e incluir o mutante da irmã `hora`. A inteira e o Opus final no hash candidato ficam [nao verificado], assim como o efeito em produção. `app/chamados/services/validacao.py:894` · `app/chamados/services/validacao.py:915` · `app/chamados/services/fio.py:831` · `app/chamados/tests/test_a27_recusa_com_dono.py:461` · `x_red_c17.txt:9` · `CLAUDE.md:158`
 
 ## 11/12 18:45 · sessao ca2dce976532 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · leitura · origem=Code
 
@@ -242,177 +303,4 @@ DECISOES:
 
 perguntas de lei: 0
 
-## 11/12 18:21 · sessao 001879424bba · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar os dois módulos no CI | onde: app/manage.py:11
-
-# INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · c14
-
-Corrigi três entradas de fixture que a guarda da c13 recusava. Em memória, a guarda recusou as três entradas do HEAD `6bbc36019` e aceitou as três ajustadas. Conferi os mesmos horários, marcos, nomes de testes e asserções. Suíte Django [nao verificado]. `app/escala/models.py:583`, `app/ponto/tests/test_motor_escala_marcos_do_dia.py:17`, `app/ponto/tests/test_noturno_desconta_intervalo.py:112`, `app/manage.py:11`.
-
-## Censo e RED-CERTO
-
-O censo estático percorreu `test*.py` e os helpers em `tests/`, seguindo construtores, gravações, chamadas de cadastro e mudanças em `horarios_por_dia`. Usei as condições da c13 para o turno padrão, inclusive na personalizada com mapa, e para cada override. A guarda aplica 60 minutos acima de 6h líquidas e 15 minutos acima de 4h até 6h, com a exceção existente para jornada curta em modo fixo sem par de pausa. `app/escala/models.py:17`, `app/escala/models.py:583`, `app/escala/models.py:707`, `app/escala/models.py:799`, `app/escala/services/cadastro_tipo.py:309`.
-
-| Fixture | Recusa no HEAD e testes afetados | Ajuste | [nao verificado]
-|---|---|---|
-| `PERSO_MT`, em `app/ponto/tests/test_motor_escala_marcos_do_dia.py:17` | Segunda, 9h líquidas e pausa zero. O `setUpTestData` barraria `test_quarta_override_saida_pontual_sem_antecipada` e `test_segunda_padrao_antecipada_real_detectada`. `app/ponto/tests/test_motor_escala_marcos_do_dia.py:23`, `app/ponto/tests/test_motor_escala_marcos_do_dia.py:33`, `app/ponto/tests/test_motor_escala_marcos_do_dia.py:38`. | `intervalo_indenizavel=True` preserva os turnos com duas batidas e as expectativas de saída antecipada de `0.0` e `> 50.0`. `app/ponto/tests/test_motor_escala_marcos_do_dia.py:21`, `app/ponto/motor_calculo_v2.py:2470`. |
-| Helper `_te`, em `app/ponto/tests/test_noturno_desconta_intervalo.py:99` | `O263_COM` e `O263_COM2` declaram sexta `23:00–07:00`, 8h líquidas e pausa zero. Cairiam `test_comercial_desconta_o_intervalo_batido` e `test_MORDE_comercial_sem_intervalo_batido_conta_a_janela_cheia`. `app/ponto/tests/test_noturno_desconta_intervalo.py:112`, `app/ponto/tests/test_noturno_desconta_intervalo.py:134`, `app/ponto/tests/test_noturno_desconta_intervalo.py:156`. | Os dois chamadores passam `intervalo_indenizavel=True`. A geometria continua igual nos casos de 296 minutos com pausa batida e 356 sem pausa batida. Os outros dois chamadores declaram pausas de 60 minutos e usam o valor padrão `False`. `app/ponto/tests/test_noturno_desconta_intervalo.py:141`, `app/ponto/tests/test_noturno_desconta_intervalo.py:154`, `app/ponto/tests/test_noturno_desconta_intervalo.py:163`, `app/ponto/tests/test_noturno_desconta_intervalo.py:170`, `app/ponto/tests/test_noturno_desconta_intervalo.py:188`, `app/ponto/tests/test_noturno_desconta_intervalo.py:216`, `app/ponto/motor_calculo_v2.py:1103`. |
-
-**Mutante de dados.** Remover `intervalo_indenizavel=True` de `PERSO_MT` e dos dois chamadores comerciais devolve as três entradas à recusa acima. Conferi o RED com os dados do HEAD e a guarda extraída da cópia, sem persistência. Os testes existentes exercitam os mesmos nomes e asserções. A certificação da suíte e do RED cabe ao Code e ao opus verificador. `app/escala/models.py:587`, `app/escala/models.py:623`, `app/ponto/tests/test_motor_escala_marcos_do_dia.py:21`, `app/ponto/tests/test_noturno_desconta_intervalo.py:144`, `app/ponto/tests/test_noturno_desconta_intervalo.py:166`.
-
-### Casos fora do ajuste
-
-- **Recusa esperada pelo teste.** O helper de `test_intervalo_piso_art71_cadastro` cobre 8h/30, 6h01/59, a tentativa de renomear o legado 157, o sábado longo sem pausa, o override no domingo de folga, o padrão curto de pausa da personalizada, o segundo par isolado e o override sem duração herdada. Os demais casos de recusa deliberada cobrem override com 15 minutos abaixo do piso de 60, janela curta de 10 minutos abaixo do piso de 15, janela ou duração de 30 minutos em turno longo e duração zero em turno longo. `app/escala/tests/test_intervalo_piso_art71_cadastro.py:17`, `app/escala/tests/test_intervalo_piso_art71_cadastro.py:21`, `app/escala/tests/test_intervalo_piso_art71_cadastro.py:39`, `app/escala/tests/test_intervalo_piso_art71_cadastro.py:55`, `app/escala/tests/test_intervalo_piso_art71_cadastro.py:79`, `app/escala/tests/test_intervalo_piso_art71_cadastro.py:91`, `app/escala/tests/test_intervalo_piso_art71_cadastro.py:100`, `app/escala/tests/test_intervalo_piso_art71_cadastro.py:108`, `app/escala/tests/test_intervalo_piso_art71_cadastro.py:116`, `app/escala/tests/test_hpd_art71.py:13`, `app/escala/tests/test_intervalo_piso_legal.py:24`, `app/escala/tests/test_intervalo_piso_legal.py:32`, `app/escala/tests/test_intervalo_piso_legal.py:51`, `app/escala/tests/test_wizard_intervalo.py:43`.
-- **Estados legados simulados.** Os testes do DP criam tipos aceitos pelo cadastro e usam `QuerySet.update()` para representar a janela de 30 minutos, a duração zero e o override longo legado. A recusa posterior no primeiro caso é esperada. `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:25`, `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:63`, `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:79`.
-- **Construção em memória.** A régua com overrides de 9h, o override até meia-noite e os turnos de 8h do rótulo são lidos diretamente pelos testes. O caso de 30 minutos antes da meia-noite de O87 chama especificamente a validação da posição da janela. `app/escala/tests/test_marcos_def_hpd.py:13`, `app/escala/tests/test_marcos_override_meia_noite.py:7`, `app/escala/tests/test_rotulo_hpd.py:10`, `app/escala/tests/test_o87_intervalo_dentro_do_turno.py:27`, `app/escala/tests/test_o87_intervalo_dentro_do_turno.py:52`.
-- **Entradas que passam pela c13.** O padrão sem janelas usa a duração padrão de 60 minutos, como no helper `dar_vinculo`. Os overrides de 4h têm piso zero. O domingo de 6h sem par cadastrado em `W12-COM` entra na exceção de jornada curta da guarda. A personalizada de 4h com duração zero deriva o padrão de `07:00–11:00`. `app/escala/models.py:110`, `app/escala/models.py:615`, `app/chamados/tests/_vinculo_do_dia.py:16`, `app/escala/tests/test_intervalo_modo_hpd.py:15`, `app/escala/tests/test_w12x36_hpd.py:36`, `app/escala/tests/test_wizard_perso_escalares.py:49`, `app/escala/services/cadastro_tipo.py:219`.
-
-## Menos-e-Mais e verificação
-
-O diff contém somente dados das fixtures nos dois módulos de teste e usa a flag que a guarda já lê. A validação de cadastro e a lista do DP continuam nas portas existentes. Os três ajustes couberam no dado de entrada. Quantidade de colaboradores, dias atingidos e valores exportados em produção [nao verificado]. `app/ponto/tests/test_motor_escala_marcos_do_dia.py:21`, `app/ponto/tests/test_noturno_desconta_intervalo.py:116`, `app/escala/models.py:587`, `app/relatorios/pendencias.py:148`.
-
-A sintaxe dos dois módulos e `git diff --check` passaram. A execução abaixo parou com `ModuleNotFoundError: No module named 'django.core'`. Persistência e asserções pelo runner de CI [nao verificado]. `app/manage.py:11`, `app/config/settings/ci.py:40`.
-
-```sh
-PYTHONDONTWRITEBYTECODE=1 python3 manage.py test --settings=config.settings.ci \
-  ponto.tests.test_motor_escala_marcos_do_dia \
-  ponto.tests.test_noturno_desconta_intervalo
-```
-
-Entrego o `r.md` nesta resposta, conforme o censo fechado de escrita. O commit ficou pendente porque os metadados Git do worktree ficam fora das raízes autorizadas. `.git:1`. [nao verificado]
-
-```text
-Regulariza fixtures de escala com intervalo indenizável
-
-OBRA: INTERVALO-ABAIXO-DO-MINIMO-1112-0912
-quem-mais-le: guarda em app/escala/models.py:587 e motor em app/ponto/motor_calculo_v2.py:1103
-LEI-AKITA 2 padrao=Single Source of Truth
-```
-
-## 11/12 18:21 · sessao ce28f6d1cb6f · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · leitura · origem=Code
-
-RESUMO: bloqueia 3 | proximo: fechar a unidade da lavra publicada em cópia e reter o pouso até certificar o contrato inteiro | onde: app/chamados/reconciliador.py:1812
-
-**DECIDIDO PELA LEI L-001, L-007 e L-099 e pela PARADA 3: (C) manter o contrato e dividir a construção em voltas da mesma obra | contestável.** A próxima volta fecha a cadeia da célula já publicada na conexão padrão. A edição de calendário e a prova de isolamento completo seguem abertas, com dono **ESTRUTURA** e um único aceite de pouso. Ampliar pelos nomes do laudo deixaria escritores fora do censo e alcançaria uma trava compartilhada com a guardada. A c62 ainda carece de um recorte independente certificado para pousar. `CLAUDE.md:11` · `CLAUDE.md:153` · `CLAUDE.md:174` · `app/docs/LEIS.md:59` · `app/docs/LEIS.md:65` · `app/docs/LEIS.md:122` · `app/docs/CORTES.md:502` · `app/docs/CORTES.md:638` · `app/docs/BACKLOG.md:2589`
-
-### Os três bloqueios
-
-1. **Suspensão até a baixa — defeito do produto, ESTRUTURA.** A c62 grava a identidade da lavra e as duas flags junto ao save. O fecho reúne as origens dos carimbos feitos na própria passada, o callback do pai leva apenas IDs e o lastro fecha e anota sem vincular o efeito à publicação que leu. São origens distintas do comportamento: o reconciliador reúne a prova do fecho, o signal agenda o pai e o lastro executa a transição. No calendário, `core/signals.py` é a borda que conhece as duas fotos, `cadastro_futuro.py` abre a frota que pode despachar e o receiver de chamados ainda reavalia por callback próprio. `app/ponto/portas/celula.py:1162` · `app/ponto/portas/celula.py:1266` · `app/chamados/reconciliador.py:819` · `app/chamados/reconciliador.py:843` · `app/chamados/signals.py:362` · `app/chamados/signals.py:411` · `app/ponto/services/lastro.py:425` · `app/core/signals.py:41` · `app/ponto/services/cadastro_futuro.py:109`
-
-2. **Isolamento e rollback — defeito do produto, ESTRUTURA, com lacuna de prova.** A fila confere alias/schema, relê sob trava e recusa efeitos fora de `default`. A foto do feriado ainda é lida por PK no manager padrão, a exclusão do POST grava trilha antes do delete sem unidade comum e os pedidos financeiros sem célula usam `bulk_create` sem alias. O roteamento precisa passar pelas origens que leem, travam e escrevem: foto do feriado, catraca e seu registro transacional, contexto da órfã, nota e auditoria. M11/M12 adulteram o envelope na mesma conexão, e M03 simula a baixa concorrente. Dois bancos com PKs homônimos, dois schemas reais e rollback de POST ficam [nao verificado]. `app/chamados/reconciliador.py:1755` · `app/chamados/reconciliador.py:1812` · `app/core/feriados.py:86` · `app/core/views_config.py:185` · `app/ponto/portas/celula.py:1239` · `app/chamados/models.py:3190` · `app/chamados/services/trava_do_colaborador.py:76` · `app/chamados/services/contexto.py:101` · `app/chamados/services/nota.py:103` · `app/core/observ.py:137` · `app/ponto/tests/test_folha_online_defasagem.py:187` · `app/ponto/tests/test_folha_online_defasagem.py:428`
-
-3. **Propagação até a baixa — defeito do produto, ESTRUTURA.** A unidade já reverte quando fábrica, ponta ou S2 devolvem falha. Ainda pode dar baixa após uma falha absorvida dentro da rejunção, da precedência, do receiver S144 ou da trilha de estado de chamado e disputa. A cura cabe nesses pontos de captura e nos chamadores da auditoria canônica, que já aceita `estrito=True`. O adaptador de trilha do POST também absorve falhas e entra na volta de calendário. `app/chamados/reconciliador.py:1817` · `app/chamados/rejuncao.py:88` · `app/chamados/rejuncao.py:107` · `app/ponto/services/cartorio.py:2273` · `app/chamados/signals.py:185` · `app/chamados/models.py:306` · `app/chamados/models.py:2337` · `app/core/observ.py:94` · `app/core/auditoria.py:17`
-
-**Fronteira do aval.** `fechamento.py:2569` é despacho de calendário de hoje/passado. A borda de calendário já controla essa chamada. `fechamento.py:2634` também serve ao carimbo individual e à restauração sob guarda, portanto fica fora do censo desta decisão, junto com `GUARDA_COMPETENCIA`, K6/K9 e os caminhos do gravado e do TXT de 09/2026. O defeito de feriado de hoje/passado **com célula prévia** no motor é a única exigência externa a este contrato e segue com o dono indicado no 0830. Estado atual de C45 e hashes da guardada [nao verificado]. `app/core/signals.py:51` · `app/ponto/services/fechamento.py:39` · `app/ponto/services/fechamento.py:1665` · `app/ponto/services/fechamento.py:1773` · `app/ponto/services/fechamento.py:2569` · `app/ponto/services/fechamento.py:2634` · `app/folha/export.py:695` · `app/folha/export.py:724` · `app/docs/LEIS.md:156` · `x_aval_0830.txt:1`
-
-**Certificação da c62.** Dos itens 1–5, a cópia mostra publicação no JSON existente, retenção do legado sem vínculo, releitura sob trava e baixa no savepoint dos efeitos de chamado. O item 6 tem asserções para ordem, limites, relavra e pais, com concorrência simulada. Os itens 7–8 seguem sem prova integral. Compilei os sete módulos em memória e confirmei a falta de `django.core`. Os selos sem banco de emissão e sonda passaram, enquanto os duplos da fila C27 e da C5 falharam por falta de `DEFAULT_DB_ALIAS` e `_state`. Isso é defeito do **instrumento**. Nenhum caso ORM tem pouso certificado pelo material disponível. SHA/base por Git, RED de negócio, morte dos mutantes, inteira, opus/B3 e impacto atual em produção [nao verificado]. O BACKLOG registra 417/602 na relavra de controle de 24/11. `app/escala/models.py:1881` · `app/chamados/reconciliador.py:1744` · `app/ponto/tests/test_folha_online_defasagem.py:163` · `app/ponto/tests/test_folha_online_defasagem.py:229` · `app/ponto/tests/test_folha_online_defasagem.py:362` · `app/manage.py:11` · `app/ponto/tests/test_folha_online_defasagem_c27_emissao.py:11` · `app/ponto/tests/test_folha_online_defasagem_c27_sonda.py:209` · `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:35` · `app/ponto/tests/test_folha_online_defasagem_c5_sem_banco.py:125` · `app/docs/BACKLOG.md:2589`
-
-### Brief do próximo construtor
-
-- **OBRA FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO.** Evoluir a c62 em cópia pela cadeia da célula já publicada. O pouso depende do contrato inteiro. `app/docs/BACKLOG.md:2589` · `CLAUDE.md:153`
-- **CENSO fechado de produto.** `app/ponto/portas/celula.py:665`, `app/chamados/reconciliador.py:1744`, `app/chamados/signals.py:390`, `app/chamados/models.py:306`, `app/chamados/rejuncao.py:88`, `app/chamados/services/feriado_reavaliar.py:44`, `app/ponto/services/lastro.py:425`, `app/ponto/services/cartorio.py:2273`.
-- **CENSO fechado de prova.** `app/ponto/tests/test_folha_online_defasagem.py:163`, `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:25`, `app/ponto/tests/test_folha_online_defasagem_c27_sonda.py:233`, `app/ponto/tests/test_folha_online_defasagem_c5_sem_banco.py:125`. Entregar laudo em `app/r.md`, conforme `x_q_c62.md`.
-- **RED da referência.** Reproduzir na c42 ambas as ordens e limites 1/2, relavra do mesmo dia, legado sem vínculo, carimbo e fecho em passadas distintas, Defesa 1, pai agregador e lastro. Exigir zero pedidos do ato suspenso e despacho do fato independente. `app/ponto/tests/test_folha_online_defasagem.py:174` · `app/ponto/tests/test_folha_online_defasagem.py:362` · `app/chamados/reconciliador.py:843` · `app/ponto/services/lastro.py:425`
-- **RED da baixa.** Injetar falha abaixo das capturas reais de rejunção, precedência, trilha de chamado e disputa, S2, S143 e S144, além de nota dos pais e ponta. Atingir dois eventos, conferir rollback, origem/erro/tentativa em ambos e retry com um efeito por origem. Exercitar dois consumidores ORM. `app/chamados/reconciliador.py:1810` · `app/chamados/rejuncao.py:88` · `app/ponto/services/cartorio.py:2273` · `app/chamados/models.py:2337` · `app/chamados/signals.py:132` · `app/chamados/signals.py:185`
-- **MENOS.** Retirar dos callbacks alcançados a execução direta dos efeitos da lavra publicada. Excluir suspensão por lote legado, varredura inteira sob política do filho e escolha pelo último JSON. `app/ponto/portas/celula.py:665` · `app/chamados/signals.py:411` · `app/docs/CORTES.md:502`
-- **MAIS.** Pós-commit acorda pela referência persistida. O escritor existente recebe a origem efetivamente lida, com `estrito` e `despachar` independentes. Sem vínculo demonstrável, conservar pendência diagnosticada. Reusar o JSON, a catraca e a auditoria canônica. `app/ponto/portas/celula.py:1162` · `app/chamados/reconciliador.py:1830` · `app/chamados/reconciliador.py:1849` · `app/core/observ.py:94`
-- **Pronto da volta.** RED de negócio na c42, verde ORM na candidata, selos em memória corrigidos sem afrouxar asserções e mutantes aplicados e mortos nas fronteiras alteradas. Informar entradas e saídas por arquivo, leitores alcançados e `LEI-AKITA` no commit com `Transactional Outbox` e zero juízes novos. `CLAUDE.md:22` · `CLAUDE.md:58` · `CLAUDE.md:159` · `app/docs/GLOSSARIO.md:17`
-- **Fatia seguinte da mesma obra, ESTRUTURA.** Fechar as quatro edições mistas nos dois sentidos, dentro e entre competências, com ata, baixa, zero pedidos e fotos preservadas. No ato só futuro, consumir o pedido real e conferir gravado pela regra e segunda passada idempotente. `app/core/signals.py:41` · `app/ponto/services/cadastro_futuro.py:109` · `app/chamados/reconciliador.py:1923` · `app/docs/LEIS.md:122`
-- **Completar isolamento antes do pouso.** Fechar o censo transitivo dos escritores e provar dois bancos com PKs homônimos, dois schemas reais, rollback de calendário, célula, outbox e trilha, descarte do callback e sucesso do outro tenant e do ato seguinte. Preservar os vetos e a ordem da guarda. `app/core/views_config.py:185` · `app/chamados/models.py:3146` · `app/chamados/reconciliador.py:1812` · `app/ponto/services/fechamento.py:1136`
-- **Aceite da sessão.** Mesma árvore com inteira, bateria L-114, mutantes, censo, revisão Codex/opus e estado B3. Medir impacto em sombra da comp. 11 nas empresas 2, 3 e 4 por rubrica e dono, ensaiar reversão preservando pendências e conferir em leitura os hashes de 09/2026. Zero lei nova, juiz novo ou obra nova. `CLAUDE.md:153` · `CLAUDE.md:170` · `app/docs/LEIS.md:122` · `app/docs/LEIS.md:154` · `app/docs/CORTES.md:636` · `app/docs/CORTES.md:638`
-
-## 11/12 18:21 · sessao 2bdfb692f4e2 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code roda a suíte CI e consolida o commit | onde: app/core/tests/test_medida_turno_do_par.py:132
-
-Os bloqueios 2 e 3 foram fechados nos três arquivos de teste autorizados. A cópia já estava no `HEAD ff36d814e`, com a volta a commitada sobre `7f73a7391`. Os ajustes da a2 ficaram na cópia de trabalho. Consolidar as duas voltas exigiria gravar no `.git` da árvore viva, onde fica o índice desta cópia. O `r.md` é este relato. `app/core/tests/test_medida_turno_do_par.py:132` · `app/ponto/tests/test_calculador_regras.py:171` · `app/ponto/tests/test_e6_oraculo_julga_impar.py:172` · `/home/ronald/saas-hasner/.git/worktrees/wt-codex-dia-da-batida-juiz-unico-175937/HEAD:1`
-
-## Menos e mais por bloqueio
-
-- **1 · n.16.** Sai da lista de bloqueios desta volta pelo corte `APOSENTA-ORACULO-1112-1645` fornecido no brief. O sítio segue em J até a retirada do comando. A catraca mediu **49 → 37 J** no conjunto da volta a, com **189 → 178 registros**. `app/ponto/tests/test_contract_no_batida_date.py:270` · `app/ponto/tests/test_contract_no_batida_date.py:424` · `app/ponto/management/commands/e6_oraculo.py:152`
-- **2 · Selo externo.** Removi cinco identidades B1 de `REGISTRO` e suas cinco ocorrências. A contagem B1 de `minutos_do_oraculo` passou de 3 para 2. Em `B2_menos_B1`, saíram os dois kernels da API, `_dia_do` do DIFF e a autópsia. Entrou `supra_juiz.Command.handle`. A medição deu **55 → 50 derivações**, **52 → 47 em B1** e **109 → 103 ocorrências**. `app/core/tests/test_medida_turno_do_par.py:130` · `app/core/tests/test_medida_turno_do_par.py:192` · `app/core/tests/test_medida_turno_do_par.py:277` · `app/core/tests/test_medida_turno_do_par.py:313` · `app/core/tests/test_medida_turno_do_par.py:413`
-- **3 · Quatro testes legados.** Os dois testes aritméticos receberam `d0` como terceiro elemento. As asserções de **262, 502 e 0 minutos** e de paridade foram preservadas. Nos outros dois, retirei as asserções de aceitação da tupla sem dia e acrescentei a expectativa de `ValueError` com `sem dia da jornada`. Os casos noturno e diurno continuam em métodos próprios, renomeados pela recusa que exercitam. `app/ponto/tests/test_calculador_regras.py:164` · `app/ponto/tests/test_calculador_regras.py:187` · `app/ponto/tests/test_e6_oraculo_julga_impar.py:172` · `app/ponto/tests/test_e6_oraculo_julga_impar.py:183` · `app/ponto/calculador/nucleo.py:124`
-
-Executei a função real `core.medida_turno_do_par.censo()` sobre `app/`. Para medir a base, usei a mesma função e substituí em memória a leitura dos arquivos de produção alterados pelas versões de `7f73a7391` obtidas com `git show`. Cada execução leu 799 arquivos. Comparei `numero`, os critérios, as identidades de `itens`, a soma de `len(item['linhas'])` por identidade e a publicação `a_classificar_pela_regra`. Com os registros antigos, falharam os três testes esperados, de números, ocorrências e publicação. Com os registros atualizados, os três passaram. `app/core/medida_turno_do_par.py:425` · `app/core/medida_turno_do_par.py:447` · `app/core/tests/test_medida_turno_do_par.py:520` · `app/core/tests/test_medida_turno_do_par.py:550` · `app/core/tests/test_medida_turno_do_par.py:618`
-
-## RED-CERTO
-
-Na base, os 11 testes novos da volta a produziram **12 falhas de asserção e zero erros**. Repeti a leitura da base em memória, restaurando um arquivo por vez. Cada teste voltou à mesma asserção da base. Os dois casos legados de recusa também falharam com `ValueError not raised` ao carregar o núcleo da base, que volta a aceitar o par sem dia. A certificação cabe ao Code e ao opus verificador. `app/ponto/tests/test_dia_da_batida_resto35a.py:70` · `app/ponto/tests/test_e6_oraculo_julga_impar.py:172` · `app/ponto/tests/test_e6_oraculo_julga_impar.py:183` · `app/docs/PROMPTS.md:3225` · `app/docs/PROMPTS.md:3258`
-
-| Mutante da volta a | Regra revertida |
-|---|---|
-| M01 | Volta a usar a data civil no contexto provisório de `api/views.py`. `app/ponto/tests/test_dia_da_batida_resto35a.py:102` |
-| M02 | Volta a usar a data civil no contexto provisório de `api/views_core.py`. `app/ponto/tests/test_dia_da_batida_resto35a.py:105` |
-| M05 | Restaura o agrupamento civil com recuo heurístico de madrugada. `app/ponto/tests/test_dia_da_batida_resto35a.py:108` |
-| M15 | Restaura a chave civil quando o par com entrada tem dois elementos ou dia `None`. `app/ponto/tests/test_dia_da_batida_resto35a.py:125` |
-| M19 | Volta a indexar por instante e usar a data civil na ausência do dia. `app/ponto/tests/test_dia_da_batida_resto35a.py:150` |
-| M20 | Descarta as PKs da autópsia e usa a data civil do primeiro instante. `app/ponto/tests/test_dia_da_batida_resto35a.py:173` |
-| M21 | Restaura a primeira marca física e seu dia civil no piso da emissão. `app/ponto/tests/test_dia_da_batida_resto35a.py:199` |
-| M22 | Volta a contar as ausências a partir da data civil da entrada aberta. `app/ponto/tests/test_dia_da_batida_resto35a.py:226` |
-| M23 | Restaura `Min(timestamp)` e a projeção civil no piso da grade. `app/ponto/tests/test_dia_da_batida_resto35a.py:243` |
-| M24 | Restaura a primeira marca física e seu dia civil no piso do supra-juiz. `app/ponto/tests/test_dia_da_batida_resto35a.py:248` |
-| M39 | Restaura o filtro civil das marcas do dia. `app/ponto/tests/test_dia_da_batida_resto35a.py:251` |
-
-## Verificação
-
-Passaram em memória **103 testes**. Foram 11 da volta a, 12 C1 das APIs, 43 do selo externo, 10 do contrato e 27 dos dois módulos legados. Os selos usaram `unittest.TestCase` no lugar de `SimpleTestCase`. Os legados usaram dublês dos pontos de importação do Django e a função real do piso do Art. 71 extraída da fonte. Os 16 arquivos Python da entrega compilaram em memória e `git diff --check 7f73a7391` passou. `app/ponto/tests/test_dia_da_batida_resto35a.py:70` · `app/api/tests/test_dia_batida_c1.py:15` · `app/core/tests/test_medida_turno_do_par.py:45` · `app/ponto/tests/test_contract_no_batida_date.py:445` · `app/ponto/tests/test_calculador_regras.py:26` · `app/ponto/tests/test_e6_oraculo_julga_impar.py:41` · `app/escala/models.py:6`
-
-A execução via `manage.py` ficou **[nao verificado]**. O Python disponível falha ao importar `django.core`, e `config.settings.ci` aponta para PostgreSQL. Produção e competência 09/2026 **[nao verificado]**. `app/manage.py:11` · `app/config/settings/ci.py:6`
-
-Comando para o Code, a partir de `app/`, com os labels conferidos nos módulos acima.
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 -B manage.py test --settings=config.settings.ci \
-  ponto.tests.test_dia_da_batida_resto35a \
-  ponto.tests.test_contract_no_batida_date \
-  core.tests.test_medida_turno_do_par \
-  ponto.tests.test_calculador_regras \
-  ponto.tests.test_e6_oraculo_julga_impar \
-  api.tests.test_dia_batida_c1
-```
-
-## Mensagem do commit único [nao verificado]
-
-```text
-RESTO-35 A: ler o dia julgado e atualizar os selos
-
-OBRA: DIA-DA-BATIDA-JUIZ-UNICO
-quem-mais-le: APIs e emissor de disputas (app/api/views.py:758), desvio e explicador (app/chamados/services/explicador.py:201), rubricas (app/ponto/management/commands/diff_calculador.py:234), adoção e abandono (app/ponto/management/commands/emitir_furo_retroativo.py:101 e app/ponto/management/commands/marcar_abandono_provisorio.py:71), grade e reconciliador (app/ponto/management/commands/reconciliar_grade.py:121 e app/chamados/reconciliador.py:114)
-LEI-AKITA: origem=app/docs/LEIS.md:117 e app/docs/CORTES.md:665, testemunha=app/ponto/turnos.py:3036 e app/ponto/turnos.py:3079, RED=app/ponto/tests/test_dia_da_batida_resto35a.py:70, juizes novos=0, padrao=juiz unico
-```
-
-## 11/12 18:20 · sessao b77b488bcf15 · - · - · origem=Ronald (tmux)
-
-**Bloqueio 1 é defeito de produto, dono ESTRUTURA.** A c62 publica a identidade da foto e as duas opções no mesmo `atomic` do `save`. A fila distingue a publicação de um despertar. Isso sustenta os REDs de referência, ordem/limite e relavra, mas a execução em ORM fica [nao verificado]. `app/docs/LEIS.md:122` · `app/ponto/portas/celula.py:1162` · `app/ponto/portas/celula.py:1266` · `app/chamados/reconciliador.py:70` · `app/ponto/tests/test_folha_online_defasagem.py:163` · `app/ponto/tests/test_folha_online_defasagem.py:362` · `app/ponto/tests/test_folha_online_defasagem.py:398`
-
-- `app/core/signals.py` conhece data e abrangência antes/depois e o relógio civil. Ali nasce a decisão de despacho do ato misto. `cadastro_futuro.py` cria o contexto da publicação futura e habilita o pedido direto. A borda pode suprimir a chamada direta de hoje/passado no ato misto, preservando o seletor atual. Outro receiver agenda reavaliação de feriado, cuja função abre de novo a frota e fecha, anota e audita. Encampar esse caminho na unidade existente ou preservar o escritor com a referência explícita. `app/core/signals.py:14` · `app/core/signals.py:41` · `app/core/signals.py:56` · `app/ponto/services/cadastro_futuro.py:109` · `app/ponto/services/fechamento.py:2569` · `app/chamados/signals.py:362` · `app/chamados/services/feriado_reavaliar.py:44` · `app/chamados/services/feriado_reavaliar.py:98`
-- `app/ponto/services/lastro.py` lê a célula que o juiz efetivamente usa e ali executa retratação ou fecho com nota. É origem do efeito obrigatório, chamado antes da baixa. Na disputa, `_disputas` retém apenas fontes dos carimbos recém-feitos e `_origens_da_celula` consulta publicações pendentes. Exigir RED com carimbos em passadas distintas. O callback da porta ainda chama rejunção e reavaliação diretamente e o do agregador ordinário leva apenas IDs. A varredura comum pode convergir em `reconciliador.py`, mantendo o signal de batida como chamador e o comando como vigia. `app/ponto/services/lastro.py:425` · `app/ponto/services/lastro.py:441` · `app/chamados/reconciliador.py:2032` · `app/chamados/reconciliador.py:79` · `app/chamados/reconciliador.py:830` · `app/ponto/portas/celula.py:665` · `app/chamados/signals.py:411` · `app/chamados/reconciliador.py:2084` · `app/ponto/signals.py:241` · `app/chamados/management/commands/reconciliar_chamados.py:72`
-- Para a fronteira de alias, `core/feriados.py` perde o alias na foto do calendário, apesar de o `save` já fazer lock e escrita com `using`. O carregador único de vínculos também consulta managers padrão e abastece os dois despachos. O emissor de pedido financeiro, já no censo, cria o JSON sem identidade e pelo manager padrão. `app/core/feriados.py:86` · `app/core/models.py:33` · `app/escala/alimentacao.py:77` · `app/escala/alimentacao.py:150` · `app/escala/alimentacao.py:346` · `app/ponto/services/cadastro_futuro.py:94` · `app/ponto/services/fechamento.py:2610` · `app/ponto/portas/celula.py:1230`
-- A fronteira permitida de `fechamento.py`, se necessária, é o despacho de feriado. Alterar globalmente `_colaborador_do_evento_travado` alcança carimbo individual e restauração da 09/2026. O motor hoje/passado com célula prévia fica no dono do aval 0830. `app/ponto/services/fechamento.py:2569` · `app/ponto/services/fechamento.py:2634` · `app/ponto/services/fechamento.py:1665` · `app/ponto/services/fechamento.py:1773` · `app/ponto/services/fechamento.py:39` · `app/docs/LEIS.md:156` · `app/ponto/motor_calculo_v2.py:2732` · `x_aval_0830.txt:1`
-
-Reproduzi em memória os 17 verdes de emissão e sonda C27 e os 11 erros de instrumentação em 23 testes da fila C27 e C5. Faltam `DEFAULT_DB_ALIAS` e `_state` nos duplos. Corrigir os duplos, preservando a semântica e a força dos casos. A sonda C27 já exige identificação do callback próprio e deve continuar mordendo a ausência da entrega se a passagem migrar para o outbox. O teste de ato só futuro em C18 confirma chamada mockada, e a baixa financeira em ORM continua [nao verificado]. `app/ponto/tests/test_folha_online_defasagem_c27_emissao.py:11` · `app/ponto/tests/test_folha_online_defasagem_c27_sonda.py:209` · `app/ponto/tests/test_folha_online_defasagem_c27_sonda.py:233` · `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:35` · `app/ponto/tests/test_folha_online_defasagem_c5_sem_banco.py:125` · `app/ponto/tests/test_folha_online_defasagem_c18.py:136`
-
-## 11/12 18:20 · sessao e3ac8d90496a · - · - · origem=Ronald (tmux)
-
-**Bloqueio 2 é defeito de produto, dono ESTRUTURA, com prova pendente.** A c62 valida alias e schema, relê eventos e trava as células, mas recusa todos os efeitos de chamado e pedidos financeiros no alias alternativo. A marcação de órfã também recusa o escritor de contexto fora do padrão. `app/chamados/reconciliador.py:1660–1669`, `:1693–1707`, `:1755–1775`, `:1812–1813`, `:1849–1864` · `app/ponto/management/commands/gerar_celulas.py:251–267` · `app/docs/LEIS.md:122`
-
-A lista do laudo omite origens indispensáveis. `app/core/feriados.py:86–91` decide de onde vem a foto anterior do calendário. `app/chamados/models.py:294–326` e `:3146–3216` governam a escrita de estado e a catraca. `app/chamados/services/trava_do_colaborador.py:76–100` confere o registro e relê o dono pela conexão padrão. `app/core/observ.py:94–152` é o escritor único de auditoria e sua opção estrita ainda usa savepoint e manager sem alias. `app/chamados/signals.py:362–375` agenda uma reavaliação do feriado capaz de escrever depois do commit, porém agenda e relê pelo padrão. `app/chamados/services/fabrica_da_celula.py:169–174` e `:288–301`, `app/chamados/rejuncao.py:131–152` e `app/ponto/services/ponta_pequena.py:53–60` e `:94–105` fazem I/O obrigatório em caminhos próprios. A origem da propagação de precedência está na captura de `app/ponto/services/cartorio.py:2273–2280`.
-
-`Feriado.save` já resolve o alias e abre o `atomic` certo. A borda de exclusão grava auditoria antes do `delete`, sem transação comum, e o adaptador `registrar_log` absorve erros. Aplicar transação na view requer usar a trilha canônica estrita e preservar autoria/IP. `app/core/models.py:33–43` · `app/core/views_config.py:185–201` · `app/core/auditoria.py:17–27` · `app/core/observ.py:94–110`
-
-A borda financeira de calendário em `app/ponto/services/fechamento.py:2569–2583` emite pedidos. A função de trava do financeiro `app/ponto/services/fechamento.py:2634–2655` também serve ao carimbo individual e à restauração sob guarda, portanto não cabe admiti-la integralmente no censo. A trava de Empresa que ela chama pertence à entrega do TXT. A própria emissão de pedidos sem célula ainda usa `bulk_create` sem alias e a seleção lê os juízes de competência existentes. `app/ponto/services/fechamento.py:1665–1672`, `:1773–1780` · `app/folha/export.py:601–613` · `app/ponto/portas/celula.py:1205–1253` · `app/docs/LEIS.md:156`
-
-M11/M12 adulteram JSON dentro de um único `TestCase`. M03 simula uma baixa dentro do hook, e `ci_tenants` define só o alias `default`. Dois bancos reais, schemas reais, rollback de POST e execução RED/verde em ORM ficam [nao verificado]. `app/ponto/tests/test_folha_online_defasagem.py:42`, `:187–200`, `:428–448` · `app/config/settings/ci_tenants.py:9–19` · `x_c62_r.md:5`
-
-Recomendo **(C), manter retido o pouso e fechar a próxima volta pelo contrato da mesma obra**. A ampliação nominal proposta não cobre a cadeia e inclui uma função compartilhada com a guarda. A redução com pouso tampouco tem certificado independente. Manter diagnóstico e pendência durável e medir os efeitos, sem tratar o esgotamento de tentativas como baixa. `CLAUDE.md:11–15`, `:153–161`, `:170–183` · `app/docs/CORTES.md:502`, `:638` · `app/docs/BACKLOG.md:2589` · `app/docs/LEIS.md:122`, `:154`, `:156` · `app/chamados/reconciliador.py:1519–1521`, `:1558–1574`
-
-## 11/12 18:15 · sessao 36f7b331f352 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
-
-**PAREI no item 1.** A ação `cobrar_chamado` exige o PK de um chamado e usa esse chamado para aplicar a recusa por área. O teste da pergunta sem âncora confirma que ela chega à lista do admin sem esse vínculo. Cabe ao Code registrar o corte para esse caso. [Ação existente](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/chamados/views_cobrar.py:54) · [Teste sem âncora](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/chamados/tests/test_competencia_paga_f7_fila.py:91) [nao verificado]
-
-Entreguei o [r.md parcial](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/r.md:1) com os itens pendentes, os patches recebidos de mx43 e mx44, os labels conferidos e a mensagem de commit. A volta ficou sem alteração de código e sem commit, conforme a regra da cópia. [Laudo](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/r.md:89) [nao verificado]
-
-O teste local parou antes da coleta por falta de `django.core`. REDs, mutantes novos e os oito erros do mx23 ficam [nao verificado]. [Entrada dos testes](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/manage.py:11) [nao verificado]
-
-_12091 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12097 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -159,6 +159,12 @@ PRINCIPIO (SIMPLIFICA-V3-2211-1726; historia: LAPIDES.md#lap-73). Manda sobre to
   inviolaveis, os `!`, um run por banco, suite verde antes de todo pouso, deploy so pelo `bin/deploy.sh`. PROPORCIONAL:
   revisao do Codex, opus final, mutante e censo obrigatorios em mao unica, concorrencia, schema ou multi-tenant; nos demais,
   a criterio.
+  MENOS-E-MAIS (corte Ronald MENOS-E-MAIS-1112-1615 item 2, filho da SIMPLIFICA-2211-1040): hemorragia mental e tecnicismo
+  de codigo sao proibidos. Caso de cadastro ou casuismo de lei se resolve com TRAVA NA ORIGEM (validacao de cadastro) e
+  aviso simples, nunca com mecanismo novo no motor, no fechamento ou na fila de pautas; mecanismo novo para casuismo so com
+  `corte Ronald` e com o custo escrito. Toda decisao do Codex por LACO (PARADA 3, LEI-PELO-CODEX item (c)) e todo contrato
+  de obra conferem este ponto ANTES de construir. 1o caso: INTERVALO-ABAIXO-DO-MINIMO-1112-0912 (pautas -> validacao no
+  TipoEscala + lista unica ao DP).
 PARADA E AUTONOMIA (funde PAREI-DE-LEI-NAO-DEVOLVE-TURNO, PAREI-SO-LEI, AUTONOMIA-DE-CODIGO, ACELERAR-PELA-LEI (1)(3),
   CURA-MAIS-RESTRITIVA e a parada da DINHEIRO-EM-COMPETENCIA-ABERTA; forma viva `bin/hook_stop_fila1.py` e `bin/disjuntor.py`). Apelidos: ESPERA-SEM-TURNO (1), PRE-APROVADOS, REPROVA-E-DESENHO (4; `bin/disjuntor.py` B3,
   `linhas_libera_b3`, selo `bin/tests/test_disjuntor.sh`; AVISO: trilha `logs/hook_stop_fila1.log`, selo
@@ -211,6 +217,12 @@ PARADA E AUTONOMIA (funde PAREI-DE-LEI-NAO-DEVOLVE-TURNO, PAREI-SO-LEI, AUTONOMI
      `test_oraculo_r1_c33.py`, 2 e 2), e a primeira vaga de opus vai ao nucleo AVAL-CONFERIDO pelo 0120. Pronto do
      registro inicial = esta linha no CLAUDE.md em commit e uma linha de conclusao no RELATO. A fila independente segue;
      PAREI so em lei ou `!`.
+     ENTRADA-DE-OBRA (corte Ronald ENTRADA-DE-OBRA-1112-1620, complemento da MENOS-E-MAIS do PRINCIPIO): nenhuma obra nova
+     abre -- inclusive a que nasce de aval do chat, BO ou LACO -- sem o Codex responder, com arquivo:linha: (1) JA FAZ? se o
+     sistema ja calcula certo, nao e obra: vira aviso ou cadastro; (2) QUANTO AFETA? colabs e dias medidos; abaixo de 10
+     colabs e sem dinheiro errado ja exportado, vira correcao de cadastro ou lista ao DP, nao obra; (3) CABE NA ORIGEM? se
+     validacao de cadastro ou aviso simples resolvem, e isso, nunca mecanismo. Passou nas tres = obra; senao, registra a
+     saida simples no RELATO e no BACKLOG e fecha.
   (itens 4 a 8 da PARADA: `paradas-e-avais`, `fila-e-dossie` e `raias-e-pouso`)
 
 RAIAS E POUSO, item 3 (cabecalho e demais itens em `raias-e-pouso` e `paradas-e-avais`):
