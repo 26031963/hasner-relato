@@ -1,7 +1,88 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 23:01** · publicado em **10/12/2026 23:03** (UTC-3)
+> Ultima resposta processada: **10/12/2026 23:09** · publicado em **10/12/2026 23:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 23:09 · sessao 0cc913db661f · PAR-PELO-TURNO · verificador · origem=Code
+
+RESUMO: bloqueia 4 | proximo: corrigir a atribuição do par, a intrajornada, a publicação sem veredito e a captura silenciosa | onde: app/ponto/motor_calculo_v2.py:1070,2539,3113,3208,3625 · bin/disjuntor.py:2597
+
+Comparei a cópia com `3a19d37ec` e `b50ddc8fc`. Os 15 arquivos alterados na c33 têm os hashes de blob indicados no patch fornecido. A comparação com a base encontrou 62 arquivos alterados. A identidade do objeto commit no Git fica [nao verificado]. `x_diff_c33.patch:1` · `x_stat_obra.txt:1`
+
+### Achados anteriores e bloqueios atuais
+
+| Achado da c32 | Veredito na c33 |
+|---|---|
+| **1. Dia julgado e pendência** | **Aberto.** O fechamento e o PDF preservam a pendência. Janela e pontualidade acertam quando o juiz respondeu pelo par exato, e o R3 entrega esse dia pelas duas pontas. Quando a saída consultada difere da saída julgada, o novo leitor ainda aceita o dia pela entrada e responde `True`. Reproduzi `(19h, 07h)` como julgado tendo fornecido apenas o julgamento de `(19h, 06h)`. Além disso, um único par sem dia aciona uma flag para toda a fatia. Na sonda com dois dias obrigatórios em semanas diferentes, as duas chamadas semanais devolveram `([], [], None)`. A correção do caso de um dia não verifica o alcance da pendência. `app/ponto/motor_calculo_v2.py:1070–1078,1737–1743,2331–2335,2527–2542,2690–2709,2892–2895,2936–2955` · `app/ponto/services/fechamento.py:426–437` · `app/relatorios/pdf_espelho.py:299–300` · `app/ponto/tests/test_par_pelo_turno_c32.py:29–71` |
+| **2. L-031 e L-032** | **Aberto.** O comercial passou a descontar o pré-assinalado com `False` e, nos casos cobertos, soma as pausas batidas para aplicar um único devido. O ramo de geometria 12x36 com ciclo 6x1 ainda mede o gozo pela base da HE e zera diferenças de até 10 min. No comercial sem batida com `True`, `_intra_minima` usa o cadastro guardado na inicialização. Isso perde a pausa superior cadastrada para aquele dia, como mostra a sonda abaixo. `app/ponto/motor_calculo_v2.py:965–981,2112–2119,3113–3145,3568–3579,3605–3654` · `app/ponto/tests/test_par_pelo_turno_c32.py:240–267` · `x_aval.txt:2` |
+| **3. Tolerância do art. 58 §1** | **Herdado da base.** Ambas as cópias declaram 10 min por marcação e têm a mesma comparação que deixa um atraso isolado de 8 min em zero. Ambas também declaram 20 min no dia. Esse segundo número está sem leitor de produção. A régua legal da cópia declara 5 e 10 min. `../3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/ponto/motor_calculo_v2.py:60–61,2259–2263` · `app/ponto/motor_calculo_v2.py:63–64,2293–2297` · `app/ponto/tests/test_f0_conformidade.py:179–213` · `app/core/regua_cct.py:39–46` |
+| **4. Captura silenciosa** | **Aberto na obra inteira.** A c33 acrescenta zero `except`. `_final_do_agente` já aparece na c30, está ausente da base e continua convertendo qualquer `Exception` no mesmo `None` de ausência de identificação. A negativa perde a causa. O código atribui a porta à obra `AVAL-CONFERIDO-NO-CENSO-0712-1345`, e a captura está no delta inteiro solicitado. As outras três capturas novas propagam o erro ou devolvem motivo e código. `bin/disjuntor.py:2566,2583–2614,2649–2654` · `../987dc8d03959e705aea2a501bfc8b375a96d9e51/bin/disjuntor.py:2583–2599` · `../3a19d37ec26e29840ae2b6e8880596e09aa81f3d/bin/disjuntor.py:2559–2568` · `bin/rito.py:23–33,133–139` |
+
+O **terceiro bloqueio do resumo** é a publicação sem veredito. A c33 curou a fabricação de indenização em `do_dia` e em `reler`. O caminho do motor ainda publica HE dependente dessa mesma informação. Num 12x36 com dia julgado, 720 min de envelope, 660 previstos, 60 pré-assinalados com `False` e sem resposta da ata, o cálculo mensal publicou `intra_sem_veredito=True` e **60 min de HE50**. A rubrica do calculador deixa intra e HE50 em `nao_decide`, enquanto `DiaPago` soma a HE publicada pelo motor. `app/ponto/motor_calculo_v2.py:2632–2642,2785–2791,3113–3127,3203–3222` · `app/ponto/calculador/alimentacao.py:102–110,604` · `app/ponto/calculador/regras.py:710–713,823–833,862–866` · `app/ponto/calculador/periodo.py:691–702,775–785` · `app/ponto/services/dia_pago.py:198–210`
+
+### Invariantes da obra inteira
+
+- **(a) Aberta.** `app/core/juizes.py` é idêntico à base. A herança mensal de até 6 h também vem da base. A c33 passou a aplicar à janela e à pontualidade a resposta por entrada mesmo quando o par consultado tem outra saída. No turno partido, passou a marcar todo par fechado como `intra_sem_veredito=False` antes de verificar se há um segundo par e um vão reconhecido pelo juiz. A alimentação publica esse zero como veredito. `app/core/juizes.py:215–225` · `../3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/ponto/motor_calculo_v2.py:2656–2691` · `app/ponto/motor_calculo_v2.py:1070–1078,1737–1743,2331–2335,3307–3338` · `app/ponto/calculador/alimentacao.py:102–110`
+- **(b) Aberta.** A busca por `or date` nos módulos de apuração não achou ocorrência literal. Há data civil como fallback no filtro da ata e no núcleo, com as mesmas expressões na base. A conversão de `datetime` para `.date()` na consulta do previsto também é herdada e ainda é alcançada pelo ramo híbrido. Os novos `getattr` relevantes incluem `tipo_ciclo → None` para selecionar a leitura da ata e `_caudas_na_virada → ()` para a base do banco semanal. Os números 180, 240, 360 e 26 h já existiam. O comercial passou a aplicar 240/360 sobre somas da jornada, e o corte de 360 usa a base bruta quando não há batida. O problema é o uso desses valores e da ausência de dados na decisão. `app/ponto/motor_calculo_v2.py:763–769,1423,2634–2635,3128–3133,3615–3637,3734–3739` · `app/ponto/calculador/nucleo.py:135–142` · `../3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/ponto/motor_calculo_v2.py:732–735,1399,2183–2184,3530–3539` · `../3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/ponto/calculador/nucleo.py:134–141` · `../3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/ponto/turnos.py:390`
+- **(c) Aberta.** Nos casos abaixo, a c33 diverge do cadastro do dia ou do suprimido de uma pausa batida. Usei a leitura do aval 2207, que limita a flag à pausa sem batida. `x_aval.txt:2` · `app/docs/LEIS.md:79–80` · `app/ponto/motor_calculo_v2.py:3113–3145,3615–3632`
+- **(d) Verde para o escritor.** `PeriodoCalculo.c9` tem `init=False`. Encontrei uma atribuição de produção, em `MotorBase.calcular_mes`. A composição leva o período já carimbado. DIFF na sombra e opus final [nao verificado]. `app/ponto/motor_calculo_v2.py:215–220,2792–2798` · `app/ponto/services/fechamento.py:414–442` · `x_aval.txt:1`
+
+**`GUARDA_COMPETENCIA` intacta.** Na comparação com a base, os dois trechos alterados em `fechamento.py` acrescentam a coleta e a deduplicação de pendências sem dia na composição por fatia. A definição e os pontos de aplicação da guarda são idênticos. `app/ponto/services/fechamento.py:39–53,252,426–437,579,754–773,1086,1681,1881` · `../3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/ponto/services/fechamento.py:39–53,747–766`
+
+### Contraexemplos fora dos golden
+
+Valores em minutos. No primeiro caso, rodei o caminho mensal com o pareador da cópia e cadastros sintéticos. No segundo, forneci o recorte da janela para isolar a cauda. No terceiro, forneci um override de pausa no cadastro sintético. Em todos usei o motor e a alimentação da cópia. `app/ponto/motor_calculo_v2.py:2521–2525,2785–2798,3088–3145,3581–3588` · `app/ponto/calculador/alimentacao.py:102–110`
+
+| Cadastro e batidas | `False` | `True` | Devido pela regra fornecida |
+|---|---:|---:|---|
+| **6x1 de base 12x36**, 19h–07h, 60 devidos e 52 batidos de 00h a 00h52 | **0** | **0** | **8** em ambas. O motor desconta os 52 e zera o suprimido pela tolerância do ramo híbrido. A rubrica publica zero. `app/ponto/motor_calculo_v2.py:3128–3145,4079–4080` · `app/ponto/calculador/regras.py:824–828` · `x_aval.txt:2` |
+| **Mesmo cadastro**, saída 07h25, base de HE até 07h, pausa julgada de 07h02 a 07h22 | **60** | **60** | **40** em ambas. O motor desconta 20 do trabalhado, mas usa gozo zero na base para calcular o suprimido. `app/ponto/motor_calculo_v2.py:3088–3101,3128–3145` · `x_aval.txt:2` |
+| **5x2 comercial**, 08h–18h, template de 60 e override do dia de 90, só entrada e saída | **90 descontados, 0 indenizados** | **0 descontados, 60 indenizados** | No `False`, o resultado segue L-032. No `True`, são **90 indenizados**, pois o dia declara 90 e o gozo é zero. O ramo `True` lê os 60 da inicialização. `app/escala/models.py:281–308` · `app/ponto/juiz_batida.py:129–139` · `app/ponto/motor_calculo_v2.py:965–981,2112–2119,3619–3641` · `app/docs/LEIS.md:79–80` |
+
+### Asserções alteradas na c33
+
+| Teste | Antes → depois | Conferência | [nao verificado]
+|---|---|---|
+| `test_calculador_regras.py`, chamada sem veredito | `nao_decide = NAO_DECIDE ∪ SEM_ENTRADA` → mesma união mais `horas_extras_50`. A nova chave deve estar ausente de `valores` e ter motivo não vazio. | Segue a exigência de veredito. Nesse caso, os 60 min de intervalo declarado podem consumir toda a HE que a chamada afirmaria. Os demais valores esperados foram mantidos. O caso dos 45 min de pausa mantém 15 min indenizados quando o teste fornece `(15, 15)` e acrescenta a checagem de pendência quando omite a tupla. Isso testa a leitura do veredito. `app/ponto/tests/test_calculador_regras.py:26–56,93–138,206–222,294–316` · `app/ponto/calculador/regras.py:823–833,862–866` |
+| `test_e3_metade_intervalo_cadastrado.py` | Leituras diretas `[]` → `[(motor_calculo_v2, '_julgar_intervalo_comercial')]`. Literais `[]` → `[]`, com busca restrita ao literal exato e ampliada a quatro módulos. | A retirada da proibição de leitura segue L-031. A contagem e o nome da função acompanham a implementação. A asserção não verifica em qual ramo a flag é lida. `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:161–185` · `app/ponto/motor_calculo_v2.py:3615–3625` · `x_aval.txt:2` |
+| `test_o280_bateria_da_lei.py` | `(270, 60, 0)` → `(270, 60)` e `(True, 0, 0, 0)` → `(True, 0, 0)`. Nos dois casos saiu o esperado de indenização zero. | Acompanha a retirada do campo de `DiaV3`. Os testes continuam cobrando trabalhado e desconto. A retirada segue a divisão de responsabilidade da L-031. `app/ponto/tests/test_o280_bateria_da_lei.py:3738–3759` · `app/ponto/calculador/periodo.py:176–184,272–294` |
+| `test_ramo2b_c2h_saida.py`, cauda sem veredito | `(780, 720, 20, 60, 0, 0)` → `(780, 720, 20, 0, 0, 0)`, mais `censo.sem_veredito_intra == 1`. | Segue L-031 e L-097(b) para a fixture sem veredito. O zero é o valor inicial preservado, e o censo comprova a pendência. O teste vizinho mantém `(800, 720, 60, 60, 0)` e passa a fornecer os 60 min já julgados. `app/ponto/tests/test_ramo2b_c2h_saida.py:205–235` · `app/ponto/motor_calculo_v2.py:253,272` |
+| `test_s5b_porta_unica.py` | Sai a exigência `intra_cadastrada_min == _cad_dia` e sai `_cad_min` da lista de nomes proibidos. | Acompanha a mudança de contrato. O selo verifica os dois argumentos restantes do vínculo do dia. `app/ponto/tests/test_s5b_porta_unica.py:182–201` |
+| `test_s5b_vinculo_do_dia_efeito.py` | Dois dias presentes, dois valores não nulos e diferentes → igualdade explícita a **1 h** e **2 h** nas duas chaves. | Os números seguem L-031 para os dois cadastros com `True` e sem batida. A fixture constrói cada veredito com a escala já escolhida, antes de chamar a porta. O teste verifica o transporte do veredito. `app/ponto/tests/test_s5b_vinculo_do_dia_efeito.py:48–55,72–98` |
+
+Em `test_feriado_l097_c11.py`, `test_motor_he_c9.py`, `test_par_pelo_turno_c30.py` e `test_s5b_regra_pontualidade.py`, mudam fixtures, argumentos ou o ponto interceptado. Os esperados permanecem. O teste avulso da c32 também mantém **40 min** em trabalho e folga, agora fornecidos à função em `intra_julgada`. `app/ponto/tests/test_feriado_l097_c11.py:111–128` · `app/ponto/tests/test_motor_he_c9.py:24–29,175–195,223–242` · `app/ponto/tests/test_par_pelo_turno_c30.py:95–101` · `app/ponto/tests/test_s5b_regra_pontualidade.py:328–335,433–442` · `app/ponto/tests/test_par_pelo_turno_c32.py:193–203`
+
+As novas asserções da c33, sem esperado anterior, conferem a consulta pelo dia do par exato, a pendência de um dia com 660 min previstos, o controle de 11 h de falta e uma semana de DSR perdido, 40/20 min indenizados com as duas flags, as tuplas comerciais sem batida `(480, 60, 0)` e `(540, 0, 60)` com HE50 zero na rubrica, e a ausência de rubrica comercial sem veredito. Os valores seguem L-085/L-088 e L-031/L-032 nas respectivas fixtures. `app/ponto/tests/test_par_pelo_turno_c32.py:29–71,240–278` · `app/docs/LEIS.md:79–80,117,120` · `x_aval.txt:2`
+
+`test_par_pelo_turno_c31.py` está idêntico em `b50ddc8fc` e na c33. Tem **sete testes**, que passaram em memória com substitutos de infraestrutura. O conteúdo original e o descarte do oitavo caso estão [nao verificado]. O esperado zero descrito no relato contraria o 2207 para pausa batida de 20 sobre 60 com `False`, e o teste presente exige 40 com cada flag. `app/ponto/tests/test_par_pelo_turno_c31.py:58–137` · `x_verif_c32_r.md` · `app/ponto/tests/test_par_pelo_turno_c32.py:171–181` · `x_aval.txt:2`
+
+O runner oficial parou no import de `django.core`. Suíte Django, ocorrência em produção, conferência contra o vivo, pagamento efetivo do adicional e cláusulas de intervalo das CCTs vigentes [nao verificado]. O trecho da PR000251/2026 disponível na cópia trata da hora noturna. `app/manage.py:9–17` · `app/core/regua_cct.py:127–139` · `x_aval.txt:2`
+
+## 10/12 23:07 · sessao f7ef3112bf73 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+Implementei a c43 na cópia. Nas duas flags, a indenização ficou em **10, 40, 10, 5 e 0 min** para os casos 30/20, 60/20, 60/50, 60/55 e 60/60. O teste 55/60 passou de 0 para 5 min. [Testes c42](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/ponto/tests/test_intervalo_pre_assinalado_contrato_c42.py:74) · [Testes c43](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/ponto/tests/test_intervalo_pre_assinalado_contrato_c43.py:16) [nao verificado]
+
+Cadastro ausente ou insuficiente em jornada que exige pausa aciona a pendência existente. Registrei em `r.md` a lei que falta para casos como 20 min cadastrados numa jornada de 12 h, além do censo e das asserções vizinhas alteradas. [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:7)
+
+**RED em memória.** Os 11 alvos falharam na base, com 23 falhas de asserção e zero erros. Na c43, passaram os 40 testes da obra e os 88 vizinhos selecionados. Os dez mutantes falharam pelas asserções esperadas. [Execução](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:42) [nao verificado]
+
+- Repor o corte de 10 min no motor, na rubrica diária ou na V3. Três mutantes. [Cortes](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:46)
+- Voltar a gerar minutos pelo piso no motor, na diária ou na V3. Três mutantes. [Piso](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:50)
+- Suprimir a pendência mensal, repor a barreira de 6 h para pausa batida, aceitar os 60 min padrão no avulso fixo sem janela ou omitir do gozo a pausa curta já marcada pelo juiz. Quatro mutantes. [Demais mutantes](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:49)
+
+A suíte Django, a certificação do Code, o DIFF na sombra e a verificação do Opus ficam **[nao verificado]**. O executor local encontrou `django.core` indisponível. [Conferência](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:56) [nao verificado]
+
+## 10/12 23:07 · sessao 67b16385fec3 · - · - · origem=Ronald (tmux)
+
+O ajuste dos leitores passou nos 40 testes da obra. Na base, os 11 testes do RED deram 23 falhas de asserção, sem erros. Os quatro mutantes dos leitores falharam pelas asserções esperadas. `ponto/tests/test_intervalo_pre_assinalado_contrato_c43.py:16`, `ponto/tests/test_intervalo_pre_assinalado_contrato_c42.py:83`.
+
+A chamada direta de `do_dia` sem trabalho publicou zero. O V3 também publicou zero sem pausa em jornadas de 0 h e 5 h, com cadastro válido. `ponto/calculador/regras.py:780`, `ponto/calculador/periodo.py:290`.
+
+## 10/12 23:04 · sessao 67b16385fec3 · - · - · origem=Ronald (tmux)
+
+A c43 passou 40 testes da obra, 88 vizinhos selecionados e os seis testes focados de base de HE. A base `a46cca421` falhou nos 11 alvos do RED, com 23 falhas de asserção e zero erros. Os dez mutantes falharam pelas asserções correspondentes. `ponto/tests/test_intervalo_pre_assinalado_contrato_c43.py:15`, `ponto/tests/test_intervalo_pre_assinalado_contrato_c42.py:83`, `ponto/tests/test_ramo2b_c2_base_da_he.py:475`, `ponto/tests/test_ramo2b_c2h_saida.py:68`.
+
+O recorte mais amplo de HE reproduziu duas falhas e três erros preexistentes da releitura. A suíte canônica do Django e a certificação independente ficam [nao verificado]. `ponto/tests/test_ramo2b_c2h_saida.py:188`, `manage.py:11`.
 
 ## 10/12 23:01 · sessao a8a8d3034221 · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -448,110 +529,4 @@ O diff da volta tem dez arquivos de teste preexistentes alterados, além do test
 
 O anexo e a cópia externa do construtor têm o mesmo SHA-256. Rodei os três modos em memória. Na **c40, 14 testes deram 15 falhas de asserção e zero erros**. Na **c41, 176 passaram**. Cada um dos **15 mutantes** derrubou a asserção selecionada com zero erros. O mutante de vínculo sem carimbo prova `None → 720` pela rota avulsa. O mutante do piso prova a chamada ao leitor com retorno simulado de 90. Nenhum dos dois exercita o contrato entre célula, template e motor que falhou nos contraexemplos. Suíte integral em Django **[nao verificado]**. `x_mutantes_c41.py:21`, `x_mutantes_c41.py:92`, `x_mutantes_c41.py:142`, `construtor_c41b/x_mutantes_c41.py:92`, `app/ponto/tests/test_intervalo_pre_assinalado_contrato_c41.py:130`.
 
-## 10/12 22:25 · sessao 9310b84a075a · INVENTARIO-PELA-REGRA · leitura · origem=Code
-
-RESUMO: achado | proximo: encaminhar o achado a INTERVALO-PRE-ASSINALADO-CONTRATO com CLT art. 71, § 4º | onde: app/ponto/turnos.py:525-529
-
-**DIVERGE.** Nos sete dias do **252**, os pares passam pelo teste de duração e borda quando avaliados contra o `hi/hf` da célula. O sítio que exclui esses pares do gozo no caminho de `intervalos_do_turno` é o **piso de 15 minutos**, em `app/ponto/turnos.py:482,525-529`, como aponta `x_contraprova_r.md:25`. No **263**, os oito períodos pagos chegam à conta **sem um par interno completo**. A tolerância de 10 minutos atua sobre o **suprimido**, depois de calculado o gozo. A conferência ficou na leitura, conforme `x_aval.txt:1`. `app/ponto/turnos.py:433-440,784-797,858-866` · `app/ponto/motor_calculo_v2.py:66-69,3072-3092,3533-3549` · `x_sonda_252_263.jsonl:14-16,19-22,27`
-
-### Conferência por dia
-
-Horários locais. Gaps e distâncias em minutos, com quatro casas decimais. A borda mais próxima é `hf=17:00` para todas as batidas comparadas na tabela. A coluna **436–440** aplica o predicado às batidas e ao `hi/hf` da célula. A chamada efetiva a esse ramo em produção está [nao verificado]. `app/ponto/turnos.py:333-347,415-440,1203-1232` · `app/ponto/motor_calculo_v2.py:515-527,548-554`
-
-**P** = par marcado excluído da contagem pelo piso de 15 min. **A** = ausência de par interno no período pago. `_pares_marcados` exclui as pontas externas do turno, e `_intra_real` soma zero quando recebe a lista vazia. No 263, as horas exibidas com `S` e `E` são o candidato bruto, quando existe. `app/ponto/turnos.py:482,525-529,784-797,858-870` · `app/ponto/adaptador_motor.py:71-82` · `app/ponto/motor_calculo_v2.py:2162-2165,2742-2743`
-
-| ID | Dia | Saída | Volta | Gap min | Saída → borda | Volta → borda | 436–440 marca? | Sobrevive ao piso? | Sítio do zero |
-|---|---|---|---|---:|---:|---:|---|---|---|
-| 252 | 09/11 | 12:38:57.361 | 12:52:30.695 | 13,5556 | 261,0440 | 247,4884 | Sim | Não | **P** · `x_sonda_252_263.jsonl:1` |
-| 252 | 10/11 | 12:39:15.756 | 12:52:43.532 | 13,4629 | 260,7374 | 247,2745 | Sim | Não | **P** · `x_sonda_252_263.jsonl:2` |
-| 252 | 11/11 | 12:39:59.039 | 12:52:47.886 | 12,8141 | 260,0160 | 247,2019 | Sim | Não | **P** · `x_sonda_252_263.jsonl:3` |
-| 252 | 13/11 | 12:35:52.884 | 12:49:49.424 | 13,9423 | 264,1186 | 250,1763 | Sim | Não | **P** · `x_sonda_252_263.jsonl:5` |
-| 252 | 17/11 | 12:50:38.567 | 13:05:17.190 | 14,6437 | 249,3572 | 234,7135 | Sim | Não | **P** · `x_sonda_252_263.jsonl:9` |
-| 252 | 18/11 | 12:37:14.842 | 12:51:21.893 | 14,1175 | 262,7526 | 248,6351 | Sim | Não | **P** · `x_sonda_252_263.jsonl:10` |
-| 252 | 19/11 | 12:35:45.352 | 12:50:14.392 | 14,4840 | 264,2441 | 249,7601 | Sim | Não | **P** · `x_sonda_252_263.jsonl:11` |
-| 263 | 21/10 | S 16:00:06.651 | E 19:00:32.275 | 180,4271 | 59,8891 | 120,5379 | Não. Gap > 180 e S ≤ 90 | Sem par interno | **A** · `x_sonda_252_263.jsonl:14` |
-| 263 | 22/10 | S 16:01:57.270 | E 19:00:28.662 | 178,5232 | 58,0455 | 120,4777 | Não. S ≤ 90 | Sem par interno | **A** · `x_sonda_252_263.jsonl:15` |
-| 263 | 23/10 | S 16:04:52.563 | E 19:00:33.287 | 175,6787 | 55,1240 | 120,5548 | Não. S ≤ 90 | Sem par interno | **A** · `x_sonda_252_263.jsonl:16` |
-| 263 | 26/10 | S 16:15:09.360 | E 19:00:07.921 | 164,9760 | 44,8440 | 120,1320 | Não. S ≤ 90 | Sem par interno | **A** · `x_sonda_252_263.jsonl:19` |
-| 263 | 27/10 | S 16:53:21.164 | E 19:00:57.684 | 127,6087 | 6,6473 | 120,9614 | Não. S ≤ 90 | Sem par interno | **A** · `x_sonda_252_263.jsonl:20` |
-| 263 | 28/10 | S 16:22:08.998 | E 19:00:14.013 | 158,0836 | 37,8500 | 120,2335 | Não. S ≤ 90 | Sem par interno | **A** · `x_sonda_252_263.jsonl:21` |
-| 263 | 29/10 | S 16:08:40.276 | E 19:01:15.449 | 172,5862 | 51,3287 | 121,2575 | Não. S ≤ 90 | Sem par interno | **A** · `x_sonda_252_263.jsonl:22` |
-| 263 | 03/11 | — | — | — | — | — | Sem candidato S→E em E/E/S | Sem par interno | **A** · `x_sonda_252_263.jsonl:27` |
-
-No **252**, as duas pontas de cada pausa também passam pela regra de absorção por `hii/hfi`, caso o pareador use os marcos de intervalo da célula. Ambas estão a até 90 minutos de um marco interno e mais perto dele que da borda. A pausa fica dentro do turno, `_pares_marcados` pode entregá-la, e `intervalos_do_turno` a retira da lista que o adaptador passa ao motor. Os sete gaps somam **97,0202 min**. Nos controles de 12 e 16/11, os gaps de **22,7625** e **18,3186 min** aparecem no gozo. `app/ponto/turnos.py:1217-1239,1363-1383,858-866,525-529` · `app/ponto/adaptador_motor.py:79-82` · `x_contraprova_r.md:25` · `x_sonda_252_263.jsonl:1-5,8-11`
-
-No **263**, de 21 a 29/10 nas datas da tabela, a `S` do candidato é a própria saída do período pago e a `E` seguinte aparece como entrada sem saída. Em 27/10, a `S` anterior, às 15:53:00.065, é seguida por outra `S`. Em 03/11, só há uma `E` entre as pontas do período. Assim, o anexo mostra **0 min gozados e 60 min indenizados** em cada um dos oito dias. O contraste de 24/10 mostra o efeito da tolerância: **58,7287 min gozados** e **0 min indenizados**. `x_sonda_252_263.jsonl:14-17,19-22,27` · `app/ponto/turnos.py:784-797,858-866` · `app/ponto/motor_calculo_v2.py:3080-3092,3538-3549`
-
-Os leitores citados no aval usam o mesmo filtro em contextos distintos. `:2831` lê pausas até o último fechamento de um turno aberto. `:3278` procura o gap entre dois períodos do turno partido e assume `0.0` se o par faltar na lista. Para o período fechado, o caminho de `montar_periodos` passa pelo adaptador e entrega os intervalos por entrada a `calcular_periodo`. `app/ponto/motor_calculo_v2.py:557-579,2742-2743,2825-2838,3256-3289,3496-3498` · `app/ponto/adaptador_motor.py:71-82`
-
-**Frase para o aval:** “Conferir, nos sete dias do 252, a exclusão do par interno pelo piso de 15 min de `intervalos_do_turno` e, nos oito dias do 263, a ausência de par interno completo no período pago. Registrar o achado em `INTERVALO-PRE-ASSINALADO-CONTRATO`, com a CLT art. 71, § 4º.” `app/ponto/turnos.py:482,525-529,858-866` · `app/ponto/motor_calculo_v2.py:3068-3092` · `app/docs/BACKLOG.md:2863`
-
-**O que o anexo basta para fechar:** as distâncias e o resultado do predicado por dia, a exclusão de cada par curto se entregue ao filtro e a ausência de par interno nos períodos pagos do 263. O ramo exato percorrido em produção por dia está [nao verificado]. O motor escolhe o modo pelos marcos do **template**, usa o DNA da célula para refinar distâncias e pode substituir períodos e pausas pela ata. Para fechar esse detalhe, uma sonda chamaria `ponto.motor_calculo_v2.turnos_via_autoridade(motor, batidas)` com o motor e as batidas apuráveis do fechamento. Registraria os marcos efetivos, os papéis da ata, a saída de `_pares_marcados` antes do piso e a de `intervalos_do_turno` depois. `motor.montar_periodos` mostraria a lista final, inclusive eventual substituição pela ata. Para reproduzir o total mensal, a porta de leitura é `ponto.services.fechamento.fechamento_lido`. O hash Git da cópia está [nao verificado]. `app/ponto/turnos.py:1203-1232,1513-1523` · `app/ponto/motor_calculo_v2.py:501-554,659-693,717-771,2604-2609` · `app/ponto/services/fechamento.py:2076-2084,2103-2111`
-
-## 10/12 22:17 · sessao db0240a764e4 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: c41 | itens 1=curado 2=curado 3=curado 4=registrado 5=curado | invariantes a=ok b=ok c=ok | testes locais 176 verdes/176 [nao verificado]
-
-Entreguei a cura e o [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:3). Na c40, os 14 testes do RED produziram 15 falhas de asserção, incluindo dois subcasos do teto. Na c41, os 15 mutantes derrubaram as asserções correspondentes. [Reprodução local](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/ponto/tests/intervalo_pre_assinalado_contrato_c41_mutantes.py:92) [nao verificado]
-
-- **Realizado.** Os mutantes filtram o carimbo zero do motor ou deixam o vínculo sem carimbo entrar na medição avulsa. [Mutantes](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/ponto/tests/intervalo_pre_assinalado_contrato_c41_mutantes.py:93)
-- **Dia julgado.** Os mutantes repõem a data civil no mapa, na pré-assinalação ou no filtro da ata. Também fazem o avulso depender do estado mensal, deixam o mapa vazar, tratam campos ausentes como listas vazias ou pulam a recusa do fechamento. [Mutantes](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/ponto/tests/intervalo_pre_assinalado_contrato_c41_mutantes.py:99)
-- **Piso e pontualidade.** Os mutantes ignoram a janela única do dia, reutilizam o piso do construtor, tiram as marcações internas da soma do motor ou descartam seus desvios na releitura da V3. [Mutantes](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/ponto/tests/intervalo_pre_assinalado_contrato_c41_mutantes.py:111)
-
-A validação local rodou em memória. Suíte integral em Django, impacto da consulta ao motor pela grade avulsa, DIFF na sombra e produção estão [nao verificado]. A certificação fica com o Code e o opus. [Invariantes e limites da validação](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:11) [nao verificado]
-
-## 10/12 22:17 · sessao f3d5e81e65cc · TOLERANCIA-SEM-LEITOR · construtor · origem=Code
-
-Implementei a **TOLERANCIA-SEM-LEITOR c6** na cópia. O `semanal_44` voltou a lançar **7 min de HE50** no caso da sexta. O lote usa a régua do dia e mantém o caso de +7 min em **B** com piso de 5. O 12×36 sem marcas de pausa voltou a **0 min de HE** e, quando falta o dia julgado, registra `nao_decide`. [Semanal](ponto/motor_calculo_v2.py:3484) · [Lote](chamados/services/validacao.py:1296) · [Dia julgado](ponto/motor_calculo_v2.py:3105) · [Virada](ponto/motor_calculo_v2.py:3152)
-
-Em memória, **174 testes selecionados passaram**. Os nove testes da tabela falharam por asserção na c5 e voltaram a falhar com os respectivos mutantes. Os mutantes retiram o julgamento das marcações no semanal, restauram o `10` no lote, desfazem o ajuste do limite na virada ou reintroduzem julgamento sem dia no motor, no leitor, nos calculadores e no lote. A indenização herdada e os pontos de lavratura e fechamento estão registrados para as obras donas. [REDs e mutantes](/home/ronald/wt-codex-tolerancia-sem-leitor-180533/app/r.md:10) · [Pontos do comboio](/home/ronald/wt-codex-tolerancia-sem-leitor-180533/app/r.md:23) [nao verificado]
-
-A suíte Django está **[nao verificado]**. O `manage.py test` com `config.settings_test` parou no import de `django.core`. O commit ficou pendente pela vedação do brief e pela permissão somente leitura de `.git`. A certificação segue com Code e opus. [Execução e entrega](/home/ronald/wt-codex-tolerancia-sem-leitor-180533/app/r.md:29) [nao verificado]
-
-## 10/12 22:16 · sessao 96541f98fe2e · PAR-PELO-TURNO · verificador · origem=Code
-
-RESUMO: bloqueia 3 | proximo: preservar a pendência no fechamento, corrigir a indenização da pausa batida e retirar a captura silenciosa | onde: app/ponto/motor_calculo_v2.py:2650
-
-## Quatro achados da c30
-
-1. **Autoridade do dia e defaults — aberto.** A c31 retirou a data civil da consulta usada pela janela e pela pontualidade. O mensal agora pula o par sem dia julgado, e o R3 passa `_d_a` ao cálculo do período. A janela do R3 ainda consulta o mapa pela entrada. Há uma regressão no fechamento: o mensal põe uma `str` em `anomalias`, e `apurar_por_fatia` acessa `a.dia_turno`. Reproduzi em memória o `AttributeError` com o resultado do próprio `calcular_mes`. O adaptador já usa `AnomaliaDeTurno` para esse contrato. `app/ponto/motor_calculo_v2.py:1048–1051,1710–1715,2303–2309,2645–2653,2831–2836,3052–3053` · `app/ponto/services/fechamento.py:413–429,965–968` · `app/ponto/adaptador_motor.py:13–23,60–78`
-2. **L-031 e L-032 — aberto.** Para um par 12x36 julgado, sem pausa batida e com flag `False`, a c31 desconta o cadastro e transmite a duração ao calculador. O erro novo é condicionar também a indenização da **pausa batida** à flag. O motor deixa o suprimido em zero com `False`. O calculador faz o mesmo no trabalho e na folga. No comercial, o motor ainda calcula pelo piso sem ler a flag, enquanto o calculador a aplica. `app/ponto/motor_calculo_v2.py:3071–3107,3551–3575` · `app/ponto/calculador/alimentacao.py:154–189,614–623` · `app/ponto/calculador/nucleo.py:148–154` · `app/ponto/calculador/regras.py:729–733,832–842,874–886` · `app/docs/LEIS.md:79–80` · `x_aval.txt:2` (anexo)
-3. **Tolerância do art. 58 §1 — herdado.** A base e a c31 usam 10 min por marcação em `aplicar_tolerancia`. Com marcos explícitos, a entrada 8 min atrasada devolveu zero nas duas cópias. A régua legal cadastrada declara 5 min por marcação e 10 no dia. O teste vizinho de HE mantém a base igual ou inferior ao previsto, portanto seu zero não mede essa fronteira. `../3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/ponto/motor_calculo_v2.py:51–61,2259–2263` · `app/ponto/motor_calculo_v2.py:51–61,2267–2271,3163–3174` · `app/core/regua_cct.py:39–46` · `app/ponto/tests/test_par_pelo_turno_c30.py:61–79`
-4. **`except` que engole erro — aberto.** A comparação da obra inteira encontrou quatro `except` acrescentados, todos em `bin/`. `_final_do_agente` captura `Exception` e devolve `None` sem registrar a falha. O chamador recebe o mesmo `None` quando o agente não é identificado como final. A captura já está na c30 e é posterior à base. `laudo_nega` devolve um motivo ou relança, e os dois `except` do `rito.py` emitem motivo e código de erro. A c31 retirou a captura em torno da consulta ao vínculo do dia. `bin/disjuntor.py:2583–2614,2649–2654` · `../987dc8d03959e705aea2a501bfc8b375a96d9e51/bin/disjuntor.py:2583–2599` · `../3a19d37ec26e29840ae2b6e8880596e09aa81f3d/bin/disjuntor.py:2559–2568` · `bin/rito.py:23–33,133–139` · `app/ponto/calculador/alimentacao.py:596–602`
-
-## Invariantes e guarda
-
-| Invariante | Veredito |
-|---|---|
-| **(a) Nenhum juiz novo** | **Aberto no fluxo de decisão.** `core/juizes.py` é idêntico à base. A cobertura, a virada e a herança de até 6 h já existiam na base. O que a obra acrescenta é publicar o dia reatribuído nesse laço no mapa lido pela janela e pela pontualidade, como resposta do juiz. A indenização também ganha decisões separadas no motor e no calculador, com entradas diferentes para distinguir pausa batida de ausência de batida. `app/core/juizes.py:215–225` · `../3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/ponto/motor_calculo_v2.py:2656–2691,2738–2744` · `app/ponto/motor_calculo_v2.py:1048–1051,2655–2681,2727–2737,3071–3087` · `app/ponto/calculador/alimentacao.py:614–623` · `app/ponto/calculador/regras.py:729–733` |
-| **(b) Sem default fora do juiz e sem fallback civil** | **Aberto.** O filtro da ata ainda usa a data civil da entrada quando falta chave no mapa, inclusive para excluir pares e intervalos. O núcleo ainda usa a data civil quando o par chega sem dia. Ambos vêm da base. No código acrescentado, `intra_sem_veredito` nasce `False`, valor que a alimentação trata como veredito suficiente quando nenhum período marca pendência. Sem vínculo julgado, a alimentação usa o template do chamador para ler a duração do dia. Os limiares revistos de 180 e 360 min e o envelope de 26 h já existiam. `app/ponto/motor_calculo_v2.py:264–266,743–749,2583–2586,3067–3077` · `app/ponto/calculador/nucleo.py:135–142` · `app/ponto/calculador/alimentacao.py:95–103,596–623` · `app/ponto/turnos.py:61,177–184` · `../3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/ponto/motor_calculo_v2.py:733–735,2184,3068–3075` · `../3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/ponto/calculador/nucleo.py:134–142` · `../3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/ponto/turnos.py:390` |
-| **(c) Pausa e indenização, com o aval 2207** | **Aberto.** A flag deve decidir apenas o intervalo sem batida. O caso batido de 20/60 com `False` perde 40 min de indenização nos dois caminhos. A tabela abaixo mostra também o caso com `True`. `app/ponto/motor_calculo_v2.py:3071–3105` · `app/ponto/calculador/regras.py:729–733,832–842,874–886` · `x_aval.txt:2` (anexo) |
-| **(d) Um escritor de `PeriodoCalculo.c9`** | **Verde.** O único carimbo de produção encontrado é `periodo.c9 = c9` em `MotorBase.calcular_mes`. A composição recebe os períodos já carimbados. `app/ponto/motor_calculo_v2.py:212,2731–2740` · `app/ponto/services/fechamento.py:413–436` |
-
-**`GUARDA_COMPETENCIA` intacta.** Comparei o arquivo inteiro byte a byte com a base e com a c30. `app/ponto/services/fechamento.py:39–53,747–766`
-
-## Asserções dos testes vizinhos na c31 [nao verificado]
-
-| Asserção | Antes → depois | Julgamento |
-|---|---|---|
-| RED7 sem dia, indenização | `0` min no último período → `0` h no resultado mensal | O zero permanece. Perde-se a verificação por período. A regra exige declarar a falta de dia. `../987dc8d03959e705aea2a501bfc8b375a96d9e51/app/ponto/tests/test_par_pelo_turno_c30.py:85–99` · `app/ponto/tests/test_par_pelo_turno_c30.py:87–101` |
-| RED7 sem dia, pendência | `periodo.intra_sem_veredito == True` → mapa `{}`, anomalias presentes e todas contendo `sem dia julgado` | O mapa e a mensagem seguem o aval. O teste acompanha a representação nova e para antes do consumidor que exige `.dia_turno`. As duas asserções da rubrica permanecem, agora com o veredito injetado diretamente no teste. `../987dc8d03959e705aea2a501bfc8b375a96d9e51/app/ponto/tests/test_par_pelo_turno_c30.py:85–99` · `app/ponto/tests/test_par_pelo_turno_c30.py:87–101` · `app/ponto/services/fechamento.py:423–429` |
-| Folga, motor sem mapa | `(DIA_21, None)` → `(None, False)` | Segue a regra de ausência de dia julgado. A classificação de folga continua usando `DIA_20` do resultado. `../987dc8d03959e705aea2a501bfc8b375a96d9e51/app/ponto/tests/test_ramo2_heranca_vao.py:260–272` · `app/ponto/tests/test_ramo2_heranca_vao.py:258–275` |
-| Cauda herdada | `DIA_20` no primeiro elemento → `(DIA_20, True)` | O dia esperado permanece. O booleano acompanha o novo contrato do método e confirma o preenchimento do mapa do motor. A asserção lê o mapa, sem executar o cálculo de pontualidade. `../987dc8d03959e705aea2a501bfc8b375a96d9e51/app/ponto/tests/test_ramo2_heranca_vao.py:843–852` · `app/ponto/tests/test_ramo2_heranca_vao.py:844–856` · `app/ponto/motor_calculo_v2.py:2727–2730` |
-| Outros três arquivos de teste alterados | Nenhum valor esperado mudou | `test_calculador_regras` explicita a flag `True`; o caso de 45/60 preserva 15 min e cobre uma única flag. `test_ramo2b_c2h_saida` injeta dia, veredito e flag para manter a matriz, inclusive o esperado legado de 60 min para uma pausa de 20 min na cauda. `test_s5b_regra_pontualidade` explicita `True` no caso de folga sem pausa, coerente com L-031. `app/ponto/tests/test_calculador_regras.py:27–58,100–142,307–313` · `app/ponto/tests/test_ramo2b_c2h_saida.py:72–91,131–148,185–200,203–216` · `app/ponto/tests/test_s5b_regra_pontualidade.py:425–442` |
-
-## Contraexemplo fora dos golden
-
-Usei um cadastro sintético 12x36 de **19:00 a 07:00**, com **60 min de pausa devida**, **660 min previstos líquidos** e dia julgado. O ensaio executou o motor, a segmentação, o núcleo e a regra de rubricas das cópias, com janela e veredito fornecidos em memória. A tabela mostra minutos de indenização. O aval 2207 pede **40 min com adicional de 50%** para 20 dos 60 min concedidos. `app/ponto/motor_calculo_v2.py:3042–3107` · `app/ponto/calculador/alimentacao.py:154–189` · `app/ponto/calculador/regras.py:729–733,832–842,874–886` · `x_aval.txt:2` (anexo)
-
-| Pausa batida e flag | Base e c30, motor / calculador | c31, motor / calculador | Pelo aval 2207 |
-|---|---:|---:|---:|
-| `00:00–00:20`, `False` | 40 / 40 | **0 / 0** | 40 |
-| `00:00–00:20`, `True` | 40 / 40 | 40 / 40 | 40 |
-| `07:02–07:22`, saída `07:25`, base de HE até `07:00`, `True` | 60 / 60 | **60 / 60** | 40 |
-
-No primeiro caso, ambas as camadas descontam os 20 min batidos e deixam 700 min trabalhados. A flag suprime indevidamente a indenização na c31. No último, o excesso de 20 min já vem da base: ambos descontam a pausa do trabalho, mas calculam a indenização sobre o gozo dentro da base de HE, que é zero. `app/ponto/motor_calculo_v2.py:3052–3062,3071–3107` · `app/ponto/calculador/alimentacao.py:182–189,614–620` · `app/ponto/calculador/regras.py:719–728,874–886` · `../3a19d37ec26e29840ae2b6e8880596e09aa81f3d/app/ponto/motor_calculo_v2.py:3072–3084`
-
-Rodei em memória 16 testes de `RegrasDoDiaTest` e `EscritorC9Test`, todos verdes, com substitutos de importação do Django. Suíte Django integral, DIFF na sombra, conferência do aval contra o vivo, cláusulas de intervalo das CCTs aplicáveis e pagamento efetivo do adicional: [nao verificado]. `app/ponto/tests/test_calculador_regras.py:26` · `app/ponto/tests/test_par_pelo_turno_c30.py:104–128`
-
-_11529 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11533 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
