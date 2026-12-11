@@ -1492,6 +1492,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 22:33 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 contrato_2224/r.rc (22:31 rc=0): verde -- contrato v-proxima com 8 itens + B1/B2 (a-e cada, LISTA DE ARQUIVOS: disjuntor.py + test_censo_antes_da_vaga.sh); merge do nucleo na wt antiga recusado pelo B3 (sem recibo, esperado) -> wt nova /home/ronald/wt-aval-conferido-v7 = main 1f4cf8534 + nucleo 4eb886264 (git apply -3 limpo, commit base 8f3fffb9e); construtor opus lancado (Agent, PAPEL construir, ARQUIVOS bin/disjuntor.py bin/tests/test_censo_antes_da_vaga.sh)
 - 22:33 cct_2215 v1 rc=4 22:26 (raspagem nao le PDF como anexo, UnicodeDecodeError) -> relancado 22:32 com o PDF lido do disco pelo caminho (slot 4)
 - 22:35 colhido INTERVALO-PRE-ASSINALADO-CONTRATO cct_2215/r.rc (22:34 rc=0): bloqueia 1 -- aval 2215 diz que o SDF ja paga o intervalo no piso; a cl. 25 (p.11) traz R$ 167,19 de remuneracao do intervalo como parcela ao lado do piso de R$ 1.040,32 -> frase do SDF volta ao Ronald; cct_2215b lancado (cl. 35/36 + 2207 + texto do complemento da L-031, sem o SDF)
+- 22:36 colhido PAR-PELO-TURNO construtor_c32/r.rc (22:36 rc=0): verif_c31 curado (pendencia sem dia vira AnomaliaDeTurno; pausa batida curta indeniza 40 com qualquer flag, aval 2207); tolerancia herdada (dona TOLERANCIA); 109 testes locais; commit da sessao na wt b50ddc8fc; verif_c32 Codex lancado 22:36
+- 22:38 colhido INTERVALO-PRE-ASSINALADO-CONTRATO cct_2215b/r.rc (22:37 rc=0): bloqueia 2 contra o CODIGO, nao contra a lei -- (1) devido = max(cadastro, piso) em motor_calculo_v2.py:2082-2084 (cadastro 30/batido 20 da 40, regra 2215 da 10); (2) tolerancia 10 min na indenizacao em :66-69/:3080-3092 (60/50 da 0, regra 10). DECIDIDO PELA LEI L-110 + aval 2215 (devido = cadastro; suprimido = devido - batido; cl. 37 VII nao trata intervalo) | contestavel: os dois viram itens de cura da INTERVALO (para o verif do c42 / c43). CCT conferida: cl. 35 (p.15), 36 par. unico (p.16), sem regra propria de gozo parcial. cct_2215c (so redacao do complemento da L-031) lancado 22:38
+- 22:39 colhido INTERVALO-PRE-ASSINALADO-CONTRATO cct_2215c/r.rc (22:38 rc=0): verde -- complemento da L-031 gravado em app/docs/LEIS.md logo apos a L-031 (devido = cadastro; suprimido = devido - batido sem tolerancia; +50% qualquer flag; casos 60/20->40, 30/20->10, 60/50->10; SDF aguarda aval); codigo NENHUM ainda, cura dos 2 desvios do cct_2215b vai ao proximo construtor da obra
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -6790,6 +6793,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 22:40 vigia da esteira** -- esteira em espera de janela: 0 fatias prontas, reabre 00:00.
+
+**10/12 22:36:22 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9870f6864f (236 car., na trilha privada)
 
 **10/12 21:56:40 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9fc8bded96 (400 car., na trilha privada)
 
