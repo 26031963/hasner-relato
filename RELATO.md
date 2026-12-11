@@ -1,4 +1,5 @@
-PAREI: censo-FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO | espera Codex
+PAREI: ! FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO GUARDA-09-OU-09-E-10 | espera Ronald -- aval FOLHA-EXPORTADA-1012-2340 diz "so a competencia em GUARDA_COMPETENCIA (09 e 10) nao recalcula"; o vivo diz SO 09: LEIS.md:158 (L-113 x DINHEIRO 2: "hoje 09 de 2026 -- a 10 saiu na GUARDA-10-B") e app/ponto/services/fechamento.py:39-45 (unica chave (9, 2026); a (10, 2026) saiu no b5d0d35a3). Pelo proprio aval: para e registra. Pergunta: a comp 10 (com TXT vigente) RECALCULA pela L-113 (vivo) ou volta a ser guardada (linha nova na GUARDA, corte seu)?
+RESPONDIDA por FOLHA-EXPORTADA-1012-2340 (23:32; obra estacionada no PAREI ! acima): antes: PAREI: censo-FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO | espera Codex (c27 recusado 21:48 rc=2 PRE_CHECK: CENSO do brief x_brief_c26.md sem DECISOES)
 
 PAREI: B3 ORACULO-E6-43-DEFEITOS | espera Ronald -- opus final c8 REPROVA DESENHO (final/laudo_c8.md): (1) motor muda sem aval: forma de `mi` (turnos.py:1599, f5c04e6de) desarma a guarda len(mi)>2 do motor_calculo_v2.py:519/:980, intervalo2 passa a DNA (caso 780 -> 0 min); (4) envelope 26 h ampliado sem lei; (5) oraculo le o juiz (calculador/nucleo.py:95-116). Mao unica. Volta c9 (construtor) em curso para devolver o motor ao comportamento da base sem toca-lo; B3 segura so o merge.
 PAREI: B3 ATELA-PERGUNTA-PROPRIA-SEM-PAR | espera Ronald -- opus final de pouso APROVA (logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/final/laudo_pouso.md, arvore acc6adcd8, APROVA-DIFF a6ed9bbd) com ERRO-BOBO (A-D do final_c3 curados), mas estado_b3 = PARADA: as 2 reprovacoes (a9fccc3d, af071471) sao de sessao anterior e o juiz nao as le daqui (_candidata_solta None). Frase pronta: `libera B3 ATELA-PERGUNTA-PROPRIA-SEM-PAR`. So a obra para; inteira_pouso segue na pista3 (job 1210213709_30994fd0); pouso = logs/ATELA-PERGUNTA-PROPRIA-SEM-PAR/pouso/lanca.sh | RESPONDIDA por RESPOSTAS-1012-2315 item 3 (! rearma B3); pousou effbd15e4 23:27
@@ -1515,6 +1516,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 23:26 colhido PAR-PELO-TURNO construtor_c34/r.rc (23:25 rc=0): achado, cura os 4 do verif_c33; commit 713a58132 na wt; verif_c34 lancado
 - 23:27 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_pouso2/r.rc (23:26 rc=0): suite inteira verde na arvore 3b38084d (870030fd7); pouso/lanca.sh lancado (merge 01705c77c + deploy, revert se falhar)
 - 23:28 colhido ATELA-PERGUNTA-PROPRIA-SEM-PAR pouso/r.rc (23:27 rc=0): merge effbd15e4 (arvore 3b38084d certificada) + deploy OK, tres rotas provadas, importerror_500=0
+- 23:36 DESPACHO L031-ALINHA-1012-2335: existe cadastro SDF com nome e leitor? -> Codex leitura (INTERVALO-PRE-ASSINALADO-CONTRATO/leitura_sdf) | (a) segue no construtor_c44 | (b) entra na volta seguinte se a leitura achar o cadastro; senao fatia seguinte ao pouso | lista SDF com indenizacao hoje -> sonda na sombra junto ao DIFF | lei SDF gravada em LEIS L-031 (SDF)
+- 23:32 aval FOLHA-EXPORTADA-1012-2340 recebido: L-113 inteira confere com LEIS.md:157-158 EXCETO o alcance da guarda (aval: 09 e 10; vivo: so 09, GUARDA-10-B b5d0d35a3) -> PAREI ! no topo, obra estacionada; c27 seguia recusada pelo CENSO (21:48 rc=2) e volta com o brief de CENSO com DECISOES quando a guarda for respondida
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -6813,6 +6816,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 23:33:12 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:66d34f396d (414 car., na trilha privada)
 
 **10/12 23:23:18 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:cef84c5859 (655 car., na trilha privada)
 
