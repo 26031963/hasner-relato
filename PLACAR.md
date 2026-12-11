@@ -1,13 +1,13 @@
 # PLACAR da GRADE-MESTRA
 
-medido em 11/12/2026 17:19 @7f73a7391
+medido em 11/12/2026 17:26 @7f73a7391
 
 | balde | obras | no ar hoje | em voo | parada+interrompida | registrada | media % |
 |---|---|---|---|---|---|---|
 | ESPINHA-E | 33 | 4 | 0 | 10 | 19 | 20.5 |
 | 20/20 | 5 | 1 | 1 | 0 | 3 | 32.2 |
-| LATERAL-ESTRUTURA | 81 | 0 | 0 | 19 | 62 | 17.7 |
-| INSTRUMENTO | 52 | 0 | 0 | 8 | 44 | 15.0 |
+| LATERAL-ESTRUTURA | 78 | 0 | 0 | 18 | 60 | 17.0 |
+| INSTRUMENTO | 51 | 0 | 0 | 8 | 43 | 15.0 |
 | UI | 17 | 0 | 0 | 3 | 14 | 14.1 |
 | ? | 5 | 0 | 0 | 0 | 5 | 11.1 |
 
@@ -22,13 +22,12 @@ medido em 11/12/2026 17:19 @7f73a7391
 
 | obra | % | trava |
 |---|---|---|
-| H12H06-SEPARA-E-CRONTAB | 67 | censo de trava; desenho da parte B |
 
-resolve preenchido 6/193
+resolve preenchido 6/189
 
 casos ESTRUTURA sem obra: nao medido (GRADE-RESOLVE)
 
-fecha BO por estado: EM VOO 2; BRIEF PRONTO 1; REGISTRADA 6; INTERROMPIDA 0; PARADA 0; NO AR hoje 0; linhas medidas 5 de 186 com a coluna
+fecha BO por estado: EM VOO 2; BRIEF PRONTO 1; REGISTRADA 6; INTERROMPIDA 0; PARADA 0; NO AR hoje 0; linhas medidas 5 de 183 com a coluna
 
 | obra | fecha BO | portao | estado |
 |---|---|---|---|
@@ -38,8 +37,8 @@ fecha BO por estado: EM VOO 2; BRIEF PRONTO 1; REGISTRADA 6; INTERROMPIDA 0; PAR
 | CONTRATO-DE-ENTRADA-DO-FIO (compl.) | 1 (roteiro BO-\[nome\]-1311 / mapa HJ) | colisao com E3 (chamados/juizes.py) | BRIEF PRONTO |
 | O232 (compl.) | 1 (roteiro BO-\[nome\]-1311 / mapa HJ) | colisao com JUSTIFICATIVA-PAGA-O-PERIODO (app/ponto/turnos.py alterado sem commit na wt-justif-040525 @eb584c2b0, git status 14/11 10:5x) | REGISTRADA |
 
-casas cheias na frota: cen 104, lei 135, con 21, R/G 8, mut 0, ver 5, opus 3, pou 10, ar 11
+casas cheias na frota: cen 102, lei 131, con 21, R/G 8, mut 0, ver 4, opus 2, pou 8, ar 10
 
-obras lidas: 193
+obras lidas: 189
 
 nao lidas: 0
