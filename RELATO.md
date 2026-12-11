@@ -1719,6 +1719,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 05:45 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO verif_c39/r.rc (05:44 rc=0): bloqueia 1 (EIO da escrita perde o caminho quando o close tambem falha; os 4 casos isolados fecham) -> construtor_c40 lancado
 - 05:50 colhido ORACULO-E6-43-DEFEITOS construtor_c35/r.rc (05:49 rc=0): 1/1, RED 7, mutantes 7, 160/160; commit 43cbf2fae (fecho transitivo + detector de tabelas no selo do piso) -> verif_c35 lancado
 - 05:51 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c40/r.rc (05:51 rc=0): 1/1, RED 2, mutante 1, 164/170 (6 erros de import); commit 4637aa257 -> verif_c40 lancado
+- 05:55 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO verif_c40/r.rc (05:53 rc=0): verde sobre 4637aa257, 0 bloqueios; proximo bateria L-114 + suite + DIFF sombra (TOMADA) + opus final
+- 05:55 colhido ORACULO-E6-43-DEFEITOS verif_c35/r.rc (05:54 rc=0): bloqueia 1 (fecho sem leitores; tabela construida); construtor_c36 lancado com lista NAO VARRE declarada
+- 05:58 colhido PAR-PELO-TURNO construtor_c48/r.rc (05:58 rc=0): 4/4, RED 7, mutantes 4, 154/185 (31 nao-verdes iguais c45/c47); commit 65350cd2e; verif_c48 lancado
+- 05:59 colhido PAR-PELO-TURNO verif_c48/r.rc (05:58 rc=2): anexo x_verif_intervalo_c49_r.md faltou na copia; anexado e relancado
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova

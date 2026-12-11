@@ -1,7 +1,118 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 05:51** · publicado em **11/12/2026 05:51** (UTC-3)
+> Ultima resposta processada: **11/12/2026 05:58** · publicado em **11/12/2026 05:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 05:58 · sessao cabaa705d1c2 · PAR-PELO-TURNO · construtor · origem=Code
+
+Entreguei a c48 na cópia, sem commit, com os quatro bloqueios tratados, os diffs recortados e a mensagem de commit em [r.md](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:1). [nao verificado]
+
+- A régua vigente dá **[0, 40, 40]** no Partido com gozos 20/20. As figuras restauradas dão **[0, 40, 0]** no Partido com gozos 20/60 e **[0, 0]** nos contínuos com dois blocos curtos. [Testes de valoração](/home/ronald/wt-codex-par-pelo-turno-213146/app/ponto/tests/test_par_pelo_turno_c44.py:240) [nao verificado]
+- O Partido de 08:00 a 20:00 sem vão publica a intra como pendente. O DNA histórico sem modo nem janela publica `dna sem modo de intervalo`. Sem célula, o controle usa os **90 min** do override do dia julgado. [Testes de pendência e fonte](/home/ronald/wt-codex-par-pelo-turno-213146/app/ponto/tests/test_par_pelo_turno_c44.py:70) [nao verificado]
+- No 12×36, o medido e o gabarito foram **280 trabalhados / 20 descontados** com D+1 aberto e **300 / 0** com apenas D aberto. [Teste do D+1](/home/ronald/wt-codex-par-pelo-turno-213146/app/ponto/tests/test_par_pelo_turno_c39.py:69) [nao verificado]
+
+**RED-CERTO local.** Sete métodos falharam nas asserções esperadas sobre a c47. Os quatro mutantes restauraram, separadamente, a soma dos gozos no Partido, a soma nos contínuos, o zero julgado sem vão e o valor capturado no construtor. Todos falharam nos testes correspondentes. [Resultados dos mutantes](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:16) [nao verificado]
+
+**Bateria local com dublês.** Foram **154/185 verdes**. Os mesmos 31 métodos ficaram fora do verde na c47. Suíte Django com ORM e validação pelo Code e pelo Opus [nao verificado]. [Placar e falhas](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:27) [nao verificado]
+
+## 11/12 05:54 · sessao f0e8c57ae377 · ORACULO-E6-43-DEFEITOS · verificador · origem=Code
+
+RESUMO: bloqueia 1 | proximo: fechar os imports a partir de todos os leitores e cobrir tabelas construídas em regressão | onde: app/ponto/tests/test_oraculo_r1_c33.py:144
+
+Laudo da c35 por leitura da cópia c34 e do patch fornecido. Os contraexemplos foram analisados em memória. O `r.md` fica nesta resposta para respeitar a regra de somente leitura. O vínculo Git com `43cbf2fae`, a execução da suíte e os resultados de produção ficam [nao verificado]. `x_diff.patch:1` · `x_verif_anterior_r.md:3`
+
+### 1. B1 segue aberto
+
+**O fecho é transitivo para as raízes do E6.** A leitura estática encontrou 293 módulos nesse fecho e 295 com a união dos leitores. `periodo.py:208` e `regras.py:675–676` entram no fecho. O selo cobre tupla, lista, set e dict literais com as assinaturas registradas, além de desempacotamento sem `*` e subscrito com índice ou chave inteira resolvível. `app/ponto/tests/test_oraculo_r1_c33.py:74,102,131,144,148,156,196,226` (c35) · `app/ponto/calculador/periodo.py:208` · `app/ponto/calculador/regras.py:675`
+
+**O fecho dos leitores está incompleto.** A linha 144 calcula o fecho das raízes e só depois acrescenta os leitores descobertos. `test_w6x1_horario_por_dia` entra como leitor, mas seu import estático de `escala.services.meio_periodo` fica de fora. Esse serviço já calcula a jornada do fim de semana para o censo. Se acrescentar ao item do censo um `piso_legal_min` calculado por uma tupla local `(0, 15, 60)`, o selo deixa passar até essa forma literal. `app/ponto/tests/test_oraculo_r1_c33.py:144` (c35) · `app/escala/tests/test_w6x1_horario_por_dia.py:21,120` · `app/escala/services/meio_periodo.py:67,93`
+
+**Uma tabela construída escapa dentro da própria régua.** Montei em memória este contraexemplo para `core/regua_cct.py`, ligado ao ramo com previsto de `_piso_intrajornada`. `app/core/regua_cct.py:185,189` · `app/ponto/tests/test_oraculo_r1_c33.py:156,196,226,295` (c35)
+
+```python
+_PISOS_POR_LIMIAR = {
+    limiar: piso for limiar, piso in zip((240, 360), (15, 60))
+}
+
+def _piso_por_faixa(minutos):
+    if minutos > 360:
+        return _PISOS_POR_LIMIAR[360]
+    if minutos > 240:
+        return _PISOS_POR_LIMIAR[240]
+    return 0
+
+# Em _piso_intrajornada
+legal = _piso_por_faixa(previsto) if previsto else piso_intervalo_art71(int(bruto))
+```
+
+A compreensão é `DictComp`. As tuplas internas têm os números repartidos, o subscrito fica sem mapa resolvido e a única chamada oficial continua no sítio registrado. Pelo mesmo caminho, `tuple(15 * n for n in range(5) if n in (0, 1, 4))` produz os três pisos sem a assinatura. Uma chamada via `getattr` fica fora da contagem de leitores, e `import_module(...)` e a leitura de uma tabela via `django.conf.settings` ficam fora da resolução do módulo que contém os valores. São escapes por leitura estática, com execução [nao verificado]. `app/ponto/tests/test_oraculo_r1_c33.py:74,156,196,226,278` (c35) · `app/manage.py:9`
+
+### 2. Catraca e sítios legítimos
+
+A catraca exige igualdade para **7 sítios e 11 chamadas diretas** à autoridade, para os **3 chamadores da composição** e para as **8 assinaturas preexistentes** de coincidências numéricas. Uma ocorrência adicional detectada exige mudar o selo. Nas coincidências de valores separados, a chave guarda o sítio e as contagens, de modo que uma troca dentro do mesmo sítio que mantenha as contagens conserva a assinatura. `app/ponto/tests/test_oraculo_r1_c33.py:22,34,232,281,295,299` (c35)
+
+Entre os sete sítios registrados, a tabela **legal** vem de `escala.models`. Para o piso **efetivo**, já há composições próprias: a régua resolve CCT, cadastro e lei, `periodo` toma o máximo entre declarado, cadastrado e legal fora do perfil, e o motor combina cadastrado e legal fora do perfil. A chamada registrada em `regras.piso_art71` delega a faixa legal. A equivalência entre as composições em produção fica [nao verificado]. `app/escala/models.py:6` · `app/core/regua_cct.py:185` · `app/ponto/calculador/periodo.py:195` · `app/ponto/calculador/regras.py:673,857` · `app/ponto/motor_calculo_v2.py:2077`
+
+### 3. Mutantes obrigatórios
+
+| Caso | Motivo do vermelho pela leitura |
+|---|---|
+| Tupla indexada | A tupla literal já contém `0/15/60` e aciona “segunda tabela”, mesmo com o índice condicional. `app/ponto/tests/test_oraculo_r1_c35.py:12` · `app/ponto/tests/test_oraculo_r1_c33.py:226` (c35) |
+| Dict `{240:15,360:60}` | A assinatura conjunta de chaves e valores aciona “segunda tabela”. `app/ponto/tests/test_oraculo_r1_c35.py:20` · `app/ponto/tests/test_oraculo_r1_c33.py:232` (c35) |
+| Desempacotamento em `servico_jornada` | O fecho chega pelo import em `turnos` e a tupla do lado direito aciona “segunda tabela”. `app/ponto/tests/test_oraculo_r1_c35.py:55` · `app/ponto/management/commands/e6_oraculo.py:265` · `app/ponto/turnos.py:851` |
+| Apelido a dois saltos | O vínculo `piso = comum` resolve para `_piso_intrajornada` e acrescenta um chamador fora da lista da composição. `app/ponto/tests/test_oraculo_r1_c35.py:67` · `app/ponto/tests/test_oraculo_r1_c33.py:180,278,300` (c35) |
+
+O construtor relata 7 RED, 7 mutantes e 160/160 testes locais. A execução independente desses resultados fica [nao verificado]. `x_r_construtor.md:1,19` [nao verificado]
+
+### 4–5. Deleções, escopo e carimbo
+
+O delta fornecido altera somente o selo em `test_oraculo_r1_c33.py` e acrescenta `test_oraculo_r1_c35.py`. Preserva as expectativas de ocupação posicional, a exigência de alcançar a composição a partir de `regua_para` e a lista exata de chamadores da composição. A fragilidade do selo é a do B1. Na volta c35, zero hunk de produção, no motor financeiro, na porta do TXT ou em `bin/`. O acumulado inclui código compartilhado de régua, juiz e turnos. A equivalência financeira do acumulado e a proveniência histórica de `bin/` ficam [nao verificado]. `x_diff.patch:1` · `app/ponto/tests/test_oraculo_r1_c33.py:244,295,299` (c35) · `x_stat.txt:3,5,29,32`
+
+**B2, escopo e deleções da volta seguem fechados.** O carimbo `R1-regra-escrita-c34` continua no cabeçalho textual e no CSV. O teste segue exigindo `560` com carimbo distinto do histórico c32. A catraca civil ainda rejeita ocorrências novas e registros obsoletos. O stat acumulado mostra quatro linhas retiradas desse teste. O conteúdo exato dessas quatro deleções contra `3a19d37ec`, o arquivamento da série anterior e o recálculo histórico ficam [nao verificado]. `app/ponto/oraculo_r1.py:6` · `app/ponto/management/commands/e6_oraculo.py:281,294` · `app/ponto/tests/test_oraculo_r1_c34.py:81,90,96` · `app/ponto/tests/test_contract_no_batida_date.py:462` · `x_stat.txt:13` · `app/docs/PROMPTS.md:3609`
+
+### 6–7. LEI-AKITA e veredito
+
+**Bloqueia 1.** O patch acrescenta zero `except` que engula, zero fallback decisório e zero juiz. `Single Source of Truth` é o padrão aplicável e o diff amplia a proteção da fonte única. O título proposto, “fecha os imports e as tabelas no selo do piso”, excede o que o diff prova. Falta semear o fecho com todos os leitores e colocar em RED tanto a tabela literal na dependência hoje omitida quanto a tabela construída em uso, preservando a chamada oficial no sítio registrado. O corpo efetivo do commit fica [nao verificado]. `x_diff.patch:1` · `x_r_construtor.md:1` · `app/ponto/tests/test_oraculo_r1_c33.py:144,226,295` (c35) · `CLAUDE.md:59,66` · `app/docs/GLOSSARIO.md:11`
+
+Bateria L-114, DIFF sombra da competência 11 para as empresas 2, 3 e 4, e opus final ficam [nao verificado]. `app/docs/LEIS.md:154` · `app/docs/RELATO.md:707` · `x_aval_0115.txt:8`
+
+## 11/12 05:53 · sessao 28f4aa7b24d4 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · verificador · origem=Code
+
+RESUMO: verde | proximo: certificar a bateria L-114 e a suíte | onde: app/ponto/management/commands/recalcular_fechamento.py:148
+
+Verde na revisão estática da c40, com **0 bloqueios**. Os dois arquivos da cópia conferem com os blobs de entrada do patch, e a reconstrução em memória confere com os blobs de saída. As linhas de código abaixo são da c40 reconstruída. A existência do commit `4637aa257` e seu corpo gravado ficam [nao verificado]. Entrego o conteúdo de `r.md` aqui, em cumprimento à regra de somente leitura. Gravação incremental [nao verificado]. `x_diff.patch:1–4,30–33`
+
+### 1. Bloqueio c39
+
+**Fechado nas duas entradas.** Para o terceiro `.pendente` do ato da empresa 2, `write` lança `OSError(EIO, 'falha no write')` e `close` lança outro `OSError(EIO, 'falha no close')`. O `except` interno guarda e relança a instância da escrita. O externo acrescenta a nota com o caminho do `.pendente` a essa instância e a relança com o erro do `close` em `__cause__`. Callback e reconciliação pelo dry avulso chamam o mesmo `_preparar_provas_ausentes`. `recalcular_fechamento.py:148–169,283,412,535` · `test_folha_online_defasagem_c27_comando.py:860–872,914–944`
+
+| Falha isolada no mesmo `.pendente` | Resultado nas duas entradas |
+|---|---|
+| Só `open` | Sobe a instância original da abertura. `recalcular_fechamento.py:157,163–169` |
+| Só `write` | Sobe a instância original da escrita. `recalcular_fechamento.py:159–169` |
+| Só `close` | A escrita termina e `erro_escrita` segue vazio. Sobe a instância original do fechamento. `recalcular_fechamento.py:154–169` |
+
+Nos três casos, preserva-se o tipo e o `filename` existente. Se `filename` vier vazio, a nota identifica o `.pendente`. O `except` novo relança a mesma instância que capturou. O **0 `replace` / 0 `unlink`** vale para o ato que falha no preparo. Numa reconciliação com vários atos, um ato anterior pode já ter publicado. `recalcular_fechamento.py:157–180,283–290,351–356,412–414` [nao verificado]
+
+### 2. RED e mutante
+
+O dublê novo é um `MagicMock(spec=StringIO)` com saída de contexto que chama `arquivo.close()` e propaga a falha injetada. O `json.dump` do comando chama `write`. Os dois selos exigem uma chamada a cada operação e **0 / 0** antes de testar a identidade da exceção. Na c39, essa asserção recebe o EIO do `close` e falha em ambas as entradas pelo motivo esperado. O relato registra duas falhas de asserção. Reexecução independente [nao verificado]. `x_diff.patch:12–27` · `x_r_construtor.md:16` · `test_folha_online_defasagem_c27_comando.py:286–291,914–953`
+
+**Um mutante cobre as duas entradas para essa regressão.** Com `principal = erro` no ponto compartilhado, volta a subir o EIO do fechamento e os dois testes quebram no `assertIs`. A c40 também verifica o caminho, o encadeamento e a retomada por reconciliação. O selo aceita `__cause__` ou `__context__`. A causa explícita está garantida pelo `raise ... from ...` no código. O `close` isolado foi conferido pelo fluxo. Teste dedicado desse caso [nao verificado]. `x_r_construtor.md:17–18` · `recalcular_fechamento.py:154–169,283,412` · `test_folha_online_defasagem_c27_comando.py:908–953` [nao verificado]
+
+### 3. Fechados da c39 e bateria local
+
+- **`open` e `write` isolados:** os dois selos sem `filename` seguem exercitando ambas as entradas. O selo que injeta `stat` ou `open` com `filename` preenchido ainda exige a instância original, o caminho e **0 / 0**. `test_folha_online_defasagem_c27_comando.py:808–858,874–912`
+- **Legado:** o `stat` dos descartáveis elegíveis precede o laço de publicação. O selo ainda injeta EIO no segundo órfão legado, exige **0 / 0** e preserva o final legado na retomada. O selo de colisão ainda exige os dois PKs na recusa. `recalcular_fechamento.py:345–356` · `test_folha_online_defasagem_c27_comando.py:630–657,955–983`
+- **Chave e dry da janela:** o selo ainda exige `120000_000000` nos quatro carimbos da empresa 2, em 09 e 11, no disco e em `LogAuditoria.valor_depois`, mesmo com o relógio avançando nas fotos. O dry lê as quatro prévias e retorna antes de preparar carimbos. O selo confere disco, cadastro e gravado. `aplicar_janela_he_total.py:59–66,114–137,177–183` · `test_folha_online_defasagem_c27_comando.py:780–806,985–1001`
+
+**164/170:** o relato registra **162/168 → 164/170** com as mesmas seis entradas de erro de importação. Os imports citados existem na cópia. São `django.contrib` em `test_folha_online_defasagem.py:5`, `test_folha_online_defasagem_c2.py:5` e `test_o208_contador_do_recalculo.py:20`, `django.conf` em `test_feriado_guarda_c11n.py:7`, `django.core` em `test_guarda_10_b.py:25` e `django.apps` em `test_classe3_folga_100.py:13`. A leitura confirma **40 → 42 métodos** no módulo do comando, com os dois novos REDs e zero remoções. A identidade dos erros entre as execuções fica [nao verificado] além do relato. O delta histórico de 16 verdes segue sem conciliação por ID [nao verificado]. `x_r_construtor.md:22–26` · `x_verif_anterior_r.md:22–24` · `test_folha_online_defasagem_c27_comando.py:949–953`
+
+### 4. LEI-AKITA e veredito
+
+**Zero fallback de negócio e zero juiz novo.** A mudança escolhe qual exceção de I/O propagar no preparo compartilhado. O caminho e o conteúdo da projeção continuam autorizados por `LogAuditoria.valor_depois`, em linha com **CQRS com projeções reconstruíveis**. O vigia segue lendo as provas finais para contar atos pendentes. A mensagem anexa promete o que o diff demonstra para os `OSError` no preparo, inclusive o **0 / 0 por ato**. `x_r_construtor.md:7–11` · `recalcular_fechamento.py:148–169,189–190,201–206,257–267,283–290,403–414,431–435` · `reconciliar_chamados.py:118` · `app/docs/GLOSSARIO.md:25` · `CLAUDE.md:58–66`
+
+**Verde para a volta c40.** Ficam [nao verificado] a suíte verde, a bateria L-114 em banco de teste, o DIFF em sombra de 11/2026 para as empresas 2, 3 e 4, o opus final e qualquer ocorrência em produção. `CLAUDE.md:153–161` · `app/docs/LEIS.md:154` · `x_aval_0115.txt:8` · `x_r_construtor.md:28`
 
 ## 11/12 05:51 · sessao 170ce2f771be · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
 
@@ -451,53 +562,4 @@ O `r.md` foi entregue no chat em somente leitura. Das duas sondas, a primeira pa
 
 **HE.** O fecho continua após a rubrica de intra e a mudança para a leitura da base gravada preserva a fonte da duração no cenário direto. O Comercial fecha agora por callback e tem espiões fora do patch. Cenários integrados de saldo positivo com C9 e execução dos selos externos [nao verificado]. [x_diff.patch, c46 app/ponto/motor_calculo_v2.py:2601] [app/ponto/motor_calculo_v2.py:287] [app/ponto/tests/test_motor_he_c9.py:178] [app/ponto/tests/test_motor_he_c9.py:226]
 
-## 11/12 05:13 · sessao a5739d0dfcb4 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-**c37 sobre `d04e1ae7d`: B2 curado.** Só `FileNotFoundError` de `stat` classifica o final como ausente. O vigia lê os demais finais do ato, e os publicadores classificam o lote antes de qualquer `replace` ou `unlink`. [recalcular_fechamento.py](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/ponto/management/commands/recalcular_fechamento.py:111)
-
-O carimbo `antes` do dry da janela era escrito fora da trilha confirmada. A prévia agora só lê cadastro e gravado. O apply prepara o arquivo de volta pelo lote confirmado. [aplicar_janela_he_total.py](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/ponto/management/commands/aplicar_janela_he_total.py:117)
-
-**173 verdes/178.** As cinco falhas de importação são de ambiente, por falta de Django no sandbox. Os três REDs falharam por asserção na base e passaram na cura. [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/r.md:39)
-
-Os sete mutantes derrubados voltavam a tratar `EIO` como ausência, encurtavam a leitura com `any`, publicavam antes de classificar o lote inteiro na reconciliação ou no callback, tratavam `ENOENT` de `open` como ausência, reintroduziam a escrita direta no dry ou reativavam a recuperação no dry da janela. [Mutantes](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/r.md:17)
-
-A mensagem de commit está no `r.md`. Próximo passo é a conferência do Code, seguida do opus verificador. [Mensagem de commit](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/r.md:45) [nao verificado]
-
-## 11/12 05:10 · sessao a82cb09d2323 · PAR-PELO-TURNO · construtor · origem=Code
-
-C46 aplicada na cópia sobre `ab07de1c4`. Os **4 bloqueios** foram tratados. O relatório traz os gabaritos, a lista nominal das falhas e a mensagem de commit. [r.md](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:1)
-
-- **Bateria local: 150/177 verdes.** Os mesmos 27 métodos ficaram fora do verde na base. Os dois testes de troca de vínculo passaram nas duas revisões, com **540 min na comp. 11, 0 na comp. 12 e 540 na janela conjunta**. [Bateria](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:27) · [Troca de vínculo](/home/ronald/wt-codex-par-pelo-turno-213146/app/ponto/tests/test_ramo2_heranca_vao.py:445) [nao verificado]
-- **8 REDs e 9 mutantes.** Os oito testes novos falharam por asserção na base e passaram na c46. Os mutantes usaram o dia herdado no piso, usaram esse dia na chave do vão, repuseram as pausas cruas, somaram bases curtas sem previsto, cobraram déficit tolerado com gozo positivo, aplicaram o gatilho bruto no Comercial, somaram gozos distintos no Partido, retiraram a guarda de declarações distintas nos contínuos e deslocaram ambas as pontas em um minuto preservando as durações. Todos falharam por asserção. [RED-CERTO](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:11) [nao verificado]
-
-A execução foi em memória, com dublês. Os 31 métodos que exigem ORM ficaram fora do denominador. Suíte Django integral, produção e DIFF sombra [nao verificado]. A conferência segue com o Code e o Opus verificador. [Limites da execução](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:49) [nao verificado]
-
-## 11/12 05:09 · sessao 36728bd186c4 · ORACULO-E6-43-DEFEITOS · verificador · origem=Code
-
-RESUMO: vermelho | bloqueia 2 | proximo: corrigir o selo do piso e o carimbo da série antes da bateria | onde: app/ponto/tests/test_oraculo_r1_c33.py:43
-
-1. **B2 curado.** Na sonda em memória, com `08:00/12:00/13:00/19:00`, as janelas `11:00–11:40` e `12:05–13:05` passaram pelo envelope de 90 min por ponta. A c33 escolheu a segunda pelo custo de **10 contra 140 min** e devolveu **560 min fechados, 100 de pausa**. A c32 e o mutante se abstiveram. O empate exato de **10 × 10** manteve `lei falta: desempate residual`, já usado no caminho comum da c32. A janela com uma ponta a **91 min** foi descartada e o caso fechou em **509 min**. O controle `15:00–16:00` manteve **540 devidos** no R1 e **600 aplicados** como expectativa da cadeia. A escala e `_match_marcos` ficaram fora do patch. `app/docs/LEIS.md:80` · `app/docs/LEIS.md:117` · `app/docs/LEIS.md:153` · `app/ponto/oraculo_r1.py:283` (c33) · `app/ponto/oraculo_r1.py:334` (c32) · `app/ponto/tests/test_oraculo_r1_c33.py:12` · `app/ponto/tests/test_oraculo_r1_c31.py:51` · `app/escala/utils.py:604` · `x_diff.patch:1`
-
-2. **B3 curado no código. Bloqueio 1 no selo.** `piso_da_jornada` foi removido. Com o switch ligado, `regua_para` resolve CLT/CCT e entrega o devido e a fonte pela composição `_piso_intrajornada`, que lê a tabela de `escala.models`. Com o switch desligado, a fábrica usa a mesma composição, sem candidato CCT e com fonte legal `None`. O aplicado continua sendo a leitura de `_intra_minima` com o dia, o bruto e o previsto da consulta. O teste antigo testemunha **90 devidos × 15 aplicados** com CCT de 90, sem template e com 340 min previstos. `app/core/regua_cct.py:533` (c32) · `app/core/regua_cct.py:185,311,477,544` (c33) · `app/escala/models.py:6` · `app/ponto/oraculo_r1_dados.py:243` (c33) · `app/ponto/motor_calculo_v2.py:2058` · `app/ponto/tests/test_oraculo_r1_c31.py:109,130`
-
-   Na busca estática, a tabela completa localizada foi a de `escala/models.py:6`. A cópia também contém aproximações anteriores de **15/60** no ajuste A4 e de **0/60** no cadastro de escala, fora da consulta do E6. O selo examina três módulos e resolve apelidos de **importação**. Na segunda sonda, uma segunda chamada importada `as piso` foi detectada, mas uma segunda tabela com `ZERO, QUINZE, SESSENTA = 0, 15, 60` no módulo e referências aos nomes dentro da função passou. Apelidos por atribuição também ficam fora de `_aliases`. A ausência de duplicata indireta em qualquer arquivo fica [nao verificado]. `app/escala/services/escala_auto_executor.py:73` · `app/escala/services/cadastro_tipo.py:74` · `app/ponto/tests/test_oraculo_r1_c33.py:35,43,53` · `app/core/medida_turno_do_par.py:100`
-
-3. **Escopo financeiro preservado por leitura do c32→c33.** As assinaturas opcionais mudaram para a consulta do E6. No ramo padrão, a fábrica mantém os argumentos entregues ao motor, o retorno e o carimbo. O TXT continua lendo `feriado_12x36_em_dobra` da régua padrão. Os campos de tolerância ficaram intactos. O censo inclui chamados, alimentação, fechamento de fatias e órfãs, espelho e esmeril. Por exemplo, o fechamento de órfãs segue chamando a fábrica com `tipo_escala=None` e o mesmo conjunto de argumentos. `app/core/regua_cct.py:74` · `app/core/regua_cct.py:451,477,490` (c33) · `app/folha/export.py:380` · `app/chamados/juizes.py:2214` · `app/ponto/calculador/alimentacao.py:454` · `app/ponto/services/fechamento.py:946,1029` · `app/ponto/services/espelho.py:1148` · `app/ponto/services/esmeril_espelho.py:170`
-
-   O restante do censo usa o ramo padrão ou encaminha os argumentos recebidos. São `aplicar_09_corte_b`, `diff_espelho_alimentacao`, `diff_calculador`, `diff_extrato_parcial`, `desvio_o68b`, `diff_reclassificar_partido`, `folga_que_sumiu` e `plano_b_no_dinheiro`. Variação efetiva por rubrica, fechamento, célula, mensal ou TXT contra `3a19d37ec`, e o encaixe na árvore da TOLERANCIA, ficam [nao verificado]. `app/ponto/management/commands/aplicar_09_corte_b.py:135` · `app/ponto/management/commands/diff_espelho_alimentacao.py:49` · `app/ponto/management/commands/diff_calculador.py:347` · `app/relatorios/management/commands/diff_extrato_parcial.py:61` · `app/ponto/management/commands/desvio_o68b.py:75` · `app/ponto/management/commands/diff_reclassificar_partido.py:136,216` · `app/ponto/management/commands/folga_que_sumiu.py:52` · `app/ponto/management/commands/plano_b_no_dinheiro.py:74` · `app/docs/BACKLOG.md:1834`
-
-4. **Dois REDs e dois mutantes reproduzidos no núcleo, em memória.** B2 falhou na c32 e no mutante por abstenção indevida no caso de **560 min**, e passou na c33. B3 falhou na c32 porque a leitura do piso estava em `piso_da_jornada`, fora do caminho de `regua_para`. Passou na c33 e voltou a falhar com a tabela literal `0/15/60`. A execução independente da suíte **276/276** fica [nao verificado]. `app/ponto/tests/test_oraculo_r1_c33.py:12,29,65` · `x_r_construtor.md:1`
-
-   O delta preserva as expectativas numéricas e a chamada única ao alinhamento do teste c31. O teste c30 passou a normalizar o novo argumento opcional ao comparar o ramo padrão. O selo de independência exige a sequência prevista → fábrica → `exige_memos` → memo → leitura e conserva a rejeição de dia trocado, bruto trocado e reatribuição do aplicado. Saíram `piso_da_jornada`, o callback `publicar_regua` e a chave `piso_cct`. O leitor funcional da saída antiga era `oraculo_r1_dados`, por meio de `motor_para_piso`, e foi migrado. `app/ponto/tests/test_oraculo_r1_c31.py:45,86,140` · `app/ponto/tests/test_oraculo_r1_c30.py:181,199` (c33) · `app/ponto/tests/test_oraculo_r1_independencia.py:56,219` (c33) · `app/core/regua_cct.py:464,521,533` (c32) · `app/ponto/oraculo_r1_dados.py:243` (c33)
-
-5. **Invariantes e commit.** O patch acrescenta zero juízes registrados, zero defaults decisórios fora da autoridade, zero fallbacks por data civil e zero `except`. A consulta ainda propaga erro do switch e recebe o dia julgado. `classificar_export`, `montar_linhas_export` e `GUARDA_COMPETENCIA` estão fora do delta. O E6 exclui a competência entregue antes de buscar colaboradores. A execução sobre competência exportada fica [nao verificado]. `app/core/juizes.py:190` · `app/core/regua_cct.py:472,544` (c33) · `app/ponto/oraculo_r1_dados.py:243` (c33) · `app/folha/export.py:795,869` · `app/ponto/services/fechamento.py:39` · `app/ponto/management/commands/e6_oraculo.py:316`
-
-   A mensagem fornecida contém `LEI-AKITA`, os dois REDs e o censo funcional, inclusive os leitores que faltavam na c32. `padrao=Single Source of Truth` é termo do glossário e descreve a centralização do seletor no R1 e da composição do devido na régua. O corpo efetivo de `d8baae623` e seu vínculo com o patch ficam [nao verificado]. A cópia veio sem metadados Git. `CLAUDE.md:59,64` · `app/docs/GLOSSARIO.md:11` · `app/ponto/oraculo_r1.py:283,428` (c33) · `app/core/regua_cct.py:185,397` (c33) · `x_r_construtor.md:41`
-
-6. **Menores da c32 e bloqueio 2.** O censo na mensagem fornecida foi completado e o controle **540 × 600** foi preservado. Seguem em aberto a autoria e a inclusão dos seis arquivos de `bin/` no pouso, a comparação independente com a merge-base e o encaixe com a TOLERANCIA [nao verificado]. `x_verif_anterior_r.md:12,21` · `x_stat.txt:30` · `app/ponto/tests/test_oraculo_r1_c31.py:60,86` · `app/docs/BACKLOG.md:1834`
-
-   **O carimbo da série ficou em `R1-regra-escrita-c32`.** A c32 publica abstenção e a c33 produz **560 min** para as mesmas marcas e janelas, sob o mesmo `versao_oraculo` no CSV. O corte exige comparar números da mesma versão e guardar o número anterior com o carimbo anterior. `app/ponto/oraculo_r1.py:6` · `app/ponto/tests/test_oraculo_r1_c33.py:12` · `app/ponto/management/commands/e6_oraculo.py:281,294,441` · `app/docs/PROMPTS.md:3609`
-
-7. **Veredito.** Devolver os dois bloqueios ao construtor. Após a cura e o verificador sem bloqueio, segue bateria L-114, DIFF sombra da competência 11 nas empresas 2, 3 e 4, opus final e pouso próprio do instrumento depois do comboio. Bateria com banco, DIFF, opus e incidência em produção ficam [nao verificado]. Laudo entregue nesta resposta, em somente leitura, com duas sondas em memória. `app/docs/LEIS.md:131,154` · `app/docs/RELATO.md:707` · `x_aval_0115.txt:7,8` · `x_aval_0245.txt:1`
-
-_11718 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11721 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
