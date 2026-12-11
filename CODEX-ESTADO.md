@@ -1,7 +1,56 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 08:40** · publicado em **11/12/2026 08:39** (UTC-3)
+> Ultima resposta processada: **11/12/2026 08:46** · publicado em **11/12/2026 08:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 08:46 · sessao fd426032c480 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
+
+RESUMO: bloqueia 2 | proximo: Code rodar a bateria Django e conferir o recorte de pagamento externo antes do Opus | onde: app/r.md:35
+
+```text
+Corrige o texto da saída noturna e exige lastro na colisão
+
+Conserva o dia e a célula do turno e grava no texto a data civil da saída.
+Exige a lâmpada do próprio marco para encerrar uma colisão e devolve
+a validação sem lastro ao admin. Reabre a saída legada elegível com foto
+da decisão e publica no vigia as contagens de apagada e sem_lampada.
+[app/chamados/services/disputa_emissao.py:848] [app/chamados/models.py:3431]
+[app/chamados/services/materializacao.py:1900] [app/chamados/services/relavra_via.py:246]
+[app/chamados/services/vigia_fio.py:871]
+
+Os 24 testes sem banco passaram. [app/r.md:29] [nao verificado]
+
+- Apagar a projeção devolveu o texto antigo no nascimento.
+- Retornar no dedup deixou a porta com 0 chamadas em vez de 1.
+- Encerrar toda colisão carimbou com False e None, onde se esperava 0.
+- Vetar toda colisão fez 0 chamadas à porta com True, em vez de 1.
+- Consultar o C6 antes da relavra devolveu 0 reaberturas em vez de 1.
+- Omitir None deixou sem_lampada em 0 quando se esperava 1.
+[app/r.md:18]
+
+O runner parou na importação de Django. O aceite integrado de #51467 e
+#56641, o teto SQL e o contador em frota ficam [nao verificado].
+A lista do DP para pagamento externo também fica [nao verificado].
+[app/r.md:31] [app/r.md:35] [app/docs/BACKLOG.md:2504]
+
+OBRA: SAIDA-NOTURNA-NO-DIA-CERTO
+quem-mais-le: app, C6, fio, Resolver, PDF e vigia (app/r.md:12)
+LEI-AKITA: origem=app/docs/RELATO-ARQUIVO.md:46564, testemunha=app/chamados/juizes.py:1040, RED=app/chamados/tests/test_saida_noturna_sem_banco.py:31, quem-mais-le=app/r.md:12, juizes novos=0, padrao=juiz unico
+```
+
+## 11/12 08:43 · sessao 5f09a503f690 · - · - · origem=Ronald (tmux)
+
+Reproduzi nove REDs em memória contra `6e31f7f35` pelo selo da c37. Falharam as duas reimportações posteriores, a tupla indexada, a publicação opaca no próprio módulo, a estrela externa e as quatro formas de `__all__` importado. Os dois controles com reimportação anterior passaram. `app/ponto/tests/test_oraculo_r1_c37.py:38` · `app/ponto/tests/test_oraculo_r1_c33.py:180` · `app/ponto/tests/test_oraculo_r1_c33.py:227` · `app/ponto/tests/test_oraculo_r1_c33.py:367` · `app/ponto/tests/test_oraculo_r1_c33.py:419`
+
+O censo real da c39 e os quatro selos de independência passaram. A ocupação posicional passou com um módulo `django.utils.timezone` vazio para satisfazer o import. Execução ORM [nao verificado]. `app/ponto/tests/test_oraculo_r1_c33.py:394` · `app/ponto/tests/test_oraculo_r1_c33.py:411` · `app/ponto/tests/test_oraculo_r1_independencia.py:190` · `app/ponto/turnos.py:39`
+
+## 11/12 08:43 · sessao 1300138c34b4 · - · - · origem=Ronald (tmux)
+
+Inspecionei as fixtures ORM e encaminhei ao construtor as referências para célula, vínculo, previsto e praça. As seis geometrias produziram bruto 480 e um par na sonda sem banco. `ponto/oraculo_r1_dados.py:69` · `ponto/oraculo_r1.py:502`
+
+Na composição isolada, o mutante `map` com apelido trocou os retornos 35 e 45 por 30 com motivo de cadastro e preservou o controle 20 → 30. `core/regua_cct.py:185` · `x_verif_c37_r.md:28`
+
+Execução ORM, CSV e contador com os mutantes [nao verificado].
 
 ## 11/12 08:40 · sessao 6a1271f86bcf · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -416,103 +465,4 @@ LEI-PELO-CODEX (LEI-PELO-CODEX-1112-0120, AVAL-DO-CHAT-VIRA-PERGUNTA-1112-0745 e
 
 O blob de `LEIS.md` da cópia coincide com a base do patch. A L-117 está na linha 138 da base e na 140 do vivo. O vínculo Git com o hash informado, os laudos integrais do ORACULO, o despacho e sua decisão, o estado atual do B3, a ativação da porta, o recibo, o commit e a linha de conclusão no RELATO ficam [nao verificado]. `x_leis_vivo_diff.patch:2–14` · `app/docs/LEIS.md:138` · `x_aval_0750.txt:1` · `app/docs/RELATO.md:24` · `bin/disjuntor.py:3273–3284`
 
-## 11/12 08:05 · sessao 4f43173ac22f · AVAL-DO-CHAT-VIRA-PERGUNTA-1112-0745 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir o item (b) e reconferir antes da gravação pelo Opus | onde: x_linha_corrigida.txt:1
-
-**Um bloqueio no item (b).** A linha cita a ORDEM VIVA e as dependências de código entre parênteses, deixando implícito o vínculo entre elas e a decisão do Code. A lei viva manda usar a ORDEM VIVA e as dependências de código como critérios do encaixe técnico e registrar a decisão no RELATO. A redação da v3 da 0745 explicita esse vínculo. `x_linha_corrigida.txt:1` · `x_conf_v3_0745_r.md:5` · `.claude/skills/fila-e-dossie/SKILL.md:25–29` · `.claude/skills/fila-e-dossie/SKILL.md:35` · `.claude/skills/paradas-e-avais/SKILL.md:40–42`
-
-A conferência usou a base `217d855b3` e o patch fornecido. A L-117 está na linha 138 da base e na 140 do vivo. A linha abaixo muda apenas o encaixe técnico no item (b). O ponto de inserção fica entre as linhas 184 e 185, com construção e verificação final pelo Opus. `x_leis_vivo_diff.patch:2` · `x_leis_vivo_diff.patch:5` · `app/docs/LEIS.md:138` · `CLAUDE.md:184–185` · `CLAUDE.md:243–246`
-
-```text
-LEI-PELO-CODEX (LEI-PELO-CODEX-1112-0120, AVAL-DO-CHAT-VIRA-PERGUNTA-1112-0745 e LACO-PARA-SOZINHO-1112-0750, este ultimo `corte Ronald`): (a) antes de subir pergunta de lei, o Code registra `DESPACHO <id>` no RELATO, despacha Codex leitura (CODEX item 2) para responder pela lei viva (LEIS.md, CORTES.md e BACKLOG.md, com arquivo:linha) e pelos laudos, confere as referencias citadas e aplica a resposta; (b) aval do chat que decide ORDEM (quem vai primeiro, quem segura, quem refaz copia sobre quem) ou ESCOPO (o que cada obra escreve ou deixa de escrever) entra so como hipotese nesse rito, com decisao pela lei viva e pelos laudos, salvo texto que diga `corte Ronald` (decisao do proprio Ronald) ou `!` dele, que valem como ordem nos seus limites; o Code decide o encaixe tecnico pela ORDEM VIVA e pelas dependencias de codigo e registra no RELATO (PARADA 5); (c) na colheita de todo verificador, se o arquivo do `onde:` da primeira linha `RESUMO` for o mesmo do verificador anterior da mesma obra e a contagem de bloqueios nao tiver caido, o Code despacha ali mesmo Codex leitura pelo mesmo rito para decidir pela lei viva e pelos laudos entre continuar, reduzir escopo ou redesenhar, e a obra fica sem construtor novo ate o Code conferir e aplicar a decisao e registrar uma linha no RELATO por disparo; arquivo ou contagem sem prova em qualquer dos dois laudos fica `[nao verificado]` e nao dispara; a condicao usa a colheita existente, sem script, instrumento ou juiz novo. Registro: lei escrita que responde = `DECIDIDO PELA LEI <L-NNN ou secao>: <opcao> | contestavel` (PARADA 3); decisao tecnica = PARADA 5; pergunta de lei so sobe ao Ronald em lacuna real (PARADA 3: `lei:` no topo do RELATO com numeros, cada candidata lida e citada com o motivo de nao responder, duas opcoes e o custo de cada); pergunta de desenho e liberacoes do B3 seguem a PARADA 4. O Codex confere os avais 0745 e 0750 contra o CLAUDE.md e o LEIS.md vivos; divergencia respondida pela lei escrita se corrige e se registra, sem voltar ao chat. Quando o AVAL-CONFERIDO for exigivel, antes de abrir construtor o texto corrigido exige reconferencia verde com prova da chamada real do Codex pelo wrapper e recibo valido pelo escritor existente (`bin/disjuntor.py --grava-confere`), ou dispensa literal do Ronald. Vale o escopo literal da LEI-AKITA 9 (aval condicional que nao fecha na condicao = `PAROU` com o numero); os atos da PARADA 2 exigem `!` do Ronald. O 0120 proibe ampliar lei sem lacuna provada e tocar competencia exportada. Pela L-117, ate `contratos_estruturais` chegar a 20/20 o Code nao numera nem propoe lei nova por iniciativa propria e lei nova so nasce de corte literal do Ronald. Na implantacao, o 0750 dispara ja para ORACULO-E6-43-DEFEITOS (`verif_c36` e `verif_c37`, `test_oraculo_r1_c33.py`, 2 e 2), e a primeira vaga de opus vai ao nucleo AVAL-CONFERIDO pelo 0120. Pronto do registro inicial = esta linha no CLAUDE.md em commit e uma linha de conclusao no RELATO. A fila independente segue; PAREI so em lei ou `!`.
-```
-
-Vínculo Git da cópia com o hash informado, laudos integrais do ORACULO, disparo e decisão, ativação da porta, recibo, commit e linha de conclusão no RELATO ficam `[nao verificado]`. [nao verificado]
-
-## 11/12 08:05 · sessao b374077dec57 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | proximo: corrigir o cenário de feriado na fixture e provar cadastro e exclusão com célula já gerada | onde: app/ponto/tests/test_folha_online_defasagem.py:326, app/ponto/motor_calculo_v2.py:2732
-
-Os nove arquivos conferidos batem com os hashes de conteúdo do lado c44 do patch. A cópia veio sem metadados Git. A identidade do HEAD, a mensagem efetiva do commit e a execução da c44 ficam [nao verificado]. Entrego o laudo no chat pela regra de somente leitura. `x_diff.patch:1` · `x_stat.txt:1–9` [nao verificado]
-
-### 1. Os dois bloqueios da c43
-
-- **Conferência dos pedidos e das rubricas, curada no teste.** A c43 aceitava dois pedidos corretos mais um terceiro com a mesma chave do primeiro e `empresa_id=99`. Também aceitava uma cópia idêntica. Na c44, o `Counter` inclui a empresa e preserva a quantidade. Os dois casos falham antes da baixa. No regime, adicional noturno de `10,29 h` com `1 h` indevida de HE50 agora falha em `horas_extras_50`, conferida no mensal, no dia e na soma diária. `app/ponto/tests/test_folha_online_defasagem.py:113–140,399–414` · `app/ponto/tests/folha_c44_red.py:147–167`
-- **Alias, curado no recorte da opção B.** Com `save(using='default')`, PK 3 em 07/11 no `default`, 08/11 em `calendario` e edição para 09/11, a leitura roteada para `calendario` agora levanta `ValueError` no `pre_save`, antes da escrita. Se só `EventoCelula` for roteado para `calendario`, o `post_save` levanta `ValueError` antes dos dois caminhos de emissão, ainda dentro do `atomic` do `save`. Rollback real em PostgreSQL [nao verificado]. `app/core/models.py:33–45` · `app/core/feriados.py:86–96` · `app/core/signals.py:14–21,43–59` · `app/ponto/tests/folha_c44_red.py:74–81,127–144`
-
-### 2. As três falhas da inteira
-
-| Caso | Diário `motor` observado em 09/11 e 10/11 | Esperado |
-|---|---|---|
-| Cadastro de 09/11 | `4 h, 4 h` | `0 h, 4 h` |
-| Cadastro de 09/11 e 10/11 | `4 h, 4 h` | `0 h, 0 h` |
-| Teste de exclusão de 09/11, na conferência anterior ao `POST` | `4 h, 4 h` | `0 h, 4 h` | [nao verificado]
-
-As três ocorrências são da mesma asserção de `horas_trabalhadas`. A falha do teste de exclusão, por si, deixa o resultado após apagar [nao verificado]. O diff da c44 mantém a fixture, o cálculo e essa asserção. As falhas persistem pela leitura do código. Nova execução [nao verificado]. `x_falha_inteira_c43.txt:5–76` · `app/ponto/tests/test_folha_online_defasagem.py:326–378` · `x_stat.txt:1–9`
-
-**A fixture monta um vínculo diferente daquele exigido pela expectativa.** Ela cria o 6x1 comercial diretamente com `objects.create`, sem informar `trabalha_em_feriado`, e recebe `True` do modelo. A porta normal de vínculo consulta o cadastro e pode gravar `False` para o 6x1 comercial. Com `True`, o feriado pode afetar a dobra pelo ciclo e o dia continuar previsto. O motor mantém o par em `resultado.periodos`, cuja duração entra em `horas_trabalhadas` no mensal e no diário. A regra `4 h normais → 0 h normais + 4 h de HE100-feriado` é a da **folga por feriado em ciclo que dobra**. Há um teste vizinho com esse cadastro declarado e essa expectativa literal. `app/ponto/tests/test_folha_online_defasagem.py:61–84,326–346` · `app/escala/models.py:896–928,1384–1406` · `app/colaboradores/services/vinculo.py:289–300` · `app/ponto/precedencia.py:369–383` · `app/ponto/motor_calculo_v2.py:315–321,2732,2776–2778,3646–3653` · `app/ponto/services/dia_pago.py:197–207` · `app/ponto/tests/test_feriado_um_juiz_porta.py:601–607`
-
-**Origem da cura, pela LEI-AKITA 1.** Declare na fixture o vínculo que folga no feriado e preserve o caso com célula já gerada. Só mudar o campo deixa uma segunda condição por resolver no cenário: a célula criada antes do cadastro já diz `trabalha=True`, `eh_dia_trabalho` lê essa foto, e o sinal regenera somente datas `> hoje`. A fronteira a corrigir é a alimentação da classificação do par antes de separar `periodos` e `periodos_ft`, pela autoridade de `feriado_vira_folga` e pelo juiz de dobra do ciclo. Mensal e diário recebem a partição existente. O caso inverso precisa chegar ao `POST` e conferir a volta das 4 h à rubrica normal. Zero fallback e zero ajuste nas somas dos leitores. `app/docs/LEIS.md:59–60,113,142` · `app/ponto/portas/celula.py:1068–1088` · `app/escala/models.py:1098–1107,1384–1406` · `app/ponto/services/cadastro_futuro.py:76–90` · `app/ponto/motor_calculo_v2.py:1017–1037,2729–2778` · `app/ponto/calculador/regras.py:398–455` · `app/ponto/services/fechamento.py:1252–1281,1451–1454`
-
-**A recusa do oráculo é outra evidência.** O log se refere a 07/11, enquanto as três falhas cobram 09/11 e 10/11 na versão `motor`. O teste de estoque monta exatamente 07/11, colaborador 71, 240 minutos e `rubricas_dia={}`. A ocorrência do log nesse teste específico [nao verificado]. `lavrar` exige procedência por dia e recusa `horas_trabalhadas` quando falta a declaração. O fechamento registra a recusa do oráculo em savepoint separado e preserva mensal e `motor`. Onde faltar um dono devido, a origem é `rubricas_por_dia`, na alimentação e declaração da rubrica para aquele dia. A guarda de procedência continua valendo. `x_falha_inteira_c43.txt:1–2` · `app/ponto/tests/test_folha_online_defasagem.py:110–111,332–346` · `app/ponto/tests/test_folha_online_defasagem_c30_estoque.py:202–247` · `app/ponto/calculador/alimentacao.py:533–552,600–619` · `app/ponto/services/dia_pago.py:50–76,285–289,343–353` · `app/ponto/services/fechamento.py:1495–1561`
-
-### 3. Opção B e leitores
-
-A restrição fica explícita em três pontos de recusa. A foto e o `bulk_create` conservam suas consultas ORM, de modo que a garantia vale sob roteamento efetivo estável para `default`. `prod`, `sombra` e `saas` declaram esse alias. `saas` também declara `TenantSyncRouter`. Seu comportamento em execução [nao verificado]. Zero porta de escrita nova. A exclusão segue pelo `post_delete`, fora da guarda do `save`. `app/core/models.py:33–45` · `app/core/feriados.py:86–104` · `app/core/signals.py:43–72` · `app/ponto/portas/celula.py:1165–1189` · `app/config/settings/prod.py:9–18` · `app/config/settings/sombra.py:47–51` · `app/config/settings/saas.py:83–93`
-
-Quem mais lê a foto é o callback de reavaliação de faltas, **depois do commit**, além do `pre_save` e da releitura de `update_fields`. A jusante, o reconciliador consome pedidos, o TXT lê o mensal e o cartão lê o diário. A promessa de atomicidade cobre o calendário e os pedidos emitidos dentro daquele `post_save` de `core`. `app/core/signals.py:14–21,43–59` · `app/chamados/signals.py:342–355` · `app/chamados/reconciliador.py:1741–1768` · `app/folha/export.py:808–820` · `app/relatorios/cartao_pela_celula.py:122–146`
-
-### 4. RED e cinco mutantes
-
-A leitura estática sustenta as asserções esperadas. O executor exige um teste por caso, a contagem esperada de falhas, zero erros e os trechos da mensagem. A execução independente e a ausência efetiva de falhas de preparo ficam [nao verificado]. O executor depende de `git show` para carregar a base. `app/ponto/tests/folha_c43_red.py:38–44,54–60` · `app/ponto/tests/folha_c44_red.py:147–196`
-
-| Caso | RED na c43 | Mutante na c44 |
-|---|---|---|
-| Empresa 99 | `AssertionError not raised` | `Pedidos mensais emitidos pelo ato`, chave da empresa `99`. `app/ponto/tests/folha_c44_red.py:21–30,151–159` |
-| Duplicata | `AssertionError not raised` | Mesma comparação, multiplicidade `2` na chave esperada uma vez. `app/ponto/tests/folha_c44_red.py:151–159` |
-| HE50 fantasma | `AssertionError not raised` | `1.0 != 0`, `horas_extras_50`. `app/ponto/tests/folha_c44_red.py:33–66,162–167` |
-| Leitura em outra conexão | `ValueError not raised`, os dois caminhos recebem 08/11 | Retirar a recusa reproduz `ValueError not raised`. `app/ponto/tests/folha_c44_red.py:127–134,170–190` |
-| Escrita em outra conexão | `ValueError not raised`, os dois caminhos registram `calendario` | Retirar a recusa reproduz `ValueError not raised`. `app/ponto/tests/folha_c44_red.py:136–144,170–190` |
-
-### 5. Fechados e condição para verde [nao verificado]
-
-Por inspeção, seguem fechados a trava antes da foto concorrente, o selo do calendário, os vetos de exportada na emissão e no consumo, a separação entre recusa de procedência e falha técnica no estoque e o caso do EIO de `write` preservado quando `close` também falha. O delta de produção acrescenta zero `except`, zero fallback e zero juiz. `app/core/models.py:33–45` · `app/core/tests/test_contract_feriado.py:27–64` · `app/ponto/portas/celula.py:1140–1162` · `app/chamados/reconciliador.py:1741–1750` · `app/ponto/services/fechamento.py:1536–1561` · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:914–953` · `x_stat.txt:1–9`
-
-A mensagem proposta cabe no diff se disser **conferência nos testes** e **recusa de alias no `Feriado.save` em banco único**, com a atomicidade limitada às emissões dentro do `post_save`. Na ficha LEI-AKITA, os novos sítios de recusa são `app/core/feriados.py:91` e `app/core/signals.py:53`. `app/core/models.py:33` é a fronteira transacional que já existia. O fluxo segue o CQRS declarado, com reconstrução pelo escritor existente. `x_diff.patch:1` · `app/docs/GLOSSARIO.md:25` · `app/docs/LEIS.md:142`
-
-O bloqueio é **uma classe com três falhas**. Para verde, falta demonstrar cadastro de hoje e passado e exclusão efetiva com as duas projeções corretas, passar a inteira e a bateria L-114, depois colher DIFF da comp. 11 em sombra para empresas 2, 3 e 4 e opus final. Essas etapas e o efeito em produção ficam [nao verificado]. `app/ponto/tests/test_folha_online_defasagem.py:332–378` · `app/docs/LEIS.md:154` · `x_aval_0115.txt:8`
-
-## 11/12 08:04 · sessao ca268a15cdf3 · TUDO-ANDA-VAGAS-1112-0800 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: aplicar a redação v2 à conferência das vagas | onde: x_aval_corrigido.txt:6
-
-O item 5 cita LEI-AKITA 9, PARADA 2–5 e L-117 sem dizer como aplicá-las. Preserva a vedação de tocar exportada e a trava de merge do B3, mas omite que as voltas autorizadas e a fila independente seguem. A redação também omite a varredura das 27 registradas sem vez e o marco de 16/12 na comp 12. `x_aval_corrigido.txt:3–6`, `x_aval.txt:1`, `x_conferencia_v1_r.md:7–9`, `CLAUDE.md:168–184`, `.claude/skills/paradas-e-avais/SKILL.md:19–46`.
-
-A conferência usa o `LEIS.md` da cópia, cujo blob corresponde à base do patch, com as alterações do anexo lidas sobre essa base. O hash do checkout e o estado posterior de produção ficam [nao verificado]. `x_leis_vivo_diff.patch:2–4`, `x_backlog_obras.txt:2150`, `x_backlog_obras.txt:2589`.
-
-```text
-TUDO-ANDA-VAGAS-1112-0800 — redação conferida v2
-
-1. Vale o corte Ronald TUDO-ANDA-1012-1745 no seu perímetro literal. A construção pode andar em paralelo, cada construtor em cópia própria. A ordem viva e o arquivo em comum regem o pouso. Espera apenas de pouso do comboio permite construir em cópia própria. Pré-requisito de código, contrato que ordene a construção e ! pendente continuam valendo para a obra afetada. Preserve os construtores em voo. [x_aval.txt:1, x_aval_1745.txt:3676, CLAUDE.md:31–34, app/docs/BACKLOG.md:1996–1997, .claude/skills/raias-e-pouso/SKILL.md:36–49]
-
-2. O retrato registra FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO c44 e PAR-PELO-TURNO p1 em voo. Com teto de quatro, o retrato aponta duas vagas livres. A ocupação efetiva às 08:00 pelo flock do wrapper e a alegação de que o produto estava parado havia horas ficam [nao verificado]. Preserve c44 e p1 e use o wrapper existente para confirmar as vagas no despacho. [x_backlog_obras.txt:2150, x_backlog_obras.txt:2589, bin/codex_vagas.conf:1, bin/codex_admissao.py:186–191, x_aval.txt:1]
-
-3. O Code manda o Codex em leitura percorrer o topo da ORDEM-VIVA-1012-1105, as 27 registradas sem vez e o restante do bloco OBRAS na ordem vigente. O Codex decide pelas leis e pelos laudos quais obras entram nas vagas livres, e o Code aplica e registra a decisão no mesmo turno. Para cada obra que ficar de fora, registre a trava real com arquivo:linha e quem a destrava. Use o dossiê ou brief vivo e as linhas PUXA, PUXADA e travada por no RELATO. O verordem de 10/12 registra 27 sem vez com motivo. A lista exata no retrato das 08:00 e novas admissões ficam [nao verificado]. [x_aval.txt:1, x_aval_0745.txt:1, x_aval_1745.txt:3676, app/docs/BACKLOG.md:8–9, app/docs/BACKLOG.md:1996, app/docs/RELATO.md:1352, .claude/skills/fila-e-dossie/SKILL.md:15–35]
-
-4. O registro do contrato_0740 indica saída às 07:46 e aplicação às 07:48. A prioridade de vaga segue a sequência registrada: PAR constrói primeiro, PAR+INTERVALO em comboio, TOLERÂNCIA depois. Com PAR p1 em voo, confira o ponto de retomada de INTERVALO pelo contrato. O registro diz que a lacuna sobre o período destinatário da intra está no topo e permite seguir PAR. A íntegra do contrato e o ponto exato de retomada ficam [nao verificado]. [x_aval.txt:1, x_backlog_obras.txt:1834, x_backlog_obras.txt:2150, x_backlog_obras.txt:2870]
-
-5. A primeira vaga elegível da CADEIA-DO-CONTRATO-20 vem antes das sobras e puxa ATELA-PERGUNTA-PROPRIA-SEM-PAR para destravar TIPO-NA-FONTE item 3. Confira a resposta de DESENHO e a árvore da volta antes de liberar o passo dependente. O RELATO registra D3_OK e registra que o B3 da ATELA segura o merge do qual a CADEIA depende. A soltura posterior fica [nao verificado]. Se o passo prioritário for de leitura ou estiver travado, siga a varredura até a primeira construção habilitada, com brief, pré-requisitos e arquivos em voo conferidos. [x_aval_1745.txt:3676, app/docs/BACKLOG.md:1996, app/docs/BACKLOG.md:2101, app/docs/RELATO.md:14, app/docs/RELATO.md:1267, .claude/skills/fila-e-dossie/SKILL.md:15–35]
-
-6. Para EC141, siga com o dossiê em leitura. O marco de 16/12/2026 cai na comp 12 e dá urgência ao dossiê. A construção entra depois de PAR+INTERVALO, pelo motor_calculo_v2.py em comum, e antes do fechamento da comp 12. Para o ORÁCULO, mantenha o redesenho de R1 pelo corte 1745, a partir do mapa entregue. R1 lê a regra escrita e os casos da bateria, sem ler funções do espelho. O redesenho na segunda reprovação da mesma classe vem do corte 1745. Pela L-114, a bateria pela regra certifica e o R1 serve de termômetro. [x_aval.txt:1, x_aval_1745.txt:3676, app/docs/BACKLOG.md:1996–1997, app/docs/PROMPTS.md:3650–3652, app/docs/RELATO.md:21, app/docs/RELATO.md:1255, app/docs/LEIS.md:154 (cópia)]
-
-7. LEI-AKITA 9 e PARADA 2–5. Aplique o aval de motor e cada ! no alvo e na condição literais. Condição descumprida: PAREI da obra com o número, e a fila independente segue. Dinheiro intacto não amplia aval. Mantenha os ! exigidos para gravado de exportada, dados de escala ou vínculo, apagar ou reverter arquivo em uso em produção, regra fora do pedido, atalhos e motor. O Code decide a ordem por dependência de código e registra o motivo no RELATO. [CLAUDE.md:31–34, CLAUDE.md:119, CLAUDE.md:168–184, .claude/skills/paradas-e-avais/SKILL.md:40–46, app/docs/LEIS.md:62 (cópia)]
-
-8. L-117. Se a lei escrita responde, registre DECIDIDO PELA LEI com a fonte, aplique e siga. Só sobe a Ronald lacuna de lei demonstrada depois de ler e citar cada regra e contrato candidato e explicar por que não responde. Ponha a pergunta numerada no topo do RELATO, com os números do caso, duas opções e o custo de cada uma. A fila independente segue. Até 20/20 o Code fica vedado de numerar ou propor lei nova por iniciativa própria. Lei nova depende de corte literal de Ronald. Corrija pela lei e registre as divergências encontradas na conferência do aval. [x_aval.txt:1, x_aval_0120.txt:1, x_aval_0745.txt:1, CLAUDE.md:174–184, app/docs/LEIS.md:138 (cópia)]
-
-9. DINHEIRO. Neste aval fica proibido tocar competência exportada, inclusive fora da GUARDA_COMPETENCIA. Para ato de dinheiro em competência não exportada, aplique DINHEIRO 1 e os cortes vigentes no escopo do ato. Mantenha o verificador, a suíte verde da árvore que pousa e o opus final onde exigidos. [x_aval.txt:1, app/docs/LEIS.md:156 (cópia), .claude/skills/dinheiro-e-exportacao/SKILL.md:18–39, CLAUDE.md:158–161, CLAUDE.md:244–246, app/docs/BACKLOG.md:1996, .claude/skills/raias-e-pouso/SKILL.md:41–47]
-
-10. B3. Registre a pergunta de desenho com números no topo do RELATO nos casos da PARADA 4. O B3 segura somente o merge de mão única da obra armada. As voltas autorizadas e a fila independente seguem. A soltura exige uma via da PARADA 4. Vaga livre e o aval 0800 não liberam B3. Use os meios existentes, sem instrumento novo. Segue a fila. PAREI só em lei ou !. [x_aval.txt:1, app/docs/BACKLOG.md:1996, .claude/skills/paradas-e-avais/SKILL.md:19–39, bin/disjuntor.py:2357–2365, CLAUDE.md:168–184, CLAUDE.md:220–225, .claude/skills/fila-e-dossie/SKILL.md:15–35]
-```
-
-_11789 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11792 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
