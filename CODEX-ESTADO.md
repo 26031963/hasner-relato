@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 04:27** · publicado em **11/12/2026 04:26** (UTC-3)
+> Ultima resposta processada: **11/12/2026 04:38** · publicado em **11/12/2026 04:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 04:38 · sessao f459626cbd0d · TOLERANCIA-SEM-LEITOR · construtor · origem=Code
+
+Entreguei a c16 na cópia de trabalho, com o HEAD ainda em `ee4d138b0`. O relato registra **5/5 bloqueios tratados localmente, 10 REDs por asserção, 13 mutantes e 207/211 testes verdes** com dublês de infraestrutura. Inclui o diff por função e a mensagem de commit. [r.md](/home/ronald/wt-codex-tolerancia-sem-leitor-180533/app/r.md:1)
+
+O lote chegou à view com os dois colaboradores e a pendência do dia. O Comercial preservou os **25 minutos decididos** ao lado dos 90 pendentes e voltou a **130 min de HE e −36,00 h** no caso sem cauda. [Testes da c16](/home/ronald/wt-codex-tolerancia-sem-leitor-180533/app/ponto/tests/test_tolerancia_c16.py:23) · [Selo do Comercial](/home/ronald/wt-codex-tolerancia-sem-leitor-180533/app/ponto/tests/test_ramo2b_c2u_escopo.py:66) [nao verificado]
+
+Os quatro não-verdes são os selos **20/10 da INTERVALO** e **270 min da PAR**, o selo herdado que exige data civil e o selo que depende dos metadados do Django. A certificação do Code, a árvore integrada, o DIFF sombra de impacto e o opus final ficam **[nao verificado]**. [r.md](/home/ronald/wt-codex-tolerancia-sem-leitor-180533/app/r.md:1)
+
+## 11/12 04:35 · sessao eee3ad7f8bc0 · - · - · origem=Ronald (tmux)
+
+Rodei 211 métodos em memória com infraestrutura dublada. Passaram 207, incluindo Partido semanal 7/0/11/7, HE noturna 40/40, Comercial com cauda 120/10 e sem cauda 130/−36,00. `ponto/tests/test_ramo2b_c2l_red_motor.py:102` · `ponto/tests/test_ramo2b_c2l_red_motor.py:266` · `ponto/tests/test_ramo2b_c2u_escopo.py:60`
+
+Os quatro restantes foram os selos 20/10 da INTERVALO e 270 min da PAR, o selo herdado que exige dia civil e o teste que precisa de metadados do Django. `ponto/tests/test_tolerancia_c11.py:66` · `ponto/tests/test_tolerancia_c13.py:135` · `ponto/tests/test_ramo2b_c2u_export.py:31` · `folha/tests/test_b1_portao_he_nasce_desligado.py:24`
+
+Sete métodos falharam na c15 por asserção nos recortes solicitados. Os mutantes de dia ausente, desconto, substituição da ata, cadastro congelado, HE lavrada, pendência no lote e teto da cauda também falharam por asserção. `ponto/tests/test_tolerancia_c8.py:71` · `ponto/tests/test_tolerancia_c14.py:211` · `ponto/tests/test_tolerancia_c15.py:69` · `ponto/tests/test_tolerancia_c16.py:14` · `ponto/tests/test_tolerancia_c16.py:58` · `ponto/tests/test_ramo2b_c2l_red_motor.py:282`
+
+A sonda com grade viva reproduziu na c15 a interrupção de detectar, simular e coletar o PDF isento. Na c16, o detector deixou o caso sem veredito, a simulação mostrou a pendência e a coleta preservou a causa no dia. Renderização com ReportLab real [nao verificado]. `ponto/management/commands/detectar_par_relampago.py:82` · `ponto/services/simular_dia.py:5` · `relatorios/pdf_espelho.py:269`
 
 ## 11/12 04:27 · sessao 1cb311034997 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · verificador · origem=Code
 
@@ -427,66 +445,4 @@ RESUMO: bloqueia 1 | proximo: restaurar a paridade da intra com a merge-base e r
    - Cruzar **saída posicional com ata e troca de vínculo nos dois sentidos**, verificando as duas pontas, o dia julgado, HE pendente, C9 e ausência de duplicação. Os controles **540/0/540** usam dois pares já fechados. Repetir no banco de teste os **11 h de falta e um DSR perdido**, o dia pagável com só furo de pausa e a paridade entre calculador, DiaPago, espelho e mensal. [app/ponto/tests/test_ramo2_heranca_vao.py:445] [app/ponto/tests/test_par_pelo_turno_c32.py:49] [app/ponto/tests/test_par_pelo_turno_c38.py:63] [app/docs/LEIS.md:154] [nao verificado]
    - Exercitar dois colaboradores distintos pela porta real, um pagável e um com par sem dia. Conferir presença no mensal, pendência visível e retenção nominal, incluindo o caso em que nenhum mensal anterior existe. Executar também os dois testes novos com ORM e conferir a guarda da 09 em banco de teste. [app/folha/views.py:171] [app/folha/views.py:228] [app/ponto/tests/test_par_pelo_turno.py:560] [app/ponto/tests/test_par_pelo_turno.py:590] [x_verif_intervalo_c49_r.md:9] [nao verificado]
 
-## 11/12 03:50 · sessao 2a8b37044786 · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: c43 375d894093c747888fed0c93d212d492ea2fa37d | bloqueios do verificador curados 1/1 | RED 1 | mutantes 2 | testes locais 150 verdes/172 | proximo: Code conferir o RED e os mutantes e repetir o verificador
-
-A PAR publica os dois pares com o dia julgado e preserva a intra indenizada da merge-base no 12×36 e no Comercial, inclusive na volta às 10:50. O C9 de 11–20 conservou 540 min ante o teto de 480 e zero HE automática. A cauda 11–19 ficou fora do C9. [r.md](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:5)
-
-O RED falhou na c42 por 30 min a mais de intra nos dois motores às 10:30. Reativar a promoção da pausa reproduziu a falha. Reativar apenas a indenização da cauda derrubou os seis subcasos. O HE/DSR da c42 ficou registrado como **CONTROLE** e passou também na c41. [r.md](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:8) [nao verificado]
-
-Noturno **7/7**, herança **38/38 em memória** e controles c39/c41 verdes. A herança incluiu uma prova com o ORM dublado. Ficaram 22 métodos dependentes de banco pendentes. Suíte integral, bateria L-114, DIFF sombra e Opus final [nao verificado]. A mensagem de commit está preparada no relatório, e o SHA do resumo é o da base da cópia. [r.md](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:14) [nao verificado]
-
-## 11/12 03:47 · sessao 003fbb27a73a · TOLERANCIA-SEM-LEITOR · verificador · origem=Code
-
-RESUMO: bloqueia 5 | proximo: corrigir os resíduos de escopo e os leitores, preservar o universo do TXT e repor o selo 20/10 na árvore integrada | onde: app/ponto/motor_calculo_v2.py:2037
-
-## 1. Bloqueios do laudo c13
-
-Conferi a c14 `8c21da18d`, filha direta de `5858863a4`. O delta tem 26 arquivos, +526/−405. O acumulado contra a merge-base com `main`, `3a19d37ec`, tem 77 arquivos, +3.727/−1.656. `x_stat.txt:1` · `x_verif_anterior_r.md:3` · `app/ponto/tests/test_tolerancia_c14.py:14`
-
-| Bloqueio | Veredito e caso concreto |
-|---|---|
-| **1. Pausa e PAR/C9 fora de escopo** | **Mal fechado.** O teto de HE voltou a somar apenas a pausa indenizada. O selo de 50/60 com saída às 19:12 passou a exigir 22 min de HE. O consumidor de C9 estruturado também saiu. Ainda ficaram no acumulado a atribuição do par por confirmação de duas fatias na virada e as mudanças na leitura da indenização. `app/ponto/motor_calculo_v2.py:1996` · `app/ponto/tests/test_tolerancia_c8.py:138` · `app/ponto/janela_he.py:313` · `app/ponto/motor_calculo_v2.py:2627` · `app/ponto/calculador/periodo.py:763` |
-| **2. Seleção e defaults** | **Mal fechado.** A ata usa as luzes lavradas e a releitura recebe a ida carimbada. Na grade por turno, só os dias presentes em `_pausas_mapa` entregam ocupantes à tolerância. Um dia sem célula, com vínculo e marcos válidos no tipo vigente, ainda produz células, mas fica sem o perdão diário. Com mais de um turno no dia, o seletor devolve `None` e a grade pode apurar o perdão sobre ocupantes posicionais. O teste novo cobre a grade simples. `app/escala/services/leitor_celula.py:195` · `app/ponto/calculador/periodo.py:823` · `app/escala/utils.py:1729` · `app/escala/utils.py:1843` · `app/escala/utils.py:2207` · `app/escala/models.py:1219` · `app/ponto/tests/test_tolerancia_c14.py:31` |
-| **3. Pendência, lavratura e TXT** | **Mal fechado.** Saiu o `pop` incondicional. O código mantém o agregado diário se achar qualquer par fechado sem aquela causa, sem apurar quais minutos vieram do par decidido. Se o `do_dia` já retirou HE50 por falta de previsto ou de pontas, a c14 também deixa o valor ausente. O selo injeta 30 min no `do_dia`, embora o par decidido carregue 25 e o pendente, 90. O Comercial sem cauda mantém o fechamento do caso apontado no laudo anterior: 610/660, zero HE e banco de −33,83 h. `app/ponto/calculador/alimentacao.py:602` · `app/ponto/calculador/alimentacao.py:638` · `app/ponto/calculador/regras.py:892` · `app/ponto/tests/test_tolerancia_c14.py:147` · `app/ponto/tests/test_ramo2b_c2u_escopo.py:66` |
-| **4. Competência exportada e exceção** | **Mal fechado.** A falha em aberta sobe com a mesma identidade, e o antigo `except/continue` sai. Para exportada fora da guarda, a leitura agora troca toda a apuração pelo gravado. Se houver dois colaboradores elegíveis e gravado para apenas um, o novo `DoesNotExist` interrompe o lote antes da classificação. O teste só fornece o caso com as duas linhas presentes. `app/ponto/services/fechamento.py:791` · `app/ponto/services/fechamento.py:1568` · `app/ponto/tests/test_tolerancia_c11.py:144` · `app/folha/views.py:182` |
-| **5. Selos de regra** | **Aberto.** O 0245 autoriza refazer a cópia sobre a PAR antes da bateria. É legítimo executar o selo monetário **20/10** na árvore com a INTERVALO. Na c14, porém, **20/40** virou a expectativa do próprio teste que declara ler a janela congelada de D. A consulta separada aos 30 min de D passa mesmo quando a indenização segue pela entrada civil de D+1. Isso enfraquece a prova do dia soberano, que cabe à TOLERÂNCIA. O caso integrado precisa exigir os 20 descontados e os 10 indenizados, com D e D+1 oferecendo janelas diferentes. `x_aval_0245.txt:1` · `x_aval_0115.txt:5` · `app/ponto/tests/test_tolerancia_c11.py:85` (c12) · `app/ponto/tests/test_tolerancia_c11.py:36` · `app/ponto/motor_calculo_v2.py:2037` · `app/ponto/motor_calculo_v2.py:3023` |
-
-## 2. Escopo acumulado
-
-- **INTERVALO.** `periodos_do_dia` mudou a fonte de `cadastrado_min`, e `reler` passou a conservar a indenização do motor em vez de recalculá-la. São alterações acumuladas na apuração e no contrato de leitura da pausa, mesmo com a devolução do desconto por duração e do teto do 12×36. O Partido ainda entrega a saída do primeiro par a `_intra_minima`, que a converte em data civil para buscar o previsto. `app/ponto/juiz_batida.py:348` · `app/ponto/juiz_batida.py:394` · `app/ponto/calculador/periodo.py:763` · `app/ponto/motor_calculo_v2.py:2037` · `app/ponto/motor_calculo_v2.py:3255`
-- **PAR.** `pontas_do_relato` voltou ao corpo da merge-base. Ficaram mudanças de fecho e atribuição. `_periodos_pelo_marco` passa a exigir concordância do mapa para substituir o par, e `calcular_mes` pode atribuir o segundo par a D+1 quando as duas fatias confirmam a virada. A TOLERÂNCIA precisa consumir essa atribuição na integração prevista pelo 0245. `app/ponto/janela_he.py:313` · `app/ponto/motor_calculo_v2.py:683` · `app/ponto/motor_calculo_v2.py:2594` · `app/ponto/motor_calculo_v2.py:2627` · `x_aval_0245.txt:1`
-
-## 3. Deleções e asserções
-
-- O selo de `MotorTurnoPartido` perdeu a comparação do corpo. O substituto só exige ausência de pendência e de consulta à lista de pausas. Ele pode passar com resultado financeiro errado no Partido. O selo do Partido Noturno continua. `app/ponto/tests/test_ramo2b_c2u_escopo.py:83` · `app/ponto/tests/test_tolerancia_c14.py:15`
-- O DNA sem modo perdeu as asserções de causa em HE e indenização no motor. O teste agora termina no helper. O caso de C9 com grade sem coluna saiu, e o selo do espelho passou a esperar que a ponta de 270 min fique ausente. A equivalência dos seis selos transferidos fica **[nao verificado]**. O relato descreve para C9 um vão de 990 min sobre teto de 960 e zero HE, mas deixa explícito que a publicação exata dos 270 min ficou sem prova. `app/ponto/tests/test_tolerancia_c11.py:222` · `app/ponto/tests/test_tolerancia_c11.py:249` · `app/ponto/tests/test_tolerancia_c13.py:105` · `x_verif_anterior_r.md:20` · `x_r_construtor.md:57`
-- A identidade da exceção foi recuperada. A troca de 300/20 por 320/0 no par curto devolve o comportamento da merge-base, conforme o recorte de escopo. Nenhum `skip` novo apareceu no delta nem no acumulado dos testes. `app/ponto/tests/test_tolerancia_c11.py:144` · `app/ponto/tests/test_ramo2b_c2u_escopo.py:41` · `x_aval_0245.txt:1` · `x_stat.txt:1`
-
-## 4. LEI-AKITA, guarda e TXT
-
-- **Bloqueio por data civil e derivação no leitor.** A conversão migrou para `_intra_minima`. O selo do 12×36 e Comercial agora exige a chamada com a entrada mesmo sem dia julgado. Na pontualidade, omitir idas e voltas equivale a fornecer coleções vazias e permite julgar um dia com pausa declarada sem seleção publicada. A grade também consegue afirmar perdão pela seleção posicional quando falta turno único. L-128 nomeia *Clock Injection*. A regra de atribuição vem da L-085 e do 2130. `app/ponto/motor_calculo_v2.py:2037` · `app/ponto/tests/test_tolerancia_c8.py:71` · `app/ponto/calculador/regras.py:179` · `app/ponto/calculador/regras.py:222` · `app/escala/utils.py:1843` · `app/docs/LEIS.md:117` · `app/docs/LEIS.md:150` · `x_aval_2130.txt:1`
-- **Guarda.** A tabela segue só com 09/2026. A leitura da 09 guardada continua pelo gravado, e o ramo de escrita preserva a guarda. O `except` externo do mensal já existia e agora relança. Escrita efetiva na guardada **[nao verificado]**. A regressão comprovável está na leitura de exportada **fora** da guarda, cujo gravado agora substitui o devido antes de chegar ao TXT. `app/ponto/services/fechamento.py:39` · `app/ponto/services/fechamento.py:753` · `app/ponto/services/fechamento.py:772` · `app/ponto/services/fechamento.py:791` · `app/ponto/services/fechamento.py:1570` · `app/docs/LEIS.md:156`
-- **Porta do TXT.** `classificar_export`, `montar_linhas_export`, a view e `porta_export.py` coincidem com a merge-base. A entrada das duas funções mudou: gravado defasado pode chegar no lugar do devido, e uma linha faltante pode impedir a entrega de todo o lote. Na 09 guardada, o caso de elegível sem gravado continua fora do dicionário pelo filtro herdado. Ocorrência em produção **[nao verificado]**. `app/folha/export.py:795` · `app/folha/export.py:869` · `app/folha/views.py:182` · `app/folha/views.py:237` · `app/ponto/services/fechamento.py:777` · `app/ponto/services/fechamento.py:802` · `x_aval_0115.txt:3`
-
-## 5. Quem mais lê
-
-- O grep na c13 achou `ramo2b_c2l_mutantes.py` fora do delta. As variantes `intra_integral` e `descarta_parcial` procuram trechos de fonte retirados na c14. `_mutar` exige uma ocorrência exata e falha antes de executar o teste da regra. `app/ponto/tests/ramo2b_c2l_mutantes.py:12` · `app/ponto/tests/ramo2b_c2l_mutantes.py:33` · `app/ponto/calculador/periodo.py:478` · `app/ponto/calculador/periodo.py:771`
-- Cartão e ranking continuam pedindo os números a `fechamento_lido`. Em exportada fora da guarda com gravado defasado, passam a exibir esse valor. O ranking ainda descreve a apuração como fonte justamente para evitar ler a foto antiga. `app/relatorios/cartao_pela_celula.py:65` · `app/folha/services/ranking_he.py:198` · `app/ponto/services/fechamento.py:791` · `app/ponto/services/fechamento.py:2149`
-- O lote de ciência agora filtra as entradas sem data ou minutos antes da serialização. O chamador S5b que espera 250 min recupera o desempacotamento com o novo default vazio, sujeito à lacuna de seleção do item 4. `app/ponto/services/gestao_he.py:433` · `app/ponto/views.py:598` · `app/ponto/tests/test_s5b_regra_pontualidade.py:120` · `app/ponto/calculador/regras.py:179`
-
-## 6. RED e mutantes
-
-1. **Janela vazia da ata.** Executei o corpo de `periodos_do_dia` nos dois commits com a fixture do teste novo. A c13 consulta o tipo vigente uma vez e responde **60 min**. A c14 responde **0 min**, com zero consultas. A janela congelada de **30 min** dá 30 nas duas. `app/ponto/tests/test_tolerancia_c14.py:206` · `app/ponto/juiz_batida.py:348`
-2. **Trava do TXT com decisão `'nao'`.** Executei o predicado real com o leitor de limite. A c13 trava o dia sem minutos, inclusive com decisão `'nao'`. C14 e merge-base devolvem `[]` com ou sem decisão nesse caso, e travam **61 min sobre limite de 60** quando falta decisão. `app/ponto/tests/test_tolerancia_c14.py:181` · `app/folha/porta_export.py:205` · `app/ponto/portas/he.py:297`
-
-As duas sondas confirmam os mecanismos desses dois mutantes. Por inspeção, o mutante do `pop` morde a remoção do valor injetado, com alcance menor que a preservação da HE decidida de ponta a ponta. O da exportada cobre o antigo `{}` quando existem duas linhas gravadas. O do dia da indenização exige o instante civil, e o de C9 exige a retirada do consumo local. Esses dois últimos selam comportamento da cópia antes da integração. Execução dos demais mutantes, placares 18/19 e 221/221 **[nao verificado]**. `app/ponto/tests/test_tolerancia_c14.py:147` · `app/ponto/tests/test_tolerancia_c11.py:150` · `app/ponto/tests/test_tolerancia_c8.py:71` · `app/ponto/tests/test_tolerancia_c13.py:105` · `x_r_construtor.md:1`
-
-## 7. Mensagem de commit [nao verificado]
-
-**Parcialmente fiel.** O commit usa `padrao=Single Source of Truth` e descreve corretamente a retirada do consumidor estruturado de C9, a leitura pelo gravado e a propagação de falhas no mensal. A devolução da apuração de intervalo é parcial. A seleção tem caminhos distintos na grade e no motor. A rubrica diária pode continuar ausente, e o TXT mudou de fonte para exportadas fora da guarda. `app/docs/GLOSSARIO.md:11` · `app/ponto/janela_he.py:313` · `app/ponto/motor_calculo_v2.py:2345` · `app/escala/utils.py:1843` · `app/ponto/calculador/alimentacao.py:638` · `app/ponto/services/fechamento.py:791`
-
-O 0215 aceitou o DIFF pré-cura de 611 comparados, atribuiu os +7 turnos abertos ao gravado e registrou 11 desligados fora do universo. Árvore integrada, bateria L-114, DIFF de impacto da competência 11 por empresa 2, 3 e 4 e opus final **[nao verificado]**. `x_aval_0215.txt:1` · `x_aval_0245.txt:1` · `app/docs/LEIS.md:154`
-
-_11683 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11685 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
