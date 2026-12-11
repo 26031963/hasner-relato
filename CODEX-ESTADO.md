@@ -1,7 +1,72 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 19:55** · publicado em **11/12/2026 19:56** (UTC-3)
+> Ultima resposta processada: **11/12/2026 19:59** · publicado em **11/12/2026 20:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 19:59 · sessao 037e95f2203e · HOOK-STOP-9G-1012-1335 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir o aval, preservar os casos sem prova e reconferir | onde: .claude/skills/cura-e-selos/SKILL.md:44
+
+## 1. Conferência do aval
+
+**DECIDIDO PELA LEI CLÁUSULA PÉTREA + L-105/L-107: opus em `wt-*`, pouso próprio e `bin/deploy.sh --sem-migrate` no mesmo ato do merge | contestavel.** `disjuntor.py` está na lista fechada, assim como o selo que o nomeia. A pétrea exige opus final completo. O merge exige `APROVA-DIFF` da árvore que pousa. A L-105 sustenta separar a obra do pacote de produto. A posição exata na fila viva e eventuais arquivos em disputa estão [nao verificado]. O BACKLOG da cópia ainda descreve o escopo anterior. (`CLAUDE.md:228–236`, `CLAUDE.md:280–287`, `bin/codex_pergunta.sh:293–302`, `.claude/skills/codex-e-agentes/SKILL.md:28–35`, `app/docs/LEIS.md:131–133`, `.claude/skills/raias-e-pouso/SKILL.md:17–19`, `app/docs/BACKLOG.md:2898`)
+
+**DECIDIDO PELA LEI SIMPLIFICA-V3 + CODEX item 5: selos de host verdes e suíte inteira verde antes do opus final e do pouso | contestavel.** A dispensa de `x_aval.txt:1` diverge da regra escrita, que mantém suíte verde antes de todo pouso e exige a inteira antes do final. O diff só em `bin/` dá o escopo dos selos de host. A trava livre é outra condição, verificável com `bin/trava_teste.sh --quem`, e o retorno `livre` informa sobre o chamador da trava. O aval fornecido é hipótese de ordem e escopo pelo rito 0745. A lei já resolve a divergência, então cabe corrigir e reconferir. A dispensa da inteira exigiria autorização expressa conforme a PARADA 2. Recibo válido, trava livre e eventual corte posterior estão [nao verificado]. (`app/docs/CORTES.md:638`, `CLAUDE.md:153–161`, `CLAUDE.md:176–179`, `CLAUDE.md:191–213`, `.claude/skills/cura-e-selos/SKILL.md:38–51`, `bin/trava_teste.sh:14–41`, `bin/disjuntor.py:3564–3605`)
+
+## 2. Contrato dos dois leitores
+
+**2a. DECIDIDO PELA LEI P12 + LEI-AKITA 7–9: cauda sem prova de completude dá `None` com trilha | contestavel.** Um lançamento anterior ao recorte pode continuar vivo. `[]` afirmaria que nenhum agente está vivo. `None` preserva `nao sei`, mas hoje o Stop transforma os dois valores em conjunto vazio e omite o aviso `TaskStop`. A guarda de `/clear` também trata os dois como falsos e já documenta que `nao sei` não prende. Portanto, com o escopo de dois leitores, mantenha `lista | None`, devolva `None` para arquivo maior que `_CAUDA_BYTES` sem prova do prefixo e registre o motivo na trilha existente do disjuntor. O custo é perder o aviso `TaskStop` do Stop nessa leitura, inclusive para um agente que tenha lançamento visível na cauda. O B1 do `PreToolUse` mede o agente por outra chamada. Com arquivo inteiro legível, preserve as regex, a ordem dos lançamentos, a deduplicação e `[]` para ausência comprovada. (`bin/disjuntor.py:139`, `bin/disjuntor.py:220–231`, `bin/disjuntor.py:494–510`, `bin/disjuntor.py:515–542`, `bin/disjuntor.py:4232–4237`, `bin/hook_stop_fila1.py:1275–1285`, `bin/hook_stop_fila1.py:1715–1720`, `bin/tests/test_disjuntor.sh:295–309`, `CLAUDE.md:26–32`)
+
+**2b. DECIDIDO PELA LEI P18 + PARADA 5: só registrar piso demonstrado e preservar a semeadura histórica pelo CLI | contestavel.** Há dois chamadores diretos de `_ler_transcript` na cópia. Os dois chamam `_marcos_do_transcript`. (`bin/orcamento_contexto.py:265–287`, `bin/orcamento_contexto.py:303–339`)
+
+| Chamador | Evidência de que precisa |
+|---|---|
+| `piso_do_ciclo` | Para `compact`, o **último** `compact_boundary` e o primeiro turno do modelo depois dele. Para `clear`, o `/clear` nos primeiros 15 registros válidos do arquivo ou, se comprovadamente ausente, o primeiro turno do arquivo. A borda de orçamento atende Stop e `PreToolUse`. (`bin/orcamento_contexto.py:278–317`, `bin/hook_stop_fila1.py:1419–1426`, `bin/hook_stop_fila1.py:1645–1654`, `bin/hook_stop_fila1.py:1885–1887`) |
+| `semear_pisos` | Todos os marcos elegíveis, inclusive os anteriores à cauda, e o primeiro turno de cada um. Entra por `--semear-pisos` e é chamado pelo selo C1. (`bin/orcamento_contexto.py:320–340`, `bin/orcamento_contexto.py:426–435`, `bin/tests/test_disjuntor.sh:172–178`) |
+
+Na borda do hook, aceite o piso de `compact` quando a cauda contiver o último marco e o primeiro turno elegível comprovado. Marco fora da cauda, `clear` com início recortado ou primeiro turno sem `usage` positivo dão `None`. O hook mantém `piso_pendente` e não grava novo piso. O gatilho ainda pode usar um piso histórico já registrado. Em contraprova sintética na cópia, o piso integral de `120000` virou `190000` para `clear` e `None` para `compact` quando a cauda foi passada como se começasse no byte zero. O encaixe escolhido mantém a leitura histórica já existente exclusivamente no CLI. Uma semeadura limitada à cauda perderia marcos elegíveis. (`bin/orcamento_contexto.py:250–257`, `bin/orcamento_contexto.py:278–339`, `bin/hook_stop_fila1.py:1419–1427`, `bin/tests/test_disjuntor.sh:179–198`, `.claude/skills/paradas-e-avais/SKILL.md:40–46`)
+
+## 3. Selo `a78af99f9`
+
+**DECIDIDO PELA LEI LEI-AKITA 5/8: ajustar o oráculo e repetir o RED/GREEN na mesma base | contestavel.** O shell está ausente da cópia. No anexo, o único vivo é lançado antes dos 16.000 registros de enchimento. Na cauda só ficam o lançamento e a morte de `a3333333`. O selo intacto executaria a função, mas reprovaria a implementação mínima pelo oráculo das linhas 45–48. (`CLAUDE.md:22–30`, `x_selo_agentes_em_fluxo_a78af99f9.sh:25–50`, `bin/orcamento_contexto.py:65`)
+
+- **Linhas 6–10 e 15.** Atualizar a descrição e as referências dos chamadores. Manter `HOOK_STOP_RAIZ` para isolar eventual trilha e retirar a justificativa sobre o cursor. (`x_selo_agentes_em_fluxo_a78af99f9.sh:6–15`, `bin/hook_stop_fila1.py:1282`, `bin/hook_stop_fila1.py:1715`, `bin/disjuntor.py:220–228`)
+- **Linhas 25–32 e 34–50.** Preservar o caso grande, esperar `None` e verificar o RSS antes da asserção semântica, para que o RED de memória tenha seu próprio motivo. Acrescentar um caso que caiba inteiro na janela e espere só `a2222222`, cobrindo entrega e morte. Manter a chamada à função real e os `49152` KiB como limite **do selo**. (`x_selo_agentes_em_fluxo_a78af99f9.sh:25–50`, `bin/disjuntor.py:494–510`)
+- **RED na cópia.** Reproduzi o núcleo do selo com o fixture do anexo via pipe, substituindo só a abertura do arquivo. Em `90.848.910` bytes, a função real devolveu `['a2222222']` e acrescentou `152.448` KiB de RSS, acima de `49.152` KiB. Isso reproduz o defeito de memória na cópia. A execução do shell integral, o GREEN e a identidade Git do commit `a78af99f9` estão [nao verificado]. Os blobs dos dois leitores na cópia coincidem com os blobs-base indicados no diff. (`bin/disjuntor.py:494–510`, `x_selo_agentes_em_fluxo_a78af99f9.sh:16–50`, `x_v6_diff_2_leitores.diff`, índices `91c8db3d9` e `4d866c70f`)
+
+## 4. Selos de host e RSS
+
+**DECIDIDO PELA LEI LEI-AKITA 5/8 + INSTRUMENTO-SÓ-COM-EFEITO: rodar os 14 selos nomeados na cópia, mais o selo ajustado, e medir o processo do Stop real | contestavel.** A lista abaixo usa as menções literais a `disjuntor.py` ou `orcamento_contexto.py` em `bin/tests/`. Resultado dos selos [nao verificado]. (`x_aval.txt:1`, `.claude/skills/raias-e-pouso/SKILL.md:67–72`)
+
+| | | |
+|---|---|---|
+| `bin/tests/test_agente_no_modelo.sh:7` | `bin/tests/test_b3_solta_sozinho.sh:12` | `bin/tests/test_censo_antes_da_vaga.sh:16` |
+| `bin/tests/test_codex_n_vagas.sh:29` | `bin/tests/test_codex_pergunta.sh:86` | `bin/tests/test_disco_estado.sh:576` |
+| `bin/tests/test_disjuntor.sh:31` | `bin/tests/test_hook_esperando_com_prova.sh:199` | `bin/tests/test_hook_stop_borda.sh:661` |
+| `bin/tests/test_mao_unica.sh:9` | `bin/tests/test_orcamento_contexto.sh:27` | `bin/tests/test_rc_sem_colher.sh:3` |
+| `bin/tests/test_verificador_grava_so_laudo.sh:7` | `bin/tests/test_wrapper2_lista_fechada.sh:4` | |
+
+No host, prefixar o **comando efetivo do Stop** com `/usr/bin/time -a -v -o /home/ronald/saas-hasner/logs/HOOK-STOP-9G-1012-1335/time_stop.log`, mantendo a cerca e o comando já ativos depois de `-o <arquivo>`. Deixar o harness disparar um Stop real com o `transcript_path` no stdin e registrar HEAD, hora, tamanho do transcript, `Maximum resident set size`, tempo e status. Para exercer os dois leitores, a amostra precisa alcançar a leitura de agentes e a avaliação com `piso_pendente`. O RELATO da cópia confirma o caminho histórico `logs/HOOK-STOP-9G-1012-1335/time_stop.log` e registra **1.870.008 kB, 3,43 s, exit 0** no antes. O log em si, a configuração efetiva no host e o depois estão [nao verificado]. (`.claude/settings.json:3–9`, `bin/hook_stop_fila1.py:1419–1426`, `bin/hook_stop_fila1.py:1715–1719`, `bin/hook_stop_fila1.py:1843–1851`, `app/docs/RELATO.md:1253`, `app/docs/RELATO.md:1261`)
+
+## 5. Arquivos e recorte da v6
+
+**DECIDIDO PELA LEI L-001/L-004 + MENOS-E-MAIS: dois leitores, um selo e a janela já existente de 4 MiB | contestavel.** (`app/docs/LEIS.md:59–63`, `CLAUDE.md:162–167`, `bin/orcamento_contexto.py:65`, `x_aval.txt:1`)
+
+`ARQUIVOS: bin/disjuntor.py bin/orcamento_contexto.py bin/tests/test_disjuntor_agentes_em_fluxo.sh`
+
+- **Cabe.** A abertura binária, `seek` ao fim, `ini = max(0, tam - nbytes)`, `seek(ini)` e `read(tam - ini)` de `le_cauda`. A leitura limitada ao tamanho observado evita trazer os bytes acrescentados depois do `seek`. Aplique-a só nos dois sítios e preserve a informação de que faltou prefixo. Do hunk de agentes, cabem as regex e a montagem dos IDs na ordem já usada. Coordenadas da v6 no lado `+`. (`x_v6_diff_2_leitores.diff`, `bin/disjuntor.py:574–583` e hunk `+608,175`; `bin/orcamento_contexto.py:119–136` da cópia)
+- **Fica fora.** Cursor único, estado persistido, `Maquina`, `Leitura`, novos tetos, `TravaOcupada`, classe `Agentes` e sentinela. Também ficam fora as mudanças em `medir_b1`, B3, `ultima_fala`, juiz do aval, placar, eventos Codex, `medir_contexto`, `inicio_do_transcript` e a máquina de piso delegada ao disjuntor. Os dois caminhos exibidos no anexo são os leitores. O restante da árvore v6 está [nao verificado]. (`x_aval.txt:1`; `x_v6_diff_2_leitores.diff`, hunks de `bin/disjuntor.py` `+384,7`, `+468,131`, `+608,175`, `+805,75`, `+1187,31`, `+1223,111`, `+3151,7`, `+3707,11`, `+4705,46`, `+5135,43` e de `bin/orcamento_contexto.py` `+116,7`, `+156,23`, `+256,29`)
+
+## BRIEF do construtor opus
+
+- `PAPEL: construir` · `OBRA: HOOK-STOP-9G-1012-1335` · `model: opus` · `wt-*` sobre o HEAD. Abrir após a reconferência verde, quando exigível. (`CLAUDE.md:210–213`, `CLAUDE.md:228–235`, `CLAUDE.md:280–287`) [nao verificado]
+- `ARQUIVOS: bin/disjuntor.py bin/orcamento_contexto.py bin/tests/test_disjuntor_agentes_em_fluxo.sh` (`x_aval.txt:1`)
+- Reusar a janela de 4 MiB e o `seek` binário, ler só os bytes observados e desconsiderar o fragmento inicial. (`bin/orcamento_contexto.py:65`, `bin/orcamento_contexto.py:119–136`, `x_v6_diff_2_leitores.diff`, `bin/disjuntor.py:574–583` no lado `+`)
+- Agentes com prefixo desconhecido dão `None` e motivo na trilha existente. Com arquivo inteiro, preservar ordem, deduplicação e o contrato `lista | None`. (`bin/disjuntor.py:220–231`, `bin/disjuntor.py:494–510`)
+- Piso com marco ou primeiro turno incerto dá `None` e conserva a pendência. Preservar a semeadura integral no caminho do CLI. (`bin/orcamento_contexto.py:278–340`, `bin/orcamento_contexto.py:426–435`, `bin/hook_stop_fila1.py:1419–1426`)
+- Provar RED de RSS na base e GREEN no diff. No selo, cobrir arquivo inteiro e lançamento anterior à cauda. Na prova P18, cobrir marco dentro e fora da cauda, `/clear` cujo início foi recortado e primeiro turno sem `usage`. (`x_selo_agentes_em_fluxo_a78af99f9.sh:25–50`, `bin/tests/test_disjuntor.sh:151–198`)
+- Entregar selo ajustado e 14 selos de host verdes, pré-verificação Codex, inteira verde e opus final com `APROVA-DIFF` do diff que pousa. Commit com `LEI-AKITA`, `juizes novos=0` e `padrao=n/a (instrumento)`. (`CLAUDE.md:58–65`, `.claude/skills/cura-e-selos/SKILL.md:38–51`, `.claude/skills/codex-e-agentes/SKILL.md:28–35`)
+- Pouso próprio com trava livre e `bin/deploy.sh --sem-migrate`. Fechar após o Stop real com RSS e trilha em `time_stop.log`, registrando o efeito e a hora no RELATO. (`x_aval.txt:1`, `app/docs/LEIS.md:131–133`, `.claude/skills/raias-e-pouso/SKILL.md:67–72`, `app/docs/RELATO.md:1253`)
 
 ## 11/12 19:55 · sessao d13dae74a744 · INTERVALO-CADASTRADO-OVERRIDE-UMA-PAUSA · sonda · origem=Code
 
@@ -1063,14 +1128,4 @@ Confirmei o commit `963934482633dff213d51a0fb14962133fb9327a` pelo Git da worktr
 
 O novo rótulo C9 também chama de fechado qualquer snapshot antigo da mesma chave. Um leitor de migração pode preservar o significado da lavra antiga até sua atualização. O dado raspado não informa se existe snapshot antigo ativo [nao verificado]. `app/ponto/services/teto_na_lista.py:8,91–109` · `app/escala/services/cadastro_realidade.py:429–439` · `app/config/crons.py:521`
 
-## 11/12 19:35 · sessao 205a1a6ec60e · - · - · origem=Ronald (tmux)
-
-- **Suite inteira já tem dois vermelhos reproduzidos em memória.** A catraca AST encontra oito sítios sem registro e onze obsoletos. O selo de ata legada dá `AttributeError` no novo contrato de `turnos_por_par`. Acrescentar só um mapa vazio faz o selo receber 778 min em vez de 419. Corrigir a proveniência dos pares e a substituição pela ata, mantendo o gabarito e preservando pares vizinhos independentes. `app/ponto/tests/test_contract_no_batida_date.py:467` · `app/ponto/tests/test_atela_pergunta_sem_par.py:692` · `app/ponto/motor_calculo_v2.py:752`
-- **C9 autoriza pausa como HE.** Com `04E 04:30S 05:30E 13S`, marcos 09–13 e a pausa registrada 04:30–05:30, o mensal publica 480 trabalhados e 60 descontados. Retido, publica 300 pendentes. Autorizado, paga 120/180, embora a ponta tenha 240 efetivamente trabalhados. Usar o segmento descontado na pendência e na autorização e cobrar 120/120 no RED. `app/ponto/motor_calculo_v2.py:1620` · `app/ponto/motor_calculo_v2.py:2023` · `app/docs/LEIS.md:80`
-- **C9 usa dois julgamentos de L-084.** Com escala 08–12 e par `D 12E → D+1 12S`, a lista recebe C9 1440/480 pelo relógio circular, enquanto o motor reconhece os desvios de 240/1440 min no dia julgado e retira o par da janela. Usar o mesmo julgamento pelos instantes ancorados e exigir que o aviso cadastral da L-084 não venha acompanhado de C9. `app/ponto/turnos.py:294` · `app/ponto/turnos.py:1533` · `app/ponto/motor_calculo_v2.py:1787` · `app/docs/LEIS.md:116`
-- **C9 ressuscita bordas de template para uma célula vazia.** Em memória, `20E → +1 05S`, template 20–00 e mapa vazio produzem C9 540/480. Com a ausência de marcos de D explicitamente representada, o par fecha sem C9. Preservar essa distinção desde a célula em todo o caminho e conservar o controle que tem célula só em D+1. `app/ponto/turnos.py:1528` · `app/escala/utils.py:104` · `app/ponto/motor_calculo_v2.py:1007` · `app/ponto/tests/test_par_pelo_turno_p3.py:12`
-- **L-132 fecha a figura de acordo total.** Em memória, ambas as bordas concordantes deram 240/300. Alterar só o dia publicado por uma das bordas, sem mudar os instantes, devolveu 540/0. D feriado devolveu 540/0 pelo corte explícito de feriado, enquanto só D+1 feriado deu 240/300. Mutante adicional retiraria a comparação de dia de uma das duas bordas. Os negativos escritos mudam as pontas, enquanto o novo RED deve manter pontas iguais e trocar apenas um dia. `app/ponto/motor_calculo_v2.py:2747` · `app/docs/CORTES.md:658` · `app/ponto/tests/test_par_pelo_turno_p1.py:354` · `app/ponto/tests/test_ramo2_heranca_vao.py:875`
-- **Mutante de 26 h + 1 s sobreviveu a 20 testes puros.** Na candidata, 26 h exatas fecham e 26 h + 1 s não. No mutante ambos fecham. A variante +1 min segue recusada pelos dois. Acrescentar o negativo de +1 s no pareador, exigindo entrada aberta, saída órfã e ausência de C9. Sobrevivência nos 917 [nao verificado]. O mutante de igualdade no marco citado na p7 já tem RED. `app/ponto/turnos.py:1408` · `app/ponto/tests/test_o280_bateria_da_lei.py:2245` · `app/ponto/tests/test_pausa_zero_guarda_le_o_mesmo.py:147`
-- **O alerta de interjornada segue pendente na obra registrada.** A porta L-132 testa 240/300 e falta/DSR. O teste de alerta está pulado e o backlog diz sem construção. A conclusão conjunta precisa da emissão do alerta por sua obra, com 240 min de repouso e déficit de 420 min. `app/ponto/tests/test_feriado_um_juiz_porta.py:1298` · `app/ponto/tests/test_feriado_um_juiz_porta.py:1318` · `app/ponto/tests/test_inventario_escala.py:349` · `app/docs/BACKLOG.md:2152`
-
-_12143 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12144 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
