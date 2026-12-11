@@ -1,7 +1,13 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 06:42** · publicado em **11/12/2026 06:42** (UTC-3)
+> Ultima resposta processada: **11/12/2026 06:47** · publicado em **11/12/2026 06:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 06:47 · sessao e1df88e1fe1a · - · - · origem=Ronald (tmux)
+
+Revisei a valoração e rodei as provas em memória. A ata e Cadastro × Realidade passaram de 60 para 30 min de desconto e de 480 para 510 min líquidos, respectivamente. A pausa da virada permaneceu `expectedFailure`, com 20/40 medidos ante 20/10 esperados pela INTERVALO. [juiz_batida.py](/home/ronald/wt-codex-tolerancia-sem-leitor-044054/app/ponto/juiz_batida.py:368) · [cadastro_realidade.py](/home/ronald/wt-codex-tolerancia-sem-leitor-044054/app/escala/services/cadastro_realidade.py:303) · [test_tolerancia_c11.py](/home/ronald/wt-codex-tolerancia-sem-leitor-044054/app/ponto/tests/test_tolerancia_c11.py:38) [nao verificado]
+
+Enviei ao agente principal as saídas dos REDs e dos dez mutantes, os comandos de reprodução e o diagnóstico dos fixtures legados sem publicação do limite. A certificação integrada e o DIFF de impacto estão [nao verificado].
 
 ## 11/12 06:42 · sessao 1da9068b5c9e · - · - · origem=Ronald (tmux)
 
@@ -628,63 +634,4 @@ O relato lista os mesmos **31 métodos** fora do verde em c47 e `ab07de1c4`, mai
 
 `r.md` entregue no chat em somente leitura. Das duas sondas curtas, a primeira parou por falta do comando `python`. A segunda, com `python3`, executou o trecho do Partido e o escritor da dobra em memória, mas parou na transcrição do trecho de DNA. [app/ponto/motor_calculo_v2.py:820] [c46 app/ponto/motor_calculo_v2.py:3355] [c47 app/ponto/motor_calculo_v2.py:3359] [execução do DNA: nao verificado]
 
-## 11/12 05:33 · sessao 9c73008cdd4b · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | proximo: identificar o pendente no EIO de preparacao e selar o caso nos dois publicadores | onde: app/ponto/management/commands/recalcular_fechamento.py:154
-
-Os três arquivos da cópia coincidem com os blobs de entrada do `x_diff.patch`. Reconstruí a c38 em memória e conferi os três hashes de saída. A identidade do commit `5509142c0` e seu corpo gravado ficam [nao verificado]. `app/ponto/management/commands/recalcular_fechamento.py:103` · `app/ponto/management/commands/aplicar_janela_he_total.py:114` · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:808` (c38)
-
-### 1. Pendentes do lote — ordem corrigida, caminho ainda falha
-
-Callback e reconciliação usam `_planejar_publicacao` e `_preparar_provas_ausentes` antes de promover ou descartar arquivos do ato. O `stat` do `.pendente` alcança também o caso de final ausente. Reproduzi os seguintes casos nas duas entradas. `app/ponto/management/commands/recalcular_fechamento.py:134–166,256–280,395–400` (c38)
-
-| Caso | Resultado observado |
-|---|---|
-| **(a) `EIO` no terceiro `.pendente`**, no `stat` ou só no `open`, com caminho na exceção | Subiu a mesma exceção, com o caminho, e houve **0 `replace` e 0 `unlink`** nas duas entradas. No caso de `open`, o preparo já havia reconstruído um `.pendente` anterior que comecei com conteúdo divergente. `app/ponto/management/commands/recalcular_fechamento.py:103–110,140–155` · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:808–858` (c38) |
-| **(b) Final ausente com `.pendente` presente**, começando com conteúdo divergente | As duas entradas reconstruíram os seis finais a partir do ato confirmado. Foram **6 `replace` e 0 `unlink`** no cenário sem órfãos. `app/ponto/management/commands/recalcular_fechamento.py:148–166,266–280,389–400` (c38) |
-| **(c) Primeiro final ausente, segundo final existente falha no `open`** | O segundo caminho foi alcançado. O `EIO` subiu com o caminho e houve **0 `replace` e 0 `unlink`** nas duas entradas. O selo anterior do vigia para `EACCES` e `ENOENT` também passou. `app/ponto/management/commands/recalcular_fechamento.py:115–146` · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:754–778` (c38) |
-
-**Bloqueio.** Injetei `OSError(EIO, "EIO simulado")` sem `filename` no `open` do terceiro `.pendente` e, em caso separado, no `write` chamado por `json.dump`. Callback e reconciliação propagaram o erro com **0 `replace` e 0 `unlink`**, mas em ambos os casos a exceção saiu com `filename=None` e sem nota com o caminho. O `stat` tem tratamento para essa forma da exceção. O preparo do `.pendente` ainda precisa dar o mesmo contexto. `app/ponto/management/commands/recalcular_fechamento.py:103–112,148–155,269,398` (c38)
-
-### 2. Órfão legado e carimbo da janela
-
-- **Órfão legado.** O `EIO` no `stat` do segundo órfão elegível subiu com seu caminho antes de qualquer publicação ou descarte. A sonda confirmou **0 `replace`, 0 `unlink`** e, na retentativa, o final legado permaneceu íntegro. A lista de descartes usa o predicado estrito depois das autorizações e antes do laço dos atos confirmados. `app/ponto/management/commands/recalcular_fechamento.py:331–355` · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:861–889` (c38)
-- **Janela.** Com duas fotos iniciais avançando o relógio em um segundo cada, os quatro carimbos da empresa 2, competências 11 e 09, usaram `120000_000000` em disco e em `LogAuditoria.valor_depois`. O mesmo teste na c37 encontrou `120002_000000` nas duas origens. O resultado coincide com o comportamento da c36 descrito no laudo anterior. O blob da c36 fica [nao verificado]. A mensagem fornecida descreve essa volta e o cenário específico de `EIO` selado. `app/ponto/management/commands/aplicar_janela_he_total.py:114–137,179–185` · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:891–907` (c38) · `x_verif_anterior_r.md:14` · `x_r_construtor.md:60–62`
-
-### 3–4. Fechados da c37 e deleções
-
-**38/38** testes do módulo de comandos passaram na c38 em memória, incluindo B2, dry da janela e colisão legada. O dry leu as quatro prévias com o disco e o gravado intactos. A colisão continuou recusada com os dois PKs. No diff c37→c38, a mudança em testes consiste na adição de três métodos. Zero testes apagados, asserções afrouxadas, expectativas anteriores trocadas ou skips novos. A asserção de identidade do diário e do mensal, com a diferença explícita em `turnos_abertos`, permanece no selo de estoque. `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:630–657,712–908` · `app/ponto/tests/test_folha_online_defasagem_c30_estoque.py:478–487`
-
-### 5. LEI-AKITA e recorte
-
-O `except OSError` novo relança a exceção. A reconstrução de prova lê o `valor_depois` autorizado por UUID. O diff introduz zero juízes, fallbacks de negócio ou derivações próprias de leitor. `app/ponto/management/commands/recalcular_fechamento.py:103–127,169–176,385–400` (c38) · `app/docs/GLOSSARIO.md:25`
-
-Contra a c37, a alteração está na publicação das provas e no instante da chave dos carimbos. Os caminhos de cálculo de dinheiro, célula, lavra do fechamento e geração do TXT ficam fora do diff. A porta entrega a apuração inteira a `classificar_export` e usa o mesmo veredito e universo em `montar_linhas_export`. O diff acrescenta zero filtros de colaborador e preserva a guarda de 09/2026 e as recusas do comando de janela. Igualdade em banco, população do TXT e efeitos em produção [nao verificado]. `app/folha/views.py:182–189,226–237` · `app/ponto/services/fechamento.py:39–53` · `app/ponto/management/commands/aplicar_janela_he_total.py:83–116,175–185` (c38) · `app/docs/LEIS.md:155–156`
-
-### 6. Quem mais lê
-
-- O cron declarado de `reconciliar_chamados --alarme` roda no schema `juliani`. Sem `--colab`, o vigia usa o predicado dos **finais** e conta atos com prova por publicar para a saída 2. O `EIO` do final sobe antes dessa contagem. Execução do cron no host [nao verificado]. `app/config/crons.py:18,395` · `app/chamados/management/commands/reconciliar_chamados.py:118,131–148` · `app/ponto/management/commands/recalcular_fechamento.py:189–194,245–255` (c38)
-- O dry **avulso** reconcilia provas. O apply avulso abre lote próprio e a janela delega com `provas_do_lote`. O callback lê a autorização confirmada sob a trava do ato. A tela homônima chama o serviço diretamente. `app/ponto/management/commands/recalcular_fechamento.py:381–421,434–439,514–522` (c38) · `app/ponto/management/commands/aplicar_janela_he_total.py:59–69,175–177` (c38) · `app/ponto/views.py:1263–1277`
-- **c11n** chama o avulso e captura o pós-commit. **guarda_10_b** chama a janela para duas empresas com o vigia armado para falhar. **O208** importa `RUBRICAS` e `foto`. A execução integrada desses três selos fica [nao verificado]. `app/ponto/tests/test_feriado_guarda_c11n.py:73–87` · `app/ponto/tests/test_guarda_10_b.py:118–135` · `app/ponto/tests/test_o208_contador_do_recalculo.py:20–25`
-
-### 7. REDs, mutantes e 160/166
-
-| RED | Resultado reproduzido na c37 |
-|---|---|
-| Terceiro `.pendente` | **10 falhas.** O `stat` do pendente era pulado e a abertura falhava depois das primeiras promoções. `app/ponto/management/commands/recalcular_fechamento.py:130–155,258–267,383–386` (c37) |
-| Órfão legado | **3 falhas.** `exists` ocultava o `EIO` depois de o fluxo já ter publicado provas. `app/ponto/management/commands/recalcular_fechamento.py:322–342` (c37) |
-| Chave da janela | **2 falhas.** O teste encontrou `120002_000000` em disco e na trilha. `app/ponto/management/commands/aplicar_janela_he_total.py:114–133` (c37) |
-
-Os três falharam por asserção, com zero erros, e passaram na c38. Por inspeção, as asserções atingem cada mutante declarado. **M1** troca o erro esperado de `stat` pelo de abertura. **M2/M3** permitem as promoções antes do erro na reconciliação e no callback, respectivamente. **M4** oculta o erro legado. **M5** permite publicar antes dele. **M6** atrasa a chave nas duas origens. A saída final da segunda sonda, incluindo as contagens independentes dos seis mutantes, ficou [nao verificado]. O relato registra **2, 2, 2, 3, 2 e 2** falhas de asserção. `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:808–907` (c38) · `x_r_construtor.md:23–30`
-
-**160/166.** No relato, as seis entradas vermelhas representam módulos que falharam no import de Django, um erro por módulo antes de qualquer caso. Os imports conferem com as fontes. A confirmação independente do total executado e de que esses foram os únicos seis erros ficou [nao verificado]. `x_r_construtor.md:39–48` · `app/ponto/tests/test_folha_online_defasagem.py:5` · `app/ponto/tests/test_folha_online_defasagem_c2.py:5` · `app/ponto/tests/test_feriado_guarda_c11n.py:7` · `app/ponto/tests/test_guarda_10_b.py:25` · `app/ponto/tests/test_o208_contador_do_recalculo.py:20` · `app/ponto/tests/test_classe3_folga_100.py:13`
-
-**178 → 166.** Os relatos passam de 173 para 160 verdes e de cinco para seis entradas de erro. Como o patch acrescenta três casos, a diferença equivale a **16 verdes a menos no recorte ou na coleta anterior à adição**. Quais casos ou condições explicam os 16 [nao verificado]. O diff da c38 não contém a remoção que explicaria essa queda. `x_verif_anterior_r.md:1` · `x_r_construtor.md:1,39–48` · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:808–907` (c38)
-
-### 8–9. Mensagem e decisão
-
-A mensagem fornecida referencia três métodos existentes no formato `arquivo::Classe.metodo` e tem exatamente um `padrao=CQRS com projecoes reconstruiveis`, termo do glossário que corresponde à reconstrução pela trilha confirmada. O texto descreve os cenários selados e a mudança da chave. O corpo efetivamente gravado e a execução da catraca Git ficam [nao verificado]. `x_r_construtor.md:55–64` · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:808,861,891` (c38) · `app/docs/GLOSSARIO.md:25` · `bin/tests/test_lei_akita.sh:337–356`
-
-**A c38 volta ao construtor pelo caminho perdido no `EIO` de preparação.** A liberação para bateria L-114, DIFF sombra da competência 11 nas empresas 2, 3 e 4 e opus final fica pendente da cura e do selo nas duas entradas. As três etapas ficam [nao verificado]. `app/ponto/management/commands/recalcular_fechamento.py:148–155,269,398` (c38) · `app/docs/LEIS.md:154` · `x_aval_0115.txt:8`
-
-_11731 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11732 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
