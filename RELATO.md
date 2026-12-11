@@ -1503,6 +1503,11 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 23:04 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 construtor_v7 (Agent opus): NADA construido -- DISJUNTOR B1 negou ferramentas (1,7M tokens em 30 min sem arquivo); wt-aval-conferido-v7 limpa em 8f3fffb9e. DESPACHO AVAL-CONFERIDO-NO-CENSO-0712-1345: fatia A (itens 1,2,5) -> opus construtor_v8a, RED cedo; fatias B (3,4) e C (6-8,B1,B2) depois.
 - 23:10 DESPACHO L031-ALINHA-1012-2310 + RESPOSTAS-1012-2315: AUDITA-252 medida colab-dias do piso -> Codex sonda (INVENTARIO-PELA-REGRA) | INTERVALO c43 verificador -> Codex | DIFF sombra comp11 por empresa -> sessao (bin/sombra.sh) depois do verde | ATELA opus final arvore nova 3b38084d (main 1f4cf8534 + 01705c77c) -> opus verificador | SDF segurado
 - 23:10 colhido INTERVALO-PRE-ASSINALADO-CONTRATO c43 (23:07 rc=0): bloqueia 1 so por suite Django ausente no Codex; 30/20->10, 60/20->40 ... 60/60->0 nas duas flags, sem corte 10 min, cadastro ausente/insuficiente = pendencia; commit sessao c1775d6ec
+- 23:14 colhido PAR-PELO-TURNO verif_c33/r.rc (23:09 rc=0): bloqueia 4 (dia julgado pela entrada c/ saida diferente e pendencia de 1 par apaga a fatia; 12x36/6x1 gozo zero na base HE e _intra_minima le o init; 12x36 sem veredito publica 60 HE50; except do disjuntor e da AVAL-CONFERIDO) -> lancado construtor_c34 (wt-codex-par-pelo-turno-213146, HEAD 23772e936)
+- 23:14 lancado INTERVALO-PRE-ASSINALADO-CONTRATO verif_c43 (commit c1775d6ec, diff c45ffe86b..c1775d6ec, L031-ALINHA-1012-2310 + RESPOSTAS-1012-2315 no anexo)
+- 23:14 lancada ATELA-PERGUNTA-PROPRIA-SEM-PAR inteira_pouso2 (wt-atela-pouso2-231207, merge 870030fd7, arvore 3b38084d, digest a6ed9bbd = recibo do laudo_pouso); 1a tentativa recusada pelo --motivo (rc 2 23:12, renomeada r_motivo.rc.old), relancada com "pouso <OBRA>"
+- 23:15 colhido TOLERANCIA-SEM-LEITOR construtor_c8/r.rc (23:12 rc=0): cura dos 4 do verif_c7 (lote B c/ tipo pela ata, sem data civil/cadeia de saida, HE da pausa fora do escopo, 12x36 pausa 50/60 HE 0), 11 REDs, mutantes; RecusaDeProcedencia antes da soma mensal; commit da sessao 06280a366 na wt; verif_c8 Codex lancado 23:14
+- 23:16 lancada INVENTARIO-PELA-REGRA sonda_audita252 (AUDITA-252, RESPOSTAS-1012-2315 item 1; SOMBRA, READ ONLY + rollback): recalcular_fechamento_mes(11, 2026, e, somente_leitura=True) para e=2,3,4 com espiao pausas_abaixo_do_piso em intervalos_do_turno -> colab-dias e minutos que o piso de 15 min tira; parte B: cadastros vigentes com intervalo < 60 em jornada > 6 h (numero da lei do cadastro 20 do INTERVALO c43)
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -6801,6 +6806,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 23:11:45 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:cc402e1a4f (236 car., na trilha privada)
 
 **10/12 23:03:53 disjuntor (NEGOU B1)** -- agente a7784cf287d2316f8 -- Bash -- alvo sha1:e339b8fdcf (91 car., na trilha privada)
 

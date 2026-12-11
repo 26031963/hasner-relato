@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 23:09** · publicado em **10/12/2026 23:09** (UTC-3)
+> Ultima resposta processada: **10/12/2026 23:12** · publicado em **10/12/2026 23:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 23:12 · sessao 53c01eda606a · TOLERANCIA-SEM-LEITOR · construtor · origem=Code
+
+Entreguei a c8 na cópia de trabalho. O lote dá **B** para a entrada 08h04 gravada como `S` e para o golden +4/+4/+4 com e sem ata. No 12×36, a pausa batida de 12h00 a 12h50 resulta em **HE50 de 0 min** quando a saída é às 19h00. [test_tolerancia_c8.py](/home/ronald/wt-codex-tolerancia-sem-leitor-180533/app/ponto/tests/test_tolerancia_c8.py:14) · [Golden do lote](/home/ronald/wt-codex-tolerancia-sem-leitor-180533/app/ponto/tests/test_tolerancia_c7.py:49) · [Pausa batida](/home/ronald/wt-codex-tolerancia-sem-leitor-180533/app/ponto/tests/test_tolerancia_c8.py:138)
+
+Usei a `RecusaDeProcedencia` antes da soma mensal. Um período sem dia julgado ou com rubrica pendente recusa a apuração da competência daquele colaborador. O F0 passou a ler o 90 em `escala.utils`. [Fechamento](/home/ronald/wt-codex-tolerancia-sem-leitor-180533/app/ponto/services/fechamento.py:1125) · [F0](/home/ronald/wt-codex-tolerancia-sem-leitor-180533/app/ponto/tests/test_f0_conformidade.py:31) [nao verificado]
+
+**RED-CERTO.** Os 11 testes novos falharam na base pelo motivo esperado. Na c8, 60 testes passaram em memória com dublês. Os mutantes reintroduziram o veto pelo tipo bruto, a data civil na lavratura e no filtro da ata, a consulta civil da pausa, a aceitação de HE pendente, a HE diária sem pontas no 12×36 e no Comercial, a cadeia de saídas, a HE da pausa curta, a exceção de limite fora da virada, os deltas do par sem conciliação e a HE semanal sem pontas. O mutante do F0 apagou o 90 da fonte. O relato registra cada falha e o antes, depois e regra das asserções vizinhas. [r.md](/home/ronald/wt-codex-tolerancia-sem-leitor-180533/app/r.md:1) [nao verificado]
+
+A suíte Django parou no import de `django.core`. Integração, sombra e certificação pelo Code e pelo opus final ficam [nao verificado]. [manage.py](/home/ronald/wt-codex-tolerancia-sem-leitor-180533/app/manage.py:11) [nao verificado]
 
 ## 10/12 23:09 · sessao 0cc913db661f · PAR-PELO-TURNO · verificador · origem=Code
 
@@ -478,55 +488,4 @@ Nos nove arquivos restantes, a c6 passa `dia_jornada` ou `dia`, com as expectati
 
 Os ensaios acima executaram trechos do código em memória com entradas e consultas externas substituídas por dublês. A importação de `django.core` falhou nesta cópia. Suíte Django, banco, impacto em produção e estado vivo do comboio **[nao verificado]**. `app/manage.py:11`
 
-## 10/12 22:25 · sessao 2fb6e3863f09 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: bloqueia 4 | proximo: corrigir a c41 e repetir a verificacao antes do DIFF na sombra e do opus final | onde: app/ponto/motor_calculo_v2.py:2135
-
-Comparei `3a19d37ec` com `c45ffe86b08cc1be2bd9fe55cd5e285cf6cb990c` e conferi que os 62 arquivos alterados da cópia coincidem com os blobs do commit. O laudo segue na resposta, conforme a regra de somente leitura. `x_stat_obra.txt:63`.
-
-## Bloqueios
-
-1. **O piso ignora o cadastro efetivo do dia.** Reproduzi em memória um 12×36 das 07h às 19h com pausa de **30 min** cadastrada por ajuste e batidas `07:00 E / 12:00 S / 12:20 E / 19:00 S`. Para ambas as flags, motor e releitura V3 registraram **40 min indenizados**, pois `_intra_minima` eleva 30 para 60. O aval corrigido pede **10 min**, com adicional de 50%. Num segundo cenário, o vínculo fornecia **60 min** e o template vivo indicava **90 min** no dia. Com os mesmos 20 min batidos, a c40 deu **40 min** e a c41 deu **70 min**. O leitor passou a receber a data, mas recebe `self.escala` e deixa de fora o vínculo e o DNA da célula. Também reproduzi **55/60 → 0 min** pelo corte herdado de 10, onde a fórmula do aval dá 5. `app/ponto/motor_calculo_v2.py:67`, `app/ponto/motor_calculo_v2.py:2123`, `app/ponto/motor_calculo_v2.py:3283`, `app/ponto/calculador/periodo.py:758`, `app/escala/models.py:17`, `app/escala/models.py:1184`, `x_aval.txt:2`.
-
-2. **O realizado perdeu um dia fechado de turno partido.** Reproduzi em memória o cadastro `08:00–12:00 / 13:00–17:00`, com as quatro batidas nos marcos. O motor apurou **240 + 240 min** em dois pares, enquanto o juiz do turno entregou um único turno fechado `08:00–17:00` com pausa de 60 min. O espelho devolveu **480 min na c40 e `None` na c41**. O índice da c41 exige que as duas pontas do turno coincidam com as de um único período do motor. A grade vinculada usa o mesmo índice. `app/ponto/motor_calculo_v2.py:3398`, `app/ponto/services/espelho.py:272`, `app/ponto/turnos.py:690`, `app/ponto/turnos.py:733`, `app/escala/utils.py:2175`.
-
-3. **A pendência de dia ainda produz rubrica, e há defaults fora do juiz.** A c41 retirou a data civil da atribuição mensal, da pré-assinalação e da soma do período órfão. Mesmo assim, calcula o período pendente antes de publicar `dia=None`. No avulso 07h–19h, com cadastro `False` e sem batidas de pausa, reproduzi **60 min indenizados** tanto com dia explícito quanto sem dia. A ausência de colaborador pula a leitura da flag e deixa o piso seguir. Na pontualidade, omitir `datas_saida_orfa` ainda equivale a passar `()`, e uma tupla de seis campos equivale a informar zero desvios internos. A data civil também segue na seleção de dias órfãos e em normalizadores legados de previsto e intervalo. `app/ponto/motor_calculo_v2.py:1430`, `app/ponto/motor_calculo_v2.py:1516`, `app/ponto/motor_calculo_v2.py:2130`, `app/ponto/motor_calculo_v2.py:2146`, `app/ponto/motor_calculo_v2.py:2901`, `app/ponto/calculador/regras.py:181`, `app/ponto/calculador/regras.py:226`, `app/ponto/services/fechamento.py:1016`, `app/ponto/services/fechamento.py:1061`.
-
-4. **O escritor único de `PeriodoCalculo.c9` segue sem comprovação.** A classe da cópia não contém o campo literal `c9`, e a busca no Python não encontrou `publicar_c9_nos_periodos`. Os campos `minutos_base_da_he` e `saida_da_base_da_he` têm uma porta comum de escrita. A equivalência deles com o C9 do aval está **[nao verificado]**. DIFF na sombra e opus final também estão **[nao verificado]**. `app/ponto/motor_calculo_v2.py:228`, `app/ponto/motor_calculo_v2.py:2005`, `app/docs/RELATO.md:23`, `x_aval.txt:1`.
-
-## Invariantes e bloqueios da c40
-
-| Item | Veredito |
-|---|---|
-| **(a) Autoridades** | `core/juizes.py` tem o mesmo blob na base e no commit. O filtro da ata chama o juiz existente e a tolerância V3 chama o teto do motor. A c41 acrescenta uma nova chamada ao alinhador existente para escolher os marcos internos que entram na pontualidade. Ela monta essa entrada a partir dos intervalos do período e dos marcos do cadastro. A identidade dessa escolha com os ocupantes já publicados pela ata está **[nao verificado]**. `app/core/juizes.py:1`, `app/ponto/motor_calculo_v2.py:676`, `app/ponto/motor_calculo_v2.py:2418`, `app/escala/utils.py:604`, `app/ponto/calculador/regras.py:288`. |
-| **c40 nº 1 — realizado** | **Curado no caso original.** O espelho passou a ler o carimbo zero e o caso 07h–19h com flag `True` dá 720 min. A regressão nova em turno partido está no bloqueio 2. `app/ponto/tests/test_intervalo_pre_assinalado_contrato_c41.py:52`, `app/ponto/services/espelho.py:274`. |
-| **c40 nº 2 — dia, avulso e fechamento** | **Curado nos caminhos apontados.** O mensal publica a pendência, o dia explícito ganha precedência no avulso, o contexto mensal é limpo em `finally` e o fechamento recusa a pendência antes da lavratura. **Aberto** quanto aos defaults e à indenização sem dia, conforme o bloqueio 3. `app/ponto/motor_calculo_v2.py:2484`, `app/ponto/motor_calculo_v2.py:2834`, `app/ponto/motor_calculo_v2.py:2901`, `app/ponto/services/fechamento.py:975`. |
-| **c40 nº 3 — piso do dia** | **Aberto.** O leitor agora respeita uma janela única do template na data consultada. O piso continua sem consultar o cadastro efetivo da célula, como mostra o caso 60 → 90 do bloqueio 1. `app/ponto/juiz_batida.py:178`, `app/ponto/motor_calculo_v2.py:2135`, `app/ponto/tests/test_intervalo_pre_assinalado_contrato_c41.py:124`. |
-| **c40 nº 4 — flag e pausa batida** | **Herdado e autorizado no caso 20/60.** A flag é contornada quando o intervalo vem batido. Os 40 min para as duas flags seguem o aval corrigido. Os casos 20/30 e 55/60 seguem abertos. `app/ponto/motor_calculo_v2.py:2146`, `app/ponto/motor_calculo_v2.py:2199`, `app/ponto/tests/test_he_intra_dobrada.py:90`, `x_aval.txt:2`. |
-| **c40 nº 5 — art. 58 § 1º** | **Curado no contraexemplo da c40.** Os desvios `4 + 4 + 4` entram na soma, e motor e V3 dão 4 min de atraso. A c41 usa os limites 5/10 da régua existente. Cobertura de toda geometria de pausa **[nao verificado]**. `app/core/regua_cct.py:39`, `app/ponto/motor_calculo_v2.py:1287`, `app/ponto/tests/test_intervalo_pre_assinalado_contrato_c41.py:137`. |
-
-**Guarda e exceções.** A definição de `GUARDA_COMPETENCIA`, cuja única chave é `(9, 2026)`, e seus ramos ficaram intactos. No diff de Python da obra inteira encontrei **zero `except` novos** e a remoção do `except Exception` do leitor de pausa. Encontrei fallbacks e defaults no bloqueio 3. O limiar de 360 min aparece em novos pontos do fluxo e o corte de 10 min na intra já existia na base. `app/ponto/services/fechamento.py:39`, `app/ponto/services/fechamento.py:754`, `app/ponto/juiz_batida.py:178`, `app/ponto/motor_calculo_v2.py:67`, `app/ponto/motor_calculo_v2.py:2163`, `3a19d37ec:app/ponto/motor_calculo_v2.py:69`.
-
-**CCT.** Li o PDF local. A cl. 35 permite 30 min por ajuste e inclui a periculosidade habitual na base da indenização. A cl. 36 autoriza a pré-anotação. A cl. 25 já inclui remuneração de intervalo no regime SDF. A fórmula aplicável à pausa batida curta vem do aval corrigido. Base em reais no Domínio e efeitos em produção **[nao verificado]**. `CCT_PR000251_2026.pdf:p11:10`, `CCT_PR000251_2026.pdf:p15:34`, `CCT_PR000251_2026.pdf:p16:4`, `x_aval.txt:2`.
-
-## Asserções alteradas na c41
-
-O diff da volta tem dez arquivos de teste preexistentes alterados, além do teste novo da c41. A tabela inclui os dez para cobrir também os censos e as mudanças de fixture. `x_diff_c41.patch:1`, `app/ponto/tests/test_intervalo_pre_assinalado_contrato_c41.py:1`.
-
-| Teste | Antes → depois | Veredito | [nao verificado]
-|---|---|---|
-| `test_filtro_do_marco_pelo_dia_da_jornada.py` | Sem mapa, cauda `03:15→05:00` ausente → lista exata com essa cauda e `20:59→05:00` do dia seguinte. Contador sem asserção → `1`. | Segue L-085 e a vedação de apagar a cauda pela data civil. O contador confirma que o caminho da ata rodou. `app/ponto/tests/test_filtro_do_marco_pelo_dia_da_jornada.py:67`, `app/ponto/tests/test_filtro_do_marco_pelo_dia_da_jornada.py:75`. |
-| `test_ramo2_heranca_vao.py` | `(DIA_21, None)` → `None` sem mapa. Na cauda, o esperado `DIA_21` permanece, agora lido da geometria recomposta. | A primeira mudança exige ausência de resposta sem mapa. A segunda troca a fonte da premissa e preserva a asserção de que o dia publicado é `DIA_20`. `app/ponto/tests/test_ramo2_heranca_vao.py:266`, `app/ponto/tests/test_ramo2_heranca_vao.py:862`, `app/ponto/tests/test_ramo2_heranca_vao.py:868`. |
-| `test_vinculo_do_dia_pela_celula.py` | `[480, 450]` → `[480, 450]`, agora calculados a partir da duração cadastrada. `450` → `450` no espelho, com nova asserção `intra_descontada == 90`. | Os valores seguem L-032. O primeiro teste passa a provar distinção entre cadastros. O segundo verifica o motor e a leitura do carimbo. `app/ponto/tests/test_vinculo_do_dia_pela_celula.py:151`, `app/ponto/tests/test_vinculo_do_dia_pela_celula.py:166`. |
-| `test_noturno_v4_janela_dia_do_turno.py` | Três esperados de dia preservados. A leitura passa do mapa privado para `r.dia_da_jornada`. | Acompanha o contrato público. O resultado mensal pode incluir a herança da L-085, portanto a nova asserção prova o dia publicado. `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:168`, `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:288`, `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:418`. |
-| `test_ramo2b_turno_que_cruza.py` | O esperado `dia` permanece. Mapa privado → `r.dia_da_jornada`. | Acompanha o contrato público e verifica o dia publicado pela L-085. `app/ponto/tests/test_ramo2b_turno_que_cruza.py:227`. |
-| `test_ramo2b_c2_base_da_he.py` | `(30.0, 0.0)` de trabalho/fora e base `0.0` preservados. Mapa privado injetado → `dia_jornada` explícito. | Acompanha a API avulsa e preserva a regra da cauda da L-097(b). `app/ponto/tests/test_ramo2b_c2_base_da_he.py:435`. |
-| `test_l093_trabalhado_real.py` e `test_pontualidade_em_turno_aberto.py` | Nenhum esperado mudou. Os dublês passaram a usar `ResultadoMes`. No primeiro arquivo, a fixture também fornece os desvios. | Adequação ao contrato de entrada do teto. `app/ponto/tests/test_l093_trabalhado_real.py:40`, `app/ponto/tests/test_l093_trabalhado_real.py:105`, `app/ponto/tests/test_pontualidade_em_turno_aberto.py:62`. |
-| `test_medida_turno_do_par.py` | Derivações `54→53`, B1 `51→50`, `_dia_do_turno_do_par` removido com contagem 1, `calcular_mes 3→2`, `_periodos_pelo_marco 3→1`, `recalcular_fechamento_mes 14→13`. | Atualização de inventário coerente com o diff. Ela mede sítios e ocorrências. `app/core/tests/test_medida_turno_do_par.py:132`, `app/core/tests/test_medida_turno_do_par.py:293`, `app/core/tests/test_medida_turno_do_par.py:308`. |
-| `test_contract_no_batida_date.py` | `_periodos_pelo_marco`: um `J→P` e dois `J` removidos. Removidos também o `J` do leitor de dia do par, o `J` do preenchimento mensal e o `J` do período órfão. A comparação mensal com data civil passa de duas ocorrências para uma. | Segue as remoções de fallback feitas na c41. O inventário ainda registra os usos civis remanescentes. `app/ponto/tests/test_contract_no_batida_date.py:334`, `app/ponto/tests/test_contract_no_batida_date.py:368`. |
-
-## Mutantes
-
-O anexo e a cópia externa do construtor têm o mesmo SHA-256. Rodei os três modos em memória. Na **c40, 14 testes deram 15 falhas de asserção e zero erros**. Na **c41, 176 passaram**. Cada um dos **15 mutantes** derrubou a asserção selecionada com zero erros. O mutante de vínculo sem carimbo prova `None → 720` pela rota avulsa. O mutante do piso prova a chamada ao leitor com retorno simulado de 90. Nenhum dos dois exercita o contrato entre célula, template e motor que falhou nos contraexemplos. Suíte integral em Django **[nao verificado]**. `x_mutantes_c41.py:21`, `x_mutantes_c41.py:92`, `x_mutantes_c41.py:142`, `construtor_c41b/x_mutantes_c41.py:92`, `app/ponto/tests/test_intervalo_pre_assinalado_contrato_c41.py:130`.
-
-_11533 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11534 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
