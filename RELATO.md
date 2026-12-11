@@ -1661,6 +1661,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 03:08 colhido PAR-PELO-TURNO verif_c41/r.rc (03:08 rc=0): bloqueia 3 -- (1) intra indenizada 60 indevida com pausa 10-11 gozada (motor:3066, adaptador:81); (2) C9 ausente no fecho posicional 11-20 de 540 (turnos.py:757); (3) selos noturno_sitio_unico:114/205 e ramo2_heranca_vao:498 verdes na merge-base, vermelhos na c40/c41. Motivo em branco fechado. construtor_c42 lancado; INTERVALO segue esperando (aval 0245)
 - 03:09 colhido TOLERANCIA-SEM-LEITOR construtor_c13/r.rc (03:09 rc=0): bloqueios 5/5, 5 hunks devolvidos a INTERVALO/PAR, RED 17, mutantes 22, 91/91; c13 commitada na wt 5858863a4; verif_c13 lancado (base 5dc693a72)
 - 03:10 colhido ORACULO-E6-43-DEFEITOS verif_c28/r.rc (03:09 rc=0): bloqueia 4 -- B2 (marca 00:30 tomada do turno de D+1: D 1470 x D+1 420 solta), B3 (_previsto_min fora de exige_memos; rotulo "legal" com switch off), B7 (grade/defesa/bordas com tupla avulsa 330x300), B6 (juiz_batida.py:129 move intrajornada 0->30 no caminho financeiro). B5 e §3 fechados. construtor_c29 lancado: instrumento nao move dinheiro; relogio civil no caminho financeiro vira achado para INTERVALO
+- 03:13 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO verif_c31/r.rc (03:13 rc=0): bloqueia 4 -- publicacao pos-commit (os.replace falho deixa mensal 8->10 sem .json), sonda classifica faixa por conta propria, estoque nao confronta evidencia nem guarda diario oraculo, selos afrouxados. Bloqueios 4 e 5 da c30 fechados. construtor_c32 lancado sobre d02476d28
+- 03:16 colhido TOLERANCIA-SEM-LEITOR verif_c13/r.rc (03:15 rc=0): bloqueia 5 -- residuos de INTERVALO/PAR no motor (teto 12x36 por suprimido_batido: 12 x 22 min), _pausas or None no pintor, rubricas_por_dia apaga 30 min HE50 decididos, porta do TXT muda ([] x [(colab,dia)]), exportada some colab no continue; 6 selos apagados. construtor_c14 lancado sobre 5858863a4
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -6959,6 +6961,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 03:16:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:014219f33e (248 car., na trilha privada)
 
 **11/12 03:09:51 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:88882f1583 (127 car., na trilha privada)
 
