@@ -1815,6 +1815,14 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 08:32 colhido ORACULO-E6-43-DEFEITOS verif_c39/r.rc (08:26 rc=0): bloqueia 2, onde test_oraculo_r1_c33.py:227
 - 08:32 LACO-PARA-SOZINHO disparo #3 ORACULO-E6-43-DEFEITOS: verif_c37 (:286, 2) x verif_c39 (:227, 2), mesmo arquivo, contagem nao caiu; nenhum construtor novo; DESPACHO ORACULO-E6-43-DEFEITOS: decisao_0827 -> Codex leitura
 - 08:32 FOLHA-SEM-MOTOR-1112-0830 recebido (corte Ronald): PAREI ! motor da FOLHA RESPONDIDA; DESPACHO FOLHA-SEM-MOTOR-1112-0830: dono do feriado motor:2732 -> Codex leitura (dono_feriado_0830); recorte_c42 segue em voo
+- 08:37 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO recorte_c42/r.rc (08:29 rc=0) achado: candidata (b) = c42 sem a entrega financeira do feriado de hoje/passado (core/signals.py:52, rota indireta do reconciliador junto); dispensa ! de motor. DESPACHO FOLHA-c46: construtor -> Codex (wt-codex-folha-online-defasagem-do-gravado-083700 sobre 69f2c2380), brief = secao 3 do recorte; depois verif + inteira + L-114 + DIFF sombra comp 11 emp 2/3/4 + opus final
+- 08:37 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO dono_feriado_0830/r.rc (08:30 rc=0) achado: dono = FERIADO-L097-MOTOR (BACKLOG:2316); RED c45 registrado na linha dela, sem obra nova (FOLHA-SEM-MOTOR-1112-0830)
+- 08:37 colhido ORACULO-E6-43-DEFEITOS decisao_0827/r.rc (08:30 rc=0) bloqueia 2: LACO #3 decide REDESENHAR (censo por vinculo no ponto de uso + piso com entradas reais); sem construtor; DESPACHO ORACULO-verif_contrato_0837: contrato -> Codex verificador; construtor so com contrato verde
+- 08:37 superado LACO-SUITE-1112-0820 pouso/r.rc (08:34 rc=3): commit do merge recusado pelo B3-MERGE (bin/tests/*.ref = caminho guardado, faltava APROVA-DIFF; erro meu no pedido ao opus final); recibo gravado pelo verificador no laudo_af22ce944.md (guardado=d02fa4d8, mesmo da porta); pouso relancado 08:36, merge f02977b26, deploy em voo
+- 08:37 colhido LACO-SUITE-1112-0820 pouso/r.rc (08:36 rc=0): merge f02977b26 no ar (deploy ok 08:36:21); obra FEITA. Licao: bin/tests/*.ref e caminho guardado, merge pede APROVA-DIFF
+- 08:37 conclusao LACO-SUITE-1112-0820: gatilho da suite inteira no item (c) da LEI-PELO-CODEX gravado no CLAUDE.md (af22ce944), no ar f02977b26
+- 08:40 colhido ORACULO-E6-43-DEFEITOS verif_contrato_0837/r.rc (08:40 rc=0) bloqueia 2 com acrescimos exatos (censo por ponto de uso na descoberta e contagem; 3 casos ORM com fixtures validas de TipoEscala); contrato v2 = decisao_0827 + acrescimos literais; DESPACHO ORACULO-c40: construtor -> Codex (wt 174316 sobre c39 6e31f7f35)
+- 08:41 colhido PAR-PELO-TURNO construtor_p2/r.rc (08:40 rc=0): 5/8 bloqueios do p1 com prova em memoria, 5/6/8 com prova pendente, 160/170 locais; commit 25a9cbc5d na wt 075322; DESPACHO PAR-verif_p2: verificador -> Codex (diff p1->p2 e base->p2); LACO confere na colheita contra verif_p1 (motor:2627, 8)
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7113,6 +7121,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 08:40:51 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c827d88c99 (296 car., na trilha privada)
+
+**11/12 08:37:57 disjuntor (NEGOU B1)** -- agente ad91e4208f5930c57 -- Bash -- alvo sha1:27cf40597e (304 car., na trilha privada)
 
 **11/12 08:24:06 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e1c1d693e5 (126 car., na trilha privada)
 
