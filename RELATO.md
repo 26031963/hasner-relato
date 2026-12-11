@@ -1534,6 +1534,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 23:50 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c44/r.rc (23:49 rc=0): bloqueia 6 -- 60 padrao/0 declarado viraram pendencia; pendente pula o mensal inteiro (colab some do TXT); ocupacao fora da ata = zero atraso; nao batido fora do SDF mudou (720/60->660/0) e piso curto 60->58 (proibidos pela L031-ALINHA-1012-2335); carimbo None ainda fabrica HE; C9 no comboio
 - 23:50 REVERSAO da linha 23:43: DECIDIDO PELA LEI TRES-ESCONDIDAS-1012-1115 item 3: TipoEscala.intervalo_duracao_min persistido, inclusive o 60 padrao, DESCONTA como pausa por duracao (L-032; CLT 71); pendencia so com duracao e janela None | contestavel
 - 23:50 lancado INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c45 (6 itens do verif_c44; pendencia por periodo na forma da TOLERANCIA c9)
+- 23:53 colhido PAR-PELO-TURNO verif_c35/r.rc (23:51 rc=0): BLOQUEIA 3 -- (1) dia do par consulta saida orfa e dia civil candidato (fere 2130b; falta 11 h/DSR viram zero); (2) escopo: nao batido fora do SDF 600/0/60->510/90/0, devido/tolerancia da pausa batida (da INTERVALO), piso do partido 2 min 0->60; (3) template 60 carimba pendencia em folga de feriado previsto zero. Lancada construtor_c36 (logs/PAR-PELO-TURNO/construtor_c36, wt c7891b7c9) com os 3 itens.
+- 23:56 colhido ORACULO-E6-43-DEFEITOS construtor_c23/r.rc (23:55 rc=0): verde (RESUMO na wt; 16 testes novos, 22 falhas RED na c22m, 14 mutantes mordem). Commit na wt 8f75ee2b9. Lancado verif_c23 (logs/ORACULO-E6-43-DEFEITOS/verif_c23).
+- 23:56 colhido TOLERANCIA-SEM-LEITOR verif_c9/r.rc (23:56 rc=0): BLOQUEIA 3 -- (1) Partido semanal all() zera semana decidida (7->0 HE50), lavrar(ft_certa) grava noturno pendente, rubricas_do_dia da 0.0 com causa; (2) limite da pausa 12x36 60->30 HE50 e pausa batida a menor 0->15 HE50 (escopo INTERVALO, volta a 3a19d37ec); (3) pontas sem turno realinha, folga ausente=trabalho, previsto None sem causa, falha de leitura do intervalo vira zero. Lancada construtor_c10 (wt 4e623309d).
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -6832,6 +6835,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 23:56:23 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:83e46a3c4e (140 car., na trilha privada)
 
 **10/12 23:45:18 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:57d2f97a72 (471 car., na trilha privada)
 
