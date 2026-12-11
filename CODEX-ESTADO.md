@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 15:56** · publicado em **11/12/2026 15:56** (UTC-3)
+> Ultima resposta processada: **11/12/2026 16:03** · publicado em **11/12/2026 16:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 16:03 · sessao 5b2e7adf897b · PAR-PELO-TURNO · construtor · origem=Code
+
+Entreguei a cura do caso 7 e o relato em [app/r.md](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:1). Com células de folga e DNA vazio, a saída órfã de 06:00:29 agora fica em D. Com véspera trabalhada, o controle 6 segue em D−1. [turnos.py](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/turnos.py:3274)
+
+Em memória, o HEAD teve uma falha de negócio, com 19/11 onde o caso 7 esperava 20/11. A candidata passou os 17 testes do recorte, incluindo os casos 10 e 14 e as nove travas. Os 16 mutantes, com diffs aplicáveis e asserções observadas, estão no relato. Reintroduzir `dna or None` devolve a data errada, cortar a cauda do Partido baixa 583 para 540, e apagar o repasse do C9 deixa o período sem carimbo. [RED e candidata](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:15) · [Mutantes](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:41) [nao verificado]
+
+O recorte Django parou antes da coleta por falta de `django.core`. Bateria L-114 com banco, persistência, DIFF da sombra e certificação [nao verificado]. Na rodada ampliada em memória, o teste vizinho de DNA parcial devolveu 21/11 em vez de 20/11 tanto no HEAD quanto na candidata. [manage.py](/home/ronald/wt-codex-par-pelo-turno-075322/app/manage.py:11) · [Teste de DNA parcial](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/tests/test_par_pelo_turno_p1.py:358) [nao verificado]
 
 ## 11/12 15:56 · sessao 7d9eca746d41 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · verificador · origem=Code
 
@@ -993,12 +1001,4 @@ quem-mais-le: carregar_periodo (app/ponto/oraculo_r1_dados.py:223 e :247), compa
 LEI-AKITA: testemunha=app/ponto/tests/test_oraculo_r1_c39.py:375 e :398, juizes novos=0, padrao=fitness function
 ```
 
-## 11/12 15:14 · sessao dff401949cfc · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-**c58 entregue em [app/r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-083700/app/r.md:1).** A cópia preserva o PK na leitura do crédito parcial, passa o alias explícito pelo mensal e pelo espelho e recupera `premissa ch=<pk>` no erro persistido da fila. `app/ponto/services/credito_parcial.py:16` · `app/ponto/services/fechamento.py:1306` · `app/ponto/services/espelho.py:1108` · `app/chamados/reconciliador.py:2019`
-
-Os **74 testes sem banco passaram**. O relato registra os REDs, os 16 diffs de mutação e as asserções correspondentes, incluindo perda de alias, quebra de savepoint, leitura E2 fora da trava, falha da nota, carimbo parcial e ausência de contenção ou baixa. [REDs e mutantes](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-083700/app/r.md:17) · [Comandos e resultados](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-083700/app/r.md:314) [nao verificado]
-
-**Pendente para o Code:** recorte ORM, REDs e mutantes em PostgreSQL, 23 selos de dois aliases e selo de contenção pela rota (c) [nao verificado]. O teto do motor e a chamada legada do calculador usam `default`. O custo da consulta adicional do espelho ficou [nao verificado]. [Rota (c)](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-083700/app/r.md:328) · [Limites](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-083700/app/r.md:11)
-
-_11976 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11977 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
