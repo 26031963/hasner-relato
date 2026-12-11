@@ -275,7 +275,7 @@ lista — ela e o que esta EM PE._
 | **O266** | JUIZ-VINCULO-DO-DIA | espera corte |
 | **O267** | COLUNA-DIAS-QUE-SEGURAM | espera corte |
 | **O268** | TRES-JUIZES-DE-INSTANTE | espera corte |
-| **O269** | RELAVRA-09-MOTOR-DE-HOJE | espera corte |
+| **O269** | RELAVRA-09-MOTOR-DE-HOJE | **PORTAO DE DATA: apply so apos 14/10 18 |
 | **O270** | INTRA-4H-A-6H-INDENIZA | aberta, atras da O263-FT (mesma familia  |
 | **O271** | BUG-COMERCIAL-SEM-PONTUALIDADE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O272** | BUG-INTRA-FORA-DA-JANELA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |

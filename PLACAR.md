@@ -1,22 +1,20 @@
 # PLACAR da GRADE-MESTRA
 
-medido em 11/12/2026 17:01 @7f73a7391
+medido em 11/12/2026 17:13 @7f73a7391
 
 | balde | obras | no ar hoje | em voo | parada+interrompida | registrada | media % |
 |---|---|---|---|---|---|---|
-| ESPINHA-E | 39 | 6 | 0 | 11 | 22 | 21.2 |
+| ESPINHA-E | 33 | 4 | 0 | 10 | 19 | 20.5 |
 | 20/20 | 5 | 1 | 1 | 0 | 3 | 32.2 |
-| LATERAL-ESTRUTURA | 87 | 0 | 0 | 19 | 68 | 17.9 |
-| INSTRUMENTO | 78 | 0 | 0 | 11 | 67 | 16.3 |
-| UI | 22 | 0 | 0 | 6 | 16 | 13.9 |
+| LATERAL-ESTRUTURA | 81 | 0 | 0 | 19 | 62 | 17.7 |
+| INSTRUMENTO | 52 | 0 | 0 | 8 | 44 | 15.0 |
+| UI | 17 | 0 | 0 | 3 | 14 | 14.1 |
 | ? | 5 | 0 | 0 | 0 | 5 | 11.1 |
 
 | obra | estado | cen lei con R/G mut ver opus pou ar | % | falta |
 |---|---|---|---|---|
 | FIO-E0-V4-E3-LEITORES | EM VOO | 🟢🟢🟢🟢⚪🟡⚪⚪⚪ | 50 | cura; preverif; suite; sombra; opus |
-| PASSIVO-VALIDADO-K6 | NO AR hoje | ⚪🟢⚪⚪⚪⚪⚪⚪⚪ | 11 | juiz K6 |
 | O142 | NO AR hoje | 🟢🟢⚪⚪⚪⚪⚪⚪⚪ | 22 | vínculo do dia; provas de invariância |
-| O177 | NO AR hoje | 🟢🟢⚪⚪⚪⚪⚪⚪⚪ | 22 | DIFF de frota; reversão; exportadas inta |
 | FIO-E0-V4-E1-ENTRADAS | NO AR hoje | 🟢🟢⚪🟢⚪🟢⚪⚪⚪ | 44 | desenho; suite; sombra; opus |
 | PRE-MAPA-E4D | NO AR hoje | ⚪⚪⚪⚪⚪⚪⚪⚪⚪ | 0 | E4D |
 | ESPURIAS-PRE-MAPA | NO AR hoje | ⚪⚪⚪⚪⚪⚪⚪⚪⚪ | 0 | MOTOR-LE-O-TURNO |
@@ -26,11 +24,11 @@ medido em 11/12/2026 17:01 @7f73a7391
 |---|---|---|
 | H12H06-SEPARA-E-CRONTAB | 67 | censo de trava; desenho da parte B |
 
-resolve preenchido 6/236
+resolve preenchido 6/193
 
 casos ESTRUTURA sem obra: nao medido (GRADE-RESOLVE)
 
-fecha BO por estado: EM VOO 2; BRIEF PRONTO 1; REGISTRADA 6; INTERROMPIDA 0; PARADA 0; NO AR hoje 0; linhas medidas 5 de 198 com a coluna
+fecha BO por estado: EM VOO 2; BRIEF PRONTO 1; REGISTRADA 6; INTERROMPIDA 0; PARADA 0; NO AR hoje 0; linhas medidas 5 de 186 com a coluna
 
 | obra | fecha BO | portao | estado |
 |---|---|---|---|
@@ -40,8 +38,8 @@ fecha BO por estado: EM VOO 2; BRIEF PRONTO 1; REGISTRADA 6; INTERROMPIDA 0; PAR
 | CONTRATO-DE-ENTRADA-DO-FIO (compl.) | 1 (roteiro BO-\[nome\]-1311 / mapa HJ) | colisao com E3 (chamados/juizes.py) | BRIEF PRONTO |
 | O232 (compl.) | 1 (roteiro BO-\[nome\]-1311 / mapa HJ) | colisao com JUSTIFICATIVA-PAGA-O-PERIODO (app/ponto/turnos.py alterado sem commit na wt-justif-040525 @eb584c2b0, git status 14/11 10:5x) | REGISTRADA |
 
-casas cheias na frota: cen 132, lei 171, con 24, R/G 10, mut 0, ver 5, opus 3, pou 11, ar 13
+casas cheias na frota: cen 104, lei 135, con 21, R/G 8, mut 0, ver 5, opus 3, pou 10, ar 11
 
-obras lidas: 236
+obras lidas: 193
 
 nao lidas: 0
