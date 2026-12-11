@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 07:21** · publicado em **11/12/2026 07:25** (UTC-3)
+> Ultima resposta processada: **11/12/2026 07:31** · publicado em **11/12/2026 07:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 07:31 · sessao 99c3fe10df2e · AVAL-CONFERIDO-NO-CENSO-0712-1345 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir o registro do marco e do primeiro efeito, depois seguir a ordem B2+6, 7+8, 3+4 | onde: x_proximo_vivo.md:3–11
+
+### 1. O que está na cópia
+
+- **Item 1 — código implementado, ativação [nao verificado].** O juiz procura o primeiro merge na cadeia de primeiro pai com as linhas da obra e da marca do contrato. Lê o `PROMPTS.md` desse merge e compara as ocorrências para distinguir publicação anterior de republicação posterior. O selo cobre merge marcado, aval posterior e merge subsequente sem marca. A ordem vigente registra o item como no ar, mas prevê a marca no pouso final. O recorte comprova o registro do deploy às 07:03:36. O corpo do merge `983d7c874`, a fotografia dos avais publicados e a conferência dessa fotografia no pouso estão [nao verificado]. `x_contrato_2224_r.md:12–16,94`, `x_proximo_vivo.md:3,11,103,125`, `x_vivo_recorte.md:18`, `bin/disjuntor.py:3336–3365,3641–3651`, `bin/tests/test_censo_antes_da_vaga.sh:677–694`.
+- **Item 2 — parcial.** A candidatura universal saiu. Uma linha que o parser deixa sem ID gera diagnóstico com linha e motivo, e só entram no conjunto de candidatos registros vinculados à obra. Ainda assim, um campo partido como `DESENHO ALFA-0712-1359` entra como candidato e pode negar a obra. O selo atual exige essa negativa, enquanto o contrato exige só diagnóstico para ID partido ou ambíguo. A conclusão do item 4 cobre essa lacuna do item 2. `x_aval_0730.txt:1`, `x_contrato_2224_r.md:20,36`, `bin/disjuntor.py:3383–3396,3593–3595,3648–3669`, `bin/tests/test_censo_antes_da_vaga.sh:541–546,696–706`.
+- **Item 5 — realizado quanto à dispensa.** Vale antes ou depois do cabeçalho, fora de cerca, com ID idêntico e motivo não vazio. O selo cobre as duas posições e rejeita cerca, prefixo, outro ID e motivo vazio. O compartilhamento da leitura de cercas com os outros consumidores pertence ao item 3. `x_contrato_2224_r.md:44–48`, `bin/disjuntor.py:3307–3308,3383–3392`, `bin/tests/test_censo_antes_da_vaga.sh:721–730`.
+- **B1 — realizado nas entradas Agent e CLI.** `PROMPTS.md` ou Git do pouso indisponível gera diagnóstico e encerra o juízo do aval sem negativa. Falha ao gravar o diagnóstico e erro inesperado sobem como erro operacional. Com fontes disponíveis, a pendência demonstrada produz `NEG_AVAL` para a obra vinculada. O selo prevê restauração das fontes, passagem de outra obra e erro do juiz sem releitura. `x_contrato_2224_r.md:76–80`, `bin/disjuntor.py:3620–3640,3730–3743,4245–4253,4279–4286,4688–4706`, `bin/tests/test_censo_antes_da_vaga.sh:732–798,958–1018`.
+
+### 2. O que falta
+
+- **B2 e 6.** O escritor ainda deixa uma busca no corpo do laudo derrubar um resumo verde, e o selo exige esse resultado. A prova da chamada, a gravação atômica e a validação do hash já existem e integram a decisão a preservar. `x_contrato_2224_r.md:52–56,84–88`, `bin/disjuntor.py:3403–3416,3561–3585`, `bin/tests/test_censo_antes_da_vaga.sh:382–407`.
+- **7 e 8.** A orientação de `_censo_nega` ainda pede conferência contra o vivo sem especificar o recorte de `logs/` e `app/docs`. A exigência do ID nos primeiros 240 caracteres já existe na prova da chamada. A leitura do BACKLOG vivo pela admissão também já existe, mas o item 8 exige que esse conteúdo chegue ao verificador. `x_contrato_2224_r.md:60–64,68–72`, `bin/disjuntor.py:3158–3169,3516–3526,3735–3743`.
+- **3 e 4.** Cabeçalhos cercados ainda entram no censo, na comparação com a fotografia e na prova de vínculo do escritor. O maior carimbo e o ano independente do relógio já existem, mas o laço ainda cobra todos os empatados e também os de carimbo ilegível. Um ID íntegro sem carimbo segue sem acesso ao próprio recibo. Assim, nenhum dos seis itens sai da fatia e a lista cobre todos os itens numerados do contrato. `x_contrato_2224_r.md:26–40,50–88`, `bin/disjuntor.py:3326–3333,3393–3398,3419–3422,3480–3491,3644–3671`, `bin/tests/test_censo_antes_da_vaga.sh:503–509,526–546,799–838`.
+
+### 3. Ordem, wrapper e isolamento
+
+- **Ordem vigente.** `B2-4` aparece no histórico das 00:09 e não é um item do contrato. A ordem nova coincide com o aval e o BACKLOG vivo, em **B2+6 → 7+8 → 3+4**, com os três proibidos e opus final único. Há uma divergência no passo 0 do `PROXIMO`: ele chama a gravação do recibo de primeiro efeito real. O BACKLOG exige a primeira negativa ou aprovação do censo com `confere.rc`. A gravação emite `CONFERE`, e o contrato pede prova de uma negativa restrita à obra. O primeiro efeito em produção está [nao verificado]. `x_aval_0730.txt:1`, `x_proximo_vivo.md:3–12,103,125`, `x_vivo_recorte.md:3,16`, `x_contrato_2224_r.md:90–94`, `bin/disjuntor.py:3541–3543,3730–3749`.
+- **7 e 8 cabem pelo `--anexo` existente.** A sessão prepara o recorte com origem, hora e HEAD. `_censo_nega` orienta a chamada, e a sessão confirma o conteúdo entregue após a raspagem. O wrapper já recebe e incorpora os anexos, com teto de 300.000 bytes. Se a exigência for que **o próprio wrapper** propague automaticamente toda falha de transporte, os pontos exatos são o `cat` do anexo na linha 880, o `head` na 884 e o `cat` do dado raspado na 910. Esses comandos seguem sem checagem explícita de retorno. Pela via prevista no contrato, a sessão deve detectar a entrega incompleta e registrar `achado` quando faltar evidência decisiva. `x_contrato_2224_r.md:60–64,68–72,93`, `bin/disjuntor.py:3462–3463,3735–3743`, `bin/codex_pergunta.sh:107,115,163–166,842–858,872–884,903–910`.
+- **Fila inteira.** Nenhum item da fatia, como decidido, transforma a indisponibilidade de uma fonte em negativa de aval para todas as obras. B1 isola `PROMPTS.md` e Git. Os itens 7 e 8 tratam do insumo da conferência daquela obra. A leitura do BACKLOG para admissão é uma entrada distinta, que o item 8 preserva. `x_aval_0730.txt:1`, `x_contrato_2224_r.md:60,71,76`, `bin/disjuntor.py:3158–3169,3620–3640,3730–3749`.
+
+Laudo entregue nesta resposta sob a regra de somente leitura. Gravação incremental, execução de selos e efeito em produção [nao verificado]. `bin/codex_pergunta.sh:898–905`.
 
 ## 11/12 07:21 · sessao 939b3d26e568 · ORACULO-E6-43-DEFEITOS · verificador · origem=Code
 
@@ -603,42 +628,4 @@ O delta fornecido altera somente o selo em `test_oraculo_r1_c33.py` e acrescenta
 
 Bateria L-114, DIFF sombra da competência 11 para as empresas 2, 3 e 4, e opus final ficam [nao verificado]. `app/docs/LEIS.md:154` · `app/docs/RELATO.md:707` · `x_aval_0115.txt:8`
 
-## 11/12 05:53 · sessao 28f4aa7b24d4 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · verificador · origem=Code
-
-RESUMO: verde | proximo: certificar a bateria L-114 e a suíte | onde: app/ponto/management/commands/recalcular_fechamento.py:148
-
-Verde na revisão estática da c40, com **0 bloqueios**. Os dois arquivos da cópia conferem com os blobs de entrada do patch, e a reconstrução em memória confere com os blobs de saída. As linhas de código abaixo são da c40 reconstruída. A existência do commit `4637aa257` e seu corpo gravado ficam [nao verificado]. Entrego o conteúdo de `r.md` aqui, em cumprimento à regra de somente leitura. Gravação incremental [nao verificado]. `x_diff.patch:1–4,30–33`
-
-### 1. Bloqueio c39
-
-**Fechado nas duas entradas.** Para o terceiro `.pendente` do ato da empresa 2, `write` lança `OSError(EIO, 'falha no write')` e `close` lança outro `OSError(EIO, 'falha no close')`. O `except` interno guarda e relança a instância da escrita. O externo acrescenta a nota com o caminho do `.pendente` a essa instância e a relança com o erro do `close` em `__cause__`. Callback e reconciliação pelo dry avulso chamam o mesmo `_preparar_provas_ausentes`. `recalcular_fechamento.py:148–169,283,412,535` · `test_folha_online_defasagem_c27_comando.py:860–872,914–944`
-
-| Falha isolada no mesmo `.pendente` | Resultado nas duas entradas |
-|---|---|
-| Só `open` | Sobe a instância original da abertura. `recalcular_fechamento.py:157,163–169` |
-| Só `write` | Sobe a instância original da escrita. `recalcular_fechamento.py:159–169` |
-| Só `close` | A escrita termina e `erro_escrita` segue vazio. Sobe a instância original do fechamento. `recalcular_fechamento.py:154–169` |
-
-Nos três casos, preserva-se o tipo e o `filename` existente. Se `filename` vier vazio, a nota identifica o `.pendente`. O `except` novo relança a mesma instância que capturou. O **0 `replace` / 0 `unlink`** vale para o ato que falha no preparo. Numa reconciliação com vários atos, um ato anterior pode já ter publicado. `recalcular_fechamento.py:157–180,283–290,351–356,412–414` [nao verificado]
-
-### 2. RED e mutante
-
-O dublê novo é um `MagicMock(spec=StringIO)` com saída de contexto que chama `arquivo.close()` e propaga a falha injetada. O `json.dump` do comando chama `write`. Os dois selos exigem uma chamada a cada operação e **0 / 0** antes de testar a identidade da exceção. Na c39, essa asserção recebe o EIO do `close` e falha em ambas as entradas pelo motivo esperado. O relato registra duas falhas de asserção. Reexecução independente [nao verificado]. `x_diff.patch:12–27` · `x_r_construtor.md:16` · `test_folha_online_defasagem_c27_comando.py:286–291,914–953`
-
-**Um mutante cobre as duas entradas para essa regressão.** Com `principal = erro` no ponto compartilhado, volta a subir o EIO do fechamento e os dois testes quebram no `assertIs`. A c40 também verifica o caminho, o encadeamento e a retomada por reconciliação. O selo aceita `__cause__` ou `__context__`. A causa explícita está garantida pelo `raise ... from ...` no código. O `close` isolado foi conferido pelo fluxo. Teste dedicado desse caso [nao verificado]. `x_r_construtor.md:17–18` · `recalcular_fechamento.py:154–169,283,412` · `test_folha_online_defasagem_c27_comando.py:908–953` [nao verificado]
-
-### 3. Fechados da c39 e bateria local
-
-- **`open` e `write` isolados:** os dois selos sem `filename` seguem exercitando ambas as entradas. O selo que injeta `stat` ou `open` com `filename` preenchido ainda exige a instância original, o caminho e **0 / 0**. `test_folha_online_defasagem_c27_comando.py:808–858,874–912`
-- **Legado:** o `stat` dos descartáveis elegíveis precede o laço de publicação. O selo ainda injeta EIO no segundo órfão legado, exige **0 / 0** e preserva o final legado na retomada. O selo de colisão ainda exige os dois PKs na recusa. `recalcular_fechamento.py:345–356` · `test_folha_online_defasagem_c27_comando.py:630–657,955–983`
-- **Chave e dry da janela:** o selo ainda exige `120000_000000` nos quatro carimbos da empresa 2, em 09 e 11, no disco e em `LogAuditoria.valor_depois`, mesmo com o relógio avançando nas fotos. O dry lê as quatro prévias e retorna antes de preparar carimbos. O selo confere disco, cadastro e gravado. `aplicar_janela_he_total.py:59–66,114–137,177–183` · `test_folha_online_defasagem_c27_comando.py:780–806,985–1001`
-
-**164/170:** o relato registra **162/168 → 164/170** com as mesmas seis entradas de erro de importação. Os imports citados existem na cópia. São `django.contrib` em `test_folha_online_defasagem.py:5`, `test_folha_online_defasagem_c2.py:5` e `test_o208_contador_do_recalculo.py:20`, `django.conf` em `test_feriado_guarda_c11n.py:7`, `django.core` em `test_guarda_10_b.py:25` e `django.apps` em `test_classe3_folga_100.py:13`. A leitura confirma **40 → 42 métodos** no módulo do comando, com os dois novos REDs e zero remoções. A identidade dos erros entre as execuções fica [nao verificado] além do relato. O delta histórico de 16 verdes segue sem conciliação por ID [nao verificado]. `x_r_construtor.md:22–26` · `x_verif_anterior_r.md:22–24` · `test_folha_online_defasagem_c27_comando.py:949–953`
-
-### 4. LEI-AKITA e veredito
-
-**Zero fallback de negócio e zero juiz novo.** A mudança escolhe qual exceção de I/O propagar no preparo compartilhado. O caminho e o conteúdo da projeção continuam autorizados por `LogAuditoria.valor_depois`, em linha com **CQRS com projeções reconstruíveis**. O vigia segue lendo as provas finais para contar atos pendentes. A mensagem anexa promete o que o diff demonstra para os `OSError` no preparo, inclusive o **0 / 0 por ato**. `x_r_construtor.md:7–11` · `recalcular_fechamento.py:148–169,189–190,201–206,257–267,283–290,403–414,431–435` · `reconciliar_chamados.py:118` · `app/docs/GLOSSARIO.md:25` · `CLAUDE.md:58–66`
-
-**Verde para a volta c40.** Ficam [nao verificado] a suíte verde, a bateria L-114 em banco de teste, o DIFF em sombra de 11/2026 para as empresas 2, 3 e 4, o opus final e qualquer ocorrência em produção. `CLAUDE.md:153–161` · `app/docs/LEIS.md:154` · `x_aval_0115.txt:8` · `x_r_construtor.md:28`
-
-_11738 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11739 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
