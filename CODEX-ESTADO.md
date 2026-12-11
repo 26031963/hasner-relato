@@ -1,7 +1,69 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 20:24** · publicado em **11/12/2026 20:23** (UTC-3)
+> Ultima resposta processada: **11/12/2026 20:29** · publicado em **11/12/2026 20:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 20:29 · sessao e90a9a72eb60 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
+
+**F17 entregue parcialmente.** O [r.md](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/r.md:1) registra `bloqueia 3`, com 12 patches de mutantes aplicáveis, os resultados das provas em memória e o comando do recorte CI.
+
+- A cobrança individual conserva a nota para o limite diário. Painel, placar e pauta individual passam a ler a evidência gravada após o sucesso do FCM. O teste do POST positivo pela API foi restaurado. `app/chamados/views_cobrar.py:77` · `app/chamados/views_cobrar.py:116` · `app/chamados/services/cobranca.py:312` · `app/chamados/tests/test_competencia_paga_f7_fila.py:332`
+- O transporte individual propaga erros. O cartório respeita a ordem Empresa → Colaborador. A prova HTML/API compara as notas gravadas, e o enunciado de K9 cita K10 ou holerite publicado. `app/chamados/fcm_utils.py:89` · `app/ponto/services/cartorio.py:1159` · `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:105` · `app/core/juizes.py:188`
+
+Os três bloqueios são a leitura estrita do texto, cuja origem está fora do censo de escrita, a identificação de `mx23` e `mx25`, e a execução Django/PostgreSQL pelo Code [nao verificado]. O commit ficou pendente pela proibição do brief e pelo acesso somente de leitura a `.git`. A mensagem está no fim do relatório. `app/comunicados/services.py:85` · `app/r.md:43` · `app/r.md:65` · `app/r.md:463`
+
+## 11/12 20:29 · sessao 785d90105790 · INVENTARIO-PELA-REGRA · sonda · origem=Code
+
+RESUMO: bloqueia 1 | proximo: diagnosticar os TXT incomparaveis e repetir a sonda | onde: CLAUDE.md:222
+RETIFICACAO-DA-10-8069-PRIMEIRO	[nao verificado]	[nao verificado]	[nao verificado]	[nao verificado]	nao-medido	SONDA-FALHOU	Saída fornecida: empresas 2, 3 e 4 com `TXT_incomparavel` nos dois meses, seguidas de `10 comparados 0 afetados 0` e `11 comparados 0 afetados 0`. O zero é de comparações. Causa e linha no script [nao verificado]. Corte pendente em CLAUDE.md:222.
+
+```python
+# Correção proposta para a leitura do TXT e a checagem de cobertura.
+# Integração com a sonda original [nao verificado].
+from folha.export import (
+    agregar_export_dominio,
+    competencia_entregue,
+    hash_do_txt,
+    validar_layout_dominio,
+)
+
+
+def ler_8069_exportada(empresa_id, mes, ano=2026):
+    # app/folha/export.py:661, app/folha/models.py:86
+    txt = competencia_entregue(empresa_id, mes, ano, registro=True)
+    escopo = f"empresa={empresa_id} competencia={mes:02d}/{ano}"
+    if txt is None:
+        raise ValueError(f"{escopo} TXT_VIGENTE_AUSENTE")
+
+    # app/folha/export.py:568, app/folha/export.py:266
+    if hash_do_txt(txt.conteudo) != txt.hash_sha256:
+        raise ValueError(f"{escopo} TXT_CONTEUDO_SEM_PROVA")
+
+    linhas = txt.conteudo.splitlines()
+    if validar_layout_dominio(linhas):
+        raise ValueError(f"{escopo} TXT_LAYOUT_INVALIDO")
+
+    # app/folha/export.py:310
+    return {
+        matricula: rubricas["8069"]
+        for matricula, rubricas in agregar_export_dominio(linhas).items()
+        if "8069" in rubricas
+    }
+
+
+def exigir_cobertura(comparacoes_concluidas):
+    # Marcar (empresa, mês) só após comparar com o devido pela regra.
+    # Chamar antes de publicar os totais usados no corte de CLAUDE.md:222.
+    esperado = {(empresa, mes) for empresa in (2, 3, 4) for mes in (10, 11)}
+    faltam = esperado - set(comparacoes_concluidas)
+    if faltam:
+        raise ValueError(f"SONDA-FALHOU comparacoes pendentes: {sorted(faltam)}")
+```
+
+## 11/12 20:27 · sessao 40fc57aed9e0 · INVENTARIO-PELA-REGRA · sonda · origem=Code
+
+RESUMO: achado 1 | proximo: medir os dias e conferir o TXT dos quatro casos | onde: CLAUDE.md:222
+O54	4	0	4	0 medidos, total [nao verificado]	nao-medido	OBRA	A saída de O54.py mostra `afetados_triagem` 4/0, `dias=0` nos dois meses e quatro `TXT_incomparavel` em outubro. A ausência de dinheiro errado exportado fica [nao verificado], conforme o tratamento de incomparáveis em app/folha/services/vigia_txt.py:36. O corte para SAIDA-SIMPLES exige essa confirmação (CLAUDE.md:222).
 
 ## 11/12 20:24 · sessao d66585301a25 · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -121,87 +183,4 @@ Parei a c20 no censo fechado. O item 1 exige compartilhar duas guardas que hoje 
 
 A única alteração foi `app/r.md`, com o MENOS-E-MAIS, o comando do recorte CI e a mensagem proposta. Cura, RED, GREEN e mutantes da c20 [nao verificado]. O commit está pendente, com os metadados Git fora das raízes graváveis. [app/r.md:16](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:16)
 
-## 11/12 20:13 · sessao 298e58a0adf1 · INVENTARIO-PELA-REGRA · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: reconciliar a contagem de outubro, medir dias e conferir o TXT exportado | onde: CLAUDE.md:222
-JANELA-DO-NOTURNO-CRAVADA	461	480	516	[nao verificado]	nao-medido	OBRA	Dado raspado fornecido (bin/codex_pergunta.sh:910) informa 461 e 480 em afetados_CCT. As linhas TXT_incomparavel listam 462 IDs em outubro e 480 em novembro, com 426 em comum e 516 distintos. A divergência de outubro e o total exato de afetados distintos ficam [nao verificado]. O corte de 10 foi superado (CLAUDE.md:222–223). O delta_motor_atual 0 0 deixa o dinheiro exportado [nao verificado].
-
-## 11/12 20:13 · sessao c596ce206eaf · COMPETENCIA-PAGA-UM-JUIZ · verificador · origem=Code
-
-RESUMO: bloqueia 5 | proximo: corrigir a evidência de envio e a ordem das travas, fechar os REDs e juntar a sombra | onde: app/chamados/services/cobranca.py:87
-
-1. **F12.1 — Faltando na cobrança.** A opção A está implementada na entrada existente. `cobrar_chamado` conserva `gerir_chamados`, área e limite diário por colaborador. A oferta e o POST usam `chamado_que_lista`, que escolhe o destino e, quando ele está vazio, o pai. A pergunta sem âncora segue na decisão do admin. A `REABERTURA` tem origem tipada, e o encerramento segue na sua própria porta. O defeito está no efeito da nota: ela ganha o prefixo `[COBRANCA]` antes do envio. Com `sem_token`, o POST informa `entregue=False`, mas o painel pinta **“Cobrança enviada”**, o placar conta um envio e a pauta pode dizer **“foram avisadas”** depois do vencimento. O recorte testa o retorno do POST e o tamanho da pauta, deixando esses leitores sem prova para esse caso. `app/chamados/views_cobrar.py:43` · `app/chamados/views_cobrar.py:70` · `app/chamados/views_cobrar.py:101` · `app/chamados/services/fio.py:118` · `app/chamados/tests/test_competencia_paga_f7_fila.py:367` · `app/chamados/services/cobranca.py:87` · `app/chamados/views_disputa_admin.py:77` · `app/chamados/services/painel.py:353` · `app/templates/chamados/partials/_lista_chamados.html:85` · `app/chamados/services/verbos.py:277` · `app/chamados/services/cobranca.py:319` · `app/chamados/tests/test_competencia_paga_f7_fila.py:560`
-
-   **Acréscimo exato.** Preserve a nota do ato para o limite diário e reserve a evidência de envio para o sucesso do FCM. Faça painel, placar e pauta lerem essa distinção nos registros já usados. Cubra `sem_token`, sucesso e vencimento, e restaure o controle removido que responde pela API **depois da cobrança e antes do pagamento**. O teste atual comprova presença na fila e depois recusa quando paga. `app/chamados/views_cobrar.py:74` · `app/chamados/views_cobrar.py:113` · `app/chamados/tests/test_competencia_paga_f7_fila.py:314` · `app/chamados/tests/test_cobranca_persiste_na_lista.py:52`
-
-2. **F12.2 — Faltando na propagação de erro.** Prazo, nota, ato e auditoria estrita estão no mesmo `atomic`. O `on_commit` é registrado dentro desse bloco, depois das quatro escritas, e espera o commit externo quando existe. A f16 corrige a ordem dos contextos no helper, que executa a captura manualmente. A prova de commit real está no `TransactionTestCase`: só o FCM é substituído, e o callback exige sair do `atomic` e encontrar nota e trilha gravadas. A falha restante está abaixo da view: a via individual agora chama `texto_cobranca`, que captura qualquer exceção de leitura e usa texto padrão. O FCM também converte exceções inesperadas em resultado de falha. A troca FCM → webpush saiu da via individual. `app/chamados/views_cobrar.py:26` · `app/chamados/views_cobrar.py:61` · `app/chamados/views_cobrar.py:110` · `app/chamados/services/cobranca.py:84` · `app/chamados/tests/test_competencia_paga_f7_fila.py:294` · `app/chamados/tests/test_competencia_paga_f7_fila.py:521` · `app/chamados/tests/test_competencia_paga_f7_fila.py:547` · `app/comunicados/services.py:85` · `app/chamados/fcm_utils.py:89`
-
-   **Acréscimo exato.** Faça a leitura do texto e o transporte da via individual propagarem erro inesperado na origem. Preserve `sem_token` como resultado esperado. Prove falha de leitura, falha inesperada no transporte e rollback de uma transação externa ao POST. Inverta também os contextos dos helpers de recusa e falha: hoje o `patch` de FCM sai antes da captura executar um eventual callback, o que pode fazer `assert_not_called` passar olhando o dublê errado. `app/chamados/tests/test_competencia_paga_f7_fila.py:356` · `app/chamados/tests/test_competencia_paga_f7_fila.py:452` · `app/chamados/fcm_utils.py:96`
-
-3. **F12.4 — Faltando nos chamadores que já travaram o colaborador.** A entrada direta de reuso toma Empresa → Colaborador e consulta K10 nos dois dias. O teste usa duas conexões, observa `pg_blocking_pids`, confere a recusa após o commit e reusa o mesmo PK após desfazer. O R4 passou a conferir estado e trilha antes do rollback, e o encerramento legado usa TXT real. O helper de Empresa, porém, só confere se a Empresa já consta no registro. Pode adquiri-la tarde. O cartório oferece um caminho concreto: admite julgamento ordinário com Colaborador já travado e sem a trava de Empresa, chama a fábrica, e esta chega ao emissor que agora toma Empresa. O teste concorrente entra direto por `abrir`, fora desse caminho. Ocorrência de deadlock em produção [nao verificado]. `app/chamados/models.py:3353` · `app/chamados/models.py:3383` · `app/chamados/services/fio.py:1406` · `app/chamados/tests/test_e1_v15d.py:144` · `app/chamados/tests/test_e1_v15d.py:229` · `app/chamados/tests/test_o261e_f1_porta_encerramento.py:113` · `app/ponto/services/cartorio.py:1081` · `app/ponto/services/cartorio.py:1171` · `app/ponto/services/cartorio.py:2425` · `app/chamados/services/fabrica_da_celula.py:217` · `app/chamados/services/disputa_emissao.py:540`
-
-   **Acréscimo exato.** Exija a precedência com a conferência de ordem já existente e ajuste a entrada do cartório que pode emitir sob Colaborador adquirido. Exercite esse chamador com uma célula ordinária que chega à fábrica e prove, com duas conexões, a ordem e o veto após o commit da marca. `app/folha/export.py:623` · `app/folha/export.py:643` · `app/ponto/services/fechamento.py:1093` · `app/ponto/services/cartorio.py:2436`
-
-4. **F12.5 — Faltando RED-CERTO.** O recibo registra **287 OK**, **22 mutantes com `failures`** e `correcao-antes-da-trava` com **dois `errors`**. Neste último, a testemunha usa `.get()` para buscar a nota corrigida. Pelo patch, a ausência dessa nota é a causa compatível com a mutação. O traceback efetivo está [nao verificado]. Reexecutei o selo AST de C7 em memória. A candidata passou e o `mx43` caiu na asserção que lista `cobrar_colaborador` e `frase_da_cobranca`. Para os outros 22 mutantes, o recibo não traz a asserção que caiu. A execução do mutante de `localtime`, os oito erros históricos de `mx23` e a repetição de `mx25` estão [nao verificado]. `x_red_f16.txt:1` · `x_red_f16.txt:6` · `x_red_f16.txt:12` · `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:90` · `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:103` · `app/chamados/tests/test_c7_tela_admin_encerra.py:802` · `app/chamados/views_cobrar.py:126`
-
-   **Acréscimo exato.** Faça a prova HTML/API comparar as notas gravadas em uma asserção explícita. Anexe por caso o patch, teste, asserção e traceback no HEAD, candidata e mutante, distinguindo os controles já verdes no HEAD. Inclua o mutante de `localtime`, isole `mx23` e recupere a regra de `mx25` para rodá-la com patch aplicável. `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:103` · `app/chamados/tests/test_competencia_paga_f7_fila.py:299` · `app/chamados/tests/test_competencia_paga_f7_fila.py:344` · `app/docs/PROMPTS.md:3224`
-
-5. **F12.6 — Faltando prova de pouso.** Além da inteira, do literal e do opus final, o mapa ainda precisa de K10, e o enunciado cadastrado de K9 ainda descreve TXT ou holerite, embora o corpo leia K10 ou holerite. O DRY da carga imprime o total. Primeiro mês confirmado, relação de triplas por empresa, sombra com cadastro real, vaga e precedência da espinha na árvore de pouso estão [nao verificado]. Os blobs dos 15 caminhos do diff f12→f16 conferem com a cópia. A identidade Git do HEAD, a ancestralidade e o diff integral desde `f02977b26` estão [nao verificado]. `app/core/juizes.py:188` · `app/core/juizes.py:363` · `app/docs/MAPA-JUIZES.md:122` · `bin/tests/test_mapa_juizes.sh:45` · `bin/tests/test_juiz_novo_tem_corte.sh:39` · `app/folha/management/commands/carregar_competencias_pagas.py:73` · `app/docs/CORTES.md:581`
-
-   **Acréscimo exato.** Registre o literal já decidido, acerte K9 no registro e regenere o mapa. Junte o DRY por empresa e tripla até 08/2026, saídas da cobrança por destino, colaboradores que mudam de estado, lista DP por `pk`/`colNN`, estoque novo do admin por colaborador/dia/empresa, DIFF da 10 por colaborador/rubrica e hashes antes/depois do gravado e do TXT da 09. Surpresa frente a **1.134 chamados ou 620 colaboradores** pede **PAREI com a tabela**. Certifique a mesma árvore com vaga, precedência, inteira e opus. `app/docs/PROMPTS.md:2328` · `app/docs/PROMPTS.md:2970` · `app/docs/CORTES.md:581` · `app/docs/CORTES.md:598` · `app/chamados/services/fio.py:298`
-
-### F12.3 — Feito na origem para a atomicidade pedida
-
-HTML e API convergem no `atomic` que abrange releitura, veto, resposta, projeção, resgate e materialização. A prova HTTP com `TransactionTestCase` grava a resposta, executa o resgate real, injeta falha e compara o estado anterior. A declaração PWA consulta o destino da candidata canônica antes da emissão e da costura. Os testes chegam ao mesmo PK com seletor real nos casos admin e DP e exigem HTTP 400 e estado intacto. As duas inspeções de `args[3]` foram substituídas por provas da nota e da projeção. Os `except` legados de auditoria e follow-up da resposta continuam na cadeia. `app/chamados/views.py:1277` · `app/api/views.py:2608` · `app/chamados/services/disputa_emissao.py:1686` · `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:103` · `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:350` · `app/chamados/services/declaracao_texto.py:388` · `app/chamados/tests/test_declaracao_texto.py:170` · `app/chamados/tests/test_declaracao_texto.py:193` · `app/chamados/services/disputa_emissao.py:1642` · `app/chamados/services/disputa_emissao.py:1672`
-
-### K10, SLA e guarda
-
-- **LEI-AKITA 7.** `marcar` e `desfazer` são a porta de escrita do cadastro, com trava de Empresa e trilha estrita. Admin e carga passam por ela. O singular usa o lote, que consulta K6 e a marca da tripla. `app/folha/services/competencia_paga.py:12` · `app/folha/services/competencia_paga.py:35` · `app/folha/services/competencia_paga.py:83` · `app/folha/services/competencia_paga.py:104` · `app/folha/admin.py:49` · `app/folha/management/commands/carregar_competencias_pagas.py:87` · `app/folha/management/commands/carregar_competencias_pagas.py:112`
-- **LEI-AKITA 2.** Marco, K9, Fio/reuso, D3, cobrança de folha, destino da tarefa e dono no vigia passam por K10. `gerar_celulas` lê o cadastro para enumerar triplas e deixa a decisão a K9. A guarda e a comparação do TXT fazem perguntas de entrega e usam K6. O desvio encontrado está nos leitores indiretos da cobrança que tratam a nota como envio, descritos no bloqueio 1. `app/ponto/services/fechamento.py:1845` · `app/folha/export.py:723` · `app/chamados/services/fio.py:1648` · `app/chamados/services/relavra_via.py:254` · `app/chamados/services/cobranca_folha.py:58` · `app/chamados/services/tarefa_do_dia.py:415` · `app/chamados/services/vigia_fio.py:832` · `app/ponto/management/commands/gerar_celulas.py:169` · `app/folha/services/vigia_txt.py:244`
-- **SLA.** A f15 usa `timezone.localtime` com `America/Sao_Paulo`. A prévia usa o filtro `date`, e a pauta compara o instante na âncora. Há testes de prévia, JSON e vencimento com relógio congelado. A devolutiva HTML com o `Accept` do formulário e o ramo de commit externo continuam [nao verificado] em teste HTTP. `app/chamados/views_cobrar.py:123` · `app/config/settings/base.py:94` · `app/templates/chamados/disputa_admin.html:31` · `app/chamados/services/cobranca.py:306` · `app/chamados/tests/test_competencia_paga_f7_fila.py:281` · `app/chamados/tests/test_competencia_paga_f7_fila.py:317` · `app/chamados/tests/test_competencia_paga_f7_fila.py:332`
-- **09/2026.** A linha manual está ativa, a restauração recusa pela tabela e o recálculo tem reconferência na escrita. O teste sintético compara gravado, conteúdo e hash. FURO4 confere hash e contagem antes de interpretar as faltas e levanta diante de prova divergente na montagem guardada. O Q1 classifica a divergência como `INCOMPARAVEL` no tratamento de `ValueError` existente. Alteração ou igualdade dos dados reais da 09 [nao verificado]. `app/ponto/services/fechamento.py:39` · `app/ponto/services/fechamento.py:1674` · `app/ponto/services/fechamento.py:1079` · `app/ponto/tests/test_bob_b2_abono_feriado_guarda.py:206` · `app/folha/export.py:798` · `app/folha/export.py:840` · `app/folha/services/vigia_txt.py:231`
-- **Migrações.** As duas são reversíveis no esquema e aditivas na ida. A volta de `folha/0014` derruba a tabela com as marcas e o histórico já gravados. A de `chamados/0061` remove a restrição e o campo tipado; o `RunPython.noop` deixa os atos e o texto existentes. O backfill de `0061` alcança atos pelo literal, sem filtro de competência, e altera esse metadado também na 09 se houver atos elegíveis. Existência dessas linhas, aplicação e ida/volta em banco [nao verificado]. Para reverter sem perda após uso, preserve o cadastro e a origem tipada antes de baixar o esquema, com prova de restauração. `app/folha/migrations/0014_competenciapagaforadosistema.py:14` · `app/chamados/migrations/0061_decisao_origem_cobranca_individual.py:4` · `app/chamados/migrations/0061_decisao_origem_cobranca_individual.py:16` · `app/chamados/migrations/0061_decisao_origem_cobranca_individual.py:28`
-
-### Mutantes e MENOS-E-MAIS
-
-| Mutantes | Asserção esperada pela leitura do código |
-|---|---|
-| Âncora adulterada, ausente, seleção pelo pai, pauta pelo pai | 404 e estado intacto, URL da âncora e prazo ainda correndo com o pai vencido. `app/chamados/tests/test_competencia_paga_f7_fila.py:293` · `app/chamados/tests/test_competencia_paga_f7_fila.py:315` · `app/chamados/tests/test_competencia_paga_f7_fila.py:362` |
-| K10 no destino, K10 na pauta, fecho sem veto | Destino DP e retirada da pauta após marcar; encerramento com TXT real. `app/chamados/tests/test_competencia_paga_f7_fila.py:48` · `app/chamados/tests/test_competencia_paga_f7_fila.py:320` · `app/chamados/tests/test_o261e_f1_porta_encerramento.py:121` |
-| Limite por chamado, mx44 área, mx44 permissão | Segundo chamado recusado, 403 e redirecionamento, respectivamente. `app/chamados/tests/test_competencia_paga_f7_fila.py:396` · `app/chamados/tests/test_competencia_paga_f7_fila.py:404` · `app/chamados/tests/test_competencia_paga_f7_fila.py:425` |
-| Nota engolida, trilha tolerante, origem omitida, origem textual | Exceção e rollback; campo tipado gravado; motivo genérico fora da lista DP. `app/chamados/tests/test_competencia_paga_f7_fila.py:312` · `app/chamados/tests/test_competencia_paga_f7_fila.py:353` · `app/chamados/tests/test_competencia_paga_f7_fila.py:452` |
-| FCM falso sucesso, sem `on_commit`, toque antecipado | JSON com `entregue=False`, chamada obrigatória e toque fora do `atomic`. `app/chamados/tests/test_competencia_paga_f7_fila.py:301` · `app/chamados/tests/test_competencia_paga_f7_fila.py:548` · `app/chamados/tests/test_competencia_paga_f7_fila.py:560` |
-| Correção antes da trava, PWA sem veto, resposta fora do `atomic` | Nota e projeção corrigidas, 400 com estado intacto e rollback após resgate. `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:103` · `app/chamados/tests/test_declaracao_texto.py:193` · `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:370` |
-| Reuso sem ler dois dias e sem trava de Empresa | Veto nos dois dias e espera observada no PostgreSQL. `app/chamados/tests/test_e1_v15d.py:147` · `app/chamados/tests/test_e1_v15d.py:258` |
-| mx43 C7 | Queda observada na asserção de chamadas fora da lista permitida. `app/chamados/tests/test_c7_tela_admin_encerra.py:802` |
-
-- **A mais.** O caminho que só pede `exportada` chama o marco inteiro, pagando as consultas de aprovação, tranca e K10. O próprio marco lê TXT duas vezes, o que permite colher `exportada` e `paga` de instantes distintos. Faça o escopo de exportadas ler K6 e compartilhe a leitura do TXT no marco. Também sobram a extensão do filtro da pauta à contagem `calados_sem_canal`, sem prova específica para a troca, e a repetição por herança das provas de lavra. No botão comum, o FCM agora roda segurando a trava de Colaborador e o envio em massa segue fora dela. O teste de limite cobre dois POSTs sequenciais na mesma ação. Arquivo extra no diff integral [nao verificado]. `app/ponto/services/fechamento.py:1823` · `app/ponto/services/fechamento.py:1840` · `app/folha/services/competencia_paga.py:35` · `app/chamados/services/cobranca.py:297` · `app/chamados/services/cobranca.py:328` · `app/ponto/tests/test_contract_competencia_lavrada.py:197` · `app/ponto/tests/test_contract_competencia_lavrada.py:240` · `app/chamados/views_cobrar.py:66` · `app/chamados/views_cobrar.py:88` · `app/chamados/views_cobrar.py:205` · `app/chamados/tests/test_competencia_paga_f7_fila.py:413`
-- **A menos.** Voltariam o controle explícito da 10 sem TXT **e sem marca**, o POST positivo após cobrança individual em competência aberta e a prova de efeito dos leitores de envio. O caso antigo de sucesso sem âncora foi substituído pela recusa exigida pela opção A. A prova de correção HTML/API agora exige efeito real, e a prova PWA passou a exigir também `mensagem`, pois o middleware a acrescenta. A execução da inteira e a comparação de todas as asserções com a main estão [nao verificado]. `app/ponto/tests/test_guarda_10_b.py:163` · `app/chamados/tests/test_competencia_paga_f7_fila.py:314` · `app/chamados/tests/test_competencia_paga_f7_fila.py:367` · `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:103` · `app/chamados/tests/test_declaracao_texto.py:193` · `app/core/middleware.py:37`
-
-## 11/12 20:12 · sessao 7e0c232dac9b · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: delimitar os sete sítios de produção no brief e reconferir antes de reabrir c67 | onde: x_brief_c67.md:15
-
-### 1. Referências e registros
-
-- **Motor conferido.** `MotorBase.calcular_mes` consulta a folga do vínculo pelo dia da jornada em `:2732`, publica `_folga_do_par` em `:2741` e separa `periodos_ft` de `periodos`. Quando há célula prévia, `eh_dia_trabalho` devolve `cel.trabalha`. Também conferem `feriado_vira_folga`, o juiz de dobra e a leitura da partição. Os resultados numéricos da sonda ficam [nao verificado] por reprodução independente. `app/ponto/motor_calculo_v2.py:1017, :2518, :2732, :2741, :2776–2778, :3646` · `app/escala/models.py:1105–1107, :1384` · `app/ponto/calculador/regras.py:398–425` · `app/ponto/services/fechamento.py:1196` · `app/ponto/services/dia_pago.py:261` · `logs/FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO/laco_suite_0820/r.md:9`
-- **Endereços da decisão 1840.** O brief identifica a numeração de origem. Na cópia, `celula.py:1162` está na leitura em memória e a emissão persistida está em `:1076–1123`. `reconciliador.py:1985` está em `reatar_pergunta_orfa`. O consumidor começa em `:1545`, chama `_consumir_recalculo_da_regen` em `:1592` e entra no escritor mensal em `:1650`. O callback do fechamento está em `:2210–2218`. A PARADA 3 começa em `CLAUDE.md:180`, e `:174` é a PARADA 1. A correspondência exata com a revisão de origem e com as funções e linhas atribuídas à wt fica [nao verificado]. `x_brief_c67.md:15–18` · `x_decisao_1840.md:3, :25, :28` · `app/ponto/portas/celula.py:1076–1123, :1160–1162` · `app/chamados/reconciliador.py:1545, :1592, :1635, :1650, :1890, :1985` · `app/ponto/services/fechamento.py:2210–2218` · `CLAUDE.md:174, :180`
-- **Leis e rito conferidos.** L-001, L-007 e L-099 sustentam a cura na origem, o escritor único e a separação entre estrutura e dado. L-004 e LEI-AKITA 9 fixam o escopo literal. L-020, L-085, L-086, L-097 e BO-B estão registrados, assim como L-113, L-114, L-117 e L-124. O corte anterior de motor cobre `:1574–1590`. O `ou` do laço da inteira está no rito vigente. `app/docs/LEIS.md:59, :62, :65, :71, :115, :117–118, :122, :138, :145, :154–156` · `app/docs/PROMPTS.md:1370, :3176` · `CLAUDE.md:31, :191–206`
-- **Histórico.** Os dois registros de PROMPTS no recorte vivo adotam c42 `69f2c2380` como base, com c43 e c44 fora. O PROXIMO registra a retomada dessa base. A cópia veio sem metadados Git. Objetos, ancestralidade, HEAD da wt, exclusão efetiva dos deltas e anexos intermediários citados ficam [nao verificado]. `app/docs/PROMPTS.md:3735, :3752` (x_aval) · `x_proximo.md:265` · `x_relato.txt:2164, :2223` · `x_brief_c67.md:1–2`
-- **Registro das 18:46 corrigido.** A colheita das 18:40 registra que o gatilho `(c)` não casou. A correção das 19:39 identifica a frase das 18:46 e registra o despacho como decisão técnica pela PARADA 5. O ponto da v1 fechou. `x_relato.txt:2194, :2198, :2238` · `CLAUDE.md:198–206`
-
-### 2. Escopo literal e censo
-
-- **A exclusão de `celula.py:319` fechou o ponto da v2.** Se a cura exigir editar esse sítio, a v3 manda parar e listar. O dublê `EC` permanece no censo de prova. A leitura de `ec._state.db` na wt fica [nao verificado]. `x_brief_c67.md:7, :11, :16, :20–21` · `app/ponto/portas/celula.py:137, :319` · `app/ponto/tests/test_cadastro_futuro_sem_banco.py:267, :318`
-- **aval nao confere: o censo por função deixa oito funções editáveis sob um contrato de sete sítios.** O item 2 da decisão lista três sítios em `celula.py` e quatro em `reconciliador.py`. A v3 lista quatro funções em cada arquivo. Na porta, `emitir_pedidos_recalculo` e `alvos_dos_pedidos_recalculo` recebem permissão de edição sem delimitação de qual sítio original abrange as duas. O brief precisa explicitar essa correspondência e o trecho autorizado. A implementação na wt fica [nao verificado]. `x_brief_c67.md:15–19` · `x_decisao_1840.md:25` · `CLAUDE.md:31`
-- **Os demais limites conferem.** A c67 preserva o veto de motor, fechamento, calendário e 09/2026 e incorpora o contrato da 1840. O aval mantém a candidata sem `!` de motor e manda encaminhar o feriado com célula prévia ao dono indicado, aproveitando a obra registrada se houver. O nome desse dono e o encaminhamento efetivo ficam [nao verificado]. As três adições de prova têm motivo expresso. REDs, verde ORM, consumo real, corrida e mutantes são trabalho devido do construtor [nao verificado]. `x_brief_c67.md:1–2, :5–12, :20–22` · `x_decisao_1840.md:26–33` · `app/docs/PROMPTS.md:3735, :3752` (x_aval) · `app/ponto/services/fechamento.py:39–45`
-
-### 3. PAREI C45
-
-O `C45-PAR-EM-FERIADO` aparece na **linha 3** do RELATO vivo com `RESPONDIDA por FOLHA-SEM-MOTOR-1112-0830` às 08:31 e às 14:38. PROXIMO e BACKLOG também registram o fechamento. `x_relato.txt:3` · `x_proximo.md:251` · `x_backlog.txt:2589` · `CLAUDE.md:174`
-
-### 4. MENOS-E-MAIS e ENTRADA-DE-OBRA
-
-Conferem no texto. O brief exige cura na origem, retirada antes de acréscimo e preferência pela solução sem código novo quando suficiente. A decisão prevê retirar a dependência do callback e reusar `EventoCelula`, JSON, catraca e auditoria estrita. A c67 é uma volta da obra registrada e veda obra, juiz ou lei nova. A execução fica [nao verificado]. `x_brief_c67.md:11, :22, :24–25` · `x_decisao_1840.md:29–33` · `x_backlog.txt:2589` · `CLAUDE.md:162–167, :220–225` · `app/docs/LEIS.md:138`
-
-_12176 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12179 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
