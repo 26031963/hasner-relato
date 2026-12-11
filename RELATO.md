@@ -1,3 +1,5 @@
+PAREI: censo-SAIDA-NOTURNA-NO-DIA-CERTO | espera Codex
+
 PAREI: censo-AVAL-CONFERIDO-NO-CENSO-0712-1345 | espera Codex
 
 PAREI: censo-ORACULO-E6-43-DEFEITOS | espera Codex -- RESPONDIDA por censo_c23 (23:46; 23:45 rc=0, brief_c23.md, CENSO fechado)
@@ -1780,6 +1782,14 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 08:01 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c44/r.rc (08:00 rc=0) -- c44 commit 2211459a7 na wt (2 bloqueios da c43, 5 RED, 5 mutantes, 166/166 locais); verif_c44 Codex com as 3 FAIL da inteira_c43 (horas_trabalhadas do feriado 09/11 = 4.0, regra 0) e inteira_c44 na pista em voo
 - 08:01 colhido TUDO-ANDA-VAGAS-1112-0800 confere/r.rc (08:01 rc=0) -- conferencia v1 VERMELHA (BACKLOG.md:1996): 2/4 vagas ocupadas (FOLHA c44, PAR p1), contrato_0740 ja aplicado (PAR, PAR+INTERVALO, TOLERANCIA depois), EC141 constroi depois de PAR+INTERVALO; texto corrigido em logs/avais/TUDO-ANDA-VAGAS-1112-0800/x_aval_corrigido.txt, reconferencia v2 em voo; escolha Codex segue em voo
 - 08:02 colhido LACO-PARA-SOZINHO-1112-0750 confere/r.rc (08:02 rc=0) -- reconferencia v3 VERMELHA (x_linha_corrigida.txt:1): recibo com prova da chamada real, veto 0120 a ampliar lei, L-117 ate 20/20 com corte literal; redacao exata do Codex guardada em logs/AVAIS-1112/linha_claude_md_v4_de_0750v3.txt; espera a v3 da 0745 para fundir
+- 08:04 colhido AVAL-DO-CHAT-VIRA-PERGUNTA-1112-0745 confere/r.rc (08:02 rc=0) -- v3 VERMELHA (x_linha_corrigida.txt:1: ordem/escopo pela ORDEM VIVA, obra sem construtor ate aplicar decisao, recibo com chamada real, veto de ampliar lei, L-117); v4 = redacao exata da 0750 v3 + pontos da 0745 v3 em logs/AVAIS-1112/linha_claude_md_v4.txt; reconferencia v4 lancada nas duas obras
+- 08:05 colhido ORACULO-E6-43-DEFEITOS decisao_0800/r.rc (08:03 rc=0) -- disparo LACO #2 decidido pelo Codex: REDUZIR escopo do selo (origem do piso por prova executavel no caminho do E6; AST so censo transitivo na fronteira declarada, NAO VARRE); c39 lancado com o brief literal em construtor_c39 sobre 1c221603e (vaga 4)
+- 08:05 colhido TUDO-ANDA-VAGAS-1112-0800 escolha/r.rc (08:03 rc=0) -- achado 8: vaga 3 = SAIDA-NOTURNA-NO-DIA-CERTO (wt-codex-saida-noturna-no-dia-certo-080503 sobre 983d7c874, construtor_c1 lancado; ATELA so serializa o pouso), vaga 4 = ORACULO (o brief de redesenho da escolha cede a decisao_0800 do LACO, mais nova e da propria obra); INTERVALO apos arvore verificada da PAR p1, TOLERANCIA apos PAR+INTERVALO, EC141 com 16 PA de lei e base do comboio, CADEIA presa ao B3 da ATELA
+- 08:06 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO verif_c44/r.rc (08:05 rc=0) -- bloqueia 1 (era 2; LACO nao dispara: mesmo arquivo test_folha_online_defasagem.py mas bloqueios cairam): fixture 6x1 herda trabalha_em_feriado=True, 3 falhas da inteira sao uma classe; c45 preparada em construtor_c45 (motor_calculo_v2 vedado sem !), sai quando a inteira_c44 terminar (nao editar arvore que a suite monta)
+- 08:06 colhido TUDO-ANDA-VAGAS-1112-0800 confere/r.rc (08:04 rc=0) -- v2 VERMELHA (x_aval_corrigido.txt:6: LEI-AKITA 9/PARADA/L-117 sem aplicacao, 27 sem vez, 16/12 na comp 12); adotada a redacao exata v2 do Codex; reconferencia v3 lancada
+- 08:07 colhido AVAL-DO-CHAT-VIRA-PERGUNTA-1112-0745 confere/r.rc (08:05 rc=0) -- v4 vermelha, 1 ponto: (b) encaixe tecnico pela ORDEM VIVA e dependencias de codigo; colhido LACO-PARA-SOZINHO-1112-0750 confere/r.rc (08:05 rc=0) -- v4 vermelha, 1 ponto: (a) laudos como subsidio de fato. Linha v5 = logs/AVAIS-1112/linha_claude_md_v5.txt; reconferencia v5 lancada 08:07 nas duas.
+- 08:07 correcao: FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c45 foi lancada 08:06 (a inteira_c44 roda na pista3 por sha, wt livre), nao 'quando a inteira_c44 terminar'.
+- 08:09 colhido TUDO-ANDA-VAGAS-1112-0800 confere/r.rc (08:08 rc=0) -- v3 vermelha com redacao exata; ADOTADA em logs/avais/TUDO-ANDA-VAGAS-1112-0800/x_aval_corrigido.txt com 2 divergencias corrigidas pela lei e registradas la: sessao nao escreve DESENHO (B3-SO-PELA-MAO-DELE-1911-0850); ORACULO segue a decisao_0800 do LACO (reduzir), nao o redesenho R1. Vagas: 3 SAIDA-NOTURNA (c1 em voo), 4 ORACULO (c39 em voo); INTERVALO depois da arvore verificada da PAR p1. Conferencia fechada.
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7078,6 +7088,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 08:08:48 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d79e745bcd (176 car., na trilha privada)
+
+**11/12 08:05:12 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:2c7306f5f9 (52 car., na trilha privada)
 
 **11/12 08:01:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:eac990854a (214 car., na trilha privada)
 
