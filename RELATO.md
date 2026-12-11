@@ -1,5 +1,6 @@
 PAREI: censo-ORACULO-E6-43-DEFEITOS | espera Codex -- RESPONDIDA por censo_c23 (23:46; 23:45 rc=0, brief_c23.md, CENSO fechado)
 
+PAREI: ! TOLERANCIA-SEM-LEITOR DIFF-PRE-CURA-529 | espera Ronald -- corte 529 (RESPOSTAS-COERENCIA-1.4, CORTES.md:529) manda 'diferenca > 0 = PAREI com numero'; diff_precura_c11b (01:47 rc=0): comp 11 sombra, 611 de 622 comparados, deriva ZERO em atraso/saida antecipada/HE/falta; UNICA diferenca turnos_abertos +7,00 (gravado 0 -> hoje 7) em 5 ativos da empresa 2 (pk 255=+3, 347/511/658/1045=+1); 11 fora do DIFF = desligados com demissao antes da janela 21/10-20/11 (filtro legitimo, fechamento.py:555-566). Opcoes: (a) +7 e deriva pre-cura do gravado, nao da tolerancia -> segue a cura; custo: os 7 periodos ficam sem causa nomeada ate a FOLHA-ONLINE regenerar; (b) antes da cura, sonda nomeia os 7 periodos e a causa; custo: ~1 volta Codex (~20 min) com a TOLERANCIA parada.
 PAREI: ! FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO GUARDA-09-OU-09-E-10 | espera Ronald -- aval FOLHA-EXPORTADA-1012-2340 diz "so a competencia em GUARDA_COMPETENCIA (09 e 10) nao recalcula"; o vivo diz SO 09: LEIS.md:158 (L-113 x DINHEIRO 2: "hoje 09 de 2026 -- a 10 saiu na GUARDA-10-B") e app/ponto/services/fechamento.py:39-45 (unica chave (9, 2026); a (10, 2026) saiu no b5d0d35a3). Pelo proprio aval: para e registra. Pergunta: a comp 10 (com TXT vigente) RECALCULA pela L-113 (vivo) ou volta a ser guardada (linha nova na GUARDA, corte seu)? -- RESPONDIDA por FOLHA-EXPORTADA-1012-0010 (00:10): so 09 guardada; 10 recalcula pela L-113 (vivo confere)
 PAREI: ! ORACULO-E6-43-DEFEITOS CONFERE-0105 | espera Ronald -- RESPONDIDA por CONFERE-RESPOSTAS-1112-0115 (01:05) -- confere_0105 (01:01; 01:01 rc=0, achado 5): 2-5 = defeitos da c24 ja no verif_c24 (trabalho do construtor); pergunta: (1) regra (d) no export: hoje classificar_export poe pendente em fora e o TXT sai dos demais com aviso; "a porta barra com a lista" = recusa o TXT inteiro da empresa?
 PAREI: ! INTERVALO-PRE-ASSINALADO-CONTRATO CONFERE-0105 | espera Ronald -- RESPONDIDA por CONFERE-RESPOSTAS-1112-0115 (01:05) -- confere_0105 (01:03; 01:01 rc=0, achado 13): perguntas: regra (d) no export; devido por pausa = intervalo_cadastrado (soma) ou pausas_do_dia (DNA)?; pausa com 1 ponta = nao batido?; DNA sem modo/zero declarado; pausa por duracao em turno noturno; c9 sem campo novo x PAR c35; pronto inclui bateria L-114 e suite?
@@ -1604,6 +1605,11 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 01:42 DESPACHO ORACULO-E6-43-DEFEITOS: verif_c25 -> Codex verificador (diff wt 80 KB, base a7bff1cf9)
 - 01:42 DESPACHO FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO: verif_c27b -> Codex verificador (diff wt 69 KB, base 591e2e6a3)
 - 01:42 DESPACHO TOLERANCIA-SEM-LEITOR: diff_precura_c11b -> Codex sonda na sombra (11 de 622 sem comparacao; +7 turnos_abertos emp 2 em 5 colabs; 529 dispara?)
+- 01:43 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c47/r.rc (01:42 rc=0): INSTRUCAO 4/10, bloqueios c44 3/6 (moot 2), RED 12, 12/12 locais; bateria Django nao rodou
+- 01:43 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: verif_c47 -> Codex verificador (diff wt, base 471db49bd; arquivos em comum com PAR c38 anexados)
+- 01:45 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 construtor_v8c/verde.rc (01:44 rc=2): censo=2 (1 falha: mutante aval-git-sem-candidato seguiu verde, verde.log:95), disjuntor=0
+- 01:45 DESPACHO AVAL-CONFERIDO-NO-CENSO-0712-1345: v8d -> opus construtor (troca o mutante, verde, commit v8c; B1 RED->cura->verde), ordem NUCLEO-B1-1112-0125
+- 01:47 colhido TOLERANCIA-SEM-LEITOR diff_precura_c11b/r.rc (01:47 rc=0) vermelho: +7,00 turnos_abertos emp 2 -> PAREI ! DIFF-PRE-CURA-529 no topo (corte 529 literal)
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -6902,6 +6908,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 01:48:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7e7d7388e9 (486 car., na trilha privada)
+
+**11/12 01:44:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e27ef88cf2 (557 car., na trilha privada)
 
 **11/12 01:30:33 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3beee6fdea (675 car., na trilha privada)
 
