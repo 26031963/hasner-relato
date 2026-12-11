@@ -6,7 +6,7 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 11/12/2026 10:48:34.** Transcript: `5cf47e5b-517f-4db3-8ad6-fe5716ed75e1.jsonl` (164.0 MB). Acoes na janela: **2025**.
+**Medido em 11/12/2026 10:54:31.** Transcript: `5cf47e5b-517f-4db3-8ad6-fe5716ed75e1.jsonl` (164.0 MB). Acoes na janela: **2017**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
@@ -2027,11 +2027,3 @@ porque comando do Code ja carregou nome real numa sonda._
 | 22:56:42 | Bash |  | `cd /home/ronald/saas-hasner; O=TOLERANCIA-SEM-LEITOR; cat logs/$O/construtor_c7/lanca.sh; ls logs/$O/construtor_c7/` |
 | 22:56:32 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/TOLERANCIA-SEM-LEITOR/verif_c7; cat $D/r.rc; tail -2 $D/wrapper.out; echo ==; cat $D/r.md \| head -120` |
 | 22:56:27 | Bash |  | `cd /home/ronald/saas-hasner; tail -5 /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/bznbdybth.output; echo ==; python3 bin/rc_sem_colher.py; echo rc=$?; date +%H:%M` |
-| 22:51:35 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
-| 22:51:29 | Bash |  | `cd /home/ronald/saas-hasner; for f in app/docs/RELATO.md logs/INTERVALO-PRE-ASSINALADO-CONTRATO/PROXIMO.md app/docs/BACKLOG.md; do python3 - "$f" <<'EOF' import sys; p=sys.argv[1]; s=open(p).read() for a,b in [('- 22:53 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c42','- 22:51 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c42'),('construtor_c43 lancado 22:53','construtor_c43 lancad ...` |
-| 22:51:22 | Bash |  | `cd /home/ronald/saas-hasner; O=INTERVALO-PRE-ASSINALADO-CONTRATO; D=logs/$O/construtor_c43; mkdir -p $D; W=/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509 cp logs/$O/construtor_c42/x_aval.txt $D/; cp logs/$O/construtor_c42/r_wt.md $D/x_r_c42.md; grep -F 'L-031 (complemento)' app/docs/LEIS.md > $D/x_leis_l031_complemento.md; wc -c $D/x_* cat > $D/q.md <<'EOF' PAPEL: construir. OBRA:  ...` |
-| 22:51:01 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/INTERVALO-PRE-ASSINALADO-CONTRATO; cat $D/construtor_c42/lanca.sh; ls $D/construtor_c42/; head -c 1500 $D/construtor_c42/q.md` |
-| 22:50:57 | Bash |  | `cd /home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509; L=/home/ronald/saas-hasner/logs/INTERVALO-PRE-ASSINALADO-CONTRATO/construtor_c42; mv app/r.md $L/r_wt.md; git diff app/docs/LEIS.md > $L/leis_wt_descartado.patch; tar czf $L/leis_wt_antes_checkout.tgz app/docs/LEIS.md; git checkout -- app/docs/LEIS.md; git add $(git status --porcelain \| awk '{print $2}') && git commit -q -F - <<'E ...` |
-| 22:50:32 | Bash |  | `cd /home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509; sed -n 1,80p app/r.md; echo == LEIS; git diff app/docs/LEIS.md \| head -40; echo == FECH; git diff app/ponto/services/fechamento.py \| head -60; echo == EXC; git diff app/ponto/motor_calculo_v2.py \| grep -n '^[+-].*\(== *10\\|30\\|_TOLER\\|exce\)' \| head -30` |
-| 22:50:27 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/INTERVALO-PRE-ASSINALADO-CONTRATO/construtor_c42; cat $D/r.rc; head -3 $D/r.md 2>/dev/null; ls /home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md 2>/dev/null; echo == PROXIMO; tail -4 logs/INTERVALO-PRE-ASSINALADO-CONTRATO/PROXIMO.md; echo == wt; cd /home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509 && git log --oneline -1 && git ...` |
-| 22:50:21 | Bash |  | `cd /home/ronald/saas-hasner; cat /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/b8x7xxult.output \| tail -15; echo ==; python3 bin/rc_sem_colher.py; echo rc=$?; date +%H:%M` |
