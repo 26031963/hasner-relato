@@ -1,7 +1,772 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 16:55** · publicado em **11/12/2026 16:54** (UTC-3)
+> Ultima resposta processada: **11/12/2026 17:02** · publicado em **11/12/2026 17:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 17:02 · sessao ffa6f9701524 · - · - · origem=Ronald (tmux)
+
+22. LOTE-VAZA-ENTRE-COLABS — MEDIR. [nao verificado] Faça a leitura de `DiaPago` versão motor de col922 na 10/2026 e compare `horas_trabalhadas` no dia 21/09, derivada em memória com os mesmos insumos em lote e solo. Delta confirma, igualdade exclui no recorte. `app/ponto/services/fechamento.py:814,828,1425`.
+23. FIO-E0-V4-E4-ESCRITORES — ACONTECE. A validação ainda grava a projeção junto com o ato, e a leitura ainda injeta o passivo da projeção. `app/chamados/services/validacao.py:176`, `app/chamados/models.py:4874`.
+24. RETRATO-POR-EVENTO — ACONTECE. A lavra segue agendada pelo vigia do TXT, com escritor único no comando. `app/config/crons.py:1687`, `app/folha/models.py:293`.
+25. PILHA-DA-BATIDA-RECALCULO-INLINE — ACONTECE. O registro agenda o callback que recalcula no próprio commit. Latência atual [nao verificado]. `app/ponto/registro_batida.py:228,261`, `app/ponto/services/fechamento.py:2194,2215`.
+26. IA-DOMINIO-POR-FERRAMENTA — ACONTECE. O portão usa a união das ações e encaminha a consulta sem escopo individual por ferramenta ou empresa. `app/core/ia_acoes.py:63,69`, `app/core/views_ia.py:920`.
+27. FECHAR3-SOBREVIVENTE-NO-RECONCILIAR — NAO-ACONTECE. O sobrevivente C8 é excluído do dedup. Premissa, trilha e gravação estão protegidas pelo bloco atômico. `app/chamados/models.py:679,711,724,805,815`.
+28. V-FASE-AS-OF-CUSTO — NAO-ACONTECE. “Falta” se refere a cobertura das lavras. O custo descrito é da varredura de leitura. `app/escala/services/fase_12x36.py:132`.
+29. DEGRAU-HE-100-CADASTRO — ACONTECE. O patamar é a constante 120, usada diretamente na divisão de minutos. `app/ponto/calculador/periodo.py:169,380`.
+30. GRADE-09-PAUTA — MEDIR. [nao verificado] O código prevê o ato próprio e tem porta geral. Em 10/11, confronte `Pauta.ancora_id/texto` e diferenças do fechamento pago/devido. Delta sem pauta confirma a lacuna análoga, pauta com ambos prova entrega análoga. O ato histórico segue indeterminado. `app/ponto/services/cartorio.py:211`, `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:197`.
+31. ISENTO-FLAG-ATEMPORAL — ACONTECE. A isenção atual entra na impressão dos dias históricos a partir da regra 4. `app/colaboradores/models.py:294`, `app/ponto/services/cartorio.py:576,1391`.
+32. GRADE-FOLGA-GERADOR — ACONTECE. O gerador calcula pelo vínculo gerador, cujo filtro de folga olha apenas o próprio vínculo. `app/ponto/portas/celula.py:1038`, `app/escala/models.py:1291`.
+33. P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO — ACONTECE. A confirmação aceita apenas a indicação booleana, com gestor exigido na view. `app/chamados/services/validacao.py:711,796`, `app/chamados/views.py:483`.
+34. BO-[nome]-DESTRAVA — NAO-ACONTECE. A tarefa aponta vínculo, plano ou agenda ao admin no caso de retenção indefinida que exige cadastro. `app/folha/portas_retencao.py:14,50`, `app/chamados/services/tarefa_do_dia.py:782,942`, `app/folha/tests/test_os6_fio_unico_sem_banco.py:244`.
+35. AVISO-ATIVO-SEM-VINCULO-NO-DIA — ACONTECE. O detector pula o dia sem vínculo e o alerta geral só consulta ativos sem escala alguma. `app/ponto/management/commands/detectar_ausencias.py:140`, `app/inteligencia/management/commands/gerar_alertas.py:113`.
+36. COL309-SETEMBRO — MEDIR. [nao verificado] Consulte `CelulaDia.escala_geradora/regenerada_em` e `LogAuditoria` da regeneração de col309 em 10/11. Vencida indica persistência análoga, válida exclui nesse recorte. O ato histórico segue indeterminado. `app/escala/models.py:1703,1729`, `app/ponto/portas/celula.py:431`.
+37. POSICAO-FALTAS-E-AUSENCIAS — ACONTECE quanto a reunir faltas apuradas e ausências tipadas. O espelho carrega coberturas separadas das faltas apuradas. A linha do tempo reúne tipos lançados em `Ausencia`. `app/ponto/services/espelho.py:369,588,594`, `app/ponto/services/dia_decidido.py:642`.
+38. CHAMADO-NASCE-EM-EXPORTADA — MEDIR. [nao verificado] Em 10/11, confronte dia do fato, `criado_em` e `modulo_origem` de `ChamadoColaborador` com TXT vigente no instante da emissão. Positivo identifica emissor, zero exclui no recorte. `app/chamados/models.py:59,80,1038`, `app/folha/export.py:693`.
+39. COL369-TRES-RESTANTES — MEDIR. [nao verificado] Comp. 10/2026 de col369, confronte `Batida.timestamp/tipo`, `DiaPago.horas_trabalhadas/horas_intra_indenizada`, `Ausencia.tipo` e vigência. Cada divergência confirma a respectiva pendência no recorte. `app/ponto/models.py:329,340`, `app/colaboradores/services/vinculo.py:696`.
+40. O236 — NAO-ACONTECE quanto à violação da L-033. O exportador exclui da retenção comprovadamente limitada à falta de pausa. A população e o hash de produção seguem [nao verificado]. `app/folha/export.py:1280,1299,1373,1430`.
+41. O121 — ACONTECE. A tela ainda pode ser barrada pela lavra, o ciclo só é escolhido na criação e omissão vira 12x36. `app/colaboradores/services/vinculo.py:330`, `app/ponto/portas/celula.py:244,332`, `app/escala/services/cadastro_tipo.py:154,181`.
+42. HE-OCORRENCIA-COMO-LINHA — ACONTECE. As ocorrências continuam no `MetricaSnapshot.detalhe`, enquanto a linha `DecisaoHE` registra a decisão por dia. `app/ponto/services/he_pendente_lavrado.py:241`, `app/ponto/models.py:1289,1321`.
+
+## 11/12 17:02 · sessao f736da445170 · - · - · origem=Ronald (tmux)
+
+```tsv
+id	veredito	prova	sonda_se_medir
+LOTE-1-PENDENTES	MEDIR	app/docs/BACKLOG.md:1448 registra o censo do item 1. Os demais permanecem [nao verificado].	10/2026: Batida × FechamentoMensal zero, Empresa.regime_trabalhista(emp3), Pauta.ancora_id(col650/935) e EscalaColaborador 12x36. Pendência encontrada reabre o item.
+LOTE-ATRASO-ADMITIDO	ACONTECE	app/chamados/services/validacao.py:1196 restringe o lote à classe A. O atraso admitido segue sem lote próprio com teto cadastrado e DIFF.	-
+O38	ACONTECE	app/chamados/services/validacao.py:914 diz ponto gravado após escolha bem-sucedida que resolve sem Batida em app/chamados/services/materializacao.py:1888.	-
+O43	ACONTECE	app/core/views.py:68 audita sucesso. A recusa de login só preenche o erro em app/core/views.py:72.	-
+O96	ACONTECE	app/ponto/motor_calculo_v2.py:550 usa o teto fixado em app/ponto/motor_calculo_v2.py:826, app/ponto/motor_calculo_v2.py:3172 e app/ponto/motor_calculo_v2.py:3806.	-
+O144	NAO-ACONTECE	app/relatorios/views.py:211 e app/relatorios/views.py:298 usam dias_da_ausencia com teto em hoje. app/relatorios/views.py:308 soma dias_empresa pelo catálogo.	-
+O147	MEDIR	app/folha/export.py:465 gera a 8069. O diferencial histórico dos três permanece [nao verificado].	10/11-2026: col418/414/438, compare 8069 de ExportacaoDominio.conteudo com o devido em leitura via FechamentoMensal. Delta confirma recorrência. Sem pago, inconclusivo.
+O157	ACONTECE	app/ferias/models.py:148 conta apenas tipo=falta. app/ferias/services.py:408 usa esse contador para calcular o direito.	-
+REGEN-EXPORTADA-SEM-EFEITO	MEDIR	app/ponto/portas/celula.py:244 abre a guarda por motivo. A pré-aprovação expirou em app/docs/BACKLOG.md:1697. Efeito por lote [nao verificado].	11/2026 entregue: CelulaDia após fim da geradora, com outro vínculo. Simule em memória. FM, DiaPago, TXT, Chamado e Pergunta iguais e só alvos mudam = elegível a novo aval.
+O269	ACONTECE	app/ponto/services/dia_pago.py:440 ainda define retratar_exportada e app/ponto/management/commands/lavrar_dias_pagos.py:125 ainda a chama.	-
+O270	ACONTECE	app/ponto/calculador/regras.py:862 mantém o gatilho acima de 360 minutos. app/ponto/motor_calculo_v2.py:3068 mantém a mesma barreira.	-
+O281	ACONTECE	app/ponto/motor_calculo_v2.py:3262 pula turno partido de um bloco. app/ponto/services/ausencia.py:1123 só invalida a projeção na decisão de ausência.	-
+O282	ACONTECE	app/ponto/services/fechamento.py:1385 mantém aprovação. Geofence compara o posto efetivo em app/ponto/services/geofence.py:258 e o atual em app/ponto/models.py:268.	-
+O314	MEDIR	app/ponto/services/fechamento.py:1137 soma a falta e app/ponto/services/fechamento.py:1291 filtra o previsto. Interseção na frota [nao verificado].	10/2026, FechamentoMensal.horas_falta>0: cruze Ausencia aprovada e falta diária com CelulaDia.ata e previsto do dia. Previsto reduzido e falta>0 no mesmo dia reabre.
+ESCREVER-CORTA-PAUTA-EM-SILENCIO	ACONTECE	app/pautas/services.py:208 grava texto[:500] e retorna a pauta sem informar truncamento.	-
+COL30-FORA-DOS-TRES-CONJUNTOS-DA-FOLHA	MEDIR	app/folha/export.py:890 define o universo da classificação. A inclusão atual de col30 permanece [nao verificado].	10/2026 emp4, col30: FechamentoMensal e vínculo na janela. Compare TXT/retidos/fora nas prévias lida e gravada. Ausência das três com elegibilidade reabre.
+ABRANGENCIA-DOS-QUATRO-INSTRUMENTOS-SEM-PDF	MEDIR	app/core/models.py:43 cadastra o registro e app/core/models.py:150 cadastra a praça. Os quatro PDFs permanecem [nao verificado].	10/11-2026: Sindicato.cct_registro_mte/vigência e AplicacaoConvencao.praca/ativo dos quatro. Cadastro faltante mantém aberto. Cadastro completo exige confronto com os PDFs.
+PERCENTUAL-DO-NOTURNO-SEM-LEITOR	ACONTECE	app/core/regua_cct.py:73 declara adicional_noturno_pct sem efeito. O motor em app/ponto/motor_calculo_v2.py:3928 não recebe o percentual.	-
+RUBRICA-DE-PRONTIDAO-INEXISTENTE	ACONTECE	O cadastro da CCT em app/core/models.py:45 e os eventos de exportação em app/folha/models.py:13 não oferecem a prontidão de intervalo.	-
+FURO-APURADO-FALSE-EM-VEZ-DE-NONE	ACONTECE	app/ponto/services/fechamento.py:1450 envia a lista filtrada. app/ponto/services/dia_pago.py:378 grava False para dia fora dela.	-
+ORIGEM-DISPUTA-S84-RETRO	ACONTECE	app/chamados/services/materializacao.py:1704 grava disputa_s84_retro, ausente das opções de app/ponto/models.py:16.	-
+```
+
+## 11/12 17:02 · sessao a47998b85416 · - · - · origem=Ronald (tmux)
+
+Auditoria dos IDs 1–21 em ordem, com leitura estática da cópia.
+
+```tsv
+id	veredito	prova	sonda_se_medir
+C6-TETO-MARCO-PENDENTE	ACONTECE	app/chamados/juizes.py:1670 e app/chamados/services/relavra_via.py:246: veredito do dia pode derrubar carimbo enquanto o marco segue pendente.	-
+PASSIVO-VALIDADO-K6	NAO-ACONTECE	app/chamados/services/passivo_validado.py:144 chama K6; app/folha/export.py:696 exclui TXT revogado.	-
+E1-PERGUNTA-AO-DP-CONTADOR	MEDIR	app/docs/GRADE-MESTRA.md:49 registra a pendencia. Respostas atuais [nao verificado].	10/11-2026: Pauta.texto/pai_id do DP por C17,C16,C06; 3 respostas escritas fecham, faltantes seguem; respostas externas [nao verificado].
+BACKFILL-UNICO	ACONTECE	app/ponto/services/cartorio.py:574 conserva foto a espera do backfill; app/ponto/portas/regen_exportada.py:186 corrige um colab por ato.	-
+O-DIA-PAGO	NAO-ACONTECE	app/ponto/services/fechamento.py:1425 lavra DiaPago junto do mensal; app/ponto/services/espelho.py:829 e app/colaboradores/services/calendario.py:423 leem o lavrado.	-
+L111-ORFAOS-DO-MOTOR	ACONTECE	app/ponto/motor_calculo_v2.py:355 conserva HE100 normal sem leitor de producao; app/ponto/calculador/regras.py:425 ja usa a outra funcao.	-
+O129	NAO-ACONTECE	app/docs/BACKLOG.md:1389 diz que a obra so declara efeitos. 'dinheiro' aparece na negacao; app/core/configuracao_efeito.py:240 mostra o contrato de declaracao.	-
+O117	ACONTECE	app/escala/utils.py:2475 ainda desconta a pausa do template; app/escala/tests/test_leitor_celula_minutos_pela_autoridade.py:43 fixa 480 min.	-
+O105	ACONTECE	app/folha/export.py:844 deriva faltas ao gerar o TXT; :836 usa o mensal para os outros eventos.	-
+O92	ACONTECE	app/ponto/calculador/alimentacao.py:604 e app/folha/porta_export.py:599 seguem sem escalas=; app/escala/utils.py:2340 consulta por dia.	-
+O136	ACONTECE	app/ponto/motor_calculo_v2.py:3961 usa o juiz so para vetar rotulo partido; :3994 despacha os demais pelo rotulo.	-
+DOSSIES-DAS-CELULAS	NAO-ACONTECE	app/core/juizes.py:405,:442,:489,:729,:1301,:1383: listas dos cinco grupos estruturais vazias; a dieta era editorial.	-
+O177	NAO-ACONTECE	app/ponto/juiz_batida.py:162 soma pausas cadastradas e :377–385 soma pausas batidas.	-
+O178	ACONTECE	app/ponto/services/pautas_dos_discordantes.py:205 endereca ao DP sem responsavel nominal nem prazo; app/pautas/services.py:176 permite prazo nulo.	-
+O179	MEDIR	app/ponto/models.py:415,:435. Horas zeradas e causa atuais [nao verificado].	10/2026: FechamentoMensal previsto>0,trabalhadas=0 e Batida.timestamp apuravel de col366/948/30; par fechado perdido=estrutura, sem par=batida, zero casos fecha.
+O180	MEDIR	app/ponto/portas/celula.py:303 corrige sob condicoes. Estoque e entrega ao DP [nao verificado].	10/11-2026: CelulaDia.data>escala_geradora.data_fim e trabalha=True; cruzar Pauta por dia/colab; sem pauta segue ao DP, zero pendencias fecha.
+O229	ACONTECE	app/ponto/services/espelho.py:1299 ainda filtra so chegada no resumo de pontas acima do teto; demais baldes [nao verificado].	-
+O216	MEDIR	app/ponto/turnos.py:1864. Nova contagem [nao verificado].	10/11-2026: Batida.timestamp e CelulaDia.ata/veredito sem par; recontar com turnos_do_colab vs TXT vigente; delta reabre, zero encerra analogo.
+ESPELHO-VERDADE-REMEDIDO	NAO-ACONTECE	app/core/espelho_verdade.py:116,:140,:182,:186 registra as quatro provas remontadas; :180,:188,:190 contem termometro posterior.	-
+FERIADO-DIA-CHAVE	ACONTECE	app/ponto/calculador/alimentacao.py:610 e app/ponto/calculador/regras.py:414 ainda divergem no predicado da 10. App/ponto/services/fechamento.py:1484 partilha a particao da 11 em diante.	-
+RETIFICACAO-DA-10-8069-PRIMEIRO	MEDIR	app/folha/models.py:86 e app/folha/export.py:462–466. Retificacao efetiva [nao verificado].	10/2026: ExportacaoDominio.conteudo vigente, 8069 e depois 0243 por colab vs regra aprovada; delta mantem pendencia, igualdade fecha.
+```
+
+## 11/12 17:01 · sessao 984a35d1ab08 · - · - · origem=Ronald (tmux)
+
+```tsv
+id	veredito	prova	sonda_se_medir
+FALTA-EM-FOLGA-VIRA-NUNCA-BATEU	ACONTECE	app/escala/utils.py:1332 mantém folga. app/ponto/services/cartorio.py:1513 ainda grava nunca_bateu antes do horizonte 11/2026 (:306).	-
+HE100-SEM-PREVISTO-SOZINHA	NAO-ACONTECE	app/ponto/motor_calculo_v2.py:1620 e :1655 bloqueiam e publicam pendência sob janela. Folga em feriado elegível segue exceção expressa em :1651.	-
+ESMERIL-EXIGE-MEMOS-NO-TRY	ACONTECE	app/ponto/services/esmeril_espelho.py:174 exige memos dentro do try. A exceção cai em :178 e a assinatura perde A1/A6.	-
+H12H06-SEPARA-E-CRONTAB	MEDIR	app/ponto/services/ausencia.py:340 e app/ponto/management/commands/rederivar_minutos_h06_comp11.py:196 entregam a porta. O apply em produção é [nao verificado].	11/2026, ponto_ausencia.minutos nos IDs da LISTA, com identidade/status iguais: todos no alvo encerra, divergente confirma passivo, identidade alterada exige conferir.
+SOMBRA-NAO-CABE-ANTES-DO-VIZINHO	ACONTECE	app/config/crons_duracao.json:78 traz 5.188 s (87 min). app/config/crons.py:219 e :266 deixam 78 min. A exceção do install está em app/core/management/commands/crons.py:95.	-
+ODOMETRO-DE-REGRAS	NAO-ACONTECE	app/docs/BACKLOG.md:962 usa dinheiro como predicado textual das regras internas do CLAUDE.md.	-
+ADR-0003-CELULA-TRES-NATUREZAS	NAO-ACONTECE	app/docs/ADR/0003-celula-tres-naturezas.md:18 documenta as naturezas. A foto exportada fica no gravado (:31) e o selo é obra futura (:125).	-
+CONTENCAO-QUE-MORDE-V2	NAO-ACONTECE	app/docs/BACKLOG.md:1023 cita .txt como extensão do contrato dos agentes.	-
+CODS-ORFAO14H-SEM-GATILHO	NAO-ACONTECE	app/config/crons.py:367 aciona prazo e app/ponto/services/vigia_de_hora.py:173 e :183 rejulgam. O nome residual do teste está em app/ponto/tests/test_cods_do_ato.py:83.	-
+CODEX-LICOES	NAO-ACONTECE	app/docs/BACKLOG.md:1113 cita tokens de avaliação do Codex e .txt do contrato de instrumentação.	-
+CODEX-RETORNO-0511	NAO-ACONTECE	app/docs/BACKLOG.md:1204 mede tokens e uso dos agentes por semana.	-
+GATE-EXPORT-10	MEDIR	app/folha/views.py:136 exige o gate. app/folha/porta_export.py:723 inclui HE quando a trava está ativa. A liberação atual da 10 é [nao verificado].	10/2026, emp2–4: ExportacaoDominio vigente e último MetricaSnapshot da porta. Vigente encerra, sem TXT e HE em detalhe.he_pendente_trava_dias confirma trava, sem carimbo é inconclusivo.
+FILA-FORA-DO-BLOCO-QUE-O-HOOK-LE	NAO-ACONTECE	app/docs/BACKLOG.md:1247 cita GATE-EXPORT-10 para exemplificar linha da fila. bin/gerar_backlog.py:119 delimita a preservação do próprio BACKLOG.	-
+~~PROVA-DOMINIO~~	NAO-ACONTECE	app/docs/BACKLOG.md:1268 registra comparativo histórico avulso cortado, sem efeito na folha.	-
+SUITE-DO-NUCLEO-ENTRA-NA-REGUA	ACONTECE	bin/regua.sh:23 e bin/pre-push.sh:186 rodam o core, deixando de fora a autenticação do núcleo coberta em mensageria/nucleo/tests/test_api_perguntar.py:50.	-
+O237	ACONTECE	bin/r5_idempotencia_frota.sh:16 e bin/diff_janela_he_total.sh:30 ainda montam os próprios containers da sombra.	-
+O242	ACONTECE	bin/encadeado.sh:37 usa raiz fixa. bin/tests/test_furo_encadeado_ao_cartorio.sh:18 remove os carimbos no diretório onde o teste roda.	-
+O212	ACONTECE	bin/sombra_incremental.sh:33 copia quatro tabelas. A FK de app/escala/models.py:1703 ainda aponta para vínculo fora da lista de cópia.	-
+O42	NAO-ACONTECE	bin/fabricante_alvo.py:105 e :135 usam o vigia e subtraem após a união. bin/pre-push.sh:186 usa env-file para senha.	-
+O64	NAO-ACONTECE	app/folha/export.py:1439 ignora o contador inconsistencias na retenção. Dinheiro casou pelo contexto do apply.	-
+O75	ACONTECE	app/ponto/management/commands/diff_reclassificar_partido.py:90 tem dez campos. app/ponto/management/commands/aplicar_09_corte_b.py:71 inclui HE100 noturna e DSR omitidos.	-
+O79	ACONTECE	app/ponto/services/espelho.py:1325 publica como falta a fonte usada como furo em :369. app/relatorios/cartao_pela_celula.py:381 só sobrescreve com totais.	-
+O132	NAO-ACONTECE	app/docs/BACKLOG.md:1569 trata agendamento do cron no host. bin/crons_duracao.py:43 e :50 operam em horários/durações.	-
+O165	NAO-ACONTECE	app/docs/PROMPTS.md:860 registra 31 independentes e 8 dependentes dos 2 de auth. O pouso posterior está em app/docs/RELATO-ARQUIVO.md:34117.	-
+O187	NAO-ACONTECE	bin/gerar_mapa_juizes.py:38 gera mapa documental. Fechamento é família catalogada em :18.	-
+O196	ACONTECE	app/ponto/management/commands/recalcular_fechamento.py:57 fotografa só o mensal. app/ponto/services/fechamento.py:1425 também lavra DiaPago.	-
+```
+
+## 11/12 17:00 · sessao 6a6c69d72d37 · - · - · origem=Ronald (tmux)
+
+```tsv
+id	veredito	prova	sonda_se_medir
+CENSO-PRATICA-DECLARADA-X-LEI-E-CCT	MEDIR	app/core/regua_cct.py:182; app/ponto/models.py:416. Diferença paga/devida [nao verificado].	10/2026: comparar CelulaDia.ata, FechamentoMensal.horas_noturnas e motor pela regra do grupo. Devido maior confirma diferença; igualdade afasta no recorte.
+BREAKER-COSMETICO-DISPARA-SEM-CONTADOR	NAO-ACONTECE	app/core/service_class.py:70. HE veio do contexto do achado. A contagem pedida é de 503 em rotas cosméticas.	-
+CODEX-BANCO-DIRETO	ACONTECE	bin/codex_pergunta.sh:877 delega a sonda ao Code e :883 raspa; bin/sonda_leitura.sh:42 usa o papel leitor comum. Falta a via direta dedicada.	-
+HJ-INGESTAO-0511	MEDIR	app/chamados/services/tarefa_do_dia.py:1226. Unidades e conferência dos 56 relatos [nao verificado].	11/2026: Colaborador.id + CelulaDia.data dos HJ pseudonimizados; conferir tarefa_do_dia. Correspondência única fecha unidade, falta ou ambiguidade deixa pendente.
+ESPURIA-E-O-QUE-E	MEDIR	app/ponto/services/cartorio.py:813 mede razões lavradas; app/ponto/views.py:175 oferece decisão HE. Resíduo atual [nao verificado].	11/2026: CelulaDia.ata (n_orfas, razoes_orfas, lampadas) e DecisaoHE vigentes; contar dias por classe. Resíduo sem decisão mantém aberto, zero encerra o censo.
+DEPLOY-RESPAWN-SEM-PORTAO	ACONTECE	app/gunicorn.conf.py:21 mantém timeout; :36 desliga só reciclagem por contagem. bin/deploy.sh:308 confirma que worker novo importa a árvore viva.	-
+AUDITORIA-TRAVAS-POS-RESET-PADRAO-NA	NAO-ACONTECE	bin/tests/test_lei_akita.sh:152 e :350. Selo classifica paths de commits; txt é a extensão do aval de auditoria.	-
+ACHADO-POR-CASA-TOKEN-EM-PROSA	NAO-ACONTECE	bin/achado_por.py:30 e :66. Token é literal no texto do commit; a regra cobra trailer de atribuição.	-
+AUDITORIA-0911	MEDIR	app/chamados/models.py:2938 e app/chamados/services/materializacao.py:603. Contagens e dossiês atuais [nao verificado].	10/11 de 2026: PerguntaDisputa.data_evento,motivo,via_resolucao + CelulaDia.ata + Ausencia.status. Contar por causa, incluindo col39/94/50; positivo mantém a classe, zero encerra.
+CAL-RODAPE-E-PDF-SEM-CERTIDAO	ACONTECE	app/colaboradores/services/calendario.py:928 conta o rodapé; app/relatorios/furos_pdf.py:11 e :56 deixam sem_certidao na cor padrão.	-
+AVISO-ENTRADA-ANTECIPADA	NAO-ACONTECE	app/docs/BACKLOG.md:1273 e app/api/views.py:813. “Faltam” é tempo até a entrada; o pedido só muda a mensagem da resposta.	-
+AVISO-ESPURIA-JANELA (desenho)	NAO-ACONTECE	app/docs/BACKLOG.md:1274 e app/api/views.py:813. “Folha” identifica quem aprova o desenho do aviso no app.	-
+```
+
+## 11/12 17:00 · sessao 06ae01f247e4 · - · - · origem=Ronald (tmux)
+
+```tsv
+id	veredito	prova	sonda_se_medir
+PORTAO-FATURAMENTO-RESTO	ACONTECE	bin/gerar_estado.py:420 publica os dois placares, sem o N/15 e a sequência exigidos em app/docs/LEIS.md:141.	-
+O285	ACONTECE	bin/simular_folha.sh:73 força recálculo na sombra. app/folha/management/commands/simular_folha.py:123 grava e :130 oferece leitura.	-
+O293	ACONTECE	app/folha/porta_export.py:798 separa as falhas. :817 grava a soma e :819 monta detalhe sem as duas parcelas.	-
+O294	MEDIR	[nao verificado] app/folha/models.py:75 e app/folha/services/vigia_txt.py:253 dão a comparação, sem atribuir o episódio histórico.	11/2026 emp4: ExportacaoDominio.conteudo vigente × TXT do FechamentoMensal. 0270→0243 confirma recidiva, igual limpa o recorte, sem exportação é inconclusivo.
+O299	NAO-ACONTECE	bin/gerar_backlog_topo.py:31 rotula obras. “Dinheiro” está na nota de escopo em app/docs/BACKLOG.md:1770.	-
+O301	NAO-ACONTECE	app/ponto/tests/test_o280_bateria_da_lei.py:1114 guarda IDs de testes. “Dinheiro” está na nota de escopo em app/docs/BACKLOG.md:1772.	-
+O302	NAO-ACONTECE	bin/suite.sh:895 executa testes. “Dinheiro” está na nota de escopo em app/docs/BACKLOG.md:1773.	-
+O303	NAO-ACONTECE	app/ponto/motor_calculo_v2.py:3062, :3204 e :3526 carimbam períodos fechados. “Segurança” é o invariante para o selo de testes em app/docs/BACKLOG.md:1774.	-
+CITACAO-POR-LINHA-DERIVA	NAO-ACONTECE	app/docs/BACKLOG.md:1793 cita “fechamento” como trecho do código localizado por referência antiga. A obra trata de citações.	-
+TRAVA-FILA1-STRING-E-TRUTHY	NAO-ACONTECE	bin/gerar_avais.py:60 ordena avais. “Export” é o ID de exemplo e “falta” refere-se à guarda da fila em app/docs/BACKLOG.md:1811.	-
+CELULA-DE-ESTADO-TEM-FORMA	NAO-ACONTECE	bin/hook_stop_fila1.py:427 lê a forma do backlog. “Fechamento” é estado da obra e “falta” é a guarda de formato em app/docs/BACKLOG.md:1812.	-
+REVERSAO-DA-10-NAO-COBRE-O-CARIMBO-DO-ESPELHO	ACONTECE	bin/snapshot_relavratura_10_2026.py:31 e bin/restore_relavratura_10_2026.py:81 usam lista fixa, omitindo os carimbos de app/ponto/services/fechamento.py:1411.	-
+APLICACAO-ATIVA-EM-EMPRESA-SEM-CCT	MEDIR	[nao verificado] app/core/services/aplicacao_convencao.py:120 admite criar ativo. app/core/regua_cct.py:363 ignora aplicação de empresa fora do regime CCT.	11/2026: core_aplicacaoconvencao ativo, empresa.regime_trabalhista≠cct e convenção vigente em novembro. >0 confirma cadastro ativo ignorado, 0 limpa o recorte.
+```
+
+## 11/12 16:58 · sessao e823c764a224 · INVENTARIO-PELA-REGRA · leitura · origem=Code
+
+RESUMO: achado 16 | proximo: rodar sondas de 10 e 11 | onde: bin/codex_pergunta.sh:10
+
+```tsv
+id	numero	fonte	veredito	prova
+JUIZ-DE-DONO-DO-DIA	394 dias-colab em 787 perguntas vivas no censo publicado. Colabs distintos sem dono publicado em 10/11 [nao verificado]	RELATO + sonda	PENDENTE-SONDA	app/docs/RELATO-ARQUIVO.md:49373, app/docs/BACKLOG.md:1231, app/escala/services/cadastro_realidade.py:1245
+O54	4 dias-colab atribuídos na competência 11. Outra triagem nomeia 2 colabs em 2 dias de novembro civil. União, resíduo da frota e delta atribuível no TXT [nao verificado]	RELATO + sonda	PENDENTE-SONDA	app/docs/RELATO.md:696,1612, app/core/espelho_verdade.py:76, app/folha/porta_export.py:26
+PRE-MAPA-E4D	25 campos, 1.697 leitores detectados, 1.588 descobertos, 48 perguntas e 25 portas. Zero alteração de produção pelo instrumento. Execução histórica rc=0 e zero erro de parse. Reprodução nesta cópia [nao verificado]	RELATO + BACKLOG	SAIDA-SIMPLES	app/docs/RELATO-ARQUIVO.md:48490,48491,48493,48494,48495,48518,48519, app/docs/BACKLOG.md:2556
+JV1-MERGE-FILA	7/7 empresas no corte 21 na medição registrada. Efeito do resíduo dos cortes 2/28 em colabs, dias e rubricas de 10/11 [nao verificado]	código + sonda	PENDENTE-SONDA	app/ponto/services/fechamento.py:793,803,815,854, app/docs/BACKLOG.md:2774
+FIO-E0-V4-E3-LEITORES	232 dias-colab no universo histórico. BACKLOG registra absorção por 90f3fa66b. Colabs distintos e dias na divergência atual [nao verificado]	BACKLOG + sonda	PENDENTE-SONDA	app/docs/BACKLOG.md:2542,2553, app/docs/RELATO-ARQUIVO.md:46560, app/chamados/services/tarefa_do_dia.py:876
+SILENCIO-VENCIDO-VOLTA	12 chamados vencidos no censo inicial, 11 em outra medição da coorte. Identidade das coortes, colabs distintos e dias em 10/11 [nao verificado]	BACKLOG + RELATO + sonda	PENDENTE-SONDA	app/docs/BACKLOG.md:915, app/docs/RELATO-ARQUIVO.md:46533, app/chamados/services/painel.py:190,328, app/chamados/services/verbos.py:51
+O10	16 lançamentos, 12 aprovados e 33,22 h na 0200 na prévia histórica. Em 11 há 12 registros-dia classificados como ausência por troca aprovada. Colabs distintos e erro atribuível no TXT de 10/11 [nao verificado]	RELATO + sonda	PENDENTE-SONDA	app/docs/RELATO-ARQUIVO.md:16325,19789,46683, app/ponto/portas/celula.py:819, app/folha/export.py:224,310
+O58	1.709 espelhos livres sem hash no censo histórico. Total sem hash 1.716/1.720, contando 7 emitidos por competência. Colabs distintos e dias de emissões livres em 10/11 [nao verificado]	RELATÓRIOS-PLANO + sonda	PENDENTE-SONDA	app/docs/RELATORIOS-PLANO.md:464, app/relatorios/models.py:49, app/relatorios/services.py:112
+O243	5/7 famílias com censo declarado. Faltam ausência/férias e folha/export. Placar estrutural publicado 19/20. Zero impacto direto na folha pelo censo. Top 30 por duração e certidões de equivalência [nao verificado]	censo da cópia + RELATO	SAIDA-SIMPLES	bin/esmeril_familias.py:3,35,55, app/docs/RELATO.md:1060, app/docs/BACKLOG.md:1658
+INTERVALO-DECLARADO	84 colabs, 132 dias e 131,4 h de intra indenizada na competência 10. Efeito exato de cada aprovação e erro no TXT [nao verificado]	CORTES + BACKLOG	OBRA	app/docs/CORTES.md:424, app/docs/BACKLOG.md:1688, app/chamados/services/validacao.py:811
+INTERMITENTE-K-FORA-DO-DNA	A largura tem 2, 4 ou 6 marcos. Colabs e dias históricos que mudam de largura quando o template ganha ou perde uma pausa [nao verificado]	código + sonda	PENDENTE-SONDA	app/escala/utils.py:1441,1483,1519, app/docs/BACKLOG.md:1712
+O277	Intermitente em 10 então aberta: 3 colabs, 3 dias e 35,64 h de dobra. O histórico documenta 24,60 h pagas a 2 colabs em competência exportada. SDF e conciliação por rubrica com o TXT de 10/11 [nao verificado]	RELATO + sonda	PENDENTE-SONDA	app/docs/RELATO-ARQUIVO.md:902,904,45028, app/docs/BACKLOG.md:1747,2489, app/docs/CORTES.md:624
+JANELA-DO-NOTURNO-CRAVADA	Janela fixa de 22h a 05h. Os 3.057 dias publicados misturam posição da pausa e regra noturna. Colabs, dias e delta isolado da rubrica 0025 [nao verificado]	código + RELATO + sonda	PENDENTE-SONDA	app/ponto/motor_calculo_v2.py:99,1089, app/core/models.py:72, app/docs/BACKLOG.md:1832, app/docs/RELATO.md:58
+TOLERANCIA-SEM-LEITOR	Fixture semanal de 0 para 15 min de HE. Colabs, dias e delta de atraso e HE na frota de 10/11 [nao verificado]	RELATO + sonda	PENDENTE-SONDA	app/core/models.py:59, app/core/regua_cct.py:72, app/ponto/motor_calculo_v2.py:2259,3464, app/docs/RELATO.md:1157,1158,1165
+ESMERIL-SEM-BORDA	10 sítios no inventário de janelas. Colabs e dias efetivamente perdidos ou duplicados em 10/11 [nao verificado]	RELATO + sonda	PENDENTE-SONDA	app/docs/RELATO-ARQUIVO.md:47581, app/ponto/turnos.py:2931, app/ponto/services/dia_do_colab.py:57, app/ponto/services/abriu_nao_bateu.py:165
+ESMERIL-SEM-DIAS-PREVISTOS	2 colabs e 9 dias excedentes na amostra histórica da competência 08. Frota e eventual efeito no TXT de 10/11 [nao verificado]	RELATO + sonda	PENDENTE-SONDA	app/docs/RELATO-ARQUIVO.md:47572,47586, app/ponto/services/fechamento.py:1291,1329, app/docs/BACKLOG.md:2270
+```
+
+As sondas usam a janela de apuração de cada empresa e contam pares `(colab, dia)`. `10+11` deduplica os colaboradores entre competências. No cruzamento com o TXT, a rubrica é mensal. O delta mensal e a atribuição a um dia precisam de provas próprias. Execução das sondas [nao verificado]. `app/ponto/janelas.py:22,66`, `app/folha/export.py:224,310,661`, `bin/codex_pergunta.sh:21`, `bin/sonda_leitura.sh:235`.
+
+```python
+# JUIZ-DE-DONO-DO-DIA
+# app/chamados/models.py:4058, app/chamados/juizes.py:971,
+# app/escala/services/cadastro_realidade.py:1245
+from django.utils import timezone
+from chamados.juizes import pergunta_viva
+from chamados.models import PerguntaDisputa as P
+from colaboradores.models import Empresa
+from escala.services.cadastro_realidade import dias_na_lista, lista
+from ponto.janelas import janela_fechamento
+
+agora = timezone.now()
+donos = dias_na_lista(lista(agora=agora, falha_da_c5_sobe=True))
+total = set()
+for mes in (10, 11):
+    sem_dono = set()
+    for empresa in Empresa.objects.only("dia_inicio_competencia"):
+        janela = janela_fechamento(mes, 2026, empresa)
+        perguntas = P.objects.filter(
+            P.q_vivas(), colaborador__empresa=empresa, data_evento__range=janela,
+            conversa=False, via_resolucao__in=(P.VIA_ADESAO, P.VIA_CADASTRO_FOLGA),
+        ).select_related("colaborador__empresa", "disputa", "chamado_destino", "celula")
+        for p in perguntas:
+            if pergunta_viva(p, agora=agora):
+                chave = p.colaborador_id, p.data_evento
+                if donos.get((chave[0], str(chave[1]))) not in ("CADASTRO", "BATIDA", "ESTRUTURA"):
+                    sem_dono.add(chave)
+    total |= sem_dono
+    print(mes, "sem_dono_na_lista", len({c for c, _ in sem_dono}), len(sem_dono))
+print("10+11", len({c for c, _ in total}), len(total))
+```
+
+```python
+# O54
+# Triagem da E3: divergência estrutural no E6 também vista no espelho x DiaPago.
+# A identidade causal O54 continua [nao verificado] sem a triagem da geometria.
+# app/ponto/management/commands/e6_oraculo.py:328,365,378
+# app/folha/porta_export.py:113, app/folha/export.py:310,795,1100
+from collections import Counter
+from django.utils import timezone
+from colaboradores.models import Empresa
+from folha.export import (
+    _rubricas_map, agregar_export_dominio, competencia_entregue, montar_linhas_export,
+)
+from folha.porta_export import dias_fora_do_dia_pago
+from ponto.janelas import janela_fechamento
+from ponto.management.commands.e6_oraculo import (
+    InsumosDoDono, diferenca_e_a_janela_declarada, minutos_do_espelho,
+)
+from ponto.models import FechamentoMensal
+from ponto.services.espelho import espelho_do_colab
+
+agora = timezone.now()
+hoje = timezone.localtime(agora).date()
+total = set()
+for mes in (10, 11):
+    pares, sem_txt = set(), set()
+    soma = Counter()
+    for empresa in Empresa.objects.filter(ativa=True):
+        ini, fim = janela_fechamento(mes, 2026, empresa)
+        candidatos = {}
+        fechamentos = FechamentoMensal.objects.filter(
+            colaborador__empresa=empresa, mes=mes, ano=2026,
+        ).select_related("colaborador__empresa")
+        for f in fechamentos.iterator():
+            c = f.colaborador
+            esp = espelho_do_colab(c, hoje, ini, fim, agora=agora)
+            ins = InsumosDoDono(c, ini, fim, hoje, espelho=esp, agora=agora)
+            divergencias, motivo = dias_fora_do_dia_pago(c, mes, 2026, ini, fim)
+            if motivo:
+                continue
+            lavrado = {r["dia"] for r in divergencias}
+            for dia in esp["dias"]:
+                d = dia["data"]
+                chave = str(d)[:10]
+                if chave not in lavrado or dia.get("isencao") or dia.get("ausencia") is not None:
+                    continue
+                minutos, _ = minutos_do_espelho(dia)
+                if minutos is None:
+                    continue
+                delta = ins.oraculo.minutos.get(chave, 0) - minutos
+                if abs(delta) > 10 and not diferenca_e_a_janela_declarada(delta, dia):
+                    if ins.dono(d) == "ESTRUTURA":
+                        pares.add((c.pk, d))
+                        candidatos[c.pk] = (c.codigo_dominio or "").strip().zfill(10)
+        if not candidatos:
+            continue
+        vigente = competencia_entregue(empresa.pk, mes, 2026, registro=True)
+        if not vigente or (not vigente.conteudo and vigente.total_linhas):
+            sem_txt.update(candidatos)
+            continue
+        antes = agregar_export_dominio(vigente.conteudo.splitlines())
+        depois = agregar_export_dominio(montar_linhas_export(empresa, mes, 2026)[0])
+        codigos = {r.codigo_fopag.zfill(4) for r in _rubricas_map(empresa).values()
+                   if r.tipo == "horas"}
+        for mat in set(candidatos.values()) - {"0000000000"}:
+            for rubrica in codigos:
+                soma[rubrica] += depois.get(mat, {}).get(rubrica, 0) - antes.get(mat, {}).get(rubrica, 0)
+    total |= pares
+    print(mes, "candidatos", len({c for c, _ in pares}), len(pares), "sem_txt", len(sem_txt),
+          "gravado_atual_menos_txt_h", {k: v / 100 for k, v in soma.items() if v})
+print("10+11", len({c for c, _ in total}), len(total))
+```
+
+```python
+# JV1-MERGE-FILA
+# app/ponto/services/fechamento.py:627,647,804,815,859
+# app/ponto/services/espelho.py:52, app/folha/export.py:419
+from collections import Counter
+from unittest.mock import patch
+from colaboradores.models import Empresa
+from core import feriados
+from escala.alimentacao import celulas_do_periodo
+from folha.export import eventos_do_fechamento_da_competencia
+from ponto.janelas import corte_da_empresa
+from ponto.services import fechamento as f
+from ponto.services.espelho import somar_periodos
+
+ler_feriados, apurar = feriados.feriados_do_colab, f.apurar_por_fatia
+extremas = [e.pk for e in Empresa.objects.only("dia_inicio_competencia")
+            if corte_da_empresa(e) in (2, 28)]
+total = set()
+for mes in (10, 11):
+    ids = list(f.universo_da_competencia(mes, 2026).filter(
+        empresa_id__in=extremas).values_list("pk", flat=True))
+
+    def rodada(incluir_bordas):
+        dias = {}
+
+        def bordas(c, ini, fim, **kw):
+            if incluir_bordas and kw.get("celulas") is not None:
+                for d in (ini, fim):
+                    kw["celulas"].update(celulas_do_periodo([c.pk], d, d))
+            return ler_feriados(c, ini, fim, **kw)
+
+        def captar(c, ini, fim, *args, **kw):
+            ap = apurar(c, ini, fim, *args, **kw)
+            for d in set(ap.resultado.dia_da_jornada.values()):
+                if ini <= d <= fim:
+                    dias[c.pk, d] = somar_periodos(ap.resultado, dentro=(d, d))
+            return ap
+
+        with patch.object(feriados, "feriados_do_colab", bordas), patch.object(f, "apurar_por_fatia", captar):
+            r = f.recalcular_fechamento_mes(
+                mes, 2026, colaborador_ids=ids, somente_leitura=True,
+                calcular_devido=True, retornar_objeto=True, propagar_falha=True,
+            ) if ids else {}
+        return dias, {i: dict(eventos_do_fechamento_da_competencia(x)) for i, x in r.items()}
+
+    d0, r0 = rodada(False)
+    d1, r1 = rodada(True)
+    pares = {k for k in d0.keys() | d1.keys() if d0.get(k) != d1.get(k)}
+    afetados = {c for c, _ in pares}
+    soma = Counter()
+    for c in r0.keys() & r1.keys():
+        for rubrica in r0[c].keys() | r1[c].keys():
+            delta = round(r1[c].get(rubrica, 0) - r0[c].get(rubrica, 0), 2)
+            if delta:
+                afetados.add(c)
+                soma[rubrica] += delta
+    total |= afetados
+    print(mes, len(afetados), len(pares), "sem_par_mensal", len(set(ids) - (r0.keys() & r1.keys())),
+          "delta_h", {k: round(v, 2) for k, v in soma.items()})
+print("10+11", len(total))
+```
+
+```python
+# FIO-E0-V4-E3-LEITORES
+# SILENCIO-VENCIDO-VOLTA
+# O silêncio vencido é subconjunto da divergência. app/docs/RELATO-ARQUIVO.md:46560
+# app/chamados/services/painel.py:158,316,328, app/chamados/services/verbos.py:51
+# app/chamados/services/tarefa_do_dia.py:876, app/chamados/juizes.py:2668
+from collections import defaultdict
+from django.utils import timezone
+from chamados.catalogo.motor import COBRANCA
+from chamados.juizes import competencia_do_chamado
+from chamados.models import ChamadoColaborador
+from chamados.services.painel import qs_na_fila
+from chamados.services.tarefa_do_dia import tarefa_do_dia
+from chamados.services.verbos import FORA_DA_LISTA_PADRAO, HISTORICO, particionar_verbos
+
+agora = timezone.now()
+base = ChamadoColaborador.objects.filter(status_local__in=COBRANCA).order_by()
+contados = set(qs_na_fila(_base=base, agora=agora).values_list("pk", flat=True))
+verbos = particionar_verbos(base, agora=agora)["mapa"]
+listados = {pk for pk, v in verbos.items() if v not in FORA_DA_LISTA_PADRAO}
+grupos = defaultdict(set)
+tarefas = {}
+for ch in base.filter(pk__in=contados ^ listados).select_related("colaborador__empresa", "celula"):
+    comp = competencia_do_chamado(ch)
+    if comp is None or comp.ano != 2026 or comp.mes not in (10, 11):
+        continue
+    par = ch.colaborador_id, comp.dia
+    grupos[comp.mes, "divergencia_lista_contador"].add(par)
+    if par not in tarefas:
+        tarefas[par] = tarefa_do_dia(ch.colaborador, comp.dia, agora)["verbos"]
+    if (ch.pk in tarefas[par]) != (ch.pk in contados):
+        grupos[comp.mes, "divergencia_tarefa_contador"].add(par)
+    if ch.pk in contados and verbos.get(ch.pk) == HISTORICO and ch.silenciado_ate <= agora:
+        grupos[comp.mes, "silencio_vencido_omitido"].add(par)
+
+for classe in ("divergencia_lista_contador", "divergencia_tarefa_contador", "silencio_vencido_omitido"):
+    a, b = grupos[10, classe], grupos[11, classe]
+    for comp, pares in ((10, a), (11, b), ("10+11", a | b)):
+        print(comp, classe, len({c for c, _ in pares}), len(pares))
+```
+
+```python
+# O10
+# 0200 no TXT é exposição mensal. SOLO segue sem par comprovado.
+# app/ponto/portas/celula.py:819, app/ponto/models.py:328, app/folha/export.py:310,661
+from collections import defaultdict
+from datetime import date
+from functools import lru_cache
+from django.db.models import Q
+from colaboradores.models import Colaborador
+from core.models import LogAuditoria
+from folha.export import agregar_export_dominio, competencia_entregue
+from ponto.janelas import janela_fechamento, periodo_apuracao
+from ponto.models import Ausencia, DiaPago
+
+@lru_cache(None)
+def txt(empresa_id, mes):
+    r = competencia_entregue(empresa_id, mes, 2026, registro=True)
+    return agregar_export_dominio(r.conteudo.splitlines()) if r and r.conteudo else None
+
+lo, hi = periodo_apuracao(10, 2026, 2)[0], periodo_apuracao(11, 2026, 28)[1]
+cartas, pares = set(), set()
+trilha = LogAuditoria.objects.filter(acao="trocar_plantao", modelo="Ausencia").filter(
+    Q(valor_depois__cedente__data__range=(lo.isoformat(), hi.isoformat())) |
+    Q(valor_depois__substituto__data__range=(lo.isoformat(), hi.isoformat())),
+)
+for reg in trilha.values_list("valor_depois", flat=True):
+    for papel in ("cedente", "substituto"):
+        lado = (reg or {}).get(papel)
+        if lado:
+            cartas.add(lado["ausencia_id"])
+            pares.add((papel, lado["colaborador_id"], date.fromisoformat(lado["data"])))
+pedidos = Ausencia.objects.filter(tipo="troca_de_plantao", data__range=(lo, hi))
+for c, d in pedidos.exclude(status="rejeitada").exclude(pk__in=cartas).values_list("colaborador_id", "data"):
+    pares.add(("pedido_sem_par", c, d))
+colabs = Colaborador.objects.select_related("empresa").in_bulk({c for _, c, _ in pares})
+total = set()
+for mes in (10, 11):
+    grupos = defaultdict(set)
+    for papel, c, d in pares:
+        if c in colabs:
+            ini, fim = janela_fechamento(mes, 2026, colabs[c].empresa)
+            if ini <= d <= fim:
+                grupos[papel].add((c, d))
+    dias_pagos = {(r.colaborador_id, r.data): r for r in DiaPago.objects.filter(
+        ano=2026, mes=mes, versao="motor", tipo=DiaPago.TIPO_DIA, colaborador_id__in=colabs)}
+    for papel in ("cedente", "substituto", "pedido_sem_par"):
+        dias = grupos[papel]
+        total |= dias
+        ids = {c for c, _ in dias}
+        linhas = [dias_pagos[k] for k in dias & dias_pagos.keys()]
+        mensal, sem_txt = 0, 0
+        for c in ids:
+            col = colabs[c]
+            arquivo = txt(col.empresa_id, mes)
+            sem_txt += arquivo is None
+            mat = (col.codigo_dominio or "").strip().zfill(10)
+            mensal += (arquivo or {}).get(mat, {}).get("0200", 0)
+        print(mes, papel, len(ids), len(dias), "sem_lavra", len(dias - dias_pagos.keys()),
+              "sem_txt", sem_txt, {"0200_txt_mensal_h": mensal / 100,
+              "folga_trabalhada_h": round(sum(r.horas_folga_trabalhada for r in linhas), 2),
+              "adicional_noturno_h": round(sum(r.horas_noturnas for r in linhas), 2),
+              "intrajornada_h": round(sum(r.horas_intra_indenizada for r in linhas), 2)})
+print("10+11", len({c for c, _ in total}), len(total))
+```
+
+```python
+# O58
+# app/relatorios/models.py:23,32,49,56, app/relatorios/services.py:112
+from datetime import timedelta
+from django.db.models import Q
+from colaboradores.models import Colaborador
+from ponto.janelas import janela_fechamento, periodo_apuracao
+from relatorios.models import RegistroPDFAuditavel as R
+
+lo, hi = periodo_apuracao(10, 2026, 2)[0], periodo_apuracao(11, 2026, 28)[1]
+registros = list(R.objects.filter(
+    Q(hash_sha256__isnull=True) | Q(hash_sha256=""),
+    tipo=R.ESPELHO_LIVRE, data_inicio__lte=hi, data_fim__gte=lo,
+).exclude(colaborador_id=None).values_list("colaborador_id", "data_inicio", "data_fim"))
+colabs = Colaborador.objects.select_related("empresa").in_bulk({c for c, _, _ in registros})
+total = set()
+for mes in (10, 11):
+    pares = set()
+    for c, a, b in registros:
+        if c not in colabs:
+            continue
+        ini, fim = janela_fechamento(mes, 2026, colabs[c].empresa)
+        a, b = max(a, ini), min(b, fim)
+        pares.update((c, a + timedelta(days=i)) for i in range((b - a).days + 1))
+    total |= pares
+    print(mes, len({c for c, _ in pares}), len(pares))
+print("10+11", len({c for c, _ in total}), len(total),
+      "colabs_sem_empresa_atribuivel", len({c for c, _, _ in registros} - colabs.keys()))
+```
+
+```python
+# INTERVALO-DECLARADO
+# Complemento ao censo de 84 colabs. Mede a ATA atual e a lavra após validação.
+# Antes/depois da mesma validação e histórico de retorno no ato [nao verificado].
+# app/escala/models.py:1663,1791, app/ponto/marcos.py:12,20
+# app/chamados/services/validacao.py:811, app/ponto/models.py:340
+from chamados.models import DecisaoPergunta
+from colaboradores.models import Empresa
+from escala.models import CelulaDia
+from ponto.janelas import janela_fechamento
+from ponto.marcos import chaves_de_ocorrencia, estado_da_lampada
+from ponto.models import Batida, DiaPago
+
+for mes in (10, 11):
+    abertas, validadas = set(), set()
+    for empresa in Empresa.objects.only("dia_inicio_compe
+
+[truncado em 20000 de 37861 caracteres]
+
+## 11/12 16:57 · sessao 182b679bf8df · INVENTARIO-PELA-REGRA · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: medir os 14 pendentes e detalhar os dias do DIFF de abono | onde: app/docs/RELATO-ARQUIVO.md:45871
+
+```tsv
+id	numero	fonte	veredito	prova
+JUSTIFICATIVA-PAGA-O-PERIODO	Comp. 10: 83 colabs, +689,2 h de abono. Comp. 11: 24 colabs, soma de abono [nao verificado]. Delta de faltas e DSR: 0 em ambas. TXT de 10 idêntico no ensaio. Dias-colab do DIFF vigente [nao verificado]. No desenho anterior: 16 dias-colab em 10 e 1 em 11. A sonda projeta o abono nos dias lavrados sem ausência aprovada concorrente.	DIFF c14 confirmado no c19, ensaio do TXT e corte vigente	OBRA	app/docs/RELATO-ARQUIVO.md:45827,45844,45851,45871,46042; app/docs/CORTES.md:566; app/ponto/models.py:318
+DECLARADO-X-GRAVADO	Passivo de 11: 101 batidas divergentes em 32 colabs. No DIFF do passivo, 94 dias de espelho mudaram. Resíduo [nao verificado]. Para separar o passivo, a sonda conta plantios desde 25/11, após a sombra de 24/11, nas perguntas hoje sem célula.	Sombra publicada e trilha de materialização	PENDENTE-SONDA	app/docs/RELATO.md:4696; app/chamados/services/materializacao.py:765,824,1765
+BATIDA-ID-DO-CLIQUE	Colabs e dias com reenvio confirmado [nao verificado]. A sonda conta candidatos com o mesmo timestamp bruto do aparelho, tipo e canal. O registro guarda essas chaves, e a deduplicação usa instante e janela.	Modelo da batida e porta de registro	PENDENTE-SONDA	app/ponto/models.py:49,75,109; app/ponto/registro_batida.py:171,185,195; app/docs/BACKLOG.md:2672
+CICLO-C-CEL-TEMPLATE	Colabs e dias com espera cruzada [nao verificado]. Para contar, falta histórico de espera de trava que relacione as duas transações ao colab e ao dia. A sequência de chamadas está na cópia.	Caminhos de regeneração e fechamento	PENDENTE-SONDA	app/docs/BACKLOG.md:2790; app/ponto/portas/celula.py:369; app/ponto/management/commands/gerar_celulas.py:264; app/chamados/models.py:304
+EFEITO-SEM-FALLBACK-CATALOGO	Incidentes, dias-colab e deltas por rubrica [nao verificado]. A exceção não deixa trilha nesse leitor. A sonda conta exposição no cadastro atual, comparando o efeito da ausência que vence hoje com seu efeito no catálogo congelado.	Leitor do catálogo e cobertura diária	PENDENTE-SONDA	app/ponto/catalogo/ausencias.py:240,253,278; app/ponto/turnos.py:2876; app/docs/BACKLOG.md:2792
+TRANCA-VIVAS-08-FILA	0 vivas resgatadas na sonda publicada. Colabs distintos, dias-colab por origem do resgate e residual de 10 e 11 [nao verificado].	Censo publicado e leitor da tranca	PENDENTE-SONDA	app/docs/BACKLOG.md:2808; app/chamados/services/competencia_trancada.py:117,145,155; app/chamados/services/arquivo.py:199; app/chamados/views_arquivar.py:77; app/chamados/services/materializacao.py:1422
+DESLIGADOS-RETIDOS-UNIVERSO	0 colabs e 0 dias retidos por furo de espelho pelo caminho vigente. Os dois conjuntos são vazios nesse recorte: o export exclui desligados no juiz que produz o furo e o contador filtra a lista produzida pelo export.	Leitor do export e teste da guarda	SAIDA-SIMPLES	app/folha/export.py:1084,1322,1439; app/folha/fora_da_folha.py:150,160,176; app/folha/tests/test_lei_desligado_nao_trava.py:172; app/docs/RELATO.md:2081
+TRAVA-MENOS-FILA	5 inteiras fora da regra antes da guarda, conforme o anexo. Espera por obra nas últimas 24 h [nao verificado]. A trava grava o ocupante após adquirir o lock. Para calcular a espera, faltam horários de pedido e aquisição.	Anexo, trava e contrato do histórico	PENDENTE-SONDA	x_medir.tsv:8; bin/trava_teste.sh:23,35,40; app/docs/BACKLOG.md:965; app/docs/RELATO-ARQUIVO.md:48147
+PADRAO-DE-CIMA	9 voltas registradas. Reprovações evitáveis por entidade em 24 h [nao verificado]. A unidade do corte é a segunda reprovação de desenho da mesma entidade na janela.	BACKLOG e contrato do instrumento	PENDENTE-SONDA	app/docs/BACKLOG.md:970; app/docs/RELATO-ARQUIVO.md:48167; app/docs/GRADE-MESTRA.md:1823
+CODEX-CONTEXTO-DA-CASA	1 brief de bancada recusado com rc 5 na prova publicada. Briefs atuais com fonte divergente ou revelação do achado [nao verificado]. Falta o lote atual de briefs e fontes.	RELATO e registro da cópia interrompida	PENDENTE-SONDA	app/docs/RELATO-ARQUIVO.md:48739,48741; app/docs/BACKLOG.md:1190; app/docs/GRADE-MESTRA.md:1812
+O31	Teto configurado: 6 com CPU de prod abaixo de 60%, 4 no lado seguro. Teto ativo, pousos por noite e minutos com item livre sem fabricação [nao verificado]. Falta o histórico de pousos, fila e teto.	Controlador, vigia e contrato	PENDENTE-SONDA	bin/esteira_teto.sh:36,43,54; app/core/esteira_vigia.py:43,376,1555; app/docs/BACKLOG.md:1481
+O176	0 liberações indevidas em 47 rótulos na medição de 04/10. Liberações indevidas hoje [nao verificado]. Para medir, faltam os pacotes efetivamente liberados e as árvores correspondentes.	Medição publicada e leitor de títulos	PENDENTE-SONDA	app/docs/BACKLOG.md:1615,2215; app/docs/RELATO.md:5770; app/core/esteira_vigia.py:306,317
+ESMERIL-V2	3 invariantes declaradas no teste stateful localizado. Total de invariantes cobertas e mutantes sobreviventes no ciclo [nao verificado]. O parecer vigente prevê os mutantes próprios da casa.	Teste stateful e parecer no BACKLOG	PENDENTE-SONDA	app/chamados/tests/test_pvmuda_carimbo_em_voo.py:270,278,284; app/docs/BACKLOG.md:1920
+PISTA-CERTIFICA-POUSO	8 jobs já encerrados no censo publicado, nenhum a cancelar naquele recorte. 1 execução com camadas iguais à VM na prova posterior. Jobs divergentes no início ou vencidos sem cancelar [nao verificado].	Fila publicada, recibo e certificador	PENDENTE-SONDA	app/docs/BACKLOG.md:885,2630; app/docs/RELATO.md:4759; bin/pista_certifica.sh:50,55; bin/suite.sh:546
+APP-MENSAGENS (MSG-1..4)	Colabs e dias sem envio ou acesso por canal e mídia [nao verificado]. Web e API persistem justificativas sem registrar o canal nesse modelo. A leitura de comunicados também não registra canal ou mídia.	Portas de justificativa, modelos e escopo MSG-1 a 4	PENDENTE-SONDA	app/ponto/views.py:1715; app/api/views.py:1949; app/ponto/models.py:139,182; app/comunicados/models.py:68; app/docs/BACKLOG.md:2657
+AEJ-GERADOR	0 geradores AEJ/AFD no censo publicado. Colabs e dias exigidos pelo AEJ por empresa e competência [nao verificado] até fixar o leiaute. A sonda conta o universo de marcações por dia civil e empresa do cadastro atual.	Censo de código e modelo de marcações	PENDENTE-SONDA	app/docs/RELATO-ARQUIVO.md:44871; app/docs/BACKLOG.md:2844; app/ponto/views.py:58,71; app/ponto/models.py:25; app/ponto/janelas.py:66
+```
+
+```python
+# JUSTIFICATIVA-PAGA-O-PERIODO | app/docs/CORTES.md:566; app/ponto/models.py:318
+# Projeção de abono no recorte comparável. Execução em PROD [nao verificado].
+from colaboradores.models import Empresa
+from django.db.models import Exists, OuterRef
+from ponto.janelas import janela_fechamento
+from ponto.models import Ausencia, DiaPago, Justificativa
+from ponto.turnos import _q_cobertura
+
+for mes in (10, 11):
+    aprovados, comparados, mudam = set(), set(), set()
+    delta = 0
+    for emp in Empresa.objects.only("pk", "dia_inicio_competencia"):
+        ini, fim = janela_fechamento(mes, 2026, emp)
+        just = Justificativa.objects.filter(
+            colaborador__empresa=emp, status="aprovada", data_turno__range=(ini, fim)
+        )
+        aprovados.update(just.values_list("colaborador_id", "data_turno"))
+        outras = Ausencia.objects.filter(
+            _q_cobertura(OuterRef("data"), OuterRef("data")),
+            colaborador_id=OuterRef("colaborador_id"), status="aprovada",
+        )
+        dias = DiaPago.objects.filter(
+            colaborador__empresa=emp, ano=2026, mes=mes, versao="motor",
+            tipo=DiaPago.TIPO_DIA, furo_apurado__isnull=False,
+        ).filter(
+            Exists(just.filter(colaborador_id=OuterRef("colaborador_id"), data_turno=OuterRef("data"))),
+            ~Exists(outras),
+        )
+        for cid, dia, previsto, trabalhado, abonado in dias.values_list(
+            "colaborador_id", "data", "minutos_previstos", "minutos_realizados", "minutos_abonados"
+        ):
+            comparados.add((cid, dia))
+            diferenca = max(0, previsto - trabalhado) - abonado
+            if abs(diferenca) > 1e-6:
+                mudam.add((cid, dia))
+                delta += diferenca
+    for grupo, pares in (("delta_abono", mudam), ("fora_do_recorte", aprovados - comparados)):
+        print(mes, grupo, "colabs", len({c for c, _ in pares}), "dias_colab", len(pares))
+    print(mes, "delta_abono_min", round(delta, 2))
+```
+
+```python
+# DECLARADO-X-GRAVADO | app/chamados/services/materializacao.py:812,1765; app/docs/RELATO.md:4696
+from collections import defaultdict
+from datetime import datetime, time
+from types import SimpleNamespace
+from django.utils import timezone
+from django.utils.dateparse import parse_datetime
+from chamados.services.materializacao import _declarado_da_metade
+from colaboradores.models import Empresa
+from core.models import LogAuditoria
+from ponto.janelas import janela_fechamento
+from ponto.models import Batida
+
+desde = timezone.make_aware(datetime(2026, 11, 25))
+totais = defaultdict(set)
+for mes in (10, 11):
+    grupos = defaultdict(set)
+    for emp in Empresa.objects.only("pk", "dia_inicio_competencia"):
+        ini, fim = janela_fechamento(mes, 2026, emp)
+        batidas = list(Batida.objects.filter(
+            colaborador__empresa=emp, criado_em__gte=desde, origem="disputa_s84_retro",
+            pergunta_origem__celula__isnull=True, pergunta_origem__conversa=False,
+            pergunta_origem__data_evento__range=(ini, fim), pergunta_origem__tipo_resposta="hora",
+            pergunta_origem__motivo__in=("intervalo_saida", "intervalo_volta"),
+        ).values_list("pk", "colaborador_id", "pergunta_origem__data_evento", "pergunta_origem_id",
+                      "pergunta_origem__motivo", "timestamp", "tipo"))
+        trilhas = {}
+        for pk, foto in LogAuditoria.objects.filter(
+            modelo="Batida", acao="materializar_batida", objeto_id__in=[b[0] for b in batidas]
+        ).order_by("criado_em", "pk").values_list("objeto_id", "valor_depois"):
+            if foto:
+                trilhas.setdefault((pk, foto.get("pergunta_pk")), foto)
+        for pk, cid, dia, pid, motivo, ts, tipo in batidas:
+            foto = trilhas.get((pk, pid), {})
+            hora, declarado = _declarado_da_metade(SimpleNamespace(
+                motivo=motivo, resposta_colab=foto.get("resposta_colab")
+            ))
+            try:
+                time.fromisoformat(hora or "")
+            except ValueError:
+                grupos["sem_prova"].add((cid, dia))
+                continue
+            if parse_datetime(foto.get("timestamp") or "") != ts or foto.get("tipo") != tipo:
+                grupos["sem_prova"].add((cid, dia))
+                continue
+            grupos["comparados"].add((cid, dia))
+            if (hora, declarado) != (timezone.localtime(ts).strftime("%H:%M"), tipo):
+                grupos["divergentes"].add((cid, dia))
+    for grupo in ("comparados", "divergentes", "sem_prova"):
+        pares = grupos[grupo]
+        totais[grupo].update(pares)
+        print(mes, grupo, "colabs", len({c for c, _ in pares}), "dias_colab", len(pares))
+for grupo, pares in totais.items():
+    print("10+11", grupo, "colabs", len({c for c, _ in pares}), "dias_colab", len(pares))
+```
+
+```python
+# BATIDA-ID-DO-CLIQUE | app/ponto/models.py:75; app/ponto/turnos.py:3066
+from collections import defaultdict
+from colaboradores.models import Empresa
+from ponto.janelas import janela_fechamento, limites_das_batidas_da_apuracao
+from ponto.models import Batida
+from ponto.turnos import dias_das_batidas_identificadas
+
+for mes in (10, 11):
+    pares = set()
+    for emp in Empresa.objects.only("pk", "dia_inicio_competencia"):
+        ini, fim = janela_fechamento(mes, 2026, emp)
+        grupos = defaultdict(list)
+        for b in Batida.objects.filter(
+            colaborador__empresa=emp, origem="app",
+            timestamp__range=limites_das_batidas_da_apuracao(ini, fim),
+            retratada_em__isnull=True, timestamp_dispositivo__isnull=False,
+        ).only("colaborador_id", "tipo", "canal", "timestamp_dispositivo").iterator():
+            grupos[b.colaborador_id, b.tipo, b.canal, b.timestamp_dispositivo].append(b)
+        candidatas = [b for grupo in grupos.values() if len(grupo) > 1 for b in grupo]
+        dias = dias_das_batidas_identificadas(candidatas)
+        for b in candidatas:
+            dia = dias.get(b.pk)
+            if dia is not None and ini <= dia <= fim:
+                pares.add((b.colaborador_id, dia))
+    print(mes, "candidatos", "colabs", len({c for c, _ in pares}), "dias_colab", len(pares))
+```
+
+```python
+# EFEITO-SEM-FALLBACK-CATALOGO | app/ponto/catalogo/ausencias.py:240,278; app/ponto/turnos.py:2876
+from collections import defaultdict
+from colaboradores.models import Colaborador, Empresa
+from ponto.catalogo.ausencias import CATALOGO
+from ponto.janelas import janela_fechamento
+from ponto.models import Ausencia, TipoAusencia
+from ponto.turnos import _q_cobertura, cobertura_ausencia_periodo
+
+vigente = dict(TipoAusencia.objects.filter(ativo=True).values_list("codigo", "efeito"))
+if not vigente:
+    raise SystemExit("Cadastro ativo vazio")
+for mes in (10, 11):
+    risco = defaultdict(set)
+    for emp in Empresa.objects.only("pk", "dia_inicio_competencia"):
+        ini, fim = janela_fechamento(mes, 2026, emp)
+        candidatos = Ausencia.objects.filter(
+            _q_cobertura(ini, fim), status="aprovada", colaborador__empresa=emp
+        ).values("colaborador_id")
+        for cid in Colaborador.objects.filter(pk__in=candidatos).values_list("pk", flat=True):
+            for dia, a in cobertura_ausencia_periodo(cid, ini, fim, para="folha").items():
+                atual = vigente.get(a.tipo, "sem_tipo")
+                congelado = CATALOGO.get(a.tipo, ("sem_tipo",))[0]
+                if atual != congelado:
+                    risco[atual, congelado].add((cid, dia))
+    total = set().union(*risco.values())
+    print(mes, "exposicao", "colabs", len({c for c, _ in total}), "dias_colab", len(total))
+    for efeitos, pares in sorted(risco.items()):
+        print(mes, *efeitos, "colabs", len({c for c, _ in pares}), "dias_colab", len(pares))
+```
+
+```python
+# TRANCA-VIVAS-08-FILA | app/chamados/services/competencia_trancada.py:117,145; app/chamados/services/arquivo.py:199
+from collections import defaultdict
+from django.utils.dateparse import parse_datetime
+from chamados.juizes import _dia_de_turno_da_pergunta
+from chamados.models import ChamadoColaborador, PerguntaDisputa
+from chamados.services.competencia_trancada import medir
+from colaboradores.models import Empresa
+from core.models import LogAuditoria
+
+rotulos = {"desarquivar_chamado": "admin", "resgatar_por_resposta": "colab"}
+grupos = ("admin", "colab", "sem_origem", "residual", "toque_admin")
+uniao = set()
+for mes in (10, 11):
+    pares = defaultdict(set)
+    for eid in Empresa.objects.values_list("pk", flat=True):
+        m = medir(eid, mes, 2026)
+        resgates = dict(ChamadoColaborador.objects.filter(
+            pk__in=m["fica_resgatado"]).values_list("pk", "resgatado_em"))
+        trilhas = defaultdict(set)
+        for cid, acao, antes, depois in LogAuditoria.objects.filter(
+            modelo="ChamadoColaborador", objeto_id__in=resgates, acao__in=rotulos
+        ).values_list("objeto_id", "acao", "valor_antes", "valor_depois"):
+            carimbo = (depois or {}).get("resgatado_em")
+            if carimbo and not (antes or {}).get("resgatado_em") and parse_datetime(carimbo) == resgates[cid]:
+                trilhas[cid].add(rotulos[acao])
+        for chave, grupo in (("vivas_resgatadas", None), ("vivas_apesar_da_tranca", "residual"),
+                              ("vivas_tocadas_pelo_admin", "toque_admin")):
+            for p in PerguntaDisputa.objects.filter(pk__in=m[chave]).select_related("disputa"):
+                origem = grupo
+                if origem is None:
+                    alvos = {p.chamado_destino_id, p.disputa.chamado_id} & resgates.keys()
+                    fontes = set().union(*(trilhas[c] or {"sem_origem"} for c in alvos))
+                    origem = next(iter(fontes)) if len(fontes) == 1 else "sem_origem"
+                pares[origem].add((p.disputa.colaborador_id, _dia_de_turno_da_pergunta(p)))
+    pares["uniao"] = set().union(*pares.values())
+    uniao.update(pares["uniao"])
+    for grupo in (*grupos, "uniao"):
+        print(mes, grupo, "colabs", len({c for c, _ in pares[grupo]}), "dias_colab", len(pares[grupo]))
+print("10+11", "uniao", "colabs", len({c for c, _ in uniao}), "dias_colab", len(uniao))
+```
+
+```python
+# AEJ-GERADOR | app/ponto/models.py:25; app/ponto/janelas.py:66; app/docs/RELATO-ARQUIVO.md:44871
+from colaboradores.models import Empresa
+from django.db.models.functions import TruncDate
+from ponto.janelas import janela_fechamento
+from ponto.models import Batida
+
+for mes in (10, 11):
+    for emp in Empresa.objects.only("pk", "dia_inicio_competencia").order_by("pk"):
+        ini, fim = janela_fechamento(mes, 2026, emp)
+        marcas = Batida.objects.filter(colaborador__empresa=emp, timestamp__date__range=(ini, fim))
+        pares = set(marcas.annotate(dia=TruncDate("timestamp")).order_by().values_list(
+            "colaborador_id", "dia").distinct())
+        print(mes, "empresa", emp.pk, "colabs", len({c for c, _ in pares}), "dias_colab", len(pares))
+```
+
+## 11/12 16:57 · sessao 4e3ebcaed650 · SAIDA-NOTURNA-NO-DIA-CERTO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | proximo: selar a quitacao do par pelo Resolver com total 2 e rodar a inteira | onde: app/ponto/tests/test_resolver_f1a.py:359
+
+Os três casos apontados pelo c12 foram corrigidos. O bloqueio restante é de cobertura: um mutante que limita a quitação do Resolver a `1` sobrevive com as duas batidas do par gravadas. Conferi os blobs dos arquivos alterados contra os índices dos patches fornecidos e executei 65 testes sem banco, todos verdes na candidata. A identidade Git integral da cópia, a suíte inteira, a concorrência entre conexões e a produção ficam [nao verificado]. `diff_c13.patch:1` · `diff_c13_so.patch:1` · `app/chamados/tests/e4_catracas.py:1` · `app/ponto/tests/test_resolver_f1a.py:359`
+
+### 1. Os três bloqueios do c12
+
+1. **Resolver com outra pergunta pronta — resolvido.** O c13 removeu a consulta que pulava a quitação e manteve a chamada a C7 dentro do `atomic`. O teste Django entra em autocommit, com pai resolvido, injeta a colisão e a lâmpada `True`, e exige `fato_ocupado`, zero batidas, irmã ainda validada e sem materialização, e resolução granular com `0`. O selo sem banco exige o mesmo desfecho. `app/chamados/services/validacao.py:799–800,845–846,896–900` · `app/chamados/tests/test_a27_recusa_com_dono.py:387–429` · `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:746–754,793–794`
+2. **Dublê incompatível — resolvido.** `falso` recebe e encaminha `**opcoes` à porta real antes de acrescentar o erro injetado. Os quatro testes voltam a alcançar as asserções do recibo. O recorte registra 213 testes verdes. `app/chamados/services/validacao.py:882–887,909` · `app/chamados/tests/test_validar_diz_o_seu.py:42–105` · `x_red_c14.txt:1`
+3. **Total positivo da saída avulsa — resolvido.** A contribuição da unidade chega à quitação, e `test_r2_saida_declarada` exige a batida e a chamada a `fechar` com resolução granular de `1`. Reapliquei M3 em memória: a batida passou e a chamada levou `0`. `app/chamados/services/validacao.py:882–883,898–900` · `app/ponto/tests/test_resolver_f1a.py:283–292`
+
+### 2. Controles do c10/c11 e contrato da decisão
+
+- **c10 e c11.** Os controles continuam cobrindo hora e âncora avulsas com `1`, âncora mais lote e par com `2`, e materialização anterior por terceiro com `0` e nenhuma chamada ao plantio. O lote direto mantém um `atomic` por pergunta e adia o callback da própria disputa até a quitação. O teste em autocommit exige recibo `(1, 0, True)` e resolução com `1`. Nos dias aberto e trancado, outro teste observa a devolução já escrita quando o beco roda, depois da quitação. A retenção é por ID da disputa. Outros callbacks e fechadores concorrentes ficam [nao verificado]. `app/chamados/tests/test_a27_recusa_com_dono.py:250–325,356–385,431–508` · `app/chamados/tests/test_bug_par_projetado.py:137–166` · `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:799–828` · `app/chamados/services/materializacao.py:2493–2527` · `app/chamados/services/validacao.py:720–742` · `app/chamados/signals.py:242–255`
+- **Carimbo e repetição.** `carimbar` exige `is True` e a porta de identidade rejeita `fato_ocupado`. A8 prova autor, motivo e uma ocorrência após repetir a colisão. Com `False` ou `None`, A27 prova a preservação da batida alheia e da resposta, a devolução da validação e a ausência do carimbo. O selo de recusa do escritor só admite nova ocorrência se o motivo mudar. A combinação de lâmpada `True` com colisão gerada pelo registrador real fica [nao verificado]. `app/chamados/models.py:3683–3697,3810` · `app/chamados/services/materializacao.py:1934–1948` · `app/chamados/tests/test_selo_a8_autor.py:59–79` · `app/chamados/tests/test_a27_recusa_com_dono.py:58–89,102–121,405–414` · `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:179–191`
+- **Escritor único e rollback.** A quitação granular, o beco e S128 entregam o texto a `DisputaSupervisao.fechar`, que salva a resolução junto ao fechamento. A lavra estrita relança a exceção, a recusa restaura a instância após o rollback e a unidade principal propaga a falha da irmã. O teste do par confere a identidade da exceção e compara as duas perguntas, os atos, as ocorrências e as batidas com o estado anterior. `app/chamados/services/materializacao.py:1923–1932,2263–2283,2319–2324` · `app/chamados/services/becos.py:56–61` · `app/chamados/services/disputa_emissao.py:2303–2313` · `app/chamados/models.py:2323–2334,3767–3780` · `app/chamados/veredito_lavrado.py:263–282` · `app/chamados/tests/test_bug_par_projetado.py:1087–1114`
+
+### 3. Escopo e chamadores
+
+- **Escopo.** O delta isolado tem uma mudança de produção em `validar_pergunta` e quatro arquivos de teste. Os patches fornecidos deixam D1, leitores D2, D3 e `vigia_fio` fora. O c13 reutiliza C7 e o total que já vinha do plantio, sem juiz, derivação paralela ou `except` novo. No acumulado, o tratamento de exceções mantém os caminhos anteriores e relança a falha do carimbo. Os fallbacks legados de `resolucao` e da lavra geral seguem no código. O patch isolado não toca `app/docs`. O acumulado de `app/docs` fica [nao verificado], pois foi excluído do anexo. `diff_c13_so.patch:1` · `diff_c13.patch:1` · `app/chamados/services/validacao.py:882–900` · `app/chamados/services/materializacao.py:2263–2283,2304–2324` · `app/chamados/veredito_lavrado.py:263–282`
+- **Quem mais entra no ramo alterado.** Além de `validar_hora`, a correção direcionada do Resolver passa `somente_pergunta=True` por `acao_corrigir_resposta`, dentro do `atomic` do Resolver. A correção sem alvo específico, a validação do admin/Fio, a declaração textual, a foto e o comando de classe A mantêm o fluxo de lote. S128 e S144 leem a proteção das irmãs durante os sinais síncronos. `app/ponto/services/veredito_celula.py:259,295–315` · `app/chamados/services/acoes_disputa.py:18–24,426–430` · `app/chamados/services/fio.py:866–880` · `app/chamados/services/declaracao_texto.py:736–739` · `app/api/foto_recebida.py:89–94` · `app/chamados/management/commands/validar_classe_a.py:117–132` · `app/chamados/services/disputa_emissao.py:2303–2313` · `app/chamados/services/materializacao.py:2573–2585`
+- **Defaults.** Regularizar, Fio e backfill entram no lote sem contribuição anterior nem âncora já tentada. `0` e `None` são apropriados. A validação direta encaminha o total e exclui a âncora já tentada. No Resolver, o `0` cobre o caminho sem plantio. A irmã e o passivo leem o retorno da unidade como booleano, e o passivo entrega sua própria contagem à quitação. A devolução da colisão no passivo continua fora deste recorte. `app/chamados/services/acoes_disputa.py:146` · `app/chamados/services/fio.py:941` · `app/chamados/management/commands/backfill_fio_morto_e4b.py:233–235` · `app/chamados/services/validacao.py:875–909` · `app/chamados/services/materializacao.py:1985–1996,2448–2449,2478–2490` · `app/chamados/services/passivo_validado.py:476–483,609–625`
+
+### 4. Mutantes e tamanho da mudança
+
+- **M1 e M3 morrem pela regra.** M1 falha na resolução: no Django, o texto é o de S128. Na reprodução sem banco, é `HX-BECO`. M3 falha com `0` no lugar de `1` depois de conferir a batida. **M2 morre por erro de preparo.** Os quatro `TypeError` vêm da assinatura antiga do dublê ao receber `materializadas_antes_do_lote`, antes das asserções. Isso prova a incompatibilidade do dublê. `x_red_c14.txt:2–29` · `app/chamados/services/disputa_emissao.py:2313` · `app/chamados/services/becos.py:18,59–61` · `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:746–754` · `app/chamados/tests/test_validar_diz_o_seu.py:42–62` · `app/ponto/tests/test_resolver_f1a.py:283–292`
+- **Bloqueio 1 — falta selar o total `2` no Resolver.** Limitei em memória somente o `n_mat` da quitação avulsa a `1`. Os 65 testes locais continuaram verdes. Ao acrescentar em memória a asserção de `fechar` ao teste de par existente, a candidata passou e o mutante falhou com `1` no lugar de `2`. O teste atual confere as duas batidas e os carimbos. Os selos de `2` da validação direta e do lote passam por outro ramo. A execução desse mutante no recorte Django fica [nao verificado]. `app/chamados/services/validacao.py:886–900` · `app/ponto/tests/test_resolver_f1a.py:231–235,359–372` · `app/chamados/tests/test_bug_par_projetado.py:137–166`
+- **Menos é mais.** A mudança produtiva do c13 cabe na retirada da guarda e do import que ela usava. Os dois testes da colisão exercitam fechadores diferentes. Para fechar a lacuna do par, basta uma asserção no teste existente. A quitação compartilhada calcula `pendentes` e o Resolver descarta esse retorno; o lote e o passivo usam a mesma função. Esse trabalho já existia, e a lacuna de cobertura dispensa refatorá-lo. `app/chamados/services/validacao.py:773–777,896–900` · `app/chamados/services/materializacao.py:2304–2325,2526–2534` · `app/chamados/services/passivo_validado.py:476–483` · `app/ponto/tests/test_resolver_f1a.py:359–372`
 
 ## 11/12 16:55 · sessao 22ad8de0b26e · - · - · origem=Ronald (tmux)
 
@@ -336,583 +1101,4 @@ Parei nos dois testes de virada e preservei os gabaritos. O primeiro par vale 24
 
 O recorte Django, a matriz completa e a bateria L-114 seguem [nao verificado]. A execução local parou antes da coleta por falta de `django.core`. [manage.py](/home/ronald/wt-codex-par-pelo-turno-075322/app/manage.py:11)
 
-## 11/12 16:45 · sessao 3390e039aaec · - · - · origem=Ronald (tmux)
-
-O principal bloqueio para apagar `e6_oraculo.py` é `InsumosDoDono`: o objeto de produção ainda executa `minutos_do_oraculo(ts)` sem `pares=` e usa a paridade de `horas` para julgar o dono. A lista Cadastro x Realidade e as pautas consomem essa classificação. O `diff_calculador` também usa a sequência como padrão. [app/ponto/management/commands/e6_oraculo.py:149](/home/ronald/codex_ws/7f73a7391c96f750cd43a91eef97c7acc2b70baa/app/ponto/management/commands/e6_oraculo.py:149), [app/escala/services/cadastro_realidade.py:1076](/home/ronald/codex_ws/7f73a7391c96f750cd43a91eef97c7acc2b70baa/app/escala/services/cadastro_realidade.py:1076), [app/ponto/management/commands/pautas_discordantes.py:86](/home/ronald/codex_ws/7f73a7391c96f750cd43a91eef97c7acc2b70baa/app/ponto/management/commands/pautas_discordantes.py:86), [app/ponto/management/commands/diff_calculador.py:275](/home/ronald/codex_ws/7f73a7391c96f750cd43a91eef97c7acc2b70baa/app/ponto/management/commands/diff_calculador.py:275).
-
-O registro manual E6 e a autópsia independente saem. No gerador do ESTADO, saem a coleta de data exclusiva do R1, o painel do termômetro e a leitura de `logs/e6_placar.json`. Seguem o placar estrutural principal, as etapas restantes e o publicador do ESTADO. [app/config/crons.py:1082](/home/ronald/codex_ws/7f73a7391c96f750cd43a91eef97c7acc2b70baa/app/config/crons.py:1082), [app/config/crons.py:1102](/home/ronald/codex_ws/7f73a7391c96f750cd43a91eef97c7acc2b70baa/app/config/crons.py:1102), [bin/gerar_estado.py:32](/home/ronald/codex_ws/7f73a7391c96f750cd43a91eef97c7acc2b70baa/bin/gerar_estado.py:32), [bin/gerar_estado.py:146](/home/ronald/codex_ws/7f73a7391c96f750cd43a91eef97c7acc2b70baa/bin/gerar_estado.py:146).
-
-`vigiar_txt_dominio` segue contando suas duas perguntas. O comentário do cadastro de crons afirma leitura do juiz do dono, mas a implementação apenas o cita. A tela e o PDF de Cadastro x Realidade seguem exibindo o dono vindo da lista. [app/config/crons.py:2223](/home/ronald/codex_ws/7f73a7391c96f750cd43a91eef97c7acc2b70baa/app/config/crons.py:2223), [app/folha/services/vigia_txt.py:355](/home/ronald/codex_ws/7f73a7391c96f750cd43a91eef97c7acc2b70baa/app/folha/services/vigia_txt.py:355), [app/templates/escala/cadastro_x_realidade.html:31](/home/ronald/codex_ws/7f73a7391c96f750cd43a91eef97c7acc2b70baa/app/templates/escala/cadastro_x_realidade.html:31), [app/escala/services/cadastro_realidade.py:1311](/home/ronald/codex_ws/7f73a7391c96f750cd43a91eef97c7acc2b70baa/app/escala/services/cadastro_realidade.py:1311).
-
-## 11/12 16:44 · sessao ecc5ca798dc4 · - · - · origem=Ronald (tmux)
-
-Auditoria dos 14 IDs enviada à raiz. O-GEO-DECISAO e O175 têm alcance documentado e lacunas de código. Em O277, as 24,60 h na competência exportada pertencem ao ramo intermitente, já tratado no motor. O ramo SDF segue para medição. [app/docs/RELATO-ARQUIVO.md:985,989,902,904] [app/docs/BACKLOG.md:1614,1747,2489] [app/ponto/motor_calculo_v2.py:3883,3996]
-
-## 11/12 16:44 · sessao b60cc93e591c · - · - · origem=Ronald (tmux)
-
-**(c) Os 43 dias.** Há quatro causas registradas por classe. Madrugada atribuída ao dia do turno, 17 casos, L-085/L-020. Pareamento posicional, 11, L-087/BUG-144/L-115. Corte por vão, 3, L-084. Pausa curta com intervalo pré-assinalado, 12, L-032, col252. A classificação agregada aparece em `app/docs/GRADE-MESTRA.md:303`, `app/docs/RELATO-ARQUIVO.md:45487–45488` e `app/docs/RELATO.md:706`. A lista original dia a dia [nao verificado]. `app/docs/RELATO.md:694` registra que `causas.md` e o aviso 1611 citados pela GRADE já faltavam em `logs/`. As chaves R32, R47–48 e R63–64 vinculadas a col746/col112 por pareamento e col252 por pausa são candidatas em `app/docs/BACKLOG.md:830`. Os 15 encaminhados em `app/docs/BACKLOG.md:842` e os dois casos noturnos agregados depois em `app/docs/BACKLOG.md:2299` vêm de outros recortes. Identidade desses casos no conjunto original [nao verificado].
-
-Há enunciados de lei prontos para reproduzir. O corte L-032 decide 480 min com duas pausas fixas, uma batida, 300 min com janela de pausa parcialmente atravessada, e 510 min realizados com 90 min de pausa no turno 07–17 com dois intervalos fixos. `app/docs/PROMPTS.md:3647`, `app/docs/RELATO.md:32` e `app/docs/RELATO.md:56`. Para corte, o registro inicial destinou dois casos à bateria sem listar as chaves em `app/docs/RELATO-ARQUIVO.md:45588`. A cópia contém casos nomeados da mesma classe, col109 26/08 e col830 06/09, em `app/ponto/calculador/nucleo.py:171–175`. Para col109, o relato fecha a conta em 704 min, com jornada de 729 min e 25 min de pausa, e explica a saída orfanada pelo corte. `app/docs/RELATO-ARQUIVO.md:4590`, `app/docs/RELATO-ARQUIVO.md:4596–4601`. Col830 tem uma reprodução do sintoma antigo em `app/ponto/tests/test_e6_turno_nao_cresce_sem_fim.py:101–118`. O vínculo nominal desses casos da competência 09 com o lote V0 das competências 10/11 [nao verificado]. `app/ponto/calculador/nucleo.py:16`, `app/docs/RELATO-ARQUIVO.md:45590`.
-
-**(d) Testes existentes.** `test_par_pelo_turno_matriz.py` não foi encontrado na cópia. A matriz RED 22/22 da PAR é registrada fora do main, e o RELATO também registra uma suíte de matriz mais noturno com 39 testes verdes na árvore de trabalho. `app/docs/RELATO.md:704–705`, `app/docs/RELATO.md:824–826`. O motor real já tem os casos de noturno sem cabeça, entrada depois da meia-noite, controles diurnos, feriado no dia do turno e saída após meia-noite, pela chamada de produção a `calcular_mes`. `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:147–156`, `:178–193`, `:305–314`, `:438–450`. Há bateria ampla em `app/ponto/tests/test_o280_bateria_da_lei.py:1110` e `:2849`. O Inventário pela Regra contém gabaritos da bateria anexa, batidas sintéticas explícitas e materialização, recálculo, `DiaPago` e rubricas no TXT. `app/ponto/tests/test_inventario_escala.py:1`, `:125–137`, `:159–173`, `app/folha/tests/test_inventario_folha.py:88–106`, `:292–331` e `app/folha/tests/test_inventario_competencia.py:1`, `:85–118`. Competência real de produção com gabarito independente conferido [nao verificado].
-
-**Repetição do TXT existe.** `FOL-13` fecha uma vez, faz dois POSTs de exportação, compara bytes e totais e confere a HE50 de 60 minutos pela soma lida no TXT. `app/folha/tests/test_inventario_folha.py:97–106`, `:333–354`. Há recálculo repetido separado, conferindo 10 h de falta e uma única linha de fechamento. `app/ponto/tests/test_ferias_dia21.py:122–148`. Um único teste recalculando duas vezes com a mesma entrada e também comparando os dois TXTs [nao verificado].
-
-## 11/12 16:44 · sessao 2318927f190a · - · - · origem=Ronald (tmux)
-
-Auditoria dos 14 IDs enviada em TSV. Para `MOTOR-LE-O-TURNO`, as duas medições documentam 16 dias de 12 colaboradores distintos. O total atual permanece [nao verificado]. app/docs/BACKLOG.md:2510; app/docs/RELATO.md:696
-
-## 11/12 16:43 · sessao dfd3afdddd5b · - · - · origem=Ronald (tmux)
-
-Auditei os 14 IDs atribuídos e enviei o TSV ao agente principal. A proposta soma 1 OBRA, 10 SAÍDA-SIMPLES e 3 MEDIR.
-
-A O169 já fecha chamados de cluster por lastro do dia. O código consulta células dos chamados vivos de qualquer idade e conserva o chamado quando falta medição. O registro histórico aponta 18 chamados, 11 encerrados com a assinatura ainda presente e 3 encerrados pelo sistema aos 14 dias, de 3 colaboradores distintos. [app/ponto/services/cluster_espurio.py:55](/home/ronald/codex_ws/7f73a7391c96f750cd43a91eef97c7acc2b70baa/app/ponto/services/cluster_espurio.py:55) · [app/docs/BACKLOG.md:1608](/home/ronald/codex_ws/7f73a7391c96f750cd43a91eef97c7acc2b70baa/app/docs/BACKLOG.md:1608)
-
-## 11/12 16:38 · sessao 2ce9e9c407ed · INVENTARIO-PELA-REGRA · leitura · origem=Code
-
-RESUMO: achado | proximo: conferir divergencias de pouso e destino | onde: app/docs/BACKLOG.md:1515
-
-VIVA 30 | POUSADA 11 | ABSORVIDA 9 | RENOMEADA 0 | MORTA 65 | Total 115
-
-```tsv
-id	classe	destino_ou_commit	ultima_mexida	prova
-O303	MORTA	-	2026-10-17	BACKLOG:1774
-CITACAO-POR-LINHA-DERIVA	MORTA	-	2026-10-18	BACKLOG:1793
-TRAVA-FILA1-STRING-E-TRUTHY	MORTA	-	2026-10-19	BACKLOG:1811
-CELULA-DE-ESTADO-TEM-FORMA	MORTA	-	2026-10-19	BACKLOG:1812
-PROTEGE-VAZIA-EM-55-LEIS	VIVA	-	2026-11-20	RELATO:5888, RELATO:5646
-RESIDUO-PREMIG-NO-BIND-MOUNT	VIVA	-	2026-11-20	RELATO:5880, RELATO:5646
-REVERSAO-DA-10-NAO-COBRE-O-CARIMBO-DO-ESPELHO	MORTA	-	2026-10-19	BACKLOG:1826
-APLICACAO-ATIVA-EM-EMPRESA-SEM-CCT	MORTA	-	2026-10-19	BACKLOG:1828
-CENSO-PRATICA-DECLARADA-X-LEI-E-CCT	MORTA	-	2026-10-19	PROMPTS:1294
-O324	MORTA	-	2026-10-22	BACKLOG:1844
-O326	MORTA	-	2026-10-22	BACKLOG:1846
-BREAKER-COSMETICO-DISPARA-SEM-CONTADOR	MORTA	-	2026-10-22	BACKLOG:1853
-PAPEL-PRAZO-CABECALHO	MORTA	-	2026-10-27	BACKLOG:1898
-ESMERIL-V2	VIVA	-	2026-12-06	PROMPTS:3611
-SELO-FASE-12X36-MEIA-NOITE	MORTA	-	2026-10-27	BACKLOG:1923
-DEPLOY-SEM-SOMBRA-SO-NO-1O-ARG	MORTA	-	2026-10-27	BACKLOG:1924 [nao verificado]
-FOTOS-SO-A-DE-HOJE-SEM-LEITOR	MORTA	-	2026-10-26	BACKLOG:1934
-PASTA-DE-SELOS-NO-PUSH	MORTA	-	2026-10-26	BACKLOG:1941 [nao verificado]
-CRONS-DURACAO-CRESCERAM	MORTA	-	2026-10-25	BACKLOG:1953
-AUDITOR-ESPELHO	MORTA	-	2026-10-25	BACKLOG:1958
-AUDIT-[nome]-0311	MORTA	-	2026-11-04	BACKLOG:1967
-VERIFICADOR-EM-FABLE	POUSADA	4377684ae	2026-11-11	4377684ae (item 1), contradiz BACKLOG:2551
-CODEX-CONSTRUTOR-NEGOCIO	POUSADA	a1d70f619	2026-11-07	a1d70f619, contradiz BACKLOG:2066
-CODEX-BANCO-DIRETO	MORTA	-	2026-11-06	PROMPTS:1903
-CONFIG-RAIZ-INERTE-EM-APP	MORTA	-	2026-11-05	PROMPTS:1877
-CODEX-PRE-DESENHO-PILOTO	MORTA	-	2026-11-05	PROMPTS:1886
-BO-[nome]-0511-CENSO	MORTA	-	2026-11-05	BACKLOG:2078
-CODEX-QUEIMA-B	MORTA	-	2026-11-05	BACKLOG:2084
-HJ-INGESTAO-0511	MORTA	-	2026-11-05	BACKLOG:2089
-ESPURIA-E-O-QUE-E	MORTA	-	2026-11-06	PROMPTS:1909
-ESMERIL-SEMANTICA	VIVA	-	2026-11-22	PROMPTS:2804
-E-SEM-VIVA-B-VIGIA-POR-DIA	MORTA	-	2026-11-06	BACKLOG:2277
-BO-[nome]-0611	ABSORVIDA	BO-[nome]-0611-V2	2026-11-06	BACKLOG:2279, BACKLOG:2278
-BUG-DEPLOY-PORTAO-ANTES-DO-MIGRATE	POUSADA	9c07f08a7	2026-11-09	9c07f08a7
-DEPLOY-RESPAWN-SEM-PORTAO	MORTA	-	2026-11-09	PROMPTS:1998 [nao verificado]
-ATOMICIDADE-DA-PORTA-DIVIDA	MORTA	-	2026-11-08	BACKLOG:2532
-SIGPIPE-PRINTF-CAT-GREP-Q	MORTA	-	2026-11-08	BACKLOG:2533
-PORTA-QUE-NAO-AGE	ABSORVIDA	MAPA-DO-FIO-MORTO	2026-11-12	PROMPTS:2160, BACKLOG:2580
-RESPOSTAS-1211-1230	POUSADA	0a747193e	2026-11-12	0a747193e (item 2), contradiz BACKLOG:2582
-HOOK-B3-PAREI-LEGITIMO	VIVA	-	2026-11-19	PROMPTS:2612
-RAIA-2-BO-VISIVEL	VIVA	-	2026-11-11	BACKLOG:2646
-AUDITORIA-TRAVAS-POS-RESET-PADRAO-NA	MORTA	-	2026-11-10	BACKLOG:2653
-BO-ROTULO-FILA-DA-FORMA	VIVA	-	[nao verificado]	[nao verificado]
-BRIEF-COM-PROCEDENCIA	ABSORVIDA	AUDITORIA-DE-TRAVAS-2111	2026-11-21	BACKLOG:2045
-PLACAR-PNA-ESPERADO-POR-DONO	MORTA	-	2026-11-10	BACKLOG:2701
-SELO-MENSAGEM-NO-COMMIT-MSG	MORTA	-	2026-11-09	BACKLOG:2722 [nao verificado]
-PAUTA-PREFIXO-IDENTIDADE-NO-TEXTO	MORTA	-	2026-11-10	BACKLOG:2724
-ACHADO-POR-CASA-TOKEN-EM-PROSA	MORTA	-	2026-11-09	BACKLOG:2728
-AUDITORIA-0911	MORTA	-	2026-11-09	BACKLOG:2733
-SEGREDO-ARGV-RESIDUO	VIVA	-	2026-11-30	BACKLOG:2734
-SOMBRA-CARIMBO-MENTE	VIVA	-	2026-11-30	BACKLOG:2735
-CODEX-2-RAIAS-PORTAO-CPU	VIVA	-	2026-11-21	RELATO:5154, BACKLOG:2042
-PECAS-APOSENTAVEIS-NO-ESTADO	ABSORVIDA	ESMERIL-V2	2026-11-30	BACKLOG:2741, PROMPTS:2021
-AKITA-MERGE-SEM-LINHA	MORTA	-	2026-11-06	BACKLOG:2754
-E-SEM-VIVA-CACA	MORTA	-	2026-11-06	BACKLOG:2757
-CRONS-MARCA-RELOGIO	VIVA	-	2026-11-20	BACKLOG:2766
-CRIVO-AINDA-VALE	MORTA	-	2026-11-05	PROMPTS:1865
-MARCO-DE-CLEAR-NAO-GRAVOU	MORTA	-	2026-11-05	PROMPTS:1873
-TOAST-SELO-APELIDO	MORTA	-	2026-11-04	BACKLOG:2784
-OTIMIZA-DUPLA	MORTA	-	2026-11-04	PROMPTS:1848, fe7fa8259
-CORTES-JSON-DEFASADO	VIVA	-	2026-11-11	BACKLOG:2788
-PROPORCAO-FILA-OPUS-V11	ABSORVIDA	AUDITORIA-DE-TRAVAS-2111	2026-11-21	BACKLOG:2045
-NAO-LAVRADA-PASSADO	VIVA	-	2026-11-12	BACKLOG:2809
-SOMBRA-COM-TETO	VIVA	-	2026-11-12	BACKLOG:2811
-SOMBRA-LEITURA-V3	VIVA	-	2026-11-13	BACKLOG:2814
-ROTA-DA-PISTA-NO-SUITE	VIVA	-	2026-11-16	BACKLOG:2629 [nao verificado]
-PISTA-CERTIFICA-POUSO	VIVA	-	2026-11-21	RELATO:5152 [nao verificado]
-TIPO-DE-BATIDA-DE-PERGUNTA-SEM-AVISO	VIVA	-	2026-11-13	PROMPTS:2239
-API-RETIDOS-ROTULO	VIVA	-	2026-11-13	BACKLOG:807
-RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER	VIVA	-	2026-11-29	PROMPTS:3289
-TENTATIVA-DO-ADMIN-VIRA-COBRANCA	MORTA	-	2026-10-27	BACKLOG:911
-CAL-RODAPE-E-PDF-SEM-CERTIDAO	MORTA	-	2026-10-30	BACKLOG:1185
-O256	POUSADA	914fba409	2026-12-05	914fba409, PROMPTS:3547
-AVISO-ENTRADA-ANTECIPADA	MORTA	-	2026-09-28	BACKLOG:1273
-AVISO-ESPURIA-JANELA (desenho)	MORTA	-	2026-09-28	BACKLOG:1274
-BUG-APP-SESSAO-401	MORTA	-	2026-09-30	66f46a269, BACKLOG:1299
-UI-PAINEL-MOSTRA-O-APP	POUSADA	29e201d0c	2026-11-11	29e201d0c, contradiz BACKLOG:1301
-AVISO-DO-DONO	MORTA	-	2026-09-28	PROMPTS:225
-O223	POUSADA	04392fe41	2026-12-07	04392fe41, BACKLOG:1367
-O225	MORTA	-	2026-10-08	BACKLOG:1381
-O122	VIVA	-	2026-12-07	BACKLOG:1398
-O8	ABSORVIDA	O9	2026-12-07	BACKLOG:1430, PROMPTS:94
-F2	MORTA	-	2026-10-03	PROMPTS:357 (VISAO-FALTAS-FERIAS)
-O30	VIVA	-	2026-11-28	0f16e9470
-O39	MORTA	-	2026-09-25	BACKLOG:1489
-UI-RESCISAO	POUSADA	30ed57d31	2026-12-06	30ed57d31, PROMPTS:3606, contradiz BACKLOG:1515
-O74	MORTA	-	2026-10-24	1d6cadf34
-O148	POUSADA	90bc68d6f	2026-11-20	90bc68d6f (item 1), RELATO:5797, RELATO:5646, contradiz BACKLOG:1586
-O161	MORTA	-	2026-10-03	BACKLOG:1599
-O206	POUSADA	b5700cbb7	2026-12-07	b5700cbb7, RELATO:968, RELATO:969
-O235	MORTA	-	2026-10-10	BACKLOG:1657
-O251	MORTA	-	2026-10-12	BACKLOG:1667
-FOLGA-CONTESTA-DIZ-MANDAR-PARA-CADASTRO	MORTA	-	2026-10-23	BACKLOG:1705
-O274	MORTA	-	2026-10-15	PROMPTS:1235
-O308	MORTA	-	2026-10-18	BACKLOG:1779
-O310-RAIOX	ABSORVIDA	O310	2026-11-20	RELATO:5845, RELATO:5646
-O318	POUSADA	bcc8a8ba9	2026-12-07	bcc8a8ba9, BACKLOG:1798
-UI-MARQUE-AS-CAIXAS-E-PDF-POSTO	MORTA	-	2026-10-27	BACKLOG:1912
-HOLERITE-SHARE-WEBVIEW	MORTA	-	2026-11-04	BACKLOG:1966
-PWA-OFFLINE-APP-SHELL	MORTA	-	2026-11-05	BACKLOG:2074
-PDF-UNIAO-HHMM-ENTRE-DATAS	VIVA	-	2026-11-12	BACKLOG:2239
-ESPURIA-TELA (+ESPELHO-DECIDIU-ICONE)	VIVA	-	2026-11-23	RELATO:4880, RELATO:4874
-APP-MENSAGENS (MSG-1..4)	VIVA	-	2026-11-28	PROMPTS:3276
-BO-0611-10-TELA-DA-TROCA	MORTA	-	2026-11-10	BACKLOG:2691
-G6-PAGINA	MORTA	-	2026-11-06	BACKLOG:2746
-BO-ROTULO-REABRIR-SO-NO-DETALHE	VIVA	-	2026-11-20	RELATO:5807, RELATO:5646
-ESPELHO-LE-A-DECISAO-HE	ABSORVIDA	DST-L1	2026-11-18	BACKLOG:2841, BACKLOG:2840
-RETRATO-HE-DIZ-A-IDADE	VIVA	-	2026-11-18	BACKLOG:2842, BACKLOG:2840
-PDF-MOSTRA-O-PRE-ASSINALADO	ABSORVIDA	INTERVALO-DECLARADO	2026-11-18	BACKLOG:2843, BACKLOG:2840
-JORNADA-EXCEPCIONAL-POR-DATA	MORTA	-	2026-10-28	BACKLOG:825
-ADMIN-ESCREVE-EMPRESA-FORA-DA-PORTA	MORTA	-	2026-10-10	BACKLOG:1368
-CARIMBO-QUE-A-CELULA-DESMENTE	MORTA	-	2026-10-19	BACKLOG:1802
-PLANO-JANELA-POS-RESET	VIVA	-	2026-11-11	PROMPTS:2082
-FUNIL-28-PROCEDENTES	VIVA	-	[nao verificado]	[nao verificado]
-AEJ-GERADOR	VIVA	-	2026-11-18	BACKLOG:2844, BACKLOG:2840
-```
-
-- `CODEX-CONSTRUTOR-NEGOCIO`, `UI-PAINEL-MOSTRA-O-APP` e `UI-RESCISAO` têm pouso no anexo e seguem com estado aberto no BACKLOG. `a1d70f619`, `29e201d0c`, `30ed57d31`, `BACKLOG:2066`, `BACKLOG:1301`, `BACKLOG:1515`.
-- Os pousos de `VERIFICADOR-EM-FABLE`, `RESPOSTAS-1211-1230` e `O148` cobrem o item 1, o item 2 do aval e o item 1, respectivamente. As linhas do BACKLOG ainda trazem etapas abertas. `4377684ae`, `0a747193e`, `90bc68d6f`, `BACKLOG:2551`, `BACKLOG:2582`, `BACKLOG:1586`.
-- A grade indica publicação parcial para `BUG-APP-SESSAO-401`, `O30` e `O310-RAIOX`. Merge ou pouso com esses IDs no anexo `[nao verificado]`. `GRADE-MESTRA:496`, `GRADE-MESTRA:504`, `GRADE-MESTRA:516`. [nao verificado]
-- `MAPA-DO-FIO-MORTO`, `AUDITORIA-DE-TRAVAS-2111` e `DST-L1` são destinos sem registro próprio na grade. `PROMPTS:2160`, `BACKLOG:2045`, `BACKLOG:2841`, `GRADE-MESTRA:453`, `GRADE-MESTRA:459`, `GRADE-MESTRA:477`, `GRADE-MESTRA:527`.
-
-Conferido contra `x_ids.tsv:1`. O bloco TSV tem exatamente **115 linhas de dados**, com cinco colunas e na ordem do anexo.
-
-## 11/12 16:37 · sessao c451504ddc5b · INVENTARIO-PELA-REGRA · leitura · origem=Code
-
-RESUMO: achado | proximo: revisar divergencias de estado | onde: app/docs/BACKLOG.md:2523
-
-VIVA 34, POUSADA 18, ABSORVIDA 1, RENOMEADA 0, MORTA 65. Total 118. [x_ids.tsv:2–119, TSV abaixo]
-
-```tsv
-id	classe	destino_ou_commit	ultima_mexida	prova
-AVISO-ATIVO-SEM-VINCULO-NO-DIA	MORTA	-	2026-10-30	app/docs/BACKLOG.md:1161
-REABRIR-DISPUTA-ADMIN-IGNORA-RETORNO	MORTA	-	2026-10-30	app/docs/BACKLOG.md:1165
-CXR-FALHA-CALADA	MORTA	-	2026-10-30	app/docs/BACKLOG.md:1172
-COL309-SETEMBRO	MORTA	-	2026-10-30	app/docs/BACKLOG.md:1177
-CAL-CUSTO-NO-MAPA-DE-FUROS	VIVA	-	2026-11-20	app/docs/RELATO.md:5328, app/docs/BACKLOG.md:2222
-ENTRADA-BLOQUEADA-SEM-DATA-TURNO	MORTA	-	2026-10-29	app/docs/BACKLOG.md:1198
-POSICAO-FALTAS-E-AUSENCIAS	MORTA	-	2026-10-29	app/docs/BACKLOG.md:1200
-POSICAO-FERIAS-ATE-A-DATA	MORTA	-	2026-10-29	app/docs/BACKLOG.md:1201
-BO2910-ESTRUTURA	MORTA	-	2026-10-29	app/docs/BACKLOG.md:1209
-GRADE-DEPENDE-DA-JANELA	MORTA	-	2026-10-29	app/docs/BACKLOG.md:1218
-PAUTAS-PREFILTRO-REPETIDO	MORTA	-	2026-10-29	app/docs/BACKLOG.md:1220
-OUTBOX-EVENTO-DUPLO	MORTA	-	2026-10-29	app/docs/BACKLOG.md:1221
-JUSTIFICATIVA-ENCERRA-ORIGEM	POUSADA	77eb28ced	2026-10-29	app/docs/BACKLOG.md:1224
-BO-ATESTADO-ANDROID-ERRO-AO-ENVIAR	POUSADA	51cc49842	2026-11-16	app/docs/BACKLOG.md:1242 (pouso do item 2)
-REABRIR-NAO-DESTROI	POUSADA	0204513c4	2026-11-20	app/docs/RELATO.md:5813, app/docs/RELATO.md:5646, app/docs/BACKLOG.md:1245
-HE-DE-14H-NUM-DIA (col945 12/09)	VIVA	-	2026-11-16	app/docs/BACKLOG.md:1254
-BUG-ANCORA-NAO-REGENERA	POUSADA	b1da952f4	2026-11-16	app/docs/BACKLOG.md:1269
-O-HAIKU-INVESTIGA	MORTA	-	2026-10-05	app/docs/PROMPTS.md:1065, app/docs/BACKLOG.md:1279 (juiz DESVIO-DE-CADASTRO → FAMILIA-FASE-12x36)
-O-JANELA-HE	VIVA	-	2026-11-20	app/docs/RELATO.md:5661, app/docs/RELATO.md:5646
-CHAMADO-NASCE-EM-EXPORTADA	MORTA	-	2026-09-30	app/docs/BACKLOG.md:1288
-COL369-TRES-RESTANTES	MORTA	-	2026-10-01	app/docs/BACKLOG.md:1307
-O-GEO-DECISAO	VIVA	-	2026-11-16	app/docs/BACKLOG.md:1316
-O146	POUSADA	cfd4ff830	2026-12-07	app/docs/BACKLOG.md:1322
-O236	MORTA	-	2026-10-13	app/docs/PROMPTS.md:1211
-O121	MORTA	-	2026-10-30	app/docs/PROMPTS.md:1674
-O123	MORTA	-	2026-10-03	16aa27929
-O118	POUSADA	96beb8035	2026-12-07	app/docs/BACKLOG.md:1402
-O101	VIVA	-	2026-11-20	app/docs/RELATO.md:5905, app/docs/RELATO.md:5904
-O99	VIVA	-	2026-12-07	app/docs/BACKLOG.md:1421
-O10	VIVA	-	2026-11-19	app/docs/PROMPTS.md:2624
-HE-OCORRENCIA-COMO-LINHA	MORTA	-	2026-10-02	83cc01c27
-LOTE-1-PENDENTES	MORTA	-	2026-10-01	app/docs/BACKLOG.md:1448
-LOTE-ATRASO-ADMITIDO	MORTA	-	2026-10-01	app/docs/BACKLOG.md:1453
-O28	VIVA	-	2026-11-16	app/docs/BACKLOG.md:1478
-O38	MORTA	-	2026-10-02	d21f59f66, app/docs/BACKLOG.md:1489 (item a → O39)
-O43	MORTA	-	2026-09-25	app/docs/BACKLOG.md:1493
-O58	VIVA	-	2026-12-06	app/docs/RELATO.md:1942
-O96	MORTA	-	2026-09-27	app/docs/BACKLOG.md:1556
-O144	MORTA	-	2026-10-03	app/docs/BACKLOG.md:1584
-O147	MORTA	-	2026-10-03	app/docs/BACKLOG.md:1585
-O151	MORTA	-	2026-10-03	app/docs/BACKLOG.md:1589
-O157	MORTA	-	2026-10-03	app/docs/BACKLOG.md:1594
-O175	VIVA	-	2026-11-16	app/docs/BACKLOG.md:1614
-O199	POUSADA	447bb013a	2026-11-16	app/docs/BACKLOG.md:1638
-O202	MORTA	-	2026-10-05	app/docs/BACKLOG.md:1641
-O204	POUSADA	d2cf66065	2026-12-07	app/docs/BACKLOG.md:1643
-O213	VIVA	-	2026-12-07	app/docs/BACKLOG.md:1649
-O243	VIVA	-	2026-12-06	app/docs/PROMPTS.md:3611
-PORTA-CELULA-EDITADA	MORTA	-	2026-10-23	app/docs/BACKLOG.md:1687
-INTERVALO-DECLARADO	VIVA	-	2026-11-18	app/docs/BACKLOG.md:1688, app/docs/PROMPTS.md:2537
-REGEN-EXPORTADA-SEM-EFEITO	MORTA	-	2026-10-25	app/docs/BACKLOG.md:1697
-INTERMITENTE-BATIDA-SOLTA	MORTA	-	2026-10-24	app/docs/BACKLOG.md:1711
-INTERMITENTE-K-FORA-DO-DNA	VIVA	-	2026-11-16	app/docs/BACKLOG.md:1712, app/docs/PROMPTS.md:2410
-INTERMITENTE-CONVOCACAO-CADASTRO	VIVA	-	2026-11-19	app/docs/BACKLOG.md:1713
-O269	MORTA	-	2026-10-19	app/docs/PROMPTS.md:1286
-O270	MORTA	-	2026-10-13	app/docs/BACKLOG.md:1740
-O271	POUSADA	7ea7d4028	2026-12-07	app/docs/BACKLOG.md:1741
-O273	POUSADA	d9a32f552	2026-12-07	app/docs/BACKLOG.md:1743
-O275	VIVA	-	2026-11-20	app/docs/RELATO.md:7611
-O277	VIVA	-	2026-11-20	app/docs/RELATO.md:5683, app/docs/RELATO.md:5646
-O281	MORTA	-	2026-10-15	app/docs/BACKLOG.md:1752
-O282	MORTA	-	2026-10-15	app/docs/BACKLOG.md:1753
-O314	MORTA	-	2026-10-18	app/docs/BACKLOG.md:1785
-CARIMBO-POR-ORIGEM	VIVA	-	2026-11-16	app/docs/BACKLOG.md:1789, app/docs/PROMPTS.md:2410
-EMPATES-SEM-VIGENCIA	VIVA	-	2026-11-16	app/docs/BACKLOG.md:1792, app/docs/PROMPTS.md:2410
-EXPIRA-EM-ANDA-COM-HOJE	MORTA	-	2026-10-18	app/docs/BACKLOG.md:1794
-FIO-MORTO-NASCE-NO-DIA-21	MORTA	-	2026-10-18	app/docs/BACKLOG.md:1796
-GRAVADO-NAO-CARIMBA-A-REGUA	VIVA	-	2026-11-16	app/docs/BACKLOG.md:1815, app/docs/PROMPTS.md:2410
-ESCREVER-CORTA-PAUTA-EM-SILENCIO	MORTA	-	2026-10-19	app/docs/BACKLOG.md:1821
-COL30-FORA-DOS-TRES-CONJUNTOS-DA-FOLHA	MORTA	-	2026-10-19	app/docs/BACKLOG.md:1829
-ABRANGENCIA-DOS-QUATRO-INSTRUMENTOS-SEM-PDF	MORTA	-	2026-10-19	app/docs/BACKLOG.md:1830
-PERCENTUAL-DO-NOTURNO-SEM-LEITOR	MORTA	-	2026-10-19	app/docs/BACKLOG.md:1831
-JANELA-DO-NOTURNO-CRAVADA	VIVA	-	2026-11-20	app/docs/RELATO.md:5693, app/docs/RELATO.md:5646
-EXCEDENTE-IGNORA-O-SINDICATO	MORTA	-	2026-10-19	app/docs/BACKLOG.md:1833
-TOLERANCIA-SEM-LEITOR	VIVA	-	2026-12-11	5ef852250
-INTERVALO-MINIMO-SEM-LEITOR	MORTA	-	2026-10-19	app/docs/BACKLOG.md:1835
-TETO-SEMANAL-12X36-INEXISTENTE	MORTA	-	2026-10-19	app/docs/BACKLOG.md:1836
-RUBRICA-DE-PRONTIDAO-INEXISTENTE	MORTA	-	2026-10-19	app/docs/BACKLOG.md:1837
-FURO-APURADO-FALSE-EM-VEZ-DE-NONE	MORTA	-	2026-10-19	app/docs/BACKLOG.md:1838
-TRES-GRAFIAS-DE-HOJE-MENOS-UM	MORTA	-	2026-10-19	app/docs/BACKLOG.md:1839
-BO-HE-RECUSAR-LOTE-500	VIVA	-	2026-11-20	app/docs/RELATO.md:5667, app/docs/RELATO.md:5646
-SEM-CELULA-11-DEVE-TER-CELULA	POUSADA	a391c6e4e	2026-10-25	app/docs/BACKLOG.md:1850
-ORIGEM-DISPUTA-S84-RETRO	MORTA	-	2026-10-25	app/docs/BACKLOG.md:1856
-FALTA-EM-FOLGA-VIRA-NUNCA-BATEU	MORTA	-	2026-10-25	app/docs/BACKLOG.md:1861
-SILENCIO-SEM-PRAZO	MORTA	-	2026-10-26	app/docs/BACKLOG.md:1890
-HE100-SEM-PREVISTO-SOZINHA	MORTA	-	2026-10-27	app/docs/BACKLOG.md:1891
-PERIODO-RELER-SEM-CHAMADOR	MORTA	-	2026-10-27	app/docs/BACKLOG.md:1896
-ESMERIL-EXIGE-MEMOS-NO-TRY	MORTA	-	2026-10-27	app/docs/BACKLOG.md:1899
-LAUDO-col33-0310	VIVA	-	2026-11-20	app/docs/RELATO.md:5732, app/docs/RELATO.md:5646
-PRACA-TOLERANCIA-SEM-LEITOR	MORTA	-	2026-10-26	app/docs/BACKLOG.md:1940
-RBAC-ESCRITA-POR-PAPEL	MORTA	-	2026-10-30	app/docs/BACKLOG.md:1959
-TOAST-CORRIDA-2O-POST	MORTA	-	2026-11-04	app/docs/BACKLOG.md:1970
-PEP-REENTRADA-FILA	MORTA	-	2026-11-06	app/docs/BACKLOG.md:2055
-EFEITO-NONE-UM-LEITOR	VIVA	-	2026-11-20	app/docs/RELATO.md:5821, app/docs/RELATO.md:5646
-SNC2-FILA	MORTA	-	2026-11-05	app/docs/BACKLOG.md:2080
-H12H06-SEPARA-E-CRONTAB	MORTA	-	2026-11-05	app/docs/BACKLOG.md:2091
-DIA-SEM-TRABALHO-PORTA	VIVA	-	2026-11-20	app/docs/RELATO.md:5659, app/docs/RELATO.md:5646
-[nome]-NAO-DESFAZ-O-PAPEL	POUSADA	94bb5c8f4	2026-11-18	app/docs/BACKLOG.md:2833
-ESCALA-NAO-DESCREVE	POUSADA	315a4a194	2026-12-05	app/docs/PROMPTS.md:3533
-AUSENCIA-UMA-VIGENTE	VIVA	-	[nao verificado]	[nao verificado]
-PAINEL-SITUACIONAL-UM-MONTADOR	MORTA	-	2026-11-06	app/docs/BACKLOG.md:2261
-ESMERIL-SEM-INSTANTE	POUSADA	db5560789	2026-11-06	19aeede11, app/docs/BACKLOG.md:2267 (fatia 1)
-ESMERIL-SEM-BORDA	VIVA	-	[nao verificado]	[nao verificado]
-ESMERIL-SEM-DIAS-PREVISTOS	VIVA	-	[nao verificado]	[nao verificado]
-V2-BUGS-DO-MOTOR	POUSADA	8ba232561	2026-11-07	ffbda473e, app/docs/BACKLOG.md:2272 (pouso do item 2)
-LOTE-VALIDAR-VIRA-JOB	MORTA	-	2026-11-06	app/docs/BACKLOG.md:2276
-HJ-090	POUSADA	149d43e86	2026-11-14	0a567a225, app/docs/BACKLOG.md:2284
-FRAC5	ABSORVIDA	FRAC5-MINIMO-5	2026-11-14	app/docs/BACKLOG.md:794 (transferência da cura)
-JUSTIFICATIVA-PAGA-O-PERIODO	VIVA	-	2026-11-19	app/docs/RELATO.md:6469
-HOLERITE-ZIP-MATRICULA	POUSADA	052418abf	2026-12-10	app/docs/PROMPTS.md:3649, app/docs/BACKLOG.md:2523
-BO-0611-05	POUSADA	fb9269ea9	2026-11-24	18826e297, app/docs/BACKLOG.md:2570
-DECLARADO-X-GRAVADO	VIVA	-	2026-11-18	app/docs/PROMPTS.md:2579
-RAIA-INTERVALO-1811-1650	VIVA	-	2026-11-18	app/docs/PROMPTS.md:2569
-BATIDA-ID-DO-CLIQUE	VIVA	-	2026-11-11	app/docs/BACKLOG.md:2672
-ADMIN-FECHA-SEM-MOTIVO	VIVA	-	2026-11-11	app/docs/BACKLOG.md:2684
-G3G4-ESTRUTURA-RESIDUO	MORTA	-	2026-11-06	app/docs/BACKLOG.md:2761
-C6-IDENTITY-MAP	MORTA	-	2026-11-05	app/docs/PROMPTS.md:1864
-FUROS-EMPRESA-TIMEOUT	MORTA	-	2026-11-04	app/docs/BACKLOG.md:2783
-```
-
-- `HOLERITE-ZIP-MATRICULA` contradiz BACKLOG:2523, que mantém `ABERTA`. [052418abf, app/docs/BACKLOG.md:2523]
-- `HJ-090` contradiz BACKLOG:2284, que mantém `ABERTA`. [149d43e86, app/docs/BACKLOG.md:2284]
-- `[nome]-NAO-DESFAZ-O-PAPEL` contradiz BACKLOG:2833, que mantém a obra em construção com pouso pendente. [94bb5c8f4, app/docs/BACKLOG.md:2833]
-- `BO-0611-05` contradiz BACKLOG:2570 para o escopo sem GPS. O aval separou os casos de desligado e férias. [fb9269ea9, app/docs/BACKLOG.md:2570, app/docs/PROMPTS.md:2066]
-- `ESMERIL-SEM-INSTANTE` contradiz BACKLOG:2267 quanto à fatia 1, que já pousou. [19aeede11, app/docs/BACKLOG.md:2267]
-- `V2-BUGS-DO-MOTOR` tem pouso parcial. O BACKLOG registra o item 2 no ar e os itens 1, 3, 4 e 5 abertos. [ffbda473e, app/docs/BACKLOG.md:2272]
-- `FRAC5-MINIMO-5`, destino da cura de `FRAC5`, consta apenas no rescaldo histórico, fora da contagem de obras da Grade. O texto pousou sob `FRAC5-TEXTO`. [app/docs/BACKLOG.md:794, app/docs/GRADE-MESTRA.md:1808, app/docs/GRADE-MESTRA.md:1816, 14b61c124]
-
-Conferido: **118 linhas de dados**, cinco colunas por linha e a mesma ordem do anexo. [x_ids.tsv:2–119]
-
-## 11/12 16:36 · sessao 730813a7f7da · INVENTARIO-PELA-REGRA · leitura · origem=Code
-
-RESUMO: achado | proximo: conferir a marca NO AR do wrapper | onde: app/docs/GRADE-MESTRA.md:334
-
-VIVA 22 · POUSADA 10 · ABSORVIDA 2 · RENOMEADA 0 · MORTA 84 · **Total 118** — contagem do TSV sobre `x_ids.tsv:2–119`.
-
-```tsv
-id	classe	destino_ou_commit	ultima_mexida	prova
-CICLO-C-CEL-TEMPLATE	VIVA	-	2026-11-11	app/docs/BACKLOG.md:2790
-EFEITO-SEM-FALLBACK-CATALOGO	VIVA	-	2026-11-12	app/docs/BACKLOG.md:2792
-TRANCA-VIVAS-08-FILA	VIVA	-	2026-11-12	app/docs/BACKLOG.md:2808
-SETNULL-ORFA-DNA	VIVA	-	2026-11-13	app/docs/BACKLOG.md:2812
-EMPRESAS-EM-OPERACAO-LE-CADASTRO	VIVA	-	2026-11-17	app/docs/BACKLOG.md:2502
-ORACULO-E6-43-DEFEITOS	VIVA	-	2026-12-11	02f3034b2
-DESLIGADOS-RETIDOS-UNIVERSO	VIVA	-	2026-12-03	a1835862a
-RAIA-PREPARACAO	VIVA	-	2026-11-13	app/docs/BACKLOG.md:802
-BO-[nome]-1311-ROTEIRO	VIVA	-	2026-11-30	app/docs/BACKLOG.md:803
-SELOS-CANON-I1	POUSADA	3803e6623	2026-11-09	3803e6623
-SELOS-CANON-I3	MORTA	-	2026-11-09	app/docs/PROMPTS.md:2025
-SELOS-CANON-I2	MORTA	-	2026-11-08	app/docs/BACKLOG.md:813
-ADR-NAS-LEIS	MORTA	-	2026-10-27	app/docs/BACKLOG.md:820
-LAUDO-[nome]-COL94-1610	MORTA	-	2026-10-27	app/docs/PROMPTS.md:1549
-SOMBRA-X-PROD-COL988-124639	MORTA	-	2026-10-28	app/docs/BACKLOG.md:872
-SOMBRA-NAO-CABE-ANTES-DO-VIZINHO	MORTA	-	2026-10-28	app/docs/BACKLOG.md:874
-ODOMETRO-DE-REGRAS	MORTA	-	2026-10-31	app/docs/BACKLOG.md:962
-TRAVA-MENOS-FILA	VIVA	-	2026-11-11	app/docs/BACKLOG.md:3284
-TRAVA-COBERTURA	MORTA	-	2026-10-31	4af418e12
-ADR-0003-CELULA-TRES-NATUREZAS	MORTA	-	2026-10-31	app/docs/PROMPTS.md:1747
-PADRAO-DE-CIMA	VIVA	-	2026-11-15	app/docs/BACKLOG.md:970
-LEI-AKITA-RESIDUO	MORTA	-	2026-10-31	app/docs/BACKLOG.md:972
-FASE-CONFLITANTE-VINCULO-DO-DIA	MORTA	-	2026-11-01	app/docs/BACKLOG.md:979
-CONTENCAO-QUE-MORDE-V2	MORTA	-	2026-11-01	app/docs/PROMPTS.md:1806
-E3-GRADE-POR-TURNO-MEDIR	MORTA	-	2026-10-31	app/docs/BACKLOG.md:1075
-RELATO-ESCRITOR-FORA-DO-FLOCK	MORTA	-	2026-10-31	app/docs/BACKLOG.md:1084
-E4-S4-ENCERRADOS	MORTA	-	2026-10-31	app/docs/BACKLOG.md:1087
-CODS-ORFAO14H-SEM-GATILHO	MORTA	-	2026-11-02	app/docs/BACKLOG.md:1097
-ENCADEADO-0111-SEM-CARIMBO	MORTA	-	2026-11-02	app/docs/BACKLOG.md:1098
-DEPLOY-RELOAD-RESIDUOS	MORTA	-	2026-11-04	app/docs/BACKLOG.md:1100
-REVERSAO-PELA-PORTA	MORTA	-	2026-11-02	app/docs/BACKLOG.md:1106
-CODEX-LICOES	MORTA	-	2026-10-31	app/docs/BACKLOG.md:1113
-SELO-SETUP-COPIADO-DE-FREEZE	MORTA	-	2026-10-31	app/docs/BACKLOG.md:1130
-HX-AUTOR-MUDO-REGEX	VIVA	-	[nao verificado]	[nao verificado]
-FIO-ESTADO-LE-O-ALCANCE	MORTA	-	2026-10-31	e3fc551ac + app/docs/BACKLOG.md:1135
-ALERTA-DESCARTES-DO-CODEX	MORTA	-	2026-10-30	app/docs/BACKLOG.md:1153
-CODEX-ESCREVE-RED-WRAPPER	ABSORVIDA	CCM-OPCAO-A	2026-11-27	app/docs/BACKLOG.md:1154
-FIO-DO-ADMIN-NO-ESTADO	MORTA	-	2026-10-30	app/docs/BACKLOG.md:1156
-VETO-VIGIA-NO-PLACAR	MORTA	-	2026-10-30	app/docs/BACKLOG.md:1160
-TESTES-QUE-NAO-PROVAM-[nome]	MORTA	-	2026-10-30	app/docs/BACKLOG.md:1162
-TESTE-DESLIGADO-C2-VACUO	MORTA	-	2026-10-30	app/docs/BACKLOG.md:1167
-SELO-CARIMBO-VIRADA	MORTA	-	2026-10-30	app/docs/BACKLOG.md:1171
-CAL-PALAVRA-BANDAID	MORTA	-	2026-10-30	app/docs/BACKLOG.md:1180
-CAL-TESTE-HOJE-SEM-PREVISTO	MORTA	-	2026-10-30	app/docs/BACKLOG.md:1184
-DISJUNTOR-E-CLEAR-RAPIDO	MORTA	-	2026-10-30	48958eea7 + app/docs/RELATO-ARQUIVO.md:48295
-SUITE-POR-IMPACTO	POUSADA	08928f59b	2026-12-05	08928f59b + 6d8513b8d
-CODEX-CONTEXTO-DA-CASA	VIVA	-	2026-11-15	app/docs/BACKLOG.md:1190
-CODEX-ASTRA-NA-VOLTA-FINAL	MORTA	-	2026-10-30	app/docs/BACKLOG.md:1191
-CODEX-SONDA-LEITURA	POUSADA	2cc71cc8a	2026-10-29	2cc71cc8a + app/docs/RELATO-ARQUIVO.md:49045
-CODEX-PADRAO-PRO	POUSADA	2cc71cc8a	2026-10-29	2cc71cc8a + app/docs/RELATO-ARQUIVO.md:49045
-MAIS-CODEX-PLACAR	MORTA	-	2026-10-29	app/docs/PROMPTS.md:1640
-ESPERA-SEM-TURNO	POUSADA	bdcad6193	2026-10-29	bdcad6193 + app/docs/BACKLOG.md:1197
-CODEX-RETORNO-0511	MORTA	-	2026-10-29	app/docs/BACKLOG.md:1204
-SELO-DIA-PELO-SIGNIFICADO	ABSORVIDA	JUIZ-DO-PAR-GRUPO-1	2026-10-29	app/docs/BACKLOG.md:1206 + app/docs/BACKLOG.md:945
-PUBLICA-NO-EVENTO	POUSADA	8ea0a691d	2026-10-29	8ea0a691d + app/docs/RELATO-ARQUIVO.md:49085
-RELATO-ETAPAS-DO-CUSTO	MORTA	-	2026-10-29	app/docs/BACKLOG.md:1217
-GATE-EXPORT-10	MORTA	-	2026-10-22	app/docs/BACKLOG.md:1246
-FILA-FORA-DO-BLOCO-QUE-O-HOOK-LE	MORTA	-	2026-10-21	app/docs/BACKLOG.md:1247
-~~PROVA-DOMINIO~~	MORTA	-	2026-09-28	app/docs/BACKLOG.md:1268
-O98	VIVA	-	2026-12-04	app/docs/PROMPTS.md:3509
-SUITE-DO-NUCLEO-ENTRA-NA-REGUA	MORTA	-	2026-10-04	cb84a4ac2
-SOMBRA_BLOCO_NA_JANELA-SEM-LEITOR	MORTA	-	2026-10-22	app/docs/BACKLOG.md:1333
-O234	MORTA	-	2026-10-09	app/docs/BACKLOG.md:1371
-O237	MORTA	-	2026-10-10	app/docs/BACKLOG.md:1373
-O240	MORTA	-	2026-10-10	app/docs/BACKLOG.md:1376
-O241	MORTA	-	2026-10-10	app/docs/BACKLOG.md:1377
-O242	MORTA	-	2026-10-10	app/docs/BACKLOG.md:1378
-O226	MORTA	-	2026-10-08	app/docs/BACKLOG.md:1380
-O212	MORTA	-	2026-10-08	app/docs/PROMPTS.md:1086
-HIGIENE-DE-CONTEXTO	POUSADA	d6cb0c06b	2026-11-20	d6cb0c06b + app/docs/RELATO.md:5915 + app/docs/RELATO.md:5904
-O18	VIVA	-	2026-12-07	app/docs/BACKLOG.md:1466
-O31	VIVA	-	2026-11-20	app/docs/RELATO.md:5854 + app/docs/RELATO.md:5646
-O42	MORTA	-	2026-09-25	app/docs/PROMPTS.md:149
-O46	MORTA	-	2026-09-25	app/docs/BACKLOG.md:1496
-O55	MORTA	-	2026-09-26	app/docs/BACKLOG.md:1509
-O57	VIVA	-	2026-12-07	app/docs/BACKLOG.md:1511
-O64	MORTA	-	2026-09-26	app/docs/BACKLOG.md:1530
-O75	MORTA	-	2026-09-27	app/docs/BACKLOG.md:1546
-O79	MORTA	-	2026-09-27	app/docs/BACKLOG.md:1550
-O91	MORTA	-	2026-09-27	c5337c0fa + app/docs/BACKLOG.md:1560
-O82	MORTA	-	2026-09-27	fb20381f5 + app/docs/BACKLOG.md:1566
-O132	MORTA	-	2026-10-03	app/docs/BACKLOG.md:1569
-O133	VIVA	-	2026-12-07	app/docs/BACKLOG.md:1570
-O137	POUSADA	aa6d4ba7c	2026-12-07	aa6d4ba7c + app/docs/BACKLOG.md:1574
-O138	MORTA	-	2026-10-03	app/docs/BACKLOG.md:1576
-O150	MORTA	-	2026-10-03	app/docs/BACKLOG.md:1588
-O153	MORTA	-	2026-10-03	app/docs/BACKLOG.md:1597
-O165	MORTA	-	2026-10-03	app/docs/BACKLOG.md:1603
-O173	MORTA	-	2026-10-04	app/docs/BACKLOG.md:1612
-O174	MORTA	-	2026-10-04	app/docs/BACKLOG.md:1613
-O176	VIVA	-	2026-11-20	app/docs/PROMPTS.md:2698
-O187	MORTA	-	2026-10-04	app/docs/BACKLOG.md:1626
-O188	MORTA	-	2026-10-04	app/docs/BACKLOG.md:1627
-O192	VIVA	-	2026-12-07	app/docs/RELATO.md:1075
-O196	MORTA	-	2026-10-05	app/docs/BACKLOG.md:1635
-O203	MORTA	-	2026-10-05	app/docs/BACKLOG.md:1642
-O205	MORTA	-	2026-10-05	app/docs/BACKLOG.md:1644
-O230	POUSADA	e38d4039b	2026-10-23	e38d4039b + app/docs/PROMPTS.md:1366
-O233	MORTA	-	2026-10-09	app/docs/BACKLOG.md:1656
-RELATO-CURTO-SELO	MORTA	-	2026-10-10	app/docs/BACKLOG.md:1659
-O244	MORTA	-	2026-10-10	app/docs/BACKLOG.md:1660
-O245	MORTA	-	2026-10-28	app/docs/BACKLOG.md:927
-HAIKU-CELULA-E-FOLGA	MORTA	-	2026-10-24	app/docs/BACKLOG.md:1715
-PORTAO-FATURAMENTO-A1	MORTA	-	2026-10-24	app/docs/BACKLOG.md:1722
-PORTAO-FATURAMENTO-RESTO	MORTA	-	2026-10-24	app/docs/BACKLOG.md:1723
-SOMBRA-SH-PROSA-DA-LAVRA	MORTA	-	2026-10-24	app/docs/BACKLOG.md:1724
-VIGIA-FIO-BEST-EFFORT-TIPO-MARCO	MORTA	-	2026-10-24	app/docs/BACKLOG.md:1730
-O279	VIVA	-	2026-11-18	app/docs/PROMPTS.md:2514
-O283	MORTA	-	2026-10-15	app/docs/BACKLOG.md:1754
-O285	MORTA	-	2026-10-15	app/docs/BACKLOG.md:1756
-O293	MORTA	-	2026-10-16	app/docs/BACKLOG.md:1764
-O294	MORTA	-	2026-10-16	app/docs/BACKLOG.md:1765
-O296	VIVA	-	2026-11-20	app/docs/RELATO.md:5917 + app/docs/RELATO.md:5904
-O297	POUSADA	5fdb03e50	2026-10-24	5fdb03e50 + app/docs/RELATO-ARQUIVO.md:50628
-O298	MORTA	-	2026-10-16	app/docs/BACKLOG.md:1769
-O299	MORTA	-	2026-10-16	app/docs/BACKLOG.md:1770
-O301	MORTA	-	2026-10-16	app/docs/BACKLOG.md:1772
-O302	MORTA	-	2026-10-16	app/docs/BACKLOG.md:1773
-```
-
-- `CODEX-ESCREVE-RED-WRAPPER` consta como NO AR em `app/docs/GRADE-MESTRA.md:334`. Pouso do ID no anexo [nao verificado]. O destino `CCM-OPCAO-A`, citado em `app/docs/BACKLOG.md:1154`, está ausente como ID da grade.
-- `SUITE-POR-IMPACTO` (`08928f59b`) contradiz BACKLOG:1188, que registra a reabertura em 04/12 e o congelamento em 05/12.
-- `CODEX-SONDA-LEITURA` e `CODEX-PADRAO-PRO` (`2cc71cc8a`) contradizem BACKLOG:1194 e BACKLOG:1195, que ainda registram ambas em construção.
-- `PUBLICA-NO-EVENTO` (`8ea0a691d`) contradiz BACKLOG:1210, que ainda mostra a parte 1 em construção.
-- `ESPERA-SEM-TURNO` pousou nos itens 1 e selo (`bdcad6193`). O item 3 segue na fila em `app/docs/BACKLOG.md:1197`.
-- `HIGIENE-DE-CONTEXTO` teve pouso parcial (`d6cb0c06b`). O item 5 segue pendente em `app/docs/BACKLOG.md:1436`.
-- `O230` teve o pouso 1 (`e38d4039b`). O pouso 2 segue pendente em `app/docs/BACKLOG.md:1654`.
-- `O297` teve pouso de complemento (`5fdb03e50`). O vigia segue registrado em `app/docs/BACKLOG.md:1768`.
-
-Conferência final do TSV contra `x_ids.tsv:2–119` — **exatamente 118 linhas de dados**, na ordem do anexo.
-
-## 11/12 16:35 · sessao 0f5851a43112 · INVENTARIO-PELA-REGRA · leitura · origem=Code
-
-RESUMO: achado | proximo: conferir as divergencias da grade contra os hashes e destinos citados | onde: app/docs/GRADE-MESTRA.md:39
-
-VIVA 25 · POUSADA 28 · ABSORVIDA 5 · RENOMEADA 0 · MORTA 60 · total 118 (x_ids.tsv:2, x_ids.tsv:119; r.md:7, r.md:124).
-
-```tsv
-id	classe	destino_ou_commit	ultima_mexida	prova
-PERGUNTA-SEM-SELO	POUSADA	2359b756d	2026-11-08	PROMPTS:1991, classe [5], contradiz BACKLOG:814
-JUIZ-DO-PAR-DUAS-ENTRADAS	MORTA	-	2026-10-29	BACKLOG:908
-COBERTURA-PARCIAL-UM-JUIZ	POUSADA	97bcb01c3	2026-12-07	RELATO:968 e RELATO:964, contradiz BACKLOG:918
-FIO-LE-O-JUIZ	POUSADA	7c9e4c274	2026-10-28	BACKLOG:926 (complemento de FECHAR-PERGUNTA-A-PREMISSA)
-CXR-TELA-LE-O-MOTOR	POUSADA	94d41ea56	2026-11-08	94d41ea56
-C6-TETO-MARCO-PENDENTE	MORTA	-	2026-10-30	BACKLOG:951
-PASSIVO-VALIDADO-K6	MORTA	-	2026-10-30	BACKLOG:952
-PROGRAMA-CELULA-E-O-DIA	POUSADA	7da04cc63	2026-10-30	7da04cc63, item 5, contradiz BACKLOG:954
-GRADE-FOLGA-JUIZ	POUSADA	6f583cbc2	2026-11-01	6f583cbc2, contradiz BACKLOG:978
-A2-RAISE-NO-FUROS	MORTA	-	2026-11-02	BACKLOG:1017
-O261-E-F5C-PERGUNTA-SEM-ACAO-POSSIVEL	VIVA	-	2026-11-20	RELATO:5714 e RELATO:5646
-E1-PERGUNTA-AO-DP-CONTADOR	MORTA	-	2026-10-31	BACKLOG:1032
-V-FASE-AS-OF-CADASTRO-SEM-LINHA	MORTA	-	2026-10-31	BACKLOG:1037
-BUG-ENC-CELULAS-FORMA	POUSADA	7825fec5b	2026-11-25	RELATO:4603 e RELATO:4602
-MODO-COMUM-OUT-DO-LOTE	POUSADA	fc62165a2	2026-11-05	BACKLOG:1095
-BACKFILL-UNICO	MORTA	-	2026-11-04	PROMPTS:1831
-ISENTO-PONTO-JUIZ-REGISTRADO	MORTA	-	2026-11-02	BACKLOG:1104
-RESPONDIDA-SEM-TEXTO-DUAS-COPIAS	MORTA	-	2026-10-30	BACKLOG:1137
-DIA-DA-PERGUNTA-E-O-TURNO	ABSORVIDA	O261	2026-10-30	BACKLOG:1175
-O261-VETO-NA-PORTA	POUSADA	af811fe3c	2026-10-30	BACKLOG:1176 (pouso A, complemento de O261)
-EXPIRACAO-DA-ABERTA-COPIA-ANTIGA	POUSADA	20fc5accd	2026-12-07	BACKLOG:1226
-JUIZ-PERGUNTA-VIVA-MUDA-SEM-FATO	POUSADA	4be784ffb	2026-10-28	BACKLOG:1227
-JUIZ-DE-DONO-DO-DIA	VIVA	-	2026-11-20	PROMPTS:2698
-VINCULO-LINHA-DO-TEMPO	VIVA	-	2026-11-20	RELATO:5346
-O-DIA-PAGO	MORTA	-	2026-09-30	PROMPTS:283
-PLACAR-ESTRUTURAL	VIVA	-	2026-12-04	PROMPTS:3477
-L111-ORFAOS-DO-MOTOR	MORTA	-	2026-10-15	BACKLOG:1332
-O219	POUSADA	374b77123	2026-12-07	BACKLOG:1366
-O228	POUSADA	31fce87c5	2026-12-07	BACKLOG:1370
-O218	POUSADA	1b6d5d029	2026-12-07	BACKLOG:1383, contradiz BACKLOG:1383
-O221	POUSADA	52bfc524b	2026-12-07	BACKLOG:1384
-O129	MORTA	-	2026-10-03	BACKLOG:1389
-O117	MORTA	-	2026-10-02	626186b16
-O105	MORTA	-	2026-09-30	BACKLOG:1415
-O44	POUSADA	70d159b9d	2026-12-07	BACKLOG:1494
-O54	VIVA	-	2026-12-06	PROMPTS:3611
-O95	VIVA	-	2026-12-07	BACKLOG:1555
-O92	MORTA	-	2026-10-03	BACKLOG:1559
-O136	MORTA	-	2026-10-03	BACKLOG:1573
-CHAMADO-EM-RAIA	POUSADA	23450e7e9	2026-10-08	c28d1c15b, contradiz BACKLOG:1578
-DOSSIES-DAS-CELULAS	MORTA	-	2026-10-03	PROMPTS:521
-O142	VIVA	-	2026-12-07	BACKLOG:1582
-O177	MORTA	-	2026-10-04	BACKLOG:1616
-O178	MORTA	-	2026-10-04	BACKLOG:1617
-O179	MORTA	-	2026-10-04	BACKLOG:1618
-O180	MORTA	-	2026-10-04	BACKLOG:1619
-O183	MORTA	-	2026-10-04	BACKLOG:1622
-O229	MORTA	-	2026-10-08	BACKLOG:1650
-O216	MORTA	-	2026-10-08	PROMPTS:1086
-SOBRA-NA-BORDA-O-QUE-FICOU	MORTA	-	2026-10-15	BACKLOG:1677
-ATA-NAO-DISPENSA-JUSTIFICADA	POUSADA	44e268a89	2026-10-23	da54d3a3e
-CONCORDE-PREVISTO-ZERO	MORTA	-	2026-10-23	BACKLOG:1702
-ESPELHO-VERDADE-REMEDIDO	MORTA	-	2026-10-24	PROMPTS:1405
-C5-LISTA-DE-FROTA	ABSORVIDA	BUG-FERIADO	2026-10-24	BACKLOG:1714
-FERIADO-DIA-CHAVE	MORTA	-	2026-10-24	BACKLOG:1717
-LISTA-POR-COMPETENCIA	ABSORVIDA	ESCALA-CERTA-DETERMINISTICA	2026-10-24	BACKLOG:1719
-REGUA-DO-PERIODO-COMPLEMENTO-19-10	ABSORVIDA	REGUA-DO-PERIODO	2026-11-30	BACKLOG:1819
-O327	VIVA	-	2026-11-26	RELATO:4408
-RETIFICACAO-DA-10-8069-PRIMEIRO	MORTA	-	2026-10-22	BACKLOG:1852
-REABRIR-PERGUNTA-A-PREMISSA	POUSADA	bdfad18fe	2026-10-31	PROMPTS:1705, BACKLOG:1872
-LOTE-VAZA-ENTRE-COLABS	MORTA	-	2026-10-27	BACKLOG:1895
-PASSADO-SEM-MARCOS-SEM-TETO	MORTA	-	2026-10-27	BACKLOG:1907
-LEGADO-51-ACESAS	MORTA	-	2026-10-27	BACKLOG:1910
-DIA-DA-BATIDA-JUIZ-UNICO	POUSADA	1bed50241	2026-12-10	3a19d37ec
-PERGUNTA-DO-DIA-EM-CURSO	POUSADA	165fee20c	2026-10-27	165fee20c, contradiz BACKLOG:1919
-R1-ESTRUTURA-91	VIVA	-	2026-12-04	RELATO:2509
-BATERIA-QUEIXAS-ADMIN	MORTA	-	2026-11-05	PROMPTS:1863
-TIPO-NA-FONTE	POUSADA	4533b5ae6	2026-12-10	RELATO:1354 e PROMPTS:3649, item 1, contradiz BACKLOG:2100
-MOTOR-LE-O-TURNO	VIVA	-	2026-12-10	RELATO:1313 e RELATO:1298
-FIO-E0-V4-E1-ENTRADAS	VIVA	-	2026-11-15	BACKLOG:2528
-FIO-E0-V4-E4-ESCRITORES	MORTA	-	2026-11-09	PROMPTS:2034
-PRE-MAPA-E4D	VIVA	-	2026-11-19	PROMPTS:2633
-ESPURIAS-PRE-MAPA	VIVA	-	2026-11-18	83c40f4b1
-RAIZ-DA-DISPUTA	VIVA	-	2026-12-06	RELATO:1678
-LAVRA-PREMATURA-CONCORDE	MORTA	-	2026-11-10	PROMPTS:2044
-RETRATO-POR-EVENTO	MORTA	-	2026-11-09	PROMPTS:2025
-JV1-MERGE-FILA	VIVA	-	[nao verificado]	[nao verificado]
-O168	VIVA	-	2026-12-07	BACKLOG:1606
-O169	VIVA	-	2026-12-07	BACKLOG:1608
-FIO-E0-V4-E3-LEITORES	VIVA	-	2026-11-30	BACKLOG:2542 (absorção por 90f3fa66b, ID destino [nao verificado])
-E3-CADASTRO-ADMIN	VIVA	-	2026-11-11	BACKLOG:2548
-E3-ENTRADA-ORFA-SEM-TURNO	VIVA	-	2026-11-17	BACKLOG:2727
-CADEIA-DO-CONTRATO-20	POUSADA	a0311aab1	2026-12-10	PROMPTS:3658, p4, contradiz BACKLOG:2101
-FERIADO-ESCALA	ABSORVIDA	FERIADO-USA-A-LEI-DE-1609	2026-11-15	PROMPTS:2327, BACKLOG:736
-HJ-092	VIVA	-	2026-11-13	PROMPTS:2239
-LANCAR-AUSENCIA-AFASTA-DESLIGADO	VIVA	-	2026-11-13	BACKLOG:808
-PILHA-DA-BATIDA-RECALCULO-INLINE	MORTA	-	2026-10-28	BACKLOG:816
-O-BITEMPORAL-2	MORTA	-	2026-10-27	BACKLOG:821
-IA-DOMINIO-POR-FERRAMENTA	MORTA	-	2026-10-27	PROMPTS:1546
-REJULGAR-COMP10-4-REVERTIDOS	MORTA	-	2026-10-28	b9f2bb564
-TROCA-DE-POSTO-SEM-VINCULO	VIVA	-	2026-11-16	PROMPTS:2389
-LAVRAR-HE-PENDENTE-ESCALA	POUSADA	95544d221	2026-11-04	95544d221
-N1-ALIMENTACAO-UNICA	POUSADA	e44d7efad	2026-11-13	PROMPTS:2241, contradiz BACKLOG:906
-BO-ADMIN-2710	MORTA	-	2026-10-27	PROMPTS:1553
-TRILHA-DO-VINCULO-MENTE	POUSADA	ec00263bb	2026-10-28	BACKLOG:910
-REGISTRADO-NAO-E-VIVO	POUSADA	475318fa9	2026-10-27	BACKLOG:912
-SILENCIO-VENCIDO-VOLTA	VIVA	-	2026-11-15	BACKLOG:915
-FECHAR3-SOBREVIVENTE-NO-RECONCILIAR	MORTA	-	2026-10-28	BACKLOG:929
-V-FASE-AS-OF-TRANSFERIDO	MORTA	-	2026-10-31	BACKLOG:1034
-V-FASE-AS-OF-PARIDADE-UNIVERSO	MORTA	-	2026-10-31	BACKLOG:1035
-V-FASE-AS-OF-CUSTO	MORTA	-	2026-10-31	BACKLOG:1036
-DEGRAU-HE-100-CADASTRO	MORTA	-	2026-10-31	BACKLOG:1038
-V-FASE-AS-OF-SEM-CELULA	MORTA	-	2026-10-31	BACKLOG:1039
-V-FASE-AS-OF-ATRASO	MORTA	-	2026-10-31	BACKLOG:1062
-V-FASE-AS-OF-SOBREPOSTA	MORTA	-	2026-10-31	BACKLOG:1064
-V-FASE-AS-OF-INTRADIA	MORTA	-	2026-10-31	BACKLOG:1065
-PROPOSITOR-JANELA-LONGA	MORTA	-	2026-10-31	BACKLOG:1066
-FILA-POR-CAUSA-AS-OF	MORTA	-	2026-10-31	BACKLOG:1067
-GRADE-09-PAUTA	MORTA	-	2026-10-31	BACKLOG:1089
-NOREVERSE-UI-NO-CORE	POUSADA	499b250b5	2026-11-02	499b250b5, contradiz BACKLOG:1102
-ISENTO-FLAG-ATEMPORAL	MORTA	-	2026-11-02	BACKLOG:1105
-GRADE-FOLGA-C5	MORTA	-	2026-10-31	BACKLOG:1119
-GRADE-FOLGA-GERADOR	MORTA	-	2026-11-01	PROMPTS:1800
-P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO	MORTA	-	2026-10-30	BACKLOG:1134
-PERGUNTA-VIVA-LOGA-PREVISTO-COMO-FALHA	VIVA	-	2026-11-17	BACKLOG:1138
-JUIZ-UNICO-DA-ANCORA	MORTA	-	2026-10-30	BACKLOG:1149
-BO-[nome]-DESTRAVA	MORTA	-	2026-10-30	BACKLOG:1152
-FIO-DO-ADMIN-LAVRA-VELHA	MORTA	-	2026-10-30	BACKLOG:1157
-```
-
-- **NO AR na grade, pouso [nao verificado] no anexo** — JUIZ-DO-PAR-DUAS-ENTRADAS, PASSIVO-VALIDADO-K6 e RESPONDIDA-SEM-TEXTO-DUAS-COPIAS (GRADE-MESTRA:39, GRADE-MESTRA:44, GRADE-MESTRA:55). [nao verificado]
-- **NO AR na grade, pouso [nao verificado] no anexo** — O142, O177 e PASSADO-SEM-MARCOS-SEM-TETO (GRADE-MESTRA:79, GRADE-MESTRA:80, GRADE-MESTRA:99). [nao verificado]
-- **NO AR na grade, pouso literal [nao verificado] no anexo** — FIO-E0-V4-E1-ENTRADAS e O168. Os assuntos trazem `FIO-E0-V4-E1` em `a5df8ed58` e `O168-JUIZ-DO-VEREDITO` em `d33c0a899` (GRADE-MESTRA:107, GRADE-MESTRA:120).
-- **NO AR na grade, pouso [nao verificado] no anexo** — PRE-MAPA-E4D e ESPURIAS-PRE-MAPA têm leitura e registro fechados em `aaa4daf76` (GRADE-MESTRA:109, GRADE-MESTRA:110).
-- **Pouso com BACKLOG aberto** — PERGUNTA-SEM-SELO, COBERTURA-PARCIAL-UM-JUIZ, PROGRAMA-CELULA-E-O-DIA, GRADE-FOLGA-JUIZ e O218 (BACKLOG:814, BACKLOG:918, BACKLOG:954, BACKLOG:978, BACKLOG:1383). [nao verificado]
-- **Pouso com BACKLOG aberto** — CHAMADO-EM-RAIA, PERGUNTA-DO-DIA-EM-CURSO, TIPO-NA-FONTE, CADEIA-DO-CONTRATO-20, N1-ALIMENTACAO-UNICA e NOREVERSE-UI-NO-CORE (BACKLOG:1578, BACKLOG:1919, BACKLOG:2100, BACKLOG:2101, BACKLOG:906, BACKLOG:1102). [nao verificado]
-- **Destinos ausentes como IDs na grade** — O261, BUG-FERIADO, ESCALA-CERTA-DETERMINISTICA, REGUA-DO-PERIODO, FERIADO-USA-A-LEI-DE-1609 e FECHAR-PERGUNTA-A-PREMISSA (GRADE-MESTRA.json:2, BACKLOG:1175, BACKLOG:1714, BACKLOG:1719, BACKLOG:1819, BACKLOG:736, BACKLOG:926).
-
-Conferido: o TSV tem exatamente **118 linhas de dados**, na ordem do anexo (r.md:7, r.md:124; x_ids.tsv:2, x_ids.tsv:119).
-
-_12004 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12013 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

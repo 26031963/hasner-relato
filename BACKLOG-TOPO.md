@@ -239,7 +239,7 @@ lista — ela e o que esta EM PE._
 | **O230** | SONDA-LEITURA-[nome]: o dev da casa le TUDO e nao escreve em nada | **POUSO 1 FECHADO** 09/10 14:1x: `bin/so |
 | **O231** | LASTRO-MEDE-DUAS-VEZES | espera `!` |
 | **O232** | L-115 POUSO 2 -- A BORDA QUE NASCE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O233** | CONTADOR DE RAIA SEM COMMIT | espera aval |
+| **O233** | CONTADOR DE RAIA SEM COMMIT | ABERTO -- para o proximo pouso de INSTRU |
 | **O234** | O SELO DE PUBLICACAO NAO VE CONTAGEM VENCIDA | livre -- toca so `bin/tests/`, nao toca  |
 | **O235** | BO-WIZARD-DIZ-O-QUE-GRAVA | ABERTO -- **medido antes de uma linha de |
 | **O236** | A RETENCAO MOVE A POPULACAO DO TXT, E ERA ELA O MEU "O GRAVADO MUDOU" | espera `!` |
@@ -324,7 +324,7 @@ lista — ela e o que esta EM PE._
 | **O315** | ABSURDO-E-REGRA-SO-DA-CLASSE-P | espera corte |
 | **O316** | AS-CINCO-MENORES-DO-ESMERIL | espera `!` |
 | **O317** | O306-PASSIVO-ENTRA-PELA-PORTA | espera corte |
-| **O318** | CARD DE PERGUNTA VALIDADA SEM PLANTIO NAO OFERECE FORMULARIO | espera corte |
+| **O318** | CARD DE PERGUNTA VALIDADA SEM PLANTIO NAO OFERECE FORMULARIO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O319** | SMOKE DAS RESPOSTAS NOVAS E SEPARADO | ABERTO 18/10. Nao e o mesmo smoke do car |
 | **O320** | A FORMA MUDOU PELO CORTE DE 19/10 00:0x, O ASSUNTO E O MESMO: os 36 dias `discordante` vir | espera corte |
 | **O322** | AFASTADO NAO SE COBRA | espera corte |
