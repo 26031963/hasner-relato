@@ -1873,6 +1873,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 09:36 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 recorte_c1/r.rc (09:34 rc=0): candidata 6 OK sobre e732854b9; base (fabrica+reconciliador de HEAD~1) 6 FAIL por AssertionError da pauta = RED-CERTO; wt limpa; verif_c1 (Codex verificador) lancado
 - 09:39 colhido COMPETENCIA-PAGA-UM-JUIZ mutantes_f1/r.rc (09:38 rc=1): 6 de 7 mortos; m7 (sem raise em _motivo_obrigatorio competencia_paga.py:50) sobrevive -- motivo vazio so testado pelo admin; verif_f1 (Codex verificador) lancado com o sobrevivente
 - 09:39 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c48/r.rc (09:38 rc=0): RESUMO bloqueia 1 (so execucao na pista, test_folha_online_defasagem.py:511); commit fe593083e (9 arquivos; padrao=Transactional Outbox); recorte_c48 lancado com os 17 labels do c47
+- 09:40 colhido ORACULO-E6-43-DEFEITOS verif_c41/r.rc (09:39 rc=0) bloqueia 4 onde test_oraculo_r1_c33.py:132 (novas fugas da classe do censo: if 0, ordem ponte->elo; aceite ORM; docs). LACO-PARA-SOZINHO disparo #5: verif_c40 (:243, 3) x verif_c41 (:132, 4), mesmo arquivo, contagem subiu; nenhum construtor novo; DESPACHO ORACULO-E6-43-DEFEITOS: decisao_0941 -> Codex leitura (A continuar / B reduzir escopo / C redesenhar)
+- 09:41 colhido PAR-PELO-TURNO construtor_p4/r.rc (09:39 rc=0): bloqueios p3 3/4, 7/7 falhas do recorte_p3 curadas na copia, 13 mutantes descritos; commit dcdd8cda6 (25 arquivos, inclui motor_calculo_v2.py pelo ! do COMBOIO-PELA-REGRA para PAR; padrao=Single Writer Principle); recorte_p4 lancado (labels p3 + bateria do r.md)
+- 09:41 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO recorte_c48/r.rc (09:40 rc=0): 17 labels Ran 296 OK sobre fe593083e; verif_c48 (Codex verificador) lancado
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7171,6 +7174,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 09:40:06 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:61b805e373 (452 car., na trilha privada)
 
 **11/12 09:39:57 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:156b9cf97f (238 car., na trilha privada)
 
