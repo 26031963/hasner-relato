@@ -1866,6 +1866,13 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 09:28 colhido ORACULO-E6-43-DEFEITOS construtor_c41/r.rc (09:26 rc=0): bloqueia 1 (so a prova ORM do original e dos 4 mutantes na pista); commit 6e99ed103 (3 testes, +216/-88); recorte_c41 lancado: 8 labels do original e depois m1..m4 um por vez no PisoNoE6Test, com revert entre eles
 - 09:29 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 pouso_f2/r.rc (09:27 rc=4): selo test_censo_antes_da_vaga.sh timeout 900 na arvore do merge (66 linhas de mutante no log, nenhuma falha de caso; selo lento, ja visto 04:22 rc=124 2x e 333 s em carga baixa); merge abortado, main f02977b26 limpa; relancado pouso_f3 com teto 2400 s no selo, regra intocada
 - 09:32 colhido COMPETENCIA-PAGA-UM-JUIZ construtor_f1/r.rc (09:32 rc=0): achado; CompetenciaPagaForaDoSistema (models.py+0014) + porta marcar/desfazer + juiz competencia_ja_paga (K6 ou marca ativa) + admin + carga historica dry/reversivel + 13 casos RED; Codex nao rodou testes; commitado na wt; recorte_f1 lancado; depois mutantes pela tabela do r.md e verificador
+- 09:34 colhido SAIDA-NOTURNA-NO-DIA-CERTO verif_c3/r.rc (09:32 rc=0): bloqueia 5 (era 6; onde relavra_via.py:237, mesmo arquivo do verif_c1 mas contagem caiu: LACO nao dispara); construtor_c4 lancado com bloqueios 2-5 + 2 falhas do recorte_c3, item 1 so a parte sem o juiz da COMPETENCIA-PAGA
+- 09:34 colhido ORACULO-E6-43-DEFEITOS recorte_c41/r.rc (09:32 rc=0): 8 labels 36 testes OK; 4 mutantes ORM mordem (25/2/8/25 falhas); wt limpa; verif_c41 Codex lancado
+- 09:34 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 construtor_c1/r.rc (09:32 rc=0): bloqueia 1 (so execucao Django); pauta de cadastro do intervalo abaixo do minimo pela fabrica + trava Empresa antes de Colaborador no consumidor; commit e732854b9 na wt -092400; recorte_c1 lancado com candidata e base (RED)
+- 09:36 colhido COMPETENCIA-PAGA-UM-JUIZ recorte_f1/r.rc (09:33 rc=0): folha.tests.test_competencia_ja_paga 12 testes OK sobre d34023ebd; mutantes_f1 lancado (7 mutantes em competencia_paga.py: K6, marca, ativo, estrito, travar_entrega, bool(exportacoes), motivo)
+- 09:36 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 recorte_c1/r.rc (09:34 rc=0): candidata 6 OK sobre e732854b9; base (fabrica+reconciliador de HEAD~1) 6 FAIL por AssertionError da pauta = RED-CERTO; wt limpa; verif_c1 (Codex verificador) lancado
+- 09:39 colhido COMPETENCIA-PAGA-UM-JUIZ mutantes_f1/r.rc (09:38 rc=1): 6 de 7 mortos; m7 (sem raise em _motivo_obrigatorio competencia_paga.py:50) sobrevive -- motivo vazio so testado pelo admin; verif_f1 (Codex verificador) lancado com o sobrevivente
+- 09:39 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c48/r.rc (09:38 rc=0): RESUMO bloqueia 1 (so execucao na pista, test_folha_online_defasagem.py:511); commit fe593083e (9 arquivos; padrao=Transactional Outbox); recorte_c48 lancado com os 17 labels do c47
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7164,6 +7171,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 09:39:57 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:156b9cf97f (238 car., na trilha privada)
+
+**11/12 09:34:25 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9a195419c5 (190 car., na trilha privada)
 
 **11/12 09:23:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4e46132cec (622 car., na trilha privada)
 

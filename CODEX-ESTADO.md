@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 09:32** · publicado em **11/12/2026 09:31** (UTC-3)
+> Ultima resposta processada: **11/12/2026 09:38** · publicado em **11/12/2026 09:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 09:38 · sessao de4724f6c78b · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+**c48 entregue para verificação na pista.** Corrigi o carregador dos testes sem banco e propaguei o modo estrito à rejunção da fila, à trilha de estado, à precedência do cartório e às auditorias da regeneração e dos POSTs. [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-083700/app/r.md:5) [nao verificado]
+
+**449 testes em memória passaram.** Os dois selos adaptados falharam por asserção na c46. Na c48, os 14 mutantes isolados falharam pelas asserções esperadas. Ao retirar o modo estrito da rejunção, o lote voltou a registrar zero falhas. Ao restaurar a absorção nas trilhas ou na precedência, faltou a exceção esperada. [REDs e mutantes](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-083700/app/r.md:15) [nao verificado]
+
+O recorte ORM, os rollbacks em banco e a certificação pelo Code e pelo opus ficam **[nao verificado]**. O relato inclui os labels exatos, os comandos e a mensagem de commit. [Recorte da pista](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-083700/app/r.md:46) [nao verificado]
 
 ## 11/12 09:32 · sessao 8e76c2a11a53 · SAIDA-NOTURNA-NO-DIA-CERTO · verificador · origem=Code
 
@@ -471,10 +479,4 @@ O diff fornecido toca **três testes**, c33, c38 e c39. Os três blobs da cópia
 
 As expectativas usam datas, batidas e fuso fixos, e `Command.handle` roda com `timezone.now` congelado. As gravações de fixture ainda deixam metadados `auto_now` e `auto_now_add` no relógio real. Por leitura, as asserções focais dependem dos horários explícitos das batidas e do instante fixo do comando. O teste monta seus dados no banco de teste e captura o CSV em memória. Efeitos em produção, suíte integral e bateria L-114 ficam [nao verificado]. `app/ponto/tests/test_oraculo_r1_bateria.py:10` · `app/ponto/tests/test_oraculo_r1_c23.py:16` · `app/ponto/tests/test_oraculo_r1_c39.py:35` · `app/ponto/tests/test_oraculo_r1_c39.py:127` · `app/ponto/models.py:82` · `app/core/models.py:204` · `app/ponto/oraculo_r1_dados.py:168` · `app/docs/LEIS.md:154`
 
-## 11/12 09:02 · sessao b7f3450d73b3 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
-
-**RESUMO: achado.** A D3 depende de `competencia_ja_paga`, que está ausente do HEAD `d123f89c`. A guarda atual cobre o gravado, o TXT vigente e o holerite publicado. O juiz e o cadastro de pagamento externo pertencem à obra COMPETENCIA-PAGA-UM-JUIZ. [Busca no HEAD](/home/ronald/wt-codex-saida-noturna-no-dia-certo-080503/app/r.md:22) · [Ponto de consumo](/home/ronald/wt-codex-saida-noturna-no-dia-certo-080503/app/chamados/services/relavra_via.py:259) · [Obra dona](/home/ronald/wt-codex-saida-noturna-no-dia-certo-080503/app/docs/BACKLOG.md:2504)
-
-A instrução de parada foi aplicada. A única alteração foi o relatório `app/r.md`, com os labels do recorte e o próximo passo. Cura e fixture pendentes. Django, REDs e mutantes da c2 [nao verificado]. [app/r.md](/home/ronald/wt-codex-saida-noturna-no-dia-certo-080503/app/r.md:1)
-
-_11817 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11818 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
