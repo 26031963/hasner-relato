@@ -1,7 +1,223 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 02:55** · publicado em **11/12/2026 02:55** (UTC-3)
+> Ultima resposta processada: **11/12/2026 03:03** · publicado em **11/12/2026 03:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 03:03 · sessao 59c0fa63f1cc · ABRANGENCIA-DOS-QUATRO-INSTRUMENTOS-SEM-PDF · sonda · origem=Code
+
+RESUMO: achado 271 total afastada_true, 188 londrina_e_regiao afastada_true, 6 sem_cadastro_ou_none [nao verificado] | proximo: conferir o fonte da sonda e o codigo de saida | onde: bin/sonda_leitura.sh:71
+
+### Por empresa — JSON fornecido [nao verificado]
+
+| `empresa_id` | `universo` | `afastada_true` | `afastada_false` | `sem_cadastro_ou_none` |
+|---:|---:|---:|---:|---:|
+| 1 | 3 | 0 | 2 | 1 |
+| 2 | 441 | 258 | 179 | 4 |
+| 3 | 99 | 0 | 98 | 1 |
+| 4 | 17 | 13 | 4 | 0 |
+| **Total** | **560** | **271** | **283** | **6** |
+
+### Por praça do vínculo — JSON fornecido [nao verificado]
+
+| `praca_id` | `universo` | `afastada_true` | `afastada_false` | `sem_cadastro_ou_none` |
+|---:|---:|---:|---:|---:|
+| 1 | 6 | 2 | 4 | 0 |
+| 2 | 11 | 9 | 2 | 0 |
+| 3 | 15 | 8 | 7 | 0 |
+| 4 | 27 | 14 | 13 | 0 |
+| 52 | 83 | 48 | 35 | 0 |
+| 53 | 21 | 9 | 12 | 0 |
+| 54 | 1 | 1 | 0 | 0 |
+| 55 | 1 | 0 | 1 | 0 |
+| 56 | 2 | 2 | 0 | 0 |
+| 58 | 1 | 0 | 1 | 0 |
+| 60 | 2 | 2 | 0 | 0 |
+| 61 | 3 | 3 | 0 | 0 |
+| 62 | 9 | 1 | 8 | 0 |
+| 63 | 4 | 1 | 3 | 0 |
+| 64 | 11 | 6 | 5 | 0 |
+| 65 | 1 | 0 | 1 | 0 |
+| 66 | 18 | 18 | 0 | 0 |
+| 68 | 338 | 147 | 191 | 0 |
+| `null` | 6 | 0 | 0 | 6 |
+| **Total** | **560** | **271** | **283** | **6** |
+
+O JSON fornecido registra **188 de 402** com `afastada_true` no recorte `londrina_e_regiao_base_legivel_cl60` e **83 de 152** fora desse recorte. Os **6** em `sem_cadastro_ou_none` aparecem no grupo sem município do vínculo. [nao verificado]
+
+Na cópia, o fluxo chama `get_motor_cct` e lê `hora_reduzida_afastada` pelo retorno de `cct_do_motor`. O leitor devolve `None` se algum dos quatro atributos que ele lê estiver ausente ou for `None`. Com o flag `True`, o motor usa fator `1.0`, equivalente a uma hora noturna de 60 minutos. `app/ponto/calculador/alimentacao.py:454`, `app/ponto/calculador/alimentacao.py:467`, `app/ponto/calculador/nucleo.py:348`, `app/ponto/motor_calculo_v2.py:1112`.
+
+Entrego o conteúdo de `r.md` nesta resposta, em respeito à regra de só leitura. A reexecução ficou impedida pelas escritas do próprio envelope, que regrava o arquivo de credencial e acrescenta uma linha à trilha. `bin/sonda_leitura.sh:126`, `bin/sonda_leitura.sh:248`. O fonte de `sonda.py` ficou indisponível na cópia. O uso do leitor pela sonda, o filtro de ativos, a competência, a lista de municípios da base CL60 e o código de saída da execução informada ficam [nao verificado].
+
+### Transcrição do JSON fornecido [nao verificado]
+
+```json
+{
+  "total": {"universo": 560, "afastada_true": 271, "afastada_false": 283, "sem_cadastro_ou_none": 6},
+  "por_empresa": [
+    {"empresa_id": 1, "universo": 3, "afastada_true": 0, "afastada_false": 2, "sem_cadastro_ou_none": 1},
+    {"empresa_id": 2, "universo": 441, "afastada_true": 258, "afastada_false": 179, "sem_cadastro_ou_none": 4},
+    {"empresa_id": 3, "universo": 99, "afastada_true": 0, "afastada_false": 98, "sem_cadastro_ou_none": 1},
+    {"empresa_id": 4, "universo": 17, "afastada_true": 13, "afastada_false": 4, "sem_cadastro_ou_none": 0}
+  ],
+  "por_praca_do_vinculo": [
+    {"praca_id": 1, "universo": 6, "afastada_true": 2, "afastada_false": 4, "sem_cadastro_ou_none": 0},
+    {"praca_id": 2, "universo": 11, "afastada_true": 9, "afastada_false": 2, "sem_cadastro_ou_none": 0},
+    {"praca_id": 3, "universo": 15, "afastada_true": 8, "afastada_false": 7, "sem_cadastro_ou_none": 0},
+    {"praca_id": 4, "universo": 27, "afastada_true": 14, "afastada_false": 13, "sem_cadastro_ou_none": 0},
+    {"praca_id": 52, "universo": 83, "afastada_true": 48, "afastada_false": 35, "sem_cadastro_ou_none": 0},
+    {"praca_id": 53, "universo": 21, "afastada_true": 9, "afastada_false": 12, "sem_cadastro_ou_none": 0},
+    {"praca_id": 54, "universo": 1, "afastada_true": 1, "afastada_false": 0, "sem_cadastro_ou_none": 0},
+    {"praca_id": 55, "universo": 1, "afastada_true": 0, "afastada_false": 1, "sem_cadastro_ou_none": 0},
+    {"praca_id": 56, "universo": 2, "afastada_true": 2, "afastada_false": 0, "sem_cadastro_ou_none": 0},
+    {"praca_id": 58, "universo": 1, "afastada_true": 0, "afastada_false": 1, "sem_cadastro_ou_none": 0},
+    {"praca_id": 60, "universo": 2, "afastada_true": 2, "afastada_false": 0, "sem_cadastro_ou_none": 0},
+    {"praca_id": 61, "universo": 3, "afastada_true": 3, "afastada_false": 0, "sem_cadastro_ou_none": 0},
+    {"praca_id": 62, "universo": 9, "afastada_true": 1, "afastada_false": 8, "sem_cadastro_ou_none": 0},
+    {"praca_id": 63, "universo": 4, "afastada_true": 1, "afastada_false": 3, "sem_cadastro_ou_none": 0},
+    {"praca_id": 64, "universo": 11, "afastada_true": 6, "afastada_false": 5, "sem_cadastro_ou_none": 0},
+    {"praca_id": 65, "universo": 1, "afastada_true": 0, "afastada_false": 1, "sem_cadastro_ou_none": 0},
+    {"praca_id": 66, "universo": 18, "afastada_true": 18, "afastada_false": 0, "sem_cadastro_ou_none": 0},
+    {"praca_id": 68, "universo": 338, "afastada_true": 147, "afastada_false": 191, "sem_cadastro_ou_none": 0},
+    {"praca_id": null, "universo": 6, "afastada_true": 0, "afastada_false": 0, "sem_cadastro_ou_none": 6}
+  ],
+  "por_municipio_do_vinculo": [
+    {"codigo_ibge": 3304557, "universo": 1, "afastada_true": 0, "afastada_false": 1, "sem_cadastro_ou_none": 0},
+    {"codigo_ibge": 4101507, "universo": 15, "afastada_true": 8, "afastada_false": 7, "sem_cadastro_ou_none": 0},
+    {"codigo_ibge": 4104204, "universo": 2, "afastada_true": 2, "afastada_false": 0, "sem_cadastro_ou_none": 0},
+    {"codigo_ibge": 4105508, "universo": 11, "afastada_true": 9, "afastada_false": 2, "sem_cadastro_ou_none": 0},
+    {"codigo_ibge": 4105805, "universo": 2, "afastada_true": 2, "afastada_false": 0, "sem_cadastro_ou_none": 0},
+    {"codigo_ibge": 4106902, "universo": 81, "afastada_true": 46, "afastada_false": 35, "sem_cadastro_ou_none": 0},
+    {"codigo_ibge": 4107652, "universo": 9, "afastada_true": 1, "afastada_false": 8, "sem_cadastro_ou_none": 0},
+    {"codigo_ibge": 4108304, "universo": 2, "afastada_true": 2, "afastada_false": 0, "sem_cadastro_ou_none": 0},
+    {"codigo_ibge": 4109807, "universo": 27, "afastada_true": 14, "afastada_false": 13, "sem_cadastro_ou_none": 0},
+    {"codigo_ibge": 4111902, "universo": 1, "afastada_true": 0, "afastada_false": 1, "sem_cadastro_ou_none": 0},
+    {"codigo_ibge": 4113700, "universo": 341, "afastada_true": 148, "afastada_false": 193, "sem_cadastro_ou_none": 0},
+    {"codigo_ibge": 4115200, "universo": 1, "afastada_true": 0, "afastada_false": 1, "sem_cadastro_ou_none": 0},
+    {"codigo_ibge": 4119152, "universo": 3, "afastada_true": 3, "afastada_false": 0, "sem_cadastro_ou_none": 0},
+    {"codigo_ibge": 4119905, "universo": 11, "afastada_true": 6, "afastada_false": 5, "sem_cadastro_ou_none": 0},
+    {"codigo_ibge": 4120507, "universo": 18, "afastada_true": 18, "afastada_false": 0, "sem_cadastro_ou_none": 0},
+    {"codigo_ibge": 4125506, "universo": 4, "afastada_true": 1, "afastada_false": 3, "sem_cadastro_ou_none": 0},
+    {"codigo_ibge": 4209102, "universo": 1, "afastada_true": 1, "afastada_false": 0, "sem_cadastro_ou_none": 0},
+    {"codigo_ibge": 4304606, "universo": 1, "afastada_true": 1, "afastada_false": 0, "sem_cadastro_ou_none": 0},
+    {"codigo_ibge": 4307708, "universo": 1, "afastada_true": 0, "afastada_false": 1, "sem_cadastro_ou_none": 0},
+    {"codigo_ibge": 4309209, "universo": 1, "afastada_true": 0, "afastada_false": 1, "sem_cadastro_ou_none": 0},
+    {"codigo_ibge": 4314902, "universo": 21, "afastada_true": 9, "afastada_false": 12, "sem_cadastro_ou_none": 0},
+    {"codigo_ibge": null, "universo": 6, "afastada_true": 0, "afastada_false": 0, "sem_cadastro_ou_none": 6}
+  ],
+  "londrina_e_regiao_base_legivel_cl60": {"universo": 402, "afastada_true": 188, "afastada_false": 214, "sem_cadastro_ou_none": 0},
+  "municipio_fora_da_base_legivel_cl60": {"universo": 152, "afastada_true": 83, "afastada_false": 69, "sem_cadastro_ou_none": 0},
+  "sem_municipio_do_vinculo": {"universo": 6, "afastada_true": 0, "afastada_false": 0, "sem_cadastro_ou_none": 6}
+}
+```
+
+## 11/12 03:02 · sessao efbc1fcbec38 · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
+
+**c28 entregue na cópia sobre `3cf65d345`.** Corrigi os 6 bloqueios, com 0 moot. Foram 8 REDs na c27, 12 mutantes rejeitados por asserção e 158/158 testes locais verdes com dublês de Django e ORM. O `r.md` registra os hunks em `turnos.py` e contém a mensagem de commit pronta. [Resumo](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:1) · [Mensagem de commit](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:59)
+
+- **B2.** A saída de D+2 às 00:30 fecha **D com 1.470 min**, em lotes ou com as marcas juntas. O controle de 26h01 conserva D aberto com 120 min. [Teste](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/ponto/tests/test_oraculo_r1_c28.py:13) [nao verificado]
+- **B3.** O R1 lê o piso pela fábrica usada no fechamento. No caso de teste, o piso é **90 min** com a FK arquivada em 30 ou zero. Uma falha ao consultar a ativação da régua sobe ao E6. [Implementação](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/ponto/oraculo_r1_dados.py:236) [nao verificado]
+- **B5.** A resposta validada sem marca vinculada deixa **2 min indenizados e a pergunta fechada**. Quando há marca vinculada, o efeito fica na pausa daquela marca. O selo retirou a permissão de `instancia.partition`. [Teste](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/ponto/tests/test_oraculo_r1_c26.py:75) · [Selo](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/ponto/tests/test_oraculo_r1_independencia.py:128) [nao verificado]
+- **B7.** Autópsia e chamada padrão usam a mesma cadeia de pausas. Os casos dão **300 min** com uma pausa e **480 min** com duas. [Testes](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/ponto/tests/test_e6_piso_autopsia.py:89) [nao verificado]
+- **§3 e §4/B6.** A chamada sem dia voltou ao corpo da c26. O motor e a régua mantêm **60 min** com os dois relógios de teste. A asserção restaurada confere `(60, 'janela declarada')` e nenhuma consulta à lista diária. [Contrato do leitor](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/ponto/tests/test_oraculo_r1_c26.py:61) · [Teste do motor e da régua](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/ponto/tests/test_oraculo_r1_c28.py:80) [nao verificado]
+
+Os mutantes limitaram a busca à véspera ou retiraram o teto de 26 h, reativaram a FK ou retiraram o previsto, restringiram a resposta a janela única ou estenderam uma resposta vinculada a outra pausa, omitiram o desconto da pausa única ou da segunda janela, restauraram `date.today()` ou fizeram uma consulta diária desnecessária, atribuíram `int_volta` à primeira pausa e absorveram a falha de leitura da régua. Os doze falharam por asserção. [Mutantes e resultados](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:23)
+
+Bateria canônica com banco, certificação pelo Code e pelo opus verificador, DIFF sombra da competência 11 e efeito em produção [nao verificado]. [Alcance da prova local](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:55)
+
+## 11/12 03:01 · sessao 534cac5d752e · ABRANGENCIA-DOS-QUATRO-INSTRUMENTOS-SEM-PDF · leitura · origem=Code
+
+RESUMO: achado 56 clausulas (leitor 0 / sem leitor 47 / conflita 9) | proximo: sonda hora60 + gravar no LEIS.md | onde: app/core/regua_cct.py:470
+
+## A. Enquadramento e conflito da hora noturna
+
+O OCR raspado traz o PR000687/2026, com vigência de **01/03/2026 a 28/06/2027** e data-base de **1º de março**. As referências ao OCR abaixo usam linhas contadas a partir de `CONVENÇÃO COLETIVA DE TRABALHO 2026/2027`, pois o trecho disponível veio sem marcadores de página. A correspondência exata com as linhas do arquivo original está [nao verificado]. A cópia de `LEIS.md` termina na linha 436, de modo que o formato da linha do PR000573 citado no pedido está [nao verificado]. O quadro usa as colunas solicitadas e fica aqui como conteúdo de `r.md`. `PR000687_2026_ocr.txt:1`, `PR000687_2026_ocr.txt:55`, `app/docs/LEIS.md:436`.
+
+**Cl. 2 — Abrangência.** Literal da categoria e trecho da lista territorial. `PR000687_2026_ocr.txt:60`, `PR000687_2026_ocr.txt:92`.
+
+> A presente Convenção Coletiva de Trabalho abrangerá a(s) categoria(s) Empregados em Empresas de Prestação de Serviços a Terceiros, Empregados em empresas de colocação e administração de mão-de-obra Temporária, Seleção e Agenciamento de Mão-de-Obra, Empregados em Empresas de Trabalho Temporário Regidos pela Lei nº 6.019/74, Empregados em Agências de Emprego, Recrutamento, Seleção de Pessoal e de Recursos Humanos do plano CTNC,
+
+> Loanda/PR, Lobato/PR, Londrina/PR, Luiziana/PR, Lunardelli/PR, Lupionópolis/PR, Mallet/PR, Mamborê/PR,
+
+**Cl. 55 — Aplicação do instrumento.** O texto inclui prestadoras sediadas em outros estados que prestem serviços na base da CCT e excetua a lista de representação exclusiva do SINEEPRES, que inclui Curitiba. A lista tem outros municípios além de Curitiba. `PR000687_2026_ocr.txt:1930`.
+
+> As empresas com sede em outros Estados que vierem a prestar serviços nas localidades que compõem a base territorial dos sindicatos que firmam esse instrumento coletivo, independentemente de possuírem filiais nessas localidades, ficam obrigadas a atender às condições pactuadas nesta Convenção Coletiva de Trabalho
+
+> abrangida por esta convenção coletiva de trabalho, excetuando-se os seguintes municípios, cuja nova Convenção Coletiva de Trabalho já se encontra homologada, sendo esta base de representação somente do SINEEPRES
+
+**Cl. 60 — Disposição sobre base territorial.** A base declarada pelo SINDASPEL inclui Londrina e os municípios abaixo. O § 3º menciona portaria terceirizada. O § 4º **exclui vigilância e escolta armada**, além da limpeza pública e urbana específica. A cl. 4 lista cargos de vigia, porteiro e controlador de acesso. `PR000687_2026_ocr.txt:1986`, `PR000687_2026_ocr.txt:2015`, `PR000687_2026_ocr.txt:2018`, `PR000687_2026_ocr.txt:157`.
+
+> O SINDASPEL declara ter base territorial em:Londrina, Apucarana, Arapongas, Abatiá, Alvorada do Sul, Andirá, Assaí, Bela Vista do Paraíso, Bandeirantes, Cambará, Cambé, Carlópolis, Centenário do Sul, Congoinhas, Conselheiro Mairink, Cornélio Procópio, Florestópolis, Guapirama, Guaraci, Ibaiti, Ibiporã, Itambaracá, Jaboti, Jacarezinho, Jaguapitã, Japira, Jataizinho, [nome] Távora, Jundiaí do Sul, Leópolis, Mirasselva, Nova América da Colina, Nova Fátima, Pinhalão, Porecatu, Primeiro de Maio, Quatiguá, Rancho Alegre, Ribeirão do Pinhal, Ribeirão [nome], Rolândia, Salto do Itararé, Santa Amélia, [nome] do Itararé, Santa Cecília do Pavão, Santa Mariana, [nome] Antônio da Platina, [nome] Antônio do Paraíso, São Jerônimo da Serra, São Sebastião da Amoreira, Sertanópolis, Sertaneja, [nome] Campos, Tamarana, Tomazina e Uraí
+
+> Parágrafo Terceiro: esta convenção coletiva poderá ser utilizada para serviços terceirizados de portaria, recepcionistas, serviços administrativos, de logística e na área de produção e atividades afins.
+>
+> Parágrafo Quarto: excetuam-se desta representação os serviços específicos de limpeza pública e urbana e serviços de segurança (vigilância e escolta armada).
+
+**Cl. 8 — Adicional noturno.** Literal. `PR000687_2026_ocr.txt:446`.
+
+> Os adicionais de horas noturnas serão pagos nos termos da legislação em vigor.
+
+**CONFLITA — dinheiro.** A cl. 8 remete à legislação. A leitura do art. 73, § 1º, adotada no aval e documentada na cópia, usa **52min30s** por hora noturna. O aval atribui à cl. 10 do PR000573/2026 e ao cadastro SINEEPRES o afastamento da redução na base de Curitiba. O `BACKLOG.md` também registra a prática declarada de 60 minutos para o SINEEPRES. O literal da cl. 10 e o valor do cadastro ativo hoje estão [nao verificado]. Se essa régua alcançar um 12x36 enquadrado no PR000687, 420 minutos noturnos de relógio viram **7h** com fator `1.0` e **8h** com fator `8/7`. A cl. 38-d do PR000251 tem regra própria de 60 minutos para vigilantes em 12x36 e produz a mesma divergência se aplicada a um trabalhador abrangido pelo PR000687. `cct_em_lei_pdf_1112_0235.txt:1`, `app/docs/BACKLOG.md:1843`, `app/core/regua_cct.py:127`, `app/core/regua_cct.py:159`, `app/docs/LEIS.md:84`, `app/ponto/motor_calculo_v2.py:46`.
+
+**Caminho no código da cópia**
+
+1. `Colaborador.empresa` leva a `Empresa.regime_trabalhista`. `regua_para` obtém a praça do `posto` do vínculo que responde pela data. Em `clt`, retorna o piso legal. Em `cct`, procura `AplicacaoConvencao` ativa para empresa e praça ou para a empresa inteira, dentro da vigência do `Sindicato`. A aplicação de praça vence a geral. Empate ou ausência de aplicação retornam piso legal com o motivo na fonte. `app/colaboradores/models.py:321`, `app/colaboradores/models.py:150`, `app/core/models.py:143`, `app/core/regua_cct.py:253`, `app/core/regua_cct.py:328`, `app/core/regua_cct.py:352`.
+2. `regua_para` carrega os campos do `Sindicato`, inclusive `hora_reduzida_afastada_12x36`. Com `regua_cct_ativa` ligada, `get_motor_cct` passa `hora_reduzida_afastada=True` quando o campo vale `True`, o ciclo fornecido é `12x36` e `HORA_REDUZIDA_12X36_EM_SECO` está desativada. Com o switch desligado, a fábrica usa o caminho histórico, cujo argumento padrão para o afastamento é `False`. `app/core/models.py:47`, `app/core/regua_cct.py:150`, `app/core/regua_cct.py:374`, `app/core/regua_cct.py:440`, `app/core/regua_cct.py:470`, `app/ponto/motor_calculo_v2.py:3928`.
+3. `alimentacao.py` chama `get_motor_cct`, lê o motor com `cct_do_motor` no alias `_cct_do_motor` e passa o flag ao cálculo diário. `regras.py` multiplica os minutos de relógio pelo fator em `:88–89`. No v2, `calcular_noturnas` multiplica em `:1106`, usando a propriedade de `:1112`. Ambos usam `1.0` para hora de 60 minutos e `60 / 52.5` para hora reduzida. `app/ponto/calculador/alimentacao.py:445`, `app/ponto/calculador/alimentacao.py:454`, `app/ponto/calculador/alimentacao.py:469`, `app/ponto/calculador/alimentacao.py:623`, `app/ponto/calculador/nucleo.py:348`, `app/ponto/calculador/regras.py:88`, `app/ponto/motor_calculo_v2.py:46`, `app/ponto/motor_calculo_v2.py:1106`, `app/ponto/motor_calculo_v2.py:1112`.
+
+## B+C. PR000687/2026 — cláusulas de ponto, folha e enquadramento
+
+A coluna **página** indica a linha de início da cláusula no OCR raspado. O inventário inclui verbas rescisórias, descontos e custeios vinculados à folha. A marca **SEM LEITOR** indica que a aplicação da regra a este instrumento ficou [nao verificado], inclusive quando há funcionalidade geral relacionada. A seleção genérica identifica a aplicação declarada e seus parâmetros. `app/core/regua_cct.py:253`, `app/core/regua_cct.py:374`.
+
+| Cláusula | Página | Literal | Regra em uma frase | Marca | Arquivo:linha ou obra |
+|---|---:|---|---|---|---|
+| 1 — Vigência e data-base | OCR 55 | “no período de 01º de março de 2026 a 28 de junho de 2027 e a data-base da categoria em 01º de março.” | Vigora de 01/03/2026 a 28/06/2027, com data-base em 1º de março. | SEM LEITOR | `PR000687_2026_ocr.txt:55` · `ABRANGENCIA-DOS-QUATRO-INSTRUMENTOS-SEM-PDF`, `app/docs/BACKLOG.md:1830` |
+| 2 — Abrangência | OCR 60 | “Empregados em Empresas de Prestação de Serviços a Terceiros” | Abrange as categorias enumeradas de terceirização, colocação, administração e seleção de mão de obra e trabalho temporário nos municípios listados, inclusive Londrina. | CONFLITA | `PR000687_2026_ocr.txt:60` · `app/core/regua_cct.py:253` · `app/docs/BACKLOG.md:1830` |
+| 3 — Reajuste salarial | OCR 127 | “percentual de 7,71%(sete virgula setenta e um por cento).” | Reajusta os salários em 7,71% a partir de 01/03/2026, com tabela proporcional para admissões após março de 2025 e ressalva para quem recebe o piso. | SEM LEITOR | `PR000687_2026_ocr.txt:127` · sem obra |
+| 4 — Salário normativo | OCR 157 | “correspondentes a 220 horas mensais, aplicando-se a proporcionalidade salarial em casos de carga horária diferenciada” | Fixa pisos por cargo para 220h mensais, com proporcionalidade e telefonista a 180h, gratificação de recepção de R$ 43,00, gratificação prisional de 30% e adicionais de risco de R$ 43,00 ou R$ 86,00 nas hipóteses indicadas. | SEM LEITOR | `PR000687_2026_ocr.txt:157` · sem obra |
+| 5 — Descontos salariais | OCR 401 | “mensalidade associativa devidamente autorizadas pelo empregado” | Disciplina mensalidades e descontos autorizados, contribuições negociais notificadas, benefícios custeados pela empresa e a exceção à proibição de descontar cheques sem fundos. | SEM LEITOR | `PR000687_2026_ocr.txt:401` · sem obra |
+| 6 — Prestação de contas do caixa | OCR 432 | “sob pena de não poder imputar ao Caixa eventual diferença.” | Exige prestação de contas pessoal e conferência no ato para imputar diferença ao caixa. | SEM LEITOR | `PR000687_2026_ocr.txt:432` · sem obra |
+| 7 — Adicional de hora-extra | OCR 441 | “Os adicionais de horas extras serão pagos nos termos da legislação em vigor.” | Remete o pagamento dos adicionais de horas extras à legislação vigente. | SEM LEITOR | `PR000687_2026_ocr.txt:441` · sem obra · exportação geral em `app/folha/export.py:455` |
+| 8 — Adicional noturno | OCR 446 | “Os adicionais de horas noturnas serão pagos nos termos da legislação em vigor.” | Remete o pagamento dos adicionais noturnos à legislação vigente. | CONFLITA | `PR000687_2026_ocr.txt:446` · `cct_em_lei_pdf_1112_0235.txt:1` · `app/core/regua_cct.py:470` |
+| 9 — Insalubridade / periculosidade | OCR 451 | “será garantido o recebimento dos adicionais legais em grau máximo.” | Garante adicionais legais em grau máximo enquanto persistirem as condições de risco e insalubridade, com os adicionais do laudo quando se aplicar a exceção prevista. | SEM LEITOR | `PR000687_2026_ocr.txt:451` · sem obra |
+| 10 — Comissionados | OCR 465 | “nela incluído o descanso semanal remunerado” | Garante ao comissionado o piso mensal do cargo com DSR incluído quando as comissões ficarem abaixo da garantia e exige relatório dos valores usados no cálculo. | SEM LEITOR | `PR000687_2026_ocr.txt:465` · sem obra |
+| 11 — Concessão de tíquete-refeição/alimentação | OCR 478 | “tíquete-refeição ou vale-alimentação no valor mínimo de R$ 40,90” | Fixa o tíquete ordinário de R$ 40,90 por dia útil trabalhado, benefício do tomador para temporários, valores especiais de R$ 30,00, R$ 494,00 ou R$ 335,00, vale de férias conforme faltas e regime e VT e VR por dia trabalhado no 12x36. | SEM LEITOR | `PR000687_2026_ocr.txt:478` · sem obra |
+| 12 — Vale-transporte | OCR 557 | “conceder aos seus empregados o vale-transporte em conformidade com a legislação vigente.” | Exige vale-transporte conforme a legislação e permite pagamento em dinheiro sem natureza remuneratória em situação excepcional autorizada por ACT. | SEM LEITOR | `PR000687_2026_ocr.txt:557` · sem obra |
+| 13 — Adicional de quebra de caixa | OCR 573 | “adicional mensal mínimo equivalente a 10% (dez por cento) do maior salário normativo.” | Garante adicional mensal mínimo de 10% do maior salário normativo a quem exerce as atribuições de caixa descritas. | SEM LEITOR | `PR000687_2026_ocr.txt:573` · sem obra |
+| 14 — Benefício assistência médica | OCR 584 | “R$ 94,50 (noventa e quatro reais e cinquenta centavos) por empregado que labore na região” | Prevê custeio patronal de R$ 94,50 por empregado elegível, calculado pelo CAGED/eSocial anterior, com exclusão por jornada curta, manutenção por 12 meses de afastamento e isenção por plano próprio nas condições previstas. | SEM LEITOR | `PR000687_2026_ocr.txt:584` · sem obra |
+| 15 — Benefício social familiar | OCR 635 | “o valor total de R$31,00 (trinta e um reais), por trabalhador que possua” | Institui custeio patronal mensal de R$ 31,00 por trabalhador da folha anterior, veda desconto salarial, mantém o recolhimento até 12 meses de afastamento e inclui serviços de ponto remoto, folha e triagem de atestado entre os benefícios. | SEM LEITOR | `PR000687_2026_ocr.txt:635` · sem obra |
+| 16 — [OCR ilegivel, linha 1093] | OCR 1095, § único | “o contrato de experiência será de, no máximo 90(noventa) dias” | Limita o contrato de experiência a 90 dias e o veda na readmissão na função exercida anteriormente. | SEM LEITOR | `PR000687_2026_ocr.txt:1095` · sem obra |
+| 17 — Rescisão contratual por justa causa | OCR 1098 | “o empregador deverá indicar por escrito a falta cometida pelo empregado.” | Exige indicação escrita da falta na rescisão por justa causa. | SEM LEITOR | `PR000687_2026_ocr.txt:1098` · sem obra |
+| 18 — Exames médicos | OCR 1103 | “por sua conta, sem ônus para os empregados, todos os exames médicos admissionais, periódicos e demissionais” | Atribui à empresa o custo dos exames e prevê dispensa do demissional conforme exame anterior, grau de risco e eventual negociação coletiva. | SEM LEITOR | `PR000687_2026_ocr.txt:1103` · sem obra |
+| 19 — Rescisão no trintídio | OCR 1116 | “direito à indenização adicional de 01 (um) salário mensal.” | Garante um salário adicional na dispensa sem justa causa nos 30 dias anteriores à data-base, com as exceções e condições previstas para sucessão do contrato e rescisão por acordo. | SEM LEITOR | `PR000687_2026_ocr.txt:1116` · sem obra |
+| 20 — Prazo para homologação da rescisão de contrato de trabalho | OCR 1131 | “no prazo máximo de 30 (trinta) dias, contados da data do pagamento das verbas rescisórias.” | Exige homologação em até 30 dias do pagamento e remete a quitação rescisória, inclusive a dos temporários, ao art. 477 da CLT. | SEM LEITOR | `PR000687_2026_ocr.txt:1131` · sem obra |
+| 21 — Trabalhadores temporários | OCR 1145 | “Ficam asseguradas aos trabalhadores temporários as garantias mínimas estabelecidas na Lei 13.429/2017.” | Garante aos temporários os mínimos da lei citada e reconhece a representação dos sindicatos convenentes nas respectivas bases. | SEM LEITOR | `PR000687_2026_ocr.txt:1145` · `ABRANGENCIA-DOS-QUATRO-INSTRUMENTOS-SEM-PDF`, `app/docs/BACKLOG.md:1830` |
+| 22 — Regime de teletrabalho [nome] ou híbrido | OCR 1154 | “Será concedida ajuda de custo de 10% do piso salarial, proporcional no regime híbrido.” | Regula o teletrabalho exclusivo ou híbrido por escrito, exclui a comunicação fora do período de trabalho do tempo à disposição e prevê ajuda de custo, mínimo de 50% do VA/VR e manutenção dos benefícios sociais. | SEM LEITOR | `PR000687_2026_ocr.txt:1154` · sem obra |
+| 23 — De qualificação profissional | OCR 1262 | “com o valor mensal de R$ 31,00 (trinta e um reais) por empregado” | Exige contribuição patronal mensal de R$ 31,00 por empregado até o dia 15, com multa de R$ 50,00 e manutenção do custeio por 12 meses nos afastamentos indicados. | SEM LEITOR | `PR000687_2026_ocr.txt:1262` · sem obra |
+| 24 — Estabilidade provisória da gestante | OCR 1301 | “desde a confirmação da gravidez até 5 (cinco) meses após o parto.” | Garante estabilidade da confirmação da gravidez até cinco meses após o parto, com exceção de justa causa e trabalhadoras temporárias. | SEM LEITOR | `PR000687_2026_ocr.txt:1301` · sem obra |
+| 25 — Pré-aposentadoria | OCR 1311 | “que tenha no mínimo 3 (três) anos de serviço na atual empresa” | Garante uma vez o emprego pelos até 12 meses restantes para aposentadoria a quem tenha ao menos três anos na empresa e cumpra as condições de comprovação, ressalvadas as exceções previstas. | SEM LEITOR | `PR000687_2026_ocr.txt:1311` · sem obra |
+| 26 — Trabalho home office | OCR 1333 | “registrar sua jornada de trabalho por meio de ponto eletrônico disponibilizado pelo empregador” | Exige jornada contratual, registro eletrônico e intervalo mínimo de uma hora no home office, com reembolso do comparecimento, custeio acordado quando cabível, mínimo de 50% do auxílio-refeição/alimentação e manutenção dos benefícios. | SEM LEITOR | `PR000687_2026_ocr.txt:1333` · sem obra |
+| 28 — Prorrogação da jornada | OCR 1416 | “Fica vedada a prorrogação de horário de trabalho para os empregados estudantes” | Veda prorrogação para estudante que comprove a situação escolar e manifeste por escrito seu desinteresse. | SEM LEITOR | `PR000687_2026_ocr.txt:1416` · sem obra |
+| 29 — Redução do intervalo para repouso ou alimentação | OCR 1421 | “para no máximo 00h30min, mediante celebração de Acordo Coletivo de Trabalho específico” | Autoriza reduzir a intrajornada para 30 minutos por ACT específico com a entidade laboral e anuência patronal, para os setores, turnos ou grupos previstos. | CONFLITA | `PR000687_2026_ocr.txt:1421` · `app/ponto/motor_calculo_v2.py:2082` · `INTERVALO-MINIMO-SEM-LEITOR`, `app/docs/BACKLOG.md:1835` |
+| 30 — Banco de horas | OCR 1440 | “período máximo de 1 (um) ano” | Permite banco homologado pelo sindicato laboral por até um ano e até 10h diárias, com crédito de 1:1 ou 1:1,5 em dias úteis conforme limites, 1:2 em fins de semana e feriados salvo os casos especiais e 1:1 para ausência pessoal ajustada. | SEM LEITOR | `PR000687_2026_ocr.txt:1440` · sem obra · `app/core/regua_cct.py:77` |
+| 31 — Compensação de jornada para temporários | OCR 1464 | “As compensações destas horas poderão ocorrer em até 06 (seis) meses do fato gerador” | Permite compensação individual escrita de horas de temporários nas situações previstas, em até seis meses, na proporção 1:1 e respeitado o teto de 10h diárias e o prazo do contrato. | SEM LEITOR | `PR000687_2026_ocr.txt:1464` · sem obra · `app/core/regua_cct.py:77` |
+| 32 — Intervalos para descanso | OCR 1479 | “permanecerem no recinto de trabalho para gozar do intervalo para descanso” | Autoriza o gozo do intervalo no recinto de trabalho quando houver segurança, sem gerar trabalho extraordinário ou remuneração correspondente. | SEM LEITOR | `PR000687_2026_ocr.txt:1479` · sem obra |
+| 33 — Intervalos para lanches | OCR 1485 | “poderão reduzir o mesmo tempo do intervalo intrajornada de seus colaboradores” | Permite deduzir da intrajornada o tempo do intervalo para lanche adotado de até 15 minutos. | CONFLITA | `PR000687_2026_ocr.txt:1485` · `app/ponto/motor_calculo_v2.py:2084` · `INTERVALO-MINIMO-SEM-LEITOR`, `app/docs/BACKLOG.md:1835` |
+| 34 — Controle da jornada de trabalho | OCR 1492 | “Os empregadores poderão adotar sistemas alternativos de controle da jornada de trabalho” | Admite sistemas alternativos conforme a Portaria citada e dispensa assinatura do espelho mensal quando a empresa usa REP conforme a Portaria indicada. | SEM LEITOR | `PR000687_2026_ocr.txt:1492` · sem obra |
+| 35 — Pré — assinalação da intrajornada | OCR 1544 | “em substituição à marcação do intervalo, desde que feita mediante acordo coletivo de trabalho.” | Permite substituir a marcação do intervalo pela pré-assinalação mediante ACT. | CONFLITA | `PR000687_2026_ocr.txt:1544` · `app/docs/LEIS.md:79` · `INTERVALO-PRE-ASSINALADO-CONTRATO`, `app/docs/BACKLOG.md:2863` |
+| 36 — Abono de faltas | OCR 1551 | “Serão abonadas as faltas dos empregados vestibulandos” | Abona faltas de vestibulandos que comprovem exame na localidade onde trabalham ou residem. | SEM LEITOR | `PR000687_2026_ocr.txt:1551` · sem obra |
+| 37 — Abono de faltas para levar [nome] ao médico | OCR 1556 | “ausência remunerada de 1 (um) dia por semestre” | Garante um dia remunerado por semestre para levar ao médico filho menor ou dependente previdenciário de até seis anos, mediante comprovação em 48h. | SEM LEITOR
+
+[truncado em 20000 de 39549 caracteres]
+
+## 11/12 02:56 · sessao 9dcb01127417 · - · - · origem=Ronald (tmux)
+
+Reproduzi os dois selos da seção 4. Na c29, o INSERT não propagou `RuntimeError` e a sonda devolveu `[]` para a célula alterada de 15/09. Os dois passaram na c30. `ponto/tests/test_folha_online_defasagem_c27_comando.py:244` · `ponto/tests/test_folha_online_defasagem_c27_sonda.py:257`
+
+- **Sonda do template.** Fixar a imutabilidade pela competência lavrada para a pessoa e comparar a foto inteira, mesmo quando a projeção inclui o dia. O contraexemplo faz a decisão compartilhada aceitar a reescrita e conserva os alvos de 11. `ponto/management/commands/gerar_celulas.py:135` · `ponto/portas/celula.py:153` · `scripts/folha_c20_custo_e_diff.py:275`
+- **JSON do feriado.** Reproduzi zero chamadas a `write` e `JSONDecodeError` para 09 aberta e entregue. Executei o callback sob o dublê e obtive `processados=1` e `0`, respectivamente. `ponto/tests/test_feriado_guarda_c11n.py:68` · `ponto/tests/test_feriado_guarda_c11n.py:219` · `ponto/tests/test_guarda_10_b.py:80`
+- **Contrato da célula.** Reproduzi a falha que procura o `if` no corpo errado. Um ensaio com o regenerador real confirmou bloqueio para quem tem holerite, liberação do vizinho e abertura com motivo registrado. Inverter a condição ou omitir o colaborador matou o ensaio pela asserção `0 != 1`. `ponto/tests/test_contract_competencia_lavrada.py:123` · `ponto/portas/celula.py:145` · `ponto/portas/celula.py:447`
+
+Execuções com banco, sombra e produção [nao verificado].
 
 ## 11/12 02:55 · sessao 268f9c56f60e · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -450,102 +666,4 @@ Restam a identificação do cadastro SDF e a prova integrada da cauda C9 em dia 
 
 A mensagem de commit está pronta no relato. [r.md:61](/home/ronald/wt-codex-tolerancia-sem-leitor-180533/app/r.md:61) [nao verificado]
 
-## 11/12 02:32 · sessao 80f5f3ebc4af · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
-
-**c27 entregue na árvore de trabalho.** Os 6 bloqueios foram corrigidos, com 0 moot entre eles. Foram 7 REDs no HEAD da c26, 8 mutantes rejeitados e 126/126 testes locais verdes com dublês nas fronteiras do Django. A mensagem de commit está pronta no relatório. [Resumo e evidências](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:1) · [Mensagem de commit](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:38) [nao verificado]
-
-Os mutantes reproduziram os seguintes desvios:
-
-- **M1 e M2:** deixar a última candidata no raio de HF impedir a prova do fecho transfere `+08:00` para a véspera. Repor o teto previsto + 4 h retira dela o par de 899 min. [r.md:21](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:21)
-- **M3 e M4:** suprimir a leitura do perfil troca os pisos de 30 e zero por 60. Reduzir a validação ao motivo comum fecha a pergunta da segunda pausa e reduz a indenização de 62 para 2 min. [r.md:23](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:23)
-- **M5:** retirar do desconto a janela cadastrada sem par devolve 540 min no caso que exige 480. [r.md:25](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:25)
-- **M6 e M7:** conferir só a cardinalidade aceita empresa trocada. Conferir só os argumentos aceita consulta duplicada. [r.md:26](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:26)
-- **M8:** restaurar o leitor sem dia da c26 eleva de zero para 60 o piso do motor com override vazio e previsto de 240 min. [r.md:28](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:28)
-
-Certificação pelo Code e pelo verificador, DIFF sombra da competência 11 e opus final [nao verificado]. [Alcance da prova local](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:36)
-
-## 11/12 02:30 · sessao aba11d0f9d7c · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · verificador · origem=Code
-
-RESUMO: bloqueia 4 | proximo: devolver a c29 para corrigir a janela de HE, a sonda do template, os selos e a cobertura do estoque | onde: app/scripts/folha_c20_custo_e_diff.py:276 (diff)
-
-Os 21 blobs de origem da cópia coincidem com os prefixos do patch. O SHA do commit, os 231 testes verdes, os 15 mutantes, a transação em PostgreSQL e o DIFF em sombra das empresas 2, 3 e 4 ficam [nao verificado]. `x_diff.patch` · `x_stat.txt:22` · `x_r_construtor.md:1` · `app/docs/LEIS.md:154`
-
-## 1. Bloqueios da c28
-
-| Item | Veredito e caso concreto |
-|---|---|
-| **(1) Sonda × `atomic(durable=True)`** | **Fechado no código.** A transação SQL da sonda continua reversível. Os blocos Django do ato e dos callbacks terminam antes de chamar o consumidor, que pode abrir seu `atomic(durable=True)`. Para o pedido 41, o selo executa o consumidor da fonte e exige `recalculado_em` e `processado_em` antes da leitura NOVO, com transação e persistência simuladas. `app/scripts/folha_c20_custo_e_diff.py:171–214,445–477` (diff) · `app/chamados/reconciliador.py:1593–1604,1630–1644,1667–1702` · `app/ponto/tests/test_folha_online_defasagem_c27_sonda.py:199–212` (diff) |
-| **(5)+(8) Via exportada e bloqueio transferido da PAR** | **Fechado no comando direto. Mal fechado na janela de HE — bloqueio 1.** Em 11 entregue e fora da guarda, o comando direto recusa motivo vazio ou branco e usuário ausente ou inativo. A trava de entrega, as fotos de auditoria, a trilha estrita e a lavra com `propagar_falha=True` ficam no mesmo `atomic`. A janela repassa os argumentos sob `atomic` externo, mas sua própria trilha de cadastro usa `evento` sem `estrito=True`. Se falhar só o `INSERT` de `janela_he_bloqueio_total`, o cadastro e a relavra ainda podem ser confirmados. Se a empresa 2 relavrar e a 3 falhar, o banco reverte o lote, mas o JSON da empresa 2 já pode ter registrado o “depois”. O selo da janela verifica decorador e argumentos por AST. `app/ponto/management/commands/recalcular_fechamento.py:74–113,176–184` (diff) · `app/ponto/management/commands/aplicar_janela_he_total.py:61–62,147–148` (diff), `:75–84,112–149` (base) · `app/core/observ.py:94–110,137–152` · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:76–85` (diff) |
-| **Deleção dos dois testes de motivo e autoria** | **Mal fechado — bloqueio 2.** Os selos voltam a exigir recusa antes do escritor e trilha estrita com usuário, antes/depois e motivo. Para motivo válido, somem as verificações do antes/depois no **JSON de reversão** e da chamada ao escritor com competência, empresa, colaboradores e motivo. Uma regressão que grave a trilha certa e troque as fotos do JSON passa pelo novo selo. `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:45–54` (base), `:40–74` (diff) |
-| **(6) Evidência do template, feriado e consolidação** | **Mal fechado — bloqueio 3.** O feriado agora exige chamada a `reavaliar_dia` com o ID e a data da proposta. O consolidador recusa erro explícito, falhas registradas e ato sem alvos. A expectativa do template passa a existir antes do ato, mas reimplementa decisões da porta e só compara células nas quais previu mudança. Uma regressão que regenere os alvos válidos e altere também uma célula gerada da 09 entregue passa por essa comparação se o mensal e a fila ficarem iguais. O hash da 09 lê o mensal, e a previsão exclui a célula entregue antes de montar as fotos a conferir. `app/scripts/folha_c20_custo_e_diff.py:155–167,276–355` (diff), `:40–51` (base) · `app/scripts/folha_c20_juntar_diff.py:135–139` (diff) · `app/chamados/signals.py:342–355` · `app/ponto/portas/celula.py:282–364` |
-| **Item 2, L-128 no produtor de cadastro** | **Fechado no serviço apontado.** Regime, régua e convenção passam o dia do ato. Mudança de regime com `hoje=None` é recusada antes do `save`. Na sonda do template persiste outro problema de relógio. A previsão usa a data de `agora`, enquanto `salvar_tipo` relê `localdate()`. Se a sonda atravessar a meia-noite, a expectativa e o ato podem usar janelas diferentes. `app/ponto/services/fechamento.py:2348–2357` (diff) · `app/colaboradores/services/estrutura.py:19–33` (diff) · `app/scripts/folha_c20_custo_e_diff.py:372–388` (diff), `:403–422` (base) · `app/escala/services/cadastro_tipo.py:307–317` · `app/docs/GLOSSARIO.md:20` |
-
-## 2. Os +7 `turnos_abertos`
-
-O aval atribui à defasagem do gravado a diferença da empresa 2, com pk 255 **+3** e pks 347, 511, 658 e 1045 **+1** cada. O zero individual no GRAVADO consta do relato do construtor. A foto bruta, os períodos, as sobras vinculadas, a versão da última lavra e a atribuição dos sete à classe de folga trabalhada ficam [nao verificado]. `x_aval_0215.txt:1` · `x_r_construtor.md:13–17`
-
-**A hipótese se sustenta no código.** Para uma folga trabalhada aberta sem sobra vinculada ao instante da entrada, o contador histórico de `periodos` dá **0** e o escritor da c28 dá **1**, pois inclui `periodos_ft`. O selo existente já passa na c28. Em memória, ele falhou com **0 ≠ 1** ao retirar só `periodos_ft` e com **2 ≠ 1** ao restaurar o contador histórico, pois sua fixture também tem dois abertos normais vetados por sobras. O selo prova a classificação. O diff da c29 carece de RED contra a c28 para a atualização do estoque dessa classe. `app/ponto/motor_calculo_v2.py:393–395` · `app/ponto/juiz_dia_aberto.py:12–23` · `app/ponto/services/fechamento.py:1291–1297` · `app/ponto/tests/test_razao_sobra_fechamento.py:242–257` · `x_stat.txt:1–22`
-
-**Estoque sem fato novo — bloqueio 4.** Reproduzi em memória uma folga trabalhada aberta isolada com GRAVADO=0. A leitura devolveu **1**, o estoque ficou **0** após a leitura e chegou a **1** após a relavra explícita. O produtor da c29 cobre janelas abertas quando recebe um ato elegível. Fica pendente a reconstrução pela porta para o estoque aberto que não receber esse ato, no recorte da L-121/L-124. Se os cinco registros ainda estão abertos, se receberam evento e se foram relavrados, [nao verificado]. `app/ponto/tests/test_razao_sobra_fechamento.py:18–59,149–174` · `app/ponto/services/fechamento.py:1402–1422,2311–2345`, `:2348–2357` (diff) · `app/chamados/reconciliador.py:1675–1702` · `app/docs/LEIS.md:142,145`
-
-## 3. Deleções e asserções
-
-| Teste | Conferência pela regra | [nao verificado]
-|---|---|
-| **c2** | As asserções de rubrica e guarda permanecem. A entrada `hoje=DIA` usa **09/11**, dia da jornada, para atos congelados em **10/11**. O corte 21 deixa os dois dias na mesma competência, então o teste passa com o relógio do ato errado. `app/ponto/tests/test_folha_online_defasagem_c2.py:26–36,163–185` (base), `:132,178` (diff) |
-| **c5 e c26** | Só muda a passagem de `hoje`, com a mesma data dos relógios simulados. c5 ainda cobra GRAVADO intacto antes do consumo e fila só para a janela elegível. c26 ainda cobra o pedido sem célula e sem lavra síncrona. `app/ponto/tests/test_folha_online_defasagem_c5_sem_banco.py:33,319–324` · `app/ponto/tests/test_folha_online_defasagem_c26.py:18–27,47–55` |
-| **c10** | As três expectativas passam a exigir o dia injetado no produtor. Permanecem as asserções de salvar antes de enfileirar e de não medir no pedido web. `app/ponto/tests/test_folha_online_defasagem_c10.py:259–281,323–337` (diff) |
-| **c13 e c21** | c13 mantém erro propagado, reversão do ato e chamada ao leitor, agora observando `ROLLBACK TO SAVEPOINT`. c21 mantém catálogo original após sucesso ou erro e passa a cobrar o retorno do autocommit. As mudanças correspondem à nova fronteira transacional. `app/ponto/tests/test_folha_online_defasagem_c13.py:158–185` · `app/ponto/tests/test_folha_online_defasagem_c21.py:26–72` (diff) |
-| **c27** | Além das perdas do JSON e do escopo da chamada, a sonda deixou de pré-carregar um callback alheio e provar que ele não roda. Também perdeu o caso isolado de `recalculado_em` ausente com `processado_em` presente. O novo selo cobre ausência dos dois carimbos e ausência só da baixa. Esses afrouxamentos integram o bloqueio 2. `app/ponto/tests/test_folha_online_defasagem_c27_sonda.py:61–62,96–98,121–129` (base), `:68–92,199–238` (diff) |
-
-Nenhum `skip` novo nos 21 arquivos do patch. Os testes de convenção preservam recusa de motivo copiado, autoria e idempotência. O c28 acrescenta a exigência de que o produtor não consulte o relógio. `x_diff.patch` · `app/core/tests/test_regua_volta_motivo_nao_se_copia.py:43–80` (diff) · `app/ponto/tests/test_folha_online_defasagem_c28.py:47–90` (diff)
-
-## 4. LEI-AKITA, guarda e escopo
-
-- **Derivação própria na sonda.** `prever_template` recompõe vigência, origem, troca de dono, regra de cobertura e foto da célula. A porta já decide essas condições. Além do caso da 09, a sonda aplica o horizonte e o universo **do pedido mensal** antes de verificar a célula. A porta pode reescrever a célula de um vínculo fora desse universo, enquanto o emissor corretamente deixa de criar o pedido mensal. A sonda perde essa distinção. Nos hunks de produto, não identifiquei juiz novo, `except` novo que engula erro, nem fallback por data civil. `CLAUDE.md:11–16,29–30` · `app/scripts/folha_c20_custo_e_diff.py:276–355` (diff) · `app/ponto/portas/celula.py:282–364,1115–1145`
-- **Guarda da 09.** O patch conserva a guarda do mensal e do `DiaPago` para a 09/2026 entregue, e a porta do TXT fica fora do diff. Há um efeito de cadastro herdado na janela de HE. Com `--mes 9 --aplicar`, ela pode gravar a vigência da janela desde o início da 09 antes de o escritor barrar a relavra. A proteção do gravado não impede essa alteração de cadastro. `x_aval_0215.txt:1` · `app/docs/LEIS.md:155–156` · `app/ponto/services/fechamento.py:39–45,876–879` · `app/ponto/management/commands/aplicar_janela_he_total.py:92–103,116–146` (base) · `x_stat.txt:1–22`
-- **Os cinco arquivos de cadastro estão no escopo da L-128.** `colaboradores/views.py` captura o dia para `estrutura.py` enfileirar mudança de regime. `core/views_config.py` passa o dia na edição da régua e no formulário de aplicação. `semear_aplicacao_convencao.py` faz o mesmo na borda do CLI. `aplicacao_convencao.py` encaminha o dia ao produtor. A decisão de vigência e aplicação da CCT continua em `core/regua_cct.py`. `x_lei_0120_r.md:15` · `app/colaboradores/views.py:545–550` (diff) · `app/colaboradores/services/estrutura.py:19–33` (diff) · `app/core/views_config.py:260–266,338–339,419–439` (diff) · `app/core/management/commands/semear_aplicacao_convencao.py:103–114` (diff) · `app/core/services/aplicacao_convencao.py:100–167` (diff) · `app/core/regua_cct.py:231–275`
-
-## 5. Quem mais lê
-
-- Fora do diff, `diff_janela_he`, `diff_janela_he_total` e os testes de cadastro, de E2 e de passivo chamam `atualizar_empresa` para outros campos. Essas chamadas continuam aceitas. No grep da cópia, os chamadores diretos encontrados de `recalcular_por_cadastro_da_empresa`, `_salvar_sindicato_e_enfileirar`, `cadastrar` e `desativar` estão cobertos pela passagem de `hoje`. `app/ponto/management/commands/diff_janela_he.py:101–103` · `app/ponto/management/commands/diff_janela_he_total.py:106` · `app/colaboradores/tests/test_porta_cadastro.py:29` · `app/chamados/tests/test_e2_pergunta_so_ao_c6.py:269` · `app/chamados/tests/test_e4c_f5_passivo_releitura.py:151` · `x_stat.txt:1–22`
-- `aplicar_col900` imprime uma receita para a 09, que segue barrada quando entregue. Os testes da guarda invocam o comando sem credenciais em competência aberta ou na 09 guardada. `validar_rodadas` conserva os casos válidos da c26 e passa a recusar os dois casos reproduzidos abaixo. Invocadores externos [nao verificado]. `app/ponto/management/commands/aplicar_col900.py:252–254` · `app/ponto/tests/test_guarda_10_b.py:80–131` · `app/ponto/tests/test_feriado_guarda_c11n.py:219–228` · `app/ponto/tests/test_folha_online_defasagem_c26.py:181–201`
-
-## 6. Dois REDs reproduzidos
-
-1. **Ato com erro de baixa.** Com os seis atos presentes, alvo e leitura NOVO válidos, acrescentei `baixa_financeira` à régua. Na c28, `ValueError not raised`. Com o hunk da c29 em memória, a recusa identifica a régua e o erro de baixa. `app/ponto/tests/test_folha_online_defasagem_c27_sonda.py:57–60` (diff) · `app/scripts/folha_c20_juntar_diff.py:135–147` (base), `:135–139` (diff)
-2. **Ato presente sem alvos.** Com os demais atos válidos e `alvos=[]`, `calculado={}` na régua, a c28 também falha com `ValueError not raised`. O hunk recusa `regua: ato sem alvos`. As duas falhas ocorreram na asserção da regra. `app/ponto/tests/test_folha_online_defasagem_c27_sonda.py:62–65` (diff) · `app/scripts/folha_c20_juntar_diff.py:135–147` (base), `:135–139` (diff)
-
-## 7. Comboio
-
-| Obra | Interseção verificada |
-|---|---|
-| **PAR-PELO-TURNO** | O laudo anterior registra os dois comandos em comum, e ambos reaparecem no patch. `motor_calculo_v2.py` e `turnos.py` ficam fora dos 21 arquivos da c29, mas alimentam o escritor mensal. `x_verif_anterior_r.md:51–53` · `x_stat.txt:7–9,22` · `app/docs/RELATO.md:1256` · `app/ponto/services/fechamento.py:587–604,1291–1297` |
-| **TOLERÂNCIA-SEM-LEITOR e INTERVALO-PRE-ASSINALADO-CONTRATO** | O motor é arquivo comum dessas obras com a PAR. A c29 mede seus efeitos pelo escritor mensal e não inclui hunk no motor. `app/docs/RELATO.md:1118,1165` · `x_aval_2130.txt:1` · `x_stat.txt:1–22` |
-| **ORÁCULO-E6-43-DEFEITOS** | Há edição registrada em `turnos.py` e leitura de `turnos_do_colab` pelo E6. Interseção física em `aplicacao_convencao.py`, conflito entre hunks e resultado da árvore integrada [nao verificado]. `app/docs/RELATO.md:727,769` · `app/ponto/management/commands/e6_oraculo.py:155–160` · `x_stat.txt:4` |
-
-## 11/12 02:30 · sessao 9ed9adf939a7 · - · - · origem=Ronald (tmux)
-
-**+7.** A explicação por folga trabalhada aberta se sustenta como classe. O contador histórico só percorria `periodos`. O escritor atual acrescenta `periodos_ft` e veta o aberto cuja entrada coincide com uma sobra vinculada. Em memória, uma FT isolada produziu leitura 1, estoque ainda 0 após a leitura e estoque 1 após relavra explícita. Com o contador histórico, os três valores foram 0. Atribuir a classe aos sete períodos da empresa 2 fica [nao verificado]. `x_aval_0215.txt:1` · `app/docs/RELATO.md:2004–2005` · `app/ponto/motor_calculo_v2.py:393–395` · `app/ponto/juiz_dia_aberto.py:12–23` · `app/ponto/services/fechamento.py:1291–1297,1402–1422` · `app/ponto/tests/test_razao_sobra_fechamento.py:18–59,149–174`
-
-**RED e estoque.** O selo existente passou na c28. Tirar somente `periodos_ft` da entrada do juiz em memória produziu `AssertionError: 0 != 1`. Restaurar o contador histórico produziu `2 != 1`, pois a fixture também tem dois períodos normais abertos vetados pela sobra. O selo cobre classificação e escrita quando chamado. O estoque aberto sem novo ato elegível continua à espera da reconstrução pela porta. A batida com falha de agendamento ou da relavra também pode deixar a projeção antiga, pois esse caminho adverte e segue. Atribuição de qualquer dessas causas aos cinco registros [nao verificado]. `app/ponto/tests/test_razao_sobra_fechamento.py:242–257` · `app/ponto/services/fechamento.py:2262–2308,2348–2357` · `app/ponto/registro_batida.py:221–229,243–264` · `app/docs/LEIS.md:142,145` · `app/docs/CORTES.md:663`
-
-**Sonda.** `recalculado_em` também é preenchido quando K6 veta a lavra. Há selo da base que exige simultaneamente o carimbo e `escritor.assert_not_called()`. A sonda aceita alvos extras, verifica os dois carimbos e preenche `depois` com recálculo teórico. Um pedido extra já entregue pode, assim, parecer baixado financeiramente sem escrita. A presença desse caso na sombra fica [nao verificado]. `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:116–153` · `app/chamados/reconciliador.py:1593–1604,1630–1646,1682–1702` · `app/scripts/folha_c20_custo_e_diff.py:54–59` (base), `216–251` (diff)
-
-**Comboio.** Os dois comandos de recálculo reaparecem na c29 e constam como comuns à PAR no laudo anterior. Motor e `turnos.py` são dependências da apuração da FOLHA e ficaram fora dos 21 caminhos alterados. O motor é comum à PAR, INTERVALO e TOLERÂNCIA entre si. O ORÁCULO usa `turnos.py`. Interseção física em `aplicacao_convencao.py` com ORÁCULO e conflito ou resultado integrado [nao verificado]. `x_diff.patch` hunks `aplicar_janela_he_total.py:58` e `recalcular_fechamento.py:71` · `app/ponto/services/fechamento.py:224–226` · `app/docs/RELATO.md:727,769,1023,1118,1165,1256` · `app/ponto/management/commands/e6_oraculo.py:129–159,198–210`
-
-## 11/12 02:30 · sessao 585eeecc3ba9 · - · - · origem=Ronald (tmux)
-
-**(1) Fechado no código.** A sonda encerra os blocos Django de gravação e callbacks antes de entrar no consumidor. A transação SQL continua aberta para rollback e a etapa financeira mantém `durable=True`. O teste executa o consumidor da fonte com conexão e persistência simuladas. PostgreSQL e sombra [nao verificado]. `app/scripts/folha_c20_custo_e_diff.py:171–219,445–477` (diff), `app/chamados/reconciliador.py:1657–1702`, `app/ponto/tests/test_folha_online_defasagem_c27_sonda.py:68–212` (diff).
-
-**(6) Mal fechado.** Para feriado, um callback alheio deixa de satisfazer a prova, pois o observador exige `reavaliar_dia` com ID e data do ato. O consolidador recusa erro explícito e ato sem alvos. Para template, `prever_template` mantém uma segunda derivação de elegibilidade, mudança da célula e geradora. Exemplo de divergência: uma célula gerada, aberta e coberta por vínculo pode ser reescrita pela porta mesmo quando seu colaborador está fora do universo mensal. A sonda elimina esse colaborador antes de compor a expectativa da célula. O filtro do universo se aplica ao pedido financeiro na porta de emissão. A c29 mistura os dois alcances, e a evidência pode omitir a falha de regeneração dessa célula. `app/scripts/folha_c20_custo_e_diff.py:155–167,276–349` (diff), `app/scripts/folha_c20_juntar_diff.py:135–139` (diff), `app/chamados/signals.py:342–355`, `app/ponto/portas/celula.py:282–364,1115–1145`, `CLAUDE.md:14–16,29–30`.
-
-**Deleções bloqueantes.** A c13 conserva a propagação, a ordem gravação/reversão e a chamada do motor com o escopo, agora simulando rollback SQL. A c21 mantém a reversão do catálogo em sucesso e erro e testa a restauração do autocommit. A c27 perde a asserção sobre callback pré-existente e a chamada única do ato. A transação nova tem fila inicialmente vazia, então drenar callbacks anteriores passaria pelo selo. Também perde a asserção isolada para `recalculado_em` ausente com `processado_em` presente. O selo do comando restaura recusa e trilha no banco, mas deixa de verificar `antes` e `depois` no JSON. `app/ponto/tests/test_folha_online_defasagem_c13.py:157–185` (base e diff), `app/ponto/tests/test_folha_online_defasagem_c21.py:26–78` (base e diff), `app/ponto/tests/test_folha_online_defasagem_c27_sonda.py:54–129` (base), `app/ponto/tests/test_folha_online_defasagem_c27_sonda.py:68–86,199–238` (diff), `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:37–54` (base), `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:44–74` (diff).
-
-**Dois REDs reproduzidos na base em memória.** A rodada com `regua.erros=[{'etapa': 'baixa_financeira', 'evento_id': 41}]` produz `ValueError not raised`. A rodada com `regua.alvos=[]` e `regua.calculado={}` produz o mesmo. Os demais campos da fixture já passam no validador. As checagens acrescentadas tratam as duas condições antes de verificar competências. `app/ponto/tests/test_folha_online_defasagem_c27_sonda.py:14–33` (base), `app/ponto/tests/test_folha_online_defasagem_c27_sonda.py:57–65` (diff), `app/scripts/folha_c20_juntar_diff.py:135–147` (base), `app/scripts/folha_c20_juntar_diff.py:135–139` (diff).
-
-**+7.** O selo da folga aberta passou na base c28. Em mutantes apenas em memória, o contador histórico deu `2 != 1` e o juiz atual sem `periodos_ft` deu `0 != 1`. O selo confirma a classe no escritor existente. A c29 não tem RED para o estoque defasado sem novo ato elegível. A origem dos sete períodos e o zero gravado em cada um [nao verificado]. `app/ponto/tests/test_razao_sobra_fechamento.py:242–257`, `app/ponto/motor_calculo_v2.py:393–395`, `app/ponto/services/fechamento.py:1291–1297,1402–1422`, `app/chamados/tests/e4_catracas.py:1–9`, `x_aval_0215.txt:1`.
-
-**Via exportada.** O manual fecha recusa, autoria estrita e propagação na lavra, mas a janela conserva a própria trilha do cadastro em modo tolerante. Uma falha na inserção de `janela_he_bloqueio_total` reverte só o log, e o cadastro ainda pode ser confirmado com a trilha distinta do recálculo. O selo da janela verifica a estrutura AST e o repasse de argumentos. Sua nova transação externa também retém as travas das empresas na ordem fornecida pelo usuário, que pode ser inversa da ordem crescente do manual. `app/ponto/management/commands/recalcular_fechamento.py:74–113` (diff), `app/ponto/management/commands/aplicar_janela_he_total.py:61,69–71,114–148` (diff), `app/colaboradores/services/estrutura.py:26–30` (diff), `app/core/observ.py:94–110,128–152`, `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:76–85` (diff), `app/docs/LEIS.md:65`.
-
-_11643 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11647 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
