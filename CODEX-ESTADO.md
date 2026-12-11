@@ -1,7 +1,94 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 18:21** · publicado em **11/12/2026 18:21** (UTC-3)
+> Ultima resposta processada: **11/12/2026 18:27** · publicado em **11/12/2026 18:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 18:27 · sessao a1b6df0d49d3 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
+
+Implementei a c16 no recorte D2. Em autocommit, cada pergunta pronta anterior à âncora grava na própria transação. O Resolver quita pelo C7 quando a colisão produz `fato_ocupado`. Na validação avulsa comum, a irmã segue disponível para o lote. [validacao.py](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/chamados/services/validacao.py:851) · [selo do Resolver](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/chamados/tests/test_a27_recusa_com_dono.py:500)
+
+Passaram 53 testes sem banco. Nas sondas em memória, os quatro mutantes falharam por asserção de negócio. Os diffs aplicáveis cobrem a perda do commit anterior, a quitação avulsa indevida, a omissão da lavra persistida e o rollback restrito a perguntas com destino. [r.md](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:15) [nao verificado]
+
+Recorte Django, suíte inteira, Opus e produção [nao verificado]. O brief veda `git commit` ao construtor. A mensagem está ao fim do relato. [Mensagem de commit](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:106) [nao verificado]
+
+## 11/12 18:25 · sessao 861beb32dc6a · INVENTARIO-PELA-REGRA · sonda · origem=Code
+
+RESUMO: achado 1 | proximo: avaliar (3) CABE NA ORIGEM? | onde: app/docs/BACKLOG.md:2097
+ESPURIA-E-O-QUE-E	>=47	>=40	>=47	986	nao-medido	OBRA	Saída fornecida de ESPURIA-E-O-QUE-E.py, identificada pelo banner de bin/sonda_leitura.sh:221. Só o grupo ESTRUTURA/trabalho/False/dia_pago já reúne 47 colabs na 10 e 40 na 11, acima do corte do aval fornecido. Soma dos grupos: 492 dias-colab na 10 e 494 na 11. Totais distintos exatos, comentário da linha 1 do script e dinheiro errado no TXT [nao verificado]. DiaPago registra rubricas em horas (app/ponto/models.py:328) e a comparação com o TXT vigente tem leitura própria (app/folha/export.py:736).
+
+## 11/12 18:25 · sessao 4d2da2d776b0 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+**C63 interrompida pela regra do censo fechado.** Dois escritores de trilha fora do censo chamam a auditoria sem `estrito=True`. A auditoria absorve a falha antes que ela chegue ao consumidor. [app/core/observ.py:110](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-175059/app/core/observ.py:110)
+
+- **S144:** a trilha `par_recusado_no_fecho` fica na porta de materialização. Em memória, injetei a falha no INSERT e a porta retornou `[]`. No controle com `estrito=True`, a auditoria relançou a exceção original. [app/chamados/services/materializacao.py:2550](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-175059/app/chamados/services/materializacao.py:2550)
+- **S143:** o resolvedor carimba a pergunta, chama a auditoria para gravar `fecho_sem_credor` e segue para o fecho da disputa. A reprodução em ORM fica [nao verificado]. [app/chamados/services/disputa_emissao.py:2248](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-175059/app/chamados/services/disputa_emissao.py:2248)
+
+A única entrega desta volta é o laudo, com MENOS/MAIS e a mensagem de commit proposta. Cura, REDs e mutantes seguem pendentes. [app/r.md:1](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-175059/app/r.md:1) [nao verificado]
+
+## 11/12 18:23 · sessao daab7a188820 · COMPETENCIA-PAGA-UM-JUIZ · leitura · origem=Code
+
+RESUMO: achado | proximo: Code registra a opção A e despacha o construtor f14 para os itens 1 a 5 | onde: app/docs/RELATO.md:5927
+
+## Decisão
+
+**A. DECIDIDO PELA LEI para o dono e a porta. PARADA 5 para o encaixe da âncora.** O item 1 de `RESPOSTAS-1711-1120` substitui o item 1 de `CORTE-RESSUSCITAR-TEM-DONO`. Ressuscitada sem ato segue com o colaborador. Silêncio decidido em competência aberta fica com o admin. Competência entregue ou paga fora vai à lista textual do DP. Para cobrar, o corte manda usar o botão existente. O item 3 do corte original preserva a fila da F2. `app/docs/RELATO.md:5927` · `app/docs/CORTES.md:598` · `CLAUDE.md:174`
+
+**Encaixe técnico, PARADA 5, contestável.** A cobrança individual alcança somente pergunta cujo chamado-âncora existe. `chamado_que_lista` escolhe o destino e, na ausência dele, o pai da disputa. `cobrar_chamado` exige o PK de `ChamadoColaborador`, verifica `gerir_chamados`, aplica a recusa de área ao chamado e usa o colaborador desse chamado no limite diário. Sem âncora, o teste exige `None` e confirma a tarefa `decidir` com endereço na lista do admin. Esse caso fica fora da cobrança individual e segue pela decisão administrativa já existente, sem código novo para ele. Sai inteiro o POST paralelo `cobrar_pergunta_admin`, com sua URL e seu botão. `app/chamados/services/fio.py:118` · `app/chamados/views_cobrar.py:28` · `app/chamados/views_cobrar.py:54` · `app/chamados/urls.py:25` · `app/templates/chamados/disputa_admin.html:29` · `app/chamados/tests/test_competencia_paga_f7_fila.py:72` · `app/chamados/tests/test_competencia_paga_f7_fila.py:91` · `.claude/skills/paradas-e-avais/SKILL.md:40`
+
+- **Cortes aplicáveis.** `CORTE-RESSUSCITAR-TEM-DONO`, com o item 1 substituído por `RESPOSTAS-1711-1120`, responde quem decide e qual porta cobra. `CORTE-LU2-06-PAGA` responde pelo cadastro da 10/2026 das empresas 2, 3 e 4, pela sombra e pela precedência de pouso. `COMPLEMENTO-1 RESPOSTAS-R4-E1PORTA-1611` responde pela carga anterior a 09/2026 e pela triagem desse passivo ao DP. O contrato consolida K10 e esse alcance histórico. A exigência de âncora vem da assinatura e das guardas da porta. `app/docs/CORTES.md:581` · `app/docs/CORTES.md:598` · `app/docs/RELATO.md:5927` · `app/docs/PROMPTS.md:2416` · `app/docs/BACKLOG.md:2504` · `app/chamados/views_cobrar.py:54`
+- **Lei aplicável.** L-001 põe a cura na origem, L-002 manda os leitores usarem a mesma autoridade e L-007 exige escritor canônico e trilha. L-130 rege resposta e reabertura. O encaixe aplica essas regras e o corte vigente. Perguntas de lei para esta decisão: 0, pela PARADA 3 e pela L-117. `app/docs/LEIS.md:59` · `app/docs/LEIS.md:60` · `app/docs/LEIS.md:65` · `app/docs/LEIS.md:138` · `app/docs/LEIS.md:151` · `CLAUDE.md:174`
+
+## BRIEF do construtor f14
+
+**COMPETENCIA-PAGA-UM-JUIZ.** Itens 1 a 5 do verificador f12, em cópia própria. Nenhum except novo que engula erro, nenhum fallback; erro sobe. Nao escreva em app/docs/ `x_verif_f12_r.md:3` · `x_verif_f12_r.md:11` · `app/docs/LEIS.md:59` · `app/docs/LEIS.md:147`
+
+### 1. Cobrança individual pela ação existente
+
+- **MENOS.** Remova a view `cobrar_pergunta_admin`, a rota, o botão que posta nela e o ramo individual de `cobrar_colaborador`. Preserve a cobrança por pessoa usada pela IA. O encerramento continua pela sua própria entrada, delegando a `admin_encerra`, com o selo C7 intacto. `app/chamados/views_cobrar.py:28` · `app/chamados/urls.py:25` · `app/templates/chamados/disputa_admin.html:29` · `app/chamados/services/cobranca.py:152` · `app/core/views_ia.py:862` · `app/chamados/views_disputa_admin.py:77` · `app/chamados/tests/test_c7_tela_admin_encerra.py:802`
+- **MAIS.** Faça a oferta chamar `cobrar_chamado` com a âncora canônica e o PK da pergunta. Na mesma ação, preserve `gerir_chamados`, a recusa de área e o limite diário por colaborador. Sob Empresa → Colaborador, releia o destino e confirme que pergunta, colaborador e âncora correspondem ao POST. Na via individual, o prazo é o `prazo_sla` gravado na âncora. Prévia, devolutiva e pauta leem essa mesma fonte. Na pauta, releia o destino por K10 antes de contar a pergunta, inclusive se o pagamento veio depois da cobrança. Identifique a origem da `REABERTURA` em dado tipado pelo escritor canônico. `ato_motivo` fica como texto de trilha. `app/chamados/views_cobrar.py:54` · `app/chamados/services/fio.py:118` · `app/chamados/services/cobranca.py:96` · `app/chamados/services/cobranca.py:180` · `app/chamados/services/cobranca.py:287` · `app/chamados/services/tarefa_do_dia.py:397` · `app/chamados/models.py:4691`
+- **RED → mutante.** Entre pela rota existente. Cubra destino diferente do pai, pai como âncora, prazo antes e depois do vencimento, pagamento posterior e POST com âncora adulterada. Sem âncora, exija endereço de decisão do admin, ausência de oferta e zero toque, prazo ou `REABERTURA` de cobrança. Exercite as duas recusas da ação e o limite diário inclusive quando a primeira cobrança veio por outro chamado. Faça cair os mutantes que leem o pai em vez da âncora, ignoram K10 ou aceitam alvo sem âncora válida. `app/chamados/tests/test_competencia_paga_f7_fila.py:91` · `app/chamados/tests/test_competencia_paga_f7_fila.py:240` · `app/chamados/tests/test_competencia_paga_f7_fila.py:285` · `app/chamados/tests/test_e5_cobrar.py:28`
+
+### 2. Nota, trilha e ato na mesma transação
+
+- **MENOS.** Retire da via individual o `engolir` da nota, a auditoria tolerante posterior e o fallback FCM → webpush. Reuse o FCM da ação autorizada. `app/chamados/services/cobranca.py:110` · `app/chamados/services/cobranca.py:202` · `app/chamados/services/cobranca.py:217` · `app/core/auditoria.py:17` · `app/chamados/views_cobrar.py:74`
+- **MAIS.** Grave prazo, nota pela porta do fio, `REABERTURA` tipada e trilha com `evento(..., estrito=True)` no mesmo `atomic`. Registre ator, motivo, antes e depois. O toque só sai após o commit. A devolutiva de envio reflete o retorno do FCM. **RED → mutante.** Injete falha de nota e de auditoria em casos separados. Em cada um, exija propagação, prazo anterior preservado, zero nota e ato novos e zero toque. Mate os mutantes que engolem uma dessas falhas ou antecipam o toque. `app/chamados/models.py:600` · `app/chamados/services/nota.py:75` · `app/core/observ.py:94` · `app/docs/LEIS.md:65` · `x_verif_f12_r.md:5`
+
+### 3. Atomicidade da resposta HTML, API e declaração PWA
+
+- **MENOS.** Troque as duas inspeções de `call_args.args[3]` por provas do efeito de correção a partir do ato vigente relido sob a trava. A API e o HTML já passam três argumentos posicionais. `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:83` · `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:142` · `app/api/views.py:2608` · `app/chamados/views.py:1277`
+- **MAIS.** Faça a transação da entrada comum abranger releitura, veto, resposta, projeção, resgate e materialização. Preserve Empresa → Colaborador. Pela API, com `TransactionTestCase`, injete falha real após a gravação da resposta no caminho de resgate ou materialização. Exija propagação e compare, após a falha, a resposta, a projeção e os efeitos derivados com o estado anterior. Na declaração de hora PWA, exercite uma candidata real destinada ao admin e outra ao DP, sem dublê do seletor. Se a entrada alcançar o mesmo PK, aplique o mesmo veto antes de costurar ou gravar. O alcance atual está [nao verificado]. **RED → mutante.** Remova a transação externa ao ato e, onde a candidata for alcançável, desligue o veto da declaração. Cada mutante deve cair na asserção do efeito correspondente. `app/chamados/services/disputa_emissao.py:1526` · `app/chamados/services/disputa_emissao.py:1617` · `app/chamados/services/disputa_emissao.py:1647` · `app/chamados/services/disputa_emissao.py:1672` · `app/chamados/views.py:1090` · `app/chamados/services/declaracao_texto.py:391` · `app/chamados/services/declaracao_texto.py:447`
+
+### 4. Reuso serializado com a marca de pagamento
+
+- **MENOS.** No R4, confira estado e trilha antes de `set_rollback(True)`. No teste legado de encerramento, troque o mock de K6 por TXT registrado na tripla real e preserve as asserções de encerramento. `app/chamados/tests/test_e1_v15d.py:122` · `app/chamados/tests/test_e1_v15d.py:149` · `app/chamados/tests/test_o261e_f1_porta_encerramento.py:113`
+- **MAIS.** Na entrada de escrita que pode reusar, tome a mesma trava de Empresa de `marcar` e `desfazer` antes da primeira trava de Colaborador, inclusive nos chamadores que chegam com transação aberta. Mantenha a leitura de K10 dos dois dias e o rechaveamento sob a trava. **RED → mutante.** Use duas conexões e transações reais com sincronização. Com a marca ainda em transação, prove que o reuso espera. Após o commit, exija recusa, PK, dia e célula intactos e zero trilha de rechaveamento. Após desfazer, prove o reuso do mesmo PK. Mate o mutante que retira a trava de Empresa. `app/chamados/models.py:3374` · `app/chamados/models.py:3480` · `app/chamados/services/disputa_emissao.py:540` · `app/chamados/services/declaracao_texto.py:359` · `app/chamados/services/fio.py:1406` · `app/folha/export.py:599` · `app/folha/services/competencia_paga.py:89` · `app/folha/services/competencia_paga.py:112`
+
+### 5. RED-CERTO e recibo por caso
+
+- **MENOS.** Use totais apenas como índice do recibo. A causa dos oito `errors` do mx23, a queda do mx44 pela asserção esperada e a execução de mx25 na f12 estão [nao verificado]. `x_verif_f12_r.md:11` · `app/docs/PROMPTS.md:3224`
+- **MAIS.** Antes da cura, rode cada RED no HEAD e guarde a falha pela asserção esperada. Depois, rode o mesmo caso na candidata limpa e no mutante que retira a regra. Junte por caso a linha da matriz, o teste, a asserção, o patch e o traceback da falha, com o resultado nas três árvores. Registre controles já verdes no HEAD como controles e prove a queda do mutante. Isole mx23 e explique cada erro. Recupere a regra atacada por mx25 e rode um patch equivalente se o antigo deixou de aplicar. Repita mx43 contra C7. Para mx44, ataque as guardas da rota que fica. A recusa de área deve dar `403`. A falta de `gerir_chamados` deve seguir o redirecionamento da ação existente. Nos dois casos, exija zero toque e ato. `app/docs/LEIS.md:136` · `app/docs/PROMPTS.md:3224` · `app/docs/PROMPTS.md:3225` · `app/chamados/tests/test_c7_tela_admin_encerra.py:802` · `app/chamados/views_cobrar.py:54` · `app/chamados/tests/test_e5_cobrar.py:28`
+
+**Item 6 fica com o Code.** Sombra com cadastro real, censo e DRY da carga por empresa e tripla até 08/2026, frase literal do corte, mapa regenerado com K10 e descrição de K9 atualizada, inteira e opus final. Na sombra, inclua saídas da cobrança por destino, mudanças de estado dos colaboradores, lista do DP por `pk`/`colNN`, estoque do admin por colaborador, dia e empresa, DIFF da 10 por colaborador e rubrica, e hashes do gravado e do TXT da 09. Surpresa frente às referências de 1.134 chamados e 620 colaboradores pede **PAREI com a tabela**. Primeiro mês, sombra, hashes reais, vaga, precedência na árvore de pouso e execução dos REDs e mutantes desta volta estão [nao verificado]. `x_verif_f12_r.md:13` · `app/docs/CORTES.md:581` · `app/docs/CORTES.md:598` · `app/docs/BACKLOG.md:2504` · `app/folha/management/commands/carregar_competencias_pagas.py:73` · `app/core/juizes.py:365` · `app/docs/MAPA-JUIZES.md:126` · `bin/tests/test_juiz_novo_tem_corte.sh:39`
+
+## CENSO
+
+leitores:
+
+- Tela e JS de cobrança, seleção da oferta e destino da tarefa. `app/templates/chamados/disputa_admin.html:13` · `app/templates/chamados/partials/_js_cobranca.html:47` · `app/chamados/templatetags/chamados_tags.py:18` · `app/chamados/services/tarefa_do_dia.py:397`
+- Pauta, IA, entradas HTML/API/PWA, C7 e compatibilidade E5. `app/escala/services/fase_12x36.py:272` · `app/core/views_ia.py:862` · `app/chamados/views.py:1277` · `app/api/views.py:2608` · `app/chamados/views.py:1090` · `app/chamados/tests/test_c7_tela_admin_encerra.py:802` · `app/chamados/tests/test_e5_cobrar.py:28`
+
+escritores:
+
+- **Arquivos permitidos para os itens 1–2.** `app/chamados/urls.py:25` · `app/chamados/views_cobrar.py:28` · `app/chamados/services/cobranca.py:152` · `app/chamados/services/tarefa_do_dia.py:397` · `app/chamados/templatetags/chamados_tags.py:18` · `app/templates/chamados/disputa_admin.html:29` · `app/templates/chamados/partials/_js_cobranca.html:47` · `app/chamados/models.py:4691`
+- **Migração permitida, se necessária para a origem tipada.** `app/chamados/migrations/0061_decisao_origem_cobranca_individual.py`, caminho novo proposto após a migração da cópia. `app/chamados/migrations/0060_perguntadisputa_origem_marco.py:4`
+- **Arquivos permitidos para os itens 3–4.** `app/chamados/services/disputa_emissao.py:1526` · `app/chamados/services/declaracao_texto.py:359` · `app/chamados/models.py:3334`
+- **Arquivos de teste permitidos.** `app/chamados/tests/test_competencia_paga_f7_fila.py:91` · `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:83` · `app/chamados/tests/test_declaracao_texto.py:117` · `app/chamados/tests/test_e1_v15d.py:122` · `app/chamados/tests/test_o261e_f1_porta_encerramento.py:113`
+
+DECISOES:
+
+- Ação existente somente com âncora canônica. Silêncio aberto sem âncora segue com o admin. Itens 1–5 no f14 e item 6 com o Code. `app/docs/RELATO.md:5927` · `app/chamados/services/fio.py:118` · `app/chamados/tests/test_competencia_paga_f7_fila.py:91` · `x_verif_f12_r.md:13`
+
+perguntas de lei: 0
 
 ## 11/12 18:21 · sessao 001879424bba · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
 
@@ -306,29 +393,4 @@ RESUMO: bloqueia 6 | proximo: corrigir cobrança, transação da resposta e veto
 
 - **K10 lido pela fila.** Template → tag → seleção da cobrança → destino em lote e `fio.py` → autoridade por tripla. O reuso consulta K10 sob Colaborador, sem a trava de Empresa que serializa a marca, deixando a decisão e escrita sem serialização com o pagamento externo. Corrigir na entrada anterior às travas do colaborador, com prova concorrente. A IA continua leitora da cobrança geral. O recorte informado não cobre o prazo da IA após cobrança individual. `app/templates/chamados/disputa_admin.html:13`, `app/chamados/templatetags/chamados_tags.py:17`, `app/chamados/services/cobranca.py:51`, `app/chamados/services/tarefa_do_dia.py:419`, `app/chamados/services/fio.py:1406`, `app/chamados/services/fio.py:1652`, `app/chamados/models.py:3378`, `app/chamados/models.py:3485`, `app/folha/services/competencia_paga.py:89`, `app/core/views_ia.py:862`.
 
-## 11/12 18:10 · sessao 5d76b6b0b949 · INVENTARIO-PELA-REGRA · sonda · origem=Code
-
-RESUMO: bloqueia 1 | proximo: medir divergencia nos TXT entregues de 10 e 11 | onde: app/folha/models.py:86
-CHAMADO-NASCE-EM-EXPORTADA	0	0	0	0	nao-medido	OBRA	Saida fornecida: `10 total 0 0` e `11 total 0 0`. ID em app/docs/GRADE-MESTRA.md:194. Filtros do script e efeito no TXT [nao verificado]. Aplica-se o senao do corte em x_aval.txt:2.
-
-## 11/12 18:10 · sessao fca1ec6aef03 · - · - · origem=Ronald (tmux)
-
-- **C7 verde pela regra.** Executei a asserção AST intacta em memória. Passou na candidata, e o mx43 fornecido caiu na asserção das chamadas não permitidas, que nomeou `cobrar_colaborador` e `frase_da_cobranca`. O selo de exceções e a lista de chamadas permitidas ficaram intactos. `app/chamados/tests/test_c7_tela_admin_encerra.py:786`, `app/chamados/tests/test_c7_tela_admin_encerra.py:802`
-- **Asserção anterior enfraquecida.** O R4 de reuso compara estado e trilha somente depois do rollback da transação que abrange tanto `_abrir` quanto o contador. Assim uma escrita indevida dentro do bloco pode desaparecer antes da comparação. Mover as duas asserções para dentro do `atomic`, antes de `set_rollback(True)`. O caso da 10 sem TXT e sem cadastro foi substituído pelo caso com marca, e as expectativas do marco de holerite mudaram com a regra. `app/chamados/tests/test_e1_v15d.py:139`, `app/ponto/tests/test_guarda_10_b.py:163`, `app/ponto/tests/test_marco_da_competencia.py:57`
-- **Lavra reforçada.** O perfil conta o corpo inclusive por alias capturado. Há igualdade da descrição toda, casos reais de TXT e marca, e teste com frase marcada. A subclasse herda e repete os três testes novos. `app/ponto/tests/test_contract_competencia_lavrada.py:97`, `app/ponto/tests/test_contract_competencia_lavrada.py:155`, `app/ponto/tests/test_contract_competencia_lavrada.py:197`, `app/ponto/tests/test_contract_competencia_lavrada.py:216`, `app/ponto/tests/test_contract_competencia_lavrada.py:240`
-- **D3 tem prova de travas e da porta, com limite do dublê.** Os três casos congelam o relógio e verificam SQL real, sequência C6 → K10 → descarimbo e o estado gravado. O dublê do corpo de julgamento publica previamente a ata em `out['cods']`, de modo que a prova começa na ata. A cobertura da cobrança troca apenas o envio, e o teste de reuso com marca inclui uma chamada real além do caso que dubla a escrita. `app/chamados/tests/test_o261_julgamento_desfaz_carimbo.py:261`, `app/chamados/tests/test_o261_julgamento_desfaz_carimbo.py:311`, `app/chamados/tests/test_o261_julgamento_desfaz_carimbo.py:332`, `app/chamados/tests/test_competencia_paga_f7_fila.py:254`, `app/chamados/tests/test_e1_v15d.py:153`
-- **Certificação ainda faltando.** O recorte reporta 224 OK, mx23 com 3 falhas e 8 erros e mx25 pulado, com execução informada na F11. Fora o mx43 reproduzido em memória, as asserções de morte, a natureza dos erros do mx23 e os REDs por asserção no HEAD seguem [nao verificado]. Juntar por caso a identidade do patch, teste, traceback e resultado no HEAD, candidata e mutante. `app/docs/PROMPTS.md:3224`, `app/docs/PROMPTS.md:3225`
-- **Cobrança introduz mudanças com prova faltando.** A nova REABERTURA usa texto livre como discriminador de negócio em conflito com o contrato de `ato_motivo`. Em caso sem âncora anuncia prazo e ida à supervisão sem gravar relógio. Quando há âncora, o novo ramo passa pelo `engolir` preexistente da nota e todos os casos passam pelo log tolerante. `app/chamados/models.py:4691`, `app/chamados/services/tarefa_do_dia.py:402`, `app/chamados/services/cobranca.py:187`, `app/chamados/services/cobranca.py:201`, `app/chamados/services/cobranca.py:217`, `app/core/auditoria.py:17`, `app/core/observ.py:85`
-- **Outra entrada web a provar.** A declaração de hora do colaborador reaproveita uma candidata do fato e grava resposta pelo mesmo escritor com `exige_viva` desligado, o que desliga também o veto novo. Falta testar fato com marco faltante e pergunta destinada ao admin ou DP. `app/chamados/views.py:1090`, `app/chamados/services/declaracao_texto.py:388`, `app/chamados/services/declaracao_texto.py:447`, `app/chamados/services/disputa_emissao.py:1672`
-
-## 11/12 18:06 · sessao d0be6e866f04 · INVENTARIO-PELA-REGRA · sonda · origem=Code
-
-RESUMO: bloqueia 1 | proximo: conferir as colunas da sonda, deduplicar os colabs e comparar o exportado com o devido | onde: bin/sonda_leitura.sh:221
-CENSO-PRATICA-DECLARADA-X-LEI-E-CCT	5	5	[nao verificado]	126	nao-medido	OBRA	app/docs/BACKLOG.md:1843 identifica a obra. Dado raspado, linhas 3 e 4: leitura posicional sugere 5 colabs por mes e 55+71=126 dias [nao verificado sem o script]. Uniao exata e erro no exportado [nao verificado]. Vale o “senao” do corte, pois os dois requisitos de SAIDA-SIMPLES seguem sem comprovacao (x_aval.txt:2).
-
-## 11/12 18:04 · sessao 5c85940a9145 · INVENTARIO-PELA-REGRA · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: confirmar colunas e deduplicar | onde: app/docs/BACKLOG.md:1802
-CARIMBO-QUE-A-CELULA-DESMENTE	15–18	50–61	50–79	121 somados por grupo	nao-medido	OBRA	Saída fornecida, linhas 3–6. Assumi que os dois primeiros inteiros de cada grupo contam colabs distintos e dias [nao verificado]. Nessa leitura, novembro sozinho tem pelo menos 50 colabs e já passa do corte da pergunta (2) em x_aval.txt:2. A deduplicação exata e o vínculo dos valores com dinheiro errado já exportado ficam [nao verificado].
-
-_12077 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12081 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
