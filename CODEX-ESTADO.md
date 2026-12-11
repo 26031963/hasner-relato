@@ -1,7 +1,62 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 23:39** · publicado em **10/12/2026 23:39** (UTC-3)
+> Ultima resposta processada: **10/12/2026 23:45** · publicado em **10/12/2026 23:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 23:45 · sessao 4274a3777289 · ORACULO-E6-43-DEFEITOS · censo · origem=Code
+
+RESUMO: bloqueia 2 | proximo: corrigir pareamento e abstenções na c23, propagar as duas exceções do E6 e verificar antes do DIFF sombra da comp 11 | onde: app/ponto/oraculo_r1.py:170
+
+leitores:
+
+- `carregar_periodo` chama `julgar_periodo` e recorta a resposta à competência. `Command.handle` lê a janela e o resultado do R1, depois busca o espelho. `comparar_dia` lê primeiro o motivo de abstenção e só então compara minutos. O comando usa as batidas, a abertura e a divergência de cadastro para classificar o dono e publica a versão na saída e no CSV (app/ponto/oraculo_r1_dados.py:218-219, app/ponto/management/commands/e6_oraculo.py:278-288, app/ponto/management/commands/e6_oraculo.py:297-334, app/ponto/management/commands/e6_oraculo.py:349-379, app/ponto/oraculo_e6_comparacao.py:6-19)
+- A sessão chama o E6 pelo REMEDE. Os leitores da rodada esperam tabela, CSV e `rc_sombra` da mesma execução. O placar estrutural e o painel Espelho Verdade consomem a medição publicada. A configuração registra o E6 como comando por ato (app/docs/RELATO.md:707, app/core/placar_estrutural.py:120-137, app/core/espelho_verdade.py:181-191, app/config/crons.py:1082-1093)
+- Pautas discordantes, lista de teto, CxR, censo de fase 12x36, cadastro-realidade e férias com batida chamam a interface legada `InsumosDoDono` do mesmo módulo. Pautas também importa `dono_da_divergencia`. As duas capturas da c23 ficam em `Command.handle` (app/ponto/management/commands/pautas_discordantes.py:70-86, app/ponto/services/teto_na_lista.py:72, app/ponto/services/cxr_na_lista.py:99, app/ponto/management/commands/censo_fase_12x36.py:280-287, app/escala/services/cadastro_realidade.py:239, app/escala/services/cadastro_realidade.py:591, app/escala/services/cadastro_realidade.py:1225, app/ferias/management/commands/listar_ferias_com_batida.py:53, app/ponto/management/commands/e6_oraculo.py:305-326)
+- A bateria R1 fixa madrugada na borda, L-115/BUG-144, C9, duas pontas da L-084, pausa fixa e abstenções. O caso que cobra `(440, 60)` omite `duracao`. Outros casos fixam a virada de ano com corte 20, a geradora fora da vigência, a retratação e o fuso. A bateria do comparador cobra que `pago_h` sozinho pare a comparação (app/ponto/tests/test_oraculo_r1_bateria.py:42-153, app/ponto/tests/test_oraculo_r1_bateria.py:169-201, app/ponto/tests/test_oraculo_r1_bateria.py:243-269, app/ponto/tests/test_oraculo_r1_bateria.py:353-361)
+- O selo de independência vigia imports, dados crus e a ordem R1 → espelho → comparação. A catraca de turno inventaria `_pares_e_pausas` como A1 e registra os sítios do R1. O selo de data registra `agora_local.date()` como data do ato. O teste O316 do pareador de produto já cobre a saída verdadeira depois da sobra. O vigia e a autópsia E6 têm entradas próprias (app/ponto/tests/test_oraculo_r1_independencia.py:11-33, app/ponto/tests/test_oraculo_r1_independencia.py:76-92, app/ponto/tests/test_oraculo_r1_independencia.py:119-133, app/core/tests/test_medida_turno_do_par.py:193, app/core/tests/test_medida_turno_do_par.py:259, app/core/tests/test_medida_turno_do_par.py:427-430, app/ponto/tests/test_contract_no_batida_date.py:347-348, app/ponto/tests/test_contract_no_batida_date.py:470, app/ponto/tests/test_o316_par_de_um_minuto_nao_e_par.py:61-101, app/ponto/management/commands/vigiar_motor_autoridade.py:39-47, app/ponto/management/commands/e6_piso_autopsia.py:89)
+
+escritores:
+
+- `oraculo_r1.py` monta o balde civil em `_atribuir_dias`, escolhe os pares em `_pares_e_pausas` e decide motivo, minutos, pausa e abertura em `_examinar`. O caminho sem batidas pode devolver zero antes de consultar o motivo (app/ponto/oraculo_r1.py:77-139, app/ponto/oraculo_r1.py:155-201, app/ponto/oraculo_r1.py:217-287)
+- `oraculo_r1_dados.py` replica o corte em `competencia`, decide a semana em `_trabalha`, projeta o cadastro do dia e supõe ciclo 7 no carregador (app/ponto/oraculo_r1_dados.py:20-24, app/ponto/oraculo_r1_dados.py:44-66, app/ponto/oraculo_r1_dados.py:90-121, app/ponto/oraculo_r1_dados.py:197-218)
+- `e6_oraculo.py` escolhe a janela e captura as exceções de `classificar_export` e `espelho_do_colab`. Hoje a primeira pula a empresa e a segunda injeta `{}`. Os `except` estão nas linhas 308 e 323 (app/ponto/management/commands/e6_oraculo.py:297-327)
+- A fonte do corte é `Empresa.dia_inicio_competencia`, gravado pelas portas de empresa. A fonte da janela é `ponto/janelas.py`, por `janela_fechamento`, `corte_da_empresa` e `periodo_apuracao` (app/colaboradores/models.py:46, app/colaboradores/views.py:545-565, app/colaboradores/services/estrutura.py:13-18, app/ponto/janelas.py:22-33, app/ponto/janelas.py:48-69)
+- As fontes de cadastro são `CelulaDia` com DNA e geradora, `EscalaColaborador` com vigência e âncora, `TipoEscala`, blocos e folgas. A porta de célula grava o DNA de `montar_dna`. O vínculo, o tipo e as folgas têm seus próprios escritores. O DNA v2 guarda o modo livre, mas omite a duração histórica (app/ponto/oraculo_r1_dados.py:161-184, app/ponto/portas/celula.py:334-345, app/ponto/management/commands/gerar_celulas.py:104-132, app/colaboradores/services/vinculo.py:283-295, app/escala/services/cadastro_tipo.py:231-248, app/escala/services/cadastro_tipo.py:309, app/escala/folgas.py:210, app/escala/folgas.py:374)
+
+DECISOES:
+
+- O316 item 4, B13/B14, trata a marca que faria um par de 0 ou 1 minuto como sobra. A L-087 atribui o papel pelo instante contra o marco. A L-115 só dá força à posição da última batida depois de pausa fechada. No caso sintético 08:00 E, 08:01 S e 17:00 S, o R1 atual devolve 1 minuto em aberto. Pela regra, 17:00 fecha o turno e a L-032 desconta a pausa 12–13, dando **480 min** (app/docs/PROMPTS.md:1259, app/docs/LEIS.md:119, app/docs/LEIS.md:153, app/docs/LEIS.md:80, app/ponto/oraculo_r1.py:166-170, app/ponto/oraculo_r1.py:249-285)
+- O dia é o de início da jornada pela L-085. L-020, L-021 e O69 dão precedência ao DNA da célula e exigem vigência da geradora. L-022 e L-023 tratam foto e folga, e L-112 exige âncora declarada. Cadastro insuficiente para atribuir o dia ou valorar a jornada pede `minutos=None` e motivo. O corte segue a L-090 pela janela da empresa. O 21 gravado no cadastro vale como valor da fonte (app/docs/LEIS.md:71-74, app/docs/LEIS.md:117, app/docs/LEIS.md:123, app/docs/LEIS.md:157, app/docs/TICKETS.md:602, app/docs/PROMPTS.md:1409, app/ponto/oraculo_r1.py:217-231, app/colaboradores/models.py:46, app/ponto/janelas.py:48-69)
+- L-032 e TRES-ESCONDIDAS item 3 mandam descontar a duração cadastrada, inclusive 60 quando gravado. Sem duração necessária, cabe abstenção com motivo. O piso legal ou convencional e a indenização são parcelas próprias, regidas por L-034 e L-031. SEIS-DECISOES item 3 já fixou 480, 300 e 510/90 para os exemplos de pausa fixa (app/docs/LEIS.md:79-82, app/docs/PROMPTS.md:3647, app/docs/PROMPTS.md:3651, app/ponto/oraculo_r1.py:270-286)
+- As falhas de TXT e espelho sobem pelo comando. O contrato do instrumento trata retorno diferente de zero como medição incompleta. A L-099 rege o dono da divergência. Pela L-110 e pela L-114, a bateria certifica pela regra, o R1 mede e o DIFF mede impacto. Comparações históricas usam a mesma versão, com recálculo na versão nova e preservação do número antigo carimbado por O-PROJECOES (app/ponto/management/commands/e6_oraculo.py:305-326, app/docs/RELATO.md:707, app/docs/LEIS.md:122, app/docs/LEIS.md:136, app/docs/LEIS.md:154, app/docs/PROMPTS.md:3609, app/docs/PLANO-PADROES.md:11)
+- O aval de retomada, fornecido no anexo, dá por respondido o item 5 da c8 e manda seguir com verificação, DIFF sombra da comp 11 e opus final novo. A c23 fica no instrumento, com `motor_calculo_v2.py`, `turnos.py` e `calculador/` fora do recorte. Mão única e pouso após PAR+INTERVALO+TOLERÂNCIA (x_aval.txt:1, CLAUDE.md:152-160, app/ponto/tests/test_oraculo_r1_independencia.py:11-17)
+- Os 15 testes da bateria e do selo R1 passaram na cópia em somente leitura. A suíte inteira, o vínculo independente ao hash, a incidência em produção e o DIFF sombra da comp 11 ficam [nao verificado] (app/ponto/tests/test_oraculo_r1_bateria.py:41, app/ponto/tests/test_oraculo_r1_independencia.py:119)
+
+perguntas de lei: 0
+
+## 10/12 23:45 · sessao 9dc28f5206c6 · PAR-PELO-TURNO · construtor · origem=Code
+
+C35 implementada na cópia, com os resultados e os mutantes registrados em [r.md](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:1).
+
+- **Falta e DSR.** O motor lê os dias candidatos do juiz do turno. Com jornada 19h–07h, o par pendente 07h00–07h15 suspende a falta da véspera. O par 06h59–18h preserva as 11 h de falta e o DSR perdido da véspera. [Juiz do turno](/home/ronald/wt-codex-par-pelo-turno-213146/app/ponto/turnos.py:343) · [Testes](/home/ronald/wt-codex-par-pelo-turno-213146/app/ponto/tests/test_par_pelo_turno_c32.py:48) [nao verificado]
+- **Comercial sem pausa batida.** Com `True`, a indenização do caso volta de 90 para 60 min pelo cálculo anterior, conforme o aval L031-ALINHA-1012-2335. Com `False`, o desconto segue em 90 min. [Motor](/home/ronald/wt-codex-par-pelo-turno-213146/app/ponto/motor_calculo_v2.py:3617) · [Teste](/home/ronald/wt-codex-par-pelo-turno-213146/app/ponto/tests/test_par_pelo_turno_c32.py:219) [nao verificado]
+- **HE pendente.** O partido carimba a pendência nos períodos fechados. O caso de feriado conserva 720 min trabalhados e publica zero HE100 de feriado. A régua semanal e o calculador também respeitam a pendência. [Motor](/home/ronald/wt-codex-par-pelo-turno-213146/app/ponto/motor_calculo_v2.py:3343) · [Promoção](/home/ronald/wt-codex-par-pelo-turno-213146/app/ponto/calculador/regras.py:408) · [Testes](/home/ronald/wt-codex-par-pelo-turno-213146/app/ponto/tests/test_par_pelo_turno_c32.py:279) [nao verificado]
+
+**RED-CERTO em memória.** A c34 apresentou 10 falhas de asserção, contando subtestes. Com a cura, passaram 79 testes. Os oito mutantes voltaram a falhar nas asserções esperadas. Eles omitem a saída do par, descartam a véspera candidata, restauram o override de 90 min, apagam o carimbo do partido, ignoram o carimbo na promoção, liberam a HE semanal pendente, liberam a dobra avulsa sem veredito ou cortam o transporte da pendência ao calculador. [REDs e mutantes](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:10) [nao verificado]
+
+O runner oficial parou por falta de `django.core`. Duas suítes vizinhas apresentaram os mesmos 15 erros de dublê na c34 e na c35. A suíte de feriado sem limite parou por falta de `freezegun`. Suíte oficial, DIFF na sombra, impacto em produção e certificações Code e Opus [nao verificado]. [Limites da verificação](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:24) [nao verificado]
+
+## 10/12 23:42 · sessao 452afd4c7a24 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+Implementei a c44 na cópia. O [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:1) registra o resultado, os mutantes, as asserções vizinhas e o censo de leitores.
+
+- A pausa de **8 min** conta uma vez e gera **52 min indenizáveis com adicional de 50%** nas duas flags. O caso de 12 h, cadastro de 30 min e duas batidas com flag verdadeira volta a **60 min**. [Teste da pausa curta](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/ponto/tests/test_intervalo_pre_assinalado_contrato_c44.py:56) · [Teste da pausa sem batidas](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/ponto/tests/test_intervalo_pre_assinalado_contrato_c44.py:119) [nao verificado]
+- Cadastro ausente ou abaixo do mínimo gera pendência com causa, colaborador e dia. O fechamento segue os demais colaboradores na fatia e nos órfãos. O espelho e o PDF sinalizam apuração pendente. [Fechamento](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/ponto/services/fechamento.py:634) · [Espelho](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/ponto/services/espelho.py:688) · [PDF](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/relatorios/pdf_espelho.py:624)
+- A pontualidade lê os ocupantes da ata aceita. A reatribuição por distância e o filtro civil da fatia vêm da base histórica. **Fora desta obra, C9 na PAR-PELO-TURNO.** [Comparação com a base e censo do C9](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:8)
+
+No ensaio em memória com dublês de infraestrutura, **15 testes novos falharam por asserção na base, 69 testes passaram na cópia e 19 mutantes falharam**. Entre os mutantes, somar a pausa pelas duas fontes voltou a **44 min**, publicar desconto zero no pendente voltou a **720 min**, e trocar o mínimo histórico pelo cadastrado voltou a **30 min**. [RED-CERTO e mutantes](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:14) [nao verificado]
+
+O modelo usa o mesmo valor para **60 min declarados e 60 min de default**. Registrei a lei que falta e os **7 sítios funcionais** que leem o campo. Impacto real em SDF, sombra da competência 11, suíte Django integral e certificações Code e Opus **[nao verificado]**. [Lei pendente](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:12) · [Censo](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:44) [nao verificado]
 
 ## 10/12 23:39 · sessao 7d1c6b848197 · ORACULO-E6-43-DEFEITOS · verificador · origem=Code
 
@@ -544,32 +599,4 @@ O lote sem dia ganha a asserção de **zero chamadas ao slot**, coerente com a r
 
 **A c7 muda a composição do limite de HE pela pausa sem batida.** Em `motor_calculo_v2.py:3142`, ela estende a todos os dias a exceção antes restrita à virada. Quando há indenização e nenhuma pausa batida, o limite soma todo o desconto cadastrado, em vez de aplicar o mínimo entre desconto e suprimido. A mudança ocorre antes do julgamento de tolerância e altera HE mesmo com as mesmas marcações. É uma intervenção na regra de pausa e de sua repercussão, no escopo de PAR/INTERVALO. `app/ponto/motor_calculo_v2.py:2030`, `app/ponto/motor_calculo_v2.py:3142`, `app/ponto/motor_calculo_v2.py:3152`, `../e05dd9c46000fa7b04e7133095c54c80861bf33d/app/ponto/motor_calculo_v2.py:3152`.
 
-## 10/12 22:54 · sessao 46c8966a7019 · - · - · origem=Ronald (tmux)
-
-A porta de pendência é `ResultadoMes.periodos_sem_dia_julgado`. O motor publica o período sem rubricas, o fechamento bloqueia a lavratura e o O85 recusa o resultado incompleto. Para exibir o motivo no dia, `AnomaliaDeTurno` já carrega a data julgada e entra no espelho. `ponto/motor_calculo_v2.py:2912`, `ponto/services/fechamento.py:976`, `ponto/services/fechamento.py:1064`, `ponto/adaptador_motor.py:13`, `ponto/services/espelho.py:668`.
-
-O RED pode alimentar uma célula de jornada 07h–19h sem pausa declarada ou com 15 min, com template vivo de 60 min, nas duas flags. Deve exigir o id na porta de pendência, ausência de carimbo e anomalia com a data julgada. A c42 mede o piso ou a pré-assinalação e segue sem publicar essa pendência. `ponto/tests/test_intervalo_pre_assinalado_contrato_c42.py:20`, `ponto/motor_calculo_v2.py:2097`, `ponto/motor_calculo_v2.py:2115`, `ponto/motor_calculo_v2.py:2219`.
-
-O avulso exige cuidado com o default de 60 min do template fixo. O leitor sem `pausas=` aceita esse campo após falhar em localizar uma janela, enquanto o caminho vinculado já barra o default fixo. `escala/models.py:103`, `escala/models.py:110`, `ponto/juiz_batida.py:166`.
-
-## 10/12 22:53 · sessao d5ece130ae23 · - · - · origem=Ronald (tmux)
-
-Censo enviado. Os leitores executáveis do corte e do piso estão no motor, nas regras diárias e na releitura V3. A validação do cadastro usa a tabela do Art. 71 em outra porta. `ponto/motor_calculo_v2.py:2088`, `ponto/calculador/regras.py:843`, `ponto/calculador/regras.py:871`, `ponto/calculador/periodo.py:183`, `ponto/calculador/periodo.py:295`, `escala/models.py:594`.
-
-Identifiquei os testes vizinhos com expectativas de corte ou de piso e o caminho pré-assinalado com flag `False`, que pode pular a apuração do suprimido. A pendência mensal tem uma porta consumida pelo fechamento. `ponto/tests/test_intra_tolerancia.py:34`, `ponto/tests/test_e3_metade_intervalo_cadastrado.py:64`, `ponto/tests/test_calculador_regras.py:93`, `ponto/tests/test_ramo2b_turno_que_cruza.py:339`, `ponto/tests/test_ramo2b_c2_base_da_he.py:348`, `ponto/tests/test_ramo2b_c2h_saida.py:136`, `ponto/tests/test_turno_partido_zona4.py:19`, `ponto/motor_calculo_v2.py:2174`, `ponto/services/fechamento.py:976`.
-
-A suíte Django, os REDs e os mutantes ficam [nao verificado] neste levantamento. `manage.py:11`. [nao verificado]
-
-## 10/12 22:50 · sessao 461fdeb88645 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-Implementei a c42 na cópia. Em memória, a pausa batida de 20/30 indenizou **10 min** e a de 20/60 indenizou **40 min**, mesmo com 90 no template vivo. O turno partido voltou a apresentar **480 min** no espelho e no leitor da grade. O mensal publica o período sem dia julgado antes de calcular rubricas. [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:5)
-
-O caso **55/60 → 0** ficou registrado para TOLERANCIA-SEM-LEITOR. Para cumprir o resultado explícito de 20/30, apliquei uma exceção na igualdade de 10 minutos suprimidos quando o cadastro prevê 30 e houve pausa batida. [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:12) [nao verificado]
-
-A forma `PeriodoCalculo.c9` está ausente na cópia. O teste estrutural identificou `MotorBase._escrever_base_da_he` como a única porta explícita de escrita dos dois campos da base de HE. A equivalência com o C9 do aval está [nao verificado]. [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:8) [nao verificado]
-
-**RED-CERTO em memória.** Os 12 testes novos deram 20 falhas de asserção na c41, sem erros. Os 30 testes da obra passaram na c42, e cada um dos 20 mutantes derrubou a asserção selecionada. O relatório descreve as mutações e os resultados. [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:39) [nao verificado]
-
-**Bloqueio da suíte canônica.** O comando Django com os três módulos da obra e os dez do laudo saiu com código 1 no import de `django.core`. O comando completo e as limitações do recorte em memória estão no relatório. A certificação do Code, o DIFF na sombra e o opus final estão [nao verificado]. [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:17) [nao verificado]
-
-_11544 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11547 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

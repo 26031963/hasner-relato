@@ -1,4 +1,4 @@
-PAREI: censo-ORACULO-E6-43-DEFEITOS | espera Codex
+PAREI: censo-ORACULO-E6-43-DEFEITOS | espera Codex -- RESPONDIDA por censo_c23 (23:46; 23:45 rc=0, brief_c23.md, CENSO fechado)
 
 PAREI: ! FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO GUARDA-09-OU-09-E-10 | espera Ronald -- aval FOLHA-EXPORTADA-1012-2340 diz "so a competencia em GUARDA_COMPETENCIA (09 e 10) nao recalcula"; o vivo diz SO 09: LEIS.md:158 (L-113 x DINHEIRO 2: "hoje 09 de 2026 -- a 10 saiu na GUARDA-10-B") e app/ponto/services/fechamento.py:39-45 (unica chave (9, 2026); a (10, 2026) saiu no b5d0d35a3). Pelo proprio aval: para e registra. Pergunta: a comp 10 (com TXT vigente) RECALCULA pela L-113 (vivo) ou volta a ser guardada (linha nova na GUARDA, corte seu)?
 RESPONDIDA por FOLHA-EXPORTADA-1012-2340 (23:32; obra estacionada no PAREI ! acima): antes: PAREI: censo-FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO | espera Codex (c27 recusado 21:48 rc=2 PRE_CHECK: CENSO do brief x_brief_c26.md sem DECISOES)
@@ -1524,6 +1524,11 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 23:35 colhido PAR-PELO-TURNO verif_c34/r.rc (23:33 rc=0): bloqueia 4 -- (1) pendencia DSR/falta pela hora civil da entrada; (2) c34 mexeu no intervalo NAO batido (comercial True 60->90), vedado pelo 2335 -> desfaz; devido/tolerancia do batido sao da INTERVALO c44; (3) promocao de feriado publica HE100 sem veredito; (4) _final_do_agente ja esta no main 0cf69a849, fora da obra. DESPACHO PAR-PELO-TURNO c35: 1,2,3 -> Codex construtor (logs/PAR-PELO-TURNO/construtor_c35, lancado 23:35)
 - 23:36 colhido INTERVALO-PRE-ASSINALADO-CONTRATO leitura_sdf/r.rc (23:35 rc=0): veredito C -- nao existe cadastro SDF (TipoEscala sem campo; 0 classificadores; intervalo_indenizavel nao identifica SDF). DECIDIDO PELO AVAL L031-ALINHA-1012-2335: (b) SDF NAO entra nesta volta; vira fatia SDF-CADASTRO depois do pouso do comboio (proposta Codex: TipoEscala.sdf_intervalo_pago_parcela_fixa bool anulavel, NULL=nao declarado, leitor nos ramos de indenizacao V2/calculador) | contestavel
 - 23:40 colhido ORACULO-E6-43-DEFEITOS verif_c22m/r.rc (23:39 rc=0): bloqueia 2 -- (1) R1 pareia por posicao (08:00E/08:01S/17:00S da 1 min, regra 480); (2) R1 com data civil e defaults (corte 21, semana vazia, ciclo 7, duracao 60). laudo_c8: item 1 guarda viva e motor fora do diff; item 4 envelope 26 h herdado no turnos.py, ampliado so no instrumento; item 6 quatro esperados de inventario, nenhum de regra; 0 arquivos em comum com o comboio. DESPACHO ORACULO c23: 1,2 + except do e6 -> Codex construtor (logs/ORACULO-E6-43-DEFEITOS/construtor_c23, lancado 23:40)
+- 23:41 colhido ORACULO-E6-43-DEFEITOS construtor_c23/r.rc (23:40 rc=2): PRE_CHECK, disjuntor --censo sem brief (obra entrou na fila 1 as 23:3x); lancado censo_c23 (logs/ORACULO-E6-43-DEFEITOS/censo_c23, brief_c23.md); c23 relanca depois do censo fechado
+- 23:43 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c44/r.rc (23:42 rc=0): achado; 15 RED, 19 mutantes; commit 471db49bd na wt; lancado verif_c44
+- 23:43 DECIDIDO PELA LEI COMBOIO-PELA-REGRA-1012-2130 (b) "sem default": lei: do construtor c44 (60 declarado x default) -> duracao so vale com modo duracao declarado; modo implicito = pendencia; numero de cadastros atingidos no verif_c44 | contestavel
+- 23:45 colhido PAR-PELO-TURNO construtor_c35/r.rc (23:45 rc=0): verde; 10 RED na c34, 8 mutantes; commit c7891b7c9 na wt; lancado verif_c35
+- 23:46 colhido ORACULO-E6-43-DEFEITOS censo_c23/r.rc (23:45 rc=0): brief_c23.md, perguntas de lei 0, disjuntor --censo: CENSO fechado; construtor_c23 relancado com o brief anexo
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -6822,6 +6827,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**10/12 23:45:18 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:57d2f97a72 (471 car., na trilha privada)
+
+**10/12 23:41:28 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:2585f4b928 (48 car., na trilha privada)
 
 **10/12 23:40:10 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:2585f4b928 (48 car., na trilha privada)
 
