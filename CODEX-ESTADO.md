@@ -1,7 +1,49 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 07:31** · publicado em **11/12/2026 07:31** (UTC-3)
+> Ultima resposta processada: **11/12/2026 07:35** · publicado em **11/12/2026 07:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 07:35 · sessao ffe01fc0c378 · AVAL-CONFERIDO-NO-CENSO-0712-1345 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir o efeito descrito no passo 0 e seguir com B2+6 | onde: x_proximo_vivo.md:5
+
+**Resta uma divergência de registro no passo 0.** A v2 distingue corretamente a gravação do recibo do primeiro efeito em produção. Ainda assim, atribui esse efeito à leitura do recibo **deste** aval, `NUCLEO-FATIA2-1112-0730`. O aval já consta no `PROMPTS.md` vivo e deve entrar na fotografia do pouso marcado no passo 6. O censo descarta as ocorrências que constam nessa fotografia antes de consultar recibos. A correção é registrar o recibo do passo 0 como resultado da conferência e medir o primeiro efeito pela negativa em produção de uma obra com aval exigível posterior ao marco, como pede o fecho do contrato. A ordem da fatia segue vigente. `x_proximo_vivo.md:5–6,8,11,15`, `x_vivo_recorte.md:3,16`, `x_contrato_2224_r.md:12,94`, `bin/disjuntor.py:3641–3669`, `x_aval_lei_0120.txt:1`.
+
+### 1. O que está na cópia
+
+- **Item 1.** O código reconhece o primeiro merge da cadeia de primeiro pai com `OBRA:` e a marca `AVAL: NUCLEO-CONTRATO-1012-2224`, lê o `PROMPTS.md` desse merge e compara por ocorrência. O selo cobre a isenção de aval na fotografia, a cobrança do posterior e um merge subsequente sem marca. O passo 3 corrigiu a dependência da marca no passo 6. O pouso também deve comprovar a fotografia, incluindo avais publicados só no vivo. O recorte registra o deploy de `983d7c874` às 07:03:36. O corpo do merge e a fotografia efetiva em produção ficam [nao verificado]. `x_contrato_2224_r.md:12,16,94`, `bin/disjuntor.py:3336–3365,3641–3651`, `bin/tests/test_censo_antes_da_vaga.sh:680–694`, `x_proximo_vivo.md:8,11,119`.
+- **Item 2, parcial.** Linha sem ID extraível gera diagnóstico com linha e motivo, e o vínculo por ID inteiro impede que `B-OUTRA` conte para B. Um campo partido como `DESENHO ALFA-0712-1359` ainda pode virar candidato e negar a obra vinculada. O selo exige essa negativa hoje. O passo 3 corrigiu a omissão ao incluir no item 4 a passagem desse caso para diagnóstico apenas. As linhas 541–546 do selo tratam do campo partido. As linhas 696–706 cobrem o isolamento entre A e B. `x_contrato_2224_r.md:20,36`, `bin/disjuntor.py:3383–3396,3419–3434,3652–3669`, `bin/tests/test_censo_antes_da_vaga.sh:541–546,696–706`, `x_proximo_vivo.md:8,15`.
+- **Item 5.** A dispensa literal vale antes ou depois do cabeçalho, fora de cerca, com ID idêntico e motivo preenchido. O selo cobre ambas as posições e rejeita cerca, prefixo, outro ID e motivo vazio. A leitura compartilhada das cercas continua no item 3. `x_contrato_2224_r.md:28,44,47`, `bin/disjuntor.py:3307–3308,3368–3392`, `bin/tests/test_censo_antes_da_vaga.sh:721–730`.
+- **B1.** `PROMPTS.md` ou Git do pouso ilegível gera diagnóstico e deixa o censo seguir. Falha de gravação do diagnóstico ou erro inesperado sobe como erro operacional. Com fontes legíveis, a falta de recibo ou dispensa afeta a obra vinculada. O selo cobre as entradas CLI e Agent. `x_contrato_2224_r.md:76–80`, `bin/disjuntor.py:3347–3357,3620–3640,3730–3757,4279–4286,4694–4705`, `bin/tests/test_censo_antes_da_vaga.sh:732–751,779–798,929–950,970–988`.
+
+### 2. O que ainda falta
+
+| Item | Evidência na cópia |
+|---|---|
+| **3** | O coletor ainda inclui cabeçalhos cercados e é usado pelo censo e pela prova de vínculo do escritor. O selo ainda exige cabeçalhos dentro de cercas de crases e de tis. `x_contrato_2224_r.md:28–32`, `bin/disjuntor.py:3419–3422,3487–3489,3627–3628`, `bin/tests/test_censo_antes_da_vaga.sh:503–505`. |
+| **4** | Já há ordenação de carimbos sem depender do relógio da consulta. A seleção ainda cobra todos os empatados no maior carimbo, além dos candidatos sem carimbo resolvido. O escritor também rejeita um ID íntegro sem o sufixo de data esperado. `x_contrato_2224_r.md:36–40`, `bin/disjuntor.py:3326–3333,3544–3545,3655–3670`, `bin/tests/test_censo_antes_da_vaga.sh:526–546`. |
+| **6 e B2** | A primeira linha já é lida, mas `_NAO_CONFERE_RE` ainda pode invalidá-la pelo corpo. O selo exige esse falso vermelho. A prova da chamada, a escrita atômica e a conferência do hash já estão presentes. `x_contrato_2224_r.md:52–56,84–88`, `bin/disjuntor.py:3403–3415,3561–3585`, `bin/tests/test_censo_antes_da_vaga.sh:383–404`. |
+| **7 e 8** | O transporte por `--anexo` e a prova do ID na pergunta já existem. A orientação de `_censo_nega` ainda não pede o recorte vivo de `logs/` e `app/docs`, nem instrui como tratar evidência ausente. `x_contrato_2224_r.md:60–72`, `bin/disjuntor.py:3515–3524,3735–3743`, `bin/codex_pergunta.sh:842–858,872–884,903–912`. |
+
+Nenhum dos seis itens sai da fatia. A lista cobre os itens pendentes do contrato, incluindo o restante do item 2 dentro do item 4. O fecho ainda inclui selos e mutantes, opus final independente, `APROVA-DIFF`, pouso, fotografia, deploy e prova do primeiro efeito. `x_aval_0730.txt:1`, `x_proximo_vivo.md:6–11`, `x_contrato_2224_r.md:18–88,92–94`. [nao verificado]
+
+### 3. Ordem, wrapper e isolamento
+
+- **Ordem.** `B2-4` consta na entrada histórica das 00:09. O contrato tem **B2** e **4** como itens distintos. A ordem vigente coincide com o aval e com o BACKLOG vivo: **B2+6 → 7+8 → 3+4**, na primeira vaga de opus. O `PROXIMO` mantém os três proibidos e prevê opus final único e pouso marcado. `x_proximo_vivo.md:2–12,97`, `x_contrato_2224_r.md:34,82,94`, `x_vivo_recorte.md:3`, `x_aval_0730.txt:1`, `x_aval_lei_0120.txt:1`. [nao verificado]
+- **Wrapper.** Os itens 7 e 8 cabem na orientação de `_censo_nega` e na chamada da sessão com o `--anexo` existente. A sessão precisa verificar a entrega do recorte após a raspagem. O wrapper limita a saída raspada a 300.000 bytes e os pontos que copiam o anexo e montam a entrada não convertem toda falha de leitura em retorno de erro. Por isso, o `rc` da chamada sozinho não prova entrega completa. O contrato põe essa verificação na sessão e no selo de integração. A entrega em produção fica [nao verificado]. `x_contrato_2224_r.md:60,63–64,68,71,93`, `bin/disjuntor.py:3735–3743`, `bin/codex_pergunta.sh:107,115,163–166,880–884,903–912`.
+- **Fila.** Nenhum item da fatia, como decidido, cria negativa geral por fonte ilegível. B1 preserva o diagnóstico de `PROMPTS.md` ou Git indisponível. Os itens 7 e 8 tratam o insumo da conferência, e o item 8 preserva a consulta existente ao BACKLOG vivo na admissão. `x_aval_0730.txt:1`, `x_contrato_2224_r.md:60,71,76`, `bin/disjuntor.py:3158–3169,3620–3640,3714–3718`.
+
+Laudo entregue em texto pelo limite de somente leitura. A execução dos selos, o recibo desta volta e o primeiro efeito em produção ficam [nao verificado]. `bin/codex_pergunta.sh:898–905`.
+
+## 11/12 07:34 · sessao fb1e6e509e56 · PAR-PELO-TURNO · construtor · origem=Code
+
+Entreguei a c50 e o [r.md](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:1) na cópia, sem commit. O relatório registra **4/4 curas locais, 8 REDs, 8 mutantes e 177/194 métodos verdes**. [Placar c48 × c50](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:52) [nao verificado]
+
+Os dois blocos do mesmo turno sem pausa marcada ficam sem veredito. Com `08E 12S 20S`, a ata e o motor leem **60 min** da célula congelada. Preservei o leitor O62 para o DNA histórico de modo livre. O K1 passou em **470/30/440** e as duas viradas em **540/0/540**. [Casos e decisões](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:28) [nao verificado]
+
+Os mutantes removem a exigência de marca, antecipam o veredito, trocam a célula pelo template na ata e no motor, usam o override sem célula, ignoram o modo desconhecido, descontam a pausa integral da base e ancoram a HE noturna na batida final. Todos falharam por asserção. [Provas RED-CERTO](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:37)
+
+Suíte Django integral, lavras, TXT, DIFF sombra e certificação pelo Code e Opus [nao verificado]. [nao verificado]
 
 ## 11/12 07:31 · sessao 99c3fe10df2e · AVAL-CONFERIDO-NO-CENSO-0712-1345 · verificador · origem=Code
 
@@ -555,77 +597,4 @@ Por leitura, **soma no Partido** e **soma nos contínuos** discriminam a volta d
 
 **Segurar a c48 e a liberação da INTERVALO.** Corrigir os quatro bloqueios e repetir o verificador. A liberação da INTERVALO exige verificador sem bloqueio e bateria L-114 verde. O DIFF sombra da comp. 11 nas empresas **2, 3 e 4** mede impacto por rubrica antes do Opus final. Esses portões ficam [nao verificado]. [x_aval.txt:1] [x_aval.txt:5] [x_aval.txt:13] [app/docs/LEIS.md:154] [nao verificado]
 
-## 11/12 05:58 · sessao cabaa705d1c2 · PAR-PELO-TURNO · construtor · origem=Code
-
-Entreguei a c48 na cópia, sem commit, com os quatro bloqueios tratados, os diffs recortados e a mensagem de commit em [r.md](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:1). [nao verificado]
-
-- A régua vigente dá **[0, 40, 40]** no Partido com gozos 20/20. As figuras restauradas dão **[0, 40, 0]** no Partido com gozos 20/60 e **[0, 0]** nos contínuos com dois blocos curtos. [Testes de valoração](/home/ronald/wt-codex-par-pelo-turno-213146/app/ponto/tests/test_par_pelo_turno_c44.py:240) [nao verificado]
-- O Partido de 08:00 a 20:00 sem vão publica a intra como pendente. O DNA histórico sem modo nem janela publica `dna sem modo de intervalo`. Sem célula, o controle usa os **90 min** do override do dia julgado. [Testes de pendência e fonte](/home/ronald/wt-codex-par-pelo-turno-213146/app/ponto/tests/test_par_pelo_turno_c44.py:70) [nao verificado]
-- No 12×36, o medido e o gabarito foram **280 trabalhados / 20 descontados** com D+1 aberto e **300 / 0** com apenas D aberto. [Teste do D+1](/home/ronald/wt-codex-par-pelo-turno-213146/app/ponto/tests/test_par_pelo_turno_c39.py:69) [nao verificado]
-
-**RED-CERTO local.** Sete métodos falharam nas asserções esperadas sobre a c47. Os quatro mutantes restauraram, separadamente, a soma dos gozos no Partido, a soma nos contínuos, o zero julgado sem vão e o valor capturado no construtor. Todos falharam nos testes correspondentes. [Resultados dos mutantes](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:16) [nao verificado]
-
-**Bateria local com dublês.** Foram **154/185 verdes**. Os mesmos 31 métodos ficaram fora do verde na c47. Suíte Django com ORM e validação pelo Code e pelo Opus [nao verificado]. [Placar e falhas](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:27) [nao verificado]
-
-## 11/12 05:54 · sessao f0e8c57ae377 · ORACULO-E6-43-DEFEITOS · verificador · origem=Code
-
-RESUMO: bloqueia 1 | proximo: fechar os imports a partir de todos os leitores e cobrir tabelas construídas em regressão | onde: app/ponto/tests/test_oraculo_r1_c33.py:144
-
-Laudo da c35 por leitura da cópia c34 e do patch fornecido. Os contraexemplos foram analisados em memória. O `r.md` fica nesta resposta para respeitar a regra de somente leitura. O vínculo Git com `43cbf2fae`, a execução da suíte e os resultados de produção ficam [nao verificado]. `x_diff.patch:1` · `x_verif_anterior_r.md:3`
-
-### 1. B1 segue aberto
-
-**O fecho é transitivo para as raízes do E6.** A leitura estática encontrou 293 módulos nesse fecho e 295 com a união dos leitores. `periodo.py:208` e `regras.py:675–676` entram no fecho. O selo cobre tupla, lista, set e dict literais com as assinaturas registradas, além de desempacotamento sem `*` e subscrito com índice ou chave inteira resolvível. `app/ponto/tests/test_oraculo_r1_c33.py:74,102,131,144,148,156,196,226` (c35) · `app/ponto/calculador/periodo.py:208` · `app/ponto/calculador/regras.py:675`
-
-**O fecho dos leitores está incompleto.** A linha 144 calcula o fecho das raízes e só depois acrescenta os leitores descobertos. `test_w6x1_horario_por_dia` entra como leitor, mas seu import estático de `escala.services.meio_periodo` fica de fora. Esse serviço já calcula a jornada do fim de semana para o censo. Se acrescentar ao item do censo um `piso_legal_min` calculado por uma tupla local `(0, 15, 60)`, o selo deixa passar até essa forma literal. `app/ponto/tests/test_oraculo_r1_c33.py:144` (c35) · `app/escala/tests/test_w6x1_horario_por_dia.py:21,120` · `app/escala/services/meio_periodo.py:67,93`
-
-**Uma tabela construída escapa dentro da própria régua.** Montei em memória este contraexemplo para `core/regua_cct.py`, ligado ao ramo com previsto de `_piso_intrajornada`. `app/core/regua_cct.py:185,189` · `app/ponto/tests/test_oraculo_r1_c33.py:156,196,226,295` (c35)
-
-```python
-_PISOS_POR_LIMIAR = {
-    limiar: piso for limiar, piso in zip((240, 360), (15, 60))
-}
-
-def _piso_por_faixa(minutos):
-    if minutos > 360:
-        return _PISOS_POR_LIMIAR[360]
-    if minutos > 240:
-        return _PISOS_POR_LIMIAR[240]
-    return 0
-
-# Em _piso_intrajornada
-legal = _piso_por_faixa(previsto) if previsto else piso_intervalo_art71(int(bruto))
-```
-
-A compreensão é `DictComp`. As tuplas internas têm os números repartidos, o subscrito fica sem mapa resolvido e a única chamada oficial continua no sítio registrado. Pelo mesmo caminho, `tuple(15 * n for n in range(5) if n in (0, 1, 4))` produz os três pisos sem a assinatura. Uma chamada via `getattr` fica fora da contagem de leitores, e `import_module(...)` e a leitura de uma tabela via `django.conf.settings` ficam fora da resolução do módulo que contém os valores. São escapes por leitura estática, com execução [nao verificado]. `app/ponto/tests/test_oraculo_r1_c33.py:74,156,196,226,278` (c35) · `app/manage.py:9`
-
-### 2. Catraca e sítios legítimos
-
-A catraca exige igualdade para **7 sítios e 11 chamadas diretas** à autoridade, para os **3 chamadores da composição** e para as **8 assinaturas preexistentes** de coincidências numéricas. Uma ocorrência adicional detectada exige mudar o selo. Nas coincidências de valores separados, a chave guarda o sítio e as contagens, de modo que uma troca dentro do mesmo sítio que mantenha as contagens conserva a assinatura. `app/ponto/tests/test_oraculo_r1_c33.py:22,34,232,281,295,299` (c35)
-
-Entre os sete sítios registrados, a tabela **legal** vem de `escala.models`. Para o piso **efetivo**, já há composições próprias: a régua resolve CCT, cadastro e lei, `periodo` toma o máximo entre declarado, cadastrado e legal fora do perfil, e o motor combina cadastrado e legal fora do perfil. A chamada registrada em `regras.piso_art71` delega a faixa legal. A equivalência entre as composições em produção fica [nao verificado]. `app/escala/models.py:6` · `app/core/regua_cct.py:185` · `app/ponto/calculador/periodo.py:195` · `app/ponto/calculador/regras.py:673,857` · `app/ponto/motor_calculo_v2.py:2077`
-
-### 3. Mutantes obrigatórios
-
-| Caso | Motivo do vermelho pela leitura |
-|---|---|
-| Tupla indexada | A tupla literal já contém `0/15/60` e aciona “segunda tabela”, mesmo com o índice condicional. `app/ponto/tests/test_oraculo_r1_c35.py:12` · `app/ponto/tests/test_oraculo_r1_c33.py:226` (c35) |
-| Dict `{240:15,360:60}` | A assinatura conjunta de chaves e valores aciona “segunda tabela”. `app/ponto/tests/test_oraculo_r1_c35.py:20` · `app/ponto/tests/test_oraculo_r1_c33.py:232` (c35) |
-| Desempacotamento em `servico_jornada` | O fecho chega pelo import em `turnos` e a tupla do lado direito aciona “segunda tabela”. `app/ponto/tests/test_oraculo_r1_c35.py:55` · `app/ponto/management/commands/e6_oraculo.py:265` · `app/ponto/turnos.py:851` |
-| Apelido a dois saltos | O vínculo `piso = comum` resolve para `_piso_intrajornada` e acrescenta um chamador fora da lista da composição. `app/ponto/tests/test_oraculo_r1_c35.py:67` · `app/ponto/tests/test_oraculo_r1_c33.py:180,278,300` (c35) |
-
-O construtor relata 7 RED, 7 mutantes e 160/160 testes locais. A execução independente desses resultados fica [nao verificado]. `x_r_construtor.md:1,19` [nao verificado]
-
-### 4–5. Deleções, escopo e carimbo
-
-O delta fornecido altera somente o selo em `test_oraculo_r1_c33.py` e acrescenta `test_oraculo_r1_c35.py`. Preserva as expectativas de ocupação posicional, a exigência de alcançar a composição a partir de `regua_para` e a lista exata de chamadores da composição. A fragilidade do selo é a do B1. Na volta c35, zero hunk de produção, no motor financeiro, na porta do TXT ou em `bin/`. O acumulado inclui código compartilhado de régua, juiz e turnos. A equivalência financeira do acumulado e a proveniência histórica de `bin/` ficam [nao verificado]. `x_diff.patch:1` · `app/ponto/tests/test_oraculo_r1_c33.py:244,295,299` (c35) · `x_stat.txt:3,5,29,32`
-
-**B2, escopo e deleções da volta seguem fechados.** O carimbo `R1-regra-escrita-c34` continua no cabeçalho textual e no CSV. O teste segue exigindo `560` com carimbo distinto do histórico c32. A catraca civil ainda rejeita ocorrências novas e registros obsoletos. O stat acumulado mostra quatro linhas retiradas desse teste. O conteúdo exato dessas quatro deleções contra `3a19d37ec`, o arquivamento da série anterior e o recálculo histórico ficam [nao verificado]. `app/ponto/oraculo_r1.py:6` · `app/ponto/management/commands/e6_oraculo.py:281,294` · `app/ponto/tests/test_oraculo_r1_c34.py:81,90,96` · `app/ponto/tests/test_contract_no_batida_date.py:462` · `x_stat.txt:13` · `app/docs/PROMPTS.md:3609`
-
-### 6–7. LEI-AKITA e veredito
-
-**Bloqueia 1.** O patch acrescenta zero `except` que engula, zero fallback decisório e zero juiz. `Single Source of Truth` é o padrão aplicável e o diff amplia a proteção da fonte única. O título proposto, “fecha os imports e as tabelas no selo do piso”, excede o que o diff prova. Falta semear o fecho com todos os leitores e colocar em RED tanto a tabela literal na dependência hoje omitida quanto a tabela construída em uso, preservando a chamada oficial no sítio registrado. O corpo efetivo do commit fica [nao verificado]. `x_diff.patch:1` · `x_r_construtor.md:1` · `app/ponto/tests/test_oraculo_r1_c33.py:144,226,295` (c35) · `CLAUDE.md:59,66` · `app/docs/GLOSSARIO.md:11`
-
-Bateria L-114, DIFF sombra da competência 11 para as empresas 2, 3 e 4, e opus final ficam [nao verificado]. `app/docs/LEIS.md:154` · `app/docs/RELATO.md:707` · `x_aval_0115.txt:8`
-
-_11739 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11741 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

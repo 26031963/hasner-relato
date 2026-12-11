@@ -1745,6 +1745,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 07:22 colhido ORACULO-E6-43-DEFEITOS verif_c37/r.rc (07:21 rc=0): bloqueia 2 (__all__ importado/apelido de modulo na ponte; map com apelido) -- 5a volta de fuga tapada; construtor_c38 lancado mudando o selo para FALHAR FECHADO (gramatica fechada, estrela nao resolvida = vermelho, set/teto)
 - 07:28 aval NUCLEO-FATIA2-1112-0730 recebido (logs/AVAIS-1112/nucleo_fatia2_1112_0730.txt). DESPACHO NUCLEO-FATIA2-1112-0730: conferencia do aval contra contrato_2224+PROXIMO vivos -> Codex verificador (logs/avais/NUCLEO-FATIA2-1112-0730/r.md, grava-confere) | construtor B2+6, 7+8, 3+4 em bin/disjuntor.py + bin/tests/test_censo_antes_da_vaga.sh (PETREA) -> opus | opus final unico -> verificador
 - 07:32 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 confere_fatia2/r.rc (07:31 rc=0): conferencia Codex do aval NUCLEO-FATIA2-1112-0730 VERMELHO de registro (passo 0 do PROXIMO chamava a gravacao de 1o efeito; item 2 parcial -- ID partido nega -- fora da fatia; item 1 so fecha com a marca no merge); ordem B2+6,7+8,3+4 e proibidos CONFEREM; wrapper intocado; nenhuma fila inteira. --grava-confere gravou logs/avais/NUCLEO-FATIA2-1112-0730/confere.rc rc=1 07:31:44 (classificou o vermelho real; guardado em confere_fatia2/v1_*). Corrigido pela lei no PROXIMO e no brief_f2; conferencia v2 lancada confere_fatia2b
+- 07:35 recebido aval CODEX-DECIDE-PAR-TOL-1112-0740 (substitui SERIE-PAR-INTERVALO-1112-0245): tentativa PAR/TOLERANCIA/INTERVALO encerrada; nenhum construtor novo das tres ate o contrato
+- 07:35 DESPACHO CODEX-DECIDE-PAR-TOL-1112-0740: censo da classe PAR verif c42b-c49 + INTERVALO verif_c49 -> Codex leitura (logs/PAR-PELO-TURNO/contrato_0740/lA) | censo da classe TOLERANCIA verif c12-c19 -> Codex leitura (logs/PAR-PELO-TURNO/contrato_0740/lB) | contrato das tres (escopo, escritor de pausa/intra/devido/C9, ordem de construcao e pouso, arquivo:linha da lei) -> Codex leitura (logs/PAR-PELO-TURNO/contrato_0740/lC, le lA+lB) | aplicar -> Code. Anexo dividido em 3 pelo teto de 300 KB do wrapper (verifs 251 KB + LEIS vivo 68 KB)
+- 07:35 colhido PAR-PELO-TURNO construtor_c50/r.rc (07:34 rc=0): superado PAR-PELO-TURNO construtor_c50/r.rc (07:34 rc=0) -- tentativa encerrada pelo aval 0740; wt wt-codex-par-pelo-turno-213146 fica sem commit, nao vai a verificador; TOLERANCIA c20 em voo tera o mesmo destino
+- 07:36 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 confere_fatia2b/r.rc (07:35 rc=0): conferencia v2 vermelho so no passo 0 (efeito = negativa de obra com aval posterior ao marco, contrato_2224:12,94; nao a leitura do recibo deste aval, que vai na fotografia do pouso); ordem, itens e proibidos CONFEREM. Corrigido no PROXIMO; v3 em confere_fatia2c
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7043,6 +7047,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 07:36:16 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7635ecc14d (5335 car., na trilha privada)
+
+**11/12 07:35:15 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:eea6aef1a7 (258 car., na trilha privada)
+
+**11/12 07:34:58 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9cfb7d1d74 (676 car., na trilha privada)
 
 **11/12 07:03:46 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:63b921acd7 (256 car., na trilha privada)
 
