@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 21:38** · publicado em **10/12/2026 21:39** (UTC-3)
+> Ultima resposta processada: **10/12/2026 21:45** · publicado em **10/12/2026 21:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 21:45 · sessao a8daccde4d28 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: c40 2f3ae5bd2493108a8e6add2ba076df5776d7190d | B curados 2/2 | C curados 3/3 | invariantes a=ok b=ok c=ok | testes locais 89 verdes/89
+
+Nos dois casos B, o motor e a V3 passaram a ler as saídas órfãs do juiz existente. O desconto ficou em zero, com 98,22 e 91,01 min trabalhados. Nos três casos C, a régua de 5 min por marcação e 10 min no dia produziu **16,75**, **36,43** e **20,81 min** de desconto. [Resultado por colaborador e data](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:9)
+
+Os cinco testes novos falharam na base e passaram com a cura. Retirar da guarda a leitura das saídas órfãs derrubou os dois B. Restaurar os 10 min por ponta e desativar o limite diário derrubou os três C. Desativar apenas o limite diário fez reaparecer a perda da ponta de 3,9967 min em 24/11. [Evidência e mutantes](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:24) [nao verificado]
+
+Com novembro de 2026 como hipótese, a função real confirmou os cinco pares fora da guarda de 09/2026 para qualquer corte admitido. O corte efetivo de quatro pares, o resultado em produção, a suíte integral e a certificação estão [nao verificado]. A mensagem de commit ficou no laudo e o HEAD permanece na base informada. [Competências](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:3), [mensagem de commit](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-173509/app/r.md:31) [nao verificado]
 
 ## 10/12 21:38 · sessao b4ab7c603025 · AVAL-CONFERIDO-NO-CENSO-0712-1345 · leitura · origem=Code
 
@@ -564,45 +574,4 @@ A `GUARDA_COMPETENCIA` tem uma entrada para **09/2026** e veta a escrita quando 
 
 A decisão é se o aval veta **toda competência com TXT vigente** ou **somente a guardada**. Reusar a fila, por si só, conserva o comportamento atual do escritor. A conferência foi somente leitura e o relatório fica no chat. (`app/chamados/reconciliador.py:1650`, `app/ponto/services/fechamento.py:1909`, `bin/codex_pergunta.sh:899`)
 
-## 10/12 20:50 · sessao d88eb912f5d8 · TOLERANCIA-SEM-LEITOR · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: voltar ao chat pelo default civil da CCT | onde: app/ponto/motor_calculo_v2.py:2250
-
-**Veredito: DIVERGE no item (2).** A chamada que parou o c4 pode receber o dia já julgado. A cópia c1+c2 também introduz um caminho em que `aplicar_tolerancia` escolhe a data civil de `referencia` se o dia do juiz faltar. Esse default fica no motor, antes da consulta à CCT, e contraria o aval. No snapshot do main indicado, esse trecho ainda aplicava a tolerância fixa, sem escolher data para a CCT. `x_aval.txt:1` · `app/ponto/motor_calculo_v2.py:2244–2253` · [motor no main 0cf69a849](/home/ronald/codex_ws/0cf69a849a0c799e84fa6b66188422678cc8a67e/app/ponto/motor_calculo_v2.py:2259)
-
-### 1. A parada do c4
-
-A linha **2836** existe exatamente como descrita. `_d_a` vem do dia publicado para o período aberto, e o laço só monta os pares a creditar a partir dos turnos do juiz com `t.data_turno == _d_a`. O juiz declarado é `ponto/turnos.py::turnos_do_colab`. O motor usa sua via para batidas já carregadas, `turnos_de_batidas`, e projeta o `Turno.data_turno` pelo adaptador `MotorBase._dia_do_turno`. O dia publicado também incorpora a resolução de herança e de virada do cálculo mensal. `app/core/juizes.py:216` · `app/ponto/turnos.py:255,325,1526` · `app/ponto/motor_calculo_v2.py:956–984,2661–2689,2740–2742,2795–2836`
-
-### 2. Censo pela regra
-
-As linhas da tabela são de `app/ponto/motor_calculo_v2.py`. O efeito indicado é o que o código permite quando as datas divergem. Ocorrência e valor em produção [nao verificado].
-
-| Ponto no motor | De onde vem o dia | Efeito no cálculo |
-|---|---|---|
-| `app/ponto/motor_calculo_v2.py:2836` · crédito de par fechado em turno aberto | `_d_a`, já publicado para o aberto e confirmado na seleção dos turnos do juiz. A entrada de uma cauda posicional pode vir do fim da pausa. | **Só acrescentar o argumento hoje não muda o crédito.** Feriado, HE do par e pontualidade do par ficam fora da soma. O aberto recebe trabalhado, fora da janela e base de HE. Passar o mesmo dia também à janela pode mudar esses três valores. `app/ponto/motor_calculo_v2.py:2817–2829,2836–2852,3051–3056,3091–3106,3551–3561` |
-| `app/ponto/motor_calculo_v2.py:2255,3601,3859` · assinatura e dois chamadores de `_julgar_pontualidade` | `dia_jornada` já está disponível nas duas subclasses. Vem de `data_jornada` no caminho mensal e pode vir de `_d_a` no crédito do aberto. | Pode mudar atraso e saída antecipada nos períodos fechados. O crédito do aberto não soma esses descontos. `app/ponto/motor_calculo_v2.py:2740–2742,2836–2852,3501,3848–3859,2469–2482` |
-| `app/ponto/motor_calculo_v2.py:2296,2336,2440–2458` · célula, marco de entrada e marco de saída | O mesmo dia recebido por `_julgar_pontualidade`. Hoje a célula e a entrada usam `e.date()`, e a saída volta a inferir a data pela batida crua. Para a saída, o dia julgado é a âncora e a autoridade de cruzamento já existe. | Pode trocar os marcos, a classificação da volta e os minutos descontados. `app/ponto/motor_calculo_v2.py:2340–2368,2433–2458,2469–2482` · `app/ponto/janela_he.py:41–61` |
-| `app/ponto/motor_calculo_v2.py:2361–2365,2461–2467,2235,2249–2250` · tolerância, pontas e relato L-084 | `dia_jornada` já resolvido pelo chamador. Em `:2361`, o motor relê o mapa pela entrada crua, com degradação civil em `:1040`. Em `:2466`, passa a tolerância calculada, mas omite o dia. Em `:2235`, o relato ignora até o dia explícito que o Partido já passa em `:3371`. | Dia diferente pode trocar a CCT ou os marcos e mudar o desconto. Em `:2466`, passar apenas o dia, mantendo a mesma tolerância e os mesmos marcos, corrige a atribuição do relato se `:2235` o consumir. `app/ponto/motor_calculo_v2.py:2226–2253,3370–3372` · `app/ponto/tolerancia.py:58–78` · `app/core/regua_cct.py:401–411` |
-| `app/ponto/motor_calculo_v2.py:3051,3195,3510,3854` → `:1861,1913,1951` → `:1705,1755` · janela de HE | As três implementações e o 12x36 com escala já recebem `dia_jornada`. A janela hoje recupera o dia bruto do mapa por entrada. Com isso, pode perder a herança, a virada de vínculo ou o dia de um fragmento que não tem chave própria. Para a L-084 do dia, os turnos julgados já estão em `_turnos_juiz_calc`. | Pode mudar os limites da janela, o trabalhado, os minutos fora dela e a base de HE. A leitura extra de `:3854` também pode mudar o `e` usado na pontualidade. `app/ponto/motor_calculo_v2.py:1699–1723,1755–1776,1816–1823,1871–1878,1921–1959,2661–2689,3854–3859` |
-| `app/ponto/motor_calculo_v2.py:3074,3283,3541` · `_intra_minima` | `dia_jornada` nos dois cálculos por par e `dia` no laço mensal do Partido. Hoje passam a entrada efetiva ou a saída do primeiro bloco, cuja data civil o previsto extrai. | Pode mudar o previsto usado no piso e a intrajornada indenizada. `app/ponto/motor_calculo_v2.py:1385,2044–2070,3074–3090,3248–3256,3282–3289,3541–3550` |
-| `app/ponto/motor_calculo_v2.py:3144,3149,3579–3580` · previsto e limite de HE por par | `dia_par` já está disponível no 12x36 e no Comercial. Hoje as chamadas passam `e`, e os leitores extraem a data civil. | Pode mudar o limite do previsto, o intervalo devolvido ao limite e a HE por par. O Comercial recompõe a HE mensal dos períodos normais pelo dia publicado. `app/ponto/motor_calculo_v2.py:1385,1471–1485,2042,3105,3144–3162,3560,3620–3629,3703–3717` |
-| `app/ponto/motor_calculo_v2.py:612,645–650,720–721` · escolha da célula da ata e filtro de substituição | O mapa já chega em `_dia_juiz_para_marco`. A escolha da célula ainda parte das datas civis das batidas. Os dois filtros já consultam o mapa, mas caem no civil quando falta a chave. O mapa atual cobre marcações `E`; para as demais, a resposta existente é `Turno.data_turno` quando o juiz vinculou a marca. | Pode mudar a ata lida, os pares e as pausas efetivamente apurados. `app/ponto/motor_calculo_v2.py:612–650,713–726,973–984,2597–2607` · `app/ponto/turnos.py:3112–3121` |
-
-O caminho mensal principal `:2740` e os encaminhamentos `:3836–3837` e `:3849` já passam o argumento. Os leitores de feriado e HE em `:3105–3154` e `:3560–3565` usam esse argumento quando presente. A Zona 5 do Partido, o teto e as agregações do Partido e do Comercial já leem o dia publicado. Em `:2661`, a publicação ainda admite data civil quando falta chave. Essa falta deve ficar visível como ausência de resposta do juiz. `app/ponto/motor_calculo_v2.py:2661–2689,2740–2742,3008–3010,3105–3154,3324–3372,3432–3435,3560–3565,3620–3642,3688–3707,3836–3849`
-
-### 3. Juiz novo ou default
-
-**O repasse no mensal dispensa juiz novo.** Os avulsos dos testes do Comercial e do 12x36 chegam só com os instantes e o cadastro de teste. O próprio `_dia_do_turno_do_par` distingue dia encontrado de ausência de resposta no segundo valor da tupla. Isso importa porque a CCT exige uma `date`. O ponto a devolver ao chat é `:2250`: para esse ramo, a cópia já preenche a ausência com uma data escolhida fora do juiz. `app/ponto/tests/test_o271_pontualidade_no_comercial.py:54–61` · `app/ponto/tests/test_12x36_atraso_pela_autoridade.py:37–56` · `app/ponto/motor_calculo_v2.py:1025–1040,2244–2253` · `app/core/regua_cct.py:318–321,401–411`
-
-### 4. Competência exportada
-
-**O cálculo alcança o devido em memória da 09/2026 guardada.** A correção de folgas usa `calcular_devido` e leva o resultado à Pauta DP. O fluxo padrão da guardada devolve o gravado, e a escrita genérica barra as empresas com exportação vigente. Pelo precedente registrado na própria cópia, a leitura do devido para a Pauta DP cabe na regra de preservar o gravado. Diferença efetiva na Pauta DP ou prova de integridade do gravado após a c5 [nao verificado]. `app/ponto/services/fechamento.py:39–53,413–418,747–783,828–831,965–968,1079–1087` · `app/escala/folgas.py:834–849` · `app/docs/RELATO.md:8357`
-
-### 5. Pouso depois do comboio [nao verificado]
-
-Pelo dado fornecido, `66685c2ad` **não é ancestral** de `0cf69a849`. As duas cópias estão sem metadados Git, então a relação no grafo e os conflitos efetivos ficam [nao verificado].
-
-Para a c5, o rebase é dos commits da TOLERANCIA sobre o **main pós-comboio**. A comparação dos snapshots já mostra sobreposição no motor em pontualidade e HE. Ao reaplicar c1+c2, é preciso reconciliar esses trechos e suas dependências na régua CCT, no alinhamento e no calculador. O censo deve ser refeito nessa base, inclusive no crédito do aberto, que está em `:2836` nesta cópia e em `:2838` no snapshot do main indicado. `x_leis.txt:4` · `x_aval.txt:1` · `app/ponto/motor_calculo_v2.py:2190,2461,2836,3151,3702` · `app/core/regua_cct.py:401` · `app/escala/regua_defesa.py:454` · `app/ponto/calculador/regras.py:276` · [motor no main 0cf69a849](/home/ronald/codex_ws/0cf69a849a0c799e84fa6b66188422678cc8a67e/app/ponto/motor_calculo_v2.py:2838)
-
-_11499 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11500 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
