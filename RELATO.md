@@ -1727,6 +1727,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 06:10 colhido TOLERANCIA-SEM-LEITOR construtor_c18/r.rc (06:08 rc=0): 3/4 bloqueios curados (aberto: integracao com a PAR), RED 12, mutantes 15, 178/179; commit 4eb1a387c; verif_c18 lancado (base 7c71dd51a)
 - 06:10 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO inteira_c40/r.rc (06:08 rc=1): FAILED failures=18 em 20071; selos de arvore acham app/scripts/folha_c20_*.py e testes da obra falham na inteira (noturnas, feriado, wizard, c27_sonda); construtor_c41 lancado (espera o PORTAO 06:00-07:30)
 - 06:11 colhido ORACULO-E6-43-DEFEITOS construtor_c36/r.rc (06:08 rc=0): 1/1, RED 6, mutantes 6, 99/99; commit e9c36a379 (so testes); verif_c36 lancado
+- 06:14 colhido ORACULO-E6-43-DEFEITOS verif_c36/r.rc (06:14 rc=0): bloqueia 2 -- B1 escapes do selo (import *, map/lambda, dict(**BASE), valor propagado com apelido, helper que devolve tabela); B2 padrao=fitness function; construtor_c37 lancado (cobre i-v, declara o resto como NAO VARRE com igualdade)
+- 06:15 colhido TOLERANCIA-SEM-LEITOR verif_c18/r.rc (06:14 rc=0): bloqueia 4 -- ata sem batida usa ficha 60 (devido 30), C9 perde para a grade (61 x 270), grades com portas distintas, False cai no minimo 60 e Ellipsis volta a 660; valoracao 20/40 e da INTERVALO; construtor_c19 lancado
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7025,6 +7027,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 06:16:32 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:c8e7753c48 (215 car., na trilha privada)
 
 **11/12 05:36:31 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3f24161204 (167 car., na trilha privada)
 
