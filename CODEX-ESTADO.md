@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 18:00** · publicado em **11/12/2026 18:00** (UTC-3)
+> Ultima resposta processada: **11/12/2026 18:06** · publicado em **11/12/2026 18:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 18:06 · sessao d0be6e866f04 · INVENTARIO-PELA-REGRA · sonda · origem=Code
+
+RESUMO: bloqueia 1 | proximo: conferir as colunas da sonda, deduplicar os colabs e comparar o exportado com o devido | onde: bin/sonda_leitura.sh:221
+CENSO-PRATICA-DECLARADA-X-LEI-E-CCT	5	5	[nao verificado]	126	nao-medido	OBRA	app/docs/BACKLOG.md:1843 identifica a obra. Dado raspado, linhas 3 e 4: leitura posicional sugere 5 colabs por mes e 55+71=126 dias [nao verificado sem o script]. Uniao exata e erro no exportado [nao verificado]. Vale o “senao” do corte, pois os dois requisitos de SAIDA-SIMPLES seguem sem comprovacao (x_aval.txt:2).
+
+## 11/12 18:04 · sessao 5c85940a9145 · INVENTARIO-PELA-REGRA · sonda · origem=Code
+
+RESUMO: achado 1 | proximo: confirmar colunas e deduplicar | onde: app/docs/BACKLOG.md:1802
+CARIMBO-QUE-A-CELULA-DESMENTE	15–18	50–61	50–79	121 somados por grupo	nao-medido	OBRA	Saída fornecida, linhas 3–6. Assumi que os dois primeiros inteiros de cada grupo contam colabs distintos e dias [nao verificado]. Nessa leitura, novembro sozinho tem pelo menos 50 colabs e já passa do corte da pergunta (2) em x_aval.txt:2. A deduplicação exata e o vínculo dos valores com dinheiro errado já exportado ficam [nao verificado].
+
+## 11/12 18:03 · sessao 511b392ed034 · INVENTARIO-PELA-REGRA · sonda · origem=Code
+
+RESUMO: achado 1 | proximo: medir quantos colabs tiveram plantao sem batida por 401 | onde: app/ponto/services/deslogados.py:73
+BUG-APP-SESSAO-401	121	126	126–247	892 dias-colab	nao-medido	OBRA	Corte de volume aplicado a `plantao_sem_batida` (saída fornecida:3-4, x_aval.txt:2). ID lido do nome do script exibido no cabeçalho (bin/sonda_leitura.sh:221). Comentário da primeira linha do script, total distinto exato, impacto atribuível ao 401 e erro em valores exportados [nao verificado].
+
+## 11/12 18:02 · sessao 2b97d8149360 · INVENTARIO-PELA-REGRA · sonda · origem=Code
+
+RESUMO: bloqueia 1 | proximo: anexar AUDITORIA-0911.py para identificar a obra e interpretar os contadores | onde: bin/sonda_leitura.sh:221
+[nao verificado]	[nao verificado]	[nao verificado]	[nao verificado]	[nao verificado]	nao-medido	INCONCLUSIVO	A saída traz agregados por classe. O cabeçalho imprime o nome do script (bin/sonda_leitura.sh:221). O ID no comentário da primeira linha, a unidade dos contadores, a deduplicação entre competências e o vínculo com valores exportados seguem [nao verificado].
 
 ## 11/12 18:00 · sessao c7f2be82b4e7 · PAR-PELO-TURNO · leitura · origem=Code
 
@@ -759,78 +779,4 @@ quem-mais-le: cadastro em app/escala/models.py:707, DP em app/relatorios/pendenc
 LEI-AKITA 2 padrao=Single Source of Truth
 ```
 
-## 11/12 17:36 · sessao db41051cae7b · MENOS-E-MAIS-1112-1615 · leitura · origem=Code
-
-RESUMO: verde | proximo: conferir o APROVA-DIFF contra o diff do merge na main apos o pouso_f4 | onde: bin/disjuntor.py:2471
-
-**1. Conferência do aval**
-
-- **(a) Confere.** O laudo aprovou exatamente `f5cc82e9b` e `5e828039e`. O `guardado` começa por `fb1a5dc9`, e o recálculo em memória com o patch e os três arquivos da cópia reproduziu o SHA-256 completo do laudo. A ancestralidade Git dos commits na cópia está [nao verificado]. `x_aval.txt:1`, `x_laudo_1.md:1–4`, `bin/disjuntor.py:2471–2482`.
-- **(b) Confere.** O diff fornecido toca somente `CLAUDE.md`, `bin/tests/claude_md_linhas.ref` e `bin/tests/claude_md_regras.ref`. Os dois blocos de regra estão na cópia. Código de produto e arquivos da HOOK-STOP-9G ficam fora do diff. `x_aval.txt:1`, `x_laudo_1.md:10`, `x_diff_wt.patch:1–147`, `CLAUDE.md:162–167`, `CLAUDE.md:220–225`.
-- **(c) Confere.** A ordem anterior era pousar depois da HOOK-STOP-9G. O corte `HOOK-VOLTA-A-FILA-1112-1705` substituiu os cortes 1235 e 1700, colocou a HOOK atrás do comboio e registrou o `pouso_f4` da AVAL-CONFERIDO f2 em voo. O aval dá às duas regras a próxima vaga depois do f4. A conclusão do f4 está [nao verificado]. `x_relato_trechos.md` (linhas de origem `RELATO.md:2101`, `RELATO.md:2103`, `RELATO.md:2129`, `RELATO.md:2132`), `x_aval.txt:1`.
-
-**2. Validade do APROVA-DIFF após o f4**
-
-O código calcula o SHA-256 do **diff inteiro de `HEAD` até a árvore candidata ao merge**, excluindo `app/docs/`. Com avanço só em `app/docs/`, o recibo continua válido se o diff nos demais caminhos for idêntico. `bin/disjuntor.py:2460–2461`, `bin/disjuntor.py:2471–2482`.
-
-Se a f2 alterar um arquivo de `bin/` e essa mudança estiver igualmente na nova `main` e na árvore candidata, ela fica fora do diff do segundo merge e, por si só, preserva o recibo. Se a f2 mudar o blob-base de `CLAUDE.md` ou de um dos `.ref` tocados, ou se a resolução do merge mudar qualquer registro coberto, o digest muda. Nesse caso, com os `.ref` de `bin/tests/` no diff, o recibo antigo é recusado e o opus final precisa emitir outro para o diff que vai pousar. O diff do segundo merge após a f2 está [nao verificado]. `bin/disjuntor.py:2471–2482`, `bin/disjuntor.py:2532–2567`.
-
-O laudo fornecido contém um recibo para `MENOS-E-MAIS-1112-1615`. Se a mensagem do merge declarar também `OBRA: ENTRADA-DE-OBRA-1112-1620`, a porta exige um recibo próprio dessa obra para o mesmo digest. Esse segundo recibo está [nao verificado]. `x_laudo_1.md:3`, `bin/disjuntor.py:2373–2379`, `bin/disjuntor.py:2532–2558`.
-
-**3. Lei viva que contrarie o aval**
-
-Nenhuma encontrada quanto à ordem e ao escopo. A próxima vaga continua sujeita à suite verde, ao pouso próprio de instrumento e ao APROVA-DIFF do diff efetivo. `x_aval.txt:1`, `CLAUDE.md:158–161`, `.claude/skills/raias-e-pouso/SKILL.md:46–50`, `.claude/skills/codex-e-agentes/SKILL.md:28–31`.
-
-## 11/12 17:35 · sessao ada86a9d115b · INVENTARIO-PELA-REGRA · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: aplicar a pergunta 3 do aval | onde: app/docs/BACKLOG.md:1512
-O58	100	31	131	3961	nao-medido	OBRA	app/docs/BACKLOG.md:1512 identifica O58. Saída fornecida da sonda:3–5, lida na ordem competência, colabs, dias. Os 131 colabs atingem o corte de x_aval.txt:2. Cabeçalho de O58.py:1 e dinheiro errado exportado [nao verificado].
-
-## 11/12 17:34 · sessao 732e338b2bf7 · INVENTARIO-PELA-REGRA · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: encaminhar lista de outubro ao DP | onde: x_aval.txt:2
-O54	4	0	4	5	nao	SAIDA-SIMPLES	Saída fornecida: em outubro, 4 de 4 candidatos sem TXT e `gravado_atual_menos_txt_h {}`. Em novembro, 0 candidatos. Corte em x_aval.txt:2. ID inferido pelo nome O54.py e pela app/docs/GRADE-MESTRA.md:73. Comentário da primeira linha do script [nao verificado].
-
-## 11/12 17:32 · sessao 53900f77fdad · SAIDA-NOTURNA-NO-DIA-CERTO · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: corrigir o duble do Fio e preservar a ordem do lote, depois rodar a inteira | onde: app/chamados/tests/test_fio_le_o_juiz.py:251
-
-Conferi os 12 blobs alterados contra os índices do patch. O recorte fornecido registra **213 testes verdes** em `93f1df479`. Rodei 49 testes locais de carimbo D2 e Resolver, todos verdes. A identidade Git integral da cópia fica [nao verificado]. `diff_c14.patch:1` · `diff_c14_so.patch:1` · `x_red_c15.txt:1` · `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:29` · `app/ponto/tests/test_resolver_f1a.py:1`
-
-### 1. Bloqueio do c13
-
-**Resolvido.** Limitei a quitação avulsa a `1` em memória. A saída avulsa passou. O par confirmou as duas batidas e os dois carimbos, então falhou exatamente na asserção nova: uma chamada a `fechar` com total `1`, quando o teste exige `2`. O teste do par chama a validação com `somente_pergunta=True`, o ramo usado pelo Resolver. `app/chamados/services/validacao.py:886–900` · `app/ponto/tests/test_resolver_f1a.py:231–235,283–292,359–375`
-
-### 2. Controles do c10–c12 e contrato D2
-
-- Os controles registrados pelo c13 seguem presentes. Validam os totais de hora, âncora e par, a exclusão de materialização anterior por terceiro, a devolução antes do beco em autocommit e a quitação do Resolver com `0` quando outra pergunta segue pronta. O dublê de `ValidarDizOSeu` encaminha `**opcoes`. Os laudos originais c10–c12 ficam [nao verificado]. `x_verif_c13_r.md:5` · `app/chamados/tests/test_a27_recusa_com_dono.py:250–325,356–429,480–508` · `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:799–828` · `app/chamados/tests/test_validar_diz_o_seu.py:42–49`
-- O item 1 está coberto no ato do carimbo. O escritor exige lâmpada `is True`, recusa a via de identidade e respeita o retorno de `carimbar`. Os selos conferem autor, ocorrência única na repetição, `False` e `None` com resposta e batida alheia preservadas, recusa do escritor e falha de lavra com exceção, restauração da instância e rollback. O positivo A8 usa ata real e injeta o motivo. A combinação de `True` com colisão produzida pelo registrador real fica [nao verificado]. `app/chamados/models.py:3683–3697,3810` · `app/chamados/services/materializacao.py:1915–1948` · `app/chamados/tests/test_selo_a8_autor.py:59–79,105–132` · `app/chamados/tests/test_a27_recusa_com_dono.py:58–121,405–414` · `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:179–191`
-
-### 3. Escopo e bloqueios
-
-1. **Regressão no selo do Fio.** O dublê de recusa atualiza o motivo e devolve `None`. A validação executa `int(materializou)` antes da devolução. Reproduzi o `TypeError` em memória com esse retorno. O teste Django precisa devolver `0`, conforme o contrato da unidade, para alcançar as asserções de devolução e trilha. A execução desse teste em Django fica [nao verificado]. `app/chamados/tests/test_fio_le_o_juiz.py:245–260` · `app/chamados/services/validacao.py:882–895` · `app/chamados/services/materializacao.py:2139–2144,2262,2289`
-2. **A validação direta muda a precedência do plantio antes de saber se há colisão.** Reproduzi em memória uma pergunta de hora pronta de ID `11` e uma âncora de ID `12`. A candidata planta `12 → 11`. Ao recolocar a âncora no lote ordenado por ID, planta `11 → 12`. Essa inversão pode mudar qual marcação fica quando as duas disputam a janela S148. O teste existente cria a âncora primeiro. O efeito no espelho em Django fica [nao verificado]. `app/chamados/models.py:4258–4261` · `app/chamados/services/validacao.py:875–885,909` · `app/chamados/services/materializacao.py:2394–2402,2496–2520` · `app/ponto/registro_batida.py:185–220` · `app/chamados/tests/test_a27_recusa_com_dono.py:291–320`
-
-O delta fornecido reutiliza a lâmpada, C6 e C7. A falha da colisão é relançada. O tratamento genérico da unidade e os fallbacks de resolução e lavra já existiam. As listas históricas de identidade e de dispensa de testemunha continuam incluindo `fato_ocupado`. D1, leitores D2, D3 e Vigia ficam fora do patch fornecido. O delta isolado só altera o teste do Resolver. A escrita acumulada em `app/docs` fica [nao verificado], pois o anexo exclui esse diretório. `app/chamados/models.py:3031,3692–3697,4533` · `app/chamados/services/materializacao.py:2263–2272,2319–2324` · `app/chamados/veredito_lavrado.py:263–282` · `diff_c14.patch:1` · `diff_c14_so.patch:1`
-
-### 4. Mutantes
-
-| Mutante | O que o recorte acusa |
-|---|---|
-| M1 | Resolução de S128 ou do beco em vez da quitação granular com `0`. `app/chamados/tests/test_a27_recusa_com_dono.py:429` · `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:752` |
-| M2 | `TypeError` na assinatura antiga do dublê, antes das quatro asserções de recibo. É falha de preparo. `app/chamados/tests/test_validar_diz_o_seu.py:42–49` · `app/chamados/services/validacao.py:883,909` |
-| M3 | Falha nas resoluções da saída avulsa e do par. `app/ponto/tests/test_resolver_f1a.py:290–292,373–375` |
-| M4 | Total `1` no lugar de `2` na validação direta do par e falha na resolução do Resolver. `app/chamados/tests/test_bug_par_projetado.py:150` · `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:762–767` · `app/ponto/tests/test_resolver_f1a.py:373–375` |
-| M5 | Só falha a asserção nova do par. A reprodução isolada recebeu `1` após confirmar as duas batidas. `app/chamados/services/validacao.py:900` · `app/ponto/tests/test_resolver_f1a.py:368–375` |
-
-Dois mutantes adicionais sobreviveram localmente. O primeiro omite a persistência de `veredito_lavrado` na colisão e mantém os outros campos. O segundo restringe o rollback a perguntas com destino. A sonda com irmã sem destino e falha após salvar o motivo derruba o segundo, pois a exceção deixa de subir. A sobrevivência de ambos no recorte Django fica [nao verificado]. `app/chamados/models.py:3768–3774,4139–4144` · `app/chamados/services/materializacao.py:1915–1932,2263–2272` · `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:164–177,256–261,317–325`
-
-### 5. Menos é mais
-
-O c14 isolado cabe na asserção existente. O acumulado ainda amplia o `atomic` da lavra para vias comuns, inclui `celula` na releitura de toda recusa embora só a colisão leia a lâmpada e reconverte para inteiro um retorno que já é inteiro. O efeito em banco da mudança de fronteira da lavra genérica fica [nao verificado]. `app/ponto/tests/test_resolver_f1a.py:373–375` · `app/chamados/models.py:3692–3697,3768–3774` · `app/chamados/services/materializacao.py:1934–1938,2262,2289` · `app/chamados/services/validacao.py:882–883`
-
-### 6. Inteira, Opus final e pouso [nao verificado]
-
-Corrigir os dois bloqueios e repetir o recorte com o Fio e com uma pergunta pronta de ID anterior ao da âncora. Depois, inteira verde na árvore candidata e Opus final antes do pouso. Inteira, Opus final, concorrência entre conexões, contador do Vigia e aceite de `#51467` e `#56641` em produção ficam [nao verificado]. `app/chamados/tests/test_fio_le_o_juiz.py:251–260` · `app/chamados/tests/test_a27_recusa_com_dono.py:291–320` · `CLAUDE.md:154–161` · `app/docs/BACKLOG.md:2581`
-
-_12055 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12059 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
