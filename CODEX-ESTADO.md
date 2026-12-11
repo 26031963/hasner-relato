@@ -1,7 +1,238 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 13:14** · publicado em **11/12/2026 13:13** (UTC-3)
+> Ultima resposta processada: **11/12/2026 13:20** · publicado em **11/12/2026 13:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 13:20 · sessao 0948f2c685f9 · COMPETENCIA-PAGA-UM-JUIZ · leitura · origem=Code
+
+RESUMO: bloqueia 2 | proximo: Code conferir a decisao do laco e a passagem da espinha antes de abrir a F5 | onde: app/ponto/services/fechamento.py:1847
+
+**DECIDIDO PELA LEI L-007, L-105 e CORTE-LU2-06-PAGA: B — reduzir o escopo da F5 | contestavel.** Sai a ampliação geral do analisador AST. Ficam o escritor único com o tripwire de Folha, a adoção integral do juiz pelos leitores e a prova de ordem e sombra. O laço disparou porque F3 e F4 deram `bloqueia 3` no mesmo arquivo, embora a linha tenha mudado de 608 para 622. O Code confere e aplica esta decisão e registra o disparo no RELATO antes de abrir outro construtor. `x_verif_f3_r.md:1` · `x_verif_f4_r.md:1` · `CLAUDE.md:185-209` · `app/docs/LEIS.md:65` · `app/docs/LEIS.md:131` · `app/docs/CORTES.md:581` · `app/docs/BACKLOG.md:2504`
+
+### 1. Escritor único e selo — fica o contrato, sai a ampliação do AST
+
+A L-007 e a LEI-AKITA 7 pedem **escritor canônico, tripwire e trilha**. O corte pede censo fechado antes da migração. Para esta obra, basta provar os escritores reais na cópia e conservar o tripwire que morde os desvios conhecidos nos pontos de entrada. O censo da cópia atribuiu à marca duas escritas, `create` em `marcar` e `save` em `desfazer`, ambas na porta declarada. Admin e carga delegam à porta, o admin veda exclusão, e as duas operações têm transação, trava de Empresa e trilha estrita. Os nove testes estruturais de Folha passaram em memória com `unittest.TestCase` no lugar de `SimpleTestCase`. `CLAUDE.md:26-28` · `app/docs/LEIS.md:65` · `app/docs/PROMPTS.md:2328` · `app/core/portas.py:510` · `app/core/censo_escritas.py:775` · `app/folha/services/competencia_paga.py:70-112` · `app/folha/admin.py:37-56` · `app/folha/management/commands/carregar_competencias_pagas.py:88-113` · `app/folha/tests/test_chokepoint_folha_gate.py:58-147`
+
+A F3 passou a detectar escrita direta no admin. A F4 fechou o apelido local e a cadeia de apelidos que escapavam na F3. Continuam os falsos negativos na junção de ramos, na tupla guardada em variável e no atributo, e os falsos positivos na segunda volta do laço e na reatribuição de `obj` para uma `Batida`. São limites reais do classificador compartilhado. O filtro descarta `entidade=None`, por isso o zero do selo precisa vir acompanhado da leitura dos caminhos reais. **A ampliação sai para `AUDITORIA-DE-TRAVAS-2111` como achado de leitura**, com os cinco contraexemplos. Essa obra tem escopo de inventário e veredito sobre travas. A L-105 dá pouso próprio a eventual mudança geral do instrumento. **Lei faltante: nenhuma.** `app/core/censo_escritas.py:392` · `app/core/censo_escritas.py:609-685` · `app/core/censo_escritas.py:734` · `app/folha/tests/test_chokepoint_folha_gate.py:36-45` · `app/folha/tests/test_chokepoint_folha_gate.py:102-127` · `app/docs/BACKLOG.md:2045` · `app/docs/LEIS.md:131`
+
+**Pronto na F5.** Na árvore candidata, reconferir os dois sítios de escrita e as entradas pela porta. Exigir selo de Folha verde com `ALLOWLIST` e `PENDENTES` vazios e mordida para escrita direta no admin e na carga, `super().save_model()` e apelidos locais já cobertos. Colher os recibos de motivos em branco, ator, filtro do manifesto, ordem do apply e ordem da reversão, além do rollback por falha da trilha e das fotos persistidas. Os recibos Django individuais pendentes e a suíte inteira de pouso estão [nao verificado]. `app/folha/tests/test_chokepoint_folha_gate.py:32-60` · `app/folha/tests/test_chokepoint_folha_gate.py:88-127` · `app/folha/tests/test_competencia_ja_paga.py:250-462` · `app/docs/PROMPTS.md:3225` · `CLAUDE.md:154-161`
+
+### 2. Adoção pelos leitores — fica inteira
+
+**Lei faltante: nenhuma.** L-001 e L-002 mandam consultar a fonte. O corte responde `paga = TXT vigente ou marca externa ativa` por empresa, mês e ano. K6 continua respondendo pela entrega do TXT. K9 conserva o holerite publicado do próprio colaborador e incorpora o juiz na decisão de lavra da célula. A janela vem da empresa. As voltas anteriores deixaram o serviço pronto e os leitores por migrar. `marcos_da_competencia` ainda deduz `paga` pelo holerite de lote, D3 passa de C6 a `descarimbar` sem veto de paga, e o teste verde da 10 consulta o juiz diretamente, contornando justamente o leitor antigo. `app/docs/LEIS.md:59-60` · `app/docs/LEIS.md:77` · `app/docs/LEIS.md:123` · `app/docs/CORTES.md:426-427` · `app/docs/BACKLOG.md:2504` · `app/folha/services/competencia_paga.py:12-38` · `app/ponto/services/fechamento.py:1836-1852` · `app/chamados/services/relavra_via.py:230-246` · `app/folha/tests/test_competencia_ja_paga.py:134`
+
+**CENSO FECHADO da F5**
+
+| Arquivos | Trabalho e critério de pronto |
+|---|---|
+| `app/folha/models.py`, `app/folha/migrations/0014_competenciapagaforadosistema.py`, `app/folha/services/competencia_paga.py`, `app/folha/admin.py`, `app/folha/management/commands/carregar_competencias_pagas.py`, `app/core/portas.py`, `app/folha/tests/test_chokepoint_folha_gate.py`, `app/folha/tests/test_competencia_ja_paga.py` | Reconferir cadastro, escritor, carga, reversão e tripwire pelo aceite do item 1. `app/folha/models.py:77-100` · `app/folha/migrations/0014_competenciapagaforadosistema.py:14` · `app/core/portas.py:510` |
+| `app/ponto/services/fechamento.py`, `app/ponto/management/commands/recalcular_fechamento.py`, `app/folha/management/commands/pre_fechamento.py`, `app/ponto/tests/test_marco_da_competencia.py`, `app/ponto/tests/test_guarda_10_b.py` | Migrar `marcos_da_competencia['paga']` e provar os leitores reais. 10 só com marca dá `paga=True`, `exportada=False` e recalcula. Desfazer retira o marco quando inexiste TXT vigente. Holerite de lote e FM aprovado isolados dão `paga=False`. Preservar a trava, o gravado e o TXT da 09. A nota antiga de retirada do literal `(9, 2026)` no BACKLOG cede ao corte posterior da GUARDA-10-B e à L-113 × DINHEIRO 2. `app/ponto/services/fechamento.py:39-53` · `app/ponto/services/fechamento.py:1823-1852` · `app/ponto/services/fechamento.py:1866-1878` · `app/ponto/management/commands/recalcular_fechamento.py:99-138` · `app/folha/management/commands/pre_fechamento.py:69-77` · `app/ponto/tests/test_marco_da_competencia.py:69` · `app/docs/BACKLOG.md:2144` · `app/docs/BACKLOG.md:2504` · `app/docs/LEIS.md:156` |
+| `app/chamados/models.py`, `app/chamados/services/fio.py`, `app/chamados/services/vigia_fio.py`, `app/chamados/services/tarefa_do_dia.py`, `app/chamados/services/cobranca_folha.py`, `app/chamados/services/relavra_via.py` | Usar a projeção pela janela da empresa e o juiz em lote nas decisões de cobrança e destino por competência paga. Provar entregue e paga fora indo à lista textual do DP por `pk` e `colNN`, silêncio decidido em aberta indo ao admin, e ressuscitada sem ato mantendo o colaborador conforme o complemento. No D3, travar Empresa antes de `trava_na_ordem`, reler a pergunta e, após C6, aplicar o veto antes de `descarimbar`. Provar que a marca isolada veta o ato e que a aberta elegível segue. Manter o K6 nas cercas cuja regra é entrega, incluindo BUG-PAR. `app/chamados/models.py:376-396` · `app/chamados/services/fio.py:1051-1054` · `app/chamados/services/fio.py:1638-1648` · `app/chamados/services/vigia_fio.py:839-861` · `app/chamados/services/tarefa_do_dia.py:608-624` · `app/chamados/services/cobranca_folha.py:47-72` · `app/chamados/services/relavra_via.py:219-246` · `app/folha/export.py:599-607` · `app/docs/CORTES.md:572-585` · `app/docs/CORTES.md:598` · `app/docs/PROMPTS.md:2472` |
+| `app/folha/export.py`, `app/folha/services/vigia_txt.py`, `app/ponto/portas/celula.py`, `app/ponto/management/commands/gerar_celulas.py`, `app/ponto/services/ausencia.py` | Provar a tripla só com marca na enumeração, no veto e na fonte informada pela célula. Conservar os controles de TXT revogado com e sem marca, holerite individual e isolamento por tripla. No vigia, o Q1 compara com o TXT vigente e conserva `INCOMPARAVEL` para revogado sem substituta. No FURO4, provar em fixture que o TXT de guardada lê as faltas congeladas e que criar ou aprovar ausência em entregue gera aviso ao DP com os dois números. Na 09 real, só leitura e prova de preservação. `app/folha/export.py:661-733` · `app/folha/export.py:844` · `app/folha/services/vigia_txt.py:207-252` · `app/ponto/portas/celula.py:239-247` · `app/ponto/management/commands/gerar_celulas.py:160-214` · `app/ponto/services/ausencia.py:262` · `app/ponto/services/ausencia.py:1058-1104` · `app/docs/BACKLOG.md:2504` · `app/docs/PROMPTS.md:3341` |
+| `app/core/juizes.py`, `app/core/contratos_estruturais.py`, `app/ponto/tests/test_contract_juiz_fechamento.py`, `app/docs/CORTES.md`, `app/docs/MAPA-JUIZES.md` | Registrar a autoridade e reproduzir o literal já dado, `corte Ronald: juiz competencia_ja_paga nasce`. Atualizar o mapa derivado e passar os selos existentes de corte e mapa. `app/docs/LEIS.md:69` · `app/docs/PROMPTS.md:2328` · `app/core/juizes.py:338-362` · `app/core/contratos_estruturais.py:358-378` · `app/ponto/tests/test_contract_juiz_fechamento.py:42-77` · `bin/tests/test_juiz_novo_tem_corte.sh:39-45` · `bin/tests/test_mapa_juizes.sh:45-53` |
+
+O censo de passivo que soma TXT vigente ou FM `exportado` fica fora do aceite de `paga`. Para a sombra, o número vem das portas reais e do novo juiz. A base histórica `f02977b26` e seu RED original estão [nao verificado]. Para cada RED novo, exigir falha pela asserção de negócio na base e morte do mutante que remove a regra. Pouso com suíte inteira e opus final sobre a candidata. `app/chamados/management/commands/medir_passivo_slot_celula.py:145-157` · `app/docs/LEIS.md:61` · `app/docs/LEIS.md:136` · `app/docs/PROMPTS.md:3225` · `CLAUDE.md:154-161`
+
+### 3. Ordem da espinha e sombra real — fica como condição de pouso [nao verificado]
+
+**Lei faltante: nenhuma.** O CORTE-LU2-06-PAGA fixa a passagem da espinha pelos dois pontos nomeados, sem passar à frente de BUG-PAR, F1 B2, F2 ou F4. A ordem viva inclui a obra e o BACKLOG manda esperar se houver F5 da espinha em voo no `fio.py`. A cópia mostra a leitura por ato em `models.py`, mas o número histórico `fio.py:815` hoje cai na porteira de ações da supervisão. A passagem dos dois pontos na árvore de pouso, a vaga e o cruzamento atual estão [nao verificado]. A F4 alterou o censo e seu teste, sem trazer essa prova nem a sombra. `app/docs/CORTES.md:581` · `app/docs/BACKLOG.md:9` · `app/docs/BACKLOG.md:2504` · `app/chamados/models.py:364-374` · `app/chamados/services/fio.py:812-817` · `x_diff_f4.patch:1`
+
+**Pronto na F5.** Conferir a passagem da espinha por função e commit na árvore candidata. Confirmar em DRY o primeiro mês e as triplas de todas as empresas até 08/2026. O complemento inclui esse passado expressamente, diante do horizonte geral da L-124. Na sombra com cadastro real, publicar a tabela de chamados que saem da cobrança e seus destinos, colaboradores que mudam de estado e hashes antes/depois do gravado e do TXT da 09. **1.134 chamados e 620 colaboradores são referências do corte. Surpresa exige PAREI com a tabela.** Entregar ao DP o DIFF da 10 por colaborador e rubrica com o devido. O pago externo fica sem valor inventado. Após deploy, Ronald marca 10/2026 das empresas 2, 3 e 4 pela tela. Mês inicial, triplas reais, tabela, DIFF e hashes desta candidata estão [nao verificado]. `app/docs/CORTES.md:581` · `app/docs/LEIS.md:62` · `app/docs/LEIS.md:145` · `app/docs/PROMPTS.md:2416` · `app/docs/PROMPTS.md:2967-2970` · `app/folha/management/commands/carregar_competencias_pagas.py:55-88`
+
+Os dois blobs da F4 conferem com os identificadores do diff fornecido. A identidade Git da árvore inteira e o parentesco de `7db917958` estão [nao verificado]. `x_diff_f4.patch:1` · `app/core/censo_escritas.py:622` · `app/folha/tests/test_chokepoint_folha_gate.py:108`
+
+## 11/12 13:16 · sessao 08a39174f26d · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar o aceite focal com ORM real | onde: app/ponto/tests/test_oraculo_r1_c39.py:13
+
+A c45 ficou restrita aos cinco testes do censo. Entrego o conteúdo de `r.md` nesta resposta para respeitar o limite de escrita do brief. [nao verificado]
+
+### Execução
+
+- **24 passaram, zero skips** no recorte dos selos c34–c38 e independência. O perfil da thread principal e o das novas threads foram restaurados na saída normal e na saída por erro. `app/ponto/tests/test_oraculo_r1_c33.py:88` · `app/ponto/tests/test_oraculo_r1_c37.py:66` · `app/ponto/tests/test_oraculo_r1_c38.py:68` · `app/ponto/tests/test_oraculo_r1_independencia.py:190`
+- **16 passaram, zero skips** com dublês auxiliares em memória no recorte da bateria, ocupação posicional e CSV c34. A bateria exigiu uma consulta ao switch com `chave='regua_cct_ativa', empresa__isnull=True`. `app/ponto/tests/test_oraculo_r1_bateria.py:362` · `app/ponto/tests/test_oraculo_r1_c33.py:279` · `app/ponto/tests/test_oraculo_r1_c34.py:43`
+- **8 passaram, zero skips** no recorte de `PisoNoE6Test` com `Command.handle` e `carregar_periodo`, usando dublês para as consultas e para a carga de turnos. A execução direta parou no import de `django.db`. O recorte com ORM real e o censo dos imports com Django real ficam **[nao verificado]**. `app/ponto/tests/test_oraculo_r1_c39.py:13` · `app/ponto/tests/test_oraculo_r1_c39.py:145` · `app/ponto/tests/test_oraculo_r1_c39.py:217` · `app/ponto/tests/test_oraculo_r1_c33.py:211`
+
+### RED-CERTO
+
+```text
+Thread.start() + join() — o RED inicial e o mutante que retira threading.setprofile
+deram leitor.py:3 ler | esperado=1 observado=0. Com o perfil armado, a chamada
+contou uma vez e a expectativa zero deu RED no mesmo consumidor.
+app/ponto/tests/test_oraculo_r1_c33.py:88 · app/ponto/tests/test_oraculo_r1_c38.py:68
+
+Controles legados — ao suprimir o registro no consumidor, cada positivo deu
+esperado=1 observado=0. Reexposição de oficial e _oculto por __all__ em leitor.py:3,
+alias opaco em leitor.py:2 e publicação no próprio módulo em leitor.py:4.
+Os pares neutros deram zero. Os positivos também deram RED sob expectativa zero.
+app/ponto/tests/test_oraculo_r1_c37.py:38 · app/ponto/tests/test_oraculo_r1_c37.py:66
+app/ponto/tests/test_oraculo_r1_c38.py:142
+
+c39 — valores observados com dublês em memória, nos mesmos testes que usam ORM na suíte. [nao verificado]
+
+M1 | troca previsto pelo bruto | nos dois switches, leitor 300 e CSV original 15.
+RED jornada entregue à autoridade de piso devido | esperado=[300] observado=[480].
+app/ponto/tests/test_oraculo_r1_c39.py:265
+
+M2 | retira o uso do bruto quando previsto é zero | nos dois switches, leitor 0 e CSV original 60.
+RED jornada entregue à autoridade de piso devido | esperado=[480] observado=[0].
+app/ponto/tests/test_oraculo_r1_c39.py:278
+
+M3 | passa praça=None em 19/09.
+M4 | passa 20/09 à régua, com a praça preservada.
+Em cada mutante, RED par devido/motivo no CSV | esperado=(30, CCT da praça)
+observado=(100, CCT da empresa). RED contador de motivos do E6
+| esperado={CCT da praça: 1} observado={CCT da empresa: 1}.
+app/ponto/tests/test_oraculo_r1_c39.py:291
+
+Alias capturado antes do mock | acrescenta uma chamada somente com praça.
+CSV e contador continuam com a praça. RED core/regua_cct.py:395 regua_para
+| esperado=0 observado=1, pela identidade do código da autoridade.
+app/ponto/tests/test_oraculo_r1_c39.py:186 · app/ponto/tests/test_oraculo_r1_c39.py:320
+
+Vínculos distintos | troca só a data da consulta do vínculo para 20/09.
+A consulta CCT permanece em 19/09. RED praça consultada | esperada=do dia 19
+observada=do dia 20. CSV e contador trocam de 30 da praça para 100 da empresa.
+app/ponto/tests/test_oraculo_r1_c39.py:336
+
+Praça com vigência futura | apaga o limite inicial da CCT.
+Em 19/09, RED par devido/motivo no CSV | esperado=(100, CCT da empresa)
+observado=(30, CCT da praça). RED contador | esperado={CCT da empresa: 1}
+observado={CCT da praça: 1}.
+app/ponto/tests/test_oraculo_r1_c39.py:353
+
+M5 | a tabela por map com apelido substitui a consulta devida.
+RED par devido/motivo no CSV | switch 0 espera 35 e 45 sem motivo, switch 1
+espera 35 e 45 com motivo legal de empresa sem regime. Em cada caso, observado
+30 com motivo de cadastro e contador de cadastro 1. O contador esperado era
+vazio no switch 0 e 1 para o motivo legal no switch 1.
+Controle 20 → 30, nos dois switches | consultas devida e aplicada [300], [nao verificado]
+aplicado 30, CSV 30 com motivo de cadastro e contador de cadastro 1. [nao verificado]
+app/ponto/tests/test_oraculo_r1_c39.py:400
+
+Bateria | chave trocada dá RED em filtro do switch da régua, esperado
+regua_cct_ativa e observado outra_chave. Consulta repetida dá RED na quantidade,
+esperado=1 observado=2. Consulta omitida dá RED com esperado=1 observado=0.
+app/ponto/tests/test_oraculo_r1_bateria.py:362 · app/ponto/tests/test_oraculo_r1_bateria.py:375
+```
+
+### Mensagem de commit [nao verificado]
+
+```text
+Fecha fugas do censo e prova os mutantes do piso do E6
+
+OBRA: ORACULO-E6-43-DEFEITOS
+quem-mais-le: Command.handle e carregar_periodo (app/ponto/management/commands/e6_oraculo.py:363), contador e CSV do E6 (app/ponto/management/commands/e6_oraculo.py:435)
+LEI-AKITA: origem=observação da autoridade, testemunha=CSV e contador, RED=censo e mutantes isolados, juizes novos=0, padrao=fitness function
+```
+
+## 11/12 13:15 · sessao 71f164ca6967 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: corrigir a leitura da pausa por dia e distinguir reincidência de repetição | onde: app/chamados/services/fabrica_da_celula.py:413
+
+### 1. Bloqueios do c3
+
+1. **Leitura do intervalo — parcialmente resolvido.** A janela fixa padrão de 05:00–06:00 com o campo de duração zerado agora é lida como 60 min. O teste também exige que uma janela de 30 min apareça como 30 na pauta. Resta um falso positivo: reproduzi em memória a mesma janela de 60 min declarada somente em `horarios_por_dia`. O validador do cadastro aceita a janela, mas `intervalo_cadastrado` só soma a lista quando há mais de uma pausa. Com os campos gerais vazios, a fábrica prepara uma pauta de **0 min cadastrados, 60 min devidos** para uma jornada líquida de 660 min com 60 de pausa cadastrada. `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:110` `app/escala/models.py:698` `app/escala/models.py:304` `app/ponto/juiz_batida.py:156` `app/chamados/services/fabrica_da_celula.py:410`
+
+2. **Ordem no ensaio do passivo — resolvido ao retirar a mudança do c3.** O `atomic` externo continua aceitando várias empresas. O plantio voltou à entrada da base, com trava do dono e releitura da classificação, sem a exigência nova de que cada Empresa já estivesse travada antes do primeiro dono do ensaio. A nova trava ficou na emissão da pauta, após o `atomic` da fábrica antiga e da HE. Ensaio com duas empresas em PostgreSQL [nao verificado]. `app/chamados/management/commands/materializar_passivo_validado.py:50` `app/chamados/management/commands/materializar_passivo_validado.py:102` `app/chamados/services/passivo_validado.py:426` `app/chamados/reconciliador.py:1604` `x_diff_c3_c4.patch`
+
+3. **Encerramento e recorrência — parcialmente resolvido.** Um dia curto posterior preserva a pauta viva do dia longo, e o DP pode encerrá-la. Depois desse fecho, uma nova deficiência `0 → 60 → 0` na mesma competência fica sem pauta viva, resultado que o próprio teste exige. A chave só considera colaborador, vínculo e competência. Reproduzi em memória outra consequência: um dia de 360 min com cadastro zero abre a cabeça de **15 min devidos** e impede que um dia posterior de 720 min do mesmo vínculo e competência encaminhe os **60 min devidos** ao DP. `app/chamados/services/fabrica_da_celula.py:415` `app/chamados/services/fabrica_da_celula.py:422` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:143` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:182` `app/pautas/services.py:255`
+
+### 2. Escopo do aval
+
+- **Ramo (b).** Para o molde `157`, com 720 min e cadastro zero, a apuração preexistente dá 60 min indenizados sem gozo, e a nova pauta informa 60 min devidos. A candidata aplica o piso por jornada a qualquer escala elegível, inclusive o piso de 15 min. O diff fornecido acrescenta zero ramos SDF por empresa ou por texto e zero juízes em `core/juizes.py`. O falso positivo da janela por dia impede certificar que a emissão se restringe a cadastros abaixo do piso. `x_aval_0912.txt:1` `x_diff_base_c4.patch` `app/escala/models.py:17` `app/core/juizes.py:352` `app/chamados/services/fabrica_da_celula.py:413` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:103`
+- **Exportada.** A emissão toma as travas, relê célula e empresa e consulta o K6 pelo corte efetivo antes da escrita. O TXT vigente veta a pauta. O teste invalida o TXT e emite **com novo evento**. O diff mantém `GUARDA_COMPETENCIA` intacta e o recálculo de REGEN continua na porta preexistente. `app/chamados/services/fabrica_da_celula.py:452` `app/chamados/services/fabrica_da_celula.py:465` `app/folha/export.py:693` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:193` `app/ponto/services/fechamento.py:39` `app/chamados/reconciliador.py:1645`
+- **Erros.** O novo `except ValidationError` captura a rejeição específica do validador do piso. Falhas que chegam ao consumidor são registradas, incrementam a tentativa e deixam o evento sem baixa. A exigência de que o caminho inteiro não engula erro **falha**: o leitor preexistente agora usado pela pauta captura qualquer exceção de `pausas_do_dia` e segue para os campos gerais. Em memória, um horário por dia malformado virou “sem intervalo declarado” e gerou dados para a pauta. `app/escala/models.py:593` `app/chamados/services/fabrica_da_celula.py:413` `app/chamados/reconciliador.py:1612` `app/ponto/juiz_batida.py:156` `app/escala/models.py:336`
+
+### 3. Escritores e leitores
+
+| Área | Censo na cópia |
+|---|---|
+| Pendência ao DP | O único emissor encontrado para esse motivo é `pauta_cadastro_intervalo_abaixo_do_minimo`. Ele chama `pautas.services.escrever`, que cria a pauta, grava trilha e atualiza o contador. A aba DP lê a pauta e o contador. `app/chamados/services/fabrica_da_celula.py:387` `app/chamados/services/fabrica_da_celula.py:470` `app/pautas/services.py:203` `app/pautas/views.py:29` |
+| Devido de 60 min | `piso_intervalo_art71` é a fonte do valor. Para o molde, o motor calcula o devido e grava o suprimido no período. O fechamento persiste o agregado, e `DiaPago` e a exportação leem a apuração. O valor na pauta é informativo. `app/escala/models.py:6` `app/ponto/motor_calculo_v2.py:2077` `app/ponto/motor_calculo_v2.py:3072` `app/ponto/services/fechamento.py:1243` `app/ponto/services/dia_pago.py:210` `app/folha/export.py:462` `app/chamados/services/fabrica_da_celula.py:427` |
+| `fabrica_da_celula` | Só o consumidor chama a etapa nova em produção. Cartório e backfill chamam a fábrica antiga. `disparar_perguntas_competencia`, `vigiar_fio_morto` e `disputa_emissao` leem seus auxiliares preexistentes. `app/chamados/reconciliador.py:1611` `app/ponto/services/cartorio.py:1171` `app/chamados/management/commands/backfill_fio_morto_e4b.py:232` `app/chamados/management/commands/disparar_perguntas_competencia.py:113` `app/chamados/management/commands/vigiar_fio_morto.py:203` `app/chamados/services/disputa_emissao.py:775` |
+| `passivo_validado` | `materializar_passivo_validado` chama `reparar` em ensaio, aplicação e dry run. Materialização lê `_competencia`, fechamento lê `_pauta_da_competencia` e vigia lê `FORA_DO_ESCOPO`. Esses leitores ficam fora do delta contra a base fornecido. `app/chamados/management/commands/materializar_passivo_validado.py:102` `app/chamados/management/commands/materializar_passivo_validado.py:113` `app/chamados/services/materializacao.py:887` `app/ponto/services/fechamento.py:614` `app/chamados/services/vigia_fio.py:138` `x_diff_base_c4.patch` |
+| `reconciliador` | O comando agendado chama o consumidor. `--semear` só enfileira. Uma falha da emissão pode afetar os leitores da fila, que incluem `reconciliar_chamados`, o vigia de órfãs, `lastro` e o vigia de hora. `app/config/crons.py:394` `app/chamados/management/commands/consumir_eventos_celula.py:25` `app/chamados/reconciliador.py:1617` `app/chamados/management/commands/reconciliar_chamados.py:69` `app/chamados/reconciliador.py:1419` `app/ponto/services/lastro.py:514` `app/ponto/services/vigia_de_hora.py:101` |
+
+### 4. Casos além do molde
+
+| Caso | Resultado |
+|---|---|
+| Cadastro no piso ou acima | Janela fixa padrão de 60 min passa no teste. Acima do piso, o validador igualmente retorna sem pauta. Janela única por dia é o contraexemplo do primeiro bloqueio. `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:110` `app/escala/models.py:593` `app/ponto/juiz_batida.py:162` |
+| Jornada de até 6 h | O teste mede **360 min líquidos** com 30 min cadastrados e nenhuma pauta. De 241 a 360 min o piso é 15, e até 240 min é zero. O caso de 360 min com cadastro zero produziu pauta de 15 min em memória. `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:133` `app/escala/models.py:17` `app/chamados/services/fabrica_da_celula.py:410` |
+| Dia sem célula | O evento pode sobreviver à célula. A consulta exige uma célula atual do colaborador naquela data e, se ela sumir entre as duas leituras, a emissão também retorna sem escrever. Teste dedicado no recorte [nao verificado]. `app/escala/models.py:1871` `app/chamados/services/fabrica_da_celula.py:384` `app/chamados/services/fabrica_da_celula.py:458` |
+| Vínculo muda no meio | O teste exige pauta própria para outro vínculo na mesma competência. A geradora só vale dentro da própria vigência. `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:155` `app/escala/alimentacao.py:281` |
+| Rodar duas vezes | O teste exige uma cabeça ao reemitir o mesmo dia e ao processar outro dia da mesma chave. A consulta de deduplicação é repetida sob trava antes da escrita. Concorrência real [nao verificado]. `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:155` `app/chamados/services/fabrica_da_celula.py:424` `app/chamados/services/fabrica_da_celula.py:457` |
+| Empresa travada depois do dono | A porta recusa a ordem antes do K6 e da escrita. O teste exige `EntregaNaoTravada` com a mensagem `travada depois do dono`. `app/chamados/services/fabrica_da_celula.py:452` `app/folha/export.py:643` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:235` |
+
+### 5. RED da base
+
+- **Há RED legítimo para a emissão ausente.** As nove falhas listadas são compatíveis com a falta da nova pauta. Mesmo nos testes de janela válida, dia futuro, jornada curta e TXT vigente, há uma etapa positiva que exige emissão posterior. Sem os tracebacks dessas nove falhas, a asserção exata atingida em cada uma fica [nao verificado]. A base vermelha, sozinha, também deixa passar a ausência da regra na primeira asserção negativa de cada um desses casos. `x_recorte_c4.txt:7` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:93` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:110` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:124` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:133` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:193`
+- **`test_cabeca_inicial...` — legítimo para a ausência da primeira pauta.** O traceback chega ao `.get()` depois de `_consumir`, antes da alteração do cadastro e do fecho pelo DP. A classe final da exceção ficou fora do anexo [nao verificado]. Esse RED só cobre o nascimento da pauta. `x_recorte_c4.txt:25` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:171`
+- **`test_emissao_recusa_empresa_travada...` — inválido como RED de ordem.** A primeira instrução importa uma função acrescentada pela candidata. Com a produção da base, esse import impede chegar à inversão da trava e ao `assertRaisesRegex`. A classe da exceção efetivamente registrada nesse segundo `ERROR` [nao verificado]. `x_diff_base_c4.patch` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:235`
+
+### 6. Mutantes
+
+| Mutante | Asserção que cai |
+|---|---|
+| Retirar `escrever` | O molde perde a cabeça esperada pelo DP. Em memória, a chamada caiu de uma para zero. `app/chamados/services/fabrica_da_celula.py:470` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:93` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:103` |
+| Ler o campo bruto | Em memória, a janela fixa válida de 60 min passou a gerar pauta, e a janela de 30 passou a informar zero. Cada diferença fere uma asserção do recorte. `app/chamados/services/fabrica_da_celula.py:413` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:110` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:119` |
+| Retirar K6 | Em memória, o emissor chamou `escrever` com a competência marcada como entregue. O teste exige zero pautas com o TXT vigente. `app/chamados/services/fabrica_da_celula.py:468` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:198` |
+| Voltar a trava ao lote antigo | Em memória, a fábrica antiga recebeu o lote com Empresa travada e a asserção falhou. O teste também exige ausência de trava na HE e no dia sem emissão. `app/chamados/reconciliador.py:1604` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:214` |
+| **Sobrevivente por inspeção do módulo novo** | Trocar `if jornada == 0:` por `if jornada <= 360:`. Os casos curtos do módulo têm 30 min cadastrados e já esperam ausência de pauta. Em memória, o mutante suprimiu a pauta esperada para **360 min previstos e zero cadastrados**. Sobrevivência nos 131 testes [nao verificado]. `app/chamados/services/fabrica_da_celula.py:411` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:133` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:150` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:210` |
+
+Rodei em só leitura quatro módulos sem banco, com **90 testes OK**. Os **131 OK** são do anexo. A execução Django dos mutantes, a suíte inteira e a identidade do commit completo [nao verificado]. Os blobs dos arquivos alterados conferem com os índices dos diffs fornecidos. `app/chamados/tests/test_e4_c20.py:29` `app/chamados/tests/test_os6_relogio_memoria.py:619` `app/ponto/tests/test_e4b_c5_sem_banco.py:160` `app/ponto/tests/test_os6_turno_aberto_saida.py:423` `x_recorte_c4.txt:28` `x_diff_base_c4.patch`
+
+Para a pk 590 real, o dado fornecido informa código 157, 720 min de trabalho e intervalo zero. A janela cadastrada, os dias atingidos, a competência efetiva, o TXT vigente e a emissão da pauta em produção [nao verificado]. `x_aval_0912.txt:1`
+
+## 11/12 13:15 · sessao 8cb1c967b13d · COMPETENCIA-PAGA-UM-JUIZ · verificador · origem=Code
+
+RESUMO: bloqueia 3 | proximo: fechar o selo do admin, integrar os leitores e comprovar a sombra | onde: app/core/censo_escritas.py:622
+
+## 1. Bloqueios da F3
+
+| Bloqueio | Veredito e prova |
+|---|---|
+| Selo do admin e recibos dos REDs | **Curado com desvio.** A F4 corrige na origem os dois casos da F3. O censo percorre a cadeia de apelidos até o parâmetro de `save_model` e atribui a escrita ao modelo do admin. O selo ainda perde escritas por ramos, tuplas e atributos e pode atribuir a marca ao modelo errado. `app/core/censo_escritas.py:465` · `app/core/censo_escritas.py:609` · `app/core/censo_escritas.py:668` · `app/folha/tests/test_chokepoint_folha_gate.py:108` |
+| Adoção pelos leitores e RED original | **Não curado.** O juiz responde K6 ou marca externa ativa. O fechamento ainda calcula `paga` por holerite de lote publicado. A relavra continua de C6 a `descarimbar` sem aplicar o veto de competência paga. O RED original em `f02977b26` segue [nao verificado]. `app/folha/services/competencia_paga.py:37` · `app/ponto/services/fechamento.py:1847` · `app/chamados/services/relavra_via.py:242` |
+| Ordem da espinha e sombra com cadastro real | **Não curado.** A carga recebe o primeiro mês por `--desde` e abrange as empresas até 08/2026. A passagem da espinha pelos dois pontos do corte, o mês inicial real, as triplas, os destinos, a lista do DP e a prova por hash da 09 seguem [nao verificado]. `app/folha/management/commands/carregar_competencias_pagas.py:55` · `app/folha/management/commands/carregar_competencias_pagas.py:73` · `app/docs/CORTES.md:581` · `app/docs/BACKLOG.md:2504` |
+
+O recibo do Code cobre o **RED novo** e informa **105 testes verdes em 11 labels** (*x_red_f4.txt*, anexo). A lista dos 11 labels e o comando executado ficam [nao verificado], portanto a correspondência exata com a bateria pedida pelo F4 e a suíte inteira de pouso seguem [nao verificado]. Também seguem [nao verificado] os recibos individuais antigos de motivo em branco, ator, filtro do manifesto e ordem do apply. A cópia contém testes para esses casos, e a prova de ordem da reversão é um teste distinto. `app/core/tests/test_censo_escritas.py:23` · `app/folha/tests/test_chokepoint_folha_gate.py:58` · `app/folha/tests/test_competencia_ja_paga.py:266` · `app/folha/tests/test_competencia_ja_paga.py:312` · `app/folha/tests/test_competencia_ja_paga.py:376` · `app/folha/tests/test_competencia_ja_paga.py:429` · `app/folha/tests/test_competencia_ja_paga.py:452` · `app/folha/tests/test_competencia_ja_paga.py:462`
+
+## 2. Escritor único e selo
+
+Na cópia, encontrei **dois sítios de escrita**, ambos na porta declarada. `marcar` cria a linha e `desfazer` inativa a marca existente. Ambos gravam trilha estrita sob transação e trava de Empresa. Admin e carga delegam à porta, e o admin veta exclusão. Escritas por outros canais em produção ficam [nao verificado]. `app/docs/LEIS.md:65` · `app/core/portas.py:510` · `app/folha/services/competencia_paga.py:70` · `app/folha/services/competencia_paga.py:81` · `app/folha/services/competencia_paga.py:91` · `app/folha/services/competencia_paga.py:108` · `app/folha/admin.py:37` · `app/folha/admin.py:49` · `app/folha/management/commands/carregar_competencias_pagas.py:88` · `app/folha/management/commands/carregar_competencias_pagas.py:113`
+
+Injetei os casos abaixo em memória após `obj.refresh_from_db()` no admin real e usei o filtro do selo. Um `save` com `entidade=None` chega ao censo, mas o filtro o descarta. `app/folha/admin.py:56` · `app/core/censo_escritas.py:734` · `app/folha/tests/test_chokepoint_folha_gate.py:36`
+
+| Caso | Resultado |
+|---|---|
+| `a = obj`, `b = a`, `b.save()` | O selo acusa a marca. Se `a` for reatribuído a `form` antes do `save`, a atribuição à marca some. Se apenas `obj` for reatribuído depois de `a = obj`, `a` continua corretamente atribuído à marca. `app/core/censo_escritas.py:650` · `app/core/censo_escritas.py:668` |
+| `obj = Batida.objects.get(pk=1)`, seguido de `obj.save()` | **Falso positivo já presente na F3.** A F4 mantém o atalho pelo nome do parâmetro e acusa `CompetenciaPagaForaDoSistema [admin]` para um `save` de `Batida`. `app/core/censo_escritas.py:621` · `app/core/censo_escritas.py:627` |
+| Apelido em ramo | Acusa dentro do próprio ramo. **Falso negativo** com `a = form` antes de um `if/else` que atribui `a = obj` nos dois ramos. O `a.save()` após o `if/else` fica sem entidade, embora `a` seja `obj` nos dois caminhos. O vínculo anterior ainda entra entre os candidatos. `app/core/censo_escritas.py:260` · `app/core/censo_escritas.py:655` · `app/core/censo_escritas.py:685` |
+| Tupla e atributo | `a, b = (obj, form)` acusa `a.save()`. Com `par = (obj, form)`, tanto `a, b = par` quanto `a = par[0]` escapam. `self.anterior = obj` também escapa, tanto com `self.anterior.save()` quanto passando por um apelido local. `app/core/censo_escritas.py:392` · `app/core/censo_escritas.py:619` · `app/core/censo_escritas.py:678` |
+| Apelido reatribuído em laço | **Falso positivo da resolução nova.** Começando com `a = obj`, um laço que atribui uma `Batida` a `a` ao fim da primeira volta e só chama `a.save()` na segunda acusa a marca. A busca considera apenas vínculos anteriores ao uso na ordem textual. `app/core/censo_escritas.py:650` · `app/core/censo_escritas.py:668` |
+
+## 3. As duas falhas e a qualidade da prova
+
+**Falham pelo motivo certo.** Repeti os nove testes do selo com a fonte real do admin, o censo real e `unittest.TestCase` no lugar de `django.test.SimpleTestCase`. A F4 passou os nove. A base, com apenas o blob F3 do censo reconstruído, e o m1 falharam nos mesmos dois subcasos com `0 != 1 : []`. Em cada um, o `save()` perdeu a atribuição ao modelo e o selo retornou uma lista vazia. Os controles de `obj.save()`, `super().save_model(...)` e modelo declarado passaram. `app/core/censo_escritas.py:622` · `app/core/censo_escritas.py:734` · `app/folha/tests/test_chokepoint_folha_gate.py:24` · `app/folha/tests/test_chokepoint_folha_gate.py:102` · `app/folha/tests/test_chokepoint_folha_gate.py:125` · `app/folha/tests/test_chokepoint_folha_gate.py:129`
+
+O teste novo exige exatamente uma ocorrência, na linha injetada e com o modelo certo. A asserção da árvore real continua `ruins == []`, com as listas de exceção vazias. O verde enganoso está na cobertura de integração da 10: o teste chama o juiz diretamente para `paga` e testa o recálculo, de modo que passa mesmo com o leitor de fechamento ainda usando holerite. `app/folha/tests/test_chokepoint_folha_gate.py:32` · `app/folha/tests/test_chokepoint_folha_gate.py:60` · `app/folha/tests/test_chokepoint_folha_gate.py:124` · `app/folha/tests/test_competencia_ja_paga.py:32` · `app/folha/tests/test_competencia_ja_paga.py:134` · `app/ponto/services/fechamento.py:1847`
+
+## 4. Quem mais lê
+
+O comando `censo_escritas` e os selos de família consomem a classificação. Comparei os dois censos sobre a mesma árvore por arquivo, linha, entidade, operação e expressão. Os **558 registros** coincidiram. As nove famílias ficaram idênticas, com **Folha 22 na porta e 0 fora**, **149 não atribuíveis** e **183 fora das famílias**. É esperado: o admin real delega à porta e termina em `refresh_from_db()`. Os `save()` por apelido foram injetados só nos testes. `app/core/management/commands/censo_escritas.py:23` · `app/core/censo_escritas.py:775` · `app/core/censo_escritas.py:802` · `app/folha/admin.py:49` · `app/folha/tests/test_chokepoint_folha_gate.py:122`
+
+A projeção de `DecisaoPergunta` compartilha o resolvedor alterado. Rodei os **11 testes estruturais** desse leitor em memória, com o censo real. Todos passaram. A mudança observável nas sondas é a classificação de `save()` por apelido no admin. Os contraexemplos do item 2 seguem sem teste no selo da F4. `app/core/censo_escritas.py:691` · `app/chamados/tests/test_e4c_f5_c4_red.py:1551` · `app/folha/tests/test_chokepoint_folha_gate.py:108`
+
+## 5. O que falta para o pouso [nao verificado]
+
+1. **Fechar o selo na origem** com os contraexemplos acima. Colher os REDs e mutantes correspondentes e a suíte inteira da árvore de pouso. `app/core/censo_escritas.py:609` · `app/folha/tests/test_chokepoint_folha_gate.py:108` · `app/docs/PROMPTS.md:3225` · `app/docs/PROMPTS.md:3553`
+2. **Integrar a obra depois da passagem da espinha**, nos pontos de fechamento e recálculo, Fio e tarefa do dia, exportação, vigia e células. Provar pelo leitor real que a 10 só com marca fica `paga=True`, `exportada=False` e recalcula. Cobrir a tripla só com marca na enumeração de células, o veto D3 antes de `descarimbar` com a trava de Empresa primeiro e o FURO4 previsto. `app/docs/BACKLOG.md:2504` · `app/docs/PROMPTS.md:2967` · `app/docs/PROMPTS.md:3341` · `app/ponto/services/fechamento.py:1845` · `app/ponto/management/commands/gerar_celulas.py:170` · `app/chamados/services/relavra_via.py:219` · `app/folha/export.py:599`
+3. **Registrar o juiz com o corte.** Ao declarar `competencia_ja_paga` em `core/juizes.py`, incluir em `CORTES.md` a frase literal **`corte Ronald: juiz competencia_ja_paga nasce`** e regenerar `MAPA-JUIZES.md`. Na cópia a frase está em `PROMPTS.md`, e o registro de fechamento ainda lista K6 e K9. `app/docs/PROMPTS.md:2328` · `app/docs/LEIS.md:69` · `app/core/juizes.py:352` · `app/core/juizes.py:362` · `bin/tests/test_juiz_novo_tem_corte.sh:39` · `bin/tests/test_mapa_juizes.sh:45`
+4. **Medir a sombra com cadastro real.** Confirmar o mês inicial e as triplas históricas no DRY. Publicar chamados que saem da cobrança com seus destinos, colaboradores que mudam de estado e hash antes/depois da 09. **1.134 chamados e 620 colaboradores** são referências do corte. Surpresa exige **PAREI** com a tabela. Preparar o DIFF da 10 por colaborador e rubrica para o DP. Após o deploy, Ronald marca 10/2026 das empresas 2, 3 e 4 pela tela. Resultados e execução ficam [nao verificado]. `app/folha/management/commands/carregar_competencias_pagas.py:55` · `app/docs/CORTES.md:581` · `app/docs/CORTES.md:598` · `app/docs/PROMPTS.md:2970` · `app/docs/BACKLOG.md:2504`
+
+Os dois blobs alterados da cópia conferem com o diff fornecido. A identidade Git da árvore inteira e o parentesco do commit ficam [nao verificado]. A revisão usou leitura e execução em memória. `app/core/censo_escritas.py:622` · `app/folha/tests/test_chokepoint_folha_gate.py:108`
 
 ## 11/12 13:14 · sessao 84d1baaad99e · - · - · origem=Ronald (tmux)
 
@@ -408,151 +639,4 @@ Auditei os ramos do cartório que fecham chamados, rejeitam justificativas, ress
 
 Sigo sem prova de fecho transitivo de todos os callbacks e sem evidência executada dos aliases. Os pontos onde uma chamada pode seguir por estado novo incluem o save da pergunta no caminho que acorda células, o fecho de disputa e o callback do pai. `app/chamados/models.py:3882` · `app/chamados/models.py:3893` · `app/chamados/models.py:2334` · `app/chamados/signals.py:398` · [nao verificado]
 
-## 11/12 12:57 · sessao 576c8d2d6b14 · - · - · origem=Ronald (tmux)
-
-O cartório unitário acrescenta as seguintes cargas verificadas à c51. A entrada passa por chamado, batida ou reemissão de órfã e converge em `julgar_celula` → `julgar_colab` → `_julgar_colab_corpo`. `app/chamados/signals.py:234` · `app/ponto/signals.py:105` · `app/chamados/reconciliador.py:892` · `app/ponto/services/cartorio.py:2262` · `app/ponto/services/cartorio.py:1051`
-
-- **a — relações da entrada e do cartório.** `instance.celula` e `instance.colaborador` dos receivers; JOIN de `celula` e prefetch de perguntas e decisões no universo normal; FK `c.empresa` nos horizontes; FK `cel.colaborador` ao aplicar precedência. O filtro da célula unitária chega sem JOIN. `app/chamados/signals.py:224` · `app/chamados/signals.py:225` · `app/chamados/signals.py:234` · `app/ponto/signals.py:162` · `app/ponto/signals.py:167` · `app/ponto/services/cartorio.py:152` · `app/ponto/services/cartorio.py:1167` · `app/ponto/services/cartorio.py:1328` · `app/ponto/services/cartorio.py:1393` · `app/ponto/services/cartorio.py:1911` · `app/ponto/services/cartorio.py:2215` · `app/ponto/services/cartorio.py:2243`
-- **a — escala, grade e ata.** FK da geradora quando `marcos_vencidos` fornece célula sem JOIN; FK de tipo nessa trilha; consultas autônomas de trabalho, marcos e pausas sem alimentação; leitura de folga de mês no 6x1; posto e município no fallback aritmético; FK `esc.colaborador` na grade legada; FK empresa para classificar uma sobra de turno completo; `.exists()` de batida pós-demissão pelo juiz de vínculo. `app/escala/servico_jornada.py:61` · `app/ponto/services/cartorio.py:929` · `app/ponto/services/cartorio.py:944` · `app/escala/models.py:1103` · `app/escala/models.py:1133` · `app/escala/models.py:1198` · `app/escala/models.py:1260` · `app/core/feriados.py:138` · `app/core/feriados.py:139` · `app/escala/utils.py:838` · `app/escala/utils.py:839` · `app/escala/utils.py:843` · `app/escala/utils.py:1025` · `app/escala/orfa_classe.py:96` · `app/escala/services/leitor_celula.py:56`
-- **a — C6 e materialização como leitura.** O prefetch de perguntas e decisões deixa frias as demais relações. A chave do memo lê `p.celula`. O ramo de classificar falta lê `p.disputa.colaborador`. O slot de hora carrega destino e disputa, e a testemunha consulta a coleção reversa de batidas plantadas. Sem slot, a auditoria de lâmpada ainda pode buscar `celula.escala_geradora`. A consulta de batida por janela e a trilha de retratação já constam na c51. `app/ponto/services/cartorio.py:1538` · `app/chamados/juizes.py:945` · `app/chamados/juizes.py:1596` · `app/chamados/juizes.py:1652` · `app/chamados/juizes.py:788` · `app/chamados/juizes.py:431` · `app/chamados/juizes.py:433` · `app/chamados/juizes.py:453` · `app/chamados/juizes.py:464` · `app/chamados/juizes.py:843` · `app/chamados/juizes.py:886` · `app/chamados/juizes.py:914` · `app/chamados/juizes.py:1082` · `app/ponto/juiz_batida.py:179` · `app/ponto/juiz_batida.py:211` · `app/chamados/juizes.py:254` · `app/chamados/juizes.py:308`
-- **Campos diferidos.** O avulso de `classificar_falta` recebe apenas `trabalha` e `dna`, usa esses campos e a PK, e tem um guarda contra as duas colunas diferidas quando a célula vem da pergunta. As ausências carregadas com `only(tipo,minutos,data,data_fim)` chegam ao predicado que lê esses quatro campos. As consultas-base já estão na c51. `app/escala/servico_jornada.py:271` · `app/escala/servico_jornada.py:308` · `app/escala/servico_jornada.py:439` · `app/chamados/juizes.py:725` · `app/chamados/juizes.py:727` · `app/escala/servico_jornada.py:349` · `app/ponto/turnos.py:2695`
-- **c — guardas existentes.** O cartório lê `c.empresa` e chama K9 por colaborador/competência quando o juiz acusa `fora_vinculo`, e o mesmo veto condiciona a precedência. O C6 atravessa `pergunta.disputa.colaborador` para o juiz K7 preservando o toque humano. A fábrica de limbo consulta K6 só para `trabalha is None` com motivos e encaminha a pauta de DP. `app/ponto/services/cartorio.py:1228` · `app/ponto/services/cartorio.py:1231` · `app/ponto/services/cartorio.py:1237` · `app/ponto/services/cartorio.py:2273` · `app/chamados/juizes.py:1109` · `app/chamados/juizes.py:1191` · `app/chamados/juizes.py:1197` · `app/chamados/juizes.py:1210` · `app/chamados/services/fabrica_da_celula.py:214` · `app/chamados/services/fabrica_da_celula.py:231` · `app/chamados/services/vigia_fio.py:858`
-- **b — PAREI ! C45.** Fronteiras puras além das cinco operações ORM da c51. `app/ponto/motor_calculo_v2.py:47` · `app/ponto/motor_calculo_v2.py:60` · `app/ponto/motor_calculo_v2.py:65` · `app/ponto/motor_calculo_v2.py:2184` · `app/ponto/motor_calculo_v2.py:2186` · `app/chamados/juizes.py:2108` · `app/escala/utils.py:306` · `app/escala/utils.py:628` · `app/ponto/turnos.py:1450` · `app/ponto/turnos.py:1712`
-- **d — exclusões locais.** O JOIN `somente_vivos=True` da regeneração fica atrás de um curto-circuito que as datas estritamente futuras e a ausência de `rejulgar` não superam. Completar status tem entrada própria. Os degraus de batida e disputa de `dia_do_fato` ficam fora da chamada `fortes=True`. As cargas internas de `CargaDaJanela` da grade ficam fora da chamada sem `carga`. A gravação direta da lavra fica fora dos chamadores que passam `save=False` e escrevem por `carimbar`. `app/ponto/services/cartorio.py:149` · `app/ponto/portas/celula.py:327` · `app/ponto/portas/celula.py:333` · `app/ponto/services/cadastro_futuro.py:22` · `app/ponto/services/cadastro_futuro.py:51` · `app/ponto/services/cartorio.py:988` · `app/ponto/management/commands/lavrar_status_competencia.py:57` · `app/ponto/services/cartorio.py:155` · `app/chamados/juizes.py:132` · `app/escala/utils.py:1422` · `app/escala/utils.py:1423` · `app/escala/utils.py:1572` · `app/ponto/services/cartorio.py:1304` · `app/ponto/services/cartorio.py:1433` · `app/ponto/services/cartorio.py:2039` · `app/ponto/portas/celula.py:1507`
-
-O alias efetivo das relações e a presença dos estados condicionais em produção ficam [nao verificado]. A leitura foi do tronco do cartório, dos seus carregadores, do C6 e das guardas. O fecho integral depende da consolidação com o rastreio dos fechamentos, emissões e retomada. `app/ponto/services/cartorio.py:1066` · `app/ponto/services/cartorio.py:1975` · `app/chamados/services/regularizacao_ext.py:104`
-
-## 11/12 12:56 · sessao ba495fbb9ec2 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · leitura · origem=Code
-
-RESUMO: bloqueia 3 | proximo: registrar reducao de escopo e separar a correcao do passivo antes do c4 | onde: app/chamados/services/fabrica_da_celula.py:405
-
-**DECIDIDO PELA LEI L-004 e PARADA 3(c): B — reduzir escopo | contestavel.** O LAÇO disparou porque c1 e c3 apontam para o mesmo arquivo e ambos registram três bloqueios. A fatia fica com a leitura correta do intervalo e a emissão inicial da pendência ao DP. A ordem do ensaio vai para a O317. O encerramento e a recorrência automáticos saem da fatia. O Code confere, aplica e registra a decisão antes de abrir construtor. `x_verif_c1_r.md:1` `x_verif_c3_r.md:1` `app/docs/LEIS.md:62` `app/docs/BACKLOG.md:1797` `CLAUDE.md:193`
-
-O corte 0912 decide **60 min devidos e pendência de cadastro** para o molde 720/0, com veto em competência exportada e qualquer ramo SDF reservado à SDF-CADASTRO. O ! de motor do 2130 vale para PAR, INTERVALO-PRE-ASSINALADO-CONTRATO e TOLERÂNCIA nos seus respectivos escopos. A escrita da intra cabe ao INTERVALO-PRE-ASSINALADO-CONTRATO, com indenização decidida pela flag e escritor único para C9. A pauta informa o devido, sem efeito na apuração. `x_aval_0912.txt:1` `x_aval_2130.txt:1` `app/docs/LEIS.md:65` `app/docs/LEIS.md:79` `app/docs/LEIS.md:80` `app/docs/BACKLOG.md:2150` `app/docs/BACKLOG.md:2863` `app/chamados/services/fabrica_da_celula.py:429`
-
-### 1. Leitura do intervalo cadastrado — fica
-
-**Lei suficiente.** A fábrica deve ler a escala vigente do dia julgado, o previsto líquido e os minutos do leitor `intervalo_cadastrado`, e entregar esses minutos ao validador de piso existente. A L-002 e a L-032 dão a autoridade. O leitor distingue janela fixa de duração gravada, e o validador já aceita os dois insumos em minutos. `app/docs/LEIS.md:60` `app/docs/LEIS.md:80` `app/escala/servico_jornada.py:60` `app/ponto/juiz_batida.py:136` `app/ponto/juiz_batida.py:169` `app/escala/models.py:578`
-
-**Por que persistiu.** A correção migrou a jornada para o previsto líquido. O c3 corrigiu a fixture do turno curto, mas a fábrica continuou lendo `intervalo_duracao_min` diretamente. A fixture positiva ainda espera pauta com janela 05:00–06:00 e duração gravada zero, embora o leitor devolva 60 min cadastrados. Assim, a prova pegava a volta à amplitude bruta e aceitava o falso positivo da janela fixa. `app/chamados/services/fabrica_da_celula.py:398` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:43` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:103` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:123` `x_c3_r.md:3`
-
-### 2. Ordem do ensaio — sai para O317
-
-**Decisão técnica, sem lacuna de lei.** A O317 é dona do comando e do serviço de plantio. Levar juntos o ajuste de ordem no passivo e o RED do ensaio. No `atomic` externo, as Empresas do recorte precisam estar travadas por PK antes do primeiro Colaborador. A releitura da empresa e do K6 por par continua valendo. O ensaio deve alcançar o segundo par exportado de outra empresa, colher o resultado de ambos dentro da transação e provar o rollback. Há precedente de pré-trava por PK no ensaio de reclassificação. `app/docs/BACKLOG.md:1797` `.claude/skills/paradas-e-avais/SKILL.md:40` `app/chamados/management/commands/materializar_passivo_validado.py:92` `app/chamados/services/passivo_validado.py:427` `app/folha/export.py:643` `app/ponto/management/commands/diff_reclassificar_partido.py:235`
-
-**Por que persistiu.** A correção fechou a inversão no par isolado. O teste chama `reparar` com uma empresa e simula o plantio. No comando real, o primeiro par deixa o registro de Colaborador vivo no `atomic` externo. Se a Empresa B ainda não foi travada, a segunda entrada levanta `EntregaNaoTravada` e aborta o ensaio. A separação preserva a dependência: o c4 precisa partir de uma base com a ordem compatível no passivo. Retirar só a metade do passivo reabre o ciclo com o consumidor e a REGEN. `app/chamados/tests/test_e4c_f5_passivo_releitura.py:62` `app/chamados/management/commands/materializar_passivo_validado.py:102` `app/chamados/services/trava_do_colaborador.py:19` `app/chamados/services/passivo_validado.py:430` `app/chamados/reconciliador.py:1605` `app/ponto/portas/celula.py:263`
-
-### 3. Encerramento da pauta — sai a automação, fica a emissão inicial
-
-**Lacuna real para automatizar.** Falta definir qual fato comprova que cessou a deficiência de toda a pauta e o que distingue uma reincidência de um replay depois do fecho. O 0912 manda encaminhar a pendência. A L-099 exige coerência e idempotência, mas não define o ciclo da pendência. A L-007 e a P2b regem quem escreve e o que é pauta viva. A porta de fecho pelo sistema pressupõe um contador que zerou. A L-118 trata pendentes de `core/juizes.py` com saída escrita. O corte do passado sem turno trata outro motivo, e o corte de motivo novo trata reabertura de disputa. Nenhum deles fornece a condição de fecho ou de recorrência desta pauta. Na fatia reduzida, vale o fecho pelo destinatário já disponível na P2b. Isso exige ação do DP. Automatizar exigiria definir e provar o universo que zerou e identificar uma ocorrência nova. `x_aval_0912.txt:1` `app/docs/LEIS.md:65` `app/docs/LEIS.md:122` `app/docs/LEIS.md:139` `app/docs/CORTES.md:516` `app/docs/CORTES.md:622` `app/pautas/models.py:45` `app/pautas/services.py:255` `app/pautas/services.py:279`
-
-**Por que persistiu.** A fábrica decide por dia, fecha por vínculo e competência e deduplica pelo sufixo da última cabeça. Com 30 min cadastrados, um dia de 360 min pode fechar a pauta aberta pelo dia longo ainda deficiente. Com `0 → 60 → 0`, o sufixo antigo cala a nova observação. Os testes cobrem mudanças de minutos e um fecho simples, sem essas duas sequências. Saem também os fechamentos por substituição de texto, que usam a mesma transição automática. `app/chamados/services/fabrica_da_celula.py:304` `app/chamados/services/fabrica_da_celula.py:420` `app/chamados/services/fabrica_da_celula.py:431` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:170` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:204`
-
-### Censo fechado da fatia reduzida
-
-- **Escrita do c4:** `app/chamados/services/fabrica_da_celula.py:383` para leitura e emissão inicial, `app/chamados/reconciliador.py:1605` para limitar a trava à emissão nova e `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:103` para os selos. Autoridades lidas: `app/escala/servico_jornada.py:60`, `app/escala/utils.py:2421`, `app/ponto/juiz_batida.py:136`, `app/escala/models.py:578`, `app/ponto/services/fechamento.py:1925`, `app/folha/export.py:661` e `app/pautas/services.py:176`. Leitores a conferir: consumidor, fábrica antiga, HE, baixa do outbox e aba/contador do DP. `app/chamados/reconciliador.py:1605` `app/chamados/reconciliador.py:1617` `app/pautas/views.py:29`
-- **Pronto do c4:** RED e verde para janela fixa de 60 com campo zero sem pauta, duração realmente insuficiente com pauta, molde 720/0 com 60 devidos e turno líquido de 360 com 30 cadastrados sem pauta. Repetição do mesmo fato gera uma única cabeça pela porta de Pauta. Um dia curto posterior preserva a cabeça do dia longo. K6 veta a escrita da obra com TXT vigente no corte efetivo e permite a emissão com TXT invalidado. A regressão do ensaio é comprovada na O317 antes da integração. Suite inteira e opus final são condições de pouso. `app/docs/LEIS.md:136` `CLAUDE.md:158` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:110` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:117` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:154` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:194` `app/folha/export.py:693`
-
-Na pk 590 real, o anexo informa código 157, 720 min de trabalho e intervalo 0. Janela, flag, dias atingidos, corte efetivo, TXT vigente e pauta emitida em produção [nao verificado]. A suíte inteira, a concorrência em PostgreSQL e a identidade Git do hash também ficam [nao verificado]. `x_aval_0912.txt:1` [nao verificado]
-
-## 11/12 12:54 · sessao 93ac8615dbfd · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
-
-RESUMO: verde | proximo: Code repetir os 12 labels e o mutante com Django, depois encaminhar ao opus | onde: app/ponto/tests/test_oraculo_r1_bateria.py:363
-
-Este é o conteúdo de `r.md`, entregue aqui para respeitar o censo. O único arquivo alterado foi `app/ponto/tests/test_oraculo_r1_bateria.py`. A consulta de `ParametroSistema` retorna ausência de registro durante o `patch.dict`, e todas as asserções originais foram preservadas. `app/ponto/tests/test_oraculo_r1_bateria.py:361` · `app/ponto/tests/test_oraculo_r1_bateria.py:369`
-
-**RED e cura.** Na sonda com dublês, a base e o mutante tiveram um único erro em 14 testes. O teste `test_projecao_crua_retratacao_e_fuso_no_corte` voltou a falhar com `ImportError: cannot import name 'Model' from 'django.db.models'` ao consultar o switch. Com a cura, passaram os 14 testes. `x_recorte_c43_erro.txt:3` · `app/ponto/tests/test_oraculo_r1_bateria.py:268` · `app/core/regua_cct.py:469`
-
-**Django real e certificação** [nao verificado]. O Python local falhou no import de `django.core.management`. `app/manage.py:11`
-
-### Mutante
-
-```text
-Em app/ponto/tests/test_oraculo_r1_bateria.py:363, retirar apenas
-patch.object(ParametroSistema.objects, 'filter') e sua configuração
-filtro_parametros.return_value.first.return_value = None.
-Fechar o with após o patch de vínculo. Preservar o patch.dict e as asserções.
-RED esperado: ImportError de Model na consulta em app/core/regua_cct.py:469.
-```
-
-### Mensagem de commit [nao verificado]
-
-```text
-Isolar a consulta do switch de CCT na bateria do oráculo
-
-Simular a ausência do parâmetro durante a substituição dos módulos
-em app/ponto/tests/test_oraculo_r1_bateria.py:361.
-
-OBRA: ORACULO-E6-43-DEFEITOS
-quem-mais-le: consulta do switch em app/core/regua_cct.py:469
-LEI-AKITA: origem=app/ponto/tests/test_oraculo_r1_bateria.py:351, testemunha=app/ponto/tests/test_oraculo_r1_bateria.py:268, RED=app/core/regua_cct.py:469, quem-mais-le=app/ponto/oraculo_r1_dados.py:244, juizes novos=0, padrao=n/a (instrumento)
-```
-
-## 11/12 12:49 · sessao 072e15b56dac · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · verificador · origem=Code
-
-RESUMO: bloqueia 3 | proximo: alinhar a leitura do intervalo cadastrado, corrigir a ordem do ensaio e rever o encerramento da pauta | onde: app/chamados/services/fabrica_da_celula.py:405
-
-### 1. Os três bloqueios de c1
-
-1. **B1 — parcialmente resolvido.** A fábrica passou a ler o previsto líquido da mesma fonte que o motor. Reproduzi em memória o caso de 07:00–13:30 com pausa de 30 min. O previsto de 360 min dá piso de 15 min e aceita o cadastro. A amplitude de 390 min daria piso de 60 min. A fixture c3 usa datas de início distintas e confere a ausência de pauta no dia curto. `app/chamados/services/fabrica_da_celula.py:402` `app/ponto/motor_calculo_v2.py:1425` `app/escala/models.py:17` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:123` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:132` `app/escala/models.py:1015`
-   
-   **Bloqueio atual 1.** A fábrica entrega ao validador o campo `intervalo_duracao_min` mesmo quando o cadastro declara uma janela fixa. Reproduzi uma escala 23:00–11:00 com janela 05:00–06:00 e campo de duração 0. O validador do template aceita a janela, o leitor da apuração retorna 60 min cadastrados e a fábrica abre uma pauta por cadastro de 0 min. A própria fixture positiva com janela tem essa combinação. A janela da pk 590 real [nao verificado]. `app/chamados/services/fabrica_da_celula.py:405` `app/escala/models.py:608` `app/ponto/juiz_batida.py:169` `app/ponto/motor_calculo_v2.py:934` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:43` `x_aval_0912.txt:1`
-
-2. **B2 — resolvido no caminho original por par, com regressão no ensaio.** O consumidor e o plantio de um par já exportado tomam Empresa antes de Colaborador. O passivo relê a empresa e o K6 antes do plantio. A mudança de aberta para exportada entre a foto e a releitura recusa o grupo. A REGEN do par exportado recebe a trava de Empresa antes de poder precisar dela. `app/chamados/reconciliador.py:1605` `app/chamados/services/passivo_validado.py:427` `app/chamados/services/passivo_validado.py:447` `app/chamados/services/passivo_validado.py:501` `app/ponto/portas/celula.py:263`
-   
-   **Bloqueio atual 2.** `--ensaiar` envolve todos os pares em um `atomic` externo e aceita várias empresas. Após um primeiro par bem-sucedido na empresa A, a trava do colaborador permanece registrada. O segundo par, exportado na empresa B, exige B já travada antes do primeiro dono e levanta `EntregaNaoTravada`. Reproduzi a recusa com o registro de travas em memória. A exceção escapa do tratamento por par e interrompe o ensaio. Execução concorrente em PostgreSQL [nao verificado]. `app/chamados/management/commands/materializar_passivo_validado.py:50` `app/chamados/management/commands/materializar_passivo_validado.py:102` `app/chamados/services/trava_do_colaborador.py:19` `app/chamados/services/passivo_validado.py:430` `app/chamados/services/passivo_validado.py:455` `app/folha/export.py:649`
-
-3. **B3 — resolvido no recorte sem banco.** Rodei os quatro módulos ajustados sem banco. **90 testes passaram.** O anexo registra `rc=0` para a candidata e `rc=1` para a base. Suite inteira, execução Django local e identificação independente do hash [nao verificado]. `app/chamados/tests/test_e4_c20.py:30` `app/chamados/tests/test_os6_relogio_memoria.py:619` `app/ponto/tests/test_os6_turno_aberto_saida.py:100` `app/ponto/tests/test_e4b_c5_sem_banco.py:160` `x_recorte_c3.txt:1` `x_recorte_c3.txt:2`
-
-### 2. Escopo literal do aval
-
-- **Ramo (b).** O anexo autoriza o devido de 60 min e a pendência de cadastro. A fábrica usa o piso existente e o diff fornecido não introduz ramo SDF por empresa, convenção ou texto, nem juiz em `core/juizes.py`. O escopo do ramo falha no caso da janela fixa válida demonstrado acima. `x_aval_0912.txt:1` `app/chamados/services/fabrica_da_celula.py:398` `app/chamados/services/fabrica_da_celula.py:405` `app/core/juizes.py:352`
-- **Exportada.** O K6 veta tanto a abertura quanto o encerramento da nova pauta antes de qualquer escrita. O teste cobre TXT vigente e invalidado e a fronteira do corte efetivo. O diff fornecido deixa `GUARDA_COMPETENCIA` intacta, mas altera a execução do plantio em exportada, inclusive o ensaio. O recálculo e a REGEN preexistentes continuam alcançáveis pelas suas próprias portas. A prova de proteção cobre a nova pauta. `app/chamados/services/fabrica_da_celula.py:414` `app/folha/export.py:693` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:194` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:218` `app/ponto/services/fechamento.py:39` `app/chamados/services/passivo_validado.py:428` `app/chamados/services/passivo_validado.py:545` `app/chamados/reconciliador.py:1652`
-- **Erros.** O `except ValidationError` novo cobre só o validador do piso e converte sua rejeição em pauta. Falhas de trava, K6 ou escrita chegam ao consumidor, que registra erro e tentativa sem baixar os eventos. A consulta por vigência sem geradora pertence ao leitor existente. `app/chamados/services/fabrica_da_celula.py:406` `app/chamados/reconciliador.py:1612` `app/chamados/reconciliador.py:1617` `app/escala/servico_jornada.py:60`
-
-### 3. Escritores e leitores
-
-- **Pauta do DP.** O único emissor encontrado para esse motivo é `pauta_cadastro_intervalo_abaixo_do_minimo`, chamado por `perguntar_por_eventos`. O nascimento passa por `pautas.services.escrever`, e o encerramento automático, por `marcar_feita_pelo_sistema`. A aba do DP lê as pautas e o contador lavrado por essas portas. `app/chamados/services/fabrica_da_celula.py:307` `app/chamados/services/fabrica_da_celula.py:424` `app/chamados/services/fabrica_da_celula.py:436` `app/pautas/services.py:176` `app/pautas/services.py:279` `app/pautas/views.py:29`
-- **Devido e indenização.** `piso_intervalo_art71` é a fonte do piso. O motor calcula o mínimo aplicável e grava no período a parte suprimida. Fechamento, `DiaPago` e exportação leem a apuração. Os 60 min escritos na pauta são informativos. O teste do molde cobra 60 min indenizados sem gozo e zero com gozo integral. `app/escala/models.py:6` `app/ponto/motor_calculo_v2.py:2077` `app/ponto/motor_calculo_v2.py:3092` `app/ponto/services/fechamento.py:1243` `app/ponto/services/dia_pago.py:210` `app/folha/export.py:462` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:103` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:137`
-- **Fábrica e reconciliador.** O comando acionado pelo cron é o único chamador direto de produção encontrado para o consumidor. `--semear` só enfileira. Cartório e backfill chamam a fábrica antiga diretamente. Vigias e emissão de disputas leem os auxiliares antigos. A nova trava de Empresa cobre a fábrica antiga e `decidir_eventos` de HE, mesmo em lote sem pauta de intervalo. Leitores da fila, como `reconciliar_chamados` e `lastro`, observam eventos que continuem pendentes. `app/config/crons.py:394` `app/chamados/management/commands/consumir_eventos_celula.py:25` `app/ponto/services/cartorio.py:1171` `app/chamados/management/commands/backfill_fio_morto_e4b.py:232` `app/chamados/management/commands/disparar_perguntas_competencia.py:21` `app/chamados/management/commands/vigiar_fio_morto.py:203` `app/chamados/services/disputa_emissao.py:775` `app/chamados/reconciliador.py:1605` `app/ponto/services/ponta_pequena.py:110` `app/chamados/management/commands/reconciliar_chamados.py:69` `app/ponto/services/lastro.py:514`
-- **Passivo.** `materializar_passivo_validado` chama `reparar` em ensaio, aplicação e dry run. Plantio e REGEN recebem o efeito da nova ordem. Materialização, fechamento e vigia também importam, respectivamente, `_competencia`, `_pauta_da_competencia` e `FORA_DO_ESCOPO`, fora do trecho alterado. `app/chamados/management/commands/materializar_passivo_validado.py:102` `app/chamados/management/commands/materializar_passivo_validado.py:113` `app/chamados/services/passivo_validado.py:441` `app/chamados/services/passivo_validado.py:545` `app/chamados/services/materializacao.py:887` `app/ponto/services/fechamento.py:614` `app/chamados/services/vigia_fio.py:138`
-
-### 4. Contraexemplos e idempotência
-
-| Caso | Resultado |
-|---|---|
-| Cadastro no piso ou acima | O teste cobre duração gravada de 60 min e ausência de pauta mesmo com supressão. A janela fixa válida com campo 0 é o falso positivo do bloqueio 1. `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:144` `app/chamados/services/fabrica_da_celula.py:405` |
-| Jornada de até 6 h | Exatamente 360 min com cadastro de 30 min passa. Pela regra do código, de 241 a 360 min o piso é 15, e até 240 min é zero. O teste ajustado cobre apenas o caso de 360 min com cadastro suficiente. `app/escala/models.py:17` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:123` |
-| Dia sem célula | Evento antigo pode sobreviver à célula. Sem célula atual para a data, a consulta da fábrica não entra no laço e não emite pauta. Teste específico no recorte [nao verificado]. `app/escala/models.py:1871` `app/chamados/services/fabrica_da_celula.py:301` |
-| Vínculo troca no meio | A geradora válida governa cada dia. Uma troca de vínculo na mesma competência produz cabeça própria, como o teste exige. Uma geradora nomeada fora da vigência devolve `None`. `app/escala/alimentacao.py:281` `app/chamados/services/fabrica_da_celula.py:398` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:163` |
-| Rodar duas vezes | A repetição do mesmo par cadastrado/devido deduplica por colaborador, vínculo e competência, inclusive voltando sobre a cabeça feita. `app/chamados/services/fabrica_da_celula.py:420` `app/chamados/services/fabrica_da_celula.py:431` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:154` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:170` |
-
-**Bloqueio atual 3 — encerramento e recorrência usam a mesma cabeça para fatos diferentes.** Reproduzi em memória dois casos. Com 30 min cadastrados no mesmo vínculo, um dia longo abre a pauta e um dia posterior de 360 min encerra a cabeça embora o dia longo continue abaixo do piso. Depois disso, reler o longo deixa zero pautas vivas. Também fica zero quando o cadastro passa por `0 → 60 → 0` em competência aberta. O encerramento grava `feito_em`, preserva o texto antigo e a comparação por sufixo confunde a reincidência com uma repetição. `app/chamados/services/fabrica_da_celula.py:304` `app/chamados/services/fabrica_da_celula.py:420` `app/chamados/services/fabrica_da_celula.py:424` `app/chamados/services/fabrica_da_celula.py:431` `app/pautas/services.py:292`
-
-### 5. Os cinco testes ajustados [nao verificado]
-
-| Teste | Veredito | [nao verificado]
-|---|---|
-| `test_e4_c20` | Ajuste legítimo. Alimenta o juiz real de dia e isola a nova pauta. Preserva as asserções de deduplicação, consulta por data e releitura. `app/chamados/tests/test_e4_c20.py:30` |
-| `test_e4c_f5_passivo_releitura` | Acrescenta uma prova legítima da ordem na entrada de um par, com a conferência real. O plantio é simulado e a prova não cobre vários pares no `atomic` externo do ensaio. `app/chamados/tests/test_e4c_f5_passivo_releitura.py:62` `app/chamados/management/commands/materializar_passivo_validado.py:102` |
-| `test_os6_relogio_memoria` | Ajuste legítimo do dublê. Preserva as asserções do corte do relógio, da baixa e da chamada única. `app/chamados/tests/test_os6_relogio_memoria.py:639` `app/chamados/tests/test_os6_relogio_memoria.py:664` |
-| `test_os6_turno_aberto_saida` | Ajuste legítimo do dublê. Isola a pauta e conserva a conferência da célula, do instante, da trava do dono e do evento ainda pendente. `app/ponto/tests/test_os6_turno_aberto_saida.py:423` `app/ponto/tests/test_os6_turno_aberto_saida.py:432` |
-| `test_e4b_c5_sem_banco` | Ajuste legítimo do dublê de entrega. Continua exigindo a lavra CSF uma vez e a ausência de retratação na repetição. `app/ponto/tests/test_e4b_c5_sem_banco.py:193` `app/ponto/tests/test_e4b_c5_sem_banco.py:259` |
-
-### 6. Mutantes
-
-Reproduzi os cinco em memória com as funções da candidata e dublês de persistência e transação. Os resultados abaixo são distintos da execução dos testes Django contra os mutantes, que fica [nao verificado]. [nao verificado]
-
-| Mutante | Como a regra o mata |
-|---|---|
-| Elegibilidade vira `True` | Dia futuro passa de zero para uma pauta. O selo distingue essa troca inteira. Remoções isoladas de ativo e dia de trabalho ficam sem prova no recorte. `app/chamados/services/fabrica_da_celula.py:306` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:118` |
-| Jornada vira `720` | Dia de 360 min com 30 cadastrados passa de zero para uma pauta. A volta à amplitude de c1 também troca o piso de 15 por 60. `app/chamados/services/fabrica_da_celula.py:402` `app/escala/servico_jornada.py:69` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:130` |
-| Remover `antes_de` | Empresa registrada depois do dono é aceita. A regra exige a recusa. `app/chamados/services/fabrica_da_celula.py:414` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:231` |
-| K6 vira `exists()` de qualquer TXT | TXT invalidado barra a primeira pauta. A regra deixa essa competência aberta. `app/chamados/services/fabrica_da_celula.py:417` `app/folha/export.py:696` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:200` |
-| Consultar só pautas vivas | Repetir uma observação já feita passa de uma para duas cabeças. `app/chamados/services/fabrica_da_celula.py:422` `app/pautas/models.py:57` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:174` |
-
-O c2 já declara três mutantes extras. Cortar a aquisição de Empresa no passivo, ignorar a mudança de minutos e suprimir o encerramento têm asserções correspondentes. Ainda faltam provas que mordam a perda isolada das guardas de ativo e de dia de trabalho e que reprovem diretamente os três bloqueios acima. `x_c2_r.md:32` `app/chamados/tests/test_e4c_f5_passivo_releitura.py:68` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:182` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:213` `app/chamados/services/fabrica_da_celula.py:306`
-
-Para a pk 590, código 157, o dado fornecido informa 720 min de trabalho, intervalo 0 e o aval de 60 min com pauta. Dias atingidos, janela cadastrada, corte efetivo, TXT vigente e pauta emitida em produção [nao verificado]. `x_aval_0912.txt:1`
-
-_11875 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11879 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
