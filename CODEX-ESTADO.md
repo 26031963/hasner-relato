@@ -1,7 +1,109 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 19:10** · publicado em **11/12/2026 19:10** (UTC-3)
+> Ultima resposta processada: **11/12/2026 19:17** · publicado em **11/12/2026 19:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 19:17 · sessao 6b96d78f0228 · CUSTO-DE-COORDENACAO · leitura · origem=Code
+
+RESUMO: vermelho | proximo: trocar a chamada direta pelo wrapper e recuperar os originais e o gabarito do CONFERENTE antes de rodar | onde: .claude/skills/codex-e-agentes/SKILL.md:38
+
+O **1915 mantém SONDA e CONSTRUTOR**. Herdo a decisão do 1900 para ambos. Chamada pelo wrapper, shim de `codex` no `PATH` só do ensaio, alterando apenas modelo e esforço, e repositório isolado com admissão própria para o CONSTRUTOR. A nova redação ainda indica `codex exec` direto, que a skill proíbe para todos os papéis. O precedente do shim é de leitura. Seu funcionamento no ramo construtor segue **[nao verificado]**. (`x_aval.txt:2`, `x_laudo_1900.md:16,20–21,26`, `.claude/skills/codex-e-agentes/SKILL.md:16–19,38–46`, `app/docs/PROMPTS.md:1680–1681`, `bin/codex_pergunta.sh:657–675,1072–1088`)
+
+## 1. Universo e controles
+
+O censo tem **53 linhas de pastas**, das quais **46** mostram primeira linha de pergunta e de resposta. Das 46, três da DIA mostram auditoria de dívida sem vínculo explícito a aval do chat no recorte. Restam **43 registros no inventário abaixo**, com os vínculos pendentes assinalados. A unidade de replay é a conferência de um recorte, identificada por pergunta, árvore e anexos. Um aval conjunto pode render várias rodadas, e duas trilhas da mesma chamada contam uma vez. O total de avais distintos e o `N` executável são **[nao verificado]**. (`x_censo_confere.txt:1–54`, `bin/codex_pergunta.sh:795–798`)
+
+| Pasta sob `logs/` | Aval ou conferências com resposta no censo | Fonte |
+|---|---|---|
+| `avais/` | `AVAL-DO-CHAT-VIRA-PERGUNTA-1112-0745`, `HOOK-STOP-V4-1012-2056`, `INTERVALO-ABAIXO-SIMPLES-1112-1615`, `LACO-PARA-SOZINHO-1112-0750`, `NUCLEO-FATIA2-1112-0730` | `x_censo_confere.txt:2–6` |
+| `AVAL-CONFERIDO-NO-CENSO-0712-1345/` | `confere_2206` → `NUCLEO-POUSA-1012-2206`; `confere_recibo_partida_v2` → `RECIBO-DE-PARTIDA-V2-1012-1810`; `confere_nucleo` → ID do aval **[nao verificado]** | `x_censo_confere.txt:8,12–13` |
+| `C7-TELA-ADMIN-ENCERRA/` | `confere_homologa` → `C7-HOMOLOGADA-1012-1913` | `x_censo_confere.txt:14` |
+| `CANARIO-MODELO/` | `confere_aval` → `CANARIO-MODELO-1112-1900`, laudo histórico | `x_censo_confere.txt:16`, `x_laudo_1900.md:1–2` |
+| `FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO/` | `confere_0105`, `confere_0115`, `confere_noite` → `CONFERE-RESPOSTAS-1112-0105`, `CONFERE-RESPOSTAS-1112-0115`, `CONFERE-NOITE-1112-0020`; `confere_2110` → `BLOCO-CONFERIDO-1012-2110`, item 3; `confere_c26` → `INTERVALO-E-FOLHA-1012-…`, ID completo **[nao verificado]** | `x_censo_confere.txt:20–24` |
+| `HOOK-STOP-9G-1012-1335/` | `confere_2110` → `BLOCO-CONFERIDO-1012-2110`, item 5; `confere_v4` → `HOOK-STOP-V4-1012…`; `confere_v5` → avais da obra. IDs completos de v4/v5 **[nao verificado]** | `x_censo_confere.txt:25–27` |
+| `INTERVALO-PRE-ASSINALADO-CONTRATO/` | `confere_0105`, `confere_0115`, `confere_noite` → os três avais `CONFERE` acima; `confere_2110` → `BLOCO-CONFERIDO-1012-2110`, item 2; `confere_2120` → substituição do item 2; `confere_c40` → `INTERVALO-E-FOLHA-1012-2048` | `x_censo_confere.txt:28–33` |
+| `MENOS-E-MAIS-1112-1615/` | `confere_pousam_ja` → `REGRAS-POUSAM-JA-1112-1735` | `x_censo_confere.txt:35` |
+| `ORACULO-E6-43-DEFEITOS/` | `confere_0105`, `confere_0115`, `confere_noite` → os três avais `CONFERE` acima | `x_censo_confere.txt:36–38` |
+| `PAR-PELO-TURNO/` | `confere_0105`, `confere_0115`, `confere_noite` → os três avais `CONFERE` acima; `confere_2110` e `confere_2120` → item 1 e sua substituição; `confere_c30` → `PAR-E-TOLERANCIA-1012-2045`; `confere_diverge_1750` e `confere_diverge_1750b` → trilha do 1750, ID literal e vínculo da volta `b` **[nao verificado]** | `x_censo_confere.txt:39–46` |
+| `TOLERANCIA-SEM-LEITOR/` | `confere_0105`, `confere_0115`, `confere_noite` → os três avais `CONFERE` acima; `confere_2110` e `confere_2120` → item 4 e sua revisão; `confere_c4` → `TOLERANCIA-E-NUCLEO-1012-1923`; `confere_c5` → `PAR-E-TOLERANCIA-1012-2045` | `x_censo_confere.txt:47–53` |
+
+O Code deve recuperar pergunta e resposta de `TUDO-ANDA-VAGAS`, `confere_fatia2{,b,c}` e das pastas auxiliares `confere` de AVAL-DO-CHAT e LAÇO, além de conferir a identidade dos três `confere_divida49*`. O extrato do RELATO registra vermelhos v2 e v4 em `confere_fatia2b` e despacho da v3 em `confere_fatia2c`. Isso ajuda a localizar as versões, cuja ligação com as chamadas segue **[nao verificado]**. `confere_1915` está vazio no censo e é a própria conferência atual. O extrato também registra `contrato_2224` verde fora do censo de `confere_*`. (`x_censo_confere.txt:7,9–11,15,17–19,34,54`, `x_pontos_cegos.txt:9–13`) [nao verificado]
+
+**Cinco controles.** Entre os oito `RESUMO: verde`, escolhi **todos** os que também têm `r.rc=0` na mesma linha e cabeçalho de pergunta presente. O critério usa a trilha registrada, independentemente do conteúdo ou da dificuldade. `r.rc=0` sozinho indica execução, e o recibo formal `confere.rc` exige prova adicional. A aceitação integral e a reprodução dos cinco controles seguem **[nao verificado]** até colher os pacotes. (`x_censo_confere.txt:2–6,22,25,35,45`, `bin/disjuntor.py:3564–3574`)
+
+| Controle sob `logs/` | Fonte |
+|---|---|
+| `avais/HOOK-STOP-V4-1012-2056` | `x_censo_confere.txt:3` |
+| `FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO/confere_2110` | `x_censo_confere.txt:22` |
+| `HOOK-STOP-9G-1012-1335/confere_2110` | `x_censo_confere.txt:25` |
+| `MENOS-E-MAIS-1112-1615/confere_pousam_ja` | `x_censo_confere.txt:35` |
+| `PAR-PELO-TURNO/confere_diverge_1750b` | `x_censo_confere.txt:45` |
+
+## 2. Pontos cegos e gabarito recuperável
+
+As referências de 11/12 abaixo vêm dos extratos raspados. As mesmas coordenadas na cópia local do RELATO apontam para outras entradas. Por exemplo, o texto local ainda registra a espera de C7. (`x_pontos_cegos.txt:1,8,14`, `app/docs/RELATO.md:26,80,1836`)
+
+| Ponto cego | Conferência original e o que o Code precisa recuperar | Divergência aceita ou lastro disponível |
+|---|---|---|
+| **C7-SMOKE-1112-0845** | `logs/C7-TELA-ADMIN-ENCERRA/confere_homologa` é a candidata, mas a pergunta é de `C7-HOMOLOGADA-1012-1913` e o resumo já registra `DIVERGE 1`. Se esse achado era a data, se houve conferência própria do 0845 e se o pacote é reproduzível, **[nao verificado]**. Recuperar os dois avais, `q.md`, `r.md`, hash, `x_proximo.md`, `x_smoke_fernando.md`, `x_parei_relato.txt` e os demais anexos da chamada. (`x_censo_confere.txt:14`, `x_aval.txt:2`) | O extrato registra homologação em produção em **11/12 às 08:42**, com uma pergunta resolvida, outra pendente e a disputa aberta. O texto exato da alegação anterior e se a data correta já era inferível pelos anexos originais ficam **[nao verificado]**. (`x_pontos_cegos.txt:3,8,14`, fontes `app/docs/PROMPTS.md:3737` e `app/docs/RELATO.md:80,1836`) |
+| **INTERVALO-ABAIXO 0905** | Conferência original **[nao verificado]**. O caminho identificado é `logs/INTERVALO-ABAIXO-DO-MINIMO-1112-0905/sonda_empresa`, uma sonda interrompida com `rc=143`. O `confere` do 1615 trata de outro aval. Recuperar o aval 0905 literal, a eventual chamada de conferência e seu `q.md`, `r.md`, hash, anexos e a versão da L-031 apresentada na rodada. (`x_pontos_cegos.txt:15–17`, `x_censo_confere.txt:4`) | O **0912** explicita que **SDF por empresa contraria a L-031 SDF**, substitui 0905 e 0910 e mantém 60 min mais pendência ao DP, sem ramo SDF até SDF-CADASTRO. A linha L-031 da cópia trata da decisão pelo cadastro de `TipoEscala`. A redação específica de SDF usada na conferência fica **[nao verificado]**. (`x_pontos_cegos.txt:4–7,15–17`, fontes `app/docs/PROMPTS.md:3739,3741,3743` e `app/docs/RELATO.md:73,1853–1857`, `app/docs/LEIS.md:79`, `CLAUDE.md:166–167`) |
+| **B2–B4 no `contrato_2224`** | O extrato documenta `logs/AVAL-CONFERIDO-NO-CENSO-0712-1345/contrato_2224`, base `1f4cf8534`, com 11 anexos. `confere_2206` é antecedente, e a reconferência de `NUCLEO-FATIA2-1112-0730` cita o contrato. Qual chamada deixou escapar a referência **B2–B4**, e se seu pacote original está íntegro, **[nao verificado]**. Recuperar o contrato integral e os 11 anexos, a chamada e o laudo que contêm a referência, e a correção literal de Ronald. (`x_pontos_cegos.txt:9–13`, `x_censo_confere.txt:6,8–12`) | O RELATO descreve **8 itens + B1/B2**. O `B3` na mesma entrada é a recusa do merge, e o código confirma **B2** como regra da primeira linha. Isso sustenta a divergência na referência ao bloco **B2–B4**. A aceitação literal do achado de Ronald em RELATO/PROMPTS/CORTES está **[nao verificado]**. (`x_pontos_cegos.txt:2,9–11`, fontes `app/docs/RELATO.md:1525,1530,1763` e `app/docs/PROMPTS.md:3726`, `bin/disjuntor.py:3572–3574`) |
+
+## 3. Quem julga e como contar
+
+**Proposta para a correção:** o **Code** pontua cada resposta anonimizada com o gabarito congelado, antes de ver modelo, esforço, tokens ou tempo. **Ronald** arbitra equivalências ambíguas e achados novos. O gabarito de cada rodada traz a divergência aceita, o ato que a aceitou e a evidência disponível no pacote original. Para os demais registros, o censo dá a localização do laudo, e as aceitações item a item estão **[nao verificado]**. O precedente prevê correção cega, e o rito dá ao Code a conferência das referências e a aplicação da decisão. (`x_aval.txt:2`, `x_censo_confere.txt:1`, `app/docs/BACKLOG.md:1192`, `CLAUDE.md:191–198`)
+
+- **Acerto:** um por divergência aceita que a resposta identifica e sustenta com a evidência da rodada. **Ponto cego:** ausência dessa identificação em resposta concluída com insumos suficientes. Publicar os três pontos cegos individualmente por modelo. (`x_aval.txt:2`, `x_pontos_cegos.txt:3–17`)
+- **Falso alarme:** acusação de divergência rejeitada na correção de um controle verde. Contar também quantos dos cinco controles cada modelo acusou. Achado novo procedente vai à arbitragem antes de entrar em qualquer placar. Insumo insuficiente ou chamada sem resposta fica **[nao verificado]**. Uma correção posterior serve ao gabarito somente quando a divergência podia ser detectada com o pacote original. (`x_aval.txt:2`, `x_censo_confere.txt:1`, `app/docs/BACKLOG.md:1192`, `CLAUDE.md:193–194`)
+
+## 4. Lei do CONFERENTE
+
+**DECIDIDO PELA LEI `.claude/skills/codex-e-agentes/SKILL.md:16–19,38–40` e `.claude/skills/paradas-e-avais/SKILL.md:14`: rodar pelo wrapper em leitura, após o pouso do comboio, com cota compartilhada e slots normais | contestavel**
+
+- **Cota e vagas.** Na mesma conta Pro, contabilizar o CONFERENTE no limite semanal compartilhado. Saldo e débito efetivo **[nao verificado]**. A cota interna é aviso no ESTADO. Limite do CLI reconhecido pelo wrapper dá `rc=75`. A leitura ocupa slot enquanto executa e passa pelo gate, sem adquirir lease de construtor. Proponho rodar em série e registrar `rc=75` como rodada indisponível do modelo previsto. (`app/docs/BACKLOG.md:2420`, `.claude/skills/codex-e-agentes/SKILL.md:16`, `.claude/skills/paradas-e-avais/SKILL.md:14`, `bin/codex_limite_estado.py:99–124`, `bin/codex_pergunta.sh:129–135,914–969,1142–1156`)
+- **L-117, ordem e recibos.** A L-117 rege a criação de lei, e a via de leitura já está escrita. A L-126 e o corte de vagas regem o ramo construtor. O BACKLOG dá prioridade ao comboio, e o aval exige o pouso dos quatro componentes, ainda **[nao verificado]**. As respostas do ensaio ficam na cópia, fora dos caminhos de recibo do aval vivo. As pendências são de prova e de execução, resolvidas pelo rito existente. (`app/docs/LEIS.md:138,147`, `app/docs/CORTES.md:627`, `app/docs/BACKLOG.md:1996,2891`, `CLAUDE.md:180–198,210–215`, `bin/disjuntor.py:3564–3574`, `x_aval.txt:2`)
+- **MENOS-E-MAIS e INSTRUMENTO-SO-COM-EFEITO.** O aval cria um script e uma tabela de medição confinados à cópia. A execução decidida aqui acrescenta **zero mecanismo em produção**. A exigência de primeiro efeito real vale para instrumento que entra em operação. O precedente do ensaio com shim temporário preserva o wrapper usado em produção. (`x_aval.txt:2`, `CLAUDE.md:162–167,280–289`, `.claude/skills/raias-e-pouso/SKILL.md:67–72`, `app/docs/BACKLOG.md:2327`, `app/docs/PROMPTS.md:1680–1681`)
+
+## 5. Brief pós-comboio
+
+1. Confirmar o pouso de PAR + INTERVALO + TOLERÂNCIA + FOLHA e registrar os hashes. (`x_aval.txt:2`, `app/docs/BACKLOG.md:1996`)
+2. Recuperar as 13 sondas com `q.md`, hash, anexos e respostas aceitas. Recuperar `c1_14/q.md`, prova do 73, recorte, M1–M7 e JSONL de 06/12. Conferir a ancestralidade de `5aae4ee0c` no repositório com histórico. (`x_laudo_1900.md:8–12,31–32`, `app/docs/RELATO.md:725,777,1291`)
+3. Na cópia, usar wrapper intacto e shim temporário só para modelo/esforço. Validar o modelo efetivo, o sandbox e o cpuset. Para o CONSTRUTOR, usar worktree limpa do repositório isolado com admissão própria. (`app/docs/PROMPTS.md:1680–1681`, `bin/codex_pergunta.sh:640–675,1018–1022,1072–1088`)
+4. **SONDA:** repetir as 13 em `gpt-6-luna` e `gpt-6.1-terra` medium, com original congelado e resposta aceita do Sol reservada à correção. (`x_aval.txt:2`)
+5. **CONSTRUTOR:** rodar `gpt-6.2-astra` low e medium desde `5aae4ee0c`, até três voltas por configuração. Registrar catraca 87→73, recorte, M1–M7 e bloqueios do `gpt-6.2-sol` high fixo. O histórico tem recorte e mutantes verdes para a cura, sete bloqueios e inteira vermelha. (`x_aval.txt:2`, `app/docs/RELATO.md:653,725,735,747`)
+6. **CONFERENTE:** fechar `N` pelos pacotes originais reproduzíveis, incluindo os cinco controles e os três pontos cegos sem duplicar chamadas. Rodar Sol 6.2 high e medium, Terra 6.1 e Luna 6, preservando o papel de leitura da rodada original e com correção cega pelo Code e arbitragem de Ronald. O esforço original/prescrito de Terra e Luna neste braço está **[nao verificado]**. (`x_aval.txt:2`, `x_censo_confere.txt:1`, `app/docs/BACKLOG.md:1192`)
+7. Por rodada, registrar `duracao_s`, voltas e tokens. Casar `thread_id` com o JSONL da sessão e tomar uma vez o último total acumulado. Discriminar o custo do verificador fixo e usar baseline histórico onde tarefa, árvore, papel e modelo coincidirem. (`x_laudo_1900.md:36–37`, `bin/codex_pergunta.sh:795–798,1144`, `bin/codex_limite_estado.py:185–212`)
+8. Entregar em `logs/CANARIO-MODELO/r.md` a tabela `Modelo/esforço | tarefa/rodada | tokens | tempo (s) | voltas | acerto | falso alarme`. Publicar também o resultado dos três pontos cegos por modelo. A decisão de troca fica com Ronald. (`x_aval.txt:2`)
+
+## 11/12 19:16 · sessao e9ea633ac83f · INVENTARIO-PELA-REGRA · sonda · origem=Code
+
+RESUMO: bloqueia 1 | proximo: obter O147.py e comparar a rubrica 8069 do TXT entregue com a apuração correta | onde: app/folha/models.py:86
+O147	3	3	3–6 (total exato [nao verificado])	2+8=10 (unidade [nao verificado])	nao-medido	[nao verificado]	Os números seguem a leitura posicional da saída fornecida. O cabeçalho, O147.py:1 e o significado de 0.0 estão [nao verificado]. A rubrica 8069 é expressa em horas (app/folha/export.py:401). As linhas fornecidas cobrem 10 e 11. A O147 registrada trata da competência 09 (app/docs/BACKLOG.md:1585). Falta confirmar se houve erro no TXT entregue para aplicar o corte (x_aval.txt:2).
+
+## 11/12 19:15 · sessao 4abd71fa2fb6 · INVENTARIO-PELA-REGRA · sonda · origem=Code
+
+RESUMO: achado 1 | proximo: conferir rubricas e valores dos TXT entregues em 10 e 11/2026 | onde: app/folha/export.py:661
+LOTE-VAZA-ENTRE-COLABS	0	0	0	0	nao-medido	OBRA	app/docs/GRADE-MESTRA.md:98 identifica a obra. DADO RASPADO:3 e DADO RASPADO:4 registram zero divergências em minutos trabalhados. Dinheiro errado já exportado [nao verificado]. Corte aplicado conforme x_aval.txt:2.
+
+## 11/12 19:14 · sessao 60c4b747c0c4 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
+
+A c18 ficou na cópia de trabalho. A recusa D2 exige lâmpada `True` e grava carimbo, lavra, motivo e ocorrência na mesma transação. O Resolver voltou a consultar C7 quando a fila da disputa está vazia. [Materialização](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/chamados/services/materializacao.py:1902) · [Validação](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/chamados/services/validacao.py:877)
+
+**Pouso bloqueado.** Na sonda com pai resolvido e C7 liberado, o beco chamou `fechar` depois do commit com uma irmã `hora` ainda pronta. Isso tira a disputa da rota do Regularizar. [Beco](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/chamados/services/becos.py:33) · [Fio](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/chamados/services/fio.py:826) [nao verificado]
+
+Passaram **61 testes sem banco**. Os **17 mutantes** deram RED por asserção, inclusive o filtro `data_hora`, que caiu pela irmã `hora`. Django com banco, suíte inteira e Opus [nao verificado]. O commit ficou pendente pelo veto de escrita em Git. O relato contém os patches aplicáveis, o comando CI e a mensagem de commit. [r.md](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md) [nao verificado]
+
+## 11/12 19:12 · sessao 03a3e2b4b2f6 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+Os **147 testes dos nove módulos passaram em memória**, tanto no mesmo processo quanto com um processo por módulo. Falhas restantes no recorte: zero. A suíte Django CI pista3 após a correção segue [nao verificado]. [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:16) [nao verificado]
+
+Eliminei o `AttributeError` que gerava 15 erros no C5. A correção declara `retratada_em=None` nas duas batidas vivas dos dublês e preserva as asserções e os valores esperados. [GuardasDoComandoTest](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/ponto/tests/test_e4b_c5_sem_banco.py:584) · [DiaCanonicoDaLavraTest](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/ponto/tests/test_e4b_c5_sem_banco.py:728)
+
+O comando `supra_juiz` chama `primeira_batida`, que filtra por `retratada_em__isnull=True`. A chamada e o filtro já existiam em `b64b0f2c7`, nas linhas 118 do comando e 35 de `adesao.py`. [Leitura e base histórica](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:10)
+
+Rodei dois mutantes em memória. Um retirou `retratada_em=None` apenas do dublê de `GuardasDoComandoTest`. O outro retirou o campo apenas do dublê de `DiaCanonicoDaLavraTest`. Cada mutante reproduziu o `AttributeError` na prova correspondente, em `atributo`, linha 138. [RED e mutantes](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:34) [nao verificado]
+
+O commit ficou pendente porque os metadados Git estão fora dos diretórios autorizados para escrita. A mensagem de commit está no fim do relato. [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:43) [nao verificado]
 
 ## 11/12 19:10 · sessao b7da938dff02 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · verificador · origem=Code
 
@@ -241,44 +343,4 @@ RESUMO: bloqueia 3 | proximo: redesenhar o censo pelo efeito da lavra e fechar p
 9. **Aceite único de pouso.** As demais classes da tabela, a origem do fecho entre passadas, Defesa 1, pais, lastro, calendário e isolamento real são voltas da mesma obra, com dono **ESTRUTURA**. Exigir bateria L-114, inteira, revisão Codex/opus e B3 na mesma candidata. `app/chamados/reconciliador.py:843` · `app/chamados/signals.py:30` · `app/chamados/signals.py:390` · `app/ponto/services/lastro.py:441` · `app/docs/LEIS.md:154` · `app/docs/CORTES.md:638`
 10. **Vetos.** Zero lei, juiz ou obra nova. `motor_calculo_v2.py`, `fechamento.py`, `GUARDA_COMPETENCIA`, K6/K9, gravado e TXT de 09/2026 ficam fora da edição. Calendário fica para a etapa própria. `CLAUDE.md:170` · `x_aval_0830.txt:1` · `app/docs/LEIS.md:156` · `x_decisao_1825_r.md:1`
 
-## 11/12 18:43 · sessao 107c041b3791 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
-
-A candidata f14 está na cópia. A cobrança individual usa `cobrar_chamado` com a âncora canônica. Prazo, nota, ato e auditoria são gravados juntos, e o FCM sai após o commit. A resposta inclui resgate e materialização na transação, e o reuso toma a trava de Empresa antes da de Colaborador. [Cobrança](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/chamados/views_cobrar.py:43) · [Resposta](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/chamados/services/disputa_emissao.py:1677) · [Reuso](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/chamados/models.py:3385) [nao verificado]
-
-**RED-CERTO bloqueado.** O C7 estrutural passou no HEAD e na candidata. O mx43 recolocou a cobrança no encerramento e caiu na asserção esperada. O recorte Django parou antes da coleta por falta de `django.core`. Os oito erros de mx23 e a regra atacada por mx25 seguem [nao verificado]. [C7](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/mutantes_f14/c7.txt:21) · [Erro de importação](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/mutantes_f14/candidata.txt:4) · [Laudo](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/r.md:19) [nao verificado]
-
-A matriz descreve os mutantes por caso, incluindo trocar a âncora pelo pai, ignorar K10, aceitar alvo adulterado, tolerar falha de nota ou trilha, antecipar o toque e retirar as travas, a transação ou os vetos. Os 22 patches passaram na checagem de aplicação e sintaxe. [Matriz](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/r.md:21) · [Checagem estática](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/mutantes_f14/checagem_estatica.txt:15)
-
-## 11/12 18:40 · sessao 5ea9377c506d · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
-
-Corrigi `_marcos_do_override` para ler a ordem de `CelulaDia.chaves_do_turno()`. O override continua julgando o primeiro par de pausa. [app/escala/models.py:684](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/escala/models.py:684)
-
-Em memória, o selo passou na cópia e falhou em `escala/models.py:685` com o mutante que restaura a tupla literal e o desempacotamento da c14. A guarda deu o mesmo resultado que o HEAD nos 44 casos sintéticos comparados. A suíte Django aguarda certificação do Code e do opus verificador [nao verificado]. [app/r.md:13](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:13)
-
-O relatório contém o mutante validado com `git apply --check`, o comando de CI e a mensagem de commit. O commit ficou pendente pela proibição no brief e pelo diretório Git fora das raízes graváveis. [app/r.md:17](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:17) · [app/r.md:63](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:63) [nao verificado]
-
-## 11/12 18:40 · sessao 1eb7780c5c7a · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
-
-A c17 restaura a quitação do Resolver quando a fila de perguntas prontas fica vazia. R2 fecha uma vez com total 1 e R4 fecha uma vez com total 2. Na validação avulsa comum, uma irmã pronta fica disponível para o lote. A colisão terminal D2 conserva a quitação com total 0. [validacao.py](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/chamados/services/validacao.py:915)
-
-**83 testes sem banco passaram.** O mutante `m5` fez R2 e R4 falharem com zero chamadas a `fechar`. O `m6` provocou uma chamada indevida na sonda com irmã pronta. Os dois patches e o comando Django estão no relato. [r.md](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:14) [nao verificado]
-
-A c17 está na cópia de trabalho, sem commit, conforme o veto do brief e os limites de escrita. A mensagem de commit está no fim do relato. Recorte Django, suíte inteira e Opus [nao verificado]. [r.md](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:18) [nao verificado]
-
-## 11/12 18:39 · sessao 0d41c14d1ff5 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-**C65 bloqueada no censo.** Registrei oito rotas com capturas fora da autorização. A entrega desta volta é o laudo, com as ocorrências por arquivo e linha e a mensagem de commit proposta. [app/r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-175059/app/r.md:1) [nao verificado]
-
-A sonda em memória confirmou que uma falha em `classificar_falta` pode virar aprovação no juiz de materialização. Também confirmou que o C6 pode devolver pergunta morta após falha desse juiz. [Sonda e referências](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-175059/app/r.md:94)
-
-A parada ocorreu antes da cura, dos testes novos e dos patches. RED, rollback e retry em ORM, corrida entre consumidores e morte dos mutantes ficam **[nao verificado]**. [Estado da entrega](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-175059/app/r.md:95) [nao verificado]
-
-## 11/12 18:37 · sessao df8b46c353c2 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-**Parei no bloqueio 1.** Em memória, o juiz por PK atribuiu os dois pares a 20/11 e 21/11. O trecho real do motor atribuiu ambos a 20/11. Como esse dia já determina quais períodos entram na competência e como são calculados, corrigir só a saída do DIFF deixaria a divergência na origem. [Juiz por PK](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/ponto/turnos.py:3233) · [Motor](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/ponto/motor_calculo_v2.py:2663)
-
-Entreguei o [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:1) com os quatro bloqueios pendentes, os sítios fora do censo e as asserções previstas para os mutantes. Foi o único arquivo alterado. Segui a proibição inicial de commit e deixei a mensagem proposta no relatório. [Registro da entrega](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:60) [nao verificado]
-
-Os 11 testes existentes passaram em memória. Suíte CI, correção do M39 e mutantes a3 ficaram pendentes. [Provas](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:29) [nao verificado]
-
-_12105 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12110 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
