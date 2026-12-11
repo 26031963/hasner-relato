@@ -1,7 +1,75 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 05:58** · publicado em **11/12/2026 05:57** (UTC-3)
+> Ultima resposta processada: **11/12/2026 06:04** · publicado em **11/12/2026 06:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 06:04 · sessao dac8e238f42c · PAR-PELO-TURNO · verificador · origem=Code
+
+RESUMO: bloqueia 4 | proximo: devolver a c48 ao construtor e repetir a verificacao | onde: app/ponto/motor_calculo_v2.py:3333
+
+**Bloqueios:** o bloco de valoração ainda tem mudanças além dos argumentos, o Partido ainda publica zero julgado em um caso sem vão, o motor e a ata ainda podem ler dois valores para a mesma pausa e os testes passaram a exigir valores sem lastro na regra. As duas figuras pedidas em B4 voltaram. A comparação abaixo usa o diff anexado para escopo e a regra escrita para conferir valores. [app/ponto/motor_calculo_v2.py:3333] [app/ponto/juiz_batida.py:361] [app/ponto/tests/test_par_pelo_turno_c32.py:329] [app/ponto/tests/test_par_pelo_turno_c44.py:261] [app/docs/LEIS.md:136] [nao verificado]
+
+Os 11 blobs da cópia conferem com os índices de origem de `x_diff.patch`. As referências à c48 usam as linhas do patch. A identidade Git de `65350cd2e`, o blob integral de `0cf69a849` e a comparação integral byte a byte ficam [nao verificado]. Entrego o `r.md` no chat, sob a restrição de somente leitura. Sonda, suíte, banco, logs e efeito em produção [nao verificado]. [x_diff.patch:1] [x_r_construtor.md:1]
+
+## 1. B1 — bloqueia. A soma da c47 saiu, mas o recorte ainda difere da merge-base
+
+No Partido, **60 devidos e dois gozos de 20** voltam de `[0,0,20]` para `[0,40,40]`. Isso verifica a retirada da soma da c47. No caso com **duas pausas declaradas de 30 e 60**, ambas com gozo de 20, a regra escrita da INTERVALO dá **10 + 40 = 50**. A c48 exige **70 + 70 = 140** no Partido, porque reaplica o total cadastrado de 90 a cada vão. Esse teste identifica a aritmética da c48. A valoração por pausa é da INTERVALO. [app/ponto/tests/test_par_pelo_turno_c44.py:79] [app/ponto/tests/test_par_pelo_turno_c44.py:240] [app/ponto/motor_calculo_v2.py:3352] [x_aval.txt:3] [x_aval.txt:8] [nao verificado]
+
+Linhas divergentes no recorte fornecido de `app/ponto/motor_calculo_v2.py`:
+
+| c48 | `0cf69a849` | Diferença |
+|---|---|---|
+| `:2547–2571` | acréscimo após `:2517` | `_gozo_por_vao` e `_vaos_julgados` passam a indexar e selecionar por dia e duas pontas. O código antigo aceitava pontas do mesmo turno e usava `0.0` se não achasse o par em `intervalos_do_turno`. O novo exige chave no índice e também admite `vao_posicional`. Muda o conjunto de vãos que chega à valoração. |
+| `:2573–2595` | acréscimo após `:2517` | Entram o lote de cálculo, o dicionário de fechos, a restauração no `finally` e o fecho diferido de HE. A intra usa o dia julgado e o fecho lê o dia do recorte. |
+| `:3134`, `:3144–3145`, `:3152` | `:3058`, `:3068`, `:3075–3076` | No 12×36 entram o marcador, o comentário e a condição adicional de dia aberto. As duas linhas do mínimo viram uma guarda que chama `_intra_minima_do_par` e exige resposta diferente de `None`. No caso de D+1, a guarda muda **300/0 → 280/20** em trabalhado/desconto. |
+| `:3309–3316` | `:3231–3242` | Saem o mapa bruto de batidas e a ordenação anterior. Entram os imports de piso e fonte, o índice de gozos e o laço explícito sobre `resultado.periodos`. |
+| `:3324–3332` | `:3250–3262` | O agrupamento passa a incluir `periodos_ft`, exige duas pontas com dia julgado e seleciona os vãos do grupo. Sai o corte explícito de menos de dois períodos. |
+| `:3333–3344` | `:3262–3263` | Entram a leitura do cadastro, a soma para o piso, a condição `sem_vao`, o marcador e os alertas. O `continue` tem a mesma grafia e passa a responder a cadastro desconhecido. |
+| `:3345`, `:3352`, `:3364–3366` | `:3264–3279`, `:3286`, `:3250–3252` | A iteração pelo índice substitui o pareamento anterior. `:3352` é a troca de argumento para `dia_jornada`. As três linhas do acumulador semanal mudam de posição. |
+| `:3598`, `:3622–3623`, `:3625` | `:3514`, `:3538`, `:3540` | No Comercial entram o marcador e a guarda de `None`. A chamada do mínimo sai da subtração, que passa a ler `_minimo`. |
+
+A alimentação diária em `:2093–2146` também altera `_intra_minima` perante `0cf69a849:app/ponto/motor_calculo_v2.py:2059–2084`. O resto do corpo aritmético do Partido, `:3346–3351` e `:3353–3363`, aparece preservado no recorte. Igualdade dos trechos omitidos [nao verificado]. [app/ponto/motor_calculo_v2.py:2093] [app/ponto/motor_calculo_v2.py:3345] [0cf69a849:app/ponto/motor_calculo_v2.py:3280]
+
+## 2. B2 — bloqueia. O zero julgado saiu da figura com DNA fixo
+
+No **08:00–20:00** com DNA fixo sem pausa, ficam **720 trabalhados**, desconto zero, `intra_sem_veredito=True` e mapa de intra julgada vazio. O cadastro sustenta o desconto zero. Se ficar estabelecido que as 12 h foram corridas, o piso é **60 min**, sem exceção de CCT demonstrada no caso. [app/ponto/tests/test_par_pelo_turno_c44.py:86] [app/ponto/calculador/alimentacao.py:102] [app/docs/LEIS.md:71] [app/docs/LEIS.md:80] [app/escala/models.py:6]
+
+O contraexemplo é o mesmo par **08:00–20:00**, sem célula, com escala fixa e override do dia sem pausa. O leitor devolve **`0, 'dia sem pausa no cadastro'`**. Essa fonte fica fora de `sem_vao`, o laço fica vazio e o calculador volta a publicar **`{DIA: (0, 0)}`**. No caminho que recebe a pendência, o mesmo marcador também corta HE e promoção da dobra. Em dia com feriado elegível, a L-097 manda pagar pelo ciclo, observadas a consulta e a recusa escritas. O teste de B2 confere o mapa do calculador. Retenção nominal no TXT e preservação da lavra ficam [nao verificado]. [app/ponto/juiz_batida.py:153] [app/ponto/motor_calculo_v2.py:3335] [app/ponto/calculador/alimentacao.py:109] [app/ponto/calculador/regras.py:408] [app/ponto/calculador/regras.py:854] [app/docs/LEIS.md:115] [app/folha/export.py:1435] [nao verificado]
+
+## 3. B3 — bloqueia. O fallback específico de 135 saiu da chamada mensal
+
+DNA histórico sem modo nem janela agora dá `None` com fonte explícita. Sem célula e no controle com DNA livre, a chamada recebe o **dia julgado** e lê os **90 min** do override. O `__init__` ainda consulta o leitor sem dia, que pode usar `today()`. Os novos chamadores mensais do mínimo passam o dia julgado. A conversão de `datetime` por `.date()` continua disponível no mínimo. Também permanecem a precedência do mínimo de perfil e o uso do bruto quando o previsto é zero ou ausente, com contador. [app/ponto/motor_calculo_v2.py:979] [app/ponto/motor_calculo_v2.py:2093] [app/ponto/motor_calculo_v2.py:2126] [app/ponto/juiz_batida.py:143] [app/ponto/tests/test_par_pelo_turno_c44.py:209] [app/ponto/tests/test_par_pelo_turno_c44.py:224]
+
+A ata continua chamando `intervalo_cadastrado` **sem `cadastro_dna`**. Com pausa congelada **12:00–13:00**, template vivo **12:00–14:15** e apenas uma batida da pausa, a ata usa **135** no ramo de batida incompleta. A leitura introduzida no motor obtém **60** da janela congelada. A L-020 e o corte do miolo dão autoridade à célula. Compartilhar o nome da função deixa as duas fontes em uso. [app/ponto/juiz_batida.py:361] [app/ponto/juiz_batida.py:389] [app/ponto/motor_calculo_v2.py:2093] [app/docs/LEIS.md:71] [app/docs/CORTES.md:424] [x_lei_0120_r.md:10]
+
+## 4. B4 — figuras restauradas
+
+- **Partido 20/60:** voltaram as pontas, os períodos **120/220/300** e os saldos **`[0,40,0]`**. [app/ponto/tests/test_par_pelo_turno_c44.py:261]
+- **Contínuos:** voltaram dois blocos brutos de **300/300**, com 20 de pausa dentro do primeiro e vão de 20, e **`[0,0]`** nos dois motores. A figura adicional do primeiro bloco longo permanece, com **`[70,0]`**. [app/ponto/tests/test_par_pelo_turno_c44.py:338] [app/ponto/tests/test_par_pelo_turno_c44.py:353]
+
+## 5. Placar e testes — bloqueia pelos gabaritos [nao verificado]
+
+O relato dá **154/185** na c48, **150/181** na c47 e **139/171** na c45. Isso dá **31, 31 e 32** fora do verde. O relato atribui o vermelho adicional da c45 ao caso **60 devidos/59 batidos**. Identidade dos 31 por método e subcaso, identidade Git da c45 e ausência de regressões [nao verificado]. A própria relação inclui divergências de rubrica, como **HE noturna 0 ante 40** e **intra 40 ante 30** no Comercial, além de falhas de importação e dublês. [x_r_construtor.md:1] [app/ponto/tests/test_intra_tolerancia.py:34] [app/ponto/tests/test_ramo2b_c2l_red_motor.py:161] [app/ponto/tests/test_ramo2b_c2h_saida.py:257] [nao verificado]
+
+No patch fornecido, **zero arquivos ou métodos inteiros apagados e zero `skip` novos**. Há enfraquecimento do controle de compatibilidade do K1: o teste ORM troca a célula histórica `{'dna_versao': 1}` por uma célula com modo e janela declarados. Há também troca da resposta financeira: c30 **`746/0/60 → 746/0/90`** e c32 **`600/0/60 → 600/0/90`**. Para o pré-assinalado com 90 cadastrados e sem batida de pausa, o contrato escrito manda **descontar 90 e indenizar zero**. O aval reserva essa valoração à INTERVALO. Outro gabarito passa de **60 para 120** com dois vãos de 5 min e cadastro único de 60, sem declarar dois devidos. O stat acumulado, sozinho, deixa as deleções de voltas anteriores [nao verificado]. [app/ponto/tests/test_feriado_um_juiz_porta.py:425] [app/ponto/tests/test_par_pelo_turno_c30.py:81] [app/ponto/tests/test_par_pelo_turno_c32.py:328] [app/ponto/tests/test_par_pelo_turno_c38.py:131] [app/docs/BACKLOG.md:2863] [x_aval.txt:4] [x_stat.txt:49] [nao verificado]
+
+## 6. Fechados da c47
+
+- **K1:** com 60 devidamente declarados e 30 gozados, a conta continua **470 trabalhados, 30 de intra, 440 de dobra**. Com a fixture histórica anterior, se as duas pontas continuarem julgadas, a c48 marca a fonte pendente e `particionar_ft` barra a promoção da dobra. A nova fixture cobre o K1 declarado. Execução ORM com a fixture anterior e com a nova [nao verificado]. [app/docs/PROMPTS.md:3016] [app/ponto/tests/test_feriado_um_juiz_porta.py:17] [app/ponto/tests/test_feriado_um_juiz_porta.py:425] [app/ponto/calculador/regras.py:408]
+- **Pausa que cruza a base da HE:** seguem os **10 min** de pausa dentro da base. O saldo certificado no teste muda de **`[0,30]` para `[50,60]`**. As pontas e o recorte seguem no teste. A quantia da c47 deixou de ser o que ele exige. [148a4aea:app/ponto/tests/test_par_pelo_turno_c44.py:228] [app/ponto/tests/test_par_pelo_turno_c44.py:303]
+- **D+1, falta e DSR:** seguem, por leitura, o controle **280/20 contra 300/0**, com publicação em D, e o descarte do par sem dia com anomalia e controle de **11 h de falta e um DSR perdido**. Nas trocas de vínculo, o caso que precisa fechar é **540/0/540**, com o par **21/11 06:00–11:00** pertencendo ao dia 20 nas duas direções. Os números do laudo da INTERVALO são daquela árvore. Resultado da PAR c48 nesses testes [nao verificado]. [app/ponto/tests/test_par_pelo_turno_c39.py:69] [148a4aea:app/ponto/motor_calculo_v2.py:2804] [app/ponto/tests/test_par_pelo_turno_c32.py:135] [app/docs/CORTES.md:658] [app/ponto/tests/test_ramo2_heranca_vao.py:445]
+
+## 7. LEI-AKITA, C9 e export
+
+Zero `except` novos no patch. O `finally` restaura o estado dos fechos. Zero registro de juiz novo. A escolha de certas fontes para `sem_vao` e as duas respostas de cadastro dos itens 2 e 3 continuam sendo decisões divergentes. `PeriodoCalculo.c9` tem um escritor de produção na cópia, `periodo.c9 = par.c9`, preservado pelo delta. A guarda de **09/2026** e a porta `classificar_export` → `montar_linhas_export` ficam intactas. Os hunks de produção consultam ESCALA, VÍNCULO e célula, sem escrita nessas entidades. O caso nominal de `cadastro_zero` antes de `furo_espelho` fica [nao verificado]. [CLAUDE.md:11] [CLAUDE.md:26] [app/ponto/motor_calculo_v2.py:2584] [148a4aea:app/ponto/motor_calculo_v2.py:2895] [app/ponto/services/fechamento.py:39] [app/folha/views.py:187] [app/folha/views.py:237] [app/folha/export.py:1075] [x_diff.patch:1]
+
+## 8. REDs e mutantes
+
+Por leitura, **soma no Partido** e **soma nos contínuos** discriminam a volta da agregação da c47. Os casos **20/60** e **300/300** mordem a regressão pedida em B4. Os gabaritos **80/140** certificam a régua implementada, com a divergência do item 1. **Zero julgado** morde a pendência da figura com DNA fixo, deixando o override sem pausa descoberto. **Valor capturado** morde o fallback de 135 e o override de 90 no motor, deixando a divergência com a ata descoberta. As sete execuções RED, as 15 asserções reportadas e as quatro injeções ficam [nao verificado]. [app/ponto/tests/test_par_pelo_turno_c44.py:40] [app/ponto/tests/test_par_pelo_turno_c44.py:79] [app/ponto/tests/test_par_pelo_turno_c44.py:209] [app/ponto/tests/test_par_pelo_turno_c44.py:224] [app/ponto/tests/test_par_pelo_turno_c44.py:240] [app/ponto/tests/test_par_pelo_turno_c44.py:261] [app/ponto/tests/test_par_pelo_turno_c44.py:353]
+
+## 9. Veredito
+
+**Segurar a c48 e a liberação da INTERVALO.** Corrigir os quatro bloqueios e repetir o verificador. A liberação da INTERVALO exige verificador sem bloqueio e bateria L-114 verde. O DIFF sombra da comp. 11 nas empresas **2, 3 e 4** mede impacto por rubrica antes do Opus final. Esses portões ficam [nao verificado]. [x_aval.txt:1] [x_aval.txt:5] [x_aval.txt:13] [app/docs/LEIS.md:154] [nao verificado]
 
 ## 11/12 05:58 · sessao cabaa705d1c2 · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -552,14 +620,4 @@ O `r.md` foi entregue no chat em somente leitura. Das duas sondas, a primeira pa
 
 **Quem mais lê.** Fora dos testes editados, `test_motor_he_c9.py` intercepta `_fechar_periodo_comercial` e confere a HE antes do recálculo mensal. A assinatura da interceptação segue compatível por inspeção. Resultado [nao verificado]. [app/ponto/tests/test_motor_he_c9.py:178] [app/ponto/tests/test_motor_he_c9.py:226] [nao verificado]
 
-## 11/12 05:14 · sessao 55dbef6f4efc · - · - · origem=Ronald (tmux)
-
-**Bloqueio de dinheiro.** A c46 veta a indenização no Partido em folga trabalhada sempre que algum gozo foi reconhecido. Com 60 min devidos e 20 gozados, lança 0 em vez de 40. A regra da folga manda indenizar o suprimido. O K1 especifica um caso de feriado com 30 min de intra, ainda marcado `expectedFailure`, e a supressão afeta também a base da dobra. [x_diff.patch, c46 app/ponto/motor_calculo_v2.py:3360] [app/docs/PROMPTS.md:299] [app/docs/PROMPTS.md:3016] [app/ponto/tests/test_feriado_um_juiz_porta.py:388] [app/ponto/services/dia_pago.py:154]
-
-**Segundo defeito no mesmo cálculo.** Dois vãos publicados de 20 min com um único devido de 60 podem lançar 40 + 40. O código só concentra múltiplos vãos quando todos têm gozo zero. A c46 também retira as asserções de intra da matriz de duas pausas e do cenário com DNA sem pausa. [x_diff.patch, c46 app/ponto/motor_calculo_v2.py:3355] [x_diff.patch, c46 app/ponto/tests/test_par_pelo_turno_c44.py:127]
-
-**B1/B2.** As chamadas do piso e a chave do vão passam a usar `dia_julgado`. A medida recortada também substitui o intervalo cru no contraexemplo da pausa 14:50–15:20, dos quais só 10 min entram na base da HE. A medição do 12×36 ainda recebe `par.dia` na guarda de dia aberto, e a folga que governa a janela também usa o dia após a herança. [x_diff.patch, c46 app/ponto/motor_calculo_v2.py:2552] [x_diff.patch, c46 app/ponto/motor_calculo_v2.py:2597] [app/ponto/motor_calculo_v2.py:3144] [app/ponto/motor_calculo_v2.py:2837] [app/ponto/motor_calculo_v2.py:1738]
-
-**HE.** O fecho continua após a rubrica de intra e a mudança para a leitura da base gravada preserva a fonte da duração no cenário direto. O Comercial fecha agora por callback e tem espiões fora do patch. Cenários integrados de saldo positivo com C9 e execução dos selos externos [nao verificado]. [x_diff.patch, c46 app/ponto/motor_calculo_v2.py:2601] [app/ponto/motor_calculo_v2.py:287] [app/ponto/tests/test_motor_he_c9.py:178] [app/ponto/tests/test_motor_he_c9.py:226]
-
-_11721 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11722 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
