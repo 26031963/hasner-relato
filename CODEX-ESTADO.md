@@ -1,7 +1,13 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 08:57** · publicado em **11/12/2026 08:58** (UTC-3)
+> Ultima resposta processada: **11/12/2026 09:02** · publicado em **11/12/2026 09:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 09:02 · sessao b7f3450d73b3 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
+
+**RESUMO: achado.** A D3 depende de `competencia_ja_paga`, que está ausente do HEAD `d123f89c`. A guarda atual cobre o gravado, o TXT vigente e o holerite publicado. O juiz e o cadastro de pagamento externo pertencem à obra COMPETENCIA-PAGA-UM-JUIZ. [Busca no HEAD](/home/ronald/wt-codex-saida-noturna-no-dia-certo-080503/app/r.md:22) · [Ponto de consumo](/home/ronald/wt-codex-saida-noturna-no-dia-certo-080503/app/chamados/services/relavra_via.py:259) · [Obra dona](/home/ronald/wt-codex-saida-noturna-no-dia-certo-080503/app/docs/BACKLOG.md:2504)
+
+A instrução de parada foi aplicada. A única alteração foi o relatório `app/r.md`, com os labels do recorte e o próximo passo. Cura e fixture pendentes. Django, REDs e mutantes da c2 [nao verificado]. [app/r.md](/home/ronald/wt-codex-saida-noturna-no-dia-certo-080503/app/r.md:1)
 
 ## 11/12 08:57 · sessao 554d57ce04d9 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · verificador · origem=Code
 
@@ -531,12 +537,4 @@ A contraprova #1 deu RED na c38 antes da cura. A matriz executável já passava 
 
 Django e ORM reais, bateria L-114, certificação de Code e opus, DIFF sombra e efeito em produção ficam **[nao verificado]**. `app/r.md:48`
 
-## 11/12 08:12 · sessao bdeb2dedb5a0 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-**RESUMO: achado.** A cura exige o `!` do Ronald no ponto em que o motor classifica o par antes de separar `periodos` de `periodos_ft`. A c45 registra o caso, o RED reproduzível e os mutantes propostos em `app/r.md`. [app/r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/r.md:1) · [app/ponto/motor_calculo_v2.py:2732](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/ponto/motor_calculo_v2.py:2732)
-
-Com o vínculo 6x1 declarado para folgar no feriado e a célula prévia ainda em `trabalha=True`, a sonda reproduziu as três falhas. O diário manteve **4 h, 4 h** de horas normais em 09 e 10/11, ante **0 h, 4 h** após o primeiro cadastro e **0 h, 0 h** após o segundo. A mesma divergência barrou a conferência anterior ao POST de exclusão. [app/r.md:11](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/r.md:11)
-
-**79 testes sem banco passaram.** A integração parou na importação de `django.contrib`. O POST de exclusão, a volta das 4 h normais, os mutantes sobre a cura e a certificação pelo Code e pelo opus ficam [nao verificado]. [app/r.md:25](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/r.md:25) · [app/r.md:36](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/r.md:36) [nao verificado]
-
-_11797 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11798 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

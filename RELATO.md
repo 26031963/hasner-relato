@@ -1834,6 +1834,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 08:59 superado FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO inteira_c46/r.rc (08:49 rc=2): --motivo com sufixo c46 recusado; trocada por recorte_c46 Django (9 modulos)
 - 08:59 colhido ORACULO-E6-43-DEFEITOS recorte_c40/r.rc (08:57 rc=0): 19 testes OK (c33, c38, c39 com ORM) na arvore 3863c532; falta verif_c40 e mutantes ORM no banco
 - 08:59 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO recorte_c46/r.rc (08:59 rc=0): 126 testes OK com ORM nos 9 modulos tocados (arvore fd3d3ae2); construtor_c47 lancado na mesma wt com os 4 bloqueios do verif_c46
+- 09:00 colhido SAIDA-NOTURNA-NO-DIA-CERTO recorte_c1/r.rc (08:59 rc=1): 207 testes, 200 OK (vizinhos e sem_banco verdes); 7 ERROR IntegrityError pergunta_unica_por_marco no helper pergunta da fixture nova (test_saida_noturna_no_dia_certo.py:98); construtor_c2 lancado com os 6 bloqueios do verif_c1 + a fixture
+- 09:03 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c2/r.rc (09:02 rc=0): achado, onde app/chamados/services/relavra_via.py:259 -- competencia_ja_paga ausente do HEAD d123f89c, juiz da obra COMPETENCIA-PAGA-UM-JUIZ; so app/r.md mudou
+- 09:03 PUXA SAIDA-NOTURNA-NO-DIA-CERTO -> COMPETENCIA-PAGA-UM-JUIZ: guarda D3 da paga fora depende do juiz competencia_ja_paga (corte Ronald 15/11 10:2x); DESPACHO COMPETENCIA-PAGA-UM-JUIZ: ordem 0850 item 7 ainda vale + colisao com copias em voo + linhas atuais + brief fatia 1 -> Codex leitura (logs/COMPETENCIA-PAGA-UM-JUIZ/puxada_1112)
+- 09:03 DECISAO TECNICA (PARADA 5) SAIDA-NOTURNA-NO-DIA-CERTO: construtor_c3 lancado na mesma wt -- fixture + bloqueios 2-6 + trava de Empresa/guarda do gravado do bloqueio 1; consumo do juiz descrito, sem substituto; obra nao pousa sem COMPETENCIA-PAGA-UM-JUIZ
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7132,6 +7136,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 09:06:17 disjuntor (NEGOU B1)** -- agente ad91e4208f5930c57 -- Bash -- alvo sha1:b0b78b3b4b (130 car., na trilha privada)
+
+**11/12 09:04:31 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4a622f7f4e (275 car., na trilha privada)
 
 **11/12 08:48:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:70714dbed0 (479 car., na trilha privada)
 
