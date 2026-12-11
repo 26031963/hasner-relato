@@ -1824,6 +1824,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 08:40 colhido ORACULO-E6-43-DEFEITOS verif_contrato_0837/r.rc (08:40 rc=0) bloqueia 2 com acrescimos exatos (censo por ponto de uso na descoberta e contagem; 3 casos ORM com fixtures validas de TipoEscala); contrato v2 = decisao_0827 + acrescimos literais; DESPACHO ORACULO-c40: construtor -> Codex (wt 174316 sobre c39 6e31f7f35)
 - 08:41 colhido PAR-PELO-TURNO construtor_p2/r.rc (08:40 rc=0): 5/8 bloqueios do p1 com prova em memoria, 5/6/8 com prova pendente, 160/170 locais; commit 25a9cbc5d na wt 075322; DESPACHO PAR-verif_p2: verificador -> Codex (diff p1->p2 e base->p2); LACO confere na colheita contra verif_p1 (motor:2627, 8)
 - 08:46 C7-SMOKE-1112-0845 recebido: C7-TELA-ADMIN-ENCERRA NO AR COM EFEITO (prova: Fernando em prod 11/12 08:42, colab 1058, disputa #8649, #66135 RESOLVIDA e #66136 PENDENTE = esperado do logs/C7-TELA-ADMIN-ENCERRA/smoke_fernando.md); PAREI do topo RESPONDIDA; obra FEITA
+- 08:48 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c1/r.rc (08:46 rc=0): bloqueia 2 no relato (bateria Django nao rodou no Codex; passivo pago fora sem dry) -> commit d123f89c4 na wt-codex-saida-noturna-no-dia-certo-080503 (20 arquivos, padrao=juiz unico); verif_c1 (Codex verificador, 6 perguntas, inclui a guarda de competencia paga) e inteira_c1 (bin/suite.sh --dir) lancados
+- 08:50 colhido PAR-PELO-TURNO verif_p2/r.rc (08:48 rc=0): bloqueia 5 (2, 4 e 7 resolvidos; seguem 1, 3, 5, 6, 8), onde motor_calculo_v2.py:2748; LACO 0750 conferido: mesmo arquivo do verif_p1 (motor:2627) mas bloqueios cairam 8->5, nao dispara -> construtor_p3 lancado na wt-codex-par-pelo-turno-075322 (HEAD 25a9cbc5d)
+- 08:50 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c46/r.rc (08:48 rc=0): bloqueia 1 (POSTs reais com Django nao rodaram no Codex) -> commit fd3d3ae20 (15 arquivos, padrao=Transactional Outbox); verif_c46 e inteira_c46 lancados (inteira na fila da trava atras da inteira_c1)
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7122,6 +7125,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 08:48:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:70714dbed0 (479 car., na trilha privada)
 
 **11/12 08:40:51 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c827d88c99 (296 car., na trilha privada)
 
