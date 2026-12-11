@@ -1,7 +1,89 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **10/12/2026 21:16** · publicado em **10/12/2026 21:17** (UTC-3)
+> Ultima resposta processada: **10/12/2026 21:24** · publicado em **10/12/2026 21:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 10/12 21:24 · sessao 8bad374dba95 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: confirmar o corte efetivo dos quatro pares condicionais e a exportacao vigente dos cinco | onde: app/ponto/services/fechamento.py:1925
+
+**DIVERGE para liberar o item (2).** Os anexos identificam os cinco V3 do contrato, **2 B e 3 C**, e o código permite excluir todos da `GUARDA_COMPETENCIA`. A competência efetiva de quatro pares e a exportação vigente dos cinco seguem [nao verificado]. `x_aval.txt:2`, `x_x_confere_c40_x_r_c39.md:5–6`, `x_x_classifica_c38.md:18–19`, `app/ponto/services/fechamento.py:39–53,1866–1878`.
+
+### 1. Casos e competências
+
+`competencia_do_fato` usa a empresa do colaborador e devolve o mês e o ano do **fim da janela**. O corte efetivo vem de `dia_inicio_competencia`, limitado à faixa 2–28, com padrão 21. Usei novembro de 2026 na tabela como hipótese para as datas abreviadas da sonda. O ano de cada par e o respectivo cadastro de empresa estão [nao verificado]. `app/ponto/services/fechamento.py:1917–1927`, `app/ponto/services/dia_pago.py:748–765`, `app/ponto/janelas.py:22–63,72–75`, `x_x_classifica_c38.md:18–19`.
+
+| V3 do contrato | Competência pelo corte efetivo | Linha na guarda | Exportada |
+|---|---|---|---|
+| B · `col218 × 21/11` | `12/2026` com corte 2–21. `11/2026` com 22–28. Corte efetivo [nao verificado]. | Não | [nao verificado] |
+| B · `col218 × 30/11` | `12/2026` para qualquer corte admitido. | Não | [nao verificado] |
+| C · `col1031 × 27/11` | `12/2026` com corte 2–27. `11/2026` com 28. Corte efetivo [nao verificado]. | Não | [nao verificado] |
+| C · `col416 × 22/11` | `12/2026` com corte 2–22. `11/2026` com 23–28. Corte efetivo [nao verificado]. | Não | [nao verificado] |
+| C · `col788 × 24/11` | `12/2026` com corte 2–24. `11/2026` com 25–28. Corte efetivo [nao verificado]. | Não | [nao verificado] |
+
+Fontes da tabela em `x_x_classifica_c38.md:18–19`, `app/ponto/janelas.py:36–45,62–75` e `app/ponto/services/fechamento.py:39–53,1925–1927`. Com corte 21, os cinco caem em `12/2026`. A única linha da guarda é `09/2026`. Exportação é uma consulta por empresa e competência ao TXT vigente, inclusive para competências fora da guarda. `app/ponto/services/fechamento.py:1840–1846,1866–1878`, `app/folha/export.py:661–675,685–699`.
+
+### 2. B — CONFERE o uso do juiz existente
+
+O motor já guarda os turnos em `self._turnos_juiz_calc`. A lista `datas_saida_orfa` é uma projeção dos `data_turno` que o pareador já marcou com saída e entrada ausente. O espelho já publica essa lista no resumo. Em `:1247`, a guarda hoje só recebe `turno_aberto` dos períodos. Na V3, `_ContextoPontualidade` empresta o mesmo método, e o `_Resultado` que ele entrega só carrega `periodos`. `app/ponto/motor_calculo_v2.py:1247,2726–2729,2783`, `app/ponto/turnos.py:241–252,1527–1528`, `app/ponto/services/espelho.py:356–371`, `app/ponto/calculador/regras.py:112–123,274–294`.
+
+O encanamento mínimo que proponho é transportar **as datas** pelo resultado:
+
+- `app/ponto/motor_calculo_v2.py:310,1247,2783,3138–3139` — materializar `datas_saida_orfa(self._turnos_juiz_calc)` uma vez no `ResultadoMes`. Em `:1247`, incluir `dia in resultado.datas_saida_orfa` na condição de aberto. O ramo existente zera atraso e antecipada e preserva o trabalhado do trecho fechado. `app/ponto/motor_calculo_v2.py:1272–1285`.
+- `app/ponto/calculador/regras.py:177,280–294,682–691,959–962` — encaminhar o sinal até o `_Resultado` entregue à mesma guarda.
+- `app/ponto/calculador/alimentacao.py:602–641` e `app/ponto/calculador/periodo.py:428–470,812–817` — repassar o sinal do `ResultadoMes` pelos dois caminhos, `rubricas_por_dia` no fechamento e `reler` na bateria V3. O pareamento continua sendo o que o motor já executou. `app/ponto/services/fechamento.py:1476–1482`, `app/ponto/tests/test_o280_bateria_da_lei.py:4049–4059`, `app/ponto/motor_calculo_v2.py:2726–2729,2783`.
+
+### 3. C — CONFERE a fonte 5/10
+
+`REGUA_LEGAL` já fornece `tolerancia_marcacao_min = 5` e `tolerancia_dia_min = 10`, conforme o art. 58, § 1º, citado no corte. Em `app/ponto/motor_calculo_v2.py:2395–2399`, o vivo ainda descarta cada ponta de até 10 min. A cura deve manter os desvios brutos até o julgamento por dia, ler os dois campos existentes e aplicar o teto L-093 depois. Trocar o `10` por `5` em `:2395` ainda perderia os **3,9967 min** de `col788 × 24/11`, cujo total diário é **20,81 min** no anexo. `app/core/regua_cct.py:39–46`, `app/docs/CORTES.md:529`, `app/ponto/motor_calculo_v2.py:60,1194–1202,1332–1358,2359–2365,2395–2399`, `x_x_classifica_c38.md:19`.
+
+### 4. Divergência de alcance
+
+Os dois `!` localizam os defeitos. Uma edição restrita a essas duas linhas deixaria a V3 sem o sinal de B e C sem o julgamento diário. A bateria V3 ainda espera **zero para 7 min de atraso** no F9, sob a régua antiga. A correspondência desse teste com os cinco pares e o resultado pós-cura estão [nao verificado]. `x_aval.txt:2,5`, `app/ponto/calculador/regras.py:274–294`, `app/ponto/motor_calculo_v2.py:1194–1202,1247,1332–1358,2395–2399`, `app/ponto/tests/test_o280_bateria_da_lei.py:4086–4107`.
+
+## 10/12 21:24 · sessao 50e9118ff6ea · TOLERANCIA-SEM-LEITOR · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: devolver o item (4) ao chat | onde: app/ponto/motor_calculo_v2.py:2250
+
+**DIVERGE no item (4) do aval 2120.** A cópia ainda escolhe a régua por data civil quando falta o dia do juiz. A supressão isolada de `:2250` deixa outra via civil ativa e, quando `None` chega à régua CCT, produz uma falha em vez de uma pendência. `x_aval.txt:1–2` · `app/ponto/motor_calculo_v2.py:2247–2253,2360–2365` · `app/core/regua_cct.py:318–321,401–405`
+
+1. **Repasse de `_d_a`.** Em `:2801`, `_d_a` é a chave do período aberto. O laço pula `None` e só monta os pares a partir de turnos cujo `t.data_turno` coincide com a chave. Em `:2836`, a chamada ainda omite `dia_jornada=_d_a`, embora `calcular_periodo` já aceite o argumento. `app/ponto/motor_calculo_v2.py:2795–2806,2817–2836,3018,3501,3848–3849`
+
+2. **Mecanismo existente de “não sei”.** No motor, `PeriodoCalculo.alertas` já declara **“pontualidade não julgada”** no teto temporal para turno aberto ou par nulo. É um canal existente para explicar por que os minutos ficaram zerados. Para falta do dia especificamente, `Rubricas.nao_decide` já registra a causa e remove `horas_atraso` e `horas_saida_antecipada` em `do_dia`. O caminho de `aplicar_tolerancia` ainda não usa essa sinalização. Na célula, `CelulaDia.trabalha=None` indica dúvida sobre trabalho ou folga em uma data identificada. `app/ponto/motor_calculo_v2.py:212–213,248,1244–1257,2244–2253` · `app/ponto/calculador/regras.py:672–677,963–989` · `app/escala/models.py:1696–1699`
+
+3. **Todos os chamadores de `aplicar_tolerancia` na cópia.**
+
+   | Chamador | Cobertura pelo aval 2120 |
+   |---|---|
+   | `_julgar_pontualidade`, via Comercial e 12x36 com escala | **Diverge.** Em `:2361–2362`, a régua já é escolhida com `[0]` de `_dia_do_turno_do_par`, que cai na data civil quando falta a chave. A chamada de `:2466–2467` recebe só a régua pronta. Havendo pontas alinhadas, `:2462–2464` julga com essa mesma régua sem passar por `aplicar_tolerancia`. Os dois chamadores também omitem `dia_jornada` ao entrar em `_julgar_pontualidade`. `app/ponto/motor_calculo_v2.py:1038–1040,2255,2360–2365,2461–2467,3601,3848–3859` |
+   | Zona 5 de `MotorTurnoPartido`, herdada pelo Partido Noturno | **Coberto quando o dia vem do juiz. Diverge quando vem do fallback.** Passa `dia_jornada=dia` e a régua pronta, mas o mapa publicado que alimenta os dois ainda pode receber a data civil da entrada e propagar o dia anterior por herança. `app/ponto/motor_calculo_v2.py:2661–2689,2740–2742,3009,3238–3249,3316–3324,3364–3374,3862–3869` |
+   | `pontualidade_do_dia`, via `do_dia` e `pontualidade_no_dia` | **Coberto com dia julgado.** O método emprestado recebe `dia_jornada=dia`. Sem `dia=`, `do_dia` já usa `Rubricas.nao_decide`. O fluxo mensal de `pontualidade_no_dia` exclui períodos sem chave e incrementa `Censo.sem_dia`. Nos dois fluxos, a procedência do dia preenchido depende do mapa do motor, que ainda admite fallback civil. `app/ponto/calculador/regras.py:114,276–279,963–983` · `app/ponto/calculador/alimentacao.py:275–280,627–633` · `app/ponto/calculador/periodo.py:464–467,592–613,808–813` · `app/ponto/motor_calculo_v2.py:2661,2742,3009` |
+   | Duas chamadas diretas dos testes L-084 | **Cobertas.** Ambas alimentam `_dia_turno_juiz_calc` com o dia da entrada. `app/ponto/tests/test_l084_acusa_com_dia.py:22–39` |
+   | Espião do teste avulso de 12x36 | **Diverge.** Repassa os argumentos do ramo sem dia julgado e o teste exige 40 minutos de atraso. `app/ponto/tests/test_12x36_atraso_pela_autoridade.py:41–58` · `app/ponto/motor_calculo_v2.py:2360–2362,2466–2467` |
+
+   **CCT após retirar apenas `:2250`.** Com referência, sem dia e sem régua pronta, passar `None` a `tolerancia_no_motor` faz `regua_para` levantar `TypeError` no regime CCT. O fechamento registra a falha e pula o colaborador, ou levanta `RuntimeError` encadeado com `propagar_falha=True`. Nos demais regimes, `REGUA_LEGAL` ainda permite julgar. Uma régua já fornecida pula a busca do dia e também pode produzir desconto. **Todos esses caminhos divergem quando falta dia julgado.** `app/ponto/motor_calculo_v2.py:2244–2253` · `app/ponto/tolerancia.py:24–30` · `app/core/regua_cct.py:318–321,401–411` · `app/ponto/services/fechamento.py:1529–1537`
+
+4. **Outras contradições no vivo.** `_julgar_pontualidade` usa `e.date()` para buscar os marcos e ancora os previstos de entrada e saída em datas civis, mesmo quando a seleção da régua encontra um dia julgado. A busca de tolerância auditada passa por `tolerancia_no_motor`, sem chamada a `get_default()` nesse caminho. `app/ponto/motor_calculo_v2.py:2247–2250,2291–2298,2334–2337,2360–2365,2440–2459` · `app/ponto/tolerancia.py:24–30` · `app/core/regua_cct.py:401–411`
+
+Ocorrência, impacto e visibilidade da pendência em produção [nao verificado].
+
+## 10/12 21:24 · sessao b803293aabe4 · PAR-PELO-TURNO · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: voltar ao chat para alinhar a indenização do RED7 com a flag do cadastro | onde: app/ponto/motor_calculo_v2.py:933
+
+**DIVERGE no item 1 do aval 2120, na aplicação da flag de indenização.** A troca da fonte do lastro e o escritor único de C9 cabem no código existente. A flag já chega na resposta de `periodos_do_dia`, mas o motor usa dessa resposta as janelas de pausa. A fixture do RED7 tem flag `False`, para a qual a L-031 prevê zero de indenização. `app/ponto/juiz_batida.py:405–411` · `app/ponto/motor_calculo_v2.py:745–777,933–938` · `app/ponto/tests/test_ramo2b_turno_que_cruza.py:185–190` · `app/escala/models.py:108` · `app/docs/LEIS.md:79`
+
+1. **Lastro do piso.** Cabe chamar `intervalo_cadastrado(self.escala, dia=dia_jornada)` em `Motor12x36.calcular_periodo`. O mensal já passa `dia_jornada`. Em `:3062–3082`, os minutos retornados substituem o predicado que compara a duração com `get_default()`. Valor positivo dá lastro, inclusive os 60 min do padrão. Se o valor do dia também reger o montante, precisa chegar à `_intra_minima` existente, que hoje usa o valor lido no `__init__` sem dia. O leitor recebe o dia, mas só soma a lista diária quando ela tem mais de uma pausa. Com uma só, consulta a janela geral e depois a duração. `app/ponto/motor_calculo_v2.py:942–956,2070–2096,2721–2725,3062–3087` · `app/ponto/juiz_batida.py:109–153` · `app/escala/models.py:110`
+
+2. **RED7.** Pela troca isolada do lastro, o esperado passa de **0 para 60 min** de indenização no padrão, com **90 min** no subcaso de duração 90. O outro teste, `test_RED7_a_cauda_chega_ao_DiaPago`, também exige zero na mesma fixture. A lavra soma os minutos dos períodos divididos por 60, então a expectativa correspondente seria **1,0 h**. Esses valores são deduzidos do código. Execução dos testes [nao verificado]. `app/ponto/juiz_batida.py:150–153` · `app/escala/models.py:110` · `app/ponto/motor_calculo_v2.py:3082–3099` · `app/ponto/tests/test_ramo2b_turno_que_cruza.py:267–275,301–313` · `app/ponto/services/dia_pago.py:197–210`
+
+3. **Escala indenizável.** O cadastro é `TipoEscala.intervalo_indenizavel`. O leitor de minutos que o motor já usa é `intervalo_cadastrado`. O leitor existente da flag é `periodos_do_dia`, em `resp['intervalo']['indenizavel']`. Dá para reaproveitar essa resposta sem criar juiz. Para a flag decidir a indenização, é preciso levá-la ao ramo de cálculo. O selo E3 ainda veta a leitura direta no motor, e o teste funcional exige que alternar a flag produza o mesmo mínimo. `app/escala/models.py:108–110` · `app/ponto/motor_calculo_v2.py:669,745–777,933–943,3057–3099` · `app/ponto/juiz_batida.py:109–153,405–411` · `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:156–179` · `app/ponto/tests/test_e3_completa_o_marco_manda.py:179–192`
+
+4. **C9.** O motor pode ficar como escritor único. Em `:2721–2725`, lê o C9 do par e carimba o período antes de encaminhá-lo a `periodos` ou `periodos_ft`. O fechamento hoje chama `publicar_c9_nos_periodos`, que escreve de novo. O fechamento pode compor os períodos já carimbados e os consumidores podem seguir lendo `ler_c9(periodo)`, com o `None` já existente no campo. O auxiliar do teste de C9 também chama o publicador e deve passar a verificar o resultado direto do motor. `app/ponto/motor_calculo_v2.py:212,2633–2636,2721–2725,2758–2760` · `app/ponto/services/fechamento.py:413–440` · `app/ponto/turnos.py:214–221,244–257` · `app/ponto/tests/test_motor_he_c9.py:39–47`
+
+5. **DIFF na sombra.** `bin/sombra.sh --cobre INI FIM` lê o carimbo e retorna sucesso se a sombra cobre a janela pedida. `bin/simular_folha.sh par` tira as duas fotos sob a mesma trava. Cada foto exige `--cobre-competencia`, que resolve as datas e chama a mesma função `cobre`. Cobertura efetiva, DIFF da c30, efeito em competência guardada e caso DP de 07/12 [nao verificado]. `bin/sombra.sh:219–233,596–607` · `app/core/sombra_cobertura.py:32–49` · `bin/simular_folha.sh:67–77,91–101`
+
+6. **Contradição a resolver.** O RED7 cria a escala com `intervalo_indenizavel=False` pelo padrão do campo, inclusive no subcaso que altera só a duração para 90. Assim, **60/90 min** é a expectativa pela troca isolada do lastro, enquanto **0 min** é o resultado exigido pela L-031 se a flag dessa mesma fixture governar a indenização. A mudança do lastro resolve a distinção entre duração padrão e cadastrada levantada no 2110. A expectativa final do RED7 precisa explicitar se a fixture passa a declarar uma escala indenizável ou se o teste continua representando uma escala pré-assinalada. `app/ponto/tests/test_ramo2b_turno_que_cruza.py:185–190,267–275,301–313` · `app/escala/models.py:108–110` · `app/docs/LEIS.md:79–80` · `app/ponto/motor_calculo_v2.py:3062–3099`
 
 ## 10/12 21:16 · sessao d4e74bfb462e · CLAUDE-MD-LINHA-SUMIDA-1012 · leitura · origem=Code
 
@@ -509,71 +591,4 @@ O censo encontrou essas duas atribuições ao campo. `PeriodoCalculo` declara `N
 
 **Veredito: DIVERGE nos itens 1 e 3.** Volta ao chat sem executar a obra, conforme `x_aval.txt:1`.
 
-## 10/12 19:56 · sessao 62dd558069c8 · PAR-PELO-TURNO · construtor · origem=Code
-
-A c29 foi portada. No censo de leitores, `dia_do_turno_da_batida` foi a única função em que os lados divergiram. Ela preserva o corpo executável do main, devolve o dia julgado pela PK e mantém a lista de turnos em `[d−1,d+1]`. O transporte não introduziu escritores persistentes. [ponto/turnos.py:3117](ponto/turnos.py:3117) [ponto/turnos.py:250](ponto/turnos.py:250)
-
-O RED passou com a entrada às 22:00 e a saída às 00:30. O mutante trocou a janela da lista por `[d,d]`. O dia julgado continuou correto, mas a busca pela PK da saída deixou de encontrar o turno da véspera e o teste falhou nessa asserção. [ponto/turnos.py:3138](ponto/turnos.py:3138) [ponto/tests/test_juiz_unico_eventos.py:215](ponto/tests/test_juiz_unico_eventos.py:215)
-
-A catraca mediu **54 derivações, B1=51, 9 pareadores e 103 ocorrências de derivação** na árvore combinada. Os 43 testes da catraca passaram pelo roteiro em memória. [core/tests/test_medida_turno_do_par.py:30](core/tests/test_medida_turno_do_par.py:30) [core/tests/test_medida_turno_do_par.py:45](core/tests/test_medida_turno_do_par.py:45)
-
-`py_compile` passou em memória nos três arquivos. A execução pelo wrapper ficou [nao verificado], pois ele usa Docker. O `ruff` ficou [nao verificado] porque o executável estava indisponível. Na execução adicional do módulo do juiz, 46 testes passaram e um parou na importação de `django.db`. [bin/suite.sh:890](../bin/suite.sh:890) [ponto/tests/test_juiz_unico_eventos.py:481](ponto/tests/test_juiz_unico_eventos.py:481)
-
-RESUMO: c29 portado=sim red=ponto/tests/test_juiz_unico_eventos.py:215 catraca=54/51 contradicoes=1
-
-## 10/12 19:56 · sessao 52f4cf75a002 · INVENTARIO-PELA-REGRA · sonda · origem=Code
-
-Execução de `sonda_item21.py` [nao verificado]. Contagens fornecidas em DADO RASPADO, registros 1–27.
-
-| empresa | criterio | n_cpfs |
-|---:|---|---:|
-| 2 | empresa_vigencia_destino | 1 |
-| 2 | empresa_vigencia_origem | 2 |
-| 2 | posto_vigencia_destino | 20 |
-| 2 | posto_vigencia_origem | 21 |
-| 2 | empresa_historico_destino | 0 |
-| 2 | empresa_historico_origem | 0 |
-| 2 | posto_historico_destino | 27 |
-| 2 | posto_historico_origem | 30 |
-| 2 | UNIVERSO | 464 |
-| 3 | empresa_vigencia_destino | 2 |
-| 3 | empresa_vigencia_origem | 0 |
-| 3 | posto_vigencia_destino | 7 |
-| 3 | posto_vigencia_origem | 6 |
-| 3 | empresa_historico_destino | 0 |
-| 3 | empresa_historico_origem | 0 |
-| 3 | posto_historico_destino | 10 |
-| 3 | posto_historico_origem | 5 |
-| 3 | UNIVERSO | 107 |
-| 4 | empresa_vigencia_destino | 1 |
-| 4 | empresa_vigencia_origem | 1 |
-| 4 | posto_vigencia_destino | 1 |
-| 4 | posto_vigencia_origem | 1 |
-| 4 | empresa_historico_destino | 0 |
-| 4 | empresa_historico_origem | 0 |
-| 4 | posto_historico_destino | 2 |
-| 4 | posto_historico_origem | 3 |
-| 4 | UNIVERSO | 21 |
-
-RESUMO: item21 empresa2=[nao verificado] empresa3=[nao verificado] empresa4=[nao verificado] total_cpfs=[nao verificado] criterios=empresa_vigencia_destino,empresa_vigencia_origem,posto_vigencia_destino,posto_vigencia_origem,empresa_historico_destino,empresa_historico_origem,posto_historico_destino,posto_historico_origem,UNIVERSO
-
-## 10/12 19:55 · sessao 978c7cb077a7 · CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA · leitura · origem=Code
-
-**O aval diverge da cópia em 4 pontos.** A recusa por MAO UNICA só existe para `verificador` na cadeia. O primeiro lançador passa sem classificação de tipo, e o rótulo dos demais passos não garante que o comando seja de leitura. [bin/acorda.py:85](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:85) · [bin/acorda.py:93](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:93) · [bin/acorda.py:195](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:195)
-
-**Onde decide e registra.** `Acorda._a_lancar` lê os `PROXIMO.md` armados, chama `_passo` e filtra lançamentos já registrados e reservas recentes. `_passo` procura a primeira etapa sem `r.rc`, exige recibo anterior zero e lançador regular canônico. Nas etapas de `- cadeia`, exige também `LANCADO` do lançador anterior e `_mecanico` verdadeiro. `vai_consumir` exige plano publicado há menos de 180 s. `_passagem` respeita a pausa, consulta o portão de vaga e `/health/`, grava `SHA_PLANO` e `RESERVADO`, e grava `LANCADO` após receber o PID do executor, antes de existir veredito do passo. O código prevê `--uma-vez` e descreve um cron de minuto. [bin/rc_sem_colher.py:146](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/rc_sem_colher.py:146) · [bin/rc_sem_colher.py:319](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/rc_sem_colher.py:319) · [bin/rc_sem_colher.py:375](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/rc_sem_colher.py:375) · [bin/acorda.py:93](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:93) · [bin/acorda.py:174](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:174) · [bin/acorda.py:215](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:215) · [bin/acorda.py:248](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:248) · [bin/disjuntor.py:3366](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/disjuntor.py:3366)
-
-**As 4 divergências**
-
-1. **RED, mutantes e inteira já passam em MAO UNICA.** `_mecanico` aceita os tipos `red`, `mutantes` e `inteira` sem consultar o diff. Só `verificador` chama `mao_unica.mao_unica` sobre `git diff --name-status HEAD...<sha>` e exige MAO DUPLA. Diff ilegível entra como MAO UNICA. [bin/acorda.py:85](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:85) · [bin/mao_unica.py:220](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/mao_unica.py:220) · [bin/mao_unica.py:240](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/mao_unica.py:240)
-2. **Leitura de triagem não é um tipo aceito.** A cadeia para em `triagem`, assim como em `construtor`, `opus`, `pouso`, `deploy`, `apply`, `export`, `!` e qualquer tipo desconhecido. A porta `--encadeia` exige RED na cabeça e só aceita `mutantes`, `inteira` e `verificador` depois. O comando existente `disjuntor.py --triagem` registra veredito em `logs/codex/triagem.log` e atualiza o estado. [bin/acorda.py:85](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:85) · [bin/codex_pergunta.sh:576](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/codex_pergunta.sh:576) · [bin/disjuntor.py:1591](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/disjuntor.py:1591) · [bin/disjuntor.py:4247](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/disjuntor.py:4247)
-3. **A parada por tipo só vale depois do primeiro `- lanca`.** O primeiro campo contém um caminho sem tipo, e a condição `if i` deixa a cabeça fora de `_mecanico`. Na publicação por `--encadeia`, a porta põe o RED nessa posição. No leitor geral, um plano armado pode apontar a cabeça para outro lançador. [bin/acorda.py:64](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:64) · [bin/acorda.py:93](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:93) · [bin/codex_pergunta.sh:590](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/codex_pergunta.sh:590)
-4. **Um passo aceito pode escrever em produção.** A ACORDA entrega `lanca.sh` ao Bash sem validar o comando. Um verificador que use `--sonda` pelo envelope padrão chega ao PostgreSQL de produção antes de o Codex entrar no sandbox de leitura. O envelope executa `ALTER ROLE`, `GRANT` e `ALTER DEFAULT PRIVILEGES`. A suíte canônica pre-opus segue a rota de teste, mas o token `inteira` não obriga o lançador a usar essa rota. Se o shell chamar `deploy.sh`, o deploy pode aplicar migrações e recarregar os serviços. [bin/acorda.py:195](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:195) · [bin/codex_pergunta.sh:872](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/codex_pergunta.sh:872) · [bin/codex_pergunta.sh:1087](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/codex_pergunta.sh:1087) · [bin/sonda_leitura.sh:93](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/sonda_leitura.sh:93) · [bin/sonda_leitura.sh:140](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/sonda_leitura.sh:140) · [bin/sonda_leitura.sh:157](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/sonda_leitura.sh:157) · [bin/suite.sh:821](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/suite.sh:821) · [bin/deploy.sh:297](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/deploy.sh:297) · [bin/deploy.sh:341](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/deploy.sh:341)
-
-**Sítio e construtor.** A cura cabe com `bin/mao_unica.py` como juiz único. O corte é em `_passo`, na seleção compartilhada com `rc_sem_colher`, para aplicar a regra também à cabeça e exigir um comando de execução compatível com o tipo. `_mecanico` já é o ponto de consulta ao juiz do diff. `bin/acorda.py` fica fora da JUIZ-FECHADA e, isolado, é Codex. O selo existente `bin/tests/test_acorda.sh` está dentro porque nomeia `codex_vagas.conf` e `codex_pergunta.sh`. A porta `--encadeia` também está dentro. Para a fatia completa, incluindo o selo e a leitura de triagem pela porta, **opus**. [bin/acorda.py:85](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:85) · [bin/acorda.py:93](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/acorda.py:93) · [bin/rc_sem_colher.py:336](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/rc_sem_colher.py:336) · [bin/codex_pergunta.sh:297](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/codex_pergunta.sh:297) · [bin/tests/test_acorda.sh:60](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/bin/tests/test_acorda.sh:60) · [CLAUDE.md:239](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/CLAUDE.md:239)
-
-**Limite do dado.** O cron instalado, os planos e lançadores armados de fato, os `LANCADO` reais, qualquer escrita em competência e qualquer queda de suíte durante o comboio ficam **[nao verificado]**. [nao verificado]
-
-RESUMO: verif_aval_1953 DIVERGE 4 divergencias sitio=bin/acorda.py:_passo constroi=opus
-
-_11494 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11497 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
