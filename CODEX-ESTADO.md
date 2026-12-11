@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 20:37** · publicado em **11/12/2026 20:36** (UTC-3)
+> Ultima resposta processada: **11/12/2026 20:43** · publicado em **11/12/2026 20:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 20:43 · sessao 2b79bc489df4 · - · - · origem=Ronald (tmux)
+
+- **COL30** — A porta atual e a linha do TXT são consultáveis separadamente. `RetratoFolha` guarda uma foto substituível por empresa e competência. A exportação grava o conteúdo e os totais agregados. A obrigação de inclusão na entrega histórica segue [nao verificado]. `app/folha/export.py:819`, `app/folha/models.py:315`, `app/folha/models.py:343`, `app/folha/views.py:255`.
+- **COL369** — O corte vigente mantém o vínculo 1313 e deixa o 1296 inativo. A inconsistência entre trabalhadas e realizadas é verificável por dia, mas esses campos não viram rubrica direta. A 0243 é mensal no TXT. A atribuição de seu delta a dias específicos requer trilha de produção [nao verificado]. `app/docs/PROMPTS.md:324`, `app/ponto/models.py:328`, `app/folha/export.py:233`, `app/folha/export.py:453`.
+- **O147** — O cotejo direto usa os três PKs do BACKLOG, o devido em memória e a linha 8069 montada pela porta. A 8069 é desconto de atraso mais antecipada. A diferença `exportado - devido` positiva indica desconto excedente em quantidade. `app/docs/BACKLOG.md:1585`, `app/ponto/services/fechamento.py:647`, `app/folha/export.py:400`, `app/folha/export.py:463`, `app/folha/export.py:795`.
+- **O294** — A emp4 e as rubricas 0270/0243 são o escopo. O leitor existente identifica delta de valor e mudança de porta. A unidade da rubrica no arquivo depende de cadastro externo à linha. A autoria do movimento da 09 segue [nao verificado]. `app/docs/BACKLOG.md:1765`, `app/folha/services/vigia_txt.py:130`, `app/folha/export.py:241`.
+- **RETIFICAÇÃO** — O juiz `InsumosDoDono.dono(data)` classifica o dia. O cotejo diário de `DiaPago` motor/oráculo dá a triagem, sujeita à cobertura das duas lavras. Transportar um delta mensal da 8069 para os oito dias históricos exige a lista e a prova de composição da entrega [nao verificado]. `app/ponto/management/commands/e6_oraculo.py:182`, `app/ponto/models.py:306`, `app/docs/RELATO-ARQUIVO.md:51524`, `app/docs/RELATO-ARQUIVO.md:51539`.
+- A cópia registra a 10 paga à mão, com zero `ExportacaoDominio` em 25/11. Estado em 11/12 e eventual divergência no pagamento manual seguem [nao verificado]. `app/ponto/services/fechamento.py:46`.
+
+## 11/12 20:43 · sessao a1ecf380168b · - · - · origem=Ronald (tmux)
+
+- CARIMBO. O recorte de ESTRUTURA usa `veredito_em` anterior ou nulo. O juiz de vitalidade e o filtro da porta de desfazer distinguem os casos que o julgamento já cobre. A disputa fechada segue para o admin. O campo do carimbo não tem rubrica. `app/docs/BACKLOG.md:1802`, `app/chamados/services/relavra_via.py:171`, `app/chamados/services/fabrica_da_celula.py:191`.
+- JUIZ-DE-DONO-DO-DIA. O resíduo são os dias com pergunta viva e sem dono na lista. Para a classificação, use `InsumosDoDono.dono`; o corte atribui ao sistema só ESTRUTURA. A classificação não tem rubrica. `app/escala/services/cadastro_realidade.py:1245`, `app/ponto/management/commands/e6_oraculo.py:182`, `app/docs/CORTES.md:623`, `app/docs/RELATO.md:5728`.
+- O179. O pareador fornece minutos por dia e o juiz fornece dono. `pago_do_dia` inclui folga trabalhada e folga-feriado. O total de horas trabalhadas não é uma rubrica direta. Nexo com diferença mensal exportada [nao verificado]. `app/docs/BACKLOG.md:1618`, `app/ponto/turnos.py:757`, `app/ponto/services/dia_pago.py:913`, `app/folha/export.py:453`.
+- O54. A triagem da porta e o juiz de dono permitem localizar candidatos. O RELATO identifica explicitamente dois pares de E3 em novembro. A identidade causal dos candidatos t1 [nao verificado]. O leiaute só fornece datas por rubrica no bloco de falta, o que limita a atribuição dos deltas mensais. `app/folha/porta_export.py:26`, `app/docs/BACKLOG.md:1508`, `app/docs/RELATO.md:696`, `app/folha/services/vigia_txt.py:53`.
+- A seleção real é `competencia_entregue(..., registro=True, exportacoes=anotar_vigencia(regs))` e o motivo de integridade vem de `q2_conteudo_x_prova`. Se K6 não aponta um TXT entregue, a versão revogada pode ser listada como evidência histórica. `app/folha/export.py:685`, `app/folha/services/vigia_txt.py:207`, `app/folha/services/vigia_txt.py:287`.
+
+## 11/12 20:40 · sessao 3d2cad928447 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
+
+Implementei a c21 na cópia. A antecipação compartilha as guardas de dedup e `DATA_EM_DISPUTA` com os escritores, a cauda mantém a disputa aberta enquanto houver pergunta pronta, o beco relê a colisão sob trava e o O317 devolve a validação pelo escritor existente. [materializacao.py](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/chamados/services/materializacao.py:2409) · [becos.py](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/chamados/services/becos.py:67) · [passivo_validado.py](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/chamados/services/passivo_validado.py:626)
+
+**119 testes em memória passaram.** Os 28 mutantes falharam nas asserções dirigidas e seus patches passaram em `git apply --check`. Um ensaio adicional do E4B reproduziu um erro de fixture já presente na c19, em arquivo fora do censo. [RED-CERTO](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:11) · [Mutantes](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:57) [nao verificado]
+
+O recorte Django, a suíte inteira e o Opus ficam **[nao verificado]**. O commit ficou pendente porque os metadados Git estão fora das raízes graváveis. O comando CI e a mensagem de commit estão no relato. [Recorte CI](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:34) · [Mensagem de commit](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:629) [nao verificado]
 
 ## 11/12 20:37 · sessao 58b73f0583c9 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
 
@@ -534,20 +559,4 @@ No C20, executei a identidade de lavra em memória e confirmei que o mesmo insta
 
 Em uma sobreposição em memória do teste de cadastro, os 47 testes passaram após completar os dublês de estado, alias e publicação. Nenhum arquivo foi editado nesta exploração. `app/ponto/tests/test_cadastro_futuro_sem_banco.py:143` · `app/ponto/tests/test_cadastro_futuro_sem_banco.py:269` · `app/ponto/tests/test_cadastro_futuro_sem_banco.py:472`
 
-## 11/12 20:20 · sessao 549755052a51 · INVENTARIO-PELA-REGRA · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: confrontar a rubrica 8069 dos três alvos com os TXTs vigentes de 10 e 11 | onde: app/folha/export.py:463
-O147	3	3	3	0	nao-medido	OBRA	app/docs/BACKLOG.md:1585 identifica a O147. saida_raspada.txt:3–12 mostra os mesmos três alvos nos dois meses, com horas devidas pelo motor para um em 10 e dois em 11, e imprime dias=0 em ambos. Divergência no exportado [nao verificado]. Vale o ramo «senão OBRA» do pedido, pois falta confirmar a condição de saída simples (CLAUDE.md:222–223).
-
-## 11/12 20:20 · sessao a335e0c0e938 · PAR-PELO-TURNO · construtor · origem=Code
-
-**Bloqueia 1.** A p18 lê `intervalo_indenizavel` por `getattr` em `MotorBase._publicar_intervalo`. A sonda da AST encontrou zero leituras por atributo e um único literal, que a asserção preservada do E3 rejeita. Para liberar a volta, sai o `getattr` e entra a leitura direta do atributo nesse único ponto. [motor_calculo_v2.py:2126](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/motor_calculo_v2.py:2126) · [test_e3_metade_intervalo_cadastrado.py:176](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:176)
-
-Parei antes de editar o selo ou criar o patch. O laudo descreve o mutante que torna a indenização incondicional e o RED esperado no teste da p18, que exige zero com a flag falsa. A execução do mutante e da suíte ficou [nao verificado]. [r.md:15](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:15) · [test_par_pelo_turno_p18.py:37](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/tests/test_par_pelo_turno_p18.py:37) [nao verificado]
-
-## 11/12 20:19 · sessao ea2448bdf9c7 · INVENTARIO-PELA-REGRA · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: avaliar as perguntas 1 e 3 | onde: CLAUDE.md:222
-LOTE-1-PENDENTES	27	30	51	330 (subtotal)	nao-medido	OBRA	CLAUDE.md:222 aplica o corte. Na saída fornecida, 6 IDs TXT_incomparavel aparecem nas duas competências, dando 27 + 30 − 6 = 51 distintos. As três classes somam 157 dias em 10 e 173 em 11. Total de dias do lote, cabeçalho do script e dinheiro exportado nos TXT incomparáveis [nao verificado].
-
-_12186 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12189 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
