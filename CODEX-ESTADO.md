@@ -1,7 +1,146 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 05:37** · publicado em **11/12/2026 05:38** (UTC-3)
+> Ultima resposta processada: **11/12/2026 05:44** · publicado em **11/12/2026 05:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 05:44 · sessao 4e766275bc60 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | proximo: preservar o EIO da escrita quando o fechamento do arquivo também falhar | onde: app/ponto/management/commands/recalcular_fechamento.py:155
+
+Os dois arquivos da cópia conferem com os blobs de entrada da c38 (`a6b229143` e `a95b897f7`). Reconstruí os hunks em memória e conferi os blobs de saída da c39 (`57fae37de` e `7c298fdf1`). As linhas abaixo se referem à c39 reconstruída. O commit `19fa3cdac`, seu corpo gravado e a execução da catraca Git ficam [nao verificado]. Entrego o laudo aqui sob a regra de somente leitura. `x_diff.patch` · `app/ponto/management/commands/recalcular_fechamento.py:148` · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:860`
+
+### 1. EIO nos dois publicadores [nao verificado]
+
+Os quatro casos isolados do bloqueio c38 fecham por leitura. Callback e reconciliação chamam `_preparar_provas_ausentes` antes de promover ou descartar arquivos do ato. O `except` acrescenta a nota com o `.pendente` quando `filename is None`, e o `raise` relança o objeto recebido. `app/ponto/management/commands/recalcular_fechamento.py:148–161,275–282,403–406`
+
+| Falha injetada no terceiro `.pendente` | Callback | Reconciliação pelo dry avulso |
+|---|---|---|
+| `open` lança `OSError(EIO, ...)` sem `filename` | Mesmo objeto, nota com o caminho, **0 `replace` / 0 `unlink`** | Mesmo resultado |
+| `write` chamado pelo `json.dump` lança `OSError(EIO, ...)` sem `filename` | Mesmo objeto, nota com o caminho, **0 / 0** | Mesmo resultado |
+
+Os quatro resultados decorrem do fluxo e são os que o construtor relata. Execução independente [nao verificado]. O selo c38 também exige que um `filename` já preenchido com o caminho do pendente seja preservado. `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:823–853,860–907` · `app/ponto/management/commands/recalcular_fechamento.py:155–161`
+
+**Bloqueio 1.** A garantia literal de devolver a mesma exceção da escrita falha se o `write` lançar um `EIO` e o fechamento, na saída do `with`, lançar outro `EIO`. O `except` externo recebe o erro do fechamento, anota esse objeto e o relança. O erro original fica no `__context__`, sem a nota acrescentada pelo handler. Isso vale para as duas entradas. O selo de escrita usa `nullcontext(arquivo)`, cuja saída permite testar a falha isolada de `write`. O caso duplo é deduzido do fluxo. Ocorrência em produção [nao verificado]. `app/ponto/management/commands/recalcular_fechamento.py:155–161,275,404` · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:872–899`
+
+O **0 / 0** vale para o ato que falha na preparação. Em uma reconciliação com dois atos, o primeiro pode publicar antes do `EIO` no segundo. As chamadas destrutivas do primeiro ato já terão ocorrido. `app/ponto/management/commands/recalcular_fechamento.py:275–282,343–348`
+
+### 2. Bateria de 178 → 166
+
+A conta do relato fecha. A c37 histórica tem **173 verdes + 5 erros**. A c37 reexecutada tem **157 verdes + 6 erros**. A partir desse recorte, a c38 adiciona três casos e chega a **160/166**. A c39 adiciona dois e chega a **162/168**. O delta histórico continua sem conciliação caso a caso. Faltam os IDs dos 173 verdes históricos e a identidade dos cinco erros, ou a lista equivalente que explique os **16 verdes a menos** e a entrada de erro a mais. A queda de 16 está nos totais relatados. A identidade dos 16 [nao verificado]. `x_r_construtor.md` (tabela e parágrafo dos 178 históricos) · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:808,904,907,910,940`
+
+O diff c38→c39 acrescenta dois métodos sem remover testes. O laudo c38 registra três adições na volta anterior e zero remoções. A leitura estática confirma 38 métodos declarados no módulo c38 e 40 no c39. Os seis módulos com erro de import relatado somam 38 métodos declarados, mas essa contagem não identifica quais eram verdes no histórico. `x_verif_anterior_r.md` (seções 3–4 e 7) · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:860–909` · `app/ponto/tests/test_folha_online_defasagem.py:5` · `app/ponto/tests/test_folha_online_defasagem_c2.py:5` · `app/ponto/tests/test_feriado_guarda_c11n.py:7` · `app/ponto/tests/test_guarda_10_b.py:25` · `app/ponto/tests/test_o208_contador_do_recalculo.py:20` · `app/ponto/tests/test_classe3_folga_100.py:13`
+
+### 3. REDs e mutante
+
+O RED mira o motivo certo. Depois de conferir identidade, `errno`, zero promoções e descartes e, no segundo método, a chamada real a `write`, o selo exige o caminho no `filename` ou na nota. Na c38 o caminho falta. Retirar `add_note` deixa o mesmo defeito. **Um mutante basta para essa remoção** porque ele altera o ponto compartilhado e cada um dos dois métodos passa pelos dois publicadores. O relato registra quatro falhas de asserção e zero erros no RED e no mutante. Execução independente [nao verificado]. `app/ponto/management/commands/recalcular_fechamento.py:155–161,275,404` · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:872–907` · `x_r_construtor.md` (RED e M1)
+
+### 4. Fechados da c38
+
+- **Órfão legado.** O `stat` dos descartáveis elegíveis ocorre antes do laço dos atos. O caso do segundo órfão ainda exige a mesma exceção com caminho, **0 / 0** e preservação do final legado após retentar. O selo da colisão com os dois PKs também permanece. `app/ponto/management/commands/recalcular_fechamento.py:337–348` · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:630–657,910–938`
+- **Chave `120000_000000`.** A janela captura `_sel` antes das fotos. Mesmo com o relógio avançando em cada foto, o selo exige a mesma chave nos quatro carimbos da empresa 2, em 09 e 11, em disco e em `LogAuditoria.valor_depois`. `app/ponto/management/commands/aplicar_janela_he_total.py:114–137,177–183` · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:940–956`
+- **Dry da janela.** Lê as quatro prévias e retorna antes de preparar carimbos. O selo confere disco, cadastro e gravado. O dry avulso, usado nos REDs, também reconcilia provas e pode escrever em disco. O **38/38** da c38 consta do laudo anterior e o **40/40** da c39 consta do relato do construtor. Nova execução [nao verificado]. `app/ponto/management/commands/aplicar_janela_he_total.py:59–64,120–128` · `app/ponto/management/commands/recalcular_fechamento.py:526–536` · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:780–806` · `x_verif_anterior_r.md` (seções 3–4) · `x_r_construtor.md` (tabela)
+
+### 5. LEI-AKITA e veredito
+
+O único `except` novo relança o erro que recebe. Zero fallbacks de negócio e zero juízes novos. O padrão declarado corresponde ao fluxo existente que reconstrói as provas em disco com os caminhos e o conteúdo autorizados por `LogAuditoria.valor_depois`. A c39 acrescenta contexto de erro nesse preparo. O vigia lê os finais para contar atos pendentes. A mensagem anexa descreve os quatro casos isolados e o relançamento no handler. Uma garantia de identidade para o erro original da escrita ainda exige cobrir a falha dupla. `app/ponto/management/commands/recalcular_fechamento.py:148–161,175–182,193–198,249–259,395–406,423–427` · `app/chamados/management/commands/reconciliar_chamados.py:118` · `app/docs/GLOSSARIO.md:25` · `x_r_construtor.md` (mensagem de commit)
+
+**Bloqueia 1 na revisão da c39.** Falta preservar o erro da escrita, com o caminho do `.pendente`, quando a saída do `with` também falha, e selar esse caso nas duas entradas. A diferença histórica de 16 verdes segue como achado de evidência. Suíte verde, bateria L-114, DIFF em sombra da competência 11 nas empresas 2, 3 e 4 e opus final ficam [nao verificado]. `app/ponto/management/commands/recalcular_fechamento.py:155–161` · `app/ponto/tests/test_folha_online_defasagem_c27_comando.py:875–899` · `CLAUDE.md:153–161` · `app/docs/LEIS.md:154` · `x_aval_0115.txt:8`
+
+## 11/12 05:41 · sessao a10e684add1a · TOLERANCIA-SEM-LEITOR · verificador · origem=Code
+
+RESUMO: bloqueia 4 | proximo: refazer sobre a PAR e corrigir escopo, seleção e selos antes da L-114 | onde: app/ponto/motor_calculo_v2.py:3289
+
+Laudo em formato de `r.md`, entregue no chat pela restrição de somente leitura. Conferi o delta fornecido contra os arquivos disponíveis, sem executar sondas ou suítes. A identidade Git da c17 e a execução relatada de 179/182 ficam [nao verificado]. `x_r_construtor.md:1`
+
+## 1. Bloqueios da c15
+
+| Bloqueio | Veredito na c17 |
+|---|---|
+| **1. Escopo da pausa e da PAR** | **Mal fechado.** A saída sozinha deixa de autorizar a troca do par quando falta o dia da entrada. A ata volta a mostrar 0/30 min pelo DNA em contraste com 60 na ficha. O delta ainda muda a indenização com dia conhecido, muda o limite de HE quando falta o desconto e estende a regra de cobertura da virada para além do Partido. No teste do gap de 30 min, consultar D ou D+1 muda a indenização de 30 para 0. `app/ponto/motor_calculo_v2.py:708` · `app/ponto/juiz_batida.py:331` · `app/ponto/motor_calculo_v2.py:2009` · `app/ponto/motor_calculo_v2.py:2590` · `app/ponto/tests/test_tolerancia_c17.py:72` |
+| **2. Seleção e defaults** | **Mal fechado.** Dois turnos sem seleção agora rendem pendência e 476 min realizados. Um turno aberto com E08:04 conserva a marca sem pintar perdão. Com dois turnos **com** seleção, a grade pinta 08:04/12:04 como perdoados, mas o motor só aceita turno único para julgar as pontas. O mesmo dia pode ter perdão na grade e pontas indisponíveis no motor. `app/escala/utils.py:1852` · `app/escala/utils.py:2221` · `app/ponto/tolerancia.py:43` · `app/ponto/tests/test_tolerancia_c15.py:56` · `app/ponto/tests/test_tolerancia_c15.py:76` |
+| **3. Pendência, lavratura e TXT** | **Fechado nos caminhos que falhavam na c15.** O mensal deixa de zerar a HE antes de tentar concluir o dia. Com 25 min decididos e 90 pendentes, conserva 25 e descarta os 90 da rubrica pendente. O segundo contraste é 12/48. A prova do lote verifica 7,93 h e 2,00 h mais a causa na entrada da classificação. O teste de HE injeta o retorno de `calcular_periodo`, e o teste do lote interrompe na classificação. TXT efetivamente montado e caso misto integral com batidas reais [nao verificado]. `app/ponto/motor_calculo_v2.py:3682` · `app/ponto/motor_calculo_v2.py:3756` · `app/ponto/tests/test_tolerancia_c16.py:14` · `app/ponto/tests/test_tolerancia_c15.py:218` · `app/ponto/tests/test_tolerancia_c15.py:242` |
+| **4. Exportada e falta de gravado** | **Fechado no ramo de leitura auditado.** O caso herdado mantém dois elegíveis. Fora da guarda, 1 h e 2 h apuradas. Na 09 guardada, 123,5 h do gravado e 2 h apuradas para quem ficou sem linha. O delta de fechamento desta volta leva a causa da grade ao resultado. Escrita efetiva em competência guardada [nao verificado]. `app/ponto/tests/test_tolerancia_c11.py:156` · `app/ponto/services/fechamento.py:593` · `app/ponto/services/fechamento.py:772` · `app/ponto/services/fechamento.py:1260` |
+| **5. Selos de regra** | **Aberto.** A pausa na virada ainda dá 20/40 em D segundo o relato, ante 20/10 exigidos. O leitor de C9 ainda descarta a entrada que traz somente `pendencia_he`. A c17 também deixa de propagar ao motor a causa do DNA antigo ausente ou nulo. `app/ponto/tests/test_tolerancia_c11.py:37` · `app/ponto/tests/test_tolerancia_c11.py:278` · `app/ponto/tests/test_tolerancia_c13.py:135` · `app/ponto/janela_he.py:355` · `app/ponto/motor_calculo_v2.py:3053` |
+
+## 2. Os três métodos vermelhos
+
+| Método | Subcasos e classificação |
+|---|---|
+| `test_pausa_na_virada_le_a_janela_congelada_do_dia_julgado` | **Um vermelho.** Em D, a pausa congelada é de 30 min e o gozo é de 20. O devido é **20 descontados e 10 indenizados**. O relato dá 20/40 em D. O controle D+1 espera 20/40. A falha é de valoração da **INTERVALO** com o dia já fornecido pelo teste. `app/ponto/tests/test_tolerancia_c11.py:37` · `app/ponto/tests/test_tolerancia_c11.py:62` · `app/ponto/motor_calculo_v2.py:2028` |
+| `test_dna_sem_modo_preserva_a_causa_e_zero_declarado_segue_zero` | **Dois vermelhos**, chave ausente e chave nula. A ata conserva a causa, mas retirar `_anotar_intervalo_sem_modo` deixa de publicá-la nas rubricas dependentes. `False` é o controle de zero declarado. Há falha de regra da TOLERÂNCIA na **HE que dependia da resposta da pausa**. A INTERVALO decide a pausa, e a TOLERÂNCIA deve preservar a causa nas rubricas que usam essa decisão. `app/ponto/tests/test_tolerancia_c11.py:278` · `app/ponto/motor_calculo_v2.py:2039` · `app/ponto/motor_calculo_v2.py:3053` · `app/docs/LEIS.md:113` |
+| `test_espelho_so_publica_c9_na_vigencia_da_janela` | **Um vermelho.** Espera `[[], [ponta de 270 min]]`. O leitor legado exige `causa` textual e pula a entrada estruturada. É dependência real da **PAR** e da publicação de C9. O escritor único na árvore integrada está [nao verificado]. `app/ponto/tests/test_tolerancia_c13.py:105` · `app/ponto/tests/test_tolerancia_c13.py:135` · `app/ponto/janela_he.py:356` · `x_aval_2130.txt:1` |
+
+## 3. Comercial de virada
+
+**Pela regra específica vigente da RAMO2-B, são 130 min de HE e −36,00 h de banco.** O corte **LEIS-2711-1610** confirma 480 min para a RAMO2-B e reserva à **E1c** a adoção do previsto da GRADE como limite da virada. A GRADE fornece **660 min de previsto**. Os **480 min** são uma constante no motor que implementa o corte específico, acionada quando o previsto existe e os marcos cruzam a meia-noite. O art. 59, no contrato da cópia, fundamenta o limite de prorrogação de 120 min. A fonte do **480** neste caso é o corte registrado. `app/docs/LEIS.md:75` · `app/docs/PROMPTS.md:3160` · `app/docs/RELATO.md:4154` · `app/docs/BACKLOG.md:2332` · `app/docs/R4-HE-AUTORIZACAO.md:44` · `app/ponto/motor_calculo_v2.py:3508`
+
+Pelo critério da E1c, **610 − 660 dá 0 min de HE e −33,83 h** no mesmo cenário. Pela RAMO2-B, **610 − 480 dá 130 min**, e o caso com cauda reparte os 130 em **120 HE50 + 10 HE100**. Há divergência de implementação a tratar na cópia integrada. O calculador ainda recebe 660 como previsto e usa esse valor como limite do excedente em seu caminho de derivação. O alcance dessa diferença em produção está [nao verificado]. `app/docs/RELATO.md:4154` · `app/ponto/tests/test_ramo2b_c2l_red_motor.py:247` · `app/ponto/calculador/alimentacao.py:607` · `app/ponto/calculador/regras.py:863`
+
+## 7. Deleções e expectativas
+
+- No delta fornecido, a inspeção textual encontrou dois arquivos de teste novos, nenhum arquivo de teste excluído e nenhum `skip` novo. No acumulado, a retirada das provas F0 de 10/20 tem autorização no corte que introduz a régua do Sindicato. Outras deleções do acumulado além das identificadas no laudo c15 estão [nao verificado]. `app/ponto/tests/test_tolerancia_c16.py:1` · `app/ponto/tests/test_tolerancia_c17.py:1` · `app/docs/PROMPTS.md:3635` · `x_verif_anterior_r.md:1`
+- **Comercial sem cauda:** `0/−33,83` volta a `130/−36,00`, com contraste `100/−36,00`. O corte de 27/11 sustenta a troca. **Ata:** `60/60` vira `0/30` conforme o DNA congelado, pela L-020. **Seleção ausente:** a expectativa de `ValueError` vira causa mais 476 min, em conformidade com o universo íntegro do lote e a preservação do lavrado. `app/ponto/tests/test_ramo2b_c2u_escopo.py:66` · `app/docs/PROMPTS.md:3160` · `app/ponto/tests/test_tolerancia_c14.py:211` · `app/docs/LEIS.md:71` · `app/ponto/tests/test_tolerancia_c15.py:76` · `x_aval_0115.txt:3`
+- **Dia do par:** o caso de c8 com mapa só na saída passa a exigir par aberto. A virada da c11 muda a entrada do teste para dois turnos publicados em D, e a c16 cobre a publicação D/D+1. Isso sustenta o consumo do dia publicado. A segunda prova injeta os turnos e, por isso, deixa sem prova o pareamento real da PAR. `app/ponto/tests/test_tolerancia_c8.py:68` · `app/ponto/tests/test_tolerancia_c11.py:306` · `app/ponto/tests/test_tolerancia_c16.py:56` · `app/docs/LEIS.md:117`
+- **Partido:** o hash da classe inteira foi reduzido ao hash de `montar_periodos`. A cobertura estrutural de `calcular_mes` e `calcular_periodo` foi retirada. Os casos semanais conferem 7/0/11/7 com turnos fornecidos, mas não cobrem todas as mudanças de dinheiro antes vigiadas pelo selo. **HE noturna, portões e E3:** 40/40 permanece, com novos contrastes de 55/55 e 60/60 pelo saldo até o fim da base. Portões recebem as duas coleções e E3 passa `date`. As expectativas numéricas anteriores desses testes foram preservadas. `app/ponto/tests/test_ramo2b_c2u_escopo.py:87` · `app/ponto/tests/test_ramo2b_c2l_red_motor.py:119` · `app/ponto/tests/test_ramo2b_c2l_red_motor.py:265` · `app/core/regua_cct.py:393` · `app/ponto/tests/test_calculador_portoes_de_marco.py:59` · `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:80`
+
+## 9. LEI-AKITA e mensagem
+
+A mensagem fornecida traz um único campo de padrão. **Single Source of Truth** existe no glossário. `MotorComercial.calcular_mes` e `pendencias_dos_periodos` resolvem como símbolos, mas a segunda função é consumidora do resultado e a mensagem cita apenas o arquivo do RED. A afirmação de fonte única para o delta inteiro falha na seleção de múltiplos turnos e na derivação do limite pelo calculador. A mensagem Git dos commits e o cabeçalho do relato que identifica c17 como `1cb295a82` ficam [nao verificado]. `app/docs/GLOSSARIO.md:11` · `app/docs/PLANO-PADROES.md:58` · `app/ponto/motor_calculo_v2.py:3653` · `app/ponto/services/dia_pago.py:135` · `app/ponto/tests/test_tolerancia_c16.py:14` · `x_r_construtor.md:1`
+
+A linha abaixo descreve a parte realizada que publica a mesma causa da grade no fechamento e no espelho. `app/escala/utils.py:2221` · `app/ponto/tolerancia.py:128` · `app/ponto/services/fechamento.py:609` · `app/ponto/services/espelho.py:510` · `app/ponto/tests/test_tolerancia_c15.py:115`
+
+```text
+LEI-AKITA: origem=escala/utils.py::montar_grade_prevista_periodo_por_turno, testemunha=ponto/tolerancia.py::pendencias_da_grade, RED=ponto/tests/test_tolerancia_c15.py::SelecaoNoLoteTest.test_view_recebe_os_dois_mensais_e_a_pendencia_do_dia_sem_selecao, quem-mais-le=fechamento/espelho/PDF, juizes novos=0, padrao=Single Source of Truth
+```
+
+## 4. Exceções, data e defaults
+
+`_periodos_pelo_marco` removeu o `except Exception`, que também capturava `ValueError`, e agora deixa a falha técnica subir. Os `except ValueError` acrescentados são de teste e chamam `self.fail`. Continua existindo o `except Exception: continue` anterior em `papel_por_minuto_da_ata`, agora caminho de alimentação da seleção da grade. A nova guarda da entrada não usa data civil como fallback. O mensal, porém, ainda volta ao dia julgado do par anterior quando a cobertura e a confirmação não fecham, e a c17 muda quem pode satisfazer essa cobertura. `app/ponto/motor_calculo_v2.py:651` · `app/ponto/tests/test_tolerancia_c17.py:112` · `app/ponto/tests/test_tolerancia_c15.py:76` · `app/ponto/turnos.py:1643` · `app/ponto/motor_calculo_v2.py:2627`
+
+O **default novo** está no desconto indisponível. `_limite_com_suprimido` devolve o limite simples, equivalendo a crédito zero de pausa no limite, e os chamadores deixam de publicar a pendência. O teste exige **30 HE** com desconto `None` ou zero explícito, **10** com desconto de 20 e **0** com desconto de 60. A c17 passa a tratar dois estados distintos como a mesma resposta de dinheiro. `app/ponto/motor_calculo_v2.py:2009` · `app/ponto/motor_calculo_v2.py:3144` · `app/ponto/tests/test_tolerancia_c17.py:52` · `x_aval_2130.txt:1`
+
+## 5. Dia ausente e leitores de dinheiro
+
+Nos pares fechados de 420 e 540 min, o período passa de 60 min de indenização no caminho legado para zero com causa. O fechamento já excluía períodos sem dia antes de somar a rubrica mensal. Nesse caminho, a mudança é no período e no diagnóstico. Efeito em dinheiro fora desse caminho ou em produção [nao verificado]. `app/ponto/motor_calculo_v2.py:2028` · `app/ponto/motor_calculo_v2.py:3084` · `app/ponto/motor_calculo_v2.py:3588` · `app/ponto/tests/test_tolerancia_c16.py:42` · `app/ponto/services/dia_pago.py:154` · `app/ponto/services/fechamento.py:1130`
+
+O TXT pede apuração em leitura para obter os valores e exporta o número de `FechamentoMensal.horas_intra_indenizada`. Nessa trilha, não interpreta a causa nem recalcula a indenização a partir dela. O holerite entregue abre o PDF armazenado. O espelho do ponto guarda a causa sem dia no resumo, enquanto a pintura acrescentada no HTML/PDF imprime causas da linha de um dia. Exibição da causa específica de intrajornada sem dia nos bytes do PDF [nao verificado]. `app/folha/views.py:182` · `app/folha/export.py:462` · `app/holerite/views.py:1375` · `app/ponto/services/espelho.py:453` · `app/templates/ponto/espelho.html:243` · `app/relatorios/pdf_espelho.py:609`
+
+## 6. Hunks fora do escopo
+
+- **INTERVALO:** `intervalo_cadastrado` e `periodos_do_dia` mudam o valor e a origem do cadastrado. O motor retira a pendência de DNA, retoma a indenização pelo piso em 12×36/Comercial, muda o dia consultado para valorar o gap do Partido e passa a emitir HE com desconto desconhecido. O próprio teste do Partido espera 30 min com motor criado sem ficha que declare a flag. A guarda `dia is None` publica incerteza, mas os demais hunks mudam valoração de dia conhecido. `app/ponto/juiz_batida.py:109` · `app/ponto/juiz_batida.py:331` · `app/ponto/motor_calculo_v2.py:2009` · `app/ponto/motor_calculo_v2.py:3053` · `app/ponto/motor_calculo_v2.py:3289` · `app/ponto/motor_calculo_v2.py:3568` · `app/ponto/tests/test_tolerancia_c17.py:72` · `x_aval_2130.txt:1`
+- **PAR:** a guarda da ata redefine quando um par e seus intervalos podem ser substituídos. O laço mensal estende a cobertura de virada antes exclusiva do Partido. O caso 19:00–23:55 / 00:10–08:00 muda de D/D para D/D+1 quando o segundo turno vem publicado em D+1. São mudanças de par, atribuição e falta. O novo `_marco_ata` apenas transporta o marco existente, embora ainda falte consumo coerente entre grade e motor. `app/ponto/motor_calculo_v2.py:708` · `app/ponto/motor_calculo_v2.py:2590` · `app/ponto/motor_calculo_v2.py:2627` · `app/ponto/tests/test_tolerancia_c16.py:56` · `app/ponto/turnos.py:1302` · `x_aval_0245.txt:1`
+
+## 8. Quem mais lê
+
+- **Cadastro × Realidade C2:** subtrai `intervalo.minutos` da duração. Para E08:00/S17:00 com pausa não batida, trocar 60 da ficha por 30 congelados eleva o líquido de **480 para 510 min** no diagnóstico. `app/escala/services/cadastro_realidade.py:269` · `app/escala/services/cadastro_realidade.py:300` · `app/ponto/juiz_batida.py:331`
+- **Calculador e instrumento de DIFF:** `regua_do_dia`, a alimentação e `diff_calculador` leem o total da ficha. O delta volta a aceitar a soma de janelas somente se houver mais de uma. Se o leitor entrega uma única janela de 30 min e a ficha bruta tem 60, a chamada que cai nesse ramo recebe 60. `app/ponto/calculador/periodo.py:520` · `app/ponto/calculador/alimentacao.py:469` · `app/ponto/management/commands/diff_calculador.py:169` · `app/ponto/juiz_batida.py:109` · `app/ponto/tests/test_tolerancia_c17.py:39`
+- **Folha e O62:** `_furo_so_da_pausa` lê papéis e bordas. A mudança de número aparece no contrato adjacente. No DNA com pausa de 60, o dicionário `intervalo` passa a poder sair igual com ficha de flag `False` e com `None`, contrariando o `assertNotEqual` do teste fora do delta. No O62, para DNA sem marcos de pausa e ficha `None`, os modos `False` e ausente passam a carregar a fonte do DNA onde o teste exige `sem cadastro`. São regressões previsíveis por leitura, com execução [nao verificado]. `app/folha/export.py:1272` · `app/folha/tests/test_furo_so_intervalo_nao_retem.py:185` · `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:132` · `app/ponto/juiz_batida.py:331`
+- **Selos do motor fora do delta:** o selo da ata invertida chama o motor sem alimentar o mapa da entrada e exige um único par fechado de 478 min. O selo do filtro sem mapa ainda exige o apagamento por dia civil. Ambos precisam ser conferidos contra a regra do mapa, pois os dublês não exercitam a porta normal e o segundo exige um fallback vedado. O selo estrutural do Comercial ainda procura a chamada de virada dentro de `calcular_mes`, enquanto a c17 a move para `_limite_diario_da_he`. `app/ponto/tests/test_selo_motor_nao_pareia_pelo_tipo_gravado.py:88` · `app/ponto/tests/test_filtro_do_marco_pelo_dia_da_jornada.py:63` · `app/ponto/tests/test_turno_meia_noite_comercial.py:17` · `app/ponto/motor_calculo_v2.py:3513`
+
+## 10. Veredito e L-114
+
+**Bloqueia 4.** As quatro frentes são **(1)** devolver à INTERVALO a valoração e conservar a causa até onde a HE depende dela, **(2)** refazer sobre a PAR para consumir o dia e C9 da autoridade existente, **(3)** usar a mesma seleção na folha e na grade e conferir o limite nos consumidores, **(4)** resolver os contratos legados e repor cobertura de comportamento equivalente à retirada do selo do Partido. `app/ponto/motor_calculo_v2.py:2009` · `app/ponto/motor_calculo_v2.py:2590` · `app/ponto/tolerancia.py:43` · `app/ponto/tests/test_ramo2b_c2u_escopo.py:87` · `x_aval_0245.txt:1`
+
+Na cópia refeita, a L-114 ainda requer a bateria pela regra em banco de teste com escalas canônicas. Ela precisa cobrir os quatro subcasos vermelhos, os contratos vizinhos e o lote até o TXT, além de conferir a guarda e o escritor único de C9. O raspado do 0215 só sustenta o pré-DIFF informado de **611 comparados**, deriva zero nos quatro campos da obra, **+7 abertos** atribuídos ao gravado anterior e **11** desligados excluídos. Bateria integrada, DIFF de impacto da competência 11 nas empresas 2, 3 e 4 e opus final [nao verificado]. O pouso da TOLERÂNCIA segue depois do comboio. `app/docs/LEIS.md:154` · `x_aval_0215.txt:1` · `x_aval_0245.txt:1` · `x_aval_2130.txt:1`
+
+## 11/12 05:40 · sessao 9cb994f6b4ec · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+RESUMO: c39 5509142c0 | bloqueios curados 1/1 | RED 2 | mutantes 1 | testes locais 162 verdes/168 | proximo: Code confere suite, REDs e mutante, reexecuta os seis modulos integrados e encaminha ao opus verificador | onde: app/ponto/management/commands/recalcular_fechamento.py:148
+
+O preparo compartilhado anexa o caminho do `.pendente` ao `OSError` sem `filename` e relança a mesma exceção. Os selos de `open` e `write` falharam na c38 por falta do caminho nas duas entradas e passaram na c39 com zero `replace` e zero `unlink`. O mutante retirou a condição sobre `filename` e o `add_note`, deixando só o `raise`. As quatro falhas de asserção voltaram. [RED, mutante e contra-exemplo](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/r.md:5)
+
+A mesma bateria de 22 módulos deu **157/163 na c37, 160/166 na c38 e 162/168 na c39**. Todos os 157 testes verdes da c37 continuaram passando. O módulo de comandos subiu de 35 para 38 e depois para 40 verdes. Os mesmos seis imports de Django bloquearam 38 métodos nas três execuções. A composição dos 173 verdes e dos cinco erros históricos da c37 segue [nao verificado]. [Contagem por módulo e motivos dos seis erros](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-211508/app/r.md:29) [nao verificado]
+
+```text
+FOLHA-ONLINE c39: identifica o pendente no EIO de preparação
+
+OBRA: FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO
+quem-mais-le: avulso no dry e no apply (app/ponto/management/commands/recalcular_fechamento.py:440,520), janela HE (app/ponto/management/commands/aplicar_janela_he_total.py:66,174), callback pós-commit (app/ponto/management/commands/recalcular_fechamento.py:387) e vigia dos chamados (app/chamados/management/commands/reconciliar_chamados.py:118).
+
+O preparo compartilhado anexa o caminho do pendente ao OSError sem filename e relança a mesma exceção. Os selos injetam EIO no open e no write em callback e reconciliação e cobram zero replace e zero unlink antes de repetir a publicação. app/ponto/management/commands/recalcular_fechamento.py:148,275,404 · app/ponto/tests/test_folha_online_defasagem_c27_comando.py:860,904,907
+
+LEI-AKITA: origem=app/ponto/management/commands/recalcular_fechamento.py:148, testemunha=LogAuditoria.valor_depois do ato confirmado (app/ponto/management/commands/recalcular_fechamento.py:175,395), RED=app/ponto/tests/test_folha_online_defasagem_c27_comando.py::JanelaHeTest.test_RED_c39_eio_sem_filename_no_open_identifica_pendente e app/ponto/tests/test_folha_online_defasagem_c27_comando.py::JanelaHeTest.test_RED_c39_eio_sem_filename_no_write_identifica_pendente, quem-mais-le=avulso dry e apply e janela HE e callback pós-commit e vigia dos chamados, juizes novos=0, padrao=CQRS com projecoes reconstruiveis
+```
 
 ## 11/12 05:37 · sessao d0b733671edc · PAR-PELO-TURNO · verificador · origem=Code
 
@@ -396,41 +535,4 @@ Os hunks c35→c36 preservam os métodos de teste e não introduzem `skip`. A ex
 
 A mensagem fornecida descreve a recusa por colisão, a validação do final e o alarme. Traz exatamente um `padrao=CQRS com projecoes reconstruiveis`, termo do glossário e compatível com a reconstrução do disco pela trilha confirmada. A ressalva é a preservação do final quando o teste de existência sofre erro de I/O, reproduzida no B2. `x_r_construtor.md:1` · `app/docs/GLOSSARIO.md:25` · `bin/tests/test_lei_akita.sh:338–355` · `app/ponto/management/commands/recalcular_fechamento.py:115–131,279–305,345–351` **c36**
 
-## 11/12 05:04 · sessao fd827a6fe3ec · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
-
-RESUMO: c33 5c536b25e | bloqueios curados 2/2 | RED 2 | mutantes 2 | testes locais 276 verdes/276 | proximo: Code confere suíte, RED e mutantes e encaminha ao opus verificador | onde: app/ponto/oraculo_r1.py:428
-
-O [r.md](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:1) registra os REDs, os controles, a bateria e o censo de leitores.
-
-- **B2.** O R1 filtra as duas pontas pelo envelope e escolhe a janela de menor custo. O caso de custos 140 e 10 fecha em **560 minutos**. O empate exato mantém `lei falta`, e o caso de 180 minutos continua publicando **540 devidos × 600 aplicados**, dono **ESTRUTURA**. O mutante que se abstém sempre que mais de uma janela admite o par fez o RED voltar a falhar. `app/ponto/oraculo_r1.py:283` · `app/ponto/tests/test_oraculo_r1_c33.py:12` · `app/ponto/tests/test_oraculo_r1_c31.py:51`
-- **B3.** O devido e sua fonte saem da régua comum, que usa `piso_intervalo_art71`. O aplicado segue da leitura de `_intra_minima`. O selo falhou na c32 porque a composição estava fora de `regua_para` e voltou a falhar com o mutante que substitui a chamada pela tabela local **0/15/60**. Chamados, alimentação do calculador e fechamento continuam recebendo o motor pelo ramo padrão, com a mesma régua e os mesmos argumentos. `app/core/regua_cct.py:185` · `app/core/regua_cct.py:490` · `app/ponto/oraculo_r1_dados.py:243` · `app/ponto/tests/test_oraculo_r1_c33.py:29` · `app/chamados/juizes.py:2214` · `app/ponto/calculador/alimentacao.py:454` · `app/ponto/services/fechamento.py:946`
-
-A bateria em memória passou com **83/83 R1, 16/16 E6, 19/19 turnos, 11/11 régua, 24/24 leitores, 44/44 contratos e 79/79 motor**. A execução usou dublês de Django, persistência e PDF. Testes com banco, DIFF sombra, incidência em produção e certificação por Code e opus ficam [nao verificado]. `app/r.md:21`
-
-```text
-ORACULO-E6-43-DEFEITOS c33 preserva o desempate e lê o piso da régua comum
-
-OBRA: ORACULO-E6-43-DEFEITOS
-quem-mais-le: E6, autópsia, vigia, bordas do realizado, relatório de vínculos, grade, defesa, chamados, alimentação do calculador, fechamento, espelho, esmeril, TXT e comandos da fábrica (app/r.md)
-LEI-AKITA: origem=app/ponto/oraculo_r1.py:283,app/core/regua_cct.py:311, testemunha=app/escala/utils.py:632,app/escala/models.py:6,app/ponto/motor_calculo_v2.py:2058, RED=test_ocupacao_posicional_preserva_o_menor_custo_e_abstem_no_empate,test_piso_legal_e_precedencia_passam_pela_regua_comum, quem-mais-le=E6/autópsia/vigia/bordas do realizado/relatório de vínculos/grade/defesa/chamados/alimentação do calculador/fechamento/espelho/esmeril/TXT/comandos da fábrica (app/r.md), juizes novos=0, padrao=Single Source of Truth
-```
-
-## 11/12 05:02 · sessao fa9f897dc303 · TOLERANCIA-SEM-LEITOR · construtor · origem=Code
-
-**c16 parcial: 1/5 bloqueios curados.** Registrei 10 REDs contra a c15, 9 mutantes mortos e 163/173 testes locais verdes em memória. O relato inclui o diff por função, os rastros dos testes e a mensagem de commit para a mão única. [r.md](/home/ronald/wt-codex-tolerancia-sem-leitor-044054/app/r.md:1) [nao verificado]
-
-A falta de seleção virou pendência do colaborador e do dia. O teste percorreu o fechamento e as sobras até a view, que recebeu os dois mensais, **7,93 h e 2,00 h**, com a pendência no primeiro. A prova também alcançou o detector, a simulação e a coleta de dados do PDF. A geração do PDF ficou [nao verificado]. [Teste do lote](/home/ronald/wt-codex-tolerancia-sem-leitor-044054/app/ponto/tests/test_tolerancia_c15.py:115) [nao verificado]
-
-Os mutantes repõem a exceção da grade ou o perdão no turno aberto, retiram a publicação na ata ou seu transporte ao mensal, fazem o detector ou a simulação ignorar a pendência, descartam a causa no espelho, trocam o DNA pela ficha ou pagam as sobras acima do saldo. [Resultados por mutante](/home/ronald/wt-codex-tolerancia-sem-leitor-044054/app/r.md:43)
-
-**Os quatro bloqueios restantes dependem do aval explícito de Ronald para editar o motor**, exigido pelo brief e pela seção 4 do `CLAUDE.md`. Os selos de **20/10** e **270 min** conservam as expectativas e aguardam a integração com INTERVALO e PAR. [Aval do motor](/home/ronald/wt-codex-tolerancia-sem-leitor-044054/CLAUDE.md:119) · [Selos de integração](/home/ronald/wt-codex-tolerancia-sem-leitor-044054/app/r.md:69)
-
-## 11/12 05:00 · sessao 7bd503376662 · - · - · origem=Ronald (tmux)
-
-Os dois controles de troca de vínculo já passaram no HEAD `ab07de1c4` em memória. Em ambos, a competência 11 e a janela conjunta receberam 240 + 300 min. A competência 12 ficou vazia. Também passaram os controles da volta da pausa e da atribuição em Comercial e Partido. A execução usou o fechamento e a geometria reais, com Django e classes ORM dublados. Suíte Django integral [nao verificado]. [ponto/tests/test_ramo2_heranca_vao.py:405] [ponto/tests/test_ramo2_heranca_vao.py:445] [ponto/tests/test_ramo2_heranca_vao.py:461] [ponto/tests/test_ramo2_heranca_vao.py:570]
-
-O B1 pede preservar dois valores. O mapa das pontas publica o dia para o piso e o índice do vão. O recorte mensal aplica a atribuição herdada e só abre o novo dia na virada quando os dois juízos confirmam a borda. Com um par publicado em D+1, 660 previstos, cadastro de 30 e gozo de 20, o piso dá 40 min de indenização. A base devolve 10 porque consulta D, onde há 300 previstos. Com o dia ausente, a base já publica a pendência. [ponto/motor_calculo_v2.py:1076] [ponto/motor_calculo_v2.py:2090] [ponto/motor_calculo_v2.py:2761] [nao verificado]
-
-A segunda sonda manteve a atribuição mensal em D e entregou ao juiz dois blocos em D+1, separados por um vão publicado de 30 min. O gabarito é `[0, 0, 30]`. A base devolveu `[0, 30, 30]` em 12×36 e Comercial e `[0, 0, 0]` em Partido, onde a busca por D perde a chave publicada em D+1. [ponto/motor_calculo_v2.py:2518] [ponto/motor_calculo_v2.py:2543] [ponto/motor_calculo_v2.py:3297] [nao verificado]
-
-_11713 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11716 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
