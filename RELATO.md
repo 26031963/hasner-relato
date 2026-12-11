@@ -2278,6 +2278,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 20:27 FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO: sonda do acervo de identidade_da_lavra DISPENSADA (PARADA 5) -- `git grep politica_lavra main -- app` = 0; a chave so nasce na obra (wt 175059 reconciliador.py:87, celula.py:1184), entao prod nao tem hash gravado em hora local; o verificador da c68 confere
 - 20:29 colhido INVENTARIO-PELA-REGRA entrada_vivas/sondas_t1/r.rc (20:29 rc=0): 18 sondas, 12 achado / 6 bloqueia (maioria 'conferir TXT exportado 10/11'); consolida_c2 (Codex leitura) lancada pelas 3 perguntas da ENTRADA-DE-OBRA
 - 20:30 colhido COMPETENCIA-PAGA-UM-JUIZ construtor_f17/r.rc (20:29 rc=0): bloqueia 3 (comunicados/services.py:85 texto_cobranca engole erro fora do censo; mx23/mx25 sem patch no anexo); candidata commitada 4087f3ead, 12 mutantes em recorte_f17 (apply ok); PARADA 5: construtor_f18 com CENSO AMPLIADO (texto_cobranca na origem + mx23/mx25 de construtor_f11)
+- 20:33 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_a9/r.rc (20:31 rc=0): bloqueia 4, onde diff_calculador.py:312 (DIFF perde a resposta do dia da porta de rubricas; cartorio com zero previsto pula; P13 em chamados/juizes.py:279/292/850 pela janela civil; gabarito A9 60/360->360/360 sem regra). LACO-PARA-SOZINHO dispara (2o disparo): verif_a6 :310 e verif_a9 :312 no mesmo arquivo, 4->4. DESPACHO LACO-DIA-A9: decisao continuar|reduzir|redesenhar -> Codex leitura (logs/DIA-DA-BATIDA-JUIZ-UNICO/laco_a9); obra sem construtor novo ate o Code aplicar.
+- 20:34 colhido PAR-PELO-TURNO construtor_p21/r.rc (20:31 rc=0): bloqueia 1, onde test_intervalo_universal.py:65 (gabarito de 30/06 com flag False cobra 60 min). DECIDIDO PELA LEI L-031 + aval COMBOIO-PELA-REGRA-1012-2130 (c): False = sem indenizacao, gabarito vira 0 | contestavel. construtor_p22 lancado (censo so testes: gabarito, dubles da tabela da p21, tipo_escala None so se nenhum chamador de prod passa None).
+- 20:35 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c68/r.rc (20:35 rc=0): achado, onde test_folha_online_defasagem.py:520 (identidade_da_lavra em UTC; absolvicao relanca a 1a falha ao savepoint; dubles de cadastro futuro; 12 mutantes). Commit fff3dfe41 na wt 175059 (padrao=Transactional Outbox). recorte_c68 lancado com test_o_outbox_celula (gabarito :210-248 que o construtor diz divergir do rollback da unidade).
+- 20:37 colhido PAR-PELO-TURNO construtor_p22/r.rc (20:36 rc=0): bloqueia 1, onde fechamento.py:1051 -- dois chamadores de prod (fechamento.py:1051, espelho.py:1145/1216) passam tipo_escala None e motor:2126 (931443fb9) levanta AttributeError. DECIDIDO PELA LEI L-031 + aval 2130 (c): sem escala nao ha flag True, nao indeniza; ramo explicito sem getattr | contestavel. construtor_p23 lancado (RED escala None + gabarito + dubles + EscalaFake.marcos_do_dia + 2 mutantes).
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7576,6 +7580,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 20:37:35 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f221d7f64e (261 car., na trilha privada)
+
+**11/12 20:33:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:42c2b95be2 (316 car., na trilha privada)
+
+**11/12 20:32:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d97aefec6b (150 car., na trilha privada)
 
 **11/12 20:23:53 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0a3d1068db (418 car., na trilha privada)
 
