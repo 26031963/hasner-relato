@@ -1,7 +1,128 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 17:38** · publicado em **11/12/2026 17:39** (UTC-3)
+> Ultima resposta processada: **11/12/2026 17:46** · publicado em **11/12/2026 17:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 17:46 · sessao ffbd43127ac0 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · verificador · origem=Code
+
+RESUMO: bloqueia 4 | proximo: vincular a cascata à lavra, fechar o roteamento por alias e recertificar a candidata | onde: app/chamados/reconciliador.py:780
+
+Conferi a árvore Git `1744c02b5` no worktree indicado e o diff acumulado desde `fe593083e`. O recibo fornecido registra **264 testes, OK**. As conclusões sobre o produto abaixo vêm da leitura do código. Efeito financeiro, aliases efetivos do deploy e estado da fila em produção ficam [nao verificado]. `x_recorte_c61.txt:1` · `diff_a_c48_c56.patch:1` · `diff_b_c56_c61.patch:1`
+
+## 1. Os quatro bloqueios e a decisão 0951
+
+| Bloqueio | Veredito |
+|---|---|
+| **1. Suspensão até a baixa** | **Não curado.** A porta grava a política junto à célula e ao evento. A varredura ordinária procura a lavra pelo hash da foto que leu. Há selo com evento de outro dia e limites 1 e 2. A política, porém, cobre o carimbo da pergunta e termina antes de `_d.fechar()`. A Defesa 1 fecha o pai a partir daí, fora do escopo da lavra. O pai agregador ganhou execução síncrona e retry, mas essa execução varre o colaborador inteiro sob a política do filho. Um fato independente sem política própria pode herdar a suspensão. E o evento legado com `despacho_suspenso=True` e JSON nulo ainda roda depois do lote comum, que pode fechar o mesmo chamado. `app/ponto/portas/celula.py:1256` · `app/chamados/reconciliador.py:761` · `app/chamados/reconciliador.py:780` · `app/chamados/reconciliador.py:1589` · `app/chamados/reconciliador.py:1654` · `app/chamados/reconciliador.py:1962` · `app/chamados/signals.py:438` · `app/escala/migrations/0048_eventocelula_politica_lavra.py:7` · `app/ponto/tests/test_folha_online_defasagem.py:565` |
+| **2. Isolamento e rollback** | **Não curado de ponta a ponta.** O alias chega aos receivers do calendário, à coleta e ao `atomic`. O selo injeta falha depois de escrever feriado, célula e evento e confere rollback, descarte do callback e despacho de um ato novo. Ainda há saídas pelo manager padrão. A fila lê o histórico de regeneração por PK, a retenção de item consulta e grava auditoria sem alias, e a regeneração chama `_marcar_cobrancas_orfas` por PK, permitindo uma escrita fora da transação do alias do ato. O rollback completo foi especificado em dois bancos com PKs homônimos. O teste que troca o schema isola apenas a tabela do catálogo. A prova integral entre dois schemas tenant fica [nao verificado]. `app/core/signals.py:20` · `app/core/signals.py:52` · `app/ponto/portas/celula.py:120` · `app/ponto/portas/celula.py:406` · `app/ponto/management/commands/gerar_celulas.py:256` · `app/escala/services/regeneracao.py:53` · `app/chamados/reconciliador.py:531` · `app/chamados/reconciliador.py:535` · `app/ponto/tests/test_folha_online_defasagem.py:225` · `app/ponto/tests/test_folha_online_defasagem.py:677` · `app/config/settings/ci.py:13` |
+| **3. Propagação de ponta a ponta** | **Não curado.** S2 e S143 agora relançam sob frota estrita. A c61 preserva o diagnóstico do pai agregador, e o teste exige a mesma origem nos dois eventos pendentes e a baixa no retry. Na Defesa 1, a captura só consulta a frota estrita. Como ela já acabou no fechamento da disputa descrito acima, uma falha na nota pode reverter apenas o pai, deixar a disputa fechada e permitir a baixa. O teste da Defesa 1 confere sucesso e autoria no alias. O teste de falha do pai cobre o agregador por `chamados_orfaos_ids`, com eventos sem política gravada. Baixa indevida nesse cenário em ORM [nao verificado]. `app/chamados/models.py:332` · `app/chamados/veredito_lavrado.py:276` · `app/chamados/signals.py:47` · `app/chamados/signals.py:132` · `app/chamados/reconciliador.py:1221` · `app/chamados/reconciliador.py:1700` · `app/chamados/reconciliador.py:1716` · `app/ponto/tests/test_folha_online_defasagem.py:417` · `app/ponto/tests/test_folha_online_defasagem.py:611` |
+| **4. Certificação** | **Não curado.** O recibo dá 264 verdes, 17 execuções de mutante com `FAILED` e um `mx12` sem aplicação. Ficam [nao verificado] a suíte inteira da árvore, os REDs na base identificados por teste, a bateria L-114, o DIFF de impacto da comp. 11 nas empresas 2, 3 e 4, a reversão preservando pendências, os hashes do gravado e do TXT guardados e o opus final com estado do B3. O diff é **MÃO ÚNICA**. A bateria certifica e o DIFF mede impacto. `x_recorte_c61.txt:1` · `x_recorte_c61.txt:4` · `x_recorte_c61.txt:19` · `CLAUDE.md:154` · `app/docs/CORTES.md:636` · `app/docs/CORTES.md:638` · `app/docs/LEIS.md:154` · `app/docs/LEIS.md:156` |
+
+**Pontos restantes da 0951.** O escritor existente vincula alias, schema, colaborador, dia e hash. O JSON contém `estrito` e `despachar`. O pai agregador executa antes da baixa por chamada síncrona, enquanto a decisão pedia que o pós-commit acordasse trabalho persistido com a mesma referência. Há quatro selos de edição mista com asserções de ata, baixa, zero pedidos e foto preservada, com relavra injetada. O caso exclusivamente futuro confere a **emissão** do pedido. O ensaio concorrente trava a Empresa com o recálculo substituído. A concorrência de dois consumidores da mesma célula, a execução financeira do pedido exclusivamente futuro e o registro da decisão no RELATO ficam [nao verificado]. `x_decisao_0951_r.md:20` · `x_decisao_0951_r.md:22` · `app/ponto/portas/celula.py:1261` · `app/chamados/signals.py:442` · `app/ponto/tests/test_folha_online_defasagem.py:909` · `app/ponto/tests/test_folha_online_defasagem.py:1307` · `app/ponto/tests/test_folha_online_defasagem.py:1378` · `app/ponto/tests/test_folha_online_defasagem.py:1401` · `app/docs/LEIS.md:59` · `app/docs/LEIS.md:65` · `app/docs/LEIS.md:122`
+
+## 2. Capturas e defaults no diff
+
+- **Duas linhas novas de `except` em produção.** `executar_sob_cerca` trocou a captura ampla por `EscritaEmCompetenciaEntregue` e devolve o veto de negócio. `TipoEscala` agrega `ValidationError` por campo para o `full_clean()`. As duas capturas têm resultado explícito de domínio. `app/chamados/services/fio.py:1770` · `app/escala/models.py:801` · `app/escala/models.py:824`
+- **Há um caminho novo que reaproveita o fallback em leitura explícita.** Em cache frio, `vigente(using='default')` propaga erro de consulta. Uma chamada implícita pode capturar o erro e guardar `CATALOGO` por 60 segundos na mesma chave. A chamada explícita seguinte então recebe o catálogo congelado. Uma tabela vazia também produz `CATALOGO`. O espelho chama primeiro os efeitos de ausência, que consultam o catálogo sem alias explícito. `app/ponto/catalogo/ausencias.py:253` · `app/ponto/catalogo/ausencias.py:259` · `app/ponto/catalogo/ausencias.py:282` · `app/ponto/services/efeito_ausencia.py:38` · `app/ponto/services/espelho.py:1107`
+- **A resolução da política tem uma saída sem escopo próprio.** Se o hash não encontra política pendente, `_mensal_da_lavra` devolve `nullcontext()`. Isso conserva o escopo externo quando existe e deixa o comportamento ordinário quando não existe. A Defesa 1, S144 e o callback de beco conservam capturas alcançáveis. `app/chamados/reconciliador.py:1589` · `app/chamados/signals.py:52` · `app/chamados/signals.py:193` · `app/chamados/signals.py:285`
+
+## 3. Motor, exportada, guarda e juízes
+
+| Sítio | Alcance |
+|---|---|
+| **`motor_calculo_v2.py`** | **Sem hunk.** O aval 0830 retira a cura do feriado com célula prévia do escopo. Há efeito indireto possível porque o motor lê o serviço alterado de crédito parcial. O teto com ponta ainda chama esse serviço sem alias e cai em `default`. `x_aval_0830.txt:1` · `app/ponto/motor_calculo_v2.py:1372` · `app/ponto/motor_calculo_v2.py:2732` · `app/ponto/services/credito_parcial.py:67` |
+| **Competência exportada** | **Sim, toca a execução das consultas.** K6 e K9 passam a rotear exportação, vigência e holerite por alias. Os predicados continuam sendo TXT vigente e, no K9, também holerite publicado. O TXT continua lendo `FechamentoMensal`. `app/folha/export.py:696` · `app/folha/export.py:727` · `app/folha/export.py:812` · `app/folha/models.py:209` |
+| **`GUARDA_COMPETENCIA`** | **Sim, toca a execução da guarda.** A tabela continua com 09/2026. A escrita individual agora usa o alias nas consultas e travas. A preparação em lote e a leitura do gravado guardado ainda consultam o padrão. Preservação por hash em produção [nao verificado]. `app/ponto/services/fechamento.py:39` · `app/ponto/services/fechamento.py:816` · `app/ponto/services/fechamento.py:825` · `app/ponto/services/fechamento.py:831` · `app/ponto/services/fechamento.py:1151` |
+| **`core/juizes.py`** | **Zero juízes novos.** O diff usa os K6 e K9 registrados. A identificação da lavra seleciona a política do fato já julgado. `app/core/juizes.py:351` · `app/core/juizes.py:361` · `app/chamados/reconciliador.py:1589` |
+
+## 4. Leitores e exceções novas
+
+| Fronteira | Leitores e efeito |
+|---|---|
+| **`TipoEscala.save`** | Wizard, limbo de folgas, admin, cópia, derivação e reclassificação chegam pela porta de cadastro. Em `default`, a unicidade segue pelo `super()` com `full_clean()`. Os dois perfis versionados de produção declaram apenas `default`. A mudança observável em outro alias é a validação do PK e do código explícitos no banco da gravação. O RED também recusa duplicata local. A geração `AUTO` ainda lê raízes, irmãos e colisões pelo manager padrão, antes de resolver o alias. Efeito no deploy [nao verificado]. `app/escala/services/cadastro_tipo.py:134` · `app/escala/services/cadastro_tipo.py:309` · `app/escala/services/cadastro_tipo.py:411` · `app/escala/services/cadastro_tipo.py:425` · `app/escala/services/cadastro_tipo.py:472` · `app/chamados/services/limbo_folgas.py:93` · `app/escala/models.py:733` · `app/escala/models.py:768` · `app/escala/models.py:795` · `app/escala/models.py:811` · `app/config/settings/saas.py:83` · `app/config/settings/prod.py:9` · `app/ponto/tests/test_folha_online_defasagem.py:130` |
+| **Fila, estado e disputa** | Cron/comando leem contagens e pendências. Fábrica e ponta pequena leem o lote. A batida chama a varredura e conserva a captura externa. Transição humana e reconciliação passam pelo escritor de estado, que aciona S143 e S2. Beco e retomada podem lançar `RuntimeError` por troca de conexão ou schema antes das respectivas capturas. Há selos de sucesso no alias. Injeção dessa troca nos dois callbacks e de falha abaixo de S2/S143 na fila [nao verificado]. `app/config/crons.py:394` · `app/chamados/management/commands/consumir_eventos_celula.py:68` · `app/chamados/reconciliador.py:1698` · `app/ponto/signals.py:245` · `app/chamados/models.py:486` · `app/chamados/models.py:694` · `app/chamados/signals.py:156` · `app/chamados/signals.py:282` · `app/ponto/tests/test_folha_online_defasagem.py:325` · `app/ponto/tests/test_folha_online_defasagem.py:352` · `app/ponto/tests/test_folha_online_defasagem.py:371` · `app/ponto/tests/test_folha_online_defasagem.py:467` |
+| **Calendário, cartório e auditoria** | POSTs de feriado, importador nacional, signals de escala e comando de geração alcançam a regeneração. Signals de batida, ausência e justificativa agora podem propagar erro de cartório sob frota estrita. Exportação, HE e vínculo também chamam a auditoria pela rota ordinária. Há injeções na trilha, no estado e na precedência do calendário. Injeção do erro novo de cartório em cada um dos três signals [nao verificado]. `app/core/views_config.py:88` · `app/core/views_config.py:146` · `app/escala/signals.py:73` · `app/ponto/management/commands/gerar_celulas.py:327` · `app/ponto/signals.py:105` · `app/ponto/signals.py:167` · `app/ponto/signals.py:179` · `app/ponto/signals.py:197` · `app/folha/views.py:258` · `app/ponto/portas/he.py:449` · `app/colaboradores/services/vinculo.py:374` · `app/ponto/tests/test_folha_online_defasagem.py:1533` |
+| **Folha, espelho, ausências e cerca** | Mensal, espelho, teto, calculador, aviso de batida e rescisão passam a poder receber falha de consulta do catálogo em cache frio, inclusive em `default`. A cerca usa o juiz de competência, cujo ramo de PK com alias explícito agora pode lançar `Empresa.DoesNotExist`, onde o carregador anterior usava o corte 21 para PK ausente. Os selos examinados cobrem valores, cache, alias e veto com empresa existente. Injeção dessas duas falhas nos leitores [nao verificado]. `app/ponto/catalogo/ausencias.py:255` · `app/ponto/services/fechamento.py:1306` · `app/ponto/services/espelho.py:1108` · `app/ponto/motor_calculo_v2.py:1372` · `app/ponto/calculador/alimentacao.py:595` · `app/ponto/services/aviso_da_batida.py:88` · `app/folha/services/rescisao.py:105` · `app/chamados/services/fio.py:1744` · `app/chamados/services/vigia_fio.py:860` · `app/ponto/janelas.py:48` · `app/ponto/tests/test_folha_online_defasagem.py:147` · `app/ponto/tests/test_folha_online_defasagem.py:487` |
+
+## 5. `mx12`
+
+**Causa [nao verificado].** O recibo só diz `nao aplicou`. A definição e a âncora do mutante não estão no material recebido nem foram localizadas na cópia. Sem esse trecho, não dá para classificar o `mx12` como obsoleto ou dizer qual cura ficou sem seu mutante. O primeiro candidato abaixo cobre uma lacuna verificável da c61. `x_recorte_c61.txt:4` · `app/chamados/veredito_lavrado.py:277` · `app/ponto/tests/test_folha_online_defasagem.py:363`
+
+## 6. Mensagem proposta para o pouso após as curas [nao verificado]
+
+O padrão descreve a gravação atômica da política no outbox existente e sua leitura pelo consumidor. A linha vai no corpo do commit. `CLAUDE.md:58` · `app/docs/GLOSSARIO.md:17` · `app/docs/PLANO-PADROES.md:10` · `app/docs/CORTES.md:502` · `app/ponto/portas/celula.py:1256`
+
+```text
+Vincula a política de despacho à lavra até a baixa do evento
+
+LEI-AKITA: origem=app/ponto/portas/celula.py:1256, testemunha=app/chamados/reconciliador.py:1589, RED=app/ponto/tests/test_folha_online_defasagem.py:565 e app/ponto/tests/test_folha_online_defasagem.py:611, quem-mais-le=app/chamados/signals.py:413 e app/chamados/services/fabrica_da_celula.py:288 e app/ponto/services/ponta_pequena.py:110, juizes novos=0, padrao=Transactional Outbox
+```
+
+## 7. Cinco mutantes candidatos a sobreviver
+
+Sobrevivência no recorte exato [nao verificado]. Cada linha indica a condição que os selos localizados deixam sem exercício.
+
+| Sítio | De → para | Lacuna |
+|---|---|---|
+| `app/chamados/veredito_lavrado.py:277` | `if estrito:` → `if False:` | Substituto proposto. Injetar erro no juiz real durante S2 sob política estrita e exigir rollback, tentativa nos dois eventos e retry. O selo atual injeta um retorno normal. `app/ponto/tests/test_folha_online_defasagem.py:363` |
+| `app/chamados/signals.py:132` | `if frota_mensal_estrita(...):` → `if False:` | O selo S143 confere fechamento e autoria no alias. Falta o erro abaixo do resolver durante consumo estrito. `app/ponto/tests/test_folha_online_defasagem.py:325` |
+| `app/chamados/reconciliador.py:1591` | `politica_lavra__lavra=identidade_da_lavra(celula)` → `politica_lavra__isnull=False` | O caso de outro dia grava uma única política para a célula. Falta confrontar uma foto nova ordinária com a política suspensa de uma foto anterior ainda pendente. `app/ponto/tests/test_folha_online_defasagem.py:587` |
+| `app/chamados/reconciliador.py:1689` | `eventos.filter(processado_em__isnull=True, pk__in=...)` → `eventos.filter(pk__in=...)` | O segundo consumidor que leu antes da trava reaplica os efeitos. O retry da célula é sequencial e o teste concorrente trava a Empresa no pedido mensal. `app/ponto/tests/test_folha_online_defasagem.py:668` · `app/ponto/tests/test_folha_online_defasagem.py:859` |
+| `app/ponto/catalogo/ausencias.py:255` | `if using is not None:` → `if False:` | Uma falha de leitura explícita voltaria a virar catálogo congelado. Os selos do catálogo conferem valores e chaves do cache com consultas bem-sucedidas. `app/ponto/tests/test_folha_online_defasagem.py:147` · `app/ponto/tests/test_folha_online_defasagem.py:225` |
+
+## 11/12 17:46 · sessao 762ab7097c58 · - · - · origem=Ronald (tmux)
+
+**A política chega ao fechamento direto, mas se perde no fechamento do pai pela Defesa 1.** O carimbo da pergunta abre `_mensal_da_lavra`, e o reconciliador fecha a disputa depois que esse escopo termina. Em ensaio em memória com o reconciliador e o receiver reais, dublês de ORM e `RuntimeError` injetado no fechamento do pai, o carimbo entrou em modo estrito, o pai entrou fora dele, o receiver absorveu o erro e o reconciliador devolveu `1`. O consumidor pode então dar baixa. Persistência efetiva no ORM [nao verificado]. O RED atual do pai cobre a cascata de `chamados_orfaos_ids`, com dois eventos sem política, e não essa entrada pela disputa. `app/chamados/reconciliador.py:757` · `app/chamados/reconciliador.py:780` · `app/chamados/signals.py:47` · `app/chamados/signals.py:52` · `app/chamados/reconciliador.py:1695` · `app/ponto/tests/test_folha_online_defasagem.py:611`
+
+**A janela antiga continua aberta para pendência legada.** A migração mantém `politica_lavra=NULL` no acervo. O evento comum passa antes do lote suspenso legado, pode varrer o chamado de outro dia e não encontra política pelo hash. O RED de limites 1 e 2 grava a política pelo escritor novo. Presença de pendências legadas em produção [nao verificado]. `app/escala/migrations/0048_eventocelula_politica_lavra.py:7` · `app/chamados/reconciliador.py:1202` · `app/chamados/reconciliador.py:1589` · `app/chamados/reconciliador.py:1654` · `app/ponto/tests/test_folha_online_defasagem.py:574` · `app/ponto/tests/test_folha_online_defasagem.py:590`
+
+**Isolamento incompleto.** A trilha de retenção da fila consulta e grava via manager padrão. A leitura das janelas de regeneração também desce ao manager padrão. Na reabertura de cadastro morto, o `.iterator()` roda antes do `.using()` externo. No caminho do pai que reata pergunta órfã, histórico, usuário e cerca também perdem o alias. `app/chamados/reconciliador.py:531` · `app/chamados/reconciliador.py:535` · `app/chamados/reconciliador.py:1874` · `app/chamados/reconciliador.py:1993` · `app/escala/services/regeneracao.py:53` · `app/chamados/reconciliador.py:1638` · `app/chamados/reconciliador.py:1760` · `app/chamados/reconciliador.py:2165` · `app/chamados/reconciliador.py:2230`
+
+**Fallback confirmado em memória.** Após `vigente()` capturar `RuntimeError` e guardar o catálogo congelado, `vigente(using='default')` devolveu o mesmo valor sem nova leitura. Com cache frio, a chamada explícita propagou o erro. A cobertura existente demonstra partição por alias e schema. Cobertura da transição fallback para leitura explícita no mesmo alias [nao verificado]. `app/ponto/catalogo/ausencias.py:255` · `app/ponto/catalogo/ausencias.py:282` · `app/ponto/tests/test_folha_online_defasagem.py:225`
+
+Mutantes candidatos, com sobrevivência no recorte exato [nao verificado].
+
+- `app/chamados/reconciliador.py:1591` `politica_lavra__lavra=identidade_da_lavra(celula)` → `politica_lavra__isnull=False`. Política antiga pode ganhar após relavra independente na mesma célula. `app/ponto/tests/test_folha_online_defasagem.py:574`
+- `app/chamados/reconciliador.py:1596` checagem `(alias, schema)` → `if False:`. Aceita política com identidade transplantada. `app/ponto/tests/test_folha_online_defasagem.py:590`
+- `app/chamados/reconciliador.py:1691` `{e.pk for e in ativos}` → `{e.pk for e in eventos_de_celula}`. Uma segunda execução já enfileirada pode repetir etapas depois de aguardar a trava. O retry do pai é serial. `app/ponto/tests/test_folha_online_defasagem.py:656`
+- `app/chamados/signals.py:156` checagem de conexão e schema → `if False:`. O teste de retomada separa aliases e mantém o schema durante o callback. `app/ponto/tests/test_folha_online_defasagem.py:467`
+- `app/chamados/reconciliador.py:2021` `if not any(...)` → `if True:`. Pode acrescentar origem intermediária na propagação por gerações. O RED exercita um pai. `app/ponto/tests/test_folha_online_defasagem.py:621` · `app/ponto/tests/test_folha_online_defasagem.py:650`
+
+## 11/12 17:44 · sessao cdd1ba6f65ca · - · - · origem=Ronald (tmux)
+
+- `mx12` ficou **[nao verificado]**. O recibo informa apenas “nao aplicou”, e a definição do mutante está ausente na cópia e nos anexos. Como substituto para uma lacuna comprovável, trocar `if estrito:` por `if False:` na captura de `lavrar` e injetar erro no juiz durante S2 estrita. O teste existente injeta um resultado normal, exercitando alias e trilha. `x_recorte_c61.txt:4` · `app/chamados/veredito_lavrado.py:277` · `app/ponto/tests/test_folha_online_defasagem.py:352`
+- O fecho da disputa ocorre depois que termina o escopo da lavra da pergunta. A Defesa 1 só propaga falha se a frota estiver estrita, enquanto o lote com política gravada entra sem a suspensão legada. A falha desse pai pode ser absorvida antes da baixa. O teste c61 do pai cobre o agregador ligado ao filho e o da Defesa 1 cobre sucesso no alias. `app/chamados/reconciliador.py:761` · `app/chamados/reconciliador.py:780` · `app/chamados/reconciliador.py:1654` · `app/chamados/reconciliador.py:1703` · `app/chamados/signals.py:52` · `app/ponto/tests/test_folha_online_defasagem.py:417` · `app/ponto/tests/test_folha_online_defasagem.py:611`
+- O pai agregador ainda varre toda a frota dentro do contexto do filho. A ausência de política na célula independente devolve `nullcontext()` e conserva o contexto do filho. O teste de outro dia cria só um chamado no alias em que consome. `app/chamados/signals.py:438` · `app/chamados/signals.py:442` · `app/chamados/reconciliador.py:1594` · `app/chamados/reconciliador.py:1962` · `app/chamados/reconciliador.py:1971` · `app/ponto/tests/test_folha_online_defasagem.py:565`
+- Mutantes candidatos, com sobrevivência no recorte **[nao verificado]**. Além de S2, remover `processado_em__isnull=True` da releitura concorrente, comparar só schema na política, retirar o instante do hash e trocar `if using is not None:` por `if False:` na leitura do catálogo. Os testes atuais exercitam retry sequencial, concorrência da trava de Empresa e catálogo que responde normalmente. `app/chamados/reconciliador.py:1689` · `app/chamados/reconciliador.py:1596` · `app/ponto/portas/celula.py:1289` · `app/ponto/catalogo/ausencias.py:255` · `app/ponto/tests/test_folha_online_defasagem.py:225` · `app/ponto/tests/test_folha_online_defasagem.py:668` · `app/ponto/tests/test_folha_online_defasagem.py:859`
+- O recorte verde e os mutantes com saída não zero estão no recibo. O teste de rollback prova a forma do ensaio entre dois bancos com PK repetido. A troca de schema cobre somente a tabela de catálogo, e a concorrência injeta no mensal com um pedido sem célula. Inteira, REDs evidenciados, bateria L-114, DIFF de impacto, reversão, hashes guardados e opus/B3 continuam **[nao verificado]**. `x_recorte_c61.txt:1` · `app/ponto/tests/test_folha_online_defasagem.py:225` · `app/ponto/tests/test_folha_online_defasagem.py:677` · `app/ponto/tests/test_folha_online_defasagem.py:859` · `CLAUDE.md:154` · `app/docs/LEIS.md:154` · `x_decisao_0951_r.md:34`
+
+## 11/12 17:44 · sessao d60a482cca2c · - · - · origem=Ronald (tmux)
+
+**Isolamento ainda bloqueia.** O alias chega aos sinais do calendário, à coleta e à transação da frota. O RED injeta falha depois de gravar feriado, célula e evento, verifica rollback, descarte dos callbacks e novo ato independente nos dois bancos. Esse ensaio usa dois aliases PostgreSQL. O segundo schema real é exercitado separadamente, com a tabela de catálogo. A repetição do rollback integral entre dois schemas tenants fica [nao verificado]. `app/core/signals.py:20` · `app/core/signals.py:52` · `app/ponto/portas/celula.py:120` · `app/ponto/tests/test_folha_online_defasagem.py:677` · `app/ponto/tests/test_folha_online_defasagem.py:703` · `app/ponto/tests/test_folha_online_defasagem.py:725` · `app/ponto/tests/test_folha_online_defasagem.py:225` · `app/config/settings/ci_tenants.py:7` · `app/config/settings/ci.py:19`
+
+- Três perdas de alias concretas continuam no código. A fila consulta o histórico de regeneração por PK usando os gerentes padrão, o espelho carrega células, escalas e folgas sem alias, e o teto do motor e do calculador lê crédito com ponta pelo `DEFAULT_DB_ALIAS`. O teste de parcial com ponta injeta o resultado do helper com `using` explícito e só confere minutos abonados no espelho. O RED de mensal e DiaPago usa ausência sem horário. `app/chamados/reconciliador.py:1916` · `app/chamados/reconciliador.py:1993` · `app/escala/services/regeneracao.py:53` · `app/escala/services/regeneracao.py:58` · `app/ponto/services/espelho.py:1084` · `app/ponto/services/espelho.py:1090` · `app/ponto/services/espelho.py:1104` · `app/ponto/services/credito_parcial.py:67` · `app/ponto/motor_calculo_v2.py:1372` · `app/ponto/calculador/alimentacao.py:595` · `app/ponto/tests/test_folha_online_defasagem.py:183` · `app/ponto/tests/test_folha_online_defasagem.py:193`
+- O cadastro de `GUARDA_COMPETENCIA` está intacto, e o diff muda o roteamento de consultas e travas do ramo de escrita. Na leitura guardada, `recalcular_fechamento_mes(using=...)` carrega o universo no alias solicitado, mas consulta a exportação e `FechamentoMensal` via default. A preparação da guarda em lote na escrita também usa o default. `app/ponto/services/fechamento.py:39` · `app/ponto/services/fechamento.py:768` · `app/ponto/services/fechamento.py:816` · `app/ponto/services/fechamento.py:825` · `app/ponto/services/fechamento.py:831` · `app/ponto/services/fechamento.py:1151`
+- `TipoEscala.save` chama a validação de unicidade antiga no `default`. Nos perfis de produção versionados esse é o único alias. A geração automática começa antes da seleção do alias e ainda lê raízes, irmãos e colisões com o gerente padrão. O RED cobre PK e código explícitos repetidos entre os aliases e recusa da duplicata local. Configuração e ocorrências efetivas em produção [nao verificado]. Chamadores diretos vivem em `cadastro_tipo.py` para reclassificação, wizard, admin, cópia e derivados. Limbo delega pelo wizard de cadastro. `app/escala/models.py:731` · `app/escala/models.py:748` · `app/escala/models.py:761` · `app/escala/models.py:795` · `app/escala/models.py:811` · `app/config/settings/saas.py:83` · `app/config/settings/prod.py:9` · `app/ponto/tests/test_folha_online_defasagem.py:130` · `app/escala/services/cadastro_tipo.py:134` · `app/escala/services/cadastro_tipo.py:309` · `app/escala/services/cadastro_tipo.py:411` · `app/escala/services/cadastro_tipo.py:425` · `app/escala/services/cadastro_tipo.py:472` · `app/chamados/services/limbo_folgas.py:93`
+
+O catálogo com `using` explícito, inclusive `default`, passa a propagar leitura mal sucedida em cache frio. Leitores incluem mensal, espelho, aviso de batida, rescisão, teto do motor e calculador. O mesmo cache aceita antes um `CATALOGO` obtido de erro pela rota implícita, e uma chamada estrita subsequente devolve esse cache. O espelho começa pelos efeitos de ausência, cujo primeiro acesso a `parciais_vigentes()` é implícito. Injeção de erro da consulta de catálogo nesses leitores [nao verificado]. `app/ponto/catalogo/ausencias.py:255` · `app/ponto/catalogo/ausencias.py:282` · `app/ponto/turnos.py:2629` · `app/ponto/services/fechamento.py:907` · `app/ponto/services/efeito_ausencia.py:38` · `app/ponto/services/espelho.py:1107` · `app/ponto/services/aviso_da_batida.py:88` · `app/folha/services/rescisao.py:105` · `app/ponto/motor_calculo_v2.py:1372` · `app/ponto/calculador/alimentacao.py:595`
+
+Mutante candidato sobrevivente `empresa_carregada, antes_de=..., **escopo_ato` → `empresa_carregada, antes_de=...` no registro da trava da guarda. A fixture de dois aliases que mede a trava escolhe novembro e substitui o próprio `recalcular_fechamento_mes`. A guarda versionada contém setembro. Sobrevivência no recorte [nao verificado]. `app/ponto/services/fechamento.py:1161` · `app/ponto/tests/test_folha_online_defasagem.py:873` · `app/ponto/tests/test_folha_online_defasagem.py:909` · `app/ponto/services/fechamento.py:39`
+
+## 11/12 17:42 · sessao c196c0629eac · INVENTARIO-PELA-REGRA · sonda · origem=Code
+
+RESUMO: bloqueia 1 | proximo: identificar as colunas da sonda e conferir os TXT exportados de 10 e 11 | onde: app/folha/models.py:86
+APLICACAO-ATIVA-EM-EMPRESA-SEM-CCT	[nao verificado]	[nao verificado]	[nao verificado]	[nao verificado]	nao-medido	OBRA	ID pelo nome exibido e pela grade (app/docs/GRADE-MESTRA.md:423). A saída fornecida traz `aplicacoes_ativas_hoje 0 0 0` nos dois meses. Significado das três colunas e impacto nos TXT já exportados [nao verificado]. Na cópia, a régua só consulta aplicações para empresas em regime `cct` (app/core/regua_cct.py:363). Aplica-se o “senão” do corte fornecido.
+
+## 11/12 17:42 · sessao 725fc74e256d · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
+
+Entreguei a c15 no recorte D2. O dublê do Fio retorna `0`, e a validação da âncora planta primeiro as perguntas prontas de ID menor. O novo selo exige que a saída permaneça na janela S148 e que a validação da âncora seja devolvida. [Fio](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/chamados/tests/test_fio_le_o_juiz.py:251) · [Validação](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/chamados/services/validacao.py:888) · [Selo S148](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/chamados/tests/test_a27_recusa_com_dono.py:327)
+
+Passaram **90 testes sem banco**. Na sonda em memória, a c15 preservou a saída e devolveu a âncora. A c14 e o mutante de ordem deixaram a entrada na janela. O `r.md` registra os mutantes aplicáveis, o comando do recorte e a mensagem de commit. Os selos Django, a suíte inteira e o Opus final ficam [nao verificado]. [r.md](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md) [nao verificado]
+
+## 11/12 17:41 · sessao 80d9e568eb56 · INVENTARIO-PELA-REGRA · sonda · origem=Code
+
+RESUMO: achado 1 | proximo: registrar OBRA no corte (2) | onde: app/docs/BACKLOG.md:1834
+TOLERANCIA-SEM-LEITOR	216	218	293	1306	nao-medido	OBRA	Saída raspada:3–5 registra 661 dias em 10 e 645 em 11. Os 293 colabs distintos excedem o corte de x_aval.txt:2. O delta da 8069 é em minutos de cenário. Dinheiro já exportado e comentário da primeira linha do script [nao verificado].
 
 ## 11/12 17:38 · sessao 2629b99578b4 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -769,384 +890,4 @@ REVERSAO-DA-10-NAO-COBRE-O-CARIMBO-DO-ESPELHO	PARCIAL: snapshot e restauração 
 
 [truncado em 20000 de 25685 caracteres]
 
-## 11/12 17:19 · sessao 13855eca4b2f · INVENTARIO-PELA-REGRA · leitura · origem=Code
-
-RESUMO: bloqueia 20 | proximo: conferir as sondas com envelope somente leitura | onde: bin/sonda_leitura.sh:140
-
-NAO-ACONTECE 4 · SAIDA-SIMPLES 2 · OBRA 0 · PENDENTE-SONDA 20 · total 26
-
-```tsv
-id	acontece	numero	veredito	prova
-E1-PERGUNTA-AO-DP-CONTADOR	ACONTECE: casos escritos; confirmação do DP pendente	3 casos; alcance e export [nao verificado]	SAIDA-SIMPLES	JÁ: C17 HE 0/intra 60; ORIGEM: resposta escrita do DP/contador. app/docs/RELATO-ARQUIVO.md:48352 app/docs/BACKLOG.md:1032
-O179	[nao verificado]	3 colabs históricos; 9.900 min previstos por colab	PENDENTE-SONDA	app/docs/BACKLOG.md:1618 app/ponto/turnos.py:1864
-O180	[nao verificado]	102 colabs / 2.986 células históricos	PENDENTE-SONDA	app/docs/BACKLOG.md:1619 app/escala/alimentacao.py:213. A origem documentada é cadastro.
-O216	[nao verificado]	15 e 73 são os grupos antigos; recontagem [nao verificado]	PENDENTE-SONDA	app/docs/BACKLOG.md:1652 app/ponto/turnos.py:1864. Falta a foto nominal dos grupos.
-RETIFICACAO-DA-10-8069-PRIMEIRO	[nao verificado]	8069: candidato histórico ≤10,67 h / 8 dias	PENDENTE-SONDA	app/docs/RELATO-ARQUIVO.md:51539 e :51551. 8069 é desconto. TXT e causa atuais [nao verificado].
-LOTE-VAZA-ENTRE-COLABS	[nao verificado]	1 colab-dia histórico; 0 x 7,86 h	PENDENTE-SONDA	app/docs/RELATO-ARQUIVO.md:49892 app/ponto/services/fechamento.py:627
-GRADE-09-PAUTA	[nao verificado]	ensaio histórico: 11 células; entrega da pauta [nao verificado]	PENDENTE-SONDA	app/docs/RELATO-ARQUIVO.md:54805 app/docs/BACKLOG.md:1089. Sonda análoga em 10/11.
-COL309-SETEMBRO	NAO-ACONTECE: regeneração aplicada e classe medida	1 colab / 27 células regeneradas	NAO-ACONTECE	app/docs/RELATO-ARQUIVO.md:48814, :48815 e :48818. Recálculo saiu em ato próprio.
-CHAMADO-NASCE-EM-EXPORTADA	[nao verificado]	1 chamado histórico; alcance atual [nao verificado]	PENDENTE-SONDA	app/docs/BACKLOG.md:1288 app/chamados/juizes.py:2668 app/chamados/models.py:1276
-COL369-TRES-RESTANTES	[nao verificado]	1 colab histórico; 3 achados	PENDENTE-SONDA	app/docs/BACKLOG.md:1307 app/ponto/tests/test_e3_completa_o_marco_manda.py:87. O selo cobre o papel do marco.
-LOTE-1-PENDENTES	[nao verificado]	item 1 entregue: 42 colab-mês históricos; itens 2–5 [nao verificado]	PENDENTE-SONDA	app/docs/BACKLOG.md:1448 app/escala/services/fase_12x36.py:197
-O147	[nao verificado]	3 colabs históricos; diferença em minutos [nao verificado]	PENDENTE-SONDA	app/docs/BACKLOG.md:1585 app/folha/export.py:400. Sonda análoga em 10/11.
-REGEN-EXPORTADA-SEM-EFEITO	NAO-ACONTECE: a classe pré-aprovada expirou	janela até 25/10/2026 08:00	NAO-ACONTECE	app/docs/PROMPTS.md:1436 app/docs/BACKLOG.md:1697. O180 mede o estoque de células fora do vínculo.
-O314	[nao verificado]	28 linhas no recorte histórico; dobra [nao verificado]	PENDENTE-SONDA	app/docs/BACKLOG.md:1785 app/folha/export.py:125 app/ponto/services/fechamento.py:887
-COL30-FORA-DOS-TRES-CONJUNTOS-DA-FOLHA	[nao verificado]	1 colab faltava nas duas prévias históricas	PENDENTE-SONDA	app/docs/BACKLOG.md:1829 app/folha/management/commands/simular_folha.py:129
-ABRANGENCIA-DOS-QUATRO-INSTRUMENTOS-SEM-PDF	ACONTECE: conferência documental dos quatro segue sem prova na cópia	4 instrumentos; colabs/dias atuais e export [nao verificado]	SAIDA-SIMPLES	JÁ: a régua lê cadastro; ORIGEM: anexar fontes e conferir enquadramento com DP. app/core/regua_cct.py:366 app/docs/BACKLOG.md:1830
-H12H06-SEPARA-E-CRONTAB	NAO-ACONTECE: etapa A e cron feitos; etapa B aplicada	22 colabs no pré/pós; 28 ausências aplicadas; repetição 0	NAO-ACONTECE	app/docs/BACKLOG.md:2091 e :2094 app/docs/RELATO-ARQUIVO.md:48638 e :48642
-GATE-EXPORT-10	[nao verificado]	58 colabs / 184 dias / 124,45 h históricos	PENDENTE-SONDA	app/docs/RELATO-ARQUIVO.md:49569 e :46300. Fecho manual registrado; TXT vigente atual [nao verificado].
-O294	[nao verificado]	2 matrículas históricas; autoria [nao verificado]	PENDENTE-SONDA	app/docs/BACKLOG.md:1765 app/folha/services/vigia_txt.py:120. Sonda análoga em 10/11.
-APLICACAO-ATIVA-EM-EMPRESA-SEM-CCT	[nao verificado]	contagem histórica da aplicação: 1 → 0	PENDENTE-SONDA	app/docs/BACKLOG.md:1828 app/core/regua_cct.py:353. Com regime fora de CCT, a régua usa o piso.
-CENSO-PRATICA-DECLARADA-X-LEI-E-CCT	[nao verificado]	colabs, dias e horas por rubrica [nao verificado]	PENDENTE-SONDA	app/docs/BACKLOG.md:1843 app/core/regua_cct.py:153. JSP é mensurável; faltam fontes para as hipóteses CCT.
-HJ-INGESTAO-0511	NAO-ACONTECE: ingestão e classificação publicadas	80 unidades; 50 casadas; 30 sem pessoa/dia	NAO-ACONTECE	app/docs/RELATO-ARQUIVO.md:55377 a :55393. Os encaminhamentos por unidade seguem separados.
-ESPURIA-E-O-QUE-E	[nao verificado]	477 dias prod; 466 sombra; 72 casos de estrutura na sombra	PENDENTE-SONDA	app/docs/RELATO-ARQUIVO.md:47608 a :47614 app/ponto/motor_calculo_v2.py:717
-AUDITORIA-0911	[nao verificado]	universos históricos 1.177 / 4.323 / 7.716; resíduos atuais [nao verificado]	PENDENTE-SONDA	app/docs/BACKLOG.md:2733 app/docs/RELATO-ARQUIVO.md:47137 app/chamados/services/materializacao.py:603
-BUG-APP-SESSAO-401	[nao verificado]	1 caso histórico / 3 plantões; alcance atual [nao verificado]	PENDENTE-SONDA	app/api/credencial.py:216 app/docs/RELATO-ARQUIVO.md:19745. API distingue o 401; aviso ao usuário depende de smoke.
-CARIMBO-QUE-A-CELULA-DESMENTE	[nao verificado]	colabs, dias e efeito em folha [nao verificado]	PENDENTE-SONDA	app/docs/BACKLOG.md:1802 app/chamados/reconciliador.py:753 app/ponto/tests/test_o261e_f1c4_ressuscita_pergunta_ao_c6.py:156
-```
-
-A cópia segue o formato de `git archive` do wrapper. A identidade do hash e a execução das sondas em PROD ficam [nao verificado]. O envelope padrão escreve arquivos de apoio e altera a role e os grants. Os blocos abaixo são para um envelope já provisionado que só lê. Outubro e novembro seguem o corte de cada empresa, inclusive quando outubro recebe dias civis de setembro. O recorte análogo deixa os fatos específicos da competência 09 pendentes. `bin/codex_pergunta.sh:860` `bin/codex_pergunta.sh:877` `bin/sonda_leitura.sh:121` `bin/sonda_leitura.sh:140` `bin/sonda_leitura.sh:157` `app/ponto/janelas.py:22`
-
-```python
-# O179
-from collections import defaultdict
-from django.utils import timezone
-from folha.export import janela_competencia
-from ponto.models import FechamentoMensal
-from ponto.turnos import batidas_apuraveis, realizado_do_dia, turnos_do_colab
-
-for mes in (10, 11):
-    grupos = defaultdict(list)
-    for f in FechamentoMensal.objects.filter(
-        ano=2026, mes=mes, minutos_previstos__gt=0, horas_trabalhadas=0
-    ).select_related("colaborador__empresa").iterator():
-        c = f.colaborador
-        ini, fim = janela_competencia(c.empresa, mes, 2026)
-        ts = turnos_do_colab(c, ini, fim)
-        pares = {t.data_turno for t in ts}
-        dias = pares | set(batidas_apuraveis(c).filter(
-            timestamp__date__range=(ini, fim)).dates("timestamp", "day"))
-        if dias:
-            minutos = sum(realizado_do_dia(c, d, turnos=ts).minutos or 0 for d in pares)
-            grupos["par_com_horas" if minutos else "sem_horas_pareadas"].append(
-                (c.pk, len(dias), f.minutos_previstos, minutos))
-    for classe, rows in grupos.items():
-        print(mes, classe, len({r[0] for r in rows}),
-              sum(r[1] for r in rows), sum(r[2] for r in rows), sum(r[3] for r in rows))
-    if not grupos:
-        print(mes, "candidatos", 0, 0, 0, 0)
-```
-
-```python
-# O180
-from collections import defaultdict
-from django.db.models import F
-from colaboradores.models import Empresa
-from escala.models import CelulaDia
-from folha.export import competencia_fechada_para_celula, janela_competencia
-
-for mes in (10, 11):
-    grupos = defaultdict(set)
-    for emp in Empresa.objects.all():
-        ini, fim = janela_competencia(emp, mes, 2026)
-        qs = CelulaDia.objects.filter(colaborador__empresa=emp, data__range=(ini, fim),
-                                     data__gt=F("escala_geradora__data_fim"))
-        for cid, dia in qs.values_list("colaborador_id", "data").iterator():
-            grupo = tuple(competencia_fechada_para_celula(emp.pk, mes, 2026, cid, fontes=True))
-            grupos[grupo].add((cid, dia))
-    for grupo, pares in grupos.items():
-        print(mes, grupo or "aberta", len({c for c, _ in pares}), len(pares))
-    if not grupos:
-        print(mes, "candidatas", 0, 0)
-```
-
-```python
-# O216
-# Reconta a foto disponível. A composição dos grupos originais fica [nao verificado].
-from collections import Counter, defaultdict
-from colaboradores.models import Empresa
-from folha.export import janela_competencia
-from ponto.models import DiaPago, TurnoMaterializado
-from ponto.turnos import realizado_do_dia, turnos_do_colab
-
-for mes in (10, 11):
-    grupos = defaultdict(dict)
-    for emp in Empresa.objects.all():
-        ini, fim = janela_competencia(emp, mes, 2026)
-        pagos = DiaPago.objects.filter(colaborador__empresa=emp, ano=2026, mes=mes,
-                                       tipo="dia", versao="motor").select_related("colaborador")
-        for c in {p.colaborador_id: p.colaborador for p in pagos}.values():
-            velho = Counter(TurnoMaterializado.objects.filter(colaborador=c, data_turno__range=(ini, fim))
-                            .values_list("data_turno", "entrada_id", "saida_id"))
-            ts = turnos_do_colab(c, ini, fim)
-            novo = Counter((t.data_turno, getattr(t.entrada, "pk", None),
-                            getattr(t.saida, "pk", None)) for t in ts)
-            for d in {k[0] for k in (velho - novo) + (novo - velho)}:
-                grupos["pareamento_diverge"][c.pk, d] = realizado_do_dia(c, d, turnos=ts).minutos or 0
-            for p in pagos.filter(colaborador=c, minutos_realizados=0):
-                r = realizado_do_dia(c, p.data, turnos=ts)
-                chave = "zero_sem_turno" if r.sem_turno else "zero_com_turno"
-                grupos[chave][c.pk, p.data] = r.minutos or 0
-    for chave in ("pareamento_diverge", "zero_sem_turno", "zero_com_turno"):
-        pares = grupos[chave]
-        print(mes, chave, len({c for c, _ in pares}), len(pares), sum(pares.values()))
-```
-
-```python
-# RETIFICACAO-DA-10-8069-PRIMEIRO
-# Vigente x cálculo em memória. Diferença é candidata; a atribuição de causa fica [nao verificado].
-import logging
-from colaboradores.models import Empresa
-from folha.export import (agregar_export_dominio, competencia_entregue, eventos_do_fechamento_da_competencia,
-                          rubrica_atraso_parcial)
-from ponto.models import DiaPago
-from ponto.services.fechamento import recalcular_fechamento_mes
-
-logging.disable(logging.CRITICAL)
-for mes in (10, 11):
-    for emp in Empresa.objects.filter(pk__in=(2, 3, 4)):
-        txt = competencia_entregue(emp.pk, mes, 2026, registro=True)
-        if txt is None or not txt.conteudo:
-            print(mes, emp.pk, "TXT_comparavel", 0)
-            continue
-        pago = agregar_export_dominio(txt.conteudo.splitlines())
-        devido = recalcular_fechamento_mes(mes, 2026, empresa_id=emp.pk, somente_leitura=True,
-                                            calcular_devido=True, retornar_objeto=True, propagar_falha=True)
-        for rub, evento in (("8069", "atraso_diurno"), ("0243", "intrajornada_diurna")):
-            dif = {}
-            for cid, f in devido.items():
-                mat = (f.colaborador.codigo_dominio or "").strip().zfill(10)
-                if mat in pago:
-                    esperado = dict(eventos_do_fechamento_da_competencia(f)).get(evento, 0)
-                    delta = round(esperado * 100) - pago[mat].get(rub, 0)
-                    if delta:
-                        dif[cid] = delta / 100
-            dias = DiaPago.objects.filter(ano=2026, mes=mes, tipo="dia", versao="motor",
-                                          colaborador_id__in=dif)
-            n = sum(bool(rubrica_atraso_parcial(d.horas_atraso, d.horas_saida_antecipada)
-                         if rub == "8069" else d.horas_intra_indenizada) for d in dias)
-            print(mes, emp.pk, rub, len(dif), n,
-                  round(sum(v for v in dif.values() if v > 0), 2),
-                  round(sum(v for v in dif.values() if v < 0), 2))
-```
-
-```python
-# LOTE-VAZA-ENTRE-COLABS
-# Compara os períodos do motor em memória, antes da escrita de DiaPago.
-import logging
-from collections import Counter
-from unittest.mock import patch
-from django.utils import timezone
-from colaboradores.models import Empresa
-from ponto.calculador.nucleo import periodos_do_resultado
-from ponto.services import fechamento as f
-from ponto.services.dia_pago import _dia_de
-
-logging.disable(logging.CRITICAL)
-original = f.apurar_por_fatia
-agora = timezone.now()
-
-def apurar(mes, emp, ids=None):
-    vistos = {}
-
-    def observar(colab, *args, **kwargs):
-        ap = original(colab, *args, **kwargs)
-        vistos[colab.pk] = ap.resultado
-        return ap
-
-    with patch.object(f, "apurar_por_fatia", observar):
-        mensais = f.recalcular_fechamento_mes(
-            mes, 2026, empresa_id=emp.pk, colaborador_ids=ids, somente_leitura=True,
-            calcular_devido=True, agora=agora, propagar_falha=True)
-    dias = Counter()
-    for cid, r in vistos.items():
-        for p in periodos_do_resultado(r):
-            dias[cid, _dia_de(p, r.dia_da_jornada)] += p.minutos_trabalhados
-    return mensais, dias
-
-for mes in (10, 11):
-    distintos, pares, delta = set(), set(), 0
-    for emp in Empresa.objects.filter(ativa=True):
-        lote, dias_lote = apurar(mes, emp)
-        for cid in lote:
-            _, solo = apurar(mes, emp, [cid])
-            dias = {k for k in dias_lote if k[0] == cid} | set(solo)
-            for k in dias:
-                d = solo[k] - dias_lote[k]
-                if abs(d) > 0.01:
-                    distintos.add(cid)
-                    pares.add(k)
-                    delta += abs(d)
-    print(mes, "trabalhadas_min_delta_absoluto", len(distintos), len(pares), round(delta, 2))
-```
-
-```python
-# GRADE-09-PAUTA
-# Recorte análogo. Mostra gravado x devido em 10/11; entrega histórica [nao verificado].
-import logging
-from collections import defaultdict
-from colaboradores.models import Empresa
-from folha.export import competencia_entregue, eventos_do_fechamento_da_competencia
-from ponto.models import DiaPago, FechamentoMensal
-from ponto.services.fechamento import recalcular_fechamento_mes
-
-logging.disable(logging.CRITICAL)
-for mes in (10, 11):
-    grupos = defaultdict(dict)
-    for emp in Empresa.objects.all():
-        if not competencia_entregue(emp.pk, mes, 2026):
-            continue
-        antes = FechamentoMensal.objects.filter(ano=2026, mes=mes, colaborador__empresa=emp)
-        depois = recalcular_fechamento_mes(mes, 2026, empresa_id=emp.pk, somente_leitura=True,
-                                            calcular_devido=True, retornar_objeto=True, propagar_falha=True)
-        for f in antes.select_related("colaborador"):
-            d = depois.get(f.colaborador_id)
-            if d is None:
-                continue
-            pago = dict(eventos_do_fechamento_da_competencia(f))
-            devido = dict(eventos_do_fechamento_da_competencia(d))
-            for rub in pago.keys() | devido.keys():
-                delta = round(devido.get(rub, 0) - pago.get(rub, 0), 2)
-                if delta:
-                    grupos[rub][f.colaborador_id] = delta
-    for rub, dif in grupos.items():
-        dias = DiaPago.objects.filter(ano=2026, mes=mes, tipo="dia", versao="motor",
-                                      colaborador_id__in=dif).count()
-        print(mes, rub, len(dif), dias, round(sum(dif.values()), 2))
-    if not grupos:
-        print(mes, "rubricas_com_delta_mensal", 0)
-```
-
-```python
-# CHAMADO-NASCE-EM-EXPORTADA
-from collections import defaultdict
-from datetime import date
-from django.db.models import Q
-from chamados.juizes import competencia_do_chamado
-from chamados.models import ChamadoColaborador
-from folha.models import ExportacaoDominio
-
-emissores = {"batida_ausente", "turno_aberto", "disputa_supervisao", "disputa_supervisao_manual",
-             "sem_previsao_escala", "ausencia_colab", "justificativa", "justificativa_colab",
-             "app_colaborador", "batida_fora_horario", "regularizacao_externa"}
-grupos = defaultdict(set)
-exports = ExportacaoDominio.objects.filter(ano=2026, mes__in=(10, 11))
-for ch in ChamadoColaborador.objects.filter(criado_em__date__gte=date(2026, 9, 2)).select_related(
-    "colaborador__empresa", "celula"
-).iterator():
-    cc = competencia_do_chamado(ch)
-    if not cc or cc.ano != 2026 or cc.mes not in (10, 11):
-        continue
-    vigente_no_ato = exports.filter(empresa_id=ch.colaborador.empresa_id, mes=cc.mes,
-                                     gerado_em__lte=ch.criado_em).filter(
-        Q(invalidada_em=None) | Q(invalidada_em__gt=ch.criado_em)).exists()
-    if vigente_no_ato:
-        origem = ch.modulo_origem if ch.modulo_origem in emissores else "outros"
-        grupos[cc.mes, origem].add((ch.colaborador_id, cc.dia))
-for mes in (10, 11):
-    linhas = [(origem, pares) for (m, origem), pares in grupos.items() if m == mes]
-    for origem, pares in linhas or [("total", set())]:
-        print(mes, origem, len({c for c, _ in pares}), len(pares))
-```
-
-```python
-# COL369-TRES-RESTANTES
-from django.db.models import F
-from colaboradores.models import Colaborador
-from escala.models import CelulaDia, EscalaColaborador
-from folha.export import janela_competencia
-from ponto.juiz_batida import periodos_do_dia
-from ponto.models import DiaPago
-
-for c in Colaborador.objects.filter(pk=369).select_related("empresa"):
-    for mes in (10, 11):
-        ini, fim = janela_competencia(c.empresa, mes, 2026)
-        celulas = CelulaDia.objects.filter(colaborador=c, data__range=(ini, fim))
-        dias_tipo = set()
-        for cel in celulas.filter(escala_geradora__isnull=False).select_related("escala_geradora__tipo_escala"):
-            r = periodos_do_dia(cel, cel.escala_geradora.tipo_escala, conferir_tipo_nominal=True)
-            if any(p.get("tipo_divergente") for p in r.get("papeis", ())):
-                dias_tipo.add(cel.data)
-        pagos = DiaPago.objects.filter(colaborador=c, ano=2026, mes=mes, versao="motor", tipo="dia")
-        zero = list(pagos.filter(horas_trabalhadas__gt=0, minutos_realizados=0))
-        intra = list(pagos.filter(data__in=dias_tipo))
-        dias_vig = celulas.filter(escala_geradora__data_fim__lt=F("escala_geradora__data_inicio")).count()
-        inv = EscalaColaborador.objects.filter(colaborador=c, data_inicio__range=(ini, fim),
-                                                data_fim__lt=F("data_inicio")).exists()
-        print(mes, "0243_tipo_divergente", int(bool(dias_tipo)), len(dias_tipo),
-              round(sum(d.horas_intra_indenizada for d in intra), 2))
-        print(mes, "trabalhadas_realizado_zero", int(bool(zero)), len(zero),
-              round(sum(d.horas_trabalhadas for d in zero), 2))
-        print(mes, "vinculo_invertido_na_janela_ou_na_celula", int(inv or dias_vig > 0), dias_vig)
-```
-
-```python
-# LOTE-1-PENDENTES
-# (2) Contrafactual usa o cadastro atual. Datas, pautas e autorizações fora do recorte ficam [nao verificado].
-import logging
-from collections import defaultdict
-from unittest.mock import patch
-from core import regua_cct
-from colaboradores.models import Empresa
-from escala.services.fase_12x36 import dias_de_fase_as_of
-from folha.export import eventos_do_fechamento_da_competencia, janela_competencia
-from ponto.models import Ausencia, DiaPago, FechamentoMensal
-from ponto.services.fechamento import recalcular_fechamento_mes
-from ponto.turnos import batidas_apuraveis, datas_da_ausencia
-
-logging.disable(logging.CRITICAL)
-original = regua_cct.regua_para
-
-def forcar_clt(c, *args, **kwargs):
-    empresa = c.empresa
-    anterior = empresa.regime_trabalhista
-    empresa.regime_trabalhista = "clt"
-    try:
-        return original(c, *args, **kwargs)
-    finally:
-        empresa.regime_trabalhista = anterior
-
-for mes in (10, 11):
-    grupos = defaultdict(set)
-    fase = set()
-    fora_admissao = set()
-    f
-
-[truncado em 20000 de 40943 caracteres]
-
-## 11/12 17:14 · sessao ccf455bc9ea7 · INVENTARIO-PELA-REGRA · sonda · origem=Code
-
-RESUMO: bloqueia 1 | proximo: obter TXT comparavel de SDF e intermitente nas competencias 10 e 11 | onde: app/docs/BACKLOG.md:1747
-O277	0	0	0	0	nao-medido	OBRA	app/docs/BACKLOG.md:1747 define o recorte SDF e intermitente. Na sonda, ambos zeram em 10, 11 e 10+11. Os 125 colabs e 281 dias são de semanal_sem_flag_sdf. Com sem_txt_comparavel, a condição de ausência de dinheiro errado exportado fica [nao verificado]. Aplica-se o «senao OBRA» do corte em x_aval.txt:2. Comentário de O277.py:1 [nao verificado].
-
-## 11/12 17:13 · sessao 0ef81f25f8c0 · INVENTARIO-PELA-REGRA · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: avaliar se cabe na origem | onde: x_aval.txt:2
-O10	16	18	33	36	nao-medido	OBRA	`pedido_sem_par` na saída raspada: 16 colabs e 17 dias em 10, 18 colabs e 19 dias em 11, 33 distintos e 36 dias no total. O total supera o corte de x_aval.txt:2. A saída registra `sem_txt` 16/18 e 0200 mensal zerado. Erro em TXT já entregue [nao verificado] (app/folha/models.py:86). O10 consta em app/docs/GRADE-MESTRA.md:204. Comentário inicial de O10.py [nao verificado].
-
-## 11/12 17:13 · sessao 669753a9e715 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-A c61 está na cópia, com o diff, os mutantes e a mensagem de commit em [app/r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-083700/app/r.md:1). [nao verificado]
-
-- As ausências passaram a usar o usuário da fixture do próprio alias. O FAIL do feriado também era de fixture. O vínculo precisava declarar folga no feriado. [Ausências](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-083700/app/ponto/tests/test_folha_online_defasagem.py:163) · [Feriado](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-083700/app/ponto/tests/test_folha_online_defasagem.py:680)
-- O reconciliador agora propaga a falha já identificada no pai, preservando sua origem nos dois eventos pendentes. [Reconciliação](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-083700/app/chamados/reconciliador.py:1220)
-- `TipoEscala.save()` valida a unicidade no banco da gravação. Zero modelos herdam esse save. O novo RED grava o mesmo PK e código em dois aliases. O mutante restaura a consulta pelo manager padrão e faz o segundo save falhar. [Validação](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-083700/app/escala/models.py:807) · [RED](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-083700/app/ponto/tests/test_folha_online_defasagem.py:130)
-
-Passaram 74 testes sem banco, a compilação em memória e `git diff --check`. As 290 asserções existentes foram preservadas. O recorte PostgreSQL e a reaplicação dos cinco mutantes na pista ficam com o Code [nao verificado]. [Conferência](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-083700/app/r.md:29) [nao verificado]
-
-## 11/12 17:12 · sessao f74f2dd5bbb2 · INVENTARIO-PELA-REGRA · sonda · origem=Code
-
-RESUMO: bloqueia 1 | proximo: conferir os valores nos TXT entregues de 10 e 11/2026 | onde: app/folha/models.py:86
-JV1-MERGE-FILA	0	0	0	0	nao-medido	OBRA	ID em app/docs/BACKLOG.md:2774. Raspado traz 0/0 em cada competência e 0 na união. Script da sonda [nao verificado]. Dinheiro exportado [nao verificado], então o requisito de SAIDA-SIMPLES do x_aval.txt:2 fica pendente.
-
-## 11/12 17:11 · sessao fb7592f015f4 · INVENTARIO-PELA-REGRA · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: conferir os valores exportados dos 5 dias | onde: app/docs/GRADE-MESTRA.md:60
-JUIZ-DE-DONO-DO-DIA	1	1	1	5	nao-medido	OBRA	Saída fornecida: `10 sem_dono_na_lista 1 4`, `11 sem_dono_na_lista 1 1`, `10+11 1 5`. Os `ERROR` registram divergência e o cálculo segue até o retorno (app/chamados/services/materializacao.py:606, app/chamados/services/materializacao.py:611, app/core/observ.py:79). Ausência de dinheiro errado exportado [nao verificado]. Aplica-se o «senão» do corte (x_aval.txt:2). Comentário da primeira linha do script [nao verificado].
-
-## 11/12 17:10 · sessao 259c57b56841 · INVENTARIO-PELA-REGRA · sonda · origem=Code
-
-RESUMO: bloqueia 1 | proximo: conferir o adicional noturno exportado nas CCTs sem faixa | onde: app/folha/export.py:461
-JANELA-DO-NOTURNO-CRAVADA	0	0	0	0	nao-medido	OBRA	Saída raspada de 10 e 11 com `0 0` em cada mês e `10+11 0 0` no total. Dinheiro exportado errado [nao verificado]. Pelo corte de x_aval.txt:2, falta comprovar a condição financeira para SAIDA-SIMPLES.
-
-_12041 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12048 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

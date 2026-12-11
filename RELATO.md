@@ -2152,6 +2152,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 17:39 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 construtor_c13/r.rc (17:38 rc=0) RESUMO vermelho: 6 pontos do verif_c12 curados em escala/models.py, mx11-19 descritos; fixture PERSO_MT fora do censo (ponto/tests/test_motor_escala_marcos_do_dia.py:17, 08-17 sem pausa) recusada pela guarda; 734 arquivos de teste criam TipoEscala -> commit 6bbc36019 na wt e inteira_c13 (depois do recorte_f12) para censo das fixtures; depois construtor_c14 com as fixtures que cairem
 - 17:39 colhido DIA-DA-BATIDA-JUIZ-UNICO confere_divida49_1735/r.rc (17:38 rc=0) RESUMO achado 2: (1) BACKLOG:1913 diz SAIU (o proprio aval manda voltar; nao bloqueia); (2) C1 ja paga: os 14 sitios da C1 sairam da divida J em 1bed50241 (diff 4def495de preservado em refs/pista/552e2b96f, catraca 87->73), C1 tem 0 dos 49 -> premissa do aval ('C1 segue ABERTA com o despacho') diverge. Tabela dos 49: C1 0 + MOTOR-14 14 (motor_calculo_v2.py:626..2691) + SAIDA-NOTURNA 0 + RESTO 35 (AST em f02977b26 e 93f1df479: 189/189, 49 J); lei contraria nenhuma. Pelo aval: divergencia volta ao chat SEM executar (GRADE e PROXIMO nao mexidos)
 - 17:40 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO recorte_c61/r.rc (17:39 rc=00): candidata 1744c02b5 Ran 264 OK; mx1-11, mx13-16, M7, M8 mortos; mx12 nao aplicou (pergunta 5 do verificador). DESPACHO FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO verif_c61: verificador -> Codex (diffs fe593083e..2080b76ef e ..1744c02b5). ARQUIVO EM COMUM com INTERVALO-ABAIXO-DO-MINIMO: app/escala/models.py (FOLHA TipoEscala.save :795; INTERVALO guarda do piso) -> L-107, o 2o a pousar refaz sobre o 1o
+- 17:42 colhido AVAL-CONFERIDO-NO-CENSO-0712-1345 pouso_f4/r.rc (17:39 rc=4): selo test_censo_antes_da_vaga rc=124 por TETO (117/168 mutantes, 0 caso falho; load 6.3 em 4 vCPU), merge abortado, main intacta 7f73a7391 -> pouso_f5 relancado, mesmo merge 95746e717, teto 6000 s
+- 17:43 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c15/r.rc (17:42 rc=0): achado 1 = precedencia do lote na ancora (validacao.py:888) + duble do Fio retorna 0; 90 sem banco OK; commit 95bd73be7 na wt (4 arquivos, msg logs/.../construtor_c15/msg_commit.txt); M1 (devolucao) e M2 (ancora a frente) separados -> recorte_c16 (12 modulos + test_fio_le_o_juiz), depois verif_c15
+- 17:47 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO verif_c61/r.rc (17:46 rc=0): bloqueia 4 onde app/chamados/reconciliador.py:780 (suspensao ate a baixa; isolamento por alias; propagacao; certificacao), x verif_c48 bloqueia 4 onde reconciliador.py:1605 = mesmo arquivo, 4->4: LACO-PARA-SOZINHO 0750 dispara (2o; o 1o, decisao_0951, decidiu REDESENHAR).
+- 17:47 DESPACHO FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO decisao_1746: continuar|reduzir escopo|redesenhar pela lei viva -> Codex leitura (anexos verif_c61, verif_c48, decisao_0951, c61, aval 0830); obra sem construtor novo ate conferir e aplicar
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7450,6 +7454,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 17:49:43 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:84a9eeee56 (566 car., na trilha privada)
+
+**11/12 17:42:48 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:82b9e6b639 (395 car., na trilha privada)
+
+**11/12 17:41:56 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6a15e99a14 (319 car., na trilha privada)
 
 **11/12 17:39:58 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8749f80b36 (230 car., na trilha privada)
 
