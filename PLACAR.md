@@ -1,10 +1,10 @@
 # PLACAR da GRADE-MESTRA
 
-medido em 11/12/2026 17:54 @7f73a7391
+medido em 11/12/2026 18:00 @7f73a7391
 
 | balde | obras | no ar hoje | em voo | parada+interrompida | registrada | media % |
 |---|---|---|---|---|---|---|
-| ESPINHA-E | 33 | 4 | 0 | 10 | 19 | 20.5 |
+| ESPINHA-E | 34 | 4 | 0 | 10 | 20 | 20.6 |
 | 20/20 | 5 | 1 | 1 | 0 | 3 | 32.2 |
 | LATERAL-ESTRUTURA | 78 | 0 | 0 | 18 | 60 | 17.0 |
 | INSTRUMENTO | 51 | 0 | 0 | 8 | 43 | 15.0 |
@@ -23,7 +23,7 @@ medido em 11/12/2026 17:54 @7f73a7391
 | obra | % | trava |
 |---|---|---|
 
-resolve preenchido 6/189
+resolve preenchido 6/190
 
 casos ESTRUTURA sem obra: nao medido (GRADE-RESOLVE)
 
@@ -37,8 +37,8 @@ fecha BO por estado: EM VOO 2; BRIEF PRONTO 1; REGISTRADA 6; INTERROMPIDA 0; PAR
 | CONTRATO-DE-ENTRADA-DO-FIO (compl.) | 1 (roteiro BO-\[nome\]-1311 / mapa HJ) | colisao com E3 (chamados/juizes.py) | BRIEF PRONTO |
 | O232 (compl.) | 1 (roteiro BO-\[nome\]-1311 / mapa HJ) | colisao com JUSTIFICATIVA-PAGA-O-PERIODO (app/ponto/turnos.py alterado sem commit na wt-justif-040525 @eb584c2b0, git status 14/11 10:5x) | REGISTRADA |
 
-casas cheias na frota: cen 102, lei 131, con 21, R/G 8, mut 0, ver 4, opus 2, pou 8, ar 10
+casas cheias na frota: cen 102, lei 132, con 21, R/G 8, mut 0, ver 4, opus 2, pou 8, ar 10
 
-obras lidas: 189
+obras lidas: 190
 
 nao lidas: 0

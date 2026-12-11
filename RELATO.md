@@ -2159,6 +2159,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 17:51 recebido DIVERGE-VELHO-VAI-AO-CODEX-1112-1750; DESPACHO DIVERGE-VELHO-VAI-AO-CODEX-1112-1750: confere + decisao por obra -> Codex (logs/PAR-PELO-TURNO/confere_diverge_1750)
 - 17:51 recebido DIVIDA-49-VOLTA-A-DONA-1112-1750 (substitui 1735; responde a pergunta C1 A/B: A); DESPACHO DIVIDA-49-VOLTA-A-DONA-1112-1750: confere -> Codex (logs/DIA-DA-BATIDA-JUIZ-UNICO/confere_divida49_1750)
 - 17:51 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO decisao_1746/r.rc (17:50 rc=0): laco 0750 2o disparo decidido DECIDIDO PELA LEI L-001+L-007+L-099 (C) REDESENHAR da c42 69f2c2380 (refs conferidas: celula.py:1256, reconciliador.py:780, c42 existe); aplicado: construtor_c62 em wt nova
+- 17:57 colhido PAR-PELO-TURNO confere_diverge_1750/r.rc (17:56 rc=0): achado -- 2 divergencias no aval 1750 (volta ao chat x 7b PARADA 3; vaga das 3 x ordem do comboio); decisoes por obra pela lei (C9 L-002/L-007, 5/10 L-093+CORTES:529, CCT L-001/L-002/L-085); texto corrigido -> reconferencia confere_diverge_1750b (Codex)
+- 17:59 colhido DIA-DA-BATIDA-JUIZ-UNICO confere_divida49_1750/r.rc (17:56 rc=0): achado 2 (motor exige ! no escopo; n.25-37 no MOTOR-LE-O-TURNO, n.38 no VAO) -- aplicado: BACKLOG:1913 VIVA, C1 POUSADA, GRADE registro VIVA (placar_grade --conferir OK, 190), PROXIMO. DESPACHO DIA-DA-BATIDA-RESTO35A: 13 sitios em arquivos livres -> Codex construtor (construtor_resto35a); parte B espera escritor unico por arquivo (FOLHA/PAR/SAIDA/TOL)
+- 18:00 colhido PAR-PELO-TURNO confere_diverge_1750b/r.rc (18:00 rc=0): verde -- texto corrigido do 1750 fecha as 2 divergencias (DECIDIDO PELA LEI 7b PARADA 3 | contestavel); decisoes gravadas nos PROXIMO de PAR (L-002/L-007), INTERVALO-PRE (L-093+CORTES:529), TOLERANCIA (L-001/L-002/L-085); marcas DIVERGE -> era travada por em 5 PROXIMO (FOLHA e HOOK-STOP-9G superadas). Bloqueios vivos: PAR = lei: virada p15; INTERVALO = arvore da PAR + lei: caso 15 + PAREI ! motor c31; TOL = main pos-comboio. Nenhuma das 3 em voo: pronto do 1750 corrigido cumprido pela ordem do comboio
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7457,6 +7460,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 17:59:48 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d804cc124a (201 car., na trilha privada)
 
 **11/12 17:49:43 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:84a9eeee56 (566 car., na trilha privada)
 

@@ -13,24 +13,24 @@
 <!-- placar_grade:cabecalho inicio (escrito por bin/placar_grade.py --cabecalho; nao editar a mao) -->
 | balde | obras | faltam (estado != NO AR hoje) |
 |---|---|---|
-| ESPINHA-E | 33 | 29 |
+| ESPINHA-E | 34 | 30 |
 | 20/20 | 5 | 4 |
 | LATERAL-ESTRUTURA | 78 | 78 |
 | INSTRUMENTO | 51 | 51 |
 | UI | 17 | 17 |
 | ? | 5 | 5 |
-| **total** | **189** | **184** |
+| **total** | **190** | **185** |
 
-Estados: EM VOO 1; BRIEF PRONTO 0; REGISTRADA 144; INTERROMPIDA 5; PARADA 34; NO AR hoje 5; nao lidas: 0
+Estados: EM VOO 1; BRIEF PRONTO 0; REGISTRADA 145; INTERROMPIDA 5; PARADA 34; NO AR hoje 5; nao lidas: 0
 
 fecha BO por estado: EM VOO 2; BRIEF PRONTO 1; REGISTRADA 6; INTERROMPIDA 0; PARADA 0; NO AR hoje 0; linhas medidas 5 de 183 com a coluna
 
-resolve preenchido 6/189
+resolve preenchido 6/190
 <!-- placar_grade:cabecalho fim -->
 
 Fora da grade: obras com estado terminal anterior a 13/11 sem reabertura (excluidas na leitura; lista no rodape).
 
-## ESPINHA-E (33)
+## ESPINHA-E (34)
 
 | id | balde | entrega | resolve | depende de | grade | estado | fonte | fecha BO | portao |
 |---|---|---|---|---|---|---|---|---|---|
@@ -58,6 +58,13 @@ Fora da grade: obras com estado terminal anterior a 13/11 sem reabertura (exclui
 | O327 | ESPINHA-E | Mostra quem o cálculo independente conseguiu avaliar. | - | Lei do ancoramento do trecho extra | +........ | PARADA (espera lei) \[PERSPECTIVA 17/11: PENDENTE REAL\] \[CONCILIA 11/12: VIVA; ult 2026-11-26\] | BACKLOG:1662 \[+1 compl.\] | ? | ? |
 | RETIFICACAO-DA-10-8069-PRIMEIRO | ESPINHA-E | Corrige diferenças de pagamento começando pela rubrica 8069. | - | Corte da 243; HE publicada; decisão do admin | ++....... | REGISTRADA (243 parada por corte) \[PERSPECTIVA 17/11: PENDENTE REAL\] \[CONCILIA 11/12: MORTA; ult 2026-10-22\] \[CONCILIA-FECHA 11/12 17:07: sensivel MEDIR -> sonda (logs/INVENTARIO-PELA-REGRA/concilia\_fecha/s1/r.md)\] | BACKLOG:1666 | ? | ? |
 | LOTE-VAZA-ENTRE-COLABS | ESPINHA-E | Faz o cálculo em lote igualar o cálculo individual. | - | Medir a causa | +........ | REGISTRADA \[PERSPECTIVA 17/11: PENDENTE REAL\] \[CONCILIA 11/12: MORTA; ult 2026-10-27\] \[CONCILIA-FECHA 11/12 17:07: sensivel MEDIR -> sonda (logs/INVENTARIO-PELA-REGRA/concilia\_fecha/s1/r.md)\] | BACKLOG:1709 | ? | ? |
+
+| id | balde | entrega | resolve | depende de | grade | estado | fonte |
+|---|---|---|---|---|---|---|---|
+| DIA-DA-BATIDA-JUIZ-UNICO | ESPINHA-E | Faz decisões usarem o dia definido pelo juiz do turno. | - | RESTO-35: pouso depois do comboio. MOTOR-14: abre depois do comboio, com ! no escopo. | .+.....\~\~ | REGISTRADA (VIVA, POUSADA PARCIAL 1bed50241, 49 J, 19/20) \[DIVIDA-49-VOLTA-A-DONA-1112-1750 11/12 17:58\] \[CONCILIA-FECHA 11/12 16:56: saiu da GRADE -- POUSADA destino 1bed50241\] era PARADA \[INVENTARIO v0 29/11: era REGISTRADA; prova BACKLOG.md:1938, logs/INVENTARIO/espinha\_v0.md\] \[CONCILIA 11/12: POUSADA 1bed50241; ult 2026-12-10\] (fecha BO ?  portao ?) | app/docs/BACKLOG.md:1913 \[+4 compl.\] |
+
+| id | balde | entrega | resolve | depende de | grade | estado | fonte | fecha BO | portao |
+|---|---|---|---|---|---|---|---|---|---|
 | R1-ESTRUTURA-91 | ESPINHA-E | Corrige famílias de divergência entre cálculo e regra. | - | E4; E5; motor; classes cegas | .+......+ | REGISTRADA (restante pendente) \[PERSPECTIVA 17/11: PENDENTE REAL\] \[CONCILIA 11/12: VIVA; ult 2026-12-04\] | BACKLOG:1765 \[+1 compl.\] | ? | ? |
 | MOTOR-LE-O-TURNO | ESPINHA-E | Faz cálculo e pagamento usarem o mesmo turno oficial. | - | E2; E3; DIFF; autorização das exportadas | .+....... | PARADA \[INVENTARIO v0 29/11: era REGISTRADA; prova BACKLOG.md:1938, logs/INVENTARIO/espinha\_v0.md\] \[CONCILIA 11/12: VIVA; ult 2026-12-10\] | BACKLOG:1879 \[+3 compl.\] | ? | ? |
 | FIO-E0-V4-E1-ENTRADAS | ESPINHA-E | Faz as perguntas nascerem ligadas ao fato correto. | - | desenho; suite; sombra; opus | ++.+.+... | NO AR hoje \[INVENTARIO v0 29/11: era PARADA; prova a8a692f55, logs/INVENTARIO/espinha\_v0.md\] \[CONCILIA 11/12: VIVA; ult 2026-11-15\] | BACKLOG:1888 \[+16 compl.\] | ? | ? |
@@ -1363,7 +1370,6 @@ Censo Codex leitura (rc 0 16:19, logs/BALDE-AUSENCIA/censo/r.txt, copia f69a1ceb
 | REABRIR-PERGUNTA-A-PREMISSA | ESPINHA-E | Evita reabrir cobrança encerrada sem fato novo. | - | Contador; conferência de sete dias sem ciclo | +++....++ | \[CONCILIA-FECHA 11/12 16:56: saiu da GRADE -- POUSADA destino bdfad18fe\] era NO AR hoje \[INVENTARIO v0 29/11: era REGISTRADA; prova bdfad18f, logs/INVENTARIO/espinha\_v0.md\] \[CONCILIA 11/12: POUSADA bdfad18fe; ult 2026-10-31\] (fecha BO ?  portao ?) | BACKLOG:1686 |
 | PASSADO-SEM-MARCOS-SEM-TETO | ESPINHA-E | Verifica perguntas que nascem antes do fim real do trabalho. | - | Medir encerramento do fato | +........ | \[CONCILIA-FECHA 11/12 16:56: FECHADA -- MORTA sem mexida e sem dono, conciliacao 11/12\] era NO AR hoje \[INVENTARIO v0 29/11: era REGISTRADA; prova app/chamados/services/fabrica\_da\_celula.py:204, logs/INVENTARIO/espinha\_v0.md\] \[CONCILIA 11/12: MORTA; ult 2026-10-27\] (fecha BO ?  portao ?) | BACKLOG:1721 |
 | LEGADO-51-ACESAS | ESPINHA-E | Encerra perguntas antigas cujo marco já está atendido. | - | Medição pelo juiz real | ++....... | \[CONCILIA-FECHA 11/12 16:56: FECHADA -- MORTA sem mexida e sem dono, conciliacao 11/12\] era REGISTRADA \[PERSPECTIVA 17/11: PENDENTE REAL\] \[CONCILIA 11/12: MORTA; ult 2026-10-27\] (fecha BO ?  portao ?) | BACKLOG:1724 |
-| DIA-DA-BATIDA-JUIZ-UNICO | ESPINHA-E | Faz decisões usarem o dia definido pelo juiz do turno. | - | Rejulgamento de col33; antes de fechar contrato 20 | .+....... | \[CONCILIA-FECHA 11/12 16:56: saiu da GRADE -- POUSADA destino 1bed50241\] era PARADA \[INVENTARIO v0 29/11: era REGISTRADA; prova BACKLOG.md:1938, logs/INVENTARIO/espinha\_v0.md\] \[CONCILIA 11/12: POUSADA 1bed50241; ult 2026-12-10\] (fecha BO ?  portao ?) | BACKLOG:1727 |
 | PERGUNTA-DO-DIA-EM-CURSO | ESPINHA-E | Abre cobrança do marco vencido pelo evento e instante corretos. | - | Medição das 48 perguntas futuras | ++....... | \[CONCILIA-FECHA 11/12 16:56: saiu da GRADE -- POUSADA destino 165fee20c\] era NO AR hoje \[INVENTARIO v0 29/11: era REGISTRADA; prova 165fee20, logs/INVENTARIO/espinha\_v0.md\] \[CONCILIA 11/12: POUSADA 165fee20c; ult 2026-10-27\] (fecha BO ?  portao ?) | BACKLOG:1729 |
 | BATERIA-QUEIXAS-ADMIN | ESPINHA-E | Testa quatro queixas nas escalas canônicas pela regra. | - | casos; validação do DP; FIO MUDO | .+....... | \[CONCILIA-FECHA 11/12 16:56: FECHADA -- MORTA sem mexida e sem dono, conciliacao 11/12\] era REGISTRADA \[PERSPECTIVA 17/11: PENDENTE REAL\] \[CONCILIA 11/12: MORTA; ult 2026-11-05\] (fecha BO ?  portao ?) | BACKLOG:1809 |
 | TIPO-NA-FONTE | ESPINHA-E | Entrega a ata aos leitores por acesso de significado explícito. | - | corte; E3; DESLIGADO; FERIADO; O168; HJ-090 | ++++.+... | \[CONCILIA-FECHA 11/12 16:56: saiu da GRADE -- POUSADA destino 4533b5ae6\] era PARADA \[PERSPECTIVA 17/11: PENDENTE REAL\] \[INVENTARIO v0 29/11: estado de hoje nao verificado, logs/INVENTARIO/espinha\_v0.md\] \[CONCILIA 11/12: POUSADA 4533b5ae6; ult 2026-12-10\] (fecha BO ?  portao ?) | BACKLOG:1836; RELATO:112; RELATO:149 |
