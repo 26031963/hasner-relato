@@ -1,7 +1,382 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 14:30** · publicado em **11/12/2026 14:31** (UTC-3)
+> Ultima resposta processada: **11/12/2026 14:37** · publicado em **11/12/2026 14:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 14:37 · sessao ccb3c2d23f75 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code rodar a suíte Django e conferir os REDs | onde: app/manage.py:11
+
+O diff cobre a terceira aquisição na sequência A → C → B. Com TXT vigente, o teste exige uma única consulta a K6 em `(B, 12, 2026)`, baixa com `processado_em`, preservação de `(2, 'erro anterior')` e zero pautas. Com B aberta, exige uma pauta de 60 min e a baixa. O caso de três divergências agora confere as três aquisições antes de verificar a mensagem de erro. `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:494` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:504` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:540`
+
+**RED-CERTO.** Na c8, os três testes de releitura passaram em memória com `range(limite - 1)`. Após a edição, rodei os mutantes em memória antes da execução com o laço original. `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:368` `app/chamados/services/fabrica_da_celula.py:451`
+
+```diff
+--- a/app/chamados/services/fabrica_da_celula.py
++++ b/app/chamados/services/fabrica_da_celula.py
+@@ -450,3 +450,3 @@
+     limite = 3
+-    for _ in range(limite):
++    for _ in range(limite - 1):
+         with transaction.atomic():
+```
+
+- **TXT vigente:** `self.assertEqual(self.aquisicoes, [1, 3, 2])` recebeu `[1, 3]`. `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:497`
+- **Competência aberta:** `self.assertEqual(self.aquisicoes, [1, 3, 2])` recebeu `[1, 3]`. `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:507`
+- **Três divergências:** `self.assertEqual(self.aquisicoes, [1, 2, 3])` recebeu `[1, 2]`. `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:540`
+
+```diff
+--- a/app/chamados/services/fabrica_da_celula.py
++++ b/app/chamados/services/fabrica_da_celula.py
+@@ -450,3 +450,3 @@
+     limite = 3
+-    for _ in range(limite):
++    for _ in range(limite + 1):
+         with transaction.atomic():
+```
+
+- **Três divergências:** `self.assertEqual(self.aquisicoes, [1, 2, 3])` recebeu `[1, 2, 3, 4]`. `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:540`
+
+Com o laço original, os cinco testes de `IntervaloReleituraTravadaTest` passaram em memória, com dublês para Django e ORM. O comando `PYTHONDONTWRITEBYTECODE=1 python3 manage.py test chamados.tests.test_intervalo_cadastrado_abaixo_do_minimo --settings=config.settings.ci` saiu com código 1 no import de `django.core`, antes de executar testes. Suíte Django [nao verificado]. `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:368` `app/manage.py:11`
+
+```text
+Testa o limite de três aquisições na pauta de intervalo
+
+OBRA: INTERVALO-ABAIXO-DO-MINIMO-1112-0912
+quem-mais-le: consumidor da fila (app/chamados/reconciliador.py:1623), comando de consumo (app/chamados/management/commands/consumir_eventos_celula.py:31) e aba do DP (app/pautas/views.py:33).
+LEI-AKITA: origem=app/chamados/services/fabrica_da_celula.py:421, testemunha=app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:219, RED=app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:497+app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:507+app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:540, padrao=idempotencia pela chave do fato
+```
+
+## 11/12 14:36 · sessao 29e974e3e1eb · COMPETENCIA-PAGA-UM-JUIZ · leitura · origem=Code
+
+RESUMO: bloqueia 3 | proximo: redesenhar o selo por comportamento e integrar os leitores na f8 | onde: app/ponto/tests/test_contract_competencia_lavrada.py:219
+
+**DECIDIDO PELA LEI L-001/L-002: (iii) REDESENHAR o selo da lavra, com o escopo integral da obra | contestavel.** O item (c) disparou porque F6 e F7 apontam para o mesmo arquivo e a contagem ficou em **3 → 3**. O Code confere a decisão, aplica e registra uma linha no RELATO antes de abrir a F8. Fechamento, D3-cartório, fila e FURO4 ficam na obra. Podem entrar em commits de integração da mesma obra, pois o BACKLOG diz expressamente «meia migracao nao pousa». `x_verif_f6_r.md:1` · `x_verif_f7_r.md:1` · `CLAUDE.md:193` · `app/docs/LEIS.md:59` · `app/docs/LEIS.md:60` · `app/docs/BACKLOG.md:2504` · `app/docs/PROMPTS.md:3341`
+
+**Sim, o selo deve provar a origem pelo comportamento.** A LEI-AKITA 1/2 exige que a derivação more na fonte e que as testemunhas leiam o resultado. A técnica de prova é decisão técnica. Na F8, o aceite deve observar **uma chamada real por bloqueio exercitado e o valor efetivamente publicado**. Na regeneração, trilha e `barrados` recebem o mesmo retorno. Na edição barrada, `barrados` recebe o retorno da mesma autoridade. A F7 aceitou tanto a interpolação que zera a precisão da fonte quanto uma segunda chave `texto` que sobrescreve a primeira. Esses dois casos mudam a saída enquanto preservam a forma que o AST inspeciona. L-117 mantém a decisão nas leis existentes. `CLAUDE.md:11` · `CLAUDE.md:14` · `CLAUDE.md:199` · `app/docs/LEIS.md:138` · `app/ponto/management/commands/gerar_celulas.py:217` · `app/ponto/portas/celula.py:434` · `app/ponto/portas/celula.py:459` · `app/ponto/portas/celula.py:697` · `x_verif_f7_r.md:1`
+
+**TRAVA JUIZ-NOVO.** A busca literal na cópia deu **zero ocorrências em CORTES.md**. `corte Ronald: juiz competencia_ja_paga nasce` consta em `PROMPTS.md:2328`, também reproduzido no anexo. A integração deve registrar esse corte já dado em CORTES.md, declarar o juiz em `core/juizes.py`, atualizar matriz e mapa e passar os selos. `app/docs/PROMPTS.md:2328` · `app/docs/PROMPTS.md:3555` · `app/docs/LEIS.md:69` · `app/core/juizes.py:352` · `app/core/contratos_estruturais.py:358` · `app/docs/MAPA-JUIZES.md:122` · `bin/tests/test_juiz_novo_tem_corte.sh:39` · `bin/tests/test_mapa_juizes.sh:45`
+
+### Delta do contrato para a F8
+
+1. **Lavra, regeneração.** Em `test_contract_competencia_lavrada.py`, montar 1 dia barrado e 1 alterado. Espionar a autoridade com delegação ao corpo real. Asserir 1 chamada com empresa, colaborador e janela esperados, e conferir o retorno integral na descrição da trilha, em `barrados_lavra` e no `barrados[0]['texto']` final. `app/ponto/tests/test_contract_competencia_lavrada.py:219` · `app/ponto/portas/celula.py:420` · `app/ponto/portas/celula.py:429` · `app/ponto/portas/celula.py:459`
+2. **Lavra, edição.** Exercitar 1 dia barrado pela porta real. Asserir retorno `barrada`, 1 chamada e o valor integral no texto final. M1 e a segunda chamada por alias de atribuição ou `getattr` caem na contagem. M2, M3, `%.0s` e a segunda chave `texto` caem na asserção da saída publicada. `app/ponto/portas/celula.py:686` · `app/ponto/portas/celula.py:697` · `x_red_f7.txt:4` · `x_verif_f7_r.md:1`
+3. **Fila, destino.** Fazer tarefa e partição consumirem a mesma decisão. Testar silêncio decidido em aberta sem âncora e com âncora terminal fora da fila, ambos sem oferta do Resolver. Esperar 1 destinatário admin e 0 pendências, badge e cobranças automáticas do colaborador. Entregue ou paga fora gera 1 linha `pk`/`colNN` para o DP. Ressuscitada sem ato conserva a fila da F2. M4 e o mutante que devolve silêncio decidido ao app caem nas asserções da partição e dos seus leitores. `app/chamados/services/pergunta_no_app.py:106` · `app/chamados/services/tarefa_do_dia.py:197` · `app/chamados/services/cobranca.py:45` · `app/api/views.py:2485` · `app/docs/CORTES.md:598` · `app/docs/PROMPTS.md:2472`
+4. **Fila, acesso.** Exercitar o endereço publicado na tarefa e na gaveta, o GET da pergunta e o POST com efeito pela porta real. Cobrir `staff`, `admin_ti` e usuário sem permissão. Conferir a possibilidade de resolver ou cobrar caso a caso e a guarda do POST do colaborador. M5 cai no destino publicado. O mutante que libera o link a usuário recusado pela view cai na asserção que compara a oferta com a permissão efetiva. `app/colaboradores/views.py:953` · `app/colaboradores/views.py:1047` · `app/chamados/views_disputa_admin.py:38` · `app/chamados/views_disputa_admin.py:63` · `app/docs/CORTES.md:598`
+5. **FURO4.** Pelas portas de criação e aprovação, testar TXT íntegro com 1 falta congelada e apurado diferente, matrícula sem número, TXT legado vazio e TXT inconferível. Conferir ato persistido e 1 pauta com o apurado e o entregue, indicando «indeterminado» e a causa quando couber. Na guardada, testar também que a emissão lê a falta congelada. M6/M7 e o mutante que volta a propagar a falha de conferência devem cair na asserção de conclusão e persistência. Capturar a exceção esperada no teste, fora do ato, antes de consultar o gravado. O recibo F7 traz `errors=2` para cada M6/M7. `app/docs/LEIS.md:155` · `app/docs/PROMPTS.md:3341` · `app/ponto/services/ausencia.py:262` · `app/ponto/services/ausencia.py:1058` · `x_red_f7.txt:9` · `x_red_f7.txt:10`
+6. **Fechamento.** Em `test_marco_da_competencia.py`, passar pelo marco real e pelo recálculo. Em 10/2026, marca isolada dá `paga=True`, `exportada=False` e o cenário muda o gravado. Desfazer a marca dá `paga=False` com K6 falso. Holerite isolado dá `paga=False` no marco e mantém a lavra individual em K9. TXT vigente dá `paga=True` e `exportada=True`. Restaurar o filtro de holerite em `paga` cai na asserção do marco. A 09 guardada tem zero regravações pelo caminho genérico. `app/ponto/services/fechamento.py:1845` · `app/ponto/tests/test_marco_da_competencia.py:69` · `app/ponto/tests/test_guarda_10_b.py:163` · `app/ponto/tests/test_bob_b2_abono_feriado_guarda.py:192` · `app/docs/CORTES.md:427` · `app/docs/PROMPTS.md:2967`
+7. **D3-cartório.** Entrar por `julgar_colab` em `test_o261_julgamento_desfaz_carimbo.py`. Observar as travas reais na ordem Empresa → Colaborador → Disputa → Pergunta e o veto depois de C6, antes do descarimbo. Esperar 0 descarimbos em entregue ou paga fora e 1 no controle aberto elegível. Inverter a ordem deve cair na asserção de ordem ou do resultado do ato, com eventual erro de trava capturado no teste. Retirar o veto deve cair na asserção de 0 descarimbos. `app/ponto/services/cartorio.py:1006` · `app/ponto/services/cartorio.py:1091` · `app/ponto/services/cartorio.py:1159` · `app/chamados/services/relavra_via.py:230` · `app/chamados/tests/test_o261_julgamento_desfaz_carimbo.py:142` · `x_verif_f7_r.md:1`
+8. **Contagem.** Sai **1** pelo selo comportamental. Sai **1** quando os quatro caminhos de leitores estiverem integrados e o juiz registrado. Sai **1** pela certificação de pouso abaixo. Para cada cura, juntar RED na base pela asserção esperada, verde na candidata e mutante caindo na asserção indicada. Os 297 verdes focais do recibo F7 documentam aquele recorte. Suíte inteira, RED-CERTO de cada caso da F8 e validação final da árvore integrada [nao verificado]. `app/docs/PROMPTS.md:3225` · `x_red_f7.txt:3` · `.claude/skills/cura-e-selos/SKILL.md:44` · `app/docs/BACKLOG.md:2504`
+
+### Pouso e pós-deploy [nao verificado]
+
+- **Antes do pouso.** Comprovar, na árvore que vai pousar, a passagem da espinha pelos dois pontos do corte e a vaga na ordem viva. A cópia mostra a leitura pela sequência de atos em `models.py:364`. A linha histórica `fio.py:815` caiu em outro trecho, então a prova do segundo ponto precisa identificar o caminho correspondente. Passagem pelos dois pontos na árvore de pouso e vaga efetiva [nao verificado]. `app/docs/CORTES.md:581` · `app/docs/BACKLOG.md:1996` · `app/chamados/models.py:364` · `app/chamados/services/fio.py:815`
+- **Antes do pouso.** Apresentar o DRY histórico com mês inicial e triplas por empresa até 08/2026. Na sombra com cadastro real, publicar quantos chamados saem da cobrança e seus destinos, quais colaboradores mudam de estado, a lista do DP por `pk`/`colNN`, o novo estoque do admin por colaborador, dia e empresa e o DIFF da 10 por colaborador e rubrica. **1.134 chamados e 620 colaboradores** são referências do corte. Surpresa nessa comparação exige **PAREI com a tabela**. O estoque do admin é informativo. Execução e números reais [nao verificado]. `app/docs/PROMPTS.md:2416` · `app/docs/PROMPTS.md:2970` · `app/docs/CORTES.md:581` · `app/docs/CORTES.md:598` · `x_verif_f7_r.md:1`
+- **09/2026 protegida.** Preservar a entrada em `GUARDA_COMPETENCIA`, o gravado e o TXT. A sombra deve comprovar, por leitura, igualdade dos hashes antes/depois do gravado e do conteúdo do TXT. A anotação antiga do BACKLOG sobre retirar a linha de 09 cede ao corte posterior que mantém a 09 e retira a 10. Hashes reais e texto do ato `EC141-PA9-PA10-1112-1250` [nao verificado]. `app/docs/BACKLOG.md:2504` · `app/docs/PROMPTS.md:2967` · `app/docs/LEIS.md:156` · `app/docs/CORTES.md:581` · `app/ponto/services/fechamento.py:39`
+- **Pós-deploy.** Ronald marca 10/2026 das empresas **2, 3 e 4** pela tela, com trilha e desfazimento pela mesma tela. O DIFF apresenta o devido apurado ao DP. O valor pago fora fica [nao verificado]. `app/docs/CORTES.md:581` · `app/docs/BACKLOG.md:2504` · `app/docs/PROMPTS.md:2970`
+
+A cópia contém o selo por contagem textual em `:219` e uma fixture em `:50`. O selo AST da F7 em `:50` e seus resultados vêm dos anexos. Identidade Git da cópia e parentesco com `173d658ae` [nao verificado]. `app/ponto/tests/test_contract_competencia_lavrada.py:50` · `app/ponto/tests/test_contract_competencia_lavrada.py:219` · `x_verif_f7_r.md:1` · `x_red_f7.txt:3`
+
+## 11/12 14:35 · sessao bfc7d7cc94b2 · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
+
+RESUMO: vermelho | proximo: alinhar os três selos c36 ao censo estático e rodar o recorte ORM | onde: app/ponto/tests/test_oraculo_r1_c36.py:25
+
+O diff da c48 abrange quatro arquivos de teste. O censo estático encontrou **11 chamadas do piso em sete sítios** e **três chamadores da composição**. A mesma resolução conta as chamadas e identifica a origem das publicações e delegações opacas. `juizes novos=0`. [Inventário](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/ponto/tests/test_oraculo_r1_c33.py:24) · [Resolução](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/ponto/tests/test_oraculo_r1_c33.py:415) [nao verificado]
+
+**Execução local.** Na base `76d8d147981773eef4b520a76d0a16c6d4938734`, com Python 3.12.3, passaram 24 testes de censo e independência. Em memória também passaram a ocupação posicional, os dois testes da c34, os 14 da bateria R1 e os dez da c39. Na c39, a sonda usou `Command.handle`, `carregar_periodo`, o leitor de previsto, a régua e `_intra_minima` reais, com consultas e vínculos em memória. A execução com Django e ORM reais fica **[nao verificado]**. O carregamento direto da c39 parou em `ModuleNotFoundError: No module named 'django.db'`. `app/ponto/tests/test_oraculo_r1_c33.py:466` · `app/ponto/tests/test_oraculo_r1_independencia.py:190` · `app/ponto/tests/test_oraculo_r1_bateria.py:41` · `app/ponto/tests/test_oraculo_r1_c39.py:13`
+
+**Vermelho fora do recorte.** Rodei os seis testes da c36. Três ainda exigem observação em execução: propagar um `RuntimeError` da inicialização, observar duas execuções de uma única expressão e detectar `sys.setprofile(None)`. Nos três casos, a asserção recebeu `AssertionError not raised`. A c36 fica fora do censo fechado de escrita. `app/ponto/tests/test_oraculo_r1_c36.py:25` · `app/ponto/tests/test_oraculo_r1_c36.py:32` · `app/ponto/tests/test_oraculo_r1_c36.py:52`
+
+## RED-CERTO
+
+Os dois escapes da c47 falharam na base antes da troca do censo. Nos dois, faltou a rejeição esperada em `leitor.py:13`. Os demais resultados abaixo são de mutações isoladas em memória. `app/ponto/tests/test_oraculo_r1_c38.py:78`
+
+```text
+CENSO — mutante | asserção | esperado → observado
+
+D1 — Ignorar a opacidade em contar.
+c38:78 e c38:109, assertRaisesRegex.
+Delegação opaca em leitor.py:13 nos dois finalizadores e em entrada.py:5
+no callback embrulhado → AssertionError not raised nos três casos.
+
+D2 — Reprovar toda delegação em contar.
+c38:93 e c38:104, inventário.
+Uma chamada para cada alvo resolvido e zero para a finalização sem vínculo
+→ delegação opaca indevida em entrada.py:5 e leitor.py:12, respectivamente.
+
+U1 — Processar todos os imports no começo de bloco.
+c38:143 e c38:189, inventário e assertRaisesRegex.
+Reimportação posterior, módulo leitor.py:2 e função leitor.py:3, 1 → 0.
+Ponte opaca, módulo e função, publicação opaca: ponte.py:3 → nenhum erro.
+
+U2 — Descartar a reimportação do neutro em importar.
+c38:143 e c38:189, inventário e controle sem chamadas.
+Reimportação anterior, módulo leitor.py:3 e função leitor.py:4, 0 → 1.
+Controle da ponte anterior, zero chamadas e nenhum erro → publicação opaca: ponte.py:3.
+
+I1 — Devolver _AUSENTE para índice literal em resolver.
+c38:163, inventário. leitor.py:2, índices 0 e -1, 1 → 0.
+
+I2 — Excluir aliases de módulo dos nomes publicados em estrela. [nao verificado]
+c38:163, inventário. leitor.py:2, atributo direto e dois índices, 1 → 0.
+
+I3 — Substituir as sequências literais importadas por _Opaco em importar.
+c38:117, inventário. leitor.py:2, quatro formas de declarar __all__, 1
+→ publicação opaca: ponte.py:2.
+
+I4 — Reprovar módulo externo em estrela.
+c38:129, inventário. Zero chamadas → estrela externa: externo.
+
+I5 — Suprimir a gravação de atributo do módulo em gravar.
+c38:180, inventário. A chamada capturada continua em leitor.py:6.
+A leitura do atributo atualizado em leitor.py:7, 0 → 1.
+
+O1 — Suprimir a rejeição do alvo opaco em chamar.
+c38:209 e c38:227, assertRaisesRegex.
+Publicação opaca em ponte.py:2 no alias, leitor.py:2 nos dois casos locais
+e ponte.py:3 ou ponte.py:2 nas estrelas → AssertionError not raised.
+
+O2 — Aceitar nome ausente de __all__ em estrela.
+c38:239, assertRaisesRegex.
+Publicação inválida em ponte.py, nome 'ausente' → AssertionError not raised.
+
+C1 — Atribuir 1 ao contador em vez de acumular em chamar.
+c38:173, inventário. Duas expressões em leitor.py:2, 2 → 1.
+
+Alias extra — Capturar piso_intervalo_art71 como _piso_capturado e acrescentar
+a chamada no ramo da praça na cópia em memória de regua_cct.py.
+c33:453, inventário. core/regua_cct.py:395, regua_para, 0 → 1.
+```
+
+Na sonda da c39, o comparador recebeu `460` com espelho vazio e com espelho em `123`. Com o espelho fixo em `123`, alterar a pausa cadastrada de `20` para `40` levou o R1 a `440`. No CSV, o caso vazio publicou batidas e pausa. O campo `piso_min` recebeu `460` e `440` nas duas linhas divergentes. Nos dois switches, o devido nas quatro bordas foi `0/15/15/60`, com aplicado `15` em `241` e `360`. `app/ponto/tests/test_oraculo_r1_c39.py:374` · `app/ponto/tests/test_oraculo_r1_c39.py:395` · `app/ponto/management/commands/e6_oraculo.py:395`
+
+```text
+BATERIA — mutante | asserção | esperado → observado na sonda em memória
+
+M1 — Usar bruto no piso devido. c39:265, switches 0 e 1.
+Jornada entregue à autoridade [300] → [480].
+
+M2 — Usar previsto zero diretamente no piso devido. c39:278, switches 0 e 1.
+Jornada entregue à autoridade [480] → [0].
+No original, o leitor devolveu 0 e o CSV publicou devido e aplicado 60. [nao verificado]
+
+M3 — Passar praca=None. M4 — Consultar a régua na data de fechamento.
+c39:299, switch 1. Cada mutante isolado.
+CSV (30, CCT da praça) → (100, CCT da empresa).
+Contador {'CCT da praça': 1} → {'CCT da empresa': 1}.
+
+M5 — Substituir a autoridade por tabela via map com apelido. c39:438.
+Switch 0, retornos controlados 35 e 45: CSV (35 ou 45, motivo vazio)
+→ (30, duracao declarada). Contador {} → {'duracao declarada': 1}.
+Switch 1, mesmos retornos: CSV (35 ou 45, legal (empresa sem regime
+declarado: Empresa E6)) → (30, duracao declarada). O contador troca
+a chave legal por 'duracao declarada', mantendo 1.
+Controle 20 → 30, com devido e aplicado 30 e motivo 'duracao declarada'. [nao verificado]
+
+M6 — Retirar ativo=True da consulta. c39:359, switch 1.
+O RED isolado ocorreu em 'aplicação selecionada', empresa → praça.
+CSV (100, CCT da empresa) → (30, CCT da praça).
+Contador {'CCT da empresa': 1} → {'CCT da praça': 1}.
+
+M7 — Apagar previsto = int(bruto_min) no aplicado. c39:278, switches 0 e 1. [nao verificado]
+'Piso aplicado no CSV' {'60'} → {'0'}. O devido permaneceu 60. [nao verificado]
+
+Vínculo — Consultar o vínculo na data de fechamento. c39:327, switch 1.
+Praça do dia → praça do fechamento. CSV e contador repetem o RED de M3.
+
+Vigência — Remover o limite inicial da convenção. c39:344, switch 1.
+CSV e contador repetem o RED de M6.
+
+Bordas — Consultar 240 só no aplicado aos 241 e 361 só no aplicado aos 360. [nao verificado]
+c39:374, cada mutante isolado nos switches 0 e 1.
+'Piso aplicado no CSV' {'15'} → {'0'} aos 241 e {'15'} → {'60'} aos 360. [nao verificado]
+O devido permaneceu 15 em todos os casos.
+
+Independência — Trocar resposta.minutos pelo realizado do espelho somente
+no argumento do comparador. c39:395.
+'R1 e espelho entregues ao comparador' [(460, 123)] → [(123, 123)].
+```
+
+## Reprodução e relação nominal
+
+A c39 instala e restaura cada mutante em memória durante o próprio teste. Para repetir os mutantes do censo, faça uma substituição por vez no método indicado e rode o ID da asserção com `PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest <ID>`, a partir de `app/`. O exemplo `ponto.tests.test_oraculo_r1_c38.SeloDoPisoC38Test.test_delegacao_opaca_na_finalizacao_aponta_o_inicio_da_thread`, com a condição de opacidade em `contar` substituída por `False`, reproduz os dois REDs de D1. `app/ponto/tests/test_oraculo_r1_c33.py:415` · `app/ponto/tests/test_oraculo_r1_c38.py:78` · `app/ponto/tests/test_oraculo_r1_c39.py:51`
+
+O recorte proposto tem **54 métodos nominais**, incluindo os três do recibo de ambiente. Os arquivos selecionados não declaram skip. A contagem efetiva e um eventual skip da pista ficam **[nao verificado]**. `app/core/tests/test_ambiente_do_run.py:43` · `app/ponto/tests/test_oraculo_r1_c38.py:77` · `app/ponto/tests/test_oraculo_r1_c39.py:80`
+
+```bash
+bin/suite.sh --dir /home/ronald/wt-codex-oraculo-e6-43-defeitos-174316 --only "ponto.tests.test_oraculo_r1_c33 ponto.tests.test_oraculo_r1_c34 ponto.tests.test_oraculo_r1_c35 ponto.tests.test_oraculo_r1_c37 ponto.tests.test_oraculo_r1_c38 ponto.tests.test_oraculo_r1_c39 ponto.tests.test_oraculo_r1_bateria ponto.tests.test_oraculo_r1_independencia core.tests.test_ambiente_do_run" -- --verbosity 2
+```
+
+`RegraC33Test` · `app/ponto/tests/test_oraculo_r1_c33.py:465`
+
+```text
+test_ocupacao_posicional_preserva_o_menor_custo_e_abstem_no_empate
+test_piso_legal_e_precedencia_passam_pela_regua_comum
+```
+
+`SeloDoPisoC34Test` e `SerieDoE6C34Test`, respectivamente · `app/ponto/tests/test_oraculo_r1_c34.py:15` · `app/ponto/tests/test_oraculo_r1_c34.py:31`
+
+```text
+test_selo_rejeita_precedencia_por_apelido_atribuido
+test_csv_publica_560_com_carimbo_distinto_do_historico
+```
+
+`SeloDoPisoC35Test` · `app/ponto/tests/test_oraculo_r1_c35.py:8`
+
+```text
+test_rejeita_apelido_atribuido_na_dependencia_transitiva
+test_rejeita_leitura_adicional_nos_leitores_exercitados
+```
+
+`SeloDoPisoC37Test` · `app/ponto/tests/test_oraculo_r1_c37.py:46`
+
+```text
+test_descobre_e_conta_chamadas_por_import_estrela
+test_import_estrela_respeita_ocultacao
+```
+
+`SeloDoPisoC38Test` · `app/ponto/tests/test_oraculo_r1_c38.py:77`
+
+```text
+test_delegacao_opaca_na_finalizacao_aponta_o_inicio_da_thread
+test_fugas_do_censo_estatico_apontam_o_consumidor
+test_delegacao_com_alvo_resolvido_conta_o_sitio_sem_executar
+test_delegacao_opaca_sem_vinculo_com_o_piso_fica_fora_do_censo
+test_callback_opaco_de_leitor_aponta_a_delegacao
+test_estrela_com_all_literal_importado
+test_estrela_externa_e_ciclo_sem_vinculo_preservam_o_neutro
+test_reimportacao_anterior_ou_posterior_no_modulo_e_na_funcao
+test_apelido_de_modulo_reexportado_e_tupla_indexada
+test_conta_duas_expressoes_na_mesma_linha
+test_from_captura_o_nome_e_atributo_le_o_vinculo_atual
+test_reimportacao_anterior_ou_posterior_a_publicacao_opaca
+test_publicacao_opaca_consumida_aponta_a_origem
+test_estrela_consumida_com_publicacao_opaca_aponta_a_origem
+test_estrela_com_publicacao_invalida_identifica_o_modulo
+```
+
+`PisoNoE6Test` · `app/ponto/tests/test_oraculo_r1_c39.py:80`
+
+```text
+test_leitor_devolve_300_e_a_autoridade_recebe_previsto_em_vez_de_bruto_480
+test_celula_sem_geradora_nem_vinculo_publica_piso_devido_e_aplicado_sobre_bruto_480
+test_praca_vigente_so_no_dia_trabalhado_vence_empresa
+test_vinculo_do_dia_trabalhado_fornece_praca_quando_o_posto_muda_no_fechamento
+test_praca_com_vigencia_futura_cede_para_convencao_da_empresa_no_dia
+test_convencao_inativa_da_praca_cede_para_convencao_ativa_da_empresa
+test_quatro_bordas_do_art71_nos_dois_estados_do_switch
+test_r1_entregue_ao_comparador_e_publicado_no_csv_depende_do_cadastro
+test_precedencia_dos_valores_e_empate_de_aplicacoes_cct
+test_retorno_da_autoridade_muda_piso_devido_e_pode_mudar_o_vencedor
+```
+
+`BateriaR1` · `app/ponto/tests/test_oraculo_r1_bateria.py:41`
+
+```text
+test_madrugada_na_borda_da_competencia
+test_madrugada_sem_entrada_e_com_volta
+test_pareamento_l115_posicao_e_controle_bug144
+test_vao_c9_e_duas_pontas_do_cadastro
+test_pausa_fixa_individual_e_recortada
+test_pausa_por_duracao_e_fixo_sem_janela
+test_abstem_no_residuo_sem_bordas
+test_pausa_livre_no_noturno_da_faixa_sem_numero_pontual
+test_comparador_expoe_mudanca_e_pago_sozinho_fica_sem_numero
+test_intermitente_sem_marcos_preserva_os_instantes_sem_atribuir_a_vespera
+test_pausa_mista_col114_do_cru
+test_l073_espera_o_instante_final_do_plantao
+test_celula_congelada_com_geradora_fora_da_vigencia
+test_projecao_crua_retratacao_e_fuso_no_corte
+```
+
+`SeloR1` · `app/ponto/tests/test_oraculo_r1_independencia.py:180`
+
+```text
+test_fronteira_do_valor_e_dos_dados
+test_a_porta_do_piso_protege_a_mesma_leitura_e_a_mesma_instancia
+test_a_leitura_do_piso_exige_o_dia_e_o_bruto_da_consulta
+test_a_leitura_do_piso_proibe_a_substituicao
+```
+
+`AmbienteDoRunTest` · `app/core/tests/test_ambiente_do_run.py:43`
+
+```text
+test_imprime_o_ambiente_do_run
+test_argv_do_test_e_o_que_vem_depois_de_test
+test_argv_que_nao_cabe_numa_palavra_nao_se_representa
+```
+
+## Mensagem de commit para `r.md` [nao verificado]
+
+O conteúdo do `r.md` segue nesta resposta. A lista fechada de escrita do brief autoriza os arquivos de teste. [nao verificado]
+
+```text
+Redesenhar o censo do piso e provar a origem do valor do R1
+
+OBRA: ORACULO-E6-43-DEFEITOS
+
+quem-mais-le: escala/models.py:594, core/regua_cct.py:189, ponto/calculador/periodo.py:208, ponto/calculador/regras.py:676, ponto/motor_calculo_v2.py:2084, escala/tests/test_w6x1_horario_por_dia.py:30, ponto/tests/test_inventario_escala.py:486. A composição tem chamadores em core/regua_cct.py:228, core/regua_cct.py:400 e core/regua_cct.py:478. O comparador recebe o R1 em ponto/management/commands/e6_oraculo.py:396.
+
+LEI-AKITA: origem=app/ponto/tests/test_oraculo_r1_c33.py:415, testemunha=app/escala/models.py:6 e app/ponto/oraculo_r1_dados.py:239, RED=app/ponto/tests/test_oraculo_r1_c38.py:78 e app/ponto/tests/test_oraculo_r1_c39.py:374 e app/ponto/tests/test_oraculo_r1_c39.py:395, quem-mais-le=app/ponto/tests/test_oraculo_r1_c33.py:24, juizes novos=0, padrao=fitness function
+```
+
+## 11/12 14:35 · sessao c8081dcb3cd2 · HOOK-STOP-V4-1012-2056 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: devolver ao chat, corrigir C4.2 e C4.3 e reconferir antes de abrir construtor | onde: bin/disjuntor.py:482
+
+### Q1 — Âncoras do aval
+
+| Âncora | Conferência na cópia |
+|---|---|
+| `:965–991` | Confere por função. `_b3_retoma` valida identidade, inode, tamanho e guardas. A leitura incremental usa essa retomada e reinicia no byte zero quando ela falha. `x_aval.txt:1`, `bin/disjuntor.py:967–997,1007–1010,1051–1055` |
+| `:463` | C4.1 corrige a referência de C3.1. A linha `:463` está vazia. `_b3_codigo` está em `:920–922` e delega a `_codigo`. `_COD` está em `:479` e a definição de `_codigo` começa em `:482`. A definição anterior em `:829–833` consta no anexo da main. `x_contrato_c4.md:51,58`, `bin/disjuntor.py:463,479–490,920–922`, `x_main_b3_codigo.txt:829–833` |
+| `:3936` | Confere por função. `_cache_do_dia` está em `:4457–4475` e pode devolver a soma acumulada após erro. A antiga `:3936` cai no censo de aberturas na cópia. `x_aval.txt:1`, `bin/disjuntor.py:3931–3939,4457–4475` |
+| `bin/gerar_sessao.py` | Confere. `acoes` percorre o transcript com iteração de texto sem limite de linha. `main` chama `acoes`, e o RELATO chama o gerador. `x_aval.txt:1`, `bin/gerar_sessao.py:34,45–76,85–99`, `bin/relato.sh:57` |
+
+As correções de C2 também apontam para os caminhos certos da porta do laudo, do ESTADO, do CLI do piso e do filtro de ID do Stop. A origem histórica das numerações e a vinculação Git da cópia ao hash declarado ficam [nao verificado]. `bin/disjuntor.py:2745–2761,2798–2815,4306,4551–4573,4750–4769`, `bin/gerar_estado.py:295–299`, `bin/orcamento_contexto.py:398–418,504–513`, `bin/hook_stop_fila1.py:1531–1536`
+
+### Q2 e divergências anteriores — Escopo e prova
+
+- **aval nao confere: C4.2 mantém uma identidade única, mas muda o que “sha do arquivo” identifica.** O anexo da main calcula o SHA-256 dos bytes do próprio `disjuntor.py`, com 16 dígitos hexadecimais. A cópia calcula um SHA-256 sobre a concatenação dos bytes de `disjuntor.py` e `orcamento_contexto.py`. Assim, uma alteração só em `orcamento_contexto.py` também invalida o resumo B3. C4.2 elimina a condicional da C3 e fixa o cálculo da v4, mas a equivalência ao método literal segue sem fechar pela LEI-AKITA 9. A referência às máquinas do cursor também está deslocada. A máquina do piso está em `:313–343` e sua chamada ao cursor em `:377–386`. `:398–418` é a semeadura, e `:504` abre o CLI. `x_aval.txt:1`, `x_contrato_c4.md:52,59`, `x_main_b3_codigo.txt:829–833`, `bin/disjuntor.py:479–490,920–922,972–973,1036–1039`, `bin/orcamento_contexto.py:313–343,377–386,398–418,504–513`, `CLAUDE.md:31–32`, `app/docs/LEIS.md:62`
+- **aval nao confere: C4.2(a) reduz a prova de identidade.** O `grep` literal nos quatro arquivos confirma um único cálculo de identidade nesse recorte. Os hashes da guarda e do selo têm funções próprias. O comando retira o wrapper que C3.2 explicitava e deixa de fora os dois módulos de leitura de sessões Codex. O SHA do wrapper na cópia é o da resposta promovida, usado no recibo da chamada. A prova de regra única precisa cobrir todos os leitores do censo que gravem ou confiram resumo. `x_contrato_c4.md:43,52,59`, `bin/disjuntor.py:482–490,909–922`, `bin/codex_pergunta.sh:1170–1181`, `bin/codex_limite_estado.py:99–124,131–162,185–213`, `bin/gerar_codex_estado.py:77–104`
+- **aval nao confere: C4.3 amplia a busca de arquivos, mas reduz o universo que precisa passar pelo cursor.** O `grep` literal encontrou os dois módulos antes omitidos. A classe (1), porém, admite só sessões Claude, e a classe (2) exige que o JSONL esteja fora de uma sessão. `codex_limite_estado.py` lê sessões de `~/.codex/sessions` sem limite de linha, inclusive pelo caminho do ESTADO. `gerar_codex_estado.py` lê arquivos da mesma fonte inteiros e extrai as respostas finais. Esses leitores ficam sem classe aplicável. Os eventos do wrapper são outra fonte: saem de `codex exec --json`, são gravados em `logs/codex` por padrão e seguem no inventário exigido por C2. O `grep` serve para descoberta, e a prova precisa seguir os chamadores. Por exemplo, `bin/codex_estado.sh` chama o gerador e fica fora da saída desse padrão. `x_aval.txt:1`, `x_contrato_c4.md:9,22,43,51,53,60`, `bin/codex_limite_estado.py:99–124,127–162,185–213`, `bin/disjuntor.py:4551–4567`, `bin/gerar_codex_estado.py:77–104,162–171`, `bin/codex_estado.sh:15,24–27,69–70`, `bin/codex_pergunta.sh:167,995–1005,1085–1088,1142–1150,1169`
+- **aval nao confere: C4.3 aceita a anotação `le_com_cursor`/`_linhas_brutas` sem exigir prova de passagem pela porta comum.** Na cópia, `_cache_do_dia` já chama `_linhas_brutas` diretamente, com teto de linha e laço próprio. O cursor usa outro laço de leitura. Marcar os dois caminhos como equivalentes deixaria passar a duplicação que o aval e o contrato C mandam curar. O aceite deve demonstrar, por chamador, a passagem pela porta única, o teto efetivo e o orçamento da chamada. `x_aval.txt:1`, `x_contrato_c4.md:12,22–25,60`, `bin/disjuntor.py:493–511,1000–1027,1058–1066,4457–4475`, `CLAUDE.md:11–16,22–32`
+
+Dos pontos retomados pela v7, a âncora de `_b3_codigo` está corrigida e a condicional saiu. A identidade literal e a cobertura do aceite seguem divergentes. A comparação integral com `x_confere_v6_r.md` fica [nao verificado], pois o seu texto não está no material fornecido. `x_confere_v7_r.md:1`, `x_contrato_c4.md:49–60`
+
+C3.5 confere como obrigação do laudo final. Seguem devidos na mesma volta o mutante `b`, a regex do `nao-sei`, o B1 parcial e a atribuição do `python3 -`, além da ordem da próxima vaga Opus à frente da PAREI-ESTACIONA e da preservação de `prlimit` e cerca até o pouso. O RELATO atribui o `python3 -` ao Bash da própria sessão chamando `agentes_sem_entrega`. Os resultados da candidata, a execução em produção, a ordem executada e a contenção efetivamente carregada ficam [nao verificado]. `x_aval.txt:1`, `x_contrato_c4.md:44,55`, `bin/tests/test_leitura_transcript_com_teto.sh:18–33,116–129,262–286,330–340`, `app/docs/RELATO.md:1236`, `app/docs/PROMPTS.md:3663`
+
+### Q3–Q6
+
+- **Q3 confere no texto.** `juiz unico` faz parte de `B3_LEIS`. O B3 guarda o merge de mão única da obra, e a fila pendente gera aviso no Stop. O registro da liberação desta obra no topo e seu efeito ficam [nao verificado]. `x_aval.txt:1`, `bin/disjuntor.py:156,1168–1191,2538–2555`, `bin/hook_stop_fila1.py:1964–1969`, `app/docs/CORTES.md:635–638`
+- **Q4 confere no texto.** O contrato exige os seis campos LEI-AKITA no commit, zero juiz novo e o padrão existente `single source of truth / um juiz por pergunta`. O recibo e a realização do padrão no diff ficam [nao verificado]. `x_contrato_c4.md:12,27,45`, `CLAUDE.md:58–66`, `app/docs/LEIS.md:59–60,144`, `app/docs/PLANO-PADROES.md:49,53–62`
+- **Q5 confere, 39 selos no recorte declarado.** Apliquei a fronteira de nome de arquivo ou módulo do JUIZ-FECHADA aos `bin/tests/test_*.sh`. Os seis nomes da C2 dão 37. Acrescentar o wrapper traz exatamente `test_acorda.sh` e `test_codex_sonda.sh`. O diff da candidata determina o recálculo, e a bateria host inteira e a suíte inteira verde seguem devidas antes do Opus final. Resultados [nao verificado]. `x_contrato_c4.md:46,54`, `bin/codex_pergunta.sh:293–302`, `bin/tests/test_acorda.sh:61`, `bin/tests/test_codex_sonda.sh:2,11`, `bin/suite_impacto_host.sh:5–23`, `bin/suite.sh:255–273`, `.claude/skills/cura-e-selos/SKILL.md:38–51`
+- **Q6 confere.** O Opus constrói em `wt-*` o diff inteiro que toca a pétrea, inclusive os módulos comuns do mesmo diff. O Opus final completo carimba. `x_contrato_c4.md:47`, `CLAUDE.md:220–223,268–278`, `bin/codex_pergunta.sh:293–302`
+
+A obra volta ao chat antes de abrir construtor. O rito, quando exigível, pede reconferência verde com prova da chamada real pelo wrapper e recibo do escritor existente, ou dispensa literal. A aplicação registrada do disparo de 2 para 4 e o recibo ficam [nao verificado]. As correções de escopo e prova se resolvem pela lei escrita, sob L-004, L-081 e L-117. `x_aval.txt:1`, `x_contrato_c4.md:3`, `x_preverif_v4_r.md:1`, `CLAUDE.md:185–209`, `bin/disjuntor.py:3598–3609,3683–3689,3884–3896`, `app/docs/LEIS.md:62,108,138`
+
+## 11/12 14:33 · sessao d8dfa640b8a0 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · verificador · origem=Code
+
+RESUMO: achado | proximo: testar a terceira aquisição com TXT vigente na empresa de destino | onde: app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:504
+
+**1. Bloqueio da c7 resolvido.** Se a leitura inicial aponta A e a releitura sob a trava do colaborador aponta B, a c8 manda desfazer a transação da tentativa e recomeça por B. Com B estável, confere a trava, passa o colaborador relido ao `competencia_do_fato` para obter o corte de B e consulta o K6 existente. TXT vigente encerra a etapa antes do previsto, da leitura do intervalo e da escrita da pauta. O teste exige K6 em `(B, 12, 2026)`, preservação de `(tentativas, erro)` e baixa do evento. Com B aberta, exige uma pauta de 60 min. Concorrência real em PostgreSQL [nao verificado]. `app/chamados/services/fabrica_da_celula.py:449` `app/chamados/services/fabrica_da_celula.py:462` `app/ponto/services/fechamento.py:1922` `app/core/juizes.py:352` `app/folha/export.py:693` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:460`
+
+**2. m1 e a base caem pelo motivo certo na transferência.** A asserção da linha 464 é de negócio. O evento deveria preservar `(2, 'erro anterior')`, mas ficou com três tentativas e erro de trava, tanto com B vigente quanto com B aberta. Reproduzi as duas falhas em memória com m1 e com a fábrica c7 reconstruída, cujo blob confere com o índice do delta. O `MaybeEncodingError` ocorreu ao serializar essas falhas no runner paralelo, conforme o recorte. A asserção da linha 504, isolada, verifica texto. As asserções seguintes verificam a falha observável do evento e zero chamadas a K6, mas deixam passar uma implementação que desiste após duas aquisições e escreve “3 tentativas”. `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:464` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:491` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:504` `x_diff_c7_c8.patch:2` `x_recorte_c8.txt:7`
+
+**3. Escopo do aval atendido na etapa nova.** Para o molde da pk 590, código 157, 720 min e intervalo zero, o teste exige 60 min de intrajornada indenizada e uma pauta de cadastro ao DP. A etapa usa o piso e os juízes existentes. O diff traz zero ramos SDF, zero alterações na `GUARDA_COMPETENCIA` ou na porta financeira da REGEN e zero juízes novos em `core/juizes.py`. Em competência entregue, a etapa para em K6. A baixa em `processado_em` é escrita na fila. `x_aval_0912.txt:1` `x_diff_base_c8.patch:1` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:79` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:113` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:381` `app/chamados/services/fabrica_da_celula.py:413` `app/chamados/services/fabrica_da_celula.py:468` `app/chamados/reconciliador.py:1643`
+
+O leitor estrito propaga cadastro malformado. O `ValidationError` do validador de piso sinaliza a insuficiência prevista pelo ramo (b). Após três divergências, o laço levanta `EntregaNaoTravada` ao consumidor, que registra traceback, mantém pendentes os eventos daquela data, incrementa `tentativas` uma vez e devolve a falha ao comando no resumo da rodada. `app/ponto/juiz_batida.py:158` `app/escala/models.py:592` `app/chamados/services/fabrica_da_celula.py:450` `app/chamados/services/fabrica_da_celula.py:479` `app/chamados/reconciliador.py:1615` `app/chamados/reconciliador.py:1630` `app/chamados/reconciliador.py:1644` `app/chamados/management/commands/consumir_eventos_celula.py:31`
+
+**4. Ordem de travas e contraexemplos.** A etapa roda após o `atomic` da fábrica anterior e da HE e toma Empresa → Colaborador, a mesma ordem do fechamento. Se já houver trava de colaborador, exige a precedência da empresa. Há teste para a ordem inversa. A porta de transferência troca a empresa do cadastro e grava sob a mesma trava de colaborador, o que situa a corrida antes da aquisição dessa trava pela pauta. `app/chamados/reconciliador.py:1607` `app/chamados/services/fabrica_da_celula.py:449` `app/folha/export.py:643` `app/ponto/services/fechamento.py:2253` `app/colaboradores/views.py:1469` `app/colaboradores/services/colaborador.py:84` `app/colaboradores/services/colaborador.py:152` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:357`
+
+- **Aberto e exportado no mesmo lote.** O teste exige que só o dia aberto chegue ao previsto e ao cadastro. Ele fica pendente com o erro. O exportado conserva `tentativas` e `erro` e recebe `processado_em`. A marcação de falha da pauta filtra pela data. `app/chamados/reconciliador.py:1630` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:301`
+- **Duas rodadas.** Dois eventos novos do mesmo dia de 720 min deixam uma única cabeça de 60 min. A consulta que antecede a escrita inclui cabeças concluídas, e o teste de replay confirma que a pauta fechada permanece fechada. A decisão sobre a unidade da pauta continua com Ronald. `app/chamados/services/fabrica_da_celula.py:421` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:219` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:245` `x_verif_c7_r.md:27`
+
+**5. Quem mais lê.** O reconciliador é o único chamador de produção localizado para a etapa. O cron aciona o comando que expõe falhas, adiamentos, pendentes e mortos. A aba do DP lê a pauta e seu contador. No diff contra a main, o juiz da batida, o motor v2, o calculador e `diff_calculador` usam o modo padrão de `intervalo_cadastrado`. A pauta é quem opta pela leitura estrita. `app/chamados/reconciliador.py:1623` `app/config/crons.py:394` `app/chamados/management/commands/consumir_eventos_celula.py:31` `app/pautas/services.py:203` `app/pautas/views.py:29` `app/ponto/juiz_batida.py:374` `app/ponto/juiz_batida.py:416` `app/ponto/motor_calculo_v2.py:935` `app/ponto/calculador/periodo.py:514` `app/ponto/calculador/alimentacao.py:471` `app/ponto/calculador/alimentacao.py:579` `app/ponto/management/commands/diff_calculador.py:170` `app/chamados/services/fabrica_da_celula.py:413`
+
+**6. Mutante sobrevivente.** Troquei em memória `range(limite)` por `range(limite - 1)`, mantendo `limite = 3`. Os três testes novos passaram com dublês. Em A → C → B, com B estável e TXT vigente, a c8 adquiriu A, C e B, consultou K6 em B e deu baixa preservando `(2, 'erro anterior')`. O mutante adquiriu só A e C, fez zero chamadas a K6 e deixou o evento pendente com `tentativas=3` e a mensagem “mudou nas 3 tentativas”. Sobrevivência nos 443 testes [nao verificado]. `app/chamados/services/fabrica_da_celula.py:450` `app/chamados/services/fabrica_da_celula.py:479` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:378` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:491`
+
+O recorte registra 443 testes OK na candidata. Os oito blobs da cópia conferem com os índices fornecidos. Identidade do commit inteiro, competência efetiva, TXT, pauta e pagamento da pk 590 em produção [nao verificado]. `x_recorte_c8.txt:1` `x_diff_base_c8.patch:1` `x_aval_0912.txt:1` [nao verificado]
 
 ## 11/12 14:30 · sessao c4c45951a0bd · COMPETENCIA-PAGA-UM-JUIZ · verificador · origem=Code
 
@@ -428,167 +803,4 @@ O RELATO atribui o `python3 -` ao Bash da sessão e o OOM das 03:00 à mesma cla
 
 Entrega em texto, conforme a regra de somente leitura.
 
-## 11/12 14:13 · sessao 26453229eabc · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | proximo: provar o veto na transferência para empresa com TXT vigente | onde: app/chamados/services/fabrica_da_celula.py:460
-
-**1. Bloqueio 2 — resolvido com empresa estável.** A etapa abre seu próprio `atomic` depois da fábrica antiga e da HE. Toma Empresa → Colaborador, relê a célula por colaborador e data, confere a trava da empresa relida e consulta K6 antes de calcular o previsto ou interpretar o cadastro. A ordem é a mesma da porta de entrega e do fechamento. Se já houver Colaborador travado, a etapa exige que a Empresa tenha sido travada antes. O teste recusa a ordem inversa. Concorrência real em PostgreSQL [nao verificado]. `app/chamados/reconciliador.py:1607` `app/chamados/services/fabrica_da_celula.py:449` `app/folha/export.py:599` `app/ponto/services/fechamento.py:1088` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:354`
-
-O K6 é o juiz existente `folha.export.competencia_entregue`, alimentado por `competencia_do_fato` da célula relida. O teste usa 12/11, corte 10 e TXT de 12/2026. Exige zero chamadas ao previsto e ao leitor de intervalo e confirma a emissão em 12/2026 após invalidação e novo evento. A releitura SQL carrega `tipo_escala` via `select_related` antes de K6. `app/core/juizes.py:352` `app/ponto/services/fechamento.py:1925` `app/chamados/services/fabrica_da_celula.py:455` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:265`
-
-**2. Escopo literal — o veto ao exportado ainda tem uma brecha.** A c7 pode ler o colaborador na empresa A, a transferência para B pode concluir antes da trava do colaborador, e a releitura pode encontrar B com TXT vigente. A conferência da trava de B levanta `EntregaNaoTravada` antes de K6. Reproduzi em memória com dublês de persistência e travas. O evento ficou pendente, passou de duas para três tentativas e teve `erro` sobrescrito, com zero pauta e zero chamada a K6. A transferência entre empresas existe na porta de posto. Ocorrência em produção [nao verificado]. `app/colaboradores/views.py:1462` `app/colaboradores/services/colaborador.py:152` `app/chamados/services/fabrica_da_celula.py:443` `app/folha/export.py:649` `app/chamados/reconciliador.py:1615` `app/chamados/reconciliador.py:1630`
-
-O diff implementa o ramo (b) pelo piso existente. O teste do molde 157 exige 60 min na apuração e pauta ao DP. O diff acrescenta zero ramos SDF por empresa ou texto, zero juízes em `core/juizes.py` e zero alterações na `GUARDA_COMPETENCIA` ou na porta financeira da REGEN. O erro de cadastro malformado sobe até o consumidor, que registra traceback, persiste o erro na data e devolve `falhas=1`, sem relançar a exceção ao comando. A leitura estrita dispensa o fallback legado. `x_aval_0912.txt:1` `x_diff_base_c7.patch:1` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:110` `app/ponto/juiz_batida.py:158` `app/chamados/reconciliador.py:1615` `app/chamados/reconciliador.py:1630` `app/chamados/management/commands/consumir_eventos_celula.py:31`
-
-**3. Quem mais lê.** O cron chama o consumidor, e o comando exibe `falhas`, `adiados` e a saúde da fila. O consumidor é o único chamador de produção encontrado para `pautar_intervalos_por_eventos`. A aba do DP lê a pauta e o contador gravados pelo escritor de Pautas. O juiz da batida, o motor v2, o calculador e `diff_calculador` continuam no modo padrão de `intervalo_cadastrado`. `app/config/crons.py:394` `app/chamados/management/commands/consumir_eventos_celula.py:31` `app/chamados/reconciliador.py:1623` `app/pautas/services.py:203` `app/pautas/views.py:29` `app/ponto/juiz_batida.py:374` `app/ponto/juiz_batida.py:416` `app/ponto/motor_calculo_v2.py:935` `app/ponto/calculador/periodo.py:514` `app/ponto/calculador/alimentacao.py:471` `app/ponto/management/commands/diff_calculador.py:170`
-
-**4. Contraexemplos.** Em memória, com empresa estável, o erro ficou só no dia aberto nas duas ordens do lote. O evento exportado recebeu apenas `processado_em` e conservou `tentativas` e `erro`. Uma célula que virou folga entre a seleção e a trava gerou zero pauta. Dois consumos com novos eventos do mesmo dia geraram uma cabeça. A c7 preserva a chave e os testes da c6 sobre a unidade da pauta. O bloqueio 1 não se agravou. `app/chamados/reconciliador.py:1629` `app/chamados/services/fabrica_da_celula.py:403` `app/chamados/services/fabrica_da_celula.py:421` `app/chamados/services/fabrica_da_celula.py:455` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:216` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:298` `x_diff_c6_c7.patch:1`
-
-**5. RED da base.** Os três motivos funcionais conferem com o delta e a sonda anexada. A c6 chama o previsto com TXT vigente, atribui ao evento exportado o erro do dia aberto e sai no dia curto antes de travar Empresa. O teste do cadastro inválido agora mantém o DNA válido, observa previsto de 720 e chega ao leitor. Esse teste já passa na c6 com o leitor estrito e falha com o leitor anterior. O recorte informa 440 OK na candidata e três falhas em 16 testes na base. Os tracebacks do RED Django e a exclusão de falha de fixture nessa execução [nao verificado]. `x_recorte_c7.txt:1` `x_recorte_c7.txt:2` `x_c7_r.md:20` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:141` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:278` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:322` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:346`
-
-**6. Mutante.** Na linha 464, trocar `_pauta_intervalo_por_emitir(atual, mes, ano)` por `_pauta_intervalo_por_emitir(cel, mes, ano)`. A troca preserva as travas e K6, mas julga a célula antiga. Em memória, a c7 emitiu zero pauta após a regeneração para folga, e o mutante emitiu uma pauta indevida de 60 min. Os testes da trava mantêm a célula estável entre as duas leituras. Sobrevivência nos 440 testes [nao verificado]. `app/chamados/services/fabrica_da_celula.py:455` `app/chamados/services/fabrica_da_celula.py:464` `app/chamados/tests/test_intervalo_cadastrado_abaixo_do_minimo.py:326` `app/ponto/portas/celula.py:345`
-
-Os oito blobs da cópia conferem com os índices do diff fornecido. A identidade do commit inteiro [nao verificado]. Para a pk 590 real, o anexo informa código 157, 720 min de trabalho e cadastro zero. Datas, competência efetiva, TXT, pauta e pagamento em produção [nao verificado]. `x_diff_base_c7.patch:1` `x_aval_0912.txt:1` [nao verificado]
-
-## 11/12 14:12 · sessao 66f857c9f783 · ORACULO-E6-43-DEFEITOS · verificador · origem=Code
-
-RESUMO: bloqueia 3 | proximo: fechar a observação da thread até o término e comprovar o aceite focal e a liberação | onde: app/ponto/tests/test_oraculo_r1_c33.py:119
-
-1. **Censo da c46 — espera feita, observação ainda incompleta.** A c47 espera a sentinela no CPython 3.12 e usa `join()` com `is_done()` no 3.13. O prazo vencido reprova com o sítio de criação. Os dois controles novos passaram localmente no 3.12.3. O primeiro contou `Limpeza.__del__` em `leitor.py:8` e reprovou o inventário vazio. O segundo reprovou o destrutor bloqueado com origem `leitor.py:12`. A execução nominal desses controles na imagem 3.13 fica [nao verificado]. `app/ponto/tests/test_oraculo_r1_c33.py:130`, `:154`, `:166` · `app/ponto/tests/test_oraculo_r1_c38.py:106`, `:110` · `app/ponto/tests/test_oraculo_r1_c37.py:38` · `app/Dockerfile:1`
-
-   **Acréscimo exato.** Cobrir a integridade do perfil e os erros até a junção. A checagem de `sys.getprofile()` termina com o alvo. Em sonda só em memória, um `__del__` que executou `sys.setprofile(None)` antes de `oficial(300)` deu `rc=0` e inventário vazio. Outro chamou `oficial(300)` e lançou `RuntimeError`. O subprocesso publicou a chamada com `rc=0` e deixou o erro apenas em `stderr`, que o pai descarta nesse caminho. Registrar a interrupção do perfil e capturar o erro de finalização da thread observada, com a exceção original encadeada e o sítio de criação. Acrescentar os dois controles e exigir RED na pista. O diagnóstico estático da origem da opacidade fica fora do recorte do LAÇO #7. `app/ponto/tests/test_oraculo_r1_c33.py:113`, `:173`, `:389` · `app/ponto/tests/test_oraculo_r1_c38.py:12` · `x_decisao_1355_r.md:5`
-
-2. **Aceite focal da c46 — asserção de 360 feita, recibo faltando.** A c39 exige aplicado `15` aos `360` minutos nos dois switches. O mutante consulta `361` e precisa produzir aplicado `60`, mantendo o devido em `15`. Os casos M1–M7 também têm contraprovas no código. O recorte informa `76d8d1479`, `rc=0`, `Ran 81` e `skipped=1`. Os nove labels propostos declaram 55 métodos. A composição dos outros 26, o nome e a condição do skip, sua legitimidade e a execução individual dos casos ORM ficam [nao verificado]. `app/ponto/tests/test_oraculo_r1_c39.py:267`, `:288`, `:314`, `:322`, `:386`, `:393`, `:450` · `x_red_c47.txt:1` · `x_decisao_1355_r.md:6`
-
-   **Acréscimo exato.** Anexar o recibo raspado com SHA completo, Python, labels efetivos, relação nominal que feche os 81 e ID e motivo exato do skip. Juntar os REDs iniciais de M6/M7 e, no ORM real, registrar por caso e switch a asserção, o esperado e o observado do original e de cada mutante isolado, inclusive `15 → 60` no aplicado aos `360`. `app/core/tests/test_ambiente_do_run.py:50` · `app/ponto/tests/test_oraculo_r1_c39.py:233`, `:402` · `x_decisao_1355_r.md:6`
-
-3. **Liberação da c46 — aval apresentado, registro e ordem de pouso pendentes de prova.** O literal fornecido descongela a construção e responde à pergunta de desenho. A cópia ainda traz o congelamento e a pergunta abertos. **Acréscimo exato.** Apresentar o registro `DESENHO ORACULO-E6-43-DEFEITOS` com lei, resposta, sítio e ID do aval, a baixa `RESPONDIDA` e as linhas dos LAÇOS #4 a #7. Para pousar, comprovar também o pouso prévio do comboio e a `LEI-AKITA` no corpo do commit efetivo, além da inteira certificada no SHA de pouso e do opus final novo. Os três blobs conferem com as pós-imagens do patch. O vínculo Git ao SHA e o corpo efetivamente commitado ficam [nao verificado]. `x_tudo_anda.txt:1` · `x_decisao_1355_r.md:12`, `:14` · `app/docs/RELATO.md:1`, `:24` · `diff_c46_c47.patch:1` · `CLAUDE.md:58` · `bin/pista_certifica.sh:6`
-
-**Demais conferências**
-
-- **Independência.** O item (1) foi respeitado no delta. A c39 substitui a resposta do espelho por `dias=[]` e verifica o CSV gerado pelo caminho `Command.handle → carregar_periodo`. Os dois casos novos da c38 usam fontes em memória. `x_tudo_anda.txt:1` · `app/ponto/tests/test_oraculo_r1_c39.py:205` · `app/ponto/management/commands/e6_oraculo.py:363` · `app/ponto/tests/test_oraculo_r1_c38.py:106`
-- **Origem dos esperados.** As bordas `0/15/15/60` estão fixadas pelo art. 71. O DNA congelado vem da L-020. A L-032 e o aval de `max(cadastro, piso)` sustentam a precedência numérica. A L-034/O211 sustenta o regime, a especificidade e o empate entre aplicações. `30/100` são valores das fixtures e `35/45/20` são estímulos controlados. A fonte normativa separada de cada desempate de rótulo fica [nao verificado]. `app/escala/models.py:6` · `app/docs/LEIS.md:71`, `:80`, `:82` · `app/docs/PROMPTS.md:1074`, `:1221` · `app/ponto/tests/test_oraculo_r1_c39.py:42`, `:393`, `:417`, `:436`
-- **Mutante que passa pela matriz focal.** Em `MotorBase._intra_minima`, arredondar `241` para `240` só na consulta aplicada conserva a chamada e o devido. A sonda direta deu aplicado `15 → 0`. `test_quatro_bordas_do_art71_nos_dois_estados_do_switch` deveria morrer com uma asserção de aplicado `15` também aos `241`, nos dois switches. A sobrevivência na inteira fica [nao verificado]. `app/ponto/motor_calculo_v2.py:2084` · `app/ponto/tests/test_oraculo_r1_c39.py:396`
-- **Asserções anteriores.** No delta c46→c47, nenhuma asserção foi removida ou afrouxada. A ocupação posicional e o selo de independência seguem presentes. O laudo anterior registra retiradas históricas de asserções do censo estático. A comparação independente dos commits c33→c46 fica [nao verificado]. `diff_c46_c47.patch:1` · `app/ponto/tests/test_oraculo_r1_c33.py:417` · `app/ponto/tests/test_oraculo_r1_independencia.py:190` · `x_verif_c46_r.md:25`
-- **Isolamento.** A c39 usa data fixa, `timezone.now` congelado, fixtures próprias e CSV em memória. As sondas de thread rodam em subprocesso com prazos, e a thread deliberadamente bloqueada exige RED. O delta preserva o relançamento dos erros do alvo. A perda de erro na finalização está no bloqueio 1. A revisão foi só leitura. `app/ponto/tests/test_oraculo_r1_c23.py:16` · `app/ponto/tests/test_oraculo_r1_c39.py:83`, `:147`, `:205` · `app/ponto/tests/test_oraculo_r1_c38.py:110` · `app/ponto/tests/test_oraculo_r1_c33.py:121`, `:389`, `:443`
-
-## 11/12 14:11 · sessao dfafaf95c374 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
-
-Implementei a cura D2. A recusa de colisão reverte a operação, restaura a instância da irmã e propaga a mesma exceção sem gravar motivo ou ocorrência na principal. [materializacao.py](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/chamados/services/materializacao.py:1902)
-
-Os **42 testes sem banco passaram**. Os três mutantes falharam como esperado: desativar a proteção da recusa perdeu a exceção, retirar a restauração deixou a instância alterada e retirar a releitura de `fechada_em` fez a cauda tentar fechar de novo. [RED-CERTO e diffs](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:10) [nao verificado]
-
-O novo `TransactionTestCase` exige `(0, 0, True)` com o beco fechando antes da cauda e `(0, 1, False)` no dia aberto. A execução com commit real e a certificação pelo Code e pelo opus seguem **[nao verificado]**, conforme a restrição de acesso a banco desta volta. [Teste de quitação](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/chamados/tests/test_a27_recusa_com_dono.py:241) · [r.md](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:1) [nao verificado]
-
-## 11/12 14:09 · sessao 2645c6da6137 · HOOK-STOP-9G-1012-1335 · verificador · origem=Code
-
-RESUMO: vermelho | bloqueia 4 | proximo: devolver ao construtor para fechar o censo, corrigir a retomada e as falhas abertas, acertar a LEI-AKITA e rodar a suite de selos antes do opus final | onde: bin/disjuntor.py:979
-
-Os cinco arquivos alterados conferem com os hashes de blob do diff fornecido. O hash do commit, as execuções dos selos e dos mutantes e a ocorrência dos contraexemplos em produção ficam **[nao verificado]**. Esta é a entrega de `r.md` em texto, conforme a regra de somente leitura. `diff_v4.patch:2`, `x_selos.txt:1–22`, `x_mutantes.txt:5–13` [nao verificado]
-
-### 1. Censo e teto — bloqueia 1
-
-**O censo continua aberto. `gerar_sessao.py` está expressamente no aval.** `acoes` percorre o transcript até EOF com iteração de texto sem limite por linha. A janela de horas filtra depois da leitura. O leitor é chamado pelo relato, cujo timer está configurado para cinco minutos. `x_aval.txt:1`, `bin/gerar_sessao.py:45–76`, `bin/relato.sh:57`, `bin/hasner-relato.timer:6`
-
-| Leitor do CONFERE | Limite no archive |
-|---|---|
-| B3 integral e incremental | **64 MiB por linha**. Ambos podem varrer até EOF. O integral usa `_linhas_brutas` via `_linhas` e o incremental chama `_b3_le_arquivo` com `teto=None`. `bin/disjuntor.py:493–511,808–820,1000–1027,1051–1055` |
-| `agentes_sem_entrega` e `piso_do_ciclo` | **256 MiB nominais por chamada**, com possibilidade de ler quase mais uma linha de 64 MiB, além da sondagem e das guardas. O teste do orçamento ocorre antes de `readline(64 MiB)`. O `readline()` sem limite do CONFERE foi eliminado. `bin/disjuntor.py:476,493,533,984–995,1015–1027`, `bin/orcamento_contexto.py:377–386` |
-| `medir_b1`, inclusive sem `raiz` explícita | **64 MiB por linha**, com `teto=None` para o total. A chamada sem `raiz` também passa pelo estado do cursor na raiz padrão. `bin/disjuntor.py:211–212,641–652,1000–1027,1063–1080` |
-| `ultima_fala` e `medir_contexto` | **4 MiB de cauda** em ambos. A leitura agora tem tamanho explícito. A inferência de modelo e a janela de ausência usam `ultima_fala`. `bin/disjuntor.py:2891–2904,4042–4046`, `bin/orcamento_contexto.py:65,95–104,114–125` |
-| `_agentes_24h`, `_cache_do_dia`, `inicio_do_transcript` e `semear_pisos` | **64 MiB por linha**, com laços fora do cursor. Em `_agentes_24h` e `inicio_do_transcript`, a busca pode chegar ao EOF. `_cache_do_dia` varre os arquivos selecionados, e `semear_pisos` ainda monta uma lista de registros retidos por arquivo. `bin/disjuntor.py:493–505,4457–4475,4750–4769`, `bin/orcamento_contexto.py:161–172,286–306,398–418` |
-| `hook_stop_fila1.py` | Delega as leituras de agentes, piso, contexto, B3 e B4. Valem os limites de cada leitor chamado. `bin/hook_stop_fila1.py:1275–1285,1419–1427,1693–1717` |
-| `gerar_sessao.py`, sessões Codex e eventos do wrapper | **Sem teto de bytes ou de linha.** `codex_limite_estado.py` tem três varreduras por arquivo. `gerar_codex_estado.py` carrega o arquivo inteiro. O wrapper usa `grep -m1` para `thread_id` e pode varrer até EOF na busca de erros. `bin/gerar_sessao.py:45–76`, `bin/codex_limite_estado.py:99–124,131–162,185–213`, `bin/gerar_codex_estado.py:77–104`, `bin/codex_pergunta.sh:1144–1150,1169` |
-
-Fora da **seção 2** do CONFERE, `_final_do_agente` está no archive e passa por `_linhas`. Tem teto por linha e pode chegar ao EOF procurando o primeiro `user`. O grep por JSONL e `transcript_path` em `bin/` não revelou outro leitor de produção sem teto além dos listados acima. Em `bin/tests/`, a prova do wrapper lê o JSONL da chamada até EOF e o espião do B3 carrega fixtures inteiras, ambos já apontados no CONFERE. `bin/disjuntor.py:493–511,2745–2761`, `bin/alarme_sessao_ociosa.py:48–63`, `bin/retencao_disco.py:344–354`, `bin/tests/prova_codex_pergunta_real.sh:214–230`, `bin/tests/test_b3_solta_sozinho.sh:1590–1598`
-
-### 2. Retomada e veredito do B3 — bloqueia 2
-
-**A reescrita no meio pode esconder uma reprovação nova e afrouxar a trava.** Se dispositivo, inode e tamanho continuarem compatíveis, `_b3_retoma` valida até 256 bytes do começo e 1 KiB imediatamente anterior a `pos`. Uma alteração de mesmo comprimento no meio do prefixo já lido passa pelas duas guardas. O cursor retoma em `pos` com o resumo antigo. Se estiver no EOF, o B3 devolve esse resumo sem examinar o registro alterado. `bin/disjuntor.py:830,925–936,967–997,1007–1022,1051–1055`
-
-Um `SubagentHandback` de verificador final com `REPROVADO`, ausente do resumo antigo, deixaria de entrar em `achados` e de ser gravado em `reprovados`. A primeira reprovação já basta para armar o B3. Sem achados, a varredura pode registrar `[True]` no PreToolUse, e o merge de mão única consulta o estado sem reler o transcript. Enquanto a entrada continuar válida, novas chamadas podem repetir a omissão. A ocorrência real em produção fica **[nao verificado]**. `bin/disjuntor.py:152,850–879,1496–1516,1901–1915,1964–2004,2548–2555,4315–4320`
-
-### 3. Parcial e falhas que abrem a guarda — bloqueia 3
-
-**Parcial bem-sucedida é conservadora nos dois consumidores do hook.** Agentes acrescenta `AGENTES_NAO_SEI`. `_guarda_clear` adia o `/clear` mesmo quando só há o sentinela. O Stop inclui todos os B1 já disparados no recado de `TaskStop`. `medir_b1` lê até EOF, salvo erro, e por isso não toma decisão sobre uma parcial por orçamento de chamada. `bin/disjuntor.py:527–546,641–652`, `bin/hook_stop_fila1.py:1275–1285,1521–1536,1715–1720`
-
-**O teto de linha cria uma saída menos restritiva.** Uma linha superior a 64 MiB antes de um lançamento legível faz `agentes_sem_entrega` devolver `None`. A guarda do `/clear` produz motivo vazio e o Stop converte `None` em conjunto vazio, omitindo o recado de B1 que a leitura integral encontraria. No transcript do agente, o mesmo erro faz `medir_b1` devolver `disparo=False`, mesmo com cópia e uso suficientes nos demais registros. O PreToolUse nega ferramentas só quando `disp` é verdadeiro. Um B1 já memorizado segue disparado. A trava do cursor ocupada é outra falha que chega às mesmas saídas. `bin/disjuntor.py:378–387,527–542,650–672,684–705,1019–1027,1063–1080,4321–4326`, `bin/hook_stop_fila1.py:1275–1285,1715–1720`
-
-Há também perda com leitura completa: `_b1_maquina.bruto` exige os bytes literais de `"timestamp"` antes de decodificar JSON. Uma chave JSON válida com o `t` escrito como `\u0074` era interpretada pela leitura antiga e agora pode fazer o B1 responder “vivo ha menos” ou “sem tokens”. No piso, uma parcial devolve `None` e conserva a pendência. Se ainda não houver piso registrado, o C1 fica sem gatilho até uma leitura completa. `diff_v4.patch:114–165`, `bin/disjuntor.py:607–626,653–664,1030–1033`, `bin/orcamento_contexto.py:254–261,377–395`, `bin/hook_stop_fila1.py:1419–1427`
-
-### 4. Mutante `encolhe`
-
-**O mutante descrito é distinguível.** O cursor pode guardar `tam > pos` porque registra o tamanho observado, mas só confirma a posição até o último `\n`. Considere um transcript com uma cauda provisória sem `\n`. Retire essa cauda e altere um registro no meio do prefixo, mantendo o inode, a posição do último `\n` e ambas as guardas. O novo tamanho fica igual a `pos` e abaixo do `tam` antigo. O original reinicia pelo teste de tamanho. Com a comparação ao tamanho atual removida, as guardas passam e o resumo anterior é aceito. `bin/disjuntor.py:974–997,1019–1045`, `x_mutantes.txt:8`
-
-O selo atual muda o ID já na primeira linha ao encolher. A guarda da cabeça derruba a retomada mesmo sem o teste de tamanho. O verde desse caso deixa a condição sem prova própria. `bin/tests/test_leitura_transcript_com_teto.sh:178–195`, `bin/disjuntor.py:984–985`
-
-### 5. Selos alterados e recibo
-
-- **`c_inc_le_so_o_novo` afrouxa a régua de I/O.** Com os 256 bytes atuais, a folga adicional de até 768 bytes por decisão corresponde a três leituras da cabeça. Como o limite esperado vem de `_B3_CABECA` no módulo testado, aumentar a constante também aumenta o que o selo aceita. O `getattr` ainda permite que a ausência da constante seja tratada como zero. As asserções de veredito continuam explícitas. `bin/disjuntor.py:925–936`, `bin/tests/test_b3_solta_sozinho.sh:1597–1598,1609–1634`
-- **`_piso_anda` preserva a mordida específica do P18.** A implementação chama `_primeiro_turno` e resolve um primeiro turno sem usage como `nada`. Se o mutante antigo pular esse turno, o turno artificial devolve sua marca e deixa a pendência para o turno seguinte. O selo continua proibindo registrar o piso do segundo turno nesse cenário. `bin/orcamento_contexto.py:309–337,366–374`, `bin/tests/test_disjuntor.sh:179–189,2135–2137`
-- **`laudo_opus.md` é o nome correto.** Casa com `LAUDO_NOME_RE`, e a asserção continua exigindo `[[None], [g], [g]]` para os três casos de declaração. `bin/disjuntor.py:2621,2667–2682`, `bin/tests/test_b3_solta_sozinho.sh:678–689`
-
-### 6. LEI-AKITA — bloqueia 4
-
-Os `except Exception` de agentes, B1, início, piso e placar já existiam nos caminhos alterados. O efeito novo é que eles também convertem a linha acima do teto ou falhas do cursor em `None`, `disparo=False` ou descarte do restante do arquivo. `_cache_do_dia` conserva os valores recolhidos antes do erro e devolve a soma sem marcar que ficou parcial. A porta do laudo trata a falha do transcript como obra não provada e recusa a escrita. `diff_v4.patch:58–165`, `bin/disjuntor.py:532–542,649–652,2745–2761,2811–2815,4463–4475,4754–4769`, `bin/orcamento_contexto.py:161–172,377–395`
-
-Há duas derivações em paralelo. `_linhas_brutas` e `_b3_le_arquivo` têm seus próprios laços e checagens do teto de linha. `_piso_anda` compartilha a escolha do primeiro turno, mas redescobre os marcos que `_marcos_do_transcript` também julga. O filtro por bytes do piso pode perder um marco ou turno com escapes JSON válidos. Isso contraria a regra do leitor único do aval e os itens 1 e 2 da LEI-AKITA. `x_aval.txt:1`, `CLAUDE.md:11–16`, `bin/disjuntor.py:493–511,1015–1033`, `bin/orcamento_contexto.py:317–343,354–374,406–411`
-
-**A linha tem os seis campos, inclusive `padrao=n/a (instrumento)`. O rótulo é inadequado para a cura.** O selo automatizado pode aceitar `n/a` para esse conjunto de arquivos, pois sua checagem de código de negócio se restringe a `app/`. O `CLAUDE.md` exige que a cura nomeie o padrão que realiza. **Single Source of Truth / um juiz por pergunta** é o padrão documentado que corresponde ao aval. A atribuição do `python3 -` consta no RELATO como Bash da própria sessão chamando `agentes_sem_entrega`, com a execução em produção **[nao verificado]**. `x_msg_commit.txt:23–24,43`, `CLAUDE.md:58–66`, `bin/tests/test_lei_akita.sh:151–153,337–355`, `app/docs/PLANO-PADROES.md:49–55`, `app/docs/RELATO.md:1236`
-
-### 7. Selos ausentes de `x_selos.txt`
-
-**24 selos nomeiam literalmente pelo menos um dos três arquivos e faltam nas seis caudas fornecidas.** `x_selos.txt:1–22`
-
-- `bin/tests/test_censo_antes_da_vaga.sh:16`
-- `bin/tests/test_codex_n_vagas.sh:29`
-- `bin/tests/test_codex_pergunta.sh:86`
-- `bin/tests/test_cpuset_de_teste.sh:23`
-- `bin/tests/test_disco_estado.sh:30`
-- `bin/tests/test_handoff_sessao.sh:145`
-- `bin/tests/test_hook_esperando_com_prova.sh:199`
-- `bin/tests/test_hook_estado_e_a_coluna.sh:36`
-- `bin/tests/test_hook_le_o_marcador.sh:23`
-- `bin/tests/test_hook_nao_cobra_congelado.sh:10`
-- `bin/tests/test_hook_nao_escreve_parei.sh:11`
-- `bin/tests/test_hook_nao_para_por_processo.sh:21`
-- `bin/tests/test_hook_parei_casa_id_inteiro.sh:36`
-- `bin/tests/test_hook_parei_com_andavel.sh:13`
-- `bin/tests/test_hook_parei_so_lei.sh:23`
-- `bin/tests/test_hook_parei_trava_o_item_em_curso.sh:16`
-- `bin/tests/test_hook_stop_borda.sh:49`
-- `bin/tests/test_hook_stop_saida_valida.sh:14`
-- `bin/tests/test_hook_stop_vivo.sh:4`
-- `bin/tests/test_mao_unica.sh:9`
-- `bin/tests/test_parei_estaciona_so_a_obra.sh:21`
-- `bin/tests/test_rc_sem_colher.sh:3`
-- `bin/tests/test_relato_prova_no_stop.sh:12`
-- `bin/tests/test_wrapper2_lista_fechada.sh:4`
-
-Pelo critério mais amplo do repositório, que também reconhece o nome do módulo sem `.py`, entram mais três. Seus resultados também ficam **[nao verificado]**. `bin/codex_pergunta.sh:293–302`, `x_selos.txt:1–22`
-
-- `bin/tests/test_interrompidas_estado.sh:15`
-- `bin/tests/test_raias_viva.sh:11`
-- `bin/tests/test_volta_intermediaria_rc.sh:4`
-
-## 11/12 14:05 · sessao 0dd4be014df3 · ORACULO-E6-43-DEFEITOS · construtor · origem=Code
-
-Entreguei a correção e o [recibo c47](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:1). O censo mantém o perfil até o término da thread e reprova a entrada com o sítio de criação quando o prazo vence. O recorte local passou com **29 testes e zero skips**. [Censo](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/ponto/tests/test_oraculo_r1_c33.py:113) · [Recorte local](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:42) [nao verificado]
-
-```text
-RED c38: desligar o perfil ao retornar do alvo perde a chamada do __del__.
-Esperado=1 observado=0 em leitor.py:8. Com a cura, esperar zero reprova com observado=1.
-app/ponto/tests/test_oraculo_r1_c38.py:106
-
-RED c38: aceitar a thread sem aguardar o término deixa passar o __del__ bloqueado.
-Esperado=entrada incompleta em leitor.py:12. Observado=AssertionError not raised.
-app/ponto/tests/test_oraculo_r1_c38.py:110
-
-RED dos 360 min: passar 361 à autoridade muda o aplicado de 15 para 60 na sonda direta. [nao verificado]
-A asserção do CSV cobre os dois switches. Observado com ORM [nao verificado].
-app/ponto/tests/test_oraculo_r1_c39.py:393
-```
-
-O recibo lista os **55 métodos atuais**, dos quais **53 preexistentes**, e detalha M1–M7 por caso e switch. A c39 parou no import de `django.db`. A execução ORM, o caminho no Python 3.13, os 26 testes adicionais do `Ran 79` histórico e a identidade e condição do skip ficam **[nao verificado]**. [Recorte focal](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:32) · [Mutações](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:119) [nao verificado]
-
-_11927 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11932 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
