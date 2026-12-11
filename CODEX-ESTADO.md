@@ -1,7 +1,22 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 06:14** · publicado em **11/12/2026 06:18** (UTC-3)
+> Ultima resposta processada: **11/12/2026 06:25** · publicado em **11/12/2026 06:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 06:25 · sessao 58a08d073191 · PAR-PELO-TURNO · construtor · origem=Code
+
+Entreguei a c49 na cópia de trabalho. O Partido volta à régua da merge-base e deixa o dia sem vão sem intra julgada. Para B3, escolhi a opção do template do dia julgado. No caso de uma ponta da pausa batida, ata e motor leem 135 min. O K1 com a célula histórica deu **470 min trabalhados, 30 de intra e 440 de dobra** em memória. [Curas e gabaritos](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:5)
+
+**Testes locais com dublês:** 175 de 217 métodos verdes, com os mesmos 37 métodos em falha ou erro da c47 e cinco falhas esperadas documentadas. A c47 deu 171 de 208 verdes. As duas viradas de vínculo deram 540/0/540. Suíte Django integral, K1 em ORM, impacto em produção e certificação pelo Code e Opus [nao verificado]. [Comparação por método](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:168) [nao verificado]
+
+Os seis REDs falharam por asserção na c48 e passaram na c49. Os dez mutantes foram detectados por asserções. [Provas locais](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:24)
+
+- **M1 e M2** exigem marca de pausa para admitir um vão do mesmo turno e voltam a publicar zero julgado no Partido de um só bloco, respectivamente. [REDs de B1 e B2](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:30)
+- **M3 e M4** religam a pausa congelada apenas no motor e voltam a consultar o dia de hoje no construtor, respectivamente. [REDs de B3](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:33)
+- **M5 e M10** voltam a cortar a dobra já julgada no dia normal e na partição de folga, respectivamente. [REDs da dobra](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:32)
+- **M6 a M9** retiram os pares de folga do laço, removem a guarda do 12×36 em dia aberto, passam o dia do piso ao fecho da dobra e desligam as pontas posicionais. [Controles de autoridade](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:35)
+
+O `r.md` contém o [diff restrito e explicado](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:40) e a [mensagem de commit](/home/ronald/wt-codex-par-pelo-turno-213146/app/r.md:224). [nao verificado]
 
 ## 11/12 06:14 · sessao 8178a608c2df · TOLERANCIA-SEM-LEITOR · verificador · origem=Code
 
@@ -637,12 +652,4 @@ O preparo pode regravar pendentes anteriores se uma abertura posterior falhar. O
 
 A execução local usou dublês de Django, persistência e PDF. A série histórica operacional, a bateria com banco, o DIFF sombra e a certificação por Code e opus ficam [nao verificado]. [Execução local](/home/ronald/wt-codex-oraculo-e6-43-defeitos-174316/app/r.md:33)
 
-## 11/12 05:23 · sessao 2b419fdd0ebc · TOLERANCIA-SEM-LEITOR · construtor · origem=Code
-
-Registrei a c17 no [r.md](/home/ronald/wt-codex-tolerancia-sem-leitor-044054/app/r.md:1). O Comercial sem cauda voltou a **130 min de HE e −36,00 h**. No mensal misto, os **25 min decididos** saem com a pendência do outro par. [Comercial sem cauda](/home/ronald/wt-codex-tolerancia-sem-leitor-044054/app/ponto/tests/test_ramo2b_c2u_escopo.py:66) · [Mensal misto](/home/ronald/wt-codex-tolerancia-sem-leitor-044054/app/ponto/tests/test_tolerancia_c16.py:14)
-
-A rodada local em memória teve **179 de 182 métodos verdes**, **16 REDs por asserção contra a c15** e **15 mutantes mortos**. Entre os mutantes descritos estão zerar a HE individual antes de verificar a pendência, trocar o limite de 480 pelo previsto de 660 e deixar o dia ausente alcançar o piso de 60 min. [REDs e mutantes](/home/ronald/wt-codex-tolerancia-sem-leitor-044054/app/r.md:31)
-
-Os três métodos vermelhos são os selos de **20/10 na virada**, **270 min de C9 no espelho** e **propagação da causa do DNA antigo sem modo**. O relato identifica a raia de cada um. Suíte com Django real, DIFF sombra e certificação do Code e do opus [nao verificado]. [Selos de integração](/home/ronald/wt-codex-tolerancia-sem-leitor-044054/app/r.md:52) [nao verificado]
-
-_11726 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_11727 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
