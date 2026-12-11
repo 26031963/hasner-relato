@@ -6,7 +6,7 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 11/12/2026 10:54:31.** Transcript: `5cf47e5b-517f-4db3-8ad6-fe5716ed75e1.jsonl` (164.0 MB). Acoes na janela: **2017**.
+**Medido em 11/12/2026 11:00:31.** Transcript: `5cf47e5b-517f-4db3-8ad6-fe5716ed75e1.jsonl` (164.0 MB). Acoes na janela: **2012**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
@@ -2022,8 +2022,3 @@ porque comando do Code ja carregou nome real numa sonda._
 | 23:01:19 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/PAR-PELO-TURNO/construtor_c33; ls $D; sed -n 1,70p $D/r.md` |
 | 23:01:17 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/PAR-PELO-TURNO/construtor_c33; cat $D/r.rc; W=/home/ronald/wt-codex-par-pelo-turno-213146; sed -n 1,60p $W/app/r.md; echo == wt; git -C $W status --porcelain` |
 | 23:01:13 | Bash |  | `cd /home/ronald/saas-hasner; tail -4 /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/bfnpihwje.output; echo ==; python3 bin/rc_sem_colher.py; echo rc=$?; date +%H:%M` |
-| 22:57:07 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
-| 22:57:01 | Bash |  | `cd /home/ronald/saas-hasner; O=TOLERANCIA-SEM-LEITOR; D=logs/$O/construtor_c8; mkdir -p $D cp logs/$O/construtor_c7/x_aval.txt $D/; cp logs/$O/verif_c7/r.md $D/x_verif_c7_r.md; grep -F 'L-031 (complemento)' app/docs/LEIS.md > $D/x_leis_l031_complemento.md cat > $D/q.md <<'EOF' PAPEL: construir. OBRA: TOLERANCIA-SEM-LEITOR, volta c8 sobre 61fddf0b9 (wt propria). Avais em x_aval.txt (COMBOIO-PELA-RE ...` |
-| 22:56:42 | Bash |  | `cd /home/ronald/saas-hasner; O=TOLERANCIA-SEM-LEITOR; cat logs/$O/construtor_c7/lanca.sh; ls logs/$O/construtor_c7/` |
-| 22:56:32 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/TOLERANCIA-SEM-LEITOR/verif_c7; cat $D/r.rc; tail -2 $D/wrapper.out; echo ==; cat $D/r.md \| head -120` |
-| 22:56:27 | Bash |  | `cd /home/ronald/saas-hasner; tail -5 /tmp/claude-1001/-home-ronald-saas-hasner/5337e17f-eea4-4a20-bdaf-df9d13c1e5be/tasks/bznbdybth.output; echo ==; python3 bin/rc_sem_colher.py; echo rc=$?; date +%H:%M` |
