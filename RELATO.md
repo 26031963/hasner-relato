@@ -1675,6 +1675,7 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 03:43 colhido ORACULO-E6-43-DEFEITOS verif_c29b/r.rc (03:42 rc=0): bloqueia 3 (B2 reassocia pausa por conta propria, B3 rotulo da fonte do piso, espelho da porta do TXT migrou para a cadeia e levanta ValueError); B6 e B7 fechados; construtor_c30 lancado sobre 6c4e57e2e
 - 03:48 colhido TOLERANCIA-SEM-LEITOR verif_c14/r.rc (03:47 rc=0): bloqueia 5 (escopo PAR/INTERVALO residual, selecao grade/2 turnos, pendencia por par, exportada fora da guarda lendo gravado, selo 20/10); construtor_c15 lancado sobre 8c21da18d
 - 03:50 colhido PAR-PELO-TURNO construtor_c43/r.rc (03:50 rc=0): bloqueio 1/1 curado (valoracao da pausa devolvida a base), RED 1, mutantes 2, 150/172 locais (22 de banco); commit 6dd29252d; verif_c43 lancado
+- 03:57 colhido PAR-PELO-TURNO verif_c43/r.rc (03:56 rc=0): bloqueia 1 (paridade da intra: saida_posicional desliga a intra no mensal; c39 40->0; Partido sem debito de 30); construtor_c44 lancado sobre 6dd29252d
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -6973,6 +6974,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 03:56:45 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9ebfc33a7f (129 car., na trilha privada)
+
+**11/12 03:55:57 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c0e1386519 (339 car., na trilha privada)
 
 **11/12 03:40 vigia da esteira** -- esteira em espera de janela: 0 fatias prontas, reabre 04:45.
 
