@@ -1,7 +1,80 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 23:13** · publicado em **11/12/2026 23:14** (UTC-3)
+> Ultima resposta processada: **11/12/2026 23:18** · publicado em **11/12/2026 23:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 23:18 · sessao 6cb5d2bc87c4 · PAR-PELO-TURNO · leitura · origem=Code
+
+RESUMO: bloqueia 2 | proximo: p28 com censo fechado e recorte integrado | onde: app/escala/regua_defesa.py:485
+
+**Decisão A — continuar a PAR com três pontos de migração em dois leitores vivos e corrigir as provas da p28.** Os dois bloqueios ainda seguram o pouso: a migração está por fazer e o resultado integrado está [nao verificado]. O destino dos achados é decisão técnica pela PARADA 5. `app/docs/BACKLOG.md:2150` · `.claude/skills/paradas-e-avais/SKILL.md:40` · `x_p27_r.md:27` · `x_p27_r.md:28`
+
+### Bloqueio 2 — os oito pontos
+
+| Ponto | Decisão pelo código |
+|---|---|
+| `app/ponto/calculador/periodo.py:411` | **B — ESTRUTURA / O280, PERIODO-RELER-SEM-CHAMADOR.** Recalcula HE com teto fixo, embora já some o suprimido publicado. `reler` escreve o resultado nos períodos. A linha de fila registra zero chamadores de produção e pede novo censo no ato, com destino pela L-111. `app/ponto/calculador/periodo.py:829` · `app/ponto/calculador/periodo.py:854` · `app/docs/BACKLOG.md:1896` · `app/docs/LEIS.md:137` |
+| `app/ponto/calculador/periodo.py:468` | **B — mesmo dono.** Empresta a função de pontualidade, mas omite régua do dia e L-084 publicada. A chamada cai na régua legal e o `reler` reescreve atraso e antecipada. Vincular à mesma linha da V3. `app/ponto/calculador/periodo.py:467` · `app/ponto/calculador/periodo.py:819` · `app/ponto/calculador/regras.py:118` · `app/docs/BACKLOG.md:1896` |
+| `app/escala/services/leitor_celula.py:116` | **A — graduação da grade.** Chama o mesmo classificador do pintor só com o delta, usando o `REGUA_LEGAL` implícito. O pintor passa a régua do dia. A p28 deve levar essa mesma régua ao classificador. `app/escala/utils.py:301` · `app/escala/utils.py:329` · `app/escala/utils.py:812` |
+| `app/escala/services/leitor_celula.py:191` | **A — chamador do ponto anterior.** Reconstrói o delta de hora e luz e deriva a classe da lâmpada. A ata guarda esses insumos e o estado de acendimento. O leitor deve usar o dia julgado e conservar o «não sei» quando faltarem os insumos. `app/escala/services/leitor_celula.py:179` · `app/escala/services/leitor_celula.py:228` · `app/escala/services/leitor_celula.py:542` · `app/ponto/services/cartorio.py:744` |
+| `app/escala/regua_defesa.py:485` | **A — afeta a rubrica.** A F0 decide se a entrada cumpriu a volta da pausa. O veredito retira o marco de entrada antes do cálculo de atraso, no motor e no calculador. Consumir a tolerância por marcação da jornada julgada, preservando o papel `hfi` e a aceitação da volta adiantada. `app/escala/regua_defesa.py:462` · `app/escala/regua_defesa.py:487` · `app/ponto/motor_calculo_v2.py:2407` · `app/ponto/calculador/regras.py:273` |
+| `app/chamados/rotulos.py:134` | **B — ESTRUTURA / UI-RESPOSTA-DIZ-O-QUE-E.** Calcula `desconta` para uma resposta ainda por validar e muda a promessa de folha e o botão do cartão. É um prognóstico do chamado, com dono próprio. `app/chamados/rotulos.py:154` · `app/chamados/templatetags/chamados_tags.py:208` · `app/docs/BACKLOG.md:1452` |
+| `app/chamados/services/validacao.py:1252` | **B — ESTRUTURA / FILA-VALIDAR-EM-LOTE.** A constante decide a elegibilidade operacional do lote, conferida sob trava antes da escrita. O envelope tem corte próprio. `app/chamados/services/validacao.py:1175` · `app/chamados/services/validacao.py:1232` · `app/chamados/services/validacao.py:1322` · `app/docs/RELATO-CHAMADO-EM-RAIA.md:1336` |
+| `app/colaboradores/services/calendario.py:73` | **B — ESTRUTURA / CALENDARIO-UM-JUIZ.** Os minutos já vêm do `DiaPago`. O teto fixo redecide quais dias contam como HE para selo e contador. É derivação na testemunha, com dono no calendário. `app/ponto/services/dia_pago.py:954` · `app/colaboradores/services/calendario.py:761` · `app/colaboradores/services/calendario.py:885` · `app/docs/TICKETS.md:1182` |
+
+**Nenhum C.** Há derivação de rubrica, de classe ou de elegibilidade nos oito pontos. A LEI-AKITA 2 alcança a classe, e a L-099 dá destino estrutural aos B indicados na tabela. `CLAUDE.md:14` · `app/docs/LEIS.md:122`
+
+### Aval e censo da p28
+
+**Nenhum A exige `!` novo no recorte proposto.** O 2130 cobre a passagem da régua no chamador do motor dentro do comboio PAR, INTERVALO e TOLERÂNCIA. Nos demais sítios A vale o encaixe da autoridade existente. O 2130 exige zero juiz novo, nenhum default fora do juiz, «não sei» sem dia julgado, desconto da pausa pelo cadastro e indenização pela flag, DIFF na sombra e opus final. C9 tem um escritor, `GUARDA_COMPETENCIA` fica fora e TOLERÂNCIA espera o comboio. Alterar o envelope do lote ou o gravado de exportada cai na PARADA 2. `x_aval_2130.txt:1` · `CLAUDE.md:31` · `CLAUDE.md:170` · `app/docs/PROMPTS.md:3635` · `app/chamados/services/validacao.py:1232`
+
+- **Código da p28:** `app/escala/services/leitor_celula.py:116` e `:191`, `app/escala/regua_defesa.py:485`, `app/ponto/calculador/regras.py:273` e `app/ponto/motor_calculo_v2.py:2407`. As fontes a conferir são `app/escala/utils.py:301`, `app/core/regua_cct.py:297` e `app/ponto/calculador/alimentacao.py:638`.
+- **Provas da p28:** `app/escala/tests/test_leitor_status_pela_fonte.py:20`, `app/ponto/tests/test_o271_pontualidade_no_comercial.py:209`, `app/ponto/tests/test_calculador_regras.py:27` e `app/ponto/tests/test_s5b_regra_pontualidade.py:425`. No recorte integrado, conferir também os REDs p27 da lavra, da grade e da exportação. `app/ponto/tests/test_par_pelo_turno_p27.py:46` · `app/ponto/tests/test_par_pelo_turno_p27.py:71` · `app/folha/tests/test_par_pelo_turno_p27.py:17`
+
+### Bloqueio 3 — critério do construtor
+
+A sonda com dublês relata **63 testes exercitados, nove `KeyError` novos**, uma falha nova no selo textual do import e duas asserções numéricas de pontualidade já vermelhas na base sob a mesma sonda. O `recorte_p27` integrado está [nao verificado]. `x_p27_r.md:28` · `app/ponto/tests/test_calculador_regras.py:90` · `app/ponto/tests/test_s5b_regra_pontualidade.py:37` · `app/ponto/tests/test_s5b_regra_pontualidade.py:219`
+
+**Fixture de consumidor publica a parcela que o cenário exige**, inclusive zero explícito. Sem publicação, o teste cobra `nao_decide`. Se o teste prova piso, cadastro ou flag, a asserção fica no publicador com cadastro e batidas do cenário. Preservam-se as asserções independentes de HE, inclusive os 8 minutos dentro do teto, e troca-se o selo do import por uma prova de leitura da régua publicada. Se base e candidata, com insumos completos, divergirem da regra escrita por efeito da PAR, é RED para curar na origem. Os `KeyError` descritos ainda não demonstram essa regressão. `app/ponto/calculador/regras.py:742` · `app/ponto/tests/test_par_pelo_turno_p27.py:58` · `app/ponto/motor_calculo_v2.py:2081` · `app/ponto/tests/test_calculador_regras.py:78` · `app/docs/RELATO.md:1092` · `app/docs/RELATO.md:1129` · `app/docs/LEIS.md:136`
+
+### Entrada de obra e lacuna de lei
+
+1. **Já faz?** A fonte já resolve a régua e publica as parcelas. Os leitores A ainda divergem na entrada que usam. É complemento da PAR. `app/core/regua_cct.py:297` · `app/ponto/calculador/alimentacao.py:638` · `app/escala/services/leitor_celula.py:116` · `app/escala/regua_defesa.py:485`
+2. **Quanto afeta?** Colaboradores, dias e dinheiro já exportado afetados por esse acréscimo estão [nao verificado]. Os 63 são testes da sonda. A parte nova **não passa como obra autônoma** com o dado entregue. `x_p27_r.md:28` · `x_aval_entrada_de_obra.txt:1` [nao verificado]
+3. **Cabe na origem?** Sim. Usar a régua e a publicação existentes resolve o desvio de código. Validação de cadastro ou aviso ao DP não corrige um leitor que omite a régua. `app/escala/utils.py:301` · `app/ponto/calculador/alimentacao.py:644` · `x_aval_menos_e_mais.txt:1` · `app/docs/CORTES.md:628`
+
+**Sem lacuna de lei no recorte A.** L-031 e L-032 decidem pausa e indenização, L-084 e L-085 dão o aviso e o dia da jornada, e o corte da tolerância dá a régua. LEI-AKITA 2, 4 e 9 e L-099 resolvem a migração e seu limite. A pendência é de encaixe e prova, pela PARADA 5 e sem lei nova pela L-117. A confirmação independente do SHA e o teor de `COMBOIO-ESCOPO-1112-0015`, `CODEX-DECIDE-PAR-TOL-1112-0740` e `LEI-PELO-CODEX (a)/(c)` na cópia estão [nao verificado]. `app/docs/LEIS.md:79` · `app/docs/LEIS.md:80` · `app/docs/LEIS.md:116` · `app/docs/LEIS.md:117` · `app/docs/LEIS.md:122` · `app/docs/LEIS.md:138` · `app/docs/PROMPTS.md:3635` · `CLAUDE.md:14` · `CLAUDE.md:19` · `CLAUDE.md:31`
+
+## 11/12 23:17 · sessao 53ec2a6ee839 · - · - · origem=Ronald (tmux)
+
+- **B — `app/ponto/calculador/periodo.py:411`**. A releitura V3 recalcula HE com a constante, embora já receba a supressão publicada. Depois reescreve as rubricas do período. O dono é **ESTRUTURA / O280**, na linha `PERIODO-RELER-SEM-CHAMADOR`. A busca na cópia só encontrou chamadas de `reler` em testes, e o contrato da O280 prevê o módulo ao lado, sem leitor de produção até a troca. Completar a linha já existente e tratar a derivação pela L-111. `app/ponto/calculador/periodo.py:405-414,829-856` · `app/docs/BACKLOG.md:1750,1896` · `app/docs/LEIS.md:137`
+- **B — `app/ponto/calculador/periodo.py:468`**. A V3 delega ao juiz existente, mas omite a régua diária e a L-084 publicada, então o juiz recebe a F0 e a releitura reescreve atraso e saída antecipada. Mesmo dono e mesma linha do BACKLOG. O import produtivo de `segmentos_do_par` não passa por essa releitura. `app/ponto/calculador/periodo.py:457-470,792-820` · `app/ponto/calculador/regras.py:118-122,184-191,210-217` · `app/ponto/calculador/alimentacao.py:55` · `app/docs/BACKLOG.md:1896`
+- **A — `app/escala/services/leitor_celula.py:116`**. Usa a mesma função de graduação da grade, mas a chama só com o delta. A função aplica F0 por omissão, enquanto o builder já fornece a régua da data julgada. Migrar a alimentação da função existente. `app/escala/utils.py:301-313,327-330,1848-1851`
+- **A — `app/escala/services/leitor_celula.py:191`**. É o consumidor da mesma cadeia. Reconstrói a classe `ok`/adianto/atraso a partir das horas da lâmpada. A ata guarda o fato do casamento e as horas, sem guardar a classe. Propagar a régua da grade pelo dia já julgado, preservando `missing` e “não sei” sem nova lavra ou data civil como fallback. O selo de paridade já existe. `app/escala/services/leitor_celula.py:70-116,177-194,217-234,514-554` · `app/ponto/services/cartorio.py:744-763` · `app/escala/tests/test_leitor_status_pela_fonte.py:20-39`
+
+O aval 2130 dispensa lista de linhas para o motor dentro do escopo literal das três obras. O leitor da célula acerta a alimentação de uma autoridade existente e cabe como complemento técnico. `x_aval_2130.txt:1` · `CLAUDE.md:31-32,170-173` · `.claude/skills/paradas-e-avais/SKILL.md:40-46`
+
+Também confirmado que o `! TOLERANCIA-PELO-CADASTRO-0712-1445` contém o antecedente escrito da troca de F0 pelo cadastro, inclui a pintura da grade e resguarda `TOLERANCIA_MINUTOS` de chamados e `TOLERANCIA_INTRA_MIN`. A validação em lote tem dono próprio, **FILA-VALIDAR-EM-LOTE**. `app/docs/PROMPTS.md:3635` · `app/docs/RELATO-CHAMADO-EM-RAIA.md:1333-1337` · `app/chamados/services/validacao.py:1232-1242,1319-1329`
+
+Identidade do SHA via Git, literal dos avais 0015/0740, alcance em colaboradores/dias, dinheiro exportado e resultado integrado da p27 [nao verificado].
+
+## 11/12 23:16 · sessao 00fc1829771b · - · - · origem=Ronald (tmux)
+
+- **A — `app/escala/regua_defesa.py:485`.** A função compara o desvio de `hfi` à F0 e decide se a entrada é volta de intervalo cumprida. O veredito retira o marco de entrada usado para desconto no motor e no calculador. A p28 deve consumir a tolerância por marcação da jornada julgada nessa decisão existente e preservar a aceitação da volta adiantada. O chamador no motor cabe no `!` 2130. `app/escala/regua_defesa.py:454–490` · `app/ponto/motor_calculo_v2.py:2339–2347` · `app/ponto/motor_calculo_v2.py:2407–2412` · `app/ponto/calculador/regras.py:263–286` · `x_aval_2130.txt:1`
+- **B — `app/chamados/rotulos.py:134`.** A F0 alimenta um prognóstico de desconto para a resposta ainda por validar e muda a frase e o botão do cartão. A rubrica lavrada segue seu próprio caminho. Dono ESTRUTURA, UI de resposta dos chamados. `app/chamados/rotulos.py:133–170` · `app/chamados/templatetags/chamados_tags.py:199–208` · `app/docs/BACKLOG.md:1452` · `app/docs/LEIS.md:122`
+- **B — `app/chamados/services/validacao.py:1252`.** O limite fixa a elegibilidade do lote de validação, conferida inclusive sob trava antes da escrita. Dono ESTRUTURA, FILA-VALIDAR-EM-LOTE, com corte próprio para o envelope. `app/chamados/services/validacao.py:1175–1199` · `app/chamados/services/validacao.py:1232–1253` · `app/chamados/services/validacao.py:1319–1335` · `app/docs/RELATO-CHAMADO-EM-RAIA.md:1336` · `app/docs/LEIS.md:122`
+- **B — `app/colaboradores/services/calendario.py:73`.** O calendário lê os minutos de HE do `DiaPago` e decide de novo quais dias contam como HE, com efeitos nos selos e na contagem. É vermelho da testemunha pelo item 2. Dono ESTRUTURA, CALENDARIO-UM-JUIZ. A-TELA menciona texto, status e botão, enquanto o selo tem contrato próprio. `app/ponto/services/dia_pago.py:954–981` · `app/colaboradores/services/calendario.py:73–74` · `app/colaboradores/services/calendario.py:747–761` · `app/colaboradores/services/calendario.py:778–782` · `app/colaboradores/services/calendario.py:885` · `app/docs/TICKETS.md:1182` · `app/docs/BACKLOG.md:2113` · `CLAUDE.md:14–16`
+
+A tolerância por marcação e por dia vem da régua vigente. O corte anterior já distingue o pintor e o motor da classe A/B de chamados. O 2130 libera o arquivo do motor dentro das três obras e mantém os quatro invariantes, C9 com escritor único, a guarda e a precedência do comboio. `app/docs/PROMPTS.md:3635` · `app/core/regua_cct.py:297` · `x_aval_2130.txt:1` · `CLAUDE.md:170–173`
+
+## 11/12 23:16 · sessao 48d4fe5e2f43 · - · - · origem=Ronald (tmux)
+
+**Bloqueio 3.** O anexo p27 relata 63 testes exercitados com dublês, nove `KeyError` novos, uma nova falha no selo textual do import e duas asserções numéricas já vermelhas na base sob a mesma sonda. Os acessos à indenização ocorrem em `app/ponto/tests/test_calculador_regras.py:30,37,44,56,104,118,133,139,310` e `app/ponto/tests/test_s5b_regra_pontualidade.py:441`. Os acessos de `:133` e `:139` pertencem ao mesmo teste, que para no primeiro erro. Os cenários numéricos de pontualidade estão em `app/ponto/tests/test_s5b_regra_pontualidade.py:37-46,219-227`. Resultado integrado do `recorte_p27` [nao verificado].
+
+- Teste de consumidor que cobra indenização deve receber a parcela publicada, inclusive quando a indenização publicada é zero. Sem a publicação, deve cobrar a causa em `nao_decide`. A tupla leva devido, suprimido, indenizado e suprimido da base comum de HE. Os caminhos comum e folga já têm RED que distingue ausência de publicação de `(60, 60, 0, 60)`. `app/ponto/calculador/alimentacao.py:638-647`, `app/ponto/calculador/regras.py:742-743,847-854,864-881`, `app/ponto/tests/test_par_pelo_turno_p27.py:58-69`.
+- Quando a prova trata do piso, do cadastro ou da flag, mantenha a asserção na origem com cadastro e batidas do cenário. Uma fixture que já entrega o valor esperado só prova a leitura. Mantenha as asserções independentes de HE e do teto. `app/ponto/tests/test_calculador_regras.py:27-58,93-140,293-311`, `app/ponto/motor_calculo_v2.py:2057-2088`, `app/docs/LEIS.md:79-80`.
+- Preserve a prova funcional de HE zero para 8 min e substitua a exigência textual do import pela prova de que uma régua publicada diferente muda a resposta. A p27 já exercita régua diária diferenciada e L-084 publicada. `app/ponto/tests/test_calculador_regras.py:78-91`, `app/ponto/tests/test_par_pelo_turno_p27.py:36-56`.
+- Critério do construtor: compare base e candidata com os mesmos insumos completos. Entrada ausente pede correção na fixture. Uma divergência introduzida pela candidata contra regra vigente pede RED e correção na origem. O RELATO já aplica ambos os critérios. `CLAUDE.md:14-23,39-45`, `app/docs/LEIS.md:154`, `app/docs/RELATO.md:1092,1129`.
 
 ## 11/12 23:13 · sessao f0ec1148a0c8 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · leitura · origem=Code
 
@@ -245,44 +318,4 @@ RESUMO: achado 1 | proximo: tratar como OBRA | onde: [não verificado]
 id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
 [não verificado]	180	174	283	[não verificado]	nao-medido	OBRA	10: 1690 dias_delta_absoluto; 11: 1212; arquivo da sonda e nome da obra: [não verificado]
 
-## 11/12 22:53 · sessao 64a3c28febc8 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado | proximo: tratar como OBRA pelo corte de impacto | onde: [nao verificado]
-id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
-[nao verificado]	26	30	42	1112	nao-medido	OBRA	sonda_leitura: 10+11 = 42 colabs e 1112 dias; aval: abaixo de 10 colabs e sem dinheiro errado exportado vira saida simples [nao verificado]
-
-## 11/12 22:52 · sessao e859cf871c80 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
-
-A c25 parou no censo fechado. O veto único exige alterar `DisputaSupervisao.fechar`, cuja guarda roda sob trava em `app/chamados/models.py`, fora da lista de escrita. A única entrega foi o [r.md](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:1), com os quatro itens pendentes e os leitores excluídos da volta. [models.py:2192](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/chamados/models.py:2192)
-
-Os 42 testes D2 sem banco passaram na base. O A27 parou no import de `django.contrib`. Na sonda com as duas saídas à mesma distância da âncora, a base distinguiu a véspera do próprio dia. O mutante `return bool(opostas)` caiu com `AssertionError: True is not False`, então esse par mata o mutante, mas já passa na base. [r.md:14](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:14) · [r.md:18](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:18) [nao verificado]
-
-## 11/12 22:51 · sessao 56700059b514 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado | proximo: avaliar a pergunta (3) do aval | onde: app/docs/BACKLOG.md:1432
-O10	16	18	33	36	nao-medido	OBRA	O10 consta em app/docs/GRADE-MESTRA.md:204. Primeira linha de O10.py [nao verificado]. A saída fornecida registra `pedido_sem_par 16 17` em outubro, `pedido_sem_par 18 19` em novembro e `10+11 33 36` (execução em bin/sonda_leitura.sh:240). Os 33 colabs distintos atingem o corte da pergunta (2) (x_aval.txt:2). Erro no TXT entregue [nao verificado] (app/folha/models.py:86).
-
-## 11/12 22:50 · sessao 9be5f812147b · COMPETENCIA-PAGA-UM-JUIZ · leitura · origem=Code
-
-RESUMO: achado | proximo: encaminhar a invalidacao ao dono do fechamento e manter o FURO4 no censo | onde: app/ponto/services/fechamento.py:2006
-
-**DECIDIDO PELA LEI L-113 × DINHEIRO 2 e LEI-AKITA 7 — opção (iii) para a invalidação | contestável.** O censo da COMPETENCIA-PAGA-UM-JUIZ fica fechado para `ausencia.py`. A obra é dona do juiz e de seus consumidores declarados, incluindo o FURO4: ler as faltas congeladas no TXT da guardada e avisar o DP com os dois números quando uma ausência é criada ou aprovada em competência entregue. O aviso na porta «Decidir o dia» pertence à RESOLVER-PASSA-NA-FRENTE. `CLAUDE.md:26` · `CLAUDE.md:191` · `app/docs/PROMPTS.md:2328` · `app/docs/PROMPTS.md:3341` · `app/docs/BACKLOG.md:2504`
-
-**O que a f22 provou.** Na cópia, criação e aprovação chamam `_acordar_projecao`, que delega a `invalidar_fechamento`. Os 14 subcasos da f22 param na asserção `regravacoes == []`. O SQL capturado tem como alvo o colaborador de teste `id=2`, em 09/2026, com `derivado_em IS NOT NULL`, e põe `derivado_em=NULL` e avança `atualizado_em`. Linhas efetivamente alteradas e estado em produção [nao verificado]. `app/ponto/services/ausencia.py:597` · `app/ponto/services/ausencia.py:1123` · `app/ponto/services/ausencia.py:195` · `app/ponto/services/fechamento.py:2000` · `x_candidata_f22.log:529` · `x_candidata_f22.log:1010`
-
-**O carimbo faz parte da linha gravada.** `derivado_em` informa o frescor da projeção e `atualizado_em` registra o toque. O `UPDATE` preserva rubricas e status, mas muda a linha se houver correspondência. O hash individual da REGEN exclui os dois carimbos. O hash de frota de `lavrar_dias_pagos` inclui `derivado_em`. Por isso, trocar a asserção por igualdade apenas do hash individual daria verde mesmo diante da escrita observada. O corte desta obra exige prova da 09 intacta por hash. `app/ponto/models.py:457` · `app/ponto/models.py:482` · `app/ponto/services/fechamento.py:2006` · `app/ponto/portas/regen_exportada.py:35` · `app/ponto/management/commands/lavrar_dias_pagos.py:68` · `app/docs/CORTES.md:581`
-
-**O precedente decide o destino.** DINHEIRO 2 reserva a mudança do `FechamentoMensal` guardado à porta REGEN com `!`. No caso análogo de `previsto_em`, Ronald liberou uma árvore específica após a prova de zero mudança de dinheiro, exigiu `!` para restaurar os dois carimbos e mandou tratar a invalidação na porta que escreve. Encaminho `invalidar_fechamento` ao dono do fechamento, para triagem junto à **PREVISTO-ZERADO-SEM-GUARDA**. O aval dessa obra nomeia `invalidar_previsto`. Sua extensão a `invalidar_fechamento` [nao verificado]. Os textos integrais de EC141-PA9-PA10-1112-1250 e COMBOIO-PELA-REGRA-1012-2130 [nao verificado]. Pelas vedações informadas, o encaminhamento preserva 09/2026 e a declaração `GUARDA_COMPETENCIA`. `.claude/skills/dinheiro-e-exportacao/SKILL.md:30` · `app/docs/LEIS.md:156` · `app/docs/PROMPTS.md:3554` · `app/docs/BACKLOG.md:1521` · `app/ponto/services/fechamento.py:39`
-
-Pela MENOS-E-MAIS e pela ENTRADA-DE-OBRA, a saída para o DP é o aviso já cortado no FURO4. O BACKLOG registra 73 ausências pós-entrega na sombra, 50 aprovadas na 09. Quantos colaboradores e dias tiveram carimbos efetivamente alterados [nao verificado]. Esses números sustentam o universo do aviso, e a triagem da escrita fica com o dono da porta existente. A prova de integridade da 09 continua como condição de aceite. `CLAUDE.md:162` · `CLAUDE.md:220` · `app/docs/BACKLOG.md:2504` · `app/docs/CORTES.md:581`
-
-**Outras seis pendências.** A correspondência exata com a régua de sete do `x_laco_f20_r.md:28` [nao verificado]. O anexo permite atribuir estas frentes. `x_f23_r.md:12`
-
-1. **Fixture dos 12 erros de trava** — fica nesta obra como prova da ordem Empresa → Colaborador nas portas que consomem a lavra. Reexecução em PostgreSQL [nao verificado]. `x_f23_r.md:5` · `x_candidata_f22.log:126` · `x_candidata_f22.log:161`
-2. **Abertura da lavra por motivo, mutantes 01–03** — fica nesta obra. O selo deve provar veto e DNA preservado sem motivo, além da escrita e do motivo integral na trilha quando houver ato. `x_f23_r.md:6` · `x_f23_r.md:18` · `app/ponto/portas/celula.py:239` · `app/ponto/portas/celula.py:436`
-3. **FURO4, foto e aviso, mutante 04** — fica nesta obra, inclusive a rubrica configurada e a ausência persistida. O verde integrado dos dois atos [nao verificado]. `app/docs/BACKLOG.md:2504` · `x_f23_r.md:8` · `x_f23_r.md:21`
-4. **Callback robusto, mutante 05** — sai do escopo do juiz e vai ao Cartório, dono do adiamento. A propagação da exceção em commit real [nao verificado]. `app/ponto/services/cartorio.py:2427` · `x_f23_r.md:22`
-5. **Precedência após veto, mutante 06** — fica como prova do consumidor de K9. A cópia já condiciona a publicação ao resultado da lavra, e o laudo registra controle verde na sobreposição da f20. `app/ponto/services/cartorio.py:1290` · `app/ponto/services/cartorio.py:2486` · `x_f23_r.md:14` · `x_f23_r.md:23`
-6. **Certificação da árvore** — fica nesta obra para o recorte PostgreSQL, migração, concorrência/D3, RED-CERTO, selos, sombra e opus. O laudo local registra feriado e OS6 como controles do recorte. A certificação integrada da f23 [nao verificado]. `x_f23_r.md:12` · `x_f23_r.md:14` · `x_f23_r.md:29` · `app/docs/PROMPTS.md:3225`
-
-_12314 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12318 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
