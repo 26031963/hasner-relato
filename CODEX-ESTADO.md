@@ -1,7 +1,66 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 13:21** · publicado em **12/12/2026 13:21** (UTC-3)
+> Ultima resposta processada: **12/12/2026 13:22** · publicado em **12/12/2026 13:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 13:22 · sessao 4634f6e22fd8 · LIMPEZA-3-DISCO-1212-1318 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: registrar dry-run por item e preservar volumes Docker | onde: bin/retencao_disco.py:35
+
+O item 1 das 13:18 resolve a autorização de descarte permanente de `wt-*` que faltava às 09:35. Restam dois bloqueios para o `apply` do texto integral: a lei vigente veda apagar volumes Docker, e o anexo não demonstra elegibilidade, ausência de uso e rescaldo recuperável por candidata. O censo pode seguir. (`limpeza_3_disco_1212_1318.txt:1`, `r.md:1`, `CLAUDE.md:184–202`, `bin/retencao_disco.py:32–42,207–237,554–587`)
+
+## 1. O que já roda e o que o ESTADO conta
+
+- **A retenção** remove archives elegíveis de `codex_ws`, comprime logs de suíte elegíveis com mais de 14 dias e, se houver tempo na passada, poda build cache Docker com `until=168h`. A lista de worktrees registradas protege archives. `wt-*`, worktrees e branches estão fora das ações de remoção atuais. O `relato.sh` já chama a retenção com `--aplicar --carimbo --quieto`. (`bin/retencao_disco.py:67–71,196–237,391–413,535–547,569–587,628–642`, `bin/relato.sh:41–50`)
+- **Só medidos:** saídas `tasks/*.output` do Code com mais de 24 h, sessões Codex `.jsonl` com mais de sete dias, bytes de `.esteira` e quantidade de volumes `dangling`. O modo seco do cache Docker registra `seco-prune` com zero itens e zero bytes. A lista com tamanho por item pedida no aval ainda falta para Docker. (`bin/retencao_disco.py:330–355,494–503,539–541,569–587`)
+- **O ESTADO de disco** lê a fotografia gravada pelo RELATO. Ela agrupa ocupação de diretórios pelo prefixo `wt-`, compara os dispositivos de `/` e do Postgres e publica os totais da última passada, sem caminhos. O Docker entra com tamanho agregado por categoria. Os órfãos entram só em quantidade. **O ESTADO de raias** conta `SEM AGENTE` quando há commit à frente de `main` e falta declaração. Sujas com zero commits à frente e sem declaração aparecem à parte. A idade publicada é `>6 h` desde o último commit em `main..HEAD`. Esses leitores não produzem o censo de 737 pastas, 722 worktrees, 552 branches ou o recorte de 72 h. (`bin/disco_estado.py:107–144,236–264,284–335`, `bin/gerar_estado.py:216–230,321–322`, `bin/raias_estado.py:39,73–135,157–160`)
+- **A sonda das 13:15 declara** 737 `wt-*`, 722 worktrees, 552 branches, `codex_ws` 32 G, `~/.codex` 20 G, `/tmp/claude-1001` 16 G, logs 8,6 G, 44 volumes soltos com 2,3 G, 3,1 G de cache recuperável e disco a 74% no mesmo dispositivo do Postgres. São valores do anexo. O total elegível, o ganho líquido, a confirmação do dispositivo e uma leitura estritamente acima de 74% ficam `[nao verificado]`. O vigia arredonda o `df` para cima e usa 75% para AVISO e 85% para `PAREI: ! DISCO`. (`limpeza_3_disco_1212_1318.txt:1`, `bin/disco_estado.py:44–45,63–68,82–102,258–264`)
+
+## 2. Lei vigente e efeito do aval
+
+| Ponto | O que vale |
+|---|---|
+| **Worktree comum e branch** | O item 1 dá o corte para as candidatas que ele descreve. Os rescaldos anteriores registram censos e um lote de 64 descartes com refs e tars. A rotina manda copiar para `/tmp` antes de remover, e o corte nominal mantém `wt-vigia-tmux-132928` intocada. O novo aval convive com essas guardas. Ref de `HEAD` e patch precisam ser conferidos contra a ponta da branch e todo o material local, incluindo arquivos novos ou ignorados que o patch não represente. (`limpeza_3_disco_1212_1318.txt:1`, `.claude/skills/paradas-e-avais/SKILL.md:47–51`, `app/docs/BACKLOG.md:3317–3319`, `app/docs/CORTES.md:648`, `bin/codex_pergunta.sh:314–329`, `bin/suite.sh:607–633`) |
+| **Recusa e lease** | Na recusa de inventário, o Code segue a `.recusa`: `flock -n <wt> git -C <vivo> worktree remove --force <wt>`, sem copiar nem commitar material da worktree. É a trava do diretório que o titular passa ao executor. Em `rc 3 LEASE_PERDIDA`, preserva a worktree e deixa o conteúdo sem uso. O corte do item 1 não substitui nenhum desses ritos. (`.claude/skills/codex-e-agentes/SKILL.md:41–55`, `bin/codex_admissao.py:265–268,289–296`, `bin/codex_pergunta.sh:1122–1138`) |
+| **`codex_ws`** | O item 2 confirma a regra existente. Cair uma worktree retira um veto, se já não houver outra com o mesmo `HEAD` ou dentro do archive. Ainda valem as 48 h de uso do hash, das obras associadas e do `mtime`, a cobertura da trilha, o hash conhecido e as guardas de PID e processo. Para o archive normal, o `apply` confere os blobs, renomeia para `.rm.<sha>`, relê a trilha e checa `/proc`. O resto `.rm.<sha>` tem ramo próprio e exige que o conteúdo restante pertença ao mesmo commit. O seco atual só lista candidatos. Para as cópias atingidas por este aval, o veto de ORDEM VIVA precisa ser conferido à parte da janela de uso. (`bin/retencao_disco.py:140–237,240–325,554–563`) |
+| **Guarda global e Docker** | O `PROIBIDO` protege reversão, DIFF, HOMOLOGA, prova, dump, sombra, media, symlinks, caminhos fora da raiz do produtor, banco e `app/media`. A exceção do archive se limita ao material reproduzível pelo Git. A regra diz **“Volume docker nunca”**. O item 4 pede uma exceção, mas o texto substitui o aval das 09:35 e identifica como corte o descarte do item 1. Pela lei de escopo, volumes ficam em inventário. O build cache já tem ação própria. O `apply` compartilha `logs/disco/disco.lock` com a gravação da fotografia, sob `flock -n -E 75`. (`CLAUDE.md:31,195–217`, `bin/retencao_disco.py:6–42,569–587,613–642`, `bin/disco_estado.py:461–474`) |
+| **Sessões e temporários** | O item 3 pede ação condicionada à conferência dos leitores. `gerar_codex_estado.respostas()` e `codex_limite_estado.ler_semanal()`, `leituras_semanais()` e `tokens_por_papel()` selecionam `.jsonl`. Gzip simples e remoção tiram o arquivo desses leitores. Há também um selo que lê scripts dos scratchpads. O produtor atual declara faltar prova de fim de sessão ou agente do Code. `vercota` é citado no BACKLOG. A implementação de `vercota` e `veraval` fica `[nao verificado]`. O registro anterior `VIGIA-LISTA-ESPACO` usa outro recorte, `>24 h` sem dono vivo, e menciona hardlinks. Nesta fatia valem `/tmp/claude-1001`, `>7 dias` e a regra de archive do item 2. (`bin/retencao_disco.py:19–23,330–355`, `bin/gerar_codex_estado.py:77–104,132–159`, `bin/codex_limite_estado.py:99–124,131–213`, `bin/selo_espera_por_processo.sh:50–65`, `app/docs/BACKLOG.md:2428,2517`) |
+
+## 3. Juízes e lacunas
+
+| Condição | Juiz disponível e limite |
+|---|---|
+| **Obra pousada ou fechada** | `hook_stop_fila1._item_fechado()` julga a linha de OBRAS. `rc_sem_colher.pousos()` lê `POUSO`/`RE-POUSO` e reversões no Git. `encerradas()` combina esse fato com `_fim_no_proximo()` e considera trabalho posterior. Todos precisam de vínculo com a obra. A declaração da raia, `_obra_do_caminho()` e `_tree_da_obra()` dão vínculos parciais. Falta atribuição confiável para toda cópia. (`bin/hook_stop_fila1.py:60–67,157–176`, `bin/rc_sem_colher.py:413–457`, `bin/raias_estado.py:89–130`, `bin/disjuntor.py:1500–1542,3203–3226`) |
+| **Agente e 72 h** | `raias_estado._declaradas()` e `ler()` respondem pela declaração. `disjuntor.agentes_sem_entrega()` reconhece agentes de fundo sem notificação de fim no transcript de uma sessão. Falta um veredito por cópia sobre agente real e ausência contínua de agente, job e commit por mais de 72 h. A idade de `main..HEAD` cobre só o recorte do ESTADO. (`bin/raia_agente.sh:2–15,40–59,70–77`, `bin/raias_estado.py:89–135`, `bin/disjuntor.py:494–510`) |
+| **Job de pista** | `rc_sem_colher.jobs_vivos()` identifica processo local ligado a `logs/<OBRA>`. `suite.sh::_rp_estima` lê fila e execução no host, e `_rp_executa` publica host, job e SHA. O SHA pode ser a foto da cópia suja ou um `HEAD` compartilhado. Falta prova de ausência de job nas pistas por cópia. (`bin/rc_sem_colher.py:109–114,465–484`, `bin/suite.sh:496–513,607–637,659–679`) |
+| **Codex vivo** | Para construtor, vale o `flock` do kernel no diretório. `_lease_viva()` consulta a vaga por obra, mas também devolve `False` quando a meta-trava está ocupada. Para archive, `ler_chamadas()`, `pid_vivo()`, `argv_e_cwd_vivos()` e `alguem_dentro()` cobrem a trilha e os processos locais legíveis. Falta prova equivalente para toda sessão antiga. (`bin/codex_admissao.py:265–268,289–296`, `bin/rc_sem_colher.py:735–763`, `bin/retencao_disco.py:103–135,152–181,293–318`, `bin/codex_limite_estado.py:92–96`) |
+| **ORDEM VIVA** | `_linha_da_ordem_viva()` e `_item_da_ordem_viva()` julgam o topo pelo marcador. `rc_sem_colher.raias()` lê os IDs das raias e `defeito_raias()` confere o bloco. Aplicar o veto a uma cópia ou sessão ainda exige provar o vínculo com o ID. (`.claude/skills/fila-e-dossie/SKILL.md:25–29`, `app/docs/BACKLOG.md:8–9`, `bin/hook_stop_fila1.py:242–285`, `bin/rc_sem_colher.py:679–688,828–872`) |
+
+## 4. Perguntas que só Ronald pode responder
+
+**Zero perguntas em aberto pelo critério pedido.** O corte do item 1 responde pelo descarte permanente das candidatas. Para volumes, a regra escrita já dá a resposta aplicável: preservar. Só haveria decisão exclusiva do Ronald para **mudar** essa regra e autorizar a subclasse de volumes soltos. Falta de prova por item vai para o censo. (`limpeza_3_disco_1212_1318.txt:1`, `bin/retencao_disco.py:32–37`, `CLAUDE.md:184–217`)
+
+A L-117 rege o corte literal. L-105/L-107 e `RAIA-VERDE-POUSA` regem o pouso. L-119 protege a retomada das interrompidas. L-126 e a skill do Codex regem a construção em cópia e a lease. A rotina pré-aprovada rege a cópia antes da remoção. `VIGIA-CONGELA` protege uma worktree nominal, e o BACKLOG registra a retenção e os lotes de rescaldo. Nenhuma dessas regras abre exceção de volume. A prioridade é respondida pelo topo do BACKLOG, e o encaixe por dependência é decisão técnica. (`app/docs/LEIS.md:131,133,138,140,147`, `.claude/skills/codex-e-agentes/SKILL.md:41–55`, `.claude/skills/paradas-e-avais/SKILL.md:40–51`, `app/docs/CORTES.md:389,648`, `app/docs/BACKLOG.md:8–9,1996,2300,3317–3319`)
+
+## 5. ENTRADA-DE-OBRA
+
+- **Já faz?** Em parte. A origem já mede disco, remove archives elegíveis e poda cache de build. O delta é julgar e resguardar worktrees e branches, conferir leitores para a ação sobre sessões e temporários e registrar a prova por item antes do primeiro `apply` da fatia. (`bin/retencao_disco.py:520–587`, `bin/relato.sh:41–50`)
+- **Quanto afeta?** A unidade desta fatia de infraestrutura é itens elegíveis, bytes líquidos recuperados e `df` antes/depois. Os totais da sonda são ocupação declarada. Elegibilidade e efeito líquido ficam `[nao verificado]`. (`CLAUDE.md:224–229`, `bin/retencao_disco.py:506–517,554–587`)
+- **Cabe na origem?** Sim, como complemento do VIGIA-DISCO em `bin/retencao_disco.py`, com o ESTADO lendo a fotografia e o RELATO publicando o primeiro efeito real. A fila escrita prioriza PAR+INTERVALO e FOLHA-ONLINE até o pouso e destina a primeira vaga liberada à CADEIA-DO-CONTRATO-20. O censo pode começar já. O pouso do instrumento é próprio. (`CLAUDE.md:11–15`, `app/docs/BACKLOG.md:1996,2300`, `app/docs/LEIS.md:131`, `bin/gerar_estado.py:321–322`, `.claude/skills/raias-e-pouso/SKILL.md:67–72`)
+
+## Aval corrigido
+
+> **LIMPEZA-3-DISCO-1212-1318.** Substitui integralmente o aval das 09:35. Complemento do VIGIA-DISCO em `bin/retencao_disco.py`, por produtor. A sonda das 13:15 informa 74%. A passagem acima de 74% fica `[nao verificado]`. Começar o censo e o seco já, respeitar a prioridade da ORDEM VIVA e pousar o instrumento em separado. (`limpeza_3_disco_1212_1318.txt:1`, `app/docs/BACKLOG.md:8–9,1996,2300`, `app/docs/LEIS.md:131`, `bin/disco_estado.py:44–45,63–68`)
+>
+> **1.** Corte para retirar `wt-*`, worktrees e suas branches vinculadas quando a obra estiver comprovadamente pousada ou fechada, ou quando estiverem comprovadas mais de 72 h sem agente, job e commit. Antes da remoção, copiar para `/tmp`, guardar o `HEAD` em `refs/rescaldo/<data>/<wt>` e o patch em `logs/rescaldo/`, e provar que a ponta da branch e todo o material local são recuperáveis. Respeitar o `flock` da worktree, a `.recusa`, `LEASE_PERDIDA` e a guarda nominal de `wt-vigia-tmux-132928`. Preservar cópia com uso vivo, vínculo com ORDEM VIVA ou prova inconclusiva. (`limpeza_3_disco_1212_1318.txt:1`, `.claude/skills/paradas-e-avais/SKILL.md:47–51`, `.claude/skills/codex-e-agentes/SKILL.md:41–55`, `app/docs/CORTES.md:648`, `bin/codex_pergunta.sh:314–329,1122–1138`)
+>
+> **2.** Reavaliar pela regra de 48 h os archives de `codex_ws` que perderem a proteção de uma worktree removida. Aplicar todas as guardas do produtor e conferir o veto de ORDEM VIVA. (`bin/retencao_disco.py:152–237,263–325`, `bin/hook_stop_fila1.py:242–285`)
+>
+> **3.** Em `~/.codex/sessions` e `/tmp/claude-1001`, considerar compressão ou remoção só acima de sete dias, depois de conferir `gerar_codex_estado`, `codex_limite_estado`, `vercota`, `veraval` e os leitores do item. Preservar o que estiver em uso, protegido, vinculado à ORDEM VIVA ou sem prova suficiente de que a ação preserva as leituras. (`limpeza_3_disco_1212_1318.txt:1`, `bin/retencao_disco.py:19–37,330–355`, `bin/gerar_codex_estado.py:77–104`, `bin/codex_limite_estado.py:99–124,131–213`, `bin/selo_espera_por_processo.sh:50–65`)
+>
+> **4.** Listar build cache e volumes soltos com tamanho por item. Aplicar a poda do build cache no recorte vigente de 168 h. Volumes ficam só em inventário, inclusive os de produção, `sombra_db` e `juliani_db_test`. Respeitar o `PROIBIDO` da retenção. (`bin/retencao_disco.py:32–42,67–71,494–503,569–587`, `bin/sombra_db.sh:45–46`, `bin/db_teste.sh:21–24`)
+>
+> **Pronto.** Registrar a lista e o tamanho por item do dry-run no RELATO antes do primeiro `apply` da fatia, inclusive pelo chamador automático. Aplicar sob as travas cabíveis e publicar o primeiro efeito real com hora e `df` antes/depois. A fila segue. PAREI só em lei ou `!`. (`bin/relato.sh:41–50`, `bin/retencao_disco.py:520–587,613–642`, `.claude/skills/raias-e-pouso/SKILL.md:67–72`, `CLAUDE.md:184–194,222–223`)
 
 ## 12/12 13:21 · sessao e2ca375202f4 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
 
@@ -886,22 +945,4 @@ A cópia tem **seis sítios de chamada em quatro métodos**. O gozo é medido à
 
 Os gabaritos antigos da peça de testes ainda esperam C9 com mapa que só declara o dia seguinte, 21/11 no recorte estreito, desconto zero para pausa cadastrada só por duração e indenização zero para 45 min batidos com `False`. Esses testes existentes ficaram intactos. `app/ponto/tests/test_par_pelo_turno_p17.py:26` · `app/ponto/tests/test_par_pelo_turno_p30.py:37` · `app/ponto/tests/test_par_pelo_turno_p30.py:73` · `app/ponto/tests/test_intra_tolerancia.py:45`
 
-## 12/12 12:53 · sessao f088697251f5 · CRON-MORTO-APARECE-1212-1226 · verificador · origem=Code
-
-RESUMO: verde | proximo: abrir o construtor apos o pouso da CRON-NAO-CABE-SOMBRA-87-MIN | onde: x_brief.md:1 [nao verificado]
-
-**1. A correção fecha a divergência do laudo anterior.** Conferi os quatro nomes na cópia com `todas_as_entradas()` e `nome_do_cron()`. A consulta percorre `CRONS` e `ENCADEADOS` sem pedir o horário. O envelope recebe nome e empresa nos dois primeiros argumentos e grava `${N}_${E}.flag`. `x_laudo_v1.md:7-11`, `app/config/crons.py:1853-1864,2359-2361`, `bin/cron_run.sh:5,29-35`
-
-| Declaração | Chave da flag no recorte | Evidência |
-|---|---|---|
-| `ENC('lavrar_retrato_folha', ...)` | `lavrar_retrato_folha_-.flag` | `app/config/crons.py:1687-1689,1916-1917`, `bin/encadeado.sh:71,101-104`, `x_vivo.md:32` |
-| `C(..., 'pipeline_placar', ...)` | `pipeline_placar_-.flag` | `app/config/crons.py:29-33,747,1543-1546,1936-1945`, `x_vivo.md:34` |
-| `RAW(..., '... noturno.py', ...)` | `noturno.py_-.flag` | `app/config/crons.py:594-595,1539-1546,1932-1935`, `x_vivo.md:33` |
-
-**2. O rótulo e a separação cumprem o aval.** `flag desde` identifica o `mtime` da flag. O envelope faz `touch` após a abertura bem-sucedida da pauta e preserva a flag nas falhas seguintes. No recorte de 12/12, o resultado esperado é `N=3` e três avisos de produção, pois as três flags declaradas passam de 24 h. `_echo_teste` fica visível no ESTADO como `flag sem cron declarado: _echo_teste`, fora de `N` e do `PAREI` pela regra geral de declaração. O topo usa a trava e a troca atômica existentes e insere o aviso abaixo da janela do Stop. `x_aval.txt:1`, `x_brief.md:8-11`, `x_vivo.md:29-34`, `bin/cron_run.sh:29-35`, `bin/disco_estado.py:413-446`, `app/core/esteira_vigia.py:850-866,919-937`
-
-**3. Nenhuma frase precisa ser trocada.** O brief exige que o selo prove que a mesma flag do elo chega ao ESTADO e, passadas 24 h, ao topo do RELATO. A abertura do construtor segue condicionada ao pouso indicado na primeira linha do brief. `x_brief.md:1,8-14`, `x_vivo.md:10,28` [nao verificado]
-
-O pouso posterior ao recorte, o início das falhas do `noturno.py` em 23/10 e a gravação efetiva da pauta em produção ficam [nao verificado]. `x_vivo.md:10,28,52-59`, `x_brief.md:5`, `bin/cron_run.sh:32-35`
-
-_12730 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12731 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

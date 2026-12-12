@@ -1,6 +1,7 @@
 RESPONDIDA por clear_auto (13:20): PAREI: ! CLEAR | espera Ronald
 
 RESPONDIDA por brief 13:16 (disjuntor --censo rc=0) -- era PAREI: censo-CODEX-ESTADO-VIGIA-CAI | espera Codex
+AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 74% antes, 74% depois; detalhe na secao Disco do ESTADO
 
 RESPONDIDA por brief 13:16 (disjuntor --censo rc=0) -- era PAREI: censo-FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO | espera Codex
 
@@ -3495,6 +3496,21 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 13:22 colhido CODEX-ESTADO-VIGIA-CAI construtor_c3/r.rc (13:19 rc=0): so bin/codex_estado.sh, a espera conta da execucao; selo 6a escrito pelo opus; red_c3 no ar (cura, base, mutante, vizinho)
 - 13:22 colhido FANTASMAS-CRONICOS-1212-1312 sonda/r.rc (13:19 rc=0): tabela abaixo; donas ja registradas, obra nova nenhuma
 - 13:22 DESPACHO PETREA-CODEX-1212-0945: leitura final da 2acc65574 (inteira verde 13:04) -> opus verificador; o pouso segue exigindo o integral
+
+- 13:23 colhido CODEX-ESTADO-VIGIA-CAI red_c3/r.rc (13:22 rc=0): selo 6a vermelho na base (61 ms) e no mutante (62 ms), verde na cura; vizinho verde; commit 1939045ee; volta_c3 no ar
+- 13:23 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 recorte_c28/r.rc (13:20 rc=00): 176 testes verdes, 4 mutantes mortos, f4e isolado verde 3 de 3; volta_c28 no ar, verif_c28 abre so com ela verde
+- 13:23 colhido RETRATO-CAI-NO-LINK recorte_c2/r.rc (13:20 rc=00): 26 testes verdes, base vermelha, 4 mutantes mortos; volta_c2 no ar, verif_c2 abre so com ela verde
+- 13:23 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c86/r.rc (13:21 rc=0; bloqueia 1 = Codex sem banco): desfaz o item 1 da c84, commit 3b8d7a492; recorte_c86 com 6 mutantes no ar, volta_c86 encadeada
+
+- 13:26 colhido PETREA-CODEX-1212-0945 opus final da p1 (logs/PETREA-CODEX-1212-0945/final/laudo_p1.md): REPROVADO, 1 bloqueio: a clausula entregava ao Codex 10 selos que so nomeiam deploy.sh ou raspar_publico.py, fora do corte 0945. Cura p2 = e6ceae76d (texto, .ref e lapide 78); selo do CLAUDE.md verde
+- 13:26 DESPACHO PETREA-CODEX-1212-0945: verificacao da p2 e classe da reprovacao -> Codex (verif_p2) | inteira, 3 selos inteiros e opus final -> depois do verde dele
+- 13:26 DECIDIDO (PARADA 5, ordem tecnica): CRON-15-PRAZO-1412 pousa antes da PETREA-CODEX, logo depois da DIETA-CODEX, porque a marca vence hoje 23:59 e os dois diffs nao dividem arquivo. Copia a80165166 sobre c060081f4, inteira_p2 no ar; a inteira_p1 (job 1212132127_2895f7ad) foi cancelada por superada, PRE-APROVADO (a) | contestavel
+- 13:26 colhido CRON-15-PRAZO-1412 inteira_p1: superado pela inteira_p2, sem veredito
+
+- 13:27 colhido PAR-PELO-TURNO recorte_p36/r.rc (13:14 rc=1x): 910 testes, 21 falhas e 20 erros; nao e RED-CERTO, mutantes nao rodaram
+- 13:27 DESPACHO PAR-PELO-TURNO: p37 fecha os vermelhos por causa -> Codex construtor | desconto do previsto em dobro no 12x36 com dois pares (lei_p36: 360 min de HE e 6 h no DSR; a arvore da 240 min e 4 h) passa pela ENTRADA-DE-OBRA -> Codex leitura (entrada_dsr)
+
+- 13:27 colhido LIMPEZA-3-DISCO-1212-1318 r.rc (13:22 rc=0): conferencia do aval com 2 bloqueios: falta dry-run com tamanho por item antes do primeiro apply, e volume docker e proibido pela regra escrita (bin/retencao_disco.py:35). DECIDIDO PELA LEI (retencao_disco.py, PROIBIDO): volumes ficam so em inventario | contestavel. Aval corrigido vai a reconferencia
 
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
@@ -8146,6 +8162,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 13:23:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6961287bc8 (269 car., na trilha privada)
 
 **12/12 13:21:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:50a5b2488e (457 car., na trilha privada)
 
