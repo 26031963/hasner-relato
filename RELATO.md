@@ -1,8 +1,8 @@
 PAREI: censo-CRON-NAO-CABE-SOMBRA-87-MIN | espera Codex
 
 AVISO: CLEAR devido desde 14:37
-PAREI: ! HE-12X36-DOIS-PARES: a conferencia do HE-12X36-1212-1440 divergiu em 3 (lei citada; alcance por competencia; matriz da PAR fechada em 7, 10 e 14); texto corrigido em logs/avais/HE-12X36-1212-1440/r.md | espera Ronald
-PAREI: ! CRON-NAO-CABE-SOMBRA-87-MIN: a conferencia do CRON-POUSA-1212-1440 divergiu: a c22 tambem troca a espera de 900 s da corrente (folha e export) por prazo da grade, e o aval so deixa mudar horario; o medidor conta ensaio que deu FALHOU, e o aval proibe mexer na conta | espera Ronald
+RESPONDIDA por HE-12X36-1212-1505 (15:06): PAREI: ! HE-12X36-DOIS-PARES: a conferencia do HE-12X36-1212-1440 divergiu em 3 (lei citada; alcance por competencia; matriz da PAR fechada em 7, 10 e 14); texto corrigido em logs/avais/HE-12X36-1212-1440/r.md | espera Ronald
+RESPONDIDA por CRON-POUSA-1212-1510 (15:06): PAREI: ! CRON-NAO-CABE-SOMBRA-87-MIN: a conferencia do CRON-POUSA-1212-1440 divergiu: a c22 tambem troca a espera de 900 s da corrente (folha e export) por prazo da grade, e o aval so deixa mudar horario; o medidor conta ensaio que deu FALHOU, e o aval proibe mexer na conta | espera Ronald
 
 RESPONDIDA por HE-12X36-1212-1440 (14:40): PAREI: ! HE-12X36-DOIS-PARES: a cura desconta o previsto uma vez por jornada e mexe em ponto/motor_calculo_v2.py; 09 exportada com 11 colabs e 25 dias, 11 aberta com 9 colabs e 12 dias, valor nao medido | espera Ronald
 
@@ -3629,6 +3629,23 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 14:54 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_a21/r.rc (14:53 rc=0): 3 curas em cartorio.py, testes antigos intocados; a21 = 2d5516ee0; recorte com 3 mutantes, volta e verificador encadeados.
 - 14:56 colhido PAR-PELO-TURNO recorte_p37/r.rc (14:55 rc=00): 910 testes, so o DSR do 12x36 com dois pares vermelho (2 casos, espera o Ronald); 5 mutantes mortos. volta_p37 no ar.
 - 14:56 colhido RETRATO-CAI-NO-LINK verif_c3/r.rc (14:55 rc=0): bloqueia 3, triagem: (1) o RED da lavra esta no log do recorte (KeyError 'chamados' por _lavrar, mut_0_red_base.log:1140); (2) next_para e da base e atende todo link, FILA; (3) o JSONB pode trocar a ordem dos parametros do link, destino igual, sem defeito. Os tres vao anexos ao opus final, depois da inteira_c3.
+- 14:57 DESPACHO NASCE-EM-ENTREGUE: entrada (ja faz, quanto afeta, cabe na origem) -> Codex.
+- 14:57 DESPACHO [nome]-NA-IMPRESSAO: entrada (ja faz, quanto afeta, cabe na origem) -> Codex.
+- 14:57 DESPACHO PERGUNTA-DUPLICATA-1110: entrada (ja faz, quanto afeta, cabe na origem) -> Codex.
+- 14:58 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_a21/r.rc (14:56 rc=1x): os 3 vermelhos da suite passaram; 1 vermelho no teste novo do pulo, fixture que recalcula a impressao. a22 so teste no construtor.
+- 14:58 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_a21/r.rc (14:56 rc=9): nao abriu, dependia do recorte.
+- 14:58 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_a21/r.rc (14:56 rc=9): nao abriu, dependia da volta.
+- 15:02 colhido LIMPEZA-3-DISCO-1212-1318 red_c2/r.rc (14:58 rc=0): cura e vizinho verdes, base vermelha, 5 mutantes mortos; commit 1a2d56c20; volta_c2 e verif_c2 encadeados. O plano so age depois de publicado no origin, e a main tem 1354 commits sem push.
+- 15:02 colhido SAIDA-NOTURNA-NO-DIA-CERTO verif_c28/r.rc (14:59 rc=0): bloqueia 4.
+- 15:02 LACO SAIDA-NOTURNA-NO-DIA-CERTO: verif_c24 e verif_c28 apontam materializacao.py com 4 e 4 bloqueios. Codex leitura decide em logs/SAIDA-NOTURNA-NO-DIA-CERTO/laco_c28/; sem construtor ate la.
+DESPACHO SAIDA-NOTURNA-NO-DIA-CERTO: decisao do LACO -> Codex.
+- 15:03 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_a22/r.rc (15:02 rc=0): a fixture incluia batida fora da janela do cartorio; agora usa a impressao lavrada. Commit d2c22f187; recorte, volta e verificador encadeados.
+- 15:03 colhido [nome]-NA-IMPRESSAO entrada/r.rc (15:01 rc=0): MEDIR ANTES; a versao 5 da regra ja relavra o estoque; o residuo nao foi medido.
+- 15:03 colhido NASCE-EM-ENTREGUE entrada/r.rc (15:02 rc=0): MEDIR ANTES; o repasse ainda contorna o destino do limbo; colabs e dias nao medidos.
+- 15:03 colhido PERGUNTA-DUPLICATA-1110 entrada/r.rc (15:02 rc=0): MEDIR ANTES; a preferencia D8 falha no eleitor e no plano; colabs e dias nao medidos.
+DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script da medida -> Codex.
+- 15:06 DESPACHO HE-12X36-1212-1505: conferencia contra o contrato da PAR e o LEIS.md, mais material do brief -> Codex | fatia no motor -> construtor Codex | impacto 09 e 11 -> sonda na sombra. Nada constroi antes da conferencia verde.
+- 15:06 DESPACHO CRON-POUSA-1212-1510: conferencia contra o PROXIMO e o LEIS.md, mais material do brief das curas -> Codex | curas -> construtor Codex | remontagem, integral, opus final -> sessao e opus. Nada executa antes da conferencia verde.
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
 |---|---|---|
