@@ -1,4 +1,6 @@
 
+PAREI: censo-FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO | espera Codex
+
 PAREI: ! CLEAR | espera Ronald
 
 RESPONDIDA por CONSUMO-PRIMEIRO-1212-1228 (12:26): PAREI: ! CLEAR | espera Ronald
@@ -3463,6 +3465,7 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 12:55 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c85/r.rc (12:55 rc=0): c85 = 5848d4fd1, cura a catraca de travas. As outras 3 familias tem uma causa so: o item 1 da c84 (lavra comum com publicacao=True) faz a guarda da unidade barrar a absolvicao sincrona. O construtor pediu decisao do Ronald; nao sobe ainda, falta ler a lei.
 - 12:55 DESPACHO FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO: lei_c85 (a lei viva fixa a absolvicao sincrona? o diagnostico cabe sem barrar?) -> Codex leitura.
 - 13:03 DESPACHO RELATO-ENXUTO-1212-1305: censo de quem le e escreve o RELATO.md -> Codex; brief e construcao depois dos pousos da SELO-SO, DIETA, PETREA e CRON. Literal logs/AVAIS-1212/relato_enxuto_1212_1305.txt
+- 13:05 DESPACHO MAPA-LIGADO-1212-1306: censo (quem roda a inteira de pouso, que SHA o mapa leva, se a volta da PAR o usaria) -> Codex. Literal logs/AVAIS-1212/mapa_ligado_1212_1306.txt
 POUSADA CATRACA-SEM-LINHA (16:24; merge 619378aa5, deploy ok, logs/CATRACA-SEM-LINHA/pouso/r.rc): DESENHO CATRACA-SEM-LINHA: lei=juiz unico pergunta=a reprovacao c2f (trilha de commit, citacoes falsas de app/r.md) curada por squash 2011c121d sem mudar a arvore solta o merge com a arvore bf6c2f3e5 igual a reprovada? sim, aval LIBERA-B3-CATRACA-0512-1515 (16:23), contagens lidas de uma fonte so em app/core/medida_turno_do_par.py:228
 RESPONDIDA por LIBERA-B3-CATRACA-0512-1515 (16:23; DESENHO lei=juiz unico, pouso relancado logs/CATRACA-SEM-LINHA/pouso/r.rc): era: PAREI: ! B3-CATRACA-SEM-LINHA | espera Ronald -- pouso recusado pelo B3 (logs/CATRACA-SEM-LINHA/pouso/pouso.log, rc=3 14:40; merge abortado, main intacta): a reprovacao c2f foi de TRILHA DE COMMIT (citacoes falsas de app/r.md nos corpos), curada pelo squash 2011c121d SEM mudar a arvore; o opus final NOVO APROVOU com ERRO-BOBO arvore=bf6c2f3e5 (laudo logs/CATRACA-SEM-LINHA/final/laudo_final_novo.md), mas bf6c2f3e5 == a reprovada 4f153ae42 fora de app/docs (git diff vazio), e o B3 so solta por ERRO-BOBO arvore que DIFERE de toda reprovada (bin/disjuntor.py::_prova_solta). Arvore pronta: commit 2011c121d, inteira_c2f verde, lanca.sh pronto em logs/CATRACA-SEM-LINHA/pouso/. Trava o pouso do DIA (ordem RAMO2 -> CATRACA -> DIA); as voltas seguem.
 
@@ -8071,6 +8074,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 13:10:14 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:1b7cfba6b7 (59 car., na trilha privada)
+
+**12/12 13:09:35 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b1ac415375 (8919 car., na trilha privada)
 
 **12/12 12:53:23 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0f3a43394a (679 car., na trilha privada)
 
