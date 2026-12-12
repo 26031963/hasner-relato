@@ -1,7 +1,73 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 23:41** · publicado em **11/12/2026 23:41** (UTC-3)
+> Ultima resposta processada: **11/12/2026 23:48** · publicado em **11/12/2026 23:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 23:48 · sessao efac9f5f525b · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: bloqueia 1 | proximo: conferir script e dinheiro exportado | onde: app/docs/BACKLOG.md:2774
+
+id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
+JV1-MERGE-FILA	0 [nao verificado]	0 [nao verificado]	0 [nao verificado]	[nao verificado]	nao-medido	[nao verificado]	[nao verificado]: saída fornecida indica zeros, mas o script não está na cópia para conferir o significado das colunas; dinheiro exportado errado não foi demonstrado.
+
+## 11/12 23:47 · sessao fc7c4ae13dff · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: bloqueia 1 | proximo: obter o script para corrigir a sonda | onde: [nao verificado]
+
+id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
+[nao verificado]	1	1	1	10: 4; 11: 1; total: 5	nao-medido	SONDA-FALHOU	ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente; causa=Exception('marcos_faltantes=S x ata=E') [nao verificado]
+
+```python
+# Correção não verificável: JUIZ-DE-DONO-DO-DIA.py não foi localizado na cópia.
+```
+
+As contagens reproduzem a saída fornecida, mas o significado das colunas e o nome da obra não puderam ser conferidos no script. [nao verificado]
+
+## 11/12 23:46 · sessao 43d2ce2ee3e9 · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: bloqueia 1 | proximo: disponibilizar a sonda para interpretar os campos e medir dinheiro exportado errado | onde: [não verificado]
+id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
+[não verificado]	[não verificado]	[não verificado]	[não verificado]	[não verificado]	nao-medido	INDETERMINADO	saída contém zeros, mas a sonda e os significados das colunas não foram encontrados na cópia; dinheiro exportado errado não aparece no dado [não verificado]
+
+## 11/12 23:46 · sessao f41b560cb2c9 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · leitura · origem=Code
+
+RESUMO: achado | proximo: B registrar B2 na fila estrutural e certificar o recorte do DP | onde: app/docs/BACKLOG.md:814
+
+**DECIDIDO PELA LEI-AKITA 9 e L-099: B | contestavel.** O aval 1615 e o MENOS-E-MAIS cobrem a validação na origem e a lista simples para o DP. A migração do serviço compartilhado, com alteração no Ranking e baixa no selo, fica na fila `PERGUNTA-SEM-SELO` [5], com dono **ESTRUTURA**. O semanal ilegível é **CADASTRO**, para correção pelo DP. O c24 já filtra a lista de intervalos pelo piso de 60 min. Suite de pouso [nao verificado]. [x_aval_1615.txt:1] [x_aval_menos_e_mais.txt:1] [CLAUDE.md:31] [CLAUDE.md:153] [app/docs/CORTES.md:638] [app/docs/LEIS.md:122] [app/docs/BACKLOG.md:814] [app/relatorios/pendencias.py:137] [nao verificado]
+
+- **JÁ FAZ?** Pendências de Cadastro **já chamava** `universo_empresa`. A obra acrescenta o aviso antes da chamada e monta a nova lista depois dela. O `ativa=True` já consta como dívida no selo de outubro, e o laudo c23 atribui o `ValueError` ao leitor da base. Confirmação da ancestralidade por Git [nao verificado], pois a cópia veio sem `.git`. [app/relatorios/tests/test_pend_cadastro_juiz.py:1] [app/relatorios/tests/test_pend_cadastro_juiz.py:45] [app/relatorios/views_pend.py:48] [app/relatorios/views_pend.py:108] [app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:228] [x_verif_c23_r.md:6]
+- **QUANTO AFETA?** O c23 reproduziu em memória a queda da tela antes da lista. O c24 demonstrou dois deltas possíveis no Ranking, `sem_escala → sem_dia` e `sem_dia → limbo`. Incidência, volume e delta em produção [nao verificado]. [x_verif_c23_r.md:16] [x_c24_r.md:6] [x_c24_r.md:7] [app/templates/relatorios/ranking_furos.html:47]
+- **CABE NA ORIGEM?** Sim. Na cura própria, `universo_empresa` deve consultar a porta canônica por dia e baixar a entrada `ABERTO` junto da troca. Se o vínculo correto também for ilegível, cabe aviso explícito. Desviar a tela de `_base` preservaria a seleção divergente no Ranking. A lei existente resolve o encaminhamento. [app/docs/LEIS.md:60] [app/docs/LEIS.md:138] [app/docs/CORTES.md:435] [app/escala/alimentacao.py:346] [app/escala/models.py:825] [app/relatorios/pendencias.py:145] [app/relatorios/views.py:1705] [app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:354]
+
+## 11/12 23:43 · sessao 2290bf1fe0f4 · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: bloqueia 1 | proximo: disponibilizar codigo da sonda para interpretar a saida | onde: [nao verificado]
+
+id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
+INTERVALO-DECLARADO [nao verificado]	[nao verificado]	[nao verificado]	[nao verificado]	[nao verificado]	nao-medido [nao verificado]	INCONCLUSIVO [nao verificado]	A saida nao traz cabecalho de colunas nem identificadores para deduplicar entre competencias; o script e seu comentario inicial nao foram localizados [nao verificado]. A obra consta no [BACKLOG.md:1688](/home/ronald/codex_ws/7f73a7391c96f750cd43a91eef97c7acc2b70baa/app/docs/BACKLOG.md:1688), mas sua identificacao como alvo da sonda nao foi confirmada [nao verificado].
+
+## 11/12 23:43 · sessao 0c3c504d3124 · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: bloqueia 1 | proximo: localizar a sonda e medir dinheiro exportado errado | onde: app/docs/BACKLOG.md:1712
+id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
+INTERMITENTE-K-FORA-DO-DNA [não verificado na primeira linha da sonda]	9 [não verificado]	8 [não verificado]	9 [não verificado]	464 [não verificado]	não-medido	INDETERMINADO	A saída fornecida contém os números 9, 8, 9 e 464, mas a sonda não foi localizada na cópia para confirmar o significado das colunas [não verificado]; dinheiro exportado errado não consta do dado [não verificado]. O ID consta em app/docs/BACKLOG.md:1712.
+
+## 11/12 23:42 · sessao a8fdba644c00 · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: bloqueia 1 | proximo: obter codigo da sonda e medir dinheiro exportado errado | onde: app/docs/BACKLOG.md:2542
+FIO-E0-V4-E3-LEITORES [nao verificado: cabecalho da sonda]	[nao verificado]	[nao verificado]	[nao verificado]	[nao verificado]	nao-medido	[nao verificado]	Saida raspada: lista/contador e silencio omitido = 1/1, 3/3, 4/4; tarefa/contador = 0/0 nas tres janelas; significado das colunas e sobreposicao entre categorias [nao verificado]; dinheiro errado exportado [nao verificado]; corte SAIDA-SIMPLES ou OBRA [nao verificado]
+
+## 11/12 23:42 · sessao edc0587da543 · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: achado 1 | proximo: avaliar CABE NA ORIGEM | onde: app/docs/GRADE-MESTRA.md:278
+ESMERIL-SEM-DIAS-PREVISTOS [nao verificado]	180	174	283	2932 [nao verificado]	nao-medido	OBRA	283 colabs distintos; corte de 10 excedido [nao verificado]; identificacao pela primeira linha da sonda e significado de 2932 nao verificados [nao verificado]
+
+## 11/12 23:41 · sessao a1367e414ab2 · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: achado 1 | proximo: avaliar as demais perguntas do corte [nao verificado] | onde: app/docs/BACKLOG.md:2269
+
+id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
+ESMERIL-SEM-BORDA [nao verificado]	26	30	42	1112	nao-medido	OBRA	Saida fornecida: 42 colabs distintos e 1112 dias em 10+11; 42 excede o corte de 10; dinheiro nao medido [nao verificado]. Script e comentario da primeira linha nao encontrados na copia [nao verificado]; ID inferido do nome da sonda e de app/docs/BACKLOG.md:2269.
 
 ## 11/12 23:41 · sessao c7c88dde80b6 · CANARIO-MODELO · sonda · origem=Code
 
@@ -154,177 +220,4 @@ A tolerância por marcação e por dia vem da régua vigente. O corte anterior j
 - Preserve a prova funcional de HE zero para 8 min e substitua a exigência textual do import pela prova de que uma régua publicada diferente muda a resposta. A p27 já exercita régua diária diferenciada e L-084 publicada. `app/ponto/tests/test_calculador_regras.py:78-91`, `app/ponto/tests/test_par_pelo_turno_p27.py:36-56`.
 - Critério do construtor: compare base e candidata com os mesmos insumos completos. Entrada ausente pede correção na fixture. Uma divergência introduzida pela candidata contra regra vigente pede RED e correção na origem. O RELATO já aplica ambos os critérios. `CLAUDE.md:14-23,39-45`, `app/docs/LEIS.md:154`, `app/docs/RELATO.md:1092,1129`.
 
-## 11/12 23:13 · sessao f0ec1148a0c8 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · leitura · origem=Code
-
-RESUMO: bloqueia 3 | proximo: A — continuar no outbox existente, isolar o retry por lavra, fechar a admissão no lastro e recertificar a árvore | onde: app/chamados/reconciliador.py:1859
-
-**DECIDIDO PELA LEI L-001 e pelo PRINCÍPIO da 7b.** A próxima volta deve corrigir a fronteira em que a fila atribui os efeitos e as falhas. O evento já carrega a identidade da lavra, mas o consumidor debita a tentativa do lote inteiro e o lastro ainda decide sobre células fora da admissão. São defeitos de entrega do outbox existente. A obra já está na ordem viva e segue como **MÃO ÚNICA**, com um único aceite para o contrato inteiro. `app/docs/LEIS.md:59` · `CLAUDE.md:153–161` · `CLAUDE.md:174–184` · `app/docs/CORTES.md:638` · `app/docs/BACKLOG.md:815` · `app/docs/BACKLOG.md:1996` · `app/chamados/reconciliador.py:1859` · `app/ponto/services/lastro.py:425` · `x_decisao_1825_r.md:29` (citado no c70)
-
-### 1. O que mudou de c70 para c78
-
-O **3 → 3** acionou o laço, mas a composição mudou. No c78 há **uma regressão aberta pela cura**, **uma lacuna anterior parcialmente fechada** e **um bloqueio de certificação que persiste**. As linhas da coluna c70 são as do snapshot citado naquele laudo. `x_verif_c70_r.md:1` · `x_verif_c78_r.md:1` · `app/chamados/reconciliador.py:105` · `app/chamados/reconciliador.py:1859` · `app/ponto/services/lastro.py:425` · `app/docs/LEIS.md:154`
-
-| Bloqueio ou achado | verif_c70 | verif_c78 |
-|---|---|---|
-| Origem esgotada e retry | Uma origem esgotada podia fazer o evento novo baixar sem retratação. `app/chamados/reconciliador.py:92,1269,1562,1832` | A baixa indevida foi fechada naquele cenário. **Regressão:** A esgotada faz debitar também B, outra célula do mesmo colaborador. O laudo reproduziu B chegando ao teto em cinco rodadas com dublê C27. ORM **[nao verificado]**. `app/chamados/reconciliador.py:105–109,1787,1853–1862` · `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:137,196` |
-| Admissão no legado e no lastro | A célula legada sem vínculo podia pegar carona em outro evento do colaborador. O lastro sem escopo de origem já estava pendente. `app/chamados/reconciliador.py:92,103,1261,1784` · `app/ponto/services/lastro.py:431` | A retratação direta passou a recusar A sem vínculo. **A lacuna persiste no lastro:** B acorda a varredura, que ainda pode fechar ou retratar por A com marco aceso. ORM dessa rota **[nao verificado]**. `app/chamados/reconciliador.py:82–85,1282–1287,2087` · `app/ponto/services/lastro.py:425–446` · `app/ponto/tests/test_folha_online_defasagem.py:212` |
-| Certificação | O recorte trouxe 262 OK. O RED exibido era contra c68, e o RED de negócio contra c42 ficou sem prova. `x_recorte_c69.txt:2,16` · `x_decisao_1840_r.md:31` (citados no c70) | **Persiste.** O recibo de 411 OK e os 96 testes sem banco reportados pelo c78 são recortes. Inteira verde, C8 final, RED contra c42, atribuição das mortes aos selos e bateria L-114 **[nao verificado]**. `x_recorte_c77.txt:1,4` (citado no c78) · `.claude/skills/cura-e-selos/SKILL.md:38–48` · `app/docs/LEIS.md:154` |
-| Falha na entrada do dreno | Catraca, releitura e validação podiam escapar antes do registro de tentativa. `app/chamados/reconciliador.py:1727,1760,1779,1809,1833` | Esses três pontos passaram ao savepoint capturado. A resolução inicial da conexão e a gravação do diagnóstico ainda podem interromper a rodada. O selo ORM citado cobre a falha após a catraca. `app/chamados/reconciliador.py:1768–1796,1853–1862` · `app/ponto/tests/test_o_outbox_celula.py:295` |
-| Invalidação mensal retorna zero | O zero podia ser tratado como sucesso com carimbo vigente. `app/chamados/reconciliador.py:2003,2021` · `app/ponto/services/fechamento.py:2139` | O falso sucesso apontado foi fechado para `competencia_entregue` com carimbo vigente e sem guarda. O selo simula o retorno da invalidação. Esse caso fica como regressão a preservar. `app/chamados/reconciliador.py:2026–2051` · `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:423` |
-
-### 2. MENOS-E-MAIS e ENTRADA-DE-OBRA
-
-**MENOS-E-MAIS.** O retry por lavra, a admissão no lastro e a atribuição com propagação de falha e rollback servem à mesma classe de falha: uma escrita válida pode perder seu efeito ou receber o efeito de outra lavra. A porta já grava a foto e o evento juntos. O pedido mensal tem origem e competência e é persistido com trilha antes da baixa da etapa de célula. O ajuste mínimo é fazer o consumidor e o lastro respeitarem essa identidade nas rotas existentes. O corte de trava de cadastro e lista ao DP trata literalmente de **INTERVALO-ABAIXO-DO-MINIMO**. Seu alerta geral também veda acrescentar mecanismos para casuísmo à Folha. `x_aval_menos_e_mais.txt:1` · `CLAUDE.md:11–16,153–161` · `app/docs/CORTES.md:628,638` · `app/ponto/portas/celula.py:1183–1188,1236–1253,1325–1331` · `app/chamados/reconciliador.py:1824–1850`
-
-| Pergunta | Resposta |
-|---|---|
-| **JÁ FAZ?** | **Já calcula e já tem quem grave.** `recalcular_fechamento_mes` é o escritor chamado pela fila. A entrega automática ainda falha nos casos de retry e lastro acima. A correção da apuração de feriado com célula prévia pertence ao motor, como diz o aval. `app/ponto/services/fechamento.py:674` · `app/chamados/reconciliador.py:1859,2011–2016,2087` · `app/ponto/motor_calculo_v2.py:2732` · `x_aval_0830.txt:1` |
-| **QUANTO AFETA?** | Colaboradores, dias e dinheiro já exportado atribuíveis aos defeitos da c77 **[nao verificado]**. O BACKLOG registra **417/602** na relavra de controle de 24/11 na sombra. É a medida histórica da defasagem da competência 11, sem atribuição a retry ou lastro. Os cenários A/B são casos de teste. A condição de menos de 10 colaboradores e ausência de dinheiro errado já exportado **[nao verificado]**. `app/docs/BACKLOG.md:2589` · `app/docs/RELATO.md:4635` · `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:137,196` · `x_aval_entrada_de_obra.txt:1` |
-| **CABE NA ORIGEM?** | **Sim, na origem técnica.** A admissão e o débito devem usar a mesma identidade no consumidor, e o lastro deve passar pela mesma admissão antes de escrever. Uma validação de cadastro não impede A de debitar B. Um aviso pode expor a pendência, enquanto o gravado continua sem o efeito devido. Isso sustenta a cura na obra já registrada. A abertura de outra obra pelo laço exigiria as três respostas do aval, e a medida específica segue **[nao verificado]**. `app/chamados/reconciliador.py:72–109,1787,1859,2087` · `app/ponto/services/lastro.py:425–446` · `app/chamados/management/commands/consumir_eventos_celula.py:68–74` · `app/docs/BACKLOG.md:1996` · `x_aval_entrada_de_obra.txt:1` |
-
-### 3. Escopo literal do aval 0830
-
-O **FOLHA-SEM-MOTOR-1112-0830** manda seguir a fila com a decisão 0820, usar a base **c42 `69f2c2380`**, deixar **c43 e c44** fora da candidata e encaminhar o defeito de feriado de hoje ou passado com célula prévia ao dono nomeado no laudo, aproveitando obra existente se houver. O sítio confere na cópia: o motor consulta `eh_dia_trabalho`, que devolve `cel.trabalha` quando já existe célula. O texto integral da decisão 0820 e o nome exato do dono **[nao verificado]**. `x_aval_0830.txt:1` · `CLAUDE.md:31–32,170–173` · `app/docs/LEIS.md:62` · `app/ponto/motor_calculo_v2.py:2729–2733` · `app/escala/models.py:1080–1107`
-
-A candidata foi além do **texto expresso do 0830**: passou a publicar a identidade da foto, atribuir pedidos e trilha à origem por competência, condicionar a baixa aos efeitos da unidade e conferir o estado do carimbo no retry mensal. Os laudos tratam atribuição, propagação, rollback e isolamento como contrato das decisões posteriores 1825/1840. É esse contrato que a próxima volta deve fechar. O 0830 veda mudança no motor nesta obra. A entrega dos eventos do calendário às portas existentes é verificável separadamente na cópia. `x_aval_0830.txt:1` · `x_decisao_1825_r.md:27–29` · `x_decisao_1840_r.md:31–32` (citados nos laudos) · `app/ponto/portas/celula.py:1183–1188,1236–1253` · `app/chamados/reconciliador.py:1824–1862,2026–2051` · `app/core/signals.py:33–66` · `app/ponto/services/fechamento.py:2569–2583`
-
-### 4. Contrato mínimo da próxima volta
-
-| Item e arquivos | RED esperado e aceite |
-|---|---|
-| **Retry por lavra** em `app/chamados/reconciliador.py:72–109,1757–1867`. Manter a ordem de travas e registrar a falha no escopo da lavra que a causou. | ORM com A e B, células distintas do mesmo colaborador, no mesmo lote. Com origem de A esgotada, A fica pendente com diagnóstico, B passa pelos seus efeitos, fábrica e ponta e baixa sem débito herdado. Uma segunda passada não duplica escritos. A publicação da mesma foto continua impedida de baixar sem o efeito. `app/ponto/tests/test_folha_online_defasagem.py:189` · `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:196` · `app/ponto/tests/test_o_outbox_celula.py:163,295` |
-| **Admissão e atribuição** em `app/ponto/services/lastro.py:425–446`, `app/chamados/reconciliador.py:833–866,1282–1287,2083–2088` e `app/chamados/signals.py:400–423`. Usar a foto e a admissão existentes antes do fecho ou da retratação, inclusive nos efeitos compartilhados. | ORM com A legada sem vínculo e marco aceso e B válida. B processa a sua origem. A fica sem fecho, retratação, nota ou pedido atribuídos a B. Contraprova com A admitida fecha pelo juiz existente e grava a nota uma vez. Fecho entre passadas, Defesa 1 e pai agregador preservam as origens que sustentam o efeito. `app/ponto/tests/test_folha_online_defasagem.py:212,275,313` · `x_decisao_1825_r.md:27` (citado nos laudos) |
-| **Propagação, rollback e isolamento** nas rotas pendentes da 1840 e nas portas que elas chamam. `app/chamados/rejuncao.py:90` · `app/chamados/signals.py:189` · `app/chamados/models.py:306,2337` · `app/ponto/portas/celula.py:1242–1253` · `app/escala/services/regeneracao.py:53,101` | Injetar falha no efeito real, no pedido e na trilha. Exigir rollback das escritas ligadas à lavra, pendência com causa e retry sem duplicata. Provar alias e schemas reais com PKs homônimos, identidade antes da baixa e rollback do calendário com trilha. Selar as quatro edições mistas e o ato só futuro com consumo real. `app/ponto/tests/test_folha_online_defasagem.py:483,551,641` · `app/ponto/tests/test_folha_online_defasagem_c13.py:186–205` · `x_decisao_1825_r.md:28` · `x_decisao_1840_r.md:32` (citados nos laudos) |
-| **Certificação da mesma árvore.** `CLAUDE.md:22–23,58–64,153–161` · `.claude/skills/cura-e-selos/SKILL.md:38–48` · `app/docs/LEIS.md:154` | RED de negócio por asserção contra **c42** e reprodução dos contraexemplos novos na **c77**, com verde na árvore corrigida. Atribuir cada mutante ao selo que o mata. Medir C8 nos tetos **254/318** da batida. Fechar inteira, bateria L-114, censo, conferência Code e opus final após a inteira. Para o pouso, conferir B3, DIFF da 11 nas empresas 2/3/4 por rubrica e dono, reversão que preserve pendências e hashes do gravado e do TXT da 09. Essas provas finais **[nao verificado]**. `app/ponto/tests/test_selo_chokepoint_escrita.py:218,254` · `app/docs/RELATO.md:47` · `x_decisao_1746_r.md:28–29` · `x_decisao_1825_r.md:29` (citados nos laudos) |
-
-A volta proposta fica restrita às portas existentes e à competência aberta. A proibição de tocar exportada vale também para o caminho indireto do pedido `relavra`: a leitura da guarda da 09 é visível, e a preservação do gravado e do TXT em produção **[nao verificado]**. Qualquer `!` exige corte literal. O c78 atesta o hash c77, cuja confirmação independente por Git nesta cópia ficou **[nao verificado]**. `CLAUDE.md:170–184` · `app/docs/LEIS.md:138,155–156` · `app/ponto/services/fechamento.py:39–44,795–814` · `app/chamados/reconciliador.py:1973–2016` · `x_verif_c78_r.md:1`
-
-## 11/12 23:12 · sessao 3fd208c4e7ab · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado|bloqueia 0 | proximo: tratar como OBRA pelo corte de impacto (app/docs/BACKLOG.md:1747) | onde: app/docs/BACKLOG.md:1747
-id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
-O277	63	113	125	281	nao-medido	OBRA	contagens e dias: dado raspado [nao verificado]; código identifica O277 como SDF-FERIADO-SEM-DOBRA (app/docs/BACKLOG.md:1747); corte: abaixo de 10 e sem dinheiro errado exportado vira saída simples [nao verificado]
-
-## 11/12 23:11 · sessao 38de84eebf10 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado bloqueia 1 | proximo: identificar a VIVA no script | onde: O10.py:1 [nao verificado]
-id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
-[nao verificado]	16	18	33	[nao verificado]	nao-medido	OBRA	sonda_leitura: O10.py [de415cb907ef83bb], linhas 10, 11 e 10+11 [nao verificado]; corte: anexo x_aval.txt [nao verificado]
-
-## 11/12 23:10 · sessao 54584f394611 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: verde|achado|bloqueia 0 | proximo: SAIDA-SIMPLES (cadastro ou lista ao DP) | onde: app/docs/GRADE-MESTRA.md:114
-id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
-JV1-MERGE-FILA	0	0	0	0	nao-medido	SAIDA-SIMPLES	sonda_leitura fornecida [nao verificado]; corte em x_aval.txt [nao verificado]
-
-## 11/12 23:10 · sessao 8abd9f5bcc3a · PAR-PELO-TURNO · construtor · origem=Code
-
-Entreguei a candidata p27 e o [r.md](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:1). A fixture comum agora cadastra **07:00–11:00, 240 min, sem pausa**. O juiz do cadastro aceitou essa duração na sonda em memória. As asserções da porta foram preservadas. [Fixture](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/tests/test_feriado_um_juiz_porta.py:29) · [Piso do cadastro](/home/ronald/wt-codex-par-pelo-turno-075322/app/escala/models.py:6)
-
-Os **cinco testes novos** passaram em memória com Django e ORM dublados. Todos falharam por asserção na base `7ed5fd888` e com o mutante correspondente. [Registro dos REDs](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:10)
-
-- O mutante **01** volta a pular dias com indenização zero e a usar a indenização no teto comum. A HE de 60 min deixa de ser acusada. [Mutante 01](/home/ronald/wt-codex-par-pelo-turno-075322/app/mutantes_p27/01-export-supressao.patch:1)
-- O **02** retira a régua diária da lavra. Reaparecem 9 min de atraso e 15 min de HE. [Mutante 02](/home/ronald/wt-codex-par-pelo-turno-075322/app/mutantes_p27/02-tolerancia-do-dia.patch:1)
-- O **03** retira a L-084 publicada. A lavra perde o aviso e cobra 20 min de atraso. [Mutante 03](/home/ronald/wt-codex-par-pelo-turno-075322/app/mutantes_p27/03-l084-publicada.patch:1) [nao verificado]
-- O **04** volta a indenizar a supressão na chamada avulsa sem publicação. Dia comum e folga passam a afirmar 1 h de indenização. [Mutante 04](/home/ronald/wt-codex-par-pelo-turno-075322/app/mutantes_p27/04-intra-avulsa.patch:1)
-- O **05** retira a régua cadastrada da grade. O delta de 11 min volta a aparecer como `atraso`. [Mutante 05](/home/ronald/wt-codex-par-pelo-turno-075322/app/mutantes_p27/05-tolerancia-na-grade.patch:1)
-
-**PAREI.** O runner integrado parou no import de `django.core`. A sonda de testes antigos revelou nove erros novos em chamadas avulsas que exigem indenização sem publicação e uma falha no selo que exige a constante de HE. O `r.md` reúne esses pontos e os leitores fora do censo. Recorte integrado, mutantes p26 na candidata, DIFF na sombra e certificação Code/Opus [nao verificado]. [Runner](/home/ronald/wt-codex-par-pelo-turno-075322/app/manage.py:11) · [Pontos pendentes](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:24) [nao verificado]
-
-## 11/12 23:10 · sessao 41f80fe5411d · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: medir se houve dinheiro errado exportado | onde: [nao verificado]
-id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
-VIVA do topo da sonda	1	1	1	5	nao-medido	[nao verificado]	sonda: competência 10 = 1 colab/4 dias; 11 = 1/1; total = 1/5; dinheiro não consta [nao verificado]
-
-## 11/12 23:08 · sessao bf444c456d83 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-**PAREI pelo censo fechado.** Entreguei o [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:1) com os quatro sítios que precisam de autorização, a análise das seis falhas da inteira A14 e as asserções e mutantes propostos. A cura e os REDs ficaram pendentes. [Censo](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:5) · [Falhas da inteira](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:14) · [RED-CERTO](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:25)
-
-A cura proposta preserva a lei A9 e cabe nos leitores, sem alteração do motor. A neutralidade após a cura e a causa da falha de chokepoint ficam [nao verificado]. [A9 e motor](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:41) · [Chokepoint](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:20)
-
-O recorte Django parou na importação de `django.core`. Na execução em memória da A14, 69 de 72 testes passaram. Os outros três pararam por imports Django ausentes. [Execução](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:45) [nao verificado]
-
-## 11/12 23:07 · sessao fc71be97b9a1 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
-
-C26 entregue em [app/r.md](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:1). Os 124 testes sem banco passaram. Os quatro testes novos falharam por asserção tanto na base `3692c0657` quanto sob seus mutantes. [Execução local](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:21) · [REDs](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:12)
-
-- **M1** retira a reconfirmação da colisão sob a trava. A saída volta a ser plantada antes da validação da âncora. [m1.patch](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/mutantes_c26/m1.patch:4)
-- **M2** retira o veto do `fechar` canônico. A chamada direta grava `fechada_em` com a irmã ainda pronta. [m2.patch](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/mutantes_c26/m2.patch:4)
-- **M3** repõe o `atomic` externo do lote web. A falha após gravar a ocorrência da âncora volta a apagar a saída anterior. [m3.patch](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/mutantes_c26/m3.patch:4)
-- **M4** troca a leitura do turno apurado por `return bool(opostas)`. A saída do próprio dia passa a contar como D2 à mesma distância de S148. [m4.patch](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/mutantes_c26/m4.patch:4)
-
-O teste do lote executou o corpo do POST com transações em memória e dublês de autorização e classe A. O A27 parou no import de `django.contrib`. Suíte Django, efeitos em produção e certificação pelo Code e pelo Opus [nao verificado]. [Limites da execução](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:23) [nao verificado]
-
-## 11/12 23:06 · sessao be7752b301cb · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · verificador · origem=Code
-
-RESUMO: bloqueia 3 | proximo: isolar o retry por lavra, fechar a admissão no lastro e certificar a árvore corrigida | onde: app/chamados/reconciliador.py:1859
-
-Conferi o HEAD `58eb3cc5ed588a02343f551499ed0fac429c5f94` no worktree indicado e comparei os arquivos do diff com a cópia. O laudo fica nesta resposta, em somente leitura. `diff_c70_c77.patch:1` · `CLAUDE.md:148`
-
-## 1. Bloqueios do c70 e da c75
-
-| Bloqueio | Veredito no hash |
-|---|---|
-| **c70 · Origem esgotada permite baixa sem retratação** | **Curado no cenário do c70.** A publicação esgotada continua vinculada à foto, a admissão levanta erro e o evento novo fica pendente com diagnóstico. **A correção abre outro bloqueio:** se A e B, células distintas do mesmo colaborador, entram juntas no lote e só A tem uma origem esgotada, o tratamento debita tentativa das duas. Reproduzi com a fonte do consumidor e o dublê C27. Em cinco rodadas B chegou ao teto sem ser retratada, entregue à fábrica ou baixada. ORM desse contraexemplo **[nao verificado]**. `app/chamados/reconciliador.py:86` · `app/chamados/reconciliador.py:105` · `app/chamados/reconciliador.py:1787` · `app/chamados/reconciliador.py:1859` · `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:137` · `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:196` |
-| **c70 · Falha na entrada interrompe o dreno** | **Curado para catraca, releitura e validação.** As três operações passaram para dentro do savepoint capturado. O selo ORM injeta `DatabaseError` após a catraca, exige rollback e confere a baixa de outro colaborador. A resolução inicial da conexão e uma falha ao persistir o diagnóstico ainda podem interromper a rodada. `app/chamados/reconciliador.py:1768` · `app/chamados/reconciliador.py:1775` · `app/chamados/reconciliador.py:1796` · `app/chamados/reconciliador.py:1853` · `app/ponto/tests/test_o_outbox_celula.py:295` |
-| **c70 · Invalidação retorna zero e o mensal pode baixar com carimbo vigente** | **Curado para o falso sucesso apontado.** Com veto `competencia_entregue`, zero, carimbo vigente e ausência de guarda, o pedido falha antes de `recalculado_em`. O selo cobre também zero com guarda, zero sem carimbo e retry. O teste usa retorno simulado da invalidação. `app/chamados/reconciliador.py:2026` · `app/chamados/reconciliador.py:2049` · `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:423` |
-| **c75 · Um chamado, 255 contra teto 254** | **Curado no código; medida final [nao verificado].** Q122 carrega a foto nas duas buscas, Q129 compartilha a lista com o pré-fecho e Q116 traz o corte na consulta do dono. O teto continua 254. `app/chamados/models.py:3886` · `app/chamados/services/disputa_emissao.py:2279` · `app/chamados/services/fio.py:1708` · `app/ponto/tests/test_selo_chokepoint_escrita.py:218` |
-| **c75 · Três chamados, 320 contra teto 318** | **Curado no código; medida final [nao verificado].** As mesmas três economias se aplicam. Q205 continua possível, pois o despertar ainda invalida o memo inteiro da conversa. O teto continua 318. O recibo registra 411 OK e `rc=1` para os três reversores, sem contagem SQL, lista de testes ou asserções das mortes. `app/chamados/models.py:3881` · `app/ponto/supra_juiz.py:712` · `app/ponto/supra_juiz.py:735` · `app/ponto/tests/test_selo_chokepoint_escrita.py:254` · `x_recorte_c77.txt:1` · `x_recorte_c77.txt:4` |
-
-**O achado adicional do c70 sobre o legado ficou parcialmente curado.** A retratação direta recusa a célula A sem vínculo quando B acorda a unidade, e o selo usa chamados de turno. O lastro continua varrendo todos os furos do colaborador, lê a célula A e pode fechar ou retratar por ela sem consultar a admissão. Uma A com o marco cobrado aceso ainda pode pegar carona no evento válido de B. Reprodução ORM dessa rota **[nao verificado]**. O seletor do teste c42 agora distingue pedido financeiro de JSON de publicação. `app/chamados/reconciliador.py:82` · `app/chamados/reconciliador.py:1282` · `app/chamados/reconciliador.py:2087` · `app/ponto/services/lastro.py:425` · `app/ponto/services/lastro.py:444` · `app/ponto/tests/test_folha_online_defasagem.py:148` · `app/ponto/tests/test_folha_online_defasagem.py:212` · `app/ponto/tests/test_e4b_c42_recalculo_regen.py:82`
-
-## 2. Capturas, fallback e padrão
-
-**Nenhum `except` novo de produção.** A captura ampliada registra a falha e a tentativa após rollback, com relançamento se a identidade da conexão divergir. A origem da ambiguidade do zero permanece em `invalidar_fechamento`, que registra e converte exceção em `0`. A fila agora comprova o estado antes da baixa no ramo atingido. Na cerca, `empresas.get(emp, emp)` usa o caminho por ID quando o corte ainda precisa ser lido. O default de corte continua no juiz da janela. `diff_c70_c77.patch:1` · `app/chamados/reconciliador.py:1853` · `app/chamados/reconciliador.py:2026` · `app/ponto/services/fechamento.py:2139` · `app/chamados/services/fio.py:1740` · `app/ponto/janelas.py:48`
-
-## 3. Motor, exportada, guarda, juízes e migration
-
-**Zero hunks** no motor, no exportador, em `fechamento.py` ou em `core/juizes.py`. **Zero juiz novo e zero migration.** Há efeito indireto na exportada: a cerca continua consultando K6, e o retry mensal ganha uma leitura da guarda e pode recusar a baixa. A guarda da 09/2026 continua na tabela existente. Hashes do gravado e do TXT em produção **[nao verificado]**. `diff_c70_c77.patch:1` · `x_aval_0830.txt:1` · `app/core/juizes.py:351` · `app/chamados/services/vigia_fio.py:855` · `app/chamados/reconciliador.py:2032` · `app/ponto/services/fechamento.py:39` · `app/docs/LEIS.md:156`
-
-## 4. Quem mais lê
-
-| Sítio | Leitores e efeito |
-|---|---|
-| **Fila e admissão** | Cron e comando leem o placar, fábrica e ponta recebem o lote admitido. E2, retratação de turno, órfãs e CSF herdam a recusa por célula. A batida chama a reconciliação sem a unidade da fila. A regressão reproduzida é o débito de B no mesmo lote de A. `app/config/crons.py:394` · `app/chamados/management/commands/consumir_eventos_celula.py:68` · `app/chamados/reconciliador.py:833` · `app/chamados/reconciliador.py:1453` · `app/chamados/reconciliador.py:1840` · `app/chamados/reconciliador.py:2202` · `app/ponto/signals.py:242` |
-| **Despertar e S128** | O signal de pergunta, o registro de decisão, a reabertura e a validação chegam ao emissor da foto. S143, becos, reconciliador e comando de fantasmas chegam ao S128. O pré-fecho recebe a lista da guarda e a porta retém a releitura própria. Há selos focados da foto e da passagem ao fecho, com dublês. `app/chamados/signals.py:295` · `app/chamados/models.py:5175` · `app/chamados/services/disputa_emissao.py:1717` · `app/chamados/services/validacao.py:496` · `app/chamados/services/disputa_emissao.py:2004` · `app/chamados/models.py:2202` · `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:47` · `app/chamados/tests/test_e4b_classe_e_memoria.py:390` |
-| **Cerca e mensal** | `save` e descarimbo em lote passam pela cerca. O coletor de retidas ainda lê pelo ID. O selo muda o corte entre duas chamadas da cerca. Edição concorrente do corte durante uma chamada **[nao verificado]**. O consumidor mensal ganha a exceção de invalidação sem prova, coberta com dublê. `app/chamados/models.py:3930` · `app/chamados/models.py:4167` · `app/chamados/services/fio.py:1828` · `app/chamados/tests/test_e4c_b2b_f0_espinha.py:218` · `app/colaboradores/views.py:546` · `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:423` |
-
-**Sobreposição.** `turnos.py` é dependência da ponta e aparece em PAR-PELO-TURNO e DIA-DA-BATIDA-JUIZ-UNICO. `fechamento.py` é dependência direta da fila e é o arquivo de PREVISTO-ZERADO-SEM-GUARDA, que trata `invalidar_previsto`. Ambos estão fora dos hunks. O aval de INTERVALO-ABAIXO-DO-MINIMO delimita a obra ao cadastro e à lista para o DP. Os diffs atuais das outras obras **[nao verificado]**. `app/ponto/services/ponta_pequena.py:47` · `app/docs/RELATO.md:4235` · `app/docs/RELATO.md:8224` · `app/docs/BACKLOG.md:1521` · `app/chamados/reconciliador.py:2023` · `diff_c70_c77.patch:1` · `x_aval_menos_e_mais.txt:1`
-
-## 5. MENOS-E-MAIS
-
-**Não identifiquei mecanismo novo de casuísmo.** O diff reaproveita três cargas, altera a admissão e o retry do outbox e consulta a guarda existente. A invalidação de Q205 continua no sítio anterior. A consulta adicional ao carimbo resolve a ambiguidade do retorno da porta, com a ressalva de origem do item 2. `x_aval_menos_e_mais.txt:1` · `app/chamados/models.py:3886` · `app/chamados/services/disputa_emissao.py:2279` · `app/chamados/services/fio.py:1708` · `app/ponto/supra_juiz.py:712` · `app/chamados/reconciliador.py:2032` · `CLAUDE.md:11`
-
-## 6. Opus final e pouso [nao verificado]
-
-**Não para ambos neste hash.** Há três bloqueios para liberar a árvore. `CLAUDE.md:22` · `CLAUDE.md:154` · `app/docs/CORTES.md:638`
-
-1. Impedir que a origem esgotada de A consuma as tentativas de B e selar duas células do mesmo colaborador no mesmo lote. `app/chamados/reconciliador.py:105` · `app/chamados/reconciliador.py:1859`
-2. Fechar a admissão no lastro e provar o contrato de atribuição, propagação e rollback nas rotas restantes. O c70 registra também fecho entre passadas, Defesa 1, pai agregador e isolamento real como pendentes. `app/ponto/services/lastro.py:425` · `app/chamados/reconciliador.py:849` · `app/chamados/signals.py:407` · `x_decisao_1825_r.md:27` · `x_decisao_1840_r.md:32`
-3. Certificar a mesma árvore como **MÃO ÚNICA**. Faltam no material a inteira verde, a medida C8, o RED de negócio contra c42, a atribuição das mortes aos selos, a bateria L-114 e a conferência Code. Opus final vem após a inteira verde. Para pouso, também ficam **[nao verificado]** o estado do B3, o DIFF da 11 por rubrica e dono, a reversão preservando pendências e os hashes da 09. Os 96 testes que executei na cópia, sem banco, passaram. `CLAUDE.md:158` · `.claude/skills/cura-e-selos/SKILL.md:38` · `app/docs/LEIS.md:154` · `app/docs/LEIS.md:156` · `app/docs/RELATO.md:47` · `x_decisao_1825_r.md:29` · `x_decisao_1746_r.md:28` · `x_recorte_c77.txt:1` · `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:105` · `app/chamados/tests/test_e4b_classe_e_memoria.py:217` · `app/ponto/tests/test_folha_online_defasagem_c5_sem_banco.py:35` · `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:55`
-
-## 7. Mensagem proposta para o pouso [nao verificado]
-
-O padrão se aplica à entrega durável e à baixa depois do efeito. `app/docs/GLOSSARIO.md:17` · `app/docs/PLANO-PADROES.md:10` · `CLAUDE.md:58` · `app/chamados/reconciliador.py:1850`
-
-```text
-Retém a entrega da lavra até comprovar seus efeitos
-
-OBRA: FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO
-LEI-AKITA: origem=app/chamados/reconciliador.py:1757, testemunha=app/ponto/portas/celula.py:1183 e app/ponto/services/fechamento.py:2125, RED=app/ponto/tests/test_folha_online_defasagem.py:189 e app/ponto/tests/test_o_outbox_celula.py:295 e app/ponto/tests/test_folha_online_defasagem_c27_fila.py:423, quem-mais-le=app/chamados/management/commands/consumir_eventos_celula.py:68 e app/ponto/services/lastro.py:391 e app/ponto/signals.py:242, juizes novos=0, padrao=Transactional Outbox
-```
-
-## 8. Mutantes candidatos a sobreviver
-
-Cada um passou pelos nove testes de `TestConsumidorC27` com mutação em memória. Sobrevivência no recorte de 411 **[nao verificado]**. `app/chamados/tests/e4_catracas.py:5` · `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:105` · `x_recorte_c77.txt:1`
-
-| Arquivo e linha | De → para | Caso que discrimina |
-|---|---|---|
-| `app/chamados/reconciliador.py:1820` | `if relavra.exists():` → `if True:` | Foto superada sem sucessora baixada. `app/ponto/tests/test_o_outbox_celula.py:181` |
-| `app/chamados/reconciliador.py:1845` | `if identidade_da_conexao(using) != banco:` → `if False:` | Troca de schema após o efeito, antes da baixa. `app/ponto/tests/test_folha_online_defasagem.py:641` |
-| `app/chamados/reconciliador.py:1855` | `if identidade_da_conexao(using) != banco:` → `if False:` | Troca de schema ao sair do savepoint com falha, antes de debitar a tentativa. `app/ponto/tests/test_o_outbox_celula.py:308` |
-| `app/chamados/reconciliador.py:1882` | `politica.get('celula')` → `evento.celula_id` | Adulteração só da célula no JSON, com FK e demais campos intactos. `app/ponto/tests/test_folha_online_defasagem.py:644` |
-| `app/chamados/reconciliador.py:2033` | Remover `mes=mes, ano=ano` do filtro de carimbo vigente | Zero legítimo no mês alvo com carimbo vigente em outro mês. `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:423` |
-
-_12325 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12334 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
