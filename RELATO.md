@@ -2461,6 +2461,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 01:06 colhido SELO-ALARME-NO-BWRAP-1212-0058 construtor_c1/r.rc (01:05 rc=0): bloqueia 1 = o Codex nao cria namespace de bwrap; selos test_alarme_crontab (5 casos com crontab falso) e test_alarme_vigia verdes na wt, 2 mutantes derrubam; cura: suite_impacto_host le crontab -l no host (erro sobe com rc) e monta o texto no sandbox por --ro-bind-data + SELOS_HOST_CRONTAB; o selo deixa de engolir o erro do crontab. commit 0551f54ca na wt; recorte_c1 (volta_intermediaria, prova real do bwrap) lancado 01:06
 - 01:08 colhido DIETA-CODEX-1212-0055 selo verde (benlt1s2h rc=0): OK test_codex_pergunta 178 mutantes; RED 12 FALHAs pelo motivo certo (red_selo_velho_wrapper.log); commit ef8741f60 na wt-opus-dieta-janela-0040; opus final despachado (logs/DIETA-CODEX-1212-0055/final/); pouso so depois do comboio PAR+INTERVALO
 - 01:09 colhido DIETA-CODEX-1212-0055 opus final: APROVADO, APROVA-DIFF guardado=47273041 (final/laudo_opus.md); achado sem bloqueio corrigido: RED sao 13 FALHAs (nao 12) -- mensagem do commit emendada (arvore igual); pouso depois do comboio PAR+INTERVALO
+- 01:14 colhido PAR-PELO-TURNO construtor_p31/r.rc (01:13 rc=0): RESUMO verde (onde test_par_pelo_turno_p31.py:37); B1 F7c despinado (270/60 intactas), B2 V3 repassa regua_para(colab, dia) a F0; mutante 01-v3-ignora-regua-para; commit 4ac516343 na wt; recorte espera o pouso do SELO-ALARME-NO-BWRAP (volta vermelha pelo alarme)
+- 01:17 colhido SELO-ALARME-NO-BWRAP-1212-0058 recorte_c1/r.rc (01:16 rc=1): volta vermelha so por test_alarme_vigia_a_sessao (fopen Permission denied dentro do bwrap) -- a volta roda o executor da RAIZ (bin/volta_intermediaria.sh:46 "$RAIZ/bin/suite_impacto_host.sh"), nao o da wt, entao a cura do executor nao entra na propria volta (bootstrap); medida: prova_runner_wt roda bin/suite_impacto_host.sh da wt sobre a wt, destacado; sem pular teste nem mudar a volta
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7759,6 +7761,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 01:16:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ddbdcdc831 (478 car., na trilha privada)
 
 **12/12 01:08:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:da8aa7b0ab (171 car., na trilha privada)
 

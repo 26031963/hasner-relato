@@ -1,7 +1,22 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 01:05** · publicado em **12/12/2026 01:09** (UTC-3)
+> Ultima resposta processada: **12/12/2026 01:14** · publicado em **12/12/2026 01:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 01:14 · sessao 4b766f00672a · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: achado 1 | proximo: avaliar a pergunta (3) CABE NA ORIGEM | onde: app/docs/BACKLOG.md:1512
+O58	100	31	131	3961	nao-medido	OBRA	ID pelo nome exibido no cabeçalho (bin/sonda_leitura.sh:221) e pelo BACKLOG (app/docs/BACKLOG.md:1512). A saída fornecida reporta 100 colabs e 3000 dias na 10, 31 colabs e 961 dias na 11, e 131 colabs e 3961 dias no consolidado. O total supera o corte de 10 colabs (x_aval.txt:2). Comentário da primeira linha, lógica de deduplicação e dinheiro errado exportado [nao verificado].
+
+## 12/12 01:13 · sessao 7239bb418163 · PAR-PELO-TURNO · construtor · origem=Code
+
+Entreguei a p31 em [app/r.md](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:1).
+
+- **B1.** Retirei o `expectedFailure` do F7c direto e preservei as asserções de 270 min trabalhados e 60 descontados. [Teste F7c](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/tests/test_o280_bateria_da_lei.py:2071) [nao verificado]
+- **B2.** A V3 repassa à F0 a resposta de `regua_para(colaborador, dia)`. Os testes cobrem 10/20 com convenção cadastrada e 5/10 devolvido pelo juiz sem convenção. [Transporte da régua](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/calculador/periodo.py:511) · [Testes p31](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/tests/test_par_pelo_turno_p31.py:37) [nao verificado]
+- **RED.** O mutante substitui a consulta ao juiz por `REGUA_LEGAL`. O caso cadastrado passou a cobrar 10 min em cada ponta e o caso sem convenção detectou zero chamadas ao juiz. Os dois falharam por asserção na base e no mutante. [Patch](/home/ronald/wt-codex-par-pelo-turno-075322/app/mutantes_p31/01-v3-ignora-regua-para.patch:3) · [Resultados](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:9) [nao verificado]
+
+Passaram **62 testes em memória**. A suíte integrada parou no import de `django.core` e fica [nao verificado]. A primeira execução do mutante gerou um temporário que o comando removeu. Repeti a execução inteiramente em memória e conferi o censo final. [Verificação](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:18) [nao verificado]
 
 ## 12/12 01:05 · sessao b554888a7776 · SELO-ALARME-NO-BWRAP-1212-0058 · construtor · origem=Code
 
@@ -142,26 +157,4 @@ JUIZ-DE-DONO-DO-DIA	1	1	1	5	nao-medido	OBRA	Saída fornecida, linhas 9–11: `10
 RESUMO: bloqueia 1 | proximo: confirmar as faixas das CCTs e comparar o devido com os TXTs exportados | onde: app/folha/models.py:86
 JANELA-DO-NOTURNO-CRAVADA	0	0	0	0	nao-medido	OBRA	app/docs/BACKLOG.md:1832 identifica a obra. A saída raspada reporta 0/0 nas três linhas e `cct_sem_faixa` com 406/6324 em 10 e 426/6663 em 11. A legenda do script, o impacto nesses casos e a ausência de erro no exportado ficam [nao verificado]. O corte de x_aval.txt:2 exige confirmar a ausência de erro para SAIDA-SIMPLES.
 
-## 12/12 00:32 · sessao 0496c13d672b · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
-
-Entreguei o [r.md](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:1).
-
-O teste `test_lista_completa_de_dois_dias_hpd_abaixo_do_piso_de_60` exige a lista inteira, na ordem `[('Seg', 30, 60), ('Ter', 30, 60)]`. Em memória, a candidata passou e o m6 falhou nessa igualdade. O `[:1]` acrescentado ao retorno de `_intervalos_a_conferir` deixou só `[('Seg', 30, 60)]`. [Asserção](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:62) · [m6.patch](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/mutantes_c25/m6.patch:10) [nao verificado]
-
-A execução em memória usou os métodos da cópia e um dublê do modelo Django. O comando do recorte parou na importação de `django.core`. Recorte Django, RED no Django e certificação [nao verificado]. [manage.py](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/manage.py:11)
-
-```text
-Cobre os dois dias HPD na lista de intervalos abaixo do piso
-
-OBRA: INTERVALO-ABAIXO-DO-MINIMO-1112-0912
-quem-mais-le: lista de Pendências de Cadastro em app/relatorios/pendencias.py:169 e app/relatorios/views_pend.py:115.
-LEI-AKITA: origem=app/relatorios/pendencias.py:137, testemunha=app/escala/models.py:577, RED=app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:62 com app/mutantes_c25/m6.patch:10, quem-mais-le=app/relatorios/views_pend.py:115, juizes novos=0, padrao=n/a (instrumento)
-```
-
-## 12/12 00:30 · sessao f3027450ec80 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-**c80 bloqueada por um arquivo fora do censo.** O mutante C7 ainda procura `transaction.atomic()`, mas o receiver passou a usar `transaction.atomic(using=using)`. Reproduzi a falha em memória na c79 e o mesmo teste passou em `3a19d37ec`. A retomada depende de incluir o auxiliar no censo. [Âncora do mutante](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/chamados/tests/e4b_c6_verificar.py:67)
-
-O [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:10) registra as 99 entradas do anexo, com 90 classificações A e nove em aberto. Conforme a ordem de parar, a única alteração foi o relatório. As curas e os patches RED-CERTO ficaram pendentes, com os mutantes propostos e seus testes descritos no [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:268). [nao verificado]
-
-_12376 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12378 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
