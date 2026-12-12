@@ -1,4 +1,4 @@
-PAREI: ! CRON-NAO-CABE-SOMBRA-87-MIN: a conferencia do CRON-POUSA-1212-1510 divergiu em 2 pontos de redacao: (1) os dois avais citados cobrem so o cartorio, a extensao a todos os elos nasce no proprio 1510; (2) "duracao orcada dele" tem de dizer "do elo anterior", como a c22 faz. Texto corrigido em logs/avais/CRON-POUSA-1212-1510/texto_corrigido.txt | espera Ronald
+RESPONDIDA por CRON-POUSA-1212-1525 (15:24): PAREI: ! CRON-NAO-CABE-SOMBRA-87-MIN: a conferencia do CRON-POUSA-1212-1510 divergiu em 2 pontos de redacao: (1) os dois avais citados cobrem so o cartorio, a extensao a todos os elos nasce no proprio 1510; (2) "duracao orcada dele" tem de dizer "do elo anterior", como a c22 faz. Texto corrigido em logs/avais/CRON-POUSA-1212-1510/texto_corrigido.txt | espera Ronald
 RESPONDIDA por conferencia do CRON-POUSA-1212-1510 (15:13): PAREI: censo-CRON-NAO-CABE-SOMBRA-87-MIN | espera Codex
 
 AVISO: CLEAR devido desde 14:37
@@ -3667,6 +3667,13 @@ DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script
 - 15:22 colhido HE-12X36-1212-1505 r.rc (15:13 rc=0): vermelho, bloqueia 1. O texto nao diz em que competencia a regra nova de HE comeca nem com qual versao o devido da 09 guardada roda (cartorio.py:284). confere.rc rc=1: nada se constroi, volta ao Ronald com o texto corrigido.
 - 15:22 colhido RETRATO-CAI-NO-LINK pouso_c3/r.rc (15:18 rc=0): no ar em a546baca1. Primeiro efeito real: logs/lavrar_retrato_folha.log termina em GRAVADO: 8 retrato(s). Falta a corrente fechar e conferir carimbos, placar e gaveta.
 - 15:22 colhido PAR-PELO-TURNO volta_p37/r.rc (15:17 rc=1): vermelha, 45 falhas e 66 erros, 106 testes; 104 nao estavam na volta da p35. Regressao da propria obra que o recorte nao cobria. 61 caem por folgas_do_periodo ausente nos dubles; o resto mexe em minutos. Vai para a p38.
+- 15:24 AVAIS CRON-POUSA-1212-1525 e HE-12X36-1212-1525 recebidos: substituem inteiros o 1510 e o 1505. DESPACHO CRON-POUSA-1212-1525: conferencia -> Codex. DESPACHO HE-12X36-1212-1525: conferencia -> Codex. Nada se executa antes do verde.
+- 15:26 AVAL HE-12X36-1212-1530 substitui o 1505 e o 1525; a conferencia do 1525 foi encerrada sem laudo. DESPACHO HE-12X36-1212-1530: conferencia -> Codex (logs/avais/HE-12X36-1212-1530/r.rc). CRON-POUSA-1212-1525 repetido: ja recebido 15:24, em conferencia.
+- 15:30 colhido [nome]-NA-IMPRESSAO medida_exec/r.rc (15:27 rc=0): resíduo 0 em 33 pares com D1, mas INCOMPLETA: parou no teto de 900 s em 359 de 840 colaboradores, todos da empresa 2; refeita desde 01/10 com teto de 5400 s
+- 15:30 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_a22/r_rc2_anexo.txt (15:27 rc=2): anexo com nome da volta anterior, erro meu no lançador; verificador relançado com 298.855 bytes de anexo
+- 15:29 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c29/r.rc (15:26 rc=0): obra reduzida a tres curas; becos, fio, passivo e registro_batida iguais à base; c29 = 255f91a1a; recorte com 20 mutantes no ar
+- 15:29 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_a22/r.rc (15:27 rc=0): VOLTA_VERDE, 19991 testes
+- 15:24 DESPACHO PAR-PELO-TURNO p38: 104 regressoes da volta -> Codex construtor (logs/PAR-PELO-TURNO/construtor_p38/r.rc).
 - 15:17 PETREA p6: pouso encadeado desarmado (a RETRATO pousa antes e muda a base). A integral segue; depois dela, remontar sobre a main nova e refazer a inteira.
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
