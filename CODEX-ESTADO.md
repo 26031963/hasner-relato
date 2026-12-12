@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 10:13** · publicado em **12/12/2026 10:12** (UTC-3)
+> Ultima resposta processada: **12/12/2026 10:18** · publicado em **12/12/2026 10:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 10:18 · sessao b2bf7bf12970 · LIMPEZA-2-ALARME-1212-0850 · construtor · origem=Code
+
+RESUMO: verde 7 | proximo: certificação pelo Code e revisão pelo opus | onde: bin/tests/test_medicao_de_cron_nao_expira.sh:88
+
+- A regra D2 remove `alarme_sessao_ociosa.py` da saída depois de juntar as medições do JSON anterior com as do placar. No JSON versionado, essa foi a única exclusão. As 121 outras medições e os metadados ficaram iguais. [bin/crons_duracao.py:113](/home/ronald/wt-codex-limpeza-2-alarme-1212-0850-100047/bin/crons_duracao.py:113) [app/config/crons_duracao.json:4](/home/ronald/wt-codex-limpeza-2-alarme-1212-0850-100047/app/config/crons_duracao.json:4)
+- **RED local:** o novo caso semeia a chave com 30 s no JSON anterior e uma corrida de 40 s no placar, em horário simulado. Na base, só esse caso falhou, pois a chave reapareceu com 60 s. O mutante, que apaga somente o `out.pop(...)` após a junção, reproduziu a mesma falha com `rc 1`. [bin/tests/test_medicao_de_cron_nao_expira.sh:88](/home/ronald/wt-codex-limpeza-2-alarme-1212-0850-100047/bin/tests/test_medicao_de_cron_nao_expira.sh:88) [bin/crons_duracao.py:115](/home/ronald/wt-codex-limpeza-2-alarme-1212-0850-100047/bin/crons_duracao.py:115)
+- **Verde local:** os 7 casos passaram com a correção. O controle preservou a medida de 1947 s fora da janela e incluiu a nova de 180 s. [bin/tests/test_medicao_de_cron_nao_expira.sh:78](/home/ronald/wt-codex-limpeza-2-alarme-1212-0850-100047/bin/tests/test_medicao_de_cron_nao_expira.sh:78) [nao verificado]
+
+Suíte completa e certificação pelo Code e pelo opus [nao verificado]. [nao verificado]
+
+## 12/12 10:15 · sessao d84b8a4ab204 · SELOS-GRAVAM-NA-RAIZ · verificador · origem=Code
+
+RESUMO: bloqueia 1 | proximo: fechar a isenção quando houver persistência indireta e plantar esses casos no selo D4 | onde: bin/esmeril_chamado_censo.py:154
+
+**1. O que o detector isenta**
+
+- A isenção exige três instruções consecutivas no corpo de uma função. Uma variável local guarda `obj.campo`, uma atribuição simples troca esse mesmo atributo e um `try` termina com um `finally` cuja única instrução restaura o valor guardado. O detector procura reatribuições dos dois nomes e chamadas de persistência com o nome literal do receptor. `bin/esmeril_chamado_censo.py:102`, `bin/esmeril_chamado_censo.py:125`, `bin/esmeril_chamado_censo.py:145`.
+- No censo da árvore, o único par retirado é `_vivas_entre`, nas linhas 383 e 398. O método põe `self` em `_p.chamado_destino` para o julgamento e restaura `status_local`. O `save()` real do chamado vem depois, em `_gravar_estado`, e pode disparar o cartório que reabre o mesmo registro por outra instância. Durante a troca, encontrei um caminho indireto que pode criar o **usuário de sistema**, via `pergunta_viva` e `get_or_create`. Gravação do estado temporário do chamado e criação efetiva desse usuário em prod [nao verificado]. `app/chamados/models.py:238`, `app/chamados/models.py:289`, `app/chamados/models.py:313`, `app/chamados/models.py:383`, `app/chamados/models.py:394`, `app/chamados/models.py:398`, `app/chamados/juizes.py:1003`, `app/chamados/juizes.py:1623`, `app/chamados/juizes.py:1131`, `app/chamados/juizes.py:1232`, `app/chamados/juizes.py:1424`, `app/core/utils.py:18`.
+- **Bloqueio da c3.** Nos plantios em memória, somem as duas atribuições quando a gravação é chamada por apelido do objeto, apelido do método, função auxiliar, sinal ou outra instância do mesmo PK. Um `bulk_update` pelo manager com campos posicionais também escapa. Se o ORM recebe `update(status_local=...)`, apenas a linha do `update` continua visível. O bloqueio é a isenção indevida demonstrada pelo AST. Ocorrência desses escapes na janela do único par real [nao verificado]. `bin/esmeril_chamado_censo.py:107`, `bin/esmeril_chamado_censo.py:149`, `bin/esmeril_chamado_censo.py:169`, `bin/esmeril_chamado_censo.py:178`.
+
+**2. O que continua contado**
+
+- Nos quatro campos vigiados, a varredura de produção encontrou zero outros pares de troca e restauração. Restam 12 sítios de escrita nas portas, distribuídos entre transição e criação do chamado, fechamento, reaberturas e limpeza da disputa. A árvore tem exemplos de guarda por `getattr` seguida de troca, `save` e retorno no `finally`, mas são do atributo `_agora_do_fecho`, fora dos quatro campos. `bin/esmeril_comum.py:29`, `bin/esmeril_chamado_censo.py:50`, `app/chamados/models.py:242`, `app/chamados/models.py:310`, `app/chamados/models.py:1162`, `app/chamados/models.py:2323`, `app/chamados/models.py:2330`, `app/chamados/models.py:2584`, `app/chamados/models.py:2610`, `app/chamados/models.py:2758`.
+- Para uma atribuição que o censo já detecta, ela segue contada se a sequência estiver aninhada ou interrompida, se faltar a restauração direta, se o `finally` tiver instrução adicional, se objeto, campo ou valor da volta diferirem, se um dos nomes for reatribuído nos trechos inspecionados ou se houver `obj.save()` direto no `try`. `bin/esmeril_chamado_censo.py:125`, `bin/esmeril_chamado_censo.py:138`, `bin/esmeril_chamado_censo.py:145`, `bin/esmeril_chamado_censo.py:154`, `bin/esmeril_chamado_censo.py:171`.
+
+**3. Quem escreve e lê `pedido_recalculo`**
+
+- `regenerar_celulas_vinculo` chama `_emitir_pedido_recalculo`, que monta `autor_id` com o PK do autor explícito ou da requisição, `motivo` com a justificativa e `ator` com `sistema:<comando>` ou o fallback da regeneração. `emitir_evento_celula` faz o `INSERT`. Na cópia, o mascarador reescreve a coluna pelo `_base_manager.bulk_update`. `app/ponto/portas/celula.py:252`, `app/ponto/portas/celula.py:403`, `app/ponto/portas/celula.py:1085`, `app/ponto/portas/celula.py:1095`, `app/core/observ.py:22`, `bin/sombra_regras_pessoais.py:148`, `bin/sombra_mascara_pessoal.py:44`.
+- `motivo` e `ator` recebem hash nos formatos produzidos por esse escritor. **`autor_id` permanece inteiro e correlacionável com o usuário da cópia.** A regra também preserva nomes de chaves e certos formatos de texto. Valores históricos em prod [nao verificado]. `app/ponto/portas/celula.py:252`, `app/ponto/portas/celula.py:1098`, `bin/sombra_regras_pessoais.py:21`, `bin/sombra_regras_pessoais.py:29`, `bin/sombra_regras_pessoais.py:36`, `app/ponto/services/fechamento.py:1561`.
+- O reconciliador verifica se há pedido e se falta o carimbo, depois repassa o evento ao fechamento. O fechamento usa o ID para buscar o usuário, copia `motivo` e `ator` para a trilha de veto e usa `motivo` no log e na causa da Pauta DP. Esses textos mudam na cópia, inclusive com possível mudança na divisão das pautas filhas. A foto E4B compara o JSON inteiro. Nos caminhos de cálculo, veto e baixa rastreados, o texto original serve de registro, sem comparação pelo conteúdo. `app/chamados/reconciliador.py:1591`, `app/chamados/reconciliador.py:1648`, `app/ponto/services/fechamento.py:716`, `app/ponto/services/fechamento.py:624`, `app/ponto/services/fechamento.py:1522`, `app/ponto/services/fechamento.py:1560`, `app/chamados/services/passivo_validado.py:208`, `app/pautas/services.py:145`, `app/chamados/services/foto_e4b.py:126`, `app/chamados/services/foto_e4b.py:262`, `app/chamados/services/foto_e4b.py:281`.
+
+**4. O que o selo da máscara prova**
+
+Executa o mascarador e o inventário reais. Django, schema, transação e `bulk_update` são simulados. O cenário tem um JSON plano e um nulo. Passaram mutantes que retiram a recursão de listas, omitem a gravação do lote cheio ou mudam o schema e retiram o `atomic`. O teste também deixa sem verificação a consulta ao PostgreSQL e o selo SQL da sombra. `bin/tests/test_sombra_pedido_recalculo.sh:19`, `bin/tests/test_sombra_pedido_recalculo.sh:21`, `bin/tests/test_sombra_pedido_recalculo.sh:35`, `bin/tests/test_sombra_pedido_recalculo.sh:49`, `bin/tests/test_sombra_pedido_recalculo.sh:57`, `bin/sombra_mascara_pessoal.py:61`, `bin/sombra_selo_pessoal.py:81`.
+
+**5. Mordida e gravação dos testes** [nao verificado]
+
+- **D4.** Os sete casos passaram na cópia e ficaram vermelhos sob as respectivas quebras testadas em memória. O selo deixou passar a perda de guardas para reatribuição do receptor, `global`/`nonlocal` e verbos além de `save`. O shell põe cópia, plantio e saídas no seu `mktemp -d`, com bytecode desativado. `bin/tests/test_esmeril_chamado_censo.sh:21`, `bin/tests/test_esmeril_chamado_censo.sh:29`, `bin/tests/test_esmeril_chamado_censo.sh:66`, `bin/tests/test_esmeril_chamado_censo.sh:116`, `bin/tests/test_esmeril_chamado_censo.sh:131`.
+- **D5.** Passou na cópia. Caiu ao retirar o cadastro, deixar `motivo` ou `ator` cru, alterar `autor_id` ou o nulo, ou suprimir a gravação do lote final. As gravações do teste são em dicionário, com bytecode desativado. `bin/tests/test_sombra_pedido_recalculo.sh:5`, `bin/tests/test_sombra_pedido_recalculo.sh:27`, `bin/tests/test_sombra_pedido_recalculo.sh:56`, `bin/tests/test_sombra_pedido_recalculo.sh:63`.
+- O censo executado em leitura deu **0 escritores fora da porta e 2 órfãos L-111 contra base 0**. A seção L-111 do selo completo ficaria vermelha por `irma_da_validacao` e `pais_segurados_pela_conversa`. A volta integral [nao verificado]. `bin/esmeril_chamado_censo_de_hoje.txt:2`, `bin/esmeril_chamado_censo_de_hoje.txt:29`, `bin/tests/test_esmeril_chamado_censo.sh:40`, `app/chamados/services/validacao.py:210`, `app/chamados/juizes.py:2830`.
+
+**6. Segundo juiz, lista ou derivação**
+
+O delta mantém um único caminho para cada regra. D4 chama o `_sitios` do censo e amplia `_VERBOS_ORM` por união para verificar persistência. D5 acrescenta uma entrada no `R.JSON` já compartilhado pelo mascarador e pelo selo SQL. Os hashes da fixture são resultados esperados fixos. Os selos entram pelos globs existentes. `bin/esmeril_chamado_censo.py:62`, `bin/tests/test_esmeril_chamado_censo.sh:102`, `bin/esmeril_chamado_censo.py:271`, `bin/sombra_regras_pessoais.py:148`, `bin/sombra_mascara_pessoal.py:44`, `bin/sombra_selo_pessoal.py:82`, `bin/tests/test_sombra_pedido_recalculo.sh:59`, `bin/suite_impacto_host.sh:7`, `bin/regua.sh:138`.
+
+## 12/12 10:14 · sessao 77f108b201f2 · - · - · origem=Ronald (tmux)
+
+**Escrita e leitura.** `regenerar_celulas_vinculo` forma `motivo`, decide se a etapa financeira vai ao outbox e chama `_emitir_pedido_recalculo` depois da lavra. O helper forma o JSON com `autor_id` igual ao PK do autor explícito ou do usuário da requisição, `motivo` com a razão da alteração e `ator` com `sistema:<comando>` ou o rótulo de fallback. `emitir_evento_celula` grava o objeto e omite a coluna quando recebe `None`. Na sombra, o mascarador reescreve a coluna por `_base_manager.bulk_update`. `app/ponto/portas/celula.py:252`, `app/ponto/portas/celula.py:263`, `app/ponto/portas/celula.py:403`, `app/ponto/portas/celula.py:1085`, `app/ponto/portas/celula.py:1095`, `app/core/observ.py:22`, `bin/sombra_mascara_pessoal.py:44`.
+
+O consumidor usa a presença do pedido para despachar e passa o evento ao fechamento. O fechamento usa `autor_id` para buscar o usuário, copia `motivo` e `ator` para a trilha de veto e usa `motivo` no log e na causa da Pauta DP. O texto da trilha, do log e da Pauta na sombra muda, inclusive com possível mudança na divisão das pautas filhas por comprimento. A competência e a baixa do evento usam outros dados. A foto E4B também lê e compara o JSON inteiro, e um teste de produto exige uma substring do motivo na trilha. `app/chamados/reconciliador.py:1590`, `app/chamados/reconciliador.py:1648`, `app/ponto/services/fechamento.py:716`, `app/ponto/services/fechamento.py:613`, `app/ponto/services/fechamento.py:1521`, `app/ponto/services/fechamento.py:1560`, `app/chamados/services/passivo_validado.py:208`, `app/pautas/services.py:145`, `app/chamados/services/foto_e4b.py:126`, `app/chamados/services/foto_e4b.py:258`, `app/chamados/services/foto_e4b.py:281`, `app/ponto/tests/test_e4b_c42_recalculo_regen.py:119`.
+
+**O que fica exposto.** Os formatos de `motivo` e `ator` desse escritor recebem hash. O `autor_id` inteiro permanece e correlaciona o pedido com o usuário na cópia. O primeiro mascarador altera campos do usuário sem remapear o PK. Em JSON histórico, strings que casem com a expressão de indicação de código ou com o formato de máscara, números fora de chaves geográficas e os próprios nomes das chaves passam pela regra. Conteúdo histórico ou ocorrência em prod [nao verificado]. `app/ponto/portas/celula.py:252`, `app/ponto/portas/celula.py:1098`, `bin/sombra_regras_pessoais.py:21`, `bin/sombra_regras_pessoais.py:29`, `bin/sombra_regras_pessoais.py:36`, `bin/sombra_mascara.py:55`, `app/ponto/services/fechamento.py:1561`.
+
+**Selo.** O teste executa o script real e importa o inventário real. Django, banco, transação e schema são substituídos por mocks. Só `bulk_update` altera o dicionário que a asserção compara, e o Python usa `-B`. Em execução em memória, o original deu `rc=0`, e deram `rc=1` as mutações que retiraram a coluna do inventário, deixaram `motivo` ou `ator` cru, removeram `autor_id`, trocaram `None` por `{}` ou suprimiram a gravação do lote final. Passaram as mutações que removeram a gravação intermediária de lote cheio, trocaram o schema e removeram o `atomic`, eliminaram a recursão de listas ou afrouxaram a máscara para texto curto. `bin/tests/test_sombra_pedido_recalculo.sh:5`, `bin/tests/test_sombra_pedido_recalculo.sh:21`, `bin/tests/test_sombra_pedido_recalculo.sh:35`, `bin/tests/test_sombra_pedido_recalculo.sh:49`, `bin/tests/test_sombra_pedido_recalculo.sh:56`, `bin/sombra_mascara_pessoal.py:44`, `bin/sombra_mascara_pessoal.py:61`, `bin/sombra_regras_pessoais.py:21`, `bin/sombra_regras_pessoais.py:39`, `bin/sombra_regras_pessoais.py:148`.
+
+O selo de banco preexistente usa o mesmo `R.JSON` e as mesmas expressões de texto, via JSONPath. Seu detector por nome não encontra `pedido_recalculo` se o cadastro for retirado. O selo novo acusa essa retirada e exercita a máscara, com as limitações do mock. Uma restauração de dump anterior à migration `0045` falharia ao consultar a coluna, pois a máscara roda antes da comparação de migrações. Dump efetivo do c3 [nao verificado]. `bin/sombra_selo_pessoal.py:23`, `bin/sombra_selo_pessoal.py:81`, `bin/sombra_regras_pessoais.py:162`, `bin/sombra_mascara_pessoal.py:51`, `bin/sombra.sh:339`, `bin/sombra.sh:397`, `bin/sombra.sh:419`, `app/escala/migrations/0045_eventocelula_pedido_recalculo.py:7`.
 
 ## 12/12 10:13 · sessao e73243cc720d · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
 
@@ -543,271 +600,4 @@ Suite inteira de certificação, opus final, execução real da PAR e tempo ante
 
 LEI-AKITA: origem=aval SELO-SO-QUANDO-MUDA-1212-0840, anexo linha 1 · testemunha=base resolvida, HEAD e ignorados em `bin/suite_impacto.py:199` · RED=`bin/tests/test_suite_impacto.py:713` e `bin/tests/test_volta_intermediaria_rc.sh:41` · quem-mais-le=`bin/suite.sh:273`, `bin/volta_intermediaria.sh:57`, `bin/tests/test_suite_motivo.sh:111`, `bin/tests/test_suite_rota_pista.sh:249` · juizes novos=0 · padrao=n/a (instrumento)
 
-## 12/12 09:31 · sessao f14ab98b9198 · LIMPEZA-1-1212-0850 · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: Code certifica a suite e Opus verifica | onde: bin/tests/test_mapa_juizes.sh:53
-
-Retirei os 22 arquivos autorizados. Antes de cada exclusão, repeti a busca em `bin/`, `app/` e `.claude/skills`. O chamador executável encontrado era o serviço do fabricante, retirado antes do script. O selo do replay copia arquivos por glob e executa `suite_impacto.py`. `bin/hasner-fabricante.service:14`, `bin/tests/test_suite_impacto.py:94`, `bin/tests/test_suite_impacto.py:125`
-
-### Apagados e grep final
-
-As linhas dos arquivos apagados referem-se à base. A coluna do grep conta ocorrências do nome completo nos três diretórios.
-
-| Arquivo apagado | Grep final |
-|---|---|
-| `bin/aplicar_o263_comp10.py:2` | 0 |
-| `bin/censo_folha.py:2` | 0 |
-| `bin/converter_baixa.py:16` | 1 em `app/docs/RELATO-ARQUIVO.md:16435` |
-| `bin/diff_o119_frota.py:1` | 0 |
-| `bin/diff_o124_frota.py:75` | 0 |
-| `bin/gate_cobranca.sh:76` | 5 em docs, incluindo `app/docs/TICKETS.md:2` e `app/docs/RELATO-ARQUIVO.md:1498` |
-| `bin/pista_lock.sh:14` | 2 em `app/docs/RELATO.md:5375` e `app/docs/RELATO-ARQUIVO.md:39289` |
-| `bin/r3_turno_aberto_alcanca.py:2` | 0 |
-| `bin/rejulgar_o118_col221.py:1` | 1 em `app/docs/BACKLOG.md:2226` |
-| `bin/relavrar_o118_col221.py:1` | 0 |
-| `bin/relavrar_o119_col221.py:1` | 0 |
-| `bin/relavrar_o120_col221_09.py:1` | 0 |
-| `bin/remedir_congelados_placar_e.py:1` | 0 |
-| `bin/restore_badge_linha_09_10.py:24` | 3 em `app/docs/BACKLOG.md:2663`, `app/docs/RELATO-ARQUIVO.md:42716` e `app/docs/RELATO-ARQUIVO.md:57740` |
-| `bin/reverter_o122.sh:2` | 3 em `app/docs/BACKLOG.md:1644`, `app/docs/RELATO-ARQUIVO.md:29625` e `app/docs/RELATO-ARQUIVO.md:30246` |
-| `bin/snapshot_badge_linha_09_10.py:39` | 0 |
-| `bin/snapshot_o118_col221.py:13` | 0 |
-| `bin/txt_antes_badge_linha.py:31` | 3 em `app/docs/RELATO-ARQUIVO.md:42685`, `app/docs/RELATO-ARQUIVO.md:42718` e `app/docs/RELATO-ARQUIVO.md:45091` |
-| `bin/suite_impacto_replay.py:2` | 0 |
-| `bin/hasner-fabricante.timer:8` | 6 em docs, incluindo `app/docs/ARVORE-NAO-COMMITADA.md:65` e `app/docs/TICKETS.md:1267` |
-| `bin/hasner-fabricante.service:14` | 4 em `app/docs/ARVORE-NAO-COMMITADA.md:64`, `:65`, `:123` e `:249` |
-| `bin/fabricante.sh:21` | 32 em docs, incluindo `app/docs/TICKETS.md:595`, `app/docs/RELATO.md:75` e `app/docs/FABRICANTE.md:79` |
-
-A busca sem extensão também encontrou o nome do CSV do censo e o módulo Python do gate, que continua importado pelo selo. `app/docs/ARVORE-NAO-COMMITADA.md:296`, `app/core/tests/test_gate_cobranca.py:13`
-
-### Alterados
-
-- Retirei a leitura da Fábrica, o título, o marcador `%s` e o argumento correspondente. `bin/gerar_estado.py:192`, `bin/gerar_estado.py:328`, `bin/gerar_estado.py:380`
-- A trava A vazia conserva o diagnóstico e a contagem de presas. Retirei a indicação de cura pelo fabricante e a leitura que calculava os itens livres. `bin/esteira.sh:71`
-- A proveniência do gate passou a indicar uma fotografia histórica. Os marcadores `INICIO` e `FIM` foram preservados. `app/core/gate_cobranca.py:18`, `app/core/gate_cobranca.py:19`, `app/core/gate_cobranca.py:95`
-- Atualizei a frase do prompt e as quatro referências históricas à execução do fabricante. `bin/fabricante_prompt.md:3`, `bin/tests/test_trava_teste.sh:65`, `app/core/tests/test_no_relato_tem_secao_pinada.py:13`, `app/core/tests/test_selo_pronta_nao_e_residuo.py:121`, `app/core/esteira_vigia.py:251`
-- Acrescentei o caso ao selo que já renderiza o ESTADO e confere os contadores na saída. `bin/tests/test_recusa_estado.sh:230`, `bin/tests/test_recusa_estado.sh:236`
-
-### Provas
-
-- **RED na base:** a geração retornou `0` e o caso novo retornou `1` ao encontrar `## Fabrica`. **Na cópia:** geração e caso retornaram `0`, com as duas linhas de contadores esperadas. O ensaio usou saída e log sintético em memória. `bin/tests/test_recusa_estado.sh:230`, `bin/tests/test_recusa_estado.sh:236`
-- **Mutantes em memória:** restaurar só o título fez a asserção falhar. Restaurar só o argumento da Fábrica fez a interpolação rejeitar o argumento extra. Restaurar só o `%s` fez a interpolação falhar por falta de argumento. `bin/gerar_estado.py:328`, `bin/gerar_estado.py:377`, `bin/tests/test_recusa_estado.sh:230`, `bin/tests/test_recusa_estado.sh:236`
-- **Execução direta verde:** `bin/tests/test_smoke_lancadores.sh:65` (2 casos), `bin/tests/test_recursos_sourced.sh:107` e `bin/tests/test_relato_guarda_pedido_de_patch.sh:361` (4 mutantes rejeitados). **RED preexistente reproduzido:** o selo do mapa retornou `1` pela ausência de `dia_aberto_descontada_a_sobra`. O gerador do mapa fica. `bin/tests/test_mapa_juizes.sh:53`, `app/core/juizes.py:221`, `bin/gerar_mapa_juizes.py:66`
-- **Ensaios com fixtures em memória:** passaram trava da suíte, delegação ao RELATO, artefatos de estado e painel. Passaram também 10 casos do gate, 5 de seção pinada e 19 de prontidão, com `unittest` no lugar de `django.test.SimpleTestCase` onde necessário. `bin/tests/test_trava_teste.sh:141`, `bin/tests/test_vigia_arvore_delega_no_relato.sh:88`, `bin/tests/test_artefato_de_estado.sh:171`, `bin/tests/test_painel_e_do_code.sh:28`, `app/core/tests/test_gate_cobranca.py:41`, `app/core/tests/test_no_relato_tem_secao_pinada.py:43`, `app/core/tests/test_selo_pronta_nao_e_residuo.py:25`
-
-**Sem prova integral:** suite, bateria do replay, selo de recusa rodado do início ao fim e os demais testes que exigem fixtures em disco, Git de teste, Django ou serviços do host. Produção, logs, unidades instaladas e crontab efetivo ficam `[nao verificado]`. `bin/tests/test_suite_impacto.py:60`, `bin/tests/test_recusa_estado.sh:219`, `bin/tests/test_raia_declarada_no_estado.sh:48`
-
-**Leitores preservados:** API e HAIKU pela lavra, placar pelo seletor e pelo log histórico, medidor pela pausa e pela memória do vigia. `app/config/crons.py:313`, `app/api/views_mensageria.py:322`, `mensageria/nucleo/ferramentas.py:395`, `bin/censo_registro.py:43`, `bin/trava_a_vazia.sh:21`, `bin/fabrica_estado.py:26`, `bin/fabrica_estado.py:46`
-
-`LEI-AKITA: origem=brief.md:21 e limpeza_1_1212_0850.txt:1, testemunha=ESTADO renderizado em bin/gerar_estado.py:398, RED=bin/tests/test_recusa_estado.sh:236, quem-mais-le=app/api/views_mensageria.py:322 e bin/censo_registro.py:43, juizes novos=0, padrao=n/a (instrumento)`
-
-## 12/12 09:16 · sessao deb8d1ce5e19 · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: verde 0 | proximo: c5 na copia, rebase no main pos-comboio | onde: app/ponto/motor_calculo_v2.py:2836
-
-# TOLERANCIA-SEM-LEITOR — conferência do aval 2045, item (2)
-
-**Veredito: CONFERE com a cópia examinada.** O dia necessário já existe no fluxo mensal, inclusive no caminho que interrompeu o c4. A ampliação por regra cobre os repasses identificados sem exigir juiz novo. `x_aval.txt:1`, `app/ponto/motor_calculo_v2.py:2740-2742,2795-2806,2836`.
-
-A ancestralidade Git permanece [nao verificado].
-
-## 1. Conferência do PAREI do c4
-
-**Sim. A chamada existe exatamente como relatada.** `app/ponto/motor_calculo_v2.py:2836`
-
-```python
-_pc = self.calcular_periodo(_e_a, _s_a, _itv_a)
-```
-
-O caminho principal já passa `dia_jornada=data_jornada`. O crédito dos pares fechados de turno aberto omite o argumento. `app/ponto/motor_calculo_v2.py:2740-2741,2836`.
-
-**O juiz é o de turno.** A cadeia efetivamente utilizada é:
-
-| Etapa | Arquivo:linha |
-|---|---|
-| Autoridade declarada `turnos_do_colab` | `app/core/juizes.py:216` |
-| Porta para batidas já carregadas `turnos_de_batidas` | `app/ponto/turnos.py:1526-1544` |
-| Decisão do dia em `_data_do_turno`, publicada por `_mk` | `app/ponto/turnos.py:255,292-330` |
-| Motor recebe os turnos e monta o mapa por entrada | `app/ponto/motor_calculo_v2.py:956-984,2597-2600` |
-| Resolução mensal, inclusive herança e virada | `app/ponto/motor_calculo_v2.py:2661-2690` |
-| Publicação do dia por período | `app/ponto/motor_calculo_v2.py:2742` |
-| Agrupamento dos abertos e recuperação de `_d_a` | `app/ponto/motor_calculo_v2.py:2795-2803` |
-| Seleção dos turnos do juiz com `t.data_turno == _d_a` | `app/ponto/motor_calculo_v2.py:2804-2806` |
-
-Portanto, em `:2836`, a alimentação disponível é **`dia_jornada=_d_a`**. O laço já descartou `_d_a is None` e selecionou os turnos correspondentes. `app/ponto/motor_calculo_v2.py:2801-2806,2823-2836`.
-
-## 2. Censo pela regra
-
-Nas tabelas seguintes, **M** significa `app/ponto/motor_calculo_v2.py`.
-
-“Dinheiro” indica possibilidade de alteração pelo caminho do código. Ocorrência e valores efetivos em produção são [nao verificado].
-
-### 2.1. Repasses e consumidores de pontualidade
-
-| Arquivo:linha | Leitura ou chamada atual | Origem disponível | Dinheiro |
-|---|---|---|---|
-| M:2836 | `calcular_periodo` sem dia | `_d_a`, já conferido em M:2801-2806 | Indireto, conforme ressalva abaixo |
-| M:3601 | Comercial chama `_julgar_pontualidade` sem dia | `dia_jornada` de M:3501, `dia_par` de M:3560 | Sim |
-| M:3859 | 12x36 com escala chama `_julgar_pontualidade` sem dia | `dia_jornada` de M:3848-3849 | Sim |
-| M:2255 | Assinatura de `_julgar_pontualidade` não recebe dia | Dois chamadores acima | Transporte |
-| M:2296 | `_md(e.date())` | Dia recebido pela assinatura | Sim, escolhe os marcos |
-| M:2335-2340 | `combine(e.date(), hora_prev)` | Mesmo dia | Sim, determina o desvio de entrada |
-| M:2361-2365 | Recupera novamente o dia por `_dia_do_turno_do_par` | Dia mensal já recebido | Sim, tolerância e identificação da volta |
-| M:2440-2447 | Reconstrói o início previsto pela hora e data civil | Dia recebido e juiz de cruzamento | Sim, saída antecipada |
-| M:2456-2458 | `localizar(entrada).date()` no turno sem cruzamento | Mesmo dia | Sim, saída antecipada |
-| M:2462-2464 | `pontas_no_motor` recebe o dia recuperado em M:2361 | Dia mensal recebido | Sim |
-| M:2466-2467 | `aplicar_tolerancia` recebe tolerância pronta, sem `dia_jornada` | Mesmo dia | Repasse isolado neutro para a tolerância já fornecida |
-
-A consulta de tolerância usa a convenção aplicável ao dia de início da jornada. O cálculo das pontas também consulta os marcos desse dia. `app/core/regua_cct.py:389-411`, `app/ponto/tolerancia.py:24-30,48-63,74-78`.
-
-O juiz existente para determinar o avanço da saída prevista é `turno_cruza_meia_noite`. `app/escala/servico_jornada.py:104-111`.
-
-**Ressalva de dinheiro em M:2836.** O crédito aproveita trabalhado, minutos fora da janela, base de HE e respectiva saída. Descarta a pontualidade individual do par. O teto ainda zera atraso e antecipada do dia aberto. Repassar o dia exclusivamente à pontualidade não altera diretamente esse crédito. Uma mudança na janela que alimenta aqueles minutos pode alterá-lo. M:2784-2792,2837-2852,1244-1247.
-
-### 2.2. Outros consumidores que ainda usam o instante civil
-
-O censo por regra encontra **seis chamadas adicionais** relacionadas a previsto, intrajornada e limite de HE. M:3074,3144,3149,3283,3541,3579-3580.
-
-| Arquivo:linha | Chamada atual | Dia disponível | Dinheiro |
-|---|---|---|---|
-| M:3074 | `_intra_minima(e, duracao)` | `dia_jornada` de M:3042 | Sim, intrajornada indenizada |
-| M:3144 | `_jornada_do_dia(e)` | `dia_par` de M:3105 | Sim, previsto e HE |
-| M:3149 | `_limite_com_suprimido(..., e)` | `dia_par` de M:3105 | Sim, limite da HE |
-| M:3283 | `_intra_minima(localizar(p_atual.saida), ...)` | `dia` do agrupamento de M:3238,3249,3253-3256 | Sim, intra do Partido |
-| M:3541 | `_intra_minima(e, ...)` | `dia_jornada` de M:3501 | Sim, intra do Comercial |
-| M:3579-3580 | `_limite_com_suprimido(..., e)` | `dia_par` de M:3560 | Sim no par avulso. A HE ordinária mensal é recalculada |
-
-Os consumidores internos que transformam esses instantes em data civil são `_previsto_do_dia` e `_intervalo_descontado_no_dia`. Ambos já aceitam uma data diretamente. M:1385,1471.
-
-As cadeias são `_intra_minima → _previsto_do_dia`, `_jornada_do_dia → _previsto_do_dia` e `_limite_com_suprimido → _intervalo_descontado_no_dia`. M:2064,1431,2042.
-
-No Comercial, o mensal zera a HE individual e a recalcula pelo dia publicado. A indenização de intrajornada permanece relevante para o resultado. M:3620-3634,3703-3707,370-377. [nao verificado]
-
-### 2.3. Janela de HE e diferença entre o dia do mapa e o dia publicado [nao verificado]
-
-**Achado importante para o rebase.** A janela já consulta o juiz, mas recebe a resposta geométrica do mapa original. Essa resposta pode diferir da jornada publicada após herança ou virada. M:1025-1040,1705,2661-2690. [nao verificado]
-
-| Arquivo:linha | Caminho | Origem disponível | Dinheiro |
-|---|---|---|---|
-| M:3051-3052 | Janela do 12x36 | `dia_jornada` de M:3042 | Sim |
-| M:3195-3196 | Janela do Partido | `dia_jornada` de M:3186 | Sim |
-| M:3510-3511 | Janela do Comercial | `dia_jornada` de M:3501 | Sim |
-| M:3854-3855 | Entrada efetiva do 12x36 com escala | `dia_jornada` de M:3848 | Sim, pela pontualidade |
-| M:1951,1861,1913 | Chamadas de `_janela_do_dia` | Dia recebido dos caminhos anteriores | Transporte com efeito potencial |
-| M:1705-1723,1733 | Dia, marcos e distâncias da janela | Mapa geométrico já existente ou jornada recebida | Sim |
-| M:1755-1774 | L-084 do dia inteiro | Mapa e turnos do juiz | Sim, pode desativar a janela |
-| M:1816-1823 | Extra declarada e autorização | Dia selecionado pela janela | Sim |
-
-A diferença entre mapa geométrico e jornada publicada aparece expressamente nos testes da cópia. `app/ponto/tests/test_ramo2_heranca_vao.py:251-272,466-477`.
-
-Esses pontos precisam ser reconciliados com a PAR e a INTERVALO no rebase, considerando a precedência do comboio. `x_leis.txt:1,5-6`.
-
-### 2.4. Origem, degradações existentes e chamadas já alimentadas
-
-| Arquivo:linha | Situação verificada |
-|---|---|
-| M:612,645-650 | A ata ainda enumera datas civis para procurar células. O mapa do juiz já é disponibilizado em M:2603-2605. Pode alterar a montagem dos períodos. |
-| M:718-721 | O filtro da ata consulta o mapa, com data civil quando falta a chave. |
-| M:1038-1040 | `_dia_do_turno_do_par` consulta o mapa e devolve data civil quando falta resposta. |
-| M:2235 | O relato L-084 lê diretamente o mapa bruto. Pode divergir do dia publicado. É campo de relato. | [nao verificado]
-| M:2249-2250 | `aplicar_tolerancia` já aceita dia, mas ainda possui recurso à data civil da referência quando não recebe tolerância nem encontra dia. |
-| M:2661,2686-2689 | A origem mensal contém recurso à data civil e regra de herança preexistentes. |
-| M:2740-2741,3836-3837,3848-3849 | Caminho principal, Plantão e delegação do 12x36 com escala já encaminham o argumento. |
-| M:3105,3153-3154,3560 | Feriado e tolerância de HE do 12x36 já usam `dia_par`. |
-| M:3324,3364-3372,3432-3435,3458 | Partido já usa o dia agrupado para marcos e tolerância. |
-| M:3689,3703-3707 | Comercial mensal já usa o dia agrupado. |
-| M:3010,3481,3805 | Os três caminhos do teto já recebem o mapa da jornada. |
-
-A própria catraca da cópia classifica as derivações civis relativas a jornada e separa as leituras físicas legítimas do relógio, como o cálculo noturno e a carga de batidas. `app/ponto/tests/test_contract_no_batida_date.py:330-345`.
-
-### 2.5. Chamadores avulsos de teste [nao verificado]
-
-O censo estático encontrou **45 chamadas diretas de teste a `calcular_periodo` sem o argumento**, distribuídas nestes arquivos sob `app/ponto/tests/`. [nao verificado]
-
-| Arquivo | Linhas |
-|---|---|
-| `test_12x36_atraso_pela_autoridade.py` | 56, 61, 66, 70, 74 |
-| `test_12x36_com_escala_noturna.py` | 41, 53, 66 |
-| `test_a6_12x36_tolerancia.py` | 33 |
-| `test_antecipada_intervalo_12x36.py` | 53, 59, 65, 70, 79 |
-| `test_feriado_um_juiz.py` | 217, 847, 876, 964, 989 |
-| `test_l084_vence_o_t8.py` | 65, 173 |
-| `test_motor_escala_marcos_do_dia.py` | 31 |
-| `test_noturno_desconta_intervalo.py` | 195, 198 |
-| `test_o271_pontualidade_no_comercial.py` | 60, 175 |
-| `test_plantao_he_8a_hora.py` | 38 |
-| `test_plantao_he_distribuicao.py` | 27 |
-| `test_premarcacao_sem_marcos.py` | 123, 158, 296, 494 |
-| `test_ramo2b_c2_base_da_he.py` | 285, 414, 457, 498 |
-| `test_ramo2b_c2h_saida.py` | 88, 245 |
-| `test_ramo2b_c2l_red_motor.py` | 81, 174 |
-| `test_ramo2b_c2t_motor.py` | 31 |
-| `test_ramo2b_c2u_escopo.py` | 33, 46 |
-| `test_ramo2b_c2x_janela.py` | 47 |
-| `test_ramo2b_motor_reds.py` | 76 |
-
-Há testes que alimentam explicitamente o mapa do juiz e outros que constroem o motor avulso. A origem disponível precisa ser respeitada conforme cada cenário. `app/ponto/tests/test_ramo2b_c2_base_da_he.py:409-414`, `app/ponto/tests/test_o271_pontualidade_no_comercial.py:54-61`.
-
-Há ainda três substituições de `_julgar_pontualidade` por funções que aceitam argumentos posicionais, sem `**kwargs`. O repasse por keyword pode quebrá-las. `app/ponto/tests/test_ramo2b_c2_base_da_he.py:493`, `app/ponto/tests/test_ramo2b_c2h_saida.py:87,244`.
-
-## 3. Exige juiz novo ou default fora do juiz?
-
-**Não para os repasses mensais identificados.** Há `data_jornada`, `_d_a`, `dia_jornada`, `dia_par` ou `dia` agrupado nas respectivas origens. M:2740-2742,2801-2806,3042,3105,3253-3256,3501,3560,3848.
-
-A ressalva é que **a cópia já contém degradações civis antigas**. Não é possível afirmar que toda jornada publicada corresponde sempre a uma resposta positiva do juiz geométrico. M:718-721,1038-1040,2249-2250,2661,2689. [nao verificado]
-
-O c5 pode transportar a resposta disponível sem inventar uma regra adicional. Criar outro `or e.date()`, presumir uma véspera ou introduzir um novo default de tolerância contrariaria o item (2). `x_aval.txt:1`, `app/core/regua_cct.py:401-411`.
-
-## 4. Competência exportada
-
-**Nenhuma das chamadas censadas grava diretamente uma competência exportada.** As rubricas calculadas pelo motor chegam ao escritor de fechamento. `app/ponto/services/fechamento.py:413-418,1187-1193,1237-1243`.
-
-- A única chave ativa de `GUARDA_COMPETENCIA` é **09/2026**. A competência 10 consta apenas no comentário de retirada. `app/ponto/services/fechamento.py:39-53`.
-- A guarda exige competência cadastrada e empresa exportadora. `app/ponto/services/fechamento.py:1866-1878`.
-- A escrita exclui empresas guardadas e reconfirma a proteção dentro da transação. `app/ponto/services/fechamento.py:747-749,829-831,1079-1087,1100-1104`.
-- A leitura ordinária recupera o gravado. `calcular_devido=True` admite derivação em memória. `app/ponto/services/fechamento.py:647-651,766-779`.
-
-**Não há garantia geral de imutabilidade de toda competência exportada apenas por essa guarda.** O escritor possui tratamento específico para exportadas fora da guarda. `app/ponto/services/fechamento.py:674-685,728-739`.
-
-Empresas efetivamente exportadoras, diferenças monetárias e alcance em produção são [nao verificado].
-
-**Achado lateral fora do motor.** O fechamento chama `atraso_por_dia(resultado.periodos)`, cujo leitor ainda agrupa pela data civil da entrada. Pode afetar o abatimento de créditos. Fica registrado separadamente do aval do motor. `app/ponto/services/fechamento.py:1237-1240`, `app/ponto/services/credito_parcial.py:73-101`.
-
-## 5. Pouso depois do comboio [nao verificado]
-
-A não ancestralidade de `66685c2ad` em relação a `0cf69a849` foi informada no enunciado. A confirmação independente é **[nao verificado]**. A cópia não contém repositório Git e a consulta de ancestralidade retornou código 128 [nao verificado].
-
-Para o c5:
-
-1. Construir sobre os trabalhos c1+c2 preservados na cópia. O c4 declara parada sem alterações. `x_r_c4.md:1-5`.
-2. Aguardar o pouso do comboio e fazer rebase sobre o main pós-comboio. `x_leis.txt:5-6`. [nao verificado]
-3. Reconciliar especialmente janela, pontualidade, crédito do aberto, intrajornada e limites de HE. M:1705-1733,2255-2467,2836,3074,3144-3149,3283,3541,3579-3580.
-4. Reconferir as caracterizações de B-I28 e as catracas de derivação civil. A cópia ainda registra a caracterização de 11 minutos de HE na releitura e uma ocorrência de cadastro versus realidade. `app/ponto/tests/test_o280_bateria_da_lei.py:5227-5254`, `app/core/tests/test_medida_turno_do_par.py:290-297`, `x_leis.txt:1`.
-
-Conflitos efetivos do rebase e resultado das suítes são [nao verificado].
-
----
-
-**VEREDITO FINAL: CONFERE — PAR-E-TOLERANCIA-1012-2045, item (2).** O PAREI de `:2836` está confirmado e coberto pelo aval por regra. Nenhum dos repasses mensais exige juiz novo. `x_aval.txt:1`, `app/ponto/motor_calculo_v2.py:2740-2742,2801-2806,2836`.
-
-Leitura estática realizada. Nenhuma edição, execução de suíte, consulta ao banco ou alteração de competência. Resultados de execução e produção [nao verificado]. [nao verificado]
-
-## 12/12 09:12 · sessao 524128403aa4 · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: vermelho | proximo: rebasear c5 sobre o main pos-comboio e refazer o censo | onde: app/ponto/motor_calculo_v2.py:2836
-
-1. **A chamada descrita por c4 existe.** Em `app/ponto/motor_calculo_v2.py:2836`, o crédito dos pares fechados chama `self.calcular_periodo(_e_a, _s_a, _itv_a)` sem passar `dia_jornada`. Na vizinhança, o agrupamento usa `_d_a` em `app/ponto/motor_calculo_v2.py:2801`; o dia vem do mapa preenchido com `data_jornada` em `app/ponto/motor_calculo_v2.py:2740-2742`. Esse mapa recebe o dia do juiz? **[nao verificado]** — o código mostra que `data_jornada` é passado e guardado, mas o trecho não identifica quem o julgou. O anexo c4 também aponta `_d_a` como dia disponível (`x_r_c4.md`, sem numeração de linha fornecida).
-
-2. **Censo das chamadas de produção que precisam do dia e não o recebem nessa chamada:** encontrei uma: `app/ponto/motor_calculo_v2.py:2836`. O dia pode vir de `_d_a`, já disponível no agrupamento (`app/ponto/motor_calculo_v2.py:2801`), mas a chamada não o repassa. Passar o dia pode mudar o cálculo de dinheiro: `_julgar_pontualidade` consulta tolerância pelo dia em `app/ponto/motor_calculo_v2.py:2361-2365`, e o método calcula atraso e saída antecipada do período (`app/ponto/motor_calculo_v2.py:2255-2256`). A quantia efetivamente alterada neste caso: **[nao verificado]**.
-
-   A chamada principal já passa `dia_jornada=data_jornada` (`app/ponto/motor_calculo_v2.py:2740-2742`). As chamadas em `app/ponto/motor_calculo_v2.py:3836-3837` e `:3849` também repassam o argumento recebido. Os chamadores de `_julgar_pontualidade` em `:3601` e `:3859` não recebem `dia_jornada` como argumento; o método resolve o dia internamente em `:2361`. Se essa resolução coincide com o dia julgado pelo juiz em todos os casos: **[nao verificado]**. As chamadas diretas nos testes não são chamadas de produção pelo juiz (`app/ponto/tests/test_o271_pontualidade_no_comercial.py:60`; `app/ponto/tests/test_12x36_atraso_pela_autoridade.py:56`).
-
-3. **Juiz novo ou default fora do juiz:** não é necessário criar juiz novo para repassar o `_d_a` disponível em `:2836` (`app/ponto/motor_calculo_v2.py:2801`). Se os chamadores `:3601` e `:3859` exigirem uma fonte de dia além da resolução interna em `:2361`, se essa fonte seria juiz novo ou default: **[nao verificado]**. O aval proíbe ambos (`x_aval.txt`, sem numeração de linha fornecida).
-
-4. **Competência exportada:** não encontrei chamada do motor em `ponto/services/fechamento.py` nos trechos do censo; a guarda de competências exportadas existe nesse serviço (`app/ponto/services/fechamento.py:39`, `:747-769`). Se alguma execução específica dessas chamadas alcançaria uma competência exportada: **[nao verificado]**.
-
-5. **Ancestralidade e c5:** o dado fornecido afirma que `66685c2ad` não é ancestral de `0cf69a849` (`x_aval.txt`, sem numeração de linha fornecida). Não consegui confirmar pelo Git: esta cópia não expõe diretório `.git` (`git rev-parse` falhou: não é repositório). Para c5, o anexo determina pousar após o comboio e rebasear sobre o main pós-comboio (`x_leis.txt`, BLOCO-1012-1942, item 1; `x_aval.txt`, item 2). Se há mais passos de integração além desse rebase: **[nao verificado]**.
-
-**Veredito: DIVERGE no item 2.** A chamada `:2836` existe e omite o dia disponível em `_d_a`; o aval inclui explicitamente essa linha, mas c4 parou antes de alterá-la (`app/ponto/motor_calculo_v2.py:2801`, `:2836`; `x_r_c4.md`, sem numeração de linha fornecida).
-
-_12648 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12651 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
