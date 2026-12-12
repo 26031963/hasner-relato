@@ -1,7 +1,8 @@
+PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (13:20): PAREI: ! CLEAR | espera Ronald
+AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 74% antes, 74% depois; detalhe na secao Disco do ESTADO
 
 RESPONDIDA por brief 13:16 (disjuntor --censo rc=0) -- era PAREI: censo-CODEX-ESTADO-VIGIA-CAI | espera Codex
-AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 74% antes, 74% depois; detalhe na secao Disco do ESTADO
 
 RESPONDIDA por brief 13:16 (disjuntor --censo rc=0) -- era PAREI: censo-FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO | espera Codex
 
@@ -3511,6 +3512,11 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 13:27 DESPACHO PAR-PELO-TURNO: p37 fecha os vermelhos por causa -> Codex construtor | desconto do previsto em dobro no 12x36 com dois pares (lei_p36: 360 min de HE e 6 h no DSR; a arvore da 240 min e 4 h) passa pela ENTRADA-DE-OBRA -> Codex leitura (entrada_dsr)
 
 - 13:27 colhido LIMPEZA-3-DISCO-1212-1318 r.rc (13:22 rc=0): conferencia do aval com 2 bloqueios: falta dry-run com tamanho por item antes do primeiro apply, e volume docker e proibido pela regra escrita (bin/retencao_disco.py:35). DECIDIDO PELA LEI (retencao_disco.py, PROIBIDO): volumes ficam so em inventario | contestavel. Aval corrigido vai a reconferencia
+
+- 13:28 colhido CODEX-ESTADO-VIGIA-CAI volta_c3/r.rc (13:24 rc=1): vermelho so no selo do alarme (na volta isolada o crontab nao se le; a linha 6 existe no host), falha de base do aval VERMELHO-DE-BASE-0612-2210; labels=0, nenhum teste Django rodou. Vizinhos que nomeiam codex_estado rodam no host (vizinhos_c3); a inteira vem na copia de pouso
+
+- 13:29 colhido CODEX-ESTADO-VIGIA-CAI vizinhos_c3/r.rc (13:28 rc=0): os 3 selos que nomeiam codex_estado verdes no host
+- 13:29 DESPACHO CODEX-ESTADO-VIGIA-CAI: verificacao da c3 -> Codex (verif_c3) | opus final depois da inteira de pouso
 
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |

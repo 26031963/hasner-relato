@@ -144,7 +144,8 @@ UM run por vez no juliani_db_test - push conta como run; colisao gera errors fal
 `bin/trava_teste.sh --quem`. E ele responde CHAMADOR, nao pista: `livre` quer dizer "ninguem pediu a
 vez", nunca "nao ha suite rodando" (historia: LAPIDES.md#lap-03).
 VOLTA DO MEIO (aval TRAVA-MENOS-FILA-COM-SELO 11/11, linha restaurada pelo VOLTA-DO-MEIO-1212-0032): todo recorte de obra
-roda `bin/volta_intermediaria.sh <wt> <base> <saida>` (ruff dos .py tocados + selo do disjuntor + `bin/suite.sh --volta`)
+roda `bin/volta_intermediaria.sh <wt> <base> <saida>` (ruff dos .py tocados + `bin/suite.sh --volta`; a bateria de
+selos de host so entra se o diff toca `bin/`, `.claude/`, `CLAUDE.md` ou `app/docs/`, SELO-SO-QUANDO-MUDA-1212-0840)
 ANTES do verificador e da inteira; vermelho volta ao construtor sem gastar verificador, e o log da volta vai ao RELATO.
 Nao nasce script novo nem muda a volta: so se usa (rito da suite e da inteira em `suite-e-pistas`).
 
