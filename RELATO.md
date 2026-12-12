@@ -3581,6 +3581,14 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 14:20 colhido LIMPEZA-3-DISCO-1212-1318 laco_c1/r.rc (14:13 rc=0): DECIDIDO PELA LEI MENOS-E-MAIS (CLAUDE.md, PRINCIPIO): REDESENHAR | contestavel. A c1 e abandonada, sem commit.
 - 14:20 MEDIDA LIMPEZA-3-DISCO-1212-1318 (git, 14:19, so leitura): 731 copias; 191 limpas e com o commit ja na main = 14,4 GiB; 91 na main mas sujas = 6,8; 363 limpas fora da main = 27,6; 86 sujas fora da main = 12,4. Decisao tecnica: a c2 tira so as 191, pelas guardas do proprio git, sem rescaldo; o resto e outra fatia.
 - 14:20 PUXADA LIMPEZA-3-DISCO-1212-1318 -> construtor_c2 (Codex).
+- 14:21 colhido RETRATO-CAI-NO-LINK verif_c2b/r.rc (14:18 rc=0): bloqueia 3. O 1 cai no log do recorte (na base a lavra morre em KeyError 'chamados', o erro de producao); o 2 e da base, uso geral de next_para, vai a fila; o 3 (botoes no HTML, foto relida do banco) vira construtor_c3, so teste.
+- 14:21 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO recorte_c86b/r.rc (14:14 rc=0): sexto mutante morto, 6 de 6.
+- 14:21 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO volta_c86/r.rc (14:17 rc=0): VOLTA_VERDE, 20107 testes; verif_c86 no Codex.
+- 14:21 colhido PETREA-CODEX-1212-0945 vizinhos_p6_codex/r.rc (14:19 rc=0).
+- 14:23 colhido LIMPEZA-3-DISCO-1212-1318 construtor_c2/r.rc (14:22 rc=0): parou sem escrever, por job da pista aceito entre a consulta e a remocao. Decisao tecnica: corrida aceita, porque o job roda no checkout da pista pelo commit, que ja esta na main | contestavel. construtor_c2b no mesmo brief.
+- 14:25 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO verif_c86/r.rc (14:24 rc=0): nenhum bloqueio de codigo; o unico e de prova (inteira, RED e censo da candidata), que e do opus final.
+- 14:25 FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO c87 = 2049489c7d116968ef20119aa1b4dd40acf8582c: c86 remontada sobre a main f6b306adc, 3 conflitos so em teste. O hook recusou o commit de merge (falta o recibo do opus final, que so existe depois da inteira); a candidata ficou com um pai so, como as outras remontagens, e o merge do pouso segue exigindo o recibo. recorte_c87 e, se verde, inteira_c87.
+- 14:26 colhido LIMPEZA-3-DISCO-1212-1318 construtor_c2b/r.rc (14:25 rc=0): parou pelo teto de 220 linhas do brief, sem escrever. Brief corrigido: alvo 350, consulta da pista fora, HEAD guardado em refs/rescaldo. construtor_c2c e a ultima tentativa deste desenho; parou de novo, a obra vai ao fim da fila (disco em 74%, 85 GB livres).
 
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
