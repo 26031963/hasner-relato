@@ -1,6 +1,6 @@
+PAREI: ! HOOK-STOP-9G-1012-1335: a conferencia do HOOK-9G-RETOMA-1212-1540 divergiu em 4 (a v4 ja tem commit e foi superada, a candidata e a v8 1aba05296; o PROXIMO e de 12/12 11:23; o corte 1235 foi substituido pelos avais das 17:00 de 11/12; o 1032 da a posicao 3); falta o texto corrigido | espera Ronald
 RESPONDIDA por CRON-POUSA-1212-1525 (15:24): PAREI: ! CRON-NAO-CABE-SOMBRA-87-MIN: a conferencia do CRON-POUSA-1212-1510 divergiu em 2 pontos de redacao: (1) os dois avais citados cobrem so o cartorio, a extensao a todos os elos nasce no proprio 1510; (2) "duracao orcada dele" tem de dizer "do elo anterior", como a c22 faz. Texto corrigido em logs/avais/CRON-POUSA-1212-1510/texto_corrigido.txt | espera Ronald
 RESPONDIDA por conferencia do CRON-POUSA-1212-1510 (15:13): PAREI: censo-CRON-NAO-CABE-SOMBRA-87-MIN | espera Codex
-AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 74% antes, 74% depois; detalhe na secao Disco do ESTADO
 
 AVISO: CLEAR devido desde 14:37
 RESPONDIDA por HE-12X36-1212-1505 (15:06): PAREI: ! HE-12X36-DOIS-PARES: a conferencia do HE-12X36-1212-1440 divergiu em 3 (lei citada; alcance por competencia; matriz da PAR fechada em 7, 10 e 14); texto corrigido em logs/avais/HE-12X36-1212-1440/r.md | espera Ronald
@@ -3670,6 +3670,22 @@ DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script
 - 15:22 colhido PAR-PELO-TURNO volta_p37/r.rc (15:17 rc=1): vermelha, 45 falhas e 66 erros, 106 testes; 104 nao estavam na volta da p35. Regressao da propria obra que o recorte nao cobria. 61 caem por folgas_do_periodo ausente nos dubles; o resto mexe em minutos. Vai para a p38.
 - 15:24 AVAIS CRON-POUSA-1212-1525 e HE-12X36-1212-1525 recebidos: substituem inteiros o 1510 e o 1505. DESPACHO CRON-POUSA-1212-1525: conferencia -> Codex. DESPACHO HE-12X36-1212-1525: conferencia -> Codex. Nada se executa antes do verde.
 - 15:26 AVAL HE-12X36-1212-1530 substitui o 1505 e o 1525; a conferencia do 1525 foi encerrada sem laudo. DESPACHO HE-12X36-1212-1530: conferencia -> Codex (logs/avais/HE-12X36-1212-1530/r.rc). CRON-POUSA-1212-1525 repetido: ja recebido 15:24, em conferencia.
+- 15:47 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO verif_c89/r.rc (15:46 rc=0): bloqueia 5, default da 0079 respondido; c90 cura sonda, lancador, trava da fila e orfaos. Item 2 (bin/sombra.sh --rodar importa a lavra) descartado: e do instrumento, para toda sonda, e nao nasce desta obra
+- 15:47 DESPACHO FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO: c90 -> Codex construtor
+- 15:47 colhido CRON-NAO-CABE-SOMBRA-87-MIN recorte_c23/r.rc (15:45 rc=00): c23b verde, 9 mutantes Django e 1 de host mortos; volta e verificador em seguida
+- 15:45 colhido [nome]-NA-IMPRESSAO medida_exec_b/r.rc (15:43 rc=0): 42.503 pares, 695 colabs, interrompida=false; residuo 2 colabs e 2 dias (emp 3, 06 e 07/12, comp 12 aberta), 0 exportado
+- 15:45 DECIDIDO PELA LEI ENTRADA-DE-OBRA-1112-1620 (2): [nome]-NA-IMPRESSAO fecha sem obra, 2 colabs abaixo de 10 e sem dinheiro exportado; os 2 dias ficam para a lista ao DP (celulas 126848 e 145191) | contestavel
+- 15:45 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO diff_c89/r.rc (15:43 rc=1): a sonda parou em FieldError na arvore nova, sem numero nenhum; catalogo da sombra voltou ao retrato inicial
+- 15:45 colhido HOOK-STOP-9G-1012-1335 ../avais/HOOK-9G-RETOMA-1212-1540/r.rc (15:43 rc=0): bloqueia 4; volta ao chat sem executar, como o aval manda
+- 15:45 DESPACHO HE-12X36-1212-1530: construtor da obra PAR-PELO-TURNO, sobre a p38 -> Codex construtor
+- 15:45 colhido PAR-PELO-TURNO ../avais/HE-12X36-1212-1530/r.rc (15:41 rc=0): conferencia verde, confere.rc=0; abre construtor sobre a p38 com versao nova no horizonte 2026-11
+- 15:45 colhido LIMPEZA-3-DISCO-1212-1318 construtor_c3/r.rc (15:41 rc=0): c3 commitada 66a588230; RED-CERTO com 19 mutantes rodando em red_c3
+- 15:45 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_a22/r.rc (15:42 rc=0): bloqueia 2 (era 4 na a14); a23 despachada ao Codex
+- 15:45 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: a23 -> Codex construtor
+- 15:42 colhido CRON-NAO-CABE-SOMBRA-87-MIN curas_c23/r.rc (15:40 rc=0): as duas curas conferidas no diff e juntadas na c23b 77eaa77d0 (a wt do construtor fica de prova); o ensaio que grava FALHOU sai 1 e o placar cobra a dependência por empresa; recorte_c23 com nove mutantes de Django e um de host no ar
+- 15:40 colhido PAR-PELO-TURNO construtor_p38/r.rc (15:39 rc=0): cinco grupos dos 106 vermelhos respondidos pela regra; commitada a p38; recorte com todas as classes dos 106 e dois mutantes no ar (recorte_p38); só o vermelho do DSR 12x36 é admitido, ele é da HE-12X36
+- 15:39 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO recorte_c89/r.rc (15:38 rc=00): 705 testes verdes em 334dd54a9; mutantes da 0079 e do model mortos, o primeiro pela violação de NOT NULL no INSERT sem a coluna. DESPACHO FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO: verif_c89 -> Codex | DIFF da 11/2026 -> sombra
+- 15:38 PETREA-CODEX-1212-0945 integral_p6: test_codex_n_vagas verde às 15:26 (57 casos, 88 mutantes mortos), test_b3 verde; falta test_censo_antes_da_vaga. Encerrada por mim a integral_p1, superada pela p6
 - 15:38 aval HOOK-9G-RETOMA-1212-1540 recebido (PROMPTS, literal em logs/AVAIS-1212/hook_9g_retoma_1212_1540.txt). DESPACHO HOOK-9G-RETOMA-1212-1540: conferência contra o PROXIMO e o LEIS.md -> Codex (logs/avais/HOOK-9G-RETOMA-1212-1540). Fatos lidos: a v4 bcb93dbcd foi superada; a candidata é a v8 1aba05296, de hoje 11:23; nada se executa antes do laudo
 - 15:35 colhido HE-12X36-1212-1530 r.rc (15:33 rc=0): laudo verde, mas a porta recusou gravar (a chamada foi feita com a obra PAR-PELO-TURNO, que o registro do aval não nomeia); conferência refeita com o ID do aval, construtor espera o novo laudo; laudo anterior em logs/avais/HE-12X36-1212-1530/v1/
 - 15:35 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c89/r.rc (15:33 rc=0): DEFAULT no banco e sonda do DIFF refeita; commit 334dd54a9; recorte com 2 mutantes no ar e DIFF da 11/2026 na fila da sombra
@@ -8332,6 +8348,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 15:48:15 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9d26c696a8 (378 car., na trilha privada)
 
 **12/12 15:23:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:34f2528c6a (5134 car., na trilha privada)
 
