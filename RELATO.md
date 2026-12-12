@@ -2490,6 +2490,7 @@ DESPACHO ATOMICIDADE-PORTA-NO-MAIN: censo/cura sitio a sitio -> Codex (leitura_a
 - 03:23 colhido HOOK-STOP-9G-1012-1335 leitura_teto_host/r.rc (03:21 rc=0): bloqueia 1 em bin/suite_impacto_host.sh:13; nenhuma lei viva fixa o teto nem dispensa os dois selos; mudar o teto muda a volta (VOLTA-DO-MEIO proibe) -> linha lei: TETO-DE-SELO-DE-HOST no topo com A/B; censo do construtor_selos em 3147 s, mutantes morrendo.
 - 03:27 DECISAO TECNICA (PARADA 5, contestavel): comboio4 = b292d9651 + so a fixture do b3_solta (396642ec7, parte 1 de ff1828c78) em /home/ronald/wt-comboio4-0326; as mudancas do n_vagas (m5_gate pela transicao + enc_limpa) ficam fora ate a lei: TETO-DE-SELO-DE-HOST; volta_comboio4 lancada (logs/ATOMICIDADE-PORTA-NO-MAIN/volta_comboio4).
 - 03:31 medida HOOK-STOP-9G-1012-1335 construtor_selos/censo_tempo.log: test_censo_antes_da_vaga.sh rc=124 total=3602s (timeout 3600 do construtor, mutantes ainda morrendo aos 3588 s); numero entra na lei: TETO-DE-SELO-DE-HOST (censo > 3600 s, nao 3400-3500).
+- 03:37 colhido ATOMICIDADE-PORTA-NO-MAIN volta_comboio4/r.rc (03:35 rc=1): VOLTA_VERMELHA so no selo do alarme -- erro meu de montagem: comboio4 nasceu de b292d9651 (commits da obra sobre a main, sem o alarme c22a2e0ce). Refeito sobre 4927f9ac0 (comboio real sem o commit do n_vagas) + 47b0257ab; volta_comboio5 lancada. superado ATOMICIDADE-PORTA-NO-MAIN volta_comboio4/r.rc (03:35 rc=1)
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7788,6 +7789,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 03:40 vigia da esteira** -- esteira em espera de janela: 0 fatias prontas, reabre 04:45.
 
 **12/12 03:35:23 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:71f1b5b81e (407 car., na trilha privada)
 
