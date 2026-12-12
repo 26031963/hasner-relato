@@ -1,3 +1,5 @@
+PAREI: ! HE-12X36-DOIS-PARES: a cura desconta o previsto uma vez por jornada e mexe em ponto/motor_calculo_v2.py; 09 exportada com 11 colabs e 25 dias, 11 aberta com 9 colabs e 12 dias, valor nao medido | espera Ronald
+
 PAREI: ! CRON-NAO-CABE-SOMBRA-87-MIN: o aval CRON-POUSA-1212-1338 proibe mexer em cron de dinheiro, e a grade que ele manda pousar muda o flip_automatico (recalcula folha) de 07:12 para 07:49 | espera Ronald
 
 RESPONDIDA por retomada pos-clear (13:35): PAREI: ! CLEAR | espera Ronald
@@ -3546,6 +3548,15 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 13:46 CRON-POUSA ponto 2, confere no codigo: sombra.sh --bloco sai com 0 mesmo carimbando FALHOU, e o medidor conta essa corrida. Curar mexe na conta da duracao, que o aval proibe; vai na mesma pergunta
 - 13:46 CRON-POUSA ponto 3, confere no codigo e NAO nasce da c22: pipeline_placar procura o cartorio sem empresa e acusa dependencia quebrada; a mesma logica esta na main. Vira obra de instrumento propria, pela ENTRADA-DE-OBRA
 - 13:46 MEDIDO no host (app/logs/placar.jsonl e logs/par_relampago.log): detectar_par_relampago sai 2 todo dia de 27/11 a 12/12, porque o crontab instalado passa --retratar, retirado do comando; pipeline_placar sai 1 todo dia de 21/11 a 12/12, com CronNaoCabe. O install da obra e o que troca as duas linhas
+- 13:50 colhido CODEX-ESTADO-VIGIA-CAI construtor_c4/r.rc (13:47 rc=0): cura lida inteira, selo do bloco 6 reescrito com comandos controlados; RED na base (13 casos) e 5 de 5 mutantes mortos, vizinhos verdes, commit 5c002d27a; volta_c4 e verif_c4 encadeado no ar.
+- 13:50 colhido RETRATO-CAI-NO-LINK volta_c2/r.rc (13:47 rc=1): 17 ERROR, todos de conexao (Postgres da pista em recovery mode), nenhuma FAIL; mesma arvore repete em volta_c2b com verif_c2b encadeado.
+- 13:50 colhido RETRATO-CAI-NO-LINK verif_c2/r.rc (13:47 rc=9): nao abriu, dependia da volta.
+- 13:50 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 volta_c28/r.rc (13:47 rc=1): ERROR de conexao pela mesma queda do banco, e 2 defeitos da obra: data literal em escala/models.py:604 e COMPOSICAO_REGISTRADA sem _intervalo_do_template. c29 no Codex so para os dois.
+- 13:50 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 verif_c28/r.rc (13:47 rc=9): nao abriu, dependia da volta.
+- 13:50 DESPACHO INTERVALO-ABAIXO-DO-MINIMO-1112-0912: c29 (dois contratos do repositorio) -> Codex construtor em /home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-135036.
+- 13:50 colhido CRON-NAO-CABE-SOMBRA-87-MIN inteira_c22/r.rc (13:49 rc=0): inteira da a102671d9 verde; integral, opus final e install seguem parados pela divergencia do CRON-POUSA.
+- 13:51 colhido PAR-PELO-TURNO sombra_dsr_exportadas/r.rc (13:50 rc=0): dois pares ou exatos 2 no 12x36 -- 09 emp 2 = 9 colabs e 21 dias, emp 3 = 2 e 4, emp 4 = 0; 08 e 10 sem linha. ENTRADA-DE-OBRA pelo Codex (entrada_dsr/r.md, respostas 2 a 5): nada ja faz, cabe na apuracao, exige ! proprio. Vira a obra HE-12X36-DOIS-PARES; a PAR segue sem ela.
+- 13:53 colhido PETREA-CODEX-1212-0945 laco_p3/r.rc (13:51 rc=0): LACO decidido pelo Codex = redesenhar (autoria, rito e vigencia; sai a copia do que o codigo faz; duas skills alinhadas). Conferido contra os dois cortes literais e aplicado na p4 ba3b64c1e, com a regra de fora da petrea mantida; selo das regras verde. DESPACHO: verif_p4 -> Codex verificador.
 
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |

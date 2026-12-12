@@ -1,7 +1,81 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 13:47** · publicado em **12/12/2026 13:47** (UTC-3)
+> Ultima resposta processada: **12/12/2026 13:51** · publicado em **12/12/2026 13:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 13:51 · sessao 334f6909f20c · PETREA-CODEX-1212-0945 · leitura · origem=Code
+
+RESUMO: bloqueia 4 | proximo: redesenhar a clausula pelos dois cortes e alinhar as skills | onde: CLAUDE.md:285
+
+## 1. Decisão do laço
+
+**(c) Redesenhar a cláusula.** O gatilho está provado: os dois laudos apontam para `CLAUDE.md` e a contagem subiu de 2 para 4. O redesenho mantém a entrega literal dos dois cortes e deixa a cláusula responder por autoria, vigência e rito. A guarda e o gatilho do recibo têm suas próprias fontes. Isso aplica MENOS-E-MAIS e o escopo literal da LEI-AKITA 9. `x_verif_p2.md:1`, `x_verif_p3.md:1`, `CLAUDE.md:31–32,167–171,204–213`, `x_cortes.txt:1–2`
+
+- **(a) Continuar remendando a p3 perde** porque corrigir o parágrafo de transição em detalhe manteria no texto uma cópia dos predicados do instrumento. A p3 já mostra o custo: acertou o caso do `.ref` e introduziu uma generalização incorreta sobre o recibo. `CLAUDE.md:296–303`, `x_verif_p3.md:3`, `bin/disjuntor.py:2460–2461,2471–2483`
+- **(b) Reduzir o escopo do corte perde** porque retirar parte da autoria, do rito ou da vigência deixaria uma entrega literal sem cumprir. Cortar a prosa sobre o código faz parte do redesenho e preserva essas três obrigações. `x_cortes.txt:1–2`, `CLAUDE.md:31–32,167–171`
+
+## 2. Os quatro bloqueios
+
+| Bloqueio | Classificação e cura |
+|---|---|
+| **1. Opus assume toda recusa na transição** | **Erro contra o corte.** Retirar “e o item da petrea assim recusado o opus constroi” elimina a atribuição indevida. A recusa comprova que a via Codex está fechada. A autoria das obras novas vem do 0950. Qualquer transferência temporária ao opus exigiria corte. `CLAUDE.md:289–301`, `x_cortes.txt:1–2`, `bin/codex_pergunta.sh:1123–1146` |
+| **2. Gatilho do recibo** | **Descrição do código dispensável na cláusula.** Retirar o item 3(a) e sua remissão em 302–303 resolve o erro. O `.ref` em `bin/` aciona a porta. O filtro também alcança `.claude/migrations/exemplo.py` e exclui `app/docs/` antes de procurar `migrations/`. A obrigação de `APROVA-DIFF` para toda a pétrea continua no texto por força do 0945. `CLAUDE.md:294–303`, `diff.patch:1`, `bin/commit_msg.sh:29–42`, `bin/disjuntor.py:2378–2390,2460–2483`, `x_cortes.txt:1` |
+| **3. Escrita em `CLAUDE.md` e `.claude/`** | **Conflito com skill.** A cláusula entrega esses caminhos, mas a skill veta a configuração do Code e restringe a escrita a `app/` e `bin/`. Exige alinhar a skill à entrega já autorizada e descrever o limite de escrita da cópia como vigente até o pouso da mudança. `CLAUDE.md:289–290,304–306`, `.claude/skills/codex-e-agentes/SKILL.md:23–43`, `bin/codex_pergunta.sh:1068–1079`, `x_cortes.txt:1–2` |
+| **4. Escolha do verificador** | **Conflito com skill.** A regra de final pelo Codex quando o juiz retorna falso precisa ceder à regra expressa da pétrea. A correção é uma remissão na skill ao opus final obrigatório do 0945. O retorno atual do juiz explica a divergência operacional. `CLAUDE.md:294–299`, `.claude/skills/cura-e-selos/SKILL.md:44–51`, `bin/mao_unica.py:199–237`, `x_cortes.txt:1` |
+
+Há um limite concreto no bloqueio 2. Para um diff só de `CLAUDE.md`, a cópia devolve `guardado=nenhum` e a porta segue sem cobrar o recibo. A obrigação escrita do 0945 é mais ampla que a cobertura do instrumento. `bin/disjuntor.py:2460–2461,2471–2483,2542–2544,4813–4817`, `x_cortes.txt:1`
+
+## 3. Entre o 0950 e o pouso do wrapper [nao verificado]
+
+**Os cortes respondem quem tem a autoria.** Para os caminhos transferidos, obra aberta depois do 0950 é do Codex, com opus na conferência. DIETA-CODEX e HOOK-STOP-9G terminam no rito antigo. O 0945 adia o efeito da mudança do wrapper e do disjuntor até o pouso. A cópia comprova que a guarda antiga ainda recusa esses caminhos. `x_cortes.txt:1–2`, `bin/codex_pergunta.sh:283–303,347–357,1123–1146`
+
+- **Codex é o titular e a construção espera a guarda.** Custo: o passo de escrita aguarda o pouso. A lei da fila já permite preparar o dossiê, puxar o pré-requisito e seguir com as obras independentes. `.claude/skills/fila-e-dossie/SKILL.md:15–29,31–35`, `CLAUDE.md:203–224`, `x_cortes.txt:1–2`
+- **Opus constrói até a guarda mudar.** Essa leitura toma a guarda vigente como continuação do despacho antigo. O ganho seria adiantar os caminhos que o opus consegue assumir. O custo é estender o rito antigo a obras novas, contra o marco do 0950. A própria abertura antiga do subagente também não cobre `CLAUDE.md` isolado. `CLAUDE.md:234–241,271–276`, `app/docs/BACKLOG.md:2236`, `bin/disjuntor.py:3900,4087–4099`, `bin/tests/test_agente_no_modelo.sh:171–175`, `x_cortes.txt:2`
+
+**O despacho é por dependência do pouso.** `LEIS.md` exige corte literal para regra nova, `CORTES.md` dá o princípio de simplificação e o `BACKLOG.md` registra o despacho anterior. Nenhum desses registros concede autoria temporária ao opus. Há lacuna de autorização se for preciso construir **antes** do pouso, inclusive se a própria obra que habilita o wrapper depender de si mesma. A data de abertura dessa obra de instrumento é [nao verificado]. Para uma obra dependente comum, a lei da fila já resolve o encaminhamento. `app/docs/LEIS.md:138`, `app/docs/CORTES.md:628`, `app/docs/BACKLOG.md:2236`, `CLAUDE.md:185–195`, `.claude/skills/fila-e-dossie/SKILL.md:35`, `x_cortes.txt:1–2`
+
+## 4. Texto integral proposto
+
+A fonte única e o ponteiro histórico vêm da cláusula anterior. A entrega, a vigência e o rito vêm dos dois cortes. Selos mistos entram porque também são selos de um item entregue. `CLAUDE.md:115,285–295`, `app/docs/LAPIDES.md:922–949`, `bin/codex_pergunta.sh:283–303,347–350`, `x_cortes.txt:1–2`
+
+```md
+## CLAUSULA PETREA (PETREA-CODEX-1212-0945 e PETREA-CODEX-JA-1212-0950; LAPIDES.md#lap-78)
+
+A PETREA tem fonte unica em `bin/codex_pergunta.sh`, no `JUIZ-FECHADA`
+e nas tags `p_claudemd`, `p_claude` e `p_git` do `_INVENTARIO_PY`.
+
+Esta reescrita entra JA, sem esperar o comboio. Em obra de petrea aberta depois
+do 0950, o Codex constroi `CLAUDE.md`, `.claude/` e os itens de `FECHADA`,
+exceto `bin/deploy.sh` e `bin/raspar_publico.py`. Constroi tambem os selos dos
+itens entregues, inclusive os mistos. Selos exclusivos dos dois excluidos e
+`.git*` ficam fora do Codex. Na parte entregue ao Codex, o opus so confere.
+Obras abertas antes do aval, inclusive DIETA-CODEX e HOOK-STOP-9G, terminam
+no rito antigo, com opus na construcao.
+
+Todo diff que toca a petrea e MAO UNICA, com opus final completo e `APROVA-DIFF`
+antes do merge. O Codex so altera `JUIZ-FECHADA` ou `PROIBIDOS` do
+`_INVENTARIO_PY` com esse rito.
+
+A mudanca do wrapper e do disjuntor, com o ajuste de
+`bin/tests/test_wrapper2_lista_fechada.sh`, entra depois do pouso do comboio
+e so vale apos o proprio pouso. [nao verificado]
+```
+
+## 5. Trechos a trocar no mesmo diff de texto
+
+**Sim, as duas skills precisam mudar.** Elas compõem a mesma lei que o `CLAUDE.md`. A remissão da p3 cobre apenas autoria e deixa de pé as instruções sobre escrita e verificação final. `CLAUDE.md:75–78,304–314`
+
+| Trecho | Antes | Depois |
+|---|---|---|
+| **`codex-e-agentes`, autoria** — `.claude/skills/codex-e-agentes/SKILL.md:21–28` | “MENOS a LISTA FECHADA, que fica SO com o opus”, seguido da lista. | “A escrita de codigo e testes e do papel construtor. `bin/` comum e migrations seguem com o Codex. Migrations seguem MAO UNICA, e o Codex nunca roda migrate nem HUP. Autoria e vigencia na petrea seguem a CLAUSULA PETREA. `app/config/crons.py` segue o CODEX item 2.” |
+| **`codex-e-agentes`, recibo** — `.claude/skills/codex-e-agentes/SKILL.md:28–35` | “MERGE que toca `bin/` ou migrations so commita com `APROVA-DIFF`…” | “A porta do commit de merge cobra `APROVA-DIFF` de cada obra quando `bin/disjuntor.py::digest_guardado` identifica caminho guardado. Na petrea vale a exigencia da CLAUSULA PETREA.” O restante do parágrafo descreve formato, escritor e validação do recibo. `bin/disjuntor.py:2471–2483,2532–2558` |
+| **`codex-e-agentes`, guarda e configuração** — `.claude/skills/codex-e-agentes/SKILL.md:35–40` | “O VIVO […] recusa […] CLAUDE.md, `.claude/`” e “mexer em config do Code” como veto geral. | “A guarda anterior ao pouso da mudanca do wrapper e do disjuntor recusa a petrea. A escrita na configuracao do Code segue a entrega e a vigencia da CLAUSULA PETREA.” A troca incide no alcance pétreo dessas frases. `bin/codex_pergunta.sh:283–303,355–357`, `x_cortes.txt:1–2` |
+| **`codex-e-agentes`, limite de escrita** — `.claude/skills/codex-e-agentes/SKILL.md:41–43` | “escrita so em `<wt>/app` e `<wt>/bin` (`-C <wt>/app --add-dir <wt>/bin`)”. | “Escrita na copia propria, em `<wt>/app` e `<wt>/bin` nos caminhos admitidos pelo wrapper. Apos o pouso da mudanca, a escrita alcanca tambem `CLAUDE.md` e `.claude/` nos termos da CLAUSULA PETREA.” `bin/codex_pergunta.sh:1068–1079`, `x_cortes.txt:1–2` |
+| **`cura-e-selos`, verificação final** — `.claude/skills/cura-e-selos/SKILL.md:48–51` | “MAO DUPLA (`bin/mao_unica.py::mao_unica` = falso) tem a verificacao FINAL pelo Codex” e “`bin/` da lista fechada e kernel do Code seguem com o opus”. | “Todo diff que toca a petrea segue a CLAUSULA PETREA para verificacao final. Mao unica, concorrencia, schema ou multi-tenant exigem opus final. Nos demais casos de mao dupla, a final e do Codex verificador (`CODEX_PAPEL=verificador`), e o Code confere o laudo e pousa.” `CLAUDE.md:163–166,294–295`, `x_cortes.txt:1` |
+
+No **CODEX item 2**, trocar a atribuição direta da pétrea ao opus por “Na petrea, a autoria segue a CLAUSULA PETREA”, preservando as atribuições de `app/config/crons.py` e de caminhos com segmento `models/`. O mesmo diff textual precisa atualizar o `.ref` do texto composto, que inclui as duas skills. O ajuste do selo do wrapper acompanha o pouso do instrumento. `CLAUDE.md:267–276`, `bin/tests/test_claude_md_regras_preservadas.sh:93–97,116–138`, `x_cortes.txt:1–2`
+
+**Verificação desta leitura.** As 860 linhas do `.ref` da p3 conferem com o texto composto da cópia. O texto acima é proposta. Execução dos selos, recibo, instalação dos hooks e efeito em produção: [nao verificado]. `bin/tests/claude_md_linhas.ref:860`, `bin/tests/test_claude_md_regras_preservadas.sh:116–129`
 
 ## 12/12 13:47 · sessao 7e03a0a5213e · CODEX-ESTADO-VIGIA-CAI · construtor · origem=Code
 
@@ -819,71 +893,4 @@ O mutante volta a ler `ultimo_push` e só atualiza o timestamp após `git push` 
  echo "codex_estado: publicado em $(git log --oneline -1 | cut -c1-9)" [nao verificado]
 ```
 
-## 12/12 13:13 · sessao 495aedc5c1f4 · RETRATO-CAI-NO-LINK · construtor · origem=Code
-
-RESUMO: achado | proximo: Code roda o recorte de 26, o Ruff e os quatro mutantes | onde: app/folha/tests/test_retrato_destinos_no_core.py:62
-
-Na c1, `super().setUp()` abria o relógio de `FatosE3` em `AGORA`. Em seguida, `enterContext` abria o relógio de `AGORA + 3 dias` e agendava seu fechamento em `doCleanups`. O `tearDown` da base rodava primeiro e retirava da pilha o relógio interno. Depois, o cleanup tentava restaurar o relógio externo pela instância interna, que não tinha `fake_names`, conforme o traceback fornecido. (`app/chamados/tests/e3_fixtures.py:13`, `74dc9492a:app/folha/tests/test_retrato_destinos_no_core.py:38`)
-
-Na c2, a ordem é **abre base → abre caso → prepara e executa o caso → fecha caso → fecha base**. Cada método usa `@freeze_time(agora)` com `agora = AGORA + timedelta(days=3)`. O lambda também passou a capturar `porta=porta` por iteração. O diff ficou restrito a esse arquivo de teste, com os mesmos oito casos e as mesmas asserções. (`app/folha/tests/test_retrato_destinos_no_core.py:32`, `:62`, `:93`, `:139`, `:230`)
-
-**Labels do recorte**
-
-- `folha.tests.test_retrato_destinos_no_core` — 8 casos. Os dois afetados são `LavraESondaNoCoreTest.test_RED_lavra_atualiza_a_foto_com_o_destino_da_central_no_core` e `LavraESondaNoCoreTest.test_RED_sonda_no_core_mede_o_mesmo_estado_da_gaveta`. (`app/folha/tests/test_retrato_destinos_no_core.py:63`, `:94`, `:139`)
-- `folha.tests.test_os6_botao_do_dia_c2` — 18 casos em memória, todos passaram com `unittest`. Sintaxe e `git diff --check` também passaram. Os oito casos Django, o Ruff e a execução dos mutantes ficam **[nao verificado]**. (`app/folha/tests/test_os6_botao_do_dia_c2.py:1`, `app/folha/tests/test_retrato_destinos_no_core.py:31`, `app/ruff.toml:5`)
-
-**Os quatro mutantes seguem válidos por leitura**
-
-1. **Repor `href` na publicação.** `test_RED_lavra_atualiza_a_foto_com_o_destino_da_central_no_core` deve falhar quando o publicador tentar resolver `chamados` no core. O teste de classe também exige a ausência de `href`. (`app/chamados/services/tarefa_do_dia.py:908`, `app/config/urls_core.py:4`, `app/folha/tests/test_retrato_destinos_no_core.py:80`, `:150`)
-
-   ```diff
-   --- a/app/chamados/services/tarefa_do_dia.py
-   +++ b/app/chamados/services/tarefa_do_dia.py
-   @@ -911,4 +911,5 @@
-       endereco = dict(destino, args=list(destino.get('args', ())), consulta=consulta,
-                       data=str(dia) if dia is not None else None)
-       endereco.pop('href', None)
-   +    endereco['href'] = _href_do_endereco(endereco)
-       return endereco
-   ```
-
-2. **Ignorar o `href` antigo.** `test_RED_endereco_com_href_lavrado_e_lido_sem_resolver_a_rota` deve falhar ao tentar resolver a rota no core em vez de devolver o endereço gravado. (`app/chamados/services/tarefa_do_dia.py:1154`, `app/folha/tests/test_retrato_destinos_no_core.py:164`, `:172`)
-
-   ```diff
-   --- a/app/chamados/services/tarefa_do_dia.py
-   +++ b/app/chamados/services/tarefa_do_dia.py
-   @@ -1154,5 +1154,2 @@
-    def _href_do_endereco(destino):
-   -    if 'href' in destino:
-   -        return destino['href']
-   -
-       from urllib.parse import urlencode
-   ```
-
-3. **Retirar a consulta da chave.** `test_RED_chave_iguala_formatos_e_distingue_a_consulta` deve falhar no `assertNotEqual`, pois as duas consultas passam a gerar a mesma chave. (`app/chamados/services/tarefa_do_dia.py:1181`, `app/folha/tests/test_retrato_destinos_no_core.py:213`)
-
-   ```diff
-   --- a/app/chamados/services/tarefa_do_dia.py
-   +++ b/app/chamados/services/tarefa_do_dia.py
-   @@ -1180,3 +1180,2 @@
-       args = tuple(str(valor) for valor in destino.get('args', ()))
-   -    consulta = tuple(sorted((str(chave), str(valor)) for chave, valor in destino.get('consulta', {}).items()))
-   -    return str(data) if data is not None else None, str(destino['rota']), args, consulta
-   +    return str(data) if data is not None else None, str(destino['rota']), args
-   ```
-
-4. **Fazer a sonda materializar botões.** `test_RED_sonda_no_core_mede_o_mesmo_estado_da_gaveta` deve falhar ao resolver a rota do botão da Central durante a chamada da sonda no core. (`app/folha/management/commands/sondar_botoes_do_retrato.py:69`, `app/folha/retrato_folha.py:1049`, `:1059`, `app/folha/tests/test_retrato_destinos_no_core.py:107`, `:112`)
-
-   ```diff
-   --- a/app/folha/management/commands/sondar_botoes_do_retrato.py
-   +++ b/app/folha/management/commands/sondar_botoes_do_retrato.py
-   @@ -69,3 +69,3 @@
-                   _, dias = portas_e_dias_da_linha(linha, colab=colab, agora=agora,
-   -                                                 usuario=usuario, pode_abrir=pode_abrir, somente_estados=True)
-   +                                                 usuario=usuario, pode_abrir=pode_abrir)
-                   dias_lidos.update({(cid, data): dia for data, dia in dias.items()})
-   ```
-
-**Reversão da c1 após nova lavra.** Ao processar um destino gravado no formato novo, o leitor anterior pode levantar `KeyError: 'href'` na deduplicação ou na montagem do botão, porque ambos acessavam a chave diretamente. Efeito deduzido do código da cópia. (`app/chamados/services/tarefa_do_dia.py:913`, `74dc9492a^:app/chamados/services/tarefa_do_dia.py:1157`, `:1168`)
-
-_12741 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12742 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
