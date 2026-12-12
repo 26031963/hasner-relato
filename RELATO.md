@@ -1,4 +1,6 @@
 
+PAREI: censo-JUIZ-VE-AVAIS-1112-2245 | espera Codex
+
 PAREI: ! motor_calculo_v2.py DIA-DA-BATIDA-JUIZ-UNICO RESTO35-BLOQUEIO-1 | espera Ronald -- construtor_resto35a3 (18:37 rc=0, bloqueia 4): o dia do periodo nasce no motor (app/ponto/motor_calculo_v2.py:2663, heranca de 6 h em :2690; adaptador_motor.py:36-80 entrega so instantes); reproducao em memoria: juiz por PK (turnos.py:3233) da 20/11 e 21/11 para 20:00-22:00 e 04:00-06:00, o trecho do motor da 20/11 aos dois; reagrupar no DIFF deixaria filtro de competencia e rubricas no dia errado. O aval COMBOIO-PELA-REGRA libera o motor so para PAR/INTERVALO/TOLERANCIA. Bloqueios 2-4 seguem na a4. RESPONDIDA por MOTOR-2663-DIA-1112-1931 (19:31): `!` condicional ao pouso do comboio; o sitio vai com o dono do confere_divida49_1750 (:2663 MOTOR-LE-O-TURNO, :2691 VAO-DA-JORNADA-JUIZ)
 PAREI: censo-FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO | espera Codex
 
@@ -2364,6 +2366,13 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 22:37 colhido COMPETENCIA-PAGA-UM-JUIZ recorte_f22/r.rc (22:35 rc=10): candidata FAILED 426 testes 15F/12E (12E = EntregaNaoTravada pela ordem de trava em celula.py:627; 14F = UPDATE novo em FechamentoMensal; 1F guarda apesar_da_lavra; RED_* da competencia_ja_paga); mutantes rc=1 nao valem; f20 dera OK 316, logo sem LACO (c). Lancado construtor_f23 sobre 26fa9c25c.
 - 22:38 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c24/r.rc (22:37 rc=0): bloqueia 1 = rodar A27 e m1; commit 3692c0657 na wt (so o teste A27); lancado recorte_c24.
 - 22:38 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c76/r.rc (22:37 rc=0): bloqueia 1, parou no censo (Q205 exige PKs por ~14 sitios fora do censo, chamados/models.py:3881). Decisao tecnica (PARADA 5, MENOS-E-MAIS): Q205 sai; Q122+Q129+Q116 projetam 252/317 sob os tetos 254/318. Lancado construtor_c77 com as tres.
+- 22:43 colhido SAIDA-NOTURNA-NO-DIA-CERTO recorte_c24/r.rc (22:41 rc=00): candidata 395 OK, m1 morto (assercao fechar_beco_da_disputa); verif_c24 Codex lancado
+- 22:43 colhido HOOK-STOP-9G-1012-1335 avais/HOOK-9G-FINALIZA-1112-1955/r.rc (20:10 rc=0): v2 RESUMO vermelho so completude do brief (bin/suite.sh:821); nunca colhida ate agora (juiz nao varre logs/avais -> JUIZ-VE-AVAIS)
+- 22:43 DESPACHO HOOK-9G-DESPACHA-1112-2240: construtor -> opus (petrea: disjuntor.py + selo) em wt-opus-hook-9g-2240 | localizar despertador RETOMA-VAGA -> Codex leitura | pre-verif -> Codex | inteira pista3 | opus final
+- 22:43 DESPACHO JUIZ-VE-AVAIS-1112-2245: construtor -> opus (selo test_rc_sem_colher.sh nomeia petrea) em wt-opus-juiz-ve-avais-2245, sem arquivo em comum com a HOOK-9G | pre-verif -> Codex | pouso com trava livre
+- 22:47 colhido COMPETENCIA-PAGA-UM-JUIZ construtor_f23/r.rc (22:44 rc=0): bloqueia 7, onde ausencia.py:195 (pede ampliar censo); commit dd57123f3 na wt; recorte_f23 e escopo_f23 (Codex leitura, LEI-PELO-CODEX (b)) lancados
+- 22:47 colhido PAR-PELO-TURNO construtor_p26/r.rc (22:45 rc=0): bloqueia 5 (3 fora do censo + pista); commit 7ed5fd888 na wt; recorte_p26 lancado (8 mutantes)
+- 22:47 JUIZ-VE-AVAIS: construtor opus recusado pelo DISJUNTOR CENSO; censo Codex lancado em logs/JUIZ-VE-AVAIS-1112-2245/censo; HOOK-9G construtor opus em voo na wt-opus-hook-9g-2240
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7662,6 +7671,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 22:44:12 disjuntor (NEGOU CENSO)** -- agente principal -- Agent general-purpose -- alvo sha1:ffef908050 (46 car., na trilha privada)
 
 **11/12 22:40 vigia da esteira** -- esteira em espera de janela: 0 fatias prontas, reabre 00:00.
 

@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 22:37** · publicado em **11/12/2026 22:38** (UTC-3)
+> Ultima resposta processada: **11/12/2026 22:45** · publicado em **11/12/2026 22:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 22:45 · sessao 6cf4444d88a7 · PAR-PELO-TURNO · construtor · origem=Code
+
+**p26 entregue, com cinco bloqueios registrados.** Corrigi a leitura da tolerância no calculador avulso, a publicação do dia no aviso da L-084 e a alimentação do DNA da cauda no espelho. As fixtures passaram a declarar a pausa e o dia julgado exigidos por cada cenário. As asserções antigas foram preservadas. [r.md:14](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:14)
+
+**56 testes passaram em memória com dublês de Django e ORM.** O recorte de 20 módulos parou na importação de `django.core`. A porta integrada, o DIFF na sombra e a certificação pelo Code e pelo Opus estão [nao verificado]. [r.md:20](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:20) [nao verificado]
+
+Os oito mutantes falharam por asserção nas verificações em memória. [r.md:22](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:22)
+
+- **Pausa.** Zerar o desconto deu **720/0/0** em vez de **660/60/0**. Ignorar o cadastro do dia deu **90/60/60** em vez de **60/30/30**. Apagar a publicação no C9 do Partido zerou devido, suprimido e indenizado. [r.md:28](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:28)
+- **L-084.** Apagar o veredito das duas pontas fez o segundo par ganhar C9 **1.440/480**. Descartar o dia recebido no avulso fez o aviso publicar `None`. [r.md:31](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:31)
+- **Lavra, tolerância e espelho.** Usar a data civil com mapa vazio ou nulo criou linha de **21/11**. Repor a F0 zerou **9 min** de atraso. Cortar o DNA da cauda eliminou o C9 **540/480** na sonda parcial. [r.md:33](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:33)
+
+**PAREI** na atribuição de dia e herança, na conferência de HE do export, na tolerância dos demais leitores e na indenização do calculador avulso. O quinto bloqueio é a execução da pista com Django. [r.md:37](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:37)
+
+## 11/12 22:44 · sessao 51a89c655a80 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
+
+**Entrega parcial da f23. Seguem 7 bloqueios.** O [r.md](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/r.md:1) contém o comando do recorte para o Code, a mensagem de commit proposta e o mapa dos mutantes. [nao verificado]
+
+Corrigi a origem da ordem invertida na fixture. A matrícula automática travava Colaborador durante o `setUpTestData`. A fixture agora declara as matrículas, deixando a aquisição de Empresa para a porta da célula. Troquei a inspeção de código por um teste que exige veto sem motivo, regeneração com motivo e o motivo gravado na trilha. A repetição dos 12 erros no PostgreSQL está [nao verificado]. [Contrato de lavra](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/ponto/tests/test_contract_competencia_lavrada.py:30) · [Cadastro de matrícula](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/colaboradores/models.py:427) [nao verificado]
+
+**PAREI nos 14 FAILs de ausência.** O `UPDATE` já existia na f20. A f22 passou a capturá-lo no teste da criação e da aprovação. A cura exige liberar `app/ponto/services/ausencia.py`, fora do censo, para barrar na origem a invalidação da competência guardada. A asserção de zero escritas segue no teste. [Origem da chamada](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/ponto/services/ausencia.py:195) · [Escritor do UPDATE](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/ponto/services/fechamento.py:2005) · [Asserção SQL](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/folha/tests/test_competencia_ja_paga.py:296)
+
+- **28 casos passaram sem banco.** Três mutantes caíram por suas asserções. Fixar a rubrica em `8792` perdeu a data e retornou zero faltas em `8793`. Restaurar `robust=True` retornou `[True]` onde se exige `[False]`. Ignorar o veto publicou precedência uma vez onde se exige zero. [Recibo local](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/mutantes_f23/recibo-sem-banco.txt:34) · [Resultados dos mutantes](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/mutantes_f23/recibo-sem-banco.txt:115)
+- **Três mutantes de lavra aguardam PostgreSQL.** Apagar o veto deve quebrar o retorno zero sem motivo. Forçar o veto deve quebrar o retorno um com motivo. Apagar o motivo da trilha deve quebrar a igualdade do motivo persistido. O recorte completo e os demais mutantes ficam [nao verificado]. [Asserções de lavra](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/ponto/tests/test_contract_competencia_lavrada.py:285) · [Recorte do Code](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/r.md:27)
+
+## 11/12 22:41 · sessao f08314262299 · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: bloqueia 1 | proximo: acessar O54.py e conferir o corte | onde: [nao verificado]
+id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
+[nao verificado]	[nao verificado]	[nao verificado]	[nao verificado]	[nao verificado]	nao-medido	[nao verificado]	A leitura de O54.py ficou indisponível: o executor de comandos não iniciou; a saída fornecida contém “10+11 4 5”, mas o significado dos números não foi conferido no código. [nao verificado]
 
 ## 11/12 22:37 · sessao f5af45425f3b · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
 
@@ -369,24 +400,4 @@ A saída fornecida apresenta contagens por categoria, mas não mostra a união d
 
 A ferramenta de leitura da cópia falhou ao iniciar; por isso não foi possível conferir a primeira linha do script, interpretar suas colunas ou fornecer referências `arquivo:linha` [nao verificado].
 
-## 11/12 22:18 · sessao bac08032f351 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: bloqueia 1 | proximo: conferir a sonda e medir dinheiro exportado errado | onde: [nao verificado]
-[nao verificado]	9	8	9	464 [nao verificado]	nao-medido	INCONCLUSIVO	contagens fornecidas no dado raspado; obra, significado de 464 e dinheiro exportado nao verificados; acesso a copia indisponivel [nao verificado]
-
-## 11/12 22:18 · sessao 82e5abaa13f7 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: bloqueia 1 | proximo: conferir a primeira linha da sonda e medir dias e dinheiro exportado errado | onde: FIO-E0-V4-E3-LEITORES.py:[nao verificado]
-
-id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
-[nao verificado]	1	3	4	[nao verificado]	nao-medido	[nao verificado]	divergencia_lista_contador: 10=1, 11=3, 10+11=4 [dado raspado; arquivo:linha nao verificado]
-
-A leitura da cópia falhou porque o executor de comandos estava indisponível; por isso, não foi possível identificar a obra no comentário da primeira linha nem conferir o código da sonda. [nao verificado] Os dados fornecidos não informam os dias nem se houve dinheiro errado exportado; o corte exige ambas as condições para concluir SAIDA-SIMPLES. [x_aval.txt: linha nao verificada]
-
-## 11/12 22:17 · sessao 11c37e1d8d95 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: bloqueia 1 | proximo: conferir a sonda na copia | onde: ESMERIL-SEM-DIAS-PREVISTOS.py:1 [nao verificado]
-id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
-[nao verificado]	180 [nao verificado]	174 [nao verificado]	283 [nao verificado]	2932 [nao verificado]	nao-medido	[nao verificado]	Executavel de leitura indisponivel; significado das colunas e nome da obra nao conferidos [nao verificado]
-
-_12285 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12288 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
