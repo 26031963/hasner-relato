@@ -1,5 +1,7 @@
 
-PAREI: ! CLEAR | espera Ronald
+PAREI: censo-CRON-NAO-CABE-SOMBRA-87-MIN | espera Codex
+
+RESPONDIDA por COLHE-0958 (09:58): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (09:41): PAREI: ! CLEAR | espera Ronald
 PAREI: censo-SELOS-LENTOS | espera Codex -- RESPONDIDA por censo 07:20 (rc=0, bloqueia 1, brief.md escrito)
 
@@ -7880,6 +7882,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 10:01:21 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:3861976548 (53 car., na trilha privada)
+
+**12/12 10:00:50 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:3861976548 (53 car., na trilha privada)
 
 **12/12 09:28:38 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:237c49cbae (554 car., na trilha privada)
 
