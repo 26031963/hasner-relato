@@ -1,5 +1,6 @@
 RESPONDIDA por CRON-POUSA-1212-1525 (15:24): PAREI: ! CRON-NAO-CABE-SOMBRA-87-MIN: a conferencia do CRON-POUSA-1212-1510 divergiu em 2 pontos de redacao: (1) os dois avais citados cobrem so o cartorio, a extensao a todos os elos nasce no proprio 1510; (2) "duracao orcada dele" tem de dizer "do elo anterior", como a c22 faz. Texto corrigido em logs/avais/CRON-POUSA-1212-1510/texto_corrigido.txt | espera Ronald
 RESPONDIDA por conferencia do CRON-POUSA-1212-1510 (15:13): PAREI: censo-CRON-NAO-CABE-SOMBRA-87-MIN | espera Codex
+AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 74% antes, 74% depois; detalhe na secao Disco do ESTADO
 
 AVISO: CLEAR devido desde 14:37
 RESPONDIDA por HE-12X36-1212-1505 (15:06): PAREI: ! HE-12X36-DOIS-PARES: a conferencia do HE-12X36-1212-1440 divergiu em 3 (lei citada; alcance por competencia; matriz da PAR fechada em 7, 10 e 14); texto corrigido em logs/avais/HE-12X36-1212-1440/r.md | espera Ronald
@@ -3669,6 +3670,12 @@ DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script
 - 15:22 colhido PAR-PELO-TURNO volta_p37/r.rc (15:17 rc=1): vermelha, 45 falhas e 66 erros, 106 testes; 104 nao estavam na volta da p35. Regressao da propria obra que o recorte nao cobria. 61 caem por folgas_do_periodo ausente nos dubles; o resto mexe em minutos. Vai para a p38.
 - 15:24 AVAIS CRON-POUSA-1212-1525 e HE-12X36-1212-1525 recebidos: substituem inteiros o 1510 e o 1505. DESPACHO CRON-POUSA-1212-1525: conferencia -> Codex. DESPACHO HE-12X36-1212-1525: conferencia -> Codex. Nada se executa antes do verde.
 - 15:26 AVAL HE-12X36-1212-1530 substitui o 1505 e o 1525; a conferencia do 1525 foi encerrada sem laudo. DESPACHO HE-12X36-1212-1530: conferencia -> Codex (logs/avais/HE-12X36-1212-1530/r.rc). CRON-POUSA-1212-1525 repetido: ja recebido 15:24, em conferencia.
+- 15:38 aval HOOK-9G-RETOMA-1212-1540 recebido (PROMPTS, literal em logs/AVAIS-1212/hook_9g_retoma_1212_1540.txt). DESPACHO HOOK-9G-RETOMA-1212-1540: conferência contra o PROXIMO e o LEIS.md -> Codex (logs/avais/HOOK-9G-RETOMA-1212-1540). Fatos lidos: a v4 bcb93dbcd foi superada; a candidata é a v8 1aba05296, de hoje 11:23; nada se executa antes do laudo
+- 15:35 colhido HE-12X36-1212-1530 r.rc (15:33 rc=0): laudo verde, mas a porta recusou gravar (a chamada foi feita com a obra PAR-PELO-TURNO, que o registro do aval não nomeia); conferência refeita com o ID do aval, construtor espera o novo laudo; laudo anterior em logs/avais/HE-12X36-1212-1530/v1/
+- 15:35 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c89/r.rc (15:33 rc=0): DEFAULT no banco e sonda do DIFF refeita; commit 334dd54a9; recorte com 2 mutantes no ar e DIFF da 11/2026 na fila da sombra
+- 15:34 CRON-NAO-CABE c23a commitada em cópia (73183e2cf): dia da semana no medidor, L-083 com 04:16 e CRONS.md em série; falta juntar ensaio e placar do Codex
+- 15:32 colhido CRON-POUSA-1212-1525 r.rc (15:30 rc=0): conferência VERDE, confere.rc gravado 15:30; curas do ensaio e do placar no construtor Codex, crons.py e L-083 com a sessão em cópia à parte
+- 15:32 colhido SAIDA-NOTURNA-NO-DIA-CERTO recorte_c29/r.rc (15:30 rc=10): 394 testes, 11 vermelhos, todos no teste novo (o caso não chega à regra); mutantes não rodaram; volta ao Codex com o log
 - 15:30 colhido [nome]-NA-IMPRESSAO medida_exec/r.rc (15:27 rc=0): resíduo 0 em 33 pares com D1, mas INCOMPLETA: parou no teto de 900 s em 359 de 840 colaboradores, todos da empresa 2; refeita desde 01/10 com teto de 5400 s
 - 15:30 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_a22/r_rc2_anexo.txt (15:27 rc=2): anexo com nome da volta anterior, erro meu no lançador; verificador relançado com 298.855 bytes de anexo
 - 15:29 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c29/r.rc (15:26 rc=0): obra reduzida a tres curas; becos, fio, passivo e registro_batida iguais à base; c29 = 255f91a1a; recorte com 20 mutantes no ar
