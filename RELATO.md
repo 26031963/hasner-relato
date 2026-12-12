@@ -3675,6 +3675,10 @@ DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script
 - 15:22 colhido PAR-PELO-TURNO volta_p37/r.rc (15:17 rc=1): vermelha, 45 falhas e 66 erros, 106 testes; 104 nao estavam na volta da p35. Regressao da propria obra que o recorte nao cobria. 61 caem por folgas_do_periodo ausente nos dubles; o resto mexe em minutos. Vai para a p38.
 - 15:24 AVAIS CRON-POUSA-1212-1525 e HE-12X36-1212-1525 recebidos: substituem inteiros o 1510 e o 1505. DESPACHO CRON-POUSA-1212-1525: conferencia -> Codex. DESPACHO HE-12X36-1212-1525: conferencia -> Codex. Nada se executa antes do verde.
 - 15:26 AVAL HE-12X36-1212-1530 substitui o 1505 e o 1525; a conferencia do 1525 foi encerrada sem laudo. DESPACHO HE-12X36-1212-1530: conferencia -> Codex (logs/avais/HE-12X36-1212-1530/r.rc). CRON-POUSA-1212-1525 repetido: ja recebido 15:24, em conferencia.
+- 17:51 colhido CRON-NAO-CABE-SOMBRA-87-MIN integral_c25/r.rc (17:51 rc=0): os 3 selos inteiros verdes (b3_solta_sozinho, censo_antes_da_vaga, codex_n_vagas) sobre 36d7600a7; o pouso_c26 armado segue sozinho
+- 17:50 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO cura_c91b_leitura/r.rc (17:47 rc=0): carimbar sem emitir e regra; o defeito da c90 e recusar o legado pelo relogio. Cura: legado sem pedido entra pela chave do fato sob trava (DECIDIDO PELA LEI L-001/L-081/O-OUTBOX | contestavel); 16 IDs sem sucessora em quatro dias. PUXADA FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO -> Codex construtor c91. DESPACHO FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO: c91 -> Codex
+- 17:48 colhido LIMPEZA-3-ATO-1212-1745 r.rc (17:44 rc=0): conferencia do aval sem divergencia, bloqueia 0; piso de 10 copias e 1,00 GiB vale; branch so com prova propria (decisao tecnica: todas as branches ficam). 5 copias com commit que so o reflog alcanca ficam.
+- 17:48 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 verif_c32/r.rc (17:46 rc=0): bloqueia 2 (eram 4, nao e LACO): HPD personalizado com chave inteira escapa do piso em eh_dia_trabalho (models.py:890); fecho do rito. PUXADA INTERVALO-ABAIXO-DO-MINIMO-1112-0912 -> Codex construtor c33. DESPACHO INTERVALO-ABAIXO-DO-MINIMO-1112-0912: c33 -> Codex
 - 17:44 colhido PAR-PELO-TURNO sonda_dias_he/r.rc (17:44 rc=0): HE 12x36 por dia, funcao real na sombra, 113 dias com 2+ pares nas comps 8 a 12, 8 mudam pela regra pura. Comp 8 (col278 24/07 +13,5 min; col442 19/08 +69,6) e comp 10 (col599 16/10 +13,4; col788 30/09 +57,4; col992 16/10 +421,5) ficam na regra antiga pelo horizonte 2026-11. Comp 9 guardada, gravado intocado, vai a Pauta DP: col570 22/08 +710,5 min, col820 03/09 +151,4, col876 13/09 +220,4 = 18,04 h. Comps 11 e 12: 0 dia muda. Lista logs/PAR-PELO-TURNO/sonda_dias_he/dias_que_mudam.txt
 - 17:43 aval LIMPEZA-3-ATO-1212-1745 registrado: ato unico, c6 arquivada. DESPACHO LIMPEZA-3-ATO-1212-1745: conferencia do aval e censo do fecho por obra -> Codex | prova no host -> script de leitura. Prova no host (logs/LIMPEZA-3-DISCO-1212-1318/ato/prova_1.txt): 77 de 77 com identidade, SHA, branch e limpeza iguais ao seco e sem uso; 38 com o HEAD contido na main. Nada apagado.
 - 17:43 login do Codex voltou 17:39; SAIDA construtor_c32, FOLHA cura_c91b_leitura e INTERVALO verif_c32 relancados.
@@ -8481,6 +8485,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 17:49:57 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0c1a6d73b2 (362 car., na trilha privada)
 
 **12/12 17:38:48 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4f20a33f26 (1020 car., na trilha privada)
 
