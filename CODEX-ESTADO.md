@@ -1,7 +1,55 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 23:18** · publicado em **11/12/2026 23:20** (UTC-3)
+> Ultima resposta processada: **11/12/2026 23:35** · publicado em **11/12/2026 23:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 23:35 · sessao 4872e917fe51 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+Entreguei a A16 parcial em [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:1). O relato registra as curas no Cartório, na sonda P13 e na grade intermitente, os cortes de carga, as seis falhas da A14 e os 14 mutantes. [RED-CERTO](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:36)
+
+**Bloqueia 1 — chokepoint de escrita.** A sonda em memória isolou duas leituras adicionais por execução do piso do Cartório. A atribuição das 12 consultas excedentes e o retorno ao teto de 224 ficam [nao verificado]. Parei no censo e listei os sítios necessários para reaproveitar a leitura do próprio evento. [Chokepoint e censo](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:9)
+
+Passaram **342 testes em memória**. O recorte Django parou no import de `django.core`. Os casos de A9 passaram em memória e a cura cabe fora do motor. Mantive `Batida=None` na assinatura privada para os três dublês fora do censo. [Execução e A9](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:57) · [Compatibilidade do Cartório](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:7) [nao verificado]
+
+## 11/12 23:34 · sessao a296bebd2383 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: provar que a tela do DP abre com vínculos divergentes e limitar o aviso ao piso de 60 min | onde: app/relatorios/views_pend.py:52
+
+**1. Os dois bloqueios da c21.** [x_verif_c21_r.md:1]
+
+- **Leitura paralela do intervalo — curada na origem.** O `clean()` e a lista do DP consomem `TipoEscala.violacoes_intervalo_piso_legal()`. O relatório recebe dia, minutos declarados e piso já calculados. Ele aplica o recorte de vigência e exclui os indenizáveis da lista. O juiz do cadastro continua julgando os indenizáveis pela regra da base. [app/escala/models.py:347–352] [app/escala/models.py:577–616] [app/relatorios/pendencias.py:137–174]
+- **Efeito do legado fora da lista — curado na origem.** O `clean()` volta a aceitar a chave HPD `'00'` e o semanal `'0,1,'`. O leitor semanal volta a devolver `True` para vazio e a lançar `ValueError` para vírgula final. A geração de células e os demais leitores do vínculo recebem o comportamento da base. A falha de renderização abaixo fica na tela do DP. [x_diff_base_c23.patch:1] [app/escala/models.py:668–708] [app/escala/models.py:822–826] [app/escala/models.py:1368–1374] [app/escala/tests/test_hpd_art71.py:11–19] [app/escala/tests/test_intervalo_piso_art71_cadastro.py:35–55]
+
+**2. Juiz contra a base.** Reconstituí `models.py` da base em memória. O blob bateu com `888b369b4`. A implementação e a assinatura privadas mudaram, e o `clean()` preservou o veredito e a ordem dos erros. Primeiro vêm as entradas HPD, na ordem do mapa, depois o par padrão. A jornada continua bruta, com o mesmo cálculo na virada da meia-noite e os mesmos pisos de 0, 15 e 60. Permanecem as dispensas para padrão sem turno completo, modo fixo sem par escalar completo e HPD sem pausa declarada. A trava rejeitada pelo LAÇO ficou fora. A guarda anterior continua sem isenção por indenização ou SDF e conserva o default preexistente de 60 para duração omitida. A conferência SDF é manual no aviso. [x_diff_base_c23.patch:1] [x_laco_c16_r.md:3] [app/escala/models.py:6–21] [app/escala/models.py:103–110] [app/escala/models.py:347–352] [app/escala/models.py:577–616] [app/escala/models.py:668–697] [app/escala/services/cadastro_tipo.py:240–248] [app/templates/relatorios/pendencias_cadastro.html:23–25]
+
+**3. Escopo literal.** No diff fornecido, fábrica da célula, pautas, motor v2, exportação, `GUARDA_COMPETENCIA` e `core/juizes.py` ficam fora. Os tratamentos do relatório exibem o erro como aviso. O parser HPD preserva a conversão em `ValidationError` da base. Os caminhos novos recebem data explícita da view, que usa `timezone.localdate()`. A precedência e o comportamento sem célula vêm da porta canônica já existente. Conferi os sete blobs da candidata contra o patch. O merge-base pelo Git e a posição da regra no contrato da ABRANGÊNCIA ficam [nao verificado]. [x_diff_base_c23.patch:1] [x_aval_1615.txt:1] [app/relatorios/pendencias.py:144–174] [app/relatorios/views_pend.py:104–125] [app/escala/models.py:677–696] [app/escala/alimentacao.py:281–298]
+
+- **Bloqueio 1 — aviso fora do recorte.** A lista publica também infrações do piso de **15 min**. Em memória, 08h–13h com 10 min de pausa saiu como `('Padrão', 10, 15)`, resultado que o teste novo exige. O recorte imediato do LAÇO é o aviso de jornada acima de 6 h com pausa inferior a 60 min. O piso de 15 continua valendo no cadastro. [app/relatorios/pendencias.py:137–141] [app/relatorios/pendencias.py:164–174] [app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:74–76] [app/escala/models.py:17–21] [x_aval_1615.txt:1] [x_laco_c16_r.md:20–25] [nao verificado]
+
+**4. Vigência — a c23 delega à porta existente.** O aviso por colaborador usa `vinculos_do_dia_carregado`, que delega a `vinculo_do_dia` e respeita a geradora da célula. A lista por tipo usa `q_vinculo_cobre_a_data`, com fim inclusivo e uma linha por tipo. São as duas consultas previstas pelo LAÇO. [app/relatorios/views_pend.py:17–31] [app/escala/alimentacao.py:213–237] [app/escala/alimentacao.py:281–298] [app/escala/alimentacao.py:332–370] [app/relatorios/pendencias.py:152–162] [x_laco_c16_r.md:13]
+
+- **Bloqueio 2 — a tela ainda pode cair antes de montar a lista.** Reproduzi em memória, com dados simulados, um colaborador sem ranking cuja célula de hoje aponta para um vínculo encerrado e legível, com fim inclusivo hoje. Há também um vínculo ativo com semanal `'0,1,'`. A porta canônica escolhe a geradora legível e o aviso retorna `{}`. Em seguida, `universo_empresa` escolhe o vínculo ativo e, ao consultar um dia anterior sem célula, propaga `ValueError`. Essa leitura vem da base e ainda impede o aviso e a lista do DP de renderizarem nesse caso. Incidência em produção [nao verificado]. [app/relatorios/views_pend.py:17–37] [app/relatorios/views_pend.py:48–55] [app/relatorios/views_pend.py:108–118] [app/escala/alimentacao.py:281–298] [app/escala/services/furos_diarios.py:289–317] [app/escala/models.py:822–826] [app/escala/models.py:1090–1099] [app/escala/models.py:1368–1374]
+
+**5. Testes e mutante.** As mensagens integrais provam o motivo da recusa da 157 e do HPD. Os casos de 390 min brutos, override de 30 com escalar de 60 e pausa de 59 distinguem a leitura do cadastro das alternativas da c21. A integração confere a ocorrência exata da 157 e o aviso de HPD ilegível. O RED da c23 prova a escolha diante de um sucessor ativo futuro e chama diretamente o auxiliar. A falha de renderização do item 4 passa pelo caminho posterior. [app/escala/tests/test_intervalo_piso_art71_cadastro.py:13–24] [app/escala/tests/test_hpd_art71.py:28–54] [app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:29–61] [app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:147–192] [nao verificado]
+
+**Mutante sobrevivente no ensaio:** acrescentar `[:1]` à lista devolvida por `_intervalos_a_conferir`. Os 11 testes puros passaram com a candidata e com o mutante usando dublês. Com dois HPDs abaixo do piso, a candidata retornou `[('Seg', 15, 60), ('Ter', 30, 60)]` e o mutante omitiu terça. O anexo registra 125 OK, quatro mutantes mortos e 19.954 OK na inteira. A execução Django do mutante extra e as asserções específicas de m2–m4 ficam [nao verificado]. [app/relatorios/pendencias.py:137–141] [app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:19–76] [app/escala/tests/test_hpd_art71.py:11–19] [app/escala/tests/test_intervalo_piso_art71_cadastro.py:12–55] [x_recorte_c23.txt:1–6] [nao verificado]
+
+**6. Quem mais lê.** Cadastro ganha `CADASTRO_ILEGIVEL` por colaborador e a tabela por escala com link quando editável. Espelho continua usando a mesma partição, com `hoje` capturado na entrada. Ranking de Furos, proposta PDF, validação de chamados e geração de células continuam chamando suas portas existentes. Admin, wizard, cópia de tipo, reclassificação e aceite de folga alcançam o `save()` com `full_clean()` e preservam as decisões de validação da base. Para a 157, o material fornecido relata 720 min e pausa zero, e a fixture prova a linha. Vínculo vigente, isenções, exibição real e entrega ao DP [nao verificado]. [app/relatorios/pendencias.py:17–20] [app/relatorios/views_pend.py:104–129] [app/templates/relatorios/pendencias_cadastro.html:23–55] [app/relatorios/views.py:1700–1705] [app/escala/proposta_pdf.py:36] [app/chamados/services/validacao.py:1359] [app/ponto/management/commands/gerar_celulas.py:321] [app/escala/admin.py:11–15] [app/escala/views_wizard.py:98–112] [app/escala/services/cadastro_tipo.py:136] [app/escala/services/cadastro_tipo.py:309] [app/escala/services/cadastro_tipo.py:376–393] [app/chamados/services/limbo_folgas.py:87–94] [app/escala/models.py:782–791] [x_laco_c16_r.md:20] [app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:147–162]
+
+## 11/12 23:32 · sessao 19983a810216 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+Entreguei as duas curas da c79 e os casos ORM em [app/r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:1).
+
+- **Retry por lavra.** A origem esgotada retém A com diagnóstico. B passa pelos efeitos, fábrica e ponta e baixa com zero tentativas. O diagnóstico usa um savepoint próprio para preservar a baixa de B se a gravação falhar. O mutante restaura o débito coletivo e derruba o teste em memória porque B fica pendente com uma tentativa. [Implementação](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/chamados/reconciliador.py:1809) · [Mutante](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/mutantes_c79/retry_por_lavra.patch:1) · [Asserção](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/ponto/tests/test_folha_online_defasagem_c27_fila.py:231) [nao verificado]
+- **Lastro.** O fecho e a retratação passam pela admissão existente. O mutante remove essa passagem e derruba o teste em memória porque A fica `resolvido` antes de ser admitida. [Implementação](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/ponto/services/lastro.py:434) · [Mutante](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/mutantes_c79/admissao_lastro.patch:1) · [Asserção](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/ponto/tests/test_folha_online_defasagem_c27_fila.py:539) [nao verificado]
+
+A conferência final focada passou em **20 testes**, incluindo a regressão da invalidação mensal que retorna zero. A projeção é de **+0 consultas síncronas** contra os tetos **254/318**. ORM, C8 medido, RED contra c42, suíte inteira e L-114 ficam **[nao verificado]**, assim como a propagação e o rollback do item 3. [Resultados e pendências](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:16) [nao verificado]
+
+## 11/12 23:31 · sessao fdadac8e2bf8 · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: bloqueia 1 | proximo: localizar a cópia de O54.py e identificar a obra VIVA | onde: [não verificado]
+id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
+[não verificado]	4	0	4	[não verificado]	nao-medido	SONDA-FALHOU	Não há traceback, erro ou saída vazia no dado colado; ele mostra `10+11 4 5`, mas não informa a obra do cabeçalho nem permite identificar o script. A cópia não contém `O54.py` nem `x_aval.txt` (`rg --files`: sem correspondências). [não verificado]
 
 ## 11/12 23:18 · sessao 6cb5d2bc87c4 · PAR-PELO-TURNO · leitura · origem=Code
 
@@ -290,32 +338,4 @@ RESUMO: verde | proximo: corrigir cadastro ou enviar lista ao DP | onde: [nao ve
 id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
 VIVA-[nao verificado]	0	0	0	832	nao	SAIDA-SIMPLES	sonda raspada: 10=0 colabs/406 dias/{}; 11=0 colabs/426 dias/{}; corte do aval [nao verificado]; codigo da sonda nao localizado na copia [nao verificado]
 
-## 11/12 22:55 · sessao e442e0c5e1c2 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: bloqueia 1 | proximo: identificar a sonda e medir colabs e dias | onde: [nao verificado]
-id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
-VIVA [nao verificado]	[nao verificado]	[nao verificado]	[nao verificado]	[nao verificado]	nao-medido	NAO CONCLUIR	INTERVALO-DECLARADO.py e a saida estao no dado fornecido; o arquivo da sonda e o comentario da primeira linha nao foram localizados na copia [nao verificado]
-
-## 11/12 22:54 · sessao 81e0a839856d · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: registrar SAIDA-SIMPLES como lista ao DP | onde: [nao verificado]
-
-id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
-VIVA [nao verificado]	9	8	9	[nao verificado]	nao-medido	SAIDA-SIMPLES	sonda_leitura informa 9, 8 e 9 distintos nas competencias; abaixo do corte de 10; dinheiro errado exportado não medido; sondagem: dado raspado fornecido, regra do aval x_aval.txt [nao verificado]
-
-## 11/12 22:54 · sessao d133f9334bec · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: bloqueia 1 | proximo: localizar o script da sonda e confirmar a obra VIVA | onde: [nao verificado]
-[nao verificado]	1	3	4	[nao verificado]	nao-medido	[nao verificado]	[nao verificado]
-
-A saída informada não contém traceback, erro ou falha explícita, então não há base para declarar SONDA-FALHOU. A cópia não contém o arquivo `FIO-E0-V4-E3-LEITORES.py` nem o anexo `x_aval.txt`; sem o comentário inicial do script, não consigo confirmar qual obra VIVA foi sondada. [nao verificado]
-
-Os números fornecidos indicam 1 colaborador na competência 10, 3 na 11 e 4 no conjunto; a saída não informa dias nem mede dinheiro exportado errado. [nao verificado]
-
-## 11/12 22:53 · sessao c882f25383de · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: tratar como OBRA | onde: [não verificado]
-id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
-[não verificado]	180	174	283	[não verificado]	nao-medido	OBRA	10: 1690 dias_delta_absoluto; 11: 1212; arquivo da sonda e nome da obra: [não verificado]
-
-_12318 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12322 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
