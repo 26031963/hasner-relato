@@ -1,7 +1,185 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 04:59** · publicado em **12/12/2026 04:59** (UTC-3)
+> Ultima resposta processada: **12/12/2026 05:04** · publicado em **12/12/2026 05:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 05:04 · sessao 9f77ce117b2c · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: achado 14 | proximo: devolver as divergencias ao chat antes da proxima volta do construtor | onde: x_avais.txt:4
+
+# CONFERE-NOITE-1112-0020 — INTERVALO-PRE-ASSINALADO-CONTRATO
+
+**Resultado — 14 DIVERGENCIAS**, entre conflitos de regra, ambiguidades contratuais e diferenças perante o código da cópia. Os itens 1–14 abaixo são a contagem, sem duplicar achados comuns aos três avais. `x_avais.txt:1–8`
+
+## 1. Vigência dos avais
+
+| Aval | Classificação | Conferência |
+|---|---|---|
+| L031-ALINHA-1012-2335 | CONFERE — substituído | Substitui integralmente o 2310 e foi integralmente substituído pelo 0015. `x_avais.txt:1,3` |
+| COMBOIO-ESCOPO-1112-0015 | CONFERE — vigente | Declara expressamente a substituição do 2335 e conserva as quatro invariantes do 2130. `x_avais.txt:3–6` |
+| COMBOIO-PELA-REGRA-1012-2130 | CONFERE — vigente | Substitui os itens indicados dos blocos 2110/2120. O 0015 mantém sua vigência. `x_avais.txt:3,8` |
+
+O BACKLOG fornecido ainda registra o 2335 e o lançamento do construtor c45. A substituição pelo 0015 está expressa no próprio aval. `x_backlog_linha.txt:1` · `x_avais.txt:3`
+
+## 2. DIVERGENCIAS
+
+### 1. Invariante 2130(c) × L-031 complemento
+
+- **Aval** — “indenizacao SO pela flag intervalo_indenizavel”. `x_avais.txt:8`
+- **Lei viva** — “qualquer que seja `TipoEscala.intervalo_indenizavel`; a flag decide so o intervalo NAO BATIDO”. `x_leis_vivo.md:80`
+- **Outro aval vigente** — o 0015(a) determina indenização do suprimido na pausa batida a menor. `x_avais.txt:4`
+
+A exclusividade da flag escrita no 2130(c) alcança literalmente um caso que o complemento exclui. Com cadastro 60, batido 59 e flag `False`, o complemento manda indenizar **1 minuto**. `x_leis_vivo.md:80` · `x_avais.txt:6,8`
+
+### 2. Não batido com flag True × contrato V2
+
+- **Aval 0015(b)** — “True indeniza o suprimido”. `x_avais.txt:4`
+- **BACKLOG vivo** — “escala com intervalo cadastrado + dia sem batida de intervalo = deduz o cadastrado, intra 0, sem cobranca”. `x_backlog_linha.txt:1`
+- **Dossiê** — B1 de 07:00–19:00 com pausa cadastrada de 60 resulta em 660 trabalhados e intra zero, sem distinção de flag. `x_logs_INTERVALO-PRE-ASSINALADO-CONTRATO_DOSSIE-2611_r.md:49,58`
+
+O 0015 substitui nominalmente o 2335. A substituição integral do contrato V2 pelo 0015 está [nao verificado]. `x_avais.txt:3–4`
+
+### 3. Pergunta de intervalo × ausência de cobrança e corte do miolo
+
+- **Aval 0015(b)** — `False` sem indenização e batida faltante vira pergunta. `x_avais.txt:4`
+- **Contrato** — “sem cobranca”. `x_backlog_linha.txt:1`
+- **Corte LEI-DO-MIOLO-CEDE-A-LAMPADA** — “sem resposta ou recusada, segue a politica decidida (Art. 71 par. 4, indeniza)” e “a pausa deslizante (intervalo_livre) segue sem pergunta”. `app/docs/CORTES.md:424`
+- **L-031 viva** — `False` sem indenização e batida faltante vira pergunta. `x_leis_vivo.md:79`
+
+Ficam incompatíveis ou sem delimitação expressa a cobrança do B1, a pergunta na modalidade livre e o efeito da resposta recusada com flag `False`. O registro diz que as quatro perguntas do dossiê foram respondidas, mas o teor integral dessas respostas está [nao verificado]. `app/docs/RELATO.md:4433` · `app/docs/PROMPTS.md:3026`
+
+### 4. Leitura da flag × condição escrita da E3
+
+- **Avais** — o 2130(c) e o 0015(b) exigem que a flag decida a indenização do não batido. `x_avais.txt:4,8`
+- **Estado da L-031 viva** — “leitura da flag adiada ate virar cadastro com trilha”. `x_leis_vivo.md:79`
+- **Contrato** — “SEM cadastro novo na UI”. `x_backlog_linha.txt:1`
+- **Código** — a flag nasce com `default=False`; o motor declara que sua leitura só entra depois do cadastro declarado com trilha. O teste estrutural exige ausência dessa leitura. `app/escala/models.py:108` · `app/ponto/motor_calculo_v2.py:925–930` · `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:156–179`
+
+O aval de 03/12 já reafirma a decisão pela flag. A satisfação da condição de cadastro com trilha ou sua revogação expressa está [nao verificado]. `app/docs/PROMPTS.md:3419`
+
+### 5. Devido de 30/60 × cadastros e regimes existentes
+
+- **Avais 2335(a) e 0015(a)** — “devido = cadastro (30 ou 60)”. `x_avais.txt:1,4`
+- **L-031 complemento** — 30 por ajuste ou 60. `x_leis_vivo.md:80`
+- **Código** — o perfil pode prevalecer e, fora dele, aplica-se `max(self.intrajornada_cadastrada, piso_intervalo_art71(previsto))`. `app/ponto/motor_calculo_v2.py:2082–2084`
+- **Testes existentes** — exigem resultados de 75, 90, 45 e 160 minutos em configurações distintas. `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:56–65,110–113,131–135`
+
+O 0015 ainda transfere à INTERVALO o esperado `600/0/90`. O alcance dos valores diferentes de 30/60 fica ambíguo. `x_avais.txt:5`
+
+Há também diferença entre o ajuste de 30 e a validação cadastral de jornada superior a seis horas, que exige 60. A L-034 distingue regime empresarial e aplicação da convenção. `app/escala/models.py:17–20,593–601` · `x_leis_vivo.md:84` · `app/core/regua_cct.py:352–374`
+
+### 6. Pausa curta sem tolerância × código e dossiê
+
+- **Avais** — suprimido integral, sem tolerância, inclusive **60/59 → 1**. `x_avais.txt:1,4,6`
+- **Lei viva** — “SUPRIMIDO = DEVIDO - BATIDO, sem tolerancia”. `x_leis_vivo.md:80`
+- **Dossiê** — cinco minutos suprimidos mantêm intra zero pela tolerância de dez. `x_logs_INTERVALO-PRE-ASSINALADO-CONTRATO_DOSSIE-2611_r.md:62`
+- **Código** — `TOLERANCIA_INTRA_MIN = 10`, com supressão do pagamento nos três corpos. `app/ponto/motor_calculo_v2.py:66–69,3084–3085,3289–3290,3541–3542`
+- **Teste** — 59 minutos de intervalo exigem indenização zero. `app/ponto/tests/test_intra_tolerancia.py:34–37`
+
+O calculador também conserva o corte de dez minutos em dois caminhos. `app/ponto/calculador/periodo.py:328–331` · `app/ponto/calculador/regras.py:856–865`
+
+### 7. Piso do par interno curto × c44
+
+- **Aval 0015** — “S01:00/E01:02 segue 60, nao 58”. `x_avais.txt:4`
+- **Código da cópia** — piso de 15 minutos e teste que exige 60 indenizados para o par de dois minutos. `app/ponto/turnos.py:482,525–529` · `app/ponto/tests/test_bug100_intra_da_autoridade.py:81–99`
+- **Verificador c44** — registra mudança do esperado de 60 para 58 e, no vão de oito minutos, realizado de 720 para 712. `x_logs_INTERVALO-PRE-ASSINALADO-CONTRATO_construtor_c45_x_verif_c44_r.md:23`
+
+O mesmo laudo registra **52 indenizáveis** para pausa de oito minutos nas duas flags. O aval preserva o efeito financeiro do piso, enquanto o complemento determina subtrair a pausa batida reconhecida. A delimitação das duas categorias na c44 diverge do exemplo protegido. `x_logs_INTERVALO-PRE-ASSINALADO-CONTRATO_construtor_c45_x_verif_c44_r.md:5,23` · `x_leis_vivo.md:80`
+
+### 8. Pendência que barra export × L-033
+
+- **Aval 0015(d)** — pendência ou cadastro ausente vira “nao sei” e “a porta do export barra com a lista”. `x_avais.txt:4`
+- **L-033** — “FURO SO DE INTERVALO NAO TRAVA A FOLHA”, com pergunta aberta sem bloquear. `x_leis_vivo.md:83`
+- **Corte** — “furo_so_intervalo que bloqueia apto = 0”. `app/docs/CORTES.json:669`
+- **Código** — reconhece o furo exclusivo de pausa e possui a exceção `nao_retem_pela_pausa`. `app/folha/export.py:1274–1299`
+
+O termo “pendencia” do 0015 não delimita se inclui a pergunta de intervalo do próprio item (b). As consequências escritas para esse caso são diferentes. `x_avais.txt:4` · `x_leis_vivo.md:79,83`
+
+### 9. Cadastro ausente × controle sem cadastro e zero declarado
+
+- **Aval 0015(d)** — cadastro ausente vira “nao sei” e bloqueia o export. `x_avais.txt:4`
+- **Dossiê** — controle sem cadastro, jornada de 12 horas, duração zero, 720 trabalhados e 60 indenizados pelo piso. `x_logs_INTERVALO-PRE-ASSINALADO-CONTRATO_DOSSIE-2611_r.md:49,60`
+- **Cadastro** — “0 = declarado SEM pausa”, expressamente legítimo para jornada curta. `app/escala/services/cadastro_tipo.py:240–248`
+- **Juiz** — distingue `sem cadastro`, `sem intervalo declarado`, `dna sem modo de intervalo` e `dia sem pausa no dna`. `app/ponto/juiz_batida.py:151–152,177–180,410–419`
+
+O verificador c44 registra o caso 07:00–10:00 com zero declarado convertido em pendência. A distinção entre ausência, zero declarado e DNA histórico está incompleta no aval. `x_logs_INTERVALO-PRE-ASSINALADO-CONTRATO_construtor_c45_x_verif_c44_r.md:13,26`
+
+### 10. Permanência no mensal/TXT × mecanismo existente
+
+- **Aval 0015(d)** — “nunca tira o colab do mensal nem do TXT”, com bloqueio pela porta. `x_avais.txt:4`
+- **Código** — a porta é consultada antes da leitura dos mensais. A classificação e a montagem recebem os objetos devolvidos pelo recálculo. `app/folha/views.py:133–140,181–188,234–237`
+- **Classificação** — há exclusão individual por `cadastro_zero` e `furo_espelho`. `app/folha/export.py:1075–1089`
+- **Porta** — a soma de falhas existente não contém uma categoria explícita de pendência de intervalo. `app/folha/porta_export.py:723–727,798–800`
+- **c44** — relata que os dois `continue` retiram o mensal inteiro e permitem TXT de B sem A. `x_logs_INTERVALO-PRE-ASSINALADO-CONTRATO_construtor_c45_x_verif_c44_r.md:7–11`
+
+A referência `folha/views.py:182` confere como leitura dos mensais. O bloqueio com a lista descrito no aval não está nessa linha. `app/folha/views.py:181–188`
+
+### 11. Sem dia julgado × fallback civil
+
+- **2130(b)** — “nenhuma data civil como fallback (sem dia julgado = ‘nao sei’)”. `x_avais.txt:8`
+- **L-085** — a jornada pertence ao dia de início. `x_leis_vivo.md:119`
+- **Código avulso** — `return (_dia_t or _ent.date()), _dia_t`. `app/ponto/motor_calculo_v2.py:1052–1054`
+- **Código mensal** — `_dia_turno_juiz.get(entrada_local, entrada_local.date())`. `app/ponto/motor_calculo_v2.py:2660–2663`
+
+A cópia contém os dois retornos civis que a invariante exclui. O verificador c44 também aponta seleção civil herdada. `x_logs_INTERVALO-PRE-ASSINALADO-CONTRATO_construtor_c45_x_verif_c44_r.md:15`
+
+### 12. Escritor de C9 × estrutura disponível
+
+- **2130** — “PeriodoCalculo.c9 com um escritor”. `x_avais.txt:8`
+- **L-007** — “campo de estado tem 1 escritor canonico + tripwire”. `x_leis_vivo.md:65`
+- **Código** — a declaração de `PeriodoCalculo` da cópia não apresenta o campo `c9`. `app/ponto/motor_calculo_v2.py:207–279`
+- **c44** — informa ausência do campo na INTERVALO e atribuição única `periodo.c9 = par.c9` na PAR c35. `x_logs_INTERVALO-PRE-ASSINALADO-CONTRATO_construtor_c45_x_verif_c44_r.md:19`
+
+O resultado integrado com um escritor está [nao verificado]. O 0015 transfere as regras de intervalo, mas não nomeia expressamente o escritor integrado de C9. `x_avais.txt:4–5,8`
+
+### 13. Art. 58 §1º × tolerância efetiva
+
+- **2130(c)** — exige observância do art. 58 §1º. `x_avais.txt:8`
+- **Régua cadastrada** — 5 minutos por marcação e 10 por dia, ambos declarados sem efeito no cálculo. `app/core/regua_cct.py:45–46,72–76`
+- **Motor** — registra “Art.58 par.1 = 5/10”, mas usa constantes de conformidade 10/20. `app/ponto/motor_calculo_v2.py:52–61,2259–2261`
+- **Aval anterior da TOLERANCIA** — atribui essa troca à TOLERANCIA-SEM-LEITOR, depois do comboio, e proíbe tocar `TOLERANCIA_INTRA_MIN` naquela obra. `app/docs/PROMPTS.md:3635`
+
+Fica ambíguo se a exigência integral de 5/10 é condição de aprovação da INTERVALO antes do pouso da obra que responde por essa mudança. `x_avais.txt:5,8` [nao verificado]
+
+### 14. Critério de pronto × L-114 e alcance do DIFF
+
+- **2335** — pronto com DIFF sombra da competência 11, lista SDF e Opus. `x_avais.txt:1`
+- **0015** — pronto com verificador sem bloqueio, integração, DIFF da 11 por empresas 2/3/4, lista SDF e Opus final. `x_avais.txt:6`
+- **L-114** — bateria pela regra é “o unico criterio de PRONTO de obra de calculo, de contrato e de placar”; DIFF de frota “nunca e prova”. `x_leis_vivo.md:156`
+- **Registro da própria obra** — exige “RED pela regra, DIFF 10/11/12 na sombra, reversao SHA, opus final”. `app/docs/PROMPTS.md:3419`
+- **Regra de mão única** — suíte verde antes do pouso, revisão, Opus, mutante e censo. `CLAUDE.md:154–160` [nao verificado]
+
+A redação de pronto dos avais não explicita a bateria nem conserva expressamente o alcance 10/11/12 do registro anterior. O 0015 também exige lista SDF mesmo na hipótese em que o cadastro identificador não exista. `x_avais.txt:4,6`
+
+## 3. CONFERE — demais itens dos avais
+
+| Aval e item | Conferência literal |
+|---|---|
+| **2335(a)** — existência da L-031 complemento | CONFERE. `x_leis_vivo.md:80` contém “SUPRIMIDO = DEVIDO - BATIDO, sem tolerancia”. No commit, a linha 80 contém L-032. `x_avais.txt:1` · `app/docs/LEIS.md:79–81` |
+| **2335(b) e 0015(c)** — SDF | CONFERE. A lei viva determina “0 min de intrajornada indenizada para ela, batida ou nao”, identificação cadastral e adiamento sem cadastro. `x_avais.txt:1,4` · `x_leis_vivo.md:81` |
+| **2335** — gravação da lei SDF | CONFERE no índice vivo, imediatamente depois do complemento. `x_avais.txt:1` · `x_leis_vivo.md:80–82` |
+| **2335** — proibição de mexer no não batido | CONFERE a revogação integral. O 0015 identifica expressamente a proibição anterior como erro. `x_avais.txt:1,3–4` |
+| **0015(b)** — conteúdo da flag | CONFERE com a coluna LEI da L-031, inclusive pergunta e ausência de indenização com `False`. Permanecem os achados 2–4. `x_avais.txt:4` · `x_leis_vivo.md:79` |
+| **0015** — escritor exclusivo das regras de intervalo | CONFERE como divisão de escopo entre obras. O registro de juízes já separa a pergunta sobre períodos/intervalo da valoração do par. `x_avais.txt:4–5` · `app/core/juizes.py:1219–1221` · `x_leis_vivo.md:60,65` |
+| **0015** — sobreposição da integração | CONFERE a referência ao item 10 do verificador c44, inclusive o exemplo 60/59. `x_avais.txt:6` · `x_logs_INTERVALO-PRE-ASSINALADO-CONTRATO_construtor_c45_x_verif_c44_r.md:34–41` |
+| **2335 e 0015** — reais e Domínio | CONFERE. O complemento atribui o valor em reais ao Domínio. O export lê a quantidade `horas_intra_indenizada`. `x_avais.txt:1,6` · `x_leis_vivo.md:80` · `app/folha/export.py:462` |
+| **2130** — autorização do motor | CONFERE. Há `!` explícito e limitado ao escopo das três obras. A emenda da L-126 retirou o motor dos proibidos do construtor. `x_avais.txt:8` · `CLAUDE.md:119` · `x_leis_vivo.md:149` |
+| **2130(a)** — nenhum juiz novo | CONFERE com L-002 e L-011. `x_avais.txt:8` · `x_leis_vivo.md:60,69` |
+| **2130(b)** — vedação de defaults externos | CONFERE com a célula soberana, a grade como fonte e o papel da ata. O 60 persistido por duração tem decisão expressa própria. `x_avais.txt:8` · `x_leis_vivo.md:71,75,121` · `app/docs/PROMPTS.md:3651` |
+| **2130(c)** — dedução da pausa pré-assinalada | CONFERE com “o intervalo CADASTRADO sempre sai da jornada”. `x_avais.txt:8` · `x_leis_vivo.md:82` |
+| **2130(d)** — sombra e Opus | CONFERE como exigências de impacto e revisão de mão única. Permanece o achado 14 quanto ao pronto. `x_avais.txt:8` · `x_leis_vivo.md:149,156` · `CLAUDE.md:154–160` |
+| **2130** — GUARDA_COMPETENCIA | CONFERE. A cópia declara 09/2026 e registra a retirada da 10. A lei viva limita DINHEIRO 2 à competência guardada. `x_avais.txt:8` · `app/ponto/services/fechamento.py:39–51` · `x_leis_vivo.md:158` |
+| **2130** — ordem da TOLERANCIA | CONFERE com o registro que posiciona a obra depois do comboio PAR+INTERVALO. `x_avais.txt:8` · `app/docs/PROMPTS.md:3635` |
+
+## 4. Limites da conferência
+
+- **SDF** — a cópia lê dias fixos de trabalho e cita SDF como exemplo. A existência de cadastro próprio que identifique a parcela fixa da cláusula 25 está [nao verificado]. `app/ponto/motor_calculo_v2.py:2584–2592` · `x_leis_vivo.md:81`
+- **CCT PR000251/2026 e CLT** — conferência restrita às transcrições fornecidas e ao código. O texto original integral das disposições está [nao verificado]. `x_leis_vivo.md:79–82`
+- **AUDITA-252, lista SDF, DIFF integrado, homologação, suíte e Opus final** — [nao verificado]. `x_avais.txt:4,6` · `x_logs_INTERVALO-PRE-ASSINALADO-CONTRATO_construtor_c45_x_verif_c44_r.md:43` [nao verificado]
+- **Cortes específicos adicionais, brief integral, contraprova do verif_c35 e árvore integrada da c45** — [nao verificado].
+- **Identidade Git independente do hash informado** — [nao verificado]. A conferência considera o código disponibilizado na cópia e distingue os resultados atribuídos à c44 no anexo. `x_logs_INTERVALO-PRE-ASSINALADO-CONTRATO_construtor_c45_x_verif_c44_r.md:3`
+
+**Veredito — achado 14.** A substituição do 2335 elimina a proibição anterior sobre o não batido. Permanecem divergências entre os dois avais vigentes, o contrato V2, as leis vivas e o código conferido. `x_avais.txt:3–8` · `x_backlog_linha.txt:1` · `x_leis_vivo.md:79–84`
 
 ## 12/12 04:59 · sessao 39bdbfec9a34 · CANARIO-MODELO · leitura · origem=Code
 
@@ -1347,172 +1525,4 @@ A ancestralidade `a78af99f9 → 0cf69a849` está [nao verificado]. As cópias di
 
 O `merge-tree` sem conflito relatado no anexo usou `3a19d37ec`. O resultado de merge ou rebase contra `0cf69a849` está [nao verificado]. `x_laudo_v3.md:12`
 
-## 12/12 03:59 · sessao f47d247bd7fe · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: verde | bloqueia 0 | proximo: construtor Opus na fila normal, sobre o main com a porta do laudo | onde: bin/disjuntor.py:2583–2599
-
-# HOOK-STOP-9G-1012-1335 — conferência do item (5)
-
-**CONFERE.** O aval novo incorpora os dois pontos que motivaram a divergência anterior. Exige o censo antes da construção e determina partir do main com a porta do laudo. A leitura ainda sem teto é objeto da correção autorizada. `x_aval.txt:1`, `bin/disjuntor.py:463–471,885–913,2583–2599`
-
-**Base auditada:** cópia fornecida como `0cf69a849a0c799e84fa6b66188422678cc8a67e`. Confirmação independente do hash pelo Git, indisponível nesta cópia, [nao verificado].
-
-## 1. Censo dos leitores
-
-### (a) Transcripts de sessão Claude
-
-Encontrei **13 caminhos de leitura de conteúdo, em 11 pontos de abertura**. Dois usam cauda nominal de 4 MiB. Somente o B3 incremental persiste posição. Referências na tabela abaixo.
-
-| Leitor / função | Teto de leitura no main | Cursor persistente | Arquivo:linha |
-|---|---|---|---|
-| `agentes_sem_entrega` | Nenhum. `fh.read()` integral do principal em memória. | Não | `bin/disjuntor.py:487–503` |
-| `medir_b1` | Nenhum. `fh.read()` integral do agente, seguido de `splitlines()`. | Não. Guarda resultado e hora da medição. | `bin/disjuntor.py:534–570,585–606` |
-| B3 `_veredito_e_obra` → `_linhas` | Nenhum. Fluxo por linha, com saída antecipada se o agente sair da regra. | Não | `bin/disjuntor.py:463–471,709–721,1340–1348` |
-| B3 `_veredito_incremental` → `_b3_le_arquivo` | Nenhum sobre o restante. `for bl in fh`, sem limite por linha. | **Sim** | `bin/disjuntor.py:885–935,1348` |
-| Porta do laudo `_final_do_agente` → `_linhas` | Nenhum. Procura o primeiro `user`, podendo chegar ao EOF. | Não | `bin/disjuntor.py:463–471,2583–2599,2649–2653` |
-| `ultima_fala` | Cauda nominal de 4 MiB por `seek`, depois `read()` até EOF. | Não | `bin/disjuntor.py:2729–2744` |
-| `_cache_do_dia` | Nenhum. Varre principais e subagentes selecionados pelo `mtime`. Filtra o dia durante a leitura. | Não | `bin/disjuntor.py:3814–3845` |
-| `_agentes_24h` | Nenhum. Procura o primeiro `api-request`, podendo chegar ao EOF. | Não | `bin/disjuntor.py:4105–4124` |
-| `medir_contexto` | Cauda nominal de 4 MiB por `seek`, depois `read()` até EOF. | Não | `bin/orcamento_contexto.py:64–65,114–125` |
-| `inicio_do_transcript` | Nenhum. Procura o primeiro `timestamp` válido no fluxo. | Não | `bin/orcamento_contexto.py:161–174` |
-| `piso_do_ciclo` → `_ler_transcript` | Nenhum. Materializa todos os registros válidos numa lista. | Não | `bin/orcamento_contexto.py:265–275,303–317` |
-| `semear_pisos` → `_ler_transcript` | Nenhum por arquivo. Seleção por data, seguida de leitura integral em lista. | Não | `bin/orcamento_contexto.py:265–275,320–340,431–434` |
-| `gerar_sessao.acoes` | Nenhum. Fluxo integral do transcript mais novo. A janela de horas filtra depois da leitura. | Não | `bin/gerar_sessao.py:33–35,45–76,79–99` |
-
-**O teto de 4 MiB existente é nominal.** Nos dois leitores, o tamanho observado determina o início da leitura. O `read()` sem argumento também pode receber bytes acrescentados depois dessa observação. `bin/disjuntor.py:2739–2742`, `bin/orcamento_contexto.py:119–124`
-
-**Os 1.024 bytes do B3 são guarda de identidade do prefixo.** O restante continua sem orçamento de leitura. `bin/disjuntor.py:731,872–882,894–905`
-
-**Chamadores e caminhos indiretos**
-
-| Caminho | Destino | Arquivo:linha |
-|---|---|---|
-| Stop, guarda do `/clear` e recados | `agentes_sem_entrega` | `bin/hook_stop_fila1.py:1197–1207,1637–1642` |
-| Stop, orçamento | Piso, contexto, início e ausência | `bin/hook_stop_fila1.py:1341–1352,1372`, `bin/orcamento_contexto.py:95–104,346–359` |
-| Stop, disjuntor | B3 e B4 | `bin/hook_stop_fila1.py:1610–1637,1765–1770` |
-| PreToolUse | Porta do laudo, B1, B3, modelo, B4 e orçamento | `bin/disjuntor.py:3678–3695,3703–3737,3754–3763,3791–3792` |
-| Modelo da sessão e escada B4 | `ultima_fala` | `bin/disjuntor.py:2771–2788,2811–2813,3414–3419` |
-| ESTADO | Cache diário e agentes das últimas 24 horas | `bin/disjuntor.py:3922–3926` |
-| RELATO, timer de cinco minutos | `gerar_sessao.py` | `bin/relato.sh:57`, `bin/hasner-relato.timer:6` |
-
-Não identifiquei leitor adicional de conteúdo de transcript Claude em `app/` na varredura da cópia [nao verificado quanto a caminhos construídos externamente].
-
-**Somente metadados.** `_transcript` do alarme consulta `mtime`. `_prova_arquivo` do hook acompanha atividade por dispositivo, inode e `mtime`. `_meta` abre o arquivo lateral `.meta.json`. Esses sítios não consomem o conteúdo do transcript. `bin/alarme_sessao_ociosa.py:48–63`, `bin/hook_stop_fila1.py:711–720,760–761`, `bin/disjuntor.py:474–484`
-
-**Selos e fixtures.** Há leituras integrais próprias nos testes, sem teto nem cursor. Devem ficar identificadas no censo para evitar confundi-las com leitores operacionais. [nao verificado]
-
-| Selo | Arquivo:linha |
-|---|---|
-| Modelo do agente | `bin/tests/test_agente_no_modelo.sh:56–61` |
-| Disjuntor | `bin/tests/test_disjuntor.sh:87–94,190–195,201–209` |
-| Orçamento | `bin/tests/test_orcamento_contexto.sh:56–62,83–88,537–543,608–618,690–693` |
-| Incrementalidade B3 | `bin/tests/test_b3_solta_sozinho.sh:1411–1417,1454–1465,1584–1589` |
-| Mutante que introduz leitura própria | `bin/tests/test_orcamento_contexto.sh:877` |
-
-### (b) JSONL de sessão Codex — somente inventário
-
-| Leitor | Arquivo:linha |
-|---|---|
-| `ler_semanal` | `bin/codex_limite_estado.py:99–124` |
-| `leituras_semanais` | `bin/codex_limite_estado.py:131–160` |
-| `tokens_por_papel` | `bin/codex_limite_estado.py:185–213` |
-| `respostas` | `bin/gerar_codex_estado.py:77–104,162–165` |
-| `medir_codex_sessions`, somente metadados | `bin/retencao_disco.py:343–354` |
-
-### (c) Logs operacionais JSONL — somente inventário
-
-| Registro / leitor | Arquivo:linha |
-|---|---|
-| CPU de produção, `--contador` | `bin/cpu_prod.sh:19,49–57` |
-| Esperas de sombra, `esperas_longas_hoje` | `bin/sombra_trava.sh:17,42–57` |
-| Duração dos crons, `main` | `bin/crons_duracao.py:26,54–73` |
-| Placar dos crons, `medidos` | `app/core/management/commands/pipeline_placar.py:54–70` |
-| Crons quebrados, `crons_quebrados` | `app/core/services/crons_quebrados.py:20–35` |
-| Eventos da esteira, `ler` | `bin/placar_code.sh:518`, `app/config/esteira.py:22–36` |
-| Eventos da esteira, `_ultima_atividade` | `app/core/esteira_vigia.py:44,108–114,708–716` |
-| Histórico do vigia | `bin/placar_code.sh:534` |
-| Lotes, `_lotes` | `app/core/integrador_lote.py:31,223–239` |
-| Reversão de férias, `_ler_registro` | `app/ferias/management/commands/realinhar_concedidos_ferias.py:44–60,118–125` |
-| Reversão de ponto, `handle` | `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:220–222` |
-| Eventos do wrapper Codex, identificação e erros | `bin/codex_pergunta.sh:995–1005,1144–1150,1169` |
-| Prova do wrapper Codex | `bin/tests/prova_codex_pergunta_real.sh:214–230` |
-| Selos de registros de férias e ponto | `app/ferias/test_hj090_um_juiz.py:185–186`, `app/ponto/tests/test_hj091_ferias_derivadas.py:769–773` |
-
-O alcance sobre (b) e (c) fica para Ronald decidir. O item (5) pede o censo dos leitores de transcript. `x_aval.txt:1`
-
-## 2. Cursor e porta do laudo
-
-| Componente | Main auditado | Evidência |
-|---|---|---|
-| `_cursor_le` | Ausente. Atribuído à WT anterior. | `x_confere_v4_x_laudo_v3.md:3–5`, `bin/disjuntor.py:885–935` |
-| `_cursor_guarda` | Ausente. Atribuído à WT anterior. | `x_confere_v4_x_laudo_v3.md:3`, `bin/disjuntor.py:916–935` |
-| `_cursor_cod` | Ausente. Atribuído à WT anterior. | `x_confere_v4_x_laudo_v3.md:4`, `bin/disjuntor.py:822–826` |
-| Cursor próprio do B3 | **Presente** | `bin/disjuntor.py:724–733,857–935` |
-| `_final_do_agente` | **Presente**, usa `_linhas` e `_b3_passo` | `bin/disjuntor.py:2583–2599` |
-
-A existência das três funções genéricas em `a78af99f9` consta nos anexos. Inspeção independente daquela WT [nao verificado].
-
-O B3 do main já valida dispositivo, inode, redução de tamanho, posição, fronteira de linha, guarda e resumo. A retomada inválida recomeça do zero. A entrada nova substitui a anterior, inclusive quando a posição diminuiu. `bin/disjuntor.py:857–882,890–891,906–919`
-
-A pré-varredura usa uma cópia descartável. A persistência ocorre na transação sob trava. `bin/disjuntor.py:1741–1755,1910–1912`
-
-**Obrigação da porta do laudo:** preservar o primeiro `user`, a identificação do verificador final e a igualdade da obra. Transcript ilegível, ausente ou sem prova suficiente continua negando. `bin/disjuntor.py:748–761,2583–2599,2649–2653`, `bin/tests/test_verificador_grava_so_laudo.sh:99–111`
-
-## 3. Identidade do código
-
-**Existe uma regra de identidade do código para retomada de transcript no main.** `bin/disjuntor.py:822–826,923–935`
-
-| Mecanismo | Finalidade | Arquivo:linha |
-|---|---|---|
-| `_b3_codigo` | SHA-256 do `disjuntor.py` inteiro, reduzido a 16 hexadecimais, memoizado no processo | `bin/disjuntor.py:733,822–826` |
-| `_b3_leitura_da_sessao` | Invalida os resumos quando o código muda | `bin/disjuntor.py:929–935` |
-| `_b3_cauda`, `_b3_sela` | Integridade do prefixo e da entrada persistida | `bin/disjuntor.py:811–819,857–882` |
-| `mtime` | Seleção temporal dos arquivos e prova de atividade | `bin/disjuntor.py:3822,4111`, `bin/gerar_sessao.py:35`, `bin/orcamento_contexto.py:329`, `bin/hook_stop_fila1.py:711–720` |
-
-A segunda regra, baseada no bytecode das funções, pertence à implementação anterior descrita pelo laudo. `x_confere_v4_x_laudo_v3.md:4`
-
-**Unificar não exige juiz novo.** Cabe reaproveitar a regra de SHA do arquivo e abranger os módulos que interpretarem cada resumo persistido, inclusive o orçamento quando aplicável. O julgamento B3 permanece em `_b3_passo`. `bin/disjuntor.py:748–785,822–826`, `bin/orcamento_contexto.py:278–315`, `app/docs/PROMPTS.md:3604`
-
-Já existem duas declarações equivalentes de teto de 4 MiB, `_CAUDA_FALA` e `_CAUDA_BYTES`. Há base para consolidar o teto sem introduzir constante nova. `bin/disjuntor.py:2729`, `bin/orcamento_contexto.py:64–65`, `x_aval.txt:1`
-
-## 4. Contenção
-
-**Não precisa tocar na contenção.** A correção cabe nos leitores e em seus consumidores. `bin/disjuntor.py:487–494,542–543,885–913`, `bin/orcamento_contexto.py:265–275`
-
-- O registro do V3 declara `prlimit` de 4 GiB nos Stops, `~/cerca_hook.sh` no PreToolUse e proíbe mexer nas cercas. `app/docs/PROMPTS.md:3663`
-- A configuração versionada desta cópia chama diretamente os dois scripts Python. `.claude/settings.json:9,68`
-- Conteúdo atual de `~/.claude/settings.json`, `~/cerca_hook.sh` e configuração efetivamente carregada em produção [nao verificado].
-
-Preservar todas as cercas antes do pouso. `app/docs/PROMPTS.md:3663`
-
-## 5. O vivo contradiz o aval?
-
-**Não encontrei contradição com o item (5).** `x_aval.txt:1`
-
-| Ponto anterior | Conferência atual |
-|---|---|
-| Divergência 2 — censo incompleto e cursor sem teto efetivo | O novo aval exige o censo prévio. A implementação genérica reprovada pertence à WT anterior. O main ainda precisa da correção. `x_aval.txt:1`, `x_confere_v4_x_laudo_v3.md:3–6`, `bin/disjuntor.py:885–913` |
-| Divergência 8 — integração da porta do laudo | A porta já está na base auditada e está incluída neste censo. `bin/disjuntor.py:2583–2599,2649–2653,3678–3680` |
-| Juiz único | Já existe `_b3_passo`, compartilhado pelo B3 e pela porta. `bin/disjuntor.py:741–761,2592–2596` |
-| Fila Opus | Confere com a cláusula PETREA. `bin/codex_pergunta.sh:293–302`, `CLAUDE.md:239–249` |
-
-O construtor deve preservar a retomada após truncamento, impedir leitura ilimitada de uma única linha, distinguir leitura parcial de leitura completa e impedir que um sentinela vire ID de agente. São riscos documentados na reprovação anterior. `x_confere_v4_x_laudo_v3.md:3–9`, `bin/hook_stop_fila1.py:1453–1456`
-
-## 6. Arquivos previstos para o construtor
-
-| Arquivo | Intervenção prevista |
-|---|---|
-| `bin/disjuntor.py` | Leitor comum, cursor B3, identidade, agentes, B1, porta do laudo, fala, cache e placar. `bin/disjuntor.py:463–503,534–570,709–935,2583–2599,2729–2744,3814–3845,4105–4124` |
-| `bin/orcamento_contexto.py` | Teto existente, contexto, início, piso e semeadura. `bin/orcamento_contexto.py:64–78,114–125,161–174,265–340` |
-| `bin/gerar_sessao.py` | Migrar `acoes` para o leitor comum. `bin/gerar_sessao.py:45–76` |
-| `bin/hook_stop_fila1.py` | Integrar o tratamento de leitura parcial quando necessário. `bin/hook_stop_fila1.py:1197–1207,1341–1349,1453–1456,1637–1642` |
-
-**Selos diretamente relacionados:** `bin/tests/test_disjuntor.sh:151–209`, `bin/tests/test_b3_solta_sozinho.sh:1391–1628,2039–2050`, `bin/tests/test_orcamento_contexto.sh:120–129,675–694`, `bin/tests/test_agente_no_modelo.sh:56–84`, `bin/tests/test_verificador_grava_so_laudo.sh:99–111`. A composição exata do futuro diff [nao verificado].
-
-**Motor `app/ponto/motor_calculo_v2.py`: zero linhas previstas.** O item (5) trata dos leitores dos hooks. Permanecem os proibidos relativos a juiz, constante, default e `GUARDA_COMPETENCIA`. `x_aval.txt:1`, `app/ponto/motor_calculo_v2.py:1–12`
-
-**Veredito final: CONFERE — item (5), bloqueia 0.** Censo concluído para construção sobre o main com a porta do laudo, pela fila normal de Opus. `x_aval.txt:1`, `bin/disjuntor.py:2583–2599`, `CLAUDE.md:244–249`
-
-Execução da correção, resultados de testes e consumo real de memória após a cura [nao verificado]. [nao verificado]
-
-_12493 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12494 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
