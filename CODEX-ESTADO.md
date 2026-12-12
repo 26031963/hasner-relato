@@ -1,7 +1,71 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 00:50** · publicado em **12/12/2026 00:53** (UTC-3)
+> Ultima resposta processada: **12/12/2026 01:02** · publicado em **12/12/2026 01:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 01:02 · sessao 66ae7286a9cd · - · - · origem=Ronald (tmux)
+
+A base passou nos três selos estruturais em memória. O HEAD falhou na raiz da trava, na classificação de leitores como escritores e na declaração da operação de relavra. A cópia corrigida voltou a passar. [Catraca](chamados/tests/test_e1_v7_catracas.py:387), [escritores](escala/tests/test_d3_guarda_da_linha_celula.py:199), [operações](ponto/tests/test_chokepoint_celula_gate.py:70).
+
+A prova focal em memória confirmou que o E2 direto aceita a lavra avulsa e que a publicação de frota continua exigindo admissão na unidade. Repor `publicacao=True` na emissão restaura o bloqueio do E2 avulso. [Emissão](ponto/portas/celula.py:1318), [admissão](chamados/reconciliador.py:72).
+
+A redução de disputas F1/F2 é compatível com esse bloqueio, pois a próxima batida reutiliza a disputa que permaneceu aberta. A execução ORM de F1/F2, a causa interna de JV3 e os tetos de queries seguem [nao verificado]. [Reuso](chamados/services/disputa_emissao.py:540), [JV3](chamados/tests/test_jv3_reconciliar_vira_vigia.py:147).
+
+## 12/12 01:02 · sessao 20b4ce5e42ec · PAR-PELO-TURNO · construtor · origem=Code
+
+**PAR-PELO-TURNO p30 entregue com 2 bloqueios de censo.** O relatório reúne as contas do B1, o cadastro N12 do B2, a tabela NOVAS/AINDA e a mensagem de commit. [app/r.md](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:1) [nao verificado]
+
+1. A cura do F7c fez o teste passar com 270 min trabalhados e 60 descontados. O `expectedFailure` agora produz sucesso inesperado. Retirar o decorador exige aval. [test_o280_bateria_da_lei.py](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/tests/test_o280_bateria_da_lei.py:2071) [nao verificado]
+2. A F0 passou a ler a régua efetiva do contexto. A produção fornece a régua cadastrada e a V3 usa o 5/10 na bateria. Transportar uma convenção específica pela V3 exige ampliar o censo em `Regua` e `regua_do_dia`. [regras.py](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/calculador/regras.py:273) · [periodo.py](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/calculador/periodo.py:509) [nao verificado]
+
+**RED-CERTO.** Os sete mutantes derrubaram suas testemunhas por asserção. Eles retiram a régua da volta, exigem acendimento lavrado para a falta histórica, descontam duração sem janela, usam a janela inteira, ignoram pausa batida em par curto, omitem as bordas do dia previsto ou deixam essas bordas alcançar a folga vizinha. [Relato dos mutantes](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:52)
+
+A sonda em memória passou **69/69**, incluindo os oito métodos novos, s5b e c2u. A suíte integrada parou no import de `django.core`. DIFF na sombra e certificação Code/Opus [nao verificado]. [Verificação](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:66) · [manage.py](/home/ronald/wt-codex-par-pelo-turno-075322/app/manage.py:11) [nao verificado]
+
+## 12/12 01:00 · sessao 684f4756b4a6 · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: achado 1 | proximo: listar os 4 candidatos para o DP | onde: app/docs/GRADE-MESTRA.md:73
+O54	4	0	4	5	nao	SAIDA-SIMPLES	Saída fornecida 329d84828484977c — 10 `candidatos 4 5 sem_txt 4`, 11 `candidatos 0 0 sem_txt 0`, total `4 5`, diferenças `{}` nos dois meses. Interpretei `sem_txt 4` como os 4 candidatos sem TXT no recorte (app/folha/export.py:772). Comentário de O54.py:1 e cobertura de exportações históricas [nao verificado].
+
+## 12/12 00:58 · sessao 20cbdeb0d621 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+Entreguei a cura em [app/r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:1). O Cartório passou a usar o mapa por PK do mesmo save para obter o piso da adesão, eliminando a releitura de batidas apuráveis, células e vínculos nesse caminho. [cartorio.py:1414](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/ponto/services/cartorio.py:1414) [nao verificado]
+
+Passaram **60 testes em memória**, incluindo os oito da OS6. O mutante restaura `data_de_adesao(c)` sem o mapa e derruba a asserção da sonda ao passar de uma para duas chamadas por carregador. [r.md:11](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:11) · [mutante:9](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/mutantes_18/m01_cartorio_rele_adesao.patch:9) [nao verificado]
+
+O RED anexado foi **236 consultas para o teto de 224**. A contagem após a cura e a morte do mutante no selo ficam **[nao verificado]**. A suíte parou no import de `django.core` e o executável `ruff` estava ausente. [selo:534](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/ponto/tests/test_selo_chokepoint_escrita.py:534) · [r.md:13](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:13) [nao verificado]
+
+## 12/12 00:57 · sessao 15c793ac199b · - · - · origem=Ronald (tmux)
+
+A candidata passou 69 testes em sonda sem banco, incluindo os oito métodos novos, s5b, c2u e c19. T41 passou 17 testes com fixtures em memória. As duas vias de lavra também passaram nas sondas p25 e p18. `app/ponto/tests/test_par_pelo_turno_p30.py:11` · `app/escala/tests/test_t41_leitor_celula.py:7` · `app/ponto/tests/test_par_pelo_turno_p25.py:14` · `app/ponto/tests/test_par_pelo_turno_p18.py:112`
+
+Os sete patches foram aplicados em memória. Cada um derrubou sua testemunha por asserção, sem erro de execução. O comando Django parou no import de `django.core.management`. A suíte integrada fica [nao verificado]. `app/mutantes_p30/01-volta-sem-regua.patch:1` · `app/mutantes_p30/07-bordas-na-folga-vizinha.patch:1` · `app/manage.py:11`
+
+## 12/12 00:57 · sessao 5af29bb1df72 · - · - · origem=Ronald (tmux)
+
+Na sonda sem banco, a candidata preservou o C9 de F11b, A6 e A6b. A folga longa manteve 1.020 minutos sem C9 após a correção do mapa. I27a/b/c e P4a ficaram no dia julgado com Censo.cxr vazio. B4 publicou 540 minutos e uma ocorrência no censo. `app/ponto/turnos.py:1543` · `app/ponto/turnos.py:1581` · `app/ponto/tests/test_o280_bateria_da_lei.py:4072` · `app/ponto/tests/test_o280_bateria_da_lei.py:5517`
+
+O decorador de F7c gerou `unexpectedSuccess` com a candidata. A mesma asserção registrou `expectedFailure` no HEAD anterior. O caso passou de 330 para 270 minutos após descontar 60 minutos de pausa batida. A retirada do decorador precisa de aval. `app/ponto/tests/test_o280_bateria_da_lei.py:2071` · `app/ponto/motor_calculo_v2.py:3140`
+
+A tolerância sindical na porta de ensaio V3 depende de transportar a régua pelos dois pontos atualmente fora do censo. A produção já entrega a régua de cadastro pelo alimentador. `app/ponto/calculador/periodo.py:185` · `app/ponto/calculador/periodo.py:509` · `app/ponto/calculador/alimentacao.py:643`
+
+Execução integrada com Django, DIFF na sombra e certificação Code/Opus [nao verificado].
+
+## 12/12 00:56 · sessao 7f8c0415fad6 · VOLTA-DO-MEIO-1212-0032 · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: confirmar rc e stderr do crontab dentro do bwrap | onde: bin/suite_impacto_host.sh:47
+
+**O selo acusa ausência do agendamento quando falha em ler o crontab.** Ele descarta o `stderr` de `crontab -l`, ignora o status do comando e procura `alarme_sessao_ociosa` no texto capturado. Uma consulta que falha com `stdout` vazio dá o mesmo RED que uma consulta bem-sucedida sem a linha. A linha fornecida com `cron_run.sh alarme_sessao_ociosa.py` satisfaz o padrão e explica o verde direto informado. `bin/tests/test_alarme_vigia_a_sessao.sh:6,30–38,66–69`
+
+1. **Quem chama.** Sem motivo, `volta_intermediaria.sh` define `VOLTA_PORQUE="$OUT.porque"` e chama `suite.sh --dir "$WT" --volta "$BASE"`. A suite chama `vizinhos_da_volta.py` com `SUITE_IMPACTO_VOLTA=1`. O Python delega a `suite_impacto.executar(..., host=True)`, que chama `bash suite_impacto_host.sh <candidata>` uma vez, mesmo após diagnosticar mapa ausente ou ilegível. O gate executa os `bin/tests/test_*.sh` da candidata e para no primeiro vermelho. `bin/volta_intermediaria.sh:39–43` · `bin/suite.sh:255–277` · `bin/vizinhos_da_volta.py:27–33` · `bin/suite_impacto.py:267–284` · `bin/suite_impacto_host.sh:5–17`
+
+2. **Ambiente.** A chamada Python herda ambiente e diretório, pois passa apenas `stdout` ao `subprocess.run`. Se `/home/ronald/saas-hasner` existe, o gate roda no host sob Bubblewrap, com `cwd` na candidata, raiz em bind somente leitura, a candidata montada também no caminho da árvore viva, `/tmp` e `/run` próprios e isolamento de rede e PID. O gate fixa `TMPDIR=/tmp` e o executor do selo fixa `PYTHONDONTWRITEBYTECODE=1`. `HOME`, `USER` e `PATH` vêm do ambiente herdado, sem limpeza ou troca explícita de usuário nessa cadeia. Se a árvore viva estiver ausente, o gate faz `cd` para a candidata e executa no ambiente do chamador. O Docker do Ruff é um passo anterior e separado, e o Docker da suite fica depois da saída por falha desse gate. `bin/suite_impacto.py:275–279` · `bin/suite_impacto_host.sh:13,26–58` · `bin/volta_intermediaria.sh:28–42` · `bin/suite.sh:277,886–896`
+
+3. **O que aconteceu com `crontab -l`.** O anexo prova que o texto capturado não continha o nome do alarme. O ponto de investigação é a leitura da tabela instalada sob Bubblewrap. O ramo efetivo no c80, o caminho resolvido para `crontab`, o UID/GID efetivo, o status e o erro da consulta são [nao verificado]. Falha de permissão no spool, inclusive se a leitura depender de `setgid`, e binário indisponível no `PATH` são hipóteses [nao verificado]. O `--tmpfs /run` consta no código, mas sua relação com a falha do cron é [nao verificado]. `anexo_volta_c80.log:19–21` · `bin/suite_impacto_host.sh:36–58` · `bin/tests/test_alarme_vigia_a_sessao.sh:30–38`
+
+4. **Por que aparece duas vezes.** A linha 19 vem do `cat "$_porq" >&2` que a suite faz ao receber a falha. A linha 25 vem do `cat "$OUT.porque"` que a volta faz depois que a suite retorna. É a mesma saída gravada, com uma execução do selo. `anexo_volta_c80.log:18–28` · `bin/suite.sh:273–277` · `bin/volta_intermediaria.sh:39–43,53–55`
+
+**Origem da cura.** É um defeito de integração entre o gate e o selo. O gate define o ambiente isolado e o selo transforma falha de consulta em ausência de agendamento. O sítio da cura é `bin/suite_impacto_host.sh:36–49` em conjunto com `bin/tests/test_alarme_vigia_a_sessao.sh:30–38`: fazer a verificação obrigatória do crontab instalado no lado host do gate, antes do `bwrap`, com diagnósticos distintos para falha de leitura e linha ausente, mantendo os testes da candidata no isolamento.
 
 ## 12/12 00:50 · sessao f9e9be24d0d2 · - · - · origem=Ronald (tmux)
 
@@ -102,77 +166,4 @@ O mutante C7 existente exige correção da âncora textual em arquivo fora do ce
 
 A origem das oito diferenças ORM nas férias segue [nao verificado]. O agregador de disputas abertas já existia na base. `chamados/services/disputa_emissao.py:540`, `ponto/tests/test_bateria_bo0611_05_ferias_desligado.py:648`
 
-## 12/12 00:27 · sessao 624e713fc746 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | proximo: corrigir e provar o GET do DP com geradora legível e vínculo ativo ilegível | onde: app/relatorios/views_pend.py:52
-
-**1. B1 — o filtro foi curado. A abertura da tela ainda falha.** O relatório consome `TipoEscala.violacoes_intervalo_piso_legal()`, a mesma fonte de `_validar_intervalo_piso_legal`, e publica apenas as ocorrências cujo piso já calculado é 60. A projeção só formata o dia e os minutos. O `clean()` continua recusando infrações do piso de 15. [app/relatorios/pendencias.py:137] [app/escala/models.py:577] [app/escala/models.py:591] [app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:74]
-
-Reproduzi em memória, com as funções da cópia e dublês de consulta, o caso que bloqueou a c23. A célula de hoje aponta para um vínculo legível que vence hoje, e o vínculo ativo tem semanal `'0,1,'`. Para um colaborador sem apuração, a porta do dia escolhe a geradora e o auxiliar devolve `{}`. Logo depois, `universo_empresa` escolhe o ativo e, ao consultar um dia anterior sem célula, propaga `ValueError`. A view para na linha 52, antes da lista e do `render`. [app/relatorios/views_pend.py:17] [app/relatorios/views_pend.py:52] [app/relatorios/views_pend.py:108] [app/relatorios/views_pend.py:115] [app/escala/alimentacao.py:281] [app/escala/services/furos_diarios.py:300] [app/escala/services/furos_diarios.py:315] [app/escala/models.py:825] [app/escala/models.py:1090]
-
-**2. B2 — preexistente no diff fornecido, sem agravamento no Ranking.** Na base reconstruída, `views_pend.py:26` já chamava o mesmo `universo_empresa`. O leitor semanal da base em `models.py:833` tem a mesma conversão que a candidata em `models.py:825`, e a chamada da base reproduziu o mesmo `ValueError` em memória. Pelo diff, `furos_diarios.py:300` e `:315` são as mesmas linhas nas duas versões. O Ranking HTML e PDF continuam passando o agregado original ao serviço. A injeção dos avisos é exclusiva de `cadastro=True`. [x_diff_base_c24.patch:1] [app/relatorios/views_pend.py:51] [app/escala/services/furos_diarios.py:300] [app/escala/services/furos_diarios.py:315] [app/relatorios/views.py:1705] [app/relatorios/views.py:1736]
-
-No ensaio, uma encerrada legível que cobre a janela deu `sem_escala` nas duas versões e daria `sem_dia` com a seleção por data. Um semanal que começa em `ref`, precedido por um 12x36 sem fase, deu `sem_dia` nas duas versões e daria `limbo` com a seleção por data. São os deltas da migração estrutural, encaminhados pela decisão B. O bloqueio desta revisão é o GET exigido no B1. [app/escala/services/furos_diarios.py:289] [app/escala/services/furos_diarios.py:300] [app/escala/services/furos_diarios.py:315] [app/escala/alimentacao.py:213] [app/escala/alimentacao.py:297] [app/escala/models.py:816] [app/templates/relatorios/ranking_furos.html:47] [x_decide_b2_r.md:3]
-
-**3. Juiz — mesmo veredito no `clean()`, com assinatura interna alterada.** O `clean()` preserva a ordem semanal → HPD na ordem do mapa → par padrão → validação da janela. Permanecem a jornada bruta com virada à meia-noite, os pisos 0/15/60 e as dispensas por turno padrão incompleto, modo fixo sem par completo e HPD sem pausa declarada. Comparei 5.184 entradas em memória contra o `models.py` reconstruído, cujo blob bateu com `888b369b4`: mesmos resultados e primeiras mensagens do piso. A chave HPD `'00'` e o semanal `'0,1,'` continuam aceitos no `clean()`. O juiz da base continua sem isenção por indenização ou SDF. A lista exclui ocorrências indenizáveis e o template deixa SDF para conferência manual. [x_diff_base_c24.patch:1] [app/escala/models.py:17] [app/escala/models.py:347] [app/escala/models.py:577] [app/escala/models.py:668] [app/escala/tests/test_hpd_art71.py:11] [app/escala/tests/test_intervalo_piso_art71_cadastro.py:45] [app/relatorios/pendencias.py:165] [app/templates/relatorios/pendencias_cadastro.html:25]
-
-**4. Escopo literal — conforme no diff fornecido.** Os sete blobs da cópia batem com os do diff. Fábrica da célula, mecanismo de pauta, motor v2, competência exportada, `GUARDA_COMPETENCIA` e `core/juizes.py` ficam fora desse diff. Os tratamentos novos de erro devolvem mensagem ao DP. A seleção de vínculo reutiliza a porta existente, e os auxiliares novos recebem a data explicitamente da view, que usa `timezone.localdate()`. O merge-base pelo Git e a posição da regra no contrato da ABRANGÊNCIA estão [nao verificado]. [x_diff_base_c24.patch:1] [app/relatorios/pendencias.py:145] [app/relatorios/pendencias.py:153] [app/relatorios/pendencias.py:170] [app/relatorios/views_pend.py:25] [app/relatorios/views_pend.py:107] [x_aval_1615.txt:1]
-
-**5. Testes — motivo certo para o piso. Falta o GET do contraexemplo.** As mensagens integrais amarram a recusa da 157 e do HPD ao Art. 71. Os casos de 390 minutos brutos, override de 30 com escalar de 60, pausa de 59 e piso de 15 fora do aviso distinguem a regra aplicada. Os GETs cobrem a lista e os avisos nas fixtures atuais. O teste com sucessor ativo futuro chama só `_linhas_semanais_ilegiveis`, e a fixture do GET põe o semanal ilegível no vínculo que o próprio auxiliar encontra. [app/escala/tests/test_intervalo_piso_art71_cadastro.py:13] [app/escala/tests/test_hpd_art71.py:28] [app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:29] [app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:74] [app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:126] [app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:153] [app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:182] [nao verificado]
-
-**Mutante sobrevivente no ensaio:** acrescentar `[:1]` à lista devolvida por `_intervalos_a_conferir`. Os seis testes puros passaram com e sem o mutante. Com dois HPDs abaixo do piso, a candidata devolveu `[('Seg', 30, 60), ('Ter', 30, 60)]`, e o mutante perdeu a terça. O anexo registra 146 OK, m2–m5 mortos e 19.954 OK na suíte inteira. Execução Django do mutante extra e reprodução independente desses recibos [nao verificado]. [app/relatorios/pendencias.py:137] [app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:19] [x_recorte_c24.txt:1] [nao verificado]
-
-**6. Quem mais lê.** Pendências de Cadastro ganha `CADASTRO_ILEGIVEL` por colaborador e uma linha por tipo vigente, com link para o wizard quando o tipo é editável. O wizard mantém sua própria autorização. Espelho também chama `_base`, com o argumento de data explícito e sem injeção de avisos. Sua partição continua exigindo `apurado` com furo ou órfã. Ranking HTML/PDF conserva a chamada e a classificação da base. [app/relatorios/pendencias.py:17] [app/relatorios/pendencias.py:153] [app/relatorios/pendencias.py:179] [app/relatorios/views_pend.py:51] [app/relatorios/views_pend.py:115] [app/relatorios/views_pend.py:124] [app/templates/relatorios/pendencias_cadastro.html:23] [app/escala/views_wizard.py:64] [app/relatorios/views.py:1705] [app/relatorios/views.py:1736]
-
-Admin, wizard, cópia, reclassificação e aceite de folga chegam ao `save()` com `full_clean()` e conservam o veredito do cadastro. A 157 consta no material fornecido, e a fixture exige `('Padrão', 0, 60)`. Vigência, isenções, incidência da queda e exibição real em produção [nao verificado]. [app/escala/admin.py:11] [app/escala/views_wizard.py:98] [app/escala/services/cadastro_tipo.py:136] [app/escala/services/cadastro_tipo.py:309] [app/escala/services/cadastro_tipo.py:376] [app/escala/services/cadastro_tipo.py:391] [app/chamados/services/limbo_folgas.py:91] [app/escala/models.py:782] [x_aval_1615.txt:1] [app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:161]
-
-## 12/12 00:26 · sessao cb6da1d3b755 · PREVISTO-ZERADO-SEM-GUARDA · verificador · origem=Code
-
-RESUMO: achado | proximo: variar o par na guarda dos testes dos dois escritores | onde: app/ponto/tests/test_previsto_zerado_sem_guarda.py:47
-
-1. **Mesma autoridade.** `invalidar_previsto` exclui cada par exato `(mes, ano)` da `GUARDA_COMPETENCIA`. `invalidar_fechamento` pula esse mesmo par antes da contagem e do update. Ambos seguem o veto por chave de `restaurar_fechamento`. O recálculo lê a mesma tabela e, para barrar por competência entregue, também exige exportação vigente da empresa. A tabela ficou intocada no diff fornecido e sua única chave na cópia é `(9, 2026)`. `app/ponto/services/fechamento.py:39–53,747–749,1079–1087,1674–1675,1866–1878,1953–1960,1997–2009` · `x_diff_base_c3.patch:1`
-
-2. **Exportada sem linha e aberta seguem invalidando como na base.** Fora da guarda, os filtros e os updates são os mesmos: o carimbo de frescor não nulo é zerado e `atualizado_em` avança. `somente_leitura` conta as mesmas linhas fora da guarda. O sinal de escala, a edição de ausência, as duas rotas de justificativa e o lote da tela mantêm suas chamadas. `cadastro_tipo` chega à invalidação pela porta da frota. O trecho citado de `vinculo.py` chama a regeneração de células. Em um intervalo misto, a redução da contagem corresponde às linhas do par guardado. `app/ponto/services/fechamento.py:1953–1960,1997–2015` · `app/docs/LEIS.md:156` · `app/escala/signals.py:137–146` · `app/ponto/services/ausencia.py:182–195` · `app/ponto/services/justificativa.py:235–237,530–532` · `app/ponto/views.py:1883–1885` · `app/escala/services/cadastro_tipo.py:353–372` · `app/ponto/portas/celula.py:115–129` · `app/colaboradores/services/vinculo.py:959–968`
-
-3. **A c3 preserva o que o c6b prova.** A falta aprovada entra no insumo da folha antes e depois da edição. A mudança de data produz dois trechos de um dia. Com corte no dia 21, `10/10`, `10/11` e `10/12` caem respectivamente nas competências 10, 11 e 12, todas fora da guarda. O teste confirma a edição, exige que outubro e dezembro percam o carimbo e que novembro o mantenha. Em memória, unir os dois trechos num intervalo único também zerou novembro, derrubando a asserção do meio. `app/ponto/turnos.py:2608–2614,2931–2947` · `app/ponto/services/ausencia.py:126–139,182–195,646–670` · `app/ponto/janelas.py:22–45` · `app/ponto/services/fechamento.py:39–53` · `app/ponto/tests/test_lote7_fato_de_ausencia_acorda_projecao.py:63–86,403–417`
-
-4. **Os testes provam os efeitos certos, mas deixam passar um veto fixo.** Eles cobram a preservação do carimbo e do toque em setembro e a invalidação dos dois carimbos em outubro, com uma exportação registrada. Como a guarda da fixture contém sempre setembro, este mutante passou nas três asserções com persistência simulada. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:36–79`
-
-   ```diff
-   -    for mes, ano in GUARDA_COMPETENCIA:
-   +    for mes, ano in ((9, 2026),):
-   …
-   -            if (_m, _a) in GUARDA_COMPETENCIA:
-   +            if (_m, _a) == (9, 2026):
-   ```
-
-   Ao mover a única chave para outubro em memória, a candidata preservou outubro e invalidou setembro. O mutante fez o inverso pelos dois caminhos. Esse mutante na suíte inteira fica [nao verificado]. O recorte fornecido registra as falhas de m1, m2 e m3 e o `OK` da candidata na suíte de 19.941 testes. `app/ponto/services/fechamento.py:1953–1960,1997–2009` · `x_recorte_c3.txt:1–8`
-
-5. **Escopo respeitado no diff fornecido.** A mudança de produção se limita aos dois escritores, sem `except`, fallback ou juiz novo e sem alteração em `motor_calculo_v2.py`. O `except Exception` preexistente segue no mesmo caminho. Os dois escritores deixam 09/2026 fora do update. A criação da linha de setembro é da fixture. Escritas efetivas em produção e a confirmação independente do hash Git ficam [nao verificado]. `x_diff_base_c3.patch:1` · `x_brief.md:18–22` · `app/ponto/services/fechamento.py:1953–1960,1997–2020` · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:36–38`
-
-## 12/12 00:23 · sessao b356f7aeeb0c · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: avaliar a pergunta 3 | onde: app/docs/BACKLOG.md:1688
-INTERVALO-DECLARADO	70	82	82–152 (total exato [nao verificado])	340 dias-colab	nao-medido	OBRA	app/docs/BACKLOG.md:1688 define o recorte `saida_ausente_retorno_batido`. DADO RASPADO:3,5 informa 70 colabs e 157 dias na 10, 82 colabs e 183 dias na 11. O mínimo de 82 distintos supera o corte de x_aval.txt:2. Dinheiro errado no TXT entregue (app/folha/models.py:86) e primeira linha do script [nao verificado].
-
-## 12/12 00:22 · sessao d01622bec1e9 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: conferir divergencias nos TXT entregues das competencias 10 e 11 | onde: app/folha/export.py:661
-INTERMITENTE-K-FORA-DO-DNA	9	8	9	464	nao-medido	OBRA	Saída raspada `10 9 233 / 11 8 231 / 10+11 9 464`. ID no banner e em `app/docs/BACKLOG.md:1712`. Comentário da linha 1 e filtro da sonda [nao verificado]. A régua lê k do modelo vigente (`app/escala/utils.py:1488`, `app/escala/utils.py:1494`). São 9 colabs distintos. Ausência de dinheiro errado já exportado [nao verificado], portanto aplica-se o “senão” do corte (`x_aval.txt:2`, anexo).
-
-## 12/12 00:21 · sessao b1a9f4561f07 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: conferir valores ja exportados nas competencias 10 e 11/2026 | onde: app/folha/haiku_export.py:59
-FIO-E0-V4-E3-LEITORES	1–2	3–6	4–8	4–8	nao-medido	OBRA	Sonda raspada 8b29d3594fe60602: lista × contador e silêncio vencido omitido registram, cada um, 1/3/4 colabs e 4 dias no total. Tarefa × contador deu zero. A união exata dos casos é [nao verificado]. A cópia conta pela fila e exclui históricos da lista padrão (app/chamados/services/painel.py:212, app/chamados/services/painel.py:328). Mesmo no limite de 8 colabs, a ausência de erro no dinheiro já exportado é [nao verificado]; o corte exige as duas condições para SAIDA-SIMPLES (x_aval.txt:2).
-
-## 12/12 00:20 · sessao 37e3aa73b730 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: responder (1) e (3) do aval | onde: app/ponto/services/fechamento.py:1294
-ESMERIL-SEM-DIAS-PREVISTOS	180	174	283	2932	nao-medido	OBRA	Saída raspada `b3d601d9b96987c4`, linhas `10`, `11` e `10+11` (1.693 dias em 10 e 1.239 em 11). Os 283 colabs distintos superam o corte de x_aval.txt:2. ID em app/docs/GRADE-MESTRA.md:278. Comentário da 1ª linha da sonda e dinheiro exportado [nao verificado].
-
-## 12/12 00:19 · sessao 552e3e9dfcb8 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado | proximo: aplicar as perguntas (1) e (3) do aval | onde: app/docs/BACKLOG.md:2269
-ESMERIL-SEM-BORDA	26	30	42	1112	nao-medido	OBRA	Saída raspada: «10 uniao 26 554», «11 uniao 30 558», «10+11 42 1112». Todo o impacto medido veio de `ausencias_painel`. Os 42 colaboradores distintos ultrapassam o corte da pergunta (2) (x_aval.txt:2, anexo fornecido). Comentário da primeira linha e método de contagem do script [nao verificado]. Dinheiro exportado errado [nao verificado].
-
-_12366 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12373 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
