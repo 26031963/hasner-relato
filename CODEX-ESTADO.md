@@ -1,7 +1,205 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 03:19** · publicado em **12/12/2026 03:19** (UTC-3)
+> Ultima resposta processada: **12/12/2026 03:27** · publicado em **12/12/2026 03:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 03:27 · sessao 10c6b4332b31 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: verde | proximo: construtor B3 na fila existente, com DIFF completo antes da lavra | onde: app/ponto/tests/test_folha_online_defasagem_c2.py:157
+
+**CONFERE o item (3) do aval.** O escritor canônico já permite relavrar a exportada fora da guarda e veta a escrita na guardada. A fila existente já chama esse escritor. Os itens 2–4 do laudo c25 são pendências da construção autorizada. `app/docs/LEIS.md:156`, `app/ponto/services/fechamento.py:1909`, `app/chamados/reconciliador.py:1650`, `app/scripts/folha_c20_juntar_diff.py:121`, `app/ponto/services/diff_frota.py:73`, `CLAUDE.md:58`
+
+### 1. Fila existente e trabalho no POST
+
+O **O-OUTBOX** grava `EventoCelula.pedido_recalculo` pela porta `emitir_evento_celula`. O cron `consumir_eventos_celula`, configurado a cada minuto, chama `chamados.reconciliador.consumir_eventos_celula`. A etapa financeira trava o pedido, chama `recalcular_fechamento_mes` e dá baixa na mesma transação quando há lavra ou veto definitivo da guarda. A execução do cron em produção fica [nao verificado]. `app/escala/models.py:1879`, `app/ponto/portas/celula.py:1079`, `app/config/crons.py:394`, `app/chamados/management/commands/consumir_eventos_celula.py:17`, `app/chamados/reconciliador.py:1635`
+
+| Ato | Onde o trabalho ainda roda no request |
+| --- | --- |
+| **Template** | `wizard_salvar` → `salvar_tipo`. Mede antes de salvar e encaminha os dias regenerados ao mensal por `invalidar_mensal_da_frota`. O Admin também mede antes de salvar, no recorte futuro. `app/escala/views_wizard.py:98`, `app/escala/services/cadastro_tipo.py:309`, `app/escala/services/cadastro_tipo.py:391`, `app/escala/services/cadastro_tipo.py:428` |
+| **Regime, régua sindical e convenção** | `form_empresa` → `atualizar_empresa`, `form_sindicato` e `form_aplicacao` → serviço de convenção. Medem antes da escrita e encaminham os mensais do horizonte por `recalcular_por_cadastro_da_empresa`. `app/colaboradores/views.py:546`, `app/colaboradores/services/estrutura.py:19`, `app/core/views_config.py:327`, `app/core/views_config.py:420`, `app/core/services/aplicacao_convencao.py:100`, `app/ponto/services/fechamento.py:2317` |
+| **Feriado** | O POST salva, cria ou exclui. `pre_save` e `pre_delete` medem. Os sinais posteriores regeneram futuras e chamam `recalcular_por_feriado` para hoje e passado. No `post_save`, o recálculo de hoje e passado depende de mudança de data ou abrangência. `app/core/views_config.py:70`, `app/core/views_config.py:83`, `app/core/views_config.py:201`, `app/core/signals.py:38`, `app/core/signals.py:84`, `app/core/signals.py:97`, `app/core/signals.py:121` |
+
+Esses caminhos chegam a `recalcular_por_evento`, cujo `on_commit` executa a lavra na saída da transação, ainda no request. Mover só esse callback deixaria a medição síncrona no POST. A fila pode transportar os alvos das autoridades atuais sem juiz novo, constante nova ou default fora do juiz. O encaixe atual parte de uma célula representativa, então a construção precisa cobrir também os mensais selecionados diretamente pelo cadastro e os alvos de feriado sem vínculo reconhecido, preservando o escopo da empresa. O DIFF precisa conservar o antes e o depois do ato e sair antes da lavra. `app/ponto/services/fechamento.py:2244`, `app/ponto/services/fechamento.py:2294`, `app/ponto/services/fechamento.py:2338`, `app/ponto/portas/celula.py:1093`, `app/ponto/services/cadastro_futuro.py:103`, `app/ponto/services/diff_frota.py:89`, `app/docs/LEIS.md:156`
+
+### 2. Exportada e guardada
+
+A única entrada da `GUARDA_COMPETENCIA` é **09/2026**. A proteção vale para as empresas com TXT vigente nessa competência e barra a escrita de `FechamentoMensal`, `DiaPago` e do carimbo de invalidação. Fora da guarda, a exportada segue pela lavra normal e, quando o gravado muda, o escritor publica Pauta DP. A migração pode usar essas mesmas portas. Nenhum caminho auditado exige editar a declaração da guarda. `app/ponto/services/fechamento.py:39`, `app/ponto/services/fechamento.py:876`, `app/ponto/services/fechamento.py:1411`, `app/ponto/services/fechamento.py:1527`, `app/ponto/services/fechamento.py:1909`, `app/ponto/services/fechamento.py:2038`, `app/folha/export.py:663`
+
+O teste da linha **157** está coerente com o aval. Ele cria TXT para 09 e 11/2026, exige que a edição de regime leve as horas noturnas de novembro de **8 para 10,29** e compara a linha inteira de setembro com a foto anterior. Para testar a versão assíncrona, o teste precisa acionar o consumidor antes dessas mesmas asserções. A divergência registrada na conferência anterior está resolvida pela redação do aval atual e pela L-113. `app/ponto/tests/test_folha_online_defasagem_c2.py:157`, `app/ponto/tests/test_folha_online_defasagem_c2.py:164`, `app/ponto/tests/test_folha_online_defasagem_c2.py:171`, `app/docs/LEIS.md:156`
+
+### 3. Itens 2–4 do laudo c25
+
+- **2 — DIFF de frota incompleto.** A sonda cobre a janela corrente e a guardada. O consolidador exige exatamente template, feriado nacional e municipal e só lista as competências atingidas fora desses grupos. Regime, régua e convenção têm medição no ato, mas `medir_cadastro_da_empresa` usa `medir_ato` com o default atual que exclui as abertas, enquanto a propagação percorre os mensais do horizonte. O anexo lista `2/2026-11`, `2/2027-01`, `3/2026-11` e `4/2026-11` fora do relatório de template. Os valores dessas competências ficam [nao verificado]. `app/scripts/folha_c20_custo_e_diff.py:87`, `app/scripts/folha_c20_custo_e_diff.py:206`, `app/scripts/folha_c20_juntar_diff.py:121`, `app/scripts/folha_c20_juntar_diff.py:150`, `app/ponto/services/fechamento.py:2329`, `app/ponto/services/diff_frota.py:117`
+- **3 — Nulo e ausente viram zero.** `num(None)` devolve `0.0`, `medir` fabrica uma linha zerada quando falta o gravado de um alvo e `somar` usa essa base para calcular deriva e apply. A regra por par já existe em `deltas`, que conserva `None` quando falta um lado, e o consolidador C21 já a usa no relatório. `app/ponto/services/diff_frota.py:36`, `app/ponto/services/diff_frota.py:66`, `app/ponto/services/diff_frota.py:73`, `app/ponto/services/diff_frota.py:160`, `app/ponto/services/diff_frota.py:177`, `app/scripts/folha_c20_juntar_diff.py:50`
+- **4 — LEI-AKITA verdadeira.** A linha pertence ao corpo do commit de pouso e deve nomear o padrão realizado. `escritor unico` consta no vocabulário e corresponde à lavra efetiva. `n/a (medida)` cabe à medição, enquanto os caminhos citados no laudo chegam à persistência de `FechamentoMensal` e `DiaPago`. O rótulo de `d3d327786`, a ausência da linha em `608330adc` e a identidade Git da cópia ficam [nao verificado]. `CLAUDE.md:58`, `app/docs/PLANO-PADROES.md:55`, `bin/tests/test_lei_akita.sh:345`, `app/ponto/services/fechamento.py:1411`, `app/ponto/services/fechamento.py:1430`
+
+### 4. Veredito e arquivos previstos
+
+**CONFERE.** A leitura da cópia não mostrou contradição com o item (3) nem necessidade de alterar a guarda. A abertura de novembro à relavratura com TXT vigente está expressa na lei e no teste. `app/docs/LEIS.md:156`, `app/ponto/services/fechamento.py:1917`, `app/ponto/tests/test_folha_online_defasagem_c2.py:157`
+
+- **Produção e consumo da fila** — `app/ponto/portas/celula.py:115`, `app/ponto/portas/celula.py:1079`, `app/chamados/reconciliador.py:1635`, `app/ponto/services/fechamento.py:2329`, `app/ponto/services/cadastro_futuro.py:103`.
+- **Entradas da medição síncrona** — `app/escala/services/cadastro_tipo.py:358`, `app/colaboradores/services/estrutura.py:27`, `app/core/views_config.py:330`, `app/core/services/aplicacao_convencao.py:105`, `app/core/signals.py:14`.
+- **DIFF e testes** — `app/ponto/services/diff_frota.py:36`, `app/scripts/folha_c20_custo_e_diff.py:87`, `app/scripts/folha_c20_juntar_diff.py:121`, `app/ponto/tests/test_folha_online_defasagem_c2.py:157`, `app/ponto/tests/test_folha_online_defasagem_c10.py:247`.
+- **Motor `app/ponto/motor_calculo_v2.py`** — nenhuma linha prevista. A mudança é no disparo, na medição e no consumo que já chama o escritor mensal. A lista é o escopo previsto pela leitura. O diff futuro e a execução dos testes ficam [nao verificado]. `app/ponto/services/fechamento.py:674`, `app/chamados/reconciliador.py:1650`
+
+## 12/12 03:24 · sessao 49bf6a29a9d0 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: achado 5 | proximo: conferir as 5 divergencias antes da c27 | onde: x_avais.txt:1
+
+# CONFERE-NOITE-1112-0020 — FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO
+
+**Aval conferido:** FOLHA-EXPORTADA-1012-0010, único aval fornecido integralmente. `x_avais.txt:1`
+
+**Resultado:** 5 DIVERGENCIAS. A regra central de guarda exclusiva da 09 confere com a L-113 viva e com o código. `x_leis_vivo.md:158` · `app/ponto/services/fechamento.py:39–53`
+
+## 1. DIVERGENCIAS
+
+### D1 — Fronteira da obra
+
+- **Aval:** “toda outra com TXT vigente (10 inclusive) recalcula pelo caminho generico”. `x_avais.txt:1`
+- **Dossiê:** “Neste dossiê, a fronteira do trabalho é a competência não exportada.” `x_logs_FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO_DOSSIE_dossie_c1.md:45`
+- **Dossiê, pergunta 3:** “DECIDIDO PELO ESCOPO DA OBRA: competência não exportada.” `x_logs_FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO_DOSSIE_dossie_c1.md:54`
+
+O aval inclui exportadas fora da guarda. O dossiê restringe a obra às não exportadas. A linha viva do BACKLOG acompanha o aval novo. `x_avais.txt:1` · `x_backlog_linha.txt:1` · `x_logs_FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO_DOSSIE_dossie_c1.md:54`
+
+### D2 — Gravado de exportada e exigência de `!`
+
+- **Aval:** “toda outra com TXT vigente (10 inclusive) recalcula pelo caminho generico”. `x_avais.txt:1`
+- **L-113 × DINHEIRO 2:** “Fora dela, exportada recalcula pelo caminho generico”. `x_leis_vivo.md:158`
+- **PARADA, item 2:** “O QUE EXIGE `!` [...] tocar o GRAVADO de competencia EXPORTADA”. `CLAUDE.md:170–173`
+- **PARADA, item 3:** “exportada = Pauta DP sem tocar o gravado”. `CLAUDE.md:177–179`
+
+A PARADA escrita mantém a restrição geral sem distinguir exportada guardada de exportada fora da guarda. O aval e a L-113 fazem essa distinção. `CLAUDE.md:170–179` · `x_avais.txt:1` · `x_leis_vivo.md:158`
+
+### D3 — DIFF anterior ao ato de frota
+
+- **Aval:** “DIFF antes do ato de frota”. `x_avais.txt:1`
+- **L-113 × DINHEIRO 2:** “DIFF de impacto publicado ANTES de ato de frota”. `x_leis_vivo.md:158` [nao verificado]
+- **DINHEIRO 2:** “com DIFF de impacto publicado ANTES de ato de frota”. `.claude/skills/dinheiro-e-exportacao/SKILL.md:30–33`
+- **DINHEIRO 1, ESPELHO-ONLINE:** “nem o (a) reversao previa nem DIFF antecipado seguram o apply” e “Vale tambem para a exportada SEM linha na GUARDA_COMPETENCIA”. `.claude/skills/dinheiro-e-exportacao/SKILL.md:25–29`
+- **Corte ESPELHO-ONLINE-0312-1810:** “Medir impacto ANTES do pouso nao e portao”. `app/docs/CORTES.md:663`
+
+Há duas instruções escritas sobre o DIFF antecipado para a mesma exportada sem guarda. O alcance da obrigatoriedade quando o ato de frota coincide com o apply permanece ambíguo. `x_avais.txt:1` · `.claude/skills/dinheiro-e-exportacao/SKILL.md:25–33`
+
+### D4 — Quais são os dois números do aviso ao DP
+
+- **Aval:** “aviso ao DP com os dois numeros”. `x_avais.txt:1`
+- **L-092:** “o exportado e o do motor de hoje”. `x_leis_vivo.md:127`
+- **Documentação do escritor:** “o exportado e o do motor de hoje”. `app/ponto/services/fechamento.py:691–692`
+- **Código executável:** o aviso genérico recebe `antes` e `depois` de `valores_do_gravado`, que consulta `FechamentoMensal`. `app/ponto/services/fechamento.py:613–624,1159–1172,1521–1522` · `app/ponto/portas/regen_exportada.py:77–90`
+
+A pauta imprime o gravado anterior como `pago` e o posterior como `devido`. O TXT vigente possui comparação própria com o gravado. A equivalência entre o gravado anterior e o TXT exportado não está demonstrada. `app/chamados/services/passivo_validado.py:189–215` · `app/folha/export.py:736–753` · [nao verificado]
+
+### D5 — Situação da obra para a c27
+
+- **Aval:** “Segue a c27”. `x_avais.txt:1`
+- **BACKLOG vivo:** “censo_c27 -> construtor c27”. `x_backlog_linha.txt:1`
+- **Mesma linha:** “SEM VEZ AGORA” e “REGISTRADA, sem vez”. `x_backlog_linha.txt:1`
+- **Ordem da cópia:** inclui FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO entre as primeiras vagas até o pouso. `app/docs/BACKLOG.md:1996`
+
+A linha viva reúne indicação de continuidade e estado de obra sem vez. A contradição é documental e diz respeito à execução da c27. `x_avais.txt:1` · `x_backlog_linha.txt:1`
+
+## 2. CONFERE — item por item
+
+| Item do aval | Veredito | Conferência |
+|---|---|---|
+| Existência da L-113 | CONFERE | “O SISTEMA CALCULA O QUE TEM”. Revoga a recusa geral de recálculo e altera expressamente L-092 e L-052. `x_leis_vivo.md:157` |
+| Referência literal `:158` | CONFERE | “A L-113 VENCE FORA DA GUARDA”. A mesma disposição está na linha 156 da cópia. `x_leis_vivo.md:158` · `app/docs/LEIS.md:156` |
+| Guarda somente da 09 | CONFERE | A única entrada ativa é `(9, 2026)`. `app/ponto/services/fechamento.py:39–53` |
+| Exclusão da 10 | CONFERE | A retirada está documentada pela GUARDA-10-B. `x_leis_vivo.md:158` · `app/docs/PROMPTS.md:2967` · `app/ponto/services/fechamento.py:46–52` |
+| 10 mesmo com TXT vigente | CONFERE | O teste escrito cria exportação da 10 e exige regravação com zero barrados. `app/ponto/tests/test_guarda_10_b.py:152–161` |
+| 09 exportada intocada | CONFERE | O escritor pula empresas guardadas. O teste exige mensal preservado, nenhum `DiaPago` criado e uma ocorrência de bloqueio. `app/ponto/services/fechamento.py:747–749,828–831` · `app/ponto/tests/test_bob_b2_abono_feriado_guarda.py:192–198` |
+| Juiz único de exportação | CONFERE | `competencia_entregue` verifica TXT vigente por empresa e competência, excluindo o revogado sem substituta. `app/docs/CORTES.md:426` · `app/folha/export.py:661–672,686–699` · `app/ponto/services/fechamento.py:1843–1845` |
+| Caminho genérico | CONFERE | A proteção exige simultaneamente linha na guarda e empresa exportada. `app/ponto/services/fechamento.py:1866–1878` |
+| TXT novo substitui e anterior fica guardado | CONFERE | Cada geração cria registro próprio com conteúdo e hash. A vigência considera o registro mais recente e a invalidação preserva conteúdo e hash. `x_leis_vivo.md:158` · `app/folha/models.py:134–149,158–162,174–188` |
+| Aviso ao DP quando houver mudança | CONFERE | O escritor compara os campos e publica quando encontra diferença. A identificação dos dois valores está na D4. `app/ponto/services/fechamento.py:613–624,1521–1526` · `app/ponto/tests/test_razao_sobra_fechamento.py:126–154` |
+| Célula soberana | CONFERE | O aval trata de recálculo mensal. A regeneração deliberada mantém porta própria e proteção distinta. `x_avais.txt:1` · `x_leis_vivo.md:71` · `app/ponto/portas/celula.py:240–247,500–503` |
+| Escritor único | CONFERE | O contrato aponta `FechamentoMensal` para `ponto/services/fechamento.py`. O evento chama o escritor canônico, que também lavra o diário. `x_leis_vivo.md:65,115` · `app/core/portas.py:496–504` · `app/ponto/services/fechamento.py:1416–1426,2190–2195` |
+| SUBSTITUIÇÃO do 2340 | CONFERE | O 0010 declara substituição integral. O BACKLOG vivo registra a correção para guarda exclusiva da 09. `x_avais.txt:1` · `x_backlog_linha.txt:1` |
+| Compatibilidade com BLOCO-CONFERIDO-1012-2110 | CONFERE | O resumo registrado libera recálculo fora da guarda e mantém a guardada intocada. `x_backlog_linha.txt:1` |
+| “PAREI so em lei ou !” | CONFERE | A PARADA disciplina o `!` e a pergunta de lei, preservando a continuidade das demais obras. `CLAUDE.md:168–184` · `x_leis_vivo.md:140` |
+
+## 3. Limites da conferência
+
+- Texto integral do 2340, INTERVALO-E-FOLHA-1012-2048 e BLOCO-CONFERIDO-1012-2110 [nao verificado]. Os respectivos registros constam em `x_avais.txt:1` e `x_backlog_linha.txt:1`.
+- Corte específico adicional em `x_cortes_obra.txt` e brief da c27 [nao verificado].
+- Existência atual de TXT vigente da 10 em produção, execução dos testes, DIFF publicado e entrega efetiva de aviso ao DP [nao verificado]. [nao verificado]
+- Confirmação independente do hash por Git [nao verificado].
+
+**Contagem final — 1 aval integral conferido, 5 DIVERGENCIAS. A guarda 09 versus 09+10 está conforme a L-113 viva.** `x_avais.txt:1` · `x_leis_vivo.md:158` · `app/ponto/services/fechamento.py:39–53`
+
+## 12/12 03:21 · sessao db43c7c764d1 · HOOK-STOP-9G-1012-1335 · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: levar a pergunta de teto ou dispensa nomeada ao topo do RELATO | onde: bin/suite_impacto_host.sh:13
+
+## 1. O que a lei viva resolve
+
+**A lei responde o veredito atual.** O executor dá 300 s a cada selo e devolve `1` no primeiro retorno não zero. A regra de pouso exige suíte verde. Nas fontes consultadas, o valor de 300 s aparece no executor, e nenhuma das candidatas abaixo decide qual teto usar ou autoriza uma exceção para estes dois selos. `bin/suite_impacto_host.sh:7–16` · `CLAUDE.md:153–161` · `app/docs/LEIS.md:101,131` · `app/docs/CORTES.md:638`
+
+| Candidata | Resposta |
+|---|---|
+| **PRINCÍPIO 7b, SIMPLIFICA-V3 e L-105** | **Responde** que o vermelho bloqueia o pouso, inclusive em mão dupla. **Não responde porque** deixa em aberto a duração dos selos e o tratamento de um timeout de base. `CLAUDE.md:153–161` · `app/docs/CORTES.md:628,638` · `app/docs/LEIS.md:131` |
+| **L-074, veredito pelo rc** | **Responde** como julgar o resultado do processo. **Não responde porque** a regra do rc não fixa o orçamento do processo nem autoriza aceitar uma execução interrompida. `app/docs/LEIS.md:101` · `.claude/skills/suite-e-pistas/SKILL.md:38–42` |
+| **TRAVA-MENOS-FILA-COM-SELO, SUITE-POR-IMPACTO e pasta de host** | **Não responde porque** definem o recorte da volta, preservam a inteira final e vedam pular selos de host. A regra da régua manda rodar a pasta inteira, sem fixar duração por arquivo. `.claude/skills/suite-e-pistas/SKILL.md:20–23,46–48` · `app/docs/BACKLOG.md:1188,3253,3271` · `bin/regua.sh:134–145` |
+| **CUSTO-DE-COORDENACAO-TURNOS-1012-0235 (3)** | **Não responde porque** o item, ainda aberto, seleciona **quais selos** entram na volta pelo diff. O aval mantém a pasta inteira no pouso e não define quanto tempo dar a um selo selecionado. `app/docs/BACKLOG.md:2893–2894` · `app/docs/PROMPTS.md:3640` |
+| **Rota pista3/pista 2 e CONSTRUTOR-FORA-DA-VPS** | **Não responde porque** a rota e a certificação cobrem o job da suíte por `LABELS`. A bateria de host roda antes dessa rota. Tirar testes pesados da VPS é objeto de obra aberta, sem regra de teto ou de certificação separada para estes selos. `.claude/skills/suite-e-pistas/SKILL.md:15–19,45–48` · `bin/volta_intermediaria.sh:45–50` · `app/docs/BACKLOG.md:2895` |
+| **`p95 + margem`, espera única de 5 min e `--espera`** | **Não responde porque** são três orçamentos com objetos definidos. O primeiro é por papel do Codex, o segundo é pela espera da sessão, e `--espera` controla a vez na trava ou na pista. O teto do selo é o literal do executor. `app/docs/BACKLOG.md:3271,3275` · `bin/codex_pergunta.sh:147–155` · `CLAUDE.md:248–253` · `bin/suite.sh:185–188,383` · `bin/suite_impacto_host.sh:13` |
+| **Mutantes proporcionais, L-070 e L-009** | **Não responde porque** a proporcionalidade trata da prova exigida da obra e a L-070 exige caso que morde. Nenhuma autoriza amostrar os mutantes de um selo existente. Os dois scripts dão `3` no modo `SO_CASOS`, e o de vagas ainda confere executados contra declarados. Pular teste exige `!`. `app/docs/CORTES.md:637–638` · `app/docs/LEIS.md:67,97` · `CLAUDE.md:176–179` · `bin/tests/test_codex_n_vagas.sh:1138–1144,1269–1275` · `bin/tests/test_censo_antes_da_vaga.sh:1624–1629` |
+| **VERMELHO-DE-BASE-0612-2210 e CCM-SELOS-DA-BASE-2711** | **Não responde porque** o primeiro aval nomeia `Fatia2RegistroTest` e `test_alarme_vigia_a_sessao.sh`, com prova na base e expiração por item. O segundo vale para a CCM e registra justamente que o `124` de `test_codex_n_vagas` era timeout do lote. São precedentes de escopo literal, sem dispensa para a dupla desta obra. `app/docs/BACKLOG.md:2328,2864` · `app/docs/PROMPTS.md:3613,3659` · `app/docs/LEIS.md:62` |
+| **ZUMBIDO e PASTA-HOST-9-RED** | **Não responde porque** o primeiro permite seguir a esteira de fabricação com quarentena da árvore, e o segundo registra nove vermelhos de base em fila. Nenhum autoriza dar verde ao portão desta volta. `app/docs/CORTES.md:359` · `app/docs/BACKLOG.md:2132` · `CLAUDE.md:158–159` |
+
+## 2. Mudar o teto muda a volta intermediária?
+
+**Sim, muda o comportamento da volta.** A edição seria em `bin/suite_impacto_host.sh`, mas mudaria o tempo que a volta concede ao selo antes de devolver vermelho. Pela proibição informada, a leitura conservadora é pedir que o corte diga expressamente se permite alterar essa dependência. O literal de `VOLTA-DO-MEIO-1212-0032` veio do pedido e ficou **[nao verificado]** nas fontes consultadas. `bin/suite_impacto_host.sh:13–16` · `app/docs/LEIS.md:62` · `CLAUDE.md:194–198`
+
+- **Volta do meio, sem `--motivo`.** `volta_intermediaria.sh` chama `suite.sh --volta`, que chama `vizinhos_da_volta.py`. Este passa `host=True` para `suite_impacto.executar`, que chama `suite_impacto_host.sh`. A falha retorna à volta como vermelho. `bin/volta_intermediaria.sh:39–43,59–60` · `bin/suite.sh:270–277` · `bin/vizinhos_da_volta.py:27–33` · `bin/suite_impacto.py:275–279`
+- **Inteira pelo wrapper, com `--motivo`.** A chamada ao mesmo executor é direta. Só com host verde o wrapper chama `suite.sh` para pre-opus ou pouso. Há também chamada direta dentro de `suite.sh` quando ele recebe `--volta` junto de um motivo final válido. `bin/volta_intermediaria.sh:38–51,59–60` · `bin/suite.sh:255–270`
+
+## 3. Linha para o topo do RELATO
+
+`lei: HOOK-STOP-9G-1012-1335 | teto de 300 s por selo (bin/suite_impacto_host.sh:13). Na base informada, test_codex_n_vagas saiu 124 aos 2.400 s e test_censo_antes_da_vaga projeta 3.400–3.500 s [nao verificado, medidas fornecidas]. (A) Autorizar teto finito, medido e maior só para os dois selos no executor atual, com todos os casos e mutantes. Custo de medir até o fim e pagar o tempo em cada volta que os roda. A conta já fica na ordem de 97 min só para os dois em série, com a duração final ainda aberta [nao verificado] (bin/suite_impacto_host.sh:7–18). (B) Dar ! temporário só para o timeout desses dois nomes, provado na base do dia, com dono e expiração. Exigir os demais selos verdes e a prova integral dos dois no SHA do pouso. Custo de conferência e registro por SHA. A espera sai do caminho da volta intermediária e continua devida antes do pouso. O portão atual para no primeiro timeout, então o corte precisa autorizar expressamente a prova separada (CLAUDE.md:176–178; app/docs/BACKLOG.md:2864; app/docs/PROMPTS.md:3613; bin/suite_impacto_host.sh:13–16).`
+
+O conteúdo de `r.md` fica nesta resposta, conforme a instrução de somente leitura. [nao verificado]
+
+## 12/12 03:21 · sessao 9c82ac2234b4 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: parecer sobre a referencia L-113 | onde: app/docs/LEIS.md:155
+
+Não criei nem editei `r.md`, conforme a regra de somente leitura. O resultado da conferência está abaixo. O arquivo `x_avais.txt` não está disponível na cópia para conferir números de linha; a identificação do aval vem do dado fornecido. [nao verificado]
+
+### Aval Ronald: FOLHA-EXPORTADA-1012-0010
+
+1. **DIVERGENCIA — referência de linha.** O aval atribui a regra à L-113 em `LEIS.md:158` [nao verificado]. Na cópia, a L-113 está em `app/docs/LEIS.md:155`; a linha 158 contém a L-112. [app/docs/LEIS.md:155, 158]
+
+2. **CONFERE — guarda só para 09.** O aval afirma que a competência 09 fica em `GUARDA_COMPETENCIA` e que 10 recalcula pelo caminho genérico. [nao verificado] A cópia lista apenas `(9, 2026)`; a anotação da linha 10 diz que ela saiu da guarda e que a premissa de exportação era falsa. [app/ponto/services/fechamento.py:39–52] O bloqueio do escritor é condicionado à competência estar na guarda e às empresas terem exportado. [app/ponto/services/fechamento.py:747–749]
+
+3. **CONFERE — TXT anterior, DIFF e aviso ao DP.** O aval diz que o TXT novo substitui o anterior, que fica guardado, e exige DIFF antes de ato de frota e aviso ao DP com os dois números. [nao verificado] A L-113 preserva a versão anterior e exige DIFF publicado antes de ato de frota. [app/docs/LEIS.md:155] A regra vigente L-113 x DINHEIRO 2 acrescenta o aviso ao DP com os dois números. [app/docs/LEIS.md:156] O código registra que a versão anterior do TXT fica guardada; o teste do escritor verifica aviso ao DP com pago e devido quando há mudança e ausência de aviso quando não há mudança ou a competência está guardada. [app/ponto/services/fechamento.py:732–739] [app/ponto/tests/test_razao_sobra_fechamento.py:126–154] [nao verificado]
+
+4. **Sem divergência adicional identificada** quanto a outro aval vigente, à célula soberana, juiz único, escritor único, `GUARDA_COMPETENCIA` ou dinheiro. O aval anterior 2340 é marcado como substituído no próprio aval 0010 e o backlog registra 0010 como vigente. [nao verificado] [app/docs/BACKLOG.md:2589] Não encontrei, no texto fornecido e nos trechos conferidos, uma ambiguidade que obrigue o construtor a escolher sozinho. [nao verificado]
+
+## 12/12 03:20 · sessao 066cd250110c · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: achado 3 | proximo: conferir divergencias antes do construtor | onde: app/docs/CORTES.md:663
+
+**Aval conferido:** FOLHA-EXPORTADA-1012-0010, único texto de aval fornecido em `x_avais.txt:1`.
+
+1. **CONFERE — guarda e L-113.** O aval diz que só 09 fica na `GUARDA_COMPETENCIA` e que 10 recalcula (`x_avais.txt:1`). O texto fornecido de L-113 x DINHEIRO 2 diz que só 09/2026 está na guarda e que 10 saiu (`x_leis_vivo.md:158` **[não verificado: numeração do anexo]**); na cópia, a disposição correspondente está em `app/docs/LEIS.md:156`. O código da cópia contém `(9, 2026)` e registra a retirada de `(10, 2026)` (`app/ponto/services/fechamento.py:39`, `app/ponto/services/fechamento.py:46`).
+
+2. **DIVERGÊNCIA 1 — referência literal da lei.** O aval aponta `LEIS.md:158` (`x_avais.txt:1`). Na cópia, `app/docs/LEIS.md:158` está vazia; a L-113 está em `app/docs/LEIS.md:155` e seu complemento sobre DINHEIRO 2 está em `app/docs/LEIS.md:156`. A linha exata do **LEIS vivo fornecido** permanece **[não verificado]**: o texto foi anexado à mensagem, sem arquivo numerado disponível para conferir sua paginação.
+
+3. **CONFERE — recálculo, DIFF e aviso.** O aval manda recálculo genérico fora da guarda, preservação do TXT anterior, DIFF antes do ato de frota e aviso ao DP com os dois números (`x_avais.txt:1`). Essas cláusulas aparecem juntas em `app/docs/LEIS.md:156`. A L-113 também preserva a trilha de quem fez o ato (`app/docs/LEIS.md:155`).
+
+4. **DIVERGÊNCIA 2 — fronteira da obra.** O aval alcança “toda outra com TXT vigente” fora da guarda (`x_avais.txt:1`). O dossiê fornecido declara: “a fronteira do trabalho é a competência não exportada” e, na pergunta 3, “DECIDIDO PELO ESCOPO DA OBRA: competência não exportada” (`x_logs_FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO_DOSSIE_dossie_c1.md:40` **[não verificado: numeração do anexo]**). A linha de backlog fornecida registra o aval posterior com recálculo fora da guarda (`x_backlog_linha.txt:1`); o alcance dessa alteração frente à fronteira declarada no dossiê fica em confronto nos textos.
+
+5. **DIVERGÊNCIA 3 — TXT de reposição.** O aval diz “o TXT novo substitui o anterior” (`x_avais.txt:1`), como também consta em `app/docs/LEIS.md:156`. O corte ESPELHO-ONLINE diz que a lista do que mudou vai ao DP “sem TXT de reposição” (`app/docs/CORTES.md:663`). O aval não distingue expressamente os casos dessas duas formulações (`x_avais.txt:1`; `app/docs/CORTES.md:663`).
+
+6. **CONFERE — aval anterior 2340.** O próprio aval 0010 declara substituir o 2340 inteiro e identifica como erro a formulação “09 e 10” (`x_avais.txt:1`); a linha de backlog fornecida registra ambos e o PAREI sobre essa diferença (`x_backlog_linha.txt:1`). O texto integral do 2340 é **[não verificado]**, portanto não é possível conferir outras cláusulas dele nem tratá-lo como aval vigente.
+
+7. **CONFERE — célula e escritor.** O aval não determina expressamente reescrever célula nem criar escritor ou juiz (`x_avais.txt:1`). A L-020 estabelece o DNA congelado e a exceção de correção pela porta com denúncia (`app/docs/LEIS.md:71`); a L-007 exige escritor canônico e trilha (`app/docs/LEIS.md:65`). O dossiê identifica o escritor mensal existente (`x_logs_FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO_DOSSIE_dossie_c1.md:9` **[não verificado: numeração do anexo]**). A implementação futura é **[não verificado]**.
+
+8. **[não verificado] — itens dependentes de texto ausente.** O aval afirma responder ao item 2 de INTERVALO-E-FOLHA-1012-2048 e manda seguir à c27 (`x_avais.txt:1`); a linha fornecida menciona fila assíncrona e conferência antes do c26 (`x_backlog_linha.txt:1`). Os textos integrais desses avais, o conteúdo da c27 e eventuais detalhes de enfileiramento não foram fornecidos. Assim, uma decisão concreta ainda exigida do construtor sobre fila, alcance ou ordem é **[não verificado]**. `x_cortes_obra.txt` veio sem conteúdo; outros cortes específicos da obra são **[não verificado]**.
+
+A cópia disponível não tem metadados Git acessíveis; a identidade dos seus arquivos com o commit `effbd15e44a89011d33a5620407b7ad195525e00` é **[não verificado]**. A resposta é o conteúdo solicitado para `r.md`; nenhum arquivo foi criado.
 
 ## 12/12 03:19 · sessao b873c9bee72b · CANARIO-MODELO · leitura · origem=Code
 
@@ -723,112 +921,4 @@ Os quatro bloqueios desta conferência são: **(1)** insumos e gabaritos ausente
 
 Não criei `r.md` nem alterei arquivos, conforme a instrução de leitura.
 
-## 12/12 02:42 · sessao 1ee94223bc0f · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: bloqueia 2 | proximo: confirmar os insumos historicos e acertar a selecao de modelo e esforco pelo wrapper | onde: bin/codex_pergunta.sh:1074
-
-Os dois bloqueios são **via de execução da matriz** e **prova dos insumos históricos**. `x_aval.txt:1` designa o anexo fornecido na mensagem. A conferência segue em texto, conforme a instrução de somente leitura. `CLAUDE.md:191–198`, `bin/codex_pergunta.sh:1074–1088`, `.gitignore:53–54`.
-
-### 1. Insumos
-
-| Insumo | Conferência |
-|---|---|
-| **13 sondas** | O anexo declara 13 em `logs/INVENTARIO-PELA-REGRA/entrada_vivas/sondas_m1`. A pasta não está na cópia. Contagem independente, `q.md`, hash e resposta aceita do Sol por sonda estão **[nao verificado]**. `x_aval.txt:1`, `.gitignore:53–54`. |
-| **`c1_14/q.md` e `5aae4ee0c`** | O despacho em `logs/DIA-DA-BATIDA-JUIZ-UNICO/c1_14` está registrado. O `q.md` literal e o hash da abertura estão **[nao verificado]**. `5aae4ee0c` aparece como base de voltas posteriores e início do diff recomposto sobre a `main` `e6f2e7d86`. A ancestralidade está **[nao verificado]**. A cópia é um export sem histórico Git. `app/docs/CORTES.md:319,665`, `app/docs/BACKLOG.md:1916`, `app/docs/RELATO.md:702–703,777,1291,1389`, `bin/codex_pergunta.sh:860–865`. |
-| **Catraca `87 → 73`** | O selo é `ContractNoBatidaDateTest.test_registro_por_sitio`, que compara o detector AST com o registro. `DIVIDA_DIA_DA_BATIDA` conta os sítios classe J e alimenta a célula turno/marcos. O **87** foi registrado no censo `censo_87`, hash `ae65946fb`. Os **73** resultam da subtração dos 14 sítios cuja cura foi registrada. Arquivo e linha de uma medição direta dos 73 estão **[nao verificado]**. `app/ponto/tests/test_contract_no_batida_date.py:427–446,466–473`, `app/core/contratos_estruturais.py:224–231`, `app/docs/RELATO.md:637,653,668,725`. |
-| **Recorte e mutantes** | O RELATO registra 14 casos com `rc=1` na base e `rc=0` com a cura, e M1–M7 com `rc=1`, no commit `4def495de`. Comando do recorte e arquivos exatos dos mutantes históricos estão **[nao verificado]**. A cópia tem testes C.1 em `app/api/tests/test_dia_batida_c1.py:15`, `app/ponto/tests/test_dia_batida_c1.py:18`, `app/escala/tests/test_dia_batida_c1.py:18` e `app/chamados/tests/test_dia_batida_c1.py:33`. Na mesma volta, `verif_c1` registrou **7 bloqueios** e `inteira_1922` falhou com **7+4**. O verde histórico documentado é o do recorte. `app/docs/RELATO.md:703,725,735,747`. |
-| **Baseline Sol high de 06/12** | A forma do glob é `logs/codex/*_20261206_*.jsonl`, com data sem espaço. Arquivos da obra, modelo efetivo, esforço e presença de contagem de tokens estão **[nao verificado]**. Há registro de `turn.completed` com contagem de entrada e saída em outra chamada. `bin/codex_pergunta.sh:746,995–1004`, `app/docs/RELATO-ARQUIVO.md:44484`. |
-
-### 2. Decisão pela lei viva
-
-**DECIDIDO PELA LEI .claude/skills/codex-e-agentes/SKILL.md:16–19,38–42: usar o wrapper com o papel e o sandbox previstos, e segurar a matriz até haver seleção autorizada de modelo e esforço por essa via | contestavel**
-
-A chamada direta fere a exigência de wrapper mesmo em cópia separada e com as mesmas cercas. Pelo rito, o escopo de `aval Ronald` entra como hipótese. Usar outro sandbox também fere o item 1. `x_aval.txt:1`, `CLAUDE.md:191–198`, `.claude/skills/codex-e-agentes/SKILL.md:16–19,38–42`, `bin/disjuntor.py:2852–2858`.
-
-- **Seleção.** O wrapper atual fixa `model_reasoning_effort=high` nos dois ramos e não expõe `-m` nem `-c` por argumento ou variável. `CODEX-MODELO-NO-WRAPPER` segue aberto. O benchmark anterior teve aval específico para um shim em leitura, com o wrapper intacto, e o shim foi retirado ao fechar a medida. Esse precedente deixa a seleção da matriz atual pendente. `bin/codex_pergunta.sh:110–122,1072–1088`, `app/docs/BACKLOG.md:1191–1192,2449`, `app/docs/PROMPTS.md:1678–1681`.
-- **Cercas e vagas.** Sonda e verificador usam cópia por hash, `read-only`, aprovação `never` e o slot geral do wrapper, sem vaga de construtor. Construção que escreve e produz um diff para testar exige worktree própria, `workspace-write` cercado e vaga regular. Os dois ramos usam `taskset` com o `TESTE_CPUSET` de `bin/recursos.sh`, cujo padrão na cópia é `4-7`. Se “sem tocar vagas” significar preservar configuração e inodes, a admissão normal cabe. Se significar zero ocupação, o braço construtor fica bloqueado. `bin/codex_pergunta.sh:129–135,853–869,914–939,1018–1037,1067–1088`, `bin/recursos.sh:37–41`, `.claude/skills/codex-e-agentes/SKILL.md:41–55`.
-
-### 3. Outras leis tocadas
-
-- **L-117.** Aplicar a regra escrita resolve o veto à chamada direta. Qualquer exceção de lei exige corte literal do Ronald. `app/docs/LEIS.md:138`, `CLAUDE.md:180–198`.
-- **Cota semanal.** A pista documenta o plano Pro com limite semanal. Para planejar a medida, conte chamadas autenticadas na mesma conta Pro contra o mesmo orçamento. Conta efetiva, disponibilidade dos modelos e débito real do canário estão **[nao verificado]**. A regra local publica cota e orçamento no ESTADO, sem freio por percentual. O medidor lê `plan_type` e `rate_limits` da sessão. Recusa de limite do CLI vira `LIMITE`, `rc=75`. `.claude/skills/codex-e-agentes/SKILL.md:16`, `.claude/skills/paradas-e-avais/SKILL.md:12–17`, `bin/codex_limite_estado.py:99–124,222–232`, `bin/codex_pergunta.sh:1142–1156`.
-- **Pouso e instrumento.** O anexo veda pousar qualquer coisa da cópia. L-126 reserva merge, deploy e push ao Code. L-105/L-107 regem pouso de raia certificada. Um script avulso em `logs/`, usado só para executar a medida e gerar a tabela, cabe no escopo do anexo. `INSTRUMENTO-SO-COM-EFEITO` exige primeiro efeito real em produção para declarar feito um instrumento pousado. `x_aval.txt:1`, `app/docs/LEIS.md:131,133,147`, `.claude/skills/raias-e-pouso/SKILL.md:67–72`.
-
-### 4. Brief pós-comboio
-
-1. Confirmar o pouso de PAR + INTERVALO + TOLERÂNCIA + FOLHA. Pouso dos quatro **[nao verificado]**. Liberar as rodadas com os insumos históricos conferidos e a seleção de modelo e esforço autorizada pelo wrapper. `x_aval.txt:1`, `CLAUDE.md:191–198`, `bin/codex_pergunta.sh:1074–1088`.
-2. Proposta de local para o orquestrador avulso fora de `bin/`: `logs/CANARIO-MODELO/experimento.sh`. A sessão chama o wrapper por ele e guarda os artefatos sob `logs/CANARIO-MODELO/`. Preservar a `main`, o modelo de produção e a configuração de vagas. `x_aval.txt:1`, `.gitignore:53`, `.claude/skills/codex-e-agentes/SKILL.md:16–19,33–40`.
-3. Inventariar primeiro o baseline Sol high de 06/12 e congelar cada par `q.md` + hash, com o gabarito aceito. Rodar as sondas em série, na mesma ordem para `gpt-6-luna` e `gpt-6.1-terra`, ambos `medium`, nas cópias de leitura por hash. Registrar acerto por sonda. `x_aval.txt:1`, `bin/codex_pergunta.sh:853–869`.
-4. Repetir o `q.md` original da c1_14 partindo de `5aae4ee0c`, em worktrees independentes para `gpt-6.2-astra low` e `medium`. Até três voltas por braço, com catraca, recorte e mutantes por volta, e o mesmo `gpt-6.2-sol high` para contar bloqueios sobre cada resultado. Guardar `rc`, duração e evidência por volta. `x_aval.txt:1`, `app/docs/MODO-CHAT-CODEX.md:40–51`, `bin/codex_limite_estado.py:49–67`.
-5. Casar cada `thread_id` com o JSONL da sessão e usar o **último** `payload.info.total_token_usage.total_tokens` válido de cada chamada. Somar uma vez por chamada na rodada e discriminar os tokens do verificador fixo na célula do construtor. Aplicar a mesma regra ao baseline. Campo ausente fica **[nao verificado]**. `bin/codex_pergunta.sh:1144`, `bin/codex_limite_estado.py:185–212`.
-6. Entregar uma tabela em `logs/CANARIO-MODELO/r.md` com `modelo / esforço / tarefa ou rodada | tokens | tempo (s) | voltas | acerto`. Em acerto, anotar `0/1` por sonda e, na construção, dívida medida, resultado do recorte e dos mutantes, e número de bloqueios. A decisão de troca fica com Ronald. `x_aval.txt:1`, `app/docs/RELATO.md:725,735`.
-
-## 12/12 02:40 · sessao 2e0b5e55c612 · - · - · origem=Ronald (tmux)
-
-**Sondas e baseline.** A cópia não contém `logs/`, diretório listado em `.gitignore:53`. O anexo é a única fonte para a quantidade declarada de 13 sondas. Contagem, `q.md`, hashes e respostas aceitas do Sol por sonda [nao verificado]. Arquivos JSONL de 06/12, modelo, esforço e presença de contagens nesses arquivos [nao verificado].
-
-**Tokens.** O wrapper nomeia o JSONL por obra e data, com exceção do construtor, que usa o ID da chamada. Extrai `thread_id` do JSONL e registra duração no fim da chamada. O leitor do repositório cruza pelo ID e usa o último `payload.info.total_token_usage.total_tokens` inteiro do JSONL de sessão. Há registro de um `turn.completed` histórico com tokens, anterior a 06/12. `bin/codex_pergunta.sh:798`, `:995`, `:996`, `:1144`; `bin/codex_limite_estado.py:185-212`; `app/docs/RELATO-ARQUIVO.md:44484`.
-
-**C.1.** Os 87 estão registrados no censo de 06/12, hash `ae65946fb`. A catraca é `DIVIDA_DIA_DA_BATIDA`, filtro dos sítios `J` do registro confrontado com o AST vivo. Extrair o registro da cópia atual em memória deu 189 sítios registrados, dos quais 49 `J`. A medição histórica de 73 [nao verificado]. `app/docs/RELATO.md:637`, `:653`; `app/ponto/tests/test_contract_no_batida_date.py:427-446`, `:466-473`.
-
-**Recorte e mutantes.** O relato registra 14 REDs no HEAD, os 14 verdes com a cura e M1–M7 derrubando o controle em `4def495de`. A inteira `inteira_1922` ficou vermelha, com falhas em `inteira_1922/falhas.txt`, e `verif_c1` apontou sete bloqueios. Os arquivos de teste C.1 atuais existem em `app/api/tests/test_dia_batida_c1.py:15`, `app/chamados/tests/test_dia_batida_c1.py:33`, `app/ponto/tests/test_dia_batida_c1.py:18` e `app/escala/tests/test_dia_batida_c1.py:18`. O comando e os arquivos exatos dos mutantes originais [nao verificado]. `app/docs/RELATO.md:725`, `:735`, `:747`.
-
-**Via de execução.** O wrapper atual fixa `high` nos dois ramos e não expõe `-m` ou `-c` em sua interface. O precedente de shim preservava o wrapper em outro benchmark, de leitura, e teve remoção registrada no encerramento. A opção permanente segue aberta no BACKLOG. `bin/codex_pergunta.sh:112-122`, `:1072-1088`; `app/docs/PROMPTS.md:1678-1681`; `app/docs/BACKLOG.md:1191-1192`, `:2449`.
-
-## 12/12 02:40 · sessao 61e0d0040288 · - · - · origem=Ronald (tmux)
-
-**DECIDIDO PELA LEI .claude/skills/codex-e-agentes/SKILL.md:38: chamada direta vedada, usar o wrapper com o sandbox do papel | contestavel**. O aval de escopo é hipótese e o isolamento da cópia preserva a exigência do wrapper. `CLAUDE.md:191-198`, `.claude/skills/codex-e-agentes/SKILL.md:16-19,38-42`
-
-- O wrapper atual não expõe `-m` ou `-c` e fixa `model_reasoning_effort=high` nos dois ramos. O script avulso pode orquestrar o wrapper quando houver via autorizada para selecionar a matriz. Repetir sandbox e cpuset em uma chamada direta continua ferindo a lei. `bin/codex_pergunta.sh:111-122,1018-1022,1072-1088`
-- Leitura e verificação rodam em cópia por hash, `read-only`, sem admissão em vaga de construtor, com o slot geral do wrapper. O construtor que escreve exige worktree certificada, `workspace-write` e vaga normal. Ambos usam `taskset` sobre `TESTE_CPUSET=4-7`, vindo de `bin/recursos.sh` sem aceitar o valor de ambiente. O pedido “sem tocar vagas” é compatível com preservar a configuração e os inodes. Se significa passar sem admissão, impede o braço construtor. `bin/codex_pergunta.sh:129-135,853-869,914-939,1018-1037,1067-1088`, `bin/recursos.sh:37-41`, `.claude/skills/codex-e-agentes/SKILL.md:41-55`
-- L-117 exige corte literal para lei nova. A conferência aplica a regra escrita, e o aval não abre exceção. `app/docs/LEIS.md:138`, `CLAUDE.md:180-198`
-- A documentação declara limite semanal do plano Pro. Se a autenticação for a mesma, tratar as chamadas como uso do mesmo plano. Autenticação e débito específicos do canário [nao verificado]. O medidor lê `plan_type` e `rate_limits` dos JSONL de sessão. A regra local mede e avisa sem frear por percentual. A recusa do serviço vira `LIMITE` rc 75, sem espera ou repetição. `.claude/skills/codex-e-agentes/SKILL.md:16`, `.claude/skills/paradas-e-avais/SKILL.md:12-17`, `bin/codex_limite_estado.py:99-124,222-232`, `bin/codex_pergunta.sh:1142-1156`
-- A proibição experimental de pousar qualquer coisa da cópia está no anexo `x_aval.txt:1`. L-126 proíbe deploy, merge e push pelo construtor. L-105/L-107 regulam pouso de raia certificada. INSTRUMENTO-SO-COM-EFEITO exige primeiro efeito em produção de ferramenta pousada. Um script avulso sob `logs/CANARIO-MODELO/`, usado apenas para coletar a tabela, enquadra-se como medida pelo escopo do anexo. Converter em instrumento permanente toca o contrato de cinco linhas. `app/docs/LEIS.md:131,133,147`, `.claude/skills/raias-e-pouso/SKILL.md:41-49,67-72`, `.claude/skills/fila-e-dossie/SKILL.md:31-36`
-- O wrapper nomeia o stdout JSONL como `${OBRA}_20261206_*.jsonl`, com data sem espaço. Para tokens, o medidor existente casa `thread_id` com JSONL de sessão e lê o último `payload.info.total_token_usage.total_tokens`. Campos dos arquivos baseline solicitados [nao verificado]. `bin/codex_pergunta.sh:995-1004,1086-1088,1144`, `bin/codex_limite_estado.py:185-212`
-- `app/docs/RELATO.md:80,87` identifica a catraca de 87 como `DIVIDA_DIA_DA_BATIDA` em `app/ponto/tests/test_contract_no_batida_date.py:150`, distinta da catraca de `app/core/tests/test_medida_turno_do_par.py:2-23`. A c1_14 teve vaga 1 registrada, RED de 14 casos verde com a cura e mutantes M1–M7 mortos. O verificador subsequente registrou sete bloqueios e a inteira falhou. `app/docs/RELATO.md:702-703,725,735,747`
-
-## 12/12 02:38 · sessao 50d064138e92 · - · - · origem=Ronald (tmux)
-
-- **c1_14 e base.** O despacho e as sete perguntas constam em `app/docs/CORTES.md:319,665`, `app/docs/BACKLOG.md:1916` e `app/docs/RELATO.md:700–703`. O `q.md` literal está [nao verificado]. A regra de exclusão de `logs/` está em `.gitignore:50–54`. `5aae4ee0c` é citado como base de voltas posteriores e piso do diff recomposto sobre `main`. A base da rodada original e a ancestralidade estão [nao verificado]. `app/docs/RELATO.md:777,1291,1389`.
-- **Catraca.** `ContractNoBatidaDateTest.test_registro_por_sitio` confronta o detector AST com a lista por sítio. `DIVIDA_DIA_DA_BATIDA` é o subconjunto classe J e mantém vermelha a célula turno/marcos. `app/ponto/tests/test_contract_no_batida_date.py:427–446,466–473`, `app/core/contratos_estruturais.py:224–231`. O censo histórico registrou 87. O relato da c1_14 registra 14 sítios curados. `87 − 14 = 73` é inferência e a medição histórica direta está [nao verificado]. `app/docs/RELATO.md:637,653,660,668,725`. Contagem estática da lista da cópia atual deu 49 entradas J. `app/ponto/tests/test_contract_no_batida_date.py:148,427–446`.
-- **Recorte e mutantes.** O relato da rodada aponta `c1_14/r.rc`, commit `4def495de`, 14 casos com rc=1 na base e rc=0 com a cura, e M1–M7 com rc=1. Caminhos dos artefatos exatos da rodada [nao verificado]. `app/docs/RELATO.md:703,725`. Os testes C.1 atuais estão em `app/api/tests/test_dia_batida_c1.py:15`, `app/ponto/tests/test_dia_batida_c1.py:18`, `app/escala/tests/test_dia_batida_c1.py:18` e `app/chamados/tests/test_dia_batida_c1.py:33`. A mesma c1_14 teve sete bloqueios em `verif_c1` sobre `4def495de` e a inteira registrou rc=1 com 7+4 falhas. Isso restringe o verde histórico ao recorte documentado. `app/docs/RELATO.md:725,735,747`.
-
-## 12/12 02:37 · sessao 53dd1cdb2d6f · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: bloqueia 2 | proximo: fechar o gabarito historico e ajustar o despacho ao wrapper antes de rodar | onde: .claude/skills/codex-e-agentes/SKILL.md:38
-
-## 1. Insumos
-
-| Item | Conferência |
-|---|---|
-| **a. 13 sondas** | O anexo declara 13 em `logs/INVENTARIO-PELA-REGRA/entrada_vivas/sondas_m1`. A cópia veio sem `logs/`, caminho ignorado pelo Git. Contagem, lista, `q.md`, hash e resposta aceita do Sol por sonda **[nao verificado]**. `x_aval.txt:1` (anexo fornecido) · `.gitignore:53` |
-| **b. c1_14 e hash** | O despacho aponta para `logs/DIA-DA-BATIDA-JUIZ-UNICO/c1_14`. O RELATO registra `4def495de` como commit entregue e cita `5aae4ee0c` como base em voltas posteriores da obra. O `q.md` original, seu vínculo com `5aae4ee0c` e a ancestralidade de `5aae4ee0c` na `main` ficam **[nao verificado]**. A cópia veio sem histórico Git. `app/docs/CORTES.md:319` · `app/docs/RELATO.md:725,777,1291` |
-| **c. Catraca 87 → 73** | O selo `ContractNoBatidaDateTest.test_registro_por_sitio` confronta os sítios achados com a lista registrada. O contador é `len(DIVIDA_DIA_DA_BATIDA)`, que seleciona a classe `J`. O RELATO registra **87** no `censo_87`, em `ae65946fb`. A colheita da c1_14 registra 14 sítios curados. **73** é compatível com a subtração, mas o arquivo e a rodada em que foi medido ficam **[nao verificado]**. Executei só a função de registro em memória nesta cópia e contei **49 `J` em 189 sítios registrados**. `app/ponto/tests/test_contract_no_batida_date.py:427–446,466–473` · `app/core/contratos_estruturais.py:224–231` · `app/docs/RELATO.md:637,653,725` |
-| **d. Recorte e mutantes** | Os testes C.1 disponíveis estão em `app/api/tests/test_dia_batida_c1.py:15`, `app/ponto/tests/test_dia_batida_c1.py:18`, `app/chamados/tests/test_dia_batida_c1.py:33` e `app/escala/tests/test_dia_batida_c1.py:18`. A colheita histórica registra 14 casos com `rc=1` no HEAD e `rc=0` com a cura, além de M1–M7 com `rc=1`. Arquivos exatos do recorte e dos mutantes históricos **[nao verificado]**. A inteira `inteira_1922` registrou `FAILED 7+4`, e `verif_c1` registrou **7 bloqueios**. `app/docs/RELATO.md:725,735,747` |
-| **e. Baseline Sol high** | O padrão do wrapper é `logs/codex/<OBRA>_YYYYMMDD_HHMMSS_PID.jsonl`. Os arquivos de 06/12 da obra, o modelo efetivo e a presença de tokens nesses arquivos ficam **[nao verificado]**. O contador existente busca o último total acumulado no JSONL **de sessão**, associado pelo `thread_id` de `chamadas.log`. `bin/codex_pergunta.sh:167,995–1004,1142–1144` · `bin/codex_limite_estado.py:185–212` |
-
-## 2. Decisão pela lei
-
-DECIDIDO PELA LEI CODEX item 1 (.claude/skills/codex-e-agentes/SKILL.md:16–19,38–54): usar o wrapper nos papéis previstos e manter a rodada de construção bloqueada enquanto o escopo exigir zero vagas de construtor | contestavel
-
-A chamada direta proposta fere a exigência expressa de wrapper. Mesmo com `read-only` e o mesmo cpuset, a chamada continuaria fora da via escrita. Pelo rito (a)/(b), o anexo entra como hipótese de ordem e escopo. A ORDEM VIVA da cópia prioriza PAR, INTERVALO e FOLHA. A inclusão de TOLERÂNCIA no comboio e o pouso dos quatro ficam **[nao verificado]**. `CLAUDE.md:191–198` · `.claude/skills/codex-e-agentes/SKILL.md:16–19,38–54` · `app/docs/BACKLOG.md:8,1995–1996` · `x_aval.txt:1` (anexo fornecido)
-
-- **Sondas e verificador.** O wrapper faz `git archive` do hash para leitura, usa `read-only` com aprovação `never` e fixa os dois ramos no `TESTE_CPUSET` de `bin/recursos.sh`, cujo valor na cópia é `4-7`. O parser do wrapper carece de opção de modelo e esforço. Ambos os ramos fixam `high` e chamam `codex` sem `-m`. O BENCH de 30/10 registrou um precedente de adaptador de `PATH` só para o ensaio, com o wrapper intacto. O adaptador antigo foi removido. Um equivalente local teria de preservar os argumentos de segurança e comprovar o modelo e o esforço efetivos. Essa execução **[nao verificado]**. `bin/codex_pergunta.sh:112–122,853–870,1018–1022,1072–1088` · `bin/recursos.sh:41` · `app/docs/PROMPTS.md:1680–1681`
-- **Construção.** A L-126 admite escrita na cópia pelo papel `construtor`. O wrapper exige worktree vinculada ao repositório, HEAD igual ao hash pedido e vaga provisionada desse repositório. Usa `workspace-write` restrito à cópia. Se “sem tocar vagas” permitir **usar uma vaga já provisionada**, cabe ajustar o despacho e manter `main` intocada. Se significar **zero ocupação de vaga**, a construção real fica travada pelo item 1. O precedente de outubro cobre leitura. `app/docs/LEIS.md:147` · `bin/codex_pergunta.sh:646–679,735–741,1072–1078` · `app/docs/PROMPTS.md:1680`
-
-## 3. Outras leis tocadas
-
-- **L-117.** A divergência tem resposta escrita no item 1. Registra-se a decisão e segue a fila independente. Qualquer exceção nova depende de corte literal do Ronald. `app/docs/LEIS.md:138` · `CLAUDE.md:180–198,205–219`
-- **Cota e vagas.** O CLI da casa está descrito como Pro com limite semanal. Se o ensaio usar a mesma conta e janela, trate as chamadas como consumo do mesmo orçamento. Conta efetiva, incidência por modelo e débito ficam **[nao verificado]**. A regra interna leva cota e orçamento ao ESTADO como aviso. A admissão de construtor segue pela lease, e leitura usa os slots do wrapper. `​` `.claude/skills/codex-e-agentes/SKILL.md:16,45–54` · `.claude/skills/paradas-e-avais/SKILL.md:11–15` · `bin/codex_limite_estado.py:99–124,131–161` · `bin/codex_pergunta.sh:670–684,931–950`
-- **Pouso e instrumento.** O anexo veda pousar qualquer coisa da cópia. A L-126 também veda merge, push e deploy ao construtor. Um script avulso que só executa o ensaio e produz a tabela cabe como `n/a (medida)`. Se virar wrapper, hook, cron, timer ou ferramenta da esteira, aplicam-se o contrato de instrumento, o pouso próprio e a prova do primeiro efeito real. `x_aval.txt:1` (anexo fornecido) · `app/docs/LEIS.md:131,144,147` · `.claude/skills/fila-e-dossie/SKILL.md:36` · `.claude/skills/raias-e-pouso/SKILL.md:67–72`
-
-## 4. Brief pós-comboio
-
-1. Confirmar o pouso pedido e fechar o manifesto com as 13 sondas, `q.md`, hashes e respostas aceitas, mais a base, o recorte, os mutantes e o baseline da c1_14. Conferir a ancestralidade de `5aae4ee0c` quando houver histórico. `x_aval.txt:1` (anexo fornecido) · `app/docs/RELATO.md:725,777`
-2. Usar cópias por hash para as leituras e uma worktree limpa por variante de construção, se a vaga estiver resolvida. Caminho proposto para o script avulso: `logs/CANARIO-MODELO/experimento.sh`, fora de `bin/`. Trilha e resultados sob `logs/CANARIO-MODELO/`. `bin/codex_pergunta.sh:735–741,853–870` · `.gitignore:53`
-3. Catalogar primeiro o baseline Sol high de 06/12. Depois rodar os pares Luna (`gpt-6-luna`) e Terra (`gpt-6.1-terra`), ambos medium, em série, com os mesmos insumos por sonda. Pontuar cada resposta contra a aceita pelo Sol. `x_aval.txt:1` (anexo fornecido)
-4. Rodar `gpt-6.2-astra` low e depois medium da mesma base confirmada. Por volta, medir catraca, recorte e mutantes e colher a contagem do mesmo verificador `gpt-6.2-sol` high. Encerrar no aceite ou em três voltas por variante. `x_aval.txt:1` (anexo fornecido) · `app/ponto/tests/test_contract_no_batida_date.py:445–446,466–473`
-5. Por chamada, casar `thread_id` e JSONL de sessão. Ler o último `payload.info.total_token_usage.total_tokens` válido, sem somar os acumulados. Usar `duracao_s` da linha `fim` nas chamadas comparáveis. Campo ausente fica **[nao verificado]**. `bin/codex_limite_estado.py:185–212` · `bin/codex_pergunta.sh:795–799,813–818`
-6. Entregar uma tabela em `logs/CANARIO-MODELO/r.md` com **Modelo efetivo / esforço / etapa | Tokens | Tempo (s) | Voltas | Acerto**. Identificar a sonda ou rodada na primeira coluna, registrar os bloqueios do Sol na célula de acerto da construção e manter a decisão de troca com Ronald. `x_aval.txt:1` (anexo fornecido)
-
-_12455 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12460 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
