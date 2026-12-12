@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 22:32** · publicado em **11/12/2026 22:32** (UTC-3)
+> Ultima resposta processada: **11/12/2026 22:37** · publicado em **11/12/2026 22:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 22:37 · sessao f5af45425f3b · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+Entreguei o [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md). Parei a c76 no censo fechado. Q205 precisa dos PKs de origem e destino para invalidar só as conversas atingidas. A chamada atual recebe apenas dados de célula e limpa o memo inteiro. [chamados/models.py](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/chamados/models.py:3872) · [ponto/supra_juiz.py](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/ponto/supra_juiz.py:712)
+
+O relatório lista os pontos fora do censo e as projeções por cura. As quatro curas, os testes e os mutantes ficaram pendentes. A nova contagem do selo está **[nao verificado]**. [Lista de sítios](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:11) · [Projeções](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:21) [nao verificado]
+
+## 11/12 22:37 · sessao 7650140ab41d · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
+
+Entreguei a c24 em [r.md](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:1). O A27 monta o turno antes da disputa, preserva as 13 asserções existentes e repõe `fechador.assert_any_call(disp.pk)`. A alteração Python ficou restrita ao teste. [A27](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/chamados/tests/test_a27_recusa_com_dono.py:334) [nao verificado]
+
+O RED da c23 foi `plantio.assert_called_once()`, com zero chamadas na linha 372 da base. O mutante m1 suprime a chamada ao fechador para `ancora_ausente`. O patch aplica à base e, no callback isolado, provocou `AssertionError` por falta da chamada. `x_falha_c23.txt:52` · [m1.patch](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/mutantes_c24/m1.patch:9)
+
+Os 42 testes do recorte sem banco passaram. O A27 integrado, com e sem m1, ficou **[nao verificado]** porque a volta veda acesso ao banco. [Resultado local](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:9) [nao verificado]
+
+## 11/12 22:33 · sessao c555ad51b3f6 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
+
+Entreguei a c22 em [app/r.md](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:1), com o comando de teste, os três mutantes e a mensagem de commit. [nao verificado]
+
+A lista do DP passou a exibir o veredito do cadastro pelo turno bruto. A leitura semanal e a validação de HPD voltaram ao comportamento da base, com os erros de cadastro exibidos na tela do DP. [Cura de B1 e B2](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:3) [nao verificado]
+
+Em memória, os 11 testes passaram na c22 e os três mutantes provocaram 5, 4 e 1 falhas por asserção. A execução Django, a suíte e a certificação seguem [nao verificado]. [Resultados do RED](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:19) [nao verificado]
 
 ## 11/12 22:32 · sessao 6ae11498350a · SAIDA-NOTURNA-NO-DIA-CERTO · leitura · origem=Code
 
@@ -367,23 +389,4 @@ RESUMO: bloqueia 1 | proximo: conferir a sonda na copia | onde: ESMERIL-SEM-DIAS
 id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
 [nao verificado]	180 [nao verificado]	174 [nao verificado]	283 [nao verificado]	2932 [nao verificado]	nao-medido	[nao verificado]	Executavel de leitura indisponivel; significado das colunas e nome da obra nao conferidos [nao verificado]
 
-## 11/12 22:17 · sessao 77985975a32f · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: verificar o script e identificar a obra | onde: [nao verificado]
-[nao verificado]	26	30	42	1112	nao-medido	OBRA	prova: saída raspada informa 42 colabs na união; pelo corte fornecido, 10 ou mais implica OBRA. Não foi possível acessar a cópia para conferir o ID, as linhas e o significado de 1112. [nao verificado]
-
-## 11/12 22:17 · sessao d918e9319c5c · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado bloqueia 1 | proximo: tratar como OBRA após os cortes (1) e (3) | onde: x_aval.txt:2
-id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
-[nao verificado]	216	218	293	1306	nao-medido	OBRA	sonda_leitura: dado raspado, sem linha verificável [nao verificado]; corte de 10 colabs: x_aval.txt:2
-
-## 11/12 22:11 · sessao f3d7b9fe81ac · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-**bloqueia 1.** O RED da c72 registrou **255 queries para teto 254** com um chamado fechado e **320 para teto 318** com três. O commit `403ca82e6` acrescentou um `SELECT` de `CelulaDia` por publicação, logo após o save parcial. A atribuição dos dois deltas por SQL e pilha fica **[nao verificado]**. [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:5) · [celula.py](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/ponto/portas/celula.py:1330)
-
-A releitura é necessária no escritor atual para publicar o hash da foto gravada. Em memória, o mutante `gravada = cel` eliminou a consulta e publicou um hash incorreto quando `julgada_em` havia sido alterado por outra instância. A entrega ficou restrita ao relatório. [test_o_outbox_celula.py](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/ponto/tests/test_o_outbox_celula.py:264) · [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:13)
-
-**130 testes em memória passaram.** O recorte ORM parou no import de `django.core`. O comando para a pista do Code está no relatório. [manage.py](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/manage.py:11) · [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:17) [nao verificado]
-
-_12282 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12285 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

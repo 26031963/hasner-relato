@@ -2358,6 +2358,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 22:29 DESPACHO SAIDA-NOTURNA-NO-DIA-CERTO laco_c23: LACO-SUITE (a27 falha em c22 e c23) -> Codex leitura decide A continuar / B ajustar teste / C reduzir, pela lei viva; sem construtor ate aplicar
 - 22:30 colhido PAR-PELO-TURNO recorte_p25 (22:28 rc=10): candidata 2d59cbc2b FAILED 28F/15E (feriado_um_juiz 11, _porta 23, l084_vence_o_t8 6, p25 3; motor:2076 le intervalo_indenizavel de SimpleNamespace); testes diferentes do p23 -> sem LACO; construtor_p26 lancado
 - 22:33 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_a14 (22:31 rc=0): bloqueia 4 (era 5), onde app/ponto/services/cartorio.py:1638; arquivo mudou e bloqueios cairam -> sem LACO; proximo construtor_resto35a15 (montado) depois do r.rc da inteira_a14
+- 22:35 colhido SAIDA-NOTURNA-NO-DIA-CERTO laco_c23 (22:32 rc=0): DECIDIDO PELA LEI L-061, C7 e contrato D2: B -- ajustar a fixture do A27 (escala antes da disputa) e repor fechador.assert_any_call | contestavel; aplicado no construtor_c24 (so o teste A27)
+- 22:35 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO leitura_c75 (22:32 rc=0): bloqueia 2, delta +17/+18 atribuido por sitio; curas locais Q122/Q129/Q116/Q205 projetam 252/317 (<254/318); construtor_c76 lancado; teto so sobe o residuo medido com causa (MANHA-1911-0810 item 1)
+- 22:35 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 construtor_c22 (22:33 rc=0): achado, commit dd4f06586 na wt; recorte_c22 com 3 mutantes e inteira lancado
+- 22:37 colhido COMPETENCIA-PAGA-UM-JUIZ recorte_f22/r.rc (22:35 rc=10): candidata FAILED 426 testes 15F/12E (12E = EntregaNaoTravada pela ordem de trava em celula.py:627; 14F = UPDATE novo em FechamentoMensal; 1F guarda apesar_da_lavra; RED_* da competencia_ja_paga); mutantes rc=1 nao valem; f20 dera OK 316, logo sem LACO (c). Lancado construtor_f23 sobre 26fa9c25c.
+- 22:38 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c24/r.rc (22:37 rc=0): bloqueia 1 = rodar A27 e m1; commit 3692c0657 na wt (so o teste A27); lancado recorte_c24.
+- 22:38 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c76/r.rc (22:37 rc=0): bloqueia 1, parou no censo (Q205 exige PKs por ~14 sitios fora do censo, chamados/models.py:3881). Decisao tecnica (PARADA 5, MENOS-E-MAIS): Q205 sai; Q122+Q129+Q116 projetam 252/317 sob os tetos 254/318. Lancado construtor_c77 com as tres.
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7656,6 +7662,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 22:40 vigia da esteira** -- esteira em espera de janela: 0 fatias prontas, reabre 00:00.
 
 **11/12 22:06:12 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0d8f3fea67 (180 car., na trilha privada)
 
