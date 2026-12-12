@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 14:27** · publicado em **12/12/2026 14:31** (UTC-3)
+> Ultima resposta processada: **12/12/2026 14:33** · publicado em **12/12/2026 14:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 14:33 · sessao 0fd1403190e6 · PREVISTO-ZERADO-SEM-GUARDA · verificador · origem=Code
+
+RESUMO: verde | proximo: conferir a arvore integrada com a main antes do pouso | onde: app/ponto/services/fechamento.py:1953
+
+### BLOQUEIO
+
+- **Nenhum na c4 fornecida.** O achado da guarda fixa está fechado. O **`m4`** fixa `(9, 2026)` nos dois escritores e cai com **2 falhas**. Os dois testes novos põem outubro na guarda e exigem setembro invalidado e outubro intacto, incluindo `atualizado_em`. O anexo registra 72 testes verdes na c4 e 19.943 na volta inteira. `x_provas.txt:1` · `x_provas.txt:5` · `x_provas.txt:6` · `x_provas.txt:48` · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:81` · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:90`
+- **Os dois escritores preservam todas as chaves da guarda.** `invalidar_previsto` exclui cada par exato `(mês, ano)` e zera `previsto_em` nas demais linhas elegíveis. `invalidar_fechamento` pula cada par guardado antes da contagem de `somente_leitura` e do update. Fora da guarda, zera `derivado_em`. Ambos avançam `atualizado_em` nas linhas que invalidam, inclusive em exportada sem chave na guarda. `app/ponto/services/fechamento.py:1953` · `app/ponto/services/fechamento.py:1997` · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:68`
+- **Main.** O anexo veio vazio e a cópia veio sem metadados Git. A cura se mantém se a integração preservar os dois filtros e os chamadores passarem por eles. O delta real da main, a árvore integrada e a existência de chamador novo que contorne os filtros ficam **[nao verificado]**. `app/ponto/services/fechamento.py:1957` · `app/ponto/services/fechamento.py:2000`
+- **Escopo.** O diff deixa o gravado de 09/2026 fora dos dois updates, inclusive os carimbos. A mudança de produção apenas restringe as linhas elegíveis para invalidação. Nenhuma rubrica é escrita e nenhum motor é chamado pelo trecho alterado. Em produção, o estado efetivo da 09 fica **[nao verificado]**. `x_diff_base_c4.patch:1` · `app/ponto/services/fechamento.py:39` · `app/ponto/services/fechamento.py:1956` · `app/ponto/services/fechamento.py:2000`
+
+### FILA
+
+- **`aprovar` já existia na base.** A aprovação individual faz `save()` inteiro, que avança `atualizado_em` via `auto_now` e inclui `previsto_em` na gravação. O caminho de aprovação usa as travas da folha, sem veto de escrita pela guarda da competência. `x_diff_base_c4.patch:1` · `app/ponto/services/fechamento.py:1601` · `app/ponto/models.py:482` · `app/ponto/views.py:1529`
+- **`reabrir_periodo` já existia na base.** A reabertura atualiza `atualizado_em` e muda para `aberto` os mensais `aprovado` da empresa e competência, sem consultar a guarda. `x_diff_base_c4.patch:1` · `app/ponto/services/fechamento.py:1754` · `app/ponto/views.py:1564`
+- **A REGEN nominal também já existia na base.** `_repor_previsto_da_regen` grava os dois carimbos em 09/2026, empresa 2, para os dois colaboradores do corte. O helper exige o chamador autorizado, e a porta consulta e **exige** a guarda antes da escrita. `x_diff_base_c4.patch:1` · `app/ponto/services/fechamento.py:1624` · `app/ponto/services/fechamento.py:1638` · `app/ponto/portas/regen_exportada.py:156`
+
+### OPUS FINAL
+
+1. Conferir o diff da árvore integrada e procurar chamadores novos que gravem por fora das duas portas. `app/ponto/services/fechamento.py:1953` · `app/ponto/services/fechamento.py:1963`
+2. Na integrada, repetir o `m4` e a suíte inteira. Exigir as duas falhas com a guarda fixa e a candidata verde. `x_provas.txt:5` · `x_provas.txt:6` · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:81`
+3. Confirmar que o diff de pouso conserva o veto da 09 e se limita aos carimbos das linhas elegíveis fora da guarda. `app/ponto/services/fechamento.py:39` · `app/ponto/services/fechamento.py:1960` · `app/ponto/services/fechamento.py:2009`
 
 ## 12/12 14:27 · sessao 65942687c7c6 · RETRATO-CAI-NO-LINK · construtor · origem=Code
 
@@ -573,20 +596,4 @@ Além dos bloqueios acima, a comparação com a base fornecida não mostrou outr
 
 Instalação dos hooks, execução dos selos e da suíte, recibo emitido, pouso da lápide e efeito em produção: [nao verificado]. [nao verificado]
 
-## 12/12 13:40 · sessao 4b52f17194b1 · LIMPEZA-3-DISCO-1212-1318 · verificador · origem=Code
-
-RESUMO: verde | proximo: construir o censo e o seco por item na vez da ORDEM VIVA | onde: aval_corrigido.md:13 [nao verificado]
-
-**1. Os dois bloqueios de redação estão resolvidos.** Volumes Docker ficam só em inventário, conforme o veto vigente. As recusas ficam fora do rescaldo e da remoção desta fatia. Recusa por inventário segue o comando da própria `.recusa` sob `flock`. Em `LEASE_PERDIDA`, a worktree é preservada e seu conteúdo fica fora de uso. A prova por candidata será produzida pelo instrumento no seco e reconferida antes do `apply`. A sonda traz totais e a prova por candidata está `[nao verificado]`. (`r.md:1,3,7`, `aval_corrigido.md:5,11,13`, `bin/retencao_disco.py:32–37`, `bin/codex_pergunta.sh:1127–1138`)
-
-**2. O corrigido preserva o escopo autorizado.** Mantém a remoção de cópias e branches vinculadas com rescaldo, a regra vigente de 48 h para os archives de `codex_ws` liberados pela remoção da worktree, e a ação sobre sessões e temporários com mais de sete dias após conferir os leitores. Os volumes ficam por vedação escrita. Os `.jsonl` ficam porque leitores comprovados dependem desse formato. A implementação de `vercota` e `veraval` está `[nao verificado]`. (`limpeza_3_disco_1212_1318.txt:1`, `aval_corrigido.md:5–11`, `bin/retencao_disco.py:19–37,207–237`, `bin/gerar_codex_estado.py:77–104`, `bin/codex_limite_estado.py:99–106,140–148,198–204`)
-
-**3. Nenhuma contradição nova com a lei viva foi encontrada.** O texto respeita a guarda nominal de `wt-vigia-tmux-132928`, o `PROIBIDO` global, a prioridade da ORDEM VIVA e o pouso separado do instrumento. Conserva os 168 h do build cache. A sonda informa 74% às 13:15. A passagem acima de 74% está `[nao verificado]`. Os limiares do vigia seguem em 75% para aviso e 85% para parada. (`aval_corrigido.md:3,5,11,13`, `app/docs/CORTES.md:389,648`, `app/docs/LEIS.md:131`, `app/docs/BACKLOG.md:8–9`, `bin/retencao_disco.py:32–42,71`, `limpeza_3_disco_1212_1318.txt:1`, `bin/disco_estado.py:44–45`)
-
-**4. Dá para construir com o corrigido e a lei escrita.** (`aval_corrigido.md:3–13`, `CLAUDE.md:184–194`)
-
-- **Decisão técnica do Code.** Vincular cópia, branch e sessão à obra, usar os juízes de fechamento, pouso e ORDEM VIVA e provar a janela inteira na via das 72 h. O rescaldo precisa cobrir a ponta da branch e todo o material local, inclusive arquivos novos e ignorados. O Code também confere os leitores, prova fim de uso e escolhe compressão ou remoção onde a prova permitir. Candidata inconclusiva fica. (`aval_corrigido.md:5–9`, `bin/hook_stop_fila1.py:157–176,242–285`, `bin/rc_sem_colher.py:431–477`, `bin/codex_pergunta.sh:314–329`, `bin/selo_espera_por_processo.sh:50–65`, `.claude/skills/paradas-e-avais/SKILL.md:40–46`)
-- **Decisão técnica do Code.** Publicar o plano seco por item, com tamanho e prova, e fazer a CLI e o chamador automático conferirem esse plano sob as travas. Hoje o seco do cache retorna zero itens e bytes, os volumes entram só em contagem e o `prune` seleciona por idade. A poda só pode seguir se o instrumento comprovar que todos os itens atingidos constam no plano reconferido. O primeiro efeito real exige hora e `df` antes/depois no RELATO. (`aval_corrigido.md:11–13`, `bin/retencao_disco.py:494–503,569–587,613–642`, `bin/relato.sh:41–50`, `.claude/skills/raias-e-pouso/SKILL.md:67–72`)
-- **Lei escrita e Ronald.** A lei já decide os vetos e o rito das recusas. Ronald decide mudança de lei ou ato que exija `!`. O dossiê de entrada segue o rito da fila. Se o AVAL-CONFERIDO incidir, a abertura do construtor exige reconferência verde com recibo do wrapper ou dispensa literal. Incidência e recibo desta obra, identidade Git da cópia e efeito real em disco estão `[nao verificado]`. (`CLAUDE.md:180–217`, `app/docs/LEIS.md:138`, `.claude/skills/fila-e-dossie/SKILL.md:15–34`, `bin/disjuntor.py:3273–3292`, `bin/codex_pergunta.sh:1127–1138`)
-
-_12757 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12758 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

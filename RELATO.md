@@ -1,3 +1,4 @@
+AVISO: CLEAR devido desde 14:37
 PAREI: ! HE-12X36-DOIS-PARES: a cura desconta o previsto uma vez por jornada e mexe em ponto/motor_calculo_v2.py; 09 exportada com 11 colabs e 25 dias, 11 aberta com 9 colabs e 12 dias, valor nao medido | espera Ronald
 
 PAREI: ! CRON-NAO-CABE-SOMBRA-87-MIN: o aval CRON-POUSA-1212-1338 proibe mexer em cron de dinheiro, e a grade que ele manda pousar muda o flip_automatico (recalcula folha) de 07:12 para 07:49 | espera Ronald
@@ -3593,6 +3594,16 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 14:27 RETRATO-CAI-NO-LINK c3 remontada sobre a main f6b306adc = 81f352b4ed0167dea33b819e229158311ac5dd50, mesmo diff; recorte_c3 com 7 mutantes e, se verde, inteira_c3 de pouso.
 - 14:30 colhido PREVISTO-ZERADO-SEM-GUARDA volta_c4c/r.rc (14:30 rc=0): VOLTA_VERDE, 19943 testes. DESPACHO PREVISTO-ZERADO-SEM-GUARDA: verif_c4 -> Codex.
 - 14:30 colhido PETREA-CODEX-1212-0945 vizinhos_p6/r.rc (14:27 rc=1): 3 vermelhos, os mesmos tres que a base ja tinha (alarme_vigia_a_sessao, cortes_registrados, ensaio_fora_do_postgres_de_prod).
+- 14:33 colhido PREVISTO-ZERADO-SEM-GUARDA verif_c4/r.rc (14:33 rc=0): verde, sem bloqueio.
+- 14:33 DECIDIDO PELA LEI GUARDA-10-B-2511 (ponto/services/fechamento.py, lapide da 10/2026): a guarda so vale na empresa que exportou | contestavel. A FOLHA c87 ja protege os dois carimbos assim; a producao da PREVISTO-ZERADO-SEM-GUARDA sai e fica so o teste, c5 = 8c2ebbc1f4ce84003bacc350c3510959d4cc20f9, para pousar depois da FOLHA. recorte_c5 com 4 mutantes no ar.
+- 14:34 colhido PETREA-CODEX-1212-0945 inteira_p6/r.rc (14:33 rc=0): 19938 testes, certificada na pista. Opus final da p6 no ar; o lancador pouso_p6 so roda com o recibo e a integral_p6 verdes.
+- 14:35 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 volta_c29/r.rc (14:35 rc=1): 2 erros em test_horarios_por_dia (turno de 9 h sem intervalo, agora recusado).
+- 14:35 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 verif_c29/r.rc (14:35 rc=9): nao abriu, porque a volta nao ficou verde.
+- 14:35 LACO-SUITE INTERVALO-ABAIXO-DO-MINIMO-1112-0912: os mesmos 2 testes falharam na c28 e na c29. DESPACHO INTERVALO-ABAIXO-DO-MINIMO-1112-0912: laco_c29 -> Codex leitura; sem construtor ate a decisao.
+- 14:36 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO recorte_c87/r.rc (14:35 rc=1): 9 erros, todos do duble de folha.export que a juncao deixou sem travar_entrega; so teste.
+- 14:36 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO inteira_c87/r.rc (14:35 rc=9): nao abriu, porque o recorte nao ficou verde.
+- 14:36 FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO c88 = d072e5cd58f7a0b8d2c9e42da6c3a71dd035045f: duble corrigido; recorte_c88 e, se verde, inteira_c88 de pouso.
+- 14:37 PETREA-CODEX-1212-0945: opus final APROVADO (final/laudo_p6.md, recibo do diff gravado), 0 bloqueios. FILA: lap-78 do LAPIDES.md segue so na arvore viva; mao_unica.py ainda da mao dupla para a petrea; MODO-CHAT-CODEX.md:38 com a proibicao antiga (os dois ultimos vao no pouso do wrapper). pouso_p6 encadeado na integral_p6.
 
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
