@@ -1,7 +1,67 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 16:54** · publicado em **12/12/2026 16:59** (UTC-3)
+> Ultima resposta processada: **12/12/2026 17:02** · publicado em **12/12/2026 17:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 17:02 · sessao adb17ed84eb8 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
+
+RESUMO: vermelho 1 | proximo: tratar a entrada de A8 em volta autorizada | onde: app/core/tests/testes_sem_relogio.txt:151
+
+### O que mudou
+
+- Retirei somente a linha de `test_a27_recusa_com_dono.py`. A execução isolada do selo estático ainda aponta `test_selo_a8_autor.py`, que já congela o relógio e cuja entrada ficou fora da remoção autorizada. [Lista:24](/home/ronald/wt-codex-saida-noturna-no-dia-certo-165843/app/core/tests/testes_sem_relogio.txt:24) · [A8:28](/home/ronald/wt-codex-saida-noturna-no-dia-certo-165843/app/chamados/tests/test_selo_a8_autor.py:28) · [Selo:74](/home/ronald/wt-codex-saida-noturna-no-dia-certo-165843/app/core/tests/test_selo_teste_sem_relogio.py:74)
+- Corrigi o dublê da cascata com `via_resolucao=''` e `VIA_FATO_OCUPADO`. Acrescentei uma colisão com outra pergunta pronta na disputa para exercitar a guarda. As asserções originais foram preservadas e o teste passou isoladamente. [Dublês:272](/home/ronald/wt-codex-saida-noturna-no-dia-certo-165843/app/chamados/tests/test_e4b_c4v7_memoria.py:272) · [Asserções:287](/home/ronald/wt-codex-saida-noturna-no-dia-certo-165843/app/chamados/tests/test_e4b_c4v7_memoria.py:287) [nao verificado]
+
+### Itens 2 e 3
+
+**2. Sim.** O receiver está registrado para `PerguntaDisputa`. O modelo declara `via_resolucao` com padrão vazio e `VIA_FATO_OCUPADO` como constante da classe. O ramo `raw` retorna antes das duas leituras. [Receiver:241](/home/ronald/wt-codex-saida-noturna-no-dia-certo-165843/app/chamados/signals.py:241) · [Campo:3082](/home/ronald/wt-codex-saida-noturna-no-dia-certo-165843/app/chamados/models.py:3082) · [Constante:3008](/home/ronald/wt-codex-saida-noturna-no-dia-certo-165843/app/chamados/models.py:3008)
+
+**3. O censo estático encontrou zero outros dublês incompletos chegando às implementações reais.**
+
+- `_becos_post_save_pergunta` recebe os dois dublês da cascata. [Cascata:272](/home/ronald/wt-codex-saida-noturna-no-dia-certo-165843/app/chamados/tests/test_e4b_c4v7_memoria.py:272)
+- `carimbar` e `_carimbar_recusa` recebem os dois atributos no ensaio D2. Os dublês OS6 que executam `carimbar` real carregam as constantes do modelo e recebem a via da fábrica de perguntas. [D2:47](/home/ronald/wt-codex-saida-noturna-no-dia-certo-165843/app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:47) · [OS6 chamados:358](/home/ronald/wt-codex-saida-noturna-no-dia-certo-165843/app/chamados/tests/test_os6_relogio_memoria.py:358) · [OS6 ponto:203](/home/ronald/wt-codex-saida-noturna-no-dia-certo-165843/app/ponto/tests/test_os6_turno_aberto_saida.py:203) · [Fábrica:35](/home/ronald/wt-codex-saida-noturna-no-dia-certo-165843/app/chamados/tests/duble_pergunta.py:35)
+
+### Mutante
+
+Apliquei o patch abaixo em memória. Sem a guarda, a cascata acrescentou `('fechar', 10)` e falhou na asserção original da ordem das chamadas. [Asserção:288](/home/ronald/wt-codex-saida-noturna-no-dia-certo-165843/app/chamados/tests/test_e4b_c4v7_memoria.py:288) [nao verificado]
+
+```diff
+--- a/app/chamados/signals.py
++++ b/app/chamados/signals.py
+@@ -247,10 +247,6 @@
+     def _fechar():
+         from core.observ import engolir
+         with engolir('chamados.signals', 'fechar_beco_da_disputa', disputa_id=disputa_id):
+-            if instance.via_resolucao == instance.VIA_FATO_OCUPADO:
+-                from chamados.services.materializacao import perguntas_prontas_da_disputa
+-                if perguntas_prontas_da_disputa(instance.disputa).exists():
+-                    return
+             from chamados.services.becos import fechar_beco_da_disputa
+             fechar_beco_da_disputa(disputa_id)
+     transaction.on_commit(_fechar)
+```
+
+Suite inteira, execução do `post_save` com ORM real e certificação pelo Code e pelo opus [nao verificado]. [nao verificado]
+
+## 12/12 17:01 · sessao 58c46c3db8a2 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: verde 1 | proximo: certificação pelo Code e pelo Opus | onde: app/chamados/tests/test_e4c_f5_duble_conforme.py:20
+
+O contador da cópia deu **89 na base `7f73a7391` e 90 na a25**. A única alteração desta volta foi atualizar `ASSERTS_MAIN` de 89 para 90. A cobertura das duas situações foi preservada. [Tabela](chamados/tests/test_e4c_f5_duble_conforme.py:20) · [Contador](chamados/tests/test_e4c_f5_duble_conforme.py:40)
+
+Na tabela abaixo, as linhas da base são de `7f73a7391:app/chamados/tests/test_e3_c8b_sem_banco.py`.
+
+| Caso | O que saiu | O que entrou e o que prova |
+|---|---|---|
+| Noturno com carga | A execução direta do `assertFalse` da base, linha 440. | O mesmo `assertFalse` recebe o dia julgado pelo PK da batida, com o relógio da carga fixado em `ts`. Continua provando que a pergunta encerra com a batida vinculada. [Teste](chamados/tests/test_e3_c8b_sem_banco.py:432) |
+| Noturno avulso | `assertFalse(pergunta_viva(p, hoje=tarefa.ini))`, base linha 442. | O mesmo resultado com `agora=ts` explícito e o mapa de dias fornecido pelo dublê. O uso do juiz real para escolher a plantada pelo dia julgado está coberto em `ponto`, nos caminhos avulso e com carga. [C6](chamados/tests/test_e3_c8b_sem_banco.py:445) · [Juiz real](ponto/tests/test_dia_da_batida_resto35a8.py:580) |
+| Pré-carga da grade | `carregar_janela.assert_called_once_with(colab, ate=AGORA)`, base linha 581. | O caminho atual passa o corte `AGORA` e o lote da janela diretamente ao juiz. O teste de `ponto` verifica uma única leitura para dois colaboradores e um julgamento por colaborador com a respectiva ata. Essa é a prova do comportamento que a chamada antiga protegia. [Implementação](ponto/turnos.py:3373) · [Corte](chamados/tests/test_e3_c8b_sem_banco.py:585) · [Leitura única](ponto/tests/test_dia_da_batida_resto35a8.py:793) |
+| Chamada ao juiz da grade | A forma anterior de `juiz.assert_called_once_with(...)`, base linha 582. | A chamada única continua conferindo colaborador, período, vínculos, ata, corte e dados já lidos. Agora também confere `ids_da_carga=carga._colabs`. [Teste](chamados/tests/test_e3_c8b_sem_banco.py:585) |
+| Identidade do lote | — | Entrou `self.assertIs(juiz.call_args.kwargs['ids_da_carga'], carga._colabs)`. Prova que o juiz recebe o próprio objeto da carga. É o único acréscimo contado pelo selo, que conta `assert` e `self.assert*`. [Assert](chamados/tests/test_e3_c8b_sem_banco.py:588) · [Contador](chamados/tests/test_e4c_f5_duble_conforme.py:40) |
+
+O selo existente, executado isoladamente em memória, acusou `90 != 89` antes do ajuste e passou com 90. O mutante que apaga apenas o `assertIs` de identidade, mantendo a tabela em 90, produziu `89 != 90`. [Selo](chamados/tests/test_e4c_f5_duble_conforme.py:88) · [Assert removido no mutante](chamados/tests/test_e3_c8b_sem_banco.py:588)
+
+Suite inteira, execução dos casos de `ponto` citados e comportamento em produção nesta volta [nao verificado]. [nao verificado]
 
 ## 12/12 16:54 · sessao a64be17544da · LIMPEZA-3-DISCO-1212-1318 · construtor · origem=Code
 
@@ -1983,60 +2043,4 @@ OBRA: FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO
 LEI-AKITA: origem=app/ponto/tests/folha_c89_sonda.py:183, testemunha=app/ponto/services/fechamento.py:674 e app/chamados/reconciliador.py:1665, RED=app/ponto/tests/test_folha_online_defasagem_c90.py:31, quem-mais-le=app/ponto/tests/folha_c89_juntar_diff.py:99 e app/scripts/folha_c21_sessao.sh:56, juizes novos=0, padrao=Transactional Outbox
 ```
 
-## 12/12 16:07 · sessao d9a88569545f · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: verde 1 | proximo: certificação pelo Code e pelo opus | onde: app/chamados/tests/test_e3_c8b_sem_banco.py:568
-
-O teste isolado passou. A carga em memória agora inclui `_colabs`, e o teste exige que o juiz receba esse mesmo objeto em `ids_da_carga`. Removi a expectativa de chamada a `_turnos_e_dias` porque o método atual chama o juiz diretamente. `app/chamados/tests/test_e3_c8b_sem_banco.py:579` `app/chamados/tests/test_e3_c8b_sem_banco.py:588` `app/ponto/turnos.py:3373`
-
-O censo por AST encontrou apenas o caso corrigido. O diff ficou restrito ao teste e ao relatório. `app/r.md:3` `app/chamados/tests/test_e3_c8b_sem_banco.py:568`
-
-O teste na base falhou por falta de `_colabs`. Com o mutante aplicado em memória, falhou porque o juiz recebeu `None` em `ids_da_carga`. `app/chamados/tests/test_e3_c8b_sem_banco.py:585` `app/ponto/turnos.py:3379`
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -3377,4 +3377,4 @@
-         turnos, _ = _carregar_dias_das_batidas(
-             [cid], ini, self.fim, self._vinculos, celulas_fornecidas=celulas, ate=ate,
--            batidas_lidas=self._batidas_lidas, celulas_lidas=self._celulas_lidas, ids_da_carga=self._colabs,
-+            batidas_lidas=self._batidas_lidas, celulas_lidas=self._celulas_lidas, ids_da_carga=None,
-         ).get(cid, ([], {}))
-```
-
-Suite de 402 testes e certificação pelo Code e pelo opus [nao verificado]. [nao verificado]
-
-```text
-Ajusta teste da grade ao repasse dos colaboradores da carga [nao verificado]
-```
-
-## 12/12 16:06 · sessao 5d57116eeb65 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · leitura · origem=Code
-
-RESUMO: bloqueia 2 | proximo: B REDUZIR ESCOPO, corrigir a forma do HPD e validar os dois pares de pausa na origem | onde: app/escala/models.py:696
-
-**DECIDIDO PELA LEI — PARADA 3 e LEI-AKITA 1, 2, 6 e 9. B, contestável.** O laço disparou porque o `onde` ficou em `app/escala/models.py` e a contagem subiu de 1 para 3. A triagem confirma dois bloqueios e retira a exceção SDF dos critérios de pouso. A próxima volta fica restrita à guarda de cadastro e à lista única do DP, como manda o 1615, com o juiz de intervalo aprovado às 12:25. `x_verif_c27.md:1` · `x_verif_c30.md:1` · `CLAUDE.md:193` · `CLAUDE.md:11` · `CLAUDE.md:24` · `CLAUDE.md:31` · `x_aval_1615.txt:1` · `x_aval_desenho_1225.txt:1`
-
-### Os três pontos da c30
-
-1. **HPD falso ou vazio — bloqueia.** O wizard e `salvar_tipo` convertem entradas que não são mapas em `{}`. O Admin entrega o valor do `JSONField` ao mesmo `save()` sem essa conversão. Pelo código, o caminho do Admin e um `save()` direto podem persistir `[]`, `False`, `0` e `""` quando o restante do cadastro é válido. A derivação de escala também pode copiar um valor legado, pois clona o tipo e salva. POST real do Admin [nao verificado]. A sonda tem **0 dos quatro em 407 tipos**: 304 `None`, 55 `{}` e 48 mapas preenchidos. Basta **uma linha trocada** em `:696`, de `if not m:` para `if m is None:`. `{}` segue válido pelo laço vazio e os quatro valores chegam ao erro de forma que o quadro já exibe. A entrada literal `ENTRADA-DE-OBRA` está [nao verificado]. Pela regra de entrada por classe e pelo MENOS-E-MAIS, o caminho de escrita alcançável justifica a cura dentro desta volta, sem abrir obra de saneamento de estoque. `app/escala/views_wizard.py:53` · `app/escala/services/cadastro_tipo.py:267` · `app/escala/admin.py:7` · `app/escala/services/cadastro_tipo.py:376` · `app/escala/services/cadastro_tipo.py:425` · `app/escala/services/cadastro_tipo.py:438` · `app/escala/models.py:203` · `app/escala/models.py:695` · `app/escala/models.py:812` · `app/relatorios/pendencias.py:149` · `x_sonda_prod_1606.txt:2` · `app/docs/CORTES.md:462` · `app/docs/CORTES.md:628`
-
-2. **SDF — a c30 cumpre os cortes lidos juntos.** O 0912 manda esperar `SDF-CADASTRO`, com cadastro nomeado e leitor, e veda inferir SDF por empresa ou texto. O 1615 mantém SDF entre as exceções da guarda, cujo uso depende desse cadastro. A L-031 trata a indenização do intervalo suprimido pelo cadastro, e a guarda atual lê `intervalo_indenizavel` para dispensar o piso de 60. A sonda traz `campos_sdf: []`. O BACKLOG registra o cadastro de feriado da O275 como retido. Portanto, uma semanal com pausa zero e flag desligada deve ser recusada e aparecer no quadro. O aviso da tela é uma orientação manual. A publicação dos cortes de dezembro em `CORTES.md` está [nao verificado]. `x_aval_0912.txt:1` · `x_aval_1615.txt:1` · `app/docs/LEIS.md:79` · `CLAUDE.md:37` · `app/docs/BACKLOG.md:1745` · `x_sonda_prod_1606.txt:40` · `app/escala/models.py:582` · `app/escala/models.py:844` · `app/templates/escala/tipos_lista.html:35`
-
-3. **Pausas sobrepostas — bloqueia.** A sonda tem **0 sobreposições** e **1 tipo com dois pares**, o pk 548, com janelas separadas. No exemplo 08–17 com `12:00–12:30` nos dois pares, a base recusava pelos 30 minutos do primeiro par. Na c30, os dois pares chegam ao juiz, a soma dá 60 e a guarda examina só o primeiro. O `save()` pode passar e o quadro omite o tipo. A cura mínima é ampliar `_validar_intervalo_dentro_do_turno`, em `:641`, substituindo o teste escalar em `:664`–`:679` por uma passagem sobre `pausas_cadastradas()`. Meça cada par em relação à entrada, preserve a virada e exija que cada pausa caiba no turno e comece no fim da anterior ou depois, na ordem do cadastro. O RED chama `TipoEscala.save()` com o exemplo do laudo, exige mensagem de sobreposição e prova que nada foi gravado. O controle mantém duas pausas separadas de 30 minutos e aceita o cadastro. `x_sonda_prod_1606.txt:8` · `x_sonda_prod_1606.txt:24` · `x_diff_base_c30.patch:56` · `x_verif_c30.md:9` · `app/escala/models.py:259` · `app/escala/models.py:295` · `app/escala/models.py:304` · `app/escala/models.py:641` · `app/escala/models.py:664` · `app/ponto/juiz_batida.py:151` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:51`
-
-### Contrato final da próxima volta
-
-| Entrega | Arquivos e prova de aceite |
-|---|---|
-| **Guarda de cadastro** | `app/escala/models.py` continua lendo `intervalo_cadastrado(self, data)` em `app/ponto/juiz_batida.py`. Jornada acima de 6 h com pausa abaixo de 60 e flag desligada falha com motivo. Em `app/escala/tests/test_intervalo_piso_art71_cadastro.py` e `app/escala/tests/test_hpd_art71.py`, provar 0/59/60, padrão e HPD, dispensa ligada inclusive no fim de semana, os quatro HPDs falsos recusados com `None` e `{}` aceitos, e a geometria dos dois pares. Para a geometria, cobrir também segundo par fora do turno e duas pausas contíguas na virada. Preservar as recusas de 15 minutos que já existiam na base. `app/escala/models.py:17` · `app/escala/models.py:633` · `app/escala/models.py:653` · `app/escala/tests/test_hpd_art71.py:71` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:13` · `x_aval_desenho_1225.txt:1` |
-| **Uma lista de leitura para o DP** | `app/escala/views.py`, `app/relatorios/pendencias.py` e `app/templates/escala/tipos_lista.html` projetam o resultado da mesma guarda, uma linha por tipo vigente. Em `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py`, o GET real mostra uma única 157 com legado sintético `fixo`, 0 de 60 e flag desligada, mesmo com dois vínculos. Mostra também cada HPD ilegível com código e motivo, mantendo a 157 visível. Provar início e fim inclusivos e acesso exclusivo do DP ao quadro. `x_sonda_prod_1606.txt:33` · `app/escala/views.py:121` · `app/escala/alimentacao.py:227` · `app/relatorios/pendencias.py:135` · `app/templates/escala/tipos_lista.html:41` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:173` |
-| **Fecho** | RED contra a c30 nas duas regressões de aceite, GREEN e mutantes que reintroduzam o retorno por falsidade ou ignorem o segundo par. Preservar as provas do leitor histórico e do DNA livre em `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py` e conferir a restauração das fixtures pedida às 12:25. O Code confere a triagem antes de abrir a volta. Depois, verificador contra este contrato, suíte inteira verde e **Opus final novo** sobre a mesma árvore. Valem os limites de competência exportada, dados de escala e vínculo e L-117. `CLAUDE.md:154` · `CLAUDE.md:170` · `CLAUDE.md:193` · `.claude/skills/cura-e-selos/SKILL.md:38` · `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:157` · `app/docs/LEIS.md:138` · `x_aval_desenho_1225.txt:1` |
-
-### Fila
-
-- **`SDF-CADASTRO`** recebe a exceção automática, com campo nomeado e leitor. **`CCT-CADASTRO-CONTRATO-1112-0915`** recebe a primeira linha da regra no contrato da ABRANGÊNCIA e o tratamento dos mínimos por CCT. O 1615 retirou pautas, reacendimento, fecho local e alterações na fábrica desta obra. `x_aval_0912.txt:1` · `x_aval_1615.txt:1` · `app/docs/BACKLOG.md:1835`
-- **Qualidade do cadastro e do Plano** recebe a queda da lista antiga com CSV `'0,7'`, os demais CSVs legados e folgas ilegíveis, a chave HPD `'00'`, a personalizada vazia, o diagnóstico de meio par escalar e a agregação de vários erros no mesmo tipo. A ampliação da faixa de 15 minutos para rejeitar uma jornada fixa de 5 h sem pausa declarada sai desta volta, pois o 1615 delimitou a mudança a jornadas acima de 6 h. `x_verif_c30.md:9` · `app/templates/escala/tipos_lista.html:116` · `app/escala/models.py:230` · `app/escala/models.py:844` · `app/escala/models.py:876` · `app/relatorios/pendencias.py:149` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:75` · `x_aval_1615.txt:1`
-
-A conclusão é de leitura estática. A associação integral da cópia ao hash, a execução dos REDs e da suíte da c30, e a implantação em produção estão [nao verificado]. `x_verif_c30.md:3` [nao verificado]
-
-_2464 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2466 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
