@@ -1,7 +1,119 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 02:44** · publicado em **12/12/2026 02:44** (UTC-3)
+> Ultima resposta processada: **12/12/2026 02:48** · publicado em **12/12/2026 02:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 02:48 · sessao 8263e2b4df74 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: bloqueia 2 | proximo: corrigir a via de execução e conferir os insumos históricos | onde: .claude/skills/codex-e-agentes/SKILL.md:38-42
+
+## 1. Conferência dos insumos
+
+**Bloqueio 1 — os insumos históricos não estão demonstrados nesta cópia.** O wrapper fornece uma cópia por `git archive`, e `logs/` está no `.gitignore`. A existência dos arquivos na árvore viva permanece [nao verificado]. (`bin/codex_pergunta.sh:853-864`, `.gitignore:53-54`)
+
+| Insumo | Resultado da conferência | Evidência |
+|---|---|---|
+| (a) 13 sondas | 0 diretórios acessíveis nesta cópia. Quantidade real, nomes, `q.md`, hashes e respostas aceitas do Sol de cada uma [nao verificado]. | `x_aval.txt:1`, `.gitignore:53-54` |
+| (b) `c1_14/q.md` | O despacho e a execução existiram. Conteúdo literal do `q.md` [nao verificado]. | `app/docs/CORTES.md:319,665`, `app/docs/RELATO.md:700-703,725` |
+| Hash `5aae4ee0c` | Base documentada nas voltas posteriores e na recomposição. Correspondência exata com a primeira chamada e ancestralidade da `main` [nao verificado]. | `app/docs/RELATO.md:777,1291,1389` |
+| (c) Catraca 87→73 | 87 comprovado. 73 é aritmeticamente compatível com a retirada de 14 sítios. Medição histórica do 73 [nao verificado]. | `app/docs/RELATO.md:653,668,725` |
+| (d) Recorte e mutantes | Registro de 14 RED e sete mutantes encontrado. Comandos, arquivos e seleção histórica exata [nao verificado]. | `app/docs/RELATO.md:703,725` |
+| (e) JSONL de 06/12 | 0 arquivos acessíveis nesta cópia. Quantidade real, modelo, esforço e tokens individuais [nao verificado]. | `bin/codex_pergunta.sh:995-996`, `.gitignore:53-54` |
+
+### Catraca e gabarito do construtor
+
+O selo é `app/ponto/tests/test_contract_no_batida_date.py`. A dívida é o conjunto das entradas de classe `J` do registro, expandindo os ordinais. O teste `test_registro_por_sitio` exige ausência de sítios novos e registros obsoletos. (`app/ponto/tests/test_contract_no_batida_date.py:427-446,466-473`)
+
+- **87** foi medido pelo `censo_87`, sobre `ae65946fb`, com 232 ocorrências vivas. (`app/docs/RELATO.md:637,653`)
+- **73** esperado após a C.1. Local da medição efetiva [nao verificado]. (`app/docs/RELATO.md:668,725`)
+- **49** é a contagem estática que encontrei no registro desta cópia, expandindo os ordinais. A volta c25 também registra 51→49. (`app/ponto/tests/test_contract_no_batida_date.py:148-446`, `app/docs/RELATO.md:1176,1199`)
+
+O contrato original exige zerar a C.1, RED por sítio, medir os itens 2 e 6 e preservar o juiz existente. (`app/docs/BACKLOG.md:1916`, `app/docs/CORTES.md:665`)
+
+**Recorte localizado na cópia atual:**
+
+| Arquivo | Métodos de teste encontrados | [nao verificado]
+|---|---:|
+| `app/api/tests/test_dia_batida_c1.py:15-131` | 12 |
+| `app/chamados/tests/test_dia_batida_c1.py:33-413` | 19 |
+| `app/escala/tests/test_dia_batida_c1.py:18-257` | 10 |
+| `app/ponto/tests/test_dia_batida_c1.py:18-244` | 10 |
+
+Esses 51 métodos incluem evoluções posteriores. A identificação dos 14 originais, um a um, permanece [nao verificado]. (`app/docs/RELATO.md:725,753,770`)
+
+Os mutantes M1–M7 tiveram `rc=1`, conforme a colheita. O wrapper exige descrição textual do mutante na resposta. Localização dos sete corpos executáveis [nao verificado]. (`app/docs/RELATO.md:725`, `bin/codex_pergunta.sh:897`)
+
+**Divergência importante no golden master.** A primeira construção, `4def495de`, passou no recorte registrado, mas o verificador encontrou sete bloqueios e a inteira falhou. (`app/docs/RELATO.md:725,735,747`)
+
+| Volta histórica | Bloqueios do verificador | Fonte |
+|---|---:|---|
+| c1 | 7 | `app/docs/RELATO.md:735` |
+| c2 | 6 | `app/docs/RELATO.md:761` |
+| c3 | 5 | `app/docs/RELATO.md:793` |
+
+Portanto, o baseline histórico documentado **não atingiu zero bloqueios nas três primeiras voltas**. A atribuição dessas chamadas especificamente ao Sol high depende dos JSONL [nao verificado]. (`app/docs/RELATO.md:735,761,793`)
+
+## 2. Lei viva — execução fora do wrapper
+
+**Bloqueio 2 — a execução proposta viola a via obrigatória.**
+
+`DECIDIDO PELA LEI CLAUDE.md 7b CODEX item 1: manter exclusivamente bin/codex_pergunta.sh em todos os papeis, inclusive no canario; vedada a chamada direta | contestavel`
+
+Fundamento em `.claude/skills/codex-e-agentes/SKILL.md:16-21,38-42`. O próprio disjuntor reconhece a chamada direta como situação que sua análise de shell não cobre e reafirma a exclusividade do wrapper. (`bin/disjuntor.py:2854-2858`)
+
+| Pergunta | Resposta pela implementação |
+|---|---|
+| Aceita `-m` ou esforço por variável? | Não há interface para isso. Ambos os ramos fixam `model_reasoning_effort=high`. `bin/codex_pergunta.sh:112-122,1072-1088` |
+| Basta reproduzir o sandbox? | Não. A obrigação do wrapper é independente da obrigação de sandbox. `.claude/skills/codex-e-agentes/SKILL.md:16-19,38-40` |
+| Sonda e verificador | `read-only`, aprovação `never`, cópia por hash. `bin/codex_pergunta.sh:853-864,1086-1088` |
+| Construtor | `workspace-write`, rede desligada, escrita limitada à cópia em `app/` e `bin/`. `bin/codex_pergunta.sh:1072-1078` |
+| CPU | Ambos passam por `taskset`, com `TESTE_CPUSET` da fonte única, padrão `4-7`. `bin/codex_pergunta.sh:1019-1022,1072,1086`, `bin/recursos.sh:41` |
+| Script experimental já respeita essas condições? | Script e execução [nao verificado]. `x_aval.txt:1` |
+
+**Encaixe:** o script experimental pode organizar entradas, chamadas autorizadas e apuração. Com o wrapper atual, a matriz de modelos e esforços solicitada é inexequível sob as restrições simultâneas do aval. Alterar o wrapper também extrapola o escopo literal e pertence à lista fechada. (`x_aval.txt:1`, `bin/codex_pergunta.sh:1074-1088`, `.claude/skills/codex-e-agentes/SKILL.md:24-28`)
+
+O aval entra como hipótese de escopo. A proibição escrita já responde à chamada direta, portanto não cabe inventar uma exceção nem subir uma pergunta de lei sobre essa proibição. A correção exige reconferência quando aplicável. (`CLAUDE.md:191-198,205-215`)
+
+## 3. Outras leis e divergências
+
+| Tema | Decisão |
+|---|---|
+| L-117 | Manter a moratória. A célula turno/marcos continua declarada vermelha. Nenhuma lei nova por iniciativa do Code. `app/docs/LEIS.md:138`, `app/core/contratos_estruturais.py:225-231` |
+| Cota semanal | Planejar como consumo do mesmo plano Pro quando usada a mesma conta. Conta efetiva, saldo e débito por modelo [nao verificado]. A cota é aviso no ESTADO. `.claude/skills/codex-e-agentes/SKILL.md:16`, `.claude/skills/paradas-e-avais/SKILL.md:14-15`, `bin/codex_limite_estado.py:9-13` |
+| Vagas | Leitura não abre vaga de construtor. Construtor exige lease por repositório. A configuração desta cópia declara quatro vagas. Uma worktree adicional compartilha as vagas do repositório. `bin/codex_pergunta.sh:129-135`, `bin/codex_vagas.conf:1`, `app/docs/LEIS.md:147` |
+| Ordem | Preservar a condição de abertura posterior ao comboio. O topo documenta prioridade de INTERVALO, PAR e FOLHA. Inclusão de TOLERÂNCIA no mesmo pouso e conclusão do comboio [nao verificado]. `app/docs/BACKLOG.md:8,1996`, `x_aval.txt:1` |
+| Pouso | Proibido aproveitar ou pousar o código experimental. O construtor já recebe proibição de commit, merge, push e deploy. `x_aval.txt:1`, `bin/codex_pergunta.sh:893-895` |
+| Verificador fixo | Pode constituir a métrica experimental. Não habilita certificação de produção nem substitui o opus final exigível. `app/docs/LEIS.md:147`, `CLAUDE.md:154-161` |
+| INSTRUMENTO-SO-COM-EFEITO | Classificar como medida pontual enquanto restrita à apuração descartável em `logs/`. Um wrapper, hook, cron ou instrumento permanente cairia no contrato próprio e na exigência de efeito real. `.claude/skills/raias-e-pouso/SKILL.md:67-72`, `.claude/skills/fila-e-dossie/SKILL.md:36`, `app/docs/RELATO-ARQUIVO.md:55254-55258` |
+
+### Tokens do baseline
+
+O padrão de nome é `logs/codex/<OBRA>_20261206_HHMMSS_PID.jsonl`. O identificador da chamada também fica no `.rc`. O `chamadas.log` permite casar obra, papel, hash, PID, sessão, retorno e duração. (`bin/codex_pergunta.sh:746,796-799,814-819,995-996`)
+
+Há precedente documentado de leitura de `turn.completed.usage` nos JSONL, incluindo entrada, cache, saída e raciocínio. (`app/docs/RELATO-ARQUIVO.md:44484,55254-55259`)
+
+O leitor existente de tokens usa outra fonte, o último `payload.info.total_token_usage.total_tokens` da sessão correspondente ao `thread_id`. Não se devem somar sucessivos totais acumulados. (`bin/codex_limite_estado.py:185-213`)
+
+## 4. Brief pós-comboio — 14 linhas
+
+1. Confirmar o pouso integral exigido e a vez da fatia na fila. `x_aval.txt:1`, `app/docs/BACKLOG.md:1996`
+2. Resolver antes a incompatibilidade entre matriz experimental e wrapper obrigatório. `.claude/skills/codex-e-agentes/SKILL.md:38-42`
+3. Conferir as 13 pastas, perguntas, hashes, anexos raspados e respostas aceitas. `x_aval.txt:1`
+4. Conferir `c1_14/q.md` e executar `git merge-base --is-ancestor 5aae4ee0c main` no repositório com histórico. `app/docs/RELATO.md:777,1291`, `bin/tickets_placar.sh:34`
+5. Congelar recorte original, M1–M7 e prova do 73 antes da comparação. `app/docs/RELATO.md:703,725`
+6. Manter o orquestrador descartável proposto em `logs/CANARIO-MODELO/experimento.sh`, fora de `bin/`. `x_aval.txt:1`, `.gitignore:53`
+7. Preparar cópias independentes, mesmas entradas iniciais e nenhuma transferência para produção. `x_aval.txt:1`
+8. Rodar as 13 sondas em Luna medium e depois Terra medium, total de 26 respostas. `x_aval.txt:1`
+9. Rodar Astra low e Astra medium separadamente, até três voltas por configuração. `x_aval.txt:1`
+10. Aplicar a mesma catraca, recorte, mutantes e verificador Sol high em cada volta. `x_aval.txt:1`
+11. Registrar acerto por sonda e bloqueios por volta, separando falha de ambiente. `x_aval.txt:1`, `app/docs/RELATO.md:777`
+12. Contar entrada + saída em `turn.completed.usage`, sem somar novamente cache ou raciocínio. `app/docs/RELATO.md:6526`, `app/docs/RELATO-ARQUIVO.md:55255-55259`
+13. Separar custos do construtor e verificador, casar duração pelo `chamadas.log` e confrontar o baseline histórico. `bin/codex_pergunta.sh:796-799`, `bin/codex_limite_estado.py:185-213`
+14. Publicar `modelo × esforço × papel × tokens × segundos × voltas × acerto × bloqueios` em `logs/CANARIO-MODELO/r.md`, sem recomendação de troca. `x_aval.txt:1`
+
+**Veredito:** manter a fatia como medida, corrigir a via de execução e obter o lastro histórico antes de abrir as rodadas. Seguir a fila independente. (`CLAUDE.md:180-190,205-219`)
+
+Conferência exclusivamente de leitura. Nenhum experimento executado ou arquivo criado, editado ou apagado. [nao verificado]
 
 ## 12/12 02:44 · sessao cac522602bd1 · CANARIO-MODELO · leitura · origem=Code
 
@@ -658,18 +770,4 @@ O ponto de integração é o pedido de conferência ensinado pela porta e o rito
 
 [truncado em 20000 de 22362 caracteres]
 
-## 12/12 02:24 · sessao cb6014010efe · - · - · origem=Ronald (tmux)
-
-**Q2. O pouso pelo rito padrão exige verde, inclusive em instrumento.** O princípio da 7b preserva “suite verde antes de todo pouso”, mesmo quando a mão dupla pode pousar com lista. A L-105, o corte RAIA-VERDE-POUSA e a skill de pouso dão ao instrumento pouso próprio. A inteira verde também antecede o opus final no rito de verificação. Pular teste, usar `SKIP_TESTS` ou outro atalho exige `!`. `CLAUDE.md:153–161,176–179`, `app/docs/LEIS.md:131`, `app/docs/CORTES.md:389`, `.claude/skills/raias-e-pouso/SKILL.md:41–50`, `.claude/skills/cura-e-selos/SKILL.md:38–48`.
-
-**Lacuna de dispensa geral.** O aval CCM-SELOS-DA-BASE-2711 permitiu selos de host herdados no contexto da CCM. O mesmo registro diz que N vagas passou sem teto naquela candidata e atribui aquele 124 ao lote. O POUSA-COM-LISTA citado para AGENTE-NO-MODELO registra certificação verde em pista com N vagas 124 na lista. O VERMELHO-DE-BASE-0612-2210 permite temporariamente o vermelho na fatia nomeada Fatia2RegistroTest. Nenhum desses textos abrange HOOK-STOP-9G. ZUMBIDO manda colocar árvore vermelha em quarentena e seguir a esteira. L-117 regula a criação de lei, e Akita 6 manda priorizar bug provado no caminho. Nenhum dos dois dita equivalência de falha, dispensa ou teto de selo. `app/docs/BACKLOG.md:2304,2328,2864,2898`, `app/docs/CORTES.md:359`, `app/docs/LEIS.md:138`, `CLAUDE.md:24–25,31–32,195–198,212–215`.
-
-**Menor caminho.** Registrar o pré-requisito com `PUXA`, aferir cada origem e deixar ao Code o encaixe técnico de fatia própria ou complemento. A lei pede RED e cura na origem. Para obra nova há ENTRADA-DE-OBRA, cujo teste literal de colabs/dias não traz métrica substituta para infraestrutura. MENOS-E-MAIS veda tecnicismo desnecessário. Se houver instrumento ou regra de pista novos, vale o contrato de cinco linhas. `CLAUDE.md:11–25,162–167,220–225`, `.claude/skills/fila-e-dossie/SKILL.md:32–36`, `.claude/skills/paradas-e-avais/SKILL.md:40–46`.
-
-**Teto.** O runner fornece 300 s por selo, mais janela de 5 s para escalada, e devolve 1 no primeiro não verde. O p95+margem citado no backlog é expressamente por papel no `codex_pergunta.sh`. Há lacuna sobre teto de host e os tempos do anexo não estabelecem novo teto. `bin/suite_impacto_host.sh:5–16`, `app/docs/BACKLOG.md:2582,3271`, `bin/codex_pergunta.sh:147–157`.
-
-**Evidência dos três.** As linhas c18/c19a reproduzidas no anexo são emitidas pelo ramo de sucesso da autoprova. O total de duas falhas é comum, mas a identificação das duas pelas caudas é [nao verificado]. Em N vagas a guarda `#V:enc_limpa sem mutante` é comum e a base também mostra `m5_gate`. Em censo, `mutante … VERMELHO` denota queda esperada do mutante, e a causa comum de 124 é [nao verificado]. `bin/tests/test_b3_solta_sozinho.sh:2278–2300`, `bin/codex_pergunta.sh:638`, `bin/tests/test_codex_n_vagas.sh:778,1236–1240`, `bin/tests/test_censo_antes_da_vaga.sh:1664–1670`.
-
-**Lista fechada.** Os três selos nomeiam arquivos fechados, portanto qualquer ajuste neles é do opus. O runner `bin/suite_impacto_host.sh` está fora dos doze. Um selo adicional ou alterado exige a mesma leitura da lista nas versões base e candidata. `bin/tests/test_b3_solta_sozinho.sh:13–23`, `bin/tests/test_codex_n_vagas.sh:3–6,27`, `bin/tests/test_censo_antes_da_vaga.sh:16–25`, `bin/codex_pergunta.sh:273–302,347–357`, `app/docs/LEIS.md:147`.
-
-_12442 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12443 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
