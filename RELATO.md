@@ -1,5 +1,5 @@
 
-PAREI: censo-CRON-NAO-CABE-SOMBRA-87-MIN | espera Codex
+PAREI: censo-CRON-NAO-CABE-SOMBRA-87-MIN | espera Codex -- RESPONDIDA por brief_c16.md 10:05 (disjuntor --censo rc=0)
 
 RESPONDIDA por COLHE-0958 (09:58): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (09:41): PAREI: ! CLEAR | espera Ronald
@@ -2584,6 +2584,14 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 09:43 PUXADA CRON-NAO-CABE-SOMBRA-87-MIN c15 -> pista3: c14 aprovada 06/12 recomposta sobre a main 6d4b3f393 por merge-tree sem conflito (313167ec5, arvore 7832d3fb7); inteira_c15 no ar (job 1212094300_313167ec) e pre_c15 no Codex verificador; depois opus final novo com APROVA-DIFF e pouso
 - 09:43 DESPACHO PETREA-CODEX-1212-0945: conferencia do aval -> Codex verificador | construcao -> depois do pouso do comboio, ainda pela regra atual (opus constroi o wrapper, o disjuntor e o CLAUDE.md; opus final novo confere)
 - 09:44 DESPACHO PETREA-CODEX-JA-1212-0950: conferencia do ajuste -> Codex verificador | reescrita da CLAUSULA PETREA no CLAUDE.md -> opus em copia (o wrapper no ar ainda recusa CLAUDE.md ao Codex) e opus final novo | wrapper, disjuntor e selo -> depois do comboio
+- 10:05 colhido CRON-NAO-CABE-SOMBRA-87-MIN inteira_c15/r.rc (09:55 rc=0): Ran 19935 OK (skipped=95, xf=28), CERTIFICA rc=0; NAO pousa ainda: pre_c15 bloqueia 4. Bloqueio 1 reproduzido pela sessao (selos_c15/furo.log): test_furo_encadeado espera 1550 s, da 1548 s (copia 50 s a mao, medida 48) -> construtor_c16; bloqueios 2, 3 e 4 vao anexos ao opus final, que decide fila ou bloqueio
+- 10:05 colhido SELO-SO-QUANDO-MUDA-1212-0840 construtor_c2/r.rc (09:47 rc=0): 77 de 77, 22 mutantes; selo test_volta_intermediaria_rc, CLAUDE.md, skill e .ref pelo opus; commit b0c5bb85b; no ar: inteira_c2 (pista3), selos_todos, ver_c2, e a volta_p33 da PAR com o script novo (prova do pronto)
+- 10:05 colhido PETREA-CODEX-1212-0945 r.rc (09:48 rc=0): bloqueia 4, todos na parte wrapper/disjuntor (p_fora e sandbox, mao_unica, recibo so de CLAUDE.md, selos mistos) = escopo do pouso depois do comboio
+- 10:05 colhido PETREA-CODEX-JA-1212-0950 r.rc (09:48 rc=0): texto minimo conferido; clausula reescrita na copia, commit 1b9e83613 sobre b0c5bb85b; pousa logo depois da SELO-SO-QUANDO-MUDA
+- 10:05 colhido LIMPEZA-2-ALARME-1212-0850 construtor_c1/r.rc (09:51 rc=124): teto, 2 selos parciais aproveitados; pedido partido em construtor_c2a (duracao) e construtor_c2b (remocoes e transferencia), base 313167ec5 da CRON
+- 10:05 colhido SELOS-GRAVAM-NA-RAIZ construtor_c2/r.rc (09:56 rc=124): teto, nada escrito; pedido partido em construtor_c3a (D4, 4 casos) e construtor_c3b (D5)
+- 10:05 colhido LIMPEZA-1-1212-0850 volta_c1b/r.rc (09:46 rc=1): causa = test_alarme_vigia_a_sessao dentro do bwrap (crontab -l perde o setgid e volta vazio), nao e da obra; PUXA LIMPEZA-1-1212-0850 -> LIMPEZA-2-ALARME-1212-0850: ela tira o selo; a volta refaz sobre ela
+- 10:05 colhido LIMPEZA-2-ALARME-1212-0850 opus_c1/b3_solta/r.rc (rc=2): as mesmas 2 falhas da copia antes da mudanca
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
