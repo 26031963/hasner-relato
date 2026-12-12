@@ -1,7 +1,138 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 02:10** · publicado em **12/12/2026 02:11** (UTC-3)
+> Ultima resposta processada: **12/12/2026 02:16** · publicado em **12/12/2026 02:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 02:16 · sessao c6fe83b9f2ae · ATOMICIDADE-PORTA-NO-MAIN · construtor · origem=Code
+
+RESUMO: vermelho | proximo: rodar Ruff em ambiente com o executável disponível | onde: app/ferias/test_hj090_um_juiz.py:27
+
+Removi apenas `CommandError` do import e mantive `call_command`. O `grep` encontrou zero ocorrências de `CommandError`, e o diff contra a base confirma uma única linha alterada. [test_hj090_um_juiz.py](/home/ronald/wt-codex-atomicidade-porta-no-main-021552/app/ferias/test_hj090_um_juiz.py:27)
+
+O comando `ruff check ferias/test_hj090_um_juiz.py ferias/tests/` retornou 127 porque `ruff` não estava disponível no `PATH`. Resultado do lint [nao verificado].
+
+O mutante é recolocar `CommandError, ` antes de `call_command` na linha 27. O RED esperado é `F401` por import sem uso, conforme o log da volta intermediária citado no brief. Execução do mutante [nao verificado].
+
+```text
+Remove import sem uso de CommandError no teste HJ090 [nao verificado]
+
+OBRA: ATOMICIDADE-PORTA-NO-MAIN
+quem-mais-le: nenhum
+LEI-AKITA: origem=F401 apontado na volta intermediária, testemunha=app/ferias/test_hj090_um_juiz.py:27, RED=F401 esperado ao recolocar CommandError [nao verificado], quem-mais-le=nenhum, juizes novos=0, padrao=n/a (instrumento)
+```
+
+## 12/12 02:16 · sessao 2f3c6221116f · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: bloqueia 3 | proximo: volta ao chat | onde: x_contrato_vprox_r.md:1
+
+## Conferência do aval NUCLEO-POUSA-1012-2206
+
+**(a) Diverge. O contrato das 21:38 ficou por escrever.** `contrato_vprox/r.md` devolveu `bloqueia 1` no passo 0 e terminou em **LIMITES**, sem decidir os oito itens. O `BACKLOG` vivo e o `PROXIMO.md` registram o despacho da leitura. O aval das 22:06 pressupõe a entrega desse contrato. `x_contrato_vprox_q.md:3–8`, `x_contrato_vprox_r.md:1–5`, `x_vivo.txt:15`, `x_proximo_nucleo.md:79`, `x_aval_2206.txt:1`.
+
+**(b) Diverge em dois comportamentos.** A negativa acontece por chamada de construtor, mas um cabeçalho exigível sem ID legível vira candidato para **toda obra da fila 1**. Uma falha ao ler o `PROMPTS.md` também recusa cada construtor que chega a essa etapa. A falha de Git pode ter o mesmo alcance quando há cabeçalho ilegível. Além disso, `grava_confere` procura `aval nao confere` em todas as linhas e grava `rc=1` mesmo quando um laudo verde só cita a fórmula do rito. A exigência de corrigir ambos está no aval, e o diff ainda conserva os dois comportamentos. `x_aval_2206.txt:1`, `4eb886264:bin/disjuntor.py:3389–3399,3420–3431,3447–3509`, `4eb886264:bin/tests/test_censo_antes_da_vaga.sh:563,617–622`.
+
+Os outros dois falsos `DIVERGE`, por **cópia sem `logs/`** e **`BACKLOG` velho**, também ficaram como itens de contrato. O bloco das 19:42 os nomeia e o diff acumulado atua na porta do construtor e no selo, sem corrigir a coleta de evidência da conferência. Nesta leitura, o `PROXIMO.md` anexado confirma que a trilha **cita** `4eb886264`, e a linha viva do `BACKLOG` registra o despacho das 21:38, enquanto a linha da cópia ainda diz `ABERTA`. `x_bloco_1942.txt:1`, `x_proximo_nucleo.md:76–79`, `x_vivo.txt:9–11,15`, `app/docs/BACKLOG.md:2891`.
+
+**(c) A ordem está expressa no aval das 22:06.** Ele substitui o das 21:37 e põe o núcleo depois de **PAREI-ESTACIONA c6** e antes de **HOOK-STOP v4**. O vivo confirma a obra PAREI-ESTACIONA e registra seu censo, mas a volta **c6** e seu estado estão [nao verificado]. A **HOOK-STOP v4** está confirmada no `BACKLOG` e no item 5 do aval das 21:10, que ainda previa fila normal de opus. `x_aval_2206.txt:1`, `x_aval_2137.txt:1`, `x_vivo.txt:14,16,23`, `x_prompts_vivo_tail.md:32–34`.
+
+O escopo documentado da PAREI-ESTACIONA aponta para `CLAUDE.md` e `bin/hook_stop_fila1.py`. A HOOK-STOP v4 tem **`bin/disjuntor.py` em comum** com o núcleo, pelo leitor de transcript do B3 e por `_cache_do_dia`, em regiões distintas dos hunks do aval conferido. Alterações efetivas da c6 ou da v4 em `bin/tests/test_censo_antes_da_vaga.sh` estão [nao verificado]. `x_vivo.txt:9–11,14,16,23`, `x_prompts_vivo_tail.md:32–33`, `bin/disjuntor.py:463,3814`, `x_nucleo_diff.patch:5`.
+
+**(d) Confere por leitura quanto ao papel.** A nova negativa vale para abertura de **construtor da fila 1** com brief conforme, tanto pela via Agent com cópia quanto pela via `--construtor` do wrapper. Leitura, verificador e sonda ficam fora dessa nova negativa. Nas duas vias, a recusa chega à trilha como `NEGOU DISJUNTOR CENSO` com o motivo `sem AVAL CONFERIDO`. O wrapper ainda imprime a mensagem genérica sobre `PAREI censo`, cuja cura foi transferida para CUSTO-TURNOS item 4. Uma negativa efetiva após deploy está [nao verificado]. `4eb886264:bin/disjuntor.py:3557–3577,4081–4087,4505–4511`, `bin/disjuntor.py:163,3299–3331,3722–3733,3787–3790`, `bin/codex_pergunta.sh:482,549–551,669`, `x_aval_original.txt:2`.
+
+**(e) Sem conflito textual visível sobre `0cf69a849`.** O vivo confirma que `4eb886264` está fora do `main` e que a base comum é `9fdbeefad`. Os cinco contextos originais dos hunks de `disjuntor.py` casam integralmente, uma vez cada, no `main` da cópia, nas linhas **68, 3006, 3242, 3268 e 4244**. O blob do selo `test_censo_antes_da_vaga.sh` no `main` coincide com o lado antigo do patch, `d7b3aefae`. O laudo de 19:12 também registrou merge textual limpo, sobre o `main` anterior `cbb30a957`. `x_vivo.txt:2–11`, `x_nucleo_diff.patch:2–5`, `bin/disjuntor.py:68,3006,3242,3268,4244`, `bin/tests/test_censo_antes_da_vaga.sh:49`, `x_confere_nucleo_r.md:50–52`.
+
+No lado do `main`, a mudança identificável desde a base é a porta do laudo de `cf96c8a8f`: o leitor `_aprovacoes_da_obra` passou a restringir o recibo a `laudo_*.md`, e a guarda de escrita usa `_final_do_agente`, `laudo_nega` e `_laudo_nega`, chamada em `_pretool`. Esses blocos ficam fora dos hunks do núcleo, que acrescentam `NEG_AVAL`, os auxiliares de conferência, a chamada em `_censo_nega` e o despacho de `--grava-confere` em `main`. O diff integral `9fdbeefad..0cf69a849`, necessário para enumerar todas as demais funções alteradas, está [nao verificado]. `x_confere_nucleo_r.md:3–5,50–52`, `bin/disjuntor.py:2505–2519,2583–2666,3678`, `4eb886264:bin/disjuntor.py:2904–2911,3145–3577,4541–4550`.
+
+## RASCUNHO -- aval diverge, nao executar
+
+1. **Marco de exigência — mudar para o pouso que introduz o núcleo.** Pela L-124 e pelo aval original, ficam isentos os avais já registrados nesse marco, inclusive os que entraram entre o pouso da porta do laudo e o do núcleo. **RED.** Montar dois merges com o mesmo `OBRA:`. Um aval sem recibo, registrado entre eles, passa. Um aval posterior ao segundo merge, sem recibo, recusa o construtor da própria obra. **Pré-mortem.** Escolher o primeiro merge pelo título cobra o passado. Escolher sempre o último permite que um merge de manutenção desloque o marco e isente avais já exigíveis. `app/docs/LEIS.md:145`, `x_aval_original.txt:1`, `4eb886264:bin/disjuntor.py:3203–3225,3479–3496`, `4eb886264:bin/tests/test_censo_antes_da_vaga.sh:573–583`.
+
+2. **Negativa sem vínculo — mudar para parar só a obra.** Pela L-004, pelo aval das 22:06 e pela TUDO-ANDA, a exigência nova só recusa construtor de obra com aval exigível vinculado. Cabeçalho malformado sem vínculo demonstrável ou falha de fonte vira diagnóstico. Havendo vínculo demonstrado, a pendência fica na obra correspondente. **RED.** Com briefs conformes, A tem aval exigível sem recibo e B está livre. Acrescentar uma linha sem ID legível ou simular falha de Git. A recusa identifica A, B abre e o verificador de A pode rodar. Com `PROMPTS.md` ilegível e nenhum vínculo demonstrável, o erro de leitura aparece sem recusa geral por aval. **Pré-mortem.** Tratar erro de fonte como aval de todas as obras esvazia a fila. Engolir o erro pode deixar passar uma pendência sem diagnóstico. `app/docs/LEIS.md:62`, `x_aval_2206.txt:1`, `x_prompts_vivo_tail.md:13`, `4eb886264:bin/disjuntor.py:3447–3509,3557–3577`.
+
+3. **Cabeçalho citado — remover exemplos cercados do conjunto de avais.** Pelo escopo literal do aval original, usar o mesmo conjunto de cabeçalhos efetivos para o censo e para o vínculo no escritor. **RED.** Colocar um aval aparente de A dentro de cercas de crases e de tils, sem recibo. A passa. Repetir o cabeçalho como registro efetivo fora da cerca. A é recusada. **Pré-mortem.** Fechar uma cerca de quatro caracteres com três promove o exemplo a aval. Deixar a cerca aberta depois de um fecho válido esconde o próximo aval real. `x_aval_original.txt:1`, `app/docs/LEIS.md:62`, `4eb886264:bin/disjuntor.py:3242–3251,3278–3281,3320–3339,3459–3461`, `4eb886264:bin/tests/test_censo_antes_da_vaga.sh:500–502`.
+
+4. **Aval mais recente — mudar para uma única exigência.** O aval original exige o mais recente da própria obra. Proposta do rascunho: ordenar pela data e hora demonstráveis do registro e usar a ordem dos registros efetivos para desempatar. Se o carimbo do ID falhar, usar a data e hora explícitas do próprio registro quando suficientes. Se ainda houver ambiguidade sobre qual é o mais recente, pedir correção só para a obra vinculada. O recibo deve usar o ID inteiro, com identidade verificável e caminho seguro, sem depender de o sufixo servir como relógio. **RED.** Dois avais empatados, mais um antigo de carimbo ilegível com data explícita. Só o vencedor tem recibo verde e a obra passa. Retirar o recibo do vencedor faz a obra recusar mesmo com os demais verdes. **Pré-mortem.** Exigir todos cria pendências extras. Recortar IDs com espaço pode fazer o recibo de um valer por outro. A lei citada define o alcance singular. O desempate é uma escolha deste rascunho. `x_aval_original.txt:1`, `app/docs/LEIS.md:62,138`, `4eb886264:bin/disjuntor.py:3252–3255,3457–3459,3490–3509`, `4eb886264:bin/tests/test_censo_antes_da_vaga.sh:526–543`.
+
+5. **Dispensa literal — remover a restrição de posição.** Pelo aval original e pela L-004, aceitar a linha de Ronald com ID inteiro e motivo, fora de citação, em qualquer posição relativa ao cabeçalho. **RED.** A mesma dispensa libera A antes e depois do cabeçalho. Dentro de uma cerca, com ID diferente ou sem motivo, a recusa permanece. **Pré-mortem.** Ao retirar o teste de posição, perder a validação da cerca, do ID ou do motivo libera uma vaga por exemplo de documentação. `x_aval_original.txt:1`, `app/docs/LEIS.md:62`, `4eb886264:bin/disjuntor.py:3242–3255`, `4eb886264:bin/tests/test_censo_antes_da_vaga.sh:490–498`.
+
+6. **Citação de `aval nao confere` — mudar para julgar o veredicto.** Pelo aval original, pelo das 22:06 e pelo rito `CODEX-FECHA-A-VOLTA-VIVA`, uma citação da fórmula deixa valer o resumo verde com prova do verificador. Divergência efetiva é declarada no resumo, com o motivo no laudo. Proposta do rascunho: se um resumo verde vier com uma declaração explícita de divergência, devolver a inconsistência para correção, sem gravar verde. **RED.** Verde com chamada comprovada e citação em prosa ou bloco grava `rc=0`. Resumo vermelho com motivo grava `rc=1`. Verde sem prova ou com veredicto contraditório devolve `rc=2`, sem gravar recibo novo. **Pré-mortem.** A busca por substring volta a pintar exemplos de vermelho. Confiar só na palavra `verde` pode certificar um laudo contraditório. `x_aval_original.txt:1`, `x_aval_2206.txt:1`, `.claude/skills/codex-e-agentes/SKILL.md:59`, `4eb886264:bin/disjuntor.py:3389–3399,3420–3431`.
+
+7. **Cópia sem `logs/` — remover a inferência de ausência no vivo.** O bloco das 19:42 manda corrigir o falso `DIVERGE`. Na conferência, usar o artefato vivo ou seu recorte fornecido. Se o recorte não resolve o fato, marcar `[nao verificado]`. O ponto a mudar é a coleta do verificador. A leitura de recibo na raiz viva é a referência para a porta em execução. **RED.** Cópia sem `logs/` e anexo vivo com `PROXIMO.md` que cita o núcleo. O laudo confirma a citação. Retirar o anexo produz `[nao verificado]`. **Pré-mortem.** Usar `ENOENT` da cópia como prova repete o falso `DIVERGE`. Aceitar recorte de outro ID pode produzir verde falso. `x_bloco_1942.txt:1`, `x_confere_nucleo_r.md:21–23`, `x_proximo_nucleo.md:76–79`, `.gitignore:53`, `4eb886264:bin/disjuntor.py:3256–3275`.
+
+8. **`BACKLOG` velho — remover a cópia como autoridade de estado.** Pelo bloco das 19:42 e pela leitura na fonte, conferir ordem e estado pela linha viva da obra, com a origem citada. O ponto a mudar é a seleção de evidência no laudo. A porta já recebe a fila pelo `BACKLOG` da raiz viva. **RED.** A cópia diz `ABERTA` e o recorte vivo registra o despacho das 21:38. O laudo registra o despacho. Em um controle com a linha viva realmente incompatível com o aval, o laudo aponta a divergência. **Pré-mortem.** Escolher pela primeira ocorrência ou pelo número de linha antigo troca a evidência viva pela versão da cópia ou pela linha de outra obra. `x_bloco_1942.txt:1`, `CLAUDE.md:3–4,147–148`, `app/docs/BACKLOG.md:2891`, `x_vivo.txt:15`, `bin/disjuntor.py:3144–3155,4198–4208`.
+
+O aval das 22:06 retira a espera pela homologação da comp 11 e mantém selos, opus final e recibo como condições de pouso. A cauda fornecida pula de 22:04 para 22:07. O teor das 22:06 está no anexo literal separado. Selos, recibo e negativa em produção para a futura árvore de pouso estão [nao verificado]. `x_aval_2206.txt:1`, `x_prompts_vivo_tail.md:39–40`, `app/docs/RELATO.md:1497,1522`.
+
+## 12/12 02:15 · sessao 9f7f58e44a91 · ATOMICIDADE-PORTA-NO-MAIN · construtor · origem=Code
+
+RESUMO: verde | proximo: verificação pelo Code e pelo Opus | onde: app/ferias/test_hj090_um_juiz.py:27
+
+- Removi apenas `CommandError` do import e mantive `call_command`. `grep -c` retornou `0`. [app/ferias/test_hj090_um_juiz.py:27](/home/ronald/wt-codex-atomicidade-porta-no-main-012758/app/ferias/test_hj090_um_juiz.py:27)
+- `ruff check ferias/test_hj090_um_juiz.py ferias/tests/` passou com o Ruff 0.17.4 do cache local, executado por um binário temporário já removido. `py_compile` passou em memória, sem gravar `.pyc`. [app/ferias/test_hj090_um_juiz.py:27](/home/ronald/wt-codex-atomicidade-porta-no-main-012758/app/ferias/test_hj090_um_juiz.py:27)
+- RED do lint. O mutante recoloca `CommandError, ` no import. O Ruff na versão-base reproduziu exatamente `F401` na linha 27, coluna 36. [app/ferias/test_hj090_um_juiz.py:27](/home/ronald/wt-codex-atomicidade-porta-no-main-012758/app/ferias/test_hj090_um_juiz.py:27)
+
+```text
+Remove import não usado de CommandError no teste HJ090 [nao verificado]
+
+OBRA: ATOMICIDADE-PORTA-NO-MAIN
+quem-mais-le: nenhum (app/ferias/test_hj090_um_juiz.py:27)
+LEI-AKITA: origem=app/ferias/test_hj090_um_juiz.py:27, testemunha=Ruff F401 em app/ferias/test_hj090_um_juiz.py:27:36 na base, RED=F401 ao recolocar CommandError no import, quem-mais-le=nenhum, juizes novos=0, padrao=n/a (instrumento)
+```
+
+## 12/12 02:12 · sessao 0d65add3ed79 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: verde | proximo: gravar confere.rc e iniciar B2 + 6 | onde: x_proximo_vivo.md:5-6 [nao verificado]
+
+**Volta 5 — correção confirmada.** A célula do BACKLOG agora exige a primeira negativa em produção de obra com aval exigível posterior ao marco. Coincide com o passo 0 e com o contrato. A gravação do recibo desta conferência permanece separada da medição do efeito. `x_vivo_recorte.md:3`, `x_proximo_vivo.md:5`, `x_contrato_2224_r.md:12,94`.
+
+## 1. Itens declarados no ar
+
+| Item | Conferência da cópia | Evidência |
+|---|---|---|
+| 1 | Implementado. Identifica o merge marcado na cadeia de primeiro pai e compara ocorrências da fotografia. Ativação pendente do passo 6. | `x_contrato_2224_r.md:12`, `bin/disjuntor.py:3358–3365,3641–3651`, `bin/tests/test_censo_antes_da_vaga.sh:678–695`, `x_proximo_vivo.md:8,11` |
+| 2 | Parcial. Linha sem ID extraível gera diagnóstico. Campo partido ainda pode ser candidato e causar negativa. O passo 3 já incorpora essa correção ao item 4. | `x_contrato_2224_r.md:20,36`, `bin/disjuntor.py:3652–3669`, `x_proximo_vivo.md:8` |
+| 5 | Comportamento implementado. Dispensa antes ou depois, fora de cerca, ID exato e motivo preenchido. Há ressalva no mutante abaixo. | `x_contrato_2224_r.md:44–48`, `bin/disjuntor.py:3307,3383–3392`, `bin/tests/test_censo_antes_da_vaga.sh:721–730` |
+| B1 | Implementado. Indisponibilidade prevista de PROMPTS ou Git gera diagnóstico. Erro inesperado segue tratamento operacional próprio. | `x_contrato_2224_r.md:76–80`, `bin/disjuntor.py:3347–3354,3620–3640,3730–3735,4279–4286`, `bin/tests/test_censo_antes_da_vaga.sh:626–669,732–798,958–1018` |
+
+**Ressalva do selo do item 5.** O mutante introduz `j > i`, mas o laço atual percorre apenas `ln`, sem definir `j`. A substituição pode produzir `NameError` e o executor aceita qualquer retorno não zero como morte do mutante. Cabe corrigir essa prova na atualização dos mutantes já prevista, preservando o comportamento da dispensa. `bin/disjuntor.py:3368,3383–3392`, `bin/tests/test_censo_antes_da_vaga.sh:1589–1606,1725–1726`, `x_contrato_2224_r.md:47,93`, `x_proximo_vivo.md:9`.
+
+## 2. Conteúdo restante da fatia
+
+| Item | Pendência confirmada | Evidência |
+|---|---|---|
+| B2 | Remover a classificação pelo corpo, preservando prova, hash e escrita atômica. | `x_contrato_2224_r.md:84–88`, `bin/disjuntor.py:3561–3578` |
+| 6 | A primeira linha ainda não decide exclusivamente o veredito. | `x_contrato_2224_r.md:52–56`, `bin/disjuntor.py:3563–3565`, `bin/tests/test_censo_antes_da_vaga.sh:391–404` |
+| 7 | Falta orientar a entrega do recorte vivo de logs. A exigência do ID na pergunta já existe. | `x_contrato_2224_r.md:60–64`, `bin/disjuntor.py:3462–3463,3520–3524,3736–3743` |
+| 8 | Falta orientar a entrega conjunta dos documentos vivos e do literal vigente. | `x_contrato_2224_r.md:68–72`, `bin/disjuntor.py:3736–3743` |
+| 3 | Cabeçalhos cercados ainda entram na seleção e na prova de vínculo. | `x_contrato_2224_r.md:28–32`, `bin/disjuntor.py:3419–3422,3487–3489,3628`, `bin/tests/test_censo_antes_da_vaga.sh:503–505` |
+| 4 | Ainda cobra empatados e candidatos sem carimbo legível. Falta seleção única e tratamento dos IDs partidos. | `x_contrato_2224_r.md:36–40`, `bin/disjuntor.py:3393–3396,3655–3670`, `bin/tests/test_censo_antes_da_vaga.sh:526–546` |
+
+Nenhum dos seis está integralmente realizado. A lista cobre os itens restantes, incluindo a pendência funcional do item 2 no passo 3. `x_aval_0730.txt:1`, `x_proximo_vivo.md:3–9`, `x_contrato_2224_r.md:20,28,36,52,60,68,84`.
+
+## 3. Ordem, histórico e correções anteriores
+
+- **B2-4:** inexistente como item contratual. A referência pertence ao histórico das 00:09. O contrato termina sua enumeração em B1 e B2. `x_proximo_vivo.md:4,104`, `x_contrato_2224_r.md:74–90`.
+- **Ordem vigente:** B2+6 → 7+8 → 3+4 → selos e mutantes → opus final único → pouso marcado. Confere com o literal e com os três proibidos. `x_aval_0730.txt:1`, `x_vivo_recorte.md:16`, `x_proximo_vivo.md:6–12`. [nao verificado]
+- **Passo 3:** correta a referência ao bloco `:541–546` para inverter a expectativa dos campos partidos. Os controles `:696–706` já demonstram diagnóstico, isolamento entre obras e vínculo por ID inteiro. Permanecem. `bin/tests/test_censo_antes_da_vaga.sh:541–546,696–706`, `x_contrato_2224_r.md:24,36,40`, `x_proximo_vivo.md:8`.
+- **Marco:** no pouso, conferir que o `PROMPTS.md` commitado contém os avais já publicados, inclusive o das 07:30. A fotografia efetiva desse futuro merge está [nao verificado]. `x_contrato_2224_r.md:12,94`, `bin/disjuntor.py:3288–3290,3363–3364`, `x_vivo_recorte.md:16`.
+
+## 4. Itens 7 e 8 sem tocar o wrapper
+
+**Realizáveis.** O wrapper já aceita anexos repetidos, resolve os caminhos, raspa o conteúdo e entrega o resultado ao verificador. A pergunta registrada conserva os primeiros 240 caracteres. `bin/codex_pergunta.sh:115,163–166,842–858,872–884,903–910`.
+
+A mudança cabe na orientação de `_censo_nega`, na condição do brief e na prova do insumo entregue. A sessão deve conferir que as evidências sobreviveram à raspagem e ao corte de 300.000 bytes. `bin/disjuntor.py:3462–3463,3736–3743`, `bin/codex_pergunta.sh:884`, `x_contrato_2224_r.md:60–64,68–72,93`.
+
+Nenhuma alteração do wrapper é necessária para esses itens. A mensagem de `#G:censo` permanece atribuída à outra obra. `app/docs/PROMPTS.md:3641`, `x_contrato_2224_r.md:92`.
+
+## 5. Isolamento da fila
+
+Nenhum item da fatia, conforme decidido, introduz negativa geral por indisponibilidade das fontes do aval. B1 preserva o diagnóstico e a negativa individual quando demonstrada a pendência. `x_aval_b1_0125.txt:1`, `x_contrato_2224_r.md:20,76–80`, `bin/disjuntor.py:3620–3640,3660–3670`, `bin/tests/test_censo_antes_da_vaga.sh:958–996`.
+
+O tratamento preexistente do BACKLOG de admissão permanece separado e fora da alteração do item 8. `bin/disjuntor.py:3160–3169,4689–4692`, `x_contrato_2224_r.md:71`.
+
+**Conclusão:** não resta divergência de ordem ou de critério de efeito entre o aval e os registros vigentes. A ressalva do mutante cabe na atualização do selo já contratada. `x_aval_0730.txt:1`, `x_proximo_vivo.md:5–12`, `x_vivo_recorte.md:3`, `x_contrato_2224_r.md:93–94`.
+
+**Limites:** conferência estática, sem sonda, suíte ou gravação de arquivos. Execução dos mutantes, recibo desta volta, ativação e primeira negativa real [nao verificado]. O `r.md` foi entregue nesta resposta, respeitando a restrição de somente leitura. [nao verificado]
 
 ## 12/12 02:10 · sessao 2cb942cb1bd0 · CANARIO-MODELO · leitura · origem=Code
 
@@ -351,142 +482,4 @@ As duas correções pedidas na v3 conferem. A própria linha 14 ainda descreve c
 
 Restauração das fixtures e do leitor semanal, selo LEI-AKITA, RED, mutantes, suíte e prova de cálculo intacto são **trabalho devido da c16**. Resultados [nao verificado]. `x_brief_c16.md:6-13`, `x_brief_c16.md:32-35`, `CLAUDE.md:22-23`, `app/docs/GLOSSARIO.md:11`
 
-## 12/12 01:51 · sessao 0c0dac4684be · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: vermelho | proximo: corrigir o trecho “O que falta” da ENTRADA-DE-OBRA e reconferir antes de reabrir c16 | onde: x_brief_c16.md:14
-
-- aval nao confere: em **JÁ FAZ?**, “O que falta” ainda descreve como pendentes duas condutas que a c15 já tem. A lista de Pendências já lê `TipoEscala.intervalos_abaixo_do_piso()`, o mesmo veredito que a guarda lê, e filtra `devido == 60`. A guarda já julga o turno cadastrado em 12x36 e 24x48 porque aceita o retorno `None` dos ciclos na seleção do turno padrão. Confirmei em memória que um molde 720/0 é recusado e aparece uma única vez na lista, nos dois ciclos, com a alimentação de vínculos simulada. O brief deve dizer que B1 e B3 corrigem a leitura e a seleção do **turno efetivo**, preservando o veredito compartilhado e a cobertura dos ciclos. `x_brief_c16.md:5`, `:7`, `:14`, `app/escala/models.py:583–635`, `:819–832`, `app/relatorios/pendencias.py:135–157`.
-
-### Seis pontos da V2
-
-1. **B1 e B3 — resolvido.** Conferem `intervalo_modo_efetivo` em `:243`, `pausas_do_dia` em `:287`, precedência do override em `:304`, limite do segundo par em `:310–314` e `marcos_do_dia` em `:332`. `valor_efetivo` começa em `:809` e retorna em `:816`. `eh_dia_trabalho` começa em `:819`, com a personalizada em `:864`. `x_brief_c16.md:5`, `:7`, `app/escala/models.py:243–247`, `:287–351`, `:809–869`.
-2. **CENSO — resolvido.** O brief separa os leitores do `TipoEscala` dos métodos de `EscalaColaborador` em `:1111` e `:1179`. Conferem o agrupador em `:583`, a guarda em `:623`, o caminho `clean()` → `_validar_horarios_por_dia()` → guarda em `:710`, o utilitário de minutos, o leitor do juiz e o filtro da lista. `x_brief_c16.md:16–28`, `app/escala/models.py:353–358`, `:583`, `:623–635`, `:689–710`, `:1111`, `:1179`, `app/escala/utils.py:2391`, `app/ponto/juiz_batida.py:136–162`, `app/relatorios/pendencias.py:149–156`.
-3. **12x36 e 24x48 — resolvido no B3.** O brief manda julgar o turno no `TipoEscala`, mantém a fase no vínculo e exige que a 157 seja recusada e listada. `x_brief_c16.md:7`, `app/escala/models.py:117–121`, `:827–832`, `:1284–1308`, `app/escala/tests/test_intervalo_piso_art71_cadastro.py:55–71`, `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:70–111`.
-4. **SDF — resolvido.** O brief explicita nenhum ramo até a SDF-CADASTRO, conforme o corte 0912 e a decisão das 16:20. O campo `intervalo_indenizavel` já exclui o cadastro da guarda e da lista. Eventual pouso da SDF-CADASTRO [nao verificado]. `x_brief_c16.md:5`, `app/docs/RELATO.md:1853`, `:2104` (anexo), `app/escala/models.py:106–108`, `:587–588`.
-5. **ENTRADA-DE-OBRA — resolvidos os dois apontamentos da V3.** A guarda da c15 recusa o override 08–17 com 510 min líquidos, 30 de pausa e piso 60. `intervalo_cadastrado()` devolve os 60 do modelo nesse exemplo. A sonda relata uma escala vigente em 15/11, código 157, PK 590, com 720 min, pausa zero e dois colaboradores. Dias afetados, incidência do override unitário e efeito em valores gravados ou exportados ficam [nao verificado]. O piso do motor sustenta o cálculo relatado. O ponto residual está na frase “O que falta”, indicada acima. `x_aval_entrada.txt:1`, `x_brief_c16.md:14`, `app/escala/models.py:591–635`, `app/ponto/juiz_batida.py:156–179`, `app/ponto/motor_calculo_v2.py:2077–2084`, `app/docs/RELATO.md:72`, `:1863` (anexo).
-6. **RELATO — resolvido.** A CORRECAO das 19:42 supera a orientação anterior, registra os leitores do `TipoEscala`, a decisão de SDF, os ciclos e o destino do defeito `len > 1`. Na cópia, L-032 está em `:80` e L-034 em `:82`. A CORRECAO informa `:82` e `:84` para o main. `x_relato.txt:última linha`, `app/docs/RELATO.md:68`, `:72`, `:2213` (anexo), `app/docs/LEIS.md:80–82`.
-
-### Escopo, lei e registros
-
-- **Escopo literal e MENOS-E-MAIS conferem.** O brief limita a entrega à recusa motivada no `TipoEscala` para jornada líquida `> 360` e pausa `< 60`, com as exceções acima, e à lista única dos vigentes para o DP. Preserva a validação preexistente de 15 min e registra a regra como primeira linha da ABRANGÊNCIA. A intervenção termina no cadastro e nas Pendências, com cálculo, fechamento, pautas e fábrica fora do corte. A obra já estava aberta antes do aval 1620 e a saída cabe na origem. A medição disponível cobre o cadastro relatado, com os demais efeitos [nao verificado]. `x_aval.txt:2`, `x_aval_entrada.txt:1`, `x_brief_c16.md:4–14`, `app/docs/PROMPTS.md:3757–3758`, `app/docs/BACKLOG.md:2910` (anexos), `CLAUDE.md:153–161`.
-- **A opção (a) aplica a lei escrita.** O cadastro é a autoridade dos marcos e pausas. A LEI-AKITA 2 exige que a lista leia seu veredito, e a 9 delimita a intervenção pelo corte 1615. A L-032 rege o desconto do intervalo cadastrado no cálculo. O aval e o código atribuem ao art. 71 o piso da guarda. A redação oficial da CLT fica [nao verificado]. Encaminhar o `len > 1` a registro próprio cabe no corte e dispensa lei nova pela L-117. A efetivação do registro e a liberação do B3 de merge ficam [nao verificado]. `CLAUDE.md:14–16`, `:29–32`, `:174–209`, `app/core/juizes.py:1214–1218`, `app/docs/LEIS.md:80`, `:138`, `app/escala/models.py:6–21`, `x_brief_c16.md:3–5`, `.claude/skills/paradas-e-avais/SKILL.md:20–38`.
-- **Referências restantes da V1 conferidas.** Os cinco labels existem, inclusive os dois de `test_intervalo_piso_art71_cadastro`. O teste do segundo par começa em `:108` e o de override sem pausa a inverter em `:116`. PROMPTS e BACKLOG conferem pelo recorte do main. O `PROXIMO` registra a reprovação da c15 e o despacho inicial da c16. A identidade Git da cópia, o diff contra `7f73a7391` e o comportamento exato dessa base para B4 ficam [nao verificado]. `app/escala/tests/test_intervalo_piso_art71_cadastro.py:1`, `:108`, `:116`, `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:1`, `app/escala/tests/test_celula_segundo_intervalo.py:36`, `app/ponto/tests/test_motor_escala_marcos_do_dia.py:7`, `app/ponto/tests/test_noturno_desconta_intervalo.py:21`, `app/docs/PROMPTS.md:3757–3758`, `app/docs/BACKLOG.md:2910`, `logs/INTERVALO-ABAIXO-DO-MINIMO-1112-0912/PROXIMO.md:53` (anexos), `x_brief_c16.md:8`, `:30–32`.
-
-Restauração das fixtures e do leitor semanal, selo LEI-AKITA, RED, mutantes, suíte e prova de cálculo intacto são **trabalho devido da c16**, com resultados [nao verificado]. `x_brief_c16.md:6–12`, `:30–35`, `CLAUDE.md:22–23`, `:58–64`. [nao verificado]
-
-## 12/12 01:49 · sessao b4a66eb49260 · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: verde | proximo: conferir e registrar a decisao e obter o recibo da reconferencia antes de abrir o construtor Opus | onde: CLAUDE.md:193–207 [nao verificado]
-
-**O texto corrigido C2–C5.6 confere com a cópia e com o aval HOOK-STOP-V4-1012-2056.** Os dois divergentes de ancoragem da v10 estão resolvidos. Não encontrei divergência nova. O verde é da reconferência do texto. A implementação e as provas da candidata continuam devidas. `x_aval.txt:1`, `x_contrato_c5.md:62–76`, `x_confere_v10_r.md:7–8`, `CLAUDE.md:31–32,193–207` [nao verificado]
-
-## 1. Âncoras contra a cópia
-
-| Trecho | Conferência |
-|---|---|
-| Aval literal, C3.1 e C4.1 | **Confere.** A retomada B3 está em `bin/disjuntor.py:967–997,1051–1055`. A antiga `:463` está vazia. `_b3_codigo()` está em `bin/disjuntor.py:920–922` e delega a `_codigo()` em `bin/disjuntor.py:479–490`. A antiga `:3936` pertence ao censo de aberturas. `_cache_do_dia` está em `bin/disjuntor.py:4457–4475`. O RELATO chama o gerador em `bin/relato.sh:57`, `bin/gerar_sessao.py:45–76,99`. `x_aval.txt:1`, `x_contrato_c5.md:51,58` |
-| C2 | **Confere.** Porta do laudo, ESTADO, cache, guarda de cabeça, retomada, CLI do piso e filtro de ID real estão nos endereços corrigidos. `x_contrato_c5.md:36–41`, `bin/disjuntor.py:2745–2761,2798–2815,4306,4551–4573,4750–4769,4457–4475,928–936,967–997`, `bin/gerar_estado.py:295–299`, `bin/orcamento_contexto.py:398–418,504–513`, `bin/hook_stop_fila1.py:1531–1536` |
-| C5.1 | **Confere com a main fornecida.** `_b3_codigo()` abre o próprio arquivo em `rb`, calcula SHA-256 de todos os bytes e conserva os primeiros 16 dígitos hexadecimais. A cópia usa dois arquivos. Conferem as âncoras da implementação atual, da guarda, da validação do resumo e do redutor do piso. `x_contrato_c5.md:63`, `x_main_b3_codigo.txt:829–833`, `bin/disjuntor.py:479–490,920–922,930–949`, `bin/orcamento_contexto.py:260–340`, `app/docs/LEIS.md:59–62`, `.claude/skills/paradas-e-avais/SKILL.md:40–46` |
-| C5.2 | **Confere.** As referências localizam a leitura integral, as condições de retomada, a comparação e gravação da identidade, a identidade da sessão B3 e o recibo da resposta promovida pelo wrapper. `x_contrato_c5.md:65`, `x_confere_v8_r.md:16–17`, `bin/disjuntor.py:818–833,939–942,972–973,1036–1039,1089–1095`, `bin/codex_pergunta.sh:1170–1181`, `CLAUDE.md:22–32` |
-| C5.3 — Claude Code | **Confere.** Primitiva, adaptador, agentes, B3 integral e incremental, laudo, B1, fala, modelo, cache e placar de agentes estão nos trechos indicados. `x_contrato_c5.md:69`, `bin/disjuntor.py:493–511,527–569,808–820,1051–1055,1496–1506,2745–2761,2811–2815,4306,641–652,4321–4325,2891–2904,4042–4047,4159–4163,4457–4475,4750–4769` |
-| C5.3 — contexto, piso e relato | **Confere.** Medição, início, redutor, cursor, semeadura, guarda do `/clear`, consumo do piso e recado B1 estão nos endereços citados. `x_contrato_c5.md:69`, `bin/orcamento_contexto.py:114–174,265–340,377–386,398–418,426–441`, `bin/hook_stop_fila1.py:1275–1285,1419–1427,1715–1720`, `bin/relato.sh:57`, `bin/gerar_sessao.py:45–76,99` |
-| C5.3 — Codex | **Confere.** As três varreduras de sessões, os caminhos diretos e indiretos do ESTADO e as duas entradas do gerador de respostas estão identificados. `x_contrato_c5.md:70`, `bin/codex_limite_estado.py:46,99–124,127–169,185–213`, `bin/gerar_estado.py:278–279,295–299`, `bin/disjuntor.py:4551–4559`, `bin/codex_estado.sh:15,24–27,54–55,69–76`, `bin/gerar_codex_estado.py:77–104,162–171` |
-| C5.3 — wrapper | **Confere.** O descritor identifica o arquivo de eventos. Há duas buscas de `thread_id` e uma busca de eventos de erro. Conferem também os exemplos de registros operacionais e consultas de metadados. `x_contrato_c5.md:43,71`, `bin/codex_pergunta.sh:995–1005,1085–1088,1142–1150,1169`, `bin/codex_limite_estado.py:21–22,27–55`, `bin/alarme_sessao_ociosa.py:49–64`, `bin/retencao_disco.py:343–355` |
-| C5.4 | **Confere.** Os dois laços atuais, o desvio do cache, a interpretação B3, a entrada de modelo, o PreToolUse, a guarda do `/clear` e o piso estão nos intervalos citados. Conferem as referências às regras de prova e cura restritiva. `x_contrato_c5.md:73`, `x_confere_v8_r.md:19`, `bin/disjuntor.py:496–511,1007–1033,4457–4475,864–927,4153–4172,4304–4325`, `bin/hook_stop_fila1.py:1275–1285,1419–1427`, `app/docs/LEIS.md:97,108`, `CLAUDE.md:11–32` |
-
-O vínculo Git da cópia com o hash declarado e a origem histórica das numerações do aval ficam **[nao verificado]**. A comparação com a main usa o trecho fornecido. `x_main_b3_codigo.txt:829–833`
-
-## 2. Escopo literal do aval
-
-**Confere, sem ampliação nem redução do objeto autorizado.** A C5 prevalece sobre as disposições conflitantes de C3 e C4. `x_aval.txt:1`, `x_contrato_c5.md:62–73`, `app/docs/LEIS.md:62`, `CLAUDE.md:31–32`
-
-1. **Identidade única.** C5.1 restaura exatamente o insumo do B3 da main. A concentração da interpretação dos resumos em `disjuntor.py` preserva a validade dessa identidade quando mudar o código que os interpreta. C5.2 exige prova na gravação e retomada de cada consumidor, classificação dos demais hashes e descarte do resumo anterior. `x_aval.txt:1`, `x_main_b3_codigo.txt:829–833`, `x_contrato_c5.md:63–65`, `bin/disjuntor.py:909–922,972–973,1036–1039,1089–1095`
-
-2. **Universo da porta.** C5.3 aplica o «por onde passam todos» às leituras de conteúdo de sessão Claude, Codex e dos eventos do wrapper. As leituras de `rate_limits`, tokens, respostas finais, `thread_id` e erros efetivamente percorrem essas fontes. A distinção entre conteúdo de sessão, registros operacionais e metadados preserva o alcance literal. `x_aval.txt:1`, `x_contrato_c5.md:67–71`, `app/docs/BACKLOG.md:2898`, `app/docs/PROMPTS.md:3663`, `bin/codex_limite_estado.py:99–124,131–169,185–213`, `bin/gerar_codex_estado.py:77–104`, `bin/codex_pergunta.sh:1085–1088,1142–1150,1169`
-
-3. **Prova por chamador.** C5.4 exige demonstrar a cadeia até a mesma porta e primitiva, o teto de linha, o orçamento total da chamada e a memória retida, inclusive com vários arquivos. A exigência impede que um laço próprio como o do cache seja aceito apenas por usar `_linhas_brutas`. Os dois grep da C5 têm cobertura recursiva de Python e shell em `bin/`, fora dos testes, complementada pelo rastreamento dos chamadores. `x_contrato_c5.md:65,67,73`, `bin/disjuntor.py:496–511,1007–1033,4457–4475`, `CLAUDE.md:11–16,22–32`
-
-4. **Retomada e mesmo juiz.** A prova do prefixo inteiro, o reinício por truncamento, troca de inode ou ausência de prova, o ganho de I/O no append e a pendência diante de leitura insuficiente preservam o cursor incremental e o veredito existente. `x_aval.txt:1`, `x_contrato_c5.md:10–11,23–26,73`, `app/docs/PROMPTS.md:3604`, `app/docs/BACKLOG.md:2371`, `app/docs/LEIS.md:108`, `bin/disjuntor.py:967–997,1007–1010,1496–1516,1964–2004,2548–2555`
-
-5. **Achados 5–8, ordem e contenção.** Permanecem exigidos na mesma volta o mutante `b` morto, a regex do `nao-sei`, o B1 parcial e a identificação de quem chama `python3 -`. Permanecem a próxima vaga Opus à frente da PAREI-ESTACIONA e a preservação de `prlimit` e cerca até o pouso. O RELATO atribui `python3 -` ao Bash da própria sessão via `agentes_sem_entrega`. `x_aval.txt:1`, `x_contrato_c5.md:44,55`, `bin/tests/test_leitura_transcript_com_teto.sh:18–33,116–129,262–286,330–340`, `app/docs/RELATO.md:1236`, `app/docs/PROMPTS.md:3663`
-
-## 3. Divergentes da v10
-
-| Divergente anterior | Resultado |
-|---|---|
-| Primitiva atribuída a `:541–569` | **Resolvido.** C5.3 indica `:493–511` para a primitiva e o adaptador. O intervalo `:527–569` cobre o chamador, o sentinela, as regex e a máquina de agentes. `x_confere_v10_r.md:7`, `x_contrato_c5.md:69,76`, `bin/disjuntor.py:493–511,527–569` |
-| Remissões internas rotuladas como C4 | **Resolvido.** Contando do `RESUMO` do anexo, `:43` pertence à C2, `:22–29` ao Contrato C e `:60` à regra de censo C4.3. Os rótulos corrigidos correspondem ao conteúdo. `x_confere_v10_r.md:8`, `x_contrato_c5.md:20–29,33–44,57–60,71,73,76` |
-
-**Nenhum divergente novo identificado no texto vigente.** C5.5 e C5.6 preservam o método, o universo e o aceite conferidos. `x_contrato_c5.md:63–76`, `x_confere_v9_r.md:3`, `x_confere_v10_r.md:3`
-
-### Trabalho devido do construtor
-
-- Unificar os laços e eliminar o desvio do cache. Na cópia, os laços estão em `bin/disjuntor.py:496–511,1007–1033` e o cache em `bin/disjuntor.py:4457–4475`. Os endereços históricos `:895–912` e `:4314` correspondem à decodificação e guarda e à saída antecipada do PreToolUse, respectivamente. `bin/disjuntor.py:895–912,4313–4315`
-- Restaurar a identidade de arquivo único, provar a validade integral do prefixo e fechar os caminhos de leitura ainda sem teto. `bin/disjuntor.py:479–490,967–997`, `bin/gerar_sessao.py:45–76`, `bin/codex_limite_estado.py:99–124,131–162,185–213`, `bin/gerar_codex_estado.py:77–104`, `x_contrato_c5.md:63–73`
-
-A implementação candidata, o laudo original `laudo_v3`, a morte efetiva dos mutantes, as medições, o fechamento dos quatro bloqueios, a ordem executada e a contenção carregada em produção ficam **[nao verificado]**. São provas devidas na construção. `x_preverif_v4_r.md:1`, `x_contrato_c5.md:24–27,44,55`
-
-## 4. Quesitos 3–6
-
-| Quesito | Resultado |
-|---|---|
-| **Q3 — Juiz e contenção** | **Confere.** `juiz unico` pertence a `B3_LEIS`. O B3 guarda o merge de mão única da obra e a fila pendente gera aviso no Stop. Zero juiz novo. Registro e efeito da liberação desta obra **[nao verificado]**. `x_aval.txt:1`, `x_contrato_c5.md:12,23,44–45`, `bin/disjuntor.py:156,1168–1191,2538–2555`, `bin/hook_stop_fila1.py:1964–1969`, `app/docs/CORTES.md:635–638` |
-| **Q4 — LEI-AKITA** | **Confere.** Permanecem os seis campos obrigatórios do commit e o padrão existente `single source of truth / um juiz por pergunta`. Realização no diff e recibo do commit **[nao verificado]**. `x_contrato_c5.md:12,27,45`, `CLAUDE.md:58–66`, `app/docs/LEIS.md:59–60,144`, `app/docs/PLANO-PADROES.md:49,53–62`, `app/docs/GLOSSARIO.md:11` |
-| **Q5 — Selos** | **Confere, 39 selos distintos.** Reapliquei aos `bin/tests/test_*.sh` a fronteira de nome de arquivo ou módulo do JUIZ-FECHADA. Os seis nomes retornam 37. O wrapper acrescenta exatamente `test_acorda.sh` e `test_codex_sonda.sh`. Recalcular pelo diff da candidata. Bateria host e suíte inteira verde precedem o Opus final. Execuções **[nao verificado]**. `x_contrato_c5.md:46,54`, `bin/codex_pergunta.sh:293–302`, `bin/tests/test_acorda.sh:61`, `bin/tests/test_codex_sonda.sh:2,11`, `bin/suite_impacto_host.sh:5–23`, `bin/suite.sh:255–273`, `.claude/skills/cura-e-selos/SKILL.md:38–51` |
-| **Q6 — Alçada** | **Confere.** Opus constrói em `wt-*` o diff inteiro que toca a pétrea, inclusive os módulos comuns desse diff. Opus final completo carimba. `x_contrato_c5.md:47`, `CLAUDE.md:220–223,268–278`, `bin/codex_pergunta.sh:293–302` |
-
-## 5. Fecho da reconferência
-
-**VERDE para o texto corrigido.** A decisão cabe nas leis existentes L-004 e L-081, respeitada a L-117. `app/docs/LEIS.md:62,108,138`, `CLAUDE.md:180–209`
-
-Antes de abrir o construtor, permanecem exigíveis a conferência e aplicação da decisão pelo Code, o registro do disparo e, pela via AVAL-CONFERIDO, a prova da chamada real pelo wrapper e o recibo válido do escritor `--grava-confere`, ou dispensa literal do Ronald. A fila independente segue. `CLAUDE.md:193–213`, `bin/disjuntor.py:3598–3609,3683–3689,3714–3725,3884–3896`
-
-Registro do disparo, prova desta chamada e recibo **[nao verificado]**.
-
-## 12/12 01:46 · sessao 356abd7ed0f6 · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: vermelho | proximo: corrigir o escopo literal da C5.3 e reconferir antes de abrir construtor | onde: x_contrato_c5.md:67–75
-
-### Q1 — Âncoras
-
-As correções de ancoragem da C5.6 conferem com o texto fornecido: a primitiva está em `bin/disjuntor.py:493–511`, e `:541–569` é o chamador com sentinela, regex e `agentes_sem_entrega` (`x_contrato_c5.md:67–75`; `bin/disjuntor.py:493–511,527–569`). As remissões a `:43` como C2, `:22–29` como Contrato C e `:60` como regra de censo da C4 também correspondem às seções indicadas no anexo (`x_contrato_c5.md:43,60,67–75`).
-
-A C5.1 compara a identidade com a implementação da main fornecida: SHA-256 dos bytes lidos em `rb`, seguido de `hexdigest()[:16]` (`x_main_b3_codigo.txt:829–833`). As linhas citadas da cópia contêm `_codigo`, `_b3_codigo` e o redutor do piso (`bin/disjuntor.py:479–490,920–922,930–949`; `bin/orcamento_contexto.py:260–340`). Que a versão viva da cópia está vinculada ao hash Git declarado: [nao verificado].
-
-### Q2 — Escopo literal do aval
-
-**aval nao confere: a C5.3 estende a obrigação da porta comum aos eventos do wrapper.** O aval manda que um leitor de transcript com teto seja o caminho comum para B3, `_cache_do_dia` e `bin/gerar_sessao.py` (`x_aval.txt:1`). A C2 põe o JSONL de eventos do wrapper no inventário do censo, caso a cura o toque; ela não diz que esses eventos devem passar pela mesma porta de retomada (`x_contrato_c5.md:43`). Já a C5.3 exige a mesma porta para as leituras de `codex exec --json`, e a C5.4 exige provar essa passagem (`x_contrato_c5.md:69–75`). O código confirma que o wrapper busca `thread_id` no JSONL com `grep` (`bin/codex_pergunta.sh:1144–1150,1169`); que essa fonte é transcript de sessão abrangido literalmente pelo aval: [nao verificado].
-
-A inclusão de sessões Codex tem base na exigência de censar todos os leitores de transcript e nos leitores citados pela C5.3; a C5.3 também exige seguir chamadores fora do grep (`x_aval.txt:1`; `x_contrato_c5.md:67–71`; `bin/codex_limite_estado.py:99–124,127–169,185–213`; `bin/gerar_codex_estado.py:77–104,162–171`). Se esses arquivos são transcript no sentido literal do aval: [nao verificado].
-
-### Q3–Q6
-
-Q3 e Q4 seguem conferindo no texto: zero juiz novo, B3 no merge da obra, aviso de fila pendente e o padrão existente `single source of truth / um juiz por pergunta` (`x_confere_v10_r.md`, seção Q3–Q4; `bin/disjuntor.py:156,1168–1191,2538–2555`; `bin/hook_stop_fila1.py:1964–1969`; `CLAUDE.md:58–66`; `app/docs/PLANO-PADROES.md:49,53–62`).
-
-Q5 exige 39 selos e manda recalcular pelo diff da candidata; resultados de execução permanecem [nao verificado] (`x_confere_v10_r.md`, seção Q5; `x_contrato_c5.md:46,54`; `bin/tests/test_acorda.sh:61`; `bin/tests/test_codex_sonda.sh:2,11`). Q6 mantém a regra do Opus para o diff que toca a pétrea (`x_confere_v10_r.md`, seção Q6; `CLAUDE.md:220–223,268–278`).
-
-A C5.6 resolve os divergentes de ancoragem registrados na conferência anterior. Os laços próprios em `:895–912`, `_cache_do_dia` em `:4457–4475`, o retorno antecipado em `:4314` e a ausência de teto em `codex_limite_estado.py` são trabalho de implementação e prova para o construtor, não divergências do texto (`x_confere_v10_r.md`, seções 2 e “Trabalho devido”; `bin/disjuntor.py:895–912,4313–4315,4457–4475`; `bin/codex_limite_estado.py:99–124,131–162,185–213`).
-
-Como a C5.3 ainda exige a mesma porta para eventos do wrapper sem isso estar estabelecido pelo aval literal, a reconferência não é verde. As provas dos achados 5–8, a ordem executada, a contenção em produção, o recibo e os resultados dos selos continuam [nao verificado] (`x_aval.txt:1`; `x_contrato_c5.md:55`; `x_confere_v10_r.md`, seções 2–3). [nao verificado]
-
-## 12/12 01:45 · sessao 728ab008e631 · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: verde | proximo: cumprir o rito de reconferência exigível antes de abrir construtor | onde: CLAUDE.md:203 [nao verificado]
-
-**O texto corrigido confere com o aval e com as âncoras verificadas.** A conclusão sobre as demais âncoras de C5.1–C5.4 também usa a conferência anterior fornecida, que as examinou e apontou apenas os dois problemas de rotulagem tratados por C5.6; não repeti individualmente toda aquela conferência. `x_aval.txt:1`, `x_contrato_c5.md:61–77`, `x_confere_v10_r.md:3–17`
-
-1. **Identidade e âncoras.** C5.1 descreve o SHA-256 dos bytes do próprio `disjuntor.py`, aberto em `rb`, com os primeiros 16 dígitos hexadecimais: coincide com o trecho da main fornecido. Na cópia, `_b3_codigo()` delega a `_codigo()`, que atualmente calcula o hash sobre dois arquivos; a troca é trabalho devido do construtor. `x_contrato_c5.md:63`, `x_main_b3_codigo.txt:829–833`, `bin/disjuntor.py:479–490`, `bin/disjuntor.py:920–922`
-
-   C5.6 corrige os dois divergentes do v10 **no próprio texto**: `:493–511` identifica a primitiva e seu adaptador; `:527–569` cobre o chamador e a máquina de agentes. As remissões identificam `:43` como C2, `:22–29` como Contrato C e `:60` como regra de censo da C4.3. `x_contrato_c5.md:69`, `x_contrato_c5.md:71–77`, `bin/disjuntor.py:493–511`, `bin/disjuntor.py:527–569`, `x_confere_v10_r.md:7–8`
-
-2. **Escopo e prova.** C5.3 mantém no censo sessões Claude, sessões Codex e os eventos do wrapper, inclusive caminhos indiretos; C5.4 exige demonstrar, por entrada real, a cadeia até a mesma porta e primitiva, com limites de linha, bytes por chamada e memória. Essa leitura aplica o “por onde passam todos” e o pronto por grep do aval. A anotação de um leitor, sozinha, não satisfaz a prova. `x_aval.txt:1`, `x_contrato_c5.md:67–73`, `bin/codex_limite_estado.py:99–124`, `bin/codex_limite_estado.py:185–213`, `bin/codex_pergunta.sh:1144`, `bin/codex_pergunta.sh:1169`
-
-   O contrato também conserva a retomada, o reinício, os quatro achados na mesma volta, a ordem da próxima vaga e a contenção até o pouso. Os resultados dessas obrigações na candidata ficam **[nao verificado]**. `x_aval.txt:1`, `x_contrato_c5.md:22–29`, `x_contrato_c5.md:44`, `x_contrato_c5.md:55` [nao verificado]
-
-3. **Trabalho devido, sem nova divergência textual identificada.** A cópia ainda tem laços distintos em `_linhas_brutas` e no cursor, e `_cache_do_dia` usa o primeiro diretamente. As leituras Codex e a implementação e prova da candidata continuam devidas; o estado anterior à construção não é divergência do texto. `bin/disjuntor.py:496–511`, `bin/disjuntor.py:1007–1033`, `bin/disjuntor.py:4457–4475`, `bin/codex_limite_estado.py:99–124`, `x_contrato_c5.md:73`
-
-4. **Quesitos 3–6.** Q3 e Q4 conferem no texto: juízes existentes, zero juiz novo e recibo com o padrão exigido. Q5 permanece em **39 selos** para o recorte declarado; a busca por nomes dos sete arquivos na cópia também retornou 39, sujeita ao recálculo pelo diff. Q6 mantém Opus para o diff inteiro que tocar a pétrea e Opus final completo. Os resultados das suítes e o recibo da candidata ficam **[nao verificado]**. `x_contrato_c5.md:27`, `x_contrato_c5.md:45–47`, `x_contrato_c5.md:54`, `bin/codex_pergunta.sh:293–302`, `CLAUDE.md:268–278`, `x_confere_v10_r.md:36–41`
-
-O vínculo Git da cópia com o hash informado fica **[nao verificado]**: o diretório fornecido não contém metadados Git acessíveis. A prova da chamada real desta reconferência pelo wrapper e o recibo válido do escritor existente também ficam **[nao verificado]**; quando o AVAL-CONFERIDO for exigível, esses elementos ou dispensa literal são condições para abrir o construtor. `CLAUDE.md:203–207`
-
-_12413 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12417 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
