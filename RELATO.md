@@ -1,4 +1,4 @@
-PAREI: ! HOOK-STOP-9G-1012-1335: a conferencia do HOOK-9G-RETOMA-1212-1540 divergiu em 4 (a v4 ja tem commit e foi superada, a candidata e a v8 1aba05296; o PROXIMO e de 12/12 11:23; o corte 1235 foi substituido pelos avais das 17:00 de 11/12; o 1032 da a posicao 3); falta o texto corrigido | espera Ronald
+PAREI: ! HOOK-STOP-9G-1012-1335: a conferencia do HOOK-9G-RETOMA-1212-1540 divergiu em 4 (a v4 ja tem commit e foi superada, a candidata e a v8 1aba05296; o PROXIMO e de 12/12 11:23; o corte 1235 foi substituido pelos avais das 17:00 de 11/12; o 1032 da a posicao 3); falta o texto corrigido | espera Ronald -- RESPONDIDA por HOOK-9G-RETOMA-1212-1615 (16:12): 1540 retirado, segue na posicao 3, depois da CRON
 RESPONDIDA por CRON-POUSA-1212-1525 (15:24): PAREI: ! CRON-NAO-CABE-SOMBRA-87-MIN: a conferencia do CRON-POUSA-1212-1510 divergiu em 2 pontos de redacao: (1) os dois avais citados cobrem so o cartorio, a extensao a todos os elos nasce no proprio 1510; (2) "duracao orcada dele" tem de dizer "do elo anterior", como a c22 faz. Texto corrigido em logs/avais/CRON-POUSA-1212-1510/texto_corrigido.txt | espera Ronald
 RESPONDIDA por conferencia do CRON-POUSA-1212-1510 (15:13): PAREI: censo-CRON-NAO-CABE-SOMBRA-87-MIN | espera Codex
 
@@ -3670,6 +3670,12 @@ DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script
 - 15:22 colhido PAR-PELO-TURNO volta_p37/r.rc (15:17 rc=1): vermelha, 45 falhas e 66 erros, 106 testes; 104 nao estavam na volta da p35. Regressao da propria obra que o recorte nao cobria. 61 caem por folgas_do_periodo ausente nos dubles; o resto mexe em minutos. Vai para a p38.
 - 15:24 AVAIS CRON-POUSA-1212-1525 e HE-12X36-1212-1525 recebidos: substituem inteiros o 1510 e o 1505. DESPACHO CRON-POUSA-1212-1525: conferencia -> Codex. DESPACHO HE-12X36-1212-1525: conferencia -> Codex. Nada se executa antes do verde.
 - 15:26 AVAL HE-12X36-1212-1530 substitui o 1505 e o 1525; a conferencia do 1525 foi encerrada sem laudo. DESPACHO HE-12X36-1212-1530: conferencia -> Codex (logs/avais/HE-12X36-1212-1530/r.rc). CRON-POUSA-1212-1525 repetido: ja recebido 15:24, em conferencia.
+- 16:12 AVAL HOOK-9G-RETOMA-1212-1615 recebido: retira o 1540; HOOK-STOP-9G-1012-1335 fica na posicao 3, depois da CRON; conferencia no Codex antes de executar
+- 16:12 DESPACHO HOOK-9G-RETOMA-1212-1615: conferencia -> Codex verificador
+- 16:11 colhido PAR-PELO-TURNO recorte_p39/r.rc (16:11 rc=10): 1799 testes; unico vermelho = o teste reservado do DSR em 2 dias (20 e 22/11), que a he_c2 cura; os mutantes nao rodaram por conta do lancador e vao em mutantes_p39
+- 16:10 colhido RETRATO-CAI-NO-LINK leitura_30/r.rc (16:10 rc=0): os 30 pares (21 colabs) tem acao vigente e cartao sem o formulario dela; a gaveta mostra o aviso sem link; os ERROR da sonda nao gravam em banco; falta a contagem por guarda, script no Codex
+- 16:09 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c90/r.rc (16:09 rc=0): commit a38120a8f; no produto so sai codigo sem chamador, o resto e a sonda do DIFF
+- 16:09 FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO: recorte_c90 com 10 mutantes e DIFF na sombra no ar, NOVO=ad56d6829 (c90 sobre a main) contra HOJE=a546baca1
 - 16:09 colhido CRON-NAO-CABE-SOMBRA-87-MIN vizinhos_c25/r.rc (16:08 rc=0): os 6 selos vizinhos verdes na 36d7600a7
 - 16:08 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_a25/r.rc (16:07 rc=0): commit cbd0d952f, so o teste; recorte_a25 no ar com 4 mutantes
 - 16:08 colhido CRON-NAO-CABE-SOMBRA-87-MIN construtor_c25/r.rc (16:06 rc=0): commit 36d7600a7; selo verde, RED na base rc=1, 6 de 6 mutantes mortos no host (c25/red.txt)
