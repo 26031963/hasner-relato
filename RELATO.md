@@ -1,4 +1,6 @@
 
+PAREI: censo-CRON-NAO-CABE-SOMBRA-87-MIN | espera Codex
+
 AVISO: CLEAR devido desde 10:56
 RESPONDIDA por RETOMA-1022 (10:23): PAREI: ! CLEAR | espera Ronald
 PAREI: censo-CRON-NAO-CABE-SOMBRA-87-MIN | espera Codex -- RESPONDIDA por brief_c16.md 10:05 (disjuntor --censo rc=0)
@@ -3375,6 +3377,9 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 11:27 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 logs/INTERVALO-ABAIXO-DO-MINIMO-1112-0912/verif_c26/r.rc (11:26 rc=0): bloqueia 3 (onde mudou de arquivo, sem LACO): a trava recusa indenizavel e SDF, que o corte 1615 excetua; hora absurda no HPD derruba o Plano; RED no Django por rodar.
 - 11:27 DESPACHO INTERVALO-ABAIXO-DO-MINIMO-1112-0912: o que e SDF no cadastro e como a lei escrita trata as duas excecoes -> Codex leitura (leitura_sdf).
 - 11:28 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO logs/FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO/verif_c83b/r.rc (11:28 rc=0): bloqueia 4 (lavra comum fora da unidade perde a retencao da foto; trilha culpa a competencia quando a recusa e da admissao; 2a definicao de evento pendente; certificacao). Dois dos 3 do c78 curados. Falta c83a para decidir a volta.
+- 11:29 colhido PAR-PELO-TURNO logs/PAR-PELO-TURNO/construtor_p34c/r.rc (11:29 rc=0): 33 arquivos, so testes, commit 3ad6b94cc na copia; Django por rodar; sem arquivo em comum com a p34d ate agora. Junta as duas e vai a volta.
+- 11:31 colhido SELO-SO-QUANDO-MUDA-1212-0840 logs/SELO-SO-QUANDO-MUDA-1212-0840/gravavel_c4/r.rc (11:31 rc=0): 37 de 37 selos nos dois lados, 24 vermelhos iguais na base e na candidata, so_na_candidata=[]; a base serve a gravavel_c5, que segue.
+- 11:37 CRON-NAO-CABE-SOMBRA-87-MIN: entrega do desenho da agenda conferida (logs/CRON-NAO-CABE-SOMBRA-87-MIN/grade_c17s/r.md). Decisao tecnica do Code (PARADA 5): agenda A, so horario, 0 invasoes com a medida de hoje; sem elo novo e sem mudar a conta da duracao. Bug no caminho: soma de minutos perdia a hora em app/config/crons.py::_minuto_mais e ::corrida_no_horario, cura na c17. Custo: alertas do DP e da supervisao saem 40 a 50 min mais tarde. DESPACHO CRON-NAO-CABE-SOMBRA-87-MIN: c17 -> opus (crons.py e da lista fechada); brief logs/CRON-NAO-CABE-SOMBRA-87-MIN/c17/brief.md; base = c16 (a juncao com a SELO-SO foi recusada pelo B3 por falta de recibo e fica para o pouso). Pouso segue esperando o Ronald.
 POUSADA CATRACA-SEM-LINHA (16:24; merge 619378aa5, deploy ok, logs/CATRACA-SEM-LINHA/pouso/r.rc): DESENHO CATRACA-SEM-LINHA: lei=juiz unico pergunta=a reprovacao c2f (trilha de commit, citacoes falsas de app/r.md) curada por squash 2011c121d sem mudar a arvore solta o merge com a arvore bf6c2f3e5 igual a reprovada? sim, aval LIBERA-B3-CATRACA-0512-1515 (16:23), contagens lidas de uma fonte so em app/core/medida_turno_do_par.py:228
 RESPONDIDA por LIBERA-B3-CATRACA-0512-1515 (16:23; DESENHO lei=juiz unico, pouso relancado logs/CATRACA-SEM-LINHA/pouso/r.rc): era: PAREI: ! B3-CATRACA-SEM-LINHA | espera Ronald -- pouso recusado pelo B3 (logs/CATRACA-SEM-LINHA/pouso/pouso.log, rc=3 14:40; merge abortado, main intacta): a reprovacao c2f foi de TRILHA DE COMMIT (citacoes falsas de app/r.md nos corpos), curada pelo squash 2011c121d SEM mudar a arvore; o opus final NOVO APROVOU com ERRO-BOBO arvore=bf6c2f3e5 (laudo logs/CATRACA-SEM-LINHA/final/laudo_final_novo.md), mas bf6c2f3e5 == a reprovada 4f153ae42 fora de app/docs (git diff vazio), e o B3 so solta por ERRO-BOBO arvore que DIFERE de toda reprovada (bin/disjuntor.py::_prova_solta). Arvore pronta: commit 2011c121d, inteira_c2f verde, lanca.sh pronto em logs/CATRACA-SEM-LINHA/pouso/. Trava o pouso do DIA (ordem RAMO2 -> CATRACA -> DIA); as voltas seguem.
 
@@ -7983,6 +7988,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 11:37:18 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:3861976548 (53 car., na trilha privada)
+
+**12/12 11:37:12 disjuntor (NEGOU CENSO)** -- agente principal -- Agent claude -- alvo sha1:731d468708 (33 car., na trilha privada)
 
 **12/12 10:58:12 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0630639d00 (586 car., na trilha privada)
 
