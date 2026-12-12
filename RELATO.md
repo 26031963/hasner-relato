@@ -3557,6 +3557,18 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 13:50 colhido CRON-NAO-CABE-SOMBRA-87-MIN inteira_c22/r.rc (13:49 rc=0): inteira da a102671d9 verde; integral, opus final e install seguem parados pela divergencia do CRON-POUSA.
 - 13:51 colhido PAR-PELO-TURNO sombra_dsr_exportadas/r.rc (13:50 rc=0): dois pares ou exatos 2 no 12x36 -- 09 emp 2 = 9 colabs e 21 dias, emp 3 = 2 e 4, emp 4 = 0; 08 e 10 sem linha. ENTRADA-DE-OBRA pelo Codex (entrada_dsr/r.md, respostas 2 a 5): nada ja faz, cabe na apuracao, exige ! proprio. Vira a obra HE-12X36-DOIS-PARES; a PAR segue sem ela.
 - 13:53 colhido PETREA-CODEX-1212-0945 laco_p3/r.rc (13:51 rc=0): LACO decidido pelo Codex = redesenhar (autoria, rito e vigencia; sai a copia do que o codigo faz; duas skills alinhadas). Conferido contra os dois cortes literais e aplicado na p4 ba3b64c1e, com a regra de fora da petrea mantida; selo das regras verde. DESPACHO: verif_p4 -> Codex verificador.
+- 13:54 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO recorte_c86/r.rc (13:53 rc=01): candidata 603 OK, 5 de 6 mutantes mortos; sobreviveu releitura_local, que depois da c85 so copia o predicado na leitura sem trava e nao muda o lote (equivalente). O mutante da regra passa a ser o da linha travada (recorte_c86b); volta_c86 no ar em paralelo.
+- 13:54 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 construtor_c29/r.rc (13:54 rc=0): semana de referencia declarada APOIO (precedente: meio_periodo.base) e composicao registrada; regra da c28 intacta; commit 6baaa29c5. volta_c29 e verif_c29 encadeado no ar.
+- 13:56 DESPACHO CODEX-ESTADO-APOSENTA-1212-1355: conferencia contra o PROXIMO e o LEIS.md vivos -> Codex verificador; nada executa antes do verde (volta_c4 e verif_c4 seguem ate la, sem construtor em voo).
+- 13:57 colhido PETREA-CODEX-1212-0945 verif_p4/r.rc (13:56 rc=0): bloqueia 4, agora na skill codex-e-agentes (gatilho do recibo, vigencia da guarda, excluidos sem construtor, opus final fora da petrea); arquivo do onde mudou, LACO nao dispara. Curados na p5 2c40675e9; verif_p5 no ar.
+- 13:58 colhido CRON-15-PRAZO-1412 inteira_p2/r.rc (13:58 rc=0): inteira verde na a80165166; o pouso sai pela cadeia_dieta_cron, depois da DIETA (falta so test_censo_antes_da_vaga dela).
+- 13:58 DESPACHO CRON-NAO-CABE-SOMBRA-87-MIN: entrada de obra do pipeline_placar que sai 1 todo dia desde 21/11 -> Codex leitura (entrada_placar).
+- 13:59 colhido CODEX-ESTADO-VIGIA-CAI logs/avais/CODEX-ESTADO-APOSENTA-1212-1355/r.rc (13:59 rc=0): conferencia verde, bloqueia 0. EXECUTADO: obra encerrada sem pouso (aposentada), PROXIMO e BACKLOG baixados; nenhum processo da obra vivo, nada a parar. Publicacao sem o evento medida em 6 commits: 5min54s a 8min04s.
+- 13:59 superado CODEX-ESTADO-VIGIA-CAI volta_c4/r.rc (13:50 rc=1): obra encerrada; a volta saiu vermelha e nao foi triada.
+- 13:59 superado CODEX-ESTADO-VIGIA-CAI verif_c4/r.rc (13:50 rc=9): obra encerrada; nao abriu.
+- 13:59 NOTA: bin/recursos.sh --conferir da rc 1 (cobra a .path ativa) ate a faxina do Ronald; deploy e pre-push nao o chamam.
+- 14:00 colhido PETREA-CODEX-1212-0945 verif_p5/r.rc (13:59 rc=0): os 4 curados, bloqueia 1 (frase larga demais na dispensa de espera). Curado na p6 338236d41 com a redacao do laudo; inteira_p6 no ar; integral_p6 e vizinhos_p6 esperam a cadeia DIETA -> CRON-15; depois opus final com APROVA-DIFF.
+- 14:00 colhido DIETA-CODEX-1212-0055 integral_p1/r.rc (13:59 rc=0): os 3 selos verdes na c060081f4; pouso_p1 disparado pela cadeia.
 
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |

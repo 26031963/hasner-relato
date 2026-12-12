@@ -1,7 +1,92 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 13:51** · publicado em **12/12/2026 13:53** (UTC-3)
+> Ultima resposta processada: **12/12/2026 13:59** · publicado em **12/12/2026 14:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 13:59 · sessao a671d00a319e · PETREA-CODEX-1212-0945 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | proximo: limitar a dispensa ao pouso da mudança do wrapper e do disjuntor | onde: CLAUDE.md:291 [nao verificado]
+
+### 1. Os quatro bloqueios da p4
+
+1. **Gatilho do recibo — curado.** A cobrança automática segue `digest_guardado`. Um diff só de `CLAUDE.md` dá `guardado=nenhum` e ainda exige `APROVA-DIFF` por conduta antes do merge. No diff da p5, o `.ref` em `bin/` aciona a cobrança. `.claude/skills/codex-e-agentes/SKILL.md:28–32`, `CLAUDE.md:293–294`, `bin/disjuntor.py:2460–2483,2542–2544,4813–4817`
+2. **Escrita depois do pouso — curado.** A descrição da guarda antiga agora tem prazo. Depois do pouso da mudança, a autorização segue os caminhos e a vigência da cláusula. A reescrita vale já, e DIETA-CODEX e HOOK-STOP-9G terminam no rito antigo. `.claude/skills/codex-e-agentes/SKILL.md:24–25,36–44`, `CLAUDE.md:289–297`, `x_cortes.txt:1–2`
+3. **Opus final fora da pétrea — curado.** Mão única, concorrência, schema ou multi-tenant exigem opus final. A homologação por evidência fica para os demais casos de mão dupla. Todo diff da pétrea continua com opus final completo, inclusive quando o juiz retorna falso. `CLAUDE.md:158–166,293–299`, `.claude/skills/cura-e-selos/SKILL.md:44–51`
+4. **Despacho dos excluídos — curado quanto à autoria e à dependência do wrapper.** O opus volta a ter atribuição expressa sobre os dois excluídos, os selos que só os nomeiam e `.git*`. A espera pelo instrumento ficou restrita à parte entregue ao Codex. A redação da dispensa introduz o bloqueio abaixo. `CLAUDE.md:289–297`, `x_cortes.txt:1–2`
+
+### 2. Contradição nova
+
+**Um bloqueio.** “Sem esperar pouso nenhum” permite ler que uma obra dos excluídos pode prosseguir mesmo com um pré-requisito próprio pendente. `DEPENDENCIA-PUXA` vale para toda obra do BACKLOG. Limitar a frase a “sem esperar o pouso da mudança do wrapper e do disjuntor” resolve a contradição. `CLAUDE.md:291,295–297`, `.claude/skills/fila-e-dossie/SKILL.md:25–35`, `x_cortes.txt:1–2`
+
+### 3. Regras vivas
+
+**Nenhuma outra perda identificada no diff contra a base.** O despacho foi transferido para a cláusula e os ritos de verificação seguem no PRINCÍPIO e na skill. As 855 entradas do `.ref` coincidem com o texto composto da cópia. A repetição dos 12 nomes e o detalhe dos códigos de retorno ficam como menores. `CLAUDE.md:271–276,285–299`, `.claude/skills/cura-e-selos/SKILL.md:44–51`, `bin/tests/test_claude_md_regras_preservadas.sh:93–98,116–129`, `bin/tests/claude_md_linhas.ref:855`, `.claude/skills/codex-e-agentes/SKILL.md:25–28,36–44`, `bin/codex_pergunta.sh:293–303,736–743,1039–1046,1123–1146`
+
+Emissão do recibo, pouso e efeito em produção: [nao verificado]. [nao verificado]
+
+## 12/12 13:59 · sessao e274f21e7e15 · CODEX-ESTADO-VIGIA-CAI · verificador · origem=Code
+
+RESUMO: verde | bloqueia 0 | proximo: conferir o construtor no host e dar baixa sem pouso | onde: x_vivo.md:59 [nao verificado]
+
+**1. Fatos do aval.** Às 13:56, a `.path` estava `inactive/dead` e `disabled`. A `.service` estava `inactive/dead` e `static`. A autoria do desligamento consta no aval. A sonda confirma o estado das units. `x_vivo.md:3–13` · `codex_estado_aposenta_1212_1355.txt:1`
+
+O passo 2e chama `codex_estado.sh --gerar`, que gera, raspa e só copia se o conteúdo mudou. Esse ramo sai antes do código do evento. O próprio `relato.sh` inclui o arquivo no commit e faz o push. O timer do relato está configurado para **5 minutos**, com `AccuracySec=30s`. Os seis commits do relato listados para o arquivo tiveram intervalos de **5min54s a 8min04s**. O estado vivo do timer e o atraso entre uma resposta final e sua publicação estão [nao verificado]. `bin/relato.sh:163–167,247–262` · `bin/codex_estado.sh:21–38,54–60` · `bin/hasner-relato.timer:4–8` · `bin/hasner-relato.service:12–15` · `x_vivo.md:52–58`
+
+Na cópia, a dependência operacional encontrada é a conferência de host em `recursos.sh`, que cobra a `.path` ativa. O selo de privacidade lê os arquivos do repositório público, qualquer que seja o caminho que os publicou. Outros consumidores no host estão [nao verificado]. `bin/recursos.sh:201–213` · `bin/tests/test_publicacao_sem_nome.sh:58–73` · `x_vivo.md:14–15`
+
+**2. Leis, PROXIMO e c4.** O PROXIMO de 13:41 previa pouso e rearme. O de 13:50 ainda previa `volta_c4`, `verif_c4` e remonte. O aval posterior cancela esses passos. A L-105 exige pouso de raia com suíte verde, condição que os anexos não comprovam para a c4. A L-126 rege a certificação da cura que segue para pouso. L-062 e L-079 tratam de silêncio e pausa, e aqui o publicador periódico continua previsto. A L-106 limita o registro no BACKLOG, portanto a baixa fica sem commit avulso de documentação. `x_vivo.md:70–73` · `codex_estado_aposenta_1212_1355.txt:1` · `x_leis.md:98,108,133–134,149` [nao verificado]
+
+O defeito de limite de partidas motivou a obra no BACKLOG. A espera que, na cópia, ainda conta de `ultimo_push` fica toda no ramo do evento. A rede retorna antes dela. Há um risco compartilhado visível: a cópia final usa `cp` direto no destino, então uma falha durante a cópia pode deixar o arquivo **local** parcial. Ocorrência em produção e conteúdo exato da c4 estão [nao verificado]. `app/docs/BACKLOG.md:2425` (vivo, reproduzido em `x_vivo.md:73`) · `bin/codex_estado.sh:24–38,54–66,83–85`
+
+**3. Selos e rearme.** Pela leitura, desligar as units por si só não torna vermelho o `test_codex_estado_evento.sh` nem o `test_codex_estado.sh`. O primeiro confere arquivos e listas, usa `CODEX_SYSTEMCTL=true` na simulação e, quando disponível, cria uma unit transitória própria no bloco 7. O segundo testa geração, raspagem e isolamento do passo 2e. Já **`bin/recursos.sh --conferir` retorna 1** com a `.path` inativa nas listas padrão. Para a `.service`, ele cobra `CPUAffinity`. Resultado de execução dos selos [nao verificado]. `bin/tests/test_codex_estado_evento.sh:17–36,46–55,99–113` · `bin/tests/test_codex_estado.sh:90–119` · `bin/recursos.sh:42–43,201–213,229–232`
+
+A rotina capaz de reativar a `.path` é `apontar()`, quando o ramo de evento roda e o `dia.conf` mudou. Ela chama `daemon-reload` e `restart`. O timer do relato chama `--gerar` e sai antes disso. Nenhum outro rearme foi identificado na cópia. Chamadores externos estão [nao verificado]. `bin/codex_estado.sh:41–60` · `bin/relato.sh:167` · `bin/hasner-codex-estado.path:9–11` · `bin/hasner-codex-estado.service:6–9`
+
+**4. Execução pela sessão.**
+
+1. Conferir no host se ainda há construtor **desta obra**. O bloco de processos veio vazio e não fornece PID. Se o wrapper estiver vivo, enviar `TERM` ao PID confirmado e aguardar o fecho do executor e dos filhos. Se já saiu, seguir para a baixa. Cancelar a sequência de `volta_c4`, `verif_c4`, remonte e pouso. `x_vivo.md:59–62,70–71` · `bin/codex_pergunta.sh:490–507,544–548` · `bin/codex_admissao.py:139–163` · `codex_estado_aposenta_1212_1355.txt:1`
+2. Em `logs/CODEX-ESTADO-VIGIA-CAI/PROXIMO.md`, substituir o plano ativo por **`- estado: ENCERRADA (aposentada)`**. Esse estado fecha a obra para o coletor de RC e impede que a ACORDA leia dali um plano armado. `codex_estado_aposenta_1212_1355.txt:1` · `bin/rc_sem_colher.py:413–428` · `bin/acorda.py:44–67`
+3. No `app/docs/BACKLOG.md:2425` vivo, atualizar a célula **ESTADO** da obra. Texto proposto: **FECHADA SEM POUSO** (aposentada) pelo aval CODEX-ESTADO-APOSENTA-1212-1355. c4 `5c002d27a` preservada na wt. O leitor da fila reconhece `FECHADA` no começo da célula. Registrar no RELATO uma linha com o motivo do não pouso e seguir a fila. `x_vivo.md:72–73` · `bin/hook_stop_fila1.py:60–67,174–176` · `x_leis.md:133,137` · `codex_estado_aposenta_1212_1355.txt:1`
+
+**A wt `wt-codex-codex-estado-vigia-cai-133814` fica como está**, em `5c002d27a`, detached. Ficam proibidos relançar a obra, religar as units, pousar a c4 e mexer em `bin/recursos.sh`, `bin/codex_estado.sh` ou nos selos. A faxina e seu commit são do Ronald depois do comboio. Esta conferência foi somente leitura. `x_vivo.md:60–62` · `codex_estado_aposenta_1212_1355.txt:1`
+
+## 12/12 13:56 · sessao 26264fd222b9 · PETREA-CODEX-1212-0945 · verificador · origem=Code
+
+RESUMO: bloqueia 4 | proximo: alinhar recibo, guarda de escrita, despacho dos excluídos e opus final fora da pétrea | onde: .claude/skills/codex-e-agentes/SKILL.md:28
+
+### 1. Quatro bloqueios da p3
+
+| Bloqueio | Veredito na p4 |
+|---|---|
+| **1. Opus assume toda recusa na transição** | **Curado.** A recusa deixou de transferir a construção ao opus. O texto entra já, a autoria do Codex vale para a parte entregue em obra aberta depois do 0950, e DIETA-CODEX e HOOK-STOP-9G terminam no rito antigo. A guarda muda após o pouso do instrumento. `CLAUDE.md:289–297`, `x_cortes.txt:1–2` | [nao verificado]
+| **2. Gatilho do recibo** | **Aberto.** A cláusula conserva corretamente o `APROVA-DIFF` para toda a pétrea. A skill estende a esse universo a cobrança automática e o formato `guardado=<sha256>`. Para um diff só de `CLAUDE.md`, a rotina indicada devolve `guardado=nenhum` e a porta segue sem cobrar. Nesta p4, o `.ref` em `bin/` aciona a cobrança antes da classificação de mão. Na prova em memória, `.claude/migrations/exemplo.py` acionou a porta e `app/docs/migrations/exemplo.py` caiu na exclusão. A skill precisa remeter a cobrança automática ao `digest_guardado` e preservar a exigência do corte também onde a porta atual não alcança. `.claude/skills/codex-e-agentes/SKILL.md:28–35`, `CLAUDE.md:293–294`, `bin/disjuntor.py:2378–2390,2460–2483,2542–2544,4813–4817`, `x_cortes.txt:1` |
+| **3. Escrita depois do pouso** | **Parcial, ainda bloqueia.** A ressalva sobre configuração do Code e o parêntese sobre `CLAUDE.md` e `.claude/` corrigem o veto anterior. A mesma skill continua dizendo, sem marco de vigência, que «O VIVO» recusa a lista fechada inteira e tudo fora de `app/` e `bin/`. Essa instrução faria recusar caminhos entregues ao Codex mesmo depois do pouso. `.claude/skills/codex-e-agentes/SKILL.md:35–42`, `CLAUDE.md:289–297`, `x_cortes.txt:1–2` |
+| **4. Escolha do verificador** | **Curado para a pétrea.** A skill manda chamar opus final mesmo quando o juiz retorna falso. Na chamada isolada com os quatro caminhos da p4, o juiz deu mão dupla. Para esse diff, o rito escrito exige mão única, opus final completo e recibo. `.claude/skills/cura-e-selos/SKILL.md:48–51`, `CLAUDE.md:293–294`, `bin/mao_unica.py:220–237`, `x_cortes.txt:1` |
+
+### 2. Diferenças frente ao laço e regras vivas
+
+- **Homologação pela evidência.** Preservar RED-CERTO, mutantes, inteira e verificador Codex em mão dupla fora da pétrea conserva a regra da base. O **terceiro bloqueio** é conservar junto a frase «opus final completo só em MÃO ÚNICA». Ela permitiria pular o opus final em concorrência, schema ou multi-tenant classificados como mão dupla, embora o PRINCÍPIO e a skill o exijam. `CLAUDE.md:290–292` (base do diff), `CLAUDE.md:158–166,298–299`, `.claude/skills/cura-e-selos/SKILL.md:44–51`
+- **Pré-requisito e despacho dos excluídos.** Esperar o pouso para abrir a construção Codex nos caminhos entregues aplica a guarda vigente e `DEPENDENCIA-PUXA`. O **quarto bloqueio** é estender essa espera a toda obra nova da pétrea. Uma obra só de `bin/deploy.sh`, por exemplo, ficaria esperando uma habilitação que o corte não lhe dá e que a via opus atual não exige. A mesma passagem preserva os vetos ao Codex, mas perde a atribuição expressa da construção dos excluídos ao opus que constava na base. A data de abertura da obra do próprio instrumento é [nao verificado]. `x_cortes.txt:1–2`, `CLAUDE.md:271–273,290–291` (base do diff), `CLAUDE.md:289–297`, `.claude/skills/fila-e-dossie/SKILL.md:15–29,35`, `bin/tests/test_wrapper2_lista_fechada.sh:80–98`
+- **Menores.** A skill repete os 12 nomes embora a cláusula declare fonte única. Os nomes conferem com o wrapper da cópia. O `rc 3` da cláusula descreve a recusa no inventário final; pré-check e revalidação recusam com `rc 2`. `CLAUDE.md:286–288,295–297`, `.claude/skills/codex-e-agentes/SKILL.md:25–28`, `bin/codex_pergunta.sh:293–303,736–743,1039–1046,1123–1146`
+
+### 3. Selos
+
+- **Regras preservadas.** O `.ref` coincide exatamente com as **853** entradas recalculadas do texto composto. O índice e os gatilhos das 16 skills passaram pelas funções do selo. Em memória, o controle dos nomes, blocos e ponteiros passou e os oito mutantes foram rejeitados. `bin/tests/claude_md_linhas.ref:853`, `bin/tests/test_claude_md_regras_preservadas.sh:54–129,141–220`
+- **Agente no modelo e wrapper.** Os critérios de leitura do texto em `divergencia` e `frequencia` passaram. O bloco E do selo do wrapper passou com 12 itens e 59 selos classificados. Os demais casos do wrapper ainda cobram a guarda antiga, e o ajuste segue para o pouso do instrumento, conforme a cláusula. `bin/tests/test_agente_no_modelo.sh:330–394,397–447`, `bin/tests/test_wrapper2_lista_fechada.sh:18–44,65–98`, `CLAUDE.md:295–297`
+- Execução integral dos scripts e da suíte, instalação dos hooks, emissão do recibo, pouso e efeito em produção: [nao verificado]. [nao verificado]
+
+## 12/12 13:54 · sessao 0bd592054742 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
+
+RESUMO: verde 2 | proximo: Code valida o RED e a suíte da cópia, depois segue ao opus | onde: app/core/datas_cravadas.py:39
+
+- **Semana de referência.** Declarei `segunda` como `APOIO`, com o motivo no registro. O censo continua encontrando `07/12/2026`, agora como referência fixa de `0=Seg` a `6=Dom`. Nas chamadas da guarda, `eh_dia_trabalho` e `marcos_do_dia` usam a data apenas pelo dia da semana. `intervalo_cadastrado` com dia explícito lê a duração cadastrada ou as pausas obtidas desses marcos. As três leituras independem do ano e do mês. `app/core/datas_cravadas.py:39` · `app/escala/models.py:604` · `app/escala/models.py:830` · `app/escala/models.py:224` · `app/escala/models.py:304` · `app/ponto/juiz_batida.py:136`
+- **Composição.** A execução de `censo()` mediu 55 entradas. Registrei a única inclusão, `ponto/juiz_batida.py::_intervalo_do_template`. A medida segue as chamadas do juiz, e `periodos_do_dia` usa essa função interna para obter os minutos e a fonte da leitura histórica do template. `CONTAGENS_REGISTRADAS` bateu por função e padrão, com 9 ocorrências de pareamento e 109 de derivação de dia. `app/core/medida_turno_do_par.py:380` · `app/ponto/turnos.py:1645` · `app/ponto/juiz_batida.py:159` · `app/ponto/juiz_batida.py:419` · `app/core/tests/test_medida_turno_do_par.py:145` · `app/core/tests/test_medida_turno_do_par.py:562`
+
+**Testes em memória.** `test_selo_sem_data_cravada` passou **5/5** e `test_medida_turno_do_par` passou **43/43**. Usei a receita do cabeçalho para o módulo de turno. No selo de datas, apliquei a mesma troca de `SimpleTestCase` e mantive a fixture temporária em memória, com a data da sonda fixada em `12/12/2026` para reproduzir o anexo. `app/core/tests/test_medida_turno_do_par.py:43` · `app/core/tests/test_selo_sem_data_cravada.py:21` · `app/core/tests/test_selo_sem_data_cravada.py:88`
+
+**RED e mutantes.** A c28 reproduziu as três falhas por asserção. Retirar em memória a declaração `('escala/models.py', 'segunda')` fez a data voltar a `DECIDE`, com duas falhas. Retirar em memória `_intervalo_do_template` de `COMPOSICAO_REGISTRADA` fez a catraca falhar pela entrada ausente. `app/core/tests/test_selo_sem_data_cravada.py:28` · `app/core/tests/test_selo_sem_data_cravada.py:37` · `app/core/tests/test_medida_turno_do_par.py:506`
+
+Suíte completa, certificação do Code e opus final **[nao verificado]**. [nao verificado]
 
 ## 12/12 13:51 · sessao 334f6909f20c · PETREA-CODEX-1212-0945 · leitura · origem=Code
 
@@ -775,122 +860,4 @@ A fila registrada prioriza PAR+INTERVALO junto de FOLHA-ONLINE até o pouso e re
 - `JA` comporta dossiê e dry-run. Prioridade vigente na cópia para comboio PAR + INTERVALO e FOLHA-ONLINE até o pouso, mantendo instrumento em pouso próprio. Aferição nova `>74%` e o pouso real não foram provados pelo anexo. O vigia usa `df` arredondado para cima, 75% para aviso e 85% para `! DISCO`. A passada atual já roda automaticamente com `--aplicar`, carimbo e quieto. Dry-run por item registrado antes do primeiro apply e primeiro efeito em produção no RELATO são necessários para a fatia. (`app/docs/BACKLOG.md:8–9,1996`, `app/docs/LEIS.md:131`, `bin/disco_estado.py:44–45,63–68,92–102`, `bin/relato.sh:41–50`, `bin/retencao_disco.py:554–587,628–642`, `.claude/skills/fila-e-dossie/SKILL.md:32–36`, `.claude/skills/raias-e-pouso/SKILL.md:67–72`)
 - Entrada de obra. Complemento da retenção VIGIA-DISCO na origem `bin/retencao_disco.py`, com atuação nova nos produtores pertinentes. A unidade de impacto em infra é número de itens elegíveis, bytes recuperáveis e variação de `df`. O anexo dá ocupação, ainda sem censo de elegibilidade ou efeito real `[nao verificado]`. (`CLAUDE.md:11–15,224–229`, `.claude/skills/paradas-e-avais/SKILL.md:40–45`, `app/docs/BACKLOG.md:2300`, `bin/retencao_disco.py:520–587`)
 
-## 12/12 13:19 · sessao ebd54e445eec · FANTASMAS-CRONICOS-1212-1312 · sonda · origem=Code
-
-RESUMO: achado | proximo: apurar por chamado as guardas de fechamento nas duas obras registradas | onde: app/docs/BACKLOG.md:2345, app/docs/BACKLOG.md:1690
-
-| pergunta | reconciliar_fantasmas | fechar_chamados_ausencia | onde |
-|---|---|---|---|
-| **O que o vigia encontrou?** | **91** `turno_aberto/saida_pendente`: 35 `aberto`, 56 `em_analise`. Os 91 têm dia estruturado e passaram pelo teste de premissa morta do vigia. Na sonda, 56 têm zero perguntas vivas, 26 têm uma e 9 têm duas. O vigia também contou 228 legítimos e zero `skip`. | **10** `ausencia_colab`: 8 `aberto`, 2 `em_analise`. Subcategorias do chamado: 6 `atestado`, 2 `atestado_inss`, 1 `falta`, 1 `troca_de_plantao`. As Ausências vinculadas estão **7 aprovadas** (4 declarações, 2 atestados, 1 troca) e **3 rejeitadas** (2 atestados, 1 falta). Nove chamados têm zero perguntas vivas e um tem uma. São avisos persistentes ao DP, vinculados por `ausencia_id`. | Sonda fornecida, JSON:1. `app/ponto/management/commands/reconciliar_fantasmas.py:154`, `:168`, `:230`. `app/ponto/services/ausencia.py:783`, `:851`. |
-| **Desde quando? Quantos por mês civil?** | **Fato / criação, em 2026:** ago **1/1**, set **1/1**, out **7/6**, nov **47/48**, dez **35/35**. O mais antigo tem fato em **21/08** e criação em **22/08**. Há estoque antigo e entradas recentes, até **11/12**. Dos 91, 75 foram criados no dia do fato e 16 no dia seguinte. | **Fato / criação, em 2026:** out **2/1**, nov **7/8**, dez **1/1**. O mais antigo tem fato e criação em **30/10**. Há estoque de outubro e novembro e uma entrada nova em **03/12**. A data em que cada Ausência foi decidida é [nao verificado]. | Sonda fornecida, JSON:1. São contagens dos chamados ainda vivos na foto. O total de nascimentos de cada mês é [nao verificado]. |
-| **O alarme ficou constante?** | A série fornecida vai de **3 a 91**, começa em **4** e termina em **91 → 89 → 91**. Há crescimento com recuos. O enunciado informa `exit 2` em três rodadas de **26/10** e em todas desde **27/10**. A cronologia no `placar.jsonl` é [nao verificado]. | A sequência fornecida é **1 → 3 → 6 → 7 → 9 → 10 → 9 → 10**. O enunciado informa `exit 2` desde **03/11**. A cronologia no `placar.jsonl` é [nao verificado]. | `x_serie_dos_vigias.txt:9` para fantasmas e `:1` para ausências. `x_aval.txt:1` registra a leitura de 91/10. Os comandos retornam 2 com candidatos em `app/ponto/management/commands/reconciliar_fantasmas.py:312` e `app/ponto/management/commands/fechar_chamados_ausencia.py:35`. |
-| **Admin — lista, Central, badge e contador** | Os 91 têm módulo e estado elegíveis para a lista padrão da Central. Ela aplica os filtros de busca, urgência, colaborador, empresa e praça, e tira Arquivados e Histórico da lista padrão. **Validar** recebe resposta creditada ainda sem validação, **Cobrar** recebe pergunta creditada à espera do colaborador, **Decidir** recebe o acionável sem esses créditos. O badge principal soma **Validar + Decidir**. O contador de ativos e o secundário de registrados usam a fila `aberto/em_analise`, excluindo `silenciado_ate` no futuro. Contagem efetiva por leitor ou verbo [nao verificado]. | Os 10 passam pelos mesmos filtros de módulo e estado na Central. O aviso pode continuar na fila de chamados mesmo com o fato decidido. Em **Ausências**, o filtro **Pendente** lê `aguardando_documento/aguardando_decisao`, então as dez Ausências da sonda ficam fora desse filtro. Contagem efetiva no badge da Central [nao verificado]. | `app/chamados/views.py:722`, `:902`. `app/chamados/services/painel.py:96`, `:188`, `:212`, `:300`. `app/chamados/services/verbos.py:22`, `:46`. `app/chamados/catalogo/natureza.py:41`. `app/chamados/services/raiox.py:150`. `app/core/context_processors.py:79`, `:131`. `app/core/management/commands/lavrar_badge_navbar.py:63`. `app/ponto/views.py:2327`. |
-| **Espelho e painel Turnos Abertos** | O espelho do gestor pode pôr o link do chamado num **marco faltante**, se o chamado vivo estiver ligado pela FK à célula da janela. O resumo de turnos abertos vem da folha ou do juiz do dia. Já **Turnos Abertos** lista quem tem turno aberto pelo juiz naquele instante e só então anexa o `turno_aberto` vivo mais recente por colaborador. Um fantasma pode virar esse link se houver outro turno aberto do mesmo colaborador. Quantos aparecem [nao verificado]. | O espelho do gestor usa a mesma regra de FK, janela, estado vivo e marco faltante, sem filtro de módulo nesse link. O painel **Turnos Abertos** pede `modulo_origem='turno_aberto'`, que exclui `ausencia_colab`. Quantos têm link no espelho [nao verificado]. | `app/ponto/views.py:157`, `:381`. `app/ponto/services/espelho.py:607`, `:697`, `:1342`. `app/escala/utils.py:1147`, `:1193`. `app/templates/ponto/espelho.html:247`. |
-| **Colaborador — app, PWA e badge** | O chamado próprio pode aparecer no app/PWA se foi **criado na competência corrente da empresa** ou se recebe pergunta candidata por `q_vivas()`. Nos dois ramos, `silenciado_ate` tem de ser nulo. O módulo passa pelo filtro de internos. O app só exibe perguntas selecionadas pelo C6 e, no cartão, de disputa aberta. Seu badge prioriza perguntas sem resposta e depois conta chamados vivos com nota do DP não lida. O badge da navbar web usa `qs_na_fila` por colaborador. Quantos dos 91 aparecem ou contam [nao verificado]. | O módulo passa pelo mesmo filtro do app/PWA. Uma pergunta contada na sonda ainda passa pelo C6 para ser exibida. O botão **Anexar comprovante** requer Ausência aberta e sem documento, portanto fica fora para as dez Ausências decididas da sonda. Quantos aparecem ou contam nos badges [nao verificado]. | `app/chamados/services/janela_colab.py:30`, `:49`. `app/chamados/views.py:560`. `app/api/views.py:986`, `:1021`. `app/chamados/services/pergunta_no_app.py:45`, `:106`, `:121`. `app/core/context_processors.py:185`. |
-| **Segura dinheiro, TXT ou entrada?** | A entrada web consulta **batidas apuráveis sem saída**, de **14 h a menos de 96 h**, e a existência de regularização pendente. O chamado de bloqueio registra o resultado desse teste. Na folha, `turnos_abertos` vem dos períodos apurados. Para o TXT, um `turno_aberto` vivo **pode participar indiretamente** do veredito da célula como cobrança indevida, se ainda protesta. O export usa os vereditos da célula e também pode reter por `sem_celula`. Trava de entrada, retenção e valor por caso [nao verificado]. | A folha lê a **Ausência aprovada** e seu efeito na competência. As três rejeitadas ficam fora da cobertura de folha. `ausencia_colab` fica fora dos módulos de batida que protestam no cartório. O efeito ou aviso de uma Ausência ao bater vem do registro da Ausência. O chamado remanescente não é um bloqueio de entrada. Efeito em dinheiro ou retenção dos dez por caso [nao verificado]. | `app/ponto/services/triagem_batida.py:17`, `:205`. `app/ponto/views.py:294`. `app/ponto/utils_turno_orfao.py:28`. `app/ponto/services/fechamento.py:849`, `:891`, `:1244`. `app/ponto/turnos.py:2614`. `app/ponto/services/aviso_da_batida.py:1`. `app/chamados/catalogo/furo_modulos.py:15`. `app/ponto/services/cartorio.py:133`, `:1713`, `:2181`. `app/folha/export.py:1084`, `:1330`, `:1419`, `:1439`. |
-| **Por onde o evento deveria fechar?** | O `post_save` de Batida passa pelo núcleo e pelo cartório antes de `reconciliar_chamados_colab`. Este trata perguntas absolvidas e órfãs antes de testar os chamados vivos do colaborador. A janela do turno é **dia do fato e véspera**, com veto posicional e recorte pela **entrada do chamado**. O limite de **36 h** é da busca de `processar_alertas_turno`. O outbox também consome a premissa morta quando o recompute detecta que um turno aberto desapareceu do recorte e há célula para emitir. | O `post_save` de Ausência ignora `raw`. Depois do cartório, `_consumidor_ausencia` agenda o trabalho em `on_commit`. Devolver respostas absorvidas tem seu próprio bloco. No bloco seguinte, o consumidor primeiro reconcilia o silêncio das cobranças e depois fecha os avisos vivos com aquele `ausencia_id`. O `post_delete` reconcilia o silêncio sem chamar o fecho do aviso. `fechar_chamado_da_ausencia` exige Ausência existente fora de `ABERTAS` e sucesso de `ch.reconciliar()` para passar a `resolvido`. | `app/ponto/signals.py:45`, `:158`, `:233`, `:277`. `app/chamados/reconciliador.py:84`, `:119`, `:284`, `:1680`, `:1739`. `app/ponto/nucleo.py:61`, `:90`. `app/ponto/management/commands/processar_alertas_turno.py:50`. `app/ponto/services/ausencia.py:832`, `:912`. |
-| **Por que ficaram vivos? Quantos por motivo?** | Os **91** têm premissa morta pelo vigia na foto. O diagnóstico auxiliar distribui **38 completos, 40 barrados pela morfologia do diagnóstico, 8 sem abertura, 3 incompletos e 2 sem escala ativa**. Esses números descrevem a leitura auxiliar. O fecho real pode recusar por dia ainda furado sem outra cobrança que o assuma, resposta sem veredito, justificativa alheia pendente ou pergunta viva em competência aberta sem destino válido para reatar. Na retratação cercada, se o ato for gravar pergunta em competência entregue ou de dia indecidível, o ato é desfeito. **35** têm pergunta viva na sonda, mas quantos ela de fato segurou, quantos caíram em cada guarda ou quantos ficaram sem evento ou com erro [nao verificado]. O arquivo histórico liga **#28571** a duas entradas que o núcleo pareou como turno fechado. A causa de ele seguir vivo hoje é [nao verificado]. | Os **10** passam pela condição de Ausência decidida. **Zero** estão pendentes ou sem Ausência encontrada. O emissor usa `categoria='ausencia'`, que aciona a guarda de furo pelo mapa legado. As **3 rejeitadas** não ganham cobertura pela própria Ausência, e a guarda ainda precisa ler o dia e eventual outra cobrança. **1** tem pergunta viva na sonda. Quantos foram efetivamente barrados pelo dia ou pela pergunta [nao verificado]. Se a reconciliação do silêncio lançar exceção, o bloco termina antes do fecho. Também há caminho de criação em que o aviso é aberto depois do `save` da Ausência. Quantos ficaram sem callback, chegaram depois do evento ou sofreram exceção [nao verificado]. | Sonda fornecida, JSON:1. `app/ponto/management/commands/reconciliar_fantasmas.py:180`, `:230`. `app/docs/RELATO-ARQUIVO.md:49535`. `app/chamados/reconciliador.py:442`, `:562`, `:1817`. `app/chamados/models.py:401`, `:437`, `:784`, `:1311`, `:4450`. `app/chamados/services/fio.py:1704`. `app/ponto/services/ausencia.py:805`, `:839`, `:856`. `app/ponto/signals.py:286`. `app/api/views.py:1777`, `:1813`. |
-| **Qual obra registrada é dona?** | **`FDS-S1-C3-PREMISSA-MORTA`**, registrada como **Estrutura sem vez**. É a linha que já nomeia o resíduo de `turno_aberto` vivo com premissa morta no `recompute_turnos`. Os 48 da medição anterior são de outro recorte. A interseção por ID com os 91 é [nao verificado]. `C20-JUIZ-3` está fechada e pôs o evento no ar. `TURNO-ABERTO-CLASSE-3011-1455` está registrada sem vez para a classe **com saída** e o DIFF/apply de dinheiro da comp. 11. `TURNO-ABERTO-UM-EMISSOR` tem o item 3 no ar, item 4 parado em lei e itens 1/2/5/6 em diagnóstico. `CASA-CHAMADO-C3` registra 4/7 no ar e remete fantasmas a `SETE-CRONS-SEM-LEI-ESCRITA`, cujo plano de 25/10 ainda dizia para manter o juiz e diagnosticar os dois casos. A **`RAIA-DO-CONTRATO-20`** pôs a conversão em vigia no ar em 26/10. | **`VARREDURA-VIRA-EVENTO-24-CRONS`**, classe **B**, fatia **1a**. A obra geral está em curso no BACKLOG. A fatia que moveu `reavaliar_ausencias_lancadas` e `fechar_chamados_ausencia` para o evento está registrada **no ar** desde 23/10, `6f189ffc`. | `app/docs/BACKLOG.md:1690`, `:1698`, `:1868`, `:1948`, `:2172`, `:2241`, `:2345`. `app/docs/CORTES.md:436`. `app/docs/PROMPTS.md:1350`, `:1352`, `:3175`. `app/docs/RELATO-ARQUIVO.md:49930`, `:51191`. |
-| **DRY-RUN foi decisão?** | **Sim.** A agenda de 15 em 15 min usa `--alarme`, que desativa a escrita mesmo com `--apply` presente. O corte inicial de 22/10 condicionava retirar o `--apply` a zero na sombra. A ordem de 23/10 passou fantasmas à classe B. A raia de 26/10 registrou o pouso como vigia com `--apply` manual ainda disponível. A prova de zero para esse pouso é [nao verificado]. | **Sim.** A classe B entregou o fecho ao evento da Ausência. A agenda de 30 em 30 min usa `--alarme`, cujo ramo retorna ou sai com 2 antes de `--apply`. O marco registra zero na sombra da cura. | `app/docs/LEIS.md:94`. `app/docs/PROMPTS.md:1320`, `:1350`. `app/docs/RELATO-ARQUIVO.md:49930`, `:51191`, `:51197`. `app/config/crons.py:392`, `:397`, `:2104`, `:2126`. `app/ponto/management/commands/reconciliar_fantasmas.py:141`. `app/ponto/management/commands/fechar_chamados_ausencia.py:35`. |
-| **Quantos o `--apply` fecharia? O que a lei impede?** | Com `--alarme`, **zero escritas de fecho**. Em apply manual sobre esta foto, **até 91 candidatos**. Fechamentos efetivos [nao verificado]. O candidato é contado antes das guardas. O fallback pode resolver perguntas ou disputas sem fechar o chamado, e a recusa por competência entregue veta também o fallback. A **L-060** impede repor escrita na rotina do vigia. A cerca do escritor protege as perguntas efetivamente atingidas. Para ato de frota com efeito financeiro, valem o DIFF prévio da **L-113**, a trilha, a preservação do TXT anterior e as condições da **L-009/L-082**. | Com `--alarme`, **zero escritas de fecho**. Em apply manual sobre esta foto, **até 10 candidatos**. Fechamentos efetivos [nao verificado]. O apply chama a mesma porta do evento e só soma quem passou pela transição. **L-060** mantém a agenda em alarme. A decisão da Ausência habilita a tentativa, e a guarda do chamado continua valendo. Qualquer efeito financeiro ou de frota segue as mesmas leis. | `app/ponto/management/commands/reconciliar_fantasmas.py:149`, `:247`, `:266`, `:282`. `app/ponto/management/commands/fechar_chamados_ausencia.py:24`. `app/ponto/services/ausencia.py:832`, `:868`. `app/docs/PROMPTS.md:2465`. `app/docs/LEIS.md:67`, `:94`, `:109`, `:155`, `:156`. |
-
-## 12/12 13:19 · sessao 35f51be507ec · CODEX-ESTADO-VIGIA-CAI · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code roda o selo e o opus verifica o RED | onde: bin/codex_estado.sh:62
-
-O diff da cópia altera apenas `bin/codex_estado.sh`. A espera usa `ultima_execucao`, gravado uma vez na saída do evento, inclusive quando o hash bruto é igual. A espera única continua antes do lock compartilhado. O modo `--gerar` sai antes do bloco de evento. `bin/codex_estado.sh:54–75`, `bin/relato.sh:31`
-
-No ensaio em memória, com `MIN_S=30` e dois eventos sem resposta nova separados por 1 segundo, a cura pediu uma única espera de 29 segundos. A base e o mutante pediram zero esperas e falham nesse critério. `bash -n` e `git diff --check` passaram. O selo completo fica com Code e opus. `bin/codex_estado.sh:62–75`, `bin/tests/test_codex_estado_evento.sh:85` [nao verificado]
-
-O mutante volta a ler `ultimo_push` e só grava o horário após um push bem-sucedido. O bloco abaixo passou em `git apply --check` sobre a cópia com a cura. `bin/codex_estado.sh:62`, `bin/codex_estado.sh:69`, `bin/codex_estado.sh:87`
-
-```diff
-diff --git a/bin/codex_estado.sh b/bin/codex_estado.sh
---- a/bin/codex_estado.sh
-+++ b/bin/codex_estado.sh
-@@ -59,14 +59,14 @@
- mkdir -p "$EST" || exit 1
- EST=$(cd "$EST" && pwd) || exit 1
- apontar
--ult=$(cat "$EST/ultima_execucao" 2>/dev/null || echo 0)
-+ult=$(cat "$EST/ultimo_push" 2>/dev/null || echo 0)
- falta=$(( ult + MIN_S - $(date +%s) ))
- [ "$falta" -gt 0 ] && sleep "$falta"       # debounce: uma espera, e o que chegou nesse meio tempo entra junto
- 
- exec 9>"$EST/relato.lock"
- flock -w 600 9 || { echo "codex_estado: lock ocupado ha mais de 10 min"; exit 1; }
- T=""
--trap '[ -z "$T" ] || rm -rf "${T:?}"; date +%s > "$EST/ultima_execucao"' EXIT
-+trap '[ -z "$T" ] || rm -rf "${T:?}"' EXIT
- [ -d "$DEST/.git" ] || { echo "codex_estado: $DEST nao e um repo git"; exit 1; }
- 
- T="$(mktemp -d)" || exit 1
-@@ -85,5 +85,5 @@
- fi
- git commit -q -m "codex-estado $(date '+%d/%m %H:%M') -- CODEX-ESTADO (evento, sem nome/CPF)" -- CODEX-ESTADO.md || exit 1 [nao verificado]
- git push -q origin HEAD || exit 1 [nao verificado]
--echo "$H" > "$EST/ultimo_bruto"
-+date +%s > "$EST/ultimo_push"; echo "$H" > "$EST/ultimo_bruto"
- echo "codex_estado: publicado em $(git log --oneline -1 | cut -c1-9)" [nao verificado]
-```
-
-## 12/12 13:13 · sessao cd82a8e024aa · PAR-PELO-TURNO · leitura · origem=Code
-
-RESUMO: achado 1 | proximo: tratar o desconto duplicado do previsto em obra própria | onde: app/ponto/motor_calculo_v2.py:3275
-
-**DECIDIDO PELA LEI L-085 + CLT art. 59 + Lei 605/49 e Súmula 172:** no recorte do teste, são **360 min de HE** (`240 + 240 − 120`) e **6 h de reflexo no DSR** (`6 h ÷ 1 dia trabalhado × 1 repouso`). O previsto se consome **uma vez por jornada**. A L-085 atribui a madrugada ao dia de início, inclusive para o DSR. A regra de excesso compara o total com o previsto do dia. Pelo critério cronológico do corte `V3-HE-ANCORA`, os primeiros 120 min do primeiro par cumprem o previsto. Sobram **120 min de HE no primeiro par e 240 min no último**. [LEIS.md:117](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/docs/LEIS.md:117) · [periodo.py:126](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/ponto/calculador/periodo.py:126) · [RELATO-ARQUIVO.md:48142](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/docs/RELATO-ARQUIVO.md:48142) · [motor_calculo_v2.py:3053](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/ponto/motor_calculo_v2.py:3053)
-
-O corte `RAMO2-LEI-A-0303-0755` confirma a unidade no caso de feriado com dois pares e vão inferior a 6 h. O `RAMO2 (b)` mantém a cauda no trabalhado e deixa sua classificação como HE sujeita à janela da L-097. Os **360 min e 6 h** valem para a base integral do caso apresentado. Autorização, habitualidade e valor efetivamente pago em produção ficam **[nao verificado]**. A L-094 trata das condições para mudança de dinheiro em deploy. [CORTES.md:658](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/docs/CORTES.md:658) · [PROMPTS.md:2846](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/docs/PROMPTS.md:2846) · [LEIS.md:112](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/docs/LEIS.md:112)
-
-**De onde vieram as 2 h.** Na main `6d4b3f393`, o mock respondia pelo instante da entrada: **240 min no primeiro par e 120 min na cauda**. O motor da época chamava `_jornada_do_dia(e)` dentro de cada par. Daí `(240 − 240) + (240 − 120) = 120 min`, que davam **2 h de reflexo**. O teste media se o DSR usava o dia herdado para somar as extras e contar os dias trabalhados, com a HE produzida pelo motor da época. A trilha aponta para o corte `HERANCA-CLASSE-LE-O-JUIZ-2911-2320`, na c11 `ae91c1ff2`. O commit exato que introduziu a asserção fica **[nao verificado]**. [Teste na main:490](/home/ronald/codex_ws/6d4b3f39324760a49e807bc0cf0fb11d814a53e9/app/ponto/tests/test_ramo2_heranca_vao.py:490) · [Motor na main:3146](/home/ronald/codex_ws/6d4b3f39324760a49e807bc0cf0fb11d814a53e9/app/ponto/motor_calculo_v2.py:3146) · [PROMPTS.md:3328](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/docs/PROMPTS.md:3328) · [RELATO-ARQUIVO.md:58104](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/docs/RELATO-ARQUIVO.md:58104)
-
-**Caminho de produção.** Sim, o ramo é alcançável quando o pareador entrega dois períodos fechados, a cauda herda o dia e ambos entram no cálculo normal do 12x36. O fechamento passa vínculo e colaborador ao motor. O mock atual é fiel à **chave por dia** e fixa os **120 min** sem consultar o cadastro real. O juiz de produção lê e memoriza o previsto do dia. Quem o desconta pela segunda vez é `Motor12x36.calcular_periodo`, chamado uma vez para cada par. Ele faz `(240 − 120) × 2 = 240 min`, e o DSR recebe **4 h** com divisor de um dia. O anexo reproduz o teste. Ocorrência e frequência desse caminho em produção ficam **[nao verificado]**. [fechamento.py:414](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/ponto/services/fechamento.py:414) · [motor_calculo_v2.py:2811](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/ponto/motor_calculo_v2.py:2811) · [Teste atual:509](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/ponto/tests/test_ramo2_heranca_vao.py:509) · [motor_calculo_v2.py:1449](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/ponto/motor_calculo_v2.py:1449) · [motor_calculo_v2.py:3275](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/ponto/motor_calculo_v2.py:3275)
-
-**Escopo.** A asserção de 2 h e o desconto por par já estavam na main `6d4b3f393`. O uso do dia herdado na consulta ao previsto expôs a duplicação. A correção da HE diária do 12x36 cabe em **obra própria**, pois o aval da PAR cobre pareamento, C9 e tratamento da cauda na janela. O teste da herança deve acompanhar a correção da origem do número. [Teste na main:498](/home/ronald/codex_ws/6d4b3f39324760a49e807bc0cf0fb11d814a53e9/app/ponto/tests/test_ramo2_heranca_vao.py:498) · [Motor na main:3151](/home/ronald/codex_ws/6d4b3f39324760a49e807bc0cf0fb11d814a53e9/app/ponto/motor_calculo_v2.py:3151) · [PROMPTS.md:2852](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/docs/PROMPTS.md:2852) · [PROMPTS.md:3667](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/docs/PROMPTS.md:3667)
-
-## 12/12 13:13 · sessao d3ae037265d3 · CODEX-ESTADO-VIGIA-CAI · construtor · origem=Code
-
-RESUMO: verde 1 | proximo: Code rodar o selo completo | onde: bin/tests/test_codex_estado_evento.sh:93
-
-Na cópia, `CODEX_MIN_S` conta do fim da última execução por evento. A espera ocorre uma vez, sob o lock existente. O timestamp é gravado num único ponto, inclusive quando o evento termina sem resposta nova. [bin/codex_estado.sh:62](/home/ronald/wt-codex-codex-estado-vigia-cai-131012/bin/codex_estado.sh:62)
-
-O bloco 6b rodou isolado. Ficou vermelho na base (`rc=1`), verde com a correção (`rc=0`) e vermelho com o mutante (`rc=1`). Com o relógio fixo, as duas execuções retornaram «sem resposta final nova». Na base e no mutante, a segunda pediu zero esperas. Com a correção, pediu uma espera de 3 s. [bin/tests/test_codex_estado_evento.sh:93](/home/ronald/wt-codex-codex-estado-vigia-cai-131012/bin/tests/test_codex_estado_evento.sh:93) [nao verificado]
-
-O selo vizinho passou. A checagem isolada de `--gerar` confirmou que o hash igual preserva o arquivo e que o modo sai antes de criar estado de evento. [bin/tests/test_codex_estado.sh:122](/home/ronald/wt-codex-codex-estado-vigia-cai-131012/bin/tests/test_codex_estado.sh:122) · [bin/codex_estado.sh:33](/home/ronald/wt-codex-codex-estado-vigia-cai-131012/bin/codex_estado.sh:33) · [bin/codex_estado.sh:54](/home/ronald/wt-codex-codex-estado-vigia-cai-131012/bin/codex_estado.sh:54) [nao verificado]
-
-O selo completo ficou [nao verificado]. A preparação executa `git commit` e `git push` no repositório sintético. Este é o comando para o Code rodar a partir da raiz da cópia. [bin/tests/test_codex_estado_evento.sh:49](/home/ronald/wt-codex-codex-estado-vigia-cai-131012/bin/tests/test_codex_estado_evento.sh:49) [nao verificado]
-
-```bash
-TMPDIR="$PWD/bin" PYTHONDONTWRITEBYTECODE=1 bash bin/tests/test_codex_estado_evento.sh
-```
-
-O mutante volta a ler `ultimo_push` e só atualiza o timestamp após `git push` bem-sucedido. O diff abaixo foi aplicado com `git apply` para o RED e revertido na cópia. [bin/codex_estado.sh:65](/home/ronald/wt-codex-codex-estado-vigia-cai-131012/bin/codex_estado.sh:65) · [bin/codex_estado.sh:91](/home/ronald/wt-codex-codex-estado-vigia-cai-131012/bin/codex_estado.sh:91) [nao verificado]
-
-```diff
---- a/bin/codex_estado.sh
-+++ b/bin/codex_estado.sh
-@@ -62,13 +62,12 @@
- exec 9>"$EST/relato.lock"
- flock -w 600 9 || { echo "codex_estado: lock ocupado ha mais de 10 min"; exit 1; }
- 
--ult=$(cat "$EST/ultima_execucao" 2>/dev/null || echo 0)
-+ult=$(cat "$EST/ultimo_push" 2>/dev/null || echo 0)
- falta=$(( ult + MIN_S - $(date +%s) ))
- [ "$falta" -gt 0 ] && sleep "$falta"       # debounce: uma espera, e o que chegou nesse meio tempo entra junto
- 
- T=
- trap '
--  date +%s > "$EST/ultima_execucao"
-   if [ -n "$T" ]; then rm -rf "${T:?}"; fi
- ' EXIT
- [ -d "$DEST/.git" ] || { echo "codex_estado: $DEST nao e um repo git"; exit 1; }
-@@ -89,5 +88,6 @@
- fi
- git commit -q -m "codex-estado $(date '+%d/%m %H:%M') -- CODEX-ESTADO (evento, sem nome/CPF)" -- CODEX-ESTADO.md || exit 1 [nao verificado]
- git push -q origin HEAD || exit 1 [nao verificado]
-+date +%s > "$EST/ultimo_push"
- echo "$H" > "$EST/ultimo_bruto"
- echo "codex_estado: publicado em $(git log --oneline -1 | cut -c1-9)" [nao verificado]
-```
-
-_12742 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12746 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
