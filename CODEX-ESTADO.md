@@ -1,7 +1,73 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 11:11** · publicado em **12/12/2026 11:15** (UTC-3)
+> Ultima resposta processada: **12/12/2026 11:19** · publicado em **12/12/2026 11:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 11:19 · sessao 802761d4abed · LIMPEZA-2-ALARME-1212-0850 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: corrigir o veto do alarme de sessão e baixar as referências vigentes | onde: bin/tests/test_fabricante_seco.sh:170, bin/disjuntor.py:64, app/docs/TICKETS.md:611
+
+## BLOQUEIO — os quatro itens da c4
+
+| Item da c4 | Veredito na c5 |
+|---|---|
+| PARADA dizia que CLEAR e COTA param a sessão incondicionalmente | **Curado.** A lei remete às duas portas condicionais do Stop e limita a regra da fila toda estacionada ao `PAREI !` comum. O hash da linha nova consta no `.ref`. `CLAUDE.md:178`, `bin/hook_stop_fila1.py:1871–1903`, `bin/tests/claude_md_linhas.ref:810` |
+| Referências vigentes ao alarme retirado | **Aberto.** A docstring de `_responde_parei_b3` foi corrigida, mas a docstring de módulo ainda apresenta o alarme como leitor do censo. O279 ainda manda chamar `_tem_parei` e o ticket ainda está **em voo**. O LAÇO destinou as baixas dos dois registros de `app/docs/` ao commit do pouso. `bin/disjuntor.py:62–64,2102–2109`, `app/docs/BACKLOG.md:1749`, `app/docs/TICKETS.md:611`, `x_laco_c4.md:27,33` |
+| Veto migrado no fabricante | **Aberto.** As formas mínimas pedidas pelo LAÇO para `alarme_sem_fatia.sh` ganharam casos, assim como a falha de leitura do host no modo exigido. O veto ainda deixa passar uma chamada literal a `alarme_sessao_ociosa.py`, o alvo do corte. A troca do reconhecedor também introduziu regressões, descritas abaixo. `bin/tests/test_fabricante_seco.sh:170–180,187–211,380–435`, `app/docs/LAPIDES.md:980–985` |
+| Queda seletiva contava como mordida no selo do disco | **Saiu do escopo.** O LAÇO levou a ampliação do disco e do B3 para a fila. A c5 retirou o oráculo novo do `main` junto com os mutantes correspondentes. As asserções anteriores do juiz do disco continuam na cópia. `x_laco_c4.md:3,38`, `bin/tests/test_disco_estado.sh:553–569,638–680`, `bin/tests/test_b3_solta_sozinho.sh:513–535,2036–2043` |
+
+### Veto e crontab do host
+
+- **Chamada que passa.** O reconhecedor aceitou em memória a forma canônica `cron_run.sh alarme_sessao_ociosa.py - '/copia/bin/alarme_sessao_ociosa.py'`. Ele abre o comando do runner, mas só compara o nome com `alarme_sem_fatia` e `alarme_sem_fatia.sh`. Para o alarme antigo, `env -i sh ./alarme_sem_fatia.sh` também passa, porque `-i` vira o nome do comando. O veto textual de cron da c4 acusava esse literal. `app/config/crons.py:1625–1632`, `bin/cron_run.sh:4–11`, `bin/tests/test_fabricante_seco.sh:170–180,187–211`, `bin/tests/test_fabricante_seco.sh:176–197` na c4.
+- **Texto inocente que reprova.** Em `bin/`, a linha `./alarme_sem_fatia.sh` como corpo de um `cat <<'TEXTO'` é acusada como execução. Reproduzi em memória. A varredura analisa cada linha separadamente e perde o contexto do heredoc. Já o `echo` literal dos casos novos fica verde. `bin/tests/test_fabricante_seco.sh:214–246,289–297,391–394,403–424`
+- **No host, o vermelho é esperado antes do pouso se a linha ainda estiver instalada e o veto reconhecer o alarme certo.** Uma chamada reconhecida reprova nos dois modos. O `1` acrescenta a exigência de que `crontab -l` tenha sucesso. Os dois anexos terminam em `OK`, resultado compatível com a linha de sessão passar pelo reconhecedor. Renderizei a cópia em memória e obtive **104 entradas, zero dos dois alarmes**. A linha instalada hoje, o backup e o diff D1 com uma única remoção ficam **[nao verificado]**. `x_selo_modo0.log:7`, `x_selo_modo1.log:7`, `bin/tests/test_fabricante_seco.sh:326–351,438–442`, `app/config/crons.py:2024–2030,2104–2105`, `x_laco_c4.md:47`
+
+## O que `CLAUDE.md:178` descreve
+
+| Forma | Função e efeito |
+|---|---|
+| `PAREI: ! CLEAR` | `_eh_clear` reconhece a forma e `_estacionadas` a exclui. `_orcamento_travado`, chamado por `_orcamento_contido`, pede a primeira declaração útil, disparo ativo, handoff no prazo e `_guarda_clear` livre de DIFF/apply e agente sem entrega. Sem operador, a porta pede aviso. Na contingência de orçamento quebrado, `_orcamento_contido` exige handoff recente, operador presente e a mesma guarda. `bin/hook_stop_fila1.py:464–472,1186–1187,1274–1284,1445–1459,1502–1555,1650–1681,1764–1767,1884–1892` |
+| `PAREI: ! COTA` | `_eh_cota` reconhece a forma para exclusão em `_estacionadas`. `_disjuntor_contido('b4', …)` chama `disjuntor.b4_stop`, que só libera com ESCADA na última fala humana, DIFF/apply livre e handoff que alcance o carimbo da ESCADA. Percentual de cota só avisa. `bin/hook_stop_fila1.py:1196–1199,1687–1700,1764–1767,1871–1883`, `bin/disjuntor.py:2786–2809,2820–2840` |
+| `SONDA` | `_estacionadas` exclui o `PAREI` que contém o token `SONDA`, em qualquer caixa, inclusive depois de `\|`. Para o `PAREI !` comum, a busca pelo ID da obra usa o trecho anterior ao primeiro `\|`. `bin/hook_stop_fila1.py:1760–1776` |
+| `lei:` | `_estacionadas` chama `disjuntor._pergunta_b3`, que lê o primeiro token depois de `lei:`. `_casa_id_inteiro` casa o ID com a lista andável. `_relato_parou` exige pelo menos uma obra em `!` e nenhuma despachável, então uma fila toda em `lei:` sozinha fica fora dessa liberação. `bin/disjuntor.py:1051–1063`, `bin/hook_stop_fila1.py:118–125,1769–1801` |
+| `RESPONDIDA por` | `_estacionadas` pula a linha inteira antes de julgar `PAREI:` ou `lei:`. `_despachaveis` volta a incluir a obra se ela estiver andável e sem outra trava vigente. `_responde_parei_b3` escreve a forma com `antes:`, e `rc_sem_colher.ociosas` consulta o mesmo juiz. `bin/hook_stop_fila1.py:1760–1784`, `bin/disjuntor.py:2122–2135`, `bin/rc_sem_colher.py:799–818` |
+
+## FILA — cobertura e referências restantes
+
+- **Provas removidas.** O delta devolve disco e B3 à cobertura anterior às ampliações da c4. No disco, continuam a prova do handoff e a do juiz para outras travas ou obra livre. Saem a prova específica do ID `DISCO-VIGIA` andável e as quatro decisões pelo `main`. No B3, continuam marcação, preservação da outra obra e do histórico, idempotência e o caso genérico que volta a despachar uma obra respondida. Sai a integração em que a recém-respondida pelo rearme é a única andável. Nenhuma perda de prova anterior ficou demonstrada pelo delta. A comparação direta com a **main de hoje** fica **[nao verificado]**. `x_laco_c4.md:3,38`, `bin/tests/test_disco_estado.sh:553–583`, `bin/tests/test_b3_solta_sozinho.sh:513–535`, `bin/tests/test_parei_estaciona_so_a_obra.sh:112–127`
+- **Imprecisões anteriores da PARADA.** `linhas_do_topo` encerra em `# RELATO` depois de uma linha útil. Dois cabeçalhos consecutivos antes de conteúdo passam pelo recorte. `ESPERANDO` aceita `pid=`, `arquivo=` ou ambos. A docstring do disco ainda promete que a linha jamais devolve o turno. Esses itens ficam na fila de PARADA e instrumento. `CLAUDE.md:178–179`, `bin/hook_stop_fila1.py:555–569,925–947`, `bin/disco_estado.py:27–33`, `x_laco_c4.md:20,38`
+- **Quem ainda cita o alarme.** Além das referências vigentes acima, `disjuntor.py` conserva a menção histórica no comentário do rearme. O aval VERMELHO-DE-BASE ainda nomeia o selo apagado e recebe a nota no pouso. A pendência de cron espera D1. A lápide, o comentário do render, a trava A, O46/O91, FABRICANTE, o ticket ESTEIRA-SECA, o aval de O279 e os RELATOs guardam o registro histórico. `bin/disjuntor.py:2181–2184`, `app/docs/PROMPTS.md:1232,3613`, `app/docs/PENDENTES_RONALD.json:507–514`, `app/docs/LAPIDES.md:980–985`, `app/config/crons.py:332–340`, `app/core/esteira_vigia.py:509–513`, `app/core/tests/test_vigia_trava_a_com_fabricante_desligado.py:4–8`, `app/docs/BACKLOG.md:1496,1560`, `app/docs/FABRICANTE.md:92`, `app/docs/TICKETS.md:596`, `app/docs/RELATO.md:790,4203`, `app/docs/RELATO-ARQUIVO.md:10013`
+- **Usos com função atual.** O medidor remove a chave de sessão e as duas fixtures provam as origens separadas. O selo do fabricante continua chamando o alarme de fatia com `--estado`. O script de fatia ainda aparece na lista de ferramentas do handoff e em comentários da régua e do teste de status literal. `bin/crons_duracao.py:113–119`, `bin/tests/test_medicao_de_cron_nao_expira.sh:88–97`, `bin/tests/test_fabricante_seco.sh:115–158`, `bin/alarme_sem_fatia.sh:11–13`, `app/docs/HANDOFF_SESSAO.md:73–79`, `bin/regua_tickets.sh:63`, `app/chamados/tests/test_contract_status_literal.py:15`
+
+### Cinco mutantes que passariam pelos casos atuais
+
+1. **BLOQUEIO —** reinserir a chamada literal do alarme de sessão na entrada do cron. A forma canônica passou no reconhecedor em memória. `bin/tests/test_fabricante_seco.sh:170–180,187–211,299–318`
+2. **FILA — `stop_main`.** Liberar por PAREI se qualquer linha do topo mencionar `DISCO-VIGIA`. Em memória, os dois motivos esperados de AVISO viraram PAREI. `bin/hook_stop_fila1.py:1900–1903,1962–1967`, `bin/tests/test_disco_estado.sh:553–569`
+3. **FILA — `stop_main_id`.** Liberar por PAREI se `DISCO-VIGIA` estiver em `_est`. Em memória, só mudou a decisão com disco estacionado e outra obra livre. `bin/hook_stop_fila1.py:1900–1903`, `bin/tests/test_disco_estado.sh:553–569`
+4. **FILA — `rearma-antes-vale`.** Reinterpretar o `antes:` de `RESPONDIDA por REARMA B3`. Em memória, o controle com só `OBRA-Y` continuou igual. Com só `OBRA-X` respondida, o mutante a estacionou e devolveu o turno. `bin/hook_stop_fila1.py:1760–1801`, `bin/tests/test_b3_solta_sozinho.sh:514–535`
+5. **FILA —** manter a chamada a `ev._viva` e descartar seu resultado. A guarda textual continua passando e os três casos atuais usam apenas reimpressão e carimbos `rc=0` ou `rc=1`, sem uma fatia viva. `bin/alarme_sem_fatia.sh:57–80`, `bin/tests/test_fabricante_seco.sh:121–158`
+
+## 12/12 11:18 · sessao cfd83d929fa4 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code executar o RED-CERTO no Django e encaminhar ao opus verificador | onde: app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:134
+
+O quadro de intervalos abaixo de 60 minutos está no GET existente do **Plano de Escalas**, restrito a usuários com competência DP em setor ativo. A view lê a data uma vez, usa `q_vinculo_cobre_a_data` e seleciona cada tipo uma vez. A projeção consome as ocorrências do juiz do cadastro. `app/escala/views.py:120` · `app/colaboradores/mixins.py:126` · `app/templates/escala/tipos_lista.html:30` · `app/relatorios/pendencias.py:135`
+
+A view e o template de Pendências voltaram byte a byte à base `7f73a7391`. Em `pendencias.py` sobraram apenas a projeção reaproveitada pelo Plano, a dispensa do indenizável e a captura de `ValidationError` já existente para HPD ilegível. O aviso semanal por colaborador saiu. `escala/models.py` coincide byte a byte com a c25. A autoridade cadastral para a exceção SDF segue [nao verificado]. `app/relatorios/views_pend.py:75` · `app/templates/relatorios/pendencias_cadastro.html:20` · `app/relatorios/pendencias.py:135` · `app/escala/models.py:577`
+
+**RED e mutantes**
+
+Os testes foram escritos antes da mudança e chamam o GET real com data fixa, sem dublar a view. A tentativa de execução parou na importação de `django.contrib` e `django.core`. No ensaio auxiliar em memória, com ORM simulado e renderização parcial, os nove casos do quadro falharam na c25 pela ausência do quadro. Na c26, os 11 casos passaram e os 17 mutantes falharam nos casos abaixo. Suíte Django e certificação RED-CERTO [nao verificado]. `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:4` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:134` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:13`
+
+| Mutação em memória | Caso que derruba |
+|---|---|
+| Retirar a condição que abre a seção. Selecionar um tipo por vínculo. | Quadro ausente e, respectivamente, duas linhas para a 157 sintética de **0/60**. `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:146` |
+| Tornar exclusivo o fim da vigência. | Vínculo encerrado hoje desaparece. `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:152` |
+| Retirar, isoladamente, o limite de fim, o limite de início e a exclusão de inativo sem fim. Consultar amanhã em vez de hoje. | Entra, respectivamente, o vencido, o futuro, o inativo sem fim ou o futuro na data deslocada. `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:156` |
+| Liberar o quadro a qualquer leitor do Plano. Voltar a ler o CSV semanal para montar a lista. | Supervisor recebe o quadro. O semanal `'0,1,'` de outro colaborador derruba a consulta. `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:166` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:173` |
+| Truncar as ocorrências com `[:1]`. Omitir `Padrão` sempre que houver HPD. | Some a terça. Some `('Padrão', 30, 60)` com HPD válido de 60. `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:191` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:202` |
+| Listar piso 15. Listar indenizável. Propagar a falha de HPD ilegível. | Aparece uma linha fora do quadro em cada um dos dois primeiros casos. No terceiro, a consulta cai. `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:217` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:228` |
+| Retirar a guarda do piso. Baixar o piso de 60 para 59. Trocar `<` por `<=`. | `save()` aceita **12 h/0**, aceita **9 h/59** ou recusa **9 h/60**, respectivamente. `app/escala/tests/test_intervalo_piso_art71_cadastro.py:13` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:27` |
 
 ## 12/12 11:11 · sessao cc8eaf9fe6b2 · LIMPEZA-2-ALARME-1212-0850 · construtor · origem=Code
 
@@ -592,69 +658,4 @@ Nos nomes abreviados desta tabela, `test_*` pertence a `ponto.tests`, salvo quan
 
 [truncado em 20000 de 31829 caracteres]
 
-## 12/12 10:32 · sessao 5d4c723e89c0 · LIMPEZA-2-ALARME-1212-0850 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir suite, RED e mutantes, depois opus verificar | onde: bin/tests/test_fabricante_seco.sh:187, bin/tests/test_medicao_de_cron_nao_expira.sh:88
-
-Os dois selos passaram na árvore de trabalho. `fabricante_seco` saiu com `rc=0` usando `crontab -l` simulado. O selo de medição passou 8/8. O trecho legado do fabricante passou a usar a raiz da cópia. O diff contém só os dois selos. [bin/tests/test_fabricante_seco.sh:13] [bin/tests/test_fabricante_seco.sh:199] [bin/tests/test_medicao_de_cron_nao_expira.sh:169] [nao verificado]
-
-| Defeito ou mutante plantado na cópia temporária | Resultado |
-|---|---|
-| Chamada no crontab simulado | `rc=1`, `crontab instalado no host chama alarme_sem_fatia`. Sem esse veto, a chamada passou com `rc=0`. [bin/tests/test_fabricante_seco.sh:187] | [nao verificado]
-| Chamada em uma entrada `RAW` | `rc=1`, `render de app/config/crons.py chama alarme_sem_fatia`, inclusive com o host ilegível. Sem o veto do render, a chamada passou com `rc=0`. [bin/tests/test_fabricante_seco.sh:193] |
-| Busca textual no fonte em lugar da checagem do render | Reprovou indevidamente o comentário que só cita o nome. Com o render real, o comentário passou. [bin/tests/test_fabricante_seco.sh:193] | [nao verificado]
-| Exceção em `render()` | `rc=1`, `falha ao ler o render de app/config/crons.py`. Suprimir a reprovação deixou a exceção passar com `rc=0`. [bin/tests/test_fabricante_seco.sh:196] |
-| Supressão do aviso do host | O caso de crontab ausente perdeu o diagnóstico. Com a guarda, crontab ausente ou ilegível e binário ausente emitiram `crontab do host nao foi lido`. [bin/tests/test_fabricante_seco.sh:190] |
-| `pop` só com amostra nova | `rc=1` no caso só com duração anterior. A chave ficou no JSON com `30`. [bin/tests/test_medicao_de_cron_nao_expira.sh:88] |
-| `pop` só com chave no JSON anterior | `rc=1` no caso só com amostra na janela. A chave ficou no JSON com `60`. [bin/tests/test_medicao_de_cron_nao_expira.sh:93] |
-| Remoção completa do `pop` | `rc=1` com falha nos dois casos. [bin/tests/test_medicao_de_cron_nao_expira.sh:88] [bin/tests/test_medicao_de_cron_nao_expira.sh:93] |
-
-O crontab real, a suíte completa e a certificação por Code e opus ficam [nao verificado]. [nao verificado]
-
-## 12/12 10:25 · sessao 73568635904e · LIMPEZA-2-ALARME-1212-0850 · verificador · origem=Code
-
-RESUMO: bloqueia 3 | proximo: atualizar as referências vigentes, repor o veto de cron e fechar os casos que deixam mutantes passar | onde: CLAUDE.md:178, bin/tests/test_fabricante_seco.sh:145, bin/tests/test_parei_estaciona_so_a_obra.sh:248
-
-**1. Referências restantes**
-
-- **Código e execução.** Na cópia pós-delta, as ocorrências executáveis do nome retirado se limitam à exclusão da chave e à fixture que testa essa exclusão. Saíram a chamada do placar, o `RAW` de 20 minutos e o papel `alerta`. A régua e a bateria de host descobrem os selos por `test_*.sh`, então deixam de executar os dois apagados e continuam chamando `test_fabricante_seco.sh`. `bin/crons_duracao.py:113–119`, `bin/tests/test_medicao_de_cron_nao_expira.sh:88–92`, `bin/placar_code.sh:368` no delta anterior, `app/config/crons.py:331–341,2397`, `bin/regua.sh:138–144`, `bin/suite_impacto_host.sh:5–18`.
-- **Lei e documentação vigente.** A regra de PARADA ainda diz que o alarme consulta `_estacionadas`. O O279, marcado como parado, ainda propõe chamar `_tem_parei`, embora o `keepalive.sh` leia o painel diretamente. O selo de trava A ainda atribui a vigília de sessão ao estado pausado. O aval VERMELHO-DE-BASE ainda nomeia o selo apagado e condiciona sua expiração ao pouso da dona. Esse pouso fica [nao verificado]. `CLAUDE.md:178`, `app/docs/BACKLOG.md:1749`, `bin/keepalive.sh:3–9`, `app/core/tests/test_vigia_trava_a_com_fabricante_desligado.py:2–6`, `app/docs/PROMPTS.md:3613`, `app/docs/LAPIDES.md:984–985`.
-- **Catálogos, histórico e skills.** O46, FABRICANTE e TICKETS ainda citam os selos apagados, e TICKETS mantém FABRICANTE-DESLIGADO como “em voo”. O91, PROMPTS, RELATO e RELATO-ARQUIVO registram o desenho ou as ocorrências antigas. A lápide registra a retirada. Nas skills da cópia, os vínculos são genéricos, pela descoberta de selos, pelo render e pela remissão à regra de PARADA. `app/docs/BACKLOG.md:1496,1560`, `app/docs/FABRICANTE.md:92`, `app/docs/TICKETS.md:596,611`, `app/docs/PROMPTS.md:1232`, `app/docs/RELATO.md:344–345,790,4203`, `app/docs/RELATO-ARQUIVO.md:6978,10013,33015,38542,44636,59001`, `app/docs/LAPIDES.md:979–985`, `.claude/skills/suite-e-pistas/SKILL.md:46–48`, `.claude/skills/crons-e-tabuleiro/SKILL.md:21–24`, `.claude/skills/paradas-e-avais/SKILL.md:19`.
-- **Render e host.** Reconstituí a entrada anterior em memória e comparei o render. Foram **105 → 104 linhas de agenda**, na mesma ordem, com uma única remoção, a chamada envelopada de `alarme_sessao_ociosa.py --push`. O `check` do placar segue comparando o render com o host. O crontab instalado e o diff de aceite de D1 ficam [nao verificado]. `app/config/crons.py:1625–1632,2024–2030,2104–2105`, `app/core/management/commands/crons.py:55`, `bin/placar_code.sh:37`, `bin/crons.sh:18–30`, `brief.md:29`.
-
-**2. Casos dos dois selos apagados**
-
-| Caso anterior | Destino |
-|---|---|
-| `conta_fato`: veto a casar status reimpresso, leitura de `cadeia.done`, uso do vigia e exigência de `rc=0` | Os quatro guardas migraram. O vínculo com o vigia agora exige o import e a chamada a `ev._viva`. `bin/tests/test_fabricante_seco.sh:98–108` |
-| `conta_fato`: reimpressão sem carimbo → `?`, `rc=0` de três horas → 180–185 min, `rc=1` → `?` | Os três casos executam o alarme real com `--estado`. `bin/tests/test_fabricante_seco.sh:110–139` |
-| `vigia_a_sessao`: existência do script, 25 min/fila 3 sem `PAREI` dispara, mesmo cenário com `PAREI` cala, painel trabalhando cala, 5 min cala, fila vazia cala | Os seis controles perderam o objeto com a remoção do script e do juiz de ociosidade da sessão. `bin/tests/test_alarme_vigia_a_sessao.sh:11–28` no delta anterior, `app/docs/LAPIDES.md:980–983` |
-| `vigia_a_sessao`: cron positivo da sessão e leitura de BACKLOG e RELATO pelo alarme | Perderam o objeto com a retirada do cron e do consumidor. O Stop segue lendo as fontes pelas suas próprias entradas. `bin/tests/test_alarme_vigia_a_sessao.sh:31–35,61–63` no delta anterior, `bin/hook_stop_fila1.py:227–240,518–537` |
-| `vigia_a_sessao`: varredura de chamadas executáveis ao alarme da fábrica | Migrou com o mesmo alcance heurístico em `bin/`, para `.sh` e `.py`. `bin/tests/test_fabricante_seco.sh:141–149` |
-| **Cobertura perdida: veto a `alarme_sem_fatia` no crontab** | A checagem anterior lia `crontab -l`. A varredura nova passa mesmo se a chamada voltar pelo host ou por um `RAW` em `app/config/crons.py`. O render atual está sem a chamada. `bin/tests/test_alarme_vigia_a_sessao.sh:31–38` no delta anterior, `bin/tests/test_fabricante_seco.sh:141–149`, `app/config/crons.py:2024–2030` |
-
-**3. O que os selos alterados conseguem derrubar**
-
-- **PAREI e censo.** O trecho novo acusa perder o censo provado, aceitar as formas citada e em negrito da fixture, estacionar B sem `!`, devolver o turno com obra livre ou cortar o bloco na colheita. Em memória, **sobreviveram** retirar `_eh_clear` ou `_eh_cota` de `_estacionadas`, pois as linhas CLEAR/COTA da fixture não nomeiam obra andável. Também sobreviveu aceitar o censo na segunda posição da janela, pois o negativo novo põe o censo na terceira linha útil. Esse último mutante já tem um caso discriminante no selo de `rc_sem_colher`. `bin/hook_stop_fila1.py:950–971,1760–1776`, `bin/tests/test_parei_estaciona_so_a_obra.sh:243–268`, `bin/tests/test_rc_sem_colher.sh:1321`.
-- **B3.** Em memória, reativar o `antes: PAREI: !` da forma literal `RESPONDIDA por REARMA B3` manteve o `True` exigido, pois só OBRA-Y está na fila da asserção e já tem `!`. Com a obra recém-respondida como única andável, o mesmo mutante devolveu o turno indevidamente. Os casos genéricos de baixa no prefixo e no sufixo permanecem. `bin/tests/test_b3_solta_sozinho.sh:514–531`, `bin/hook_stop_fila1.py:1760–1776`, `bin/tests/test_parei_estaciona_so_a_obra.sh:41,112–127`.
-- **Disco.** Os dois casos distinguem quatro travas válidas de um `PAREI` de disco com OBRA-ANDA livre. Sobrevive, nesses casos, uma liberação indevida introduzida só no `main` do Stop, pois eles chamam os auxiliares diretamente. A fixture também só prova o caso em que a linha de disco não nomeia a obra andável. O executor de mutantes desse selo altera disco, retenção ou handoff. `bin/tests/test_disco_estado.sh:559–569,637–651`, `bin/hook_stop_fila1.py:1764–1776,1900–1909`.
-- **Stop real, handoff e seção pinada.** O primeiro selo mantém censo vivo, sem prova, de forma errada e morto no Stop real, com três verificações no handoff. Um desvio exclusivo na porta real que passe a aceitar censo citado ainda escapa dos casos novos, que chamam `censos_provados` diretamente. O selo da seção pinada mudou só a prosa e continua verificando o prefixo gravado, sem chamar o leitor do Stop. A menção a “40 primeiras linhas” no escritor está desatualizada: o recorte inteiro usa os limites de seção e de segundo `# RELATO`. `bin/tests/test_hook_esperando_com_prova.sh:211–236`, `bin/tests/test_parei_estaciona_so_a_obra.sh:243–262`, `app/core/tests/test_no_relato_tem_secao_pinada.py:51–60`, `app/core/esteira_vigia.py:833–836`, `bin/hook_stop_fila1.py:540–569,585–591`.
-
-**4. Comportamento e tetos**
-
-- Sai o push de sessão, seu teto padrão de 20 min e a linha `minutos_sessao_ociosa` do placar. O código da ACORDA e da ESPERA_UNICA preserva o fluxo por plano e `.rc`, os 180 s da ACORDA, os 300 s da espera e os 600 s de OBRA OCIOSA. O armamento interno de CLEAR pelo PreToolUse continua delegando ao Stop. O despertador e `~/clear_auto.py` são documentados fora da cópia. Seu estado e efeito no host ficam [nao verificado]. Um `install` integral removeria a entrada externa do despertador caso ainda estivesse instalada. `bin/alarme_sessao_ociosa.py:31–46,151–176` e `bin/placar_code.sh:368–369` no delta anterior, `bin/acorda.py:93–106,215–245`, `bin/rc_sem_colher.py:155–165,799–824`, `bin/disjuntor.py:3901–3915,4293–4305`, `app/docs/BACKLOG.md:2158,2445`, `app/docs/PROMPTS.md:3275`, `bin/crons.sh:25–30`.
-- A trava A continua silenciosa com pausa com dono. O vigia do controlador, os limiares de disco, o teto de CPU e os 60 min do alarme da fábrica mantêm suas regras. Nos leitores genéricos de cron, muda o universo esperado: uma corrida antiga do alarme pode aparecer como `ORFAO` no placar do dia, ou como cron quebrado por até 26 h se seu último exit for diferente de 0 e 2. Ocorrências reais ficam [nao verificado]. `app/core/esteira_vigia.py:496–536`, `bin/disco_estado.py:44–45`, `bin/placar_code.sh:357–361`, `bin/alarme_sem_fatia.sh:37,96–107`, `app/core/management/commands/pipeline_placar.py:40–53,63–84,136–139,158–159`, `app/core/services/crons_quebrados.py:16–17,24–48`.
-
-**5. `dur_s`**
-
-- `cron_run.sh` grava `dur` por corrida no JSONL. O `check --medir` das 04:05 chama `crons_duracao.py`, que lê o JSONL e o `dur_s` anterior e grava o novo `dur_s`. `_dur_medida()` carrega esse mapa em `DUR_MAX_S`, consultado por chave para início derivado, prazos da corrente e disparos fixos. `pipeline_placar` e `crons_quebrados` leem o JSONL diretamente. `bin/cron_run.sh:5–13`, `app/config/crons.py:344–345,152–166,270–306`, `bin/crons.sh:14–16`, `bin/crons_duracao.py:74–120`, `app/config/orcamento_cron.py:17–50,67–81`, `app/core/management/commands/pipeline_placar.py:63–84`, `app/core/services/crons_quebrados.py:20–43`.
-- O `pop` tira só a chave global, depois da mescla. Isso pode reduzir o total de chaves e afetar a lista impressa de aumentos. As outras durações são calculadas separadamente por nome e empresa. Se a última amostra foi em **12/12**, ainda entra em **19/12** e fica fora a partir de **20/12**. A guarda só pode sair quando também estiver limpo o JSON anterior que alimenta a mescla. A data da última corrida e a limpeza do JSON do host ficam [nao verificado]. `bin/crons_duracao.py:31,74–96,97–127`, `app/config/orcamento_cron.py:11–14`.
-- O selo de medição passou **7/7** em memória. Dois mutantes também passaram: aplicar o `pop` só se houver amostra nova, ou só se a chave estiver no JSON anterior. A fixture junta as duas origens no mesmo caso. O código atual exclui a chave em ambas. `bin/tests/test_medicao_de_cron_nao_expira.sh:45–92`, `bin/crons_duracao.py:95–119`.
-
-**6. Juiz, lista e derivação**
-
-O delta retira o juiz de ociosidade da sessão. Os novos casos de teste perguntam diretamente ao Stop, e `rc_sem_colher.ociosas` continua consultando `censos_provados` e `_estacionadas` sobre o mesmo relato. O único segundo registro criado em produção é o literal de retirada no medidor, usado para descartar a chave histórica. A lista privada de horários instalados já existia, e o render segue derivado de `CRONS`. `app/docs/LAPIDES.md:980–984`, `bin/tests/test_parei_estaciona_so_a_obra.sh:252–267`, `bin/tests/test_disco_estado.sh:559–569`, `bin/rc_sem_colher.py:799–818`, `bin/crons_duracao.py:40–63,113–119`, `app/config/crons.py:2024–2030,2104–2105`.
-
-A verificação ficou em leitura e execução em memória. A bateria completa de host e o hash Git da cópia ficam [nao verificado].
-
-_12674 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12676 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
