@@ -1,5 +1,7 @@
 
-PAREI: censo-SELOS-LENTOS | espera Codex
+PAREI: censo-SELOS-LENTOS | espera Codex -- RESPONDIDA por censo 07:20 (rc=0, bloqueia 1, brief.md escrito)
+
+PAREI: ! SELO-ALARME-NO-BWRAP-1212-0058 | espera Ronald -- (08:12) a cura c22a2e0ce muda bin/suite_impacto_host.sh (+10 linhas, leva a lista de cron para dentro da volta; nao toca teto), arquivo que o TETO-HOST-1212-0715 proibe mudar. Sem ela test_alarme_vigia_a_sessao.sh fica vermelho na volta de toda obra. Pergunta: pode pousar mesmo assim?
 
 PAREI: censo-ATOMICIDADE-PORTA-NO-MAIN | espera Codex -- RESPONDIDA por colheita 02:01 (c1a e c1b rc=0, comboio em volta intermediaria)
 
@@ -2500,6 +2502,25 @@ DESPACHO ATOMICIDADE-PORTA-NO-MAIN: censo/cura sitio a sitio -> Codex (leitura_a
 - 07:21 colhido SELOS-LENTOS censo/r.rc (07:20 rc=0): os 3 sao JUIZ-FECHADA (opus). n_vagas paga ate 30 s por limpeza em espera por rc_<obra> que _roda nao grava (bin/tests/test_codex_n_vagas.sh:233-288); b3 remonta Git por arvore; censo_antes repete familias em serie, 168 mutantes, sem cura simples provada para 300 s
 - 07:21 ACHADO: a prova integral do n_vagas em 47b0257ab daria vermelho por leitura (guarda #V:enc_limpa em bin/codex_pergunta.sh:638 sem mutante no selo; nao rodado ate o fim). Cura ja escrita em c39b68025, base da SELOS-LENTOS; sem ela nenhum pouso do comboio passa na prova integral
 - 07:21 DESPACHO SELOS-LENTOS: 3 selos da lista fechada -> opus construtor (/home/ronald/wt-opus-selos-lentos-0725) | verificacao -> Codex
+- 08:12 DESPACHO RETOMA-TUDO-1212-0725: PAR p32 (cura de 1 linha, turnos.py:1065) -> Codex construtor, recorte | FOLHA c82 -> Codex construtor, recorte | DIA a19 -> Codex construtor, recorte | INTERVALO c25 e PREVISTO c4 -> recorte, volta espera a bateria de host | SAIDA c27 -> nada a construir, volta espera a bateria de host | JUIZ-VE-AVAIS e VOLTA-DO-MEIO -> pousados | DIETA -> espera o pouso do comboio PAR+INTERVALO
+- 08:12 DESPACHO CODEX-UPDATE-1212-0750: selos no 0.177.3 -> sessao (medida) | leitura, sonda e construtor reais -> Codex | troca do current -> depois do pouso do comboio PAR+INTERVALO
+- 08:12 DESPACHO SELOS-GRAVAM-NA-RAIZ: lote A (6 selos esmeril) -> Codex construtor (construtor_c1a) | lote B (5 selos) -> Codex construtor (construtor_c1b) | codex_limite, codex_sonda, suite_uma_vez_por_arvore (lista fechada) -> opus
+- 08:12 DESPACHO TETO-HOST-1212-0715 conferencia v2 -> Codex verificador (logs/avais/TETO-HOST-1212-0715/v2)
+- 08:12 colhido JUIZ-VE-AVAIS-1112-2245 pouso_c3/r.rc (07:33 rc=0): POUSADO 40e30c8b8, deploy ok 07:33; NO AR SEM EFEITO ate o primeiro recibo de aval real listado
+- 08:12 colhido VOLTA-DO-MEIO-1212-0032 pouso/r.rc (07:39 rc=0): POUSADO 6d4b3f393, deploy ok 07:39
+- 08:12 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 recorte_c25b/r.rc (07:42 rc=00): 98bf25b48 verde, 147 testes, m2 a m6 mortos
+- 08:12 colhido PREVISTO-ZERADO-SEM-GUARDA recorte_c4b/r.rc (07:41 rc=00): d91df3110 verde, 72 testes, m1 a m4 mortos
+- 08:12 colhido PAR-PELO-TURNO recorte_p31/r.rc (07:40 rc=1): 4ac516343 vermelho (3 falhas e 5 erros), superado pela p32
+- 08:12 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO recorte_c81/r.rc (07:41 rc=1): a3919e87b vermelho (1 erro), superado pela c82
+- 08:12 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_a18/r.rc (07:39 rc=1): 8f2a5f4fd vermelho (teto de escrita 233 contra 224), superado pela a19
+- 08:12 colhido PAR-PELO-TURNO construtor_p32/r.rc (07:54 rc=0): d0d7f064a; duas trocas de valor esperado em teste de dinheiro vao ao verificador como pergunta (p1.py:376 de 240 para 180; feriado_um_juiz_porta.py:363 de 9 para 10 h)
+- 08:12 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c82/r.rc (07:53 rc=0): so o teste jv3; sem producao
+- 08:12 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO recorte_c82/r.rc (08:03 rc=00): 38939f051 verde, 600 testes, 2 mutantes mortos; falta volta, inteira e verificador
+- 08:12 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_resto35a19/r.rc (07:59 rc=0): b98f58993; dois mutantes do construtor nao aplicavam e foram refeitos pela sessao
+- 08:12 colhido ATOMICIDADE-PORTA-NO-MAIN volta_comboio5_resto/r.rc (07:30 rc=1): vermelho em test_baixa_diferida_host.sh: faltava .esteira na copia; os 3 lentos sairam so por teto, 0 falha
+- 08:12 colhido ATOMICIDADE-PORTA-NO-MAIN volta_comboio5_b/r.rc (07:46 rc=1): vermelho em test_codex_limite.sh: o selo grava na raiz, que a volta monta somente leitura; a inteira nao rodou
+- 08:12 CODEX-UPDATE-1212-0750 itens 1 e 2 prontos no 0.177.3: test_codex_pergunta.sh e test_wrapper2_lista_fechada.sh rc 0 (07:57, logs/CODEX-UPDATE-1212-0750/selos); leitura 08:03, sonda 07:55 e construtor 07:55 rc 0 host=0, leitura de arquivo provada no jsonl. LIMITE: os dois selos usam codex falso, provam o wrapper e nao o binario; a prova do binario e a das 3 chamadas reais. Producao segue no 0.170.0
+- 08:12 MEDIDA em curso (diagnostico, nao certifica): todos os selos de host sem parar no primeiro vermelho, logs/SELOS-GRAVAM-NA-RAIZ/medida_todos
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7798,6 +7819,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 08:07:51 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:40dc83f92a (38 car., na trilha privada)
 
 **12/12 08:04:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4d959e2eee (1098 car., na trilha privada)
 
