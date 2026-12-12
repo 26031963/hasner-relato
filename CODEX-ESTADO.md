@@ -1,7 +1,108 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 13:59** · publicado em **12/12/2026 14:00** (UTC-3)
+> Ultima resposta processada: **12/12/2026 14:03** · publicado em **12/12/2026 14:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 14:03 · sessao ca9fd50db6c6 · LIMPEZA-3-DISCO-1212-1318 · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code certificar o selo e Opus verificar a integracao | onde: bin/tests/test_retencao_copias.sh:379
+
+Implementei o plano seco por item e a porta comum do apply. O RELATO publica o bloco raspado e, após o push, confirma que o commit de `origin` contém o bloco exato. A CLI e a chamada automática exigem essa prova e reconferem o item antes da ação. O primeiro efeito entra no RELATO seguinte com a hora e o `df` antes e depois. `bin/relato.sh:35,242` `bin/retencao_disco.py:1517,1710,1756`
+
+- **Worktrees e archives.** A retenção verifica os vetos, toma a lease da cópia e confere a restauração do HEAD, do índice e do disco, incluindo arquivos novos e ignorados. A baixa Git precede a conferência da branch. O archive que perde seu último vínculo entra no seco seguinte pela regra de 48 h. `bin/retencao_disco.py:872,940,1016,1031,1363`
+- **Sessões e Docker.** A sessão individual só entra após 168 h e com prova de ausência de uso. Os `.jsonl` ficam preservados. Os volumes entram só no inventário. Escolhi podar o cache com filtro de ID e de idade no servidor, depois de comparar o recorte atual com o plano publicado. `bin/retencao_disco.py:405,605,1249,1271,1293`
+- **Verificação local.** Os quatro casos passaram em temporário. Cada mutante foi aplicado separadamente em uma cópia temporária e fez seu caso sair com `rc 1` no motivo indicado abaixo. Conclusão de baixa e restauração com Git real, integração com pista e Docker, efeito em produção e coordenação com novos checkouts entre a conferência e a baixa da branch: `[nao verificado]`. `bin/tests/test_retencao_copias.sh:49,123,210,265` `bin/retencao_disco.py:1016`
+
+**Texto para o `r.md` do Opus**
+
+Atualizar a seção D do selo antigo para testar sessão individual acima de 168 h, mantendo o caso de `.jsonl` preservado. Na seção F, medir os tetos nos produtores atuais e incluir subprocesso interrompido. Na seção R, montar um recibo publicado válido antes de simular uma falha durante a ação e conferir a trilha parcial com `df`. Reancorar os mutantes que ainda procuram `medir_tmp_code`, a antiga chamada de gzip e o antigo `finally`. `bin/tests/test_disco_estado.sh:389,408,594,696,724,726,731` `bin/tests/test_retencao_copias.sh:210,265`
+
+**Mutantes RED-CERTO**
+
+**1.** Ignora o vínculo com a ORDEM VIVA. O caso falhou porque esperava `FICA` para a obra vinculada. `bin/tests/test_retencao_copias.sh:49` `bin/retencao_disco.py:887`
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -884,7 +884,7 @@
+     obra = next(iter(vinculos))
+     if obra in a['ambiguas']:
+         raise Fica('obra com registro ambiguo')
+-    if obra in a['ordem']:
++    if False and obra in a['ordem']:
+         raise Fica('componente da ORDEM VIVA')
+     if {nome, p, obra} & a['recusas'] or os.path.lexists(os.path.join(p, '.recusa')):
+         raise Fica('recusa ou LEASE_PERDIDA')
+```
+
+**2.** Aceita a restauração divergente. O caso falhou ao deixar passar o arquivo ignorado com conteúdo diferente na volta. `bin/tests/test_retencao_copias.sh:123` `bin/retencao_disco.py:986`
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -983,7 +983,7 @@
+                     raise Fica('tipo no rescaldo divergiu')
+             tar.extractall(volta, filter='fully_trusted')
+         recuperados, _ = _manifesto(volta, wt=True, restante=restante)
+-        if _recuperado(recuperados) != _recuperado(m):
++        if False and _recuperado(recuperados) != _recuperado(m):
+             raise Fica('restauracao do disco divergiu')
+         objetos = _git(p, 'rev-parse', '--path-format=absolute', '--git-path', 'objects').strip()
+         if not _absoluto(objetos) or not os.path.isdir(objetos):
+```
+
+**4.** Ignora uso por caminho ou inode. O caso falhou porque a sessão com processo vivo passou pela guarda. `bin/tests/test_retencao_copias.sh:210` `bin/retencao_disco.py:534`
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -531,7 +531,7 @@
+     nomes, inodes, montagens, completo = processos
+     if any(_abaixo(m, p) for m in montagens):
+         raise Fica('montagem na arvore')
+-    if any(_abaixo(n, p) for n in nomes) or any(tuple(i[:2]) in inodes for i in identidades):
++    if False and (any(_abaixo(n, p) for n in nomes) or any(tuple(i[:2]) in inodes for i in identidades)):
+         raise Fica('processo vivo por cwd fd ou argv')
+     if not completo:
+         raise Fica('cobertura de processos desconhecida')
+```
+
+**6.** Aceita um bloco divergente no commit publicado. O caso falhou na confirmação do recibo. `bin/tests/test_retencao_copias.sh:265` `bin/retencao_disco.py:1718`
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -1715,7 +1715,7 @@
+     if _git(dest, 'rev-parse', '--verify', remoto).strip() != commit: [nao verificado]
+         raise Fica('commit sem confirmacao no ref de origin') [nao verificado]
+     relato = _git(dest, 'show', commit + ':RELATO.md') [nao verificado]
+-    if relato.count(PLANO_INICIO) != 1 or relato.count(PLANO_FIM) != 1 or _bloco(plano) not in relato:
++    if False and (relato.count(PLANO_INICIO) != 1 or relato.count(PLANO_FIM) != 1 or _bloco(plano) not in relato):
+         raise Fica('bloco do plano diverge do RELATO publicado') [nao verificado]
+ 
+ 
+```
+
+## 12/12 14:01 · sessao 415217af737a · CRON-NAO-CABE-SOMBRA-87-MIN · leitura · origem=Code
+
+RESUMO: vermelho | bloqueia 1 | proximo: corrigir a chave da dependência no placar e provar o RED antes do pouso | onde: app/core/management/commands/pipeline_placar.py:126
+
+### 1. Já faz?
+
+**O defeito do ponto 3 existe na cópia.** `pipeline_placar.py::placar()` procura a dependência pela empresa do cron consumidor e depois por `-`. Para `detectar_intervalo_ausente/-`, as duas buscas viram `processar_cartorio/-`. O leitor que já conhece a empresa é `pipeline_placar.py::medidos()`, que indexa o JSONL por `(nome, emp)`. `esperados()` também já produz as chaves do cartório em `2`, `3` e `4`. A cópia não contém metadados Git, então a vinculação independente à `main` desse hash fica [nao verificado]. `app/core/management/commands/pipeline_placar.py:39–51,61–81,126–130`, `app/config/crons.py:17,491,616`, `bin/cron_run.sh:5–13`.
+
+**A saída 1 da sonda tem outra causa.** Com os 5.188 s da cópia, `esperados()` pede o horário derivado de `sombra.sh`. O cálculo exige início às 03:56, antes do piso de 04:05, e levanta `CronNaoCabe` antes de `medidos()` e antes de qualquer impressão do A5. A trilha de fazer a sombra caber trata esse bloqueio. A marca CRON-15 cobre somente o caminho de `install` com a linha do host, dentro do prazo. Para a chave do cartório, o anexo da c22 ainda reproduz o defeito. Pouso e instalação [nao verificado]. `app/config/crons_duracao.json:78`, `app/config/crons.py:182–183,219,266–277,350–352`, `app/core/management/commands/pipeline_placar.py:112,147–161`, `app/core/management/commands/crons.py:49–60,91–118`, `app/docs/PROMPTS.md:3531`, `x_confere.md` fornecido, item 3.
+
+### 2. Quanto afeta?
+
+- **Na sonda, 22 disparos diários de 21/11 a 12/12 saíram com 1 e `CronNaoCabe`.** Nesse caminho, ficam sem publicação em `logs/placar.log` a tabela A5, os alarmes de execução e a conferência de `fio_mudo_alvos` e `nunca_bateu_sem_adesao`. O envelope registra o rc no JSONL e pode abrir pauta de TI. Pauta efetivamente aberta, colaboradores afetados e valores [nao verificado]. `app/config/crons.py:747`, `app/core/management/commands/pipeline_placar.py:85–107,112,134–163`, `bin/cron_run.sh:11–35`.
+- **O placar é auditoria operacional.** Na cópia, nenhum cron o declara como dependência ou gatilho e a busca não encontrou folha, exportação ou tela de cliente lendo o A5. A corrente do cartório já espera os carimbos das três empresas por `corrente()` e `encadeado.sh`. O Retrato Folha e o selo da porta do export são elos dessa corrente. A tela lê `RetratoFolha` e a porta do TXT lê seu próprio carimbo por empresa e competência. Frescor real desses dados no período [nao verificado]. `app/config/crons.py:747,1564–1565,1687–1689,1846–1848,1853–1864,1910–1917`, `bin/encadeado.sh:84–104`, `app/folha/views_retrato.py:194–205`, `app/folha/porta_export.py:1390–1408`.
+
+### 3. Cabe na origem?
+
+**Basta corrigir a consulta em `placar()`.** Reusar as chaves de `esperados()` e os registros de `medidos()`. Um consumidor global de uma dependência por empresa exige todas as chaves declaradas. Um consumidor por empresa exige sua própria chave quando a dependência é por empresa. Dependência global continua em `-`. Uma corrida ausente ou com erro quebra a dependência. `rc=2` continua contando como corrida com alarme. A mudança cabe no vigia, com a grade e os horários dos crons de dinheiro fora do patch. `app/core/management/commands/pipeline_placar.py:39–51,73–81,126–132`, `bin/cron_run.sh:19–25`.
+
+**RED.** Com a sombra cabendo só na fixture, alimente o comando com o dia encerrado, as corridas dos elos e o carimbo válido do fio. Exija `detectar_intervalo_ausente/- = OK` e saída 0 com as três empresas. Retire a empresa 4 ou dê `rc=1` a ela e exija `DEPENDENCIA_QUEBRADA` no consumidor global e em `reavaliar_ausencias_feriado/4`, com `/2` e `/3` em `OK`. Com `rc=2` na empresa 4, a dependência deve passar. Executei essa prova em memória, com a base do Django dublada. No caso completo, a cópia deu **7 falsos alarmes e saída 2**. A troca local em memória deu **zero e saída 0**. Os **13** do anexo também se reproduziram ao alimentar só os crons do relógio, deixando de fora as corridas dos elos. `app/config/crons.py:491,608,616,1853–1864`, `app/core/management/commands/pipeline_placar.py:73–81,110–163`, `app/chamados/tests/test_contract_crons.py:397–416`.
 
 ## 12/12 13:59 · sessao a671d00a319e · PETREA-CODEX-1212-0945 · verificador · origem=Code
 
@@ -839,25 +940,4 @@ PYTHONDONTWRITEBYTECODE=1 python manage.py test \
 - A regra anterior prescreve literalmente `Volume docker nunca`. O rito trata aval de chat sobre escopo como hipótese, salvo `corte Ronald` ou `!`. A indicação de corte no pedido cobre o item 1, e a substituição nominal cobre 09:35. Portanto volumes seguem só medidos. Uma pergunta de lei não cabe aqui porque o escrito já responde. Sombra e teste ainda têm volumes persistentes identificados no código, inclusive se os containers estiverem ausentes. (`CLAUDE.md:184–202`, `bin/retencao_disco.py:32–37`, `bin/retencao_disco.py:494–503`, `app/docs/PROMPTS.md:3051`, `bin/sombra_db.sh:40–46`, `bin/sombra_db.sh:86–94`, `bin/db_teste.sh:21–24`)
 - A saída da worktree só permite recandidatar o archive. O plano avalia os sinais da trilha de 48 h, e a igualdade ao Git se prova na ação. A atividade de obra calculada pela trilha e o veto de ORDEM VIVA do novo aval são verificações distintas. O `apply` automático usa `--quieto`, descarta a saída e já guarda `df` antes/depois para `/` na trilha. A lista detalhada e a publicação do primeiro efeito desta alteração ainda exigem o rito pedido. (`bin/retencao_disco.py:152–237`, `bin/retencao_disco.py:301–325`, `bin/retencao_disco.py:506–527`, `bin/retencao_disco.py:584–587`, `bin/relato.sh:41–50`, `.claude/skills/raias-e-pouso/SKILL.md:67–72`)
 
-## 12/12 13:20 · sessao a065a49f4b42 · - · - · origem=Ronald (tmux)
-
-Os juízes atuais respondem por partes. A elegibilidade de cada `wt-*` para descarte automático continua `[nao verificado]`.
-
-- **Obra pousada ou fechada.** `hook_stop_fila1._item_fechado()` julga a linha canônica do bloco OBRAS. `rc_sem_colher.pousos()` lê eventos de pouso e reversão no HEAD. `encerradas()` combina esses eventos com `_fim_no_proximo()` para datar o encerramento. Trabalho posterior a um pouso parcial continua contando. (`bin/hook_stop_fila1.py:60–66,157–176`, `bin/rc_sem_colher.py:101–108,413–457,701–726`)
-- **Agente e idade.** `raias_estado._declaradas()` e `ler()` checam declaração por nome de raia, que `raia_agente.sh` abre e baixa. O medidor omite worktrees limpas sem declaração nem commits à frente e mede a idade de `main..HEAD`. Ele não prova ausência de processo ou 72 h sem commit para o universo inteiro. (`bin/raia_agente.sh:2–15,40–59,70–77`, `bin/raias_estado.py:39–48,51–135`)
-- **Job de pista.** `rc_sem_colher.jobs_vivos()` vê processos locais que citam a pasta da obra na árvore viva. `suite.sh::_rp_estima` lê a fila remota por host e `_rp_executa` publica host, job e SHA. O SHA pode ser a foto de uma cópia suja ou o mesmo HEAD usado por várias cópias. O conjunto não prova ausência de job por worktree. (`bin/rc_sem_colher.py:65–68,109–114,465–484`, `bin/suite.sh:496–513,551–553,607–637,659–679`)
-- **Codex vivo.** O `flock` do inode da worktree é a autoridade do construtor. `_lease_viva()` testa a vaga por obra e também devolve `False` quando a meta-trava está ocupada. `codex_vagas_estado.ler()` publica trilha, sem responder por ocupação. Para o archive de leitura, `ler_chamadas()` cruza `ini`/`fim` e PID, e `argv_e_cwd_vivos()`/`alguem_dentro()` consultam processos legíveis. (`bin/codex_admissao.py:179–208,265–268,289–296`, `bin/rc_sem_colher.py:735–763`, `bin/codex_vagas_estado.py:22–59`, `bin/retencao_disco.py:111–135,152–181,293–318`)
-- **ORDEM VIVA e vínculo.** `_linha_da_ordem_viva()` e `_item_da_ordem_viva()` respondem pelo topo. Há vínculos positivos parciais entre obra e cópia na declaração de raia, no JSON de vaga, em `_obra_do_caminho()` para nomes inequívocos da fila 1 viva, e em `_tree_da_obra()` para uma árvore Git com identidade `OBRA:` inequívoca. Nenhuma dessas fontes resolve a atribuição de todas as cópias, em especial as de obra fechada sem declaração. (`app/docs/BACKLOG.md:8–9`, `.claude/skills/fila-e-dossie/SKILL.md:25–29`, `bin/hook_stop_fila1.py:242–285`, `bin/raias_estado.py:89–130`, `bin/codex_pergunta.sh:423,744–750`, `bin/disjuntor.py:1500–1542,3158–3169,3203–3226`)
-
-A fila registrada prioriza PAR+INTERVALO junto de FOLHA-ONLINE até o pouso e reserva a primeira vaga liberada à CADEIA-DO-CONTRATO-20. A VIGIA-LISTA-ESPACO tem recorte anterior de `/tmp/claude-*` acima de 24 h sem dono vivo, `codex_ws` por hardlink e `du` completo. O aval das 13:18 limita sua própria intervenção a `/tmp/claude-1001` acima de sete dias e à regra atual do archive, com substituição expressa do aval das 09:35. (`app/docs/BACKLOG.md:1996,2300,2428`, `bin/retencao_disco.py:6–23,330–355`, anexo `limpeza_3_disco_1212_1318.txt:1`)
-
-## 12/12 13:20 · sessao ffc086e7d9f1 · - · - · origem=Ronald (tmux)
-
-- O item 1 resolve o bloqueio antigo de autorização para descarte permanente, dentro das condições do próprio item. Permanecem a rotina de cópia prévia para `/tmp`, a guarda nominal de `wt-vigia-tmux-132928`, o descarte por `.recusa` com `flock` e a ordem de conservar a worktree em `LEASE_PERDIDA`. O rescaldo deve permitir recuperar todo material local antes da remoção. Ref de `HEAD` e patch, sem conferência, não demonstram cobertura de arquivos novos e ignorados. (`CLAUDE.md:29–34,184–202`, `.claude/skills/paradas-e-avais/SKILL.md:47–51`, `.claude/skills/codex-e-agentes/SKILL.md:41–55`, `app/docs/CORTES.md:648`, `app/docs/BACKLOG.md:3317–3319`, `bin/codex_pergunta.sh:317,1122–1138`)
-- O item 2 usa a regra que já existe. Remover uma worktree só elimina um veto. A janela de 48 h, cobertura da trilha, hash conhecido, obras chamadas, PID, demais worktrees, estado da cópia e reconferência continuam valendo. O produtor não consulta ORDEM VIVA. (`bin/retencao_disco.py:152–237,293–325`)
-- O item 3 acrescenta ação a dois produtores que hoje apenas medem. `gerar_codex_estado.py` e `codex_limite_estado.py` filtram `.jsonl`, portanto gzip simples faz o histórico sumir feed. `vercota` aparece no BACKLOG, mas sua implementação e a de `veraval` ficam `[nao verificado]`. O BACKLOG já tem a ação aberta `VIGIA-LISTA-ESPACO` para `/tmp/claude-*` acima de 24 h sem dono vivo. O recorte de sete dias vale nesta fatia. Há precedente escrito de perda de logs ao atravessar symlink na pasta do Code. (`bin/retencao_disco.py:19–23,330–354,539–541`, `bin/gerar_codex_estado.py:80`, `bin/codex_limite_estado.py:101–104,140–145,196–203`, `app/docs/BACKLOG.md:2010,2335,2428`)
-- O item 4 coincide com o produtor de build cache no recorte de 168 h. Volumes órfãos são apenas contados e a regra vigente diz “Volume docker nunca”. Como o corte identificado é o item 1, a correção é manter os volumes e listar os candidatos, preservando produção, `sombra_db` e `juliani_db_test`. A lei escrita responde ao que fazer agora, então são zero perguntas obrigatórias no aval corrigido. Só Ronald pode abrir uma exceção nova para efetivamente remover essa subclasse. A L-117 determina quem pode fazer o corte, a L-126 rege o construtor, a L-119 rege retomada de obra, L-105/L-107 e o corte RAIA-VERDE-POUSA regem pouso, e os rescaldos do BACKLOG autorizam lotes anteriores. Essas regras não abrem a exceção de volumes. (`bin/retencao_disco.py:32–37,494–503,569–587`, `CLAUDE.md:180–217`, `app/docs/LEIS.md:131,133,138,140,147`, `app/docs/CORTES.md:389`, `app/docs/BACKLOG.md:2300,3317–3319`, `.claude/skills/infra-operacional/SKILL.md:14–16`)
-- `JA` comporta dossiê e dry-run. Prioridade vigente na cópia para comboio PAR + INTERVALO e FOLHA-ONLINE até o pouso, mantendo instrumento em pouso próprio. Aferição nova `>74%` e o pouso real não foram provados pelo anexo. O vigia usa `df` arredondado para cima, 75% para aviso e 85% para `! DISCO`. A passada atual já roda automaticamente com `--aplicar`, carimbo e quieto. Dry-run por item registrado antes do primeiro apply e primeiro efeito em produção no RELATO são necessários para a fatia. (`app/docs/BACKLOG.md:8–9,1996`, `app/docs/LEIS.md:131`, `bin/disco_estado.py:44–45,63–68,92–102`, `bin/relato.sh:41–50`, `bin/retencao_disco.py:554–587,628–642`, `.claude/skills/fila-e-dossie/SKILL.md:32–36`, `.claude/skills/raias-e-pouso/SKILL.md:67–72`)
-- Entrada de obra. Complemento da retenção VIGIA-DISCO na origem `bin/retencao_disco.py`, com atuação nova nos produtores pertinentes. A unidade de impacto em infra é número de itens elegíveis, bytes recuperáveis e variação de `df`. O anexo dá ocupação, ainda sem censo de elegibilidade ou efeito real `[nao verificado]`. (`CLAUDE.md:11–15,224–229`, `.claude/skills/paradas-e-avais/SKILL.md:40–45`, `app/docs/BACKLOG.md:2300`, `bin/retencao_disco.py:520–587`)
-
-_12746 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12748 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

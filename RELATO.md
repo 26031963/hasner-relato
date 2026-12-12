@@ -3569,6 +3569,11 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 13:59 NOTA: bin/recursos.sh --conferir da rc 1 (cobra a .path ativa) ate a faxina do Ronald; deploy e pre-push nao o chamam.
 - 14:00 colhido PETREA-CODEX-1212-0945 verif_p5/r.rc (13:59 rc=0): os 4 curados, bloqueia 1 (frase larga demais na dispensa de espera). Curado na p6 338236d41 com a redacao do laudo; inteira_p6 no ar; integral_p6 e vizinhos_p6 esperam a cadeia DIETA -> CRON-15; depois opus final com APROVA-DIFF.
 - 14:00 colhido DIETA-CODEX-1212-0055 integral_p1/r.rc (13:59 rc=0): os 3 selos verdes na c060081f4; pouso_p1 disparado pela cadeia.
+- 14:02 colhido CRON-NAO-CABE-SOMBRA-87-MIN entrada_placar/r.rc (14:01 rc=0): duas causas. A saida 1 diaria do pipeline_placar e o CronNaoCabe, que esta obra cura; a chave do cartorio sem empresa (pipeline_placar.py:126) e defeito proprio, ja na main, so de auditoria. ENTRADA-DE-OBRA: 0 colabs e sem dinheiro = saida simples, nao abre obra; a cura local entra na proxima arvore desta.
+- 14:04 colhido LIMPEZA-3-DISCO-1212-1318 construtor_c1/r.rc (14:03 rc=0): achado 1; +1392 linhas em retencao_disco.py e relato.sh. Antes do selo e da suite, o plano seco da c1 roda contra a frota real (so leitura) para dizer quanto libera: seco_c1.
+- 14:06 colhido DIETA-CODEX-1212-0055 pouso_p1/r.rc (14:06 rc=0): NO AR, merge d3b518723, deploy ok 14:06:29. Falta o primeiro efeito real (proxima chamada do Codex pelo wrapper novo). CRON-15 em seguida pela cadeia.
+- 14:07 colhido CRON-15-PRAZO-1412 cadeia_dieta_cron/r.rc (14:07 rc=0): NO AR, merge f6b306adc, deploy ok 14:07:04 (prazo era hoje 23:59). A marca dos 15 selos vale ate 14/12 23:59 e so sai com o pouso da CRON-NAO-CABE, parado na pergunta do CRON-POUSA.
+- 14:07 colhido CRON-15-PRAZO-1412 pouso_p2/r.rc (14:07 rc=0): mesmo ato.
 
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
@@ -8220,6 +8225,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 14:04:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5165d455c6 (166 car., na trilha privada)
 
 **12/12 13:41:29 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4e415f23cf (472 car., na trilha privada)
 
