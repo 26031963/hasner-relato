@@ -1,7 +1,118 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 05:58** · publicado em **12/12/2026 05:57** (UTC-3)
+> Ultima resposta processada: **12/12/2026 06:02** · publicado em **12/12/2026 06:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 06:02 · sessao fe6bbe7179ff · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: devolver a divergencia da regra (d) ao chat antes da proxima volta do construtor | onde: x_avais.txt:3
+
+## 1. DIVERGÊNCIA — classe AVAL
+
+**1. Regra (d) — identificação da porta do export.**
+
+O 0115 determina que “a porta do export (classificar_export/montar_linhas) NAO muda no comboio”. A primeira função confere. A segunda existe, mas responde por outra operação. `x_avais.txt:3`
+
+| Função | O que o código efetivamente faz |
+|---|---|
+| `classificar_export` | Decide quem entra no TXT e os motivos de retenção. `app/folha/export.py:869–880,1084–1092` |
+| `montar_linhas_export` | Monta as linhas do TXT para os colaboradores classificados como `entra`. É a função chamada pela porta de emissão. `app/folha/export.py:795,819–833` · `app/folha/views.py:231–237` |
+| `montar_linhas` | Monta o retrato da competência, uma linha por pessoa, incluindo os retidos. Consome `fora_da_folha` com `com_itens=True`. `app/folha/retrato_folha.py:1175–1187,1214–1231` |
+
+A identificação literal da segunda função deixa ambíguo se a restrição protege a montagem do TXT, a montagem do retrato ou ambas. A L-004 exige escopo literal. A divergência está na referência do próprio aval. `x_avais.txt:3` · `x_leis_vivo.md:62` · `app/folha/views.py:231–237` · `app/folha/retrato_folha.py:1175–1182`
+
+**PAREI na classe AVAL.** A contagem exclui os quatro bloqueios de implementação da c24. `x_avais.txt:2,7` · `x_verif_c24_r.md:1–11`
+
+## 2. Conferência item por item
+
+| Item | Veredito e fundamento |
+|---|---|
+| Hierarquia | **CONFERE.** O 0115 substitui integralmente o 0105. A precedência declarada permite superar o pouso conjunto registrado no BACKLOG pela L-105 vigente. `x_avais.txt:1,7` · `x_backlog_linha.txt:1` · `x_leis_vivo.md:133` | [nao verificado]
+| L-085 | **CONFERE.** “A JORNADA PERTENCE AO DIA DE INICIO”. A madrugada herda o dia do plantão, inclusive para DSR. `x_avais.txt:4,7` · `x_leis_vivo.md:119` |
+| L-087 | **CONFERE.** “BATIDA E INSTANTE CONTRA MARCO; O TIPO GRAVADO NAO DECIDE”. O papel decorre da ata contra o DNA. `x_avais.txt:7` · `x_leis_vivo.md:121` |
+| L-115 | **CONFERE.** “DEPOIS DE PAUSA FECHADA, A SAIDA DO TURNO E POSICIONAL”. A exceção exige pausa fechada anterior à última marca. `x_avais.txt:7` · `x_leis_vivo.md:155` |
+| L-034 | **CONFERE.** A empresa decide o regime. A cláusula antiga de regime vazio foi revogada. Ausência de aplicação ou empate conduz ao piso legal com motivo. `x_avais.txt:7` · `x_leis_vivo.md:84` · `app/core/regua_cct.py:231–246,352–373` |
+| L-032 | **CONFERE.** “o intervalo CADASTRADO sempre sai da jornada” e a batida dentro do envelope “E o intervalo”. Os cortes registrados sustentam os exemplos de pausa fixa e a duração cadastrada. `x_avais.txt:3,7` · `x_leis_vivo.md:82` · `app/docs/PROMPTS.md:3647,3651` |
+| L-020 | **CONFERE.** “dia + marcos sao DADO com DNA congelado, irretroativo”. A precedência da célula consta também no brief. `x_avais.txt:3,7` · `x_leis_vivo.md:71` · `x_brief_c23.md:22–23` |
+| O316 e piso de pausa | **CONFERE.** O item 4 diz “par de 0 ou 1 min e marco sobrando, nao par”. O predicado usa `<= 60` segundos. O par de 120 segundos fica abaixo dos 15 minutos de gozo. O caso do selo tem cadastro de 60 minutos e exige indenização de 60. `x_avais.txt:3` · `app/docs/PROMPTS.md:1259` · `app/ponto/turnos.py:124–138,478–482,525–529` · `app/ponto/management/commands/detectar_par_relampago.py:12–13` · `app/ponto/tests/test_bug100_intra_da_autoridade.py:50–56,80–99` |
+| Regra (d) | **DIVERGÊNCIA 1.** A preservação do universo atual confere. A identificação de `montar_linhas` como parte da porta do export é ambígua. `x_avais.txt:3` · `app/folha/views.py:185–191,231–237` · `app/folha/retrato_folha.py:1175–1182` |
+| L-105 e pouso | **CONFERE.** “produto pousa primeiro, instrumento em pouso proprio”. A GRADE classifica expressamente a ORACULO como INSTRUMENTO. O 0115 supera a redação conflitante do BACKLOG. `x_avais.txt:7` · `x_leis_vivo.md:133` · `app/docs/GRADE-MESTRA.md:303` · `app/docs/CORTES.md:389` · `app/docs/PISTA.md:33–38` · `x_backlog_linha.txt:1` |
+| Pronto em cada uma | **CONFERE.** A L-114 atribui a certificação à bateria pela regra, o impacto ao DIFF e o papel de termômetro ao R1. A sequência de verificação, DIFF sombra da competência 11 por empresas 2/3/4 e opus final é compatível com o contrato. `x_avais.txt:8` · `x_leis_vivo.md:156` · `x_backlog_linha.txt:1` · `app/docs/RELATO.md:707` |
+| Série histórica | **CONFERE.** Comparação exclusivamente entre números da mesma versão, recálculo pela versão nova e preservação do número antigo carimbado. `app/docs/PROMPTS.md:3609` · `x_brief_c23.md:24` |
+| Parada e continuidade | **CONFERE.** A parada alcança a obra com divergência de lei ou necessidade de `!`. A fila independente continua. `x_avais.txt:2,8` · `CLAUDE.md:168–179` |
+
+## 3. Itens comuns e invariantes do 2130
+
+O 0115 menciona quatro invariantes. O enunciado integral do 2130 permanece **[nao verificado]**. O laudo permite conferir os seguintes aspectos, sem reconstruir o texto ausente. `x_avais.txt:1` · `x_verif_c24_r.md:13–17` · `x_confere_0105_r.md:21`
+
+| Aspecto | Conferência |
+|---|---|
+| Juízes e escritores | **CONFERE no texto do aval.** O registro identifica `realizado_do_dia`, `turnos_do_colab`, `intervalos_do_turno` e `classificar_export` como autoridades das respectivas perguntas. A independência do R1 consta no brief. `app/core/juizes.py:202,216,224,338–339` · `x_brief_c23.md:9,25` |
+| Defaults e competência | **CONFERE.** A janela sai de `janela_fechamento` e o corte é lido da empresa. O valor padrão 21 mora na fonte compartilhada. `x_leis_vivo.md:77,125` · `app/ponto/janelas.py:48–69` · `app/ponto/management/commands/e6_oraculo.py:303–305` |
+| Guarda de exportada | **CONFERE.** A referência `LEIS.md:158` corresponde à L-113 × DINHEIRO 2 no vivo fornecido. A guarda da cópia contém somente 09/2026. `x_avais.txt:6` · `x_leis_vivo.md:158` · `app/ponto/services/fechamento.py:39–53,747–749` |
+| Exceções e desaparecimento de colaborador | **CONFERE quanto à proibição.** O laudo da c24 registra propagação das falhas de TXT e espelho. A cópia fornecida conserva capturas anteriores. A identificação da função da regra (d) está contabilizada na divergência 1. `x_avais.txt:3` · `x_verif_c24_r.md:17` · `app/ponto/management/commands/e6_oraculo.py:307–319` |
+
+### Referências auxiliares do aval
+
+- **L-031 complemento — CONFERE.** “SUPRIMIDO = DEVIDO - BATIDO, sem tolerancia”. A referência é a linha 80 do vivo. `intervalo_cadastrado` consulta `pausas_do_dia`, inclusive por dia do turno, e devolve minutos e fonte. `x_avais.txt:3` · `x_leis_vivo.md:80` · `app/ponto/juiz_batida.py:136–180`
+- **Flag e miolo — CONFERE.** A leitura da flag está adiada. O corte do miolo prevê pergunta pelo sinal da célula e indenização sem resposta ou com resposta recusada. A L-033 preserva a possibilidade de pagamento diante de furo exclusivamente de intervalo. `x_avais.txt:3` · `x_leis_vivo.md:79,82–83` · `app/docs/CORTES.md:424` · `app/folha/export.py:1274–1299`
+- **SDF — CONFERE.** A L-031 SDF exige cadastro com nome e leitor para o cálculo. O aval limita o uso do nome textual à lista de homologação. `x_avais.txt:3` · `x_leis_vivo.md:81`
+- **`--motivo-exportada` — CONFERE na referência à ajuda.** A flag existe e a ajuda anuncia recusa sem motivo. A implementação da cópia aceita o argumento vazio e registra a ausência de motivo. Essa diferença de implementação pertence ao construtor da FOLHA. `x_avais.txt:2,6` · `app/ponto/management/commands/recalcular_fechamento.py:87–88,127–132` · `app/ponto/services/fechamento.py:734–739`
+- **ESPELHO-ONLINE — CONFERE quanto ao corte citado.** O corte registra “a lista do que mudou, gerada no ato” e “sem TXT de reposicao”. A publicação dos valores anterior e posterior possui caminho no serviço. `x_avais.txt:6` · `app/docs/CORTES.md:663` · `app/ponto/services/fechamento.py:613–624,1521–1526`
+
+## 4. Reexame das cinco divergências do 0105
+
+| Anterior | Situação no 0115 |
+|---|---|
+| **1. Universo do TXT** | **RESOLVIDO pelo aval quanto à regra de negócio.** “a porta do export (...) NAO muda no comboio” elimina a ordem anterior de inclusão irrestrita. `--so-txt` continua selecionando `entra`. **SEGUE ABERTO** o problema de identificação da função, contado uma vez na divergência 1 desta conferência. `x_confere_0105_r.md:5` · `x_avais.txt:3` · `app/ponto/management/commands/e6_oraculo.py:281–282,307–313` |
+| **2. Piso de par curto** | **RESOLVIDO pelo aval — somente trabalho do construtor.** “acima do eco de 60 s (O316) e abaixo do piso de 15 min”. O caso residual do ramo de duas marcas permanece no laudo. `x_confere_0105_r.md:7` · `x_avais.txt:2–3` · `x_verif_c24_r.md:5` |
+| **3. Dia do turno e posição** | **RESOLVIDO pelo aval — somente trabalho do construtor.** “itens 3-5 pela L-085/L-087/L-115”. As leis citadas existem e sustentam o critério de julgamento. `x_confere_0105_r.md:9` · `x_avais.txt:7` · `x_leis_vivo.md:119,121,155` |
+| **4. Piso efetivo paralelo** | **RESOLVIDO pelo aval — somente trabalho do construtor.** “L-034 (...) = trabalho do construtor”. A régua por empresa tem autoridade registrada, e a tabela de pisos já tem leitor identificado. `x_confere_0105_r.md:11` · `x_avais.txt:7` · `x_leis_vivo.md:84` · `app/core/regua_cct.py:231–246,352–373` · `app/escala/models.py:6–14` |
+| **5. Abstenção indevida** | **RESOLVIDO pelo aval — somente trabalho do construtor.** “L-032/L-020 = trabalho do construtor”. O envelope da pausa e a soberania do DNA têm fundamento escrito. `x_confere_0105_r.md:13` · `x_avais.txt:7` · `x_leis_vivo.md:71,82` |
+
+Os dois achados anteriores à rodada 0105 também permanecem superados. A etapa c22m já passou, e o pouso próprio depois do comboio está expresso no 0115. `x_confere_0105_r.md:27–28` · `x_backlog_linha.txt:1` · `x_avais.txt:7–8` [nao verificado]
+
+## 5. TRABALHO DO CONSTRUTOR — fora da contagem
+
+- **Par curto:** o ramo de duas marcas ainda aceita os casos de 1 e 0 minuto registrados na c24. `x_verif_c24_r.md:5`
+- **Dia do turno:** o caso `05:00/11:00` ainda publica 360 minutos por posição sem marco alcançado. `x_verif_c24_r.md:7`
+- **Piso efetivo:** persistem as faixas locais sobre o bruto e a ausência do motivo do piso no CSV da c24. `x_verif_c24_r.md:9` · `app/core/regua_cct.py:72–76` · `app/ponto/motor_calculo_v2.py:2077–2084`
+- **Abstenção:** permanecem o empate residual da pausa de 40 minutos e a folga intermitente expressamente declarada. `x_verif_c24_r.md:11`
+- **Autópsia:** permanecem os cortes de 8/14 horas, a atribuição civil, os pares adjacentes e a conversão de erro do previsto em `0.0`. `app/ponto/management/commands/e6_piso_autopsia.py:80–95,112–115`
+- **Exceções do E6:** a cópia fornecida captura falha de classificação e falha de espelho. O laudo da c24 registra essa correção como realizada. `app/ponto/management/commands/e6_oraculo.py:307–319` · `x_verif_c24_r.md:17`
+- **FOLHA:** a recusa efetiva do motivo vazio ainda não acompanha a ajuda do comando na cópia. `app/ponto/management/commands/recalcular_fechamento.py:87–88,127–132` · `app/ponto/services/fechamento.py:734–739`
+
+## 6. Limites da conferência
+
+A identificação da c24 como `a7bff1cf9` vem do BACKLOG fornecido. O código local do E6 conserva o caminho por `minutos_do_oraculo(ts)`. Os resultados específicos da c24 foram conferidos pelo laudo anexo. `x_backlog_linha.txt:1` · `app/ponto/management/commands/e6_oraculo.py:149–154,328–330` · `x_verif_c24_r.md:5–17`
+
+O vínculo Git independente da cópia com o hash informado, o texto integral do 2130, o corte específico dos dois usos locais de 26 horas no R1, a ocorrência da c44, a suíte integral, a incidência em produção, o DIFF sombra por empresa e a liberação do B3 permanecem **[nao verificado]**. `x_confere_0105_r.md:21,30` · `x_verif_c24_r.md:16` · `bin/disjuntor.py:20–24`
+
+## 12/12 05:59 · sessao db499a86b343 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: esclarecer o universo e o sentido de “sem julgamento” na regra (d) | onde: x_avais.txt:5
+
+## Divergência da classe AVAL
+
+1. **Regra (d), universo do E6 com `--so-txt` — segue ambígua.** O aval mantém a porta do export e diz que o comboio não pode fazer um colaborador sumir por exceção ou `continue`, mas não define se colaboradores retidos pelo filtro `status == 'entra'` ficam fora do E6, nem se “sem julgamento” significa falta de veredito da célula ou abstenção do R1. O código da cópia filtra os IDs antes de julgar; se `classificar_export` falha, define a lista como vazia; e, se `espelho_do_colab` falha, continua para o próximo colaborador. Isso confirma que a instrução do aval ainda exige uma decisão do construtor sobre o universo e o significado da expressão. `x_avais.txt:5` · `app/ponto/management/commands/e6_oraculo.py:307–318` · a regra escrita para dia sem decisão de desligado está citada em `x_confere_0105_r.md`; sua linha literal no material vivo fica [não verificado].
+
+## Divergências anteriores
+
+- **1 — SEGUE ABERTO.** O trecho sobre a porta do export não explicita o universo do E6 nem define “sem julgamento”; ver achado acima. `x_avais.txt:5` · `app/ponto/management/commands/e6_oraculo.py:307–318`
+- **2 — RESOLVIDO pelo aval.** Ele fixa `S01:00/E01:02` como par de 2 minutos, acima do eco de 60 s e abaixo do piso de 15 min, com zero de gozo e 60 minutos indenizados. `x_avais.txt:3`
+- **3 — RESOLVIDO como instrução ao construtor.** O aval manda os itens 3–5 do ORÁCULO ao trabalho do construtor e cita L-085/L-087/L-115 para a questão de dia e posição. Não certifica que o código já esteja corrigido. `x_avais.txt:6` · `app/docs/LEIS.md:117,119,153`
+- **4 — RESOLVIDO como instrução ao construtor.** Para o piso, o aval remete a L-034 e declara os itens 3–5 trabalho do construtor; isso encaminha a divergência, sem afirmar que o R1 já lê o piso único. `x_avais.txt:6` · `app/docs/LEIS.md:82`
+- **5 — RESOLVIDO como instrução ao construtor.** O aval atribui os itens 3–5 ao construtor e aponta L-032/L-020 para intervalo e célula. `x_avais.txt:6` · `app/docs/LEIS.md:71,80`
+
+A hierarquia declarada pelo aval, as instruções de intervalo e SDF e a sequência “bateria → verificador → DIFF sombra → opus final” não contradizem o texto de lei visível que lhes corresponde. `x_avais.txt:1–7` · `app/docs/LEIS.md:79–81,154` · `CLAUDE.md:14–16`
+
+## Trabalho do construtor
+
+- Corrigir os caminhos de par curto indicados pelo laudo; a verificação desses caminhos na cópia atual fica [não verificado]. `x_verif_c24_r.md` · `x_avais.txt:3`
+- Corrigir atribuição do dia e pareamento por posição conforme as leis citadas; a verificação no código atual fica [não verificado]. `x_verif_c24_r.md` · `x_avais.txt:6` · `app/docs/LEIS.md:117,119,153`
+- Fazer o R1 ler o piso efetivo sem régua paralela e tornar visível o motivo conforme o contrato; verificação atual fica [não verificado]. `x_verif_c24_r.md` · `x_avais.txt:6`
+- Corrigir a abstenção indevida para pausa com janela única e folga explícita; verificação atual fica [não verificado]. `x_verif_c24_r.md` · `x_avais.txt:6`
+- A autópsia ainda converte erro ao ler o previsto em `0.0`; a cópia atual mantém esse comportamento, que permanece fora da regra do aval. `app/ponto/management/commands/e6_piso_autopsia.py:112–115`
 
 ## 12/12 05:58 · sessao d233d4a24d11 · CANARIO-MODELO · leitura · origem=Code
 
@@ -708,84 +819,4 @@ RESUMO: vermelho | proximo: voltar ao chat para corrigir a referencia do 5/10 e 
 
 **Veredito final: DIVERGE no item 2.** O aval atribui o 5/10 à L-093, que define o teto do desconto. O item 5 segue [nao verificado]. A conferência foi estática na cópia local. A identidade Git dos SHAs `2f3ae5bd2` e `0cf69a849` ficou [nao verificado]. `app/docs/LEIS.md:111` · `app/ponto/calculador/periodo.py:149–153`
 
-## 12/12 05:23 · sessao 9deb0bc6493e · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: bloqueia 2 | proximo: confirmar cortes e exportações dos vínculos e ampliar o ! para a apuração diária e o transporte do sinal B | onde: app/ponto/motor_calculo_v2.py:1247,2395
-
-**VEREDITO: DIVERGE no item (2) do 2120 quanto ao alcance da execução.** Os cinco casos estão identificados, a GUARDA está fora do alcance deles e os dois juízes existem. A autorização restrita aos dois pontos do motor é insuficiente para a correção completa. `x_aval.txt:2,5`, `app/ponto/motor_calculo_v2.py:1247,1332–1350,2395–2399`, `app/ponto/calculador/regras.py:112–123,274–282`.
-
-## 1. Os cinco V3 e suas competências
-
-**CONFERE a identidade dos cinco casos contratuais.** O 2120 identifica os casos medidos pela c39 como os cinco V3. A c39 remete às classes B e C da classificação c38, com os mesmos exemplos de 98,22 e 16,75 min. `x_aval.txt:2`, `x_x_confere_c40_x_r_c39.md:1,5–6`, `x_x_classifica_c38.md:18–19`.
-
-A função real `competencia_do_fato` delega a `competencias_do_intervalo`, que utiliza o mês e o ano do fim de `janela_atual`. O corte vem de `Empresa.dia_inicio_competencia`, limitado a 2–28, com padrão 21. `app/ponto/services/fechamento.py:1917–1927`, `app/ponto/services/dia_pago.py:748–765`, `app/ponto/janelas.py:36–45,48–75`, `app/colaboradores/models.py:46`.
-
-Conferi em memória os 27 cortes possíveis pelas funções da cópia, considerando 2026 como hipótese para as datas dos anexos. O ano individual dos registros está [nao verificado].
-
-| Caso | Pontualidade depois → esperada (min) | Competência com corte 21 | Competência por corte efetivo | GUARDA | Exportada |
-|---|---:|---|---|---|---|
-| B col218 × 21/11 | 321,78 → 0 | 12/2026 | 2–21 → 12, 22–28 → 11 | Não | [nao verificado] |
-| B col218 × 30/11 | 328,99 → 0 | 12/2026 | 2–28 → 12 | Não | [nao verificado] |
-| C col1031 × 27/11 | 11,62 → 16,75 | 12/2026 | 2–27 → 12, 28 → 11 | Não | [nao verificado] |
-| C col416 × 22/11 | 28,92 → 36,43 | 12/2026 | 2–22 → 12, 23–28 → 11 | Não | [nao verificado] |
-| C col788 × 24/11 | 16,82 → 20,81 | 12/2026 | 2–24 → 12, 25–28 → 11 | Não | [nao verificado] |
-
-Fontes da tabela — `x_x_classifica_c38.md:18–19`, `app/ponto/janelas.py:36–45,62–75`, `app/ponto/services/fechamento.py:39–53,1925–1927`.
-
-- **GUARDA — conferida para os cinco.** A única linha ativa é `(9, 2026)`. Nenhum corte possível coloca esses dias em setembro. A proteção efetiva exige também exportação vigente. `app/ponto/services/fechamento.py:39–53,1866–1878`.
-- **Competência efetiva — parcialmente conferida.** Existe registro histórico de corte 21 nas sete empresas da sombra para a competência 10. A manutenção desse corte nos vínculos da c39 está [nao verificado]. Apenas 30/11 determina dezembro independentemente do corte. `app/docs/RELATO-ARQUIVO.md:52356`, `app/ponto/janelas.py:36–45,62–63`.
-- **Exportação — [nao verificado] nos cinco.** O juiz `competencia_entregue` exige a exportação vigente, sem invalidação, da respectiva empresa e competência. Os anexos não fornecem essas triplas nem os registros de exportação. `app/folha/export.py:661–675,685–699`, `x_x_classifica_c38.md:18–19`.
-
-## 2. B — saída órfã e encanamento mínimo
-
-**CONFERE a fonte. DIVERGE a suficiência de `:1247` isolada.**
-
-O pareador já forma o turno com saída e sem entrada. `datas_saida_orfa` apenas seleciona os `data_turno` desses turnos. Inclusive a saída órfã noturna recebe o dia decidido pelo juiz. `app/ponto/turnos.py:241–252,292–305,1527–1528`.
-
-O motor já obtém os turnos e os conserva em `self._turnos_juiz_calc`. A lista de datas é publicada pelo espelho, enquanto a guarda do motor consulta somente `turno_aberto`. `app/ponto/motor_calculo_v2.py:2726–2729,2783–2784,1247`, `app/ponto/services/espelho.py:356–371`.
-
-### Encanamento mínimo proposto
-
-1. **Motor:** obter uma única vez as datas mediante `datas_saida_orfa(self._turnos_juiz_calc)` e conservar o sinal do dia nos períodos correspondentes. Ampliar `_aberto` em `:1247` para consultar esse sinal. Reutilizar integralmente o ramo que zera atraso e antecipação e preserva o trabalho comprovado. `app/ponto/motor_calculo_v2.py:202–208,241,1194–1202,1247,1272–1285,2783`.
-2. **Alimentação:** transportar o sinal junto às pontas já agrupadas pelo dia da jornada. O período fechado continua fechado, preservando os 98,22 e 91,01 min dos dois B. `app/ponto/calculador/alimentacao.py:248–269,311–326,608–612`, `x_x_classifica_c38.md:18`.
-3. **V3:** conservar o sinal ao reconstruir as tuplas e entregá-lo a `pontualidade_do_dia`. `app/ponto/calculador/periodo.py:458–470,605–606,812–817`.
-4. **Regra compartilhada:** fazer `_PeriodoPontualidade` transportar o sinal até a mesma guarda do motor. Assim `_ContextoPontualidade` continua dispensando os turnos completos e qualquer novo pareamento. `app/ponto/calculador/regras.py:112–123,160–174,222,274–282`, `app/ponto/tests/test_fronteira_pontualidade_completa.py:68–78,92–98`.
-
-**Sim, toca arquivos fora do motor.** Essa proposta alcança `calculador/alimentacao.py`, `calculador/periodo.py` e `calculador/regras.py`. Os períodos já atravessam a composição de fatias do fechamento. `app/ponto/services/fechamento.py:118–124,419–439`.
-
-Uma alternativa com campo novo em `ResultadoMes` exigiria também declarar sua composição em `fechamento.py`. O transporte pelo período evita essa alteração e mantém `GUARDA_COMPETENCIA` intocada. `app/ponto/motor_calculo_v2.py:285–310`, `app/ponto/services/fechamento.py:118–124,423–439`.
-
-## 3. C — régua 5/10
-
-**CONFERE a fonte, sem constante nova.** `REGUA_LEGAL` já fornece `tolerancia_marcacao_min = 5` e `tolerancia_dia_min = 10`. `app/core/regua_cct.py:39–46`.
-
-**DIVERGE a suficiência de `:2395` isolada.** Hoje as duas pontas passam individualmente pelo filtro fixo de 10 min. O teto diário recebe os números já filtrados. `app/ponto/motor_calculo_v2.py:60–61,2359–2365,2395–2399,1332–1350`.
-
-O caso decisivo é **col788 × 24/11**. Trocar somente 10 por 5 ainda descartaria a saída de 3,9967 min. Com os desvios brutos de 16,8166 e 3,9967, a soma diária ultrapassa 10 e alcança os 20,81 min classificados. `x_x_classifica_c38.md:19`.
-
-A correção precisa conservar os desvios brutos, aplicar a régua por marcação e pelo conjunto do dia antes do teto L-093 e preservar a idempotência das chamadas. Há arredondamento antecipado no caminho compartilhado e reaplicação do teto nos motores Partido e Comercial. `app/ponto/motor_calculo_v2.py:1194–1202,1286–1298,1332–1358,1364–1368,2597–2606,3139,3503–3506,3615,3956`.
-
-## 4. Contradições adicionais do vivo
-
-- **Testes antigos ainda exigem a regra anterior.** F9 e V3-F9 esperam zero para sete minutos de atraso. O teste F0 exige que o motor continue lendo `TOLERANCIA_CONFORMIDADE_MIN`. Esses contratos de teste precisam acompanhar a mudança aprovada. `app/ponto/tests/test_o280_bateria_da_lei.py:3444–3447,4102–4103`, `app/ponto/tests/test_f0_conformidade.py:147–161`.
-- **O aval anterior da tolerância já substituiu a decisão F0.** A fatia posterior prevê leitura pelo cadastro sindical e piso legal 5/10. O item (2) atual especifica expressamente `REGUA_LEGAL` para a c40. `app/docs/PROMPTS.md:3635`, `x_aval.txt:2,5`.
-
-**Conclusão — DIVERGE para liberar a execução no alcance literal do item (2).** Os dois bloqueios são a confirmação das competências efetivas e exportações ausentes do raspado e a insuficiência do `!` limitado a `:1247` e `:2395` para transportar B e julgar C diariamente. A identidade dos cinco casos e a ausência de interseção com a GUARDA estão conferidas. `x_aval.txt:2,5`, `app/ponto/services/fechamento.py:39–53`, `app/ponto/motor_calculo_v2.py:1247,1332–1350,2395–2399`.
-
-Nenhum arquivo criado, editado ou apagado. Execução da correção e bateria de testes [nao verificado]. [nao verificado]
-
-## 12/12 05:20 · sessao a7f2ef93d38e · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: achado 1 | proximo: obter vínculo/empresa e verificar as cinco competências | onde: app/ponto/services/fechamento.py:1925
-
-**DIVERGE no item (2), subitem 1:** a cópia contém as datas e os códigos `colNN`, mas não os vínculos ou a empresa necessários para calcular as competências dos cinco fatos. A função real `competencia_do_fato` delega a `competencias_do_intervalo` usando a empresa do colaborador; por isso, as competências de cada caso e se coincidem com a guarda ou com competência exportada ficam **[nao verificado]**. A guarda tem entrada para 09/2026 e só protege empresas que exportaram aquela competência; não há dado para saber se algum dos cinco casos cai nela. `app/ponto/services/fechamento.py:39–49, 1872–1878, 1896–1929`
-
-Casos fornecidos: B `col218 × 21/11` e `30/11`; C `col1031 × 27/11`, `col416 × 22/11` e `col788 × 24/11`. Para cada um, competência pela função real: **[nao verificado]**; linha na guarda ou exportada: **[nao verificado]**. `x_x_classifica_c38.md` (anexo fornecido, sem caminho/linha verificável na cópia)
-
-**B — encanamento mínimo:** `calcular_mes` já guarda os turnos calculados em `self._turnos_juiz_calc`. `datas_saida_orfa` recebe esses turnos e retorna os dias julgados como saída órfã. Para a guarda em `:1247` usar o resultado sem novo pareamento, é preciso passar os dias da instância do motor ao `_ContextoPontualidade` e incorporar esse sinal ao teste de dia aberto; hoje o contexto recebe `previsto_min`, ausências e parciais, mas não turnos nem datas de saída órfã. Isso toca `app/ponto/calculador/regras.py`, fora do motor, além do caminho no motor que alimenta o contexto. `app/ponto/motor_calculo_v2.py:1247, 2783`; `app/ponto/turnos.py:241–252`; `app/ponto/calculador/regras.py:90–123, 274–282`
-
-**C — tolerância:** os valores já existem em `REGUA_LEGAL`: `tolerancia_marcacao_min = 5` e `tolerancia_dia_min = 10`. Há, portanto, fonte no código para ler 5/10 sem criar constante nova. O filtro atual em `:2395` usa tolerância fixa de 10 minutos por ponta; o dado não mostra uma implementação revisada nem que ela leia `REGUA_LEGAL`. `app/core/regua_cct.py:45–46`; `app/ponto/motor_calculo_v2.py:2395–2399`
-
-**Algo no aval contradito pelo vivo?** O caminho B descrito no item (2) não está completo: `_ContextoPontualidade` não recebe os turnos do juiz nem suas datas de saída órfã, então apenas alterar a guarda do motor não basta para esse caminho. `app/ponto/calculador/regras.py:90–123, 274–282`; `x_aval.txt` (anexo fornecido, sem caminho/linha verificável na cópia)
-
-_12525 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12527 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
