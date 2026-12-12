@@ -3670,6 +3670,21 @@ DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script
 - 15:22 colhido PAR-PELO-TURNO volta_p37/r.rc (15:17 rc=1): vermelha, 45 falhas e 66 erros, 106 testes; 104 nao estavam na volta da p35. Regressao da propria obra que o recorte nao cobria. 61 caem por folgas_do_periodo ausente nos dubles; o resto mexe em minutos. Vai para a p38.
 - 15:24 AVAIS CRON-POUSA-1212-1525 e HE-12X36-1212-1525 recebidos: substituem inteiros o 1510 e o 1505. DESPACHO CRON-POUSA-1212-1525: conferencia -> Codex. DESPACHO HE-12X36-1212-1525: conferencia -> Codex. Nada se executa antes do verde.
 - 15:26 AVAL HE-12X36-1212-1530 substitui o 1505 e o 1525; a conferencia do 1525 foi encerrada sem laudo. DESPACHO HE-12X36-1212-1530: conferencia -> Codex (logs/avais/HE-12X36-1212-1530/r.rc). CRON-POUSA-1212-1525 repetido: ja recebido 15:24, em conferencia.
+- 16:09 colhido CRON-NAO-CABE-SOMBRA-87-MIN vizinhos_c25/r.rc (16:08 rc=0): os 6 selos vizinhos verdes na 36d7600a7
+- 16:08 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_a25/r.rc (16:07 rc=0): commit cbd0d952f, so o teste; recorte_a25 no ar com 4 mutantes
+- 16:08 colhido CRON-NAO-CABE-SOMBRA-87-MIN construtor_c25/r.rc (16:06 rc=0): commit 36d7600a7; selo verde, RED na base rc=1, 6 de 6 mutantes mortos no host (c25/red.txt)
+- 16:08 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 laco_c30/r.rc (16:06 rc=0): DECIDIDO PELA LEI MENOS-E-MAIS e PARADA 3: reduzir escopo, so HPD de forma errada e as duas pausas sobrepostas, medido 0 caso nos 407 tipos de producao; SDF fica fora e espera SDF-CADASTRO | contestavel
+- 16:08 PUXADA INTERVALO-ABAIXO-DO-MINIMO-1112-0912 -> vaga 3: construtor_c31 com brief_c31.md
+- 16:07 colhido LIMPEZA-3-DISCO-1212-1318 verif_c4/r.rc (16:05 rc=0): bloqueia 8 em bin/retencao_disco.py, mesmo arquivo do verif_c2b (7) = LACO; Codex decide, sem construtor ate la
+- 16:07 LIMPEZA-3-DISCO-1212-1318 medida do seco c4: 0 copia liberada; 1o veto por copia: 181 vagas.log, 120 idade, 85 ORDEM VIVA, 29 registro Git (laco_c4/x_motivos_vetos.txt); disco 73%, 87 GB livres
+- 16:07 DESPACHO LIMPEZA-3-DISCO-1212-1318: LACO c4 -> Codex leitura
+- 16:04 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_a24/r.rc (16:03 rc=1): 402 testes, 1 erro de fixture (carga em memoria sem _colabs, contrato que a a23 mudou); producao sem falha; a25 no Codex, vaga 2
+- 16:04 PUXADA DIA-DA-BATIDA-JUIZ-UNICO a25 -> vaga 2
+- 16:04 colhido LIMPEZA-3-DISCO-1212-1318 seco_c4/r.rc (16:03 rc=0): 446 wts, 0 SAIRIA; motivos: obra na ORDEM VIVA, idade sem prova ha mais de 72 h, vagas.log sem fecho normal da ultima abertura; o efeito real segue zero, espera o verif_c4 para decidir
+- 16:03 colhido PAR-PELO-TURNO construtor_p39/r.rc (16:01 rc=0): fixtures de 12 h com pausa de 60, fecho posicional publica a pausa batida (caso 431/0), 36o publico do motor; diff lido, commit c01f5701a; recorte_p39 no ar
+- 16:03 colhido RETRATO-CAI-NO-LINK botoes_no_ar/r.rc (16:01 rc=0): nov/2026, 971 classificados, contador = universo nas 4 empresas; 202 com botao, 739 sem acao exigivel, 30 com "formulario da acao nao disponivel no cartao da data" (21 emp 2, 7 emp 3, 2 emp 4)
+- 16:03 DESPACHO RETRATO-CAI-NO-LINK: classe dos 30 dias sem formulario -> Codex leitura
+- 16:03 colhido PETREA-CODEX-1212-0945 inteira_p7/r.rc (16:02 rc=0): 19947 testes OK, certificador rc 0; falta o selo do censo, o pouso dispara sozinho
 - 16:02 DESPACHO INTERVALO-ABAIXO-DO-MINIMO-1112-0912: LACO c30 -> Codex leitura
 - 16:02 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 verif_c30/r.rc (16:00 rc=0): bloqueia 3 em app/escala/models.py, mesmo arquivo da c27 (1 bloqueio) = LACO; Codex decide, sem construtor ate la. Producao, sonda de leitura: 407 escalas, 0 com HPD vazio ilegivel, 1 com dois pares de pausa e 0 sobrepostos, nenhum campo SDF (laco_c30/sonda.txt)
 - 16:02 colhido LIMPEZA-3-DISCO-1212-1318 seco_c4/r.rc (16:01 rc=1): erro do meu script de medida (assinatura antiga de passada), nao da c4; refeito
@@ -8367,6 +8382,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 16:07:55 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8eb03c3194 (5155 car., na trilha privada)
+
+**12/12 16:04:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:86a2b3740a (3469 car., na trilha privada)
 
 **12/12 15:48:15 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9d26c696a8 (378 car., na trilha privada)
 
