@@ -1,3 +1,5 @@
+PAREI: censo-CRON-NAO-CABE-SOMBRA-87-MIN | espera Codex
+
 AVISO: CLEAR devido desde 14:37
 PAREI: ! HE-12X36-DOIS-PARES: a conferencia do HE-12X36-1212-1440 divergiu em 3 (lei citada; alcance por competencia; matriz da PAR fechada em 7, 10 e 14); texto corrigido em logs/avais/HE-12X36-1212-1440/r.md | espera Ronald
 PAREI: ! CRON-NAO-CABE-SOMBRA-87-MIN: a conferencia do CRON-POUSA-1212-1440 divergiu: a c22 tambem troca a espera de 900 s da corrente (folha e export) por prazo da grade, e o aval so deixa mudar horario; o medidor conta ensaio que deu FALHOU, e o aval proibe mexer na conta | espera Ronald
@@ -3619,6 +3621,14 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 14:46 colhido CRON-NAO-CABE-SOMBRA-87-MIN logs/avais/CRON-POUSA-1212-1440/r.rc (14:45 rc=0): bloqueia 3, nada executado. Comando, argumento, --apply e dependencia declarada iguais nos crons de dinheiro. Conferido na fonte: (1) a espera por arquivo passa de 900 s por elo para prazo absoluto, como o CRON-TETO-DA-GRADE-0612-0020 mandou, e o aval de 14:40 nao nomeia isso;
   (2) bin/sombra.sh imprime `sombra: FALHOU` e sai 0, e bin/crons_duracao.py conta a corrida; (3) pipeline_placar.py::placar procura a dependencia pela chave errada, ja na main: cura na obra, sem tocar cron.
 - 14:46 colhido LIMPEZA-3-DISCO-1212-1318 construtor_c2c/r.rc (14:45 rc=0): entregue, 457 linhas em bin/retencao_disco.py e selo novo; RED-CERTO com 5 mutantes e o selo vizinho em red_c2.
+- 14:48 colhido PREVISTO-ZERADO-SEM-GUARDA recorte_c5/r.rc (14:47 rc=00): candidata verde e 4 mutantes mortos; espera a FOLHA c88 para remontar.
+- 14:48 PUXADA CRON-NAO-CABE-SOMBRA-87-MIN (placar) -> construtor Codex: so a consulta da dependencia em pipeline_placar.py, sem tocar cron nem duracao; o pouso segue parado no Ronald.
+- 14:51 colhido CRON-NAO-CABE-SOMBRA-87-MIN placar_c23/r.rc (14:48 rc=2): construtor recusado pela porta, porque a conferencia do aval da obra esta vermelha (confere.rc gravado pelo escritor). Brief e copia prontos; abre com a resposta do Ronald.
+- 14:51 colhido RETRATO-CAI-NO-LINK recorte_c3/r.rc (14:50 rc=00): 31 testes verdes, 7 mutantes mortos; verif_c3 no Codex, inteira_c3 rodando.
+- 14:51 colhido SAIDA-NOTURNA-NO-DIA-CERTO volta_c28/r.rc (14:51 rc=0): VOLTA_VERDE, 20010 testes; verif_c28 no Codex.
+- 14:54 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_a21/r.rc (14:53 rc=0): 3 curas em cartorio.py, testes antigos intocados; a21 = 2d5516ee0; recorte com 3 mutantes, volta e verificador encadeados.
+- 14:56 colhido PAR-PELO-TURNO recorte_p37/r.rc (14:55 rc=00): 910 testes, so o DSR do 12x36 com dois pares vermelho (2 casos, espera o Ronald); 5 mutantes mortos. volta_p37 no ar.
+- 14:56 colhido RETRATO-CAI-NO-LINK verif_c3/r.rc (14:55 rc=0): bloqueia 3, triagem: (1) o RED da lavra esta no log do recorte (KeyError 'chamados' por _lavrar, mut_0_red_base.log:1140); (2) next_para e da base e atende todo link, FILA; (3) o JSONB pode trocar a ordem dos parametros do link, destino igual, sem defeito. Os tres vao anexos ao opus final, depois da inteira_c3.
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
 |---|---|---|
@@ -8269,6 +8279,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 14:49:13 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:3861976548 (53 car., na trilha privada)
+
+**12/12 14:48:40 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:3861976548 (53 car., na trilha privada)
+
+**12/12 14:48:35 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:3861976548 (53 car., na trilha privada)
 
 **12/12 14:04:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5165d455c6 (166 car., na trilha privada)
 
