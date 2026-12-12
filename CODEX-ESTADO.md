@@ -1,7 +1,486 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 16:37** · publicado em **12/12/2026 16:37** (UTC-3)
+> Ultima resposta processada: **12/12/2026 16:40** · publicado em **12/12/2026 16:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 16:40 · sessao e9c285c01f58 · LIMPEZA-3-DISCO-1212-1318 · construtor · origem=Code
+
+RESUMO: bloqueia 2 | proximo: Code conferir os REDs e medir o seco real, opus verificar a janela de checkout | onde: bin/retencao_disco.py:829
+
+## r.md
+
+A c5 está nos dois arquivos autorizados. O relato de entrega está aqui porque a volta limita a escrita ao produtor e ao selo. Em pastas temporárias, **35 casos passaram**, os cinco grupos deram RED contra a c4 e **53 mutantes** passaram por `git apply --recount --check` e falharam na asserção indicada. A certificação fica com Code e opus. `bin/retencao_disco.py:854`, `bin/tests/test_retencao_copias.sh:26`, `bin/tests/test_retencao_copias.sh:427`.
+
+**Pendências para o apply real**
+
+1. O seco real, o piso conjunto de **10 cópias e 1,00 GiB** e o `df` do produtor real estão [nao verificado]. Os testes usaram exclusivamente repositórios temporários. `x_contrato_c4b.md`, item 5, `bin/tests/test_retencao_copias.sh:436`.
+2. A transação Git prende o SHA da branch durante a última leitura dos checkouts. Ainda existe uma janela entre essa leitura e o `commit` da transação para um checkout que não coopere com o protocolo. A exclusão contínua dos demais acessos no host também está [nao verificado]. `bin/retencao_disco.py:819`, `bin/retencao_disco.py:931`, `bin/retencao_disco.py:952`.
+
+**O que mudou em relação à c4.** O corte retirou a prova de vagas e suas fixtures, `%W` e a via das 72 h, o veto por ancestralidade, o digest, a igualdade com o remoto, o limite de 60 e a entrada de `wt` pelo timer. Com isso morreram os achados sobre o formato incompatível de vagas, a candidata jovem aceita pelo mutante da idade e a suposta prova de origem pelo bloco igual no remoto. O apply recebe explicitamente o lote e reconfere a elegibilidade de cada item. `bin/retencao_disco.py:732`, `bin/retencao_disco.py:854`, `bin/retencao_disco.py:1038`, `bin/retencao_disco.py:1157`.
+
+**Achados que sobreviveram ao corte.** A resolução do alias usa o caminho original antes da normalização lexical. A baixa da cópia usa `flock`, travas Git para HEAD, índice e refs, nova leitura da ordem e do uso vivo e releitura da ref de rescaldo. A trilha identifica cada baixa e permite retomar a branch com o mesmo lote. Se o Git expirar, o produtor confere o registro e o caminho antes de contar a baixa. A regra de `codex_ws` volta a consultar as worktrees e reavalia os hashes baixados. Os orçamentos de 120 e 300 s seguem no código. A duração máxima das operações de E/S no host está [nao verificado]. `bin/retencao_disco.py:649`, `bin/retencao_disco.py:790`, `bin/retencao_disco.py:806`, `bin/retencao_disco.py:838`, `bin/retencao_disco.py:943`, `bin/retencao_disco.py:1039`.
+
+**Decisões da implementação.** Usei a `main` local do checkout principal como fonte da ordem e as `wt-*` irmãs desse checkout como raiz de coleta. O lote carrega nome, bytes alocados, SHA, dispositivo e inode, e branch. A publicação é um comando separado porque o seco precisa terminar sem escrita. O produtor ficou com **1.215 linhas, 178 acima do alvo**, pelas guardas de uso, travas Git, reconciliação de timeout e retomada da branch. O selo ficou com **440 linhas, 64 acima do alvo**, pelos casos independentes dessas guardas e pelos cenários de falha parcial. `bin/retencao_disco.py:732`, `bin/retencao_disco.py:887`, `bin/retencao_disco.py:905`, `bin/retencao_disco.py:1157`, `bin/tests/test_retencao_copias.sh:200`, `bin/tests/test_retencao_copias.sh:349`.
+
+**Selo vizinho.** Em `test_disco_estado.sh`, vale manter o relógio injetado de `sec_F`, acrescentar `--aplicar --plano-wt` à prova de contenção da trava global e incluir uma linha `wt/remove` de dez colunas na fixture do leitor. O retorno de `resumo()` continua com produtor, ação, contagem e bytes. A execução do selo vizinho fica [nao verificado]. `bin/tests/test_disco_estado.sh:408`, `bin/tests/test_disco_estado.sh:443`, `bin/tests/test_disco_estado.sh:597`, `bin/retencao_disco.py:1121`.
+
+### Comandos
+
+Da raiz do produtor, com `lote` apontando para o arquivo escolhido pelo operador. A primeira linha captura o seco. A segunda publica o mesmo bloco pelo escritor do RELATO. A terceira é o apply explícito, condicionado à conferência do piso e das pendências acima. `bin/retencao_disco.py:750`, `bin/retencao_disco.py:1157`, `bin/relato.sh:226`.
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 -B bin/retencao_disco.py --seco-wt > "$lote"
+PYTHONDONTWRITEBYTECODE=1 python3 -B bin/retencao_disco.py --publicar-plano-wt "$lote"
+PYTHONDONTWRITEBYTECODE=1 python3 -B bin/retencao_disco.py --aplicar --plano-wt "$lote"
+```
+
+### RED (1) — Obra, ordem e Git
+
+**Fecho.** Cai `veto por obra ou registro` em `aberta`. `bin/tests/test_retencao_copias.sh:155`.
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -881,3 +881,3 @@
+             raise WtConserva('obra na ORDEM VIVA')
+-        if _obra_do_caminho(nome, celulas=ids) not in fechadas:
++        if False:
+             raise WtConserva('obra aberta, sem fecho provado ou vinculo ambiguo')
+```
+
+**Reversão.** Cai `reversao reabre`. `bin/tests/test_retencao_copias.sh:164`.
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -566,3 +566,4 @@
+     pousadas = {obra for obra, pouso in eventos.items() if pouso} [nao verificado]
+-    bloqueadas = reabertas | (eventos.keys() - pousadas)
++    bloqueadas = reabertas
++    pousadas = set(eventos)
+     regra_item = rc.H._linha_de_item_re()
+```
+
+**Topo.** Cai o veto em `topo`. `bin/tests/test_retencao_copias.sh:155`.
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -561,3 +561,3 @@
+     no_head = rc._linhas_obras(certificado)
+-    vivas = {rc.H._item_da_ordem_viva(backlog)[1]} | {obra for _, itens in rc.raias(backlog) for obra in itens}
++    vivas = {obra for _, itens in rc.raias(backlog) for obra in itens}
+     fechadas = {obra for obra, linha in linhas.items() if rc.H._item_fechado(linha) and linha == no_head.get(obra)}
+```
+
+**Raia.** Cai o veto em `raia`. `bin/tests/test_retencao_copias.sh:155`.
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -561,3 +561,3 @@
+     no_head = rc._linhas_obras(certificado)
+-    vivas = {rc.H._item_da_ordem_viva(backlog)[1]} | {obra for _, itens in rc.raias(backlog) for obra in itens}
++    vivas = {rc.H._item_da_ordem_viva(backlog)[1]}
+     fechadas = {obra for obra, linha in linhas.items() if rc.H._item_fechado(linha) and linha == no_head.get(obra)}
+```
+
+**Raias divergentes.** Cai `raia divergente`. `bin/tests/test_retencao_copias.sh:178`.
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -549,3 +549,3 @@
+     defeito = _wt_cmd(restante, cmd, entrada=backlog).stdout.strip()
+-    if defeito:
++    if False:
+         raise WtConserva(defeito)
+```
+
+**Fonte da ordem.** Cai `fonte da ordem` com a raiz em outra branch. `bin/tests/test_retencao_copias.sh:170`.
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -905,3 +905,3 @@
+         principal = Path(next(iter(registros)))
+-        if principal != raiz or registros[str(principal)].get('branch') != 'refs/heads/main':
++        if False:
+             raise WtConserva('ordem sem a main local na raiz do produtor')
+```
+
+**Raia tardia.** Cai `ordem reconferida sob flock`. `bin/tests/test_retencao_copias.sh:197`.
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -952,3 +952,2 @@
+                         _wt_sem_uso(p, ino, _wt_uso(restante, {str(fd)}), restante)
+-                        confere_obra(p, _wt_obras(raiz, restante))
+                         if not os.path.samestat(ino, p.lstat()):
+```
+
+**Raiz da cópia.** Cai o veto em `sub/wt-alvo`. `bin/tests/test_retencao_copias.sh:155`.
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -886,3 +886,3 @@
+         branch, sha = r.get('branch', ''), r.get('HEAD', '')
+-        if (p in (principal, raiz) or p.parent != raiz.parent or os.path.realpath(p) != str(p)
++        if (p in (principal, raiz) or os.path.realpath(p) != str(p)
+                 or branch == 'refs/heads/main' or p.name == 'wt-vigia-tmux-132928' or proibido(str(p))
+```
+
+**Corte do vigia.** Cai o veto em `vigia-tmux-132928`. `bin/tests/test_retencao_copias.sh:155`.
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -887,3 +887,3 @@
+         if (p in (principal, raiz) or p.parent != raiz.parent or os.path.realpath(p) != str(p)
+-                or branch == 'refs/heads/main' or p.name == 'wt-vigia-tmux-132928' or proibido(str(p))
++                or branch == 'refs/heads/main' or proibido(str(p))
+                 or not WT_NOME.fullmatch(p.name) or not re.fullmatch(r'[0-9a-f]{40,64}', sha)
+```
+
+**Componente protegido.** Cai o veto em `alvo-dump`. `bin/tests/test_retencao_copias.sh:155`.
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -887,3 +887,3 @@
+         if (p in (principal, raiz) or p.parent != raiz.parent or os.path.realpath(p) != str(p)
+-                or branch == 'refs/heads/main' or p.name == 'wt-vigia-tmux-132928' or proibido(str(p))
++                or branch == 'refs/heads/main' or p.name == 'wt-vigia-tmux-132928'
+                 or not WT_NOME.fullmatch(p.name) or not re.fullmatch(r'[0-9a-f]{40,64}', sha)
+```
+
+**Registro bloqueado.** Cai o veto em `alvo-lock`. `bin/tests/test_retencao_copias.sh:155`.
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -889,3 +889,3 @@
+                 or not WT_NOME.fullmatch(p.name) or not re.fullmatch(r'[0-9a-f]{40,64}', sha)
+-                or (branch and not branch.startswith('refs/heads/')) or 'locked' in r or 'prunable' in r
++                or (branch and not branch.startswith('refs/heads/')) or 'prunable' in r
+                 or not (branch or 'detached' in r) or p in contem_copia):
+```
+
+**Diretório Git trocado.** Cai o veto em `alvo-trocada`. `bin/tests/test_retencao_copias.sh:155`.
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -607,3 +607,3 @@
+     admin = Path(admin)
+-    if (topo != str(p) or repo != comum or ponta != sha or ref != branch or os.path.realpath(admin) != str(admin)
++    if False and (topo != str(p) or repo != comum or ponta != sha or ref != branch or os.path.realpath(admin) != str(admin)
+             or admin.parent != Path(comum) / 'worktrees' or not stat.S_ISREG((p / '.git').lstat().st_mode)
+```
+
+### RED (2) — Trava e uso vivo
+
+Todas as variantes abaixo derrubam `uso vivo e alcance`: a cópia vetada sai ou a vizinha sai quando a leitura inconclusiva exige conservar ambas. `bin/tests/test_retencao_copias.sh:248`.
+
+**`flock` ocupado.**
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -930,3 +930,2 @@
+                 pilha.callback(os.close, fd)
+-                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                 ino = os.fstat(fd)
+```
+
+**Diretório de trabalho do processo.**
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -680,3 +680,2 @@
+             cwd = os.readlink(proc / 'cwd').removesuffix(' (deleted)')
+-            marca(cwd, f'cwd do pid {proc.name}')
+             for fd in (proc / 'fd').iterdir():
+```
+
+**Alias com `symlink/../..`.**
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -652,3 +652,3 @@
+             _wt_prazo(restante)
+-            caminho = Path(os.path.realpath(cam))
++            caminho = Path(os.path.realpath(os.path.normpath(cam)))
+             for ancestral in (caminho, *caminho.parents):
+```
+
+**Descritor aberto por outro nome do inode.**
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -722,3 +722,3 @@
+         None)
+-    if not motivo and inodes:
++    if False:
+         ids = _wt_cmd(restante, ['find', str(p), '-xdev', '!', '-type', 'd',
+```
+
+**Arquivo mapeado.**
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -693,3 +693,3 @@
+                 marca(alvo, motivo)
+-            for mapa in _wt_le(restante, proc / 'maps').splitlines():
++            for mapa in ():
+                 _wt_prazo(restante)
+```
+
+**Montagem no namespace do processo.**
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -672,3 +672,3 @@
+             montagens = _wt_le(restante, proc / 'mountinfo')
+-            if montagens != tabela:
++            if False:
+                 outras = list(_wt_mountinfo(montagens))
+```
+
+**Montagem por alias no host.**
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -644,3 +644,3 @@
+     bases = [m for m in host if m[1] == '/']
+-    for dev, base, _ in host:
++    for dev, base, _ in ():
+         if base != '/':
+```
+
+**Montagem diretamente dentro da cópia.**
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -717,3 +717,3 @@
+     usos, inodes, montagens = foto
+-    if any(_wt_sub(m, str(p)) for m in montagens):
++    if False:
+         raise WtConserva('montagem efetiva dentro da copia')
+```
+
+**Origem da montagem desconhecida.**
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -627,3 +627,3 @@
+     if not locais:
+-        raise WtConserva(f'montagem sem origem conhecida no host: {dev} {raiz}')
++        return raiz
+     if len(locais) != 1 or locais[0][0] != '/':
+```
+
+**Leitura negada.**
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -711,3 +711,3 @@
+         except OSError as e:
+-            raise WtConserva(f'leitura inconclusiva do pid {proc.name}: {e}') from e
++            continue
+     return usos, inodes, [alvo for _, _, alvo in host]
+```
+
+**Uso iniciado após o rescaldo.**
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -951,3 +951,2 @@
+                             raise WtConserva('diretorio Git trocado sob flock')
+-                        _wt_sem_uso(p, ino, _wt_uso(restante, {str(fd)}), restante)
+                         confere_obra(p, _wt_obras(raiz, restante))
+```
+
+### RED (3) — Limpeza
+
+**Aceitar `??`.** Cai `residuo proibido` para o `.pyc` não rastreado. `bin/tests/test_retencao_copias.sh:264`.
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -598,3 +598,3 @@
+         pais = (p / item).parents
+-        if (linha[:3] != '!! ' or '__pycache__' not in item.parts or item.is_absolute() or '..' in item.parts
++        if (linha[:3] not in ('!! ', '?? ') or '__pycache__' not in item.parts or item.is_absolute() or '..' in item.parts
+                 or any(not stat.S_ISDIR(d.lstat().st_mode) for d in pais if d != p and p in d.parents)
+```
+
+**Aceitar `.pyc` fora de `__pycache__`.** Cai o veto em `wt-alvo-ignorado`. `bin/tests/test_retencao_copias.sh:264`.
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -598,3 +598,3 @@
+         pais = (p / item).parents
+-        if (linha[:3] != '!! ' or '__pycache__' not in item.parts or item.is_absolute() or '..' in item.parts
++        if (linha[:3] != '!! ' or item.is_absolute() or '..' in item.parts
+                 or any(not stat.S_ISDIR(d.lstat().st_mode) for d in pais if d != p and p in d.parents)
+```
+
+**Aceitar link com sufixo `.pyc`.** Cai o veto em `wt-alvo-link`. `bin/tests/test_retencao_copias.sh:264`.
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -587,3 +587,3 @@
+         return bool(filhos) and all(_wt_pyc(f, restante) for f in filhos)
+-    return stat.S_ISREG(modo) and p.suffix == '.pyc'
++    return p.suffix == '.pyc'
+ 
+```
+
+**Ocultar alteração rastreada.** Cai o veto em `wt-alvo-rastreado`. `bin/tests/test_retencao_copias.sh:264`.
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -594,2 +594,3 @@
+                  '--ignore-submodules=none').stdout
++    status = ''.join(linha + '\0' for linha in status.split('\0') if not linha.startswith(' M '))
+     for linha in filter(None, status.split('\0')):
+```
+
+### RED (4) — Rescaldo, HEAD e branch
+
+**Suprimir a gravação da ref.** Cai a baixa esperada da cópia com HEAD fora da `main`. `bin/tests/test_retencao_copias.sh:299`.
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -772,3 +772,2 @@
+         raise WtConserva('ref de rescaldo ja aponta para outro HEAD')
+-    git('update-ref', '--no-deref', ref, sha, anterior or '0' * len(sha))
+     return ref
+```
+
+**Sobrescrever ref conflitante.** Cai a conservação da cópia em `conflito`. `bin/tests/test_retencao_copias.sh:299`.
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -769,4 +769,3 @@
+     anterior = cmd()
+-    if ((anterior and anterior != sha)
+-            or git('symbolic-ref', '-q', ref, aceitos=(0, 1)).returncode != 1):
++    if git('symbolic-ref', '-q', ref, aceitos=(0, 1)).returncode != 1:
+         raise WtConserva('ref de rescaldo ja aponta para outro HEAD')
+```
+
+**Omitir releitura da ref.** Cai `ref relida antes do remove`. `bin/tests/test_retencao_copias.sh:280`.
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -955,3 +955,2 @@
+                             raise WtConserva('diretorio da copia mudou sob flock')
+-                        _wt_confere_ref(git, rescaldo, sha)
+                         teto |= _wt_remove(git, p, restante)
+```
+
+**Omitir as duas reconferências do HEAD.** Cai a conservação da cópia em `head`. `bin/tests/test_retencao_copias.sh:299`.
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -607,3 +607,3 @@
+     admin = Path(admin)
+-    if (topo != str(p) or repo != comum or ponta != sha or ref != branch or os.path.realpath(admin) != str(admin)
++    if (topo != str(p) or repo != comum or ref != branch or os.path.realpath(admin) != str(admin)
+             or admin.parent != Path(comum) / 'worktrees' or not stat.S_ISREG((p / '.git').lstat().st_mode)
+@@ -947,3 +947,3 @@
+                         contem_copia = {pai for cam in atuais for pai in Path(cam).parents}
+-                        if atuais.get(nome) != r:
++                        if False:
+                             raise WtConserva('registro ou HEAD da copia mudou sob flock')
+```
+
+**Soltar o HEAD antes do `remove`.** A asserção que exige falha de `update-ref --no-deref HEAD` cai. `bin/tests/test_retencao_copias.sh:283`.
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -792,3 +792,3 @@
+     with ExitStack() as pilha:
+-        refs = [admin / 'HEAD', admin / 'index', Path(comum) / rescaldo]
++        refs = [admin / 'index', Path(comum) / rescaldo]
+         if branch:
+```
+
+**Soltar o índice antes do `remove`.** A asserção que exige falha de `git add` cai. `bin/tests/test_retencao_copias.sh:284`.
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -792,3 +792,3 @@
+     with ExitStack() as pilha:
+-        refs = [admin / 'HEAD', admin / 'index', Path(comum) / rescaldo]
++        refs = [admin / 'HEAD', Path(comum) / rescaldo]
+         if branch:
+```
+
+**Forçar o `remove`.** Cai `remove sem force`. `bin/tests/test_retencao_copias.sh:281`.
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -807,3 +807,3 @@
+     try:
+-        git('worktree', 'remove', '--', str(p), reserva=2)
++        git('worktree', 'remove', '--force', '--', str(p), reserva=2)
+     except WtConserva as e:
+```
+
+**Apagar branch sem o SHA esperado.** Cai a conservação da branch reapontada. `bin/tests/test_retencao_copias.sh:301`.
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -825,3 +825,3 @@
+         try:
+-            proc.stdin.write(f'start\noption no-deref\ndelete {branch} {sha}\nprepare\n')
++            proc.stdin.write(f'start\noption no-deref\ndelete {branch}\nprepare\n')
+             if [proc.stdout.readline().strip() for _ in range(2)] != ['start: ok', 'prepare: ok']:
+```
+
+**Apagar branch em outro checkout.** Cai a conservação da branch compartilhada. `bin/tests/test_retencao_copias.sh:301`.
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -828,3 +828,3 @@
+                 raise WtConserva(f'branch sem preparo: {proc.stderr.read().strip()}')
+-            if any(r.get('branch') == branch for r in _wt_registros(git).values()):
++            if False:
+                 raise WtConserva('branch em outro checkout')
+```
+
+### RED (5) — Lote, trilha e tetos
+
+**Publicar durante o seco.** Cai `seco sem escrita`. `bin/
+
+[truncado em 20000 de 26895 caracteres]
 
 ## 12/12 16:37 · sessao e4b56b4cf3a7 · MAPA-LIGADO-1212-1306 · censo · origem=Code
 
@@ -1492,46 +1971,4 @@ O selo saiu **1 na base** e **0 com a cura**, usando crontab e Docker falsos. Os
 
 Certificação do Code e verificação do Opus pendentes. [app/r.md:32](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-160022/app/r.md:32)
 
-## 12/12 16:05 · sessao 8f51c6adf8d8 · LIMPEZA-3-DISCO-1212-1318 · verificador · origem=Code
-
-RESUMO: bloqueia 8 | proximo: corrigir a prova de vagas e uso vivo, fechar os selos e repetir o seco com lista e tamanhos | onde: bin/retencao_disco.py:551
-
-Conferi os arquivos da cópia e os resultados anexados. O blob de `bin/retencao_disco.py` coincide com o do diff da c4. A identidade do commit `a93fe57325d7c7440cb178d05e7da3d7967ffe48`, a base `f6b306adc` e a atribuição de cada mudança à c3 ou à c4 ficam [nao verificado]. `x_diff.patch:2`, `x_delta_c2_c4.patch:2`.
-
-## BLOQUEIO · os sete pontos do laudo
-
-| # | Estado na c4 | Cura, caso do selo e pendência |
-|---|---|---|
-| 1 | **Parcial** | `limpeza` deixa passar `.pyc` regular em `__pycache__` e barra `dump.sql`, `.pytest_cache`, `.pyo` e outros resíduos. `ponta` troca o HEAD durante a gravação da ref e a segunda conferência barra a baixa. Ainda há uma janela **depois** do último `rev-parse`. Uma worktree destacada pode trocar para outro commit limpo nessa janela e chegar ao `remove` com a ref de rescaldo apontando para o SHA anterior. `bin/retencao_disco.py:585`, `:595`, `:869`, `:874`, `bin/tests/test_retencao_copias.sh:159`, `:320`. |
-| 2 | **Parcial** | `raias` faz duas cópias ficarem quando o BACKLOG da árvore diverge do HEAD. `vagas` barra trilha ausente, par incompleto, última abertura ainda em curso, rc não zero, `LEASE_PERDIDA` e `INVENTARIO`, com uma vizinha elegível. O positivo usa um formato que o escritor real da trilha nunca emite. A incompatibilidade bloqueia a família Codex por essa via. `bin/retencao_disco.py:538`, `:551`, `:819`, `bin/rc_sem_colher.py:828`, `bin/codex_pergunta.sh:515`, `:749`, `bin/tests/test_retencao_copias.sh:174`, `:184`. |
-| 3 | **Parcial** | `argv`, `argv_sem_uso` e `inode` cobrem normalização simples, ausência de uso e alias por symlink. `montagem`, `origem` e `montagem_direta` cobrem veto global por alias ou origem desconhecida e veto por cópia em montagem direta. A normalização lexical ocorre antes da resolução de symlinks e pode apagar a evidência de um processo já vivo. O contraexemplo está abaixo. `bin/retencao_disco.py:623`, `:642`, `:692`, `:852`, `bin/tests/test_retencao_copias.sh:204`, `:215`, `:394`. |
-| 4 | **Parcial** | `duplicado` e `formato` recusam o bloco inteiro. `mascara` passa o plano pelo raspador real com tamanho em MiB. O selo também exige concordância entre fonte e remoto. A porta ainda aceita um bloco montado manualmente dos dois lados, com prova e ID recalculados. Ela verifica conteúdo e publicação, sem provar que a CLI gerou o seco. O contrato não fixa expiração, portanto a idade do plano, por si só, fica fora do bloqueio. `bin/retencao_disco.py:704`, `:729`, `:863`, `bin/tests/test_retencao_copias.sh:134`, `:232`, `:270`, `x_contrato_c2.md:11`. |
-| 5 | **Fechado para a trilha do laudo** | `parcial` prova uma baixa em `resumo()` e dois valores distintos de `df`. `escrita` prova que uma falha no TSV depois da remoção sobe sem emitir `FICA` para aquela cópia. Há um **novo bloqueio na retomada**. A branch é tratada depois da escrita e a próxima passada enumera apenas worktrees existentes. Uma branch que sobrou após falha ou teto fica sem retry nesse fluxo. `bin/retencao_disco.py:795`, `:874`, `:878`, `:883`, `:1010`, `:1032`, `bin/tests/test_retencao_copias.sh:283`, `:310`. |
-| 6 | **Parcial** | `teto` pega saldo zerado antes de `wt`. `teto_subprocesso` pega o `stat` lento sob o saldo do produtor. Saiu a associação legada de datas entre projeção e vaga. Ainda há leituras inteiras e escrita atômica com checagem antes da operação, sem interrupção durante a operação. A reserva de 2,2 s cobre uma estimativa da publicação. `bin/retencao_disco.py:514`, `:529`, `:560`, `:712`, `:775`, `:946`, `app/core/esteira_vigia.py:850`, `:919`, `bin/tests/test_retencao_copias.sh:334`, `:345`. |
-| 7 | **Parcial** | `rescaldo` cobra a ref **antes** do `remove`. `limite` cobra 60 linhas ao oferecer 61 candidatas. O RED anexo registra 19 mutantes com `rc=1`, mas não traz os patches nem as asserções que falharam. A prova individual dessas mortes fica [nao verificado]. Os vizinhos da c4 passaram no anexo, inclusive `finally_reg` no selo antigo. Esse selo foi editado fora dos dois arquivos autorizados pelo contrato da c3. `bin/tests/test_retencao_copias.sh:288`, `:307`, `:387`, `bin/tests/test_disco_estado.sh:731`, `x_red_c3.txt:1`, `x_vizinhos_c4.txt:1`, `x_contrato_c3.txt:21`. |
-
-**Contraexemplo novo do delta.** Considere `/home/ronald/wt-alvo`, registrada, antiga, limpa, fora da ORDEM VIVA e com HEAD na `main`. Ela contém o symlink rastreado `atalho -> app/a/b`. Um processo já vivo de outro UID usa `--dir=/home/ronald/wt-alvo/atalho/../..`, que resolve para `/home/ronald/wt-alvo/app`. A c2 via o prefixo literal da cópia no argv. A c4 faz `normpath` primeiro e obtém `/home/ronald`. Com isso, o `realpath` e a comparação por inode já perderam a cópia. Com os outros vetos satisfeitos e o item publicado, essa worktree chega ao `git worktree remove`. O exemplo é derivado do código. Sua execução fica [nao verificado]. `x_delta_c2_c4.patch`, `bin/retencao_disco.py:642`, `:677`, `:692`, `:852`, `:866`.
-
-**Oitavo bloqueio, entrega no disco real.** O seco anexado terminou com `TypeError` porque `passada()` não aceita `plano=`. A sonda ainda passava `saida=lambda s:None`, que descartaria a lista por item se a chamada chegasse ao produtor. Nenhuma lista de elegíveis, soma por família, aplicação ou comparação de `df` foi demonstrada. Isso deixa pendente o critério de pronto do aval. `x_seco_c4.txt:1–6`, `bin/retencao_disco.py:937`, `:882`, `x_aval_1318.txt:1`.
-
-## Efeito e correção
-
-- **`~/wt-codex-*`.** Se a trilha tem somente o formato do escritor da árvore, nenhuma passa pelo veto de vagas. `bin/codex_pergunta.sh` grava cinco campos separados por TAB: **hora, obra, PID do wrapper, número da vaga e evento `abriu` ou `fechou`**. O leitor de `wt` exige `abriu` com um sexto campo, o caminho absoluto canônico da cópia, e um `fim` pareado por `(obra, PID, vaga)`, com `0` e `OK`. Uma abertura de cinco campos limpa o mapa de últimas aberturas. O caminho existe na projeção JSON, que também recebe `rc` e `motivo` quando fecha. O `fim` com rc e motivo fica em `chamadas.log`. Presença de linhas estendidas no disco real [nao verificado]. `bin/codex_pergunta.sh:408`, `:423`, `:437`, `:515`, `:749`, `:813`, `bin/retencao_disco.py:551`, `:578`, `:819`.
-- **Outras famílias `wt-*`.** Pulam o veto de vagas e podem passar em código se satisfizerem registro, caminho, ORDEM VIVA, idade, trava, uso, limpeza e ancestralidade. A vizinha dos selos demonstra isso em fixture. Nomes, quantidade e tamanho das elegíveis reais [nao verificado]. O censo da c2 agrupava 540 de 731 como sujas ou fora da `main`, sem separar os motivos. O seco falho deixa a distribuição de vetos da c4 [nao verificado]. `bin/retencao_disco.py:795`, `:819`, `:832`, `:844`, `bin/tests/test_retencao_copias.sh:199`, `:361`, `x_contrato_c2.md:5`, `x_seco_c4.txt:1`.
-- **De onde vêm os vetos.** ORDEM VIVA e processo vivo são proibições expressas do aval. Registro, HEAD na `main`, limpeza, criação há mais de 72 horas, caminhos protegidos e plano publicado são condições da fatia c2. A última vaga normal, o cache restrito a `.pyc` e o veto global por origem de montagem desconhecida ou por alias vêm da c3. Um erro de leitura de `mountinfo` também encerra a prova global na c4. A frequência desse erro no host fica [nao verificado]. `x_aval_1318.txt:1`, `x_contrato_c2.md:7–13`, `x_contrato_c3.txt:4–8`, `bin/retencao_disco.py:667`, `:838`.
-- **Onde corrigir.** Alinhar o escritor em `bin/codex_pergunta.sh` e os dois leitores, `bin/retencao_disco.py` e `bin/codex_vagas_estado.py`, para que a identidade da cópia e o resultado final sejam produzidos e consumidos pelo mesmo protocolo. O leitor do ESTADO hoje rejeita linhas com mais de cinco campos. Preservar o veto para legado sem vínculo demonstrável e provar o fluxo com saída do escritor real. Em `_wt_uso`, resolver o caminho original antes de eliminar `..`, comparar caminho e inode e conservar quando a resolução for inconclusiva. Depois, corrigir a sonda para capturar a saída por item, fazer o seco e conferir o bloco no remoto antes do apply com `df` antes e depois. `bin/codex_pergunta.sh:749`, `:800`, `bin/codex_vagas_estado.py:30`, `bin/retencao_disco.py:551`, `:642`, `:729`, `:1060`, `bin/relato.sh:226`, `:262`, `x_seco_c4.txt:4`, `x_aval_1318.txt:1`.
-
-## Falhas, retomada e timer
-
-- **Falha entre baixas.** No caso selado, a primeira cópia sai e deixa a ref e `epoch<TAB>wt<TAB>remove<TAB>1<TAB>bytes` no TSV. A segunda fica com a ref já criada. A exceção sobe e o `finally` grava os dois `df` se a medição e a escrita concluírem. Se falhar a escrita da primeira baixa, a cópia já saiu, a ref fica e a linha dessa baixa pode faltar. A próxima passada elegível relê o plano e enumera as cópias que restaram. Ela pode tentar a segunda novamente e reutilizar a ref do mesmo dia se o SHA conferir. Uma branch órfã da primeira baixa não entra nessa enumeração. `bin/retencao_disco.py:755`, `:795`, `:869`, `:878`, `:903`, `:1010`, `:1083`, `bin/tests/test_retencao_copias.sh:283`.
-- **Teto e travas.** Saldo esgotado gera `adiada pelo teto`. No apply, baixas já registradas ficam, e uma conclusão `remove-teto` ganha uma linha de zero no agregado para evitar dupla contagem. Uma ref já escrita pode ficar sem baixa. Se o timeout atingir o Git durante a remoção, o estado intermediário do disco fica [nao verificado]. Trava global ocupada dá rc 75 antes da passada, sem TSV novo. Trava de uma cópia ocupada conserva aquela cópia e deixa as vizinhas seguirem. Trava do RELATO ocupada termina a publicação com erro, sem trocar o bloco. As novas tentativas dependem da próxima passada elegível e do estado das travas naquele momento. `bin/retencao_disco.py:507`, `:514`, `:832`, `:869`, `:1010`, `:1042`, `app/core/esteira_vigia.py:850`, `bin/tests/test_disco_estado.sh:443`.
-- **Produtores antigos e timer.** Na passada comum, a ordem segue `codex_ws → tmp_code → codex_ses → logs_suite → cache Docker → medidos → wt`. Os antigos mantêm 120 s por produtor onde já se aplicavam e saldo global de 300 s. O prune continua com o saldo global e `until=168h`. `wt` recebe o menor saldo entre 120 s e o que sobrou da passada. O timer continua de cinco em cinco minutos, com apply antes da publicação. O `--carimbo` continua de uma hora e vale mesmo se a passada gravar só os produtores antigos e `df`. Um plano empurrado depois pode esperar o restante da hora. `--publicar-plano-wt` é a entrada nova que ignora o carimbo e roda apenas `wt`. Com `--quieto`, os vetos de `wt` agora vão para stderr. `bin/retencao_disco.py:73`, `:946`, `:960`, `:994`, `:1057`, `bin/hasner-relato.timer:6`, `bin/hasner-relato.service:15`, `bin/relato.sh:48`, `:262`.
-
-## FILA · comportamento herdado
-
-- `codex_ws` fotografa as worktrees **antes** de `wt`. Uma cópia presa só por essa fotografia pode entrar na passada seguinte, se passar na regra antiga. A cauda herdada ainda mede volumes com timeout próprio de 60 s e executa `df` com timeout próprio de 30 s. `bin/retencao_disco.py:213`, `:911`, `:954`, `:1006`, `bin/disco_estado.py:82`.
-- A fatia deixou para depois cópias soltas, sujas, fora da `main` e as elegíveis pela via das 72 horas **sem atividade**, além de patches de rescaldo. Sessões e `/tmp/claude-1001` seguem em medição. A conferência dos quatro leitores exigida pelo aval fica [nao verificado]. Os dois leitores Python localizados filtram `.jsonl`, o que precisa ser tratado antes de comprimir as sessões. Docker segue podando cache e contando volumes órfãos. Lista, tamanho e baixa por volume continuam pendentes no aval integral. `x_contrato_c2.md:5`, `x_aval_1318.txt:1`, `bin/retencao_disco.py:336`, `:595`, `:795`, `:911`, `:994`, `bin/gerar_codex_estado.py:80`, `bin/codex_limite_estado.py:101`.
-
-**Mutante que sobrevive por inspeção.** Retirar `or agora - nasceu <= 3 * D` conserva a guarda para data desconhecida e aceita uma worktree jovem. As fixtures de `wt` põem o relógio quatro dias à frente e o selo não exercita uma candidata jovem nem a fronteira de 72 horas. Outro sobrevivente é retirar o `flock` por cópia. O teste de contenção existente segura a trava **global**. A execução desses mutantes fica [nao verificado]. `bin/retencao_disco.py:815`, `:834`, `bin/tests/test_retencao_copias.sh:66`, `:109`, `:394`, `bin/tests/test_disco_estado.sh:443`.
-
-_2462 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2463 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
