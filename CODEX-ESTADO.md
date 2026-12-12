@@ -1,7 +1,136 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 06:18** · publicado em **12/12/2026 06:17** (UTC-3)
+> Ultima resposta processada: **12/12/2026 06:23** · publicado em **12/12/2026 06:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 06:23 · sessao a1733b4ccda1 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: achado 6 | proximo: devolver as divergencias ao chat antes da proxima volta da PAR | onde: x_avais.txt:3
+
+A conferência encontrou **seis pontos abertos**: cinco da conferência anterior e uma referência ao corte 529 que não diz o que o aval atribui a ele. O novo aval manda devolver divergências ao chat sem executar e parar apenas a obra afetada. [x_avais.txt:7]
+
+A cópia foi examinada somente por leitura. Ela não contém metadados Git; portanto, sua identidade com o hash informado está **[nao verificado]**. Os resultados da c36 abaixo são os registrados no laudo fornecido, não uma execução desta conferência. [x_logs_PAR-PELO-TURNO_verif_c36_r.md:23]
+
+## Divergências
+
+1. **DIVERGENCIA — universo do mensal e do TXT; achado anterior 3 segue aberto.** O novo aval diz que “dia sem julgamento nunca tira o colab do mensal nem do TXT”, mas também que “a porta do export barra com a lista”; a PAR recebe essa regra “sem citar linha”. [x_avais.txt:2] [x_avais.txt:3] O código atual classifica como `fora` casos de `cadastro_zero` e `furo_espelho`. [app/folha/export.py:1062] [app/folha/export.py:1075] [app/folha/export.py:1084] O aval corrige a referência anterior a `views.py:182`, mas não delimita como a regra se combina com esses vereditos já existentes nem o significado de permanecer “no TXT” quando a porta barra a emissão. [x_avais.txt:3] [app/folha/views.py:183]
+
+2. **DIVERGENCIA — publicação sem veredito e pendência; achado anterior 5 segue aberto.** A PAR conserva “pendencia no partido e publicacao sem veredito”, sem identificar o veredito ou a pendência em cada caso. [x_avais.txt:3] A L-097 distingue a decisão de HE e a exceção de feriado trabalhado com escala certa; o laudo registra 180 min de HE100 em feriado e, sem cadastro, 240 min sem pendência contra 300 min pendentes. [x_leis_vivo.md:117] [x_logs_PAR-PELO-TURNO_verif_c36_r.md:13] O texto ainda deixa ao construtor a decisão sobre quais desses fatos podem ser publicados. [nao verificado]
+
+3. **DIVERGENCIA — R3 publica dia fora do juiz; achado anterior 7 segue aberto.** O aval mantém os quatro invariantes do 2130 e conserva para a PAR o “dia do par”. [x_avais.txt:1] [x_avais.txt:3] A conferência anterior registra o invariante “nenhum juiz novo” e o requisito de dia julgado; na sonda, o R3 formou `13–17` e publicou o dia para a dupla, enquanto o juiz havia publicado dois turnos abertos. [x_confere_noite_r.md:35] [x_logs_PAR-PELO-TURNO_verif_c36_r.md:5] A L-115 dá papel de saída posicional à última batida após pausa fechada, mas o novo aval não esclarece essa publicação de **dia** pelo R3. [x_leis_vivo.md:155] [x_avais.txt:3] [nao verificado]
+
+4. **DIVERGENCIA — fallback civil na PAR; achado anterior 8 segue aberto.** O 2130 veda data civil como fallback, conforme registrado na conferência anterior. [x_confere_noite_r.md:37] A cópia usa `localizar(e).date()` quando falta a chave no mapa; o laudo registra que isso eliminou um par sem mapa antes da anomalia de dia pendente. [app/ponto/motor_calculo_v2.py:730] [app/ponto/motor_calculo_v2.py:733] [x_logs_PAR-PELO-TURNO_verif_c36_r.md:6] O novo texto diz “sem data civil (sem mapa = ‘nao sei’)” no item **TOLERANCIA 04**, sem dizer se a cura do filtro herdado integra a PAR. [x_avais.txt:4]
+
+5. **DIVERGENCIA — herança geral e fronteira de 6 horas; achado anterior 9 segue aberto.** O corte RAMO2 determina, **no feriado**, herança para intervalo **menor que 6 h**. [x_cortes_obra.txt:658] A cópia admite `_gap_h <= 6` e pode reatribuir o dia sob guardas próprias; a sonda registra um segundo par julgado em D+1, mas contabilizado em D nas três cópias. [app/ponto/motor_calculo_v2.py:2663] [app/ponto/motor_calculo_v2.py:2667] [app/ponto/motor_calculo_v2.py:2690] [x_logs_PAR-PELO-TURNO_verif_c36_r.md:6] O novo aval mantém os invariantes, mas não delimita a herança geral nem a fronteira exata. [x_avais.txt:1]
+
+6. **DIVERGENCIA — referência ao corte 529.** O aval diz: “DIFF sombra: diferenca explicada por lei escrita segue com a lista, diferenca sem lei = PAREI (corte 529)”. [x_avais.txt:4] O corte indicado na cópia, `RESPOSTAS-COERENCIA-1.4`, trata de `aplicar_tolerancia` e diz “DIFF na sombra comp 11; diferenca > 0 = PAREI com numero”. [app/docs/CORTES.md:529] A distinção entre diferença explicada e não explicada não consta nesse texto citado; a existência de outro corte que a estabeleça está **[nao verificado]**.
+
+## Demais achados anteriores
+
+- **1 — RESOLVIDO pelo aval.** O trecho “30/60 sao os valores da CCT, nao filtro” e “devido = o cadastrado do dia pelo leitor existente (overrides inclusive)” elimina a restrição ambígua para cadastros de outras durações. [x_avais.txt:2] O leitor existente documenta inclusive duração cadastrada de 90 minutos e consulta as pausas do dia. [app/ponto/juiz_batida.py:136] [app/ponto/juiz_batida.py:141] [app/ponto/juiz_batida.py:153]
+
+- **2 — RESOLVIDO pelo aval.** O trecho “dia com E/S batidas e furo SO de intervalo e pagavel (L-033) e nao barra” explicita a exceção que faltava. [x_avais.txt:2] A L-033 diz que esse dia é pagável e que a pergunta segue aberta sem bloquear. [x_leis_vivo.md:83]
+
+- **4 — RESOLVIDO quanto à ordem dada; execução [nao verificado].** O aval manda voltar à base “tudo de intervalo”, nomeia os deltas 720→660, 360→60 e 40→0, e retira os casos de intervalo dos testes da PAR. [x_avais.txt:3] O laudo também aponta outros efeitos e testes de intervalo na c36; a devolução efetiva à base ainda não foi demonstrada. [x_logs_PAR-PELO-TURNO_verif_c36_r.md:8] [x_logs_PAR-PELO-TURNO_verif_c36_r.md:21] [nao verificado]
+
+- **6 — RESOLVIDO quanto à redação anterior.** O novo aval substitui integralmente o 0015 e não repete o “merge integrado” antes do DIFF; preserva os invariantes do 2130 e ordena verificador, DIFF sombra e Opus final. [x_avais.txt:1] [x_avais.txt:7] A execução dessa sequência está **[nao verificado]**.
+
+- **10 — RESOLVIDO pela hierarquia declarada.** O aval restringe a flag ao intervalo não batido e diz que o complemento L-031 vence a expressão “so pela flag” do 2130. [x_avais.txt:4] A L-031 complemento determina indenização da pausa batida a menor independentemente da flag; a L-031 SDF determina zero para escala reconhecida por cadastro. [x_leis_vivo.md:80] [x_leis_vivo.md:81]
+
+## Conferência dos demais itens comuns e referências
+
+- **CONFERE — hierarquia e intervalo.** O aval declara `LEIS.md vivo > dossie/BACKLOG` e corte mais novo acima do mais velho. [x_avais.txt:1] O complemento L-031 diz que o devido é o cadastrado e que o suprimido é devido menos batido, sem tolerância; portanto, o trecho do dossiê que previa zero cede pela hierarquia declarada. [x_leis_vivo.md:80] A leitura da flag está adiada até cadastro com trilha, e a L-032 manda descontar o intervalo cadastrado. [x_leis_vivo.md:79] [x_leis_vivo.md:82] A referência específica `LEIS.md:195` para esse adiamento está **[nao verificado]**; o próprio texto da L-031 na linha 79 contém a emenda. [x_leis_vivo.md:79]
+
+- **CONFERE — SDF e pergunta de intervalo.** A L-031 SDF exige reconhecimento por cadastro com nome e leitor, nunca por nome de texto; o aval reserva o uso do nome à lista de homologação. [x_leis_vivo.md:81] [x_avais.txt:2] A L-033 mantém aberta a pergunta no caso protegido. [x_leis_vivo.md:83] O cadastro SDF vigente e o resultado da lista de homologação estão **[nao verificado]**.
+
+- **CONFERE — separador, juiz e escritor como limites declarados.** O V6 conserva o separador por classe, mantém 26 h e proíbe porta nova; a L-020 protege o DNA da célula, e a L-007 exige um escritor por estado. [app/docs/PROMPTS.md:2852] [x_leis_vivo.md:71] [x_leis_vivo.md:58] A conformidade da próxima implementação com esses limites está **[nao verificado]**.
+
+- **CONFERE — guarda e caminho de exportada fora dela, pela precedência do corte mais novo.** A guarda da cópia contém 09/2026, e o comando possui `--motivo-exportada`. [app/ponto/services/fechamento.py:39] [app/ponto/management/commands/recalcular_fechamento.py:87] O verbete L-113 × DINHEIRO 2 descreve DIFF prévio e substituição de TXT para exportada fora da guarda; o corte posterior ESPELHO-ONLINE dispensa impacto prévio como portão e manda lista ao DP sem TXT de reposição. [x_leis_vivo.md:158] [app/docs/CORTES.md:663] O próprio aval adota esse corte mais novo para esse caminho. [x_avais.txt:5]
+
+- **CONFERE — Oráculo como instrumento e pronto.** A L-105 exige pouso próprio de instrumento depois do produto; o aval preserva essa separação. [x_leis_vivo.md:133] [x_avais.txt:6] A sequência “verificador sem bloqueio → DIFF sombra comp 11 por empresa → Opus final” está expressa no aval; o V6 continua exigindo os 29 casos, negativos e antes × depois na sombra. [x_avais.txt:7] [app/docs/PROMPTS.md:2852] O cumprimento desses portões está **[nao verificado]**. [nao verificado]
+
+O caso literal `S01:00/E01:02 → 60`, a regra de cada pausa julgada isoladamente e a integralidade dos invariantes do 2130, além dos trechos reproduzidos na conferência anterior, estão **[nao verificado]**. [x_avais.txt:1] [x_avais.txt:2] [x_confere_noite_r.md:21]
+
+## 12/12 06:21 · sessao c739028e8e92 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: achado 7 | proximo: devolver ao chat os 7 achados antes da próxima volta da PAR | onde: x_avais.txt:3
+
+Conferi o `CONFERE-RESPOSTAS-1112-0105` para a PAR-PELO-TURNO e os itens comuns. Dos dez achados anteriores, cinco foram resolvidos pelo texto e cinco seguem abertos. Há duas divergências adicionais de referência. A conferência usa `x_leis_vivo.md` como o LEIS vivo indicado no pedido. Na cópia, `app/docs/LEIS.md:79–82` ainda traz a sequência anterior, sem as duas entradas novas da L-031. A entrega segue nesta resposta, sem gravar `r.md`. Identidade Git do hash, conteúdo integral do 2130 e execução da próxima volta [nao verificado]. [x_avais.txt:1–7] [x_confere_noite_r.md:1] [x_leis_vivo.md:79–83] [app/docs/LEIS.md:79–82]
+
+## DIVERGENCIA
+
+1. **Regra (d) — o alcance de “dia sem julgamento” segue aberto, achado anterior 3.** O aval manda preservar o colaborador no mensal e no universo do TXT e barrar o lote com a lista. A referência anterior a `views.py:182` saiu. O mensal da cópia já inclui o colaborador apesar de disputa, mas o TXT ainda distingue a porta do lote da classificação individual, que pode pôr o colaborador `fora` por `cadastro_zero` ou `furo_espelho`. O retentor também distingue ausência de célula ou veredito de ausência de vínculo e das isenções. A L-103 dá zero declarado ao caso específico de dia sem turno pareado. Falta delimitar se “dia sem julgamento” é só o par sem dia no mapa da PAR ou também a ausência de decisão da célula e quais desses casos passam da exclusão individual ao bloqueio do lote. [x_avais.txt:2–3] [app/ponto/services/fechamento.py:785–788] [app/folha/views.py:133–140] [app/folha/views.py:181–188] [app/folha/views.py:226–237] [app/folha/export.py:1062–1089] [app/folha/export.py:1302–1309] [app/folha/export.py:1419–1435] [app/docs/LEIS.md:129]
+
+2. **PAR — “publicação sem veredito” segue ambígua, achado anterior 5.** O aval mantém literalmente “pendencia no partido e publicacao sem veredito”. O 2130(b), conforme o trecho transcrito, exige “não sei” sem dia julgado. A L-097 trata separadamente a decisão de HE, a retenção por HE pendente e o feriado que paga direto pelo ciclo. A c36 publicou 180 min de HE100 no feriado e registrou 240 min sem pendência e 300 min com pendência no caso sem cadastro. A ressalva da L-033 resolve o furo só de intervalo. Continua sem indicação qual veredito pode faltar para cada publicação da PAR. [x_avais.txt:2–3] [x_confere_noite_r.md:7] [app/docs/LEIS.md:81] [app/docs/LEIS.md:115] [x_logs_PAR-PELO-TURNO_verif_c36_r.md:13]
+
+3. **2130(a)/(b) — publicação de dia pelo R3 segue aberta, achado anterior 7.** “Nenhum juiz novo” e “sem dia julgado = não sei” continuam valendo. Na sonda `08E 12S 13E 17E`, o juiz publicou `08–12`, `13–aberto` e `17–aberto`, e a c36 acrescentou `(13h,17h): D` ao mapa de pares julgados. Na cópia disponível, o R3 já credita o trecho no período aberto. A L-115 decide o papel posicional da saída depois da pausa fechada. O aval mantém “dia do par” e “publicação sem veredito” sem esclarecer a publicação adicional do dia pelo R3 que o laudo apontou. [x_avais.txt:1–3] [x_confere_noite_r.md:7] [x_logs_PAR-PELO-TURNO_verif_c36_r.md:5] [app/docs/LEIS.md:153] [app/ponto/motor_calculo_v2.py:2811–2824] [app/ponto/motor_calculo_v2.py:2835–2858]
+
+4. **2130(b) — data civil ainda elimina par sem mapa, achado anterior 8.** O 2130 veda o recurso à data civil, e o item 04 repete “sem data civil (sem mapa = ‘nao sei’)”. O filtro da ata na cópia ainda usa `localizar(e).date()` quando falta a chave no mapa. Na c36, a ata de 08h–17h eliminou o par 06h–06h30 antes que ele pudesse aparecer como pendente. O texto confirma a regra, mas a eliminação pelo filtro segue aberta na evidência disponível. [x_avais.txt:1] [x_avais.txt:4] [x_confere_noite_r.md:7] [app/ponto/motor_calculo_v2.py:727–735] [x_logs_PAR-PELO-TURNO_verif_c36_r.md:6]
+
+5. **2130(a)/(b) — compatibilidade com a herança de dia segue aberta, achado anterior 9.** O corte RAMO2 manda herdar no feriado com vão **menor que 6 h**. O motor aplica a herança geral com `0 <= _gap_h <= 6` e pode substituir o dia vindo do juiz. O corte de 06/12 reserva esse ramo à VAO-DA-JORNADA-JUIZ, e o de 04/12 conserva a borda inclusiva na transferência de autoridade, com as 6 h exatas em fatia própria. Dono e fronteira têm decisão escrita. O 0105 mantém ao mesmo tempo o “dia do par” e os invariantes do 2130, sem explicitar como a PAR certifica o caso em que o juiz publica D+1 e a herança reservada a outra obra ainda contabiliza em D. A condição de feriado na sonda [nao verificado]. [x_avais.txt:1–3] [x_cortes_obra.txt:658] [app/docs/PROMPTS.md:3481] [app/docs/PROMPTS.md:3497–3498] [app/docs/PROMPTS.md:3609] [app/ponto/motor_calculo_v2.py:2660–2691] [x_logs_PAR-PELO-TURNO_verif_c36_r.md:6]
+
+6. **INTERVALO(a) — o leitor existente não entrega todos os overrides nem os valores por pausa.** O aval pede “o cadastrado do dia pelo leitor existente (overrides inclusive)” e “cada pausa cadastrada e julgada sozinha”. Na cópia, `intervalo_cadastrado` usa o retorno de `pausas_do_dia` para somar duas ou mais pausas. Com zero ou uma, consulta os campos do template. A leitura por vínculo, por sua vez, preserva a pausa vazia do DNA da célula. A fórmula da L-031 complemento confere, mas a remissão ao leitor deixa ambígua a fonte do valor devido quando um override muda uma única pausa ou quando o DNA do dia diverge do template. O laudo da c36 registra 135 min descontados do template com vínculo do dia sem pausa. Este achado toca a fronteira com a PAR porque o aval reserva o cálculo de intervalo à INTERVALO. [x_avais.txt:2–3] [x_leis_vivo.md:71] [x_leis_vivo.md:80] [app/ponto/juiz_batida.py:150–180] [app/escala/models.py:298–308] [app/escala/models.py:1193–1219] [x_logs_PAR-PELO-TURNO_verif_c36_r.md:15]
+
+7. **DIFF — o corte 529 não contém a distinção citada no item 07.** O aval diz “diferenca explicada por lei escrita segue com a lista, diferenca sem lei = PAREI”. O `RESPOSTAS-COERENCIA-1.4` diz “diferenca > 0 = PAREI com numero”. A ordem mais nova enuncia a distinção. A divergência é atribuí-la à fonte citada, que exige DIFF na sombra da comp 11 e não faz essa distinção. [x_avais.txt:4] [x_avais.txt:7] [app/docs/CORTES.md:529]
+
+## CONFERE
+
+- **Hierarquia, autorização e escopo da PAR.** A linha viva registra o 2130 como autorização de motor dentro do escopo, compatível com a exigência de aval explícito. O V6 mantém antecipação e prorrogação na mesma jornada, separador por classe, previsto + 4 h como limiar da C9, limite de 26 h e portas existentes. O 0105 manda devolver à base as mudanças de intervalo e retirar seus casos dos testes da PAR. O dossiê e os cortes anteriores continuam aplicáveis no que o texto preserva. [x_avais.txt:1–3] [x_backlog_linha.txt:1] [x_cortes_obra.txt:645] [app/docs/PROMPTS.md:2852] [app/docs/BACKLOG.md:2150] [CLAUDE.md:31–32] [CLAUDE.md:118–121] [nao verificado]
+- **INTERVALO(a), (b), (c) e piso curto.** A L-031 complemento manda usar o devido cadastrado, subtrair o gozo reconhecido sem tolerância e aplicar a regra à pausa batida a menor qualquer que seja a flag. A leitura da flag segue adiada no estado da L-031. O desconto do não batido vem da L-032, e a pergunta segue pelo corte do miolo, que distingue a lâmpada apagada da pausa livre. A L-031 SDF prevê zero indenizado com reconhecimento por cadastro. O uso do nome na lista de homologação é leitura. O teste da cópia traz `S01:00/E01:02` e espera 60 min indenizados. Execução do teste e cadastro SDF vigente [nao verificado]. [x_avais.txt:2] [x_leis_vivo.md:79–83] [x_leis_vivo.md:195] [app/docs/CORTES.md:424] [app/docs/PROMPTS.md:3651] [app/ponto/tests/test_bug100_intra_da_autoridade.py:80–99] [nao verificado]
+- **Regra (d), exceção da L-033, falta e DSR.** A lei diz literalmente que o dia com entrada e saída batidas e só a batida de intervalo faltando é “PAGAVEL” e que a pergunta “segue aberta sem bloquear”. A exceção já está no retentor da cópia. A c36 ainda levou intra e HE a `nao_decide` nesse cenário. Na contraprova de dia sem julgamento, a c36 preservou 11 h de falta e um DSR perdido, e a saída realmente órfã ficou fora dos pares. [x_avais.txt:2–3] [x_leis_vivo.md:83] [app/docs/LEIS.md:81] [app/docs/LEIS.md:120] [app/folha/export.py:1274–1281] [app/folha/export.py:1295–1299] [x_logs_PAR-PELO-TURNO_verif_c36_r.md:3] [x_logs_PAR-PELO-TURNO_verif_c36_r.md:13]
+- **2130(c)/(d), tolerância e C9.** A precedência explícita da L-031 complemento resolve “indenização só pela flag”. Os itens comuns preservam uma autoridade para alinhamento e dia, e indicam “não sei” quando a resposta do juiz falta. A C9 vem do juiz do turno, como já determinava o corte QUATRO. A cópia lê o carimbo do juiz em `teto_na_lista` e tem uma lavra de snapshot. O escritor de `PeriodoCalculo.c9` em `MotorBase.calcular_mes` consta do laudo da c36. A cópia aberta tem o método, sem esse campo na declaração de `PeriodoCalculo`. Presença do campo na árvore que a TOLERÂNCIA receberá [nao verificado]. [x_avais.txt:1] [x_avais.txt:4] [x_leis_vivo.md:79–80] [app/docs/PROMPTS.md:3658] [app/docs/PROMPTS.md:3667] [app/ponto/motor_calculo_v2.py:208–288] [app/ponto/motor_calculo_v2.py:2518] [app/ponto/services/teto_na_lista.py:68] [app/ponto/services/teto_na_lista.py:110–116] [x_logs_PAR-PELO-TURNO_verif_c36_r.md:23]
+- **GUARDA e DINHEIRO.** `LEIS.md:158` confere pela numeração do anexo vivo, com a regra em `app/docs/LEIS.md:156` na cópia. `GUARDA_COMPETENCIA` contém somente `(9, 2026)`. Para a exportada fora da guarda, ESPELHO-ONLINE é o corte mais novo e sustenta recálculo pelo caminho genérico, lista ao DP no ato, sem DIFF como condição de apply e sem TXT de reposição. `--motivo-exportada` existe no comando genérico e passa o motivo à trilha. O serviço publica Pauta DP quando o gravado da exportada muda. Isso é compatível com a vedação do V6 de atuar em exportada pela PAR. Estado de exportação por empresa e entrega de lista ao DP [nao verificado]. [x_avais.txt:5] [x_leis_vivo.md:158] [app/docs/LEIS.md:155–156] [app/docs/CORTES.md:663] [.claude/skills/dinheiro-e-exportacao/SKILL.md:25–39] [app/ponto/services/fechamento.py:39–53] [app/ponto/services/fechamento.py:613–624] [app/ponto/services/fechamento.py:1521–1526] [app/ponto/management/commands/recalcular_fechamento.py:87] [app/ponto/management/commands/recalcular_fechamento.py:127–133] [app/docs/PROMPTS.md:2852]
+- **“Pronto em cada uma” e pouso.** A ordem escrita é verificador sem bloqueio, DIFF sombra da comp 11 para as empresas 2, 3 e 4, depois Opus final. O V6 conserva os 29 casos, o papel de cada batida, os negativos e a comparação na sombra. A L-114 exige a bateria pela regra e define o DIFF como medida de impacto. A L-105 manda produto primeiro e instrumento em pouso próprio. A ordem é compatível com o B3 e a L-107. Execução dos 29 casos, DIFF, Opus final e pouso [nao verificado]. [x_avais.txt:6–7] [x_backlog_linha.txt:1] [app/docs/PROMPTS.md:2852] [app/docs/LEIS.md:131] [app/docs/LEIS.md:133] [app/docs/LEIS.md:154] [.claude/skills/paradas-e-avais/SKILL.md:20–31] [nao verificado]
+
+## Fechamento dos dez achados anteriores
+
+| Nº | Situação frente ao 0105 |
+|---|---|
+| 1 | **RESOLVIDO.** “30/60 sao os valores da CCT, nao filtro”. A limitação anterior saiu. A divergência 6 é sobre o leitor do cadastro, uma questão distinta. [x_avais.txt:2] [x_leis_vivo.md:80] |
+| 2 | **RESOLVIDO.** “dia com E/S batidas e furo SO de intervalo e pagavel [...] e nao barra”. A ressalva antes ausente está escrita. [x_avais.txt:2] [x_leis_vivo.md:83] |
+| 3 | **SEGUE ABERTO.** A citação de `views.py:182` saiu. O alcance do bloqueio diante das classificações individuais segue aberto na divergência 1. [x_avais.txt:2–3] [app/folha/export.py:1062–1089] |
+| 4 | **RESOLVIDO pelo aval.** “tudo de intervalo volta a base” e “casos de intervalo saem dos testes dela”. A ordem inclui os deltas de 720→660, 360→60 e 40→0. A c36 documenta esses efeitos e outros deltas de intervalo. A reversão em c37 [nao verificado]. [x_avais.txt:3] [x_backlog_linha.txt:1] [x_logs_PAR-PELO-TURNO_verif_c36_r.md:8–11] | [nao verificado]
+| 5 | **SEGUE ABERTO.** “publicacao sem veredito” foi reiterado sem identificar o veredito. Divergência 2. [x_avais.txt:3] [app/docs/LEIS.md:115] |
+| 6 | **RESOLVIDO.** Saiu o “merge integrado” antes das verificações. A sequência passou a ser “verificador sem bloqueio -> DIFF sombra [...] -> opus final”, com o B3 aplicado ao merge da obra. [x_avais.txt:7] [app/docs/LEIS.md:133] [.claude/skills/paradas-e-avais/SKILL.md:20–31] | [nao verificado]
+| 7 | **SEGUE ABERTO.** A nova publicação do dia pelo R3 continua sem resposta específica no aval. Divergência 3. [x_avais.txt:1–3] [x_logs_PAR-PELO-TURNO_verif_c36_r.md:5] |
+| 8 | **SEGUE ABERTO.** “Sem data civil” reafirma o requisito. O filtro herdado ainda elimina o par sem mapa na sonda. Divergência 4. [x_avais.txt:4] [app/ponto/motor_calculo_v2.py:727–735] [x_logs_PAR-PELO-TURNO_verif_c36_r.md:6] |
+| 9 | **SEGUE ABERTO** quanto à convivência entre o 2130 e o efeito herdado no resultado da PAR. Os cortes anteriores já dão dono ao ramo geral e à fronteira. Divergência 5. [x_avais.txt:1–3] [app/docs/PROMPTS.md:3481] [app/docs/PROMPTS.md:3609] |
+| 10 | **RESOLVIDO.** “L-031 complemento vence o ‘so pela flag’ do 2130” e a leitura da flag “SEGUE ADIADA”. Pausa batida a menor segue o complemento, e SDF segue o verbete próprio. [x_avais.txt:2] [x_avais.txt:4] [x_leis_vivo.md:79–81] |
+
+## 12/12 06:20 · sessao 6b4b631b02b7 · - · - · origem=Ronald (tmux)
+
+**Dinheiro e GUARDA — CONFERE no mérito.** O corte ESPELHO-ONLINE, posterior à redação de L-113 × DINHEIRO 2, prevê recalcular a exportada fora da guarda, sem DIFF como portão nem TXT de reposição, com Pauta DP no ato. A cópia declara apenas 09/2026. O comando aceita `--motivo-exportada`, repassa o motivo ao escritor e o serviço publica a mudança na mesma transação. A referência literal `LEIS.md:158` não confere na cópia, onde a declaração está em `:156`. [x_avais.txt:5] [app/docs/CORTES.md:663] [.claude/skills/dinheiro-e-exportacao/SKILL.md:25–39] [app/docs/LEIS.md:155–158] [app/ponto/services/fechamento.py:39–53] [app/ponto/services/fechamento.py:613–624] [app/ponto/services/fechamento.py:1159] [app/ponto/services/fechamento.py:1521–1526] [app/ponto/management/commands/recalcular_fechamento.py:87] [app/ponto/management/commands/recalcular_fechamento.py:127–133]
+
+**Achado 6 — RESOLVIDO pelo aval.** “Verificador sem bloqueio → DIFF sombra comp 11 por empresa (2, 3, 4) → opus final” substitui o rito que admitia merge antes da certificação. L-107 e B3 preservam o portão do merge. A bateria do V6 conserva os 29 casos, negativos e antes × depois em sombra, com DIFF como medida de impacto pela L-114. Execução desses portões [nao verificado]. [x_avais.txt:7] [app/docs/PROMPTS.md:2852] [app/docs/LEIS.md:133] [app/docs/LEIS.md:154] [.claude/skills/paradas-e-avais/SKILL.md:20–30]
+
+**Achado 3 — a citação antiga foi retirada e o universo segue aberto.** O juiz ainda pode excluir por `cadastro_zero` ou `furo_espelho`. A medição do portão pula quem o juiz exclui. O 0105 determina preservar o colaborador e barrar o lote com lista, mas “dia sem julgamento” ainda pode alcançar casos que já têm exclusão de cadastro, conforme a leitura do termo. [x_avais.txt:2–3] [app/folha/views.py:133–140] [app/folha/views.py:182–191] [app/folha/export.py:1075–1089] [app/folha/porta_export.py:530–536]
+
+**Achado 9 — 0105 conserva invariantes sem enfrentar expressamente a herança, mas o corte vivo define o dono.** O corte de 06/12 reserva `:2691` para VAO-DA-JORNADA-JUIZ e proíbe tocar o sítio na fatia da PAR. O corte anterior distingue `<6 h` no feriado e `<=6 h` na regra geral, preservando a inclusão provisoriamente e remetendo a fronteira exata ao ticket próprio. [x_avais.txt:1] [x_cortes_obra.txt:658] [app/docs/PROMPTS.md:3481] [app/docs/PROMPTS.md:3497–3498] [app/docs/PROMPTS.md:3609] [app/ponto/motor_calculo_v2.py:2663–2691]
+
+**TOL 06 e 07.** `MotorBase.calcular_mes` existe na cópia, que ainda expõe o C9 legado via carimbo de separação do juiz e lavra de lista. A publicação de `PeriodoCalculo.c9` por um escritor é evidência do laudo c36. O corte 529 existe e diz “diferenca > 0 = PAREI com numero”. A permissão de continuar com diferença amparada por lei vem do 0105, que é mais novo. [x_avais.txt:4] [app/ponto/motor_calculo_v2.py:2518] [app/ponto/services/teto_na_lista.py:68] [app/ponto/services/teto_na_lista.py:110–114] [x_logs_PAR-PELO-TURNO_verif_c36_r.md:23] [app/docs/CORTES.md:529]
+
+## 12/12 06:20 · sessao 459567514ff1 · - · - · origem=Ronald (tmux)
+
+- **Anterior 4 — RESOLVIDO pelo aval.** “Tudo de intervalo volta a base” e os casos saem dos testes da PAR. A c36 ainda registra 720→660 de HE100, 360→60 de HE semanal, 40→0 de indenização e outros deltas. A reversão na próxima candidata está [nao verificado]. [x_avais.txt:3] [x_logs_PAR-PELO-TURNO_verif_c36_r.md:8–11] [nao verificado]
+- **Anterior 5 — SEGUE ABERTO.** “Pendencia no partido e publicacao sem veredito” continua sem nomear o veredito dispensado. A L-097 exige decisão para HE pendente e admite pagamento direto de feriado elegível pelo ciclo. A c36 traz 180 min de HE100, 240 min sem pendência e 300 min com pendência. [x_avais.txt:3] [app/docs/LEIS.md:115] [x_logs_PAR-PELO-TURNO_verif_c36_r.md:13]
+- **Anterior 7 — SEGUE ABERTO.** A L-115 dá papel de saída pela posição. Na c36, o R3 também publicou o dia de `13h–17h` no mapa de pares, embora o juiz devolvesse as duas entradas abertas. A cópia local comprova o crédito legado sem essa atribuição explícita. [x_avais.txt:1] [app/docs/LEIS.md:153] [x_logs_PAR-PELO-TURNO_verif_c36_r.md:5] [app/ponto/motor_calculo_v2.py:2802–2847]
+- **Anterior 8 — SEGUE ABERTO.** O aval explicita “sem data civil” em TOLERÂNCIA 04 e reafirma o 2130. A cópia ainda usa `localizar(e).date()` quando falta chave no filtro da ata, e a c36 eliminou `06h–06h30` antes da pendência. Há também um corte anterior que manda o filtro ler o dia da jornada. [x_avais.txt:1] [x_avais.txt:4] [app/ponto/motor_calculo_v2.py:727–735] [app/docs/PROMPTS.md:1491] [x_logs_PAR-PELO-TURNO_verif_c36_r.md:6]
+- **Anterior 9 — SEGUE ABERTO quanto à compatibilidade na PAR.** O corte de 04/12 já atribui a regra geral `0 <= _gap_h <= 6` ao ticket ACHADO-MOTORBASE-VAO-6H e reserva os 360 minutos exatos a uma fatia sem vez. O corte de feriado usa `< 6 h`. O aval novo reafirma o juiz único sem dizer como o ramo geral, que sobrescreve o dia julgado, se encaixa nesse invariante. [x_avais.txt:1] [app/docs/CORTES.md:658] [app/docs/PROMPTS.md:3481] [app/docs/TICKETS.md:1205] [app/ponto/motor_calculo_v2.py:2663–2691]
+- **Piso curto — CONFERE.** O teste existente dá cadastro 60, contém `S01:00/E01:02` e espera 60 indenizados. A autoridade mantém a marca geométrica e exclui do gozo o par abaixo de 15 min. Execução [nao verificado]. [app/ponto/tests/test_bug100_intra_da_autoridade.py:55] [app/ponto/tests/test_bug100_intra_da_autoridade.py:81–99] [app/ponto/turnos.py:501–529] [nao verificado]
+- **C9 — CONFERE como contrato.** O corte exige leitura a partir do juiz em todos os leitores. A cópia lê o carimbo do pareador em `teto_na_lista` e lavra o snapshot nessa porta. O escritor `PeriodoCalculo.c9` foi observado pelo laudo da c36, em outra cópia. [app/docs/PROMPTS.md:3658] [app/docs/PROMPTS.md:3667] [app/ponto/turnos.py:172–195] [app/ponto/services/teto_na_lista.py:68] [app/ponto/services/teto_na_lista.py:110–116] [x_logs_PAR-PELO-TURNO_verif_c36_r.md:23]
+- **Remissão de TOLERÂNCIA 07 — DIVERGENCIA.** O aval atribui ao corte 529 seguir com diferença explicada. O corte 529 diz literalmente “diferenca > 0 = PAREI com numero”. [x_avais.txt:4] [app/docs/CORTES.md:529]
+
+## 12/12 06:20 · sessao 3a1541b53da3 · - · - · origem=Ronald (tmux)
+
+**Anteriores 1, 2 e 10 — RESOLVIDOS pelo aval.** O 0105 esclarece que 30/60 são valores da CCT, preserva a exceção pagável do furo só de intervalo e faz a L-031 complemento prevalecer sobre “só pela flag”. A leitura da flag continua adiada. A c36 ainda contradiz a exceção da L-033 na sonda com dia julgado. [x_avais.txt:2–4] [x_leis_vivo.md:79–83] [x_logs_PAR-PELO-TURNO_verif_c36_r.md:13]
+
+**Anterior 3 — SEGUE ABERTO no alcance.** A referência incorreta a `views.py:182` saiu. “Dia sem julgamento” pode ser o par da PAR sem dia no mapa ou alcançar também a falta de veredito, célula, vínculo ou previsto. Hoje o mensal e o TXT têm critérios distintos. A view chama a porta do lote em `:136`, recalcula e classifica em `:182–188`, e a inclusão individual ainda pode sair por `cadastro_zero` ou `furo_espelho`. A falta de vínculo impede a retenção por falta de célula, e desligados e isentos são dispensados da retenção pelo veredito. O aval deixa a incidência dessas exclusões em aberto. [x_avais.txt:2–3] [app/ponto/services/fechamento.py:785–788] [app/folha/views.py:133–140] [app/folha/views.py:181–188] [app/folha/views.py:226–237] [app/folha/export.py:1062–1089] [app/folha/export.py:1322–1337] [app/folha/export.py:1419–1435] [app/docs/CORTES.md:525]
+
+**DIVERGENCIA no leitor citado para INTERVALO.** O aval diz “pelo leitor existente (overrides inclusive)” e “Cada pausa cadastrada e julgada sozinha”. `intervalo_cadastrado` só usa a lista diária quando contém mais de uma pausa, devolve o total e, com zero ou uma, recorre aos campos de template. `TipoEscala.pausas_do_dia` reconhece o override e `EscalaColaborador.pausas_do_dia` obedece ao DNA congelado. A implementação atual do leitor citado não prova a promessa sobre a duração individual ou a precedência do dia. [x_avais.txt:2] [app/ponto/juiz_batida.py:136–180] [app/escala/models.py:281–308] [app/escala/models.py:1177–1219] [app/docs/LEIS.md:71]
+
+**CONFERE no piso curto e na pergunta.** O teste-fonte usa literalmente S01:00/E01:02 e exige 60 min indenizados. A L-033 conserva a pergunta e o corte do miolo a vincula à lâmpada do DNA, com exclusão expressa da pausa livre. Execução do teste e comportamento do novo comboio [nao verificado]. [app/ponto/tests/test_bug100_intra_da_autoridade.py:81–99] [x_leis_vivo.md:83] [app/docs/CORTES.md:424] [nao verificado]
+
+**DIVERGENCIA na remissão TOLERÂNCIA 07.** O aval deixa seguir a diferença explicada por lei e remete ao corte 529. O corte diz literalmente “diferenca > 0 = PAREI com numero”, sem essa distinção. [x_avais.txt:4] [app/docs/CORTES.md:529]
 
 ## 12/12 06:18 · sessao f947ebff9fb9 · CANARIO-MODELO · leitura · origem=Code
 
@@ -653,126 +782,4 @@ Os **dois achados da conferência anterior foram resolvidos no texto do aval**. 
 
 **Limite da conferência de código.** A cópia disponível contém o caminho legado: `InsumosDoDono` chama `minutos_do_oraculo(ts)`, e `Command.handle` ainda captura as falhas de TXT e de espelho. O brief e o laudo descrevem outra árvore, com módulos `oraculo_r1*` e propagação das duas exceções. O vínculo Git da cópia ao hash informado, os bytes da c24 e a identidade das exceções nessa candidata ficam **[nao verificado]**. Nenhum arquivo foi criado, editado ou apagado. `app/ponto/management/commands/e6_oraculo.py:153,307,311,316,317,328` · `x_brief_c23.md:5` · `x_verif_c24_r.md:17`
 
-## 12/12 05:40 · sessao 4517217d56b6 · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: achado 4 | proximo: devolver as divergencias ao chat antes da proxima volta da ORACULO | onde: x_avais.txt:2
-
-## Divergências
-
-1. **DIVERGENCIA 1 — Regra (d), universo e bloqueio do TXT.** O aval diz “dia sem julgamento nunca tira o colab do mensal nem do TXT” e “a porta do export barra com a lista”. Na cópia, `classificar_export` marca como `fora` o colaborador retido por `furo_espelho`, e `montar_linhas_export` só emite para `entra`. A view recolhe os retidos e ainda chama a montagem para os demais. O aval deixa em aberto se o bloqueio é da emissão inteira por empresa ou do colaborador, e se “TXT” designa o universo candidato ou o arquivo emitido. Isso também muda o universo de `e6_oraculo --so-txt`, que filtra por `entra`. A exceção expressa **CONFERE**: entrada e saída batidas com furo só de intervalo são pagáveis e a pergunta segue aberta pela L-033. `x_avais.txt:2` · `x_avais.txt:3` · `app/folha/export.py:819` · `app/folha/export.py:831` · `app/folha/export.py:1084` · `app/folha/views.py:226` · `app/folha/views.py:237` · `app/ponto/management/commands/e6_oraculo.py:307` · `x_leis_vivo.md:83`
-
-2. **DIVERGENCIA 2 — Leitor do intervalo com override.** O aval diz “devido = o cadastrado do dia pelo leitor existente (overrides inclusive)” e “cada pausa cadastrada e julgada sozinha”. O leitor nomeado pela L-032, `intervalo_cadastrado`, só aproveita a lista de pausas do dia quando há mais de uma, e nesse ramo devolve a soma. Para uma única pausa de override, volta aos campos-base do template. Já `EscalaColaborador.pausas_do_dia` devolve as janelas do DNA da célula quando ele existe. A fórmula do aval **CONFERE** com a L-031 complemento. A referência ao leitor é ambígua justamente no caso de pausa que a ORACULO precisa medir, pois as interfaces da cópia devolvem resultados diferentes. `x_avais.txt:2` · `x_leis_vivo.md:71` · `x_leis_vivo.md:80` · `x_leis_vivo.md:82` · `app/ponto/juiz_batida.py:136` · `app/ponto/juiz_batida.py:159` · `app/ponto/juiz_batida.py:162` · `app/ponto/juiz_batida.py:169` · `app/escala/models.py:298` · `app/escala/models.py:1177` · `app/escala/models.py:1200`
-
-3. **DIVERGENCIA 3 — Remissão ao corte 529 no DIFF.** O item 07 de TOLERÂNCIA diz “diferenca explicada por lei escrita segue com a lista, diferenca sem lei = PAREI (corte 529)”. O corte citado diz literalmente “diferenca > 0 = PAREI com numero”, no recorte de `aplicar_tolerancia`. Existe uma divergência de remissão mesmo com o aval mais novo. O corte 529 trata de TOLERÂNCIA e sua extensão ao DIFF da ORACULO fica [nao verificado]. `x_avais.txt:4` · `x_avais.txt:7` · `app/docs/CORTES.md:529`
-
-4. **DIVERGENCIA 4 — “Pronto em cada uma”, objeto do DIFF da ORACULO.** O aval fixa “verificador sem bloqueio -> DIFF sombra comp 11 por empresa (2, 3, 4) -> opus final”. O contrato do instrumento exige “donos x total x CSV, diferenca 0; 4 RED pela lei” e tabela, CSV e `rc_sombra` da mesma rodada. O corte da série histórica admite comparação apenas dentro da mesma versão, com recálculo da série e preservação do número antigo carimbado. O aval deixa em aberto quais referências entram no DIFF da ORACULO e se a entrega mede a série R1, o impacto no produto ou ambos. A ferramenta de DIFF de frota e o E6 respondem a perguntas diferentes no código da cópia. A ordem das etapas **CONFERE** como rito, com a bateria como certificado pela L-114 e o opus final exigido em mão única. `x_avais.txt:7` · `app/docs/RELATO.md:707` · `app/docs/PROMPTS.md:3609` · `app/ponto/services/diff_frota.py:3` · `app/ponto/management/commands/e6_oraculo.py:425` · `x_leis_vivo.md:156` · `CLAUDE.md:153` · `CLAUDE.md:159`
-
-## Itens que conferem
-
-| Item | Conferência |
-|---|---|
-| **Hierarquia e leis de intervalo** | **CONFERE.** A precedência declarada resolve o conflito com o dossiê sobre a pausa batida a menor. A L-031 complemento manda usar o devido cadastrado e indenizar o suprimido sem tolerância. A L-031 SDF dá zero indenizado e exige cadastro para o motor. A lista por nome está limitada à homologação. A linha 195 registra a dívida da flag. O adiamento literal consta no estado da L-031 à linha 79. L-032 sustenta o desconto cadastrado no não batido, e L-033 e o corte do miolo sustentam a pergunta. O pagamento do não batido segue a disposição expressa do aval mais novo. `x_avais.txt:1` · `x_avais.txt:2` · `x_leis_vivo.md:79` · `x_leis_vivo.md:80` · `x_leis_vivo.md:81` · `x_leis_vivo.md:82` · `x_leis_vivo.md:83` · `x_leis_vivo.md:195` · `app/docs/CORTES.md:424` · `app/docs/PISTA.md:12` |
-| **Piso de par curto** | **CONFERE** a referência de 60 **segundos** para o piso do pareador da casa. O316 trata 0 ou 1 minuto como sobra, e o teste de 120 s exige que o par forme. A c24 ainda viola esse piso nos casos de `09:30` do laudo. `x_avais.txt:2` · `app/docs/PROMPTS.md:1259` · `app/ponto/turnos.py:137` · `app/ponto/management/commands/detectar_par_relampago.py:13` · `app/ponto/tests/test_o316_par_de_um_minuto_nao_e_par.py:121` · `x_verif_c24_r.md:5` |
-| **Invariantes do 2130 e fronteira do instrumento** | **CONFERE** a preservação declarada no aval, com a exceção expressa da flag. O texto integral dos quatro invariantes [nao verificado]. Nas checagens registradas, a célula soberana e o escritor canônico têm base nas L-020 e L-007. O registro mantém `turnos_do_colab` e `realizado_do_dia` como autoridades de produto. O laudo confirma as duas guardas `len(mi)>2`, a janela compartilhada e a propagação dos erros de TXT e espelho na c24. O mesmo laudo aponta decisões locais de dia e piso, envelope próprio de 26 h e uma captura na autópsia que converte erro em `0.0`. Essas ressalvas impedem atestar cumprimento integral na candidata. `x_avais.txt:1` · `x_avais.txt:4` · `x_leis_vivo.md:65` · `x_leis_vivo.md:71` · `app/core/juizes.py:202` · `app/core/juizes.py:216` · `app/ponto/motor_calculo_v2.py:519` · `app/ponto/motor_calculo_v2.py:980` · `x_verif_c24_r.md:15` · `x_verif_c24_r.md:16` · `x_verif_c24_r.md:17` · `app/ponto/management/commands/e6_piso_autopsia.py:112` |
-| **Guarda e ESPELHO-ONLINE** | **CONFERE** a remissão à lei viva. A `GUARDA_COMPETENCIA` da cópia contém só 09/2026 e sua proteção de escrita consulta as empresas exportadas. O caminho genérico aceita `--motivo-exportada` e repassa o motivo à trilha. Fora da guarda, o corte mais novo sustenta lista ao DP no ato, sem TXT de reposição e sem DIFF antecipado como portão do apply. A entrega efetiva da lista e a vez da c27 [nao verificado]. `x_avais.txt:5` · `x_leis_vivo.md:158` · `app/docs/CORTES.md:663` · `.claude/skills/dinheiro-e-exportacao/SKILL.md:25` · `app/ponto/services/fechamento.py:39` · `app/ponto/services/fechamento.py:747` · `app/ponto/management/commands/recalcular_fechamento.py:87` · `app/ponto/management/commands/recalcular_fechamento.py:127` |
-| **ORACULO e andamento** | **CONFERE.** A GRADE classifica a obra como `INSTRUMENTO`. A L-105 dá ao produto precedência e ao instrumento pouso próprio. A 7b sustenta parar só a obra afetada e seguir com as independentes. O B3 tem condição própria de liberação da árvore. A liberação efetiva [nao verificado]. `x_avais.txt:6` · `x_avais.txt:7` · `app/docs/GRADE-MESTRA.md:303` · `x_leis_vivo.md:133` · `app/docs/PISTA.md:38` · `CLAUDE.md:168` · `CLAUDE.md:174` · `bin/disjuntor.py:20` |
-
-## Achados da conferência anterior
-
-1. **RESOLVIDO pelo aval — etapa de retomada.** “Colhe verif_c24” substitui o passo da c22m. O BACKLOG fornecido e o laudo registram **quatro bloqueios na c24**: par curto, atribuição do dia, leitura do piso e abstenção indevida. O achado anterior era sobre qual rodada colher. Os quatro bloqueios continuam registrados no laudo. `x_confere_noite_r.md:7` · `x_avais.txt:6` · `x_backlog_linha.txt:1` · `x_verif_c24_r.md:1` · `x_verif_c24_r.md:5` · `x_verif_c24_r.md:7` · `x_verif_c24_r.md:9` · `x_verif_c24_r.md:11`
-2. **RESOLVIDO pelo aval — pacote de pouso.** “Pouso proprio, fora do pacote do comboio e depois dele (L-105)” resolve o “pouso so no comboio” histórico do BACKLOG. `x_confere_noite_r.md:9` · `x_backlog_linha.txt:1` · `x_avais.txt:6` · `x_leis_vivo.md:133` · `app/docs/CORTES.md:389`
-
-A cópia aberta contém o E6 legado, que ainda chama `minutos_do_oraculo(ts)`. As conclusões sobre o R1 da c24 vêm do laudo fornecido. O vínculo Git independente com `effbd15e44a89011d33a5620407b7ad195525e00`, a suíte integral da candidata, o DIFF da comp. 11 e o efeito em produção ficam [nao verificado]. `app/ponto/management/commands/e6_oraculo.py:149` · `app/ponto/management/commands/e6_oraculo.py:328` · `x_backlog_linha.txt:1` · `x_verif_c24_r.md:32`
-
-## 12/12 05:36 · sessao 387836dd7212 · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: verde | proximo: aguardar conclusao do pouso_f4 e reconferir o digest do merge das regras | onde: bin/disjuntor.py:2471-2483
-
-## 1. Conferência do aval
-
-**Nenhuma divergência factual encontrada.** (`x_aval.txt:1`, `x_laudo_1.md:1-10`, `x_relato_trechos.md:30-39`).
-
-| Item | Conferência | Evidência |
-|---|---|---|
-| a. Commits | APROVADO exatamente `f5cc82e9b` + `5e828039e`, sobre `7f73a7391`, com guardado `fb1a5dc9…`. | `x_laudo_1.md:1-4`, `x_relato_trechos.md:33-34` (RELATO 2101 e 2103) |
-| b. Escopo | Somente `CLAUDE.md`, `bin/tests/claude_md_linhas.ref` e `bin/tests/claude_md_regras.ref`. Nenhum código de produto ou alteração da HOOK-STOP-9G. | `x_diff_wt.patch:1-30,31-129,130-149`, `x_laudo_1.md:10` |
-| c. Fila | O corte 1705 substitui 1235 e 1700, coloca a HOOK atrás do comboio e registra AVAL-CONFERIDO f2 com `pouso_f4` em voo. | `x_relato_trechos.md:37-39` (RELATO 2129-2132) |
-
-As duas regras estão na cópia em `CLAUDE.md:162-167,220-225`. São duas disposições, com doze linhas físicas acrescentadas (`x_diff_wt.patch:5-30`).
-
-A ordem anterior mandava esperar a HOOK (`x_relato_trechos.md:30-34`, RELATO 2097-2103). A nova ordem decorre do reposicionamento pelo corte 1705 e do aval agora conferido (`x_relato_trechos.md:39`, RELATO 2132, `x_aval.txt:1`).
-
-Conclusão posterior do `pouso_f4` **[nao verificado]**.
-
-## 2. Validade do APROVA-DIFF
-
-**O merge anterior da f2 não invalida automaticamente o recibo.** O digest cobre o diff inteiro entre `HEAD` e a árvore candidata, excluindo `app/docs/`. A implementação calcula os registros de `git diff-tree`, incluindo os identificadores dos blobs anteriores e posteriores (`bin/disjuntor.py:2447-2456,2471-2483,2542`).
-
-Recalculei em memória o digest original pelos três arquivos da cópia e pelas inclusões do patch. Coincide integralmente com o laudo (`x_diff_wt.patch:1-149`, `bin/disjuntor.py:2475-2483`, `x_laudo_1.md:3`).
-
-`fb1a5dc99893b209f08af19f91070cffe8406ab5e2c41c593b9802419d89e463`
-
-| Avanço da main | Consequência |
-|---|---|
-| Apenas `app/docs/` | Recibo preservado (`bin/disjuntor.py:2461,2478`, `bin/tests/test_wrapper2_lista_fechada.sh:146-156`). |
-| f2 altera outros arquivos de `bin/`, sem modificar o diff das regras | Recibo preservado (`bin/disjuntor.py:2471-2483`). |
-| f2 altera `CLAUDE.md` ou algum dos dois `.ref`, mudando os blobs do diff | Recibo invalidado, mesmo com merge limpo. Exige novo opus final (`bin/disjuntor.py:2475-2483,2556-2572`, `CLAUDE.md:280-287`). |
-
-Os arquivos efetivamente alterados pela f2 `95746e717` e o digest resultante do futuro merge das regras estão **[nao verificado]**. O digest `82ffb732` registrado pertence à própria f2 (`x_relato_trechos.md:37`, RELATO 2129).
-
-**Atenção adicional:** o laudo contém recibo somente para `MENOS-E-MAIS-1112-1615` (`x_laudo_1.md:3`). Se o merge declarar as duas identidades `OBRA:`, será necessário recibo próprio também para ENTRADA-DE-OBRA (`bin/disjuntor.py:2532-2535,2548-2572`, `bin/tests/test_wrapper2_lista_fechada.sh:135-143`). Existência desse segundo recibo **[nao verificado]**.
-
-## 3. Lei viva contrária ao aval
-
-**Nenhuma encontrada.** A L-105 exige pouso próprio de instrumento, separado de produto, coerente com o aval (`app/docs/LEIS.md:131`, `x_aval.txt:1`). A PARADA 3(b) exige conferir a ordem proposta pelo chat contra a lei e as dependências, respeitando o corte registrado (`CLAUDE.md:191-198`, `x_relato_trechos.md:39`).
-
-Permanecem exigíveis a suíte verde e o recibo correspondente ao diff efetivo do pouso (`CLAUDE.md:158-161`, `bin/disjuntor.py:2556-2572`).
-
-**Verde para a conferência do aval.** Liberação do merge futuro **[nao verificado]**. [nao verificado]
-
-## 12/12 05:34 · sessao b8713c651b7e · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: achado | proximo: conferir o diff do merge f2 e renovar o opus final se mudar o digest | onde: x_laudo_1.md:3
-
-1. **O aval não diverge nos pontos citados.** O laudo aprova o pouso de `f5cc82e9b` + `5e828039e` e registra recibo guardado iniciado por `fb1a5dc9` (x_laudo_1.md:1-3); o RELATO confirma os dois commits na cópia e a aprovação às 16:20 (app/docs/RELATO.md:2101, 2103). O patch fornecido altera `CLAUDE.md` e dois arquivos `.ref` de `bin/tests`; não mostra alterações em código de produto nem na HOOK-STOP-9G (x_diff_wt.patch: cabeçalhos dos três diffs; x_laudo_1.md:5). O RELATO põe a HOOK atrás do comboio e registra o pouso_f4 do AVAL-CONFERIDO em voo (app/docs/RELATO.md:2132). O aval também põe o pouso depois do pouso_f4 e deixa a HOOK para depois do comboio (x_aval.txt:1). **Não há divergência entre essas afirmações.**
-
-2. **O recibo só permanece válido se o digest coberto não mudar.** O laudo identifica a árvore lida e o recibo guardado (x_laudo_1.md:3); segundo o dado fornecido, o digest cobre a árvore inteira, exceto `app/docs` [nao verificado]. Avanços da main apenas em `app/docs/` não alteram essa parte coberta [nao verificado]. Se o merge de f2 mudar `bin/` ou `CLAUDE.md`, o digest muda e é necessário novo opus final [nao verificado]. Não há no dado o diff de f2 para confirmar se ele altera esses caminhos [nao verificado].
-
-3. **Lei viva que contrarie o aval:** nenhuma [nao verificado].
-
-## 12/12 05:34 · sessao 1f7d9bce5186 · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: achado bloqueia 0 | proximo: conferir digest do merge apos pouso_f4 | onde: bin/disjuntor.py:2471
-
-1. **O aval confere com os anexos nos pontos perguntados.**
-
-   - O laudo aprova o pouso de **f5cc82e9b + 5e828039e**, registra HEAD `5e828039e` e recibo iniciado por `fb1a5dc9`; o RELATO associa esses commits às duas obras e registra a aprovação. O aval cita a mesma aprovação e o mesmo prefixo do recibo. `x_laudo_1.md:1`, `x_laudo_1.md:3`, `x_laudo_1.md:4`, `x_relato_trechos.md:2101`, `x_relato_trechos.md:2103`, `x_aval.txt:1`.
-   - O laudo diz que o diff toca somente `CLAUDE.md` e os dois `.ref` de `bin/tests`; o patch fornecido mostra esses três arquivos, sem código de produto nem mudança da HOOK-STOP-9G. Isso confere com a proibição do aval de misturá-los. `x_laudo_1.md:10`, `x_diff_wt.patch:1`, `x_aval.txt:1`.
-   - O RELATO primeiro registra a espera pela HOOK, mas o corte posterior **HOOK-VOLTA-A-FILA-1112-1705** a coloca atrás do comboio e informa que o `pouso_f4` da AVAL-CONFERIDO f2 estava em voo. O aval posterior manda pousar depois desse `pouso_f4`, sem esperar a HOOK: não há divergência entre essas pontas. A conclusão efetiva do `pouso_f4` é **[não verificado]**. `x_relato_trechos.md:2103`, `x_relato_trechos.md:2132`, `x_aval.txt:1`.
-
-2. **O recibo pode continuar válido, mas a validade após a f2 precisa ser conferida no diff real do merge.** O digest é do **diff entre a base e a árvore do merge**, excluindo `app/docs/`, e não de todos os arquivos presentes na árvore. Portanto, commits anteriores apenas em `app/docs/` não alteram esse digest; e a f2 tocar `bin/` ou `CLAUDE.md` na main **não invalida automaticamente** o recibo se o diff final desta obra, relativo à nova main, conservar os mesmos registros cobertos. `bin/disjuntor.py:2448`, `bin/disjuntor.py:2471`.
-
-   Se a f2 ou a resolução do merge alterar esse diff coberto, o digest muda: `fb1a5dc9…` deixa de casar e será necessário **novo opus final com recibo para o digest que pousa**. O conteúdo e o resultado efetivo da f2, assim como o digest futuro, são **[não verificado]**. `bin/disjuntor.py:2542`, `bin/disjuntor.py:2556`, `bin/disjuntor.py:2566`.
-
-3. **Lei viva que contrarie o aval: nenhuma encontrada.** A lei exige suite verde antes de cada pouso e recibo correspondente ao diff guardado; são condições para executar o pouso, compatíveis com a ordem dada pelo aval. A suite da árvore que vier a pousar está **[não verificado]**. `CLAUDE.md:159`, `bin/disjuntor.py:2532`, `x_aval.txt:1`.
-
-A conferência ficou em leitura; não foi criado `r.md` nem alterado arquivo. [não verificado]
-
-## 12/12 05:33 · sessao a6421ed3044b · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: achado bloqueia 0 | proximo: confirmar fim do pouso_f4 e conferir digest e recibos na nova base | onde: bin/disjuntor.py:2471
-
-**1. O aval confere com o laudo e com o trecho mais recente do RELATO.** A ordem de pouso mudou no corte posterior. `x_aval.txt:1`, `x_laudo_1.md:1`, `x_relato_trechos.md:2132`. [nao verificado]
-
-- **(a) Aprovação.** O laudo aprova exatamente `f5cc82e9b` e `5e828039e`. O `guardado` começa por `fb1a5dc9`, e o RELATO registra a aprovação às 16:20. `x_laudo_1.md:1`, `x_laudo_1.md:3`, `x_relato_trechos.md:2101`, `x_relato_trechos.md:2103`.
-- **(b) Escopo.** O diff fornecido toca somente `CLAUDE.md` e os dois `.ref` em `bin/tests/`, `claude_md_linhas.ref` e `claude_md_regras.ref`. Zero código de produto e zero alteração da HOOK-STOP-9G nesse diff. Os dois blocos de regra estão na cópia em `CLAUDE.md:162` e `CLAUDE.md:220`. A identidade Git da cópia e a reprodução do diff pelos SHAs ficam `[nao verificado]`. `x_laudo_1.md:10`, `CLAUDE.md:162`, `CLAUDE.md:220`.
-- **(c) Fila.** A diferença de ordem tem as duas pontas no RELATO. Às 16:20, o pouso ainda estava anotado para depois da HOOK-STOP-9G. Às 17:01, `HOOK-VOLTA-A-FILA-1112-1705` substituiu os cortes 1235 e 1700, botou a HOOK atrás do comboio e registrou `pouso_f4` da AVAL-CONFERIDO f2 em voo. O aval manda usar a próxima vaga depois desse pouso. O desfecho do `pouso_f4` está `[nao verificado]`. `x_relato_trechos.md:2103`, `x_relato_trechos.md:2129`, `x_relato_trechos.md:2132`, `x_aval.txt:1`. [nao verificado]
-
-**2. O `APROVA-DIFF` vale enquanto o diff guardado for idêntico.** O código calcula o SHA-256 dos registros do **diff entre o `HEAD` atual da main e a árvore que o commit do merge gravará**, excluindo `app/docs/`. Um avanço só em `app/docs/` preserva o recibo se os demais registros do diff ficarem iguais. `bin/disjuntor.py:2460`, `bin/disjuntor.py:2471`, `bin/commit_msg.sh:36`.
-
-- **Se a f2 pousar antes**, uma mudança dela em `bin/` ou `CLAUDE.md` que esteja igual na nova base e na árvore resultante fica fora do diff deste pouso. Portanto, tocar esses caminhos na f2, por si só, **não invalida** o recibo. Se a f2 mudar algum registro coberto do diff deste pouso, inclusive o blob de base do próprio `CLAUDE.md` ou de um `.ref` alterado, o `fb1a5dc9` deixa de valer. Com os `.ref` acionando a guarda, o novo digest exige novo opus final e recibo correspondente. `bin/disjuntor.py:2471`, `bin/disjuntor.py:2542`, `bin/disjuntor.py:2556`, `bin/disjuntor.py:2565`.
-- **Neste caso**, o RELATO registra `95746e717` e o digest `82ffb732` da própria f2. Os caminhos exatos desse commit e o digest de MENOS-E-MAIS sobre a main após a f2 estão `[nao verificado]`. A porta exige recibo por identidade `OBRA:` declarada no merge. O anexo mostra o de MENOS-E-MAIS. Se ENTRADA-DE-OBRA também constar como identidade no merge, o recibo próprio dela está `[nao verificado]`. `x_relato_trechos.md:2129`, `x_laudo_1.md:3`, `bin/disjuntor.py:2373`, `bin/disjuntor.py:2545`.
-
-**3. Lei viva que contrarie o aval de fila:** nenhuma encontrada. O pouso segue sujeito à suite verde, à separação de instrumento e produto e ao recibo do diff efetivo. `CLAUDE.md:159`, `.claude/skills/raias-e-pouso/SKILL.md:46`, `.claude/skills/codex-e-agentes/SKILL.md:28`, `x_aval.txt:1`.
-
-_12533 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12538 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
