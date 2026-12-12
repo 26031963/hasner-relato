@@ -2427,6 +2427,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 00:22 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO recorte_c79/r.rc (00:19 rc=001): candidata e mutantes verdes, inteira pre-opus VERMELHA (Ran 20106, failures=34 errors=65; NameError frota_mensal_do, ImportError identidade_da_conexao, dubles SimpleNamespace); 1a inteira da obra, LACO-SUITE nao dispara; construtor_c80 lancado para curar as quedas (classe A diff / B base)
 - 00:23 colhido PREVISTO-ZERADO-SEM-GUARDA recorte_c3/r.rc (00:21 rc=000): candidata, mutantes e inteira pre-opus verdes (19941 OK); verif_c3 Codex lancado
 - 00:23 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 recorte_c24/r.rc (00:22 rc=000): candidata 146 OK, m2-m5 mortos, inteira pre-opus verde (19954 OK); verif_c24 Codex lancado
+- 00:27 colhido PREVISTO-ZERADO-SEM-GUARDA verif_c3/r.rc (00:26 rc=0): achado -- mutante (9, 2026) fixo sobrevive aos testes dos dois escritores (test_previsto_zerado_sem_guarda.py:47); producao e escopo confirmados; construtor_c4 endurece o teste (guarda com outro par)
+- 00:29 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 verif_c24/r.rc (00:27 rc=0): bloqueia 1 (views_pend.py:52, tela cai em universo_empresa) = o B2 ja DECIDIDO PELA LEI 23:46 (pre-existente, dono ESTRUTURA, PERGUNTA-SEM-SELO (3)) -- nao segura a obra; filtro piso 60, juiz, escopo e quem-mais-le OK; mutante [:1] em _intervalos_a_conferir sobrevive -> construtor_c25 (so teste, 2 HPDs). LACO nao dispara (onde igual ao c23, bloqueios 2->1)
+- 00:31 colhido PAR-PELO-TURNO recorte_p28/r.rc (00:29 rc=10): candidata 6135ee435 vermelha (707 testes, 40F+1E; unicos 20->36: 16 NOVAS, quase todas test_o280_bateria_da_lei e F*/i26 da tolerancia; 10 curadas); m01-m03 derrubam (+1/+1/+2). LACO nao dispara (recorte, nao inteira; sem verificador). construtor_p29: cura as NOVAS pela bateria da lei (assercoes intocadas), classifica as AINDA em A/B (s5b e c2u inclusos)
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7725,6 +7728,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 00:31:26 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ed725c67f2 (430 car., na trilha privada)
 
 **12/12 00:21:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:26934cf569 (367 car., na trilha privada)
 

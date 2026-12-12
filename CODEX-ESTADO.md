@@ -1,7 +1,103 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 00:23** · publicado em **12/12/2026 00:24** (UTC-3)
+> Ultima resposta processada: **12/12/2026 00:32** · publicado em **12/12/2026 00:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 00:32 · sessao 0496c13d672b · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
+
+Entreguei o [r.md](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:1).
+
+O teste `test_lista_completa_de_dois_dias_hpd_abaixo_do_piso_de_60` exige a lista inteira, na ordem `[('Seg', 30, 60), ('Ter', 30, 60)]`. Em memória, a candidata passou e o m6 falhou nessa igualdade. O `[:1]` acrescentado ao retorno de `_intervalos_a_conferir` deixou só `[('Seg', 30, 60)]`. [Asserção](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:62) · [m6.patch](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/mutantes_c25/m6.patch:10) [nao verificado]
+
+A execução em memória usou os métodos da cópia e um dublê do modelo Django. O comando do recorte parou na importação de `django.core`. Recorte Django, RED no Django e certificação [nao verificado]. [manage.py](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/manage.py:11)
+
+```text
+Cobre os dois dias HPD na lista de intervalos abaixo do piso
+
+OBRA: INTERVALO-ABAIXO-DO-MINIMO-1112-0912
+quem-mais-le: lista de Pendências de Cadastro em app/relatorios/pendencias.py:169 e app/relatorios/views_pend.py:115.
+LEI-AKITA: origem=app/relatorios/pendencias.py:137, testemunha=app/escala/models.py:577, RED=app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:62 com app/mutantes_c25/m6.patch:10, quem-mais-le=app/relatorios/views_pend.py:115, juizes novos=0, padrao=n/a (instrumento)
+```
+
+## 12/12 00:30 · sessao f3027450ec80 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+**c80 bloqueada por um arquivo fora do censo.** O mutante C7 ainda procura `transaction.atomic()`, mas o receiver passou a usar `transaction.atomic(using=using)`. Reproduzi a falha em memória na c79 e o mesmo teste passou em `3a19d37ec`. A retomada depende de incluir o auxiliar no censo. [Âncora do mutante](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/chamados/tests/e4b_c6_verificar.py:67)
+
+O [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:10) registra as 99 entradas do anexo, com 90 classificações A e nove em aberto. Conforme a ordem de parar, a única alteração foi o relatório. As curas e os patches RED-CERTO ficaram pendentes, com os mutantes propostos e seus testes descritos no [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:268). [nao verificado]
+
+## 12/12 00:30 · sessao 82b55c178efd · PREVISTO-ZERADO-SEM-GUARDA · construtor · origem=Code
+
+Entregue em [app/r.md](/home/ronald/wt-codex-previsto-zerado-sem-guarda-225748/app/r.md:1), com a mensagem de commit. Os dois testes novos usam a guarda em 10/2026 e verificam que cada escritor preserva outubro e invalida setembro. As asserções originais foram mantidas. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:55–98`
+
+O [m4.patch](/home/ronald/wt-codex-previsto-zerado-sem-guarda-225748/app/mutantes_c4/m4.patch:1) fixa `(9, 2026)` nos dois escritores. Com persistência simulada, os cinco testes passaram com o código do HEAD. Com m4, `test_post_save_respeita_guarda_em_outra_competencia` e `test_invalidar_fechamento_respeita_guarda_em_outra_competencia` falharam porque setembro ficou indevidamente preservado. Ao remover o `exclude` e o `continue` da guarda em memória, ambos falharam porque outubro foi invalidado. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:87–97`
+
+O comando Django parou na importação de `django.core`. Suíte e RED integrados [nao verificado]. `app/manage.py:10–18`
+
+## 12/12 00:29 · sessao 007dc70630ba · - · - · origem=Ronald (tmux)
+
+O censo tem um sítio externo demonstrado. O mutante `coleta_sem_confirmacao` precisa acompanhar `transaction.atomic(using=using)` em `chamados/signals.py:132`. Sua âncora e seu preflight estão em `chamados/tests/e4b_c6_verificar.py:66–68,181–185`.
+
+Confirmei por AST que a trava de fila e os falsos escritores da edição humana surgiram depois de `3a19d37ec`. As referências e propostas de cura foram enviadas ao construtor. `chamados/tests/test_e1_v7_catracas.py:90–132,158–164,390`, `escala/tests/test_d3_guarda_da_linha_celula.py:86–109,152–164,204`.
+
+A publicação incondicional explica o bloqueio do E2 síncrono. A causa interna da falha que entra pelo consumidor JV3 e a contagem de disputas da bateria de férias seguem [nao verificado]. `ponto/portas/celula.py:1331`, `chamados/reconciliador.py:106–116,1873–1895`, `chamados/tests/test_jv3_reconciliar_vira_vigia.py:140–155`, `ponto/tests/test_bateria_bo0611_05_ferias_desligado.py:645–649`.
+
+## 12/12 00:28 · sessao 207266432959 · - · - · origem=Ronald (tmux)
+
+Confirmei classe A para C5, C5d, C5e e OS6. A reprodução local da c79 deu 12 erros C5 e oito falhas OS6. Os módulos passaram na base em memória. As causas estão nos recortes de fonte e dublês que ficaram sem os campos e dependências introduzidos na c79. `ponto/tests/test_cadastro_futuro_c5.py:71`, `ponto/tests/test_cadastro_futuro_sem_banco.py:32`, `ponto/tests/test_os6_turno_aberto_saida.py:350`
+
+O selo de edição humana passou na base e acusou duas leituras como escritas na c79. A cura proposta centraliza os campos da foto usados pela porta e pelo modelo. O chokepoint também acusa uma escrita nova que precisa ser declarada sob a operação existente `lavrar_veredito`. `escala/tests/test_d3_guarda_da_linha_celula.py:105`, `ponto/portas/celula.py:1153`, `chamados/models.py:3886`, `ponto/portas/celula.py:1242`
+
+O mutante C7 existente exige correção da âncora textual em arquivo fora do censo. A definição procura `transaction.atomic()` e o signal passou a usar `transaction.atomic(using=using)`. `chamados/tests/e4b_c6_verificar.py:66`, `chamados/signals.py:132`
+
+A origem das oito diferenças ORM nas férias segue [nao verificado]. O agregador de disputas abertas já existia na base. `chamados/services/disputa_emissao.py:540`, `ponto/tests/test_bateria_bo0611_05_ferias_desligado.py:648`
+
+## 12/12 00:27 · sessao 624e713fc746 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | proximo: corrigir e provar o GET do DP com geradora legível e vínculo ativo ilegível | onde: app/relatorios/views_pend.py:52
+
+**1. B1 — o filtro foi curado. A abertura da tela ainda falha.** O relatório consome `TipoEscala.violacoes_intervalo_piso_legal()`, a mesma fonte de `_validar_intervalo_piso_legal`, e publica apenas as ocorrências cujo piso já calculado é 60. A projeção só formata o dia e os minutos. O `clean()` continua recusando infrações do piso de 15. [app/relatorios/pendencias.py:137] [app/escala/models.py:577] [app/escala/models.py:591] [app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:74]
+
+Reproduzi em memória, com as funções da cópia e dublês de consulta, o caso que bloqueou a c23. A célula de hoje aponta para um vínculo legível que vence hoje, e o vínculo ativo tem semanal `'0,1,'`. Para um colaborador sem apuração, a porta do dia escolhe a geradora e o auxiliar devolve `{}`. Logo depois, `universo_empresa` escolhe o ativo e, ao consultar um dia anterior sem célula, propaga `ValueError`. A view para na linha 52, antes da lista e do `render`. [app/relatorios/views_pend.py:17] [app/relatorios/views_pend.py:52] [app/relatorios/views_pend.py:108] [app/relatorios/views_pend.py:115] [app/escala/alimentacao.py:281] [app/escala/services/furos_diarios.py:300] [app/escala/services/furos_diarios.py:315] [app/escala/models.py:825] [app/escala/models.py:1090]
+
+**2. B2 — preexistente no diff fornecido, sem agravamento no Ranking.** Na base reconstruída, `views_pend.py:26` já chamava o mesmo `universo_empresa`. O leitor semanal da base em `models.py:833` tem a mesma conversão que a candidata em `models.py:825`, e a chamada da base reproduziu o mesmo `ValueError` em memória. Pelo diff, `furos_diarios.py:300` e `:315` são as mesmas linhas nas duas versões. O Ranking HTML e PDF continuam passando o agregado original ao serviço. A injeção dos avisos é exclusiva de `cadastro=True`. [x_diff_base_c24.patch:1] [app/relatorios/views_pend.py:51] [app/escala/services/furos_diarios.py:300] [app/escala/services/furos_diarios.py:315] [app/relatorios/views.py:1705] [app/relatorios/views.py:1736]
+
+No ensaio, uma encerrada legível que cobre a janela deu `sem_escala` nas duas versões e daria `sem_dia` com a seleção por data. Um semanal que começa em `ref`, precedido por um 12x36 sem fase, deu `sem_dia` nas duas versões e daria `limbo` com a seleção por data. São os deltas da migração estrutural, encaminhados pela decisão B. O bloqueio desta revisão é o GET exigido no B1. [app/escala/services/furos_diarios.py:289] [app/escala/services/furos_diarios.py:300] [app/escala/services/furos_diarios.py:315] [app/escala/alimentacao.py:213] [app/escala/alimentacao.py:297] [app/escala/models.py:816] [app/templates/relatorios/ranking_furos.html:47] [x_decide_b2_r.md:3]
+
+**3. Juiz — mesmo veredito no `clean()`, com assinatura interna alterada.** O `clean()` preserva a ordem semanal → HPD na ordem do mapa → par padrão → validação da janela. Permanecem a jornada bruta com virada à meia-noite, os pisos 0/15/60 e as dispensas por turno padrão incompleto, modo fixo sem par completo e HPD sem pausa declarada. Comparei 5.184 entradas em memória contra o `models.py` reconstruído, cujo blob bateu com `888b369b4`: mesmos resultados e primeiras mensagens do piso. A chave HPD `'00'` e o semanal `'0,1,'` continuam aceitos no `clean()`. O juiz da base continua sem isenção por indenização ou SDF. A lista exclui ocorrências indenizáveis e o template deixa SDF para conferência manual. [x_diff_base_c24.patch:1] [app/escala/models.py:17] [app/escala/models.py:347] [app/escala/models.py:577] [app/escala/models.py:668] [app/escala/tests/test_hpd_art71.py:11] [app/escala/tests/test_intervalo_piso_art71_cadastro.py:45] [app/relatorios/pendencias.py:165] [app/templates/relatorios/pendencias_cadastro.html:25]
+
+**4. Escopo literal — conforme no diff fornecido.** Os sete blobs da cópia batem com os do diff. Fábrica da célula, mecanismo de pauta, motor v2, competência exportada, `GUARDA_COMPETENCIA` e `core/juizes.py` ficam fora desse diff. Os tratamentos novos de erro devolvem mensagem ao DP. A seleção de vínculo reutiliza a porta existente, e os auxiliares novos recebem a data explicitamente da view, que usa `timezone.localdate()`. O merge-base pelo Git e a posição da regra no contrato da ABRANGÊNCIA estão [nao verificado]. [x_diff_base_c24.patch:1] [app/relatorios/pendencias.py:145] [app/relatorios/pendencias.py:153] [app/relatorios/pendencias.py:170] [app/relatorios/views_pend.py:25] [app/relatorios/views_pend.py:107] [x_aval_1615.txt:1]
+
+**5. Testes — motivo certo para o piso. Falta o GET do contraexemplo.** As mensagens integrais amarram a recusa da 157 e do HPD ao Art. 71. Os casos de 390 minutos brutos, override de 30 com escalar de 60, pausa de 59 e piso de 15 fora do aviso distinguem a regra aplicada. Os GETs cobrem a lista e os avisos nas fixtures atuais. O teste com sucessor ativo futuro chama só `_linhas_semanais_ilegiveis`, e a fixture do GET põe o semanal ilegível no vínculo que o próprio auxiliar encontra. [app/escala/tests/test_intervalo_piso_art71_cadastro.py:13] [app/escala/tests/test_hpd_art71.py:28] [app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:29] [app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:74] [app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:126] [app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:153] [app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:182] [nao verificado]
+
+**Mutante sobrevivente no ensaio:** acrescentar `[:1]` à lista devolvida por `_intervalos_a_conferir`. Os seis testes puros passaram com e sem o mutante. Com dois HPDs abaixo do piso, a candidata devolveu `[('Seg', 30, 60), ('Ter', 30, 60)]`, e o mutante perdeu a terça. O anexo registra 146 OK, m2–m5 mortos e 19.954 OK na suíte inteira. Execução Django do mutante extra e reprodução independente desses recibos [nao verificado]. [app/relatorios/pendencias.py:137] [app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:19] [x_recorte_c24.txt:1] [nao verificado]
+
+**6. Quem mais lê.** Pendências de Cadastro ganha `CADASTRO_ILEGIVEL` por colaborador e uma linha por tipo vigente, com link para o wizard quando o tipo é editável. O wizard mantém sua própria autorização. Espelho também chama `_base`, com o argumento de data explícito e sem injeção de avisos. Sua partição continua exigindo `apurado` com furo ou órfã. Ranking HTML/PDF conserva a chamada e a classificação da base. [app/relatorios/pendencias.py:17] [app/relatorios/pendencias.py:153] [app/relatorios/pendencias.py:179] [app/relatorios/views_pend.py:51] [app/relatorios/views_pend.py:115] [app/relatorios/views_pend.py:124] [app/templates/relatorios/pendencias_cadastro.html:23] [app/escala/views_wizard.py:64] [app/relatorios/views.py:1705] [app/relatorios/views.py:1736]
+
+Admin, wizard, cópia, reclassificação e aceite de folga chegam ao `save()` com `full_clean()` e conservam o veredito do cadastro. A 157 consta no material fornecido, e a fixture exige `('Padrão', 0, 60)`. Vigência, isenções, incidência da queda e exibição real em produção [nao verificado]. [app/escala/admin.py:11] [app/escala/views_wizard.py:98] [app/escala/services/cadastro_tipo.py:136] [app/escala/services/cadastro_tipo.py:309] [app/escala/services/cadastro_tipo.py:376] [app/escala/services/cadastro_tipo.py:391] [app/chamados/services/limbo_folgas.py:91] [app/escala/models.py:782] [x_aval_1615.txt:1] [app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:161]
+
+## 12/12 00:26 · sessao cb6da1d3b755 · PREVISTO-ZERADO-SEM-GUARDA · verificador · origem=Code
+
+RESUMO: achado | proximo: variar o par na guarda dos testes dos dois escritores | onde: app/ponto/tests/test_previsto_zerado_sem_guarda.py:47
+
+1. **Mesma autoridade.** `invalidar_previsto` exclui cada par exato `(mes, ano)` da `GUARDA_COMPETENCIA`. `invalidar_fechamento` pula esse mesmo par antes da contagem e do update. Ambos seguem o veto por chave de `restaurar_fechamento`. O recálculo lê a mesma tabela e, para barrar por competência entregue, também exige exportação vigente da empresa. A tabela ficou intocada no diff fornecido e sua única chave na cópia é `(9, 2026)`. `app/ponto/services/fechamento.py:39–53,747–749,1079–1087,1674–1675,1866–1878,1953–1960,1997–2009` · `x_diff_base_c3.patch:1`
+
+2. **Exportada sem linha e aberta seguem invalidando como na base.** Fora da guarda, os filtros e os updates são os mesmos: o carimbo de frescor não nulo é zerado e `atualizado_em` avança. `somente_leitura` conta as mesmas linhas fora da guarda. O sinal de escala, a edição de ausência, as duas rotas de justificativa e o lote da tela mantêm suas chamadas. `cadastro_tipo` chega à invalidação pela porta da frota. O trecho citado de `vinculo.py` chama a regeneração de células. Em um intervalo misto, a redução da contagem corresponde às linhas do par guardado. `app/ponto/services/fechamento.py:1953–1960,1997–2015` · `app/docs/LEIS.md:156` · `app/escala/signals.py:137–146` · `app/ponto/services/ausencia.py:182–195` · `app/ponto/services/justificativa.py:235–237,530–532` · `app/ponto/views.py:1883–1885` · `app/escala/services/cadastro_tipo.py:353–372` · `app/ponto/portas/celula.py:115–129` · `app/colaboradores/services/vinculo.py:959–968`
+
+3. **A c3 preserva o que o c6b prova.** A falta aprovada entra no insumo da folha antes e depois da edição. A mudança de data produz dois trechos de um dia. Com corte no dia 21, `10/10`, `10/11` e `10/12` caem respectivamente nas competências 10, 11 e 12, todas fora da guarda. O teste confirma a edição, exige que outubro e dezembro percam o carimbo e que novembro o mantenha. Em memória, unir os dois trechos num intervalo único também zerou novembro, derrubando a asserção do meio. `app/ponto/turnos.py:2608–2614,2931–2947` · `app/ponto/services/ausencia.py:126–139,182–195,646–670` · `app/ponto/janelas.py:22–45` · `app/ponto/services/fechamento.py:39–53` · `app/ponto/tests/test_lote7_fato_de_ausencia_acorda_projecao.py:63–86,403–417`
+
+4. **Os testes provam os efeitos certos, mas deixam passar um veto fixo.** Eles cobram a preservação do carimbo e do toque em setembro e a invalidação dos dois carimbos em outubro, com uma exportação registrada. Como a guarda da fixture contém sempre setembro, este mutante passou nas três asserções com persistência simulada. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:36–79`
+
+   ```diff
+   -    for mes, ano in GUARDA_COMPETENCIA:
+   +    for mes, ano in ((9, 2026),):
+   …
+   -            if (_m, _a) in GUARDA_COMPETENCIA:
+   +            if (_m, _a) == (9, 2026):
+   ```
+
+   Ao mover a única chave para outubro em memória, a candidata preservou outubro e invalidou setembro. O mutante fez o inverso pelos dois caminhos. Esse mutante na suíte inteira fica [nao verificado]. O recorte fornecido registra as falhas de m1, m2 e m3 e o `OK` da candidata na suíte de 19.941 testes. `app/ponto/services/fechamento.py:1953–1960,1997–2009` · `x_recorte_c3.txt:1–8`
+
+5. **Escopo respeitado no diff fornecido.** A mudança de produção se limita aos dois escritores, sem `except`, fallback ou juiz novo e sem alteração em `motor_calculo_v2.py`. O `except Exception` preexistente segue no mesmo caminho. Os dois escritores deixam 09/2026 fora do update. A criação da linha de setembro é da fixture. Escritas efetivas em produção e a confirmação independente do hash Git ficam [nao verificado]. `x_diff_base_c3.patch:1` · `x_brief.md:18–22` · `app/ponto/services/fechamento.py:1953–1960,1997–2020` · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:36–38`
 
 ## 12/12 00:23 · sessao b356f7aeeb0c · CANARIO-MODELO · sonda · origem=Code
 
@@ -132,59 +228,4 @@ A varredura AST reproduziu, na candidata, 1 ocorrência no contrato de sobreposi
 - **(b) Contagem de asserts.** Base e main contam 87. A candidata conta 88, por um `assertTrue(callable(...))` que sucede à extração obrigatória da função real. Registrar 88 se mantiver o `assert` é legítimo, mas ele não acrescenta um RED de negócio. A alteração mínima é remover apenas esse `assert` redundante e preservar 87, o carregamento do escritor e as verificações de PKs e fecho. `app/chamados/tests/test_e4c_f5_duble_conforme.py:32`, `app/chamados/tests/e4_apoio.py:8`, `app/chamados/tests/test_e4_backfill_porta_c3.py:355`, `app/chamados/tests/test_e4_backfill_porta_c3.py:357`, `app/chamados/tests/test_e4_backfill_porta_c3.py:370`, `app/chamados/tests/test_e4_backfill_porta_c3.py:384`.
 - **A3.** A chamada observada é à casca, que delega ao escritor real. A evidência da persistência deve observar `_carimbar_validacao`. Se mantiver a guarda no núcleo, preservar o caso da resposta que muda sob a trava e cobrir a segunda janela após o commit da saída, pois a candidata desativa a classificação na iteração seguinte e o teste via lote fixa a classe A por dublê. `app/chamados/services/acoes_disputa.py:13`, `app/chamados/tests/test_f5_v5_guarda_sob_trava.py:752`, `app/chamados/services/validacao.py:790`, `app/chamados/services/validacao.py:796`, `app/chamados/services/validacao.py:844`, `app/chamados/services/validacao.py:859`, `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:757`.
 
-## 11/12 23:59 · sessao 1fb67a215786 · - · - · origem=Ronald (tmux)
-
-Classificação dos sete resultados atribuídos a mim: **(a), incompatibilidades introduzidas pelo diff com provas existentes**. A comparação usa as cópias da candidata e da main. A3 conserva uma guarda real sob a trava, e a asserção antiga observava a casca que hoje chama essa guarda. [models.py](/home/ronald/codex_ws/38b29cdf0e1d71273ae76be166e880c96c6bb232/app/chamados/models.py:2090) [registro_batida.py](/home/ronald/codex_ws/38b29cdf0e1d71273ae76be166e880c96c6bb232/app/ponto/registro_batida.py:204) [validacao.py](/home/ronald/codex_ws/38b29cdf0e1d71273ae76be166e880c96c6bb232/app/chamados/services/validacao.py:789)
-
-- **C7**. O novo import do veto encontra um dublê que só exporta `pergunta_em_voo`. Expor o veto com `False` na fixture específica da C7 preserva a prova da releitura da tranca. Em memória, com os corpos reais do compositor e o prefetch ORM dublado para lista vazia, a candidata reproduziu o erro, a main passou e a fixture ajustada passou. [test_e4b_classe_e_memoria.py](/home/ronald/codex_ws/38b29cdf0e1d71273ae76be166e880c96c6bb232/app/chamados/tests/test_e4b_classe_e_memoria.py:337) [test_e4b_c4v14_memoria.py](/home/ronald/codex_ws/38b29cdf0e1d71273ae76be166e880c96c6bb232/app/chamados/tests/test_e4b_c4v14_memoria.py:132)
-- **Cinco testes mensais**. O registrador passou a importar `batida_reutilizavel` do próprio módulo. A fixture substitui esse módulo e só expõe `batida_agendada_cobre_celula`. Exportar também o corpo real de `batida_reutilizavel` na fixture corrige os cinco casos. Reproduzidos os cinco `ImportError` na candidata e os cinco verdes tanto na main quanto na candidata com o ajuste em memória. [registro_batida.py](/home/ronald/codex_ws/38b29cdf0e1d71273ae76be166e880c96c6bb232/app/ponto/registro_batida.py:204) [test_razao_sobra_c15n_sem_banco.py](/home/ronald/codex_ws/38b29cdf0e1d71273ae76be166e880c96c6bb232/app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:91)
-- **A3**. A main relê a classe sob a trava antes de chamar a casca. A candidata deixou a releitura em `validar_pergunta`, que o mock de `acao_validar_pergunta` impede de executar. Usar a casca e a validação reais, manter a interposição e exigir zero chamadas a `_carimbar_validacao`, a recusa com `_motivo_fora_de_a()` e nenhuma decisão de validação. A microprova em memória confirmou guarda e recusa com zero carimbos. A execução do teste com Django permanece [nao verificado]. [main validacao.py](/home/ronald/codex_ws/50a0afb515e1edc28cd1c112a718a2f0976b09e3/app/chamados/services/validacao.py:1186) [validacao.py](/home/ronald/codex_ws/38b29cdf0e1d71273ae76be166e880c96c6bb232/app/chamados/services/validacao.py:769) [test_f5_v5_guarda_sob_trava.py](/home/ronald/codex_ws/38b29cdf0e1d71273ae76be166e880c96c6bb232/app/chamados/tests/test_f5_v5_guarda_sob_trava.py:752)
-
-## 11/12 23:53 · sessao dbc2dd80c1d6 · PREVISTO-ZERADO-SEM-GUARDA · construtor · origem=Code
-
-Entregue em [app/r.md](/home/ronald/wt-codex-previsto-zerado-sem-guarda-225748/app/r.md:1). O c6b agora usa 10/10, 10/11 e 10/12 de 2026. As asserções continuam exigindo três competências distintas, outubro e dezembro invalidados e novembro preservado. O censo da classe encontrou apenas o c6b usando 09/2026. [Teste](/home/ronald/wt-codex-previsto-zerado-sem-guarda-225748/app/ponto/tests/test_lote7_fato_de_ausencia_acorda_projecao.py:403) · [Censo](/home/ronald/wt-codex-previsto-zerado-sem-guarda-225748/app/r.md:5) [nao verificado]
-
-O mutante substitui os trechos separados por um único intervalo do menor início ao maior fim. Com persistência simulada, ele invalidou novembro e fez o teste falhar na asserção do meio. [Mutante e RED](/home/ronald/wt-codex-previsto-zerado-sem-guarda-225748/app/r.md:6) [nao verificado]
-
-Suite Django [nao verificado]. O comando solicitado parou na importação de `django.core`. [app/manage.py](/home/ronald/wt-codex-previsto-zerado-sem-guarda-225748/app/manage.py:11) [nao verificado]
-
-## 11/12 23:49 · sessao bbde29468afe · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: conferir a sonda O277.py e medir exportacao | onde: app/docs/GRADE-MESTRA.json:180
-id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
-O277 [nao verificado]	63 [nao verificado]	113 [nao verificado]	125 [nao verificado]	281 [nao verificado]	nao-medido	OBRA [nao verificado]	A saida fornecida mostra 63, 113 e 125 na categoria semanal_sem_flag_sdf e 281 no acumulado; O277.py nao foi localizada na copia para confirmar o cabecalho e o significado das colunas. O corte leva a OBRA se 125 for o total de colabs distintos. [nao verificado]
-
-## 11/12 23:48 · sessao da7ac56c8eb8 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: bloqueia 1 | proximo: disponibilizar O10.py para identificar a obra e interpretar as contagens | onde: O10.py:1 [não verificado]
-
-id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
-[não verificado]	[não verificado]	[não verificado]	[não verificado]	[não verificado]	nao-medido	[não verificado]	O10.py não está na cópia; a saída informa pedido_sem_par: 16 17 em 10, 18 19 em 11 e 10+11 33 36, mas não identifica o significado de cada contagem [não verificado].
-
-## 11/12 23:48 · sessao efac9f5f525b · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: bloqueia 1 | proximo: conferir script e dinheiro exportado | onde: app/docs/BACKLOG.md:2774
-
-id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
-JV1-MERGE-FILA	0 [nao verificado]	0 [nao verificado]	0 [nao verificado]	[nao verificado]	nao-medido	[nao verificado]	[nao verificado]: saída fornecida indica zeros, mas o script não está na cópia para conferir o significado das colunas; dinheiro exportado errado não foi demonstrado.
-
-## 11/12 23:47 · sessao fc7c4ae13dff · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: bloqueia 1 | proximo: obter o script para corrigir a sonda | onde: [nao verificado]
-
-id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
-[nao verificado]	1	1	1	10: 4; 11: 1; total: 5	nao-medido	SONDA-FALHOU	ERROR chamados.materializacao best-effort falhou: operacao=tipo_marco_divergente; causa=Exception('marcos_faltantes=S x ata=E') [nao verificado]
-
-```python
-# Correção não verificável: JUIZ-DE-DONO-DO-DIA.py não foi localizado na cópia.
-```
-
-As contagens reproduzem a saída fornecida, mas o significado das colunas e o nome da obra não puderam ser conferidos no script. [nao verificado]
-
-## 11/12 23:46 · sessao 43d2ce2ee3e9 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: bloqueia 1 | proximo: disponibilizar a sonda para interpretar os campos e medir dinheiro exportado errado | onde: [não verificado]
-id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
-[não verificado]	[não verificado]	[não verificado]	[não verificado]	[não verificado]	nao-medido	INDETERMINADO	saída contém zeros, mas a sonda e os significados das colunas não foram encontrados na cópia; dinheiro exportado errado não aparece no dado [não verificado]
-
-_12351 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12358 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
