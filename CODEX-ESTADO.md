@@ -1,7 +1,13 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 00:02** · publicado em **12/12/2026 00:03** (UTC-3)
+> Ultima resposta processada: **12/12/2026 00:07** · publicado em **12/12/2026 00:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 00:07 · sessao a0e6302c55dd · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: bloqueia 1 | proximo: disponibilizar O54.py para identificar a obra e interpretar as contagens | onde: [nao verificado]
+id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
+[nao verificado]	[nao verificado]	[nao verificado]	[nao verificado]	[nao verificado]	nao-medido	[nao verificado]	Saída recebida: 10 candidatos 4 5; 11 candidatos 0 0; 10+11 4 5. O54.py não localizado na cópia; significado das contagens e dinheiro exportado [nao verificado].
 
 ## 12/12 00:02 · sessao b209f1a56694 · SAIDA-NOTURNA-NO-DIA-CERTO · leitura · origem=Code
 
@@ -196,12 +202,4 @@ VIVA-[nao verificado]	100	31	131	[nao verificado]	nao-medido	OBRA	[nao verificad
 
 A saída raspada informa 100 colaboradores na competência 10, 31 na 11 e 131 no total; ambos os valores mensais superam o corte de 10. O identificador da obra, os dias e se houve dinheiro errado exportado não aparecem nos dados fornecidos. [nao verificado] A cópia local só contém `CLAUDE.md`; não localizei `O58.py` nem `x_aval.txt` e, portanto, não consigo citar linhas desses arquivos para provar o nome da obra ou o corte do aval.
 
-## 11/12 23:35 · sessao 4872e917fe51 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-Entreguei a A16 parcial em [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:1). O relato registra as curas no Cartório, na sonda P13 e na grade intermitente, os cortes de carga, as seis falhas da A14 e os 14 mutantes. [RED-CERTO](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:36)
-
-**Bloqueia 1 — chokepoint de escrita.** A sonda em memória isolou duas leituras adicionais por execução do piso do Cartório. A atribuição das 12 consultas excedentes e o retorno ao teto de 224 ficam [nao verificado]. Parei no censo e listei os sítios necessários para reaproveitar a leitura do próprio evento. [Chokepoint e censo](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:9)
-
-Passaram **342 testes em memória**. O recorte Django parou no import de `django.core`. Os casos de A9 passaram em memória e a cura cabe fora do motor. Mantive `Batida=None` na assinatura privada para os três dublês fora do censo. [Execução e A9](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:57) · [Compatibilidade do Cartório](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:7) [nao verificado]
-
-_12341 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12342 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
