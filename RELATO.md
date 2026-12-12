@@ -1,4 +1,6 @@
-PAREI: ! CLEAR | espera Ronald
+PAREI: ! CRON-NAO-CABE-SOMBRA-87-MIN: o aval CRON-POUSA-1212-1338 proibe mexer em cron de dinheiro, e a grade que ele manda pousar muda o flip_automatico (recalcula folha) de 07:12 para 07:49 | espera Ronald
+
+RESPONDIDA por retomada pos-clear (13:35): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (13:20): PAREI: ! CLEAR | espera Ronald
 
 RESPONDIDA por brief 13:16 (disjuntor --censo rc=0) -- era PAREI: censo-CODEX-ESTADO-VIGIA-CAI | espera Codex
@@ -3516,6 +3518,34 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 
 - 13:29 colhido CODEX-ESTADO-VIGIA-CAI vizinhos_c3/r.rc (13:28 rc=0): os 3 selos que nomeiam codex_estado verdes no host
 - 13:29 DESPACHO CODEX-ESTADO-VIGIA-CAI: verificacao da c3 -> Codex (verif_c3) | opus final depois da inteira de pouso
+- 13:35 DECIDIDO (PARADA 5, dependencia de codigo): a ordem do aval das 13:3x poe a CRON-15 primeiro, mas a copia certificada dela (a80165166) contem SELO-SO e DIETA e o lancador exige os dois pousos. Ordem executada: SELO-SO, DIETA, CRON-15, PETREA. Prazo da CRON-15 segue hoje 23:59; cadeia armada em logs/CRON-15-PRAZO-1412/cadeia_dieta_cron | contestavel
+- 13:36 colhido SELO-SO-QUANDO-MUDA-1212-0840 integral_c6/r.rc (13:34 rc=0): os 3 selos verdes, 168 mutantes mordem
+- 13:36 colhido SELO-SO-QUANDO-MUDA-1212-0840 pouso_c6/r.rc (13:36 rc=0): no ar, merge e2132d093, deploy ok 13:36:08
+- 13:41 colhido LIMPEZA-3-DISCO-1212-1318 v2/r.rc (13:30 rc=0): bloqueia 2: recusas do wrapper fora do rescaldo e apply so com prova por candidata; texto v3 corrigido e em reconferencia
+- 13:41 colhido LIMPEZA-3-DISCO-1212-1318 censo/r.rc (13:31 rc=0): bloqueia 4: 737 copias, nenhuma elegivel com prova de uso; sessoes do Codex ficam porque o vercota e o codex-estado as leem; volume docker so em inventario
+- 13:41 colhido PETREA-CODEX-1212-0945 verif_p2/r.rc (13:30 rc=0): bloqueia 2 de redacao (autoria de crons.py e models/, porta que ja cobra recibo); cura p3 = b97e1964d
+- 13:41 colhido CODEX-ESTADO-VIGIA-CAI verif_c3/r.rc (13:32 rc=0): bloqueia 3: espera decidida antes da trava, falha de git e systemctl que sai como sucesso, selo que mede relogio de parede
+- 13:41 colhido PAR-PELO-TURNO entrada_dsr/r.rc (13:33 rc=0): achado: no 12x36 com dois pares na mesma jornada o motor desconta o previsto duas vezes (240 min onde a lei da 360). Curar pede aval proprio de motor; o impacto esta sendo medido na sombra antes da pergunta
+- 13:41 colhido PAR-PELO-TURNO construtor_p37/r.rc (13:38 rc=0): cura gravada, 8f5933897; fica vermelho so o DSR do 12x36 com dois pares
+- 13:41 DESPACHO CODEX-ESTADO-VIGIA-CAI: c4 do script -> Codex construtor | selo 6a (lista fechada) -> opus
+- 13:41 DESPACHO LIMPEZA-3-DISCO-1212-1318: reconferencia v3 -> Codex
+- 13:41 DESPACHO PETREA-CODEX-1212-0945: verificacao da p3 -> Codex | leitura final -> opus
+- 13:41 DESPACHO PAR-PELO-TURNO: impacto do DSR na sombra (leitura) e recorte da p37 -> shell destacado
+- 13:41 DESPACHO CRON-POUSA-1212-1338: conferencia contra contrato, PROXIMO e LEIS.md -> Codex | leitura final da arvore que pousa -> opus | nada executa antes da conferencia verde
+- 13:42 colhido LIMPEZA-3-DISCO-1212-1318 v3/r.rc (13:40 rc=0): verde; recibo gravado pelo escritor unico (a resposta da v3 foi posta como r.md do aval, a da v1 ficou em v1_r.md)
+- 13:42 DESPACHO LIMPEZA-3-DISCO-1212-1318: copias, sessoes, cache e porta do plano publicado -> Codex construtor | selo test_disco_estado.sh -> opus
+- 13:42 PUXADA LIMPEZA-3-DISCO-1212-1318 -> vaga 2; CODEX-ESTADO-VIGIA-CAI na vaga 1
+- 13:42 DESPACHO PREVISTO-ZERADO-SEM-GUARDA: volta refeita depois da SELO-SO -> pista
+- 13:44 colhido PETREA-CODEX-1212-0945 verif_p3/r.rc (13:43 rc=0): bloqueia 4 no texto da clausula: autoria na transicao, gatilho do recibo, skills que ainda proibem o Codex e escolha do verificador
+- 13:44 LACO PETREA-CODEX-1212-0945: verif_p2 e verif_p3 no mesmo arquivo (CLAUDE.md), 2 e 4 bloqueios; obra sem construtor novo ate a decisao
+- 13:44 DESPACHO PETREA-CODEX-1212-0945: decisao do laco pela lei viva e pelos laudos -> Codex leitura
+- 13:44 colhido PAR-PELO-TURNO sombra_dsr/r.rc (13:44 rc=0): competencia 11, sombra de hoje: 9 colabs e 12 dias com dois pares no 12x36. Conta exposicao; a diferenca em dinheiro esta [nao verificado]
+- 13:44 DESPACHO PAR-PELO-TURNO: mesma sonda nas competencias 09 e 10 exportadas (so leitura, sombra) -> shell destacado | ENTRADA-DE-OBRA do DSR -> Codex leitura quando ela chegar
+- 13:46 colhido CRON-NAO-CABE-SOMBRA-87-MIN logs/avais/CRON-POUSA-1212-1338/r.rc (13:45 rc=0): vermelho, bloqueia 3. NADA executado: nem pouso, nem dry, nem install
+- 13:46 CRON-POUSA ponto 1, confere no codigo: flip_automatico --competencia --apply vai de 07:12 (main crons.py:707 e crontab do host) para 07:49 (c22 crons.py:757); a correcao da batida chama recalcular_por_evento. Exige a palavra dele
+- 13:46 CRON-POUSA ponto 2, confere no codigo: sombra.sh --bloco sai com 0 mesmo carimbando FALHOU, e o medidor conta essa corrida. Curar mexe na conta da duracao, que o aval proibe; vai na mesma pergunta
+- 13:46 CRON-POUSA ponto 3, confere no codigo e NAO nasce da c22: pipeline_placar procura o cartorio sem empresa e acusa dependencia quebrada; a mesma logica esta na main. Vira obra de instrumento propria, pela ENTRADA-DE-OBRA
+- 13:46 MEDIDO no host (app/logs/placar.jsonl e logs/par_relampago.log): detectar_par_relampago sai 2 todo dia de 27/11 a 12/12, porque o crontab instalado passa --retratar, retirado do comando; pipeline_placar sai 1 todo dia de 21/11 a 12/12, com CronNaoCabe. O install da obra e o que troca as duas linhas
 
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
@@ -8167,6 +8197,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 13:41:29 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4e415f23cf (472 car., na trilha privada)
+
+**12/12 13:40:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b9c349dc65 (1773 car., na trilha privada)
 
 **12/12 13:23:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6961287bc8 (269 car., na trilha privada)
 
