@@ -1,7 +1,216 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 09:12** · publicado em **12/12/2026 09:11** (UTC-3)
+> Ultima resposta processada: **12/12/2026 09:16** · publicado em **12/12/2026 09:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 09:16 · sessao deb8d1ce5e19 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: verde 0 | proximo: c5 na copia, rebase no main pos-comboio | onde: app/ponto/motor_calculo_v2.py:2836
+
+# TOLERANCIA-SEM-LEITOR — conferência do aval 2045, item (2)
+
+**Veredito: CONFERE com a cópia examinada.** O dia necessário já existe no fluxo mensal, inclusive no caminho que interrompeu o c4. A ampliação por regra cobre os repasses identificados sem exigir juiz novo. `x_aval.txt:1`, `app/ponto/motor_calculo_v2.py:2740-2742,2795-2806,2836`.
+
+A ancestralidade Git permanece [nao verificado].
+
+## 1. Conferência do PAREI do c4
+
+**Sim. A chamada existe exatamente como relatada.** `app/ponto/motor_calculo_v2.py:2836`
+
+```python
+_pc = self.calcular_periodo(_e_a, _s_a, _itv_a)
+```
+
+O caminho principal já passa `dia_jornada=data_jornada`. O crédito dos pares fechados de turno aberto omite o argumento. `app/ponto/motor_calculo_v2.py:2740-2741,2836`.
+
+**O juiz é o de turno.** A cadeia efetivamente utilizada é:
+
+| Etapa | Arquivo:linha |
+|---|---|
+| Autoridade declarada `turnos_do_colab` | `app/core/juizes.py:216` |
+| Porta para batidas já carregadas `turnos_de_batidas` | `app/ponto/turnos.py:1526-1544` |
+| Decisão do dia em `_data_do_turno`, publicada por `_mk` | `app/ponto/turnos.py:255,292-330` |
+| Motor recebe os turnos e monta o mapa por entrada | `app/ponto/motor_calculo_v2.py:956-984,2597-2600` |
+| Resolução mensal, inclusive herança e virada | `app/ponto/motor_calculo_v2.py:2661-2690` |
+| Publicação do dia por período | `app/ponto/motor_calculo_v2.py:2742` |
+| Agrupamento dos abertos e recuperação de `_d_a` | `app/ponto/motor_calculo_v2.py:2795-2803` |
+| Seleção dos turnos do juiz com `t.data_turno == _d_a` | `app/ponto/motor_calculo_v2.py:2804-2806` |
+
+Portanto, em `:2836`, a alimentação disponível é **`dia_jornada=_d_a`**. O laço já descartou `_d_a is None` e selecionou os turnos correspondentes. `app/ponto/motor_calculo_v2.py:2801-2806,2823-2836`.
+
+## 2. Censo pela regra
+
+Nas tabelas seguintes, **M** significa `app/ponto/motor_calculo_v2.py`.
+
+“Dinheiro” indica possibilidade de alteração pelo caminho do código. Ocorrência e valores efetivos em produção são [nao verificado].
+
+### 2.1. Repasses e consumidores de pontualidade
+
+| Arquivo:linha | Leitura ou chamada atual | Origem disponível | Dinheiro |
+|---|---|---|---|
+| M:2836 | `calcular_periodo` sem dia | `_d_a`, já conferido em M:2801-2806 | Indireto, conforme ressalva abaixo |
+| M:3601 | Comercial chama `_julgar_pontualidade` sem dia | `dia_jornada` de M:3501, `dia_par` de M:3560 | Sim |
+| M:3859 | 12x36 com escala chama `_julgar_pontualidade` sem dia | `dia_jornada` de M:3848-3849 | Sim |
+| M:2255 | Assinatura de `_julgar_pontualidade` não recebe dia | Dois chamadores acima | Transporte |
+| M:2296 | `_md(e.date())` | Dia recebido pela assinatura | Sim, escolhe os marcos |
+| M:2335-2340 | `combine(e.date(), hora_prev)` | Mesmo dia | Sim, determina o desvio de entrada |
+| M:2361-2365 | Recupera novamente o dia por `_dia_do_turno_do_par` | Dia mensal já recebido | Sim, tolerância e identificação da volta |
+| M:2440-2447 | Reconstrói o início previsto pela hora e data civil | Dia recebido e juiz de cruzamento | Sim, saída antecipada |
+| M:2456-2458 | `localizar(entrada).date()` no turno sem cruzamento | Mesmo dia | Sim, saída antecipada |
+| M:2462-2464 | `pontas_no_motor` recebe o dia recuperado em M:2361 | Dia mensal recebido | Sim |
+| M:2466-2467 | `aplicar_tolerancia` recebe tolerância pronta, sem `dia_jornada` | Mesmo dia | Repasse isolado neutro para a tolerância já fornecida |
+
+A consulta de tolerância usa a convenção aplicável ao dia de início da jornada. O cálculo das pontas também consulta os marcos desse dia. `app/core/regua_cct.py:389-411`, `app/ponto/tolerancia.py:24-30,48-63,74-78`.
+
+O juiz existente para determinar o avanço da saída prevista é `turno_cruza_meia_noite`. `app/escala/servico_jornada.py:104-111`.
+
+**Ressalva de dinheiro em M:2836.** O crédito aproveita trabalhado, minutos fora da janela, base de HE e respectiva saída. Descarta a pontualidade individual do par. O teto ainda zera atraso e antecipada do dia aberto. Repassar o dia exclusivamente à pontualidade não altera diretamente esse crédito. Uma mudança na janela que alimenta aqueles minutos pode alterá-lo. M:2784-2792,2837-2852,1244-1247.
+
+### 2.2. Outros consumidores que ainda usam o instante civil
+
+O censo por regra encontra **seis chamadas adicionais** relacionadas a previsto, intrajornada e limite de HE. M:3074,3144,3149,3283,3541,3579-3580.
+
+| Arquivo:linha | Chamada atual | Dia disponível | Dinheiro |
+|---|---|---|---|
+| M:3074 | `_intra_minima(e, duracao)` | `dia_jornada` de M:3042 | Sim, intrajornada indenizada |
+| M:3144 | `_jornada_do_dia(e)` | `dia_par` de M:3105 | Sim, previsto e HE |
+| M:3149 | `_limite_com_suprimido(..., e)` | `dia_par` de M:3105 | Sim, limite da HE |
+| M:3283 | `_intra_minima(localizar(p_atual.saida), ...)` | `dia` do agrupamento de M:3238,3249,3253-3256 | Sim, intra do Partido |
+| M:3541 | `_intra_minima(e, ...)` | `dia_jornada` de M:3501 | Sim, intra do Comercial |
+| M:3579-3580 | `_limite_com_suprimido(..., e)` | `dia_par` de M:3560 | Sim no par avulso. A HE ordinária mensal é recalculada |
+
+Os consumidores internos que transformam esses instantes em data civil são `_previsto_do_dia` e `_intervalo_descontado_no_dia`. Ambos já aceitam uma data diretamente. M:1385,1471.
+
+As cadeias são `_intra_minima → _previsto_do_dia`, `_jornada_do_dia → _previsto_do_dia` e `_limite_com_suprimido → _intervalo_descontado_no_dia`. M:2064,1431,2042.
+
+No Comercial, o mensal zera a HE individual e a recalcula pelo dia publicado. A indenização de intrajornada permanece relevante para o resultado. M:3620-3634,3703-3707,370-377. [nao verificado]
+
+### 2.3. Janela de HE e diferença entre o dia do mapa e o dia publicado [nao verificado]
+
+**Achado importante para o rebase.** A janela já consulta o juiz, mas recebe a resposta geométrica do mapa original. Essa resposta pode diferir da jornada publicada após herança ou virada. M:1025-1040,1705,2661-2690. [nao verificado]
+
+| Arquivo:linha | Caminho | Origem disponível | Dinheiro |
+|---|---|---|---|
+| M:3051-3052 | Janela do 12x36 | `dia_jornada` de M:3042 | Sim |
+| M:3195-3196 | Janela do Partido | `dia_jornada` de M:3186 | Sim |
+| M:3510-3511 | Janela do Comercial | `dia_jornada` de M:3501 | Sim |
+| M:3854-3855 | Entrada efetiva do 12x36 com escala | `dia_jornada` de M:3848 | Sim, pela pontualidade |
+| M:1951,1861,1913 | Chamadas de `_janela_do_dia` | Dia recebido dos caminhos anteriores | Transporte com efeito potencial |
+| M:1705-1723,1733 | Dia, marcos e distâncias da janela | Mapa geométrico já existente ou jornada recebida | Sim |
+| M:1755-1774 | L-084 do dia inteiro | Mapa e turnos do juiz | Sim, pode desativar a janela |
+| M:1816-1823 | Extra declarada e autorização | Dia selecionado pela janela | Sim |
+
+A diferença entre mapa geométrico e jornada publicada aparece expressamente nos testes da cópia. `app/ponto/tests/test_ramo2_heranca_vao.py:251-272,466-477`.
+
+Esses pontos precisam ser reconciliados com a PAR e a INTERVALO no rebase, considerando a precedência do comboio. `x_leis.txt:1,5-6`.
+
+### 2.4. Origem, degradações existentes e chamadas já alimentadas
+
+| Arquivo:linha | Situação verificada |
+|---|---|
+| M:612,645-650 | A ata ainda enumera datas civis para procurar células. O mapa do juiz já é disponibilizado em M:2603-2605. Pode alterar a montagem dos períodos. |
+| M:718-721 | O filtro da ata consulta o mapa, com data civil quando falta a chave. |
+| M:1038-1040 | `_dia_do_turno_do_par` consulta o mapa e devolve data civil quando falta resposta. |
+| M:2235 | O relato L-084 lê diretamente o mapa bruto. Pode divergir do dia publicado. É campo de relato. | [nao verificado]
+| M:2249-2250 | `aplicar_tolerancia` já aceita dia, mas ainda possui recurso à data civil da referência quando não recebe tolerância nem encontra dia. |
+| M:2661,2686-2689 | A origem mensal contém recurso à data civil e regra de herança preexistentes. |
+| M:2740-2741,3836-3837,3848-3849 | Caminho principal, Plantão e delegação do 12x36 com escala já encaminham o argumento. |
+| M:3105,3153-3154,3560 | Feriado e tolerância de HE do 12x36 já usam `dia_par`. |
+| M:3324,3364-3372,3432-3435,3458 | Partido já usa o dia agrupado para marcos e tolerância. |
+| M:3689,3703-3707 | Comercial mensal já usa o dia agrupado. |
+| M:3010,3481,3805 | Os três caminhos do teto já recebem o mapa da jornada. |
+
+A própria catraca da cópia classifica as derivações civis relativas a jornada e separa as leituras físicas legítimas do relógio, como o cálculo noturno e a carga de batidas. `app/ponto/tests/test_contract_no_batida_date.py:330-345`.
+
+### 2.5. Chamadores avulsos de teste [nao verificado]
+
+O censo estático encontrou **45 chamadas diretas de teste a `calcular_periodo` sem o argumento**, distribuídas nestes arquivos sob `app/ponto/tests/`. [nao verificado]
+
+| Arquivo | Linhas |
+|---|---|
+| `test_12x36_atraso_pela_autoridade.py` | 56, 61, 66, 70, 74 |
+| `test_12x36_com_escala_noturna.py` | 41, 53, 66 |
+| `test_a6_12x36_tolerancia.py` | 33 |
+| `test_antecipada_intervalo_12x36.py` | 53, 59, 65, 70, 79 |
+| `test_feriado_um_juiz.py` | 217, 847, 876, 964, 989 |
+| `test_l084_vence_o_t8.py` | 65, 173 |
+| `test_motor_escala_marcos_do_dia.py` | 31 |
+| `test_noturno_desconta_intervalo.py` | 195, 198 |
+| `test_o271_pontualidade_no_comercial.py` | 60, 175 |
+| `test_plantao_he_8a_hora.py` | 38 |
+| `test_plantao_he_distribuicao.py` | 27 |
+| `test_premarcacao_sem_marcos.py` | 123, 158, 296, 494 |
+| `test_ramo2b_c2_base_da_he.py` | 285, 414, 457, 498 |
+| `test_ramo2b_c2h_saida.py` | 88, 245 |
+| `test_ramo2b_c2l_red_motor.py` | 81, 174 |
+| `test_ramo2b_c2t_motor.py` | 31 |
+| `test_ramo2b_c2u_escopo.py` | 33, 46 |
+| `test_ramo2b_c2x_janela.py` | 47 |
+| `test_ramo2b_motor_reds.py` | 76 |
+
+Há testes que alimentam explicitamente o mapa do juiz e outros que constroem o motor avulso. A origem disponível precisa ser respeitada conforme cada cenário. `app/ponto/tests/test_ramo2b_c2_base_da_he.py:409-414`, `app/ponto/tests/test_o271_pontualidade_no_comercial.py:54-61`.
+
+Há ainda três substituições de `_julgar_pontualidade` por funções que aceitam argumentos posicionais, sem `**kwargs`. O repasse por keyword pode quebrá-las. `app/ponto/tests/test_ramo2b_c2_base_da_he.py:493`, `app/ponto/tests/test_ramo2b_c2h_saida.py:87,244`.
+
+## 3. Exige juiz novo ou default fora do juiz?
+
+**Não para os repasses mensais identificados.** Há `data_jornada`, `_d_a`, `dia_jornada`, `dia_par` ou `dia` agrupado nas respectivas origens. M:2740-2742,2801-2806,3042,3105,3253-3256,3501,3560,3848.
+
+A ressalva é que **a cópia já contém degradações civis antigas**. Não é possível afirmar que toda jornada publicada corresponde sempre a uma resposta positiva do juiz geométrico. M:718-721,1038-1040,2249-2250,2661,2689. [nao verificado]
+
+O c5 pode transportar a resposta disponível sem inventar uma regra adicional. Criar outro `or e.date()`, presumir uma véspera ou introduzir um novo default de tolerância contrariaria o item (2). `x_aval.txt:1`, `app/core/regua_cct.py:401-411`.
+
+## 4. Competência exportada
+
+**Nenhuma das chamadas censadas grava diretamente uma competência exportada.** As rubricas calculadas pelo motor chegam ao escritor de fechamento. `app/ponto/services/fechamento.py:413-418,1187-1193,1237-1243`.
+
+- A única chave ativa de `GUARDA_COMPETENCIA` é **09/2026**. A competência 10 consta apenas no comentário de retirada. `app/ponto/services/fechamento.py:39-53`.
+- A guarda exige competência cadastrada e empresa exportadora. `app/ponto/services/fechamento.py:1866-1878`.
+- A escrita exclui empresas guardadas e reconfirma a proteção dentro da transação. `app/ponto/services/fechamento.py:747-749,829-831,1079-1087,1100-1104`.
+- A leitura ordinária recupera o gravado. `calcular_devido=True` admite derivação em memória. `app/ponto/services/fechamento.py:647-651,766-779`.
+
+**Não há garantia geral de imutabilidade de toda competência exportada apenas por essa guarda.** O escritor possui tratamento específico para exportadas fora da guarda. `app/ponto/services/fechamento.py:674-685,728-739`.
+
+Empresas efetivamente exportadoras, diferenças monetárias e alcance em produção são [nao verificado].
+
+**Achado lateral fora do motor.** O fechamento chama `atraso_por_dia(resultado.periodos)`, cujo leitor ainda agrupa pela data civil da entrada. Pode afetar o abatimento de créditos. Fica registrado separadamente do aval do motor. `app/ponto/services/fechamento.py:1237-1240`, `app/ponto/services/credito_parcial.py:73-101`.
+
+## 5. Pouso depois do comboio [nao verificado]
+
+A não ancestralidade de `66685c2ad` em relação a `0cf69a849` foi informada no enunciado. A confirmação independente é **[nao verificado]**. A cópia não contém repositório Git e a consulta de ancestralidade retornou código 128 [nao verificado].
+
+Para o c5:
+
+1. Construir sobre os trabalhos c1+c2 preservados na cópia. O c4 declara parada sem alterações. `x_r_c4.md:1-5`.
+2. Aguardar o pouso do comboio e fazer rebase sobre o main pós-comboio. `x_leis.txt:5-6`. [nao verificado]
+3. Reconciliar especialmente janela, pontualidade, crédito do aberto, intrajornada e limites de HE. M:1705-1733,2255-2467,2836,3074,3144-3149,3283,3541,3579-3580.
+4. Reconferir as caracterizações de B-I28 e as catracas de derivação civil. A cópia ainda registra a caracterização de 11 minutos de HE na releitura e uma ocorrência de cadastro versus realidade. `app/ponto/tests/test_o280_bateria_da_lei.py:5227-5254`, `app/core/tests/test_medida_turno_do_par.py:290-297`, `x_leis.txt:1`.
+
+Conflitos efetivos do rebase e resultado das suítes são [nao verificado].
+
+---
+
+**VEREDITO FINAL: CONFERE — PAR-E-TOLERANCIA-1012-2045, item (2).** O PAREI de `:2836` está confirmado e coberto pelo aval por regra. Nenhum dos repasses mensais exige juiz novo. `x_aval.txt:1`, `app/ponto/motor_calculo_v2.py:2740-2742,2801-2806,2836`.
+
+Leitura estática realizada. Nenhuma edição, execução de suíte, consulta ao banco ou alteração de competência. Resultados de execução e produção [nao verificado]. [nao verificado]
+
+## 12/12 09:12 · sessao 524128403aa4 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: vermelho | proximo: rebasear c5 sobre o main pos-comboio e refazer o censo | onde: app/ponto/motor_calculo_v2.py:2836
+
+1. **A chamada descrita por c4 existe.** Em `app/ponto/motor_calculo_v2.py:2836`, o crédito dos pares fechados chama `self.calcular_periodo(_e_a, _s_a, _itv_a)` sem passar `dia_jornada`. Na vizinhança, o agrupamento usa `_d_a` em `app/ponto/motor_calculo_v2.py:2801`; o dia vem do mapa preenchido com `data_jornada` em `app/ponto/motor_calculo_v2.py:2740-2742`. Esse mapa recebe o dia do juiz? **[nao verificado]** — o código mostra que `data_jornada` é passado e guardado, mas o trecho não identifica quem o julgou. O anexo c4 também aponta `_d_a` como dia disponível (`x_r_c4.md`, sem numeração de linha fornecida).
+
+2. **Censo das chamadas de produção que precisam do dia e não o recebem nessa chamada:** encontrei uma: `app/ponto/motor_calculo_v2.py:2836`. O dia pode vir de `_d_a`, já disponível no agrupamento (`app/ponto/motor_calculo_v2.py:2801`), mas a chamada não o repassa. Passar o dia pode mudar o cálculo de dinheiro: `_julgar_pontualidade` consulta tolerância pelo dia em `app/ponto/motor_calculo_v2.py:2361-2365`, e o método calcula atraso e saída antecipada do período (`app/ponto/motor_calculo_v2.py:2255-2256`). A quantia efetivamente alterada neste caso: **[nao verificado]**.
+
+   A chamada principal já passa `dia_jornada=data_jornada` (`app/ponto/motor_calculo_v2.py:2740-2742`). As chamadas em `app/ponto/motor_calculo_v2.py:3836-3837` e `:3849` também repassam o argumento recebido. Os chamadores de `_julgar_pontualidade` em `:3601` e `:3859` não recebem `dia_jornada` como argumento; o método resolve o dia internamente em `:2361`. Se essa resolução coincide com o dia julgado pelo juiz em todos os casos: **[nao verificado]**. As chamadas diretas nos testes não são chamadas de produção pelo juiz (`app/ponto/tests/test_o271_pontualidade_no_comercial.py:60`; `app/ponto/tests/test_12x36_atraso_pela_autoridade.py:56`).
+
+3. **Juiz novo ou default fora do juiz:** não é necessário criar juiz novo para repassar o `_d_a` disponível em `:2836` (`app/ponto/motor_calculo_v2.py:2801`). Se os chamadores `:3601` e `:3859` exigirem uma fonte de dia além da resolução interna em `:2361`, se essa fonte seria juiz novo ou default: **[nao verificado]**. O aval proíbe ambos (`x_aval.txt`, sem numeração de linha fornecida).
+
+4. **Competência exportada:** não encontrei chamada do motor em `ponto/services/fechamento.py` nos trechos do censo; a guarda de competências exportadas existe nesse serviço (`app/ponto/services/fechamento.py:39`, `:747-769`). Se alguma execução específica dessas chamadas alcançaria uma competência exportada: **[nao verificado]**.
+
+5. **Ancestralidade e c5:** o dado fornecido afirma que `66685c2ad` não é ancestral de `0cf69a849` (`x_aval.txt`, sem numeração de linha fornecida). Não consegui confirmar pelo Git: esta cópia não expõe diretório `.git` (`git rev-parse` falhou: não é repositório). Para c5, o anexo determina pousar após o comboio e rebasear sobre o main pós-comboio (`x_leis.txt`, BLOCO-1012-1942, item 1; `x_aval.txt`, item 2). Se há mais passos de integração além desse rebase: **[nao verificado]**.
+
+**Veredito: DIVERGE no item 2.** A chamada `:2836` existe e omite o dia disponível em `_d_a`; o aval inclui explicitamente essa linha, mas c4 parou antes de alterá-la (`app/ponto/motor_calculo_v2.py:2801`, `:2836`; `x_r_c4.md`, sem numeração de linha fornecida).
 
 ## 12/12 09:12 · sessao 71ece716bdc7 · CANARIO-MODELO · leitura · origem=Code
 
@@ -623,119 +832,4 @@ Nenhuma referência nominal de lista fechada, allowlist ou `.ref` exige um dos 2
 
 Se houver edição autorizada do texto sobre a fabricante, as linhas `CLAUDE.md:94`, `:282` correspondem aos hashes em `bin/tests/claude_md_linhas.ref:522`, `:190`. As linhas `.claude/skills/relato-e-pendentes/SKILL.md:3`, `:21`, `:22` correspondem aos hashes `bin/tests/claude_md_linhas.ref:563`, `:652`, `:598`. O wrapper bloqueia esses caminhos em `bin/codex_pergunta.sh:285`–`:286` e a cláusula os reserva a Opus em `CLAUDE.md:284`–`:291`. Reproduzi somente a comparação de leitura do selo, sem executar a suíte. A função compara hashes de linhas com newline e sem indentação de IFS, enquanto a referência desta cópia coincide integralmente com o hash das linhas sem newline e com indentação preservada. São 847 referências sem correspondência pelo algoritmo efetivo de `bin/tests/test_claude_md_regras_preservadas.sh:122`–`:128`. Prod `[nao verificado]`.
 
-## 12/12 08:49 · sessao c366c2c10104 · SELO-SO-QUANDO-MUDA-1212-0840 · verificador · origem=Code
-
-RESUMO: achado | proximo: provar a base da obra e exigir identidade Git limpa antes de dispensar a bateria | onde: bin/suite_impacto.py:187
-
-**1. Código da cópia.** Sim. Toda `--volta` sem motivo que chega ao seletor pede a bateria com `host=True`, independentemente do diff. Contei 136 arquivos regulares no glob `bin/tests/test_*.sh`. A execução é serial, com `timeout --foreground -k 5 300` por selo, e para no primeiro vermelho. O `test_disjuntor.sh` tem duas chamadas na volta intermediária: a avulsa na linha **35** e a da bateria, se ela chegar ao selo. A linha **36** só imprime o resultado da chamada avulsa. `bin/suite.sh:256–277`, `bin/vizinhos_da_volta.py:27–33`, `bin/suite_impacto.py:267–282`, `bin/suite_impacto_host.sh:7–23`, `bin/volta_intermediaria.sh:34–42`.
-
-**2. Lei viva.** O TRAVA de 11/11 manda recorte da obra, vizinhos e selos globais na volta, com inteira por motivo no pre-opus e no pouso. O `CLAUDE.md` atribui ao 0032 a restauração do rito e registra “Nao nasce script novo nem muda a volta: so se usa”. O aval 0840 autoriza uma alteração específica desse rito: condicionar a bateria aos quatro caminhos e retirar a chamada avulsa. Essa leitura também resolve, nesse ponto, o “pular selos de host” proibido no contrato de 04/12. Continuam exigidos todos os selos quando a bateria se aplica, a inteira de certificação e o pouso próprio do instrumento. `app/docs/PROMPTS.md:2087`, `CLAUDE.md:146–149`, `.claude/skills/suite-e-pistas/SKILL.md:20–26`, `app/docs/PROMPTS.md:3471`, `app/docs/LEIS.md:62`, `app/docs/LEIS.md:131`, `selo_so_quando_muda_1212_0840.txt:1` (anexo fornecido).
-
-O texto integral do 0032, o TETO-HOST-1212-0715 e o ESCOPO 0820 ficam [nao verificado]. O `CORTES.md` é gerado do registro de cortes. A cópia comprova **uma chamada da bateria** no pouso pelo wrapper, antes da suite da própria candidata. O comando direto `suite.sh --dir … --motivo "pouso …"` tem zero chamadas internas à bateria. Qual porta a sessão usou na madrugada e quantas baterias rodaram no pouso real ficam [nao verificado]. `app/docs/CORTES.md:3–7`, `bin/volta_intermediaria.sh:40–51`, `bin/suite.sh:255–274`, `bin/suite.sh:813–827`.
-
-**3. Contraexemplos do desenho.**
-
-- **Cópia suja ou arquivo novo.** Uma edição local em `bin/` fica fora de `base..HEAD`. Hoje, identidade inválida vira `INTEIRA` com `head=None`. Só trocar `host=True` por um booleano deixaria esse caminho devolver sucesso do seletor sem bateria. A checagem de identidade precisa ser obrigatória mesmo sem mapa e antes de aceitar a dispensa. O status atual vê arquivos novos comuns, mas um arquivo novo ignorado em `.claude/` escapa também do status. A guarda precisa cobrir ignorados relevantes nos caminhos do aval. `bin/suite_impacto.py:187–212`, `bin/suite_impacto.py:272–290`, `.gitignore:66`.
-- **Base errada ou candidata trocada.** Uma base válida já posterior à mudança em `bin/` pode mostrar só `app/` no diff, mesmo sendo ancestral. A base tem de ser a registrada para a obra. Use o mesmo HEAD verificado para calcular o diff e conferir a identidade na entrega à suite, pois a rota volta a ler o HEAD. Conte origem e destino dos renomes. Falha no Git que decide o escopo deve sair com erro pela porta de `--volta`. O SHA do mapa continua servindo à seleção Django, inclusive à queda conservadora para inteira. `bin/volta_intermediaria.sh:18–25`, `bin/suite_impacto.py:74–82`, `bin/suite_impacto.py:199–217`, `bin/suite.sh:271–277`, `bin/suite.sh:559–562`, `bin/tests/test_suite_impacto.py:746–765`.
-
-**4. Censo na cópia.**
-
-| Papel | Leitores e escritores |
-|---|---|
-| Base, decisão e execução | O chamador fornece `<base>`. O wrapper a lê e repassa. `suite.sh` consome a decisão e encaminha falhas. `vizinhos_da_volta.py` aciona o seletor, que lê o mapa e os contratos globais. O gravador do mapa é `suite_impacto_mapa.py`. `bin/volta_intermediaria.sh:18–25`, `bin/volta_intermediaria.sh:39–50`, `bin/suite.sh:255–284`, `bin/vizinhos_da_volta.py:27–40`, `bin/vizinhos_da_volta.py:136`, `bin/suite_impacto.py:256–290`, `bin/suite_impacto_mapa.py:437–445`. |
-| Host, saídas e consumidores | O wrapper e `suite.sh --volta --motivo` chamam o executor de host diretamente nas rotas finais. A régua tem seu próprio glob. O wrapper escreve `.log`, `.porque` e `.fim`; a sessão é a leitora registrada, e o tempo vai ao RELATO. `bin/volta_intermediaria.sh:34–73`, `bin/suite.sh:266–273`, `bin/regua.sh:134–145`, `app/docs/RELATO.md:3258–3261`, `CLAUDE.md:148`. |
-| Selos e lei escrita | `test_suite_impacto.py` hoje exige host no recorte e procura literalmente `disj_rc=$?`; o selo de rc fixa a linha com `disj_rc`. `test_suite_motivo.sh` e `test_suite_rota_pista.sh` cobrem guarda e rota. O rito está no `CLAUDE.md` e na skill `suite-e-pistas`. O selo de preservação lê ambos e grava a referência de linhas em modo explícito. Pela cláusula pétrea, a edição desses textos cabe ao opus. `bin/tests/test_suite_impacto.sh:4`, `bin/tests/test_suite_impacto.py:662–700`, `bin/tests/test_suite_impacto.py:772–808`, `bin/tests/test_volta_intermediaria_rc.sh:23–46`, `bin/tests/test_suite_motivo.sh:109–113`, `bin/tests/test_suite_rota_pista.sh:249–252`, `CLAUDE.md:146–149`, `.claude/skills/suite-e-pistas/SKILL.md:20–26`, `bin/tests/test_claude_md_regras_preservadas.sh:116–147`, `CLAUDE.md:284–293`. |
-
-O aceite da PAR sem host, o tempo antes × depois, a volta com `bin/` tocado e o hash Git da cópia ficam [nao verificado]. O código já fornece `tempo_s` no rodapé da volta. `bin/volta_intermediaria.sh:68–73`.
-
-## 12/12 08:46 · sessao eea282e51429 · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: verde 0 | proximo: construir c5 na copia e pousar depois do comboio | onde: app/ponto/motor_calculo_v2.py:2836
-
-**Veredito: CONFERE — item (4) do BLOCO-CONFERIDO-1012-2110.** O novo aval manda retirar expressamente o default civil que motivou a divergência anterior. A correção é possível com os juízes existentes. `x_aval.txt:1` · `x_confere_c5_r.md:3` · `app/ponto/motor_calculo_v2.py:2249–2250,2801–2806,2836`
-
-## 1. Repasse de `_d_a`
-
-**Sim, sem nova derivação.**
-
-- O motor publica `data_jornada` por período. `app/ponto/motor_calculo_v2.py:2740–2742`
-- Os abertos são agrupados pelo dia publicado. O laço recebe `_d_a`, descarta `None` e seleciona exclusivamente turnos do juiz com `t.data_turno == _d_a`. `app/ponto/motor_calculo_v2.py:2795–2806`
-- Os pares creditados saem desses turnos, mas a chamada omite o argumento disponível. `app/ponto/motor_calculo_v2.py:2817–2836`
-- Todas as implementações pertinentes já aceitam `dia_jornada`. `app/ponto/motor_calculo_v2.py:3018,3042,3186,3501,3834,3848`
-
-A chamada de `:2836` pode receber diretamente `dia_jornada=_d_a`. `app/ponto/motor_calculo_v2.py:2801–2806,2836`
-
-## 2. Fallback civil e ausência do dia
-
-O trecho vivo é este. `app/ponto/motor_calculo_v2.py:2249–2250`
-
-```python
-dia = dia_jornada or (getattr(self, '_dia_turno_juiz_calc', None) or {}).get(localizar(entrada))
-tolerancia = tolerancia_no_motor(self, dia or localizar(referencia).date())
-```
-
-A linha 2249 consulta o argumento ou o mapa do juiz. **O default proibido está na linha 2250**, em `or localizar(referencia).date()`. `app/ponto/motor_calculo_v2.py:2244–2250`
-
-### O que sobra retirando exclusivamente esse default
-
-| Condição | Comportamento resultante | Evidência |
-|---|---|---|
-| Dia ausente, tolerância não fornecida, regime CCT | **Erro visível (`TypeError`)**. `regua_para` exige `date` e rejeita `None`. | `app/ponto/tolerancia.py:24–30` · `app/core/regua_cct.py:318–321,401–405` |
-| Dia ausente, tolerância não fornecida, regime diferente de CCT ou sem colaborador | O próprio juiz seleciona `REGUA_LEGAL`. A pontualidade continua sendo calculada e pode haver desconto. | `app/core/regua_cct.py:401–411` · `app/ponto/motor_calculo_v2.py:2251–2253` |
-| Tolerância já fornecida | A consulta de `:2250` é dispensada. | `app/ponto/motor_calculo_v2.py:2247–2253` |
-| L-084 acionada ou ausência completa de referência | Retorno antecipado `(0.0, 0.0)`, independentemente da retirada do fallback. | `app/ponto/motor_calculo_v2.py:2226–2246` |
-
-**Coerente sem lei nova:** preservar essas respostas existentes e deixar a ausência chegar ao juiz competente. Criar um retorno genérico de desconto zero por falta de dia introduziria uma decisão que o aval não concedeu. O próprio calculador já distingue ausência de decisão de valor zero. `x_aval.txt:1` · `app/core/regua_cct.py:318–321,401–411` · `app/ponto/calculador/regras.py:963–983`
-
-### Censo completo dos chamadores
-
-Foram identificadas três chamadas diretas de produção e duas chamadas diretas em testes, além do espião de teste. `app/ponto/motor_calculo_v2.py:2466,3370` · `app/ponto/calculador/regras.py:276` · `app/ponto/tests/test_l084_acusa_com_dia.py:27,37` · `app/ponto/tests/test_12x36_atraso_pela_autoridade.py:50–55`
-
-| Chamador | Passa o dia julgado? | Passa tolerância? |
-|---|---|---|
-| `_julgar_pontualidade` — `app/ponto/motor_calculo_v2.py:2466–2467` | **Não.** Recupera o dia anteriormente por uma via que admite data civil. `app/ponto/motor_calculo_v2.py:1038–1040,2361–2365` | Sim |
-| `MotorTurnoPartido.calcular_mes`, Zona 5 — `app/ponto/motor_calculo_v2.py:3370–3372` | **Sim**, `dia_jornada=dia`, pelo mapa publicado. `app/ponto/motor_calculo_v2.py:3238,3247–3249,3316–3319` | Sim |
-| `pontualidade_do_dia` — `app/ponto/calculador/regras.py:276–279` | **Sim**, `dia_jornada=dia`. Empresta diretamente o método do motor. `app/ponto/calculador/regras.py:114,177,223` | Sim |
-| Teste L-084 — `app/ponto/tests/test_l084_acusa_com_dia.py:25–27` | Sem argumento explícito, com mapa do juiz preenchido. | Não |
-| Teste de uma ponta distante — `app/ponto/tests/test_l084_acusa_com_dia.py:35–37` | Sem argumento explícito, com mapa do juiz preenchido. | Não |
-| Espião do 12x36 — `app/ponto/tests/test_12x36_atraso_pela_autoridade.py:50–56` | Apenas encaminha `*a, **k` ao método original. | Encaminha |
-
-**Consequência importante:** retirar somente o fallback de `:2250` não corrige a alimentação dos três chamadores de produção, pois todos já entregam a tolerância calculada. O ponto efetivo de correção da pontualidade está também em `:2361–2365`. `app/ponto/motor_calculo_v2.py:2247–2250,2361–2365,2466–2467,3364–3372` · `app/ponto/calculador/regras.py:223,276–279`
-
-## 3. Contradições com o aval
-
-**Nenhuma contradição impeditiva identificada no item (4).** Há três cuidados para o construtor cumprir integralmente os Proibidos. `x_aval.txt:1`
-
-1. **A ausência da chave ainda pode virar data civil antes da tolerância.** Isso ocorre no adaptador `:1040` e na publicação mensal `:2661`. O segundo elemento da tupla do adaptador já distingue a resposta efetiva do juiz. `app/ponto/motor_calculo_v2.py:1025–1040,2661–2689`
-2. **O relato L-084 ignora o dia explícito.** A linha 2235 relê exclusivamente o mapa pela entrada, inclusive quando o Partido já entregou `dia_jornada`. `app/ponto/motor_calculo_v2.py:2230–2235,3370–3372`
-3. **Os avulsos existem.** Os testes do Comercial e do 12x36 chamam `calcular_periodo` sem dia explícito. Devem ser considerados na verificação da correção, sem introduzir default civil para satisfazê-los. `app/ponto/tests/test_o271_pontualidade_no_comercial.py:54–69` · `app/ponto/tests/test_12x36_atraso_pela_autoridade.py:41–75`
-
-## 4. Arquivos e linhas para o construtor
-
-### Produção — `app/ponto/motor_calculo_v2.py`
-
-| Linhas | Intervenção |
-|---|---|
-| `app/ponto/motor_calculo_v2.py:1038–1040,2661–2689` | Preservar a distinção entre dia julgado e ausência de resposta, sem introduzir default civil no caminho corrigido. |
-| `app/ponto/motor_calculo_v2.py:2235` | Consumir o dia julgado no relato L-084. |
-| `app/ponto/motor_calculo_v2.py:2249–2250` | Retirar o fallback civil. |
-| `app/ponto/motor_calculo_v2.py:2255,3601,3859` | Transportar `dia_jornada` pelos dois chamadores de `_julgar_pontualidade`. |
-| `app/ponto/motor_calculo_v2.py:2296,2335–2337,2361–2365` | Usar o dia julgado na célula, no marco de entrada e na tolerância. |
-| `app/ponto/motor_calculo_v2.py:2433–2458` | Ancorar a saída no dia julgado, reutilizando a autoridade existente de cruzamento. `app/ponto/janela_he.py:41–61` |
-| `app/ponto/motor_calculo_v2.py:2461–2467` | Entregar o mesmo dia às pontas e a `aplicar_tolerancia`. |
-| `app/ponto/motor_calculo_v2.py:2836` | Passar `dia_jornada=_d_a`. |
-
-### Testes indicados para cobertura [nao verificado]
-
-- `app/ponto/tests/test_tolerancia_pelo_cadastro.py:17–75` — CCT, ausência de dia e jornada que cruza.
-- `app/ponto/tests/test_l084_acusa_com_dia.py:22–39` — precedência do dia julgado no relato.
-- `app/ponto/tests/test_12x36_atraso_pela_autoridade.py:47–75` — repasse e avulsos.
-- `app/ponto/tests/test_o271_pontualidade_no_comercial.py:54–76` — repasse no Comercial.
-
-Não identifiquei necessidade de alterar os juízes de tolerância ou criar constante para cumprir o item (4). `app/ponto/tolerancia.py:24–30` · `app/core/regua_cct.py:401–411` · `x_aval.txt:1`
-
-O pouso continua condicionado ao fim do comboio. Estado efetivo do comboio, resultado da suíte, impacto em produção e integridade da competência guardada após a futura alteração [nao verificado]. `x_aval.txt:1` · `x_confere_c5_x_leis.txt:5` [nao verificado]
-
-**VEREDITO FINAL: CONFERE — item (4), sem bloqueio de lei.** `x_aval.txt:1` · `app/ponto/motor_calculo_v2.py:2249–2250,2801–2806,2836`
-
-_12628 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12630 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
