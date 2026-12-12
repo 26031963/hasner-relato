@@ -1,7 +1,116 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 01:49** · publicado em **12/12/2026 01:49** (UTC-3)
+> Ultima resposta processada: **12/12/2026 01:55** · publicado em **12/12/2026 01:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 01:55 · sessao 9a72b0ff5e09 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: verde | proximo: reabrir o construtor c16 | onde: x_brief_c16.md:14 (anexo) [nao verificado]
+
+A conferência é verde: os seis pontos da v3 estão resolvidos no texto novo, e a correção da ENTRADA-DE-OBRA não introduz divergência com o aval ou o código consultado. O brief c16 não está presente como arquivo nesta cópia; a conferência do texto novo usa o anexo fornecido. `x_confere_v3.md` (anexo), `x_brief_c16.md` (anexo) [nao verificado]
+
+### Seis pontos da v3
+
+1. **Endereços de B1 e B3 — resolvido.** Os métodos e endereços citados conferem: modo efetivo em `:243`, pausas em `:287`, marcos em `:332`, `valor_efetivo` em `:809–816` e `eh_dia_trabalho` em `:819`, com ramo personalizado em `:864`. `x_brief_c16.md:5–7` (anexo), `app/escala/models.py:243`, `:287`, `:332`, `:809–869`
+
+2. **CENSO — resolvido.** A guarda, seus leitores, a função de minutos previstos, o filtro da lista e os métodos de `EscalaColaborador` citados existem nos endereços indicados. `x_brief_c16.md:16–28` (anexo), `app/escala/models.py:353–358`, `:583`, `:623–635`, `:689–710`, `:1111`, `:1179`, `app/escala/utils.py:2391`, `app/ponto/juiz_batida.py:136–162`, `app/relatorios/pendencias.py:149–156`
+
+3. **Ciclos 12x36 e 24x48 — resolvido.** O brief diz que `None` não significa folga e manda julgar o turno cadastrado no `TipoEscala`; identifica a fixture da escala 157. `x_brief_c16.md:7` (anexo), `app/escala/models.py:819–832`, `app/escala/tests/test_intervalo_piso_art71_cadastro.py:55–71`
+
+4. **SDF — resolvido.** O brief explicita que não há ramo SDF nesta volta, conforme o corte e a decisão registrada; não inventa campo nem leitor. `x_brief_c16.md:5` (anexo), `x_relato.txt:1853, 2104` (anexo)
+
+5. **ENTRADA-DE-OBRA — resolvido no texto.** A correção agora descreve a guarda existente como recusa do override de 30 minutos, separa o defeito `len > 1` para registro próprio e marca dias e efeito em valores gravados/exportados como [nao verificado], sem afirmar que não houve dinheiro errado exportado. O recorte informa uma escala vigente, dois colaboradores e piso de 60 minutos pelo motor; ocorrência de exportação e dias afetados seguem [nao verificado]. `x_brief_c16.md:14` (anexo), `x_aval_entrada.txt:1` (anexo), `x_relato.txt:72, 1863` (anexo), `app/escala/models.py:583–635`, `app/ponto/juiz_batida.py:156–162`
+
+6. **Registros do RELATO — resolvido pela correção posterior.** A correção manda a guarda ler marcos e pausas de `TipoEscala`, mantém SDF sem ramo e encaminha `len > 1` a registro próprio. Na cópia, L-032 está em `LEIS.md:80` e L-034 em `:82`; a indicação de `:82` e `:84` corresponde à main conforme o anexo. `x_relato.txt:última linha` (anexo), `app/docs/LEIS.md:80–82`
+
+### Escopo e lei
+
+O desenho continua dentro do aval: validação motivada no cadastro para jornada líquida acima de 360 minutos e pausa abaixo de 60, sem indenização nem ramo SDF, mais lista ao DP; preserva a faixa preexistente de 15 minutos e deixa pautas, fábrica e cálculo fora. `x_aval.txt:1` (anexo), `x_brief_c16.md:5–14, 30` (anexo), `app/escala/models.py:623–635`, `app/relatorios/pendencias.py:149–153`
+
+A decisão de ler `marcos_do_dia` e `pausas_do_dia` na origem `TipoEscala`, mantendo o cálculo intacto e encaminhando o defeito do leitor para registro próprio, acompanha a decisão B1 e cabe no corte 1615. Não propõe L-117 como lei nova. `x_decide_b1.md` (anexo), `x_aval.txt:1` (anexo), `app/docs/LEIS.md:80`, `app/escala/models.py:287`, `:332`, `app/ponto/juiz_batida.py:156–162`
+
+Os cinco labels pedidos existem na cópia; a execução dos testes, os mutantes e a prova de comportamento da construção continuam [nao verificado] e são trabalho do construtor. `x_brief_c16.md:26–29` (anexo), `app/escala/tests/test_intervalo_piso_art71_cadastro.py:1`, `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:1`, `app/escala/tests/test_celula_segundo_intervalo.py:1`, `app/ponto/tests/test_motor_escala_marcos_do_dia.py:1`, `app/ponto/tests/test_noturno_desconta_intervalo.py:1`
+
+## 12/12 01:54 · sessao 74cf3c77a979 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: verde | proximo: reabrir c16 para construir e verificar a candidata | onde: x_brief_c16.md:5 [nao verificado]
+
+O brief corrigido confere com o corte e com os trechos examinados da cópia; os fatos de produção ainda não medidos permanecem `[nao verificado]`. A identidade Git da árvore também permanece `[nao verificado]`, pois a cópia disponível não contém metadados Git. `x_aval.txt:2`, `x_brief_c16.md:1`, `x_confere_v3.md:31`.
+
+**Os seis pontos da v2:**
+
+1. **Endereços de B1 e B3 — resolvido.** O brief identifica o modo efetivo, as pausas, os marcos, a precedência do override e a seleção de dias nos endereços corretos. `x_brief_c16.md:5`, `x_brief_c16.md:7`, `app/escala/models.py:243`, `app/escala/models.py:287`, `app/escala/models.py:304`, `app/escala/models.py:332`, `app/escala/models.py:809`, `app/escala/models.py:819`, `app/escala/models.py:864`.
+
+2. **CENSO — resolvido.** O brief separa os métodos de `TipoEscala` dos métodos de `EscalaColaborador`; a chamada da guarda e o leitor de minutos também conferem. `x_brief_c16.md:16`, `x_brief_c16.md:19`, `x_brief_c16.md:24`, `app/escala/models.py:353`, `app/escala/models.py:583`, `app/escala/models.py:623`, `app/escala/models.py:710`, `app/escala/models.py:1111`, `app/escala/models.py:1179`, `app/escala/utils.py:2391`.
+
+3. **Ciclos 12x36 e 24x48 — resolvido.** O brief manda julgar o turno cadastrado quando `eh_dia_trabalho` retorna `None`, sem interpretar esse retorno como folga; a fase permanece no vínculo. `x_brief_c16.md:7`, `app/escala/models.py:819`, `app/escala/models.py:827`, `app/escala/tests/test_intervalo_piso_art71_cadastro.py:55`.
+
+4. **SDF — resolvido.** O brief explicita que não haverá ramo SDF nesta volta, seguindo a decisão registrada até o cadastro com leitor pousar. O eventual pouso desse cadastro permanece `[nao verificado]`. `x_brief_c16.md:5`, `app/docs/RELATO.md:1853` e `:2104` (anexo).
+
+5. **ENTRADA-DE-OBRA — resolvido quanto às afirmações da v3.** O brief agora descreve a guarda existente: no exemplo 08–17 com pausa de 30 minutos, ela apura 510 minutos líquidos e recusa; os 60 minutos do modelo vêm de `intervalo_cadastrado`, cuja coleção unitária não entra na soma. Dias afetados, incidência do override e efeito em valores gravados ou exportados estão corretamente marcados `[nao verificado]`. `x_brief_c16.md:14`, `app/escala/models.py:591`, `app/escala/models.py:609`, `app/escala/models.py:623`, `app/ponto/juiz_batida.py:156`, `x_confere_v3.md:17`.
+
+6. **Registros do RELATO — resolvido.** A correção posterior substitui a instrução antiga de fazer a guarda ler `intervalo_cadastrado`, identifica os métodos do `TipoEscala` e distingue os endereços da L-032 na cópia e na main. As linhas antigas superadas não constituem divergência atual. `x_relato.txt:última linha`, `app/docs/RELATO.md:68` e `:2213` (anexo), `app/docs/LEIS.md:80`.
+
+O corte exige recusa motivada no cadastro para jornada líquida superior a 360 minutos e intervalo inferior a 60, nas condições nele expressas, e uma lista única ao DP dos cadastros vigentes. O brief mantém esse desenho, preserva a validação anterior da faixa de 15 minutos e registra a regra como primeira linha da ABRANGÊNCIA; exclui pautas, fábrica, fechamento e alteração do cálculo. Não identifiquei ampliação ou redução do corte no texto. `x_aval.txt:2`, `x_brief_c16.md:5`, `x_brief_c16.md:10`, `x_brief_c16.md:14`.
+
+A decisão B1 aplica a fonte do cadastro à guarda e manda a lista consumir o mesmo veredito. A L-032 continua tratando do desconto no cálculo; encaminhar o defeito de `len > 1` a registro próprio cabe no corte sem criar lei. A efetivação desse registro permanece `[nao verificado]`. O código e o aval citam o art. 71 para o piso; o texto oficial da CLT permanece `[nao verificado]` pelas fontes permitidas. `x_decide_b1.md:14`, `x_brief_c16.md:4`, `app/docs/LEIS.md:80`, `app/docs/LEIS.md:138`, `app/escala/models.py:6`, `x_aval.txt:2`.
+
+Os cinco módulos de teste exigidos existem, assim como os testes nomeados para o segundo par e o override. Os problemas da v1 sobre faixa de 15 minutos, ABRANGÊNCIA e chamada de `intervalo_cadastrado` foram tratados no brief; a divergência de endereços dos documentos vivos é resolvida usando os anexos, sem afirmar que a cópia contém as mesmas linhas. A identidade dos hashes, o diff contra a base e a restauração exata de B4 permanecem `[nao verificado]`. `app/escala/tests/test_intervalo_piso_art71_cadastro.py:108`, `app/escala/tests/test_intervalo_piso_art71_cadastro.py:116`, `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:1`, `app/escala/tests/test_celula_segundo_intervalo.py:1`, `app/ponto/tests/test_motor_escala_marcos_do_dia.py:1`, `app/ponto/tests/test_noturno_desconta_intervalo.py:1`, `x_confere_v1.md:1`, `x_brief_c16.md:5`, `x_brief_c16.md:8`, `x_brief_c16.md:10`.
+
+MENOS-E-MAIS confere no desenho: trava na origem e aviso simples. O literal da ENTRADA-DE-OBRA está fornecido, e o brief declara a obra preexistente e a saída simples; a medição incompleta não prova a condição quantitativa para uma obra nova, mas não altera o corte específico já dado para esta obra. `x_aval.txt:6`, `x_aval_entrada.txt:1`, `x_brief_c16.md:14`.
+
+RED, testes, mutantes, restauração das fixtures e prova de cálculo intacto são **trabalho devido da c16**; seus resultados permanecem `[nao verificado]`. O `r.md` foi entregue nesta resposta, sem criação de arquivo. `x_brief_c16.md:6`, `x_brief_c16.md:12`, `x_brief_c16.md:13`, `x_brief_c16.md:30`. [nao verificado]
+
+## 12/12 01:53 · sessao be5853da8947 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: vermelho | proximo: corrigir o trecho “O que falta” da ENTRADA-DE-OBRA e reconferir antes de reabrir c16 | onde: x_brief_c16.md:14
+
+As duas correções pedidas na v3 conferem. A própria linha 14 ainda descreve como ausentes duas capacidades que a c15 já tem. `x_brief_c16.md:14`, `app/escala/models.py:594-619`, `app/relatorios/pendencias.py:135-157`
+
+### Seis pontos da v2
+
+1. **B1 e B3 — resolvido.** Os endereços conferem. `TipoEscala.intervalo_modo_efetivo` está em `:243`, `pausas_do_dia` em `:287`, a precedência do override em `:304`, o limite do segundo par em `:310-314` e `marcos_do_dia` em `:332`. `valor_efetivo` começa em `:809` e tem retorno em `:816`. `eh_dia_trabalho` começa em `:819` e o ramo personalizado em `:864`. `x_brief_c16.md:5`, `x_brief_c16.md:7`, `app/escala/models.py:243-332`, `app/escala/models.py:809-869`
+2. **CENSO — resolvido.** O brief distingue os métodos de `EscalaColaborador` dos de `TipoEscala`. Conferem `minutos_dos_marcos_previstos`, `intervalo_cadastrado`, o filtro da lista e a cadeia `clean()` → `_validar_horarios_por_dia()` → `_validar_intervalo_piso_legal()`. `x_brief_c16.md:16-28`, `app/escala/models.py:353-358`, `app/escala/models.py:583-635`, `app/escala/models.py:689-710`, `app/escala/models.py:1111`, `app/escala/models.py:1179`, `app/escala/utils.py:2391`, `app/ponto/juiz_batida.py:136-162`, `app/relatorios/pendencias.py:149-156`
+3. **12x36 e 24x48 — resolvido.** B3 manda julgar o turno cadastrado no `TipoEscala` quando o leitor retorna `None`. A fase continua no vínculo. A fixture 157 usa o 12x36 padrão. `x_brief_c16.md:7`, `app/escala/models.py:117-121`, `app/escala/models.py:819-832`, `app/escala/models.py:1284-1308`, `app/escala/tests/test_intervalo_piso_art71_cadastro.py:55-71`
+4. **SDF — resolvido.** O brief explicita a decisão registrada de seguir sem ramo até pousar o cadastro com leitor. A exceção de indenização tem campo e saída antecipada na cópia. Pouso posterior do cadastro SDF [nao verificado]. `x_brief_c16.md:5`, `app/docs/RELATO.md:1853`, `app/docs/RELATO.md:2104` (anexo), `app/escala/models.py:106-108`, `app/escala/models.py:587-588`
+5. **ENTRADA-DE-OBRA — resolvido quanto aos reparos pedidos pela v3.** Em leitura isolada das funções da cópia, o override 08–17 com pausa de 30 e padrão de 60 deu **510 min líquidos, 30 declarados e piso de 60**. A guarda recusou e `intervalo_cadastrado(tipo, dia)` retornou os 60 do modelo. Em **QUANTO AFETA?**, a sonda registra um tipo vigente em 15/11, código 157, PK 590, 720 min, pausa zero e dois colaboradores. O motor tem o ramo que aplica o piso de 60. Dias afetados, incidência do override unitário e efeito gravado ou exportado ficam [nao verificado]. **CABE NA ORIGEM?** Trava e lista atendem à saída simples do aval, que trata de uma obra anterior ao corte 1620. `x_brief_c16.md:14`, `x_aval_entrada.txt:1`, `app/escala/models.py:591-635`, `app/ponto/juiz_batida.py:156-179`, `app/docs/RELATO.md:72`, `app/docs/RELATO.md:1863` (anexo), `app/ponto/motor_calculo_v2.py:2077-2084`
+6. **RELATO — resolvido.** A CORRECAO das 19:42 supera a ordem antiga de ler `intervalo_cadastrado`, explicita SDF e ciclos e encaminha o `len > 1` a registro próprio. Na cópia, L-032 está em `:80` e L-034 em `:82`. Para o main, a CORRECAO informa `:82` e `:84`, respectivamente. A abertura efetiva do registro próprio [nao verificado]. `x_relato.txt:última linha`, `app/docs/RELATO.md:68`, `app/docs/RELATO.md:72`, `app/docs/RELATO.md:2213` (anexo), `app/docs/LEIS.md:80-82`
+
+### Divergência remanescente na linha 14
+
+- aval nao confere: “O que falta” inclui a lista única lendo o mesmo veredito. A c15 já reúne um item por tipo no universo dos vínculos vigentes selecionados pelo relatório. A lista e a guarda já chamam `TipoEscala.intervalos_abaixo_do_piso()`, e a lista filtra `devido == 60`. A c16 deve preservar essa ligação enquanto corrige o veredito na origem. `x_brief_c16.md:14`, `app/relatorios/views_pend.py:76-90`, `app/relatorios/pendencias.py:135-157`, `app/escala/models.py:623-635`
+- aval nao confere: “O que falta” inclui julgar o turno de 12x36 e 24x48 no `TipoEscala`. A guarda atual já inclui o turno padrão quando `eh_dia_trabalho` retorna `None`. Em leitura isolada, ambos os ciclos deram **720 min líquidos, pausa zero e piso de 60**. B3 precisa preservar esse julgamento ao corrigir a seleção dos dias efetivos, do padrão da personalizada e das folgas. `x_brief_c16.md:7`, `x_brief_c16.md:14`, `app/escala/models.py:594-621`, `app/escala/models.py:819-832`, `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:70-115`
+
+### Escopo, lei e referências restantes
+
+- **Escopo e MENOS-E-MAIS conferem no desenho.** O brief pede recusa motivada no `TipoEscala` para jornada líquida acima de 360 min e pausa abaixo de 60, com a exceção de indenização e o encaminhamento registrado de SDF. Preserva a validação preexistente de 15 min, reaproveita a lista do DP e identifica a primeira linha da ABRANGÊNCIA. A intervenção fica no cadastro e no aviso, sem mecanismo de pautas ou alteração da fábrica, do fechamento ou do cálculo. O literal, o PROMPTS e o BACKLOG raspados concordam sobre esse corte. `x_brief_c16.md:4-14`, `x_brief_c16.md:30`, `app/escala/models.py:6-21`, `app/escala/models.py:623-635`, `app/escala/models.py:798-802`, `CLAUDE.md:153-161`, `app/docs/PROMPTS.md:3757-3758`, `app/docs/BACKLOG.md:2910` (anexos)
+- **A opção (a) cabe na lei escrita e no aval.** O `TipoEscala` é a fonte dos marcos e pausas para a guarda. Pela LEI-AKITA 2, a lista lê o veredito dessa origem. Pela LEI-AKITA 9, a intervenção termina no cadastro e no aviso. A L-032 rege o desconto do intervalo cadastrado e o tratamento da batida no envelope. O aval e o código citam o art. 71 para o piso da trava. O texto oficial da CLT [nao verificado]. Encaminhar o `len > 1` a registro próprio cabe no corte e dispensa lei nova. O B3 continua sujeito ao rito de liberação do merge após reprovação por DESENHO. `x_brief_c16.md:3-5`, `CLAUDE.md:14-16`, `CLAUDE.md:31-32`, `CLAUDE.md:174-209`, `app/core/juizes.py:1214-1218`, `app/docs/LEIS.md:80`, `app/docs/LEIS.md:138`, `app/escala/models.py:6-21`, `.claude/skills/paradas-e-avais/SKILL.md:20-38`, `logs/INTERVALO-ABAIXO-DO-MINIMO-1112-0912/PROXIMO.md:53` (anexo)
+- **Os cinco labels existem.** O teste a inverter está em `:116` e o do segundo par isolado em `:108`. Isso fecha os apontamentos de labels e endereços da v1 na árvore disponível. Identidade Git da cópia, diff contra `7f73a7391`, comportamento exato da base para B4 e liberação do B3 [nao verificado]. `app/escala/tests/test_intervalo_piso_art71_cadastro.py:1`, `app/escala/tests/test_intervalo_piso_art71_cadastro.py:108`, `app/escala/tests/test_intervalo_piso_art71_cadastro.py:116`, `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:1`, `app/escala/tests/test_celula_segundo_intervalo.py:1`, `app/ponto/tests/test_motor_escala_marcos_do_dia.py:1`, `app/ponto/tests/test_noturno_desconta_intervalo.py:1`, `x_brief_c16.md:1`, `x_brief_c16.md:8`, `x_brief_c16.md:30`
+
+Restauração das fixtures e do leitor semanal, selo LEI-AKITA, RED, mutantes, suíte e prova de cálculo intacto são **trabalho devido da c16**. Resultados [nao verificado]. `x_brief_c16.md:6-13`, `x_brief_c16.md:32-35`, `CLAUDE.md:22-23`, `app/docs/GLOSSARIO.md:11`
+
+## 12/12 01:51 · sessao 0c0dac4684be · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: vermelho | proximo: corrigir o trecho “O que falta” da ENTRADA-DE-OBRA e reconferir antes de reabrir c16 | onde: x_brief_c16.md:14
+
+- aval nao confere: em **JÁ FAZ?**, “O que falta” ainda descreve como pendentes duas condutas que a c15 já tem. A lista de Pendências já lê `TipoEscala.intervalos_abaixo_do_piso()`, o mesmo veredito que a guarda lê, e filtra `devido == 60`. A guarda já julga o turno cadastrado em 12x36 e 24x48 porque aceita o retorno `None` dos ciclos na seleção do turno padrão. Confirmei em memória que um molde 720/0 é recusado e aparece uma única vez na lista, nos dois ciclos, com a alimentação de vínculos simulada. O brief deve dizer que B1 e B3 corrigem a leitura e a seleção do **turno efetivo**, preservando o veredito compartilhado e a cobertura dos ciclos. `x_brief_c16.md:5`, `:7`, `:14`, `app/escala/models.py:583–635`, `:819–832`, `app/relatorios/pendencias.py:135–157`.
+
+### Seis pontos da V2
+
+1. **B1 e B3 — resolvido.** Conferem `intervalo_modo_efetivo` em `:243`, `pausas_do_dia` em `:287`, precedência do override em `:304`, limite do segundo par em `:310–314` e `marcos_do_dia` em `:332`. `valor_efetivo` começa em `:809` e retorna em `:816`. `eh_dia_trabalho` começa em `:819`, com a personalizada em `:864`. `x_brief_c16.md:5`, `:7`, `app/escala/models.py:243–247`, `:287–351`, `:809–869`.
+2. **CENSO — resolvido.** O brief separa os leitores do `TipoEscala` dos métodos de `EscalaColaborador` em `:1111` e `:1179`. Conferem o agrupador em `:583`, a guarda em `:623`, o caminho `clean()` → `_validar_horarios_por_dia()` → guarda em `:710`, o utilitário de minutos, o leitor do juiz e o filtro da lista. `x_brief_c16.md:16–28`, `app/escala/models.py:353–358`, `:583`, `:623–635`, `:689–710`, `:1111`, `:1179`, `app/escala/utils.py:2391`, `app/ponto/juiz_batida.py:136–162`, `app/relatorios/pendencias.py:149–156`.
+3. **12x36 e 24x48 — resolvido no B3.** O brief manda julgar o turno no `TipoEscala`, mantém a fase no vínculo e exige que a 157 seja recusada e listada. `x_brief_c16.md:7`, `app/escala/models.py:117–121`, `:827–832`, `:1284–1308`, `app/escala/tests/test_intervalo_piso_art71_cadastro.py:55–71`, `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:70–111`.
+4. **SDF — resolvido.** O brief explicita nenhum ramo até a SDF-CADASTRO, conforme o corte 0912 e a decisão das 16:20. O campo `intervalo_indenizavel` já exclui o cadastro da guarda e da lista. Eventual pouso da SDF-CADASTRO [nao verificado]. `x_brief_c16.md:5`, `app/docs/RELATO.md:1853`, `:2104` (anexo), `app/escala/models.py:106–108`, `:587–588`.
+5. **ENTRADA-DE-OBRA — resolvidos os dois apontamentos da V3.** A guarda da c15 recusa o override 08–17 com 510 min líquidos, 30 de pausa e piso 60. `intervalo_cadastrado()` devolve os 60 do modelo nesse exemplo. A sonda relata uma escala vigente em 15/11, código 157, PK 590, com 720 min, pausa zero e dois colaboradores. Dias afetados, incidência do override unitário e efeito em valores gravados ou exportados ficam [nao verificado]. O piso do motor sustenta o cálculo relatado. O ponto residual está na frase “O que falta”, indicada acima. `x_aval_entrada.txt:1`, `x_brief_c16.md:14`, `app/escala/models.py:591–635`, `app/ponto/juiz_batida.py:156–179`, `app/ponto/motor_calculo_v2.py:2077–2084`, `app/docs/RELATO.md:72`, `:1863` (anexo).
+6. **RELATO — resolvido.** A CORRECAO das 19:42 supera a orientação anterior, registra os leitores do `TipoEscala`, a decisão de SDF, os ciclos e o destino do defeito `len > 1`. Na cópia, L-032 está em `:80` e L-034 em `:82`. A CORRECAO informa `:82` e `:84` para o main. `x_relato.txt:última linha`, `app/docs/RELATO.md:68`, `:72`, `:2213` (anexo), `app/docs/LEIS.md:80–82`.
+
+### Escopo, lei e registros
+
+- **Escopo literal e MENOS-E-MAIS conferem.** O brief limita a entrega à recusa motivada no `TipoEscala` para jornada líquida `> 360` e pausa `< 60`, com as exceções acima, e à lista única dos vigentes para o DP. Preserva a validação preexistente de 15 min e registra a regra como primeira linha da ABRANGÊNCIA. A intervenção termina no cadastro e nas Pendências, com cálculo, fechamento, pautas e fábrica fora do corte. A obra já estava aberta antes do aval 1620 e a saída cabe na origem. A medição disponível cobre o cadastro relatado, com os demais efeitos [nao verificado]. `x_aval.txt:2`, `x_aval_entrada.txt:1`, `x_brief_c16.md:4–14`, `app/docs/PROMPTS.md:3757–3758`, `app/docs/BACKLOG.md:2910` (anexos), `CLAUDE.md:153–161`.
+- **A opção (a) aplica a lei escrita.** O cadastro é a autoridade dos marcos e pausas. A LEI-AKITA 2 exige que a lista leia seu veredito, e a 9 delimita a intervenção pelo corte 1615. A L-032 rege o desconto do intervalo cadastrado no cálculo. O aval e o código atribuem ao art. 71 o piso da guarda. A redação oficial da CLT fica [nao verificado]. Encaminhar o `len > 1` a registro próprio cabe no corte e dispensa lei nova pela L-117. A efetivação do registro e a liberação do B3 de merge ficam [nao verificado]. `CLAUDE.md:14–16`, `:29–32`, `:174–209`, `app/core/juizes.py:1214–1218`, `app/docs/LEIS.md:80`, `:138`, `app/escala/models.py:6–21`, `x_brief_c16.md:3–5`, `.claude/skills/paradas-e-avais/SKILL.md:20–38`.
+- **Referências restantes da V1 conferidas.** Os cinco labels existem, inclusive os dois de `test_intervalo_piso_art71_cadastro`. O teste do segundo par começa em `:108` e o de override sem pausa a inverter em `:116`. PROMPTS e BACKLOG conferem pelo recorte do main. O `PROXIMO` registra a reprovação da c15 e o despacho inicial da c16. A identidade Git da cópia, o diff contra `7f73a7391` e o comportamento exato dessa base para B4 ficam [nao verificado]. `app/escala/tests/test_intervalo_piso_art71_cadastro.py:1`, `:108`, `:116`, `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:1`, `app/escala/tests/test_celula_segundo_intervalo.py:36`, `app/ponto/tests/test_motor_escala_marcos_do_dia.py:7`, `app/ponto/tests/test_noturno_desconta_intervalo.py:21`, `app/docs/PROMPTS.md:3757–3758`, `app/docs/BACKLOG.md:2910`, `logs/INTERVALO-ABAIXO-DO-MINIMO-1112-0912/PROXIMO.md:53` (anexos), `x_brief_c16.md:8`, `:30–32`.
+
+Restauração das fixtures e do leitor semanal, selo LEI-AKITA, RED, mutantes, suíte e prova de cálculo intacto são **trabalho devido da c16**, com resultados [nao verificado]. `x_brief_c16.md:6–12`, `:30–35`, `CLAUDE.md:22–23`, `:58–64`. [nao verificado]
 
 ## 12/12 01:49 · sessao b4a66eb49260 · CANARIO-MODELO · leitura · origem=Code
 
@@ -401,40 +510,4 @@ Origens recuperadas por registros da cópia, com hash de raia ou pouso quando no
 
 A genealogia integral dos sítios e dos 17 arquivos desde o último SHA verde, sem objetos do Git ou um anexo com o histórico, fica [nao verificado]. [nao verificado]
 
-## 12/12 01:21 · sessao b87e872bb069 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: avaliar as perguntas (1) e (3) | onde: app/docs/BACKLOG.md:1834
-TOLERANCIA-SEM-LEITOR	216	218	293	1306	nao-medido	OBRA	Saída fornecida: 661 dias em 10 e 645 em 11, com 293 colabs distintos no conjunto, acima do corte de 10 (x_aval.txt:2, anexo colado). O cenário apontou 3053.31 e 3047.46 min na rubrica 8069 (app/folha/export.py:401). Dinheiro efetivamente exportado e comentário da primeira linha do script [nao verificado].
-
-## 12/12 01:18 · sessao 3ee333cc5db6 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-**Volta c81 entregue com status vermelho.** O [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:1) registra as 99 entradas do anexo, as curas e a mensagem de commit. Passaram 309 testes em memória na candidata e 99 na bateria de comparação da base. [Conferências](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:119) [nao verificado]
-
-Os cinco mutantes produziram os REDs esperados em memória. [Testemunhas e asserções](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:133)
-
-- **01** força toda lavra a publicar como frota ou unidade e derruba a prova da lavra avulsa.
-- **02** volta a esconder a origem da trava em `eventos_pendentes` e derruba a catraca.
-- **03** repõe as listas locais com `editada_em` e faz o selo contar leitores como escritores.
-- **04** tira `_entregar_relavra` da operação declarada e deixa o `fila.create()` sem operação.
-- **05** retira a coleta da retenção para célula fora da unidade e faz desaparecer a tentativa de INSERT esperada pelo OS6.
-
-A âncora C7 foi atualizada e o mutante existente voltou a produzir “Coleta revertida virou Pauta”. As nove capturas B023 foram vinculadas por argumento default. [C7](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:131) · [B023](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:107)
-
-A inteira ORM, Ruff, os tetos 254/318 e a certificação pelo Code e pelo opus ficam **[nao verificado]**. JV3 ainda precisa do diagnóstico da fila, e a atribuição das oito quedas F1/F2 precisa da comparação ORM com a base. [Pendências](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:7)
-
-## 12/12 01:14 · sessao 4b766f00672a · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: avaliar a pergunta (3) CABE NA ORIGEM | onde: app/docs/BACKLOG.md:1512
-O58	100	31	131	3961	nao-medido	OBRA	ID pelo nome exibido no cabeçalho (bin/sonda_leitura.sh:221) e pelo BACKLOG (app/docs/BACKLOG.md:1512). A saída fornecida reporta 100 colabs e 3000 dias na 10, 31 colabs e 961 dias na 11, e 131 colabs e 3961 dias no consolidado. O total supera o corte de 10 colabs (x_aval.txt:2). Comentário da primeira linha, lógica de deduplicação e dinheiro errado exportado [nao verificado].
-
-## 12/12 01:13 · sessao 7239bb418163 · PAR-PELO-TURNO · construtor · origem=Code
-
-Entreguei a p31 em [app/r.md](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:1).
-
-- **B1.** Retirei o `expectedFailure` do F7c direto e preservei as asserções de 270 min trabalhados e 60 descontados. [Teste F7c](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/tests/test_o280_bateria_da_lei.py:2071) [nao verificado]
-- **B2.** A V3 repassa à F0 a resposta de `regua_para(colaborador, dia)`. Os testes cobrem 10/20 com convenção cadastrada e 5/10 devolvido pelo juiz sem convenção. [Transporte da régua](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/calculador/periodo.py:511) · [Testes p31](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/tests/test_par_pelo_turno_p31.py:37) [nao verificado]
-- **RED.** O mutante substitui a consulta ao juiz por `REGUA_LEGAL`. O caso cadastrado passou a cobrar 10 min em cada ponta e o caso sem convenção detectou zero chamadas ao juiz. Os dois falharam por asserção na base e no mutante. [Patch](/home/ronald/wt-codex-par-pelo-turno-075322/app/mutantes_p31/01-v3-ignora-regua-para.patch:3) · [Resultados](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:9) [nao verificado]
-
-Passaram **62 testes em memória**. A suíte integrada parou no import de `django.core` e fica [nao verificado]. A primeira execução do mutante gerou um temporário que o comando removeu. Repeti a execução inteiramente em memória e conferi o censo final. [Verificação](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:18) [nao verificado]
-
-_12396 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12400 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
