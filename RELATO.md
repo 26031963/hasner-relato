@@ -3680,6 +3680,36 @@ DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script
 - 15:26 AVAL HE-12X36-1212-1530 substitui o 1505 e o 1525; a conferencia do 1525 foi encerrada sem laudo. DESPACHO HE-12X36-1212-1530: conferencia -> Codex (logs/avais/HE-12X36-1212-1530/r.rc). CRON-POUSA-1212-1525 repetido: ja recebido 15:24, em conferencia.
 - 18:54 colhido HOOK-STOP-9G-1012-1335 laco_v10/r.rc (18:51 rc=0): DECIDIDO PELA LEI PARADA 3 (c): REDUZIR ESCOPO | contestavel. Sai o filtro JSON do fim; a corrida de crescimento se cura lendo ate o fim, como a base
 - 18:58 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 laco_c34/r.rc (18:57 rc=0): DECIDIDO PELA LEI PARADA 3 (c), L-001, L-002, L-004 e L-032: REDESENHAR | contestavel. app/escala/models.py volta a base na copia e so ganha a passagem da jornada longa; as cinco respostas que a c34 mudou voltam
+- 20:10 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO diff_c91/r.rc (20:07 rc=1): encerrado pela sessao para dar a sombra a PAR; nada medido. Refaz sobre a main com a PAR
+- 20:11 colhido CADEIA-DO-CONTRATO-20 situa_c7/r.rc (20:11 rc=0): passos 2 e 4 feitos; faltam o tipo da ata e a faixa sem default (8 de 17 codigos caem no default). ENTRADA-DE-OBRA: sonda de impacto antes de abrir. O 19/20 e so da DIA-DA-BATIDA
+- 20:27 colhido CADEIA-DO-CONTRATO-20 mede_c7/r.rc (20:25 rc=0): medida completa em prod, so leitura. A (ata de sobras): 09 e 10 diferem so no diagnostico (154 e 138 colabs na empresa 2), 11 = 0, 12 = 2 dias de 1 colab. B (tipo fora do mapa): 305 colabs dependem do codigo, o que nao prova resposta errada; Codex responde a ENTRADA-DE-OBRA em entrada_c7.
+- 20:27 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 construtor_c37/r.rc (20:25 rc=0): c37 fc4a22136, so preparo de 2 testes, producao igual a c36; recorte com 3 REDs e 41 mutantes no ar, encadeia o verificador.
+- 20:25 PUXADA SAIDA-NOTURNA-NO-DIA-CERTO -> construtor_c38 (Codex).
+- 20:25 colhido SAIDA-NOTURNA-NO-DIA-CERTO laco_c37/r.rc (20:24 rc=0): DECIDIDO PELA LEI L-001, L-002 e LEI-AKITA 6: CONTINUAR | contestavel; a conversa sai da lista do DP onde a lista nasce, e reduzir reabriria a omissao da c36.
+- 20:24 colhido CADEIA-DO-CONTRATO-20 sonda_c7/r.rc (20:24 rc=0): script conferido, so leitura; medicao no ar em mede_c7.
+- 20:23 DECIDIDO PELA LEI (LEI-AKITA 9 e PROIBIDOS do LIMPEZA-3-ORIGEM-1212-2010): copia com processo vivo, suja ou sem ref fica, e o ato publica quantas sobraram acima de 2 por obra | contestavel.
+- 20:23 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_a32b/r.rc (20:22 rc=0): 66 testes verdes, os 3 mutantes que faltavam morreram.
+- 20:23 colhido HOOK-9G-POUSA-1212-2020 confere/r.rc (20:21 rc=0): verde, sem divergencia de merito; a fila da HOOK-STOP-9G-1012-1335 vai anexa ao opus final.
+- 20:23 colhido EMENDA-V3-1212-2015 confere/r.rc (20:20 rc=0): verde; texto fechado, opus construindo a emenda em copia propria.
+- 20:20 LACO SAIDA-NOTURNA-NO-DIA-CERTO: mesmo arquivo no onde: e contagem de 1 para 2 -> Codex leitura decide antes da c38.
+- 20:20 colhido SAIDA-NOTURNA-NO-DIA-CERTO verif_c37/r.rc (20:20 rc=0): bloqueia 2; a resposta de conversa passou a gerar Pauta ao DP dizendo que saiu da fila, e ela segue com a supervisao.
+- 20:20 Pousos em cadeia sobre a PAR: HOOK-STOP-9G-1012-1335 d9b28399e e DIA-DA-BATIDA-JUIZ-UNICO 0f4ba424d, cada uma com a propria inteira no ar; pousam na ordem PAR, HOOK, DIA. O bin/ da HOOK e identico ao da bateria.
+- 20:19 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 recorte_c36/r.rc (20:17 rc=1): 167 testes, 2 erros, os dois no preparo de teste novo. DESPACHO INTERVALO-ABAIXO-DO-MINIMO-1112-0912: c37 so testes -> Codex construtor.
+- 20:19 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_a32/r.rc (20:15 rc=0): bloqueia 2, as duas por falta de prova. Tres mutantes extras no ar (lavra, janela e simulacao em D+1); a inteira vem junto. LACO: arquivo do onde: e contagem mudaram (4 para 2), nao dispara.
+- 20:19 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_a32/r.rc (20:15 rc=0): 57 testes verdes, 5 de 5 mutantes mortos, divida 49 para 48.
+- 20:17 DESPACHO HOOK-9G-POUSA-1212-2020: conferencia do aval -> Codex verificador | corte so da HOOK-STOP-9G-1012-1335, criterio por achado desde a v15
+- 20:17 colhido HOOK-STOP-9G-1012-1335 preverif_v15b/r.rc (20:13 rc=0): bloqueia 1, so texto da mensagem do commit (censo de leitores e a frase do compact). Arquivo do onde: diferente do da v15 anterior; o LACO nao dispara.
+- 20:17 colhido LIMPEZA-3-ORIGEM-1212-2010 confere/r.rc (20:14 rc=0): bloqueia 4. Quem constroi: o aval diz opus com todas as letras, vale o corte. Universo novo e vetos que a maquina nao prova: execucao. Aberta: o teto de 2 copias quando uma excedente esta protegida.
+- 20:16 DESPACHO EMENDA-V3-1212-2015: conferencia do aval e texto final -> Codex verificador | CLAUDE.md, skills, agente e selo -> opus, so depois do verde. Substitui o 1950: deixa de esperar a habilitacao da PETREA-CODEX-1212-0945
+- 20:15 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 construtor_c36/r.rc (20:13 rc=0): f618505fc, producao +13/-2 em dois arquivos; recorte com REDs contra base, c34 e c35 e 41 mutantes no ar; verde chama o verificador. recorte_c35 encerrado pela sessao (volta superada): 20 de 34 mortos, 0 vivos
+- 20:15 colhido SAIDA-NOTURNA-NO-DIA-CERTO recorte_c37/r.rc (20:12 rc=00): 739 testes verdes e 16 de 16 mutantes mortos, copia limpa; verificador no ar
+- 20:15 CADEIA-DO-CONTRATO-20 sonda_c7: o rc=0 das 20:11 era falso (lancador da sessao sem a chamada do Codex); corrigido e relancado
+- 20:11 DESPACHO CADEIA-DO-CONTRATO-20: script da sonda -> Codex leitura | rodar pelo envelope de leitura -> sessao
+- 20:10 colhido PETREA-CODEX-1212-0945 contrato_h1/r.rc (20:10 rc=0): contrato da habilitacao do wrapper e do disjuntor pronto; opus constroi, pousa depois da PAR e da HOOK-STOP-9G
+- 20:09 DESPACHO LIMPEZA-3-ORIGEM-1212-2010: conferencia do aval -> Codex verificador | linha da skill e selo -> opus | ato unico (seco, lote, aplica) -> sessao, pela maquina das 18:01
+- 20:09 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_a32/r.rc (20:08 rc=0): so o registro do par-relampago muda (divida 49 para 48), zero linha de producao, 5 mutantes. Segue commit e recorte
+- 20:07 PAR-PELO-TURNO: o impacto_he so comparou a HE dentro da mesma arvore; falta o DIFF da obra inteira contra a main, que o COMBOIO-PELA-REGRA-1012-2130 e o DINHEIRO 1 pedem antes do pouso. Rodando na sombra (comps 10, 11 e 12, todos os campos): logs/PAR-PELO-TURNO/dinheiro1_he_c9. Decisao tecnica: encerrei o diff_c91 da FOLHA (2 h, 1a de 2 rodadas), que a PAR tornaria velho; refaz sobre a main com a PAR.
+- 20:07 colhido HOOK-STOP-9G-1012-1335 preverif_v15/r.rc (20:05 rc=0): bloqueia 1, so o texto do commit (censo dos leitores do estado e tres frases); o codigo da v15 nao muda. A inteira sai com a mensagem corrigida.
 - 20:04 PUXA EMENDA-V3-1212-1950 -> PETREA-CODEX-1212-0945 (wrapper, disjuntor e selo): o Codex so constroi CLAUDE.md e .claude/ depois desse pouso, que espera a PAR. DESPACHO PETREA-CODEX-1212-0945: contrato -> Codex leitura | construcao -> opus. DESPACHO CADEIA-DO-CONTRATO-20: situacao depois da ATELA -> Codex leitura.
 - 20:04 PUXADA DIA-DA-BATIDA-JUIZ-UNICO a32 -> vaga 2 | PUXADA INTERVALO-ABAIXO-DO-MINIMO-1112-0912 c36 -> vaga 3. As demais da raia PRODUTO esperam o pouso da PAR (motor ou fechamento em comum).
 - 20:02 TRIAGEM-TOPO-1212-1951 CUMPRIDA: 10 linhas marcadas, 21 ficam sem marca, 8 fora do recorte (10/21/8); ca4e11049b sem marca, conferencia Codex verde 19:56.
@@ -8657,6 +8687,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 20:18:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0868cc1168 (4780 car., na trilha privada)
+
+**12/12 20:10:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5cfc12cdf1 (509 car., na trilha privada)
 
 **12/12 19:19:49 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:2438a6f971 (13785 car., na trilha privada)
 
