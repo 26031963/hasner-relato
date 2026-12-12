@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 22:06** · publicado em **11/12/2026 22:05** (UTC-3)
+> Ultima resposta processada: **11/12/2026 22:11** · publicado em **11/12/2026 22:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 22:11 · sessao f3d7b9fe81ac · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+**bloqueia 1.** O RED da c72 registrou **255 queries para teto 254** com um chamado fechado e **320 para teto 318** com três. O commit `403ca82e6` acrescentou um `SELECT` de `CelulaDia` por publicação, logo após o save parcial. A atribuição dos dois deltas por SQL e pilha fica **[nao verificado]**. [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:5) · [celula.py](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/ponto/portas/celula.py:1330)
+
+A releitura é necessária no escritor atual para publicar o hash da foto gravada. Em memória, o mutante `gravada = cel` eliminou a consulta e publicou um hash incorreto quando `julgada_em` havia sido alterado por outra instância. A entrega ficou restrita ao relatório. [test_o_outbox_celula.py](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/ponto/tests/test_o_outbox_celula.py:264) · [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:13)
+
+**130 testes em memória passaram.** O recorte ORM parou no import de `django.core`. O comando para a pista do Code está no relatório. [manage.py](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/manage.py:11) · [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:17) [nao verificado]
+
+## 11/12 22:11 · sessao b7f54742e040 · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: achado 1 | proximo: tratar como OBRA e verificar dinheiro exportado | onde: O58.py:[nao verificado]
+id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
+VIVA [nao verificado]	100	31	131	3961	nao-medido	OBRA	saida raspada: 10=100/3000, 11=31/961, total=131/3961; dinheiro nao informado; linhas do codigo [nao verificadas]
+
+## 11/12 22:10 · sessao 583ac88cb27f · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
+
+Entreguei a candidata f22 em [app/r.md](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/r.md:1), com o estado dos sete itens do delta, os 15 patches de mutação, o comando do recorte e a mensagem de commit proposta. [nao verificado]
+
+Os 27 casos restaurados passaram na execução local sem banco. A prova adicional da foto `8793` também passou, e quatro mutantes falharam nas asserções registradas. [Recibo local](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/mutantes_f22/candidata-sem-banco.txt:20) · [Contrato de feriado](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/mutantes_f22/feriado-sem-banco.txt:14) · [RED-CERTO](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/r.md:17) [nao verificado]
+
+**Bloqueia 7.** O recorte Django/PostgreSQL, os REDs pendentes e a sombra de produção seguem [nao verificado]. [Comando para o Code](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/r.md:43)
+
+## 11/12 22:08 · sessao 44d438cb1053 · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: achado 1 | proximo: corrigir cadastro ou enviar lista ao DP | onde: [nao verificado]
+
+id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
+VIVA	4	0	4	[nao verificado]	nao-medido	SAIDA-SIMPLES	sonda_leitura: 10 candidatos 4 5 sem_txt 4; 11 candidatos 0 0 sem_txt 0; 10+11 4 5. O limite de 10 colabs distintos não é atingido; exportação de dinheiro errado não foi medida nos dados apresentados.
 
 ## 11/12 22:06 · sessao 689c9ad2dc74 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
 
@@ -207,40 +236,4 @@ O recibo registra **316 OK e 15 mutantes com `rc=1`**. Os 15 blobs da cópia con
 
 - **MENOS-E-MAIS.** A mais, o escopo de só exportadas chama o marco inteiro, inclui segunda consulta ao TXT via K10 e carrega o conteúdo dos TXT quando só precisa da vigência. A menos, o controle anterior de recálculo da 10 sem TXT e sem marca foi substituído pelo caso com marca. Os selos AST que vigiavam todo o arquivo das portas de célula e uma terceira derivação deram lugar a testes comportamentais de edição e regeneração em ramos específicos, com instrumentação real e um dublê marcador da origem. `app/ponto/services/fechamento.py:1823`, `:1845` · `app/folha/services/competencia_paga.py:39` · `app/ponto/tests/test_guarda_10_b.py:163` · `app/ponto/tests/test_contract_competencia_lavrada.py:97`, `:186`, `:217`, `:311`.
 
-## 11/12 21:43 · sessao c17597ab5dff · - · - · origem=Ronald (tmux)
-
-- **F12.1 — faltando na origem.** A pauta exige confirmação para a pergunta individual, mas outra pergunta calada da mesma disputa pode contar o mesmo prazo vencido pelo ramo legado. A cobrança individual pode gravar no pai. Em memória, com os corpos reais e dublês do ORM e dos juízes, uma pergunta individual sem envio retornou `(0, 1)`. Acrescentar uma pergunta calada sem ato à mesma disputa retornou `(1, 1)`. O RED atual só usa uma pergunta. Use a procedência de `chamado_id`, `ato_id` e `prazo_sla` já gravada na trilha para impedir que um prazo da via individual atravesse o ramo legado. Cubra o pai compartilhado com `sem_token`, sucesso e prazo genuinamente legado. `app/chamados/services/cobranca.py:102` · `app/chamados/services/cobranca.py:111` · `app/chamados/services/cobranca.py:127` · `app/chamados/services/cobranca.py:308` · `app/chamados/services/cobranca.py:329` · `app/chamados/tests/test_competencia_paga_f7_fila.py:574` · `app/chamados/tests/test_competencia_paga_f7_fila.py:606`
-- **F12.2 — propagação individual feita.** A leitura relança a mesma exceção e o callback não envia. O erro inesperado de transporte sobe após o commit, e o rollback externo descarta ato, trilha e envio. O padrão por cadastro ausente ou incompleto continua no leitor legado. O modo estrito também pula a limpeza de token inválido conhecido. A prova da via individual cobre `RuntimeError`, e o teste de limpeza cobre a via legada. Acrescente o caso de token inválido mantendo a limpeza canônica e a propagação decidida. Exercite ainda o POST com `Accept: text/html`, prazo local e retorno `?app=1`. `app/chamados/views_cobrar.py:26` · `app/chamados/views_cobrar.py:116` · `app/chamados/views_cobrar.py:132` · `app/comunicados/services.py:94` · `app/chamados/fcm_utils.py:89` · `app/chamados/tests/test_competencia_paga_f7_fila.py:272` · `app/chamados/tests/test_competencia_paga_f7_fila.py:632` · `app/chamados/tests/test_competencia_paga_f7_fila.py:652` · `app/chamados/tests/test_competencia_paga_f7_fila.py:672` · `app/chamados/tests/test_push_fcm.py:205`
-- **F12.4 — o adiamento amplia tratamento tolerante.** As novas guardas da fábrica e dos emissores conduzem a lavra ordinária ao callback existente com `robust=True`. Um erro inesperado nessa lavra pós-commit não sobe. Faça esse caminho propagar e teste a exceção depois do commit com `TransactionTestCase`, ou adquira Empresa antes de Colaborador na borda e preserve a execução síncrona. `app/ponto/services/cartorio.py:1158` · `app/ponto/services/cartorio.py:2107` · `app/ponto/services/cartorio.py:2151` · `app/ponto/services/cartorio.py:2431` · `app/ponto/services/cartorio.py:2498` · `app/chamados/tests/test_competencia_paga_cartorio.py:101`
-- **Opção A preserva a rota e a âncora.** A oferta aponta para `cobrar_chamado`, a view confere RBAC, área e âncora, e o encerramento mantém a própria entrada. O sininho genérico da mesma rota, acionado pelo painel e pelo modal sem PK de pergunta, continua enviando sem consultar o destino. O crédito do painel usa a vida da pergunta, que o cenário pago mantém. A prova da lista do DP precisa percorrer também as ofertas legadas para uma ressuscitada paga com chamado vivo. `app/chamados/urls.py:23` · `app/templates/chamados/disputa_admin.html:29` · `app/chamados/views_cobrar.py:43` · `app/chamados/views_cobrar.py:91` · `app/chamados/views_cobrar.py:104` · `app/chamados/views_disputa_admin.py:74` · `app/templates/chamados/partials/_lista_chamados.html:84` · `app/templates/chamados/partials/modal_fio.html:373` · `app/chamados/services/raiox.py:89` · `app/chamados/tests/test_competencia_paga_f7_fila.py:52`
-- **MENOS-E-MAIS.** Sobram o FCM do sininho comum feito com a linha de Colaborador travada, a reorganização da porta da IA e a mudança de universo de `calados_sem_canal`. O lote continua com consulta ao limite separada do envio. O sininho ainda pode limpar vários colaboradores pelo mesmo token sob a trava do primeiro, e o campo não é único. Duplicatas e deadlock em dados reais [nao verificado]. `app/chamados/views_cobrar.py:64` · `app/chamados/views_cobrar.py:91` · `app/chamados/views_cobrar.py:202` · `app/chamados/views_cobrar.py:214` · `app/chamados/services/cobranca.py:149` · `app/chamados/services/cobranca.py:226` · `app/chamados/services/cobranca.py:320` · `app/chamados/fcm_utils.py:38` · `app/colaboradores/models.py:354` · `app/colaboradores/fcm.py:49`
-
-## 11/12 21:43 · sessao 30a435668057 · - · - · origem=Ronald (tmux)
-
-1. **F12.4, faltando.** A porta de reuso rejeita Empresa ausente ou tardia, e o cartório unitário passa a serializar o caminho da fábrica. D3 aceita Empresa tardia se ela já consta do registro. Exigir no D3 a mesma precedência antes da releitura e testar Colaborador → Empresa já registrados, com carimbo e trilha intactos. `app/chamados/models.py:3353` · `app/ponto/services/cartorio.py:1159` · `app/chamados/services/relavra_via.py:232` · `app/chamados/tests/test_o261_julgamento_desfaz_carimbo.py:153`
-
-2. **A mais e falha tolerada.** A guarda nova adia todo julgamento unitário com entrada em `cods`, inclusive uma classificação sem códigos. Há caminho real pelo save de status do chamado sob Colaborador e seu `post_save`. A relavra acaba no `on_commit(robust=True)` legado e ganha ali tolerância de qualquer erro. O teste relança `ReusoSemRechave` e espera que a thread termine sem erro. Restringir a necessidade de Empresa às operações que podem emitir ou reusar e provar que somente a recusa tipada tem tratamento próprio, com a mesma exceção inesperada chegando ao chamador pós-commit. `app/ponto/services/cartorio.py:1158` · `app/ponto/services/cartorio.py:1755` · `app/chamados/models.py:294` · `app/chamados/signals.py:222` · `app/ponto/services/cartorio.py:2438` · `app/ponto/services/cartorio.py:2498` · `app/chamados/tests/test_competencia_paga_cartorio.py:53` · `app/chamados/tests/test_competencia_paga_cartorio.py:104`
-
-3. **Inteira já tem falha reproduzida.** Em dois comandos `python3 -B -m unittest`, 27 casos sem banco deram 8 falhas e 4 erros. Adiamento e C13 têm dublês desatualizados para os dois imports novos do cartório. OS6 também perdeu `competencia_do_dia_paga` no dublê do Fio. Atualizar os contratos de teste mantendo as asserções de releitura do PK, precedência, carimbo e retentiva de setembro. `app/ponto/services/cartorio.py:2424` · `app/ponto/tests/test_cartorio_adiamento.py:28` · `app/ponto/tests/test_cartorio_adiamento.py:56` · `app/ponto/tests/test_cartorio_c13_sem_banco.py:35` · `app/ponto/tests/test_cartorio_c13_sem_banco.py:70` · `app/chamados/models.py:379` · `app/ponto/tests/test_os6_turno_aberto_saida.py:481` · `app/ponto/tests/test_os6_turno_aberto_saida.py:588`
-
-4. **mx23 e f19.** O observador do mx23 exige a presença da Empresa antes de delegar à trava real. O patch antecipa a trava e a porta interrompe os outros caminhos por `EntregaNaoTravada`, causa compatível com os sete erros. Os sete tracebacks atuais [nao verificado]. A sentinela f19 apaga todos os registros de Colaborador em fixtures, mantendo travas reais e registros de Empresa. O teste novo do cartório usa transações e fábrica reais, mas injeta a classificação e o episódio e deixa o relógio de efeitos internos solto. A passagem de um ato de produção ao seguinte sem limpar a sentinela [nao verificado]. `app/chamados/tests/test_o261_julgamento_desfaz_carimbo.py:156` · `app/chamados/services/relavra_via.py:232` · `app/folha/export.py:649` · `app/chamados/tests/test_f5_v3_guarda_sob_trava.py:28` · `app/chamados/tests/test_competencia_paga_cartorio.py:75` · `app/chamados/services/disputa_emissao.py:569`
-
-5. **Lote multiempresa.** O ensaio `celula_veredito_velho` usa um só `atomic`, ordena por Colaborador e não pré-trava todas as Empresas. Se duas empresas chegarem à emissão, a segunda pode encontrar o Colaborador da primeira registrado e recusar pela nova guarda. Pré-travar as Empresas por PK antes do loop e provar com dados das duas empresas. Ocorrência em execução [nao verificado]. `app/ponto/management/commands/celula_veredito_velho.py:155` · `app/ponto/management/commands/celula_veredito_velho.py:165` · `app/ponto/services/cartorio.py:2109` · `app/chamados/models.py:3362`
-
-## 11/12 21:43 · sessao fce35e3132fa · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-Corrigi os dois pontos do C6. A carga legada lê o dia do contexto pela mesma função que deriva o slot. Para respostas `hora` sem vínculo, o juiz percorre as candidatas vivas até encontrar uma do dia julgado, respeitando o instante do ato. A fixture noturna agora consulta no instante da saída. [Carga C6](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/chamados/services/carga_pergunta_viva.py:133) · [Juiz](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/chamados/juizes.py:262) · [Fixture](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/chamados/tests/test_e3_c8b_sem_banco.py:432)
-
-Os dois REDs falharam na A12 e passaram após a cura. O primeiro mutante restaura `p.data_evento` na janela legada. O segundo corta a lista na primeira candidata antes de conferir o dia julgado. Ambos reproduziram as falhas de asserção esperadas. [REDs e mutantes](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:18)
-
-**PARE de censo.** Dos 108 testes em memória, 107 passaram. A única falha é preexistente na A12: a catraca mede 49 derivações e exige 50. O registro está fora do censo. O comando Django abortou por falta de `django.core`. Suíte Django e produção [nao verificado]. [Relatório e comandos](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:27) [nao verificado]
-
-## 11/12 21:39 · sessao 332ab523ed2a · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
-
-Entreguei a c22 em [app/r.md](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:1). A antecipação ficou restrita à saída avulsa de D+1 que pode causar a colisão. O par de intervalo segue pelo ato existente. [Implementação](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:20)
-
-**122 testes sem banco passaram**, incluindo o E4B restaurado. Os dez mutantes falharam pelas asserções esperadas. [Resultados](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:29) [nao verificado]
-
-A certificação segue pendente. O comando Django parou no import de `django.core`. O recorte com PostgreSQL, a suíte inteira e o Opus ficam [nao verificado]. [Comando e pendências](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:48) [nao verificado]
-
-_12259 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12263 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
