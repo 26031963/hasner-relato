@@ -3680,6 +3680,11 @@ DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script
 - 15:26 AVAL HE-12X36-1212-1530 substitui o 1505 e o 1525; a conferencia do 1525 foi encerrada sem laudo. DESPACHO HE-12X36-1212-1530: conferencia -> Codex (logs/avais/HE-12X36-1212-1530/r.rc). CRON-POUSA-1212-1525 repetido: ja recebido 15:24, em conferencia.
 - 18:54 colhido HOOK-STOP-9G-1012-1335 laco_v10/r.rc (18:51 rc=0): DECIDIDO PELA LEI PARADA 3 (c): REDUZIR ESCOPO | contestavel. Sai o filtro JSON do fim; a corrida de crescimento se cura lendo ate o fim, como a base
 - 18:58 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 laco_c34/r.rc (18:57 rc=0): DECIDIDO PELA LEI PARADA 3 (c), L-001, L-002, L-004 e L-032: REDESENHAR | contestavel. app/escala/models.py volta a base na copia e so ganha a passagem da jornada longa; as cinco respostas que a c34 mudou voltam
+- 19:58 DECIDIDO PELA LEI HOOK-STOP-9G-1012-1335 (LAÇO da v14, PARADA 3 (c): CONTINUAR): o limite de 8 MiB no pedido de leitura sai; o aval manda ler a cauda pelo padrão existente e proíbe teto novo. A v15 lê até o fim e fica com os 4 MiB finais; pergunta de lei não sobe | contestavel
+- 19:58 colhido HOOK-STOP-9G-1012-1335 laco_v14/r.rc (19:52 rc=0): bloqueia 2, CONTINUAR; texto e censo, e o enquadramento do limite de leitura
+- 19:57 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c37/r.rc (19:55 rc=0): verde; commit ab19d8271, recorte_c37 no ar com 16 mutantes
+- 19:56 colhido HOOK-STOP-9G-1012-1335 inteira_v14/r.rc (19:51 rc=0): 19962 testes OK e certificada na pista3; a v14 ainda espera o laco_v14
+- 19:56 DESPACHO EMENDA-V3-1212-1950: conferencia do aval e redacao proposta -> Codex verificador | TRIAGEM-TOPO-1212-1951: conferencia -> Codex verificador; as 10 marcas -> sessao, so depois
 - 19:55 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_a31/r.rc (19:51 rc=0): bloqueia 4 no mesmo app/ponto/services/cartorio.py da a29; LACO, laco_a31 no Codex decide antes de construtor novo
 - 19:51 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 construtor_c35/r.rc (19:50 rc=0): commit 1de80bb3c; recorte_c35 com 34 mutantes no ar, verif_c35 sai com a candidata verde
 - 19:48 colhido SAIDA-NOTURNA-NO-DIA-CERTO verif_c36/r.rc (19:43 rc=0): bloqueia 1, com acoes=0 a resposta sem veredito nao chega a Pauta DP; arquivo outro que o da c35, sem LACO; construtor_c37 lancado
