@@ -3670,6 +3670,15 @@ DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script
 - 15:22 colhido PAR-PELO-TURNO volta_p37/r.rc (15:17 rc=1): vermelha, 45 falhas e 66 erros, 106 testes; 104 nao estavam na volta da p35. Regressao da propria obra que o recorte nao cobria. 61 caem por folgas_do_periodo ausente nos dubles; o resto mexe em minutos. Vai para a p38.
 - 15:24 AVAIS CRON-POUSA-1212-1525 e HE-12X36-1212-1525 recebidos: substituem inteiros o 1510 e o 1505. DESPACHO CRON-POUSA-1212-1525: conferencia -> Codex. DESPACHO HE-12X36-1212-1525: conferencia -> Codex. Nada se executa antes do verde.
 - 15:26 AVAL HE-12X36-1212-1530 substitui o 1505 e o 1525; a conferencia do 1525 foi encerrada sem laudo. DESPACHO HE-12X36-1212-1530: conferencia -> Codex (logs/avais/HE-12X36-1212-1530/r.rc). CRON-POUSA-1212-1525 repetido: ja recebido 15:24, em conferencia.
+- 16:25 colhido CRON-NAO-CABE-SOMBRA-87-MIN recorte_c26/r.rc (16:25 rc=0): os quatro arquivos do placar verdes na pista; inteira_c26 no ar.
+- 16:24 colhido CRON-NAO-CABE-SOMBRA-87-MIN inteira_c25/r.rc (16:24 rc=1): 19962 testes, 10 erros de uma origem so, o apoio do teste nao entregava crons ao placar. Curado na c26 1b3a42487, so teste; bin/ igual ao da c25, o integral_c25 segue valendo. Recorte e inteira da c26 no ar.
+- 16:23 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO fila_presa/r.rc (16:22 rc=0): a leitura nao fecha a causa dos 5 colaboradores; duas hipoteses, evento legado sem vinculo recusado pela c90 ou guarda de negocio valida. DESPACHO FOLHA sonda_falhas_c90 -> sombra, com rollback conferido, atras da medida da HE.
+- 16:22 colhido RETRATO-CAI-NO-LINK sonda_30/r.rc (16:22 rc=0): dos 30 pares (21 colaboradores, 7 em outubro), 28 estao com a resposta em estado `invalida` e 2 sem resposta vigente; 0 com verbo errado na origem e 0 com ticket. Nas 30 a guarda esta certa: DECIDIDO PELA LEI ENTRADA-DE-OBRA (1): nao vira obra, fica o aviso; os 30 dias vao a lista do DP (logs/RETRATO-CAI-NO-LINK/sonda_30/saida.txt) | contestavel.
+- 16:22 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_a25/r.rc (16:21 rc=00): candidata verde e os 4 mutantes mortos; volta_a25 no ar.
+- 16:22 O hook de Stop recusou o CLEAR das 16:21 (sombra ocupada pela medida da HE); linha tirada do topo, a fila segue.
+- 16:21 PUXADA LIMPEZA-3-DISCO-1212-1318 -> vaga 1 (construtor_c5, contrato reduzido do laco_c4b).
+- 16:21 AVAL FATIA-NO-NOME-1212-1620 recebido 16:21; conferencia no Codex em logs/avais/FATIA-NO-NOME-1212-1620/. Nenhum registro muda de formato antes do verde; divergencia volta ao chat.
+- 16:21 colhido PETREA-CODEX-1212-0945 pouso_p7/r.rc (16:20 rc=0): POUSADA em da8da484c, deploy ok. Integral dos 3 selos no 338236d41, que tem o mesmo bin/ da p7; a inteira rodou na propria p7.
 - 16:20 colhido SAIDA-NOTURNA-NO-DIA-CERTO recorte_c30/r.rc (16:20 rc=00): candidata verde e 21 de 21 mutantes mortos; volta_c30 no ar.
 - 16:19 colhido HOOK-9G-RETOMA-1212-1615 r.rc (16:16 rc=0): conferencia verde, confere.rc gravado 16:18.
 - 16:19 colhido PETREA-CODEX-1212-0945 integral_p6/r.rc (16:19 rc=0): b3_solta, codex_n_vagas e censo_antes_da_vaga verdes; pouso_p7 dispara sozinho.
@@ -8400,6 +8409,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 16:26:38 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c12056b5e3 (729 car., na trilha privada)
+
+**12/12 16:21:49 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2f0344454e (562 car., na trilha privada)
 
 **12/12 16:07:55 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8eb03c3194 (5155 car., na trilha privada)
 

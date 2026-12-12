@@ -1,7 +1,245 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 16:19** · publicado em **12/12/2026 16:20** (UTC-3)
+> Ultima resposta processada: **12/12/2026 16:22** · publicado em **12/12/2026 16:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 16:22 · sessao 954f0c4b11d2 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · leitura · origem=Code
+
+RESUMO: bloqueia 5 | proximo: rodar a sonda na sombra para identificar a etapa e a causa por evento | onde: app/ponto/tests/folha_c89_sonda.py:233
+
+## 1. Por que a main pode deixar a fila pendente
+
+O anexo de produção mostra **46 dos 48 eventos listados ainda sem baixa**, com **77 pendentes no total, todos com zero tentativas e sem erro**. O mais antigo foi criado em 07/12. O anexo da sombra mostra cinco grupos de colaborador com falha. A causa por colaborador e a passagem efetiva de cada evento pelo consumidor da main estão **[nao verificado]**. As linhas dos anexos abaixo são contadas a partir da primeira linha de conteúdo. (x_producao.txt:3, x_producao.txt:9, x_falha_sombra.txt:3)
+
+Na **main**, se a rodada chega ao lote e recebe `adiar=True` sem falha, ela soma `adiados` e deixa `processado_em`, `tentativas` e `erro` como estavam. A próxima chamada pode pegar o mesmo evento. Uma exceção capturada ou uma falha registrada pelo processamento tem prioridade e incrementa as tentativas. O anexo traz o chamador, mas a implementação dos auxiliares da main está **[nao verificado]**. (x_consumidor_main.txt:47, x_consumidor_main.txt:54, x_consumidor_main.txt:66, x_consumidor_main.txt:86)
+
+Na **candidata**, há duas guardas de negócio que explicam essa assinatura. A sonda abaixo identifica quando elas são efetivamente chamadas e quais motivos retornam. (app/chamados/reconciliador.py:2108, app/chamados/reconciliador.py:2120)
+
+- **Chamado de cobrança sem furo, CSF.** Para uma cobrança viva de uma célula candidata dos dias do lote, qualquer lista não vazia de impedimentos adia. A lista pode vir de via ou código da lavra, marco pendente, relógio, dia sem encerramento, cobrança órfã de regeneração ou resposta sem veredito na conversa de origem ou destino. Um teste cobre o evento ainda pendente com zero tentativas **depois** do teto, enquanto a conversa segue aberta, e a baixa após a devolução da pergunta. Cinco dias são compatíveis com uma guarda persistente. A guarda concreta dos cinco colaboradores está **[nao verificado]**. (app/chamados/reconciliador.py:2147, app/chamados/reconciliador.py:2164, app/ponto/supra_juiz.py:648, app/ponto/supra_juiz.py:754, app/ponto/supra_juiz.py:785, app/ponto/tests/test_e4b_c12_conversa.py:174)
+- **Pergunta órfã.** A etapa varre o colaborador inteiro. Uma órfã viva, sem resposta, com a lâmpada do próprio marco acesa, adia pelo teto se o dia for hoje ou futuro, ou se o encerramento ainda depender do relógio. Turno aberto sem escala ou ausência de previsto deixam a pergunta viva por essa via, sem retornar `TETO`. Assim, a idade do evento também não identifica a pergunta que o segura. (app/chamados/reconciliador.py:1352, app/chamados/reconciliador.py:1368, app/chamados/reconciliador.py:1392, app/chamados/reconciliador.py:1453, app/chamados/reconciliador.py:1470)
+
+Na main, o pedido financeiro, quando presente e ainda sem recálculo, vem antes do juízo do lote. Fábrica de perguntas e ponta pequena também são chamadas mesmo com `adiar=True`, em etapa própria, se o fluxo chegar lá. O efeito em chamado ou pergunta depende da guarda encontrada. Defasagem do gravado, retenção no TXT e defeito vivo de produção para estes cinco estão **[nao verificado]**. (x_consumidor_main.txt:45, x_consumidor_main.txt:54, x_consumidor_main.txt:57, x_consumidor_main.txt:74, x_producao.txt:3)
+
+## 2. O que muda na candidata
+
+| Caminho | Efeito se ocorrer após o pouso | [nao verificado]
+|---|---|
+| **Vínculo da lavra.** Célula ausente ou com identidade divergente, referência inválida, despacho suspenso ou evento legado anterior a um carimbo da célula. | A candidata pode gravar `sem vínculo demonstrável com a lavra` e cobrar uma tentativa daquele evento **sem lançar exceção**. Uma foto identificada como superada tem outro tratamento: baixa com a relavra admitida na unidade quando esta pode baixar, ou com prova de que a sucessora já baixou. Sem essa prova, pode ficar adiada. (app/chamados/reconciliador.py:1814, app/chamados/reconciliador.py:1832, app/chamados/reconciliador.py:1871, app/chamados/reconciliador.py:1908) |
+| **Publicação esgotada da mesma foto.** | Pode barrar a admissão e debitar o evento que reencontra aquela foto. A seleção que retém a foto exige `publicacao=True` e a mesma identidade da lavra. Há teste em que um evento comum esgotado continua no alarme e outro evento da mesma foto baixa. (app/chamados/reconciliador.py:88, app/chamados/reconciliador.py:119, app/chamados/reconciliador.py:1821, app/ponto/tests/test_folha_online_defasagem.py:191) |
+| **Pedido financeiro.** | Referência a outro banco ou schema, pedido sem vínculo vigente, selo de estoque incompleto ou divergente, erro do escritor ou ausência de lavra fora dos vetos admitidos podem cobrar tentativa **só do pedido que falhou**. A etapa financeira bem-sucedida pode ficar carimbada mesmo se a unidade de célula falhar depois. (app/chamados/reconciliador.py:1723, app/chamados/reconciliador.py:1752, app/chamados/reconciliador.py:1973, app/chamados/reconciliador.py:1993, app/chamados/reconciliador.py:2034, app/chamados/reconciliador.py:2075, app/ponto/tests/test_folha_online_defasagem_c27_fila.py:347) |
+| **Exceção na unidade de célula.** | Rejunção, retratação estrita, fecho, S2, entrega da relavra, fábrica ou ponta pequena podem desfazer os efeitos da unidade e gerar diagnóstico para os eventos do lote travado. A main do anexo já conta exceções e falhas reportadas, mas sua etapa de fábrica e HE roda separada do bloco anterior. (app/chamados/reconciliador.py:1791, app/chamados/reconciliador.py:1856, app/chamados/reconciliador.py:1877, app/chamados/reconciliador.py:2102, app/chamados/veredito_lavrado.py:266, app/ponto/portas/celula.py:1258, x_consumidor_main.txt:50, x_consumidor_main.txt:57, x_consumidor_main.txt:72) |
+
+Se a mesma falha persistir e o diagnóstico for gravado em cinco passadas, o evento chega ao teto de **5**, fica sem baixa, sai da seleção viva e entra no contador de mortos. A exceção na gravação do diagnóstico tem tratamento próprio e pode deixar o placar com falha sem avançar a tentativa. No mensal, falhar antes da entrega pode deixar a relavra por fazer. Se uma relavra com invalidação falhar na apuração e a invalidação for efetivada, a prontidão de uma projeção aberta pode passar a `projecao_vencida`. O efeito nas rubricas, no TXT e no gravado destes cinco está **[nao verificado]**. (app/chamados/reconciliador.py:1548, app/chamados/reconciliador.py:1593, app/chamados/reconciliador.py:1890, app/chamados/reconciliador.py:2047, app/ponto/portas/celula.py:1245, app/ponto/services/fechamento.py:630, app/ponto/services/fechamento.py:2125, app/folha/export.py:1223)
+
+A candidata mantém a saída saudável de **adiado**. A falha por vínculo legado é um comportamento adicional diante do código fornecido da main e pode ser regressão de compatibilidade se o evento antigo tiver uma sucessão legítima. Uma exceção numa etapa já presente na main pode revelar um problema comum, mas o trecho da main também a debitaria se ela ocorresse ali. A classificação dos cinco depende da etapa observada na sombra. (app/chamados/reconciliador.py:1814, app/chamados/reconciliador.py:1869, app/chamados/reconciliador.py:1930, x_consumidor_main.txt:66, x_consumidor_main.txt:74, x_falha_sombra.txt:3, [nao verificado])
+
+## 3. Sonda para a sombra
+
+Use o bloco como `logs/sombra/sonda_falhas_c90.py` e rode `SOMBRA_ARVORE=/caminho/da/copia/app bash bin/sombra.sh --rodar sonda_falhas_c90.py`. A chamada consome **a fila inteira uma vez**, como na primeira passagem do DIFF, e detalha os cinco IDs. Os observadores delegam aos juízes reais. O código captura exceções antes do truncamento da fila e imprime também os diagnósticos que dispensam exceção. (bin/sombra.sh:182, bin/sombra.sh:615, app/scripts/folha_c21_sessao.sh:81, app/ponto/tests/folha_c89_sonda.py:210, app/chamados/reconciliador.py:1741, app/chamados/reconciliador.py:1890)
+
+A sonda reutiliza o executor temporário da c89 para **`ponto.0079` e `escala.0046`**, a proteção de sequências e a conferência pós-rollback. A transação externa usa o mesmo autocommit desligado da c89, com savepoint SQL e `raise` ao fim. Isso permite que o consumidor abra seu próprio `atomic(durable=True)` sem um `atomic()` Django externo na pilha. A saída remove CPF e os nomes mascarados pela sombra. Sintaxe conferida localmente. Execução na sombra **[nao verificado]**. (app/ponto/tests/folha_c89_sonda.py:33, app/ponto/tests/folha_c89_sonda.py:105, app/ponto/tests/folha_c89_sonda.py:145, app/ponto/tests/folha_c89_sonda.py:451, app/ponto/tests/folha_c89_sonda.py:468, app/chamados/reconciliador.py:1993, bin/sombra_mascara.py:63)
+
+```python
+import io
+import logging
+import re
+import runpy
+import sys
+import traceback
+from collections import defaultdict
+from contextlib import redirect_stderr, redirect_stdout
+from unittest.mock import patch
+
+sys.dont_write_bytecode = True
+
+from django.conf import settings
+from django.db import connection, transaction
+from chamados import reconciliador as rec
+from escala.models import EventoCelula
+from ponto import supra_juiz
+
+ALVOS = (220, 727, 902, 1039, 1086)
+PESSOA = re.compile(r"\b(?:colaborador|usu[aá]rio)\s+\d{5,}\b", re.I)
+CPF = re.compile(r"(?<!\d)\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?!\d)")
+ETAPAS = set("""
+    _consumir_recalculo_da_regen _vinculo_da_lavra _consumir_unidade_celula
+    trava_na_ordem _entregar_relavra perguntas_da_relavra_do_destino lavrar
+    _processar_eventos_do_colaborador rejuntar_celula_dos_vivos
+    rejuntar_perguntas_dos_eventos retratar_perguntas_absolvidas_por_celula
+    _retratar_cobrancas_das_celulas_do_lote retratar_chamados_absolvidos_por_celula
+    retratar_premissa_morta_colab encerrar_orfas_pela_lampada fechar_pelo_marco_colab
+    perguntar_por_eventos decidir_eventos
+""".split())
+
+registros = defaultdict(list)
+guardas = defaultdict(set)
+visto = set()
+
+
+def limpar(texto):
+    return CPF.sub("[CPF]", PESSOA.sub("[nome]", texto))
+
+
+def registrar(cid, exc, etapa, eventos=()):
+    quadros = traceback.extract_tb(exc.__traceback__)
+    etapa = next((q.name for q in reversed(quadros) if q.name in ETAPAS), etapa)
+    chave = (cid, id(exc), etapa)
+    if chave in visto:
+        return
+    visto.add(chave)
+    cauda = "".join(traceback.format_exception(exc)).splitlines()[-6:]
+    registros[cid].append((exc, limpar(
+        f"etapa={etapa} eventos={tuple(eventos)} "
+        f"classe={type(exc).__module__}.{type(exc).__qualname__} mensagem={exc}\n"
+        + "\n".join(cauda)
+    )))
+
+
+def captar(_logger, _msg, *args, **kwargs):
+    exc = sys.exc_info()[1]
+    frame = sys._getframe(1)
+    etapa = frame.f_code.co_name
+    while exc is not None and frame is not None:
+        codigo = frame.f_code
+        if codigo is rec._consumir_unidade_celula.__code__:
+            cid = frame.f_locals["colab_id"]
+            if cid in ALVOS:
+                registrar(cid, exc, etapa, frame.f_locals.get("ids_da_unidade", ()))
+            return
+        if codigo is rec.consumir_eventos_celula.__code__:
+            cid = frame.f_locals.get("colab_id")
+            evento = frame.f_locals.get("evento")
+            if cid in ALVOS:
+                registrar(cid, exc, "financeiro", () if evento is None else (evento.pk,))
+            return
+        frame = frame.f_back
+
+
+csf_real = supra_juiz.pode_executar_csf
+orfa_real = rec.veredito_orfa
+vinculo_real = rec._vinculo_da_lavra
+
+
+def csf(ch, cel, **kwargs):
+    valor = csf_real(ch, cel, **kwargs)
+    if (valor and ch.colaborador_id in ALVOS
+            and sys._getframe(1).f_code is rec._retratar_cobrancas_das_celulas_do_lote.__code__):
+        guardas[ch.colaborador_id].add(
+            f"etapa=CSF chamado={ch.pk} dia={cel.data} guardas={valor}")
+    return valor
+
+
+def orfa(p, *args, **kwargs):
+    valor = orfa_real(p, *args, **kwargs)
+    if valor == rec.TETO and p.disputa.colaborador_id in ALVOS:
+        guardas[p.disputa.colaborador_id].add(
+            f"etapa=órfã pergunta={p.pk} dia={p.data_evento} guarda=teto")
+    return valor
+
+
+def vinculo(evento, celula, banco):
+    valor = vinculo_real(evento, celula, banco)
+    if evento.colaborador_id in ALVOS and valor != (True, False):
+        pedido = evento.pedido_recalculo
+        politica = isinstance(pedido, dict) and "politica_lavra" in pedido
+        campos = ("gerada_em", "regenerada_em", "editada_em", "julgada_em", "veredito_em")
+        posteriores = [campo for campo in campos if celula is not None
+                       and getattr(celula, campo) is not None
+                       and getattr(celula, campo) > evento.criado_em]
+        guardas[evento.colaborador_id].add(
+            f"etapa=vínculo evento={evento.pk} célula={getattr(celula, 'pk', None)} "
+            f"vínculo={valor[0]} superada={valor[1]} política={politica} "
+            f"carimbos_posteriores={posteriores}")
+    return valor
+
+
+class FimEnsaio(Exception):
+    pass
+
+
+def sondar():
+    if (settings.SETTINGS_MODULE != "config.settings.sombra"
+            or connection.vendor != "postgresql"
+            or connection.settings_dict["NAME"] != "sombra"
+            or connection.settings_dict["HOST"] != "sombra_db"
+            or not connection.get_autocommit()):
+        raise RuntimeError("Conexão fora da sombra ou sem autocommit inicial.")
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT current_database(), current_schema()")
+        if cursor.fetchone() != ("sombra", "juliani"):
+            raise RuntimeError("Conexão fora de sombra/juliani.")
+
+    c89 = runpy.run_path("/app/ponto/tests/folha_c89_sonda.py")
+    catalogo = c89["retrato_schema"]()
+    foto = c89["foto_reversao"](sem_coluna_temporaria=True)
+    connection.set_autocommit(False)
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ")
+        c89["proteger_sequencias"]()
+        with transaction.atomic():
+            c89["aplicar_migracoes_temporarias"](catalogo)
+
+        with c89["reverter_ato"]("sonda_falhas_c90"):
+            fila = rec.eventos_pendentes().filter(colaborador_id__in=ALVOS)
+            antes = {pk: tent for pk, tent in fila.values_list("pk", "tentativas")}
+            with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                with patch.object(logging.Logger, "exception", captar), \
+                     patch.object(logging.Logger, "handle", lambda *_: None), \
+                     patch.object(supra_juiz, "pode_executar_csf", csf), \
+                     patch.object(rec, "veredito_orfa", orfa), \
+                     patch.object(rec, "_vinculo_da_lavra", vinculo):
+                    c89["executar_callbacks"]()
+                    placar = rec.consumir_eventos_celula()
+
+            linhas = list(EventoCelula.objects.filter(pk__in=antes).order_by("pk").values_list(
+                "pk", "colaborador_id", "tentativas", "processado_em", "erro"))
+            print("placar", placar)
+            for cid in ALVOS:
+                print(f"colab={cid}")
+                for guarda in sorted(guardas[cid]):
+                    print(limpar(guarda))
+                for _, texto in registros[cid]:
+                    print(texto)
+                for pk, dono, tent, baixa, erro in linhas:
+                    if dono != cid:
+                        continue
+                    diagnostico = erro.removeprefix(f"evento={pk} ")
+                    etapa = "fila"
+                    if diagnostico.startswith("sem vínculo demonstrável"):
+                        etapa = "vínculo da lavra"
+                    elif diagnostico.startswith("origem=") and " esgotada " in diagnostico:
+                        etapa = "publicação da foto"
+                    print(limpar(f"etapa={etapa} evento={pk} baixa={baixa is not None} "
+                                 f"tentativas={antes[pk]}->{tent} erro={erro or '-'}"))
+                if not registros[cid]:
+                    print("classe=- mensagem=- traceback=- (sem exceção capturada)")
+            raise FimEnsaio()
+    finally:
+        connection.run_on_commit.clear()
+        connection.rollback()
+        connection.set_autocommit(True)
+        if (c89["retrato_schema"]() != catalogo
+                or c89["foto_reversao"](sem_coluna_temporaria=True) != foto):
+            raise RuntimeError("Catálogo ou dados divergentes após rollback.")
+
+
+try:
+    sondar()
+except FimEnsaio:
+    print("ROLLBACK conferido", flush=True)
+except Exception as exc:
+    registrar(None, exc, "sonda")
+    print(registros[None][-1][1], flush=True)
+    raise SystemExit(1) from None
+```
+
+## 4. Cura na origem e regra do DIFF
+
+- **Se a sonda confirmar rejeição de legado legítimo pela c90**, o sítio é a admissão em `_vinculo_da_lavra` e a prova de sucessão em `_consumir_unidade_celula`. A regra proposta é reconhecer o legado como superado somente com prova do mesmo fato e da relavra sucessora, sob trava. A porta `emitir_evento_celula` já grava a identidade completa das novas emissões. **RED:** evento legado da mesma célula, carimbo posterior e sucessão comprovável. Antes da baixa da sucessora, zero tentativas e sem baixa do legado. Depois, baixa do legado sem repetir efeitos. Controle com célula ausente ou vínculo ambíguo continua falhando. (app/chamados/reconciliador.py:1832, app/chamados/reconciliador.py:1908, app/ponto/portas/celula.py:1176, app/ponto/tests/test_folha_online_defasagem.py:177, app/ponto/tests/test_folha_online_defasagem.py:229)
+- **Se a sonda confirmar guarda de negócio válida**, preserve o adiamento e acompanhe a condição que o libera. Para CSF com conversa, o sítio de uma eventual correção é a porta que grava o veredito e acorda as células afetadas. Para cobrança órfã de regeneração, o rejulgamento pertence ao emissor. **RED:** chamar o consumidor antes e depois da liberação, manter chamado e pergunta protegidos com zero tentativas enquanto a guarda vigora, depois obter baixa e uma única trilha. A cópia já tem testes para conversa, teto e reentrega após devolução. (app/chamados/models.py:3876, app/chamados/signals.py:287, app/escala/services/regeneracao.py:20, app/ponto/tests/test_e4b_c12_conversa.py:174, app/ponto/tests/test_e4b_c12_conversa.py:197, app/ponto/tests/test_e4b_c5_sem_banco.py:430)
+- **Se sair uma exceção real**, o sítio da cura é a etapa que a produziu. **RED:** reproduzir o dado mínimo pela função real, exigir que a causa original fique observável e que a unidade desfaça os efeitos quando falhar, e verificar baixa e efeitos únicos após corrigir a origem. O erro específico e a correção correspondente estão **[nao verificado]**. (app/chamados/reconciliador.py:1856, app/chamados/reconciliador.py:1877, app/ponto/portas/celula.py:1256)
+- **No DIFF**, `drenar_fila` precisa distinguir, por **ID de evento**, baixa, adiamento com motivo observado, e falha. `adiados` agregado sozinho é insuficiente. Preserve o vermelho para falha do consumidor, débito novo, morto, pedido mensal sem baixa ou pendência sem causa demonstrada. Uma guarda comprovada do estoque inicial pode aparecer no relatório como pendência esperada. Se ela impedir a medição de um ato ou a comparação do gravado, marque a medição como bloqueada com o ID e o motivo. **RED da sonda:** no mesmo ensaio, um evento legitimamente adiado e outro com falha. O primeiro aparece no relatório e o segundo continua derrubando o DIFF. (app/ponto/tests/folha_c89_sonda.py:210, app/ponto/tests/folha_c89_sonda.py:227, app/ponto/tests/folha_c89_sonda.py:412, app/chamados/reconciliador.py:1847, app/chamados/reconciliador.py:1871, app/chamados/reconciliador.py:1890)
 
 ## 12/12 16:19 · sessao 430fe3509e76 · RETRATO-CAI-NO-LINK · leitura · origem=Code
 
@@ -1486,47 +1724,4 @@ OBRA: SAIDA-NOTURNA-NO-DIA-CERTO
 LEI-AKITA: origem=app/docs/PROMPTS.md:2161, testemunha=app/chamados/juizes.py:1039 e app/ponto/registro_batida.py:161, RED=app/chamados/tests/test_a27_recusa_com_dono.py:284 e app/chamados/tests/test_a27_recusa_com_dono.py:299, quem-mais-le=app/api/views.py:1138 e app/templates/chamados/partials/modal_fio.html:163, juizes novos=0, padrao=Single Writer Principle
 ```
 
-## 12/12 15:46 · sessao 4cfd69415f05 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · verificador · origem=Code
-
-RESUMO: bloqueia 5 | proximo: corrigir a sonda e o lançador, provar a trava da fila e fechar o censo antes do DIFF | onde: bin/sombra.sh:621
-
-## 1. Os dois itens do laudo c88
-
-- **Default da 0079 — respondido.** A migração e o model declaram `default=False, db_default=False`. Com a 0079 corrigida aplicada, o `INSERT` do código velho que omite a coluna recebe `FALSE` entre o migrate e o HUP e depois de um `git revert` que conserva a coluna. Se a 0079 sem default já estiver registrada, editar o mesmo arquivo não reaplica a migração. Estado dos tenants em produção [nao verificado]. `app/ponto/migrations/0079_fechamentomensal_projecao_lavrada.py:9`, `app/ponto/models.py:469`, `app/ponto/services/fechamento.py:1218`, `bin/deploy.sh:298`, `bin/deploy.sh:341`.
-- **Outras criações.** O `bulk_create` de mensais localizado no teste de rescisão usa instâncias com o mesmo `default=False` do Python. O script de restauração localizado só atualiza ou apaga mensais e faz `bulk_create` de `DiaPago`. Outra criação de mensal por SQL ou bulk em produção que mude de valor [nao verificado]. `app/folha/tests/test_rescisao.py:150`, `app/ponto/models.py:470`, `bin/restore_relavratura_10_2026.py:72`.
-- **DIFF de impacto — respondido em parte.** Há seis atos reais, saídas por colaborador e rubrica e comparação GRAVADO/HOJE/NOVO. A sonda ainda admite medição vazia e o lançador não garante a reversão da execução inteira nem a identidade de NOVO. O DIFF executado e o recibo da bateria L-114 vinculado à c89 estão [nao verificado]. `x_laudo_c88.md:16`, `app/docs/PROMPTS.md:3630`, `app/docs/LEIS.md:154`, `app/ponto/tests/folha_c89_sonda.py:325`, `app/ponto/tests/folha_c89_juntar_diff.py:30`.
-
-## 2. Sonda — bloqueio 1, pode publicar verde sem medir o exigido [nao verificado]
-
-- **Ato e fila.** Nenhum pedido mensal derruba o ato. A sonda também acusa alvo esperado faltante, evento morto, fila sem progresso, falha do consumidor e pedido sem baixa. A brecha é que a expectativa de feriado e cadastro usa os mesmos seletores da emissão e pode encolher junto com ela. A sonda aceita pedidos extras, sem provar que vieram do ato. E o consumidor pode preencher `recalculado_em` quando `aplicar` ficou falso. O relatório usa a conta online de NOVO, então baixa e número online podem coexistir sem lavra efetiva. `app/ponto/tests/folha_c89_sonda.py:173`, `app/ponto/tests/folha_c89_sonda.py:232`, `app/ponto/tests/folha_c89_sonda.py:319`, `app/ponto/services/fechamento.py:2422`, `app/ponto/services/fechamento.py:2569`, `app/chamados/reconciliador.py:2024`, `app/chamados/reconciliador.py:2087`, `app/ponto/tests/folha_c89_juntar_diff.py:40`.
-- **11/2026 e colaboradores.** As três chaves são obrigatórias. Um grupo vazio ou com zero pares comparáveis passa. Uma exceção propagada ou um colaborador calculável que some do retorno derruba a rodada. Já uma falha interna na montagem da grade pode virar rubricas ausentes com a PK ainda presente. A junção contabiliza `sem_par` e publica mesmo assim. `app/ponto/tests/folha_c89_sonda.py:62`, `app/ponto/tests/folha_c89_juntar_diff.py:56`, `app/ponto/tests/folha_c89_juntar_diff.py:79`, `app/ponto/services/fechamento.py:1392`, `app/ponto/services/fechamento.py:1578`.
-- **09/2026.** Usa `hash_do_gravado` por colaborador e acusa pedido financeiro para a guardada. Cada rodada confere seus próprios hashes. NOVO mede depois da migração temporária, durante cada ato e após desfazer o ato. Após o rollback externo de NOVO, a prova é o retrato SQL do mensal, diário e fila. HOJE tem também o hash canônico pós-rollback. A junção aceita mapa vazio. O hash bruto entre as árvores pode diferir porque o helper inclui dinamicamente a coluna nova quando o model a conhece. `app/ponto/tests/folha_c89_sonda.py:48`, `app/ponto/tests/folha_c89_sonda.py:184`, `app/ponto/tests/folha_c89_sonda.py:255`, `app/ponto/tests/folha_c89_sonda.py:447`, `app/ponto/tests/folha_c89_juntar_diff.py:84`, `app/ponto/portas/regen_exportada.py:37`, `app/ponto/portas/regen_exportada.py:56`.
-- **Instante e cadastro.** A conta online recebe o mesmo `agora`, mas as rodadas abrem snapshots separados. O consumidor lê `timezone.now()` e chama a lavra sem passar o `agora` comum. NOVO ainda drena a fila inicial antes da sua base, enquanto HOJE lê a base anterior à drenagem. Assim, o efeito HOJE→NOVO pode incluir o efeito da fila. A igualdade do cadastro e das células entre os snapshots [nao verificado]. `app/scripts/folha_c21_sessao.sh:79`, `app/ponto/tests/folha_c89_sonda.py:391`, `app/ponto/tests/folha_c89_sonda.py:414`, `app/ponto/tests/folha_c89_sonda.py:452`, `app/chamados/reconciliador.py:1706`, `app/chamados/reconciliador.py:2051`.
-- **Callbacks e dado pessoal.** A sonda roda manualmente `run_on_commit` antes de inspecionar a fila. Isso exercita o callback de regeneração dentro de um `atomic`, com semântica diferente do commit real. O lançador imprime diagnóstico sanitizado ou tipo da exceção. Os JSONs contêm PKs e rubricas individuais, dados vinculáveis, com cópia final em `0600`. Vazamento por saída de inicialização ou caminho fora desse tratamento [nao verificado]. `app/ponto/tests/folha_c89_sonda.py:153`, `app/ponto/tests/folha_c89_sonda.py:193`, `app/ponto/tests/folha_c89_sonda.py:71`, `app/ponto/portas/celula.py:669`, `app/scripts/folha_c21_sessao.sh:98`, `app/scripts/folha_c21_sessao.sh:115`, `app/ponto/tests/folha_c89_juntar_diff.py:37`.
-
-## 3. `folha_c21_sessao.sh` — bloqueios 2 e 3
-
-- **2 — escrita fora do rollback.** Cada `--rodar` lê a lavra em produção pelo host, sobrescreve `lavra_prod.json` e `repor_lavra.py` e faz dois `update_or_create` de `MetricaSnapshot` em outro processo da sombra, antes de iniciar a sonda. Essas escritas sobrevivem ao rollback e ficam fora do recibo. Dentro da sonda, NOVO protege as sequências de `juliani` com `ALTER SEQUENCE ... RESTART` na transação externa, e o `atomic(durable=True)` do consumidor roda com autocommit desligado. Conferência pós-rollback de sequências, cache ou outros efeitos externos [nao verificado]. `bin/sombra.sh:136`, `bin/sombra.sh:151`, `bin/sombra.sh:619`, `app/ponto/tests/folha_c89_sonda.py:124`, `app/ponto/tests/folha_c89_sonda.py:425`, `app/ponto/tests/folha_c89_sonda.py:450`, `app/chamados/reconciliador.py:1993`.
-- **3 — identidade de NOVO.** HOJE vem de `git archive` e tem SHA no recibo. NOVO vem dos arquivos rastreados **com alterações locais**. A sonda é copiada à parte e o agregador roda da cópia de trabalho. O `89` no JSON identifica a versão declarada, sem vincular a execução ao commit `334dd54a…`. `app/scripts/folha_c21_sessao.sh:9`, `app/scripts/folha_c21_sessao.sh:18`, `app/scripts/folha_c21_sessao.sh:54`, `app/scripts/folha_c21_sessao.sh:72`, `app/ponto/tests/folha_c89_sonda.py:507`.
-- **Trava, conferência e retorno.** O `flock` é herdado e cobre as duas rodadas e o `EXIT`. O antes/depois exige carimbo do dia `OK`, `diverge=0` registrado e catálogo igual. A comparação do catálogo não mede o conteúdo da sombra. O `echo` final de `--rodar` pode mascarar falha do pipeline, e a importação da lavra também passa por um pipeline sem teste explícito de retorno. O `.rc` próprio e o JSON exigido recuperam falhas da sonda. Se NOVO falha, `set -e` pula HOJE, o trap confere o depois se houver catálogo inicial e não agrega. A pasta `mktemp` e os lançadores ficam para diagnóstico. `bin/sombra_trava.sh:21`, `bin/sombra.sh:542`, `bin/sombra.sh:619`, `app/scripts/folha_c21_sessao.sh:3`, `app/scripts/folha_c21_sessao.sh:12`, `app/scripts/folha_c21_sessao.sh:20`, `app/scripts/folha_c21_sessao.sh:38`, `app/scripts/folha_c21_sessao.sh:98`, `app/scripts/folha_c21_sessao.sh:125`.
-
-## 4. Quem escreve e quem lê `projecao_lavrada`
-
-- **Escreve:** `ponto/services/fechamento.py` põe `True` na lavra mensal, na restauração quando havia carimbo e na invalidação que tira `derivado_em`. A c89 dá ao banco o `False` para inserts que omitem o campo. `app/ponto/services/fechamento.py:1417`, `app/ponto/services/fechamento.py:1805`, `app/ponto/services/fechamento.py:2131`, `app/ponto/models.py:470`.
-- **Lê:** a comparação da lavra inclui o flag. O juiz de prontidão usa o flag para reconhecer projeção vencida fora da guarda. Export e cartão consultam esse juiz, e o hash canônico inclui o campo pela lista dinâmica. O valor que a c89 garante na entrada de uma linha criada pelo código velho é `False`. `app/ponto/services/fechamento.py:613`, `app/ponto/services/fechamento.py:630`, `app/folha/export.py:1223`, `app/relatorios/cartao_pela_celula.py:70`, `app/ponto/portas/regen_exportada.py:56`, `app/ponto/migrations/0079_fechamentomensal_projecao_lavrada.py:13`.
-
-## 5. Fila do laudo anterior
-
-| Item | Veredito e lei |
-|---|---|
-| Evento legado sem `politica_lavra` | **Fila operacional.** Os carimbos posteriores ao evento fazem o vínculo falhar, consomem tentativas e podem chegar ao alarme de mortos. Se a sonda encontrar esse caso, a prova da fila falha. Quantidade em produção [nao verificado]. `CLAUDE.md:159`, `CLAUDE.md:180`, `app/chamados/reconciliador.py:1890`, `app/chamados/reconciliador.py:1908`, `app/chamados/management/commands/reconciliar_chamados.py:130`. |
-| Drenar antes de reverter | **Fila operacional para o pouso e trava para executar o revert.** A rede da 7b exige drenar pela candidata antes de voltar o consumidor velho. A fila nova admite pedidos com célula nula. Drenagem real [nao verificado]. `CLAUDE.md:159`, `app/escala/migrations/0046_eventocelula_sem_celula.py:8`, `app/ponto/portas/celula.py:1307`, `x_laudo_c88.md:55`. |
-| Mutante que tira só `select_for_update()` de `eventos_pendentes` | **Bloqueio 4.** A 7b exige mutante em concorrência. O teste com duas conexões também passa pela catraca do colaborador, que pode serializar os dois consumidores mesmo sem a trava da linha do evento. Morte desse mutante específico [nao verificado]. `CLAUDE.md:164`, `app/chamados/reconciliador.py:1585`, `app/chamados/reconciliador.py:1796`, `app/ponto/tests/test_folha_online_defasagem_c66.py:36`, `app/ponto/tests/test_folha_online_defasagem_c66.py:62`. |
-| Asserts removidos sem triagem | **Fila de auditoria.** O laudo registra a remoção. Quais invariantes perderam cobertura [nao verificado]. Se a triagem mostrar perda de RED de dinheiro ou concorrência, a prova do pouso fica bloqueada pela LEI-AKITA e pela 7b. `x_laudo_c88.md:57`, `CLAUDE.md:22`, `CLAUDE.md:159`. | [nao verificado]
-| Funções sem chamador de produção | **Bloqueio 5 pela L-111 e pelo ESMERIL-DO-MARCO.** `medir_ato` e `guardar_medicao_ato` ficaram no serviço. `prever_regeneracao_template` ganhou uso indireto pela sonda e continua no serviço de cadastro. A rotina da obra exige fechar o censo e retirar do serviço os órfãos deixados pelo marco. `app/docs/LEIS.md:137`, `app/docs/PROMPTS.md:1091`, `app/ponto/services/diff_frota.py:110`, `app/ponto/services/diff_frota.py:120`, `app/escala/services/cadastro_tipo.py:339`, `app/ponto/tests/folha_c20_custo_e_diff.py:275`, `app/ponto/tests/folha_c89_sonda.py:347`. |
-
-## 6. Os testes mordem? [nao verificado]
-
-**Sim, para o default.** O anexo registra 705 testes verdes e dois mutantes mortos. Sem o default na 0079, o `INSERT` dá `NOT NULL` e o catálogo perde `false`. Sem o `db_default` no model, cai a asserção do metadado. Um mutante que troca **só o `default` Python para `True`** sobreviveria aos dois testes novos. A linha de origem é criada com `True` explícito e as asserções restantes exercitam o default SQL e `field.db_default`. Prova equivalente para a sonda, o lançador e a trava específica da fila [nao verificado]. `x_red.txt:1`, `x_red.txt:4`, `x_red.txt:11`, `app/ponto/tests/test_projecao_lavrada_db_default.py:14`, `app/ponto/tests/test_projecao_lavrada_db_default.py:24`, `app/ponto/tests/test_projecao_lavrada_db_default.py:28`.
-
-_2454 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2455 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
