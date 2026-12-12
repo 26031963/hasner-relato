@@ -1,7 +1,65 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 09:16** · publicado em **12/12/2026 09:17** (UTC-3)
+> Ultima resposta processada: **12/12/2026 09:31** · publicado em **12/12/2026 09:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 09:31 · sessao f14ab98b9198 · LIMPEZA-1-1212-0850 · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code certifica a suite e Opus verifica | onde: bin/tests/test_mapa_juizes.sh:53
+
+Retirei os 22 arquivos autorizados. Antes de cada exclusão, repeti a busca em `bin/`, `app/` e `.claude/skills`. O chamador executável encontrado era o serviço do fabricante, retirado antes do script. O selo do replay copia arquivos por glob e executa `suite_impacto.py`. `bin/hasner-fabricante.service:14`, `bin/tests/test_suite_impacto.py:94`, `bin/tests/test_suite_impacto.py:125`
+
+### Apagados e grep final
+
+As linhas dos arquivos apagados referem-se à base. A coluna do grep conta ocorrências do nome completo nos três diretórios.
+
+| Arquivo apagado | Grep final |
+|---|---|
+| `bin/aplicar_o263_comp10.py:2` | 0 |
+| `bin/censo_folha.py:2` | 0 |
+| `bin/converter_baixa.py:16` | 1 em `app/docs/RELATO-ARQUIVO.md:16435` |
+| `bin/diff_o119_frota.py:1` | 0 |
+| `bin/diff_o124_frota.py:75` | 0 |
+| `bin/gate_cobranca.sh:76` | 5 em docs, incluindo `app/docs/TICKETS.md:2` e `app/docs/RELATO-ARQUIVO.md:1498` |
+| `bin/pista_lock.sh:14` | 2 em `app/docs/RELATO.md:5375` e `app/docs/RELATO-ARQUIVO.md:39289` |
+| `bin/r3_turno_aberto_alcanca.py:2` | 0 |
+| `bin/rejulgar_o118_col221.py:1` | 1 em `app/docs/BACKLOG.md:2226` |
+| `bin/relavrar_o118_col221.py:1` | 0 |
+| `bin/relavrar_o119_col221.py:1` | 0 |
+| `bin/relavrar_o120_col221_09.py:1` | 0 |
+| `bin/remedir_congelados_placar_e.py:1` | 0 |
+| `bin/restore_badge_linha_09_10.py:24` | 3 em `app/docs/BACKLOG.md:2663`, `app/docs/RELATO-ARQUIVO.md:42716` e `app/docs/RELATO-ARQUIVO.md:57740` |
+| `bin/reverter_o122.sh:2` | 3 em `app/docs/BACKLOG.md:1644`, `app/docs/RELATO-ARQUIVO.md:29625` e `app/docs/RELATO-ARQUIVO.md:30246` |
+| `bin/snapshot_badge_linha_09_10.py:39` | 0 |
+| `bin/snapshot_o118_col221.py:13` | 0 |
+| `bin/txt_antes_badge_linha.py:31` | 3 em `app/docs/RELATO-ARQUIVO.md:42685`, `app/docs/RELATO-ARQUIVO.md:42718` e `app/docs/RELATO-ARQUIVO.md:45091` |
+| `bin/suite_impacto_replay.py:2` | 0 |
+| `bin/hasner-fabricante.timer:8` | 6 em docs, incluindo `app/docs/ARVORE-NAO-COMMITADA.md:65` e `app/docs/TICKETS.md:1267` |
+| `bin/hasner-fabricante.service:14` | 4 em `app/docs/ARVORE-NAO-COMMITADA.md:64`, `:65`, `:123` e `:249` |
+| `bin/fabricante.sh:21` | 32 em docs, incluindo `app/docs/TICKETS.md:595`, `app/docs/RELATO.md:75` e `app/docs/FABRICANTE.md:79` |
+
+A busca sem extensão também encontrou o nome do CSV do censo e o módulo Python do gate, que continua importado pelo selo. `app/docs/ARVORE-NAO-COMMITADA.md:296`, `app/core/tests/test_gate_cobranca.py:13`
+
+### Alterados
+
+- Retirei a leitura da Fábrica, o título, o marcador `%s` e o argumento correspondente. `bin/gerar_estado.py:192`, `bin/gerar_estado.py:328`, `bin/gerar_estado.py:380`
+- A trava A vazia conserva o diagnóstico e a contagem de presas. Retirei a indicação de cura pelo fabricante e a leitura que calculava os itens livres. `bin/esteira.sh:71`
+- A proveniência do gate passou a indicar uma fotografia histórica. Os marcadores `INICIO` e `FIM` foram preservados. `app/core/gate_cobranca.py:18`, `app/core/gate_cobranca.py:19`, `app/core/gate_cobranca.py:95`
+- Atualizei a frase do prompt e as quatro referências históricas à execução do fabricante. `bin/fabricante_prompt.md:3`, `bin/tests/test_trava_teste.sh:65`, `app/core/tests/test_no_relato_tem_secao_pinada.py:13`, `app/core/tests/test_selo_pronta_nao_e_residuo.py:121`, `app/core/esteira_vigia.py:251`
+- Acrescentei o caso ao selo que já renderiza o ESTADO e confere os contadores na saída. `bin/tests/test_recusa_estado.sh:230`, `bin/tests/test_recusa_estado.sh:236`
+
+### Provas
+
+- **RED na base:** a geração retornou `0` e o caso novo retornou `1` ao encontrar `## Fabrica`. **Na cópia:** geração e caso retornaram `0`, com as duas linhas de contadores esperadas. O ensaio usou saída e log sintético em memória. `bin/tests/test_recusa_estado.sh:230`, `bin/tests/test_recusa_estado.sh:236`
+- **Mutantes em memória:** restaurar só o título fez a asserção falhar. Restaurar só o argumento da Fábrica fez a interpolação rejeitar o argumento extra. Restaurar só o `%s` fez a interpolação falhar por falta de argumento. `bin/gerar_estado.py:328`, `bin/gerar_estado.py:377`, `bin/tests/test_recusa_estado.sh:230`, `bin/tests/test_recusa_estado.sh:236`
+- **Execução direta verde:** `bin/tests/test_smoke_lancadores.sh:65` (2 casos), `bin/tests/test_recursos_sourced.sh:107` e `bin/tests/test_relato_guarda_pedido_de_patch.sh:361` (4 mutantes rejeitados). **RED preexistente reproduzido:** o selo do mapa retornou `1` pela ausência de `dia_aberto_descontada_a_sobra`. O gerador do mapa fica. `bin/tests/test_mapa_juizes.sh:53`, `app/core/juizes.py:221`, `bin/gerar_mapa_juizes.py:66`
+- **Ensaios com fixtures em memória:** passaram trava da suíte, delegação ao RELATO, artefatos de estado e painel. Passaram também 10 casos do gate, 5 de seção pinada e 19 de prontidão, com `unittest` no lugar de `django.test.SimpleTestCase` onde necessário. `bin/tests/test_trava_teste.sh:141`, `bin/tests/test_vigia_arvore_delega_no_relato.sh:88`, `bin/tests/test_artefato_de_estado.sh:171`, `bin/tests/test_painel_e_do_code.sh:28`, `app/core/tests/test_gate_cobranca.py:41`, `app/core/tests/test_no_relato_tem_secao_pinada.py:43`, `app/core/tests/test_selo_pronta_nao_e_residuo.py:25`
+
+**Sem prova integral:** suite, bateria do replay, selo de recusa rodado do início ao fim e os demais testes que exigem fixtures em disco, Git de teste, Django ou serviços do host. Produção, logs, unidades instaladas e crontab efetivo ficam `[nao verificado]`. `bin/tests/test_suite_impacto.py:60`, `bin/tests/test_recusa_estado.sh:219`, `bin/tests/test_raia_declarada_no_estado.sh:48`
+
+**Leitores preservados:** API e HAIKU pela lavra, placar pelo seletor e pelo log histórico, medidor pela pausa e pela memória do vigia. `app/config/crons.py:313`, `app/api/views_mensageria.py:322`, `mensageria/nucleo/ferramentas.py:395`, `bin/censo_registro.py:43`, `bin/trava_a_vazia.sh:21`, `bin/fabrica_estado.py:26`, `bin/fabrica_estado.py:46`
+
+`LEI-AKITA: origem=brief.md:21 e limpeza_1_1212_0850.txt:1, testemunha=ESTADO renderizado em bin/gerar_estado.py:398, RED=bin/tests/test_recusa_estado.sh:236, quem-mais-le=app/api/views_mensageria.py:322 e bin/censo_registro.py:43, juizes novos=0, padrao=n/a (instrumento)`
 
 ## 12/12 09:16 · sessao deb8d1ce5e19 · CANARIO-MODELO · leitura · origem=Code
 
@@ -801,35 +859,4 @@ Pelo wrapper, Opus em `app/config/crons.py`, eventual `CLAUDE.md:282` e `.claude
 
 A trilha histórica aparece em `app/docs/TICKETS.md:610–611`, `app/docs/PROMPTS.md:33`, `app/docs/RELATO-ARQUIVO.md:9941–9977` e `app/docs/FILA.md:4`. As referências de orientação estão em `CLAUDE.md:94,282` e `.claude/skills/relato-e-pendentes/SKILL.md:3,21–22`. A regra viva de filtrar trilha histórica do fabricante dos pendentes é executada por `app/core/fila_pendentes.py:25–44`, com selo que testa o JSON dos pendentes em `app/core/tests/test_selo_pendentes_so_decisao.py:30–55`.
 
-## 12/12 08:49 · sessao bc27c2b56da5 · - · - · origem=Ronald (tmux)
-
-Item 1 concluído. A busca nominal por basename, stem e import na cópia não encontrou execução ou importação de nenhum dos 20 alvos. O anexo do crontab também não lista esses 20. Chamadores externos ou construídos em runtime ficam `[nao verificado]`. A cópia não contém metadados Git para confirmar o hash `[nao verificado]`.
-
-| Alvo | Veredito e referências classificadas |
-|---|---|
-| `aplicar_o263_comp10.py` | **APAGA**. Fonte `bin/aplicar_o263_comp10.py:2`. |
-| `censo_folha.py` | **APAGA**. Auto-uso `bin/censo_folha.py:2`. O stem também nomeia CSV em `bin/censo_folha.py:44`, citado como artefato em `app/docs/ARVORE-NAO-COMMITADA.md:296`. |
-| `converter_baixa.py` | **APAGA**. Auto-uso `bin/converter_baixa.py:16`. Prosa `app/docs/RELATO-ARQUIVO.md:16435`. |
-| `diff_o119_frota.py` | **APAGA**. Fonte `bin/diff_o119_frota.py:1`. |
-| `diff_o124_frota.py` | **APAGA**. Auto-uso `bin/diff_o124_frota.py:75`. |
-| `gate_cobranca.sh` | **APAGA pelo critério de chamador**, com efeito no artefato. Auto-uso `bin/gate_cobranca.sh:4`, `:5`, `:78`. O script é o escritor do bloco do TICKETS em `bin/gate_cobranca.sh:44`, `:70`, `:76`. A linha de proveniência `app/docs/TICKETS.md:2` e a string `app/core/gate_cobranca.py:95` descrevem esse gerador. `app/core/tests/test_gate_cobranca.py:13`, `:106`–`:115` importa o módulo Python e preserva o bloco, sem cobrar o script. Outras prosas em `app/docs/TICKETS.md:3`, `:1083`, `app/docs/BACKLOG.md:1759`, `app/docs/RELATO-ARQUIVO.md:1498`, `:1503`, `:32985`, `:47883`. |
-| `gerar_mapa_juizes.py` | **APAGA pelo critério de chamador**, com efeito no contrato de atualização. Auto-uso e escrita em `bin/gerar_mapa_juizes.py:5`, `:66`. O MAPA exige geração em `app/docs/MAPA-JUIZES.md:3`–`:5` e o `bin/relato.sh:234` publica o arquivo existente, por `bin/hasner-relato.service:15`. O selo cobra famílias, juízes e marca de gerado em `bin/tests/test_mapa_juizes.sh:43`–`:53`, `:61`. Sem um gerador, as próximas mudanças em `JUIZES` ficam sem a via de atualização que a cópia instrui. Prosa em `app/docs/TICKETS.md:584`, `app/docs/PENDENTES_RONALD.json:502`, `app/docs/BACKLOG.md:1626`, `app/docs/RELATO-ARQUIVO.md:37631`, `:42810`. |
-| `pista_lock.sh` | **APAGA**. Auto-uso `bin/pista_lock.sh:7`–`:9` e caminho `.pista_lock` em `:14`. Prosa `app/docs/RELATO.md:5375`, `app/docs/RELATO-ARQUIVO.md:39289`. |
-| `r3_turno_aberto_alcanca.py` | **APAGA**. Fonte `bin/r3_turno_aberto_alcanca.py:2`. |
-| `rejulgar_o118_col221.py` | **APAGA**. Prosa `app/docs/BACKLOG.md:2226`. |
-| `relavrar_o118_col221.py` | **APAGA**. Fonte `bin/relavrar_o118_col221.py:1`. |
-| `relavrar_o119_col221.py` | **APAGA**. Fonte `bin/relavrar_o119_col221.py:1`. |
-| `relavrar_o120_col221_09.py` | **APAGA**. Fonte `bin/relavrar_o120_col221_09.py:1`. |
-| `remedir_congelados_placar_e.py` | **APAGA**. Fonte `bin/remedir_congelados_placar_e.py:1`. |
-| `restore_badge_linha_09_10.py` | **APAGA**. Lê a foto do snapshot também declarado para retirada, em `bin/restore_badge_linha_09_10.py:24`, `:26`. Prosa `app/docs/BACKLOG.md:2663`, `app/docs/RELATO-ARQUIVO.md:42716`, `:57740`. A última nomeia Opus em obra anterior. |
-| `reverter_o122.sh` | **APAGA**. Cron antigo registrado como prosa em `app/docs/BACKLOG.md:1644`. Outras prosas `app/docs/RELATO-ARQUIVO.md:29625`, `:30246`. |
-| `snapshot_badge_linha_09_10.py` | **APAGA**. A foto padrão v3 é escrita em `bin/snapshot_badge_linha_09_10.py:38`, `:39`, `:71`–`:72` e lida pelo restore coapagado em `bin/restore_badge_linha_09_10.py:24`, `:26`. |
-| `snapshot_o118_col221.py` | **APAGA**. Fonte `bin/snapshot_o118_col221.py:1`, foto em `:13`, `:30`. |
-| `txt_antes_badge_linha.py` | **APAGA**. Prosa `app/docs/RELATO-ARQUIVO.md:42685`, `:42718`, `:45091`. Escreve a foto JSON em `bin/txt_antes_badge_linha.py:80`–`:81`. |
-| `suite_impacto_replay.py` | **APAGA**. O selo enumera e copia por glob, sem exigir o replay em `bin/tests/test_suite_impacto.py:94`–`:96`. A execução de teste aponta para `suite_impacto.py` em `:125`–`:129`. O replay próprio é consumidor desse módulo em `bin/suite_impacto_replay.py:10`. Prosa abreviada com expansão de nomes em `app/docs/RELATO-ARQUIVO.md:58954`. O replay lê `app/chamados/models.py` do objeto Git e imprime patch em `bin/suite_impacto_replay.py:30`, `:32`, `:45`–`:46`; o arquivo do comboio fica intocado, `universo.txt:23`. |
-
-Nenhuma referência nominal de lista fechada, allowlist ou `.ref` exige um dos 20. O seletor trata qualquer diff em `bin/` como motivo para suite inteira em `bin/suite_impacto.py:93`–`:100`. O host do comboio só enumera `bin/tests/test_*.sh` em `bin/suite_impacto_host.sh:7`–`:17`, `universo.txt:58`. A busca genérica de `bin/` em `bin/tests/test_vigia_arvore_delega_no_relato.sh:65`–`:72` conta infrações, e `bin/tests/test_artefato_de_estado.sh:110`–`:139` só exige existência das entradas da sua allowlist. Esses trechos dispensam mudanças para a retirada dos 20.
-
-Se houver edição autorizada do texto sobre a fabricante, as linhas `CLAUDE.md:94`, `:282` correspondem aos hashes em `bin/tests/claude_md_linhas.ref:522`, `:190`. As linhas `.claude/skills/relato-e-pendentes/SKILL.md:3`, `:21`, `:22` correspondem aos hashes `bin/tests/claude_md_linhas.ref:563`, `:652`, `:598`. O wrapper bloqueia esses caminhos em `bin/codex_pergunta.sh:285`–`:286` e a cláusula os reserva a Opus em `CLAUDE.md:284`–`:291`. Reproduzi somente a comparação de leitura do selo, sem executar a suíte. A função compara hashes de linhas com newline e sem indentação de IFS, enquanto a referência desta cópia coincide integralmente com o hash das linhas sem newline e com indentação preservada. São 847 referências sem correspondência pelo algoritmo efetivo de `bin/tests/test_claude_md_regras_preservadas.sh:122`–`:128`. Prod `[nao verificado]`.
-
-_12630 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12631 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

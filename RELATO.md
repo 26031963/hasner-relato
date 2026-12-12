@@ -2557,6 +2557,13 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 09:19 DESPACHO LIMPEZA-1-1212-0850: scripts mortos, fabricante.sh e secao Fabrica do ESTADO -> Codex construtor c1 (no ar 09:19). Ficam por leitor vivo: gerar_mapa_juizes.py (unico gerador do MAPA-JUIZES, selo test_mapa_juizes.sh), cron fabrica_estado.py --lavrar, fabrica_estado.py e lavrar_fabrica (API e chat HAIKU), fabricante_alvo.py (placar). O pronto "crontab sem o fabrica_estado" NAO se cumpre por essa clausula do aval
 - 09:19 DESPACHO LIMPEZA-2-ALARME-1212-0850: bin/ comum, JSON e selos comuns -> Codex construtor c1 (no ar 09:19) | crons.py, hook_stop_fila1.py e selos da lista fechada -> opus, sobre o commit do c1
 - 09:22 colhido CANARIO-MODELO conferente/r.rc (09:16 rc=0): braco (3) completo, 195 chamadas, 0 invalidas; falta a tabela e o braco (2)
+- 09:26 DESPACHO SELOS-GRAVAM-NA-RAIZ: detector de escritor do esmeril de chamado e mascara de pedido_recalculo -> Codex (construtor_c2); conferencia -> opus
+- 09:26 PUXADA SELOS-GRAVAM-NA-RAIZ -> vaga 4; os tres orfaos de produto esperam PAR, DIA e SAIDA (arquivo em comum)
+- 09:26 DESPACHO LIMPEZA-2-ALARME-1212-0850: hook de parada, crons.py e os quatro selos (lista fechada) -> opus em wt-limpeza-2-opus-0927, ao lado do construtor_c1 (sem arquivo em comum)
+- 09:31 colhido LIMPEZA-1-1212-0850 construtor_c1/r.rc (09:31 rc=0): 22 arquivos fora, secao Fabrica sai do ESTADO com RED e 3 mutantes; mapa_juizes.sh vermelho ja na base (dia_aberto_descontada_a_sobra sem linha no mapa); leitores vivos preservados: fabrica_estado.py e seu cron (API e HAIKU), fabricante_alvo.py (placar)
+- 09:28 colhido LIMPEZA-2-ALARME-1212-0850 opus_c1/antes/test_disco_estado.rc (09:28 rc=0): selo na copia antes da mudanca, medida de partida do agente opus
+- 09:28 colhido LIMPEZA-2-ALARME-1212-0850 opus_c1/antes/test_hook_esperando_com_prova.rc (09:27 rc=0): selo na copia antes da mudanca, medida de partida do agente opus
+- 09:28 colhido LIMPEZA-2-ALARME-1212-0850 opus_c1/antes/test_parei_estaciona_so_a_obra.rc (09:26 rc=0): selo na copia antes da mudanca, medida de partida do agente opus
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7855,6 +7862,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 09:28:38 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:237c49cbae (554 car., na trilha privada)
 
 **12/12 09:23:48 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f605e801c8 (414 car., na trilha privada)
 
