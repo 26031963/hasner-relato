@@ -2561,6 +2561,10 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 09:26 PUXADA SELOS-GRAVAM-NA-RAIZ -> vaga 4; os tres orfaos de produto esperam PAR, DIA e SAIDA (arquivo em comum)
 - 09:26 DESPACHO LIMPEZA-2-ALARME-1212-0850: hook de parada, crons.py e os quatro selos (lista fechada) -> opus em wt-limpeza-2-opus-0927, ao lado do construtor_c1 (sem arquivo em comum)
 - 09:31 colhido LIMPEZA-1-1212-0850 construtor_c1/r.rc (09:31 rc=0): 22 arquivos fora, secao Fabrica sai do ESTADO com RED e 3 mutantes; mapa_juizes.sh vermelho ja na base (dia_aberto_descontada_a_sobra sem linha no mapa); leitores vivos preservados: fabrica_estado.py e seu cron (API e HAIKU), fabricante_alvo.py (placar)
+- 09:33 DESPACHO LIMPEZA-3-DISCO-1212-0935: conferencia do aval -> Codex verificador | censo de escritores, leitores e donos das copias -> Codex | construcao -> espera o comboio ou disco acima de 74%; lista fechada -> opus
+- 09:33 LIMPEZA-1-1212-0850: commits 7e14128f8 e a67be6967; volta_c1 cancelada pela sessao (largou sobre copia ainda sem commit), volta_c1b no ar
+- 09:34 colhido SELO-SO-QUANDO-MUDA-1212-0840 construtor_c1/r.rc (09:33 rc=3): recusa do inventario; o pedido da sessao mandava mexer em test_volta_intermediaria_rc.sh, que e da lista fechada; copia descartada inteira
+- 09:34 DESPACHO SELO-SO-QUANDO-MUDA-1212-0840: seletor, wrapper e selos comuns -> Codex construtor_c2 | test_volta_intermediaria_rc.sh, CLAUDE.md, skill e ref -> opus depois
 - 09:28 colhido LIMPEZA-2-ALARME-1212-0850 opus_c1/antes/test_disco_estado.rc (09:28 rc=0): selo na copia antes da mudanca, medida de partida do agente opus
 - 09:28 colhido LIMPEZA-2-ALARME-1212-0850 opus_c1/antes/test_hook_esperando_com_prova.rc (09:27 rc=0): selo na copia antes da mudanca, medida de partida do agente opus
 - 09:28 colhido LIMPEZA-2-ALARME-1212-0850 opus_c1/antes/test_parei_estaciona_so_a_obra.rc (09:26 rc=0): selo na copia antes da mudanca, medida de partida do agente opus
