@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 23:48** · publicado em **11/12/2026 23:48** (UTC-3)
+> Ultima resposta processada: **11/12/2026 23:53** · publicado em **11/12/2026 23:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 23:53 · sessao dbc2dd80c1d6 · PREVISTO-ZERADO-SEM-GUARDA · construtor · origem=Code
+
+Entregue em [app/r.md](/home/ronald/wt-codex-previsto-zerado-sem-guarda-225748/app/r.md:1). O c6b agora usa 10/10, 10/11 e 10/12 de 2026. As asserções continuam exigindo três competências distintas, outubro e dezembro invalidados e novembro preservado. O censo da classe encontrou apenas o c6b usando 09/2026. [Teste](/home/ronald/wt-codex-previsto-zerado-sem-guarda-225748/app/ponto/tests/test_lote7_fato_de_ausencia_acorda_projecao.py:403) · [Censo](/home/ronald/wt-codex-previsto-zerado-sem-guarda-225748/app/r.md:5) [nao verificado]
+
+O mutante substitui os trechos separados por um único intervalo do menor início ao maior fim. Com persistência simulada, ele invalidou novembro e fez o teste falhar na asserção do meio. [Mutante e RED](/home/ronald/wt-codex-previsto-zerado-sem-guarda-225748/app/r.md:6) [nao verificado]
+
+Suite Django [nao verificado]. O comando solicitado parou na importação de `django.core`. [app/manage.py](/home/ronald/wt-codex-previsto-zerado-sem-guarda-225748/app/manage.py:11) [nao verificado]
+
+## 11/12 23:49 · sessao bbde29468afe · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: achado 1 | proximo: conferir a sonda O277.py e medir exportacao | onde: app/docs/GRADE-MESTRA.json:180
+id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
+O277 [nao verificado]	63 [nao verificado]	113 [nao verificado]	125 [nao verificado]	281 [nao verificado]	nao-medido	OBRA [nao verificado]	A saida fornecida mostra 63, 113 e 125 na categoria semanal_sem_flag_sdf e 281 no acumulado; O277.py nao foi localizada na copia para confirmar o cabecalho e o significado das colunas. O corte leva a OBRA se 125 for o total de colabs distintos. [nao verificado]
+
+## 11/12 23:48 · sessao da7ac56c8eb8 · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: bloqueia 1 | proximo: disponibilizar O10.py para identificar a obra e interpretar as contagens | onde: O10.py:1 [não verificado]
+
+id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
+[não verificado]	[não verificado]	[não verificado]	[não verificado]	[não verificado]	nao-medido	[não verificado]	O10.py não está na cópia; a saída informa pedido_sem_par: 16 17 em 10, 18 19 em 11 e 10+11 33 36, mas não identifica o significado de cada contagem [não verificado].
 
 ## 11/12 23:48 · sessao efac9f5f525b · CANARIO-MODELO · sonda · origem=Code
 
@@ -189,35 +210,4 @@ A sonda com dublês relata **63 testes exercitados, nove `KeyError` novos**, uma
 
 **Sem lacuna de lei no recorte A.** L-031 e L-032 decidem pausa e indenização, L-084 e L-085 dão o aviso e o dia da jornada, e o corte da tolerância dá a régua. LEI-AKITA 2, 4 e 9 e L-099 resolvem a migração e seu limite. A pendência é de encaixe e prova, pela PARADA 5 e sem lei nova pela L-117. A confirmação independente do SHA e o teor de `COMBOIO-ESCOPO-1112-0015`, `CODEX-DECIDE-PAR-TOL-1112-0740` e `LEI-PELO-CODEX (a)/(c)` na cópia estão [nao verificado]. `app/docs/LEIS.md:79` · `app/docs/LEIS.md:80` · `app/docs/LEIS.md:116` · `app/docs/LEIS.md:117` · `app/docs/LEIS.md:122` · `app/docs/LEIS.md:138` · `app/docs/PROMPTS.md:3635` · `CLAUDE.md:14` · `CLAUDE.md:19` · `CLAUDE.md:31`
 
-## 11/12 23:17 · sessao 53ec2a6ee839 · - · - · origem=Ronald (tmux)
-
-- **B — `app/ponto/calculador/periodo.py:411`**. A releitura V3 recalcula HE com a constante, embora já receba a supressão publicada. Depois reescreve as rubricas do período. O dono é **ESTRUTURA / O280**, na linha `PERIODO-RELER-SEM-CHAMADOR`. A busca na cópia só encontrou chamadas de `reler` em testes, e o contrato da O280 prevê o módulo ao lado, sem leitor de produção até a troca. Completar a linha já existente e tratar a derivação pela L-111. `app/ponto/calculador/periodo.py:405-414,829-856` · `app/docs/BACKLOG.md:1750,1896` · `app/docs/LEIS.md:137`
-- **B — `app/ponto/calculador/periodo.py:468`**. A V3 delega ao juiz existente, mas omite a régua diária e a L-084 publicada, então o juiz recebe a F0 e a releitura reescreve atraso e saída antecipada. Mesmo dono e mesma linha do BACKLOG. O import produtivo de `segmentos_do_par` não passa por essa releitura. `app/ponto/calculador/periodo.py:457-470,792-820` · `app/ponto/calculador/regras.py:118-122,184-191,210-217` · `app/ponto/calculador/alimentacao.py:55` · `app/docs/BACKLOG.md:1896`
-- **A — `app/escala/services/leitor_celula.py:116`**. Usa a mesma função de graduação da grade, mas a chama só com o delta. A função aplica F0 por omissão, enquanto o builder já fornece a régua da data julgada. Migrar a alimentação da função existente. `app/escala/utils.py:301-313,327-330,1848-1851`
-- **A — `app/escala/services/leitor_celula.py:191`**. É o consumidor da mesma cadeia. Reconstrói a classe `ok`/adianto/atraso a partir das horas da lâmpada. A ata guarda o fato do casamento e as horas, sem guardar a classe. Propagar a régua da grade pelo dia já julgado, preservando `missing` e “não sei” sem nova lavra ou data civil como fallback. O selo de paridade já existe. `app/escala/services/leitor_celula.py:70-116,177-194,217-234,514-554` · `app/ponto/services/cartorio.py:744-763` · `app/escala/tests/test_leitor_status_pela_fonte.py:20-39`
-
-O aval 2130 dispensa lista de linhas para o motor dentro do escopo literal das três obras. O leitor da célula acerta a alimentação de uma autoridade existente e cabe como complemento técnico. `x_aval_2130.txt:1` · `CLAUDE.md:31-32,170-173` · `.claude/skills/paradas-e-avais/SKILL.md:40-46`
-
-Também confirmado que o `! TOLERANCIA-PELO-CADASTRO-0712-1445` contém o antecedente escrito da troca de F0 pelo cadastro, inclui a pintura da grade e resguarda `TOLERANCIA_MINUTOS` de chamados e `TOLERANCIA_INTRA_MIN`. A validação em lote tem dono próprio, **FILA-VALIDAR-EM-LOTE**. `app/docs/PROMPTS.md:3635` · `app/docs/RELATO-CHAMADO-EM-RAIA.md:1333-1337` · `app/chamados/services/validacao.py:1232-1242,1319-1329`
-
-Identidade do SHA via Git, literal dos avais 0015/0740, alcance em colaboradores/dias, dinheiro exportado e resultado integrado da p27 [nao verificado].
-
-## 11/12 23:16 · sessao 00fc1829771b · - · - · origem=Ronald (tmux)
-
-- **A — `app/escala/regua_defesa.py:485`.** A função compara o desvio de `hfi` à F0 e decide se a entrada é volta de intervalo cumprida. O veredito retira o marco de entrada usado para desconto no motor e no calculador. A p28 deve consumir a tolerância por marcação da jornada julgada nessa decisão existente e preservar a aceitação da volta adiantada. O chamador no motor cabe no `!` 2130. `app/escala/regua_defesa.py:454–490` · `app/ponto/motor_calculo_v2.py:2339–2347` · `app/ponto/motor_calculo_v2.py:2407–2412` · `app/ponto/calculador/regras.py:263–286` · `x_aval_2130.txt:1`
-- **B — `app/chamados/rotulos.py:134`.** A F0 alimenta um prognóstico de desconto para a resposta ainda por validar e muda a frase e o botão do cartão. A rubrica lavrada segue seu próprio caminho. Dono ESTRUTURA, UI de resposta dos chamados. `app/chamados/rotulos.py:133–170` · `app/chamados/templatetags/chamados_tags.py:199–208` · `app/docs/BACKLOG.md:1452` · `app/docs/LEIS.md:122`
-- **B — `app/chamados/services/validacao.py:1252`.** O limite fixa a elegibilidade do lote de validação, conferida inclusive sob trava antes da escrita. Dono ESTRUTURA, FILA-VALIDAR-EM-LOTE, com corte próprio para o envelope. `app/chamados/services/validacao.py:1175–1199` · `app/chamados/services/validacao.py:1232–1253` · `app/chamados/services/validacao.py:1319–1335` · `app/docs/RELATO-CHAMADO-EM-RAIA.md:1336` · `app/docs/LEIS.md:122`
-- **B — `app/colaboradores/services/calendario.py:73`.** O calendário lê os minutos de HE do `DiaPago` e decide de novo quais dias contam como HE, com efeitos nos selos e na contagem. É vermelho da testemunha pelo item 2. Dono ESTRUTURA, CALENDARIO-UM-JUIZ. A-TELA menciona texto, status e botão, enquanto o selo tem contrato próprio. `app/ponto/services/dia_pago.py:954–981` · `app/colaboradores/services/calendario.py:73–74` · `app/colaboradores/services/calendario.py:747–761` · `app/colaboradores/services/calendario.py:778–782` · `app/colaboradores/services/calendario.py:885` · `app/docs/TICKETS.md:1182` · `app/docs/BACKLOG.md:2113` · `CLAUDE.md:14–16`
-
-A tolerância por marcação e por dia vem da régua vigente. O corte anterior já distingue o pintor e o motor da classe A/B de chamados. O 2130 libera o arquivo do motor dentro das três obras e mantém os quatro invariantes, C9 com escritor único, a guarda e a precedência do comboio. `app/docs/PROMPTS.md:3635` · `app/core/regua_cct.py:297` · `x_aval_2130.txt:1` · `CLAUDE.md:170–173`
-
-## 11/12 23:16 · sessao 48d4fe5e2f43 · - · - · origem=Ronald (tmux)
-
-**Bloqueio 3.** O anexo p27 relata 63 testes exercitados com dublês, nove `KeyError` novos, uma nova falha no selo textual do import e duas asserções numéricas já vermelhas na base sob a mesma sonda. Os acessos à indenização ocorrem em `app/ponto/tests/test_calculador_regras.py:30,37,44,56,104,118,133,139,310` e `app/ponto/tests/test_s5b_regra_pontualidade.py:441`. Os acessos de `:133` e `:139` pertencem ao mesmo teste, que para no primeiro erro. Os cenários numéricos de pontualidade estão em `app/ponto/tests/test_s5b_regra_pontualidade.py:37-46,219-227`. Resultado integrado do `recorte_p27` [nao verificado].
-
-- Teste de consumidor que cobra indenização deve receber a parcela publicada, inclusive quando a indenização publicada é zero. Sem a publicação, deve cobrar a causa em `nao_decide`. A tupla leva devido, suprimido, indenizado e suprimido da base comum de HE. Os caminhos comum e folga já têm RED que distingue ausência de publicação de `(60, 60, 0, 60)`. `app/ponto/calculador/alimentacao.py:638-647`, `app/ponto/calculador/regras.py:742-743,847-854,864-881`, `app/ponto/tests/test_par_pelo_turno_p27.py:58-69`.
-- Quando a prova trata do piso, do cadastro ou da flag, mantenha a asserção na origem com cadastro e batidas do cenário. Uma fixture que já entrega o valor esperado só prova a leitura. Mantenha as asserções independentes de HE e do teto. `app/ponto/tests/test_calculador_regras.py:27-58,93-140,293-311`, `app/ponto/motor_calculo_v2.py:2057-2088`, `app/docs/LEIS.md:79-80`.
-- Preserve a prova funcional de HE zero para 8 min e substitua a exigência textual do import pela prova de que uma régua publicada diferente muda a resposta. A p27 já exercita régua diária diferenciada e L-084 publicada. `app/ponto/tests/test_calculador_regras.py:78-91`, `app/ponto/tests/test_par_pelo_turno_p27.py:36-56`.
-- Critério do construtor: compare base e candidata com os mesmos insumos completos. Entrada ausente pede correção na fixture. Uma divergência introduzida pela candidata contra regra vigente pede RED e correção na origem. O RELATO já aplica ambos os critérios. `CLAUDE.md:14-23,39-45`, `app/docs/LEIS.md:154`, `app/docs/RELATO.md:1092,1129`.
-
-_12334 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12337 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
