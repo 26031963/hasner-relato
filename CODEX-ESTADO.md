@@ -1,7 +1,48 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 07:53** · publicado em **12/12/2026 07:53** (UTC-3)
+> Ultima resposta processada: **12/12/2026 07:59** · publicado em **12/12/2026 07:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 07:59 · sessao fd25a93af52f · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+Entreguei a cura e o censo em [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:1). O propositor pula a carga de células e vínculos quando faltam marcas vivas para preencher os marcos. Com marcas suficientes, usa as PKs do mesmo juiz e reaproveita a leitura das batidas. [propositor.py](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/ponto/propositor.py:360)
+
+A projeção é **233 → 224 consultas** com três passagens pelo veto posicional. A frequência efetiva, o teto pós-cura e a execução dos REDs ficam **[nao verificado]**. [Censo e soma esperada](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:13)
+
+- O mutante 01 remove o retorno antecipado. O RED esperado é `assert_not_called` na leitura das células. [Mutante 01](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/mutantes_19/01-julga-com-marcas-insuficientes.patch:27) · [Teste](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/ponto/tests/test_dia_da_batida_resto35a3.py:198) [nao verificado]
+- O mutante 02 restaura a leitura das batidas por PK após o julgamento. O RED esperado é `assert_called_once`, com duas leituras. [Mutante 02](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/mutantes_19/02-rele-batidas-por-pk.patch:34) · [Teste](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/ponto/tests/test_dia_da_batida_resto35a3.py:206) [nao verificado]
+
+## 12/12 07:55 · sessao 311cfbce3f20 · CODEX-UPDATE-1212-0750 · construtor · origem=Code
+
+RESUMO: verde | proximo: nenhum | onde: app/prova_codex_0177.txt:1
+
+Criei [prova_codex_0177.txt](/home/ronald/wt-codex-codex-update-1212-0750-075439/app/prova_codex_0177.txt:1) e conferi as quatro linhas por comparação direta. A linha 3 registra `batidas_apuraveis` com o número 3001 (`app/ponto/turnos.py:3001`), e a linha 4 contém `FIM` (`app/prova_codex_0177.txt:4`).
+
+## 12/12 07:55 · sessao 0eaf0ac038f3 · CODEX-UPDATE-1212-0750 · sonda · origem=Code
+
+RESUMO: verde | proximo: encerrar a prova de leitura | onde: app/relatorios/models.py:12
+
+Na classe `RegistroPDFAuditavel`:
+
+- `tipo` é um `CharField` que aceita `ESPELHO_LIVRE`, cujo valor é `espelho_livre`. `app/relatorios/models.py:40`, `app/relatorios/models.py:23`, `app/relatorios/models.py:28`
+- `hash_sha256` é um `CharField` de até 64 caracteres, com `null=True` e `blank=True`. `app/relatorios/models.py:32`, `app/relatorios/models.py:33`, `app/relatorios/models.py:36`, `app/relatorios/models.py:37`
+- `data_inicio` é um `DateField` com `null=True` e `blank=True`. `app/relatorios/models.py:56`
+
+A saída fornecida conta colaboradores e dias de `ESPELHO_LIVRE` sem hash. Os valores abaixo foram transcritos do pedido. A conferência em produção fica como [nao verificado].
+
+- `10 100 3000` — competência 10/2026, com 100 colaboradores e 3000 dias. [nao verificado]
+- `11 31 961` — competência 11/2026, com 31 colaboradores e 961 dias. [nao verificado]
+- `10+11 131 3961 colabs_sem_empresa_atribuivel 0` — total informado para as duas competências, com 131 colaboradores, 3961 dias e 0 colaboradores sem empresa atribuível. [nao verificado]
+
+## 12/12 07:54 · sessao 2a1f6ea1a153 · PAR-PELO-TURNO · construtor · origem=Code
+
+Entreguei a p32 com a tabela das oito quedas, as contas pela regra e a mensagem de commit. [app/r.md](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:7) [nao verificado]
+
+- **E1–E5:** os três dublês agora declaram `intervalo_indenizavel=False`, o padrão do cadastro. [app/r.md](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:5)
+- **F1 — A:** o pareador carimba a saída posicional. O teste C6c mantém a asserção original dos 660 min e do carimbo. [turnos.py](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/turnos.py:1065) · [C6c](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/tests/test_o280_bateria_da_lei.py:3163) [nao verificado]
+- **F2 e F3 — B:** F2 passa a esperar 180 min no primeiro par com pausa fixa e 240 min na outra ordem. F3 passa a esperar 10 h de HE100 feriado, com 9 h de HE100 noturna e 10,29 h noturnas legais. [F2](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/tests/test_par_pelo_turno_p1.py:376) · [F3](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/tests/test_feriado_um_juiz_porta.py:363)
+
+O mutante remove o carimbo no fecho posicional e restaura o trecho da base. O RED previsto é `assertTrue(p.saida_posicional)` no C6c. Recorte p32, execução do mutante e certificação Code/Opus [nao verificado]. [Mutante](/home/ronald/wt-codex-par-pelo-turno-075322/app/mutantes_p32/01-saida-posicional.patch:9) · [Asserção](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/tests/test_o280_bateria_da_lei.py:3172)
 
 ## 12/12 07:53 · sessao b758d63f7418 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
 
@@ -652,155 +693,4 @@ RESUMO: verde | proximo: construir c30 e medir o DIFF na sombra antes do opus | 
 - `app/ponto/turnos.py:250–257` e `app/ponto/services/fechamento.py:419–434` para retirar a segunda gravação de C9. A GUARDA fica fora do recorte. `app/ponto/services/fechamento.py:39,751–770`
 - `app/ponto/tests/test_ramo2b_turno_que_cruza.py:267–275,301–313` para as duas expectativas de intrajornada e `app/ponto/tests/test_motor_he_c9.py:39–47` para aferir o carimbo que já sai do motor.
 
-## 12/12 07:22 · sessao 2fe912172fb9 · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: voltar ao chat para conciliar o RED7 com a L-031 | onde: app/docs/LEIS.md:79
-
-**DIVERGE no item (1) do aval 2120.** A troca da fonte do lastro cabe no código vivo. Aplicada isoladamente, ela leva o RED7 a **60 min de indenização**, mas a escala da fixture tem `intervalo_indenizavel=False`. A L-031 manda tratar esse cadastro como pré-assinalado, com **0 min de indenização**. O DOIS-BANG-V3 também exige zero nos dois testes desse caso. `app/ponto/motor_calculo_v2.py:3062–3099` · `app/ponto/tests/test_ramo2b_turno_que_cruza.py:185–190` · `app/escala/models.py:108–110` · `app/docs/LEIS.md:79–80` · `app/docs/PROMPTS.md:3667`
-
-1. **Lastro do piso.** A chamada cabe como `minutos, _ = intervalo_cadastrado(self.escala, dia=dia_jornada)`. O motor já recebe `dia_jornada` do cálculo mensal e já usa esse leitor no construtor, ali sem dia. No veto, `minutos > 0` pode substituir o teste de modo e a comparação com `get_default()`. O leitor devolve `(60, 'duracao declarada')` para a duração padrão e para 60 preenchidos. Com uma única pausa do dia, a implementação atual ainda cai nos campos gerais da escala. `app/ponto/motor_calculo_v2.py:899,942–957,2721–2725,3062–3083` · `app/ponto/juiz_batida.py:109–153` · `app/escala/models.py:110`
-
-2. **RED7 e DiaPago.** Pela troca de lastro pedida, a expectativa passa de **0 para 60 min** no subcaso padrão e fica em **90 min** no subcaso de 90 cadastrados. Essa é a consequência de liberar `_intra_minima` no cálculo atual, com zero minutos de pausa na base. O teste `test_RED7_a_cauda_chega_ao_DiaPago` usa a mesma fixture e exige `horas_intra_indenizada == 0`. O lavrador soma os minutos do período divididos por 60, portanto a troca isolada levaria **1 h** à rubrica. `app/ponto/tests/test_ramo2b_turno_que_cruza.py:114–122,267–275,301–313` · `app/ponto/motor_calculo_v2.py:2089–2096,3055–3099` · `app/ponto/services/dia_pago.py:197–210`
-
-3. **Cadastro de indenização.** `TipoEscala.intervalo_indenizavel` é a flag que a L-031 usa para decidir a rubrica. O motor já chama `periodos_do_dia`, que entrega `resp['intervalo']['indenizavel']`. Há, portanto, um caminho pelo leitor existente para seguir a flag sem criar juiz. Hoje o cálculo da supressão usa os minutos e um teste estrutural veda a leitura direta da flag no motor. `app/escala/models.py:106–110` · `app/docs/LEIS.md:79` · `app/ponto/motor_calculo_v2.py:669,3062–3099` · `app/ponto/juiz_batida.py:405–412` · `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:156–179`
-
-4. **`PeriodoCalculo.c9`.** O motor já carimba o campo com o sinal do juiz antes de encaminhar o período para `periodos` ou `periodos_ft`. `publicar_c9_nos_periodos` é o segundo escritor hoje. Pode passar a ler com `ler_c9(periodo)`, como o calculador já faz, usando o `None` que o campo já tem. O fechamento já encaminha os próprios objetos da fatia. `app/ponto/motor_calculo_v2.py:212,2633–2636,2721–2725,2758–2760` · `app/ponto/turnos.py:214–221,244–257` · `app/ponto/services/fechamento.py:119–121,413–434` · `app/ponto/calculador/alimentacao.py:93–102`
-
-5. **DIFF na sombra.** `bin/sombra.sh --cobre INI FIM` consulta o carimbo e retorna falha se a janela pedida estiver descoberta. `bin/simular_folha.sh par` tira as duas fotos sob a mesma trava, exige cobertura da competência em cada foto e então compara. Cobertura atual, DIFF da c30 e efeito em competência exportada ou guardada seguem [nao verificado]. `bin/sombra.sh:219–233,596–607` · `app/core/sombra_cobertura.py:32–49` · `bin/simular_folha.sh:67–87,91–101`
-
-A decisão pendente é se o RED7 deve lançar **1 h de indenização apesar da flag `False`**, ou se os **60 min** entram como pausa pré-assinalada e a rubrica fica em **0**. O valor do leitor está determinado nos dois casos. A conferência foi somente leitura. Resultado de execução dos testes e confirmação do hash pelo Git [nao verificado]. `app/ponto/juiz_batida.py:150–153` · `app/docs/LEIS.md:79–80` · `app/ponto/tests/test_ramo2b_turno_que_cruza.py:267–275,301–313`
-
-## 12/12 07:20 · sessao de5c0504dff6 · SELOS-LENTOS · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: corrigir a espera falsa de N-vagas e reconciliar a guarda enc_limpa com o inventario | onde: bin/tests/test_codex_n_vagas.sh:249
-
-A guarda `#V:enc_limpa` já existe no wrapper e falta na tabela atual. A checagem soma uma falha mesmo se os 87 mutantes morrerem. A cura de tempo com inventário idêntico deixa esse bloqueio de base. Os tempos informados no pedido e os tempos após as curas ficam [nao verificado]. `bin/codex_pergunta.sh:638` · `bin/tests/test_codex_n_vagas.sh:1149–1239,1275–1276` · `app/docs/RELATO.md:1476`
-
-### 1. Entrada de obra
-
-- **Já faz.** N-vagas prepara um Git uma vez e já roda só o caso designado por mutante. B3 também recorta por caso e guarda um rastro de controle por caso. Censo roda a família inteira por mutante e já tem seis filhos concorrentes *dentro* da prova de topo. Os despachos de mutantes são seriais. `SO_CASOS` já serve ao diagnóstico em N-vagas, Censo e no vizinho `test_codex_pergunta.sh`. `test_mao_unica.sh` tem o molde de controle e mutante por caso. Cache reutilizável entre selos [nao verificado]. `bin/tests/test_codex_n_vagas.sh:60–72,1138–1146,1242–1267` · `bin/tests/test_b3_solta_sozinho.sh:1852–1903` · `bin/tests/test_censo_antes_da_vaga.sh:1278–1283,1624–1670` · `bin/tests/test_codex_pergunta.sh:1314–1317` · `bin/tests/test_mao_unica.sh:225–240`
-- **Raio.** A volta intermediária roda a pasta da candidata mesmo quando o seletor recorta o Django. A inteira chamada por `volta_intermediaria.sh --motivo` também passa pela pasta antes de rodar. A inteira chamada diretamente por `suite.sh --motivo`, sem `--volta`, segue para a rota da suíte. Na bateria de host, `timeout --foreground -k 5 300` vale por arquivo e o primeiro vermelho encerra a bateria. A régua também percorre a pasta, em série e sem esse teto no laço. O pre-push chama três selos pelo nome, usa o carimbo da régua e tem arsenal próprio. `bin/volta_intermediaria.sh:37–50` · `bin/suite.sh:255–277,821–827,886–896` · `bin/vizinhos_da_volta.py:27–33` · `bin/suite_impacto.py:267–285` · `bin/suite_impacto_host.sh:5–23` · `bin/regua.sh:128–149` · `bin/pre-push.sh:13–19,37–38,65–73,142–145`
-
-### 2–3. Custo, cura na origem e prova de identidade
-
-**N-vagas — 57 casos, 87 mutantes.** Cada mutante restaura três arquivos, sobe um `python3 -I` para a troca e roda o caso indicado. As chamadas normalmente criam worktrees no Git já montado. M6 faz também `cp -a` para provar a troca de inode. O gargalo visível é a limpeza. `_roda` cria `cap_*` e guarda o retorno em `RC`, `_bg` grava `rc_bg`, e só `_prende` produz `rc_<obra>`. `_solta_todas` usa a captura como se fosse uma chamada presa e pode pagar `300 × sleep 0.1`, cerca de 30 s por captura sem produtor de `rc_<obra>`. Isso acontece também na limpeza após cada mutante. `bin/tests/test_codex_n_vagas.sh:60–72,217–253,276–288,743–769,843–851,1134–1149,1235–1271`
-
-- **Relógios.** Shims com `1800 × 0.1`, sondagens de `0.05` e `0.1`, saúde com `SONO_X=9` e `timeout 5` mutado para `20`, dois FIFOs com `sleep 20`, tetos `45` e `25` e asserção `<15`. Meta de `30` s por padrão, `1` e `2` em casos, e pares prazo/holder `2/8` e `8/2` com `flock -w 60`. Slot `3`, resposta `2`, sleeps de `1.5` e `1`, TERM `1` e coproc `0.5`. No wrapper, o padrão do construtor é `1929` s, as fatias de `flock` são de `1` s e `_KILL_S=30`. `bin/tests/test_codex_n_vagas.sh:102–171,276–280,383–390,462–477,502–510,663–697,753–827,868–880,1088,1124–1129,1190` · `bin/codex_pergunta.sh:158–161,721,919–987,1069–1074`
-- **Cura local.** Registrar cada lançamento de `_prende` e limpar pelas chamadas registradas. Vincular a espera ao lançamento evita que um `rc` antigo da mesma obra masque uma trava viva. Conferir os 57 corpos de caso e as 87 tuplas `(tag, de, para, caso, FALHA esperada)` com multiplicidade, além dos 87 executados, das solturas reais e de `teto_estourado` vazio. `bin/tests/test_codex_n_vagas.sh:233–253,276–288,303–1137,1149–1275`
-
-**Censo — 8 famílias na origem, 8 no controle, 168 mutantes.** São 111 `rc`, 21 `pretool`, 7 `topo`, 1 `papel`, 3 `import`, 6 `linha`, 10 `pertenca` e 9 `caminho`. O total de subcasos em unidade única fica [nao verificado]. Cada mutante copia `bin/` inteiro, sobe Python para aplicar a âncora, roda a família inteira e restaura `esteira_vigia.py` compartilhado. O maior multiplicador visível são as 111 repetições de `rc`. Uma passagem verde dessa família lança 201 `--censo`, 48 `--grava-confere` e 14 `git init`, além das consultas Git do pouso. A divisão do tempo por operação fica [nao verificado]. `bin/tests/test_censo_antes_da_vaga.sh:63–104,136–154,193–356,376–909,1630–1670,1672–1980` · `bin/disjuntor.py:3350–3367`
-
-- **Relógios.** `timeout 20` no pretool, injeções e caminho, `timeout 30` nos três `--linha`, `sleep 1` no wrapper falso e `sleep 0.3` em cada um dos quatro papéis. A trava do RELATO tenta `40 × time.sleep(0.05)` sob contenção, e o Git tem prazo `10` s por consulta. `bin/tests/test_censo_antes_da_vaga.sh:924–925,1049,1067,1078,1195–1204,1325,1362,1386,1529` · `app/core/esteira_vigia.py:850–863` · `bin/disjuntor.py:1388–1407`
-- **Cura com cobertura integral.** Distribuir as famílias completas e os mutantes em lotes no `TESTE_CPUSET`, padrão `4-7`, com base Git imutável para as montagens repetidas. Cada lote precisa de raiz, `.git`, recibos, saídas e `../app/core` privados. Dois mutantes escrevem nesse último caminho. Manter juntos os seis filhos que disputam o mesmo RELATO. Provar as 184 execuções por família e tupla `(ID, arquivo, âncora, troca, família)`, com a ordem interna, a mesma falha causal e os controles verdes. Manter o código que cita `confere.rc` no arquivo atual, que tem a exceção nominal da guarda de escritor único. Uma mudança simples suficiente para 300 s [nao verificado]. `bin/recursos.sh:41` · `bin/tests/test_censo_antes_da_vaga.sh:29–37,63–104,903–906,1265–1283,1630–1670,1745–1755`
-
-**B3 — 82 casos, 82 controles, 102 mutantes e 26 chamadas de autoprova.** Cada chamada do executor copia os Python de `bin/`, o wrapper, a fixture e `esteira_vigia.py`. A mutação e a comparação sobem um Python cada, além das portas instrumentadas. Cada `_arv` monta Git com 17 invocações, e há uma reinicialização SHA-256 específica. A repetição de Git, Python e instrumentação é a principal hipótese de custo. Sua participação no tempo fica [nao verificado]. `bin/tests/test_b3_solta_sozinho.sh:37–62,322–337,1351–1359,1636–1645,1755–1778,1852–1903,1905–2298`
-
-- **Relógios e cura local.** Estado sob contenção paga `20 × time.sleep(0.05)` e RELATO paga `40 × time.sleep(0.05)`. O Git tem prazo `10` s, e a autoprova injeta `exit 124`. O orçamento de pretool `30` é exercitado com `touch -d '-1 min'`. Preparar uma vez o esqueleto Git comum e copiá-lo com refs, índice e permissões privados. Preservar o Git real dos passos sob shim e a reinicialização SHA-256. Conferir os 82 casos e 82 controles e todas as 128 chamadas de mutantes e sondas por tupla completa, incluindo passo, regra, eventos esperados e veredito do comparador. `bin/tests/test_b3_solta_sozinho.sh:37–62,334,504,553,613–623,769,1852–1903,2137–2146,2245–2298` · `bin/disjuntor.py:379–386,1388–1407` · `app/core/esteira_vigia.py:850–863` · `bin/hook_stop_fila1.py:1053`
-
-### 4. Censo fechado
-
-- **Arquivos a tocar nas curas de tempo.** `bin/tests/test_codex_n_vagas.sh:233–288`, `bin/tests/test_censo_antes_da_vaga.sh:63–104,1630–1670` e `bin/tests/test_b3_solta_sozinho.sh:37–62`. **Os três são JUIZ-FECHADA, opus constrói.** Os três nomeiam `disjuntor.py` e também nomeiam o wrapper ou o hook. A regra lê o texto da candidata e da base. `bin/tests/test_codex_n_vagas.sh:26–29` · `bin/tests/test_censo_antes_da_vaga.sh:24–26` · `bin/tests/test_b3_solta_sozinho.sh:22–25` · `bin/codex_pergunta.sh:293–302,347–357` · `bin/disjuntor.py:4087–4099`
-- **Referências literais em código.** `bin/disjuntor.py:171,3343,3755–3756`, `bin/hook_stop_fila1.py:612` e `bin/tests/test_codex_pergunta.sh:155`. Os três também caem na JUIZ-FECHADA, os dois primeiros diretamente e o último por citar o wrapper. Autorreferências em `bin/tests/test_codex_n_vagas.sh:1275–1276` e `bin/tests/test_censo_antes_da_vaga.sh:905`. `bin/codex_pergunta.sh:297–302` · `bin/tests/test_codex_pergunta.sh:16`
-- **Referências literais em skills e documentos.** `.claude/skills/codex-e-agentes/SKILL.md:55`, `.claude/skills/fila-e-dossie/SKILL.md:34`, `app/docs/PROMPTS.md:3113,3185`, `app/docs/BACKLOG.md:810,1984,2424`, `app/docs/RELATO.md:745,1127,1271` e `app/docs/RELATO-ARQUIVO.md:44486,55943,58480`.
-
-## 12/12 07:19 · sessao c5ab92211118 · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: verde 0 | proximo: construtor_c30 e DIFF na sombra antes do opus | onde: app/ponto/motor_calculo_v2.py:3062
-
-# PAR-PELO-TURNO — confere do aval 21:10
-
-**Veredito: CONFERE o item (1) do BLOCO-CONFERIDO-1012-2110.** Os dois defeitos apontados no laudo existem e admitem a correção autorizada pelos Proibidos. `x_aval.txt:1` · `x_final_laudo_c29.md:4–5`
-
-A árvore recalculada em memória coincide com a do laudo, `91f03d3b87777d866b6c5baeb3f6e2579a32beb0`. `x_final_laudo_c29.md:2`
-
-## 1. Leitor do cadastro — CONFERE
-
-Existe `intervalo_cadastrado(tipo_escala, dia=None)`. Recebe o dia do turno e devolve `(minutos, fonte)`. O registro o identifica expressamente como **leitor único do cadastro**, excluído do rol de juízes. `app/ponto/juiz_batida.py:109–153` · `app/core/juizes.py:1214–1218`
-
-Já existe precedente de chamada com dia, `intervalo_cadastrado(tipo_escala, dia=celula.data)`. `app/ponto/juiz_batida.py:389`
-
-O motor dispõe de ambos os argumentos necessários:
-
-- `self.escala` recebe o tipo de escala. `app/ponto/motor_calculo_v2.py:899`
-- `calcular_mes` entrega `data_jornada` a `calcular_periodo`, e o próprio veto exige `dia_jornada is not None`. `app/ponto/motor_calculo_v2.py:2721–2725,3027,3063`
-
-**Cura possível:** consultar `intervalo_cadastrado(self.escala, dia=dia_jornada)` no veto e consumir a resposta, retirando a classificação local por `get_default()`, modo e comparação com o padrão. Preservar a precedência do perfil e as condições geométricas do veto. `app/ponto/motor_calculo_v2.py:969–976,3058–3083`
-
-Não precisa mudar a assinatura para receber o dia. Eventual aperfeiçoamento da leitura dos campos pertence à função existente. Criar outra autoridade para decidir se houve cadastro contrariaria o aval. `app/core/juizes.py:1214–1218` · `x_aval.txt:1`
-
-**Ressalva de implementação:** o leitor soma diretamente as pausas do dia quando há mais de uma. Com uma ou nenhuma, consulta os campos gerais. Além disso, duração positiva de 60 recebe a fonte `duracao declarada`, sem distinguir preenchimento deliberado de valor automático. Essa distinção histórica permanece [nao verificado]. O aval permite consumir a resposta existente sem inventar essa distinção. `app/ponto/juiz_batida.py:132–153` · `app/escala/models.py:110,298–308,790–794`
-
-## 2. Origem do piso — CONFERE pela comparação das cópias
-
-| Árvore | Evidência |
-|---|---|
-| main `0cf69a849` | Chama `_intra_minima(e, duracao)` diretamente quando `duracao > 360`, sem `piso_sem_lastro`. `0cf69a849/app/ponto/motor_calculo_v2.py:3072–3080` |
-| PAR c29 `dee0fb5ec` | Introduz `piso_sem_lastro`, a consulta ao default e o veto ao mínimo. `app/ponto/motor_calculo_v2.py:3058–3087` |
-
-O defeito está na diferença da PAR contra a base. Cabe a cura na própria PAR pela regra de origem. `x_confere_c30_x_leis.txt:4` · `x_aval.txt:1`
-
-**Confirmação por `git show`: [nao verificado].** As tentativas nas duas cópias retornaram `fatal: not a git repository`. A comparação direta confirma a diferença entre as árvores. O primeiro commit exato que introduziu o veto permanece [nao verificado]. [nao verificado]
-
-## 3. PeriodoCalculo.c9 — CONFERE
-
-O censo estático encontrou **dois escritores efetivos**.
-
-| Escritor | Evidência |
-|---|---|
-| `MotorBase.calcular_mes` | Obtém o sinal pelo índice, passa-o ao cálculo e grava `periodo.c9 = c9`. `app/ponto/motor_calculo_v2.py:2633–2636,2721–2725` |
-| `publicar_c9_nos_periodos` | Reconstrói o índice e grava `periodo.c9 = sinal` nos períodos normais e de folga trabalhada. `app/ponto/turnos.py:250–257` · `app/ponto/services/fechamento.py:419–422` |
-
-Outras ocorrências relevantes:
-
-- `PeriodoCalculo.c9` declara `None` com `init=False`. É a inicialização do campo. `app/ponto/motor_calculo_v2.py:207–212`
-- `_mk` produz `Turno.c9`, fonte original do sinal. `app/ponto/turnos.py:352,367–380`
-- O cálculo auxiliar do dia aberto passa `c9=` como argumento, sem atribuir o campo. `app/ponto/motor_calculo_v2.py:2820–2826`
-- O auxiliar dos testes repete a chamada ao publicador. `app/ponto/tests/test_motor_he_c9.py:39–47`
-
-**Escolha recomendada para justificar no commit: manter o motor como escritor único de `PeriodoCalculo.c9`.** [nao verificado]
-
-O motor já possui o sinal quando cria o período, antes de separá-lo entre `periodos` e `periodos_ft`. `app/ponto/motor_calculo_v2.py:2721–2725,2758–2760`
-
-A evidência decisiva é o Comercial. Ele chama `super().calcular_mes()` e já lê `ler_c9(p)` para recalcular a HE diária, antes de retornar ao fechamento. Deixar exclusivamente a publicação posterior chegaria tarde para esse consumidor. `app/ponto/motor_calculo_v2.py:3630,3663–3672` · `app/ponto/services/fechamento.py:413–422`
-
-Para tornar o outro lado leitor, retirar a republicação no fechamento e aposentar a atribuição duplicada do publicador. O fechamento compõe os períodos recebidos, e os consumidores já dispõem de `ler_c9(periodo)`. `app/ponto/services/fechamento.py:423–434` · `app/ponto/turnos.py:214–221` · `app/ponto/calculador/alimentacao.py:100–102,416`
-
-A solução conserva o juiz do turno como fonte, sem constante nova ou default adicional. `app/docs/PROMPTS.md:3658` · `x_confere_c30_x_leis.txt:2` · `app/ponto/turnos.py:214–247`
-
-## 4. DIFF na sombra — CONFERE
-
-Existe `bin/sombra.sh --cobre INI FIM`. A função consulta o carimbo e retorna código zero quando há cobertura. `bin/sombra.sh:9–10,219–233,596`
-
-O fluxo `bin/simular_folha.sh par` exige cobertura da competência, produz as duas fotos e executa a comparação. `bin/simular_folha.sh:68–76,91–101`
-
-O laudo registra somente o DIFF antigo de c2/c3. Cobertura atual, DIFF de c29/c30 e integridade da competência guardada ou exportada permanecem [nao verificado]. `x_final_laudo_c29.md:3`
-
-## 5. Contradição com o aval
-
-Nenhuma contradição impeditiva encontrada no item (1) vigente. A leitura do default e os dois escritores são precisamente os defeitos cuja correção foi autorizada. A conferência anterior examinava o aval substituído. `x_aval.txt:1` · `x_confere_c30_x_leis.txt:6` · `x_final_laudo_c29.md:4–5`
-
-### Arquivos previstos para o construtor
-
-| Arquivo | Intervenção prevista |
-|---|---|
-| `app/ponto/motor_calculo_v2.py:3058–3083` | Corrigir a leitura diária do cadastro e retirar o predicado sobre o default. |
-| `app/ponto/motor_calculo_v2.py:2721–2725` | Preservar o escritor único escolhido. |
-| `app/ponto/turnos.py:250–257` | Aposentar a escrita duplicada. |
-| `app/ponto/services/fechamento.py:419–422` | Retirar a republicação posterior. |
-| `app/ponto/tests/test_motor_he_c9.py:39–47,141–150,360–379` | Retirar a republicação do auxiliar e comprovar o sinal diretamente no resultado do motor, inclusive em folga trabalhada. |
-| `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:181–207` | Reforçar a cobertura estrutural do leitor único no veto. |
-| `app/ponto/juiz_batida.py:109–153` | Condicional, somente se necessário aperfeiçoar a leitura diária existente. |
-
-Preservar os resultados exigidos pelo B-I28, inclusive os 60 minutos de intra indenizada, o relato único de quatro minutos e a HE zerada. `app/ponto/tests/test_o280_bateria_da_lei.py:5149–5166`
-
-**VEREDITO FINAL: CONFERE — item (1).** Segue para construtor_c30, com escolha do motor justificada no commit e DIFF na sombra antes do opus. Sem juiz novo, constante nova, default fora do juiz ou intervenção na GUARDA_COMPETENCIA. `x_aval.txt:1` [nao verificado]
-
-## 12/12 07:18 · sessao b7d341021f33 · - · - · origem=Ronald (tmux)
-
-- **Censo.** Oito famílias rodadas na origem, as mesmas oito no controle e 168 mutantes. A distribuição é 111 `rc`, 21 `pretool`, sete `topo`, um `papel`, três `import`, seis `linha`, dez `pertenca` e nove `caminho`. Os alvos são 160 em `disjuntor.py`, seis em `hook_stop_fila1.py` e dois em `esteira_vigia.py`. `bin/tests/test_censo_antes_da_vaga.sh:1630-1649,1653-1672,1745-1755,1980`
-- **Subcasos e custo.** Uma execução verde da família `rc` lança 201 avaliações `--censo`, 48 escritas `--grava-confere` e 14 `git init`, além de consultas Git reais do pouso. Cada mutante copia `bin/` inteiro, roda Python para exigir uma única ocorrência da âncora, executa a família inteira e restaura o escritor compartilhado. A amplificação do `rc` é o custo dominante inferido, sem perfil medido. `bin/tests/test_censo_antes_da_vaga.sh:63-104,136-154,193-356,376-909,1653-1670`; `bin/disjuntor.py:3350-3367`
-- **Outras unidades.** `pretool` tem 41 chamadas, `topo` tem 13 chamadas `pretool` e dois handoffs, `papel` tem quatro wrappers vivos e uma prova de gramática, `import` tem seis chamadas, `linha` tem três, `pertenca` tem 11 CLI e cinco `pretool` além de duas sondas compostas, `caminho` exige 19 `ok`. `bin/tests/test_censo_antes_da_vaga.sh:982-1162,1196-1208,1217-1283,1302-1318,1323-1390,1406-1522,1546-1620`
-- **Prazos.** `timeout 20` em `pretool`, injeções e caminho, `timeout 30` em três `--linha`, `sleep 1` no falso wrapper vivo e `sleep 0.3` nos quatro papéis. `topo` dispara seis negativas simultâneas com `wait`. O escritor tenta a trava 40 vezes com `time.sleep(0.05)` só em contenção. O Git do pouso usa o prazo de 10 s por consulta. Os valores 300 e 600 do juiz do censo são janelas de timestamps. `bin/tests/test_censo_antes_da_vaga.sh:924-925,1049,1067,1078,1195-1204,1278-1283,1325,1362,1386,1529`; `app/core/esteira_vigia.py:850-863`; `bin/disjuntor.py:1388-1407,3315,3547,4488,4572`
-- **Cura e isolamento.** `SO_CASOS` já recorta famílias para diagnóstico, sem mutantes e com saída 3. O estado-base já é montado uma vez, vive na raiz mutável e é recomposto pelos casos Git e de recibo. Para preservar a matriz integral, ponha famílias completas e tuplas de mutantes em lotes isolados na mesma origem, com `A`, `.git`, recibos, contador, `mut.out` e layout `../app/core` privados. Preserve o grupo de seis filhos usando o mesmo RELATO na prova concorrente. Uma base Git imutável pode economizar preparação para variantes repetidas. Recortar por caso-alvo muda a matriz de execução por mutante e requer preservar a prova, seus pré-requisitos e todos os controles. Compare os IDs dos casos e a tupla completa `(ID, alvo, âncora, substituição, família)`, mais a falha causal de cada mutante e os controles verdes. O tripwire só exclui este nome e `bin/disjuntor.py`, portanto mantenha os literais `confere.rc` no selo atual. Tempo abaixo de 300 s [nao verificado]. `bin/tests/test_censo_antes_da_vaga.sh:29-37,63-104,116-154,672-733,903-906,1278-1283,1624-1670,1745-1755`; `bin/hook_stop_fila1.py:867-904`
-
-_12576 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12580 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
