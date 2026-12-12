@@ -1,7 +1,92 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 16:40** · publicado em **12/12/2026 16:44** (UTC-3)
+> Ultima resposta processada: **12/12/2026 16:54** · publicado em **12/12/2026 16:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 16:54 · sessao a64be17544da · LIMPEZA-3-DISCO-1212-1318 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir o RED e rodar a suíte, depois opus verificar | onde: bin/tests/test_retencao_copias.sh:291
+
+### r.md
+
+- A montagem veta quando a origem está na cópia ou abaixo dela, ou quando o alvo no host está dentro da cópia. A resolução da origem usa o dispositivo da cópia e só exige prova canônica para caminhos que a alcançam. `bin/retencao_disco.py:625`, `bin/retencao_disco.py:729`
+- `PermissionError` em `cwd`, `fd` ou `maps` deixa a inspeção prosseguir com `mountinfo`, `cmdline` e o que mais estiver legível. Outros erros de leitura continuam conservando a cópia. O comentário registra o ponto cego para uso por outro usuário e a proteção pela cópia limpa e pelo HEAD salvo em `refs/rescaldo`. `bin/retencao_disco.py:641`, `bin/retencao_disco.py:679`, `bin/retencao_disco.py:725`
+- Os cinco bloqueios deram RED na c5 nos casos `nsfs`, `perm-cwd`, `privado`, `origem-alheia` e `ancestral`. Na c6 passaram 23 casos no seco, incluindo os vetos por montagem da cópia ou subpasta, `cwd`, `fd` por outro nome, `argv` com `cwd` ilegível e alvo de montagem dentro da cópia. Suíte com apply e seco da c6 no host [nao verificado]. `bin/tests/test_retencao_copias.sh:205`, `bin/tests/test_retencao_copias.sh:474`
+- Sai o mutante da c5 que retirava o veto global por origem de dispositivo desconhecido, antes coberto por `origem` com `9:9`. O D2 agora verifica que esse dispositivo fica fora da inspeção da cópia. O inventário nominal dos demais mutantes da c5 está [nao verificado]. `c5:bin/tests/test_retencao_copias.sh:245`, `bin/retencao_disco.py:737`
+- O produtor passou de **1.215 para 1.233 linhas**. O selo passou de **440 para 489 linhas**. `bin/retencao_disco.py:1233`, `bin/tests/test_retencao_copias.sh:489`
+
+### Mutantes
+
+Os quatro diffs foram conferidos com `git apply --check --recount` na raiz da cópia. Cada mutante falhou na asserção indicada. `bin/tests/test_retencao_copias.sh:291`
+
+**D1** recoloca o veto por ancestral. Cai o `SAIRIA` de `ancestral`. `bin/tests/test_retencao_copias.sh:291`
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -630,7 +630,7 @@
+         if not _wt_sub(raiz, base):
+             continue
+         origem = os.path.normpath(os.path.join(alvo, raiz[len(base):].lstrip('/')))
+-        if not _wt_sub(origem, p):
++        if not (_wt_sub(origem, p) or _wt_sub(p, origem)):
+             continue
+         if (not os.path.exists(origem) or os.path.realpath(origem) != origem
+                 or any(hd != dev and _wt_sub(origem, m) and _wt_sub(m, alvo) for hd, _, m in host)):
+```
+
+**D2** retira o filtro de dispositivo. Cai o `SAIRIA` de `privado` e de `nsfs` quando a montagem aparece só na tabela do processo. `bin/tests/test_retencao_copias.sh:268`, `bin/tests/test_retencao_copias.sh:291`
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -734,7 +734,7 @@
+     dispositivo = f'{os.major(ino.st_dev)}:{os.minor(ino.st_dev)}'
+     for (dev, raiz), motivo in origens.items():
+         _wt_prazo(restante)
+-        if dev == dispositivo and _wt_origem(caminho, dev, raiz, host):
++        if _wt_origem(caminho, dev, raiz, host):
+             raise WtConserva(f'uso vivo por {motivo}')
+     motivo = inodes.get((ino.st_dev, ino.st_ino)) or next(
+         (m for cam, m in usos.items() if _wt_sub(cam, caminho)), None)
+```
+
+**D3** antecipa a prova canônica ao filtro de caminho. Cai o `SAIRIA` de `origem-alheia` e o da vizinha em `origem-incerta`. `bin/tests/test_retencao_copias.sh:291`, `bin/tests/test_retencao_copias.sh:292`
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -630,11 +630,11 @@
+         if not _wt_sub(raiz, base):
+             continue
+         origem = os.path.normpath(os.path.join(alvo, raiz[len(base):].lstrip('/')))
+-        if not _wt_sub(origem, p):
+-            continue
+         if (not os.path.exists(origem) or os.path.realpath(origem) != origem
+                 or any(hd != dev and _wt_sub(origem, m) and _wt_sub(m, alvo) for hd, _, m in host)):
+             raise WtConserva(f'montagem sem caminho canonico no host: {origem}')
++        if not _wt_sub(origem, p):
++            continue
+         return origem
+ 
+ 
+```
+
+**D4** volta a propagar `PermissionError`. Cai o `SAIRIA` de `perm-cwd`, `perm-fd` e `perm-maps`. Em `perm-argv`, cai o `FICA` pelo motivo `argv do pid`. `bin/tests/test_retencao_copias.sh:275`, `bin/tests/test_retencao_copias.sh:291`
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -642,7 +642,7 @@
+     try:
+         return leitor(*args)
+     except PermissionError:
+-        return None  # cwd, fd e maps podem estar vedados; a foto ainda usa mountinfo e cmdline.
++        raise
+ 
+ 
+ def _wt_uso(restante, travas):
+```
 
 ## 12/12 16:40 · sessao e9c285c01f58 · LIMPEZA-3-DISCO-1212-1318 · construtor · origem=Code
 
@@ -1954,21 +2039,4 @@ RESUMO: bloqueia 2 | proximo: B REDUZIR ESCOPO, corrigir a forma do HPD e valida
 
 A conclusão é de leitura estática. A associação integral da cópia ao hash, a execução dos REDs e da suíte da c30, e a implantação em produção estão [nao verificado]. `x_verif_c30.md:3` [nao verificado]
 
-## 12/12 16:06 · sessao ce915eebcf40 · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
-
-Entregue em [app/r.md](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-160022/app/r.md:1). `check` e `install` leem o crontab uma vez após o render. Falha de leitura retorna 1 com o motivo, antes do diff, do backup e da instalação. `no crontab for` vale como leitura vazia. O backup copia a leitura integral, e `crontab -` recusado retorna 1 sem anunciar instalação. [bin/crons.sh:22](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-160022/bin/crons.sh:22) [bin/crons.sh:38](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-160022/bin/crons.sh:38)
-
-O selo saiu **1 na base** e **0 com a cura**, usando crontab e Docker falsos. Os seis mutantes devolveram 1 pelos casos indicados. [RED observado](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-160022/app/r.md:10)
-
-| Mutante | Caso que o derrubou |
-| --- | --- |
-| Ignora a falha de leitura | `check_leitura_falha` e `install_leitura_falha`. [01](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-160022/app/mutantes_25/01-ignora-falha-de-leitura.patch:8) |
-| Rejeita a ausência de crontab | `check_sem_crontab` e `install_sem_crontab`. [02](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-160022/app/mutantes_25/02-rejeita-host-sem-crontab.patch:8) |
-| Retorna 0 após falha na instalação | `install_escrita_falha`. [03](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-160022/app/mutantes_25/03-aceita-falha-de-instalacao.patch:8) |
-| Relê o host para gravar o backup | `install_leitura_unica`. [04](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-160022/app/mutantes_25/04-rele-host-no-backup.patch:8) |
-| Remove comentários do backup | `install_backup_inteiro`. [05](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-160022/app/mutantes_25/05-remove-comentarios-do-backup.patch:8) |
-| Preserva quebras no diagnóstico e expõe linhas que o placar contaria como diff | `check_leitura_falha` e `install_leitura_falha`. [06](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-160022/app/mutantes_25/06-imprime-diagnostico-em-varias-linhas.patch:8) |
-
-Certificação do Code e verificação do Opus pendentes. [app/r.md:32](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-160022/app/r.md:32)
-
-_2463 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2464 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
