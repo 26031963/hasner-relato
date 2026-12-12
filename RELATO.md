@@ -1,4 +1,6 @@
 
+PAREI: censo-SELOS-LENTOS | espera Codex
+
 PAREI: censo-ATOMICIDADE-PORTA-NO-MAIN | espera Codex -- RESPONDIDA por colheita 02:01 (c1a e c1b rc=0, comboio em volta intermediaria)
 
 PAREI: censo-PREVISTO-ZERADO-SEM-GUARDA | espera Codex -- RESPONDIDA por brief.md 23:02 (disjuntor --censo rc=0, CENSO fechado; construtor_c2 relancado)
@@ -2495,6 +2497,9 @@ DESPACHO ATOMICIDADE-PORTA-NO-MAIN: censo/cura sitio a sitio -> Codex (leitura_a
 - 03:59 colhido ATOMICIDADE-PORTA-NO-MAIN medida_b3_solta_v5/r.rc (03:58 rc=0): test_b3_solta_sozinho.sh VERDE sem teto em 302 s (load 2.59) na wt4 47b0257ab -- prova que o vermelho do comboio5 foi so o teto de 300 s; selo entra na lei TETO-DE-SELO-DE-HOST como 3o nome
 - 07:14 DESPACHO TETO-HOST-1212-0715: entrada e censo da SELOS-LENTOS -> Codex leitura (logs/SELOS-LENTOS/censo) | resto da volta do comboio -> host/pista (volta_comboio5_resto)
 - 07:14 DECISAO TECNICA (PARADA 5, contestavel): bin/suite_impacto_host.sh para no 1o vermelho, entao a volta_comboio5 NAO rodou os selos depois do b3_solta nem a suite. Sem tocar o script: os 3 sob timeout 300 com rc e contagem de FALHA; os demais 134 pelo script intacto numa copia podada so dos 3 (wt-volta-sem3-0715, mesmo sha 47b0257ab); depois a suite na arvore inteira (wt-comboio4-0326). Falha real em qualquer passo barra
+- 07:21 colhido SELOS-LENTOS censo/r.rc (07:20 rc=0): os 3 sao JUIZ-FECHADA (opus). n_vagas paga ate 30 s por limpeza em espera por rc_<obra> que _roda nao grava (bin/tests/test_codex_n_vagas.sh:233-288); b3 remonta Git por arvore; censo_antes repete familias em serie, 168 mutantes, sem cura simples provada para 300 s
+- 07:21 ACHADO: a prova integral do n_vagas em 47b0257ab daria vermelho por leitura (guarda #V:enc_limpa em bin/codex_pergunta.sh:638 sem mutante no selo; nao rodado ate o fim). Cura ja escrita em c39b68025, base da SELOS-LENTOS; sem ela nenhum pouso do comboio passa na prova integral
+- 07:21 DESPACHO SELOS-LENTOS: 3 selos da lista fechada -> opus construtor (/home/ronald/wt-opus-selos-lentos-0725) | verificacao -> Codex
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7793,6 +7798,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 07:21:19 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:40dc83f92a (38 car., na trilha privada)
+
+**12/12 07:21:16 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:40dc83f92a (38 car., na trilha privada)
+
+**12/12 07:21:09 disjuntor (NEGOU CENSO)** -- agente principal -- Agent general-purpose -- alvo sha1:dad4f3f404 (45 car., na trilha privada)
 
 **12/12 03:40 vigia da esteira** -- esteira em espera de janela: 0 fatias prontas, reabre 04:45.
 
