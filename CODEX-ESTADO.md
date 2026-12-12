@@ -1,7 +1,117 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 03:06** · publicado em **12/12/2026 03:06** (UTC-3)
+> Ultima resposta processada: **12/12/2026 03:10** · publicado em **12/12/2026 03:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 03:10 · sessao 8510a63333cd · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: achado 2 | proximo: esclarecer autoria e fonte do pago no rito genérico | onde: x_avais.txt:5
+
+## Conferência da classe AVAL
+
+1. **`--motivo-exportada`: a regra do aval está alinhada à ajuda.** O aval exige o argumento e diz que vazio recusa; o relatório anterior registra que a ajuda diz o mesmo. Isso não contradiz a regra escrita. A implementação descrita no relatório — que aceita argumento vazio — fica como **TRABALHO DO CONSTRUTOR**, não como divergência do aval. `x_avais.txt:5` · `x_confere_0105_r.md:9–10`
+
+2. **Regra (d) e porta do export: sem contradição literal, com escopo delimitado.** O aval diz que a porta de export não muda no comboio e proíbe que o comboio faça um colaborador sumir por exceção ou `continue`. Isso responde à preocupação anterior sobre alterar a porta; o aval não afirma que o retentor já preserva todo colaborador nem delimita todos os dias sem julgamento. A conferência anterior aponta esses comportamentos na cópia; ficam como **TRABALHO DO CONSTRUTOR** dentro da porta existente. `x_avais.txt:2` · `x_confere_0105_r.md:9–10`
+
+3. **Autoria no caminho manual: ambíguo para o construtor.** O aval manda usar o caminho genérico com motivo obrigatório, mas não diz como cumprir a trilha de autoria humana que a L-007 exige para ação crítica. A conferência anterior descreve a via como assinada pelo usuário de sistema; o aval não esclarece se isso basta. **Divergência da classe AVAL.** `x_avais.txt:5` · `x_confere_0105_r.md:10` · `x_leis_vivo.md:65`
+
+4. **“Lista ao DP no ato”: fonte do pago não definida.** O aval manda listar ao DP no ato, mas não determina se “pago” vem do TXT entregue ou do gravado anterior. A L-113 x DINHEIRO 2 exige aviso com dois números para exportadas que mudarem; não resolve, por si só, qual valor representa o pago na via genérica descrita. **Divergência da classe AVAL.** `x_avais.txt:5` · `x_leis_vivo.md:156` · `x_confere_0105_r.md:10`
+
+5. **Brief c27 versus cópia: trabalho do construtor.** O próprio aval limita o escopo declarado à classe AVAL. A divergência descrita entre brief e código não é contradição do texto do aval; as diferenças de implementação ficam como **TRABALHO DO CONSTRUTOR**. `x_avais.txt:5` · `x_confere_0105_r.md:10`
+
+## Divergências da conferência anterior
+
+- **1 — RESOLVIDO:** «obra so para competencia NAO exportada» delimita a construção; o aval mantém a via genérica para exportada fora da guarda. `x_avais.txt:5` · `x_confere_0105_r.md:12`
+- **2 — RESOLVIDO:** «a porta do export [...] NAO muda no comboio» responde que o comboio não altera essa porta. `x_avais.txt:2` · `x_confere_0105_r.md:12`
+- **3 — RESOLVIDO:** «sem TXT de reposicao, lista ao DP no ato» define o rito que estava em aberto. `x_avais.txt:5` · `x_confere_0105_r.md:12`
+- **4 — SEGUE ABERTO:** o argumento é obrigatório segundo o aval, mas a trilha de autoria humana não foi especificada; ver itens 1 e 3 acima. `x_avais.txt:5` · `x_confere_0105_r.md:12`
+- **5 — RESOLVIDO quanto à vez:** «c27 tem vez» dá prioridade à c27, apesar da linha antiga do BACKLOG. A fonte do valor “pago” permanece ambígua, como no item 4 acima. `x_avais.txt:5` · `x_backlog_linha.txt:1` · `x_confere_0105_r.md:12–13`
+
+## Itens comuns e lei citada
+
+- **L-031 complemento** existe no índice vivo e define devido cadastrado, suprimido como devido menos batido e sem tolerância, como o aval descreve. `x_leis_vivo.md:79` · `x_avais.txt:2`
+- **L-031 para intervalo não batido** e **L-032** existem; o aval atribui à L-031 a flag adiada e à L-032 o desconto cadastrado. A cópia/código que implementa isso fica como **TRABALHO DO CONSTRUTOR**; o dado não demonstra divergência do texto do aval. `x_leis_vivo.md:79–80` · `x_avais.txt:2`
+- **L-020, L-085 e L-115** existem e, nas descrições do índice, cobrem respectivamente DNA/reescrita formal, dia de início da jornada e saída posicional após pausa. O aval não atribui a elas uma regra incompatível com esses textos. `x_leis_vivo.md:71, 101, 133` · `x_avais.txt:2–4`
+- **L-093** existe e trata do teto aritmético de pontualidade. O aval diz que essa lei vence o dossiê no caso citado; o texto fornecido não permite conferir o caso concreto do dossiê contra o código. `[nao verificado]` · `x_leis_vivo.md:111` · `x_avais.txt:4`
+- **L-097** e **L-114** existem; **L-105** existe e trata do pouso separado de instrumento. Os itens do aval sobre prontidão e pouso são compatíveis com os trechos citados no índice. `x_leis_vivo.md:115, 132, 135` · `x_avais.txt:4, 6` [nao verificado]
+- **O316** e os quatro invariantes do 2130 não podem ser conferidos no índice vivo fornecido; a remissão do aval não demonstra o conteúdo integral nem os invariantes individualmente. `[nao verificado]` · `x_avais.txt:1–4` · `x_confere_0105_r.md:11`
+
+## Trabalho do construtor
+
+- A aceitação efetiva de `--motivo-exportada` pelo comando e a autoria gravada na via manual. `app/ponto/management/commands/recalcular_fechamento.py:127–146` · `x_confere_0105_r.md:9–10`
+- O retentor, a classificação e o recorte dos dias na geração do TXT. `app/folha/export.py:819–833,1084–1089,1322–1338,1385–1435` · `x_confere_0105_r.md:9–10`
+- A fonte efetiva de “pago” na Pauta DP da via genérica. `app/ponto/services/fechamento.py:613–624,1159–1172,1521–1526` · `x_confere_0105_r.md:10`
+- Os itens de código, bateria, DIFF em sombra e efeitos de produção que o dado não comprova. `[nao verificado]` · `x_avais.txt:6–7` · `x_logs_FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO_DOSSIE_dossie_c1.md:1`
+
+## 12/12 03:09 · sessao e65ab7f2b255 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: devolver ao chat a divergencia do aval antes da c27 | onde: x_avais.txt:6
+
+## DIVERGÊNCIA — classe AVAL
+
+**1. `--motivo-exportada`: o aval atribui à ajuda e ao caminho genérico uma recusa que o código não implementa.** O aval diz que o motivo é obrigatório, que vazio causa recusa e que isso consta da ajuda (`x_avais.txt:6`). A ajuda diz que, **sem a opção**, a competência exportada recusa; o comando aceita vazio como padrão, remove espaços e chama o escritor sem o argumento quando o motivo está vazio ([recalcular_fechamento.py:87](/home/ronald/codex_ws/effbd15e44a89011d33a5620407b7ad195525e00/app/ponto/management/commands/recalcular_fechamento.py:87), [recalcular_fechamento.py:127](/home/ronald/codex_ws/effbd15e44a89011d33a5620407b7ad195525e00/app/ponto/management/commands/recalcular_fechamento.py:127)). Na via genérica, o escritor registra inclusive a expressão “sem motivo declarado”; a recusa por motivo vazio nessa via **não confere** ([fechamento.py:728](/home/ronald/codex_ws/effbd15e44a89011d33a5620407b7ad195525e00/app/ponto/services/fechamento.py:728)).
+
+## Conferência dos itens comuns e da FOLHA
+
+- **Hierarquia e alcance: conferem.** A L-113 vence fora da guarda e manda aviso ao DP com os dois números; o aval preserva a construção para competência não exportada e encaminha a exportada fora da guarda pela via genérica (`x_avais.txt:1,6`, `x_leis_vivo.md:158`, `x_logs_FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO_DOSSIE_dossie_c1.md:45,54`). O corte ESPELHO-ONLINE sustenta lista ao DP no ato, sem TXT de reposição ([CORTES.md:663](/home/ronald/codex_ws/effbd15e44a89011d33a5620407b7ad195525e00/app/docs/CORTES.md:663)).
+- **Regra (d): confere quanto às portas nomeadas.** O aval mantém a porta do export e proíbe o comboio de fazer colaborador sumir por exceção ou `continue` (`x_avais.txt:3`). Existem `classificar_export` e `montar_linhas_export`; “montar_linhas” no aval é abreviação, não o nome literal da função ([export.py:795](/home/ronald/codex_ws/effbd15e44a89011d33a5620407b7ad195525e00/app/folha/export.py:795), [export.py:869](/home/ronald/codex_ws/effbd15e44a89011d33a5620407b7ad195525e00/app/folha/export.py:869)). A exigência de o comboio não causar o sumiço é trabalho de construção, não prova de comportamento atual (`x_avais.txt:3`).
+- **Referências comuns de intervalo:** L-031 complemento, L-032 e L-031 SDF existem e dizem, respectivamente, devido cadastrado e suprimido sem tolerância, desconto do intervalo cadastrado e tratamento SDF por cadastro (`x_leis_vivo.md:80–82`). `intervalo_cadastrado` existe ([juiz_batida.py:136](/home/ronald/codex_ws/effbd15e44a89011d33a5620407b7ad195525e00/app/ponto/juiz_batida.py:136)). A lista por nome foi autorizada para **homologação**; a lei exige cadastro com leitor para a regra entrar (`x_avais.txt:3`, `x_leis_vivo.md:81`). O316 registra que par de zero ou um minuto não é par; o exemplo de dois minutos do aval é compatível com esse limite ([PROMPTS.md:1259](/home/ronald/codex_ws/effbd15e44a89011d33a5620407b7ad195525e00/app/docs/PROMPTS.md:1259), `x_avais.txt:3`). O restante do corte do miolo e o alcance completo da lista de pausas **[nao verificado]**.
+- **Quatro invariantes do 2130: conferência individual [nao verificado].** O aval os menciona, mas o texto integral do 2130 não está entre os dados fornecidos (`x_avais.txt:1`, `x_confere_0105_r.md:24`). Não há base para contá-los como divergência nem para certificá-los.
+- **“Pronto em cada uma”: confere como sequência prescrita pelo aval**: bateria, verificador, DIFF em sombra por empresa e opus final (`x_avais.txt:8`). A L-114 distingue certificado e impacto, e a L-105 determina pouso próprio para instrumento (`x_leis_vivo.md:154,131`). A execução dessas etapas **[nao verificado]**. [nao verificado]
+
+## Os cinco achados de `x_confere_0105_r.md`
+
+| Nº | Situação nesta conferência |
+|---|---|
+| **1 — ajuda do motivo** | **SEGUE ABERTO** como a divergência 1 acima: o novo aval explicita “vazio = recusa, como diz a ajuda”, mas o comando não faz essa recusa (`x_avais.txt:6`, [recalcular_fechamento.py:87](/home/ronald/codex_ws/effbd15e44a89011d33a5620407b7ad195525e00/app/ponto/management/commands/recalcular_fechamento.py:87)). |
+| **2 — regra (d), TXT e recorte** | **RESOLVIDO pelo texto substitutivo**: “a porta do export … NAO muda” e o comboio não pode criar colaborador sumido por exceção ou `continue`; desaparece a formulação anterior de que a porta barra com lista (`x_avais.txt:3`, `x_confere_0105_r.md:7`). |
+| **3 — brief versus cópia** | **TRABALHO DO CONSTRUTOR**, fora da contagem: o aval manda refazer o brief a partir da cópia e dá vez à c27; isso não demonstra que a base descrita já esteja implementada (`x_avais.txt:6`, `x_confere_0105_r.md:9`). |
+| **4 — autoria na via manual** | **TRABALHO DO CONSTRUTOR**, fora da contagem: o aval não dispensa a trilha exigida por L-007 e L-113; na cópia, a publicação chamada pela via examinada passa `autor=None` (`x_leis_vivo.md:65,157`, [fechamento.py:613](/home/ronald/codex_ws/effbd15e44a89011d33a5620407b7ad195525e00/app/ponto/services/fechamento.py:613)). Autoria humana em trilha externa **[nao verificado]**. |
+| **5 — fonte do “pago”** | **TRABALHO DO CONSTRUTOR**, fora da contagem: o brief atribui o pago ao TXT vigente, enquanto a via examinada monta o aviso a partir dos valores anterior e posterior do gravado (`x_brief_c27.md:8`, [passivo_validado.py:193](/home/ronald/codex_ws/effbd15e44a89011d33a5620407b7ad195525e00/app/chamados/services/passivo_validado.py:193)). Equivalência com TXT entregue ou pagamento efetivo **[nao verificado]**. |
+
+A cópia não contém metadados Git acessíveis para confirmar seu HEAD: identidade com o hash informado **[nao verificado]**. Dados de banco, logs de produção, DIFF e efeitos em produção **[nao verificado]**.
+
+## 12/12 03:08 · sessao 67a2cfbcd7e1 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: achado 3 | proximo: devolver os tres pontos do aval ao chat antes da c27 | onde: x_avais.txt:3,6
+
+## Divergências do aval
+
+1. **Regra (d), referência à porta do TXT.** O aval nomeia `classificar_export/montar_linhas`. `classificar_export` existe. `montar_linhas` também existe, em `folha/retrato_folha.py`, e monta o retrato da folha. A geração do TXT chama `montar_linhas_export`. A referência deixa duas funções distintas sob a mesma instrução de preservar a porta. `x_avais.txt:3` · `app/docs/CORTES.md:531` · `app/folha/export.py:795–803,869` · `app/folha/retrato_folha.py:1175–1182` · `app/folha/views.py:231–237`
+
+2. **Regra (d), 60 minutos sem o devido do caso.** O316 item 4 sustenta o limite de 60 segundos, e o juiz confirma que 2 minutos ficam abaixo do piso de 15 minutos de gozo. O resultado de 60 minutos indenizados pressupõe 60 minutos devidos. O caso informa só `S01:00/E01:02`, e a L-031 complemento admite 30 ou 60 minutos conforme o cadastro. Falta a premissa que fecha o resultado da bateria. `x_avais.txt:3` · `x_leis_vivo.md:80` · `app/docs/BACKLOG.md:1787` · `app/ponto/turnos.py:104–110,478–482,520–529`
+
+3. **Folha, alcance de “sem TXT de reposição”.** O ESPELHO-ONLINE manda lista ao DP no ato, sem TXT de reposição, e a regra de dinheiro estende esse rito à exportada fora da guarda. O LEIS.md vivo, que o próprio aval põe acima do corte, conserva na L-113 “Se o export ficou diferente, refaz” e, na cláusula citada pelo aval, “o TXT novo substitui e o anterior fica guardado”. A ordem deixa em aberto se a dispensa vale só para o recálculo ou também quando o export fica diferente. `x_avais.txt:1,6` · `x_leis_vivo.md:157–158` · `app/docs/CORTES.md:663` · `.claude/skills/dinheiro-e-exportacao/SKILL.md:25–33`
+
+## Demais itens conferidos
+
+- **Hierarquia, alcance e vez.** A linha 158 do vivo diz “A L-113 VENCE FORA DA GUARDA” e consta na linha 156 da cópia. O cadastro contém só 09/2026, e a guarda depende de TXT vigente por empresa. A construção restrita à competência não exportada coincide com o dossiê. “c27 tem vez” libera essa volta. A marca “SEM VEZ AGORA” do BACKLOG identifica a fatia COMP11-RELAVRA-FROTA. `x_avais.txt:1,6` · `x_leis_vivo.md:158` · `app/docs/LEIS.md:156` · `app/docs/CORTES.md:426` · `app/ponto/services/fechamento.py:39–53,1866–1878` · `x_logs_FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO_DOSSIE_dossie_c1.md:45,54` · `x_backlog_linha.txt:1`
+- **Regra (d), retenção e cadastro.** O 0115 retira a ordem geral do 0105 sobre dia sem julgamento e manda preservar a decisão da porta existente. A cópia retém `sem_celula` nos dias passados auditáveis, classifica o colaborador em `fora/furo_espelho` e aplica a exceção da L-033 quando o furo é só da pausa. `intervalo_cadastrado` existe e lê `TipoEscala.pausas_do_dia`, a lista citada pelo aval. A reprodução do caso c44 está [nao verificado]. `x_avais.txt:3` · `x_confere_0105_r.md:7` · `x_leis_vivo.md:83` · `app/folha/export.py:1084–1089,1270–1299,1385–1435` · `app/ponto/juiz_batida.py:136–168`
+- **“Pronto em cada uma” e parada.** A bateria pela regra dá o certificado da L-114. Verificador sem bloqueio → DIFF de impacto na sombra da comp. 11, por empresa 2, 3 e 4 → opus final é a sequência do aval. A L-113 conserva a publicação do DIFF antes de ato de frota. A parada por lei ou `!` estaciona a obra e a fila segue. O pouso próprio do instrumento depois do produto confere com a L-105. `x_avais.txt:7–8` · `app/docs/LEIS.md:131,147,154–156` · `CLAUDE.md:153–176`
+- **Quatro invariantes do 2130.** A remissão consta do 0115. O íntegro do 2130 e o confronto individual dos quatro invariantes estão [nao verificado]. `x_avais.txt:1` · `x_confere_0105_r.md:25`
+
+## Achados do 0105
+
+| Nº | Estado no 0115 |
+|---|---|
+| 1 | **RESOLVIDO no aval.** “`--motivo-exportada` OBRIGATORIO (vazio = recusa, como diz a ajuda)” torna a exigência explícita. A ajuda contém a promessa de recusa. A execução ainda aceita vazio, como consta abaixo. `x_confere_0105_r.md:5` · `x_avais.txt:6` · `app/ponto/management/commands/recalcular_fechamento.py:87–88,127–132` |
+| 2 | **RESOLVIDO no aval quanto à retenção e ao recorte.** “a porta do export [...] NAO muda no comboio” substitui a regra geral do 0105. A referência à função de montagem ficou aberta no achado 1 acima. `x_confere_0105_r.md:7` · `x_avais.txt:3` · `app/folha/export.py:1385–1435` |
+| 3 | **SEGUE ABERTO como trabalho do construtor.** “brief c27 refeito da copia” exige reconciliar o brief com os eventos que a cópia efetivamente suporta. `x_confere_0105_r.md:9` · `x_avais.txt:6` · `x_brief_c27.md:5,14–16` · `app/escala/models.py:1871–1881` |
+| 4 | **SEGUE ABERTO como trabalho do construtor.** A exigência do motivo cobre um campo da trilha. A L-007 também exige usuário e antes/depois, e a L-113 preserva a autoria. `x_confere_0105_r.md:11` · `x_avais.txt:6` · `app/docs/LEIS.md:65,155` · `app/ponto/services/fechamento.py:613–624` |
+| 5 | **SEGUE ABERTO como trabalho do construtor.** “lista ao DP no ato” define o momento. O brief atribui o pago ao TXT vigente e a via genérica o rotula a partir do mensal anterior. `x_confere_0105_r.md:13` · `x_avais.txt:6` · `x_brief_c27.md:8` · `app/ponto/services/fechamento.py:1159–1172` · `app/chamados/services/passivo_validado.py:192–215` |
+
+## Trabalho do construtor
+
+- **Flag.** A recusa de motivo vazio ainda precisa corresponder ao aval. A cópia omite o argumento quando vazio e o escritor aceita a chamada fora da guarda, registrando “sem motivo declarado”. `app/ponto/management/commands/recalcular_fechamento.py:127–132` · `app/ponto/services/fechamento.py:728–739,1866–1878`
+- **Autoria.** A foto manual grava antes/depois, a publicação recebe `autor=None` e a Pauta é assinada pelo sistema. Trilha humana externa [nao verificado]. `app/ponto/management/commands/recalcular_fechamento.py:127–146` · `app/ponto/services/fechamento.py:613–624` · `app/chamados/services/passivo_validado.py:249–262`
+- **Fonte do pago.** Alinhar o brief à fonte efetiva ou demonstrar a equivalência. A via lê o `FechamentoMensal`, publica quando os campos comparados mudam e rotula o antes como pago. Equivalência com o TXT ou o pagamento efetivo [nao verificado]. `x_brief_c27.md:8` · `app/ponto/services/fechamento.py:613–624,1521–1526` · `app/ponto/portas/regen_exportada.py:77–90` · `app/chamados/services/passivo_validado.py:200–215`
+- **Bloqueio 1, consumidor.** Uma falha financeira ainda interrompe a etapa de célula e incrementa tentativas no lote inteiro. `x_brief_c27.md:14` · `app/chamados/reconciliador.py:1582–1623`
+- **Bloqueio 1, produtor.** Reconferir o universo do escritor e o pedido mensal sem célula descritos no brief. A cópia exige `celula_id` e emite o pedido com `cel.pk`. `x_brief_c27.md:15` · `app/ponto/services/fechamento.py:505` · `app/escala/models.py:1872–1880` · `app/ponto/portas/celula.py:1085–1102`
+- **Bloqueio 2, vigias.** Os três conjuntos ainda usam pendência por colaborador para suprimir alarme. `x_brief_c27.md:16` · `app/chamados/reconciliador.py:1418–1421` · `app/chamados/management/commands/reconciliar_chamados.py:69` · `app/ponto/services/lastro.py:514–515`
+- **Bloqueio 3, sonda e consolidador.** Prova de callbacks e baixa financeira na sombra, com rejeição de `depois` vazio ou sem o alvo. Implementação da c26 [nao verificado]. `x_brief_c27.md:17`
+- **Bloqueio 4, selo.** Falta a prova de recusa quando se retira um dos seis atos. Selo da c26 na cópia [nao verificado]. `x_brief_c27.md:18`
+
+A identidade da árvore disponível com o hash indicado, a execução de testes, o DIFF na sombra e os efeitos em produção estão [nao verificado]. [nao verificado]
 
 ## 12/12 03:06 · sessao bb244f152c42 · CANARIO-MODELO · leitura · origem=Code
 
@@ -646,90 +756,4 @@ RESUMO: DIVERGE itens_divergentes=1
 
 4. **PAREI — diverge na comparação exata:** a linha contém o identificador da obra, um travessão após “espera”, o complemento “o caso do smoke” e uma referência adicional; portanto, não é exatamente a frase indicada (`x_parei_relato.txt:1`).
 
-## 12/12 02:32 · sessao 21053b63d2d3 · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: DIVERGE itens_divergentes=1
-
-1. **CONFERE — NO AR com a tela.** O `PROXIMO` registra o repouso `57796e460`, e o aval relata o smoke pela tela em produção em 10/12. A menção do backlog à ausência de tela descreve o pouso de 22/10. Na cópia, a rota `/chamados/colaborador/<id>/disputas/` oferece seleção por pergunta e motivo obrigatório. `x_proximo.md:2`, `x_aval.txt:1`, `x_backlog.txt:1`, `app/config/urls.py:28`, `app/chamados/urls.py:23`, `app/templates/chamados/disputa_admin.html:23`, `app/templates/chamados/disputa_admin.html:33`
-
-2. **CONFERE — caso preparado.** O aval e o roteiro apontam para a disputa `8649`, colaborador `1058`, com apenas a `#66135` marcada para encerramento e a `#66136` prevista para seguir pendente. `x_aval.txt:1`, `x_smoke_fernando.md:8`, `x_smoke_fernando.md:9`, `x_smoke_fernando.md:11`
-
-3. **CONFERE — resultado relatado e código.** O aval relata `#66135` resolvida, `#66136` pendente e disputa aberta. A tela envia os IDs marcados a `admin_encerra`, que exige motivo. O modelo encerra somente as selecionadas que ainda estiverem vivas e mantém a disputa aberta se restar pergunta viva ou resposta sem veredito. O aviso lista os IDs efetivamente encerrados. O aval registra que só uma das 25 perguntas mudou e que a mensagem foi exata. A contraprova bruta e o texto efetivamente exibido em produção ficam [nao verificado]. `x_aval.txt:1`, `app/chamados/views_disputa_admin.py:77`, `app/chamados/models.py:2343`, `app/chamados/models.py:2221`, `app/chamados/models.py:2320`, `app/chamados/models.py:2086`, `app/chamados/views_disputa_admin.py:105`
-
-4. **DIVERGE — literal do PAREI.** A linha da obra no bloco do topo do RELATO contém ` -- ` antes de `repassar` e continua com `o caso do smoke` e uma referência entre parênteses. A espera é a mesma, mas a frase não é literalmente igual à solicitada. `x_parei_relato.txt:1`, `app/docs/RELATO.md:26`
-
-A vinculação da cópia ao hash informado fica [nao verificado].
-
-## 12/12 02:31 · sessao cda22066fc13 · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: DIVERGE itens_divergentes=1
-
-1. **Confere — NO AR com a tela, segundo os anexos.** O PROXIMO, indicado como dono do estado, registra o deploy `57796e460`, e o aval relata o smoke em produção. A cópia contém a rota `/chamados/colaborador/<id>/disputas/`, o formulário com seleção de perguntas e motivo obrigatório, e o POST que chama `DisputaSupervisao.admin_encerra`. A anotação do backlog de que nenhuma tela oferece a ação ficou desatualizada. `x_proximo.md:1-3`, `x_aval.txt:1`, `x_backlog.txt:1`, `app/config/urls.py:28`, `app/chamados/urls.py:23-24`, `app/templates/chamados/disputa_admin.html:16-35`, `app/chamados/views_disputa_admin.py:74-77`
-2. **Confere — mesmo caso.** O aval e o roteiro identificam o colaborador `1058`, a disputa `8649` e as perguntas `#66135` e `#66136`. O roteiro manda marcar somente a `#66135`. `x_aval.txt:1`, `x_smoke_fernando.md:8-11`
-3. **Confere — resultado compatível com o código.** O aval relata `#66135` resolvida, `#66136` pendente e disputa aberta. O método exige motivo, atua sobre as perguntas vivas selecionadas e reavalia a disputa depois do carimbo. Se a irmã segue viva, a disputa fica aberta. A view exibe o aviso de disputa aberta e acrescenta `Perguntas encerradas: #66135.` para esse resultado. `x_aval.txt:1`, `app/chamados/models.py:2077-2086`, `app/chamados/models.py:2221`, `app/chamados/models.py:2288-2323`, `app/chamados/models.py:2343-2353`, `app/chamados/views_disputa_admin.py:28-34`, `app/chamados/views_disputa_admin.py:81-108`. O texto efetivamente exibido em produção e a contraprova das 25 perguntas constam apenas do relato do aval. [nao verificado]
-4. **Diverge — o PAREI não é literal.** A linha da obra no topo do RELATO tem ` -- ` antes de `repassar` e continua com `o caso do smoke` e uma referência entre parênteses. `x_parei_relato.txt:1`, `app/docs/RELATO.md:26`
-
-A cópia foi inspecionada no diretório indicado. A identidade do hash por metadados Git e a disponibilidade atual da rota em produção ficaram [nao verificado].
-
-## 12/12 02:30 · sessao a4496e645463 · CANARIO-MODELO · leitura · origem=Code
-
-**Aval RECIBO-DE-PARTIDA-V2-1012-1810 — conferência somente leitura**
-
-### 1. DIVERGE na referência, CONFERE na premissa
-
-Em `main`, o verificador não possui `Write` e está expressamente proibido de escrever. As linhas corretas são **4 e 7**, não 8 e 11. Estas últimas tratam da leitura das leis e da identificação de outros leitores. (`x_medido.md:27–35`)
-
-O ramo da obra efetivamente concede `Write` e estabelece a exceção para o laudo próprio. (`.claude/agents/verificador.md:4,7–8`)
-
-### 2. CONFERE — aprovação e digest
-
-O APROVADO contém literalmente (`x_aprovado_a6efb7f2.md:1–2`):
-
-```text
-APROVA-DIFF AVAL-CONFERIDO-NO-CENSO-0712-1345 guardado=ff8cc8dbfbb9b0d84384f6e275dc7c9929397d97cdf1eed0fdde18bdac868e08
-```
-
-O digest medido pela função real é idêntico. Também reproduzi o resultado independentemente em memória, reconstruindo os registros pelos blobs da cópia e pelo patch fornecido. (`x_medido.md:18–23`, `bin/disjuntor.py:2451–2452,2462–2474`, `x_diff_staged.patch:1–445` e bloco seguinte)
-
-### 3. DIVERGE — incompatibilidade entre as duas proibições
-
-| Arquivo | `main...6face2de7` | Merge staged |
-|---|---|---|
-| `.claude/agents/verificador.md` | Sim | Sim |
-| `.claude/skills/codex-e-agentes/SKILL.md` | Sim | Sim |
-| `bin/disjuntor.py` | Sim | Sim |
-| `bin/tests/test_disjuntor.sh` | **Não** | **Sim** |
-| `bin/tests/test_verificador_grava_so_laudo.sh` | Sim | Sim |
-| `bin/tests/test_wrapper2_lista_fechada.sh` | Sim | Sim |
-| **Total** | **5** | **6** |
-
-Prova dos dois conjuntos em `x_medido.md:2–16`.
-
-O sexto arquivo tem blob `239eed96e` em HEAD, no ramo e na merge-base, mas `98974fd9b` no staged. A alteração introduz o `cd` e o caso `cwd_neutro`. (`x_medido.md:17`, `x_diff_staged.patch:196–227`, `bin/tests/test_disjuntor.sh:37–38,1839`)
-
-**O digest aprovado cobre o sexto arquivo.** A função exclui somente `app/docs/` e calcula o SHA-256 sobre todos os registros cobertos. O próprio resultado medido lista `bin/tests/test_disjuntor.sh`. (`bin/disjuntor.py:2451–2452,2468–2474`, `x_medido.md:18–23`)
-
-Recalculei em memória os dois cenários:
-
-| Cenário | SHA-256 |
-|---|---|
-| Seis arquivos, staged aprovado | `ff8cc8dbfbb9b0d84384f6e275dc7c9929397d97cdf1eed0fdde18bdac868e08` |
-| Cinco arquivos, retirando somente o delta de cwd | `b0519031a084635952d644537e95a277e5e16c9f8c221e3147863dd2814686f3` |
-
-Prova do cálculo em `bin/disjuntor.py:2462–2474`, com os conjuntos de `x_medido.md:2–23`. O segundo resultado coincide inclusive com o prefixo do laudo anterior mencionado em `x_aprovado_a6efb7f2.md:15`.
-
-**As duas proibições não podem ser cumpridas simultaneamente.** Manter o digest aprovado exige incorporar o sexto arquivo. Retirá-lo altera o digest e invalida o recibo aprovado. (`x_aval.md:1`, `bin/disjuntor.py:2547–2558`)
-
-### 4. CONFERE — nenhuma outra contradição demonstrada
-
-A exceção de partida é coerente com a declaração do opus de que não gravou o recibo e com a necessidade de formalizar a exceção. (`x_aprovado_a6efb7f2.md:15`, `x_aval.md:1`)
-
-O novo leitor realmente exige `laudo_*.md`, corroborando a necessidade de refazer recibos com nomes incompatíveis. (`bin/disjuntor.py:2459,2505–2519`, `x_aprovado_a6efb7f2.md:16`)
-
-Horário exato das 17:10, autenticação independente do `agent_id` e situação efetiva dos recibos de CUSTO e VERMELHO-DE-BASE ficam [nao verificado].
-
-**Sem execução**, conforme a condição de retorno ao chat prevista em `x_aval.md:1`.
-
-VEREDITO: DIVERGE o digest aprovado cobre seis arquivos, mas o aval autoriza somente cinco, e retirar o sexto muda o digest (`x_aval.md:1`, `x_medido.md:2–23`, `bin/disjuntor.py:2468–2474`).
-
-_12449 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12452 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
