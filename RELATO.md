@@ -3676,6 +3676,18 @@ DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script
 - 15:22 colhido PAR-PELO-TURNO volta_p37/r.rc (15:17 rc=1): vermelha, 45 falhas e 66 erros, 106 testes; 104 nao estavam na volta da p35. Regressao da propria obra que o recorte nao cobria. 61 caem por folgas_do_periodo ausente nos dubles; o resto mexe em minutos. Vai para a p38.
 - 15:24 AVAIS CRON-POUSA-1212-1525 e HE-12X36-1212-1525 recebidos: substituem inteiros o 1510 e o 1505. DESPACHO CRON-POUSA-1212-1525: conferencia -> Codex. DESPACHO HE-12X36-1212-1525: conferencia -> Codex. Nada se executa antes do verde.
 - 15:26 AVAL HE-12X36-1212-1530 substitui o 1505 e o 1525; a conferencia do 1525 foi encerrada sem laudo. DESPACHO HE-12X36-1212-1530: conferencia -> Codex (logs/avais/HE-12X36-1212-1530/r.rc). CRON-POUSA-1212-1525 repetido: ja recebido 15:24, em conferencia.
+- 18:41 HOOK-STOP-9G-1012-1335 v10 e863ec32a: quebras de linha do modo texto e leitura incompleta = nao sei; RED 5 falhas na v9, GREEN na v10 (logs/HOOK-STOP-9G-1012-1335/v10/). Bateria da v9 encerrada pela sessao (superada)
+- 18:41 DESPACHO HOOK-STOP-9G-1012-1335: preverif_v10 -> Codex verificador | inteira e selos -> pista e host | opus final so depois das duas verdes
+- 18:40 colhido PAR-PELO-TURNO he_c7/r.rc (18:38 rc=2): a copia tinha app/logs e app/media vazias do recorte; pastas removidas e relancada
+- 18:40 DESPACHO BLOQUEIO-POR-ACHADO-1212-1840: conferencia do aval -> Codex verificador | execucao so depois dela verde
+- 18:38 DESPACHO SAIDA-NOTURNA-NO-DIA-CERTO: construtor c35 -> Codex | PAR-PELO-TURNO: construtor he_c7 -> Codex | HOOK-STOP-9G-1012-1335: v10 -> opus (obra de petrea aberta antes do 0950)
+- 18:38 colhido INTERVALO-SALDO-1212-1833 confere/r.rc (18:36 rc=0): bloqueia 1. Os oito itens conferem; o total "2/2" nao tem prova, a regra manda "2/?". Nada gravado no BACKLOG, volta ao chat
+- 18:38 colhido HOOK-STOP-9G-1012-1335 preverif_v9/r.rc (18:36 rc=0): vermelho, bloqueia 2 (quebra de linha CR na cauda e leitura incompleta aceita como prova). A v9 nao pousa
+- 18:38 colhido SAIDA-NOTURNA-NO-DIA-CERTO verif_c34/r.rc (18:36 rc=0): bloqueia 3 (tranca fecha irma de outra competencia, recibo do upload de foto, texto da batida sem par). Arquivos diferentes da c31: o LACO nao dispara
+- 18:38 colhido PAR-PELO-TURNO verif_he_c6/r.rc (18:35 rc=0): bloqueia 2 (catalogo de ausencias fora da fotografia; 08 e 10 pedem a palavra do Ronald antes do pouso). Eram 3: o LACO nao dispara
+- 18:36 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: construtor a30 -> Codex, sobre a a29 com 12 arquivos devolvidos a base
+- 18:36 DECIDIDO PELA LEI L-002, L-004, L-073 e L-124 (laco_a29, conferido no diff pela sessao): DIA-DA-BATIDA-JUIZ-UNICO REDUZ ESCOPO | contestavel. Ficam cartorio, adesao, grade, emissores e P13; API provisoria, desvio, propositor, autopsia E6 e reforma do DIFF voltam a fila da dona. Encaixe tecnico (PARADA 5): a impressao volta a da base, sem marcador, e o D5 confere o protesto lavrado
+- 18:36 colhido DIA-DA-BATIDA-JUIZ-UNICO laco_a29/r.rc (18:34 rc=0): bloqueia 4, reduzir escopo, nenhuma lei nova
 - 18:34 colhido TRIAGEM-TOPO-1212-1826 confere/r.rc (18:33 rc=0): vermelho, bloqueia 1. Contagem 11/20/8 confere e nenhuma marca solta B3; mas a ca4e11049b (FERIADO-A5, PRONTO 9/18) ainda pergunta qual medicao vale, e a emenda diz que a pergunta fica de pe. Nada marcado; volta ao chat pelo proprio aval
 - 18:33 DESPACHO INTERVALO-SALDO-1212-1833: conferencia do aval contra o laudo e o BACKLOG vivos -> Codex verificador | gravar a linha -> sessao, so depois
 - 18:32 DESPACHO HOOK-STOP-9G-1012-1335: pre-verificacao do commit 3c1fcd5b4 -> Codex verificador (preverif_v9); com ela verde, novo opus final sobre a mesma arvore
