@@ -2406,6 +2406,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 23:29 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 recorte_c23/r.rc (23:29 rc=000): candidata 125 OK, m1..m4 mortos, inteira pre-opus 19954 OK em ae21f95d6; verif_c23 Codex lancado (2 bloqueios do verif_c21 contra a c22/c23)
 - 23:29 superado JUIZ-VE-AVAIS-1112-2245 inteira/r.rc (23:29 rc=0): inteira de 926fe108b superada pela reprovacao do opus final 23:12; cura com o construtor opus
 - 23:33 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c79/r.rc (23:32 rc=0): RESUMO achado (ORM/C8 [nao verificado]); 2 curas (retry por lavra, admissao no lastro) commit 5b279f3eb na copia; RED dos 2 casos falha na base e com os reversores; recorte_c79 lancado (candidata + 2 reversores + inteira pre-opus); inteira_c77 superada
+- 23:37 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 verif_c23/r.rc (23:34 rc=0): bloqueia 2 (lista do DP leva piso 15 fora do recorte; tela cai com vinculos divergentes em universo_empresa). LACO 0750 nao dispara (onde: muda de pendencias.py para views_pend.py). construtor_c24 despachado sobre ae21f95d6.
+- 23:37 colhido JUIZ-VE-AVAIS-1112-2245 cura/r.rc (23:3x rc=0): commit 8a7e9e085 (marca por AVAL+HH:MM; RED/verde/mutante/vizinhos verdes). inteira_c2 'pouso JUIZ-VE-AVAIS-1112-2245' lancada pela suite.sh da copia. Agente a0241018cdb77ccf5 encerrado.
+- 23:37 colhido FOLHA-SEM-MOTOR-1112-0830 v1/r.rc (19:22 rc=0): marca bem formada da conferencia ja colhida em 19:39 (a marca de 19:39 tinha espaco no caminho, fora da gramatica do juiz).
+- 23:38 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_resto35a16/r.rc (23:35 rc=0): bloqueia 1 (chokepoint 236 x 224: carga historica nova no piso cartorio.py:1413 + P13/veto; sitios fora do censo signals.py:105/162, adesao.py:28, propositor.py:360). 5 das 6 falhas da inteira_a14 curadas. Commit a01fcc6f4; recorte_a16 lancado (candidata + selo chokepoint para medir o SQL; 14 mutantes sem o selo).
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7704,6 +7708,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 23:37:28 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d4c945a467 (335 car., na trilha privada)
 
 **11/12 23:19:59 disjuntor (NEGOU B1)** -- agente a4dcac6cc5ce07ac9 -- Bash -- alvo sha1:8b308768f9 (60 car., na trilha privada)
 

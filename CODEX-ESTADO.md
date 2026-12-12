@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 23:35** · publicado em **11/12/2026 23:34** (UTC-3)
+> Ultima resposta processada: **11/12/2026 23:41** · publicado em **11/12/2026 23:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 23:41 · sessao c7c88dde80b6 · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: achado bloqueia 1 | proximo: confirmar o nome da obra no topo da sonda | onde: app/docs/GRADE-MESTRA.json:195
+TOLERANCIA-SEM-LEITOR	216	218	293	[nao verificado]	nao-medido	OBRA	sonda fornecida: competências 10 e 11 de 2026, 293 colabs distintos no total; corte abaixo de 10 não se aplica. O nome da obra no topo do script e os dias não constam no dado fornecido [nao verificado]. exportação errada não é medida pelo dado [nao verificado].
+
+## 11/12 23:41 · sessao 299e840727ec · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
+
+**Bloqueia 1.** Entreguei a cura do recorte da lista do DP e registrei a decisão pendente no [r.md](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:1).
+
+- **Bloqueio 1.** A lista publica violações do piso de 60 min. O teste confirma que 08h–13h com pausa de 10 min fica fora da lista e continua sendo recusado pelo `clean()`. O caso de 6h30 com pausa de 30 min aparece. [Filtro](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/relatorios/pendencias.py:137) · [Testes](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:29) [nao verificado]
+- **Bloqueio 2.** Parei antes de alterar `universo_empresa`. A leitura canônica muda os contadores do Ranking de Furos também para cadastros legíveis. Em um dos casos, um vínculo encerrado no dia de referência passa de `sem_escala` para `sem_dia`. O GET e o `m2.patch` ficam pendentes da decisão sobre esse delta. [Censo](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:3) · [Chamada do ranking](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/relatorios/views.py:1705)
+- **RED e mutante.** `m1.patch` remove `if piso == 60`. Na c23 e com o mutante em memória, a asserção falhou porque voltou `[('Padrão', 10, 15)]` onde se esperava `[]`. Com o filtro, passaram 11 casos puros e 7 do selo AST em memória. A suíte Django parou no import de `django.core.management`. Integração Django e certificação [nao verificado]. [Mutante](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/mutantes_c24/m1.patch:9) · [Resultado e comando completo](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:14) [nao verificado]
+
+```text
+Limita o aviso de intervalo do DP ao piso de 60 minutos
+
+OBRA: INTERVALO-ABAIXO-DO-MINIMO-1112-0912
+quem-mais-le: Pendências de Cadastro em app/relatorios/views_pend.py:115. O clean lê a mesma origem em app/escala/models.py:591.
+LEI-AKITA: origem=app/escala/models.py:577, testemunha=app/relatorios/pendencias.py:137, RED=app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:74, quem-mais-le=app/relatorios/views_pend.py:115 e app/escala/models.py:591, juizes novos=0, padrao=Single Source of Truth
+```
+
+## 11/12 23:35 · sessao f969f4993326 · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: achado 1 | proximo: registrar saida simples e fechar | onde: [nao verificado]
+
+id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
+VIVA-[nao verificado]	100	31	131	[nao verificado]	nao-medido	OBRA	[nao verificado]
+
+A saída raspada informa 100 colaboradores na competência 10, 31 na 11 e 131 no total; ambos os valores mensais superam o corte de 10. O identificador da obra, os dias e se houve dinheiro errado exportado não aparecem nos dados fornecidos. [nao verificado] A cópia local só contém `CLAUDE.md`; não localizei `O58.py` nem `x_aval.txt` e, portanto, não consigo citar linhas desses arquivos para provar o nome da obra ou o corte do aval.
 
 ## 11/12 23:35 · sessao 4872e917fe51 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -297,45 +327,4 @@ Cada um passou pelos nove testes de `TestConsumidorC27` com mutação em memóri
 | `app/chamados/reconciliador.py:1882` | `politica.get('celula')` → `evento.celula_id` | Adulteração só da célula no JSON, com FK e demais campos intactos. `app/ponto/tests/test_folha_online_defasagem.py:644` |
 | `app/chamados/reconciliador.py:2033` | Remover `mes=mes, ano=ano` do filtro de carimbo vigente | Zero legítimo no mês alvo com carimbo vigente em outro mês. `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:423` |
 
-## 11/12 23:06 · sessao 76646a8ebb32 · PREVISTO-ZERADO-SEM-GUARDA · construtor · origem=Code
-
-Implementei a cura na cópia e entreguei o [r.md](/home/ronald/wt-codex-previsto-zerado-sem-guarda-225748/app/r.md:1). Os dois invalidantes consultam a `GUARDA_COMPETENCIA` pelo par `(mes, ano)`. Competências exportadas sem linha na guarda continuam elegíveis à invalidação. A REGEN chama o recálculo e tem caminho próprio para restaurar o previsto. [fechamento.py:1953](/home/ronald/wt-codex-previsto-zerado-sem-guarda-225748/app/ponto/services/fechamento.py:1953) · [fechamento.py:1997](/home/ronald/wt-codex-previsto-zerado-sem-guarda-225748/app/ponto/services/fechamento.py:1997) · [r.md:8](/home/ronald/wt-codex-previsto-zerado-sem-guarda-225748/app/r.md:8)
-
-Na verificação em memória, os dois RED falharam por asserção na base, os três casos passaram na candidata e o controle de outubro passou em todas as variantes. Também passaram 155 testes existentes sem banco. [r.md:14](/home/ronald/wt-codex-previsto-zerado-sem-guarda-225748/app/r.md:14) [nao verificado]
-
-- O **m1** remove a exclusão dos pares guardados em `invalidar_previsto` e derruba a asserção do `post_save`. [m1.patch:8](/home/ronald/wt-codex-previsto-zerado-sem-guarda-225748/app/mutantes_c2/m1.patch:8)
-- O **m2** remove o salto dos pares guardados em `invalidar_fechamento` e derruba a asserção de preservação de `derivado_em` e `atualizado_em`. [m2.patch:8](/home/ronald/wt-codex-previsto-zerado-sem-guarda-225748/app/mutantes_c2/m2.patch:8)
-
-A execução com ORM ficou **[nao verificado]** porque o Python local não importou `django.core`. O RED-CERTO com ORM fica com o Code, seguido da revisão final pelo opus. [r.md:25](/home/ronald/wt-codex-previsto-zerado-sem-guarda-225748/app/r.md:25)
-
-## 11/12 23:02 · sessao 310b0fbd7ba3 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
-
-Entreguei a c23 e o relato em [app/r.md](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:1). O aviso de cadastro ilegível agora consulta em lote o vínculo que responde por `hoje`, com os mesmos filtros de colaboradores e a mesma mensagem. [app/relatorios/views_pend.py:17](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/relatorios/views_pend.py:17)
-
-Com acesso a dados simulado em memória, a c22 falhou por asserção ao retornar `{}` no lugar do aviso. A c23 passou. O mutante `m1` restaurou a subconsulta `ativa=True` ordenada pelo início mais recente e reproduziu a mesma falha. Os sete testes do selo estrutural passaram via `unittest`. [RED](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:176) · [m1.patch](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/mutantes_c23/m1.patch:27) · [selo](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:352) [nao verificado]
-
-O recorte Django ficou bloqueado pela ausência de `django.core`. O recorte e a suíte inteira seguem pendentes de certificação pelo Code e de verificação pelo Opus. [app/r.md:8](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:8) [nao verificado]
-
-```text
-Consulta o vínculo do dia no aviso de cadastro ilegível
-
-OBRA: INTERVALO-ABAIXO-DO-MINIMO-1112-0912
-quem-mais-le: Pendências de Cadastro em app/relatorios/views_pend.py:104, proposta PDF em app/escala/proposta_pdf.py:36, validação de chamados em app/chamados/services/validacao.py:1359 e geração de células em app/ponto/management/commands/gerar_celulas.py:321.
-LEI-AKITA: origem=app/relatorios/views_pend.py:17, testemunha=app/escala/alimentacao.py:240 e app/escala/alimentacao.py:332, RED=app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:176, quem-mais-le=app/relatorios/views_pend.py:104 e app/escala/proposta_pdf.py:36, juizes novos=0, padrao=Single Source of Truth
-```
-
-Comando do recorte a partir de `app/`. [app/r.md:20](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:20)
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 -B manage.py test --settings=config.settings.ci \
-  escala.tests.test_semselo5_ativo_nao_responde_por_dia \
-  relatorios.tests.test_intervalo_piso_art71_cadastro
-```
-
-## 11/12 22:59 · sessao 1ecbfe96f922 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: verde | proximo: corrigir cadastro ou enviar lista ao DP | onde: [nao verificado] [nao verificado]
-id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
-VIVA-[nao verificado]	0	0	0	832	nao	SAIDA-SIMPLES	sonda raspada: 10=0 colabs/406 dias/{}; 11=0 colabs/426 dias/{}; corte do aval [nao verificado]; codigo da sonda nao localizado na copia [nao verificado]
-
-_12322 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12325 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
