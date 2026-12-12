@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 00:14** · publicado em **12/12/2026 00:17** (UTC-3)
+> Ultima resposta processada: **12/12/2026 00:23** · publicado em **12/12/2026 00:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 00:23 · sessao b356f7aeeb0c · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: achado 1 | proximo: avaliar a pergunta 3 | onde: app/docs/BACKLOG.md:1688
+INTERVALO-DECLARADO	70	82	82–152 (total exato [nao verificado])	340 dias-colab	nao-medido	OBRA	app/docs/BACKLOG.md:1688 define o recorte `saida_ausente_retorno_batido`. DADO RASPADO:3,5 informa 70 colabs e 157 dias na 10, 82 colabs e 183 dias na 11. O mínimo de 82 distintos supera o corte de x_aval.txt:2. Dinheiro errado no TXT entregue (app/folha/models.py:86) e primeira linha do script [nao verificado].
+
+## 12/12 00:22 · sessao d01622bec1e9 · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: achado 1 | proximo: conferir divergencias nos TXT entregues das competencias 10 e 11 | onde: app/folha/export.py:661
+INTERMITENTE-K-FORA-DO-DNA	9	8	9	464	nao-medido	OBRA	Saída raspada `10 9 233 / 11 8 231 / 10+11 9 464`. ID no banner e em `app/docs/BACKLOG.md:1712`. Comentário da linha 1 e filtro da sonda [nao verificado]. A régua lê k do modelo vigente (`app/escala/utils.py:1488`, `app/escala/utils.py:1494`). São 9 colabs distintos. Ausência de dinheiro errado já exportado [nao verificado], portanto aplica-se o “senão” do corte (`x_aval.txt:2`, anexo).
+
+## 12/12 00:21 · sessao b1a9f4561f07 · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: achado 1 | proximo: conferir valores ja exportados nas competencias 10 e 11/2026 | onde: app/folha/haiku_export.py:59
+FIO-E0-V4-E3-LEITORES	1–2	3–6	4–8	4–8	nao-medido	OBRA	Sonda raspada 8b29d3594fe60602: lista × contador e silêncio vencido omitido registram, cada um, 1/3/4 colabs e 4 dias no total. Tarefa × contador deu zero. A união exata dos casos é [nao verificado]. A cópia conta pela fila e exclui históricos da lista padrão (app/chamados/services/painel.py:212, app/chamados/services/painel.py:328). Mesmo no limite de 8 colabs, a ausência de erro no dinheiro já exportado é [nao verificado]; o corte exige as duas condições para SAIDA-SIMPLES (x_aval.txt:2).
+
+## 12/12 00:20 · sessao 37e3aa73b730 · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: achado 1 | proximo: responder (1) e (3) do aval | onde: app/ponto/services/fechamento.py:1294
+ESMERIL-SEM-DIAS-PREVISTOS	180	174	283	2932	nao-medido	OBRA	Saída raspada `b3d601d9b96987c4`, linhas `10`, `11` e `10+11` (1.693 dias em 10 e 1.239 em 11). Os 283 colabs distintos superam o corte de x_aval.txt:2. ID em app/docs/GRADE-MESTRA.md:278. Comentário da 1ª linha da sonda e dinheiro exportado [nao verificado].
+
+## 12/12 00:19 · sessao 552e3e9dfcb8 · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: achado | proximo: aplicar as perguntas (1) e (3) do aval | onde: app/docs/BACKLOG.md:2269
+ESMERIL-SEM-BORDA	26	30	42	1112	nao-medido	OBRA	Saída raspada: «10 uniao 26 554», «11 uniao 30 558», «10+11 42 1112». Todo o impacto medido veio de `ausencias_painel`. Os 42 colaboradores distintos ultrapassam o corte da pergunta (2) (x_aval.txt:2, anexo fornecido). Comentário da primeira linha e método de contagem do script [nao verificado]. Dinheiro exportado errado [nao verificado].
+
+## 12/12 00:18 · sessao 6945303731d3 · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: achado 1 | proximo: verificar as perguntas 1 e 3 do corte | onde: app/docs/BACKLOG.md:1834
+TOLERANCIA-SEM-LEITOR	216	218	293	1306	nao-medido	OBRA	293 colabs excedem o corte de 10; 661 dias na 10 e 645 na 11, interpretação das colunas [não verificado]; dinheiro exportado não consta no dado [não verificado]; comentário inicial da sonda indisponível [não verificado]; obra registrada em app/docs/BACKLOG.md:1834.
 
 ## 12/12 00:14 · sessao 6d03153eeaa8 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
 
@@ -157,44 +187,4 @@ RESUMO: bloqueia 1 | proximo: disponibilizar a sonda para interpretar os campos 
 id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
 [não verificado]	[não verificado]	[não verificado]	[não verificado]	[não verificado]	nao-medido	INDETERMINADO	saída contém zeros, mas a sonda e os significados das colunas não foram encontrados na cópia; dinheiro exportado errado não aparece no dado [não verificado]
 
-## 11/12 23:46 · sessao f41b560cb2c9 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · leitura · origem=Code
-
-RESUMO: achado | proximo: B registrar B2 na fila estrutural e certificar o recorte do DP | onde: app/docs/BACKLOG.md:814
-
-**DECIDIDO PELA LEI-AKITA 9 e L-099: B | contestavel.** O aval 1615 e o MENOS-E-MAIS cobrem a validação na origem e a lista simples para o DP. A migração do serviço compartilhado, com alteração no Ranking e baixa no selo, fica na fila `PERGUNTA-SEM-SELO` [5], com dono **ESTRUTURA**. O semanal ilegível é **CADASTRO**, para correção pelo DP. O c24 já filtra a lista de intervalos pelo piso de 60 min. Suite de pouso [nao verificado]. [x_aval_1615.txt:1] [x_aval_menos_e_mais.txt:1] [CLAUDE.md:31] [CLAUDE.md:153] [app/docs/CORTES.md:638] [app/docs/LEIS.md:122] [app/docs/BACKLOG.md:814] [app/relatorios/pendencias.py:137] [nao verificado]
-
-- **JÁ FAZ?** Pendências de Cadastro **já chamava** `universo_empresa`. A obra acrescenta o aviso antes da chamada e monta a nova lista depois dela. O `ativa=True` já consta como dívida no selo de outubro, e o laudo c23 atribui o `ValueError` ao leitor da base. Confirmação da ancestralidade por Git [nao verificado], pois a cópia veio sem `.git`. [app/relatorios/tests/test_pend_cadastro_juiz.py:1] [app/relatorios/tests/test_pend_cadastro_juiz.py:45] [app/relatorios/views_pend.py:48] [app/relatorios/views_pend.py:108] [app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:228] [x_verif_c23_r.md:6]
-- **QUANTO AFETA?** O c23 reproduziu em memória a queda da tela antes da lista. O c24 demonstrou dois deltas possíveis no Ranking, `sem_escala → sem_dia` e `sem_dia → limbo`. Incidência, volume e delta em produção [nao verificado]. [x_verif_c23_r.md:16] [x_c24_r.md:6] [x_c24_r.md:7] [app/templates/relatorios/ranking_furos.html:47]
-- **CABE NA ORIGEM?** Sim. Na cura própria, `universo_empresa` deve consultar a porta canônica por dia e baixar a entrada `ABERTO` junto da troca. Se o vínculo correto também for ilegível, cabe aviso explícito. Desviar a tela de `_base` preservaria a seleção divergente no Ranking. A lei existente resolve o encaminhamento. [app/docs/LEIS.md:60] [app/docs/LEIS.md:138] [app/docs/CORTES.md:435] [app/escala/alimentacao.py:346] [app/escala/models.py:825] [app/relatorios/pendencias.py:145] [app/relatorios/views.py:1705] [app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:354]
-
-## 11/12 23:43 · sessao 2290bf1fe0f4 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: bloqueia 1 | proximo: disponibilizar codigo da sonda para interpretar a saida | onde: [nao verificado]
-
-id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
-INTERVALO-DECLARADO [nao verificado]	[nao verificado]	[nao verificado]	[nao verificado]	[nao verificado]	nao-medido [nao verificado]	INCONCLUSIVO [nao verificado]	A saida nao traz cabecalho de colunas nem identificadores para deduplicar entre competencias; o script e seu comentario inicial nao foram localizados [nao verificado]. A obra consta no [BACKLOG.md:1688](/home/ronald/codex_ws/7f73a7391c96f750cd43a91eef97c7acc2b70baa/app/docs/BACKLOG.md:1688), mas sua identificacao como alvo da sonda nao foi confirmada [nao verificado].
-
-## 11/12 23:43 · sessao 0c3c504d3124 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: bloqueia 1 | proximo: localizar a sonda e medir dinheiro exportado errado | onde: app/docs/BACKLOG.md:1712
-id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
-INTERMITENTE-K-FORA-DO-DNA [não verificado na primeira linha da sonda]	9 [não verificado]	8 [não verificado]	9 [não verificado]	464 [não verificado]	não-medido	INDETERMINADO	A saída fornecida contém os números 9, 8, 9 e 464, mas a sonda não foi localizada na cópia para confirmar o significado das colunas [não verificado]; dinheiro exportado errado não consta do dado [não verificado]. O ID consta em app/docs/BACKLOG.md:1712.
-
-## 11/12 23:42 · sessao a8fdba644c00 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: bloqueia 1 | proximo: obter codigo da sonda e medir dinheiro exportado errado | onde: app/docs/BACKLOG.md:2542
-FIO-E0-V4-E3-LEITORES [nao verificado: cabecalho da sonda]	[nao verificado]	[nao verificado]	[nao verificado]	[nao verificado]	nao-medido	[nao verificado]	Saida raspada: lista/contador e silencio omitido = 1/1, 3/3, 4/4; tarefa/contador = 0/0 nas tres janelas; significado das colunas e sobreposicao entre categorias [nao verificado]; dinheiro errado exportado [nao verificado]; corte SAIDA-SIMPLES ou OBRA [nao verificado]
-
-## 11/12 23:42 · sessao edc0587da543 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: avaliar CABE NA ORIGEM | onde: app/docs/GRADE-MESTRA.md:278
-ESMERIL-SEM-DIAS-PREVISTOS [nao verificado]	180	174	283	2932 [nao verificado]	nao-medido	OBRA	283 colabs distintos; corte de 10 excedido [nao verificado]; identificacao pela primeira linha da sonda e significado de 2932 nao verificados [nao verificado]
-
-## 11/12 23:41 · sessao a1367e414ab2 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: avaliar as demais perguntas do corte [nao verificado] | onde: app/docs/BACKLOG.md:2269
-
-id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
-ESMERIL-SEM-BORDA [nao verificado]	26	30	42	1112	nao-medido	OBRA	Saida fornecida: 42 colabs distintos e 1112 dias em 10+11; 42 excede o corte de 10; dinheiro nao medido [nao verificado]. Script e comentario da primeira linha nao encontrados na copia [nao verificado]; ID inferido do nome da sonda e de app/docs/BACKLOG.md:2269.
-
-_12345 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12351 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
