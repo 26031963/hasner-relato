@@ -1,7 +1,129 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 04:40** · publicado em **12/12/2026 04:40** (UTC-3)
+> Ultima resposta processada: **12/12/2026 04:43** · publicado em **12/12/2026 04:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 04:43 · sessao b4f56e988fa7 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: achado 2 | proximo: construtor aplicar o aval e levar os itens de contrato ainda pendentes ao trabalho | onde: x_avais.txt:2
+
+# Conferência do aval vigente
+
+**2 divergências da classe AVAL:** uma citação de função que não confere com a cópia e uma decisão de tolerância que ficou sem resposta explícita. As demais divergências da conferência anterior foram resolvidas pelo texto do aval ou pertencem ao trabalho do construtor. `x_avais.txt:1–7` · `x_confere_0105_r.md:1–4`
+
+## Divergências da classe AVAL
+
+1. **Função de montagem do TXT citada com nome incorreto.** O aval nomeia a porta como `classificar_export/montar_linhas`; a cópia define `classificar_export` e `montar_linhas_export`. Existe uma `montar_linhas` em `folha/retrato_folha.py`, mas é outra função. Como o aval cita a função como parte da porta do export, o nome não confere com o código. `x_avais.txt:2` · `app/folha/export.py:795,869` · `app/folha/retrato_folha.py:1175`
+
+2. **TOLERÂNCIA 10 ficou sem decisão identificável.** O aval enumera decisões para 01, 03–08, 11–13 e 07, mas não diz o que fazer com a tolerância 10. A conferência anterior registrou a questão como possível antecipação da regra de marcação; o aval atual não esclarece se ela está incluída, excluída ou fica para outra etapa. Isso deixa uma decisão para o construtor. `x_avais.txt:4` · `x_confere_0105_r.md:18–20,30–31` · `app/ponto/motor_calculo_v2.py:2259–2262`
+
+## Checagem dos itens e referências
+
+- **Hierarquia e 2130:** a hierarquia declarada no aval está clara. O texto integral da 2130 e seus quatro invariantes não estão presentes no dado fornecido; a conferência literal deles fica **[nao verificado]**. `x_avais.txt:1,6–7` · `x_confere_0105_r.md:4,28`
+
+- **Intervalo (a):** a referência ao complemento L-031 na linha 80 corresponde à localização indicada no material; a lei diz que o devido vem do cadastro e que o suprimido é devido menos batido, sem tolerância. O aval também determina julgamento pausa a pausa pela lista que o leitor existente já consulta. A função aceita dia e soma mais de uma pausa; a alegação anterior sobre sua capacidade de lidar com overrides segue como **trabalho do construtor**, porque o aval manda curar usando o leitor. `x_avais.txt:2` · `x_leis_vivo.md:80` · `app/ponto/juiz_batida.py:136–180`
+
+- **Intervalo (b):** a citação L-031/LEIS.md:79 existe e registra o adiamento da leitura da flag; a L-032 corresponde ao intervalo cadastrado que sai da jornada. O aval decide explicitamente que sem batidas há desconto cadastrado e zero indenização, e que uma ponta batida segue o corte do miolo, com indenização se não houver resposta ou se ela for recusada. `x_avais.txt:2` · `x_leis_vivo.md:79–80` · `x_confere_0105_r.md:17` · `app/docs/CORTES.md:424`
+
+- **Intervalo (c), SDF:** a referência L-031 (SDF), linha 81, existe; o aval restringe o uso do nome da escala à lista SDF para homologação. `x_avais.txt:2` · `x_leis_vivo.md:81`
+
+- **Intervalo (d):** o aval mantém a porta do export e proíbe que a exceção ou um `continue` façam o colaborador sumir. Isso responde à questão de regra; a omissão concreta observada no fluxo da cópia é trabalho do construtor, não divergência do aval. `x_avais.txt:2` · `x_confere_0105_r.md:12–13` · `x_logs_INTERVALO-PRE-ASSINALADO-CONTRATO_construtor_c45_x_verif_c44_r.md:7–11`
+
+- **Piso do par S01:00/E01:02:** o aval fixa 0 minutos de gozo e 60 indenizados. A cópia define piso de 15 minutos; o laudo anterior reporta comportamento numérico diferente. Como o aval decide o resultado, a discrepância do código/laudo fica como trabalho do construtor. `x_avais.txt:2` · `app/ponto/turnos.py:478–482,527–529` · `x_confere_0105_r.md:14`
+
+- **Zero declarado e DNA sem chave:** o aval remete ambos à L-020 e ao corte das 11:15. O dossiê fornecido registra que a duração persistida, inclusive o 60 padrão, vale como pausa declarada; não identifiquei contradição do aval com essa resposta. `x_avais.txt:2` · `x_logs_INTERVALO-PRE-ASSINALADO-CONTRATO_construtor_c45_x_verif_c44_r.md:8` · `x_confere_0105_r.md:15`
+
+- **Noturno da pausa por duração:** “fica como na base” é uma decisão explícita do aval. Qualquer diferença de implementação é trabalho do construtor. `x_avais.txt:2` · `x_confere_0105_r.md:16`
+
+- **PAR:** as referências L-085 e L-115 existem; o aval atribui o dia ao par e diz que o motor lê o D+1 do juiz. A compatibilidade dessa decisão com o literal integral da 2130 fica **[nao verificado]**, pois esse texto não foi fornecido. `x_avais.txt:3` · `x_leis_vivo.md:117,146` · `x_confere_0105_r.md:28`
+
+- **Tolerâncias comuns:** L-031 complemento, um alinhamento pelo juiz, ausência de data civil, tratamento de “não sei”, C9, teto L-093 e DIFF com diferença maior que zero estão declarados no aval. L-093 existe e trata do teto aritmético; o corte 529 é citado no aval com o limite literal de diferença maior que zero. A atribuição ao corte 529, questionada antes, fica resolvida pelo critério que o aval declara. `x_avais.txt:4` · `x_leis_vivo.md:79–80,119,133` · `x_confere_0105_r.md:19–25`
+
+- **Folha:** L-158 é indicada no material como a única competência guardada. O aval explicita o caminho genérico para exportada fora da guarda e a exigência de `--motivo-exportada`; o argumento existe e tem default vazio na cópia. A cópia fornecida não permite confirmar o resultado real do comando em produção, que fica **[nao verificado]**. `x_avais.txt:5` · `x_leis_vivo.md:158` · `app/ponto/management/commands/recalcular_fechamento.py:87` · `x_confere_0105_r.md:26`
+
+- **ORÁCULO e “Pronto em cada uma”:** o aval exige bateria verde pela L-114, verificador sem bloqueio, DIFF sombra e Opus final. A L-114 identifica a bateria como critério de pronto; portanto, a dúvida anterior sobre se “verificador sem bloqueio” substituía a bateria está resolvida pelo próprio texto do aval. `x_avais.txt:6–7` · `x_leis_vivo.md:133` · `x_confere_0105_r.md:28,34` [nao verificado]
+
+## Destino dos 13 achados anteriores
+
+| Nº | Destino |
+|---:|---|
+| 1 | **Resolvido pelo aval:** a flag segue adiada pela L-031; a referência agora aponta para a linha 79. `x_confere_0105_r.md:8` · `x_avais.txt:2` |
+| 2 | **Resolvido no contrato:** o complemento L-031 vence o piso/tolerância na pausa batida a menor. O leitor e sua aplicação ficam para o construtor. `x_confere_0105_r.md:9` · `x_avais.txt:2` |
+| 3 | **Resolvido pelo aval:** a lista SDF para homologação pode usar o nome da escala. `x_confere_0105_r.md:11` · `x_avais.txt:2` |
+| 4 | **Resolvido pelo aval:** intervalo sem batidas desconta o cadastrado e indeniza zero. `x_confere_0105_r.md:16` · `x_avais.txt:2` |
+| 5 | **Resolvido pelo aval:** uma ponta batida segue o corte do miolo; sem resposta ou com recusa, indeniza. `x_confere_0105_r.md:17` · `x_avais.txt:2` |
+| 6 | **Resolvido pelo aval:** a flag continua adiada; zero declarado e DNA sem chave seguem L-020 e o corte das 11:15. `x_confere_0105_r.md:18` · `x_avais.txt:2` |
+| 7 | **Resolvido pelo aval:** o tratamento noturno da pausa por duração fica como na base. `x_confere_0105_r.md:24` · `x_avais.txt:2` |
+| 8 | **Resolvido pelo aval; código é trabalho do construtor:** o aval proíbe que a exceção ou `continue` elimine o colaborador. `x_confere_0105_r.md:20` · `x_avais.txt:2` |
+| 9 | **Resolvido pelo aval; código é trabalho do construtor:** o resultado do par de 2 minutos fica definido em zero de gozo e 60 indenizados. `x_confere_0105_r.md:21` · `x_avais.txt:2` |
+| 10 | **Resolvido em parte:** o aval define julgamento pausa a pausa e o uso da lista já lida. A capacidade concreta do leitor para overrides permanece trabalho do construtor. `x_confere_0105_r.md:22` · `x_avais.txt:2` |
+| 11 | **Resolvido pelo aval:** zero declarado e DNA sem chave seguem L-020 e o corte das 11:15. `x_confere_0105_r.md:23` · `x_avais.txt:2` |
+| 12 | **Resolvido pelo aval:** o noturno da pausa por duração fica como na base. `x_confere_0105_r.md:24` · `x_avais.txt:2` |
+| 13 | **Resolvido pelo aval:** “Pronto” começa por bateria verde segundo L-114; DIFF e Opus vêm depois. `x_confere_0105_r.md:34` · `x_avais.txt:7` | [nao verificado]
+
+## Trabalho do construtor
+
+- Corrigir a omissão do colaborador no fluxo do TXT. `x_logs_INTERVALO-PRE-ASSINALADO-CONTRATO_construtor_c45_x_verif_c44_r.md:7–11`
+- Aplicar o resultado decidido para o par de 2 minutos. `x_logs_INTERVALO-PRE-ASSINALADO-CONTRATO_construtor_c45_x_verif_c44_r.md:23` · `x_avais.txt:2`
+- Implementar e integrar o leitor/override de pausas conforme o aval e corrigir o comportamento medido da cópia. `x_confere_0105_r.md:9–10` · `x_logs_INTERVALO-PRE-ASSINALADO-CONTRATO_construtor_c45_x_verif_c44_r.md:8–9` · `x_avais.txt:2`
+- Manter o campo C9 conforme decisão do juiz e resolver a integração PAR; o aval diz “sem campo novo, C9 do juiz”. `x_confere_0105_r.md:25` · `x_avais.txt:4`
+- Corrigir data civil, alinhamento e tolerância de marcação conforme as decisões já expressas; verificar também os efeitos no código. `x_confere_0105_r.md:19–20,29–31` · `x_avais.txt:4`
+- Fechar os demais itens de comportamento da cópia e produzir a evidência de pronto exigida pelo aval. `x_avais.txt:6–7` · `x_confere_0105_r.md:9–10,26–28`
+
+## 12/12 04:41 · sessao 9a7913fca29b · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: achado 4 | proximo: devolver os achados do aval ao chat antes da próxima volta do construtor | onde: x_avais.txt:2
+
+A conferência abaixo usa os anexos fornecidos e a cópia disponível, em leitura. O diretório não contém metadados Git acessíveis; a identidade da cópia com o hash informado fica **[nao verificado]**. A execução de testes e o estado de produção também ficam **[nao verificado]**. [nao verificado]
+
+## Divergências da classe AVAL
+
+1. **DNA histórico sem chave de modo continua sem resposta explícita.** O aval remete “zero declarado e DNA sem chave” à L-020 e ao corte das 11:15, mas a L-020 protege o DNA congelado e o corte diz que a duração persistida, inclusive 60 padrão, é pausa declarada; nenhum dos dois trechos determina expressamente como escolher a fonte quando o DNA histórico omite o modo. Essa escolha continua para o construtor. `x_avais.txt:2` · `x_leis_vivo.md:71` · `app/docs/PROMPTS.md:3651` · `x_logs_INTERVALO-PRE-ASSINALADO-CONTRATO_construtor_c45_x_verif_c44_r.md:26`
+
+2. **A afirmação de que motivo vazio é recusado não confere com o caminho genérico citado.** A ajuda diz que recusa, mas o comando remove espaços e omite o argumento quando vazio; o serviço tem motivo vazio como default e registra “sem motivo declarado”. O aval atribui a recusa ao comportamento do caminho existente, não apenas uma exigência a construir. `x_avais.txt:5` · `app/ponto/management/commands/recalcular_fechamento.py:87` · `app/ponto/management/commands/recalcular_fechamento.py:127` · `app/ponto/services/fechamento.py:628` · `app/ponto/services/fechamento.py:739`
+
+3. **“Sem TXT de reposição” conflita com o texto da lei viva sob a hierarquia declarada.** O corte ESPELHO-ONLINE diz “sem TXT de reposição”, como o aval relata; porém a ficha viva L-113 × DINHEIRO 2 diz que, fora da guarda, “o TXT novo substitui e o anterior fica guardado”. O aval declara a lei viva acima do corte e não explica a convivência desses textos. `x_avais.txt:1` · `x_avais.txt:5` · `x_leis_vivo.md:158` · `app/docs/CORTES.md:663`
+
+4. **“Pronto em cada uma” agora inclui a bateria, mas não explicita a suíte verde exigida para pouso.** A bateria pela regra resolve a parte correspondente da divergência anterior; a L-105 exige raia com suíte verde para pousar. A sequência do aval nomeia bateria, verificador, DIFF e opus, sem dizer se a suíte da árvore a pousar está incluída no verificador. `x_avais.txt:7` · `x_leis_vivo.md:133` · `x_leis_vivo.md:156` · `x_confere_0105_r.md:13` [nao verificado]
+
+## Conferência dos demais itens
+
+- **Hierarquia:** a ordem declarada está explícita; sua aplicação ao TXT tem a divergência 3 acima. `x_avais.txt:1` · `x_leis_vivo.md:158` · `app/docs/CORTES.md:663`
+- **Quatro invariantes da 2130:** o aval afirma preservá-los, mas o literal integral da 2130 não consta dos anexos fornecidos; conferir cada um integralmente fica **[nao verificado]**. Os trechos recuperados na conferência anterior sustentam juiz e escritor únicos, divisão PAR/INTERVALO e ausência de default fora do juiz. `x_avais.txt:1` · `x_confere_0105_r.md:15` · `x_confere_noite_r.md:28` · `x_logs_INTERVALO-PRE-ASSINALADO-CONTRATO_construtor_c45_x_verif_c44_r.md:26`
+- **(a):** a L-031 complemento existe na linha citada e estabelece devido cadastrado, suprimido pela diferença e ausência de tolerância. `intervalo_cadastrado` existe e consulta `pausas_do_dia`; seus limites atuais de leitura ficam como trabalho de construção, abaixo. `x_avais.txt:2` · `x_leis_vivo.md:80` · `app/ponto/juiz_batida.py:136` · `app/ponto/juiz_batida.py:158`
+- **(b):** a ficha na linha 79 adia a leitura da flag; a L-032 determina a saída do cadastrado da jornada. Para uma ponta, a referência ao corte do miolo confere quanto à pergunta e à indenização sem resposta ou com recusa; o corte preserva a exceção da pausa livre. A ordem sobre noturno por duração passa a ser manter a base. `x_avais.txt:2` · `x_leis_vivo.md:79` · `x_leis_vivo.md:82` · `app/docs/CORTES.md:424`
+- **(c):** a L-031 SDF está na linha 81 e exige cadastro com nome e leitor para a regra no motor; o aval autoriza uso do nome para a lista de homologação, não para o reconhecimento no motor. `x_avais.txt:2` · `x_leis_vivo.md:81`
+- **(d):** `classificar_export` existe; o nome completo da outra função é `montar_linhas_export`. A instrução preserva a porta e proíbe sumiço no comboio; a ocorrência descrita na c44 é trabalho do construtor. `x_avais.txt:2` · `app/folha/export.py:795` · `app/folha/export.py:869` · `x_logs_INTERVALO-PRE-ASSINALADO-CONTRATO_construtor_c45_x_verif_c44_r.md:7`
+- **Par de dois minutos:** O316 trata par de zero ou um minuto como marco sobrando; dois minutos estão acima desse limite. O piso de intervalo de 15 minutos está no código, e o aval fixa o resultado de 60 minutos indenizados para o caso dado. `x_avais.txt:2` · `app/docs/BACKLOG.md:1787` · `app/ponto/turnos.py:92` · `app/ponto/turnos.py:478`
+- **PAR e TOLERÂNCIA:** a L-085 atribui a jornada ao dia de início; a L-115 trata da saída posicional após pausa fechada; a L-095 protege o dinheiro lavrado; a L-093 estabelece o teto de pontualidade. O corte 529 efetivamente manda parar com número para diferença maior que zero. O valor de quatro minutos citado pelo aval depende do cenário do dossiê, não é um número escrito na L-093. `x_avais.txt:3` · `x_avais.txt:4` · `x_leis_vivo.md:113` · `x_leis_vivo.md:117` · `x_leis_vivo.md:133` · `x_leis_vivo.md:109` · `app/docs/CORTES.md:529` · `x_confere_0105_r.md:10`
+- **ORÁCULO e instrumento:** a L-114 distingue bateria, impacto e termômetro; a L-105 separa o pouso de instrumento do produto. `x_avais.txt:6` · `x_leis_vivo.md:133` · `x_leis_vivo.md:156` [nao verificado]
+
+## Destino das 13 divergências da conferência 0105
+
+| Nº | Situação nesta conferência |
+|---:|---|
+| 1 | **RESOLVIDO:** o aval cita a linha 79 para o adiamento da flag. `x_avais.txt:2` · `x_leis_vivo.md:79` |
+| 2 | **RESOLVIDO no texto quanto à referência:** usa a mesma lista que o leitor já consulta; a capacidade atual do leitor e a aplicação por pausa ficam como trabalho do construtor. `x_avais.txt:2` · `app/ponto/juiz_batida.py:158` |
+| 3 | **RESOLVIDO:** uma ponta segue o corte do miolo, com indenização sem resposta ou com recusa. `x_avais.txt:2` · `app/docs/CORTES.md:424` |
+| 4 | **Trabalho do construtor:** o aval proíbe criar colaborador sumido por exceção ou `continue`; a c44 relatada ainda o omite. `x_avais.txt:2` · `x_logs_INTERVALO-PRE-ASSINALADO-CONTRATO_construtor_c45_x_verif_c44_r.md:7` |
+| 5 | **Trabalho do construtor:** o aval fixa 60; o laudo da c44 relata 58. `x_avais.txt:2` · `x_logs_INTERVALO-PRE-ASSINALADO-CONTRATO_construtor_c45_x_verif_c44_r.md:23` |
+| 6 | **SEGUE ABERTO:** DNA histórico sem chave; divergência 1 desta conferência. `x_avais.txt:2` · `app/docs/PROMPTS.md:3651` |
+| 7 | **RESOLVIDO:** “noturno da pausa por duração: fica como na base”. `x_avais.txt:2` |
+| 8 | **Trabalho do construtor:** o aval mantém “sem data civil”; a cópia ainda contém retornos pela data civil. `x_avais.txt:3` · `x_avais.txt:4` · `app/ponto/motor_calculo_v2.py:1052` |
+| 9 | **Trabalho do construtor:** o aval determina um alinhamento pelo juiz e “não sei” no período pendente; o laudo descreve comportamento ainda fora da regra. `x_avais.txt:4` · `x_logs_INTERVALO-PRE-ASSINALADO-CONTRATO_construtor_c45_x_verif_c44_r.md:15` |
+| 10 | **RESOLVIDO quanto ao texto:** o aval manda aplicar literalmente o corte 529; a implementação é trabalho do construtor. `x_avais.txt:4` · `app/docs/CORTES.md:529` |
+| 11 | **RESOLVIDO:** o limiar atribuído ao corte agora é “diferença > 0 = PAREI com número”. `x_avais.txt:4` · `app/docs/CORTES.md:529` |
+| 12 | **RESOLVIDO quanto à direção do aval:** “sem campo novo, C9 do juiz”; fazer a integração e provar o escritor único são trabalho do construtor. `x_avais.txt:4` · `x_logs_INTERVALO-PRE-ASSINALADO-CONTRATO_construtor_c45_x_verif_c44_r.md:19` |
+| 13 | **SEGUE ABERTO em parte:** a bateria foi acrescentada, mas a inclusão da suíte verde no verificador não está explícita; divergência 4 desta conferência. `x_avais.txt:7` · `x_leis_vivo.md:133` · `x_leis_vivo.md:156` | [nao verificado]
+
+## Trabalho do construtor, fora da contagem
+
+- Aplicar o devido e julgar cada pausa usando a lista indicada, inclusive nos casos em que o leitor atual segue para janela geral ou duração. `app/ponto/juiz_batida.py:158`
+- Impedir a omissão do colaborador pendente antes de classificar e montar o TXT, preservando a porta determinada pelo aval. `app/folha/views.py:182`
+- Fazer o par `S01:00/E01:02` produzir o resultado fixado no aval. `app/ponto/turnos.py:482`
+- Retirar as devoluções por data civil alcançadas pela regra do comboio. `app/ponto/motor_calculo_v2.py:1052`
+- Integrar alinhamento, pendência por período e C9 conforme o juiz e o escritor únicos. `app/ponto/motor_calculo_v2.py:3324`
+- Curar o uso de piso e tolerância na indenização de pausa batida a menor. `app/ponto/motor_calculo_v2.py:2082` · `app/ponto/motor_calculo_v2.py:3080`
 
 ## 12/12 04:40 · sessao f103ee0d4f37 · CANARIO-MODELO · leitura · origem=Code
 
@@ -1464,51 +1586,4 @@ A infraestrutura assíncrona existente permite prosseguir sem criar cron para o 
 
 **PAREI na divergência.** Somente leitura, sem execução da obra, testes, sonda ou alteração de arquivos. [nao verificado]
 
-## 12/12 03:41 · sessao a79944f3834e · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: vermelho|achado 1 | proximo: decidir se nasce infraestrutura de fila antes de executar | onde: app/ponto/services/fechamento.py:2338
-
-**Veredito: DIVERGE — item 1 do aval.** O aval manda tirar do POST o recálculo por cadastro e feriado e movê-lo para fila assíncrona; a cópia viva mostra essas chamadas no fluxo síncrono e não encontrei fila aplicável a elas. [app/escala/services/cadastro_tipo.py:313-335; app/core/signals.py:97-131; app/ponto/services/fechamento.py:2338-2349; app/config/crons.py:393-395]
-
-1. **Onde roda e quanto custa.** A edição do template mede antes de `tipo.save()` e propaga a regeneração depois, no serviço chamado pelo fluxo do cadastro. [app/escala/services/cadastro_tipo.py:309-335] Ao salvar ou excluir feriado, os handlers `post_save`/`post_delete` chamam `recalcular_por_feriado` diretamente, depois da regeneração futura. [app/core/signals.py:97-131] O recálculo por cadastro percorre os mensais e chama `recalcular_por_evento`; o de feriado também percorre os alvos e chama essa porta. [app/ponto/services/fechamento.py:2338-2349] A medição de **132,3 s, 430,2 s e 252,8 s** vem do laudo anexado; não há log ou dado de produção acessível nesta consulta para confirmá-la independentemente. [não verificado]
-
-2. **Fila existente e escritor.** O escritor canônico é `recalcular_fechamento_mes`; `recalcular_por_evento` o chama para o mensal. [app/ponto/services/fechamento.py:674-680; app/ponto/services/fechamento.py:2176-2184] Existe um cron consumidor de `EventoCelula`, mas ele consome eventos de célula; o código consultado não o conecta aos recálculos em lote por cadastro e feriado. [app/config/crons.py:393-395; app/ponto/portas/celula.py:978-987] Portanto, não achei fila existente por onde esses dois recálculos possam sair do POST mantendo o mesmo escritor. [app/core/signals.py:97-131; app/ponto/services/fechamento.py:2338-2349; app/config/crons.py:393-395] Se a solução exigir worker ou cron novo, isso é divergência de desenho a decidir antes da execução; não há base no código consultado para tratar essa infraestrutura como já existente. [não verificado]
-
-3. **Itens 2–4 do laudo.**
-
-   - **DIFF de frota incompleto:** confirmado para os caminhos citados: regime, régua sindical e aplicação de convenção chamam a medição de cadastro e depois o recálculo, mas o motor `diff_frota.py` não declara essas origens como uma cobertura completa da frota. [app/colaboradores/services/estrutura.py:18-37; app/core/views_config.py:327-342; app/core/services/aplicacao_convencao.py:100-107; app/ponto/services/diff_frota.py:44-53]
-   - **Nulo/ausente vira zero:** confirmado. `num(None)` retorna `0.0`, e o `setdefault` cria campos zerados para colaborador sem linha gravada. [app/ponto/services/diff_frota.py:36-41; app/ponto/services/diff_frota.py:66-73]
-   - **LEI-AKITA declarada falsa:** o laudo atribui a afirmação `padrão=n/a` ao commit `d3d327786`; a cópia disponível não inclui histórico Git, então essa atribuição ao commit é **[não verificado]**. O código vivo, porém, confirma que o DIFF trata valores gravados e que o recálculo pode escrevê-los. [app/ponto/services/diff_frota.py:7-22; app/ponto/services/fechamento.py:674-680]
-
-4. **Competência exportada.** Há `GUARDA_COMPETENCIA`, mas o código descreve a trava como aplicável às competências e empresas guardadas/exportadas; não é uma proibição geral de tocar competência exportada. [app/ponto/services/fechamento.py:39-45; app/ponto/services/fechamento.py:30-38; app/ponto/services/fechamento.py:1909-1917] A política documentada permite mudança com trilha e veta a escrita para empresas guardadas. [app/ponto/services/fechamento.py:1831-1841; app/ponto/services/fechamento.py:2176-2186] Não consigo confirmar pelo dado fornecido que a alteração proposta nunca alcançará competência exportada. [não verificado]
-
-5. **Contradição com o aval.** O próprio aval diz que o trabalho longo deve ir para job e proíbe recálculo síncrono acima de 30 s; a cópia mantém as chamadas no fluxo síncrono e não mostra fila existente compatível para migrá-las. [não verificado; app/escala/services/cadastro_tipo.py:309-335; app/core/signals.py:97-131; app/config/crons.py:393-395] Isso torna o item 1 uma divergência. Os tempos exatos e a alegação de que o diff alcança competências específicas fora do relatório permanecem [não verificado] sem a sonda/anexos em arquivo consultável. [não verificado]
-
-**`r.md`:** não criei o arquivo porque a regra desta tarefa é somente leitura. O texto acima está estruturado para revisão como seu conteúdo.
-
-## 12/12 03:40 · sessao dd9aecacf7f5 · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: vermelho | bloqueia 2 | proximo: decidir fila e alcance de exportadas no chat | onde: app/ponto/services/fechamento.py:1917
-
-**Veredito: DIVERGE — item (2) do aval.** Há dois pontos para decisão antes da execução: a cópia não demonstra uma fila existente pronta para receber esse recálculo; e o caminho atual pode recalcular competência exportada que não esteja na `GUARDA_COMPETENCIA`, enquanto o aval proíbe tocar competência exportada ([fechamento.py:1917](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/ponto/services/fechamento.py:1917), [fechamento.py:780](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/ponto/services/fechamento.py:780); aval fornecido pelo usuário [não verificado em arquivo]).
-
-1. **Custo dentro do POST.** A view do wizard chama `salvar_tipo`; o serviço mede a edição antes de salvar ([views_wizard.py:101](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/escala/views_wizard.py:101), [cadastro_tipo.py:309](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/escala/services/cadastro_tipo.py:309)). Para feriado, a view salva ou exclui o objeto; os signals medem no `pre_save`/`pre_delete` e chamam o recálculo no `post_save`/`post_delete` ([views_config.py:70](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/core/views_config.py:70), [signals.py:38](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/core/signals.py:38), [signals.py:97](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/core/signals.py:97)). Cadastro e feriado chegam a `recalcular_por_evento`, que usa `on_commit`, não uma fila de jobs ([fechamento.py:2294](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/ponto/services/fechamento.py:2294), [fechamento.py:2338](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/ponto/services/fechamento.py:2338)).
-
-   O laudo fornecido relata **132,3 s** para template, **430,2 s** para feriado nacional e **252,8 s** para municipal; são números atribuídos à sombra, sem log disponível para conferência independente [não verificado]. A sonda usa `perf_counter` e, para feriados, mede explicitamente o `pre_save`; portanto esses números não comprovam, por si só, o tempo total de um POST HTTP completo ([folha_c20_custo_e_diff.py:151](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/scripts/folha_c20_custo_e_diff.py:151), [folha_c20_custo_e_diff.py:206](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/scripts/folha_c20_custo_e_diff.py:206)). O comentário dos 243 ms refere-se à amostra de **um colaborador**, e não demonstra o custo de frota ([fechamento.py:2180](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/ponto/services/fechamento.py:2180)).
-
-2. **Job e escritor.** O escritor canônico dos números é `recalcular_fechamento_mes`, que grava `FechamentoMensal`; o caminho por evento já o chama ([fechamento.py:674](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/ponto/services/fechamento.py:674), [fechamento.py:2264](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/ponto/services/fechamento.py:2264)).
-
-   **Existe infraestrutura de job**, mas a encontrada é específica de holerite: `EnvioHolerite` registra o trabalho e a view dispara um comando em subprocesso; há também o job de lote de holerite ([holerite/models.py:236](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/holerite/models.py:236), [holerite/views.py:635](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/holerite/views.py:635), [holerite/views.py:650](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/holerite/views.py:650)). **Não foi demonstrada uma fila já consumidora do recálculo de folha, nem que esse job específico possa recebê-lo sem adaptação** [não verificado]. Há um padrão existente de subprocesso a avaliar; a necessidade exata de novo consumidor, tabela ou cron permanece [não verificado]. Isso exige decisão de desenho; não se pode afirmar que o aval já identificou um caminho pronto.
-
-3. **Laudo, itens 2–4.**
-   - A sonda de custo executa template e feriados nacional/municipal; `medir_frota` lê somente a janela atual e a guardada ([folha_c20_custo_e_diff.py:87](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/scripts/folha_c20_custo_e_diff.py:87), [folha_c20_custo_e_diff.py:206](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/scripts/folha_c20_custo_e_diff.py:206)). Regime, régua sindical e convenção têm caminhos de medição e recálculo próprios ([estrutura.py:18](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/colaboradores/services/estrutura.py:18), [views_config.py:327](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/core/views_config.py:327), [aplicacao_convencao.py:100](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/core/services/aplicacao_convencao.py:100)). A ausência desses atos no **resultado raspado** e os alvos específicos fora do relatório são relatos do laudo, cujo `diff.json` não está disponível [não verificado].
-   - **Confirmado:** `num(None)` vira `0.0`, e colaborador sem fechamento recebe campos zerados quando seus IDs são passados ([diff_frota.py:36](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/ponto/services/diff_frota.py:36), [diff_frota.py:66](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/ponto/services/diff_frota.py:66)).
-   - A mensagem `padrao=n/a (medida)` de `d3d327786` e a ausência da linha em `608330adc` são afirmadas pelo laudo fornecido; **não pude confirmar os commits**, pois esta cópia não contém metadados Git [não verificado]. O código confirma que o caminho tratado chama o escritor do gravado ([fechamento.py:2338](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/ponto/services/fechamento.py:2338), [fechamento.py:2264](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/ponto/services/fechamento.py:2264)).
-
-4. **Exportadas.** A guarda atual contém 09/2026 e protege empresas com exportação vigente nessa competência; fora das competências cadastradas, `empresas_com_competencia_guardada` retorna lista vazia ([fechamento.py:39](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/ponto/services/fechamento.py:39), [fechamento.py:1909](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/ponto/services/fechamento.py:1909)). O próprio escritor prevê recalcular exportadas com trilha ([fechamento.py:780](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/ponto/services/fechamento.py:780)). Quais exportadas existem e seriam alcançadas nos dados atuais: [não verificado].
-
-5. **Contradição do aval.** A proibição literal de tocar competência exportada é mais ampla que a proteção implementada pela guarda; além disso, a saída para fila determinada pelo aval ainda não está identificada como caminho pronto para folha ([fechamento.py:1917](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/ponto/services/fechamento.py:1917), [holerite/views.py:650](/home/ronald/codex_ws/ce776a7ddc973c33d8db94b479da7b12c3cfc8e8/app/holerite/views.py:650)). O hash da cópia e o estado da main também não puderam ser conferidos sem Git [não verificado].
-
-Não executei a obra nem criei `r.md`, conforme a regra de somente leitura. [nao verificado]
-
-_12486 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12488 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
