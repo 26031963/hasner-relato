@@ -3337,6 +3337,13 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 10:49 colhido SELOS-GRAVAM-NA-RAIZ construtor_c4/r.rc (10:48 rc=124): Codex estourou o tempo sem resposta e sem diff; refeito como construtor_c4b em /home/ronald/wt-codex-selos-gravam-na-raiz-104932, mesmo pedido
 - 10:49 causa do rc=124 da construtor_c4: o provedor do Codex respondeu "Selected model is at capacity" e 429 ate o tempo acabar (logs/codex/SELOS-GRAVAM-NA-RAIZ_20261212_101632_3625280.jsonl)
 - 10:50 DESPACHO HOOK-STOP-9G-1012-1335: arvore 361441b81 = 306d8a848 (SELO-SO) + bfa50f9de, sem arquivo em comum; inteira_v7 na pista, integral_v7 dos 3 selos armada apos a da SELO-SO; a CRON espera a PERGUNTA DE DESENHO e nao segura a HOOK
+- 10:55 CRON-NAO-CABE-SOMBRA-87-MIN grade_c17 encerrada pela sessao: 9 min presa em "Selected model is at capacity", sem resposta; refeita em grade_c17b, mesmo pedido
+- 10:56 colhido LIMPEZA-2-ALARME-1212-0850 ver_c4/r.rc (10:54 rc=0): bloqueia 4 (c2 = 3), mesmo arquivo no onde (CLAUDE.md:178); LACO disparado (PARADA 3 c), sem construtor novo ate a leitura decidir
+- 10:56 DESPACHO LIMPEZA-2-ALARME-1212-0850: laco_c4 (continuar, reduzir ou redesenhar) -> Codex leitura
+- 10:56 colhido PAR-PELO-TURNO construtor_p34a/r.rc (10:55 rc=0): producao em 8 arquivos (238+/172-), suite Django nao rodada; espera a p34b (testes) para juntar
+- 10:57 colhido SELOS-GRAVAM-NA-RAIZ construtor_c4b/r.rc (10:56 rc=0): isencao pede estrutura e declaracao; selo vermelho so pelos 2 orfaos L-111 que ja estao na main; commit e28d71e7c na copia
+- 10:57 DESPACHO SELOS-GRAVAM-NA-RAIZ: ver_c4 -> Codex verificador | SELO-SO: lancador pouso_c4 pronto, exige integral_c4 e inteira_c4 rc=0 e o laudo do opus final
+- 10:58 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 verif_c25/r.rc (10:57 rc=0): bloqueia 1 em app/relatorios/views_pend.py:52, igual a verif_c24; LACO disparado, sem construtor ate decidir. DESPACHO INTERVALO-ABAIXO-DO-MINIMO-1112-0912: laco_c25 -> Codex leitura
 POUSADA CATRACA-SEM-LINHA (16:24; merge 619378aa5, deploy ok, logs/CATRACA-SEM-LINHA/pouso/r.rc): DESENHO CATRACA-SEM-LINHA: lei=juiz unico pergunta=a reprovacao c2f (trilha de commit, citacoes falsas de app/r.md) curada por squash 2011c121d sem mudar a arvore solta o merge com a arvore bf6c2f3e5 igual a reprovada? sim, aval LIBERA-B3-CATRACA-0512-1515 (16:23), contagens lidas de uma fonte so em app/core/medida_turno_do_par.py:228
 RESPONDIDA por LIBERA-B3-CATRACA-0512-1515 (16:23; DESENHO lei=juiz unico, pouso relancado logs/CATRACA-SEM-LINHA/pouso/r.rc): era: PAREI: ! B3-CATRACA-SEM-LINHA | espera Ronald -- pouso recusado pelo B3 (logs/CATRACA-SEM-LINHA/pouso/pouso.log, rc=3 14:40; merge abortado, main intacta): a reprovacao c2f foi de TRILHA DE COMMIT (citacoes falsas de app/r.md nos corpos), curada pelo squash 2011c121d SEM mudar a arvore; o opus final NOVO APROVOU com ERRO-BOBO arvore=bf6c2f3e5 (laudo logs/CATRACA-SEM-LINHA/final/laudo_final_novo.md), mas bf6c2f3e5 == a reprovada 4f153ae42 fora de app/docs (git diff vazio), e o B3 so solta por ERRO-BOBO arvore que DIFERE de toda reprovada (bin/disjuntor.py::_prova_solta). Arvore pronta: commit 2011c121d, inteira_c2f verde, lanca.sh pronto em logs/CATRACA-SEM-LINHA/pouso/. Trava o pouso do DIA (ordem RAMO2 -> CATRACA -> DIA); as voltas seguem.
 
@@ -7945,6 +7952,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 10:58:12 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0630639d00 (586 car., na trilha privada)
 
 **12/12 10:33:03 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:a288bac8b7 (1257 car., na trilha privada)
 
