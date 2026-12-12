@@ -3675,6 +3675,8 @@ DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script
 - 15:22 colhido PAR-PELO-TURNO volta_p37/r.rc (15:17 rc=1): vermelha, 45 falhas e 66 erros, 106 testes; 104 nao estavam na volta da p35. Regressao da propria obra que o recorte nao cobria. 61 caem por folgas_do_periodo ausente nos dubles; o resto mexe em minutos. Vai para a p38.
 - 15:24 AVAIS CRON-POUSA-1212-1525 e HE-12X36-1212-1525 recebidos: substituem inteiros o 1510 e o 1505. DESPACHO CRON-POUSA-1212-1525: conferencia -> Codex. DESPACHO HE-12X36-1212-1525: conferencia -> Codex. Nada se executa antes do verde.
 - 15:26 AVAL HE-12X36-1212-1530 substitui o 1505 e o 1525; a conferencia do 1525 foi encerrada sem laudo. DESPACHO HE-12X36-1212-1530: conferencia -> Codex (logs/avais/HE-12X36-1212-1530/r.rc). CRON-POUSA-1212-1525 repetido: ja recebido 15:24, em conferencia.
+- 17:30 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 construtor_c32/r.rc (17:27 rc=0): bloqueia 1, conferencia das fixtures c14; conferido: os dois arquivos sao iguais aos da base da obra, nada a repor. Commit cd8a2b2a6; recorte_c32 no ar com M1-M5 e o RED da producao c31b. fatia k/?
+- 17:27 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_a27/r.rc (17:26 rc=0): bloqueia 2, so os dubles do O66 e do C7 fora da lista de arquivos do brief; decisao tecnica: os dois expoem o predicado real, 20 testes verdes. Commit b258fa7f9; recorte_a27 no ar com 6 mutantes e o RED da producao a26. fatia k/?
 - 17:24 colhido LIMPEZA-3-DISCO-1212-1318 laco_c6/r.rc (17:23 rc=0): a c6 nao aplica; recomenda ato unico conferido item a item sobre as 77 copias (5,72 GiB), sem codigo permanente. O aval 1318 manda fazer em bin/retencao_disco.py, entao falta a palavra do Ronald. Nada apagado; disco em 74%. fatia k/?
 - 17:23 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 volta_c31b/r.rc (17:21 rc=0): volta verde, 19979 testes; so medida, a c32 a substitui. fatia k/?
 - 17:23 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c32/r.rc (17:21 rc=1): nao construiu; o login do Codex nao renova. Brief e copia prontos para relancar. fatia k/?
@@ -8473,6 +8475,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 17:26:51 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c410330ffe (937 car., na trilha privada)
 
 **12/12 17:12:14 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:876d96b9f9 (2830 car., na trilha privada)
 

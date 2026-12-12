@@ -1,7 +1,79 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 17:23** · publicado em **12/12/2026 17:23** (UTC-3)
+> Ultima resposta processada: **12/12/2026 17:27** · publicado em **12/12/2026 17:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 17:27 · sessao 513ac0237e95 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
+
+A cura c32 e as provas estão no [r.md](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-171550/app/r.md:1). A guarda preserva as recusas da base na faixa de 15 min, usa a leitura datada acima de 360 min e compartilha a derivação de modo entre o Admin e o `save()`. O quadro do DP tem provas para a 157 sintética e para o vínculo que começa hoje. [Cura e provas](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-171550/app/r.md:3)
+
+| Mutante | Regra removida | Teste que deve matá-lo | [nao verificado]
+|---|---|---|
+| [M1](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-171550/app/mutantes_32/M1.patch:4) | Estende a leitura datada a toda jornada | `test_save_preserva_piso15_do_hpd_em_folga_e_aceita_hpd_fixo_sem_par` |
+| [M2](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-171550/app/mutantes_32/M2.patch:4) | Retira a dispensa dos HPDs de sábado e domingo | `test_save_dispensa_piso60_no_hpd_indenizavel_de_sabado_e_domingo` |
+| [M3](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-171550/app/mutantes_32/M3.patch:4) | Troca início inclusivo por `< hoje` | `test_vinculo_que_comeca_hoje_entra_no_quadro` |
+| [M4](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-171550/app/mutantes_32/M4.patch:4) | Faz o Admin validar o modo recebido | `test_post_admin_hpd_59_mostra_motivo_e_hpd_60_salva` |
+| [M5](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-171550/app/mutantes_32/M5.patch:4) | Faz o piso de 60 aceitar 59 min | `test_save_piso60_padrao_e_hpd_fixo_0_59_60` |
+
+Os cinco patches passaram em `git apply --check -p1`. As sondas em memória reproduziram os motivos dos REDs. A execução Django e a certificação pelo Code e pelo Opus estão [nao verificado]. [Registro das verificações](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-171550/app/r.md:16)
+
+**Fecho bloqueado pela conferência das fixtures c14.** Três flags explícitas foram revertidas em dois arquivos fora da lista de edição. A correspondência com as fixtures de 09–18 citadas no laço está [nao verificado]. [Pendência de fecho](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-171550/app/r.md:30)
+
+## 12/12 17:26 · sessao a622819ed8f6 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: bloqueia 2 | proximo: autorizar o ajuste dos dublês O66 e C7 | onde: app/ponto/services/cartorio.py:1680
+
+As quatro provas dirigidas falharam na a26 e passaram na candidata. O D5 da a26 contou carimbo vencido como completável, e o TSV omitiu a testemunha que o juiz devolveu. Na candidata, os seis mutantes provocaram falhas de asserção nos testes indicados abaixo. `app/ponto/tests/test_dia_da_batida_resto35a8.py:661` `app/ponto/tests/test_dia_da_batida_resto35a8.py:781`
+
+**Bloqueio.** Dois testes existentes falham com `ImportError` porque seus dublês de `ponto.supra_juiz` precisam expor o predicado extraído. Parei no limite dos arquivos autorizados. `app/chamados/tests/test_o66_classe_c_memoria.py:108` `app/chamados/tests/test_o66_classe_c_memoria.py:416` `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:117` `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:158`
+
+### Mudanças por arquivo
+
+| Arquivo | Sai | Entra |
+|---|---|---|
+| `app/ponto/services/cartorio.py` | Reconstrução do marcador com protestos antigos, a26:1583 e a26:1653. | Lavra e D5 usam o predicado com grade, teto e piso do ato. Carimbo vencido ou legado incompatível vai à fila sem escrita. `app/ponto/services/cartorio.py:1672` `app/ponto/services/cartorio.py:1688` `app/ponto/services/cartorio.py:989` |
+| `app/ponto/supra_juiz.py` | Condições do marcador embutidas nos ramos da classificação, a26:358 e a26:505. | Predicado puro compartilhado, incluindo a parcial toda dispensada e o marcador `0`. `app/ponto/supra_juiz.py:227` `app/ponto/supra_juiz.py:390` `app/ponto/supra_juiz.py:533` |
+| `app/chamados/management/commands/medir_ramo_slot_celula.py` | Descarte do terceiro retorno, a26:109. | `testemunha_id` publica o retorno do juiz e fica vazia quando ele devolve `None`. A candidata bruta conserva sua fonte. A coleta exige ambos os limites para registrar uma janela por filtro de timestamp. `app/chamados/management/commands/medir_ramo_slot_celula.py:89` `app/chamados/management/commands/medir_ramo_slot_celula.py:111` `app/chamados/management/commands/medir_ramo_slot_celula.py:158` `app/chamados/management/commands/medir_ramo_slot_celula.py:235` |
+| `app/ponto/tests/test_dia_da_batida_resto35a8.py` | Cenário TSV com uma única candidata, a26:658. | Quatro provas dirigidas, incluindo PK bruta 1 e testemunha 2, carimbos válidos e vencidos, e zero chamadas à classificação no D5. `app/ponto/tests/test_dia_da_batida_resto35a8.py:661` `app/ponto/tests/test_dia_da_batida_resto35a8.py:792` |
+| `app/ponto/tests/test_e3_status_lavrado.py` | A prova de entregue verificava só o status, a26:324. | A prova também exige os rótulos e zero classificações no complemento. `app/ponto/tests/test_e3_status_lavrado.py:317` `app/ponto/tests/test_e3_status_lavrado.py:329` |
+| `app/chamados/tests/test_medir_ramo_slot_celula.py` | Cabeçalho sem testemunha, a26:70. | A prova do comando exige a PK vinculada e a fonte `sonda` da candidata bruta. `app/chamados/tests/test_medir_ramo_slot_celula.py:70` `app/chamados/tests/test_medir_ramo_slot_celula.py:80` `app/chamados/tests/test_medir_ramo_slot_celula.py:89` |
+
+### Mutantes
+
+| Patch | Regra retirada e teste que acusa | [nao verificado]
+|---|---|
+| [M1](/home/ronald/wt-codex-dia-da-batida-juiz-unico-171635/app/mutantes_27/M1-aceitar-nominal-vencido.patch:4) | Aceita o hash nominal antigo quando o ato exige `1`. `test_D5_nominal_vencido_vai_para_fila_sem_classificar` · `app/ponto/tests/test_dia_da_batida_resto35a8.py:792` |
+| [M2](/home/ronald/wt-codex-dia-da-batida-juiz-unico-171635/app/mutantes_27/M2-aceitar-marcador-zero-vencido.patch:4) | Aceita o hash com `0` depois que o marcador passa a `None`. `test_D5_marcador_zero_vencido_vai_para_fila` · `app/ponto/tests/test_dia_da_batida_resto35a8.py:808` |
+| [M3](/home/ronald/wt-codex-dia-da-batida-juiz-unico-171635/app/mutantes_27/M3-reclassificar-no-D5.patch:4) | Chama o classificador dentro do D5. `test_D5_carimbos_validos_e_legados_respeitam_a_lavra` · `app/ponto/tests/test_dia_da_batida_resto35a8.py:828` |
+| [M4](/home/ronald/wt-codex-dia-da-batida-juiz-unico-171635/app/mutantes_27/M4-aceitar-legado-vencido.patch:4) | Remove do D5 a guarda do legado vencido com hash nominal igual. `test_D5_carimbos_validos_e_legados_respeitam_a_lavra` · `app/ponto/tests/test_dia_da_batida_resto35a8.py:828` |
+| [M5](/home/ronald/wt-codex-dia-da-batida-juiz-unico-171635/app/mutantes_27/M5-publicar-primeira-candidata.patch:4) | Publica a primeira candidata bruta como testemunha. `test_TSV_avulso_publica_a_PK_aceita_pelo_juiz` · `app/ponto/tests/test_dia_da_batida_resto35a8.py:661` |
+| [M6](/home/ronald/wt-codex-dia-da-batida-juiz-unico-171635/app/mutantes_27/M6-tratar-teto-como-janela.patch:4) | Aceita o filtro só de teto como janela de vínculo. `test_TSV_avulso_publica_a_PK_aceita_pelo_juiz` · `app/ponto/tests/test_dia_da_batida_resto35a8.py:728` |
+
+Os patches passaram em `patch --dry-run -p1`, e as contagens do selo bateram nos dez módulos. A aplicação com `git apply -p1`, a suíte Django, a reaplicação dos mutantes anteriores, a incidência em produção e os efeitos em folha e TXT ficam [nao verificado]. A certificação fica com o Code e o opus verificador. `app/mutantes_27/M1-aceitar-nominal-vencido.patch:1` `app/chamados/tests/test_e4c_f5_duble_conforme.py:20`
+
+Comando para o Code após ajustar os dublês. `app/manage.py:18`
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 manage.py test \
+  ponto.tests.test_dia_da_batida_resto35a8 \
+  ponto.tests.test_e3_status_lavrado \
+  chamados.tests.test_medir_ramo_slot_celula \
+  chamados.tests.test_o66_classe_c_memoria \
+  ponto.tests.test_c7_razao_sobra_sem_banco \
+  chamados.tests.test_e4c_f5_duble_conforme
+```
+
+```text
+Alinha o carimbo do D5 à lavra e publica a testemunha do P13
+
+Usa o efeito do piso calculado pelo supra-juiz para comparar a impressão
+do ato e encaminha o carimbo vencido à fila do Cartório.
+Publica no TSV a testemunha devolvida pelo juiz do slot e preserva
+a fonte da candidata bruta.
+
+OBRA: DIA-DA-BATIDA-JUIZ-UNICO
+LEI-AKITA: origem=ponto/supra_juiz.py:227, testemunha=chamados/juizes.py:839 e chamados/juizes.py:904, RED=ponto/tests/test_dia_da_batida_resto35a8.py:661 e :792 e :808 e :828, quem-mais-le=ponto/services/cartorio.py:989 e chamados/management/commands/medir_ramo_slot_celula.py:111, juizes novos=0, padrao=Single Source of Truth
+```
 
 ## 12/12 17:23 · sessao 9696f73f328c · LIMPEZA-3-DISCO-1212-1318 · leitura · origem=Code
 
@@ -1445,71 +1517,4 @@ O leitor percorre os caminhos na ordem do diff e para na primeira classe devolvi
 | SELO-SO-QUANDO-MUDA-1212-0840 | 1 | 0 | 1 | 0 | 0 | `x_voltas.txt:1561` |
 | VERMELHO-DE-BASE-0612-2210 | 1 | 0 | 1 | 0 | 0 | `x_voltas.txt:1563` |
 
-## 12/12 16:33 · sessao 62fe3728725e · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: achado 4 | proximo: sessão rodar os quatro testes e conferir os REDs | onde: app/ponto/tests/test_o280_bateria_da_lei.py:158
-
-As quatro correções ficaram nos testes. Os caminhos de produção já fornecem a versão de HE pela empresa e entregam o vínculo com colaborador ao motor. A conta de HE ficou intacta. [app/core/regua_cct.py:439] [app/ponto/management/commands/vigiar_motor_autoridade.py:58] [app/ponto/services/espelho.py:1152] [app/escala/models.py:872] [nao verificado]
-
-| Caso | Causa, cura e mutante |
-|---|---|
-| **B-O272** | `julgar_o_dia` montava o motor sem versão. Agora chama `versao_para` com a data julgada, a empresa e `assunto='he'`. O seletor retorna v1 para 02/09/2026. **Mutante:** retirar `versao_he_para` dessa montagem. O RED fornecido é o `RuntimeError` de versão ausente. [app/ponto/tests/test_o280_bateria_da_lei.py:158] [app/ponto/services/cartorio.py:286] [app/ponto/motor_calculo_v2.py:3371] |
-| **PDF da comp. 12** | O vínculo do dublê omitia o colaborador que a régua de tolerância lê. Completei o vínculo e alimentei o motor com o seletor real. Com corte 21, a véspera julgada em 20/11 recebe HE v6. **Mutante:** retirar `vinculo.colaborador = colab`. A consulta volta a acessar o atributo ausente. [app/ponto/tests/test_ramo2_heranca_vao.py:705] [app/ponto/tests/test_ramo2_heranca_vao.py:732] [app/ponto/motor_calculo_v2.py:2331] |
-| **Censo do motor** | `_faixas_do_excedente_da_jornada` calcula e distribui as faixas entre pares já julgados, com um limite e uma tolerância por jornada. `_apurar_excedente_da_jornada` seleciona a conta pela versão e publica as faixas nos períodos. Registrei as duas responsabilidades e os dois nomes. **Mutante:** voltar o total esperado a 14. A medida encontrou 14 em `MotorBase` e dois em `Motor12x36`. [app/ponto/motor_calculo_v2.py:3345] [app/ponto/motor_calculo_v2.py:3362] [app/ponto/tests/test_contract_juiz_batida.py:360] |
-| **Publicação A2** | `Motor12x36.calcular_periodo` entra em `A2_menos_A1` porque o `append` reúne o período já julgado e sua duração. O detector amplo reconhece a forma da tupla. Os contadores seguem em 9 pareadores e 53 derivações de dia. **Mutante:** omitir a entrada de `CLASSIFICAR`. A comparação direta com a publicação voltou a divergir com o registro anterior. [app/ponto/motor_calculo_v2.py:3319] [app/core/medida_turno_do_par.py:197] [app/core/medida_turno_do_par.py:431] [app/core/tests/test_medida_turno_do_par.py:340] |
-
-**Outros testes encontrados com montagem sem versão e dois pares publicados na mesma jornada de 12x36** [nao verificado]
-
-- Cauda posicional noturna, pontualidade da cauda e janela com recorte. O caso de releitura publica também dois pares, dos quais um é C9 e fica fora do acúmulo de HE comum. [app/ponto/tests/test_par_pelo_turno_p1.py:275] [app/ponto/tests/test_par_pelo_turno_p6.py:72] [app/ponto/tests/test_par_pelo_turno_p36.py:67] [app/ponto/tests/test_par_pelo_turno_p6.py:31] [app/ponto/motor_calculo_v2.py:3318]
-- As duas ordens da troca noturno/diurno e o resumo que recorta a cauda pelo dia publicado. [app/ponto/tests/test_ramo2_heranca_vao.py:422] [app/ponto/tests/test_ramo2_heranca_vao.py:458] [app/ponto/tests/test_ramo2_heranca_vao.py:462] [app/ponto/tests/test_ramo2_heranca_vao.py:768] [nao verificado]
-- O RED da D9 omite a versão de propósito. Na bateria O280, B-O272b, FN2 e FD6 também passam pela costura corrigida. [app/ponto/tests/test_he_12x36_por_jornada.py:226] [app/ponto/tests/test_o280_bateria_da_lei.py:2549] [app/ponto/tests/test_o280_bateria_da_lei.py:5940] [app/ponto/tests/test_o280_bateria_da_lei.py:5969]
-
-A costura também é chamada pelas baterias de DiaPago e de feriado intermitente. O PDF e a tela leem a apuração do espelho. [app/ponto/tests/test_bob_dia_pago_se_contradiz.py:106] [app/ponto/tests/test_s6_intermitente_feriado.py:99] [app/relatorios/pdf_espelho.py:178] [app/ponto/services/espelho.py:1283]
-
-Conferi a publicação AST e a vigência das duas datas. Resultado da suíte, execução dos mutantes nos testes, chamadas dinâmicas fora da busca estática e impacto de produção [nao verificado]. [nao verificado]
-
-```text
-PAR-PELO-TURNO he_c3: alinhar os dublês de HE e os censos
-
-Alimentar a versão de HE pelo seletor da empresa, completar o vínculo
-do dublê do PDF e registrar os dois ajudantes e o candidato A2.
-
-OBRA: PAR-PELO-TURNO
-LEI-AKITA: origem=app/ponto/services/cartorio.py:286, testemunha=app/core/regua_cct.py:439, RED=app/ponto/tests/test_o280_bateria_da_lei.py:2480 e app/ponto/tests/test_ramo2_heranca_vao.py:699, quem-mais-le=app/ponto/services/espelho.py:1152 e app/relatorios/pdf_espelho.py:178, juizes novos=0, padrao=Single Source of Truth
-```
-
-## 12/12 16:32 · sessao 0951fc3fedba · MAPA-LIGADO-1212-1306 · leitura · origem=Code
-
-RESUMO: bloqueia 2 | proximo: conferir o diff da PAR e medir a coleta sem truncar a prova | onde: bin/suite_impacto.py:235, bin/suite.sh:758
-
-**1. Dentro do job de pouso.** A ligação atual está bloqueada. A porta envia SHA, labels e paralelo opcional. O motivo `pouso` fica no cliente, então o runner remoto não tem, pelo pedido mostrado, como distinguir uma inteira de pouso de uma inteira pré-Opus. O RELATO registra que a foto da pista deixa `bin/` de fora, onde moram o gerador e o runner. Além disso, a chamada atual do gerador passa `--testrunner`, que o certificador recusa ao ler o argv real. `bin/suite.sh:665–669,813–824`, `app/docs/RELATO.md:1495`, `bin/suite_impacto_mapa.py:472–484`, `app/core/tests/test_ambiente_do_run.py:50–56`, `bin/pista_certifica.sh:86–106`.
-
-O log abre uma possibilidade técnica com os mesmos verbos. Um runner importável pelo app, selecionado no CI, poderia instrumentar a própria execução mantendo o argv e emitir o mapa em um bloco de log que o coletor remontaria. Hoje o CI escolhe o runner de quarentena, `RunnerComMapa` só grava o inventário, e o gerador só anuncia o resumo do TSV. Disponibilidade dos módulos e do `coverage` nas duas pistas, transporte íntegro e enquadramento desse formato novo na proibição de instrumento novo **[nao verificado]**. `app/config/settings/ci.py:38–40`, `bin/suite_impacto_runner.py:8–14`, `bin/suite_impacto_mapa.py:437–445`, `bin/suite.sh:756–792`, `x_aval.txt:1`.
-
-**Volume.** O aval registra três gerações de 30/10. O arquivo histórico cita um mapa completo, `e54eae6e`. Bytes e linhas das três gerações **[nao verificado]**. No formato atual, uma inteira de ~20 mil testes já dá ~20 mil linhas `T`, mais cabeçalho, vínculos `L` por arquivo/linha/módulo e vínculos `F` de fonte. O cliente pede **1.000.000 de linhas**, carrega o log inteiro numa variável, reimprime o conteúdo e entrega o bruto ao certificador, que o copia e varre. As linhas `T`, `L` e `F` não colidem com os marcadores. O volume aumenta transferência, memória e leitura. Se o remoto devolver uma cauda que corte `AMBIENTE`, `Found`, `Ran` ou a lista de podados, a prova pode falhar. Limite efetivo e truncamento nas pistas **[nao verificado]**. `x_aval.txt:1`, `app/docs/RELATO-ARQUIVO.md:47926–47928`, `bin/suite_impacto_mapa.py:407–445`, `bin/suite.sh:756–792`, `bin/pista_certifica.sh:33–56,73–111`.
-
-**2. Rotas existentes depois do pouso** [nao verificado]
-
-| Rota e chamador | Trava, atraso e alcance do aval |
-|---|---|
-| **VM, pela sessão.** O lançador atual pode chamar o gerador no ramo de deploy OK, com retrato do SHA pousado. | É uma segunda inteira. A trava de teste fica ocupada pelo comando inteiro, incluindo combinação e gravação se estiverem no mesmo comando. Os 3.600 s limitam a espera pela vaga e os 7.200 s limitam o subprocesso dos testes. Duração real **[nao verificado]**. Atrasa régua, pre-push, vigia e outras suítes da VM. Em síncrono, atrasa também o recibo do lançador. Cumpre o gatilho depois de cada pouso, mas a medição vem de outra corrida, contrariando a regra de uma suíte por árvore quando a árvore é a mesma. `x_lanca_pouso.txt:31–39`, `bin/arvore_do_push.sh:94–103`, `bin/trava_teste.sh:21–42`, `bin/suite_impacto_mapa.py:479–505`, `.claude/skills/raias-e-pouso/SKILL.md:41–48`. |
-| **Vigia da árvore, pelo cron.** O cron declara uma passada a cada hora no `:05`, inclusive `00:05`. | Já roda inteira com paralelo 2 e banco próprio, sob a mesma trava de teste. Instrumentar uma passada que já rodaria acrescenta o tempo de coverage e gravação à ocupação da trava e adia o veredito do vigia. O retrato vivo não prova o SHA. É preciso fixar o commit da `main` para publicar. A auditoria histórica registrou o vigia pausado. Ativação e duração atuais **[nao verificado]**. Cabe na cláusula noturna complementar, sem cobrir cada pouso. `app/config/crons.py:292–296`, `bin/vigia_arvore.sh:16–25,36–64,71–106`, `app/docs/BACKLOG.md:3269`, `x_aval.txt:1`. |
-| **Integrador e pre-push.** O timer do integrador chama a régua do lote. O hook roda no push quando o carimbo não dispensa o arsenal. | Ambos usam a trava de teste. Reaproveitar a corrida acrescentaria o tempo da instrumentação ao lote ou ao push **[nao verificado]**. A régua do integrador antecede o deploy final e o pre-push pode pular a inteira. Nenhum cobre todos os pousos manuais. `bin/hasner-integrador.timer:1–7`, `app/core/integrador_lote.py:367–381,636–640,739–756`, `bin/regua.sh:165–169`, `bin/pre-push.sh:52–74,142–145`. |
-
-**3. Menor diff.** Pelos dados disponíveis, **nenhum diff de ligação do gerador fecha o pronto literal**. O menor diff versionado para publicar um mapa é `bin/vigia_arvore.sh`, reaproveitando uma passada noturna e o gerador existente, mais `app/docs/RELATO.md` quando houver efeito medido. Ele deixa de cumprir a geração em toda inteira verde de pouso. Para disparar a cada pouso, o menor ponto é o lançador que a sessão já escreve em `logs/`, no ramo de deploy OK. Esse caminho acrescenta a corrida da VM. Em ambos, a publicação deve conferir o SHA e o `HEAD` antes da troca atômica, para uma geração atrasada não sobrescrever a mais nova. O leitor da cópia resolve o commit e faz o diff. A ancestralidade pedida pelo aval precisa ser conferida na candidata. `bin/vigia_arvore.sh:36–88`, `bin/suite_impacto_mapa.py:437–459,501–505`, `bin/suite_impacto.py:220–239`, `x_lanca_pouso.txt:31–39`, `.gitignore:53`, `.claude/skills/raias-e-pouso/SKILL.md:67–72`, `x_aval.txt:1`.
-
-A PAR faz parte do próprio aceite. **Se o template informado continuar no delta contra o SHA publicado, a próxima volta cai em `INTEIRA` mesmo com mapa fresco.** O diff exato da próxima candidata **[nao verificado]**. O selo de host também pode encerrar a volta antes da seleção, como já ocorreu na PAR. Com delta elegível e execução real, o RELATO precisa registrar SHA, decisão, `Ran` e `tempo_s` antes × depois. `x_censo.md:39,59`, `bin/suite_impacto.py:93–116,235–239,289–317`, `app/docs/RELATO.md:1378`, `bin/volta_intermediaria.sh:42–58,71–75`.
-
-**4. O ganho paga o custo? [nao verificado].**
-
-- **Conta conhecida.** 36 ocorrências × ~22 min = **~792 min, ou 13 h 12 min de execução acumulada de referência**, para inteiras de ~20 mil testes. Voltas/dia = `36 ÷ dias da amostra`. O número de dias **[nao verificado]**. `x_aval.txt:1`. [nao verificado]
-- **Quedas mesmo com mapa.** O censo identifica **um diff informado**, a PAR por template. O RELATO cita um Python novo em um brief anterior da mesma PAR. Seu status `A` contra o SHA que seria publicado **[nao verificado]**. O total recente por template, `bin/`, migration ou Python novo **[nao verificado]**. Para obter esse total, é preciso classificar o delta de cada volta contra o mapa que estaria fresco naquele momento e contar cada diff uma vez, mesmo quando toca várias classes. `x_censo.md:39`, `app/docs/RELATO.md:4235`, `bin/suite_impacto.py:74–82,93–116,220–239`.
-- **Ponto de equilíbrio.** Somar `tempo da inteira − tempo do recorte` das voltas elegíveis. Descontar o adicional de coverage e coleta por pouso, ou o tempo total das gerações extras na VM. Para o vigia, descontar o adicional sobre a passada comum quando ela já ocorreria. Faltam horários de voltas e pousos, idade do mapa, tempos dos recortes e um A/B no mesmo SHA, host, imagem, labels e paralelo, separando fila de execução. Os **1.471 s** históricos são de uma geração vermelha com **12.731** testes. A corrida comum citada teve **13.521** em outra árvore. Esse par não mede o adicional de coverage. `x_censo.md:27,43`, `app/docs/RELATO-ARQUIVO.md:47926–47928`, `bin/suite_impacto_mapa.py:479–505`, `bin/suite_impacto_estado.py:14–44`.
-
-**5. ENTRADA-DE-OBRA.** O aval chama a entrega de **fatia** da SUITE-POR-IMPACTO, já registrada. Se aplicar as três perguntas como entrada de obra nova, **3/3 não está demonstrado**. `x_aval.txt:1`, `app/docs/BACKLOG.md:1188`, `CLAUDE.md:225–230`.
-
-1. **Já faz?** O gerador existe. A entrega operacional é a lacuna medida pelo aval, com zero `mapa.tsv`. `bin/suite_impacto_mapa.py:509–527`, `x_aval.txt:1`.
-2. **Quanto afeta?** Há 36 voltas de referência. Colabs, dias afetados e dinheiro errado já exportado **[nao verificado]**. A contagem de voltas não responde ao critério literal. `x_aval.txt:1`, `CLAUDE.md:226–230`.
-3. **Cabe na origem?** Sim como desenho, ligando o gerador à inteira que mede a árvore. A ligação certificável e a entrega pelo log ainda precisam de prova. O cron cobre a geração complementar. `bin/suite_impacto_mapa.py:449–505`, `bin/pista_certifica.sh:86–111`, `bin/suite.sh:756–792`, `x_aval.txt:1`.
-
-_2479 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2481 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
