@@ -1,7 +1,197 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 13:09** · publicado em **12/12/2026 13:08** (UTC-3)
+> Ultima resposta processada: **12/12/2026 13:13** · publicado em **12/12/2026 13:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 13:13 · sessao cd82a8e024aa · PAR-PELO-TURNO · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: tratar o desconto duplicado do previsto em obra própria | onde: app/ponto/motor_calculo_v2.py:3275
+
+**DECIDIDO PELA LEI L-085 + CLT art. 59 + Lei 605/49 e Súmula 172:** no recorte do teste, são **360 min de HE** (`240 + 240 − 120`) e **6 h de reflexo no DSR** (`6 h ÷ 1 dia trabalhado × 1 repouso`). O previsto se consome **uma vez por jornada**. A L-085 atribui a madrugada ao dia de início, inclusive para o DSR. A regra de excesso compara o total com o previsto do dia. Pelo critério cronológico do corte `V3-HE-ANCORA`, os primeiros 120 min do primeiro par cumprem o previsto. Sobram **120 min de HE no primeiro par e 240 min no último**. [LEIS.md:117](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/docs/LEIS.md:117) · [periodo.py:126](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/ponto/calculador/periodo.py:126) · [RELATO-ARQUIVO.md:48142](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/docs/RELATO-ARQUIVO.md:48142) · [motor_calculo_v2.py:3053](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/ponto/motor_calculo_v2.py:3053)
+
+O corte `RAMO2-LEI-A-0303-0755` confirma a unidade no caso de feriado com dois pares e vão inferior a 6 h. O `RAMO2 (b)` mantém a cauda no trabalhado e deixa sua classificação como HE sujeita à janela da L-097. Os **360 min e 6 h** valem para a base integral do caso apresentado. Autorização, habitualidade e valor efetivamente pago em produção ficam **[nao verificado]**. A L-094 trata das condições para mudança de dinheiro em deploy. [CORTES.md:658](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/docs/CORTES.md:658) · [PROMPTS.md:2846](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/docs/PROMPTS.md:2846) · [LEIS.md:112](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/docs/LEIS.md:112)
+
+**De onde vieram as 2 h.** Na main `6d4b3f393`, o mock respondia pelo instante da entrada: **240 min no primeiro par e 120 min na cauda**. O motor da época chamava `_jornada_do_dia(e)` dentro de cada par. Daí `(240 − 240) + (240 − 120) = 120 min`, que davam **2 h de reflexo**. O teste media se o DSR usava o dia herdado para somar as extras e contar os dias trabalhados, com a HE produzida pelo motor da época. A trilha aponta para o corte `HERANCA-CLASSE-LE-O-JUIZ-2911-2320`, na c11 `ae91c1ff2`. O commit exato que introduziu a asserção fica **[nao verificado]**. [Teste na main:490](/home/ronald/codex_ws/6d4b3f39324760a49e807bc0cf0fb11d814a53e9/app/ponto/tests/test_ramo2_heranca_vao.py:490) · [Motor na main:3146](/home/ronald/codex_ws/6d4b3f39324760a49e807bc0cf0fb11d814a53e9/app/ponto/motor_calculo_v2.py:3146) · [PROMPTS.md:3328](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/docs/PROMPTS.md:3328) · [RELATO-ARQUIVO.md:58104](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/docs/RELATO-ARQUIVO.md:58104)
+
+**Caminho de produção.** Sim, o ramo é alcançável quando o pareador entrega dois períodos fechados, a cauda herda o dia e ambos entram no cálculo normal do 12x36. O fechamento passa vínculo e colaborador ao motor. O mock atual é fiel à **chave por dia** e fixa os **120 min** sem consultar o cadastro real. O juiz de produção lê e memoriza o previsto do dia. Quem o desconta pela segunda vez é `Motor12x36.calcular_periodo`, chamado uma vez para cada par. Ele faz `(240 − 120) × 2 = 240 min`, e o DSR recebe **4 h** com divisor de um dia. O anexo reproduz o teste. Ocorrência e frequência desse caminho em produção ficam **[nao verificado]**. [fechamento.py:414](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/ponto/services/fechamento.py:414) · [motor_calculo_v2.py:2811](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/ponto/motor_calculo_v2.py:2811) · [Teste atual:509](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/ponto/tests/test_ramo2_heranca_vao.py:509) · [motor_calculo_v2.py:1449](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/ponto/motor_calculo_v2.py:1449) · [motor_calculo_v2.py:3275](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/ponto/motor_calculo_v2.py:3275)
+
+**Escopo.** A asserção de 2 h e o desconto por par já estavam na main `6d4b3f393`. O uso do dia herdado na consulta ao previsto expôs a duplicação. A correção da HE diária do 12x36 cabe em **obra própria**, pois o aval da PAR cobre pareamento, C9 e tratamento da cauda na janela. O teste da herança deve acompanhar a correção da origem do número. [Teste na main:498](/home/ronald/codex_ws/6d4b3f39324760a49e807bc0cf0fb11d814a53e9/app/ponto/tests/test_ramo2_heranca_vao.py:498) · [Motor na main:3151](/home/ronald/codex_ws/6d4b3f39324760a49e807bc0cf0fb11d814a53e9/app/ponto/motor_calculo_v2.py:3151) · [PROMPTS.md:2852](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/docs/PROMPTS.md:2852) · [PROMPTS.md:3667](/home/ronald/codex_ws/368259ae1afc18e457573c45de16ef9dd08bf19e/app/docs/PROMPTS.md:3667)
+
+## 12/12 13:13 · sessao d3ae037265d3 · CODEX-ESTADO-VIGIA-CAI · construtor · origem=Code
+
+RESUMO: verde 1 | proximo: Code rodar o selo completo | onde: bin/tests/test_codex_estado_evento.sh:93
+
+Na cópia, `CODEX_MIN_S` conta do fim da última execução por evento. A espera ocorre uma vez, sob o lock existente. O timestamp é gravado num único ponto, inclusive quando o evento termina sem resposta nova. [bin/codex_estado.sh:62](/home/ronald/wt-codex-codex-estado-vigia-cai-131012/bin/codex_estado.sh:62)
+
+O bloco 6b rodou isolado. Ficou vermelho na base (`rc=1`), verde com a correção (`rc=0`) e vermelho com o mutante (`rc=1`). Com o relógio fixo, as duas execuções retornaram «sem resposta final nova». Na base e no mutante, a segunda pediu zero esperas. Com a correção, pediu uma espera de 3 s. [bin/tests/test_codex_estado_evento.sh:93](/home/ronald/wt-codex-codex-estado-vigia-cai-131012/bin/tests/test_codex_estado_evento.sh:93) [nao verificado]
+
+O selo vizinho passou. A checagem isolada de `--gerar` confirmou que o hash igual preserva o arquivo e que o modo sai antes de criar estado de evento. [bin/tests/test_codex_estado.sh:122](/home/ronald/wt-codex-codex-estado-vigia-cai-131012/bin/tests/test_codex_estado.sh:122) · [bin/codex_estado.sh:33](/home/ronald/wt-codex-codex-estado-vigia-cai-131012/bin/codex_estado.sh:33) · [bin/codex_estado.sh:54](/home/ronald/wt-codex-codex-estado-vigia-cai-131012/bin/codex_estado.sh:54) [nao verificado]
+
+O selo completo ficou [nao verificado]. A preparação executa `git commit` e `git push` no repositório sintético. Este é o comando para o Code rodar a partir da raiz da cópia. [bin/tests/test_codex_estado_evento.sh:49](/home/ronald/wt-codex-codex-estado-vigia-cai-131012/bin/tests/test_codex_estado_evento.sh:49) [nao verificado]
+
+```bash
+TMPDIR="$PWD/bin" PYTHONDONTWRITEBYTECODE=1 bash bin/tests/test_codex_estado_evento.sh
+```
+
+O mutante volta a ler `ultimo_push` e só atualiza o timestamp após `git push` bem-sucedido. O diff abaixo foi aplicado com `git apply` para o RED e revertido na cópia. [bin/codex_estado.sh:65](/home/ronald/wt-codex-codex-estado-vigia-cai-131012/bin/codex_estado.sh:65) · [bin/codex_estado.sh:91](/home/ronald/wt-codex-codex-estado-vigia-cai-131012/bin/codex_estado.sh:91) [nao verificado]
+
+```diff
+--- a/bin/codex_estado.sh
++++ b/bin/codex_estado.sh
+@@ -62,13 +62,12 @@
+ exec 9>"$EST/relato.lock"
+ flock -w 600 9 || { echo "codex_estado: lock ocupado ha mais de 10 min"; exit 1; }
+ 
+-ult=$(cat "$EST/ultima_execucao" 2>/dev/null || echo 0)
++ult=$(cat "$EST/ultimo_push" 2>/dev/null || echo 0)
+ falta=$(( ult + MIN_S - $(date +%s) ))
+ [ "$falta" -gt 0 ] && sleep "$falta"       # debounce: uma espera, e o que chegou nesse meio tempo entra junto
+ 
+ T=
+ trap '
+-  date +%s > "$EST/ultima_execucao"
+   if [ -n "$T" ]; then rm -rf "${T:?}"; fi
+ ' EXIT
+ [ -d "$DEST/.git" ] || { echo "codex_estado: $DEST nao e um repo git"; exit 1; }
+@@ -89,5 +88,6 @@
+ fi
+ git commit -q -m "codex-estado $(date '+%d/%m %H:%M') -- CODEX-ESTADO (evento, sem nome/CPF)" -- CODEX-ESTADO.md || exit 1 [nao verificado]
+ git push -q origin HEAD || exit 1 [nao verificado]
++date +%s > "$EST/ultimo_push"
+ echo "$H" > "$EST/ultimo_bruto"
+ echo "codex_estado: publicado em $(git log --oneline -1 | cut -c1-9)" [nao verificado]
+```
+
+## 12/12 13:13 · sessao 495aedc5c1f4 · RETRATO-CAI-NO-LINK · construtor · origem=Code
+
+RESUMO: achado | proximo: Code roda o recorte de 26, o Ruff e os quatro mutantes | onde: app/folha/tests/test_retrato_destinos_no_core.py:62
+
+Na c1, `super().setUp()` abria o relógio de `FatosE3` em `AGORA`. Em seguida, `enterContext` abria o relógio de `AGORA + 3 dias` e agendava seu fechamento em `doCleanups`. O `tearDown` da base rodava primeiro e retirava da pilha o relógio interno. Depois, o cleanup tentava restaurar o relógio externo pela instância interna, que não tinha `fake_names`, conforme o traceback fornecido. (`app/chamados/tests/e3_fixtures.py:13`, `74dc9492a:app/folha/tests/test_retrato_destinos_no_core.py:38`)
+
+Na c2, a ordem é **abre base → abre caso → prepara e executa o caso → fecha caso → fecha base**. Cada método usa `@freeze_time(agora)` com `agora = AGORA + timedelta(days=3)`. O lambda também passou a capturar `porta=porta` por iteração. O diff ficou restrito a esse arquivo de teste, com os mesmos oito casos e as mesmas asserções. (`app/folha/tests/test_retrato_destinos_no_core.py:32`, `:62`, `:93`, `:139`, `:230`)
+
+**Labels do recorte**
+
+- `folha.tests.test_retrato_destinos_no_core` — 8 casos. Os dois afetados são `LavraESondaNoCoreTest.test_RED_lavra_atualiza_a_foto_com_o_destino_da_central_no_core` e `LavraESondaNoCoreTest.test_RED_sonda_no_core_mede_o_mesmo_estado_da_gaveta`. (`app/folha/tests/test_retrato_destinos_no_core.py:63`, `:94`, `:139`)
+- `folha.tests.test_os6_botao_do_dia_c2` — 18 casos em memória, todos passaram com `unittest`. Sintaxe e `git diff --check` também passaram. Os oito casos Django, o Ruff e a execução dos mutantes ficam **[nao verificado]**. (`app/folha/tests/test_os6_botao_do_dia_c2.py:1`, `app/folha/tests/test_retrato_destinos_no_core.py:31`, `app/ruff.toml:5`)
+
+**Os quatro mutantes seguem válidos por leitura**
+
+1. **Repor `href` na publicação.** `test_RED_lavra_atualiza_a_foto_com_o_destino_da_central_no_core` deve falhar quando o publicador tentar resolver `chamados` no core. O teste de classe também exige a ausência de `href`. (`app/chamados/services/tarefa_do_dia.py:908`, `app/config/urls_core.py:4`, `app/folha/tests/test_retrato_destinos_no_core.py:80`, `:150`)
+
+   ```diff
+   --- a/app/chamados/services/tarefa_do_dia.py
+   +++ b/app/chamados/services/tarefa_do_dia.py
+   @@ -911,4 +911,5 @@
+       endereco = dict(destino, args=list(destino.get('args', ())), consulta=consulta,
+                       data=str(dia) if dia is not None else None)
+       endereco.pop('href', None)
+   +    endereco['href'] = _href_do_endereco(endereco)
+       return endereco
+   ```
+
+2. **Ignorar o `href` antigo.** `test_RED_endereco_com_href_lavrado_e_lido_sem_resolver_a_rota` deve falhar ao tentar resolver a rota no core em vez de devolver o endereço gravado. (`app/chamados/services/tarefa_do_dia.py:1154`, `app/folha/tests/test_retrato_destinos_no_core.py:164`, `:172`)
+
+   ```diff
+   --- a/app/chamados/services/tarefa_do_dia.py
+   +++ b/app/chamados/services/tarefa_do_dia.py
+   @@ -1154,5 +1154,2 @@
+    def _href_do_endereco(destino):
+   -    if 'href' in destino:
+   -        return destino['href']
+   -
+       from urllib.parse import urlencode
+   ```
+
+3. **Retirar a consulta da chave.** `test_RED_chave_iguala_formatos_e_distingue_a_consulta` deve falhar no `assertNotEqual`, pois as duas consultas passam a gerar a mesma chave. (`app/chamados/services/tarefa_do_dia.py:1181`, `app/folha/tests/test_retrato_destinos_no_core.py:213`)
+
+   ```diff
+   --- a/app/chamados/services/tarefa_do_dia.py
+   +++ b/app/chamados/services/tarefa_do_dia.py
+   @@ -1180,3 +1180,2 @@
+       args = tuple(str(valor) for valor in destino.get('args', ()))
+   -    consulta = tuple(sorted((str(chave), str(valor)) for chave, valor in destino.get('consulta', {}).items()))
+   -    return str(data) if data is not None else None, str(destino['rota']), args, consulta
+   +    return str(data) if data is not None else None, str(destino['rota']), args
+   ```
+
+4. **Fazer a sonda materializar botões.** `test_RED_sonda_no_core_mede_o_mesmo_estado_da_gaveta` deve falhar ao resolver a rota do botão da Central durante a chamada da sonda no core. (`app/folha/management/commands/sondar_botoes_do_retrato.py:69`, `app/folha/retrato_folha.py:1049`, `:1059`, `app/folha/tests/test_retrato_destinos_no_core.py:107`, `:112`)
+
+   ```diff
+   --- a/app/folha/management/commands/sondar_botoes_do_retrato.py
+   +++ b/app/folha/management/commands/sondar_botoes_do_retrato.py
+   @@ -69,3 +69,3 @@
+                   _, dias = portas_e_dias_da_linha(linha, colab=colab, agora=agora,
+   -                                                 usuario=usuario, pode_abrir=pode_abrir, somente_estados=True)
+   +                                                 usuario=usuario, pode_abrir=pode_abrir)
+                   dias_lidos.update({(cid, data): dia for data, dia in dias.items()})
+   ```
+
+**Reversão da c1 após nova lavra.** Ao processar um destino gravado no formato novo, o leitor anterior pode levantar `KeyError: 'href'` na deduplicação ou na montagem do botão, porque ambos acessavam a chave diretamente. Efeito deduzido do código da cópia. (`app/chamados/services/tarefa_do_dia.py:913`, `74dc9492a^:app/chamados/services/tarefa_do_dia.py:1157`, `:1168`)
+
+## 12/12 13:10 · sessao 58ab4a3f4522 · MAPA-LIGADO-1212-1306 · censo · origem=Code
+
+RESUMO: bloqueia 2 | proximo: validar a inteira com coverage nas duas pistas e conferir o diff da PAR sobre a main | onde: bin/pista_certifica.sh:88, bin/suite_impacto.py:101
+
+Os dois bloqueios do aceite literal são a ligação da inteira instrumentada ao protocolo de pouso, incluindo a entrega do mapa, e o recorte da PAR enquanto seu diff contiver templates. O gerador atual passa uma opção que o certificador recusa. Um mapa fresco resolve a ausência do arquivo, mas a regra de template ainda devolve `INTEIRA`. [bin/suite_impacto_mapa.py:476](/home/ronald/codex_ws/6d4b3f39324760a49e807bc0cf0fb11d814a53e9/bin/suite_impacto_mapa.py:476) · [bin/pista_certifica.sh:88](/home/ronald/codex_ws/6d4b3f39324760a49e807bc0cf0fb11d814a53e9/bin/pista_certifica.sh:88) · [bin/suite_impacto.py:93](/home/ronald/codex_ws/6d4b3f39324760a49e807bc0cf0fb11d814a53e9/bin/suite_impacto.py:93)
+
+### 1. Caminho da inteira de pouso [nao verificado]
+
+- **Pouso de raia.** A sessão chama o `bin/suite.sh` da própria candidata, com `--dir` e `--motivo "pouso <OBRA>"`. A porta exige cópia limpa, publica `refs/pista/<sha>`, pede o job com todas as `LABELS` e colhe `espera` e `log` no host que aceitou. Vaga imediata prioriza `pista3`, depois `pista` (pista 2, srv-glpi). Com ambas cheias, vence a menor estimativa até 1.800 s, ou o `--espera` menor. A conta usa duas vagas por host. `--parallel` aceita 1–8. Vermelho de teste sai 1. A rota do pouso recusa com 71 quando fica sem pista, e só tenta o outro host nas classes de infra previstas. `bin/suite.sh:367–390, :496–547, :551–606, :636–669, :790–827`, `app/docs/PROMPTS.md:2811`.
+- **Executor e recursos.** O runner padrão de `config.settings.ci` é `RunnerComQuarentena`. O cliente remoto envia SHA, labels e paralelo explícito quando informado. Cpuset, limite de memória, trava interna, paralelo padrão e teto de execução de cada lançador remoto estão **[nao verificado]**. As duas vagas e o teto de fila são do roteador. Na VM, o caminho comum usa Docker com cpuset `4-7`, quota de 4 CPUs, `2g` por container, paralelo padrão 4 e `flock` em `/tmp/juliani_db_test.lock`, com espera padrão de 3.600 s. Essa espera limita a aquisição da trava. `bin/suite.sh:191–205, :589–606, :665–669, :887–896`, `app/config/settings/ci.py:40`, `bin/recursos.sh:40–41, :61–81`, `bin/trava_teste.sh:21–42`.
+- **Integrador, esteira e timers.** O timer do integrador dispara a cada 5 min. O integrador pega `/tmp/integrador.lock`, a trava de raia, `/tmp/cadeia.lock` e `/tmp/regua.lock`. A inteira do lote passa por `regua.sh --force`, no Docker da VM, com CI, paralelo 4 e `trava_teste.sh`. O `pre-push` tem execução própria sob a mesma trava e reaproveita o carimbo quando a árvore confere. `bin/esteira.sh` lê o estado. O timer da esteira chama o vigia de fila, e os timers de teto ajustam as vagas das cadeias. O desligamento do integrador tem unidade separada. Ativação efetiva dessas unidades **[nao verificado]**. `bin/hasner-integrador.timer:6`, `bin/integrador.sh:9–10, :31–52`, `bin/trava.sh:57–70`, `app/core/integrador_lote.py:367–381, :637–640`, `bin/regua.sh:165–179`, `bin/pre-push.sh:52–74, :142–145, :184–198`, `bin/esteira.sh:2–19`, `bin/hasner-esteira.service:15`, `bin/esteira_teto.sh:36–53`, `bin/hasner-integrador-off.service:8–9`.
+- **Ponto de ligação.** O gerador entra no comando que o lançador executa dentro do job de pouso, no lugar do `manage.py test` comum. Ele já executa todas as labels com `coverage`, registra o inventário pós-quarentena pelo `RunnerComMapa`, exige `HASNER_SHA` e aceita `--motivo "pre-opus <OBRA>"`. Seu `timeout` de 7.200 s, com 30 s até `KILL`, cobre o subprocesso da suíte. A combinação e a gravação vêm depois. A receita da imagem instala `coverage==7.15.0`. A presença nas imagens efetivamente usadas pelas duas pistas está **[nao verificado]**. A igualdade de camadas dá a prova por job quando a imagem de referência tiver o pacote confirmado. `bin/suite_impacto_mapa.py:449–527`, `bin/suite_impacto_runner.py:5–14`, `app/requirements.txt:12`, `app/Dockerfile:37–38`, `bin/pista_certifica.sh:48–52`.
+- **Veredito.** O contrato atual lê log e recibo do mesmo job, camadas, SHA, todas as labels, `Found − QUARENTENA-PODADO = Ran`, rc e `oom=0`. A ligação direta do gerador falha porque o teste imprime o argv real e `--testrunner` fica fora da lista aceita. O menor ajuste é selecionar `RunnerComMapa` no CI pelo ambiente de descoberta que o gerador já fornece e manter o argv aceito. Uma falha de geração após o Django verde precisa aparecer como falha do mapa, com o resultado dos testes identificável. `app/core/tests/test_ambiente_do_run.py:30–56`, `app/config/settings/ci.py:40`, `bin/pista_certifica.sh:48–114`, `bin/suite_impacto_mapa.py:472–505`, `bin/suite.sh:790–805`.
+
+### 2. SHA da candidata e SHA pousado
+
+`decidir()` primeiro valida o TSV `impacto-v6`, a cobertura e a idade de 0 a 86.400 s, inclusive. Depois exige uma candidata Git limpa, resolve o SHA exato do cabeçalho e roda `git diff --name-status -z --find-renames <mapa> <HEAD> --`. **Nesta cópia, ele verifica existência do commit, sem testar ancestralidade.** Um SHA de ramo divergente disponível chega à classificação pelo diff. O aval pede ancestralidade. Para cumprir isso sem alterar o leitor, publique o SHA pousado na `main` e confirme que a candidata seguinte contém esse commit. `x_aval.txt:1` (anexo), `bin/suite_impacto.py:18–71, :187–217`.
+
+A pista mede e registra o SHA da candidata. Se o merge pousado tiver **a mesma árvore**, o publicador pode trocar somente o SHA do cabeçalho pelo SHA do merge, preservando a idade e os registros medidos. A prova de pista continua vinculada ao SHA executado. Com árvore diferente, recomponha a candidata sobre a `main` e certifique a árvore que de fato vai pousar. Se a diferença só for descoberta depois, o artefato fica inelegível para promoção. `bin/suite_impacto_mapa.py:437–445, :449–459, :501–505`, `bin/pista_certifica.sh:54–56`, `.claude/skills/raias-e-pouso/SKILL.md:41–48`.
+
+### 3. Publicação
+
+Hoje, o gerador só grava no destino que recebe, e `suite.sh` só recolhe log e recibo. Um transporte remoto de TSV já disponível está **[nao verificado]**. No desenho proposto, o coletor existente traz o artefato do mesmo `host/job/SHA` certificado para um temporário. O **lançador de pouso existente** promove esse artefato depois do merge e do deploy bem-sucedido, dentro da serialização da árvore. Confere o `HEAD` da `main`, a árvore certificada, o cabeçalho e a idade, grava um temporário no diretório final com leitura para o usuário da volta e faz `os.replace` para `logs/suite_impacto/mapa.tsv`. Isso mantém a sequência merge → commit → deploy. `bin/suite.sh:680–690, :758–797`, `bin/suite_impacto_mapa.py:437–445`, `bin/trava.sh:57–70`, `app/docs/MODO-CHAT-CODEX.md:60–68`.
+
+Uma volta já lendo recebe o arquivo antigo inteiro ou o novo inteiro. A seleção feita vale para aquela volta. Em dois pousos seguidos, cada promoção exige o `HEAD` correspondente, de modo que uma coleta atrasada do primeiro não substitui o mapa do segundo. Em comboio com uma só certificação, só é elegível o commit cuja árvore corresponde àquela prova. Inteira vermelha, deploy revertido ou mapa inválido preservam o último mapa válido, que expira pela regra normal. `bin/suite_impacto.py:34–45, :267–289`, `bin/suite.sh:790–805`, `.claude/skills/raias-e-pouso/SKILL.md:41–48, :62–65`.
+
+### 4. Validade e geração noturna
+
+**Se os pousos bastam para manter 24 h no mês: [nao verificado].** O anexo dá 36 ocorrências de `INTEIRA <-`, mas não traz a série de horários dos pousos verdes. O RELATO registra, por exemplo, dois merges no mesmo pouso às 17:20. Isso prova o agrupamento, não o maior intervalo do mês. Para fechar a conta, cruze os merges `first-parent` com o fim das inteiras verdes e calcule a idade do mapa que estaria disponível no início de cada volta. A idade nasce na geração, antes da publicação. `x_aval.txt:1` (anexo), `app/docs/RELATO.md:628`, `bin/suite_impacto_estado.py:38–44`, `bin/suite_impacto_mapa.py:504`.
+
+Se a série mostrar lacuna, o cron existente é `vigia_arvore.sh`, de hora em hora no `:05`, inclusive às `00:05`. O menor uso é substituir a corrida que ele já faria quando o mapa estiver perto de vencer e o retrato for comprovadamente o `HEAD` da `main`. Hoje ele pode usar `rsync` da árvore viva ou cair no retrato do último commit. Só o retrato com identidade comprovada serve para publicação. Reaproveitado na VM, o custo é o acréscimo de tempo com coverage enquanto ocupa a mesma trava, com paralelo 2 e banco próprio. Pela rota remota, ocupa uma vaga pelo tempo da corrida instrumentada. O orçamento declarado do vigia é de 3.300 s, sujeito à medida versionada. A duração adicional e a instalação efetiva do cron estão **[nao verificado]**. `app/config/crons.py:112–139, :159–160, :292–296`, `bin/vigia_arvore.sh:24–25, :36–59, :71–88`, `bin/suite.sh:514–546`.
+
+### 5. Leitores a partir de uma worktree
+
+- `volta_intermediaria.sh` chama o `suite.sh` da **raiz do script invocado** e passa a worktree como candidata. `suite.sh --volta` chama `vizinhos_da_volta.py` dessa mesma raiz. O seletor usa `SUITE_IMPACTO_MAPA` quando fornecido. Por padrão, resolve `logs/suite_impacto/mapa.tsv` ao lado do seu próprio `bin/`. Chamando a porta da `main` com `--dir <wt>`, a PAR acha o mapa da `main`. Chamando a porta de dentro da `wt`, procura nos `logs/` da `wt`. `bin/volta_intermediaria.sh:12–21, :37–49`, `bin/suite.sh:37, :255–277`, `bin/vizinhos_da_volta.py:27–39`.
+- `suite_impacto_estado.py` lê `logs/suites.log`, `logs/suite_impacto/janelas.tsv` e os merges de `main`, todos pela raiz recebida. `gerar_estado.py` repassa a raiz que `relato.sh` lhe dá. Esse par mostra a métrica de inteiras por pouso. O mapa é lido pelo seletor da volta. `bin/suite_impacto_estado.py:14–60`, `bin/gerar_estado.py:321–324`, `bin/relato.sh:22, :53`.
+- Há uma volta real da PAR registrada com mapa ausente e selo de host vermelho. Mesmo com mapa elegível, o selo pode encerrar a volta antes do Django. O RELATO registra a falha de `crontab -l` dentro do `bwrap`. O resultado desse selo na próxima volta **[nao verificado]**. `app/docs/RELATO.md:345, :1378`, `bin/suite_impacto.py:272–289`, `bin/suite_impacto_host.sh:36–55`, `bin/tests/test_alarme_vigia_a_sessao.sh:31–37`.
+
+### 6. PAR-PELO-TURNO
+
+Com o mapa ausente, a primeira razão é `mapa ausente ou ilegível`. Com mapa válido e commit disponível, **o diff com templates informado no enunciado devolve `INTEIRA` por `template`**, salvo se uma classe impeditiva aparecer antes na ordem do diff. A base informada, `983d7c874b56`, e o inventário exato do delta da `wt` estão **[nao verificado]** por Git nesta cópia. Traga a `main` para a candidata e confira que ela contém o SHA publicado. Isso retira do diff mudanças da `main` já incorporadas. Templates próprios que restarem continuam pedindo inteira, assim como `bin/`, migrations, settings, fixtures, `conftest`, Python novo/apagado/renomeado e alterações sem cobertura rastreável. A próxima volta só pode provar redução se o seu diff real passar por essas guardas. `bin/suite_impacto.py:34–45, :93–124, :187–217, :231–263`, `bin/tests/test_suite_impacto.py:746`.
+
+### 7. Custo de coverage
+
+**Sobrecusto da inteira instrumentada: [nao verificado].** Há registro histórico de **1.471 s** para uma geração vermelha com 12.731 testes. A comum citada no mesmo registro rodou outro SHA e 13.521 testes. Os ~22 min do aval são referência da volta inteira. Para medir o delta, faça um A/B de diagnóstico fora do ato de pouso, no mesmo SHA, host, imagem, banco de teste, labels, paralelo e carga comparável. Compare duração de execução e de fila separadamente, pico de memória, OOM, `Found`, podados, `Ran`, rc e tempo total até o TSV. O gerador já emite `MAPA: tempo_s=`. `app/docs/RELATO-ARQUIVO.md:47926–47928`, `x_aval.txt:1` (anexo), `bin/suite_impacto_mapa.py:453–505`, `bin/suite.sh:374–376`.
+
+### 8. Estado da obra mãe
+
+O seletor, o gerador, os selos e o leitor do ESTADO existem. O efeito que ficou faltando foi o **mapa publicado, o recorte real e a medição operacional antes × depois**. O aval registra três gerações de 30/10, nenhum `mapa.tsv` e 36 voltas `INTEIRA <-`. O RELATO registra a falta de escritor operacional de `logs/suites.log`. O anexo da mãe para no c17, com c16 vermelho pelos 15 `CronNaoCabe`, seis bloqueios do verificador e aceite pendente. O RELATO continua até c22 e registra o congelamento por `CORRIGE-NOITE-0512-1050`. Isso documenta por que a rodada de recibos parou. Um motivo escrito específico para o gerador ter ficado sem chamador está **[nao verificado]**. `x_aval.txt:1` e `x_proximo_mae.txt:1–5` (anexos), `app/docs/RELATO.md:2500–2504, :2741–2749, :2836–2837`, `app/docs/PROMPTS.md:3515, :3529`.
+
+### 9. Colisões e lista fechada
+
+- **CRON-NAO-CABE** tem colisão demonstrada no verde da inteira. O RELATO distingue a prorrogação da marca `CRON-15`, pousada como `9fff11652` com prazo até 12/12 às 23:59, da cura de origem, ainda pendente no registro citado. O estado no ar depois desse registro está **[nao verificado]**. `app/docs/RELATO.md:1357–1358, :2746`.
+- **PETREA-CODEX.** `pista_certifica.sh`, `deploy.sh`, `pre-push.sh` e `codex_pergunta.sh` estão entre os 12 da lista fechada. A regra alcança os selos de `bin/tests/` que nomeiam esses arquivos, além das restrições a `CLAUDE.md`, `.claude/` e `.git*`. `suite.sh` e os módulos do mapa são `bin/` comum. `app/config/crons.py` também é barrado pelo inventário do Codex. O desenho cabe no lançador de pouso, no coletor e no gerador existentes, com a alternativa noturna no script que o cron já chama. `CLAUDE.md:284–293`, `bin/codex_pergunta.sh:293–302, :895`.
+- **SELO-SO-QUANDO-MUDA, DIETA-CODEX e LIMPEZA-1/2.** Deltas e estado em voo **[nao verificado]**. Os pontos concretos para cruzar são a chamada dos selos de host, a raiz usada pela cópia do Codex e a retenção do TSV e dos temporários por job. A lei de raia pede confronto por arquivo em comum. `bin/suite_impacto.py:275–282`, `bin/codex_pergunta.sh:33–40`, `bin/vizinhos_da_volta.py:27–33`, `.claude/skills/raias-e-pouso/SKILL.md:36–38`.
+
+### 10. Menor desenho e RED
+
+1. Ligue o gerador como a única inteira dentro do job existente. Prove nas duas rotas aceitas que o runner efetivo é `RunnerComMapa`, que a contagem pós-quarentena bate e que o certificador atual dá rc 0. Recolha o TSV pelo mesmo job e promova-o no lançador existente após o pouso confirmado. Reserve o vigia horário para lacuna demonstrada. `bin/suite_impacto_runner.py:5–14`, `bin/suite_impacto_mapa.py:476–505`, `bin/pista_certifica.sh:73–114`, `app/config/crons.py:292–296`.
+2. Faça **RED-CERTO por regra** na porta real, com falha pela asserção esperada na base e mutante morto. Cubra execução única, certificação do argv, recusa de job/SHA/árvore trocados, vermelho que preserva o mapa anterior, leitura durante a troca e chegada tardia do primeiro de dois pousos. No leitor existente, prove recorte de uma mudança Python coberta e `INTEIRA` para template e mapa vencido. `app/docs/PROMPTS.md:3224–3225`, `bin/pista_certifica.sh:73–114`, `bin/suite_impacto.py:34–45, :93–124, :199–264`, `bin/tests/test_suite_impacto.py:729–747`.
+3. Registre no RELATO o primeiro efeito real com SHA publicado, idade, motivo da seleção, `Ran` e `tempo_s` antes × depois. Para a PAR, o aceite de recorte depende de um delta real elegível. Enquanto houver template no delta, o resultado correto é `INTEIRA`, mesmo com o mapa publicado. `bin/suite_impacto.py:101–102, :263–289`, `bin/volta_intermediaria.sh:53–73`, `x_aval.txt:1` (anexo).
+
+**Perguntas de lei — nenhuma.** O aval e as regras escritas já determinam a árvore que precisa de prova, a validade e a queda para `INTEIRA`. O censo foi só por leitura. A execução nas pistas e o aceite real da PAR seguem **[nao verificado]**. `x_aval.txt:1` (anexo), `.claude/skills/raias-e-pouso/SKILL.md:41–48`, `bin/suite_impacto.py:34–45, :93–124`.
 
 ## 12/12 13:09 · sessao 5e636c864527 · RELATO-ENXUTO-1212-1305 · censo · origem=Code
 
@@ -838,222 +1028,4 @@ A forma proposta é **`PAREI: PRODUÇÃO — CRON-VIGIA <nome>/<empresa> desde <
 
 **Wrapper e arquivos comuns.** `bin/hook_stop_fila1.py`, `bin/disjuntor.py` e `bin/deploy.sh` estão na `JUIZ-FECHADA`. Um selo em `bin/tests/` que nomeie o hook também entra, inclusive pela versão da base. Isso alcança `test_disco_estado.sh`, `test_parei_estaciona_so_a_obra.sh` e o selo proposto do topo se chamar o hook pelo nome. `app/config/crons.py` é fechado pela tag `p_crons`. A grade, `bin/encadeado.sh`, `app/config/orcamento_cron.py` e `test_furo_encadeado_ao_cartorio.sh` são pontos comuns com CRON-NAO-CABE. O contrato de carimbos também é comum à CRON-15-FIM-B. `bin/cron_run.sh` é comum a DEPLOY-ESPERA-CRON. `bin/gerar_estado.py` e `bin/relato.sh` já estão previstos na VIGIA-ORFAS-NO-ESTADO. Os arquivos de RETRATO-CAI-NO-LINK ficam [nao verificado]. `bin/codex_pergunta.sh:273-302,347-357`, `bin/tests/test_disco_estado.sh:29-32`, `bin/tests/test_parei_estaciona_so_a_obra.sh:313-322`, `app/docs/RELATO.md:490,1654-1656`, `app/docs/BACKLOG.md:877,2176`, `app/docs/TICKETS.md:1164`, `x_aval.txt:1`
 
-## 12/12 12:32 · sessao a2cc09eb5ecd · CRON-15-PRAZO-1412 · construtor · origem=Code
-
-RESUMO: verde | proximo: certificacao pelo Code e pelo opus verificador | onde: app/core/tests/marca_cron15.py:30
-
-O aval `CRON-DECIDE-1212-1225` está no cabeçalho e na constante. A marca vale durante todo o dia **14/12/2026 em Brasília** e vence em **15/12 às 00:00:00**. O diff contém os dois arquivos do selo. [app/core/tests/marca_cron15.py:8](/home/ronald/wt-codex-cron-15-prazo-1412-122330/app/core/tests/marca_cron15.py:8) · [app/core/tests/test_marca_cron15.py:119](/home/ronald/wt-codex-cron-15-prazo-1412-122330/app/core/tests/test_marca_cron15.py:119)
-
-**RED-CERTO local.** Com os testes atualizados e o prazo da base em 12/12, os seis testes de prazo falharam nas asserções: a data literal divergiu e a marca já estava expirada nos casos que exigiam vigência. Com a correção, passaram nove testes, incluindo os controles da lista, da causa e do item de fila. Usei `unittest` com `SimpleTestCase` substituído em memória porque `django.test` estava indisponível. A suíte Django fica [nao verificado]. `app/core/tests/test_marca_cron15.py:51,70,76,93,100,115,119,125,140`
-
-### Conversão dos instantes
-
-Cada literal recebe `172_800 × 1_000_000_000 = 172_800_000_000_000 ns`. A divisão por `1_000_000_000` dá os segundos do epoch e o resto dá os nove dígitos da fração. Para Brasília nessas datas, subtraem-se `10_800 s` da hora UTC. `app/core/tests/marca_cron15.py:55,58`
-
-| Linha em `app/core/tests/test_marca_cron15.py` | ns anterior | ns com +2 dias | UTC em 15/12/2026 | Brasília |
-|---|---:|---:|---|---|
-| 116 | `1_797_123_600_000_000_000` | `1_797_296_400_000_000_000` | `01:00:00.000000000` | `14/12 22:00:00.000000000` |
-| 120, 141 | `1_797_130_799_000_000_000` | `1_797_303_599_000_000_000` | `02:59:59.000000000` | `14/12 23:59:59.000000000` |
-| 128 | `1_797_130_799_999_999_999` | `1_797_303_599_999_999_999` | `02:59:59.999999999` | `14/12 23:59:59.999999999` |
-| 129 | `1_797_130_799_999_999_000` | `1_797_303_599_999_999_000` | `02:59:59.999999000` | `14/12 23:59:59.999999000` |
-| 130 | `1_797_130_799_999_999_762` | `1_797_303_599_999_999_762` | `02:59:59.999999762` | `14/12 23:59:59.999999762` |
-| 131 | `1_797_130_799_999_999_523` | `1_797_303_599_999_999_523` | `02:59:59.999999523` | `14/12 23:59:59.999999523` |
-| 122, 132, 151 | `1_797_130_800_000_000_000` | `1_797_303_600_000_000_000` | `03:00:00.000000000` | `15/12 00:00:00.000000000` |
-
-### Mutantes executados em memória
-
-**13/12.** Antecipa o vencimento. `test_RED_a_marca_vence_a_meia_noite_de_brasilia` morre no `assertTrue` de 14/12 às 23:59:59. Os seis testes de prazo falharam. `app/core/tests/test_marca_cron15.py:121`
-
-```diff
---- a/app/core/tests/marca_cron15.py
-+++ b/app/core/tests/marca_cron15.py
-@@ -29,3 +29,3 @@
- 
--PRAZO = datetime.date(2026, 12, 14)     # CRON-15-PRAZO-1412 (aval Ronald CRON-DECIDE-1212-1225, 12/12; era 12/12 pelo CRON-15-PRAZO-1212)
-+PRAZO = datetime.date(2026, 12, 13)     # CRON-15-PRAZO-1412 (aval Ronald CRON-DECIDE-1212-1225, 12/12; era 12/12 pelo CRON-15-PRAZO-1212)
- ITEM_DE_FILA = 'CRON-NAO-CABE-SOMBRA-87-MIN'
-```
-
-**15/12.** Estende a marca pela virada. `test_RED_a_marca_vence_a_meia_noite_de_brasilia` morre no `assertFalse` de 15/12 às 00:00:00. Cinco dos seis testes de prazo falharam. `app/core/tests/test_marca_cron15.py:123`
-
-```diff
---- a/app/core/tests/marca_cron15.py
-+++ b/app/core/tests/marca_cron15.py
-@@ -29,3 +29,3 @@
- 
--PRAZO = datetime.date(2026, 12, 14)     # CRON-15-PRAZO-1412 (aval Ronald CRON-DECIDE-1212-1225, 12/12; era 12/12 pelo CRON-15-PRAZO-1212)
-+PRAZO = datetime.date(2026, 12, 15)     # CRON-15-PRAZO-1412 (aval Ronald CRON-DECIDE-1212-1225, 12/12; era 12/12 pelo CRON-15-PRAZO-1212)
- ITEM_DE_FILA = 'CRON-NAO-CABE-SOMBRA-87-MIN'
-```
-
-### Referências ao prazo antigo encontradas com `git grep`
-
-- `app/docs/BACKLOG.md:876,2414,2415`
-- `app/docs/PROMPTS.md:3524,3530,3531`
-- `app/docs/RELATO.md:854,1357,1358,1941,2587,2605,2648,2649,2657,2665,2729,2744,2832,2846`
-
-O literal `datetime.date(2026, 12, 12)` também aparece como data de fixture em `app/chamados/tests/test_jv1_volta3_municipio_e_quem_chegou.py:18`, `app/chamados/tests/test_jv3_reconciliar_vira_vigia.py:36`, `app/ponto/tests/test_a2_precedencia.py:82`, `app/ponto/tests/test_lastro_parte2_fecho_no_evento.py:36`, `app/ponto/tests/test_lastro_parte3_fecho_na_pergunta.py:39` e `app/ponto/tests/test_precedencia_vinculo_encerrado.py:76`.
-
-## 12/12 12:29 · sessao 0e42744017ad · RETRATO-CAI-NO-LINK · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar o RED, a suíte e os quatro mutantes na régua | onde: app/folha/tests/test_retrato_destinos_no_core.py:62
-
-O diff está na cópia. O C19 publica o destino em JSON, e `link_do_endereco` usa o `href` lavrado ou resolve a rota na apresentação. A deduplicação usa rota, argumentos e consulta normalizados e preserva a exceção do calendário de férias. A sonda usa a mesma projeção de estados da gaveta e retorna antes de montar os botões. `app/chamados/services/tarefa_do_dia.py:908`, `app/chamados/services/tarefa_do_dia.py:1154`, `app/chamados/services/tarefa_do_dia.py:1175`, `app/folha/retrato_folha.py:1037`, `app/folha/management/commands/sondar_botoes_do_retrato.py:69`.
-
-O acervo tem testes para endereço com `href`, `destino` estruturado e referências `tela/id`. As referências `tela/id` são a forma sem rota. O leitor recupera a rota pela tabela do motivo. Outros formatos no banco **[nao verificado]**. `app/chamados/services/tarefa_do_dia.py:1099`, `app/folha/tests/test_retrato_destinos_no_core.py:160`, `app/folha/tests/test_retrato_destinos_no_core.py:173`, `app/folha/tests/test_retrato_destinos_no_core.py:187`.
-
-### Verificação e testes a rodar [nao verificado]
-
-- **RED da lavra.** Escrito antes da cura, com foto anterior na mesma chave, retenção `furo_espelho` e formulário da Central disponível. A tentativa local parou ao importar `django.contrib`. O `NoReverseMatch` da base, a execução Django com a cura e a morte dos mutantes seguem **[nao verificado]**. `app/folha/tests/test_retrato_destinos_no_core.py:11`, `app/folha/tests/test_retrato_destinos_no_core.py:54`, `app/folha/tests/test_retrato_destinos_no_core.py:62`.
-- **Regressão local.** A OS6 sem banco teve 104 aprovados e 4 pulados. O recorte E3 adicional teve 112 aprovados e um erro de importação de `django.db`. O recorte final C11/C14 com o teste migrado para a saída de apresentação teve 38 aprovados. `app/folha/tests/test_os6_botao_do_dia_c2.py:336`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:285`, `app/chamados/tests/test_e3_r3_c11_sem_banco.py:25`, `app/chamados/tests/test_e3_r3_c14_sem_banco.py:1`.
-- **Na régua do Code.** Rodar `folha.tests.test_retrato_destinos_no_core` inteiro na base com os testes, na cura e com cada mutante aplicável. O módulo cobre lavra, sonda, acervo, chave, todas as ofertas e os oito `href`s literais da gaveta sob `config.urls`. No teste da UI, o dublê de importação cobre `tenant_ask`; a resolução usa o URLconf real. Depois, rodar a suíte da cópia, incluindo `folha.tests.test_retrato_porta_pelo_motivo`, `folha.tests.test_retrato_portas_ferias_com_batida`, `folha.tests.test_retrato_folha_contador`, `colaboradores.tests.test_retrato_no_drawer` e `chamados.tests.test_e3_portas_tarefa`. `app/folha/tests/test_retrato_destinos_no_core.py:62`, `app/folha/tests/test_retrato_destinos_no_core.py:91`, `app/folha/tests/test_retrato_destinos_no_core.py:136`, `app/folha/tests/test_retrato_destinos_no_core.py:211`, `bin/suite.sh:28`, `app/docs/LEIS.md:147`.
-
-### Reversão depois de uma foto nova
-
-A foto nova fica gravada. No código revertido, o leitor de endereços lavrados repassa o registro como veio, e a chave antiga acessa `destino['href']`. Uma leitura que chegue a esse endereço pode cair com `KeyError: 'href'`. A gaveta diária com contexto vivo recalcula o destino vigente e pode continuar exibindo o botão. A próxima lavra revertida no core volta a cair antes da gravação quando alcançar uma oferta da Central. Efeito em produção **[nao verificado]**. `6d4b3f39324760a49e807bc0cf0fb11d814a53e9:app/chamados/services/tarefa_do_dia.py:913`, `6d4b3f39324760a49e807bc0cf0fb11d814a53e9:app/chamados/services/tarefa_do_dia.py:1101`, `6d4b3f39324760a49e807bc0cf0fb11d814a53e9:app/chamados/services/tarefa_do_dia.py:1164`, `app/folha/portas_retencao.py:247`, `app/folha/management/commands/lavrar_retrato_folha.py:65`.
-
-### Mutantes
-
-Os quatro patches passaram em `git apply --check` sobre o diff entregue. A execução dos testes mutados segue **[nao verificado]**. `app/chamados/services/tarefa_do_dia.py:908`, `app/chamados/services/tarefa_do_dia.py:1154`, `app/chamados/services/tarefa_do_dia.py:1175`, `app/folha/management/commands/sondar_botoes_do_retrato.py:69`.
-
-**M1. Recoloca `href` na publicação.** Deve derrubar `test_RED_lavra_atualiza_a_foto_com_o_destino_da_central_no_core` com `NoReverseMatch` antes da gravação. Também alcança o teste de classe, os leitores que reconstroem destinos no core e a publicação que alimenta os oito casos da UI. `app/folha/tests/test_retrato_destinos_no_core.py:62`, `app/folha/tests/test_retrato_destinos_no_core.py:136`, `app/folha/tests/test_retrato_destinos_no_core.py:173`, `app/folha/tests/test_retrato_destinos_no_core.py:187`, `app/folha/tests/test_retrato_destinos_no_core.py:211`.
-
-```diff
-diff --git a/app/chamados/services/tarefa_do_dia.py b/app/chamados/services/tarefa_do_dia.py
---- a/app/chamados/services/tarefa_do_dia.py
-+++ b/app/chamados/services/tarefa_do_dia.py
-@@ -911,6 +911,7 @@
-     endereco = dict(destino, args=list(destino.get('args', ())), consulta=consulta,
-                     data=str(dia) if dia is not None else None)
-     endereco.pop('href', None)
-+    endereco['href'] = _href_do_endereco(endereco)
-     return endereco
- 
- 
-```
-
-**M2. Ignora o `href` antigo.** Deve derrubar `test_RED_endereco_com_href_lavrado_e_lido_sem_resolver_a_rota` ao tentar resolver a rota no core em vez de entregar o prefixo lavrado. `app/folha/tests/test_retrato_destinos_no_core.py:160`.
-
-```diff
-diff --git a/app/chamados/services/tarefa_do_dia.py b/app/chamados/services/tarefa_do_dia.py
---- a/app/chamados/services/tarefa_do_dia.py
-+++ b/app/chamados/services/tarefa_do_dia.py
-@@ -1152,9 +1152,6 @@
- 
- 
- def _href_do_endereco(destino):
--    if 'href' in destino:
--        return destino['href']
--
-     from urllib.parse import urlencode
- 
-     from django.urls import reverse
-```
-
-**M3. Retira a consulta da chave.** Deve derrubar `test_RED_chave_iguala_formatos_e_distingue_a_consulta` porque `somente_decisao=0` e `somente_decisao=1` passam a ter a mesma chave. `app/folha/tests/test_retrato_destinos_no_core.py:199`.
-
-```diff
-diff --git a/app/chamados/services/tarefa_do_dia.py b/app/chamados/services/tarefa_do_dia.py
---- a/app/chamados/services/tarefa_do_dia.py
-+++ b/app/chamados/services/tarefa_do_dia.py
-@@ -1178,8 +1178,7 @@
-     if motivo == 'ferias_com_batida' and destino['tela'] in ('resolver_dia', 'retratar_marcacao'):
-         data = None
-     args = tuple(str(valor) for valor in destino.get('args', ()))
--    consulta = tuple(sorted((str(chave), str(valor)) for chave, valor in destino.get('consulta', {}).items()))
--    return str(data) if data is not None else None, str(destino['rota']), args, consulta
-+    return str(data) if data is not None else None, str(destino['rota']), args
- 
- 
- def porta_da_tarefa(tarefa):
-```
-
-**M4. Faz a sonda montar botões.** Deve derrubar `test_RED_sonda_no_core_mede_o_mesmo_estado_da_gaveta` com `NoReverseMatch` quando o estado `com_botao` chegar à formatação. `app/folha/tests/test_retrato_destinos_no_core.py:91`.
-
-```diff
-diff --git a/app/folha/management/commands/sondar_botoes_do_retrato.py b/app/folha/management/commands/sondar_botoes_do_retrato.py
---- a/app/folha/management/commands/sondar_botoes_do_retrato.py
-+++ b/app/folha/management/commands/sondar_botoes_do_retrato.py
-@@ -67,7 +67,7 @@
-                 if colab is None or colab.empresa_id != retrato.empresa_id:
-                     continue
-                 _, dias = portas_e_dias_da_linha(linha, colab=colab, agora=agora,
--                                                 usuario=usuario, pode_abrir=pode_abrir, somente_estados=True)
-+                                                 usuario=usuario, pode_abrir=pode_abrir)
-                 dias_lidos.update({(cid, data): dia for data, dia in dias.items()})
-             dias_gravados = dict(dias_lidos)
-             nao_lidos = universo - dias_lidos.keys()
-```
-
-## 12/12 12:28 · sessao c8f610b4a68b · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code conferir o DSR da herança e rodar a suite | onde: app/ponto/tests/test_ramo2_heranca_vao.py:515
-
-Pacotes 1, 2 e 4 gravados em 16 arquivos de teste. O ensaio em memória, com dublês de Django e ORM, passou em **54 de 55 métodos**. O método de herança falhou na asserção original de DSR nos dois subcasos. O Ruff 0.17.4 local passou e reproduziu F821 ao retirar o import. A suite com banco e a certificação por Code e opus ficam **[nao verificado]**. (`app/ponto/tests/test_ramo2_heranca_vao.py:515`, `app/ponto/tests/test_ramo2b_c2u_export.py:4`, `app/core/tests/test_contract_esmeril.py:22`, `app/requirements.txt:34`)
-
-| Pacote | Arquivo | Mudança e mutante que volta a falhar |
-|---|---|---|
-| 1 | `app/ponto/tests/test_atraso_cross_midnight.py:16` | `_TE` declara `False`. Retirar a flag devolve os dois `AttributeError`. |
-| 1 | `app/ponto/tests/test_factory_e_turno_partido_noturno.py:28` | O dublê declara `True` no cenário de pausa cumprida. Retirar a flag devolve `AttributeError`. |
-| 1 | `app/ponto/tests/test_motor_comercial_dia_do_turno.py:36` | `TE` declara `False`. Retirar a flag derruba também o controle de meia-noite que importa esse `TE`. (`app/ponto/tests/test_turno_meia_noite_comercial.py:22`) |
-| 1 | `app/ponto/tests/test_motor_partido_dia_do_turno.py:40` | `TE` declara `False` e cada célula recebe a data da própria chave. Retirar a flag restaura `AttributeError`. (`app/ponto/tests/test_motor_partido_dia_do_turno.py:114`) |
-| 1 | `app/ponto/tests/test_regua_excedente.py:34` | Os três `TE` declaram `False`. Retirar as declarações restaura os cinco erros da régua. (`app/ponto/tests/test_regua_excedente.py:99`, `app/ponto/tests/test_regua_excedente.py:128`) |
-| 1 | `app/ponto/tests/test_tolerancia_he.py:22` | `TE` declara `False`. Retirar a flag restaura os dois erros da tolerância semanal. |
-| 1 | `app/ponto/tests/test_motor_pareia_pelo_dna.py:24` | `_Stub` declara `True` e `_dna` recebe a data da chave. Retirar a flag ou a data restaura o `AttributeError` correspondente. (`app/ponto/tests/test_motor_pareia_pelo_dna.py:64`, `app/ponto/juiz_batida.py:266`) |
-| 2 | `app/ponto/tests/test_ramo2b_c2u_export.py:4` | Import restaurado. Retirá-lo reproduz `NameError` e F821. |
-| 2 | `app/chamados/tests/test_e4c_f5_duble_conforme.py:26` | O contador confirmou 144. Suprimir a asserção de chamadas à autoridade produz 143 e derruba o selo. (`app/chamados/tests/test_e3_degrau_dono_e_porta.py:828`) |
-| 2 | `app/ponto/tests/test_par_pelo_turno_p25.py:170` | Valores preservados. O mock exige vínculo e cache do ato. Omitir os argumentos ou passar uma cópia do cache derruba o teste. |
-| 2 | `app/ponto/tests/test_par_pelo_turno_p27.py:49` | Valores preservados. O mock exige `vinculo=None` e o cache. Omitir os argumentos derruba o teste. |
-| 4 | `app/ponto/tests/test_a6_12x36_tolerancia.py:36` | A chamada informa o dia e o dublê declara a flag. Omitir o dia zera os 11 min de HE. Retirar a tolerância faz o controle de 10 min pagar HE. (`app/ponto/tests/test_a6_12x36_tolerancia.py:40`) |
-| 4 | `app/ponto/tests/test_plantao_he_8a_hora.py:38` | A chamada informa o dia de início. Omiti-lo zera a HE esperada de `1.440 − 480 = 960 min`. (`app/ponto/tests/test_plantao_he_8a_hora.py:30`) |
-| 4 | `app/ponto/tests/test_plantao_he_distribuicao.py:28` | A chamada informa o dia de início. Omiti-lo zera a HE50 de 120 min. As duas expectativas, 120 e 840, foram preservadas. (`app/ponto/tests/test_plantao_he_distribuicao.py:29`) |
-| 4 | `app/ponto/tests/test_ramo2_heranca_vao.py:509` | Previsto por data, com prova das duas consultas ao dia herdado. Consultar pelo dia civil da cauda derruba sua HE de 120 para 0 min. O DSR segue aberto. |
-| 4 | `app/ponto/tests/test_ramo2b_c2t_escopo.py:54` | Mesmo par efetivo de 19h–21h e mesma pausa de 20h–20h15. Com 15 min publicados, `120 − 15 = 105` trabalhados. Com zero publicado, `120 − 0 = 120`. Rededuzir pela geometria produz `105/0` no controle de `120/0`. (`app/docs/LEIS.md:113`, `app/ponto/calculador/periodo.py:746`) |
-
-**Aberto na peça.** Na herança, os pares de 20h–00h e 01h–05h têm 240 min cada. Ambos consultam o previsto de 120 min do dia herdado e recebem 120 min de HE. Na janela do teste, a soma de 240 min, com um dia trabalhado e um de repouso, produz **4 h de DSR**. A expectativa original de **2 h** segue vermelha nos dois subcasos. (`app/ponto/tests/test_ramo2_heranca_vao.py:501`, `app/ponto/motor_calculo_v2.py:3231`, `app/ponto/motor_calculo_v2.py:3014`, `app/docs/LEIS.md:117`)
-
-Os demais vermelhos da p34 ficam **[nao verificado]** nesta rodada.
-
-## 12/12 12:25 · sessao 062fd5a5edcd · LIMPEZA-2-ALARME-1212-0850 · verificador · origem=Code
-
-RESUMO: vermelho | bloqueia 2 | proximo: corrigir a leitura do comando inicial e do comando do runner, com RED nas duas fontes | onde: bin/tests/test_fabricante_seco.sh:180–212
-
-O blob do selo confere com o patch c7. Em memória, as 33 fixtures deram zero falhas. Repondo o veto textual da c6 no mesmo ensaio, apareceram 12 falhas. A identidade Git do commit e a suíte integral ficam [nao verificado]. O ensaio substituiu as duas leituras por dados em memória, pois o selo integral cria e apaga temporários. `x_diff_c6_c7.patch:2–5`, `x_entrega_c7.md:5–7`, `bin/tests/test_fabricante_seco.sh:82–86,129–135,238–346`
-
-## BLOQUEIO
-
-1. **O runner executa um comando que o selo pode truncar.** `*/5 * * * * /x/bin/cron_run.sh exemplo - sh /x/bin/alarme_sem_fatia.sh` passa nas duas fontes. O selo testa apenas `sh`, o terceiro argumento. O runner junta todos os argumentos depois de `exemplo -` e entrega `sh /x/bin/alarme_sem_fatia.sh` ao Bash. A c6 acusava a menção. O render atual sempre põe o comando inteiro entre aspas simples. `bin/tests/test_fabricante_seco.sh:201–212,215–229`, `bin/cron_run.sh:4–11`, `app/config/crons.py:1629–1632`, `x_ver_c6.md:13`
-2. **O selo pode errar o executável inicial.** `*/5 * * * * sh "/x/bin/"alarme_sem_fatia.sh` passa nas duas fontes. O shell entrega um único caminho a `sh`, e o selo o divide em dois tokens. No sentido inverso, com `X="/bin/echo /x/bin/alarme_sem_fatia.sh"` na linha 1, a linha 2 `*/5 * * * * $X` dá RED nas duas fontes. Ela só imprime o caminho, como confirmei com `/bin/sh`. O selo pega o basename do valor inteiro de `X` e o toma pelo executável. `bin/tests/test_fabricante_seco.sh:170–209,215–229`
-
-## Contrato do LAÇO
-
-| Item | Estado | Evidência |
-|---|---|---|
-| 1. Só cron e registro da redução | **Parcial** | `crontab -l` e `render()` entram no mesmo veto. A varredura de `bin/`, o AST, o tratamento de heredocs e suas fixtures saíram. Registro no RELATO antes do despacho [nao verificado]. `x_laco_c6.md:40`, `x_diff_c6_c7.patch:5`, `bin/tests/test_fabricante_seco.sh:215–265,291–303` |
-| 2. Cinco chamadas RED | **Cumprido** | Direta, `sh`, `sh -e`, `env -i sh` e `python3` dão RED nas duas fontes nos formatos enumerados. `x_laco_c6.md:41`, `bin/tests/test_fabricante_seco.sh:297–313` |
-| 3. Runner e variáveis | **Parcial** | A canônica e as duas formas de variável enumeradas dão RED nas duas fontes. Na variável da agenda, acusa só a linha 2. O runner com o comando em vários argumentos escapa. `x_laco_c6.md:42`, `bin/tests/test_fabricante_seco.sh:210–211,294,310–318`, `bin/cron_run.sh:4–11` |
-| 4. Linhas inocentes verdes | **Parcial** | Vazio/comentário, as duas atribuições sem execução, os dois `echo` literais e o runner com `true` passam. A impressão via `$X` ainda reprova. `x_laco_c6.md:43`, `bin/tests/test_fabricante_seco.sh:180–183,221–229,320–328` |
-| 5. Falhas de leitura | **Cumprido** | Render `rc=6` dá RED. Host `rc=7` dá AVISO no padrão e RED no exigido. Host legível com a canônica dá RED nos dois modos. `x_laco_c6.md:44`, `bin/tests/test_fabricante_seco.sh:238–262,333–346` |
-| 6. Provas migradas | **Cumprido** | O delta preserva reimpressão sem carimbo, `cadeia.done` com `rc=0` e com `rc=1`, as duas origens isoladas de `dur_s` e as provas de PARADA. O anexo do host mostra os três resultados de `--estado`. Nova execução de `dur_s` e PARADA [nao verificado]. `x_diff_c6_c7.patch:5`, `bin/tests/test_fabricante_seco.sh:137–158`, `bin/tests/test_medicao_de_cron_nao_expira.sh:88–97`, `bin/tests/test_parei_estaciona_so_a_obra.sh:220–271`, `x_selo_host.log:4–6` |
-| 7. Fila e registros do marco | **Parcial** | As ampliações ficaram fora do delta. O279, ticket, nota do aval e atualização da pendência após D1 ficam para o marco. Conclusão desses registros [nao verificado]. `x_laco_c6.md:46`, `app/docs/BACKLOG.md:1749`, `app/docs/TICKETS.md:611`, `app/docs/PROMPTS.md:3613`, `app/docs/PENDENTES_RONALD.json:507–514` |
-| 8. Encerramento e pouso | **Aberto** | Há RED discriminante e fixtures verdes, com dois bloqueios no veto. Bateria da candidata, aceite real em modo `1`, backup, D1 com uma única remoção, inteira, Ruff e comboio [nao verificado]. `x_laco_c6.md:47`, `x_entrega_c7.md:5–7,16`, `x_selo_host.log:7–9`, `bin/crons.sh:25–30`, `bin/volta_intermediaria.sh:24–32,44–51` |
-
-## Mutantes que sobreviveram às 33 fixtures
-
-| Regra | Mutante sobrevivente | Onde |
-|---|---|---|
-| Chamada direta | Deixar passar `alarme_sessao_ociosa.py` direto sem `--push`. | `bin/tests/test_fabricante_seco.sh:206–212,294,304–313` |
-| Interpretadores e `-e` | Aceitar só `sh` entre os shells, ou aceitar `-e` só com `sh`. Remover `python` e manter `python3`. | `bin/tests/test_fabricante_seco.sh:168–169,206–209,306–309` |
-| `env -i` | Desembrulhar apenas quando o próximo token é `sh`. | `bin/tests/test_fabricante_seco.sh:203–205,308` |
-| Runner | Inspecionar o comando só quando o rótulo é o nome de um alarme. | `bin/tests/test_fabricante_seco.sh:210–211,294,310,325–326` |
-| Variáveis | Resolver só `"$X"`, ou ignorar a variável da agenda na chamada direta. Vazar a tabela de variáveis do host para o render também sobrevive. | `bin/tests/test_fabricante_seco.sh:170–182,194–198,215–228,311–318` |
-| Linhas inocentes | Dar RED em comentário que só menciona o `.sh`, atribuição sem uso ou `echo` que menciona o `.py`, ou log terminado em `alarme_sessao_ociosa.log`. | `bin/tests/test_fabricante_seco.sh:320–328` |
-| Leitura e diagnósticos | Suprimir o RED de falha do render no modo exigido, descartar o render quando o host é ilegível, dar RED no padrão para falhas do host com rc diferente de `7`, ou emitir só o primeiro diagnóstico quando há duas ocorrências. | `bin/tests/test_fabricante_seco.sh:238–262,297–346` |
-
-## FILA e efeito do host
-
-- **Forma fora do recorte que existe hoje.** O comando `cd /copia && sh ./alarme_sem_fatia.sh` dentro de `cron_run.sh` passa nas duas fontes, assim como `bash -c 'sh ./alarme_sem_fatia.sh'`. O `cd … && …` existe no render de `noturno.py` e é gerado para entradas com `cwd`. Renderizei 104 entradas, todas com `cron_run.sh` e zero menções aos dois alarmes. `bin/crons.sh` compara ou instala esse render. Cobertura geral de chamadas, inclusive `bin/`, prova de fatia viva, contrato de stdout, B3/disco e provas do RELATO seguem na fila. `bin/tests/test_fabricante_seco.sh:160,201–229`, `app/config/crons.py:639–640,1629–1632,2024–2041,2104–2105`, `bin/crons.sh:18–30`, `x_laco_c6.md:46`
-- **O selo muda de rc conforme o host.** Com as demais provas verdes, host legível e limpo dá `0`. A linha canônica legível dá `1` nos dois modos. Host ilegível dá AVISO e `0` no padrão, RED e `1` com `FABRICANTE_SECO_EXIGIR_CRONTAB=1`. Falha do render dá `1` em ambos. O anexo registrou `rc=1` pela linha 6 antiga, cuja retirada está prevista para o pouso. Modo usado no anexo, estado atual do host e D1 [nao verificado]. `bin/tests/test_fabricante_seco.sh:238–262,333–353`, `x_selo_host.log:7–9`, `x_laco_c6.md:47`
-- **Régua e pre-push.** Se chegar ao laço dos selos, a régua propaga o vermelho como `rc=1` e segue quando o selo retorna `0` com AVISO. `JA VERDE` pode sair antes do laço. Os pre-push versionados não executam este selo, então o rc dele não entra diretamente no rc do push. O hook instalado no host fica [nao verificado]. `bin/regua.sh:84–95,134–145`, `bin/pre-push.sh:9–26,65–74,159–200`, `app/core/hooks/pre-push.sh:5–28,54–89`, `bin/hooks.sh:9–11,63–71`
-
-_12720 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12724 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

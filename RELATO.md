@@ -1,7 +1,10 @@
 
-PAREI: censo-FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO | espera Codex
+RESPONDIDA por brief 13:16 (disjuntor --censo rc=0) -- era PAREI: censo-CODEX-ESTADO-VIGIA-CAI | espera Codex
 
-PAREI: ! CLEAR | espera Ronald
+RESPONDIDA por brief 13:16 (disjuntor --censo rc=0) -- era PAREI: censo-FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO | espera Codex
+
+RESPONDIDA por LIMPEZA-3-DISCO-1212-1318 (13:16): PAREI: ! CLEAR | espera Ronald
+RESPONDIDA por VARREDURA-1212-1310 (13:12): PAREI: ! CLEAR | espera Ronald
 
 RESPONDIDA por CONSUMO-PRIMEIRO-1212-1228 (12:26): PAREI: ! CLEAR | espera Ronald
 
@@ -28,7 +31,7 @@ PAREI: censo-PREVISTO-ZERADO-SEM-GUARDA | espera Codex -- RESPONDIDA por brief.m
 PAREI: censo-JUIZ-VE-AVAIS-1112-2245 | espera Codex -- RESPONDIDA por censo 22:49 (rc=0, achado 1, brief.md escrito; construtor opus despachado)
 
 PAREI: ! motor_calculo_v2.py DIA-DA-BATIDA-JUIZ-UNICO RESTO35-BLOQUEIO-1 | espera Ronald -- construtor_resto35a3 (18:37 rc=0, bloqueia 4): o dia do periodo nasce no motor (app/ponto/motor_calculo_v2.py:2663, heranca de 6 h em :2690; adaptador_motor.py:36-80 entrega so instantes); reproducao em memoria: juiz por PK (turnos.py:3233) da 20/11 e 21/11 para 20:00-22:00 e 04:00-06:00, o trecho do motor da 20/11 aos dois; reagrupar no DIFF deixaria filtro de competencia e rubricas no dia errado. O aval COMBOIO-PELA-REGRA libera o motor so para PAR/INTERVALO/TOLERANCIA. Bloqueios 2-4 seguem na a4. RESPONDIDA por MOTOR-2663-DIA-1112-1931 (19:31): `!` condicional ao pouso do comboio; o sitio vai com o dono do confere_divida49_1750 (:2663 MOTOR-LE-O-TURNO, :2691 VAO-DA-JORNADA-JUIZ)
-PAREI: censo-FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO | espera Codex
+RESPONDIDA por brief 13:16 (disjuntor --censo rc=0) -- era PAREI: censo-FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO | espera Codex
 
 PAREI: ! motor_calculo_v2.py FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO C45-PAR-EM-FERIADO | espera Ronald -- construtor_c45 (08:12 rc=0, achado): cura so em app/ponto/motor_calculo_v2.py:2732 (MotorBase.calcular_mes resolve folga_do_vinculo pelo dia da jornada, folga de feriado por feriado_vira_folga + juiz de dobra, antes de publicar _folga_do_par); hoje o par de 240 min fica em periodos e nao em periodos_ft: cadastro de 09/11 da normais 8 h (esperado 4 h) e HE100 4 h, os dois dias 8 h (esperado 0 h); sonda 3 de 3 RED pelo motivo certo; fixture 6x1 de test_folha_online_defasagem.py:61/76/326 declara trabalha_em_feriado=False. O `!` do comboio (COMBOIO-PELA-REGRA-1012-2130) vale so para PAR/INTERVALO/TOLERANCIA; PARADA 2 exige `!` para o motor. Laudo logs/FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO/construtor_c45/wt_app_r.md -- 08:25 laco_suite_0820 (REDUZIR, base c42): este ! deixa de travar a candidata reduzida e segue como condicao da fatia de feriado (motor:2732); recorte_c42 Codex leitura identifica a candidata -- RESPONDIDA por FOLHA-SEM-MOTOR-1112-0830 (08:31): corte Ronald, nao ha ! de motor para a FOLHA; feriado motor:2732 vai ao dono registrado -- RESPONDIDA por FOLHA-SEM-MOTOR-1112-0830 (14:38): corte, sem ! de motor; vale laco_suite_0820/r.md (base c42, c43/c44 fora) e lacos posteriores
 
@@ -3466,6 +3469,59 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 12:55 DESPACHO FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO: lei_c85 (a lei viva fixa a absolvicao sincrona? o diagnostico cabe sem barrar?) -> Codex leitura.
 - 13:03 DESPACHO RELATO-ENXUTO-1212-1305: censo de quem le e escreve o RELATO.md -> Codex; brief e construcao depois dos pousos da SELO-SO, DIETA, PETREA e CRON. Literal logs/AVAIS-1212/relato_enxuto_1212_1305.txt
 - 13:05 DESPACHO MAPA-LIGADO-1212-1306: censo (quem roda a inteira de pouso, que SHA o mapa leva, se a volta da PAR o usaria) -> Codex. Literal logs/AVAIS-1212/mapa_ligado_1212_1306.txt
+- 13:12 colhido CRON-15-PRAZO-1412 recorte_c1/r.rc (13:06 rc=00): 11 testes verdes, 3 mutantes mortos; volta_c1 encadeada
+- 13:12 colhido RETRATO-CAI-NO-LINK recorte_c1/r.rc (13:05 rc=1x): 26 testes, 2 errors no teste novo (freezegun aninhado) e ruff B023; c2 no construtor
+- 13:12 colhido DIETA-CODEX-1212-0055 inteira_p1/r.rc (13:04 rc=0): inteira verde; falta integral e vizinhos
+- 13:12 colhido PETREA-CODEX-1212-0945 inteira_p1/r.rc (13:04 rc=0): inteira verde
+- 13:12 colhido PETREA-CODEX-1212-0945 vizinhos_p1_codex/r.rc (13:04 rc=0): vizinhos verdes; falta integral e opus final
+- 13:12 colhido PAR-PELO-TURNO volta_p35/r.rc (12:57 rc=1): volta vermelha, ~20 casos que a p36 trata
+- 13:12 colhido PAR-PELO-TURNO construtor_p36t/r.rc (12:57 rc=0): testes da regra juntados a producao em 368259ae1; HE da heranca na leitura lei_p36
+- 13:12 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 desenho_c28/r.rc (12:44 rc=0): desenho aplicado na c28
+- 13:12 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 construtor_c28/r.rc (13:04 rc=0): pronto, 4 mutantes; commit 1133a77f7, recorte_c28 rodando
+- 13:12 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO lei_c85/r.rc (13:00 rc=0): a lei nao exige o item 1 da c84; c86 desfaz
+- 13:12 DECIDIDO PELA LEI MENOS-E-MAIS (PRINCIPIO) e corte O261-E-F1-LAMPADA-COBRADO: a FOLHA-ONLINE desfaz o item 1 da c84 (origem comum esgotada nao veta a mesma foto; aparece no alarme da fila) | contestavel
+- 13:12 DESPACHO VARREDURA-1212-1310: placar, tripwire, noturno e tabela das 20 -> sessao | cura do codex-estado e RETRATO c2 -> Codex construtor. Literal logs/AVAIS-1212/varredura_1212_1310.txt
+- 13:12 DESPACHO FANTASMAS-CRONICOS-1212-1312: sonda e leitura (o que sao, quem ve, dona, dry-run) -> Codex; sem construtor. Literal logs/AVAIS-1212/fantasmas_cronicos_1212_1312.txt
+- 13:15 colhido RELATO-ENXUTO-1212-1305 censo/r.rc (13:09 rc=0): leitores de 3 arquivos, uma trava, conservacao das linhas; 0 perguntas de lei
+- 13:15 colhido MAPA-LIGADO-1212-1306 censo/r.rc (13:10 rc=0): o certificador recusa a opcao do gerador; a PAR tem template e continua INTEIRA
+- 13:15 colhido DIETA-CODEX-1212-0055 vizinhos_p1_codex/r.rc (13:09 rc=0): vizinhos; falta o integral
+- 13:15 colhido RETRATO-CAI-NO-LINK construtor_c2/r.rc (13:13 rc=0): relogio do teste curado, 5610a63ad no recorte
+- 13:15 CODEX-ESTADO-VIGIA-CAI c1 recusada rc 3: tocou selo da lista fechada; c2 so no script, selo pelo opus
+- 13:15 CRON-NAO-CABE c22 a102671d9 sobre SELO-SO+DIETA+PETREA, arvore df3415a8f; inteira lancada
+
+#### VARREDURA-1212-1310, producao
+| ponto | causa | cura |
+|---|---|---|
+| pipeline_placar exit 1 | morre ao importar a escala: `CronNaoCabe`, a sombra mede 87 min e nao cabe antes das 05:25; ultima rodada sem morte 30/10, 43 mortes seguidas (logs/placar.log) | CRON-NAO-CABE: na copia b2b8f19ff as 91 entradas calculam sem erro; na main 1 estoura. Pousa so com a palavra do Ronald |
+| tripwire_status_ferias sem rodada 12/12 | nenhum cron do minuto 06:17 rodou, o comando nao falhou; por que o minuto pulou [nao verificado] | conferido a mao sem gravar 13:08: rc 0, 1 periodo com status divergente, 59 ausencias de ferias sem agendamento; proxima rodada 13/12 06:17 |
+| noturno.py exit 1 | estoura o teto de 1200 s; 51 noites seguidas desde 23/10; resposta media foi de ~9 s a ~23 s | sem obra dona; nao toca folha |
+| 8 elos parados desde 05/12 | a cadeia para na foto do retrato | pronto da RETRATO-CAI-NO-LINK: rodada nova de cada um com exit 0 ou 2 |
+| hasner-codex-estado | sem resposta nova o script nao espera; 5 execucoes em 6 s e o systemd desliga o vigia, desde 29/10 | CODEX-ESTADO-VIGIA-CAI c1 no construtor; religa depois do pouso |
+
+#### VARREDURA-1212-1310, obras com PROXIMO travado por arquivo que ja existe
+| obra | veredito | passo |
+|---|---|---|
+| ESCALA-NAO-DESCREVE | pousada 315a4a194 | FEITA |
+| FIO-DUP-BUG31-PAI | pousada 212742e70 | FEITA |
+| SITUACAO-LEITOR-CRU | pousada c06ed46c7 | FEITA |
+| PISTA3-NA-ESTEIRA | pousada d7c36fda1 | FEITA; o pool so se pedido |
+| ATELA-PERGUNTA-PROPRIA-SEM-PAR | pousada effbd15e4 | FEITA |
+| RESOLVER-PASSA-NA-FRENTE | pousada a103bd362 | FEITA |
+| CUSTO-DE-COORDENACAO-B3-POR-EFEITO | pousada eaa6b984e | FEITA |
+| MENOS-E-MAIS-1112-1615 | pousada 50a0afb51 | FEITA |
+| CURA-DE-FASE-NO-OP-APOS-FALHA | pousada e8b7816b9 | FEITA |
+| C7-TELA-ADMIN-ENCERRA, LACO-SUITE, LEI-PELO-CODEX | pousadas | ja estavam FEITA |
+| AVAL-CONFERIDO-NO-CENSO-0712-1345 | pousada e53f6d4ed, no ar sem efeito | viva: achar a 1a medida real |
+| ORACULO-E6-43-DEFEITOS | abandonada (APOSENTA-ORACULO-1112-1645) | LAPIDES |
+| SELO-ALARME-NO-BWRAP-1212-0058 | absorvida pela LIMPEZA-2 | LAPIDES |
+| PISTA3-CHROMIUM-SAI | viva; a SMOKE-CHROMIUM que a travava pousou em 557110fab | recompor a c15 sobre a main |
+| ABRANGENCIA-DOS-QUATRO | viva, saida simples | espera 3 PDFs do Ronald |
+| EC141-JORNADA-42H | viva | depois do pouso PAR + INTERVALO |
+| INVENTARIO-PELA-REGRA | viva | consolidado c3 no BACKLOG |
+| COMPETENCIA-PAGA-UM-JUIZ | viva; a trava chegou 11/12 23:06 | ler PREVISTO-ZERADO construtor_c2 e seguir |
+| JUIZ-VE-AVAIS-1112-2245 | viva; 1o merge 40e30c8b8 no ar | c4 pousa com a SELO-SO |
+| CRON-15, FOLHA-ONLINE, HOOK-STOP-9G, INTERVALO, LIMPEZA-2, PAR, PETREA, RETRATO | vivas de hoje | na ORDEM VIVA, cada uma com passo |
+
 POUSADA CATRACA-SEM-LINHA (16:24; merge 619378aa5, deploy ok, logs/CATRACA-SEM-LINHA/pouso/r.rc): DESENHO CATRACA-SEM-LINHA: lei=juiz unico pergunta=a reprovacao c2f (trilha de commit, citacoes falsas de app/r.md) curada por squash 2011c121d sem mudar a arvore solta o merge com a arvore bf6c2f3e5 igual a reprovada? sim, aval LIBERA-B3-CATRACA-0512-1515 (16:23), contagens lidas de uma fonte so em app/core/medida_turno_do_par.py:228
 RESPONDIDA por LIBERA-B3-CATRACA-0512-1515 (16:23; DESENHO lei=juiz unico, pouso relancado logs/CATRACA-SEM-LINHA/pouso/r.rc): era: PAREI: ! B3-CATRACA-SEM-LINHA | espera Ronald -- pouso recusado pelo B3 (logs/CATRACA-SEM-LINHA/pouso/pouso.log, rc=3 14:40; merge abortado, main intacta): a reprovacao c2f foi de TRILHA DE COMMIT (citacoes falsas de app/r.md nos corpos), curada pelo squash 2011c121d SEM mudar a arvore; o opus final NOVO APROVOU com ERRO-BOBO arvore=bf6c2f3e5 (laudo logs/CATRACA-SEM-LINHA/final/laudo_final_novo.md), mas bf6c2f3e5 == a reprovada 4f153ae42 fora de app/docs (git diff vazio), e o B3 so solta por ERRO-BOBO arvore que DIFERE de toda reprovada (bin/disjuntor.py::_prova_solta). Arvore pronta: commit 2011c121d, inteira_c2f verde, lanca.sh pronto em logs/CATRACA-SEM-LINHA/pouso/. Trava o pouso do DIA (ordem RAMO2 -> CATRACA -> DIA); as voltas seguem.
 
@@ -8074,6 +8130,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 13:15:38 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:6fd3677cfe (48 car., na trilha privada)
+
+**12/12 13:14:35 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:6fd3677cfe (48 car., na trilha privada)
+
+**12/12 13:14:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1acb0f2109 (1744 car., na trilha privada)
 
 **12/12 13:10:14 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:1b7cfba6b7 (59 car., na trilha privada)
 
