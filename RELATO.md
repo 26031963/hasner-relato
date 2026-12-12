@@ -3676,6 +3676,14 @@ DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script
 - 15:22 colhido PAR-PELO-TURNO volta_p37/r.rc (15:17 rc=1): vermelha, 45 falhas e 66 erros, 106 testes; 104 nao estavam na volta da p35. Regressao da propria obra que o recorte nao cobria. 61 caem por folgas_do_periodo ausente nos dubles; o resto mexe em minutos. Vai para a p38.
 - 15:24 AVAIS CRON-POUSA-1212-1525 e HE-12X36-1212-1525 recebidos: substituem inteiros o 1510 e o 1505. DESPACHO CRON-POUSA-1212-1525: conferencia -> Codex. DESPACHO HE-12X36-1212-1525: conferencia -> Codex. Nada se executa antes do verde.
 - 15:26 AVAL HE-12X36-1212-1530 substitui o 1505 e o 1525; a conferencia do 1525 foi encerrada sem laudo. DESPACHO HE-12X36-1212-1530: conferencia -> Codex (logs/avais/HE-12X36-1212-1530/r.rc). CRON-POUSA-1212-1525 repetido: ja recebido 15:24, em conferencia.
+- 18:47 colhido HOOK-STOP-9G-1012-1335 preverif_v10/r.rc (18:46 rc=0): vermelho, bloqueia 3 em bin/orcamento_contexto.py (descarte do registro em escrita vira certeza; RecursionError fora do try; LEI-AKITA incompleta). Eram 2
+- 18:47 DESPACHO HOOK-STOP-9G-1012-1335: LACO, laco_v10 -> Codex leitura | sem v11 ate a decisao conferida
+- 18:46 colhido PAR-PELO-TURNO he_c7/r.rc (18:45 rc=0): catalogo na fotografia, commit 1e8ec9569; recorte_he_c7 com RED da he_c6 e 3 mutantes no ar
+- 18:45 DESPACHO EMENDA-V3-1212-1850: conferencia do aval -> Codex verificador | a do 1845 (substituido) encerrada pela sessao
+- 18:44 colhido BLOQUEIO-POR-ACHADO-1212-1840 confere/r.rc (18:43 rc=0): bloqueia 4 (muda PRINCIPIO e LEI-AKITA 6 sem nomear; CODEX 5(b) fica com a regra antiga; fila universal cobre L-111 e L-099; classes (a)/(b) e (c)/(d) dao veredito oposto). Nada executado, volta ao chat com a conferencia do 1845
+- 18:43 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 recorte_c34/r.rc (18:41 rc=00): 150 testes OK, M1 a M8 mortos
+- 18:43 DESPACHO INTERVALO-ABAIXO-DO-MINIMO-1112-0912: verif_c34 -> Codex verificador
+- 18:42 DESPACHO EMENDA-V3-1212-1845: conferencia do aval, com o 1840 ao lado -> Codex verificador | execucao so depois dela verde
 - 18:41 HOOK-STOP-9G-1012-1335 v10 e863ec32a: quebras de linha do modo texto e leitura incompleta = nao sei; RED 5 falhas na v9, GREEN na v10 (logs/HOOK-STOP-9G-1012-1335/v10/). Bateria da v9 encerrada pela sessao (superada)
 - 18:41 DESPACHO HOOK-STOP-9G-1012-1335: preverif_v10 -> Codex verificador | inteira e selos -> pista e host | opus final so depois das duas verdes
 - 18:40 colhido PAR-PELO-TURNO he_c7/r.rc (18:38 rc=2): a copia tinha app/logs e app/media vazias do recorte; pastas removidas e relancada
