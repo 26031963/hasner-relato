@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 10:07** · publicado em **12/12/2026 10:06** (UTC-3)
+> Ultima resposta processada: **12/12/2026 10:13** · publicado em **12/12/2026 10:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 10:13 · sessao e73243cc720d · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir a suíte e os REDs, Opus verificar | onde: bin/tests/test_furo_encadeado_ao_cartorio.sh:142
+
+O único arquivo alterado foi o selo. O Docker simulado fixa em **50 s** a duração de `processar_cartorio:4` em memória e executa o render real. O prazo esperado é `disparo + 20 min + 50 s + 5 min`. [Duração fixada no selo](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-100047/bin/tests/test_furo_encadeado_ao_cartorio.sh:51) · [Conta do prazo](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-100047/bin/tests/test_furo_encadeado_ao_cartorio.sh:141)
+
+- **Antes e depois.** Na base, o alarme saiu em **1548 s** e o selo ficou vermelho (`rc=2`). Com a correção, o alarme saiu em **1550 s** e o selo ficou verde (`rc=0`). `313167ec5:bin/tests/test_furo_encadeado_ao_cartorio.sh:136` · [Comparação atual](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-100047/bin/tests/test_furo_encadeado_ao_cartorio.sh:142)
+- **Medição trocada.** Com o JSON temporário alterado de **48 s para 997 s**, o selo ficou verde em **1550 s**. Retirando apenas a fixação no Docker simulado, o mesmo JSON levou o alarme a **2497 s** e o selo ficou vermelho (`rc=2`). [Medição original](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-100047/app/config/crons_duracao.json:67) · [Fixação](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-100047/bin/tests/test_furo_encadeado_ao_cartorio.sh:51) [nao verificado]
+- **Mutantes do prazo.** Remover `+ duracao_s(raiz, empresas[ultima])` fez o alarme sair em **1500 s**. Remover `+ FOLGA_CARIMBO_S` fez o alarme sair em **1250 s**. Cada mutante rodou em uma cópia temporária e deixou o selo vermelho (`rc=2`) por antecipar o prazo. [Regra mutada](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-100047/app/config/orcamento_cron.py:45) · [Comparação do selo](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-100047/bin/tests/test_furo_encadeado_ao_cartorio.sh:142) [nao verificado]
+
+Suíte completa e certificação por Code e Opus [nao verificado]. [nao verificado]
 
 ## 12/12 10:07 · sessao 9eb9171cf914 · SELOS-GRAVAM-NA-RAIZ · construtor · origem=Code
 
@@ -798,30 +810,4 @@ RESUMO: vermelho | proximo: rebasear c5 sobre o main pos-comboio e refazer o cen
 
 **Veredito: DIVERGE no item 2.** A chamada `:2836` existe e omite o dia disponível em `_d_a`; o aval inclui explicitamente essa linha, mas c4 parou antes de alterá-la (`app/ponto/motor_calculo_v2.py:2801`, `:2836`; `x_r_c4.md`, sem numeração de linha fornecida).
 
-## 12/12 09:12 · sessao 71ece716bdc7 · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: achado | bloqueia 1 | proximo: conferir ancestralidade e rebase no repositorio com historico | onde: app/ponto/motor_calculo_v2.py:2836
-
-1. **A chamada existe como descrita:** o crédito dos pares fechados de turno aberto chama `self.calcular_periodo(_e_a, _s_a, _itv_a)` sem `dia_jornada`. O laço já dispõe de `_d_a` e seleciona turnos do juiz com `t.data_turno == _d_a`. Há uma ressalva: `_d_a` vem do dia atribuído ao período aberto, e esse dia pode ter vindo do mapa do juiz, de herança entre períodos ou do fallback civil existente; não é demonstrável que **todo** `_d_a` tenha sido exclusivamente respondido pelo juiz. O juiz de turno usado pelo motor é `ponto.turnos.turnos_de_batidas`, acessado por `_turnos_do_juiz`. [motor:956](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:956), [motor:2661](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2661), [motor:2795](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2795).
-
-2. **Censo das chamadas de produção do motor que ainda não propagam explicitamente o dia:**
-
-   | Chamada ou leitor | Origem disponível e efeito |
-   |---|---|
-   | [motor:2836](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2836) `calcular_periodo` | `_d_a` está disponível, com a ressalva de origem acima. O dia pode alterar feriado e pontualidade no cálculo do par; nesse crédito, porém, o código copia do resultado minutos trabalhados, fora da janela e base de HE, não os campos de atraso e feriado. Efeito financeiro concreto da passagem de `_d_a` nesse caminho: **[nao verificado]**. [motor:2833](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2833), [motor:2845](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2845), [motor:3560](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:3560). |
-   | [motor:3601](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:3601) e [motor:3859](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:3859) `_julgar_pontualidade` | Os dois chamadores recebem `dia_jornada`, mas não o repassam; a assinatura também não o aceita. Marcos e tolerância podem alterar atraso e saída antecipada, portanto dinheiro. [motor:2255](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2255), [motor:2296](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2296), [motor:2469](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2469). |
-   | [motor:2466](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2466) `aplicar_tolerancia` | Não passa `dia_jornada`; `dia_pontualidade` está disponível após leitura do mapa do juiz com fallback civil. A tolerância já é passada pronta, então acrescentar apenas o argumento não muda essa consulta de tolerância. A acusação de cadastro continua lendo o mapa diretamente; efeito financeiro adicional da passagem isolada: **[nao verificado]**. [motor:2361](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2361), [motor:2235](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2235), [motor:2247](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2247). |
-
-   Além das chamadas, o leitor de marcos usa `e.date()` em [motor:2296](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2296); há também montagem de marcos por data civil em [motor:2335](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2335) e [motor:2443](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2443). Sua correção precisa respeitar a geometria do turno; o efeito concreto em dinheiro é **[nao verificado]**.
-
-   Para delimitar o censo: o caminho mensal principal já passa `data_jornada` em [motor:2740](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2740), as delegações em [motor:3836](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:3836) e [motor:3849](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:3849) propagam o argumento recebido, e o turno partido já passa `dia` em [motor:3370](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:3370). Chamadas avulsas de teste também existem sem argumento, por exemplo [teste Comercial:60](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/tests/test_o271_pontualidade_no_comercial.py:60) e [teste 12x36:56](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/tests/test_12x36_atraso_pela_autoridade.py:56); nelas, a existência de dia previamente julgado depende da preparação do teste. [nao verificado]
-
-3. **Juiz novo ou default novo:** não identifiquei necessidade demonstrada para transportar as variáveis já disponíveis. Contudo, o código já possui fallback civil quando falta chave no mapa; a leitura não prova que todos os caminhos avulsos disponham de resposta do juiz. Não se deve introduzir outro default para preencher essa lacuna. [motor:1025](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:1025), [motor:2661](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2661).
-
-4. **Competência exportada:** a guarda da cópia inclui setembro de 2026 e condiciona o bloqueio de escrita à competência e às empresas guardadas. Nenhuma alteração ou recálculo foi executado nesta conferência; se uma futura execução alcançaria dados exportados, isso depende do escopo e dos dados de produção. **[nao verificado]** [fechamento:39](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/services/fechamento.py:39), [fechamento:747](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/services/fechamento.py:747).
-
-5. **Comboio:** o enunciado informa que `66685c2ad` não é ancestral de `0cf69a849`; a cópia fornecida não contém metadados Git, então não pude verificar essa relação nem identificar os commits ou conflitos concretos. **[nao verificado]** Para o c5 pousar depois do comboio, será necessário rebasear seu trabalho sobre o main pós-comboio, ou integrar as histórias por merge se esse for o procedimento adotado, e então conferir o resultado. **[nao verificado]**
-
-**Veredito: [nao verificado].** O aval cobre expressamente `:2836` segundo o texto fornecido, e a chamada existe no vivo; falta verificar a ancestralidade e a integração pós-comboio para afirmar **CONFERE**. A leitura não demonstrou uma divergência que justifique declarar **DIVERGE**. Nenhum arquivo foi criado, alterado ou apagado. **[nao verificado]**
-
-_12647 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12648 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
