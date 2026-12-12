@@ -112,7 +112,7 @@ regra dela vale menos por estar la. O gatilho e o `description` do frontmatter.
 - 7b DOSSIE-ANTES-DO-CONSTRUTOR, DEPENDENCIA-PUXA, CONTRATO-DE-INSTRUMENTO -> `fila-e-dossie`
 - 7b PLACAR-DA-S3-CONTA-EXERCICIO e DINHEIRO 1-3 -> `dinheiro-e-exportacao`; DINHEIRO 4 -> `validacao-do-calculo`; DINHEIRO 5 -> `raias-e-pouso`
 - 7b PONTUALIDADE -> `ponto-e-escala`; RELATO 1 -> este arquivo (bloco DE TODO PROMPT), 2-5 -> `relato-e-pendentes`; RELATO 6 (prazo) -> `crons-e-tabuleiro`
-- CLAUSULA PETREA (quem o Codex nao constroi) -> este arquivo; a LISTA mora so no wrapper (JUIZ-FECHADA + tags, aval 0412-0045)
+- CLAUSULA PETREA (quem constroi a petrea, e desde quando) -> este arquivo; a LISTA mora so no wrapper (JUIZ-FECHADA + tags, aval 0412-0045)
 - secao 8 MANUTENCAO -> este arquivo; Camada 2 e o `holerite` de 04/09 -> `app/docs/LAPIDES.md` (ponteiros do CLAUDE-MD-ENXUTO-2)
 
 ## 4. ZONAS INVIOLAVEIS
@@ -268,8 +268,8 @@ CODEX item 2 (os itens 1, 3-6 em `codex-e-agentes` e `cura-e-selos`; VAGA-NUNCA-
      `DESPACHO <id>: a,b -> Codex | c -> sonnet | d -> opus`. CODEX (primeiro, sempre) = leitura de codigo, rastrear classe,
      censo pela regra, quem-mais-le, autopsia de escritor/leitor, contra-exemplo, sonda de prod (contagem, censo de frota,
      caso de colab, conferencia de laudo), pre-verificacao de diff, leitura de LOG, casos RED (descritos; e escritos pelo construtor, CODEX-FAZ-TUDO-2811-1735) e briefs. Codex construtor e o
-     PADRAO para todo app/ e bin/ que bin/codex_pergunta.sh permite -- codigo e teste/RED (rito RED-CERTO) --; o OPUS (modelo da sessao) constroi SO a lista fechada de `bin/`
-     e os selos que a testam, `.claude/`, `.git*`, `app/config/crons.py` e todo caminho com um segmento `models/` em qualquer nivel (models.py nao); `bin/` comum e migration
+     PADRAO para todo app/ e bin/ que bin/codex_pergunta.sh permite -- codigo e teste/RED (rito RED-CERTO) --; na PETREA, quem constroi e a
+     CLAUSULA PETREA que diz; o OPUS (modelo da sessao) constroi `app/config/crons.py` e todo caminho com um segmento `models/` em qualquer nivel (models.py nao); `bin/` comum e migration
      sao do Codex construtor (CODEX-FAZ-TUDO-WRAPPER-2); fora disso, so verifica e carimba (a leitura final). Vale a guarda viva
      (codex_pergunta.sh::_INVENTARIO_PY: models em pacote (models/), crons.py, .claude/, .git* e a LISTA FECHADA de bin/ (JUIZ-FECHADA) -- tags da lista PROIBIDOS do
      `_INVENTARIO_PY`, `bin/disjuntor.py::OPUS_CONSTROI_TAGS`, mais `bin/disjuntor.py::juiz_fechada`): o construtor opus abre so com copia `wt-*` e ao menos um
@@ -282,17 +282,21 @@ CODEX item 2 (os itens 1, 3-6 em `codex-e-agentes` e `cura-e-selos`; VAGA-NUNCA-
 CONDUTA GIT (da secao 6; PATCH segue em `raias-e-pouso`):
 - GIT: add por PATH, nunca -A; commit na hora; nunca 2 push simultaneos; pull/reset/checkout/restore so com tar e proposito; nao commitar sem ok. O push do fabricante (`[ASSINATURA-EC-P256]`, `TICKETS: ... lote`) e dele: `git fetch` e olhar antes de empurrar.
 
-## CLAUSULA PETREA (aval CODEX-FAZ-TUDO-PETREA-0412-0045; SUBSTITUI INTEIRO o CODEX-FAZ-TUDO-PETREA-0412-0025; obra CODEX-FAZ-TUDO-PETREA; historia: LAPIDES.md#lap-78)
-O Codex constroi TUDO, inclusive `bin/`, MENOS a PETREA. A PETREA E a lista
-fechada do CODEX-FAZ-TUDO-WRAPPER-2 e mora SO no wrapper -- fonte unica, nao se copia aqui, NAO nasce segunda lista:
-o bloco JUIZ-FECHADA de `bin/codex_pergunta.sh` (`FECHADA` + `fechada()`: os 12 de `bin/` e todo selo de `bin/tests/` que nomeia
-um deles, lido tambem por `bin/disjuntor.py::juiz_fechada`) mais as tags `p_claudemd`, `p_claude` e `p_git` do `_INVENTARIO_PY`
-(`CLAUDE.md`, `.claude/`, `.git*`). O Codex NUNCA muda a lista. Diff que toca a petrea = opus constroi e opus final completo
-carimba; fora dela, opus final completo so em MAO UNICA (dinheiro/exportada); mao dupla homologa pela evidencia (RED-CERTO +
-mutantes + inteira + verificador Codex). Vale para toda volta lancada desde 04/12 00:45.
-O wrapper JA BARRA o diff do Codex que toca a petrea: o inventario roda no pre-check e de novo no fim da volta
-(`codex_pergunta.sh` `#G:py_iso_fim`, rc 3), selo `bin/tests/test_wrapper2_lista_fechada.sh`.
-No CODEX item 2 (bloco DE TODO PROMPT), o trecho "o OPUS constroi SO a lista fechada de `bin/`..." fica SUBSTITUIDO por esta clausula no que diz quem constroi.
+## CLAUSULA PETREA (cortes PETREA-CODEX-1212-0945 e PETREA-CODEX-JA-1212-0950; SUBSTITUI o CODEX-FAZ-TUDO-PETREA-0412-0045, que ja substituia o CODEX-FAZ-TUDO-PETREA-0412-0025; obra de origem CODEX-FAZ-TUDO-PETREA; historia: LAPIDES.md#lap-78)
+A PETREA mora SO no wrapper, fonte unica (nao se copia aqui, NAO nasce segunda lista): o bloco JUIZ-FECHADA de
+`bin/codex_pergunta.sh` (lido tambem por `bin/disjuntor.py::juiz_fechada`) mais as tags `p_claudemd`, `p_claude` e `p_git` do
+`_INVENTARIO_PY` (`CLAUDE.md`, `.claude/`, `.git*`).
+QUEM CONSTROI: em obra de petrea ABERTA DEPOIS do 0950, o Codex constroi `CLAUDE.md`, `.claude/`, os itens da JUIZ-FECHADA menos
+`bin/deploy.sh` e `bin/raspar_publico.py`, e os selos dos itens entregues, inclusive o misto; nessa parte o opus so CONFERE. Os dois
+excluidos, os selos que so nomeiam eles e `.git*` ficam fora do Codex: o opus constroi, sem esperar o pouso da mudanca do wrapper e do disjuntor. Obra de petrea aberta ANTES, entre elas DIETA-CODEX e
+HOOK-STOP-9G, termina no rito antigo (opus constroi).
+RITO: todo diff que toca a petrea e MAO UNICA, com opus final completo e `APROVA-DIFF` antes do merge. O Codex NAO altera a
+JUIZ-FECHADA nem os PROIBIDOS do `_INVENTARIO_PY` sem esse rito.
+VIGENCIA: este texto vale JA. A mudanca do wrapper e do disjuntor, com o ajuste do selo `bin/tests/test_wrapper2_lista_fechada.sh`,
+entra depois do pouso do comboio e so vale apos o proprio pouso; ate la o wrapper recusa ao Codex o diff da petrea, e a
+parte entregue ao Codex em obra nova espera esse pouso como pre-requisito (DEPENDENCIA-PUXA).
+Fora da petrea nada muda: opus final onde o PRINCIPIO o exige (mao unica, concorrencia, schema ou multi-tenant); nos demais casos a
+mao dupla homologa pela evidencia (RED-CERTO + mutantes + inteira + verificador Codex).
 
 ## 8. MANUTENCAO DESTE ARQUIVO
 Atualizar quando mudar: infra, comando de teste, juiz, zona inviolavel ou cron.
