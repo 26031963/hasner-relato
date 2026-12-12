@@ -1,4 +1,6 @@
 
+PAREI: censo-ATOMICIDADE-PORTA-NO-MAIN | espera Codex
+
 PAREI: censo-PREVISTO-ZERADO-SEM-GUARDA | espera Codex -- RESPONDIDA por brief.md 23:02 (disjuntor --censo rc=0, CENSO fechado; construtor_c2 relancado)
 
 PAREI: censo-JUIZ-VE-AVAIS-1112-2245 | espera Codex -- RESPONDIDA por censo 22:49 (rc=0, achado 1, brief.md escrito; construtor opus despachado)
@@ -2467,6 +2469,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 01:20 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c81/r.rc (01:18 rc=0): RESUMO vermelho (proximo: inteira e mutantes pelo Code; onde app/r.md:7) -- 99 quedas do anexo tratadas, 309 testes em memoria na candidata; ORM e ruff [nao verificado]; commit a3919e87b na wt (LEI-AKITA completada com origem=); recorte (volta + inteira pre-opus) espera o pouso do SELO-ALARME e a resposta da atomicidade (toda volta para no alarme hoje)
 - 01:23 colhido CANARIO-MODELO sonda/r.rc (01:21 rc=0): braco (1) 39 chamadas, 0 invalidas (code-mode host=0); tabela sem recomendacao em logs/CANARIO-MODELO/sonda/tabela.md -- terra medium bloqueia 8/13 onde-nv 4, luna medium bloqueia 5/13 onde-nv 9, sol high (controle) bloqueia 2/13 onde-nv 0; dur media 151/161/195 s. Proximo: braco (3) astra high; (2) pos-comboio.
 - 01:24 CANARIO-MODELO braco (3) CONFERENTE lancado destacado (logs/CANARIO-MODELO/conferente/lanca.sh): 39 conferencias reproduziveis do manifesto (monta_conferente) x 5 modelos (sol high controle, sol medium, terra medium, luna medium, astra HIGH pelo 0050), mesmo q.md/anexos/hash da original, uma chamada por vez; 7 fora (4 sem q.md, 3 pontos cegos sem chamada original) em conferente/fora.tsv. Esforco medium de terra/luna = o mesmo do braco (1), DECISAO TECNICA (PARADA 5) | contestavel.
+- 01:29 colhido SELO-ALARME-NO-BWRAP-1212-0058 leitura_atomicidade/r.rc (01:25 rc=0): vermelho PRE-EXISTENTE na base 50a0afb51 -- bin/tests/test_atomicidade_da_porta.sh 19 VIOLA em 14 funcoes de 12 arquivos e divida (b) 17>5, vermelho desde <=30/10 (7>5); o alarme so deixou o executor da bateria de host chegar nele (para no 1o vermelho, ordem alfabetica). Obra ja aberta: ATOMICIDADE-PORTA-NO-MAIN (BACKLOG:2645), nao e obra nova (ENTRADA-DE-OBRA nao se aplica).
+- 01:29 DECISAO TECNICA (PARADA 5, contestavel): bootstrap mutuo -- a volta do SELO-ALARME para no atomicidade e a volta da ATOMICIDADE pararia no alarme; as duas andam em COMBOIO (RAIAS item 4): copia main + 0551f54ca + a cura da atomicidade, UMA volta_intermediaria, verificador Codex de cada, opus final de cada (alarme toca bin/ -> APROVA-DIFF; atomicidade MAO UNICA), pousos em sequencia com o hash certificado. Bug no caminho primeiro (LEI-AKITA 6): os recortes PAR p31, FOLHA c81, PREVISTO c4, INTERVALO c25, DIA a18 e SAIDA esperam o comboio.
+DESPACHO ATOMICIDADE-PORTA-NO-MAIN: censo/cura sitio a sitio -> Codex (leitura_atomicidade 01:25) | c1a cura dos 19 VIOLA nos 12 arquivos + TransactionTestCase dos 7 do quadro -> Codex construtor (wt-codex-atomicidade-porta-no-main-012756, vaga 2) | c1b so testes dos 10 sitios da divida fora do quadro -> Codex construtor (wt-codex-atomicidade-porta-no-main-012758, vaga 3) | verificacao final -> opus. Brief logs/ATOMICIDADE-PORTA-NO-MAIN/brief.md, disjuntor --censo rc=0 (CENSO fechado).
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7765,6 +7770,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 01:27:36 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:7a9ed0e4a4 (51 car., na trilha privada)
 
 **12/12 01:21:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:88f83cdd81 (204 car., na trilha privada)
 

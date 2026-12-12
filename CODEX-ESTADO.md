@@ -1,7 +1,167 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 01:23** · publicado em **12/12/2026 01:23** (UTC-3)
+> Ultima resposta processada: **12/12/2026 01:28** · publicado em **12/12/2026 01:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 01:28 · sessao d1a03c4cac13 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: verde | proximo: gravar a linha pelo Opus após a PARADA 3, com Opus final, commit e uma linha no RELATO | onde: x_linha_corrigida.txt:1 [nao verificado]
+
+**V5 aprovada. Zero bloqueios.** A redação cobre todos os pontos das duas v4 e das duas v3, preservando o alcance dos três avais. `x_linha_corrigida.txt:1` · `x_aval_lei_0120.txt:1` · `x_aval_0745.txt:1` · `x_aval_0750.txt:1`
+
+| Conferência | Resultado |
+|---|---|
+| **v4 0750 — item (a)** | Resolvido. A lei viva fundamenta a resposta. Os laudos subsidiam os fatos do caso. `x_conf_v4_0750_r.md:3` · `CLAUDE.md:174–184` |
+| **v4 0745 — item (b)** | Resolvido. O Code decide o encaixe técnico pela ORDEM VIVA e pelas dependências de código e registra no RELATO. `x_conf_v4_0745_r.md:3` · `.claude/skills/fila-e-dossie/SKILL.md:25–29` · `.claude/skills/paradas-e-avais/SKILL.md:40–42` |
+| **v3 — ordem, escopo e limites** | Preservados a hipótese, as exceções literais, o `PAROU` com número, o `!`, os vetos do 0120 e a moratória da L-117. `x_conf_v3_0745_r.md:5–8` · `x_conf_v3_0750_r.md:3–5` · `CLAUDE.md:31–32` · `CLAUDE.md:170–184` · `app/docs/LEIS.md:62` · `app/docs/LEIS.md:138` |
+| **v3 — duas devoluções** | Preservados o gatilho, a suspensão do construtor, as três alternativas, a conferência e aplicação da decisão e o registro por disparo, sem instrumento novo. `x_conf_v3_0745_r.md:6` · `x_aval_0750.txt:1` · `.claude/skills/codex-e-agentes/SKILL.md:59` |
+| **v3 — conferência e recibo** | Preservados a reconferência verde, a prova da chamada real pelo wrapper, o recibo pelo escritor existente e a dispensa literal. `x_conf_v3_0750_r.md:4` · `bin/disjuntor.py:3368–3382` · `bin/disjuntor.py:3530–3536` |
+| **v3 — implantação** | Contemplados o disparo imediato do ORACULO, a primeira vaga de Opus para AVAL-CONFERIDO e o fechamento em commit com uma linha no RELATO. `x_conf_v3_0750_r.md:6` · `x_linha_corrigida.txt:1` | [nao verificado]
+
+O blob da base coincide com `217d855b3` do patch. A L-117 permanece inalterada, na linha 138 da base e 140 do vivo. `app/docs/LEIS.md:138` · `x_leis_vivo_diff.patch:2–14`
+
+**Nenhuma correção adicional exigida.** Inserção entre as linhas 184 e 185, com construção e verificação final pelo Opus. `CLAUDE.md:109` · `CLAUDE.md:184–185` · `CLAUDE.md:239–249`
+
+Vínculo Git independente com o hash informado, disparo efetivo do ORACULO, recibo, commit e registro de conclusão no RELATO ficam [nao verificado]. [nao verificado]
+
+## 12/12 01:28 · sessao d0320c3b2191 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: vermelho | proximo: ajustar o item (b) para manter o encaixe técnico subordinado ao rito do item (a) | onde: x_linha_corrigida.txt:1
+
+A linha incorporou as duas correções das v4: em (a), usa os laudos como subsídio para os fatos do caso; em (b), diz que o Code decide o encaixe técnico pela ORDEM VIVA e pelas dependências de código e registra no RELATO. `x_conf_v4_0750_r.md:3` · `x_conf_v4_0745_r.md:3` · `x_linha_corrigida.txt:1`
+
+Ainda há um ponto exigido pela lei viva: em (b), o aval de ordem ou escopo entra como hipótese “nesse rito”, cuja descrição inclui responder pela lei viva **e pelos laudos**. Assim, a frase permite que os laudos fundamentem a decisão sobre a hipótese do aval; a correção v4 da 0750 só autoriza usá-los como subsídio para os fatos do caso em (a). O aval 0745, por sua vez, pede decisão pela lei viva e pelos laudos para ordem ou escopo. A linha não delimita esse uso em (b), deixando ambígua a fronteira entre fato e resposta de lei. `x_linha_corrigida.txt:1` · `x_conf_v4_0750_r.md:3` · `x_aval_0745.txt:1` · `x_aval_lei_0120.txt:1`
+
+Redação exata corrigida da linha inteira — mudança mínima para esclarecer a função dos laudos em (b):
+
+```text
+LEI-PELO-CODEX (LEI-PELO-CODEX-1112-0120, AVAL-DO-CHAT-VIRA-PERGUNTA-1112-0745 e LACO-PARA-SOZINHO-1112-0750, este ultimo `corte Ronald`): (a) antes de subir pergunta de lei, o Code registra `DESPACHO <id>` no RELATO, despacha Codex leitura (CODEX item 2) para responder pela lei viva (LEIS.md, CORTES.md e BACKLOG.md, com arquivo:linha), usando os laudos como subsidio para os fatos do caso, confere as referencias citadas e aplica a resposta; (b) aval do chat que decide ORDEM (quem vai primeiro, quem segura, quem refaz copia sobre quem) ou ESCOPO (o que cada obra escreve ou deixa de escrever) entra so como hipotese nesse rito, com decisao pela lei viva e pelos laudos como subsidio para os fatos do caso, salvo texto que diga `corte Ronald` (decisao do proprio Ronald) ou `!` dele, que valem como ordem nos seus limites; o Code decide o encaixe tecnico pela ORDEM VIVA e pelas dependencias de codigo e registra no RELATO (PARADA 5); (c) na colheita de todo verificador, se o arquivo do `onde:` da primeira linha `RESUMO` for o mesmo do verificador anterior da mesma obra e a contagem de bloqueios nao tiver caido, o Code despacha ali mesmo Codex leitura pelo mesmo rito para decidir pela lei viva e pelos laudos entre continuar, reduzir escopo ou redesenhar, e a obra fica sem construtor novo ate o Code conferir e aplicar a decisao e registrar uma linha no RELATO por disparo; arquivo ou contagem sem prova em qualquer dos dois laudos fica `[nao verificado]` e nao dispara; a condicao usa a colheita existente, sem script, instrumento ou juiz novo. Registro: lei escrita que responde = `DECIDIDO PELA LEI <L-NNN ou secao>: <opcao> | contestavel` (PARADA 3); decisao tecnica = PARADA 5; pergunta de lei so sobe ao Ronald em lacuna real (PARADA 3: `lei:` no topo do RELATO com numeros, cada candidata lida e citada com o motivo de nao responder, duas opcoes e o custo de cada); pergunta de desenho e liberacoes do B3 seguem a PARADA 4. O Codex confere os avais 0745 e 0750 contra o CLAUDE.md e o LEIS.md vivos; divergencia respondida pela lei escrita se corrige e se registra, sem voltar ao chat. Quando o AVAL-CONFERIDO for exigivel, antes de abrir construtor o texto corrigido exige reconferencia verde com prova da chamada real do Codex pelo wrapper e recibo valido pelo escritor existente (`bin/disjuntor.py --grava-confere`), ou dispensa literal do Ronald. Vale o escopo literal da LEI-AKITA 9 (aval condicional que nao fecha na condicao = `PAROU` com o numero); os atos da PARADA 2 exigem `!` do Ronald. O 0120 proibe ampliar lei sem lacuna provada e tocar competencia exportada. Pela L-117, ate `contratos_estruturais` chegar a 20/20 o Code nao numera nem propoe lei nova por iniciativa propria e lei nova so nasce de corte literal do Ronald. Na implantacao, o 0750 dispara ja para ORACULO-E6-43-DEFEITOS (`verif_c36` e `verif_c37`, `test_oraculo_r1_c33.py`, 2 e 2), e a primeira vaga de opus vai ao nucleo AVAL-CONFERIDO pelo 0120. Pronto do registro inicial = esta linha no CLAUDE.md em commit e uma linha de conclusao no RELATO. A fila independente segue; PAREI so em lei ou `!`.
+```
+
+## 12/12 01:27 · sessao 8bca694c4f5d · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: verde | bloqueia 0 | proximo: construtor Opus gravar a linha e submeter a Opus final | onde: x_linha_corrigida.txt:1 [nao verificado]
+
+A linha cobre os pontos levantados nas duas v4: no item (a), usa os laudos como subsídio para os fatos; no item (b), manda o Code decidir o encaixe pela ORDEM VIVA e pelas dependências de código e registrá-lo no RELATO. `x_linha_corrigida.txt:1` · `x_conf_v4_0750_r.md:3` · `x_conf_v4_0745_r.md:3`
+
+Também contempla os pontos das v3 sobre os ritos, a trava de construtor e o registro por disparo, a reconferência e o recibo quando exigíveis, os limites do 0120 e da L-117 e a execução inicial. Não identifiquei ampliação ou redução que exija reprovação pela lei viva. `x_linha_corrigida.txt:1` · `x_conf_v3_0745_r.md:5` · `x_conf_v3_0750_r.md:3` · `CLAUDE.md:170` · `CLAUDE.md:174` · `app/docs/LEIS.md:138` · `x_leis_vivo_diff.patch:5`
+
+A inserção indicada é depois do item 3 e antes da remissão aos itens 4 a 8; a cláusula pétrea atribui a construção e a verificação final ao Opus. `CLAUDE.md:184` · `CLAUDE.md:185` · `CLAUDE.md:243`
+
+Laudos integrais do ORACULO, despacho e decisão efetivos, recibo, commit, linha de conclusão no RELATO e vínculo independente da cópia com o hash informado: **[nao verificado]**. `x_aval_0750.txt:1` · `x_aval_0745.txt:1` [nao verificado]
+
+## 12/12 01:27 · sessao 9320ac3d0fb5 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: verde | proximo: gravar pelo Opus, colher Opus final, commitar e registrar uma linha no RELATO | onde: CLAUDE.md:185 [nao verificado]
+
+A redação cobre os pontos das duas v4 e das duas v3 e preserva, em efeito, o aval literal do 0120, do 0745 e do 0750. A conferência usou a base `217d855b3` de `LEIS.md` e o patch fornecido. A L-117 está na linha 138 da base e na 140 do vivo. `x_linha_corrigida.txt:1` · `x_aval_lei_0120.txt:1` · `x_aval_0745.txt:1` · `x_aval_0750.txt:1` · `x_leis_vivo_diff.patch:2` · `x_leis_vivo_diff.patch:5` · `app/docs/LEIS.md:138`
+
+- **(a) e (b).** A lei viva fundamenta a resposta à pergunta de lei, e os laudos subsidiam os fatos. Para aval de ordem ou escopo tratado como hipótese, a decisão usa a lei viva e os laudos. Valem as exceções `corte Ronald` e `!`. O Code decide o encaixe técnico pela ORDEM VIVA e pelas dependências de código e registra no RELATO. `x_linha_corrigida.txt:1` · `x_conf_v4_0750_r.md:3` · `x_conf_v4_0745_r.md:3` · `CLAUDE.md:174–184` · `.claude/skills/fila-e-dossie/SKILL.md:25–29` · `.claude/skills/paradas-e-avais/SKILL.md:40–42`
+- **(c).** Na colheita existente, a comparação é com o verificador anterior da mesma obra, pelo arquivo de `onde:` e pela contagem de bloqueios. Com o mesmo arquivo e sem queda na contagem, o Code despacha a leitura para decidir entre continuar, reduzir escopo ou redesenhar, segura novo construtor até aplicar a decisão e registra uma linha por disparo. O corte já manda disparar para `ORACULO-E6-43-DEFEITOS`. A condição usa a colheita existente, sem instrumento novo. `x_linha_corrigida.txt:1` · `x_aval_0750.txt:1` · `.claude/skills/codex-e-agentes/SKILL.md:59`
+- **Pontos das v3.** A linha preserva o escopo literal e o `PAROU` numerado, os atos reservados ao `!`, a pergunta de lei só em lacuna real com duas opções e custos, o rito próprio do B3, a conferência dos dois avais contra os arquivos vivos e, quando a porta for exigível, a reconferência verde com prova e recibo válido ou dispensa literal. Também conserva os limites do 0120, a L-117, a primeira vaga de Opus para o núcleo AVAL-CONFERIDO e o fecho em commit com uma linha no RELATO. `x_linha_corrigida.txt:1` · `x_conf_v3_0745_r.md:5–8` · `x_conf_v3_0750_r.md:3–6` · `CLAUDE.md:170–184` · `app/docs/LEIS.md:62` · `app/docs/LEIS.md:138` · `.claude/skills/paradas-e-avais/SKILL.md:20–39` · `bin/disjuntor.py:3368–3382` · `bin/disjuntor.py:3530–3536`
+
+A inserção cabe entre o fim do item 3 e a remissão aos itens 4 a 8, com construtor Opus e Opus final completo. `CLAUDE.md:184–185` · `CLAUDE.md:239–246`
+
+Vínculo Git com o hash informado, laudos integrais do ORACULO, disparo e decisão efetivos, estado atual do B3, exigibilidade da porta em produção, recibo, commit e linha de conclusão no RELATO: [nao verificado]. [nao verificado]
+
+## 12/12 01:26 · sessao 67d71ab3278a · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: verde | proximo: gravar a linha após o item 3 pelo Opus e registrar a conclusão | onde: CLAUDE.md:184 [nao verificado]
+
+A linha cobre os dois bloqueios da v4 e os pontos das duas v3. Ela reflete os avais 0120, 0745 e 0750 dentro dos limites da lei viva. `x_linha_corrigida.txt:1` · `x_conf_v4_0745_r.md:3` · `x_conf_v4_0750_r.md:3` · `x_conf_v3_0745_r.md:5–8` · `x_conf_v3_0750_r.md:3–6`
+
+- **(a) Pergunta de lei.** A lei escrita fundamenta a resposta e os laudos subsidiam os fatos. O Code confere as referências e aplica a resposta. Só a lacuna real sobe ao Ronald, com duas opções e o custo de cada. A pergunta de desenho e as liberações do B3 seguem a PARADA 4. `x_linha_corrigida.txt:1` · `x_aval_lei_0120.txt:1` · `CLAUDE.md:174–184` · `.claude/skills/paradas-e-avais/SKILL.md:20–38`
+- **(b) Ordem e escopo.** O aval do chat entra como hipótese para a leitura do Codex pela lei viva e pelos laudos, com as exceções literais de `corte Ronald` e do `!` dele. O Code decide o encaixe técnico pela ORDEM VIVA e pelas dependências de código e registra no RELATO. O escopo literal e os atos reservados ao `!` continuam expressos. `x_linha_corrigida.txt:1` · `x_aval_0745.txt:1` · `.claude/skills/fila-e-dossie/SKILL.md:25–35` · `.claude/skills/paradas-e-avais/SKILL.md:40–46` · `CLAUDE.md:31` · `CLAUDE.md:170–173`
+- **(c) Duas devoluções.** Mesmo arquivo em `onde:` do verificador anterior da mesma obra e bloqueios sem queda acionam a leitura na própria colheita. A abertura de construtor fica suspensa até o Code conferir e aplicar a decisão entre continuar, reduzir escopo ou redesenhar e registrar o disparo no RELATO. A regra usa a colheita existente e inclui o disparo imediato do ORACULO informado no 0750. `x_linha_corrigida.txt:1` · `x_aval_0750.txt:1` · `.claude/skills/codex-e-agentes/SKILL.md:59`
+- **Conferência e conclusão.** A linha manda conferir os avais 0745 e 0750 contra os dois arquivos vivos, corrigir e registrar divergências respondidas pela lei e, quando a porta for exigível, obter verde com prova da chamada real e recibo válido, ou dispensa literal do Ronald. Preserva os vetos do 0120, a L-117, a primeira vaga de Opus e o fecho em commit com uma linha no RELATO. `x_linha_corrigida.txt:1` · `x_aval_lei_0120.txt:1` · `x_aval_0745.txt:1` · `x_aval_0750.txt:1` · `bin/disjuntor.py:3368–3382` · `bin/disjuntor.py:3530–3536` · `app/docs/LEIS.md:138` (linha 140 no vivo, pelo `x_leis_vivo_diff.patch:5`)
+
+A inserção cabe entre o item 3 e a remissão aos itens 4 a 8, com construção pelo Opus e Opus final completo. `CLAUDE.md:184–185` · `CLAUDE.md:239–246`
+
+Vínculo Git da cópia com o hash informado, laudos integrais do ORACULO, disparo e decisão efetivos, ativação da porta, recibo, commit e linha de conclusão no RELATO: [nao verificado]. [nao verificado]
+
+## 12/12 01:25 · sessao 65741967197d · SELO-ALARME-NO-BWRAP-1212-0058 · leitura · origem=Code
+
+RESUMO: vermelho | proximo: curar as travas nos atos existentes e cobrir as portas com TransactionTestCase | onde: bin/tests/test_atomicidade_da_porta.sh:28
+
+## 1. Vermelho na base `50a0afb51`
+
+**Sim.** Executei em memória os dois trechos do selo que leem `app/` na cópia indicada, fora do `bwrap`. O resultado foi `rc=1`, com as mesmas **19 violações AST** do anexo, **55 chamadas** em **27 arquivos**, **36 cobertas pela AST** e **17 arquivos na dívida (b), ante o teto 5**. O selo resolve a raiz pela própria localização e chama o varredor sobre `app/`. Assim, com o escopo do diff informado na pergunta, o alarme muda até onde o runner chega, e a atomicidade já falha na base. O Git da cópia não permite conferir o diff da wt de forma independente [nao verificado]. `bin/tests/test_atomicidade_da_porta.sh:19–35,106–130` · `bin/atomicidade_da_porta.py:58–81,92–103` · `bin/suite_impacto_host.sh:5–16`
+
+O `bwrap` monta a candidata em somente leitura e fornece `/tmp` gravável. Falha de montagem ou de `.git` interrompe o runner antes do selo. Falta de Python ou falha no temporário pode gerar outro vermelho, inclusive no caso que morde. Os dois placares do anexo se reproduzem sem essa montagem. Entrego `r.md` aqui em leitura. A execução integral do shell ficou [nao verificado], pois seus casos auxiliares criam e apagam arquivos temporários. `bin/suite_impacto_host.sh:26–58` · `bin/tests/test_atomicidade_da_porta.sh:41–60,64–88`
+
+## 2. Desde quando
+
+| Marco | Evidência na cópia |
+|---|---|
+| **22/10, verde do varredor pós-cura de HE** | O relato registra `16/16`, 9 arquivos e `VIOLACAO=0` na raia da cura, sobre a base `8359ce6e`. O código da cura é associado a `d01210d2`. O selo data o corte de 22/10 e registra a linha de base de 9 arquivos, 4 nomeados por testes e 5 em dívida. Os 7 sem teste do censo preliminar eram uma medição anterior à cura. `app/docs/RELATO-ARQUIVO.md:51584–51586,51704–51711,52523–52526` · `bin/tests/test_atomicidade_da_porta.sh:2,102–106` |
+| **30/10, 18h, primeiro vermelho documentado localizado** | Main com dívida **7 > 5**. O registro traz a data e o placar, com SHA [nao verificado]. `app/docs/BACKLOG.md:1189` |
+| **08/11, origin** | **6 VIOLA**, quatro em `trava_na_ordem` e duas em férias, e dívida **8 > 5**. `app/docs/BACKLOG.md:2532` |
+| **15/11 e 27/11** | `2e5fc126f` é o vermelho mais antigo com SHA localizado, **14 > 5**. `59600163c` já tinha **16 VIOLA e 14 > 5**. `app/docs/BACKLOG.md:2515,2638` · `app/docs/RELATO-ARQUIVO.md:56057` |
+
+`git log` falhou porque esta cópia foi exportada por `git archive` e veio sem `.git`. O **primeiro commit vermelho**, o **último SHA verde do selo inteiro**, o **commit de criação do selo** e eventuais mudanças intermediárias de contagem ficam **[nao verificado]**. O teto **5** consta no censo de referência do selo, no vermelho de 30/10 e no código atual. `bin/codex_pergunta.sh:853,860–868` · `bin/tests/test_atomicidade_da_porta.sh:102–106` · `app/docs/BACKLOG.md:1189`
+
+**Sítios posteriores ao verde de outubro com rastro documental.** Os hashes abaixo são de entregas ou pousos registrados na cópia. O primeiro commit de cada linha fica [nao verificado]. [nao verificado]
+
+- `chamados/models.py::trava_na_ordem` tinha quatro chamadas acusadas em 08/11. A quinta, `retrato_he`, consta na entrega `70c3f1fc0` e no pouso da obra `b81fa076e`. `app/chamados/models.py:3170–3178,3194–3220` · `app/docs/BACKLOG.md:2532` · `app/docs/RELATO-ARQUIVO.md:58758,57960`
+- Em férias, `_travar_agendamento` consta na raia `f9d6f3e2`, com pouso `96796e7a`. `_travar_periodo`, `_travar_ciclos_do_colaborador` e a trava do comando `realinhar_concedidos_ferias` aparecem na HJ-090, cujo pouso inicial registrado foi `149d43e86`. `app/docs/RELATO-ARQUIVO.md:47494,46315,46203,46180–46181` · `app/docs/BACKLOG.md:2282`
+- `folha/export.py::travar_entrega` consta na raia `3b071d18`. `pautas/services.py::travar_contador` consta na entrega `a9d310392`, com pouso E4B `087fe758a`. O backfill que contém `ponto/services/ausencia.py::_travar` pousou em `8376da7aa`. `app/docs/RELATO-ARQUIVO.md:47785,55659,46640,46086` · `app/ponto/services/ausencia.py:1645–1651,1671–1679`
+- O RESÍDUO registra novas travas em `ponto/services/cadastro_futuro.py` e `escala/folgas.py`, com pouso `d54160999`. `pendentes_do_vinculo` veio na DST-L2-JZ1 c6, `c5ea4e5d7`. A porta `aplicar_marca` pertence à FERIADO-POR-POSTO, pouso `df7cd9d29`. A PAR, `e216b756a`, já trazia as travas do módulo `par_relampago_na_lista.py`. `app/docs/RELATO-ARQUIVO.md:44935,44990,44577` · `app/ponto/services/justificativa.py:283–306` · `app/docs/BACKLOG.md:2103` · `app/docs/RELATO.md:4299,4374`
+- Entre os demais arquivos do item (b), há rastros em `ponto/views.py` na obra `77eb28ce`, em `pauta_pago_x_devido_exportada.py` na volta de 06/11 e em `rederivar_minutos_h06_comp11.py` na H12H06-B, pouso `858b5d7a`. A entrada exata na **lista de dívida** de cada arquivo fica [nao verificado]. O censo inicial enumera os quatro módulos nomeados por testes, mas omite os cinco devedores. `app/ponto/views.py:1867–1873` · `app/docs/RELATO-ARQUIVO.md:48962` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:1,179–186` · `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:2–7` · `app/docs/BACKLOG.md:2094` · `bin/tests/test_atomicidade_da_porta.sh:102–118`
+
+## 3. Cura na origem
+
+O selo exige `atomic` na função que contém a trava ou um `with transaction.atomic()` que envolva a chamada. Nos helpers que entregam uma linha travada ao chamador, preserve a transação do ato até a última escrita que depende da trava. Abrir e encerrar uma transação só no helper, quando chamado em autocommit, soltaria a linha ao retornar. As precondições, a ordem das travas e a propagação do erro fazem parte da cura. `bin/tests/test_atomicidade_da_porta.sh:27–35` · `bin/atomicidade_da_porta.py:67–76` · `app/chamados/models.py:3152–3159` · `app/folha/export.py:599–611`
+
+| Arquivo e função | Cura no sítio |
+|---|---|
+| `app/chamados/models.py:3178,3194,3203,3216,3220` · `trava_na_ordem` | Tornar explícito o `atomic` no adquirente único, mantendo a exigência de transação do ato. Preservar a ordem do retrato e de Colaborador → Disputa → Chamado → Pergunta, bem como o registro da trava. `app/chamados/models.py:3152–3178,3194–3196` · `app/chamados/tests/test_e1_v7_catracas.py:385–396` |
+| `app/colaboradores/services/feriado_do_posto.py:325` · `aplicar_marca` | Mover a construção com `select_for_update(no_key=True)` para junto dos `.get()` nos três `atomic` existentes. Cada segmento já executa a consulta sob transação. Preservar os limites e commits dos segmentos. `app/colaboradores/services/feriado_do_posto.py:298–304,325–327,346–367` |
+| `app/escala/views_plano_folgas.py:123` · `_travar_correcao` | Explicitar o `atomic` na aquisição Empresa → Colaborador → Vínculo. Manter as transações das duas portas até o fim da correção. `app/escala/views_plano_folgas.py:115–123,131–153,178–181,210–213,238–251` |
+| `app/ferias/services.py:485` · `_travar_ciclos_do_colaborador` | Cobrir o advisory lock e a leitura travada dos ciclos no mesmo bloco explícito, mantendo a transação da criação ou edição. `app/ferias/services.py:416–430,471–486,837–843` |
+| `app/ferias/services.py:495` · `_travar_periodo` | Cobrir o `.get()` no helper e manter a trava até o ato que grava saldo ou agendamento. `app/ferias/services.py:489–495,519–520,567–568,917–922` |
+| `app/ferias/services.py:636,639` · `_travar_agendamento` | Cobrir ambas as consultas e a recusa intermediária no mesmo bloco. Preservar a ordem Agendamento → Período → Ausência no ato. `app/ferias/services.py:629–641,644–657` |
+| `app/folha/export.py:607` · `travar_entrega` | Cobrir a consulta e o registro na conexão. Preservar a trava da Empresa até o commit do ato e sua precedência sobre Colaborador. `app/folha/export.py:599–620,643–658` |
+| `app/folha/porta_export.py:1165` · `_linha_do_dia_travada` | Cobrir o `.first()` no helper, mantendo o `atomic` de `_cunhar` para a decisão, a releitura da corrida e a escrita. `app/folha/porta_export.py:1162–1167,1191–1226` |
+| `app/pautas/services.py:374` · `travar_contador` | Cobrir `get_or_create` e a trava do contador no helper. Manter o ato que trava as âncoras e escreve a pauta na mesma transação. `app/pautas/services.py:367–375` · `app/chamados/services/fecho_runtime.py:129–142` |
+| `app/ponto/services/ausencia.py:1673` · `vincular_ausencias_ferias._travar` | Incorporar a única chamada do helper no `atomic` que já a executa. Manter a ordem Agendamento → Período → Ausência e a releitura antes de gravar. `app/ponto/services/ausencia.py:1645–1651,1671–1686` |
+| `app/ponto/services/cadastro_futuro.py:21` · `alcance_celulas_geradas` | No ramo travado, aplicar os filtros e **materializar as datas dentro do `atomic`**. Hoje o helper retorna um `QuerySet` preguiçoso, avaliado sob os `atomic` dos dois atos consumidores. Preservar a seleção única, a leitura preguiçosa sem trava e a transação dos consumidores até a relavra. `app/ponto/services/cadastro_futuro.py:8–25,43–59,75–77` · `app/escala/folgas.py:667–689` |
+| `app/ponto/services/fechamento.py:1165` · `recalcular_fechamento_mes` | Tornar explícito o `atomic` do ramo que avalia `get_or_create`. A transação real já vem de `with transacao` quando `grava` é verdadeiro. Preservar a unidade por colaborador e o modo somente leitura. `app/ponto/services/fechamento.py:720,1073–1078,1139–1172` |
+| `app/ponto/services/justificativa.py:306` · `pendentes_do_vinculo` | Avaliar a consulta ordenada sob `atomic` no ramo `travar=True`, com o mesmo predicado. Preservar a transação do fecho até a escrita e a consulta sem trava do leitor. `app/ponto/services/justificativa.py:283–310,327–330,358–375` |
+| `app/ponto/services/par_relampago_na_lista.py:185` · `travar_batidas_do_sinal` | Cobrir a aquisição Empresa → Colaborador → Batidas no helper. Manter a transação das portas de decisão e do comando de estoque até o fim do ato. `app/ponto/services/par_relampago_na_lista.py:172–187,219–237,460–511` · `app/ponto/management/commands/lavrar_estoque_par_relampago.py:18–19,44–48` |
+
+**Mão única e zonas invioláveis.** Sete dos 12 arquivos do quadro são mão única: os dois de `folha/` e os cinco de `ponto/services/`. As duas zonas nomeadas ficam fora dos 19 VIOLA. `registro_batida.py` entra **só no item (b)**, com `anotar` e `apagar` já sob `atomic`. A cobertura cabe em `ponto/tests/`, preservando o chokepoint. `bin/mao_unica.py:22–25,199–217` · `CLAUDE.md:118–121` · `app/ponto/registro_batida.py:331–333,418–420` · `app/ponto/tests/test_f4e_ordem_batida.py:152,449–468`
+
+**Item (b).** Sete arquivos do quadro também estão na dívida: `escala/views_plano_folgas.py`, `ferias/services.py`, `folha/export.py`, `pautas/services.py` e `ponto/services/{ausencia,cadastro_futuro,par_relampago_na_lista}.py`. Os outros dez sítios a cobrir são estes. `bin/tests/test_atomicidade_da_porta.sh:106–126`
+
+| Arquivo e linha | Função a exercitar |
+|---|---|
+| `app/core/services/aplicacao_convencao.py:115` | `cadastrar` |
+| `app/escala/folgas.py:174,668` | `gerar_foto_folgas`, `sincronizar_foto_futura_do_calendario` |
+| `app/ferias/management/commands/realinhar_concedidos_ferias.py:125` | `Command.handle` |
+| `app/ferias/views.py:802` | `avaliar_solicitacao` |
+| `app/holerite/management/commands/processar_lote_holerite.py:54,125` | `Command._rodar` |
+| `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:186` | `Command._escrever` |
+| `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:138` | `tratar_linha` |
+| `app/ponto/portas/regen_exportada.py:152` | `restaurar_previsto_exato` |
+| `app/ponto/registro_batida.py:333,420` | `anotar`, `apagar` |
+| `app/ponto/views.py:1873` | `aprovar_lote_justificativas` |
+
+Com teto **5**, faltam **ao menos 12 arquivos** passarem a ter cobertura reconhecida para o placar ficar verde. Para cada porta nova, usar `TransactionTestCase` que chame o ato real fora da transação do teste e confira a escrita ou a recusa sob trava. Reaproveitar os casos reais existentes. Férias já tem casos fora do diretório que o selo lê, e o teste de `registro_batida.apagar` já exercita a porta com um import que o grep não reconhece. Adequar esses testes à descoberta e ao nome pontilhado exigido pelo selo, mantendo o teto **5**. `bin/tests/test_atomicidade_da_porta.sh:90–125` · `app/ponto/tests/test_atomicidade_porta_he.py:24–32,44–53` · `app/ferias/test_hj090_um_juiz.py:502–536` · `app/ponto/tests/test_f4e_ordem_batida.py:30,152,449–468`
+
+## 4. ENTRADA-DE-OBRA
+
+1. **Já faz?** Parcialmente. Há atos que já executam a consulta sob transação, como a marca de feriado e o backfill de ausências. O contrato explícito de atomicidade e a cobertura por porta ainda falham no selo. `app/colaboradores/services/feriado_do_posto.py:325–327,346–367` · `app/ponto/services/ausencia.py:1671–1679` · `bin/tests/test_atomicidade_da_porta.sh:27–35,106–126`
+2. **Quanto afeta?** Um selo bloqueia a passagem do runner, com 19 chamadas acusadas em 14 funções de 12 arquivos e 17 módulos na dívida. Colaboradores, dias, erros em produção e dinheiro errado já exportado **[nao verificado]**. `bin/suite_impacto_host.sh:5–16` · `bin/atomicidade_da_porta.py:58–81` · `bin/tests/test_atomicidade_da_porta.sh:106–126` · `CLAUDE.md:220–224`
+3. **Cabe na origem?** Sim. Explicitar a transação no ato existente, manter a trava até a escrita dependente e provar a porta em `TransactionTestCase`. O erro sobe ao chamador. A cura comprovável aqui é a do bloqueio de engenharia pela LEI-AKITA 6. O impacto de negócio necessário para aplicar o corte quantitativo da ENTRADA-DE-OBRA fica **[nao verificado]**. `CLAUDE.md:22–25,220–225` · `bin/tests/test_atomicidade_da_porta.sh:30–35,99–125`
+
+## 12/12 01:24 · sessao 292af79aea8c · - · - · origem=Ronald (tmux)
+
+A cópia reproduz o anexo em leitura: 55 chamadas, 36 cobertas, 19 VIOLA em 12 arquivos e 17 de 27 módulos fora do filtro do item (b). O wrapper prepara a cópia por `git archive`, e `git log` falha nesta cópia. `bin/atomicidade_da_porta.py:47-81`, `bin/tests/test_atomicidade_da_porta.sh:106-126`, `bin/codex_pergunta.sh:853-866`.
+
+- O último censo verde localizado é o de 22/10, após a cura de HE, com 16 de 16 chamadas cobertas em nove arquivos. O selo registra a base de cinco módulos sem teste nomeado. A execução integral verde e o hash de criação ou alteração da catraca são [nao verificado]. `app/docs/RELATO-ARQUIVO.md:52523-52526`, `bin/tests/test_atomicidade_da_porta.sh:2`, `bin/tests/test_atomicidade_da_porta.sh:102-106`.
+- O vermelho já constava no main em 30/10, com dívida 7 > 5. Em 08/11, o origin já tinha 6 VIOLA, quatro em `trava_na_ordem` e duas em férias, e dívida 8 > 5. No main `59600163c`, em 27/11, eram 16 VIOLA e dívida 14 > 5. O primeiro commit vermelho e a identificação dos dois módulos que levaram a dívida a sete são [nao verificado]. `app/docs/BACKLOG.md:1189`, `app/docs/BACKLOG.md:2532`, `app/docs/BACKLOG.md:2638`, `app/docs/RELATO-ARQUIVO.md:56057`.
+- Registros locais ligam travas atuais a pousos posteriores ao censo de 22/10: `ponto/views.py` → JUSTIFICATIVA-ENCERRA-ORIGEM, `77eb28ce` em 29/10 (`app/ponto/views.py:1867-1873`, `app/docs/BACKLOG.md:1224`); `escala/folgas.py` → F3-BECO-1 volta 3, `3b8d4a3e` em 05/11 (`app/escala/folgas.py:170-176`, `app/docs/BACKLOG.md:2763`); `ponto/management/commands/rederivar_minutos_h06_comp11.py` → H12H06-B, `858b5d7a` em 06/11 (`app/ponto/management/commands/rederivar_minutos_h06_comp11.py:2-7`, `app/docs/BACKLOG.md:2094`); `pautas/management/commands/pauta_pago_x_devido_exportada.py` data a trava em 06/11 (`app/pautas/management/commands/pauta_pago_x_devido_exportada.py:179-186`); `ponto/services/ausencia.py` → HJ-091, `8376da7aa` em 14/11 (`app/ponto/services/ausencia.py:1667-1679`, `app/docs/RELATO-ARQUIVO.md:46086`); `ponto/services/cadastro_futuro.py` → RESÍDUO, já no `d54160999` de 18/11 (`app/docs/RELATO-ARQUIVO.md:44935`, `app/docs/RELATO-ARQUIVO.md:44990`); `ponto/services/par_relampago_na_lista.py` → PAR-RELAMPAGO-A-LISTA-DO-ADMIN, `e216b756a` em 26/11 (`app/ponto/services/par_relampago_na_lista.py:172-187`, `app/docs/BACKLOG.md:2619`). A primeira entrada nominal de cada arquivo na dívida segue [nao verificado].
+- Férias já tem prova de escrita fora da transação de `TestCase` em `PortasForaDeTransacao`, para vender, aprovar, agendar, histórico e realinhar. O teste está em `app/ferias/test_hj090_um_juiz.py` e importa `from ferias import services`. O selo só busca sob `app/ferias/tests/` e exige o nome pontilhado. A cura pode reaproveitar a prova real, com import pontilhado no caso de teste no local que o selo já lê. Os casos do comando em `:163-195` são evidência distinta da classe transacional do serviço. `app/ferias/test_hj090_um_juiz.py:37`, `app/ferias/test_hj090_um_juiz.py:163-195`, `app/ferias/test_hj090_um_juiz.py:502-536`, `bin/tests/test_atomicidade_da_porta.sh:110-118`.
 
 ## 12/12 01:23 · sessao fb32419a5462 · - · - · origem=Ronald (tmux)
 
@@ -139,67 +299,4 @@ Passaram **60 testes em memória**, incluindo os oito da OS6. O mutante restaura
 
 O RED anexado foi **236 consultas para o teto de 224**. A contagem após a cura e a morte do mutante no selo ficam **[nao verificado]**. A suíte parou no import de `django.core` e o executável `ruff` estava ausente. [selo:534](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/ponto/tests/test_selo_chokepoint_escrita.py:534) · [r.md:13](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:13) [nao verificado]
 
-## 12/12 00:57 · sessao 15c793ac199b · - · - · origem=Ronald (tmux)
-
-A candidata passou 69 testes em sonda sem banco, incluindo os oito métodos novos, s5b, c2u e c19. T41 passou 17 testes com fixtures em memória. As duas vias de lavra também passaram nas sondas p25 e p18. `app/ponto/tests/test_par_pelo_turno_p30.py:11` · `app/escala/tests/test_t41_leitor_celula.py:7` · `app/ponto/tests/test_par_pelo_turno_p25.py:14` · `app/ponto/tests/test_par_pelo_turno_p18.py:112`
-
-Os sete patches foram aplicados em memória. Cada um derrubou sua testemunha por asserção, sem erro de execução. O comando Django parou no import de `django.core.management`. A suíte integrada fica [nao verificado]. `app/mutantes_p30/01-volta-sem-regua.patch:1` · `app/mutantes_p30/07-bordas-na-folga-vizinha.patch:1` · `app/manage.py:11`
-
-## 12/12 00:57 · sessao 5af29bb1df72 · - · - · origem=Ronald (tmux)
-
-Na sonda sem banco, a candidata preservou o C9 de F11b, A6 e A6b. A folga longa manteve 1.020 minutos sem C9 após a correção do mapa. I27a/b/c e P4a ficaram no dia julgado com Censo.cxr vazio. B4 publicou 540 minutos e uma ocorrência no censo. `app/ponto/turnos.py:1543` · `app/ponto/turnos.py:1581` · `app/ponto/tests/test_o280_bateria_da_lei.py:4072` · `app/ponto/tests/test_o280_bateria_da_lei.py:5517`
-
-O decorador de F7c gerou `unexpectedSuccess` com a candidata. A mesma asserção registrou `expectedFailure` no HEAD anterior. O caso passou de 330 para 270 minutos após descontar 60 minutos de pausa batida. A retirada do decorador precisa de aval. `app/ponto/tests/test_o280_bateria_da_lei.py:2071` · `app/ponto/motor_calculo_v2.py:3140`
-
-A tolerância sindical na porta de ensaio V3 depende de transportar a régua pelos dois pontos atualmente fora do censo. A produção já entrega a régua de cadastro pelo alimentador. `app/ponto/calculador/periodo.py:185` · `app/ponto/calculador/periodo.py:509` · `app/ponto/calculador/alimentacao.py:643`
-
-Execução integrada com Django, DIFF na sombra e certificação Code/Opus [nao verificado].
-
-## 12/12 00:56 · sessao 7f8c0415fad6 · VOLTA-DO-MEIO-1212-0032 · leitura · origem=Code
-
-RESUMO: achado 1 | proximo: confirmar rc e stderr do crontab dentro do bwrap | onde: bin/suite_impacto_host.sh:47
-
-**O selo acusa ausência do agendamento quando falha em ler o crontab.** Ele descarta o `stderr` de `crontab -l`, ignora o status do comando e procura `alarme_sessao_ociosa` no texto capturado. Uma consulta que falha com `stdout` vazio dá o mesmo RED que uma consulta bem-sucedida sem a linha. A linha fornecida com `cron_run.sh alarme_sessao_ociosa.py` satisfaz o padrão e explica o verde direto informado. `bin/tests/test_alarme_vigia_a_sessao.sh:6,30–38,66–69`
-
-1. **Quem chama.** Sem motivo, `volta_intermediaria.sh` define `VOLTA_PORQUE="$OUT.porque"` e chama `suite.sh --dir "$WT" --volta "$BASE"`. A suite chama `vizinhos_da_volta.py` com `SUITE_IMPACTO_VOLTA=1`. O Python delega a `suite_impacto.executar(..., host=True)`, que chama `bash suite_impacto_host.sh <candidata>` uma vez, mesmo após diagnosticar mapa ausente ou ilegível. O gate executa os `bin/tests/test_*.sh` da candidata e para no primeiro vermelho. `bin/volta_intermediaria.sh:39–43` · `bin/suite.sh:255–277` · `bin/vizinhos_da_volta.py:27–33` · `bin/suite_impacto.py:267–284` · `bin/suite_impacto_host.sh:5–17`
-
-2. **Ambiente.** A chamada Python herda ambiente e diretório, pois passa apenas `stdout` ao `subprocess.run`. Se `/home/ronald/saas-hasner` existe, o gate roda no host sob Bubblewrap, com `cwd` na candidata, raiz em bind somente leitura, a candidata montada também no caminho da árvore viva, `/tmp` e `/run` próprios e isolamento de rede e PID. O gate fixa `TMPDIR=/tmp` e o executor do selo fixa `PYTHONDONTWRITEBYTECODE=1`. `HOME`, `USER` e `PATH` vêm do ambiente herdado, sem limpeza ou troca explícita de usuário nessa cadeia. Se a árvore viva estiver ausente, o gate faz `cd` para a candidata e executa no ambiente do chamador. O Docker do Ruff é um passo anterior e separado, e o Docker da suite fica depois da saída por falha desse gate. `bin/suite_impacto.py:275–279` · `bin/suite_impacto_host.sh:13,26–58` · `bin/volta_intermediaria.sh:28–42` · `bin/suite.sh:277,886–896`
-
-3. **O que aconteceu com `crontab -l`.** O anexo prova que o texto capturado não continha o nome do alarme. O ponto de investigação é a leitura da tabela instalada sob Bubblewrap. O ramo efetivo no c80, o caminho resolvido para `crontab`, o UID/GID efetivo, o status e o erro da consulta são [nao verificado]. Falha de permissão no spool, inclusive se a leitura depender de `setgid`, e binário indisponível no `PATH` são hipóteses [nao verificado]. O `--tmpfs /run` consta no código, mas sua relação com a falha do cron é [nao verificado]. `anexo_volta_c80.log:19–21` · `bin/suite_impacto_host.sh:36–58` · `bin/tests/test_alarme_vigia_a_sessao.sh:30–38`
-
-4. **Por que aparece duas vezes.** A linha 19 vem do `cat "$_porq" >&2` que a suite faz ao receber a falha. A linha 25 vem do `cat "$OUT.porque"` que a volta faz depois que a suite retorna. É a mesma saída gravada, com uma execução do selo. `anexo_volta_c80.log:18–28` · `bin/suite.sh:273–277` · `bin/volta_intermediaria.sh:39–43,53–55`
-
-**Origem da cura.** É um defeito de integração entre o gate e o selo. O gate define o ambiente isolado e o selo transforma falha de consulta em ausência de agendamento. O sítio da cura é `bin/suite_impacto_host.sh:36–49` em conjunto com `bin/tests/test_alarme_vigia_a_sessao.sh:30–38`: fazer a verificação obrigatória do crontab instalado no lado host do gate, antes do `bwrap`, com diagnósticos distintos para falha de leitura e linha ausente, mantendo os testes da candidata no isolamento.
-
-## 12/12 00:50 · sessao f9e9be24d0d2 · - · - · origem=Ronald (tmux)
-
-A sonda executou os motores e a releitura das duas revisões com os pares da bateria, previsto fornecido e janela efetiva sem recorte. A bateria integrada ficou [nao verificado]. `app/ponto/tests/test_o280_bateria_da_lei.py:1234`
-
-- **A — F10d/e e F7f.** O trabalhado passou de 660 na base a 600 na p28. A pausa pré-assinalada foi introduzida pela obra. O N12 com a flag do B2 restabelece 660. `50a0afb51:app/ponto/motor_calculo_v2.py:3068` · `app/ponto/motor_calculo_v2.py:2074` · `app/ponto/tests/test_o280_bateria_da_lei.py:1126`
-- **A — F10h e FN2 medido.** O N12 com `intervalo_indenizavel=True` volta a publicar, respectivamente, 60 e 420 min indenizados. No FN2 isso restabelece HE100 total/noturna de 110/50. `app/ponto/motor_calculo_v2.py:2024` · `app/ponto/motor_calculo_v2.py:2061` · `app/ponto/motor_calculo_v2.py:2087` · `app/ponto/tests/test_o280_bateria_da_lei.py:5965`
-- **A — F7c na V3.** Na base, o motor entregava 330, mas a releitura recuperava a pausa e publicava 270/60. Na p28 a releitura preserva 330/0. O F7b publicou 270/60 nas duas revisões. Para curar F7c na origem, o desconto do 12x36 deve ler a pausa batida também em pares de até 360 minutos, mantendo o gatilho da indenização. `50a0afb51:app/ponto/calculador/periodo.py:747` · `app/ponto/calculador/periodo.py:742` · `app/ponto/motor_calculo_v2.py:3128`
-- **A — I26 A1/A4/A6/A7 e I27f.** Base → p28 em minutos trabalhados: 680→620, 600→540, 730→670, 731→671 e 1440/1410→1380/1350. O modo duração mede o intervalo pelas batidas, e seu mínimo cadastrado não é uma janela pré-assinalada. `app/escala/models.py:94` · `app/escala/models.py:110` · `app/ponto/juiz_batida.py:173`
-- **A — I26 B4.** O comercial passou de 540 para 465, pois debitou 75 min da janela 12:00–13:15 em um par 14:00–23:00. A janela declarada pode ser ancorada pelo juiz do turno e recortada ao par pela função existente do motor. `app/ponto/tests/test_o280_bateria_da_lei.py:1193` · `app/ponto/tests/test_o280_bateria_da_lei.py:5516` · `app/ponto/turnos.py:570` · `app/ponto/motor_calculo_v2.py:2107`
-
-## 12/12 00:50 · sessao 19eda1ab4e58 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-Entrega parcial em [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:1).
-
-- Corrigi a captura de `distante` que causava B023. Passaram 52 testes em memória. O mutante restaura `lambda _: distante` e derrubou a asserção local de AST. Ruff e o selo oficial [nao verificado]. [Correção](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/ponto/tests/test_dia_da_batida_resto35a8.py:441) · [Mutante](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/mutantes_17/m01_captura_distante_no_laco.patch:9) [nao verificado]
-- O chokepoint ficou bloqueado pelo censo. O repasse do mapa do mesmo `save` funcionou na sonda em memória após ajustar os dois dublês da OS6, nas linhas 389 e 511. A releitura histórica de adesão continua no Cartório. O RED fornecido foi 236 consultas para o teto de 224. A contagem após a cura [nao verificado]. [Sítios fora do censo](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:15) · [Releitura](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/ponto/services/cartorio.py:1413) · [Selo](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/ponto/tests/test_selo_chokepoint_escrita.py:534)
-
-## 12/12 00:38 · sessao 73b932e71ac1 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: confirmar quais semanais são SDF e conferir o TXT exportado | onde: app/docs/BACKLOG.md:1747
-O277	63	113	125	281	nao-medido	OBRA	Saída fornecida de O277.py: `semanal_sem_flag_sdf` concentra os 125 colabs distintos e 281 dias de colaborador (63 em 10 + 218 em 11). `sdf` e `intermitente` zerados. OBRA pelo corte da pergunta (2) sobre o total medido (x_aval.txt:2, anexo fornecido). O enquadramento dos semanais no escopo da O277 e o comentário da primeira linha do script estão [nao verificado]. `sem_txt_comparavel` nas duas competências deixa o dinheiro exportado [nao verificado].
-
-## 12/12 00:38 · sessao 645de8eb9d98 · PAR-PELO-TURNO · construtor · origem=Code
-
-**p29 bloqueada por dois conflitos entre a bateria e a regra escrita.** Entreguei o diagnóstico e a tabela NOVAS/AINDA em [app/r.md](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:1).
-
-- **Tolerância.** F9 exige abonar 7 minutos pelo limite antigo de 10 por marcação. O corte vigente manda aplicar 5 por marcação e 10 no dia quando o sindicato não fornece valor. [F9](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/tests/test_o280_bateria_da_lei.py:3244) · [Corte de 07/12](/home/ronald/wt-codex-par-pelo-turno-075322/app/docs/PROMPTS.md:3635)
-- **Intervalo.** FN1, FS5 e F10h exigem 60 minutos indenizados no N12, cujo cadastro deixa a flag em `False`. A L-031 condiciona a indenização à flag. [Diagnóstico do N12](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:6) · [L-031](/home/ronald/wt-codex-par-pelo-turno-075322/app/docs/LEIS.md:79)
-
-Os dois s5b e o selo c2u são **A**. Passaram em `50a0afb51` e falharam na p28 na conferência isolada. Dez casos CURADAS passaram na sonda com Django dublado. O recorte integrado fica **[nao verificado]**. A cura e os mutantes ficam pendentes pela regra de parada do brief. [Provas e pendências](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:33)
-
-_12382 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12389 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
