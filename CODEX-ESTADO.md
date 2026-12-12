@@ -1,7 +1,24 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 00:38** · publicado em **12/12/2026 00:37** (UTC-3)
+> Ultima resposta processada: **12/12/2026 00:50** · publicado em **12/12/2026 00:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 00:50 · sessao f9e9be24d0d2 · - · - · origem=Ronald (tmux)
+
+A sonda executou os motores e a releitura das duas revisões com os pares da bateria, previsto fornecido e janela efetiva sem recorte. A bateria integrada ficou [nao verificado]. `app/ponto/tests/test_o280_bateria_da_lei.py:1234`
+
+- **A — F10d/e e F7f.** O trabalhado passou de 660 na base a 600 na p28. A pausa pré-assinalada foi introduzida pela obra. O N12 com a flag do B2 restabelece 660. `50a0afb51:app/ponto/motor_calculo_v2.py:3068` · `app/ponto/motor_calculo_v2.py:2074` · `app/ponto/tests/test_o280_bateria_da_lei.py:1126`
+- **A — F10h e FN2 medido.** O N12 com `intervalo_indenizavel=True` volta a publicar, respectivamente, 60 e 420 min indenizados. No FN2 isso restabelece HE100 total/noturna de 110/50. `app/ponto/motor_calculo_v2.py:2024` · `app/ponto/motor_calculo_v2.py:2061` · `app/ponto/motor_calculo_v2.py:2087` · `app/ponto/tests/test_o280_bateria_da_lei.py:5965`
+- **A — F7c na V3.** Na base, o motor entregava 330, mas a releitura recuperava a pausa e publicava 270/60. Na p28 a releitura preserva 330/0. O F7b publicou 270/60 nas duas revisões. Para curar F7c na origem, o desconto do 12x36 deve ler a pausa batida também em pares de até 360 minutos, mantendo o gatilho da indenização. `50a0afb51:app/ponto/calculador/periodo.py:747` · `app/ponto/calculador/periodo.py:742` · `app/ponto/motor_calculo_v2.py:3128`
+- **A — I26 A1/A4/A6/A7 e I27f.** Base → p28 em minutos trabalhados: 680→620, 600→540, 730→670, 731→671 e 1440/1410→1380/1350. O modo duração mede o intervalo pelas batidas, e seu mínimo cadastrado não é uma janela pré-assinalada. `app/escala/models.py:94` · `app/escala/models.py:110` · `app/ponto/juiz_batida.py:173`
+- **A — I26 B4.** O comercial passou de 540 para 465, pois debitou 75 min da janela 12:00–13:15 em um par 14:00–23:00. A janela declarada pode ser ancorada pelo juiz do turno e recortada ao par pela função existente do motor. `app/ponto/tests/test_o280_bateria_da_lei.py:1193` · `app/ponto/tests/test_o280_bateria_da_lei.py:5516` · `app/ponto/turnos.py:570` · `app/ponto/motor_calculo_v2.py:2107`
+
+## 12/12 00:50 · sessao 19eda1ab4e58 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+Entrega parcial em [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:1).
+
+- Corrigi a captura de `distante` que causava B023. Passaram 52 testes em memória. O mutante restaura `lambda _: distante` e derrubou a asserção local de AST. Ruff e o selo oficial [nao verificado]. [Correção](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/ponto/tests/test_dia_da_batida_resto35a8.py:441) · [Mutante](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/mutantes_17/m01_captura_distante_no_laco.patch:9) [nao verificado]
+- O chokepoint ficou bloqueado pelo censo. O repasse do mapa do mesmo `save` funcionou na sonda em memória após ajustar os dois dublês da OS6, nas linhas 389 e 511. A releitura histórica de adesão continua no Cartório. O RED fornecido foi 236 consultas para o teto de 224. A contagem após a cura [nao verificado]. [Sítios fora do censo](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:15) · [Releitura](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/ponto/services/cartorio.py:1413) · [Selo](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/ponto/tests/test_selo_chokepoint_escrita.py:534)
 
 ## 12/12 00:38 · sessao 73b932e71ac1 · CANARIO-MODELO · sonda · origem=Code
 
@@ -158,17 +175,4 @@ ESMERIL-SEM-DIAS-PREVISTOS	180	174	283	2932	nao-medido	OBRA	Saída raspada `b3d6
 RESUMO: achado | proximo: aplicar as perguntas (1) e (3) do aval | onde: app/docs/BACKLOG.md:2269
 ESMERIL-SEM-BORDA	26	30	42	1112	nao-medido	OBRA	Saída raspada: «10 uniao 26 554», «11 uniao 30 558», «10+11 42 1112». Todo o impacto medido veio de `ausencias_painel`. Os 42 colaboradores distintos ultrapassam o corte da pergunta (2) (x_aval.txt:2, anexo fornecido). Comentário da primeira linha e método de contagem do script [nao verificado]. Dinheiro exportado errado [nao verificado].
 
-## 12/12 00:18 · sessao 6945303731d3 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: verificar as perguntas 1 e 3 do corte | onde: app/docs/BACKLOG.md:1834
-TOLERANCIA-SEM-LEITOR	216	218	293	1306	nao-medido	OBRA	293 colabs excedem o corte de 10; 661 dias na 10 e 645 na 11, interpretação das colunas [não verificado]; dinheiro exportado não consta no dado [não verificado]; comentário inicial da sonda indisponível [não verificado]; obra registrada em app/docs/BACKLOG.md:1834.
-
-## 12/12 00:14 · sessao 6d03153eeaa8 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
-
-Entreguei a c27 em [app/r.md](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:1). A catraca mediu **55/52/171/109/189**. Passaram **18 dos 20 seletores do anexo** sem banco e os **47 testes D2**, incluindo a reclassificação após o commit da saída. [Resultados](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:20) [nao verificado]
-
-Os quatro mutantes falharam por asserção. `m1` restaura `localdate` na resposta de hora, `m2` restaura `localdate` na batida oposta, `m3` desliga a reclassificação após a primeira leitura e `m4` restaura o refresh parcial e a leitura da coluna crua. [REDs e patches](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:10)
-
-A3, A27 e Ruff ficaram pendentes por falta de Django e do executável `ruff`. Suíte inteira, produção e certificação Code/opus [nao verificado]. [Pendências](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:25) [nao verificado]
-
-_12364 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12366 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

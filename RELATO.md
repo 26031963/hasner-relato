@@ -2436,6 +2436,18 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 00:41 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 construtor_c25/r.rc (00:32 rc=0): verde, 2 dias HPD na lista do piso; commit 98bf25b48 na wt; recorte_c25 lancado COM volta_intermediaria (base 7f73a7391) + m2-m6 + inteira pre-opus
 - 00:41 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_a16/r.rc (00:31 rc=10): candidata vermelha 2 (chokepoint 236>224 em test_selo_chokepoint_escrita:534; ruff B023 test_dia_da_batida_resto35a8.py:441); mutantes mortos so por essas 2, sem valor; construtor_resto35a17 lancado com censo ampliado (signals.py, adesao.py, propositor.py, reconciliador.py -- PARADA 5)
 - 00:41 DESPACHO DIETA-JANELA-1212-0040: linha do cabecalho do wrapper -> opus (petrea, wt-opus-dieta-janela-0040) | selo test_codex_pergunta.sh ganha a frase (RED) | pouso pos-comboio PAR+INTERVALO
+- 00:48 colhido PAR-PELO-TURNO construtor_p29/r.rc (00:40 rc=0): bloqueia 2; r.md em construtor_p29/wt_app_r.md
+- 00:48 DECIDIDO PELA LEI ! TOLERANCIA-PELO-CADASTRO-0712-1445 (PROMPTS.md:3635): PAR B1 tolerancia = cadastro, Sindicato sem valor = 5/10; casos F9, i26 A2/B3/D4 recebem o numero da lei | contestavel
+- 00:48 DECIDIDO PELA LEI L-031 (LEIS.md:79): PAR B2 indenizacao so pela flag; cadastro N12 (test_o280_bateria_da_lei.py:1126) declara intervalo_indenizavel=True, assercoes intactas | contestavel
+- 00:48 PAR-PELO-TURNO construtor_p30 em voo (00:46), travada por logs/PAR-PELO-TURNO/construtor_p30/r.rc
+- 00:48 colhido SAIDA-NOTURNA-NO-DIA-CERTO recorte_c27/r.rc (00:41 rc=000): candidata c16869513 OK 372, m1-m4 mortos, base cai 8, inteira OK 20010; verif_c27 em voo com a volta na frente (VOLTA-DO-MEIO)
+- 00:48 colhido HOOK-STOP-9G-1012-1335 bateria/rcs.txt (00:42 rc=4): 12 verdes; vermelhos/teto: censo_antes_da_vaga 124 (2x), b3_solta_sozinho 2, codex_n_vagas 124; proximo = os 3 contra a base main 50a0afb51
+- 00:48 DESPACHO CANARIO-MODELO-1212-0050: (1) sonda segue -> Codex shim | (3) conferente astra HIGH -> Codex shim | (2) caso HOOK-9G em copia isolada -> Codex shim astra/sol depois da bateria base; literal logs/AVAIS-1212/canario_modelo_1212_0050.txt
+- 00:48 colhido VOLTA-DO-MEIO-1212-0032 opus final v2: APROVADO, laudo final/laudo_1.md, arvore=469e0068a, APROVA-DIFF guardado=2079cd48; proximo = pouso
+- 00:51 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_resto35a17/r.rc (00:50 rc=0): bloqueia 1 -- B023 curada (commit 34ad3cbd6), chokepoint 236/224 pede os dubles de test_os6_turno_aberto_saida.py:389/511 fora do censo
+- 00:51 decisao tecnica (PARADA 5): censo da a18 inclui test_os6_turno_aberto_saida.py (so dubles); construtor_resto35a18 lancado
+- 00:55 DESPACHO DIETA-CODEX-1212-0055 (substitui DIETA-JANELA-1212-0040): (a)+(b) no cabecalho do wrapper -> opus (petrea, wt-opus-dieta-janela-0040) | selo test_codex_pergunta.sh exige (a) e a frase dos subagentes so no papel leitura (RED antes) | pouso pos-comboio PAR+INTERVALO | medida 24 h depois -> sessao
+- 00:55 DESPACHO VOLTA-DO-MEIO-1212-0032 leitura_alarme: test_alarme_vigia_a_sessao.sh vermelho em toda volta (FOLHA c80, PREVISTO c4, DIA c19, ORACULO c17) e verde direto na wt -> Codex leitura (quem chama, ambiente, sitio de origem)
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7734,6 +7746,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 00:51:46 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3546ce427b (203 car., na trilha privada)
 
 **12/12 00:39:52 disjuntor (NEGOU LAUDO)** -- agente a8ee3a523d1e39f9a -- Write -- alvo sha1:d181f15efd (70 car., na trilha privada)
 
