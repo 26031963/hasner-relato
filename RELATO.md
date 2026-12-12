@@ -3578,6 +3578,9 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 14:09 PRIMEIRO EFEITO SELO-SO-QUANDO-MUDA: volta_c28 e volta_a20 sairam com `HOST dispensa` pela porta da main (volta.porque das duas, 14:08).
 - 14:09 colhido LIMPEZA-3-DISCO-1212-1318 seco_c1/r.rc (14:08 rc=0): a c1 libera 0 de 747 copias e 0 sessoes; so 3,06 GiB de cache do Docker. Causas: pasta ilegivel em logs/sombra derruba a prova de todas, e processo de outro usuario nunca e legivel. Nada aplicado. DESPACHO laco_c1 -> Codex leitura: corrigir, reduzir ou redesenhar.
 - 14:13 colhido RETRATO-CAI-NO-LINK volta_c2b/r.rc (14:13 rc=0): VOLTA_VERDE, 19946 testes. O verif_c2b encadeado abre agora.
+- 14:20 colhido LIMPEZA-3-DISCO-1212-1318 laco_c1/r.rc (14:13 rc=0): DECIDIDO PELA LEI MENOS-E-MAIS (CLAUDE.md, PRINCIPIO): REDESENHAR | contestavel. A c1 e abandonada, sem commit.
+- 14:20 MEDIDA LIMPEZA-3-DISCO-1212-1318 (git, 14:19, so leitura): 731 copias; 191 limpas e com o commit ja na main = 14,4 GiB; 91 na main mas sujas = 6,8; 363 limpas fora da main = 27,6; 86 sujas fora da main = 12,4. Decisao tecnica: a c2 tira so as 191, pelas guardas do proprio git, sem rescaldo; o resto e outra fatia.
+- 14:20 PUXADA LIMPEZA-3-DISCO-1212-1318 -> construtor_c2 (Codex).
 
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |

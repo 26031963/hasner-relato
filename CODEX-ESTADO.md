@@ -1,7 +1,52 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 14:13** · publicado em **12/12/2026 14:12** (UTC-3)
+> Ultima resposta processada: **12/12/2026 14:18** · publicado em **12/12/2026 14:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 14:18 · sessao 89e88bb5fe0f · RETRATO-CAI-NO-LINK · verificador · origem=Code
+
+RESUMO: vermelho | bloqueia 3 | proximo: fechar a prova do RED, remover a segunda tentativa de reverse e testar o href renderizado | onde: app/core/templatetags/nav_extras.py:94
+
+Os sete blobs dos arquivos alterados na cópia batem com os índices do diff fornecido. A cópia está sem metadados Git, então a identidade do commit inteiro fica [nao verificado]. O placar fornecido registra 26 testes verdes na candidata, falha na base e os quatro mutantes mortos. `x_diff_c2.patch:1`, `x_red_c2.txt:1–6`. [nao verificado]
+
+## Contrato 1 a 8
+
+| Item | Veredito | Código e teste | [nao verificado]
+|---|---|---|
+| 1. RED da lavra real no core | **Parcial · BLOQUEIO 1** | O teste limpa o URLconf da thread, semeia a foto na mesma chave, confirma a retenção e o cartão com formulário antes de chamar o comando real, e cobra um único registro, avanço de `lavrado_em` e o endereço completo. A c1 relata que escreveu o teste antes da cura, mas a tentativa parou no import. O placar posterior mostra 34 erros na base, sem identificar o traceback desse teste. A falha específica no `reverse` antes da cura fica [nao verificado]. `app/folha/tests/test_retrato_destinos_no_core.py:21,54,63,72,80,82`, `x_c1_r.md:9`, `x_red_c2.txt:1–2`. |
+| 2. Publicação estruturada sem `href` | **Cumprido** | `_publicar_endereco` faz `args` virar lista, converte os valores de data e remove `href`. A lavra compara o endereço gravado inteiro. O teste de classe cobra ida e volta em JSON. `app/chamados/services/tarefa_do_dia.py:908–914`, `app/folha/tests/test_retrato_destinos_no_core.py:89,144–151`. |
+| 3. Um único formatador | **Parcial · BLOQUEIO 2** | O C19 devolve o `href` antigo ou resolve `rota`, `args` e `consulta`. O teste do prefixo antigo e M2 cobrem a preferência pelo gravado. Na tela da Central, o template passa o `href` pronto a `next_para`, que ainda tenta `reverse` sobre ele e captura `NoReverseMatch`. Esse trecho já existia na base e deixa a exigência de um único ponto de resolução em aberto. `app/chamados/services/tarefa_do_dia.py:1154–1172`, `app/folha/tests/test_retrato_destinos_no_core.py:164`, `app/templates/folha/_retrato_o_que_fazer.html:71–78`, `app/core/templatetags/nav_extras.py:91–107`, `x_red_c2.txt:4`. |
+| 4. Chave normalizada | **Cumprido** | A chave combina data civil, rota, args em texto e consulta em pares de texto ordenados. A exceção de férias dispensa a data civil para os dois tipos de calendário. Há teste de equivalência antigo/novo e distinção da consulta, mais o teste existente de um calendário por turno. A execução deste último fica [nao verificado]. `app/chamados/services/tarefa_do_dia.py:1175–1182`, `app/folha/tests/test_retrato_destinos_no_core.py:203–213`, `app/folha/tests/test_retrato_portas_ferias_com_batida.py:86`, `x_red_c2.txt:5`. |
+| 5. Sonda no core com a projeção da gaveta | **Cumprido** | A sonda pede `somente_estados=True`. Uma chamada a `destinos_vigentes` alimenta os estados, e o retorno acontece antes dos botões. O teste confirma `com_botao` na gaveta e compara o placar da sonda no core. A sonda ainda classifica como `fora_do_leitor` as datas que a gaveta não devolveu. `app/folha/management/commands/sondar_botoes_do_retrato.py:69–77`, `app/folha/retrato_folha.py:1037–1059`, `app/folha/tests/test_retrato_destinos_no_core.py:94–119`, `x_red_c2.txt:6`. |
+| 6. Três formas do acervo | **Cumprido** | Há um teste para `enderecos` com `href`, um para `destino` estruturado e um para `destinos` com `tela/id`. A terceira forma recupera a rota pela tabela do motivo. Outros formatos no banco ficam [nao verificado]. `app/chamados/services/tarefa_do_dia.py:1099–1127`, `app/folha/tests/test_retrato_destinos_no_core.py:164,177,191`. |
+| 7. Oito `href`s byte a byte na tela | **Parcial · BLOQUEIO 3** | Os oito literais passam sob `config.urls` no dicionário do botão. O teste para em `portas_e_dias_da_linha`, antes do HTML e do `contexto_volta` dos botões da Central. Também monta o registro em memória, sem formatar os endereços relidos da foto. O teste anterior foi mantido e passou a cobrar `href` na apresentação. `app/folha/tests/test_retrato_destinos_no_core.py:125–135,227–241`, `app/templates/folha/_retrato_o_que_fazer.html:71–78`, `app/folha/tests/test_os6_botao_do_dia_c2.py:336–343`. |
+| 8. Classe de destinos no core | **Cumprido** | O teste passa pelas oito ofertas de `_destino_publicado` e por todas as entradas distintas de `PORTAS_POR_MOTIVO` em `destino_antigo_da_retencao`. Cobra estrutura, JSON e ausência de `href`. Os dois produtores convergem no publicador sem resolução. `app/folha/tests/test_retrato_destinos_no_core.py:139–162`, `app/chamados/services/tarefa_do_dia.py:917–950,1067–1096`, `x_red_c2.txt:1,3`. |
+
+## Escritores, leitores e efeito no acervo
+
+| Campo | Quem escreve e quem lê |
+|---|---|
+| `rota` | O C19 nomeia a rota da Central e das demais ofertas. Para `tela/id`, o leitor a recupera em `PORTAS_POR_MOTIVO`. A publicação também copia a rota da Central para `acao.alvo`. A chave e o formatador leem a rota do endereço. `app/chamados/services/tarefa_do_dia.py:889–894,925–950,1095,1118–1125,1162,1182`, `app/folha/portas_retencao.py:43,304–306`. |
+| `args` | Os produtores preenchem os argumentos e `_publicar_endereco` grava uma lista. A publicação lê o primeiro argumento para a referência `tela/id`, a autorização o usa para `chamado`, e a chave e o formatador leem a lista. `app/chamados/services/tarefa_do_dia.py:911,930–944,1071–1095,1130–1134,1162,1180`, `app/folha/portas_retencao.py:300–307`. |
+| `consulta` | O C19 monta os parâmetros e o publicador converte os valores de data em texto. A disponibilidade e a autorização da Central leem a consulta. A publicação a copia para `acao.alvo`, a chave ordena seus pares e o formatador usa a ordem do dicionário para `urlencode`. `app/chamados/services/tarefa_do_dia.py:891–894,910,930–947,1039–1042,1130–1133,1163–1164,1181`, `app/folha/portas_retencao.py:302–306`. |
+| `data` | O C19 grava a data civil do endereço e `publicacao_da_retencao` grava também a data do registro. O leitor usa a data do registro para reconstruir o legado. A chave e o botão leem a data do endereço, enquanto a gaveta e a sonda projetam os estados por data do acervo. `app/chamados/services/tarefa_do_dia.py:911–912,1103–1125,1167–1182`, `app/folha/portas_retencao.py:309–311`, `app/folha/retrato_folha.py:1038–1048`, `app/folha/management/commands/sondar_botoes_do_retrato.py:69–76`. |
+| `href` | O escritor da foto grava `linhas` com os endereços estruturados. O acervo antigo ainda pode trazer `href` pronto. `link_do_endereco` entrega o `href` à gaveta e aos leitores da foto, `link_da_publicacao` o entrega também a `o_que_segura`, e o template o lê. `texto_das_portas_gravadas` usa somente os rótulos. `app/folha/retrato_folha.py:1052–1066,1263`, `app/folha/management/commands/lavrar_retrato_folha.py:77–79`, `app/chamados/services/tarefa_do_dia.py:1154–1172`, `app/folha/portas_retencao.py:317–340,365–372`, `app/folha/fora_da_folha.py:315–323`, `app/templates/folha/_retrato_o_que_fazer.html:71–78`. |
+
+**A chave muda para o acervo antigo.** A base deduplicava por data e `href`. Agora, dois registros com a mesma rota, args e consulta, mas com prefixos de `href` diferentes, ficam com um botão: vence o primeiro registro autorizado. Um `enderecos` com `href`, mas sem `rota`, ainda passa pelo leitor e pelo formatador isolado, porém cai em `KeyError: 'rota'` ao deduplicar. O formato sem rota demonstrado no anexo é `tela/id`, que tem reconstrução. A existência de um `enderecos` com apenas `href` no banco fica [nao verificado]. `base:app/chamados/services/tarefa_do_dia.py:1164–1168`, `app/chamados/services/tarefa_do_dia.py:1101–1102,1118–1125,1154–1156,1175–1182`, `app/folha/portas_retencao.py:321–329`.
+
+**Sob `config.urls`, os oito destinos vivos têm os mesmos `href`s de contexto.** A base e a candidata usam os mesmos nomes de rota, argumentos e `urlencode` para essas ofertas. O template acrescenta o contexto de volta aos links da Central. Na leitura de uma foto nova, há um caminho para bytes diferentes: se a ordem das chaves de `consulta` voltar diferente do `JSONField` em PostgreSQL, `urlencode` segue a ordem relida. Por exemplo, `data_fim` pode sair antes de `data_ini`, enquanto o `href` gravado na base fixava a ordem. O recorte não compara esse caminho, e a ocorrência no acervo fica [nao verificado]. `base:app/chamados/services/tarefa_do_dia.py:908–916`, `app/chamados/services/tarefa_do_dia.py:933–936,1162–1164`, `app/folha/models.py:350`, `app/config/settings/saas.py:85`, `app/folha/tests/test_retrato_destinos_no_core.py:125–135,231–241`, `app/templates/folha/_retrato_o_que_fazer.html:72–78`.
+
+## Core, cadeia e exportação
+
+- **Lavra no core.** O caminho conferido é `montar_linhas → fora_da_folha → publicacoes_dos_dias → destinos_das_datas → _publicar_endereco → update_or_create`. O `reverse` de destino saiu desse caminho. O `reverse` de `href_do_modal_fio` é chamado pela tag da Central. O de `ausencia.py:76` atende à origem e à recusa de alteração de férias. Nenhuma aresta para esses dois foi identificada na lavra conferida. `app/config/urls_core.py:4–7`, `app/folha/management/commands/lavrar_retrato_folha.py:65–79`, `app/folha/retrato_folha.py:1220`, `app/folha/fora_da_folha.py:238–240,284–287`, `app/folha/portas_retencao.py:272–283`, `app/chamados/services/tarefa_do_dia.py:901–914,1005–1009`, `app/chamados/templatetags/chamados_tags.py:18–21`, `app/ponto/services/ausencia.py:73–108`.
+- **Oito elos posteriores.** `vigiar_pausa_export` sucede à lavra. Dele saem `vigiar_retido_calado` e a sequência `vigiar_fio_morto → vigiar_carimbo_sem_registro → vigiar_ausencia_x_veredito → vigia_pareador_celula → lavrar_cxr_do_motor → selo_leitores_no_mesmo_numero`. O retido calado lê a foto sem montar botões, e o selo chama `medir` e `concluir`. Nos caminhos conferidos não apareceu chamada ao formatador de destino. A execução transitiva dos oito elos e a rodada nova exigida com `exit 0` ou `2` ficam [nao verificado]. `app/config/crons.py:1711,1718,1774,1812,1819,1825,1836,1846`, `app/folha/vigia_retido_calado.py:41–53`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:70–85`, `x_brief.md:31–32`.
+- **Retenção, valor, TXT, export e competência exportada.** Pelo diff, a classificação já foi feita quando a publicação dos endereços começa. O TXT continua usando os itens de `classificar_export`, os valores do fechamento e a competência `ano/mês` para montar as linhas. A view serializa essas linhas e registra a exportação com o mesmo mês e ano. A competência da foto também continua vindo dos argumentos da lavra ou das janelas da empresa. Efeito medido em produção [nao verificado]. `app/folha/fora_da_folha.py:150–169,208–210,238–240`, `app/folha/export.py:817–848`, `app/folha/views.py:237,249–269`, `app/folha/management/commands/lavrar_retrato_folha.py:54–65`.
+
+## Mutantes, FILA e reversão
+
+- **Mutantes e isolamento.** Nenhum dos quatro aplicados sobreviveu. Por leitura, retirar o tratamento de férias da chave deve sobreviver **ao recorte de 26**: o teste que distingue duas datas civis do mesmo turno está fora dele. A execução desse mutante e o Ruff ficam [nao verificado]. Os testes novos de lavra e sonda usam o resolver real, congelam o relógio no método e limpam/restauram o URLconf da thread. O teste dos oito links dubla `tenant_ask`, a carga e a disponibilidade, mantendo o resolver real. O teste em memória migrado usa dublê de `reverse`. `x_red_c2.txt:1–6`, `app/folha/tests/test_retrato_portas_ferias_com_batida.py:86–96`, `app/chamados/tests/e3_fixtures.py:13`, `app/folha/tests/test_retrato_destinos_no_core.py:21–28,62,93,223–239`, `app/folha/tests/test_os6_botao_do_dia_c2.py:109,336–343`.
+- **FILA da base.** Permanecem o `reverse` de férias em `ausencia.py`, o caminho literal `/chamados/painel/` na outra view da folha e o formato do modal da Central. Na gaveta, a releitura da tarefa vigente para os dias gravados também já existia. O diff reaproveita essa projeção e retorna antes da apresentação na sonda. A captura de `NoReverseMatch` de `next_para` está no BLOQUEIO 2 porque a exclusividade é explícita no contrato. `app/ponto/services/ausencia.py:73–82`, `app/folha/views.py:590`, `app/chamados/services/tarefa_do_dia.py:901–905`, `app/folha/portas_retencao.py:247–263`, `app/folha/retrato_folha.py:1037–1050`, `app/core/templatetags/nav_extras.py:94–97`.
+- **Revert após gravar uma foto nova.** A foto continua com endereços sem `href`. A base os repassa como vieram, e a leitura que alcançar um desses endereços falha com `KeyError: 'href'` na chave ou na montagem direta do botão. A gaveta diária com contexto vivo pode continuar funcionando porque reconstrói o destino vigente. A próxima lavra revertida no core volta a alcançar o `reverse` de `chamados` antes de gravar, se houver a oferta da Central. Revert executado e efeito em produção [nao verificado]. `app/chamados/services/tarefa_do_dia.py:908–914,1101–1102`, `base:app/chamados/services/tarefa_do_dia.py:913,1157,1164–1168`, `app/folha/portas_retencao.py:247–263`, `app/folha/retrato_folha.py:1037–1059`, `app/folha/management/commands/lavrar_retrato_folha.py:65–79`.
 
 ## 12/12 14:13 · sessao 75a8e2e57e96 · LIMPEZA-3-DISCO-1212-1318 · leitura · origem=Code
 
@@ -748,79 +793,4 @@ A prova proposta exige uma sessão individual identificada sob a raiz canônica 
 
 [truncado em 20000 de 30563 caracteres]
 
-## 12/12 13:30 · sessao 2cf4dc1d7bf7 · PETREA-CODEX-1212-0945 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: delimitar quem constrói e explicitar onde o APROVA-DIFF já é exigido | onde: CLAUDE.md:296-303
-
-## 1. Cláusula contra os dois cortes
-
-A p2 cura a entrega indevida dos selos exclusivos apontada na p1. Restam dois bloqueios de redação. **Autoria:** a frase “fora da petrea […] o Codex constroi” abrange `crons.py` e `models/`, que a própria cláusula mantém com o opus. A frase “o que ele recusa o opus constroi” também abrange recusas do inventário que o disjuntor não atribui ao opus. **Porta:** “a PORTA do item 2 e conduta” generaliza a transição. O recibo já é exigido para merges que tocam `bin/`, inclusive para este diff por causa do `.ref`. (`CLAUDE.md:293-303`, `CLAUDE.md:271-276`, `bin/codex_pergunta.sh:283-291`, `bin/disjuntor.py:3893-3900`, `bin/disjuntor.py:2447-2460`)
-
-| Trecho | Comparação com os cortes |
-|---|---|
-| `CLAUDE.md:115,285-288` | Acrescenta contexto editorial e mantém a definição de 0045: JUIZ-FECHADA mais três tags. Os cortes mudam autoria e vigência. O juiz e as tags citados conferem. (`x_cortes.txt:1-2`, `bin/codex_pergunta.sh:285-303`) |
-| `CLAUDE.md:289-293` | Equivale aos cortes quanto à autoria: dez itens e seus selos, `CLAUDE.md` e `.claude/` passam ao Codex para obras abertas depois de 0950. As exclusões ficam no rito antigo. O tratamento dos selos mistos explicita “os selos deles”. DIETA-CODEX e HOOK-STOP-9G ficam no rito antigo. `crons.py` e `models/` são uma explicitação do CODEX 2. (`x_cortes.txt:1-2`, `CLAUDE.md:271-276`) |
-| `CLAUDE.md:294-295` | Equivale a 0945: todo diff que toca a pétrea exige mão única, opus final completo e `APROVA-DIFF` antes do merge. Alterar JUIZ-FECHADA ou PROIBIDOS exige esse rito. (`x_cortes.txt:1`) |
-| `CLAUDE.md:296-299` | Mantém a vigência do instrumento após o pouso e acrescenta uma descrição da guarda atual. Falta enunciar o outro marco literalmente: a **reescrita do CLAUDE.md entra já**, sem esperar o comboio. O ajuste do selo segue como entrega de 0945, fora deste diff textual. (`x_cortes.txt:1-2`, `diff.patch:1`, `bin/tests/test_wrapper2_lista_fechada.sh:65-98`) |
-| `CLAUDE.md:300-303` | Preserva a homologação por evidência em mão dupla e estende às duas skills a remissão de autoria. A generalização “o Codex constroi” conflita com as exceções do CODEX 2. “Opus final completo so em MAO UNICA” já vinha do texto anterior, mas continua em tensão com o recibo de `bin/` comum e com as exigências expressas para concorrência, schema e multi-tenant. (`diff.patch:1`, `CLAUDE.md:163-166,271-276`, `bin/disjuntor.py:2447-2459`) |
-
-**Autoria para obras abertas depois de 0950, com a guarda nova em vigor.** Até o pouso da mudança, a cópia ainda recusa ao Codex a pétrea inteira. Obras abertas antes seguem o rito antigo. “Opus” na tabela indica a responsabilidade do rito. Para `CLAUDE.md` isolado, a guarda atual admite a atuação da sessão, enquanto o subagente construtor não abre por esse caminho. (`x_cortes.txt:1-2`, `CLAUDE.md:289-299`, `bin/disjuntor.py:3893-3900`, `bin/tests/test_agente_no_modelo.sh:171-175`, `app/docs/RELATO.md:7866`)
-
-| Caminho ou grupo | Pela cláusula | Pelos cortes | Fonte |
-|---|---|---|---|
-| `bin/codex_pergunta.sh` | Codex | Codex | `CLAUDE.md:289-290`, `x_cortes.txt:1` |
-| `bin/disjuntor.py` | Codex | Codex | `CLAUDE.md:289-290`, `x_cortes.txt:1` |
-| `bin/hook_stop_fila1.py` | Codex | Codex | `CLAUDE.md:289-290`, `x_cortes.txt:1` |
-| `bin/deploy.sh` | Opus | Opus, pela exclusão e pelo rito anterior | `CLAUDE.md:291`, `x_cortes.txt:1` |
-| `bin/pista_certifica.sh` | Codex | Codex | `CLAUDE.md:289-290`, `x_cortes.txt:1` |
-| `bin/mao_unica.py` | Codex | Codex | `CLAUDE.md:289-290`, `x_cortes.txt:1` |
-| `bin/raspar_publico.py` | Opus | Opus, pela exclusão e pelo rito anterior | `CLAUDE.md:291`, `x_cortes.txt:1` |
-| `bin/commit_msg.sh` | Codex | Codex | `CLAUDE.md:289-290`, `x_cortes.txt:1` |
-| `bin/hooks.sh` | Codex | Codex | `CLAUDE.md:289-290`, `x_cortes.txt:1` |
-| `bin/pre-push.sh` | Codex | Codex | `CLAUDE.md:289-290`, `x_cortes.txt:1` |
-| `bin/codex_admissao.py` | Codex | Codex | `CLAUDE.md:289-290`, `x_cortes.txt:1` |
-| `bin/codex_vagas.conf` | Codex | Codex | `CLAUDE.md:289-290`, `x_cortes.txt:1` |
-| Selos que nomeiam exclusivamente um ou ambos os excluídos | Opus | Opus, pois ficaram fora da entrega | `CLAUDE.md:291`, `x_cortes.txt:1` |
-| Selos que nomeiam só itens entregues | Codex | Codex | `CLAUDE.md:289-290`, `x_cortes.txt:1` |
-| Selos mistos | Codex | Codex, pela leitura de “os selos deles” | `CLAUDE.md:291-292`, `x_cortes.txt:1` |
-| `CLAUDE.md` e `.claude/` | Codex | Codex | `CLAUDE.md:289-290`, `x_cortes.txt:1` |
-| `.git*` | Opus | Opus, pela exclusão e pelo rito anterior | `CLAUDE.md:291`, `x_cortes.txt:1` |
-| `app/config/crons.py` e pacote `models/` | Opus pela regra específica. A frase geral diz Codex. | Opus pelo CODEX 2, sem transferência nos cortes | `CLAUDE.md:271-276,293,300`, `x_cortes.txt:1-2` |
-
-Executei `fechada()` sobre o texto dos selos da cópia, em memória. São **10 exclusivos dos excluídos, 45 exclusivos dos entregues e 4 mistos**. Os 10 coincidem com o laudo. Os mistos são `test_codex_pergunta.sh`, `test_codex_sonda.sh`, `test_orcamento_contexto.sh` e `test_wrapper2_lista_fechada.sh`. No wrapper de construção, a classificação considera também o texto da base. (`bin/codex_pergunta.sh:297-302,347-350`, `x_laudo_p1.md:5`, `bin/tests/test_codex_pergunta.sh:16`, `bin/tests/test_codex_sonda.sh:2`, `bin/tests/test_orcamento_contexto.sh:20`, `bin/tests/test_wrapper2_lista_fechada.sh:3-4`)
-
-## 2. Pontos do laudo da p1
-
-| Ponto | Estado na p2 |
-|---|---|
-| **1. Selos exclusivos** | **Curado.** A exclusão está expressa. Recalculei em memória o multiconjunto do selo e obtive correspondência exata com as **857** entradas do `.ref`. O diff fornecido troca 12 linhas de lei por 20 na p2. (`x_laudo_p1.md:5`, `CLAUDE.md:289-292`, `bin/tests/test_claude_md_regras_preservadas.sh:116-129`, `bin/tests/claude_md_linhas.ref:857`) |
-| **2. Lápide 78** | **Fora deste diff; pendência confirmada.** A lápide guarda recortes da edição anterior. Faltam o texto integral substituído e a formulação de vigência por volta que o laudo pede. (`x_laudo_p1.md:8`, `app/docs/LAPIDES.md:922-950`, `CLAUDE.md:285,308-311`) |
-| **3. Porta de merge** | **Aberto em parte.** A p2 passou a declarar a diferença entre conduta e instrumento. Falta dizer que `APROVA-DIFF` já é exigido por `bin/` e `migrations/`, mesmo quando o juiz dá mão dupla. (`x_laudo_p1.md:9`, `CLAUDE.md:296-299`, `bin/disjuntor.py:2378-2390,2460`) |
-| **4. Mensagem de pouso** | **Fora deste diff.** O laudo relata integral sem `r.rc`, vizinhos com `rc 1` e autoria imprecisa. Mensagem e resultados da p2: [nao verificado]. (`x_laudo_p1.md:10`) | [nao verificado]
-| **5. Lançador** | **Fora deste diff.** O laudo relata que o lançador aceitava `rc` com `so_base.txt` não vazio sem comparar os nomes. Correção do lançador: [nao verificado]. (`x_laudo_p1.md:11`) |
-| **6. Digest** | **Fora deste diff.** O código confirma `HEAD` como padrão e aceita base explícita. `c060081f4` é a base indicada no laudo para isolar a p1. O digest real e o efeito de SELO-SO e DIETA: [nao verificado]. (`x_laudo_p1.md:2,12`, `bin/disjuntor.py:2471-2483,4813-4817`) |
-
-Integral, suíte, selos executados e log do RED da p2: [nao verificado]. O recálculo do `.ref` e as chamadas isoladas aos juízes foram em memória. (`x_laudo_p1.md:14`, `bin/tests/test_claude_md_regras_preservadas.sh:122-138`)
-
-## 3. O que a cópia confirma sobre a guarda
-
-- **`codex_pergunta.sh`:** o mesmo inventário roda no pré-check, na revalidação e no fim da volta. Recusa no pré-check ou na revalidação sai com **rc 2**. Recusa pelo inventário final sai com **rc 3**. A referência a `#G:py_iso_fim, rc 3` confere para o fim. (`bin/codex_pergunta.sh:189,736-743,1039-1046,1123-1146`)
-- **`disjuntor.py`:** executa o bloco JUIZ-FECHADA do wrapper. `agente_nega` ainda abre pela lista antiga e pelas tags de `models/`, `crons.py`, `.claude/` e `.git*`, com um caminho elegível no `ARQUIVOS:`. `p_claudemd` fica fora dessa abertura. Para selos, o hook lê o arquivo existente na raiz que consulta. O wrapper lê a cópia de trabalho e a base. (`bin/disjuntor.py:3893-3900,3990-4013,4078-4099`, `bin/codex_pergunta.sh:347-357`)
-- **`mao_unica.py`:** executei o juiz sobre os dois caminhos da p2 e ele retornou **mão dupla**. A frase sobre “a petrea isolada” é ampla: o juiz ainda pode dar mão única por um termo no caminho, como `export` em `.claude/skills/dinheiro-e-exportacao/SKILL.md`, ou por exclusão de arquivo que ele classifica como usado em produção. (`bin/mao_unica.py:22-30,190-237`)
-- **`commit_msg.sh`:** no commit de merge, chama a aprovação do diff guardado **antes** da classificação de mão. Um merge só de `CLAUDE.md`, `.claude/` ou `.git*` dispensa recibo quando nenhum caminho aciona `GUARDADO_RE`. O diff fornecido contém `bin/tests/claude_md_linhas.ref`, então já exige recibo para a árvore que for ao merge. Instalação dos hooks, pouso e comportamento em produção: [nao verificado]. (`bin/commit_msg.sh:29-42`, `bin/disjuntor.py:2375-2390,2460-2483,2532-2558`, `diff.patch:1`)
-
-## 4. Leitores e dependências
-
-- **Texto de trabalho.** `RAIAS 3` ainda descreve a abertura antiga. O CODEX 2 e as duas skills recebem uma substituição expressa **de autoria**. Permanecem a descrição da guarda atual e a instrução da skill que limita a escrita a `app/` e `bin/`. A futura escrita em `CLAUDE.md` e `.claude/` depende também dessa fronteira de execução. (`CLAUDE.md:234-241,271-276,301-303`, `.claude/skills/codex-e-agentes/SKILL.md:23-43`, `.claude/skills/cura-e-selos/SKILL.md:49-51`, `bin/codex_pergunta.sh:1068-1079`)
-- **Selos.** `test_agente_no_modelo.sh` extrai RAIAS 3 e CODEX 2 e cobra a forma antiga. `test_wrapper2_lista_fechada.sh` ainda cobra a recusa dos itens que serão entregues e a abertura do opus. Ambos continuam alinhados à guarda desta cópia. O selo de preservação cobra nomes, existência da lápide e hashes de linhas. A correspondência do `.ref` comprova o texto, enquanto a fidelidade ao corte depende da comparação literal. (`bin/tests/test_agente_no_modelo.sh:330-349,366-381`, `bin/tests/test_wrapper2_lista_fechada.sh:65-98`, `bin/tests/test_claude_md_regras_preservadas.sh:66-76,116-129`)
-- **Hooks e publicação.** `PreToolUse` chama o disjuntor, que consulta o wrapper. O hook de mensagem delega ao disjuntor no merge e ao selo da LEI-AKITA, que lê `CLAUDE.md`. O agente final escreve o recibo, e o `relato.sh` leva o `CLAUDE.md` para publicação pela raspagem. A redação nova já pode chegar a leitores do documento enquanto a guarda da cópia ainda aplica a distribuição antiga. (`.claude/settings.json:62-70`, `bin/disjuntor.py:3990-4013,4273-4275`, `bin/commit_msg.sh:33-44`, `bin/tests/test_lei_akita.sh:30-47`, `.claude/agents/verificador.md:7-12`, `bin/relato.sh:213-215,241-246`)
-
-## 5. Regra viva retirada
-
-O diff fornecido não demonstra supressão de outra regra viva sem corte. O veto absoluto à mudança da lista vira veto **sem o rito**, por 0945. A vigência por volta desde 04/12 cede, para a transferência de autoria, ao critério de **obra aberta depois** de 0950, com rito antigo para as anteriores. A omissão concreta é de **registro histórico na lápide**. O problema vivo é a contradição de autoria remanescente em `CLAUDE.md:299-300`. (`diff.patch:1`, `x_cortes.txt:1-2`, `CLAUDE.md:289-303,308-311`, `app/docs/LAPIDES.md:922-950`)
-
-## 6. Classe CODEX item 6 da rejeição da p1
-
-**[nao verificado] para o bloqueio 1.** A p1 registra `CLASSE-REPROVACAO: ACHADO` e cita “Selos exclusivos dos dois excluidos seguem fechados”. O trecho mostra que a ressalva aparece numa conferência citada pelo opus. Para atribuir **(b)**, faltam a resposta Codex e o descarte da triagem. Para **(a)** ou **(e)**, falta a pergunta. O opus viu o problema na p1, portanto o laudo também não sustenta **(d)**. **(c)** cabe à verificação da execução de RED e suíte, não ao erro de escopo textual que reprovou a p1. (`x_laudo_p1.md:1-5,14`, `.claude/skills/cura-e-selos/SKILL.md:52-60`, `.claude/agents/verificador.md:19-22`)
-
-_12752 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12753 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
