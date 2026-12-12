@@ -1,5 +1,5 @@
 
-PAREI: censo-JUIZ-VE-AVAIS-1112-2245 | espera Codex
+PAREI: censo-JUIZ-VE-AVAIS-1112-2245 | espera Codex -- RESPONDIDA por censo 22:49 (rc=0, achado 1, brief.md escrito; construtor opus despachado)
 
 PAREI: ! motor_calculo_v2.py DIA-DA-BATIDA-JUIZ-UNICO RESTO35-BLOQUEIO-1 | espera Ronald -- construtor_resto35a3 (18:37 rc=0, bloqueia 4): o dia do periodo nasce no motor (app/ponto/motor_calculo_v2.py:2663, heranca de 6 h em :2690; adaptador_motor.py:36-80 entrega so instantes); reproducao em memoria: juiz por PK (turnos.py:3233) da 20/11 e 21/11 para 20:00-22:00 e 04:00-06:00, o trecho do motor da 20/11 aos dois; reagrupar no DIFF deixaria filtro de competencia e rubricas no dia errado. O aval COMBOIO-PELA-REGRA libera o motor so para PAR/INTERVALO/TOLERANCIA. Bloqueios 2-4 seguem na a4. RESPONDIDA por MOTOR-2663-DIA-1112-1931 (19:31): `!` condicional ao pouso do comboio; o sitio vai com o dono do confere_divida49_1750 (:2663 MOTOR-LE-O-TURNO, :2691 VAO-DA-JORNADA-JUIZ)
 PAREI: censo-FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO | espera Codex
@@ -2373,6 +2373,11 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 22:47 colhido COMPETENCIA-PAGA-UM-JUIZ construtor_f23/r.rc (22:44 rc=0): bloqueia 7, onde ausencia.py:195 (pede ampliar censo); commit dd57123f3 na wt; recorte_f23 e escopo_f23 (Codex leitura, LEI-PELO-CODEX (b)) lancados
 - 22:47 colhido PAR-PELO-TURNO construtor_p26/r.rc (22:45 rc=0): bloqueia 5 (3 fora do censo + pista); commit 7ed5fd888 na wt; recorte_p26 lancado (8 mutantes)
 - 22:47 JUIZ-VE-AVAIS: construtor opus recusado pelo DISJUNTOR CENSO; censo Codex lancado em logs/JUIZ-VE-AVAIS-1112-2245/censo; HOOK-9G construtor opus em voo na wt-opus-hook-9g-2240
+- 22:48 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c77/r.rc (22:46 rc=0): achado 3 (Q122/Q129/Q116, projecao 254/318 [nao verificado]); commit 58eb3cc5e na wt; recorte_c77 (candidata + 3 mutantes, +e4b/e4c) lancado
+- 22:49 colhido COMPETENCIA-PAGA-UM-JUIZ recorte_f23/r.rc (22:47 rc=10): candidata dd57123f3 14 FAIL (os 14 do zero-SQL da 09 previstos pelo f23, ausencia.py:195), mutantes todos mortos; espera escopo_f23 (LEI-PELO-CODEX)
+- 22:50 colhido SAIDA-NOTURNA-NO-DIA-CERTO verif_c24/r.rc (22:49 rc=0): bloqueia 4 (eram 6, materializacao.py:2563; LACO nao dispara, contagem caiu); construtor_c25 lancado (colisao sob trava, veto unico no C7, rollback pelo lote, par D2 vespera x proprio dia)
+- 22:53 colhido JUIZ-VE-AVAIS-1112-2245 censo/r.rc (22:49 rc=0): achado 1, selo test_rc_sem_colher.sh e petreo -> construtor OPUS na wt-opus-juiz-ve-avais-2245 com brief.md (D1-D4), ARQUIVOS bin/rc_sem_colher.py + o selo; sem arquivo em comum com o HOOK-9G (2 opus construtores, no teto)
+- 22:53 aval CANARIO-MODELO-1112-2255: lanca antigo (pid 618330, minha) parado; luna 13 + terra 12 + resumo movidos a logs/CANARIO-MODELO/sonda/invalido_sem_host/; (1) relancado (lanca.sh, setsid) luna medium -> terra medium -> sol high, 39 chamadas em serie, coluna host= por rodada; (3) depois do (1); (2) pos-comboio
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7671,6 +7676,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 22:50:14 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2d2ed38381 (120 car., na trilha privada)
+
+**11/12 22:47:16 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9c5a1b0c3f (368 car., na trilha privada)
 
 **11/12 22:44:12 disjuntor (NEGOU CENSO)** -- agente principal -- Agent general-purpose -- alvo sha1:ffef908050 (46 car., na trilha privada)
 
