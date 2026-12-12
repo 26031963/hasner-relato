@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 00:07** · publicado em **12/12/2026 00:10** (UTC-3)
+> Ultima resposta processada: **12/12/2026 00:14** · publicado em **12/12/2026 00:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 00:14 · sessao 6d03153eeaa8 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
+
+Entreguei a c27 em [app/r.md](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:1). A catraca mediu **55/52/171/109/189**. Passaram **18 dos 20 seletores do anexo** sem banco e os **47 testes D2**, incluindo a reclassificação após o commit da saída. [Resultados](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:20) [nao verificado]
+
+Os quatro mutantes falharam por asserção. `m1` restaura `localdate` na resposta de hora, `m2` restaura `localdate` na batida oposta, `m3` desliga a reclassificação após a primeira leitura e `m4` restaura o refresh parcial e a leitura da coluna crua. [REDs e patches](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:10)
+
+A3, A27 e Ruff ficaram pendentes por falta de Django e do executável `ruff`. Suíte inteira, produção e certificação Code/opus [nao verificado]. [Pendências](/home/ronald/wt-codex-saida-noturna-no-dia-certo-100159/app/r.md:25) [nao verificado]
+
+## 12/12 00:12 · sessao e66cc0cf988e · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: achado 1 | proximo: verificar O58.py e prosseguir com as demais perguntas do corte | onde: app/docs/BACKLOG.md:1512
+O58 [não verificado]	100 [não verificado]	31 [não verificado]	131 [não verificado]	3961 [não verificado]	nao-medido	OBRA [não verificado]	saída fornecida: 10 100 3000; 11 31 961; 10+11 131 3961 [não verificado]; O58.py não localizado, logo ID, significado das colunas e contagens distintas não confirmados [não verificado]; corte de 10 colabs no aval fornecido [não verificado]
+
+## 12/12 00:11 · sessao 19fc41b0c423 · PAR-PELO-TURNO · construtor · origem=Code
+
+**p28 entregue em [app/r.md](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:1), com estado vermelho.** Os três pontos A foram migrados. O leitor usa a régua do dia e os insumos lavrados pela ata. A F0 usa a tolerância por marcação, exige o papel `hfi` e aceita a volta adiantada. [Leitor da ata](/home/ronald/wt-codex-par-pelo-turno-075322/app/escala/services/leitor_celula.py:121) · [F0](/home/ronald/wt-codex-par-pelo-turno-075322/app/escala/regua_defesa.py:454)
+
+Na sonda em memória, os três testes novos passaram na candidata e falharam por asserção em `9353612b0` e com seus respectivos mutantes:
+
+- Retira a régua explícita do pintor. [01-regua-da-lampada.patch](/home/ronald/wt-codex-par-pelo-turno-075322/app/mutantes_p28/01-regua-da-lampada.patch:1)
+- Restaura o cálculo pelo relógio mostrado e a inferência de acendimento pela luz. [02-hora-e-luz.patch](/home/ronald/wt-codex-par-pelo-turno-075322/app/mutantes_p28/02-hora-e-luz.patch:1)
+- Restaura a constante de 10 minutos na F0. [03-tolerancia-da-volta.patch](/home/ronald/wt-codex-par-pelo-turno-075322/app/mutantes_p28/03-tolerancia-da-volta.patch:1)
+
+Dos 115 testes da sonda, 113 passaram. Seguem vermelhas as duas asserções herdadas de pontualidade e, em conferência isolada, o selo de hash do Partido. O runner integrado parou no import de `django.core`. Recorte integrado, DIFF na sombra e certificação pelo Code e pelo Opus [nao verificado]. [Resultados e pendências](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:21) [nao verificado]
 
 ## 12/12 00:07 · sessao a0e6302c55dd · CANARIO-MODELO · sonda · origem=Code
 
@@ -172,34 +197,4 @@ RESUMO: achado 1 | proximo: avaliar as demais perguntas do corte [nao verificado
 id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
 ESMERIL-SEM-BORDA [nao verificado]	26	30	42	1112	nao-medido	OBRA	Saida fornecida: 42 colabs distintos e 1112 dias em 10+11; 42 excede o corte de 10; dinheiro nao medido [nao verificado]. Script e comentario da primeira linha nao encontrados na copia [nao verificado]; ID inferido do nome da sonda e de app/docs/BACKLOG.md:2269.
 
-## 11/12 23:41 · sessao c7c88dde80b6 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado bloqueia 1 | proximo: confirmar o nome da obra no topo da sonda | onde: app/docs/GRADE-MESTRA.json:195
-TOLERANCIA-SEM-LEITOR	216	218	293	[nao verificado]	nao-medido	OBRA	sonda fornecida: competências 10 e 11 de 2026, 293 colabs distintos no total; corte abaixo de 10 não se aplica. O nome da obra no topo do script e os dias não constam no dado fornecido [nao verificado]. exportação errada não é medida pelo dado [nao verificado].
-
-## 11/12 23:41 · sessao 299e840727ec · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
-
-**Bloqueia 1.** Entreguei a cura do recorte da lista do DP e registrei a decisão pendente no [r.md](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:1).
-
-- **Bloqueio 1.** A lista publica violações do piso de 60 min. O teste confirma que 08h–13h com pausa de 10 min fica fora da lista e continua sendo recusado pelo `clean()`. O caso de 6h30 com pausa de 30 min aparece. [Filtro](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/relatorios/pendencias.py:137) · [Testes](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:29) [nao verificado]
-- **Bloqueio 2.** Parei antes de alterar `universo_empresa`. A leitura canônica muda os contadores do Ranking de Furos também para cadastros legíveis. Em um dos casos, um vínculo encerrado no dia de referência passa de `sem_escala` para `sem_dia`. O GET e o `m2.patch` ficam pendentes da decisão sobre esse delta. [Censo](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:3) · [Chamada do ranking](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/relatorios/views.py:1705)
-- **RED e mutante.** `m1.patch` remove `if piso == 60`. Na c23 e com o mutante em memória, a asserção falhou porque voltou `[('Padrão', 10, 15)]` onde se esperava `[]`. Com o filtro, passaram 11 casos puros e 7 do selo AST em memória. A suíte Django parou no import de `django.core.management`. Integração Django e certificação [nao verificado]. [Mutante](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/mutantes_c24/m1.patch:9) · [Resultado e comando completo](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:14) [nao verificado]
-
-```text
-Limita o aviso de intervalo do DP ao piso de 60 minutos
-
-OBRA: INTERVALO-ABAIXO-DO-MINIMO-1112-0912
-quem-mais-le: Pendências de Cadastro em app/relatorios/views_pend.py:115. O clean lê a mesma origem em app/escala/models.py:591.
-LEI-AKITA: origem=app/escala/models.py:577, testemunha=app/relatorios/pendencias.py:137, RED=app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:74, quem-mais-le=app/relatorios/views_pend.py:115 e app/escala/models.py:591, juizes novos=0, padrao=Single Source of Truth
-```
-
-## 11/12 23:35 · sessao f969f4993326 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: registrar saida simples e fechar | onde: [nao verificado]
-
-id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
-VIVA-[nao verificado]	100	31	131	[nao verificado]	nao-medido	OBRA	[nao verificado]
-
-A saída raspada informa 100 colaboradores na competência 10, 31 na 11 e 131 no total; ambos os valores mensais superam o corte de 10. O identificador da obra, os dias e se houve dinheiro errado exportado não aparecem nos dados fornecidos. [nao verificado] A cópia local só contém `CLAUDE.md`; não localizei `O58.py` nem `x_aval.txt` e, portanto, não consigo citar linhas desses arquivos para provar o nome da obra ou o corte do aval.
-
-_12342 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12345 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
