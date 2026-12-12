@@ -1,3 +1,4 @@
+RESPONDIDA por clear_auto (13:20): PAREI: ! CLEAR | espera Ronald
 
 RESPONDIDA por brief 13:16 (disjuntor --censo rc=0) -- era PAREI: censo-CODEX-ESTADO-VIGIA-CAI | espera Codex
 
@@ -3482,12 +3483,27 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 13:12 DECIDIDO PELA LEI MENOS-E-MAIS (PRINCIPIO) e corte O261-E-F1-LAMPADA-COBRADO: a FOLHA-ONLINE desfaz o item 1 da c84 (origem comum esgotada nao veta a mesma foto; aparece no alarme da fila) | contestavel
 - 13:12 DESPACHO VARREDURA-1212-1310: placar, tripwire, noturno e tabela das 20 -> sessao | cura do codex-estado e RETRATO c2 -> Codex construtor. Literal logs/AVAIS-1212/varredura_1212_1310.txt
 - 13:12 DESPACHO FANTASMAS-CRONICOS-1212-1312: sonda e leitura (o que sao, quem ve, dona, dry-run) -> Codex; sem construtor. Literal logs/AVAIS-1212/fantasmas_cronicos_1212_1312.txt
+- 13:18 DESPACHO LIMPEZA-3-DISCO-1212-1318: conferencia do aval, censo delta -> Codex | medida crua das copias, do docker e do /tmp -> lancador em prioridade baixa | brief e selo -> opus | construtor -> Codex. Disco 74%, 82 GB livres; a obra das 09:35 fecha substituida
 - 13:15 colhido RELATO-ENXUTO-1212-1305 censo/r.rc (13:09 rc=0): leitores de 3 arquivos, uma trava, conservacao das linhas; 0 perguntas de lei
 - 13:15 colhido MAPA-LIGADO-1212-1306 censo/r.rc (13:10 rc=0): o certificador recusa a opcao do gerador; a PAR tem template e continua INTEIRA
 - 13:15 colhido DIETA-CODEX-1212-0055 vizinhos_p1_codex/r.rc (13:09 rc=0): vizinhos; falta o integral
 - 13:15 colhido RETRATO-CAI-NO-LINK construtor_c2/r.rc (13:13 rc=0): relogio do teste curado, 5610a63ad no recorte
 - 13:15 CODEX-ESTADO-VIGIA-CAI c1 recusada rc 3: tocou selo da lista fechada; c2 so no script, selo pelo opus
 - 13:15 CRON-NAO-CABE c22 a102671d9 sobre SELO-SO+DIETA+PETREA, arvore df3415a8f; inteira lancada
+
+- 13:22 colhido CRON-15-PRAZO-1412 volta_c1/r.rc (13:19 rc=0): VOLTA_VERDE, Ran 19938. Copia de pouso 2895f7adb sobre a PETREA 2acc65574, os dois arquivos iguais aos da volta; inteira_p1 no ar; pouso pronto, so depois da PETREA, hoje ate 23:59
+- 13:22 colhido CODEX-ESTADO-VIGIA-CAI construtor_c3/r.rc (13:19 rc=0): so bin/codex_estado.sh, a espera conta da execucao; selo 6a escrito pelo opus; red_c3 no ar (cura, base, mutante, vizinho)
+- 13:22 colhido FANTASMAS-CRONICOS-1212-1312 sonda/r.rc (13:19 rc=0): tabela abaixo; donas ja registradas, obra nova nenhuma
+- 13:22 DESPACHO PETREA-CODEX-1212-0945: leitura final da 2acc65574 (inteira verde 13:04) -> opus verificador; o pouso segue exigindo o integral
+
+#### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
+| pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
+|---|---|---|
+| o que sao, desde quando | turno_aberto vivo sem motivo no dia (35 aberto, 56 em_analise); criados ago 1, set 1, out 6, nov 48, dez 35; o mais antigo e de 22/08 | aviso ao DP de ausencia ja decidida (7 aprovadas, 3 rejeitadas); criados out 1, nov 8, dez 1 |
+| o admin ve? | elegiveis para a lista da Central (chamados/services/painel.py:96); quantos entram no badge [nao verificado] | idem; fora do filtro Pendente de Ausencias |
+| por que o evento nao fecha | 35 tem pergunta viva; quantos cada guarda segurou [nao verificado] (chamados/reconciliador.py:1680) | 1 tem pergunta viva; os outros 9 [nao verificado] (ponto/services/ausencia.py:832) |
+| dona | FDS-S1-C3-PREMISSA-MORTA (estrutura sem vez) | VARREDURA-VIRA-EVENTO-24-CRONS, fatia 1a |
+| sem escrita e decisao? | sim: --alarme desde 26/10 (crons.py:392) | sim: --alarme desde 23/10 (crons.py:397); este cron tambem nao grava, entao nao enxuga |
 
 #### VARREDURA-1212-1310, producao
 | ponto | causa | cura |
@@ -8130,6 +8146,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 13:21:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:50a5b2488e (457 car., na trilha privada)
 
 **12/12 13:15:38 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:6fd3677cfe (48 car., na trilha privada)
 
