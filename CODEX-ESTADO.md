@@ -1,7 +1,257 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 04:07** · publicado em **12/12/2026 04:07** (UTC-3)
+> Ultima resposta processada: **12/12/2026 04:14** · publicado em **12/12/2026 04:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 04:14 · sessao 9b48f133ad19 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: bloqueia 2 | proximo: devolver ao chat para fechar o censo e conferir a base Git | onde: bin/disjuntor.py:1092
+
+# HOOK-STOP-V4-1012-2058 — conferência prévia
+
+**VEREDITO: DIVERGE nos itens 2 e 8.** O item 2 tem leitores fora do inventário e uma exceção ao teto no próprio cursor. O item 8 permanece sem comprovação de ancestralidade. `bin/disjuntor.py:1092`, `bin/codex_limite_estado.py:148-149`, `bin/gerar_codex_estado.py:82`, [nao verificado].
+
+Vale exclusivamente o aval **2058**, inclusive a fila normal do Opus, sem ultrapassar a PAREI-ESTACIONA. `x_aval_2058.txt:1`.
+
+## 1. Conferência dos sítios
+
+| Sítio | Localização real | Resultado |
+|---|---|---|
+| `_b3_le_arquivo` | `bin/disjuntor.py:964-992` | Existe. Laço sem teto em `:974`, não `:971`. |
+| `_linhas` | `bin/disjuntor.py:463-471,796` | Confere. |
+| `_cache_do_dia` | `bin/disjuntor.py:3926-3957` | Abertura em `:3936`, laço em `:3937`. |
+| Transcript de `gerar_sessao` | `bin/gerar_sessao.py:45-49,99` | Confere. |
+| `_cursor_cod` | `bin/disjuntor.py:1039-1062` | Começa uma linha antes. |
+| `_cursor_le` | `bin/disjuntor.py:1065-1106` | Confere aproximadamente. |
+| `_cursor_guarda` | `bin/disjuntor.py:1115-1135` | A condição problemática está em `:1126-1128`. |
+
+Os sítios existem. Os deslocamentos são pequenos e não eliminam os achados. `bin/disjuntor.py:964-992,1039-1128`.
+
+## 2. Censo de leitores
+
+### Transcripts Claude
+
+| Leitor | Arquivo e linha | Regime atual |
+|---|---|---|
+| B3 integral, `_linhas` | `bin/disjuntor.py:463-471,796,1565` | **Sem teto**. |
+| B3 incremental, `_b3_le_arquivo` | `bin/disjuntor.py:964-992,998,1565` | Retoma posição, **sem teto** no restante. |
+| `_cache_do_dia` | `bin/disjuntor.py:3926-3938` | **Inteiro** por arquivo elegível, principal e subagentes. |
+| `agentes_sem_entrega` | `bin/disjuntor.py:519-537` | Cursor, teto nominal de 128 MiB. |
+| `medir_b1` com estado | `bin/disjuntor.py:631,672-680` | Cursor, teto nominal. |
+| `medir_b1` sem estado | `bin/disjuntor.py:617-620,628-629` | **Inteiro**, `teto=1 << 62`. |
+| `ultima_fala`, também usada pelo modelo | `bin/disjuntor.py:2844-2857,3529-3533` | Cauda de 4 MiB, fora do cursor. |
+| `_agentes_24h` | `bin/disjuntor.py:4217-4241` | Cabeça de 4 MiB, fora do cursor. |
+| `acoes` | `bin/gerar_sessao.py:33-35,45-56,99` | **Inteiro**, filtro temporal posterior à leitura. |
+| `medir_contexto` | `bin/orcamento_contexto.py:65,114-124` | Cauda de 4 MiB, fora do cursor. |
+| `inicio_do_transcript` | `bin/orcamento_contexto.py:161-179` | Cabeça de 4 MiB, fora do cursor. |
+| `janela_ausente` | `bin/orcamento_contexto.py:95-104` | Delega a `ultima_fala`, cauda. |
+| `piso_do_ciclo` | `bin/orcamento_contexto.py:333-352,357-366` | Cursor, parcial devolve `None`. |
+| `semear_pisos` | `bin/orcamento_contexto.py:349-350,378-390,487-490` | **Inteiro**, `integral=True`, `teto=1 << 62`. |
+
+**O próprio cursor admite leitura sem limite rígido.** Uma linha individual maior que o teto provoca `fh.readline()` sem argumento. O comentário declara expressamente `max(teto, a maior linha)`. Uma linha excepcionalmente grande pode ultrapassar os 128 MiB. `bin/disjuntor.py:1030-1035,1082-1095`.
+
+As duas caudas de 4 MiB usam `seek` seguido de `read()` sem tamanho explícito. São caudas limitadas pelo posicionamento inicial, com possibilidade de incluir crescimento concorrente. `bin/disjuntor.py:2854-2857`, `bin/orcamento_contexto.py:119-124`.
+
+### Hook e consumidores indiretos
+
+- `hook_stop_fila1.py` recebe o caminho pelo payload e delega a leitura de agentes, piso, orçamento, janela, B4 e B3. O `stdin.read()` lê o payload. `bin/hook_stop_fila1.py:1206,1346-1351,1374,1625-1639,1769-1774`.
+- `gerar_estado.py` aciona os leitores de orçamento, disjuntor e limite Codex. `bin/gerar_estado.py:277-299`, `bin/disjuntor.py:4018-4038`.
+- `gerar_sessao.py` é chamado pelo relato configurado para cinco minutos. `bin/relato.sh:57`, `bin/hasner-relato.service:15`, `bin/hasner-relato.timer:6`.
+- `alarme_sessao_ociosa.py` e `retencao_disco.py` consultam metadados dos JSONL, sem ler seu conteúdo nesses sítios. `bin/alarme_sessao_ociosa.py:48-63`, `bin/retencao_disco.py:343-355`.
+
+### Outros transcripts e JSONL de sessões Codex
+
+| Leitor | Arquivo e linha | Regime |
+|---|---|---|
+| `ler_semanal` | `bin/codex_limite_estado.py:99-111` | **Inteiro** por arquivo, até 40 arquivos. |
+| `leituras_semanais` | `bin/codex_limite_estado.py:131-162` | **Inteiro** por arquivo elegível. |
+| `tokens_por_papel` | `bin/codex_limite_estado.py:185-210` | **Inteiro** por sessão selecionada. |
+| `respostas` | `bin/gerar_codex_estado.py:77-87,165-171` | **Inteiro em memória**, `read_text` e `split`. |
+| Eventos JSONL do wrapper | `bin/codex_pergunta.sh:995-1005,1144-1150,1169` | `grep` sem teto de bytes, algumas buscas param no primeiro resultado. |
+| Prova real do wrapper | `bin/tests/prova_codex_pergunta_real.sh:214-229` | **Inteiro** por chamada examinada. |
+
+O próprio disjuntor chama dois desses leitores Codex. `bin/disjuntor.py:4018-4025`, `bin/codex_limite_estado.py:165-169`.
+
+### Selos e fixtures de transcript
+
+Também há leituras integrais de fixtures e arquivos sintéticos nos seguintes sítios.
+
+- `bin/tests/test_agente_no_modelo.sh:56-61`.
+- `bin/tests/test_disjuntor.sh:82-85,185-190,198-201`.
+- `bin/tests/test_orcamento_contexto.sh:62,85,540,616,690`, além do leitor introduzido pelo mutante em `:877`.
+- `bin/tests/test_b3_solta_sozinho.sh:1414,1457,1465,1587`.
+
+Esses sítios precisam ser distinguidos dos leitores operacionais ao definir o critério de aprovação pelo grep. `x_aval_2058.txt:1`, `bin/tests/test_b3_solta_sozinho.sh:1583-1590`.
+
+### Demais JSONL identificados em `bin/` e `app/`
+
+São dados operacionais ou registros de reversão, separados dos transcripts de agentes.
+
+| Dados | Leitores sem teto de bytes |
+|---|---|
+| CPU e espera da sombra | `bin/cpu_prod.sh:19,53-57`, `bin/sombra_trava.sh:17,44-51` |
+| Placar de cron | `bin/crons_duracao.py:26,61-66`, `app/core/services/crons_quebrados.py:21-35`, `app/core/management/commands/pipeline_placar.py:54-70` |
+| Eventos e histórico da esteira | `bin/placar_code.sh:518,534`, `app/config/esteira.py:22-31`, `app/core/esteira_vigia.py:44,108-111,710` |
+| Lotes | `app/core/integrador_lote.py:31,223-226,239` |
+| Reversões | `app/ferias/management/commands/realinhar_concedidos_ferias.py:44-54,118-119`, `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:221-222,250` |
+| Registros examinados em testes | `app/ferias/test_hj090_um_juiz.py:184-186`, `app/ponto/tests/test_hj091_ferias_derivadas.py:767-773`, `app/ponto/tests/test_h12h06b_rederivar_minutos.py:105,180` |
+
+Em `app/`, nenhum leitor operacional de transcript Claude/Codex foi identificado na busca estática. Ausência absoluta [nao verificado].
+
+**Divergência do item 2.** A enumeração do aval deixa de fora os dois `1 << 62`, os leitores Codex e a exceção de linha gigante. A exigência literal de que todos passem pelo cursor também alcança quatro leitores independentes de cabeça/cauda, embora já tenham limites. `x_aval_2058.txt:1`, `bin/disjuntor.py:629,1092,2854-2857,4232-4235`, `bin/orcamento_contexto.py:119-124,168-174,350`.
+
+## 3. Identidade única do código
+
+- **B3** — `_b3_codigo` calcula SHA-256 do arquivo inteiro de `disjuntor.py`, conserva 16 caracteres e invalida o estado da sessão quando muda. `bin/disjuntor.py:900-904,1011-1014`.
+- **Cursor** — `_cursor_cod` resume bytecode, nomes e constantes das funções recebidas. As dependências externas chamadas por essas funções podem mudar sem invalidar o resumo. `bin/disjuntor.py:1039-1062,593-600,626`.
+- **Piso** — as funções do leitor moram em outro arquivo. Usar exclusivamente o SHA de `disjuntor.py` deixaria alterações do próprio orçamento sem cobertura. `bin/orcamento_contexto.py:296-323,348`.
+
+**Confere com ressalva.** É possível reutilizar a regra SHA do arquivo sem juiz novo, abrangendo os arquivos que definem cada leitor e mantendo `_b3_passo` e `_b3_retoma`. Nenhuma dessas funções exige alterar a contenção. `bin/disjuntor.py:819-829,900-904,935-961`, `app/docs/PROMPTS.md:3604`.
+
+## 4. Truncamento e troca de inode
+
+**Já existem `dev`, `ino`, `tam` e `pos` persistidos.** `bin/disjuntor.py:985-987,1100-1102`.
+
+A retomada rejeita dispositivo/inode diferente, tamanho encolhido, posição incoerente, selo inválido e guarda divergente. `bin/disjuntor.py:935-961`.
+
+O defeito está na persistência posterior.
+
+- **Inode diferente:** a condição que conserva a entrada antiga deixa de valer. `bin/disjuntor.py:1125-1128`.
+- **Mesmo inode truncado ou entrada inválida com posição maior:** o cursor pode reiniciar corretamente a leitura e depois conservar a posição antiga inválida, repetindo o problema. `bin/disjuntor.py:1072-1075,1125-1128`.
+- **B3 atual:** substitui diretamente a entrada. `bin/disjuntor.py:995-999`.
+
+A guarda verifica até 1.024 bytes anteriores à posição. Reescrita que preserve tamanho e essa guarda não tem detecção integral garantida. `bin/disjuntor.py:809,950-961`.
+
+## 5. Achados 5–8 do laudo
+
+| Achado | Conferência |
+|---|---|
+| **5 — Mutante b** | Sítio exato em `bin/disjuntor.py:1079-1080`. O selo mede crescimento e continuidade em `bin/tests/test_leitura_transcript_com_teto.sh:104-154,184-203`. Sobrevivência declarada em `x_laudo_v3.md:7`. Resultado independente do `mut_b.out` [nao verificado]. |
+| **6 — Regex do não-sei** | Confirmado. A sentinela `nao-sei(transcript em leitura)` entra primeiro e a regex captura `nao-sei`, produzindo o caminho artificial `agent-nao-sei.jsonl`. `bin/disjuntor.py:487,537`, `bin/hook_stop_fila1.py:1206-1208,1455-1458`. |
+| **7 — B1 parcial** | Confirmado em **`:634-635`**. `:637-638` trata ausência de cópia. O resultado parcial não dispara e entra na memória de reavaliação de 60 segundos. `bin/disjuntor.py:146,634-638,675-681`. |
+| **8 — Quem chama `python3 -`** | Existem chamadas por heredoc em `bin/handoff_sessao.sh:48,301,325`, `bin/relato.sh:78,125` e nos selos `bin/tests/test_orcamento_piso_em_fluxo.sh:16,29`, `bin/tests/test_leitura_transcript_com_teto.sh:32`. Identidade do chamador do processo investigado [nao verificado]. |
+
+O selo específico de B3 já possui casos de inode novo e truncamento. A cobertura equivalente do cursor genérico continua pendente. `bin/tests/test_b3_solta_sozinho.sh:1450-1473`, `bin/tests/test_leitura_transcript_com_teto.sh:15-25`.
+
+O comentário do orçamento associa o OOM ao PID 3834604. A prova independente dessa atribuição e o conteúdo do `PROXIMO.md` referido pelo laudo permanecem [nao verificado]. `bin/orcamento_contexto.py:335-336`, `x_laudo_v3.md:10`.
+
+## 6. Contenção atual
+
+| Local | Encontrado |
+|---|---|
+| `.claude/settings.json:9` | `python3 .../bin/hook_stop_fila1.py` diretamente, **sem prlimit**. |
+| `~/.claude/settings.json:14` | `prlimit --as=4294967296 -- python3 .../bin/hook_stop_fila1.py`. |
+| `bin/disjuntor_settings.json:2-13` | Configuração de PreToolUse que preserva o Stop existente. |
+| `app/docs/PROMPTS.md:3661` | Registro histórico declara os dois hooks sob a cerca de 4 GiB. |
+| `app/docs/BACKLOG.md:2898` | Determina cerca prlimit 4G intocada. |
+
+**Há diferença entre o registro histórico e o settings de projeto desta cópia.** `.claude/settings.json:9`, `app/docs/PROMPTS.md:3661`.
+
+Não encontrei implementação adicional de `prlimit` em `bin/`. Existência de outra cerca externa [nao verificado].
+
+**Nenhum item funcional do V4 obriga a modificar a contenção antes do pouso.** A leitura, identidade, persistência e regex residem no código Python. O estado efetivo dos dois registros simultaneamente em produção permanece [nao verificado]. `bin/disjuntor.py:900-904,1065-1128`, `bin/hook_stop_fila1.py:1455-1458`, `x_aval_2058.txt:1`.
+
+## 7. Pétrea e construtor
+
+| Arquivo | Classificação |
+|---|---|
+| `bin/disjuntor.py` | Pétrea. `bin/codex_pergunta.sh:297` |
+| `bin/hook_stop_fila1.py` | Pétrea. `bin/codex_pergunta.sh:297` |
+| `bin/gerar_sessao.py` | Codex, isoladamente. `bin/codex_pergunta.sh:279-302` |
+| `bin/orcamento_contexto.py` | Codex, isoladamente. `bin/codex_pergunta.sh:279-302` |
+| Selos que nomeiam arquivos fechados | Pétrea. `bin/codex_pergunta.sh:294-302` |
+
+**O V4 é misto. Construtor Opus e Opus final completo para o diff conjunto.** A cláusula vigente exige esse rito quando o diff toca a pétrea. `CLAUDE.md:239-249`, `bin/disjuntor.py:3654-3675`.
+
+A fila permanece normal, sem furar a PAREI-ESTACIONA. `x_aval_2058.txt:1`.
+
+## 8. Ancestralidade e pouso [nao verificado]
+
+A cópia disponibilizada não contém `.git`. A consulta Git de ancestralidade terminou com erro 128. [nao verificado]
+
+| Pergunta | Resultado |
+|---|---|
+| `a78af99f9` é ancestral de `0cf69a849`? | [nao verificado] |
+| Qual é o ancestral comum? | [nao verificado] |
+| Quais arquivos coincidem com pousos posteriores? | [nao verificado] |
+| Existe conflito ou necessidade de rebase/merge? | [nao verificado] |
+
+O laudo registra merge-tree sem conflito contra **`3a19d37ec`**, uma base diferente da indicada para esta conferência. Esse resultado não comprova a integração contra `0cf69a849`. `x_laudo_v3.md:12`.
+
+## Veredito final
+
+**DIVERGE — item 2. Item 8 bloqueado por ausência de comprovação.**
+
+1. Fechar o alcance do leitor único, incluindo os caminhos integrais omitidos, os leitores Codex, a exceção da linha gigante e o tratamento das cabeças/caudas. `bin/disjuntor.py:629,1092`, `bin/orcamento_contexto.py:350`, `bin/gerar_codex_estado.py:82`.
+2. Conferir ancestralidade e interseção dos arquivos contra o main indicado. [nao verificado]
+3. Preservar a contenção e a ordem normal da fila. `x_aval_2058.txt:1`.
+
+**Devolução ao chat antes da execução do V4**, conforme o aval vigente. `x_aval_2058.txt:1`.
+
+## 12/12 04:09 · sessao d55c548c67f6 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: vermelho | proximo: alinhar o aval ao vivo e pedir nova conferência antes de executar | onde: bin/disjuntor.py:470
+
+Veredito: **DIVERGE.** O aval e o laudo descrevem em parte uma árvore diferente da cópia disponível. Esta cópia não contém metadados Git, então ancestralidade, diff contra `main` e identidade de commits ficam **[não verificado]**. [não verificado] [nao verificado]
+
+1. **Os números de linha do aval não conferem com a cópia.** `bin/disjuntor.py:470-478` é `_linhas`, e `:965-991` é `_sitio_existe`, não `_b3_le_arquivo`; este fica em `:895-920`. `_cache_do_dia` começa em `:3926`, e `bin/gerar_sessao.py:45-53` lê o arquivo inteiro, sem teto. Não encontrei `_cursor_le`, `_cursor_guarda` nem `_cursor_cod` em `bin/disjuntor.py`; as faixas citadas pelo aval/laudo não correspondem às funções presentes. [bin/disjuntor.py:895-920; bin/disjuntor.py:965-991; bin/disjuntor.py:3926-3947; bin/gerar_sessao.py:45-53]
+
+2. **Censo dos leitores identificáveis em `bin/`:**
+   - `disjuntor.py:_linhas` percorre o arquivo inteiro; `_veredito_e_obra` o chama. [bin/disjuntor.py:470-478; bin/disjuntor.py:787-797]
+   - O leitor B3 `_b3_le_arquivo` percorre as linhas restantes sem teto; guarda `dev`, `ino` e tamanho, mas isso não é o cursor descrito no aval. [bin/disjuntor.py:895-920]
+   - `medir_b1` passa `teto=1 << 62` ao `_cursor_le`; o limite é efetivamente enorme, não um teto prático. [bin/disjuntor.py:617-631]
+   - `_cache_do_dia` identifica JSONL do dia; confirmei a função, mas não pude inspecionar o corpo completo nesta conferência. [bin/disjuntor.py:3926-3947]
+   - `gerar_sessao.acoes` lê o transcript linha a linha, sem teto. [bin/gerar_sessao.py:45-53]
+   - `orcamento_contexto.py` tem `_marcos_do_transcript` e chamadas de leitura associadas; o trecho disponível confirma a varredura e o uso de `_ler_transcript`, mas não basta para classificar todos os leitores auxiliares nem confirmar os números do aval/laudo. [bin/orcamento_contexto.py:330-340]
+   - Não confirmei nesta leitura os leitores mencionados em `hook_stop_fila1.py`, `piso_do_ciclo` ou `semear_pisos`; censo completo desses pontos e de `app/`: **[não verificado]**. Já os leitores sem teto acima bastam para que “UM leitor com teto (o cursor)” não descreva esta cópia. [bin/disjuntor.py:470-478; bin/disjuntor.py:895-920; bin/gerar_sessao.py:45-53]
+
+3. **Identidade do código:** nesta cópia, o leitor B3 usa `_b3_codigo()` para validar/reiniciar o estado de leitura; não localizei `_cursor_cod`. A regra do cursor e sua relação com SHA do arquivo não podem ser confirmadas aqui. Dizer se unificar exige juiz novo ou altera algo proibido: **[não verificado]**. [bin/disjuntor.py:930-949]
+
+4. **Retomada do B3:** há estado com `dev`, `ino`, `tam` e `pos` no leitor B3; portanto a afirmação do laudo de que o estado citado não guarda inode/tamanho não descreve esse leitor da cópia. Não há `_cursor_guarda` presente para avaliar a alegação específica sobre o cursor. [bin/disjuntor.py:895-920]
+
+5. **Achados 5–8:** as faixas fornecidas não se alinham ao conteúdo local: `bin/disjuntor.py:1079-1080` é o docstring de `_cabeca_respondida`, não o mutante `completo`; `bin/hook_stop_fila1.py:1455-1457` trata campos de `disp`, não a regex citada; `bin/disjuntor.py:637-638` está dentro de `_obra_de`, não na leitura B1 parcial. Quem chama `python3 -` não foi estabelecido com os trechos consultados: **[não verificado]**. [bin/disjuntor.py:1079-1085; bin/disjuntor.py:632-643; bin/hook_stop_fila1.py:1455-1462]
+
+6. **Contenção:** `~/.claude/settings.json:14` configura `prlimit --as=4294967296 -- python3 ...hook_stop_fila1.py`. A cerca em `.claude/settings.json` e sua relação com o aval não foram confirmadas; o arquivo local só foi localizado, não inspecionado neste levantamento. Logo, se o v4 obriga mexer em prlimit ou cerca antes do pouso: **[não verificado]**. [~/.claude/settings.json:14; .claude/settings.json: [não verificado]]
+
+7. **Escopo “só PETREA” e “JUIZ-FECHADA”:** a lista efetiva de arquivos do v4 e a classificação PETREA/Codex não podem ser comparadas ao aval porque a cópia não contém os metadados Git e os documentos de controle não foram conferidos. **[não verificado]**.
+
+8. **Ancestralidade e arquivos em comum com o que pousou depois:** o diretório fornecido não é um repositório Git; não foi possível verificar se `a78af99f9` é ancestral de `0cf69a849`, nem calcular rebase/merge ou arquivos compartilhados. **[não verificado]**
+
+A verificação encontra divergência suficiente nas linhas e funções centrais para **não executar** sob esse aval: a cópia disponível não corresponde ao desenho descrito. [bin/disjuntor.py:470-478; bin/disjuntor.py:895-920; bin/gerar_sessao.py:45-53]
+
+## 12/12 04:09 · sessao 4d23ac407844 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: vermelho | proximo: voltar ao chat com as divergencias e o censo | onde: bin/disjuntor.py:1125
+
+**Veredito: DIVERGE — itens 2, 4 e 7; item 8 não verificado.** O aval de 20:58 informado no dado raspado substitui integralmente o de 20:56 e muda a ordem: a fila normal, sem furar a PAREI-ESTACIONA, prevalece sobre a “próxima vaga à frente” do texto anterior. [não verificado: texto fornecido no prompt, sem arquivo local verificável]
+
+A cópia contém os sítios principais do laudo, mas hoje há vários leitores fora do cursor, inclusive leitores sem limite prático, e a persistência do cursor não garante a retomada depois de truncamento no mesmo inode. [bin/disjuntor.py:1125](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:1125)
+
+1. **Sítios e linhas.** Existem `_linhas` em [disjuntor.py:463](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:463), `_b3_le_arquivo` em [disjuntor.py:964](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:964), `_cache_do_dia` em [disjuntor.py:3926](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:3926), e a leitura de sessão em [gerar_sessao.py:48](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/gerar_sessao.py:48). O cursor está em [disjuntor.py:1039](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:1039), [disjuntor.py:1065](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:1065) e [disjuntor.py:1115](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:1115). Há deslocamentos pequenos: por exemplo, a guarda começa em 1115, e sua comparação relevante está em 1125–1128. [disjuntor.py:1115](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:1115)
+
+2. **Censo dos leitores identificados.** “Streaming” limita memória por linha, mas não estabelece teto de bytes lidos por chamada. Os leitores identificados são:
+
+   - **Claude, sem teto de bytes:** `_linhas`, usado pelo B3 integral, em [disjuntor.py:463](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:463) e [disjuntor.py:796](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:796); o B3 incremental em [disjuntor.py:974](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:974); `_cache_do_dia` em [disjuntor.py:3936](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:3936); e `acoes` em [gerar_sessao.py:45](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/gerar_sessao.py:45). O `relato.sh` chama este último em [relato.sh:57](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/relato.sh:57); periodicidade de cinco minutos [não verificado].
+   - **Cursor com limite efetivamente integral:** B1 sem estado passa `1 << 62` em [disjuntor.py:617](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:617); `semear_pisos` usa o mesmo limite em [orcamento_contexto.py:333](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/orcamento_contexto.py:333) e [orcamento_contexto.py:378](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/orcamento_contexto.py:378). `piso_do_ciclo` usa o caminho com cursor em [orcamento_contexto.py:357](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/orcamento_contexto.py:357).
+   - **Com cursor e teto nominal:** agentes e B1 com estado em [disjuntor.py:519](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:519) e [disjuntor.py:631](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:631). O teto nominal é 128 MiB, mas uma única linha maior pode ser lida inteira em [disjuntor.py:1030](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:1030) e [disjuntor.py:1092](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:1092).
+   - **Limitados fora do cursor:** última fala, cauda nominal de 4 MiB, em [disjuntor.py:2844](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:2844); cabeça de agentes, 4 MiB, em [disjuntor.py:4217](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:4217); contexto pela cauda e início pela cabeça em [orcamento_contexto.py:114](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/orcamento_contexto.py:114) e [orcamento_contexto.py:161](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/orcamento_contexto.py:161). O hook chama esses componentes, por exemplo, em [hook_stop_fila1.py:1346](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/hook_stop_fila1.py:1346).
+   - **Sessões Codex, sem teto de bytes:** três varreduras em [codex_limite_estado.py:99](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/codex_limite_estado.py:99), [codex_limite_estado.py:131](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/codex_limite_estado.py:131) e [codex_limite_estado.py:198](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/codex_limite_estado.py:198); `respostas` carrega cada JSONL inteiro em [gerar_codex_estado.py:77](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/gerar_codex_estado.py:77).
+
+   Portanto, há leitores fora da descrição “um leitor com teto”. O alcance do aval sobre sessões Codex e sobre leitores já limitados, além dos sítios nomeados, precisa ser esclarecido antes de executar. A exaustividade de **todo** leitor indireto ou genérico em `bin/` e `app/` permanece [não verificado].
+
+3. **Identidade do código.** B3 calcula SHA-256 do arquivo `disjuntor.py` inteiro em [disjuntor.py:900](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:900); `_cursor_cod` calcula hash do bytecode, nomes e constantes das funções recebidas em [disjuntor.py:1039](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:1039). Reutilizar a regra existente do B3 pode evitar um juiz novo, mas alterar `disjuntor.py` toca arquivo da lista fechada para o Codex. Há ainda funções de leitura em `orcamento_contexto.py`, portanto o efeito de usar somente o SHA de `disjuntor.py` para mudanças nesse outro arquivo exige decisão de desenho. [disjuntor.py:1039](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:1039), [orcamento_contexto.py:348](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/orcamento_contexto.py:348), [codex_pergunta.sh:297](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/codex_pergunta.sh:297)
+
+4. **Truncamento e inode.** Sim, a entrada guarda `dev`, `ino` e `tam` a partir de `fstat`; `_b3_retoma` rejeita inode diferente ou arquivo encolhido. [disjuntor.py:1100](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:1100), [disjuntor.py:935](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:935) Porém, para mesmo código e inode, `_cursor_guarda` conserva uma posição antiga maior; assim, uma leitura reiniciada pode não substituir a entrada velha. O comportamento prometido ainda não está garantido. [disjuntor.py:1125](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:1125)
+
+5. **Achados 5–8.** A expressão alvo do mutante está em [disjuntor.py:1079](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:1079); a sobrevivência e o conteúdo do log informado estão [não verificado]. A regex e a montagem de `agent-<grupo>.jsonl` estão em [hook_stop_fila1.py:1455](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/hook_stop_fila1.py:1455); o sentinela contém `nao-sei` em [disjuntor.py:487](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:487). B1 parcial retorna sem disparo em **634–635**, não 637–638: [disjuntor.py:634](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:634). Quanto a quem chamou o `python3 -` específico do laudo, [não verificado]; há diversas chamadas distintas no código e nos selos, por exemplo [test_disjuntor.sh:16](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/tests/test_disjuntor.sh:16).
+
+6. **Contenção.** O settings do projeto aponta diretamente para o hook em [.claude/settings.json:9](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/.claude/settings.json:9); o arquivo pessoal disponível nesta cópia de ambiente contém `prlimit --as=4294967296` para o Stop em [settings.json:14](/home/ronald/.claude/settings.json:14). Sua correspondência com a configuração de produção e a localização exata da “cerca” referida no aval estão [não verificado]. Não identifiquei no texto do v4 uma exigência explícita de alterar `prlimit` ou settings antes do pouso; se a implementação escolhida exigir alterar a cerca de contenção, isso será divergência com a proibição informada. [não verificado: aval fornecido no prompt]
+
+7. **Quem constrói.** `disjuntor.py` e `hook_stop_fila1.py` constam da lista fechada em [codex_pergunta.sh:297](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/codex_pergunta.sh:297), e o código atribui essa lista ao construtor opus em [disjuntor.py:3469](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/disjuntor.py:3469). `gerar_sessao.py` e `orcamento_contexto.py` não constam da lista fechada e são `bin/` comum, destinado ao Codex pelas regras citadas em [codex_pergunta.sh:279](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/codex_pergunta.sh:279). Assim, **o escopo nomeado pelo v4 não é só pétreo**; a divisão concreta de arquivos e selos deve acompanhar a regra da lista fechada em [codex_pergunta.sh:293](/home/ronald/codex_ws/a78af99f9a2d5ff77eb91e5e886babfb50af46dd/bin/codex_pergunta.sh:293).
+
+8. **Ancestralidade e integração.** [não verificado] A cópia disponibilizada não contém `.git`, e o Git informou que o diretório não é um repositório; portanto não foi possível verificar a ancestralidade de `a78af99f9` contra `0cf69a849`, nem os arquivos em comum com os commits posteriores. A informação de merge-tree do dado raspado refere-se a outro main (`3a19d37ec`), portanto não resolve essa pergunta. [não verificado: dado fornecido no prompt]
+
+Nenhum arquivo foi criado ou alterado; o `r.md` solicitado como formato é representado pela primeira linha desta resposta. [não verificado]
 
 ## 12/12 04:07 · sessao 48e94e067e49 · CANARIO-MODELO · leitura · origem=Code
 
@@ -1091,139 +1341,4 @@ O teste da linha **157** está coerente com o aval. Ele cria TXT para 09 e 11/20
 - **DIFF e testes** — `app/ponto/services/diff_frota.py:36`, `app/scripts/folha_c20_custo_e_diff.py:87`, `app/scripts/folha_c20_juntar_diff.py:121`, `app/ponto/tests/test_folha_online_defasagem_c2.py:157`, `app/ponto/tests/test_folha_online_defasagem_c10.py:247`.
 - **Motor `app/ponto/motor_calculo_v2.py`** — nenhuma linha prevista. A mudança é no disparo, na medição e no consumo que já chama o escritor mensal. A lista é o escopo previsto pela leitura. O diff futuro e a execução dos testes ficam [nao verificado]. `app/ponto/services/fechamento.py:674`, `app/chamados/reconciliador.py:1650`
 
-## 12/12 03:24 · sessao 49bf6a29a9d0 · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: achado 5 | proximo: conferir as 5 divergencias antes da c27 | onde: x_avais.txt:1
-
-# CONFERE-NOITE-1112-0020 — FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO
-
-**Aval conferido:** FOLHA-EXPORTADA-1012-0010, único aval fornecido integralmente. `x_avais.txt:1`
-
-**Resultado:** 5 DIVERGENCIAS. A regra central de guarda exclusiva da 09 confere com a L-113 viva e com o código. `x_leis_vivo.md:158` · `app/ponto/services/fechamento.py:39–53`
-
-## 1. DIVERGENCIAS
-
-### D1 — Fronteira da obra
-
-- **Aval:** “toda outra com TXT vigente (10 inclusive) recalcula pelo caminho generico”. `x_avais.txt:1`
-- **Dossiê:** “Neste dossiê, a fronteira do trabalho é a competência não exportada.” `x_logs_FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO_DOSSIE_dossie_c1.md:45`
-- **Dossiê, pergunta 3:** “DECIDIDO PELO ESCOPO DA OBRA: competência não exportada.” `x_logs_FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO_DOSSIE_dossie_c1.md:54`
-
-O aval inclui exportadas fora da guarda. O dossiê restringe a obra às não exportadas. A linha viva do BACKLOG acompanha o aval novo. `x_avais.txt:1` · `x_backlog_linha.txt:1` · `x_logs_FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO_DOSSIE_dossie_c1.md:54`
-
-### D2 — Gravado de exportada e exigência de `!`
-
-- **Aval:** “toda outra com TXT vigente (10 inclusive) recalcula pelo caminho generico”. `x_avais.txt:1`
-- **L-113 × DINHEIRO 2:** “Fora dela, exportada recalcula pelo caminho generico”. `x_leis_vivo.md:158`
-- **PARADA, item 2:** “O QUE EXIGE `!` [...] tocar o GRAVADO de competencia EXPORTADA”. `CLAUDE.md:170–173`
-- **PARADA, item 3:** “exportada = Pauta DP sem tocar o gravado”. `CLAUDE.md:177–179`
-
-A PARADA escrita mantém a restrição geral sem distinguir exportada guardada de exportada fora da guarda. O aval e a L-113 fazem essa distinção. `CLAUDE.md:170–179` · `x_avais.txt:1` · `x_leis_vivo.md:158`
-
-### D3 — DIFF anterior ao ato de frota
-
-- **Aval:** “DIFF antes do ato de frota”. `x_avais.txt:1`
-- **L-113 × DINHEIRO 2:** “DIFF de impacto publicado ANTES de ato de frota”. `x_leis_vivo.md:158` [nao verificado]
-- **DINHEIRO 2:** “com DIFF de impacto publicado ANTES de ato de frota”. `.claude/skills/dinheiro-e-exportacao/SKILL.md:30–33`
-- **DINHEIRO 1, ESPELHO-ONLINE:** “nem o (a) reversao previa nem DIFF antecipado seguram o apply” e “Vale tambem para a exportada SEM linha na GUARDA_COMPETENCIA”. `.claude/skills/dinheiro-e-exportacao/SKILL.md:25–29`
-- **Corte ESPELHO-ONLINE-0312-1810:** “Medir impacto ANTES do pouso nao e portao”. `app/docs/CORTES.md:663`
-
-Há duas instruções escritas sobre o DIFF antecipado para a mesma exportada sem guarda. O alcance da obrigatoriedade quando o ato de frota coincide com o apply permanece ambíguo. `x_avais.txt:1` · `.claude/skills/dinheiro-e-exportacao/SKILL.md:25–33`
-
-### D4 — Quais são os dois números do aviso ao DP
-
-- **Aval:** “aviso ao DP com os dois numeros”. `x_avais.txt:1`
-- **L-092:** “o exportado e o do motor de hoje”. `x_leis_vivo.md:127`
-- **Documentação do escritor:** “o exportado e o do motor de hoje”. `app/ponto/services/fechamento.py:691–692`
-- **Código executável:** o aviso genérico recebe `antes` e `depois` de `valores_do_gravado`, que consulta `FechamentoMensal`. `app/ponto/services/fechamento.py:613–624,1159–1172,1521–1522` · `app/ponto/portas/regen_exportada.py:77–90`
-
-A pauta imprime o gravado anterior como `pago` e o posterior como `devido`. O TXT vigente possui comparação própria com o gravado. A equivalência entre o gravado anterior e o TXT exportado não está demonstrada. `app/chamados/services/passivo_validado.py:189–215` · `app/folha/export.py:736–753` · [nao verificado]
-
-### D5 — Situação da obra para a c27
-
-- **Aval:** “Segue a c27”. `x_avais.txt:1`
-- **BACKLOG vivo:** “censo_c27 -> construtor c27”. `x_backlog_linha.txt:1`
-- **Mesma linha:** “SEM VEZ AGORA” e “REGISTRADA, sem vez”. `x_backlog_linha.txt:1`
-- **Ordem da cópia:** inclui FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO entre as primeiras vagas até o pouso. `app/docs/BACKLOG.md:1996`
-
-A linha viva reúne indicação de continuidade e estado de obra sem vez. A contradição é documental e diz respeito à execução da c27. `x_avais.txt:1` · `x_backlog_linha.txt:1`
-
-## 2. CONFERE — item por item
-
-| Item do aval | Veredito | Conferência |
-|---|---|---|
-| Existência da L-113 | CONFERE | “O SISTEMA CALCULA O QUE TEM”. Revoga a recusa geral de recálculo e altera expressamente L-092 e L-052. `x_leis_vivo.md:157` |
-| Referência literal `:158` | CONFERE | “A L-113 VENCE FORA DA GUARDA”. A mesma disposição está na linha 156 da cópia. `x_leis_vivo.md:158` · `app/docs/LEIS.md:156` |
-| Guarda somente da 09 | CONFERE | A única entrada ativa é `(9, 2026)`. `app/ponto/services/fechamento.py:39–53` |
-| Exclusão da 10 | CONFERE | A retirada está documentada pela GUARDA-10-B. `x_leis_vivo.md:158` · `app/docs/PROMPTS.md:2967` · `app/ponto/services/fechamento.py:46–52` |
-| 10 mesmo com TXT vigente | CONFERE | O teste escrito cria exportação da 10 e exige regravação com zero barrados. `app/ponto/tests/test_guarda_10_b.py:152–161` |
-| 09 exportada intocada | CONFERE | O escritor pula empresas guardadas. O teste exige mensal preservado, nenhum `DiaPago` criado e uma ocorrência de bloqueio. `app/ponto/services/fechamento.py:747–749,828–831` · `app/ponto/tests/test_bob_b2_abono_feriado_guarda.py:192–198` |
-| Juiz único de exportação | CONFERE | `competencia_entregue` verifica TXT vigente por empresa e competência, excluindo o revogado sem substituta. `app/docs/CORTES.md:426` · `app/folha/export.py:661–672,686–699` · `app/ponto/services/fechamento.py:1843–1845` |
-| Caminho genérico | CONFERE | A proteção exige simultaneamente linha na guarda e empresa exportada. `app/ponto/services/fechamento.py:1866–1878` |
-| TXT novo substitui e anterior fica guardado | CONFERE | Cada geração cria registro próprio com conteúdo e hash. A vigência considera o registro mais recente e a invalidação preserva conteúdo e hash. `x_leis_vivo.md:158` · `app/folha/models.py:134–149,158–162,174–188` |
-| Aviso ao DP quando houver mudança | CONFERE | O escritor compara os campos e publica quando encontra diferença. A identificação dos dois valores está na D4. `app/ponto/services/fechamento.py:613–624,1521–1526` · `app/ponto/tests/test_razao_sobra_fechamento.py:126–154` |
-| Célula soberana | CONFERE | O aval trata de recálculo mensal. A regeneração deliberada mantém porta própria e proteção distinta. `x_avais.txt:1` · `x_leis_vivo.md:71` · `app/ponto/portas/celula.py:240–247,500–503` |
-| Escritor único | CONFERE | O contrato aponta `FechamentoMensal` para `ponto/services/fechamento.py`. O evento chama o escritor canônico, que também lavra o diário. `x_leis_vivo.md:65,115` · `app/core/portas.py:496–504` · `app/ponto/services/fechamento.py:1416–1426,2190–2195` |
-| SUBSTITUIÇÃO do 2340 | CONFERE | O 0010 declara substituição integral. O BACKLOG vivo registra a correção para guarda exclusiva da 09. `x_avais.txt:1` · `x_backlog_linha.txt:1` |
-| Compatibilidade com BLOCO-CONFERIDO-1012-2110 | CONFERE | O resumo registrado libera recálculo fora da guarda e mantém a guardada intocada. `x_backlog_linha.txt:1` |
-| “PAREI so em lei ou !” | CONFERE | A PARADA disciplina o `!` e a pergunta de lei, preservando a continuidade das demais obras. `CLAUDE.md:168–184` · `x_leis_vivo.md:140` |
-
-## 3. Limites da conferência
-
-- Texto integral do 2340, INTERVALO-E-FOLHA-1012-2048 e BLOCO-CONFERIDO-1012-2110 [nao verificado]. Os respectivos registros constam em `x_avais.txt:1` e `x_backlog_linha.txt:1`.
-- Corte específico adicional em `x_cortes_obra.txt` e brief da c27 [nao verificado].
-- Existência atual de TXT vigente da 10 em produção, execução dos testes, DIFF publicado e entrega efetiva de aviso ao DP [nao verificado]. [nao verificado]
-- Confirmação independente do hash por Git [nao verificado].
-
-**Contagem final — 1 aval integral conferido, 5 DIVERGENCIAS. A guarda 09 versus 09+10 está conforme a L-113 viva.** `x_avais.txt:1` · `x_leis_vivo.md:158` · `app/ponto/services/fechamento.py:39–53`
-
-## 12/12 03:21 · sessao db43c7c764d1 · HOOK-STOP-9G-1012-1335 · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: levar a pergunta de teto ou dispensa nomeada ao topo do RELATO | onde: bin/suite_impacto_host.sh:13
-
-## 1. O que a lei viva resolve
-
-**A lei responde o veredito atual.** O executor dá 300 s a cada selo e devolve `1` no primeiro retorno não zero. A regra de pouso exige suíte verde. Nas fontes consultadas, o valor de 300 s aparece no executor, e nenhuma das candidatas abaixo decide qual teto usar ou autoriza uma exceção para estes dois selos. `bin/suite_impacto_host.sh:7–16` · `CLAUDE.md:153–161` · `app/docs/LEIS.md:101,131` · `app/docs/CORTES.md:638`
-
-| Candidata | Resposta |
-|---|---|
-| **PRINCÍPIO 7b, SIMPLIFICA-V3 e L-105** | **Responde** que o vermelho bloqueia o pouso, inclusive em mão dupla. **Não responde porque** deixa em aberto a duração dos selos e o tratamento de um timeout de base. `CLAUDE.md:153–161` · `app/docs/CORTES.md:628,638` · `app/docs/LEIS.md:131` |
-| **L-074, veredito pelo rc** | **Responde** como julgar o resultado do processo. **Não responde porque** a regra do rc não fixa o orçamento do processo nem autoriza aceitar uma execução interrompida. `app/docs/LEIS.md:101` · `.claude/skills/suite-e-pistas/SKILL.md:38–42` |
-| **TRAVA-MENOS-FILA-COM-SELO, SUITE-POR-IMPACTO e pasta de host** | **Não responde porque** definem o recorte da volta, preservam a inteira final e vedam pular selos de host. A regra da régua manda rodar a pasta inteira, sem fixar duração por arquivo. `.claude/skills/suite-e-pistas/SKILL.md:20–23,46–48` · `app/docs/BACKLOG.md:1188,3253,3271` · `bin/regua.sh:134–145` |
-| **CUSTO-DE-COORDENACAO-TURNOS-1012-0235 (3)** | **Não responde porque** o item, ainda aberto, seleciona **quais selos** entram na volta pelo diff. O aval mantém a pasta inteira no pouso e não define quanto tempo dar a um selo selecionado. `app/docs/BACKLOG.md:2893–2894` · `app/docs/PROMPTS.md:3640` |
-| **Rota pista3/pista 2 e CONSTRUTOR-FORA-DA-VPS** | **Não responde porque** a rota e a certificação cobrem o job da suíte por `LABELS`. A bateria de host roda antes dessa rota. Tirar testes pesados da VPS é objeto de obra aberta, sem regra de teto ou de certificação separada para estes selos. `.claude/skills/suite-e-pistas/SKILL.md:15–19,45–48` · `bin/volta_intermediaria.sh:45–50` · `app/docs/BACKLOG.md:2895` |
-| **`p95 + margem`, espera única de 5 min e `--espera`** | **Não responde porque** são três orçamentos com objetos definidos. O primeiro é por papel do Codex, o segundo é pela espera da sessão, e `--espera` controla a vez na trava ou na pista. O teto do selo é o literal do executor. `app/docs/BACKLOG.md:3271,3275` · `bin/codex_pergunta.sh:147–155` · `CLAUDE.md:248–253` · `bin/suite.sh:185–188,383` · `bin/suite_impacto_host.sh:13` |
-| **Mutantes proporcionais, L-070 e L-009** | **Não responde porque** a proporcionalidade trata da prova exigida da obra e a L-070 exige caso que morde. Nenhuma autoriza amostrar os mutantes de um selo existente. Os dois scripts dão `3` no modo `SO_CASOS`, e o de vagas ainda confere executados contra declarados. Pular teste exige `!`. `app/docs/CORTES.md:637–638` · `app/docs/LEIS.md:67,97` · `CLAUDE.md:176–179` · `bin/tests/test_codex_n_vagas.sh:1138–1144,1269–1275` · `bin/tests/test_censo_antes_da_vaga.sh:1624–1629` |
-| **VERMELHO-DE-BASE-0612-2210 e CCM-SELOS-DA-BASE-2711** | **Não responde porque** o primeiro aval nomeia `Fatia2RegistroTest` e `test_alarme_vigia_a_sessao.sh`, com prova na base e expiração por item. O segundo vale para a CCM e registra justamente que o `124` de `test_codex_n_vagas` era timeout do lote. São precedentes de escopo literal, sem dispensa para a dupla desta obra. `app/docs/BACKLOG.md:2328,2864` · `app/docs/PROMPTS.md:3613,3659` · `app/docs/LEIS.md:62` |
-| **ZUMBIDO e PASTA-HOST-9-RED** | **Não responde porque** o primeiro permite seguir a esteira de fabricação com quarentena da árvore, e o segundo registra nove vermelhos de base em fila. Nenhum autoriza dar verde ao portão desta volta. `app/docs/CORTES.md:359` · `app/docs/BACKLOG.md:2132` · `CLAUDE.md:158–159` |
-
-## 2. Mudar o teto muda a volta intermediária?
-
-**Sim, muda o comportamento da volta.** A edição seria em `bin/suite_impacto_host.sh`, mas mudaria o tempo que a volta concede ao selo antes de devolver vermelho. Pela proibição informada, a leitura conservadora é pedir que o corte diga expressamente se permite alterar essa dependência. O literal de `VOLTA-DO-MEIO-1212-0032` veio do pedido e ficou **[nao verificado]** nas fontes consultadas. `bin/suite_impacto_host.sh:13–16` · `app/docs/LEIS.md:62` · `CLAUDE.md:194–198`
-
-- **Volta do meio, sem `--motivo`.** `volta_intermediaria.sh` chama `suite.sh --volta`, que chama `vizinhos_da_volta.py`. Este passa `host=True` para `suite_impacto.executar`, que chama `suite_impacto_host.sh`. A falha retorna à volta como vermelho. `bin/volta_intermediaria.sh:39–43,59–60` · `bin/suite.sh:270–277` · `bin/vizinhos_da_volta.py:27–33` · `bin/suite_impacto.py:275–279`
-- **Inteira pelo wrapper, com `--motivo`.** A chamada ao mesmo executor é direta. Só com host verde o wrapper chama `suite.sh` para pre-opus ou pouso. Há também chamada direta dentro de `suite.sh` quando ele recebe `--volta` junto de um motivo final válido. `bin/volta_intermediaria.sh:38–51,59–60` · `bin/suite.sh:255–270`
-
-## 3. Linha para o topo do RELATO
-
-`lei: HOOK-STOP-9G-1012-1335 | teto de 300 s por selo (bin/suite_impacto_host.sh:13). Na base informada, test_codex_n_vagas saiu 124 aos 2.400 s e test_censo_antes_da_vaga projeta 3.400–3.500 s [nao verificado, medidas fornecidas]. (A) Autorizar teto finito, medido e maior só para os dois selos no executor atual, com todos os casos e mutantes. Custo de medir até o fim e pagar o tempo em cada volta que os roda. A conta já fica na ordem de 97 min só para os dois em série, com a duração final ainda aberta [nao verificado] (bin/suite_impacto_host.sh:7–18). (B) Dar ! temporário só para o timeout desses dois nomes, provado na base do dia, com dono e expiração. Exigir os demais selos verdes e a prova integral dos dois no SHA do pouso. Custo de conferência e registro por SHA. A espera sai do caminho da volta intermediária e continua devida antes do pouso. O portão atual para no primeiro timeout, então o corte precisa autorizar expressamente a prova separada (CLAUDE.md:176–178; app/docs/BACKLOG.md:2864; app/docs/PROMPTS.md:3613; bin/suite_impacto_host.sh:13–16).`
-
-O conteúdo de `r.md` fica nesta resposta, conforme a instrução de somente leitura. [nao verificado]
-
-## 12/12 03:21 · sessao 9c82ac2234b4 · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: achado 1 | proximo: parecer sobre a referencia L-113 | onde: app/docs/LEIS.md:155
-
-Não criei nem editei `r.md`, conforme a regra de somente leitura. O resultado da conferência está abaixo. O arquivo `x_avais.txt` não está disponível na cópia para conferir números de linha; a identificação do aval vem do dado fornecido. [nao verificado]
-
-### Aval Ronald: FOLHA-EXPORTADA-1012-0010
-
-1. **DIVERGENCIA — referência de linha.** O aval atribui a regra à L-113 em `LEIS.md:158` [nao verificado]. Na cópia, a L-113 está em `app/docs/LEIS.md:155`; a linha 158 contém a L-112. [app/docs/LEIS.md:155, 158]
-
-2. **CONFERE — guarda só para 09.** O aval afirma que a competência 09 fica em `GUARDA_COMPETENCIA` e que 10 recalcula pelo caminho genérico. [nao verificado] A cópia lista apenas `(9, 2026)`; a anotação da linha 10 diz que ela saiu da guarda e que a premissa de exportação era falsa. [app/ponto/services/fechamento.py:39–52] O bloqueio do escritor é condicionado à competência estar na guarda e às empresas terem exportado. [app/ponto/services/fechamento.py:747–749]
-
-3. **CONFERE — TXT anterior, DIFF e aviso ao DP.** O aval diz que o TXT novo substitui o anterior, que fica guardado, e exige DIFF antes de ato de frota e aviso ao DP com os dois números. [nao verificado] A L-113 preserva a versão anterior e exige DIFF publicado antes de ato de frota. [app/docs/LEIS.md:155] A regra vigente L-113 x DINHEIRO 2 acrescenta o aviso ao DP com os dois números. [app/docs/LEIS.md:156] O código registra que a versão anterior do TXT fica guardada; o teste do escritor verifica aviso ao DP com pago e devido quando há mudança e ausência de aviso quando não há mudança ou a competência está guardada. [app/ponto/services/fechamento.py:732–739] [app/ponto/tests/test_razao_sobra_fechamento.py:126–154] [nao verificado]
-
-4. **Sem divergência adicional identificada** quanto a outro aval vigente, à célula soberana, juiz único, escritor único, `GUARDA_COMPETENCIA` ou dinheiro. O aval anterior 2340 é marcado como substituído no próprio aval 0010 e o backlog registra 0010 como vigente. [nao verificado] [app/docs/BACKLOG.md:2589] Não encontrei, no texto fornecido e nos trechos conferidos, uma ambiguidade que obrigue o construtor a escolher sozinho. [nao verificado]
-
-_12476 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12479 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
