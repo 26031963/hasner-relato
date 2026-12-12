@@ -3574,6 +3574,10 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 14:06 colhido DIETA-CODEX-1212-0055 pouso_p1/r.rc (14:06 rc=0): NO AR, merge d3b518723, deploy ok 14:06:29. Falta o primeiro efeito real (proxima chamada do Codex pelo wrapper novo). CRON-15 em seguida pela cadeia.
 - 14:07 colhido CRON-15-PRAZO-1412 cadeia_dieta_cron/r.rc (14:07 rc=0): NO AR, merge f6b306adc, deploy ok 14:07:04 (prazo era hoje 23:59). A marca dos 15 selos vale ate 14/12 23:59 e so sai com o pouso da CRON-NAO-CABE, parado na pergunta do CRON-POUSA.
 - 14:07 colhido CRON-15-PRAZO-1412 pouso_p2/r.rc (14:07 rc=0): mesmo ato.
+- 14:07 PUXADA SAIDA-NOTURNA-NO-DIA-CERTO (volta_c28) e DIA-DA-BATIDA-JUIZ-UNICO (volta_a20): destravadas pelo pouso da SELO-SO, mesma arvore, agora pela porta da main.
+- 14:09 PRIMEIRO EFEITO SELO-SO-QUANDO-MUDA: volta_c28 e volta_a20 sairam com `HOST dispensa` pela porta da main (volta.porque das duas, 14:08).
+- 14:09 colhido LIMPEZA-3-DISCO-1212-1318 seco_c1/r.rc (14:08 rc=0): a c1 libera 0 de 747 copias e 0 sessoes; so 3,06 GiB de cache do Docker. Causas: pasta ilegivel em logs/sombra derruba a prova de todas, e processo de outro usuario nunca e legivel. Nada aplicado. DESPACHO laco_c1 -> Codex leitura: corrigir, reduzir ou redesenhar.
+- 14:13 colhido RETRATO-CAI-NO-LINK volta_c2b/r.rc (14:13 rc=0): VOLTA_VERDE, 19946 testes. O verif_c2b encadeado abre agora.
 
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
