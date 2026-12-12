@@ -1,7 +1,165 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 02:25** · publicado em **12/12/2026 02:24** (UTC-3)
+> Ultima resposta processada: **12/12/2026 02:31** · publicado em **12/12/2026 02:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 02:31 · sessao cda22066fc13 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: DIVERGE itens_divergentes=1
+
+1. **Confere — NO AR com a tela, segundo os anexos.** O PROXIMO, indicado como dono do estado, registra o deploy `57796e460`, e o aval relata o smoke em produção. A cópia contém a rota `/chamados/colaborador/<id>/disputas/`, o formulário com seleção de perguntas e motivo obrigatório, e o POST que chama `DisputaSupervisao.admin_encerra`. A anotação do backlog de que nenhuma tela oferece a ação ficou desatualizada. `x_proximo.md:1-3`, `x_aval.txt:1`, `x_backlog.txt:1`, `app/config/urls.py:28`, `app/chamados/urls.py:23-24`, `app/templates/chamados/disputa_admin.html:16-35`, `app/chamados/views_disputa_admin.py:74-77`
+2. **Confere — mesmo caso.** O aval e o roteiro identificam o colaborador `1058`, a disputa `8649` e as perguntas `#66135` e `#66136`. O roteiro manda marcar somente a `#66135`. `x_aval.txt:1`, `x_smoke_fernando.md:8-11`
+3. **Confere — resultado compatível com o código.** O aval relata `#66135` resolvida, `#66136` pendente e disputa aberta. O método exige motivo, atua sobre as perguntas vivas selecionadas e reavalia a disputa depois do carimbo. Se a irmã segue viva, a disputa fica aberta. A view exibe o aviso de disputa aberta e acrescenta `Perguntas encerradas: #66135.` para esse resultado. `x_aval.txt:1`, `app/chamados/models.py:2077-2086`, `app/chamados/models.py:2221`, `app/chamados/models.py:2288-2323`, `app/chamados/models.py:2343-2353`, `app/chamados/views_disputa_admin.py:28-34`, `app/chamados/views_disputa_admin.py:81-108`. O texto efetivamente exibido em produção e a contraprova das 25 perguntas constam apenas do relato do aval. [nao verificado]
+4. **Diverge — o PAREI não é literal.** A linha da obra no topo do RELATO tem ` -- ` antes de `repassar` e continua com `o caso do smoke` e uma referência entre parênteses. `x_parei_relato.txt:1`, `app/docs/RELATO.md:26`
+
+A cópia foi inspecionada no diretório indicado. A identidade do hash por metadados Git e a disponibilidade atual da rota em produção ficaram [nao verificado].
+
+## 12/12 02:30 · sessao a4496e645463 · CANARIO-MODELO · leitura · origem=Code
+
+**Aval RECIBO-DE-PARTIDA-V2-1012-1810 — conferência somente leitura**
+
+### 1. DIVERGE na referência, CONFERE na premissa
+
+Em `main`, o verificador não possui `Write` e está expressamente proibido de escrever. As linhas corretas são **4 e 7**, não 8 e 11. Estas últimas tratam da leitura das leis e da identificação de outros leitores. (`x_medido.md:27–35`)
+
+O ramo da obra efetivamente concede `Write` e estabelece a exceção para o laudo próprio. (`.claude/agents/verificador.md:4,7–8`)
+
+### 2. CONFERE — aprovação e digest
+
+O APROVADO contém literalmente (`x_aprovado_a6efb7f2.md:1–2`):
+
+```text
+APROVA-DIFF AVAL-CONFERIDO-NO-CENSO-0712-1345 guardado=ff8cc8dbfbb9b0d84384f6e275dc7c9929397d97cdf1eed0fdde18bdac868e08
+```
+
+O digest medido pela função real é idêntico. Também reproduzi o resultado independentemente em memória, reconstruindo os registros pelos blobs da cópia e pelo patch fornecido. (`x_medido.md:18–23`, `bin/disjuntor.py:2451–2452,2462–2474`, `x_diff_staged.patch:1–445` e bloco seguinte)
+
+### 3. DIVERGE — incompatibilidade entre as duas proibições
+
+| Arquivo | `main...6face2de7` | Merge staged |
+|---|---|---|
+| `.claude/agents/verificador.md` | Sim | Sim |
+| `.claude/skills/codex-e-agentes/SKILL.md` | Sim | Sim |
+| `bin/disjuntor.py` | Sim | Sim |
+| `bin/tests/test_disjuntor.sh` | **Não** | **Sim** |
+| `bin/tests/test_verificador_grava_so_laudo.sh` | Sim | Sim |
+| `bin/tests/test_wrapper2_lista_fechada.sh` | Sim | Sim |
+| **Total** | **5** | **6** |
+
+Prova dos dois conjuntos em `x_medido.md:2–16`.
+
+O sexto arquivo tem blob `239eed96e` em HEAD, no ramo e na merge-base, mas `98974fd9b` no staged. A alteração introduz o `cd` e o caso `cwd_neutro`. (`x_medido.md:17`, `x_diff_staged.patch:196–227`, `bin/tests/test_disjuntor.sh:37–38,1839`)
+
+**O digest aprovado cobre o sexto arquivo.** A função exclui somente `app/docs/` e calcula o SHA-256 sobre todos os registros cobertos. O próprio resultado medido lista `bin/tests/test_disjuntor.sh`. (`bin/disjuntor.py:2451–2452,2468–2474`, `x_medido.md:18–23`)
+
+Recalculei em memória os dois cenários:
+
+| Cenário | SHA-256 |
+|---|---|
+| Seis arquivos, staged aprovado | `ff8cc8dbfbb9b0d84384f6e275dc7c9929397d97cdf1eed0fdde18bdac868e08` |
+| Cinco arquivos, retirando somente o delta de cwd | `b0519031a084635952d644537e95a277e5e16c9f8c221e3147863dd2814686f3` |
+
+Prova do cálculo em `bin/disjuntor.py:2462–2474`, com os conjuntos de `x_medido.md:2–23`. O segundo resultado coincide inclusive com o prefixo do laudo anterior mencionado em `x_aprovado_a6efb7f2.md:15`.
+
+**As duas proibições não podem ser cumpridas simultaneamente.** Manter o digest aprovado exige incorporar o sexto arquivo. Retirá-lo altera o digest e invalida o recibo aprovado. (`x_aval.md:1`, `bin/disjuntor.py:2547–2558`)
+
+### 4. CONFERE — nenhuma outra contradição demonstrada
+
+A exceção de partida é coerente com a declaração do opus de que não gravou o recibo e com a necessidade de formalizar a exceção. (`x_aprovado_a6efb7f2.md:15`, `x_aval.md:1`)
+
+O novo leitor realmente exige `laudo_*.md`, corroborando a necessidade de refazer recibos com nomes incompatíveis. (`bin/disjuntor.py:2459,2505–2519`, `x_aprovado_a6efb7f2.md:16`)
+
+Horário exato das 17:10, autenticação independente do `agent_id` e situação efetiva dos recibos de CUSTO e VERMELHO-DE-BASE ficam [nao verificado].
+
+**Sem execução**, conforme a condição de retorno ao chat prevista em `x_aval.md:1`.
+
+VEREDITO: DIVERGE o digest aprovado cobre seis arquivos, mas o aval autoriza somente cinco, e retirar o sexto muda o digest (`x_aval.md:1`, `x_medido.md:2–23`, `bin/disjuntor.py:2468–2474`).
+
+## 12/12 02:29 · sessao 300e2bdcec95 · CANARIO-MODELO · leitura · origem=Code
+
+1. **DIVERGE** — O aval diz que o `main` proíbe escrita, mas a cópia `6face2de7` já permite Write: [x_diff_staged.patch, diff de `.claude/agents/verificador.md`] (além disso, [x_medido.md, bloco “main:.claude/agents/verificador.md”] mostra que as linhas 8 e 11 do `main` só contêm instruções de leitura; não proíbem escrita). O pedido exige prova por arquivo:linha ou linha do anexo, mas o raspado não traz numeração das linhas do patch; [não verificado].
+
+2. **DIVERGE** — O anexo contém literalmente a aprovação com `guardado=ff8cc8db…` [x_aprovado_a6efb7f2.md, linha `APROVA-DIFF AVAL-CONFERIDO-NO-CENSO-0712-1345 guardado=...`]. A medição informa o mesmo digest recalculado [x_medido.md, seção `disjuntor.py --digest-guardado`]. Porém, o código fornecido calcula o SHA-256 sobre registros `git diff-tree -r -z --no-renames` [bin/disjuntor.py:2466-2473], enquanto o anexo diz que foi calculado de `git diff --cached --raw -z --no-renames --no-abbrev` [x_aprovado_a6efb7f2.md, parágrafo do digest]. A medição afirma igualdade, mas não documenta a chamada da função real; pelo código disponível, a recomputação independente é [não verificado].
+
+3. **DIVERGE** — Os cinco caminhos da cópia `6face2de7` são `.claude/agents/verificador.md`, `.claude/skills/codex-e-agentes/SKILL.md`, `bin/disjuntor.py`, `bin/tests/test_verificador_grava_so_laudo.sh` e `bin/tests/test_wrapper2_lista_fechada.sh` [x_medido.md, seção `git diff --stat 3a19d37ec...6face2de7`]. O merge staged contém esses cinco mais `bin/tests/test_disjuntor.sh` [x_medido.md, seção `git diff --cached --stat`]. A medição afirma que `bin/tests/test_disjuntor.sh` no staged tem blob diferente do merge-base/`6face2de7` [x_medido.md, seção `blob test_disjuntor.sh`]; o digest inclui caminhos cobertos, excluindo apenas `app/docs/` [bin/disjuntor.py:2468-2473]. Portanto, o digest aprovado cobre o sexto arquivo. As proibições não podem ser cumpridas juntas: manter esse delta mexe no sexto arquivo; removê-lo altera o digest que o aval exige manter igual [x_aval.md, proibições “mexer fora dos 5 arquivos…” e “recibo com digest diferente…”].
+
+4. **DIVERGE** — O APROVADO relata que a exceção única de partida não foi gravada pelo verificador e que o hook vivo no `main` ainda não tem `laudo_nega` [x_aprovado_a6efb7f2.md, seção “Open points…”]. A exceção do aval exige o recibo gravado pelo verificador [x_aval.md, trecho “Pronto…”]; portanto, esse ponto também contradiz a execução pretendida.
+
+VEREDITO: DIVERGE o aval conflita com o delta staged no sexto arquivo, que está coberto pelo digest aprovado.
+
+## 12/12 02:28 · sessao c5f12100b3e5 · CANARIO-MODELO · leitura · origem=Code
+
+1. **DIVERGE quanto às linhas; CONFERE a premissa.** No main medido, a proibição de escrever está na linha **7**, e a lista de ferramentas sem `Write`, na linha **4**. As linhas 8 e 11 tratam de outros assuntos. Prova: anexo `x_medido.md`, seção “main:.claude/agents/verificador.md linhas 1-14”.
+
+2. **CONFERE pelo dado medido.** O APROVADO contém a linha com `guardado=ff8cc8dbfbb9b0d84384f6e275dc7c9929397d97cdf1eed0fdde18bdac868e08`, igual ao resultado registrado para `--digest-guardado`. Prova: anexo `x_aprovado_a6efb7f2.md`, linha `APROVA-DIFF`; anexo `x_medido.md`, seção `disjuntor.py --digest-guardado`. A função da cópia calcula o SHA-256 dos registros cobertos do diff, excluindo `app/docs/` ([bin/disjuntor.py](/home/ronald/codex_ws/6face2de708bf4d108a9c12162f8816c93ffde82/bin/disjuntor.py:2462)). Recálculo independente do staged: **[não verificado]**.
+
+3. **DIVERGE.** Os cinco caminhos de `main...6face2de7` são, conforme `x_medido.md`, seção `git diff --stat 3a19d37ec...6face2de7`:
+
+   - `.claude/agents/verificador.md`
+   - `.claude/skills/codex-e-agentes/SKILL.md`
+   - `bin/disjuntor.py`
+   - `bin/tests/test_verificador_grava_so_laudo.sh`
+   - `bin/tests/test_wrapper2_lista_fechada.sh`
+
+   O merge staged contém esses cinco **mais** `bin/tests/test_disjuntor.sh`, conforme `x_medido.md`, seção `merge staged ... git diff --cached --stat`. O blob desse teste é igual em HEAD, 6face e merge-base, mas diferente no staged; o patch mostra o delta de cwd neutro. Prova: `x_medido.md`, linha `blob test_disjuntor.sh`; `x_diff_staged.patch`, seção desse arquivo.
+
+   **Sim, o digest aprovado cobre o sexto arquivo:** ele aparece na lista retornada pela medição, e a função inclui no digest os registros fora de `app/docs/`. Prova: `x_medido.md`, seção `disjuntor.py --digest-guardado`; [bin/disjuntor.py:2468](/home/ronald/codex_ws/6face2de708bf4d108a9c12162f8816c93ffde82/bin/disjuntor.py:2468). Remover esse delta altera a entrada do SHA-256; o valor resultante e sua diferença efetiva de `ff8cc8db...` não foram medidos nos anexos: **[não verificado]**. Assim, para o staged medido, manter o diff aprovado implica incluir o sexto arquivo, em conflito com a proibição expressa no aval. Que uma versão sem esse delta conserve o digest aprovado é **[não verificado]**. Prova: `x_aval.md`, linha que começa por `aval Ronald:`.
+
+4. **CONFERE, com limite:** além da referência incorreta às linhas e do conflito do sexto arquivo, não identifiquei outra contradição demonstrada entre o aval e os dados fornecidos. O aval também exige transcrição literal marcada `EXCECAO-DE-PARTIDA` com o `agent_id` e posterior recibo de CUSTO; a existência e o conteúdo desses recibos são **[não verificados]**. Prova: `x_aval.md`, linha que começa por `aval Ronald:`; `x_aprovado_a6efb7f2.md`, ponto aberto “The recibo for this merge”.
+
+VEREDITO: DIVERGE — o staged aprovado inclui um sexto arquivo fora dos cinco permitidos; as referências às linhas do main também estão erradas.
+
+## 12/12 02:28 · sessao 2b4b40e53318 · CANARIO-MODELO · leitura · origem=Code
+
+1. **DIVERGE na referência. A premissa confere.** No `main`, a proibição de escrita está na linha 7, e a lista de ferramentas sem `Write` está na linha 4. As linhas 8 e 11 tratam da leitura das regras e da revisão dos leitores do código. A cópia da obra acrescenta `Write` e autoriza uma única escrita, o laudo final da própria obra. (x_aval.md:1; x_medido.md:25–38, trecho de `main`; .claude/agents/verificador.md:4–8)
+
+2. **CONFERE.** O APROVADO contém a linha literal abaixo. A execução de `--digest-guardado` registrada para a árvore staged sobre `3a19d37ec` retornou o mesmo SHA-256. A implementação na cópia confirma o método. Uma nova execução sobre o índice staged nesta conferência é [nao verificado]. (x_aprovado_a6efb7f2.md:1–4; x_medido.md:18–23; bin/disjuntor.py:2462–2474)
+
+   ```text
+   APROVA-DIFF AVAL-CONFERIDO-NO-CENSO-0712-1345 guardado=ff8cc8dbfbb9b0d84384f6e275dc7c9929397d97cdf1eed0fdde18bdac868e08
+   ```
+
+3. **DIVERGE.** Os caminhos medidos para `main...6face2de7` e para o merge staged são estes. (x_medido.md:2–17)
+
+   | Caminho | `main...6face2de7` (x_medido.md:3–8) | Merge staged (x_medido.md:10–16) |
+   |---|---|---|
+   | `.claude/agents/verificador.md` | Sim | Sim |
+   | `.claude/skills/codex-e-agentes/SKILL.md` | Sim | Sim |
+   | `bin/disjuntor.py` | Sim | Sim |
+   | `bin/tests/test_disjuntor.sh` | — | Sim |
+   | `bin/tests/test_verificador_grava_so_laudo.sh` | Sim | Sim |
+   | `bin/tests/test_wrapper2_lista_fechada.sh` | Sim | Sim |
+
+   **O digest aprovado cobre o sexto arquivo.** O blob de `bin/tests/test_disjuntor.sh` é `239eed96e` no `main`, em `6face2de7` e na base comum. No staged é `98974fd9b`, com o `cd` para o diretório temporário e o caso `cwd_neutro`. A função inclui esse registro bruto no SHA-256. (x_medido.md:17–23; x_diff_staged.patch, hunks `+35` e `+1841` de `bin/tests/test_disjuntor.sh`; bin/disjuntor.py:2451–2452,2466–2474)
+
+   **As duas proibições são incompatíveis para este pouso.** Pousar o staged aprovado inclui a alteração do sexto arquivo, que já está no índice. Retirar o delta elimina o registro do hash, e a porta exige um recibo para o digest da árvore que vai ser gravada. O valor do digest sem o delta é [nao verificado]. (x_aval.md:1; x_medido.md:9–23; bin/disjuntor.py:2466–2474,2533,2547–2558; bin/commit_msg.sh:36–41)
+
+4. **CONFERE no material fornecido, sem outra contradição demonstrada.** O opus registra que não gravou o recibo e que o laudo antigo traz `b0519031...`. O V2 autoriza a transcrição do APROVADO com `EXCECAO-DE-PARTIDA` e o `agent_id`, então a ausência de escrita pelo opus é compatível com a partida prevista. A existência atual do recibo transcrito e a execução da fila são [nao verificado]. (x_aprovado_a6efb7f2.md:15; x_aval.md:1)
+
+VEREDITO: DIVERGE o digest aprovado inclui `bin/tests/test_disjuntor.sh`, sexto arquivo fora do limite do aval (x_aval.md:1; x_medido.md:2–23).
+
+## 12/12 02:27 · sessao 90be5a8f3b91 · CANARIO-MODELO · leitura · origem=Code
+
+1. **DIVERGE na referência.** A premissa confere. No `main` `3a19d37ec`, a linha 4 lista as ferramentas sem `Write` e a linha 7 proíbe toda escrita. As linhas 8 e 11 tratam da revisão. (`x_aval.md:1`, `x_medido.md:28`, `x_medido.md:31–35`.)
+
+2. **CONFERE.** O `APROVADO` contém a linha `APROVA-DIFF AVAL-CONFERIDO-NO-CENSO-0712-1345 guardado=ff8cc8dbfbb9b0d84384f6e275dc7c9929397d97cdf1eed0fdde18bdac868e08`. É o mesmo SHA-256 registrado na medição e obtido ao rodar `digest_guardado` da cópia sobre os registros Git reconstruídos em memória a partir do patch. (`x_aprovado_a6efb7f2.md:1–4`, `x_medido.md:18–19`, `bin/disjuntor.py:2462–2474`.)
+
+3. **DIVERGE.** Estes são os paths dos dois diffs. (`x_medido.md:2–17`.)
+
+   | Path | `main...6face2de7` | Merge staged |
+   |---|---|---|
+   | `.claude/agents/verificador.md` | Sim | Sim |
+   | `.claude/skills/codex-e-agentes/SKILL.md` | Sim | Sim |
+   | `bin/disjuntor.py` | Sim | Sim |
+   | `bin/tests/test_verificador_grava_so_laudo.sh` | Sim | Sim |
+   | `bin/tests/test_wrapper2_lista_fechada.sh` | Sim | Sim |
+   | `bin/tests/test_disjuntor.sh` | — | Sim |
+
+   O digest aprovado **inclui** o delta de `cwd` neutro em `bin/tests/test_disjuntor.sh`. O blob é `239eed96e` no `main`, no commit da obra e na base comum, e `98974fd9b` no staged. Retirando apenas esse delta em memória, a mesma função retorna `b0519031a084635952d644537e95a277e5e16c9f8c221e3147863dd2814686f3`. As duas proibições são incompatíveis para esse merge. Manter o digest aprovado inclui o sexto arquivo. Respeitar o limite de cinco exige outro digest. (`x_medido.md:17–23`, `bin/disjuntor.py:2466–2474`, `x_aval.md:1`.)
+
+4. **CONFERE.** Nenhuma outra contradição demonstrada. O opus relata que deixou o `APROVADO` sem gravar o recibo. A V2 autoriza expressamente a transcrição marcada `EXCECAO-DE-PARTIDA` para esta obra e exige que o verificador grave o primeiro recibo de CUSTO. A existência de um recibo com essa marcação e o estado dos recibos de CUSTO e VERMELHO-DE-BASE ficam [nao verificado]. (`x_aprovado_a6efb7f2.md:15`, `x_aval.md:1`.)
+
+VEREDITO: DIVERGE o digest aprovado inclui um sexto arquivo fora do escopo, e retirar seu delta muda o digest (`x_aval.md:1`, `x_medido.md:9–23`, `bin/disjuntor.py:2466–2474`).
 
 ## 12/12 02:25 · sessao 963f33b6eb29 · HOOK-STOP-9G-1012-1335 · leitura · origem=Code
 
@@ -589,121 +747,4 @@ As correções das voltas anteriores estão coerentes: o passo 0 mede o efeito p
 
 Conferência apenas por leitura; sondas, testes, deploy e gravação de `r.md` **[nao verificado]**. [nao verificado]
 
-## 12/12 02:08 · sessao 979d2f3e54a8 · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: verde | proximo: registrar o recibo da conferencia e iniciar B2 e 6 | onde: x_proximo_vivo.md:5 [nao verificado]
-
-As correções das voltas 2 a 5 conferem. A ordem vigente cobre o trabalho restante e registra tanto o que falta no item 2 quanto a ativação pendente do item 1. Não encontrei divergência remanescente entre o aval, o contrato e a ordem vigente. `x_aval_0730.txt:1`, `x_proximo_vivo.md:5–13,16–17`, `x_vivo_recorte.md:3`, `x_contrato_2224_r.md:12,20,36,94`
-
-### O que a cópia já realiza
-
-| Item | Conferência |
-|---|---|
-| **1 — marco** | O código exige o merge na cadeia de primeiro pai com `OBRA:` e a marca do contrato, lê o `PROMPTS.md` desse merge e desconta as ocorrências da fotografia. O selo cobre o merge marcado, a publicação posterior e o merge sem marca. A ativação depende do passo 6, que deve incluir a marca e conferir a fotografia dos avais já publicados. `bin/disjuntor.py:3336–3365,3641–3651`, `bin/tests/test_censo_antes_da_vaga.sh:677–694`, `x_proximo_vivo.md:8,11`, `x_contrato_2224_r.md:12,94` |
-| **2 — vínculo** | **Parcial.** A candidatura universal foi removida. A tabela sem ID gera diagnóstico e o vínculo por ID inteiro preserva a passagem da outra obra. O campo partido ainda pode virar candidato da obra vinculada e causar negativa. O passo 3 põe esse residual no item 4 e aponta corretamente para os casos `:541–546`; os controles `:696–706` já estão de acordo com o contrato. `bin/disjuntor.py:3425–3434,3588–3595,3648–3670`, `bin/tests/test_censo_antes_da_vaga.sh:541–546,696–706`, `x_proximo_vivo.md:8,17`, `x_contrato_2224_r.md:20,36` |
-| **5 — dispensa** | Realizado. A dispensa literal vale antes ou depois do cabeçalho, fora de cerca, com ID idêntico e motivo. O reconhecimento compartilhado de cercas entre os demais leitores segue no item 3. `bin/disjuntor.py:3307–3308,3368–3392`, `bin/tests/test_censo_antes_da_vaga.sh:721–730`, `x_contrato_2224_r.md:28,44–48` |
-| **B1 — falha de fonte** | Realizado. Ilegibilidade prevista de `PROMPTS.md` ou Git gera diagnóstico e deixa a obra seguir pelo censo de brief. Falha ao gravar o diagnóstico ou erro inesperado do juiz sobe como falha operacional. Agent e CLI têm controles para esses caminhos. `bin/disjuntor.py:3347–3357,3620–3640,3730–3757,4279–4286,4693–4698`, `bin/tests/test_censo_antes_da_vaga.sh:732–777,969–1008`, `x_contrato_2224_r.md:76–80` |
-
-### Fatia restante e ordem de execução
-
-- **B2 e 6.** A primeira linha já é lida, mas a busca no corpo ainda pode derrubar um resumo verde. A prova da chamada, a troca atômica e a checagem do hash já existem e devem ser preservadas. `x_contrato_2224_r.md:52–56,84–88`, `bin/disjuntor.py:3403–3415,3561–3578`, `bin/tests/test_censo_antes_da_vaga.sh:383–404`
-- **7 e 8.** A orientação de `_censo_nega` ainda pede conferir contra o vivo sem instruir a sessão a entregar os recortes. Os dois itens cabem na interface atual. A sessão prepara o recorte de `logs/` e de `app/docs` com o literal vigente, origem, linhas, hora e HEAD, põe o ID inteiro nos primeiros 240 caracteres da pergunta e usa `--anexo`. O wrapper já recebe os arquivos, raspa e incorpora o texto. A sessão precisa conferir a entrega, inclusive diante do corte de 300.000 bytes. A admissão continua lendo o BACKLOG vivo pela entrada atual. `x_contrato_2224_r.md:60–64,68–72`, `bin/disjuntor.py:3158–3169,3458–3463,3735–3743`, `bin/codex_pergunta.sh:115,163–166,842–858,872–884,903–910`
-- **3 e 4.** Cabeçalhos cercados ainda entram na seleção e podem provar vínculo no escritor. O juiz já calcula o maior carimbo sem consultar o relógio atual, mas ainda percorre os empatados no topo e os candidatos sem carimbo legível. O escritor também ainda exige a forma carimbada. Faltam a leitura comum de cercas, a resolução para um único aval por obra e o tratamento distinto de ID íntegro sem carimbo e ID partido. `x_contrato_2224_r.md:28–32,36–40`, `bin/disjuntor.py:3326–3333,3419–3422,3487–3489,3544–3545,3655–3670`, `bin/tests/test_censo_antes_da_vaga.sh:503–509,526–546`
-
-Nenhum dos seis itens sai da fatia. O `B2-4` aparece no registro histórico das 00:09 e não corresponde a um item do contrato. A ordem vigente é **B2+6 → 7+8 → 3+4**, seguida de opus final único e pouso com a marca. Os três proibidos conferem. A dívida em `#G:censo` do wrapper pertence à obra CUSTO, conforme o aval registrado. `x_proximo_vivo.md:2–12,105`, `x_contrato_2224_r.md:26–40,50–72,82–94`, `x_aval_0730.txt:1`, `app/docs/PROMPTS.md:3641`
-
-### Efeito em produção e isolamento
-
-O passo 0 registra o recibo deste aval, que fica isento pela fotografia quando incluído no pouso marcado. O passo 0 e a célula corrigida do BACKLOG medem o primeiro efeito pela **negativa, na trilha de produção, da própria obra com aval exigível publicado após o marco e sem recibo válido ou dispensa**. O recorte registra deploy às 07:03 e estado sem efeito. O corpo do merge, a fotografia do pouso futuro e a ocorrência da primeira negativa estão [nao verificado]. `x_proximo_vivo.md:5,11`, `x_vivo_recorte.md:3,18`, `x_contrato_2224_r.md:12,76,94`, `bin/disjuntor.py:3644–3671,3735–3743`
-
-Nenhum item da fatia, como decidido, institui negativa da fila inteira. A negativa por aval exige vínculo com a obra julgada. Fonte ilegível gera diagnóstico, e falha de anexo fica na sessão da conferência. O item 8 mantém a leitura atual do BACKLOG para admissão. `x_contrato_2224_r.md:20,36,60,71,76`, `bin/disjuntor.py:3620–3640,3655–3670,4689–4698`
-
-A conferência foi estática, sem sonda, execução de selo ou escrita de arquivos. O conteúdo de `r.md` foi entregue nesta resposta. A execução dos testes e a validação em produção ficam [nao verificado]. [nao verificado]
-
-## 12/12 02:06 · sessao 294b0669f4c6 · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: verde | proximo: gravar o recibo da conferência e abrir B2+6 com RED primeiro | onde: x_proximo_vivo.md:5 [nao verificado]
-
-A ordem vigente confere com o aval. As correções das voltas 2 a 5 cobrem as divergências de registro apontadas, e a fatia 2 continua sendo **B2+6 → 7+8 → 3+4**, seguida de opus final único e pouso marcado. `x_aval_0730.txt:1`, `x_proximo_vivo.md:2–12,15–16,131–133`, `x_vivo_recorte.md:3`. [nao verificado]
-
-### O que está na cópia
-
-| Item | Conferência |
-|---|---|
-| **1** | O código identifica o merge marcado na cadeia de primeiro pai, lê o `PROMPTS.md` daquele commit e compara ocorrências para distinguir publicação anterior de republicação. A ativação depende da marca no passo 6. Nesse pouso, o contrato exige conferir a fotografia completa dos avais publicados, inclusive os que estiverem só no vivo. `x_contrato_2224_r.md:12,94`, `x_proximo_vivo.md:5,8,11`, `bin/disjuntor.py:3355–3365,3641–3651`, `bin/tests/test_censo_antes_da_vaga.sh:678–694`. |
-| **2** | **Parcial.** Linha sem ID extraível gera diagnóstico, e a seleção exige vínculo com a obra pelo ID inteiro. Um campo partido que casa com o cabeçalho ainda pode virar candidato e causar negativa. O passo 3 inclui esse restante no item 4. `x_contrato_2224_r.md:20,36`, `x_proximo_vivo.md:8`, `bin/disjuntor.py:3393–3396,3425–3434,3588–3595,3648–3670`. |
-| **5** | A dispensa literal vale antes ou depois do cabeçalho, fora de cerca, com ID exato e motivo. O compartilhamento da leitura de cercas entre os consumidores pertence ao item 3. `x_contrato_2224_r.md:28,44–48`, `bin/disjuntor.py:3307–3308,3383–3392`, `bin/tests/test_censo_antes_da_vaga.sh:721–730`. |
-| **B1** | `PROMPTS.md` ou Git ilegível gera diagnóstico e libera a chamada pelo juiz do aval. Falha de gravação ou erro inesperado sobe como erro operacional, sem releitura pelo Agent. O selo tem casos escritos para CLI e Agent. `x_aval_b1_0125.txt:1`, `x_contrato_2224_r.md:76`, `bin/disjuntor.py:3620–3643,3730–3759,4279–4286,4693–4704`, `bin/tests/test_censo_antes_da_vaga.sh:732–798,958–1018`. |
-
-### O que falta na fatia 2
-
-- **3 e 4.** Cabeçalhos cercados ainda entram na seleção e na prova de vínculo do escritor. A seleção ainda pode cobrar todos os empatados e candidatos sem carimbo. O item 4 precisa selecionar um único aval por obra, distinguir ID íntegro de carimbo legível e reduzir campo partido a diagnóstico. A referência corrigida do passo 3 confere para o caso `DESENHO`: `:541–546` contém as expectativas a inverter, e `:696–706` já cobre diagnóstico, negativa de A pelo ID próprio e passagem de B. `x_contrato_2224_r.md:28–40`, `x_proximo_vivo.md:8`, `bin/disjuntor.py:3419–3422,3487–3491,3655–3670`, `bin/tests/test_censo_antes_da_vaga.sh:503–505,529–546,696–706`.
-- **6 e B2.** O corpo do laudo ainda pode derrubar um resumo verde. A prova da chamada, a troca atômica e a validação do SHA já existem. Falta dar autoridade exclusiva à primeira linha e ajustar a orientação, o selo e os mutantes. `x_contrato_2224_r.md:52–56,84–88`, `bin/disjuntor.py:3403–3416,3561–3585,3735–3743`, `bin/tests/test_censo_antes_da_vaga.sh:383–415,1807,1882–1884`.
-- **7 e 8.** A orientação atual pede conferir o vivo de forma genérica. Falta instruir a sessão a anexar `PROXIMO.md`, trechos e recibos de `logs/`, BACKLOG, RELATO, PROMPTS e o aval literal, com origem, hora e HEAD. Os dois itens cabem em `_censo_nega` e no `--anexo` existente, com o ID inteiro nos primeiros 240 caracteres da pergunta. A sessão precisa conferir a entrega após a raspagem, pois o `cat` em `:880` não tem checagem explícita de status e `:884` limita a saída a 300.000 bytes. `x_contrato_2224_r.md:60–72`, `bin/disjuntor.py:3520–3524,3735–3743`, `bin/codex_pergunta.sh:115,163–166,842–858,872–884,903–910`.
-
-Nenhum dos seis itens está completo a ponto de sair da fatia. O contrato enumera 1 a 8, B1 e B2, sem um item `B2-4`. Essa expressão consta da entrada histórica das 00:09. A ordem vigente preserva as três proibições: regra que pare a fila inteira, alteração do wrapper e lei nova. Pelas decisões do contrato, fonte ilegível gera diagnóstico, e a negativa por aval fica restrita à obra vinculada. `x_aval_0730.txt:1`, `x_contrato_2224_r.md:10–88`, `x_proximo_vivo.md:3–12,105`, `bin/disjuntor.py:3620–3670,3730–3759`.
-
-### Recibo, marco e efeito
-
-O passo 0 registra o recibo deste aval. A publicação já consta no PROMPTS vivo anexado e deve entrar na fotografia do pouso marcado. O passo 0 e a célula corrigida do BACKLOG usam o critério do contrato: a **primeira negativa em produção de uma obra com aval exigível posterior ao marco**. O recorte registra o pouso de A+B1 em `983d7c874`. O corpo integral desse merge e a ocorrência da primeira negativa em produção estão [nao verificado]. `x_proximo_vivo.md:5,11`, `x_contrato_2224_r.md:12,94`, `x_vivo_recorte.md:3,16,18`.
-
-O conteúdo de `r.md` fica nesta resposta, conforme o teto de leitura. A execução da suíte e a gravação do recibo estão [nao verificado]. `bin/codex_pergunta.sh:898–905`, `x_proximo_vivo.md:5,9`.
-
-## 12/12 02:05 · sessao 2f3406fe32d0 · - · - · origem=Ronald (tmux)
-
-A lista da fatia 2 confere. Os itens 3, 4, 6, 7, 8 e B2 seguem pendentes na cópia. O item 3 já tem leitura de cercas para dispensas, mas a seleção e a prova do escritor ainda incluem cabeçalhos cercados. O item 4 já usa carimbo ancorado no pouso, mas cobra todos os empatados e candidatos sem carimbo e aceita campo partido como candidato. Os itens 6 e B2 ainda deixam o corpo influenciar o recibo, embora prova, escrita atômica e SHA já existam. Os itens 7 e 8 têm transporte disponível no wrapper, mas a instrução do censo ainda não pede o recorte vivo. `x_contrato_2224_r.md:28,36,52,60,68,84`, `bin/disjuntor.py:3326–3333,3383–3396,3403–3416,3419–3422,3487–3491,3544–3546,3561–3585,3627–3670,3735–3743`.
-
-A sessão pode preparar o recorte e entregá-lo pelo `--anexo` existente. A prova já confere o ID inteiro na pergunta raspada. O selo de integração deve verificar a entrega da evidência após a raspagem e o limite de 300.000 bytes. `x_contrato_2224_r.md:60–64,68–72`, `bin/codex_pergunta.sh:115,163–166,842–858,872–884,903–910,1087–1088`, `bin/disjuntor.py:3520–3524`.
-
-A inversão de `:541–546` corresponde ao caso `DESENHO` da correção parcial do item 2. Os controles `:696–706` já exercitam diagnóstico, negativa de A pelo ID próprio e passagem de B. A construção completa do item 4 também abrange os casos de ID sem carimbo e de outro campo partido. `x_proximo_vivo.md:8,130`, `x_contrato_2224_r.md:20,36–40`, `bin/tests/test_censo_antes_da_vaga.sh:529–546,696–706`.
-
-Nenhuma decisão dessa fatia manda negar por indisponibilidade de fonte a fila inteira. B1 mantém diagnóstico para `PROMPTS.md` e Git, limita a negativa por aval à obra vinculada e encaminha falha inesperada como erro operacional. `x_contrato_2224_r.md:76–80`, `bin/disjuntor.py:3620–3643,3655–3670,3730–3759,4279–4286`, `bin/tests/test_censo_antes_da_vaga.sh:958–1008`.
-
-O histórico registra `B2-4` às 00:09 e a ordem vigente usa os itens do contrato, no agrupamento do aval. A célula do BACKLOG corrigida mede a primeira negativa em produção por aval exigível posterior ao marco, igual ao passo 0. A ocorrência desse efeito em produção está [nao verificado]. `x_aval_0730.txt:1`, `x_proximo_vivo.md:2–12,104,130–132`, `x_contrato_2224_r.md:12,94`, `app/docs/BACKLOG.md:2900` (vivo, `x_vivo_recorte.md:3`).
-
-## 12/12 02:05 · sessao 7e260eda2874 · - · - · origem=Ronald (tmux)
-
-O item 1 está implementado na cópia. O código identifica o merge marcado na cadeia de primeiro pai e usa o `PROMPTS.md` daquele commit para comparar ocorrências. A ativação e a conferência da fotografia ficam no pouso do passo 6. O recorte registra o pouso de A+B1, mas o corpo integral do merge e a negativa pós-marco em produção estão [nao verificado]. `bin/disjuntor.py:3294-3296,3355-3365,3641-3651`, `bin/tests/test_censo_antes_da_vaga.sh:678-694`, `x_contrato_2224_r.md:12,94`, `x_proximo_vivo.md:5,8,11`, `x_vivo_recorte.md:18`.
-
-O item 2 é parcial e o passo 3 inclui corretamente o restante no item 4. Uma linha de tabela sem ID fica fora dos candidatos, e o vínculo requer ID inteiro da obra. Um campo partido que casa com o cabeçalho ainda pode ser candidato e causar negativa. O alvo da inversão é `:541-546`. Os controles de isolamento `:696-706` já exprimem o contrato. `bin/disjuntor.py:3393-3396,3425-3433,3588-3595,3648-3669`, `bin/tests/test_censo_antes_da_vaga.sh:541-546,696-706`, `x_contrato_2224_r.md:20,36`, `x_proximo_vivo.md:8`.
-
-O item 5 aceita a dispensa literal fora de cerca, com ID exato e motivo, antes ou depois do cabeçalho. O compartilhamento da leitura de cercas pertence ao item 3. B1 já distingue indisponibilidade de PROMPTS/Git, gera diagnóstico e deixa passar pelo juiz do aval. Erro inesperado ou falha de gravação sobe, e a recuperação do Agent evita releitura. Os controles cobrem CLI e Agent. `bin/disjuntor.py:3307-3308,3383-3392,3347-3354,3620-3643,3730-3743,3756-3757,4279-4286,4693-4704`, `bin/tests/test_censo_antes_da_vaga.sh:721-730,732-798,958-1018`, `x_contrato_2224_r.md:28,44,76`.
-
-Os itens 7/8 cabem na sessão com `--anexo` e instrução de `_censo_nega`. A sessão precisa verificar a entrega após a raspagem, pois o wrapper concatena com `cat` sem testar seu status e corta o envelope em 300.000 bytes. A garantia pode ficar na sessão com validação do recorte e retorno de anexo incompleto, como prescreve o contrato. `x_contrato_2224_r.md:60,63-64,68,71-72`, `bin/disjuntor.py:3735-3743`, `bin/codex_pergunta.sh:107,115,163-166,872-884,903-910`.
-
-O critério das voltas está coerente nos registros vigentes. O passo 0 apenas produz recibo deste aval. O efeito será medido pela negativa de obra com aval posterior ao marco, tal como agora consta na célula viva. A ocorrência em produção está [nao verificado]. `x_proximo_vivo.md:5,8,11,15-16,131,133`, `x_vivo_recorte.md:3` (BACKLOG vivo `:2900`), `x_contrato_2224_r.md:12,94`.
-
-## 12/12 02:05 · sessao 9c46809fbc08 · - · - · origem=Ronald (tmux)
-
-A ordem vigente confere com o aval. B2+6, 7+8 e 3+4 são as três etapas, seguidas de opus final único e pouso marcado. As três proibições foram preservadas. `B2-4` está na entrada histórica das 00:09, na linha 105 do anexo. A linha 9 citada pelo aval pertence à versão anterior do PROXIMO. O contrato enumera 1–8, B1 e B2. `x_aval_0730.txt:1`, `x_proximo_vivo.md:2-12,105`, `x_contrato_2224_r.md:10-88`. [nao verificado]
-
-As correções das voltas 2 e 3 conferem. O passo 0 separa a gravação do recibo deste aval da primeira negativa em produção por aval posterior ao marco. O passo 3 põe o restante do item 2 no item 4 e o passo 6 reserva a marca para ativar o código do item 1. O contrato também exige conferir no pouso a fotografia completa dos avais publicados, inclusive os que estiverem só no vivo. `x_proximo_vivo.md:5,8,11,15-16`, `x_contrato_2224_r.md:12,20,36,94`, `bin/disjuntor.py:3355-3365,3644-3654`.
-
-A volta 4 confere. `:541-546` traz as expectativas antigas para os dois IDs partidos, enquanto `:696-706` já verifica diagnóstico, isolamento das obras e vínculo inteiro. Há outros controles antigos do item 4 sobre ID inteiro sem carimbo e `TRAVA SEM FORMA`. `x_proximo_vivo.md:8,131`, `x_contrato_2224_r.md:20,36,40`, `bin/tests/test_censo_antes_da_vaga.sh:529-546,696-706`.
-
-A volta 5 confere. A célula exige a primeira negativa em produção de obra com aval exigível posterior ao marco. O recorte registra o pouso de A+B1, mas a primeira negativa real permanece [nao verificado]. `x_vivo_recorte.md:3,18`, `x_proximo_vivo.md:5,127,133`, `x_contrato_2224_r.md:12,94`. [nao verificado]
-
-Os itens 7 e 8 usam a opção `--anexo` pela sessão com orientação de `_censo_nega`. A sessão pode conferir preparação, tamanho e evidência que chegou após a raspagem. O wrapper valida o caminho, lê os anexos, raspa e limita a entrega a 300.000 bytes. Em `:880`, não verifica individualmente o status de `cat`, de modo que o laudo não deve atribuir a ele uma garantia de integridade. A mensagem antiga de `#G:censo` pertence a outra obra. `x_contrato_2224_r.md:60-72`, `bin/disjuntor.py:3700-3703,3736-3743`, `bin/codex_pergunta.sh:107,115,163-166,669,872-884,903-910`, `app/docs/PROMPTS.md:3641`.
-
-## 12/12 02:03 · sessao c401b887bde7 · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: verde | proximo: gravar a linha pelo construtor Opus com commit e registrar no RELATO | onde: CLAUDE.md:184 [nao verificado]
-
-**V5 aprovada. Zero bloqueios.** A linha cobre todos os pontos das duas v4 e das duas v3 e preserva o alcance literal dos três avais. `x_linha_corrigida.txt:1` · `x_aval_lei_0120.txt:1` · `x_aval_0745.txt:1` · `x_aval_0750.txt:1`
-
-| Conferência | Resultado | Fundamento |
-|---|---|---|
-| v4 0750 — item (a) | Verde. A lei fundamenta a resposta e os laudos subsidiam os fatos. | `x_conf_v4_0750_r.md:3` · `CLAUDE.md:174–184` | [nao verificado]
-| v4 0745 — item (b) | Verde. O Code decide pela ORDEM VIVA e pelas dependências de código, com registro no RELATO. | `x_conf_v4_0745_r.md:3` · `.claude/skills/fila-e-dossie/SKILL.md:25–35` · `.claude/skills/paradas-e-avais/SKILL.md:40–42` |
-| v3 — escopo e autonomia | Verde. Preservados o escopo literal, `PAROU`, `!`, lacuna real, PARADA 5 e B3. | `x_conf_v3_0745_r.md:5–8` · `CLAUDE.md:31–32` · `CLAUDE.md:170–184` · `.claude/skills/paradas-e-avais/SKILL.md:20–46` |
-| v3 — duas devoluções | Verde. Gatilho, suspensão, três alternativas, conferência, aplicação e registro por disparo estão completos, sem instrumento novo. | `x_aval_0750.txt:1` · `x_linha_corrigida.txt:1` · `.claude/skills/codex-e-agentes/SKILL.md:59` |
-| v3 — AVAL-CONFERIDO | Verde. Reconferência, prova da chamada real, recibo pelo escritor existente e dispensa literal estão preservados. | `x_conf_v3_0750_r.md:4` · `bin/disjuntor.py:3368–3382` · `bin/disjuntor.py:3530–3536` |
-| v3 — limites e implantação | Verde. Preservados os dois vetos do 0120, a L-117 até 20/20, o disparo imediato do ORACULO, a prioridade do núcleo e o fechamento inicial. | `x_conf_v3_0750_r.md:5–6` · `x_linha_corrigida.txt:1` · `app/docs/LEIS.md:138` · `x_leis_vivo_diff.patch:5–14` |
-
-O blob da cópia de `LEIS.md` coincide com a base `217d855b3` do patch. A L-117 permanece na linha 140 do vivo. `x_leis_vivo_diff.patch:2–14` · `app/docs/LEIS.md:138`
-
-**Redação aprovada integralmente, sem alteração.** Inserção entre as linhas 184 e 185, com construção e verificação final completa pelo Opus. `x_linha_corrigida.txt:1` · `CLAUDE.md:184–185` · `CLAUDE.md:239–246`
-
-Vínculo Git independente com o hash informado, disparo efetivo do ORACULO, recibo, commit e registro de conclusão no RELATO ficam `[nao verificado]`. [nao verificado]
-
-_12425 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12431 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
