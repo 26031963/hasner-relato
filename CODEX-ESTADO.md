@@ -1,7 +1,269 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 12:01** · publicado em **12/12/2026 12:02** (UTC-3)
+> Ultima resposta processada: **12/12/2026 12:06** · publicado em **12/12/2026 12:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 12:06 · sessao 8416797086b8 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir os REDs e rodar a suite, depois opus verificador | onde: app/ponto/portas/celula.py:1341
+
+Corrigi os itens 1, 2, 3 e 4a na cópia. O recorte em memória passou com **179 testes**. Os quatro mutantes abaixo passaram em `git apply --check` e, executados em memória um por vez, falharam nas asserções indicadas. ORM, suite inteira e C8 **[nao verificado]**. O recorte ORM exige Django, e o import de `django.contrib` falhou neste ambiente. `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:306` · `app/ponto/tests/test_os6_turno_aberto_saida.py:712` · `app/chamados/tests/test_os6_relogio_memoria.py:662` · `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:544` · `app/ponto/tests/test_lastro_rele_o_chamado.py:17`
+
+### 1. A lavra comum publica a foto
+
+`emitir_evento_celula` grava `publicacao` no JSON e usa o valor para carregar as opções da frota. A reescrita de folga já passava `True`. Agora `salvar_e_emitir` também passa `True` fora da frota e da unidade. Na fila, `_vinculo_da_lavra` exige um booleano e `_publicacoes_da_foto` usa `True` para encontrar a publicação ainda sem baixa, inclusive no teto. O C20 voltou a exigir `True`, e o selo de origem esgotada passou a usar uma lavra comum. `app/ponto/portas/celula.py:1172` · `app/ponto/portas/celula.py:1318` · `app/ponto/portas/celula.py:1341` · `app/chamados/reconciliador.py:94` · `app/chamados/reconciliador.py:1820` · `app/chamados/reconciliador.py:1920` · `app/chamados/tests/test_c20_juiz3_outbox.py:301` · `app/ponto/tests/test_folha_online_defasagem.py:189`
+
+**RED.** O mutante volta a gravar `False` para a lavra comum. O selo em memória falha no argumento de emissão. `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:306`
+
+Labels de `manage.py test`:
+
+```text
+ponto.tests.test_razao_sobra_c15n_sem_banco.EventoDoMensalTest.test_lavra_isolada_agenda_pelo_id_sem_ler_a_fk
+ponto.tests.test_cadastro_futuro_c5.C5Test.test_d1_regenerar_futura_apaga_ata_e_carimbo_com_trilha
+chamados.tests.test_c20_juiz3_outbox.ConsumidorJulgaAPremissa.test_celula_rejulgada_depois_do_recompute_fecha_o_chamado_de_furo
+ponto.tests.test_folha_online_defasagem.FolhaOnlineDefasagemTest.test_RED_publicacao_esgotada_mantem_a_mesma_foto_pendente_com_diagnostico
+```
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -1338,7 +1338,7 @@ def salvar_e_emitir(cel, campos, *, lavrados=None, recalculo_no_outbox=False):
+             em_unidade = frota is None and unidade_da_lavra(cel.colaborador_id, using) is not None
+             # Um save parcial pode deixar na instância campos de uma foto anterior.
+             gravada = type(cel).objects.using(using).get(pk=cel.pk)
+-            origem = emitir_evento_celula(gravada, publicacao=True)
++            origem = emitir_evento_celula(gravada, publicacao=frota is not None or em_unidade)
+         if entrega_mensal:
+             if frota is not None:
+                 frota.dias.add(cel.data)
+```
+
+### 2. A trilha exige veto na porta do carimbo
+
+A recusa de admissão encerra o processamento daquela pergunta. Para a pergunta admitida, o veto consultado por `carimbar` alimenta o coletor, e o consumidor grava `pergunta_retida_competencia_entregue`. Ajustei o controle positivo para admitir setembro e manter a prova de retenção e de rollback quando o `INSERT` da trilha falha. `app/chamados/reconciliador.py:847` · `app/chamados/models.py:3750` · `app/chamados/services/fio.py:1825` · `app/chamados/reconciliador.py:2100` · `app/ponto/tests/test_os6_turno_aberto_saida.py:141` · `app/ponto/tests/test_os6_turno_aberto_saida.py:665`
+
+**RED.** O mutante consulta o veto depois da recusa de admissão. A pergunta 23 ganha uma trilha no cenário que exige lista vazia. `app/ponto/tests/test_os6_turno_aberto_saida.py:712`
+
+```text
+ponto.tests.test_os6_turno_aberto_saida.SaidaDepoisDaVarreduraTest
+chamados.tests.test_e4c_b2b_f0_espinha.SeloEspinhaDesligadaTest.test_censo
+```
+
+```diff
+diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -846,6 +846,11 @@ def retratar_perguntas_absolvidas_por_celula(colab, *, agora=None, estrito=False
+                                                      estrito=estrito, **corte):
+                 origens = _origens_da_celula(p.celula)
+                 if not _origens_admitidas(frescas[0].disputa.colaborador, origens):
++                    if origens is None and estrito:
++                        # Fora da unidade não há carimbo. A retenção do fato ainda precisa chegar ao coletor.
++                        from chamados.services.fio import reter_se_vetada
++
++                        reter_se_vetada(p)
+                     continue
+                 try:
+                     with transaction.atomic(), _efeito_da_lavra(p.disputa.colaborador, origens):
+```
+
+### 3. A releitura usa `eventos_pendentes`
+
+Sob a trava, a fila usa o seletor comum no mesmo alias e acrescenta `colaborador_id` e `criado_em__lte=agora`. **RED.** O mutante repõe os predicados locais. O evento da mesma célula que o seletor excluiu recebe baixa. `app/chamados/reconciliador.py:1585` · `app/chamados/reconciliador.py:1792` · `app/chamados/tests/test_os6_relogio_memoria.py:662`
+
+```text
+chamados.tests.test_os6_relogio_memoria.OutboxRelogioTest.test_RED_evento_chegado_na_primeira_consulta_entra_no_lote_com_seu_instante
+```
+
+```diff
+diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1775,7 +1780,7 @@ def _consumir_unidade_celula(colab_id, selecionados, agora, out, using, lidos):
+     from chamados.models import PerguntaDisputa
+     from chamados.services.fabrica_da_celula import perguntar_por_eventos
+     from colaboradores.models import Colaborador
+-    from escala.models import CelulaDia
++    from escala.models import CelulaDia, EventoCelula
+     from ponto.portas.celula import identidade_da_conexao, identidade_da_lavra
+     from ponto.services.ponta_pequena import decidir_eventos
+ 
+@@ -1791,7 +1796,10 @@ def _consumir_unidade_celula(colab_id, selecionados, agora, out, using, lidos):
+                 using = banco[0]
+                 if using == DEFAULT_DB_ALIAS:
+                     PerguntaDisputa.trava_na_ordem(colab_id)
+-                pendentes = eventos_pendentes(using=using).filter(colaborador_id=colab_id, criado_em__lte=agora)
++                pendentes = EventoCelula.objects.using(using).filter(
++                    colaborador_id=colab_id, criado_em__lte=agora,
++                    processado_em__isnull=True, tentativas__lt=MAX_TENTATIVAS_EVENTO,
++                )
+                 fila = pendentes.filter(celula_id__in={e.celula_id for e in selecionados})
+                 # O financeiro preserva a ordem de travas do mensal. A unidade de chamados só trava eventos prontos.
+                 prontos = [e.pk for e in fila.exclude(pk__in=lidos - selecionados_ids)
+```
+
+### 4a. O lastro admite a célula antes de interpretar a ata
+
+Na c82, `marcos_acesos` interpretava a ata antes da admissão. Uma lâmpada malformada de A podia entrar em `falhas` e reverter o savepoint da unidade de B. Agora o lastro consulta a admissão antes de chamar `marcos_acesos`. Se a ata de uma célula admitida falhar, a exceção continua registrada em `falhas`, e o consumidor reverte a unidade antes da baixa. `app/ponto/services/lastro.py:90` · `app/ponto/services/lastro.py:433` · `app/ponto/services/lastro.py:454` · `app/chamados/reconciliador.py:1789` · `app/chamados/reconciliador.py:1858`
+
+**RED.** O mutante volta a interpretar a ata antes da admissão. A lâmpada `None` da célula fora da unidade põe um `AttributeError` na lista que deveria ficar vazia. `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:540`
+
+```text
+ponto.tests.test_folha_online_defasagem_c27_fila.TestAdmissaoDoLastroC79.test_RED_lastro_fecha_so_pela_foto_admitida
+```
+
+```diff
+diff --git a/app/ponto/services/lastro.py b/app/ponto/services/lastro.py
+--- a/app/ponto/services/lastro.py
++++ b/app/ponto/services/lastro.py
+@@ -431,10 +431,10 @@ def fechar_pelo_marco_colab(colab, falhas=None, *, agora=None, efeito_da_celula=
+             if d is None:
+                 continue
+             cel = CelulaDia.objects.filter(colaborador_id=ch.colaborador_id, data=d).first()
+-            if cel is None:
++            if cel is None or marcos_acesos(ch, cel) is not True:
+                 continue
+             efeito = efeito_da_celula(cel)
+-            if efeito is None or marcos_acesos(ch, cel) is not True:
++            if efeito is None:
+                 continue
+             with efeito:
+                 csf = pode_executar_csf(ch, cel, agora=agora, janelas_regen=janelas, quando_aplicavel=True)
+```
+
+### 4b. A falha ao gravar o diagnóstico já tem isolamento
+
+Com `DatabaseError` e a mesma conexão e schema, **A fica pendente com a tentativa e o erro anteriores**. O savepoint reverte os diagnósticos daquele bloco, a exceção é registrada e o placar soma uma falha. **B, se já baixou, conserva a baixa**, e o dreno segue para o próximo colaborador dentro do prazo. Confirmei em memória com A falhando, B válido no mesmo lote e C de outro colaborador. Se B também aguardava diagnóstico nesse savepoint, sua atualização também reverte. Se a identidade mudar ou escapar uma exceção de outra classe, a rodada é interrompida. O trecho já implementa esse isolamento, por isso ficou sem alteração. `app/chamados/reconciliador.py:1754` · `app/chamados/reconciliador.py:1870` · `app/chamados/reconciliador.py:1886` · `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:110`
+
+No ramo de **pedido financeiro**, o erro de escrita do diagnóstico sobe e reverte as baixas daquele bloco. Esse caminho já existia na c42, antes do trecho apontado no item 4b. `app/chamados/reconciliador.py:1748` · `69f2c2380:app/chamados/reconciliador.py:1640`
+
+## 12/12 12:06 · sessao e95ff2e35f71 · CRON-NAO-CABE-SOMBRA-87-MIN · verificador · origem=Code
+
+RESUMO: bloqueia 3 | proximo: sincronizar o placar com o carimbo, validar a primeira medição da grade e corrigir a instrução de operação | onde: app/config/crons.py:803
+
+## BLOQUEIO
+
+1. **O placar das 08:35 pode ler antes do carimbo do fio morto.** Pelo JSON, o último cartório termina às 07:23:27 e `vigiar_fio_morto` termina às 08:33:33 se os elos rodarem imediatamente em série. A margem é de **87 s**. Se o último carimbo do cartório vier no limite permitido de 07:28:27, o mesmo cálculo põe o fim do vigia às **08:38:33**. Às 08:35, o placar já exige `hoje`, `censo` e `esperado` no arquivo. Sem o carimbo, emite `NAO_MEDIDO` para os dois contadores e sai com 2 em `--alarme`. `depende=` do placar só cita o auditor. Ocorrência no host [nao verificado]. `app/config/crons.py:803`, `app/config/crons.py:1856`, `app/config/crons_duracao.json:10`, `app/config/crons_duracao.json:44`, `app/config/crons_duracao.json:65`, `app/config/crons_duracao.json:120`, `app/config/orcamento_cron.py:40`, `app/chamados/management/commands/vigiar_fio_morto.py:268`, `app/core/management/commands/pipeline_placar.py:93`, `app/core/management/commands/pipeline_placar.py:137`, `app/core/management/commands/pipeline_placar.py:160`.
+2. **A troca de grade cria uma janela em que o orçamento do comando novo pode cair para 30 s com uma única falha.** Depois da instalação, a sombra antiga das 04:11 fica fora do horário aceito. Se a única amostra no novo horário for, por exemplo, `dur=1, exit=1`, ela substitui os 11.986 s por 30 s. Sem amostra aceita, ficam os 11.986 s, mas `gerado_em` avança do mesmo jeito. A aceitação de falhas já existia. O que a troca cria é a eliminação do histórico antigo justamente quando muda o comando da sombra e começa a acumular amostras novas. O `check --medir` grava antes de renderizar e a renderização apenas confere se o horário derivado cabe. Primeira medição real [nao verificado]. `app/config/crons.py:386`, `app/config/crons.py:2476`, `app/config/crons_duracao.json:92`, `bin/cron_run.sh:11`, `bin/crons_duracao.py:49`, `bin/crons_duracao.py:89`, `bin/crons_duracao.py:113`, `bin/crons.sh:14`, `app/config/crons.py:284`.
+3. **A instrução operacional ficou divergente da grade.** `INFRA.md` ainda manda conferir a sombra contra métricas às **03:20** e informa reload às **03:30**. Pelo orçamento atual a sombra termina às **03:32:46**, ou **03:35** com arredondamento e tolerância. A parede é o backup das **04:00**, métricas roda às **04:07** e o reload às **04:16**. Seguir o horário documentado dá um diagnóstico errado de que a sombra invade o próximo cron e direciona a conferência para a hora errada. `app/docs/INFRA.md:58`, `app/docs/INFRA.md:89`, `app/config/crons.py:241`, `app/config/crons.py:309`, `app/config/crons.py:360`, `app/config/crons.py:436`, `app/config/crons_duracao.json:92`.
+
+## 1. Laudo da c16
+
+**B1 [nao verificado], B2 [nao verificado], B3 [nao verificado], B4 [nao verificado].** O material recebido termina no meio do diff de `bin/encadeado.sh`. O texto do laudo e a entrega da c17 não aparecem no material recebido nem na cópia acessível. A cópia está no diretório do hash pedido, mas veio sem metadados Git que permitam confirmar o commit. Os blobs de `crons.py` e do JSON conferem com o diff fornecido. O brief liga B3 ao pouso com SELO-SO. Aprovação desse portão e instalação no host [nao verificado].
+
+Na árvore, a janela fixa da sombra **cabe**, a passagem de hora do cartório **funciona** e a corrida da empresa 3 às 06:29 **é rejeitada** quando a empresa vem identificada e seu horário instalado é 07:10. As duas entradas que o brief diz existir só no host **estão declaradas** e têm teste de render exato. A igualdade com o crontab real e a origem da medição versionada [nao verificado]. `app/config/crons.py:241`, `app/config/crons.py:346`, `app/config/crons.py:672`, `app/config/crons.py:1614`, `app/config/crons.py:2463`, `app/chamados/tests/test_contract_crons.py:117`, `app/core/tests/test_contract_crons_duracao_horario.py:133`, `app/config/crons_duracao.json:128`.
+
+## 2. Sobreposições e `depende=`
+
+**Dia comum, domingo e segunda têm zero pares no juiz de horários fixos.** Com o JSON da cópia, o cartório das empresas 2, 3 e 4 termina respectivamente às **07:08:48, 07:21:18 e 07:23:27**. Nenhum consumidor fixo com `depende=` começa antes do fim orçado da dependência declarada, inclusive com os elos modelados em série e os cinco minutos de espera da raiz. O juiz compara segundos e aceita intervalos que apenas se encostam. O contrato de dependência arredonda os fins para minutos e a execução dos elos espera arquivos. `app/config/crons.py:644`, `app/config/crons.py:672`, `app/config/crons.py:791`, `app/config/crons_duracao.json:65`, `app/config/orcamento_cron.py:67`, `app/config/orcamento_cron.py:98`, `app/chamados/tests/test_contract_crons.py:259`, `app/chamados/tests/test_contract_crons.py:288`, `bin/encadeado.sh:88`.
+
+Expandi também os disparos excluídos. A tabela conta pares de **disparos** com interseção de duração, incluindo empresas separadamente. Para os elos, usei a simulação em que o primeiro começa às 07:23:27 e cada elo começa no fim orçado do anterior. Ela mede concorrência possível, sem inferir duração real nem disputa de banco. `app/config/crons.py:309`, `app/config/crons.py:398`, `app/config/crons.py:782`, `app/config/crons.py:1967`, `app/config/orcamento_cron.py:17`, `app/config/orcamento_cron.py:70`.
+
+| Pares | Dia comum | Domingo | Segunda |
+|---|---:|---:|---:|
+| Fixos × fixos | 0 | 0 | 0 |
+| Fixo × minuto fixo com hora `*` | 37 | 38 | 38 |
+| Fixo × minuto `*` ou `*/N` | 1.991 | 2.018 | 2.014 |
+| Minuto fixo com hora `*` × minuto `*` ou `*/N` | 1.512 | 1.512 | 1.512 |
+| Minuto `*` ou `*/N` × minuto `*` ou `*/N` | 33.816 | 33.816 | 33.816 |
+| Elo × fixo | 57 | 58 | 60 |
+| Elo × minuto fixo com hora `*` | 10 | 10 | 10 |
+| Elo × minuto `*` ou `*/N` | 504 | 504 | 504 |
+
+- **Hora `*` e minuto `*`/`*/N`.** Cada linha dispara pela própria expressão. Por exemplo, SLA coincide com o backup às 04:00 e `vigia_arvore.sh` com a medição às 04:05. `consumir_eventos_celula` e `acorda.py` entram a cada minuto, inclusive durante a sombra e o cartório. O outbox pula se outro consumidor detiver a exclusão, `vigia_arvore.sh` pula com a própria trava ocupada e `acorda.py` espera sua trava. Essas travas têm escopo próprio. A exclusão do juiz abrange toda essa classe de horários. `app/config/crons.py:309`, `app/config/crons.py:323`, `app/config/crons.py:347`, `app/config/crons.py:352`, `app/config/crons.py:430`, `app/config/crons.py:434`, `app/config/orcamento_cron.py:70`, `bin/vigia_arvore.sh:25`, `bin/acorda.py:218`, `app/chamados/management/commands/consumir_eventos_celula.py:17`.
+- **Elos.** A corrente aguarda os três carimbos do cartório e cada elo aguarda seu gatilho. A trava e o carimbo próprio controlam repetição. Falta de carimbo no prazo dá exit 2. A corrente pode rodar junto dos crons de relógio. Na simulação, `apurar` cruza geofence/2 às 07:24, `disparar_perguntas` cruza geofence/3 e /4 às 07:25/26, `lavrar_he_pendente` ocupa **07:27:36–08:22:20** e atravessa o auditor, e o selo final ocupa **08:53:18–09:08:52** e cruza esmeril e pautas. Domingo acrescenta `vigiar_motor_autoridade` às 08:36. Segunda acrescenta `detectar_vinculo_divergente` às 07:36, `vigiar_familia_ausencia` às 08:42 e `vigiar_familia_escala` às 09:06. O ensaio da sombra ordena elos por minuto sintético e executa um comando por vez, portanto esse ensaio não mede a concorrência. `app/config/crons.py:529`, `app/config/crons.py:583`, `app/config/crons.py:644`, `app/config/crons.py:695`, `app/config/crons.py:791`, `app/config/crons.py:1645`, `app/config/crons.py:1928`, `app/config/crons.py:2074`, `app/config/crons_duracao.json:44`, `app/config/crons_duracao.json:88`, `bin/encadeado.sh:82`, `bin/sombra.sh:478`.
+
+## 3. Entradas que mudam a medição
+
+| Entrada ou condição | Resultado |
+|---|---|
+| `27 6 * * *` + 43 ou +55 | Render e medidor chegam a **07:10** e **07:22**. `50 23 * * *` +15 chega a 00:05. `50 23 * * 1` +15 é recusado no render. `50 6 * * 1` +1440 passa e preserva segunda, embora o deslocamento seja até terça. `50 * * * 1` +15 gera `5 * * * 1`, incluindo 00:05 de segunda e omitindo 00:05 de terça. `*/10` com passo não zero é devolvido intacto, embora `esperados()` desloque os minutos. `app/config/crons.py:1614`, `app/config/crons.py:1624`, `app/core/management/commands/pipeline_placar.py:40`. |
+| Cartório às 06:29 com `emp='3'`, `emp='2'` ou `emp` ausente | Na grade nova, rejeita `3`, aceita `2`, aceita também legado sem empresa usando o slot de `2` e grava esse legado na chave global. Um disparo com `empresa='-'` também aceita qualquer empresa para o filtro. Variantes do mesmo nome e empresa, como os três modos do supra, compartilham slots e chave. `app/config/crons.py:649`, `app/config/crons.py:2457`, `app/config/orcamento_cron.py:11`, `bin/crons_duracao.py:93`. |
+| `2026-12-12T10:10:00+00:00` para cartório/3 | É o mesmo instante que 07:10 em São Paulo e é descartado. `07:10+00:00` é aceito. O filtro recorta os caracteres de hora e minuto, ignora offset e calendário, aceita horário ilegível por exceção e libera hora `*`, minuto `*/N` e nome desconhecido. Assim também aceita uma corrida dominical às 07:36 do detector de segunda. `app/config/crons.py:647`, `app/config/crons.py:1618`, `app/config/crons.py:2468`, `app/config/settings/base.py:94`. |
+| Linha instalada com outro runner, placar ausente, `crontab -l` falhando ou JSON anterior ilegível | Outro runner deixa um nome declarado sem slot aceito. Placar ausente ou falha de leitura do crontab aborta a medição. JSON anterior inválido perde a base para preservar chaves sem amostra. `dur=0` ou `dur=true` passa como inteiro e pode substituir a chave pelo piso de 30 s. A data é filtrada só pelo piso textual, inclusive, então em 12/12 entra 05/12 e não há limite superior para datas futuras. `bin/crons_duracao.py:42`, `bin/crons_duracao.py:48`, `bin/crons_duracao.py:74`, `bin/crons_duracao.py:89`, `bin/crons_duracao.py:97`, `bin/crons_duracao.py:113`. |
+
+**Primeira medida após instalar.** A referência muda para o crontab novo imediatamente. Se o histórico for todo dos horários velhos, perdem-se as amostras fora dos slots novos de sombra, métricas, scores, reload e das empresas 3/4 do cartório. Cartório/2 mantém o slot 06:27. Os elos continuam contando por nome sem horário, e uma corrida antiga ainda entra se cair na janela do slot novo da própria empresa. Exemplo de borda, `reconciliar_grade` das 06:20 ainda cabe na janela de 06:19–06:21. Cada chave sem amostra preserva o valor anterior. A primeira amostra aceita recalcula aquela chave sem exigir tamanho mínimo de amostra. O JSON leva uma data única para valores de idades diferentes. Quais amostras efetivamente existiam e a comparação com `json_real.json` [nao verificado]. `app/config/crons.py:360`, `app/config/crons.py:386`, `app/config/crons.py:436`, `app/config/crons.py:504`, `app/config/crons.py:672`, `app/config/crons.py:2473`, `bin/crons_duracao.py:48`, `bin/crons_duracao.py:66`, `bin/crons_duracao.py:89`, `bin/crons_duracao.py:113`.
+
+## 4. Escritores, leitores, unidades e fuso
+
+| Campo | Caminho verificado |
+|---|---|
+| `sched`, `passo`, `por_empresa`, empresa, `args`, `cwd`, `log`, `estagio`, `depende` | `C`/`RAW` e `ENC` declaram. O render expande minutos e empresa, monta comando e caminho do log. O instalador envia o render ao crontab. O medidor lê os cinco campos de agenda, nome e empresa do crontab instalado. B6 lê o render em segundos do dia. O placar deriva `esperado`/`ultimo` em minutos e lê `estagio`/`depende`. O ensaio usa minutos para ordenar e rotular. `app/config/crons.py:29`, `app/config/crons.py:41`, `app/config/crons.py:107`, `app/config/crons.py:2004`, `app/config/crons.py:2011`, `app/config/crons.py:2044`, `app/config/orcamento_cron.py:67`, `app/core/management/commands/pipeline_placar.py:13`, `app/core/management/commands/pipeline_placar.py:40`, `bin/crons.sh:25`, `bin/crons_duracao.py:48`. |
+| `nome`, `emp`, `ini`, `fim`, `dur`, `exit` | `cron_run.sh` escreve a identidade recebida no argv, ISO local com offset, duração inteira em segundos e código de saída. O medidor lê `nome`, `emp`, `ini`, `dur`. O placar lê também `exit`, distingue 2 de erro e calcula máximo em segundos. `crons_quebrados` interpreta o offset de `ini` e usa `exit`. Leitor funcional de `fim` nesses caminhos [nao verificado]. `bin/cron_run.sh:4`, `bin/cron_run.sh:13`, `bin/crons_duracao.py:89`, `app/core/management/commands/pipeline_placar.py:63`, `app/core/services/crons_quebrados.py:24`. |
+| `dur_s`, `gerado_em`, `janela_dias`, `piso_s`, `folga`, `fonte` | O medidor grava. `dur_s` é p95 × 1,5 arredondado em segundos e com piso 30, por `nome` ou `nome:empresa`. A leitura usa a chave específica, depois o nome global, ou levanta ausência. `inicio_derivado` arredonda o orçamento global para minutos. Os metadados são gravados pelo medidor. Uso deles para validar frescor [nao verificado]. `bin/crons_duracao.py:28`, `bin/crons_duracao.py:95`, `bin/crons_duracao.py:113`, `app/config/crons.py:154`, `app/config/crons.py:284`, `app/config/orcamento_cron.py:11`. |
+| `gatilho`, lista de empresas, `prazo_epoch`, carimbos de fim | `corrente()` entrega cinco campos. O orçamentador combina dia de Django, fuso padrão, disparo em hora local, passo em minutos e duração/folga em segundos. O command imprime `log<TAB>cmd gatilho empresas prazo_epoch args`. O shell compara com `date +%s` e procura `logs/fim/<nome>.<emp>.<dia>`. O runner grava esse arquivo em rc 0 ou 2. A comparação do prazo usa segundos Unix dos dois lados. O sufixo de dia do carimbo usa `date` do host nos dois lados. `app/config/crons.py:1967`, `app/config/orcamento_cron.py:32`, `app/core/management/commands/crons.py:45`, `bin/encadeado.sh:58`, `bin/encadeado.sh:71`, `bin/encadeado.sh:89`, `bin/cron_run.sh:22`. |
+| `hoje`, `censo`, `esperado` de `fio_morto.json` | O vigia de frota grava data civil e contagens inteiras, além de `medido_em` ISO local. O placar exige a mesma data civil e compara contagens das chaves `fio_mudo_alvos` e `nunca_bateu_sem_adesao`. O vigia usa `timezone.localdate()` e o command do placar usa `date.today()`/`datetime.now()` do processo. Igualdade do fuso efetivo do host, do cron e do processo do placar [nao verificado]. `app/chamados/management/commands/vigiar_fio_morto.py:182`, `app/chamados/management/commands/vigiar_fio_morto.py:277`, `app/core/management/commands/pipeline_placar.py:93`, `app/core/management/commands/pipeline_placar.py:149`, `app/config/settings/base.py:94`. |
+
+## 5–7. Leitores antigos, comandos e dados que chegam mais tarde
+
+- **03:20 e 03:24.** O endpoint de desvio ainda diz 03:20 e devolve o último snapshot de cada empresa. A ferramenta de saúde ainda comenta 03:20 e pode conservar a resposta anterior por 900 s. A nova lavra só começa às 04:07. Scores passa de 03:24 para 04:09 e grava `ScoreColaborador` por mês civil, com leitura pela tela e pelo gerador de alertas. Entre os disparos antigo e novo esses leitores podem mostrar a rodada anterior. Um leitor executável preso literalmente a 03:24 [nao verificado]. `app/api/views_mensageria.py:1177`, `mensageria/nucleo/ferramentas.py:227`, `mensageria/nucleo/ferramentas.py:253`, `app/inteligencia/metricas.py:47`, `app/inteligencia/management/commands/calcular_scores.py:104`, `app/inteligencia/views.py:138`, `app/inteligencia/management/commands/gerar_alertas.py:73`, `app/config/crons.py:436`.
+- **03:30 e janela de deploy.** Gunicorn e scripts ainda trazem a hora antiga nos comentários. O selo do host procura só `deploy.sh --reload-agendado`, então dá verde com a linha das 03:30 ou das 04:16. O reload às 04:16 continua pulando `sombra.sh --conferir` e continua recusando migrations pendentes. As travas de raia e os moldes ainda aplicam a janela literal, inclusive 03:40–04:45 para estrutural/tela. Os moldes continuam aptos a avançar antes de 03:40 durante o novo ensaio. O deploy comum ainda exige o carimbo. `app/gunicorn.conf.py:33`, `bin/selo_reciclagem.sh:70`, `bin/deploy.sh:132`, `bin/deploy.sh:186`, `bin/trava.sh:26`, `bin/molde_fatia/cadeia.sh:87`, `bin/molde_autocura/cadeia.sh:84`, `bin/integrador.sh:18`.
+- **06:29, 07:17 e outros horários movidos.** 06:29 aparece como histórico e caso de regressão do cartório. Um consumidor operacional com esse literal [nao verificado]. 07:17 consta no relato datado da tela de estrutura sobre `lavrar_vigencia_impossivel`, agora às 08:16. O espelho exibe a prova antiga e não a usa para agendar. A tela de flip ainda diz 07:25, mas consulta a fila na hora e pode mostrar automações pendentes até o novo `--apply` das 07:49. Os testes de feriado às 07:02, isenção às 07:05 e supra às 06:54 exercitam eventos ou o leitor da ata. Os horários antigos nesses testes estão em mensagens e docstrings. O placar de shell comenta esmeril às 08:30, mas chama o comando sob demanda e raspa a saída. `app/core/tests/test_contract_crons_duracao_horario.py:133`, `app/core/espelho_verdade.py:48`, `app/config/crons.py:545`, `app/templates/ponto/flip_fila.html:6`, `app/ponto/views.py:3564`, `app/config/crons.py:757`, `app/chamados/tests/test_varredura_feriado_evento.py:69`, `app/chamados/tests/test_varredura_isentos_evento.py:46`, `app/ponto/tests/test_lenvivos_retratador_le_a_lavra.py:67`, `bin/placar_code.sh:388`.
+- **Mudança de comando.** No diff da obra, `sombra.sh --refazer` ganha `--dump-agora` antes de `--bloco`. Passa a gravar `logs/sombra/dumps/{juliani,public}_agora.dump`, restaurar esses dumps na sombra e carimbar o dia da captura local. `--refazer` grava `SOMBRA_DIA`, `SOMBRA_DUMP`, `SOMBRA_STATUS` e os marcadores da restauração. `--bloco` grava resultados, contagens e status final. `--conferir` lê dia/status e verifica o banco de ensaio. No delta da c16, entram também os dois RAW envelopados. Eles passam a gravar placar, marcas de execução, carimbos e, em falha, podem abrir Pauta de TI. `acorda.py` ainda registra os lançamentos em `disparos.tsv`. O corpo de `acorda_code.sh` fica fora da cópia [nao verificado]. `app/config/crons.py:346`, `app/config/crons.py:386`, `bin/sombra.sh:82`, `bin/sombra.sh:327`, `bin/sombra.sh:427`, `bin/sombra.sh:524`, `bin/sombra.sh:542`, `bin/cron_run.sh:8`, `bin/cron_run.sh:22`, `bin/cron_run.sh:29`, `bin/acorda.py:215`.
+- **Quem lê antes de o cartório acabar.** Às **07:00**, SLA lê chamados vivos e pode anexar ocorrência e mandar push antes da retratação da varredura. Às **07:10 e 07:20**, `vigia_de_hora` lê chamados e células e pode reavaliar os alvos elegíveis das empresas que ainda estão rodando. Às **07:15**, reconciliadores leem chamados/perguntas. A cada cinco minutos, `lavrar_perguntas_stale` lê perguntas ligadas a chamados vivos. O consumidor do outbox processa apenas os eventos já publicados. As telas sob demanda podem mostrar `FuroDiario` ou retrato anterior por mais tempo. `apurar`, `disparar_perguntas` e `reconciliar_perguntas_orfas` esperam a corrente. Entre os demais consumidores fixos, geofence às 07:24 tem só **33 s** após o fim orçado da última empresa e lê chamados sem esperar carimbo. `detectar_intervalo_ausente` às 07:30 lê a ata, o supra `--executar` às 07:31 lê a lavra para retratar, e ambos ficam depois do fim orçado. Quais registros, pushes ou telas efetivamente mudariam em produção [nao verificado]. `app/config/crons.py:403`, `app/config/crons.py:426`, `app/config/crons.py:529`, `app/config/crons.py:534`, `app/config/crons.py:649`, `app/config/crons.py:1645`, `app/chamados/management/commands/alertar_chamados_sla.py:30`, `app/ponto/services/vigia_de_hora.py:159`, `app/chamados/management/commands/lavrar_perguntas_stale.py:53`, `app/ponto/management/commands/reconciliar_fantasmas.py:154`, `app/ponto/management/commands/reconciliar_geofence.py:28`, `app/ponto/management/commands/detectar_intervalo_ausente.py:47`, `app/ponto/management/commands/supra_juiz.py:166`, `app/relatorios/views.py:1704`, `app/templates/folha/_retrato_lista.html:20`.
+
+
+
+[truncado em 20000 de 23012 caracteres]
+
+## 12/12 12:05 · sessao 5d244bbe74b2 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | proximo: fazer o quadro sinalizar HPD malformado mesmo quando vazio ou falso | onde: app/escala/models.py:674
+
+Os sete arquivos alterados conferem com os hashes de conteúdo do diff fornecido. A associação Git da árvore inteira ao commit `14a39f3051626a463344dbf7a2fa2e6fc4e8cbcd` está [nao verificado]. A sonda fornecida registra 155 testes verdes nessa candidata. O Django da cópia não importa `django.core`, então a execução Django local está [nao verificado]. `x_diff_base_c27.patch:1` · `x_red_c27.txt:1` · `app/manage.py:11`
+
+### 1. Bloqueios da c26
+
+| Ponto | Estado na c27 |
+|---|---|
+| Indenizável recusado no piso de 60 | **Fechado.** O mesmo juiz dispensa `True` no padrão e no HPD. Os testes de `save()` distinguem 59 de 60 minutos e o piso de 15 continua valendo com `True`. `app/escala/models.py:582` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:27` · `app/escala/tests/test_hpd_art71.py:42` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:74` |
+| SDF | **Fechado pelo corte da c27.** O pedido adia o ramo até SDF-CADASTRO. O quadro mantém a orientação de conferência manual. A publicação do corte de 11/12 às 09:12 em `CORTES.md` ou `PROMPTS.md` está [nao verificado]. `x_pedido_c27.md:3` · `app/escala/models.py:582` · `app/templates/escala/tipos_lista.html:35` |
+| Hora absurda escapava do GET | **Fechado.** A captura converte `OverflowError` em `ValidationError` com a chave do dia. Há teste de `save()` e de GET. `app/escala/models.py:688` · `app/escala/tests/test_hpd_art71.py:62` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:238` |
+| Cadastro com HPD ilegível sumia | **Parcial.** Os casos pedidos aparecem com código e motivo, uma vez cada, e a 157 sintética permanece. O quadro ainda omite os formatos descritos no bloqueio abaixo. `app/relatorios/pendencias.py:149` · `app/templates/escala/tipos_lista.html:41` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:249` |
+| RED-CERTO e mutante de sábado/domingo | **Fechado no recorte fornecido.** O teste exige as duas ocorrências e a sonda registra M0–M4 mortos, além de três rodadas F4e verdes. A suíte inteira está [nao verificado]. `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:86` · `x_red_c27.txt:1` |
+
+### 2. GET do Plano de Escalas
+
+**BLOQUEIO 1.** O pedido manda mostrar cadastro com horário ilegível. O validador retorna antes de verificar se o HPD é um mapa. Com padrão 08–17 e pausa 12–13, um legado com `[]`, `false`, `0` ou `""` some do quadro e pode deixar o texto “Nenhuma escala vigente”. Confirmei a projeção em memória com as funções da cópia. O retorno antecipado já existia na base. A omissão no quadro novo deixa o pedido parcialmente cumprido. `x_pedido_c27.md:8` · `x_diff_base_c27.patch:1` · `app/escala/models.py:674` · `app/relatorios/pendencias.py:148` · `app/templates/escala/tipos_lista.html:64`
+
+**FILA.**
+
+- A listagem original ainda pode derrubar o GET inteiro. Um **filho** semanal com horários distintos e CSV `'0,7'` chama `nome_canonico` no `data-nome` e estoura em `_WD[7]`, mesmo fora da vigência do quadro. O CSV `'0,1,'` passa pelo formatador do Plano e ainda quebra o leitor diário usado pelos caminhos antigos de Pendências. `app/escala/views.py:89` · `app/templates/escala/tipos_lista.html:116` · `app/escala/models.py:393` · `app/escala/models.py:416` · `app/escala/models.py:454` · `app/escala/models.py:824` · `app/relatorios/views_pend.py:26`
+- Ficam sem aviso um HPD longo com `hi/hf` e **ambas** as pontas da pausa ausentes e um padrão legado `fixo` com par incompleto. O juiz pula a comparação nesses casos. A chave `'00'` também pode aparecer como `Seg` no quadro enquanto o leitor diário procura `'0'` ou `0`. `x_diff_base_c27.patch:1` · `app/escala/models.py:224` · `app/escala/models.py:586` · `app/escala/models.py:602` · `app/relatorios/pendencias.py:135`
+- Quando um HPD levanta `ValidationError`, a linha mostra o primeiro motivo. As ocorrências de outros dias e do padrão **do mesmo tipo** ficam de fora. Os demais tipos continuam no quadro, como exige o teste. `app/escala/models.py:602` · `app/relatorios/pendencias.py:135` · `app/relatorios/pendencias.py:149` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:249`
+
+### 3. Art. 71 e edição do legado
+
+A guarda mede o turno **bruto** pelos marcos em minutos, com virada à meia-noite. Aplica 60 acima de 360, 15 acima de 240 até 360 e zero até 240. Duração declarada zero entra na comparação. Marcos iguais dão zero, o segundo par fica fora da conta e as pausas ausentes descritas acima são puladas. O cadastro também aplica guardas de formato, janela e hierarquia. A equivalência com a CLT e a CCT aplicável está [nao verificado]. A árvore documenta tanto a questão bruto/líquido quanto a possibilidade de piso de 30 por CCT, que essa guarda não consulta. `app/escala/models.py:17` · `app/escala/models.py:347` · `app/escala/models.py:598` · `app/core/models.py:63` · `app/docs/RELATO.md:4318`
+
+A dispensa **cadastral** está expressa nos avais e no pedido. A L-031 trata da indenização do tempo suprimido na apuração. O comentário do art. 59-A menciona 12x36 com acordo escrito ou norma coletiva. A c27 aceita o booleano em qualquer ciclo. Autoridade para essa dispensa geral em `LEIS.md` ou `CORTES.md` [nao verificado]. `x_aval_1615.txt:1` · `x_aval_menos_e_mais.txt:1` · `x_pedido_c27.md:6` · `app/docs/LEIS.md:79` · `app/escala/models.py:106` · `app/escala/models.py:584`
+
+Na edição de um legado, `save()` deriva o modo e roda `full_clean()` antes de gravar. Se a violação declarada persistir com `False`, até uma edição de outro campo pode ser recusada com motivo, como na base. Com `True`, a c27 deixa passar pelo piso de 60, sujeito às demais guardas. O wizard preserva a flag existente. Um legado gravado como `fixo` sem par completo e duração zero pode sumir do quadro e, ao salvar, passar para `duracao` e ser recusado. `x_diff_base_c27.patch:1` · `app/escala/models.py:584` · `app/escala/models.py:607` · `app/escala/models.py:784` · `app/escala/views_wizard.py:18` · `app/escala/views_wizard.py:107`
+
+### 4. Campos, unidades e relógio
+
+| Dados | Escrita e leitura |
+|---|---|
+| `hora_inicio`, `hora_fim`, primeiro par de pausa e `horarios_por_dia` | Wizard e Admin passam pelo `save()`. Os escalares são horários civis. O HPD é JSON com dia `0..6` e horários convertidos em `time`. O juiz calcula minutos e os leitores de marcos e DNA também usam o cadastro. `app/escala/views_wizard.py:18` · `app/escala/services/cadastro_tipo.py:207` · `app/escala/services/cadastro_tipo.py:267` · `app/escala/admin.py:11` · `app/escala/models.py:214` · `app/escala/models.py:326` · `app/escala/models.py:598` · `app/ponto/management/commands/gerar_celulas.py:85` |
+| `intervalo_duracao_min`, `intervalo_modo`, `intervalo_indenizavel` | Wizard grava minutos inteiros. `save()` deriva `fixo` ou `duracao`. O quadro lê o modo gravado e a duração em minutos. O Admin pode gravar o booleano, que nasce `False` e é lido pela guarda, pelo rótulo e pelo juiz de batida. `app/escala/services/cadastro_tipo.py:240` · `app/escala/services/cadastro_tipo.py:376` · `app/escala/models.py:108` · `app/escala/models.py:573` · `app/escala/models.py:584` · `app/escala/models.py:610` · `app/escala/models.py:784` · `app/ponto/juiz_batida.py:425` |
+| `tipo_escala_id`, `data_inicio`, `data_fim`, `ativa` | A porta de vínculo cria, reutiliza e encerra. A consulta lê a FK, as datas civis e a flag. Os limites são inclusivos. Inativo com término que cobre hoje entra, inativo sem fim fica fora. `app/colaboradores/services/vinculo.py:276` · `app/colaboradores/services/vinculo.py:639` · `app/colaboradores/services/vinculo.py:841` · `app/escala/alimentacao.py:207` · `app/escala/alimentacao.py:227` · `app/escala/views.py:123` |
+| Código, descrição, PK, editabilidade e acesso | Cadastro e ORM gravam a identidade do tipo. Gestão de usuários, setores e RBAC grava grupos, competência, ativação e permissões. Rota, view e template leem esses dados para dar acesso ao Plano, ao quadro DP e ao link de edição. As ocorrências em minutos e a mensagem são montadas em memória. `app/escala/services/cadastro_tipo.py:177` · `app/escala/models.py:755` · `app/core/views_usuarios.py:254` · `app/core/views_quadro.py:42` · `app/colaboradores/mixins.py:139` · `app/escala/views.py:83` · `app/escala/views.py:121` · `app/relatorios/pendencias.py:149` · `app/templates/escala/tipos_lista.html:41` |
+
+A vigência do quadro usa uma leitura de `timezone.localdate()` no ramo DP. A configuração base usa `America/Sao_Paulo`. A consulta tem uma subconsulta de vínculos e retorna uma linha por tipo elegível, incluindo candidatos sobrepostos. O fuso ativo em produção está [nao verificado]. `app/escala/views.py:121` · `app/config/settings/base.py:94` · `app/escala/alimentacao.py:227`
+
+### 5. Juiz e escopo
+
+Há uma tabela de pisos e um gerador de violações. O cadastro usa a primeira mensagem e o quadro filtra `piso == 60`, traduz o dia e exibe o erro quando a leitura falha. A vigência reutiliza a porta canônica. O diff contém a guarda e o quadro com seus testes. Pauta, reacendimento, fecho local, fábrica, motor e migração ficam fora dos sete arquivos. A primeira linha no contrato da ABRANGÊNCIA e o registro do laço no RELATO estão [nao verificado]. `app/escala/models.py:6` · `app/escala/models.py:577` · `app/relatorios/pendencias.py:135` · `app/escala/views.py:123` · `x_diff_base_c27.patch:1` · `x_aval_1615.txt:1` · `x_laco_c25_r.md:3`
+
+### 6. Folha e exportação
+
+Com os mesmos dados, há **zero mudança direta** de valor ou competência. O motor segue pelo previsto, com bruto na falta de previsto e perfil quando configurado. O TXT segue por apuração em leitura, classificação, montagem e registro. Uma edição que agora passe pela dispensa pode mudar insumos de apuração pelo caminho já existente de regeneração do DNA e invalidação mensal, sujeito à guarda aplicável. O TXT anterior fica no histórico. Variação de rubrica, competência ou hash exportado em produção [nao verificado]. `x_diff_base_c27.patch:1` · `app/ponto/motor_calculo_v2.py:2058` · `app/folha/views.py:181` · `app/folha/views.py:237` · `app/folha/views.py:266` · `app/folha/models.py:174` · `app/escala/services/cadastro_tipo.py:309` · `app/ponto/portas/celula.py:115` · `app/ponto/portas/celula.py:332`
+
+### 7. Mutantes e testes [nao verificado]
+
+- **Sobrevive por inspeção dos testes do diff** restringir a dispensa de `True` ao padrão e aos dias úteis. O teste de `save()` com HPD indenizável usa segunda. Sábado e domingo são testados com `False`. Em memória, o mutante fez um sábado indenizável de 9 h com 59 min voltar ao quadro. A execução desse mutante em Django está [nao verificado]. `app/escala/models.py:584` · `app/escala/tests/test_hpd_art71.py:42` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:86`
+- Também sobrevive por inspeção acrescentar `data_inicio__lt=hoje`. Todos os vínculos que os testes exigem ver começaram antes de `HOJE`. O GET usa cliente, rota, view e render reais. `bulk_create` só semeia o legado. O patch de `localdate()` fixa a vigência, mas devolve a mesma data a cada chamada e deixa uma segunda leitura passar. `app/escala/views.py:123` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:124` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:144` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:156`
 
 ## 12/12 12:01 · sessao 80c12407a7e9 · SELOS-GRAVAM-NA-RAIZ · verificador · origem=Code
 
@@ -728,87 +990,4 @@ def contar_semanal_ilegivel(ref):
 
 **Fila do verif_c25.** `universo_empresa` e a seleção ativa da sugestão vão para **ESTRUTURA**, em `PERGUNTA-SEM-SELO [5]`, com os REDs do GET antigo, os deltas de Ranking HTML/PDF e a baixa de `ABERTO` no ato da migração correspondente. A rota dos retidos vai para triagem de **Folha/ESTRUTURA** no leitor do previsto, que já usa a porta por dia. O CSV legado vai para **CADASTRO/DP**, e a guarda semanal fica no dono do cadastro. A segunda leitura de relógio e a divergência da chave HPD `'00'` ficam como achados para a fila, com impacto [nao verificado]. A linha de regra da ABRANGÊNCIA segue o destino indicado no aval. Nenhuma lei nova é necessária. `x_decide_b2.md:3` · `app/docs/BACKLOG.md:814` · `app/docs/CORTES.md:435` · `app/docs/LEIS.md:122` · `app/docs/LEIS.md:138` · `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:228` · `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:354` · `app/escala/utils.py:2421` · `app/escala/services/furos_diarios.py:167` · `app/escala/models.py:224` · `app/escala/models.py:677` · `x_aval_1615.txt:1`
 
-## 12/12 11:05 · sessao 8ea691206af8 · SELOS-GRAVAM-NA-RAIZ · verificador · origem=Code
-
-RESUMO: bloqueia 4 | proximo: fechar a isenção D4 e corrigir isolamento, preparo e leitura do índice | onde: bin/esmeril_chamado_censo.py:159
-
-Os 17 blobs alterados conferem com os IDs do diff anexado. A cópia exportada veio sem `.git`, portanto o vínculo com o commit inteiro está [nao verificado]. Rodei os censos em leitura e executei os plantios e mutantes D4/D5 em memória. A volta integral sob `bwrap`, o PostgreSQL da sombra e ocorrências em produção estão [nao verificado]. `x_diff_todo.txt:1`, `bin/esmeril_chamado_censo.py:276`, `bin/tests/test_esmeril_chamado_censo.sh:106`, `bin/tests/test_sombra_pedido_recalculo.sh:5`, `bin/suite_impacto_host.sh:47`.
-
-## BLOQUEIO
-
-1. **D4 — parcial.** O único bloqueio formal do laudo c3 fechou **fora** da chave declarada. **Dentro** de `chamados/models.py::_vivas_entre`, o censo ainda isenta o par quando a persistência passa por apelido, auxiliar, sinal, outra instância do mesmo PK ou `bulk_update` pelo manager. A guarda compara o nome literal do receptor e percorre chamadas só no `try`. Até um `self.save()` no lado direito da troca passa. Outra classe com o mesmo nome de método no mesmo arquivo também ganha a isenção. `x_ver_c3.md:1`, `bin/esmeril_chamado_censo.py:77`, `bin/esmeril_chamado_censo.py:112`, `bin/esmeril_chamado_censo.py:154`, `bin/esmeril_chamado_censo.py:174`.
-2. **Isolamento incompleto.** `test_codex_sonda`, com `CODEX_SELO_REAL=1`, ainda chama a prova que cria `$R/logs/.prova.*`. `test_codex_limite`, fora da bateria que fornece `PYTHONDONTWRITEBYTECODE=1`, importa da raiz e pode criar `bin/__pycache__`. `test_suite_uma_vez_por_arvore` deslocou os objetos Git para `$_obj`, mas os dois `git status` ainda podem atualizar o índice real, e os índices descartáveis ainda nascem soltos em `/tmp`, fora das pastas próprias. São caminhos remanescentes do requisito de isolamento. `bin/tests/test_codex_sonda.sh:301`, `bin/tests/prova_codex_pergunta_real.sh:178`, `bin/tests/test_codex_limite.sh:51`, `bin/suite_impacto_host.sh:13`, `bin/tests/test_suite_uma_vez_por_arvore.sh:29`, `bin/tests/test_suite_uma_vez_por_arvore.sh:62`, `bin/tests/test_suite_uma_vez_por_arvore.sh:78`, `bin/arvore_hash.sh:22`.
-3. **D2 — preparo ainda vira falha de caso.** Em `codex_limite`, falhar o `cp` de `limite.log` deixa o teste prosseguir até a asserção de janela/total. Em `suite_pouso_na_pista`, falhar o `cp` da fixture ou do `suite.sh` dá `exit 1` sem diagnóstico do selo que identifique o preparo. O selo de JUIZ-FECHADA também segue após falha do `mktemp`, com `_tmp` vazio e caminhos como `$_tmp/raiz`. `bin/tests/test_codex_limite.sh:49`, `bin/tests/test_codex_limite.sh:57`, `bin/tests/test_suite_pouso_na_pista.sh:23`, `bin/tests/test_suite_pouso_na_pista.sh:49`, `bin/tests/test_suite_pouso_na_pista.sh:1009`, `bin/tests/test_wrapper2_lista_fechada.sh:14`, `bin/tests/test_wrapper2_lista_fechada.sh:81`.
-4. **`selo_nao_nasce_vazio` perdeu a prova de que o índice da candidata é legível.** Os dois `git ls-files` reais escondem o erro e deixam a lista vazia. O plantio agora pode passar num Git temporário saudável mesmo quando o Git da candidata falhou. Antes, o `ls-files` do plantio também passava pelo índice da candidata. A separação dos índices é correta. Falta cobrar o retorno das leituras da candidata. `bin/tests/test_selo_nao_nasce_vazio.sh:19`, `bin/tests/test_selo_nao_nasce_vazio.sh:24`, `bin/tests/test_selo_nao_nasce_vazio.sh:37`, `bin/tests/test_selo_nao_nasce_vazio.sh:58`, `bin/tests/test_selo_nao_nasce_vazio.sh:68`, `x_diff_todo.txt:1`.
-
-## O que o censo devolveu
-
-Plantei as chamadas abaixo em memória na janela real de `_vivas_entre`. O controle da cópia devolveu **0 fora, 12 na porta, 0 exceções**, com isenção em `chamados/models.py:383` e restauração em `:398`. O `rc` do censo reflete declarações mortas. O selo compara as contagens com a base. `app/chamados/models.py:382`, `app/chamados/models.py:398`, `bin/esmeril_chamado_censo.py:282`, `bin/esmeril_chamado_censo.py:295`, `bin/esmeril_chamado_censo.py:309`, `bin/tests/test_esmeril_chamado_censo.sh:37`.
-
-| Plantio | Retorno observado |
-|---|---|
-| `alias = self; alias.save()`, `gravar = self.save; gravar()`, auxiliar que salva `self`, ou sinal cujo receptor o salva | O par some. **0 fora, rc 0**, com isenção impressa. Na função não declarada, as duas atribuições aparecem. `bin/esmeril_chamado_censo.py:112`, `bin/esmeril_chamado_censo.py:159`, `bin/esmeril_chamado_censo.py:174` |
-| Outra instância do mesmo PK construída com `status_local=self.status_local` e salva, ou `bulk_update([self], ["status_local"])` pelo manager | **0 fora, rc 0**. Se a outra instância recebe uma atribuição explícita `.status_local = ...`, só essa linha aparece. `bin/esmeril_chamado_censo.py:159`, `bin/esmeril_chamado_censo.py:180` |
-| `queryset.update(status_local=novo)` e a variante `update(**{"status_local": novo})` | A primeira devolve **1 fora, rc 0**, só o `update`. A segunda devolve **0 fora, rc 0**. Ambas mantêm a isenção do par. `bin/esmeril_chamado_censo.py:188`, `bin/esmeril_chamado_censo.py:313` |
-| `self.save()` direto no `try`, ou `self.status_local = self.save() or novo` antes do `try` | No `try`, **2 fora, declaração morta, rc 1**. Na expressão da troca, o par some. O detector só procura reatribuições nessa expressão. `bin/esmeril_chamado_censo.py:154`, `bin/esmeril_chamado_censo.py:313` |
-| Segundo `_vivas_entre` em outra classe no mesmo arquivo, ou par estrutural trocando `resolucao` no lugar de `status_local` | O homônimo também é isento, e o par de `resolucao` também satisfaz a chave. A declaração compara arquivo e nome simples, com qualquer dos quatro campos vigiados. `bin/esmeril_chamado_censo.py:57`, `bin/esmeril_chamado_censo.py:77`, `bin/esmeril_chamado_censo.py:140`, `bin/esmeril_chamado_censo.py:174` |
-
-**FILA do detector anterior à isenção.** No módulo ou numa função comum, `_sitios` devolveu `[]` para atribuição anotada, desempacotamento de tupla com alvo de atributo, `setattr`, escrita via `__dict__`, construtor seguido de `save`, construtor aninhado em `bulk_create`, `aupdate`, `update_or_create(defaults={...})` e SQL cru. Uma atribuição simples e um `update(status_local=...)` no módulo devolveram a linha 1, com dono `<modulo>`. Um `criar` homônimo em outra classe no arquivo declarado foi contado como **porta**, pois a classificação usa campo, arquivo e nome da função. Essas formas já estavam fora da cobertura do detector da base. `bin/esmeril_chamado_censo.py:62`, `bin/esmeril_chamado_censo.py:180`, `bin/esmeril_chamado_censo.py:284`, `x_diff_todo.txt:1`.
-
-Na cópia original a janela real chama `pergunta_viva` e restaura o valor. O `save()` da transição está em `_gravar_estado`. O caminho indireto para `get_or_create` do usuário de sistema apontado na c3 continua distinto de uma escrita em `ChamadoColaborador.status_local`. Persistência real do estado temporário nessa janela [nao verificado]. `app/chamados/models.py:238`, `app/chamados/models.py:313`, `app/chamados/models.py:394`, `app/chamados/models.py:398`, `app/core/utils.py:18`.
-
-## Asserts e mutantes
-
-| Regra | O que morde e o que sobrevive |
-|---|---|
-| **D4 — chave declarada** | Morreram os mutantes que ignoram o arquivo ou ignoram a função. Sobreviveram aceitar um prefixo de `_vivas_entre` e isentar uma troca limpa em função não declarada. Os três negativos no arquivo certo sempre incluem texto `.save()`. `bin/tests/test_esmeril_chamado_censo.sh:132`, `bin/tests/test_esmeril_chamado_censo.sh:155` |
-| **D4 — estrutura e persistência** | As guardas de reatribuição do receptor e `global`/`nonlocal` que escapavam no selo c3 agora mordem. `save` e `save_base` têm casos. Sobreviveram aceitar instrução extra no `finally`, retirar `asave`, `delete`, `adelete` e `bulk_update` da guarda e retirar a restrição aos campos vigiados. Os plantios com persistência indireta usam `avaliar`, deixando a janela declarada sem esse teste. `bin/tests/test_esmeril_chamado_censo.sh:133`, `bin/tests/test_esmeril_chamado_censo.sh:146`, `bin/tests/test_esmeril_chamado_censo.sh:156`, `bin/esmeril_chamado_censo.py:143`, `bin/esmeril_chamado_censo.py:159` |
-| **D4 — saída e declaração morta** | Retirar o `rc=1` da declaração morta matou o mutante. Sobreviveram omitir a linha da restauração, trocar o motivo por texto arbitrário e considerar a declaração viva só pela presença textual de `def _vivas_entre`. O selo deriva o motivo esperado do próprio cadastro e, no caso morto, remove a função inteira. `bin/esmeril_chamado_censo.py:309`, `bin/tests/test_esmeril_chamado_censo.sh:185`, `bin/tests/test_esmeril_chamado_censo.sh:198` |
-| **D5 — máscara** | Retirar o cadastro ou a gravação do lote final deu `AssertionError`. A igualdade cobra os dois hashes, o ID e o nulo. Sobreviveram retirar a recursão de listas, retirar a limpeza de coordenadas, pular a gravação do lote cheio, mudar o schema, tirar `atomic`, tirar a guarda do banco ou imprimir contador zero. O selo Python usa dois registros planos em memória e não chama o selo SQL. `bin/tests/test_sombra_pedido_recalculo.sh:21`, `bin/tests/test_sombra_pedido_recalculo.sh:35`, `bin/tests/test_sombra_pedido_recalculo.sh:49`, `bin/tests/test_sombra_pedido_recalculo.sh:63`, `bin/sombra_mascara_pessoal.py:61`, `bin/sombra_selo_pessoal.py:82` |
-| **Furo — ordem e teto** | O dublê agora prova uma chamada efetiva no caminho positivo. Na simulação da cadência do laço, ignorar qualquer um dos três carimbos sobreviveu. Todos chegam antes da primeira releitura de 10 s, e no negativo faltam todos. Falta o caso de faltar só um carimbo. `bin/tests/test_furo_encadeado_ao_cartorio.sh:44`, `bin/tests/test_furo_encadeado_ao_cartorio.sh:76`, `bin/tests/test_furo_encadeado_ao_cartorio.sh:93`, `bin/encadeado.sh:84` |
-
-## Quem escreve e quem lê
-
-| Valor | Escritor | Leitor |
-|---|---|---|
-| **Batida**, escrita, leitura crua e órfãos | O censo imprime os três. O shell redireciona a saída atual e os dois plantios para a pasta temporária. `bin/esmeril_batida_censo.py:268`, `bin/tests/test_esmeril_batida_censo.sh:24`, `bin/tests/test_esmeril_batida_censo.sh:85`, `bin/tests/test_esmeril_batida_censo.sh:99` | O selo lê base e saídas. A mordida do primeiro plantio verifica escrita por construtor. O `filter` cru plantado ali segue sem assert próprio, como na base. `bin/esmeril_batida_censo_de_hoje.txt:2`, `bin/tests/test_esmeril_batida_censo.sh:29`, `bin/tests/test_esmeril_batida_censo.sh:78`, `bin/tests/test_esmeril_batida_censo.sh:86` |
-| **Célula, chamado, turno e vínculo** | Os censos imprimem, respectivamente, órfãos, escritores e L-111, órfãos/juízes mudos/literais, e leitores por ordem. Os shells gravam os plantios e capturam stdout. `bin/esmeril_celula_censo.py:195`, `bin/esmeril_chamado_censo.py:261`, `bin/esmeril_chamado_censo.py:295`, `bin/esmeril_turno_censo.py:303`, `bin/esmeril_turno_censo.py:325`, `bin/esmeril_vinculo_censo.py:170` | Os selos leem as bases versionadas e as medições temporárias. As linhas de regeneração são `echo` de um comando manual. D3 está preservada no diff anexado. `bin/tests/test_esmeril_celula_censo.sh:31`, `bin/tests/test_esmeril_chamado_censo.sh:35`, `bin/tests/test_esmeril_turno_censo.sh:39`, `bin/tests/test_esmeril_vinculo_censo.sh:12`, `bin/tests/test_esmeril_vinculo_censo.sh:37` |
-| **Famílias, 5/7** | O contrato declara `FAMILIAS`, os censos declaram `FAMILIA` e `esmeril_familias.py` calcula e imprime N/M. O selo escreve a declaração inválida e depois a válida faltante na fixture. `app/core/contratos_estruturais.py:178`, `bin/esmeril_chamado_censo.py:42`, `bin/esmeril_familias.py:30`, `bin/esmeril_familias.py:57`, `bin/tests/test_esmeril_familias.sh:29`, `bin/tests/test_esmeril_familias.sh:37` | O selo lê N/M e a família faltante. O placar chama o mesmo contador. `bin/tests/test_esmeril_familias.sh:23`, `bin/placar_code.sh:277` |
-| **Declaração D4, isenções e mortos** | O cadastro escreve chave e motivo. `_sitios` produz arquivo, linha da troca, função e linha da volta. `main()` imprime e calcula o conjunto de mortos. `bin/esmeril_chamado_censo.py:77`, `bin/esmeril_chamado_censo.py:174`, `bin/esmeril_chamado_censo.py:309` | `_sitios` consulta a chave. `main()` consulta o motivo e consome as isenções. O selo lê os sítios, stdout e `rc`. `_DECLARADAS` e `_SEM_CHAMADOR_DECLARADO` continuam sendo consultadas nas suas próprias regras. `bin/esmeril_chamado_censo.py:269`, `bin/esmeril_chamado_censo.py:290`, `bin/tests/test_esmeril_chamado_censo.sh:166`, `bin/tests/test_esmeril_chamado_censo.sh:186` |
-| **Codex, limite e chamadas** | O wrapper declara `LIMITE` e grava `limite.log` e as linhas `ini`/`fim` de `chamadas.log`. O Codex falso grava captura e argv. `bin/codex_pergunta.sh:108`, `bin/codex_pergunta.sh:814`, `bin/codex_pergunta.sh:857`, `bin/codex_pergunta.sh:1152`, `bin/tests/test_codex_sonda.sh:34` | Os selos leem rc, logs e argv temporários. `codex_limite_estado.py` lê as trilhas e fornece os contadores ao estado e a procedência ao estado do Codex. `bin/tests/test_codex_limite.sh:36`, `bin/tests/test_codex_sonda.sh:60`, `bin/tests/test_codex_sonda.sh:288`, `bin/codex_limite_estado.py:27`, `bin/codex_limite_estado.py:49`, `bin/gerar_estado.py:278`, `bin/gerar_codex_estado.py:176` |
-| **Hash, índice e carimbos de cron** | `arvore_hash.sh` usa `git add`/`write-tree`. A régua grava `REGUA_ARVORE`. `cron_run.sh` grava carimbos. Na fixture, o gerador escreve os carimbos e o dublê escreve `furo-rodou`. `bin/arvore_hash.sh:22`, `bin/regua.sh:61`, `bin/regua.sh:75`, `bin/regua.sh:198`, `bin/cron_run.sh:23`, `bin/tests/test_furo_encadeado_ao_cartorio.sh:44`, `bin/tests/test_furo_encadeado_ao_cartorio.sh:76` | O pre-push compara o hash. O selo compara o status antes/depois. `encadeado.sh` lê os carimbos e escreve `ALARME`; o selo lê ordem, rc e alarme. A declaração de encadeamento vem de `ENCADEADOS`. `bin/pre-push.sh:65`, `bin/tests/test_suite_uma_vez_por_arvore.sh:78`, `app/config/crons.py:1560`, `bin/encadeado.sh:73`, `bin/encadeado.sh:84`, `bin/tests/test_furo_encadeado_ao_cartorio.sh:85`, `bin/tests/test_furo_encadeado_ao_cartorio.sh:97` |
-
-## D5, os 14 selos e o vermelho registrado
-
-- **D5 cobre `escala_eventocelula.pedido_recalculo`.** A porta monta `autor_id` do autor ou da requisição, `motivo` da regeneração e `ator` de `ator_do_processo` ou do fallback, e faz o `INSERT`. O mascarador lê e regrava a coluna da sombra por `_base_manager.bulk_update`; o selo SQL lê o mesmo cadastro `R.JSON`. Os formatos de `motivo` e `ator` escritos por esse caminho viram hash. `autor_id` permanece correlacionável. O JSON mantém chaves, nulos e strings nos formatos aceitos. No plantio, `motivo='ana'` ficou literal. Valores históricos desse tipo [nao verificado]. `app/ponto/portas/celula.py:252`, `app/ponto/portas/celula.py:409`, `app/ponto/portas/celula.py:1085`, `app/ponto/portas/celula.py:1098`, `app/core/observ.py:22`, `bin/sombra_regras_pessoais.py:21`, `bin/sombra_regras_pessoais.py:29`, `bin/sombra_regras_pessoais.py:148`, `bin/sombra_mascara_pessoal.py:44`, `bin/sombra_selo_pessoal.py:82`.
-- **Leitores do pedido.** O reconciliador testa presença e carimbo e repassa o evento. O fechamento lê `motivo` para o registro e a causa da pauta, busca o usuário por `autor_id` e grava `ator` e `motivo` no audit log do veto. A foto E4B lê o JSON inteiro entre os campos concretos. `app/chamados/reconciliador.py:1591`, `app/chamados/reconciliador.py:1650`, `app/ponto/services/fechamento.py:624`, `app/ponto/services/fechamento.py:717`, `app/ponto/services/fechamento.py:1522`, `app/ponto/services/fechamento.py:1560`, `app/core/observ.py:137`, `app/chamados/services/foto_e4b.py:262`, `app/chamados/services/foto_e4b.py:281`.
-- **FILA de máscara.** `holerite_loteholerite.detalhe` fica fora. O motor grava identificador, nome extraído e nome do colaborador em `itens`; o identificador pode ser CPF conforme o formato. A prévia também grava `detalhe`, e a tela lê o placar. O nome da coluna não casa com o inventário por nomes, e `LoteHolerite` está fora de `R.JSON`. Linhas existentes na sombra ou em prod [nao verificado]. `app/holerite/models.py:23`, `app/holerite/motor.py:243`, `app/holerite/motor.py:373`, `app/holerite/motor.py:424`, `app/holerite/management/commands/processar_lote_holerite.py:137`, `app/holerite/views.py:1598`, `bin/sombra_regras_pessoais.py:144`, `bin/sombra_regras_pessoais.py:162`, `bin/sombra_selo_pessoal.py:30`.
-- **Os 14 selos.** Os seis esmeris põem os plantios nas cópias temporárias. `furo`, `rc_sem_colher`, `selo_nao_nasce_vazio` e as duas pistas também deslocaram as escritas de fixture. Os três restantes são `codex_limite`, `codex_sonda` e `suite_uma_vez_por_arvore`, com as sobras do bloqueio 2. A perda de prova identificada é a leitura do índice em `selo_nao_nasce_vazio`. JUIZ-FECHADA continua executando o bloco do wrapper e os casos de merge em seu repositório temporário, com a falha de preparo já apontada. `bin/tests/test_esmeril_batida_censo.sh:16`, `bin/tests/test_esmeril_celula_censo.sh:22`, `bin/tests/test_esmeril_chamado_censo.sh:21`, `bin/tests/test_esmeril_familias.sh:12`, `bin/tests/test_esmeril_turno_censo.sh:29`, `bin/tests/test_esmeril_vinculo_censo.sh:17`, `bin/tests/test_furo_encadeado_ao_cartorio.sh:23`, `bin/tests/test_rc_sem_colher_trava_vencida.sh:6`, `bin/tests/test_selo_nao_nasce_vazio.sh:54`, `bin/tests/test_suite_pista_c16.sh:5`, `bin/tests/test_suite_pouso_na_pista.sh:5`, `bin/tests/test_wrapper2_lista_fechada.sh:22`, `bin/tests/test_wrapper2_lista_fechada.sh:102`.
-- **Juiz, lista e relógio.** O delta acrescenta o cadastro D4 pedido, consumido pelo próprio censo. A máscara e o selo SQL compartilham o inventário. JUIZ-FECHADA continua no wrapper, lido e executado pelo disjuntor. As mudanças de tempo são da fixture do furo. O teto de 300 s e o lançador da bateria permanecem os do host. `bin/esmeril_chamado_censo.py:77`, `bin/esmeril_chamado_censo.py:174`, `bin/sombra_mascara_pessoal.py:44`, `bin/sombra_selo_pessoal.py:82`, `bin/codex_pergunta.sh:293`, `bin/disjuntor.py:3990`, `bin/tests/test_furo_encadeado_ao_cartorio.sh:76`, `bin/suite_impacto_host.sh:13`.
-- **FILA D6 e causa do vermelho.** O vermelho mostrado em `x_selo.log` vem só do L-111, **0 → 2**, por `irma_da_validacao` e `pais_segurados_pela_conversa`. O selo põe `rc=1` ali, mantém **0 → 0** escritores fora da porta e passa todos os plantios impressos. Na leitura separada da cópia, célula deu **6 → 7** e turno **3 → 5**, com `_dia_encerrado_puro` e `contador_pk_multipla_reivindicacao` no turno. O contador de juízes mudos ficou **0 → 0** e os literais caíram **13 → 12**. Esses resultados são da fila indicada no pedido. Outra causa para a execução registrada [nao verificado]. `x_selo.log:1`, `x_selo.log:6`, `x_selo.log:25`, `bin/tests/test_esmeril_chamado_censo.sh:44`, `bin/tests/test_esmeril_chamado_censo.sh:211`, `app/chamados/services/validacao.py:210`, `app/chamados/juizes.py:2830`, `bin/esmeril_celula_censo_de_hoje.txt:5`, `bin/esmeril_turno_censo_de_hoje.txt:5`, `bin/esmeril_turno_censo_de_hoje.txt:28`, `app/ponto/turnos.py:1882`, `app/ponto/turnos.py:2078`.
-
-## 12/12 11:05 · sessao ea504e9a94f9 · - · - · origem=Ronald (tmux)
-
-O GET já podia falhar pelas três rotas na base reconstruída. Reverti em memória o diff de `views_pend.py` e `pendencias.py` e obtive os dois blobs de pré-imagem declarados. O vínculo direto desses blobs com `7f73a7391` fica [nao verificado], pois a cópia veio sem `.git`. [x_diff.txt:1] [x_verif_c24.md:1]
-
-| Rota | Base reconstruída | c25 |
-|---|---|---|
-| Universo sem apuração | O GET chama `universo_empresa` na linha 26. Para um ativo não isento, sem agregado nem rótulo de régua, o serviço escolhe o vínculo `ativa=True` mais recente e consulta a janela até ontem. Dia sem célula nem folga explícita chega ao `int('')`. [app/relatorios/views_pend.py:26, base] [app/escala/services/furos_diarios.py:289] [app/escala/services/furos_diarios.py:315] [app/escala/models.py:825] | O pré-aviso lê só o vínculo de hoje pela porta canônica. A geradora legível que cobre hoje devolve zero avisos, e `universo_empresa` continua escolhendo o ativo ilegível. A exceção antecede a lista e o `render`. [app/relatorios/views_pend.py:21] [app/escala/alimentacao.py:281] [app/relatorios/views_pend.py:52] [app/relatorios/views_pend.py:115] |
-| Recomendação | Uma régua gravada que produza natureza sugerível chega a `com_direcao`. Ele carrega `ativa=True`. Com marcos válidos e sem isenção, `diagnostico_regua` consulta a amostra de 14 dias antes de contar batidas. Dia sem célula pode atingir o leitor semanal. [app/relatorios/views_pend.py:79, base] [app/escala/services/furos_diarios.py:304] [app/relatorios/pendencias.py:39] [app/relatorios/pendencias.py:73] [app/escala/regua_defesa.py:131] [app/escala/regua_defesa.py:143] | A chamada permanece. A classificação `CADASTRO_ILEGIVEL` fica fora de `SUGERIVEIS` quando o auxiliar detecta o caso, mas a geradora legível permite que a rota anterior de recomendação seja executada. [app/relatorios/views_pend.py:55] [app/relatorios/views_pend.py:109] [app/relatorios/pendencias.py:19] [app/relatorios/pendencias.py:39] |
-| Retidos | O classificador roda para os mensais da empresa antes de filtrar os motivos ou as linhas da tela. O caso deve passar rescisão, código e férias, ter zero horas sem feriado emitível e pelo menos duas batidas apuráveis. A varredura pode alcançar um dia sem célula com semanal ilegível antes do primeiro dia com previsto positivo. [app/relatorios/views_pend.py:59, base] [app/folha/export.py:890] [app/folha/export.py:972] [app/folha/export.py:1016] [app/folha/export.py:1040] [app/folha/export.py:1058] | Mesmo caminho. Já usa a porta canônica por dia e propaga quando ela escolhe o vínculo ilegível para um dia que exige aritmética. Os avisos da view não limitam os mensais consultados. [app/relatorios/views_pend.py:88] [app/relatorios/views_pend.py:111] [app/escala/utils.py:2355] [app/escala/utils.py:2421] [app/escala/models.py:1097] |
-
-Além do ensaio da primeira rota nos laudos, reproduzi as duas últimas em memória nas duas versões, usando as funções reais a partir do agregado, com consultas e `_base` dublados. Nos quatro casos o erro foi `ValueError: invalid literal for int() with base 10: ''`, na linha 833 da base reconstruída e na linha 825 da c25. GET Django completo e incidência em produção [nao verificado]. [x_verif_c24.md:1] [app/relatorios/pendencias.py:82] [app/folha/export.py:1058] [app/escala/models.py:825]
-
-O recorte **B** mantém validação de intervalo e uma lista que o DP consiga abrir diretamente. A cura de `universo_empresa` e da seleção da recomendação cabe em ESTRUTURA, com a porta de vínculo por dia e o selo da fila `[5]`. A rota Retidos requer tratar o contrato do classificador que já usa a porta canônica em trabalho próprio de Folha/ESTRUTURA. A correção dos tipos semanais ilegíveis cabe a CADASTRO/DP. Uma rota independente só para a lista atende ao aval se o verificador certificar seu acesso real e mantiver explícito o achado na tela geral. [x_aval_1615.txt:1] [x_decide_b2.md:1] [app/docs/LEIS.md:59] [app/docs/LEIS.md:60] [app/docs/LEIS.md:122] [app/docs/CORTES.md:435] [app/docs/BACKLOG.md:814] [app/relatorios/urls.py:38]
-
-## 12/12 11:05 · sessao 1f0a49d0528b · - · - · origem=Ronald (tmux)
-
-**DECIDIDO PELA LEI L-004, L-099 e LEI-AKITA 1/2/9: B | contestavel.** Retirar o acoplamento da lista ao GET de Pendências e a classificação nova de semanal ilegível por colaborador. O corte 1615 autoriza dois entregáveis, a validação na origem e uma lista de tipos vigentes ao DP. Ele não fixa a rota da lista. O LACO exige aplicar e registrar a decisão antes de novo construtor. [x_aval_1615.txt:1] [CLAUDE.md:11] [CLAUDE.md:31] [CLAUDE.md:185] [CLAUDE.md:193] [app/docs/LEIS.md:62] [app/docs/LEIS.md:122] [.claude/skills/paradas-e-avais/SKILL.md:40]
-
-**Recorte e RED.** A lista pode entrar em Tipos de Escala, cuja rota e autorização já existem. Consultar a vigência pelo `q_vinculo_cobre_a_data` e deduplicar tipos. A lista lê as ocorrências do juiz de cadastro sem chamar o leitor semanal para decidir a pausa. Usar o GET real para provar uma linha da 157 sintética, cobertura inclusiva no fim, exclusão de passado/futuro/sem vigência, duas ocorrências HPD e o contraexemplo de padrão irregular com HPD válido. A geradora legível com ativo semanal ilegível não deve impedir a nova lista. Para a origem, testar o `save()` com períodos de 12 h/0 min e 9 h/59 min, com a mensagem exata, e o par correto de 9 h/60 min. Preservar a validação preexistente de 15 min. A c25 filtra indenizável na lista e a guarda genérica ainda a alcança. O rótulo SDF é manual, e uma autoridade SDF aplicável em `TipoEscala` [nao verificado]. O BACKLOG registra que SDF usa o ciclo semanal e que o cadastro dedicado O275 estava retido. A certificação literal exige demonstrar as exceções pelo cadastro, sem inventar classificação. [app/escala/urls.py:12] [app/escala/views.py:80] [app/templates/escala/tipos_lista.html:21] [app/escala/alimentacao.py:227] [app/relatorios/pendencias.py:137] [app/relatorios/pendencias.py:165] [app/escala/models.py:17] [app/escala/models.py:577] [app/escala/models.py:782] [app/templates/relatorios/pendencias_cadastro.html:25] [app/docs/BACKLOG.md:1745] [app/docs/BACKLOG.md:1747] [CLAUDE.md:22]
-
-**Fila.** O GET antigo continua com suas três rotas para a exceção. A dependência deixa o caminho novo, enquanto o defeito estrutural conserva dono e RED em `PERGUNTA-SEM-SELO [5]`, com `universo_empresa`, o ativo em `com_direcao`, o encadeamento de consulta da folha e os deltas do Ranking. A migração que quitar a entrada tira `ABERTO` no mesmo ato. O semanal ilegível é CADASTRO para o DP. A validação de entrada semanal deve seguir no dono do campo, fora da obra de intervalo, sem alteração de dados. O relógio interno e a divergência HPD `'00'` contra a grade merecem fila com evidência própria, não alteração do motor nem da folha nesta entrega. [app/docs/BACKLOG.md:814] [app/docs/CORTES.md:435] [app/docs/CORTES.md:439] [app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:228] [app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:354] [app/relatorios/pendencias.py:76] [app/relatorios/views_pend.py:88] [app/escala/services/furos_diarios.py:167] [app/escala/models.py:224] [app/escala/models.py:677] [app/docs/LEIS.md:138]
-
-Reconstruí somente em memória a preimagem `views_pend.py`, cujo Git blob `d59c7a3cbbb81f0dd3a0124de648d71d9623094c` bate com `x_diff.txt`. Na base reconstruída as chamadas já estão a `:26` (`universo_empresa`), `:79` (`com_direcao`), `:81` (`_retidos_por_cadastro`) e `:59` (`classificar_export`). Na c25 estão a `:52`, `:109`, `:111` e `:88`. Os seis pós-blobs com cabeçalhos no diff colado batem com a cópia. Vínculo Git entre a preimagem e 7f73a7391, sétimo pós-blob referido no laudo, produção e suite de pouso [nao verificado]. [x_diff.txt:1] [app/relatorios/views_pend.py:52] [app/relatorios/views_pend.py:88] [app/relatorios/views_pend.py:109] [x_verif_c25.md:3]
-
-_12688 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12691 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
