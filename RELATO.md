@@ -1,6 +1,8 @@
 
 RESPONDIDA por CONSUMO-PRIMEIRO-1212-1228 (12:26): PAREI: ! CLEAR | espera Ronald
 
+PAREI: ! CLEAR | espera Ronald
+
 PAREI: censo-RETRATO-CAI-NO-LINK | espera Codex -- RESPONDIDA por brief.md 12:18 (disjuntor --censo rc=0)
 
 RESPONDIDA por clear_auto (12:08): PAREI: ! CLEAR | espera Ronald
@@ -3431,6 +3433,8 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 12:28 colhido LIMPEZA-2-ALARME-1212-0850 logs/LIMPEZA-2-ALARME-1212-0850/ver_c7/r.rc (12:25 rc=0): bloqueia 2 (comando do runner sem aspas e nome partido por aspas passam no selo). LACO: c6 e c7 com 2 no mesmo test_fabricante_seco.sh; DESPACHO LIMPEZA-2-ALARME-1212-0850: laco_c7 -> Codex leitura; sem construtor ate decidir.
 - 12:28 DIETA-CODEX c060081f4 (c91ca7d15 sobre a SELO-SO c6): guardado=47273041... igual ao do laudo das 01:09, recibo vale. PETREA-CODEX 2acc65574 sobre ela; a inteira das 10:05 tinha saido rc 71 (infra). No ar: inteira de pouso das duas (pista3), selos vizinhos (11 e 24) e integral dos 3 selos longos (DIETA, depois PETREA).
 - 12:28 DESPACHO CONSUMO-PRIMEIRO-1212-1228: provas e pousos -> sessao | opus final da PETREA (bin/tests/*.ref exige APROVA-DIFF) -> opus verificador, depois da inteira | a clausula sozinha nao solta a trava do wrapper: a troca dele segue na obra PETREA-CODEX-1212-0945, depois do comboio.
+- 12:29 colhido PAR-PELO-TURNO logs/PAR-PELO-TURNO/construtor_p35t/r.rc (12:28 rc=0): 16 arquivos de teste; ensaio sem banco 54 de 55; aberto o DSR da heranca (test_ramo2_heranca_vao.py:515), a conferir na volta com a p35m.
+- 12:29 colhido RETRATO-CAI-NO-LINK logs/RETRATO-CAI-NO-LINK/construtor_c1/r.rc (12:29 rc=0): diff lido, commit 74dc9492a na copia; recorte com RED da base e 4 mutantes no ar. Pousos DIETA e PETREA com lanca.sh pronto (pouso_p1), encadeados no da SELO-SO.
 POUSADA CATRACA-SEM-LINHA (16:24; merge 619378aa5, deploy ok, logs/CATRACA-SEM-LINHA/pouso/r.rc): DESENHO CATRACA-SEM-LINHA: lei=juiz unico pergunta=a reprovacao c2f (trilha de commit, citacoes falsas de app/r.md) curada por squash 2011c121d sem mudar a arvore solta o merge com a arvore bf6c2f3e5 igual a reprovada? sim, aval LIBERA-B3-CATRACA-0512-1515 (16:23), contagens lidas de uma fonte so em app/core/medida_turno_do_par.py:228
 RESPONDIDA por LIBERA-B3-CATRACA-0512-1515 (16:23; DESENHO lei=juiz unico, pouso relancado logs/CATRACA-SEM-LINHA/pouso/r.rc): era: PAREI: ! B3-CATRACA-SEM-LINHA | espera Ronald -- pouso recusado pelo B3 (logs/CATRACA-SEM-LINHA/pouso/pouso.log, rc=3 14:40; merge abortado, main intacta): a reprovacao c2f foi de TRILHA DE COMMIT (citacoes falsas de app/r.md nos corpos), curada pelo squash 2011c121d SEM mudar a arvore; o opus final NOVO APROVOU com ERRO-BOBO arvore=bf6c2f3e5 (laudo logs/CATRACA-SEM-LINHA/final/laudo_final_novo.md), mas bf6c2f3e5 == a reprovada 4f153ae42 fora de app/docs (git diff vazio), e o B3 so solta por ERRO-BOBO arvore que DIFERE de toda reprovada (bin/disjuntor.py::_prova_solta). Arvore pronta: commit 2011c121d, inteira_c2f verde, lanca.sh pronto em logs/CATRACA-SEM-LINHA/pouso/. Trava o pouso do DIA (ordem RAMO2 -> CATRACA -> DIA); as voltas seguem.
 
