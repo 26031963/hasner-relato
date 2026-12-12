@@ -1,7 +1,312 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 14:33** · publicado em **12/12/2026 14:37** (UTC-3)
+> Ultima resposta processada: **12/12/2026 14:45** · publicado em **12/12/2026 14:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 14:45 · sessao efafd2f5518a · LIMPEZA-3-DISCO-1212-1318 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir suite, motivo do RED e mutantes, depois opus verificar | onde: bin/tests/test_retencao_copias.sh:128
+
+O produtor `wt` faz a prova por cópia. O comando `--publicar-plano-wt` grava até 60 itens no RELATO fonte. A CLI e o timer exigem o mesmo bloco no commit anunciado pelo `origin` e reconferem cada item sob o `flock` da cópia. A baixa grava a ref de rescaldo antes de `git worktree remove` e tenta `git branch -d` após a remoção. `bin/retencao_disco.py:766`, `bin/retencao_disco.py:782`, `bin/retencao_disco.py:803`, `bin/retencao_disco.py:851`, `bin/retencao_disco.py:880`, `bin/retencao_disco.py:1068`
+
+O selo passou nas etapas **a, b, c e d**, com apply apenas em fixtures temporárias e pushes para origins bare locais. Na base, o RED mostrou a ausência da interface do produtor. Com os mutantes abaixo, as asserções das regras falharam. As seções F, G e R do selo vigente também passaram em execução local. Produção, ganho em disco e certificação pelo Code e pelo opus [nao verificado]. `bin/tests/test_retencao_copias.sh:128`, `bin/tests/test_retencao_copias.sh:204`, `bin/tests/test_retencao_copias.sh:228`, `bin/tests/test_retencao_copias.sh:287`, `bin/tests/test_disco_estado.sh:408`, `bin/tests/test_disco_estado.sh:443`, `bin/tests/test_disco_estado.sh:594`
+
+### r.md
+
+- `retencao_disco.py` ficou com **457 linhas adicionadas**, 107 acima do alvo. O excedente cobre o alcance das falhas de projeção, a resolução de montagens e o transporte Git com prazo. O selo ficou com **312 linhas**, 62 acima do alvo, para executar a baixa das vizinhas e testar separadamente os estados de publicação. `bin/retencao_disco.py:513`, `bin/retencao_disco.py:545`, `bin/retencao_disco.py:681`, `bin/tests/test_retencao_copias.sh:128`, `bin/tests/test_retencao_copias.sh:228`, `bin/tests/test_retencao_copias.sh:312`
+- Para o opus, manter as provas de teto e trava nas seções F e G. Na seção R, acrescentar um cenário com plano publicado num origin bare, uma baixa `wt` concluída e uma falha injetada antes do próximo item. Conferir a linha `remove-item` e os registros de `df` antes e depois. `bin/tests/test_disco_estado.sh:408`, `bin/tests/test_disco_estado.sh:443`, `bin/tests/test_disco_estado.sh:594`, `bin/retencao_disco.py:883`, `bin/retencao_disco.py:950`
+
+### Mutantes
+
+**a. Vetos por cópia.** A asserção que exige `FICA` com o motivo da cópia vetada falha em cada subcaso. `bin/tests/test_retencao_copias.sh:89`, `bin/tests/test_retencao_copias.sh:128`
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -842,6 +842,6 @@
+             try:
+                 _wt_prazo(restante)
+-                if (p in (principal, raiz) or branch == 'refs/heads/main' or p.name == 'wt-vigia-tmux-132928'
+-                        or proibido(str(p)) or not WT_NOME.fullmatch(p.name) or p.resolve() != p or bloqueada
++                if (p in (principal, raiz) or branch == 'refs/heads/main' or False
++                        or not WT_NOME.fullmatch(p.name) or p.resolve() != p or bloqueada
+                         or not sha or p in contem_copia):
+                     raise WtConserva('guarda de caminho ou registro Git')
+@@ -851,9 +851,9 @@
+                 try:
+                     try:
+-                        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
++                        pass
+                     except BlockingIOError as e:
+                         raise WtConserva('flock da copia ocupado') from e
+                     ino = os.fstat(fd)
+-                    for marcador in ('.recusa', 'LEASE_PERDIDA'):
++                    for marcador in ('LEASE_PERDIDA',):
+                         if _wt_marcador(p, marcador):
+                             raise WtConserva(f'{marcador} na copia')
+@@ -864,7 +864,5 @@
+                     if provas is None or aplicar:
+                         provas = _wt_provas(raiz, restante)
+-                    _wt_trilha(p, nasceu, provas)
+                     _wt_git(p, sha, branch, git, restante, comum)
+-                    _wt_uso(p, restante, fd)
+                     tam = int(_wt_cmd(restante, ['du', '-sxB1', '--', str(p)]).stdout.split()[0])
+                     prova = hashlib.sha256(os.fsencode(repr((str(p), sha, branch, nascimento, ino.st_dev,
+```
+
+**a. Controle da própria trava.** A asserção que exige `SAIRIA` quando o único FD da cópia é o da inspeção falha. `bin/tests/test_retencao_copias.sh:186`
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -742,6 +742,4 @@
+                 raise WtConserva(f'uso vivo por cwd do pid {proc.name}')
+             for fd in (proc / 'fd').iterdir():
+-                if proc.name == str(os.getpid()) and fd.name == str(trava_fd):
+-                    continue  # o descritor é a própria trava da inspeção
+                 try:
+                     alvo = os.readlink(fd).removesuffix(' (deleted)')
+```
+
+**b. Limpeza, ancestralidade e idade.** A asserção `FICA` falha para a cópia suja, com ignorado real, fora da `main` ou com exatamente 72 h. `bin/tests/test_retencao_copias.sh:89`, `bin/tests/test_retencao_copias.sh:204`
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -659,12 +659,8 @@
+     if estado.stdout.splitlines() != [str(p), comum, sha] or ref != branch:
+         raise WtConserva('registro, HEAD ou branch divergente')
+-    if git('merge-base', '--is-ancestor', sha, 'refs/heads/main', aceitos=(0, 1)).returncode:
+-        raise WtConserva('HEAD fora da main')
+     status = cmd('status', '--porcelain', '-z', '--ignored=matching', '--untracked-files=all',
+                  '--ignore-submodules=none').stdout
+     for linha in filter(None, status.split('\0')):
+         _wt_prazo(restante)
+-        if linha[:2] not in ('!!', '??') or not _wt_residuo(p, linha[3:]):
+-            raise WtConserva('copia suja (ignorado real)' if linha.startswith('!! ') else 'copia suja')
+ 
+ 
+@@ -860,6 +856,4 @@
+                     nascimento = _wt_cmd(restante, ['stat', '-c', '%W %w', str(p)]).stdout.strip()
+                     nasceu = int(nascimento.split()[0])
+-                    if nasceu <= 0 or agora - nasceu <= 3 * D:
+-                        raise WtConserva('idade sem prova de criacao ha mais de 72 h')
+                     if provas is None or aplicar:
+                         provas = _wt_provas(raiz, restante)
+```
+
+**c. Porta de publicação.** Falham as asserções de plano ausente, sem push, divergente e de baixa exclusiva do item idêntico. `bin/tests/test_retencao_copias.sh:252`, `bin/tests/test_retencao_copias.sh:263`, `bin/tests/test_retencao_copias.sh:272`, `bin/tests/test_retencao_copias.sh:281`
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -823,7 +823,4 @@
+         restante = lambda: saldo_total() - 2.2
+     try:
+-        plano = _wt_publicado(raiz, restante) if aplicar else set()
+-        if aplicar and not plano:
+-            return 'wt', acao, 0, 0
+ 
+         def git(*a, **kw):
+@@ -835,9 +832,6 @@
+         comum = git('rev-parse', '--path-format=absolute', '--git-common-dir').stdout.strip()
+         contem_copia = {pai for p, *_ in registros for pai in p.parents}
+-        nomes = {nome for nome, _, _ in plano}
+         provas = None
+         for p, sha, branch, bloqueada in sorted(registros):
+-            if aplicar and p.name not in nomes:
+-                continue
+             try:
+                 _wt_prazo(restante)
+@@ -872,6 +866,4 @@
+                     item = p.name, tam, prova
+                     if aplicar:
+-                        if item not in plano:
+-                            raise WtConserva('item divergente do plano publicado') [nao verificado]
+                         st = p.stat(follow_symlinks=False)
+                         if (st.st_dev, st.st_ino) != (ino.st_dev, ino.st_ino):
+```
+
+**d. Teto.** Falha a asserção `subprocesso ultrapassou o teto`. `bin/tests/test_retencao_copias.sh:304`
+
+```diff
+--- a/bin/retencao_disco.py
++++ b/bin/retencao_disco.py
+@@ -513,5 +513,5 @@
+ 
+ def _wt_cmd(restante, args, aceitos=(0,)):
+-    saldo = _wt_prazo(restante)
++    saldo = 60
+     try:
+         # O timeout externo alcança o grupo, inclusive transportes filhos do Git.
+```
+
+## 12/12 14:45 · sessao b0f69f8041b7 · CRON-NAO-CABE-SOMBRA-87-MIN · verificador · origem=Code
+
+RESUMO: vermelho | bloqueia 3 | proximo: devolver ao chat a divergencia dos prazos e a necessidade de corrigir medidor e placar antes do pouso | onde: bin/encadeado.sh:88
+
+## 1. Grade de dinheiro, lavra, export e retrato
+
+A tabela compara a base do diff com a c22. Os horários são diários, salvo indicação. `—` na coluna de argumentos indica que a grade não passa argumento próprio. Os comandos Django recebem `--schema=juliani` nos dois lados. `N` indica um disparo para cada empresa, na ordem **2, 3, 4**. Nas linhas de relógio, `depende` declara a ordem para os contratos e o placar. A espera por arquivo acontece nos elos. O crontab efetivamente instalado e o impacto em valores de folha ficam [nao verificado]. `app/config/crons.py:17–38,1958–1978,2020–2040`, `app/core/management/commands/pipeline_placar.py:14,128–134`, `bin/encadeado.sh:88–107`.
+
+| Comando | Argumentos nos dois lados | `--apply` | Dependência nos dois lados | Base → c22 e mudança além do horário |
+|---|---|---|---|---|
+| `gerar_celulas` | — | Não | `lavrar_foto_folgas`, declarada | **05:50 → 05:50**. Célula criada pode disparar recálculo mensal. `app/config/crons.py:467–468,1235–1244`, `app/ponto/portas/celula.py:1066`. |
+| `vigia_de_hora` | `--empresa N --apply` | Sim | Nenhuma declarada | **A cada 10 min → igual**, empresas no mesmo minuto. Julga pelo cartório e emite evento de prazo. `app/config/crons.py:401–404`, `app/ponto/services/vigia_de_hora.py:103–124,181–186`. |
+| `consumir_eventos_celula` | — | Não | Lê o outbox, sem espera de arquivo | **A cada minuto → igual**. O consumidor pode aplicar decisão de HE. `app/config/crons.py:429–430`, `app/chamados/reconciliador.py:1609`, `app/ponto/services/ponta_pequena.py:86–105`, `app/ponto/portas/he.py:245–250,409–411`. |
+| `pre_fechamento` | `--apply` | Sim | Nenhuma | **05:25 → 05:35**. A entrada muda só de hora. O comando grava pauta do DP. `app/config/crons.py:445–448`, `app/folha/management/commands/pre_fechamento.py:7–14,55–65`. |
+| `lavrar_foto_folgas` | `--apply` | Sim | Nenhuma | **05:47 → 05:47**. A foto alimenta a geração de células. `app/config/crons.py:449–468`. |
+| `termometro_regua` | `--avaliar --lavrar` | Não | `gerar_celulas`, declarada | **06:00 → 06:00**. `app/config/crons.py:468–470`. |
+| `reconciliar_grade` | `--empresa 2,3,4` em uma chamada | Não | `gerar_celulas` e `termometro_regua`, declaradas | **06:20 → 06:19**. Só o horário. É a dependência declarada do cartório e do detector. `app/config/crons.py:502–504,657,672`. |
+| `processar_cartorio` | `--empresa N --apply` | Sim | `reconciliar_grade`, declarada. Ao terminar, chama a corrente em cada empresa | **06:27/06:29/06:31 → 06:27/07:10/07:22**. Passo de 2 min vira `(0,43,55)`, com virada de hora. A chamada `--corrente processar_cartorio` permanece, mas a espera do primeiro elo muda. A lavra pode disparar recálculo. `app/config/crons.py:29–38,672,1606–1634,2029–2040`, `app/ponto/services/cartorio.py:2183–2213`, `app/ponto/portas/celula.py:1115–1134,1374–1394`. |
+| `supra_juiz` | `--empresa N --executar` | Não, escreve com `--executar` | `processar_cartorio`, declarada | **06:54/06:56/06:58 → 07:31/07:34/07:35**. Passo de 2 min vira `(0,3,4)`, alterando o espaçamento. Continua a retratar cobranças pela porta. `app/config/crons.py:29,649`, `app/ponto/management/commands/supra_juiz.py:205–219`. |
+| `supra_juiz` | `--empresa N --encerrada --alarme` | Não | `apurar_furos_diarios`, declarada | **07:25/07:27/07:29 → 08:11/08:14/08:15**. Mesmo ajuste de passo. Vigia da competência anterior. `app/config/crons.py:652`, `app/docs/CRONS.md:128–132`. |
+| `supra_juiz` | `--empresa N --alarme` | Não | `apurar_furos_diarios`, declarada | **07:33/07:35/07:37 → 08:20/08:23/08:24**. Mesmo ajuste de passo. Vigia da competência corrente. `app/config/crons.py:656`, `app/docs/CRONS.md:133–135`. |
+| `flip_automatico` | `--competencia --apply` | Sim | `detectar_par_relampago` e `processar_cartorio`, declaradas | **07:12 → 07:49**. Só o horário da entrada. A mudança de tipo pode disparar `recalcular_por_evento` e chegar a `recalcular_fechamento_mes`. `app/config/crons.py:757`, `app/ponto/management/commands/flip_automatico.py:64–91`, `app/ponto/services/flip_batida.py:49–54`, `app/ponto/registro_batida.py:254–262,358–373`, `app/ponto/services/fechamento.py:2188–2195`. |
+| `detectar_par_relampago` | `--dias 2 --apply` | Sim | `reconciliar_grade`, declarada | **06:26 → 06:26**. A linha é contexto inalterado no diff. A escrita é do sinal para revisão. `app/config/crons.py:657`, `app/ponto/management/commands/detectar_par_relampago.py:244–278`. |
+
+Também conferi as lavras fixas que mudam de hora. Em cada linha abaixo, comando, argumentos e dependência declarada valem na base e na c22. `--lavrar` está escrito onde é a flag usada. `app/config/crons.py:529–580,647,693–699`.
+
+| Lavra | Argumentos | `--apply` | Dependência declarada | Base → c22 |
+|---|---|---|---|---|
+| `lavrar_fase_conflitante`, `lavrar_vigencia_sem_trilha`, `lavrar_vigencia_impossivel` | `--apply` | Sim | `reconciliar_vinculo` | **07:14/07:16/07:17 → 07:53/07:55/08:16**. `app/config/crons.py:541–546`. |
+| `lavrar_teto_do_dia` | `--apply` | Sim | `supra_juiz` | **07:42 → 08:28**. `app/config/crons.py:555–563`. |
+| `lavrar_jornada_lixo` | `--apply` | Sim | Nenhuma | **07:31 → 08:29**. `app/config/crons.py:574–580`. |
+| `lavrar_previsto_cego` | `--apply` | Sim | `reconciliar_vinculo` | **07:33 → 08:30**. `app/config/crons.py:548–556`. |
+| `lavrar_furo_sem_canal` | `--apply` | Sim | `processar_cartorio` | **07:36 → 08:31**. `app/config/crons.py:564–572`. |
+| `detectar_vinculo_divergente` | `--lavrar` | Não | `detectar_par_relampago` | Segundas **06:52 → 07:36**. `app/config/crons.py:647`. |
+| `censo_fase_12x36` | `--min-plantoes 6 --lavrar` | Não | `reconciliar_vinculo` | **07:38 → 08:33**. `app/config/crons.py:686–694`. |
+| `esmeril_espelho` | `--apply` | Sim | `processar_cartorio` | **08:30 → 08:52**. `app/config/crons.py:695`. |
+
+**Corrente por arquivo.** Nenhum elo tinha ou ganha horário próprio. Os comandos, argumentos de negócio e arquivos esperados permanecem. O quarto argumento **do wrapper** muda em todos os elos, de teto contado a partir do início da espera para `prazo_epoch` absoluto. O primeiro prazo na c22 é **07:28:27** (`07:22 + 87 s + 5 min`). Cada prazo seguinte soma a duração orçada do elo anterior. O wrapper só verifica o limite enquanto falta carimbo. As horas abaixo são **limites para a espera**, não horários de disparo. `app/config/crons.py:1641–1647,1973–2001`, `app/core/management/commands/crons.py:41–48`, `app/config/orcamento_cron.py:32–50`, `app/config/crons_duracao.json:10–124`, `bin/encadeado.sh:70–99` e lado removido no `x_diff_c22a.patch`.
+
+| Comando do elo | Argumentos em ambos | `--apply` | Carimbo esperado em ambos | Base, espera relativa → c22, prazo |
+|---|---|---|---|---|
+| `apurar_furos_diarios` | — | Não | `processar_cartorio`, empresas 2/3/4 | **900 s → 07:28:27**. `app/config/crons.py:1641–1647`. |
+| `disparar_perguntas_competencia` | `--comp-corrente --alarme` | Não | `apurar_furos_diarios` | **900 s → 07:29:48**. `app/config/crons.py:1658–1660`. |
+| `reconciliar_perguntas_orfas` | `--alarme` | Não | `disparar_perguntas_competencia` | **900 s → 07:31:36**. `app/config/crons.py:1663–1664`. |
+| `lavrar_deslogados` | `--apply` | Sim | `reconciliar_perguntas_orfas` | **900 s → 07:32:06**. `app/config/crons.py:1676–1678`. |
+| `lavrar_he_pendente` | `--apply` | Sim | `lavrar_deslogados` | **1.800 s → 07:32:36**. `app/config/crons.py:1692–1694`. |
+| `recusar_ponta_pequena` | `--alarme` | Não | `lavrar_he_pendente` | **900 s → 08:27:20**. `app/config/crons.py:1696–1707`. |
+| `vigiar_txt_dominio` | `--alarme` | Não | `recusar_ponta_pequena` | **900 s → 08:29:04**. Compara o TXT vigente. `app/config/crons.py:1730–1732`, `app/folha/management/commands/vigiar_txt_dominio.py:8–10`. |
+| `lavrar_retrato_folha` | `--apply` | Sim | `vigiar_txt_dominio` | **900 s → 08:30:00**. Grava o retrato da folha. `app/config/crons.py:1770–1772`, `app/folha/management/commands/lavrar_retrato_folha.py:65–81`. |
+| `vigiar_pausa_export` | `--alarme` | Não | `lavrar_retrato_folha` | **900 s → 08:31:18**. `app/config/crons.py:1794–1796`. |
+| `vigiar_retido_calado` | `--alarme` | Não | `vigiar_pausa_export` | **900 s → 08:31:48**. `app/config/crons.py:1801–1803`. |
+| `vigiar_fio_morto` | `--alarme --alarme-passivo` | Não | `vigiar_pausa_export` | **900 s → 08:32:18**. `app/config/crons.py:1857–1859`. |
+| `vigiar_carimbo_sem_registro` | `--alarme` | Não | `vigiar_fio_morto` | **900 s → 08:38:33**. `app/config/crons.py:1895–1897`. |
+| `vigiar_ausencia_x_veredito` | `--alarme` | Não | `vigiar_carimbo_sem_registro` | **900 s → 08:39:45**. `app/config/crons.py:1902–1904`. |
+| `vigia_pareador_celula` | `--alarme` | Não | `vigiar_ausencia_x_veredito` | **900 s → 08:40:15**. `app/config/crons.py:1908–1910`. |
+| `lavrar_cxr_do_motor` | `--apply` | Sim | `vigia_pareador_celula` | **900 s → 08:40:45**. `app/config/crons.py:1919–1921`. |
+| `selo_leitores_no_mesmo_numero` | `--rollout --origem cron` | Não, carimba sem a flag | `lavrar_cxr_do_motor` | **900 s → 08:58:18**. Carimba a porta do export. `app/config/crons.py:1922–1931`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:83–86,343–351`. |
+
+O recálculo avulso de competência e a emissão de novo TXT ficam por ato. Na grade, o recálculo pode nascer dos eventos acima. Os elos do export conferem o TXT, vigiam a porta e lavram a medição que a porta lê. `app/config/crons.py:1106–1110,1235–1244,1730–1732,1794–1796,1922–1931`.
+
+## 2. Detector e conta da duração
+
+- **Detector.** A chamada de negócio exata é `docker exec saas_core python manage.py tenant_command detectar_par_relampago --schema=juliani --dias 2 --apply`. Confere com o resultado pedido no aval. A remoção do `--retratar` já está na base exibida pelo diff, e o parser da c22 registra a retirada das opções do auto-retratador. O único dry do aval usa a mesma chamada sem `--apply`, e a contagem sai em `DRY: N candidato(s) a sinal`. Contagem real [nao verificado]. `cron_pousa_1212_1440.txt:1`, `app/config/crons.py:17–21,657,2020–2029`, `app/ponto/management/commands/detectar_par_relampago.py:214–228,274–278`.
+- **Duração.** A fórmula continua **p95 da janela de sete dias × 1,5, arredondado e com piso de 30 s**. Mudam as amostras e o uso da medida: a grade instalada passa a filtrar a hora, a chave ganha empresa, o filtro aceita `exit 0/2`, o orçamento passa a usar cada disparo e a espera da corrente passa a usar prazo absoluto. A sombra passa a começar no piso **00:13**, com `--dump-agora`, e a medida verifica se cabe antes de **04:00**. `bin/crons_duracao.py:31–74,77–118`, `app/config/orcamento_cron.py:11–50,67–112`, `app/config/crons.py:224–242,284–305,384–388`.
+- **Palavra anterior.** O orçamento por **nome + empresa** está no `POUSA-E-RESPONDE-0512-1045`. O `CRON-TETO-DA-GRADE-0612-0020` autorizou expressamente substituir os 900 s do primeiro elo por **disparo + maior passo + duração da última empresa + folga**. A virada da sombra está no `SOMBRA-DA-VIRADA-0412-0610`, e o dump próprio está na decisão registrada no RELATO. O uso do crontab instalado também aparece na entrega registrada. Um corte literal do Ronald aprovando a classificação específica por `exit 0/2` ou a fórmula de acumulação para cada elo posterior fica [nao verificado]. `app/docs/PROMPTS.md:3467,3527,3530–3531,3560`, `app/docs/RELATO.md:3221,8066`, `bin/crons_duracao.py:35–36`, `app/config/orcamento_cron.py:40–50`.
+
+## 3. Bloqueios e resposta à conferência anterior
+
+1. **O aval resolveu o horário do flip. Ainda há divergência de escopo na espera da corrente.** Os horários novos, inclusive o `07:12 → 07:49`, estão expressamente aceitos. Para os elos de folha e export, porém, a c22 muda quando a falta do mesmo arquivo impede a execução. Isso é uma mudança operacional da dependência, além da mudança de horário. O teto derivado já tinha aval anterior, mas o texto de 14:40 proíbe mudar a dependência de cron de dinheiro e não nomeia essa exceção. Pela L-004, a conferência volta ao chat para fechar esse ponto. `cron_pousa_1212_1440.txt:1`, `app/config/crons.py:757,1770–1772,1929–1931`, `bin/encadeado.sh:70–99`, `app/docs/PROMPTS.md:3560`, `app/docs/LEIS.md:62`, `CLAUDE.md:31–32`.
+2. **O medidor ainda admite ensaio `FALHOU`.** A distinção do `check` foi corrigida para render falho `1` e diff encontrado `2`. A sombra, porém, pode gravar `FALHOU` e sair pelo `echo` final com `0`, que o medidor aceita. O filtro semanal também compara hora e minuto sem conferir o dia da semana. O aval novo não responde a esse ponto. É bug no caminho que esta obra muda, e a LEI-AKITA 6 manda curá-lo antes de fechar a fatia. Ocorrência no host [nao verificado]. `bin/crons.sh:18–23`, `bin/sombra.sh:526–539,583`, `bin/crons_duracao.py:35–36,92–101`, `app/config/crons.py:2464–2480`, `CLAUDE.md:9,24–25`.
+3. **O falso alarme do placar continua e já existe na base.** O diff muda `esperados()` para usar o deslocamento por empresa. O lookup de dependência permanece: `detectar_intervalo_ausente/-` procura `processar_cartorio/-`, enquanto o calendário do cartório cria chaves `2`, `3` e `4`. A base já expandia as empresas e já tinha a mesma aresta e o mesmo lookup. As “91 entradas sem erro” registradas no `PROXIMO` não demonstram essa consulta, e a entrada das 14:02 manda a cura para a próxima árvore. O aval novo não resolve o achado. A LEI-AKITA 6 também se aplica aqui. Alarmes reais [nao verificado]. `app/core/management/commands/pipeline_placar.py:40–53,128–134`, `app/config/crons.py:534,672`, `x_diff_c22a.patch` (hunks de `esperados` e dessas duas entradas), `logs/CRON-NAO-CABE-SOMBRA-87-MIN/PROXIMO.md:2,30` (anexo), `CLAUDE.md:9,24–25`.
+
+## 4. Rito e demais divergências
+
+- **Inteira, integral, recibo e vez.** As condições do aval cabem no `PROXIMO`. O anexo registra a inteira c22 verde às 13:50. Integral dos três selos, laudo final com **EFEITO**, recibo `APROVA-DIFF` do diff que pousa e chegada da vez ficam [nao verificado]. Se a cura exigir remontagem, a certificação e o recibo precisam corresponder à nova árvore. A L-105 pede pouso próprio para instrumento, separado de produto. A L-126 atribui a execução em produção ao Code. `cron_pousa_1212_1440.txt:1`, `logs/CRON-NAO-CABE-SOMBRA-87-MIN/PROXIMO.md:2,19,27,29–30` (anexo), `app/docs/LEIS.md:131,133,147`, `.claude/skills/raias-e-pouso/SKILL.md:41–49`, `.claude/skills/codex-e-agentes/SKILL.md:28–34`.
+- **Ordem compatível com o ato único.** Guardar `crontab -l` na pasta da obra antes da troca. Fazer **merge → commit → `bin/deploy.sh`** sem intercalar outra etapa. Com a árvore nova disponível ao render, fazer `install --seco`, o dry único com contagem no RELATO, `install` e `check`. O backup automático do `install` usa outro caminho. O `install` substitui o crontab inteiro e pode sair `0` mesmo se `crontab -` falhar, por isso o `check` verde é a confirmação prevista no rito. Prévia, backup, dry, instalação e check no host [nao verificado]. `cron_pousa_1212_1440.txt:1`, `logs/CRON-NAO-CABE-SOMBRA-87-MIN/PROXIMO.md:11,19,27` (anexo), `app/docs/LEIS.md:131,133`, `bin/crons.sh:18–30`.
+- **CRON-15 e retroativo.** Retirar a marca com a cura é o que manda a trilha A. O `pre_fechamento` da c22 continua no relógio, portanto a árvore não entrega o disparo por carimbo da sombra descrito na trilha B. O `PROXIMO` registra **12/12 às 23:59** como prazo e põe **14/12 às 23:59** como pergunta separada. Prorrogação efetiva [nao verificado]. O retroativo de **27/11 a 10/12** fica fora da execução pelo novo aval. Registro atualizado no BACKLOG vivo e do aval no CORTES vivo [nao verificado]. `app/docs/PROMPTS.md:3530–3531,3560`, `app/config/crons.py:448`, `app/core/management/commands/crons.py:35–55`, `logs/CRON-NAO-CABE-SOMBRA-87-MIN/PROXIMO.md:8,19` (anexo), `cron_pousa_1212_1440.txt:1`.
+- **Dois descompassos de documentação.** A L-083 ainda menciona **03:30** para o reload de segurança. A consulta de horários e a grade trazem **04:16**, e o ramo de reload agendado mantém a isenção do carimbo. A consulta também descreve `vigiar_retido_calado` como paralelo, enquanto o wrapper percorre os elos em série. Isso explica por que seus 30 s entram no orçamento antes de `vigiar_fio_morto`. `app/docs/LEIS.md:110` (cópia), `x_vivo.md`, trecho `LEIS.md:112`, `.claude/skills/crons-e-tabuleiro/SKILL.md:21–26`, `app/docs/CRONS.md:38,61–62`, `app/config/crons.py:360,1801–1803,1857–1859`, `bin/deploy.sh:132–145,231–235`, `bin/encadeado.sh:54–68`, `app/config/orcamento_cron.py:47–50`.
+
+## 12/12 14:44 · sessao 9adbf127c463 · PAR-PELO-TURNO · verificador · origem=Code
+
+RESUMO: bloqueia 3 | proximo: devolver o aval ao Ronald para acertar a lei citada, o alcance por competência e o adendo à matriz da PAR | onde: app/docs/PROMPTS.md:2852
+
+### 1. O previsto se desconta uma vez por jornada
+
+O corte **V3-HE-ANCORA de 31/10** dá a regra da conta: “HE = tempo trabalhado depois de cumprida a jornada do dia”. A **L-085** dá o dia que fornece o previsto: “A JORNADA PERTENCE AO DIA DE INICIO”, inclusive para DSR. Em dois pares que o juiz reconhece como uma jornada, a base elegível dos pares consome o mesmo previsto em ordem cronológica, uma vez. A L-024 dá a fonte do previsto e a L-097 governa quais minutos entram na base da HE. [app/docs/RELATO-ARQUIVO.md:48142] [app/docs/LEIS.md:75,115,117]
+
+**Bloqueio 1 — a premissa do aval confere só como histórico do pareamento.** O V3 de 23/11 dizia “nenhum corte por duracao, so vao >= 11 h” e mantinha a apuração da HE. O V4 o substituiu inteiro, e o **V6 vigente** preserva o separador por classe e a pausa da ata. Portanto, vão menor que 11 h, sozinho, é insuficiente para provar jornada única. O desconto único vem do V3-HE-ANCORA aplicado à jornada julgada pela regra vigente. [he_12x36_1212_1440.txt:1] [app/docs/PROMPTS.md:2829,2839,2852] [app/docs/RELATO-ARQUIVO.md:48142] [nao verificado]
+
+### 2. Onde a p37 recalcula 08, 09 e 10
+
+| Caminho | O que o segura na p37 |
+|---|---|
+| **Botão, comando com `--apply` e recálculo por evento** de batida, célula, HE, folga aceita ou disputa | Chegam a `recalcular_fechamento_mes`. O veto exige **linha na `GUARDA_COMPETENCIA` e TXT vigente para a empresa**. Só há linha para **09/2026**. A **08 entregue** pode recalcular e gravar, com Pauta DP se os campos mudarem. A **10** saiu da guarda pela GUARDA-10-B. O corte registrou pagamento manual sem TXT à época. TXT vigente da 10 na data do aval [nao verificado]. [app/ponto/views.py:1276] [app/ponto/management/commands/recalcular_fechamento.py:121–132] [app/ponto/services/fechamento.py:39–52,624–635,839–844,1877–1889,1979–1985,2188–2206] [app/docs/BACKLOG.md:2135,2144] |
+| **Portas de ato com veto próprio** | A revisão de batida pula competência exportada. A lavra mensal no ato E4B verifica a competência-alvo e barra a entregue ou trancada. O Plano de Folgas deriva o devido da guardada em memória e usa o escritor nas demais. Esses vetos pertencem a cada porta. [app/ponto/services/fechamento.py:2232–2249,2276–2299] [app/escala/folgas.py:834–849] |
+| **REGEN e lavra diária** | `regenerar_em_exportada` passa o motivo à porta de célula, chama o mesmo escritor mensal e pede o retrato do `DiaPago`. O motivo abre a guarda própria da célula, mas o mensal e o retrato continuam sujeitos à guarda da 09. O comando `lavrar_dias_pagos` roda o motor quando a empresa está sem entrega e encaminha a entregue ao retrato do gravado. [app/ponto/portas/regen_exportada.py:264–283] [app/ponto/portas/celula.py:239–247] [app/ponto/services/fechamento.py:839–844] [app/ponto/services/dia_pago.py:488–500] [app/ponto/management/commands/lavrar_dias_pagos.py:106–132] |
+| **Leituras online, espelho e TXT** | `fechamento_lido` e a geração de TXT pela tela chamam o mensal em memória. A leitura comum da 09 guardada devolve o gravado. O espelho também tem apuração direta por fatia, e `calcular_devido=True` permite medir a 09 em memória. O comando separado de regerar TXT parte do mensal gravado e só substitui o arquivo mediante ato. [app/ponto/services/fechamento.py:658–662,777–790,2114–2122] [app/ponto/services/espelho.py:1204–1224] [app/folha/views.py:181–188,264–269] [app/folha/management/commands/regerar_txt_dominio.py:90,118–129] [app/folha/export.py:823–828] |
+
+**Bloqueio 2 — uma troca irrestrita no motor pode alcançar 08 e 10.** Numa jornada elegível, o novo valor pode aparecer na leitura online e chegar ao mensal e ao `DiaPago` quando um caminho de escrita recalcular. A guarda preserva a escrita mensal da 09 entregue. A redação “ABERTA (11 em diante)” mistura o estado de entrega por empresa com um horizonte de competência. “11+” por si só também alcançaria uma competência posteriormente entregue. Valor, rubricas e quantidade de linhas que mudariam [nao verificado]. [he_12x36_1212_1440.txt:1] [app/folha/export.py:661–679] [app/ponto/services/fechamento.py:976,1199–1204,1359,1380,1442] [app/docs/LEIS.md:156]
+
+A **L-124** permite horizonte declarado no mecanismo existente, `cartorio.versao_para`, que consulta a competência pelo calendário da empresa. Ela preserva o rejulgamento de fato novo em qualquer competência. Um `if` por mês civil ou um veto geral a recalcular competência antiga dentro do motor contraria esse contrato. A p37 ainda precisa de um desenho de alcance para distinguir a aplicação da cura, o rejulgamento por fato novo e a medição do devido da 09. [app/docs/LEIS.md:145,155–156] [app/ponto/services/cartorio.py:162–166,284–303] [app/ponto/services/fechamento.py:658–662]
+
+### 3. Encaixe na PAR
+
+**Bloqueio 3 — o `!` cobre o motor, mas a fatia amplia a matriz vigente.** O contrato de 11/12 limita a PAR aos casos **7, 10 e 14** e protege os nove casos que já batiam. O PROXIMO separou o achado de HE/DSR, e o BACKLOG vivo exigiu `!` próprio para `ponto/motor_calculo_v2.py`. O aval nomeia esse `!` e pode registrar a PAR como dona por adendo explícito à matriz. A prova de impacto na 11, por colaborador e rubrica pela função real e publicada no RELATO, cabe nesse adendo. A certificação segue pela bateria da regra. [app/docs/PROMPTS.md:3755 no vivo anexado] [logs/PAR-PELO-TURNO/PROXIMO.md:28–31] [app/docs/BACKLOG.md:2424 no vivo anexado] [he_12x36_1212_1440.txt:1] [CLAUDE.md:119] [app/docs/LEIS.md:136,154]
+
+O V6 preserva o separador, as batidas e as portas, e proíbe duplicar a noite ou tocar a exportada. O sítio do desconto por par está em `Motor12x36.calcular_periodo`, compartilhado também com Plantão e Intermitente. Uma edição geral nesse corpo precisa demonstrar que o efeito fica restrito ao ciclo 12×36 autorizado. Arquivos que um patch futuro efetivamente tocaria [nao verificado]. [app/docs/PROMPTS.md:2852] [app/ponto/motor_calculo_v2.py:3274–3293,3977–3980,3985–3995,4007–4016]
+
+### 4. Pauta DP da 09
+
+**Há rito escrito.** A L-092, no alcance preservado pela regra da guardada, manda levar os dois números ao DP. O comando `pauta_pago_x_devido_exportada` recebe lista fechada, mede em `dry` por padrão, exige reversão para escrever e confere o hash do gravado. Há precedente nominal para a 09. A Pauta DP com o gravado intacto é compatível com a lei. A contradição é usar “11 em diante” como veto geral ao rejulgamento de fatos antigos. [app/docs/LEIS.md:125,145,155–156] [app/docs/PROMPTS.md:2963] [app/pautas/management/commands/pauta_pago_x_devido_exportada.py:65–94,151–157,183–203,218–224]
+
+**Na p37, o comando manual precisa de atenção antes de servir à 09.** Ele chama `somente_leitura=True` sem `calcular_devido=True`. Na guardada, em estado estável, isso compara o gravado com o próprio gravado. A leitura real do devido em memória já existe e é usada pelo Plano de Folgas. O anexo traz exposição de **11 colaboradores e 25 dias na 09** e **9 colaboradores e 12 dias na 11**. Lista nominal, diferença por rubrica e pagamento efetivo [nao verificado]. [app/pautas/management/commands/pauta_pago_x_devido_exportada.py:121–132] [app/ponto/services/fechamento.py:777–790] [app/escala/folgas.py:839–849] [logs/PAR-PELO-TURNO/PROXIMO.md:30–31] [he_12x36_1212_1440.txt:1]
+
+### 5. Entrega ao construtor
+
+O item 5 é condicionado à ausência de divergência. A conferência fica no aval e nas portas acima, antes do despacho de construção. A identificação da árvore como p37 vem do PROXIMO. Confirmação independente do hash via Git [nao verificado]. [he_12x36_1212_1440.txt:1] [logs/PAR-PELO-TURNO/PROXIMO.md:29]
+
+## 12/12 14:40 · sessao da48bbc5b8d4 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · leitura · origem=Code
+
+RESUMO: vermelho | bloqueia 2 | proximo: CONTINUAR com a correção da fixture | onde: app/escala/tests/test_horarios_por_dia.py:68
+
+**DECIDIDO PELA LEI L-110: CONTINUAR | contestável.** Os mesmos dois testes acionaram o LACO-SUITE em c28 e c29. Na c29, ambos chegaram à guarda do piso com 0 min no turno padrão de 9 h. O corte das 16:15 manda recusar esse cadastro sem indenização ou SDF. O aval das 12:25 manda a guarda consultar `intervalo_cadastrado`, como faz a cópia. A L-110 dá precedência à regra do cadastro sobre o comportamento anterior. (`x_falhas.txt:5`, `x_falhas.txt:13`, `CLAUDE.md:193`, `app/docs/LEIS.md:80`, `app/docs/LEIS.md:136`, `app/docs/CORTES.md:52`, `x_aval_1615.txt:1`, `x_aval_desenho_1225.txt:1`, `app/escala/models.py:633`)
+
+### 1. O que deve salvar
+
+- **09:00–18:00 com zero de pausa efetiva deve ser recusado**, dadas as condições do corte. A fixture chama `clean()` diretamente, com o modo padrão `fixo`. Nesse modo, sem janela, o juiz devolve zero. O código antigo pulava a guarda do padrão quando faltava a janela fixa e também pulava o piso de um HPD sem par de pausa. (`app/escala/tests/test_horarios_por_dia.py:65`, `app/escala/tests/test_horarios_por_dia.py:88`, `app/escala/models.py:104`, `app/escala/models.py:582`, `app/ponto/juiz_batida.py:147`, `app/escala/models.py:593` e `app/escala/models.py:615` no lado removido de `x_diff_base_c29.patch`)
+- **Os mesmos campos omitidos em `save()` podem gravar com pausa de 60 min.** O modelo deriva o modo `duracao` antes de `full_clean()` quando falta um par fixo, e o campo de duração tem default de 60. Já `intervalo_duracao_min=0` nesse caminho chega à guarda como zero. (`app/escala/models.py:110`, `app/escala/models.py:804`, `app/ponto/juiz_batida.py:147`, `app/escala/tests/test_intervalo_piso_art71_cadastro.py:13`)
+
+### 2. De quem é o vermelho
+
+**Da fixture de validação do HPD.** O sábado 08:00–12:00 pode ficar sem pausa, e `None` é aceito como HPD vazio. Nos dois testes, a violação vem do turno padrão de 9 h usado nos demais dias. (`app/escala/tests/test_horarios_por_dia.py:88`, `app/escala/models.py:17`, `app/escala/models.py:619`, `app/escala/models.py:695`, `x_falhas.txt:17`)
+
+| Porta | O que a cópia mostra |
+|---|---|
+| Admin | O objeto passa pelo `ModelForm` antes de `save_model`. O modo fixo sem janela encontra a guarda nessa validação. A escrita delega à mesma porta de cadastro. (`app/escala/admin.py:11`, `app/escala/services/cadastro_tipo.py:376`, `app/escala/models.py:347`) |
+| Wizard e testes vizinhos | O wizard preserva o default ou o valor existente quando a duração vem vazia, grava `0` quando enviado e apresenta a `ValidationError`. Há testes que esperam salvar 09:00–18:00 sem **janela fixa**, com 60 min por duração. (`app/escala/services/cadastro_tipo.py:240`, `app/escala/services/cadastro_tipo.py:309`, `app/escala/views_wizard.py:108`, `app/escala/tests/test_cadastro_tipo_service.py:47`, `app/escala/tests/test_intervalo_modo_hpd.py:53`) |
+| Importação e comando | A importação AEJ da interface responde 410. A sincronização externa via banco fica [nao verificado]. O comando de reclassificação chama `save(update_fields=['tipo_base'])`, que roda a guarda inteira e pode recusar uma escala com zero efetivo mesmo quando a mudança pedida é só de classificação. (`app/ponto/views.py:58`, `app/ponto/management/commands/diff_reclassificar_partido.py:255`, `app/escala/services/cadastro_tipo.py:136`, `app/escala/models.py:812`) |
+| Edição de tipo existente | A edição volta a validar a pausa. O aval cita a escala 157, e o teste do quadro simula um cadastro legado de 0 min inserido por `bulk_create`. Os campos reais da 157 e a dependência operacional de editar mantendo zero ficam [nao verificado]. (`x_aval_1615.txt:1`, `app/escala/views_wizard.py:102`, `app/escala/services/cadastro_tipo.py:309`, `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:129`, `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:141`) |
+
+A ressalva de **SDF** merece conferência no Opus final. O aviso da tela menciona SDF, mas a guarda do piso de 60 só dispensa pelo campo `intervalo_indenizavel`. Um SDF cadastrado como semanal, com jornada acima de 6 h e pausa zero no dia trabalhável, cai na recusa pela leitura do código. A ocorrência em produção fica [nao verificado]. (`x_aval_1615.txt:1`, `x_aval_desenho_1225.txt:1`, `app/docs/BACKLOG.md:1747`, `app/templates/escala/tipos_lista.html:35`, `app/escala/models.py:582`, `app/escala/models.py:844`)
+
+### 3. Diff mínimo
+
+Uma linha na fixture compartilhada, com o mesmo par 13:00–14:00 usado pela classe vizinha. Permanecem as chamadas a `clean()`, o sábado de 4 h sem pausa, o caso `None` e as quatro asserções de erro de forma. (`app/escala/tests/test_horarios_por_dia.py:27`, `app/escala/tests/test_horarios_por_dia.py:65`, `app/escala/tests/test_horarios_por_dia.py:71`, `app/escala/tests/test_horarios_por_dia.py:88`)
+
+```diff
+diff --git a/app/escala/tests/test_horarios_por_dia.py b/app/escala/tests/test_horarios_por_dia.py
+--- a/app/escala/tests/test_horarios_por_dia.py
++++ b/app/escala/tests/test_horarios_por_dia.py
+@@ -65,7 +65,8 @@ class ValidarHorariosPorDiaTest(TestCase):
+     def _te(self, hpd):
+         return TipoEscala(
+             descricao='6x1', tipo_ciclo=TipoEscala.CICLO_6x1,
+             hora_inicio=datetime.time(9, 0), hora_fim=datetime.time(18, 0),
++            hora_inicio_intervalo=datetime.time(13, 0), hora_fim_intervalo=datetime.time(14, 0),
+             horarios_por_dia=hpd, codigo='AUTO')
+
+     def test_dia_fora_de_0_6_barra(self):
+```
+
+### 4. Outra fixture fora do caminho da guarda
+
+**Sim.** `MarcosDefLeHpdTest` monta em memória HPDs úteis de 09:00–18:00 sem pausa em modo fixo. Os testes consultam marcos e colunas, sem passar por `clean()` ou `save()`. O teste do juiz também monta deliberadamente um turno fixo de 9 h sem janela e verifica o retorno de zero, exercitando o leitor. Já `RG_DNA` grava 09:00–18:00 sem janela pelo caminho normal, com os 60 min do default. O anexo da c29 traz o total da suíte e os erros, portanto a execução individual desses vizinhos fica [nao verificado]. (`app/escala/tests/test_marcos_def_hpd.py:13`, `app/escala/tests/test_marcos_def_hpd.py:27`, `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:207`, `app/ponto/tests/test_rg_dna.py:11`, `app/escala/models.py:110`, `x_falhas.txt:13`)
+
+Diff proposto em leitura estática. O próximo passo é aplicar a linha, rodar a classe e depois a suíte, e colher o Opus final novo. Resultado pós-diff e confirmação Git do hash [nao verificado]. (`CLAUDE.md:194`, `x_aval_desenho_1225.txt:1`) [nao verificado]
 
 ## 12/12 14:33 · sessao 0fd1403190e6 · PREVISTO-ZERADO-SEM-GUARDA · verificador · origem=Code
 
@@ -442,158 +747,4 @@ RESUMO: verde 2 | proximo: Code valida o RED e a suíte da cópia, depois segue 
 
 Suíte completa, certificação do Code e opus final **[nao verificado]**. [nao verificado]
 
-## 12/12 13:51 · sessao 334f6909f20c · PETREA-CODEX-1212-0945 · leitura · origem=Code
-
-RESUMO: bloqueia 4 | proximo: redesenhar a clausula pelos dois cortes e alinhar as skills | onde: CLAUDE.md:285
-
-## 1. Decisão do laço
-
-**(c) Redesenhar a cláusula.** O gatilho está provado: os dois laudos apontam para `CLAUDE.md` e a contagem subiu de 2 para 4. O redesenho mantém a entrega literal dos dois cortes e deixa a cláusula responder por autoria, vigência e rito. A guarda e o gatilho do recibo têm suas próprias fontes. Isso aplica MENOS-E-MAIS e o escopo literal da LEI-AKITA 9. `x_verif_p2.md:1`, `x_verif_p3.md:1`, `CLAUDE.md:31–32,167–171,204–213`, `x_cortes.txt:1–2`
-
-- **(a) Continuar remendando a p3 perde** porque corrigir o parágrafo de transição em detalhe manteria no texto uma cópia dos predicados do instrumento. A p3 já mostra o custo: acertou o caso do `.ref` e introduziu uma generalização incorreta sobre o recibo. `CLAUDE.md:296–303`, `x_verif_p3.md:3`, `bin/disjuntor.py:2460–2461,2471–2483`
-- **(b) Reduzir o escopo do corte perde** porque retirar parte da autoria, do rito ou da vigência deixaria uma entrega literal sem cumprir. Cortar a prosa sobre o código faz parte do redesenho e preserva essas três obrigações. `x_cortes.txt:1–2`, `CLAUDE.md:31–32,167–171`
-
-## 2. Os quatro bloqueios
-
-| Bloqueio | Classificação e cura |
-|---|---|
-| **1. Opus assume toda recusa na transição** | **Erro contra o corte.** Retirar “e o item da petrea assim recusado o opus constroi” elimina a atribuição indevida. A recusa comprova que a via Codex está fechada. A autoria das obras novas vem do 0950. Qualquer transferência temporária ao opus exigiria corte. `CLAUDE.md:289–301`, `x_cortes.txt:1–2`, `bin/codex_pergunta.sh:1123–1146` |
-| **2. Gatilho do recibo** | **Descrição do código dispensável na cláusula.** Retirar o item 3(a) e sua remissão em 302–303 resolve o erro. O `.ref` em `bin/` aciona a porta. O filtro também alcança `.claude/migrations/exemplo.py` e exclui `app/docs/` antes de procurar `migrations/`. A obrigação de `APROVA-DIFF` para toda a pétrea continua no texto por força do 0945. `CLAUDE.md:294–303`, `diff.patch:1`, `bin/commit_msg.sh:29–42`, `bin/disjuntor.py:2378–2390,2460–2483`, `x_cortes.txt:1` |
-| **3. Escrita em `CLAUDE.md` e `.claude/`** | **Conflito com skill.** A cláusula entrega esses caminhos, mas a skill veta a configuração do Code e restringe a escrita a `app/` e `bin/`. Exige alinhar a skill à entrega já autorizada e descrever o limite de escrita da cópia como vigente até o pouso da mudança. `CLAUDE.md:289–290,304–306`, `.claude/skills/codex-e-agentes/SKILL.md:23–43`, `bin/codex_pergunta.sh:1068–1079`, `x_cortes.txt:1–2` |
-| **4. Escolha do verificador** | **Conflito com skill.** A regra de final pelo Codex quando o juiz retorna falso precisa ceder à regra expressa da pétrea. A correção é uma remissão na skill ao opus final obrigatório do 0945. O retorno atual do juiz explica a divergência operacional. `CLAUDE.md:294–299`, `.claude/skills/cura-e-selos/SKILL.md:44–51`, `bin/mao_unica.py:199–237`, `x_cortes.txt:1` |
-
-Há um limite concreto no bloqueio 2. Para um diff só de `CLAUDE.md`, a cópia devolve `guardado=nenhum` e a porta segue sem cobrar o recibo. A obrigação escrita do 0945 é mais ampla que a cobertura do instrumento. `bin/disjuntor.py:2460–2461,2471–2483,2542–2544,4813–4817`, `x_cortes.txt:1`
-
-## 3. Entre o 0950 e o pouso do wrapper [nao verificado]
-
-**Os cortes respondem quem tem a autoria.** Para os caminhos transferidos, obra aberta depois do 0950 é do Codex, com opus na conferência. DIETA-CODEX e HOOK-STOP-9G terminam no rito antigo. O 0945 adia o efeito da mudança do wrapper e do disjuntor até o pouso. A cópia comprova que a guarda antiga ainda recusa esses caminhos. `x_cortes.txt:1–2`, `bin/codex_pergunta.sh:283–303,347–357,1123–1146`
-
-- **Codex é o titular e a construção espera a guarda.** Custo: o passo de escrita aguarda o pouso. A lei da fila já permite preparar o dossiê, puxar o pré-requisito e seguir com as obras independentes. `.claude/skills/fila-e-dossie/SKILL.md:15–29,31–35`, `CLAUDE.md:203–224`, `x_cortes.txt:1–2`
-- **Opus constrói até a guarda mudar.** Essa leitura toma a guarda vigente como continuação do despacho antigo. O ganho seria adiantar os caminhos que o opus consegue assumir. O custo é estender o rito antigo a obras novas, contra o marco do 0950. A própria abertura antiga do subagente também não cobre `CLAUDE.md` isolado. `CLAUDE.md:234–241,271–276`, `app/docs/BACKLOG.md:2236`, `bin/disjuntor.py:3900,4087–4099`, `bin/tests/test_agente_no_modelo.sh:171–175`, `x_cortes.txt:2`
-
-**O despacho é por dependência do pouso.** `LEIS.md` exige corte literal para regra nova, `CORTES.md` dá o princípio de simplificação e o `BACKLOG.md` registra o despacho anterior. Nenhum desses registros concede autoria temporária ao opus. Há lacuna de autorização se for preciso construir **antes** do pouso, inclusive se a própria obra que habilita o wrapper depender de si mesma. A data de abertura dessa obra de instrumento é [nao verificado]. Para uma obra dependente comum, a lei da fila já resolve o encaminhamento. `app/docs/LEIS.md:138`, `app/docs/CORTES.md:628`, `app/docs/BACKLOG.md:2236`, `CLAUDE.md:185–195`, `.claude/skills/fila-e-dossie/SKILL.md:35`, `x_cortes.txt:1–2`
-
-## 4. Texto integral proposto
-
-A fonte única e o ponteiro histórico vêm da cláusula anterior. A entrega, a vigência e o rito vêm dos dois cortes. Selos mistos entram porque também são selos de um item entregue. `CLAUDE.md:115,285–295`, `app/docs/LAPIDES.md:922–949`, `bin/codex_pergunta.sh:283–303,347–350`, `x_cortes.txt:1–2`
-
-```md
-## CLAUSULA PETREA (PETREA-CODEX-1212-0945 e PETREA-CODEX-JA-1212-0950; LAPIDES.md#lap-78)
-
-A PETREA tem fonte unica em `bin/codex_pergunta.sh`, no `JUIZ-FECHADA`
-e nas tags `p_claudemd`, `p_claude` e `p_git` do `_INVENTARIO_PY`.
-
-Esta reescrita entra JA, sem esperar o comboio. Em obra de petrea aberta depois
-do 0950, o Codex constroi `CLAUDE.md`, `.claude/` e os itens de `FECHADA`,
-exceto `bin/deploy.sh` e `bin/raspar_publico.py`. Constroi tambem os selos dos
-itens entregues, inclusive os mistos. Selos exclusivos dos dois excluidos e
-`.git*` ficam fora do Codex. Na parte entregue ao Codex, o opus so confere.
-Obras abertas antes do aval, inclusive DIETA-CODEX e HOOK-STOP-9G, terminam
-no rito antigo, com opus na construcao.
-
-Todo diff que toca a petrea e MAO UNICA, com opus final completo e `APROVA-DIFF`
-antes do merge. O Codex so altera `JUIZ-FECHADA` ou `PROIBIDOS` do
-`_INVENTARIO_PY` com esse rito.
-
-A mudanca do wrapper e do disjuntor, com o ajuste de
-`bin/tests/test_wrapper2_lista_fechada.sh`, entra depois do pouso do comboio
-e so vale apos o proprio pouso. [nao verificado]
-```
-
-## 5. Trechos a trocar no mesmo diff de texto
-
-**Sim, as duas skills precisam mudar.** Elas compõem a mesma lei que o `CLAUDE.md`. A remissão da p3 cobre apenas autoria e deixa de pé as instruções sobre escrita e verificação final. `CLAUDE.md:75–78,304–314`
-
-| Trecho | Antes | Depois |
-|---|---|---|
-| **`codex-e-agentes`, autoria** — `.claude/skills/codex-e-agentes/SKILL.md:21–28` | “MENOS a LISTA FECHADA, que fica SO com o opus”, seguido da lista. | “A escrita de codigo e testes e do papel construtor. `bin/` comum e migrations seguem com o Codex. Migrations seguem MAO UNICA, e o Codex nunca roda migrate nem HUP. Autoria e vigencia na petrea seguem a CLAUSULA PETREA. `app/config/crons.py` segue o CODEX item 2.” |
-| **`codex-e-agentes`, recibo** — `.claude/skills/codex-e-agentes/SKILL.md:28–35` | “MERGE que toca `bin/` ou migrations so commita com `APROVA-DIFF`…” | “A porta do commit de merge cobra `APROVA-DIFF` de cada obra quando `bin/disjuntor.py::digest_guardado` identifica caminho guardado. Na petrea vale a exigencia da CLAUSULA PETREA.” O restante do parágrafo descreve formato, escritor e validação do recibo. `bin/disjuntor.py:2471–2483,2532–2558` |
-| **`codex-e-agentes`, guarda e configuração** — `.claude/skills/codex-e-agentes/SKILL.md:35–40` | “O VIVO […] recusa […] CLAUDE.md, `.claude/`” e “mexer em config do Code” como veto geral. | “A guarda anterior ao pouso da mudanca do wrapper e do disjuntor recusa a petrea. A escrita na configuracao do Code segue a entrega e a vigencia da CLAUSULA PETREA.” A troca incide no alcance pétreo dessas frases. `bin/codex_pergunta.sh:283–303,355–357`, `x_cortes.txt:1–2` |
-| **`codex-e-agentes`, limite de escrita** — `.claude/skills/codex-e-agentes/SKILL.md:41–43` | “escrita so em `<wt>/app` e `<wt>/bin` (`-C <wt>/app --add-dir <wt>/bin`)”. | “Escrita na copia propria, em `<wt>/app` e `<wt>/bin` nos caminhos admitidos pelo wrapper. Apos o pouso da mudanca, a escrita alcanca tambem `CLAUDE.md` e `.claude/` nos termos da CLAUSULA PETREA.” `bin/codex_pergunta.sh:1068–1079`, `x_cortes.txt:1–2` |
-| **`cura-e-selos`, verificação final** — `.claude/skills/cura-e-selos/SKILL.md:48–51` | “MAO DUPLA (`bin/mao_unica.py::mao_unica` = falso) tem a verificacao FINAL pelo Codex” e “`bin/` da lista fechada e kernel do Code seguem com o opus”. | “Todo diff que toca a petrea segue a CLAUSULA PETREA para verificacao final. Mao unica, concorrencia, schema ou multi-tenant exigem opus final. Nos demais casos de mao dupla, a final e do Codex verificador (`CODEX_PAPEL=verificador`), e o Code confere o laudo e pousa.” `CLAUDE.md:163–166,294–295`, `x_cortes.txt:1` |
-
-No **CODEX item 2**, trocar a atribuição direta da pétrea ao opus por “Na petrea, a autoria segue a CLAUSULA PETREA”, preservando as atribuições de `app/config/crons.py` e de caminhos com segmento `models/`. O mesmo diff textual precisa atualizar o `.ref` do texto composto, que inclui as duas skills. O ajuste do selo do wrapper acompanha o pouso do instrumento. `CLAUDE.md:267–276`, `bin/tests/test_claude_md_regras_preservadas.sh:93–97,116–138`, `x_cortes.txt:1–2`
-
-**Verificação desta leitura.** As 860 linhas do `.ref` da p3 conferem com o texto composto da cópia. O texto acima é proposta. Execução dos selos, recibo, instalação dos hooks e efeito em produção: [nao verificado]. `bin/tests/claude_md_linhas.ref:860`, `bin/tests/test_claude_md_regras_preservadas.sh:116–129`
-
-## 12/12 13:47 · sessao 7e03a0a5213e · CODEX-ESTADO-VIGIA-CAI · construtor · origem=Code
-
-RESUMO: verde | proximo: Code rodar RED-CERTO e suíte, depois opus verificar | onde: bin/r.md:5
-
-A c4 decide a espera sob `relato.lock`, libera a trava antes de dormir e relê `ultima_execucao` a cada retomada, dentro do orçamento total de 600 s. [bin/codex_estado.sh:62](/home/ronald/wt-codex-codex-estado-vigia-cai-133814/bin/codex_estado.sh:62)
-
-Falha no `git add` encerra com erro. O evento confere o `HEAD` no `origin` mesmo com bruto igual, tenta enviar a pendência e só grava `ultimo_bruto` após confirmação remota. Falhas do vigia ou do carimbo aparecem no stderr e no `rc` final sem impedir a publicação. O reapontamento pendente é repetido na próxima execução. [Publicação](/home/ronald/wt-codex-codex-estado-vigia-cai-133814/bin/codex_estado.sh:125), [Vigia](/home/ronald/wt-codex-codex-estado-vigia-cai-133814/bin/codex_estado.sh:43), [Carimbo](/home/ronald/wt-codex-codex-estado-vigia-cai-133814/bin/codex_estado.sh:81)
-
-Os casos RED e os cinco mutantes estão em `bin/r.md`:
-
-1. Lê o carimbo antes da trava e reaproveita o valor na retomada. [bin/r.md:19](/home/ronald/wt-codex-codex-estado-vigia-cai-133814/bin/r.md:19)
-2. Descarta o erro do `git add`. [bin/r.md:44](/home/ronald/wt-codex-codex-estado-vigia-cai-133814/bin/r.md:44)
-3. Só tenta push quando cria commit na própria execução. [bin/r.md:67](/home/ronald/wt-codex-codex-estado-vigia-cai-133814/bin/r.md:67) [nao verificado]
-4. Descarta as falhas do vigia e do carimbo e pula a retomada com `dia.conf` igual. [bin/r.md:91](/home/ronald/wt-codex-codex-estado-vigia-cai-133814/bin/r.md:91)
-5. Volta a ler o bruto duas vezes, duplica o sleep e a gravação do carimbo e remove a saída antecipada de `--gerar`. [bin/r.md:136](/home/ronald/wt-codex-codex-estado-vigia-cai-133814/bin/r.md:136)
-
-`bash -n`, `git diff --check`, as sondas com stubs e `git apply --check` dos cinco blocos passaram. Suíte, RED-CERTO e comportamento em produção [nao verificado]. [Script](/home/ronald/wt-codex-codex-estado-vigia-cai-133814/bin/codex_estado.sh:1), [Casos RED](/home/ronald/wt-codex-codex-estado-vigia-cai-133814/bin/r.md:5) [nao verificado]
-
-## 12/12 13:45 · sessao 409be743fe50 · CRON-NAO-CABE-SOMBRA-87-MIN · verificador · origem=Code
-
-RESUMO: vermelho | bloqueia 3 | proximo: devolver o aval ao chat antes do pouso e do install | onde: app/config/crons.py:757
-
-**Três bloqueios**
-
-1. **O diff muda o horário de um cron que dispara recálculo de folha.** `flip_automatico --competencia --apply` passa de 07:12 para 07:49. A seção 5 descreve a correção da batida, a trilha e o push. Falta o efeito financeiro: a mudança de tipo chama `recalcular_por_evento`, que chega a `recalcular_fechamento_mes`. O aval proíbe mexer em cron de dinheiro e a LEI-AKITA 9 exige escopo literal. O efeito em valores reais fica [nao verificado]. `app/config/crons.py:757`, `app/ponto/management/commands/flip_automatico.py:64–91`, `app/ponto/services/flip_batida.py:49–54`, `app/ponto/registro_batida.py:254–262,358–373`, `app/ponto/services/fechamento.py:2188–2195`, `CLAUDE.md:31–32`.
-2. **O medidor ainda aceita ensaio da sombra que terminou em `FALHOU`.** A c22 corrigiu a distinção que o c19b apontava em `crons.sh`: render falho sai com `1`, diff válido sai com `2`. Mas `sombra.sh --bloco` pode carimbar `FALHOU` e sair com `0` pelo `echo` final. Esse `0` passa no filtro da c22 e pode substituir a medida anterior. O filtro de hora também continua aceitando um disparo semanal na mesma hora de outro dia. A LEI-AKITA 6 manda curar bug provado no caminho. A ocorrência desses casos no host fica [nao verificado]. `bin/crons.sh:18–23`, `bin/sombra.sh:526–539,583`, `bin/crons_duracao.py:31–36,92–118`, `app/config/crons.py:2464–2480`, `CLAUDE.md:24–25`.
-3. **O placar da c22 ainda acusa dependência quebrada com o cartório completo.** Em memória, alimentei a lógica da cópia com todas as execuções esperadas de uma segunda-feira, sem erros, e com o carimbo do fio válido. O placar emitiu 13 `DEPENDENCIA_QUEBRADA`. Por exemplo, `detectar_intervalo_ausente/-` procura `processar_cartorio/-`, embora a grade registre o cartório em `2`, `3` e `4`. As “91 entradas sem erro” do `PROXIMO` não demonstram esse contrato. A LEI-AKITA 6 também se aplica aqui. Alarmes efetivos em produção ficam [nao verificado]. `app/core/management/commands/pipeline_placar.py:40–53,112–139,160–163`, `app/config/crons.py:534,672`, `logs/CRON-NAO-CABE-SOMBRA-87-MIN/PROXIMO.md:2` (anexo), `CLAUDE.md:24–25`.
-
-**Aval, contrato e rito**
-
-- A palavra de pouso atende ao pedido do `CRON-DECIDE` para a grade refeita. Inteira verde, integral dos três selos, Opus final e `APROVA-DIFF` cabem no rito. A remontagem exige certificação e recibo do diff da árvore que efetivamente pousar. O recorte registra a inteira em andamento e a composição sobre SELO-SO, DIETA e PETREA. Inteira verde, integral, recibo final e vez de pouso consumada ficam [nao verificado]. `app/docs/RELATO.md:103–104` (recorte vivo), `logs/CRON-NAO-CABE-SOMBRA-87-MIN/PROXIMO.md:2`, `CLAUDE.md:285–301`, `.claude/skills/codex-e-agentes/SKILL.md:28–34`, `.claude/skills/raias-e-pouso/SKILL.md:41–49`.
-- Guardar `crontab -l` na pasta da obra, rodar `install --seco`, colher um dry do detector no RELATO e depois fazer `install` + `check` cabem no `PROXIMO`. O backup automático do `install` vai para outro caminho. Pela L-105/L-107, o instrumento tem pouso próprio e o merge e `bin/deploy.sh` são um ato só, sem intercalar a prévia ou a instalação. Pela L-126, a execução em produção é do Code. A fila segue para as demais obras. `logs/CRON-NAO-CABE-SOMBRA-87-MIN/PROXIMO.md:11,19` (anexo), `bin/crons.sh:18–30`, `app/docs/LEIS.md:131–133,147`, `app/docs/CORTES.md:50`, `CLAUDE.md:179–190`.
-- A marca CRON-15 sai com a cura, como manda a trilha A do `CRON-15-FIM-0512-1102`. A prorrogação até 14/12 às 23:59 é o ato separado do `CRON-DECIDE` enquanto a cura aguarda. Sua execução fica [nao verificado]. O retroativo de 27/11 a 10/12 está registrado para decisão futura e fica fora da execução. O registro do aval no `CORTES.md` vivo fica [nao verificado]. `app/docs/PROMPTS.md:3530–3531`, `app/docs/RELATO.md:103–104` e `app/docs/BACKLOG.md:879` (recorte vivo), `app/core/management/commands/crons.py:35–55`, `app/docs/CORTES.md:3–7`.
-
-**O que o install muda**
-
-- A seção 5 do c19b ainda descreve os horários e os principais efeitos da grade, com a lacuna financeira e o problema do placar acima. O render da cópia deu **107 linhas ativas**. Entram na grade `acorda_code.sh` a cada cinco minutos e `acorda.py --uma-vez` a cada minuto, com as cadências que a cópia atribui ao host e agora com o envelope que grava placar e carimbo. O diff apresentado não exclui um job nominal da grade. Como o `install` **substitui o crontab inteiro**, qualquer linha exclusiva do host que não estiver no render será removida. A lista efetiva de inclusões e remoções do host fica [nao verificado]. `app/config/crons.py:342–348,2012–2042,2092–2093`, `bin/cron_run.sh:5–25`, `bin/crons.sh:18–30`.
-- Entre as mudanças de hora, a sombra vai de 04:11 para **00:13**, com dump próprio. Métricas, scores, reload, eval, pré-fechamento e health passam a **04:07, 04:09, 04:16, 05:02, 05:35 e 05:38**. O cartório passa de 06:27/06:29/06:31 para **06:27/07:10/07:22**. O placar vai de 07:40 para **08:40**, `gerar_alertas` de 08:00/18:00 para **08:47/18:47** e disputas de 08:00 para **08:50**. A grade completa está na consulta de horários. A menção a 03:30 na L-083 cede à fonte única de horários da skill de crons. `app/docs/CRONS.md:32–50,72–112,118–135`, `app/docs/LEIS.md:110`, `.claude/skills/crons-e-tabuleiro/SKILL.md:21–26`.
-- `pre_fechamento --apply` grava pauta do DP. Também mudam os prazos dos elos que vigiam o TXT, gravam o Retrato Folha e carimbam a porta do export. O recálculo agendado como consequência do `flip_automatico` é o conflito concreto com a restrição de dinheiro. `app/folha/management/commands/pre_fechamento.py:7–14`, `app/docs/CRONS.md:56–66`, `app/config/orcamento_cron.py:40–50`, `app/ponto/registro_batida.py:254–262,358–373`.
-
-**Conta da duração e dry do par relâmpago**
-
-- **A fórmula estatística fica, o conjunto de amostras e o orçamento mudam.** Continuam p95, janela de sete dias, fator 1,5 e piso de 30 s. A c22 separa nome e empresa, filtra pela agenda instalada e pelo rc, e deriva o prazo da corrente pela grade. A separação por empresa e o prazo derivado já têm aval escrito. A sombra usar o piso das 00:13 com dump próprio também tem corte escrito. O defeito de classificação das amostras é o que sobra nessa conta. `bin/crons_duracao.py:31–36,43–74,92–101`, `app/config/orcamento_cron.py:11–50`, `app/config/crons.py:241–242,284–305,386–388`, `app/docs/PROMPTS.md:3467,3527,3560`.
-- **O dry autorizado é uma leitura de negócio, com possibilidade de escrita em log.** O comando exato é `docker exec saas_core python manage.py tenant_command detectar_par_relampago --schema=juliani --dias 2`. O padrão já é dry. O comando imprime candidatos, recusas e exportadas, e termina com `DRY: N candidato(s) a sinal`. Só `--apply` chama a lavra de `MetricaSnapshot`. O caminho dry não altera batidas, chamados ou folha e não envia push. Uma recusa de guarda pode gravar em `/app/logs/ponto.log`, portanto não há garantia de zero escrita em arquivo. O aval manda levar só a contagem ao RELATO. A autorização específica cobre esse único dry, e a proibição continua valendo para `--apply` fora do cron. A contagem real fica [nao verificado]. `cron_pousa_1212_1338.txt:1`, `app/config/crons.py:17–21`, `app/ponto/management/commands/detectar_par_relampago.py:130–137,211–278`, `app/ponto/services/par_relampago_na_lista.py:219–254`, `app/config/settings/saas.py:160–181`.
-- **Sim, no render da c22 fica diariamente às 06:26 com `--dias 2 --apply`.** A linha aparece como contexto inalterado no diff. A linha que está instalada no host fica [nao verificado]. `app/config/crons.py:657,2020–2029`, `app/docs/CRONS.md:50`.
-
-## 12/12 13:43 · sessao 8219fbde6f2f · PETREA-CODEX-1212-0945 · verificador · origem=Code
-
-RESUMO: bloqueia 4 | proximo: acertar autoria na transição, gatilho do recibo e remissões às skills | onde: CLAUDE.md:296–306
-
-**P2 e 0950.** A p3 corrigiu os dois exemplos de autoria da p2. `crons.py` e `models/` ficam expressamente com o opus, e a frase sobre recusa agora se limita à pétrea. Corrigiu também o caso central da porta: este diff já exige `APROVA-DIFF` por causa do `.ref` em `bin/`, mesmo com o juiz retornando mão dupla. A generalização do gatilho ainda precisa de ajuste. **“Entra JA” responde ao 0950**: a reescrita entra sem esperar o comboio, a abertura da obra define a vigência, e DIETA-CODEX e HOOK-STOP-9G terminam no rito antigo. `x_verif_p2.md:5`, `x_cortes.txt:2`, `CLAUDE.md:289–303`, `bin/disjuntor.py:2378–2390,2460–2483`
-
-### Cláusula, frase a frase
-
-| Trecho | Comparação com os cortes |
-|---|---|
-| `CLAUDE.md:115,285–288` | **Acrescenta contexto.** Atualiza o índice e preserva a fonte única da definição anterior. Os 12 caminhos, o predicado dos selos e as três tags conferem. `x_cortes.txt:1–2`, `bin/codex_pergunta.sh:285–303`, `bin/disjuntor.py:3990–4004` |
-| `CLAUDE.md:289–293` | **Equivale no despacho.** Entrega os dez itens, seus selos, `CLAUDE.md` e `.claude/`. Mantém fora `deploy.sh`, `raspar_publico.py`, `.git*` e os selos exclusivos dos dois scripts. A regra do selo misto explicita “os selos deles”. As duas obras anteriores e as exceções de `crons.py` e `models/` ficam expressas. `x_cortes.txt:1–2`, `CLAUDE.md:271–276`, `bin/codex_pergunta.sh:283–302` |
-| `CLAUDE.md:294–295` | **Equivale à porta do 0945.** Todo diff da pétrea exige mão única, opus final completo e recibo antes do merge. Mexer na própria lista ou em `PROIBIDOS` exige o mesmo rito. `x_cortes.txt:1` |
-| `CLAUDE.md:296–301` | **Equivale nos marcos e acrescenta a transição.** A reescrita entra já e o instrumento vale após seu pouso. Nomear “o pouso da mudança do wrapper e do disjuntor” no lugar de “pouso dela” é melhoria menor. Já atribuir ao opus toda recusa da pétrea na transição amplia o corte. `x_cortes.txt:1–2`, `CLAUDE.md:296–301` | [nao verificado]
-| `CLAUDE.md:302–306` | **Preserva o rito externo e acrescenta remissões.** Mantém a homologação por evidência e ressalva o recibo. As remissões ao CODEX 2 e às skills só substituem frases de autoria. A formulação “opus final completo só em mão única” já existia e segue em tensão com a exigência de opus final também em concorrência, schema e multi-tenant. `diff.patch:1`, `CLAUDE.md:163–166,302–306`, `.claude/skills/cura-e-selos/SKILL.md:44–51` |
-
-### Quatro bloqueios
-
-1. **Autoria durante a transição.** O item 3(c) manda o opus construir qualquer item da pétrea recusado até o pouso do instrumento. Isso alcança uma obra aberta depois do 0950, que o item 1 atribui ao Codex com opus na conferência. A recusa do wrapper comprova que a via Codex ainda está fechada. O corte reserva expressamente o rito antigo às obras anteriores. `CLAUDE.md:289–301`, `x_cortes.txt:1–2`, `bin/codex_pergunta.sh:355–366,1123–1146`
-2. **Gatilho do recibo.** O caso do `.ref` está correto. A dispensa para merge só de `.claude/` ou `.git*` é ampla demais: um caminho como `.claude/migrations/exemplo.py` aciona o recibo. No outro sentido, o digest exclui `app/docs/` antes de procurar `migrations/`. A regra aplicável é o gatilho no diff `HEAD → árvore do commit de merge`, depois dessa exclusão. `CLAUDE.md:297–298`, `diff.patch:1`, `bin/commit_msg.sh:29–42`, `bin/disjuntor.py:2447–2461,2471–2483,2532–2558`
-3. **Escrita depois do pouso.** A cláusula entrega `CLAUDE.md` e `.claude/` ao Codex, mas a skill ainda proíbe mexer na configuração do Code e limita a escrita a `<wt>/app` e `<wt>/bin`. A remissão final deixa essas instruções de pé. O conflito alcança, por exemplo, `.claude/settings.json`, que configura o `PreToolUse`. `CLAUDE.md:289–290,304–306`, `.claude/skills/codex-e-agentes/SKILL.md:35–43`, `.claude/settings.json:62–70`
-4. **Escolha do verificador durante a transição.** A skill define mão dupla pelo retorno falso de `mao_unica.py` e encaminha a final ao Codex. O item 2 exige opus final para a pétrea mesmo enquanto o juiz retorna falso. A divergência já afeta os dois caminhos deste diff, que deram mão dupla na chamada isolada ao juiz. A remissão de autoria deixa essa regra de verificação de pé. `CLAUDE.md:294–299,304–306`, `.claude/skills/cura-e-selos/SKILL.md:48–51`, `bin/mao_unica.py:199–237`, `diff.patch:1`
-
-### O que a cópia confirma
-
-- **`codex_pergunta.sh`** aplica o inventário no pré-check, na revalidação e no fim. O wrapper sai com `rc 2` nas duas primeiras recusas e `rc 3` na final. Para selos, lê o texto da cópia e o da base. O selo citado ainda cobra a guarda antiga. `bin/codex_pergunta.sh:189,347–357,736–743,1039–1046,1123–1146`, `bin/tests/test_wrapper2_lista_fechada.sh:65–98`
-- **`disjuntor.py`** executa o `JUIZ-FECHADA` do wrapper. `RAIAS 3` e a parte instrumental do CODEX 2 descrevem a abertura atual: cópia `wt-*` e ao menos um caminho elegível em `ARQUIVOS:`. `CLAUDE.md` isolado é recusado pelo wrapper e fica fora da abertura do **subagente** opus. O relato anexado na p2 registra a sessão opus na cópia para esse caso. `CLAUDE.md:234–240,273–276`, `bin/disjuntor.py:3893–3900,3990–4013,4078–4099`, `bin/tests/test_agente_no_modelo.sh:171–175`, `x_verif_p2.md:17`
-- **`mao_unica.py`** confirma o “em geral”: os dois caminhos da p3 deram mão dupla, enquanto `.claude/skills/dinheiro-e-exportacao/SKILL.md` deu mão única pelo termo `export`. Apagar caminho classificado como usado em produção também pode acionar mão única. `bin/mao_unica.py:22–30,190–237`
-- **`commit_msg.sh`** delega ao disjuntor com a árvore do índice quando há `MERGE_HEAD`. O recibo é conferido por obra declarada antes da classificação de mão. `bin/commit_msg.sh:19–24,29–42`, `bin/disjuntor.py:2375–2390,2532–2558`
-
-Além dos bloqueios acima, a comparação com a base fornecida não mostrou outra regra viva retirada sem corte. O veto absoluto à alteração da lista virou veto sem o rito, e o marco por volta de 04/12 cedeu ao marco de abertura da obra. Recalculei o `.ref` em memória: **860 entradas, correspondência exata**, com 12 retiradas e 23 acrescentadas em relação à base. O ajuste do selo do wrapper segue como entrega do 0945. O texto integral da lápide 78 fica no commit de docs informado. `diff.patch:1`, `x_cortes.txt:1–2`, `CLAUDE.md:285–306`, `bin/tests/test_claude_md_regras_preservadas.sh:116–129`, `bin/tests/claude_md_linhas.ref:860`, `app/docs/LAPIDES.md:922–950`
-
-Instalação dos hooks, execução dos selos e da suíte, recibo emitido, pouso da lápide e efeito em produção: [nao verificado]. [nao verificado]
-
-_12758 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12762 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

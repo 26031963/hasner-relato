@@ -1,7 +1,10 @@
 AVISO: CLEAR devido desde 14:37
-PAREI: ! HE-12X36-DOIS-PARES: a cura desconta o previsto uma vez por jornada e mexe em ponto/motor_calculo_v2.py; 09 exportada com 11 colabs e 25 dias, 11 aberta com 9 colabs e 12 dias, valor nao medido | espera Ronald
+PAREI: ! HE-12X36-DOIS-PARES: a conferencia do HE-12X36-1212-1440 divergiu em 3 (lei citada; alcance por competencia; matriz da PAR fechada em 7, 10 e 14); texto corrigido em logs/avais/HE-12X36-1212-1440/r.md | espera Ronald
+PAREI: ! CRON-NAO-CABE-SOMBRA-87-MIN: a conferencia do CRON-POUSA-1212-1440 divergiu: a c22 tambem troca a espera de 900 s da corrente (folha e export) por prazo da grade, e o aval so deixa mudar horario; o medidor conta ensaio que deu FALHOU, e o aval proibe mexer na conta | espera Ronald
 
-PAREI: ! CRON-NAO-CABE-SOMBRA-87-MIN: o aval CRON-POUSA-1212-1338 proibe mexer em cron de dinheiro, e a grade que ele manda pousar muda o flip_automatico (recalcula folha) de 07:12 para 07:49 | espera Ronald
+RESPONDIDA por HE-12X36-1212-1440 (14:40): PAREI: ! HE-12X36-DOIS-PARES: a cura desconta o previsto uma vez por jornada e mexe em ponto/motor_calculo_v2.py; 09 exportada com 11 colabs e 25 dias, 11 aberta com 9 colabs e 12 dias, valor nao medido | espera Ronald
+
+RESPONDIDA por CRON-POUSA-1212-1440 (14:40): PAREI: ! CRON-NAO-CABE-SOMBRA-87-MIN: o aval CRON-POUSA-1212-1338 proibe mexer em cron de dinheiro, e a grade que ele manda pousar muda o flip_automatico (recalcula folha) de 07:12 para 07:49 | espera Ronald
 
 RESPONDIDA por retomada pos-clear (13:35): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (13:20): PAREI: ! CLEAR | espera Ronald
@@ -3604,7 +3607,18 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 14:36 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO inteira_c87/r.rc (14:35 rc=9): nao abriu, porque o recorte nao ficou verde.
 - 14:36 FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO c88 = d072e5cd58f7a0b8d2c9e42da6c3a71dd035045f: duble corrigido; recorte_c88 e, se verde, inteira_c88 de pouso.
 - 14:37 PETREA-CODEX-1212-0945: opus final APROVADO (final/laudo_p6.md, recibo do diff gravado), 0 bloqueios. FILA: lap-78 do LAPIDES.md segue so na arvore viva; mao_unica.py ainda da mao dupla para a petrea; MODO-CHAT-CODEX.md:38 com a proibicao antiga (os dois ultimos vao no pouso do wrapper). pouso_p6 encadeado na integral_p6.
+- 14:40 DESPACHO CRON-POUSA-1212-1440: conferencia contra PROXIMO e LEIS.md -> Codex | remontagem, integral e opus final -> sessao e opus | nada executa antes da conferencia verde
+- 14:40 DESPACHO HE-12X36-1212-1440: conferencia contra o contrato da PAR e LEIS.md, mais sitios e casos RED -> Codex | fatia no motor -> construtor Codex da PAR | impacto da 11 -> sonda na sombra | nada constroi antes da conferencia verde
+- 14:40 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO recorte_c88/r.rc (14:39 rc=0): 676 testes verdes; inteira_c88 de pouso no ar, depois opus final.
+- 14:40 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 laco_c29/r.rc (14:40 rc=0): DECIDIDO PELA LEI L-110: continuar | contestavel. A fixture declarava 09:00-18:00 sem pausa; c30 = 5304f7aea22c2559a4abcf4a42de702c585bebae declara 13:00-14:00. volta_c30 no ar, verificador encadeado; o ponto do SDF entrou na pergunta dele.
+- 14:42 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_a20/r.rc (14:41 rc=1): 3 vermelhos em 19988, em testes que a obra nao tocou (atela lote, atela orm, adiamento do cartorio): o codigo dela mudou o pulo por impressao e a chamada de julgar_colab.
+- 14:42 PUXADA DIA-DA-BATIDA-JUIZ-UNICO -> construtor Codex a21: curar os 3 na origem, sem editar os testes.
+- 14:45 colhido PAR-PELO-TURNO logs/avais/HE-12X36-1212-1440/r.rc (14:44 rc=0): bloqueia 3. Nada construido. Conferido na fonte: (1) o desconto unico vem do V3-HE-ANCORA de 31/10 com a L-085; o PAR V3 de 23/11 foi substituido pelo V4 e o vigente e o V6, que separa pausa e jornada por classe, nao por 11 h;
+  (2) so a 09/2026 esta na GUARDA_COMPETENCIA: 08 e 10 podem recalcular com o motor novo (na sonda, 08 e 10 nao tem dia com dois pares no 12x36); (3) o PAR-CONTRATO-MATRIZ-1112-1525 fecha a PAR nos casos 7, 10 e 14.
 
+- 14:46 colhido CRON-NAO-CABE-SOMBRA-87-MIN logs/avais/CRON-POUSA-1212-1440/r.rc (14:45 rc=0): bloqueia 3, nada executado. Comando, argumento, --apply e dependencia declarada iguais nos crons de dinheiro. Conferido na fonte: (1) a espera por arquivo passa de 900 s por elo para prazo absoluto, como o CRON-TETO-DA-GRADE-0612-0020 mandou, e o aval de 14:40 nao nomeia isso;
+  (2) bin/sombra.sh imprime `sombra: FALHOU` e sai 0, e bin/crons_duracao.py conta a corrida; (3) pipeline_placar.py::placar procura a dependencia pela chave errada, ja na main: cura na obra, sem tocar cron.
+- 14:46 colhido LIMPEZA-3-DISCO-1212-1318 construtor_c2c/r.rc (14:45 rc=0): entregue, 457 linhas em bin/retencao_disco.py e selo novo; RED-CERTO com 5 mutantes e o selo vizinho em red_c2.
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
 |---|---|---|
