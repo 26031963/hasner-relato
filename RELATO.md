@@ -1,4 +1,5 @@
 
+AVISO: CLEAR devido desde 10:56
 RESPONDIDA por RETOMA-1022 (10:23): PAREI: ! CLEAR | espera Ronald
 PAREI: censo-CRON-NAO-CABE-SOMBRA-87-MIN | espera Codex -- RESPONDIDA por brief_c16.md 10:05 (disjuntor --censo rc=0)
 
@@ -3344,6 +3345,8 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 10:57 colhido SELOS-GRAVAM-NA-RAIZ construtor_c4b/r.rc (10:56 rc=0): isencao pede estrutura e declaracao; selo vermelho so pelos 2 orfaos L-111 que ja estao na main; commit e28d71e7c na copia
 - 10:57 DESPACHO SELOS-GRAVAM-NA-RAIZ: ver_c4 -> Codex verificador | SELO-SO: lancador pouso_c4 pronto, exige integral_c4 e inteira_c4 rc=0 e o laudo do opus final
 - 10:58 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 verif_c25/r.rc (10:57 rc=0): bloqueia 1 em app/relatorios/views_pend.py:52, igual a verif_c24; LACO disparado, sem construtor ate decidir. DESPACHO INTERVALO-ABAIXO-DO-MINIMO-1112-0912: laco_c25 -> Codex leitura
+- 11:02 colhido LIMPEZA-2-ALARME-1212-0850 laco_c4/r.rc (11:01 rc=0): DECIDIDO PELA LEI CLAUDE.md 7b PARADA 3: B, reduzir | contestavel; conferido no hook_stop_fila1.py:1764-1772. Para a fila: casos novos do B3 e do disco, ev._viva, stdout do alvo, docstring do no_relato
+- 11:02 DESPACHO LIMPEZA-2-ALARME-1212-0850: test_fabricante_seco.sh -> Codex construtor_c5 | CLAUDE.md, .ref, docstring do disjuntor e selos da lista fechada -> opus (wt-opus-limpeza-2-c5)
 POUSADA CATRACA-SEM-LINHA (16:24; merge 619378aa5, deploy ok, logs/CATRACA-SEM-LINHA/pouso/r.rc): DESENHO CATRACA-SEM-LINHA: lei=juiz unico pergunta=a reprovacao c2f (trilha de commit, citacoes falsas de app/r.md) curada por squash 2011c121d sem mudar a arvore solta o merge com a arvore bf6c2f3e5 igual a reprovada? sim, aval LIBERA-B3-CATRACA-0512-1515 (16:23), contagens lidas de uma fonte so em app/core/medida_turno_do_par.py:228
 RESPONDIDA por LIBERA-B3-CATRACA-0512-1515 (16:23; DESENHO lei=juiz unico, pouso relancado logs/CATRACA-SEM-LINHA/pouso/r.rc): era: PAREI: ! B3-CATRACA-SEM-LINHA | espera Ronald -- pouso recusado pelo B3 (logs/CATRACA-SEM-LINHA/pouso/pouso.log, rc=3 14:40; merge abortado, main intacta): a reprovacao c2f foi de TRILHA DE COMMIT (citacoes falsas de app/r.md nos corpos), curada pelo squash 2011c121d SEM mudar a arvore; o opus final NOVO APROVOU com ERRO-BOBO arvore=bf6c2f3e5 (laudo logs/CATRACA-SEM-LINHA/final/laudo_final_novo.md), mas bf6c2f3e5 == a reprovada 4f153ae42 fora de app/docs (git diff vazio), e o B3 so solta por ERRO-BOBO arvore que DIFERE de toda reprovada (bin/disjuntor.py::_prova_solta). Arvore pronta: commit 2011c121d, inteira_c2f verde, lanca.sh pronto em logs/CATRACA-SEM-LINHA/pouso/. Trava o pouso do DIA (ordem RAMO2 -> CATRACA -> DIA); as voltas seguem.
 

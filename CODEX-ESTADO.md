@@ -1,7 +1,108 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 10:57** · publicado em **12/12/2026 10:57** (UTC-3)
+> Ultima resposta processada: **12/12/2026 11:04** · publicado em **12/12/2026 11:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 11:04 · sessao d10c697a7936 · - · - · origem=Ronald (tmux)
+
+O valor semanal é cadastrado em `TipoEscala.dias_trabalho_semana`. O vínculo guarda uma FK para o tipo. O wizard carrega o CSV em campo oculto, recebe o POST e o repassa a `salvar_tipo`, que aplica `.strip()` à string inteira. O admin também chega ao `save()` e a cópia replica o campo. `save()` chama `full_clean()`, mas `_validar_semanal()` só rejeita vazio. A fixture injeta `'0,1,'` por `QuerySet.update()`. O escritor efetivo em produção está [nao verificado]. [app/escala/models.py:140] [app/escala/models.py:699] [app/escala/models.py:790] [app/escala/models.py:863] [app/templates/escala/wizard_tipo_escala.html:21] [app/escala/views_wizard.py:46] [app/escala/views_wizard.py:107] [app/escala/services/cadastro_tipo.py:264] [app/escala/services/cadastro_tipo.py:309] [app/escala/services/cadastro_tipo.py:376] [app/escala/services/cadastro_tipo.py:391] [app/escala/services/cadastro_tipo.py:406] [app/escala/admin.py:11] [app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:119]
+
+A guarda mínima na origem é rejeitar token vazio, conversão inválida e número fora de 0–6 em `_validar_semanal()`, levantando `ValidationError` que o wizard já exibe. `TipoEscala.eh_dia_trabalho()` chama `int()` em cada token sem proteção. Uma célula pode responder antes do fallback do vínculo para esse leitor. `_dias_trabalho_semana_set()` e o motor v2 têm proteções próprias. [app/escala/models.py:347] [app/escala/models.py:393] [app/escala/models.py:699] [app/escala/models.py:822] [app/escala/models.py:1097] [app/escala/models.py:1369] [app/escala/views_wizard.py:110] [app/ponto/motor_calculo_v2.py:2586]
+
+Sonda ORM proposta para o dia de referência. Usa o leitor real para detectar `ValueError`, agrupa vínculos vigentes e conta colaboradores distintos. A vigência de cadastro e a queda efetiva do GET são medidas diferentes, pois a célula pode cobrir o dia e o serviço antigo seleciona por `ativa=True`. Volume em produção [nao verificado]. [app/escala/alimentacao.py:227] [app/escala/models.py:822] [app/escala/models.py:863] [app/escala/models.py:1097] [app/escala/services/furos_diarios.py:300]
+
+```python
+from django.db.models import Count
+from escala.alimentacao import q_vinculo_cobre_a_data
+from escala.models import EscalaColaborador, TipoEscala
+
+semanal = TipoEscala.CICLO_SEMANAL
+campo = "tipo_escala__dias_trabalho_semana"
+
+base = EscalaColaborador.objects.filter(
+    q_vinculo_cobre_a_data(ref),
+    colaborador__situacao="ativo",
+    tipo_escala__tipo_ciclo=semanal,
+)
+ilegiveis = []
+for csv in base.order_by().values_list(campo, flat=True).distinct().iterator():
+    tipo = TipoEscala(tipo_ciclo=semanal, dias_trabalho_semana=csv)
+    try:
+        tipo.eh_dia_trabalho(ref)
+    except ValueError:
+        ilegiveis.append(csv)
+
+print(
+    base.filter(**{f"{campo}__in": ilegiveis}).aggregate(
+        vinculos=Count("pk"),
+        colabs=Count("colaborador_id", distinct=True),
+    )
+)
+```
+
+A mesma sonda por data da janela conta datas com exposição e soma colaborador-dia. No recorte B, uma lista na tela de tipos ou em leitura simples com acesso DP permite consultar os tipos vigentes pelo filtro canônico. A seleção legada e as rotas de diagnóstico e exportação permanecem itens da cura em seus donos. [app/escala/urls.py:12] [app/escala/views.py:80] [app/escala/views.py:117] [app/relatorios/views_pend.py:88] [app/relatorios/views_pend.py:108] [app/relatorios/views_pend.py:115] [app/docs/LEIS.md:59] [app/docs/LEIS.md:122] [app/docs/BACKLOG.md:814] [x_aval_1615.txt:1]
+
+## 12/12 11:01 · sessao 375d7978185d · LIMPEZA-2-ALARME-1212-0850 · leitura · origem=Code
+
+RESUMO: bloqueia 4 | proximo: B reduzir a proxima volta ao corte, às referências vigentes e à cobertura migrada | onde: CLAUDE.md:178
+
+**DECIDIDO PELA LEI CLAUDE.md §7b PARADA 3: B | contestavel.** O LACO disparou porque os dois laudos apontam `CLAUDE.md:178` e os bloqueios subiram de 3 para 4. O corte literal e D1–D4 continuam inteiros. Saem da próxima volta as ampliações dos selos de B3 e disco, a revisão do contrato de saída do fabricante e a correção da docstring do escritor da seção pinada. Vão para a fila de instrumento pelos destinos abaixo. A retirada do alarme usa os juízes e a fonte de agenda que já existem, o que permite fechar o corte sem redesenho ou lei nova. `x_ver_c2_r.md:1`, `x_ver_c4_r.md:1`, `x_aval.txt:1`, `x_brief.md:29–32`, `CLAUDE.md:166–170,198–212`, `.claude/skills/cura-e-selos/SKILL.md:22–27`, `bin/rc_sem_colher.py:799–818`, `app/docs/LEIS.md:137–138`.
+
+## 1. Os quatro bloqueios da c4
+
+| Bloqueio | Já existia na c2? | O aval literal pede? | Origem do defeito |
+|---|---|---|---|
+| `CLAUDE.md:178` — CLEAR e COTA “param a sessão” | A c2 já acusava o leitor extinto. A afirmação de parada incondicional nasceu na cura. | O corte pede retirar as citações vigentes. A condição de liberação vem das portas existentes. | O diff cria a afirmação incondicional. A base já generalizava o estacionamento a todo `PAREI !`, inclusive às formas que o Stop exclui. `x_ver_c2_r.md:1`, `x_diff.txt:5–9`, `x_aval.txt:1`, `bin/hook_stop_fila1.py:1760–1776,1871–1892`. |
+| `app/docs/TICKETS.md:611` — referência vigente | Sim. É parte do bloqueio de referências, agora com endereço próprio. | O aval pede retirar as citações e fechar a obra nomeada. O ticket com estado vigente precisa refletir o corte. | O “em voo” e o desenho antigo vieram da base. A retirada torna a indicação obsoleta. `x_ver_c2_r.md:1`, `x_aval.txt:1`, `app/docs/TICKETS.md:611`, `app/docs/LAPIDES.md:980–985`. |
+| `bin/tests/test_fabricante_seco.sh:160` — veto incompleto | Sim. A c2 perdeu a leitura do cron. A c4 a repôs parcialmente e manteve a heurística de `bin/`. | A migração da cobertura é D3. O aval exige bateria verde e crontab sem o alarme retirado. | A perda do veto veio com a remoção do selo. A c4 acrescentou uma checagem de cron que avisa quando o host fica ilegível e confunde menção com chamada. As formas diretas que escapam em `bin/` já escapavam da heurística anterior. A paridade com o reconhecedor do selo apagado fica [nao verificado]. `x_aval.txt:1`, `x_brief.md:29–31`, `x_diff.txt:5–9`, `bin/tests/test_fabricante_seco.sh:160–199`, `app/docs/RELATO.md:790`. |
+| `bin/tests/test_disco_estado.sh:599` — queda aceita como mordida | A c2 já via a lacuna de cobertura no `main`. O oráculo novo nasceu na c4. | O aval pede retirar as citações do selo. A ampliação da bateria do disco vai à fila. | O diff cria um oráculo que descarta `returncode` e deixa uma queda seletiva contar como mordida. O caminho `ALLOW hook falhou aberto` já era do Stop. `x_aval.txt:1`, `bin/tests/test_disco_estado.sh:573–600,692–699`, `bin/hook_stop_fila1.py:1972–1973`. |
+
+## 2. Redação mínima da PARADA
+
+Em `CLAUDE.md:178`, manter **“juiz `bin/hook_stop_fila1.py::_estacionadas`, que o Stop e o `rc_sem_colher` perguntam”**. No trecho sobre a devolução do turno, inserir **“por esse `PAREI`”**. Trocar a generalização “toda `PAREI !`/`lei:`” e a frase nova por esta formulação local. `bin/hook_stop_fila1.py:1760–1801,1900–1909,1962–1967`, `bin/rc_sem_colher.py:804–818`.
+
+> No bloco do topo, o `PAREI: !` comum e a `lei:` vigente estacionam a obra andável que nomeiam pelo ID inteiro. `RESPONDIDA por` tira a linha do julgamento. No `PAREI: !` comum, o ID fica antes do primeiro `|` e menção a `SONDA` exclui a linha. `PAREI: ! CLEAR` e `PAREI: ! COTA` ficam fora desse estacionamento. A liberação por CLEAR ou COTA depende da respectiva porta do Stop. `bin/hook_stop_fila1.py:1760–1776,1871–1892`.
+
+**A base já era imprecisa sobre o estacionamento**, porque dizia “toda” e deixava CLEAR e COTA dentro da regra geral. **A parada incondicional é nova na c4.** CLEAR depende das guardas de contexto e handoff, inclusive na contingência. COTA depende da ESCADA pela última fala humana, de DIFF/apply livre e do handoff. O percentual só avisa. O recorte do `# RELATO` e a forma de `ESPERANDO` também tinham imprecisões na base. O código encerra no cabeçalho após uma linha útil e aceita `pid=`, `arquivo=` ou ambos, com as provas correspondentes. `x_diff.txt:5–9`, `bin/hook_stop_fila1.py:555–569,925–947,1445–1555,1661–1672`, `bin/disjuntor.py:2786–2809,2820–2840`, `.claude/skills/paradas-e-avais/SKILL.md:11–15`.
+
+## 3. Destino das referências
+
+| Referência | Destino |
+|---|---|
+| `CLAUDE.md:178` e `bin/disjuntor.py:2107–2109` | **Vigentes.** Corrigir na cópia. Na docstring do rearme, registrar que `RESPONDIDA por` fica fora do estacionamento e retirar o alarme como leitor. `bin/hook_stop_fila1.py:1760–1776`. |
+| O279 e FABRICANTE-DESLIGADO | **Vigentes na fila.** No pouso, retirar de O279 a receita de chamar `_tem_parei`, preservando o aval e o registro da medição. A escolha do leitor do religador fica com O279. Baixar no ticket o estado “em voo” da vigília retirada e apontar para a lápide. `app/docs/BACKLOG.md:1749`, `bin/keepalive.sh:3–9`, `app/docs/TICKETS.md:611`, `app/docs/LAPIDES.md:980–985`. |
+| VERMELHO-DE-BASE | **Literal histórico com efeito operacional condicionado.** Preservar o texto e registrar no pouso que o selo saiu nesta obra. A exceção é daquele teste e daquela falha. O pouso da dona indicada no aval, `SELOS-DE-HOST-VERMELHOS-NO-MAIN`, fica [nao verificado]. O fechamento sem pouso de `SELO-ALARME-NO-BWRAP-1212-0058` é outro registro. `app/docs/PROMPTS.md:3613`, `app/docs/BACKLOG.md:1189`, `app/docs/LAPIDES.md:984–985`. |
+| Pendência `cron-host-diverge-do-codigo` | A troca de cron narrada no corpo é **história**. No pouso, anotar no estado corrente a retirada **quando houver prova D1**. O `!` sobre as demais diferenças tem condição própria. `app/docs/PENDENTES_RONALD.json:507–514`, `x_brief.md:29`, `bin/crons.sh:18–30`. |
+| O46, O91, FABRICANTE, ticket ESTEIRA-SECA, registro do aval O279, RELATO e arquivo | **História.** Ficam o nome do selo usado à época, a agenda antiga e os resultados das voltas. `app/docs/BACKLOG.md:1496,1560`, `app/docs/FABRICANTE.md:92`, `app/docs/TICKETS.md:596`, `app/docs/PROMPTS.md:1232`, `app/docs/RELATO.md:267–345,763–790,1378–1381,4203`, `app/docs/RELATO-ARQUIVO.md:6978,10013,33015,38542,44636,59001`. |
+| Lápide, comentários de retirada e guarda de duração | **História** na lápide, em `crons.py` e nos comentários da trava A já qualificados pela retirada. **Código vigente** no `pop` e nos dois casos de medição, que ficam para cumprir D2. As skills já apontam para PARADA, render e descoberta dos selos. `app/docs/LAPIDES.md:979–985`, `app/config/crons.py:331–341`, `app/core/esteira_vigia.py:509–513`, `app/core/tests/test_vigia_trava_a_com_fabricante_desligado.py:4–8`, `bin/crons_duracao.py:95–119`, `bin/tests/test_medicao_de_cron_nao_expira.sh:88–97`, `.claude/skills/paradas-e-avais/SKILL.md:19`, `.claude/skills/crons-e-tabuleiro/SKILL.md:21–24`, `.claude/skills/suite-e-pistas/SKILL.md:46–48`. |
+
+O Code concilia na **árvore viva, no commit do pouso**, as baixas de O279 e do ticket, a nota sobre a exceção do selo e a pendência de cron conforme a prova, a linha da lápide e o `RESPONDIDA por` no topo do RELATO. `app/docs/` fica fora do digest aprovado e entra no commit do marco pela L-106. `CLAUDE.md`, o `.ref` e a docstring do B3 passam pela cópia que será verificada. `x_aval.txt:1`, `app/docs/LEIS.md:132`, `app/docs/CORTES.md:390`, `.claude/skills/raias-e-pouso/SKILL.md:46–53`, `bin/disjuntor.py:2447–2461`, `bin/tests/test_claude_md_regras_preservadas.sh:116–129`.
+
+## 4. Mutantes e fila
+
+- **Nesta obra.** Fechar a cobertura migrada para chamada direta `./alarme_sem_fatia.sh`, chamada via `sh ./…` e chamada por variável no cron. Uma linha que só imprime o nome deve passar. Os dois mutantes de `dur_s` e os três de CLEAR, COTA e censo na segunda linha já têm casos discriminantes na c4. Preservar esses casos. `x_brief.md:30–32`, `bin/tests/test_fabricante_seco.sh:160–197`, `bin/tests/test_medicao_de_cron_nao_expira.sh:88–97`, `bin/tests/test_parei_estaciona_so_a_obra.sh:243–265`.
+- **Fila de PARADA e selos de host.** Censo citado aceito pela porta real, o controle novo de rearme B3 que pode morrer por exceção no passo 11, e os casos novos do disco no `main`, incluindo queda seletiva, rc ignorado e a docstring do disco. Os mutantes `rearma-antes-vale`, `stop_main` e `stop_main_id` já produzem divergência de decisão. O defeito pendente é a qualidade da prova. Levar os casos de B3 e disco à fila com os controles correspondentes e manter nesta obra a retirada de citações e a cobertura anterior que ainda tem objeto. `app/docs/BACKLOG.md:1189,1360`, `bin/hook_stop_fila1.py:992–1009,1900–1909,1972–1973`, `bin/tests/test_hook_esperando_com_prova.sh:211–236`, `bin/tests/test_b3_solta_sozinho.sh:530–539,1741–1759,2049–2053`, `bin/tests/test_disco_estado.sh:573–600,692–699,725–726`, `bin/disco_estado.py:27–33`.
+- **Fila de instrumento do fabricante e do RELATO.** O mutante que ignora o resultado de `ev._viva` pede um caso de fatia viva. Os três casos migrados cobrem status reimpresso, `rc=0` e `rc=1`. O mutante de stdout arbitrário pede um contrato do alvo do fabricante. Enfileirar também a docstring de `no_relato` e a prova de leitura da seção pinada. O caso atual verifica o prefixo escrito. `bin/alarme_sem_fatia.sh:59–80`, `bin/tests/test_fabricante_seco.sh:98–158`, `bin/fabricante_alvo.py:287–325`, `app/core/esteira_vigia.py:833–836`, `app/core/tests/test_no_relato_tem_secao_pinada.py:51–60`, `.claude/skills/cura-e-selos/SKILL.md:22–27`.
+
+## 5. Contrato mínimo da próxima volta
+
+| Entrega | Arquivos e RED esperado | Quem constrói |
+|---|---|---|
+| Lei fiel ao Stop e referências retiradas | `CLAUDE.md:178`, `bin/tests/claude_md_linhas.ref`, docstring em `bin/disjuntor.py:2107–2109` e limpeza literal nos selos nomeados pelo aval. O texto incondicional cai nos casos de CLEAR sem disparo e COTA sem ESCADA. Retirar a exclusão de CLEAR ou COTA faz o selo estacionar `PARK-B`. Alterar a lei com o `.ref` antigo dá `LINHA DE LEI SUMIDA`. `bin/hook_stop_fila1.py:1549–1555`, `bin/disjuntor.py:2820–2836`, `bin/tests/test_parei_estaciona_so_a_obra.sh:249–265`, `bin/tests/test_claude_md_regras_preservadas.sh:116–129`. | **Opus** para `CLAUDE.md`, `hook_stop_fila1.py` se ainda houver limpeza literal, `disjuntor.py` e os quatro selos protegidos que nomeiam o hook ou o disjuntor. Atualizar o `.ref` no mesmo commit da lei. `CLAUDE.md:284–293`, `bin/codex_pergunta.sh:283–302,347–357`. |
+| Veto migrado e duração | `bin/tests/test_fabricante_seco.sh`, `bin/crons_duracao.py` e `bin/tests/test_medicao_de_cron_nao_expira.sh`. RED para chamada nas formas demonstradas, para falha de render e para cada origem isolada que ressuscite `dur_s`. No sandbox, provar o render e a leitura de fixtures. No aceite do host, exigir leitura real bem-sucedida para verificar o veto. `x_brief.md:29–31`, `bin/tests/test_fabricante_seco.sh:137–199`, `bin/tests/test_medicao_de_cron_nao_expira.sh:88–97`, `bin/suite_impacto_host.sh:37–49`. | **Codex** nos arquivos comuns e nos selos fora da lista. Para as deleções já feitas, o wrapper também julga o texto da base dos dois selos apagados. Sua classificação pela base fica [nao verificado]. `x_brief.md:5`, `CLAUDE.md:284–293`, `bin/codex_pergunta.sh:297–302,347–357`. |
+| Aceite do corte | `app/config/crons.py`, `app/config/crons_duracao.json`, `bin/placar_code.sh` e os arquivos retirados. D1 exige backup de reversão e diff do instalado com **uma única remoção**. O `install` regrava a agenda inteira. Conferir bateria verde sem os dois selos, inteira da candidata, Ruff e voltas do comboio sem o vermelho do alarme. Fechar a obra nomeada sem pouso conforme o aval e fazer o pouso próprio da limpeza. `x_aval.txt:1`, `x_brief.md:29–32`, `bin/crons.sh:18–30`, `bin/suite_impacto_host.sh:5–23`, `bin/volta_intermediaria.sh:27–33`, `app/docs/LEIS.md:131–132`. | **Opus** para `crons.py`, pela tag `p_crons`. **Codex** para os comuns. **Code** para o ato de host, registros e pouso. **Opus final completo**, após a inteira, com `APROVA-DIFF` do diff que pousa. `bin/codex_pergunta.sh:283–287`, `.claude/skills/codex-e-agentes/SKILL.md:25–33`, `app/docs/LEIS.md:147`, `CLAUDE.md:289–291`. |
+
+Antes de abrir a volta, cabe ao Code conferir e registrar a decisão do LACO no RELATO. Na cópia, conferi em memória **104 linhas renderizadas, zero chamadas dos dois alarmes no render e ausência da chave retirada no JSON**. Crontab instalado, diff D1, última corrida, Ruff completo, bateria integral, resultado do comboio e identidade Git da cópia ficam [nao verificado]. `CLAUDE.md:203–209`, `app/config/crons.py:2024–2030,2104–2105`, `app/config/crons_duracao.json:2`, `bin/crons_duracao.py:113–119`, `x_ver_c4_r.md:1`.
+
+## 12/12 11:00 · sessao a8fbb6e5d2ab · - · - · origem=Ronald (tmux)
+
+O66 passou 16/16 em memória. Remover a condição de dia anterior à admissão fez os dois cenários falharem na asserção de `concorde`. `app/chamados/tests/test_o66_classe_c_memoria.py:238`, `app/escala/services/leitor_celula.py:60`.
+
+No juiz, o teste do par fechado passa e o da saída órfã expõe a falha original: a PK aparece só em 24/10. A correção temporária em memória das bordas da véspera fez os dois passarem. Descartar turnos por PK já publicada derrubou os dois. `app/ponto/tests/test_juiz_unico_eventos.py:308`, `app/ponto/turnos.py:1273`, `app/ponto/turnos.py:2072`.
+
+Os dez casos avulsos de atraso e antecipada passaram em memória com dia explícito, flag declarada e controle no limite legal de cinco minutos por batida e dez no dia. `app/ponto/tests/test_12x36_atraso_pela_autoridade.py:56`, `app/ponto/tests/test_antecipada_intervalo_12x36.py:53`, `app/docs/CORTES.md:529`.
+
+As propostas para mapa incompleto, calendário riscado e identity map foram encaminhadas ao construtor. Suíte oficial e casos com ORM [nao verificado]. [nao verificado]
 
 ## 12/12 10:57 · sessao fbbbd7e89254 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · verificador · origem=Code
 
@@ -427,58 +528,4 @@ O consumidor usa a presença do pedido para despachar e passa o evento ao fecham
 
 O selo de banco preexistente usa o mesmo `R.JSON` e as mesmas expressões de texto, via JSONPath. Seu detector por nome não encontra `pedido_recalculo` se o cadastro for retirado. O selo novo acusa essa retirada e exercita a máscara, com as limitações do mock. Uma restauração de dump anterior à migration `0045` falharia ao consultar a coluna, pois a máscara roda antes da comparação de migrações. Dump efetivo do c3 [nao verificado]. `bin/sombra_selo_pessoal.py:23`, `bin/sombra_selo_pessoal.py:81`, `bin/sombra_regras_pessoais.py:162`, `bin/sombra_mascara_pessoal.py:51`, `bin/sombra.sh:339`, `bin/sombra.sh:397`, `bin/sombra.sh:419`, `app/escala/migrations/0045_eventocelula_pedido_recalculo.py:7`.
 
-## 12/12 10:13 · sessao e73243cc720d · CRON-NAO-CABE-SOMBRA-87-MIN · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir a suíte e os REDs, Opus verificar | onde: bin/tests/test_furo_encadeado_ao_cartorio.sh:142
-
-O único arquivo alterado foi o selo. O Docker simulado fixa em **50 s** a duração de `processar_cartorio:4` em memória e executa o render real. O prazo esperado é `disparo + 20 min + 50 s + 5 min`. [Duração fixada no selo](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-100047/bin/tests/test_furo_encadeado_ao_cartorio.sh:51) · [Conta do prazo](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-100047/bin/tests/test_furo_encadeado_ao_cartorio.sh:141)
-
-- **Antes e depois.** Na base, o alarme saiu em **1548 s** e o selo ficou vermelho (`rc=2`). Com a correção, o alarme saiu em **1550 s** e o selo ficou verde (`rc=0`). `313167ec5:bin/tests/test_furo_encadeado_ao_cartorio.sh:136` · [Comparação atual](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-100047/bin/tests/test_furo_encadeado_ao_cartorio.sh:142)
-- **Medição trocada.** Com o JSON temporário alterado de **48 s para 997 s**, o selo ficou verde em **1550 s**. Retirando apenas a fixação no Docker simulado, o mesmo JSON levou o alarme a **2497 s** e o selo ficou vermelho (`rc=2`). [Medição original](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-100047/app/config/crons_duracao.json:67) · [Fixação](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-100047/bin/tests/test_furo_encadeado_ao_cartorio.sh:51) [nao verificado]
-- **Mutantes do prazo.** Remover `+ duracao_s(raiz, empresas[ultima])` fez o alarme sair em **1500 s**. Remover `+ FOLGA_CARIMBO_S` fez o alarme sair em **1250 s**. Cada mutante rodou em uma cópia temporária e deixou o selo vermelho (`rc=2`) por antecipar o prazo. [Regra mutada](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-100047/app/config/orcamento_cron.py:45) · [Comparação do selo](/home/ronald/wt-codex-cron-nao-cabe-sombra-87-min-100047/bin/tests/test_furo_encadeado_ao_cartorio.sh:142) [nao verificado]
-
-Suíte completa e certificação por Code e Opus [nao verificado]. [nao verificado]
-
-## 12/12 10:07 · sessao 9eb9171cf914 · SELOS-GRAVAM-NA-RAIZ · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir o RED e os mutantes da D4, depois opus verificar | onde: bin/tests/test_esmeril_chamado_censo.sh:97
-
-A D4 está verde no recorte local. O detector isenta o par quando uma variável local guarda o valor original, o `finally` restaura esse valor no mesmo objeto e atributo, e o intervalo preserva as referências e fica sem persistência direta daquele objeto. O censo da cópia caiu de **2 para 0 escritores fora da porta**. [bin/esmeril_chamado_censo.py:125](/home/ronald/wt-codex-selos-gravam-na-raiz-100047/bin/esmeril_chamado_censo.py:125), [app/chamados/models.py:382](/home/ronald/wt-codex-selos-gravam-na-raiz-100047/app/chamados/models.py:382) [nao verificado]
-
-Na base, o caso 1 saiu com `rc=1` porque contou as duas atribuições do plantio. Com a cura, os quatro casos e suas variantes passaram com `rc=0`. O plantio anterior ainda acrescentou **dois escritores e um órfão**. [bin/tests/test_esmeril_chamado_censo.sh:103](/home/ronald/wt-codex-selos-gravam-na-raiz-100047/bin/tests/test_esmeril_chamado_censo.sh:103), [bin/tests/test_esmeril_chamado_censo.sh:65](/home/ronald/wt-codex-selos-gravam-na-raiz-100047/bin/tests/test_esmeril_chamado_censo.sh:65)
-
-Os seis mutantes rodaram em memória e falharam nas asserções esperadas, com `rc=1`.
-
-- Retirar a isenção do par fez o caso 1 voltar a contar as duas atribuições. [bin/esmeril_chamado_censo.py:172](/home/ronald/wt-codex-selos-gravam-na-raiz-100047/bin/esmeril_chamado_censo.py:172)
-- Retirar o veto de persistência fez o caso 2 omitir as duas atribuições com `save()`. [bin/esmeril_chamado_censo.py:155](/home/ronald/wt-codex-selos-gravam-na-raiz-100047/bin/esmeril_chamado_censo.py:155)
-- Isentar a troca sem exigir restauração no mesmo alvo derrubou as duas variantes do caso 3. [bin/esmeril_chamado_censo.py:141](/home/ronald/wt-codex-selos-gravam-na-raiz-100047/bin/esmeril_chamado_censo.py:141)
-- Aceitar outro valor no `finally`, aceitar a captura de outro objeto e ignorar a reatribuição da variável guardada derrubaram, cada um, sua variante do caso 4. [bin/tests/test_esmeril_chamado_censo.sh:123](/home/ronald/wt-codex-selos-gravam-na-raiz-100047/bin/tests/test_esmeril_chamado_censo.sh:123)
-
-Para outra volta ficam persistência por apelido ou função auxiliar, sequência aninhada ou intercalada e `finally` com mais de um comando. A implementação cobre três comandos consecutivos no corpo da função e receptor por nome simples. [bin/esmeril_chamado_censo.py:107](/home/ronald/wt-codex-selos-gravam-na-raiz-100047/bin/esmeril_chamado_censo.py:107), [bin/esmeril_chamado_censo.py:125](/home/ronald/wt-codex-selos-gravam-na-raiz-100047/bin/esmeril_chamado_censo.py:125)
-
-O censo ainda aponta dois órfãos na L-111, `irma_da_validacao` e `pais_segurados_pela_conversa`. O `bwrap` recusou a criação do namespace neste ambiente. Selo completo em cópia somente leitura [nao verificado]. [app/chamados/services/validacao.py:210](/home/ronald/wt-codex-selos-gravam-na-raiz-100047/app/chamados/services/validacao.py:210), [app/chamados/juizes.py:2830](/home/ronald/wt-codex-selos-gravam-na-raiz-100047/app/chamados/juizes.py:2830), [bin/suite_impacto_host.sh:47](/home/ronald/wt-codex-selos-gravam-na-raiz-100047/bin/suite_impacto_host.sh:47)
-
-## 12/12 10:05 · sessao 0facdc4e7837 · LIMPEZA-2-ALARME-1212-0850 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code roda a suite e opus verifica | onde: bin/tests/test_fabricante_seco.sh:95
-
-Peça B entregue. Transferi as quatro guardas, os três cenários de `--estado` e a varredura de chamadas. Retirei o bloco do placar, o alarme de sessão e seus dois selos. No teste de core, alterei apenas o comentário. `bin/tests/test_fabricante_seco.sh:95` · `bin/placar_code.sh:362` · `app/core/tests/test_no_relato_tem_secao_pinada.py:58` · `HEAD:bin/alarme_sessao_ociosa.py:4` · `HEAD:bin/tests/test_alarme_vigia_a_sessao.sh:11` · `HEAD:bin/tests/test_alarme_conta_fato.sh:23`
-
-**RED-CERTO**
-
-O bloco transferido saiu `rc=0` antes e depois dos mutantes. Cada um dos nove mutantes saiu `rc=1` pela falha indicada. `bin/tests/test_fabricante_seco.sh:98` · `bin/tests/test_fabricante_seco.sh:151`
-
-| Mutante | Falha observada |
-|---|---|
-| Reintroduzir o `grep` de status no caminho padrão do alarme | A guarda acusou a leitura da linha de status. `bin/tests/test_fabricante_seco.sh:98` |
-| Ler `fatia.done` no lugar de `cadeia.done` | A guarda acusou o caminho errado e o caso `rc=0` perdeu o carimbo. `bin/tests/test_fabricante_seco.sh:102` · `bin/tests/test_fabricante_seco.sh:137` |
-| Remover o import e a chamada do vigia, ou remover só a chamada | Os dois mutantes acionaram a guarda do juiz único. A guarda original aceitava a menção em comentário. `bin/alarme_sem_fatia.sh:32` · `bin/tests/test_fabricante_seco.sh:104` |
-| Apagar o filtro `rc=0` | A guarda acusou a ausência do filtro e o caso `rc=1` contou 180 min. `bin/tests/test_fabricante_seco.sh:108` · `bin/tests/test_fabricante_seco.sh:139` |
-| Usar o `mtime` de `cadeia.out` quando falta carimbo | A reimpressão contou 0 min em vez de `?`. `bin/tests/test_fabricante_seco.sh:135` |
-| Usar a hora atual no lugar do `mtime` de `cadeia.done` | O caso `rc=0` contou 0 min em vez de 180. `bin/tests/test_fabricante_seco.sh:137` |
-| Trocar por `pass` o `continue` que descarta `rc=1` | Com a condição ainda escrita, o caso `rc=1` contou 180 min em vez de `?`. `bin/tests/test_fabricante_seco.sh:108` · `bin/tests/test_fabricante_seco.sh:139` |
-| Reintroduzir no placar `bash "$(dirname "${BASH_SOURCE[0]}")/alarme_sem_fatia.sh"` | A varredura apontou arquivo e linha. A mesma chamada comentada passou com `rc=0`. `bin/tests/test_fabricante_seco.sh:141` |
-
-Os cinco testes de core passaram. O selo completo saiu `rc=0` com a raiz redirecionada em memória para a cópia. O trecho antigo registrou que a cópia estava sem pacotes para exercitar `em_obra()`. A execução no host e a suíte inteira ficam **[nao verificado]**. `app/core/tests/test_no_relato_tem_secao_pinada.py:43` · `bin/tests/test_fabricante_seco.sh:13` · `bin/tests/test_fabricante_seco.sh:35`
-
-_12665 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12668 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
