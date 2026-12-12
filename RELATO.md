@@ -1,4 +1,5 @@
-PAREI: censo-CRON-NAO-CABE-SOMBRA-87-MIN | espera Codex
+PAREI: ! CRON-NAO-CABE-SOMBRA-87-MIN: a conferencia do CRON-POUSA-1212-1510 divergiu em 2 pontos de redacao: (1) os dois avais citados cobrem so o cartorio, a extensao a todos os elos nasce no proprio 1510; (2) "duracao orcada dele" tem de dizer "do elo anterior", como a c22 faz. Texto corrigido em logs/avais/CRON-POUSA-1212-1510/texto_corrigido.txt | espera Ronald
+RESPONDIDA por conferencia do CRON-POUSA-1212-1510 (15:13): PAREI: censo-CRON-NAO-CABE-SOMBRA-87-MIN | espera Codex
 
 AVISO: CLEAR devido desde 14:37
 RESPONDIDA por HE-12X36-1212-1505 (15:06): PAREI: ! HE-12X36-DOIS-PARES: a conferencia do HE-12X36-1212-1440 divergiu em 3 (lei citada; alcance por competencia; matriz da PAR fechada em 7, 10 e 14); texto corrigido em logs/avais/HE-12X36-1212-1440/r.md | espera Ronald
@@ -3646,6 +3647,17 @@ DESPACHO SAIDA-NOTURNA-NO-DIA-CERTO: decisao do LACO -> Codex.
 DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script da medida -> Codex.
 - 15:06 DESPACHO HE-12X36-1212-1505: conferencia contra o contrato da PAR e o LEIS.md, mais material do brief -> Codex | fatia no motor -> construtor Codex | impacto 09 e 11 -> sonda na sombra. Nada constroi antes da conferencia verde.
 - 15:06 DESPACHO CRON-POUSA-1212-1510: conferencia contra o PROXIMO e o LEIS.md, mais material do brief das curas -> Codex | curas -> construtor Codex | remontagem, integral, opus final -> sessao e opus. Nada executa antes da conferencia verde.
+- 15:08 colhido LIMPEZA-3-DISCO-1212-1318 volta_c2/r.rc (15:05 rc=1): parou no selo test_alarme_vigia_a_sessao.sh, vermelho que a main tambem tem dentro da jaula (crontab nao se le ali); no host ele passa. Nenhum teste Django rodou. verif_c2b aberto com isso declarado e os selos vizinhos rodando no host.
+- 15:08 colhido LIMPEZA-3-DISCO-1212-1318 verif_c2/r.rc (15:05 rc=9): nao abriu porque a volta saiu vermelha; superado pelo verif_c2b.
+- 15:08 as duas conferencias foram relancadas 1 min depois: o wrapper corta a soma dos anexos em 300 KB e o recorte vivo ocupava tudo. Agora 200 KB e 182 KB, nada cortado.
+- 15:09 colhido SAIDA-NOTURNA-NO-DIA-CERTO laco_c28/r.rc (15:07 rc=0): DECIDIDO PELA LEI L-001, L-004, L-061 e MENOS-E-MAIS: REDUZIR ESCOPO | contestavel. Saem a antecipacao da saida, o commit separado, o veto geral no fecho e a devolucao generica; ficam D1 (texto), D2 (terminal so com a lampada acesa) e D3 (reabrir a recusada). Conferi no codigo o memo, o veto e o atomic da base. Reversao: a c27 c16869513 segue na copia. construtor_c29 no ar.
+- 15:09 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO inteira_c88/r.rc (15:08 rc=0): 20168 testes, certificada na pista3. DESPACHO opus final da c88 d072e5cd5 -> opus verificador.
+- 15:11 colhido RETRATO-CAI-NO-LINK inteira_c3/r.rc (15:09 rc=0): 19947 testes, certificada na pista3. DESPACHO opus final da c3 81f352b4e -> opus verificador.
+- 15:11 colhido NASCE-EM-ENTREGUE medida_q/r.rc (15:09 rc=0): script da sonda lido, so leitura (READ ONLY e role sem escrita); sonda no ar em producao, teto de 15 min.
+- 15:12 colhido PERGUNTA-DUPLICATA-1110 medida_q/r.rc (15:11 rc=0): script lido, so leitura; roda em producao depois da sonda da NASCE.
+- 15:12 colhido [nome]-NA-IMPRESSAO medida_q/r.rc (15:10 rc=0): script lido, so leitura (READ ONLY, cartorio sem apply); roda na sombra.
+- 15:13 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_a22/r.rc (15:12 rc=00): candidata verde e 3 de 3 mutantes mortos; volta_a22 no ar com verificador encadeado.
+- 15:13 colhido CRON-NAO-CABE-SOMBRA-87-MIN logs/avais/CRON-POUSA-1212-1510/r.rc (15:13 rc=0): bloqueia 2, so de redacao; nada executado, como o aval manda. As curas cabem com a formula intacta. Conferi em app/config/orcamento_cron.py:48: o prazo de cada elo soma a duracao do anterior. Texto corrigido ao Ronald.
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
 |---|---|---|
