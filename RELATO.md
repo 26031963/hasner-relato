@@ -3589,6 +3589,10 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 14:25 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO verif_c86/r.rc (14:24 rc=0): nenhum bloqueio de codigo; o unico e de prova (inteira, RED e censo da candidata), que e do opus final.
 - 14:25 FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO c87 = 2049489c7d116968ef20119aa1b4dd40acf8582c: c86 remontada sobre a main f6b306adc, 3 conflitos so em teste. O hook recusou o commit de merge (falta o recibo do opus final, que so existe depois da inteira); a candidata ficou com um pai so, como as outras remontagens, e o merge do pouso segue exigindo o recibo. recorte_c87 e, se verde, inteira_c87.
 - 14:26 colhido LIMPEZA-3-DISCO-1212-1318 construtor_c2b/r.rc (14:25 rc=0): parou pelo teto de 220 linhas do brief, sem escrever. Brief corrigido: alvo 350, consulta da pista fora, HEAD guardado em refs/rescaldo. construtor_c2c e a ultima tentativa deste desenho; parou de novo, a obra vai ao fim da fila (disco em 74%, 85 GB livres).
+- 14:27 colhido RETRATO-CAI-NO-LINK construtor_c3/r.rc (14:27 rc=0): teste novo com a foto relida do banco e os oito botoes no HTML; sem mudanca de producao.
+- 14:27 RETRATO-CAI-NO-LINK c3 remontada sobre a main f6b306adc = 81f352b4ed0167dea33b819e229158311ac5dd50, mesmo diff; recorte_c3 com 7 mutantes e, se verde, inteira_c3 de pouso.
+- 14:30 colhido PREVISTO-ZERADO-SEM-GUARDA volta_c4c/r.rc (14:30 rc=0): VOLTA_VERDE, 19943 testes. DESPACHO PREVISTO-ZERADO-SEM-GUARDA: verif_c4 -> Codex.
+- 14:30 colhido PETREA-CODEX-1212-0945 vizinhos_p6/r.rc (14:27 rc=1): 3 vermelhos, os mesmos tres que a base ja tinha (alarme_vigia_a_sessao, cortes_registrados, ensaio_fora_do_postgres_de_prod).
 
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
