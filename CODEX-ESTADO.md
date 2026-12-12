@@ -1,7 +1,77 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 21:02** · publicado em **11/12/2026 21:04** (UTC-3)
+> Ultima resposta processada: **11/12/2026 21:08** · publicado em **11/12/2026 21:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 21:08 · sessao bbb6be9bf48f · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+A guarda de `cartorio.py:1636` faz parte da regra de rejulgamento quando o previsto é zero. Corrigi os dois ambientes sem banco para carregar o mesmo leitor de horizonte que o ramo `nunca_bateu` usa em `:1468`. [Guarda do Cartório](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/ponto/services/cartorio.py:1636) · [Outro chamador](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/ponto/services/cartorio.py:1468) · [Cura dos ambientes](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:7)
+
+As duas falhas de 13h59 vinham do carimbo anterior. A reescrita gravava 14h00, mas o `NameError` interrompia a lavra antes do novo carimbo. Os relógios fixos já coincidiam, e a prova de ordem passou nos dois casos de vínculo. [Diagnóstico](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:15) [nao verificado]
+
+**293 testes em memória passaram com zero falhas e zero erros.** Contra a base verde de 11 testes, os três mutantes reconstruídos morreram por asserção. O DIFF restrito aos dias com minutos falhou em 4, o Cartório exigindo previsto positivo falhou em 1 e o P13 escolhendo a primeira PK da janela civil falhou em 3. [Medição e diffs](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:17) [nao verificado]
+
+O recorte CI de 301 testes fica **[nao verificado]**. A execução parou na importação de `django.core`, e as oito provas do selo de origem dependem de banco. [Relato e mensagem de commit](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:1) [nao verificado]
+
+## 11/12 21:07 · sessao faedd7361dfa · INVENTARIO-PELA-REGRA · leitura · origem=Code
+
+RESUMO: bloqueia 4 | proximo: registrar 1 OBRA, 8 SAIDAS-SIMPLES e 1 NAO-ACONTECE no recorte medido | onde: CLAUDE.md:220
+
+```tsv
+id	colabs_10	colabs_11	dias	dinheiro_exportado_errado	veredito(OBRA|SAIDA-SIMPLES|NAO-ACONTECE|SONDA-FALHOU)	saida_simples_ou_motivo	prova(arquivo:linha ou bloco)
+CARIMBO-QUE-A-CELULA-DESMENTE	0	1	1	nao-medido	SAIDA-SIMPLES	O julgamento já desfaz carimbo sem lastro em disputa aberta. Lista ao DP com o caso de 24/10 na comp. 11, ID [nao verificado].	x_sondas_t2.md, CARIMBO, laudo, linhas 10, 13, 19–21 da saída raspada; app/chamados/services/fabrica_da_celula.py:191; app/docs/BACKLOG.md:1802
+COL30-FORA-DOS-TRES-CONJUNTOS-DA-FOLHA	1 na prévia	0 na c1, 1 alvo t1	30 registros DiaPago na c1, dias afetados [nao verificado]	nao-medido	SAIDA-SIMPLES	A porta já classifica os mensais que recebe. Lista ao DP com col30, ausente dos três conjuntos da prévia de 10, para conferir o mensal e o vínculo na origem.	x_c2_r.md e x_sondas_t2.md, bloco COL30; app/docs/BACKLOG.md:1829; app/folha/export.py:869
+COL369-TRES-RESTANTES	1 triado	1 triado	8 datas triadas, 5+3	nao-medido	SAIDA-SIMPLES	O juiz já lê pelo marco e o cadastro barra vigência invertida. Lista ao DP com col369 e as 8 datas da triagem para conferir batida, lavratura e vínculo. O vínculo antigo exige !.	x_sondas_t2.md, bloco COL369; app/ponto/juiz_batida.py:217; app/escala/models.py:1051; app/docs/BACKLOG.md:1307
+GRADE-09-PAUTA	[nao verificado]	[nao verificado]	[nao verificado]	nao-medido	SONDA-FALHOU	A leitura do devido em memória já existe. A t2 consultou 10/11 e deixou sem medida o ensaio da grade da 09 que alimentaria a Pauta DP.	x_sondas_t2.md, bloco GRADE-09-PAUTA; app/ponto/services/fechamento.py:650; app/docs/BACKLOG.md:1089
+INTERMITENTE-K-FORA-DO-DNA	9 no cenário c1	8 no cenário c1	464 dias de sensibilidade	nao-medido	SAIDA-SIMPLES	A grade lê o k do template atual. Lista ao DP dos 9 distintos do cenário para conferir o cadastro do intervalo na origem. IDs individuais e efeito histórico do k [nao verificado].	x_c2_r.md e x_sondas_t2.md, bloco INTERMITENTE-K-FORA-DO-DNA; app/escala/utils.py:1483; app/docs/BACKLOG.md:1712
+JANELA-DO-NOTURNO-CRAVADA	461 expostos no resumo, 462 na lista	480 expostos	[nao verificado]	nao-medido	SONDA-FALHOU	O motor aplica 22h–05h. A c2 contou 516 expostos distintos. Sem a faixa convencional vigente, o número de colabs e dias cujo adicional mudaria fica [nao verificado]. A origem é o cadastro da convenção e o cálculo exige !.	x_c2_r.md e x_sondas_t2.md, bloco JANELA-DO-NOTURNO-CRAVADA; app/ponto/motor_calculo_v2.py:99; app/docs/RELATO.md:5693
+JUIZ-DE-DONO-DO-DIA	1 em CADASTRO	1 em CADASTRO	5, 4+1	nao-medido	SAIDA-SIMPLES	A lista já lê o dono lavrado por dia. Lista ao DP com col476 e os 5 dias de CADASTRO. A t2 contou zero ESTRUTURA em ambas as competências.	x_sondas_t2.md, bloco JUIZ-DE-DONO-DO-DIA; app/escala/services/cadastro_realidade.py:1245; app/docs/CORTES.md:623
+JV1-MERGE-FILA	0 alvos F2	0 alvos F2	0 no F2 medido	nao-medido	NAO-ACONTECE	O fechamento já carrega os feriados. A t2 encontrou as 7 empresas no corte 21 em cada mês, que cobre as pontas do F2. O zero vale para o recorte medido.	x_c2_r.md e x_sondas_t2.md, bloco JV1-MERGE-FILA; app/ponto/services/fechamento.py:802; app/ponto/services/fechamento.py:859; app/docs/BACKLOG.md:2774
+O147	3 alvos, 1 com 8069 calculada	3 alvos, 2 com 8069 calculada	10 com 8069 calculada na c1, 2+8	nao-medido	SAIDA-SIMPLES	A 8069 já soma atraso e saída antecipada. Lista ao DP com col414, col418 e col438 para conferir a 8069 da 09 pela porta existente.	x_c2_r.md e x_sondas_t2.md, bloco O147; app/folha/export.py:463; app/docs/BACKLOG.md:1585
+O179	0 em ESTRUTURA	1 em ESTRUTURA	2 em ESTRUTURA	nao-medido	SAIDA-SIMPLES	O pareador já mostra horas diante do mensal zerado. Lista ao DP com col696, dias 22 e 24/10 da comp. 11. A apuração diária é a origem e o efeito indireto nas rubricas está [nao verificado].	x_sondas_t2.md, bloco O179; app/ponto/turnos.py:757; app/folha/export.py:453; app/docs/BACKLOG.md:1618
+O277	76 candidatos incertos	113 candidatos incertos	4 datas de triagem, dias afetados [nao verificado]	nao-medido	SONDA-FALHOU	A dobra ainda é derivada pelo ciclo. A t2 contou 127 distintos em SDF_OU_MES_MISTO. Atribuir a dobra ao SDF depende da classificação no cadastro da O275.	x_sondas_t2.md, bloco O277; app/ponto/motor_calculo_v2.py:3996; app/docs/BACKLOG.md:1745; app/docs/BACKLOG.md:1747
+O294	[nao verificado]	[nao verificado]	[nao verificado]	nao-medido	SONDA-FALHOU	O vigia já detecta mudança por rubrica. O registro da 09 aponta 2 matrículas com divergência 0270→0243. A t2 condicionou a contagem de 10/11 ao vigente e parou sem acervo.	x_sondas_t2.md, bloco O294; app/folha/services/vigia_txt.py:120; app/docs/BACKLOG.md:1765
+O54	4 candidatos E3 na c2	0 na triagem E3 da c2	5 candidatos na c2	nao-medido	SAIDA-SIMPLES	A porta já aponta espelho × DiaPago. Lista ao DP com os pares E3 documentados, col348 em 21/11 e col516 em 29/11. IDs dos quatro candidatos da c2 e correspondência entre os recortes [nao verificado].	x_c2_r.md e x_sondas_t2.md, bloco O54; app/folha/porta_export.py:113; app/docs/RELATO.md:696
+RETIFICACAO-DA-10-8069-PRIMEIRO	10 triados	8 triados	20 dias-colab triados em 17 datas	nao-medido	OBRA	A soma da 8069 já existe. Dos 16 distintos triados, 12 em 15 dias-colab tiveram diferença motor × instrumento. Passa o corte. Cabe conferir o devido pela regra na origem da pontualidade e levar o efeito provado pela porta existente.	x_sondas_t2.md, RETIFICACAO, laudo, sonda_leitura:4–16 e 25–33; app/folha/export.py:400; app/ponto/motor_calculo_v2.py:2265; app/docs/BACKLOG.md:1852
+```
+
+O TXT ficou sem base de comparação nos recortes que retornaram `SEM_VIGENTE … sem_acervo` e `txt_pk=nenhum`. Nas saídas simples, a conferência do entregue fica com o DP pela Pauta DP, conforme DINHEIRO/ESPELHO-ONLINE. (x_sondas_t2.md, blocos COL30, GRADE-09-PAUTA e O294; app/folha/export.py:693; app/docs/LEIS.md:125; app/docs/CORTES.md:663)
+
+## 11/12 21:07 · sessao 078f83b77969 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
+
+Entreguei o [laudo f19](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/r.md:1) com o censo dos seis chamadores, a correção das fixtures e a mensagem de commit. [nao verificado]
+
+- **Travas.** A aquisição de Empresa já mora no dono. As fixtures agora encerram o registro do ato de preparação antes de chamar a porta real. A evidência disponível aponta para as fixtures. Uma regressão nessas entradas em produção segue [nao verificado]. [Censo e decisão](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/r.md:5)
+- **Permissão.** A fixture materializa `rbac_gerir_chamados` no tipo `colaboradores.setor` quando o cenário pede a concessão. [Correção](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/chamados/tests/test_competencia_paga_f7_fila.py:251)
+- **Verificação.** Três patches históricos ainda aplicam. O mutante reconstruído remove a guarda da F17, e a testemunha em memória falhou em `EntregaNaoTravada not raised`. Onze patches históricos seguem [nao verificado]. [Mutantes](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/r.md:48)
+
+O recorte parou antes de carregar os testes por falta de `django.core`. Zero erros e zero falhas seguem [nao verificado]. [Comando e bloqueio](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/r.md:32) [nao verificado]
+
+## 11/12 21:05 · sessao a4e6efcafd3d · PAR-PELO-TURNO · construtor · origem=Code
+
+O [r.md](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:1) registra os oito casos pela regra, os commits que os derrubaram e a decisão de cada caso. [nao verificado]
+
+- **Feriado:** corrigi cinco gabaritos pela L-031/L-032. Com flag falsa e sem pausa cadastrada, o primeiro par vale 480 min de dobra e o vão de 5 h totaliza 13 h em 20/11. [test_ramo2_heranca_vao.py](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/tests/test_ramo2_heranca_vao.py:113)
+- **Pontualidade:** o dublê agora fornece os marcos do dia. As duas figuras voltam a apurar, respectivamente, 15 min de atraso e 15 min de saída antecipada pela F0 desta etapa. [test_horas_atraso.py](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/tests/test_horas_atraso.py:14)
+- **Vínculo:** o motor exige a identidade do colaborador antes de selecionar células para a ata e encaminha `celulas=` somente ao método do vínculo. [Pareamento](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/motor_calculo_v2.py:1004) · [Pontualidade](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/motor_calculo_v2.py:2367)
+
+**Sonda local:** 28 testes passaram com dublês de Django e ORM. Os quatro mutantes falharam pelos motivos esperados: indenizar com flag falsa derrubou cinco casos, apagar a consulta aos marcos derrubou dois, retirar a guarda de identidade reintroduziu `ValueError`, e enviar `celulas=` ao template reintroduziu `TypeError`. [RED-CERTO](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:30) [nao verificado]
+
+O recorte de 12 módulos parou no import de `django.core`. O [comando para o Code](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:45) está no laudo. Suíte Django, DIFF na sombra e Opus final [nao verificado]. O commit ficou pendente pela proibição expressa do despacho. [Entrega](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:41) [nao verificado]
+
+```text
+Encaminha células ao vínculo e ajusta as provas de pontualidade e feriado
+
+Identifica o colaborador antes de selecionar as células da ata em
+app/ponto/motor_calculo_v2.py:1004. Entrega células ao método do vínculo
+em app/ponto/motor_calculo_v2.py:2367. Os testes declaram os marcos da
+jornada e a dobra aplicável quando a flag de indenização é falsa.
+app/ponto/tests/test_horas_atraso.py:14 e app/ponto/tests/test_ramo2_heranca_vao.py:117.
+
+OBRA: PAR-PELO-TURNO
+quem-mais-le: fechamento em app/ponto/services/fechamento.py:414 e app/ponto/services/fechamento.py:1214, espelho em app/ponto/services/espelho.py:1165
+LEI-AKITA: origem=app/ponto/motor_calculo_v2.py:1004 e app/ponto/motor_calculo_v2.py:2367, testemunha=app/escala/models.py:1080 e app/escala/models.py:1109, RED=app/ponto/tests/test_motor_folga_pergunta_ao_vinculo.py:80 e app/ponto/tests/test_horas_atraso.py:26 e app/ponto/tests/test_ramo2_heranca_vao.py:117, juizes novos=0, padrao=Characterization Test
+```
 
 ## 11/12 21:02 · sessao fab3fc9c770b · INVENTARIO-PELA-REGRA · sonda · origem=Code
 
@@ -187,43 +257,4 @@ GRADE-09-PAUTA	[nao verificado]	[nao verificado]	[nao verificado]	[nao verificad
 RESUMO: bloqueia 1 | proximo: medir divergencias na frota e conferir exportacoes entregues | onde: CLAUDE.md:222
 COL369-TRES-RESTANTES	1 triado	1 triado	1 distinto na triagem	8 datas triadas (5 na comp. 10 e 3 na comp. 11)	nao-medido	[nao verificado]	app/docs/BACKLOG.md:1307 identifica a obra. DIAS_TRIAGEM lista so col369. TOTAL deixa o numero de colabs divergentes e a divergencia [nao verificado] nas duas competencias. A saida registra SEM_VIGENTE sem_acervo e txt_pk=nenhum nas duas, com dinheiro errado ja exportado [nao verificado]. O corte exige medir o alcance e verificar a exportacao (CLAUDE.md:222).
 
-## 11/12 20:51 · sessao 6d26c0917345 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado | bloqueia 1 | proximo: registrar corte como OBRA; script da sonda e anexo nao localizados [nao verificado] | onde: app/docs/GRADE-MESTRA.md:277
-ESMERIL-SEM-BORDA	26	30	42	1112	nao-medido	OBRA	contagens da saída raspada [nao verificado]; ID: app/docs/GRADE-MESTRA.md:277
-
-## 11/12 20:50 · sessao 3cbd1cf22ce6 · INVENTARIO-PELA-REGRA · sonda · origem=Code
-
-RESUMO: bloqueia 1 | proximo: medir colabs e dias e conferir o historico de exportacoes da emp4 em 10 e 11/2026 | onde: CLAUDE.md:222
-COL30-FORA-DOS-TRES-CONJUNTOS-DA-FOLHA	[nao verificado]	[nao verificado]	[nao verificado]	[nao verificado]	nao-medido	OBRA	ID em app/docs/GRADE-MESTRA.md:244. A saida fornecida traz SEM_VIGENTE, sem_acervo e txt_pk=nenhum nos dois meses. O codigo pode retornar sem vigente mesmo com TXT invalidado no historico (app/folha/export.py:693-698). OBRA pelo «senao» do pedido, pois os requisitos de SAIDA-SIMPLES ficaram [nao verificado] (CLAUDE.md:222-223).
-
-## 11/12 20:50 · sessao e875ea0d18b4 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code conferir a baixa 4 -> 1 e opus verificar | onde: app/ponto/tests/test_dia_da_batida_resto35a3.py:98
-
-As três provas passaram na a10 e falharam nas asserções esperadas no HEAD `04e402667` e nos respectivos mutantes, com zero erros de execução. Passaram **123 testes funcionais e 54 selos estruturais em memória**. [Relato e comandos do recorte](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:13)
-
-| Leitor | Resultado e mutante |
-| --- | --- |
-| DIFF | Com 1,00 h noturna injetada, deu `cego_horas_noturnas=1`, zero divergência no relatório e no CSV e exclusão em `--contra-gravado`. O mutante volta a percorrer só `v.minutos` e derruba as quatro asserções. [Prova](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/ponto/tests/test_dia_da_batida_resto35a8.py:304) · [m_1_diff.patch](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/mutantes_a10/m_1_diff.patch:7) |
-| Cartório | A lavra normal registrou `PREVISTO_COM_DIA_INDEFINIDO` com `pulados=0`, seguido de `pulados=1` na repetição. O mutante restaura o filtro de previsto positivo e a primeira lavra devolve `(1, [])`. [Prova](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/ponto/tests/test_dia_da_batida_resto35a8.py:356) · [m_2_cartorio.patch](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/mutantes_a10/m_2_cartorio.patch:7) |
-| P13 | `hora` devolveu `(True, 'slot_vinculada', 2)` tanto na leitura avulsa quanto no C6. A PK 1 isolada deixou esse ramo ausente, e `data_hora` escolheu a PK 2 pelo instante declarado. O mutante volta a escolher a primeira PK da janela civil e derruba as três asserções de `hora`. [Prova](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/ponto/tests/test_dia_da_batida_resto35a8.py:379) · [m_3_p13.patch](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/mutantes_a10/m_3_p13.patch:7) |
-
-A pendência de lei é o par das PKs simultâneas da autópsia, com **300 min de diferença em 20/11**, sob MOTOR-LE-O-TURNO. As provas do leitor deram **120/120 min** e **120/0 min**, com abertura só em 21/11. [Pendência](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:3) · [Prova do leitor](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/ponto/tests/test_dia_da_batida_resto35a8.py:181)
-
-A árvore está pronta, com HEAD em `04e402667` e índice sem alterações, conforme a restrição de commit do brief. A prova ORM antiga recebeu a entrada que forma o par noturno. Sua execução, a suíte Django integral, o efeito em produção e a certificação pelo Code e pelo opus ficam [nao verificado]. [Entrega](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:48) · [Prova ORM](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/chamados/tests/test_selo_batida_com_origem.py:97)
-
-```text
-RESTO-35 A10 completa a leitura do DIFF, cartório e P13
-
-OBRA: DIA-DA-BATIDA-JUIZ-UNICO
-quem-mais-le: DIFF por colaborador, CSV e mensal gravado (app/ponto/management/commands/diff_calculador.py:407), lavra do cartório (app/ponto/services/cartorio.py:1649), materialização avulsa e C6 (app/chamados/juizes.py:827)
-LEI-AKITA: origem=app/ponto/management/commands/diff_calculador.py:312 + app/ponto/services/cartorio.py:1635 + app/chamados/juizes.py:280, testemunha=app/ponto/calculador/alimentacao.py:543 + app/ponto/supra_juiz.py:314 + app/ponto/turnos.py:3066, RED=app/ponto/tests/test_dia_da_batida_resto35a8.py:306 + app/ponto/tests/test_dia_da_batida_resto35a8.py:356 + app/ponto/tests/test_dia_da_batida_resto35a8.py:381, quem-mais-le=DIFF por colaborador/CSV/gravado + lavra do cartório + materialização avulsa/C6, juizes novos=0, padrao=Single Source of Truth
-```
-
-## 11/12 20:49 · sessao 6d0aaef28b6a · INVENTARIO-PELA-REGRA · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: encaminhar o caso ao DP | onde: app/docs/BACKLOG.md:1802
-CARIMBO-QUE-A-CELULA-DESMENTE	0	1	1	1	nao	SAIDA-SIMPLES	Saída raspada, linhas 10, 13, 19 e 20 desde o banner: 1 candidato em 24/10/2026, contado na competência 11. A linha 21 indica que o carimbo não exporta, conforme app/docs/BACKLOG.md:1802. Corte em CLAUDE.md:222. Valores dos arquivos exportados e comentário da primeira linha do script [nao verificado].
-
-_12215 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12219 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

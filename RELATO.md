@@ -2305,6 +2305,13 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 21:04 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c69/r.rc (21:02 rc=3): RECUSA INVENTARIO (app/.git e app/.agents vazios nascidos 20:53, montagem do sandbox), wt -175059 DESCARTADA pelo comando da .recusa (rm 0), nada copiado -> construtor_c69b em wt nova -210422 sobre fff3dfe41, mesmo brief + laudo c69 como subsidio + PROIBIDO criar .git
 - 21:04 colhido INVENTARIO-PELA-REGRA entrada_vivas/sondas_t2/r.rc (21:02 rc=0): 14 sondas -> consolida_c3
 - 21:05 DESPACHO INVENTARIO-PELA-REGRA-C3: consolida_c3 -> Codex leitura (14 sondas t2; 2a rodada pedindo TXT -> corte decide com colabs medidos, sem 3a rodada de TXT; <10 = lista ao DP como Pauta DP)
+- 21:06 colhido PAR-PELO-TURNO construtor_p24/r.rc (21:05 rc=0): achado = 8 casos decididos pela regra (motor:1004 cid antes das celulas, :2367 celulas so ao metodo do vinculo -- regressoes da propria obra 25a9cbc5d/cd431895f, dentro do ! PAR; gabaritos de feriado e pontualidade pela L-031/L-084/L-093); commit 278626ba0 na wt; recorte_p24 (12 modulos + 4 mutantes)
+- 21:08 colhido COMPETENCIA-PAGA-UM-JUIZ construtor_f19/r.rc (21:07 rc=0): bloqueia 2 (recorte CI; patches historicos) -- os 11 patches estao em recorte_f18/; diff = 3 testes + docstring de models.py, commit 36b67e329 na wt; recorte_f19 lancado (lista e mutantes do recorte_f18)
+- 21:09 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_resto35a11/r.rc (21:08 rc=0): bloqueia 1 (recorte CI); sem recusa INVENTARIO; so 2 testes sem banco (sem_adesao_no_horizonte/HORIZONTE_SEM_ADESAO da fonte; C7 espera pre_adocao=False); commit b05b86e3e na wt; recorte_a11 lancado (lista e mutantes do a10)
+- 21:09 colhido INVENTARIO-PELA-REGRA entrada_vivas/consolida_c3/r.rc (21:07 rc=0): bloqueia 4 -- ENTRADA-DE-OBRA: OBRA=RETIFICACAO-DA-10-8069-PRIMEIRO (12 de 16 triados com diferenca motor x instrumento); SAIDA-SIMPLES (lista ao DP)=CARIMBO, COL30, COL369, INTERMITENTE-K, JUIZ-DE-DONO, O147, O179, O54; NAO-ACONTECE=JV1-MERGE-FILA; SONDA-FALHOU (sem medida, sem 3a rodada de TXT pelo corte)=GRADE-09-PAUTA, JANELA-DO-NOTURNO, O277, O294 -- registro no BACKLOG vai no commit do marco
+- 21:10 colhido PAR-PELO-TURNO recorte_p24/r.rc (21:09 rc=00): candidata 278626ba0 240 OK; m1..m4 mortos (m2/m3 por erro, nao por assercao -- pergunta ao verificador). DESPACHO PAR-PELO-TURNO-VERIF-P24: verificador -> Codex (verif_p24, 8 bloqueios do verif_p16 + gabaritos da p24 + mutantes por erro)
+- 21:11 colhido SAIDA-NOTURNA-NO-DIA-CERTO recorte_c21/r.rc (21:10 rc=00): candidata 74e67ec12 348 OK; m1-m28 rc=1 (m19/m27 sem FAILED; varios por errors -- pergunta ao verificador). DESPACHO SAIDA-NOTURNA-VERIF-C21: verificador -> Codex (verif_c21)
+- 21:13 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_a11/r.rc (21:11 rc=00): candidata b05b86e3e 301 OK; 3/3 mutantes mortos. DESPACHO DIA-VERIF-A11: verificador -> Codex (verif_a11)
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7603,6 +7610,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 21:12:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c57799f99b (226 car., na trilha privada)
 
 **11/12 20:57:43 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:84a70b65d2 (248 car., na trilha privada)
 
