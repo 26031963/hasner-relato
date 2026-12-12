@@ -2393,6 +2393,13 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 23:06 colhido JUIZ-VE-AVAIS-1112-2245 inteira/r.rc (23:05 rc=3): recusa do suite.sh (pouso certifica pelo bin/suite.sh da propria copia); renomeado .recusado e relancado com o suite.sh da wt.
 - 23:07 colhido PREVISTO-ZERADO-SEM-GUARDA construtor_c2/r.rc (23:06 rc=0): bloqueia 1 = RED-CERTO com ORM pelo Code; invalidar_previsto/invalidar_fechamento pulam par da GUARDA_COMPETENCIA; commit na wt; recorte_c2 lancado (base deve falhar, candidata + 4 modulos vizinhos, m1/m2).
 - 23:07 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO inteira_c77/r.rc (23:01 rc=2): suite.sh recusou o motivo com sufixo ' c77'; renomeado .recusado e relancado com 'pre-opus FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO'.
+- 23:09 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c26/r.rc (23:07 rc=0): verde; commit 38b29cdf0 na wt -100159 (models.py pode_fechar/fechar, becos, materializacao, validacao + 2 testes; sem migration, so metodo); recorte_c26 lancado (lista da c9, m1-m4, base HEAD~1, inteira pre-opus se 000).
+- 23:09 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO verif_c78/r.rc (23:06 rc=0): bloqueia 3, onde app/chamados/reconciliador.py:1859.
+- 23:09 LACO FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO (LEI-PELO-CODEX (c)): onde do verif_c70 (reconciliador.py:92) e do verif_c78 (reconciliador.py:1859) no mesmo arquivo, bloqueios 3->3 sem queda; obra sem construtor novo ate a decisao. DESPACHO FOLHA-LACO-C78: continuar|reduzir|redesenhar pela lei viva + MENOS-E-MAIS + ENTRADA-DE-OBRA -> Codex leitura (logs/FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO/laco_c78).
+- 23:12 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_resto35a15/r.rc (23:08 rc=0): bloqueia 4 -- parou pelo censo pedindo 4 sitios de teste (resto35a.py:177 instante fixo, resto35a3.py:13 import, e3_c8b_apoio.py:131 duble do P13, f1c4_3:28 duble sem `carga`); wt intocada. Decisao tecnica do Code (PARADA 5): censo ampliado aos 4, nos dubles so a assinatura/insumo acompanha, nenhuma assercao sai. DESPACHO DIA-A16: cura inteira + chokepoint na origem (236>224, teto do selo NAO sobe) -> Codex construtor_resto35a16
+- 23:12 colhido JUIZ-VE-AVAIS-1112-2245 opus final (a3028a51a): REPROVADO, CLASSE-REPROVACAO: ACHADO, arvore=59830f7b28f8 -- (1) rc_sem_colher.py:507-512 chaveia por caminho `vN/r.rc`, e o rito move o r.rc da raiz do aval para vN/ com o mesmo mtime: marca ja colhida volta (INTERVALO-ABAIXO-SIMPLES v2 19:24, RELATO:2244); (2) marca hospedeira `<OBRA> avais/<AVAL>/r.rc (HH:MM` (RELATO:2048, :2372) nao casa: relista HOOK-STOP-V4 15:02 e HOOK-9G-FINALIZA 20:10. Instrumento bin/ (mao dupla). DESPACHO JUIZ-VE-AVAIS-CURA: chave (AVAL, HH:MM do mtime) independente do caminho + forma hospedeira, com RED dos 2 casos -> opus construtor (petrea: rc_sem_colher.py nao e da JUIZ-FECHADA? conferir; o construtor original foi opus pelo censo); inteira 926fe108b fica superada
+- 23:14 colhido PREVISTO-ZERADO-SEM-GUARDA recorte_c2/r.rc (23:12 rc=000): base vermelha (2 failures), candidata 2551c5be9 42 OK, m1/m2 mortos, wt limpa -> inteira_c2 pre-opus lancada
+- 23:14 colhido PAR-PELO-TURNO construtor_p27/r.rc (23:10 rc=0): bloqueia 2 (8 leitores fora do censo; 63 testes antigos com KeyError por fixture sem publicacao [nao verificado]); commit 9353612b0; recorte_p27 (lista p26 + p27 + test_calculador_regras + test_s5b, m01-m05) em voo. DESPACHO PAR-ESCOPO-P27: classificar os 8 leitores (migra/dono/nao deriva) e o criterio das fixtures pela lei viva -> Codex leitura escopo_p27
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7691,6 +7698,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 23:14:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a6e6d1794d (4520 car., na trilha privada)
+
+**11/12 23:10:09 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:53f549f2f8 (365 car., na trilha privada)
+
+**11/12 23:10:08 disjuntor (NEGOU LAUDO)** -- agente a3028a51a05e93866 -- Write -- alvo sha1:7f3434daec (79 car., na trilha privada)
 
 **11/12 22:57:49 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:721e7c858d (52 car., na trilha privada)
 
