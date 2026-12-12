@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 01:31** · publicado em **12/12/2026 01:36** (UTC-3)
+> Ultima resposta processada: **12/12/2026 01:43** · publicado em **12/12/2026 01:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 01:43 · sessao 108521ab77c8 · ATOMICIDADE-PORTA-NO-MAIN · construtor · origem=Code
+
+O item (a) do selo passou de **19 violações AST para 0**. O selo completo segue vermelho pelo item (b), com **10 arquivos em dívida ante o teto de 5**. [Selo antes](/home/ronald/wt-codex-atomicidade-porta-no-main-012756/app/mutantes_c1a/antes.txt:1) · [Selo depois](/home/ronald/wt-codex-atomicidade-porta-no-main-012756/app/mutantes_c1a/depois.txt:1) [nao verificado]
+
+**215 testes sem banco passaram.** Retirar apenas o `atomic` de `trava_na_ordem` fez o selo apontar cinco violações e o teste do repasse falhar. Retirar apenas o de `travar_entrega` fez o selo apontar uma violação e o teste do backfill falhar. [Testes e mutantes](/home/ronald/wt-codex-atomicidade-porta-no-main-012756/app/r.md:35) [nao verificado]
+
+A relavra do cadastro materializa as datas no adquirente. A foto do calendário ainda avalia o queryset no `atomic` do próprio ato. Migrar essa chamada depende de aval para editar `escala/folgas.py`, que está fora do escopo autorizado. [Pendência de escopo](/home/ronald/wt-codex-atomicidade-porta-no-main-012756/app/r.md:20)
+
+Os sete casos em `TransactionTestCase` estão na cópia. A execução com PostgreSQL fica **[nao verificado]**. O comando exato, o censo dos chamadores e a mensagem de commit estão em [r.md](/home/ronald/wt-codex-atomicidade-porta-no-main-012756/app/r.md:1). [nao verificado]
+
+## 12/12 01:42 · sessao a138a3864993 · ATOMICIDADE-PORTA-NO-MAIN · construtor · origem=Code
+
+A c1b adicionou cobertura em `TransactionTestCase` para os dez módulos pedidos. O selo caiu de **17 para 7** na dívida (b) e segue vermelho, com **19 VIOLA**, teto **5** e `rc=1`. As mudanças ficaram nos testes e nas evidências. [Relatório e placares](/home/ronald/wt-codex-atomicidade-porta-no-main-012758/app/r.md:1) [nao verificado]
+
+Os 13 arquivos Python compilaram em memória e a suite aceitou os labels em modo seco. A execução no PostgreSQL ficou **[nao verificado]** pelas restrições de banco, Docker e rede do brief. [Comando exato para o Code](/home/ronald/wt-codex-atomicidade-porta-no-main-012758/app/r.md:55) [nao verificado]
+
+O mutante envolve `cadastrar` em `transaction.atomic()` aberto pelo teste. A asserção de autocommit deve falhar antes da chamada. O patch passou no `--dry-run`, e o RED em PostgreSQL fica **[nao verificado]**. [Patch do mutante](/home/ronald/wt-codex-atomicidade-porta-no-main-012758/app/mutantes_c1b/ocultar_autocommit.patch:12) [nao verificado]
 
 ## 12/12 01:31 · sessao 4f4f580ddf48 · CANARIO-MODELO · leitura · origem=Code
 
@@ -307,20 +325,4 @@ A prova focal em memória confirmou que o E2 direto aceita a lavra avulsa e que 
 
 A redução de disputas F1/F2 é compatível com esse bloqueio, pois a próxima batida reutiliza a disputa que permaneceu aberta. A execução ORM de F1/F2, a causa interna de JV3 e os tetos de queries seguem [nao verificado]. [Reuso](chamados/services/disputa_emissao.py:540), [JV3](chamados/tests/test_jv3_reconciliar_vira_vigia.py:147).
 
-## 12/12 01:02 · sessao 20b4ce5e42ec · PAR-PELO-TURNO · construtor · origem=Code
-
-**PAR-PELO-TURNO p30 entregue com 2 bloqueios de censo.** O relatório reúne as contas do B1, o cadastro N12 do B2, a tabela NOVAS/AINDA e a mensagem de commit. [app/r.md](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:1) [nao verificado]
-
-1. A cura do F7c fez o teste passar com 270 min trabalhados e 60 descontados. O `expectedFailure` agora produz sucesso inesperado. Retirar o decorador exige aval. [test_o280_bateria_da_lei.py](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/tests/test_o280_bateria_da_lei.py:2071) [nao verificado]
-2. A F0 passou a ler a régua efetiva do contexto. A produção fornece a régua cadastrada e a V3 usa o 5/10 na bateria. Transportar uma convenção específica pela V3 exige ampliar o censo em `Regua` e `regua_do_dia`. [regras.py](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/calculador/regras.py:273) · [periodo.py](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/calculador/periodo.py:509) [nao verificado]
-
-**RED-CERTO.** Os sete mutantes derrubaram suas testemunhas por asserção. Eles retiram a régua da volta, exigem acendimento lavrado para a falta histórica, descontam duração sem janela, usam a janela inteira, ignoram pausa batida em par curto, omitem as bordas do dia previsto ou deixam essas bordas alcançar a folga vizinha. [Relato dos mutantes](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:52)
-
-A sonda em memória passou **69/69**, incluindo os oito métodos novos, s5b e c2u. A suíte integrada parou no import de `django.core`. DIFF na sombra e certificação Code/Opus [nao verificado]. [Verificação](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:66) · [manage.py](/home/ronald/wt-codex-par-pelo-turno-075322/app/manage.py:11) [nao verificado]
-
-## 12/12 01:00 · sessao 684f4756b4a6 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: listar os 4 candidatos para o DP | onde: app/docs/GRADE-MESTRA.md:73
-O54	4	0	4	5	nao	SAIDA-SIMPLES	Saída fornecida 329d84828484977c — 10 `candidatos 4 5 sem_txt 4`, 11 `candidatos 0 0 sem_txt 0`, total `4 5`, diferenças `{}` nos dois meses. Interpretei `sem_txt 4` como os 4 candidatos sem TXT no recorte (app/folha/export.py:772). Comentário de O54.py:1 e cobertura de exportações históricas [nao verificado].
-
-_12390 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12392 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
