@@ -1,4 +1,5 @@
 
+RESPONDIDA por clear_auto (09:41): PAREI: ! CLEAR | espera Ronald
 PAREI: censo-SELOS-LENTOS | espera Codex -- RESPONDIDA por censo 07:20 (rc=0, bloqueia 1, brief.md escrito)
 
 
@@ -2565,9 +2566,20 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 09:33 LIMPEZA-1-1212-0850: commits 7e14128f8 e a67be6967; volta_c1 cancelada pela sessao (largou sobre copia ainda sem commit), volta_c1b no ar
 - 09:34 colhido SELO-SO-QUANDO-MUDA-1212-0840 construtor_c1/r.rc (09:33 rc=3): recusa do inventario; o pedido da sessao mandava mexer em test_volta_intermediaria_rc.sh, que e da lista fechada; copia descartada inteira
 - 09:34 DESPACHO SELO-SO-QUANDO-MUDA-1212-0840: seletor, wrapper e selos comuns -> Codex construtor_c2 | test_volta_intermediaria_rc.sh, CLAUDE.md, skill e ref -> opus depois
+- 09:38 colhido LIMPEZA-3-DISCO-1212-0935 r.rc (09:38 rc=0): conferencia bloqueia 2, as duas antes de construir; o produtor de codex_ws ja existe e segue pela regra de 48 h
+- 09:38 DECIDIDO PELA LEI LEI-AKITA 9 (escopo literal): a retencao remover wt-* sozinha ja esta no texto do aval LIMPEZA-3-DISCO-1212-0935 ("retencao_disco.py ganha o produtor copias: remove wt-*"), nao falta corte | contestavel
+- 09:38 LIMPEZA-3-DISCO-1212-0935, tecnico (PARADA 5): copia com arquivo fora da ref e do patch, prova inconclusiva, lease presa, recusa LEASE_PERDIDA ou guarda nominal (wt-vigia-tmux-132928) FICA; o aval corrigido volta a conferencia antes do construtor
+- 09:38 CANARIO-MODELO braco (3): tabela em logs/CANARIO-MODELO/conferente/tabela.md (195 chamadas, 5 modelos); falta o braco (2), depois do comboio
+- 09:38 DISCO 72%: subiu de 69% em cerca de uma hora; ~/.codex mede 20G, com thread_history_1.sqlite em 4,9G e sessions em 12G; origem do salto [nao verificado]
 - 09:28 colhido LIMPEZA-2-ALARME-1212-0850 opus_c1/antes/test_disco_estado.rc (09:28 rc=0): selo na copia antes da mudanca, medida de partida do agente opus
 - 09:28 colhido LIMPEZA-2-ALARME-1212-0850 opus_c1/antes/test_hook_esperando_com_prova.rc (09:27 rc=0): selo na copia antes da mudanca, medida de partida do agente opus
 - 09:28 colhido LIMPEZA-2-ALARME-1212-0850 opus_c1/antes/test_parei_estaciona_so_a_obra.rc (09:26 rc=0): selo na copia antes da mudanca, medida de partida do agente opus
+- 09:43 RETOMADA pos clear_auto: PAREI ! CLEAR marcado RESPONDIDA; vivos: LIMPEZA-1 volta_c1b, LIMPEZA-2 construtor_c1, SELO-SO-QUANDO-MUDA construtor_c2, SELOS-GRAVAM construtor_c2
+- 09:43 colhido LIMPEZA-3-DISCO-1212-0935 censo/r.rc (09:40 rc=0): bloqueia 4 pontos de apply (elegibilidade, guarda, uso concorrente, prova); proxima = aval corrigido de volta a conferencia; construcao segue esperando o comboio ou disco acima de 74% (hoje 72%)
+- 09:43 LIMPEZA-2-ALARME-1212-0850 parte do opus: 6 arquivos completos em wt-limpeza-2-opus-0927, diff lido inteiro pela sessao; 3 selos verdes, test_b3_solta_sozinho relancado (opus_c1/b3_solta; 2 falhas iguais na copia antes da mudanca)
+- 09:43 PUXA LIMPEZA-2-ALARME-1212-0850 -> CRON-NAO-CABE-SOMBRA-87-MIN: 4 arquivos em comum (crons.py, crons_duracao.json, crons_duracao.py, test_medicao_de_cron_nao_expira.sh) e a marca CRON-15 vence hoje 23:59; sem esse pouso toda inteira, a do comboio junto, fica vermelha amanha
+- 09:43 PUXADA CRON-NAO-CABE-SOMBRA-87-MIN c15 -> pista3: c14 aprovada 06/12 recomposta sobre a main 6d4b3f393 por merge-tree sem conflito (313167ec5, arvore 7832d3fb7); inteira_c15 no ar (job 1212094300_313167ec) e pre_c15 no Codex verificador; depois opus final novo com APROVA-DIFF e pouso
+- 09:43 DESPACHO PETREA-CODEX-1212-0945: conferencia do aval -> Codex verificador | construcao -> depois do pouso do comboio, ainda pela regra atual (opus constroi o wrapper, o disjuntor e o CLAUDE.md; opus final novo confere)
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
