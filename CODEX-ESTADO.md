@@ -1,7 +1,174 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 08:27** · publicado em **12/12/2026 08:26** (UTC-3)
+> Ultima resposta processada: **12/12/2026 08:33** · publicado em **12/12/2026 08:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 08:33 · sessao ca4fea4a2617 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: achado 11 | proximo: devolver as divergencias ao chat antes da proxima volta | onde: x_avais.txt:1
+
+# CONFERE-NOITE-1112-0020 — TOLERANCIA-SEM-LEITOR
+
+**Cinco avais conferidos.** A contagem distingue divergências de texto, contrato e implementação. A cópia fornecida e a c10 são referências distintas. A c10 foi examinada pelo laudo anexo. `x_avais.txt:1–9` · `x_backlog_linha.txt:1` · `x_verif_c10_r.md:3`
+
+A numeração abaixo usa o LEIS vivo, incluindo as duas linhas novas da L-031. Na cópia do commit, a linha 80 ainda contém a L-032. `x_leis_vivo.md:79–82` · `app/docs/LEIS.md:79–80`
+
+## 1. COMBOIO-PELA-REGRA-1012-2130
+
+**CONFERE — autorização do motor e invariante (a).** O aval libera o motor dentro do escopo e proíbe juiz novo. A emenda da L-126 retirou o motor dos proibidos. A L-002 determina autoridade única e a L-011 condiciona o nascimento de juiz. Os juízes de turno, marco, intervalo e tolerância já estão declarados. `x_avais.txt:1` · `x_leis_vivo.md:60,69,149` · `app/core/juizes.py:215–225`
+
+**DIVERGENCIA 1 — invariante (c), indenização exclusivamente pela flag.**
+
+- Aval 2130 — “indenizacao SO pela flag intervalo_indenizavel”. `x_avais.txt:1`
+- L-031 complemento — “qualquer que seja `TipoEscala.intervalo_indenizavel`; a flag decide so o intervalo NAO BATIDO”. `x_leis_vivo.md:80`
+- O aval 0015 mantém os quatro invariantes e exige que **60 devidos / 59 batidos pague 1 minuto**. Com flag `False`, as duas formulações dão respostas diferentes. `x_avais.txt:6–9`
+
+**DIVERGENCIA 2 — invariante (d), momento do DIFF e condição de parada.**
+
+- Aval 2130 — “DIFF na sombra e opus final antes do pouso”, com “PAREI so em lei ou !”. `x_avais.txt:1` [nao verificado]
+- Corte 529 — “antes de curar, dizer no RELATO o que o corpo faz hoje e DIFF na sombra comp 11; diferenca > 0 = PAREI com numero”. `x_cortes_obra.txt:2` · `app/docs/CORTES.md:529`
+- A mesma condição consta do item RC1-4-TOLERANCIA-58. O aval 2130 não declara a substituição desse corte. A execução prévia do DIFF está [nao verificado]. `app/docs/BACKLOG.md:798` · `x_verif_c10_r.md:52`
+
+**DIVERGENCIA 3 — invariante (b), data civil e defaults.**
+
+- Aval — “nenhum default fora do juiz, nenhuma data civil como fallback (sem dia julgado = 'nao sei')”. `x_avais.txt:1`
+- Cópia — `_dia_turno_juiz.get(entrada_local, entrada_local.date())`, substituição de pares pela data civil e intervalo indisponível convertido em zero. `app/ponto/motor_calculo_v2.py:727–735,1485–1507,2663`
+- C10 — o laudo registra **20 minutos de HE50 sem causa** quando falta a decisão de folga, previsto ausente representado por zero, cadastro ausente memorizado como zero e seleção sem turno único. `x_verif_c10_r.md:14–17,44`
+
+A L-085 determina que “A JORNADA PERTENCE AO DIA DE INICIO”. A L-020 preserva dia e marcos congelados. `x_leis_vivo.md:71,119`
+
+**DIVERGENCIA 4 — tolerância cadastrada versus corpo do commit.** [nao verificado]
+
+- Contrato — atraso e HE pela mesma régua do Sindicato, vazio em **5/10**, sem tolerância por turno. `x_backlog_linha.txt:1` · `app/docs/PROMPTS.md:3635`
+- Cópia — os dois campos constam em `SEM_EFEITO_NO_CALCULO`. O motor declara **10/20**, aplica 10 por marca e multiplica a tolerância semanal de HE pelos dias apurados. `app/core/regua_cct.py:72–87` · `app/ponto/motor_calculo_v2.py:51–61,2259–2263,3462–3465`
+- O pintor também importa o 10 fixo. No exemplo semanal do dossiê, **2.655 − 2.640 = 15**, abaixo do limite antigo de 50. Resultado registrado **0**, esperado **15 HE50**. `app/escala/utils.py:300–312` · `x_dossie.md:9–13`
+
+**DIVERGENCIA 5 — contrato do dossiê versus teto da L-093.**
+
+- Dossiê — partido misto exige **8 minutos de atraso e 4 de HE50** nas rubricas finais. `x_dossie.md:30,37,53`
+- L-093 — “`atraso + saida antecipada` do DIA nunca passam de `(previsto do dia - trabalhado do dia)`”. `x_leis_vivo.md:113`
+- O próprio exemplo tem **480 − 476 = 4** de teto. O código aplica esse teto após a apuração do partido. A c10 registra **4 de atraso e 0 de HE** para o misto. `app/ponto/motor_calculo_v2.py:1334–1344,3477–3480` · `x_verif_c10_r.md:38`
+
+O comercial misto também exige **6 de atraso e 15 HE50**, embora o saldo trabalhado exceda o previsto em 9 minutos. `x_dossie.md:17` · `x_leis_vivo.md:113`
+
+**CONFERE — escritor único, com lacuna de comprovação.** A exigência de um escritor para `PeriodoCalculo.c9` acompanha a L-007. A classe da cópia não declara esse campo. O escritor da árvore integrada permanece [nao verificado]. `x_avais.txt:1` · `x_leis_vivo.md:65` · `app/ponto/motor_calculo_v2.py:208–277` · `x_verif_c10_r.md:19`
+
+**CONFERE — GUARDA_COMPETENCIA e DINHEIRO.** O veto a tocar a guarda coincide com a L-113 × DINHEIRO 2. A cópia guarda **09/2026**, com a retirada de 10 documentada. O laudo declara a guarda inalterada na c10. `x_avais.txt:1` · `x_leis_vivo.md:157–158` · `app/ponto/services/fechamento.py:39–53,1079–1087` · `x_verif_c10_r.md:50`
+
+**CONFERE — ordem de pouso.** TOLERANCIA depois de PAR+INTERVALO consta também do contrato vivo. `x_avais.txt:1` · `x_backlog_linha.txt:1` [nao verificado]
+
+## 2. CCT-INTERVALO-1012-2215
+
+**CONFERE — correspondência documental interna.** As cláusulas 35, 36 e 25, o cadastro de 30/60, os 50%, a periculosidade habitual, a atribuição dos reais ao Domínio e o tratamento próprio do SDF constam do LEIS vivo. `x_avais.txt:2` · `x_leis_vivo.md:80–81`
+
+O conteúdo integral do PDF, inclusive a afirmação de que nada dispõe sobre gozo parcial, está [nao verificado]. O anexo identifica o caminho externo, sem fornecer o documento. `x_avais.txt:2`
+
+**DIVERGENCIA 6 — devido cadastrado versus piso do código.**
+
+- Aval — “devido = o do cadastro (30 ou 60)”. `x_avais.txt:2–3,7`
+- Código — `return max(self.intrajornada_cadastrada, piso_intervalo_art71(previsto))`, salvo precedência do perfil. Acima de 360 minutos, o piso retorna 60. `app/ponto/motor_calculo_v2.py:2077–2084` · `app/escala/models.py:17–21`
+- Para **30 cadastrados / 20 batidos**, o complemento manda **10**. Nesse ramo da cópia, sem perfil e com previsto superior a 360, a conta produz **40**. `x_leis_vivo.md:80` · `app/ponto/motor_calculo_v2.py:3075–3085`
+
+**Ambiguidade associada.** A cópia possui testes de cadastro de **15, 90 e 160 minutos**, além da precedência de `PerfilApuracao`. O aval limita sua descrição a 30 ou 60. O tratamento dos demais valores por esse aval está [nao verificado]. `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:56–59,115–141` · `app/ponto/motor_calculo_v2.py:961–968` · `x_avais.txt:2`
+
+## 3. L031-ALINHA-1012-2310
+
+**CONFERE — endereço literal da lei viva.** A linha 80 contém “SUPRIMIDO = DEVIDO - BATIDO, sem tolerancia”. A referência dos avais 2310 e 2315 confere no anexo vivo. `x_avais.txt:3–4` · `x_leis_vivo.md:80`
+
+**DIVERGENCIA 7 — tolerância indenizatória ainda aplicada.** [nao verificado]
+
+- Aval — “suprimido = devido - batido, sem tolerancia”. `x_avais.txt:3`
+- Código — `TOLERANCIA_INTRA_MIN = 10`. O 12×36, partido e comercial descartam supressões de até 10 minutos. `app/ponto/motor_calculo_v2.py:66–69,3084–3085,3287–3292,3540–3543`
+- **60/50 → 10** pela lei, **0** nesses ramos. Para **60/59**, o laudo da c10 registra **0 indenizado**, frente ao **1** exigido na integração. `x_leis_vivo.md:80` · `x_avais.txt:9` · `x_verif_c10_r.md:23`
+
+**CONFERE — proibição anterior sobre intervalo não batido, expressamente corrigida.** O 2310 proibia mexer nele. O 0015 identifica essa proibição como erro do chat e atribui o núcleo à INTERVALO. A oposição histórica está expressa nos dois textos. `x_avais.txt:3,6–7`
+
+**CONFERE — reais, piso curto, DIFF e opus.** As restrições e a medição das empresas 2, 3 e 4 reaparecem no aval 0015. Execução e resultados [nao verificado]. `x_avais.txt:3,7,9` · `x_verif_c10_r.md:52`
+
+## 4. RESPOSTAS-1012-2315
+
+**CONFERE — item 1, AUDITA-252.** A referência aproximada a `turnos.py:490–504` descreve o caso e a cura de 09/09. O piso efetivo é **15 minutos**. O teste exige **60 indenizados**, em vez dos 58 produzidos pela contagem dos dois minutos. `x_avais.txt:4` · `app/ponto/turnos.py:482,490–505,520–529` · `app/ponto/tests/test_bug100_intra_da_autoridade.py:87–99`
+
+Quantidade de colaborador-dias excluídos na competência 11 [nao verificado]. `x_avais.txt:4`
+
+**CONFERE — item 2, SDF.** O 2315 segurava a alteração até a leitura da cláusula 25. A lei viva e o 0015 registram **0 minutos indenizados** condicionado ao cadastro próprio, com implantação posterior quando ausente. `x_avais.txt:4,7` · `x_leis_vivo.md:81`
+
+**CONFERE — item 3, B3 ATELA, quanto ao escopo.** O item nomeia ATELA. A autorização não identifica TOLERANCIA como beneficiária. O rearme e os recibos `acc6adcd8` e `a6ed9bbd` estão [nao verificado]. `x_avais.txt:4` · `bin/disjuntor.py:250–251,2458`
+
+## 5. COMBOIO-ESCOPO-1112-0015
+
+**CONFERE — item (a).** Atribuição exclusiva das regras de intervalo à INTERVALO e cálculo da pausa parcial conforme o complemento. Persistem as divergências 1, 6 e 7. `x_avais.txt:6–7` · `x_leis_vivo.md:80`
+
+**DIVERGENCIA 8 — item (b), flag exigida versus condição de cadastro.**
+
+- Aval — `True` indeniza o suprimido e `False` representa pré-assinalado sem indenização. `x_avais.txt:7`
+- A L-031 contém essa regra, mas seu ESTADO registra “leitura da flag adiada ate virar cadastro com trilha”. `x_leis_vivo.md:79`
+- A cópia declara `default=False`, registra que a flag ainda não constitui cadastro declarado com trilha e mantém teste estrutural contra sua leitura pelo motor. `app/escala/models.py:108` · `app/core/juizes.py:1262–1266` · `app/ponto/motor_calculo_v2.py:925–930` · `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:156–179`
+
+O cumprimento da condição de cadastro com trilha está [nao verificado]. `x_leis_vivo.md:79`
+
+**CONFERE — item (c), SDF.** A lei viva diz literalmente “sem esse cadastro a regra nao entra”. A origem nela indicada é o 2335, substituído integralmente pelo 0015, que conserva o conteúdo referente ao SDF. `x_avais.txt:6–7` · `x_leis_vivo.md:81`
+
+**DIVERGENCIA 9 — item (d), alcance da pendência que barra o export.**
+
+- Aval — “pendencia ou cadastro ausente” vira “nao sei” e “a porta do export barra com a lista”. `x_avais.txt:7`
+- L-033 — “dia com entrada E saida batidas e so a batida de intervalo faltando e PAGAVEL, e a pergunta ao colab segue aberta sem bloquear”. `x_leis_vivo.md:83`
+- A cópia contém isenção expressa para `FURO_PARCIAL` exclusivamente de pausa. O aval não distingue essa pergunta aberta das pendências que barram o export. `app/folha/export.py:1238–1253,1284–1299`
+
+**DIVERGENCIA 10 — item (d), garantia de permanência no mensal e TXT.**
+
+- Aval — “nunca tira o colab do mensal nem do TXT”, citando `folha/views.py:182`. `x_avais.txt:7`
+- A linha 182 existe e chama o recálculo. A função usa `propagar_falha=False` por padrão, registra a exceção e executa `continue`. A montagem do TXT recebe os objetos devolvidos. `app/folha/views.py:181–188,234–237` · `app/ponto/services/fechamento.py:627–631,1529–1537`
+- A classificação também pode emitir `status='fora'` por `cadastro_zero` ou `furo_espelho`. `app/folha/export.py:1062–1089`
+- Na c10, o laudo registra **0,5 h gravada** com `extras_50=None` no leitor e ausência de ligação da lista de pendências ao portão. `x_verif_c10_r.md:11,42–43`
+
+**DIVERGENCIA 11 — escritor exclusivo da pausa versus alterações da TOLERANCIA.**
+
+- Aval — “INTERVALO-PRE-ASSINALADO-CONTRATO = escritor UNICO das regras de intervalo no comboio”. `x_avais.txt:7`
+- Contrato da TOLERANCIA — proíbe mexer em `TOLERANCIA_INTRA_MIN` e restringe a obra à régua cadastrada de atraso e HE. `app/docs/PROMPTS.md:3635`
+- C10 — o laudo identifica teto novo de HE acionado pela pausa suprimida, mudança do caso de **10/22 para 0/12** e do partido misto de **4 para 0 HE**. `x_verif_c10_r.md:13,31–34,38`
+- A base da cópia calcula o limite mediante `min(_supr, self._intervalo_descontado_no_dia(quando))`. `app/ponto/motor_calculo_v2.py:2038–2056,3151–3157`
+
+**CONFERE — divisão da PAR.** O 0015 devolve suas regras de intervalo à base e conserva dia do par, falta/DSR, pendência no partido e publicação sem veredito. A L-085 atribui jornada e DSR ao dia de início. O contraexemplo `verif_c35`, o esperado `600/0/90` e a tabela `verif_c44` estão [nao verificado]. `x_avais.txt:8–9` · `x_leis_vivo.md:119`
+
+## Referências e limites da conferência
+
+| Referência | Conferência |
+|---|---|
+| `validacao.py:610` do BACKLOG vivo | Endereço deslocado. A linha fecha uma pergunta. A declaração sobre tolerância encontra-se em `app/chamados/services/validacao.py:1240–1253`. `x_backlog_linha.txt:1` · `app/chamados/services/validacao.py:610` |
+| `BACKLOG.md:797` do dossiê | Endereço deslocado. A linha trata do integrador. O corte de tolerância está na 798. `x_dossie.md:53` · `app/docs/BACKLOG.md:797–798` |
+| Cortes 361 e 620 | **CONFERE.** Tratam, respectivamente, da soma do cartão e da medição de tela. Seus vetos à tolerância pertencem a esses contextos. `x_cortes_obra.txt:1,3` · `app/docs/CORTES.md:361,620` |
+| Certificação e dinheiro | **CONFERE.** A L-114 separa bateria e impacto. A L-113 × DINHEIRO 2 conserva a guarda e exige publicação prévia do impacto de ato de frota. `x_leis_vivo.md:156–158` |
+| Evidência de execução | Brief original, PDF integral, DIFF sombra da competência 11, lista SDF, AUDITA-252, árvore integrada, suíte ORM e opus final [nao verificado]. `x_backlog_linha.txt:1` · `x_avais.txt:2,4,9` · `x_verif_c10_r.md:52` | [nao verificado]
+
+**Resultado — 11 divergências numeradas.** O laudo c10 registra três bloqueios ainda abertos, referentes a pausa, publicação das pendências e seleção/defaults. `x_verif_c10_r.md:1–3`
+
+Relatório apresentado nesta resposta, sem criação de `r.md`, conforme a restrição de somente leitura.
+
+## 12/12 08:33 · sessao f031a4cc328a · PAR-PELO-TURNO · construtor · origem=Code
+
+A p33 corrige os nove apontamentos do anexo em seis pontos. Removi o import sem uso e amarrei as oito capturas por argumentos padrão em cinco lambdas. Os dois imports locais de `marco_no_dia`, os casos de teste, os valores esperados e as asserções foram preservados. [r.md](/home/ronald/wt-codex-par-pelo-turno-083500/app/r.md:3) [nao verificado]
+
+Os mutantes consistem em recolocar o import para provocar F401 e retirar, de cada lambda, os argumentos padrão adicionados para provocar B023. O relatório detalha as seis reversões. [r.md](/home/ronald/wt-codex-par-pelo-turno-083500/app/r.md:12)
+
+Ruff, suíte, mutantes e equivalência em execução [nao verificado]. A mensagem de commit está no último bloco do relatório. [r.md](/home/ronald/wt-codex-par-pelo-turno-083500/app/r.md:23) [nao verificado]
+
+## 12/12 08:28 · sessao aa74378bc8c4 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: achado 4 | proximo: devolver divergencias ao chat | onde: x_verif_c10_r.md:1
+
+**Base da conferência.** O dado raspado não fornece números de linha para `x_avais.txt`, `x_leis_vivo.md` nem para o código do commit. Assim, a existência literal das leis citadas, sua correspondência com o contrato e as referências do código ficam **[nao verificado]**. O relatório c10 fornece referências de código, mas não substitui a leitura direta desses arquivos. **[nao verificado]** [nao verificado]
+
+| Aval | Veredito e confronto |
+|---|---|
+| **COMBOIO-PELA-REGRA-1012-2130** | **DIVERGENCIA — invariantes (b) e (c), e escopo do comboio.** O aval exige ausência de defaults sem juiz e afirma que o desconto da pausa segue cadastro/flag, sob as leis citadas. O relatório c10 registra cadastro ausente ainda virando zero sem causa, seleção sem turno único, além de mudança que limita HE pela pausa e que classifica como fora do escopo da obra INTERVALO. `x_verif_c10_r.md:1` `x_verif_c10_r.md:13` `x_verif_c10_r.md:14` `x_verif_c10_r.md:15` **A correspondência literal com L-031/L-032 e o contrato vivo: [nao verificado].** |
+| **CCT-INTERVALO-1012-2215** | **DIVERGENCIA — confirmação da fonte e execução.** O aval condiciona a execução à conferência do PDF e prevê cálculo pelo cadastro. A conferência no PDF externo e o conteúdo das cláusulas são **[nao verificado]** no dado raspado. Além disso, o relatório c10 encontra tolerância de 10 minutos ainda aplicada à indenização e mede 0 indenizado no caso de 60 devidos/59 batidos, enquanto o aval espera 1 minuto indenizado nesse caso. `x_verif_c10_r.md:1` `x_verif_c10_r.md:17` **Se a cláusula citada diz o que o aval afirma: [nao verificado].** | [nao verificado]
+| **L031-ALINHA-1012-2310** | **DIVERGENCIA — “proibido mexer no intervalo não batido”.** O aval posterior, COMBOIO-ESCOPO, declara que essa proibição foi erro do chat e inclui o intervalo não batido no núcleo desta obra. `x_avais.txt` (posição exata: **[nao verificado]**). O relatório c10 aponta mudança de escopo envolvendo pausa e flag, e alega que o limite de HE pela pausa pertence à obra INTERVALO. `x_verif_c10_r.md:17` **Qual texto do código corresponde a cada cláusula: [nao verificado].** |
+| **RESPOSTAS-1012-2315** | **DIVERGENCIA — itens 1 e 4 do aval COMBOIO-ESCOPO.** O aval manda medir o piso de par interno curto sem alterá-lo; o relatório diz que o piso permanece idêntico à base, mas não há medição de frota apresentada. `x_verif_c10_r.md:17` A exigência de que pendência nunca retire o colaborador do mensal/TXT nem impeça sua publicação conflita com o achado de que uma exceção pode fazer o fechamento pular o colaborador e de que a porta do TXT não consome a lista nova de pendências. `x_verif_c10_r.md:1` `x_verif_c10_r.md:22` `x_verif_c10_r.md:23` **Linhas literais do aval, do contrato e do código: [nao verificado].** |
+
+**Ambiguidades que exigiriam decisão do construtor:** como tratar a exceção que pula o colaborador diante da regra de mão única do aval; como conciliar a seleção ainda sem turno único com a exigência de um único juiz; e como aplicar a regra SDF sem cadastro, dado que o aval prevê “próxima fatia” e o relatório não verifica esse cadastro nem a composição final. `x_verif_c10_r.md:14` `x_verif_c10_r.md:15` `x_verif_c10_r.md:23` **Referências literais correspondentes no código e no contrato: [nao verificado].**
+
+**Conflito entre avais vigentes:** RESPOSTAS-1012-2315 substitui RESPOSTAS-1012-2305, mas o COMBOIO-ESCOPO-1112-0015 substitui L031-ALINHA-1012-2335 e corrige expressamente a proibição de mexer no intervalo não batido. A cronologia e a vigência literal desses registros em `x_avais.txt` não podem ser confirmadas por linhas do arquivo no dado fornecido. **[nao verificado]**
 
 ## 12/12 08:27 · sessao 01da1d729975 · CANARIO-MODELO · leitura · origem=Code
 
@@ -627,38 +794,4 @@ RESUMO: verde | proximo: nenhum | onde: app/prova_codex_0177.txt:1
 
 Criei [prova_codex_0177.txt](/home/ronald/wt-codex-codex-update-1212-0750-075439/app/prova_codex_0177.txt:1) e conferi as quatro linhas por comparação direta. A linha 3 registra `batidas_apuraveis` com o número 3001 (`app/ponto/turnos.py:3001`), e a linha 4 contém `FIM` (`app/prova_codex_0177.txt:4`).
 
-## 12/12 07:55 · sessao 0eaf0ac038f3 · CODEX-UPDATE-1212-0750 · sonda · origem=Code
-
-RESUMO: verde | proximo: encerrar a prova de leitura | onde: app/relatorios/models.py:12
-
-Na classe `RegistroPDFAuditavel`:
-
-- `tipo` é um `CharField` que aceita `ESPELHO_LIVRE`, cujo valor é `espelho_livre`. `app/relatorios/models.py:40`, `app/relatorios/models.py:23`, `app/relatorios/models.py:28`
-- `hash_sha256` é um `CharField` de até 64 caracteres, com `null=True` e `blank=True`. `app/relatorios/models.py:32`, `app/relatorios/models.py:33`, `app/relatorios/models.py:36`, `app/relatorios/models.py:37`
-- `data_inicio` é um `DateField` com `null=True` e `blank=True`. `app/relatorios/models.py:56`
-
-A saída fornecida conta colaboradores e dias de `ESPELHO_LIVRE` sem hash. Os valores abaixo foram transcritos do pedido. A conferência em produção fica como [nao verificado].
-
-- `10 100 3000` — competência 10/2026, com 100 colaboradores e 3000 dias. [nao verificado]
-- `11 31 961` — competência 11/2026, com 31 colaboradores e 961 dias. [nao verificado]
-- `10+11 131 3961 colabs_sem_empresa_atribuivel 0` — total informado para as duas competências, com 131 colaboradores, 3961 dias e 0 colaboradores sem empresa atribuível. [nao verificado]
-
-## 12/12 07:54 · sessao 2a1f6ea1a153 · PAR-PELO-TURNO · construtor · origem=Code
-
-Entreguei a p32 com a tabela das oito quedas, as contas pela regra e a mensagem de commit. [app/r.md](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:7) [nao verificado]
-
-- **E1–E5:** os três dublês agora declaram `intervalo_indenizavel=False`, o padrão do cadastro. [app/r.md](/home/ronald/wt-codex-par-pelo-turno-075322/app/r.md:5)
-- **F1 — A:** o pareador carimba a saída posicional. O teste C6c mantém a asserção original dos 660 min e do carimbo. [turnos.py](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/turnos.py:1065) · [C6c](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/tests/test_o280_bateria_da_lei.py:3163) [nao verificado]
-- **F2 e F3 — B:** F2 passa a esperar 180 min no primeiro par com pausa fixa e 240 min na outra ordem. F3 passa a esperar 10 h de HE100 feriado, com 9 h de HE100 noturna e 10,29 h noturnas legais. [F2](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/tests/test_par_pelo_turno_p1.py:376) · [F3](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/tests/test_feriado_um_juiz_porta.py:363)
-
-O mutante remove o carimbo no fecho posicional e restaura o trecho da base. O RED previsto é `assertTrue(p.saida_posicional)` no C6c. Recorte p32, execução do mutante e certificação Code/Opus [nao verificado]. [Mutante](/home/ronald/wt-codex-par-pelo-turno-075322/app/mutantes_p32/01-saida-posicional.patch:9) · [Asserção](/home/ronald/wt-codex-par-pelo-turno-075322/app/ponto/tests/test_o280_bateria_da_lei.py:3172)
-
-## 12/12 07:53 · sessao b758d63f7418 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-Corrigi o filtro do JV3 para `celula_id=cel.pk`, o campo inteiro declarado no modelo. O filtro inválido entrou na c81, e as asserções foram preservadas. [Teste](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/chamados/tests/test_jv3_reconciliar_vira_vigia.py:168) · [Modelo](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/escala/models.py:1872) [nao verificado]
-
-Só corrigir o filtro exporia a falha da asserção final. Por leitura, a pauta de cadastro exigia uma assinatura de TI que faltava na fixture, e a recusa revertia o carimbo. Cadastrei `sistema` no setor de TI da fixture para que o teste percorra a porta real. A cura ficou restrita ao teste, sem mutante de produção. [Fixture](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/chamados/tests/test_jv3_reconciliar_vira_vigia.py:126) · [Consumidor](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/chamados/reconciliador.py:1868) [nao verificado]
-
-O censo lista os sítios examinados e encontrou apenas esse filtro inválido. O recorte c82 e o RED por asserção ficam para execução pelo Code [nao verificado]. [Relato e mensagem de commit](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:1) [nao verificado]
-
-_12595 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12598 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
