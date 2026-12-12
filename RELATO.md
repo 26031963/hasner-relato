@@ -3658,6 +3658,16 @@ DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script
 - 15:12 colhido [nome]-NA-IMPRESSAO medida_q/r.rc (15:10 rc=0): script lido, so leitura (READ ONLY, cartorio sem apply); roda na sombra.
 - 15:13 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_a22/r.rc (15:12 rc=00): candidata verde e 3 de 3 mutantes mortos; volta_a22 no ar com verificador encadeado.
 - 15:13 colhido CRON-NAO-CABE-SOMBRA-87-MIN logs/avais/CRON-POUSA-1212-1510/r.rc (15:13 rc=0): bloqueia 2, so de redacao; nada executado, como o aval manda. As curas cabem com a formula intacta. Conferi em app/config/orcamento_cron.py:48: o prazo de cada elo soma a duracao do anterior. Texto corrigido ao Ronald.
+- 15:17 colhido NASCE-EM-ENTREGUE medida_exec/r.rc (15:13 rc=0): producao, 5898 chamados vivos, 1701 na janela de 30 dias, 0 elegiveis, 0 pautas faltantes. DECIDIDO PELA LEI ENTRADA-DE-OBRA (2): 0 colabs e sem dinheiro exportado = nao abre obra | contestavel.
+- 15:17 colhido PERGUNTA-DUPLICATA-1110 medida_exec/r.rc (15:13 rc=0): producao, 0 grupos e 0 excedentes pelo agrupador do sistema (eram 486/848 em 10/11). Zero com universo: 30337 linhas marco e 3357 batida no horizonte, 2 indices unicos no banco. ENTRADA-DE-OBRA (1) JA FAZ: fechada. Sobram 637 linhas batida sem origem, fora do indice, so contadas.
+- 15:17 colhido LIMPEZA-3-DISCO-1212-1318 verif_c2b/r.rc (15:13 rc=0): bloqueia 7, onde bin/retencao_disco.py:550.
+- 15:17 opus final RETRATO-CAI-NO-LINK c3 APROVADO, 0 bloqueio (final/laudo_c3.md). POUSO lancado (pouso_c3) e, depois do deploy, a corrente processar_cartorio de hoje a partir de lavrar_retrato_folha.
+- 15:19 opus final FOLHA-ONLINE c88 REPROVADO, 2 itens (final/laudo_c88.md): coluna projecao_lavrada sem DEFAULT no banco (quebra a janela do deploy e o revert); falta o DIFF da comp 11 na sombra, exigido pelo CONFERE-RESPOSTAS-1112-0115.
+- 15:19 DESPACHO FOLHA-ONLINE c89: db_default + sonda do DIFF -> Codex construtor (brief_c89.md, censo fechado).
+- 15:22 colhido HE-12X36-1212-1505 r.rc (15:13 rc=0): vermelho, bloqueia 1. O texto nao diz em que competencia a regra nova de HE comeca nem com qual versao o devido da 09 guardada roda (cartorio.py:284). confere.rc rc=1: nada se constroi, volta ao Ronald com o texto corrigido.
+- 15:22 colhido RETRATO-CAI-NO-LINK pouso_c3/r.rc (15:18 rc=0): no ar em a546baca1. Primeiro efeito real: logs/lavrar_retrato_folha.log termina em GRAVADO: 8 retrato(s). Falta a corrente fechar e conferir carimbos, placar e gaveta.
+- 15:22 colhido PAR-PELO-TURNO volta_p37/r.rc (15:17 rc=1): vermelha, 45 falhas e 66 erros, 106 testes; 104 nao estavam na volta da p35. Regressao da propria obra que o recorte nao cobria. 61 caem por folgas_do_periodo ausente nos dubles; o resto mexe em minutos. Vai para a p38.
+- 15:17 PETREA p6: pouso encadeado desarmado (a RETRATO pousa antes e muda a base). A integral segue; depois dela, remontar sobre a main nova e refazer a inteira.
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
 |---|---|---|
@@ -8308,6 +8318,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 15:23:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:34f2528c6a (5134 car., na trilha privada)
+
+**12/12 15:18:20 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3fc5cca8b6 (487 car., na trilha privada)
 
 **12/12 14:49:13 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:3861976548 (53 car., na trilha privada)
 
