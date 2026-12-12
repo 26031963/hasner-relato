@@ -2553,6 +2553,10 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 09:13 colhido LIMPEZA-2-ALARME-1212-0850 censo/r.rc (08:59 rc=0): bloqueia 3 (crontab so a linha do alarme, chave de duracao recriada, guarda do --estado); proxima = brief
 - 09:13 colhido SELOS-GRAVAM-NA-RAIZ medida_todos/r.rc (08:59 rc=0): 39 vermelhos e 98 verdes na montagem somente leitura; proxima = cura dos 39 por classe
 - 09:13 ERRO DA SESSAO: PROXIMO.md de FOLHA-ONLINE, INTERVALO-0912 e PREVISTO-ZERADO sobrescritos em vez de acrescidos; trechos recuperados dos transcripts em PROXIMO_RECUPERADO_1212.md de cada obra
+- 09:19 DESPACHO SELO-SO-QUANDO-MUDA-1212-0840: bin/ comum e selos -> Codex construtor c1 (no ar 09:16) | CLAUDE.md, skill suite-e-pistas e .ref -> opus
+- 09:19 DESPACHO LIMPEZA-1-1212-0850: scripts mortos, fabricante.sh e secao Fabrica do ESTADO -> Codex construtor c1 (no ar 09:19). Ficam por leitor vivo: gerar_mapa_juizes.py (unico gerador do MAPA-JUIZES, selo test_mapa_juizes.sh), cron fabrica_estado.py --lavrar, fabrica_estado.py e lavrar_fabrica (API e chat HAIKU), fabricante_alvo.py (placar). O pronto "crontab sem o fabrica_estado" NAO se cumpre por essa clausula do aval
+- 09:19 DESPACHO LIMPEZA-2-ALARME-1212-0850: bin/ comum, JSON e selos comuns -> Codex construtor c1 (no ar 09:19) | crons.py, hook_stop_fila1.py e selos da lista fechada -> opus, sobre o commit do c1
+- 09:22 colhido CANARIO-MODELO conferente/r.rc (09:16 rc=0): braco (3) completo, 195 chamadas, 0 invalidas; falta a tabela e o braco (2)
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7851,6 +7855,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 09:23:48 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f605e801c8 (414 car., na trilha privada)
 
 **12/12 09:05:18 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ce7327a80d (897 car., na trilha privada)
 
