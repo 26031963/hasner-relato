@@ -3676,6 +3676,18 @@ DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script
 - 15:22 colhido PAR-PELO-TURNO volta_p37/r.rc (15:17 rc=1): vermelha, 45 falhas e 66 erros, 106 testes; 104 nao estavam na volta da p35. Regressao da propria obra que o recorte nao cobria. 61 caem por folgas_do_periodo ausente nos dubles; o resto mexe em minutos. Vai para a p38.
 - 15:24 AVAIS CRON-POUSA-1212-1525 e HE-12X36-1212-1525 recebidos: substituem inteiros o 1510 e o 1505. DESPACHO CRON-POUSA-1212-1525: conferencia -> Codex. DESPACHO HE-12X36-1212-1525: conferencia -> Codex. Nada se executa antes do verde.
 - 15:26 AVAL HE-12X36-1212-1530 substitui o 1505 e o 1525; a conferencia do 1525 foi encerrada sem laudo. DESPACHO HE-12X36-1212-1530: conferencia -> Codex (logs/avais/HE-12X36-1212-1530/r.rc). CRON-POUSA-1212-1525 repetido: ja recebido 15:24, em conferencia.
+- 18:54 colhido HOOK-STOP-9G-1012-1335 laco_v10/r.rc (18:51 rc=0): DECIDIDO PELA LEI PARADA 3 (c): REDUZIR ESCOPO | contestavel. Sai o filtro JSON do fim; a corrida de crescimento se cura lendo ate o fim, como a base
+- 18:58 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 laco_c34/r.rc (18:57 rc=0): DECIDIDO PELA LEI PARADA 3 (c), L-001, L-002, L-004 e L-032: REDESENHAR | contestavel. app/escala/models.py volta a base na copia e so ganha a passagem da jornada longa; as cinco respostas que a c34 mudou voltam
+- 19:00 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 construtor_c35/r.rc (18:58 rc=2): a porta recusou antes do Codex, porque o aval INTERVALO-SALDO-1212-1833 nao tem conferencia verde gravada. O erro era do texto que a sessao propos (2/2); corrigido para 2/? pela FATIA-NO-NOME, reconferencia no ar em logs/avais/INTERVALO-SALDO-1212-1833. O construtor so abre com ela verde
+- 18:58 DESPACHO INTERVALO-ABAIXO-DO-MINIMO-1112-0912: construtor_c35 pelo contrato do laco_c34 -> Codex
+- 18:57 colhido PAR-PELO-TURNO verif_he_c7/r.rc (18:54 rc=0): bloqueia 1, documental: o impacto da 09 e da 11 tinha de estar aqui, e esta na linha das 18:17 desta secao. Nenhum defeito de codigo
+- 18:57 PAR-PELO-TURNO he_c8 1eba16538 = he_c7 sobre a main 8efc5be9a, sem conflito, arvore 62cbc041e; inteira_he_c8 no ar. O pouso espera a resposta do Ronald sobre a 08 e a 10
+- 18:54 HOOK-STOP-9G-1012-1335 v11 commitada: RED contra a base (152 MB a mais) e contra a v10, GREEN 0 kB; preverif, inteira e selos no ar
+- 18:51 colhido EMENDA-V3-1212-1850 confere/r.rc (18:51 rc=0): bloqueia 8; a 6 (1840 vigente) caiu com a RETIRA-1212-1851, sobram 7 de texto; nada executado, volta ao chat com logs/EMENDA-V3-1212-1850/proposta_texto.txt
+- 18:51 RETIRA-1212-1851: BLOQUEIO-POR-ACHADO-1212-1840 e EMENDA-V3-1212-1845 retirados sem executar; nada deles foi aplicado; vale so o EMENDA-V3-1212-1850
+- 18:51 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 verif_c34/r.rc (18:50 rc=0): bloqueia 5 em app/escala/models.py (eram 3). DESPACHO INTERVALO-ABAIXO-DO-MINIMO-1112-0912: LACO, laco_c34 -> Codex leitura | sem construtor ate a decisao conferida
+- 18:51 colhido PAR-PELO-TURNO recorte_he_c7/r.rc (18:50 rc=00): 173 OK na 1e8ec9569, RED cai na he_c6, 3 de 3 mutantes mortos; verif_he_c7 no ar
+- 18:50 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c35/r.rc (18:49 rc=0): tranca, recibo da foto e texto da ponta, commit df8011f8e; recorte_c35 com 8 mutantes no ar, verif_c35 encadeado -> Codex verificador
 - 18:47 colhido HOOK-STOP-9G-1012-1335 preverif_v10/r.rc (18:46 rc=0): vermelho, bloqueia 3 em bin/orcamento_contexto.py (descarte do registro em escrita vira certeza; RecursionError fora do try; LEI-AKITA incompleta). Eram 2
 - 18:47 DESPACHO HOOK-STOP-9G-1012-1335: LACO, laco_v10 -> Codex leitura | sem v11 ate a decisao conferida
 - 18:46 colhido PAR-PELO-TURNO he_c7/r.rc (18:45 rc=0): catalogo na fotografia, commit 1e8ec9569; recorte_he_c7 com RED da he_c6 e 3 mutantes no ar
@@ -8595,6 +8607,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 18:58:54 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:4e979410f0 (62 car., na trilha privada)
+
+**12/12 18:56:16 disjuntor (NEGOU B3-MERGE)** -- agente principal -- Bash -- alvo sha1:2843bf8e11 (911 car., na trilha privada)
 
 **12/12 17:49:57 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0c1a6d73b2 (362 car., na trilha privada)
 
