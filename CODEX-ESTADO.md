@@ -1,7 +1,212 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 09:40** · publicado em **12/12/2026 09:43** (UTC-3)
+> Ultima resposta processada: **12/12/2026 09:49** · publicado em **12/12/2026 09:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 09:49 · sessao 51417d49fd13 · CRON-NAO-CABE-SOMBRA-87-MIN · verificador · origem=Code
+
+RESUMO: bloqueia 4 | proximo: corrigir o selo do furo, a cobertura da grade, o filtro da medição e a recuperação da sombra antes do pouso | onde: bin/tests/test_furo_encadeado_ao_cartorio.sh:136
+
+## 1. Entradas após `1ebb235df`, ordem, duração, papel e cobertura
+
+- **Recorte dos 831 commits [nao verificado].** A cópia veio sem metadados Git. Na árvore disponível, conferi 89 entradas de `CRONS`, 16 elos e 105 linhas renderizadas. Todas as entradas têm chave de duração e papel, e todos os arquivos de comandos têm casa em `CRONS`, `ENCADEADOS` ou `FORA_DE_PIPELINE`. Um caso com registro local de pouso posterior à c14 é `regen_previsto_exato`, corretamente declarado como correção avulsa. `app/config/crons.py:165`, `app/config/crons.py:856`, `app/config/crons.py:1949`, `app/config/crons.py:2492`, `app/chamados/tests/test_contract_crons.py:222`, `app/docs/RELATO.md:650`, `app/docs/RELATO.md:1801`.
+- **Bloqueio 1, selo vermelho por 2 s.** O selo usa o render real e exige alarme em **06:52:50**, 1.550 s após 06:27. O JSON dá **48 s** à empresa 4. A função da cópia devolveu **06:52:48**, 1.548 s. A asserção falha e a bateria de host recusa o selo. Reproduzi o cálculo em memória. A execução integral do selo, que cria arquivos, fica [nao verificado]. `bin/tests/test_furo_encadeado_ao_cartorio.sh:7`, `bin/tests/test_furo_encadeado_ao_cartorio.sh:50`, `bin/tests/test_furo_encadeado_ao_cartorio.sh:134`, `app/config/crons_duracao.json:67`, `app/config/orcamento_cron.py:40`, `bin/suite_impacto_host.sh:7`.
+- **Bloqueio 2, colisões fora da cobertura do B6.** A5, as dependências declaradas e o B6 de horários fixos passaram nas verificações em memória. O B6 descarta hora `*` e minuto `*/N`. Na grade renderizada, `detectar_vinculo_divergente` divide **07:00 de segunda** com `alertar_chamados_sla`, o `supra_juiz --encerrada --alarme` da empresa 2 divide **07:30** com `vigia_de_hora`, e o `supra_juiz --alarme` da empresa 4 divide **07:40** com `fechar_cobranca_com_lastro`. O efeito dessas concorrências em produção está [nao verificado]. `app/chamados/tests/test_contract_crons.py:98`, `app/chamados/tests/test_contract_crons.py:272`, `app/chamados/tests/test_contract_crons.py:308`, `app/config/orcamento_cron.py:67`, `app/config/crons.py:397`, `app/config/crons.py:428`, `app/config/crons.py:651`, `app/config/crons.py:660`, `app/config/crons.py:664`, `app/config/crons.py:809`.
+- **Consulta e ordem do ensaio.** Faltam na consulta seis entradas movidas no anexo: `lavrar_vigencia_impossivel` 07:33, `marcar_foto_ausente_retro` 07:39, `lavrar_jornada_lixo` 07:43, `lavrar_furo_sem_canal` 07:45, `pautas_do_esmeril` 08:41 e `vigiar_familia_escala` segunda 08:42. O selo de documentação passou porque confere o que encontra e uma lista fechada de obrigatórios. A consulta também descreve `vigiar_retido_calado` em paralelo, mas o host executa os irmãos em série. A sombra atribui minutos sintéticos aos elos e os intercala com os fixos. Na cópia, coloca o selo final às 07:02, antes de `mapa_divergencia` às 07:07. O horário efetivo do selo em produção está [nao verificado]. `app/config/crons.py:540`, `app/config/crons.py:569`, `app/config/crons.py:578`, `app/config/crons.py:709`, `app/config/crons.py:710`, `app/config/crons.py:756`, `app/config/crons.py:825`, `app/docs/CRONS.md:57`, `app/docs/CRONS.md:67`, `app/core/tests/test_crons_na_documentacao.py:64`, `app/config/crons.py:2086`, `bin/encadeado.sh:56`.
+
+## 2. Marca, horários antigos e selo renomeado
+
+- **CRON-15.** Fora de `app/docs`, a marca aparece nos três comentários que citam o aval `CRON-15-FIM-0512-1102`. A busca na cópia não encontrou leitor de `marca_cron15`, uso do prazo de 12/12 ligado à marca ou chamada pelo nome antigo do selo. O argumento `--crontab-do-host` continua em teste de rejeição do parser. Chamadores externos à cópia [nao verificado]. `app/config/crons.py:434`, `app/config/crons.py:440`, `app/config/crons.py:638`, `app/core/management/commands/crons.py:36`, `app/core/tests/test_crons_marca_cobre_install.py:35`.
+- **Horários antigos ainda apresentados ao leitor.** A régua e o pre-push citam o auditor às 07:18. As duas cascas da API citam a varredura de foto às 07:26. A esteira de abono cita a sombra às 04:15 e, na execução, confere o carimbo do dia. O espelho de vigência ainda publica 07:17 como horário observado em 03/10. Há citações históricas ou de teste para disputas às 08:00, cartório 06:27/29/31 e sombra às 04:11. `bin/regua.sh:28`, `bin/pre-push.sh:48`, `app/api/views.py:452`, `app/api/views_core.py:436`, `fatias_agendadas/abono-no-ar/esteira.sh:6`, `fatias_agendadas/abono-no-ar/esteira.sh:31`, `app/core/espelho_verdade.py:49`, `app/chamados/services/cobranca.py:3`, `app/core/tests/test_cartorio_0627.py:5`, `bin/tests/test_medicao_de_cron_nao_expira.sh:121`.
+- **Selo renomeado.** A bateria encontra o arquivo novo pelo glob. O selo exige uma chamada com os argumentos corretos em `check` e `install --seco`, mas aceita chamadas extras. No `install` real, só confere que houve escrita. Uma regressão exclusiva do `install` real que voltasse a passar o crontab do host escaparia. O script atual usa uma chamada comum aos três caminhos. `bin/suite_impacto_host.sh:7`, `bin/tests/test_crons_sh_nao_passa_o_crontab_do_host.sh:35`, `bin/tests/test_crons_sh_nao_passa_o_crontab_do_host.sh:52`, `bin/crons.sh:18`.
+
+## 3. Chamadores, carimbos e arquivo de duração
+
+| Arquivo | Escritor e leitores |
+|---|---|
+| `logs/fim/<nome>.<empresa\|->.<AAAAMMDD>` | `cron_run.sh` escreve na conclusão com rc 0 ou 2. `encadeado.sh` testa a existência do próprio carimbo para idempotência e a dos gatilhos para liberar o elo. `apurar_furos_diarios` exige os três `processar_cartorio.{2,3,4}`. Os elos internos usam `-`. `bin/cron_run.sh:19`, `bin/encadeado.sh:85`, `app/config/crons.py:1657`, `app/config/crons.py:2007`. |
+| `app/logs/placar.jsonl` e `app/logs/fio_morto.json` | O runner escreve o JSONL com início, fim, duração e saída. O medidor e `pipeline_placar` o leem. O JSON do fio morto é outro carimbo, escrito pelo vigia e lido pelo placar e por `fio_estado.py`. `bin/cron_run.sh:11`, `bin/crons_duracao.py:81`, `app/core/management/commands/pipeline_placar.py:63`, `app/core/management/commands/pipeline_placar.py:87`, `app/chamados/management/commands/vigiar_fio_morto.py:117`, `bin/fio_estado.py:102`. |
+| `app/config/crons_duracao.json` | O cron das 04:05 chama `check --medir`. O medidor lê o JSON anterior, mantém chaves sem amostras novas e grava o resultado. `config.crons` carrega `DUR_MAX_S` para o render. `orcamento_cron` usa essa mesma tabela nos prazos e nas sobreposições. `app/config/crons.py:346`, `bin/crons.sh:14`, `bin/crons_duracao.py:97`, `app/config/crons.py:152`, `app/config/crons.py:285`, `app/config/orcamento_cron.py:17`, `app/config/orcamento_cron.py:45`, `app/config/orcamento_cron.py:77`. |
+
+- **Bloqueio 3, o filtro e a chave medem coisas diferentes.** O medidor descarta empresa ao ler o crontab, filtra por nome e hora sem dia da semana e só recupera empresa na gravação. Em memória, aceitou empresa 4 às 06:27, horário da empresa 2, e o vigia de domingo no sábado. Uma amostra antiga da empresa 3 às 06:29 ainda cabe na tolerância do slot da empresa 2 após a instalação. A mesma chave `sombra.sh` também recebe a corrida antiga sem dump fresco. Uma amostra sintética nessa linha trocou o orçamento de 9.429 s por 5.188 s. Os três modos de `supra_juiz` compartilham chave por empresa. `bin/crons_duracao.py:47`, `bin/crons_duracao.py:89`, `app/config/crons.py:2470`, `app/config/crons.py:647`, `app/config/crons.py:653`, `app/config/crons.py:660`, `app/config/crons.py:664`, `app/config/crons.py:679`, `app/config/crons_duracao.json:92`.
+- **Contratos de chamada.** A linha renderizada `encadeado.sh --corrente` casa com o comando Django e o shell atuais. Uma chamada avulsa antiga com `900` ainda passa na validação numérica e interpreta o valor como epoch vencido. Nenhuma chamada direta antiga foi localizada na cópia. `trava.sh` continua na porta do integrador, `sombra_db.sh` continua chamado pela sombra e pela sonda, e `simular_folha.sh par` mantém a trava comum às duas fotos. `app/config/crons.py:2052`, `app/core/management/commands/crons.py:45`, `bin/encadeado.sh:45`, `bin/encadeado.sh:71`, `bin/encadeado.sh:94`, `bin/integrador.sh:20`, `bin/trava.sh:40`, `bin/sombra.sh:113`, `bin/sonda_leitura.sh:104`, `bin/simular_folha.sh:91`.
+- **Bloqueio 4, recuperação da sombra antes do backup.** A mensagem do deploy, a recuperação de carimbo órfão e a instrução de cobertura da simulação ainda mandam `--refazer` sem `--dump-agora`. Se o backup do dia ainda não existe, esse caminho usa o anterior, soma divergência e mantém o portão fechado. É a recuperação oferecida justamente quando o novo ensaio da virada falhar. `bin/deploy.sh:144`, `bin/sombra.sh:327`, `bin/sombra.sh:425`, `bin/sombra.sh:527`, `bin/sombra.sh:563`, `bin/simular_folha.sh:70`.
+
+## 4. Instalação no host após o pouso [nao verificado]
+
+- Na conta dona do crontab, em `/home/ronald/saas-hasner`, o comando é **`bash bin/crons.sh install`**. Ele renderiza pelo `saas_core`, faz backup e substitui o crontab pelo render inteiro. **`bash bin/crons.sh check`** confirma a convergência. O `install` pode sair 0 mesmo se `crontab -` falhar, e o placar de Code pode contar zero diferenças se o render falhar antes de imprimir o diff. `bin/crons.sh:18`, `bin/crons.sh:21`, `bin/crons.sh:25`, `bin/placar_code.sh:33`.
+- Entre o deploy e o install, o host ainda dispara pelos minutos e argumentos instalados, enquanto a corrente e o placar já consultam a grade nova. Se o host ainda tem a grade anterior, ficam pendentes **sombra às 00:13 com dump fresco**, **`noturno.py` às 05:02**, **pré-fechamento às 05:35**, **health às 05:38** e **cartório às 06:27/06:42/06:47**, além das demais mudanças do render. O prazo do encadeado já usa 06:52:48, mesmo com os horários antigos no host. O deploy normal continua cobrando carimbo verde do dia. Crontab instalado, estado do carimbo e impacto efetivo no intervalo [nao verificado]. `app/config/crons.py:380`, `app/config/crons.py:438`, `app/config/crons.py:442`, `app/config/crons.py:640`, `app/config/crons.py:679`, `app/core/management/commands/crons.py:45`, `app/core/management/commands/pipeline_placar.py:40`, `bin/deploy.sh:133`.
+
+## 5. Efeito em folha, célula e ponto
+
+- **Folha.** O `pre_fechamento --apply` passa de 05:25 para 05:35. A mudança é no instante em que lê os bloqueios e abre ou fecha a pauta do DP. A disponibilidade do Retrato da Folha e do carimbo da porta do export também depende da conclusão da corrente. Se faltar carimbo de gatilho no prazo, o elo não roda. `app/config/crons.py:442`, `app/folha/management/commands/pre_fechamento.py:41`, `app/folha/management/commands/pre_fechamento.py:91`, `app/config/crons.py:1783`, `app/config/crons.py:1942`, `bin/encadeado.sh:88`.
+- **Célula e ponto.** O cartório continua com `--apply` e passa a julgar as empresas 3 e 4 mais tarde. Isso muda quando a ata fica disponível para o furo e os leitores seguintes. A varredura de selfie passa de 07:26 para 07:39 e usa o instante da execução para escolher candidatas, portanto pode mudar quais disputas abre naquela rodada. O comentário diz que `reconciliar_vinculo` aplica, mas o argv é `--alarme` e o comando só habilita escrita com `--apply` sem `--alarme`. `app/config/crons.py:525`, `app/config/crons.py:679`, `app/ponto/management/commands/processar_cartorio.py:39`, `app/ponto/management/commands/processar_cartorio.py:68`, `app/config/crons.py:756`, `app/ponto/management/commands/marcar_foto_ausente_retro.py:63`, `app/ponto/management/commands/marcar_foto_ausente_retro.py:95`, `app/ponto/management/commands/reconciliar_vinculo.py:29`.
+- No diff fornecido, os efeitos demonstráveis são de **horário, amostra, ordem e prazo de execução**, incluindo a troca do dump que alimenta o ensaio. Alteração efetiva em valores de folha, vereditos de célula, batidas ou volume de disputas em produção [nao verificado]. `app/config/crons.py:380`, `app/config/orcamento_cron.py:32`, `bin/crons_duracao.py:93`, `bin/sombra.sh:327`.
+
+## 12/12 09:48 · sessao f05e7fa7183c · PETREA-CODEX-1212-0945 · verificador · origem=Code
+
+RESUMO: achado | proximo: reescrever a cláusula já, preservar a descrição das travas atuais e certificar o diff | onde: CLAUDE.md:284
+
+## 1. Texto mínimo da mudança
+
+| Trecho vigente | Redação mínima proposta |
+|---|---|
+| `CLAUDE.md:284–294` põe a construção da pétrea no opus, proíbe o Codex de mudar a lista e aplica o corte antigo por **volta lançada**. | “A reescrita entra já, sem esperar o comboio. Para obra de pétrea **aberta depois** do PETREA-CODEX-JA-1212-0950, o Codex constrói os itens do `JUIZ-FECHADA` abrangidos pelo 0945 e seus selos, `CLAUDE.md` e `.claude/`. O opus só confere essas obras. Todo diff que toca a pétrea é MÃO ÚNICA e exige opus final completo e `APROVA-DIFF` antes do merge. Ficam fora do Codex `bin/deploy.sh`, `bin/raspar_publico.py` e `.git*`. Alteração da própria `JUIZ-FECHADA` ou de `PROIBIDOS` exige o mesmo rito. A mudança das travas só vale após o pouso do wrapper e do disjuntor. DIETA-CODEX e HOOK-STOP-9G terminam com opus construtor.” Preservar a regra de homologação fora da pétrea e o ponteiro para o juiz único. `CLAUDE.md:285–294`, `petrea_codex_1212_0945.txt:1`, `petrea_codex_ja_1212_0950.txt:1`. |
+| O índice diz “quem o Codex nao constroi”. `CLAUDE.md:115`. | Trocar por “quem constrói a pétrea e quando”, com o ponteiro para a cláusula e para o wrapper. `CLAUDE.md:115`, `CLAUDE.md:284`. |
+| **RAIAS 3** descreve quando o Agent construtor opus abre. **CODEX 2** também atribui ao opus a lista fechada e parte do kernel. `CLAUDE.md:233–240`, `CLAUDE.md:269–275`. | Em RAIAS 3, rotular a condição como **admissão do disjuntor atual**, preservando seu literal. Em CODEX 2, remeter a atribuição da pétrea à cláusula e conservar a descrição literal da guarda, a regra de `bin/` comum e migrations e a exceção Sonnet. `CLAUDE.md:269–278`, `bin/tests/test_agente_no_modelo.sh:367–385`. |
+| A skill **codex-e-agentes** diz que a lista fechada “fica SO com o opus” e enumera os caminhos. A skill **cura-e-selos** diz que a lista fechada e o kernel “seguem com o opus”. `.claude/skills/codex-e-agentes/SKILL.md:23–28`, `.claude/skills/cura-e-selos/SKILL.md:49–51`. | Na primeira, trocar a atribuição por “construção da pétrea conforme a CLAUSULA PETREA” e preservar o bloco **O VIVO** e a exceção de `crons.py`. Na segunda, trocar só a frase final por “diff na pétrea segue a CLAUSULA PETREA, com opus final completo”. O 0950 antecipa expressamente a reescrita do `CLAUDE.md`. `.claude/skills/codex-e-agentes/SKILL.md:28–40`, `.claude/skills/cura-e-selos/SKILL.md:44–51`, `petrea_codex_ja_1212_0950.txt:1`. |
+
+## 2. O que as travas da cópia fazem
+
+- **Wrapper.** A abertura e a revalidação recusam com **rc 2** se a cópia já vier alterada. A escrita do construtor é cercada em `app/` e `bin/`. No inventário final, tocar um dos 12 itens atuais, selo que nomeie um deles na cópia **ou na base**, `CLAUDE.md`, `.claude/` ou `.git*` dá **rc 3**. `app/config/crons.py` e qualquer segmento `models/` também são recusados. `bin/` comum, migrations, testes fora da lista, motor e `models.py` passam por essa guarda quando as demais condições passam. `bin/codex_pergunta.sh:273–302`, `bin/codex_pergunta.sh:347–366`, `bin/codex_pergunta.sh:736–741`, `bin/codex_pergunta.sh:1038–1045`, `bin/codex_pergunta.sh:1067–1078`, `bin/codex_pergunta.sh:1122–1145`.
+- **Disjuntor.** O Agent construtor opus precisa de modelo da sessão, cópia `wt-*` e pelo menos um caminho em `ARQUIVOS:` que case com `p_models`, `p_crons`, `p_claude`, `p_git` ou `JUIZ-FECHADA`. Isso admite, nessa guarda, `.claude/`, os itens fechados e selos reconhecidos na raiz que o hook lê. `CLAUDE.md` sozinho, `bin/` comum, migration e selo novo ainda ausente dessa raiz ficam recusados. O verificador segue pela regra do seu papel. `bin/disjuntor.py:3893–3900`, `bin/disjuntor.py:3974–4013`, `bin/disjuntor.py:4049–4100`, `bin/tests/test_wrapper2_lista_fechada.sh:80–99`.
+- **Afirmação compatível com o vivo.** “O 0950 já muda a atribuição das obras novas. A admissão e o inventário continuam regidos pelo wrapper e pelo disjuntor atuais até o pouso das mudanças executáveis.” A data de abertura consta do aval. As guardas citadas decidem por papel, cópia e caminhos. A ativação em produção é `[nao verificado]`. `petrea_codex_ja_1212_0950.txt:1`, `petrea_codex_1212_0945.txt:1`, `bin/codex_pergunta.sh:353–366`, `bin/disjuntor.py:4078–4100`.
+
+## 3. Selos e referências
+
+| Selo ou referência | Exigência para a mudança |
+|---|---|
+| `test_claude_md_regras_preservadas.sh` + `claude_md_linhas.ref` | Guarda o **multiconjunto de SHA-256** das linhas não vazias de `CLAUDE.md` e das skills. A linha `CLAUDE.md:285`, por exemplo, está congelada em `bin/tests/claude_md_linhas.ref:758`. Regravar a referência **no mesmo commit** da mudança autorizada. A conferência em memória encontrou as 847 entradas atuais no composto. `bin/tests/test_claude_md_regras_preservadas.sh:116–147`, `bin/tests/claude_md_linhas.ref:847`. |
+| `claude_md_regras.ref` e `pista_blocos.ref` | Preservar os nomes congelados no composto ou em `PISTA.md`, inclusive os três IDs antigos da pétrea, e manter o ponteiro para a lápide. O selo informa os nomes novos para inclusão no commit. `pista_blocos.ref` cobra nomes, âncoras e hashes dos blocos de `PISTA.md`. A reescrita cabe preservando esses blocos e remissões. `bin/tests/claude_md_regras.ref:31–33`, `bin/tests/claude_md_regras.ref:84`, `bin/tests/test_claude_md_regras_preservadas.sh:54–89`, `bin/tests/test_claude_md_regras_preservadas.sh:149–150`, `app/docs/LAPIDES.md:922`. |
+| `test_agente_no_modelo.sh` | Lê RAIAS 3 e CODEX 2 no `CLAUDE.md` + skills e exige os literais da admissão atual, a âncora `_INVENTARIO_PY` por nome e quatro tags. A redação de transição pode preservar esses literais como descrição do vivo. Quando a admissão mudar, atualizar a prova em conjunto. `bin/tests/test_agente_no_modelo.sh:330–349`, `bin/tests/test_agente_no_modelo.sh:367–385`, `bin/tests/test_agente_no_modelo.sh:510–519`. |
+| `test_wrapper2_lista_fechada.sh` e `test_codex_pergunta.sh` | O primeiro executa `JUIZ-FECHADA`, crava os 12, testa os selos derivados, `agente_nega` e a porta de merge. O segundo fornece os casos do inventário real. O ajuste pedido pelo 0945 tem de acompanhar a mudança executável e provar os itens liberados e as exclusões. Enquanto valem as travas atuais, as recusas continuam sendo o resultado esperado. `petrea_codex_1212_0945.txt:1`, `bin/tests/test_wrapper2_lista_fechada.sh:18–44`, `bin/tests/test_wrapper2_lista_fechada.sh:65–122`, `bin/tests/test_codex_pergunta.sh:984`. |
+| `test_lei_akita.sh` | Conta **13 linhas numeradas dentro da seção 0**. Preservar essa seção e a linha do selo de conduta. Um limite executável para a contagem total do `CLAUDE.md` é `[nao verificado]`. `bin/tests/test_lei_akita.sh:30–47`. |
+
+## 4. Obras anteriores ao aval
+
+O literal do 0950 nomeia **DIETA-CODEX e HOOK-STOP-9G** para terminar com opus construtor. Para as demais, o corte literal é **“obra de petrea ABERTA DEPOIS deste aval”**. A árvore registra estas aberturas ou despachos anteriores. A situação de cada uma às 09:50 de 12/12 é `[nao verificado]`. `petrea_codex_ja_1212_0950.txt:1`.
+
+- **CUSTO-DE-COORDENACAO-TURNOS-1012-0235.** Item 4 do wrapper, “construtor opus JA”, primeiro a mensagem de `#G:censo`. Item 2 do disjuntor, opus depois do pouso da AVAL-CONFERIDO. Itens 1 e 3 foram registrados como Codex. `app/docs/BACKLOG.md:2894`, `app/docs/PROMPTS.md:3640`, `app/docs/PROMPTS.md:3648`.
+- **CODEX-VOLTA-CHEIO-1012-0350.** Aberta para o giro de 4 para 5. O despacho do diff de `codex_vagas.conf` e `codex_admissao.py` diz opus construtor, opus final e `APROVA-DIFF`. O relato registra a volta sem pouso. `app/docs/BACKLOG.md:2896`, `app/docs/RELATO.md:1537–1539`, `app/docs/RELATO.md:1476`.
+- **PAREI-ESTACIONA-SO-A-OBRA.** O literal manda `CLAUDE.md` e hook no mesmo commit, “opus, petrea”. O relato registra construtor aberto e handback sem commit. `app/docs/PROMPTS.md:3540`, `app/docs/BACKLOG.md:1360`, `app/docs/RELATO.md:192–197`.
+- **AVAL-CONFERIDO-NO-CENSO-0712-1345.** Aberta com opus construtor. O último corte localizado manda **CONGELADA**, “nada vai ao ar” e “sem nova volta [...] hoje”. `app/docs/BACKLOG.md:2891`, `app/docs/PROMPTS.md:3656`, `app/docs/RELATO.md:20`.
+- **CONSTRUTOR-FORA-DA-VPS** e **ORDEM-PONTEIRO / JUIZ-FECHADA-DUAS-RAIZES** também têm despacho anterior. O primeiro diz “CONSTRUIR so pos-pouso da CUSTO-TURNOS, opus”. Para a fatia do segundo, o literal diz “opus constroi” e “PROIBIDO mudar quem constroi”. `app/docs/PROMPTS.md:3644`, `app/docs/BACKLOG.md:2895`, `app/docs/BACKLOG.md:2855`, `app/docs/PROMPTS.md:3494`.
+
+## 5. Porta de pouso [nao verificado]
+
+- **Rito do aval.** Suite inteira verde da árvore que pousa, depois **opus final completo e independente**, com **`APROVA-DIFF` antes do merge**. O “entra já” retira a espera pelo comboio. Os selos de host integram a régua. `petrea_codex_1212_0945.txt:1`, `petrea_codex_ja_1212_0950.txt:1`, `CLAUDE.md:158–165`, `.claude/skills/cura-e-selos/SKILL.md:38–48`, `.claude/skills/raias-e-pouso/SKILL.md:41–49`, `bin/regua.sh:134–141`.
+- **Porta mecânica.** `commit_msg.sh` chama o disjuntor no commit com `MERGE_HEAD`. O recibo é cobrado quando o diff toca **`bin/` ou `migrations/`**. Só `CLAUDE.md` e `.claude/` deixam o gatilho inativo. A inclusão de `bin/tests/claude_md_linhas.ref` já o ativa. Cada `OBRA:` precisa do próprio `logs/<OBRA>/final/laudo_*.md` com `APROVA-DIFF <OBRA> guardado=<sha256>` do diff inteiro que pousa, exceto `app/docs/`. `bin/commit_msg.sh:29–41`, `bin/disjuntor.py:2375–2386`, `bin/disjuntor.py:2447–2483`, `bin/disjuntor.py:2514–2561`.
+- **MÃO ÚNICA e autoria do recibo.** A reescrita é MÃO ÚNICA pelo 0945. Na leitura local, o classificador atual devolveu mão dupla para a edição de `CLAUDE.md`, das duas skills, do `.ref` e do selo. A cobrança do recibo vem **antes** dessa classificação. Na cópia, a escrita do laudo é do verificador final da própria obra. O registro de 10/12 diz que essa porta de escrita ficou congelada e que a transcrição pela sessão teve exceções nominais. A disponibilidade do escritor em produção, a suite e o laudo desta reescrita ficam `[nao verificado]`. `petrea_codex_1212_0945.txt:1`, `bin/mao_unica.py:199–237`, `bin/disjuntor.py:2375–2390`, `bin/disjuntor.py:2626–2671`, `app/docs/PROMPTS.md:3651`, `app/docs/PROMPTS.md:3655–3656`.
+
+## 12/12 09:48 · sessao 6a045bbeac77 · PETREA-CODEX-1212-0945 · verificador · origem=Code
+
+[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
+
+## 12/12 09:48 · sessao 7e3897ef907d · - · - · origem=Ronald (tmux)
+
+A árvore ainda cita CRON-15 nos comentários que registram o aval `CRON-15-FIM-0512-1102`. A busca na cópia não localizou referência executável à marca, a `marca_cron15`, ao prazo de 12/12 nem ao nome antigo do selo. O consumidor do parâmetro antigo é um teste de rejeição do parser. A bateria de host descobre o nome novo pelo glob. `app/config/crons.py:434`, `app/config/crons.py:440`, `app/config/crons.py:638`, `app/core/tests/test_crons_marca_cobre_install.py:35`, `bin/suite_impacto_host.sh:7`, `bin/suite_impacto_host.sh:13`. Chamadores fora da cópia [não verificado].
+
+Os horários velhos aparecem em comentários operacionais da régua e do pre-push (auditor 07:18), nas duas cascas da API (foto 07:26), no placar de vigência (texto datado que chama de crontab “VIVO” o 07:17) e na esteira antiga de abono (sombra 04:15, execução confere stamp do dia). Há históricos ou fixtures para disputas às 08:00, cartório 06:27/29/31 e sombra às 04:11. `bin/regua.sh:28`, `bin/pre-push.sh:48`, `app/api/views.py:452`, `app/api/views_core.py:436`, `app/core/espelho_verdade.py:49`, `app/core/espelho_verdade.py:215`, `fatias_agendadas/abono-no-ar/esteira.sh:6`, `fatias_agendadas/abono-no-ar/esteira.sh:31`, `app/chamados/services/cobranca.py:3`, `app/core/tests/test_cartorio_0627.py:5`, `bin/tests/test_medicao_de_cron_nao_expira.sh:91`, `bin/tests/test_medicao_de_cron_nao_expira.sh:121`. Cinco testes Python de docs e o selo de docs de host passaram. Os selos cobrem a lista de obrigatórios e as cinco âncoras que declaram. `app/core/tests/test_crons_na_documentacao.py:77`, `bin/tests/test_crons_na_documentacao.sh:18`.
+
+O selo renomeado permite chamadas extras que passem o crontab do host, pois exige uma ocorrência de argv correto no check e no seco. No install real só confere escrita. O script atual centraliza o render. `bin/tests/test_crons_sh_nao_passa_o_crontab_do_host.sh:17`, `bin/tests/test_crons_sh_nao_passa_o_crontab_do_host.sh:38`, `bin/tests/test_crons_sh_nao_passa_o_crontab_do_host.sh:44`, `bin/tests/test_crons_sh_nao_passa_o_crontab_do_host.sh:52`, `bin/crons.sh:18`.
+
+O selo do furo está vermelho pela borda de 2 s. Cobra 1550 s, mas usa o render real e o JSON dá 48 s à empresa 4. Reproduzi em memória o prazo 06:52:48, a 1548 s do primeiro disparo. `bin/tests/test_furo_encadeado_ao_cartorio.sh:50`, `bin/tests/test_furo_encadeado_ao_cartorio.sh:136`, `app/config/crons_duracao.json:67`, `app/config/orcamento_cron.py:45`, `bin/encadeado.sh:94`.
+
+O medidor verifica o horário por nome e agrega por `(nome, empresa)`. Reproduzi em memória a aceitação de amostra da empresa 4 no minuto da 2, da 2 no minuto da 4 e do vigia de domingo no sábado. `bin/crons_duracao.py:49`, `bin/crons_duracao.py:61`, `bin/crons_duracao.py:93`, `app/config/crons.py:2474`, `app/config/crons.py:2489`.
+
+Na instalação o `exit 0` é incondicional após a tentativa de gravar o crontab. O `check` confirma a convergência. `bin/crons.sh:21`, `bin/crons.sh:30`.
+
+## 12/12 09:47 · sessao 7811ddbf729d · - · - · origem=Ronald (tmux)
+
+- O selo do furo fica vermelho. O render gera 06:52:48, 1548 s após 06:27, com 48 s para a empresa 4. O teste exige 06:52:50 e 1550 s. Confirmei o prazo executando a função da árvore em memória. A régua executa o selo pelo glob e interrompe a suíte se ele falhar. `app/config/crons_duracao.json:67`, `app/config/orcamento_cron.py:40`, `bin/tests/test_furo_encadeado_ao_cartorio.sh:134`, `bin/regua.sh:138`.
+- O medidor perde a empresa ao ler o crontab e só a recupera para gravar a duração. Com o render da cópia e amostra sintética da empresa 4 às 06:27, o medidor trocou a chave dessa empresa de 48 para 450 s, embora o horário da 4 seja 06:47. Também aceitou o vigia de domingo amostrado no sábado. `bin/crons_duracao.py:47`, `bin/crons_duracao.py:93`, `app/config/crons.py:647`, `app/config/crons.py:679`, `app/config/crons.py:2474`.
+- O medidor mistura as versões da sombra na mesma chave. Em memória, uma corrida sintética de 3459 s da linha antiga às 04:11 sobrescreveu `sombra.sh` de 9429 para 5188 s. As três formas de `supra_juiz` também compartilham a chave nome/empresa. `bin/crons_duracao.py:47`, `bin/crons_duracao.py:95`, `bin/crons_duracao.py:113`, `app/config/crons.py:380`, `app/config/crons.py:653`, `app/config/crons.py:660`, `app/config/crons.py:664`, `app/config/crons_duracao.json:92`.
+- `cron_run.sh` escreve `logs/fim/<nome>.<empresa|->.<dia>` para rc 0/2 e `app/logs/placar.jsonl` para toda conclusão. `encadeado.sh` testa existência do próprio carimbo para idempotência e do carimbo do gatilho para liberar cada elo. Apurar espera `processar_cartorio.{2,3,4}`, e os gatilhos internos usam `-`. `vigiar_fio_morto` escreve o contador em `app/logs/fio_morto.json`, lido separadamente pelo placar e por `fio_estado.py`. `bin/cron_run.sh:11`, `bin/cron_run.sh:22`, `bin/encadeado.sh:85`, `app/config/crons.py:1657`, `app/config/crons.py:2007`, `app/chamados/management/commands/vigiar_fio_morto.py:117`, `app/chamados/management/commands/vigiar_fio_morto.py:277`, `app/core/management/commands/pipeline_placar.py:94`, `bin/fio_estado.py:102`.
+- O medidor lê o placar e o JSON anterior e grava o novo JSON. A configuração carrega a medida em `DUR_MAX_S`, usada nos horários derivados, prazos e verificações de sobreposição. `bin/crons_duracao.py:81`, `bin/crons_duracao.py:97`, `bin/crons_duracao.py:117`, `app/config/crons.py:152`, `app/config/crons.py:285`, `app/config/orcamento_cron.py:17`, `app/config/orcamento_cron.py:45`, `app/config/orcamento_cron.py:77`.
+- O cron das 04:05 chama `check --medir`, o placar chama `check`, e `install` usa o mesmo render. O `--corrente` do crontab é compatível com o render e o shell atuais. A chamada avulsa antiga com duração numérica seria aceita como epoch passado e alarmaria imediatamente se faltassem carimbos. Nenhum chamador direto desse formato localizado na cópia, host [nao verificado]. `app/config/crons.py:346`, `bin/placar_code.sh:37`, `bin/crons.sh:14`, `app/config/crons.py:2053`, `app/core/management/commands/crons.py:45`, `bin/encadeado.sh:45`, `bin/encadeado.sh:71`, `bin/encadeado.sh:94`.
+- `trava.sh` segue sendo usado pelo integrador e pelos moldes, com `--conferir` na porta de dinheiro. `sombra_db.sh` segue sendo chamado por `sombra.sh` e pela sonda de leitura. `simular_folha.sh par` usa a mesma trava ao chamar as duas fotos e a comparação. `bin/integrador.sh:20`, `bin/molde_autocura/cadeia.sh:10`, `bin/molde_fatia/cadeia.sh:11`, `bin/trava.sh:40`, `bin/sombra.sh:113`, `bin/sonda_leitura.sh:103`, `bin/simular_folha.sh:91`.
+- A recuperação orientada pelo deploy e pelo diagnóstico de carimbo órfão ainda usa `--refazer` sem `--dump-agora`. Antes de existir backup do dia, a recuperação pega o dump anterior, soma divergência e deixa `--conferir` fechado. `bin/deploy.sh:144`, `bin/sombra.sh:327`, `bin/sombra.sh:425`, `bin/sombra.sh:527`, `bin/sombra.sh:563`.
+- `bin/crons.sh install` sai com 0 se o `crontab -` falhar. O `check` subsequente compara a instalação com o render. O placar também descarta o retorno do `check` e pode mostrar zero divergências quando o render falha sem produzir diff. `bin/crons.sh:18`, `bin/crons.sh:21`, `bin/crons.sh:30`, `bin/placar_code.sh:35`.
+- Os seis casos em memória do medidor e o selo de referências da documentação passaram. A reprodução da duração e do prazo usou a cópia sem gravar arquivos. O estado do host, o conteúdo dos logs e a atribuição aos 831 commits são [nao verificado]. `bin/tests/test_medicao_de_cron_nao_expira.sh:5`, `bin/tests/test_crons_na_documentacao.sh:18`.
+
+## 12/12 09:47 · sessao 734b08c0c2b9 · SELO-SO-QUANDO-MUDA-1212-0840 · construtor · origem=Code
+
+RESUMO: vermelho | proximo: outro construtor ajustar o selo reservado de rc | onde: bin/tests/test_volta_intermediaria_rc.sh:41
+
+A cura passou **77 de 77 testes locais**. Os mesmos testes contra a base `6d4b3f39324760a49e807bc0cf0fb11d814a53e9` registraram **24 falhas de asserção**, e os **22 mutantes** falharam nos testes que os exercitam. O selo reservado saiu com **rc 1** pela base inválida da fixture e pelo literal antigo do veredito. A certificação cabe ao Code e ao opus. `bin/tests/test_suite_impacto.sh:4`, `bin/tests/test_suite_impacto.py:728`, `bin/tests/test_volta_intermediaria_rc.sh:20`, `bin/tests/test_volta_intermediaria_rc.sh:41`, `app/docs/LEIS.md:147`
+
+### Mudanças
+
+- A porta repassa a base de `--volta`. O seletor usa essa base para decidir a bateria, e o SHA do mapa continua determinando o recorte Django. Em `suite.sh`, a alteração é só no comentário. `bin/vizinhos_da_volta.py:33`, `bin/suite_impacto.py:199`, `bin/suite_impacto.py:220`, `bin/suite.sh:271`
+- O seletor exige identidade limpa antes de ler o mapa ou decidir o escopo. Usa o HEAD medido no diff e reconfere a mesma identidade antes de emitir recorte ou `INTEIRA`. O escopo lê origem e destino de renomes e cópias, consulta os ignorados e registra a decisão em uma linha `HOST` no stderr. `bin/suite_impacto.py:187`, `bin/suite_impacto.py:199`, `bin/suite_impacto.py:289`, `bin/suite_impacto.py:312`
+- O wrapper perdeu a chamada avulsa. Falha no `git diff` do Ruff dá `VOLTA_VERMELHA`, inclusive quando a suite devolve 0. Um diff válido sem `.py` continua com a lista vazia. `bin/volta_intermediaria.sh:2`, `bin/volta_intermediaria.sh:24`, `bin/volta_intermediaria.sh:40`, `bin/volta_intermediaria.sh:62`
+
+### Antes, depois e mutantes
+
+| Caso | Antes → depois | Mutante derrubado |
+|---|---|---|
+| Só `app/`, com mapa | Bateria e recorte → só recorte | Rodar a bateria sempre. `bin/tests/test_suite_impacto.py:747` |
+| Só `app/`, sem mapa | Bateria e `INTEIRA` → só `INTEIRA` | Rodar a bateria sempre. O caso de template também acusa a chamada indevida. `bin/tests/test_suite_impacto.py:754`, `bin/tests/test_suite_impacto.py:908` |
+| `bin/`, `.claude/`, `CLAUDE.md`, `app/docs/` | A bateria já precedia o recorte, mas faltava o motivo → a bateria precede o recorte e nomeia o caminho | Retirar cada caminho separadamente ou usar a base do mapa para host. `bin/tests/test_suite_impacto.py:728` |
+| Renome e cópia nos dois sentidos entre `bin/` e `app/` | Bateria incondicional → bateria pelo lado em `bin/` | Considerar só o destino ou só a origem. `bin/tests/test_suite_impacto.py:762` |
+| Ignorado novo em `.claude/` | Bateria incondicional → bateria com o ignorado no motivo | Excluir os ignorados da decisão. `bin/tests/test_suite_impacto.py:773` |
+| Prefixos parecidos e nome com ` <- ` e quebra de linha | Bateria incondicional e sem linha `HOST` → dispensa para prefixo parecido e motivo em uma linha para o nome especial | Aceitar prefixos sem fronteira ou imprimir o nome cru. `bin/tests/test_suite_impacto.py:780`, `bin/tests/test_suite_impacto.py:788` |
+| Base inválida, falha no diff de host ou em `ls-files` | Rc 0 com recorte → rc 1 com diagnóstico e stdout vazio | Converter cada uma das três falhas em dispensa. `bin/tests/test_suite_impacto.py:794`, `bin/tests/test_suite_impacto.py:801` |
+| Candidata suja, com ou sem mapa | Rc 0 com `INTEIRA` → rc 1 antes da decisão | Aceitar `git status` não vazio. `bin/tests/test_suite_impacto.py:812` |
+| HEAD muda após a decisão | Rc 0, tanto na dispensa quanto após bateria verde sem mapa → rc 1 nos dois casos | Reconferir só quando roda a bateria ou só quando dispensa. `bin/tests/test_suite_impacto.py:825`, `bin/tests/test_suite_impacto.py:833` |
+| Selo vermelho com `bin/` tocado | Rc 1 sem recorte → mesmo bloqueio, com `bin/x` no motivo | Prosseguir após o selo vermelho. `bin/tests/test_suite_impacto.py:739`, `bin/tests/test_suite_impacto.py:934` |
+| Selo avulso e diff do Ruff | Avulso rodava e diff falho aparecia como vazio e verde → avulso removido e diff falho vermelho. `grep` sem achado segue verde | Restaurar o bloco avulso, zerar o rc do diff falho ou tratar ausência de `.py` como erro. `bin/tests/test_suite_impacto.py:844`, `bin/tests/test_suite_impacto.py:850`, `bin/tests/test_suite_impacto.py:858` |
+| Pre-opus e pouso só com `app/` | Bateria e inteira nas duas rotas, antes e depois. A chamada avulsa saiu | Retirar a bateria da rota final. `bin/tests/test_suite_impacto.py:704`, `bin/tests/test_suite_impacto.py:713` |
+
+### Saídas do wrapper com Git real
+
+A raiz de `mktemp` usou a referência válida `base-da-obra`. Ruff, o executor Django e os selos eram dublês. As linhas abaixo registram a ordem observada e o rc. `bin/volta_intermediaria.sh:24`, `bin/volta_intermediaria.sh:42`, `bin/volta_intermediaria.sh:58`
+
+```text
+Só app, com mapa
+antes   rc=0  RUFF-DUBLE → HOST-AVULSO → HOST-BATERIA → DJANGO demo.tests.test_dependente
+depois  rc=0  RUFF-DUBLE → DJANGO demo.tests.test_dependente
+              HOST dispensa: base=d8ab655d7d6cfd629507b193e95acf91cccd7f45 HEAD=74fb2fcdca51e98dc2ad7885fc5aebb61efb582c
+
+Só app, sem mapa
+antes   rc=0  RUFF-DUBLE → HOST-AVULSO → HOST-BATERIA → DJANGO INTEIRA
+depois  rc=0  RUFF-DUBLE → DJANGO INTEIRA
+
+bin/ tocado
+antes   rc=0  RUFF-DUBLE → HOST-AVULSO → HOST-BATERIA → DJANGO INTEIRA
+depois  rc=0  RUFF-DUBLE → HOST-BATERIA → DJANGO INTEIRA
+              HOST executa: 'bin/exemplo'
+
+Falha injetada somente no git diff do Ruff
+antes   rc=0  === RUFF <nenhum .py tocado> | VOLTA_VERDE
+depois  rc=1  FALHA RUFF: git diff da base 'base-da-obra' para HEAD falhou | VOLTA_VERMELHA
+```
+
+O Git real também devolveu `R100` nos dois sentidos, e o wrapper registrou `HOST executa` com o lado em `bin/`. O ignorado real em `.claude/` também acionou a bateria. `bin/suite_impacto.py:204`, `bin/suite_impacto.py:208`, `bin/suite_impacto.py:212`
+
+### Ajuste reservado para o outro construtor
+
+No `bin/tests/test_volta_intermediaria_rc.sh`, as substituições propostas são estas. As duas causas do vermelho foram reproduzidas com o selo reservado sem edição. `bin/tests/test_volta_intermediaria_rc.sh:4`, `bin/tests/test_volta_intermediaria_rc.sh:20`, `bin/tests/test_volta_intermediaria_rc.sh:41`
+
+```diff
+@@ linhas 4–5
+-# Roda o bin/volta_intermediaria.sh REAL numa raiz falsa: recursos, disjuntor e suite de mentira; a copia nao tem .py
+-# tocado (sem git), entao o ruff nao roda. MORDE: o mutante que trata 3 como vermelho devolve 1 no caso 3.
++# Roda o bin/volta_intermediaria.sh REAL numa raiz falsa, com recursos e suite de mentira.
++# A candidata tem Git e base valida, sem .py tocado. MORDE: tratar 3 como vermelho devolve 1 no caso 3.
+@@ linha 13
+-  mkdir -p "$1/bin/tests" "$1/wt/app"
++  mkdir -p "$1/bin" "$1/wt/app"
+@@ linha 16
+-  printf '#!/usr/bin/env bash\necho OK\nexit 0\n' > "$1/bin/tests/test_disjuntor.sh"
++  local arvore sha
++  git -C "$1/wt" init -q || return 1
++  arvore=$(git -C "$1/wt" write-tree) || return 1
++  sha=$(git -C "$1/wt" -c user.email=t@t -c user.name=t commit-tree "$arvore" -m base) || return 1 [nao verificado]
++  git -C "$1/wt" update-ref HEAD "$sha" || return 1
+@@ linha 20
+-  SELO_SUITE_RC="$2" bash "$1/bin/volta_intermediaria.sh" "$1/wt" BASE "$1/out" >/dev/null 2>&1; echo $?
++  SELO_SUITE_RC="$2" bash "$1/bin/volta_intermediaria.sh" "$1/wt" HEAD "$1/out" >/dev/null 2>&1; echo $?
+@@ linha 41
+-A='  if [ $ruff_rc -ne 0 ] || [ $disj_rc -ne 0 ] || { [ $testes_rc -ne 0 ] && [ $testes_rc -ne 75 ] && [ $testes_rc -ne 3 ]; }; then'
++A='  if [ $ruff_rc -ne 0 ] || { [ $testes_rc -ne 0 ] && [ $testes_rc -ne 75 ] && [ $testes_rc -ne 3 ]; }; then'
+```
+
+**Divergência do brief.** A bateria da inteira já estava nas portas do wrapper e de `suite.sh --volta --motivo`. A chamada direta com apenas `suite.sh --motivo` já seguia sem chamada interna à bateria. Preservei essas rotas. `bin/volta_intermediaria.sh:47`, `bin/suite.sh:255`, `bin/suite.sh:821`
+
+**Inventário e limites da prova.** `git status --porcelain` listou somente os cinco arquivos de mudança descritos acima. `git diff --check` passou e os dois selos reservados ficaram sem diff. A guarda principal de motivo passou isoladamente. A execução integral dos selos de motivo e de rota, a bateria completa, a suite Django, a volta real da PAR e seu tempo antes × depois ficam [nao verificado]. `bin/tests/test_suite_motivo.sh:174`, `bin/tests/test_suite_rota_pista.sh:247`, `bin/suite_impacto_host.sh:7`
+
+LEI-AKITA: origem=base de `--volta` e identidade Git (`bin/vizinhos_da_volta.py:33`, `bin/suite_impacto.py:199`), testemunha=linha `HOST` no porquê (`bin/suite_impacto.py:300`), RED=`bin/tests/test_suite_impacto.py:728`, quem-mais-le=`bin/suite.sh:273` e `bin/volta_intermediaria.sh:56`, juizes novos=0, padrao=n/a (instrumento).
 
 ## 12/12 09:40 · sessao ed5895976104 · LIMPEZA-3-DISCO-1212-0935 · censo · origem=Code
 
@@ -624,239 +829,4 @@ RESUMO: DIVERGE itens_divergentes=1
 
 Não consegui confirmar o hash do HEAD: o diretório acessível não contém metadados Git, então a associação do código lido ao hash informado é **[nao verificado]**.
 
-## 12/12 09:03 · sessao d1839865f7ac · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: DIVERGE itens_divergentes=1
-
-| item | vivo (arquivo:linha) | confere? |
-|---|---|---|
-| (a) Quatro linhas do motor | **:2255** calcula `delta_entrada_min`; a assinatura apontada pelo c3 está em **:2265**. **:2296** retorna `periodo` quando não há escala; a leitura com `e.date()` está em **:2306**. **:3601** está vazia; a chamada Comercial está em **:3600**. **:3859** declara `MotorTurnoPartidoNoturno`; a chamada 12x36 está em **:3856**. [motor_calculo_v2.py:2255](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/app/ponto/motor_calculo_v2.py:2255), [motor_calculo_v2.py:2265](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/app/ponto/motor_calculo_v2.py:2265), [motor_calculo_v2.py:2296](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/app/ponto/motor_calculo_v2.py:2296), [motor_calculo_v2.py:2306](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/app/ponto/motor_calculo_v2.py:2306), [motor_calculo_v2.py:3600](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/app/ponto/motor_calculo_v2.py:3600), [motor_calculo_v2.py:3856](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/app/ponto/motor_calculo_v2.py:3856), [motor_calculo_v2.py:3859](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/app/ponto/motor_calculo_v2.py:3859). | **Não.** As quatro referências literais diferem dos sítios descritos pelo c3. |
-| (b) Juiz e argumento | `_dia_do_turno` produz o mapa de entradas para `data_turno` do juiz; o cálculo mensal passa `data_jornada` como `dia_jornada` a `calcular_periodo`. As chamadas Comercial e 12x36 precisariam repassar esse argumento a `_julgar_pontualidade`, cuja assinatura também precisaria recebê-lo. Uma forma proposta é `def _julgar_pontualidade(self, periodo, entrada, saida, e, *, dia_jornada=None)` e, nas chamadas, `dia_jornada=dia_jornada`. [motor_calculo_v2.py:987](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/app/ponto/motor_calculo_v2.py:987), [motor_calculo_v2.py:2742](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/app/ponto/motor_calculo_v2.py:2742), [motor_calculo_v2.py:3500](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/app/ponto/motor_calculo_v2.py:3500), [motor_calculo_v2.py:3845](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/app/ponto/motor_calculo_v2.py:3845). | Sim, quanto ao mecanismo; as linhas literais divergem conforme (a). |
-| (c) Aval contra o pedido c3 | Ambos enumeram **:2255, :2296, :3601 e :3859**, sem linha adicional ou omitida; ambos descrevem repassar o dia à assinatura e à leitura da célula. `x_vivo.txt` / PROMPTS:3689; `x_parei.txt`:3. | Sim, **na comparação literal dos números**. Isso não resolve a divergência desses números contra a cópia em (a). |
-| (d) Seis comportamentos | `x_nucleo.md`, seção 5 “FORA”: marco anterior ao pouso; negativa sem aval vinculado; cabeçalho citado; exigência de empatados e ilegíveis; restrição de posição da dispensa; citação do rito que grava `rc=1`. Numeração de linhas do anexo [nao verificado]. | Sim: os seis estão nomeados no dado fornecido; o aval os remete à próxima versão, com decisões individuais e pré-morte. `x_vivo.txt` / PROMPTS:3689. | [nao verificado]
-| (e) PAR e INTERVALO vivos | PAR-PELO-TURNO aparece nos avais do comboio; INTERVALO-PRE-ASSINALADO-CONTRATO aparece no BACKLOG. `x_vivo.txt` / PROMPTS:3672, 3682; `x_vivo.txt` / BACKLOG:2867. | Sim. |
-
-**O que difere literalmente:** o aval autoriza as linhas **:2255 :2296 :3601 :3859**, mas, na cópia examinada, os quatro sítios descritos pelo c3 estão em **:2265 :2306 :3600 :3856**, respectivamente. `x_vivo.txt` / PROMPTS:3689; [motor_calculo_v2.py:2265](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/app/ponto/motor_calculo_v2.py:2265), [motor_calculo_v2.py:2306](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/app/ponto/motor_calculo_v2.py:2306), [motor_calculo_v2.py:3600](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/app/ponto/motor_calculo_v2.py:3600), [motor_calculo_v2.py:3856](/home/ronald/codex_ws/cbb30a9572f3be3f24ed0fc197dd06bd002fe689/app/ponto/motor_calculo_v2.py:3856).
-
-A identidade Git do HEAD da cópia é **[nao verificado]**: a cópia disponibilizada não contém metadados Git consultáveis. A conferência acima usa seus arquivos e o dado raspado; não houve execução da obra.
-
-## 12/12 09:02 · sessao cb765c4fca7f · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: DIVERGE itens_divergentes=1
-
-| item | vivo (arquivo:linha) | confere? |
-|---|---|---|
-| (a) Motor `:2255` | Hoje registra `delta_entrada_min` arredondado ou `None`. A assinatura de `_julgar_pontualidade` está em `app/ponto/motor_calculo_v2.py:2265`. A linha avalizada está em `app/ponto/motor_calculo_v2.py:2255`. | **DIVERGE** |
-| (a) Motor `:2296` | Hoje executa `return periodo` quando falta escala. A consulta dos marcos com `_md(e.date())` está em `app/ponto/motor_calculo_v2.py:2306`. A linha avalizada está em `app/ponto/motor_calculo_v2.py:2296`. | **DIVERGE** |
-| (a) Motor `:3601` | Hoje é uma linha em branco. A chamada do Comercial a `_julgar_pontualidade` está em `app/ponto/motor_calculo_v2.py:3600`. A linha avalizada está em `app/ponto/motor_calculo_v2.py:3601`. | **DIVERGE** |
-| (a) Motor `:3859` | Hoje declara `class MotorTurnoPartidoNoturno(MotorTurnoPartido)`. A chamada do 12x36 com escala a `_julgar_pontualidade` está em `app/ponto/motor_calculo_v2.py:3856`. A linha avalizada está em `app/ponto/motor_calculo_v2.py:3859`. | **DIVERGE** |
-| (b) Juiz e assinatura | `MotorBase._dia_do_turno` mapeia a entrada para o `data_turno` do juiz. `MotorBase._dia_do_turno_do_par` lê esse mapa pela entrada crua. O mensal já passa `dia_jornada=data_jornada`. A assinatura proposta para receber esse valor é `_julgar_pontualidade(self, periodo, entrada, saida, e, *, dia_jornada)`, com repasse pelas duas chamadas nas posições reais. No avulso, o Comercial já resolve `dia_par` pelo helper, que também está disponível ao 12x36 com escala. `app/ponto/motor_calculo_v2.py:987`, `app/ponto/motor_calculo_v2.py:1039`, `app/ponto/motor_calculo_v2.py:2265`, `app/ponto/motor_calculo_v2.py:2743`, `app/ponto/motor_calculo_v2.py:3559`, `app/ponto/motor_calculo_v2.py:3600`, `app/ponto/motor_calculo_v2.py:3845`, `app/ponto/motor_calculo_v2.py:3856`. | **CONFERE** |
-| (c) Escopo literal do pedido | O c3 pede exatamente `:2255 :2296 :3601 :3859`. O aval lista as mesmas quatro linhas, manda construir na cópia e condiciona o pouso ao comboio e ao rebase sobre o `main` pós-comboio. O desencontro com o código está no item (a). `x_c3.md:3`, `x_c3.md:5`, `x_aval.txt:1`, `x_vivo.txt` (PROMPTS vivo `:3689`). | **CONFERE** | [nao verificado]
-| (d) Seis comportamentos do núcleo | A seção **FORA** de `x_nucleo.md` nomeia os seis: marco anterior ao pouso do núcleo, negativa sem aval vinculado à obra, cabeçalho citado que vira aval exigível, exigência de empatados e ilegíveis além do aval mais recente, rejeição da dispensa antes do cabeçalho e citação de `aval nao confere` que grava `rc=1`. O topo do RELATO reproduz os seis. O aval remete à lista completa, destaca dois e congela o núcleo até depois da homologação da comp 11. `x_parei.txt:4`, `x_aval.txt:1`. | **CONFERE** | [nao verificado]
-| (e) Obras vivas do comboio | `PAR-PELO-TURNO` aparece com ordem de relançamento do c25. `INTERVALO-PRE-ASSINALADO-CONTRATO` aparece com ordem de retomada e registro próprio no BACKLOG vivo. O aval das 19:23 põe o pouso da TOLERANCIA depois das duas. `x_vivo.txt` (PROMPTS vivo `:3651`, `:3677`, `:3689` e BACKLOG vivo `:2867`). | **CONFERE** | [nao verificado]
-
-As quatro divergências de linha pertencem ao item (a). A referência adicional do c3 a `:2361` também difere na cópia: ali está o `import` de `cumpriu_a_volta_do_intervalo`. A chamada a `aplicar_tolerancia` está em `:2470`. O mensal entrega `dia_jornada` em `:2743`, enquanto `:2740` é comentário. `x_c3.md:3`, `x_c3.md:5`, `app/ponto/motor_calculo_v2.py:2361`, `app/ponto/motor_calculo_v2.py:2470`, `app/ponto/motor_calculo_v2.py:2740`, `app/ponto/motor_calculo_v2.py:2743`.
-
-A correspondência entre a cópia lida e o SHA `cbb30a9572f3be3f24ed0fc197dd06bd002fe689` fica **[nao verificado]**.
-
-## 12/12 09:01 · sessao d657ab721d48 · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: DIVERGE itens_divergentes=4
-
-| item | vivo (arquivo:linha) | confere? |
-|---|---|---|
-| (a) `:2255` — assinatura | A linha grava `delta_entrada_min` no registro de divergência entre cadastro e realidade. A assinatura de `_julgar_pontualidade` está em `app/ponto/motor_calculo_v2.py:2265`. `app/ponto/motor_calculo_v2.py:2255`, `x_c3.md:5` | **Diverge.** `:2255` → `:2265`. |
-| (a) `:2296` — leitura dos marcos | A linha faz `return periodo` quando falta escala. A leitura dos marcos com `_md(e.date())` está em `app/ponto/motor_calculo_v2.py:2306`. `app/ponto/motor_calculo_v2.py:2295`, `app/ponto/motor_calculo_v2.py:2296`, `x_c3.md:3` | **Diverge.** `:2296` → `:2306`. |
-| (a) `:3601` — chamada do Comercial | A linha está em branco. `MotorComercial.calcular_periodo` chama `_julgar_pontualidade(periodo, entrada, saida, e)` em `app/ponto/motor_calculo_v2.py:3600`. `app/ponto/motor_calculo_v2.py:3500`, `app/ponto/motor_calculo_v2.py:3601`, `x_c3.md:5` | **Diverge.** `:3601` → `:3600`. |
-| (a) `:3859` — chamada do 12x36 | A linha declara `class MotorTurnoPartidoNoturno(MotorTurnoPartido):`. A chamada de `Motor12x36ComEscala.calcular_periodo` está em `app/ponto/motor_calculo_v2.py:3856`. `app/ponto/motor_calculo_v2.py:3845`, `app/ponto/motor_calculo_v2.py:3859`, `x_c3.md:5` | **Diverge.** `:3859` → `:3856`. |
-| (b) Juiz e assinatura | O juiz de turno é `turnos_de_batidas` (`app/ponto/turnos.py:1526`). `MotorBase._dia_do_turno` lê seu `data_turno` (`app/ponto/motor_calculo_v2.py:987`). `MotorBase.calcular_mes` resolve o dia final do período, incluindo herança e virada, e já chama `calcular_periodo` com `dia_jornada=data_jornada` (`app/docs/JUIZES.md:30`, `app/ponto/motor_calculo_v2.py:2743`). | **Confere.** Ambos os `calcular_periodo` já recebem `*, dia_jornada=None`. O repasse pedido pelo c3 é `_julgar_pontualidade(self, periodo, entrada, saida, e, *, dia_jornada=None)`, com `dia_jornada=dia_jornada` nas duas chamadas reais, para que a leitura dos marcos use esse dia. `app/ponto/motor_calculo_v2.py:2265`, `app/ponto/motor_calculo_v2.py:2306`, `app/ponto/motor_calculo_v2.py:3500`, `app/ponto/motor_calculo_v2.py:3600`, `app/ponto/motor_calculo_v2.py:3845`, `app/ponto/motor_calculo_v2.py:3856`, `x_c3.md:5` |
-| (c) Escopo do aval | O aval repete os quatro números pedidos pelo c3, sem sobra nem falta no texto. Manda construir na cópia e pousar só depois de PAR+INTERVALO, com rebase sobre o `main` pós-comboio. `x_aval.txt:1`, `x_c3.md:3`, `x_c3.md:5`, `x_vivo.txt` (PROMPTS vivo `:3689`) | **Confere no texto.** Na cópia, sobram `:2255`, `:2296`, `:3601`, `:3859` e faltam `:2265`, `:2306`, `:3600`, `:3856`. São as quatro divergências de (a). |
-| (d) Núcleo | Os seis comportamentos estão nomeados: marco anterior ao pouso do núcleo (`x_nucleo.md:43`), negativa sem aval vinculado à obra (`x_nucleo.md:44`), cabeçalho citado vira aval exigível (`x_nucleo.md:45`), exigência além do aval mais recente (`x_nucleo.md:46`), dispensa anterior ao cabeçalho recusada (`x_nucleo.md:47`) e citação do rito grava `rc=1` (`x_nucleo.md:48`). | **Confere.** O aval congela o núcleo até depois da homologação da comp 11 e remete os seis à próxima versão, para decisão um a um. `x_aval.txt:1`, `x_parei.txt:4` | [nao verificado]
-| (e) Comboio | `PAR-PELO-TURNO` tem retomada registrada no PROMPTS vivo `:3677`. `INTERVALO-PRE-ASSINALADO-CONTRATO` tem retomada no PROMPTS vivo `:3651` e entrada no BACKLOG vivo `:2867`. A ordem de pouso da TOLERANCIA após os dois consta no PROMPTS vivo `:3676`. `x_vivo.txt` | **Confere.** | [nao verificado]
-
-Duas referências auxiliares do laudo também estão deslocadas na cópia. Em `:2361` há um import, e a chamada de `aplicar_tolerancia` está em `:2470`. Em `:2740` há um comentário, e o repasse mensal está em `:2743`. `x_c3.md:3`, `x_c3.md:5`, `app/ponto/motor_calculo_v2.py:2361`, `app/ponto/motor_calculo_v2.py:2470`, `app/ponto/motor_calculo_v2.py:2740`, `app/ponto/motor_calculo_v2.py:2743`
-
-A cópia inspecionada veio sem metadados Git. A correspondência com o HEAD `cbb30a9572f3be3f24ed0fc197dd06bd002fe689` fica [nao verificado].
-
-## 12/12 08:59 · sessao 638a6ef1b8dc · LIMPEZA-2-ALARME-1212-0850 · censo · origem=Code
-
-RESUMO: bloqueia 3 | proximo: fechar o diff do crontab, impedir a volta da chave de duração e transferir a cobertura do alarme de fábrica | onde: bin/crons.sh:40, bin/crons_duracao.py:93, bin/tests/test_alarme_conta_fato.sh:23
-
-### Antes do corte
-
-1. **O `install` integral levaria mudanças fora do aval.** Ele substitui o crontab inteiro pelo render. O anexo tem as duas linhas de ACORDA fora do render, e a cópia declara mais três linhas de `supra_juiz --alarme` que as do anexo. Além disso, o render puro da cópia levantou `CronNaoCabe` para `sombra.sh` antes e depois da retirada simulada. A exceção do instalador pode preservar a linha da sombra dentro do prazo, mas continua renderizando o restante. O diff de aceite do host deve ter uma única remoção, a linha `*/20` do alarme. `crontab.txt:6`, `crontab.txt:63–68`, `crontab.txt:104–105`, `app/config/crons.py:599–604`, `app/config/crons.py:266–277`, `app/config/crons_duracao.json:78`, `app/core/management/commands/crons.py:93–119`, `app/core/tests/marca_cron15.py:30`, `bin/crons.sh:35–40`
-2. **Apagar a chave do JSON uma vez pode deixá-la voltar.** `corrida_no_horario()` aceita nomes ausentes de `CRONS`. Uma amostra antiga ainda na janela de sete dias recria a chave, e a junção com o JSON anterior a conserva. Reproduzi em memória: com o RAW retirado e o JSON anterior sem a chave, uma amostra sintética a recriou com `30`. Edição mínima proposta: excluir só essa chave de `out` depois da junção e antes de montar `doc`. No selo de medição, semear a chave tanto no JSON anterior quanto no placar e exigir ausência na saída, mantendo os controles de medida antiga e nova. Presença de amostras reais na janela: [nao verificado]. `app/config/crons.py:2364–2387`, `bin/crons_duracao.py:54–99`, `bin/tests/test_medicao_de_cron_nao_expira.sh:26–64`
-3. **Os dois selos retirados também cobrem o alarme de fábrica.** `test_alarme_conta_fato.sh` executa `alarme_sem_fatia.sh --estado` e cobre reimpressão sem carimbo, `cadeia.done` com `rc=0` e cadeia caída com `rc=1`. Transfira as guardas e os três casos para o selo existente `test_fabricante_seco.sh`, antes do veredito final, para retirar os dois arquivos da bateria e conservar essa cobertura. O outro selo também barra a reativação do alarme de fábrica. Transfira a varredura de chamadas executáveis em `bin/` para o mesmo selo, confira a ausência no render e preserve a conferência da ausência no crontab no aceite do host, onde `crontab -l` é a fonte. `bin/tests/test_alarme_conta_fato.sh:23–65`, `bin/alarme_sem_fatia.sh:40–79`, `bin/tests/test_fabricante_seco.sh:91–96`, `bin/tests/test_alarme_vigia_a_sessao.sh:30–60`, `bin/suite_impacto_host.sh:47`
-
-### Citações do aval e edição exata
-
-| Sítio | Classificação e edição |
-|---|---|
-| Cron e duração | **Executa e enumera.** Retirar o RAW inteiro, incluindo o argumento de log, e só a chave de 30 s em `dur_s`. O redirecionamento do cron vivo sai com a linha inteira. `app/config/crons.py:311–312`, `app/config/crons_duracao.json:4`, `crontab.txt:6` |
-| `test_alarme_vigia_a_sessao.sh` | **Exige o arquivo** em `:11`, **importa** em `:16`, **verifica o crontab** em `:31–38` e **lê o fonte** em `:63–64`. Os cinco casos de `decidir`, a exigência de presença do cron e os dois greps do fonte saem com o selo. A guarda do alarme de fábrica tem o destino acima. `bin/tests/test_alarme_vigia_a_sessao.sh:11–38`, `bin/tests/test_alarme_vigia_a_sessao.sh:48–69` |
-| `test_alarme_conta_fato.sh` | **Executa outro script.** Apagar o arquivo depois de transferir as guardas e a fixture de `--estado`. A mensagem de `:67` é a saída do selo. `bin/tests/test_alarme_conta_fato.sh:23–67` |
-| `placar_code.sh` | **Executa e publica.** Apagar `:362–369` inteiro, incluindo a captura por `tail -1`, o fallback `minutos_sessao_ociosa=?` e o comentário antigo. `noites_sem_fatia` vem de outra execução. `bin/placar_code.sh:362–371`, `bin/placar_code.sh:539–541` |
-| `hook_stop_fila1.py` | **Prosa.** Em `:912`, deixar Stop e handoff. Em `:954`, tirar `alarme` do parêntese de leitores. Em `:967–970`, deixar `rc_sem_colher.ociosas` como leitor de `censos_provados` por obra. Em `:1749`, terminar a frase em `rc_sem_colher.ociosas` (`OBRA OCIOSA`). `bin/hook_stop_fila1.py:910–922`, `bin/hook_stop_fila1.py:949–972`, `bin/hook_stop_fila1.py:1745–1752` |
-| `test_hook_esperando_com_prova.sh` | **Enumera, importa e testa.** Tirar o arquivo da cópia de `:199`, ajustar a prosa de `:197–198` e apagar `_alarme`, suas 11 chamadas e a menção aos 11 no `OK`. Ficam os testes diretos do Stop com produtor vivo, ausente, forma inválida e produtor morto, mais os três do handoff real. Para preservar a matriz de posição e formatação, usar os leitores diretos no selo abaixo. `bin/tests/test_hook_esperando_com_prova.sh:196–267` |
-| `test_parei_estaciona_so_a_obra.sh` | **Importa, enumera e testa.** Apagar o caso `(11)` e `AL`: A travada com B livre, todas travadas e `!` abaixo da colheita já passam pelo Stop em `(3)`, `(5)`, `(9)` e `(13)`. Em `:206`, deixar `('disjuntor', 'rc_sem_colher')`. Em `:230`, deixar só o leitor `rc_sem_colher` no comentário. Em `(15)`, conservar as fixtures e trocar `AL._tem_parei()` por testes separados: `HH.censos_provados(HH._topo(io.StringIO(rt)))` deve dar `['PARK-B']` na faixa e `[]` na citação, no negrito e abaixo da janela. Para CLEAR e COTA, conferir `_estacionadas` e `_relato_parou` sobre os mesmos textos: só A está estacionada e o turno segue. Ficam os casos de `rc_sem_colher`, a igualdade do bloco com `TopoB3.inteiro`, a fronteira do segundo `# RELATO` e a escrita do disco. `bin/tests/test_parei_estaciona_so_a_obra.sh:70–147`, `bin/tests/test_parei_estaciona_so_a_obra.sh:157–267`, `bin/tests/test_parei_estaciona_so_a_obra.sh:268–302` |
-| `test_b3_solta_sozinho.sh` | **Exige, importa e tem mutante.** Tirar o arquivo de `:23` e ajustar a prosa de `:16–19` e `:65–66`. Em `c_rearma_responde`, conservar `_bl OBRA-Y`, a leitura `H._linha_do_topo()` e o `True` esperado, agora de `H._relato_parou()` no mesmo `HOOK_STOP_RAIZ`. Isso preserva a prova de que o rearme marcou só X e que o Stop ainda lê a trava viva de Y. Retirar `c_alarme_respondida`, seu nome de `CASOS` e o mutante `alarme-le-respondida`. A baixa `RESPONDIDA` já passa pelo Stop nos casos `(7)` e `(7b)` e por `rc_sem_colher` com mutante próprio. `bin/tests/test_b3_solta_sozinho.sh:514–584`, `bin/tests/test_b3_solta_sozinho.sh:1355`, `bin/tests/test_b3_solta_sozinho.sh:2064–2076`, `bin/tests/test_parei_estaciona_so_a_obra.sh:112–127`, `bin/tests/test_rc_sem_colher.sh:701`, `bin/tests/test_rc_sem_colher.sh:1322` |
-| `test_disco_estado.sh` | **Importa, copia e tem mutante.** Em `H`, retirar o carregamento de `AL` e usar o `hook` já importado. Para os dois pares de BACKLOG e RELATO, chamar `hook._estacionadas(bt, relato=rt)` e `hook._relato_parou(bt, est)`: quatro travas de obras devolvem o turno, `DISCO-VIGIA` sozinho deixa `OBRA-ANDA` despachável. Conservar o handoff real e a asserção da linha de disco inteira, fora do corte de quatro. Retirar o arquivo do `cp` de `morde()` e apagar só `alarme_disco` com seu comentário. Ficam `topo_fim` e `hand_disco`, que mordem os leitores e escritores que permanecem. `bin/tests/test_disco_estado.sh:485–591`, `bin/tests/test_disco_estado.sh:640–684`, `bin/handoff_sessao.sh:96–135` |
-
-### Fora da lista do aval
-
-- **`crons.py:2302` é cadastro vivo.** Tirar `'alarme_sessao_ociosa.py'` da tupla de papel `alerta`. Em `:304–310` e `:2333–2335`, reduzir a prosa ao histórico de `fabrica_estado.py`, cuja entrada continua em `:313–314` e `:2336`. `app/config/crons.py:304–314`, `app/config/crons.py:2301–2302`, `app/config/crons.py:2333–2336`, `app/config/crons.py:2395–2400`
-- **`esteira_vigia.py:512` e `:835` são prosa.** A primeira passagem descreve a pausa com dono e a segunda, a preservação do topo pelo escritor. A referência às “40 primeiras linhas” também está desatualizada: `_tem_parei` já delega o recorte ao Stop. Por estar em outro vigia, a errata do arquivo fica para fora deste corte. No teste de seção pinada, reduzir `:58–59` a “o topo escrito à mão fica byte-idêntico”, preservando as asserções de posição e conteúdo. `app/core/esteira_vigia.py:509–529`, `app/core/esteira_vigia.py:819–847`, `app/core/tests/test_no_relato_tem_secao_pinada.py:51–61`, `bin/alarme_sessao_ociosa.py:133–147`
-- **O279 é proposta em prosa.** O BACKLOG sugere usar `_tem_parei` no `keepalive`; o script da cópia lê `PAREI` no painel. Para a referência de O279, o destino do leitor é o juiz do Stop. As demais citações são registros históricos, inclusive a autorização temporária do vermelho do selo. Registrar o encerramento no RELATO e em uma linha de LAPIDES conforme o aval, preservando o texto literal das ordens anteriores. A linha exata do `PAREI: !` da obra encerrada e o conteúdo de `c22a2e0ce` estão [nao verificado]. `app/docs/BACKLOG.md:1496`, `app/docs/BACKLOG.md:1560`, `app/docs/BACKLOG.md:1749`, `bin/keepalive.sh:5–8`, `app/docs/TICKETS.md:596`, `app/docs/TICKETS.md:611`, `app/docs/FABRICANTE.md:92`, `app/docs/PROMPTS.md:1232`, `app/docs/PROMPTS.md:3613`, `app/docs/RELATO.md:345`, `app/docs/RELATO-ARQUIVO.md:10013`, `limpeza_2_alarme_1212_0850.txt:1`
-- **As duas `.claude/worktrees/agent-*` constam do anexo de citações.** As referências ali classificam-se pela mesma operação indicada no texto: RAW executável, JSON e papel enumerados, `placar_code.sh` executável, selo que exige e importa, comentários de vigia em prosa. Estado atual e uso dessas árvores: [nao verificado]. `.claude/worktrees/agent-a857c1bc9c86415ff/app/config/crons.py:204`, `.claude/worktrees/agent-a857c1bc9c86415ff/app/config/crons.py:1417`, `.claude/worktrees/agent-a857c1bc9c86415ff/app/config/crons_duracao.json:4`, `.claude/worktrees/agent-a857c1bc9c86415ff/app/core/esteira_vigia.py:495`, `.claude/worktrees/agent-a0b86d19b9bcbbb4d/bin/placar_code.sh:296`, `.claude/worktrees/agent-a0b86d19b9bcbbb4d/bin/tests/test_alarme_vigia_a_sessao.sh:16`
-
-### Saída, estado e função compartilhada
-
-- **`minutos_sessao_ociosa`** é stdout do script; o placar captura e reimprime. O cron arquiva stdout e stderr no log próprio. O único leitor específico do contador localizado foi `placar_code.sh`. Para o log, a retenção genérica pode examinar um `.log` elegível para procurar a assinatura de suite, sem interpretar o contador. Leitura específica ou existência do arquivo no host: [nao verificado]. `bin/alarme_sessao_ociosa.py:150–171`, `bin/placar_code.sh:368–369`, `crontab.txt:6`, `bin/retencao_disco.py:376–412`
-- **Estado.** O script lê transcript, painel, BACKLOG e RELATO e emite stdout e push. O envelope do cron é quem grava `app/logs/placar.jsonl`, carimbo de fim, marca transitória de execução e, condicionalmente, flag e Pauta de quebra. O medidor e os dois placares de cron leem o JSONL. Depois da retirada, uma corrida histórica do mesmo dia pode aparecer como `ORFAO`; uma última corrida com erro pode pesar no contador por até 26 h. O deploy lê marcas em curso, e o encadeador lê carimbos de gatilhos declarados, sem elo do alarme identificado. A via FCM pode limpar um token declarado inválido pelo provedor. Ocorrência desses efeitos no host ou no banco: [nao verificado]. `bin/alarme_sessao_ociosa.py:49–94`, `bin/alarme_sessao_ociosa.py:133–171`, `bin/cron_run.sh:5–35`, `bin/crons_duracao.py:61–75`, `app/core/management/commands/pipeline_placar.py:61–81`, `app/core/management/commands/pipeline_placar.py:110–157`, `app/core/services/crons_quebrados.py:17–47`, `app/core/services/crons_quebrados.py:57–82`, `bin/deploy.sh:108`, `bin/encadeado.sh:74–94`, `app/chamados/fcm_utils.py:30–42`, `app/chamados/fcm_utils.py:89–106`
-- **`_tem_parei`** tem importadores de teste na cópia. `decidir` também é importada pelo selo próprio. A busca não encontrou importador de produção. Se aparecer um leitor externo que precise da mesma composição, a casa é `bin/hook_stop_fila1.py`, junto de `_relato_parou` e `censos_provados`, recebendo os mesmos textos e usando `bloco_do_topo` pelo juiz existente. Hoje o handoff e `rc_sem_colher` já consultam o hook diretamente. Dependência fora da cópia: [nao verificado]. `bin/alarme_sessao_ociosa.py:120–147`, `bin/tests/test_alarme_vigia_a_sessao.sh:16–18`, `bin/tests/test_hook_esperando_com_prova.sh:227`, `bin/tests/test_parei_estaciona_so_a_obra.sh:177`, `bin/tests/test_b3_solta_sozinho.sh:526`, `bin/tests/test_disco_estado.sh:553`, `bin/hook_stop_fila1.py:965`, `bin/hook_stop_fila1.py:1788`, `bin/handoff_sessao.sh:126–147`, `bin/rc_sem_colher.py:799–817`
-
-### Selos, contagens e lista fechada
-
-- **Contagens medidas na cópia e ao retirar em memória:** `CRONS` **89 → 88**, RAW **13 → 12**, `todas_as_entradas()` **105 → 104**, `PAPEL_DO_CRON` **103 → 102**, nomes com papel `alerta` **14 → 13**, chaves de `dur_s` **102 → 101**. O bloco da manhã dá **82 → 82**. No anexo são **104 → 103** linhas ativas se sair só a linha autorizada. O placar de pipeline perde uma linha esperada e 72 disparos programados por dia para ela. `app/config/crons.py:281`, `app/config/crons.py:311`, `app/config/crons.py:1853–1864`, `app/config/crons.py:1974–1988`, `app/config/crons.py:2301–2302`, `app/config/crons_duracao.json:4`, `crontab.txt:6`, `crontab.txt:105`, `app/core/management/commands/pipeline_placar.py:30–50`
-- **Selos de host:** o glob da régua e da volta leva **136 → 134** scripts na proposta acima. O selo da lista fechada mede **60 de 149 → 60 de 147** entradas de `bin/tests`. Em `test_disco_estado`, **63 → 62** mutantes e oito seções. Em `test_b3_solta_sozinho`, **102 → 101** chamadas de mutante declaradas. A varredura AST do topo passa a ler um `bin/*.py` a menos. Os três `.ref` conferem nomes e linhas de lei ou blocos de pista, sem ajuste pelo corte. `bin/regua.sh:134–145`, `bin/suite_impacto_host.sh:5–23`, `bin/suite_impacto.py:256–278`, `bin/tests/test_wrapper2_lista_fechada.sh:39–44`, `bin/tests/test_disco_estado.sh:36`, `bin/tests/test_disco_estado.sh:663–732`, `bin/tests/test_b3_solta_sozinho.sh:2076`, `bin/tests/test_parei_estaciona_so_a_obra.sh:431–452`, `bin/tests/test_claude_md_regras_preservadas.sh:44–47`, `bin/tests/test_claude_md_regras_preservadas.sh:118–138`
-- **Contratos em `app/`:** `test_contract_crons.py` percorre a lista, exige mais de 40 linhas renderizadas e duração para cada RAW. `test_contract_tabuleiro.py` exige papel para cada entrada. `test_contract_crons_duracao_horario.py` cobra horário livre e nome desconhecido e usa cartório e núcleo nos casos de horário fixo. Os selos da medição das 04:05, da marca de instalação, do cron longo e de crons quebrados cobrem os demais contratos. O `test_selo_testes_no_git.py` confere a publicação de `crons_declarados_nao_instalados`. Esses contratos continuam aplicáveis sem trocar seus valores esperados por causa do alarme. `app/chamados/tests/test_contract_crons.py:49–64`, `app/chamados/tests/test_contract_crons.py:369–384`, `app/core/tests/test_contract_tabuleiro.py:15–19`, `app/core/tests/test_contract_crons_duracao_horario.py:16–57`, `app/core/tests/test_cron_mede_as_0405.py:14–24`, `app/core/tests/test_crons_marca_cobre_install.py:14`, `app/chamados/tests/test_cron_longo_sai_da_medida.py:253–275`, `app/core/tests/test_crons_quebrados.py:33–52`, `app/core/tests/test_selo_testes_no_git.py:81–88`
-- **Diagrama e mapa:** os três blocos de cron do gerador deram saída idêntica na simulação em memória. O pipeline diário filtra RAW, o tabuleiro exibe contagens de vigias, prazos e juízes, e o bloco de vigias filtra pelo papel `vigia`. O MAPA aponta para as fontes. O selo compara os dois artefatos com o gerador. Nenhum delta foi identificado nesses artefatos por este corte. `app/core/management/commands/gerar_diagrama.py:161–184`, `app/core/management/commands/gerar_diagrama.py:229–268`, `app/core/management/commands/gerar_diagrama.py:393–410`, `app/core/management/commands/gerar_diagrama.py:861–906`, `app/core/tests/test_selo_diagrama_do_codigo.py:29–59`
-- **JUIZ-FECHADA:** os 12 são `bin/codex_pergunta.sh`, `bin/disjuntor.py`, `bin/hook_stop_fila1.py`, `bin/deploy.sh`, `bin/pista_certifica.sh`, `bin/mao_unica.py`, `bin/raspar_publico.py`, `bin/commit_msg.sh`, `bin/hooks.sh`, `bin/pre-push.sh`, `bin/codex_admissao.py` e `bin/codex_vagas.conf`. O juiz também fecha qualquer arquivo de `bin/tests/` que nomeie um dos 12 pelo arquivo ou módulo Python, no texto da cópia **ou da base**, inclusive em comentário. Executei o predicado em memória sobre os alvos: fechados `hook_stop_fila1.py` e os quatro selos mistos; fora desse predicado o script do alarme, `placar_code.sh` e os dois selos a apagar. `app/config/crons.py` tem tag própria, assim como `.claude/` e `CLAUDE.md`, que entram na pétrea. O diff com os arquivos fechados vai para Opus na construção e no final. `bin/codex_pergunta.sh:283–302`, `bin/codex_pergunta.sh:347–357`, `bin/tests/test_hook_esperando_com_prova.sh:25`, `bin/tests/test_parei_estaciona_so_a_obra.sh:6`, `bin/tests/test_b3_solta_sozinho.sh:13`, `bin/tests/test_disco_estado.sh:30`, `CLAUDE.md:270–275`, `CLAUDE.md:284–293`
-
-A conferência foi somente leitura. A cópia não tinha metadados Git disponíveis para confirmar o hash. Bateria de host, voltas do comboio e crontab posterior ao corte estão [nao verificado].
-
-### CENSO fechado
-
-leitores:
-
-- crontab.txt:6 — executa o alarme via envelope.
-- bin/placar_code.sh:368 — executa e lê o contador.
-- bin/tests/test_alarme_vigia_a_sessao.sh:11 — exige, importa, lê fonte e confere agenda.
-- bin/tests/test_hook_esperando_com_prova.sh:199 — copia e importa no selo.
-- bin/tests/test_parei_estaciona_so_a_obra.sh:177 — importa e inclui na enumeração.
-- bin/tests/test_b3_solta_sozinho.sh:23 — exige, importa e muta no selo.
-- bin/tests/test_disco_estado.sh:553 — importa, copia e muta no selo.
-- bin/tests/test_alarme_conta_fato.sh:23 — leitor do alarme de fábrica.
-- app/config/crons.py:146 — lê o JSON de duração.
-- bin/crons_duracao.py:61 — lê corridas e a duração anterior.
-- app/core/management/commands/pipeline_placar.py:61 — lê as corridas.
-- app/core/services/crons_quebrados.py:24 — lê a última corrida de cada chave.
-- bin/deploy.sh:108 — lê marcas em curso.
-- bin/retencao_disco.py:391 — varre logs elegíveis genericamente.
-- [nao verificado] — leitores específicos externos à cópia, do log ou da função.
-
-escritores:
-
-- bin/alarme_sessao_ociosa.py:157 — imprime e encaminha o push.
-- bin/placar_code.sh:369 — republica a linha.
-- app/config/crons.py:311 — declara o cron e o destino do log.
-- crontab.txt:6 — redireciona a saída ao log.
-- bin/cron_run.sh:9 — grava marca em curso, linha no placar, carimbo de fim e flag condicional.
-- bin/crons_duracao.py:93 — consolida e grava o JSON de duração.
-- app/core/services/crons_quebrados.py:57 — registra a Pauta condicional.
-- app/chamados/fcm_utils.py:89 — trata falha do push e pode acionar limpeza de token inválido.
-- bin/crons.sh:40 — instala o crontab completo pela porta existente.
-
-**ARQUIVOS A APAGAR**
-
-- `bin/alarme_sessao_ociosa.py` — `bin/alarme_sessao_ociosa.py:150`, `limpeza_2_alarme_1212_0850.txt:1`
-- `bin/tests/test_alarme_vigia_a_sessao.sh` — `bin/tests/test_alarme_vigia_a_sessao.sh:11`, `limpeza_2_alarme_1212_0850.txt:1`
-- `bin/tests/test_alarme_conta_fato.sh` — após a transferência dos casos. `bin/tests/test_alarme_conta_fato.sh:23`, `limpeza_2_alarme_1212_0850.txt:1`
-
-**ARQUIVOS A ALTERAR**
-
-- `app/config/crons.py:311` e `app/config/crons_duracao.json:4` — cron, papel e chave de duração. `app/config/crons.py:2302`
-- `bin/hook_stop_fila1.py:912` e `bin/placar_code.sh:362` — prosa do hook e saída do placar.
-- `bin/tests/test_hook_esperando_com_prova.sh:197`, `bin/tests/test_parei_estaciona_so_a_obra.sh:175`, `bin/tests/test_b3_solta_sozinho.sh:521` e `bin/tests/test_disco_estado.sh:541` — retirar a dependência e conservar os leitores restantes.
-- `bin/crons_duracao.py:93` e `bin/tests/test_medicao_de_cron_nao_expira.sh:26` — impedir e testar a recriação da chave.
-- `bin/tests/test_fabricante_seco.sh:91` — receber a cobertura do alarme de fábrica.
-- `app/core/test
-
-[truncado em 20000 de 20379 caracteres]
-
-## 12/12 08:59 · sessao c3f301a05423 · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: devolver item (4) ao chat por conflito com testes avulsos | onde: app/ponto/tests/test_12x36_atraso_pela_autoridade.py:47–58
-
-**DIVERGE — item (4) do 2120.** Existe mecanismo para declarar pontualidade não julgada. O conflito está nos testes que exigem desconto sem fornecer dia do juiz. `x_aval.txt:2` · `app/ponto/motor_calculo_v2.py:1244–1257` · `app/ponto/tests/test_12x36_atraso_pela_autoridade.py:47–58,69–71`
-
-## 1. Repasse de `_d_a` — CONFERE
-
-- `:2801–2806` — `_d_a` é a chave do agrupamento dos abertos. O laço pula `None` e seleciona os turnos do juiz com `t.data_turno == _d_a`. `app/ponto/motor_calculo_v2.py:2795–2806`
-- `:2836` — hoje chama `self.calcular_periodo(_e_a, _s_a, _itv_a)`. Pode receber `dia_jornada=_d_a` diretamente. Todas as implementações aceitam esse argumento. `app/ponto/motor_calculo_v2.py:2833–2836,3018,3042,3186,3501,3834–3849`
-
-## 2. Mecanismo existente de “não sei” — CONFERE com ressalva
-
-| Mecanismo | Evidência |
-|---|---|
-| `PeriodoCalculo.alertas` | O motor já mantém as duas rubricas zeradas e registra expressamente “pontualidade nao julgada” para turno aberto ou par nulo. `app/ponto/motor_calculo_v2.py:212–213,248,1244–1257` |
-| `inconsistente` no espelho | O leitor considera os alertas dos períodos, ressalvada a isenção, e contabiliza os dias inconsistentes. `app/ponto/services/espelho.py:660–680,788–789` |
-| `Rubricas.nao_decide` | O calculador já declara a ausência de `dia=`, registra a causa e retira as duas rubricas. `app/ponto/calculador/regras.py:672–677,963–983` |
-| `Censo.sem_dia` | A releitura contabiliza períodos sem dia e pula o julgamento. Preserva, porém, os valores anteriores do v2. `app/ponto/calculador/periodo.py:582–586,607–610` |
-
-**Há precedente reutilizável no motor:** `PeriodoCalculo.alertas`, com abstinência expressa e sem desconto. O próprio `aplicar_tolerancia` retorna somente a dupla numérica, portanto o registro precisa alcançar o período pelo chamador. `app/ponto/motor_calculo_v2.py:1244–1257,2190–2191,2243–2253,2466–2477`
-
-A célula também possui `trabalha=None` e veredito `indefinida`, mas representam indeterminação do previsto e têm escritores próprios. Usá-los para ausência do dia do turno extrapolaria o significado atual. `app/escala/models.py:1649–1654,1696–1700,1759–1765` · `app/ponto/status_dia.py:129–146`
-
-Pendência específica de tolerância persistida na célula ou retenção automática da folha por esse motivo [nao verificado].
-
-## 3. Todos os chamadores de `aplicar_tolerancia`
-
-| Chamador | Cobertura pelo 2120 |
-|---|---|
-| `_julgar_pontualidade` — Comercial e 12x36 com escala | **Coberto pela regra, exige alteração.** Os dois chamadores descartam `dia_jornada`. O método consulta a tolerância antes e a entrega pronta, sem dia. `app/ponto/motor_calculo_v2.py:2255,2361–2362,2466–2467,3501,3601,3848–3859` |
-| Zona 5 — Partido e Partido Noturno | **Cobertura condicionada à origem.** Passa `dia_jornada=dia`, mas o mapa publicado admite preenchimento civil e herança. Precisa distinguir ausência do juiz antes de consultar a régua. `app/ponto/motor_calculo_v2.py:2661,2686–2690,2742,3009,3238–3249,3364–3374,3862–3869` |
-| `_ContextoPontualidade.aplicar_tolerancia`, em `pontualidade_do_dia` | **Coberto com dia válido.** Recebe `dia_jornada=dia` e tolerância. Os caminhos são `do_dia` e `pontualidade_no_dia`. A procedência depende do mapa recebido. `app/ponto/calculador/regras.py:114,276–279,965–983` · `app/ponto/calculador/periodo.py:464–466,607–613,808–813` |
-| Dois testes diretos L-084 | **Cobertos.** Ambos alimentam `_dia_turno_juiz_calc`. `app/ponto/tests/test_l084_acusa_com_dia.py:22–39` |
-| Espião do teste 12x36 | **DIVERGE.** Repassa a chamada real sem dia julgado e exige 40 minutos de atraso. `app/ponto/tests/test_12x36_atraso_pela_autoridade.py:41–58` |
-
-### Segunda via civil
-
-`_dia_do_turno_do_par` devolve `(dia_do_juiz ou data_civil, dia_do_juiz)`. A segunda posição já distingue ausência. `_julgar_pontualidade` consome a primeira posição em `:2361` e consulta a régua em `:2362`. `app/ponto/motor_calculo_v2.py:1033–1040,2360–2365`
-
-Além disso, `:2462–2464` pode decidir diretamente por `pontualidade_das_pontas`, sem sequer chamar `aplicar_tolerancia`. A abstinência precisa anteceder ambos os caminhos e a leitura civil dos marcos. `app/ponto/motor_calculo_v2.py:2296,2335–2337,2440–2458,2461–2467` · `app/ponto/tolerancia.py:48–55`
-
-### TypeError da CCT
-
-**Coberto pelo aval mediante abstinência antes da consulta.** Apagar somente o fallback de `:2250` produz dois comportamentos incompatíveis com o 2120.
-
-- Regime CCT recebe `None` em `regua_para` e levanta `TypeError`. `app/ponto/tolerancia.py:24–30` · `app/core/regua_cct.py:318–321,401–405`
-- Demais regimes recebem `REGUA_LEGAL` e ainda podem descontar. A tolerância previamente fornecida também contorna a consulta. `app/core/regua_cct.py:401–411` · `app/ponto/motor_calculo_v2.py:2247–2253`
-
-No fechamento, a exceção pula o colaborador ou é propagada como `RuntimeError`. Esse tratamento não representa pendência de pontualidade. `app/ponto/services/fechamento.py:1529–1537`
-
-## 4. Contradições e alcance
-
-**Bloqueio 1 — contrato dos testes avulsos.** Além do espião, há exigências explícitas de 120 minutos de antecipada no 12x36 e de 77 minutos de atraso e 20 de antecipada no Comercial, sem alimentação do dia julgado. A compatibilização exige fornecer dia julgado nesses cenários e preservar as expectativas numéricas. `app/ponto/tests/test_12x36_atraso_pela_autoridade.py:41–58,69–71` · `app/ponto/tests/test_o271_pontualidade_no_comercial.py:54–78`
-
-**Achado adicional — tolerância das extras.** Há consultas independentes da tolerância no 12x36, Partido diário/semanal e Comercial. Também podem consumir dia de origem civil. Devem entrar na conferência da proibição geral do 2120. `app/ponto/motor_calculo_v2.py:3105,3152–3154,3432–3435,3458–3460,3620–3626,3702–3707`
-
-A retirada das leituras civis também exige atualizar o inventário contratual das ocorrências removidas, que rejeita registros obsoletos. `app/ponto/tests/test_contract_no_batida_date.py:340–345,453–473`
-
-**Conclusão:** o mecanismo de abstinência existe e o repasse de `_d_a` confere. O item retorna ao chat pelo conflito dos testes avulsos com a nova exigência de dia julgado. `x_aval.txt:2` · `app/ponto/motor_calculo_v2.py:1244–1257,2801–2806,2836` · `app/ponto/tests/test_12x36_atraso_pela_autoridade.py:47–58`
-
-Ocorrência e impacto em produção [nao verificado]. Hash Git independente da identificação fornecida [nao verificado].
-
-## 12/12 08:56 · sessao ba1b6d1259dd · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: vermelho | proximo: devolver os itens divergentes ao chat | onde: app/ponto/motor_calculo_v2.py:2250
-
-**DIVERGE.** A cópia não implementa a regra do item (4) do aval 2120. O anexo pede que a tolerância sem dia julgado fique “não sei”/pendente e proíbe data civil como fallback; o código ainda usa data civil em `aplicar_tolerancia` e escolhe uma régua antes de chegar a ela. [x_aval.txt:1](x_aval.txt) [app/ponto/motor_calculo_v2.py:2247–2251,2360–2362)
-
-1. **Repasse a `:2836`: diverge.** O laço agrupa por `_d_a` em `:2801` e seleciona turnos com `data_turno == _d_a` em `:2804–2806`, mas chama `calcular_periodo` sem `dia_jornada` em `:2836`. O parâmetro é aceito em `:3018` e `:3042`. [app/ponto/motor_calculo_v2.py:2801–2806,2833–2837,3018,3042]
-
-2. **“Não sei”/pendência: não encontrei mecanismo no caminho do motor.** `aplicar_tolerancia` resolve a tolerância por `dia_jornada` ou pelo mapa do juiz; se ambos faltam, passa uma data civil à consulta, em `:2247–2251`. O precedente da célula em `regras.py` só registra a ausência quando `dia is None` e remove as rubricas de atraso e saída antecipada, em `:963–983`; isso não é um mecanismo mostrado para `aplicar_tolerancia`. **DIVERGE:** implementar a pendência no motor exigiria mecanismo que não aparece nesse caminho. [app/ponto/motor_calculo_v2.py:2247–2251] [app/ponto/calculador/regras.py:963–983]
-
-3. **Chamadores e segunda via civil:**
-
-   - Comercial e 12x36 passam por `_julgar_pontualidade`: a régua é obtida em `:2361–2362`; a via sem `pontas` chama `aplicar_tolerancia` sem `dia_jornada` em `:2461–2467`. Como a consulta da régua já ocorre antes, não fica coberto pelo aval de “passa dia julgado ou cai em não sei”. [app/ponto/motor_calculo_v2.py:2360–2362,2461–2467,3601,3859]
-   - Zona 5 passa `dia_jornada=dia` e uma tolerância consultada para `dia`, em `:3364–3372`; esse trecho está coberto quando `dia` é o dia julgado. [app/ponto/motor_calculo_v2.py:3364–3372]
-   - O caminho do calculador passa `dia_jornada=dia` em `regras.py:276–279`; quando não há dia, a célula registra a ausência e retira as rubricas em `:978–983`. [app/ponto/calculador/regras.py:276–279,963–983]
-   - A segunda via civil permanece: `:2456` deriva `data_ref` de `localizar(entrada).date()` e `:2466–2467` chama `aplicar_tolerancia` sem `dia_jornada`. [app/ponto/motor_calculo_v2.py:2448–2458,2461–2467]
-   - **CCT/TypeError:** `tolerancia_do_dia` chama `regua_para` para regime CCT, em `tolerancia.py:401–410`; `regua_para` levanta `TypeError` se a competência não for `date` válida, em `regua_cct.py:318–321`. O fallback atual evita esse caso usando data civil; removê-lo sem um estado “não sei” não fica coberto pelo aval. [app/ponto/tolerancia.py:24–30,401–410] [app/core/regua_cct.py:318–321]
-
-4. **Contradição do vivo com o aval:** além do fallback civil em `:2250`, `_julgar_pontualidade` consulta a tolerância com o dia que `_dia_do_turno_do_par` fornece (`:2361–2362`), e conserva a via civil em `:2456–2467`. O aval 2120 proíbe data civil como fallback e determina que `:2836` receba `_d_a`. [x_aval.txt:1] [app/ponto/motor_calculo_v2.py:2247–2251,2360–2362,2448–2467,2801–2806,2833–2837]
-
-O `r.md` e os anexos não foram encontrados como arquivos no workspace; considerei o conteúdo raspado da mensagem como fonte do aval e do relatório anterior. [nao verificado]
-
-_12637 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12643 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

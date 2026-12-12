@@ -1,4 +1,5 @@
 
+PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (09:41): PAREI: ! CLEAR | espera Ronald
 PAREI: censo-SELOS-LENTOS | espera Codex -- RESPONDIDA por censo 07:20 (rc=0, bloqueia 1, brief.md escrito)
 
@@ -2580,6 +2581,7 @@ RESPONDIDA por LIMPEZA-2-ALARME-1212-0850 (08:48): antes: ! SELO-ALARME-NO-BWRAP
 - 09:43 PUXA LIMPEZA-2-ALARME-1212-0850 -> CRON-NAO-CABE-SOMBRA-87-MIN: 4 arquivos em comum (crons.py, crons_duracao.json, crons_duracao.py, test_medicao_de_cron_nao_expira.sh) e a marca CRON-15 vence hoje 23:59; sem esse pouso toda inteira, a do comboio junto, fica vermelha amanha
 - 09:43 PUXADA CRON-NAO-CABE-SOMBRA-87-MIN c15 -> pista3: c14 aprovada 06/12 recomposta sobre a main 6d4b3f393 por merge-tree sem conflito (313167ec5, arvore 7832d3fb7); inteira_c15 no ar (job 1212094300_313167ec) e pre_c15 no Codex verificador; depois opus final novo com APROVA-DIFF e pouso
 - 09:43 DESPACHO PETREA-CODEX-1212-0945: conferencia do aval -> Codex verificador | construcao -> depois do pouso do comboio, ainda pela regra atual (opus constroi o wrapper, o disjuntor e o CLAUDE.md; opus final novo confere)
+- 09:44 DESPACHO PETREA-CODEX-JA-1212-0950: conferencia do ajuste -> Codex verificador | reescrita da CLAUSULA PETREA no CLAUDE.md -> opus em copia (o wrapper no ar ainda recusa CLAUDE.md ao Codex) e opus final novo | wrapper, disjuntor e selo -> depois do comboio
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
