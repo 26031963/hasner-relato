@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 07:01** · publicado em **12/12/2026 07:02** (UTC-3)
+> Ultima resposta processada: **12/12/2026 07:14** · publicado em **12/12/2026 07:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 07:14 · sessao b069e13d691c · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: voltar ao chat para decidir o tratamento dos 60 min sem origem comprovada | onde: app/ponto/motor_calculo_v2.py:3069
+
+1. **Intervalo cadastrado.** `intervalo_cadastrado(tipo_escala, dia=None)` existe, recebe o dia do turno e consulta `pausas_do_dia`. O registro o identifica como leitor único do cadastro. O veto já tem `dia_jornada`, então pode chamar `intervalo_cadastrado(self.escala, dia=dia_jornada)` com a assinatura atual, sem `get_default()` no motor. Ajustar a assinatura ou o retorno para expor informações do cadastro seria alterar o leitor existente. `app/ponto/juiz_batida.py:109`, `app/ponto/juiz_batida.py:132`, `app/core/juizes.py:1214`, `app/ponto/motor_calculo_v2.py:3063`
+
+   **A leitura atual é insuficiente para o veto.** Ela usa diretamente as pausas do dia quando há mais de uma e, nos demais casos, cai nos campos gerais. Tanto o `60` informado no cadastro quanto o `60` do default chegam ao leitor como `(60, 'duracao declarada')`. O motor hoje trata ambos como sem lastro. Uma troca direta pela resposta do leitor trataria ambos como declarados. A existência de um dado que distinga a origem dos dois valores para registros já gravados ficou [nao verificado]. `app/ponto/juiz_batida.py:135`, `app/ponto/juiz_batida.py:142`, `app/ponto/juiz_batida.py:150`, `app/escala/services/cadastro_tipo.py:240`, `app/escala/models.py:110`, `app/escala/models.py:790`, `app/ponto/motor_calculo_v2.py:3069`
+
+2. **Origem do piso.** `git show` confirmou que a base `0cf69a849` chama `_intra_minima` diretamente e que `dee0fb5ec` contém o veto. O veto nasceu na própria PAR, na **c21** (`a43124a94`), e a comparação com `get_default()` entrou na **c25** (`7f7bd7510`). A c29 é a cópia conferida. A premissa de que a cura cabe na PAR confere. `0cf69a849:app/ponto/motor_calculo_v2.py:3075`, `a43124a94:app/ponto/motor_calculo_v2.py:3095`, `7f7bd7510:app/ponto/motor_calculo_v2.py:3069`, `app/ponto/motor_calculo_v2.py:3062`, `x_aval.txt:1`
+
+3. **Escritores de `PeriodoCalculo.c9`.** Encontrei duas atribuições ao campo. O motor lê o sinal antes de `calcular_periodo` e o grava no retorno, antes de encaminhar o objeto para `periodos` ou `periodos_ft`. `publicar_c9_nos_periodos` percorre as duas listas depois do cálculo e grava novamente o sinal obtido dos mesmos turnos do juiz. `_mk` produz o sinal em `Turno.c9`. O `None` da dataclass é o estado inicial de `PeriodoCalculo.c9`. `app/ponto/motor_calculo_v2.py:212`, `app/ponto/motor_calculo_v2.py:2721`, `app/ponto/motor_calculo_v2.py:2758`, `app/ponto/turnos.py:250`, `app/ponto/turnos.py:375`, `app/ponto/services/fechamento.py:413`
+
+   **O motor é o escritor natural.** Ele já tem o sinal quando calcula o par. O fechamento pode retirar a republicação e entregar os períodos aos consumidores que já usam `ler_c9(periodo)`. Isso reutiliza o leitor e o estado inicial existentes, sem criar constante ou default. O auxiliar de teste também chama o publicador depois do motor. `app/ponto/motor_calculo_v2.py:2633`, `app/ponto/motor_calculo_v2.py:2721`, `app/ponto/services/fechamento.py:420`, `app/ponto/turnos.py:214`, `app/ponto/calculador/alimentacao.py:100`, `app/ponto/calculador/regras.py:408`, `app/ponto/tests/test_motor_he_c9.py:39`
+
+4. **DIFF na sombra.** `bin/sombra.sh --cobre INI FIM` existe e confere a janela pelo carimbo. `bin/simular_folha.sh par` faz duas fotos sob a mesma trava, exige cobertura em cada foto e compara os resultados. O laudo fornecido registra DIFF de c2/c3. DIFF da c29 e cobertura atual da sombra ficaram [nao verificado]. `bin/sombra.sh:219`, `bin/sombra.sh:596`, `bin/simular_folha.sh:68`, `bin/simular_folha.sh:91`, `x_final_laudo_c29.md:3`
+
+5. **Proibidos.** O `get_default()` no motor é o ponto que contraria o aval na cópia. A comparação Git com a base mostra que a alteração em `fechamento.py` está na publicação de C9, fora da definição de `GUARDA_COMPETENCIA`. A integridade dos dados das competências guardadas ficou [nao verificado]. `x_aval.txt:1`, `app/ponto/motor_calculo_v2.py:3069`, `app/ponto/services/fechamento.py:39`, `app/ponto/services/fechamento.py:419`, `x_final_laudo_c29.md:3`
+
+**Veredito: DIVERGE no item 1.** A chamada com o dia é viável. A cura do veto ainda depende de definir como tratar os 60 minutos cuja origem o leitor atual não distingue. `app/ponto/juiz_batida.py:150`, `app/ponto/motor_calculo_v2.py:3069`, `x_aval.txt:1`
 
 ## 12/12 07:01 · sessao 706d263890b7 · CANARIO-MODELO · leitura · origem=Code
 
@@ -1074,22 +1094,4 @@ RESUMO: achado 2 | proximo: conferir o alcance das 26 h e a ordem do pouso | ond
 
 **Total: 1 aval conferido, 2 DIVERGENCIAS.** D1 — alcance das 26 h. D2 — posição do pouso no comboio. `x_avais.txt:1` · `app/docs/RELATO.md:49` · `x_backlog_linha.txt:1` · `x_brief_c23.md:25`
 
-## 12/12 06:10 · sessao 7d92639a4e7a · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: achado 1 | proximo: corrigir o aval antes da próxima volta | onde: x_avais.txt:1 [nao verificado]
-
-## DIVERGENCIA 1 — aval atual, item 5: parada “so em lei ou !”
-
-O aval de retomada manda “seguir a fila” e descreve verificação, DIFF sombra e opus final antes do pouso; o item 5 do dossiê diz que o contrato é pré-requisito registrado e que há **uma pergunta de lei aberta** sobre a série histórica. O mesmo item afirma que os quatro vereditos legais não mudam. Portanto, a ordem de parar “so em lei ou !” é ambígua diante da pergunta de lei já aberta: o construtor teria de decidir sozinho se ela interrompe a fila. `x_avais.txt:1` [nao verificado] · `x_logs_ORACULO-E6-43-DEFEITOS_dossie_c1_r.md:5` [nao verificado] [nao verificado]
-
-## CONFERE — aval de retomada
-
-O aval manda atualizar PROXIMO.md e PAREI com o passo real, verificar a c22m, fazer DIFF sombra da comp. 11 e obter opus final novo. O backlog vivo fornecido registra c24 verde, verificação c24 rodando, e sequência anterior de bloqueios em c23 e c22m. Isso confirma que a c22m já não é o passo atual; o aval é histórico e não pode, sozinho, definir o próximo passo. `x_avais.txt:1` [nao verificado] · `x_backlog_linha.txt:1` [nao verificado] [nao verificado]
-
-O mesmo aval declara verde a c22m e pede conferir itens do laudo c8 contra ela. O material fornecido não inclui o texto do laudo c8 nem evidência suficiente para validar esses itens contra a c22m. [nao verificado] [nao verificado]
-
-## Limites da conferência
-
-O dado raspado não inclui o conteúdo de `x_avais.txt`, `x_backlog_linha.txt` e `x_cortes_obra.txt` como arquivos da cópia, nem o corpo dos avais vigentes da obra além do aval de retomada e dos trechos resumidos no dossiê. Também não fornece o contrato vivo integral, os anexos completos, nem o conteúdo literal das linhas citadas no código. Não consigo, portanto, classificar item a item os avais vigentes, confirmar se as leis citadas dizem literalmente o que os avais afirmam, nem comparar todos os itens com outros avais, CORTES, celula soberana, juiz único, escritor único, GUARDA_COMPETENCIA e DINHEIRO. Esses pontos ficam [nao verificado].
-
-_12550 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12551 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
