@@ -1,7 +1,187 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 17:53** · publicado em **12/12/2026 18:00** (UTC-3)
+> Ultima resposta processada: **12/12/2026 18:05** · publicado em **12/12/2026 18:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 18:05 · sessao e9cf3cea14d8 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar os selos RED e M1–M6 | onde: app/chamados/reconciliador.py:1947
+
+A c91 admite o legado com `pedido_recalculo is None` quando célula, colaborador e dia conferem na releitura sob trava, no mesmo alias e schema. O anexo registra 16 IDs defasados sem sucessora, em quatro dias de colaborador. O destino efetivo desses IDs e dos demais pendentes em produção é [nao verificado]. (`app/chamados/reconciliador.py:1794`, `:1947`, `x_medida_sucessao.txt:55`, `:71`)
+
+| Item | Causa e cura | Quem mais lê |
+|---|---|---|
+| D1 — admissão | O veto por carimbo confundia a chave do legado com a foto da publicação. A chave exata admite o legado puro. A publicação passa pela foto canônica e o pedido explícito pela validação financeira. (`app/chamados/reconciliador.py:1947`, `:2025`) | Identidade canônica e escritor da fila. (`app/ponto/portas/celula.py:1156`, `:1176`) |
+| D2 — entrega | A recusa tirava o dia do lote. Os IDs admitidos entram na unidade existente. Rejunção, fábrica, CSF e HE recebem cada dia uma vez. A baixa sucede os efeitos e a falha reverte a unidade. (`app/chamados/reconciliador.py:1794`, `:1882`, `:2187`) | Catraca de origens, rejunção, fábrica e ponta pequena. (`app/chamados/reconciliador.py:106`, `app/chamados/rejuncao.py:119`, `app/chamados/services/fabrica_da_celula.py:288`, `app/ponto/services/ponta_pequena.py:110`) |
+| D3 — DIFF | O agregado não demonstrava o destino de cada ID. A sonda registra o ramo, a guarda com o ID do chamado ou da pergunta e o estado antes/depois. O DIFF reprova pendência sem causa e exige prova financeira para pedido baixado. O campo `erro` registra presença, sem publicar o texto. (`app/chamados/reconciliador.py:1668`, `app/ponto/tests/folha_c89_sonda.py:186`, `:197`, `app/ponto/tests/folha_c89_juntar_diff.py:101`) | A medição do ato usa os IDs das guardas do alvo para marcar bloqueio. (`app/ponto/tests/folha_c89_sonda.py:301`, `app/ponto/tests/folha_c89_juntar_diff.py:172`) |
+| D4 — baixa e 09 | A baixa do legado exige a chave conferida. A sonda exige o hash da 09 antes, durante e após a reversão. (`app/chamados/reconciliador.py:1728`, `:1905`, `:1947`, `app/ponto/tests/folha_c89_sonda.py:49`, `:517`) | Guarda do escritor mensal e recibo da reversão. O hash da 09 em execução é [nao verificado]. (`app/ponto/services/fechamento.py:1586`, `app/ponto/tests/folha_c89_juntar_diff.py:215`) |
+
+**Linhas de produção** — `app/chamados/reconciliador.py`: 15 saem e 69 entram. A sonda e a junção, em `app/ponto/tests/`, têm respectivamente 48 saídas e 96 entradas, e 9 saídas e 60 entradas. (`app/chamados/reconciliador.py:1668`, `app/ponto/tests/folha_c89_sonda.py:170`, `app/ponto/tests/folha_c89_juntar_diff.py:89`)
+
+### RED e fixtures
+
+- **Recarimbo sem sucessora.** Na c90, o carimbo posterior tira o próprio ID do lote. O selo exige que a fábrica receba seu dia e que o ID baixe com zero débito. O selo com IDs repetidos exige uma passagem do dia pela fábrica e pela HE. (`app/ponto/tests/test_folha_online_defasagem.py:213`, `:223`)
+- **A e B.** Na c90, A com a chave certa perde a entrega pelo relógio. O selo exige que A leve seu dia e B leve o seu, com baixa dos dois IDs. (`app/ponto/tests/test_folha_online_defasagem.py:234`)
+- **Proteções.** Os subcasos de chave e envelope exigem `+1`, diagnóstico e entrega só de B. Os selos de guarda e falha exigem motivo por ID, um pedido por origem e competência após a liberação e reversão de um efeito já executado. Os selos do DIFF cobrem baixa, adiamento, falha, débito, morto, pendência sem causa, prova financeira e reversão da 09. (`app/ponto/tests/test_folha_online_defasagem.py:245`, `:297`, `:352`, `app/ponto/tests/test_folha_online_defasagem_c91.py:34`, `:54`, `:87`)
+
+| Fixture da c90 | Antes | Depois |
+|---|---|---|
+| `test_RED_despertar_de_outra_celula_nao_leva_o_legado_sem_vinculo` | A com dia correto e evento anterior ao carimbo. | A com dia divergente. B válida. (`app/ponto/tests/test_folha_online_defasagem.py:416`) |
+| `test_RED_despertar_valido_nao_admite_celula_do_legado_ambiguo` | A com dia correto e foto posterior à criação do evento. | A com dia gravado divergente do evento. B válida. (`app/ponto/tests/test_folha_online_defasagem_c27_fila.py:242`) |
+| `test_RED_lastro_espera_a_lavra_da_celula_que_acendeu_o_marco` | A com dia correto e evento anterior ao carimbo do marco. | A com dia divergente. O evento válido de A continua sendo o que libera seu fecho e sua nota. (`app/ponto/tests/test_folha_online_defasagem.py:437`) |
+
+Os dublês da c90 foram adaptados ao recibo por ID e o mutante anterior de ordem do CSF foi atualizado para localizar a chamada instrumentada. Suas asserções foram preservadas. (`app/ponto/tests/test_folha_online_defasagem_c90.py:31`, `:140`, `app/chamados/tests/e4b_c7_mutantes.py:273`)
+
+Conferi a sintaxe Python, `git diff --check` e a aplicação individual dos seis patches com `git apply --check` na raiz. Resultado da suíte, motivo do RED em execução, morte dos mutantes e verificação pelo Opus são [nao verificado]. (`app/ponto/tests/test_folha_online_defasagem_c91.py:33`, `app/mutantes_91/M1-veto-do-carimbo.diff:1`, `app/mutantes_91/M6-qualquer-pendencia.diff:1`)
+
+Comando para o Code, a partir de `app/`. Os labels estão em `app/ponto/tests/test_folha_online_defasagem.py:46`, `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:109`, `app/ponto/tests/test_folha_online_defasagem_c90.py:30`, `app/ponto/tests/test_folha_online_defasagem_c91.py:33`, `app/ponto/tests/test_o_outbox_celula.py:24` e `app/ponto/tests/test_e4b_c12_conversa.py:34`.
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python manage.py test \
+  ponto.tests.test_folha_online_defasagem \
+  ponto.tests.test_folha_online_defasagem_c27_fila \
+  ponto.tests.test_folha_online_defasagem_c90 \
+  ponto.tests.test_folha_online_defasagem_c91 \
+  ponto.tests.test_o_outbox_celula \
+  ponto.tests.test_e4b_c12_conversa
+```
+
+### Mutantes
+
+Cada bloco corresponde a um patch independente em `app/mutantes_91/`. (`app/mutantes_91/M1-veto-do-carimbo.diff:1`, `app/mutantes_91/M6-qualquer-pendencia.diff:1`)
+
+**M1** restaura o veto por carimbo. Testemunha `test_RED_c91_recarimbo_sem_emissao_entrega_o_proprio_id`. (`app/ponto/tests/test_folha_online_defasagem.py:213`)
+
+```diff
+diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1964,7 +1964,5 @@
+     if isinstance(pedido, dict) and 'despacho_suspenso' in pedido:
+         return False, False
+-    if pedido is None:
+-        return True, False
+-    if not isinstance(pedido, dict) or not pedido:
++    if pedido is not None and (not isinstance(pedido, dict) or not pedido):
+         return False, False
+     carimbos = (celula.gerada_em, celula.regenerada_em, celula.editada_em, celula.julgada_em, celula.veredito_em)
+```
+
+**M2** admite por colaborador e dia sem conferir `celula_id`. Testemunha `test_c91_cada_chave_ou_envelope_invalido_preserva_so_o_dia_de_b`, subcaso `recriada`. (`app/ponto/tests/test_folha_online_defasagem.py:245`)
+
+```diff
+diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1825,10 +1825,11 @@
+                 lidos.update(ids_da_unidade)
+                 celulas = {cel.pk: cel for cel in CelulaDia.objects.using(using).filter(
+-                    colaborador_id=colab_id, pk__in={e.celula_id for e in lote},
++                    colaborador_id=colab_id, data__in={e.data for e in lote},
+                 ).order_by('data', 'pk').select_for_update()}
+                 validos, superados = [], []
+                 erros_da_foto = {}
++                por_dia = {cel.data: cel for cel in celulas.values()}
+                 for evento in lote:
+-                    cel = celulas.get(evento.celula_id)
++                    cel = por_dia.get(evento.data) if evento.pedido_recalculo is None else celulas.get(evento.celula_id)
+                     vinculo, superado = _vinculo_da_lavra(evento, cel, banco)
+                     if superado:
+@@ -1946,7 +1947,6 @@
+     from ponto.portas.celula import identidade_da_lavra
+ 
+-    if celula is None or (celula.pk, celula.colaborador_id, celula.data) != (
+-        evento.celula_id, evento.colaborador_id, evento.data,
+-    ):
++    if (celula is None or (celula.colaborador_id, celula.data) != (evento.colaborador_id, evento.data)
++            or (evento.pedido_recalculo is not None and celula.pk != evento.celula_id)):
+         return False, False
+     pedido = evento.pedido_recalculo
+```
+
+**M3** trata `{}`, `[]` e `0` como `None`. Testemunha `test_c91_cada_chave_ou_envelope_invalido_preserva_so_o_dia_de_b`, subcasos `objeto_vazio`, `lista_vazia` e `zero`. (`app/ponto/tests/test_folha_online_defasagem.py:245`)
+
+```diff
+diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1964,5 +1964,5 @@
+     if isinstance(pedido, dict) and 'despacho_suspenso' in pedido:
+         return False, False
+-    if pedido is None:
++    if not pedido:
+         return True, False
+     if not isinstance(pedido, dict) or not pedido:
+```
+
+**M4** admite o legado suspenso. Testemunha `test_c91_cada_chave_ou_envelope_invalido_preserva_so_o_dia_de_b`, subcaso `suspenso`. (`app/ponto/tests/test_folha_online_defasagem.py:245`)
+
+```diff
+diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1963,5 +1963,5 @@
+         return conhecida, conhecida and politica['lavra'] != identidade_da_lavra(celula)
+     if isinstance(pedido, dict) and 'despacho_suspenso' in pedido:
+-        return False, False
++        return True, False
+     if pedido is None:
+         return True, False
+```
+
+**M5** chama a fábrica uma vez por ID do mesmo dia. Testemunha `test_RED_c91_dia_repetido_chega_uma_vez_a_perguntas_e_he`. (`app/ponto/tests/test_folha_online_defasagem.py:223`)
+
+```diff
+diff --git a/app/chamados/services/fabrica_da_celula.py b/app/chamados/services/fabrica_da_celula.py
+--- a/app/chamados/services/fabrica_da_celula.py
++++ b/app/chamados/services/fabrica_da_celula.py
+@@ -299,5 +299,7 @@
+     for cel in (CelulaDia.objects.filter(colaborador_id=colab.pk, data__in=dias)
+                 .select_related('colaborador', 'colaborador__empresa').order_by('data', 'pk')):
+-        total += len(perguntar_pela_celula(cel, hoje=timezone.localdate(agora), agora=agora))
++        for evento in eventos:
++            if evento.data == cel.data:
++                total += len(perguntar_pela_celula(cel, hoje=timezone.localdate(agora), agora=agora))
+     return total
+ 
+```
+
+**M6** aceita qualquer pendência na junção. Testemunha `test_RED_c91_diff_reprova_pendencia_sem_causa_por_id`. (`app/ponto/tests/test_folha_online_defasagem_c91.py:48`)
+
+```diff
+diff --git a/app/ponto/tests/folha_c89_juntar_diff.py b/app/ponto/tests/folha_c89_juntar_diff.py
+--- a/app/ponto/tests/folha_c89_juntar_diff.py
++++ b/app/ponto/tests/folha_c89_juntar_diff.py
+@@ -120,18 +120,6 @@
+             decisao = 'sem_prova_financeira'
+         elif depois and not depois['processado_em']:
+-            guardas = foto.get('guardas', [])
+-            if (
+-                decisao == 'adiamento' and foto['motivo'] == 'guarda_da_unidade' and guardas and antes
+-                and depois['tentativas'] == antes['tentativas'] and depois['erro'] == antes['erro']
+-                and all(
+-                    (g['motivo'] in GUARDAS_CSF and type(g.get('chamado')) is int and g['chamado'] > 0)
+-                    or (g['motivo'] == 'teto' and type(g.get('pergunta')) is int and g['pergunta'] > 0)
+-                    for g in guardas
+-                )
+-            ):
+-                bloqueios[int(pk)] = foto['alvo']
+-                continue
+-            if decisao in ('adiamento', 'baixa'):
+-                decisao = 'pendencia_sem_causa'
++            bloqueios[int(pk)] = foto['alvo']
++            continue
+         recusas[int(pk)] = decisao
+     if recusas:
+```
+
+```text
+OBRA: FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO
+
+Admite legado de célula pela chave do fato sob trava e registra o destino de cada ID no DIFF.
+
+LEI-AKITA: origem=app/ponto/portas/celula.py:1598, testemunha=app/chamados/reconciliador.py:1947, RED=app/ponto/tests/test_folha_online_defasagem.py:213 e app/ponto/tests/test_folha_online_defasagem_c91.py:48, quem-mais-le=app/chamados/services/fabrica_da_celula.py:288 e app/ponto/tests/folha_c89_juntar_diff.py:101, juizes novos=0, padrao=Transactional Outbox
+```
 
 ## 12/12 17:53 · sessao 4f49ad2a16d3 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
 
@@ -1071,26 +1251,4 @@ O commit avulso só para guardar o `LEIS.md` esbarra na **L-106**. As 173 linhas
 
 Nenhum passo do aval foi executado. Rodei apenas `linhas_libera_b3` em memória, sem escrever arquivos, rodar testes ou consultar banco. `bin/disjuntor.py:1015–1043`.
 
-## 12/12 17:10 · sessao 1b3ac22332b9 · MAPA-LIGADO-1212-1640 · verificador · origem=Code
-
-RESUMO: verde | bloqueia 0 | proximo: registrar a medida e a referencia da B em aval e fechar a linha da fatia | onde: x_backlog.txt:1189, x_backlog.txt:2423 [nao verificado]
-
-**1. Números e causa.** Batem como classificação dos diffs. O anexo cobre 60 voltas em 18 obras. Das 24 com dado, 23 cairiam em `INTEIRA` por `Python novo`, mesmo com mapa fresco, e uma pode admitir recorte. O leitor compara o SHA do mapa com a candidata e devolve o primeiro motivo de inteira. Um `.py` adicionado dispara essa guarda antes da seleção, inclusive quando é teste. `x_aval.txt:1`, `x_ganho.md:3`, `x_ganho.md:7`, `bin/suite_impacto.py:111`, `bin/suite_impacto.py:232`, `bin/suite_impacto.py:236`, `bin/suite_impacto.py:263`
-
-**Observação de prova.** A chamada da função real pela sonda, exigida pela L-003, está [nao verificado]. O anexo sustenta a classificação das 23 voltas, e a execução efetiva das suites está [nao verificado]. O recorte do `CRON-15/volta_c1` e o resultado das 36 voltas sem dado também estão [nao verificado]. `app/docs/LEIS.md:61`, `x_ganho.md:3`, `x_ganho.md:13`, `x_ganho.md:15`
-
-**2. Lei, corte e coluna.** A opção A substitui integralmente o aval das 13:06, fecha só a fatia do gerador e preserva a guarda de `.py` novo e a inteira de pouso e pré-opus. A opção B fica registrada para consulta. Se for retomada, a exceção para teste Python novo conflita com o contrato vigente e precisa de aval que o altere. O registro cabe no commit de um marco, conforme L-106. `x_aval.txt:1`, `x_backlog.txt:2423`, `x_texto_b.txt:3`, `app/docs/PROMPTS.md:1683`, `app/docs/PROMPTS.md:3471`, `bin/suite.sh:266`, `app/docs/LEIS.md:62`, `app/docs/LEIS.md:132`
-
-A medida e o ponteiro da B cabem na **4ª coluna, `aval`**, em `x_backlog.txt:1189`. A 3ª coluna, `estado`, já tem **1.447 caracteres** com os espaços laterais, acima dos 300 da L-109. A B literal tem 673 caracteres. Um registro que cabe em 193 caracteres, contando os espaços laterais, é o seguinte. `x_backlog.txt:1189`, `x_texto_b.txt:3`, `app/docs/BACKLOG.md:734`, `app/docs/LEIS.md:135`, `bin/backlog_estado.py:51`
-
-> MAPA-LIGADO-1212-1640 (A), 12/12: 23/24 com dado → INTEIRA por Python novo com mapa fresco. B arquivada para quando a pista virar gargalo: logs/MAPA-LIGADO-1212-1306/ganho/texto_proposto.txt.
-
-**3. Linhas e leitores.**
-
-- **`x_backlog.txt:2423`** — começar a 3ª coluna com `**FECHADA** 12/12 pelo MAPA-LIGADO-1212-1640 (A)`, seguido do motivo curto. `DEVOLVIDA` e `espera o Ronald` ficam fora dos marcadores reconhecidos. O Stop, o handoff e o leitor de cabeças das raias usam o juiz de fechamento. `bin/hook_stop_fila1.py:66`, `bin/hook_stop_fila1.py:103`, `bin/hook_stop_fila1.py:176`, `bin/hook_stop_fila1.py:307`, `bin/handoff_sessao.sh:184`, `bin/rc_sem_colher.py:717`
-- **`x_backlog.txt:1189`** — acrescentar o registro à célula `aval` existente. Nessa linha, `SAIU DA GRADE` está na descrição e `CONGELADA` está no aval. O juiz da fila procura o estado na terceira coluna, então essas frases não dão baixa mecânica. O indicador de inteiras por pouso lê recibos, janelas e merges. `app/docs/BACKLOG.md:1188`, `bin/hook_stop_fila1.py:176`, `bin/hook_stop_fila1.py:188`, `bin/suite_impacto_estado.py:28`, `bin/suite_impacto_estado.py:42`
-- **`ORDEM-VIVA-TOPO` e `RAIAS`** — só precisam de ajuste se o fechamento mudar o topo ou a ordem vigente. Na cópia, o topo aponta para `ORDEM-VIVA-1012-1105`. O Stop e o handoff leem o ponteiro, e `rc_sem_colher.py` lê as raias. O ponteiro vivo está [nao verificado]. `app/docs/BACKLOG.md:8`, `app/docs/BACKLOG.md:9`, `bin/hook_stop_fila1.py:266`, `bin/handoff_sessao.sh:71`, `bin/rc_sem_colher.py:679`
-
-A conferência ficou em leitura. Nenhum arquivo foi alterado, nenhum teste foi rodado e nenhum banco ou log de produção foi consultado. A presença do arquivo apontado para a B em produção está [nao verificado]. [nao verificado]
-
-_2488 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2489 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
