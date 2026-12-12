@@ -1,7 +1,76 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 17:27** · publicado em **12/12/2026 17:29** (UTC-3)
+> Ultima resposta processada: **12/12/2026 17:46** · publicado em **12/12/2026 17:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 17:46 · sessao a03e5a605e4e · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: fechar a gravação de HPD personalizado com chave inteira e completar o fecho na mesma árvore | onde: app/escala/models.py:890
+
+Conferi os 13 blobs alterados pelos prefixos do diff fornecido. A cópia veio sem metadados Git. A identidade integral do commit e da base está [nao verificado]. A execução Django abaixo é a registrada no anexo. `x_diff_base_c32.patch:1` · `x_red_recorte.txt:1` [nao verificado]
+
+## BLOQUEIO
+
+1. **Um HPD personalizado longo com chave inteira escapa da guarda e pode ser gravado abaixo do piso.** Exemplo por leitura estática: `horarios_por_dia={0: {'hi': '08:00', 'hf': '17:00', 'hii': '12:00', 'hfi': '12:59'}}`, sem indenização. A forma aceita `0`, o modo deriva `fixo` e o percurso curto pula as 9 h. Na seleção datada, `eh_dia_trabalho()` só procura `'0'` e descarta o dia antes de `_override_do_dia()`, que já aceita ambas as formas. O `save()` chega à persistência. Na ida e volta por JSON, `0` vira `'0'`, e o mesmo HPD relido passa a ser julgado como 59 de 60. A base julgava o par explícito do mapa e recusava esse caso. O teste de chave inteira só cobre `marcos_do_dia()`, e o teste de `save()` usa chave textual. Gravação e releitura no Django desse contraexemplo [nao verificado]. `app/escala/models.py:203` · `app/escala/models.py:224` · `app/escala/models.py:234` · `app/escala/models.py:609` · `app/escala/models.py:628` · `app/escala/models.py:726` · `app/escala/models.py:816` · `app/escala/models.py:887` · `app/escala/tests/test_horarios_por_dia.py:53` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:55` · `x_diff_base_c32.patch:1`
+2. **O fecho continua parcial.** O anexo registra 144 testes verdes na candidata, M1–M5 mortos e o recorte contra a c31b vermelho. A entrega descreve os dois REDs da c30 por sonda isolada. Seus resultados no Django por caso, os diagnósticos individuais do RED contra a c31b, a conferência da triagem pelo Code, a suíte inteira verde e o Opus final novo sobre a mesma árvore estão [nao verificado]. A árvore mostra `PERSO_MT` e `O263_COM/COM2` sem a flag explícita, com padrão 08–17 e duração de campo default 60. A restauração exata das fixtures c14 de 09–18 e a contagem de voltas para o escalonamento estão [nao verificado]. `x_red_recorte.txt:1` · `x_entrega_c32.md:20` · `x_aval_desenho_1225.txt:1` · `app/escala/models.py:110` · `app/ponto/tests/test_motor_escala_marcos_do_dia.py:18` · `app/ponto/tests/test_noturno_desconta_intervalo.py:111` · `app/ponto/tests/test_noturno_desconta_intervalo.py:140` · `app/ponto/tests/test_noturno_desconta_intervalo.py:161` · `.claude/skills/cura-e-selos/SKILL.md:39`
+
+## Laudo c31b, decisão e contrato final
+
+| Item | Estado na c32 |
+|---|---|
+| **1. Guarda de cadastro e faixa de 15 min** | **Parcial.** Os dois casos do laudo foram fechados: `save()` recusa os 10 min explícitos num HPD de folga de 5 h, pela chave e ordem originais, e aceita o HPD fixo trabalhável de 5 h sem par. O padrão curto usa a duração do modo recebido pelo `clean()` ou mede o primeiro par completo. Para jornadas longas, os testes de `save()` provam 0/59/60 no padrão e no HPD textual, com motivo e ausência de gravação nas recusas. A dispensa está provada no padrão e no HPD, inclusive sábado e domingo. Resta o bloqueio da chave inteira. `app/escala/models.py:579` · `app/escala/models.py:609` · `app/escala/models.py:644` · `app/escala/models.py:652` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:31` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:55` · `app/escala/tests/test_hpd_art71.py:71` · `app/escala/tests/test_hpd_art71.py:91` · `app/escala/tests/test_hpd_art71.py:117` |
+| **Forma do HPD e geometria** | **Entregue nos casos pedidos.** Os quatro falsos recebem erro de mapa e `None` e `{}` são gravados e relidos. O `save()` recusa sobreposição, pares fora de ordem e segundo par fora do turno. Os controles gravam duas pausas separadas de 30 min e duas contíguas na virada. `app/escala/models.py:698` · `app/escala/models.py:717` · `app/escala/tests/test_hpd_art71.py:150` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:92` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:104` |
+| **2. Lista única do DP** | **Entregue no aceite.** O GET seleciona tipos por PK a partir dos vínculos que cobrem a data civil local e projeta o piso de 60 da mesma guarda. O teste prova a 157 sintética gravada como `fixo`, zero e flag desligada, com dois vínculos e uma linha. Há provas de início e fim inclusivos, exclusões de vigência, supervisor sem quadro e HPDs ilegíveis com código e motivo, mantendo a 157. O perfil aceita `dp` e `dp_rh`. `app/escala/views.py:120` · `app/escala/alimentacao.py:227` · `app/colaboradores/mixins.py:78` · `app/colaboradores/mixins.py:184` · `app/relatorios/pendencias.py:135` · `app/templates/escala/tipos_lista.html:30` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:173` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:184` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:202` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:265` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:286` |
+| **3. Admin na origem** | **Fechado para os casos do laudo e da decisão.** O formulário deriva o modo antes da validação do modelo pela mesma função do `save()`. O POST com `duracao=60` e HPD de 59 volta com motivo no formulário, sem gravar. Com HPD de 60, grava `fixo`. O mesmo teste exige que `fixo` sem par e duração zero devolva o erro no formulário como `duracao`. `app/escala/admin.py:8` · `app/escala/admin.py:24` · `app/escala/models.py:816` · `app/escala/services/cadastro_tipo.py:376` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:162` |
+| **4. Fecho, leitor histórico e DNA livre** | **Parcial.** O teste O62 preserva número e fonte, 90 na sexta e 60 no sábado, com dois relógios. O sábado agora declara HPD de 15, o que distingue as leituras. O teste sem data também preserva número, fonte e a consulta ao dia do relógio. A parte de certificação permanece no bloqueio 2. `app/ponto/juiz_batida.py:161` · `app/ponto/juiz_batida.py:421` · `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:157` · `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:231` · `x_entrega_c32.md:34` |
+
+## Limite, sonda e caminhos de escrita
+
+**O percurso datado começa em 361 minutos brutos.** Em 359 e 360, o piso é 15 e vale a declaração que a base julgava. HPD sem par e padrão fixo sem primeiro par completo pulam esse piso. Em 361, um dia selecionado usa as pausas da mesma data, ou a duração cadastrada no modo `duracao`. Sem a flag, 59 recusa e 60 ou 61 satisfazem o piso. Até 240 minutos o piso é zero. Pontas idênticas num dia selecionado entram como 1.440 minutos. Isso confere com o corte fornecido para **acima de 6 h** e com a tabela do art. 71 registrada no código. O caso 390 brutos com 30 de pausa exige 60. A interpretação jurídica geral sobre jornada bruta ou líquida e a dispensa por ciclo ou CCT está [nao verificado]. `app/escala/models.py:6` · `app/escala/models.py:587` · `app/escala/models.py:606` · `app/escala/models.py:638` · `app/escala/models.py:652` · `app/ponto/juiz_batida.py:145` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:29` · `app/escala/tests/test_w6x1_horario_por_dia.py:30` · `x_aval_1615.txt:1` · `app/docs/RELATO.md:4318`
+
+**A sonda não identifica um cadastro válido na base que agora seja recusado.** Ela registra 407 tipos, nenhum dos quatro HPDs falsos e nenhum par sobreposto. O 548 tem os dois pares em ordem. As pontas atuais de seu turno, os minutos efetivos dos 48 HPDs preenchidos e a associação de `590 = (fixo, 0, false)` à 157 estão [nao verificado]. A 157 da prova é sintética. No exemplo longo sem par e com duração zero, o `save()` da base já derivava `duracao` e recusava. `x_sonda_prod_1606.txt:2` · `x_sonda_prod_1606.txt:8` · `x_sonda_prod_1606.txt:24` · `x_sonda_prod_1606.txt:33` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:128` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:17` · `x_diff_base_c32.patch:1`
+
+| Porta | Modo, persistência e recusa |
+|---|---|
+| `save()` e `objects.create()` | Derivam `fixo` por primeiro par escalar completo ou por par completo em algum HPD. Segundo par escalar isolado deixa `duracao`. Chamam `full_clean()` antes de gravar e propagam a recusa ao chamador. `app/escala/models.py:234` · `app/escala/models.py:816` · `app/escala/services/cadastro_tipo.py:391` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:239` |
+| Admin | O `ModelForm` resolve o modo antes do `clean()` e `save_model()` entrega o objeto à porta transacional. O 500 da c31b vinha de `ValidationError` escapando de `save_model()` depois de um formulário válido. A causa foi fechada nos POSTs do contrato. A porta continua propagando uma exceção que surja durante a gravação. Ocorrência efetiva de 500 na c32 [nao verificado]. `app/escala/admin.py:9` · `app/escala/admin.py:24` · `app/escala/services/cadastro_tipo.py:376` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:162` · `x_laudo_c31b.md:11` |
+| Telas e comandos | Wizard e aceite de folga chegam a `salvar_tipo()` e devolvem o motivo da recusa. O wizard normaliza JSON que chega sem formato de mapa para `{}`. A cópia do Plano cria via `objects.create()`, omite o HPD e converte a exceção em mensagem. `ajustar_escalas_auto` clona o cadastro, aplica os ajustes e chama `save()` dentro da transação. A recusa da guarda nesse caminho é exceção de comando. Endpoint HTTP para essa derivação [nao verificado]. `app/escala/views_wizard.py:53` · `app/escala/views_wizard.py:108` · `app/escala/services/cadastro_tipo.py:309` · `app/chamados/services/limbo_folgas.py:91` · `app/escala/views.py:155` · `app/escala/services/cadastro_tipo.py:391` · `app/escala/services/cadastro_tipo.py:425` · `app/escala/services/escala_auto_executor.py:101` · `app/escala/management/commands/ajustar_escalas_auto.py:95` |
+| Lote, `update()` e `save(update_fields=...)` | `bulk_create()` e `QuerySet.update()` contornam a guarda. Os testes gravam assim o legado `fixo` que o derivador faria `duracao` e HPDs falsos. O `save(update_fields=...)` deriva e valida em memória, mas repassa a seleção de campos ao ORM. Uma escrita parcial de HPD com par completo pode deixar o modo antigo no banco se `intervalo_modo` ficar fora da seleção. A reclassificação grava só `tipo_base`, e há teste com escrita parcial de HPD. Uso produtivo de lote ou `update()` para trocar modo ou HPD [nao verificado]. `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:128` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:149` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:294` · `app/escala/models.py:816` · `app/escala/services/cadastro_tipo.py:136` · `app/escala/tests/test_grade_personalizada.py:31` |
+
+## Escritores, leitores e efeito nos números
+
+| Dado ou função | Autoridade, unidade e dia |
+|---|---|
+| Pontas, pares, HPD, ciclo e dias | Wizard e Admin escrevem o cadastro, e a derivação clona os campos. `_horarios_por_dia_validados()` entrega as pontas civis parseadas. `eh_dia_trabalho()` seleciona os weekdays de 0 a 6 e `marcos_do_dia()` e `pausas_do_dia()` recebem a mesma data de referência. Para 12x36 e 24x48, a fase é do vínculo, então qualquer weekday pode receber plantão. A segunda de referência está registrada no censo de datas. `app/escala/services/cadastro_tipo.py:219` · `app/escala/services/cadastro_tipo.py:267` · `app/escala/services/cadastro_tipo.py:425` · `app/escala/admin.py:24` · `app/escala/models.py:283` · `app/escala/models.py:328` · `app/escala/models.py:615` · `app/escala/models.py:717` · `app/escala/models.py:840` · `app/core/datas_cravadas.py:39` |
+| Modo, duração, flag, jornada e piso | O modelo deriva o modo, que o Admin antecipa. Wizard e Admin escrevem duração em minutos, e o Admin também escreve a flag. `intervalo_cadastrado()` mede os pares selecionados ou lê a duração. `violacoes_intervalo_piso_legal()` aplica a tabela única à jornada bruta em minutos e lê a flag para dispensar o piso de 60. `clean()` consome a primeira violação. O quadro consome as ocorrências de 60. `minutos_jornada` é outro campo, que o cadastro deriva na criação dos ciclos previstos e o DNA congela. `app/escala/models.py:103` · `app/escala/models.py:579` · `app/escala/models.py:596` · `app/escala/services/cadastro_tipo.py:240` · `app/escala/services/cadastro_tipo.py:281` · `app/ponto/juiz_batida.py:136` · `app/ponto/management/commands/gerar_celulas.py:103` · `app/relatorios/pendencias.py:135` |
+| Vigência, identidade e quadro | A porta de vínculo grava tipo, início, fim e `ativa`. O GET lê a vigência na data civil local. Um vínculo inativo com fim cobrindo o dia entra, e um inativo sem fim fica fora. O template lê código, descrição e editabilidade do tipo, permissão do usuário e as linhas montadas em memória pela view e pelo relatório. `app/colaboradores/services/vinculo.py:276` · `app/colaboradores/services/vinculo.py:289` · `app/colaboradores/services/vinculo.py:639` · `app/escala/alimentacao.py:207` · `app/escala/alimentacao.py:227` · `app/escala/views.py:120` · `app/templates/escala/tipos_lista.html:41` |
+| DNA, apuração, espelho e exportação | `montar_dna()` congela marcos e modo e a porta os grava com `CelulaDia.data`. O DNA livre lê minutos e fonte pelo leitor histórico, usando o dia de início da célula. O C2 consome esse período. Motor e calculador continuam no leitor histórico sem data, com o relógio já usado pela base. O motor continua aplicando o piso em `_intra_minima()`. O PDF projeta a apuração e o download de competência já exportada serve o conteúdo gravado. `app/ponto/management/commands/gerar_celulas.py:73` · `app/ponto/portas/celula.py:341` · `app/ponto/juiz_batida.py:171` · `app/ponto/juiz_batida.py:421` · `app/escala/services/cadastro_realidade.py:300` · `app/ponto/motor_calculo_v2.py:935` · `app/ponto/motor_calculo_v2.py:2058` · `app/ponto/calculador/alimentacao.py:579` · `app/relatorios/pdf_espelho.py:238` · `app/folha/views.py:549` |
+
+**Com os mesmos dados persistidos, a leitura estática indica números preservados.** O corpo histórico foi extraído para `_intervalo_do_template()`, e o ramo O62 foi redirecionado para ele com `celula.data`. O quadro é de leitura. Uma edição que efetivamente grave outro insumo pode chegar à apuração pela regeneração e invalidação mensal já existentes. Diferença numérica em folha, espelho ou TXT de produção [nao verificado]. `x_diff_base_c32.patch:1` · `app/ponto/juiz_batida.py:145` · `app/ponto/juiz_batida.py:161` · `app/ponto/juiz_batida.py:421` · `app/escala/views.py:120` · `app/escala/services/cadastro_tipo.py:309` · `app/escala/services/cadastro_tipo.py:362` · `app/folha/views.py:181` · `app/folha/views.py:237`
+
+**Há uma tabela de piso e uma derivação de modo. Há duas leituras de minutos.** A datada soma as pausas do dia e o caminho curto entrega o par explícito à mesma função. A histórica mantém a precedência e o fallback da base para motor e DNA livre, com aritmética de minutos própria. Por isso um HPD de 15 pode valer 15 na guarda datada e 60 para o DNA livre com janela escalar de 60. O diff acrescenta a tradução de `ValueError` do CSV para `ValidationError`, captura `OverflowError` no parser e converte `ValidationError` em linha no quadro. O `except Exception` da leitura histórica veio da base. Pautas, reacendimento, fecho local e `fabrica_da_celula.py` ficam fora do patch. `app/escala/models.py:6` · `app/escala/models.py:234` · `app/escala/models.py:612` · `app/escala/models.py:620` · `app/escala/models.py:739` · `app/ponto/juiz_batida.py:136` · `app/ponto/juiz_batida.py:161` · `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:157` · `app/relatorios/pendencias.py:149` · `x_diff_base_c32.patch:1` · `x_aval_1615.txt:1`
+
+## Mutantes e fila
+
+- **M1–M5 morreram no recorte fornecido.** A entrega os identifica como apagar a faixa curta, limitar a dispensa a dias úteis, trocar início inclusivo por exclusivo, retirar a derivação do Admin e aceitar pausa de 59. Por inspeção, um mutante adicional pode sobreviver: trocar **só** `jornada <= 360` por `jornada <= 361` no filtro datado faria um turno de 6h01 escapar. O teste de 361 chama diretamente a tabela de piso, e o caso integrado próximo usa 390 minutos. Execução desse mutante [nao verificado]. `x_red_recorte.txt:1` · `x_entrega_c32.md:20` · `app/escala/models.py:642` · `app/escala/tests/test_w6x1_horario_por_dia.py:30` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:29`
+- **Há verde sem chegar ao percurso longo.** O teste de `'00'` só prova aceitação pelo `clean()`. A chave não é encontrada pelo leitor de weekday e a fixture carece de pontas escalares. O teste privado com nome `test_MORDE_o_validador_por_dia_usa_o_mesmo_juiz` só exerce 4 h e 5 h. A prova positiva da base por `full_clean()` de HPD longo foi substituída por provas de `save()`. Os dois asserts da c31b que exigiam recusa de HPD fixo de 5 h sem par foram invertidos conforme a decisão. `app/escala/tests/test_hpd_art71.py:12` · `app/escala/models.py:224` · `app/escala/tests/test_w6x1_horario_por_dia.py:36` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:55` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:146` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:101` · `x_diff_base_c32.patch:1` · `x_delta_c31b_c32.patch:1`
+- **FILA do contrato.** SDF automático e mínimos por CCT/ABRANGÊNCIA seguem para as obras nomeadas. O quadro orienta conferência manual, e a sonda traz `campos_sdf: []`. Também seguem na fila a chave textual `'00'`, a personalizada vazia, a ampliação da faixa de 15, CSVs e folgas legados, meio par escalar, agregação de erros e geometria de legado no quadro. A queda antiga do Plano com `'0,7'` pode ocorrer ao renderizar `nome_canonico` na lista antiga. A mensagem que exibe `6h` para 6h01 usa a divisão inteira já presente na base. `x_contrato_laco_c30.md:23` · `x_decisao_laco_c31b.md:56` · `x_sonda_prod_1606.txt:40` · `app/templates/escala/tipos_lista.html:35` · `app/templates/escala/tipos_lista.html:116` · `app/escala/models.py:419` · `app/escala/models.py:593` · `x_diff_base_c32.patch:1`
+
+## 12/12 17:44 · sessao ff5b53a9b10c · LIMPEZA-3-ATO-1212-1745 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | proximo: reconferir as 77 candidatas e publicar o lote elegível antes do apply | onde: x_laco_c6.md:32–33
+
+1. **O que confere.** A opção **(c)** é o ato único fora do produtor. As **77 linhas** do seco somam **6.141.337.600 bytes alocados**, ou **5,72 GiB** arredondados. A remissão aos itens 1 a 5 confere. O parêntese do aval resume parte deles. **OBSERVACAO:** em (a), a c6 tem **1.722 linhas** de produtor e selo, 22 acima de 1.700, e o tamanho da cura está [nao verificado]. Em (b), **1.413 linhas** é o teto proposto. A imprecisão da faixa aparece na justificativa e a escolha de (c) está expressa no corte. `x_aval.txt:1`, `x_laco_c6.md:22–26,32–36`, `x_seco_c6.txt:4–80`.
+
+2. **Compatibilidade com as regras.** Nenhuma divergência textual bloqueante encontrada. O `corte Ronald` resolve a pendência de escopo das 17:24 no PROXIMO e mantém a publicação antes da baixa. Arquivar a c6 reprovada e só registrar a cura na origem é compatível com o LAÇO, a L-001 e a regra de pouso de raia verde. **OBSERVACAO:** o retorno ao chat se aplica à divergência bloqueante deste ato. O CLAUDE manda corrigir e registrar divergências já resolvidas por lei no rito dos avais 0745/0750 e seguir com a fila independente. Os vetos do 1318 continuam expressos. Na cópia, `wt-comboio-0412-0350` já tem motivo documentado para ficar, pois inclui obra na raia PRODUTO. `x_aval.txt:1`, `x_aval_1318.txt:1`, `x_proximo.md:26–27`, `CLAUDE.md:199–224`, `app/docs/LEIS.md:59,62,131`, `x_laco_c6.md:40`, `app/docs/BACKLOG.md:8–9`, `app/docs/RELATO.md:3094`.
+
+3. **Worktree e branch.** O aval autoriza ambas por remissão expressa ao contrato. Primeiro vem a ref no SHA exato e a remoção da worktree sem `--force`, seguida da confirmação de que caminho e registro sumiram. Só então cabe baixar a branch correspondente, se ainda aponta para o SHA salvo, está livre de checkout e, para ponta não integrada, os commits alcançáveis apenas pelo reflog estão protegidos. Se faltar prova específica da branch, ela fica. O resumo do aval também deixa implícitas a janela exclusiva com trava de disco e `flock` por diretório, a cobertura de acessos fora do Codex, a reconferência imediatamente antes da baixa e a parada antes do próximo item se falhar a remoção, a conferência ou a trilha. `x_aval.txt:1`, `x_aval_1318.txt:1`, `x_laco_c6.md:32–36`, `x_contrato_c4b.md:15–16`. [nao verificado]
+
+4. **O piso continua valendo.** São **10 cópias e 1,00 GiB alocado no mesmo lote final**, com vetadas e adiadas fora da soma. Os dois mínimos precisam fechar antes do apply. Janela efetiva, elegibilidade atual, piso final e publicação no RELATO estão [nao verificado]. `x_contrato_c4b.md:19`, `x_laco_c6.md:3,32–33`, `app/docs/LEIS.md:62`.
+
+5. **`!`.** A baixa de cópias elegíveis e de suas branches, dentro do contrato, dispensa `!` adicional. Apagar arquivo que prod usa exige `!` próprio pela PARADA 2. A elegibilidade de cada caminho no host está [nao verificado]. O `!` em “PAREI so em lei ou !” enuncia a regra de parada. `x_aval.txt:1`, `x_laco_c6.md:28,32–34`, `CLAUDE.md:181–184,199–203`, `app/docs/LEIS.md:67`.
+
+**OBSERVACAO:** o hash da cópia está [nao verificado]. A cópia disponível mostra a retenção anterior sem produtor `wt`. Os números e o comportamento atribuídos à c6 foram conferidos pelos anexos. `bin/retencao_disco.py:520–547`, `x_laco_c6.md:3,16,22–24`, `x_seco_c6.txt:4–80`.
 
 ## 12/12 17:27 · sessao 513ac0237e95 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
 
@@ -991,530 +1060,4 @@ Os quatro diffs foram conferidos com `git apply --check --recount` na raiz da c�
  def _wt_uso(restante, travas):
 ```
 
-## 12/12 16:40 · sessao e9c285c01f58 · LIMPEZA-3-DISCO-1212-1318 · construtor · origem=Code
-
-RESUMO: bloqueia 2 | proximo: Code conferir os REDs e medir o seco real, opus verificar a janela de checkout | onde: bin/retencao_disco.py:829
-
-## r.md
-
-A c5 está nos dois arquivos autorizados. O relato de entrega está aqui porque a volta limita a escrita ao produtor e ao selo. Em pastas temporárias, **35 casos passaram**, os cinco grupos deram RED contra a c4 e **53 mutantes** passaram por `git apply --recount --check` e falharam na asserção indicada. A certificação fica com Code e opus. `bin/retencao_disco.py:854`, `bin/tests/test_retencao_copias.sh:26`, `bin/tests/test_retencao_copias.sh:427`.
-
-**Pendências para o apply real**
-
-1. O seco real, o piso conjunto de **10 cópias e 1,00 GiB** e o `df` do produtor real estão [nao verificado]. Os testes usaram exclusivamente repositórios temporários. `x_contrato_c4b.md`, item 5, `bin/tests/test_retencao_copias.sh:436`.
-2. A transação Git prende o SHA da branch durante a última leitura dos checkouts. Ainda existe uma janela entre essa leitura e o `commit` da transação para um checkout que não coopere com o protocolo. A exclusão contínua dos demais acessos no host também está [nao verificado]. `bin/retencao_disco.py:819`, `bin/retencao_disco.py:931`, `bin/retencao_disco.py:952`.
-
-**O que mudou em relação à c4.** O corte retirou a prova de vagas e suas fixtures, `%W` e a via das 72 h, o veto por ancestralidade, o digest, a igualdade com o remoto, o limite de 60 e a entrada de `wt` pelo timer. Com isso morreram os achados sobre o formato incompatível de vagas, a candidata jovem aceita pelo mutante da idade e a suposta prova de origem pelo bloco igual no remoto. O apply recebe explicitamente o lote e reconfere a elegibilidade de cada item. `bin/retencao_disco.py:732`, `bin/retencao_disco.py:854`, `bin/retencao_disco.py:1038`, `bin/retencao_disco.py:1157`.
-
-**Achados que sobreviveram ao corte.** A resolução do alias usa o caminho original antes da normalização lexical. A baixa da cópia usa `flock`, travas Git para HEAD, índice e refs, nova leitura da ordem e do uso vivo e releitura da ref de rescaldo. A trilha identifica cada baixa e permite retomar a branch com o mesmo lote. Se o Git expirar, o produtor confere o registro e o caminho antes de contar a baixa. A regra de `codex_ws` volta a consultar as worktrees e reavalia os hashes baixados. Os orçamentos de 120 e 300 s seguem no código. A duração máxima das operações de E/S no host está [nao verificado]. `bin/retencao_disco.py:649`, `bin/retencao_disco.py:790`, `bin/retencao_disco.py:806`, `bin/retencao_disco.py:838`, `bin/retencao_disco.py:943`, `bin/retencao_disco.py:1039`.
-
-**Decisões da implementação.** Usei a `main` local do checkout principal como fonte da ordem e as `wt-*` irmãs desse checkout como raiz de coleta. O lote carrega nome, bytes alocados, SHA, dispositivo e inode, e branch. A publicação é um comando separado porque o seco precisa terminar sem escrita. O produtor ficou com **1.215 linhas, 178 acima do alvo**, pelas guardas de uso, travas Git, reconciliação de timeout e retomada da branch. O selo ficou com **440 linhas, 64 acima do alvo**, pelos casos independentes dessas guardas e pelos cenários de falha parcial. `bin/retencao_disco.py:732`, `bin/retencao_disco.py:887`, `bin/retencao_disco.py:905`, `bin/retencao_disco.py:1157`, `bin/tests/test_retencao_copias.sh:200`, `bin/tests/test_retencao_copias.sh:349`.
-
-**Selo vizinho.** Em `test_disco_estado.sh`, vale manter o relógio injetado de `sec_F`, acrescentar `--aplicar --plano-wt` à prova de contenção da trava global e incluir uma linha `wt/remove` de dez colunas na fixture do leitor. O retorno de `resumo()` continua com produtor, ação, contagem e bytes. A execução do selo vizinho fica [nao verificado]. `bin/tests/test_disco_estado.sh:408`, `bin/tests/test_disco_estado.sh:443`, `bin/tests/test_disco_estado.sh:597`, `bin/retencao_disco.py:1121`.
-
-### Comandos
-
-Da raiz do produtor, com `lote` apontando para o arquivo escolhido pelo operador. A primeira linha captura o seco. A segunda publica o mesmo bloco pelo escritor do RELATO. A terceira é o apply explícito, condicionado à conferência do piso e das pendências acima. `bin/retencao_disco.py:750`, `bin/retencao_disco.py:1157`, `bin/relato.sh:226`.
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 -B bin/retencao_disco.py --seco-wt > "$lote"
-PYTHONDONTWRITEBYTECODE=1 python3 -B bin/retencao_disco.py --publicar-plano-wt "$lote"
-PYTHONDONTWRITEBYTECODE=1 python3 -B bin/retencao_disco.py --aplicar --plano-wt "$lote"
-```
-
-### RED (1) — Obra, ordem e Git
-
-**Fecho.** Cai `veto por obra ou registro` em `aberta`. `bin/tests/test_retencao_copias.sh:155`.
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -881,3 +881,3 @@
-             raise WtConserva('obra na ORDEM VIVA')
--        if _obra_do_caminho(nome, celulas=ids) not in fechadas:
-+        if False:
-             raise WtConserva('obra aberta, sem fecho provado ou vinculo ambiguo')
-```
-
-**Reversão.** Cai `reversao reabre`. `bin/tests/test_retencao_copias.sh:164`.
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -566,3 +566,4 @@
-     pousadas = {obra for obra, pouso in eventos.items() if pouso} [nao verificado]
--    bloqueadas = reabertas | (eventos.keys() - pousadas)
-+    bloqueadas = reabertas
-+    pousadas = set(eventos)
-     regra_item = rc.H._linha_de_item_re()
-```
-
-**Topo.** Cai o veto em `topo`. `bin/tests/test_retencao_copias.sh:155`.
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -561,3 +561,3 @@
-     no_head = rc._linhas_obras(certificado)
--    vivas = {rc.H._item_da_ordem_viva(backlog)[1]} | {obra for _, itens in rc.raias(backlog) for obra in itens}
-+    vivas = {obra for _, itens in rc.raias(backlog) for obra in itens}
-     fechadas = {obra for obra, linha in linhas.items() if rc.H._item_fechado(linha) and linha == no_head.get(obra)}
-```
-
-**Raia.** Cai o veto em `raia`. `bin/tests/test_retencao_copias.sh:155`.
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -561,3 +561,3 @@
-     no_head = rc._linhas_obras(certificado)
--    vivas = {rc.H._item_da_ordem_viva(backlog)[1]} | {obra for _, itens in rc.raias(backlog) for obra in itens}
-+    vivas = {rc.H._item_da_ordem_viva(backlog)[1]}
-     fechadas = {obra for obra, linha in linhas.items() if rc.H._item_fechado(linha) and linha == no_head.get(obra)}
-```
-
-**Raias divergentes.** Cai `raia divergente`. `bin/tests/test_retencao_copias.sh:178`.
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -549,3 +549,3 @@
-     defeito = _wt_cmd(restante, cmd, entrada=backlog).stdout.strip()
--    if defeito:
-+    if False:
-         raise WtConserva(defeito)
-```
-
-**Fonte da ordem.** Cai `fonte da ordem` com a raiz em outra branch. `bin/tests/test_retencao_copias.sh:170`.
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -905,3 +905,3 @@
-         principal = Path(next(iter(registros)))
--        if principal != raiz or registros[str(principal)].get('branch') != 'refs/heads/main':
-+        if False:
-             raise WtConserva('ordem sem a main local na raiz do produtor')
-```
-
-**Raia tardia.** Cai `ordem reconferida sob flock`. `bin/tests/test_retencao_copias.sh:197`.
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -952,3 +952,2 @@
-                         _wt_sem_uso(p, ino, _wt_uso(restante, {str(fd)}), restante)
--                        confere_obra(p, _wt_obras(raiz, restante))
-                         if not os.path.samestat(ino, p.lstat()):
-```
-
-**Raiz da cópia.** Cai o veto em `sub/wt-alvo`. `bin/tests/test_retencao_copias.sh:155`.
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -886,3 +886,3 @@
-         branch, sha = r.get('branch', ''), r.get('HEAD', '')
--        if (p in (principal, raiz) or p.parent != raiz.parent or os.path.realpath(p) != str(p)
-+        if (p in (principal, raiz) or os.path.realpath(p) != str(p)
-                 or branch == 'refs/heads/main' or p.name == 'wt-vigia-tmux-132928' or proibido(str(p))
-```
-
-**Corte do vigia.** Cai o veto em `vigia-tmux-132928`. `bin/tests/test_retencao_copias.sh:155`.
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -887,3 +887,3 @@
-         if (p in (principal, raiz) or p.parent != raiz.parent or os.path.realpath(p) != str(p)
--                or branch == 'refs/heads/main' or p.name == 'wt-vigia-tmux-132928' or proibido(str(p))
-+                or branch == 'refs/heads/main' or proibido(str(p))
-                 or not WT_NOME.fullmatch(p.name) or not re.fullmatch(r'[0-9a-f]{40,64}', sha)
-```
-
-**Componente protegido.** Cai o veto em `alvo-dump`. `bin/tests/test_retencao_copias.sh:155`.
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -887,3 +887,3 @@
-         if (p in (principal, raiz) or p.parent != raiz.parent or os.path.realpath(p) != str(p)
--                or branch == 'refs/heads/main' or p.name == 'wt-vigia-tmux-132928' or proibido(str(p))
-+                or branch == 'refs/heads/main' or p.name == 'wt-vigia-tmux-132928'
-                 or not WT_NOME.fullmatch(p.name) or not re.fullmatch(r'[0-9a-f]{40,64}', sha)
-```
-
-**Registro bloqueado.** Cai o veto em `alvo-lock`. `bin/tests/test_retencao_copias.sh:155`.
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -889,3 +889,3 @@
-                 or not WT_NOME.fullmatch(p.name) or not re.fullmatch(r'[0-9a-f]{40,64}', sha)
--                or (branch and not branch.startswith('refs/heads/')) or 'locked' in r or 'prunable' in r
-+                or (branch and not branch.startswith('refs/heads/')) or 'prunable' in r
-                 or not (branch or 'detached' in r) or p in contem_copia):
-```
-
-**Diretório Git trocado.** Cai o veto em `alvo-trocada`. `bin/tests/test_retencao_copias.sh:155`.
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -607,3 +607,3 @@
-     admin = Path(admin)
--    if (topo != str(p) or repo != comum or ponta != sha or ref != branch or os.path.realpath(admin) != str(admin)
-+    if False and (topo != str(p) or repo != comum or ponta != sha or ref != branch or os.path.realpath(admin) != str(admin)
-             or admin.parent != Path(comum) / 'worktrees' or not stat.S_ISREG((p / '.git').lstat().st_mode)
-```
-
-### RED (2) — Trava e uso vivo
-
-Todas as variantes abaixo derrubam `uso vivo e alcance`: a cópia vetada sai ou a vizinha sai quando a leitura inconclusiva exige conservar ambas. `bin/tests/test_retencao_copias.sh:248`.
-
-**`flock` ocupado.**
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -930,3 +930,2 @@
-                 pilha.callback(os.close, fd)
--                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                 ino = os.fstat(fd)
-```
-
-**Diretório de trabalho do processo.**
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -680,3 +680,2 @@
-             cwd = os.readlink(proc / 'cwd').removesuffix(' (deleted)')
--            marca(cwd, f'cwd do pid {proc.name}')
-             for fd in (proc / 'fd').iterdir():
-```
-
-**Alias com `symlink/../..`.**
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -652,3 +652,3 @@
-             _wt_prazo(restante)
--            caminho = Path(os.path.realpath(cam))
-+            caminho = Path(os.path.realpath(os.path.normpath(cam)))
-             for ancestral in (caminho, *caminho.parents):
-```
-
-**Descritor aberto por outro nome do inode.**
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -722,3 +722,3 @@
-         None)
--    if not motivo and inodes:
-+    if False:
-         ids = _wt_cmd(restante, ['find', str(p), '-xdev', '!', '-type', 'd',
-```
-
-**Arquivo mapeado.**
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -693,3 +693,3 @@
-                 marca(alvo, motivo)
--            for mapa in _wt_le(restante, proc / 'maps').splitlines():
-+            for mapa in ():
-                 _wt_prazo(restante)
-```
-
-**Montagem no namespace do processo.**
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -672,3 +672,3 @@
-             montagens = _wt_le(restante, proc / 'mountinfo')
--            if montagens != tabela:
-+            if False:
-                 outras = list(_wt_mountinfo(montagens))
-```
-
-**Montagem por alias no host.**
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -644,3 +644,3 @@
-     bases = [m for m in host if m[1] == '/']
--    for dev, base, _ in host:
-+    for dev, base, _ in ():
-         if base != '/':
-```
-
-**Montagem diretamente dentro da cópia.**
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -717,3 +717,3 @@
-     usos, inodes, montagens = foto
--    if any(_wt_sub(m, str(p)) for m in montagens):
-+    if False:
-         raise WtConserva('montagem efetiva dentro da copia')
-```
-
-**Origem da montagem desconhecida.**
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -627,3 +627,3 @@
-     if not locais:
--        raise WtConserva(f'montagem sem origem conhecida no host: {dev} {raiz}')
-+        return raiz
-     if len(locais) != 1 or locais[0][0] != '/':
-```
-
-**Leitura negada.**
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -711,3 +711,3 @@
-         except OSError as e:
--            raise WtConserva(f'leitura inconclusiva do pid {proc.name}: {e}') from e
-+            continue
-     return usos, inodes, [alvo for _, _, alvo in host]
-```
-
-**Uso iniciado após o rescaldo.**
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -951,3 +951,2 @@
-                             raise WtConserva('diretorio Git trocado sob flock')
--                        _wt_sem_uso(p, ino, _wt_uso(restante, {str(fd)}), restante)
-                         confere_obra(p, _wt_obras(raiz, restante))
-```
-
-### RED (3) — Limpeza
-
-**Aceitar `??`.** Cai `residuo proibido` para o `.pyc` não rastreado. `bin/tests/test_retencao_copias.sh:264`.
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -598,3 +598,3 @@
-         pais = (p / item).parents
--        if (linha[:3] != '!! ' or '__pycache__' not in item.parts or item.is_absolute() or '..' in item.parts
-+        if (linha[:3] not in ('!! ', '?? ') or '__pycache__' not in item.parts or item.is_absolute() or '..' in item.parts
-                 or any(not stat.S_ISDIR(d.lstat().st_mode) for d in pais if d != p and p in d.parents)
-```
-
-**Aceitar `.pyc` fora de `__pycache__`.** Cai o veto em `wt-alvo-ignorado`. `bin/tests/test_retencao_copias.sh:264`.
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -598,3 +598,3 @@
-         pais = (p / item).parents
--        if (linha[:3] != '!! ' or '__pycache__' not in item.parts or item.is_absolute() or '..' in item.parts
-+        if (linha[:3] != '!! ' or item.is_absolute() or '..' in item.parts
-                 or any(not stat.S_ISDIR(d.lstat().st_mode) for d in pais if d != p and p in d.parents)
-```
-
-**Aceitar link com sufixo `.pyc`.** Cai o veto em `wt-alvo-link`. `bin/tests/test_retencao_copias.sh:264`.
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -587,3 +587,3 @@
-         return bool(filhos) and all(_wt_pyc(f, restante) for f in filhos)
--    return stat.S_ISREG(modo) and p.suffix == '.pyc'
-+    return p.suffix == '.pyc'
- 
-```
-
-**Ocultar alteração rastreada.** Cai o veto em `wt-alvo-rastreado`. `bin/tests/test_retencao_copias.sh:264`.
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -594,2 +594,3 @@
-                  '--ignore-submodules=none').stdout
-+    status = ''.join(linha + '\0' for linha in status.split('\0') if not linha.startswith(' M '))
-     for linha in filter(None, status.split('\0')):
-```
-
-### RED (4) — Rescaldo, HEAD e branch
-
-**Suprimir a gravação da ref.** Cai a baixa esperada da cópia com HEAD fora da `main`. `bin/tests/test_retencao_copias.sh:299`.
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -772,3 +772,2 @@
-         raise WtConserva('ref de rescaldo ja aponta para outro HEAD')
--    git('update-ref', '--no-deref', ref, sha, anterior or '0' * len(sha))
-     return ref
-```
-
-**Sobrescrever ref conflitante.** Cai a conservação da cópia em `conflito`. `bin/tests/test_retencao_copias.sh:299`.
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -769,4 +769,3 @@
-     anterior = cmd()
--    if ((anterior and anterior != sha)
--            or git('symbolic-ref', '-q', ref, aceitos=(0, 1)).returncode != 1):
-+    if git('symbolic-ref', '-q', ref, aceitos=(0, 1)).returncode != 1:
-         raise WtConserva('ref de rescaldo ja aponta para outro HEAD')
-```
-
-**Omitir releitura da ref.** Cai `ref relida antes do remove`. `bin/tests/test_retencao_copias.sh:280`.
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -955,3 +955,2 @@
-                             raise WtConserva('diretorio da copia mudou sob flock')
--                        _wt_confere_ref(git, rescaldo, sha)
-                         teto |= _wt_remove(git, p, restante)
-```
-
-**Omitir as duas reconferências do HEAD.** Cai a conservação da cópia em `head`. `bin/tests/test_retencao_copias.sh:299`.
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -607,3 +607,3 @@
-     admin = Path(admin)
--    if (topo != str(p) or repo != comum or ponta != sha or ref != branch or os.path.realpath(admin) != str(admin)
-+    if (topo != str(p) or repo != comum or ref != branch or os.path.realpath(admin) != str(admin)
-             or admin.parent != Path(comum) / 'worktrees' or not stat.S_ISREG((p / '.git').lstat().st_mode)
-@@ -947,3 +947,3 @@
-                         contem_copia = {pai for cam in atuais for pai in Path(cam).parents}
--                        if atuais.get(nome) != r:
-+                        if False:
-                             raise WtConserva('registro ou HEAD da copia mudou sob flock')
-```
-
-**Soltar o HEAD antes do `remove`.** A asserção que exige falha de `update-ref --no-deref HEAD` cai. `bin/tests/test_retencao_copias.sh:283`.
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -792,3 +792,3 @@
-     with ExitStack() as pilha:
--        refs = [admin / 'HEAD', admin / 'index', Path(comum) / rescaldo]
-+        refs = [admin / 'index', Path(comum) / rescaldo]
-         if branch:
-```
-
-**Soltar o índice antes do `remove`.** A asserção que exige falha de `git add` cai. `bin/tests/test_retencao_copias.sh:284`.
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -792,3 +792,3 @@
-     with ExitStack() as pilha:
--        refs = [admin / 'HEAD', admin / 'index', Path(comum) / rescaldo]
-+        refs = [admin / 'HEAD', Path(comum) / rescaldo]
-         if branch:
-```
-
-**Forçar o `remove`.** Cai `remove sem force`. `bin/tests/test_retencao_copias.sh:281`.
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -807,3 +807,3 @@
-     try:
--        git('worktree', 'remove', '--', str(p), reserva=2)
-+        git('worktree', 'remove', '--force', '--', str(p), reserva=2)
-     except WtConserva as e:
-```
-
-**Apagar branch sem o SHA esperado.** Cai a conservação da branch reapontada. `bin/tests/test_retencao_copias.sh:301`.
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -825,3 +825,3 @@
-         try:
--            proc.stdin.write(f'start\noption no-deref\ndelete {branch} {sha}\nprepare\n')
-+            proc.stdin.write(f'start\noption no-deref\ndelete {branch}\nprepare\n')
-             if [proc.stdout.readline().strip() for _ in range(2)] != ['start: ok', 'prepare: ok']:
-```
-
-**Apagar branch em outro checkout.** Cai a conservação da branch compartilhada. `bin/tests/test_retencao_copias.sh:301`.
-
-```diff
---- a/bin/retencao_disco.py
-+++ b/bin/retencao_disco.py
-@@ -828,3 +828,3 @@
-                 raise WtConserva(f'branch sem preparo: {proc.stderr.read().strip()}')
--            if any(r.get('branch') == branch for r in _wt_registros(git).values()):
-+            if False:
-                 raise WtConserva('branch em outro checkout')
-```
-
-### RED (5) — Lote, trilha e tetos
-
-**Publicar durante o seco.** Cai `seco sem escrita`. `bin/
-
-[truncado em 20000 de 26895 caracteres]
-
-## 12/12 16:37 · sessao e4b56b4cf3a7 · MAPA-LIGADO-1212-1306 · censo · origem=Code
-
-RESUMO: achado 1 | proximo: validar volta_c1 do CRON-15 com mapa fresco da base | onde: x_voltas.txt:23
-
-**60 voltas** em **18 obras**. São **24 voltas com dado** e **36 sem dado** — 33 com `SEM SHA NO LOG` e 3 com `SEM BASE LIDA`. Das 24 com dado, **23 cairiam em `INTEIRA` por `Python novo`** e **1 sobra como possível recorte**. Voltas distintas com o mesmo SHA contam separadamente. As linhas dos anexos começam na primeira linha de conteúdo. `x_voltas.txt:1`, `x_voltas.txt:15`, `x_voltas.txt:23`, `x_voltas.txt:178`, `x_voltas.txt:360`, `x_voltas.txt:1563`, `bin/suite_impacto.py:236`
-
-| Classe | Voltas em que seria a primeira | Voltas em que está presente | Obras em que seria a primeira | Obras em que está presente | Fonte |
-|---|---:|---:|---:|---:|---|
-| `Python novo` | 23 | 23 | 7 | 7 | `bin/suite_impacto.py:111`, `x_voltas.txt:41`, `x_voltas.txt:213`, `x_voltas.txt:912`, `x_voltas.txt:1013`, `x_voltas.txt:1490`, `x_voltas.txt:1500`, `x_voltas.txt:1524` |
-| `template` | 0 | 15 | 0 | 3 | `bin/suite_impacto.py:101`, `x_voltas.txt:358`, `x_voltas.txt:916`, `x_voltas.txt:1086` |
-| `migration` | 0 | 4 | 0 | 1 | `bin/suite_impacto.py:103`, `x_voltas.txt:244`, `x_voltas.txt:426`, `x_voltas.txt:608`, `x_voltas.txt:790` |
-
-O leitor percorre os caminhos na ordem do diff e para na primeira classe devolvida. Nas quatro voltas da Folha, o teste Python novo aparece antes das migrações, do script e do template. O script `app/scripts/folha_c21_sessao.sh` acionaria uma guarda nas quatro voltas, todas da mesma obra. A classe exata depende do mapa: `arquivo não Python com leitor` se houver leitor registrado para o caminho ou para `*`, e `arquivo fora do alcance da cobertura` caso contrário. A presença desse registro está [nao verificado]. `bin/suite_impacto.py:119`, `bin/suite_impacto.py:236`, `x_voltas.txt:213`, `x_voltas.txt:244`, `x_voltas.txt:357`, `x_voltas.txt:539`, `x_voltas.txt:721`, `x_voltas.txt:903`
-
-**Possível recorte:** `CRON-15-PRAZO-1412/volta_c1`, base `adf2ef725`, candidata `bd975c7ef`. O diff traz apenas `M` em `app/core/tests/marca_cron15.py` e `app/core/tests/test_marca_cron15.py`. `x_voltas.txt:23`, `x_voltas.txt:25`, `x_voltas.txt:26`, `bin/suite_impacto.py:93`
-
-**1 é o teto entre as 24 voltas com dado.** O `name-status` deixa três condições [nao verificado]:
-
-- **Função memoizada.** O leitor inspeciona a AST das duas versões do arquivo, inclusive antes do atalho para teste tocado. `bin/suite_impacto.py:127`, `bin/suite_impacto.py:260`
-- **Alteração fora do corpo rastreável.** Para os arquivos que seguem pela análise de corpos, cada trecho alterado precisa caber no corpo de uma única função ou método identificável nas duas versões. `bin/suite_impacto.py:164`, `bin/suite_impacto.py:266`
-- **Função sem cobertura.** Cada função afetada precisa ter, no mapa da base, cobertura de pelo menos um módulo de teste de um app da régua. `bin/suite_impacto.py:270`
-
-### Por obra distinta
-
-**8 obras** têm pelo menos uma volta com dado e **10** só têm voltas sem dado. Entre as 8, **7** têm voltas classificadas como `INTEIRA` pelo diff e **1** tem possível recorte. O resultado das 36 voltas sem diff está [nao verificado]. `x_voltas.txt:1`, `x_voltas.txt:23`, `x_voltas.txt:1563`, `bin/suite_impacto.py:236`
-
-| Obra | Total | Com dado | Sem dado | `INTEIRA` por `Python novo` | Possível recorte | Fonte |
-|---|---:|---:|---:|---:|---:|---|
-| ATELA-PERGUNTA-PROPRIA-SEM-PAR | 2 | 0 | 2 | 0 | 0 | `x_voltas.txt:1` |
-| ATOMICIDADE-PORTA-NO-MAIN | 7 | 0 | 7 | 0 | 0 | `x_voltas.txt:5` |
-| CODEX-ESTADO-VIGIA-CAI | 2 | 0 | 2 | 0 | 0 | `x_voltas.txt:19` |
-| CRON-15-PRAZO-1412 | 1 | 1 | 0 | 0 | 1 | `x_voltas.txt:23` |
-| CRON-NAO-CABE-SOMBRA-87-MIN | 1 | 0 | 1 | 0 | 0 | `x_voltas.txt:28` |
-| DIA-DA-BATIDA-JUIZ-UNICO | 8 | 3 | 5 | 3 | 0 | `x_voltas.txt:30`, `x_voltas.txt:41`, `x_voltas.txt:87`, `x_voltas.txt:131` |
-| FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO | 7 | 4 | 3 | 4 | 0 | `x_voltas.txt:172`, `x_voltas.txt:213`, `x_voltas.txt:395`, `x_voltas.txt:577`, `x_voltas.txt:759` |
-| INTERVALO-ABAIXO-DO-MINIMO-1112-0912 | 8 | 7 | 1 | 7 | 0 | `x_voltas.txt:906`, `x_voltas.txt:912`, `x_voltas.txt:981` |
-| LIMPEZA-1-1212-0850 | 2 | 0 | 2 | 0 | 0 | `x_voltas.txt:989` |
-| LIMPEZA-3-DISCO-1212-1318 | 1 | 0 | 1 | 0 | 0 | `x_voltas.txt:993` |
-| ORACULO-E6-43-DEFEITOS | 2 | 0 | 2 | 0 | 0 | `x_voltas.txt:995` |
-| PAR-PELO-TURNO | 7 | 4 | 3 | 4 | 0 | `x_voltas.txt:999`, `x_voltas.txt:1013`, `x_voltas.txt:1107`, `x_voltas.txt:1231`, `x_voltas.txt:1365` |
-| PREVISTO-ZERADO-SEM-GUARDA | 2 | 1 | 1 | 1 | 0 | `x_voltas.txt:1484`, `x_voltas.txt:1490` |
-| RETRATO-CAI-NO-LINK | 2 | 2 | 0 | 2 | 0 | `x_voltas.txt:1492`, `x_voltas.txt:1500`, `x_voltas.txt:1510` |
-| SAIDA-NOTURNA-NO-DIA-CERTO | 3 | 2 | 1 | 2 | 0 | `x_voltas.txt:1512`, `x_voltas.txt:1524`, `x_voltas.txt:1549` |
-| SELO-LE-O-RELATO-ROTACIONADO | 3 | 0 | 3 | 0 | 0 | `x_voltas.txt:1555` |
-| SELO-SO-QUANDO-MUDA-1212-0840 | 1 | 0 | 1 | 0 | 0 | `x_voltas.txt:1561` |
-| VERMELHO-DE-BASE-0612-2210 | 1 | 0 | 1 | 0 | 0 | `x_voltas.txt:1563` |
-
-_2481 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2483 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
