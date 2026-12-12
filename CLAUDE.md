@@ -143,6 +143,10 @@ regra dela vale menos por estar la. O gatilho e o `description` do frontmatter.
 UM run por vez no juliani_db_test - push conta como run; colisao gera errors falsos. Quem segura:
 `bin/trava_teste.sh --quem`. E ele responde CHAMADOR, nao pista: `livre` quer dizer "ninguem pediu a
 vez", nunca "nao ha suite rodando" (historia: LAPIDES.md#lap-03).
+VOLTA DO MEIO (aval TRAVA-MENOS-FILA-COM-SELO 11/11, linha restaurada pelo VOLTA-DO-MEIO-1212-0032): todo recorte de obra
+roda `bin/volta_intermediaria.sh <wt> <base> <saida>` (ruff dos .py tocados + selo do disjuntor + `bin/suite.sh --volta`)
+ANTES do verificador e da inteira; vermelho volta ao construtor sem gastar verificador, e o log da volta vai ao RELATO.
+Nao nasce script novo nem muda a volta: so se usa (rito da suite e da inteira em `suite-e-pistas`).
 
 ## CONDUTAS DE TODO TURNO (da secao 6: ler antes de afirmar, escrita em prod, banco sombra; o resto em `cura-e-selos`)
 - LER ANTES DE AFIRMAR: grep/sed/cat ao vivo, resposta com arquivo:linha.
