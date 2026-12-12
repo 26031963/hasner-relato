@@ -1,7 +1,205 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 08:40** · publicado em **12/12/2026 08:39** (UTC-3)
+> Ultima resposta processada: **12/12/2026 08:46** · publicado em **12/12/2026 08:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 08:46 · sessao eea282e51429 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: verde 0 | proximo: construir c5 na copia e pousar depois do comboio | onde: app/ponto/motor_calculo_v2.py:2836
+
+**Veredito: CONFERE — item (4) do BLOCO-CONFERIDO-1012-2110.** O novo aval manda retirar expressamente o default civil que motivou a divergência anterior. A correção é possível com os juízes existentes. `x_aval.txt:1` · `x_confere_c5_r.md:3` · `app/ponto/motor_calculo_v2.py:2249–2250,2801–2806,2836`
+
+## 1. Repasse de `_d_a`
+
+**Sim, sem nova derivação.**
+
+- O motor publica `data_jornada` por período. `app/ponto/motor_calculo_v2.py:2740–2742`
+- Os abertos são agrupados pelo dia publicado. O laço recebe `_d_a`, descarta `None` e seleciona exclusivamente turnos do juiz com `t.data_turno == _d_a`. `app/ponto/motor_calculo_v2.py:2795–2806`
+- Os pares creditados saem desses turnos, mas a chamada omite o argumento disponível. `app/ponto/motor_calculo_v2.py:2817–2836`
+- Todas as implementações pertinentes já aceitam `dia_jornada`. `app/ponto/motor_calculo_v2.py:3018,3042,3186,3501,3834,3848`
+
+A chamada de `:2836` pode receber diretamente `dia_jornada=_d_a`. `app/ponto/motor_calculo_v2.py:2801–2806,2836`
+
+## 2. Fallback civil e ausência do dia
+
+O trecho vivo é este. `app/ponto/motor_calculo_v2.py:2249–2250`
+
+```python
+dia = dia_jornada or (getattr(self, '_dia_turno_juiz_calc', None) or {}).get(localizar(entrada))
+tolerancia = tolerancia_no_motor(self, dia or localizar(referencia).date())
+```
+
+A linha 2249 consulta o argumento ou o mapa do juiz. **O default proibido está na linha 2250**, em `or localizar(referencia).date()`. `app/ponto/motor_calculo_v2.py:2244–2250`
+
+### O que sobra retirando exclusivamente esse default
+
+| Condição | Comportamento resultante | Evidência |
+|---|---|---|
+| Dia ausente, tolerância não fornecida, regime CCT | **Erro visível (`TypeError`)**. `regua_para` exige `date` e rejeita `None`. | `app/ponto/tolerancia.py:24–30` · `app/core/regua_cct.py:318–321,401–405` |
+| Dia ausente, tolerância não fornecida, regime diferente de CCT ou sem colaborador | O próprio juiz seleciona `REGUA_LEGAL`. A pontualidade continua sendo calculada e pode haver desconto. | `app/core/regua_cct.py:401–411` · `app/ponto/motor_calculo_v2.py:2251–2253` |
+| Tolerância já fornecida | A consulta de `:2250` é dispensada. | `app/ponto/motor_calculo_v2.py:2247–2253` |
+| L-084 acionada ou ausência completa de referência | Retorno antecipado `(0.0, 0.0)`, independentemente da retirada do fallback. | `app/ponto/motor_calculo_v2.py:2226–2246` |
+
+**Coerente sem lei nova:** preservar essas respostas existentes e deixar a ausência chegar ao juiz competente. Criar um retorno genérico de desconto zero por falta de dia introduziria uma decisão que o aval não concedeu. O próprio calculador já distingue ausência de decisão de valor zero. `x_aval.txt:1` · `app/core/regua_cct.py:318–321,401–411` · `app/ponto/calculador/regras.py:963–983`
+
+### Censo completo dos chamadores
+
+Foram identificadas três chamadas diretas de produção e duas chamadas diretas em testes, além do espião de teste. `app/ponto/motor_calculo_v2.py:2466,3370` · `app/ponto/calculador/regras.py:276` · `app/ponto/tests/test_l084_acusa_com_dia.py:27,37` · `app/ponto/tests/test_12x36_atraso_pela_autoridade.py:50–55`
+
+| Chamador | Passa o dia julgado? | Passa tolerância? |
+|---|---|---|
+| `_julgar_pontualidade` — `app/ponto/motor_calculo_v2.py:2466–2467` | **Não.** Recupera o dia anteriormente por uma via que admite data civil. `app/ponto/motor_calculo_v2.py:1038–1040,2361–2365` | Sim |
+| `MotorTurnoPartido.calcular_mes`, Zona 5 — `app/ponto/motor_calculo_v2.py:3370–3372` | **Sim**, `dia_jornada=dia`, pelo mapa publicado. `app/ponto/motor_calculo_v2.py:3238,3247–3249,3316–3319` | Sim |
+| `pontualidade_do_dia` — `app/ponto/calculador/regras.py:276–279` | **Sim**, `dia_jornada=dia`. Empresta diretamente o método do motor. `app/ponto/calculador/regras.py:114,177,223` | Sim |
+| Teste L-084 — `app/ponto/tests/test_l084_acusa_com_dia.py:25–27` | Sem argumento explícito, com mapa do juiz preenchido. | Não |
+| Teste de uma ponta distante — `app/ponto/tests/test_l084_acusa_com_dia.py:35–37` | Sem argumento explícito, com mapa do juiz preenchido. | Não |
+| Espião do 12x36 — `app/ponto/tests/test_12x36_atraso_pela_autoridade.py:50–56` | Apenas encaminha `*a, **k` ao método original. | Encaminha |
+
+**Consequência importante:** retirar somente o fallback de `:2250` não corrige a alimentação dos três chamadores de produção, pois todos já entregam a tolerância calculada. O ponto efetivo de correção da pontualidade está também em `:2361–2365`. `app/ponto/motor_calculo_v2.py:2247–2250,2361–2365,2466–2467,3364–3372` · `app/ponto/calculador/regras.py:223,276–279`
+
+## 3. Contradições com o aval
+
+**Nenhuma contradição impeditiva identificada no item (4).** Há três cuidados para o construtor cumprir integralmente os Proibidos. `x_aval.txt:1`
+
+1. **A ausência da chave ainda pode virar data civil antes da tolerância.** Isso ocorre no adaptador `:1040` e na publicação mensal `:2661`. O segundo elemento da tupla do adaptador já distingue a resposta efetiva do juiz. `app/ponto/motor_calculo_v2.py:1025–1040,2661–2689`
+2. **O relato L-084 ignora o dia explícito.** A linha 2235 relê exclusivamente o mapa pela entrada, inclusive quando o Partido já entregou `dia_jornada`. `app/ponto/motor_calculo_v2.py:2230–2235,3370–3372`
+3. **Os avulsos existem.** Os testes do Comercial e do 12x36 chamam `calcular_periodo` sem dia explícito. Devem ser considerados na verificação da correção, sem introduzir default civil para satisfazê-los. `app/ponto/tests/test_o271_pontualidade_no_comercial.py:54–69` · `app/ponto/tests/test_12x36_atraso_pela_autoridade.py:41–75`
+
+## 4. Arquivos e linhas para o construtor
+
+### Produção — `app/ponto/motor_calculo_v2.py`
+
+| Linhas | Intervenção |
+|---|---|
+| `app/ponto/motor_calculo_v2.py:1038–1040,2661–2689` | Preservar a distinção entre dia julgado e ausência de resposta, sem introduzir default civil no caminho corrigido. |
+| `app/ponto/motor_calculo_v2.py:2235` | Consumir o dia julgado no relato L-084. |
+| `app/ponto/motor_calculo_v2.py:2249–2250` | Retirar o fallback civil. |
+| `app/ponto/motor_calculo_v2.py:2255,3601,3859` | Transportar `dia_jornada` pelos dois chamadores de `_julgar_pontualidade`. |
+| `app/ponto/motor_calculo_v2.py:2296,2335–2337,2361–2365` | Usar o dia julgado na célula, no marco de entrada e na tolerância. |
+| `app/ponto/motor_calculo_v2.py:2433–2458` | Ancorar a saída no dia julgado, reutilizando a autoridade existente de cruzamento. `app/ponto/janela_he.py:41–61` |
+| `app/ponto/motor_calculo_v2.py:2461–2467` | Entregar o mesmo dia às pontas e a `aplicar_tolerancia`. |
+| `app/ponto/motor_calculo_v2.py:2836` | Passar `dia_jornada=_d_a`. |
+
+### Testes indicados para cobertura [nao verificado]
+
+- `app/ponto/tests/test_tolerancia_pelo_cadastro.py:17–75` — CCT, ausência de dia e jornada que cruza.
+- `app/ponto/tests/test_l084_acusa_com_dia.py:22–39` — precedência do dia julgado no relato.
+- `app/ponto/tests/test_12x36_atraso_pela_autoridade.py:47–75` — repasse e avulsos.
+- `app/ponto/tests/test_o271_pontualidade_no_comercial.py:54–76` — repasse no Comercial.
+
+Não identifiquei necessidade de alterar os juízes de tolerância ou criar constante para cumprir o item (4). `app/ponto/tolerancia.py:24–30` · `app/core/regua_cct.py:401–411` · `x_aval.txt:1`
+
+O pouso continua condicionado ao fim do comboio. Estado efetivo do comboio, resultado da suíte, impacto em produção e integridade da competência guardada após a futura alteração [nao verificado]. `x_aval.txt:1` · `x_confere_c5_x_leis.txt:5` [nao verificado]
+
+**VEREDITO FINAL: CONFERE — item (4), sem bloqueio de lei.** `x_aval.txt:1` · `app/ponto/motor_calculo_v2.py:2249–2250,2801–2806,2836`
+
+## 12/12 08:44 · sessao 08b01e95b14a · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: vermelho | proximo: voltar ao chat pelo item (4) | onde: app/ponto/motor_calculo_v2.py:2249-2250
+
+**Veredito: DIVERGE no item (4).** Não gravei nem alterei `r.md`: a regra da tarefa é somente leitura.
+
+1. O laço obtém `_d_a` como dia julgado e seleciona com ele os turnos do juiz (`app/ponto/motor_calculo_v2.py:2801-2805`). Mas a chamada em `:2836` não passa esse dia. Embora `calcular_periodo` aceite `dia_jornada` (`app/ponto/motor_calculo_v2.py:3501`), o argumento é omitido nessa chamada. Portanto, o aval diz que recebe o dia; o vivo não confirma isso (`x_aval.txt:1`; `app/ponto/motor_calculo_v2.py:2801-2805,2836,3501`).
+
+2. O fallback civil está em `aplicar_tolerancia`: se `dia_jornada` e a consulta ao mapa do juiz não fornecerem dia, usa `localizar(referencia).date()` (`app/ponto/motor_calculo_v2.py:2247-2250`). Retirá-lo sem tratar o dia ausente faria `tolerancia_no_motor` receber `None`; para vínculo CCT, `regua_para` exige um `date` e levanta `TypeError`. Isso seria erro visível, não ausência silenciosa de desconto (`app/ponto/tolerancia.py:24-30`; `app/core/regua_cct.py:318-321`). O aval proíbe o default fora do juiz; **o modo coerente sem inventar regra nova é falhar explicitamente quando falta o dia julgado**, em vez de escolher data civil (`x_aval.txt:1`; `app/core/regua_cct.py:318-321`).
+
+   Chamadas diretas no motor:
+
+   - `:2466-2467`, dentro de `_julgar_pontualidade`: passa uma tolerância já calculada, mas omite `dia_jornada`. O método obtém `dia_pontualidade` do juiz antes disso (`:2361-2362`), então o dia já existe e poderia ser encaminhado (`app/ponto/motor_calculo_v2.py:2361-2362,2461-2467`).
+   - `:3370-3372`: passa `dia_jornada=dia`, já associado ao período pelo cálculo (`app/ponto/motor_calculo_v2.py:3364-3372`).
+
+   Há também uma chamada através de `_ctx` no calculador, que passa `dia_jornada=dia`; é uma terceira ocorrência no código da cópia, fora do motor (`app/ponto/calculador/regras.py:276-279`). No fluxo do aberto, a chamada a `calcular_periodo` em `:2836` também omite o dia, apesar de `_d_a` estar disponível (`app/ponto/motor_calculo_v2.py:2801,2836`).
+
+3. Contradições com o aval relevantes ao item (4): além de `:2836` não repassar `_d_a`, o fallback civil continua presente em `:2250`. Ambos divergem da regra expressa no aval (`x_aval.txt:1`; `app/ponto/motor_calculo_v2.py:2247-2250,2836`). As outras partes do aval não foram conferidas contra o vivo (`[nao verificado]`).
+
+## 12/12 08:43 · sessao 25a741fb2371 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: vermelho | bloqueia 1 | proximo: voltar ao chat pelo default civil | onde: app/ponto/motor_calculo_v2.py:2250
+
+**Veredito: DIVERGE no item (4).** O aval fornecido proíbe default fora do juiz e determina retirar o fallback para data civil; o vivo ainda o contém em [motor_calculo_v2.py:2249](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2249) e [motor_calculo_v2.py:2250](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2250). O literal do aval foi fornecido no enunciado; arquivo local do anexo [nao verificado].
+
+1. **Repasse em `:2836`: sim.** `_d_a` já está disponível no laço, os dias `None` são ignorados e os turnos são selecionados por `t.data_turno == _d_a`; a chamada pode receber `dia_jornada=_d_a` sem nova derivação. [motor_calculo_v2.py:2801](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2801) · [motor_calculo_v2.py:2836](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2836) · [motor_calculo_v2.py:3018](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:3018). O dia publicado pode, porém, já ter recebido fallback civil quando falta chave no mapa; portanto, sua origem no juiz não está garantida em todos os casos. [motor_calculo_v2.py:2661](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2661)
+
+2. **Retirar só a expressão civil não define um comportamento único de ausência.** Se `dia` for `None` e não houver tolerância fornecida, `tolerancia_no_motor` repassa `None`; para regime CCT, `regua_para` lança `TypeError` visível. Para outros regimes, a função usa `REGUA_LEGAL` e pode calcular desconto. Se já houver `tolerancia`, esse trecho nem é executado; a L-084 e a ausência de referência também podem retornar `(0, 0)` antes dele. [motor_calculo_v2.py:2226](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2226) · [motor_calculo_v2.py:2244](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2244) · [tolerancia.py:24](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/tolerancia.py:24) · [regua_cct.py:318](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/core/regua_cct.py:318) · [regua_cct.py:401](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/core/regua_cct.py:401)
+
+   Deixar a ausência **visível**, sem escolher outra data, é coerente com o proibido fornecido; concluir que deve haver desconto zero em toda ausência, ou que a exceção atual já resolve todos os caminhos, seria [nao verificado]. Há precedente de não decidir pontualidade sem dia no calculador. [regras.py:963](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/calculador/regras.py:963)
+
+   Chamadores executáveis encontrados:
+
+   | Chamador | Passa dia? |
+   |---|---|
+   | [_julgar_pontualidade, motor:2466](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2466) | **Não.** Passa tolerância; antes, obtém `dia_pontualidade` por função que admite fallback civil. [motor:2361](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2361) · [motor:1040](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:1040) |
+   | [Partido, motor:3370](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:3370) | **Sim**, passa `dia_jornada=dia` do agrupamento publicado; origem exclusivamente no juiz em todos os casos [nao verificado]. [motor:3316](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:3316) |
+   | [Calculador, regras.py:276](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/calculador/regras.py:276) | **Sim**, repassa o parâmetro `dia`; origem exclusivamente no juiz em todos os caminhos [nao verificado]. |
+   | [Teste L-084:27](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/tests/test_l084_acusa_com_dia.py:27) e [teste L-084:37](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/tests/test_l084_acusa_com_dia.py:37) | **Não** passam argumento de dia; ambos preparam o mapa do juiz para a entrada. |
+
+3. Além do fallback de `:2250`, o vivo também tem degradações civis em [motor_calculo_v2.py:1040](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:1040) e [motor_calculo_v2.py:2661](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2661), relevantes à proibição fornecida de default fora do juiz. A acusação L-084 também lê o mapa em vez de consumir o `dia_jornada` explícito. [motor_calculo_v2.py:2235](/home/ronald/codex_ws/66685c2add391dcf655b352bcb9450425fd70274/app/ponto/motor_calculo_v2.py:2235)
+
+A conferência foi somente de leitura; nenhum arquivo foi criado ou alterado. [nao verificado]
+
+## 12/12 08:42 · sessao 2dfb621621e9 · CANARIO-MODELO · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: voltar ao chat com a divergencia do item (4) | onde: app/ponto/motor_calculo_v2.py:2250
+
+### 1. Repasse do dia ao crédito do turno aberto
+
+**Sim.** `_d_a` já está disponível no laço de `:2801`, vem do dia publicado para o período aberto e é confirmado pelo filtro `t.data_turno == _d_a` em `:2805`. A chamada de `:2836` pode receber `dia_jornada=_d_a` diretamente. `calcular_periodo` já aceita esse argumento e o mensal já o usa em `:2740–2742`. `app/ponto/motor_calculo_v2.py:2740–2742,2795–2806,2833–2836,3018,3042,3186,3501,3834–3837,3848–3849`
+
+### 2. Fallback e chamadores
+
+**O fallback civil está em `:2250`.** Quando `tolerancia` não veio pronta, `:2249` tenta `dia_jornada` e depois o mapa do juiz. Se ambos faltam, `:2250` usa `localizar(referencia).date()`. A `referencia` é o primeiro valor disponível entre entrada prevista, entrada real, saída prevista e saída real. `app/ponto/motor_calculo_v2.py:2244–2253`
+
+**A remoção literal do fallback não produz um único comportamento.** Se o ramo chegar à régua com `dia=None`, em CCT `regua_para` levanta `TypeError`. Nos demais regimes, a própria autoridade retorna `REGUA_LEGAL` e a função ainda pode calcular desconto. Régua recebida pronta pula essa consulta. A saída antecipada da L-084 e o caso sem `referencia` já retornam `(0.0, 0.0)` antes dela. Visibilidade da exceção ao operador em produção [nao verificado]. `app/ponto/motor_calculo_v2.py:2226–2253` · `app/ponto/tolerancia.py:24–30` · `app/core/regua_cct.py:318–321,401–411`
+
+**Sem lei nova, a saída coerente quando falta o dia necessário ao juízo é declarar a pontualidade não apurada e deixar o motivo visível, sem lançar desconto por esse cálculo.** O calculador já tem esse precedente: registra a falta de `dia` e retira as duas rubricas do resultado. Um `(0, 0)` silencioso confundiria a falta de resposta com a tolerância concedida, que já usa a mesma tupla. O item (4) manda retirar o fallback e deixa em aberto se a ausência deve interromper a operação. `app/ponto/calculador/regras.py:963–983` · `app/ponto/motor_calculo_v2.py:2251–2253` · `x_aval.txt:1` (anexo)
+
+| Chamador | Já passa o dia julgado? |
+|---|---|
+| `_julgar_pontualidade`, no Comercial e no 12x36 com escala | **Não.** Os dois descartam `dia_jornada` ao chamar o método compartilhado. O método resolve a régua por outra leitura e passa só `tolerancia=` no ramo sem pontas. `app/ponto/motor_calculo_v2.py:2255,2360–2365,2461–2467,3501,3601,3848–3859` |
+| Zona 5 do Partido, também herdada pelo Partido Noturno | **Passa o dia publicado** em `dia_jornada=dia`, com a régua pronta. A origem desse dia ainda admite data civil se faltar chave do juiz. `app/ponto/motor_calculo_v2.py:2661–2689,3009,3238–3249,3315–3319,3364–3372,3862–3869` |
+| `pontualidade_do_dia`, no calculador, pelo alias `_ContextoPontualidade` | **Repassa o `dia` recebido** em `dia_jornada=dia`, com a régua pronta. A chamada não valida a origem do dia. `app/ponto/calculador/regras.py:112–115,177–178,223,276–279,965–969` · `app/ponto/calculador/periodo.py:464–466` |
+| Testes da L-084, duas chamadas diretas | **Não por argumento.** Os dois preenchem o mapa do juiz com `DIA`. `app/ponto/tests/test_l084_acusa_com_dia.py:22–37` |
+| Espião do teste 12x36 | **Não.** Repassa os argumentos recebidos de `_julgar_pontualidade`, que já chama com a régua pronta e sem `dia_jornada`. `app/ponto/tests/test_12x36_atraso_pela_autoridade.py:47–56` · `app/ponto/motor_calculo_v2.py:2466–2467` |
+
+### 3. Contradições com o aval
+
+Além do fallback direto, `_julgar_pontualidade` tem uma rota que o contorna. Em `:2361`, lê o primeiro elemento de `_dia_do_turno_do_par`, que cai na data civil em `:1040`. Usa esse dia para resolver a tolerância em `:2362` e entrega a régua pronta em `:2467`. A célula e os marcos também ainda recorrem a datas civis. No relato L-084, `:2235` relê o mapa pela entrada e ignora o dia explícito que o Partido e o calculador já passam. `app/ponto/motor_calculo_v2.py:1038–1040,2230–2243,2295–2296,2334–2336,2360–2365,2440–2458,2461–2467,3370–3372` · `app/ponto/calculador/regras.py:276–279`
+
+**Veredito final: DIVERGE no item (4) e no proibido de default fora do juiz.** O repasse de `_d_a` é viável, mas o default civil segue ativo em `:2250` e na rota de `:2361`. Pelo aval, o próximo passo é voltar ao chat sem executar. O pouso pós-comboio é uma condição do aval. Seu cumprimento e o efeito em produção ficam [nao verificado]. `x_aval.txt:1` (anexo) · `app/ponto/motor_calculo_v2.py:1040,2247–2250,2360–2365,2801–2805,2836`
+
+## 12/12 08:41 · sessao ee002f148bd5 · SELOS-GRAVAM-NA-RAIZ · leitura · origem=Code
+
+RESUMO: vermelho | proximo: aplicar a L-111 aos órfãos novos, tratar o contador de PK pelo motivo registrado e corrigir os dois falsos escritores | onde: app/docs/LEIS.md:137
+
+Os censos Python, rodados diretamente na cópia e em modo de leitura, reproduziram as quatro contagens vermelhas do anexo. O literal de teto **13 → 12** passou. A fase `MORDE` mede os casos plantados pelos selos. As referências a `logs.md` abaixo contam a partir da primeira linha do anexo. O vínculo com o diff da obra e as chamadas feitas no ambiente de produção ficam como [nao verificado]. `logs.md:1`, `logs.md:11`, `logs.md:16`, `logs.md:33`, `logs.md:42`, `bin/tests/test_esmeril_celula_censo.sh:52`, `bin/tests/test_esmeril_chamado_censo.sh:65`, `bin/tests/test_esmeril_turno_censo.sh:85`.
+
+### Célula e turno
+
+- **Célula 6 → 7.** Entraram `_dia_encerrado_puro` e `contador_pk_multipla_reivindicacao`. Saiu `minutos_previstos_periodo`, com lápide e retirada dos testes que o sustentavam. `fila_de_orfas` e `sequencia_relogio_x_jornada` já estavam na base. O `diff` compara a linha inteira, inclusive o número da linha, por isso as duas reaparecem com `>`. `logs.md:5`, `bin/esmeril_celula_censo_de_hoje.txt:20`, `bin/esmeril_celula_censo_de_hoje.txt:26`, `bin/esmeril_celula_censo_de_hoje.txt:38`, `app/escala/utils.py:2287`, `bin/tests/test_esmeril_celula_censo.sh:43`.
+- **Turno 3 → 5.** Entraram os mesmos dois sítios. Os três da base continuam sendo `calibrar_ancora_se_aplicavel`, `pausas_de_celulas` e `sequencia_relogio_x_jornada`. `logs.md:37`, `bin/esmeril_turno_censo_de_hoje.txt:8`, `bin/esmeril_turno_censo_de_hoje.txt:14`, `bin/esmeril_turno_censo_de_hoje.txt:20`.
+
+**`_dia_encerrado_puro`** — **Produção na cópia:** zero chamadores encontrados. A docstring diz que a janela o lê, mas `_dias_encerrados_puro` chama `_dia_encerrado_motivo_puro` diretamente. **Teste:** o nome aparece na docstring do selo C1. Os casos exercitam `dia_encerrado`, `dia_encerrado_motivo` e `dias_encerrados`. **Destino:** apagar com lápide. Nenhum teste cai pela retirada do wrapper; a docstring do teste merece correção. O relato atribui a criação à CASA-CHAMADO-C1 de 25/10. Hash introdutor [nao verificado]. `app/ponto/turnos.py:2078`, `app/ponto/turnos.py:2148`, `app/ponto/tests/test_c1_dias_encerrados.py:4`, `app/ponto/tests/test_c1_dias_encerrados.py:28`, `app/ponto/tests/test_c1_dias_encerrados.py:60`, `app/docs/LEIS.md:137`, `app/docs/RELATO-ARQUIVO.md:50336`.
+
+**`contador_pk_multipla_reivindicacao`** — **Produção na cópia:** zero chamadores encontrados. **Teste:** `test_rf4_1_dupla_reivindicacao_preserva_os_turnos` carrega `ponto.turnos` por `import_module`, pega o atributo como `contador` e chama duas vezes. **Destino:** o relato da F4 registra guardar a medida, com esperado zero e zero medido na sonda histórica. Esse é o motivo concreto para declarar a retenção. Aval para declarar o módulo inteiro no selo **turno** [nao verificado]. Se prevalecer a baixa pela L-111, caem as duas asserções do contador. O mesmo teste ainda verifica os turnos publicados. Commit introdutor [nao verificado]. `app/ponto/turnos.py:1882`, `app/ponto/tests/test_juiz_unico_eventos.py:162`, `app/ponto/tests/test_juiz_unico_eventos.py:303`, `app/ponto/tests/test_juiz_unico_eventos.py:307`, `app/docs/RELATO.md:4399`, `app/docs/RELATO.md:4294`, `bin/esmeril_turno_censo.py:97`, `app/docs/LEIS.md:137`.
+
+Dos nomes antigos que reaparecem no diff, **`fila_de_orfas`** tem uso manual por shell documentado e quatro casos de teste. **`sequencia_relogio_x_jornada`** tem um teste direto e retenção registrada como contador do corte G5, com esperado zero. Zero chamadores de produção no código da cópia para ambos. Os hashes de introdução ficam [nao verificado]. `SERIE_T.md:1229`, `app/escala/tests/test_cobranca_orfa_regeneracao.py:252`, `app/escala/tests/test_o10b_orfa_edicao.py:156`, `app/escala/tests/test_o10b_orfa_edicao.py:165`, `app/escala/tests/test_o10b_orfa_edicao.py:173`, `app/ponto/tests/test_turno_sequencia_na_jornada.py:87`, `app/docs/RELATO-ARQUIVO.md:39639`, `bin/esmeril_celula_censo_de_hoje.txt:20`, `bin/esmeril_turno_censo_de_hoje.txt:20`.
+
+### Chamado
+
+**`irma_da_validacao`** — **Produção na cópia:** zero chamadores encontrados. A guarda K6 explica por que dispensa a busca da irmã. `validar_pergunta` usa `travar_o_ato_do_plantio`. **Teste:** M1 e M2 injetam a chamada por string no AST do mutante. **Destino:** apagar com lápide e reescrever o trecho compartilhado pelos dois mutantes. Os testes da porta real continuam. O relato já registra esse destino e identifica `15b70e9c9` como a cura que levou a validação à trava de plantio. Hash de introdução da função [nao verificado]. `app/chamados/services/validacao.py:210`, `app/chamados/services/validacao.py:229`, `app/chamados/services/validacao.py:765`, `app/chamados/tests/test_e4c_f5_validacao_plantio.py:21`, `app/chamados/tests/test_e4c_f5_validacao_plantio.py:37`, `app/chamados/tests/test_e4c_f5_validacao_plantio.py:58`, `app/docs/RELATO.md:4971`, `app/docs/RELATO.md:5004`.
+
+**`pais_segurados_pela_conversa`** — **Produção na cópia:** zero chamadores encontrados. O gate chama `perguntas_que_seguram_csf`. **Testes:** `_estado` chama o contador em oito casos da O168, e o teste FIO-DUP tem uma chamada direta. **Destino:** apagar com lápide, conforme a fila O168. Retirar a chave `segurados`, as asserções do contador e os casos dedicados à sua evolução após recusa ou veredito. Preservar as asserções independentes de cascata, fila, trilha e nota, inclusive no FIO-DUP. `d33c0a899` é o pouso documentado da O168. Hash introdutor do contador [nao verificado]. `app/chamados/juizes.py:2830`, `app/chamados/models.py:741`, `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:67`, `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:193`, `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:216`, `app/ponto/tests/test_fechar3_troca_escala_gate.py:524`, `app/docs/BACKLOG.md:1607`, `app/docs/BACKLOG.md:2620`.
+
+**`_vivas_entre`, `status_local` nas linhas 383 e 398** — São os dois acréscimos ao vermelho **0 → 2**. A primeira atribuição põe `novo` na instância para o C6 julgar o pós-estado; a segunda restaura `_antes` no `finally`. **Zero gravações de `status_local` nessas duas linhas.** A gravação real ocorre em `_gravar_estado`, no `save(update_fields=campos)`. **Chamadas de produção:** `_gravar_estado`, `_vivas_ancoradas` e `_plano_pergunta_viva`. **Testes:** chamada direta no selo de custo e inspeção por AST no selo O261-E. As demais linhas de portas no anexo vêm da seção que o `diff` também imprime. `bin/esmeril_chamado_censo_de_hoje.txt:2`, `bin/tests/test_esmeril_chamado_censo.sh:56`, `app/chamados/models.py:238`, `app/chamados/models.py:313`, `app/chamados/models.py:354`, `app/chamados/models.py:383`, `app/chamados/models.py:398`, `app/chamados/models.py:410`, `app/chamados/tests/test_e4c_f5_opus_models.py:121`, `app/chamados/tests/test_o261e_f1_selo_encerramento.py:55`.
+
+**Destino dos dois falsos positivos:** corrigir o detector. Hoje ele conta `Assign` a atributo pelo nome do campo, sem examinar persistência. A distinção deve cobrir a troca e a restauração em memória, preservando a detecção de escrita real. Se a mordida por atributo passar a exigir persistência, seu plantio também precisa salvar a instância. Os selos de status já documentam o par como simulação da O261-E F1 de 30/10. Hash introdutor das atribuições [nao verificado]. `bin/esmeril_chamado_censo.py:108`, `bin/tests/test_esmeril_chamado_censo.sh:73`, `app/chamados/tests/test_selo_status_so_pelas_portas.py:40`, `app/chamados/tests/test_contract_status_nucleo.py:10`.
+
+Para os quatro órfãos novos, a busca na cópia incluiu import com apelido, atributo, string e registros em template, URL, comando, cron e receiver. Os usos encontrados estão acima. O comportamento dinâmico do ambiente vivo fica [nao verificado]. `bin/esmeril_comum.py:49`, `bin/esmeril_celula_censo.py:173`, `bin/esmeril_turno_censo.py:258`, `bin/esmeril_chamado_censo.py:169`.
+
+### Literal de teto e regra das bases
+
+- **Teto 13 → 12.** Saíram do inventário os dois `26 * 3600` inline de `parear_turnos`, nas linhas históricas 1352 e 1363. Entrou `ENVELOPE_FECHO_SEGUNDOS = 26 * 3600`, compartilhado pela pré-marcação e pelo fechamento no mesmo `parear_turnos`. O relato registra a consolidação na F11, commit `be9c228c4`. O teste exercita o limite inclusivo de 26 h. O selo manda **regravar a base para 12**. `bin/esmeril_turno_censo_de_hoje.txt:42`, `bin/esmeril_turno_censo_de_hoje.txt:43`, `app/ponto/turnos.py:390`, `app/ponto/turnos.py:1326`, `app/ponto/turnos.py:1440`, `app/ponto/turnos.py:1451`, `app/ponto/turnos.py:1457`, `app/docs/RELATO.md:7903`, `app/ponto/tests/test_premarcacao_sem_marcos.py:396`, `bin/tests/test_esmeril_turno_censo.sh:79`.
+- **A L-111 manda apagar no ato**, com lápide, testes que sustentavam o sítio e retirada do pendente da família no mesmo commit, pela função real. Em **chamado**, `_SEM_CHAMADOR_DECLARADO` aceita `nome_da_funcao: "motivo medido"` e desconta o órfão do total sem dono. `_DECLARADAS` aceita `(arquivo_relativo, nome_do_metodo): "motivo medido"` para uma escrita real excepcional. Em **célula/turno**, `INTOCAVEIS` aceita `arquivo_relativo: "aval ou zona"` e muda o rótulo do módulo inteiro. Os sítios continuam na contagem bruta. Célula já rotula `ponto/turnos.py` por zona; turno ainda o lista como candidato. **Só subir as bases para 7, 2, 2 e 5 encobriria os achados.** A baixa precisa vir da aplicação da lei, da declaração justificada ou da correção do detector, conforme o sítio. `app/docs/LEIS.md:137`, `bin/esmeril_chamado_censo.py:62`, `bin/esmeril_chamado_censo.py:129`, `bin/esmeril_chamado_censo.py:185`, `bin/esmeril_chamado_censo.py:214`, `bin/esmeril_celula_censo.py:91`, `bin/esmeril_celula_censo.py:199`, `bin/esmeril_turno_censo.py:97`, `bin/esmeril_turno_censo.py:307`, `bin/tests/test_esmeril_celula_censo.sh:38`, `bin/tests/test_esmeril_turno_censo.sh:52`.
 
 ## 12/12 08:40 · sessao 47bee5eb2abc · SELOS-GRAVAM-NA-RAIZ · leitura · origem=Code
 
@@ -541,118 +739,4 @@ Identidade Git da cópia `effbd15e44a89011d33a5620407b7ad195525e00`, brief integ
 
 **Veredito: PAREI somente pelas duas divergências do texto do 0115.** Os demais desvios relacionados acima permanecem na classe trabalho do construtor. `x_avais.txt:2–3`
 
-## 12/12 08:17 · sessao 03b94cf4782d · - · - · origem=Ronald (tmux)
-
-O `!` cabe na lei como dispensa temporária e literal dos três selos nomeados, somente para `rc=124` e zero `FALHA` até o corte. A prova integral separada, sem teto, uma vez por SHA de pouso continua obrigatória e qualquer vermelho nela barra o pouso. A dispensa termina quando pousar a SELOS-LENTOS com os três verdes abaixo de 300 s ou em 72 horas, com limite registrado em 15/12 às 07:15. `CLAUDE.md:31–32,180–183,195–202`, `app/docs/LEIS.md:62,67,101`, `logs/AVAIS-1212/teto_host_1212_0715.txt:1`, `app/docs/BACKLOG.md:1519` (anexo).
-
-A aplicação diverge do rito canônico. O lançador executa os três diretamente, os demais em outra árvore e prevê a suíte `pre-opus` diretamente na candidata. A volta intermediária exige `bin/volta_intermediaria.sh` com Ruff, disjuntor e `--volta`, e a bateria normal usa a candidata montada com `bwrap`. O literal dispensa apenas o efeito bloqueante dos três timeouts. As duas tentativas saíram antes da suíte ao receber vermelho dos demais selos. Os recibos não mostram um pouso nem alteração do teto. `CLAUDE.md:146–149`, `bin/volta_intermediaria.sh:23–50`, `bin/suite_impacto_host.sh:13–16,36–55`, `logs/ATOMICIDADE-PORTA-NO-MAIN/volta_comboio5_resto/lanca.sh:3–18`, `logs/ATOMICIDADE-PORTA-NO-MAIN/volta_comboio5_resto/r.rc:1`, `logs/ATOMICIDADE-PORTA-NO-MAIN/volta_comboio5_b/r.rc:1`, `recibos_v3.md` [nao verificado quanto a eventos posteriores].
-
-Os bloqueios foram `test_baixa_diferida_host.sh` pela falta de `.esteira` na primeira tentativa e `test_codex_limite.sh` por escrita em sistema somente leitura na segunda. O aval não os dispensa. Os HEADs idênticos e o status apenas da árvore filtrada mostram as três deleções observadas, mas não provam igualdade das árvores de trabalho e do estado consumido pelos selos. `.esteira` e `logs` são ignorados e o primeiro selo exige `.esteira`. Falta status/diff dos dois lados e recibo dos insumos efetivamente montados em cada rodada. `logs/ATOMICIDADE-PORTA-NO-MAIN/volta_comboio5_resto/selos.log:1–2`, `logs/ATOMICIDADE-PORTA-NO-MAIN/volta_comboio5_b/selos.log:1–25`, `bin/tests/test_baixa_diferida_host.sh:19–27`, `bin/tests/test_codex_limite.sh:6–15`, `.gitignore:53–54,63`.
-
-`CORTES.md` exige registro no mesmo turno. O ID está ausente da cópia de `CORTES.md` e seu JSON fonte. O registro no CORTES vivo permanece [nao verificado], pois o recorte fornecido não o inclui. A lacuna sozinha não sustenta vermelho. `app/docs/CORTES.md:3–7`.
-
-## 12/12 08:14 · sessao 11fd5227df62 · SELOS-GRAVAM-NA-RAIZ · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão executar os cinco selos na montagem e conferir o RED | onde: bin/tests/test_furo_encadeado_ao_cartorio.sh:23
-
-A cura ficou nos cinco selos autorizados. Cada fixture nasce em `mktemp -d` sob `${TMPDIR:-/tmp}`, tem limpeza por `trap` e identifica falha de alocação. Conferi `bash -n` nos cinco arquivos, `git diff --check` e a presença de exatamente uma ocorrência de cada âncora do encadeado. A execução dos casos, os REDs e a limpeza efetiva na montagem ficam [nao verificado]. `bin/tests/test_furo_encadeado_ao_cartorio.sh:23` `bin/tests/test_rc_sem_colher_trava_vencida.sh:6` `bin/tests/test_selo_nao_nasce_vazio.sh:54` `bin/tests/test_suite_pista_c16.sh:5` `bin/tests/test_suite_pouso_na_pista.sh:5` `bin/encadeado.sh:37,78`
-
-**Encadeado ao cartório.** A cópia de `encadeado.sh` recebe a raiz e o lock da fixture após conferir as duas âncoras. O dublê de `cron_run.sh` registra a chamada efetiva, com os argumentos. A ordem e o teto exercitam a mesma cópia. Antes e depois, os quatro casos são o carimbo do envelope, o furo declarado sem minuto próprio, a ordem com três carimbos e chegada tardia do terceiro, e a ausência de carimbos com rc `2` e `ALARME`. O código da base passava `CRON_RUN_FAKE` e emitia `furo-rodou` após qualquer retorno. O auxiliar efetivamente chama `cron_run.sh` e usa o lock derivado de `_echo_teste`. `bin/tests/test_furo_encadeado_ao_cartorio.sh:23,34,44,50,56,71,93` `6d4b3f3:bin/tests/test_furo_encadeado_ao_cartorio.sh:18,55` `bin/encadeado.sh:78,101`
-
-**Trava vencida.** Mudou a alocação. Antes e depois, os 24 casos são `inventario`, `so-c15`, `pousada`, `pousada-sem-pasta`, `pouso-com-volta-passada`, `pouso-composto`, `aberta-sem-volta`, `nada`, `prosa-sem-id`, `prosa-com-id`, `id-parcial`, `job-vivo`, `ja-listada`, `lease-viva`, `encerrada`, `autocitacao`, `autocitacao-pouso`, `c15-antes-de-c15b`, `c15b-depois-de-c15`, `c15b-antes-de-c16`, `c16-depois-de-c15b`, `c9-antes-de-c10`, `outra-serie` e `volta-em-arquivo`. Permanecem `--sem-mutantes` e os três mutantes `ramo-c-desligado`, `ordem-invertida` e `pouso-aceita-autocitacao`. `bin/tests/test_rc_sem_colher_trava_vencida.sh:6,117,152,174`
-
-**Selo vazio.** Antes e depois, os três casos são módulo rastreado de zero bytes, módulo rastreado sem `def test` e reconhecimento do arquivo vazio plantado. As duas varreduras continuam na candidata, conforme a linha específica do anexo. O plantio usa um repositório descartável com metadados em `$T/repositorio`, o mesmo caminho relativo, `git add -N` e o mesmo filtro de `git ls-files`. `bin/tests/test_selo_nao_nasce_vazio.sh:24,37,48,54,59,68`
-
-**Pista C16.** Mudou a alocação. Antes e depois, os 15 casos são `recusa_nua`, `recusa_com_cabecalho`, `historico_cabecalho`, `historico_inicio`, `historico_fim`, `historico_sem_amostra`, `meio_segundo`, `parcial`, `parcial_com_oom`, `oom_duplo`, `oom_sumiu`, `vermelho_oom_ausente`, `vermelho_oom_duplo`, `vermelho_oom_um` e `vermelho_chromium`. Permanecem os modos históricos `--red-c14` e `--red-base`, com os mesmos mutantes e motivos esperados. `bin/tests/test_suite_pista_c16.sh:5,254,262,265,272,301,317`
-
-**Pouso na pista.** Mudou a alocação. Os modos `--red-base`, os mutantes e os motivos esperados permanecem. Antes e depois, os 53 casos são `caso_rota`, `caso_recibo_parcial`, `caso_imagem_com_tab`, `caso_recibo_antes_da_queda`, `caso_recibo_sem_sucesso`, `caso_recibo_mais_novo`, `c_255_com_saida_contraditoria`, `caso_perde_oom`, `caso_releitura_rc71`, `caso_releitura_sha`, `caso_releitura_identica`, `caso_releitura_identica_2x`, `caso_releitura_retorna`, `caso_releitura_duplicada`, `caso_releitura_cr`, `caso_releitura_vt`, `caso_releitura_ff`, `caso_cabecalho_cr`, `caso_cabecalho_vt`, `caso_cabecalho_ff`, `caso_cabecalho_legado`, `caso_oom_contraditorio`, `caso_parcial_255`, `caso_legado_cabecalho`, `caso_legado_oom`, `caso_legado_imagem_de_outro`, `caso_legado_rc_contraditorio`, `caso_estimativa_brancos`, `caso_estimativa_duplicada`, `caso_estimativa_inicio_repetido`, `caso_estimativa_fim_repetido`, `caso_certificacao`, `caso_fora`, `caso_vermelho`, `caso_raiz_limpa`, `caso_sha_log`, `caso_sha_vm`, `caso_infra`, `caso_limites`, `caso_recibo_misto`, `caso_imagem_de_outro`, `caso_verde_outro_job`, `caso_vermelho_outro_job`, `caso_ignorado_no_log`, `caso_ignorado_na_trava`, `caso_recorte_por_metodo`, `caso_edicao_ao_montar`, `caso_esparsa`, `caso_ignorado_fora_pouso`, `caso_sem_ok_verde`, `caso_sem_ok_vermelho`, `caso_oom_no_cabecalho` e `caso_outra_raiz`. `bin/tests/test_suite_pouso_na_pista.sh:5,879,890,900,1015,1034`
-
-**RED a conferir.** Nos cinco selos, o mutante que restaura a escrita na candidata deve falhar na montagem. São `logs/` no encadeado, o arquivo plantado e o índice da candidata no selo vazio, e o `mktemp` sob `bin/` nos três restantes. Para a ordem do encadeado, o mutante que retorna `0` depois da espera sem chamar `cron_run.sh` deve produzir apenas `cartorio-terminou` e falhar pela asserção de ordem. Esses resultados ficaram [nao verificado]. `bin/tests/test_furo_encadeado_ao_cartorio.sh:23,84,87` `bin/encadeado.sh:99,104` `bin/tests/test_selo_nao_nasce_vazio.sh:54,68` `bin/tests/test_rc_sem_colher_trava_vencida.sh:6` `bin/tests/test_suite_pista_c16.sh:5` `bin/tests/test_suite_pouso_na_pista.sh:5`
-
-## 12/12 08:13 · sessao 36922b8b0e22 · SELOS-GRAVAM-NA-RAIZ · construtor · origem=Code
-
-RESUMO: achado 3 | proximo: sessao provar os seis selos na montagem | onde: bin/tests/test_esmeril_celula_censo.sh:38
-
-Os seis selos agora criam uma pasta privada com `mktemp -d` sob `${TMPDIR:-/tmp}` e a limpam por `trap`. A leitura limpa e as leituras com plantio usam a mesma cópia. Falhas de preparo saem com `VERMELHO` e o nome da etapa. A cópia exclui `.git`, `logs/`, `media` e `staticfiles`. [Preparo dos censos que copiam árvores](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_celula_censo.sh:22) · [Preparo de famílias](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_familias.sh:12)
-
-| Selo | O que mudou | Casos antes e depois |
-|---|---|---|
-| Batida | Cópia de `app/`, do censo e do auxiliar. Os dois plantios ficam em `app/ponto/services/` da fixture. [Preparo](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_batida_censo.sh:16) | Base de escrita, leitura crua e órfãos. Plantios de escritor por construtor e de órfão via módulo extra. [Base](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_batida_censo.sh:32) · [Plantios](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_batida_censo.sh:68) |
-| Célula | Cópia de `app/`, `bin/` e `scripts/`. [Preparo](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_celula_censo.sh:22) | Base de sítios sem chamador e plantio de um órfão via módulo extra. [Base](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_celula_censo.sh:34) · [Plantio](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_celula_censo.sh:52) |
-| Chamado | Cópia de `app/`, do censo e do auxiliar. [Preparo](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_chamado_censo.sh:21) | Bases de escritores fora da porta e órfãos sem dono. O plantio exige um órfão e dois escritores novos, por atributo e por ORM. [Bases](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_chamado_censo.sh:33) · [Plantio](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_chamado_censo.sh:65) |
-| Famílias | Cópia do contador, dos censos e de `contratos_estruturais.py`. A checagem lê o `placar_code.sh` original. [Preparo e placar](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_familias.sh:12) | Formato `N/M`, chamada do contador pelo placar, recusa de família inválida e aumento do numerador pela primeira família válida faltante, quando houver. [Casos](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_familias.sh:22) |
-| Turno | Cópia de `app/`, `bin/` e `scripts/`. [Preparo](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_turno_censo.sh:29) | Bases de sítios sem chamador, juízes declarados sem chamador externo e literais de teto. Plantios de órfão via módulo extra e de `30 * 3600`. [Bases](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_turno_censo.sh:42) · [Plantios](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_turno_censo.sh:85) |
-| Vínculo | Cópia de `app/`, do censo e do auxiliar. [Preparo](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_vinculo_censo.sh:17) | Comparação com a base e, quando há igualdade, plantio de leitor que escolhe o vínculo por ordem de `data_inicio`. [Casos](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_vinculo_censo.sh:27) |
-
-**Divergências medidas na cópia.** Célula tem **7 contra 6** sítios sem chamador. Chamado tem **2 contra 0** escritores fora da porta e também **2 contra 0** sítios sem chamador e sem dono, contagem ausente do resumo do anexo. Turno tem **5 contra 3** sítios sem chamador e **12 contra 13** literais de teto, redução que aciona `OK e ENCOLHEU`. [Base de célula](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/esmeril_celula_censo_de_hoje.txt:5) · [Base de escritores de chamado](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/esmeril_chamado_censo_de_hoje.txt:2) · [Base de órfãos de chamado](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/esmeril_chamado_censo_de_hoje.txt:29) · [Base de órfãos de turno](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/esmeril_turno_censo_de_hoje.txt:5) · [Base de tetos](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/esmeril_turno_censo_de_hoje.txt:30) · [Veredito de encolhimento](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_turno_censo.sh:79)
-
-Na batida, o primeiro plantio contém uma leitura crua, como diz o comentário. A asserção dessa rodada mede apenas o escritor por construtor. Preservei essa asserção. [Plantio e comparação](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_batida_censo.sh:78)
-
-**RED-CERTO.** O RED esperado na base é a recusa da escrita do plantio na raiz somente leitura. O mutante de cada selo troca `$T` por `$RAIZ` apenas no destino do plantio, conservando o caminho relativo e o censo na fixture. O resultado esperado é `rc=1` com o diagnóstico do preparo daquele plantio. Para célula, chamado e turno, a mensagem distingue a regressão de caminho do vermelho já produzido pela comparação limpa. [Batida](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_batida_censo.sh:70) · [Célula](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_celula_censo.sh:55) · [Chamado](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_chamado_censo.sh:66) · [Famílias](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_familias.sh:20) · [Turno](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_turno_censo.sh:36) · [Vínculo](/home/ronald/wt-codex-selos-gravam-na-raiz-081200/bin/tests/test_esmeril_vinculo_censo.sh:46)
-
-`bash -n` e `git diff --check` passaram. A comparação com a base confirmou os mesmos plantios, predicados e mensagens de veredito nos seis arquivos listados. Para cada selo, a execução na montagem, a limpeza efetiva por `trap` e o RED com o mutante ficam com a sessão **[nao verificado]**.
-
-## 12/12 08:11 · sessao f62b87881ab7 · SELOS-LENTOS · verificador · origem=Code
-
-RESUMO: vermelho | proximo: identificar o selo que barrou a volta e conferir a prova integral no SHA do pouso | onde: logs/ATOMICIDADE-PORTA-NO-MAIN/volta_comboio5_resto/r.rc:1
-
-**1. Executor — confere.** Os três selos existem na cópia. `selos_host()` percorre `test_*.sh`, aplica `timeout --foreground -k 5 300` a cada selo e devolve `1` no primeiro retorno diferente de zero. O `124` do selo aparece nos recibos individuais. A volta intermediária chega à bateria por `suite.sh --volta` e `suite_impacto.py`; a volta com motivo final chama a bateria diretamente. `bin/tests/test_codex_n_vagas.sh:1`, `bin/tests/test_censo_antes_da_vaga.sh:1`, `bin/tests/test_b3_solta_sozinho.sh:1`, `bin/suite_impacto_host.sh:5–16`, `bin/volta_intermediaria.sh:40–50`, `bin/suite.sh:270–277`, `bin/vizinhos_da_volta.py:27–33`, `bin/suite_impacto.py:275–279`.
-
-**2. Medidas de 12/12 — os três atingiram o teto na rodada anexada.** `recibos.md` atribui a rodada a `47b0257abc443e3f72142c0280c70472aae87fa8`. O lançador usou os mesmos 300 s e contou as linhas de falha emitidas até o corte. `logs/ATOMICIDADE-PORTA-NO-MAIN/volta_comboio5_resto/lanca.sh:3–11`.
-
-| Selo | Recibo |
-|---|---|
-| `test_codex_n_vagas.sh` | `rc=124`, `falhas=0`, 07:19:13. `logs/ATOMICIDADE-PORTA-NO-MAIN/volta_comboio5_resto/tres.txt:1` |
-| `test_censo_antes_da_vaga.sh` | `rc=124`, `falhas=0`, 07:24:13. `logs/ATOMICIDADE-PORTA-NO-MAIN/volta_comboio5_resto/tres.txt:2` |
-| `test_b3_solta_sozinho.sh` | `rc=124`, `falhas=0`, 07:29:14. A rodada separada de 03:58 terminou verde sem teto em 302 s. `logs/ATOMICIDADE-PORTA-NO-MAIN/volta_comboio5_resto/tres.txt:3`, `logs/ATOMICIDADE-PORTA-NO-MAIN/medida_b3_solta_v5/r.rc:1` |
-
-Os 2401 s de `n_vagas`, os 3602 s de `censo_antes` e a atribuição do vermelho das 03:51 exclusivamente ao B3 vêm do RELATO **do anexo**. Os recibos correspondentes a essas três afirmações ficam **[nao verificado]**. `app/docs/RELATO.md:17`, `app/docs/RELATO.md:2494–2497`, `logs/ATOMICIDADE-PORTA-NO-MAIN/volta_comboio5/r.rc:1`.
-
-**3. Lei e aplicação — o `!` cabe no escopo literal, mas a volta ficou vermelha.** A PARADA 2 e a L-009 exigem `!` para o atalho. A LEI-AKITA 9 e a L-004 limitam a autorização à condição escrita. Aqui ela vale só para os três nomes nas voltas intermediária e inteira do comboio, com `rc=124` e zero `FALHA` até o corte. Exige prova integral, separada e sem teto, uma vez no SHA de cada pouso. Vermelho nessa prova barra o pouso. É proibido alterar `bin/suite_impacto_host.sh`, mudar o teto de outro selo ou pular falha real. Expira no pouso que deixar os três verdes abaixo de 300 s ou em 72 h, o que vier primeiro. O BACKLOG do anexo registra **15/12 às 07:15**. `CLAUDE.md:31–32`, `CLAUDE.md:180–183`, `CLAUDE.md:195–202`, `app/docs/LEIS.md:62`, `app/docs/LEIS.md:67`, `logs/AVAIS-1212/teto_host_1212_0715.txt:1`, `app/docs/BACKLOG.md:1519` (anexo).
-
-A regra geral de volta e pouso continua exigindo a volta canônica e a suite verde da árvore que pousa. A L-074 mantém o veredito no `rc` do processo; a contagem por `grep` no anexo é evidência do que foi emitido até o corte. `CORTES.md` prevê o registro do aval no mesmo turno. A entrada desse aval no `CORTES.md` vivo está **[nao verificado]**. `CLAUDE.md:146–149`, `CLAUDE.md:162–165`, `app/docs/LEIS.md:101`, `app/docs/LEIS.md:131`, `app/docs/CORTES.md:5–7`, `.claude/skills/suite-e-pistas/SKILL.md:20–25`, `.claude/skills/raias-e-pouso/SKILL.md:41–49`.
-
-**Vermelho comprovado:** após os três cortes, o lançador chamou a bateria restante em `wt-volta-sem3-0715`, recebeu `rc=1 motivo=SELOS` às 07:30:34 e saiu antes da suite `pre-opus`. A equivalência dessa segunda árvore à candidata fora dos três selos, o selo que falhou e a prova integral dos três no SHA de algum pouso estão **[nao verificado]**. Na cópia, o selo do alarme ainda chama `crontab -l` diretamente, sem ler `SELOS_HOST_CRONTAB`, portanto o `export` do lançador sozinho não comprova a correção do alarme. `logs/ATOMICIDADE-PORTA-NO-MAIN/volta_comboio5_resto/lanca.sh:4–18`, `logs/ATOMICIDADE-PORTA-NO-MAIN/volta_comboio5_resto/r.rc:1`, `bin/tests/test_alarme_vigia_a_sessao.sh:30–35`.
-
-**4. SELOS-LENTOS — o brief corrigido cabe no aval.** Restringe a escrita aos três selos, veda mudar qualquer teto, pular, amostrar ou fundir casos e exige a mesma lista de casos, controles e mutantes, com a mesma falha esperada. Os três selos nomeiam arquivos da JUIZ-FECHADA, o que confirma o despacho de construção para Opus. `logs/SELOS-LENTOS/brief.md:2–8` (recibos), `CLAUDE.md:284–291`, `bin/codex_pergunta.sh:293–302`, `bin/tests/test_codex_n_vagas.sh:27`, `bin/tests/test_censo_antes_da_vaga.sh:25`, `bin/tests/test_b3_solta_sozinho.sh:23`.
-
-- **`n_vagas`:** `_roda` grava o retorno em `RC`, `_prende` grava `rc_<obra>` e `_solta_todas` busca `cap_*`. Isso explica a espera de até 300 pausas de 0,1 s pela marca errada. A guarda `#V:enc_limpa` existe e a tabela da cópia carece desse mutante. O diff anexado de `c39b68025` acrescenta caso e mutante e troca a amostra pontual de M5 pela transição preso → solto. O verde integral de `c39b68025` está **[nao verificado]**. `bin/tests/test_codex_n_vagas.sh:233–253`, `bin/tests/test_codex_n_vagas.sh:1235–1241`, `bin/codex_pergunta.sh:638`, `recibos.md` (`git show c39b68025`).
-- **B3 e censo:** `_arv()` recria repositório e árvores no B3. O censo roda famílias em série e declara 168 mutantes, com arquivos temporários e escritor compartilhados na versão atual. Os ganhos de reutilizar o esqueleto ou isolar lotes estão **[nao verificado]**. `bin/tests/test_b3_solta_sozinho.sh:37–62`, `bin/tests/test_censo_antes_da_vaga.sh:1630–1670`, `bin/tests/test_censo_antes_da_vaga.sh:1980–1986`.
-- **MAQUINA e referências:** `SO_CASOS` existe nos dois endereços citados na cópia e roda sem mutantes. B3 não tem esse seletor. Seu argumento de caminho roda a lista de casos e sai antes dos mutantes. `bin/regua.sh:138` é o laço dos selos; `:128` trata do pre-push. Os demais endereços do censo do brief batem na cópia. O diff final e os três verdes abaixo de 300 s estão **[nao verificado]**. `logs/SELOS-LENTOS/brief.md:8–22` (recibos), `bin/tests/test_codex_n_vagas.sh:1138–1142`, `bin/tests/test_censo_antes_da_vaga.sh:1624–1629`, `bin/tests/test_b3_solta_sozinho.sh:1637–1647`, `bin/regua.sh:128–144`, `bin/disjuntor.py:171,3343,3755`, `bin/hook_stop_fila1.py:612`, `bin/tests/test_codex_pergunta.sh:155`.
-
-**5. `c22a2e0ce` — registro para decisão.** O `git show` anexado data o commit às 01:06:34 e mostra a leitura do crontab no host e sua montagem no sandbox, com os 300 s preservados. O blob da cópia coincide com o lado anterior do diff. Enquanto o aval vigorar, pousar esse diff sob o `TETO-HOST-1212-0715` contraria o literal **“Proibido: mudar bin/suite_impacto_host.sh”**. A data anterior do commit e a preservação do teto não dão autorização para esse pouso. A ancestralidade e o estado atual no Git vivo estão **[nao verificado]**. `recibos.md` (`git show c22a2e0ce`), `bin/suite_impacto_host.sh:13`, `bin/suite_impacto_host.sh:36–58`, `logs/AVAIS-1212/teto_host_1212_0715.txt:1`, `app/docs/LEIS.md:62`.
-
-Conferência somente leitura. Os registros de 12/12 citados vieram do recorte fornecido. A cópia não tem metadados Git para autenticar o HEAD `50a0afb5…` informado em `anexo.md:1` **[nao verificado]**.
-
-## 12/12 08:09 · sessao 0ab7e7eedda8 · CANARIO-MODELO · leitura · origem=Code
-
-RESUMO: achado 2 | proximo: devolver as duas ambiguidades ao chat antes da proxima volta | onde: x_avais.txt:4
-
-**Conferência do texto do aval**
-
-1. **DIVERGÊNCIA — item 04, data civil.** O aval diz apenas “sem data civil”, sem dizer o que fazer quando falta o mapa do dia. Isso deixa uma decisão para o construtor e não explicita o “sem mapa = ‘não sei’” apontado na conferência anterior. A L-085 atribui a jornada ao dia de início do turno; o trecho fornecido não estabelece essa resposta para o caso sem mapa. `x_avais.txt:4` · `x_confere_0105_r.md:18` · `x_leis_vivo.md:119`
-
-2. **DIVERGÊNCIA — leitor do devido por pausa.** O aval manda usar a lista que `intervalo_cadastrado` já lê, mas não define como obter o devido de cada pausa quando há várias pausas ou um override do dia com uma única pausa. A conferência anterior aponta que o leitor pode devolver um total e que `periodos_do_dia` o chama sem informar o dia no ramo geral. Isso deixa ambíguo qual valor aplicar por pausa. `x_avais.txt:2` · `x_confere_0105_r.md:55` · `x_leis_vivo.md:71` · `x_leis_vivo.md:80`
-
-**Demais itens da classe AVAL e divergências anteriores**
-
-- **Hierarquia e itens comuns:** a hierarquia declarada é LEIS vivo > corte > dossiê/BACKLOG/brief. A sequência “bateria pela regra → verificador sem bloqueio → DIFF sombra da comp. 11 por empresa (2, 3, 4) → opus final” está explícita. Os itens comuns não acrescentam divergência textual nesta conferência. `x_avais.txt:1` · `x_avais.txt:6–7` · `x_leis_vivo.md:133` · `x_leis_vivo.md:135` · `x_leis_vivo.md:149` · `x_leis_vivo.md:156`
-
-- **Resolvidos pelo aval:** 01 pela L-031 complemento; 02 pela flag adiada e L-032; 03 pela instrução de um alinhamento pelo juiz; 05 e 11 pela regra de “não sei” no período pendente e preservação do lavrado; 06 sem campo novo, C9 do juiz; 07 pelo corte 529 literal; 08 com teto de HE devolvido à base e pausa atribuída à INTERVALO; 09 com a porta do export preservada e proibição de sumir colaborador por exceção ou `continue`; 10 pela exceção de furo só de intervalo; 12 pela prevalência da L-093, com 4 minutos; 13 pela indicação de que a referência de linha será corrigida pelo construtor. `x_avais.txt:2–4` · `x_confere_0105_r.md:8–53` · `x_confere_0105_r.md:55–65` · `x_leis_vivo.md:80` · `x_leis_vivo.md:83` · `x_leis_vivo.md:113` · `x_leis_vivo.md:115`
-
-- **Segue aberto da conferência anterior:** 04 permanece ambíguo quanto ao caso sem mapa; o achado 14 permanece ambíguo quanto ao devido individual por pausa. `x_avais.txt:2` · `x_avais.txt:4` · `x_confere_0105_r.md:18` · `x_confere_0105_r.md:55`
-
-**Trabalho do construtor — código ainda fora da regra do aval**
-
-- Aplicar o alinhamento único pelo juiz nas portas ainda apontadas. `x_confere_0105_r.md:16` · `x_verif_c10_r.md:14`
-- Implementar o tratamento de data do turno sem mapa, conforme o texto do aval vier a esclarecer. `x_confere_0105_r.md:20` · `x_verif_c10_r.md:44`
-- Separar ausência de dado de zero declarado nos caminhos de cálculo descritos. `x_confere_0105_r.md:22` · `x_verif_c10_r.md:15–16`
-- Remover o efeito da pausa sobre o teto de HE na obra TOLERÂNCIA. `x_confere_0105_r.md:30` · `x_verif_c10_r.md:13`
-- Ligar a garantia de pendências à porta de exportação e assegurar que exceções não omitam colaborador. `x_confere_0105_r.md:32` · `x_verif_c10_r.md:43`
-- Preservar a contribuição decidida na leitura quando outro período da mesma rubrica está pendente. `x_confere_0105_r.md:36` · `x_verif_c10_r.md:11`
-- Corrigir a referência de linha do diagnóstico no BACKLOG. `x_confere_0105_r.md:40` · `x_backlog_linha.txt:1`
-- Definir e implementar a leitura do devido de cada pausa, inclusive com override de uma pausa. `x_confere_0105_r.md:55` · `app/ponto/juiz_batida.py:136` · `app/ponto/juiz_batida.py:367` · `app/ponto/juiz_batida.py:409`
-
-A execução da composição final, do DIFF sombra e do opus final permanece **[não verificado]**. `x_avais.txt:6–7`
-
-_12604 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12609 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
