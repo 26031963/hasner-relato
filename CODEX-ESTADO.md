@@ -1,7 +1,47 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 21:51** · publicado em **11/12/2026 21:52** (UTC-3)
+> Ultima resposta processada: **11/12/2026 21:57** · publicado em **11/12/2026 21:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 21:57 · sessao 48fe041ae489 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
+
+A c21 está entregue em [app/r.md](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:1), com os comandos de teste e a mensagem de commit. O diff se limita aos três arquivos de teste autorizados e ao relato. `app/r.md:5`, `app/r.md:21`, `app/r.md:40`.
+
+No ensaio em memória, as duas recusas falharam na c19 com `ValidationError not raised` e passaram na c20 com as mensagens esperadas. O leitor do legado retornou `[('Seg', 15, 60)]` nas duas bases. `app/r.md:11`.
+
+Mutantes esperados por teste: 157, **m1 e m2**. Recusa do horário diário, **m3 e m2**. Aviso do legado ao DP, **m2**. `app/r.md:15`, `app/r.md:16`, `app/r.md:17`.
+
+Suite Django, persistência das fixtures e morte dos mutantes na suite **[nao verificado]**. `app/r.md:19`.
+
+## 11/12 21:55 · sessao b98071448bce · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+Ajustei o selo c42 para contar pedidos com `autor_id`, `motivo` e `ator`. As asserções de zero e um pedido, autoria do veto, gravado e rollback foram preservadas. [Selo c42](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/ponto/tests/test_e4b_c42_recalculo_regen.py:82)
+
+O M19 volta a contar todo JSON não nulo como pedido financeiro. Com o dublê da consulta, a asserção de **zero pedidos na regeneração sem cobrança** matou o mutante. O patch ficou sem aplicação na cópia. [M19](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/mutantes_c72/M19-json-preenchido-como-pedido.patch:5) · [Asserção](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/ponto/tests/test_e4b_c42_recalculo_regen.py:133)
+
+Passaram 130 testes em memória. O recorte ORM c71 + c42 e a certificação Code/opus ficam **[nao verificado]**. O comando completo e a mensagem de commit estão em [app/r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:1). [nao verificado]
+
+## 11/12 21:53 · sessao 76c04b1b1fad · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
+
+PAREI no censo fechado. Os 7 bloqueios seguem abertos, e os itens 1 a 7 do delta ficam pendentes. [app/r.md](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/r.md:1)
+
+O censo precisa admitir três caminhos para concluir o corte da cobrança individual:
+
+- `app/chamados/models.py` ainda declara o campo, a constraint e o predicado da origem tipada. Apagar a `0061` isoladamente deixaria o ORM esperando uma coluna ausente. `app/chamados/models.py:4725` · `app/chamados/models.py:4772` · `app/chamados/migrations/0061_decisao_origem_cobranca_individual.py:16`
+- `app/templates/chamados/disputa_admin.html` ainda mostra o prazo e envia `cobrar_pergunta`. `app/templates/chamados/disputa_admin.html:29`
+- `app/chamados/templatetags/chamados_tags.py` ainda define a tag e o filtro dessa interface e importa o serviço individual que o delta manda retirar. `app/chamados/templatetags/chamados_tags.py:17`
+
+O relatório traz os mutantes planejados, o comando do recorte para o Code e a mensagem de commit proposta. A correspondência com os 27 casos históricos e a execução do RED-CERTO estão [nao verificado]. `app/r.md:11` · `app/r.md:25` · `app/r.md:57`
+
+## 11/12 21:53 · sessao a5268ed9817c · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
+
+Restaurei a guarda anterior do piso do Art. 71 no `TipoEscala`, com a assinatura e as mensagens da main. O par padrão e os horários por dia voltaram a chamar o mesmo juiz. [models.py:347](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/escala/models.py:347) · [models.py:578](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/escala/models.py:578) · [models.py:697](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/escala/models.py:697)
+
+**Bloqueia 3.** Dois testes da obra esperam aceitar cadastros que a guarda anterior recusa. O terceiro cria a escala 157 com pausa zero no `setUpTestData` e encontra a recusa antes de testar a lista do DP. O ajuste exige editar esses três arquivos fora do censo de escrita. [Teste da 157:13](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/escala/tests/test_intervalo_piso_art71_cadastro.py:13) · [Teste do override:16](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/escala/tests/test_hpd_art71.py:16) · [Fixture do DP:71](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:71) [nao verificado]
+
+Em memória, os três mutantes falharam por `ValidationError not raised`. O `m1` remove a chamada em `clean()`, o `m2` baixa o piso de 60 para 30 min e o `m3` remove a chamada do validador diário. Os patches foram entregues sem aplicação na cópia. [r.md:15](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:15)
+
+A suíte Django e a inteira da c20 ficam **[nao verificado]**. Os comandos para o Code e a mensagem de commit estão no [r.md:27](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:27). [nao verificado]
 
 ## 11/12 21:51 · sessao 3f28706efc0c · CANARIO-MODELO · sonda · origem=Code
 
@@ -266,67 +306,4 @@ Sobrevivência no recorte exato **[nao verificado]**. A coluna final aponta a la
 | `app/chamados/veredito_lavrado.py:308` | `unidade.falhas_s2.append(exc)` → remover a linha | O selo injeta falha no juiz. Uma falha na escrita S2 pode ser absorvida pelo escritor de estado se escapar sem registro na unidade. `app/ponto/tests/test_folha_online_defasagem.py:337` · `app/chamados/models.py:326` |
 | `app/chamados/reconciliador.py:1864` | `politica.get('celula')` → `evento.celula_id` | O selo de publicação confere o valor correto. O selo de adulteração varia alias e schema. `app/ponto/tests/test_folha_online_defasagem.py:164` · `app/ponto/tests/test_folha_online_defasagem.py:597` |
 
-## 11/12 21:35 · sessao 394f4a9ff266 · - · - · origem=Ronald (tmux)
-
-A prova complementar ficou vermelha na candidata. Os 28 casos C5/C15N deram 14 erros e os 60 casos E4B-C5 deram 37 erros. Com as fontes de produção da c42 carregadas em memória, os mesmos testes e dublês passaram 28/28 e 60/60. O recorte sem banco da candidata passou 98/98. `app/chamados/tests/e4_catracas.py:5` · `app/ponto/tests/test_folha_online_defasagem_c5_sem_banco.py:125` · `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:248` · `app/ponto/tests/test_e4b_c5_sem_banco.py:52` · `x_c69b_r.md`
-
-Uma publicação que esgotou as tentativas ainda entra no seletor de origem. Como a unidade só admite eventos com tentativas restantes, o efeito que depende daquela origem é pulado. A unidade ainda pode baixar um novo despertar da mesma foto sem erro. Encadeamento confirmado por leitura, execução ORM [nao verificado]. `app/chamados/reconciliador.py:80` · `app/chamados/reconciliador.py:92` · `app/chamados/reconciliador.py:1269` · `app/chamados/reconciliador.py:1562` · `app/chamados/reconciliador.py:1832`
-
-O pedido antigo de regeneração vinculado a uma célula pode esgotar as tentativas se outra lavra modificar a foto antes do consumo. A validação financeira rejeita o hash superado antes da escrita mensal e o evento fica fora da resolução de superados da unidade de chamados. Execução ORM [nao verificado]. `app/ponto/portas/celula.py:470` · `app/ponto/portas/celula.py:1192` · `app/chamados/reconciliador.py:1710` · `app/chamados/reconciliador.py:1766` · `app/chamados/reconciliador.py:1951`
-
-As novas capturas registram tentativa ou preservam a falha para relançamento. A nova rota financeira alcança a invalidação antiga, que converte erro em `0` e cujo retorno é ignorado. As capturas de rejunção, precedência e trilha de estado continuam alcançáveis dentro da unidade. `app/chamados/reconciliador.py:1833` · `app/chamados/reconciliador.py:1999` · `app/chamados/reconciliador.py:2024` · `app/chamados/veredito_lavrado.py:266` · `app/chamados/veredito_lavrado.py:305` · `app/ponto/portas/celula.py:1251` · `app/ponto/services/fechamento.py:2139` · `app/chamados/rejuncao.py:88` · `app/chamados/rejuncao.py:107` · `app/ponto/services/cartorio.py:2273` · `app/chamados/models.py:306` · `app/chamados/models.py:2337`
-
-Os cinco mutantes abaixo passaram 11/11 no C27 fila após aplicação em memória. Sobrevivência no recorte ORM de 262 [nao verificado]. `app/chamados/tests/e4_catracas.py:5` · `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:27`
-
-| Sítio | De → para |
-|---|---|
-| `app/chamados/reconciliador.py:1704` | Comparação de alias/schema do pedido financeiro → `if False:` |
-| `app/chamados/reconciliador.py:1827` | Comparação da conexão/schema antes da baixa → `if False:` |
-| `app/chamados/veredito_lavrado.py:308` | `unidade.falhas_s2.append(exc)` → remover do ramo da falha do `p.save()` |
-| `app/chamados/reconciliador.py:1864` | `politica.get('celula')` → `evento.celula_id` |
-| `app/chamados/reconciliador.py:1799` | `pk__gt=evento.pk` → remover o filtro de precedência da publicação usada como prova |
-
-## 11/12 21:33 · sessao b9cab78d9a3c · - · - · origem=Ronald (tmux)
-
-Conferi o SHA `403ca82e6c720c43bbbf948fe851593aeae6295f` no worktree indicado. O diff a partir da c42 edita 12 arquivos, seis de produção e seis de teste. Os de produção são `chamados/reconciliador.py`, `chamados/signals.py`, `chamados/veredito_lavrado.py`, `escala/services/regeneracao.py`, `ponto/management/commands/gerar_celulas.py` e `ponto/portas/celula.py`. Zero migrations e zero hunks em `turnos.py`, `escala/models.py`, `motor_calculo_v2.py`, `fechamento.py`, `folha/export.py` ou `core/juizes.py`. `diff_c42_c69b.patch:1`
-
-**Competência exportada e guarda.** A execução financeira chega ao escritor mensal com o novo `pedido_regen`. O ramo `relavra` pula a pré-checagem K6 dos pedidos de cadastro e entra no escritor mensal existente, que volta a aplicar a guarda de 09/2026 e seus vetos. O escritor lê motivo e autoria do envelope, inclusive na trilha de veto. Os hashes do gravado e do TXT em produção ficam [nao verificado]. `app/chamados/reconciliador.py:1968` · `app/chamados/reconciliador.py:1994` · `app/ponto/services/fechamento.py:39` · `app/ponto/services/fechamento.py:765` · `app/ponto/services/fechamento.py:795` · `app/ponto/services/fechamento.py:1142` · `app/ponto/services/fechamento.py:1608`
-
-**Leitores e diferenças observáveis.**
-
-- Cron, comando e vigias leem fila, contagens e pendências. Fábrica e ponta recebem o lote admitido pela identidade da lavra. Na batida, a varredura pode adiar a escrita se a publicação ainda pertence à fila. O save que publica ganhou um SELECT. Custo medido na pista [nao verificado]. `app/config/crons.py:394` · `app/chamados/management/commands/consumir_eventos_celula.py:68` · `app/chamados/management/commands/reconciliar_chamados.py:70` · `app/ponto/services/lastro.py:465` · `app/ponto/services/vigia_de_hora.py:108` · `app/chamados/reconciliador.py:1822` · `app/ponto/signals.py:241` · `app/chamados/reconciliador.py:820` · `app/chamados/reconciliador.py:2174` · `app/ponto/portas/celula.py:1330`
-- Emitem eventos a abertura e criação de chamado, a pergunta que acorda a célula, o núcleo, o vigia, os signals e a porta do cartório. A foto E4B inclui todo o JSON de `EventoCelula`. Prova de composição dessa foto com o envelope novo [nao verificado]. `app/chamados/models.py:1047` · `app/chamados/models.py:1166` · `app/chamados/models.py:3892` · `app/ponto/nucleo.py:97` · `app/ponto/services/vigia_de_hora.py:124` · `app/chamados/signals.py:241` · `app/escala/models.py:1832` · `app/ponto/services/cartorio.py:2039` · `app/chamados/services/foto_e4b.py:261` · `app/chamados/services/foto_e4b.py:280`
-- Regeneração alcança POST de edição, folgas, cadastro futuro, cadastro de escala, vínculo, signals de escala, comando e restauração. `RuntimeError` novo recusa marcação de cobrança órfã fora do `default` e escapa de `engolir` quando o callback encontra conexão/schema diferente na regeneração ou no pai. O selo ORM adultera o envelope na própria conexão. Teste de callback com troca real [nao verificado]. `app/ponto/views.py:3719` · `app/escala/folgas.py:456` · `app/ponto/services/cadastro_futuro.py:51` · `app/escala/services/cadastro_tipo.py:383` · `app/colaboradores/services/vinculo.py:915` · `app/escala/signals.py:73` · `app/ponto/management/commands/gerar_celulas.py:264` · `app/ponto/management/commands/gerar_celulas.py:326` · `app/ponto/portas/regen_exportada.py:269` · `app/ponto/portas/celula.py:670` · `app/chamados/signals.py:417` · `app/ponto/tests/test_folha_online_defasagem.py:597`
-- S2 e materialização iteram a consulta que passa a ser lista dentro da unidade. Janelas e carimbos de regeneração também alimentam triagem, cartório, lastro, o comando supra-juiz e a conferência da órfã. O dublê vizinho E4B oferece apenas `reconciliar_chamados_colab` e `.filter().exists()`, enquanto o receiver agora usa `retratar_premissa_morta_colab` e `.using().values_list()`. Execução desse teste vizinho [nao verificado]. `app/chamados/models.py:331` · `app/chamados/services/materializacao.py:2409` · `app/chamados/services/materializacao.py:2417` · `app/chamados/veredito_lavrado.py:265` · `app/ponto/services/triagem_batida.py:591` · `app/ponto/services/cartorio.py:1217` · `app/ponto/services/lastro.py:423` · `app/ponto/management/commands/supra_juiz.py:148` · `app/escala/services/regeneracao.py:181` · `app/chamados/tests/test_e4b_c4v7_memoria.py:132` · `app/chamados/tests/test_e4b_c4v7_memoria.py:321` · `app/chamados/signals.py:397`
-
-**Achados.** Pedido de regeneração associado a célula pode passar a falhar em todas as tentativas quando a foto foi superada. A porta já emite esse pedido e o consumidor agora recusa o hash antigo, sem verificar entrega financeira substituta. A relavra de mesmo dia testada usa eventos só de política. `app/ponto/portas/celula.py:470` · `app/ponto/portas/celula.py:1192` · `app/chamados/reconciliador.py:1945` · `app/chamados/reconciliador.py:1953` · `app/chamados/reconciliador.py:1724` · `app/ponto/tests/test_folha_online_defasagem.py:537`
-
-Um legado ambíguo A pode ficar pendente enquanto um evento válido B do mesmo colaborador autoriza a varredura. Ela consulta todos os chamados do colaborador e admite A quando sua célula sem publicação retorna `()`. Se o fecho relavrar A, a porta pode persistir pedido por uma publicação nova com despacho ordinário. O teste de legado apaga a célula e não inclui B. Reprodução ORM [nao verificado]. `app/chamados/reconciliador.py:1784` · `app/chamados/reconciliador.py:1814` · `app/chamados/reconciliador.py:1261` · `app/chamados/reconciliador.py:92` · `app/chamados/reconciliador.py:103` · `app/ponto/portas/celula.py:1341` · `app/ponto/tests/test_folha_online_defasagem.py:175`
-
-O `except` novo do mensal retém a exceção para invalidar e relançar. O caminho novo de invalidação alcança o fallback preexistente `return 0`. Se o mensal devolve veto tipado `competencia_entregue`, a exceção interna da invalidação pode virar zero ignorado e o pedido receber `recalculado_em` e baixa. O teste do fluxo usa um dublê de invalidação. `app/chamados/reconciliador.py:1999` · `app/chamados/reconciliador.py:2003` · `app/chamados/reconciliador.py:2021` · `app/chamados/reconciliador.py:1725` · `app/ponto/services/fechamento.py:2139` · `app/ponto/tests/test_folha_online_defasagem_c27_fila.py:232`
-
-**Arquivos compartilhados.** `turnos.py` tem histórico comum entre PAR e DIA e está fora do diff desta obra. `escala/models.py` fornece a porta e o modelo do outbox já existentes. A localização exata do diff da obra INTERVALO fica [nao verificado] pelo material admitido, e o aval estabelece validação no cadastro, sem mecanismo novo no motor, fechamento ou pauta. `app/docs/RELATO.md:4432` · `app/docs/RELATO.md:4235` · `app/escala/models.py:1832` · `app/escala/models.py:1854` · `x_aval_menos_e_mais.txt:1` · `diff_c42_c69b.patch:1`
-
-## 11/12 21:33 · sessao cfc0926791d4 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-**Entrega parcial. Bloqueia 2.** O [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:1) reúne o parecer dos cinco bloqueios, os REDs, o comando de teste e a mensagem de commit. [nao verificado]
-
-- **PARE de censo no C6.** A carga real falha no legado sem `data_evento` e entrega só a primeira candidata do slot sem vínculo. A fixture antiga também espera que uma batida futura encerre a pergunta. [Carga do C6](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/chamados/services/carga_pergunta_viva.py:134) · [Seletor do slot](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/chamados/services/carga_pergunta_viva.py:167) · [Fixture](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/chamados/tests/test_e3_c8b_sem_banco.py:432)
-- **Execução.** A repetição final passou com 81 testes em memória. O comando Django parou na importação de `django.core`. X1 com ORM e suíte inteira [nao verificado]. [Recortes](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:28) · [manage.py](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/manage.py:11) [nao verificado]
-
-Os seis mutantes falharam por asserção, sem erros. Eles restauram a pré-adoção em toda a grade, aceitam a janela civil como prova do P13, removem o teto temporal, forçam `dia_trab=True`, repetem a identidade do primeiro período no mapa O111 e limitam `nao_decide` à noturna. [Patches e asserções](/home/ronald/wt-codex-dia-da-batida-juiz-unico-175937/app/r.md:44)
-
-## 11/12 21:29 · sessao 313b816bf79b · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
-
-Corrigi a fixture mudando o início do vínculo inativo `MORTA` para 06/12. A célula continua vinculada a `MORTA` para o mesmo colaborador. Conferi que os oito pares `(colaborador, data_inicio)` são distintos e que as asserções permanecem intactas. [Fixture](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:101)
-
-Os quatro patches passaram em `git apply --check` e ficaram sem aplicação na árvore. Cada patch identifica o teste que deve falhar pelo motivo indicado. [Relatório](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:7) [nao verificado]
-
-- **M1** restaura a conversão direta do semanal e deve provocar `ValueError` no GET. [m1.patch](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/mutantes_c19/m1.patch:2)
-- **M2** trata semanal inválido como folga e deve produzir `SEM_DIA` onde o teste espera `LIMBO`. [m2.patch](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/mutantes_c19/m2.patch:2) [nao verificado]
-- **M3** volta a recusar HPD com pausa de 15 minutos e deve provocar `ValidationError` no `save()`. [m3.patch](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/mutantes_c19/m3.patch:2)
-- **M4** omite escalas personalizadas e deve retornar `[]` onde o teste espera `('Seg', 15, 60)`. [m4.patch](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/mutantes_c19/m4.patch:2) [nao verificado]
-
-A suite Django e os quatro RED seguem para o Code e o Opus [nao verificado]. O comando e a mensagem de commit estão no [r.md](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:16). [nao verificado]
-
-_12253 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12257 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

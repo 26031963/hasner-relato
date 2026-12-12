@@ -2336,6 +2336,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 21:51 colhido COMPETENCIA-PAGA-UM-JUIZ laco_f20 (21:50 rc=0): DECIDIDO PELA LEI CLAUDE.md 7b, L-001/L-002/L-007: (ii) REDUZIR ESCOPO | contestavel -- saem SLA/pauta individual da cobranca e chamados/0061; ficam K10, D3/cartorio, K9 no atomic, FURO4, folha/0014 sem a 09, 27 casos. Conferido e aplicado: DESPACHO COMPETENCIA-F21: construtor -> Codex (wt -091131 sobre 0cbd15d94). Corte 'juiz competencia_ja_paga nasce' (PROMPTS.md:2328) vai ao CORTES.md no commit de integracao.
 - 21:51 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c71 (21:48 rc=0): bloqueia 1 (so o selo c42 fora do censo), itens 1-4 e M14-M18 mortos em memoria; commit 9d9f67d44 na wt -210422. Decisao tecnica (PARADA 5): censo ampliado a test_e4b_c42_recalculo_regen.py. DESPACHO FOLHA-C72: construtor -> Codex.
 - 21:54 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 construtor_c20 (21:53 rc=0): bloqueia 3 -- juiz da main restaurado (commit 383fd8547), m1..m3 mortos em memoria; 3 testes da obra afirmavam a ausencia da guarda (157 sem recusa, override 9h/15min salvo, fixture do DP pelo save). Decisao tecnica (PARADA 5, corte 1615 (1)+(2)): inverter o da 157, legado montado sem save validado. DESPACHO INTERVALO-C21: construtor -> Codex.
+- 21:56 colhido COMPETENCIA-PAGA-UM-JUIZ construtor_f21/r.rc (21:53 rc=0) bloqueia 7: parou no censo (pedia chamados/models.py, disputa_admin.html, chamados_tags.py; caminhos de relavra_via/cartorio/celula_veredito_velho errados no brief). PARADA 5: censo admitido (retirada da origem tipada e da interface individual = itens 1/6 do laudo f20). DESPACHO COMPETENCIA-F22: construtor -> Codex (construtor_f22).
+- 21:57 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_a13/r.rc (21:55 rc=11): 315 testes, 6 F + 1 E (catraca derivacoes_de_dia 50->49 sem registro, selo c8c:162, NameError cob_status resto35a3:131); 6 mutantes mortos, m02/m03 p13 nao aplicaram. DESPACHO DIA-A14: construtor -> Codex (construtor_resto35a14).
+- 21:57 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c72/r.rc (21:55 rc=0) bloqueia 1 (so falta o recorte ORM): commit 1a84b4fd5; recorte_c72 lancado (candidata + M14-M19).
+- 21:58 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 construtor_c21/r.rc (21:57 rc=0) achado (so falta o recorte Django): 3 testes invertidos para provar a recusa (157 e hpd 9h/15min) e o legado listado ao DP; commit 8cdf4cb52; recorte_c21 lancado (candidata + m1-m3 + inteira se verde).
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7634,6 +7638,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**11/12 21:54:44 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ec17252203 (309 car., na trilha privada)
 
 **11/12 21:18:41 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3f58fc44c2 (144 car., na trilha privada)
 
