@@ -2484,6 +2484,8 @@ DESPACHO ATOMICIDADE-PORTA-NO-MAIN: censo/cura sitio a sitio -> Codex (leitura_a
 - 02:47 colhido ATOMICIDADE-PORTA-NO-MAIN volta_comboio3/r.rc (02:45 rc=1): ruff 0, disjuntor 0; selo alarme VERDE no bwrap (crontab em /var/tmp + SELOS_HOST_CRONTAB) -- SELO-ALARME-NO-BWRAP-1212-0058 curado na volta; unico vermelho = test_b3_solta_sozinho.sh herdado da base (c_declaracao_de_duas_obras passo 7, fixture final_c9/opus.md x LAUDO_NOME_RE), cura com o construtor opus dos selos herdados (02:34); comboio travado por ele
 - 02:47 superado ATOMICIDADE-PORTA-NO-MAIN volta_comboio3/r_rc9 (02:3x rc=9): caminho errado do sed, relancada por heredoc
 - 03:09 colhido HOOK-STOP-9G-1012-1335 construtor_selos (handback opus, sem commit: B1 negou as ferramentas): test_b3_solta_sozinho VERDE (fixture final_c9/opus.md -> laudo_opus.md; RED rc=2 / verde rc=0 357 s; recibo-le-a-prosa morre no passo 7); test_codex_n_vagas: m5_gate vira prova de TRANSICAO (RED/verde 3x, mutante gate_solta morre) + caso c_enc_limpa para a guarda #V:enc_limpa (mutante morre); rodada inteira do n_vagas e tempo total do censo ainda rodando na wt (teto 03:19 e ~03:39); commit na copia so depois deles (nao mexer na wt com selo rodando). Decisao #V x #G do enc_limpa = PARADA 5: fica o caso no n_vagas (dentro da linha ARQUIVOS, sem tocar a petrea codex_pergunta.sh) | contestavel
+- 03:19 HOOK-STOP-9G-1012-1335: n_vagas inteiro rc=124 em 2401 s (0 FALHA ate o corte); curas commitadas na copia ff1828c78 (msg do construtor, padrao=selo) e cherry-pick no comboio (c39b68025). Lacuna: suite_impacto_host.sh:13 da 300 s por selo e n_vagas (>2400 s) e censo (~3500 s) nunca cabem, nem na base -- toda volta/inteira vermelha por tempo
+- 03:19 DESPACHO HOOK-STOP-9G-1012-1335 teto-host: leitura -> Codex (LEI-PELO-CODEX (a): lei viva responde o teto de selo de host? mudar suite_impacto_host conta como mudar a volta_intermediaria?) logs/HOOK-STOP-9G-1012-1335/leitura_teto_host
 - 14:35 colhido CUSTO-DE-COORDENACAO-TURNOS-1012-0235 opus final i5 REPROVA ACHADO (arvore=748b19d0a): estado ainda roda rc_sem_colher e vagas por subprocess; RED usa hook como oraculo; quem-mais-le sem vercodex -> construtor_i6 lancado 14:35
 - 14:36 DESPACHO VERMELHO-DE-BASE-0612-2210: leitura_smoke_favicon -> Codex (smoke ausencia falha na inteira_f2c1 por Fetch.fulfillRequest do favicon, mesma forma curada em 57bd90790; 2x tambem em DIA inteira_c20)
 - 14:36 aval HOOK-STOP-9G-V2-1012-1431 e V3-1012-1436 recebidos (V3 substitui V2): PROMPTS+BACKLOG; item 1 = PAREI ! CLEAR neste commit; "python3 -" 5,8 GB 14:03:19 = Bash da propria sessao (import disjuntor, agentes_sem_entrega sobre o jsonl real); OOM 03:00 = mesma classe (16 s apos compact_boundary, leitura inteira do transcript); registro 2x do hook_stop a justificar na sessao nova
@@ -7782,6 +7784,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 03:18:22 disjuntor (NEGOU B1)** -- agente aca77d6daf1fcc2b2 -- ToolSearch -- alvo sha1:da39a3ee5e (0 car., na trilha privada)
+
+**12/12 03:18:10 disjuntor (NEGOU B1)** -- agente aca77d6daf1fcc2b2 -- Bash -- alvo sha1:4ee7bf3abb (100 car., na trilha privada)
 
 **12/12 03:08:24 disjuntor (NEGOU B1)** -- agente aca77d6daf1fcc2b2 -- Read -- alvo sha1:9130f1898b (87 car., na trilha privada)
 
