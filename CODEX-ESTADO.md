@@ -1,7 +1,172 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 19:18** · publicado em **12/12/2026 19:19** (UTC-3)
+> Ultima resposta processada: **12/12/2026 19:29** · publicado em **12/12/2026 19:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 19:29 · sessao 20b9b0706d91 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | proximo: devolver ao chat a redação do gatilho de pouso | onde: x_texto_proposto.txt:2 [nao verificado]
+
+**Impedimento.** A proposta escreve “só depois do pouso da c34, hoje na volta c35”. A ressalva deixa ambíguo qual pouso libera o construtor do saldo. O aval e sua entrada no vivo exigem o pouso da **c34**. A substituição formal por c35 está [nao verificado]. Para registrar, use a condição literal “construtor do saldo só depois do pouso da c34”. `x_texto_proposto.txt:2` · `x_aval.txt:1` · `x_vivo.md:7` · `x_decisao_laco_saldo.md:9` [nao verificado]
+
+**Conferido.** A proposta traz exatamente os oito itens da linha 49 viva: gravação parcial do HPD e do modo com `save(update_fields=...)`, chave `'00'`, personalizada vazia, CSVs e folgas legados, meio par, agregação de erros, geometria de legado no quadro e ampliação da faixa de 15. Também reproduz a medida do aval: em produção, 12/12 às 18:31, **0 `TipoEscala` em modo fixo sem par de intervalo escalar ou HPD**. `x_texto_proposto.txt:2` · `x_laco_c33_numerado.md:49` · `x_vivo.md:9` · `x_aval.txt:1`
+
+**Nome, destino e escopo.** O acréscimo usa `fatia 2/?` na descrição, na segunda coluna, e preserva o ID `INTERVALO-ABAIXO-DO-MINIMO-1112-0912`. A linha viva contém o histórico da entrega, sem fatia numerada ou saldo anterior que o acréscimo repita ou contrarie. A proposta põe os oito itens na fila e preserva o escopo da entrega. O brief da c35 fica para a etapa definida pelo laço. `x_fatia_no_nome.txt:1` · `x_texto_proposto.txt:1` · `x_texto_proposto.txt:2` · `x_vivo.md:2` · `x_decisao_laco_saldo.md:7`
+
+**Observações.** O `?` segue a regra para total contratual [nao verificado]. A confirmação formal do ordinal `2`, o método da medição e o pouso estão [nao verificado]. A linha 2928 da cópia é `TELA-14`. O destino desta conferência é a linha canônica no extrato vivo das 19:28. `x_fatia_no_nome.txt:1` · `x_decisao_laco_saldo.md:9` · [app/docs/BACKLOG.md:2928](/home/ronald/codex_ws/8efc5be9a768f3af28ebad80ed8dd8fdecbcc54a/app/docs/BACKLOG.md:2928) · `x_vivo.md:1` · `x_vivo.md:2`
+
+## 12/12 19:26 · sessao af0fec468e94 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · leitura · origem=Code
+
+RESUMO: achado | proximo: CONTINUAR: conferir o saldo separadamente e fechar o aceite da c35 antes de relançar o construtor | onde: x_brief_c35.md:17
+
+**DECIDIDO PELA LEI — PARADA 3(c) e L-004 | contestável.** O laço dispara: a quarta e a quinta conferências deram `bloqueia 1` no mesmo arquivo e na mesma linha. A quinta confirma que o achado da quarta foi corrigido. O achado atual se resolve explicitando a resposta para horário inválido no brief. A c35 já segue o redesenho B da implementação, com a mesma entrega de trava no cadastro e quadro para o DP. O Code confere, aplica e registra a decisão do laço antes de abrir construtor novo. `x_conferencia_4a_1913.md:1` · `x_conferencia_5a_1916.md:1` · `x_conferencia_5a_1916.md:5` · `x_laco_c34.md:3` · `CLAUDE.md:204` · `CLAUDE.md:208` · `app/docs/LEIS.md:62`
+
+### 1. Aval e BACKLOG
+
+O aval diz literalmente: **“ANTES de executar: Codex verificador confere contra o laco_c33/r.md e o BACKLOG vivos; divergencia volta ao chat sem executar.”** O ato autorizado é registrar, na linha canônica da obra, a próxima fatia com o saldo da linha 49 e a medida das 18:31. O veto à mudança de escopo da c34 e a condição de pouso para abrir o construtor do saldo são expressos. A contradição D1/D5 pertence à conferência do **brief da entrega c35**. O registro no BACKLOG depende do confronto entre saldo, BACKLOG vivo, medida e condições literais do aval. `x_aval.txt:1` · `x_laco_c33_numerado.md:49` · `x_brief_c35.md:17` · `x_brief_c35.md:21` · `CLAUDE.md:31`
+
+O texto proposto contém os oito itens da linha 49 e o zero reportado às 18:31 para `TipoEscala` em modo fixo sem par escalar ou HPD. Para a proposta coincidir com o aval, use **“construtor do saldo só depois do pouso da c34”** e **“Medido em produção 12/12 às 18:31”**. A troca formal de `c34` por `c35`, o pouso, a autoria da medição e o método da sonda estão [nao verificado]. A segunda coluna é o lugar de `fatia k/N`, com o ID intacto. `2` é o ordinal proposto e sua confirmação está [nao verificado]. O aval de nome prevê `?` quando o contrato não define o total. `x_texto_proposto.txt:1` · `x_texto_proposto.txt:2` · `x_laco_c33_numerado.md:49` · `x_aval.txt:1` · `x_fatia_no_nome.txt:1` [nao verificado]
+
+O extrato das 19:05 mostra a linha-alvo em `BACKLOG.md:2928`, o aval em `PROMPTS.md:3853` e o relançamento da **entrega** c35 na sequência operacional. Na cópia, a linha 2928 é `TELA-14` e `PROMPTS.md` termina na 3670. O estado vivo posterior ao extrato, o `laco_c33/r.md` original e a identidade Git da cópia estão [nao verificado]. A conferência literal do registro cabe ao Code contra os arquivos vivos. `x_vivo.md:1` · `x_vivo.md:9` · `x_vivo.md:11` · `x_vivo.md:18` · `x_vivo.md:20` · `app/docs/BACKLOG.md:2928` · `app/docs/PROMPTS.md:3670` · `x_aval.txt:1`
+
+### 2. Primeiro par inválido na base
+
+O caso abaixo usa `25:00` em uma das pontas da pausa, a outra ponta preenchida, os demais campos válidos e nenhuma recusa anterior. No escalar, as duas pontas são `TimeField`. No HPD, o campo é JSON e a validação de `hii` e `hfi` ocorre no modelo. `app/escala/models.py:52` · `app/escala/models.py:203` · `app/escala/models.py:347` · `app/escala/models.py:685`
+
+| Porta | Primeiro par escalar | Par do HPD |
+|---|---|---|
+| Wizard | **Exceção na edição.** `_hora` mantém `25:00` como texto. O `save()` deriva `fixo` pela presença do par. Quando a validação chega a `clean()`, o piso tenta ler `.hour` e o `AttributeError` escapa da captura de `ValidationError`. A escrita fica antes de `super().save()`. `app/escala/views_wizard.py:25` · `app/escala/services/cadastro_tipo.py:31` · `app/escala/services/cadastro_tipo.py:231` · `app/escala/services/cadastro_tipo.py:309` · `app/escala/models.py:605` · `app/escala/models.py:611` · `app/escala/models.py:790` · `app/escala/models.py:798` · `app/escala/views_wizard.py:110` | **Recusa com motivo.** O JSON chega ao modelo, que recusa na conversão, antes de medir o par. A view trata o `ValidationError`. `app/escala/views_wizard.py:53` · `app/escala/services/cadastro_tipo.py:267` · `app/escala/models.py:685` · `app/escala/models.py:701` · `app/escala/views_wizard.py:110` |
+| Admin | **Recusa de formulário.** O horário escalar passa pelo campo do `ModelForm`. O valor recusado fica no erro do formulário e o POST inválido fica sem gravação. `x_laco_c34.md:13` · `app/escala/admin.py:8` · `app/escala/services/cadastro_tipo.py:376` | **Recusa de formulário pelo erro do modelo.** Um JSON bem formado com `25:00` dentro dele chega à validação do HPD, que devolve o motivo de horário inválido. `x_laco_c33_numerado.md:15` · `app/escala/models.py:203` · `app/escala/models.py:685` · `app/escala/services/cadastro_tipo.py:376` |
+| `full_clean()` direto | **Exceção se o modo for `fixo`**, que é o default. O `clean()` mede o primeiro par e o acesso a `.hour` encobre o erro do campo. Com modo explicitamente `duracao`, esses dois validadores deixam de ler o par escalar e o resultado é **recusa de campo**. O `full_clean()` direto usa o modo da instância, enquanto a derivação ocorre no `save()`. `x_conferencia_5a_1916.md:3` · `app/escala/models.py:103` · `app/escala/models.py:605` · `app/escala/models.py:608` · `app/escala/models.py:641` · `app/escala/models.py:790` | **`ValidationError` de forma**, com `horarios_por_dia[<chave>]: horario invalido (use 'HH:MM').` A conversão precede tanto o piso quanto a geometria escalar. `app/escala/models.py:214` · `app/escala/models.py:350` · `app/escala/models.py:685` |
+
+Na criação pelo wizard, alguns tipos também fazem aritmética com os textos antes do `save()`. `25:00` passa por essa aritmética quando os componentes são numéricos e alcança a falha descrita se chegar ao modelo com o par completo. Outros formatos podem falhar antes, na conversão do serviço. A execução independente das portas, a mensagem localizada do `TimeField` e um HTTP 500 observado estão [nao verificado]. `app/escala/services/cadastro_tipo.py:285` · `app/escala/services/cadastro_tipo.py:297` · `app/escala/services/cadastro_tipo.py:309` · `x_laco_c34.md:13`
+
+**O `AttributeError` é um defeito no caminho da recusa.** O contrato da c34 já dá a resposta de aceite, “Horário inválido conserva o erro do campo”. O RED publicado usa o **segundo** par porque a c34 passou a lê-lo. O primeiro par escalar precisa de caso próprio porque a **base** já o lê. No HPD, o erro de forma existente já satisfaz a regra. `CLAUDE.md:22` · `CLAUDE.md:24` · `app/docs/LEIS.md:138` · `x_laco_c34.md:26` · `x_laco_c34.md:38` · `app/escala/models.py:611` · `app/escala/models.py:685`
+
+### 3. D1 e D5 prontos para colar
+
+> **D1 —** Em `clean()`, preserve a ordem da base: semanal, validação de cada entrada do HPD na ordem do mapa, piso do padrão, geometria original do primeiro par e demais checagens existentes. Preserve os aceites e as recusas válidas da base, com a mensagem original, observadas estas mudanças: (a) D3 dispensa exclusivamente o piso de 60, no padrão e no HPD, inclusive nas recusas que já existiam; (b) D4 julga o piso do padrão fixo de jornada bruta acima de 360 minutos pela soma dos dois pares escalares quando o primeiro existe e os dois são completos e utilizáveis. Se a soma ficar abaixo de 60 com a flag desligada, a mensagem do juiz usa o total somado; (c) D5 preserva a recusa de horário inválido e faz prevalecer seu motivo quando a leitura do valor rejeitado encobriria esse erro com uma exceção. Preserve o piso antigo de cada HPD explícito, inclusive em folga nominal e com chave `'01'`, e o piso do padrão explícito que a base já julgava, mesmo quando houver HPD válido. Depois das checagens existentes, aplique a recusa de forma de D10, a geometria estendida de D4 e, por último, o piso novo de D2, no mesmo juiz de piso. Esses são os únicos motivos novos de recusa para dados aceitos pela base. A dispensa de D3 alcança apenas o piso de 60.  
+> **D5 —** Nas checagens de cadastro, horário escalar que o campo rejeita fica fora da medição, da soma e da geometria. Vale o erro do próprio campo, tanto no primeiro quanto no segundo par. Um par com horário rejeitado fica inválido e a gravação é recusada com esse motivo. No Admin vale o erro do formulário para o escalar e, no wizard e em `full_clean()`, vale o erro da validação do modelo quando o valor chega a ela. No HPD, preserve a recusa de forma e a mensagem que a conversão da entrada já devolve, antes de medir seu piso. A regra vale com ou sem a flag e em qualquer duração de jornada.
+
+`x_brief_c35.md:17` · `x_brief_c35.md:18` · `x_brief_c35.md:25` · `x_laco_c33_numerado.md:31` · `x_laco_c34.md:25` · `x_laco_c34.md:26` · `x_laco_c34.md:38` · `x_laco_c34.md:40` · `app/escala/models.py:347` · `app/escala/models.py:593` · `app/escala/models.py:643` · `app/escala/models.py:685`
+
+### 4. Restante do brief
+
+| Ponto | Texto que fecha |
+|---|---|
+| **D2–D4 · seleção, corte e piso antigo** | “D2 alcança os casos ainda descobertos acima de 360 minutos brutos, com pausa abaixo de 60 e flag desligada. O calendário só é consultado para selecionar jornada longa. Julgue o HPD do dia ou o padrão quando ele fornece a jornada. Em 12x36 e 24x48 qualquer weekday pode receber plantão. Em modo fixo, ausência de janela aplicável vale zero para a guarda. Em duração, vale a duração declarada aplicável. Preserve o piso antigo dos pares explícitos, inclusive em folga e com `'01'`, e o do padrão que a base já julgava. Até 360, preserve a medição original e o piso 15 onde já aplicado.” Para D4, explicite que a segunda janela deve estar dentro do turno e seguir a primeira, admitida a contiguidade. No plantão integral, `1440` vale para o fim do **turno**. O retorno da pausa na hora da entrada continua recusado. `x_brief_c35.md:18` · `x_brief_c35.md:20` · `x_laco_c33_numerado.md:31` · `x_laco_c34.md:25` · `x_laco_c34.md:26` · `x_laco_c34.md:34` · `x_laco_c34.md:39` · `app/escala/models.py:608` · `app/escala/models.py:653` |
+| **D10 · referências a D1 e chave legada** | “Após as checagens da base, observados D1 e D5, recuse uma vez a colisão entre inteiro `0` a `6` e sua chave textual canônica, nas duas ordens, inclusive com pares iguais. Com flag desligada, `0`/`'0'` com 60/59 em jornada longa recebe antes o motivo do par de 59, nas duas ordens. Se a dispensa de D3 fizer o piso passar, a colisão recebe erro de forma. O inteiro isolado segue julgado. `{'0': None}` conserva a recusa de forma e a leitura operacional de presença. Preserve o julgamento antigo de `'01'`. O saneamento das chaves legadas segue em D9.” Isso elimina “salvo as duas exceções” e “quando a base aceitaria” da redação corrente de D10. `x_brief_c35.md:25` · `x_brief_c35.md:26` · `x_laco_c33_numerado.md:19` · `x_laco_c33_numerado.md:35` · `x_laco_c34.md:40` · `x_laco_c34.md:48` · `app/escala/models.py:676` · `app/escala/models.py:705` · `app/escala/models.py:862` |
+| **RED de HPD falso · c33 × c34** | “Com os demais campos válidos, caracterize o aceite anterior de `None`, `{}`, `[]`, `False`, `0` e `''`. Preserve a recusa de um valor interno nulo num mapa.” A c33 mandava recusar os quatro falsos que não são mapa. Aqui prevalecem a base e o contrato da c34, conforme a precedência escrita no brief. `x_laco_c33_numerado.md:43` · `x_laco_c34.md:40` · `x_brief_c35.md:3` · `app/escala/models.py:671` · `app/escala/models.py:683` |
+| **D6 · “resposta da base”** | “Use a mesma derivação de modo do `save()` da base no `save()` e no formulário do Admin, antes da validação do modelo.” A referência é a derivação do `save()`. O Admin da cópia usa o `ModelAdmin` e chama o serviço de gravação a partir de `save_model()`. `x_brief_c35.md:22` · `x_laco_c34.md:27` · `app/escala/models.py:776` · `app/escala/admin.py:8` · `app/escala/admin.py:11` |
+| **D7–D8 · quadro e leitores** | “O quadro, exclusivo do DP, lê o mesmo juiz com o modo gravado. Exiba uma linha por tipo com vínculo vigente hoje, início e fim inclusivos, e todas as ocorrências, com dia ou `Padrão`, declarado e piso 60. Tipo ilegível fica identificado pelo código e motivo, preservadas as demais linhas. Em `juiz_batida.py`, restrinja **os acréscimos da volta** ao que a guarda e o quadro usam. Preserve corpo, docstring, número e fonte das chamadas históricas com e sem data, a chamada O62 com o dia da célula e `eh_dia_trabalho`.” A restrição de D8 se aplica ao delta. `x_brief_c35.md:23` · `x_brief_c35.md:24` · `x_laco_c33_numerado.md:27` · `x_laco_c33_numerado.md:33` · `x_laco_c34.md:27` · `x_laco_c34.md:28` · `x_laco_c34.md:41` · `app/escala/alimentacao.py:213` · `app/ponto/juiz_batida.py:136` · `app/ponto/juiz_batida.py:409` |
+| **Censo e árvore de partida** | “`cadastro_tipo.py:231` recebe o par do wizard, `:391` é cópia e `:425` é derivação. Confira a árvore de construção antes de aplicar as referências de c34.” Na cópia lida, `admin.py` tem o Admin anterior, `intervalo_cadastrado` recebe `tipo_escala, dia=None` e `pendencias.py:135` é `pendencias_espelho`. A afirmação do cabeçalho sobre os demais arquivos da árvore de construção está [nao verificado]. Os labels citados no anexo e ausentes na cópia ficam [nao verificado] para essa árvore. `x_brief_c35.md:3` · `x_brief_c35.md:9` · `x_brief_c35.md:14` · `app/escala/services/cadastro_tipo.py:231` · `app/escala/services/cadastro_tipo.py:391` · `app/escala/services/cadastro_tipo.py:425` · `app/escala/admin.py:8` · `app/ponto/juiz_batida.py:136` · `app/relatorios/pendencias.py:135` |
+| **Provas, suíte e mensagem de commit** | “Registre os cinco REDs da c34 contra a c34, o primeiro escalar inválido contra a base no wizard e em `full_clean()` fixo, e identifique os controles já verdes na base e seus mutantes. A inteira e o Opus novo são provas de pouso. Na mensagem de commit, inclua `Fatia: k/N` em linha própria, com `OBRA: INTERVALO-ABAIXO-DO-MINIMO-1112-0912` intacta.” Isso fecha a distinção entre RED e controle, a etapa da suíte e a omissão do formato da fatia. `x_brief_c35.md:28` · `x_brief_c35.md:35` · `x_brief_c35.md:37` · `x_laco_c34.md:43` · `x_fatia_no_nome.txt:1` | [nao verificado]
+
+O cruzamento dos mutantes com os aceites da c34 e da c33 fica assim. Os casos abaixo são critérios de prova. A aplicação dos patches e a morte dos mutantes estão [nao verificado]. `x_brief_c35.md:30` · `x_laco_c34.md:34` · `x_laco_c34.md:43` · `x_laco_c33_numerado.md:39`
+
+| Mutantes | Casos que devem mordê-los |
+|---|---|
+| **M1–M4** | **M1:** POST com retorno à entrada recusa pela geometria e o controle que termina antes grava. **M2:** Admin grava o HPD curto com 15 e conserva o segundo escalar isolado. **M3:** `'01'` com 59 recusa e 60 grava, com a leitura operacional histórica. **M4:** semanal curta com CSV `'0,1,'` grava e conserva o CSV, a leitura direta conserva seu erro e a semanal vazia recusa. `x_laco_c34.md:34` · `x_laco_c34.md:35` · `x_laco_c34.md:36` · `x_laco_c34.md:37` |
+| **M5–M9** | **M5:** edição com primeiro e segundo escalares inválidos em casos separados, cada qual mostrando o erro do campo e preservando a linha original. **M6:** 361 com 59 recusa e com 60 grava. **M7:** 360 com flag ligada e 14 recusa, com 15 passa. **M8:** domingo de 24x48 com jornada longa, flag desligada e sem pausa em modo fixo deve recusar por D2. O domingo explícito de 59 com flag ligada é controle de dispensa. **M9:** padrão longo 30+30 válido grava. Preserve também os controles de 240 sem pausa, 360 com 14/15, padrão curto 10+10 e segundo par fora, sobreposto ou invertido. `x_brief_c35.md:18` · `x_brief_c35.md:30` · `x_laco_c34.md:38` · `x_laco_c34.md:39` · `app/escala/models.py:595` · `app/escala/models.py:615` |
+| **M10–M12** | **M10:** POST Admin distingue o modo enviado do modo derivado, mostra o motivo para 59 e duração zero e grava `fixo` com 60 no caso válido. **M11:** GET inclui o vínculo que termina hoje. Cubra também início hoje, deduplicação, ilegibilidade isolada e ausência de quadro para supervisor. **M12:** pares válidos, inclusive iguais, recusam por forma nas duas ordens. O controle 60/59 deve recusar **pelo piso antigo** nas duas ordens. `x_brief_c35.md:25` · `x_brief_c35.md:30` · `x_laco_c33_numerado.md:44` · `x_laco_c34.md:40` · `x_laco_c34.md:41` |
+
+**Há três provas do contrato sem mutante explícito na lista M1–M12:** soma indevida em jornada curta, salto do julgamento antigo do padrão explícito e exclusão do **início** da vigência. O texto que fecha é **“A lista M1–M12 é obrigatória. Preserve também os demais mutantes e controles exigidos pelas linhas Limites, Compatibilidade e DP/histórico da c34.”** Isso abrange, entre outros, inteiro isolado na segunda e no sábado, criação/derivação/cópia, deduplicação por vínculo, projeção do juiz pelo quadro e número **e** fonte no O62 com mudança do relógio. `x_brief_c35.md:28` · `x_brief_c35.md:30` · `x_laco_c34.md:39` · `x_laco_c34.md:40` · `x_laco_c34.md:41` · `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:157`
+
+Após esses ajustes, a leitura encontrou zero outras contradições no escopo de D9, na lista de arquivos ou nas regras de entrega. A conformidade do diff, os labels na árvore de construção e os resultados de execução ficam [nao verificado]. `x_brief_c35.md:26` · `x_brief_c35.md:32` · `x_brief_c35.md:37` · `x_laco_c34.md:48`
+
+## 12/12 19:25 · sessao c0f00a00ee44 · HOOK-STOP-9G-1012-1335 · verificador · origem=Code
+
+RESUMO: vermelho | bloqueia 2 | proximo: corrigir o texto do contrato e selar a recusa diretamente no helper, inclusive com seek inicial positivo | onde: bin/orcamento_contexto.py:90, bin/tests/test_disjuntor_agentes_em_fluxo.sh:265
+
+## 1. Bloqueios da v12 e pedidos do laço
+
+| Item | Veredito |
+|---|---|
+| **v12.1 — Saturação sem trilha** | **Fechado.** `le_cauda` levanta quando o bloco enche. O `except` existente de `agentes_sem_entrega` agora passa tipo e detalhe à `trilha` e devolve `None`. No RED v12, `passa_do_teto`, `enche_no_fim` e `truncado` já davam `None`, com zero avisos. No GREEN, cada chamada deixa um aviso. A v12 criou a recusa por saturação e perdia o diagnóstico. Os produtores demonstrados são append e truncamento do selo. `bin/orcamento_contexto.py:92–102` `bin/disjuntor.py:506–516` `bin/tests/test_disjuntor_agentes_em_fluxo.sh:224–231,254–280` `x_red_contra_v12.txt:6–10` `x_green.txt:6` |
+| **v12.2 — Limite físico e documentação** | **Parcial.** A v13 mantém a leitura da v12 e corrige a distinção entre pedido, retorno e coexistência dos dois blocos. Ainda descreve incorretamente o teste de leitura curta e atribui ao piso uma garantia sobre o fim do arquivo que a leitura só dá para o EOF observado. É o **bloqueio 1** abaixo. `bin/orcamento_contexto.py:84–102,344–364` |
+| **Laço — Aviso da própria chamada e deslocamento exato** | **Fechado.** O selo busca o aviso no trecho acrescentado pela chamada. `janela_exata` compara diretamente bytes e offset: arquivo inicialmente com `N+14`, append de quatro bytes, retorno `(fora[-N:], 18)`. Os mutantes de offset M5 e M7 caem. `bin/tests/test_disjuntor_agentes_em_fluxo.sh:248–266,278–280` `x_mutantes.txt:5,7` |
+| **Laço — Prova do pedido e da recusa física** | **Parcial.** O selo registra diretamente um `read(2N)` nos dois casos de bloco cheio. Ambos começam com seek em zero e observam a recusa por meio de agentes e do aviso genérico de `OSError`. A recusa do próprio helper e o pedido com seek positivo ficam sem essa prova. É o **bloqueio 2** abaixo. `bin/tests/test_disjuntor_agentes_em_fluxo.sh:204–229,248–280` `bin/orcamento_contexto.py:92–102` |
+| **Laço — Mensagem do commit** | **Parcial.** Os recibos sustentam os REDs citados e a v13 descreve o EOF observado. A mensagem dá por concluída uma prova mais ampla que a do selo e deixa implícita a comparação com a v12. Entra no **bloqueio 1**, junto com o texto do contrato. `x_msg_commit.txt:3–15` `bin/tests/test_disjuntor_agentes_em_fluxo.sh:252–280` |
+
+## 2. Respostas da v13 contra a v12
+
+Os dois leitores mantêm os mesmos valores. Agentes acrescenta um efeito de trilha na falha de obtenção da cauda. O helper muda o texto do `OSError`. O piso continua devolvendo `None` na falha, e o hook mantém `piso_pendente` porque só o consome com inteiro positivo. No B1, `None` omite `TaskStop`. Na guarda de `/clear`, some o impedimento por agente, depois da checagem independente de DIFF/apply. `x_delta_v12_v13.patch:1–49` `x_red_contra_v12.txt:3–6` `x_green.txt:3–6` `bin/disjuntor.py:506–524` `bin/orcamento_contexto.py:352–364` `bin/hook_stop_fila1.py:1275–1285,1419–1426,1715–1719`
+
+## 3. Trilha, falha e repetição
+
+- **Escrita e leitura.** `agentes_sem_entrega` chama `disjuntor.trilha`, que apenda em `logs/sessao/disjuntor.log` sob `HOOK_STOP_RAIZ` ou a raiz da cópia. A e F leem o `AVISO`. O ESTADO percorre o mesmo arquivo e filtra `NEGOU`, `FALHA`, `DISJUNTOR`, `LIBERA` e eventos do censo. Cada aviso acrescenta uma linha que esses leitores percorrem. A guarda e B1 consomem o retorno de agentes. `bin/disjuntor.py:138–139,210–231,509–516,4425–4433,4495–4499,4540–4544` `bin/tests/test_disjuntor_agentes_em_fluxo.sh:89–94,254–259` `bin/hook_stop_fila1.py:1280–1285,1715–1719`
+- **Falha da própria trilha.** O `sobe=False` padrão contém falhas de criação do diretório, abertura, escrita ou fechamento. O `None` sai mesmo se o motivo não ficar gravado. A perda do diagnóstico por falha da trilha já era possível no aviso de prefixo da v12. A v13 usa a mesma porta para falhas de leitura. `bin/disjuntor.py:220–231,509–516` `x_delta_v12_v13.patch:5–20`
+- **Volume.** Uma falha persistente de abertura pode gerar aviso a cada Stop que chega ao leitor, com chamadas possíveis na guarda e em B1. O aviso de prefixo já podia repetir na v12. A v13 acrescenta os avisos de falha da cauda. A escrita limita o detalhe a 300 caracteres por chamada, sem deduplicação nem teto de arquivo nessa porta. O aviso vai ao arquivo, fora dos recados do turno e antes da comparação de borda. Rotação efetiva, frequência e esgotamento de disco em produção [nao verificado]. `bin/disjuntor.py:220–231,506–516` `bin/hook_stop_fila1.py:1150–1166,1521–1525,1715–1720,1939–1947,1970–1971`
+
+## 4. BLOQUEIO 1 — O texto ainda promete mais que o código
+
+O contrato executado é **um pedido de `2N` ao `read`**, com `N = 4 MiB`. Com `m` bytes lidos, aceita `tam - ini <= m < 2N`, devolve até `N` bytes e desloca o início pelo excedente. Um bloco cheio é recusado inclusive no EOF exato. No maior sucesso, os comprimentos do bloco e da fatia somam `3N−1`. Isso conta os dois objetos em bytes. A decodificação, a lista de linhas e os dicionários do piso aumentam a memória do leitor. O `OSError` informa bytes lidos, pedidos, offset inicial e tamanho observado. `bin/orcamento_contexto.py:65,84–109,293–316`
+
+A docstring diz que levanta se o bloco for menor que o **tamanho visto**. Um arquivo estável de 12 MiB produz um bloco de 4 MiB e é aceito, pois o teste compara com o **restante a partir do seek**. A docstring do piso ainda chama o último `compact_boundary` da janela de último do arquivo, embora um append após o EOF observado possa acrescentar outro. O cabeçalho do selo também aponta o hook para `_ler_transcript` quando ele usa `_ler_cauda`, e chama de pico a medição que subtrai dois picos. **Origem e dano:** a imprecisão do piso e do cabeçalho veio no diff contra a base. A v13 reescreveu a promessa de leitura curta e a deixou errada. Arquivo grande estável e append após a leitura são os produtores dos contraexemplos. O dano é certificar uma garantia de tamanho, atualidade ou memória maior que a implementada. A ocorrência da corrida em produção fica [nao verificado]. `bin/orcamento_contexto.py:84–102,305–316,344–364` `bin/tests/test_disjuntor_agentes_em_fluxo.sh:7–14,74–107`
+
+## 5. Arquivo que cabe na janela
+
+**Estável e com leitura bem-sucedida**, a normalização de UTF-8 e LF/CRLF/CR preserva o texto usado pelas regex e os objetos JSON em ordem. O F confirma os casos fornecidos, inclusive último registro sem quebra, JSON parcial para agentes e os dois appends pequenos que terminam antes do `read`. `bin/disjuntor.py:517–524` `bin/orcamento_contexto.py:105–109,293–308` `bin/tests/test_disjuntor_agentes_em_fluxo.sh:187–200,236–240` `x_red_contra_base.txt:13` `x_green.txt:6`
+
+**Truncamento entre `tell` e `read` diverge mesmo com ambos os tamanhos abaixo de `N`.** O selo produz isso com `os.truncate`. A base devolve `a1111111` e piso `5`. A v13 devolve `None` nos dois: nas amostras somem a entrega do agente e o segundo marco, então a base oferece uma resposta sobre evidência incompleta. Se o truncamento removesse apenas espaços ao fim, a base preservaria uma resposta útil e a v13 ainda recusaria. Essa recusa conservadora veio na v12 e foi mantida pelo laço. Produtor real de truncamento [nao verificado]. `bin/orcamento_contexto.py:92–102,352–364` `bin/tests/test_disjuntor_agentes_em_fluxo.sh:230–231,268–280` `x_red_contra_base.txt:13,21–22` `x_green.txt:6`
+
+## 6. BLOQUEIO 2 — O selo prova o limite em parte do caminho
+
+| Caso | O que morde |
+|---|---|
+| `janela_exata` | Confere bytes e offset com seek positivo. Derruba M5 e M7 e já passa na v12. `bin/tests/test_disjuntor_agentes_em_fluxo.sh:248–252` `x_mutantes.txt:5,7` `x_red_contra_v12.txt:6` |
+| `passa_do_teto` e `enche_no_fim` | Exigem um `read(2N)`, `None` e exatamente um aviso da chamada. Os recibos derrubam M1, M2, M3 e M6. Contra a v12, o que falta é o aviso. `bin/tests/test_disjuntor_agentes_em_fluxo.sh:254–266,278–280` `x_mutantes.txt:1–3,6` `x_red_contra_v12.txt:6–8` |
+| `um_byte_antes` | Exige aceitar `2N−1` e devolver offset `N−1`. Morde um erro de fronteira que rejeite esse tamanho e os mutantes de offset M5 e M7. A igualdade dos bytes é coberta em `janela_exata`. `bin/tests/test_disjuntor_agentes_em_fluxo.sh:252,267–279` `x_mutantes.txt:5,7` |
+| `truncado` e `piso_truncado` | M4 cai nos dois leitores. O aviso novo é exigido em agentes. Na v12 os dois retornos já eram `None`. `bin/tests/test_disjuntor_agentes_em_fluxo.sh:268–280` `x_mutantes.txt:4,6` `x_red_contra_v12.txt:6,9` |
+
+`Muda` usa o arquivo e o `read` reais, injeta append ou truncamento no ponto escolhido e só intercepta o caminho do transcript. A trilha abre pelo caminho real. O recorte é determinístico. O selo C fixa B3 e os disparos B1 e chama a guarda e o consumidor reais. `bin/tests/test_disjuntor_agentes_em_fluxo.sh:121–139,201–231,254–266`
+
+**Mutante sobrevivente por inspeção:** `fh.read() if ini > 0 else fh.read(2 * nbytes)`. Os testes que conferem o argumento começam em zero. No arquivo já recortado, o selo verifica um append de quatro bytes e o resultado da fatia, que esse mutante preserva. Um append grande sobre um arquivo já acima de `N` voltaria a alocar até EOF antes de recusar. Também passa um mutante que mantenha `OSError:` no aviso e troque o detalhe por texto fixo, pois F conta só o prefixo. Execução desses dois mutantes [nao verificado]. **Origem e dano:** a lacuna do seek positivo veio da cobertura da v12 e o pedido de selar o limite continua parcial. O produtor modelado é append sobre arquivo já recortado. O dano é deixar regressão de memória e tempo passar com selo verde. `bin/orcamento_contexto.py:92–102` `bin/disjuntor.py:509–512` `bin/tests/test_disjuntor_agentes_em_fluxo.sh:74–107,204–231,248–280`
+
+## 7. Aval corrigido, linha por linha
+
+| Linha | Veredito |
+|---|---|
+| **Cabeçalho, obra e pouso próprio** | **Parcial.** A obra está identificada e é instrumento de pouso próprio pela L-105. O 1615 retira o 1540 e remete à posição 3 do 1032. Conferência com `PROXIMO` e ordem viva atuais [nao verificado]. `bin/tests/test_disjuntor_agentes_em_fluxo.sh:2` `app/docs/LEIS.md:133` `CLAUDE.md:196–208` `x_aval_hook_9g_retoma_1212_1615.txt:1` |
+| **MANTIDO** | **Parcial.** Dois leitores na janela compartilhada, CLI integral e três arquivos no diff fornecido. Zero juiz novo, zero fallback novo, zero cursor persistido novo e zero `except` novo. A v12 introduziu, frente à base, um limite físico de I/O de `2N` e uma nova condição de recusa dentro dos tratamentos existentes. É um limite novo nessa comparação, derivado dos 4 MiB, sem outra régua de RSS ou configuração. A v13 o mantém conforme a decisão do laço. O aceite de que isso satisfaz a vedação literal a “teto novo”, o deploy `--sem-migrate`, a trava livre e a composição final do pouso ficam [nao verificado]. `bin/orcamento_contexto.py:65,84–109,305–316,344–364` `bin/disjuntor.py:506–524` `bin/deploy.sh:31,64` `x_aval_corrigido.txt:3,8` `x_decisao_laco_v12.md:20,26` |
+| **Corrigido 1** | **Parcial.** GREEN anexado e pré-verificação entregue aqui. Os 14 selos de host, a inteira pela pista3 com prova no SHA de pouso, o opus final com `APROVA-DIFF` e o efeito no RELATO com Stop real abaixo de 100 MB ficam [nao verificado]. A bateria e a inteira externas ficam fora da contagem. A PÉTREA manda a obra seguir com construtor opus e opus final antes do merge. `x_aval_corrigido.txt:4` `x_green.txt:1–7` `x_aval_hook_9g_destrava_1212_1032.txt:1` `CLAUDE.md:285–294` `bin/codex_pergunta.sh:293–302` `.claude/skills/raias-e-pouso/SKILL.md:67–72` |
+| **Corrigido 2** | **Entregue no código.** Recorte ou falha dão `None` com tentativa de registrar o motivo. Arquivo integral validado conserva regex, ordem de primeiro aparecimento, dedup e `[]` para ausência. A, B e F cobrem os casos citados, com a lacuna de prova do limite no bloqueio 2. `bin/disjuntor.py:506–524` `bin/tests/test_disjuntor_agentes_em_fluxo.sh:74–119,195–200,254–280` |
+| **Corrigido 3** | **Entregue para a cauda observada.** O hook usa a cauda, recusa `/clear` recortado, `compact` sem marco provado e primeiro turno elegível sem usage positivo. `None` mantém a pendência. D/E cobre os valores e chama `semear_pisos`. A flag da CLI leva à leitura integral pelo código. `bin/orcamento_contexto.py:305–385,473–482` `bin/hook_stop_fila1.py:1419–1426,1645–1648,1885–1889` `bin/tests/test_disjuntor_agentes_em_fluxo.sh:141–159` |
+| **Corrigido 4** | **Entregue em A/B.** O acréscimo de pico é medido e checado antes da asserção semântica, com limite de 49.152 KiB. Base → v13: `152448 → 4096 KiB` para agentes e `79104 → 12160 KiB` para o piso na amostra. B exige só `a2222222`. A ligação histórica com `a78af99f9` fica [nao verificado]. `bin/tests/test_disjuntor_agentes_em_fluxo.sh:74–119` `x_red_contra_base.txt:1–7` `x_green.txt:1–3` |
+| **ARQUIVOS e Commit** | **Arquivos entregues no diff anexado. Commit parcial.** Os três blobs da cópia conferem com os prefixos do diff. O vínculo da mensagem com o objeto `e0968a5b…` e a ascendência Git ficam [nao verificado]. `x_diff_inteiro_v13.patch:1–4` `x_aval_corrigido.txt:8–9` |
+
+## 8. Mensagem, LEI-AKITA e fila
+
+**Mensagem e LEI-AKITA completas na forma, parciais no conteúdo.** Os seis campos existem. Origem, testemunha da cauda observada e CLI integral, consumidores dos retornos, `juizes novos=0` e `padrao=n/a (instrumento)` conferem. Os recibos confirmam três falhas contra a v12 e 16 contra a base. A mensagem precisa explicitar que a leitura ficou igual **à v12**, descrever o que o diff inteiro muda no piso e delimitar o aviso a agentes com trilha gravável. A prova do selo precisa da ressalva do bloqueio 2. O censo dos retornos está correto. A mensagem deixa de fora os leitores do arquivo que recebem o custo das linhas adicionais. A cronologia dos REDs e os recibos nos caminhos citados pelo commit ficam [nao verificado]. `CLAUDE.md:22–32,58–66` `x_msg_commit.txt:3–15` `x_red_contra_v12.txt:6–10` `x_red_contra_base.txt:23` `bin/orcamento_contexto.py:344–378` `bin/disjuntor.py:220–231,4425–4433,4540–4544`
+
+**FILA**
+
+- **Bordas delegadas pelo laço.** Descartar a primeira linha quando `ini > 0` pode perder um `compact_boundary` inteiro e manter o piso pendente. Saturar exatamente no EOF também pode perder um piso disponível. São perdas introduzidas pelo recorte e pela recusa da v12. Já na base, um EOF parcial podia expor um ID incompleto ou deixar o piso selecionar o marco anterior. Os produtores modeláveis são alinhamento da janela, append e escrita parcial. Ocorrência real e produtor de reescrita [nao verificado]. `bin/orcamento_contexto.py:92–109,293–316,352–364` `bin/disjuntor.py:517–524` `bin/hook_stop_fila1.py:1419–1426` `x_decisao_laco_v12.md:36`
+- **Ordem no selo.** Ordenar os IDs sobreviventes ainda passaria pelos exemplos, que já aparecem em ordem crescente. A lacuna veio com o selo e foi para a fila. O produtor seria um transcript com lançamentos vivos fora da ordem lexicográfica. O dano de uma regressão seria mudar a lista e, com mais de três vivos, possivelmente os agentes exibidos pela guarda. `bin/tests/test_disjuntor_agentes_em_fluxo.sh:195–200,275–280` `bin/disjuntor.py:518–524` `bin/hook_stop_fila1.py:1282–1285` `x_decisao_laco_v12.md:37`
+- **Demais leitores do Stop.** `medir_contexto`, `ultima_fala`, `inicio_do_transcript` e o B3 incremental já tinham caminhos de leitura sem o mesmo limite. O produtor é o transcript consumido, com crescimento ou ausência de um ponto de parada cedo. O dano possível é mais RSS ou tempo. Pelo 1615, abaixo de 100 MB no Stop real a fatia vai ao BACKLOG. Acima disso, a cura segue nesta obra. Medição e enquadramento [nao verificado]. `bin/orcamento_contexto.py:142–164,189–202,398–406` `bin/disjuntor.py:906–934,2755–2765` `x_aval_hook_9g_retoma_1212_1615.txt:1`
+
+Verificação em somente leitura. `bash -n` passou. Os resultados funcionais e de RSS citados vêm dos anexos. O selo end-to-end cria e remove arquivos temporários, por isso a reexecução nesta cópia fica [nao verificado]. `bin/tests/test_disjuntor_agentes_em_fluxo.sh:21–29` `x_green.txt:1–7`
+
+## 12/12 19:19 · sessao 8acd93332175 · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code rodar a suite e conferir o RED e os mutantes | onde: app/pautas/management/commands/pauta_pago_x_devido_exportada.py:153
+
+- `somente_leitura=True` saiu de `opcoes` e ficou explícito nas duas chamadas. Os demais argumentos preservam a ordem e os valores. O selo, `PERMITIDO` e os testes ficaram intactos. [app/pautas/management/commands/pauta_pago_x_devido_exportada.py:151] [app/ponto/tests/test_s4_ninguem_recalcula_para_ler.py:43] [nao verificado]
+- O diff de `8efc5be9a` a `HEAD` não mostrou outra chamada de produção que passe `somente_leitura` por dicionário. A outra expansão encontrada carrega `pautas_dp`. [app/ponto/services/fechamento.py:2208]
+- `chamadas()` retornou `[(153, False), (155, False)]` antes e `[(153, True), (156, True)]` depois. A asserção do S4 passou no censo restrito e voltou a acusar as duas chamadas quando o mutante devolveu a flag a `opcoes`. Remover cada literal isoladamente fez o S4 acusar a chamada correspondente. [app/ponto/tests/test_s4_ninguem_recalcula_para_ler.py:77] [app/ponto/tests/test_s4_ninguem_recalcula_para_ler.py:121] [nao verificado]
+- Dois ensaios em memória passaram para `_medir_devido`, com e sem comparação de HE. A suíte completa e a integração com banco ficam [nao verificado]. [app/pautas/management/commands/pauta_pago_x_devido_exportada.py:119] [nao verificado]
+
+```text
+Declara leitura nas duas chamadas de recálculo da Pauta
+
+Move somente_leitura=True de opcoes para as chamadas do devido antigo
+e do devido atual, para que o S4 reconheça as duas pelo AST.
+app/pautas/management/commands/pauta_pago_x_devido_exportada.py:151
+app/ponto/tests/test_s4_ninguem_recalcula_para_ler.py:90
+
+OBRA: PAR-PELO-TURNO
+LEI-AKITA: origem=app/pautas/management/commands/pauta_pago_x_devido_exportada.py:151, testemunha=app/ponto/tests/test_s4_ninguem_recalcula_para_ler.py:121, RED=recolocar somente_leitura em opcoes faz o S4 apontar as duas chamadas, quem-mais-le=app/pautas/management/commands/pauta_pago_x_devido_exportada.py:153 e app/pautas/management/commands/pauta_pago_x_devido_exportada.py:156, juizes novos=0, padrao=Single Source of Truth
+```
 
 ## 12/12 19:18 · sessao c60f14a35934 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
 
@@ -735,189 +900,4 @@ Dos três bloqueios da c33, **colisão de chaves e regressão do nulo estão fec
 - **Por contrato:** SDF automático, mínimos por CCT e primeira linha da ABRANGÊNCIA, saneamento de chaves legadas e personalizada vazia, CSVs e folgas legadas, meio par escalar, agregação de erros, geometria no quadro e ampliação da faixa de 15. Escrita parcial, `update`/`bulk_create`, SQL, sincronização externa e dia real criado por troca ou edição de célula também ficaram fora do alcance. A árvore mostra as portas existentes de escrita parcial e edição de célula. Produtor externo, dinheiro, exportada e corrupção efetiva desses casos [nao verificado]. `x_contrato_laco_c33.md:1` · `x_sonda_prod_1606.txt:40` · `app/escala/services/cadastro_tipo.py:136` · `app/escala/models.py:823` · `app/ponto/portas/celula.py:711`
 - **Da base:** CSV como `'0,7'` pode derrubar a lista antiga quando `nome_canonico` indexa `_WD`. Admin e o campo textual do wizard são portas possíveis. Esse caminho é de leitura, anterior ao quadro novo. Ocorrência na sonda [nao verificado]. A mensagem que trunca 361–419 minutos para “jornada de 6h” também vem da base e aparece hoje no quadro de validação. `x_diff_base_c34.patch:1` · `app/escala/models.py:419` · `app/escala/models.py:586` · `app/templates/escala/tipos_lista.html:116` · `app/templates/escala/wizard_tipo_escala.html:21` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:29`
 
-## 12/12 18:49 · sessao 2febf01638d9 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar os REDs com banco e Opus verificar | onde: app/chamados/models.py:2277
-
-**Mudanças**
-
-- `app/chamados/services/materializacao.py:2399` concentra a decisão de adiar o fecho. Na tranca, a irmã pronta segura a disputa quando seu dia de turno cai fora da janela trancada. `app/chamados/services/competencia_trancada.py:184` usa essa decisão na medição, e `app/chamados/models.py:2277` a relê sob trava.
-- `app/api/foto_recebida.py:126` grava `foto_recebida_fechou_disputa` quando `fechar()` devolve `True`.
-- `app/chamados/juizes.py:1110` lê a data civil da ponta com `papel_da_ponta`, inclusive para `batida_sem_par` e ponta nominal sem lâmpada. `app/ponto/juiz_batida.py:125` permite ler a geometria sem fornecer uma lâmpada. `app/chamados/models.py:3564` aplica a data só ao texto. A prova de plantio continua com a leitura de `app/chamados/juizes.py:1039`.
-
-**RED-CERTO**
-
-Os 76 testes do recorte em memória passaram. Na leitura da c34, os três REDs de correção falharam pelas asserções esperadas. Cada patch passou em `git apply -p1 --check` na raiz da cópia e provocou a falha indicada em memória. `app/chamados/tests/test_saida_noturna_c35_sem_banco.py:38` · `app/chamados/tests/test_cef_c1_sem_banco.py:298` · `app/ponto/tests/test_atela_pergunta_sem_par.py:559`
-
-| Mutante | Alteração | Teste que falhou | [nao verificado]
-|---|---|---|
-| M1 | A tranca ignora a irmã pronta. `app/mutantes_35/M1.patch:1` | `test_RED_tranca_rele_a_irma_fora_e_mede_so_o_que_fecha` · `app/chamados/tests/test_saida_noturna_c35_sem_banco.py:38` |
-| M2 | A irmã de dentro da janela também segura o fecho. `app/mutantes_35/M2.patch:1` | `test_RED_tranca_rele_a_irma_fora_e_mede_so_o_que_fecha` · `app/chamados/tests/test_saida_noturna_c35_sem_banco.py:38` |
-| M3 | A medição dispensa a decisão compartilhada. `app/mutantes_35/M3.patch:1` | `test_RED_tranca_rele_a_irma_fora_e_mede_so_o_que_fecha` · `app/chamados/tests/test_saida_noturna_c35_sem_banco.py:38` |
-| M4 | O upload descarta o retorno de `fechar()`. `app/mutantes_35/M4.patch:1` | `test_RED_recibo_da_foto_exige_fecho_efetivo_com_irma_pronta` · `app/chamados/tests/test_cef_c1_sem_banco.py:298` |
-| M5 | `batida_sem_par` volta ao dia da célula. `app/mutantes_35/M5.patch:1` | `test_RED_texto_da_ponta_usa_geometria_sem_exigir_lampada` · `app/ponto/tests/test_atela_pergunta_sem_par.py:584` |
-| M6 | A ponta nominal sem lâmpada volta ao dia da célula. `app/mutantes_35/M6.patch:1` | `test_RED_texto_da_ponta_usa_geometria_sem_exigir_lampada` · `app/ponto/tests/test_atela_pergunta_sem_par.py:584` |
-| M7 | Toda saída recebe D+1, inclusive a diurna. `app/mutantes_35/M7.patch:1` | `test_RED_texto_da_ponta_usa_geometria_sem_exigir_lampada` · `app/ponto/tests/test_atela_pergunta_sem_par.py:584` |
-| M8 | `batida_sem_par` passa a aceitar a ponta nominal como prova de plantio. `app/mutantes_35/M8.patch:1` | `test_RED_c10_B2_exclusao_do_destino_nao_muda_a_prova_de_plantio` · `app/ponto/tests/test_atela_pergunta_sem_par.py:559` |
-
-**Pendente de prova** `[nao verificado]` A execução com banco do POST real do Regularizar, da comparação entre medição e fecho, da ocorrência persistida do upload e do nascimento com dedup. O efeito em produção também está `[nao verificado]`. `app/chamados/tests/test_a27_recusa_com_dono.py:305` · `app/chamados/tests/test_a27_recusa_com_dono.py:615` · `app/chamados/tests/test_a27_recusa_com_dono.py:662`
-
-Comando para o Code, a partir de `app/`, com os labels conferidos nos módulos de teste. `app/config/settings/ci.py:7` · `app/chamados/tests/test_a27_recusa_com_dono.py:206` · `app/chamados/tests/test_competencia_trancada.py:24` · `app/chamados/tests/test_cef_c1_episodios.py:24`
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 manage.py test --settings=config.settings.ci \
-  chamados.tests.test_a27_recusa_com_dono.SaidaNoturnaDiaCertoTest \
-  chamados.tests.test_competencia_trancada.CompetenciaTrancadaTest \
-  chamados.tests.test_cef_c1_episodios.ContratoEntradaEpisodiosTest \
-  chamados.tests.test_saida_noturna_c35_sem_banco.TrancaComIrmaProntaTest \
-  chamados.tests.test_cef_c1_sem_banco.UploadTest \
-  ponto.tests.test_atela_pergunta_sem_par.MarcoProjetadoTest
-```
-
-```text
-Preserva a irmã de outra competência e data a pergunta pela ponta
-
-Compartilha a guarda de fecho entre a medição e o ato da tranca
-(app/chamados/services/materializacao.py:2399, app/chamados/models.py:2277).
-Grava a ocorrência da foto após o fecho efetivo (app/api/foto_recebida.py:126).
-Usa a geometria do turno para datar a pergunta (app/chamados/juizes.py:1110).
-
-OBRA: SAIDA-NOTURNA-NO-DIA-CERTO
-LEI-AKITA: origem=app/chamados/services/materializacao.py:2399 e app/ponto/juiz_batida.py:125, testemunha=app/chamados/models.py:2277 e app/api/foto_recebida.py:126, RED=app/chamados/tests/test_a27_recusa_com_dono.py:305 e :615 e :662, quem-mais-le=app/chamados/services/becos.py:39 e app/api/views.py:1138 e app/templates/chamados/partials/modal_fio.html:163, juizes novos=0, padrao=Single Source of Truth
-```
-
-## 12/12 18:47 · sessao 75c5d0232494 · - · - · origem=Ronald (tmux)
-
-RESUMO: vermelho | bloqueia 4 | proximo: devolver o aval ao chat para ajuste antes de executar | onde: x_aval.txt:1
-
-## DIVERGÊNCIA
-
-1. **Bug provado e achado procedente.** O aval manda pôr defeito antigo ou item ainda não entregue na lista e pousar. A LEI-AKITA 6 manda curar na hora o bug provado no caminho da fatia, inclusive se já existia. O CODEX 5(b) manda corrigir o achado procedente e chamar o verificador de novo. Fila e fora de escopo exigem triagem motivada, com a decisão final pelo opus quando ele é exigido. O aval altera essas duas regras sem nomeá-las. `x_aval.txt:1`, `CLAUDE.md:24-25`, `.claude/skills/cura-e-selos/SKILL.md:38-50`
-2. **Item obrigatório do contrato.** A frase “item ainda não entregue” permite adiar até condição literal de aceite. Se a condição do aval da obra falha, a LEI-AKITA 9 manda parar com o número. Em obra de cálculo, contrato ou placar, a L-114 faz da bateria pela regra o critério de pronto. Registrar fatia sucessora não libera um pouso cujo aceite exige a entrega agora. O aval não nomeia essa mudança. `x_aval.txt:1`, `CLAUDE.md:31-32`, `app/docs/LEIS.md:159`
-3. **Achado de esmeril fora do marco.** A regra viva manda pôr achado de fora do marco na fila. O novo veto por achado alcança também um defeito antigo e fora do marco que por si grava dinheiro errado. No sentido inverso, “borda sem produtor” não basta para adiar a remoção de uma autoridade que a própria volta deixou órfã. O esmeril e a L-111 exigem a remoção no mesmo marco. O aval não nomeia a mudança na regra de esmeril. `x_aval.txt:1`, `.claude/skills/cura-e-selos/SKILL.md:22-27`, `app/docs/LEIS.md:139`
-4. **O caminho continua decidindo um veto.** “Só o rito” e “B3 intacto” não se executam juntos como regra geral. A PARADA 4 e o código usam `mao_unica` sobre o diff do merge para decidir se o B3 armado recusa o merge ou vira aviso. O aval precisa dizer expressamente se o B3 é exceção à separação. Trocar a classificação do laudo, por si, não transforma um B3 já armado em aviso. `x_aval.txt:1`, `.claude/skills/paradas-e-avais/SKILL.md:20-35`, `bin/disjuntor.py:2383-2402`
-
-## OBSERVAÇÃO
-
-**1. Citações, rito e alcance da emenda.** As referências conferem. A LÁPIDE 73 começa em `app/docs/LAPIDES.md:807`. A linha 817 identifica como item (1) a classificação por caminho. `CLAUDE.md:158-162` contém a regra viva, e `app/docs/CORTES.md:645-646` confirma o vínculo entre a classe do diff, o pouso e o rito proporcional. A separação proposta é uma **mudança expressa do PRINCÍPIO que o aval nomeia**. Na lei viva, o caminho já define o rito e também decide se a reprovação armada pelo B3 veta o merge. O conteúdo dos achados já entra na triagem, mas ainda não existe a regra geral proposta para decidir o veto só por achado. A regressão da própria volta e o desempate geral por dúvida acrescentam critérios ao texto vigente. “Sem juiz novo” é compatível com uma regra de conduta por corte literal, sem numerar nova L-NNN por iniciativa do Code. `x_aval.txt:1`, `CLAUDE.md:158-166`, `.claude/skills/cura-e-selos/SKILL.md:38-50`, `bin/disjuntor.py:2383-2402`, `app/docs/LEIS.md:140`, `app/docs/LEIS.md:212-215`
-
-**2. Cláusulas preservadas e limites.** Manter revisão Codex, opus final, mutante e censo nos casos proporcionais coincide com o V3. A LEI-AKITA 5 continua exigindo RED evidenciado, contraexemplo e censo de leitores. RAIAS 4 exige pousar a árvore certificada. RAIAS 5 mantém a inteira verde, merge e deploy no mesmo ato, instrumento em pouso próprio e os `!` da PARADA 2. A conferência antes de executar e a devolução ao chat em caso de divergência são condições literais deste aval. A fila independente segue, com `lei:` nos casos da PARADA 3 e o rito de desenho da PARADA 4. `x_aval.txt:1`, `CLAUDE.md:22-23`, `CLAUDE.md:163-166`, `CLAUDE.md:181-224`, `.claude/skills/raias-e-pouso/SKILL.md:41-51`, `.claude/skills/paradas-e-avais/SKILL.md:20-40`
-
-**Dinheiro.** A proibição de afrouxar as guardas coincide com a lei viva. DINHEIRO 1 dá as condições do apply em aberta e o corte ESPELHO-ONLINE delimita quando reversão prévia e DIFF antecipado deixam de ser portão. No DINHEIRO 2, a `GUARDA_COMPETENCIA` separa a exportada guardada, sujeita a `!` e à porta própria, da exportada fora da guarda, que segue a L-113 e as condições aplicáveis ao ato. “Mexe em competência exportada” é ambíguo se lido como veto absoluto, inclusive para os atos já autorizados por essas regras. `x_aval.txt:1`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:20-39`, `app/docs/LEIS.md:160-161`, `CLAUDE.md:181-184`
-
-**3. 18:40 × 18:45.** O 18:40 fala dos estruturais, exige classe para cada bloqueio, veta item do contrato descumprido e resolve só a dúvida entre defeito antigo/fora do contrato e dano grave. O 18:45 restringe a função declarada da classificação por caminho ao rito, põe item ainda não entregue na lista, explicita mistura silenciosa e falta de volta e manda bloquear na dúvida em geral. Os dois coincidem nas regressões criadas pela volta, nos danos graves comuns aos textos e no registro do saldo. Contradizem-se no **item obrigatório ainda não entregue** que não seja regressão nem tenha efeito grave próprio. Para o mesmo ponto, manda o corte mais novo, 18:45, dentro do escopo literal e sujeito à conferência que ele próprio exige. A precedência resolve a disputa entre os avais, e as quatro divergências acima impedem executar o mais novo como escrito. Laudo do 18:40 [nao verificado]. `x_aval_1840.txt:1`, `x_aval.txt:1`, `app/docs/PISTA.md:8-14`, `app/docs/RELATO-ARQUIVO.md:39323`, `CLAUDE.md:31-32`, `CLAUDE.md:199-203`
-
-**4. Meia proteção e sobreposição.** Um mesmo diff pode deixar metade da proteção por entregar e abrir uma regressão. Exemplo hipotético pela L-130: a proteção exige rejeitar os dois pares ilegais de instante e texto. Se a volta protege um par e abre uma porta que passa a aceitar o outro, antes recusado, há entrega incompleta **e** regressão. Se a outra metade já faltava e a volta apenas a deixa como estava, é saldo, sujeito ao aceite literal e às guardas da obra. “Dúvida = bloqueia” dá o resultado provisório quando a classificação é incerta. Ela não resolve o caso em que as duas descrições são verdadeiras, nem define a prova de que a volta causou a regressão. A redação precisa dar precedência ao bloqueio quando houver sobreposição. `x_aval.txt:1`, `CLAUDE.md:22-25`, `CLAUDE.md:31-32`, `app/docs/LEIS.md:153`
-
-**5. Fonte, arquivos, construtores e selo.**
-
-- A regra de bloqueio deve morar no **PRINCÍPIO da 7b**. A instrução do verificador deve remeter a ele e dizer como reportar bloqueio e fila, preservando o formato que o B3 lê. A LÁPIDE 73 recebe o texto anterior literal com o ponteiro. O `PRONTO` cita esses três pontos, mas deixa de fora o CODEX 5(b) e o ESMERIL, que precisam de remissão ou de redação compatível após a decisão sobre as divergências. Se houver ajuste na PARADA 4, o texto operativo fica na skill `paradas-e-avais`. `x_aval.txt:1`, `CLAUDE.md:304-307`, `.claude/agents/verificador.md:19-22`, `.claude/skills/cura-e-selos/SKILL.md:22-27`, `.claude/skills/cura-e-selos/SKILL.md:38-50`, `.claude/skills/paradas-e-avais/SKILL.md:20-35`, `app/docs/LAPIDES.md:807-823`
-- **Pétrea:** `CLAUDE.md`, a instrução e as skills em `.claude/`, além de `bin/mao_unica.py` e `bin/disjuntor.py` pela lista fechada. `app/docs/LAPIDES.md` e `bin/tests/claude_md_linhas.ref` ficam fora dessa lista e entram no trabalho do Codex pelo rito comum. Para obra aberta após 09:50, o Codex constrói a parte pétrea pertinente e o opus faz a leitura final com `APROVA-DIFF`. Obra anterior termina com opus construtor. O texto da cláusula vale já. A permissão no wrapper só vigora após o pouso da mudança do wrapper, disjuntor e selo correspondente, que é pré-requisito da parte entregue ao Codex. Abertura formal desta obra e pouso do pré-requisito em produção [nao verificado]. `CLAUDE.md:267-276`, `CLAUDE.md:285-299`, `bin/codex_pergunta.sh:283-302`, `bin/codex_pergunta.sh:353-357`
-- **Selo existente:** `bin/tests/test_claude_md_regras_preservadas.sh` cobra os hashes das linhas de `CLAUDE.md` e das skills. Uma emenda autorizada regrava **`bin/tests/claude_md_linhas.ref` no mesmo commit**. O teste da lista fechada citado na vigência pertence ao pré-requisito. Os achados das próximas voltas de INTERVALO, DIA, SAÍDA, FOLHA e PAR [nao verificado]. `bin/tests/test_claude_md_regras_preservadas.sh:116-138`, `CLAUDE.md:295-297`, `x_aval.txt:1`
-
-**6. LAÇO e B3 contam coisas diferentes.** O LAÇO compara o **arquivo** de `onde:` e o número comprovado de bloqueios em dois laudos seguidos da mesma obra. Dispara se o arquivo for o mesmo e o número não cair, ou pela repetição dos mesmos testes vermelhos em duas inteiras. Na transição, uma baixa por reclassificação precisa ser distinguida de uma cura. Se faltar prova de arquivo ou contagem em qualquer laudo, esse ramo fica `[nao verificado]` e não dispara. `CLAUDE.md:204-213`, `x_aval.txt:1` [nao verificado]
-
-O B3 lê **uma reprovação final** ou **três voltas Codex triadas `procedente`**. Uma volta com vários bloqueios conta uma vez. Para manter esse mecanismo, a triagem da volta precisa refletir se sobrou bloqueio após aplicar a regra. A classe `ACHADO` ou `DESENHO` da reprovação final decide a via de liberação. O rearme autorizado arquiva as ocorrências e voltas já triadas, zera as duas listas ativas e marca o `PAREI` como `RESPONDIDA`. O histórico de árvores reprovadas permanece. Baixar a contagem no `RESUMO` não rearma o B3. `bin/disjuntor.py:151-154`, `bin/disjuntor.py:1563-1568`, `bin/disjuntor.py:1694-1710`, `bin/disjuntor.py:1725-1730`, `bin/disjuntor.py:2165-2192`, `.claude/agents/verificador.md:20-22`
-
-## 12/12 18:46 · sessao 03f3faa55eda · HOOK-STOP-9G-1012-1335 · verificador · origem=Code
-
-RESUMO: vermelho | bloqueia 3 | proximo: corrigir a incerteza no EOF e conter o erro do parser, ajustar a LEI-AKITA e repetir a pré-verificação | onde: bin/orcamento_contexto.py:101
-
-## BLOQUEIO
-
-1. **O descarte do registro em escrita vira certeza para os dois leitores.** Num transcript que cabe inteiro, um lançamento com o ID completo e o JSON ainda aberto produz `[]` e guarda vazia. Uma sonda em memória reproduziu isso mesmo quando o registro terminou entre `tell()` e `read()`. A leitura integral da base via o ID completo nesses cenários. No piso, a sonda completou o segundo `compact_boundary` e seu turno de `9` antes do `read()`, mas o recorte observado terminava dentro do marco. O hook devolveu `5`, do ciclo anterior. Se já estiver processando a referência do novo marco, esse inteiro consome `piso_pendente` e vai para `pisos.log`. Ocorrência em produção [nao verificado]. `bin/orcamento_contexto.py:90–108,351–363`, `bin/disjuntor.py:505–522`, `bin/hook_stop_fila1.py:1275–1285,1381–1385,1419–1427`
-2. **O parser novo pode lançar para fora de `agentes_sem_entrega`.** Em memória, um objeto final de aproximadamente 20 KiB, profundamente aninhado e sem quebra, fez `json.loads` lançar `RecursionError`. A validação captura `ValueError`, e a chamada fica fora do `try` do leitor de agentes. `_disjuntor_contido` registrou `FALHA` e devolveu `None`, perdendo inclusive o recado B3 que já estava montado. No caminho da guarda, a exceção alcança `_orcamento_contido`, que muda para o caminho de falha e pode chamar a mesma guarda novamente. A base lia o texto para aplicar as regex e dispensava esse parse. Ocorrência em produção [nao verificado]. `bin/orcamento_contexto.py:101–108,292–301`, `bin/disjuntor.py:505–517`, `bin/hook_stop_fila1.py:1282,1651–1685,1703–1726`
-3. **A mensagem tem os seis campos da LEI-AKITA, com censo incompleto e afirmações amplas demais.** `quem-mais-le` cobre os consumidores diretos da cauda e omite `_ler_transcript` → `semear_pisos` → `--semear-pisos`, que agora usa o parser extraído. A promessa de entregar as mesmas linhas falha quando o recorte começa exatamente no início de um registro inteiro. A frase sobre `None` com trilha acima da janela vale para agentes. Um `compact` recortado ainda pode dar piso. `CLAUDE.md:22–23,58–66`, `bin/orcamento_contexto.py:101–108,292–315,351–385,477–481`, `bin/disjuntor.py:511–514`
-
-## 1. Os bloqueios da v9
-
-| Bloqueio v9 | Produção e selo |
-|---|---|
-| Quebras de linha | **Corrigido para os casos demonstrados.** `linhas_da_cauda` normaliza CRLF e CR para LF antes de `_ler_cauda` parsear e antes de agentes aplicar a regex. No F, o piso com CR passa de `5` para `9`, igual ao integral, e o par `<task-id>` e `<status>` em registros separados deixa `a2222222` vivo. LF e CRLF já passavam no RED. `bin/orcamento_contexto.py:101–108,304–315`, `bin/disjuntor.py:515–517`, `bin/tests/test_disjuntor_agentes_em_fluxo.sh:164–174,200–202` |
-| Leitura incompleta | **Corrigido para leitura curta e ID inventado.** `le_cauda` lança `OSError` quando faltam bytes, e os dois leitores convertem essa exceção em `None`. No F, `truncado` passa de `a1111111` para `None`, `piso_truncado` de `5` para `None`, e `meio_do_id` perde o ID espúrio `a222222`. O arquivo desse último caso já nasce parcial. O selo deixa a corrida de crescimento e a perda de visibilidade do bloqueio 1 em aberto. `bin/orcamento_contexto.py:90–98,314–315,351–363`, `bin/disjuntor.py:505–517`, `bin/tests/test_disjuntor_agentes_em_fluxo.sh:175–202` |
-
-## 2. Bordas de `linhas_da_cauda`
-
-| Entrada | Resultado |
-|---|---|
-| Corte entre CR e LF | A janela começa em LF, o primeiro segmento é vazio e seu descarte preserva o registro seguinte. Se o corte cair **depois** do LF, exatamente no início de um registro, o descarte incondicional leva esse registro inteiro. Se ele for o único `compact_boundary` visível, o piso dá `None`. `bin/orcamento_contexto.py:105–108,314–315,351–361` |
-| Corte no meio de UTF-8 | O fragmento inicial recebe substituição na decodificação e sai com a primeira linha. O registro seguinte fica disponível. A leitura integral usa a mesma política `errors='replace'`. `bin/orcamento_contexto.py:105–108,304–307` |
-| Último objeto sem quebra | Fica quando `json.loads` devolve um `dict`, salvo se for também a primeira linha de uma janela recortada. O F comprova o caso de arquivo inteiro com `a2222222`. `bin/orcamento_contexto.py:105–108,292–301`, `bin/tests/test_disjuntor_agentes_em_fluxo.sh:175–177,200–202` |
-| Linha final que não é objeto | Sem quebra, sai. Com quebra, o último segmento é vazio e quem sai é o vazio. A linha inválida ou não-objeto chega à regex de agentes, enquanto `_registros` a ignora no piso. Em memória, uma string JSON com a marca de lançamento produziu `[]` sem LF e `['a2222222']` com LF. A base já examinava esse texto bruto. `bin/orcamento_contexto.py:105–108,292–315`, `bin/disjuntor.py:497–498,515–522` |
-| Arquivo com uma única linha maior que 4 MiB | `ini > 0`. Agentes devolve `None` com tentativa de aviso. O piso perde o único fragmento e devolve `None`, tanto para `clear` quanto para `compact`. `bin/orcamento_contexto.py:65,90–108,314–315,351–363`, `bin/disjuntor.py:511–514` |
-
-## 3. Invisibilidade na guarda do `/clear`
-
-**Sim.** Até 4 MiB, dura até uma chamada observar o lançamento completo e ainda sem entrega. Não há prazo em segundos no código. Acima de 4 MiB, dura enquanto o transcript continuar fora da janela, mesmo se o lançamento estiver inteiro na cauda. `_guarda_clear` fica sem motivo de agente, e o B1 do Stop fica sem `TaskStop`. A guarda ainda verifica DIFF/apply, e o B1 do PreToolUse usa o JSONL do próprio agente. Antes do diff, a leitura integral via um lançamento completo em qualquer ponto e podia reconhecer o ID assim que seus dígitos estivessem disponíveis. Frequência e duração reais [nao verificado]. `bin/disjuntor.py:494–522,604–630,4244–4249`, `bin/hook_stop_fila1.py:1275–1285,1521–1545,1715–1719`, `bin/tests/test_disjuntor_agentes_em_fluxo.sh:107–125`
-
-## 4. Crescimento e encolhimento
-
-- **Encolheu e faltaram bytes no `read`:** ambos dão `None`. A checagem compara comprimentos. Se o arquivo encolher e voltar ao tamanho esperado antes da leitura, bytes diferentes com o comprimento certo passam. A versão do arquivo representada pelo resultado fica [nao verificado]. `bin/orcamento_contexto.py:90–98,351–363`, `bin/disjuntor.py:505–510`
-- **Cresceu por append:** o `read` para no tamanho observado. Se o tamanho caiu entre registros completos, a resposta vale para aquele prefixo. Se caiu dentro de um registro, o descarte pode produzir a lista ou o piso afirmativo do bloqueio 1. O F força encolhimento real com `os.truncate` e usa um arquivo já parcial para o ID. `bin/orcamento_contexto.py:90–108,351–363`, `bin/disjuntor.py:515–522`, `bin/tests/test_disjuntor_agentes_em_fluxo.sh:175–196`
-
-## 5. Quem escreve e quem lê
-
-| Valor | Escritor, leitores e significado |
-|---|---|
-| Bytes, `ini` e linhas | `le_cauda` produz os bytes limitados e o deslocamento. Agentes lê `ini > 0` como prefixo sem prova. `_ler_cauda` passa o recorte ao piso, que rejeita `clear` recortado e ainda mede `compact` quando encontra marco e turno. Ambos usam `linhas_da_cauda`. `bin/orcamento_contexto.py:84–108,310–315,351–363`, `bin/disjuntor.py:505–517` |
-| Lançamento, fim e lista viva | A docstring atribui as marcas ao harness. O escritor real do JSONL fica [nao verificado]. `agentes_sem_entrega` deriva a lista. A guarda usa lista não vazia como impedimento. O Stop cruza a lista com `b1_disparados` para gerar `TaskStop`. Ambos deixam de agir sobre agentes com `None` ou `[]`, embora os dois retornos tenham significados distintos. `bin/disjuntor.py:494–522,629–630`, `bin/hook_stop_fila1.py:1275–1285,1715–1719,1939–1947` |
-| Piso e pendência | `marco_de_clear.py` grava a referência do ciclo. O hook lê essa referência, mantém a pendência com `None` e a consome com inteiro positivo. Hook e CLI selecionam marco e turno pelas mesmas funções e escrevem por `registrar_piso`. `ultimo_piso` alimenta o estado e o gatilho C1, que pode usar o último piso de `compact` já registrado. `_orc_salva` persiste o estado que contém a pendência. `bin/marco_de_clear.py:45,60–61`, `bin/hook_stop_fila1.py:1226–1243,1381–1385,1411–1427`, `bin/orcamento_contexto.py:250–281,318–385`, `bin/disjuntor.py:4486–4488` |
-| Aviso e exceção | `trilha` apenda o `AVISO` de janela excedida em `disjuntor.log`. O caso A procura esse aviso, e `disjuntor.ler` o deixa fora dos contadores de outros eventos. O `OSError` novo chega aos dois `except` existentes e vira `None`. A exceção do parser em agentes segue o caminho mais externo do bloqueio 2. `bin/disjuntor.py:139,220–231,505–515,4423–4431`, `bin/orcamento_contexto.py:95–98,351–363`, `bin/tests/test_disjuntor_agentes_em_fluxo.sh:87–93` |
-
-## 6. Aval corrigido
-
-| Linha | Veredito |
-|---|---|
-| Cabeçalho e Obra | **Entregue na identificação do selo.** Ordem viva, conferência contra o `PROXIMO` vivo e atualização do rito [nao verificado]. `bin/tests/test_disjuntor_agentes_em_fluxo.sh:2` |
-| MANTIDO | **Parcial.** Os dois caminhos usam a janela existente. Nos três arquivos do diff fornecido há um leitor compartilhado, zero segundo juiz, zero fallback novo, zero `except` novo, zero teto novo e zero cursor novo. O corte exige a validação do comprimento, o ajuste de quebras e a decisão sobre as bordas. A validação JSON de agentes fora do `try` é o defeito do bloqueio 2. Deploy `--sem-migrate`, trava livre e vínculo do conjunto integral de arquivos ao objeto Git [nao verificado]. `bin/orcamento_contexto.py:65,84–108,292–315,351–385`, `bin/disjuntor.py:505–522`, `bin/deploy.sh:31,64` |
-| CORRIGIDO 1 | **Parcial.** GREEN do selo ajustado consta do material e esta é a pré-verificação. O Opus fornecido é da v9 e veio reprovado. `APROVA-DIFF` da v10 está **ausente** do material. Bateria de host, inteira pela pista3 no SHA de pouso, trava livre, RSS do Stop real e efeito no RELATO [nao verificado]. São etapas do rito, fora da contagem de bloqueios desta revisão. `CLAUDE.md:163–166,289–294`, `.claude/skills/cura-e-selos/SKILL.md:38–48`, `.claude/skills/raias-e-pouso/SKILL.md:67–72`, `bin/tests/test_disjuntor_agentes_em_fluxo.sh:205–206` |
-| CORRIGIDO 2 | **Parcial.** `None` com tentativa de trilha acima da janela está entregue. As regex, a ordem e a deduplicação continuam no código. O que chega à regex mudou no EOF e pode converter ausência de prova em `[]`. `bin/disjuntor.py:505–522`, `bin/orcamento_contexto.py:101–108` |
-| CORRIGIDO 3 | **Parcial.** Cauda no hook, integral na semeadura, `None` para `clear` recortado, marco ausente ou primeiro turno elegível sem uso positivo. `None` mantém a pendência. O piso anterior afirmado durante a corrida ainda pode consumi-la. `bin/orcamento_contexto.py:304–385,477–481`, `bin/hook_stop_fila1.py:1419–1427` |
-| CORRIGIDO 4 | **Entregue no selo, parcial na prova fornecida.** A mede o **acréscimo** de `ru_maxrss` e checa 49152 KiB antes da semântica. B exige só `a2222222`. O RED direto anexado é contra v9 e já mostra A verde. O laudo anterior relata o RED de RSS na base, cujo recibo direto e vínculo com `a78af99f9` ficam [nao verificado]. `bin/tests/test_disjuntor_agentes_em_fluxo.sh:73–105` |
-| ARQUIVOS e Commit | **Arquivos entregues na cópia.** Os três hashes de blob conferem com os prefixos do diff. **Commit parcial** pela LEI-AKITA e pelo vínculo da mensagem e da ascendência ao objeto Git [nao verificado]. `bin/disjuntor.py:494`, `bin/orcamento_contexto.py:84`, `bin/tests/test_disjuntor_agentes_em_fluxo.sh:2`, `CLAUDE.md:58–66` |
-
-## 7. Selo e FILA
-
-- **Mordida do F.** O RED fornecido reprova cinco expectativas: CR no piso, fim dividido por CR, ID parcial e os dois truncamentos. LF, CRLF, objeto completo sem quebra e vazio ficam verdes na v9 e cobrem preservação. `idx[-1]` → `idx[0]` agora cai no F: os dois marcos estão dentro da mesma janela e o primeiro tem piso `5`. O caso D `compact_ultimo`, sozinho, continua deixando esse mutante passar. `bin/tests/test_disjuntor_agentes_em_fluxo.sh:56–65,164–202`, `bin/orcamento_contexto.py:355–361`
-- **Mutantes sobreviventes por inspeção.** Trocar `read(tam - ini)` por `read()` mantendo a checagem de comprimento passa pelos arquivos estáveis e ainda rejeita os dois truncamentos do F. Ler tudo e recortar **só no caminho do piso** também preserva as saídas e escapa à medição do A. Descartar mais uma primeira linha **só no piso e só no arquivo inteiro** passa: no F sobra o segundo marco e no `clear_inteiro` a busca a partir do topo ainda acha o mesmo turno. Aplicar esse último mutante no helper compartilhado derruba as expectativas com `a1111111`. Esses mutantes não foram executados [nao verificado]. `bin/orcamento_contexto.py:90–108,310–315,355–361`, `bin/tests/test_disjuntor_agentes_em_fluxo.sh:67–68,73–93,133–145,164–202`
-- **Fila operacional.** O aviso pode ser apendado em toda chamada recortada, e a trilha é percorrida para outros eventos. `medir_contexto` e `ultima_fala` ainda leem até EOF depois do seek. `inicio_do_transcript` e o B3 têm varreduras próprias. Pelo aval 1615 fornecido, esses leitores vão ao BACKLOG se o Stop real ficar abaixo de 100 MB. Se ficar acima, a cura segue nesta obra. RSS, volume e rotação reais [nao verificado]. `bin/disjuntor.py:220–231,511–514,905–920,2753–2763,4423–4431`, `bin/orcamento_contexto.py:141–151,188–201`, `.claude/skills/raias-e-pouso/SKILL.md:67–72`
-
-## 8. LEI-AKITA
-
-**Completa na forma, parcial na verdade.** Origem, janela existente, cinco falhas do RED contra v9, `juizes novos=0` e `padrao=n/a (instrumento)` conferem com o material. `_registros` é uma função extraída nesta obra cuja regra de parse vem da base. Para fechar a linha, falta incluir o CLI no censo e qualificar as promessas de equivalência, de leitura incompleta e de `None` acima da janela conforme os dois caminhos efetivos. A ordem histórica do RED e o vínculo da mensagem ao commit ficam [nao verificado]. `CLAUDE.md:22–23,58–66`, `bin/orcamento_contexto.py:65,84–108,292–315,343–385,477–481`, `bin/disjuntor.py:505–522`, `bin/tests/test_disjuntor_agentes_em_fluxo.sh:164–202`
-
-## 12/12 18:45 · sessao 0883765801ce · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code rodar RED-CERTO e suite, depois opus verificar | onde: app/pautas/tests/test_pauta_pago_x_devido_exportada.py:571
-
-- O comando da Pauta chama `invalidar_cache()` dentro da guarda, depois de `SET TRANSACTION` e antes das duas contas. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:111`
-- O RED transacional da 09 aquece o catálogo antigo, altera `TipoAusencia` no banco e vence o TTL com relógio dublado entre as contas. Cobra 2 h de cura de HE, 2 h de falta em `outras_origens` e zero de falta em `cura`. Com o cadastro estável, compara a linha inteira com o comportamento da he_c6, reproduzido com a invalidação desativada. `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:571` · `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:618`
-- Na leitura de D2, os memos encontrados no percurso são por conta, por grade ou por instância do motor. O cache de processo `_JANELA_MEMO` pertence a `prontidao`, fora das duas contas. `app/ponto/services/fechamento.py:1210` · `app/escala/services/leitor_celula.py:485` · `app/core/regua_cct.py:514` · `app/folha/export.py:1144`
-
-**Mutantes.** O teste que deve matar os três é `test_RED_catalogo_aquecido_e_ttl_entre_as_contas_da_09_nao_viram_cura`. A falha esperada na base e nos mutantes é `horas_falta.cura = 2` em vez de `0`. `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:618`
-
-- M1 retira a chamada de invalidação. `app/mutantes_he7/m1-sem-invalidacao.patch:7`
-- M2 move a chamada para depois da primeira conta. `app/mutantes_he7/m2-invalidacao-apos-primeira-conta.patch:24`
-- M3 move a chamada para antes do `atomic`. O RED intercala uma leitura que reaquece o catálogo antigo antes do `UPDATE` e da abertura da fotografia. `app/mutantes_he7/m3-invalidacao-antes-da-transacao.patch:7` · `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:591`
-
-Conferi a sintaxe Python e a aplicabilidade dos três patches com `git apply --check -p1` a partir da raiz da cópia. O resultado da suíte, o motivo do RED na base, a morte dos mutantes e a ocorrência em produção ficam [nao verificado]. `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:571` · `app/mutantes_he7/m1-sem-invalidacao.patch:3` · `app/mutantes_he7/m2-invalidacao-apos-primeira-conta.patch:3` · `app/mutantes_he7/m3-invalidacao-antes-da-transacao.patch:3`
-
-A partir de `app/`, o módulo de teste contém a classe transacional da 09 e a classe base. `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:37` · `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:422`
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 manage.py test pautas.tests.test_pauta_pago_x_devido_exportada
-```
-
-```text
-Pauta: ler o catálogo de ausências na fotografia da competência guardada
-
-Invalidar o catálogo após SET TRANSACTION e antes da primeira conta
-(app/pautas/management/commands/pauta_pago_x_devido_exportada.py:114).
-Cobrir o cache aquecido, o vencimento do TTL e a atribuição das horas
-de falta em outras origens (app/pautas/tests/test_pauta_pago_x_devido_exportada.py:571).
-
-OBRA: PAR-PELO-TURNO
-LEI-AKITA: origem=app/ponto/catalogo/ausencias.py:267, testemunha=app/pautas/management/commands/pauta_pago_x_devido_exportada.py:115, RED=app/pautas/tests/test_pauta_pago_x_devido_exportada.py:571, quem-mais-le=app/ponto/services/fechamento.py:915 + app/ponto/services/fechamento.py:1152 + app/ponto/services/fechamento.py:1257 + app/folha/export.py:138, juizes novos=0, padrao=Single Source of Truth
-```
-
-_2526 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2530 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

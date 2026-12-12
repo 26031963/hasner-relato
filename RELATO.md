@@ -3678,6 +3678,17 @@ DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script
 - 15:26 AVAL HE-12X36-1212-1530 substitui o 1505 e o 1525; a conferencia do 1525 foi encerrada sem laudo. DESPACHO HE-12X36-1212-1530: conferencia -> Codex (logs/avais/HE-12X36-1212-1530/r.rc). CRON-POUSA-1212-1525 repetido: ja recebido 15:24, em conferencia.
 - 18:54 colhido HOOK-STOP-9G-1012-1335 laco_v10/r.rc (18:51 rc=0): DECIDIDO PELA LEI PARADA 3 (c): REDUZIR ESCOPO | contestavel. Sai o filtro JSON do fim; a corrida de crescimento se cura lendo ate o fim, como a base
 - 18:58 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 laco_c34/r.rc (18:57 rc=0): DECIDIDO PELA LEI PARADA 3 (c), L-001, L-002, L-004 e L-032: REDESENHAR | contestavel. app/escala/models.py volta a base na copia e so ganha a passagem da jornada longa; as cinco respostas que a c34 mudou voltam
+- 19:29 colhido INTERVALO-SALDO-1212-1833 r.rc (19:29 rc=0): bloqueia 1, so a ressalva "hoje na volta c35" que a sessao pos no texto; os oito itens e a medida conferem. Texto voltou a condicao literal do aval e foi a nova conferencia; nada gravado no BACKLOG
+- 19:28 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 laco_saldo/r.rc (19:26 rc=0): DECIDIDO PELA LEI (PARADA 3(c), L-004): CONTINUAR | contestavel. O registro do saldo se confere sozinho, sem o brief; D1 e D5 fecham com o horario rejeitado saindo pelo erro do campo nos dois pares (na base o 1o par estoura AttributeError, app/escala/models.py:608). Brief da c35 corrigido inteiro; 6a conferencia no ar, so do registro
+- 19:27 colhido PAR-PELO-TURNO construtor_he_c9/r.rc (19:19 rc=0): verde; a Pauta escreve somente_leitura=True nas duas chamadas, selo S4 intocado. Commit b601dba46 sobre 1eba16538; volta_he_c9 no ar e, verde, chama a inteira_he_c9
+- 19:27 colhido HOOK-STOP-9G-1012-1335 preverif_v13/r.rc (19:25 rc=0): bloqueia 2, sem mudanca de resposta: texto do contrato (orcamento_contexto.py:90) e cobertura do selo com inicio positivo. LACO: v12 e v13 no mesmo arquivo, 2 e 2. Codex leitura laco_v13 decide; sem construtor ate conferir
+- 19:25 DESPACHO PAR-POUSO-1212-1925: conferencia do aval contra RELATO, PROMPTS, BACKLOG e PROXIMO da PAR -> Codex verificador (logs/avais/PAR-POUSO-1212-1925/r.rc); nada executado antes
+- 19:21 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c36/r.rc (19:18 rc=0): verde; commit ebbab7719. Na tranca so a pronta que nao e conversa e tem dia de turno na janela deixa de segurar. recorte_c36 com 12 mutantes no ar e, verde, chama o verif_c36
+- 19:21 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_a31/r.rc (19:17 rc=0): verde, so teste; commit 66888b4bf. recorte_a31 com 9 mutantes no ar e, verde, chama o verif_a31
+- 19:21 colhido INTERVALO-SALDO-1212-1833 r.rc (19:16 rc=0): bloqueia 1, nada gravado. Texto do BACKLOG aprovado de novo; o impedimento e D1 x D5 do brief da c35 (x_brief_c35.md:17). LACO dispara: 19:13 e 19:16 na mesma linha, 1 e 1. Codex leitura laco_saldo decide; sem construtor ate conferir
+- 19:21 colhido PAR-PELO-TURNO inteira_he_c8/r.rc (19:15 rc=1): Ran 20125, 1 falha, do selo S4: a Pauta passou somente_leitura=True por dicionario e o selo le a chamada. Cura na origem, sem tocar o selo: construtor_he_c9 (Codex) no ar
+- 19:21 colhido HOOK-STOP-9G-1012-1335 inteira_v12/r.rc (19:17 rc=71): cancelada por mim com a bateria_v12 e a integral_v12 ao abrir a v13 (conduta do HOOK-9G-SUPERADAS-1212-1908)
+- 19:21 colhido HOOK-STOP-9G-1012-1335 laco_v12/r.rc (19:15 rc=0): DECIDIDO PELA LEI (PARADA 3(c)): REDUZIR ESCOPO | contestavel. Um bloqueio segura (leitura sem prova saia muda); a leitura fica como esta. v13 e0968a5b2: aviso na trilha, docstring e selo; RED contra a v12 = 3, contra a base = 16, 7 mutantes mortos. preverif, inteira, bateria e integral da v13 no ar
 - 19:13 colhido INTERVALO-SALDO-1212-1833 r.rc (19:13 rc=0): bloqueia 1, nada gravado. A ordem da colisao fechou; faltava o D1 do brief da c35 nomear as duas excecoes do contrato da c34 (dispensa do piso de 60 pela flag; soma dos dois pares na faixa longa). Texto corrigido, 5a conferencia no ar
 - 19:12 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_a30/r.rc (19:10 rc=1x): 342 testes e 2 vermelhos, ambos de teste (import sem uso; duble do cartorio que nao chega ao sinal com o Django carregado). Mutantes nao rodaram. a31 no Codex, so em teste
 - 19:12 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_a30/r.rc (19:10 rc=9): nao partiu, o recorte nao estava verde
@@ -8618,6 +8629,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 19:19:49 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:2438a6f971 (13785 car., na trilha privada)
 
 **12/12 18:58:54 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:4e979410f0 (62 car., na trilha privada)
 
