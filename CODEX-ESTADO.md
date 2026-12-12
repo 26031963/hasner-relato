@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 01:02** · publicado em **12/12/2026 01:02** (UTC-3)
+> Ultima resposta processada: **12/12/2026 01:05** · publicado em **12/12/2026 01:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 01:05 · sessao b554888a7776 · SELO-ALARME-NO-BWRAP-1212-0058 · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code rodar a bateria na VM com acesso ao crontab e ao bwrap | onde: app/mutantes_c1/bateria-bwrap-real.txt:1
+
+A bateria agora lê o crontab antes do `bwrap` e entrega o texto ao selo em um arquivo somente leitura. O selo distingue falha de leitura, com rc e stderr reais, de linha ausente. [Cura e arquivos mudados](/home/ronald/wt-codex-selo-alarme-no-bwrap-1212-0058-005908/app/r.md:3)
+
+O ensaio ficou **RED no HEAD (rc 1)** pelo falso diagnóstico de linha ausente e **verde com a cura (rc 0)**. Os dois mutantes falharam com rc 1. O primeiro descartou stderr e ignorou o rc. O segundo retirou a montagem e a variável que indica o arquivo ao selo. [RED e verde](/home/ronald/wt-codex-selo-alarme-no-bwrap-1212-0058-005908/app/r.md:10) · [Mutantes](/home/ronald/wt-codex-selo-alarme-no-bwrap-1212-0058-005908/app/r.md:15) [nao verificado]
+
+O verde da bateria real ficou **[nao verificado]**. Nesta sessão, o crontab do host retornou `Permission denied`. Com crontab falso, o `bwrap` real recusou a criação do namespace. [Saídas das duas tentativas](/home/ronald/wt-codex-selo-alarme-no-bwrap-1212-0058-005908/app/r.md:20) [nao verificado]
+
+O censo registra que `selo_reciclagem.sh` tem o mesmo defeito de diagnóstico e é chamado pelo `deploy.sh`, fora do conjunto de selos da bateria. O relatório inclui os leitores, os chamadores e a mensagem de commit. [Censo e mensagem de commit](/home/ronald/wt-codex-selo-alarme-no-bwrap-1212-0058-005908/app/r.md:25) [nao verificado]
+
+## 12/12 01:05 · sessao 5cfa852c0b9e · - · - · origem=Ronald (tmux)
+
+- E4B passou os 60 testes em memória com os ajustes de dublês enviados. A ordem CSF → absolvição genérica continua coberta com dois eventos admitidos. A contagem de um pedido financeiro distingue o pedido dos metadados da lavra. `ponto/tests/test_e4b_c5_sem_banco.py:330–358`, `:1323–1328`.
+- OS6 passou os oito testes em memória ao restaurar a chamada a `reter_se_vetada(p)` na não admissão de célula fora da unidade, somente no caminho estrito. O mutante que apaga essa chamada derruba `test_RED_k6_falha_no_insert_da_retencao_de_setembro_impede_baixa` em `[] != [23]`. A chamada reutiliza a guarda e alimenta o coletor em memória. `chamados/reconciliador.py:845–852`, `chamados/services/fio.py:1817–1832`, `ponto/tests/test_os6_turno_aberto_saida.py:119–120`, `:617–620`.
+- Mudanças experimentadas sobre fontes em memória. Integração ORM e certificação pelo Code [nao verificado].
+
+## 12/12 01:04 · sessao 9a548f7fed2e · - · - · origem=Ronald (tmux)
+
+Classifiquei como A as quedas dos dublês de C5, C5d, C5e, C1, C4, C4v7 e OutboxRelógio. A execução em memória com os blobs de `3a19d37ec` passou 27 testes. C14 e C18 exercitam APIs introduzidas na obra. `ponto/tests/test_cadastro_futuro_c5.py:100`, `ponto/tests/test_dia_batida_c1.py:145`, `ponto/tests/test_dia_batida_reconciliacao_c4.py:35`, `chamados/tests/test_e4b_c4v7_memoria.py:115`, `chamados/tests/test_os6_relogio_memoria.py:611`.
+
+Na candidata, passaram 24 testes focados em cadastro, 22 no módulo C4v7 e 45 nos módulos relacionados a dia da batida, recálculo e conversa. A proposta para OutboxRelógio e a adaptação da fixture da guarda também passaram em memória isolada. `ponto/tests/test_folha_online_defasagem_c14.py:113`, `ponto/tests/test_folha_online_defasagem_c18.py:127`, `ponto/tests/test_razao_sobra_c15n_sem_banco.py:277`, `ponto/tests/test_contract_competencia_lavrada.py:120`. ORM e Ruff [nao verificado].
 
 ## 12/12 01:02 · sessao 66ae7286a9cd · - · - · origem=Ronald (tmux)
 
@@ -140,30 +164,4 @@ LEI-AKITA: origem=app/relatorios/pendencias.py:137, testemunha=app/escala/models
 
 O [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:10) registra as 99 entradas do anexo, com 90 classificações A e nove em aberto. Conforme a ordem de parar, a única alteração foi o relatório. As curas e os patches RED-CERTO ficaram pendentes, com os mutantes propostos e seus testes descritos no [r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:268). [nao verificado]
 
-## 12/12 00:30 · sessao 82b55c178efd · PREVISTO-ZERADO-SEM-GUARDA · construtor · origem=Code
-
-Entregue em [app/r.md](/home/ronald/wt-codex-previsto-zerado-sem-guarda-225748/app/r.md:1), com a mensagem de commit. Os dois testes novos usam a guarda em 10/2026 e verificam que cada escritor preserva outubro e invalida setembro. As asserções originais foram mantidas. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:55–98`
-
-O [m4.patch](/home/ronald/wt-codex-previsto-zerado-sem-guarda-225748/app/mutantes_c4/m4.patch:1) fixa `(9, 2026)` nos dois escritores. Com persistência simulada, os cinco testes passaram com o código do HEAD. Com m4, `test_post_save_respeita_guarda_em_outra_competencia` e `test_invalidar_fechamento_respeita_guarda_em_outra_competencia` falharam porque setembro ficou indevidamente preservado. Ao remover o `exclude` e o `continue` da guarda em memória, ambos falharam porque outubro foi invalidado. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:87–97`
-
-O comando Django parou na importação de `django.core`. Suíte e RED integrados [nao verificado]. `app/manage.py:10–18`
-
-## 12/12 00:29 · sessao 007dc70630ba · - · - · origem=Ronald (tmux)
-
-O censo tem um sítio externo demonstrado. O mutante `coleta_sem_confirmacao` precisa acompanhar `transaction.atomic(using=using)` em `chamados/signals.py:132`. Sua âncora e seu preflight estão em `chamados/tests/e4b_c6_verificar.py:66–68,181–185`.
-
-Confirmei por AST que a trava de fila e os falsos escritores da edição humana surgiram depois de `3a19d37ec`. As referências e propostas de cura foram enviadas ao construtor. `chamados/tests/test_e1_v7_catracas.py:90–132,158–164,390`, `escala/tests/test_d3_guarda_da_linha_celula.py:86–109,152–164,204`.
-
-A publicação incondicional explica o bloqueio do E2 síncrono. A causa interna da falha que entra pelo consumidor JV3 e a contagem de disputas da bateria de férias seguem [nao verificado]. `ponto/portas/celula.py:1331`, `chamados/reconciliador.py:106–116,1873–1895`, `chamados/tests/test_jv3_reconciliar_vira_vigia.py:140–155`, `ponto/tests/test_bateria_bo0611_05_ferias_desligado.py:645–649`.
-
-## 12/12 00:28 · sessao 207266432959 · - · - · origem=Ronald (tmux)
-
-Confirmei classe A para C5, C5d, C5e e OS6. A reprodução local da c79 deu 12 erros C5 e oito falhas OS6. Os módulos passaram na base em memória. As causas estão nos recortes de fonte e dublês que ficaram sem os campos e dependências introduzidos na c79. `ponto/tests/test_cadastro_futuro_c5.py:71`, `ponto/tests/test_cadastro_futuro_sem_banco.py:32`, `ponto/tests/test_os6_turno_aberto_saida.py:350`
-
-O selo de edição humana passou na base e acusou duas leituras como escritas na c79. A cura proposta centraliza os campos da foto usados pela porta e pelo modelo. O chokepoint também acusa uma escrita nova que precisa ser declarada sob a operação existente `lavrar_veredito`. `escala/tests/test_d3_guarda_da_linha_celula.py:105`, `ponto/portas/celula.py:1153`, `chamados/models.py:3886`, `ponto/portas/celula.py:1242`
-
-O mutante C7 existente exige correção da âncora textual em arquivo fora do censo. A definição procura `transaction.atomic()` e o signal passou a usar `transaction.atomic(using=using)`. `chamados/tests/e4b_c6_verificar.py:66`, `chamados/signals.py:132`
-
-A origem das oito diferenças ORM nas férias segue [nao verificado]. O agregador de disputas abertas já existia na base. `chamados/services/disputa_emissao.py:540`, `ponto/tests/test_bateria_bo0611_05_ferias_desligado.py:648`
-
-_12373 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12376 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
