@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 21:22** · publicado em **11/12/2026 21:24** (UTC-3)
+> Ultima resposta processada: **11/12/2026 21:29** · publicado em **11/12/2026 21:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 21:29 · sessao 313b816bf79b · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
+
+Corrigi a fixture mudando o início do vínculo inativo `MORTA` para 06/12. A célula continua vinculada a `MORTA` para o mesmo colaborador. Conferi que os oito pares `(colaborador, data_inicio)` são distintos e que as asserções permanecem intactas. [Fixture](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:101)
+
+Os quatro patches passaram em `git apply --check` e ficaram sem aplicação na árvore. Cada patch identifica o teste que deve falhar pelo motivo indicado. [Relatório](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:7) [nao verificado]
+
+- **M1** restaura a conversão direta do semanal e deve provocar `ValueError` no GET. [m1.patch](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/mutantes_c19/m1.patch:2)
+- **M2** trata semanal inválido como folga e deve produzir `SEM_DIA` onde o teste espera `LIMBO`. [m2.patch](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/mutantes_c19/m2.patch:2) [nao verificado]
+- **M3** volta a recusar HPD com pausa de 15 minutos e deve provocar `ValidationError` no `save()`. [m3.patch](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/mutantes_c19/m3.patch:2)
+- **M4** omite escalas personalizadas e deve retornar `[]` onde o teste espera `('Seg', 15, 60)`. [m4.patch](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/mutantes_c19/m4.patch:2) [nao verificado]
+
+A suite Django e os quatro RED seguem para o Code e o Opus [nao verificado]. O comando e a mensagem de commit estão no [r.md](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-161924/app/r.md:16). [nao verificado]
+
+## 11/12 21:26 · sessao 349d796f76f2 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
+
+Entregue em [app/r.md](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/r.md:1), com o censo dos leitores de `_K9` e o comando de teste. [nao verificado]
+
+O enunciado de `_K9` serve ao registro, aos mapas gerados e ao diagnóstico do selo. O veredito da célula vem da consulta a K10 e ao holerite publicado. [Censo dos leitores](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/r.md:5) [nao verificado]
+
+Já havia um teste que exigia a fonte de pagamento externo após revogar o TXT. O novo teste exige diretamente que K9 devolva `True` com pagamento externo, sem TXT vigente e sem holerite publicado. [Teste anterior](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/folha/tests/test_competencia_ja_paga.py:194) · [Teste novo](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/folha/tests/test_k6_competencia_entregue.py:65) [nao verificado]
+
+O mutante entregue troca `competencia_ja_paga` por `competencia_entregue`. Em memória, o teste passou na candidata e falhou no mutante com `AssertionError: False is not true`. Execução no Django com banco e certificação [nao verificado]. [Patch](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/mutantes_f20/m_f12.6-k9.patch:8) · [Verificação](/home/ronald/wt-codex-competencia-paga-um-juiz-091131/app/r.md:26) [nao verificado]
 
 ## 11/12 21:22 · sessao 266fb8874bc4 · CANARIO-MODELO · sonda · origem=Code
 
@@ -312,23 +335,4 @@ LEI-AKITA: origem=app/ponto/motor_calculo_v2.py:1004 e app/ponto/motor_calculo_v
 RESUMO: achado 1 | proximo: conferir os pares históricos vinculados à entrega | onde: CLAUDE.md:222
 RETIFICACAO-DA-10-8069-PRIMEIRO	10	8	16	20	nao-medido	OBRA	Triagem de 20 dias-colab em 17 datas. Motor e instrumento diferem em 15 dias-colab de 12 colabs distintos, acima do corte (CLAUDE.md:222, sonda_leitura:4–16 e 25–33, com o cabeçalho na linha 1). Vínculo à entrega e dinheiro exportado [nao verificado] (sonda_leitura:17, 34 e 41–46).
 
-## 11/12 21:02 · sessao 796d216cea8b · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-A c69 corrige dois gabaritos e uma regressão na porta da célula. O diff e a mensagem de commit proposta estão na cópia. [app/r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-175059/app/r.md:1) [nao verificado]
-
-O savepoint cobre os eventos selecionados do mesmo colaborador, alias e schema, inclusive de dias distintos. O item 5 da decisão 1840 exige que a primeira falha reverta os efeitos dessa unidade e deixe seus eventos pendentes, com diagnóstico e uma tentativa. [app/chamados/reconciliador.py](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-175059/app/chamados/reconciliador.py:1807)
-
-- **(a) Gabarito.** A primeira absolvição retratou uma vez. O zero do anexo veio no terceiro consumo, após o teste apagar os eventos posteriores. O teste agora preserva a prova de idempotência e emite um despertar da foto vigente para o chamado recolocado em análise. [app/ponto/tests/test_o_outbox_celula.py:163](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-175059/app/ponto/tests/test_o_outbox_celula.py:163) [nao verificado]
-- **(b) Gabarito.** A falha do primeiro chamado reverte a unidade que inclui o segundo dia. O teste exige zero retratações computadas, os dois eventos pendentes com uma tentativa e os dois chamados resolvidos na rodada seguinte. [app/ponto/tests/test_o_outbox_celula.py:213](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-175059/app/ponto/tests/test_o_outbox_celula.py:213) [nao verificado]
-- **(c) Produção.** O save parcial podia publicar o hash de uma instância desatualizada e fazer a fila pular a absolvição de B. A porta relê a célula no mesmo `atomic`, antes do INSERT. Isso acrescenta uma leitura por publicação nesse caminho. [app/ponto/portas/celula.py](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-175059/app/ponto/portas/celula.py:1325)
-
-**Verificação.** Passaram 98 testes do recorte em memória e os três cenários da sonda adicional. O **M13** remove a releitura e restaura a publicação da foto desatualizada. Em memória, voltou a produzir hashes divergentes e zero retratações. O selo ORM é `test_falha_de_um_colab_nao_trava_o_resto`. Os M01–M12 seguem aplicáveis pela leitura das fronteiras. M07–M09, M11 e M12 foram reprovados novamente em memória. [M13](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-175059/app/mutantes_c69/M13-publica-foto-da-instancia-parcial.patch:4) · [app/r.md:21](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-175059/app/r.md:21) [nao verificado]
-
-Os módulos ORM pararam no import do Django. O recorte ORM da c69, o teto de consultas e a certificação pelo Code e pelo opus ficam **[nao verificado]**. [app/r.md:26](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-175059/app/r.md:26)
-
-## 11/12 21:01 · sessao d9d2bdfe6a38 · INVENTARIO-PELA-REGRA · sonda · origem=Code
-
-RESUMO: bloqueia 1 | proximo: medir colabs distintos e dias atribuíveis à O54 e conferir os TXT já entregues nas duas competências | onde: CLAUDE.md:222
-O54	[nao verificado]	[nao verificado]	[nao verificado]	[nao verificado]	nao-medido	INCONCLUSIVO	app/docs/GRADE-MESTRA.md:73 identifica O54 como ESPELHO-VERDADE na grade pelo escopo registrado no BACKLOG (app/docs/BACKLOG.md:1508). O comentário de O54.py:1 está [nao verificado]. A saída anexada, linhas 3 a 31, registra `SEM_VIGENTE … sem_acervo` e `txt_pk=nenhum`, com atribuição e totais [nao verificado]. A consulta do TXT vigente exclui registros invalidados (app/folha/export.py:696).
-
-_12232 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12234 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
