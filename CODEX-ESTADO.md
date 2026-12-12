@@ -1,7 +1,51 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **11/12/2026 22:11** · publicado em **11/12/2026 22:12** (UTC-3)
+> Ultima resposta processada: **11/12/2026 22:18** · publicado em **11/12/2026 22:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 11/12 22:18 · sessao 416676c3f516 · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: bloqueia 1 | proximo: verificar script e medir colaboradores distintos e exportacao | onde: [nao verificado]
+
+```tsv
+id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
+[nao verificado]	[nao verificado]	[nao verificado]	[nao verificado]	[nao verificado]	nao-medido	INDETERMINADO	[nao verificado]
+```
+
+A saída fornecida apresenta contagens por categoria, mas não mostra a união de colaboradores distintos nem identifica dinheiro errado já exportado [nao verificado]. Não há erro de sonda visível no dado fornecido [nao verificado].
+
+A ferramenta de leitura da cópia falhou ao iniciar; por isso não foi possível conferir a primeira linha do script, interpretar suas colunas ou fornecer referências `arquivo:linha` [nao verificado].
+
+## 11/12 22:18 · sessao bac08032f351 · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: bloqueia 1 | proximo: conferir a sonda e medir dinheiro exportado errado | onde: [nao verificado]
+[nao verificado]	9	8	9	464 [nao verificado]	nao-medido	INCONCLUSIVO	contagens fornecidas no dado raspado; obra, significado de 464 e dinheiro exportado nao verificados; acesso a copia indisponivel [nao verificado]
+
+## 11/12 22:18 · sessao 82e5abaa13f7 · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: bloqueia 1 | proximo: conferir a primeira linha da sonda e medir dias e dinheiro exportado errado | onde: FIO-E0-V4-E3-LEITORES.py:[nao verificado]
+
+id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
+[nao verificado]	1	3	4	[nao verificado]	nao-medido	[nao verificado]	divergencia_lista_contador: 10=1, 11=3, 10+11=4 [dado raspado; arquivo:linha nao verificado]
+
+A leitura da cópia falhou porque o executor de comandos estava indisponível; por isso, não foi possível identificar a obra no comentário da primeira linha nem conferir o código da sonda. [nao verificado] Os dados fornecidos não informam os dias nem se houve dinheiro errado exportado; o corte exige ambas as condições para concluir SAIDA-SIMPLES. [x_aval.txt: linha nao verificada]
+
+## 11/12 22:17 · sessao 11c37e1d8d95 · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: bloqueia 1 | proximo: conferir a sonda na copia | onde: ESMERIL-SEM-DIAS-PREVISTOS.py:1 [nao verificado]
+id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
+[nao verificado]	180 [nao verificado]	174 [nao verificado]	283 [nao verificado]	2932 [nao verificado]	nao-medido	[nao verificado]	Executavel de leitura indisponivel; significado das colunas e nome da obra nao conferidos [nao verificado]
+
+## 11/12 22:17 · sessao 77985975a32f · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: achado 1 | proximo: verificar o script e identificar a obra | onde: [nao verificado]
+[nao verificado]	26	30	42	1112	nao-medido	OBRA	prova: saída raspada informa 42 colabs na união; pelo corte fornecido, 10 ou mais implica OBRA. Não foi possível acessar a cópia para conferir o ID, as linhas e o significado de 1112. [nao verificado]
+
+## 11/12 22:17 · sessao d918e9319c5c · CANARIO-MODELO · sonda · origem=Code
+
+RESUMO: achado bloqueia 1 | proximo: tratar como OBRA após os cortes (1) e (3) | onde: x_aval.txt:2
+id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
+[nao verificado]	216	218	293	1306	nao-medido	OBRA	sonda_leitura: dado raspado, sem linha verificável [nao verificado]; corte de 10 colabs: x_aval.txt:2
 
 ## 11/12 22:11 · sessao f3d7b9fe81ac · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
 
@@ -141,99 +185,4 @@ O LAÇO disparou em `cobranca.py`, com **6 → 5 → 7** bloqueios e alta de **2
 
 **Pós-deploy.** Ronald marca **10/2026 das empresas 2, 3 e 4** pela tela, com trilha e desfazimento pela mesma porta. O apply histórico usa a relação aprovada no DRY e a reversão já provada. A lista da 10 leva ao DP o DIFF do devido por colaborador e rubrica. A **09/2026 permanece sob `GUARDA_COMPETENCIA`**, fora da carga, do backfill e de qualquer apply desta obra. O literal de `EC141-PA9-PA10-1112-1250` está **[nao verificado]**. `app/docs/BACKLOG.md:2504` · `app/docs/CORTES.md:581` · `app/docs/PROMPTS.md:2967–2970` · `app/ponto/services/fechamento.py:39–53` · `app/ponto/services/fechamento.py:1079–1105` · `app/ponto/services/fechamento.py:1674`
 
-## 11/12 21:49 · sessao a56328427f8e · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: bloqueia 0 | proximo: fornecer acesso ao script da sonda | onde: [nao verificado]
-
-id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
-VIVA-[nao verificado]	1	1	1	[nao verificado]	nao-medido	SONDA-FALHOU?	[nao verificado]
-
-A saída fornecida contém contagens, mas não inclui traceback, erro de execução ou saída vazia que demonstre falha da sonda; também não permite vincular a obra VIVA nem comprovar dias ou dinheiro exportado errado. Não posso concluir `SONDA-FALHOU` nem aplicar o corte sem ler o script da sonda e os arquivos locais. [nao verificado]
-
-## 11/12 21:49 · sessao 239585fb8dd2 · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: achado 1 | proximo: confirmar o nome da obra e se houve dinheiro errado exportado | onde: JANELA-DO-NOTURNO-CRAVADA.py:1 [nao verificado]
-id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
-[nao verificado]	0	0	0	[nao verificado]	nao-medido	[nao verificado]	Saída raspada mostra zero colaboradores; não permite confirmar dias, o nome da obra no comentário inicial nem dinheiro errado exportado.
-
-## 11/12 21:48 · sessao 9a7130c49b73 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
-
-**c71 entregue parcialmente.** Os itens 1–4 estão na cópia, sem commit. O item 5 precisa de autorização para editar o filtro do selo c42, único ponto fora do censo fechado. [Laudo r.md](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:1) · [Filtro do selo c42](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/ponto/tests/test_e4b_c42_recalculo_regen.py:82) [nao verificado]
-
-**130 testes passaram em memória.** Os quatro REDs novos do C27 falharam por asserção em `403ca82e6` e passaram na candidata. A regressão C5/C15N era dos dublês. O laudo registra a comparação com a c42 e os comandos do recorte. ORM e certificação Code/opus **[nao verificado]**. [REDs e recorte](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:13)
-
-Os cinco mutantes reprovaram seus selos por asserção:
-
-- **M14** volta a permitir a baixa silenciosa quando falta a origem esgotada. [Selo](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/ponto/tests/test_folha_online_defasagem_c27_fila.py:172)
-- **M15** autoriza o legado de A quando o despertar válido pertence a B. [Selo](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/ponto/tests/test_folha_online_defasagem_c27_fila.py:193)
-- **M16** move a catraca para fora da captura e deixa a falha de A interromper o dreno. [Selo](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/ponto/tests/test_folha_online_defasagem_c27_fila.py:225)
-- **M17** volta a aceitar zero da invalidação sem conferir o carimbo e a guarda. [Selo](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/ponto/tests/test_folha_online_defasagem_c27_fila.py:421)
-- **M18** faz o dublê devolver a instância do save na releitura. [Selo](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:273)
-
-O M13 reconstituído também reprovou em memória. A reexecução dos patches originais M01–M13 fica **[nao verificado]**. [Laudo](/home/ronald/wt-codex-folha-online-defasagem-do-gravado-210422/app/r.md:27)
-
-## 11/12 21:45 · sessao 1de7ab29551d · CANARIO-MODELO · sonda · origem=Code
-
-RESUMO: bloqueia 2 | proximo: conferir script e distinguir colabs e dinheiro exportado | onde: [nao verificado]
-id	colabs_10	colabs_11	colabs_10+11	dias	dinheiro_exportado_errado(sim/nao/nao-medido)	veredito	prova
-[nao verificado]	[nao verificado]	[nao verificado]	[nao verificado]	[nao verificado]	nao-medido	[nao verificado]	A saída fornecida tem linhas para as competências 10 e 11, mas não identifica colabs distintos nem dinheiro errado exportado; nome da obra e código da sonda: [nao verificado]
-
-## 11/12 21:45 · sessao 5334ae8899b6 · COMPETENCIA-PAGA-UM-JUIZ · verificador · origem=Code
-
-RESUMO: bloqueia 7 | proximo: corrigir a pauta, a ordem das travas e a leitura da 09, depois repetir os REDs e fechar a sombra | onde: app/chamados/services/cobranca.py:329
-
-1. **F12.1 — Faltando na origem da pauta.** A nota do ato conserva o limite diário, e painel e placar usam a evidência gravada após sucesso do FCM. Ainda há um caminho para falso aviso. Se A é cobrada no chamado-pai com `sem_token` e B segue viva e calada na mesma disputa, B faz o ramo legado ler o prazo vencido que A gravou no pai. Reproduzi em memória com os corpos reais da pauta e dublês de leitura. Com uma pergunta, zero avisados. Com as duas, um avisado, com zero notas de envio. O teste atual monta uma pergunta. **Acréscimo exato:** use a origem do prazo já registrada na trilha para impedir que o ramo legado conte como aviso um prazo aberto pela cobrança individual. Cubra duas perguntas no mesmo pai com `sem_token`, sucesso e prazo de cobrança legada. `app/chamados/views_cobrar.py:79` · `app/chamados/views_cobrar.py:116` · `app/chamados/services/cobranca.py:102` · `app/chamados/services/cobranca.py:111` · `app/chamados/services/cobranca.py:329` · `app/chamados/tests/test_competencia_paga_f7_fila.py:574`
-
-2. **F12.4 — Faltando na ordem e no caminho adiado.** O dono do reuso já exige Empresa antes de Colaborador. D3 ainda aceita Empresa registrada tarde, pois só chama a guarda quando a Empresa está ausente. O cartório passou a adiar também a lavra ordinária com entrada em `cods`, inclusive quando os códigos do dia estão vazios. Essa nova rota usa o `on_commit(robust=True)` legado, que retém erros inesperados do julgamento após o commit. **Acréscimo exato:** faça D3 conferir a precedência com a mesma guarda do reuso. Restrinja o adiamento aos atos que precisam da Empresa e faça a nova rota propagar erro inesperado, tratando explicitamente a recusa esperada de reuso. Prove Empresa tardia em D3 com estado e trilha intactos e injete `RuntimeError` no callback de um commit real. Cubra também o lote de duas empresas em `celula_veredito_velho`, que chama o cartório sob um único `atomic` ordenado por colaborador. A recusa nesse lote em execução está [nao verificado]. `app/chamados/models.py:3353` · `app/chamados/services/relavra_via.py:232` · `app/ponto/services/cartorio.py:1158` · `app/ponto/services/cartorio.py:1752` · `app/ponto/services/cartorio.py:2438` · `app/ponto/services/cartorio.py:2498` · `app/ponto/management/commands/celula_veredito_velho.py:155`
-
-3. **K9 — Feito no juiz, faltando serialização nas portas de célula.** K9 lê K10 e o holerite publicado do próprio colaborador. O RED da f20b grava a marca pela porta, com fixture sem TXT nem holerite, e exige o veredito real. Editar, regenerar e reverter consultam a lavra antes do `atomic` de escrita. A marca pode confirmar depois dessa leitura e a escrita prosseguir com o resultado anterior. **Acréscimo exato:** releia K9 no ato de escrita sob a mesma trava de Empresa que `marcar` usa, respeitando Empresa → Colaborador. Prove, em duas conexões, que uma marca confirmada antes da escrita veta as três portas sem `apesar_da_lavra`. Ocorrência em produção [nao verificado]. `app/folha/export.py:721` · `app/folha/tests/test_k6_competencia_entregue.py:33` · `app/folha/tests/test_k6_competencia_entregue.py:65` · `app/folha/services/competencia_paga.py:83` · `app/ponto/portas/celula.py:247` · `app/ponto/portas/celula.py:680` · `app/ponto/portas/celula.py:714` · `app/ponto/portas/celula.py:909`
-
-4. **FURO4 — Faltando compatibilidade entre o TXT emitido e a leitura congelada.** Reproduzi em memória com as funções reais. Um bloco sintético de uma falta na rubrica configurada `8793` passa no validador, no hash e na contagem. A leitura congelada levanta `ValueError` porque o leitor só aceita `8792`. Com `8792`, recupera a data. O mesmo defeito pode deixar o aviso ao DP com o número do TXT indeterminado. **Acréscimo exato:** faça a montagem, a validação e a leitura compartilharem a regra de pertencimento dos registros de falta da foto. Cubra rubrica configurada diferente de `8792` e prove a reconstrução e o aviso a partir do mesmo TXT congelado. Rubricas usadas na 09 real [nao verificado]. `app/folha/models.py:48` · `app/folha/export.py:215` · `app/folha/export.py:266` · `app/folha/export.py:798` · `app/folha/export.py:840` · `app/folha/export.py:852` · `app/folha/export.py:931` · `app/folha/services/vigia_txt.py:91`
-
-5. **F12.5 — Faltando RED-CERTO e há testes já vermelhos fora do recorte.** Em execução local sem banco, os **27 casos** de adiamento, C13, feriado e OS6 ficaram verdes na cópia da main. Na candidata houve **8 falhas e 4 erros**. Adiamento e C13 param nos dublês dos imports novos de trava. OS6 já falhava na f16 e ainda alcança dublês sem a autoridade de pagamento. **Acréscimo exato:** atualize esses dublês para o contrato atual, mantendo as asserções de adiamento, releitura da célula, carimbo e retenção de setembro. Depois junte, para cada mutante, teste, asserção e traceback da base, da candidata e da mutação, identificando os controles já verdes na base. `app/ponto/tests/test_cartorio_adiamento.py:28` · `app/ponto/tests/test_cartorio_adiamento.py:56` · `app/ponto/tests/test_cartorio_c13_sem_banco.py:32` · `app/ponto/tests/test_os6_turno_aberto_saida.py:481` · `app/chamados/models.py:379` · `app/ponto/services/cartorio.py:2424` · `app/docs/PROMPTS.md:3224`
-
-6. **F12.6 — Faltando prova de pouso.** O enunciado de K9 foi corrigido no registro. Rodei o selo do mapa em leitura e ele rejeitou a ausência de K10 e do juiz de dia aberto, este último já ausente na base. `MAPA.md` também traz o enunciado antigo de K9. O DRY só imprime o total e o anexo traz as referências de 1.134 chamados e 620 colaboradores, com a medição da candidata [nao verificado]. **Acréscimo exato:** na árvore de pouso, registre o literal e regenere os mapas. Junte primeiro mês confirmado e DRY por empresa e tripla até 08/2026, saídas da cobrança por destino, colaboradores que mudam de estado, lista DP por `pk`/`colNN`, estoque novo do admin por colaborador/dia/empresa, DIFF da 10 por colaborador/rubrica e hashes antes/depois do gravado e do TXT da 09. Surpresa frente a 1.134 ou 620 pede **PAREI com a tabela**. Vaga, precedência da espinha, inteira e opus da mesma árvore [nao verificado]. `app/core/juizes.py:188` · `app/core/juizes.py:222` · `app/core/juizes.py:365` · `bin/tests/test_mapa_juizes.sh:45` · `app/docs/MAPA.md:215` · `app/docs/CORTES.md:581` · `app/docs/CORTES.md:598` · `app/docs/PROMPTS.md:2970` · `app/folha/management/commands/carregar_competencias_pagas.py:73`
-
-7. **Migrações — Ida aditiva no esquema, volta com perda após uso.** `folha/0014` derruba o cadastro e seu histórico na volta. `chamados/0061` derruba a origem tipada e seu backfill na ida alcança atos pelo texto literal em qualquer competência, inclusive 09 se houver atos elegíveis. A guarda manual da 09 está ativa e a prova sintética compara gravado, conteúdo e hash. Linhas reais atingidas pela migração e integridade da 09 em produção [nao verificado]. **Acréscimo exato:** delimite o backfill aos atos autorizados e prove que ele preserva a 09. Antes de baixar o esquema após uso, preserve a tabela e os valores da origem tipada, com prova de restauração. `app/folha/migrations/0014_competenciapagaforadosistema.py:14` · `app/chamados/migrations/0061_decisao_origem_cobranca_individual.py:4` · `app/chamados/migrations/0061_decisao_origem_cobranca_individual.py:16` · `app/chamados/migrations/0061_decisao_origem_cobranca_individual.py:28` · `app/ponto/services/fechamento.py:39` · `app/ponto/tests/test_bob_b2_abono_feriado_guarda.py:206`
-
-### Opção A e mão única
-
-- **Opção A feita na entrada.** O botão posta na rota existente com PK da pergunta e âncora canônica, escolhida pelo destino ou pelo pai. O POST preserva RBAC, área e limite diário. Sem âncora, o silêncio permanece na decisão do admin. O controle positivo de resposta pela API após a cobrança e antes do pagamento voltou. O item F12.1 segue parcial pelo vazamento da pauta do bloqueio 1. `app/templates/chamados/disputa_admin.html:29` · `app/chamados/services/fio.py:118` · `app/chamados/views_cobrar.py:43` · `app/chamados/views_cobrar.py:73` · `app/chamados/views_cobrar.py:104` · `app/chamados/tests/test_competencia_paga_f7_fila.py:342` · `app/chamados/tests/test_competencia_paga_f7_fila.py:394`
-- **F12.2 feito na cobrança individual.** A mesma exceção da consulta a `TemplatePush` é relançada antes do FCM. O transporte inesperado também sobe. `sem_token` continua resultado esperado. O texto padrão continua para cadastro ausente ou incompleto, e os outros chamadores conservam o tratamento legado. Há prova de rollback externo com zero toque. O alcance adicional que engole erro está no cartório, no bloqueio 2. **F12.3 segue feito** na transação comum, com prova de rollback após o resgate real. `app/comunicados/services.py:85` · `app/comunicados/services.py:97` · `app/chamados/fcm_utils.py:89` · `app/chamados/fcm_utils.py:108` · `app/chamados/tests/test_competencia_paga_f7_fila.py:632` · `app/chamados/tests/test_competencia_paga_f7_fila.py:686` · `app/chamados/services/disputa_emissao.py:1534` · `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:361`
-- **LEI-AKITA 7 e 2.** `marcar` e `desfazer` concentram a escrita do cadastro com trava e trilha estrita. Admin e carga delegam a eles. Os leitores de pagamento conferidos passam pelo singular ou pelo lote de K10. `gerar_celulas` usa a tabela para enumerar candidatas e deixa o veredito a K9. Guarda e comparação do TXT leem a entrega por K6. A lacuna encontrada no consumo de K9 é o momento da leitura, no bloqueio 3. `app/folha/services/competencia_paga.py:12` · `app/folha/services/competencia_paga.py:83` · `app/folha/services/competencia_paga.py:104` · `app/folha/admin.py:52` · `app/folha/management/commands/carregar_competencias_pagas.py:87` · `app/chamados/services/tarefa_do_dia.py:415` · `app/chamados/services/fio.py:1648` · `app/ponto/management/commands/gerar_celulas.py:169` · `app/ponto/services/fechamento.py:1845` · `app/folha/services/vigia_txt.py:244`
-
-### Mutantes, sentinela e asserções
-
-O recibo registra **316 OK e 15 mutantes com `rc=1`**. Os 15 blobs da cópia conferem com os prefixos de destino do patch f16→f20. Comparei as árvores locais identificadas pelos hashes. Identidade Git e ancestralidade [nao verificado]. O recibo permite localizar as testemunhas abaixo. A asserção que efetivamente derrubou cada execução da pista está [nao verificado], salvo a reexecução isolada de C7 descrita na tabela. `x_red_f20.txt:1` · `x_red_f20.txt:16` · `diff_f16_f20.patch:1` · `app/chamados/tests/test_c7_tela_admin_encerra.py:802`
-
-| Mutantes | Regra que a testemunha verifica |
-|---|---|
-| `envio`, `pauta`, `prefixo` | Placar e painel após commit, zero avisados após `sem_token`, zero envio com apenas a nota do ato. `app/chamados/tests/test_competencia_paga_f7_fila.py:598` · `app/chamados/tests/test_competencia_paga_f7_fila.py:607` · `app/chamados/tests/test_competencia_paga_f7_fila.py:627` |
-| `antecipado`, `transporte`, `leitura-template-individual` | Zero toque no rollback, exceção real do transporte e mesma exceção da consulta com zero FCM. `app/chamados/tests/test_competencia_paga_f7_fila.py:648` · `app/chamados/tests/test_competencia_paga_f7_fila.py:662` · `app/chamados/tests/test_competencia_paga_f7_fila.py:686` |
-| `cartorio`, `ordem`, `veto` | Devolução ao dono antes de esperar pela Empresa, recusa da Empresa tardia e veto de reuso após confirmar o pagamento. `app/chamados/tests/test_competencia_paga_cartorio.py:33` · `app/chamados/tests/test_competencia_paga_cartorio.py:102` · `app/chamados/tests/test_e1_v15d.py:258` |
-| `correcao`, `localtime`, `k9`, `mx25` | Nota e projeção corrigidas, hora e offset locais, veredito real de K9 com marca isolada, botão com campo e destino corretos. `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:105` · `app/chamados/tests/test_competencia_paga_f7_fila.py:371` · `app/folha/tests/test_k6_competencia_entregue.py:70` · `app/chamados/tests/test_competencia_paga_f7_fila.py:302` |
-| `mx23` | A testemunha isolada agora assevera a presença da Empresa antes da primeira trava do Colaborador. A mutação antecipa essa trava e os **7 errors** são compatíveis com a recusa explícita `EntregaNaoTravada` já relatada na f18. Os sete tracebacks da f20 e a causa individual de cada erro estão [nao verificado]. Os totais sozinhos não fecham essa prova. `app/chamados/tests/test_o261_julgamento_desfaz_carimbo.py:157` · `app/chamados/services/relavra_via.py:232` · `app/folha/export.py:649` · `x_red_f20.txt:14` |
-| `mx43-c7` | Reexecutei a asserção AST em memória. A candidata passou e o mutante caiu acusando exatamente `cobrar_colaborador` e `frase_da_cobranca` no encerramento. `app/chamados/tests/test_c7_tela_admin_encerra.py:802` |
-
-**Sentinela e relógio.** A f19 limpa sentinelas de Colaborador na preparação, deixando os de Empresa e as travas reais na transação do teste. Isso simula parte do commit. Vazamento entre commits reais [nao verificado]. O teste concorrente observa uma espera real no PostgreSQL, mas injeta a classificação da célula e o episódio do acervo. Passa `agora=INSTANTE` ao cartório, enquanto o emissor ainda lê `_tz.now()`. Dependência do resultado desse teste no relógio real [nao verificado]. Falta a prova do chamador real, sem limpeza manual da fila de callbacks. `app/chamados/tests/test_f5_v3_guarda_sob_trava.py:28` · `app/chamados/tests/test_competencia_paga_cartorio.py:70` · `app/chamados/tests/test_competencia_paga_cartorio.py:77` · `app/chamados/tests/test_competencia_paga_cartorio.py:95` · `app/chamados/services/disputa_emissao.py:569`
-
-### MENOS-E-MAIS
-
-- **A mais.** O sininho comum agora segura Colaborador durante a chamada de rede, o lote continua fora dessa trava, e o FCM estrito relança token inválido antes da limpeza que o transporte legado faz. O escopo que só quer `exportada` chama o marco inteiro, que consulta o TXT duas vezes. O filtro da pauta também muda o universo de `calados_sem_canal`. A tarefa em lote usa K10 para suprimir exposições administrativas gerais, inclusive `fato_em_ausencia` sem pergunta, além de usar K10 para o destino específico da ressuscitada. `app/chamados/views_cobrar.py:64` · `app/chamados/views_cobrar.py:91` · `app/chamados/views_cobrar.py:214` · `app/chamados/fcm_utils.py:89` · `app/ponto/services/fechamento.py:1823` · `app/ponto/services/fechamento.py:1845` · `app/chamados/services/cobranca.py:320` · `app/chamados/services/tarefa_do_dia.py:385` · `app/chamados/services/tarefa_do_dia.py:652`
-- **A menos.** Sumiu o controle explícito da 10 sem TXT **e sem marca**. Os selos AST de lavra para o arquivo inteiro foram substituídos por provas comportamentais em ramos de regeneração e edição, reduzindo o universo verificado. As duas inspeções posicionais de correção deram lugar a nota integral e projeção, com os recibos da API preservados. O POST HTML da cobrança com `Accept: text/html` permanece sem prova. A lista DP tem função e prova por PK, mas sua emissão operacional ainda precisa constar da sombra. `app/ponto/tests/test_guarda_10_b.py:163` · `app/ponto/tests/test_contract_competencia_lavrada.py:151` · `app/ponto/tests/test_contract_competencia_lavrada.py:217` · `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:104` · `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:118` · `app/chamados/tests/test_competencia_paga_f7_fila.py:272` · `app/chamados/views_cobrar.py:132` · `app/chamados/services/fio.py:298`
-
-## 11/12 21:44 · sessao adf4c7a46f4c · - · - · origem=Ronald (tmux)
-
-- **K10 e K9.** As escritas do cadastro ficam em `marcar` e `desfazer`, ambos com trava de Empresa e trilha estrita. Admin e carga delegam. O pagamento consulta K6 e a marca da tripla. Marco, reuso, D3, cobrança e destinos consultam K10. `gerar_celulas` enumera candidatas e deixa a decisão ao K9. O RED K9 grava uma marca real pela porta, numa fixture sem TXT ou holerite, e exige `True` do juiz. `app/folha/services/competencia_paga.py:12`, `:35`, `:83`, `:104` · `app/folha/admin.py:49` · `app/folha/management/commands/carregar_competencias_pagas.py:87`, `:112` · `app/ponto/services/fechamento.py:1847` · `app/chamados/services/fio.py:1652` · `app/chamados/services/relavra_via.py:254` · `app/chamados/services/cobranca_folha.py:62` · `app/chamados/services/tarefa_do_dia.py:415`, `:656` · `app/chamados/services/vigia_fio.py:832` · `app/ponto/management/commands/gerar_celulas.py:171`, `:184` · `app/folha/export.py:723` · `app/folha/tests/test_k6_competencia_entregue.py:65`.
-
-- **FURO4 bloqueia.** Reproduzi em memória um TXT com uma falta na rubrica configurável 8750. Emissão, validador, hash e contagem passaram, e a leitura da foto lançou `ValueError` por falta inconferível. O controle 8792 devolveu a data. A nova leitura usa um literal e o escritor usa o cadastro da empresa. Faça a leitura da foto reconhecer o bloco emitido pela autoridade do layout, conserve a rubrica da foto no ramo guardado e cubra o mesmo caso por exportação e aviso. Configuração efetiva da 09 [nao verificado]. `app/folha/models.py:48` · `app/folha/export.py:215`, `:266`, `:798`, `:818`, `:840`, `:852`, `:931`, `:1188` · `app/folha/services/vigia_txt.py:91`.
-
-- **Janela concorrente nas células.** Editar, regenerar e reverter leem K9 antes de adquirir as travas de escrita. A marca externa pode confirmar depois dessa leitura. A edição toma somente Colaborador, enquanto `marcar` toma Empresa. Regenerar toma Empresa apenas no ramo com cobrança e reaproveita a resposta anterior de K9. Tome Empresa → Colaborador nas portas que escrevem e releia K9 antes da escrita. Cubra o commit concorrente com duas conexões. Ocorrência real [nao verificado]. `app/ponto/portas/celula.py:247`, `:263`, `:274`, `:680`, `:690`, `:714`, `:909`, `:918` · `app/folha/services/competencia_paga.py:83`, `:89`.
-
-- **09 e migrações.** A linha manual continua ativa, a guarda depende de K6 e a prova sintética compara hash do gravado, conteúdo e hash do TXT. Igualdade real [nao verificado]. A ida das migrações é aditiva. `0061` atualiza metadado pelo literal em qualquer competência e pode atingir atos elegíveis da 09. Na volta, `0061` remove a origem tipada e `0014` derruba o cadastro e seu histórico. Faça o recorte explícito da 09 no backfill ou confirme que a interseção é vazia e preserve os dados novos antes de qualquer rollback de esquema, com restauração provada. `app/ponto/services/fechamento.py:39`, `:1873` · `app/ponto/tests/test_bob_b2_abono_feriado_guarda.py:206`, `:218` · `app/chamados/migrations/0061_decisao_origem_cobranca_individual.py:4`, `:16`, `:28` · `app/folha/migrations/0014_competenciapagaforadosistema.py:14`.
-
-- **Pouso.** Rodei o selo de mapa em leitura. Na candidata ele retornou `rc=1` por K10 e pelo juiz de dia aberto, cuja ausência já provoca falha na base. `MAPA.md` e `MAPA-JUIZES.md` trazem K9 antigo. Regenere os mapas e o diagrama junto com o literal a partir de `CORTES.json`. O DRY imprime total, e o formatador da lista DP só tem chamadas em testes. Faltam primeiro mês, triplas por empresa, sombra com destino das saídas e mudanças de estado, lista DP por `pk`/`colNN`, estoque novo do admin, DIFF da 10 e hashes da 09. Vaga e precedência na árvore de pouso [nao verificado]. `bin/tests/test_mapa_juizes.sh:45` · `app/docs/MAPA.md:215` · `app/docs/MAPA-JUIZES.md:126` · `app/core/management/commands/gerar_diagrama.py:923` · `app/docs/PROMPTS.md:2328` · `app/docs/CORTES.md:581`, `:598` · `app/folha/management/commands/carregar_competencias_pagas.py:73`, `:81` · `app/chamados/services/fio.py:298` · `app/chamados/tests/test_competencia_paga_f7_fila.py:53`.
-
-- **MENOS-E-MAIS.** A mais, o escopo de só exportadas chama o marco inteiro, inclui segunda consulta ao TXT via K10 e carrega o conteúdo dos TXT quando só precisa da vigência. A menos, o controle anterior de recálculo da 10 sem TXT e sem marca foi substituído pelo caso com marca. Os selos AST que vigiavam todo o arquivo das portas de célula e uma terceira derivação deram lugar a testes comportamentais de edição e regeneração em ramos específicos, com instrumentação real e um dublê marcador da origem. `app/ponto/services/fechamento.py:1823`, `:1845` · `app/folha/services/competencia_paga.py:39` · `app/ponto/tests/test_guarda_10_b.py:163` · `app/ponto/tests/test_contract_competencia_lavrada.py:97`, `:186`, `:217`, `:311`.
-
-_12263 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_12269 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
