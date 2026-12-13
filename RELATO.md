@@ -4132,6 +4132,12 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 08:19 colhido O308 laco_c4/r.rc (08:18 rc=0): reduzir; a c4 nao pousa com lista
 - 08:19 DECIDIDO PELA LEI L-002 e LEI-AKITA 9: O308 c5 nasce sobre a main e so mostra o vinculo gravado no assistente, com a edicao rotulada como proposta; sai todo o estado novo do botao e do GET | contestavel
 - 08:19 opus final APROVADO, 0 bloqueio, para O175 (6 filas) e HOLERITE-SHARE-WEBVIEW (5 filas), arvore 2848263d6; pouso em sequencia lancado em logs/O175/pouso_comboio6; a arvore afa0fbbf0 da INTERVALO sera remontada sobre a main nova
+- 08:29 colhido O175 pouso_comboio6/r.rc (08:20 rc=0): O175 62519ac61 e HOLERITE-SHARE-WEBVIEW ffbefbfed no ar, 2 deploys OK, arvores iguais as certificadas, B3 livre; prova em logs/O175/pouso_comboio6. Medida O175 e HOLERITE: opus final aprovou as duas na primeira leitura; falta o clique do Ronald em aparelho real na HOLERITE
+- 08:29 colhido FILA-LIVRE sondas_1312d/r.rc (08:19 rc=0): 10 de 11 medidas; 8 linhas fecham sem obra pela ENTRADA-DE-OBRA (2), 4 pela (1) e a parte A da O284; seguem vivas O196, ORIGEM-DISPUTA-S84-RETRO, ROTULO-APLICADA-SEM-BATIDA e CELULA-TRILHA
+- 08:29 colhido LOST-UPDATE-AUSENCIA recorte_c2b/r.rc (08:21 rc=0): volta verde, 25 testes da candidata, 18 de 18 mutantes mortos; verif_c2b no ar
+- 08:29 DESPACHO PAR-PELO-TURNO: he_c25 (duble sem medidas_das_pontas e passo 5, caso C30) -> Codex construtor
+- 08:29 DESPACHO O308: c5 (so mostra o vinculo gravado, sobre a main) -> Codex construtor
+- 08:29 DECIDIDO (PARADA 5): SAIDA c51 e INTERVALO remontadas sobre a main ffbefbfed antes da prova, para a arvore certificada ser a que pousa; a da INTERVALO passa a ser 664fb4d54, com diff igual ao aprovado em afa0fbbf0
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
