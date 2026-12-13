@@ -4276,6 +4276,8 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 11:54 colhido LOST-UPDATE-AUSENCIA recorte_c4/r.rc (11:54 rc=00): volta verde, candidata 64 testes OK, mutantes com falha; verif_c4 encadeado
 - 11:57 colhido SELOS-LENTOS medida_j1/r.rc (11:57 rc=0), os tres no sha cf04fba7d: vagas 241 s, B3 256 s, censo 348 s com teto de 420 s; load da VM 8
 - 11:57 DESPACHO SELOS-LENTOS: provas_j1 (residuo, recibo extra, D1 a D5 contra cf04fba7d) -> opus | verificador -> Codex
+- 12:01 colhido LOST-UPDATE-AUSENCIA verif_c4/r.rc (12:00 rc=0): bloqueia 5 em services/ausencia.py; a c3b bloqueou 5 no mesmo arquivo, o laco dispara e a obra fica sem construtor ate a decisao
+- 12:01 DESPACHO LOST-UPDATE-AUSENCIA: laco_c4 (continuar, reduzir ou redesenhar) -> Codex leitura
 - 11:49 colhido PAR-PELO-TURNO laco_c27/r.rc (11:46 rc=0): DECIDIDO PELA LEI CLAUDE.md 7b PARADA 3 (LACO) e L-095: REDUZIR a lista fechada de 10 curas; regua de pausa, realizado da grade e paridade da sombra seguem com os donos | contestavel. Citacoes conferidas em motor_calculo_v2.py:603, adaptador_motor.py:60-135, porta_export.py:412-418 e fechamento.py:981-990. Escolha tecnica dentro dela: faltando veredito em dia de competencia aberta, a lavra inteira do colaborador espera, com o motivo
 - 11:49 DESPACHO PAR-PELO-TURNO: he_c28 -> Codex construtor (brief com 10 curas, 105 vermelhos da volta e 24 da juncao; ruff e mypy localizados em motor_calculo_v2.py:21, :2084 e :2087)
 - 11:49 PUXADA PAR-PELO-TURNO -> vaga 1
