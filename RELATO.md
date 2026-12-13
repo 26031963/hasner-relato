@@ -5149,6 +5149,9 @@ DESPACHO LIMPEZA-1-1212-0850: lei_bateria -> Codex leitura
 - 17:02 PUXADA PAR-PELO-TURNO -> vaga 2 (he_c37) e vaga 4 (he_c38)
 - 17:03 colhido LOST-PENDURADA-1312-1658 r.rc (17:02 rc=0): conferencia unica verde, sem divergencia; recibo gravado. A leitura confirma o teste e nao acha outra espera sem limite em c4, c5 e trava. Construtor_c9 lancado (um auxiliar so, com limite no banco)
 - 17:05 colhido LOST-UPDATE-AUSENCIA entrada_job_sem_teto/r.rc (17:04 rc=0): ENTRADA-DE-OBRA do item (3) do aval LOST-PENDURADA-1312-1658: ja tem dono, PISTA-CERTIFICA-POUSO; entre 06/12 17:00 e 13/12 17:00, 0 de 2.308 jobs com recibo passaram de 1 h; 38 pedidos sem recibo [nao verificado]; o unico conhecido e o cancelado hoje (81 min). Nao e obra: complemento na linha dela, nada construido
+- 17:08 colhido LOST-UPDATE-AUSENCIA construtor_c9/r.rc (17:08 rc=0): commit aa1da41a3, so testes; o limite mora no banco (trava 1 s, comando 6 s), num auxiliar unico usado por c4 e c7. Recorte_c9 no ar: os mesmos 21 mutantes mais 2 do auxiliar, o que pendurava vai primeiro; o verif_c9 sai sozinho se der verde
+- 17:11 colhido PAR-PELO-TURNO construtor_he_c37/r.rc (17:10 rc=0): commit 28e105399, tres curas de producao com RED e mutante; sobram 2 que o Codex nao mede sem ambiente, mypy e a 56a consulta do calendario. Diagnostico proprio no ar, na base e na raia (diag_he_c37)
+- 17:12 colhido PAR-PELO-TURNO construtor_he_c38/r.rc (17:11 rc=0): 14 arquivos so de teste na raia; nenhum numero da regra mudou. Falta curar sombra, F3b, B22, mypy, consulta extra, catracas e mapa
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
 |---|---|---|
@@ -9799,6 +9802,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 17:11:13 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:bafef9b87c (490 car., na trilha privada)
 
 **13/12 17:00:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1168c3b205 (540 car., na trilha privada)
 

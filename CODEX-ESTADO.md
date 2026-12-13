@@ -1,7 +1,90 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 17:08** · publicado em **13/12/2026 17:08** (UTC-3)
+> Ultima resposta processada: **13/12/2026 17:11** · publicado em **13/12/2026 17:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 17:11 · sessao fb1d0d4cdc4c · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar a suíte com Django e conferir os REDs pendentes | onde: app/chamados/veredito_lavrado.py:90
+
+Ajustei somente os 14 arquivos de teste do brief. Os 377 métodos de teste foram preservados e os 14 arquivos compilam. O recorte direto sem banco passou com três testes. A suíte integral, os casos com banco e o Ruff ficam [nao verificado]. A rodada mais ampla encontrou `ModuleNotFoundError` para `django.db`. `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:14` · `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:67` · `app/chamados/veredito_lavrado.py:90` · `app/core/tests/test_contract_esmeril.py:22`
+
+| Bloco | Prova anterior → prova ajustada | Mutante |
+|---|---|---|
+| **D1 · col476 e folga 5a, 6 e K6** | A prévia e a guarda partiam de emissão sem conferência. As fixtures usam o escritor de teste existente para criar pedido concluído e carimbo da mesma tentativa, com versão reconhecida e lista vazia. A prévia ainda identifica o TXT vigente. A guarda ainda cobra o acervo intacto. `app/folha/tests/test_raiz_disputa_col476.py:281` · `app/escala/tests/test_folga_alcanca_o_dia.py:159` · `app/escala/tests/test_folga_alcanca_o_dia.py:241` · `app/escala/tests/test_folga_alcanca_o_dia.py:304` · `app/folha/porta_export.py:985` | Omitir a conferência volta à recusa antes do `create`, conforme a he_c35. `x_vermelhos_c35.txt:1` · `app/folha/models.py:179` |
+| **D2 · ordem e carimbo** | A prova da view procurava a montagem no corpo antigo. Agora executa os caminhos de recusa e liberação até a delegação. A prova do carimbo segue o delegado e cobra os abertos gravados nos dois sentidos e a presença de registro. `app/folha/tests/test_porta_do_export.py:613` · `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:14` · `app/folha/views.py:136` · `app/folha/views.py:202` | Em memória, ignorar a recusa, ler os abertos da apuração ou admitir colaborador sem registro derrubou as provas. `app/folha/views.py:137` · `app/folha/views.py:205` · `app/folha/views.py:225` |
+| **D3 · C13** | As provas exigiam que a falha da sombra subisse. Agora cobram registro da falha de alimentação ou escrita, rollback da sombra e preservação do mensal e da lavra `motor`. A falha do motor ainda propaga e desfaz a revisão. `app/ponto/tests/test_feriado_um_juiz.py:152` · `app/ponto/tests/test_feriado_um_juiz.py:259` · `app/ponto/tests/test_feriado_um_juiz.py:619` · `app/ponto/services/fechamento.py:1520` · `x_aval.txt:1` | Fazer a falha da sombra voltar a propagar, remover seu savepoint ou retirar o rollback do motor. Execução [nao verificado]. |
+| **D4 · E9** | A foto esperava zero e um campo de aviso. Agora cobra `dias=None` e `datas=None` na foto e o colaborador sem dia julgado em `par_nao_medido`, ao lado de outro apto. `app/ponto/tests/test_par_pelo_turno_he_c28.py:182` · `app/folha/retrato_folha.py:1245` · `app/folha/porta_export.py:590` · `app/docs/LEIS.md:61` | Converter ausência em zero ou descartar o aviso sem data. Execução [nao verificado]. |
+| **D5 · calendário** | O dublê devolvia nenhuma candidata. A fixture liga a produtora real e cobra 15 minutos riscados, zero sem risco e uma apuração. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:67` · `app/colaboradores/services/calendario.py:518` · `app/docs/LEIS.md:117` | Riscar sem recorte publicado ou informar 14 minutos derrubou a prova em memória. `app/colaboradores/services/calendario.py:760` |
+| **D6 · col129** | A fixture antiga esperava `BATIDA` para E07/S17. Agora cobra o par fechado de 600 minutos, teto de 480 e C9. O caso da porta inclui E22 órfã e cobra somente a regularização. A geometria foi verificada com o juiz em memória. `app/ponto/tests/test_col129_teto_vira_lista.py:209` · `app/ponto/tests/test_col129_teto_vira_lista.py:223` · `app/ponto/turnos.py:1613` · `app/ponto/management/commands/e6_oraculo.py:198` | Suprimir C9 no par fechado ou devolver o wizard ao dono `BATIDA`. Execução pela lista [nao verificado]. `app/escala/services/cadastro_realidade.py:813` |
+| **D7 · B27** | B27c rotulava por `pk` e falhava antes da conta. Agora usa `id` e mantém as 24 ordens, 540 minutos e pausa de 60. B-B27 volta a registrar o caso por `self.confere`, com as asserções de geometria e perguntas preservadas. `app/ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:378` · `app/ponto/tests/test_o280_bateria_da_lei.py:4957` · `app/docs/LEIS.md:159` | Apagar o registro acusou `['B-B27']` na matriz extraída. Restaurar `b.pk` reproduz o erro descrito na he_c35. `app/ponto/tests/test_o280_bateria_da_lei.py:1084` · `x_vermelhos_c35.txt:1` |
+| **D8 · Ruff** | As oito referências de laço agora são vinculadas nas funções e o import sem uso saiu. `app/ponto/tests/test_par_pelo_turno_he_c28.py:115` · `app/ponto/tests/test_par_pelo_turno_he_c29.py:83` · `app/ponto/tests/test_par_pelo_turno_p17.py:66` · `app/ponto/tests/test_par_pelo_turno_he_c35.py:15` | Restaurar as capturas livres e o import reintroduz os diagnósticos esperados `B023` e `F401`. Ruff [nao verificado]. `x_vermelhos_c35.txt:1` |
+| **D9 · Partido** | Comparei com o corpo de hash `1ab73f3c…`. O Partido continua agrupando pelo dia julgado, consultando a pausa julgada por identidade, entregando o vão sem gozo à partição e lendo a cauda autorizada para HE. O único acréscimo publica a partição vazia no retorno aberto. Registrei `9014b54a…` após essa revisão. `app/ponto/motor_calculo_v2.py:3367` · `app/ponto/motor_calculo_v2.py:3409` · `app/ponto/motor_calculo_v2.py:3437` · `app/ponto/motor_calculo_v2.py:3596` · `app/ponto/tests/test_ramo2b_c2u_escopo.py:76` | Retirar `_publicar_particao(periodo, ())` restaurou exatamente o hash anterior e derrubou o selo extraído. `app/ponto/motor_calculo_v2.py:3372` |
+
+A certificação da suíte e dos REDs segue com o Code e o opus verificador. `app/docs/LEIS.md:149`
+
+## 13/12 17:10 · sessao 6d29eddf42ab · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: bloqueia 2 | proximo: capturar o SQL do selo do calendário e rodar o mypy no ambiente do Code | onde: app/core/tests/test_selo_performance.py:409, app/core/tests/test_contract_mypy.py:19
+
+- **Envelope C30/E2.** O adaptador vinculava ao envelope apenas os blocos exatos da pausa. Agora vincula também o fragmento contido, pelo instante e pela identidade da marca quando a ponta coincide. O RED cobra um único crédito de **480 min com 60 min de pausa**, mais **120 min** do par distinto no mesmo dia. O mensal consome esse vínculo no veto que já existe. `app/ponto/adaptador_motor.py:67,179` · `app/ponto/motor_calculo_v2.py:2708` · `app/ponto/tests/test_par_pelo_turno_he_c37.py:16`
+- **Lâmpada B1.** Os dois montadores entregam ao construtor da coluna a ocorrência já casada. O cartório recebe `['pk', 4]` na lâmpada das **07:14**, sem novo pareamento. `app/escala/utils.py:315,663,709,830,1861` · `app/ponto/services/cartorio.py:751,764` · `app/ponto/tests/test_par_pelo_turno_he_c37.py:40`
+- **Retrato de HE.** Retirei `avisos_he_do_par` do retrato. O RED de P5 cobra **43 min** em `pontas`, que é o campo lido pela Gestão. O RED c34 cobra identidade e instante no motor e no espelho, e confere os **240 min** na Gestão. `app/ponto/services/he_pendente_lavrado.py:94` · `app/ponto/services/gestao_he.py:147,223` · `app/ponto/janela_he.py:204` · `app/ponto/services/espelho.py:419` · `app/ponto/tests/test_par_pelo_turno_he_c34.py:17` · `app/ponto/tests/test_par_pelo_turno_he_c37.py:76`
+
+**Bloqueios restantes**
+
+- **Calendário.** O anexo registra **56 consultas para um teto de 55**. Na sonda em memória com a entrada órfã da fixture, o mensal solicitou uma leitura de `DecisaoHE` no início e fez zero leituras por dia. Essa solicitação nasce no motor, fora dos ARQUIVOS. A atribuição da 56ª consulta a essa leitura fica [nao verificado], pois a rota não pôde rodar com Django nesta cópia. `x_vermelhos_c35.txt:2` · `app/core/tests/test_selo_performance.py:257,314,409` · `app/colaboradores/services/calendario.py:697` · `app/ponto/services/espelho.py:382` · `app/ponto/motor_calculo_v2.py:1630,1645,2629`
+- **Mypy.** A tentativa com `mypy.ini` retornou `No module named mypy`. O erro de tipagem e seu arquivo de origem ficam [nao verificado]. `app/mypy.ini:4` · `app/core/tests/test_contract_mypy.py:19`
+
+**RED-CERTO.** Em memória, com as fronteiras de Django e ORM substituídas, passaram 19 testes selecionados. Cada RED novo falhou na base e com seu mutante pelo motivo esperado: crédito extra de 120 min, identidade ausente nos dois montadores e chave adicional no retrato, respectivamente. A suíte integral e o efeito em produção ficam [nao verificado]. A certificação cabe ao Code e ao opus. `app/ponto/tests/test_par_pelo_turno_he_c37.py:16,40,76` · `app/ponto/tests/test_par_pelo_turno_he_c30.py:242` · `app/ponto/tests/test_par_pelo_turno_he_c28.py:34` · `app/ponto/tests/test_par_pelo_turno_p5.py:10`
+
+**Mutantes**, conferidos com `git apply --check` a partir da raiz da cópia. Cada bloco pode ser aplicado separadamente. `app/ponto/adaptador_motor.py:176` · `app/escala/utils.py:327` · `app/ponto/services/he_pendente_lavrado.py:103`
+
+```diff
+--- a/app/ponto/adaptador_motor.py
++++ b/app/ponto/adaptador_motor.py
+@@ -176,11 +176,6 @@
+                 continue
+             if partido:
+                 for par in _blocos_julgados(t, 'segunda_receita'):
+-                    if par.identidade not in envelopes_registrados:
+-                        for envelope in envelopes_com_blocos:
+-                            if _fragmento_contido(par, envelope):
+-                                periodos.envelopes_por_fragmento.setdefault(par.identidade, set()).add(
+-                                    envelope.identidade)
+                     if (periodos.envelopes_por_fragmento.get(par.identidade, set()) & vistos
+                             or (par.identidade[1] is None and par.identidade[0] in marcas_julgadas)):
+                         continue
+```
+
+```diff
+--- a/app/escala/utils.py
++++ b/app/escala/utils.py
+@@ -327,10 +327,6 @@
+     delta = int(round((instante - dt_prev).total_seconds() / 60.0))
+     celula = {'tipo': tipo_m, 'papel': tipo_m, 'hora': instante.strftime('%H:%M'),
+               'delta': delta, 'status': status_do_delta(delta), 'tipo_real': tipo_real}
+-    if len(loc) > 3 and loc[3] is not None:
+-        from ponto.turnos import identidade_da_batida
+-
+-        celula['identidade_batida'] = identidade_da_batida(loc[3])
+     if publicar_instante:
+         celula['instante_batida'] = instante.isoformat()
+     return celula
+```
+
+```diff
+--- a/app/ponto/services/he_pendente_lavrado.py
++++ b/app/ponto/services/he_pendente_lavrado.py
+@@ -103,6 +103,7 @@
+                 'minutos': minutos_fora_do_dia(dia),
+                 'pontas': [{campo: ponta.get(campo) for campo in ('hora', 'marco', 'minutos', 'sentido')}
+                            for ponta in pontas],
++                'avisos_he_do_par': [dict(ponta) for ponta in pontas],
+             })
+     if dias:
+         # O denominador da Gestão inclui todos os dias com batida na competência.
+```
 
 ## 13/12 17:08 · sessao ad55b40a8fda · LOST-UPDATE-AUSENCIA · construtor · origem=Code
 
@@ -652,36 +735,4 @@ RESUMO: bloqueia 3 | fila 2 | proximo: corrigir as referências e incluir os tr�
 
 Os três selos passaram na cópia. Em memória, o mutante 01 deu `OK` indevido, o 02 aceitou a duplicata no gerador e no censo, e o 03 caiu por `âncora ausente` nos dois. Main, banco e produção [nao verificado]. `bin/tests/test_leis_indice.sh:92`, `bin/tests/test_mapa_juizes.sh:66`, `bin/tests/test_inventario_gerador.sh:6`, `bin/tests/test_grade_fonte_em_dados.py:738`, `bin/tests/test_grade_fonte_em_dados.py:993`, `app/folha/tests/_inventario_c3_mutantes.py:132`
 
-## 13/12 16:36 · sessao dcf634f2e754 · LIMPEZA-3-DISCO-1212-1318 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | proximo: corrigir (g) ou obter aval explícito para o falso positivo, registrar e reconferir | onde: x_texto_execucao.txt:10–11
-
-**Bloqueio do construtor.** Ronald autorizou a dispensa “nos dois grupos medidos: os de root e os de login do proprio usuario (conexoes SSH e ajudante de login)”. A troca admite um programa alheio se ele satisfizer o filtro, cujo pai exigido é o `Leader` da sessão. Aceitar esse falso positivo cabe ao Ronald. `git archive` repõe os arquivos em outra árvore, deixando o processo no diretório antigo. A L-004 exige fechar a condição literal. A PARADA 3(c) exige registro e, quando aplicável, reconferência verde com recibo. Registro e recibo [nao verificado]. `x_aval_novo.txt:1`, `x_texto_execucao.txt:10–11`, `app/docs/LEIS.md:62`, `CLAUDE.md:212–226`, `bin/codex_pergunta.sh:860–866`, `bin/retencao_disco.py:314–324`
-
-**Sonda principal.** **51 ROOT, 8 LOGIN pelo filtro proposto** (7 SSH e `sd-pam` 1167), **24 FORA** (6 `MainPID` e 18 Postgres, seis por contêiner), **0 RESTO** nesse cruzamento. Com a prova exigida pelo laço, os oito LOGIN ficam em **RESTO**. Excluídos 181 do núcleo, 8 mortos e 14 desaparecidos. PIDs adicionais de outras sondas, 138341, 4096307, 4056013 e 4056020, ficam em RESTO se vivos e opacos sem completar a prova. Contagem conjunta numa passada [nao verificado]. `x_medida_prova.txt:34`, `x_prova_papel.txt:6–43`, `x_laco_8.md:13–15`, `x_medida_exe.txt:2–13`, `x_prova_pertencimento.txt:34–36`
-
-**Prova do papel.** Fonte mais forte legível pelo usuário [nao verificado]. O leitor da cópia usa `readlink` em `/proc/<pid>/exe`, com `starttime` antes e depois. A medida no UID 1001 deu negado. O ensaio mostra `starttime` preservado após `exec`, e os gestores confirmam a sessão ou o pai. `bin/hook_stop_fila1.py:727–742`, `x_medida_exe.txt:1–13`, `x_prova_papel.txt:2–13`
-
-**Detalhes do diff.** O filtro atribuído aos 309 também inclui chamada aberta com PID vivo. A decomposição [nao verificado]. Hoje o seco lista candidatos e bytes, a igualdade é conferida no apply, e a retenção antecede o push. A lista publicada antes da baixa é compatível com a L-109. Hash da cópia [nao verificado]. `x_texto_execucao.txt:4–7,15`, `bin/retencao_disco.py:225–227,301–324,554–568`, `bin/relato.sh:48–50,260–262`, `app/docs/LEIS.md:137`
-
-## 13/12 16:34 · sessao 78852cef8f8e · LIMPEZA-3-DISCO-1212-1318 · leitura · origem=Code
-
-RESUMO: redesenhar | proximo: substituir (g), registrar no RELATO e reconferir | onde: x_texto_execucao.txt:12
-
-**Decisão.** O quarto `1` no mesmo arquivo aciona a PARADA 3(c). Redesenhar só a identificação de LOGIN. Vetar todo opaco fora de ROOT e FORA é a saída conservadora enquanto faltar prova, mas na sonda isso põe os 7 SSH e o `sd-pam` em RESTO e trava `codex_ws`. O corte A permite a baixa com ROOT e LOGIN identificados e pede `remove > 0`. A L-004 mantém a dispensa dentro desses grupos. Construtor só após registro e, quando exigível, reconferência verde com recibo. `CLAUDE.md:212–226` `app/docs/LEIS.md:62` `x_conferencia_v4.md:1–5` `x_aval_novo.txt:1`
-
-**Risco residual.** Dos três casos, nenhum passa pelo filtro completo da linha 12. Um alheio que imitasse `comm` e título, permanecesse opaco e também satisfizesse UID, pai e cgroup ainda passaria por aquele filtro. Ocorrência [nao verificado]. Se usasse a cópia fora da trilha, poderia perder acesso pelo caminho removido. Pelas guardas, a baixa alcança uma cópia recuperável por `git archive`, de hash sem uso registrado nas últimas 48 h. `x_ensaio_troca.txt:2–5` `x_texto_execucao.txt:12` `bin/retencao_disco.py:6–16,225–235,301–324`
-
-**(g) Texto substituto**
-
-> No seco e antes de cada baixa de `codex_ws`, reconferir também sob o nome temporário. Qualquer uso legível em `argv`, `cwd`, `fd` ou `maps` veta a baixa. Excluir apenas núcleo, mortos e desaparecidos confirmados. Vincular as leituras ao PID e ao início na mesma varredura. `argv` vazio é inconclusivo. `x_texto_execucao.txt:8–11` `bin/retencao_disco.py:293–324`
->
-> Entre os opacos vivos, contar em **ROOT** UID efetivo 0 confirmado. Para **LOGIN**, confirmar o UID da limpeza e a identidade do executável atual pelo `/proc/<pid>/exe`, comparada ao binário instalado do papel. Para SSH, confirmar pelo logind o `User`, `Service=sshd`, `Scope` do cgroup e `Leader` igual ao pai direto. Para `sd-pam`, confirmar pai direto igual ao `MainPID` de `user@<uid>.service` e cgroup igual ao `ControlGroup` acrescido de `/init.scope`. Revalidar o executável na reconferência. `x_aval_novo.txt:1` `x_prova_papel.txt:3–13` `x_ensaio_troca.txt:2–5`
->
-> Em **FORA**, aceitar só as seis units medidas, com PID igual ao `MainPID` e cgroup igual ao `ControlGroup`, e os Postgres dos três contêineres medidos, com UID 70, `comm=postgres`, ID completo do cgroup igual ao ID do contêiner e PID igual ao `State.Pid` ou filho direto dele. Todo opaco vivo sem classificação confirmada é **RESTO** e veta `codex_ws` na passada. Se surgir na reconferência, veta a baixa em curso e as seguintes. `x_texto_execucao.txt:10–12` `x_prova_papel.txt:14–41`
->
-> Mostrar os quatro totais no seco e gravá-los no apply, inclusive zeros com `--quieto`. Aplicar (e) e (f), exigir trilha válida e preservar as guardas de hash recente ou inédito, chamada aberta com PID vivo, worktree registrada e mtime de 48 h. Conferir igualdade integral ao Git antes e depois de renomear. `x_texto_execucao.txt:6–7,11` `bin/retencao_disco.py:152–181,225–235,301–324,640–643`
-
-**Verificador do diff.** Medir na unidade real se a leitura identifica os oito LOGIN, conferir o vínculo por PID e início e testar `exec` com início preservado, os três casos do ensaio e o veto após renomear. Leitura do executável dos oito, recibo, baixa em produção e hash da cópia [nao verificado]. `bin/hasner-relato.service:12–15` `x_prova_papel.txt:3–13` `x_ensaio_troca.txt:2–4`
-
-_3050 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3052 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
