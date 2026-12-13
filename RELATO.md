@@ -2,6 +2,8 @@ PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por co
 
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:23 (formato do censo corrigido)
 
+PAREI: ! INTERVALO-ABAIXO-DO-MINIMO-1112-0912 | espera Ronald: libera B3 so para a arvore 66459a9068efaf13b60d339887da3a888ee72541 (c41n, commit 6f31b2766). O desenho ja foi respondido (DESENHO-INTERVALO-1212-1225), o opus final novo aprovou com 0 bloqueios e a inteira deu 20045 verdes; o B3 recusou o merge 2 vezes (03:07 e 03:13) porque a reprovacao de 11/12 esta nos transcripts da sessao 5cf47e5b e ele so le os da sessao atual (bin/disjuntor.py:1346). Main intacta em 07659dc8a. So a obra para; a fila segue.
+
 RESPONDIDA por retomada pos-clear (17:54): PAREI: ! CLEAR | espera Ronald
 DESENHO CRON-NAO-CABE-SOMBRA-87-MIN: lei=juiz unico pergunta=a grade da c26, com a duracao medida como fonte unica de horario e prazo (corte B6, app/config/crons.py:115), solta o merge? sim, so a arvore 1419be8df4fb0533b04d05e4412dab62cb624b15 -- aval CRON-LIBERA-B3-1212-1720
 RESPONDIDA por CRON-LIBERA-B3-1212-1720 (17:17): PAREI: ! CRON-NAO-CABE-SOMBRA-87-MIN: a conferencia do CRON-LIBERA-B3-1212-1650 divergiu em 1 (a lei "corrente por arquivo" nao esta entre as quatro que o B3 aceita; a linha seria recusada). Nada executado. Texto corrigido, com a linha ja testada no leitor, em logs/avais/CRON-LIBERA-B3-1212-1650/texto_proposto.txt; prazo da marca dos selos 14/12 23:59 | espera Ronald
@@ -3811,6 +3813,13 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 03:10 RAIOX-DIAS-DERIVA: opus final novo APROVOU a arvore 41988e492 com 0 bloqueios (final/laudo_c6n.md); fila: docstring de fora_da_folha.py:205, relogio proprio do classificar_export, leitura repetida no preview e no PDF, legenda do dia em branco, duble do teste
 - 03:13 INTERVALO-ABAIXO-DO-MINIMO-1112-0912: 1o pouso caiu no merge (git leu o RELATO enquanto a sessao gravava, stash com sinal 7); 2o foi recusado pelo B3 porque a lei: UNIDADE-DA-PAUTA, respondida pelo Ronald em 11/12 (UNIDADE-DA-PAUTA-1112-1415, opcao a), tinha a marca no fim da linha e o B3 so a le no comeco. Main intacta em 07659dc8a nas duas vezes
 - 03:13 PRE-APROVADO marca na forma da casa (PRE-APROVADO-AMPLIA b): so a posicao da marca mudou, texto igual; nenhuma linha DESENHO nem ERRO-BOBO escrita pela sessao. A solta segue dependendo da arvore 66459a906 que o opus final aprovou
+- 03:19 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 pouso_c41n/r.rc (03:13 rc=3): B3 recusou o merge; causa lida pelas funcoes reais: `_candidata_solta` fecha com os transcripts das duas sessoes e sai nula so com a atual (`_reprovacoes_finais`, bin/disjuntor.py:1346). Main intacta. PAREI ! no topo
+- 03:19 colhido PAR-PELO-TURNO confere_contrato/r.rc (03:12 rc=0): bloqueia 7 no contrato; tres pedem leitura de lei, quatro sao gabarito e RED; vai a correcao do contrato antes da he_c20
+- 03:19 colhido PAR-PELO-TURNO inteira_he_c19/r.rc (03:15 rc=0): inteira verde no 0ddb99c63, sem efeito de pouso (a c19 tem 9 bloqueios; serve de base da he_c20)
+- 03:19 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l7c/r.rc (03:11 rc=0): bloqueia 1, perdeu o adiantamento longo no mesmo dia (test_hora_da_secao_nao_e_futura.sh:200)
+- 03:19 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l4c/r.rc (03:12 rc=0): 4 selos mudados, falta a prova fora do sandbox
+- 03:19 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l5b/r.rc (03:15 rc=0): verde do construtor, falta a prova pareada e o verificador
+- 03:19 colhido SELOS-LENTOS construtor_o3/r.rc (03:12 rc=0): E1 a E5 curadas, commit 6e4d15686; falta volta, verificador e medida
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
@@ -9036,6 +9045,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 03:17:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:67370dcaca (581 car., na trilha privada)
 
 **13/12 03:13:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:cc91c47cc8 (1775 car., na trilha privada)
 
