@@ -5032,6 +5032,10 @@ DESPACHO LIMPEZA-1-1212-0850: lei_bateria -> Codex leitura
 - 15:27 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c58/r.rc (15:26 rc=2): recusa do inventario por pastas vazias deixadas pela suite; retiradas e relancado
 - 15:28 aval ATO-E-ANCORA-1312-1530 recebido (literal logs/AVAIS-1312/ato_e_ancora_1312_1530.txt); substitui os das 15:20 e 15:25. Item 1 ja cumprido as 15:22: 80 das 81, 6,31 GiB, / em 76%; a que ficou foi vetada pela guarda de copia em uso. Item 2 ganha MAPA-JUIZES.md pela saida do gerador; nada mais espera o Ronald aqui
 - 15:28 DESPACHO ATO-E-ANCORA-1312-1530: conferencia dos tres briefs refeita, a do 1525 encerrada pela sessao -> Codex verificador | ancora, leis e mapa -> Codex construtor m1
+- 15:30 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c58/r.rc (15:29 rc=0): verde; o caso plantado le por codigo_de. Commit feito, recorte_c58 no ar (volta inteira, 3 mutantes, verificador encadeado)
+- 15:30 colhido DISCO-DUAS-DONAS-1312-1500 laco_4/r.rc (15:26 rc=0): REDUZIR. A baixa pela lista ganha nome temporario proprio e o resto dela fica parado e contado; PID ilegivel veta a passada. DECIDIDO PELA LEI PARADA 3 (c) e MENOS-E-MAIS | contestavel; 5a conferencia no ar, construtor so com ela verde
+- 15:32 colhido ATO-E-ANCORA-1312-1530 r.rc (15:31 rc=0): bloqueia 2, so censo de LEIS e MAPA (leitores e o raspador que publica); sitios postos nos briefs, reconferencia curta no ar. O resto confere: a ancora abre, nenhum leitor de producao compara o motivo, 138 ids confirmados
+- 15:32 colhido DP-LOTE-SEM-TRAVA recorte_c6/r.rc (15:31 rc=00): volta verde, 121 testes OK em 271e6f962, a c5 falha 5 e a base falha, 31 mutantes mortos, copia limpa; verif_c6a e verif_c6b encadeados. Pousa so depois da LOST-UPDATE-AUSENCIA
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
 |---|---|---|
@@ -9682,6 +9686,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 15:32:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e22947372c (353 car., na trilha privada)
 
 **13/12 15:14:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a693c2da91 (1331 car., na trilha privada)
 
