@@ -1,4 +1,4 @@
-PAREI: ! COMBOIO-POUSA-JA-1312-1300: a conferencia divergiu em 1 e achou 1 lacuna. (1) o criterio de bloqueio do ponto 2 e mais curto que o do EMENDA-V3-1212-2015, o ultimo corte e o que viaja no comboio; (2) tres selos de host passam do teto de 300 s do executor (333, 368 e 613 s, verdes sem teto na arvore anterior) e nenhum aval cobre os tres. Pontos 1, 3 e 4 ja em execucao; ate a resposta vale o criterio de 2015. Texto corrigido em logs/avais/COMBOIO-POUSA-JA-1312-1300/texto_proposto.txt | espera Ronald
+RESPONDIDA por COMBOIO-POUSA-JA-V2-1312-1306 (13:26): PAREI: ! COMBOIO-POUSA-JA-1312-1300: a conferencia divergiu em 1 e achou 1 lacuna. (1) o criterio de bloqueio do ponto 2 e mais curto que o do EMENDA-V3-1212-2015, o ultimo corte e o que viaja no comboio; (2) tres selos de host passam do teto de 300 s do executor (333, 368 e 613 s, verdes sem teto na arvore anterior) e nenhum aval cobre os tres. Pontos 1, 3 e 4 ja em execucao; ate a resposta vale o criterio de 2015. Texto corrigido em logs/avais/COMBOIO-POUSA-JA-1312-1300/texto_proposto.txt | espera Ronald
 RESPONDIDA por clear_auto (11:41): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR; 1o passo depois: colher pelo juiz rc_sem_colher e ler logs/PAR-PELO-TURNO/laco_c27/r.md para o brief da he_c28. Seguem destacados com rc em arquivo: PAR laco_c27 e recorte_he_c27, SAIDA construtor_c54, SELOS-LENTOS construtor_t1, LOST recorte_c4 e verif_c4, DP-LOTE recorte_c4 e verif_c4
 AVISO: DISCO-VIGIA / em 78%, volume do Postgres de prod em 78% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
 RESPONDIDA por COLHE-AUTO (11:30): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR; 1o passo depois: SELOS-LENTOS, construtor Codex do teto de 420 s (conferencia verde, recibo gravado, logs/SELOS-LENTOS/PROXIMO.md). Seguem destacados com rc em arquivo: ACORDA-NA-PORTA-USO confere_1312_1120 e mapa_v2 (depois: contrato v2 na linha do BACKLOG e a ordem com o publicador), SELOS-LENTOS ab_git (vai a fatia 2/2), PAR-PELO-TURNO recorte_he_c27 e verif_he_c27a3 (depois: triagem unica de a, a3, b2, c e dos 24 vermelhos, brief da he_c28; juncao com a main em /home/ronald/wt-par-main-1103, sem commit, B3), LOST recorte_c4 e verif_c4, SAIDA recorte_c53 e verif_c53, DP-LOTE recorte_c4 e verif_c4
@@ -4321,6 +4321,16 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 13:19 colhido SAIDA-NOTURNA-NO-DIA-CERTO verif_c55a/r.rc (13:18 rc=0): bloqueia 1, onde materializacao.py:1942 (o c54 apontava juizes.py:1733, arquivo diferente, LACO nao dispara): nova tentativa do lote troca COLISAO por outro motivo e a ancora validada volta a ser corrigivel; espera a metade b para decidir a volta inteira
 - 13:20 colhido SAIDA-NOTURNA-NO-DIA-CERTO verif_c55b/r.rc (13:19 rc=0): bloqueia 1, o mesmo defeito da metade a (materializacao.py:1942), reproduzido em memoria; dano e na pergunta de competencia entregue, com trilha; dinheiro e TXT [nao verificado]
 - 13:20 DESPACHO SAIDA-NOTURNA-NO-DIA-CERTO: escalada ao opus verificador (CODEX 5 d, mais de 3 voltas) para fechar a classe e a lista da c56 -> opus
+- 13:26 aval COMBOIO-POUSA-JA-V2-1312-1306 recebido: substitui o 1300 e responde os dois pontos do topo. DESPACHO COMBOIO-POUSA-JA-V2-1312-1306: conferencia contra a lei viva -> Codex
+- 13:27 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN inteira_k1/r.rc (13:25 rc=0): inteira do comboio c2b0a2a97 verde na pista3, 20.097 testes, certificada; abrem os cinco opus finais em paralelo
+- 13:27 SAIDA-NOTURNA-NO-DIA-CERTO escalada colhida: a D2 alcancou a ancora, que nao tem marco; DECIDIDO PELA LEI LEI-AKITA 9 (escopo literal do pedido em PROMPTS.md:2161, pergunta de marco): a ancora volta a ser carimbada como na main e a exclusao da c55 sai | contestavel
+- 13:27 PUXADA SAIDA-NOTURNA-NO-DIA-CERTO -> construtor_c56
+- 13:29 colhido COMBOIO-POUSA-JA-V2-1312-1306 r.rc (13:29 rc=0): conferencia verde, nada impede executar
+- 13:29 PUXADA SAIDA-NOTURNA-NO-DIA-CERTO -> vaga 1 (construtor_c56, wt -132800)
+- 13:31 opus finais do comboio reabertos como LEITURA FINAL: o primeiro pedido nao trazia a forma que o gancho do laudo reconhece; quatro parados no comeco, o da EMENDA terminou sem achar bloqueio e sem recibo
+- 13:33 opus final da EMENDA-V3-1212-2015: APROVADO, recibo em final/laudo_k1.md; bloqueia 0, fila 4 (registrar no marco: a emenda no CORTES.json, texto do item de duvida na skill, contagem do .ref no corpo do merge, tarefa do PISTA.md retirada do PROXIMO)
+- 13:34 opus final da SELOS-LENTOS: APROVADO, recibo em final/laudo_k1.md, bloqueia 0; ensaio do merge do comboio em clone verde: arvore igual a certificada, volta igual ao pai e a medida viva dos crons preservada (logs/SELOS-DE-HOST-VERMELHOS-NO-MAIN/pouso_k1)
+- 13:34 opus final da LIMPEZA-1-1212-0850: APROVADO, recibo em final/laudo_k1.md, bloqueia 0, fila 6 (no marco do pouso: tirar as duas unidades hasner-fabricante instaladas e desligadas, hash do restore_badge na LAPIDE 81, baixa do item b do CADEIA20-V2M-ACHADOS; gate_cobranca.py orfao e tres comentarios em fatia propria)
 - 11:49 colhido PAR-PELO-TURNO laco_c27/r.rc (11:46 rc=0): DECIDIDO PELA LEI CLAUDE.md 7b PARADA 3 (LACO) e L-095: REDUZIR a lista fechada de 10 curas; regua de pausa, realizado da grade e paridade da sombra seguem com os donos | contestavel. Citacoes conferidas em motor_calculo_v2.py:603, adaptador_motor.py:60-135, porta_export.py:412-418 e fechamento.py:981-990. Escolha tecnica dentro dela: faltando veredito em dia de competencia aberta, a lavra inteira do colaborador espera, com o motivo
 - 11:49 DESPACHO PAR-PELO-TURNO: he_c28 -> Codex construtor (brief com 10 curas, 105 vermelhos da volta e 24 da juncao; ruff e mypy localizados em motor_calculo_v2.py:21, :2084 e :2087)
 - 11:49 PUXADA PAR-PELO-TURNO -> vaga 1
@@ -9554,6 +9564,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 13:30:40 disjuntor (NEGOU LAUDO)** -- agente a9689f9f84a18b3b3 -- Write -- alvo sha1:7d69e8c3bf (60 car., na trilha privada)
+
+**13/12 13:29:44 disjuntor (NEGOU LAUDO)** -- agente a590ce022466e5c41 -- Write -- alvo sha1:4f4f9d662e (67 car., na trilha privada)
 
 **13/12 12:46:35 disjuntor (NEGOU B3-MERGE)** -- agente principal -- Bash -- alvo sha1:adcb07a5fa (697 car., na trilha privada)
 

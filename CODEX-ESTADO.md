@@ -1,7 +1,26 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 13:19** · publicado em **13/12/2026 13:25** (UTC-3)
+> Ultima resposta processada: **13/12/2026 13:29** · publicado em **13/12/2026 13:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 13:29 · sessao 0f535b1dfb02 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
+
+RESUMO: verde | proximo: fechar a bateria de host e as provas integrais no SHA do pouso | onde: x_aval_literal.txt:1 [nao verificado]
+
+**1. Texto.** O aval e o proposto são idênticos. A V2 responde às duas divergências de mérito do laudo anterior: incorpora a **2015 inteira** no ponto (2) e estende expressamente a regra do `0715` aos três selos do ponto (5). A bateria de `c2b0a2a97`, o `rc 124` por selo, os `PROXIMO` atuais e quais produtos já estavam na suite de pouso seguem [nao verificado]. (`x_aval_literal.txt:1`, `x_texto_proposto.txt:1`, `x_laudo_da_conferencia_anterior.md:4`, `x_laudo_da_conferencia_anterior.md:9`)
+
+**2. Lei viva.**
+
+- **Ordem e (4) — corte novo vence.** O comboio precede produto ainda fora da suite de pouso. A construção e os pousos de produto já em suite seguem, com pousos separados e uma bateria de host por vez na VM. Atualizar os `PROXIMO` agora e registrar o fim da moratória quando o comboio pousar. (`x_aval_literal.txt:1`, `x_foco_v2.txt:1`, `CLAUDE.md:200`, `app/docs/LEIS.md:133`)
+- **(1) e (3) — a lei responde.** Após a inteira verde, um opus final por obra, em paralelo, na mesma árvore. Cada obra entrega seu próprio `APROVA-DIFF` com o mesmo digest do merge contra a mesma base, excluído `app/docs/`. B3 que exige Ronald sobe imediatamente, numerado, com a minuta. A liberação `DESENHO` depende da resposta dele. (`.claude/skills/cura-e-selos/SKILL.md:44`, `.claude/skills/codex-e-agentes/SKILL.md:30`, `.claude/skills/codex-e-agentes/SKILL.md:59`, `bin/disjuntor.py:2488`, `.claude/skills/paradas-e-avais/SKILL.md:20`, `x_aval_literal.txt:1`)
+- **(2) — corte novo vence sobre a redação da cópia.** A 2015 rege a triagem por achado e mantém a classificação por caminho para o rito. Bug da fatia exige prova por porta de produção ou dado real. PRONTO pendente e dúvida bloqueiam. Órfão da volta sai no commit, fora do marco vai ao esmeril, CADASTRO e BATIDA vão ao admin, e só saldo elegível de ESTRUTURA vira fatia. O opus pode devolver item da fila a bloqueio. (`CLAUDE.md:158`, `.claude/skills/cura-e-selos/SKILL.md:42`, `x_emenda_2015.txt:1`)
+- **(5) — corte novo vence no recorte literal.** O `1115` autoriza 420 s só para o censo da j2. O executor da cópia para no primeiro retorno diferente de zero e devolve `1`. A exceção exige o rc **de cada selo**, cobertura da bateria inteira e suite inteira certificada. Nova dispensa ou prorrogação volta ao Ronald por `!`. O `0010` exclui `rc 124`. (`x_avais_de_teto.txt:2`, `bin/suite_impacto_host.sh:13`, `bin/volta_intermediaria.sh:49`, `app/docs/PROMPTS.md:3614`, `CLAUDE.md:181`)
+
+**3. Prova e prazo.** Para `test_codex_pergunta.sh`, `test_suite_motivo.sh` e `test_disjuntor.sh`, só se aceita o corte em 300 s com `rc 124` e zero linhas `FALHA`. Rodar cada selo **uma vez até o fim, sem teto, em separado da bateria, na mesma montagem do SHA que pousa**, com log e `rc 0` por selo. Qualquer falha barra. Os 333, 368 e 613 s são da árvore anterior. O acréscimo vale só neste pouso. Enquanto vigente, o `0715` continua exigindo a mesma prova para vagas, censo e B3-solta. Expira quando pousar a obra que deixar os três **abaixo de 300 s** ou em **15/12 às 07:15**, o que vier primeiro. O aceite da j2 é censo até 420 s, vagas e B3 até 300 s. (`x_aval_literal.txt:1`, `app/docs/CORTES.md:674`, `bin/suite_impacto_host.sh:47`, `x_avais_de_teto.txt:2`)
+
+**4. SHA novo.** Refazer a bateria de host, as provas integrais aplicáveis e a suite inteira certificada no novo SHA. Se a correção ou a nova base mudar a árvore revisada ou o diff guardado, refazer os opus finais após a inteira verde e colher os recibos por obra para o digest do merge. (`x_aval_literal.txt:1`, `app/docs/CORTES.md:674`, `bin/pista_certifica.sh:54`, `bin/disjuntor.py:2488`, `bin/disjuntor.py:2573`)
+
+**Remissões corrigidas.** BACKLOG `1189 → 1193` e `1521 → 1524`. O `onde` anterior em PROMPTS `3861` aponta para a 1950. A 2015 está em `3864`. O RELATO `4300–4302` trata de outras voltas. A linha que prove o resultado de `c2b0a2a97` fica [nao verificado]. (`app/docs/BACKLOG.md:1193`, `app/docs/BACKLOG.md:1524`, `app/docs/PROMPTS.md:3861`, `app/docs/PROMPTS.md:3864`, `app/docs/RELATO.md:4300`)
 
 ## 13/12 13:19 · sessao 65b0f9016ac7 · SAIDA-NOTURNA-NO-DIA-CERTO · verificador · origem=Code
 
@@ -576,12 +595,4 @@ O alcance é **empresa × competência afetada**, no horizonte da PAR **a partir
 
 O item 7 fica na linha própria `2894`. O registro das fatias deve apontar para a obra canônica da PAR em `2159`, com `k/N` fora da identidade da obra. O anexo `x_vivo.txt` não veio como bloco separado no material recebido. Os registros acima são os localizados na cópia, e qualquer conteúdo adicional desse anexo fica [nao verificado]. `app/docs/BACKLOG.md:2894` · `app/docs/BACKLOG.md:2159` · `app/docs/PROMPTS.md:3848`
 
-## 13/12 12:35 · sessao 4a2ef5cb52dd · - · - · origem=Ronald (tmux)
-
-Os REDs novos de c28 cobrem o núcleo pela saída do motor em `app/ponto/tests/test_par_pelo_turno_he_c28.py:17`, `:27`, `:47`, `:66`, `:75` e `:83`. A suíte desliga a verificação de propriedades em `:15`. Os casos `:117`, `:134` e `:149` exercitam a testemunha. O caso `:149` tem asserção própria do motor para 120 + 120 em `:158`. Os de `:169`, `:186`, `:194` e `:209` pertencem respectivamente à sombra, ata, PDF e retrato.
-
-As provas mistas que pedem cisão incluem C08, C14 e C29 em `app/ponto/tests/test_par_pelo_turno_he_c22.py:69`, `:89` e `:177`, e C18/C26/P4/P5 em `app/ponto/tests/test_par_pelo_turno_he_c26.py:30`, `:91`, `:105`, `:116`, `:124`, `:131`, `:146`, `:169`, `:206`, `:223` e `:237`. O ensaio amplo de P4/P5 compara a sombra, o espelho e a testemunha em `:251`, `:268` e `:276`. Sua conservação do banco é verificável diretamente pelos campos do motor em `:277`. `app/ponto/tests/test_par_pelo_turno_he_c25.py:371` verifica a exclusão C30 pela classificação canônica. O oráculo é um dublê no teste, em `:322`.
-
-O retorno literal da porta falha ao importar `_trabalhado_da_base_da_he` antes de varrer qualquer período apto. A base importa em `app/folha/porta_export.py:341` e declara o símbolo em `app/ponto/motor_calculo_v2.py:281`. A cópia já lê a base publicada em `app/folha/porta_export.py:364`. O comando de medição captura a falha e encerra a tentativa como “nao pude medir”, em `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:219`. A incidência e a emissão real ficam [nao verificado].
-
-_2939 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2940 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
