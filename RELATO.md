@@ -3684,6 +3684,12 @@ DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script
 - 20:27 colhido CADEIA-DO-CONTRATO-20 mede_c7/r.rc (20:25 rc=0): medida completa em prod, so leitura. A (ata de sobras): 09 e 10 diferem so no diagnostico (154 e 138 colabs na empresa 2), 11 = 0, 12 = 2 dias de 1 colab. B (tipo fora do mapa): 305 colabs dependem do codigo, o que nao prova resposta errada; Codex responde a ENTRADA-DE-OBRA em entrada_c7.
 - 20:47 colhido DIA-DA-BATIDA-JUIZ-UNICO inteira_a32/r.rc (20:44 rc=0): verde sobre a arvore da PAR; remonta sobre a main.
 - 21:00 colhido EV-NA-BRECHA-1611 entrada_c1/r.rc (20:59 rc=0): ENTRADA-DE-OBRA nao abre obra autonoma. Destinos: soma x desenho -> MOTOR-LE-O-TURNO; placar R1, R32 e R63-64 -> APOSENTA-ORACULO-1112-1645; R51 e R74 -> O73; pilula E4 fechada na O74, sobra aviso no wizard. Alcance na frota ainda nao medido.
+- 21:18 HOOK-STOP-9G-1012-1335 opus final v15 APROVADO, 0 bloqueio (final/laudo_v15.md). As 8 linhas da fila ficam na fila e entram mais 4 (fila_para_o_opus.md); a 12 vai a SELOS-LENTOS. Falta para pousar: rc 0 do test_censo_antes_da_vaga. Depois do pouso, Stop real abaixo de 100 MB.
+- 21:18 colhido EMENDA-V3-1212-2015 inteira_e2/r.rc (21:18 rc=0): suite inteira verde sobre HOOK + DIA + EMENDA (b6f833100). Opus finais da EMENDA e da DIA abertos; vizinhos_e2 segue rodando.
+- 21:16 colhido HOOK-STOP-9G-1012-1335 inteira_main_dia/r.rc (21:15 rc=0): suite inteira verde na pista3 sobre HOOK + DIA (becf4721f), 19963 testes, certificada. Opus final novo da HOOK aberto com a fila anexa; integral_v15 segue rodando.
+- 21:13 colhido LASTRO-FAIXA-SEM-DEFAULT decide_h2/r.rc (21:10 rc=0): 0 pergunta de lei, faixa dos 17 codigos decidida pela A2 e pela classificacao c3 | contestavel (luto = afastamento, obito bruto = atestado, troca so com o par confirmado). Dossie em DOSSIE/. Cruza com a PAR em cartorio.py, espelho.py e calendario.py: construtor_h3 abre depois do pouso dela. Lista ao DP: 6 dias, 4 colabs, 55 h de falta em dia sem jornada, em DOSSIE/lista_dp_falta_previsto_zero.txt; 3 deles na comp 09, gravado intocado.
+- 21:10 colhido EV-NA-BRECHA-1611 sonda_r1/r.rc (21:10 rc=0): 73 de 73 chaves lidas, 0 erro. Wizard (comps 10 e 11, 991 colabs lidos): 242 tipos em uso, 36 com a base partido/continuo contraria ao desenho, 41 colabs ligados. Chaves: a marca da grade nao leva identidade, entao so a classe `ausente` prova perda (col868 24/11, 211 min). sonda_r2 no ar: a frota, empresas 2, 3 e 4.
+- 21:09 colhido EV-NA-BRECHA-1611 sonda_c1/r.rc (21:09 rc=0): script lido, so leitura em transacao READ ONLY. sonda_r1 no ar com as chaves nominais e o wizard; a varredura da frota vem depois.
 - 21:07 colhido PAR-PELO-TURNO dinheiro1_he_c9/r.rc (21:06 rc=1): rc esperado, o lado obra foi parado as 20:14; o lado main terminou com 626 colabs em logs/sombra/par_d1c9_main_frota.json e serve ao DIFF da he_c10b se ele rodar antes da sombra das 00:13.
 - 21:07 SAIDA-NOTURNA-NO-DIA-CERTO: a 1a inteira_c38 saiu sobre a arvore sem a obra (o squash foi recusado e o commit nao nasceu); job da pista cancelado e suite relancada sobre 32bc1996c, nascida por merge --no-ff.
 - 21:05 colhido SAIDA-NOTURNA-NO-DIA-CERTO verif_c38/r.rc (21:05 rc=0): unico bloqueio era a falta dos 20 patches na copia do Codex; eles estao em recorte_c38/mutantes e rodaram, triada descartado. Remontada sobre main + HOOK + DIA + EMENDA (32bc1996c), sem conflito; inteira_c38 no ar. Fila: pauta viva antiga com texto velho, duas recusadas sem terminal (com o mutante do verificador), recibos de foto.
@@ -8723,6 +8729,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 21:15:53 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0d8f7a9317 (452 car., na trilha privada)
+
+**12/12 21:10:37 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:c7bbf023d7 (2157 car., na trilha privada)
 
 **12/12 21:07:00 disjuntor (NEGOU B3-MERGE)** -- agente principal -- Bash -- alvo sha1:fc627ace87 (2758 car., na trilha privada)
 
