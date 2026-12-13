@@ -5097,6 +5097,8 @@ DESPACHO LIMPEZA-1-1212-0850: lei_bateria -> Codex leitura
 - 16:25 superado SELOS-DE-HOST-VERMELHOS-NO-MAIN inteira_m2/r.rc (16:24 rc=71): job cancelado por esta sessao, volta substituida pela m3; nao prova nada sobre a arvore
 - 16:27 colhido CODEX-WS-ILEGIVEIS-1312-1610 r.rc (16:25 rc=0): bloqueia 1 pela 3a vez no item (g): falta provar que o processo pertence ao grupo. Medido agora, so leitura: 7 conexoes SSH, 1 ajudante de login, 6 servicos do host e todos os postgres se confirmam pelo logind, systemd e docker, nenhum sobra
 - 16:27 LACO (PARADA 3 (c)) LIMPEZA-3-DISCO-1212-1318: 1, 1 e 1 no mesmo arquivo. DESPACHO LIMPEZA-3-DISCO-1212-1318: laco_7 com a medida nova -> Codex leitura. Construtor fechado, nada apagado
+- 16:30 colhido LIMPEZA-3-DISCO-1212-1318 laco_7/r.rc (16:28 rc=0): REDUZIR. DECIDIDO PELA LEI L-004 e PARADA 3 (c): so conta no grupo quem tem o papel provado pelo proprio processo e pelo dono do servico; duvida veta a passada | contestavel. Ensaio novo: programa trocado volta a ser legivel e perde o nome antigo, entao a prova existe. Texto do laco aplicado; 4a conferencia -> Codex verificador. Nada apagado
+- 16:33 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_m3/r.rc (16:30 rc=0): tres selos verdes na copia, sete nascentes trocadas, filtro de markdown fora, 3 mutantes caem; commit bb10ef43d, merge montado sobre bb45bd176, mapa regenerado sem mudanca. DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_m3 -> Codex verificador | host_m3 e inteira_m3 -> shell
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
 |---|---|---|
