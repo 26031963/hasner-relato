@@ -1,7 +1,18 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 09:45** · publicado em **13/12/2026 09:49** (UTC-3)
+> Ultima resposta processada: **13/12/2026 09:53** · publicado em **13/12/2026 09:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 09:53 · sessao a429553a8026 · DP-LOTE-SEM-TRAVA · construtor · origem=Code
+
+Implementei a c4. O sinal de Justificativa e Ausencia desfaz o julgamento que falha no savepoint antes de registrar o erro. Web e sync seguem após o rollback da rejeição acessória. O cron anuncia a criação após o commit e aponta o vínculo pela transação da própria porta. A leitura do selo de consultas não encontrou caso medido que grave Justificativa ou Ausencia. [Relatório da entrega](/home/ronald/wt-codex-dp-lote-sem-trava-094500/app/r.md:1) [nao verificado]
+
+Os oito mutantes removem o savepoint, capturam o erro dentro dele, propagam a falha na web, propagam a falha no sync, devolvem o apontamento à transação de criação, anunciam antes do commit, atrasam a trava até depois do `get_or_create` ou antecipam o push. Cada patch indica o teste esperado. [Mapa dos mutantes](/home/ronald/wt-codex-dp-lote-sem-trava-094500/app/r.md:16) [nao verificado]
+
+- `c2_08` deve cair em `test_repetido_processa_um_pk_na_ordem_da_primeira_ocorrencia`. [Teste](/home/ronald/wt-codex-dp-lote-sem-trava-094500/app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:390) [nao verificado]
+- `c2_09` deve cair em `test_ja_decidida_tem_resposta_distinta_de_inexistente_e_invalida`. [Teste](/home/ronald/wt-codex-dp-lote-sem-trava-094500/app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:416) [nao verificado]
+
+Passaram 90 testes sem banco, e os oito patches passaram em `git apply --check`. REDs no PostgreSQL, queda dos mutantes, contagem efetiva de consultas e comportamento em produção ficam **[nao verificado]**, pendentes de certificação pelo Code e pelo opus verificador. [Verificações](/home/ronald/wt-codex-dp-lote-sem-trava-094500/app/r.md:31) [nao verificado]
 
 ## 13/12 09:45 · sessao 8369114ce98f · O308 · verificador · origem=Code
 
@@ -651,20 +662,4 @@ Dá para usar o `primeira=1` que já existe, exigir vínculo ativo do mesmo tipo
 
 Execução dos REDs, fluxos HTMX no navegador, hash e pai da cópia [nao verificado].
 
-## 13/12 08:18 · sessao 4dafe6825a30 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
-
-A recusa de data em disputa voltou a ser gravada apenas pelo materializador. No Resolver, `23:15` e `25:99` recebem a recusa de plausibilidade. `12:15` recebe a frase longa de data com rollback integral. No fio e no chamado, a correção fica gravada, a validação da principal é devolvida e a irmã pronta é materializada. [Cura e asserções](/home/ronald/wt-codex-saida-noturna-no-dia-certo-080923/app/r.md:3)
-
-**Sete falhas de asserção na BASE e 42 testes sem banco aprovados na cópia curada.** Os cinco patches foram aplicados isoladamente e derrubaram os testes previstos. [RED na BASE](/home/ronald/wt-codex-saida-noturna-no-dia-certo-080923/app/r.md:9) · [Checagens locais](/home/ronald/wt-codex-saida-noturna-no-dia-certo-080923/app/r.md:44) [nao verificado]
-
-| Mutante | Alteração e teste que falha | [nao verificado]
-|---|---|
-| 01 | Recoloca a recusa de data antes da ação. Falham os três casos do Resolver. [Prova](/home/ronald/wt-codex-saida-noturna-no-dia-certo-080923/app/r.md:38) |
-| 02 | Recoloca o retorno antecipado na validação. Falham fio, chamado, competência aberta e releitura. [Prova](/home/ronald/wt-codex-saida-noturna-no-dia-certo-080923/app/r.md:39) |
-| 03 | Retira `_recusa` da leitura sob trava. Falha o controle de troca de cartão. [Prova](/home/ronald/wt-codex-saida-noturna-no-dia-certo-080923/app/r.md:40) |
-| 04 | Retira o rollback do Resolver. Os três casos detectam a resposta alterada após a recusa. [Prova](/home/ronald/wt-codex-saida-noturna-no-dia-certo-080923/app/r.md:41) |
-| 05 | Mantém `_dfd_memo` após a releitura. O teste recebe `validada` com a data antiga. [Prova](/home/ronald/wt-codex-saida-noturna-no-dia-certo-080923/app/r.md:42) | [nao verificado]
-
-O Ruff 0.17.4 passou nos seis arquivos Python alterados. O Ruff 0.16.4 fixado e a prova A2.7 com banco ficam [nao verificado]. A prova adicional da grade parou por falta de `django.template`. A certificação fica com o Code e o verificador. [Relato da entrega](/home/ronald/wt-codex-saida-noturna-no-dia-certo-080923/app/r.md:44) [nao verificado]
-
-_2876 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2877 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
