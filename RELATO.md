@@ -1,7 +1,7 @@
 RESPONDIDA por clear_auto (09:58): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR; seguem destacados com rc em arquivo: SAIDA recorte_c52 e verif_c52, DP-LOTE construtor_c4, LOST recorte_c3b e verif_c3b, SELOS-LENTOS laco_o8, SELOS-DE-HOST host_c2
 RESPONDIDA por pouso 149a38f6d (09:53), solta consumida: DESENHO INTERVALO-ABAIXO-DO-MINIMO-1112-0912: lei=juiz unico pergunta=o piso do art. 71 no cadastro e na lista do DP se julga por um juiz so (app/escala/models.py:6), solta o merge? sim, so a arvore 664fb4d542c287ebee0280f93197322b464e576e -- aval LIBERA-B3-INTERVALO-V2-1312-0930
 AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
-AVISO: CLEAR devido desde 10:31
+AVISO: CLEAR devido desde 10:33
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:25 (rotulo DECISOES corrigido)
 
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:23 (formato do censo corrigido)
@@ -4220,6 +4220,9 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 10:34 DECIDIDO PELA LEI CLAUDE.md 7b PARADA 3 (LACO) + BACKLOG da obra (decisao de 11/12 10:02, D3 espera COMPETENCIA-PAGA-UM-JUIZ): a SAIDA-NOTURNA pousa D1 e D2; D3 vira fatia propria com o contrato de logs/SAIDA-NOTURNA-NO-DIA-CERTO/fatia_d3/contrato_laco_c52.md e o codigo em 129db3b1b | contestavel. Conferido: BACKLOG.md:2601 e PROMPTS.md:2161 lidos, diff da c52 lido; D3 mora em juizes.py, acoes_disputa.py, chamados_tags.py e no vigia
 - 10:34 DESPACHO SAIDA-NOTURNA-NO-DIA-CERTO: construtor_c53 (retira D3, prova a fronteira, 5 mutantes) -> Codex, vaga 2, no ar 10:34
 - 10:34 PUXA SAIDA-NOTURNA-NO-DIA-CERTO fatia D3 -> COMPETENCIA-PAGA-UM-JUIZ -> PREVISTO-ZERADO-SEM-GUARDA: a reabertura consulta se a competencia ja foi paga; linha da fatia entra no BACKLOG no commit do proximo marco
+- 10:36 colhido LOST-UPDATE-AUSENCIA recorte_c3b/r.rc (10:36 rc=00): copia limpa, volta e recorte rodados, 10 de 10 mutantes morrem; verif_c3b encadeado
+- 10:42 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c53/r.rc (10:41 rc=0): D3 retirada, 43 testes sem banco verdes, 5 mutantes; conferido seletor igual ao da main e vigia so conta; commit 65b5bac73ef681ee8f6d32607b90c0565b29c526
+- 10:42 DESPACHO SAIDA-NOTURNA-NO-DIA-CERTO: recorte_c53 (volta, candidata, 5 mutantes) na pista, verif_c53 encadeado -> Codex
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
@@ -9445,6 +9448,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 10:44:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:92758f3939 (724 car., na trilha privada)
 
 **13/12 10:26:15 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:fa8c1e26ea (3575 car., na trilha privada)
 
