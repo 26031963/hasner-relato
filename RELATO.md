@@ -1,6 +1,7 @@
+PAREI: ! CLEAR | espera Ronald
 PAREI: ! PAR-PELO-TURNO | espera Ronald -- o aval PAR-REDUZ-1312-1915 reduz a obra aos 8 casos medidos, mas todos sao das comps 08 a 10, que ele manda deixar na regra antiga; nas comps 11 e 12 a medida achou zero caso que muda. Ao pe da letra a obra pousa sem mudar conta nenhuma, e ficam sem destino a HE do 12x36 por jornada (HE-12X36-1212-1530) e a lei de 23/11. A: o v6 entrega essas duas leis desde a comp 11, so no 12x36 atual; os 8 casos viram aviso ao DP; os outros motores voltam a main. B: a PAR fecha so com o aviso, e cada lei vai para obra propria. Laudo logs/avais/PAR-REDUZ-1312-1915/r.md
-RESPONDIDA por clear_auto (19:30; tambem RETOMA-AUTO e RETOMA-VAGA): PAREI: ! CLEAR | espera Ronald
 AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 78% antes, 76% depois; detalhe na secao Disco do ESTADO
+RESPONDIDA por clear_auto (19:30; tambem RETOMA-AUTO e RETOMA-VAGA): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por COLHE-AUTO (19:05): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (18:43): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (jobs destacados com rc em arquivo, sem agente nem espera armada; proximo passo de cada obra no PROXIMO.md dela)
 RESPONDIDA por clear manual (17:50): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (jobs destacados com rc em arquivo, sem agente; docs do marco so se commitam depois da cadeia de pousos)
@@ -5248,6 +5249,13 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 19:27 colhido EV-NA-BRECHA-1611 sonda_r3/r.rc (19:26 rc=0): frota completa nas comps 10 e 11: 62 dias e 23 colabs distintos com minutos somados sem marca no desenho, 18.032 min; 14.160 dias sem identidade ficam sem veredito; complementos gravados no BACKLOG (MOTOR-LE-O-TURNO e a propria linha)
 - 19:27 colhido PAR-PELO-TURNO motor_dos_casos/r.rc (19:26 rc=0): os 8 casos usam so Motor12x36ComEscala, em vinculo sem versao, versao 1 e versao 4; a obra segue parada pela pergunta do topo (A ou B)
 - 19:30 RETOMA-AUTO (pid 947556): produtor era o construtor_c3 da ESCALA-NAO-DESCREVE, rc=0 em 03/12 18:38, obra pousada em 315a4a194; nada a publicar de novo. RETOMA-VAGA e retomada pelo handoff: fila segue
+- 19:33 colhido RC1-1-AUSENCIA-SEM-COMPROVANTE laco_c2/r.rc (19:29 rc=0): DECIDIDO PELA LEI 7b e CORTES.md:534: continuar com a frase condicionada, que descreve so o pedido do proprio colaborador valido nos demais requisitos | contestavel. Referencias conferidas: ferias avulsas recusadas em ausencia.py:330, estado inicial em ausencia.py:926
+- 19:33 DESPACHO RC1-1-AUSENCIA-SEM-COMPROVANTE: volta c3 (frase no campo e na 0080, caso de ferias avulsas no teste) -> Codex construtor; PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga livre
+- 19:33 colhido COBPARC-FUROS-LEITOR-PARCIAL sonda_c0/r.rc (19:32 rc=0): sonda conferida (so leitura, rollback no fim), rodando na copia de ensaio; separa os dias com periodo declarado dos sem periodo (cadastro)
+- 19:34 PUXA COMPETENCIA-PAGA-UM-JUIZ -> PREVISTO-ZERADO-SEM-GUARDA -> FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO -> PAR-PELO-TURNO: a f23 espera a guarda da PREVISTO (c5 pronta, 4 mutantes mortos), que pousa sobre a FOLHA, que espera a PAR; a cadeia toda depende da resposta A ou B do topo
+- 19:35 colhido COBPARC-FUROS-LEITOR-PARCIAL rodada_c0/r.rc (19:33 rc=0): totais conferem (52 previstos e 29 colabs, 23 com furo e 18 colabs, 8 palavras); dos 23, 12 dias de 12 colabs tem periodo declarado e 11 de 8 colabs nao tem; zero dia em competencia entregue. Passa na ENTRADA-DE-OBRA mesmo so com os de periodo
+- 19:35 DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: construtor c1 (folha/causas.py e o teste; parcial sem periodo conta como previsto e nao como furo) -> Codex construtor; PUXADA COBPARC-FUROS-LEITOR-PARCIAL -> vaga livre; mao unica: recorte, verificador, inteira e opus final antes do pouso
+- 19:35 colhido RC1-1-AUSENCIA-SEM-COMPROVANTE construtor_c3/r.rc (19:34 rc=0): entrega conferida (3 arquivos, frase literal do laco, caso de ferias avulsas) e commitada na raia; volta do meio com 9 mutantes e o verificador Codex encadeados
 - 19:06 EV-NA-BRECHA-1611: a trava da fatia 1 caiu em 12/12 22:15 e ninguem retomou; sonda_r3 mede na copia de ensaio as 5 partes que faltavam (empresa 2 comp 10, empresas 3 e 4 comps 10 e 11)
 - 19:06 conferencia de vagas: 3 de 4 Codex em uso (PAR c43c, FILA-LIVRE, ACORDA); a 4a fica para os verificadores encadeados de ESPURIA, RC1-1, O143, TROCA-DE-POSTO, LOST-UPDATE e DP-LOTE. Travadas: INTERVALO, MOTOR-LE-O-TURNO, FOLHA-ONLINE e EC141 <- pouso da PAR; VAO <- 20/20
 - 19:06 DESPACHO COLHE-AUTO: FILA-LIVRE/decide_1312g (decisao dos 8 itens medidos), ACORDA-NA-PORTA-USO/laudo_lote3_j4 (leitura da queda do lote 3) -> Codex
@@ -9975,6 +9983,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 19:35:21 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a5fe331810 (502 car., na trilha privada)
 
 **13/12 18:27:21 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3ce1278bfb (801 car., na trilha privada)
 

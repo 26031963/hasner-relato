@@ -1,7 +1,541 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 19:29** · publicado em **13/12/2026 19:32** (UTC-3)
+> Ultima resposta processada: **13/12/2026 19:37** · publicado em **13/12/2026 19:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 19:37 · sessao 1e785e074a99 · TROCA-DE-POSTO-SEM-VINCULO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 3 | proximo: corrigir a resposta quando a leitura falha após a gravação | onde: app/colaboradores/views.py:1504
+
+**BLOQUEIA**
+
+- **Criado pela obra.** Se o carregador falhar, posto e histórico já foram gravados e a tela recebe erro. `vincular_posto` via HTMX já podia falhar nas consultas de escala e geo, e o painel de adicionar/retirar já consultava o banco após gravar. Na transferência e no vínculo sem HTMX, a obra introduziu a consulta pós-gravação onde a resposta antes seguia direto para a confirmação. O teste força a exceção e confere a gravação. `app/colaboradores/views.py:382`, `app/colaboradores/views.py:384`, `app/colaboradores/views.py:633`, `app/colaboradores/views.py:1504`, `app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py:189`
+
+**D1–D7**
+
+- **D1 ✓** Serviço único delega ao carregador do dia, sem ler `ativa`. `app/colaboradores/services/aviso_posto.py:4`
+- **D2 ✓** Os dois textos correspondem ao brief. `app/colaboradores/services/aviso_posto.py:10`
+- **D3 ✓** Vínculo ausente, sem posto ou com posto igual retorna vazio. `app/colaboradores/services/aviso_posto.py:7`
+- **D4 ✓** As quatro portas enviam o aviso após gravar. Fragmento HTMX usa `info`, `fetch` recebe HTML e `resposta_acao` mantém a confirmação. `app/colaboradores/views.py:396`, `app/colaboradores/views.py:637`, `app/colaboradores/views.py:693`, `app/colaboradores/views.py:716`, `app/colaboradores/views.py:1504`
+- **D5 ✓** Uma `localdate()` por porta para o aviso, com leitura do vínculo fora do `atomic`. `app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py:164`
+- **D6 ✓ estrutural.** A exceção propaga. Rodei 21 verificações estruturais com `unittest.TestCase` no lugar de `SimpleTestCase`. Execução com Django completo [nao verificado]. `app/colaboradores/views.py:382`, `app/core/tests/test_contract_excecoes_engolidas.py:112`
+- **D7 ✓ no código e no anexo.** Os casos HTTP pedidos estão presentes, com relógio congelado e checagem do histórico. Reexecução local [nao verificado]. `app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py:26`, `app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py:64`, `x_red.txt:1`
+
+**Censo e resposta**
+
+- As quatro são as trocas explícitas encontradas. Admissão grava o posto inicial sem aviso. O lote rejeita esse campo, o importador Nexti da cópia grava telefone/e-mail e o admin é somente leitura. Não encontrei troca de posto na API. Sincronização externa por banco [nao verificado]. `app/colaboradores/views.py:346`, `app/colaboradores/views.py:684`, `app/colaboradores/views.py:709`, `app/colaboradores/views.py:1483`, `app/colaboradores/views.py:1274`, `app/colaboradores/services/colaborador.py:170`, `app/colaboradores/management/commands/importar_telefones_nexti.py:113`, `app/colaboradores/admin.py:48`, `app/api/views_core.py:998`, `app/ponto/views.py:62`
+- O GET do drawer injeta o corpo sem aviso. GET nas duas portas redireciona para esse painel. Os POSTs por `fetch` reinjetam o corpo com um alerta escapado, que some ao recarregar. HTMX usa só o cabeçalho e `textContent`. O alerta fica antes do fragmento rolável. Leiaute no navegador [nao verificado]. O texto pode identificar posto de outro CNPJ do mesmo tenant, como no teste de transferência. Exposição indevida em produção [nao verificado]. `app/colaboradores/views.py:627`, `app/colaboradores/views.py:675`, `app/colaboradores/views.py:702`, `app/templates/colaboradores/postos.html:65`, `app/templates/colaboradores/postos.html:96`, `app/templates/colaboradores/partials/painel_posto.html:3`, `app/templates/core/_dialogo.html:37`, `app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py:153`
+- `info` não registra recusa. `resposta_render` mantém 200 e o mesmo `outerHTML` da linha. `resposta_acao` mantém 204 em HTMX e 302 fora dele. As permissões e o histórico seguem iguais. O histórico de `vincular_posto` usa a data local e os outros três mantêm `date.today()`. São **2–3 consultas adicionais** por ação gravada, por leitura do código. `app/core/recusa_critica.py:34`, `app/core/respostas.py:159`, `app/core/respostas.py:173`, `app/templates/colaboradores/partials/painel_vinculo.html:112`, `app/colaboradores/views.py:354`, `app/colaboradores/views.py:687`, `app/colaboradores/views.py:712`, `app/colaboradores/views.py:1493`, `app/escala/alimentacao.py:301`
+
+**FILA**
+
+1. **Duplicação preexistente.** Fora de HTMX, a confirmação já aparecia no corpo e no toast. O aviso novo acompanha as duas cópias. `app/templates/base.html:334`, `app/templates/colaboradores/editar.html:17`, `app/templates/colaboradores/vincular.html:97`
+2. **Sobrescrita concorrente preexistente.** Editar cadastro, desligar e reativar fazem `save()` inteiro. Podem devolver ao banco um posto lido antes de uma troca concorrente, sem aviso. `app/colaboradores/views.py:1432`, `app/colaboradores/services/desligamento.py:171`, `app/colaboradores/services/colaborador.py:152`, `app/colaboradores/services/colaborador.py:193`
+3. **Lacuna dos testes novos.** Uma retirada que avisasse só em HTMX passaria, embora a tela use `fetch`. O RED da base é compatível com a ausência do aviso, do leitor e da exceção; o anexo lista as falhas sem todas as asserções. D1–D7 falham pelos motivos esperados, com falhas adicionais de lint em D1/D4. Reexecução [nao verificado]. `app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py:139`, `app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py:146`, `app/templates/colaboradores/postos.html:131`, `x_red.txt:2`, `x_red.txt:17`
+
+## 13/12 19:34 · sessao 60446ab89f79 · RC1-1-AUSENCIA-SEM-COMPROVANTE · construtor · origem=Code
+
+RESUMO: verde | proximo: Code rodar a suíte Django e colher a verificação do opus | onde: app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:26
+
+- **D1.** A frase condicionada do brief está no `help_text` do modelo e na mesma migration `0080`. `app/ponto/models.py:588` `app/ponto/migrations/0080_alter_tipoausencia_exige_documento.py:16`
+- **D2.** Separei as verificações do literal para que cada uma falhe pelo próprio texto. O teste de fluxo preserva o recebimento sem anexo em `aguardando_documento`, a passagem para `aguardando_decisao` após anexar e os lançamentos administrativos aprovados, com prazo conforme a exigência do tipo. `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:26` `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:56` `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:64` `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:71`
+- **D3.** O teste usa 25 e 26 de junho de 2026. Em férias avulsas sem agendamento de origem, com e sem anexo, exige `AusenciaInvalida` com código `ferias_derivada` e consulta se ficou alguma linha para o colaborador na data. `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:86` `app/ponto/services/ausencia.py:330`
+- **D4.** O diff contém somente os três arquivos do brief. No código de produção, a alteração se limita ao `help_text`. `app/ponto/models.py:588` `app/ponto/migrations/0080_alter_tipoausencia_exige_documento.py:16` `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:19`
+
+**RED sem banco.** Executei os quatro testes em memória, com dependências de Django e persistência simuladas. Com o teste da c3 sobre a base c2, os dois testes de texto falharam pela frase anterior, e férias passou pela guarda que já existia. Com a c3, os quatro passaram. Os nove patches abaixo passaram individualmente em `git apply --check` na raiz e produziram as falhas descritas, quando executados isoladamente em memória. `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:26` `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:30` `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:37` `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:86`
+
+**1. Modelo.** Restaurar a frase da c2 falha na comparação do campo do modelo. `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:28`
+
+```diff
+--- a/app/ponto/models.py
++++ b/app/ponto/models.py
+@@ -587,3 +587,3 @@
+     exige_documento = models.BooleanField(default=False,
+-        help_text='Um novo pedido enviado pelo próprio colaborador, válido nos demais requisitos, é registrado como “Aguardando documento do colaborador” se faltar o comprovante exigido nesse fluxo.')
++        help_text='Sem comprovante, o pedido do colaborador é recebido e fica aguardando o documento.')
+     bloqueia_ponto = models.BooleanField(default=False,
+```
+
+**2. Migration.** Restaurar a frase da c2 falha na comparação da operação `AlterField`. `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:32`
+
+```diff
+--- a/app/ponto/migrations/0080_alter_tipoausencia_exige_documento.py
++++ b/app/ponto/migrations/0080_alter_tipoausencia_exige_documento.py
+@@ -15,3 +15,3 @@
+                 default=False,
+-                help_text='Um novo pedido enviado pelo próprio colaborador, válido nos demais requisitos, é registrado como “Aguardando documento do colaborador” se faltar o comprovante exigido nesse fluxo.',
++                help_text='Sem comprovante, o pedido do colaborador é recebido e fica aguardando o documento.',
+             ),
+```
+
+**3. Recebimento.** Reintroduzir a recusa por falta de documento dispara a falha «O pedido sem comprovante deveria ser recebido». `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:53`
+
+```diff
+--- a/app/ponto/services/ausencia.py
++++ b/app/ponto/services/ausencia.py
+@@ -475,2 +475,4 @@
+     _st_inicial, _precisa_prazo = estado_inicial(tipo, bool(documento))
++    if not status and _precisa_prazo:
++        raise AusenciaInvalida('Documento obrigatorio.')
+     _prazo_doc = None
+```
+
+**4. Prazo do pedido.** Desligar o cálculo do prazo para o pedido em espera produz `None` onde o teste espera 30 de junho de 2026. `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:57`
+
+```diff
+--- a/app/ponto/services/ausencia.py
++++ b/app/ponto/services/ausencia.py
+@@ -942,3 +942,3 @@
+     if tipo in TIPOS_EXIGEM_DOC:
+-        return 'aguardando_documento', True
++        return 'aguardando_documento', False
+     return 'aguardando_decisao', False
+```
+
+**5. Anexo posterior.** Retirar a transição deixa o pedido em `aguardando_documento` após anexar. `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:65`
+
+```diff
+--- a/app/ponto/services/ausencia.py
++++ b/app/ponto/services/ausencia.py
+@@ -1033,5 +1033,2 @@
+             antes={'documento': _nome_antes}, depois={'documento': getattr(ausencia.documento, 'name', None)})
+-    if ausencia.status == 'aguardando_documento':
+-        mudar_estado(ausencia, 'aguardando_decisao', por=por,
+-                     motivo='documento anexado', request=request)
+     return ausencia
+```
+
+**6. Aprovação administrativa.** Usar sempre o estado inicial derruba a comparação com `aprovada` nos dois tipos. `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:82`
+
+```diff
+--- a/app/ponto/services/ausencia.py
++++ b/app/ponto/services/ausencia.py
+@@ -485,3 +485,3 @@
+         data_fim=data_fim, minutos=minutos, hora_extra_100=hora_extra_100,
+-        descricao=descricao, status=(status or _st_inicial),
++        descricao=descricao, status=_st_inicial,
+         prazo_documento=_prazo_doc, registrado_por=registrado_por,
+```
+
+**7. Prazo administrativo com exigência.** Suprimir o prazo em lançamentos aprovados produz `None` para o tipo que exige documento. `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:73` `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:83`
+
+```diff
+--- a/app/ponto/services/ausencia.py
++++ b/app/ponto/services/ausencia.py
+@@ -476,3 +476,3 @@
+     _prazo_doc = None
+-    if _precisa_prazo:
++    if _precisa_prazo and status != 'aprovada':
+         import datetime as _dt_a4
+```
+
+**8. Prazo administrativo sem exigência.** Impor prazo a todo lançamento aprovado produz 30 de junho de 2026 para o tipo que dispensa documento. `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:74` `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:83`
+
+```diff
+--- a/app/ponto/services/ausencia.py
++++ b/app/ponto/services/ausencia.py
+@@ -476,3 +476,3 @@
+     _prazo_doc = None
+-    if _precisa_prazo:
++    if _precisa_prazo or status == 'aprovada':
+         import datetime as _dt_a4
+```
+
+**9. Férias avulsas.** Retirar a guarda de origem faz os dois subcasos falharem na expectativa de `AusenciaInvalida`. `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:92`
+
+```diff
+--- a/app/ponto/services/ausencia.py
++++ b/app/ponto/services/ausencia.py
+@@ -329,4 +329,2 @@
+     # existe em ferias. Lancamento avulso de ferias pela tela/API/comando e recusado com o caminho da Gestao de Ferias.
+-    if tipo == 'ferias' and agendamento_ferias is None:
+-        raise AusenciaInvalida(mensagem_ferias_derivada(colaborador_id=colaborador.pk), codigo='ferias_derivada')
+     if agendamento_ferias is not None and tipo != 'ferias':
+```
+
+**Dúvidas e pendências.** O Python disponível não importou `django.test`. Suíte Django, persistência real, SQL efetivo da `0080`, produção e certificação independente pelo Code e pelo opus seguem [nao verificado]. [nao verificado]
+
+## 13/12 19:32 · sessao aac06acd0ea6 · COBPARC-FUROS-LEITOR-PARCIAL · leitura · origem=Code
+
+RESUMO: achado | bloqueia 0 | proximo: rodar na sombra e conferir os totais 52/23/8 | onde: app/ponto/services/cartorio.py:801
+
+```python
+import sys
+
+sys.dont_write_bytecode = True
+
+import json
+import logging
+import re
+import signal
+from collections import defaultdict
+from contextlib import redirect_stderr, redirect_stdout
+from functools import lru_cache
+from typing import NamedTuple
+from unittest.mock import patch
+
+from django.db import DatabaseError, connection, transaction
+
+ITEM = "COBPARC-FUROS-LEITOR-PARCIAL"
+NV = "[nao verificado]"
+COMPETENCIAS = ((10, 2026), (11, 2026), (12, 2026))
+PERIODOS = ("todos", "com_periodo_declarado", "sem_periodo_cadastro", "periodo_nao_verificado")
+CASOS = (
+    "universo", "omite_previsto", "omite_furo_nominal", "muda_causa",
+    "muda_causa_e_omite_furo_nominal", "furo_sem_marco_nominal_na_grade",
+)
+
+
+class FalhaDeLeitura(BaseException):
+    def __init__(self, tipo):
+        self.tipo = tipo
+
+
+class Descarte:
+    def write(self, texto):
+        return len(texto)
+
+    def flush(self):
+        pass
+
+
+def somente_leitura(executar, sql, params, many, contexto):
+    comando = re.match(r"^\s*(SELECT|WITH|SHOW|SAVEPOINT|RELEASE|ROLLBACK)\b", sql, re.I)
+    if not comando or re.search(r";\s*\S", sql):
+        raise FalhaDeLeitura("ComandoForaDaLeitura")
+    if comando[1].upper() == "WITH" and re.search(r"\b(INSERT|UPDATE|DELETE|MERGE)\b", sql, re.I):
+        raise FalhaDeLeitura("ComandoForaDaLeitura")
+    if re.search(r"\bFOR\s+(?:NO\s+KEY\s+)?UPDATE\b|\bFOR\s+(?:KEY\s+)?SHARE\b", sql, re.I):
+        raise FalhaDeLeitura("BloqueioDeLinha")
+    try:
+        return executar(sql, params, many, contexto)
+    except DatabaseError as erro:
+        raise FalhaDeLeitura(type(erro).__name__) from None
+
+
+def prazo(_sinal, _frame):
+    raise FalhaDeLeitura("PrazoTotalExcedido")
+
+
+def falha_registrada(_logger, _operacao, erro, **_contexto):
+    raise FalhaDeLeitura(type(erro).__name__) from None
+
+
+@lru_cache(maxsize=1)
+def usuario_sistema_lido():
+    from django.contrib.auth.models import User
+
+    try:
+        return User.objects.only("pk").get(username="sistema")
+    except User.DoesNotExist as erro:
+        raise FalhaDeLeitura(type(erro).__name__) from None
+
+
+def observar_emissao(funcao, disputa):
+    ref = None
+
+    def eventos(frame, evento, arg):
+        nonlocal ref
+        if evento == "exception" and isinstance(arg[1], Exception):
+            raise FalhaDeLeitura(type(arg[1]).__name__) from None
+        if evento == "return":
+            ref = frame.f_locals.get("ref")
+        return eventos
+
+    def entrar(frame, evento, _arg):
+        if evento == "call" and frame.f_code is funcao.__code__:
+            return eventos
+        return None
+
+    anterior = sys.gettrace()
+    try:
+        sys.settrace(entrar)
+        resposta = funcao(disputa)
+    finally:
+        sys.settrace(anterior)
+    return resposta, ref
+
+
+class DiaMedido(NamedTuple):
+    colaborador: int
+    dia: object
+    periodo: str
+    casos: frozenset
+    batida_casada: bool
+    pendente: bool
+    dispensada: bool
+    lampadas_lavradas: bool
+    entregue: bool
+
+
+def preparar():
+    from chamados.services.vigia_fio import _em_operacao
+    from colaboradores.queries import empresas_visiveis
+    from folha.export import competencia_entregue
+    from folha.models import ExportacaoDominio, anotar_vigencia, so_vigentes
+    from ponto.janelas import janela_fechamento
+
+    empresas = {empresa.pk: empresa for empresa in _em_operacao(empresas_visiveis())}
+    janelas = {
+        (eid, mes, ano): janela_fechamento(mes, ano, empresa)
+        for eid, empresa in empresas.items()
+        for mes, ano in COMPETENCIAS
+    }
+    registros = ExportacaoDominio.objects.filter(
+        empresa_id__in=empresas, mes__in=(10, 11, 12), ano=2026,
+    ).only("empresa_id", "mes", "ano", "gerado_em", "invalidada_em")
+    vigentes = defaultdict(list)
+    for registro in so_vigentes(anotar_vigencia(list(registros))):
+        vigentes[registro.empresa_id, registro.mes, registro.ano].append(registro)
+    entregas = {
+        chave: competencia_entregue(*chave, exportacoes=vigentes[chave])
+        for chave in janelas
+    }
+    return empresas, janelas, entregas
+
+
+def chave_do_dia(colab, dia, empresas, janelas):
+    from ponto.janelas import janela_atual
+
+    if dia is None or colab.empresa_id not in empresas:
+        return None
+    _, fim = janela_atual(dia, empresas[colab.empresa_id])
+    chave = (colab.empresa_id, fim.month, fim.year)
+    return chave if chave in janelas else None
+
+
+def medir_causa(empresas, janelas, entregas):
+    from chamados.juizes import ausencia_parcial_cobra_o_resto
+    from colaboradores.models import Colaborador
+    from escala.models import CelulaDia
+    from escala.services.leitor_celula import _n_dispensadas, grade_da_celula
+    from folha.causas import classificar_causa
+    from ponto.services.cartorio import parcial_so_lista
+    from ponto.services.fechamento import vinculo_de_referencia
+    from ponto.services.lastro import marcos_pendentes
+    from ponto.supra_juiz import _celulas_com_hora
+    from ponto.turnos import CargaDaJanela, dia_do_turno_da_celula
+    from relatorios.furos import contagem_de_marcos, marcos_apagados
+
+    medidas = defaultdict(dict)
+    parciais_com_furo = defaultdict(set)
+    for (eid, _mes, _ano), (ini, fim) in janelas.items():
+        ids = CelulaDia.objects.filter(
+            colaborador__empresa_id=eid, data__range=(ini, fim),
+            ata__cobertura_parcial=True,
+        ).order_by().values("colaborador_id")
+        colabs = list(Colaborador.objects.filter(pk__in=ids).select_related("empresa"))
+        carga = CargaDaJanela(colabs, ini, fim)
+        for colab in colabs:
+            cels = carga.celulas_de(colab.pk, ini, fim)
+            escalas = carga.vinculos_de(colab.pk)
+            grade = grade_da_celula(
+                colab, ini, fim, celulas={d: c for (_, d), c in cels.items()},
+                escalas=escalas,
+            )
+            if grade["isento_ponto"]:
+                continue
+            vinculo = vinculo_de_referencia(colab.pk, ini, fim, escalas, cels)
+            regua = {"classe": getattr(vinculo, "regua_classe", "") or ""}
+            atual = classificar_causa(grade, regua=regua)
+            for i, linha in enumerate(grade["dias"]):
+                if not ausencia_parcial_cobra_o_resto(linha):
+                    continue
+                dia = dia_do_turno_da_celula(linha["data"])
+                _, furados = contagem_de_marcos(linha)
+                if furados:
+                    parciais_com_furo[colab.pk].add(dia)
+                chave = chave_do_dia(colab, dia, empresas, janelas)
+                if chave is None:
+                    continue
+
+                dias = list(grade["dias"])
+                dias[i] = dict(linha, tipo_dia="trabalho")
+                contraste = classificar_causa(dict(grade, dias=dias), regua=regua)
+                nominal = bool(marcos_apagados(linha["celulas"], linha["marcos"]))
+                omite_furo = nominal and contraste["dias_furo"] > atual["dias_furo"]
+                muda = contraste["causa"] != atual["causa"]
+                indicadores = {
+                    "universo": True,
+                    "omite_previsto": contraste["dias_previstos"] > atual["dias_previstos"],
+                    "omite_furo_nominal": omite_furo,
+                    "muda_causa": muda,
+                    "muda_causa_e_omite_furo_nominal": muda and omite_furo,
+                    "furo_sem_marco_nominal_na_grade": furados and not nominal,
+                }
+
+                celula = cels[colab.pk, linha["data"]]
+                ata = celula.ata
+                # Sem julgamento anterior, o juiz isola a ida incondicional à lista.
+                if parcial_so_lista(colab.pk, dia, ata, julgada_em=None):
+                    periodo = "sem_periodo_cadastro"
+                elif ata.get("periodo_parcial") in ("dentro", "fora", "nao_sei"):
+                    periodo = "com_periodo_declarado"
+                else:
+                    periodo = "periodo_nao_verificado"
+
+                medidas[chave][colab.pk, dia] = DiaMedido(
+                    colaborador=colab.pk,
+                    dia=dia,
+                    periodo=periodo,
+                    casos=frozenset(caso for caso, sim in indicadores.items() if sim),
+                    batida_casada=bool(_celulas_com_hora(linha["celulas"])),
+                    pendente=bool(marcos_pendentes(celula)),
+                    dispensada=bool(_n_dispensadas(ata)),
+                    lampadas_lavradas=bool(ata.get("lampadas")),
+                    entregue=entregas[chave],
+                )
+    return medidas, parciais_com_furo
+
+
+def medir_emissao(empresas, janelas, parciais_com_furo):
+    from chamados.catalogo.query import texto_pergunta_com_data
+    from chamados.models import DisputaSupervisao
+    from chamados.services.disputa_emissao import MOTIVOS_DATADOS_SET, _data_furo_da_grade
+
+    medidas = defaultdict(set)
+    disputas = DisputaSupervisao.objects.filter(
+        colaborador_id__in=parciais_com_furo,
+    ).select_related("colaborador__empresa", "chamado")
+    for disputa in disputas.iterator(chunk_size=500):
+        motivos = [
+            motivo for motivo in set(disputa.motivos or ()) & MOTIVOS_DATADOS_SET
+            if texto_pergunta_com_data(motivo, disputa.contexto) is None
+        ]
+        if not motivos:
+            continue
+        resposta, dia = observar_emissao(_data_furo_da_grade, disputa)
+        if dia not in parciais_com_furo[disputa.colaborador_id]:
+            continue
+        chave = chave_do_dia(disputa.colaborador, dia, empresas, janelas)
+        if chave is None:
+            continue
+        caso = "leitor_sem_data" if resposta is None else "leitor_devolve_dia"
+        for motivo in motivos:
+            unidade = (disputa.pk, motivo, disputa.colaborador_id, dia)
+            medidas[chave, "universo"].add(unidade)
+            medidas[chave, caso].add(unidade)
+    return medidas
+
+
+def resumo_dias(linhas):
+    uniao = {(linha.colaborador, linha.dia): linha for linha in linhas}
+    dias = uniao.values()
+    return {
+        "dias": len(dias),
+        "colaboradores_distintos": len({linha.colaborador for linha in dias}),
+        "dias_com_batida_casada": sum(linha.batida_casada for linha in dias),
+        "dias_com_ponta_pendente": sum(linha.pendente for linha in dias),
+        "dias_com_ponta_dispensada": sum(linha.dispensada for linha in dias),
+        "dias_com_ponta_pendente_ou_dispensada": sum(
+            linha.pendente or linha.dispensada for linha in dias
+        ),
+        "dias_em_competencia_entregue": sum(linha.entregue for linha in dias),
+        "dias_sem_lampadas_lavradas": sum(not linha.lampadas_lavradas for linha in dias),
+    }
+
+
+def publicar(eid, competencia, recorte, resultado):
+    mes_ano = None if competencia is None else f"{competencia[0]:02d}/{competencia[1]}"
+    print(json.dumps({
+        "item": ITEM, "empresa_id": eid, "competencia": mes_ano,
+        "recorte": recorte, "resultado": resultado,
+    }), flush=True)
+
+
+def publicar_causa(janelas, medidas):
+    escopos = defaultdict(list)
+    for eid, mes, ano in sorted(janelas):
+        comp = (mes, ano)
+        for escopo in ((eid, comp), (eid, None), (None, comp), (None, None)):
+            escopos[escopo].extend(medidas[eid, mes, ano].values())
+    escopos.setdefault((None, None), [])
+    for (eid, comp), linhas in escopos.items():
+        resultado = {}
+        for periodo in PERIODOS:
+            grupo = [linha for linha in linhas if periodo == "todos" or linha.periodo == periodo]
+            resultado[periodo] = {
+                caso: resumo_dias(linha for linha in grupo if caso in linha.casos)
+                for caso in CASOS
+            }
+        publicar(eid, comp, "causa", resultado)
+
+
+def publicar_emissao(janelas, entregas, medidas):
+    for chave in sorted(janelas):
+        eid, mes, ano = chave
+        resultado = {}
+        for caso in ("universo", "leitor_sem_data", "leitor_devolve_dia"):
+            unidades = medidas[chave, caso]
+            dias = {(cid, dia) for _, _, cid, dia in unidades}
+            resultado[caso] = {
+                "unidades": len({(did, motivo) for did, motivo, _, _ in unidades}),
+                "dias": len(dias),
+                "colaboradores_distintos": len({cid for cid, _ in dias}),
+                "dias_em_competencia_entregue": len(dias) if entregas[chave] else 0,
+            }
+        publicar(eid, (mes, ano), "emissao_sem_data", resultado)
+
+
+def rodar():
+    etapa = "protecao"
+    nivel = logging.root.manager.disable
+    descarte = Descarte()
+    alarme_anterior = signal.getsignal(signal.SIGALRM)
+    try:
+        signal.signal(signal.SIGALRM, prazo)
+        signal.alarm(300)
+        logging.disable(logging.CRITICAL)
+        with redirect_stdout(descarte), redirect_stderr(descarte):
+            if connection.vendor != "postgresql" or connection.in_atomic_block:
+                raise FalhaDeLeitura("SessaoPostgreSQLJaEmTransacaoOuIncompativel")
+            if not connection.get_autocommit():
+                raise FalhaDeLeitura("SessaoSemAutocommit")
+            with transaction.atomic():
+                with connection.cursor() as cursor:
+                    cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+                    cursor.execute("SET LOCAL statement_timeout = '150s'")
+                    cursor.execute("SELECT current_database(), current_user")
+                    if tuple(cursor.fetchone()) != ("sombra", "leitor"):
+                        raise FalhaDeLeitura("SessaoForaDaSombraComoLeitor")
+                with connection.execute_wrapper(somente_leitura):
+                    with patch("core.utils.get_user_sistema", usuario_sistema_lido), patch(
+                        "core.observ.registrar_engolido", falha_registrada,
+                    ):
+                        etapa = "universo_e_entregas"
+                        empresas, janelas, entregas = preparar()
+                        etapa = "causa"
+                        dias, parciais_com_furo = medir_causa(empresas, janelas, entregas)
+                        etapa = "emissao_sem_data"
+                        emissoes = medir_emissao(empresas, janelas, parciais_com_furo)
+                etapa = "rollback"
+                transaction.set_rollback(True)
+        etapa = "publicacao_causa"
+        publicar_causa(janelas, dias)
+        etapa = "publicacao_emissao_sem_data"
+        publicar_emissao(janelas, entregas, emissoes)
+    except BaseException as erro:
+        tipo = erro.tipo if isinstance(erro, FalhaDeLeitura) else type(erro).__name__
+        print(json.dumps({"item": ITEM, "recorte": etapa, "universo": NV, "erro": tipo}), flush=True)
+        return
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, alarme_anterior)
+        usuario_sistema_lido.cache_clear()
+        logging.disable(nivel)
+    print("SONDA_COMPLETA", flush=True)
+
+
+rodar()
+```
+
+**Notas**
+
+- **A ata já publica o sinal por dia.** A grade chama `batida_dentro_da_parcial`, que delega a leitura dos limites a `periodo_da_parcial_no_dia`. `ata_do_dia` grava `cobertura_parcial` e `periodo_parcial`, e `grade_da_celula` repassa os campos. O teste da cópia cobre a correção posterior do cadastro com a ata ainda em `sem_periodo`. Para o construtor, a fonte é a ata do dia julgado. `app/escala/utils.py:1352–1359` · `app/ponto/turnos.py:2713–2771` · `app/ponto/services/cartorio.py:798–806` · `app/escala/services/leitor_celula.py:558–579` · `app/escala/tests/test_cobparc7_leitor_transporta_a_lampada.py:27–38`
+- **O corte de CADASTRO usa `parcial_so_lista` com `julgada_em=None`.** Esse argumento isola o ramo incondicional de `sem_periodo`. Os carimbos `dentro`, `fora` e `nao_sei` comprovam que havia período declarado. `nao_sei` descreve a incerteza sobre a batida. A sonda registra carimbo ausente ou desconhecido em `periodo_nao_verificado`, pois a resposta operacional do emissor, nesses casos, segue o ramo de período declarado sem comprovar o cadastro histórico. `app/docs/CORTES.md:478` · `app/ponto/services/cartorio.py:424–455` · `app/ponto/turnos.py:2713–2740`
+- **O cruzamento usa o contraste anterior, um dia por vez.** A sonda chama `classificar_causa` sobre a grade original e sobre a cópia com apenas aquele dia rotulado `trabalho`, usando a mesma régua de referência. No recorte `causa`, `empresa_id: null` agrega a frota e `competencia: null` agrega as três competências. Os distintos usam a união das chaves internas. A batida casada é do mesmo dia **do turno**. Pendência e dispensa aparecem separadas e em união. A entrega segue `competencia_entregue` e a vigência do TXT. `app/folha/causas.py:27–72` · `app/ponto/services/fechamento.py:133–150` · `app/relatorios/furos.py:39–59` · `app/ponto/turnos.py:3108–3112` · `app/ponto/supra_juiz.py:104–123` · `app/ponto/services/lastro.py:150–162` · `app/escala/services/leitor_celula.py:119–124` · `app/folha/export.py:668–706`
+- O raspado registra **52 previstos omitidos, 23 furos nominais omitidos e 8 dias com troca de causa**. Registra **zero dias em competência exportada** nesses grupos naquela rodada. A divisão por período, o cruzamento dos 8 com os 23, os distintos por união e as contagens de batida, pendência e dispensa seguem **[nao verificado]**. `x_medida.txt:17–39`
+- O caminho de ensaio é `SONDA_ARVORE=<copia>/app bin/sonda_leitura.sh --sombra <arquivo-da-sonda.py>`. Acrescentei a conferência de banco e papel da sessão e um alarme de 300 segundos ao limite de 150 segundos por consulta. Conferi em memória a sintaxe, a união, os cruzamentos, a recusa de SQL e a captura de `ref` com dados sintéticos. A execução integrada na sombra segue **[nao verificado]**. `bin/sonda_leitura.sh:4–5,42–45,94,225–240`
 
 ## 13/12 19:29 · sessao f3d6fb1ca208 · RC1-1-AUSENCIA-SEM-COMPROVANTE · leitura · origem=Code
 
@@ -1088,248 +1622,4 @@ diff --git a/app/chamados/tests/e3_lu3_apoio.py b/app/chamados/tests/e3_lu3_apoi
      colab = N(pk=7, empresa=None, empresa_id=None)
 ```
 
-## 13/12 18:41 · sessao ff8e31a06fae · PAR-PELO-TURNO · leitura · origem=Code
-
-RESUMO: bloqueia 19 | fila 8 | proximo: reduzir escopo e provar paridade da porta generica da exportada antes do pouso | onde: app/ponto/services/fechamento.py:978
-
-## 1. Lista única
-
-Concordo com a correção da premissa. Na troca confirmada pelos dois juízos, `20:00–00:00` fica em D e `05:00–09:00` fica em D+1, mesmo com feriado em D. No mesmo vínculo, o vão de 300 minutos permite que o segundo par herde D. A L-132 também põe o par único que atravessa a troca no dia da entrada. **A6 e C1 saem da contagem.** A menção ao alerta de interjornada na L-132 tem uma ressalva no BACKLOG, que o registra como ainda sem construção. `x_l132.txt:1` · `app/docs/LEIS.md:155` · `app/docs/CORTES.md:658` · `app/docs/BACKLOG.md:2157` · `app/ponto/motor_calculo_v2.py:2799` · `app/ponto/motor_calculo_v2.py:2809` · `x_contrato_v5_2.md:137`
-
-Dos 23 apontamentos originais, retiro A6/C1, junto A11/B1/B2 e B3/C3, e incluo o segundo vermelho da suíte. C4 conta uma vez, pelas lacunas obrigatórias. As oito linhas de fila consolidam os apontamentos relacionados dos três laudos. Ocorrência e valores efetivamente gravados em produção [nao verificado]. As portas abaixo foram conferidas por leitura. Os REDs são propostas para banco de teste. `x_laudo_a.md:1` · `x_laudo_b.md:1` · `x_laudo_c.md:1` · `x_vizinhos.txt:26` · `x_emenda_v3.txt:1` · `app/docs/LEIS.md:159`
-
-| Nº | Achado | Código do hash, origem e porta | Contrato e veredito |
-|---|---|---|---|
-| 1 | A1, crédito duplo no Partido | A obra registra contenção da segunda receita só para envelopes com mais de um bloco. O veto mensal depende desse registro. As quatro marcas espaçadas entram por `registrar_batida` e chegam ao mensal. `app/ponto/adaptador_motor.py:132` · `app/ponto/adaptador_motor.py:176` · `app/ponto/motor_calculo_v2.py:2707` · `app/ponto/registro_batida.py:187` · `app/ponto/services/fechamento.py:414` | **BLOQUEIA.** Envelope e fragmento podem creditar o mesmo trecho e a mesma ponta. Seleção, D4, P7, C06b/C07. `x_contrato_v5_2.md:21` · `x_contrato_v5_2.md:58` · `x_contrato_v5_2.md:98` · `x_contrato_v5_2.md:141` |
-| 2 | A2, `StopIteration` no fecho | A passagem nova do juiz exige que a última marca julgada esteja sozinha em outro turno. O julgamento posicional também devolve uma marca do próprio turno. O `next()` falha antes do tratamento por colaborador. O registro aceita essas marcas. Na main, a `_borda_posicional` era lida no realizado. `app/ponto/turnos.py:672` · `app/ponto/turnos.py:1546` · `app/ponto/turnos.py:1555` · `app/ponto/registro_batida.py:213` · `app/ponto/services/fechamento.py:977` · `app/ponto/services/fechamento.py:1103` | **BLOQUEIA.** Um lote admitido interrompe a apuração. D2 e transporte do fecho. `x_contrato_v5_2.md:22` · `x_contrato_v5_2.md:54` · `app/docs/LEIS.md:158` |
-| 3 | A3, Intermitente com C9 | A obra passa C9 do juiz ao motor e repõe a saída bruta depois do corte da janela. O Intermitente herda esse ramo. Cadastro com DNA e batidas reais alcançam o mensal. O laudo identifica o corte financeiro de 720 min no corpo da main **para a mesma geometria**. O diff do juiz também mostra que a main podia separar o par acima do teto do dia. `app/ponto/turnos.py:1462` · `app/ponto/turnos.py:1620` · `app/ponto/motor_calculo_v2.py:2886` · `app/ponto/motor_calculo_v2.py:3221` · `app/ponto/motor_calculo_v2.py:3980` · `x_laudo_a.md:11` | **BLOQUEIA.** A obra amplia o crédito num regime de compatibilidade expressa. D6(d), C32 e §5. `x_contrato_v5_2.md:77` · `x_contrato_v5_2.md:185` · `x_contrato_v5_2.md:234` |
-| 4 | A4, HE da versão antiga do 12x36 | A obra aplica o piso da cauda autorizada ao cálculo antigo por par. A fábrica já distingue a versão de HE pelo horizonte, e a decisão entra pela porta de HE. No vetor de outubro, a cauda de 30 vira HE onde o excedente antigo sobre 480 era zero. `app/ponto/motor_calculo_v2.py:3297` · `app/ponto/motor_calculo_v2.py:3331` · `app/core/regua_cct.py:462` · `app/core/regua_cct.py:484` · `app/ponto/portas/he.py:178` · `x_laudo_a.md:13` | **BLOQUEIA.** Muda a rubrica anterior a 11/2026. C37 e §5. `x_contrato_v5_2.md:190` · `x_contrato_v5_2.md:238` · `app/docs/BACKLOG.md:2426` |
-| 5 | A5, dono do excedente diário | A imputação ao último par vem da main. A obra a usa para publicar a contribuição por par, permitindo 90 min de HE num par de 30 e contribuição de −60, enquanto os 540 do primeiro ficam no banco. Comercial e Partido diário chamam o escritor. `app/ponto/motor_calculo_v2.py:1205` · `app/ponto/motor_calculo_v2.py:3175` · `app/ponto/motor_calculo_v2.py:3596` · `app/ponto/motor_calculo_v2.py:3825` · `x_laudo_a.md:15` | **BLOQUEIA.** A igualdade do total esconde o mesmo minuto no banco e na HE pela atribuição por par. D3, tabela do banco e P4. `x_contrato_v5_2.md:56` · `x_contrato_v5_2.md:86` · `x_contrato_v5_2.md:95` |
-| 6 | A7, foto de HE por fatia | A main lia sob demanda. A obra antecipa a foto ao juiz de `calcular_mes`, mas o fechamento já consulta os dois juízos da virada e chama um motor por fatia. O O85 também chama outro motor. Uma decisão entre chamadas pode entrar na mesma apuração. `app/ponto/services/fechamento.py:372` · `app/ponto/services/fechamento.py:414` · `app/ponto/services/fechamento.py:1060` · `app/ponto/motor_calculo_v2.py:2653` · `app/ponto/motor_calculo_v2.py:2700` · `x_laudo_a.md:19` | **BLOQUEIA.** O mensal pode combinar fotos. Foto única e P12. `x_contrato_v5_2.md:9` · `x_contrato_v5_2.md:109` |
-| 7 | A8, DSR do Comercial após falha de HE | A segunda passada do Comercial é legada. A obra pulou a semana desconhecida no laço base e deixou a segunda passada pular somente falha do previsto. Na aberta, o escritor preserva a lavra anterior se recebeu o aviso. `app/ponto/motor_calculo_v2.py:3072` · `app/ponto/motor_calculo_v2.py:3871` · `app/ponto/motor_calculo_v2.py:3885` · `app/ponto/services/fechamento.py:1195` | **BLOQUEIA.** O resultado da porta já afirma DSR numa semana sem resposta. C30 e P8. `x_contrato_v5_2.md:23` · `x_contrato_v5_2.md:99` · `x_contrato_v5_2.md:178` |
-| 8 | A9, aviso descartado no O85 | O segundo motor é legado. A obra coleta os novos avisos antes dele e depois lê só seus períodos. Um buraco entre vigências com batidas aciona o O85 e pode entregar zero após falha de HE sem levar o aviso à lavra. `app/ponto/services/fechamento.py:983` · `app/ponto/services/fechamento.py:1025` · `app/ponto/services/fechamento.py:1060` · `app/ponto/services/fechamento.py:1071` · `app/ponto/motor_calculo_v2.py:1776` | **BLOQUEIA.** Um desconhecido produzido no próprio mensal pode virar total parcial silencioso. P8 e C30. `x_contrato_v5_2.md:99` · `x_contrato_v5_2.md:178` |
-| 9 | A10, falha ao buscar empresa | A obra antecipou a busca e retirou a captura que, segundo o diff descrito, desativava a janela na main. A busca ficou fora do savepoint da foto. A porta do espelho pode receber o vínculo com colaborador e empresa ainda por carregar. `app/ponto/motor_calculo_v2.py:1615` · `app/ponto/motor_calculo_v2.py:1635` · `app/ponto/motor_calculo_v2.py:2662` · `app/ponto/services/espelho.py:1030` · `app/escala/alimentacao.py:154` · `x_laudo_a.md:25` | **BLOQUEIA.** A regressão interrompe a leitura em vez de publicar a falha. P8 e C30. `x_contrato_v5_2.md:23` · `x_contrato_v5_2.md:99` · `x_contrato_v5_2.md:178` |
-| 10 | A11/B1/B2, escrita de exportada | Recalcular, aceitar motivo vazio, relavrar ata e gravar retrato têm caminhos legados. A obra põe o novo cálculo na porta genérica, muda o tratamento da lavra e pode levar conteúdo novo à ata e ao retrato por comandos próprios. A guarda da 09 continua presente. `app/ponto/services/fechamento.py:39` · `app/ponto/services/fechamento.py:978` · `app/ponto/services/fechamento.py:989` · `app/ponto/services/cartorio.py:751` · `app/ponto/services/cartorio.py:2191` · `app/folha/management/commands/lavrar_retrato_folha.py:77` · `x_laudo_b.md:5` | **BLOQUEIA.** Há delta da PAR em portas que podem escrever dado já entregue. §0 e §5. `x_contrato_v5_2.md:14` · `x_contrato_v5_2.md:238` |
-| 11 | B3/C3, evidência perdida no TXT | A obra criou o atestado. `medir` salta `cadastro_zero` se o aviso gravado faltar, e a lavra carimba versão e exceções sem transportar a evidência positiva de dia, base e estado. O selo real produz o carimbo consumido pelas três portas. `app/folha/porta_export.py:585` · `app/folha/porta_export.py:669` · `app/folha/porta_export.py:797` · `app/folha/porta_export.py:889` · `app/folha/porta_export.py:1495` · `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:219` | **BLOQUEIA.** Ausência de evidência pode virar `[]` limpo. Transporte e veto obrigatórios, inclusive para zero. `x_contrato_v5_2.md:15` · `x_contrato_v5_2.md:246` · `x_contrato_v5_2.md:247` |
-| 12 | B4, falso veto de HE autorizada | A comparação já existia. A obra entrega base sem cauda de um lado e HE com cauda autorizada do outro. No vetor Comercial, compara 30 de HE a teto 0. O selo inclui a divergência no veto. `app/ponto/motor_calculo_v2.py:2136` · `app/ponto/motor_calculo_v2.py:3825` · `app/folha/porta_export.py:356` · `app/folha/porta_export.py:687` · `app/folha/porta_export.py:789` | **BLOQUEIA.** A mudança de significado pode barrar TXT válido. A conta refeita é diagnóstico no aceite da PAR. `x_contrato_v5_2.md:248` · `x_contrato_v5_2.md:249` |
-| 13 | B5, crédito parcial por data civil | Legado. O fechamento passa os períodos sem o mapa julgado. `atraso_por_dia` usa a data local da entrada, e mensal e lavra recebem esse mapa. O recálculo e a relavra por evento têm produtor para jornada noturna ancorada na véspera. `app/ponto/turnos.py:244` · `app/ponto/services/credito_parcial.py:73` · `app/ponto/services/fechamento.py:1275` · `app/ponto/services/dia_pago.py:305` · `x_laudo_b.md:13` | **BLOQUEIA.** Pode abater atraso com crédito de outro dia e lavrar na data errada. Dia do juiz e coerência mensal/lavra. `x_contrato_v5_2.md:24` · `x_contrato_v5_2.md:54` · `app/docs/LEIS.md:119` |
-| 14 | B6, aviso de HE vira recusa acionável | A obra publica `pendente=0` no desconhecido e ainda publica a medida para exibição. O espelho entrega os avisos ao somador usado pelo reconciliador. A porta protege decisão vigente e competência entregue. Numa aberta sem decisão vigente, essas guardas permitem gravar `nao`. Chamada produtiva direta com `data=None` [nao verificado]. `app/ponto/motor_calculo_v2.py:2152` · `app/ponto/services/espelho.py:419` · `app/ponto/services/he_pendente_lavrado.py:86` · `app/ponto/services/ponta_pequena.py:74` · `app/chamados/reconciliador.py:1609` · `app/ponto/portas/he.py:366` | **BLOQUEIA.** Um estado desconhecido pode virar decisão do sistema. D1b e leitores mínimos do aviso. `x_contrato_v5_2.md:23` · `x_contrato_v5_2.md:44` |
-| 15 | B7, devido desconhecido some da Pauta | A obra omite o colaborador no retorno `calcular_devido=True` sem objeto. A correção de folga lê com `.get` e o formatador aceita ausência como lista vazia. Podem subsistir itens da correção de folga, enquanto somem a comparação e seu aviso. `app/ponto/services/fechamento.py:1195` · `app/ponto/services/fechamento.py:1414` · `app/escala/folgas.py:840` · `app/pautas/services.py:117` | **BLOQUEIA.** Regressão da entrega de linha e do aviso ao DP. P8 e item 4 do aval. `x_contrato_v5_2.md:99` · `x_aval.txt:1` |
-| 16 | C2, fuzz da grade | A obra acrescenta `identidade_batida` à célula casada, inclusive com identidade de objeto sem PK, e o cartório copia a chave para a ata. O fuzz exige seis chaves. A falha veio na suíte do SHA. `app/escala/utils.py:328` · `app/escala/utils.py:734` · `app/escala/tests/test_grade_fuzz.py:96` · `app/ponto/services/cartorio.py:751` · `x_vizinhos.txt:2` | **BLOQUEIA.** Suíte vermelha por um delta de grade/ata que sai no recorte. C37 exige versão e grupo de HE. `x_contrato_v5_2.md:8` · `x_contrato_v5_2.md:11` · `x_contrato_v5_2.md:190` · `x_contrato_v5_2.md:241` |
-| 17 | C4, provas obrigatórias incompletas | O comparador da matriz não cobra IDs, papéis nem rubricas. C19 aceita referência AST como chamador. O teste do TXT pode recusar por `valor=1` antes de atingir a lista não vazia. São lacunas da bateria da obra, com as portas identificadas na seção 5 abaixo. `app/ponto/tests/test_par_pelo_turno_he_c20.py:14` · `app/ponto/tests/test_par_pelo_turno_he_c26.py:73` · `app/ponto/tests/test_par_pelo_turno_he_c30.py:47` · `app/folha/porta_export.py:1500` | **BLOQUEIA.** Falta prova de aceite. P9, rótulos, C19, C30 e §6. `x_contrato_v5_2.md:101` · `x_contrato_v5_2.md:126` · `x_contrato_v5_2.md:158` · `x_contrato_v5_2.md:178` · `x_contrato_v5_2.md:241` |
-| 18 | C5, C9 fechado gravado como separado | Na main a projeção exigia E aberta e S órfã com carimbo. A obra projeta todo C9, que agora nasce em par fechado. `lavrar_teto_do_dia --apply` persiste o rótulo antigo, repetido no Cadastro × Realidade. `app/ponto/turnos.py:204` · `app/ponto/turnos.py:1620` · `app/ponto/services/teto_na_lista.py:100` · `app/ponto/services/teto_na_lista.py:109` · `app/escala/services/cadastro_realidade.py:438` | **BLOQUEIA.** O snapshot grava estado falso. A projeção fica fora da lista normal, com a exceção da emenda para mistura silenciosa. `x_contrato_v5_2.md:13` · `x_contrato_v5_2.md:32` · `x_emenda_v3.txt:1` |
-| 19 | Segundo vizinho, teste do riscado | A obra publica o aviso de seis minutos com identidade do par e instante. O espelho o entrega, e o teste procura um dicionário completo de quatro chaves. O traceback mostra os quatro valores esperados presentes. `app/ponto/motor_calculo_v2.py:2159` · `app/ponto/services/espelho.py:687` · `app/ponto/services/espelho.py:737` · `app/colaboradores/tests/test_relogio_riscado_calendario.py:155` · `x_vizinhos.txt:26` | **BLOQUEIA.** A suíte está vermelha por formato da asserção. O portão exige a inteira. `x_contrato_v5_2.md:241` · `x_emenda_v3.txt:1` |
-
-| Fila | Código, origem, produtor e motivo |
-|---|---|
-| F1. Semanal, A fila 1 | **FILA.** O DSR roda antes da HE semanal. A sonda usa `semanal_44`, mas a fábrica do mensal oferece `relogio` ou `legais`. Origem do zero de reflexo na main e produtor de `semanal_44` pelo mensal [nao verificado]. Regime semanal fica fora da cura. A conta C26 continua na bateria. `app/core/regua_cct.py:40` · `app/core/regua_cct.py:378` · `app/ponto/motor_calculo_v2.py:3082` · `app/ponto/motor_calculo_v2.py:3619` · `x_contrato_v5_2.md:238` · `x_contrato_v5_2.md:249` |
-| F2. Deduplicação, A fila 2/B fila 2 | **FILA.** A obra desempata por identidade, onde a main guardava a primeira. A chave do banco impede duas marcas persistidas do mesmo colaborador no mesmo instante. Eco de mesmo tipo entre 60 s e 180 s tem produtor e já podia cair na main. Perda de marca legítima com dano [nao verificado]. A garantia mínima P10/C06 continua no aceite. `app/ponto/models.py:109` · `app/ponto/registro_batida.py:187` · `app/ponto/motor_calculo_v2.py:1066` · `app/ponto/motor_calculo_v2.py:1082` · `x_contrato_v5_2.md:116` · `x_contrato_v5_2.md:123` |
-| F3. Reservas, A fila 3 | **FILA.** Há reserva de 480 no Comercial e tentativas no leitor de intervalo. O fallback do template aparece no trecho da main descrito pelo laudo. A porta executa esses leitores, mas o caso cadastral que produziria gravado errado e a origem dos demais fallbacks [nao verificado]. A revisão geral sai. C10 e C30 continuam obrigatórios. `app/ponto/motor_calculo_v2.py:1512` · `app/ponto/motor_calculo_v2.py:3800` · `app/ponto/juiz_batida.py:159` · `x_contrato_v5_2.md:148` · `x_contrato_v5_2.md:178` |
-| F4. Conta da sombra, A fila 4/B fila 3/C fila 4 | **FILA.** A obra injeta no ramo C9 a HE já publicada pelo motor, e o noturno compartilhado pode mudar o diagnóstico. Fechamento e DIFF produzem `versao='oraculo'` no savepoint. Dano autônomo na lavra oficial [nao verificado]. A conta da sombra sai do aceite e da correção desta volta. `app/ponto/calculador/alimentacao.py:623` · `app/ponto/calculador/regras.py:886` · `app/ponto/services/fechamento.py:1525` · `app/docs/BACKLOG.md:2887` · `x_contrato_v5_2.md:34` |
-| F5. `reler`, A fila 5 e parte de B fila 3/C fila 4 | **FILA.** A zeragem nova também alcança folga-feriado sem C9. Os chamadores encontrados para essa figura são testes. A sombra do fechamento chama `rubricas_por_dia`. Produtor financeiro da mutação [nao verificado]. `app/ponto/calculador/periodo.py:550` · `app/ponto/calculador/periodo.py:826` · `app/ponto/tests/test_par_pelo_turno_he_c40.py:40` · `app/ponto/services/fechamento.py:1535` · `x_contrato_v5_2.md:34` |
-| F6. Projeções, B fila 1/C filas 1–2 | **FILA.** A projeção ainda colide em `HH:MM` e sentido, e há perdas de prova da ata antiga, do calendário, do espelho e do PDF. Há portas de tela e emissão. A perda de cobertura desde c28 consta no laudo, com origem integral contra a main e dano autônomo [nao verificado]. Famílias e projeções seguem nas fatias 2–4. As escritas de exportada já entram no nº 10. `app/ponto/janela_he.py:210` · `app/ponto/services/espelho.py:748` · `app/escala/services/leitor_celula.py:177` · `app/folha/views.py:247` · `x_contrato_v5_2.md:31` · `x_contrato_v5_2.md:33` |
-| F7. Pauta comparativa da exportada, C fila 3 | **FILA.** O comando pede leitura única, que pode devolver o gravado na guardada. Produz Pauta. A retirada dos testes contra a main e efeito sobre o gravado [nao verificado]. A comparação dupla da 09 é extra. O sumiço efetivo do aviso de desconhecido é o nº 15. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:126` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:197` · `app/ponto/services/fechamento.py:778` · `x_contrato_v5_2.md:238` |
-| F8. Catálogos e catracas, C fila 5 | **FILA.** Os deltas descritos são de inventário e selos, com funções ainda presentes. Origem integral contra a main e produtor financeiro [nao verificado]. C19 continua obrigatório para qualquer órfão desta volta. `app/core/tests/test_medida_turno_do_par.py:138` · `app/core/tests/test_medida_turno_do_par.py:640` · `app/ponto/turnos.py:1658` · `app/ponto/tests/test_o280_bateria_da_lei.py:4957` · `x_contrato_v5_2.md:158` · `x_emenda_v3.txt:1` |
-
-## 2. Curas agrupadas por origem e REDs
-
-**Juiz e adaptador, nº 1–2.** No adaptador, associe a proposta contida a todo envelope fechado vencedor, inclusive se tiver um bloco. Use a identidade nas pontas coincidentes e mantenha os blocos legítimos quando o envelope não for creditado. No juiz posicional, feche no próprio turno quando ele já contém a última marca. Consuma outro turno apenas quando o julgamento identificar a marca isolada nele. O mensal, o realizado e a lavra leem essas respostas. `app/ponto/adaptador_motor.py:67` · `app/ponto/adaptador_motor.py:132` · `app/ponto/turnos.py:716` · `app/ponto/turnos.py:1546` · `app/ponto/motor_calculo_v2.py:2707` · `app/ponto/services/dia_pago.py:213`
-
-- **RED 1.** Partido 6x1, 08–17, pausa cadastrada 11–14, janela ativa. Registre `06:45 E, 11:30 S, 11:45 S, 20:30 S` e passe pelo mensal. Cobre envelope `1/4` uma vez, seus 825 min na figura reproduzida, e uma só medida de 75 na Gestão. O fragmento `1/2` de 210 fica sem crédito. Controle de contato e de blocos legítimos. Mutante `len(blocos)>1` na lista de envelopes que podem vetar. `app/ponto/registro_batida.py:187` · `app/ponto/adaptador_motor.py:132` · `app/ponto/services/fechamento.py:414` · `x_laudo_a.md:7` · `x_contrato_v5_2.md:140`
-- **RED 2.** Mesmo cadastro, `09:00 E, 10:45 E, 11:00 S, 13:30 S`. Cobre IDs `1/4`, pausa posicional `2/3`, 270 min de envelope e 255 após a pausa de 15 no realizado, cada marca usada uma vez, mensal e linha do dia presentes. Gabarito de rubricas adicionais dessa fixture [nao verificado]. Mutante `next()` que exige um turno unitário externo. `app/ponto/turnos.py:672` · `app/ponto/turnos.py:716` · `app/ponto/turnos.py:1555` · `app/ponto/services/fechamento.py:977`
-
-**Ramos financeiros, nº 3–5.** Preserve no Intermitente a resposta da main no juiz e no corte financeiro, inclusive quando o novo sinal de C9 alcançaria a reposição da saída. No 12x36 antigo, retire o piso da cauda do ramo de excedente por par e use a versão j
-
-[truncado em 20000 de 47873 caracteres]
-
-## 13/12 18:41 · sessao a173b2ff59de · TIPO-DE-BATIDA-DE-PERGUNTA-SEM-AVISO · censo · origem=Code
-
-RESUMO: achado | proximo: fechar sem código pelo recorte medido | onde: app/docs/BACKLOG.md:806
-
-## 1. Mapa da resposta até o espelho
-
-1. **Colaborador responde.** O formulário web e o POST do app chegam ao mesmo núcleo. Ele valida `tipo_resposta` e opções, grava o ato `RESPOSTA` e registra a pergunta e a resposta no fio. No atendimento web, o colaborador lê “Resposta enviada”, o horário que informou e “Aguardando a supervisão conferir”. `app/chamados/views.py:1233` `app/api/views.py:2564–2618` `app/chamados/services/disputa_emissao.py:1470–1508,1598–1603,1640–1647` `app/templates/chamados/partials/_card_atendimento.html:93–108`
-2. **Admin valida.** Detalhe e modal chegam a `acao_validar_pergunta` → `validar_pergunta`. A porta relê a resposta sob trava, carimba a validação e chama o plantio. O admin vê a resposta, o horário previsto quando há comparação, os alertas aplicáveis e o resultado geral da validação, inclusive reuso ou recusa. `app/chamados/views.py:483–502` `app/chamados/services/fio.py:843–880` `app/chamados/services/acoes_disputa.py:13–25,57–74` `app/chamados/services/validacao.py:764–797,811–847,892–915` `app/templates/chamados/partials/_pergunta_card.html:33–67` `app/templates/chamados/partials/modal_fio.html:221–234,285–322`
-3. **A batida nasce ou é reaproveitada.** `_tipo_pelo_marco` usa primeiro o marco cobrado (`t1`), depois o marco mais próximo na grade (`t2`). Se divergem, `t1` prevalece e a divergência vai à observação interna. Se ambos faltam, há caminho que usa o motivo e grava pendência para o admin. Há também recusas, inclusive para resposta de escape e certas divergências no par de intervalo. A porta `registrar_batida` distingue criação efetiva de reuso, e o plantio vincula a pergunta de origem. `app/chamados/services/materializacao.py:547–611,714–780,1572–1605,1702–1716,1760–1786` `app/ponto/registro_batida.py:219–230`
-4. **Depois do ato.** O espelho da API entrega hora, tipo e origem gravados. O calendário mostra as marcações e, quando há inversão posterior, indica de qual tipo para qual, quando e por quem. Essa inversão tem porta e trilha próprias. A renderização do espelho no APK instalado está [nao verificado]. `app/api/views.py:1436–1442` `app/templates/colaboradores/partials/_calendario_grade.html:136–137` `app/ponto/services/flip_batida.py:10–53,64–103`
-
-## 2. Censo dos leitores da pergunta
-
-| Superfície | O que lê hoje |
-|---|---|
-| Card do admin | Enunciado, estado, resposta e evidências. Quando pode validar, mostra alerta de horário incompatível ou a frase de validação existente. `app/templates/chamados/detalhe_local.html:284–287` `app/templates/chamados/partials/_pergunta_card.html:24–67,90–110` |
-| Modal do fio | Enunciado, dia do fato, resposta, pendência e ações. A correção de hora já tem ramo próprio. A gaveta de detalhes repete o enunciado abreviado. `app/templates/chamados/partials/modal_fio.html:159–186,221–234,285–351,481–486` |
-| Atendimento web do colaborador | Enunciado e dia, opções para escolha, relógio e opções de escape para hora. No histórico, enunciado, resposta e desfecho. `app/templates/chamados/partials/_card_atendimento.html:90–108,110–179,183–194` |
-| Lote do admin | Prévia com enunciado truncado, resposta, previsto e diferença. A classe A pode incluir `hora` e `data_hora`; a classe, por si, não identifica o escopo do aviso. `app/chamados/views_cobrar.py:375–393` `app/templates/chamados/partials/_lote_preview.html:13–27` `app/chamados/services/validacao.py:1300–1337` |
-| Histórico do fio | Respostas anteriores e atos da decisão. O follow-up de resposta também leva uma cópia do enunciado. `app/templates/chamados/partials/modal_fio.html:207–219` `app/chamados/models.py:4311` `app/chamados/services/disputa_emissao.py:1640–1647` |
-| Outras telas do admin | “No app dele agora” lista pergunta, dia e marco. Encerramento de disputa lista pergunta, estado, marco e dia. “Resolver dia” mostra pergunta, hora declarada e ação disponível. `app/templates/colaboradores/partials/painel_colaborador.html:194–205` `app/templates/chamados/disputa_admin.html:21–29` `app/templates/ponto/partials/_veredito_dia.html:9–22` `app/colaboradores/services/calendario.py:106–138` |
-| API do colaborador | `/chamados/v2/` mistura pendentes e histórico da disputa aberta em `perguntas_disputa`. `/disputa/perguntas/` usa `_item` para `perguntas`, `respondidas` e `historico`. Ambos já entregam `pergunta` e `tipo_resposta`. `app/api/views.py:988–1012,1126–1146,2485–2489,2502–2558` |
-| API interna de mensageria | A fila de validação entrega enunciado, tipo, resposta e previsto. A consulta do dia entrega enunciado, resposta e vitalidade. `app/api/views_mensageria.py:524–575,1979–1980` `app/ponto/services/dia_do_colab.py:65–75` |
-| Push | Abertura e recobrança convidam a responder. A regularização avisa o resultado geral. Esses corpos usam rótulos de motivo ou texto genérico. `app/chamados/services/disputa_emissao.py:1882–1887,1913–1941` `app/chamados/services/fio.py:950–961` |
-
-A fonte para distinguir os formatos é **`PerguntaDisputa.tipo_resposta`**. O catálogo já distingue `hora`, `escolha` e `data_hora`; `conversa` é um atributo separado. Há precedente para compor um texto em `chamados/rotulos.py` e servi-lo aos dois cartões. O filtro de resposta existente é voltado à validação. O aviso preventivo pode ter um único literal no mesmo módulo, com cada leitor usando o estado que já recebe. `app/chamados/models.py:2953–2962,3331–3338` `app/chamados/catalogo/perguntas.py:41–60,112–134` `app/chamados/rotulos.py:114` `app/chamados/templatetags/chamados_tags.py:162–173` `app/templates/chamados/partials/modal_fio.html:309`
-
-## 3. Cliente instalado e menor diff, se o aviso for mantido
-
-**Campo novo no APK instalado:** [nao verificado]. A cópia documenta o cliente Android em outro repositório e cita as duas telas nativas, mas a leitura disponível não comprova o que a versão instalada faz com uma chave nova. O campo existente a aproveitar é **`pergunta`**, somente na apresentação da pergunta pendente. Em `/disputa/perguntas/`, aplique no uso de `_item` que monta `perguntas`. Em `/chamados/v2/`, use a pertença à partição `pendentes`, pois a lista também inclui histórico. Assim a forma do JSON fica igual e o texto gravado, usado em outras telas, continua sendo a fonte do enunciado. A exibição do campo em ambas as telas do APK instalado está [nao verificado]. `app/docs/APP-ATESTADO.md:3–6,157–164` `app/api/views.py:1005–1012,1126–1146,2502–2558` `app/chamados/services/pergunta_no_app.py:106–117`
-
-**Diff proposto.** Um formatador puro em `app/chamados/rotulos.py` e um adaptador em `app/chamados/templatetags/chamados_tags.py`. O card e o modal chamariam o adaptador junto da validação disponível de uma hora declarada. O atendimento web o chamaria junto ao relógio da pergunta pendente. `api_chamados_v2` e `api_disputa_perguntas` usariam o mesmo formatador na apresentação de `pergunta`. É uma proposta de encaixe, com a inclusão do web para cobrir o formulário que o colaborador já usa. O conjunto fica em `chamados/`, seus templates e `api/`, fora de `ponto/`, `folha/`, fechamento e célula. `app/chamados/rotulos.py:114` `app/chamados/templatetags/chamados_tags.py:280–291` `app/chamados/services/validacao.py:195–204` `app/templates/chamados/partials/_pergunta_card.html:54` `app/templates/chamados/partials/modal_fio.html:285` `app/templates/chamados/partials/_card_atendimento.html:100–118` `app/api/views.py:1138,2512,2556` `CLAUDE.md:175–180`
-
-- **Colaborador:** “Quando a marcação pedida está identificada, ela define se a batida será de entrada ou de saída. Confira a hora e o tipo no espelho.” `app/chamados/services/materializacao.py:547–563,749–765` `app/api/views.py:1436–1442`
-- **Admin:** “Quando a marcação pedida está identificada, ela define se a batida será de entrada ou de saída. Confira a hora e o tipo no espelho do colaborador.” `app/chamados/services/materializacao.py:547–563,749–765` `app/chamados/services/validacao.py:905–915`
-
-## 4. RED proposto
-
-| Caso | Resultado esperado e um mutante |
-|---|---|
-| Hora | Uma ocorrência na pergunta pendente do colaborador e na validação correspondente do admin. **Mutante:** formatador sempre devolve vazio. `app/templates/chamados/partials/_card_atendimento.html:117` `app/templates/chamados/partials/_pergunta_card.html:54` `app/templates/chamados/partials/modal_fio.html:285` `app/api/views.py:2556` |
-| Escolha | Uma pergunta de escolha fica sem aviso, mesmo com “horário” no enunciado. **Mutante:** decide pelo texto do enunciado. `app/chamados/catalogo/perguntas.py:82–85` |
-| Batida falsa | A conferência de identidade de uma batida existente fica sem aviso de plantio. **Mutante:** estende o aviso a toda pergunta sobre uma batida existente. A equivalência entre “batida falsa” e algum motivo específico em produção está [nao verificado]. `app/chamados/catalogo/perguntas.py:112–115` `app/chamados/models.py:2957–2962` |
-| Já respondida | Some da apresentação preventiva do colaborador. Com hora declarada, aparece ao admin enquanto a validação estiver disponível; após a validação, fica fora. **Mutante:** acrescenta a frase a toda saída de `_item`, inclusive ao histórico. `app/chamados/services/pergunta_no_app.py:106–117` `app/api/views.py:2523–2536` `app/chamados/services/fio.py:380–383` |
-| Conversa | Uma conversa com `tipo_resposta='hora'` fica sem aviso. **Mutante:** remove a condição de `conversa`. `app/chamados/models.py:3331–3338` `app/chamados/tests/test_e1_v15f.py:70` |
-| Texto escapado | Enunciado com `<b>&</b>` aparece como texto no HTML, com o aviso legível; no JSON, o valor decodificado continua sendo texto. **Mutante:** marca o enunciado composto como HTML seguro. `app/templates/chamados/partials/_pergunta_card.html:33` `app/templates/chamados/partials/modal_fio.html:163` `app/api/views.py:1138,2512` |
-
-## 5. Padrão e arquivos em comum
-
-**Single Source of Truth / fonte única.** A apresentação lê formato, estado e hora declarada das fontes já usadas. A frase tem uma origem, como o texto de validação compartilhado pelos cartões. L-001 e L-002 regem a origem e os leitores; L-007 rege a escrita do estado; L-130 define resposta vigente. `app/docs/GLOSSARIO.md:11` `app/docs/LEIS.md:59–60,65,153` `app/templates/chamados/partials/_pergunta_card.html:90–98`
-
-| Obra | Interseção com o diff proposto |
-|---|---|
-| O143 | Nenhuma com os quatro arquivos indicados. `app/escala/services/previsto_cego.py:114` `app/escala/management/commands/lavrar_previsto_cego.py:23` `app/escala/services/cadastro_realidade.py:703` `app/chamados/services/fabrica_da_celula.py:354` `app/docs/BACKLOG.md:1592` |
-| PAR-PELO-TURNO | Nenhuma nos pontos documentados para o núcleo e as fatias de TXT, grade/ata/espelho e retrato. Interseção com o diff em andamento [nao verificado]. `app/docs/BACKLOG.md:2160,3323–3325` |
-| LOST-UPDATE-AUSENCIA | Nenhuma no serviço de ausência apontado pela fila. `app/docs/BACKLOG.md:2665` `app/ponto/services/ausencia.py:614,1743` |
-| DP-LOTE-SEM-TRAVA | A porta principal documentada fica em `ponto/views.py`. `app/api/views.py` é comum **ao achado de fila** sobre justificativa, em outro trecho. Inclusão desse trecho no diff da obra [nao verificado]. `app/docs/BACKLOG.md:2488,3318` `app/ponto/views.py:1938` `app/api/views.py:1950–1970` |
-| ESPURIA-TELA-RETRATADA-UM-JEITO | Nenhuma nas telas de calendário, espelho e PDF listadas. `app/docs/BACKLOG.md:2268` |
-| TROCA-DE-POSTO-SEM-VINCULO | Nenhuma. O aviso daquela obra está apontado para `vincular_posto`. `app/docs/BACKLOG.md:884` `app/colaboradores/views.py:329` |
-
-O anexo mais recente registra espera pela **SAÍDA NOTURNA** por `materializacao.py` em comum. O recorte de apresentação acima fica fora desse arquivo. A linha 807 da cópia ainda traz o registro anterior. `x3_backlog.md:1` `app/docs/BACKLOG.md:807,2602` `app/chamados/services/materializacao.py:696`
-
-## 6. Decisão da obra e perguntas de lei
-
-**Fechar sem código é a decisão que recomendo pelo recorte.** O HJ-092(A) já decidiu a precedência e destinou os **15 casos em que a grade estava certa** à lista do admin por colaborador e dia. Os **469** ficaram sem ação porque o recorte não permitiu dizer qual tipo estava certo. Entrega efetiva da lista, número de colaboradores distintos, inversões posteriores e dinheiro errado já exportado estão [nao verificado]. Pela L-099, o passivo de batida tem como saída a lista do admin. Pela ENTRADA-DE-OBRA, cabe registrar a saída simples e fechar. `app/docs/PROMPTS.md:2239` `app/docs/RELATO-ARQUIVO.md:46332` `app/docs/BACKLOG.md:806–807` `app/docs/LEIS.md:124` `CLAUDE.md:233–238`
-
-O texto preventivo escolhido no anexo explica a regra antes do envio. Ele apareceria tanto quando os tipos concordam quanto quando divergem e não diria que uma batida específica mudou. O dado sustenta a lista dos 15, mas o alcance de uma queixa de comunicação ainda ativa está [nao verificado]. Isso deixa o aviso geral sem benefício demonstrado no recorte e potencialmente repetitivo. `x1_entrada.md:5,7` `x3_backlog.md:1` `app/chamados/services/materializacao.py:603–611` `CLAUDE.md:175–180,233–238`
-
-**Perguntas de lei a subir: nenhuma neste escopo.** HJ-092(A) responde qual tipo prevalece, L-099 responde o destino do passivo e o anexo escolhe a pergunta de hora como lugar do texto. HJ-092(A) trata do plantio e, por isso, não decide aviso de inversão posterior. A ocorrência dessas inversões no recorte e sua inclusão na queixa estão [nao verificado]. Pela regra de parada, uma lacuna factual desse tipo não sobe como pergunta de lei. `app/docs/PROMPTS.md:2239` `app/docs/LEIS.md:124` `x1_entrada.md:3,7` `app/ponto/services/flip_batida.py:64–103` `CLAUDE.md:199–203`
-
-A leitura foi feita na cópia fornecida. A confirmação independente do hash Git está [nao verificado].
-
-## 13/12 18:40 · sessao c4b6041ec227 · RC1-1-AUSENCIA-SEM-COMPROVANTE · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar a suíte e o RED-CERTO com banco, depois passar ao opus | onde: app/ponto/services/ausencia.py:475
-
-- **D1.** O campo agora diz “Sem comprovante, o pedido do colaborador é recebido e fica aguardando o documento.” A `0080` existente usa a mesma frase, e o teste confere os dois literais. `app/ponto/models.py:588` · `app/ponto/migrations/0080_alter_tipoausencia_exige_documento.py:16` · `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:70`
-- **D2.** O teste usa datas fixas e relê os lançamentos feitos por `criar_ausencia`. O pedido do colaborador entra em `aguardando_documento` e passa a `aguardando_decisao` após o anexo. Os dois lançamentos administrativos sem anexo nascem `aprovada`. O tipo que exige comprovante recebe prazo de 30/06/2026, e o tipo sem exigência recebe `None`. A condição que impede prazo nulo no primeiro caso é `if _precisa_prazo`, calculada pelo tipo e pela presença de anexo. O status explícito é aplicado separadamente. `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:27` · `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:55` · `app/ponto/services/ausencia.py:475` · `app/ponto/services/ausencia.py:486` · `app/ponto/services/ausencia.py:942`
-- **D3.** O diff contém só os três arquivos do brief. Em produção, as duas alterações se limitam aos literais de `help_text`. `git diff --check` passou. `app/ponto/models.py:588` · `app/ponto/migrations/0080_alter_tipoausencia_exige_documento.py:16` · `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:21`
-
-**RED.** A candidata passou no ensaio em memória com persistência, precedência e efeitos externos simulados. O teste c2 sobre a base c1 falhou na comparação do `help_text` do modelo por faltar “do colaborador”. Cada patch abaixo passou isoladamente em `git apply --check` sobre a candidata e produziu a falha indicada no mesmo ensaio. `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:37` · `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:74`
-
-**Dúvidas e pendências.** A suíte Django, o RED com persistência real, o SQL efetivo da `0080` e o estado em produção seguem [nao verificado]. [nao verificado]
-
-### Mutantes independentes para `git apply` na raiz
-
-**M1 — Modelo volta à frase c1.** Falha na comparação do `help_text`. `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:71`
-
-```diff
-diff --git a/app/ponto/models.py b/app/ponto/models.py
---- a/app/ponto/models.py
-+++ b/app/ponto/models.py
-@@ -587,3 +587,3 @@
-     exige_documento = models.BooleanField(default=False,
--        help_text='Sem comprovante, o pedido do colaborador é recebido e fica aguardando o documento.')
-+        help_text='Sem comprovante, o pedido é recebido e fica aguardando o documento.')
-     bloqueia_ponto = models.BooleanField(default=False,
-```
-
-**M2 — Migration volta à frase c1.** Falha na comparação do `help_text` da `0080`. `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:74`
-
-```diff
-diff --git a/app/ponto/migrations/0080_alter_tipoausencia_exige_documento.py b/app/ponto/migrations/0080_alter_tipoausencia_exige_documento.py
---- a/app/ponto/migrations/0080_alter_tipoausencia_exige_documento.py
-+++ b/app/ponto/migrations/0080_alter_tipoausencia_exige_documento.py
-@@ -15,3 +15,3 @@
-                 default=False,
--                help_text='Sem comprovante, o pedido do colaborador é recebido e fica aguardando o documento.',
-+                help_text='Sem comprovante, o pedido é recebido e fica aguardando o documento.',
-             ),
-```
-
-**M3 — Restaura a recusa do pedido sem comprovante.** Falha com `Documento obrigatorio`. `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:37`
-
-```diff
-diff --git a/app/ponto/services/ausencia.py b/app/ponto/services/ausencia.py
---- a/app/ponto/services/ausencia.py
-+++ b/app/ponto/services/ausencia.py
-@@ -475,2 +475,4 @@
-     _st_inicial, _precisa_prazo = estado_inicial(tipo, bool(documento))
-+    if _precisa_prazo and not status:
-+        raise AusenciaInvalida('Documento obrigatorio')
-     _prazo_doc = None
-```
-
-**M4 — Retira o prazo do pedido do colaborador.** A asserção recebe `None` em vez de 30/06/2026. `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:41`
-
-```diff
-diff --git a/app/ponto/services/ausencia.py b/app/ponto/services/ausencia.py
---- a/app/ponto/services/ausencia.py
-+++ b/app/ponto/services/ausencia.py
-@@ -476,3 +476,3 @@
-     _prazo_doc = None
--    if _precisa_prazo:
-+    if _precisa_prazo and status:
-         import datetime as _dt_a4
-```
-
-**M5 — Suprime a transição após o anexo.** O estado permanece `aguardando_documento`. `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:49`
-
-```diff
-diff --git a/app/ponto/services/ausencia.py b/app/ponto/services/ausencia.py
---- a/app/ponto/services/ausencia.py
-+++ b/app/ponto/services/ausencia.py
-@@ -1033,3 +1033,3 @@
-             antes={'documento': _nome_antes}, depois={'documento': getattr(ausencia.documento, 'name', None)})
--    if ausencia.status == 'aguardando_documento':
-+    if False:
-         mudar_estado(ausencia, 'aguardando_decisao', por=por,
-```
-
-**M6 — Ignora a aprovação explícita.** Os dois lançamentos administrativos falham na asserção de `aprovada`. `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:66`
-
-```diff
-diff --git a/app/ponto/services/ausencia.py b/app/ponto/services/ausencia.py
---- a/app/ponto/services/ausencia.py
-+++ b/app/ponto/services/ausencia.py
-@@ -485,3 +485,3 @@
-         data_fim=data_fim, minutos=minutos, hora_extra_100=hora_extra_100,
--        descricao=descricao, status=(status or _st_inicial),
-+        descricao=descricao, status=_st_inicial,
-         prazo_documento=_prazo_doc, registrado_por=registrado_por,
-```
-
-**M7 — Retira o prazo da aprovação para tipo que exige comprovante.** A asserção recebe `None` em vez de 30/06/2026. `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:67`
-
-```diff
-diff --git a/app/ponto/services/ausencia.py b/app/ponto/services/ausencia.py
---- a/app/ponto/services/ausencia.py
-+++ b/app/ponto/services/ausencia.py
-@@ -476,3 +476,3 @@
-     _prazo_doc = None
--    if _precisa_prazo:
-+    if _precisa_prazo and status != 'aprovada':
-         import datetime as _dt_a4
-```
-
-**M8 — Atribui prazo à aprovação para tipo sem exigência.** A asserção recebe 30/06/2026 em vez de `None`. `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:67`
-
-```diff
-diff --git a/app/ponto/services/ausencia.py b/app/ponto/services/ausencia.py
---- a/app/ponto/services/ausencia.py
-+++ b/app/ponto/services/ausencia.py
-@@ -476,3 +476,3 @@
-     _prazo_doc = None
--    if _precisa_prazo:
-+    if _precisa_prazo or status == 'aprovada':
-         import datetime as _dt_a4
-```
-
-_3121 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3124 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
