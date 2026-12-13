@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 06:24** · publicado em **13/12/2026 06:27** (UTC-3)
+> Ultima resposta processada: **13/12/2026 06:32** · publicado em **13/12/2026 06:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 06:32 · sessao 6d67684a5224 · SMOKE-PRAZO-CURTO-DEMAIS · verificador · origem=Code
+
+RESUMO: bloqueia 1 | proximo: testar a saída do contexto com entrada inválida e saldo controlado abaixo de 60 ms | onde: app/core/tests/test_smoke_feriado_chromium_encerramento.py:150
+
+## BLOQUEIO
+
+- **A cobertura funcional abaixo de 60 ms ainda ficou mais estreita que na main.** O teste antigo de entrada inválida, quando chegava ao alarme com saldo positivo, entregava no máximo 60 ms. Um defeito que elevasse apenas saldos em `(0, 60 ms]` para 500 ms estouraria o teto antigo de 350 ms. Na cópia, esse defeito deixa intactos os 62,5 ms do teste novo e o saldo da entrada inválida quando a partida é rápida, pois agora ela tem prazo de 1 s. O mutante fornecido, que também atinge 62,5 ms, morreu como esperado. O contraexemplo mais estreito é por leitura, com execução [nao verificado]. O selo continua exigindo a fórmula exata e acusaria uma alteração direta nela. `x_diff.txt:34` `app/core/tests/smoke_processo.py:54` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:150` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:164` `x_entrega.md:41` `app/core/tests/test_selo_smoke_processo.py:840`
+
+## Vermelho da suíte [nao verificado]
+
+O traceback prova que os 30 ms venceram enquanto o chamador esperava `construcao.pronta`. O caminho normal publica esse evento ao entrar no contexto do `Popen`, antes da leitura que injeta a pane. A falha observada ocorreu nessa espera. Quanto do atraso veio do `Popen` ou do escalonamento da thread fica [nao verificado]. O recibo dos 20.075 testes identifica `fa7b42c0`, e a certificação integral do hash solicitado fica [nao verificado]. `x_vermelho.txt:13` `x_vermelho.txt:21` `x_vermelho.txt:32` `app/core/tests/smoke_processo.py:27` `app/core/tests/smoke_processo.py:48` `app/core/tests/smoke_processo.py:52` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:68`
+
+## Testes e mutantes [nao verificado]
+
+| Teste | Cobertura conferida | [nao verificado]
+|---|---|
+| Falha ao calcular o saldo | Continua exigindo a mesma instância da exceção, recolhimento com `SIGKILL` e retorno antes do sono natural. O recorte mostra os dois vermelhos. O laudo atribui A ao código `0` em vez de `-9`, e B à troca da instância. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:68` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:76` `x_recorte.txt:5` `x_recorte.txt:8` `x_laudo_c1.md:15` |
+| Falha no `Timer.start` | Continua exigindo recolhimento com `SIGKILL` e a mesma exceção. Segundo o laudo, A bate primeiro no teto de 1 s após esperar 3,168 s, e B falha na identidade da exceção. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:136` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:145` `x_recorte.txt:7` `x_recorte.txt:10` `x_laudo_c1.md:16` |
+| Entrada inválida | Continua exigindo `AssertionError` de prazo com `UnicodeEncodeError` no contexto. Por leitura, cancelar o alarme antes de sair do `with` também continua dando vermelho, pois o sono natural de 2,5 s ultrapassa o teto de 2 s. A execução desse mutante fica [nao verificado]. A perda na faixa curta está no bloqueio acima. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:150` `app/core/tests/smoke_feriado_chromium_mutantes.py:428` |
+| Alarme com saldo positivo curto | Lê `alarme.interval` no mesmo objeto que entrega ao `Timer.start` real. Também exige prazo com `Stdout:` na mensagem, recolhimento real com `SIGKILL` e retorno em menos de 2 s. Os dois mutantes da c2 falham na igualdade do saldo, com `[0.5]` e `[5]` contra `[0.0625]`. O recorte lista três falhas adicionais para o prazo inteiro, cujas asserções exatas ficam [nao verificado]. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:166` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:184` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:191` `x_entrega.md:39` `x_entrega.md:49` `x_recorte.txt:11` |
+
+As leituras do relógio são **1)** `0` no marco inicial, **2)** `0` antes de subir a thread, deixando 5 s para esperar a publicação, **3)** `4,9375` depois do `Popen`, entregando `0,0625` ao alarme, e **4)** `4,9375` reservado ao epílogo. Quando o callback dispara, ele marca `expirou` e o `or` pula a quarta leitura. Se o callback faltar e o filho sair naturalmente, a quarta leitura ainda fica abaixo de 5 s e o epílogo deixa de produzir a exceção exigida. Isso fecha o contraexemplo específico da c1 com o piso de 500 ms até 100 ms. `app/core/tests/smoke_processo.py:20` `app/core/tests/smoke_processo.py:27` `app/core/tests/smoke_processo.py:40` `app/core/tests/smoke_processo.py:54` `app/core/tests/smoke_processo.py:68` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:181` `x_laudo_c1.md:9`
+
+## Quem lê `smoke_processo`
+
+Contei **36 módulos de teste com chamada direta** na cópia, sendo 26 em `core`, 3 em `chamados`, 2 em `escala`, 4 em `pautas` e 1 em `ponto`. O selo lê o fonte e o executor de mutantes inspeciona e troca funções em memória. Pelo diff fornecido, a mudança de cobertura concentrada no módulo de encerramento é o ganho da prova direta do intervalo real e a perda descrita no bloqueio. Os demais chamadores e o selo estão fora do diff. O executor inclui o teste novo quando carrega a classe inteira. A comparação independente dos hashes fica [nao verificado]. `app/core/tests/test_smoke_chromium.py:115` `app/chamados/tests/test_smoke_clique_regularizacao_criar.py:71` `app/escala/tests/test_smoke_clique_wizard_preview.py:98` `app/pautas/tests/test_smoke_clique_pauta_lida.py:128` `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:97` `app/core/tests/test_selo_smoke_processo.py:1679` `app/core/tests/smoke_feriado_chromium_mutantes.py:385` `app/core/tests/smoke_feriado_chromium_mutantes.py:898` `x_diff.txt:1`
+
+## FILA
+
+- **Partida abaixo de 200 ms.** Nenhum teste do arquivo exige isso para passar. Os dois casos de 80 ms forçam o vencimento durante a construção e dão janelas separadas de 250 ms a 1 s para observar o trabalho. No CDP, o teto de 1 s para a saída começa no evento `fim`. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:41` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:83` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:97` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:414`
+- **Máquina cheia.** Os tetos reais de 1 s e 2 s podem dar vermelho com o helper correto. No caso novo, uma partida de 2,1 s ainda cabe na espera de 5 s, mas já estoura a asserção de duração. Escalonamento do alarme e recolhimento também entram na medida, e `Future.result()` espera sem teto próprio. O anexo registra passagem com 150 ms injetados. Sob carga, fica [nao verificado]. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:78` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:145` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:161` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:193` `app/core/tests/smoke_processo.py:31` `x_entrega.md:20`
+- **Falso verde herdado.** O teste `test_prazo_vencido_independe_do_callback` aceita o prefixo da mensagem de timeout da construção. Se a publicação atrasar mais de 1 s, ele pode passar sem chegar ao epílogo que pretende verificar. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:100` `app/core/tests/smoke_processo.py:29` `app/core/tests/smoke_processo.py:68`
 
 ## 13/12 06:24 · sessao 7ec6a6545f2f · AVISO-ABONO-EM-DIA-TRABALHADO · leitura · origem=Code
 
@@ -548,14 +581,4 @@ Se a reposição ficar, o segundo achado fecha com **2 linhas no laço**, reapro
 
 **O pareado fornecido, sozinho, não cumpre o PRONTO do aval.** Ele registra main `rc=1` no `mktemp` e candidata `rc=0`, com os dois REDs de ausência e o de sobrescrita. A ligação desse vermelho com o censo do log de base mais novo, o registro dos itens (1) e (2) junto ao aval anterior, o censo e a primeira fatia no RELATO e a conferência do `PROXIMO` vigente ficam [nao verificado]. Para usar a exceção num pouso com selo vermelho, o aval exige a mesma saída na main, log de base gravado e diff sem tocar arquivo que o selo lê ou testa. `x_provas.txt:2–22` · `x_aval_0010.txt:1` · `app/docs/PROMPTS.md:3613` · `app/docs/BACKLOG.md:1191`
 
-## 13/12 05:31 · sessao 60db566b22a3 · O308 · construtor · origem=Code
-
-**O308 c2 · bloqueia 1.** Entreguei as quatro correções da tela: as setas preservam o par gravado, a troca de ciclo para 5x2 repõe a data de hoje, e fase indeterminada ou âncora vazia seguem a sugestão. [View](/home/ronald/wt-codex-o308-052224/app/colaboradores/views_fase.py:50) · [Parcial](/home/ronald/wt-codex-o308-052224/app/templates/colaboradores/partials/_fase_12x36.html:11)
-
-**D5 ficou pendente.** A view retorna antes do executor em `no_op`. Chamado diretamente, o executor chega a `save()` e, em modo `aceite`, pode criar um chamado. Pela condição do brief, preservei a porta. O teste abaixo do piso registra o `no_op` esperado, e o mutante do piso fica pendente com essa correção. [View](/home/ronald/wt-codex-o308-052224/app/colaboradores/views.py:442) · [Executor](/home/ronald/wt-codex-o308-052224/app/colaboradores/services/vinculo.py:285) · [Aceite](/home/ronald/wt-codex-o308-052224/app/colaboradores/services/vinculo.py:384) · [Teste](/home/ronald/wt-codex-o308-052224/app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:189) [nao verificado]
-
-`git apply --check` aceitou os seis mutantes. Eles fazem as setas voltarem a enviar a âncora derivada, retiram a escrita de hoje na saída do ciclo, permitem preservar com `None` ou âncora vazia e retiram, separadamente, as comparações de fase e de tipo. [Relatório e mutantes](/home/ronald/wt-codex-o308-052224/app/r.md:29)
-
-A suíte Django, os REDs da suíte e a navegação HTMX no navegador seguem **[nao verificado]**. [Verificação local](/home/ronald/wt-codex-o308-052224/app/r.md:39) [nao verificado]
-
-_2824 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2825 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
