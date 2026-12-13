@@ -4144,6 +4144,8 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 08:39 PUXADA LOST-UPDATE-AUSENCIA -> vaga 2
 - 08:40 colhido SELOS-LENTOS medida_o7/r.rc (08:37 rc=0): os 4 selos abaixo de 300 s, em serie na jaula: vagas 227 s, B3 247 s, censo 158 s, censo parte 2 156 s; todos rc 0 (logs/SELOS-LENTOS/medida_o7/medida.tsv).
 - 08:40 DESPACHO SELOS-LENTOS: verif_o7 -> Codex verificador
+- 08:50 COMBOIO DE INSTRUMENTOS remontado sobre a main ffbefbfed em /home/ronald/wt-comboio-instr-084520, cabeca 23d6c5caf: l1, l2, l3, EMENDA-V3, LIMPEZA-1, LIMPEZA-2, l4c, l5c, l7f, l10b, l8d, l6g e SELOS-LENTOS o7. 12 fatias com diff igual ao da origem; a l10b teve conflito em test_rc_sem_colher_trava_vencida.sh, resolvido com a copia de modulos da l4c e a mensagem da l10b (selo rc=0 na jaula). Cadeia em logs/SELOS-DE-HOST-VERMELHOS-NO-MAIN/comboio2/cadeia.txt
+- 08:50 BATERIA DE HOST unica do comboio no ar desde 08:49 (138 selos): logs/SELOS-DE-HOST-VERMELHOS-NO-MAIN/host_c2. test_rm_com_guarda saiu rc=1 na previa; tambem vermelho na bateria host_p1, comparar a saida com a main antes do pouso
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
