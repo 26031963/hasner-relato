@@ -1,7 +1,7 @@
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:25 (rotulo DECISOES corrigido)
 
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:23 (formato do censo corrigido)
-AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
 
 PAREI: ! INTERVALO-ABAIXO-DO-MINIMO-1112-0912 | espera Ronald: libera B3 para a arvore 664fb4d542c287ebee0280f93197322b464e576e, APROVADA pelo opus final NOVO (08:52, 0 bloqueio, logs/INTERVALO-ABAIXO-DO-MINIMO-1112-0912/final/laudo_comboio7.md) e com a suite inteira verde (Ran 20090 OK, certifica_rc=0); pousam em sequencia calendario, smoke e intervalo. A arvore afa0fbbf0 ficou velha com os pousos das 08:20
 
@@ -4169,6 +4169,8 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 09:24 colhido SAIDA-NOTURNA-NO-DIA-CERTO verif_c51/r.rc (09:07 rc=0): bloqueia 2, procedentes, arquivo diferente da c50
 - 09:24 colhido O308 verif_c5/r.rc (09:08 rc=0): bloqueia 1 (frase), era 6; procedente
 - 09:24 colhido O308 construtor_c6/r.rc (09:21 rc=0): commit dfd165241, recorte no ar
+- 09:29 superado INTERVALO-ABAIXO-DO-MINIMO-1112-0912 confere_1312_0925/r.rc (09:27 rc=0): o aval V2 das 09:30 substitui; os 2 bloqueios do roteiro de pouso foram corrigidos
+- 09:29 DESPACHO INTERVALO-ABAIXO-DO-MINIMO-1112-0912: confere_1312_0930 -> Codex verificador (aval LIBERA-B3-INTERVALO-V2-1312-0930, linha DESENHO literal)
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
