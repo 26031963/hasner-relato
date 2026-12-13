@@ -3689,6 +3689,10 @@ DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script
 - 20:47 colhido DIA-DA-BATIDA-JUIZ-UNICO inteira_a32/r.rc (20:44 rc=0): verde sobre a arvore da PAR; remonta sobre a main.
 - 21:00 colhido EV-NA-BRECHA-1611 entrada_c1/r.rc (20:59 rc=0): ENTRADA-DE-OBRA nao abre obra autonoma. Destinos: soma x desenho -> MOTOR-LE-O-TURNO; placar R1, R32 e R63-64 -> APOSENTA-ORACULO-1112-1645; R51 e R74 -> O73; pilula E4 fechada na O74, sobra aviso no wizard. Alcance na frota ainda nao medido.
 - 22:13 DESPACHO SELOS-LENTOS: construcao dos 3 selos -> opus (copia wt-opus-selos-lentos-220503).
+- 23:50 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 recorte_c40/r.rc (23:44 rc=01): 177 testes verdes, 22 de 23 mutantes mortos; o M33 nao deu veredito por patch quebrado (corrigido para a c41).
+- 23:50 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 construtor_c41/r.rc (23:44 rc=0): c41 acb4cade4, as duas correcoes do laco (HPD de 24 h confere a duracao; duracao em texto passa pelo piso). No ar: recorte_c41 e verif_c41.
+- 23:50 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c41/r.rc (23:45 rc=0): c41 2170a8c27, a foto da reabertura guarda o instante que so a trilha tem. No ar: recorte_c41 e depois verif_c41.
+- 23:50 DESPACHO TIPOESCALA-SEM-TRILHA: quem grava trilha e entrada de obra -> Codex leitura (logs/TIPOESCALA-SEM-TRILHA/entrada).
 - 23:47 PUXADA PAR-PELO-TURNO -> construtor_he_c15 (vaga Codex). DESPACHO PAR-PELO-TURNO: D1 ponta de 0 min, D2 ponta do turno aberto, D3 orfaos -> Codex construtor.
 - 23:47 colhido PAR-PELO-TURNO lei_c14_dia/r.rc (23:42 rc=0): achado. 167 dias com ponta de 0 min (a guarda testa antes de arredondar, motor:1696); cura na c15.
 - DECIDIDO PELA LEI L-097 (todo minuto fora do marco vira pendencia): o corte medido em trecho ja fechado de turno aberto tambem vira ponta, como na main (col1060 125, col1047 119, col1001 171) | contestavel.
