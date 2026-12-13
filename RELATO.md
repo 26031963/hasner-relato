@@ -1,3 +1,4 @@
+PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por CODEX-WS-ILEGIVEIS-1312-1610 (16:10, opcao A): PAREI: ! LIMPEZA-3-DISCO-1212-1318 | espera Ronald: corrijo um numero meu. Eu disse que os 89 processos ilegiveis eram de root; nem todos sao. Medido 15:59: 51 de root, 25 de outros servicos (provado que nao entram na pasta) e 7 do proprio usuario ronald, que sao conexoes SSH abertas e o ajudante de login. O aval CODEX-WS-ROOT-1312-1600 so cobre os de root. A (recomendo): vale tambem para esses de login do ronald, contados a parte na trilha; libera ate 8,43 GiB, com o mesmo risco da opcao B, agora em processo de login. B: nao vale; a limpeza nova nao libera nada, porque o ajudante de login esta sempre vivo. Nada foi apagado. A fila segue
 RESPONDIDA por clear_auto (15:50): PAREI: ! CLEAR | espera Ronald
 AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
@@ -5078,6 +5079,16 @@ DESPACHO LIMPEZA-1-1212-0850: lei_bateria -> Codex leitura
 - 16:06 ACORDA-NA-PORTA-USO: na juncao, test_acorda e test_colher_rc ficaram vermelhos, e os dois passam na main limpa. DECISAO TECNICA (PARADA 5): o lanca.sh da cadeia e um comando literal, e so a ACORDA escreve o r.rc; os selos da porta se ajustam a isso. DESPACHO ACORDA-NA-PORTA-USO: volta j2 -> opus (rito antigo da petrea), copia wt-opus-acorda-na-porta-uso-161500.
 - 16:10 DESPACHO LIMPEZA-3-DISCO-1212-1318: conferencia do aval CODEX-WS-ILEGIVEIS-1312-1610 (substitui o CODEX-WS-ROOT) -> Codex verificador | bin/retencao_disco.py e selo novo -> Codex construtor, so com a conferencia verde. Nada apagado
 - 16:10 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_m2/r.rc (16:06 rc=0): 24 nascentes trocadas; test_leis_indice e test_inventario_gerador verdes; 4 mutantes vermelhos; commit a5194beab, merge montado sobre bb45bd176
+- 16:11 colhido PAR-PELO-TURNO escreve_v5_2/r.rc (16:10 rc=0): contrato v5.2 em logs/PAR-PELO-TURNO/contrato_v5_2.md, conferido por diff contra o v5.1; mudam so os quatro pontos do aval. Faltam a he_c32 medida e a triagem por causa
+- 16:11 colhido PUBLICADOR-NUMA-PASSADA inteira_p1/r.rc (16:08 rc=0): Ran 20101, sem vermelho; opus final no ar
+- 16:11 colhido ACORDA-NA-PORTA-USO base_j1/r.rc (16:10 rc=0): a main passa nos tres selos; os vermelhos da juncao sao nossos e estao com o opus j2
+- 16:12 colhido ESPURIA-TELA-RETRATADA-UM-JEITO construtor_c1/r.rc (16:11 rc=0): 3 testes antigos ainda cobravam a palavra ou o duble de antes; trocados por ordem do brief (D6). Commit f6bcfd98d; recorte e verificador no ar
+- 16:14 colhido LIMPEZA-3-DISCO-1212-1318 conferencia do CODEX-WS-ILEGIVEIS-1312-1610 (16:12 rc=0): bloqueia 1, a prova de quem e login e de quem nao entra na pasta. Medido sem privilegio: 18 postgres sem montagem que alcance a pasta, 6 servicos sem credencial, 8 de login. Texto refeito; 2a conferencia -> Codex verificador. Nada apagado
+- 16:16 opus final PUBLICADOR-NUMA-PASSADA APROVADO (final/laudo_p1.md), fila 4. Correcao: a inteira_p1 rodou o app da main, sem o commit da obra (que so muda bin/); merge commitado na copia 932dcd792 e inteira de pouso no ar sobre ele; verde = pouso sozinho
+- 16:17 colhido ORIGEM-DISPUTA-S84-RETRO inteira_k1/r.rc (16:16 rc=0): Ran 20104, sem vermelho, arvore 99f39d837; opus final no ar
+- 16:17 colhido CODEX-WS-ILEGIVEIS-1312-1610 r.rc (16:16 rc=0), 2a conferencia da LIMPEZA-3-DISCO-1212-1318: bloqueia 1, mesmo arquivo e mesma contagem da 1a = LACO: Codex leitura decide entre continuar, reduzir e redesenhar. Nada apagado
+- 16:17 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_m2/r.rc (16:16 rc=0): bloqueia 6; o m1a bloqueou 5 no mesmo arquivo = LACO: Codex leitura decide (laco_m2); sem construtor novo ate la
+- 16:18 DESPACHO LIMPEZA-3-DISCO-1212-1318 e SELOS-DE-HOST-VERMELHOS-NO-MAIN: decisao do LACO das duas -> Codex leitura (laco_6, laco_m2)
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
 |---|---|---|
