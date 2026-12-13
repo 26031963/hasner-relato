@@ -1,3 +1,7 @@
+PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:25 (rotulo DECISOES corrigido)
+
+PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:23 (formato do censo corrigido)
+
 RESPONDIDA por retomada pos-clear (17:54): PAREI: ! CLEAR | espera Ronald
 DESENHO CRON-NAO-CABE-SOMBRA-87-MIN: lei=juiz unico pergunta=a grade da c26, com a duracao medida como fonte unica de horario e prazo (corte B6, app/config/crons.py:115), solta o merge? sim, so a arvore 1419be8df4fb0533b04d05e4412dab62cb624b15 -- aval CRON-LIBERA-B3-1212-1720
 RESPONDIDA por CRON-LIBERA-B3-1212-1720 (17:17): PAREI: ! CRON-NAO-CABE-SOMBRA-87-MIN: a conferencia do CRON-LIBERA-B3-1212-1650 divergiu em 1 (a lei "corrente por arquivo" nao esta entre as quatro que o B3 aceita; a linha seria recusada). Nada executado. Texto corrigido, com a linha ja testada no leitor, em logs/avais/CRON-LIBERA-B3-1212-1650/texto_proposto.txt; prazo da marca dos selos 14/12 23:59 | espera Ronald
@@ -3684,6 +3688,14 @@ DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script
 - 20:27 colhido CADEIA-DO-CONTRATO-20 mede_c7/r.rc (20:25 rc=0): medida completa em prod, so leitura. A (ata de sobras): 09 e 10 diferem so no diagnostico (154 e 138 colabs na empresa 2), 11 = 0, 12 = 2 dias de 1 colab. B (tipo fora do mapa): 305 colabs dependem do codigo, o que nao prova resposta errada; Codex responde a ENTRADA-DE-OBRA em entrada_c7.
 - 20:47 colhido DIA-DA-BATIDA-JUIZ-UNICO inteira_a32/r.rc (20:44 rc=0): verde sobre a arvore da PAR; remonta sobre a main.
 - 21:00 colhido EV-NA-BRECHA-1611 entrada_c1/r.rc (20:59 rc=0): ENTRADA-DE-OBRA nao abre obra autonoma. Destinos: soma x desenho -> MOTOR-LE-O-TURNO; placar R1, R32 e R63-64 -> APOSENTA-ORACULO-1112-1645; R51 e R74 -> O73; pilula E4 fechada na O74, sobra aviso no wizard. Alcance na frota ainda nao medido.
+- 21:26 colhido HJ-091-FILA-2 entrada_c1/r.rc (21:26 rc=0): fechada sem obra; as 4 copias respondem 4 perguntas diferentes, conferido nos 4 sitios.
+- 21:26 DESPACHO CADEIA-DO-CONTRATO-20: conferir as 8 linhas abertas com entrega aparente no codigo, para baixa -> Codex leitura.
+- 21:25 colhido RC1-2-VENCENDO-EXCLUI-VENCIDO entrada_c1/r.rc (21:25 rc=0): 0 de 28 periodos vencidos na lista em prod hoje; pela ENTRADA-DE-OBRA nao vira obra, fica na fila com a cura descrita. So mede 12/12.
+- 21:23 DESPACHO PAR-PELO-TURNO, RC1-2-VENCENDO-EXCLUI-VENCIDO, HJ-091-FILA-2, AUSENCIA-EFEITO-POS-SALVAR-FILA: DIFF de frota do lado da obra (868053f13) na sombra, contra a medida da main das 21:06 -> script | sonda RC1-2, leitura de entrada HJ-091, teste de navegador AUSENCIA-EFEITO -> Codex.
+- 21:23 colhido CADEIA-DO-CONTRATO-20 o_que_abre_c1/r.rc (21:20 rc=0): 5 candidatas que abrem agora; 3 despachadas. ACORDA-FATIA2 e JANELA-VIRA-SMOKE sao instrumento e ficam atras do produto. Linhas abertas com entrega ja no codigo listadas em candidatas_1212.md, para baixa conferida.
+- 21:22 colhido PAR-PELO-TURNO construtor_he_c10b/r.rc (21:20 rc=0): a conta de intervalo voltou a ser a da main nas duas flags, sobre os pares e o dia do turno. Commit 868053f13; volta intermediaria, RED, 10 mutantes e verificador Codex em curso (recorte_he_c10, verif_he_c10). Testes que eram da intervalo pre-assinalado guardados na obra dela.
+- 21:20 EMENDA-V3-1212-2015 opus final e2 APROVADO, 0 bloqueio (final/laudo_e2.md). Pousa depois da HOOK e da DIA e com os 20 selos de vizinhos_e2 verdes (handoff_sessao ja era vermelho na base). Redacao que a conferencia trouxe alem do aval: o item 8 (dinheiro) do verificador.md pede o hash so onde ha apply ou exportada; DINHEIRO 1 intacto.
+- 21:20 DIA-DA-BATIDA-JUIZ-UNICO opus final a32 APROVADO, 0 bloqueio (final/laudo_a32.md); pousa logo depois da HOOK. Fila de 3 itens no PROXIMO: o recorte da carga em par depois da meia-noite, com incidencia em prod ainda nao medida.
 - 21:18 HOOK-STOP-9G-1012-1335 opus final v15 APROVADO, 0 bloqueio (final/laudo_v15.md). As 8 linhas da fila ficam na fila e entram mais 4 (fila_para_o_opus.md); a 12 vai a SELOS-LENTOS. Falta para pousar: rc 0 do test_censo_antes_da_vaga. Depois do pouso, Stop real abaixo de 100 MB.
 - 21:18 colhido EMENDA-V3-1212-2015 inteira_e2/r.rc (21:18 rc=0): suite inteira verde sobre HOOK + DIA + EMENDA (b6f833100). Opus finais da EMENDA e da DIA abertos; vizinhos_e2 segue rodando.
 - 21:16 colhido HOOK-STOP-9G-1012-1335 inteira_main_dia/r.rc (21:15 rc=0): suite inteira verde na pista3 sobre HOOK + DIA (becf4721f), 19963 testes, certificada. Opus final novo da HOOK aberto com a fila anexa; integral_v15 segue rodando.
@@ -8729,6 +8741,14 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 21:24:40 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:91c064a415 (57 car., na trilha privada)
+
+**12/12 21:24:35 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2869a77ab8 (593 car., na trilha privada)
+
+**12/12 21:23:49 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:91c064a415 (57 car., na trilha privada)
+
+**12/12 21:23:31 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:91c064a415 (57 car., na trilha privada)
 
 **12/12 21:15:53 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0d8f7a9317 (452 car., na trilha privada)
 
