@@ -1,7 +1,83 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 20:08** · publicado em **13/12/2026 20:10** (UTC-3)
+> Ultima resposta processada: **13/12/2026 20:14** · publicado em **13/12/2026 20:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 20:14 · sessao f8319bf57fbc · ESPURIA-TELA-RETRATADA-UM-JEITO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar a suíte com banco e o mutante c3 | onde: app/ponto/tests/test_retratada_um_jeito.py:247
+
+- **E1.** A sondagem busca só a PK de uma retratada do colaborador, sem filtro de data. Sem retratada, devolve `{}` em uma consulta. Com retratada, `marcacoes_cruas_por_dia` decide o dia. Mantive `.first()` para preservar o contrato do dublê do calendário. `app/ponto/services/marcacao_exibida.py:10` `app/ponto/tests/test_retratada_um_jeito.py:181` `app/ponto/turnos.py:3126` `app/chamados/tests/e3_lu3_apoio.py:16`
+- **E2.** Em memória, com o juiz real e a carga ORM dublada, o plantão 24×48 com entrada às 23h30 de 08/09 reclamou a saída das 01h de 10/09 para 08/09. O teste com banco fecha o mensal em D e confere o dia e o rótulo no calendário, no espelho web e nos quatro PDFs. Também compara presença, minutos e totais com os valores anteriores à inclusão da retratada. A execução com banco e os renders ficam **[nao verificado]**. `app/ponto/turnos.py:3239` `app/ponto/tests/test_retratada_um_jeito.py:75` `app/ponto/tests/test_retratada_um_jeito.py:118` `app/ponto/tests/test_retratada_um_jeito.py:247`
+- **E3.** O teste cadastra uma única retratada em D−45 e exige que ela fique fora das seis saídas. Em memória, a cura devolveu `{}` após três leituras simuladas. A c3 também devolveu `{}`, encerrando na primeira leitura. O teste com banco exige as três consultas para provar que a decisão chegou ao juiz. `app/ponto/tests/test_retratada_um_jeito.py:287` `app/ponto/turnos.py:3131` `app/ponto/turnos.py:3201`
+
+**E4. Consultas adicionais sobre a c3**, por colaborador com apenas a retratada antiga, bem fora da janela. A conta vem dos caminhos de leitura. SQL real **[nao verificado]**.
+
+| Saída | Consultas a mais | Onde |
+|---|---:|---|
+| Calendário | +2 | `app/colaboradores/services/calendario.py:361` |
+| Espelho web | +2 | `app/ponto/services/espelho.py:182` |
+| PDF mensal | +2 | `app/relatorios/pdf_espelho.py:271` |
+| PDF avulso | +2 | `app/relatorios/views.py:1155` `app/relatorios/pdf_espelho.py:741` |
+| PDF lote | +2 por coleta. +4 se coletar no mensal e repetir no informacional | `app/relatorios/services.py:265` |
+| PDF e prévia de rescisão | +0. A coleta já passa o mapa cru | `app/relatorios/pdf_espelho.py:264` `app/folha/services/rescisao.py:104` |
+
+As duas consultas leem o histórico cru e o apurável. Se houver marca viva na vizinhança, o custo adicional passa a +6 a +8 por coleta nos leitores que passam pela sondagem, conforme a carga de vínculos. O teto do calendário segue em 55. A medição da rota com retratada antiga fica **[nao verificado]**. `app/ponto/turnos.py:3131` `app/ponto/turnos.py:3171` `app/ponto/turnos.py:3211` `app/escala/alimentacao.py:148` `app/core/tests/test_selo_performance.py:260`
+
+**RED-CERTO.** O mutante abaixo restaura a c3. Em memória, ele apagou a saída D+2 do mapa e reduziu de três para uma as leituras da antiga. Essas são as condições que derrubam a asserção de dia de E2 e a de consultas de E3. O patch passou no `git apply --check`. `app/ponto/services/marcacao_exibida.py:13` `app/ponto/tests/test_retratada_um_jeito.py:271` `app/ponto/tests/test_retratada_um_jeito.py:294`
+
+```diff
+--- a/app/ponto/services/marcacao_exibida.py
++++ b/app/ponto/services/marcacao_exibida.py
+@@ -1,18 +1,26 @@
++import datetime
++
++from django.utils import timezone
++
++
+ ROTULO_RETRATADA = 'Marcação retratada'
+ 
+ 
+ def retratadas_por_dia(colab, ini, fim, *, marcacoes_cruas=None):
+     """Retratadas por PK e pelo dia publicado pelo juiz da marcação. [nao verificado]
+ 
+-    Só o juiz recorta por dia: um turno pode incluir marcas fora da janela civil.
+     A rescisão já carrega a projeção crua para exibir também as marcas vivas.
+     """
+     if marcacoes_cruas is None:
+         from ponto.models import Batida
+ 
++        um_dia = datetime.timedelta(days=1)
++        inicio = timezone.make_aware(datetime.datetime.combine(ini - um_dia, datetime.time.min))
++        limite = timezone.make_aware(datetime.datetime.combine(fim + 2 * um_dia, datetime.time.min))
+         candidata = Batida.objects.filter(
+             colaborador_id=getattr(colab, 'pk', colab), retratada_em__isnull=False,
+-        ).only('pk').order_by('pk').first()
++            timestamp__gte=inicio, timestamp__lt=limite,
++        ).order_by('pk').first()
+         if candidata is None:
+             return {}
+         from ponto.turnos import marcacoes_cruas_por_dia
+```
+
+Passaram 16 testes selecionados de Resolver e três catracas estáticas, estas com `unittest.TestCase` no lugar de `SimpleTestCase`. A suíte nova parou no import de `django.contrib`. Os ensaios de template e C11 encontraram módulos Django ausentes. Certificação com banco **[nao verificado]**. `app/ponto/tests/test_resolver_f1a_grade.py:62` `app/ponto/tests/test_resolver_passa_na_frente.py:378` `app/core/tests/test_medida_turno_do_par.py:506` `app/ponto/tests/test_retratada_um_jeito.py:5` `app/ponto/tests/test_resolver_f1a_grade.py:23` `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:294`
+
+## 13/12 20:12 · sessao 8656b9a55220 · RC1-1-AUSENCIA-SEM-COMPROVANTE · verificador · origem=Code
+
+RESUMO: verde | fila 4 | proximo: rodar a suíte Django | onde: app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:26
+
+**BLOQUEIA — 0.** O bloqueio anterior fechou. O patch passou em `git apply --check` e recompôs exatamente os dois blobs de produção da c2 indicados no diff, com os testes da c3. O RED anexado rodou quatro testes e falhou apenas nas duas comparações esperadas, pela frase antiga no modelo e na migration. `x_red_c2_patch.txt:1` `x_diff_c3.txt:1` `x_red.txt:12` `x_red.txt:18` [nao verificado]
+
+Reli os dois diffs completos. Os três arquivos cumprem D1–D4. A mudança de produção se limita ao `help_text` do modelo e da `0080`. Os testes cobrem recebimento, anexo posterior, aprovação administrativa e férias avulsas com e sem anexo, exigindo `ferias_derivada` e ausência de gravação. `x_diff_obra.txt:1` `app/ponto/models.py:588` `app/ponto/migrations/0080_alter_tipoausencia_exige_documento.py:16` `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:37` `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:86`
+
+**FILA — 4 preexistentes**
+
+1. PWA mostra “obrigatório” e permite envio vazio. A ajuda generaliza a espera ao lançamento administrativo. `app/templates/ponto/submeter_ausencia.html:50` `app/templates/ponto/submeter_ausencia.html:83` `mensageria/nucleo/cards/procedimento_atestado_por_horas.md:23`
+2. Aprovação em lote atribui bloqueio por falta de documento a “anexo com tipo que desconta”. `app/ponto/services/ausencia.py:774` `app/ponto/views.py:2472`
+3. A frase antiga consta na `0051`, e a descrição do selo A4 ainda fala em recusa. `app/ponto/migrations/0051_tipoausencia.py:20` `app/ponto/tests/test_a4_estados_com_porta.py:26`
+4. PWA e API oferecem Férias, e a porta veta férias avulsas pela falta de origem. `app/ponto/views.py:2791` `app/api/views.py:1842` `app/ponto/services/ausencia.py:330`
+
+Hash do commit da cópia, execução da suíte Django, persistência real, SQL efetivo e produção [nao verificado]. [nao verificado]
 
 ## 13/12 20:08 · sessao 85490d7b3385 · LOST-UPDATE-AUSENCIA · verificador · origem=Code
 
@@ -1766,20 +1842,4 @@ Montar a grade a partir da **ata real**, usando um cenário de escala, batidas e
 
 [truncado em 20000 de 27770 caracteres]
 
-## 13/12 19:16 · sessao b27f690bd358 · - · - · origem=Ronald (tmux)
-
-**E1.** Agrupar pela chave inteira de `CHAVE_DA_FAMILIA['batida']`, carregando todos os membros antes do corte por competência. A condição do índice e o fecho do fato servem a classificações distintas. O fecho exclui a batida retratada. `admin_decidiu_sem_ato` identifica candidatos a SILÊNCIO, incluindo a consulta separada sem data. `_grupos_fora`, `veto_de_competencia` e `horizonte_por_empresa` permitem ler as guardas do apply. O escritor `aplicar` exige transação e travas. [app/chamados/services/fio.py:1638](app/chamados/services/fio.py:1638) [app/chamados/services/fio.py:1874](app/chamados/services/fio.py:1874) [app/chamados/services/fio.py:2261](app/chamados/services/fio.py:2261) [app/chamados/management/commands/backfill_decisoes_pergunta.py:121](app/chamados/management/commands/backfill_decisoes_pergunta.py:121) [app/chamados/management/commands/backfill_decisoes_pergunta.py:175](app/chamados/management/commands/backfill_decisoes_pergunta.py:175) [app/chamados/management/commands/backfill_decisoes_pergunta.py:193](app/chamados/management/commands/backfill_decisoes_pergunta.py:193) [app/chamados/management/commands/backfill_decisoes_pergunta.py:389](app/chamados/management/commands/backfill_decisoes_pergunta.py:389)
-
-**Retratada.** Para conversa persistida sem FK, `batida_origem_do_nascimento` e `recusa_batida_retratada` em uma cópia em memória medem a suspeita pelo contexto atual. A atribuição ao nascimento fica [nao verificado] porque o contexto da disputa pode receber outra batida. Na reabertura, `perguntas_corrigiveis` responde pela seleção usual. `fora_do_fato` responde pela exclusão terminal do lote. A trilha `DecisaoPergunta.ATOS_COM_FOTO`, considerando `es_da_ressuscitacao` e a temporalidade da retratação, dá evidência de escrita observada. O alcance efetivo de um novo pedido depende do escritor `reabrir_para_correcao`. [app/chamados/models.py:4258](app/chamados/models.py:4258) [app/chamados/services/fio.py:2114](app/chamados/services/fio.py:2114) [app/chamados/services/disputa_emissao.py:554](app/chamados/services/disputa_emissao.py:554) [app/chamados/juizes.py:1997](app/chamados/juizes.py:1997) [app/chamados/models.py:3846](app/chamados/models.py:3846) [app/chamados/models.py:3954](app/chamados/models.py:3954) [app/chamados/models.py:4699](app/chamados/models.py:4699) [app/chamados/models.py:4802](app/chamados/models.py:4802) [app/chamados/services/disputa_emissao.py:1663](app/chamados/services/disputa_emissao.py:1663)
-
-## 13/12 19:16 · sessao 3f28bb77a496 · - · - · origem=Ronald (tmux)
-
-**4. Admin.** O `JustificativaAdmin` herda o formulário genérico. Use `LogEntry` para localizar edição de `Status`, compare o último ato encontrado com `Justificativa.atualizado_em` e confronte com a auditoria `aprovar` e `mat_saida_retro`. A edição genérica registra campos alterados. O valor histórico, a aprovação em lote sem auditoria própria e o que ocorreu na hora do ato ficam [nao verificado]. O `post_save` genérico também aciona o cartório. (`app/ponto/admin.py:18`, `app/ponto/models.py:183`, `app/ponto/services/justificativa.py:251`, `app/ponto/services/justificativa.py:558`, `app/ponto/views.py:1875`, `app/ponto/views.py:1916`, `app/ponto/signals.py:188`)
-
-Para contar o resíduo no retrato atual, use `invalidar_fechamento(..., somente_leitura=True)`. Um `derivado_em` anterior à edição de status fortalece o indício de invalidação faltante. Para origem viva, use `retencao_da_retratacao(ch, via_reconciliar=True)` sob `no_ato_de_aprovar(j.pk)`. `ch.reconciliaria()` consulta o mesmo juiz da transição, mas pede travas dentro de `atomic`. No protocolo anterior, `_gate_premissa_do_fechamento(registrar=False)` fornece só a resposta da premissa. O resultado da cerca e do resolver permanece [nao verificado]. (`app/ponto/services/fechamento.py:1963`, `app/ponto/models.py:468`, `app/chamados/reconciliador.py:433`, `app/chamados/reconciliador.py:593`, `app/chamados/models.py:686`, `app/chamados/models.py:762`, `app/chamados/models.py:784`)
-
-**5. Reatar.** `perguntas_orfas_reatavies` delimita a entrada e `_derivar_chamado_destino` encontra o destino vivo. Passe o dia do fato da linha e do destino comprovado ao juiz em lote `dias_trancados`, no modo padrão que considera toque humano. Para HIST, c1 e c2, identifique separadamente a referência de contexto sobre a qual a porta tentaria operar. Conte trancas nos dias comprovados e referências de tranca em rótulo próprio. `resolvedora_valida` julga a legitimidade da costura. `pergunta_viva` e `pode_fechar` dão as respostas atuais dos juízes, com o fecho ainda dependente do estado pós-carimbo. (`app/chamados/reconciliador.py:1842`, `app/chamados/services/disputa_emissao.py:167`, `app/chamados/reconciliador.py:1924`, `app/chamados/juizes.py:1161`, `app/chamados/juizes.py:2563`, `app/chamados/models.py:2077`)
-
-A chegada exata à escrita permanece [nao verificado]. O HIST executa costura e S128 dentro da cerca. A função de c1 chama `carimbar`, que aplica o estado em memória, julga e persiste. A de c2 chama o escritor de chamado e pode lavrar a célula ao preparar seu contexto. Essas funções ficam fora da execução da sonda. (`app/chamados/reconciliador.py:2002`, `app/chamados/reconciliador.py:410`, `app/chamados/models.py:3764`, `app/chamados/models.py:3791`, `app/chamados/reconciliador.py:892`, `app/chamados/reconciliador.py:1100`)
-
-_3134 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3136 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
