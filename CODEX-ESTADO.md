@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 14:18** · publicado em **13/12/2026 14:20** (UTC-3)
+> Ultima resposta processada: **13/12/2026 14:22** · publicado em **13/12/2026 14:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 14:22 · sessao 38235c57291c · LOST-UPDATE-AUSENCIA · construtor · origem=Code
+
+Corrigi o teste para executar `_insumo_da_folha` e injetar a divisão por zero no `SELECT` após o `INSERT`, independentemente dos aliases. O teste confirma que o anexo novo existe no momento da injeção, exige exatamente uma injeção e mantém as verificações de SQLSTATE `22012`, ausência de linha e storage vazio. [Teste](/home/ronald/wt-codex-lost-update-ausencia-125715/app/ponto/tests/test_lost_update_ausencia_c7.py:156) [nao verificado]
+
+A conferência dos filtros `INSERT`, `SELECT`, `FOR UPDATE`, `UPDATE` e `RELEASE SAVEPOINT` está no relatório. O contexto que mudou foi o da injeção no teste. [D4 e D5](/home/ronald/wt-codex-lost-update-ausencia-125715/app/r.md:6) [nao verificado]
+
+**Mutantes para o RED.** Restaurar o prefixo sem `AS` ou trocar a leitura do produto por `insumo_depois = {}` deixa a contagem em zero. Substituir a limpeza por `_anexo_orfao_apagado = False` deve deixar o anexo no storage. A simulação sem banco reproduziu essas falhas. [Mutantes e resultados](/home/ronald/wt-codex-lost-update-ausencia-125715/app/r.md:7)
+
+O Ruff **0.17.4** passou. A versão fixada **0.16.4**, a execução no PostgreSQL, a lista completa dos mutantes c7 e a certificação pelo Code e pelo opus ficam [nao verificado]. [Relatório](/home/ronald/wt-codex-lost-update-ausencia-125715/app/r.md:9) [nao verificado]
 
 ## 13/12 14:18 · sessao 2c8051692ced · PAR-PELO-TURNO · leitura · origem=Code
 
@@ -822,12 +832,4 @@ O teto do turno **encolheu de 13 para 12**. A comparação estática mostra dois
 
 **Pergunta que só Ronald decide (1)** — autoriza a baixa nominal de `TipoEscala._validar_horarios_por_dia` na zona protegida, com os dois casos testados pelo `clean()`? Sem esse aval, o destino do adaptador nesta obra é permanecer declarado e o turno conserva o quarto zero projetado. `app/escala/models.py:672`, `app/escala/models.py:356`, `bin/esmeril_turno_censo.py:98`, `bin/esmeril_turno_censo_de_hoje.txt:5`.
 
-## 13/12 13:44 · sessao 9a3afcbed52c · - · - · origem=Ronald (tmux)
-
-- `irma_da_validacao` está sem chamador de produção ao menos desde o registro de 21/11. `validar_pergunta` usa a trava comum do plantio, e a guarda K6 roda pela pergunta principal na escrita e na tela. A eleição da irmã continua na materialização. Apagar com lápide e reescrever a referência dos mutantes M1/M2, preservando os testes da corrida e do par. `app/chamados/services/validacao.py:210`, `:230`, `:765`, `:804`, `:838`, `:845`, `app/chamados/services/materializacao.py:206`, `:1006`, `:2338`, `app/chamados/tests/test_e4c_f5_validacao_plantio.py:37`, `:58`, `:153`, `:235`, `app/docs/RELATO.md:7900`, `app/docs/CORTES.md:234`.
-- `pais_segurados_pela_conversa` estava sem leitor de produção em 13/11. É contador de auditoria. O gate O168 continua ativo pelo juiz do CSF. Apagar com lápide, retirar as asserções exclusivas do contador nos dois arquivos de testes, manter as provas do gate e tirar a referência obsoleta em `JUIZES.md`. `app/chamados/juizes.py:2830`, `:2840`, `app/docs/BACKLOG.md:1615`, `app/chamados/models.py:714`, `:727`, `:741`, `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:68`, `:193`, `app/ponto/tests/test_fechar3_troca_escala_gate.py:495`, `:526`, `app/docs/JUIZES.md:118`, `app/docs/CORTES.md:531`.
-- `app/chamados/models.py:383` e `:398` são duas atribuições em memória, uma delas restauração no `finally`, com zero `save()` no método. Há chamadas internas em `:238`, `:354` e `:410`. O censo conta atribuição a atributo sem distinguir persistência, e a cópia ainda carece da declaração. D4 manda declarar exclusivamente os dois sítios, preservando detecção de escritor por apelido/auxiliar e de classe interna homônima. Uma exceção por arquivo/função deixaria o método todo livre. Por isso o detector e seus testes são a correção, conforme o escopo D4 já registrado. `bin/esmeril_chamado_censo.py:63`, `:76`, `:99`, `:208`, `bin/tests/test_esmeril_chamado_censo.sh:66`, `app/chamados/tests/test_selo_status_so_pelas_portas.py:40`, `app/docs/RELATO.md:2656`, `:3405`, `:3448`, `:3456`, `:3491`.
-- As oito linhas canônicas ficam. `:242` grava a transição, chamada por `:477` e `:683`. `:1162` grava o nascimento, chamado em `app/chamados/services/abertura.py:47` e `app/api/views.py:2117`. `:2323–2325` fecham a disputa num save em `:2333`, pela materialização e pelos becos. `:2584–2586` limpam esses campos ao reabrir pelo admin e salvam em `:2598`. O selo enumera essas linhas como portas; elas não integram os dois vermelhos. `app/chamados/models.py:242`, `:313`, `:477`, `:683`, `:1162`, `:2323`, `:2333`, `:2584`, `:2598`, `app/chamados/services/materializacao.py:2296`, `app/chamados/services/becos.py:61`, `app/chamados/services/acoes_disputa.py:268`, `app/chamados/tests/test_contract_status_nucleo.py:18`, `app/chamados/tests/test_chamado_nasce_com_trilha.py:30`, `app/chamados/tests/test_selo_resolucao_um_escritor.py:213`, `:231`, `bin/esmeril_chamado_censo.py:208`, `:220`.
-- L-111 dá destino aos dois órfãos. O aval da obra de host não abre `app/`; a retirada é para a obra de produto explicitamente enfileirada. No recorte de Chamado, nenhuma pergunta nova de lei nem alteração nos caminhos de cálculo, exportação, batida ou célula. A efetiva verificação por execução segue `[nao verificado]`. `app/docs/LEIS.md:139`, `app/docs/BACKLOG.md:3317`, `app/docs/RELATO.md:3748`, `CLAUDE.md:26`, `:181`.
-
-_2965 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2966 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
