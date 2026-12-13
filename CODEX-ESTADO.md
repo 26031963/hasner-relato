@@ -1,7 +1,26 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 04:36** · publicado em **13/12/2026 04:40** (UTC-3)
+> Ultima resposta processada: **13/12/2026 04:44** · publicado em **13/12/2026 04:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 04:44 · sessao 4a1167258cdc · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
+
+A c48 foi implementada na cópia. Na validação unitária, K6 vem antes da recusa por data e preserva a pergunta e o fio quando a competência está entregue. No Resolver, `corrigir_hora` usa a mesma função de recusa antes de escrever a correção. O motivo, a ocorrência e a auditoria persistem, e a resposta original é preservada. Os demais insucessos da correção continuam acionando rollback. [Validação](/home/ronald/wt-codex-saida-noturna-no-dia-certo-043741/app/chamados/services/validacao.py:804) · [Resolver](/home/ronald/wt-codex-saida-noturna-no-dia-certo-043741/app/ponto/services/veredito_celula.py:305)
+
+**60 testes sem banco passaram.** Antes da cura, (a) caiu no estado do veto K6 e (c) caiu no motivo vazio após o rollback. Os controles (b) e (d) já passaram na base. Os seis patches foram aplicados e revertidos individualmente, e cada um derrubou a asserção indicada. [Testes c48](/home/ronald/wt-codex-saida-noturna-no-dia-certo-043741/app/ponto/tests/test_saida_noturna_c48_sem_banco.py:96) · [Relato](/home/ronald/wt-codex-saida-noturna-no-dia-certo-043741/app/r.md:1) [nao verificado]
+
+| Mutante | Asserção que caiu |
+| --- | --- |
+| [Data antes de K6](/home/ronald/wt-codex-saida-noturna-no-dia-certo-043741/app/mutantes_c48/01_data_antes_de_k6.patch:4) | Retornou `nao_gravou` em vez de `bloqueada_competencia_entregue`. |
+| [Correção antes da consulta de data](/home/ronald/wt-codex-saida-noturna-no-dia-certo-043741/app/mutantes_c48/02_corrige_antes_da_data.patch:8) | A resposta gravada mudou de `12:06` para `12:15`. |
+| [Rollback da recusa de data](/home/ronald/wt-codex-saida-noturna-no-dia-certo-043741/app/mutantes_c48/03_rollback_da_recusa_de_data.patch:8) | O motivo persistido ficou vazio. |
+| [Resolver sem auditoria](/home/ronald/wt-codex-saida-noturna-no-dia-certo-043741/app/mutantes_c48/04_resolver_sem_auditoria.patch:20) | Ficaram zero auditorias em vez de uma. |
+| [Validação unitária sem a guarda de data](/home/ronald/wt-codex-saida-noturna-no-dia-certo-043741/app/mutantes_c48/05_sem_recusa_unitaria_antes_do_ato.patch:8) | O motivo gravado divergiu da mensagem devolvida. |
+| [Correção sem rollback](/home/ronald/wt-codex-saida-noturna-no-dia-certo-043741/app/mutantes_c48/06_sem_rollback_da_correcao.patch:8) | A hora corrigida e o novo instante persistiram após a recusa por implausibilidade. |
+
+O reenvio no teste A27 agora confirma a hora para alcançar a guarda de data e continuar verificando a ocorrência única. Todas as asserções foram preservadas. A contagem do selo e a lista de testes sem relógio ficaram iguais à base. [A27](/home/ronald/wt-codex-saida-noturna-no-dia-certo-043741/app/chamados/tests/test_a27_recusa_com_dono.py:552) · [Contagens e relógio](/home/ronald/wt-codex-saida-noturna-no-dia-certo-043741/app/r.md:13) [nao verificado]
+
+Renderização da grade **[nao verificado]**. Os seis testes pararam no import de `django.template` tanto na base quanto na cópia alterada. Suíte inteira, integração com banco, produção, certificação do Code e verificação do opus **[nao verificado]**. [Import da grade](/home/ronald/wt-codex-saida-noturna-no-dia-certo-043741/app/ponto/tests/test_resolver_f1a_grade.py:23) [nao verificado]
 
 ## 13/12 04:36 · sessao eb7cce30d890 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
 
@@ -472,12 +491,4 @@ RESUMO: verde | proximo: certificar l5c e registrar a fila | onde: x_prova_placa
 
 Nenhum desses quatro escopos mínimos muda os quatro arquivos protegidos indicados no pedido. Execução dos testes e incidência em produção [nao verificado]. `bin/mao_unica.py:220`
 
-## 13/12 04:11 · sessao fbaf63600768 · - · - · origem=Ronald (tmux)
-
-- **O175 — obra.** O backfill manual usa `--dias=60` e regrava o intervalo inteiro de cada colaborador em uso. O teste atual cobre população e idempotência. A remedição de 16/11 registrou 998 linhas de turno materializado e 402 colaboradores na competência 09/2026. Dias distintos e volume atual [nao verificado]. [Comando](app/ponto/management/commands/materializar_turnos.py:12) · [Escritor](app/ponto/nucleo.py:40) · [Teste](app/ponto/tests/test_materializar_turnos.py:13) · [Medição e corte](app/docs/BACKLOG.md:1618)
-- **RETRATAR-COMP-DO-TURNO — obra parcial.** A ida já agenda as competências 10 e 11. Ao desfazer, a marca volta à apuração pela porta, mas falta disparar o fechamento mensal pela própria batida. Uma lavra de célula pode suprir o efeito em alguns caminhos. A menor cura é passar `motivo_fechamento` ao `anotar` no desfazer. O RED deve exigir a competência do turno mesmo sem a célula para dispará-la. [Ida](app/ponto/tests/test_juiz_unico_eventos.py:816) · [Desfazer](app/ponto/services/retratar_humano.py:187) · [Porta](app/ponto/registro_batida.py:355) · [Lavra da célula](app/ponto/portas/celula.py:1114)
-- **DP-LOTE-SEM-TRAVA — obra.** O lote lê a justificativa pendente e salva a instância inteira sem trava. Compartilhar a decisão sob trava com a porta individual, preservar os efeitos do lote e migrar as duas auto-rejeições legadas evita a corrida nos dois sentidos. Os REDs devem cobrir cada ordem de chegada, preservar descrição e carimbo do vencedor e verificar que a transação perdedora não notifica. Ocorrências consumadas [nao verificado]. [Lote](app/ponto/views.py:1938) · [Porta individual](app/ponto/services/justificativa.py:407) · [Auto sob trava](app/ponto/services/justificativa.py:317) · [Legado sync](app/ponto/services/entrada_sincronizada.py:42) · [Legado web](app/ponto/services/triagem_batida.py:597)
-
-Os três recortes mínimos são de mão única e podem deixar os quatro arquivos de cruzamento fora do diff. O175 tem corte próprio para o backfill, RETRATAR usa a competência pelo dia julgado e DP usa a regra de escritor único. [Classificador](bin/mao_unica.py:199) · [Corte do backfill](app/docs/BACKLOG.md:1618) · [L-090](app/docs/LEIS.md:125) · [L-007](app/docs/LEIS.md:65)
-
-_2779 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2780 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

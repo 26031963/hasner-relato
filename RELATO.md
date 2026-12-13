@@ -3927,6 +3927,18 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 04:31 colhido SELOS-LENTOS volta_o4/r.rc (04:23 rc=1): unico vermelho test_alarme_vigia_a_sessao, que sai com a LIMPEZA-2 do comboio.
 - 04:31 colhido FILA-LIVRE sondas_1312/r.rc (04:24 rc=0): O175 regrava 402 colabs e muda conteudo em 16; DP-LOTE 152 colabs; O308 339; O235 169; TELA-DIZ 59; abaixo do corte: E4A2 0, PAUTA-PACKER 0, CDV-11 0, RETRATAR 1, TELA-VOLTA 1, PWA-SYNC 4, O122 3.
 - 04:31 l8c entregue pelo opus: 4 selos em commits separados ate a48a22ed3; verificador Codex e test_disjuntor inteiro na jaula no ar.
+- 04:42 colhido SAIDA-NOTURNA-NO-DIA-CERTO verif_c46/r.rc (04:30 rc=0): bloqueia 3; 1 (recusa por data antes da K6) e 2 (Resolver desfaz a trilha) procedem e vao a c48 no Codex; 3 (texto da saida do turno de 24h) mostra a mesma data da main, vira linha SAIDA-24H-DATA-NO-TEXTO no BACKLOG e anexo do opus final
+- 04:42 colhido SAIDA-NOTURNA-NO-DIA-CERTO inteira_c47/r.rc (04:37 rc=130): espera local cancelada no ato da c48, nada chegou a pista
+- 04:42 colhido SELOS-LENTOS laco_o4/r.rc (04:32 rc=0): DECIDIDO PELA LEI PARADA 3 (c) e MENOS-E-MAIS: reduzir escopo | contestavel; volta o5 com o opus pelo contrato D1 a D4 do laudo
+- 04:42 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l8c/r.rc (04:36 rc=0): bloqueia 4; 2 (selo do hash deixou de provar o indice da raiz julgada) e 3 (GIT_TEMPLATE_DIR exportado) vao a l8d; 1 (segunda montagem do mesmo disco) e 4 (logs como atalho) descartados: medido 04:41, uma montagem so de /dev/vda2 e logs e pasta em todas as copias; anexo do opus final
+- 04:42 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN disjuntor_l8c/r.rc (04:40 rc=0): test_disjuntor.sh inteiro verde na jaula, 0 falha
+- 04:42 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l6d/r.rc (04:33 rc=0): espera e C16 verdes nas duas raizes, 2,9 s e 26,1 s; commit na copia, verificador a seguir
+- 04:42 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN desenho_dado_vivo/r.rc (04:34 rc=0): desenho B, duas fases no chamador que ja existe (bin/suite_impacto_host.sh); 45 rm sem guarda em 4 selos, 42 deles entram na o5 dos SELOS-LENTOS porque o arquivo e o mesmo
+- 04:42 SELOS-DE-HOST l9 (opus) entregue sem commit: a cadeia l1 a l3 ja cura test_codex_limite e test_codex_sonda; o delta de endurecimento vai para a fila (logs/SELOS-DE-HOST-VERMELHOS-NO-MAIN/construtor_l9/x_delta.diff) e a cadeia aprovada pousa como esta
+- 04:42 ENTRADA-DE-OBRA da FILA-LIVRE: OBRA O175, DP-LOTE-SEM-TRAVA, O308; aviso ou texto O235 e TELA-DIZ-TIPO-DO-TOQUE; fecham por volume abaixo de 10 sem exportada errada CDV-CODIGO-11 (0), E4A2 (0), PAUTA-DIA-PACKER (0), RETRATAR (1), TELA-VOLTA (1), PWA-SYNC (4/0), O122 (3)
+- 04:42 DESPACHO O308: mapa e construtor -> Codex | O175: dossie -> Codex | DP-LOTE-SEM-TRAVA: dossie -> Codex | SELOS-LENTOS: o5 -> opus | SELOS-DE-HOST: l8d -> opus, verificador l6d -> Codex
+- 04:46 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c48/r.rc (04:44 rc=0): commit 5a2f36a98; recorte e verificador encadeados; arvore de pouso 2ec5a6387 (main + calendario + obra), inteira atras da volta
+- 04:46 colhido PAR-PELO-TURNO recorte_he_c20b/r.rc (04:42 rc=00): candidata 151 OK, a producao da c19 derruba 4 casos, copia limpa
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
