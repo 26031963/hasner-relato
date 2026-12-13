@@ -4153,6 +4153,9 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 08:55 PAR-PELO-TURNO he_c25 commitada (a1d4ca845), 6 mutantes aplicam; volta e recorte no ar (recorte_he_c25)
 - 09:00 colhido LOST-UPDATE-AUSENCIA construtor_c3/r.rc (08:52 rc=0): diff lido e commitado (919fd2ab7); ordem de trava na abertura do ato, intervalo num ato so, reenvio concorrente com a mesma resposta; recorte_c3 e verif_c3 no ar
 - 09:00 colhido PAR-PELO-TURNO recorte_he_c24/r.rc (08:56 rc=1): volta com 34 ERROR de um duble so, curado na he_c25; 10 mutantes, todos mortos; recorte sem mutante verde
+- 09:05 DESPACHO PAR-PELO-TURNO: he_c26 (passo 6 do contrato v4: leitores, testemunha do TXT por familia, retirada do que refaz conta) -> Codex construtor sobre a1d4ca845
+- 09:08 colhido SELOS-LENTOS laco_o7/r.rc (09:00 rc=0): DECIDIDO PELA LEI PARADA 3(c) e MENOS-E-MAIS: continuar com uma volta curta (o8) nos quatro bloqueios do verif_o7 | contestavel; decisoes D1 a D4 em logs/SELOS-LENTOS/laco_o7/r.md
+- 09:08 colhido O308 recorte_c5/r.rc (09:05 rc=00): volta verde, candidata 64 testes OK, producao da base vermelha (6), 3 mutantes mortos; verif_c5 em seguida
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
