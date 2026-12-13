@@ -1,7 +1,7 @@
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:25 (rotulo DECISOES corrigido)
 
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:23 (formato do censo corrigido)
-AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
 
 PAREI: ! INTERVALO-ABAIXO-DO-MINIMO-1112-0912 | espera Ronald: libera B3 para a arvore que o opus final NOVO aprovar sobre a main c3f1a165d (a 66459a9068ef, aprovada, ficou velha com os tres pousos das 04:02). O desenho ja foi respondido (DESENHO-INTERVALO-1212-1225); o codigo da c41n nao muda, entra junto so a fixture do selo do calendario.
 
@@ -4048,6 +4048,12 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 06:31 colhido AVISO-ABONO-EM-DIA-TRABALHADO DOSSIE/r.rc (06:24 rc=0): nenhuma porta avisa que o dia do turno ja tem batida; 14 colabs, 14 dias, 21 lancamentos. A frase do BACKLOG estava errada: as horas trabalhadas continuam no calculo (B-B21), o abono cobre so o previsto descoberto. Cura = funcao informativa em ausencia.py sobre batidas_do_dia_turno, sem travar o ato.
 - 06:31 colhido SMOKE-PRAZO-CURTO-DEMAIS recorte_c2/r.rc (06:29 rc=00): volta verde, wt limpa; verificador c2 encadeado.
 - 06:31 DECISAO TECNICA (PARADA 5, RAIAS 1): DESLIGADO-PORTA-DO-CHAMADO fatia 1 espera com dossie pronto, porque cruza chamados/models.py com a SAIDA, ponto/views.py e api/views.py com a LOST-UPDATE e triagem_batida.py com a DP-LOTE; AVISO-ABONO espera a LOST-UPDATE (ponto/services/ausencia.py). Os briefs nascem sobre a main ja com esses pousos.
+- 06:35 colhido SMOKE-PRAZO-CURTO-DEMAIS verif_c2/r.rc (06:32 rc=0): bloqueia 1 procedente (saldo abaixo de 60 ms sem prova); mesmo arquivo da c1 e contagem 1 e 1, LACO disparado
+- 06:35 DESPACHO SMOKE-PRAZO-CURTO-DEMAIS: decisao do LACO (continuar, reduzir, redesenhar) -> Codex | logs/SMOKE-PRAZO-CURTO-DEMAIS/laco_c2
+- 06:35 SELOS-LENTOS o5: inventario dos tres selos conferido contra a main por d4/inv.py (57 casos e 88 mutantes; 9 funcoes e 168 mutantes; 87 funcoes e 102 mutantes); unica diferenca declarada aval-ilegivel-calada, que na main morria por erro de chamada. Commit feito na copia e medida dos 300 s no ar em logs/SELOS-LENTOS/medida_o5
+- 06:41 colhido LOST-UPDATE-AUSENCIA construtor_c1/r.rc (06:36 rc=0): entrega lida inteira; commit b3e665c2e mais 03491ba58 (dois testes herdados passam a esperar a recusa do segundo clique, que a tela ja dava); recorte_c1 com volta, producao da base, 14 mutantes e verificador encadeado no ar
+- 06:41 FILA-LIVRE: BACKLOG baixado, 26 obras que o sistema ja faz (13 conferidas no codigo pela sessao, as outras pela leitura do Codex) e 11 fechadas sem obra por medida abaixo de 10 colabs; frase errada da AVISO-ABONO corrigida; REG-EXTERNA, CDV-D4, ABONO-PARCIAL e FDS-C7 vao a lista do DP
+- 06:41 SELOS-LENTOS o5: selo das vagas 243 s rc=0 na medida de aceite; faltam B3 e censo
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente

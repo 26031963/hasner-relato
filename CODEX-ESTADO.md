@@ -1,7 +1,66 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 06:32** · publicado em **13/12/2026 06:33** (UTC-3)
+> Ultima resposta processada: **13/12/2026 06:40** · publicado em **13/12/2026 06:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 06:40 · sessao 60f88790aa98 · SMOKE-PRAZO-CURTO-DEMAIS · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: continuar com saldo de 31,25 ms na entrada inválida e reconferir o recorte | onde: app/core/tests/test_smoke_feriado_chromium_encerramento.py:150
+
+**1. Veredito — regressão de cobertura da fatia.** Na main, os 60 ms já corriam durante a partida. O saldo só ficava em `(0, 60 ms]` se a leitura após o `Popen` ainda encontrasse tempo. A publicação de `pronta` podia chegar a tempo e a leitura seguinte já dar saldo zero. Na c2, a entrada inválida tem prazo de 1 s e o teste com relógio controlado entrega 62,5 ms. O piso de 500 ms aplicado diretamente à fórmula cairia no selo, que exige a expressão exata. `x_diff.txt:34` `app/core/tests/smoke_processo.py:20` `app/core/tests/smoke_processo.py:27` `app/core/tests/smoke_processo.py:52` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:150` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:164` `app/core/tests/test_selo_smoke_processo.py:840`
+
+Um contraexemplo que preserva a fórmula seria introduzir 500 ms de espera em `_Construcao.__exit__` antes de publicar um `AssertionError` cujo contexto seja `UnicodeEncodeError`. A main estouraria o teto de 350 ms. Com partida rápida, a c2 ainda retornaria em cerca de 1,5 s, dentro dos 2 s, com o contexto intacto. O teste de 62,5 ms usa entrada válida, e o selo confere que a fábrica é uma classe e que a chamada termina em `resultado.result()`, sem inspecionar o corpo de `__exit__`. A execução desse mutante na suíte fica [nao verificado]. `x_diff.txt:34` `app/core/tests/smoke_processo.py:91` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:150` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:186` `app/core/tests/test_selo_smoke_processo.py:970`
+
+**2. Substituição exata.** Alterar só o teste de entrada inválida. Ele usa o relógio controlado que a c2 já emprega, com 5 s para a publicação e saldo exato de 31,25 ms após o `Popen`. A igualdade do intervalo pega o piso do laudo, e os 350 ms contados a partir de `Timer.start` pegam o atraso na publicação da exceção. O caso de 62,5 ms já está no método seguinte. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:150` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:163` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:179`
+
+```python
+    def test_prazo_cobre_saida_do_contexto_quando_entrada_falha(self):
+        limite_s, saldo = 5, 0.03125
+        tempo_no_popen = limite_s - saldo
+        partida_real = Timer.start
+        partidas = []
+
+        def observa_partida(alarme):
+            partidas.append((alarme.interval, monotonic()))
+            partida_real(alarme)
+
+        inicio = monotonic()
+        with (
+            patch(
+                'core.tests.smoke_processo.monotonic',
+                side_effect=[0, 0, tempo_no_popen, tempo_no_popen],
+            ),
+            patch.object(Timer, 'start', observa_partida),
+            self.assertRaisesRegex(
+                AssertionError, r'Prazo de 5 s excedido no cenário entrada inválida\.\nStdout:',
+            ) as falha,
+        ):
+            executa_com_prazo(
+                [sys.executable, '-c', 'from time import sleep; sleep(2.5)'],
+                cenario='entrada inválida', limite_s=limite_s, entrada=chr(0xd800),
+            )
+        fim = monotonic()
+        self.assertIsInstance(falha.exception.__context__, UnicodeEncodeError)
+        self.assertEqual(len(partidas), 1)
+        intervalo, partida = partidas[0]
+        self.assertEqual(intervalo, saldo)
+        self.assertLess(fim - partida, 0.35)
+        self.assertLess(fim - inicio, 2)
+```
+
+**3. Próxima volta — recorte e reconferência do delta.** O Code confere e registra a decisão do LAÇO. Em seguida, a volta intermediária existente roda antes do verificador. O recorte deve mostrar os dois saldos verdes com os 150 ms de atraso de partida já usados na entrega e o caso de 31,25 ms vermelho com o mutante de espera na publicação. A verificação intermediária pode se limitar ao delta. Para pousar, vale a suíte inteira verde do hash corrigido. `CLAUDE.md:146` `CLAUDE.md:164` `CLAUDE.md:204` `app/docs/LEIS.md:215` `app/docs/CORTES.md:638` `.claude/skills/cura-e-selos/SKILL.md:32` `x_laudo_c2.md:28`
+
+O trecho foi entregue para revisão. Aplicação, execução do recorte e certificação do hash ficam [nao verificado].
+
+## 13/12 06:36 · sessao 43160652e4d7 · LOST-UPDATE-AUSENCIA · construtor · origem=Code
+
+Implementei a releitura sob trava na mesma instância de `Ausencia`. Edição e curador gravam por campos, decisões usam a origem atual, e o cron só escala e abre Pauta depois de reconferir a linha. [Porta de Ausência](/home/ronald/wt-codex-lost-update-ausencia-061321/app/ponto/services/ausencia.py:75)
+
+Entreguei 19 casos sequenciais, três disputas entre conexões PostgreSQL e 14 patches de mutação. A sintaxe e o encaixe dos patches foram conferidos. O varredor encontrou 58 travas sob `atomic`, com zero violações. A matriz, o censo por campo e a ordem de travas estão no relatório. [Testes sequenciais](/home/ronald/wt-codex-lost-update-ausencia-061321/app/ponto/tests/test_lost_update_ausencia.py:43) · [Testes de trava](/home/ronald/wt-codex-lost-update-ausencia-061321/app/ponto/tests/test_lost_update_ausencia_trava.py:16) · [Varredor](/home/ronald/wt-codex-lost-update-ausencia-061321/bin/atomicidade_da_porta.py:97) · [Relatório](/home/ronald/wt-codex-lost-update-ausencia-061321/app/r.md:1) [nao verificado]
+
+Os mutantes retiram a trava ou a reidratação, restauram o save integral da edição, julgam a decisão pela foto, separam o anexo da transação, pulam as guardas do cron, antecipam a Pauta, pulam a checagem do curador, ou usam a foto na descrição e na trilha. Os quatro adicionais retiram a guarda da reabertura, contam rejulgamento sem mudança, liberam upload do colaborador após decisão ou ignoram o documento referenciado. [Matriz de mutantes](/home/ronald/wt-codex-lost-update-ausencia-061321/app/r.md:9)
+
+**Achado para o Code:** dois testes herdados esperam sucesso ao repetir uma aprovação já aplicada. Pela guarda D4, a segunda chamada recusa com o estado `Aprovada`. Execução da suíte, motivo dos REDs em execução, morte dos mutantes e mypy estão [nao verificado]. [Pendências de certificação](/home/ronald/wt-codex-lost-update-ausencia-061321/app/r.md:72) [nao verificado]
 
 ## 13/12 06:32 · sessao 6d67684a5224 · SMOKE-PRAZO-CURTO-DEMAIS · verificador · origem=Code
 
@@ -531,54 +590,4 @@ O mutante que remove a cópia e os dois `export` falhou na guarda do segundo cas
 
 A execução na main, a suíte com banco e a certificação pelo Code e pelo opus ficam [nao verificado]. [nao verificado]
 
-## 13/12 05:40 · sessao ed6f1b431dbe · SMOKE-PRAZO-CURTO-DEMAIS · verificador · origem=Code
-
-RESUMO: bloqueia 1 | proximo: recuperar a cobertura do alarme positivo curto após a partida | onde: app/core/tests/test_smoke_feriado_chromium_encerramento.py:155
-
-### Vermelho da suite [nao verificado]
-
-O único vermelho dos 20.075 testes saiu da espera por `construcao.pronta`: aos 30 ms, o chamador ainda esperava a publicação que vem depois da entrada no `Popen`. A pane injetada no relógio só pode ocorrer na leitura seguinte, ao calcular o saldo do alarme. O atraso de 150 ms reproduziu o mesmo erro na base em 0,032 s. O vermelho localiza o vencimento na espera pela partida. Quanto desse tempo foi gasto no `Popen` ou no escalonamento da thread fica [nao verificado]. `x_vermelho.txt:15` `x_vermelho.txt:21` `app/core/tests/smoke_processo.py:27` `app/core/tests/smoke_processo.py:48` `app/core/tests/smoke_processo.py:52` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:68`
-
-### BLOQUEIO
-
-- **A entrada inválida perdeu a cobertura do alarme com saldo positivo curto.** Com partida rápida, um defeito que elevasse saldos entre 0 e 100 ms para 500 ms faria a main ultrapassar o teto de 350 ms. Na cópia, o mesmo defeito deixaria intacto o saldo próximo de 1 s e o teste poderia passar. Os dois testes de 80 ms forçam vencimento durante a construção, e o que inspeciona o alarme exige saldo zero. Dá para recuperar essa prova com folga para o lançamento e um saldo curto controlado depois da partida. Esse contraexemplo é por leitura, com execução [nao verificado]. `app/core/tests/smoke_processo.py:52` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:43` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:80` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:150`
-
-### Testes mudados e mutantes [nao verificado]
-
-| Teste | O que continua pegando | [nao verificado]
-|---|---|
-| Falha ao calcular saldo | Injeta a falha depois da criação do filho e exige a mesma exceção, recolhimento com `SIGKILL` e retorno em menos de 1 s para um filho que dormiria 3 s. No anexo, **A** morre pelo código `0` em vez de `-9`, e **B** pela troca da instância da exceção. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:68` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:73` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:76` |
-| Falha no `Timer.start` | Continua exigindo a mesma exceção e recolhimento com `SIGKILL`. No anexo, **A** morre primeiro pelo tempo de espera natural, 3,168 s contra o teto de 1 s. **B** morre pela identidade da exceção. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:136` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:145` |
-| Entrada inválida | Continua exigindo `AssertionError` de prazo com `UnicodeEncodeError` no contexto e retorno antes do sono natural. **A** e **B** passam nesse caso porque alteram o tratamento de falha na preparação ou partida do alarme, anterior ao `communicate`. O mutante existente que cancela o alarme antes da saída do contexto ainda esbarra, por leitura, no sono de 2,5 s contra o teto de 2 s. A execução desse mutante fica [nao verificado]. `app/core/tests/smoke_processo.py:53` `app/core/tests/smoke_processo.py:61` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:154` `app/core/tests/smoke_feriado_chromium_mutantes.py:428` |
-
-A entrega registra os três verdes com 150 ms de atraso em 0,156 s, 0,155 s e 1,001 s. O recorte confirma dois `FAIL` para cada mutante, nos testes de relógio e `start`. O vermelho da suite identifica outro SHA. A certificação de `f8895eb` e a aplicação exata dos patches ficam [nao verificado]. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:56` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:124` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:150` `x_recorte.txt:5` `x_recorte.txt:8` `x_vermelho.txt:32`
-
-### FILA
-
-- **Partida abaixo de 200 ms.** Nenhuma asserção de sucesso do arquivo exige isso. Os cenários de 80 ms querem o vencimento durante a construção e dão janelas separadas de 500 ms ou 1 s para observar o trabalho da thread. Os demais usam prazos de chamada de 1 s ou mais, ou recusam o prazo antes do `Popen`. Nos cenários CDP, os 1.000 ms contam da publicação de `fim` até a saída do dublê. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:41` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:94` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:100` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:110` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:167` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:175` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:383` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:447`
-- **Máquina cheia.** Os tetos de 1 s incluem partida, escalonamento e recolhimento. Na entrada inválida, a partida ainda disputa o prazo de 1 s, e a duração total pode passar de 2 s se o alarme, a saída do filho ou o retorno do chamador atrasarem. A asserção de duração roda depois do retorno, e `Future.result()` espera sem timeout próprio. Os 3 s do brief ficam [nao verificado] como limite garantido. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:66` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:134` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:150` `app/core/tests/smoke_processo.py:27` `app/core/tests/smoke_processo.py:31` `app/core/tests/smoke_processo.py:63`
-- **Falso verde herdado.** O teste que quer provar que o prazo vence sem o callback aceita a mensagem do timeout da construção. Se a thread atrasar mais de 1 s, ele pode passar sem exercer o epílogo que pretendia verificar. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:100` `app/core/tests/smoke_processo.py:29` `app/core/tests/smoke_processo.py:67`
-
-### Quem lê `smoke_processo`
-
-A cópia tem 37 módulos de teste que chamam o helper: 27 em `core`, 3 em `chamados`, 2 em `escala`, 4 em `pautas` e 1 em `ponto`. O selo também lê o fonte, e o executor de mutantes inspeciona e substitui as funções em memória. No diff fornecido, a mudança de cobertura está nos três testes de encerramento: os caminhos de falha pós-partida ficaram mais estáveis na prova de 150 ms, e o alarme positivo curto perdeu o caso descrito no bloqueio. Os demais chamadores, o selo e o executor de mutantes ficaram fora do diff. `app/core/tests/test_smoke_chromium.py:115` `app/chamados/tests/test_smoke_clique_regularizacao_criar.py:71` `app/escala/tests/test_smoke_clique_wizard_preview.py:98` `app/pautas/tests/test_smoke_clique_pauta_lida.py:128` `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:97` `app/core/tests/test_selo_smoke_processo.py:1679` `app/core/tests/smoke_feriado_chromium_mutantes.py:385` `x_diff.txt:1`
-
-## 13/12 05:36 · sessao b1acc7c73150 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · leitura · origem=Code
-
-RESUMO: achado | proximo: redesenhar o C16 com uma cópia da porta por caso de ausência e refazer o pareado | onde: bin/tests/test_suite_pista_c16.sh:420
-
-**DECIDIDO PELA LEI, PARADA 3(c): redesenhar | contestável.** Os dois laudos registram `bloqueia 2` no mesmo arquivo. A decisão da l6e já isolou o problema na escrita introduzida pela reposição. Descartar a cópia que sofreu a remoção elimina essa escrita na origem e preserva o par que morde. Cabe ao Code conferir, aplicar e registrar a decisão no RELATO antes de abrir outro construtor. `x_laudo_l6e.md:1` · `x_laudo_l6f.md:1` · `x_decisao_l6e.md:3–11` · `CLAUDE.md:11–13,212–219` · `app/docs/LEIS.md:99`
-
-O blob local do C16 confere com o hash da candidata no pareado. A abertura direta de `07659dc8a` nesta cópia ficou [nao verificado]. As respostas sobre o código da main usam a reconstrução registrada na decisão anterior. A execução da main parou no `mktemp`. `x_provas.txt:2–6` · `x_decisao_l6e.md:5`
-
-1. **Corrida na reposição — fila.** **Main:** segundo o cotejo fornecido, o selo não pegava esse defeito. O dublê recorria ao juiz da fonte e o selo terminava sem repor o arquivo chamado. **Árvore atual:** `pwd -P` confere um nome que o `mv` resolve de novo, e o `cat` reabre pelo nome o arquivo criado por `mktemp`. **Produtor real durante a reposição: nenhum nas portas examinadas.** A suite grava as provas em `T/suite-pouso.*` e encerra a rota antes de `roda` devolver o controle. O SSH dublado grava recibo e log enquanto a suite roda. A troca de `porta/bin` do próprio selo é síncrona e antecede a chamada de teste. A corrida ficou [nao verificado]. A escrita nova foi a regressão da l6e. A corrida residual segue o destino do saldo pelo critério de produtor da lei viva. `07659dc8a:bin/tests/test_suite_pista_c16.sh:57–63,375–378` (via `x_decisao_l6e.md:9`) · `bin/suite.sh:681–690,756–759,821–827` · `bin/tests/test_suite_pista_c16.sh:142,163,176–188,408–417,445–448` · `CLAUDE.md:162–167`
-
-2. **Retorno 0 sem reinstalar após a ausência — fila no escopo do C16.** **Main:** segundo o mesmo cotejo, o selo não pegava esse defeito, pois não tinha a etapa de reinstalação. **Árvore atual:** depois de cada RED, o selo só exige o sucesso de `repoe_juiz`. O próximo `rm -f` aceita a ausência, a sobrescrita recria o arquivo e o teste de link já começa com uma entrada instalada. **Produtor real durante a reposição: nenhum.** O `printf` da sobrescrita roda depois e mascara a omissão. O retorno 0 sem escrita é um contraexemplo por leitura, com execução [nao verificado]. O pedido do C16 exige que a ausência no caminho chamado reprove pelo motivo próprio. A reinstalação é uma etapa da fixture atual. `07659dc8a:bin/tests/test_suite_pista_c16.sh:375–378` (via `x_decisao_l6e.md:9`) · `bin/tests/test_suite_pista_c16.sh:420–442` · `x_laudo_l6f.md:7` · `x_decisao_l6e.md:15`
-
-**Custo e verificação.** A reposição é dispensável. Dentro do laço, um subshell por cenário pode criar uma cópia da porta, exportar `SELO_PORTA` e `SELO_JUIZ` para ela, conferir que o juiz começa regular e com os bytes da fonte, e executar as duas asserções existentes. O `EXIT` já recolhe `T`. A conta por leitura é **8 linhas acrescentadas e 32 retiradas, saldo −24**, sem contar linhas em branco. Saem as 11 linhas da função, a chamada no laço e as 20 linhas dos testes da reposição. Isso fecha o primeiro achado eliminando a operação e o segundo sem linhas dedicadas a provar reinstalação. Para esse desenho, basta refazer o pareado, com os dois REDs de ausência e o RED de sobrescrita, além da conferência do Code prevista na PARADA 3(c). `bin/tests/test_suite_pista_c16.sh:8–18,64–75,408–453` · `CLAUDE.md:212–219` · `app/docs/CORTES.md:637–638`
-
-Se a reposição ficar, o segundo achado fecha com **2 linhas no laço**, reaproveitando a checagem de arquivo regular, sem link e com os bytes da fonte. A prova precisa mostrar que retornar 0 sem instalar agora reprova. Isso, isoladamente, dispensa nova volta obrigatória. Para o primeiro achado, manter a função exige cobrir tanto a resolução do destino quanto a reabertura do temporário. O mínimo completo em linhas fica [nao verificado]. Uma correção que passe a tratar concorrência entra no rito de revisão do corte. `bin/tests/test_suite_pista_c16.sh:408–425,441–442` · `app/docs/LEIS.md:99` · `app/docs/CORTES.md:637–638`
-
-**O pareado fornecido, sozinho, não cumpre o PRONTO do aval.** Ele registra main `rc=1` no `mktemp` e candidata `rc=0`, com os dois REDs de ausência e o de sobrescrita. A ligação desse vermelho com o censo do log de base mais novo, o registro dos itens (1) e (2) junto ao aval anterior, o censo e a primeira fatia no RELATO e a conferência do `PROXIMO` vigente ficam [nao verificado]. Para usar a exceção num pouso com selo vermelho, o aval exige a mesma saída na main, log de base gravado e diff sem tocar arquivo que o selo lê ou testa. `x_provas.txt:2–22` · `x_aval_0010.txt:1` · `app/docs/PROMPTS.md:3613` · `app/docs/BACKLOG.md:1191`
-
-_2825 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2827 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
