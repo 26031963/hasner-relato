@@ -1,6 +1,7 @@
 RESPONDIDA por clear_auto (09:58): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR; seguem destacados com rc em arquivo: SAIDA recorte_c52 e verif_c52, DP-LOTE construtor_c4, LOST recorte_c3b e verif_c3b, SELOS-LENTOS laco_o8, SELOS-DE-HOST host_c2
 RESPONDIDA por pouso 149a38f6d (09:53), solta consumida: DESENHO INTERVALO-ABAIXO-DO-MINIMO-1112-0912: lei=juiz unico pergunta=o piso do art. 71 no cadastro e na lista do DP se julga por um juiz so (app/escala/models.py:6), solta o merge? sim, so a arvore 664fb4d542c287ebee0280f93197322b464e576e -- aval LIBERA-B3-INTERVALO-V2-1312-0930
 AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
+AVISO: CLEAR devido desde 10:31
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:25 (rotulo DECISOES corrigido)
 
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:23 (formato do censo corrigido)
@@ -4213,6 +4214,12 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 10:27 LACO SAIDA-NOTURNA-NO-DIA-CERTO: app/chamados/juizes.py em verif_c51 e verif_c52, 2 e 2; despacho laco_c52 -> Codex leitura; sem construtor ate aplicar
 - 10:27 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN host_base/r.rc (10:05 rc=14): 13 dos 14 vermelhos do comboio ja falham igual na base ffbefbfed
 - 10:27 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN host_c2b/r.rc (10:27 rc=0): test_rm_com_guarda verde no comboio 23d6c5caf com app/logs e app/media vazios removidos; o vermelho era da copia
+- 10:31 colhido SELOS-LENTOS laco_o9/r.rc (10:31 rc=0): DECISAO reduzir: censo inteiro numa fila, um ganho so (copia privada de bin/ montada uma vez por lote e o alvo restaurado entre mutantes), contagem exata dos 184 recibos de volta, teto de 300 s intocado; conferida no codigo
+- 10:31 DESPACHO SELOS-LENTOS: o10 construir sobre 6fff84355 + patch da o9 -> opus (selo da petrea, obra aberta antes do 0950)
+- 10:34 colhido SAIDA-NOTURNA-NO-DIA-CERTO laco_c52/r.rc (10:32 rc=0): REDUZIR, c51 e c52 com 2 bloqueios no mesmo juizes.py, os dois so na reabertura do terminal antigo (D3)
+- 10:34 DECIDIDO PELA LEI CLAUDE.md 7b PARADA 3 (LACO) + BACKLOG da obra (decisao de 11/12 10:02, D3 espera COMPETENCIA-PAGA-UM-JUIZ): a SAIDA-NOTURNA pousa D1 e D2; D3 vira fatia propria com o contrato de logs/SAIDA-NOTURNA-NO-DIA-CERTO/fatia_d3/contrato_laco_c52.md e o codigo em 129db3b1b | contestavel. Conferido: BACKLOG.md:2601 e PROMPTS.md:2161 lidos, diff da c52 lido; D3 mora em juizes.py, acoes_disputa.py, chamados_tags.py e no vigia
+- 10:34 DESPACHO SAIDA-NOTURNA-NO-DIA-CERTO: construtor_c53 (retira D3, prova a fronteira, 5 mutantes) -> Codex, vaga 2, no ar 10:34
+- 10:34 PUXA SAIDA-NOTURNA-NO-DIA-CERTO fatia D3 -> COMPETENCIA-PAGA-UM-JUIZ -> PREVISTO-ZERADO-SEM-GUARDA: a reabertura consulta se a competencia ja foi paga; linha da fatia entra no BACKLOG no commit do proximo marco
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
