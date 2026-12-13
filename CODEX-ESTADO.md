@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 07:01** · publicado em **13/12/2026 07:05** (UTC-3)
+> Ultima resposta processada: **13/12/2026 07:06** · publicado em **13/12/2026 07:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 07:06 · sessao ccddfff5af31 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
+
+O Resolver agora aplica a mesma guarda usada pelo fio e pelo chamado antes de gravar `DATA_EM_DISPUTA`. Pedidos sem declaração, sem motivo ou com hora fora do formato recebem a frase da porta e deixam pergunta, fio e auditoria intactos. A correção reaplica a guarda na linha relida sob a trava. [veredito_celula.py:307](/home/ronald/wt-codex-saida-noturna-no-dia-certo-065110/app/ponto/services/veredito_celula.py:307) · [acoes_disputa.py:423](/home/ronald/wt-codex-saida-noturna-no-dia-certo-065110/app/chamados/services/acoes_disputa.py:423)
+
+Os três REDs falharam na base pelo POST. Com a cura, os 42 testes em memória e o Ruff 0.17.4 passaram. Os controles confirmaram que o pedido completo com data em disputa grava motivo, uma ocorrência e uma auditoria, e que, com datas alinhadas, a correção grava a batida. [r.md:3](/home/ronald/wt-codex-saida-noturna-no-dia-certo-065110/app/r.md:3) · [r.md:19](/home/ronald/wt-codex-saida-noturna-no-dia-certo-065110/app/r.md:19) · [r.md:34](/home/ronald/wt-codex-saida-noturna-no-dia-certo-065110/app/r.md:34) [nao verificado]
+
+- **Data antes das guardas.** Derrubou os três REDs de entrada. [Mutante 01](/home/ronald/wt-codex-saida-noturna-no-dia-certo-065110/app/mutantes_c50/01_data_antes_das_guardas.patch:1)
+- **Motivo conferido só na ação de correção.** Derrubou o POST sem motivo. [Mutante 02](/home/ronald/wt-codex-saida-noturna-no-dia-certo-065110/app/mutantes_c50/02_motivo_fora_da_funcao.patch:1)
+- **Declaração conferida só na ação de correção.** Derrubou o POST sem declaração anterior. [Mutante 03](/home/ronald/wt-codex-saida-noturna-no-dia-certo-065110/app/mutantes_c50/03_declaracao_fora_da_funcao.patch:1)
+- **Guarda suprimida na releitura sob a trava.** Derrubou o caso em que a pergunta troca de cartão durante a correção. [Mutante 04](/home/ronald/wt-codex-saida-noturna-no-dia-certo-065110/app/mutantes_c50/04_sem_guarda_sob_trava.patch:1)
+
+`_recusa` manteve o nome e passou ao escopo do módulo. A catraca e o mutante F5 acompanham esse endereço, e o dublê F1-a passou a carregar a validação real do escritor. Banco, produção e certificação pelo Code e pelo opus [nao verificado]. [r.md:21](/home/ronald/wt-codex-saida-noturna-no-dia-certo-065110/app/r.md:21) · [r.md:38](/home/ronald/wt-codex-saida-noturna-no-dia-certo-065110/app/r.md:38) [nao verificado]
 
 ## 13/12 07:01 · sessao 174987ad5da0 · O308 · leitura · origem=Code
 
@@ -602,22 +615,4 @@ Os cinco patches passaram no `git apply --check` individualmente. A sondagem em 
 
 Suíte Django, REDs com banco e certificação pelo Code e pelo Opus [nao verificado]. [nao verificado]
 
-## 13/12 05:57 · sessao ff3597eccc9a · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar o laudo no RELATO e conferir o PRONTO do aval | onde: bin/tests/test_suite_pista_c16.sh:408
-
-## BLOQUEIO
-
-Nenhum no redesenho da l6g. A reposição e os dois testes específicos dela saíram. Cada caso começa com uma cópia própria e confere que o juiz é regular, sem link e com os bytes da fonte. `x_diff_volta.txt:6` · `bin/tests/test_suite_pista_c16.sh:408–433`
-
-- **Os três casos mordem pelo motivo próprio.** `oom_duplo` e `historico_cabecalho` exigem o marcador de ausência da rodada e `certifica_rc=127`. A sobrescrita exige o marcador de bytes divergentes e `certifica_rc=0`. `roda` zera os marcadores e abre de novo a saída ao chamar a suite da cópia. `reprova` exige o motivo esperado e o `contem` seguinte exige o retorno registrado pela rota. `bin/tests/test_suite_pista_c16.sh:64–75,176–188,275–280,416–433` · `bin/suite.sh:790–795`
-- **O estado copiado é suficiente.** Os casos anteriores deixam na porta original o `suite.sh` do mutante `pouso_na_vm` e o juiz instalado no início. Em cada subshell, `muta` lê novamente a `suite.sh` da raiz julgada e `prepara` instala o novo mutante na porta apontada pelo `SELO_PORTA` local. A suite calcula `RAIZ` pelo próprio arquivo. O `rm` e o `printf` atingem o juiz da respectiva cópia. `bin/tests/test_suite_pista_c16.sh:15–18,170–173,325–338,402–433` · `bin/suite.sh:36–41`
-- **As falhas das etapas obrigatórias derrubam o selo.** Os subshells são comandos diretos. Falha de `cp`, guarda, geração ou instalação do mutante, `reprova` ou `contem` sai com status diferente de zero sob `set -euo pipefail`. Dentro do `if` de `reprova`, a falha de `caso` é tratada explicitamente e só vale pelo motivo esperado. A entrega registra `rc=1` nas três quebras da asserção final, tanto na base da volta quanto na candidata. `bin/tests/test_suite_pista_c16.sh:4,170–173,275–280,325–338,408–433` · `x_entrega.md:15–28`
-
-## FILA
-
-- **C16 contra a main.** As asserções explícitas foram preservadas. `limite` ficou mais frouxo na conferência dos bytes. Se apenas essa chamada usar a grafia equivalente `bin/./`, o dublê atual executa o juiz copiado sem passar pelos `cmp`. O dublê da main caía na conferência porque o arquivo estava ausente na porta. Uma linha neutra a mais no log pode passar pelo juiz e pelo `rc=0` exigido em `limite`. O ponto já estava na fila anterior. Execução do contraexemplo [nao verificado]. `x_diff_c16_contra_main.txt:36` · `bin/tests/test_suite_pista_c16.sh:15–18,64–75,224–233` · `bin/pista_certifica.sh:107–115` · `x_laudo_l6f.md:16`
-- **Espera e pouso contra a main.** A espera conserva o par absoluto `1/rc≠0 → 0/rc=0` nas fixtures isoladas e acrescenta o delta de uma ocorrência no `bin` inteiro. No pouso, o mutante de SHA fica em `juiz-da-copia.sh` para as rodadas seguintes, que repõem só `suite.sh`. Por leitura, o dublê publica SHA divergente apenas no modo `sha_errado`, e a checagem de identidade do job é separada. O efeito em execução isolada e o cotejo caso a caso com os dois blobs antigos ficam [nao verificado]. `bin/tests/test_selo_espera_processo_morde.sh:23–49,73–89` · `bin/tests/test_suite_pouso_na_pista.sh:293–304,1015–1031,1164–1178` · `bin/pista_certifica.sh:54–56,73–75`
-- **Pareados.** Os três hashes de blob conferem com a cópia. Os anexos sustentam o `rc=0` local dos três selos, com os três REDs do C16, o `8 → 9 → 8` da espera e os REDs exibidos do pouso. A base da espera falhou nas contagens. As bases do C16 e do pouso pararam no `mktemp`. A saída integral, a execução dessas bases além do `mktemp`, a inteira com banco, o censo de base e o registro do aval ficam [nao verificado]. `x_provas.txt:2–22` · `x_provas_l6e.txt:24–59` · `x_entrega.md:36–39` · `x_decisao_laco.md:15` [nao verificado]
-
-_2834 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2835 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

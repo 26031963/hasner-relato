@@ -4077,6 +4077,11 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 07:06 colhido LOST-UPDATE-AUSENCIA recorte_c1/r.rc (07:01 rc=10): volta vermelha com 20013 testes e 4 falhas da obra (rejeitar aprovada sem declarar cancelamento; dublê sem documento; trava fora da porta de ordem; ruff B023). Candidata não subiu. Vai à c2.
 - 07:06 colhido LOST-UPDATE-AUSENCIA verif_c1/r.rc (07:01 rc=9): verificador não rodou porque o recorte saiu vermelho
 - 07:06 colhido O175 construtor_c3/r.rc (06:57 rc=0): confere todas as empresas do cadastro; commit 6297e3b73; recorte_c3 e verif_c3 encadeado no ar desde 07:02
+- 07:07 DESPACHO O308: c4 reduzida -> Codex construtor (sobre a main)
+- 07:07 DESPACHO LOST-UPDATE-AUSENCIA: c2 com as quatro falhas da volta inteira -> Codex construtor
+- 07:11 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c50/r.rc (07:06 rc=0): uma guarda de entrada da correção para fio, chamado e Resolver; commit 41965a34c
+- 07:11 DESPACHO SAIDA-NOTURNA-NO-DIA-CERTO: recorte c50 -> suite (4 mutantes) | verificador encadeado -> Codex
+- 07:11 colhido SMOKE-PRAZO-CURTO-DEMAIS recorte_c3/r.rc (07:11 rc=00): volta, candidata e mutantes como esperado; verificador no ar
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
