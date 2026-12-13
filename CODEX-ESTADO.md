@@ -1,7 +1,162 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 01:24** · publicado em **13/12/2026 01:25** (UTC-3)
+> Ultima resposta processada: **13/12/2026 01:44** · publicado em **13/12/2026 01:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 01:44 · sessao 0e618b61b9bb · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: fixar o destino da partida, preservar o ambiente da prova real e repetir as provas no blob final | onde: bin/tests/test_codex_sonda.sh:48
+
+## BLOQUEIO
+
+1. **A partida do dublê pode escrever fora de `$Z` e abrir conexão sem opt-in.** A chamada nova fixa `CAPTURA`, mas herda `ARGVLOG`. O dublê abre esse destino em append antes de gravar `ok`. Um caminho gravável fora de `$Z` recebe a escrita. Em Bash com redirecionamento TCP habilitado, um destino `/dev/tcp/…` pode abrir conexão fora da jaula. Na main, as chamadas ao dublê já entravam com `ARGVLOG` fixado na pasta de teste. Fixar `ARGVLOG=/dev/null` na partida fecha essa regressão. Conexão efetiva no host [nao verificado]. `bin/tests/test_codex_sonda.sh:37–49, :73–78, :102–104`, `x_diff_contra_main.txt:40`.
+2. **Com `CODEX_SELO_REAL=1`, a prova pode receber ambiente diferente da main.** A restauração recompõe `GIT_*`, `BASH_ENV` e `ENV` no caso comum, e o `TMPDIR` de `_roda` fica restrito àquela chamada. Porém, se o chamador já exportou `AMB`, a atribuição nova mantém o atributo de exportação. A prova recebe o conteúdo da captura em `AMB` onde a main passava o valor do chamador. O dublê relatado cobre rc 0 e 1 e o ambiente daquela rodada. A equivalência geral falha nesse contraexemplo. `bin/tests/test_codex_sonda.sh:18–22, :73–79, :311–316`, `x_diff_contra_main.txt:73`, `x_entrega_l3.md:47`.
+
+## Checagens contra a main
+
+Pelo diff fornecido, **nenhuma asserção existente foi retirada e nenhum verde novo por pular um cenário apareceu no fluxo dos casos**. As referências da tabela abaixo são do selo da cópia. O ajuste de caminhos afeta a execução e a forma continua lendo o wrapper original. A cópia traz o blob `56afd6f00` do diff. A entrega identifica o blob anterior `212a32f2d`. `x_diff_contra_main.txt:2, :5`, `x_entrega_l3.md:3`, `bin/tests/test_codex_sonda.sh:14–30, :73–85, :123–134`.
+
+| Checagem | Evidência no selo |
+|---|---|
+| Wrapper executável, raiz montada, repo com dois commits e dublê capaz de executar | Guarda original e novas guardas de montagem, Git e partida. `bin/tests/test_codex_sonda.sh:14–49` |
+| Cada rc 0 exige uma chamada `read-only`. Cada recusa reprova se houver marca de chamada. O juiz precisa conferir pelo menos três sucessos. | `bin/tests/test_codex_sonda.sh:68–85, :309` |
+| Caso positivo exige rc 0, stdin, argv válido, dado e anexo presentes, ausência de nome/CPF e as duas marcas. Os cinco casos de argv e a lista cega continuam exercitados. | `bin/tests/test_codex_sonda.sh:90–113` |
+| Envelope falho exige rc 4, captura ausente e saída sem o bruto. Lista vazia exige rc 4 e captura ausente. | `bin/tests/test_codex_sonda.sh:115–121` |
+| Forma exige envelope, raspador e helper de saúde, veda sete termos e cobra uma chamada `read-only` fora do ramo construtor. Permanecem os casos do contador e as recusas de sintaxe. | `bin/tests/test_codex_sonda.sh:123–148, :255–293` |
+| `chamadas.log` exige `ini` com obra, papel e hash, `fim` com rc 0 e duração, e ausência de dado cru. Permanecem os casos sem obra, sem papel e com papel inválido. | `bin/tests/test_codex_sonda.sh:295–307` |
+| Prova real condicionada ao opt-in. Qualquer rc não zero soma falha ao veredito. | `bin/tests/test_codex_sonda.sh:311–316` |
+
+**Host, banco e rede.** No fluxo normal, os cenários fornecem envelope e lista locais e põem o dublê primeiro no `PATH`. O wrapper usa esses insumos no lugar dos helpers de banco e recusa papel construtor sem `--construtor` antes do portão de saúde. A partida direta barra o dublê que já nasce sem execução. A chamada posterior ainda resolve `codex` pelo `PATH`, de modo que a perda de execução **depois** da partida pode reabrir a busca pelo binário do host. A busca por `PATH` já existia na main. Ocorrência posterior à partida [nao verificado]. O caminho novo de rede é o do primeiro bloqueio. `bin/tests/test_codex_sonda.sh:46–49, :73–78, :91–121`, `bin/codex_pergunta.sh:549–551, :721, :832–839, :872–883, :1087–1090`, `x_diff_contra_main.txt:51`.
+
+**O que o isolamento mede e onde escreve.** A cópia muda a raiz calculada pelo wrapper. Resposta e `LOGD` continuam passando pela fronteira `logs/`, agora sob `$Z`. O `git archive` continua rodando sobre o commit da fixture, com configuração, atributos e template do host excluídos. Os temporários do wrapper ficam sob `$Z/tmp`. Isso mede a sonda sobre Git controlado. O selo cobra que o dado e o anexo cheguem, sem conferir o conteúdo do arquivo arquivado. Fora do escape de `ARGVLOG`, as escritas da fixture ficam em `$Z`. Com opt-in, a prova continua gravando evidência sob `logs/` da raiz original e o wrapper pode criar a cópia em `CODEX_WS_BASE` ou `~/codex_ws`, como na main. `bin/tests/test_codex_sonda.sh:18–35, :73–78, :105–106, :312–313`, `bin/codex_pergunta.sh:109, :228–237, :853–869, :888`, `bin/tests/prova_codex_pergunta_real.sh:177–198`.
+
+**Quem consome.** `suite_impacto_host.sh` roda os `test_*.sh` da candidata, com teto de 300 s, e interrompe a bateria no primeiro rc diferente de zero. O rc decide. O texto do selo entra como diagnóstico no vermelho. A volta por impacto puxa a bateria para diff em `bin/`, e a volta inteira também a usa como portão para seguir à suite. `bin/suite_impacto_host.sh:5–23, :47–58`, `bin/suite_impacto.py:199–217, :289–305`, `bin/volta_intermediaria.sh:40–69`.
+
+## FILA
+
+- **Mutantes.** Pela saída anexada, `w1–w11` e `w14` mordem efeitos observáveis em captura, argv, rc, stdout ou log. `w12` e `w13` mordem regras textuais da forma, sem executar envelope real ou consulta. `s1–s3` quebram dependências da fixture e `s4` derruba sua montagem. O primeiro `w9` sobrevivia porque a tabela de teto ainda recusava o papel. A rodada com as duas portas abertas cobre a recusa final. A matriz é anterior à partida do dublê. Repetição no blob final [nao verificado]. `x_provas.txt:24`, `x_entrega_l3.md:52`, `bin/tests/test_codex_sonda.sh:90–131, :295–307`, `bin/codex_pergunta.sh:144, :158`.
+- **Alcance das rodadas.** Descarto 01:36, 01:37 e 01:38 como prova de `noexec`, conforme a correção do anexo. A rodada válida da sonda com o dublê sem execução deu rc 1 e zero chamadas à isca com a guarda, contra três chamadas à isca sem a guarda. A prova cobre o dublê já inexecutável na partida. Montagem de `/tmp` com `noexec`, execução com Codex real e bateria inteira do runner na montagem real [nao verificado]. `x_provas.txt:18–22`, `x_entrega_l3.md:41–47`, `app/docs/BACKLOG.md:1522`.
+
+## 13/12 01:42 · sessao 49c895722a6e · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: impedir a busca pelo Codex do host e colher a prova pareada | onde: bin/tests/test_codex_limite.sh:42
+
+## BLOQUEIO
+
+1. **A conferência aborta quando o falso já está inexecutável, mas a chamada ainda pode alcançar o Codex do host.** O selo executa por caminho absoluto um script que imprime `ok`. Depois regrava o falso para cada cenário, mantém o restante do `PATH` e deixa o wrapper chamar `codex` pelo nome. Se o falso ficar inexecutável ou sumir entre a conferência e a chamada, a busca pode alcançar o próximo `codex` do `PATH`. A contagem de partidas só acusa a falta depois. O anexo registra `rc=1` e zero chamadas à isca com a conferência, contra `rc=1` e três chamadas sem ela. Ocorrência após a conferência e chamada ao binário real [nao verificado]. `x_laco_l1f.md:3,33` · `bin/tests/test_codex_limite.sh:23–25,35–38,42–55` · `bin/codex_pergunta.sh:1087–1090` · `x_provas.txt:18–22`
+2. **Falta a prova pareada exigida pela decisão.** O RELATO registra o vermelho por escrita na raiz somente leitura, e o anexo registra verde da l1h na jaula. Faltam os dois SHAs, os rcs e o stdout/stderr de base e candidata na mesma montagem. O par com a árvore Git faltando mede outra causa. A correção do anexo invalida as três rodadas como prova de `/tmp noexec`. A identidade da cópia com o SHA informado e o registro prévio da decisão pelo Code ficam [nao verificado]. `x_laco_l1f.md:33` · `app/docs/RELATO.md:2566` · `x_provas.txt:1–22,24–31`
+
+## Comparação com a main
+
+- **A cura da escrita na raiz entrou.** O wrapper roda da cópia sob `$T/root`, verifica e arquiva o `HEAD` do repositório original. Permanecem os cenários de stderr, evento e falha genérica, a contagem `2 3` do ESTADO e a busca textual pelo import. Agora cada cenário exige a partida do falso, `ini`, `fim` com o rc esperado e o delta de linhas de limite. O selo também fixa `LIMITE=75` e cobra rc zero e stderr vazio de `--linhas`. `x_laco_l1f.md:9–17` · `bin/tests/test_codex_limite.sh:13–22,28–40,53–80` · `bin/codex_pergunta.sh:130–139,860–869`
+- **Há verdes possíveis com condições do host que a main exercitava.** Um `$R/logs` inválido, inclusive symlink, deixou de afetar este selo. A CLI também passou a ler o fixture e sessões vazias, deixando de exercitar incidentalmente os logs e as sessões reais. São as perdas aceitas no redesenho. A recusa de `logs/` symlink tem caso próprio no selo do wrapper. `x_laco_l1f.md:15–17` · `bin/tests/test_codex_limite.sh:19–22,68–79` · `bin/tests/test_codex_pergunta.sh:544–557`
+- **Escritas e interrupção.** No caminho com o falso, os arquivos criados ficam em `$T`: cópia, workspace, temporários do wrapper, locks, logs, destino da resposta e fixture do contador. O `EXIT` tenta devolver permissão de escrita e apagar a pasta inteira. Se o processo sofrer `SIGKILL` antes da limpeza, ou se a resolução do caminho falhar antes de instalar o trap, pode sobrar o que já foi criado. Na jaula, `/tmp` é um `tmpfs` da montagem. Resíduo efetivo após interrupção e efeitos de executáveis externos [nao verificado]. `bin/tests/test_codex_limite.sh:12–27,42–54,68–78` · `bin/codex_pergunta.sh:832–869,888,973–1005` · `bin/suite_impacto_host.sh:47–55`
+- **Quem roda e quem consome.** A régua roda o selo pelo glob e barra a suite no primeiro rc ruim. A bateria de host faz o mesmo com teto de 300 s e mostra a saída do selo quando ele falha. Ela entra na volta por impacto quando o diff toca `bin/`, como nesta fatia, e nas rotas finais que a chamam diretamente. Para esses portões, o efeito esperado é tirar o vermelho por escrita na montagem, com diagnósticos mais específicos se o selo falhar. Quem roda avulso continua recebendo `OK`/rc 0 ou `VERMELHO`/rc 1. O ESTADO lê o arquivo do wrapper pelo contador. `bin/regua.sh:138–145` · `bin/suite_impacto_host.sh:5–23` · `bin/suite_impacto.py:199–217,289–305` · `bin/suite.sh:255–277` · `bin/volta_intermediaria.sh:40–69` · `bin/tests/test_codex_limite.sh:81–82` · `bin/gerar_estado.py:276–279`
+
+## FILA
+
+- **Os mutantes mordem as regras medidas.** Na l1g, os 11 deram rc 1: valor 75, distribuição das linhas por chamada, `ini`/`fim`, partida do falso, identificação da obra, quebra final, CLI e ajudantes. Os dois mutantes de raspagem mordem a indisponibilidade via `pergunta retida`; a pergunta do fixture é `pergunta`, então eles não demonstram remoção de nome. Repetição dos 11 na l1h [nao verificado]. `x_provas.txt:24,33–45` · `bin/tests/test_codex_limite.sh:26,35–40,57–72` · `bin/codex_pergunta.sh:842–851`
+- **Cobertura a ampliar.** Os deltas permitem reescrita de registros anteriores com a mesma contagem, a busca aceita `obra_teste` em qualquer campo delimitado por tabs, e o `fim` não é pareado ao `ini` por obra, hash e PID. O conteúdo de stdout de `--linhas` é descartado. `x_laco_l1f.md:13,15,34` · `bin/tests/test_codex_limite.sh:28–40,71–80` · `bin/codex_pergunta.sh:796–799`
+
+## 13/12 01:38 · sessao b9f2bed4ad4f · ATOMICIDADE-PORTA-NO-MAIN · construtor · origem=Code
+
+Implementei a c4 e registrei as oito decisões, a comparação com a main e as pendências em [app/r.md](/home/ronald/wt-codex-atomicidade-porta-no-main-012906/app/r.md:1).
+
+Os três mutantes passaram na checagem de aplicação. Cada patch nomeia o teste que deve cair. [app/r.md:23](/home/ronald/wt-codex-atomicidade-porta-no-main-012906/app/r.md:23) [nao verificado]
+
+- O mutante do **backfill** remove o savepoint interno do executor. O RED esperado é a falha no rollback manual antes de o lote chegar ao segundo dia. `app/mutantes_c4/sem_atomic_dia_backfill.patch:1`
+- O mutante da **foto de folgas** devolve o queryset à foto. O `FOR UPDATE` volta a rodar fora do bloco da porta. `app/mutantes_c4/foto_recebe_queryset.patch:1`
+- O mutante da **catraca** recoloca a guarda no topo. A chamada vazia em autocommit volta a levantar erro. `app/mutantes_c4/guarda_autocommit_no_topo.patch:1`
+
+Restaurei a aprovação de férias com 30 dias e a releitura do mensal após a recusa da REGEN dentro da transação do chamador. A validação de corte da REGEN já ocorre antes do bloco, então bastou restaurar o teste. [app/r.md:21](/home/ronald/wt-codex-atomicidade-porta-no-main-012906/app/r.md:21) [nao verificado]
+
+Os 80 testes em memória passaram e o varredor encontrou zero violações sintáticas. Suite com banco, motivo observado dos REDs e queda com os mutantes seguem **[nao verificado]** para o Code e o opus verificador. [app/r.md:25](/home/ronald/wt-codex-atomicidade-porta-no-main-012906/app/r.md:25) [nao verificado]
+
+## 13/12 01:29 · sessao b8680fd1aac8 · RAIOX-DIAS-DERIVA · construtor · origem=Code
+
+`classificar_export` agora publica as datas de férias antes de montar o detalhe. O número em “Bateu ponto em N dia(s)” vem da mesma função usada na coluna Dias do preview e do PDF, com o texto preservado. [app/folha/export.py:992](/home/ronald/wt-codex-raiox-dias-deriva-001916/app/folha/export.py:992)
+
+O teste focal sem banco esperava 7 e recebeu 2 na base. Com a correção, recebeu 7 e passou. O mutante reaplicável troca a chamada compartilhada por `len(_fd)` no detalhe e volta a produzir 2, falhando na mesma asserção. A correção foi restaurada e o teste voltou a passar. [Teste:44](/home/ronald/wt-codex-raiox-dias-deriva-001916/app/folha/tests/test_raiox_dias_deriva.py:44) · [Mutante:8](/home/ronald/wt-codex-raiox-dias-deriva-001916/app/mutantes_c6/detalhe_ferias_len.patch:8) [nao verificado]
+
+O relatório documenta o import local nos dois sentidos, o universo de cada contagem e as verificações pendentes. Os 24 testes OS6 passaram sem banco. A suíte Django ficou [nao verificado] porque o ambiente local não importou `django.conf`. A certificação fica com Code e Opus. [Relatório:1](/home/ronald/wt-codex-raiox-dias-deriva-001916/app/r.md:1) · [Execução local:28](/home/ronald/wt-codex-raiox-dias-deriva-001916/app/r.md:28) [nao verificado]
+
+## 13/12 01:29 · sessao 48f4f5a6b7a4 · PAR-PELO-TURNO · construtor · origem=Code
+
+Entreguei a c18 na cópia. O [r.md](/home/ronald/wt-codex-par-pelo-turno-011058/app/r.md:1) registra as mudanças, os leitores e os resultados por decisão.
+
+Na sondagem em memória, os **9 testes novos falharam por asserção na base**, e os **38 testes selecionados passaram na cópia**. Os seis mutantes aplicaram da raiz e reproduziram as falhas. A suíte Django, a certificação do Code e do opus e o DIFF sombra ficam [nao verificado]. [Registro da verificação](/home/ronald/wt-codex-par-pelo-turno-011058/app/r.md:44) [nao verificado]
+
+- **D1** volta a publicar as pontas brutas ou incompletas. Caem **625 contra 500**, **60 contra 80** e **60 contra 120**. [Mutante D1](/home/ronald/wt-codex-par-pelo-turno-011058/app/mutantes_c18/d1_pontas_brutas.patch:1)
+- **D2** retira a cópia do recorte no aberto. A asserção de **125 min** volta a ler ausência. [Mutante D2](/home/ronald/wt-codex-par-pelo-turno-011058/app/mutantes_c18/d2_aberto_sem_recorte.patch:1)
+- **D3** preserva a pausa descontada do par bloqueado. O detalhe volta a mostrar **60 em vez de 0**. [Mutante D3](/home/ronald/wt-codex-par-pelo-turno-011058/app/mutantes_c18/d3_pausa_bloqueada.patch:1)
+- **D4** reúne C9 e base comum no mesmo teto. Voltam as acusações indevidas de **1.379 acima de 1.349** e **100 acima de 20**. [Mutante D4](/home/ronald/wt-codex-par-pelo-turno-011058/app/mutantes_c18/d4_teto_sem_separar_c9.patch:1)
+- **D5** grava a pausa pela entrada compartilhada. O par conservado volta a receber a segunda pausa da ata. O contador segue a posição que já tinha na `main`. [Mutante D5](/home/ronald/wt-codex-par-pelo-turno-011058/app/mutantes_c18/d5_pausa_por_entrada.patch:1) · [Conferência do contador](/home/ronald/wt-codex-par-pelo-turno-011058/app/r.md:30)
+- **D6** volta a olhar só as sobras. A luz interna recebe **`X` em vez de `Si`**. [Mutante D6](/home/ronald/wt-codex-par-pelo-turno-011058/app/mutantes_c18/d6_luz_vizinha_invisivel.patch:1)
+
+**Achado D9.** A retirada de `_dia_do_turno` pela L-111 reduziu o censo de **16 para 15**. O selo externo ainda exige 16 e ficou sem edição, conforme o brief. [Selo estrutural](/home/ronald/wt-codex-par-pelo-turno-011058/app/ponto/tests/test_contract_juiz_batida.py:365)
+
+## 13/12 01:27 · sessao 7eb5162db4ec · SELOS-DE-HOST-VERMELHOS-NO-MAIN · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: fazer a l1g abortar se o falso nao executar e colher a prova pareada | onde: x_selo_l1g.txt:50
+
+**DECIDIDO PELA LEI-AKITA 1, 5 e 6 e pelo MENOS-E-MAIS: redesenhar com a l1g | contestável.** O RED registrado vem da escrita em `$R` na montagem somente leitura. A l1g leva a escrita para `/tmp` e volta a usar o `HEAD` real no wrapper. Antes de fechar a fatia, falta impedir que a busca pelo `codex` alcance o executável do host se o falso em `/tmp` falhar ao partir. `app/docs/RELATO.md:2566` · `CLAUDE.md:11–25,167–172,204–213` · `x_selo_l1g.txt:13–22,39–52` · `bin/codex_pergunta.sh:860–868,1087–1090`
+
+## Main × l1g
+
+| Checagem da main | Resultado na l1g |
+|---|---|
+| `git -C "$R" rev-parse HEAD` e saída `1` quando falha | Preservada, agora antes de criar o temporário. A cópia sem repo deu `1` no anexo. `x_selo_main.txt:9–12` · `x_selo_l1g.txt:13–17` · `x_provas.txt:5` |
+| Wrapper resolve o diretório comum, verifica `HEAD^{commit}` e consegue arquivar e extrair o commit de `$R` | Preservada. O wrapper recebe `CODEX_VIVO="$R"` e a primeira chamada precisa materializar a árvore no workspace novo. Com `HEAD` resolvível e objeto da árvore ausente, as duas versões deram `1`. `x_selo_main.txt:24–25` · `x_selo_l1g.txt:50–51` · `bin/codex_pergunta.sh:130–139,853–869` · `x_provas.txt:6–7` |
+| Extrair `LIMITE` numérico, falhar se inválido e excluir `1` e `124` | Preservada. A l1g exige também o valor `75`. `x_selo_main.txt:28–30` · `x_selo_l1g.txt:54–57` · `x_provas.txt:11` |
+| Recusa por stderr e recusa por evento devolvem `LIMITE` | Preservadas, com os mesmos estímulos e rc conferido por cenário. `x_selo_main.txt:18–19,31–32` · `x_selo_l1g.txt:32,44–45,58–59` |
+| As duas recusas somam duas linhas em `limite.log`, com ocorrência de `obra_teste` | Mais forte. Cada recusa exige uma ocorrência nova delimitada por tabs e uma quebra de linha nova. A posição exata do campo e a preservação do conteúdo anterior seguem sem asserção. `x_selo_main.txt:33–35` · `x_selo_l1g.txt:24–37,58–59` · `x_provas.txt:12,15,17` |
+| Falha genérica devolve `1` e mantém as duas linhas | Preservada. A l1g cobra delta zero nas duas contagens e, em cada cenário, uma partida registrada do falso, um `ini` e um `fim` com o rc esperado. `x_selo_main.txt:36–39` · `x_selo_l1g.txt:28–37,60–61` · `x_provas.txt:13–16` |
+| Chamar `--linhas` e conferir ESTADO `2 3` com o registro antigo | A CLI agora exige rc zero e stderr vazio. A asserção `2 3` fica. A CLI passa a ler o fixture e sessões vazias, perdendo a leitura incidental dos logs e sessões do host. `x_selo_main.txt:40–49` · `x_selo_l1g.txt:64–76` · `bin/codex_limite_estado.py:20–46,99–108,252–254` · `x_provas.txt:18` |
+| Busca do import em `gerar_estado.py` e rc final `0` ou `1` | Preservados. A busca continua textual. `x_selo_main.txt:50–52` · `x_selo_l1g.txt:77–79` · `bin/gerar_estado.py:276–279` |
+| Wrapper valida a raiz de `logs/`, as saídas e os ajudantes | As guardas de saída continuam no wrapper real, agora sobre `$T/root/logs`. A l1g deixa de exercitar a topologia de `$R/logs`, inclusive se ali houver um symlink. Os ajudantes vêm de `$R/bin` e rodam da cópia. O selo próprio do wrapper já cobre a recusa de `logs/` symlink. `x_selo_main.txt:8–11,24–25` · `x_selo_l1g.txt:19–22,50–51,62–63` · `bin/codex_pergunta.sh:223–253,842–851,1019–1023` · `bin/tests/test_codex_pergunta.sh:544–557` |
+
+## Escritas e ambiente
+
+- **No caminho exercitado com o falso, as escritas identificadas ficam sob `/tmp`.** A l1g põe ali o workspace, `TMPDIR`, a raiz do wrapper, a resposta, os logs e o fixture do contador. Os nomes vêm do JSON fictício fornecido, sem chamar o coletor. Em `$R`, o caminho Git do selo usa `rev-parse` e `archive`. Efeitos de configuração ou executáveis externos herdados do host ficam [nao verificado]. `x_selo_l1g.txt:13–24,39–51,64–76` · `bin/codex_pergunta.sh:130–139,774–794,832–869,888–913,973–1005,1152–1157`
+- **Bloqueio novo de ambiente.** A main executava o falso sob `$R/logs`. A l1g precisa executar o falso em `/tmp` e mantém o restante do `PATH` na busca. Com `/tmp` em `noexec`, a busca pode chegar ao Codex real antes que o selo acuse a ausência da partida do falso. A cópia já documenta esse risco em outro selo que usa um falso no `PATH`. Ocorrência no host e efeitos de uma chamada real [nao verificado]. A jaula reportada deu `0`. `x_selo_main.txt:9–11,14–25` · `x_selo_l1g.txt:32–35,39–51` · `bin/codex_pergunta.sh:1087–1090` · `bin/tests/test_deploy_reload_gracioso.sh:74–78` · `x_provas.txt:4`
+- **Git volta à exposição da main.** A l1g herda a configuração Git e o ambiente de inicialização do Bash, como a main. O `archive` também volta a depender da árvore real. A l1g elimina as operações de criação e commit do repo de teste e reduz a dependência dos logs e sessões reais do contador. `x_selo_main.txt:6–12,24–25,41–46` · `bin/tests/test_codex_limite.sh:12–17,27–28` · `x_selo_l1g.txt:9–22,50–51,65–73` · `bin/codex_pergunta.sh:860–868`
+
+## Voltas anteriores
+
+- **l1c.** O laudo e o bloqueio exato ficam [nao verificado]. Interferências do host na criação, no índice e no commit de `$T/vivo` perdem o caminho por construção, pois essas operações saem. `bin/tests/test_codex_limite.sh:12–14,27–28` · `x_selo_l1g.txt:13–24,50–51`
+- **l1d.** A exposição do `git add` do fixture a atributos do host some com o fixture. A do `git archive` permanece, como na main. O anexo registra `0` com um atributo hostil. A identidade com o caso exato da l1d fica [nao verificado]. `x_laudo_l1e.md:3` · `bin/tests/test_codex_limite.sh:14,27–28` · `bin/codex_pergunta.sh:860–868` · `x_provas.txt:3`
+- **l1e e l1f.** Os dois bloqueios fecham no desenho e aparecem nos negativos anexados. Sem repo, a guarda de `$R` sai com `1`. Com `HEAD` resolvível e árvore faltando, é o arquivamento do próprio `$R` que falha e o selo sai com `1`. Os laudos anteriores têm um bloqueio cada e tratam do mesmo selo. O disparo automático pelo `onde:` literal fica [nao verificado], pois os dois laudos apontam arquivos distintos. `x_laudo_l1e.md:1,5` · `x_laudo_l1f.md:1,3–5` · `x_selo_l1g.txt:13,50–51` · `bin/codex_pergunta.sh:860–868` · `x_provas.txt:5–7` · `CLAUDE.md:204–209`
+
+## Entra e fila
+
+- **Entra na l1.** Diff de cura restrito a `bin/tests/test_codex_limite.sh`. Levar a l1g com o preflight do falso pelo caminho explícito, antes do wrapper, para que a falha de execução aborte o cenário. O Code confere e registra a decisão antes de abrir o opus construtor. Colher o RED da base pela causa registrada e o verde da candidata na mesma montagem, com os dois SHAs, rcs, stdout e stderr. O verde resumido da l1g consta no anexo. A prova pareada completa da l1g fica [nao verificado]. `x_diff_contra_main_l1g.patch:1–4` · `x_selo_l1g.txt:39–52` · `bin/tests/test_deploy_reload_gracioso.sh:74–78` · `CLAUDE.md:204–213,285–294` · `x_aval.txt:3–11` · `app/docs/RELATO.md:2566` · `x_provas.txt:1–7`
+- **Vai à fila.** Reescrita do prefixo do log e posição exata da obra são lacunas herdadas. Pareamento por obra, hash e PID de `ini`/`fim` e falha de ajudante após a partida do falso ampliam a prova além da cura da montagem. A sonda tem fatia própria porque ainda cria temporário sob `$R/logs`. A triagem segue com os motivos para o opus. `x_selo_main.txt:31–39` · `x_selo_l1g.txt:28–37` · `bin/codex_pergunta.sh:796–799` · `x_laudo_l1f.md:9` · `bin/tests/test_codex_sonda.sh:12` · `.claude/skills/cura-e-selos/SKILL.md:22–25,38–48`
+- **Pouso.** O BACKLOG registra a obra em 30/10 e o RELATO registra o RED de montagem. Censo atualizado, `PROXIMO`, registro vivo do aval, bateria selo a selo, inteira certificada, opus final, `APROVA-DIFF`, B3 e DINHEIRO 1 ficam [nao verificado]. Se a candidata sair vermelha neste selo, a dispensa do aval é vedada porque o diff toca o próprio selo. `app/docs/BACKLOG.md:1191` · `app/docs/RELATO.md:2566` · `x_aval.txt:3–18` · `x_diff_contra_main_l1g.patch:1–4`
+
+## 13/12 01:27 · sessao 7b3df894d8b9 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
+
+RESUMO: verde | proximo: rodar a guarda inteira com /tmp gravável e registrar o A/B de pouso | onde: bin/tests/test_baixa_diferida_host.sh:47
+
+## BLOQUEIO
+
+**Zero no recorte do selo.** O bloqueio da l2b fechou. A l2c consulta `.git` só quando `.esteira` está ausente. Com `.esteira` presente, os três estados de `.git` deram rc 0 com esteira vazia, rc 1 com ofensor e rc 1 com atalho quebrado. A matriz 3×4 da sessão passou as 12 asserções em `/tmp`. `x_verif_l2b.md:5`, `bin/tests/test_baixa_diferida_host.sh:47`, `bin/tests/test_baixa_diferida_host.sh:53`, `x_provas.txt:1`.
+
+**Na mesma montagem, o rc muda em duas células da matriz.** Com `.esteira` ausente, `.git` em arquivo ou ausente passa de rc 1 na main para rc 0 na l2c. É a diferença pedida para a cópia: o selo exige a prova com dados de teste e as checagens estáticas, e anuncia que a varredura ficou de fora. Com `.git` em pasta, a ausência continua vermelha. O atalho quebrado continua vermelho nos três estados, agora com diagnóstico do helper. A main usa a raiz fixa, então a comparação de rc pressupõe que ela enxergue a mesma árvore. `bin/tests/test_baixa_diferida_host.sh:19` e `:27` na main, `bin/tests/test_baixa_diferida_host.sh:22`, `:47`, `:51`, `:73`, `x_provas.txt:4`.
+
+### Chamadores e cobertura
+
+- **Régua e bateria de host.** Ambas chamam o selo pelo glob e decidem pelo rc. O integrador chega à régua com `--force` na rota completa. A bateria da volta e da inteira roda o selo da candidata, preserva `.git` como arquivo na worktree montada e mostra só a contagem dos verdes. Assim, o aviso de cópia sem varredura aparece na saída direta do selo e pode ficar oculto no resumo da bateria. A saída antecipada `JA VERDE` da régua já fica antes do glob. `bin/regua.sh:84`, `:138`, `app/core/integrador_lote.py:375`, `bin/volta_intermediaria.sh:49`, `bin/suite_impacto_host.sh:7`, `:13`, `:23`, `:38`.
+- **Helper e guarda.** O selo é o único chamador operacional do helper encontrado na cópia. Passa o caminho da prova e, quando presente, o da `.esteira`, e reprova se o helper falhar. A função Python agora exige `esteira` e a CLI sem argumento sai com rc 2. Os ensaios anteriores exercitaram as duas interfaces. Chamadores externos da assinatura antiga [nao verificado]. A guarda lê o `trap` do selo, cujo `rm -rf` usa `${prova:?}`. `bin/tests/test_baixa_diferida_host.sh:26`, `:30`, `:36`, `:53`, `bin/tests/_baixa_ofensores.py:15`, `:49`, `x_verif_l2b.md:15`, `bin/tests/test_rm_com_guarda.sh:41`, `:65`.
+- **Checagens.** As cinco da main continuam: chamada de `_baixar_registro`, existência de `registro_baixa.py`, instrução no prompt, cópia do carimbo na entrega e carimbo no molde. Saiu a contagem de pacotes da mensagem de sucesso. O verde com `.esteira` vazia passa pelo helper. O verde sem `.esteira` nos dois casos autorizados exige que a prova devolva exatamente `carimbado-ofensor`; falhar ao criar ou preparar a prova dá vermelho. Na varredura, JSON inválido, `pronta.json` como atalho quebrado e `mudados` carimbado de tipo inválido dão vermelho. `mudados` ausente ou `null` continua equivalente a lista vazia. `bin/tests/test_baixa_diferida_host.sh:41` na main, `bin/tests/test_baixa_diferida_host.sh:28`, `:38`, `:53`, `:62`, `:70`, `bin/tests/_baixa_ofensores.py:24`, `:34`, `:41`.
+
+### Mutantes
+
+**Mordem a regra.** `pula-git-arquivo` faz o selo devolver rc 0 com ofensor e com atalho quebrado, onde se exige rc 1. Na célula vazia, o rc segue 0 e a asserção pega a falta do anúncio de varredura, que o código emite após chamar o helper. `aceita-pasta-sem-esteira` troca `_falha` por `echo` e derruba a asserção de rc 1 para `.git` pasta sem `.esteira`. `x_provas.txt:25`, `:26`, `:27`, `:36`, `bin/tests/test_baixa_diferida_host.sh:49`, `:58`.
+
+## FILA
+
+- A prova da sessão em `/tmp` e o rc 0 na jaula cobrem a lacuna ambiental da matriz. A guarda inteira com `/tmp` gravável segue [nao verificado]. A entrega registra 45 faltas na varredura de `bin/`, zero neste selo. Continua em fila o mutante que suprima a prova com o temporário criado com sucesso. `x_provas.txt:1`, `:49`, `app/mutantes_l2c/execucoes.txt:326`, `:382`, `:385`, `x_verif_l2b.md:29`.
+- Árvore viva, produção, bateria e suíte inteira certificadas, laudos finais e equivalência para dispensa de pouso [nao verificado]. Para a dispensa, o laudo anterior pede os dois SHAs, os dois rc, as saídas byte a byte na mesma montagem e o diff conferido. `x_verif_l2b.md:29`. [nao verificado]
 
 ## 13/12 01:24 · sessao 7eda4880feb8 · ATOMICIDADE-PORTA-NO-MAIN · verificador · origem=Code
 
@@ -302,244 +457,4 @@ Nenhum item de fila criado por este delta foi identificado. A reescrita do prefi
 
 O anexo registra o selo limpo com rc `0`. O RED da main e o verde da candidata na mesma montagem, os SHAs do par, o censo atualizado, os registros vivos do aval e os portões de pouso ficam [nao verificado]. Se este selo sair vermelho na candidata, a dispensa do aval não se aplica, pois o diff toca o próprio selo. `x_mutantes.txt:1` · `app/docs/RELATO.md:2566` · `x_aval.txt:3–11,16–18` · `x_delta.patch:1`
 
-## 13/12 00:59 · sessao 3272c6aae66d · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
-
-Apliquei as três correções. As quatro provas locais passaram com a cura e falharam com os mutantes. [Laudo](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-003252/app/r.md:1) [nao verificado]
-
-- **Guarda da limpeza.** O mutante troca `${prova:?}` por `$prova`, e o varredor acusa o `trap`. [guarda.patch](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-003252/app/mutantes_l2b/guarda.patch:4)
-- **`.esteira` obrigatória.** O mutante troca `_falha` por `echo`, e a fixture com `.git` de pasta sai rc 0 sem `.esteira`. [esteira.patch](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-003252/app/mutantes_l2b/esteira.patch:4)
-- **Pacote removido.** O mutante retira o segundo `lstat()`, e o `FileNotFoundError` interrompe a leitura. [sumido.patch](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-003252/app/mutantes_l2b/sumido.patch:4)
-- **Atalho quebrado.** O mutante troca `raise` por `continue`, e o helper sai rc 0 com o atalho quebrado. [atalho.patch](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-003252/app/mutantes_l2b/atalho.patch:4)
-
-`/tmp` estava somente leitura. O `test_rm_com_guarda.sh` saiu rc 1 antes da varredura, e as provas usaram fixtures adaptadas na área gravável. Executei o varredor original sobre `bin/` inteiro. Ele encontrou 45 faltas, com zero em `test_baixa_diferida_host.sh`. A execução integral da guarda e a fixture em `/tmp` ficam **[nao verificado]**. [Bloqueio em `/tmp`](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-003252/app/mutantes_l2b/execucoes.txt:14) · [Resultado da varredura](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-003252/app/mutantes_l2b/execucoes.txt:268) [nao verificado]
-
-## 13/12 00:56 · sessao 13bd1e503ec0 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · leitura · origem=Code
-
-RESUMO: bloqueia 2 | proximo: reduzir a l1, isolar o Git e restaurar a prova de LF sob a mesma jaula | onde: bin/tests/test_codex_limite.sh:12
-
-**Decisão do LAÇO.** Dos quatro itens da l1c, seguram essa candidata o **1**, porque a volta reabre a configuração do host, e a parte do **2** que passa a aceitar um registro sem `\n`. O **3** cabe numa correção curta do fixture. O **4** e os demais casos do **2** vão à fila com o motivo. O LAÇO disparou pelo mesmo arquivo e pela subida de 3 para 4. O Code confere a decisão e registra uma linha no RELATO antes de abrir construtor. `x_laudo_l1b.md:1` · `x_laudo_l1c.md:1,5–16` · `CLAUDE.md:196–213`
-
-### 1. O que veio da main e o que nasceu na volta
-
-| Bloqueio da l1c | Main e origem |
-|---|---|
-| **1. Git do host** | A main já herdava ambiente e configuração para `rev-parse` e para o wrapper. O `init/add/commit` do fixture nasceu na **l1**. A **l1b** ainda herdava `GIT_INDEX_FILE`. A **l1c** fecha essa fuga, mas o `unset` também descarta `GIT_CONFIG_GLOBAL` e `GIT_CONFIG_NOSYSTEM` quando o chamador já os havia fixado. É nessa volta que se perde essa proteção. Assinatura ou hook efetivamente ativo no host **[nao verificado]**. `x_selo_da_main.txt:12,24–25` · `x_laudo_l1.md:3` · `x_laudo_l1b.md:3` · `bin/tests/test_codex_limite.sh:12,23–24` |
-| **2. Registros de limite** | A main já aceitava duas linhas pelo saldo total e uma ocorrência de `obra_teste` em qualquer campo. Assim, apagar uma linha e acrescentar duas podia passar, como podia passar uma obra fora do segundo campo. A l1c melhora a contagem por chamada, mas conserva essas duas brechas. **Nasceu na l1c** a aceitação de uma segunda linha sem LF, pois `grep -c ''` conta essa linha e o `wc -l` da main exigia dois terminadores. `x_selo_da_main.txt:31–39` · `bin/tests/test_codex_limite.sh:27–38` · `x_laudo_l1c.md:7,16` |
-| **3. ESTADO lê a cópia** | Já era assim na **main**. A primeira CLI roda a partir de `$R/bin`, chama `ler()` na raiz do próprio script e coloca seu stderr em `J` antes do resultado `2 3`. A **l1c** isolou as sessões, mas manteve essa primeira leitura. A ausência dos logs é tolerada pelo contador. Um erro real ao abri-los nessa montagem **[nao verificado]**. `x_selo_da_main.txt:43–49` · `bin/tests/test_codex_limite.sh:68–75` · `bin/codex_limite_estado.py:20–22,27–55,99–108,252–254` |
-| **4. Ajudantes e par `ini`/`fim`** | A **main** já podia aceitar a genérica com rc `1` sem provar que o falso rodou, e sequer lia `chamadas.log`. O risco de esquecer um ajudante **na cópia** nasceu na **l1**, que passou a montar essa lista. A **l1b** ainda aceitava um mínimo agregado de linhas sem provar os pares. A **l1c** exige a partida do falso e conta `ini` e `fim`, mas aceita um `fim` alheio ou um segundo `fim` com outro rc. O `w4` do anexo caiu por falta de partida do falso. `x_selo_da_main.txt:24–39` · `x_laudo_l1.md:5` · `x_laudo_l1b.md:5,7` · `bin/tests/test_codex_limite.sh:20–21,31–36` · `x_mutantes_v3.txt:5` |
-
-### 2. O que o wrapper consegue produzir
-
-- **Apagar o registro anterior e gravar dois.** Para a recusa, a porta abre `limite.log` em append, faz um `printf` com LF e sai com `75`. Caminho no wrapper para apagar o prefixo e publicar duas recusas numa chamada **[nao verificado]**. `bin/codex_pergunta.sh:202–216,1148–1157`
-- **Obra em outro campo.** Com `CODEX_OBRA=obra_teste`, ela sai no segundo campo e `MSG` tem tabs e LFs convertidos em espaços. Na chamada direta de leitura, porém, `CODEX_OBRA` só precisa ser não vazia e é interpolada literalmente. Uma obra contendo tab pode deslocar o conteúdo entre campos. `bin/rito.py` valida o ID antes de repassá-lo. Produtor real que forneça esse valor pela chamada direta **[nao verificado]**. `bin/tests/test_codex_limite.sh:51–52` · `bin/codex_pergunta.sh:141–144,996–1005,1149–1154` · `bin/rito.py:53–54,70–71` · `bin/rc_sem_colher.py:159`
-- **Dois `fim` para um `ini`.** Para o ID fixo do selo, há um `ini` seguido de `INI=1` e um único emissor de `fim` no trap `EXIT`, com a mesma obra, hash e PID. Uma obra com quebra de linha pode quebrar o formato na chamada direta. Dois `fim` efetivamente emitidos pelo wrapper para a mesma chamada **[nao verificado]**. `bin/codex_pergunta.sh:141–144,800–831,857–858`
-- **Ajudante ausente depois da chamada.** Os três arquivos copiados são usados antes do falso. `recursos.sh` ilegível dá rc `3`, e a falha da raspagem deixa `pergunta retida` no `ini`. Depois do falso, há comandos de sistema como `head` no filtro de limite. Uma falha desse filtro pode deixar a genérica seguir com o `RC=1` já capturado e gravar `fim` com `1`. Isso não demonstra um quarto ajudante da cópia, necessário só depois da genérica. Esse caminho e sua ocorrência no host **[nao verificado]**. `bin/codex_pergunta.sh:842–858,919,1022–1023,1088–1090,1142–1158,1193–1194` · `bin/raspar_publico.py:15–16`
-
-### 3. Aval, cura e emenda
-
-O aval pede **uma fatia por selo**, com censo contra a main e cura do vermelho. Apagar exige provar que o arquivo protegido sumiu e conferir os chamadores. Para esta fatia, o alvo é o selo de limite com o contrato que ele já exercita: `75` nos dois cenários de limite, `1` na genérica sem registro extra e ESTADO com janela/total `2 3`. A pétrea desta obra cabe ao opus construtor, com opus final e `APROVA-DIFF`. O aval restringe `app/` aos registros expressos e exige bateria selo a selo, inteira certificada, B3 e DINHEIRO 1. `x_aval_1312_0010.txt:3–18` · `x_selo_da_main.txt:28–50` · `CLAUDE.md:285–294`
-
-**A causa do vermelho antigo foi corrigida no código da l1c.** O RELATO registra a falha por escrita na raiz montada só para leitura. A main criava o temporário em `$R/logs`. A l1c usa `/tmp` e coloca repo, cópia, resposta, logs e `TMPDIR` do wrapper sob `$T`. O anexo dá um verde, mas o verde na **mesma montagem** do vermelho, o censo atualizado, o `PROXIMO`, a identidade dos commits e os portões da fatia ficam **[nao verificado]**. A dispensa temporária de outro vermelho exige base e candidata com mesmo rc e mesmas saídas byte a byte na mesma montagem, os dois SHAs e diff sem toque no universo de leitura fechado. Rc `124` fica fora desse aval. `app/docs/RELATO.md:2566` · `x_selo_da_main.txt:9,24–25` · `bin/tests/test_codex_limite.sh:12–24,51–52` · `bin/suite_impacto_host.sh:38,47–48` · `x_mutantes_v3.txt:1` · `x_aval_1312_0010.txt:3–10,18`
-
-**MENOS-E-MAIS** manda conferir o custo do tecnicismo antes de construir pelo LAÇO e buscar a cura na origem. **ENTRADA-DE-OBRA** exige, para abrir obra nova, responder se já faz, quanto afeta e se cabe na origem. Aqui o código já fornece append e par de registros para o ID fixo do fixture. O alcance em produção **[nao verificado]**. A origem do vermelho está na montagem do próprio teste. Isso sustenta reduzir a fatia à cura e ao contrato já exercitado. `CLAUDE.md:11–13,167–172,225–230` · `bin/codex_pergunta.sh:796–831,857–858,1153–1157` · `app/docs/RELATO.md:2566`
-
-- **Sem a emenda pousada**, aplica-se a triagem da cópia. Achado procedente dentro da fatia corrige e volta à verificação. Fila ou fora do escopo ganha uma linha de motivo e segue anexado ao opus, que pode devolver a bloqueio. O escopo literal e a prova de cura continuam sendo a base da decisão. `.claude/skills/cura-e-selos/SKILL.md:22–29,38–48` · `CLAUDE.md:158–166,204–213`
-- **Com a emenda**, o caminho decide o rito e o achado decide o bloqueio. Os itens 1 e 2 acima entram como regressões do delta. A emenda também segura por dano grave, bug reproduzido por porta de produção ou dado real, entrega obrigatória ou dúvida. Mutante sem produtor de produção demonstrado vai à fila, e só `N > 0` abre volta. O opus final fornecido aprovou o diff **da emenda**, com 18 vizinhos e o `r.rc` ainda pendentes no laudo, além dos pousos da base exigida. A regra da cópia segue sendo a referência deste parecer. `x_emenda.txt:1` · `x_emenda_laudo_final.md:1–10` · `.claude/skills/cura-e-selos/SKILL.md:41–48`
-
-### 4. Redesenho possível
-
-O leitor abaixo compara o prefixo byte a byte e interpreta só o sufixo. Para provar que o prefixo continua igual, precisa relê-lo. Ele fecha os casos de reescrita, campo deslocado, LF ausente e `fim` extra ou alheio. Um ajudante que falhe depois do falso e deixe exatamente o mesmo rastro exige outra evidência. Mantendo `_rodar`, saem **19 linhas** da l1c, `27–39` e `59–64`. Entram **49**, incluindo brancas e delimitador, no lugar de `59–64`. Sintaxe conferida, execução do trecho com o selo **[nao verificado]**. `bin/tests/test_codex_limite.sh:27–64` · `bin/codex_pergunta.sh:814–816,842–858,1149–1157`
-
-```bash
-export T Z W
-export -f _rodar
-python3 -I -B - "$T" "$LOGS" "$LIM" <<'PY' || _falha "registros por chamada"
-from datetime import datetime
-from pathlib import Path
-from subprocess import check_output
-import re
-import sys
-
-raiz, logs = map(Path, sys.argv[1:3])
-limite = int(sys.argv[3])
-hash12 = check_output(["git", "-C", raiz / "vivo", "rev-parse", "HEAD"]).strip()[:12]
-prefixos = {}
-
-def delta(arq):
-    antes = prefixos.get(arq, b"")
-    try:
-        with arq.open("rb") as log:
-            assert log.read(len(antes)) == antes, (modo, arq, "prefixo alterado")
-            novos = log.read()
-    except FileNotFoundError:
-        assert not antes, (modo, arq, "arquivo sumiu")
-        novos = b""
-    prefixos[arq] = antes + novos
-    return novos
-
-def linhas(arq):
-    partes = delta(arq).split(b"\n")
-    assert partes.pop() == b"", (modo, arq, "sem LF")
-    return [linha.split(b"\t") for linha in partes]
-
-for modo, rc, mensagem in (
-    ("stderr", limite, b"ERROR: You've hit your usage limit. Try again in 5 hours. "),
-    ("evento", limite, b'{"type":"error","message":"429 rate limit reached"} '),
-    ("generico", 1, None),
-):
-    assert check_output(["bash", "-c", '_rodar "$1"', "_", modo]) == f"{rc}\n".encode(), modo
-    ini, fim = linhas(logs / "chamadas.log")
-    assert ini[1:4] == [b"obra_teste", b"leitura", hash12], ini
-    assert re.fullmatch(rb"[1-9][0-9]*", ini[4]), ini
-    assert ini[5:] == [b"ini", b"pergunta  "], ini
-    assert fim[1:8] == ini[1:5] + [b"fim", b"-", str(rc).encode()], fim
-    assert len(fim) == 9 and re.fullmatch(rb"-?[0-9]+", fim[8]), fim
-    assert delta(raiz / "falso.log") == modo.encode() + b"\n", modo
-    recusas = linhas(logs / "limite.log")
-    assert [r[1:] for r in recusas] == ([] if mensagem is None else [[b"obra_teste", mensagem]]), modo
-    for linha in [ini, fim, *recusas]:
-        datetime.strptime(linha[0].decode("ascii"), "%Y-%m-%d %H:%M:%S")
-PY
-```
-
-**Git mínimo para este fixture.** Após o `unset`, acrescentar `export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null` para todo o selo, inclusive o `git archive` do wrapper. Trocar a inicialização por `git init -q --template= "$T/vivo"` para excluir hooks vindos do template. Manter nome e email explícitos no commit. É uma linha a mais e uma linha alterada. Execução dessa variante **[nao verificado]**. `bin/tests/test_codex_limite.sh:12,23–24` · `bin/codex_pergunta.sh:130,139,864` · `x_laudo_l1c.md:5`
-
-### 5. Próxima volta e fila
-
-- **Entra na próxima volta.** Manter o isolamento de `/tmp`, fechar o Git, restabelecer a contagem de LF com `wc -l` e levar a CLI `--linhas` para `$T/raiz/bin`, com rc conferido separadamente e o `2 3` medido no mesmo fixture. O custo é local e remove uma leitura acidental da cópia. O opus prova o RED da base pela escrita na raiz e o verde da candidata na mesma jaula, preserva a mordida do contrato e leva os portões do aval. `x_selo_da_main.txt:9,33–39` · `bin/tests/test_codex_limite.sh:12–24,65–76` · `bin/codex_limite_estado.py:20,252–254` · `CLAUDE.md:22–25,285–294` · `x_aval_1312_0010.txt:3–18`
-- **Vai à fila.** O leitor completo, a validação estrita do TSV para IDs malformados, o par exato e a hipótese de ajudante posterior. São investigações de trilha além da cura de montagem, com produção dos casos do selo **[nao verificado]**. Separar `error` de `turn.failed` também é ampliação de cobertura. O selo da sonda fica para sua própria fatia, porque ainda cria o temporário em `$R/logs` e o aval manda uma fatia por selo. `.claude/skills/cura-e-selos/SKILL.md:22–29,41–48` · `bin/tests/test_codex_limite.sh:31–38,45–47` · `bin/tests/test_codex_sonda.sh:12` · `x_aval_1312_0010.txt:11`
-
-## 13/12 00:51 · sessao 9bfc06d2d295 · PAR-PELO-TURNO · construtor · origem=Code
-
-Entreguei os quatro ajustes de teste e o relatório em [app/r.md](/home/ronald/wt-codex-par-pelo-turno-004325/app/r.md:1). [nao verificado]
-
-Passaram **75 testes sem banco**, com dublês nas fronteiras do Django. Na sonda, espelho, calendário e coletor do PDF conservaram os **29 min** na saída comum e os **1.379 min** na saída C9 da madrugada seguinte, ambos no dia julgado. O calendário marcou o recorte de 29 min na batida comum. [Verificação](/home/ronald/wt-codex-par-pelo-turno-004325/app/r.md:10) [nao verificado]
-
-Os três patches aplicaram a partir da raiz e cada um derrubou uma asserção do P3. [RED-CERTO](/home/ronald/wt-codex-par-pelo-turno-004325/app/r.md:18)
-
-- **Virada sem ponta:** volta a devolver zero e perde a pendência de 1.379 min.
-- **Ponta sem instante:** remove `instante_batida` das duas pendências.
-- **Recorte só por hora:** a colisão das duas saídas às 04:59 faz a chave por instante devolver `None` onde o teste exige 29. [nao verificado]
-
-O teste da porta com ORM, os dois testes de renderização HTML do C11, o PDF renderizado, o Ruff na versão fixada, a suíte inteira e a produção ficam **[nao verificado]**. A certificação cabe ao Code, com verificação final pelo opus. [Alcance da verificação](/home/ronald/wt-codex-par-pelo-turno-004325/app/r.md:28) [nao verificado]
-
-## 13/12 00:51 · sessao 5c75174499c2 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
-
-RESUMO: bloqueia 4 | proximo: isolar Git e ESTADO e validar registros e ajudantes por chamada | onde: bin/tests/test_codex_limite.sh:29
-
-## BLOQUEIO
-
-1. **Isolamento do Git parcialmente fechado.** O `mktemp` inicial agora ignora `TMPDIR`, o `unset` elimina o `GIT_INDEX_FILE` herdado e o wrapper continua criando `DADOS` e `CAB` sob `$T/tmp`. Mas o mesmo `unset` apaga `GIT_CONFIG_GLOBAL` e `GIT_CONFIG_NOSYSTEM`. Se o chamador usava essas variáveis para isolar a configuração, o delta pode reativar a assinatura ou os hooks do host no commit do fixture. Isso pode dar vermelho com o wrapper correto ou permitir escrita fora de `$T`. A configuração efetiva do host está [nao verificado]. `bin/tests/test_codex_limite.sh:12` · `bin/tests/test_codex_limite.sh:15` · `bin/tests/test_codex_limite.sh:23` · `bin/tests/test_codex_limite.sh:51` · `bin/codex_pergunta.sh:856` · `bin/codex_pergunta.sh:888`
-
-2. **A contagem por recusa ainda admite verde indevido.** O delta pega duas linhas na primeira recusa e zero na segunda. A genérica também deixa de levar a culpa por uma linha que já faltava. Mas a segunda chamada pode apagar o primeiro registro e escrever dois próprios. O saldo continua `+1` e o ESTADO continua vendo `2 3`. Também passa uma linha com outra obra no segundo campo e `obra_teste` em um campo posterior. A busca aceita a ocorrência em qualquer posição e o ESTADO conta pelo timestamp. Confira os bytes acrescentados, preserve o prefixo do arquivo e valide a obra no segundo campo. `x_mutantes_saida.txt:3` · `bin/tests/test_codex_limite.sh:32` · `bin/tests/test_codex_limite.sh:37` · `bin/tests/test_codex_limite.sh:75` · `bin/codex_limite_estado.py:34` · `bin/codex_limite_estado.py:41`
-
-3. **A corrida das sessões foi fechada, mas o ESTADO ainda depende dos logs da cópia.** `CODEX_SESSIONS_DIR` leva as duas leituras ao fixture. A primeira execução de `--linhas` ainda chama `ler()` com a raiz do script, abre os dois logs da cópia e põe o stderr antes da contagem do fixture. Uma falha de abertura nessa primeira leitura pode dar vermelho mesmo com `2 3` correto. Rode a CLI sobre a raiz do fixture e confira seu retorno separadamente. `x_verif_l1b.md:5` · `bin/tests/test_codex_limite.sh:68` · `bin/tests/test_codex_limite.sh:69` · `bin/tests/test_codex_limite.sh:75` · `bin/codex_limite_estado.py:20` · `bin/codex_limite_estado.py:33` · `bin/codex_limite_estado.py:55` · `bin/codex_limite_estado.py:253`
-
-4. **A prova dos ajudantes e do par `ini`/`fim` ficou incompleta.** O anexo mostra que `w4` cai quando a genérica termina antes de executar o falso. Se um ajudante obrigatório faltar depois que o falso rodou e a genérica sair com `1`, o trap ainda pode gravar `fim` com `1` e o selo ficar verde. Além disso, um `fim` de outra obra ou outro PID satisfaz a busca, assim como um `fim` correto acompanhado de outro com rc diferente. Confira a presença dos ajudantes exigidos pelo caminho genérico e valide exatamente um par pela chave `(obra, hash, pid)`. `x_verif_l1b.md:7` · `x_mutantes_saida.txt:5` · `bin/tests/test_codex_limite.sh:21` · `bin/tests/test_codex_limite.sh:34` · `bin/tests/test_codex_limite.sh:36` · `bin/codex_pergunta.sh:796` · `bin/codex_pergunta.sh:814` · `bin/codex_pergunta.sh:1088`
-
-## FILA
-
-- O delta mantém o `75`, o `1` da genérica, o `2 3` do ESTADO e a busca textual pelo import. `error` e `turn.failed` continuam juntos no mesmo cenário, então perder o suporte a um deles isoladamente ainda pode passar. A sonda continua criando seu temporário sob `$R/logs`, que a jaula monta em leitura. `x_verif_l1b.md:9` · `bin/tests/test_codex_limite.sh:46` · `bin/tests/test_codex_limite.sh:57` · `bin/tests/test_codex_limite.sh:76` · `bin/tests/test_codex_sonda.sh:12` · `bin/suite_impacto_host.sh:47`
-- A troca de `wc -l` por `grep -c ''` enfraquece a checagem do terminador. Uma linha sem `\n` ao fim da segunda recusa conta no delta e pode ser completada na genérica sem mudar a contagem. A checagem antiga com `wc -l` cairia antes da genérica. Esse caso entra no bloqueio 2. `x_delta.patch:42` · `bin/tests/test_codex_limite.sh:27` · `bin/tests/test_codex_limite.sh:38` · `bin/tests/test_codex_limite.sh:62`
-
-## Leitores e escritores
-
-- O wrapper escreve os dois logs. `codex_limite_estado.py` lê ambos e alimenta `gerar_estado.py`. `gerar_codex_estado.py` usa `chamadas.log` para atribuir a origem da sessão. `disjuntor.py` usa esse log para lastro do verificador, métricas e censo. `retencao_disco.py` o consulta para decidir sobre cópias por hash. `bin/codex_pergunta.sh:814` · `bin/codex_pergunta.sh:857` · `bin/codex_pergunta.sh:1154` · `bin/codex_limite_estado.py:46` · `bin/gerar_estado.py:279` · `bin/gerar_codex_estado.py:176` · `bin/disjuntor.py:3548` · `bin/disjuntor.py:4488` · `bin/disjuntor.py:4579` · `bin/retencao_disco.py:531`
-- O falso grava `falso.log` dentro do fixture e o selo lê esse arquivo. A bateria host descobre o selo pelo padrão `test_*.sh`. `bin/tests/test_codex_limite.sh:36` · `bin/tests/test_codex_limite.sh:43` · `bin/suite_impacto_host.sh:7`
-
-O arquivo local tem o hash de blob `b1d277574…` indicado no delta e passou em `bash -n`. O verde e os nove mutantes mortos são resultados do anexo. Execução própria do selo, bateria, identidade do commit e estado de produção [nao verificado]. `x_delta.patch:2` · `bin/tests/test_codex_limite.sh:1` · `x_mutantes_saida.txt:1` · `x_mutantes_saida.txt:10`
-
-## 13/12 00:50 · sessao 8c1e0293cdff · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · sonda · origem=Code
-
-RESUMO: achado | proximo: recusar chaves duplicadas pelo dia numérico | onde: app/escala/models.py:705
-
-**1. Tipos gravados.** No anexo raspado, dos 407 tipos, **0 tinham duas chaves para o mesmo dia e 0 tinham chave fora de 0 a 6**. Portanto, **0 vínculos** nesses dois grupos. As chaves observadas eram strings de `"0"` a `"6"`. Conferência independente em produção [nao verificado].
-
-**2. Portas de gravação.** A validação converte cada chave com `int()` e barra dias fora de `0..6`. A checagem de colisão só detecta pares como `0` inteiro e `"0"` string. Duas strings como `"0"` e `"00"` passam e ficam com a grafia recebida. `app/escala/models.py:685`, `app/escala/models.py:705`, `app/escala/models.py:926`.
-
-| Porta | O que o código da cópia permite |
-|---|---|
-| Wizard | A grade gera uma chave canônica por dia. O POST aceita o objeto JSON e o repassa ao `save()`, então pode gravar `"0"` e `"00"` se ambos vierem no POST e os demais campos forem válidos. `app/templates/escala/wizard_tipo_escala.html:233`, `app/templates/escala/wizard_tipo_escala.html:306`, `app/templates/escala/wizard_tipo_escala.html:437`, `app/escala/views_wizard.py:53`, `app/escala/views_wizard.py:108`, `app/escala/services/cadastro_tipo.py:267`, `app/escala/services/cadastro_tipo.py:309`. |
-| Admin | O formulário recebe `horarios_por_dia` e a gravação passa pelo mesmo `save()`. Um JSON válido com `"0"` e `"00"` pode ser gravado. `app/escala/admin.py:8`, `app/escala/admin.py:24`, `app/escala/services/cadastro_tipo.py:376`, `app/escala/models.py:705`. |
-| Cópia | Cria o novo tipo sem copiar `horarios_por_dia`. `app/escala/services/cadastro_tipo.py:391`. |
-| Derivação | Herda o mapa do original e pode copiar aliases que já existam. Os ajustes de produção localizados mexem em horas, duração e folga, sem introduzir chaves no mapa. `app/escala/services/cadastro_tipo.py:425`, `app/escala/services/escala_auto_executor.py:61`. |
-| Aceite de folga | O aceite de folga fixa atualiza a folga do tipo e pode preservar aliases existentes. O aceite por data grava `FolgaDia`. `app/chamados/services/limbo_folgas.py:90`, `app/escala/services/cadastro_tipo.py:262`, `app/chamados/services/validacao.py:602`, `app/ponto/services/declarar_dia.py:191`, `app/escala/folgas.py:356`. |
-| Carga | O script de restauração usa `pg_restore` direto no banco e pode repor chaves presentes no dump sem passar pelo `save()`. Uso em produção e conteúdo de cargas [nao verificado]. `scripts/restore_tenant.sh:8`. |
-
-**3. Modo duração com horário por dia.** O anexo lista **15 de 100 tipos em `duracao`** com `horarios_por_dia`, somando **0 vínculos**. Conferência independente em produção [nao verificado].
-
-No quadro do DP, duas chaves equivalentes podem render dois avisos do mesmo dia quando ambas declaram pausas que violam o piso de 60 minutos. Sem pares `hii`/`hfi` no mapa, o ramo de duração percorre cada dia canônico uma vez. A gravação normal deriva `fixo` quando encontra um par no mapa. Ocorrência do aviso duplicado em produção [nao verificado]. `app/escala/models.py:245`, `app/escala/models.py:762`, `app/escala/models.py:804`, `app/escala/models.py:830`, `app/relatorios/pendencias.py:138`.
-
-## 13/12 00:45 · sessao a19df67d07a0 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
-
-RESUMO: bloqueia 3 | proximo: corrigir a limpeza, exigir a varredura na regua viva e tratar a corrida com a remocao de pacotes | onde: bin/tests/test_baixa_diferida_host.sh:29
-
-1. **Bloqueia. A limpeza nova deixa outro selo da bateria vermelho.** O `trap` usa `rm -r -- "$prova"`, que o `test_rm_com_guarda.sh` acusa por faltar `${prova:?}`. Com `mktemp -d` normal, o alvo é a pasta recém-criada. Se o comando devolver sucesso com uma pasta preexistente, `-d` também passa e o `trap` pode apagar o conteúdo alheio. O ensaio relatado cobriu erro e caminho inexistente. `bin/tests/test_baixa_diferida_host.sh:27`, `bin/tests/test_rm_com_guarda.sh:41`, `bin/tests/test_rm_com_guarda.sh:64`, `bin/tests/test_rm_com_guarda.sh:432`, `x_relatorio.md:24`.
-
-2. **Bloqueia. A régua viva perdeu a exigência da `.esteira`.** A base falhava quando a pasta faltava. O integrador chama a régua na árvore viva, e a régua chama o selo sem exigir `BAIXA_EXIGE_ESTEIRA=1`. Se a pasta sumir, o selo pode sair verde só com a prova sintética. Com a pasta presente, continuam a varredura pelo carimbo e por `core/juizes.py` e as cinco checagens antigas. `bin/tests/test_baixa_diferida_host.sh:27` na base, `app/core/integrador_lote.py:28`, `app/core/integrador_lote.py:242`, `app/core/integrador_lote.py:375`, `bin/regua.sh:138`, `bin/tests/test_baixa_diferida_host.sh:46`, `bin/tests/test_baixa_diferida_host.sh:61`, `bin/tests/_baixa_ofensores.py:30`.
-
-3. **Bloqueia. A remoção normal de um pacote pode gerar vermelho sem ofensa.** Se `--apagar-residuo` remover um pacote regular entre o `lstat()` e o `open()`, o helper propaga `FileNotFoundError` e o selo falha. A base pulava a entrega que desaparecesse antes da leitura. O entregador atual grava `mudados` como lista e publica o JSON por troca atômica. Uma entrega regular nesse formato passa enquanto estiver disponível para leitura. Ocorrência em produção [nao verificado]. `bin/esteira_classes.py:196`, `bin/esteira_classes.py:224`, `bin/tests/_baixa_ofensores.py:19`, `bin/tests/_baixa_ofensores.py:46`, `bin/tests/_baixa_ofensores.py:22` na base, `bin/tests/test_baixa_diferida_host.sh:47`, `bin/entregar.sh:25`.
-
-**Saída e chamadores.** A saída direta avisa que só rodou a prova sintética. A bateria descarta a saída dos selos verdes e imprime apenas a contagem, então esse resumo é insuficiente como prova de varredura real. Na cópia, o chamador encontrado do helper já passa o caminho. A régua e a bateria decidem pelo rc e exibem a saída em falha. Dependência externa do caminho fixo ou do texto antigo [nao verificado]. `bin/tests/test_baixa_diferida_host.sh:35`, `bin/tests/test_baixa_diferida_host.sh:47`, `bin/tests/test_baixa_diferida_host.sh:57`, `bin/suite_impacto_host.sh:13`, `bin/suite_impacto_host.sh:23`, `bin/regua.sh:138`.
-
-**Mutantes.** Alvo trocado, filtro removido e legado carimbado por padrão mudam a lista esperada. Os dois últimos morrem pelo mesmo pacote legado. O mutante do erro do helper troca o vermelho por verde, e o do molde retira a checagem que acusaria a troca do carimbo. **Fila:** o ensaio da prova pulada força erro no `mktemp`, então demonstra a guarda de criação. Para demonstrar a execução da prova em si, o caso deve deixar a criação passar e exigir o resultado da prova. Execuções independentes [nao verificado]. `bin/tests/test_baixa_diferida_host.sh:27`, `bin/tests/test_baixa_diferida_host.sh:31`, `bin/tests/test_baixa_diferida_host.sh:46`, `bin/tests/test_baixa_diferida_host.sh:69`, `x_relatorio.md:34`, `x_relatorio.md:38`.
-
-**Pouso.** O RED relatado usou uma base com caminhos reescritos. A dispensa do aval exige os dois SHAs, os dois rc, as duas saídas byte a byte na mesma montagem e o diff confrontado com os arquivos lidos. Essas provas, o hash da cópia e a inteira certificada ficam [nao verificado]. `x_relatorio.md:13`, `x_relatorio.md:41`, `x_aval_corrigido.txt:3`. [nao verificado]
-
-## 13/12 00:44 · sessao 6ed13f1f06b0 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: eliminar o aviso duplicado e fechar a prova dos REDs contra 7f73a7391 | onde: app/escala/models.py:769
-
-Os 12 blobs alterados conferem com o diff anexado. A cópia veio sem metadados Git, então a identidade do commit inteiro e de seu pai está [nao verificado]. O recorte registra 180 testes verdes na c41 e quatro falhas esperadas contra a c40. Suíte inteira, leitura final e resultado dos mutantes [nao verificado]. `x_diff_base_c41.patch:1` · `x_diff_c40_c41.patch:1` · `x_red_recorte.txt:2` [nao verificado]
-
-## BLOQUEIO
-
-1. **A c41 pode repetir a ocorrência do mesmo dia dentro da linha do tipo.** Reproduzi em memória com uma semanal que trabalha na segunda, padrão `08:00–12:00`, modo `duracao`, duração 59 e flag desligada. No HPD, use `'0'` e `'00'`, ambos de `07:00–07:00`, com janela de 60 em `'0'` e de 59 em `'00'`. A escrita recusa pelo mesmo motivo nas duas voltas, `horarios_por_dia[00]: intervalo de 59min…`. Na c40 o quadro emitia `Seg: 59/60` uma vez. Na c41, a janela de `'00'` vira `Seg` e a duração agora elegível de `'0'` vira a mesma ocorrência. O filtro por PK mantém um único `<tr>`, com dois avisos iguais. A duplicação desse caso nasceu na c41, e a base ainda não tinha o quadro. O produtor demonstrado do estado misto é o `update()` do teste. Admin, wizard e derivação completa gravam `fixo` quando há par completo. O produtor real do legado está [nao verificado]. O GET só projeta dados, sem gravar cadastro, dinheiro ou exportada. `app/escala/models.py:705` · `app/escala/models.py:762` · `app/escala/models.py:769` · `app/escala/models.py:822` · `app/relatorios/pendencias.py:138` · `app/escala/views.py:124` · `app/templates/escala/tipos_lista.html:39` · `app/escala/models.py:241` · `app/escala/tests/test_hpd_art71.py:292` · `x_diff_c40_c41.patch:1`
-
-2. **Parte da prova exigida contra `7f73a7391` falha antes da asserção da regra.** O RED de modelo do HPD integral chega à asserção e encontra o aceite antigo. O GET exige uma chave de contexto que a base ainda não produzia. No teste de duração textual, o `clean()` da base compara o texto bruto com o piso inteiro e levanta `TypeError`, enquanto o teste espera `ValidationError`. O recorte registra `ERROR` nesses dois testes contra a base. Contra a c40, as quatro falhas correspondem aos pontos esperados. A pendência é da prova pedida na c41 e precisa registrar separadamente a ausência do quadro, a exceção histórica e a perda de recusa da c40. É defeito de entrega de teste, sem produtor em produção ou efeito em cadastro, dinheiro ou exportada. `app/escala/tests/test_intervalo_piso_art71_cadastro.py:486` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:506` · `app/escala/tests/test_hpd_art71.py:305` · `x_diff_base_c41.patch:1` · `x_red_recorte.txt:3` · `x_contrato_brief_c41.md:1`
-
-## Decisões da c41 e os três bloqueios da c40
-
-| Decisão | Estado e prova |
-|---|---|
-| **D1** | **Parcial.** Saiu `< 1440`. Para a chave canônica isolada, janela 60 e duração 59 agora recusam em `clean()` e `full_clean()` e geram uma ocorrência no GET. Duração 60 passa e retira o aviso. O primeiro bloqueio da c40 fecha no caso original. A garantia de uma ocorrência por dia fica parcial pelo caso de duas chaves acima. `app/escala/models.py:769` · `app/escala/models.py:822` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:486` · `app/escala/tests/test_hpd_art71.py:292` |
-| **D2** | **Entregue.** `to_python()` verifica `'59'` sem atribuir à instância e o juiz lê 59. `'abc'` sai antes do medidor e conserva o erro `invalid` do campo em `full_clean()` e `save()`. Em 4 h a guarda retorna antes da conversão. Fecha o segundo bloqueio da c40. `app/escala/models.py:609` · `app/escala/models.py:926` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:506` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:534` |
-| **D3** | **Parcial.** Os controles e as três portas estão no recorte verde. O recorte contra a c40 fiscaliza as duas mudanças. A prova contra a base da obra fica parcial pelo bloqueio 2. `app/escala/tests/test_intervalo_piso_art71_cadastro.py:486` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:506` · `app/escala/tests/test_hpd_art71.py:292` · `x_red_recorte.txt:2` · `x_red_recorte.txt:3` |
-| **D4** | **Entregue.** A extração do preparo do GET conserva as asserções de folga e `'01'`. Continuam as de sobreposição, contiguidade, limite da saída e erro de campo para `'abc'`. `app/escala/tests/test_hpd_art71.py:244` · `app/escala/tests/test_hpd_art71.py:264` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:439` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:464` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:534` |
-| **D5** | **Entregue no delta.** A mudança de produção está nos dois pontos do modelo. As portas e o cálculo continuam nos caminhos históricos. `x_diff_c40_c41.patch:1` · `app/escala/models.py:609` · `app/escala/models.py:769` · `app/ponto/juiz_batida.py:161` · `app/escala/services/cadastro_tipo.py:309` · `app/relatorios/pendencias.py:138` |
-| **D6** | **Entregue como artefato anexado.** Os dois `R_*` e os quatro `Q_*` da c40 estão no anexo. O terceiro bloqueio da c40 fecha quanto à entrega, com o destino em `logs/` autorizado. Aplicabilidade nesta cópia e mortes por execução [nao verificado]. `x_mutantes_c41.txt:1` · `x_contrato_brief_c41.md:1` · `app/escala/models.py:609` · `app/escala/models.py:769` · `app/escala/models.py:830` |
-
-## Ordem, aceites e quadro do DP
-
-- **Ordem.** `clean()` segue semanal → forma e piso explícito de cada HPD na ordem do mapa → piso antecipado do padrão → geometria original do primeiro par → tipo-base e hierarquia → colisão → geometria da segunda pausa → guarda longa. A base terminava na hierarquia e media os integrais como zero. A c40 já tinha a ordem atual. A c41 recupera as recusas da duração textual e da duração aplicável ao HPD integral nos pontos previstos. `full_clean()` valida os campos e `save()` deriva o modo antes de chamá-lo. O Admin deriva no formulário. `x_diff_base_c41.patch:1` · `x_diff_c40_c41.patch:1` · `app/escala/models.py:356` · `app/escala/models.py:758` · `app/escala/models.py:920` · `app/escala/admin.py:8`
-- **Padrão, HPD, janela e duração.** Até 240 min, piso zero. De 241 a 360, piso 15 onde já valia, medindo só o primeiro par escalar. Acima de 360, piso 60, com soma dos dois pares escalares completos e tipados quando há primeiro par, zero para janela fixa ausente onde a guarda longa se aplica e duração declarada quando aplicável. A flag dispensa só o piso 60. O padrão integral com pausa explícita é julgado mesmo sob sete HPDs. Integral sem pausa padrão pode passar se os sete HPDs cobrem os dias. Os testes de 360/361, soma curta e longa e padrão integral pelas portas continuam presentes. `app/escala/models.py:16` · `app/escala/models.py:594` · `app/escala/models.py:725` · `app/escala/models.py:784` · `app/escala/models.py:800` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:227` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:282` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:355`
-- **Calendário, folga e legado.** O par explícito entra antes do calendário, inclusive em folga e sob `'01'`. Para completar jornada longa, todo weekday é elegível em 12x36 e 24x48. A semanal consulta os dias declarados, 5x2 e 6x1 consultam a folga, e a personalizada usa a presença do weekday no mapa da guarda. O leitor operacional personalizado conserva a chave textual e o leitor de marcos conserva a busca textual ou inteira. Colisão inteiro/texto canônico vem depois do piso explícito. Os seis HPDs falsos são tratados como ausentes e `{'0': None}` mantém presença operacional com recusa de forma. `app/escala/models.py:231` · `app/escala/models.py:676` · `app/escala/models.py:705` · `app/escala/models.py:804` · `app/escala/models.py:944` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:139` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:837` · `app/escala/tests/test_hpd_art71.py:336`
-- **Pontas e segundos.** O HPD exige as duas pontas do turno e, se há pausa, as duas pontas dela. No escalar, meio par não forma janela. `full_clean()` preserva o erro do campo para hora inválida, e o Admin preserva o erro do formulário. A jornada de pontas iguais e `07:00:59→07:00:00` valem 1440. `07:00:00→07:00:59` vale zero. A segunda pausa confere limites, sobreposição e contiguidade com segundos. A duração usa minutos e a geometria histórica do primeiro par ainda recusa retorno à entrada. O leitor de faixa continua delegando a `_parse_hora()` e obtém os marcos de `CelulaDia.chaves_do_turno()`. `app/escala/models.py:224` · `app/escala/models.py:625` · `app/escala/models.py:684` · `app/escala/models.py:713` · `app/escala/models.py:742` · `app/escala/models.py:1798` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:248` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:794`
-- **Escrita × quadro.** O DP e seu alias veem um tipo por PK, com início e fim inclusivos e modo gravado. A escrita pode recusar piso 15 ou geometria e o quadro omitir o tipo, conforme seu recorte de piso 60. No sentido inverso, o wizard grava a semanal curta com `'0,1,'` e o DP acusa CSV ilegível. Uma edição também pode passar ao derivar `fixo` de um legado que o DP acusa em `duracao`. A duplicação indevida da c41 é a do bloqueio 1. O 500 herdado por CSV fora da faixa está na fila abaixo. `app/escala/views.py:121` · `app/colaboradores/mixins.py:79` · `app/escala/alimentacao.py:227` · `app/relatorios/pendencias.py:138` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:752` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:191` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:261`
-
-## Chamadores, unidades e efeito em produção
-
-| Campo ou função | Escrita e leitura |
-|---|---|
-| **Pontas, HPD, modo, duração, flag e `minutos_jornada`** | Wizard e Admin escrevem horas civis e HPD por weekday. A duração é em minutos. A flag é booleana e chega à ata. Cópia leva os pares escalares e usa defaults para HPD, duração e flag. Derivação clona e aplica ajustes. `save()` e Admin usam `derivar_intervalo_modo()`. A guarda usa jornada **bruta** em minutos. O wizard calcula `minutos_jornada` **líquidos** nas criações aplicáveis, e o DNA congela esse campo e os marcos da data real do turno. `app/escala/models.py:49` · `app/escala/models.py:102` · `app/escala/admin.py:8` · `app/escala/services/cadastro_tipo.py:207` · `app/escala/services/cadastro_tipo.py:240` · `app/escala/services/cadastro_tipo.py:267` · `app/escala/services/cadastro_tipo.py:281` · `app/escala/services/cadastro_tipo.py:391` · `app/escala/services/cadastro_tipo.py:425` · `app/ponto/management/commands/gerar_celulas.py:88` · `app/ponto/juiz_batida.py:438` |
-| **Ciclo, CSVs, tipo-base, pai, nível e vigência** | Wizard/Admin e cópia ou derivação abastecem o cadastro. O aceite de folga também chama `salvar_tipo()`. O modelo valida pai e tipo-base e deriva nível. A data fixa serve para perguntar weekdays nominais. Vínculo, âncora e célula resolvem a data civil efetiva. A porta de vínculo escreve tipo, início, fim e estado ativo. O quadro lê a data local e exibe código, descrição e editabilidade. `app/escala/services/cadastro_tipo.py:262` · `app/chamados/services/limbo_folgas.py:91` · `app/escala/models.py:362` · `app/escala/models.py:803` · `app/escala/models.py:891` · `app/core/datas_cravadas.py:39` · `app/colaboradores/services/vinculo.py:289` · `app/colaboradores/services/vinculo.py:839` · `app/escala/alimentacao.py:240` · `app/escala/views.py:121` |
-| **Funções mudadas ou removidas** | O gerador atende `clean()`, o quadro via `violacoes_intervalo_piso_legal()` e o validador de HPD mantido para o teste W6x1. Forma, tipagem, leitura da pausa, geometria e colisão são auxiliares internos. `_parse_hora()` segue nos marcos e na régua do espelho. A busca por `_hpd_declara_intervalo`, `_piso_padrao`, `_intervalos_longos_descobertos` e `_minutos_desde` retornou zero chamadores Python na cópia. `app/escala/models.py:214` · `app/escala/models.py:335` · `app/escala/models.py:356` · `app/escala/models.py:672` · `app/escala/models.py:758` · `app/escala/models.py:830` · `app/escala/tests/test_w6x1_horario_por_dia.py:43` · `app/escala/utils.py:275` · `app/relatorios/pendencias.py:138` |
-| **Ata, motor, espelho e folha** | Só a guarda chama `intervalo_cadastrado(..., cadastro=True)`. Ata, motor, calculador, alimentação e `diff_calculador` continuam no ramo histórico. O62 passa `celula.data`. A exportação consulta a ata e o histórico serve o TXT gravado. Para o mesmo dado persistido, o diff preserva os caminhos que determinam dia de trabalho, célula, espelho e número de folha. Uma edição aceita pode regenerar pela porta existente, que barra dias exportados. Efeito efetivo na sonda [nao verificado]. `app/escala/models.py:623` · `app/ponto/juiz_batida.py:161` · `app/ponto/juiz_batida.py:375` · `app/ponto/juiz_batida.py:417` · `app/ponto/motor_calculo_v2.py:934` · `app/ponto/calculador/periodo.py:514` · `app/ponto/calculador/alimentacao.py:471` · `app/ponto/management/commands/diff_calculador.py:170` · `app/escala/services/cadastro_realidade.py:300` · `app/ponto/portas/celula.py:332` · `app/folha/export.py:1276` · `app/folha/views.py:536` |
-
-**Sonda e HTTP.** A sonda mostra 407 tipos, 48 mapas sem conteúdo aberto, 63 flags ligadas, `548` com pausas de 85+85 e `590` em `fixo`, zero e flag desligada. A jornada aplicável da `590`, sua identidade com a `157`, um legado integral gravado em duração e algum cadastro real comprovadamente válido que passe a recusar estão [nao verificado]. A `157` do teste é sintética. O wizard apresenta `ValidationError` como mensagem, a cópia e o aceite de folga também interceptam a recusa, e a derivação automática salva antes de trocar o vínculo. O `save()` posterior ao formulário do Admin deixaria uma exceção escapar, mas um POST que passe no formulário e receba uma nova recusa da c41 nesse `save()` está [nao verificado]. `x_sonda_prod_1606.txt:2` · `x_sonda_prod_1606.txt:8` · `x_sonda_prod_1606.txt:25` · `x_sonda_prod_1606.txt:33` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:191` · `app/escala/views_wizard.py:107` · `app/escala/views.py:164` · `app/chamados/services/limbo_folgas.py:91` · `app/escala/services/escala_auto_executor.py:101` · `app/escala/admin.py:24` · `app/escala/services/cadastro_tipo.py:376`
-
-**Autoridade.** A tabela de pisos, o derivador de modo e o medidor de pausa têm um dono cada. A comparação em `:769` consulta a mesma tabela para decidir se a duração ainda precisa ser julgada. A projeção usa o gerador comum e a leitura estrita de CSV já existente. O fallback operacional do juiz permanece no ramo histórico. O diff fica na trava e no aviso, sem mudança em `fabrica_da_celula.py`, pautas ou fechamento. `app/escala/models.py:6` · `app/escala/models.py:241` · `app/escala/models.py:623` · `app/escala/models.py:769` · `app/escala/models.py:830` · `app/relatorios/pendencias.py:144` · `app/ponto/juiz_batida.py:165` · `x_diff_base_c41.patch:1`
-
-## FILA
-
-- **CSV e 500 herdados.** Uma variante semanal de pontas distintas com CSV `'7'` pode ser gravada pelo wizard. A conversão estrita aceita o inteiro e o render antigo pode estourar em `_WD[7]`, fora da captura do quadro. Outra rota herdada é criar comercial ou turno partido com texto inválido numa ponta usada pela conta pré-modelo. O `ValueError` desse cálculo escapa da captura do wizard. `'abc'` no campo de *duração* do POST é ignorado pelo serviço. São caminhos da base com produtor HTTP. O erro por si não grava dinheiro, exportada ou dado silenciosamente. Ocorrência real [nao verificado]. `app/escala/services/cadastro_tipo.py:240` · `app/escala/services/cadastro_tipo.py:264` · `app/escala/services/cadastro_tipo.py:285` · `app/escala/views_wizard.py:107` · `app/escala/models.py:433` · `app/escala/models.py:961` · `app/templates/escala/tipos_lista.html:116`
-- **Legado, gravação parcial e geometria geral do HPD.** As portas completas podem gravar chaves textuais legadas e HPD com pausa fora do turno se o piso passar. A reclassificação parcial grava só `tipo_base` e pode conservar modo e HPD já existentes. Esses caminhos vêm da base e ficaram na fila. O gerador pode usar os marcos gravados em dias trabalhados. Corrupção, valor de folha ou exportada afetados [nao verificado]. `app/escala/models.py:676` · `app/escala/models.py:920` · `app/escala/services/cadastro_tipo.py:118` · `app/escala/services/cadastro_tipo.py:267` · `app/ponto/management/commands/gerar_celulas.py:88` · `x_contrato_brief_c41.md:1`
-- **SDF, CCT e provas de pouso.** A guarda lê a flag e o quadro orienta conferir SDF. A sonda traz `campos_sdf: []`. O produtor que identifique SDF, a primeira regra na ABRANGÊNCIA, a restauração exata das fixtures da c14 e o novo Opus final estão [nao verificado]. O contrato põe a implementação de SDF/CCT na fila. O aviso por si não grava dado nem dinheiro. `app/escala/models.py:599` · `app/templates/escala/tipos_lista.html:35` · `app/docs/LEIS.md:81` · `x_sonda_prod_1606.txt:40` · `x_aval_desenho_1225.txt:1` · `x_contrato_brief_c41.md:1`
-
-## Mutantes e força da prova
-
-- **Os dois `R_*` têm asserção que morde.** `R_01` perde a recusa em `clean()` e `full_clean()` e a ocorrência no GET. `R_02` perde a recusa em `clean()` direto. `full_clean()` e `save()` com `'59'` já recusavam na c40 após a conversão do campo, portanto são controles de preservação. Os quatro `Q_*` têm testemunhas no GET, no POST integral, na geometria com segundos e no erro de campo da jornada longa. Mortes por execução [nao verificado]. `app/escala/tests/test_intervalo_piso_art71_cadastro.py:439` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:486` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:506` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:534` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:713` · `app/escala/tests/test_hpd_art71.py:292` · `x_mutantes_c41.txt:1`
-- **Sobreviventes por inspeção.** Um mutante que restaure a duração do integral apenas em ciclo semanal passaria pelos novos testes, ambos semanais. Outro que converta texto apenas acima de 360 min passaria pelos exemplos de 8 h e 4 h, mas aceitaria `'14'` em `clean()` direto de 5 h. O GET novo usa uma chave só e fica verde com a duplicação do bloqueio 1. O controle de `'00'` também fica verde se essa entrada for simplesmente ignorada. São lacunas de prova, sem produtor próprio nem efeito direto em dinheiro ou exportada. `app/escala/models.py:609` · `app/escala/models.py:769` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:486` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:506` · `app/escala/tests/test_hpd_art71.py:15` · `app/escala/tests/test_hpd_art71.py:292`
-- **Asserções anteriores.** O delta c41 preserva as da c40. No diff integral, o negativo de HPD em `full_clean()` da base foi substituído por `save()` com mensagem exata, e perdeu-se o controle positivo de `full_clean()` na instância inédita antes da derivação do modo. O teste O62 conserva número e fonte e troca a janela do sábado de 60 para 15 para distinguir a leitura histórica do override. `x_diff_base_c41.patch:1` · `x_diff_c40_c41.patch:1` · `app/escala/tests/test_hpd_art71.py:31` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:167` · `app/ponto/tests/test_o62_pausa_sem_marco_no_dia.py:157`
-
-_2663 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2670 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

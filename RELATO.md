@@ -3700,6 +3700,20 @@ DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script
 DESPACHO SAIDA-NOTURNA-NO-DIA-CERTO: verif_c44 -> Codex verificador
 - 01:25 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l2c/r.rc (01:20 rc=0): matriz 12/12 em /tmp, dois mutantes mortos, jaula verde; commit 29d2c0452
 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
+- 01:29 colhido ATOMICIDADE-PORTA-NO-MAIN verif_c3/r.rc (01:24 rc=0): bloqueia 3, os tres procedentes (backfill perde a recusa por dia se o SQL da trava cair; a foto de folgas executa o FOR UPDATE fora do bloco da porta; a guarda de autocommit muda a chamada vazia). A volta_c3 segue, so para mostrar os vermelhos que restam
+- 01:29 DESPACHO ATOMICIDADE-PORTA-NO-MAIN: construtor_c4 -> Codex construtor
+- 01:34 colhido PAR-PELO-TURNO construtor_he_c18/r.rc (01:29 rc=0): ponta de HE vale o minuto liquido que a decisao libera (625, era 500), teto do TXT separa o C9, 3 orfaos fora; commit 7d2f8fced; censo de ajudantes 16 -> 15
+- 01:34 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN laco_l1f/r.rc (01:27 rc=0): DECIDIDO PELA LEI-AKITA 1, 5 e 6: redesenhar com a l1g, mais a prova de que o codex falso executa antes do wrapper | contestavel
+- 01:34 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l2c/r.rc (01:27 rc=0): verde, 0 bloqueios; l2 29d2c0452 pronta para o comboio
+- 01:34 PAR-PELO-TURNO: recorte da c17 cancelado (volta superada, job 1213012959_9bab9ee9); no ar recorte_he_c18 -> verif_he_c18a e verif_he_c18b -> inteira_he_c18
+- 01:41 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l3/r.rc (01:33 rc=0): test_codex_sonda verde na jaula; commit 17b46462e; l1h commit 9bcd67d65; os dois selos agora param se o codex falso nao executa (isca chamada 0x com a conferencia e 3x sem); no ar verif_l1h e verif_l3
+- 01:41 colhido RAIOX-DIAS-DERIVA construtor_c6/r.rc (01:29 rc=0): texto de ferias com batida le quantidade_dias_retidos; commit 2191585fb; no ar recorte_c6 -> verif_c6
+- 01:41 colhido ATOMICIDADE-PORTA-NO-MAIN volta_c3/r.rc (01:35 rc=1): 65 vermelhos, 64 de dubles de atomic sem savepoint e 1 de fixture sem usuario; curados na c4
+- 01:41 colhido ATOMICIDADE-PORTA-NO-MAIN construtor_c4/r.rc (01:38 rc=0): 3 bloqueios da c3 tratados; commit efe1e158f; no ar recorte_c4 -> verif_c4
+- 01:44 ATOMICIDADE-PORTA-NO-MAIN recorte_c4: parei e relancei o meu recorte, que tinha nascido com a lista de testes da candidata vazia; job 1213014207_efe1e158 da pista cancelado
+- 01:46 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l3/r.rc (01:44 rc=0): bloqueia 2, os dois procedem e fecharam no commit 71e703bef (ARGVLOG fixo na partida, nome proprio para a captura do ambiente); provas repetidas no blob final e verif_l3b no ar
+- 01:46 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1h/r.rc (01:42 rc=0): bloqueia 2; item 2 procede e fechou com logs/SELOS-DE-HOST-VERMELHOS-NO-MAIN/prova_par/l1/par.txt (mesma jaula, main rc 1, l1h rc 0); item 1 DESCARTADO: a main ja deixa o resto do PATH na busca do codex, entao nao e regressao da fatia, e a conferencia de partida ja e mais forte que a main; vai anexo ao opus final. Sem construtor novo, o laco nao se aplica
+- 01:46 colhido EMENDA-V3-1212-2015 censo_e2/r.rc (01:44 rc=0): test_censo_antes_da_vaga verde no b6f833100; segue nvagas_e2
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
@@ -8925,6 +8939,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 01:44:05 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:4cb3849104 (1494 car., na trilha privada)
 
 **12/12 22:05:05 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:40dc83f92a (38 car., na trilha privada)
 
