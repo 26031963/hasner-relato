@@ -1,7 +1,18 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 22:46** · publicado em **12/12/2026 22:47** (UTC-3)
+> Ultima resposta processada: **12/12/2026 22:51** · publicado em **12/12/2026 22:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 22:51 · sessao 4886ce2896f4 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
+
+A c40 está implementada. A escrita e o quadro do DP usam a mesma sequência de candidatas. A guarda julga o HPD integral explícito em folga e sob a chave `01`, confere a geometria do segundo par em segundos e preserva o erro de campo da duração inválida. `models.py` ficou **47 linhas menor**, com 103 adições e 150 remoções. [models.py:753](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-204659/app/escala/models.py:753) · [r.md:7](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-204659/app/r.md:7)
+
+- **D2** omite o HPD integral em folga semanal ou sob chave legada. Os testes exigem recusa de 59 minutos, aceite de 60 e a ocorrência correspondente no GET do DP. [Mutante D2:4](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-204659/app/mutantes_c40/d2-hpd-integral.patch:4) [nao verificado]
+- **D3** trunca os horários ao minuto na geometria. Os testes distinguem sobreposição, contiguidade e término após a saída do turno. [Mutante D3:4](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-204659/app/mutantes_c40/d3-segundos.patch:4) [nao verificado]
+- **D4** mede antes de decidir o piso e repassa `abc` ao `int()` do juiz. O teste exige `ValidationError` de `intervalo_duracao_min` em `full_clean()` e `save()`, para 240 e 480 minutos. [Mutante D4:4](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-204659/app/mutantes_c40/d4-duracao.patch:4) [nao verificado]
+- **D1** retira o HPD integral apenas do quadro. A escrita continua recusando 59 minutos e o GET perde a ocorrência exigida. [Mutante D1:4](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-204659/app/mutantes_c40/d1-candidatas-divergentes.patch:4)
+
+Os quatro patches passaram em `git apply --check`. As sondas isoladas em memória reproduziram as diferenças esperadas e compararam 504 combinações de jornadas comuns com a base. A certificação dos REDs e dos mutantes pelo Code, a suíte com banco, a execução integrada do POST e do GET, o opus verificador e os efeitos em produção ficam [nao verificado]. [r.md:16](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-204659/app/r.md:16) [nao verificado]
 
 ## 12/12 22:46 · sessao ef891ef302a1 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
 
@@ -460,52 +471,4 @@ Na recusa, a sonda mede depois dos timers enfileirados pelo POST e de um quadro 
 
 Conferi a sintaxe Python, a preservação dos corpos dos testes e das asserções, e a aplicação isolada dos patches com `git apply --check`. A suíte no Chromium e o RED efetivo de cada mutante ficam [nao verificado] para certificação pelo Code. [Conferência local](/home/ronald/wt-codex-ausencia-efeito-pos-salvar-fila-215558/app/r.md:16) [nao verificado]
 
-## 12/12 21:52 · sessao d468fee6e88e · AUSENCIA-EFEITO-POS-SALVAR-FILA · verificador · origem=Code
-
-RESUMO: bloqueia 1 | proximo: cobrir recarga e fechamento adiados no teste de recusa | onde: app/core/tests/test_smoke_clique_ausencia_efeito.py:97
-
-## BLOQUEIO
-
-**4. A sonda encerra cedo demais para provar que a página fica aberta após a recusa.** Ela tira uma única fotografia, uma microtarefa depois do clique. Nesse instante, o aviso pode estar correto e o painel aberto, com uma recarga ou um fechamento já enfileirados para depois. O Node aceita essa primeira medição como pronta. O detector também filtra apenas eventos de navegação do tipo `reload`. Uma mutação que mantenha o aviso e agende `location.reload()` para uma tarefa posterior é um contraexemplo por leitura do código. A execução desse mutante adicional fica [nao verificado]. `app/core/tests/test_smoke_clique_ausencia_efeito.py:35`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:73`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:95`, `app/core/tests/smoke_feriado_chromium.js:61`
-
-## Verificação
-
-**1. Template real, respostas do navegador simuladas.** O cliente Django renderiza `ponto/ausencias.html` e o parcial real do painel. O Chromium clica na linha e no botão do formulário, cujo `onsubmit` chama `salvarAusencia` do próprio template. A sonda intercepta o GET do painel e devolve o HTML já renderizado. No POST, ela devolve um `Response` de corpo vazio. Nos casos de recusa, status e cabeçalhos vêm das fixtures. `app/core/tests/test_smoke_clique_ausencia_efeito.py:79`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:92`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:128`, `app/templates/ponto/partials/painel_ausencia.html:148`, `app/templates/ponto/ausencias.html:246`
-
-- **HTTP sem tipo de erro.** A fixture tem status `422`, `HX-Trigger` com `showToast: {}` e nenhum `X-Campo-Erro`. Isso exercita o texto genérico de `!r.ok`. O `422` e o toast vazio são sintéticos. `app/core/tests/test_smoke_clique_ausencia_efeito.py:210`, `app/templates/ponto/ausencias.html:264`, `app/ponto/views.py:3057`, `app/core/respostas.py:159`
-- **2xx com tipo de erro.** A fixture tem status `200`, `HX-Trigger` com `showToast.tipo='erro'` e `msg`, e `X-Campo-Erro: data`. Os cabeçalhos têm a estrutura da recusa real. O status real é `204`, e a view monta a mensagem a partir da exceção. `app/core/tests/test_smoke_clique_ausencia_efeito.py:218`, `app/ponto/views.py:3057`, `app/core/respostas.py:146`, `app/core/respostas.py:159`
-
-**2. O 204 continua provando o mesmo.** A comparação usa a base mostrada em `x_diff.patch`. A conferência independente do commit-base fica [nao verificado]. `app/core/tests/test_smoke_clique_ausencia_efeito.py:136`
-
-| Antes e depois, asserção por asserção | Linhas da candidata |
-|---|---|
-| Chromium obrigatório. Página com HTTP `200` e template `ponto/ausencias.html`. Painel antes e depois contém `Salvar alteracoes`. | `app/core/tests/test_smoke_clique_ausencia_efeito.py:128`, `:136`, `:156` |
-| POST Django com HTTP `204` e toast `sucesso`. Banco com tipo `falta` e status `aprovada`. Antes, o dublê fixava `204` após a asserção. Agora, repassa o status já conferido. | `app/core/tests/test_smoke_clique_ausencia_efeito.py:148` |
-| Processo com retorno `0`, saída preenchida e sem `motivo`. No clique, efeito inicial `abonado/ABONA`, tipo enviado `falta`, data da fixture e `HX-Request: true`. URL final igual à inicial. | `app/core/tests/test_smoke_clique_ausencia_efeito.py:181` |
-| Lista sem filtro de efeito com `descontado/DESCONTA`, chips `[0, 1, 0]`, uma aprovada, painel aberto, tipo `falta` no painel e `pronto=True`. | `app/core/tests/test_smoke_clique_ausencia_efeito.py:191` |
-| Filtro `Abona` com linha ausente, chips `[0, 1, 0]`, zero aprovadas, `Abona` ativo, tabela vazia, painel fechado e `pronto=True`. | `app/core/tests/test_smoke_clique_ausencia_efeito.py:200` |
-
-Nos dois casos de sucesso, o argumento da URL continua presente. O runner exige o GET aceito e a medição no documento com novo `loaderId`. `app/core/tests/test_smoke_clique_ausencia_efeito.py:174`, `app/core/tests/smoke_feriado_chromium.js:61`
-
-**3. Os dois mutantes caem pela regra.** O anexo registra 9 testes verdes na candidata e estas duas falhas de navegador. `x_red_c1.txt:2` [nao verificado]
-
-- **`sem-status-http`** deixa o `422` sem entrar na recusa. O aviso fica `''` e cai na comparação com `Nao salvou (erro 422). Nada foi alterado.` `x_red_c1.txt:3`, `app/templates/ponto/ausencias.html:259`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:214`
-- **`sem-tipo-erro`** deixa o `200` sem entrar na recusa. O aviso fica `''` e cai na comparação com `Data fora do recorte.` O `ERROR` adicional do teste textual é esperado. `corpo.index("t.tipo === 'erro'")` procura justamente o trecho retirado e, pelo código, levanta `ValueError`. O recorte registra o `ERROR`. O traceback completo fica [nao verificado]. `x_red_c1.txt:6`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:227`, `app/ponto/tests/test_aus_salvar_erro.py:71`
-
-**5. A medição normal avança por eventos.** A sonda espera o formulário com `MutationObserver` e depende da ordem das microtarefas do `fetch` já resolvido. Os testes usam dados do `TestCase`, invalidam o cache na entrada e na limpeza e lançam o Chromium com perfil temporário próprio. A inspeção encontrou zero `sleep`, `skip` ou `except` novos. A falta de Chromium falha na asserção. `app/core/tests/test_smoke_clique_ausencia_efeito.py:54`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:88`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:106`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:136`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:165`, `app/core/tests/smoke_feriado_chromium.js:18`
-
-O CDP serve as respostas pelo pipe e bloqueia destinos externos. Há prazos herdados de 30 s no Node e 120 s no Python. O de 30 s também pode publicar a medição antiga para diagnosticar um sucesso sem GET. O `except` do apoio Python também é herdado e relança o erro. `app/core/tests/smoke_feriado_chromium.js:180`, `app/core/tests/smoke_feriado_chromium.js:214`, `app/core/tests/smoke_feriado_chromium.js:225`, `app/core/tests/smoke_processo.py:12`, `app/core/tests/smoke_processo.py:53`
-
-**6. A view devolve `204` com tipo `erro` na recusa de negócio.** Data inválida levanta `ValueError` com o campo `data`. Sobreposição levanta `AusenciaInvalida`, que a view também mapeia para `data`. O `except` chama `resposta_acao(ok=False)`, que, com `HX-Request: true`, gera `204` e `HX-Trigger: {"showToast": {"msg": ..., "tipo": "erro"}}`. A view acrescenta `X-Campo-Erro`. `app/ponto/views.py:3007`, `app/ponto/views.py:3043`, `app/ponto/views.py:3057`, `app/ponto/services/ausencia.py:637`, `app/core/respostas.py:146`, `app/core/respostas.py:159`
-
-O erro HTTP sem toast tem outro caminho no código. O middleware pode recusar o POST por CSRF antes de `editar_ausencia`. Para os cabeçalhos enviados pelo formulário, a resposta configurada é HTML `403` sem `HX-Trigger` e sem `X-Campo-Erro`. Ocorrência em produção [nao verificado]. `app/config/settings/base.py:59`, `app/config/settings/base.py:139`, `app/core/views.py:1210`, `app/core/views.py:1220`, `app/templates/ponto/ausencias.html:261`
-
-## FILA
-
-- **Painel e aviso visíveis.** Fechar imediatamente pelo `fecharDrawer()` derruba a asserção do painel. Mover o único alerta para fora do formulário derruba a asserção do aviso. Já empurrar o painel para fora da tela mantendo o fundo aberto, ou esconder o alerta dentro do formulário, preserva os valores medidos. No campo, o teste confere a classe e o nome. Perder a borda vermelha ou o foco ainda passa pela asserção. `app/templates/core/_drawer_generico.html:74`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:33`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:47`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:214`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:227`, `app/templates/ponto/ausencias.html:267`
-- **Falha de rede.** A fixture sempre resolve o `fetch`. Remover ou quebrar a mensagem de `Sem conexao` pode deixar os dois casos verdes. `app/core/tests/test_smoke_clique_ausencia_efeito.py:83`, `app/templates/ponto/ausencias.html:274`
-- **Usar a recusa real como fixture.** Uma regressão específica do `204` com toast de erro pode escapar do navegador, que recebe erro com `200` e sucesso com `204`. Os testes Django atuais conferem mensagem e campo na recusa, mas deixam o status sem asserção. `app/core/tests/test_smoke_clique_ausencia_efeito.py:148`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:218`, `app/ponto/tests/test_aus_salvar_erro.py:43`
-
-O anexo mostra as duas alterações dos mutantes e o recorte das execuções. A entrega nos caminhos `app/mutantes_c1/` e `app/r.md`, a mensagem de commit e uma nova execução independente ficam [nao verificado]. `x_mutantes.patch:1`, `x_red_c1.txt:2`, `bin/codex_pergunta.sh:864`
-
-_2611 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2612 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
