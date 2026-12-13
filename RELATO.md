@@ -3770,6 +3770,19 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 02:41 colhido SAIDA-NOTURNA-NO-DIA-CERTO laco_c44/r.rc (02:36 rc=0): DECIDIDO PELA LEI L-001, L-004, L-007, L-061 e L-130: REDUZIR ESCOPO | contestavel; foto volta a da main, sai o veto de fecho, entra a trilha da recusa de data; construtor_c45 no ar
 - 02:41 DESPACHO SAIDA-NOTURNA-NO-DIA-CERTO: construtor_c45 -> Codex; a fila ganhou FOTO-DA-REABERTURA-MEIOS-PARES e ENCERRAR-PERGUNTAS-FORA-DA-TRAVA
 - 02:41 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l6/r.rc (02:38 rc=0): tres selos curados; celula, chamado e turno voltam a enxergar o plantio e param em orfaos de app/ (fila ORFAOS-DOS-CENSOS-DE-HOST); commit faf91839e, provas na fila
+- 02:45 colhido PAR-PELO-TURNO matriz_1312/dias/r.rc (02:44 rc=0): matriz dos dias; o motor diverge da regra em A4/Q3 (cauda diurna recortada), A6/F4 (saida que cruza a meia-noite sem ponta), A8 (celula sem DNA le template), V2 (feriado vence a troca de vinculo, contra a L-132) e V1 fora da borda; L1 a L5 candidatas a lacuna, a filtrar pelas leis escritas antes de subir
+- 02:47 colhido PAR-PELO-TURNO matriz_1312/pares/r.rc (02:44 rc=0): matriz dos pares, 27 geometrias; diverge da regra no veto por contato (linhas 03 e 08, motor:760) e na troca de vinculo (linha 26, motor:2783); duas candidatas a lacuna (05 pontas em disputa, 09 uma marca com dois papeis), a filtrar pelas leis escritas
+- 02:51 colhido PAR-PELO-TURNO matriz_1312/leitores/r.rc (02:45 rc=0): matriz dos leitores; escritor e leitor unico por numero nomeados; 3 candidatas a lacuna, a filtrar pela lei escrita
+- 02:51 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l4b/r.rc (02:46 rc=0): 4 bloqueios da l4 curados, mutantes 0 para 1 declarados; a conferir no diff e na prova pareada
+- 02:51 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l7b/r.rc (02:46 rc=0): 4 bloqueios da l7 curados, 5 mutantes mortos declarados; a conferir no diff e na prova pareada
+- 02:52 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l8/r.rc (02:50 rc=0): quatro selos verdes na jaula e fora, 19 de 19 mutantes declarados; commit e07358ab8
+- 02:52 DESPACHO PAR-PELO-TURNO: filtro das celulas em aberto da matriz pela lei viva -> Codex leitura (lei_matriz)
+- 02:52 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verificacao de l4b, l7b e l8 -> Codex verificador, encadeada nas provas (provas_r2)
+- 02:54 colhido PAR-PELO-TURNO verif_he_c19a/r.rc (02:51 rc=0): bloqueia 3, procedente (medida das pontas com pausa, teto do C9 misturado ao comum na porta do TXT, pausa emprestada entre pares); viram casos do contrato novo
+- 02:54 colhido PAR-PELO-TURNO verif_he_c19b/r.rc (02:50 rc=0): bloqueia 6, procedente (porta do TXT acusa HE legitima, C9 08:00-00:01 sem pergunta, banco do C9 em feriado, noturno 1560 de 1500, intervalo na sombra, nao sei que perde o par); viram casos do contrato novo
+- 02:54 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l5/r.rc (02:51 rc=0): bloqueia 3, procedente; volta l5b
+- 02:54 colhido EMENDA-V3-1212-2015 nvagas_e2/r.rc (02:49 rc=0): selo de vagas verde sozinho sobre b6f833100
+- 02:54 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: volta l5b (redirecao, consulta por chave, tempo do selo) -> Codex construtor em wt-codex-selos-de-host-vermelhos-no-main-025446
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
