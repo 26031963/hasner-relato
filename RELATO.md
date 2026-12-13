@@ -5223,6 +5223,12 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_m9 -> Codex verificador
 DESPACHO RC1-1-AUSENCIA-SEM-COMPROVANTE: c1 -> Codex construtor
 DESPACHO FILA-LIVRE: sonda da RC1-5 -> Codex leitura escreve, a sessao confere e roda na copia de ensaio
 PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
+- 18:17 colhido PAR-PELO-TURNO mutantes_he_c42/r.rc (18:17 rc=00): candidata verde, os cinco mutantes e a versao anterior vermelhos; verif_he_c42a, b e c lancados no hash 78d23fccc
+- 18:17 colhido PAR-PELO-TURNO recorte_he_c42/r.rc (18:16 rc=0): 994 testes, 0 vermelhos, ruff 0, no hash 78d23fccc; o verificador em tres partes espera so os mutantes
+- 18:17 colhido FILA-LIVRE sonda_f_script/r.rc (18:11 rc=0): script da medida da RC1-5 conferido; roda na copia de ensaio depois da sondas_1312f, com limite de 60 s por consulta
+- 18:17 colhido LOST-UPDATE-AUSENCIA recorte_c9/r.rc (18:12 rc=00): recorte e volta verdes, copia limpa; verif_c9 no Codex
+DESPACHO PAR-PELO-TURNO: verif_he_c42a, verif_he_c42b e verif_he_c42c -> Codex verificador, encadeados ao recorte e aos mutantes da he_c42
+DESPACHO FILA-LIVRE: entrada_1312_p9 e entrada_1312_p10 (itens das linhas 807 a 955 do BACKLOG) -> Codex leitura
 - 18:12 colhido FILA-LIVRE sondas_1312e/r.rc (18:11 rc=0): O178, O143, O125 e O181 medidos na empresa 2; O168 caiu no limite de 8 s da consulta e repete em sondas_1312f, com O178 e O143 em todas as empresas em uso
 - 18:12 O125 nao abre obra: em producao o vigia `furos_sem_cobranca.medir` da 2 colaboradores e 2 dias na competencia atual (logs/FILA-LIVRE/sonda_o125_prod/saida.out); os 16 sem push da copia vem da mascara que apaga o endereco de entrega; CADASTRO fora da lista = 2 colaboradores na 10/2026, na copia
 - 18:11 colhido RC1-1-AUSENCIA-SEM-COMPROVANTE construtor_c1/r.rc (18:10 rc=0): texto, migration de estado 0080 e teste; diff conferido; o bloqueio citado e so a prova com banco, que roda em volta_c1

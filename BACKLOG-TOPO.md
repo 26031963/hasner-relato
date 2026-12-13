@@ -133,7 +133,7 @@ lista — ela e o que esta EM PE._
 | **O122** | UI PLANO DE ESCALAS, ETAPA 1 | espera corte |
 | **O123** | O-PENDENCIAS-DISPUTA-N+1 | espera aval |
 | **O124** | PARAMETROS-SEM-EFEITO-16-CAMPOS | espera `!` |
-| **O125** | R2-A-LISTA-TEM-DE-ALCANCAR | **aberta, recebida no mesmo turno do cen |
+| **O125** | R2-A-LISTA-TEM-DE-ALCANCAR | NAO ABRE (ENTRADA-DE-OBRA, 13/12 18:12): |
 | **O126** | FLIP-ARIDADE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O127** | FLIP-LE-AS-DUAS-PAUSAS | **fila 1, atras da O124.** Nao entrou na |
 | **O128** | O122-ETAPA-1-INCOMPLETA | BAIXA INVENTARIO-PODA 07/12: B (prova lo |

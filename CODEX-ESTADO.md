@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 18:11** · publicado em **13/12/2026 18:12** (UTC-3)
+> Ultima resposta processada: **13/12/2026 18:17** · publicado em **13/12/2026 18:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 18:17 · sessao 19342d08eee2 · - · - · origem=Ronald (tmux)
+
+**BUG-PAR-F6-EXPORTADO — FECHA SEM OBRA.** F6 já inclui `FechamentoMensal.exportado`. Sem K6, o cartão e o modal conservam Validar, mas a criação administrativa é recusada, a validação é desfeita e a pergunta volta ao admin com o motivo de competência. Com K6 vigente, a metade fica preservada para Pauta DP e Validar some. O Resolver mostra o motivo e só oferece validação quando aplicável. A regressão mínima é parametrizar a matriz para `exportado` com K6 falso. O mutante retira `exportado` da guarda F6. [app/ponto/janelas.py:87] [app/ponto/registro_batida.py:204] [app/chamados/services/validacao.py:837] [app/chamados/services/materializacao.py:897] [app/chamados/services/fio.py:380] [app/colaboradores/services/calendario.py:125] [app/chamados/tests/test_bug_par_volta.py:220]
+
+**TIPO-DE-BATIDA-DE-PERGUNTA-SEM-AVISO — TEXTO/AVISO.** O marco cobrado vence a ATA e a divergência sai em log. O administrador recebe confirmação genérica, e o app exibe a resposta e o tipo gravado em superfícies diferentes. O calendário já mostra a trilha de inversões posteriores. O menor passo é a lista aprovada e, para o aviso preventivo, texto nos pontos da pergunta que já existem. Aviso seletivo sobre uma batida criada exigiria consumir o fato da criação, pois `pergunta_origem` abrange reuso. O canal, o instante do aviso, os colaboradores distintos e dinheiro errado exportado permanecem [nao verificado]. [app/docs/PROMPTS.md:2239] [app/docs/RELATO-ARQUIVO.md:46332] [app/chamados/services/materializacao.py:547] [app/chamados/services/materializacao.py:1594] [app/chamados/services/validacao.py:914] [app/api/views.py:1436] [app/api/views.py:2502] [app/colaboradores/services/calendario.py:769]
+
+## 13/12 18:16 · sessao 7f3944c5cd71 · - · - · origem=Ronald (tmux)
+
+- **TROCA-DE-POSTO-SEM-VINCULO — TEXTO/AVISO.** O corte do posto do vínculo já vale. Salvar posto no painel grava cadastro e histórico, a linha HTMX mostra o novo posto e o retorno comum diz “vinculado ao posto”. A transferência pela edição também pode mudar a empresa. Adicionar e remover pela lista de postos são outras duas portas do cadastro. Nenhuma corta o vínculo. A precedência e a cobrança de feriado leem o vínculo do dia. O corpo de alguns chamados ainda rotula como “Posto” o do cadastro. `app/colaboradores/views.py:329–395,657–703,1449–1491`, `app/escala/alimentacao.py:240–298`, `app/core/feriados.py:124–167`, `app/ponto/management/commands/detectar_ausencias.py:621–635,690–698`.
+  
+  O anexo registra 45 divergências cadastrais, 11 municípios divergentes e **1 colaborador em 1 dia com efeito no feriado, zero dinheiro naquele recorte**. O número decisório é o dos colaboradores com efeito, não os 45 de cadastro. Atualização e dinheiro exportado fora do recorte [nao verificado]. Sonda por colab-dia lendo `vinculo_do_dia_carregado`, `feriados_do_colab`, `fatos_do_periodo` e as rubricas dos TXT vigentes K6. O menor diff é a view do aval, avisando nos dois retornos que o cadastro foi para B e escala/feriado seguem o vínculo A. Leitores do aviso são o formulário HTMX, `showToast` e o envelope de redirect. RED A→B com geradora A deve mostrar A e B sem regenerar. Mutante lê o cadastro. RED A→A sem aviso. Mutante alerta sempre. RED futuro B ao lado da geradora vigente A deve mostrar A. Mutante escolhe a escala ativa/mais recente. `app/docs/PROMPTS.md:1854`, `app/docs/RELATO-ARQUIVO.md:47865`, `app/docs/LEIS.md:60–61,124`, `app/colaboradores/views.py:380–395`, `app/templates/colaboradores/partials/painel_vinculo.html:112–115`, `app/templates/core/_dialogo.html:45–52,84–85`, `app/core/respostas.py:159–170`, `app/chamados/tests/test_jv1_volta4_posto_do_dia.py:112–138`.
+
+- **TENTATIVA-DO-ADMIN-VIRA-COBRANCA — FECHA SEM OBRA pelo corte vigente.** Mudança real de vínculo no Salvar direto pode regenerar células e rejulgar o passado. Repetição idêntica é `no_op`. A tela tem prévia de furos no fluxo 12×36 e o serviço agrega a frase de furos ao resultado ou histórico. Continua possível abrir ou reabrir cobrança de dia elegível. O pós-vínculo pula decisão humana e seu `forcar` não atravessa o piso de emissão. Chamado vivo, veto de célula/régua/feriado e outros vetos do funil podem calar a cobrança. Supervisão pode receber push e colaborador pode receber pergunta conforme o fluxo. A prévia dos dias mudados e das novas cobranças era proposta de tela. A retenção até confirmação era pergunta de lei. `app/colaboradores/views.py:435–479`, `app/colaboradores/services/vinculo.py:101–148,319–358`, `app/templates/colaboradores/partials/painel_vinculo.html:174–178`, `app/colaboradores/services/pos_vinculo.py:56–103`, `app/ponto/services/cartorio.py:2030–2112`, `app/ponto/management/commands/detectar_ausencias.py:604–639,703–820`, `app/docs/CORTES.md:469`.
+
+  O anexo documenta **1 colaborador**, 7 regenerações em 23 minutos e 50–61 células por ato. Os relatos de 14 e 13 chamados são recortes diferentes, dos quais 12 estão nos três horários citados pelo backlog. Frota, dias únicos atingidos, push e dinheiro errado exportado [nao verificado]. Sonda somente leitura: cruzar `janelas_de_regeneracao`, trilhas de ato/nascimento/reabertura e `data_turno_do_chamado`, deduplicar `(colab,dia)` com emissão atribuível em atos separados por menos de uma hora. `julgar_celula(apply_=False)` sinaliza candidatos e não confirma emissão. Em competências entregues, conferir rubricas do TXT vigente contra a autoridade do período com retrato histórico suficiente. O número que muda o destino é 10 colaboradores com efeito comprovado ou dinheiro errado já exportado. Se surgir texto eventual, cabe aviso prévio sobre emissão possível na tela, sem anunciar contagem que o juiz não fornece. A conciliação fecha como morta, com exceção de dinheiro/segurança que exige conferência; a árvore confirma chamados possíveis e o dado não prova desconto exportado. `app/docs/CORTES.md:469`, `app/docs/RELATO-ARQUIVO.md:49676`, `app/docs/BACKLOG.md:915`, `app/docs/PROMPTS.md:3768`, `app/escala/services/regeneracao.py:37–69,130–138`, `app/chamados/models.py:1039–1040,1084–1090`, `app/ponto/services/cartorio.py:2092–2112,2397`, `app/folha/export.py:668,743–791`, `app/ponto/services/espelho.py:1008`.
+
+## 13/12 18:16 · sessao 051ee86a0f1e · - · - · origem=Ronald (tmux)
+
+**RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER — TEXTO/AVISO.** O corte segue aberto. Criar mostra a mensagem da exceção, editar já identifica parcialmente a outra ausência e destaca o campo, e aprovar usa os vetos de documento, período e transição existentes. A mensagem deve receber os fatos do juiz plural e oferecer as ações já permitidas, inclusive no retorno em lote. A sonda precisa contar colaboradores e dias distintos por recusa nas portas, com lacuna para lançamentos e lotes que deixam os identificadores de fora. O caso nominal é col298, e dinheiro exportado está [nao verificado]. O diff cruza os arquivos de LOST-UPDATE-AUSENCIA e DP-LOTE-SEM-TRAVA. `app/docs/CORTES.md:497`, `app/ponto/views.py:2439,2661,2837,3057`, `app/ponto/services/ausencia.py:637,762,1040`, `app/ponto/turnos.py:2950`, `app/core/recusa_critica.py:70`, `app/docs/BACKLOG.md:2488,2665`.
+
+**COBPARC-AUSENCIA-CALA-DOIS-JUIZES — achado estrutural, obra condicionada à sonda.** O A ainda cala a parcial sem período, enquanto o B só encerra a pergunta de cobertura por dia inteiro e consulta a ata para o resto. O corte posterior manda o A chamar o juiz de dia inteiro, preserva a ida da parcial sem período para a lista e destina #23109 à Pauta DP com zero reabertura em exportada. O documento histórico registra 61 atas distintas de uma contagem de colaboradores, das quais 55 entregues e 6 trancadas. O número atual de colaboradores que mudariam de resultado e dinheiro exportado errado estão [nao verificado]. O mínimo é corrigir o predicado A e selar as portas que mantêm lista, emissão e reabertura coerentes. `app/chamados/services/materializacao.py:83`, `app/chamados/juizes.py:539,555`, `app/ponto/services/cartorio.py:424`, `app/docs/PROMPTS.md:1984`, `app/docs/BACKLOG.md:938`.
 
 ## 13/12 18:11 · sessao 9de84e636031 · FILA-LIVRE · leitura · origem=Code
 
@@ -1494,87 +1516,4 @@ As três marcas do B22 agora recebem PK por `_b_seg`, com os mesmos horários. O
                              (7, 0, 'S', 1), (7, 30, 'E', 1))
 ```
 
-## 13/12 17:50 · sessao ccb9ad0c5a14 · ACORDA-NA-PORTA-USO · verificador · origem=Code
-
-RESUMO: bloqueia 6 | fila 2 | proximo: corrigir a identidade da transicao e o prazo em voo | onde: bin/colher_rc.py:125
-
-**BLOQUEIA**
-
-1. **K1 — RED pode medir o teste errado.** A suite reconhece `test*.py`, mas a montagem do RED exclui `teste_regra.py` fora de `tests/`. Reproduzi em memória o falso `red_sem_teste`. O `--only` também segue para a pista sem vínculo com os testes enxertados. `bin/suite.sh:319`, `bin/acorda.py:46`, `bin/acorda.py:579`, `bin/acorda.py:614`
-2. **K2/K5 — recibo de outra publicação ainda abre fase.** Reproduzi em `_prepara`: uma fase A nova vence sem gatilho e a colheita aceita o recibo da volta antiga com o mesmo SHA. ACORDA exige o trio SHA, publicação e mtime do gatilho. A colheita usa o último `LANCADO` da obra e compara o mtime do recibo com a publicação antiga. A recusa de SHA diferente e o caso do recibo rápido passaram em memória. `bin/colher_rc.py:125`, `bin/colher_rc.py:188`, `bin/acorda.py:337`, `bin/tests/test_acorda_cadeia_v2.sh:169`
-3. **K3 — a leitura ainda diverge.** Quebra entre elos é recusada. Com espaço extra antes do primeiro elo, `--confere` saiu 2 e `_plano` aceitou o mesmo valor, pois aplica `strip()` antes do juiz. A colheita usa essa leitura. `bin/acorda.py:168`, `bin/acorda.py:234`, `bin/colher_rc.py:170`
-4. **K6 — 180 s limita o GO local.** A fase A pode exceder o prazo: a volta tem registro de 1.359 s, e a espera SSH segue sem o prazo da publicação. A etapa em voo continua após o vencimento e pode terminar mesmo se a colheita trocar o plano. Reproduzi `fase_concluida` com recibo aos 200 s. A trilha pode registrar `DEVOLVIDO` por prazo e depois por conclusão. A espera única lista `OBRA PARADA` quando falta gatilho, mas pode silenciar enquanto vê job ou lease viva. `app/docs/RELATO.md:3374`, `bin/acorda.py:479`, `bin/suite.sh:716`, `bin/acorda.py:353`, `bin/acorda.py:517`, `bin/colher_rc.py:188`, `bin/rc_sem_colher.py:673`
-5. **A prova deixa resíduos.** Em saída normal e erro após o `worktree add`, o `finally` remove o worktree e o contexto remove a pasta. Morte por sinal pode deixar ambos. A suite cria `refs/pista/<sha>` e a limpeza da prova não a remove. O censo de disco classifica o prefixo `wt-*` como cópia. O wrapper exige o nome exato, com seis dígitos no fim. `bin/acorda.py:608`, `bin/codex_admissao.py:139`, `bin/suite.sh:636`, `bin/disco_estado.py:121`, `bin/codex_pergunta.sh:660`
-6. **K7 — infra ainda pode virar vermelho.** Executei a decisão da volta isolada: 71 e 75 passam com Ruff 0, mas Docker/Ruff 125 junto de suite 71 vira 1. Suite 2 sozinha também vira 1, e o selo exige esse resultado. `bin/volta_intermediaria.sh:35`, `bin/volta_intermediaria.sh:64`, `bin/tests/test_volta_intermediaria_rc.sh:24`
-
-**FILA**
-
-- A trava serializa os disparos da ACORDA, mas dois construtores da mesma obra podem publicar `construindo`. O segundo substitui o primeiro, que pode chegar ao commit antes de descobrir a troca. `bin/acorda.py:497`, `bin/codex_pergunta.sh:616`, `bin/codex_pergunta.sh:1198`
-- Cauda sem quebra de linha derruba a passagem inteira e o leitor a ignora. Reproduzi ambos em memória. Se o executor morre após `LANCADO` e antes do recibo, a passagem aguarda até o prazo e não relança. `bin/acorda.py:509`, `bin/rc_sem_colher.py:308`, `bin/acorda.py:337`
-
-**Pista e leitores.** O worktree derivado compartilha o Git comum. A suite publica a ref e pede o SHA derivado à pista. Sem ID válido em nenhuma pista, sai 71 sem VM. A chegada efetiva nesse hash está [nao verificado]. `bin/acorda.py:610`, `bin/suite.sh:564`, `bin/suite.sh:636`, `bin/suite.sh:638`, `bin/suite.sh:829`
-
-A porta escreve os seis campos do `PROXIMO.md` e a colheita instala o candidato. `_le_plano` lê os caminhos relativos à obra e o SHA do commit. O executor escreve `rc=N`. ACORDA lê o primeiro token, a lista extrai o número por regex e a marca V6 usa `HH:MM` do mtime. ACORDA escreve a trilha com hora local, caminhos relativos à raiz, geração e detalhe. A espera usa prova no plano armado e hora inteira no legado. A colheita aplica a regra própria do item 2. `bin/codex_pergunta.sh:602`, `bin/colher_rc.py:225`, `bin/acorda.py:227`, `bin/acorda.py:248`, `bin/acorda.py:365`, `bin/acorda.py:459`, `bin/rc_sem_colher.py:223`, `bin/rc_sem_colher.py:297`, `bin/rc_sem_colher.py:411`, `bin/colher_rc.py:157`
-
-**K4 e selos.** A porta real devolveu 2 com `CODEX_ARMADO nao` e a causa da pergunta ilegível. `JUIZ-FECHADA` e `PROIBIDOS` seguem iguais no delta fornecido. O caso dedicado a mutante 71 saiu, embora RED 71 continue coberto. `hashlib` é usado no digest do patch. Dez casos em memória passaram. Selos completos, pista real, aceite em 2 h, interface, laudo j2, relatório j3 e censo completo de órfãos [nao verificado]. `bin/codex_pergunta.sh:121`, `bin/codex_pergunta.sh:142`, `bin/codex_pergunta.sh:289`, `bin/tests/test_acorda.sh:957`, `bin/acorda.py:648`, `bin/tests/test_acorda_cadeia_v2.sh:113`
-
-## 13/12 17:49 · sessao f4a804bcf6fb · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 0 | proximo: corrigir as remissões a leis no índice | onde: app/docs/LEIS.md:491
-
-**BLOQUEIA — remissões ficaram no bloco ATO.** `CORTE-DESACOPLA-1135-TETO-4-CONSTRUTORES` emenda expressamente a L-126. `LU-17` decide o motivo pela L-007. `E3-V10-DEGRAU-DONO-E-PORTA` aplica a L-129 nos itens 1 e 4. As três entradas ficaram só com o ID. `app/docs/LEIS.md:419`, `app/docs/LEIS.md:436`, `app/docs/LEIS.md:491`, `app/docs/CORTES.json:1533`, `app/docs/CORTES.json:1652`, `app/docs/CORTES.json:2230`
-
-**Delta.** Os 138 IDs são exatamente os ausentes da base do anexo, literais e sem duplicatas. As dez setas exibidas têm lastro e destino existente. A m7 preservou essas setas e os seletores de lei anteriores. As referências a itens substituídos que saíram eram histórico dispensado pelo laço. O diff contra a base só acrescenta entradas, preservando texto, numeração e ordem anteriores. `x_diff_indice_contra_main.txt:2`, `x_laco_m6.md:14`, `app/docs/LEIS.md:397`, `app/docs/LEIS.md:528`, `app/docs/LEIS.md:537`, `app/docs/LEIS.md:574`, `app/docs/CORTES.json:1525`, `app/docs/CORTES.json:1975`
-
-**Leitores.** O selo extrai o primeiro ID entre crases. O inventário e o selo de sítio leem a tabela de leis. A publicação copia o texto para raspagem. Nenhum desses leitores depende das descrições retiradas. `bin/tests/test_leis_indice.sh:37`, `app/folha/tests/_inventario_bateria.py:139`, `bin/tests/test_lei_protege_sitio.sh:66`, `bin/relato.sh:232`, `bin/raspar_publico.py:28`
-
-**Prova na cópia.** Índice e mapa de juízes verdes. Selo do inventário, execução na main e produção [nao verificado]. `bin/tests/test_leis_indice.sh:92`, `bin/tests/test_mapa_juizes.sh:66`
-
-## 13/12 17:46 · sessao 412cbcb097c0 · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar suíte, RED e mutantes, seguido do opus verificador | onde: app/ponto/tests/test_par_pelo_turno_he_c40.py:40
-
-- **F3b.** A releitura pulava a redistribuição no dia só de FT e deixava `480/480/True` nos campos de HE. Agora o período conserva **480 min de FT** e publica **`0/0/False`**. A decisão publicada pelo motor preserva a dobra C9 autorizada de **540 min**. Os leitores do censo são a bateria F3b e o controle C24. `app/ponto/calculador/periodo.py:826` · `app/ponto/motor_calculo_v2.py:2178` · `app/ponto/tests/test_o280_bateria_da_lei.py:4370` · `app/ponto/tests/test_par_pelo_turno_he_c35.py:109`
-- **Sombra C9.** A regra legada derivava a HE pelo previsto e ancorava o recorte noturno na base. A alimentação agora soma as faixas já publicadas pelo motor. A antecipação e a cauda com pausa chegam com **2 h de HE50 e 2 h de HE100** cada, inclusive com o desdobramento noturno publicado. Os campos existentes bastaram. A mesma porta atende o fechamento e o DIFF. `app/ponto/calculador/alimentacao.py:116` · `app/ponto/calculador/alimentacao.py:623` · `app/ponto/calculador/regras.py:886` · `app/ponto/motor_calculo_v2.py:1696` · `app/ponto/services/fechamento.py:1533` · `app/ponto/management/commands/diff_calculador.py:416`
-
-**RED-CERTO.** Os dois testes novos falharam antes da cura e passaram depois. Apliquei e reverti os mutantes abaixo com `git apply`. O primeiro restaurou `480/480/True`. O segundo restaurou **3 h de HE100** na antecipação e **0 h de HE50** na cauda. No recorte final, **11 testes passaram** em memória, com substitutos para dependências do Django e sem banco. A suíte integral, o Ruff, as lavras com banco, o TXT e o efeito em produção ficam [nao verificado]. `app/ponto/tests/test_par_pelo_turno_he_c40.py:54` · `app/ponto/tests/test_par_pelo_turno_he_c40.py:98` · `app/ponto/tests/test_feriado_um_juiz_porta.py:970` · `app/ponto/tests/test_feriado_um_juiz_porta.py:1026`
-
-**Mutante F3b — remove a zeragem do dia só de FT.** `app/ponto/calculador/periodo.py:826`
-
-```diff
---- a/app/ponto/calculador/periodo.py
-+++ b/app/ponto/calculador/periodo.py
-@@ -824,14 +824,6 @@
-                 if _pt.atraso_min or _pt.antecipada_min:
-                     censo.dias_pontualidade += 1
-         if not _trabalho:
--            for p, _ in _folga:
--                # F3b (corte de 19/09). A dobra autorizada viaja com a publicação do motor.
--                if (getattr(p, 'c9', None) and getattr(p, 'dobra_do_ciclo', False)) or any(
--                        medida.ponta.decisao == 'autorizado' for medida in getattr(p, 'medidas_das_pontas', ())):
--                    continue
--                p.minutos_extra = p.minutos_extra_50 = p.minutos_extra_100 = p.minutos_extra_100_feriado = 0.0
--                p.minutos_extra_50_noturna = p.minutos_extra_100_noturna = 0.0
--                p.hora_extra_100 = False
-             continue
-         censo.dias += 1
-         if not float(getattr(regua, 'previsto_min', 0) or 0) and any(d.minutos_trabalhados > 0 for _, d in _trabalho):
-```
-
-**Mutante C9 — corta o transporte na chamada da regra.** `app/ponto/calculador/alimentacao.py:658`
-
-```diff
---- a/app/ponto/calculador/alimentacao.py
-+++ b/app/ponto/calculador/alimentacao.py
-@@ -655,7 +655,7 @@
-             pontualidade=_pont,
-             ausencia_inteira=(dias_com_ausencia_inteira or {}).get(k),
-             parciais=(_parciais_com_ponta or {}).get(k), intra_publicada=_intra,
--            he_publicada=_he_publicada)
-+            he_publicada=None)
-         if _cxr:
-             rubrica.detalhe['cadastro_x_realidade'] = _cxr
-         if k in _retidos and _he_publicada is None:
-```
-
-_3082 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3085 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
