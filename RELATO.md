@@ -4065,6 +4065,18 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 06:54 colhido O175 verif_c2/r.rc (06:41 rc=0): 2 bloqueios procedentes: so a empresa atual era conferida, e a classe antiga do teste le o relogio solto. DECISAO TECNICA (PARADA 5, a mais restritiva): conferir todas as empresas do cadastro. Cura c3 no Codex
 - 06:54 colhido HOLERITE-SHARE-WEBVIEW construtor_c1/r.rc (06:43 rc=0): commit cc533cc51; recorte com volta, base e 5 mutantes no ar, verificador encadeado
 - 06:54 DESPACHO SELOS-LENTOS: perfil e corte de CPU do censo_antes_da_vaga -> opus (obra de petrea aberta antes do 0950)
+- 07:02 colhido PAR-PELO-TURNO construtor_he_c23/r.rc (06:52 rc=0): o construtor parou pela D12, sem mutantes; dez casos do contrato prontos. Entrega guardada como c8c295762 (parcial, nao pousa).
+- 07:02 DECISAO TECNICA PAR-PELO-TURNO (PARADA 5): no caso comum de 09:30 a 15:00 com pausa batida de 1 h, sao 270 min trabalhados contra 270 previstos, logo HE 0. O gabarito do test_par_pelo_turno_he_c10 fica; a releitura tira da base a pausa que ela mesma mediu. O resto da releitura segue no passo 6 do contrato.
+- 07:02 PAR-PELO-TURNO: a volta da he_c22b tem 34 falhas e 13 erros, nenhum em comum com a he_c21b; duas causas ja vistas (desempacotamento de _janela_do_par na folga em feriado; dia recusado some da tela). Recorte da he_c22b cancelado no item c21_a, por volta nova: mutantes a e b mortos, os demais sem veredito.
+- 07:02 superado PAR-PELO-TURNO recorte_he_c22b/r.rc (06:58 rc=superada): volta nova recorte_he_c23p sobre c8c295762.
+- 07:02 colhido O308 recorte_c3b/r.rc (06:45 rc=0): mutante c3_01 morto com paralelo 1; 11 de 11 mortos.
+- 07:02 colhido O308 verif_c3/r.rc (06:52 rc=0): bloqueia 5 em views_fase.py, mesmo arquivo e mesma contagem da c1; triagem procedente; LACO disparado, sem construtor ate a decisao.
+- 07:02 DESPACHO O308: decisao do laco (continuar, reduzir ou redesenhar) -> Codex
+- 07:06 colhido O308 laco_c3/r.rc (07:01 rc=0): o laço manda REDUZIR. Os quatro acréscimos da c2/c3 (no_op no juiz, executor que volta cedo, hoje forçado na troca sem ciclo, guarda do dia de trabalho) passam do pedido.
+- 07:06 DECIDIDO PELA LEI L-002 e LEI-AKITA 9 (escopo literal): O308 c4 nasce sobre a main só com a abertura lendo o par gravado e a aplicação pela escolha existente | contestável
+- 07:06 colhido LOST-UPDATE-AUSENCIA recorte_c1/r.rc (07:01 rc=10): volta vermelha com 20013 testes e 4 falhas da obra (rejeitar aprovada sem declarar cancelamento; dublê sem documento; trava fora da porta de ordem; ruff B023). Candidata não subiu. Vai à c2.
+- 07:06 colhido LOST-UPDATE-AUSENCIA verif_c1/r.rc (07:01 rc=9): verificador não rodou porque o recorte saiu vermelho
+- 07:06 colhido O175 construtor_c3/r.rc (06:57 rc=0): confere todas as empresas do cadastro; commit 6297e3b73; recorte_c3 e verif_c3 encadeado no ar desde 07:02
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
