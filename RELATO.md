@@ -3714,6 +3714,14 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 01:46 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l3/r.rc (01:44 rc=0): bloqueia 2, os dois procedem e fecharam no commit 71e703bef (ARGVLOG fixo na partida, nome proprio para a captura do ambiente); provas repetidas no blob final e verif_l3b no ar
 - 01:46 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1h/r.rc (01:42 rc=0): bloqueia 2; item 2 procede e fechou com logs/SELOS-DE-HOST-VERMELHOS-NO-MAIN/prova_par/l1/par.txt (mesma jaula, main rc 1, l1h rc 0); item 1 DESCARTADO: a main ja deixa o resto do PATH na busca do codex, entao nao e regressao da fatia, e a conferencia de partida ja e mais forte que a main; vai anexo ao opus final. Sem construtor novo, o laco nao se aplica
 - 01:46 colhido EMENDA-V3-1212-2015 censo_e2/r.rc (01:44 rc=0): test_censo_antes_da_vaga verde no b6f833100; segue nvagas_e2
+- 01:50 colhido LIMPEZA-2-ALARME-1212-0850 verif_r8/r.rc (01:49 rc=0): remontagem confere, agenda 107 -> 106 linhas, 7 de 8 itens cumpridos; bloqueia 1 = bateria da candidata vermelha (volta rc 1). Procede como evidencia, sem codigo novo: os vermelhos vao a prova pareada do VERMELHO-DE-BASE-HOST-1312-0010 na bateria do comboio, e test_alarme_vigia_a_sessao sai com a propria obra
+- 01:50 colhido LIMPEZA-2-ALARME-1212-0850 recorte_r8/r.rc (01:43 rc=9): vermelho agregado da bateria de host, causas no laudo verif_r8 secao 6
+- 01:51 colhido SELOS-LENTOS construtor_o2/r.rc (01:51 rc=0): os 4 bloqueios e os 2 ajustes curados, 358 mutantes mortos de 358 em recortes, commit 4e8244c86ec5a1c93ca881eb4d770446d9a08e23; volta e verif_o2 no ar; o aceite (3 em serie, abaixo de 300 s cada) espera a VM sem outra rodada de host. logs/SELOS-LENTOS/construtor_o2/r.md
+- 01:55 DESPACHO PAR-PELO-TURNO: he_c19 -> Codex construtor (so os quatro arquivos de teste; producao intocada)
+- 01:55 colhido PAR-PELO-TURNO recorte_he_c18/r.rc (01:52 rc=1): volta inteira 20152 testes, 2 falhas e 38 erros, todos de teste. 38 = dubles de periodo sem o campo novo recortes_he_do_par; 1 = replace() recria o periodo sem campo init=False; 1 = SHA do corpo do Partido, que ganhou a chamada que publica a ponta. Recorte, REDs e mutantes nao rodaram.
+- 01:55 colhido PAR-PELO-TURNO verif_he_c18a/r.rc (01:52 rc=9): nao rodou, volta vermelha
+- 01:55 colhido PAR-PELO-TURNO verif_he_c18b/r.rc (01:52 rc=9): nao rodou, volta vermelha
+- 01:55 colhido PAR-PELO-TURNO inteira_he_c18/r.rc (01:52 rc=9): nao rodou, recorte vermelho
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
