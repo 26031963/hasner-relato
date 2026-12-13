@@ -5224,6 +5224,13 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_m9 -> Codex verificador
 DESPACHO RC1-1-AUSENCIA-SEM-COMPROVANTE: c1 -> Codex construtor
 DESPACHO FILA-LIVRE: sonda da RC1-5 -> Codex leitura escreve, a sessao confere e roda na copia de ensaio
 PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
+- 18:48 DESPACHO PAR-PELO-TURNO: he_c43 (nucleo, foto e volta a main da identidade na grade) -> Codex construtor; alcance da L-113 na exportada fora da guarda -> Codex leitura; he_c44 (TXT, consumidores do dia, provas e teto) depois das duas
+- 18:48 PUXADA PAR-PELO-TURNO he_c43 -> vaga Codex
+- 18:48 colhido PAR-PELO-TURNO triagem_he_c42/r.rc (18:41 rc=0): bloqueia 19, fila 8, manda reduzir escopo; saem a identidade publicada na grade e na ata, as projecoes, o retrato e a conta da sombra
+- 18:48 colhido O143 construtor_c1/r.rc (18:45 rc=0): bloqueia 1, o selo da porta da pauta nao conhecia a lavra; DECIDIDO PELA LEI PARADA 5: a lavra entra como segundo chamador declarado, trava e juiz seguem no escritor | contestavel. commit fe227995d, recorte_c1 com 33 mutantes no ar
+- 18:48 colhido ESPURIA-TELA-RETRATADA-UM-JEITO construtor_c3/r.rc (18:42 rc=0): commit 5e92ea393, recorte_c3 com 10 mutantes no ar
+- 18:48 colhido RC1-1-AUSENCIA-SEM-COMPROVANTE construtor_c2/r.rc (18:40 rc=0): commit 75ef938e6, volta_c2 com 8 mutantes no ar
+- 18:48 colhido TIPO-DE-BATIDA-DE-PERGUNTA-SEM-AVISO DOSSIE/r.rc (18:41 rc=0): fecha sem codigo pela ENTRADA-DE-OBRA; a precedencia ja esta decidida (HJ-092-LEI=(A)), 15 casos vao a lista do admin e 469 ficam sem acao
 - 18:41 colhido TIPO-DE-BATIDA-DE-PERGUNTA-SEM-AVISO DOSSIE/r.rc (18:41 rc=0): achado | proximo: fechar sem código pelo recorte medido | onde: app/docs/BACKLOG.md:806; falta ler o dossie e decidir
 - 18:41 ACORDA-NA-PORTA-USO j4 entregue pelo opus: 5bf732d96, 6 bloqueios curados, selos rc 0 pelo relato dele; volta do meio e verif_j4 destacados
 - 18:41 colhido RC1-1-AUSENCIA-SEM-COMPROVANTE construtor_c2/r.rc (18:40 rc=0): entrega na wt-codex-rc1-1-ausencia-sem-comprovante-183700; falta ler o diff, commit e recorte
