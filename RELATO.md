@@ -4035,6 +4035,12 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 06:14 DESPACHO AVISO-ABONO-EM-DIA-TRABALHADO: dossie -> Codex leitura
 - 06:14 DESPACHO HOLERITE-SHARE-WEBVIEW: dossie curto -> Codex leitura
 - 06:14 DESPACHO DESLIGADO-PORTA-DO-CHAMADO: fatias e brief da menor -> Codex leitura
+- 06:18 colhido DP-LOTE-SEM-TRAVA recorte_c1/r.rc (06:12 rc=10): volta com 2 vermelhos, os dois do proprio teste novo; mutantes nao rodaram
+- 06:18 superado DP-LOTE-SEM-TRAVA verif_c1/r.rc (06:12 rc=9): verificador nao chegou a rodar, recorte vermelho
+- 06:18 DESPACHO DP-LOTE-SEM-TRAVA: c2 80e4eff29 (so teste) -> recorte com mutantes e Codex verificador encadeado
+- 06:18 colhido HOLERITE-SHARE-WEBVIEW DOSSIE/r.rc (06:18 rc=0): a saida ja existe na tela (botao Abrir no navegador); cabe na origem, so o aviso muda; 0 pergunta de lei
+- 06:18 DECIDIDO ENTRADA-DE-OBRA HOLERITE-SHARE-WEBVIEW: obra pequena, aviso que aponta o botao existente; 379 usuarios pelo registro de beacons | contestavel
+- 06:18 DESPACHO HOLERITE-SHARE-WEBVIEW: c1 -> Codex construtor, entra quando a vaga abrir
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
