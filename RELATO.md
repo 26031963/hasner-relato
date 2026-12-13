@@ -4116,6 +4116,8 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 07:58 colhido PAR-PELO-TURNO construtor_he_c24/r.rc (07:51 rc=0): passo 4 fechado na copia, commit ee685bdeb; recorte_he_c24 no ar com a volta e 10 mutantes; fechamento.py entra com uma opcao explicita para a lavratura
 - 07:58 colhido FILA-LIVRE entrada_1312/r.rc (07:52 rc=0): nenhuma obra abre ja; o resto precisa de medida ou vira saida simples
 - 07:58 INTERVALO-ABAIXO-DO-MINIMO-1112-0912: opus final NOVO aprovou a arvore afa0fbbf0 com 0 bloqueio e 7 itens de fila; falta so a liberacao do B3 pelo Ronald
+- 08:03 colhido DP-LOTE-SEM-TRAVA construtor_c3b/r.rc (07:56 rc=0): cron de alertas na ordem comum, commit 345218c30; a busca achou a mesma classe na saida informada pela triagem; c3c no ar para fechar a classe
+- 08:03 colhido O308 recorte_c4/r.rc (07:58 rc=0): volta verde, candidata 70 OK, base 13F+1E, 7 de 7 mutantes mortos; verificador no ar
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
