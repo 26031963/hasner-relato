@@ -1,6 +1,7 @@
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:25 (rotulo DECISOES corrigido)
 
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:23 (formato do censo corrigido)
+AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 74% depois; detalhe na secao Disco do ESTADO
 
 PAREI: ! INTERVALO-ABAIXO-DO-MINIMO-1112-0912 | espera Ronald: libera B3 para a arvore que o opus final NOVO aprovar sobre a main c3f1a165d (a 66459a9068ef, aprovada, ficou velha com os tres pousos das 04:02). O desenho ja foi respondido (DESENHO-INTERVALO-1212-1225); o codigo da c41n nao muda, entra junto so a fixture do selo do calendario.
 
@@ -3916,6 +3917,9 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 04:23 colhido SAIDA-NOTURNA-NO-DIA-CERTO verif_c46/r.rc (04:21 rc=9): nao rodou por causa do M20; relancado a mao as 04:22. Arvore de pouso c47 montada sobre a main nova e o acerto do selo; inteira_c47 atras da volta do calendario.
 - 04:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN provas_l6c/r.rc (04:21 rc=0): suite_pista_c16 e suite_pouso_na_pista verdes nas duas montagens, selo_espera verde na candidata; os tres esmeris seguem vermelhos pela divida real ja na fila; verif_l6c no ar.
 - 04:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l7f/r.rc (04:22 rc=0): as 16 contagens da hora da secao conferem a linha inteira; o mutante que contava 11 por 1 morre. Prova pareada em prova_par/l7f e verif_l7f no ar.
+- 04:26 colhido PAR-PELO-TURNO construtor_he_c20b/r.rc (04:25 rc=0): o teste da borda 20/21 passa a pedir o que a L-132 manda; commit 740679c86; recorte_he_c20b no ar com a producao da c19 como vermelho.
+- 04:26 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l6c/r.rc (04:25 rc=0): bloqueia 3; os tres esmeris e o pouso_na_pista fecharam; l6d no Codex para espera e c16; a prova com tempo e estado e da sessao.
+- 04:26 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: l6d -> Codex | desenho_dado_vivo (seis selos que medem a maquina, e rm_com_guarda) -> Codex leitura | l9 (codex_limite e codex_sonda, lista fechada) -> opus
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente

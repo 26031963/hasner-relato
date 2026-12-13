@@ -1,7 +1,107 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 04:22** · publicado em **13/12/2026 04:23** (UTC-3)
+> Ultima resposta processada: **13/12/2026 04:28** · publicado em **13/12/2026 04:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 04:28 · sessao 875f57e01e2c · - · - · origem=Ronald (tmux)
+
+O varredor literal da cópia acusou **45 comandos em quatro arquivos**, com **46 argumentos sem guarda**. `test_censo_antes_da_vaga.sh:747` tem dois argumentos acusados no mesmo comando. O selo imprime apenas os primeiros 20 achados, por isso o recorte do anexo não dá o total. A identidade Git da cópia com o SHA informado ficou [nao verificado]. `bin/tests/test_rm_com_guarda.sh:25–71`
+
+| ARQUIVOS | Achados e construtor | RED e mutante |
+|---|---|---|
+| `bin/tests/test_censo_antes_da_vaga.sh` | 42. Opus, pois nomeia `disjuntor.py` e `codex_pergunta.sh`. `bin/tests/test_censo_antes_da_vaga.sh:16–17`, `bin/codex_pergunta.sh:293–302`, `CLAUDE.md:297–305`, `app/docs/BACKLOG.md:1191` | RED de 42 para zero. Arrancar só a guarda de `E3C_ID` no segundo argumento deve acusar exatamente `bin/tests/test_censo_antes_da_vaga.sh:747`. |
+| `bin/tests/test_codex_pergunta.sh` | 1. Opus, pois nomeia `codex_pergunta.sh` e `codex_admissao.py`. `bin/tests/test_codex_pergunta.sh:16,82,1172`, `bin/codex_pergunta.sh:293–302`, `CLAUDE.md:297–305`, `app/docs/BACKLOG.md:1191` | RED de um para zero. Arrancar só a guarda de `e`, preservando a de `EOB`. `bin/tests/test_codex_pergunta.sh:1172` |
+| `bin/tests/test_furo_encadeado_ao_cartorio.sh` | 1. Codex, fora da lista fechada na cópia. `bin/tests/test_furo_encadeado_ao_cartorio.sh:7`, `bin/codex_pergunta.sh:293–302` | RED de um para zero. Arrancar a guarda de `T` no `trap`. `bin/tests/test_furo_encadeado_ao_cartorio.sh:6–7` |
+| `bin/tests/test_rc_sem_colher_trava_vencida.sh` | 1. Codex, fora da lista fechada na cópia. `bin/tests/test_rc_sem_colher_trava_vencida.sh:7`, `bin/codex_pergunta.sh:293–302` | RED de um para zero. Arrancar a guarda de `tmp` no `trap`. Para este próprio teste passar na jaula, há também que mover seu `mktemp` de `bin/` para `TMPDIR`, mantendo a fonte passada por argumento. O mutante de montagem restaura o `mktemp` sob `bin/` e falha com raiz somente leitura. `bin/tests/test_rc_sem_colher_trava_vencida.sh:5–9,24–37,141–158`, `bin/suite_impacto_host.sh:46–47` |
+
+Os 42 sítios em `bin/tests/test_censo_antes_da_vaga.sh` são `370,381,437,441,443,445,447,449,451,453,455,457,459,463,465,473,477,479,481,483,485,487,488,513,515,539,542,558,564,602,624,627,747,764,778,795,813,814,822,1009,1015,1038`. Os cinco `rmdir` pedem a guarda de `A`, nas linhas `778,813,814,822,1038`. Os demais pedem a guarda dos componentes variáveis finais, inclusive nos dois argumentos da linha `747`. `bin/tests/test_rm_com_guarda.sh:4–8,41–57`
+
+Para zerar a varredura, a cura é mecânica nos 46 argumentos. Preserve as aspas e guarde cada expansão. `${x:?}` recusa valor vazio ou ausente. O preparo gravável da fixture de `test_rc_sem_colher_trava_vencida.sh` é uma correção adicional para executar aquele teste na jaula. O mutante existente que arranca a guarda de `arvore_do_push.sh` continua como prova do varredor. `bin/tests/test_rm_com_guarda.sh:70,75–100`, `bin/tests/test_rc_sem_colher_trava_vencida.sh:5–9`
+
+## 13/12 04:28 · sessao b29c57e8e710 · PAR-PELO-TURNO · construtor · origem=Code
+
+O passo 2 está implementado na cópia. **63 testes passaram em memória, sem banco, e os 15 mutantes falharam por asserção.** C07 e C27 falharam na base pelo motivo esperado. [Relatório da entrega](/home/ronald/wt-codex-par-pelo-turno-040615/app/r.md:1) [nao verificado]
+
+Os mutantes A–I restauram a pausa por entrada, a identidade por instante, o contato inclusivo, a contagem de confirmações, o crédito duplo de envelope e blocos, a deduplicação do aberto por entrada, o vão do Partido por entrada, o template para mapa vazio e a ocultação da segunda luz pela vizinha. Os seis adicionais cobrem o veto por sobreposição, os papéis da ata, a dupla reivindicação, a sobra lavrada, a herança do C9 e o fecho posicional. [Resultado por mutante](/home/ronald/wt-codex-par-pelo-turno-040615/app/r.md:132)
+
+**A entrega segue bloqueada por dois selos legados fora da lista de arquivos do brief.** Um injeta o dia pela entrada. O outro injeta tuplas sem identidade e exige o contador antigo. A suíte completa com Django e a certificação pelo Code e pelo opus ficam [nao verificado]. [Falhas dos selos legados](/home/ronald/wt-codex-par-pelo-turno-040615/app/r.md:119) [nao verificado]
+
+## 13/12 04:28 · sessao 0958829097e2 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: confinar o bloco Python a pasta do fixture e registrar 18:xx na triagem | onde: bin/tests/test_hora_da_secao_nao_e_futura.sh:21
+
+1. **Regressão de isolamento.** Com pipes de 8 KiB e escrita vedada, o Bash aceitou o bloco Python da main, de 1.803 bytes. Para o da candidata, de 14.379 bytes, tentou criar um arquivo temporário no `TMPDIR` do shell, fora de `$T`, e saiu `rc=1` antes de chamar o Python. Reproduzi a falha na linha 21 da cópia, com o preparo e a limpeza substituídos por funções em memória. A execução verde sob Landlock relatada na entrega cobre a configuração daquela corrida. `07659dc8a:bin/tests/test_hora_da_secao_nao_e_futura.sh:17` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:18` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:21` · `x_entrega.md:5`
+
+2. **Triagem pendente na entrega.** A decisão manda registrar o destino de `18:xx` antes do pouso. A entrega só registra que a execução do contraexemplo ficou sem verificação. O destino previsto na decisão é **FILA**. O registro na triagem fica [nao verificado]. `x_decisao_do_laco.md:19` · `x_entrega.md:14` [nao verificado]
+
+**Pergunta do selo e causa do vermelho.** O selo ainda acusa título posterior à referência e exige ao menos um título julgável para sair verde. O pareado da main falha com zero títulos. A regex antiga exige `DD/MM` logo após `##`, enquanto os dois títulos da cópia têm data entre parênteses e hora no início. A candidata reconhece os dois formatos no leitor, continua percorrendo o `blame` do RELATO inteiro e o pareado registra dois julgáveis, zero futuros e `rc=0`. O retorno bruto do `blame` da main fica [nao verificado]. `07659dc8a:bin/tests/test_hora_da_secao_nao_e_futura.sh:25` · `app/docs/RELATO.md:10282` · `app/docs/RELATO.md:10389` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:37` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:54` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:107` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:117` · `x_provas.txt:1` · `x_provas.txt:7`
+
+**D1 e D2.** O delta preserva `julga` e os casos, e reforça as 16 asserções de contagem com prefixo e quebra de linha. Contei 60 entradas distintas destinadas ao Git real e executei os 3.600 julgamentos com `blame` simulado. Em memória, `vistos += 11` caiu no caso `passado no mesmo dia (-120 min 00 s)`, com o retorno ainda correto. As variantes que reproduzi para os sete mutantes do pedido também caíram. Os casos abaixo de `+111 min` e além de `−129 min` precisaram dos segundos de D2. A entrega relata RED no Git real e GREEN em 12,39 s com a raiz protegida. A reexecução integral, a igualdade bruta do `git status` e a identidade dos mutantes históricos ficam [nao verificado]. `x_delta.txt:5` · `x_pedido.md:18` · `x_pedido.md:26` · `x_entrega.md:3` · `x_entrega.md:5` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:106` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:127` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:148` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:166` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:210` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:293`
+
+**FILA — alcance dos mutantes.** O `blame -L 10282,10282` cai no fixture curto por pedir uma linha inexistente. A interrupção da leitura após 10282 é a prova que exercita a perda da acusação na linha 10389. Para `18:xx`, confirmei em memória que suprimir a acusação deixa a bateria simulada verde e faz passar `18:3x` às `16:31`. Nessa hora, a main geraria `18:3x` como caso futuro e exigiria `rc=1`. A execução desse mutante nos dois selos completos fica [nao verificado]. `x_entrega.md:14` · `07659dc8a:bin/tests/test_hora_da_secao_nao_e_futura.sh:63` · `07659dc8a:bin/tests/test_hora_da_secao_nao_e_futura.sh:72` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:107` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:148` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:248` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:252`
+
+As escritas explícitas do fixture e o `rm` apontam para `$T`. Os testes usam datas fixas e a leitura viva usa o relógio do host como teto. Git ausente, falha no preparo, falha de `blame` e zero julgáveis dão vermelho. **FILA:** falha do `rm` pode preservar o verde, como na main. `bin/tests/test_hora_da_secao_nao_e_futura.sh:18` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:54` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:117` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:172` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:185` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:210` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:311` · `07659dc8a:bin/tests/test_hora_da_secao_nao_e_futura.sh:60`
+
+## 13/12 04:26 · sessao 6ec81c01add4 · SELOS-LENTOS · verificador · origem=Code
+
+RESUMO: bloqueia 4 | proximo: fechar o julgamento do censo, limitar o cancelamento e a limpeza, e recuperar a prova do fecho da meta | onde: bin/tests/test_censo_antes_da_vaga.sh:1894
+
+### Bloqueios
+
+1. **D3 fechou no `n_vagas` para as falhas de limpeza apontadas. Continua aberto no `censo_antes`.** `rm`, provisão e `update-ref` agora geram `PREPARO` ou `EXECUTOR`, e `_muta` veta `MORTO` pelo contador `semjulgar` mesmo se o diagnóstico se perder. No censo, `casos_caminho` roda `timeout 20 python3` direto, captura stderr e descarta o rc. Um `MemoryError` com traceback vira linha de `FALHA` e rc 1 da família. `_familia` aceita esse par, `_mutante` desfaz a contagem e publica a morte. O pai pode receber zero falhas para essa unidade. `bin/tests/test_codex_n_vagas.sh:107`, `:311`, `:1414`; `bin/tests/test_censo_antes_da_vaga.sh:1894`, `:1980`, `:1991`, `:2043`, `:163`, `:134`
+
+2. **D4 continua aberto nos três guardas.** Eles tiram uma lista de PIDs de `/proc` e depois sinalizam os números, sem conferir se ainda identificam o mesmo processo. A trap nova do `n_vagas` repete a corrida ao montar `_arvore_de` antes do `KILL`. Um filho em espera ininterruptível pode segurar o guarda, e `chmod` e `rm` também rodam sem prazo. O `mktemp` validado fecha o caminho do diretório vazio. As remoções apontam para a raiz do lote e, se o pai morreu, para a fila daquela execução. Sinal entregue a processo alheio ou pasta de outra rodada apagada [nao verificado]. `bin/tests/test_b3_solta_sozinho.sh:49`, `:84`, `:110`; `bin/tests/test_censo_antes_da_vaga.sh:50`, `:85`, `:119`; `bin/tests/test_codex_n_vagas.sh:31`, `:34`, `:41`, `:1477`, `:1512`, `:1525`
+
+3. **O cancelamento dos FIFOs melhorou, mas ainda pode prender.** Os 80 s começam depois da criação da worktree e o `timeout --foreground` mira o wrapper. A segunda chamada de `c_trilha`, com o leitor no fd 7, segue sem prazo próprio. `_fim_vigia` manda `KILL` após a sondagem de 30 s e faz `wait` sem prazo. Os 5 s de soltura e os 10 s de varredura limitam as repetições, e uma operação bloqueada dentro delas pode ultrapassar o prazo. A trap limita a sondagem dos jobs, mas a coleta de descendentes e a remoção da pasta continuam sem prazo próprio. `bin/tests/test_codex_n_vagas.sh:248`, `:375`, `:412`, `:635`, `:641`, `:793`, `:34`, `:41`
+
+4. **`fecho_meta` perdeu cobertura da `main`.** Na `main`, o detentor soltava a meta após 8 s. Se o fecho esperasse 12 s pela trava, poderia adquiri-la e fechar, falhando na exigência de rc 3. Na cópia, a trava fica presa até depois do veredito. O mesmo fecho pode esperar 12 s, desistir com rc 3 e passar no caso. Os outros três limites conferem com a `main`: `<9` em `health`, `<15` em `trilha` e `<15` em `registro_naoreg`, incluindo `_recusa` e, no registro, `_sem_abriu`. A espera pelo vigia fica fora da medição. O teto externo segue em 300 s. `main:bin/tests/test_codex_n_vagas.sh:677`, `:680`, `:684`, `:385`, `:507`, `:664`; `bin/tests/test_codex_n_vagas.sh:814`, `:817`, `:823`, `:513`, `:635`, `:793`; `bin/codex_pergunta.sh:538`; `bin/suite_impacto_host.sh:13`
+
+### Demais verificações
+
+- **O bloqueio das sondas sem porta fechou na origem.** As sondas de recado e alarme devolvem passo 9 quando o Python sai com erro ou sem saída. O executor recusa esse passo antes de aceitar a morte. D1 já estava fechado no transporte e continua com pedido em arquivo, um byte no FIFO e conferência da senha. `bin/tests/test_b3_solta_sozinho.sh:505`, `:702`, `:712`, `:2045`; `bin/tests/test_censo_antes_da_vaga.sh:268`, `:286`, `:352`, `:360`
+- **A regra do censo barra os rc fora do contrato nas chamadas instrumentadas.** As exceções deliberadas do juiz e do import têm tratamento próprio. Mutante legítimo da `main` rejeitado pela regra nova [nao verificado]. A queda direta em `casos_caminho` ainda pode contar como morte, conforme o bloqueio 1. `bin/tests/test_censo_antes_da_vaga.sh:202`, `:347`, `:1197`, `:1656`, `:1894`, `:1991`
+- **`LIMPEZA` pode acompanhar verde.** A mensagem sai antes do `KILL`, o resultado do sinal é descartado e o pai só imprime o log. Na `main`, o `wait` podia fazer o mesmo selo estourar o teto se o job continuasse vivo. Uma asserção perdida pelo `KILL` da trap [nao verificado]. Os três pais rejeitam rc de lote diferente de 3, resultado ausente ou ID trocado. O falso verde do censo passa porque o lote entrega um resultado válido com zero falhas. `bin/tests/test_codex_n_vagas.sh:41`, `:1444`, `:1547`, `:1567`; `main:bin/tests/test_codex_n_vagas.sh:32`; `bin/suite_impacto_host.sh:13`; `bin/tests/test_b3_solta_sozinho.sh:114`; `bin/tests/test_censo_antes_da_vaga.sh:125`, `:2045`
+
+### FILA
+
+- O vigia pode combinar o `wait_for_partner` de um processo com atividade de outro no FIFO alvo. A marca registra a lista de PIDs sem provar qual deles esperava naquele FIFO. Ocorrência [nao verificado]. `bin/tests/test_codex_n_vagas.sh:348`, `:371`
+- A busca por `FALHA: $esperada` aceita a substring em qualquer linha, inclusive dentro de outro diagnóstico. A `main` já usava o mesmo critério. `bin/tests/test_codex_n_vagas.sh:1420`; `main:bin/tests/test_codex_n_vagas.sh:1292`
+
+Uma leitura filtrada excedeu a janela pedida, de 1516 a 1683. `bin/tests/test_censo_antes_da_vaga.sh:1516`
+
+## 13/12 04:25 · sessao 1e30ade4abb1 · PAR-PELO-TURNO · construtor · origem=Code
+
+Corrigi o teste da borda 20/21 pela L-132 e pelo C04. Com feriado no dia 20, `22 − 18 = 4 h` de HE 100 ficam na competência 11, no 6x1. No dia 21, `7 − 3 = 4 h` trabalhadas sem HE de feriado entram na competência 12, no 12x36. O ramo com feriado no dia 21 foi preservado. [test_feriado_um_juiz.py:1163](/home/ronald/wt-codex-par-pelo-turno-042219/app/ponto/tests/test_feriado_um_juiz.py:1163) [nao verificado]
+
+O anexo confirma as 4 h de HE 100 no dia 20 e mostra um registro na competência 12. A rubrica desse registro está truncada [nao verificado]. O antes e depois e a conferência D3 estão no [r.md:9](/home/ronald/wt-codex-par-pelo-turno-042219/app/r.md:9).
+
+**Mutante RED-CERTO.** Avaliar a herança de feriado com vão menor que 6 h antes da troca confirmada. O teste deve falhar porque o par das 03h às 07h volta ao dia 20, somando 8 h de HE 100 e deixando a competência 12 vazia [nao verificado]. [motor_calculo_v2.py:2782](/home/ronald/wt-codex-par-pelo-turno-042219/app/ponto/motor_calculo_v2.py:2782) [nao verificado]
+
+A sintaxe e as janelas de competência foram conferidas. O Python disponível falhou ao importar `django.conf`, então o recorte, o mutante e a suíte seguem [nao verificado]. [r.md:24](/home/ronald/wt-codex-par-pelo-turno-042219/app/r.md:24) [nao verificado]
+
+## 13/12 04:25 · sessao f5fa937923be · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
+
+RESUMO: bloqueia 3 | proximo: restaurar a medição do bin real, testar o juiz no caminho chamado e fechar a prova cronometrada | onde: bin/tests/test_selo_espera_processo_morde.sh:17
+
+### Bloqueios
+
+1. **Espera ficou verde deixando de medir o `bin/` real.** A main obteve `9` com o plantio de código e `8` só com o comentário, tanto em raiz somente leitura como gravável. A candidata mantém as quatro asserções do par e o exercita em dois lugares, mas ambos pertencem à cópia mínima. O oito de fundo sai da medição do selo de host. A árvore julgada contém correspondências em `bin/tests/`, e a régua continua chamando o instrumento sobre o `bin/` inteiro. A cura isola o par, mas deixa de verificar uma condição que a main verificava. `x_provas.txt:119` · `x_provas.txt:207` · `bin/tests/test_selo_espera_processo_morde.sh:17` · `bin/tests/test_selo_espera_processo_morde.sh:23` · `bin/tests/test_disjuntor.sh:657` · `bin/tests/test_codex_n_vagas.sh:299` · `bin/regua.sh:70`
+
+2. **C16 pode passar com o juiz que o `suite.sh` chama adulterado.** Contraexemplo por leitura: uma mudança no `suite.sh` sobrescreve `bin/pista_certifica.sh` na sua própria árvore com um juiz que só retorna `0`. Na main gravável, o dublê executaria esse arquivo por ele existir. `oom_duplo` falharia pela falta do evento `juiz` e do diagnóstico OOM. Na candidata, o dublê intercepta esse caminho mesmo quando o arquivo existe e executa `juiz-da-copia.sh`, copiado antes. O `cmp` dos positivos confere os bytes do `suite.sh` antes da execução, portanto a sobrescrita passa por essa guarda. Execução do contraexemplo [nao verificado]. `07659dc8a:bin/tests/test_suite_pista_c16.sh:58` · `bin/tests/test_suite_pista_c16.sh:18` · `bin/tests/test_suite_pista_c16.sh:64` · `bin/tests/test_suite_pista_c16.sh:220` · `bin/tests/test_suite_pista_c16.sh:300` · `bin/suite.sh:792`
+
+3. **A prova pareada avançou, mas a comprovação dos limites e do estado da árvore continua incompleta.** O anexo traz os seis pares em somente leitura com `sujo=0` e as doze rodadas graváveis com `git_status=igual`. O estado antes/depois das rodadas somente leitura fica [nao verificado]. O relato mede Célula em **45,30 s**, Turno em **51,28 s** e Chamado em **20,64 s**, numa réplica. A duração de Espera, C16 e Pouso e o uso do limite de 300 s nas rodadas anexadas ficam [nao verificado]. O executor de host aplica 300 s por selo, e os positivos de C16 agora executam as pausas reais. `x_provas.txt:1` · `x_provas.txt:180` · `x_provas.txt:228` · `x_entrega.md:21` · `x_entrega.md:25` · `bin/suite_impacto_host.sh:13` · `bin/tests/test_suite_pista_c16.sh:163` · `bin/tests/test_suite_pista_c16.sh:300` · `bin/suite.sh:733`
+
+### O que ficou demonstrado
+
+- **Célula, Turno e Chamado.** O bloqueio anterior de universo foi curado para os leitores atuais. Célula leva Python de `app/` e os textos nas extensões do instrumento de `app/`, `bin/` e `scripts/`. Turno leva também o Python de `bin/` e `scripts/`. Chamado continua usando o Python de produção para as duas perguntas. Os três comparam o relatório inteiro antes do plantio e exigem depois os nomes e deltas esperados. Turno preserva ainda as verificações de juízes declarados e tetos. Na main somente leitura, os plantios falharam ao escrever na raiz. Na candidata, os plantios mordem nos dois ambientes e os três retornos continuam `1` pela dívida registrada. `bin/tests/test_esmeril_celula_censo.sh:84` · `bin/tests/test_esmeril_celula_censo.sh:115` · `bin/tests/test_esmeril_turno_censo.sh:63` · `bin/tests/test_esmeril_turno_censo.sh:111` · `bin/tests/test_esmeril_turno_censo.sh:147` · `bin/tests/test_esmeril_turno_censo.sh:165` · `bin/esmeril_chamado_censo.py:169` · `bin/esmeril_chamado_censo.py:201` · `bin/tests/test_esmeril_chamado_censo.sh:90` · `bin/tests/test_esmeril_chamado_censo.sh:113` · `x_provas.txt:18` · `x_provas.txt:55` · `x_provas.txt:94` · `x_provas.txt:228`
+
+- **C16 e Pouso.** O vermelho de infraestrutura da main vem de `mktemp` sob `bin/`. Ambos passam a criar o temporário fora da raiz julgada, preservam as listas de casos e executam os bytes do `suite.sh` da raiz nos positivos. Os relógios da pista vêm de datas fixas nas fixtures. Os dois selos passam nos dois ambientes da candidata. `x_provas.txt:135` · `x_provas.txt:161` · `x_provas.txt:257` · `x_provas.txt:266` · `bin/tests/test_suite_pista_c16.sh:8` · `bin/tests/test_suite_pista_c16.sh:82` · `bin/tests/test_suite_pista_c16.sh:265` · `bin/tests/test_suite_pista_c16.sh:300` · `bin/tests/test_suite_pouso_na_pista.sh:8` · `bin/tests/test_suite_pouso_na_pista.sh:133` · `bin/tests/test_suite_pouso_na_pista.sh:879` · `bin/tests/test_suite_pouso_na_pista.sh:1009`
+
+- **Mutantes.** Os trechos de L6b e da candidata mostram o motivo pedido para os esmeris: a menção em `.sh` reduz o delta de órfãos, a omissão de `.sh` ou de testes Python muda o relatório antes do plantio, e a linha em branco em Chamado desloca a localização mantendo os contadores. Em C16, `reescreve_recibo_vermelho` morre no `cmp` do dublê pela alteração dos bytes, que é a violação plantada. A mensagem `saida sem rc do processo nao e 0` vem da asserção que procura o diagnóstico do juiz, cuja execução fica barrada nesse caso. Esse comportamento do dublê já existia na main. `x_entrega.md:11` · `x_entrega.md:17` · `x_provas.txt:146` · `bin/tests/test_suite_pista_c16.sh:67` · `bin/tests/test_suite_pista_c16.sh:237` · `bin/tests/test_suite_pista_c16.sh:361` · `07659dc8a:bin/tests/test_suite_pista_c16.sh:62`
+
+- **Escrita e falha.** Os plantios ficam sob o temporário, recusam caminho ocupado na cópia e reprovam quando o censo falha antes ou depois do plantio. Os selos de rota também concentram os artefatos sob o temporário. Efeitos transitórios fora dele durante as rodadas anexadas ficam [nao verificado]. A revisão foi por leitura do código e dos anexos. A execução independente dos selos fica [nao verificado]. `bin/tests/test_esmeril_celula_censo.sh:93` · `bin/tests/test_esmeril_celula_censo.sh:112` · `bin/tests/test_esmeril_chamado_censo.sh:85` · `bin/tests/test_esmeril_chamado_censo.sh:108` · `bin/tests/test_esmeril_turno_censo.sh:118` · `bin/tests/test_esmeril_turno_censo.sh:142` · `bin/tests/test_suite_pista_c16.sh:9` · `bin/tests/test_suite_pouso_na_pista.sh:9`
+
+**FILA.** O auxiliar Python de Espera pode retornar `1` e o instrumento seguir. Os plantios `.sh` podem passar mesmo com essa parte da varredura inoperante. É a falha herdada já registrada no laudo anterior. A dívida dos três esmeris continua visível e separada das falhas de plantio. `bin/selo_espera_por_processo.sh:45` · `bin/tests/test_selo_espera_processo_morde.sh:24` · `x_laudo_anterior.md:17` · `x_entrega.md:25`
 
 ## 13/12 04:22 · sessao 2861c71ab5b1 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
 
@@ -340,177 +440,4 @@ Os sete mutantes passaram pelas provas da l7d e falharam nos seguintes casos da 
 
 Também falharam as reproduções dos mutantes anteriores de teto do host, data da autoria, formato legado, rascunhos, comparação só pelo minuto nas três formas, recorte do `blame` e distâncias longas no mesmo dia e na troca de mês. A equivalência literal com todos os mutantes históricos fica [nao verificado]. `bin/tests/test_hora_da_secao_nao_e_futura.sh:210` `bin/tests/test_hora_da_secao_nao_e_futura.sh:223` `bin/tests/test_hora_da_secao_nao_e_futura.sh:234` `bin/tests/test_hora_da_secao_nao_e_futura.sh:247` `bin/tests/test_hora_da_secao_nao_e_futura.sh:251` `bin/tests/test_hora_da_secao_nao_e_futura.sh:269` `bin/tests/test_hora_da_secao_nao_e_futura.sh:278`
 
-## 13/12 04:00 · sessao cee7e943fa89 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: corrigir o censo de redireções e anexar a prova pareada do placar e a CPU por caso | onde: bin/tests/test_placar_conta_o_retido_do_lastro.sh:406
-
-**Bloqueios**
-
-1. **O placar ainda deixa uma redireção numérica escapar de D1.** O analisador remove a barra de escape do alvo. Se outro operador de redireção vier imediatamente depois, ele descarta o alvo numérico anterior como se fosse um descritor. A primeira abertura fica fora da lista que o filtro valida, e o `eval` roda com a raiz da cópia como diretório corrente. O filtro novo barra as quatro formas isoladas de D1, mas só recebe as redireções que o analisador preserva. O bloqueio é pelo alcance de D1. Escrita efetiva na cópia ou em produção [nao verificado]. `x_pedido.md:21` · `bin/tests/test_placar_conta_o_retido_do_lastro.sh:343` · `bin/tests/test_placar_conta_o_retido_do_lastro.sh:406` · `bin/tests/test_placar_conta_o_retido_do_lastro.sh:588` · `bin/tests/test_placar_conta_o_retido_do_lastro.sh:632`
-2. **A prova entregue está incompleta.** `x_provas.txt` traz o par de leitores. O par da l5c para o placar e a tabela de CPU por caso antes e depois, pedida na entrega, ficam [nao verificado]. O relato traz tempos agregados e registra a mesma entrada `M` antes e depois. Essa entrada, sozinha, deixa os bytes do arquivo já marcado como modificado [nao verificado]. `x_pedido.md:28` · `x_provas.txt:1` · `x_provas.txt:76` · `x_entrega.md:15` · `x_entrega.md:22`
-
-**Cobertura e causa**
-
-- **Leitores.** A prova pareada mostra a main caindo com `rc=2` pela declaração sem sítio `_orfas_da_ata`. O validador explica esse retorno, e a candidata declara `sobras_da_ata`, presente no leitor atual. O caso (a) exige `rc=0`, leitor e escritor na própria consulta por `orfas`, além do censo completo. Os dois bloqueios da volta anterior estão curados na causa. O caso (j) volta a vetar `orfas.[]` nas linhas 177–181 em produção e lacunas, e a sonda da lambda usa `utf-8-sig`, como o censo. `x_provas.txt:5` · `x_provas.txt:77` · `bin/leitores_de_chave.py:81` · `bin/leitores_de_chave.py:825` · `app/escala/services/leitor_celula.py:247` · `bin/tests/test_leitores_de_chave.sh:52` · `bin/tests/test_leitores_de_chave.sh:94` · `bin/tests/test_leitores_de_chave.sh:111` · `bin/leitores_de_chave.py:762`
-- **Placar.** A correção no código corresponde à causa relatada para BSO e cron. Os dois argvs aceitos coincidem com os do placar. Continuam as três combinações de lastro e retido, a conferência do `TOTAL`, o sentinela do argv de dry-run e os dois termos do rótulo. `bin/placar_code.sh:199` · `bin/placar_code.sh:211` · `bin/tests/test_placar_conta_o_retido_do_lastro.sh:499` · `bin/tests/test_placar_conta_o_retido_do_lastro.sh:561` · `bin/tests/test_placar_conta_o_retido_do_lastro.sh:647` · `bin/tests/test_placar_conta_o_retido_do_lastro.sh:654`
-- **Mutantes e teto.** Na main, (f) já sai verde com a declaração quebrada e (f2) acusa a âncora ausente. Na candidata, ambos exigem controle positivo, diagnóstico específico e stdout vazio. Em (k), o resultado exige a lacuna `RETURNS`, `rc=0` do mesmo censo e perda da semente. O reaproveitamento de `--todas` entre (a) e (j) usa a árvore real inteira. O par registra **239 s** na candidata, abaixo dos **300 s**. O relato registra **135,50 s** de CPU em raiz gravável e **133,38 s** em somente leitura. `x_provas.txt:15` · `x_provas.txt:88` · `x_provas.txt:107` · `x_entrega.md:17` · `bin/tests/test_leitores_de_chave.sh:67` · `bin/tests/test_leitores_de_chave.sh:161` · `bin/tests/test_leitores_de_chave.sh:201` · `bin/suite_impacto_host.sh:13`
-
-**FILA**
-
-- **Mudança do instrumento que escaparia.** Se o censo descartasse `RETURNS:_ata_ate_o_teto` apenas quando `materializacao.py` estivesse presente, a asserção de (k) da main, com o `PARAMS` alinhado, acusaria a lacuna ausente na cópia inteira. A cópia local da l5c tem cinco arquivos e deixa esse cenário de fora. D3 permite a cópia local para esse mutante. Em (l), permanece a fragilidade de aceitar as duas lacunas sem conferir o retorno da consulta que emitiu o JSON. `x_diff.txt` (hunk `@@ -88,10 +138,18 @@`) · `x_pedido.md:23` · `bin/tests/test_leitores_de_chave.sh:141` · `bin/tests/test_leitores_de_chave.sh:182`
-- **Escrita, data e falha.** Em leitores, as escritas explícitas e a remoção ficam sob `mktemp`, a data mede duração e a falta do instrumento dá vermelho. No placar, os `eval` das atribuições e do `TOTAL` continuam fora do censo. BSO e cron podem publicar fallback sem derrubar o selo de lastro. A data lida no trecho altera indicadores fora do `TOTAL`. Esses caminhos já constavam do laudo anterior. `bin/tests/test_leitores_de_chave.sh:32` · `bin/tests/test_leitores_de_chave.sh:345` · `bin/tests/test_placar_conta_o_retido_do_lastro.sh:65` · `bin/tests/test_placar_conta_o_retido_do_lastro.sh:638` · `bin/placar_code.sh:197` · `bin/placar_code.sh:211` · `bin/placar_code.sh:383` · `bin/placar_code.sh:547`
-
-## 13/12 04:00 · sessao 0f694c014913 · PAR-PELO-TURNO · construtor · origem=Code
-
-O passo 1 foi implementado. A troca de vínculo confirmada pelos dois juízos agora separa os pares mesmo em feriado. No C04, são **240 min em D e 240 min em D+1**. Com vínculo único, o controle conserva **540 min em D**. [Motor](/home/ronald/wt-codex-par-pelo-turno-035052/app/ponto/motor_calculo_v2.py:2782) · [Testes C20](/home/ronald/wt-codex-par-pelo-turno-035052/app/ponto/tests/test_par_pelo_turno_he_c20.py:30) [nao verificado]
-
-Na base, C04 falhou com `[240, 0] != [480.0, 0]` na primeira fatia. Após a cura, **38 testes selecionados passaram** em memória, com dublês do Django e dos modelos. A fixture `6x1 → 12x36` passou a exigir **4 h de HE100 em D** e **240 min pendentes em D+1**, conforme a projeção em memória. Execução com Django e banco [nao verificado]. [RED e execução local](/home/ronald/wt-codex-par-pelo-turno-035052/app/r.md:3) · [Fixture](/home/ronald/wt-codex-par-pelo-turno-035052/app/ponto/tests/test_feriado_um_juiz_porta.py:1967) [nao verificado]
-
-Os oito mutantes falharam por asserção. **a** devolve a precedência ao feriado, **b** aceita um só juízo, **c** barra a herança com C9, **d** torna inclusiva a régua do feriado, **e** torna estrita a régua geral, **f** põe em D o par da troca confirmada, **g** usa o dia civil da saída no primeiro par e **h** suprime a herança do feriado. [Patches, testes e erros literais](/home/ronald/wt-codex-par-pelo-turno-035052/app/r.md:117) [nao verificado]
-
-O [relato de entrega](/home/ronald/wt-codex-par-pelo-turno-035052/app/r.md:1) inclui o censo de leitores e o destino dos testes antigos. A certificação fica com o Code e o opus verificador. [nao verificado]
-
-## 13/12 03:59 · sessao 83994c52b2fe · CARD-SEM-DIA-OFERECE-FORMULARIO · construtor · origem=Code
-
-O card de furo sem dia agora mostra a recusa das duas portas e omite os formulários de hora e motivo. O GET v2 publica a mesma recusa em `recusa_declaracao_furo` e preserva `pode_responder`. `app/templates/chamados/partials/_card_atendimento.html:227`, `app/chamados/services/declaracao_texto.py:190`, `app/api/views.py:1126`, `app/api/views.py:1153`
-
-O [r.md](/home/ronald/wt-codex-card-sem-dia-oferece-formulario-035131/app/r.md:1) registra os cinco cenários, as bordas `em_analise`, `registrado` e GLPI, e os consumidores da mudança. A fixture sem ata usa 03/07, dentro da escala e fora do período lavrado. `app/chamados/tests/test_o318_card_nao_oferece_o_que_a_porta_recusa.py:44`, `app/chamados/tests/test_o318_card_nao_oferece_o_que_a_porta_recusa.py:224`
-
-Os cinco mutantes:
-
-1. Pulam o chamado sem dia antes de publicar a recusa no fio. `app/mutantes_c1/01-continue-antes-da-recusa.patch:1`
-2. Retiram a projeção e a chave da recusa do GET v2. `app/mutantes_c1/02-api-sem-campo.patch:1`
-3. Recusam quando falta `data_turno` no JSON, mesmo com o dia resolvido. `app/mutantes_c1/03-dia-pela-chave-json.patch:1`
-4. Tratam uma projeção vazia como falta de dia. `app/mutantes_c1/04-projecao-vazia-sem-data.patch:1`
-5. Escondem todo o dia misto ao encontrar um único marco carimbado. `app/mutantes_c1/05-esconde-dia-misto.patch:1`
-
-`git diff --check`, `git apply --check` na raiz, compilação em memória e verificações isoladas passaram. Renderização Django, REDs de integração na base, morte dos mutantes nos testes indicados e suíte completa ficam **[nao verificado]**. A execução fica com o Code, seguida da verificação pelo opus. `app/r.md:30`
-
-## 13/12 03:52 · sessao c22080d5c138 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
-
-RESUMO: vermelho | proximo: Code certificar os REDs e opus verificar | onde: bin/tests/test_esmeril_celula_censo.sh:98
-
-Célula e Turno agora copiam por conteúdo o Python de produção, o Python fora de produção e os textos nas extensões importadas de cada instrumento. Os três selos comparam o relatório inteiro antes do plantio e mostram até 20 linhas do diff se houver divergência. Em Chamado, a única mudança foi essa comparação, pois o instrumento já lê apenas Python de produção. `bin/tests/test_esmeril_celula_censo.sh:66` · `bin/tests/test_esmeril_turno_censo.sh:98` · `bin/tests/test_esmeril_chamado_censo.sh:90` · `bin/esmeril_chamado_censo.py:169` · `bin/esmeril_chamado_censo.py:201`
-
-### Saída dos mutantes
-
-Rodei os pares em uma árvore mínima temporária. As saídas abaixo são os trechos que identificam cada resultado. [nao verificado]
-
-| Mutante | L6b, `rc=0` | Candidata, `rc=1` | Onde |
-|---|---|---|---|
-| Célula conta menção em `bin/tests/*.sh` como chamador do sítio plantado | `MORDE (1 -> 2)` | `esperava exatamente 2, veio '1'` | `bin/tests/test_esmeril_celula_censo.sh:115` |
-| Turno conta a mesma espécie de menção | `MORDE (1 -> 3)` | `esperava exatamente 3, veio '2'`. O literal ainda deu `MORDE (0 -> 1)` | `bin/tests/test_esmeril_turno_censo.sh:147` |
-| Célula omite `.sh` da cópia | `MORDE (1 -> 2)` | `saida do censo da copia difere da raiz`. O diff perde `bin/tests/referencia_l6c.sh` | `bin/tests/test_esmeril_celula_censo.sh:98` |
-| Turno omite `.sh` da cópia | `MORDE (1 -> 3)` | Mesma divergência antes do plantio e mesma referência ausente | `bin/tests/test_esmeril_turno_censo.sh:123` |
-| Célula omite testes Python da cópia | `MORDE (1 -> 2)` | Diff antes do plantio, `fora de producao` cai de `2` para `0 []` | `bin/tests/test_esmeril_celula_censo.sh:98` |
-| Turno omite testes Python da cópia | `MORDE (1 -> 3)` | Diff antes do plantio, `fora de producao` cai de `2` para `0 []` | `bin/tests/test_esmeril_turno_censo.sh:123` |
-| Chamado ganha uma linha em branco no início da cópia de `chamados/models.py` | `MORDE (1 -> 2)` e `MORDE (0 -> 2)` | Diff antes do plantio, a escrita muda da linha `3` para `4` com os contadores iguais | `bin/tests/test_esmeril_chamado_censo.sh:90` |
-
-### Base registrada e tempos
-
-Na réplica temporária, o relatório inicial de cada censo foi idêntico ao da raiz de trabalho. Os três selos chegaram à mordida e retornaram `1` pela dívida registrada.
-
-| Selo | Dívida registrada | Mordida | Tempo |
-|---|---|---|---:|
-| Célula | Sem chamador `6 → 7` | `7 → 8` | 45,30 s · `bin/tests/test_esmeril_celula_censo.sh:38` · `bin/tests/test_esmeril_celula_censo.sh:122` |
-| Turno | Sem chamador `3 → 5` | Sítios `5 → 7`, teto `12 → 13` | 51,28 s · `bin/tests/test_esmeril_turno_censo.sh:51` · `bin/tests/test_esmeril_turno_censo.sh:155` · `bin/tests/test_esmeril_turno_censo.sh:163` |
-| Chamado | Sem dono `0 → 2`, escritores fora da porta `0 → 2` | Sítios `2 → 3`, escritas `2 → 4` | 20,64 s · `bin/tests/test_esmeril_chamado_censo.sh:40` · `bin/tests/test_esmeril_chamado_censo.sh:51` · `bin/tests/test_esmeril_chamado_censo.sh:120` · `bin/tests/test_esmeril_chamado_censo.sh:131` |
-
-## 13/12 03:50 · sessao 582fe6e6e2c5 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: redesenhar a prova com uma matriz de distancias fixas no Git real | onde: bin/tests/test_hora_da_secao_nao_e_futura.sh:189
-
-**DECIDIDO PELA LEI LEI-AKITA 5, 6 e 8 e PARADA 3(c): redesenhar a prova | contestavel.** Os dois laudos mantêm um bloqueio no mesmo selo. A l7d repôs o par de `14:35`, mas o futuro de `+115 min` deixa passar o mutante do laudo que ignora adiantamentos no mesmo dia a partir de `116 min`. O próximo RED deve confrontar esse mutante no `julga` real. O contrato de nascimento exige passado verde e futuro vermelho em Git real. `CLAUDE.md:22` · `CLAUDE.md:24` · `CLAUDE.md:29` · `CLAUDE.md:212` · `x_laudo_l7c.md:1` · `x_laudo_l7d.md:3` · `app/docs/RELATO-ARQUIVO.md:50735`
-
-### 1. Faixas exatas
-
-Seja `u` o algarismo das unidades do minuto da geração, de `0` a `9`. Os comandos deslocam o relógio em `±120 min` e trocam esse algarismo por `x`. O juiz lê `x` como zero, recuando mais `u` minutos. Com geração, autoria e referência no mesmo instante em `:00`, a distância assinada `título − referência` é `−120−u` no passado e `+120−u` no futuro. `x_selo_main.txt:42` · `x_selo_main.txt:44` · `x_selo_main.txt:47` · `x_selo_main.txt:63` · `x_selo_main.txt:64`
-
-| Sentido | No mesmo dia | Na virada de dia, dentro do mesmo ano |
-|---|---:|---:|
-| Passado, verde | `−129` a `−120 min` | `−129` a `−120 min`, inclusive na troca de mês. `x_selo_main.txt:44` · `x_selo_main.txt:64` · `x_selo_main.txt:68` | [nao verificado]
-| Futuro, vermelho | `+111` a `+120 min` | `+111` a `+120 min`, inclusive na troca de mês. `x_selo_main.txt:44` · `x_selo_main.txt:63` · `x_selo_main.txt:72` |
-
-**Segundos e atraso entre leituras.** Com referência `s` segundos dentro do minuto da geração, subtrai-se `s/60` das duas distâncias assinadas. Para `s=00…59`, o passado vai de `−129 min 59 s` a `−120 min`, e o futuro de `+110 min 01 s` a `+120 min`, em passos de um segundo. Na execução original, cada `date` precede seu commit e `julga` lê o host separadamente. Para a distância efetiva, subtrai-se todo o tempo entre o início do minuto da geração e `min(autoria, host)`. O código deixa esse intervalo sem limite explícito. Os intervalos das rodadas reais ficam [nao verificado]. `x_selo_main.txt:31` · `x_selo_main.txt:35` · `x_selo_main.txt:47` · `x_selo_main.txt:63` · `x_selo_main.txt:71` [nao verificado]
-
-**Virada de ano.** O `date` gera o `DD/MM` certo, mas o juiz encaixa esse dia no ano da autoria. Com geração e referência sincronizadas em `:00`, se `A` é a duração em minutos do ano da autoria, o futuro de `31/12 → 01/01` vira `+111−A` a `+120−A`, e o passado de `01/01 → 31/12` vira `A−129` a `A−120`. Os sinais se invertem e o próprio fixture pode sair vermelho. `x_selo_main.txt:44` · `x_selo_main.txt:50` · `x_selo_main.txt:63` · `x_selo_main.txt:68` · `x_selo_main.txt:72`
-
-### 2. Matriz mínima
-
-São **40 julgamentos** para as quatro classes pedidas, com dez distâncias inteiras por classe. Um mutante pode falhar só em `+117 min` no mesmo dia, por exemplo. O mesmo raciocínio vale para qualquer distância omitida e para o passado, onde o mutante faria um título legítimo sair vermelho. Para cobrir também o mutante que distingue a virada dentro do mês da troca de mês, a tabela final separa essas duas viradas e soma **60 julgamentos** em `:00`. `x_selo_main.txt:44` · `x_selo_main.txt:50` · `x_selo_main.txt:63` · `x_selo_main.txt:72` · `x_laudo_l7d.md:3`
-
-Cada linha abaixo representa dez casos fixos, um por `u=0…9`. As datas são de 2026, com offset literal `−03:00`, `m=30+u` e `ss=00` na matriz de minutos. Para estender a mesma garantia a mutantes que distingam qualquer faixa de segundos, usar `ss=00…59` e subtrair `ss/60` da última coluna. Isso dá **3.600 julgamentos** nas seis classes, pois uma faixa pode conter um único segundo. A garantia é sobre distância em cada classe da tabela. `x_selo_main.txt:35` · `x_selo_main.txt:44` · `x_selo_main.txt:63` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:153` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:175`
-
-| Autoria | Host | Título | Veredito | Distância em min, com `ss=00` |
-|---|---|---|---|---:|
-| `24/10 14:m:ss` | `24/10 14:m:ss` | `## 24/10 12:3x -- MARCO de mentira` | Verde, `rc=0` | `−120−u`. `x_selo_main.txt:64` · `x_selo_main.txt:68` | [nao verificado]
-| `24/10 14:m:ss` | `24/10 14:m:ss` | `## 24/10 16:3x -- MARCO de mentira` | Vermelho, `rc=1`, `FUTURO` | `+120−u`. `x_selo_main.txt:63` · `x_selo_main.txt:72` |
-| `24/10 00:m:ss` | `24/10 00:m:ss` | `## 23/10 22:3x -- MARCO de mentira` | Verde, `rc=0` | `−120−u`. `x_selo_main.txt:47` · `x_selo_main.txt:64` | [nao verificado]
-| `24/10 22:m:ss` | `24/10 22:m:ss` | `## 25/10 00:3x -- MARCO de mentira` | Vermelho, `rc=1`, `FUTURO` | `+120−u`. `x_selo_main.txt:63` · `x_selo_main.txt:72` |
-| `01/11 01:m:ss` | `01/11 01:m:ss` | `## 31/10 23:3x -- MARCO de mentira` | Verde, `rc=0` | `−120−u`. `bin/tests/test_hora_da_secao_nao_e_futura.sh:192` |
-| `31/10 23:m:ss` | `31/10 23:m:ss` | `## 01/11 01:3x -- MARCO de mentira` | Vermelho, `rc=1`, `FUTURO` | `+120−u`. `bin/tests/test_hora_da_secao_nao_e_futura.sh:190` |
-
-Cada caso deve gravar seu título num commit-raiz, para que a repetição do mesmo texto com outra autoria não herde a autoria pelo `blame`. Conferir um julgável por caso e, no vermelho, a acusação do título exato. Preservar as provas das três formas, dos rascunhos, do teto do host e do percurso inteiro do RELATO. `bin/tests/test_hora_da_secao_nao_e_futura.sh:172` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:195` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:210` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:230` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:238` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:265`
-
-### 3. Outras dimensões do relógio
-
-| Dimensão | Decisão |
-|---|---|
-| **Hora do dia, dia e mês** | **Entram.** A main podia gerar `00:xx`, virar o dia em ambos os sentidos e trocar de mês. A l7d já tem a troca de mês em 31/10–01/11. A tabela acrescenta meia-noite dentro do mês e um passado verde cujo título é anterior ao marco inicial, mas cuja autoria já está dentro do recorte. Isso pega, por exemplo, um juiz que descarte horas `00:xx` ou aplique o marco à data do título. Mutações restritas a outras horas ou datas ficam fora da garantia da tabela. `x_selo_main.txt:30` · `x_selo_main.txt:47` · `x_selo_main.txt:63` · `x_selo_main.txt:64` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:188` · `CLAUDE.md:22` |
-| **Segundos** | **Entram.** A l7d fixa `:00`. Um mutante que ignore futuros estritamente abaixo de `111 min` passa pela matriz inteira de minutos na faixa longa, mas a main podia expô-lo com `u=9` e `ss>00`. O correspondente no passado é acusar títulos a mais de `129 min`. São falhas do mesmo par que a fatia precisa preservar. `x_selo_main.txt:35` · `x_selo_main.txt:44` · `x_selo_main.txt:50` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:132` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:153` · `CLAUDE.md:24` |
-| **Ano e calendário** | **Fila para inferência de ano ou de dia implícito.** A virada de ano expõe um defeito preexistente do fixture. A forma explícita ainda usa o ano da autoria, e `HH:MM` usa o dia da autoria. Inferir que o autor quis o ano ou o dia seguinte mudaria esse contrato. O caso com data explícita dentro do mesmo ano entra na matriz. Adiantamento efetivo dos dois títulos reais [nao verificado]. `x_selo_main.txt:44` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:78` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:96` · `x_laudo_l7d.md:15` · `CLAUDE.md:31` |
-| **Separação entre geração, autoria e host** | **Entra pela injeção de relógio e pelas provas do teto do host que a l7d já tem.** A main tinha duas gerações separadas, dois commits e leituras independentes do host. A prova longa fixa autoria e host juntos. Os casos próprios em que os dois divergem exercitam `min(autoria, host)` e a data da autoria. Atrasos de execução observados e mudança efetiva de offset [nao verificado]. `x_selo_main.txt:31` · `x_selo_main.txt:63` · `x_selo_main.txt:72` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:91` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:265` · `app/docs/PLANO-PADROES.md:101` |
-
-A tabela deriva da leitura do gerador e da comparação dos instantes. O RED do mutante e o GREEN da matriz proposta em Git real ficam [nao verificado]. `x_laudo_l7d.md:3` · `CLAUDE.md:29`
-
-## 13/12 03:49 · sessao d63627504791 · PAR-PELO-TURNO · leitura · origem=Code
-
-RESUMO: bloqueia 3 | proximo: passo 1 | onde: x_contrato_v3.md:31,36,88,95
-
-**passo 1 livre.** A L-132 resolve C04 e C05. C38 preserva as duas réguas de vão da cópia, e C23b usa o corte específico do feriado sem troca. Os três bloqueios restantes estão na herança C9 em dia comum, na recusa da dobra C9 e na consistência da partição com seus casos. `app/docs/LEIS.md:155` · `app/docs/CORTES.md:658` · `app/docs/PROMPTS.md:3481` · `app/ponto/motor_calculo_v2.py:2756` · `x_contrato_v3.md:131`
-
-## 1. Os quatro bloqueios da v2
-
-| Bloqueio | Reconferência |
-|---|---|
-| **2. D6(b), herança C9** | **Fechou para feriado e troca. Continua aberto para o isolamento bilateral do C9 em dia comum.** O RAMO2 manda herdar com vão `<6 h` em feriado, sem exceção expressa para C9. A L-132 posterior e específica separa a jornada quando a troca é confirmada. Para o dia comum, a L-085 dá o dia de início da jornada e o QUATRO dá o pareamento ao juiz. A exclusão da herança **nos dois sentidos** aparece no despacho contestável e na cópia. O literal de 23:01 (F) continua [nao verificado]. `app/docs/CORTES.md:658` · `app/docs/LEIS.md:119,155` · `app/docs/PROMPTS.md:3658` · `x_decidido_c14.txt:3796` · `app/ponto/motor_calculo_v2.py:2788` |
-| **3. D6(c), dobra C9** | **O `sim` tem uma leitura coerente. A regra geral para o `não` continua aberta.** O texto específico posterior retém a HE automática e mantém o banco durante a conferência. A leitura da v3 é que o `sim` libera a ponta e a base paga pelo ciclo. O teste autoriza **300** e lavra **540** de HE100. A frase universal «com `não`, BH inteiro» deixa de fora a recusa vigente em folga-feriado, que o corte manda segurar e cujo teste cobra **T0/HE0**. Revogação expressa dessa recusa pelo aval do C9 [nao verificado]. `app/docs/LEIS.md:117` · `app/docs/PROMPTS.md:3251,3618,3634,3667` · `app/ponto/tests/test_feriado_um_juiz_porta.py:738,782` · `x_contrato_v3.md:36` |
-| **6. Partição e publicação** | **Fechou para C17 e C35. Restam duas contradições.** Em C13, `G=1.379` após o `não` conflita com `pendente=0` em D1b e com a definição de G na seção 2. Em C21, o `sim` eleva T de 301 para 371, incluindo 60 antes do marco. D1 classifica o trecho anterior ao marco como recorte no dia comum. Com esse papel, P1 só permite **311 T** após liberar os 10 posteriores. `x_contrato_v3.md:7,17,51,57,88,95` |
-| **7. Subcasos e controles RED** | **Fechou no contrato.** C26 exige limites por família e gabarito independente. C30 especifica as três etapas. C36 tem uma pergunta rastreável na cópia. C38 distingue o ramo geral do especial isolado pela cobertura. **D6(e) confere:** o 0115 nomeia classificação e montagem, o registro identifica `montar_linhas_export`, e o 0740 repete a expressão sem ampliar expressamente seu alcance. A testemunha `medir` pode passar a ler os limites publicados. Execução dos REDs [nao verificado]. `x_avais_2207_0015_0115.txt:8` · `app/docs/RELATO.md:1665,1667` · `app/docs/PROMPTS.md:3727` · `CLAUDE.md:14` · `app/folha/export.py:795,869` · `x_contrato_v3.md:102,111,121,123` |
-
-## 2. Contas dos casos
-
-| Caso | Resultado |
-|---|---|
-| **C07** | `540 − 60 = 480 T`. O fragmento `08–10` contém **120** já dentro do par e recebe **0** de crédito adicional por P7. Contador **+0** na confirmação do mesmo par e **+1** na substituição. A cópia incrementa antes de comparar as pontas, ponto do RED. `x_contrato_v3.md:63,77` · `app/ponto/motor_calculo_v2.py:759` |
-| **C12** | `15–16 = 60 T` nas duas lavras. `19–07 = 720` brutos. A marca interna das 06:50 entra na contagem que veta `X` mesmo quando a vizinha já reivindicou aquela luz. O teste localizado verifica `23S → Si` com a vizinha de uma borda. O T líquido e a igualdade do par nas duas variantes completas, aceita e recusada por colisão, ficam [nao verificado]. `app/ponto/tests/test_par_pelo_turno_he_c16.py:18` · `app/ponto/tests/test_par_pelo_turno_he_c18.py:215` · `app/ponto/turnos.py:1852,1918,1951` · `x_contrato_v3.md:85` |
-| **C17** | Bloqueado: `540 = 540 R bruto`, **T0**, desconto aplicado **0**, `540 − 60 = 480` liberáveis e **G480**. Partido: `540 = 240 B + 10 de vão sem gozo + 290 fora do marco`, **T530/G290**, com o vão já excluído da ponta. O teste equivalente da cópia cobra **530** trabalhados e **290** autorizáveis. `x_contrato_v3.md:12,15,91` · `app/ponto/tests/test_par_pelo_turno_p1.py:521` |
-| **C23** | `690 = 360 B + 30 de cauda antes + 240 de cauda depois + 60 de pausa`. **T630**, medida da ponta **270**. Retido sem decisão: **HE0/BH630/G270**. Com `sim`: **HE100 630/BH0/G0**, dos quais **270** vêm da ponta e **360** da base paga pelo ciclo. Com `não`, **G0** pela baixa da ponta. Manter **T630/BH630** exige que o caso siga retido e fique fora do bloqueio da recusa em folga-feriado. Esse enquadramento da fixture está [nao verificado]. `x_contrato_v3.md:17,36,59,98` · `app/docs/PROMPTS.md:3251,3618,3634` · `app/ponto/tests/test_feriado_um_juiz_porta.py:753,806` |
-| **C23b** | `5 h = 300 min < 360`. Sem troca confirmada, o segundo par herda **D**, mesmo com C9 no primeiro. Cada par conserva seus minutos. A fixture do contrato dá o vão e o dia esperado. Duração dos dois pares [nao verificado]. `x_contrato_v3.md:31,99` · `app/docs/CORTES.md:658` · `app/ponto/motor_calculo_v2.py:2783` |
-| **C26** | Comum **20** acima do próprio teto continua **20** acima, apesar da folga de `100 − 80 = 20` no C9. `101 − 100 = 1` acima no C9. Comercial: `(250 + 360) − 480 = 130 HE`, com **660** de previsto. Controles: **240** HE semanal, **480** para 480 trabalhados na folga-feriado e `105 × 8/7 = 120` legais no Partido. A cópia ainda soma a margem C9 ao teto comum. Inflar pago e limite juntos exige o gabarito independente do C26. `x_contrato_v3.md:53,102` · `app/folha/porta_export.py:348,374,605` · `app/ponto/tests/test_ramo2b_c2u_escopo.py:61` · `app/ponto/tests/test_motor_partido_dia_do_turno.py:168` · `app/docs/LEIS.md:85` |
-| **C30** | (a) `08–09 = 60` preservados na geometria, **0 atribuídos a dia**, rótulo `não sei` e nenhum novo veredito de falta ou DSR. (b) Falha no previsto e (c) falha na decisão de HE têm a mesma exigência de P8: colaborador presente no lote, no fechamento e na foto candidata ao TXT, com o dia rotulado. A emissão física segue a classificação e a existência de evento exportável. Na cópia há descarte do par sem dia e captura de exceção por colaborador. `x_contrato_v3.md:64,111` · `app/ponto/motor_calculo_v2.py:2750,2993` · `app/ponto/services/fechamento.py:1544` · `app/folha/views.py:182,237` · `app/folha/export.py:821,831` |
-| **C35** | Pendente: `600 = 480 B + 120 R bruto`, `120 − 60 = 60` liberáveis, **G60** e **60 riscados**. Com `sim`: `600 = 480 B + 60 cauda + 60 pausa`, **T540/G0**. A diferença de T é exatamente a medida publicada. `x_contrato_v3.md:15,51,59,119` · `app/ponto/tests/test_par_pelo_turno_he_c18.py:61` |
-| **C36** | `06:59:10→19:01:18 = 722 min 08 s` e `18:48:36→06:51:30 = 722 min 54 s`, ambos com desconto **0**. Pela leitura estática do detector sobre as atas das fixtures, sai **um marco por dia**: volta `E 15:00` em 23/11 e ida `S 01:00` em 16/11, no D+1 da jornada de 15/11. Emissão efetiva da pergunta e paridade com a `main` [nao verificado]. `app/ponto/tests/test_par_pelo_turno_he_c14.py:25,65` · `app/ponto/management/commands/detectar_intervalo_ausente.py:67,81` · `app/escala/utils.py:961` |
-| **C38** | Nos vãos **359:59 / 360:00 / 360:01**, dia comum sem cobertura dá **herda / herda / separa**. Com **D feriado** e a cobertura barrando o ramo geral, dá **herda / separa / separa**. Em 360:00, a guarda `<6 h` falha e o `<=6 h` geral ainda pode herdar onde a cobertura não o impede. O selo geral atual usa `0/21600/21601` segundos. `x_contrato_v3.md:123,127` · `app/ponto/motor_calculo_v2.py:2759,2764,2783` · `app/ponto/tests/test_ramo2_heranca_vao.py:387` |
-
-## 3. Censo do passo 1 na cópia
-
-| Papel | Sítios atuais |
-|---|---|
-| **Origem do dia julgado** | `turnos._data_do_turno` e `_mk` escrevem `Turno.data_turno`. `parear_turnos` pode reatribuir o dia na geometria julgada. `MotorBase._turnos_do_juiz` alimenta `turnos_de_batidas`. O dia das marcas e a materialização também leem o juiz. `app/ponto/turnos.py:218,282,1482,1626,3243` · `app/ponto/motor_calculo_v2.py:1052` · `app/ponto/nucleo.py:40` |
-| **Origem e transporte da troca** | `vinculo_do_dia` resolve cada dono. `apurar_por_fatia` carrega véspera e dia, exige vínculos distintos, consulta o juiz para os dois vínculos com as mesmas marcas e guarda as respostas por borda. `_leitura_do_corte_da_virada` injeta `_turnos_na_virada`. As duas entradas dessa composição são fechamento e autoridade do espelho. `app/escala/alimentacao.py:240` · `app/ponto/services/fechamento.py:155,267,350,374,384,412,980` · `app/ponto/services/espelho.py:1205` |
-| **Confirmação e publicação do dia apurado** | `MotorBase.calcular_mes` é o leitor da injeção. Exige as mesmas duas pontas de cada par nos dois juízos e os dias D/D+1. A precedência atual dá D ao feriado antes de ler a confirmação. O dia escolhido seleciona o parecer de `antes/depois`, recorta a fatia, alimenta `_dia_turno_juiz_calc` e publica `ResultadoMes.dia_da_jornada`. O fechamento mescla os mapas das fatias. `app/ponto/motor_calculo_v2.py:2721,2773,2783,2793,2820,2849,2863,3134` · `app/ponto/services/fechamento.py:446` |
-| **Leitores do motor** | Janela, pontualidade, intervalo e dobra leem o dia do par. O mensal usa o dia para folga, retenção C9, aberto, presença, falta e DSR. Partido e Comercial usam a publicação para agrupar HE, feriado, semana, banco e reflexos. `app/ponto/motor_calculo_v2.py:1118,1831,2355,2401,2839,2862,2927,2995,3055,3193,3400,3522,3608,3673,3754,3871,3896,3921` |
-| **Leitores operacionais e testemunhas** | Espelho agrupa turnos e soma por dia. Calendário, PDF e API leem essa apuração. Gestão lê as pontas e recortes por dia. `DiaPago` agrupa e lavra por esse mapa. A porta lê o dia para jornada fora da competência e teto de HE. A composição de rubricas alimenta o TXT. `app/ponto/services/espelho.py:84,348,483,506` · `app/colaboradores/services/calendario.py:677` · `app/relatorios/pdf_espelho.py:174` · `app/api/views.py:1446` · `app/ponto/janela_he.py:197,213` · `app/ponto/services/he_pendente_lavrado.py:73` · `app/ponto/services/dia_pago.py:109,148,205,257,269,283` · `app/ponto/services/fechamento.py:1218,1456,1513` · `app/folha/porta_export.py:106,348,607` · `app/folha/export.py:836` |
-| **Leitores do oráculo e do comparador** | Segmentos, marcos, pontualidade, partição de folga trabalhada, rubricas por dia, releitura e DIFF consomem o mapa. `app/ponto/calculador/alimentacao.py:88,219,265,386,560,570` · `app/ponto/calculador/regras.py:413` · `app/ponto/calculador/periodo.py:595` · `app/ponto/management/commands/diff_calculador.py:214` |
-
-**Testes e valores** [nao verificado]
-
-- **Inversão direta:** `test_par_pelo_turno_p1.py:435` comprova os dois juízos com a cauda em D+1 e, para o vão de **5 h**, ainda cobra **480/0**. Passa a **240/240**. O subcaso de **6 h** já cobra **240/240**. `app/ponto/tests/test_par_pelo_turno_p1.py:435`
-- **Integração de feriado:** o teste de `6x1→12x36` com feriado em D cobra **8 h HE100** e os dois pares em D. Sob confirmação, o gabarito é **4 h HE100** em D e o outro par no vínculo novo em D+1. A confirmação efetiva nessa fixture de banco e o efeito nas variantes de ciclo e praça ficam [nao verificado]. `app/ponto/tests/test_feriado_um_juiz_porta.py:1766,1921,1967,1974,1979,1984,1991` · `app/docs/LEIS.md:155`
-- **Outros gabaritos com a cauda em D:** os testes de competência, Comercial/Partido, banco/reflexo e resumo ainda têm figuras de **540/0** ou **9 h/0**. Na variante com troca confirmada, a atribuição é **240/300** ou **4 h/5 h**. A confirmação de cada variação desses testes e os novos totais de banco e reflexo ficam [nao verificado]. `app/ponto/tests/test_par_pelo_turno_p1.py:369,384` · `app/ponto/tests/test_ramo2_heranca_vao.py:447,463,519,548,553,749,835`
-- **Controles já escritos:** separação **240/240** quando os dois pares caem no mesmo dia civil, separação **240/300** com DNA parcial e sem nova falta ou perda de DSR, par único de **660** em D apesar da troca na volta da pausa, e saídas divergentes preservando a herança. O controle de 6 h já cobre a régua geral. Selo específico do cruzamento **C9 × feriado × vão de 5 h** [nao verificado]. `app/ponto/tests/test_ramo2_heranca_vao.py:387,434,574,887` · `app/ponto/tests/test_par_pelo_turno_p1.py:396,419` · `app/ponto/tests/test_feriado_um_juiz_porta.py:1377`
-
-A conferência foi estática. Houve sobreposição curta de recortes em `app/ponto/tests/test_par_pelo_turno_he_c14.py:37`. Hash Git da cópia, comparação com a `main`, execução de testes, banco, logs e TXT emitido [nao verificado].
-
-_2766 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2772 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
