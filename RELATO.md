@@ -3996,6 +3996,13 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 05:24 colhido HOOK-STOP-9G-1012-1335 causa_stop_real/r.rc (05:24 rc=0): dois caminhos passam de 100 MB com a cauda ja limitada a 4 MB, mais a prova do RELATO; cura na mesma obra (aval 1615), depois do produto
 - 05:24 colhido FILA-LIVRE leitura_1312_p3/r.rc (05:24 rc=0): 8 candidatas e 9 baixas; volume ainda nao medido
 - 05:24 DESPACHO FILA-LIVRE: medir seis candidatas pela consulta pronta -> sonda na sombra, sondas_1312b
+- 05:28 colhido FILA-LIVRE leitura_1312_p4/r.rc (05:24 rc=0): 8 candidatas e 2 baixas; a medir na sombra
+- 05:28 colhido FILA-LIVRE sondas_1312b/r.rc (05:25 rc=0): REG-EXTERNA 3 colabs, CDV-D1 0, O157 0 ciclos mudam, CDV-D4 3, C2 0 -- abaixo de 10, sem obra (ENTRADA-DE-OBRA 2)
+- 05:33 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l8d/r.rc (05:26 rc=0): bloqueia 3, triados descartados com motivo em verif_l8d/triagem.md (dois pedem instrumento escrito para enganar o selo; o tempo de test_codex_pergunta e herdado: main 480 s, candidata 388 s, VM carregada). l8d c0ec6b719 PRONTA para o opus final do comboio
+- 05:33 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l6f/r.rc (05:27 rc=0): bloqueia 2 no mesmo arquivo da l6e, LACO disparou (PARADA 3 (c)): DESPACHO laco_l6f -> Codex leitura decide antes de construtor novo
+- 05:33 colhido PAR-PELO-TURNO construtor_he_c21b/r.rc (05:28 rc=0): passo 2 corrigido, commit 1f329b234; 60 testes sem banco e 3 catracas verdes; c14 e c18 guardam gabarito anterior ao contrato v4 (C06, C07, D2) e entram como D0 do passo 3. Volta e 17 mutantes no ar em recorte_he_c21b
+- 05:33 superado PAR-PELO-TURNO recorte_he_c19/r.rc (05:32 rc=143): cancelado pela volta nova c21b (conduta do HOOK-9G-SUPERADAS); 28 mutantes mortos, 0 vivos, 13 sem rodar, que voltam na verificacao da obra inteira
+- 05:33 colhido FILA-LIVRE sondas_1312c/r.rc (05:28 rc=0): abono parcial 8 colabs/8 dias/1942 min; desligado com chamado acionavel 19/78; retratada 37/62; ausencia concorrente na edicao 207/1085 (exposicao), rederivacao 0; aviso de abono em dia trabalhado 14/21; seletor GLPI 0; atestado em folga 9/22, 2/9, 1/1; reversao 0
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
