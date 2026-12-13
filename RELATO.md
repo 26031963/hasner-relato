@@ -1,4 +1,4 @@
-PAREI: ! CLEAR | espera Ronald
+RESPONDIDA por COLHE-AUTO (19:05): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (18:43): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (jobs destacados com rc em arquivo, sem agente nem espera armada; proximo passo de cada obra no PROXIMO.md dela)
 AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 78% antes, 76% depois; detalhe na secao Disco do ESTADO
 RESPONDIDA por clear manual (17:50): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (jobs destacados com rc em arquivo, sem agente; docs do marco so se commitam depois da cadeia de pousos)
