@@ -5211,6 +5211,9 @@ DESPACHO FILA-LIVRE: RC1-1 a RC1-6 e JUSTIFICATIVA-PELA-SOMA pela ENTRADA-DE-OBR
 - 17:58 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_m8/r.rc (17:57 rc=0): bloqueia 1, sete setas que faltam e seis que sobram; mesmo arquivo do m7 e contagem igual = LACO, a obra fica sem construtor ate a decisao
 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_m8 -> Codex leitura
 - 17:58 PAR-PELO-TURNO: verificador da obra em tres partes (verif_he_c41a, b e c, sobre 8fbde8443) encadeado ao recorte_he_c41; so sai se o recorte fechar verde
+- 17:59 colhido PAR-PELO-TURNO recorte_he_c41/r.rc (17:58 rc=1): 989 testes, 1 vermelho (era 36 no he_c35); o teste cobra a foto de HE no inicio do calculo, como o contrato v5.2 P12, e a he_c39 le na primeira pergunta = erro da D1 do meu brief; cura na he_c42, o teste nao muda
+DESPACHO PAR-PELO-TURNO: construtor_he_c42 -> Codex construtor
+- 18:00 PAR-PELO-TURNO he_c42: a foto de HE volta ao inicio do calculo, antes do juiz, e so para empresa com janela de HE (as 3 perguntas do motor passam por ela); copia wt-codex-par-pelo-turno-180200 sobre 8fbde8443
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
 |---|---|---|
