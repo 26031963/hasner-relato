@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 13/12/2026 12:08:54.** Transcript: `7d491039-2a20-418e-a489-1c82d9dd16ff.jsonl` (4.8 MB). Acoes na janela: **78**.
+**Medido em 13/12/2026 12:15:26.** Transcript: `7d491039-2a20-418e-a489-1c82d9dd16ff.jsonl` (4.8 MB). Acoes na janela: **80**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 12:14:18 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'E' import time h=time.strftime('%H:%M'); p='app/docs/BACKLOG.md'; s=open(p,encoding='utf-8').read().split('\n') def st(o,col,t): k=[k for k,x in enumerate(s) if x.startswith('\| '+o+' \|')]; assert len(k)==1 c=s[k[0]].split('\|'); assert len(t)<=300; c[col]=' '+t+' '; s[k[0]]='\|'.join(c) st('DP-LOTE-SEM-TRAVA',-2,f'ANDANDO 13/12 {h}: c5 57fbd852b cura os  ...` |
+| 12:14:07 | Bash |  | `cd /home/ronald/saas-hasner; for o in DP-LOTE-SEM-TRAVA SAIDA-NOTURNA-NO-DIA-CERTO PAR-PELO-TURNO SELOS-LENTOS; do grep -n "^\| $o \|" app/docs/BACKLOG.md \| python3 -c " import sys for l in sys.stdin: c=l.rstrip('\n').split('\|'); print(c[0],c[1],len(c),'::',c[-3][:420],'::',c[-2])"; done` |
 | 12:08:46 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; echo "= ...` |
 | 12:08:41 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/LOST-UPDATE-AUSENCIA/construtor_c5; python3 bin/disjuntor.py --censo LOST-UPDATE-AUSENCIA --raiz $PWD --hash e4b168e2003a459b78cd619b9681049a60819e04 --texto-de $D/brief.md -- $D/x_*; r=$?; echo "censo rc=$r"; [ $r = 0 ] && { setsid bash $PWD/$D/lanca.sh > $D/setsid.out 2>&1 < /dev/null & /usr/bin/sleep 12; tail -2 logs/codex/vagas.log; cat $D/codex.out \| head  ...` |
 | 12:08:25 | Bash |  | `cd /home/ronald/saas-hasner; L=logs/LOST-UPDATE-AUSENCIA; D=$L/construtor_c5; mkdir -p $D; H=e4b168e2003a459b78cd619b9681049a60819e04; T=$(date +%H%M)00; W=/home/ronald/wt-codex-lost-update-ausencia-$T git worktree add -q --detach $W $H && git -C $W status --short \| wc -l python3 - $D <<'E' import sys D=sys.argv[1] r=open('logs/LOST-UPDATE-AUSENCIA/laco_c4/r.md').read() leit,esc=[],[] import re f ...` |
