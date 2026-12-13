@@ -1,6 +1,7 @@
 PAREI: ! CLEAR | espera Ronald
-PAREI: ! PAR-PELO-TURNO | espera Ronald -- o aval PAR-REDUZ-1312-1915 reduz a obra aos 8 casos medidos, mas todos sao das comps 08 a 10, que ele manda deixar na regra antiga; nas comps 11 e 12 a medida achou zero caso que muda. Ao pe da letra a obra pousa sem mudar conta nenhuma, e ficam sem destino a HE do 12x36 por jornada (HE-12X36-1212-1530) e a lei de 23/11. A: o v6 entrega essas duas leis desde a comp 11, so no 12x36 atual; os 8 casos viram aviso ao DP; os outros motores voltam a main. B: a PAR fecha so com o aviso, e cada lei vai para obra propria. Laudo logs/avais/PAR-REDUZ-1312-1915/r.md
+RESPONDIDA por CONFERENCIA-MAO-DUPLA-1312-1940 (19:39): PAREI: ! CLEAR | espera Ronald
 AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 78% antes, 76% depois; detalhe na secao Disco do ESTADO
+PAREI: ! PAR-PELO-TURNO | espera Ronald -- o aval PAR-REDUZ-1312-1915 reduz a obra aos 8 casos medidos, mas todos sao das comps 08 a 10, que ele manda deixar na regra antiga; nas comps 11 e 12 a medida achou zero caso que muda. Ao pe da letra a obra pousa sem mudar conta nenhuma, e ficam sem destino a HE do 12x36 por jornada (HE-12X36-1212-1530) e a lei de 23/11. A: o v6 entrega essas duas leis desde a comp 11, so no 12x36 atual; os 8 casos viram aviso ao DP; os outros motores voltam a main. B: a PAR fecha so com o aviso, e cada lei vai para obra propria. Laudo logs/avais/PAR-REDUZ-1312-1915/r.md
 RESPONDIDA por clear_auto (19:30; tambem RETOMA-AUTO e RETOMA-VAGA): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por COLHE-AUTO (19:05): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (18:43): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (jobs destacados com rc em arquivo, sem agente nem espera armada; proximo passo de cada obra no PROXIMO.md dela)
@@ -5256,6 +5257,10 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 19:35 colhido COBPARC-FUROS-LEITOR-PARCIAL rodada_c0/r.rc (19:33 rc=0): totais conferem (52 previstos e 29 colabs, 23 com furo e 18 colabs, 8 palavras); dos 23, 12 dias de 12 colabs tem periodo declarado e 11 de 8 colabs nao tem; zero dia em competencia entregue. Passa na ENTRADA-DE-OBRA mesmo so com os de periodo
 - 19:35 DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: construtor c1 (folha/causas.py e o teste; parcial sem periodo conta como previsto e nao como furo) -> Codex construtor; PUXADA COBPARC-FUROS-LEITOR-PARCIAL -> vaga livre; mao unica: recorte, verificador, inteira e opus final antes do pouso
 - 19:35 colhido RC1-1-AUSENCIA-SEM-COMPROVANTE construtor_c3/r.rc (19:34 rc=0): entrega conferida (3 arquivos, frase literal do laco, caso de ferias avulsas) e commitada na raia; volta do meio com 9 mutantes e o verificador Codex encadeados
+- 19:39 CONDUTA VALENDO (corte Ronald CONFERENCIA-MAO-DUPLA-1312-1940, literal logs/AVAIS-1312/conferencia_mao_dupla_1312_1940.txt): em obra que o bin/mao_unica.py diz mao dupla, achado de verificador, de conferencia de aval ou de laco que nao prove dinheiro errado, exportada, dado corrompido ou misturado ou ato sem volta vira lista no RELATO e nao segura construtor nem pouso; conferencia de aval de mao dupla = uma passada. Mao unica, migrations e petrea seguem com o rito inteiro
+- 19:39 DESPACHO CONFERENCIA-MAO-DUPLA-1312-1940: conferencia unica do aval -> Codex verificador | texto do PRINCIPIO -> Codex construtor na proxima vaga de ferramenta, depois do pouso da PETREA-CODEX-1212-0945 (o wrapper ainda recusa o CLAUDE.md ao Codex) | opus confere
+- 19:39 colhido TROCA-DE-POSTO-SEM-VINCULO verif_c2/r.rc (19:37 rc=0): bloqueia 1, fila 3; o bloqueio: se a leitura do aviso falhar depois de gravar a troca, a tela mostra erro com a troca ja gravada (colaboradores/views.py:1504)
+- 19:40 TROCA-DE-POSTO-SEM-VINCULO: mao dupla pelo juiz (3 caminhos em colaboradores/); juncao bdb7f8bf6 sobre a main 1379f63ee e inteira do pouso lancadas. LISTA: tela de erro com a troca ja gravada quando a leitura do aviso falha (views.py:1504); confirmacao repetida fora do HTMX; mais dois itens de fila no laudo verif_c2. Pouso depois da inteira verde e da conferencia do CONFERENCIA-MAO-DUPLA-1312-1940
 - 19:06 EV-NA-BRECHA-1611: a trava da fatia 1 caiu em 12/12 22:15 e ninguem retomou; sonda_r3 mede na copia de ensaio as 5 partes que faltavam (empresa 2 comp 10, empresas 3 e 4 comps 10 e 11)
 - 19:06 conferencia de vagas: 3 de 4 Codex em uso (PAR c43c, FILA-LIVRE, ACORDA); a 4a fica para os verificadores encadeados de ESPURIA, RC1-1, O143, TROCA-DE-POSTO, LOST-UPDATE e DP-LOTE. Travadas: INTERVALO, MOTOR-LE-O-TURNO, FOLHA-ONLINE e EC141 <- pouso da PAR; VAO <- 20/20
 - 19:06 DESPACHO COLHE-AUTO: FILA-LIVRE/decide_1312g (decisao dos 8 itens medidos), ACORDA-NA-PORTA-USO/laudo_lote3_j4 (leitura da queda do lote 3) -> Codex
@@ -9983,6 +9988,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 19:40:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e2f441b27b (3057 car., na trilha privada)
 
 **13/12 19:35:21 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a5fe331810 (502 car., na trilha privada)
 

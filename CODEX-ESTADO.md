@@ -1,7 +1,47 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 19:37** · publicado em **13/12/2026 19:38** (UTC-3)
+> Ultima resposta processada: **13/12/2026 19:41** · publicado em **13/12/2026 19:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 19:41 · sessao 28a37e4f0777 · CONFERENCIA-MAO-DUPLA-1312-1940 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: decidir se regressão da volta, bug provado, entrega obrigatória ou PRONTO e dúvida ainda barram mão dupla | onde: CLAUDE.md:162
+
+**1. Referências do aval.** O “a critério” está em `CLAUDE.md:174`, com o rito proporcional em `:172–173`. As linhas `:164–166` tratam de entrega, PRONTO e prova. Os quatro danos estão em `:162–163`; `:159` classifica caminhos. `bin/mao_unica.py:220` aponta certo para a função, que devolve mão dupla em `:237`. (`x_aval.txt:2`, anexo)
+
+**2. O que barra hoje e o que o aval faz.** (`x_aval.txt:2`, anexo)
+
+| Item | Hoje | Aval |
+|---|---|---|
+| Dinheiro errado | Barra. `CLAUDE.md:162` | Mantém. |
+| Competência exportada | Barra. `CLAUDE.md:162` | Mantém. |
+| Dado corrompido ou misturado em silêncio | Barra. `CLAUDE.md:163` | Mantém. |
+| Sem volta | Barra. `CLAUDE.md:163` | Mantém. |
+| Regressão criada pela volta | Barra. `CLAUDE.md:163` | Muda para lista se nenhum dos quatro danos for provado. |
+| Bug provado no caminho | Barra. `CLAUDE.md:163–165` | Muda para lista na mesma condição. |
+| Entrega obrigatória ou PRONTO descumpridos | Barram. `CLAUDE.md:164` | Muda para lista quando tratados como achado. O efeito como portão próprio ficou aberto. |
+| Dúvida | Barra. `CLAUDE.md:167` | Silêncio expresso. A exigência de prova permite mandar a dúvida para lista. |
+| Inteira vermelha | Barra por portão próprio. `CLAUDE.md:172` | Silêncio expresso. “A obra pousa com a lista” precisa ressalvar esse portão. |
+
+**3. Alcance.** Concorrência, schema e multi-tenant podem cair na frase do aval se o juiz devolver falso. Migration já dá mão única. A regra viva exige revisão Codex, opus final, mutante e censo também nos três casos. Na pétrea, vale mão única com opus final completo e `APROVA-DIFF` mesmo com falso. No código, a aprovação do diff guardado é checada antes do aviso B3. (`x_aval.txt:2–4`, `bin/mao_unica.py:23`, `bin/mao_unica.py:199–237`, `CLAUDE.md:172–174`, `CLAUDE.md:301`, `.claude/skills/cura-e-selos/SKILL.md:55–57`, `bin/disjuntor.py:2395–2407`)
+
+**4. Divergências para o chat.** As opções A preservam os portões e o alcance da regra atual. As B exigem alteração expressa. (`x_aval.txt:2–5`, anexo)
+
+- **Regressão da volta ainda barra?** A) Barra. B) Vira lista fora dos quatro danos. `CLAUDE.md:163`, `CLAUDE.md:146–150`.
+- **Bug provado no caminho ainda exige cura antes do pouso?** A) Exige. B) Vira lista fora dos quatro danos. `CLAUDE.md:24–25`, `CLAUDE.md:163–165`, `app/docs/LEIS.md:110`.
+- **Entrega obrigatória ou PRONTO faltante ainda barra?** A) Barra. B) Pode pousar com a falta registrada. `CLAUDE.md:164`, `app/docs/LEIS.md:116`, `app/docs/LEIS.md:159`.
+- **Dúvida sobre o produtor ainda barra?** A) Barra. B) Vai à lista até haver prova de um dos quatro danos. `CLAUDE.md:167`, `.claude/agents/verificador.md:19–22`.
+- **Inteira vermelha ainda barra?** A) Barra. B) Pode virar lista e permitir o pouso. `CLAUDE.md:172`, `.claude/skills/cura-e-selos/SKILL.md:50–51`, `.claude/skills/codex-e-agentes/SKILL.md:61–67`, `.claude/skills/suite-e-pistas/SKILL.md:18`, `.claude/skills/raias-e-pouso/SKILL.md:46`, `app/docs/CORTES.md:646`, `app/docs/LEIS.md:112`, `app/docs/LEIS.md:133`.
+- **O laço ainda segura construtor até a decisão quando dispara?** A) Sim. B) Só com prova de um dos quatro danos. `CLAUDE.md:212–218`, `.claude/skills/cura-e-selos/SKILL.md:42–50`.
+- **Correção de redação exige reconferência quando o recibo é exigível?** A) Sim, ou dispensa literal. B) A passada única basta também nesse caso. `CLAUDE.md:221–225`, `bin/disjuntor.py:3809–3822`.
+- **O regime de lista alcança concorrência, schema ou multi-tenant com juiz falso?** A) Ficam fora, com rito obrigatório. B) A lista vale também nesses casos, com o rito obrigatório preservado. `CLAUDE.md:173`, `.claude/skills/cura-e-selos/SKILL.md:54–57`, `app/docs/CORTES.md:645–646`.
+- **Juiz falso pode tirar o diff pétreo do rito integral?** A) Prevalece a pétrea. B) Prevalece o falso, mediante alteração expressa do rito. `CLAUDE.md:301`, `app/docs/CORTES.md:681–682`, `.claude/skills/cura-e-selos/SKILL.md:57`.
+
+Também precisam de remissão explícita ao PRINCÍPIO a triagem que manda bloqueio confirmado de volta à cura, o aviso B3 limitado ao merge e a L-126, que ainda diz “TODA obra” com opus final “sem exceção”, embora a regra proporcional já tenha sido registrada. (`.claude/skills/cura-e-selos/SKILL.md:42–57`, `.claude/skills/paradas-e-avais/SKILL.md:20–28`, `app/docs/LEIS.md:149`, `app/docs/LEIS.md:224`, `app/docs/CORTES.md:645`)
+
+**5. Minuta mínima, se prevalecerem as opções A.** Inserir no PRINCÍPIO após `CLAUDE.md:174`, antes de `MENOS-E-MAIS` em `:175`. O aval pede registro imediato no RELATO e inclusão pela próxima vaga de ferramenta, com Codex escrevendo e opus conferindo. Cumprimento [nao verificado]. (`x_aval.txt:4`, `CLAUDE.md:297–301`)
+
+> Em mão dupla fora da pétrea e do rito obrigatório acima, achado de verificador, conferência de aval ou laço que não configure bloqueio deste PRINCÍPIO vai ao RELATO e não segura construtor nem pouso. Cumpridos os portões, pousa com a lista. A conferência de aval tem uma passada, com correção de redação no ato, observada a reconferência quando exigível. [nao verificado]
 
 ## 13/12 19:37 · sessao 1e785e074a99 · TROCA-DE-POSTO-SEM-VINCULO · verificador · origem=Code
 
@@ -1586,40 +1626,4 @@ PY
 
 **Pontos para o verificador.** O alcance do teto de consultas precisa ser explicitado caso também cubra o C3 legado com pares e vínculos. A prova das oito horas verifica o pareamento e as marcas preservadas. As rubricas e os valores do fechamento em produção ficam [nao verificado]. `app/escala/utils.py:2417` · `app/escala/tests/test_o143_batida_sem_vinculo.py:97,331` · `app/ponto/services/fechamento.py:1220`
 
-## 13/12 18:42 · sessao 41b154c44508 · ESPURIA-TELA-RETRATADA-UM-JEITO · construtor · origem=Code
-
-RESUMO: verde 1 | proximo: Code e Opus verificarem suíte, RED e mutante | onde: app/ponto/tests/test_resolver_f1a_grade.py:63
-
-- **D1.** O apoio captura `leitor_celula` ao carregar e usa essa referência para entregar `sobras_das_linhas` ao dublê. `app/chamados/tests/e3_lu3_apoio.py:12`, `app/chamados/tests/e3_lu3_apoio.py:128`
-- **Censo D1.** No `unittest` direto, os 15 pontos de import foram alcançados antes de `django.setup()` e com o dublê ausente. Em processos separados, confirmei o primeiro carregamento com o leitor real nos dois imports de topo e em um método de cada arquivo com import dentro do teste. O leitor tem apenas imports da biblioteca padrão no topo. `app/ponto/tests/test_resolver_f1a_grade.py:10`, `app/ponto/tests/test_resolver_passa_na_frente.py:14`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:786`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:109`, `app/escala/services/leitor_celula.py:11`
-- **D2.** O teste instala um dublê que só oferece `grade_da_celula`, remove o atributo do pacote e compara por identidade a função entregue pelo apoio. O `finally` e o `patch.dict` restauram os dois estados. `app/ponto/tests/test_resolver_f1a_grade.py:63`
-- **D3.** O diff se limita aos dois arquivos autorizados. As expectativas dos testes existentes foram preservadas. `app/chamados/tests/e3_lu3_apoio.py:12`, `app/ponto/tests/test_resolver_f1a_grade.py:62`
-- **RED e mutante.** O teste novo falhou com a base e com o mutante pelo mesmo `AttributeError` em `sobras_das_linhas`. Passou com a correção e voltou a passar após reverter o mutante. `app/ponto/tests/test_resolver_f1a_grade.py:75`, `app/chamados/tests/e3_lu3_apoio.py:129` na base e no mutante.
-- **Verificação e pendência.** O recorte local teve 46 testes aprovados. A execução ampliada rodou 146 testes e registrou 36 erros de import de `django.db` e 8 de `django.template`. Os seis testes originais da grade pelo runner Django ficam **[nao verificado]**. `app/ponto/tests/test_resolver_passa_na_frente.py:116`, `app/ponto/tests/test_resolver_f1a.py:62`, `app/chamados/veredito_lavrado.py:90`, `app/ponto/tests/test_resolver_f1a_grade.py:23`
-
-O patch abaixo devolve o import ao corpo de `calendario_inteiro`. Apliquei e reverti esse patch com `git apply` na raiz da cópia. `app/chamados/tests/e3_lu3_apoio.py:12`, `app/chamados/tests/e3_lu3_apoio.py:31`
-
-```diff
-diff --git a/app/chamados/tests/e3_lu3_apoio.py b/app/chamados/tests/e3_lu3_apoio.py
---- a/app/chamados/tests/e3_lu3_apoio.py
-+++ b/app/chamados/tests/e3_lu3_apoio.py
-@@ -9,7 +9,6 @@ from unittest.mock import Mock, patch
- from chamados.tests.duble_pergunta import DecisaoPergunta, pergunta as pergunta_duble
- from chamados.tests.e4_apoio import funcao, juiz_respondida
- from chamados.tests.e3_portas_apoio import modulo
--from escala.services import leitor_celula
- from ponto.janela_he import ponta_recortada, recortes_da_janela_por_dia
- 
- 
-@@ -36,6 +35,8 @@ def calendario_inteiro(agora, *, falha=None, aberto=False, batida=None,
-     C21 e a projecao temporal executam os corpos reais; a estampa e de fora de transacao.
-     folha_manda e ate_ontem sao os corpos reais, inclusive o except do contexto.
-     """
-+    from escala.services import leitor_celula
-+
-     entrada = agora - datetime.timedelta(days=3)
-     dia = entrada.date()
-     colab = N(pk=7, empresa=None, empresa_id=None)
-```
-
-_3124 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3125 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
