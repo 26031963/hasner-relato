@@ -4198,6 +4198,21 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 10:07 DESPACHO PAR-PELO-TURNO: obra inteira contra a main em tres partes (motor; leitores e dinheiro; gabaritos) -> Codex verificador, verif_he_c26a, b e c. O motor esta coberto pelo COMBOIO-PELA-REGRA-1012-2130 (livre no escopo da obra, quatro invariantes); a partilha do par e conferida contra elas
 - 10:07 vagas Codex: 3 na PAR; a 4a fica para os verificadores encadeados de DP-LOTE, SAIDA e LOST. FOLHA-ONLINE, MOTOR-LE-O-TURNO, EV-NA-BRECHA travadas por: pouso da PAR; COMPETENCIA-PAGA por: PREVISTO-ZERADO, que espera a FOLHA; AVISO-ABONO e DESLIGADO por: LOST e SAIDA
 - 10:07 DESPACHO O308: c6 remontada sobre a main -> suite inteira
+- 10:12 colhido PAR-PELO-TURNO verif_he_c26b/r.rc (10:11 rc=0): bloqueia 7 em porta_export.py:328; a volta c19b bloqueava 6 no mesmo arquivo, entao dispara o LACO quando as partes a e c chegarem
+- 10:12 DECISAO TECNICA O308: B3 nao segura (mao dupla, mao_unica.py falso); inteira_c6 no ar sobre 536965fbe e pouso encadeado em pouso_c6
+- 10:16 colhido PAR-PELO-TURNO verif_he_c26a/r.rc (10:16 rc=0): bloqueia 9; junto com a parte b, tres classes em comum: limite de HE que repete o pago, par sem dia julgado que perde a linha lavrada, identidade do par perdida no riscado
+- 10:16 LACO PAR-PELO-TURNO (PARADA 3 (c)): porta_export.py bloqueava na c19b (6) e bloqueia na c26 (7) -> Codex leitura laco_c26 decide entre continuar, reduzir ou redesenhar antes de construtor novo
+- 10:17 colhido PAR-PELO-TURNO verif_he_c26c/r.rc (10:16 rc=0): RESUMO: vermelho | bloqueia 5 | proximo: corrigir os gabaritos de herança e intervalo, alinhar a sombra e fechar os testes de porta | onde: app/ponto/tests/test_par_pelo_turno_he_c22.py:182
+- 10:18 colhido SAIDA-NOTURNA-NO-DIA-CERTO recorte_c52/r.rc (10:18 rc=00): 129db3b1b, volta verde, candidata 899 testes verdes, 5 mutantes mortos, copia limpa; verif_c52 -> Codex ja no ar
+- 10:25 colhido PAR-PELO-TURNO laco_c26/r.rc (10:23 rc=0): LACO decide REDUZIR; contrato da he_c27 = o que a PAR criou ou piorou; regua de pausa, borda de 360 e paridade geral da sombra voltam aos donos (INTERVALO, APOSENTA-ORACULO)
+- 10:25 DECIDIDO PELA LEI L-097(b) emendada e laco_p9 (12/12): no Partido que cruza a meia-noite a cauda conta no trabalhado e no noturno (T 330, R 0); a linha do laco_c26 que mandava T 300/R 30 nao se aplica | contestavel
+- 10:25 DESPACHO PAR-PELO-TURNO: construtor he_c27 sobre 31e0b1ff2 (21 decisoes, 12 mutantes) -> Codex
+- 10:25 SELOS-LENTOS o9 (agente opus) rc=1: censo inteiro numa fila 366, 333 e 309 s contra teto de 300; 168 mutantes mortos, 0 falhas; sem commit; parou pela condicao do laco_o8
+- 10:26 colhido SELOS-LENTOS construtor_o9/r.rc (10:25 rc=1): LACO: despacho laco_o9 -> Codex leitura decide o destino do censo; sem construtor ate la
+- 10:27 colhido SAIDA-NOTURNA-NO-DIA-CERTO verif_c52/r.rc (10:26 rc=0): bloqueia 2 (dia civil da conversa usado como competencia; corrida da reabertura com a entrega do TXT)
+- 10:27 LACO SAIDA-NOTURNA-NO-DIA-CERTO: app/chamados/juizes.py em verif_c51 e verif_c52, 2 e 2; despacho laco_c52 -> Codex leitura; sem construtor ate aplicar
+- 10:27 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN host_base/r.rc (10:05 rc=14): 13 dos 14 vermelhos do comboio ja falham igual na base ffbefbfed
+- 10:27 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN host_c2b/r.rc (10:27 rc=0): test_rm_com_guarda verde no comboio 23d6c5caf com app/logs e app/media vazios removidos; o vermelho era da copia
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
@@ -4244,8 +4259,6 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 00:43 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1/r.rc (00:34 rc=0): achado procedente (o wrapper escrevia fora da pasta do teste; ajudante ausente passava verde); curado em 64afc6e8e, 8 mutantes vermelhos na jaula, verif_l1b no ar
 - 00:43 colhido LIMPEZA-1-1212-0850 lei_bateria/r.rc (00:38 rc=0): bloqueia 3. Todo pouso deve a bateria de host inteira, inclusive a EMENDA. Decisao do Code (PARADA 5): a LIMPEZA-1 perde os 4 arquivos de app/, l1 e l2 pousam antes, e uma bateria so na arvore do comboio. ATOMICIDADE-PORTA-NO-MAIN c2 18320057c sobre a main: selo de 19 violacoes para 0; volta_c2 no ar
 - 00:36 colhido RAIOX-DIAS-DERIVA construtor_c5/r.rc (00:32 rc=0): cinco testes vermelhos na base e verdes com a cura (em memoria); diff lido; commit 2ccf2ebda na copia. No ar recorte_c5 (volta, candidata, RED na base, 5 mutantes) e depois verif_c5.
-- 10:12 colhido PAR-PELO-TURNO verif_he_c26b/r.rc (10:11 rc=0): bloqueia 7 em porta_export.py:328; a volta c19b bloqueava 6 no mesmo arquivo, entao dispara o LACO quando as partes a e c chegarem
-- 10:12 DECISAO TECNICA O308: B3 nao segura (mao dupla, mao_unica.py falso); inteira_c6 no ar sobre 536965fbe e pouso encadeado em pouso_c6
 DESPACHO RAIOX-DIAS-DERIVA: verif_c5 -> Codex verificador
 - 00:36 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN leitura_baixa/r.rc (00:32 rc=0): o selo test_baixa_diferida_host guarda contrato vivo (integrador, registro da baixa, entrega): cura, nao apaga. Construtor l2 no ar.
 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: construtor_l2 -> Codex construtor
@@ -9425,6 +9438,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 10:26:15 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:fa8c1e26ea (3575 car., na trilha privada)
 
 **13/12 09:52:35 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:60eb7afdbe (524 car., na trilha privada)
 
