@@ -3684,6 +3684,9 @@ DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script
 - 20:27 colhido CADEIA-DO-CONTRATO-20 mede_c7/r.rc (20:25 rc=0): medida completa em prod, so leitura. A (ata de sobras): 09 e 10 diferem so no diagnostico (154 e 138 colabs na empresa 2), 11 = 0, 12 = 2 dias de 1 colab. B (tipo fora do mapa): 305 colabs dependem do codigo, o que nao prova resposta errada; Codex responde a ENTRADA-DE-OBRA em entrada_c7.
 - 20:47 colhido DIA-DA-BATIDA-JUIZ-UNICO inteira_a32/r.rc (20:44 rc=0): verde sobre a arvore da PAR; remonta sobre a main.
 - 21:00 colhido EV-NA-BRECHA-1611 entrada_c1/r.rc (20:59 rc=0): ENTRADA-DE-OBRA nao abre obra autonoma. Destinos: soma x desenho -> MOTOR-LE-O-TURNO; placar R1, R32 e R63-64 -> APOSENTA-ORACULO-1112-1645; R51 e R74 -> O73; pilula E4 fechada na O74, sobra aviso no wizard. Alcance na frota ainda nao medido.
+- 21:07 colhido PAR-PELO-TURNO dinheiro1_he_c9/r.rc (21:06 rc=1): rc esperado, o lado obra foi parado as 20:14; o lado main terminou com 626 colabs em logs/sombra/par_d1c9_main_frota.json e serve ao DIFF da he_c10b se ele rodar antes da sombra das 00:13.
+- 21:07 SAIDA-NOTURNA-NO-DIA-CERTO: a 1a inteira_c38 saiu sobre a arvore sem a obra (o squash foi recusado e o commit nao nasceu); job da pista cancelado e suite relancada sobre 32bc1996c, nascida por merge --no-ff.
+- 21:05 colhido SAIDA-NOTURNA-NO-DIA-CERTO verif_c38/r.rc (21:05 rc=0): unico bloqueio era a falta dos 20 patches na copia do Codex; eles estao em recorte_c38/mutantes e rodaram, triada descartado. Remontada sobre main + HOOK + DIA + EMENDA (32bc1996c), sem conflito; inteira_c38 no ar. Fila: pauta viva antiga com texto velho, duas recusadas sem terminal (com o mutante do verificador), recibos de foto.
 - 21:02 colhido EMENDA-V3-1212-2015 verif_e2/r.rc (21:02 rc=0): verde, os tres bloqueios da e1 fechados. Falta inteira_e2 e os selos vizinhos para o opus final.
 - 21:02 DESPACHO LASTRO-FAIXA-SEM-DEFAULT: tres duvidas de faixa pela lei escrita e dossie do construtor -> Codex leitura, decide_h2.
 - 21:02 colhido LASTRO-FAIXA-SEM-DEFAULT sonda_h1/r.rc (21:01 rc=0): prod tem 17 tipos ativos fora do mapa. Os sete dias B confirmados: seis com falta lavrada e previsto 0 (col474 01/11, col1052 07 e 11/12, col502 25/08, col515 29 e 31/08) e um com jornada de 720 min (col137 15/11, falta ao lado de folga lancada).
@@ -8720,6 +8723,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 21:07:00 disjuntor (NEGOU B3-MERGE)** -- agente principal -- Bash -- alvo sha1:fc627ace87 (2758 car., na trilha privada)
 
 **12/12 20:18:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0868cc1168 (4780 car., na trilha privada)
 
