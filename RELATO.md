@@ -3958,6 +3958,32 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 05:03 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l10b/r.rc (05:02 rc=0): commitada 57daa9ae4, molde fixo em /tmp; prova pareada e verificador no ar.
 - 05:03 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l6e/r.rc (05:02 rc=0): commitada 8f8f28f93, C16 reprova juiz ausente; prova pareada e verificador no ar.
 - 05:03 colhido SELO-PERFORMANCE-RESPOSTA-NO-FUTURO recorte_c1/r.rc (05:01 rc=00): volta verde e 4 mutantes mortos; verificador Codex no ar.
+- 05:11 colhido PAR-PELO-TURNO autopsia_c21/r.rc (05:03 rc=0): dos 72 vermelhos da he_c21, 63 sao teste preso a chave antiga, 3 sao defeito de producao (eco de borda abre turno, par sem juiz ganha data civil, contador de cobertura) e 6 sao contrato ou catraca; cabe uma volta corretiva do passo 2
+- 05:11 colhido PAR-PELO-TURNO mutantes_he_c20/r.rc (05:06 rc=00): passo 1 verde, 8 mutantes mortos, copia limpa
+- 05:11 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l10b/r.rc (05:06 rc=0): verde, os dois bloqueios fecharam; fatia pronta para o opus final
+- 05:11 colhido SAIDA-NOTURNA-NO-DIA-CERTO recorte_c48/r.rc (05:03 rc=10): 19998 testes, 1 vermelho (ruff, import sem uso no teste novo)
+- 05:11 superado SAIDA-NOTURNA-NO-DIA-CERTO verif_c48/r.rc (05:03 rc=9): nao rodou, esperava a volta verde
+- 05:11 superado SAIDA-NOTURNA-NO-DIA-CERTO inteira_c49/r.rc (05:03 rc=9): nao rodou, esperava a volta verde
+- 05:11 DESPACHO SAIDA-NOTURNA-NO-DIA-CERTO: import sem uso tirado (a7cd8a732 na raia, ab1baf3bb na arvore de pouso); volta, 15 mutantes, verificador Codex e inteira de pouso encadeados em recorte_c48b, verif_c48b e inteira_c49b
+- 05:11 DESPACHO PAR-PELO-TURNO: he_c21b (3 defeitos de producao, 6 contratos, 63 testes pela porta real) -> Codex construtor, base dd6b2dc41
+- 05:11 PUXADA PAR-PELO-TURNO -> vaga 1
+- 05:11 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: l8d commitada c0ec6b719 (indice da raiz julgada volta a ser provado); provas pareadas e verificador -> Codex em verif_l8d
+- 05:13 colhido DP-LOTE-SEM-TRAVA construtor_c1/r.rc (05:08 rc=0): escritor unico da rejeicao, 14 testes e 10 mutantes; diff lido e commitado em 067ad1675
+- 05:13 colhido SELO-PERFORMANCE-RESPOSTA-NO-FUTURO verif_c1/r.rc (05:08 rc=0): nenhum bloqueio; a contagem com os dois caches frios juntos fica na fila; obra pronta, pousa na frente da SAIDA
+- 05:13 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 inteira_comboio3/r.rc (05:11 rc=1): 20075 testes, 1 vermelho, que nao e da obra: o teste do prazo do smoke da 30 ms reais para um processo nascer e a pista estava cheia; vira SMOKE-PRAZO-CURTO-DEMAIS, curada antes da proxima inteira
+- 05:13 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l6e/r.rc (05:10 rc=0): bloqueia 2 no mesmo arquivo da volta anterior (era 1); LACO dispara, l6 fica sem construtor ate a decisao
+- 05:13 DESPACHO DP-LOTE-SEM-TRAVA: volta, producao da base, 10 mutantes e verificador -> Codex em recorte_c1 e verif_c1
+- 05:13 DESPACHO SMOKE-PRAZO-CURTO-DEMAIS: c1 -> Codex construtor, so o arquivo de teste
+- 05:13 PUXADA SMOKE-PRAZO-CURTO-DEMAIS -> vaga 2
+- 05:13 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l6e -> Codex leitura
+- 05:16 colhido O308 recorte_c1/r.rc (05:15 rc=00): volta verde, producao da base vermelha e mutantes mortos; verificador Codex encadeado
+- 05:16 DESPACHO FILA-LIVRE: segunda varredura do BACKLOG, leitura_1312_p3 e leitura_1312_p4 -> Codex leitura; nenhuma obra de produto pronta para as duas vagas livres
+- 05:17 colhido SMOKE-PRAZO-CURTO-DEMAIS construtor_c1/r.rc (05:17 rc=0): os tres testes passam com a partida atrasada em 150 ms e falhavam na base; diff lido e commitado em f8895eb95; volta com mutantes e verificador no ar
+- 05:18 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN laco_l6e/r.rc (05:17 rc=0): reduzir escopo
+- 05:18 DECIDIDO PELA LEI PARADA 3 (c): a l6 cura so a reposicao do juiz que segue link; exigir o juiz observado em todo pouso vai para a fila, porque a main tambem nao exigia (test_suite_pista_c16.sh:194-209) | contestavel
+- 05:18 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: l6f -> Codex construtor, um arquivo
+- 05:18 PUXADA SELOS-DE-HOST-VERMELHOS-NO-MAIN -> vaga 2
+- 05:18 SELOS-LENTOS: agente opus da o5 parou no limite de gasto do disjuntor (05:17) com entrega parcial; vagas 236 s e B3 282 s verdes, censo sem medida; a sessao mede em serie
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
@@ -9183,6 +9209,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 05:17:09 disjuntor (NEGOU B1)** -- agente a9c22d28a3d0b1da1 -- Bash -- alvo sha1:4829b39dcc (160 car., na trilha privada)
 
 **13/12 04:13:03 disjuntor (NEGOU MODELO)** -- agente principal -- Agent general-purpose -- alvo sha1:935ee1ff73 (40 car., na trilha privada)
 
