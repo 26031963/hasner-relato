@@ -3939,6 +3939,13 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 04:42 DESPACHO O308: mapa e construtor -> Codex | O175: dossie -> Codex | DP-LOTE-SEM-TRAVA: dossie -> Codex | SELOS-LENTOS: o5 -> opus | SELOS-DE-HOST: l8d -> opus, verificador l6d -> Codex
 - 04:46 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c48/r.rc (04:44 rc=0): commit 5a2f36a98; recorte e verificador encadeados; arvore de pouso 2ec5a6387 (main + calendario + obra), inteira atras da volta
 - 04:46 colhido PAR-PELO-TURNO recorte_he_c20b/r.rc (04:42 rc=00): candidata 151 OK, a producao da c19 derruba 4 casos, copia limpa
+- 04:53 colhido PAR-PELO-TURNO recorte_he_c21/r.rc (04:47 rc=10): volta VERMELHA, 72 blocos (54 falhas, 18 erros) em 20.174 testes; dubles sem identidade misturados com suspeitos de producao (ruff, mypy, registro por sitio, ata com pausa de 181 min, L-084 sem dia); autopsia vai ao Codex antes da c21b
+- 04:53 colhido O175 DOSSIE/r.rc (04:48 rc=0): 0 perguntas de lei, abre construtor c1; recusa do lote inteiro na entrada do comando, padrao Policy Enforcement Point
+- 04:53 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l6d/r.rc (04:47 rc=0): bloqueia 1, o positivo do C16 passa se a suite apagar o juiz antes da chamada
+- 04:53 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN vivos_na_raiz/r.rc (04:47 rc=0): os 6 selos de fato vivo dao VERDE na raiz viva; decisao tecnica (PARADA 5, MENOS-E-MAIS, moratoria): o vermelho era da jaula, as 8 fatias do desenho B nao se constroem, os 6 se provam na raiz viva
+- 04:53 DESPACHO PAR-PELO-TURNO: autopsia dos 72 vermelhos da c21 -> Codex leitura
+- 04:53 PUXADA O175 -> vaga Codex construtora (logs/O175/construtor_c1); amostra do dossie conferida em dia_pago.py:748 e fechamento.py:1827
+- 04:53 DESPACHO O175: dossie, construtor c1 -> Codex | opus final -> opus
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
