@@ -4151,6 +4151,8 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 08:55 colhido PAR-PELO-TURNO construtor_he_c25/r.rc (08:49 rc=0): passo 5 entregue (veredito ausente vira "nao sei" do dia); diff lido, classificar_export e montar_linhas intactos, a retencao que ja existe passa a ver o dia; segue a volta
 - 08:55 DESPACHO SELOS-LENTOS: LACO (verif_o4 4 -> verif_o7 4, mesmo arquivo) -> Codex leitura laco_o7; triagem da o7 = procedente (NUL, mutante trocado e OSError conferidos no codigo; a prova de tempo vem da bateria host_c2)
 - 08:55 PAR-PELO-TURNO he_c25 commitada (a1d4ca845), 6 mutantes aplicam; volta e recorte no ar (recorte_he_c25)
+- 09:00 colhido LOST-UPDATE-AUSENCIA construtor_c3/r.rc (08:52 rc=0): diff lido e commitado (919fd2ab7); ordem de trava na abertura do ato, intervalo num ato so, reenvio concorrente com a mesma resposta; recorte_c3 e verif_c3 no ar
+- 09:00 colhido PAR-PELO-TURNO recorte_he_c24/r.rc (08:56 rc=1): volta com 34 ERROR de um duble so, curado na he_c25; 10 mutantes, todos mortos; recorte sem mutante verde
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
