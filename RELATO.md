@@ -3831,6 +3831,16 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 03:27 DECIDIDO PELA LEI LEIS-2711-1610 (B) (intermitente=main): na PAR o intermitente com marco fica como na main (720, recorte 30, na figura 19:00-07:30); o corte especifico vale sobre o geral da cauda que vira, que nao o cita | contestavel
 - 03:27 DECIDIDO PELA LEI L-132, L-085 e L-097 emendada: CONTRATO v2 da PAR mantem as tres respostas de 03:03; o sim no feriado com dobra paga o par inteiro menos o indenizado | contestavel
 - 03:27 DESPACHO PAR-PELO-TURNO: reconferencia do CONTRATO v2 e plano de construcao da he_c20 -> Codex leitura (confere_contrato2); construtor so depois dela
+- 03:31 colhido SELOS-LENTOS verif_o3/r.rc (03:29 rc=0): bloqueia 4; procedentes 4 pontos de veredito e de prazo, um limite novo sai; volta o4 curta com o opus
+- 03:31 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN laco_l7/r.rc (03:27 rc=0): DECIDIDO PELA LEI LEI-AKITA 5 e 8: volta o par longo da main em seis casos com relogio fixo, lista fechada | contestavel; l7d no Codex
+- 03:31 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l4c/r.rc (03:28 rc=0): bloqueia 3, descartado: raiz com colchete e TMPDIR inexistente ou com dois-pontos nao existem nas raizes que rodam o selo, e a bateria fixa TMPDIR=/tmp; a prova com a raiz gravavel que faltava roda em provas_l4c_grav; o laudo vai a lista do que falta
+- 03:31 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN provas_l4c/r.rc (03:24 rc=0): sete selos, 1 na main e 0 na candidata
+- 03:31 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN provas_l5b/r.rc (03:29 rc=0): dois selos, 1 na main e 0 na candidata; verificador no ar
+- 03:31 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l8/r.rc (03:26 rc=0): bloqueia 4, procedentes; o selo do handoff ja e verde na main e sai da fatia; l8b com o opus
+- 03:31 DESPACHO SELOS-LENTOS: volta o4, brief_o4.md (veredito do executor e prazo das esperas; petrea) -> opus construtor
+- 03:31 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: volta l8b, construtor_l8b/brief.md (petrea) -> opus construtor; l7d -> Codex construtor
+- 03:31 DESPACHO CARD-SEM-DIA-OFERECE-FORMULARIO: entrada de obra e dossie -> Codex leitura
+- 03:31 DESPACHO PUSH-DISPUTA-SEM-PERGUNTA: entrada de obra e dossie -> Codex leitura
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
