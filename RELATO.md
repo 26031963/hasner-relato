@@ -1,6 +1,7 @@
-DESENHO INTERVALO-ABAIXO-DO-MINIMO-1112-0912: lei=juiz unico pergunta=o piso do art. 71 no cadastro e na lista do DP se julga por um juiz so (app/escala/models.py:6), solta o merge? sim, so a arvore 664fb4d542c287ebee0280f93197322b464e576e -- aval LIBERA-B3-INTERVALO-V2-1312-0930
-PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:25 (rotulo DECISOES corrigido)
+RESPONDIDA por clear_auto (09:58): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR; seguem destacados com rc em arquivo: SAIDA recorte_c52 e verif_c52, DP-LOTE construtor_c4, LOST recorte_c3b e verif_c3b, SELOS-LENTOS laco_o8, SELOS-DE-HOST host_c2
+RESPONDIDA por pouso 149a38f6d (09:53), solta consumida: DESENHO INTERVALO-ABAIXO-DO-MINIMO-1112-0912: lei=juiz unico pergunta=o piso do art. 71 no cadastro e na lista do DP se julga por um juiz so (app/escala/models.py:6), solta o merge? sim, so a arvore 664fb4d542c287ebee0280f93197322b464e576e -- aval LIBERA-B3-INTERVALO-V2-1312-0930
 AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
+PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:25 (rotulo DECISOES corrigido)
 
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:23 (formato do censo corrigido)
 
@@ -4185,6 +4186,10 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 09:47 DESPACHO DP-LOTE-SEM-TRAVA: construtor_c4 -> Codex construtor. DECISAO TECNICA: o savepoint entra so nos receivers de Justificativa e Ausencia; os de Batida ficam como estao, porque o teto de consultas do chokepoint tem folga zero e nao sobe; a exposicao da batida vira linha de fila
 - 09:52 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 pouso_comboio7/r.rc (09:48 rc=3): calendario a4ef445af e smoke 67bf17b71 no ar, deploys OK; o intervalo foi recusado pelo B3 porque a linha DESENHO estava abaixo das 2 primeiras linhas uteis do topo, a janela que ele le. Erro de posicao da sessao, merge desfeito, trava intacta; linha levada ao alto e so o passo que falta relancado, mesma arvore 664fb4d54
 - 09:52 colhido PAR-PELO-TURNO recorte_he_c25/r.rc (09:48 rc=1): nenhum mutante sobrevivente; volta vermelha, leitura a seguir
+- 09:58 MARCO INTERVALO-ABAIXO-DO-MINIMO-1112-0912 POUSADA 149a38f6d 09:53, com calendario a4ef445af e smoke 67bf17b71 na frente; tres deploys OK, arvore da main = 664fb4d54 do aval, 0 erro nos logs de saas_core e saas_ui depois do pouso. INCOMPLETO: aviso ao DP e smoke do formulario de escala por uma pessoa
+- 09:58 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 pouso_comboio7b/r.rc (09:53 rc=0): passo do intervalo relancado sozinho com a linha DESENHO no alto do topo
+- 09:58 PAR-PELO-TURNO: volta da he_c25 lida: 6 vermelhos em 3 classes (test_D2_desligado_sem_celula x4, mypy em dia_pago.py:403, corpo do Partido); entram na he_c26, ainda sem commit
+- 09:58 LOST-UPDATE-AUSENCIA: c3b bff16ebaf cobra a trava a cada edicao, com mutante que tira a trava do comando; volta, 10 mutantes e verificador encadeados no ar
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
