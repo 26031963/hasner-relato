@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 13:05** · publicado em **13/12/2026 13:06** (UTC-3)
+> Ultima resposta processada: **13/12/2026 13:06** · publicado em **13/12/2026 13:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 13:06 · sessao 29c66bdfa293 · PAR-PELO-TURNO · verificador · origem=Code
+
+RESUMO: verde | bloqueia 0 | proximo: registrar a decisão do LAÇO e abrir a he_c29 pelo v5.1 | onde: x_contrato_v5_1.md:84 [nao verificado]
+
+1. **O delta confere.** P9 exige IDs, papel, dia e rubricas onde há par. C09 confere o ID da órfã, C19 confere chamadores e a luz isolada de C12 segue o gabarito do próprio caso. P12 fixa o par, o dia, as pontas e a pausa julgada, com uma foto das decisões por chamada. D1, D1b e D6(c) governam os efeitos financeiros, incluindo T0/HE0 na folga-feriado recusada. A tabela 4f e a lista de adiados dão rótulo e gabarito a todos os testes do aceite. `x_aval_literal.txt:1` · `x_contrato_v5_1.md:21` · `x_contrato_v5_1.md:27` · `x_contrato_v5_1.md:59` · `x_contrato_v5_1.md:84` · `x_contrato_v5_1.md:92` · `x_contrato_v5_1.md:98` · `x_contrato_v5_1.md:123` · `x_contrato_v5_1.md:184` [nao verificado]
+2. **O escopo do aval permanece o mesmo.** O v5 já atribuía à INTERVALO a borda de 360 min do **desconto**. O v5.1 explicita o adiamento e mantém o C21 com G70, R70 e T301/T371, com rótulos próprios para o recorte e a liberação por `sim`. A borda do **vão** segue no C38. `x_contrato_v5.md:111` · `x_contrato_v5_1.md:132` · `x_contrato_v5_1.md:193` · `x_contrato_v5_1.md:198` · `app/docs/BACKLOG.md:2885`
+3. **LAÇO — continuar com o v5.1.** O mesmo `onde:` e a subida de 1 para 2 dispararam a revisão. O delta fecha as pendências dentro do corte já fatiado, razão para manter o contrato. `x_conferencia_v51_volta1.md:1` · `x_conferencia_v51_volta2.md:1` · `CLAUDE.md:204` · `app/docs/PROMPTS.md:3790` · `x_aval_literal.txt:1` · `x_contrato_v5_1.md:84`
+
+Referências conferidas na cópia, sem bloqueio. PAR em `app/docs/BACKLOG.md:2155`, RAMO2-LEI-A em `app/docs/CORTES.md:658` e asserções de recusa em `app/ponto/tests/test_feriado_um_juiz_porta.py:763` com C9 e `app/ponto/tests/test_feriado_um_juiz_porta.py:1444` sem C9.
 
 ## 13/12 13:05 · sessao 40eadcc19a0d · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
 
@@ -663,16 +673,4 @@ O pedido vem do opus final da O30-F3 e nomeia **três escritores**. `editar_ause
 - app/ponto/services/atestados_lote.py:46 — leitor de peça do lote.
 - Fecho de consumidores transitivos, integrações externas e escritor F3 [nao verificado].
 
-## 13/12 12:04 · sessao 19cd6e317a13 · DP-LOTE-SEM-TRAVA · construtor · origem=Code
-
-A c5 move a leitura de `colaborador` para dentro de `engolir` e do isolamento, após a guarda `em_julgamento()`. Os cinco receivers passam a instância salva, e Batida segue sem savepoint. [signals.py:114](/home/ronald/wt-codex-dp-lote-sem-trava-115500/app/ponto/signals.py:114)
-
-Os REDs novos injetam erro SQL na leitura do colaborador após a escrita do lote, da avulsa e da ausência. No cron, a falha agora ocorre no próprio `INSERT`. Esse caso é de preservação esperada. Nos dois casos de apontamento, a primeira asserção esperada na `main` é `assertIsNone(erro_marco)`. [r.md:7](/home/ronald/wt-codex-dp-lote-sem-trava-115500/app/r.md:7)
-
-- **c5_01** antecipa a leitura no receiver de Justificativa. Os REDs do lote e da avulsa devem derrubá-lo. [r.md:27](/home/ronald/wt-codex-dp-lote-sem-trava-115500/app/r.md:27)
-- **c5_02** antecipa a leitura no `post_save` de Ausência. O RED da ausência deve derrubá-lo. [r.md:28](/home/ronald/wt-codex-dp-lote-sem-trava-115500/app/r.md:28)
-- **c5_03** mantém a leitura dentro de `engolir` e a move para antes do savepoint. Os três REDs devem derrubá-lo pela perda da escrita. [r.md:29](/home/ronald/wt-codex-dp-lote-sem-trava-115500/app/r.md:29)
-
-A sintaxe e a aplicabilidade dos 11 patches passaram nas verificações estáticas. A suíte PostgreSQL, as quedas na base e na `main` e a morte dos mutantes seguem [nao verificado], para o Code e o opus verificador. [r.md:39](/home/ronald/wt-codex-dp-lote-sem-trava-115500/app/r.md:39) [nao verificado]
-
-_2935 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2936 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
