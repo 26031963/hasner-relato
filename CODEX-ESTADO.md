@@ -1,7 +1,235 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 00:08** · publicado em **13/12/2026 00:09** (UTC-3)
+> Ultima resposta processada: **13/12/2026 00:15** · publicado em **13/12/2026 00:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 00:15 · sessao 55d82f1ec0dc · CADEIA-DO-CONTRATO-20 · sonda · origem=Code
+
+RESUMO: achado 1 | proximo: corrigir RAIOX-DIAS-DERIVA e repetir o censo pareado | onde: app/folha/views.py:386
+
+**Abre RAIOX-DIAS-DERIVA.** A fecha como obra separada porque já foi absorvida pela porta do chamado. Os dois contadores de férias já chegam ao DP. O anexo traz contagens, sem o script, o recorte de competências ou a trilha dos atos. A execução original, o vínculo com o hash informado e eventual dinheiro errado já exportado ficam [nao verificado]. `app/docs/BACKLOG.md:2338`, `app/ferias/management/commands/tripwire_status_ferias.py:41–67`, `CLAUDE.md:225–230`.
+
+## A — DESLIGAR-LIQUIDA-TUDO-NAO-REABRE · FECHA, absorvida
+
+- **Medida.** O anexo informa 325 chamados, com 189 colaboradores vivos no recorte, 307 dias e 10 linhas sem dia [nao verificado]. A leitura correta é **189 colaboradores com chamado vivo**. `VIVOS` inclui `registrado`, enquanto o auditor I5a conta `COBRANCA`, que só inclui `aberto` e `em_analise`. O desligamento ainda cria o chamado S89 para o DP e pode deixar chamado vivo quando há pergunta com resposta sem veredito. Um estoque, inclusive zero, descreve o estado no instante da consulta. A quantidade que nunca fechou, a que reabriu e a autoria da reabertura ficam [nao verificado]. O escritor limpa a via de encerramento ao reabrir. `app/chamados/catalogo/motor.py:22–32`, `app/chamados/management/commands/auditar_invariantes_chamados.py:658–670`, `app/colaboradores/services/desligamento.py:202–246`, `app/chamados/models.py:261–263`.
+- **Três perguntas.** A cópia já veta desligado e cascata em nascentes específicas. O gate comum `recusa_da_reabertura` ainda aceita pedidos automáticos sem perguntar diretamente pelo desligamento ou pela via de cascata. O impacto específico dessa brecha é [nao verificado]. A correção cabe na porta comum, com exceção humana motivada e trilha. O BACKLOG já atribui essa entrega a **DESLIGADO-PORTA-DO-CHAMADO**. O estoque do anexo serve para conferir o passivo da obra dona. `app/chamados/models.py:1071–1086`, `app/chamados/services/adesao.py:89–94`, `app/chamados/models.py:1385–1427`, `app/docs/BACKLOG.md:741`, `app/docs/BACKLOG.md:2338`.
+
+## B — RAIOX-DIAS-DERIVA · ABRE
+
+- **Matriz.** O anexo informa **146 colaboradores e 620 dias na divergência** [nao verificado]. O confronto correto parte dos itens `fora/furo_espelho` de `classificar_export` e calcula a diferença simétrica das datas por colaborador e competência. A matriz recorta na demissão e chama `furos_por_dia`, que lê marcos apagados na ata e aplica as guardas de dia sem âncora e de trabalho ou ausência parcial que ainda cobra. A lista de retenção vem de `motivos_retencao_celula(com_dias=True)` e pode incluir dia sem célula ou com outro veredito que acusa. Os 620 devem ser separados em dias só na matriz e dias só no juiz. A divisão e a chave de deduplicação original ficam [nao verificado]. `app/folha/views.py:574–608`, `app/relatorios/furos.py:211–237`, `app/folha/fora_da_folha.py:119–126`, `app/folha/export.py:1419–1436`.
+- **Preview e PDF de retidos.** O anexo informa **148 colaboradores com contagem divergente**, associados a **864 dias** [nao verificado]. As duas superfícies usam `classificar_export` e a mesma fórmula. Para férias com batida ela conta datas. Para `furo_espelho` conta os **motivos distintos** e exibe o resultado como dias. Os 864 descrevem o conjunto de dias dos colaboradores divergentes, conforme o rótulo do anexo. O tamanho e o sentido do erro numérico ficam [nao verificado]. Um zero nesse confronto mostraria coincidência das contagens no recorte, inclusive quando cada dia tiver um motivo distinto. `app/folha/views.py:317–328`, `app/folha/views.py:384–391`, `app/folha/views.py:847–849`, `app/folha/retidos_pdf.py:83–95`, `app/folha/export.py:1403–1409`, `app/folha/export.py:1436`.
+- **Três perguntas.** A cópia já produz a lista de datas, mas matriz, preview e PDF ainda divergem dessa autoridade. As duas contagens informadas passam de dez colaboradores separadamente [nao verificado]. Cadastro e aviso não corrigem a derivação das três saídas. A obra pode seguir na fila existente. O retrato lavrado já usa a lista de datas para contar. `CLAUDE.md:225–230`, `app/docs/BACKLOG.md:745`, `app/folha/fora_da_folha.py:258–264`, `app/folha/retrato_folha.py:1240–1256`.
+- **Contrato.** Por empresa e competência, usar `classificar_export` para o universo e o motivo, e `motivos_retencao_celula(com_dias=True)` para as datas de `furo_espelho`, em colaborador × data. A matriz exibe essas datas e aproveita `furos_por_dia` para os detalhes de marcos disponíveis. Preview e PDF contam a lista de retenção, usam as datas próprias para `ferias_com_batida` e deixam traço quando a fonte não fornece dias. Isentos, desligados e informativo de rescisão ficam fora dos dias de retenção. `app/folha/views.py:574–608`, `app/relatorios/furos.py:211–237`, `app/folha/export.py:988–998`, `app/folha/export.py:1322–1353`.
+- **RED e arquivos.** Montar um colaborador com dois dias retidos pelo mesmo motivo, um dia que só a ata pinta e um retido sem marco na matriz atual. Exigir as datas exatas na matriz e `2` no preview e no PDF. Cobrir também férias com batida e motivo sem lista de dias. Arquivos propostos `app/folha/fora_da_folha.py:119`, `app/folha/views.py:386`, `app/folha/views.py:593`, `app/folha/retidos_pdf.py:88` e `app/folha/tests/test_classificar_export.py:133–145`.
+
+## B — DESLIGADOS-RETIDOS-UNIVERSO · FECHA pelo censo atual
+
+O anexo informa **contador 0, divergência 0 e zero desligados com dias que retêm** [nao verificado]. São perguntas diferentes. Na cópia, `dias_que_seguram` conta o desligado que caiu em `furo_espelho` mesmo se a lista dele vier vazia. O vigia soma **colaborador × competência** nas empresas visíveis em operação e nas competências do retrato de HE. A referência da lei é o desligado com **dia efetivamente retido**. Nesse caminho o juiz devolve lista vazia para desligados por construção. Rescisão, cadastro e outros motivos fora do TXT ficam fora do indicador. A paridade entre o valor realmente publicado e o recálculo fica [nao verificado]. `app/folha/fora_da_folha.py:150–178`, `app/folha/export.py:1322–1338`, `app/chamados/services/vigia_fio.py:556–587`, `app/chamados/management/commands/vigiar_fio_morto.py:296`.
+
+**Três perguntas.** A retenção por dia já aplica a regra. A paridade do contador ainda tem uma lacuna na cópia, mas o anexo dá zero impacto [nao verificado]. Cadastro e aviso não corrigem a paridade. A decisão registrada conserva a chave e já tem RED para o caso de desligado no balde com lista vazia. Fecho a abertura pelo censo, preservando o teste da fila existente. `CLAUDE.md:225–230`, `app/docs/PROMPTS.md:3405`, `app/docs/RELATO.md:5805`, `app/docs/RELATO.md:5811–5815`.
+
+## C — RETRATO-DOIS-RELOGIOS · FECHA pelo censo atual
+
+O anexo informa **zero mudanças de `furo_espelho` na virada** [nao verificado]. A cópia já usa o dia da borda para a lista de dias e o informativo de rescisão. O balde ainda chama `classificar_export` sem esse dia e pode reler `localdate()`. O teste precisa manter os dados e a competência fixos e comparar a passagem de um dia para o seguinte. Também precisa conferir **datas divergentes com o mesmo balde**. Uma célula sem decisão pode passar a reter enquanto a pessoa já estava em `furo_espelho` por outro dia. Essa segunda medida, a data simulada e o efeito publicado ficam [nao verificado]. `app/folha/fora_da_folha.py:141–151`, `app/folha/fora_da_folha.py:303–329`, `app/folha/export.py:1084–1089`, `app/folha/export.py:1382–1385`, `app/folha/export.py:1424–1434`.
+
+**Três perguntas.** A borda já fornece um dia à lista, e o classificador ainda tem relógio próprio. O anexo mede zero no balde [nao verificado]. Validação de cadastro ou aviso não unificam relógios. O zero encerra a abertura com o dado disponível e a consulta abaixo completa o teste. `CLAUDE.md:225–230`, `app/docs/BACKLOG.md:748`, `app/folha/fora_da_folha.py:141–151`.
+
+## D — HJ-091
+
+| Obra | Medida, limite e veredito |
+|---|---|
+| **FILA-3 — SAÍDA SIMPLES** | **54 colaboradores e 59 dias** de ausência sem origem válida, e **2 colaboradores e 5 dias** de agendamento sem aprovada, segundo o anexo [nao verificado]. O primeiro contador usa **PK de ausência** de férias não rejeitada e confere FK, status, titular e janela. O segundo usa **agendamento × dia**, janela inteira inclusive, e considera coberto o par FK/data com status aprovado. Uma rejeitada do próprio agendamento é preservada pelo escritor e ainda aparece como dia sem aprovada. Uma aprovada ligada à FK errada pode invalidar a linha no primeiro sentido e cobrir o par no segundo. A ocorrência desse caso, a sobreposição dos grupos, os totais nas unidades originais e o histórico antes/depois do backfill ficam [nao verificado]. **Três perguntas:** os leitores já contam o acervo inteiro e o publicam com esperado zero, fora de `ALARMA_*`. O primeiro grupo supera o corte [nao verificado]. A saída prevista é conferir origem e decisão na lista do DP. `app/ferias/services.py:135–165`, `app/ponto/turnos.py:2608–2616`, `app/ponto/services/ausencia.py:1364–1397`, `app/chamados/management/commands/vigiar_fio_morto.py:107–114`, `app/chamados/management/commands/vigiar_fio_morto.py:275–298`, `app/ferias/management/commands/tripwire_status_ferias.py:41–67`, `CLAUDE.md:225–230`. |
+| **FILA-1 — FECHA** | O anexo informa **zero veto protegido no universo do dry** [nao verificado]. A pergunta de dados é a interseção do dry **vinculável** com chamados encerrados pelo admin, no mesmo colaborador e dia forte, com `resolvido_em` e sem fato novo. O gate pode recusar primeiro pelo veto do dia. O zero esvazia a interseção atual e deixa o antes/depois do apply em produção [nao verificado]. **Três perguntas:** o leitor verdadeiro é `houve_fato_novo`. A escrita da origem já preserva o carimbo e há teste da reação do leitor no apply e na reversão. O impacto informado é zero [nao verificado]. A referência desatualizada da fila cabe em correção documental. `app/docs/BACKLOG.md:755`, `app/ponto/services/ausencia.py:1599–1609`, `app/ponto/services/ausencia.py:1662–1670`, `app/ponto/services/cartorio.py:383–411`, `app/chamados/models.py:1404–1414`, `app/ponto/tests/test_hj091_ferias_derivadas.py:650–668`, `CLAUDE.md:225–230`. |
+| **OPUS3-FILA — SAÍDA SIMPLES** | O anexo informa **zero rejeitada com marca igual à janela única e zero candidata fora de `STATUS_QUE_ESPELHAM`** [nao verificado]. O dry hoje só lê férias com FK nula. Para rejeitadas, a janela vem de `ferias_na_janela`, que exclui `cancelado`. Uma janela única pode vincular com marca ausente ou igual **antes** da guarda de status. Essa guarda atua no caminho pela marca. Os status válidos do modelo tornam os conjuntos equivalentes no cadastro regular. O zero do dry atual deixa o legado já vinculado e a execução anterior [nao verificado]. **Três perguntas:** a marca igual já é aceita e há uma lacuna de defesa para status fora do catálogo na janela única. O impacto informado é zero [nao verificado]. Antes de reutilizar o backfill, registrar o teste dos dois ramos e usar a validação de origem para status inválido. Os demais itens do opus, como cobertura na sombra e hash da suíte, ficam [nao verificado]. `app/docs/BACKLOG.md:760`, `app/ferias/models.py:296–319`, `app/ferias/services.py:49–56`, `app/ferias/services.py:131–132`, `app/ponto/services/ausencia.py:1523–1530`, `app/ponto/services/ausencia.py:1551–1586`, `app/ponto/services/ausencia.py:1662–1670`, `CLAUDE.md:225–230`. |
+
+## Consulta corrigida inteira
+
+A falha verificável está no alcance do anexo. A mede estoque, C só publica a mudança de balde e D agrega por pessoa e dia sem mostrar as unidades originais dos contadores. B mede saídas com unidades diferentes e precisa informar as duas direções da divergência da matriz. Sem `sonda.py` no anexo, a linha exata do erro da consulta original fica [nao verificado]. A consulta abaixo reproduz as funções da cópia, imprime só contagens e fixa uma fotografia de leitura. Em A ela acrescenta o que o gate **aceitaria hoje**. Em B ela recalcula o valor do contador sem acessar o carimbo. Em C ela simula a virada com a mesma fotografia. `app/chamados/models.py:1385–1427`, `app/folha/views.py:593–608`, `app/chamados/services/vigia_fio.py:580–590`, `app/folha/fora_da_folha.py:141–151`, `app/ferias/services.py:143–165`.
+
+O padrão usa as competências do vigia para B e C. `SONDA_RECORTE` aceita `[[empresa_id, mes, ano], ...]` para repetir um recorte de tela conhecido. A e D usam o acervo do banco selecionado. Sintaxe Python conferida em memória. Execução Django e resultados em produção [nao verificado]. `app/chamados/services/vigia_fio.py:556–587`, `app/ponto/services/he_pendente_lavrado.py:328–344`, `app/folha/views.py:569–577`, `app/ferias/services.py:146–165`.
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 manage.py shell -i python <<'PY'
+from collections import defaultdict
+from datetime import timedelta
+from functools import partial
+from json import loads
+from os import environ
+from unittest.mock import patch
+
+from django.db import connection, transaction
+from django.utils import timezone
+
+from chamados.catalogo.motor import COBRANCA, ENCERRADOS, VIA_ADMIN, VIVOS
+from chamados.juizes import dia_do_fato
+from chamados.models import ChamadoColaborador
+from chamados.services.vigia_fio import _em_operacao
+from colaboradores.models import Colaborador, Empresa
+from colaboradores.queries import empresas_visiveis
+from colaboradores.services.desligamento import esta_desligado
+from ferias.models import AgendamentoFerias
+from ferias.services import STATUS_QUE_ESPELHAM, ferias_espelho_x_agendamento
+from folha import export
+from folha.fora_da_folha import dias_que_seguram
+from ponto.models import Ausencia
+from ponto.services import ausencia
+from ponto.services.cartorio import houve_fato_novo
+from ponto.services.he_pendente_lavrado import competencias_a_lavrar
+from relatorios.furos import furos_por_dia
+
+
+def contagem(rotulo, linhas):
+    linhas = set(linhas)  # (chave da unidade original, colaborador, data)
+    print(rotulo, "linhas", len(linhas),
+          "colaboradores", len({cid for _, cid, _ in linhas}),
+          "dias", len({(cid, dia) for _, cid, dia in linhas if dia is not None}),
+          "linhas_sem_dia", sum(dia is None for _, _, dia in linhas))
+
+
+def chamado(ch, dia=None):
+    return ch.pk, ch.colaborador_id, dia if dia is not None else dia_do_fato(ch, fortes=True)
+
+
+def estado_folha(empresa, mes, ano, dia_do_classificador, dia_da_borda):
+    original = export.motivos_retencao_espelho
+    with patch.object(export, "motivos_retencao_espelho",
+                      partial(original, hoje=dia_do_classificador)):
+        return dias_que_seguram(empresa, mes, ano, hoje=dia_da_borda)
+
+
+def datas(estado, cid):
+    return {linha["data"] for linha in estado["dias"].get(cid, ((), ()))[1]}
+
+
+with transaction.atomic():
+    with connection.cursor() as cursor:
+        cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+    agora = timezone.now()
+    hoje = timezone.localdate(agora)
+    amanha = hoje + timedelta(days=1)
+
+    chamados = ChamadoColaborador.objects.select_related("colaborador", "celula")
+    desligados = esta_desligado(lote=chamados, relacao="colaborador")
+    vivos = list(desligados.filter(status_local__in=VIVOS))
+    print("A chamados_no_acervo", desligados.count())
+    contagem("A vivos", (chamado(ch) for ch in vivos))
+    contagem("A S89 vivos", (chamado(ch) for ch in vivos
+                            if ch.modulo_origem == "desligamento_revisao"))
+    contagem("A I5a", (chamado(ch) for ch in vivos if ch.status_local in COBRANCA))
+    contagem("A encerrados que o gate aceitaria em modo automatico",
+             (chamado(ch) for ch in desligados.filter(status_local__in=ENCERRADOS)
+              if ch.recusa_da_reabertura()[0] is None))
+
+    vigia = {(e.pk, m, a): e for e in _em_operacao(empresas_visiveis())
+             for m, a in competencias_a_lavrar(e, hoje)}
+    pares = environ.get("SONDA_RECORTE")
+    tela = ({(eid, m, a): Empresa.objects.get(pk=eid) for eid, m, a in loads(pares)}
+            if pares else vigia)
+    print("referencia", agora.isoformat(), "recortes_tela", len(tela),
+          "recortes_vigia", len(vigia))
+    medidas = defaultdict(list)
+    publicado = esperado = 0 [nao verificado]
+    for chave, e in (vigia | tela).items():
+        _, mes, ano = chave
+        u = estado_folha(e, mes, ano, hoje, hoje)
+        ini, fim = export.janela_competencia(e, mes, ano)
+        if chave in vigia:
+            encontrados = set(u["desligados_retidos"])
+            colabs = Colaborador.objects.filter(pk__in={it["colaborador_id"] for it in u["itens"]})
+            com_dias = {}
+            for c in esta_desligado(lote=colabs):
+                _, dias = export.motivos_retencao_celula(c, ini, fim, hoje=hoje, com_dias=True)
+                if dias:
+                    com_dias[c.pk] = {d["data"] for d in dias}
+            publicado += len(encontrados) [nao verificado]
+            esperado += len(com_dias)
+            medidas["B contador divergente"].extend(
+                (chave, cid, None) for cid in encontrados ^ com_dias.keys())
+            medidas["B desligados com dia"].extend(
+                (chave, cid, d) for cid, dias in com_dias.items() for d in dias)
+        if chave not in tela:
+            continue
+
+        for cid, c in u["colabs"].items():
+            certos = datas(u, cid)
+            fim_matriz = min(fim, c.data_demissao) if c.data_demissao else fim
+            matriz = {d for d, *_ in furos_por_dia(c, ini, fim_matriz)} if fim_matriz >= ini else set()
+            medidas["B so matriz"].extend((chave, cid, d) for d in matriz - certos)
+            medidas["B so juiz"].extend((chave, cid, d) for d in certos - matriz)
+        for item in u["itens"]:
+            if item["status"] != "fora":
+                continue
+            cid = item["colaborador_id"]
+            ferias = item.get("dias_ferias_com_batida") or ()
+            exibido = len(ferias or item.get("motivos_espelho") or ()) or None
+            certos = datas(u, cid) if item["motivo"] == "furo_espelho" else set(ferias)
+            if exibido != (len(certos) or None):
+                medidas["B preview/PDF pessoas"].append((chave, cid, None))
+                medidas["B preview/PDF dias do juiz"].extend((chave, cid, d) for d in certos)
+
+        v = estado_folha(e, mes, ano, amanha, amanha)
+        mista = estado_folha(e, mes, ano, amanha, hoje)
+        for cid in set(u["furo"]) ^ set(v["furo"]):
+            diferenca = datas(u, cid) ^ datas(v, cid)
+            medidas["C muda o balde"].extend((chave, cid, d) for d in diferenca or {None})
+        for cid in v["furo"]:
+            medidas["C dias divergentes no balde da manha"].extend(
+                (chave, cid, d) for d in datas(v, cid) ^ datas(mista, cid))
+
+    print("B contador recalculado", publicado, "universo de dias do juiz", esperado) [nao verificado]
+    medidas["B matriz divergente"] = medidas["B so matriz"] + medidas["B so juiz"]
+    for bloco in (
+        "B matriz divergente", "B so matriz", "B so juiz", "B preview/PDF pessoas",
+        "B preview/PDF dias do juiz", "B contador divergente", "B desligados com dia",
+        "C muda o balde", "C dias divergentes no balde da manha",
+    ):
+        contagem(bloco, medidas[bloco])
+
+    espelho = ferias_espelho_x_agendamento()
+    sem_origem = espelho["ferias_ausencia_sem_agendamento"]
+    faltantes = espelho["ferias_dia_sem_ausencia"]
+    contagem("D FILA-3 sem origem valida",
+             Ausencia.objects.filter(pk__in=sem_origem).values_list("pk", "colaborador_id", "data"))
+    donos = dict(AgendamentoFerias.objects.filter(pk__in={g for g, _ in faltantes})
+                 .values_list("pk", "periodo_aquisitivo__colaborador_id"))
+    contagem("D FILA-3 dia sem aprovada", ((g, donos[g], d) for g, d in faltantes))
+
+    linhas = list(Ausencia.objects.filter(tipo="ferias", agendamento_ferias__isnull=True)
+                  .order_by("pk").val
+
+[truncado em 20000 de 21992 caracteres]
+
+## 13/12 00:14 · sessao 52c45a366c0e · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
+
+RESUMO: bloqueia 1 | proximo: explicitar a expiração por item do aval pai e registrar a conferência do PROXIMO vivo | onde: x_aval_corrigido.txt:14
+
+**1. Pontos da segunda conferência**
+
+- **`app/` — resolvido.** “Vale como está escrito, por caminho, para qualquer arquivo” restabelece a proibição. As escritas autorizadas pelo `PRONTO` são os registros em `PROMPTS.md` e `RELATO.md`. A regra permanente do `CLAUDE.md` exige que a obra tenha item no `BACKLOG`. O item já existe na linha 1191 da cópia, então essa regra, por si só, já está satisfeita. `x_conferencia_2.md:3,9`, `x_aval.txt:1`, `x_aval_corrigido.txt:12,17`, `CLAUDE.md:262–265`, `app/docs/BACKLOG.md:1191`.
+- **Vaga, conferência prévia e log-base — repostos.** O texto dá vaga imediata, manda conferir `BACKLOG`, `RELATO` e `PROXIMO` vivos, distingue correção de redação de decisão de mérito e exige o log na forma de `host_p1_base`. A referência ao aval pai também voltou, com a ressalva do item 2 abaixo. `x_conferencia_2.md:5`, `x_aval_corrigido.txt:14–18`.
+- **Saída idêntica e timeout — resolvidos.** Mesmo rc, stdout e stderr byte a byte, mesmo ambiente de montagem e universo de leitura fechado. O `124` por tempo fica fora. Para os três selos lentos, o `TETO-HOST` mantém as condições próprias, inclusive prova integral sem teto no SHA de cada pouso. `x_conferencia_2.md:10`, `x_aval_corrigido.txt:4–7`, `app/docs/PROMPTS.md:3804,3807`.
+- **Bateria e inteira — resolvido na redação.** O texto exige os dois resultados. Na cópia, o executor junta stdout e stderr e devolve `1` no primeiro vermelho. Nesse caminho, a volta nem chama a inteira. Um pouso com a prova por selo e a inteira certificada para o mesmo SHA está [nao verificado]. `x_conferencia_2.md:12`, `x_aval_corrigido.txt:8–9,16`, `bin/suite_impacto_host.sh:7–18`, `bin/volta_intermediaria.sh:48–54`.
+
+**2. Frase que pode ampliar o aval.** “Segue valendo para os dois testes dele durante toda a vigência deste” pode manter um item do pai dispensado após o pouso da respectiva dona. O pai expira por item. A redação deve dizer que o pai segue valendo **nos seus próprios termos, inclusive a expiração por item**, com a regra específica já registrada para `Fatia2RegistroTest`. `x_aval_corrigido.txt:14`, `x_aval.txt:1`, `app/docs/PROMPTS.md:3613,3616`.
+
+**3. Comando que falta.** Repor o fecho literal “Segue a fila” e “PAREI so em lei ou !”. A cláusula `ANTES de executar` foi reposta. `x_aval.txt:1`, `x_aval_corrigido.txt:18`.
+
+**4. Decisão do Ronald.** Nenhuma decisão nova é necessária para corrigir a redação. O `PROXIMO` anexado ainda espera o pouso da CRON, mas `BACKLOG` e `RELATO` da cópia registram o merge `8efc5be9a`, com efeito pendente. A revalidação da c6, o `PROXIMO` vivo e o censo atual da main estão [nao verificado]. Se a conferência viva exigir mudar de rumo, devolver o mérito ao chat. Qualquer permissão para tocar outro arquivo de `app/`, aceitar saída diferente ou prorrogar o prazo também depende do Ronald. `x_vivo.txt:59–62`, `app/docs/BACKLOG.md:876`, `app/docs/RELATO.md:3824`, `x_aval.txt:1`, `x_aval_corrigido.txt:12–13,18`.
+
+## 13/12 00:11 · sessao fefc254b83d7 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
+
+RESUMO: bloqueia 1 | proximo: fechar o escopo de app/ e repor as exigências omitidas antes de executar | onde: x_aval_corrigido.txt:12
+
+1. **Amplia a redação.** A frase “PROIBIDO tocar app/ = nenhuma mudança de código, teste ou template em app/” troca uma proibição por caminho por uma lista de tipos de arquivo. A linha do `BACKLOG` também entra como registro obrigatório no corrigido. A cópia mostra essa linha como acompanhamento e localiza o aval pai em `PROMPTS.md`. O `PRONTO` literal manda registrar junto ao aval pai e levar o censo e a primeira fatia ao `RELATO`. `x_aval.txt:1`, `x_aval_corrigido.txt:12,14`, `app/docs/PROMPTS.md:3613`, `app/docs/BACKLOG.md:2889`, `x_conferencia_1.md:11`.
+
+2. **Omite comandos do aval.** Faltam a vaga imediata da obra e a cláusula **ANTES de executar**. Essa cláusula manda conferir contra `BACKLOG`, `RELATO` e `PROXIMO` vivos, corrigir e registrar divergência de redação e devolver mérito ao chat. Também cabe explicitar que o aval pai segue valendo para seus dois testes durante a vigência do filho. A prova por selo deve ficar identificada como log da base, na forma de `host_p1_base`, conforme o literal. `x_aval.txt:1`, `x_aval_corrigido.txt:3–11,14`, `app/docs/PROMPTS.md:3613,3616`, `x_base.txt:1–35`.
+
+3. **Os dois pontos de mérito têm leitura executável dentro da letra.**
+
+   - **`app/`.** O `PRONTO` já manda fazer os registros específicos em `PROMPTS.md` e `RELATO.md`. Qualquer outra alteração em `app/`, inclusive no `BACKLOG`, precisa de autorização expressa para entrar por este aval. Sem ela, ficam parados esses atos e as curas que dependem deles. A obra continua dona dos vermelhos. Para o alarme, o `PROXIMO` fornecido ainda aponta o pouso da `CRON-NAO-CABE-SOMBRA-87-MIN` antes de revalidar c6. `x_aval.txt:1`, `x_aval_corrigido.txt:11–12,14`, `app/docs/PROMPTS.md:3613`, `x_vivo.txt:59–60`.
+   - **`MESMA saída` e `rc=124`.** Comparar stdout e stderr brutos, byte a byte, exigir o mesmo rc e excluir o `124` por corte de tempo cabe na leitura restritiva. Hora, caminho ou PID impressos pelo selo entram na comparação. Aceitar saída parcial ou normalizar bytes impressos exigiria decisão nova. Os três selos lentos têm somente a dispensa por teto já prevista para o comboio, com prova integral sem teto por SHA de pouso. `x_aval.txt:1`, `x_aval_corrigido.txt:4–7`, `x_conferencia_1.md:12`, `app/docs/PROMPTS.md:3804,3807`.
+
+4. **Sobra um bloqueio de escopo no texto executável, além das omissões de redação.** A correção literal do item `app/` dispensa decisão nova. Na aplicação, a cópia ainda combina as saídas, devolve `1` no primeiro vermelho e só chama a inteira quando a bateria retorna zero. A prova por selo e a inteira certificada precisam aparecer no pouso. O censo da main de hoje e a prova completa para um SHA de pouso ficam [nao verificado]. `x_aval.txt:1`, `x_aval_corrigido.txt:4–9,12,14`, `bin/suite_impacto_host.sh:13–15`, `bin/volta_intermediaria.sh:48–54`, `x_vivo.txt:26–29`.
 
 ## 13/12 00:08 · sessao dd8ba1afd1f1 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
 
@@ -761,73 +989,4 @@ Na execução local em memória, D1 fechou um turno inteiro nos dois casos de pa
 
 Ruff `B023,F` passou. A execução normal parou no import de `django.test`. A suíte e a certificação pelo Code e pelo opus ficam **[nao verificado]**. [Verificação](/home/ronald/wt-codex-par-pelo-turno-230107/app/r.md:49) [nao verificado]
 
-## 12/12 22:56 · sessao 271e7147f282 · PAR-PELO-TURNO · leitura · origem=Code
-
-RESUMO: bloqueia 3 | proximo: corrigir B, D e F na fonte e conferir os marcos de col87 | onde: app/ponto/motor_calculo_v2.py:2003
-
-## B · col618, 06 e 13/11
-
-**O segundo par inteiro conta no trabalhado e entra no recorte do noturno.** Como começa depois do marco de saída, sua base de HE automática é zero e a duração inteira é uma ponta para a Gestão de HE. Nos dois dias a decisão fornecida é `nao`, portanto a ponta fica registrada com zero pendente e zero HE automática desse trecho. A emenda da L-097 vale para a saída de qualquer turno. O primeiro aval limitou a intervenção no motor e o DIFF aos turnos que cruzam. O segundo ampliou os campos e as bases autorizadas, sob o mesmo critério de DIFF. O corte da NOTURNO-A também cobre expressamente o turno que não cruza cuja **batida** cai depois da meia-noite. B é diurno até na batida de saída e está coberto pelo texto da emenda. `app/docs/LEIS.md:117` · `app/docs/PROMPTS.md:2846`, `:2869`, `:2928`, `:3052`, `:3078`, `:3087` · `x_aval_ramo2_teto.txt:1` · `x_aval_quatro_pareis.txt:1` · `x_main_x_obra.txt:5–8`
-
-- **Main.** Em `x_motor_main.py.txt`, `_janela_do_dia` testa a L-084 nas pontas **do par** antes de testar as do dia. A entrada do segundo par está mais de 360 min depois de 07:00 e a saída mais de 240 min depois de 13:00. A guarda devolve `None`. `_entrada_efetiva` e `_saida_efetiva` devolvem as batidas com zero fora. `MotorComercial.calcular_periodo` mede o par inteiro, deixa a base específica vazia e `calcular_mes` soma o trabalhado na base diária. Isso explica a main acertar o trabalhado do segundo par e pagar HE automática que inclui sua cauda. A numeração original dessas funções no anexo da main fica `[nao verificado]`. `x_casos.txt:7–10`, `:19–22` · `x_main_x_obra.txt:5`, `:7` · `app/ponto/motor_calculo_v2.py:306`, `:3727`, `:3803`
-- **Obra.** O pareador passou a julgar a L-084 pela primeira entrada e pela saída final do dia. A janela lê esse veredito e, neste segundo par, já posterior ao início do turno, deixa de fazer o teste isolado da main. A janela chega então a `_saida_efetiva`. O helper acha o marco de 13:00, o motor limita o recorte à duração real em `:1995–1996`, e a condição de cruzar a meia-noite falha. O retorno de `:2003` põe a saída efetiva na própria entrada. O Comercial grava **zero trabalhado** e a duração inteira em `minutos_fora_janela`. A diferença nasce da troca do julgamento da L-084 em `:1844–1858` e se materializa no retorno de `:2003`. `app/ponto/turnos.py:1542–1571` · `app/ponto/janela_he.py:182–198` · `app/ponto/motor_calculo_v2.py:1844–1858`, `:1988–2003`, `:2024–2048`, `:3623–3656`
-- **Menor mudança e RED.** No ramo comercial de saída pós-marco, usar a separação já existente entre saída trabalhada e fim da base de HE, inclusive no mesmo dia. Para par inteiro depois do marco, a base termina na entrada. O Comercial lê a base para HE e banco, o oráculo lê os segmentos efetivos e o espelho lê as pontas. RED de **06/11**: par **239,23 trabalhados / 0 fora pela saída / 0 base**, dia **539,76 trabalhados**, com os **8,20** fora da entrada do primeiro par. RED de **13/11**: par **232,60 / 0 / 0**, dia **528,40 trabalhados**. Com as recusas fornecidas, **0 pendente, 0 HE50 e 0 HE100** nos dois dias. Em fixture sem decisão, a ponta de saída vai à Gestão com **239** e **233 min**, respectivamente. Controle de alcance: o cruzado col1010 continua com **+26,2 min** de trabalhado e base de HE recortada. `app/ponto/motor_calculo_v2.py:1689–1694`, `:2001–2003`, `:2026–2048`, `:2062`, `:3727` · `app/ponto/calculador/alimentacao.py:88–109` · `app/ponto/services/espelho.py:481–484` · `app/docs/PROMPTS.md:3052` · `x_main_x_obra.txt:5–8`
-
-## D · col975, 24/10, 31/10 e 01/11
-
-**O corte escrito manda preservar o comportamento da main para o intermitente.** Sem marcos próprios do trabalho convocado, apura-se o realizado do par, com as pausas julgadas. `trabalha=False` nesse vínculo indica ausência de dia previsto. O próprio RED da RAMO2 demonstra que há recorte legado quando marcos são fornecidos explicitamente ao motor. A origem dos marcos efetivamente lidos nesses três dias está `[nao verificado]`. `app/docs/PROMPTS.md:1431`, `:3160` · `app/docs/LEIS.md:71`, `:117` · `app/ponto/motor_calculo_v2.py:2673–2677`, `:3965–3980` · `app/ponto/tests/test_ramo2b_motor_reds.py:73–85` · `x_casos.txt:25–44`
-
-- **Caminho nas duas versões.** `MotorIntermitente` herda `Motor12x36.calcular_periodo`, desliga a opção de preservar cauda da RAMO2, usa jornada-limite longa e conjunto de feriados vazio. A guarda de `calcular_mes` pula a consulta de folga do vínculo intermitente. A chave **gravada** em `_folga_do_par` é `localizar(entrada)`, o instante cru localizado. A janela **lê** `.get(entrada)`, recebendo esse mesmo instante de `calcular_periodo`. O bloqueio de dia sem previsto também lê `.get(localizar(entrada))`. Nos pares fornecidos a guarda de folga deixa a janela passar. A chave é a mesma nas duas versões. `x_motor_main.py.txt`, símbolos `MotorIntermitente`, `calcular_mes` e `_janela_do_dia`, linhas originais `[nao verificado]` · `app/ponto/motor_calculo_v2.py:1722–1728`, `:1822–1824`, `:2813–2839`, `:3144–3154`, `:3965–3980` · `x_casos.txt:33`, `:42–44`
-- **Onde perde.** A obra passa o dia já resolvido e as células alimentadas à leitura dos marcos. `EscalaColaborador.marcos_do_dia` pode devolver o template quando faltam marcos no DNA. Em `:1937–1950`, a janela desloca a **entrada**. Em `:3161` a duração já sai menor, e `:3173–3177` grava trabalhado e fora. A saída efetiva permanece a batida nos dois dias com comparação completa. A sonda prova esse recorte e seus valores. Qual guarda específica deixou a main sem recorte, e se o marco da obra veio do DNA ou do template, ficam `[nao verificado]`. `app/escala/models.py:1128–1144` · `app/ponto/motor_calculo_v2.py:1824–1858`, `:1936–1950`, `:3152–3177` · `x_main_x_obra.txt:19–22` · `x_casos.txt:43–44`
-- **Menor mudança e RED.** Em `_janela_do_dia`, exigir marco próprio para aplicar a janela ao intermitente. Com marco efetivamente declarado, preservar a regra da main. Evitar mudar `marcos_do_dia` para todos os leitores, pois a grade também usa a resposta do template. A janela é compartilhada com 12x36, Partido, Comercial e o tratamento de folga em feriado. RED de **24/10**: de **1,56 trabalhado / 719,68 fora** para **721,24 / 0**. **31/10**: de **5,29 / 649,71** para **655,01 / 0**, conforme a linha da main. **01/11**: o par longo sai de **1,57 / 705,87** para **0 fora** e **707,44 min brutos** antes de eventual pausa julgada. A sonda também lista **358,44 min** num par com a mesma entrada, contido no longo. O total líquido correto e a linha da main de 01/11 ficam `[nao verificado]`. O RED deve conferir que o trecho comum entra uma vez. Contraprova com marcos fornecidos: **19:00–07:30**, marco **07:00**, preserva **720 trabalhados, 540 noturnos de relógio e 30 fora**. `app/ponto/motor_calculo_v2.py:1661`, `:1786`, `:3152`, `:3310`, `:3618` · `app/escala/models.py:1155–1168` · `app/ponto/tests/test_ramo2b_motor_reds.py:73–85` · `x_main_x_obra.txt:19–22` · `x_casos.txt:40–44`
-
-## F · col922, 31/10 a 02/11
-
-**Os três pares pertencem a 31/10, 01/11 e 01/11, respectivamente.** A L-085 mantém no início a cauda do mesmo plantão. A V6 mantém o separador da classe e as pausas provadas pela ata. O primeiro vão é de **238,92 min**, acima dos **180 min** da Base. O segundo é de **68,18 min**, mas a ata reconhece **23:09–07:10** como entrada e saída do plantão de 01/11. O juiz entrega o par anterior fechado, com C9 próprio. A regra da pausa por duração também exige que a saída esteja longe da borda, e **22:01** dista cerca de **58 min** do marco de entrada **23:00**. O corte de herança do feriado resolve essa borda no feriado. As linhas fornecidas de 31/10 e 01/11 têm `feriado=false`. `app/docs/LEIS.md:119`, `:121` · `app/docs/PROMPTS.md:2852` · `app/docs/CORTES.md:658` · `app/ponto/motor_calculo_v2.py:871` · `app/ponto/turnos.py:356–362`, `:377–405` · `x_casos.txt:46–54` · `x_main_x_obra.txt:15–18`
-
-| Par | Dia pela lei | RED em minutos |
-|---|---|---|
-| 31/10 23:04 → 01/11 03:02 | **31/10**, folga | **0 trabalhado / 237,26 fora** com a recusa fornecida. `app/docs/LEIS.md:117`, `:119` · `x_main_x_obra.txt:15–16` |
-| 01/11 07:00 → 22:01 | **01/11**, par fechado com C9 | **900,68 trabalhados** no dia de trabalho, com C9. A obra registra **0 / 900,68 fora** na folga. `app/docs/PROMPTS.md:2852` · `app/ponto/motor_calculo_v2.py:3157–3177` · `x_casos.txt:52`, `:57` |
-| 01/11 23:09 → 02/11 07:10 | **01/11**, plantão da ata | **480,33 trabalhados / 0 fora**, base de HE **470,17**. A obra registra **0 / 480,33 fora** na folga. `app/docs/LEIS.md:117`, `:119` · `x_casos.txt:49`, `:58` · `x_main_x_obra.txt:16–18` |
-
-- **Onde nasce.** A obra começa com `par.data_turno` em `:2734`. O `elif not cobertura` de `:2766` permite que `:2767` o sobrescreva com `_prev_dj`. Primeiro o par das 07:00 herda 31/10, depois o das 23:09 herda esse 31/10 já propagado. `:2816` consulta a folga pelo dia reatribuído e `:2843` chama o bloqueio que zera e colapsa os pares. A main já tem a regra ampla de `0 <= vão <= 6h`. A sonda da main põe o último par em 01/11, mas não mostra o par intermediário nas duas linhas fornecidas. Qual conjunto de pares entrou no laço da main para produzir essa diferença fica `[nao verificado]`. `app/ponto/motor_calculo_v2.py:2734–2739`, `:2766–2778`, `:2815–2847`, `:1757–1772` · `app/docs/PROMPTS.md:3481` · `x_motor_main.py.txt`, `MotorBase.calcular_mes`, linha original `[nao verificado]` · `x_main_x_obra.txt:15–18`
-- **Mudança na regra que já existia na main.** Corrigir a decisão de herança em `:2766–2767` para respeitar o início distinto que o juiz já reconheceu. Preservar a herança da pausa real e os cortes expressos de feriado e troca de vínculo. Essa correção muda a regra legada para essa classe de pares, mesmo que a última linha da main coincida com o resultado esperado. O mapa resultante é lido pela classificação de folga, DSR, `DiaPago`, calculador e exportação. Contraprova: o feriado da RAMO2 continua com **240 + 300 = 540 min** no dia de início. No próprio RED, o par seguinte de **02/11 23:02** continua em **02/11**, com **479,03 min**. `app/ponto/motor_calculo_v2.py:2761–2767`, `:2816`, `:2967`, `:3106` · `app/ponto/services/dia_pago.py:205` · `app/ponto/calculador/alimentacao.py:88–98` · `app/folha/porta_export.py:106` · `app/docs/CORTES.md:658` · `app/docs/LEIS.md:155` · `x_casos.txt:55`
-
-## col87 · 03 e 04/11
-
-**A retirada está demonstrada. Se era devida, `[nao verificado]`.** Em 03/11, a obra usa entrada prevista de **14:00**, tira **184,32 min** e reduz **451,32** para **267,00**. Em 04/11 tira **182,58 min** e deixa **264,50** na soma dos períodos fornecidos. Para decidir, faltam os marcos vigentes completos de cada célula, em especial **`hf`** e o **`hi` de 04/11**, e as duas pontas **do dia** que o juiz comparou com eles. Também importa confirmar vigência, extra declarada e autorização da janela, especialmente em 04/11. A ata raspada traz batidas e papéis, mas não traz esses insumos. `x_main_x_obra.txt:9–10` · `x_casos.txt:60–71` · `app/ponto/turnos.py:1548–1571` · `app/ponto/motor_calculo_v2.py:1824–1886`
-
-| Lei candidata | O que ainda falta para o veredito |
-|---|---|
-| **L-020 e L-087** | Indicam quem fornece os marcos, os papéis e os instantes. O DNA raspado não informa os horários congelados completos. `app/docs/LEIS.md:71`, `:121` · `x_casos.txt:61–67` |
-| **L-084** | Com **ambas** as pontas do dia a mais de 180 min, conserva as horas e acusa Cadastro × Realidade. A antecedência da entrada, sozinha, não prova a distância da saída. `app/docs/LEIS.md:118` · `app/ponto/turnos.py:1552–1571` |
-| **L-097 e RAMO2 (b)** | A entrada antecipada pode ser recortada com marco válido e janela aplicável. A emenda de conservação trata da **saída**. Falta provar a premissa cadastral do recorte da entrada. `app/docs/LEIS.md:117` · `app/docs/PROMPTS.md:2869` |
-| **L-093 e PAR V6** | A primeira limita a pontualidade pelo realizado. A segunda diz como reconhecer antecipação e prorrogação da mesma jornada. Nenhuma identifica o horário cadastrado para esses dias. `app/docs/LEIS.md:113` · `app/docs/PROMPTS.md:2852` |
-
-**Menor mudança e RED condicional.** Se a L-084 dispensar a janela e o motor tiver recortado, corrigir as pontas ou os marcos na origem do veredito do pareador, lido pela janela e por Cadastro × Realidade. Se o cadastro descreve o dia e a janela está aplicável, o recorte é devido. RED de **03/11**: **451,32 trabalhados / 0 fora** com dispensa, ou **267,00 / 184,32** com recorte. RED de **04/11**: **447,08 / 0** com dispensa, ou **264,50 / 182,58** com recorte, calculados dos períodos da sonda. Controle: chegada real às **06:40** com marco válido às **07:00** conserva **20 min fora, 660 trabalhados e 0 HE** na fixture existente. A lei escrita fornece os dois resultados condicionais de col87. O que falta é o dado para escolher entre eles. `app/ponto/turnos.py:1552–1571` · `app/ponto/motor_calculo_v2.py:1844–1858`, `:2826–2829` · `app/ponto/tests/test_janela_he_regra.py:83–89` · `x_main_x_obra.txt:9–10` · `x_casos.txt:68–71`
-
-## 12/12 22:51 · sessao 4886ce2896f4 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · construtor · origem=Code
-
-A c40 está implementada. A escrita e o quadro do DP usam a mesma sequência de candidatas. A guarda julga o HPD integral explícito em folga e sob a chave `01`, confere a geometria do segundo par em segundos e preserva o erro de campo da duração inválida. `models.py` ficou **47 linhas menor**, com 103 adições e 150 remoções. [models.py:753](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-204659/app/escala/models.py:753) · [r.md:7](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-204659/app/r.md:7)
-
-- **D2** omite o HPD integral em folga semanal ou sob chave legada. Os testes exigem recusa de 59 minutos, aceite de 60 e a ocorrência correspondente no GET do DP. [Mutante D2:4](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-204659/app/mutantes_c40/d2-hpd-integral.patch:4) [nao verificado]
-- **D3** trunca os horários ao minuto na geometria. Os testes distinguem sobreposição, contiguidade e término após a saída do turno. [Mutante D3:4](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-204659/app/mutantes_c40/d3-segundos.patch:4) [nao verificado]
-- **D4** mede antes de decidir o piso e repassa `abc` ao `int()` do juiz. O teste exige `ValidationError` de `intervalo_duracao_min` em `full_clean()` e `save()`, para 240 e 480 minutos. [Mutante D4:4](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-204659/app/mutantes_c40/d4-duracao.patch:4) [nao verificado]
-- **D1** retira o HPD integral apenas do quadro. A escrita continua recusando 59 minutos e o GET perde a ocorrência exigida. [Mutante D1:4](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-204659/app/mutantes_c40/d1-candidatas-divergentes.patch:4)
-
-Os quatro patches passaram em `git apply --check`. As sondas isoladas em memória reproduziram as diferenças esperadas e compararam 504 combinações de jornadas comuns com a base. A certificação dos REDs e dos mutantes pelo Code, a suíte com banco, a execução integrada do POST e do GET, o opus verificador e os efeitos em produção ficam [nao verificado]. [r.md:16](/home/ronald/wt-codex-intervalo-abaixo-do-minimo-1112-0912-204659/app/r.md:16) [nao verificado]
-
-## 12/12 22:46 · sessao ef891ef302a1 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
-
-O pré-filtro de `perguntas_corrigiveis` agora inclui terminais de `fato_ocupado` com carimbo de materialização e texto. A guarda existente decide pela leitura composta. O ramo comum continua exigindo instante e texto na coluna. [app/chamados/juizes.py:1997](/home/ronald/wt-codex-saida-noturna-no-dia-certo-213907/app/chamados/juizes.py:1997)
-
-O RED cobre o mesmo PK antes e depois do carimbo, a contagem do modal e o POST que o devolve a pendente com uma linha `REABERTURA`. A propriedade compara os conjuntos do Vigia e da disputa nos seis estados da matriz. [app/chamados/tests/test_a27_recusa_com_dono.py:1021](/home/ronald/wt-codex-saida-noturna-no-dia-certo-213907/app/chamados/tests/test_a27_recusa_com_dono.py:1021)
-
-- **M01** restaura a exigência do instante na coluna e exclui a resposta vigente só na trilha. [Patch](/home/ronald/wt-codex-saida-noturna-no-dia-certo-213907/app/mutantes_c40/m01-prefiltro-antigo.patch:4)
-- **M02** admite qualquer pergunta com texto e inclui indevidamente o controle sem terminal. [Patch](/home/ronald/wt-codex-saida-noturna-no-dia-certo-213907/app/mutantes_c40/m02-prefiltro-so-texto.patch:4)
-- **M03** faz a guarda ler a coluna crua e classifica incorretamente os casos de resposta e reabertura vigentes só na trilha. [Patch](/home/ronald/wt-codex-saida-noturna-no-dia-certo-213907/app/mutantes_c40/m03-terminal-le-coluna.patch:4)
-
-Os três patches passaram em `git apply --check`. A simulação em memória detectou os desvios esperados e os sete testes existentes sem banco passaram. SQL, POST, RED na base, mutantes pela suíte e ocorrência em produção [nao verificado]. [app/r.md:13](/home/ronald/wt-codex-saida-noturna-no-dia-certo-213907/app/r.md:13) [nao verificado]
-
-_2630 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2633 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
