@@ -314,7 +314,7 @@ lista — ela e o que esta EM PE._
 | **O305** | CITACAO DE OFFSET MINHA APONTANDO PARA OUTRA FUNCAO | registrada |
 | **O306** | BUG-RESPOSTA-NAO-PERSISTE | espera corte |
 | **O307** | O284A-PEDIDO-DEPOIS-DE-CONCLUIDO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O308** | O207-TELA-LE-O-VINCULO | espera corte |
+| **O308** | O207-TELA-LE-O-VINCULO | **FEITA 13/12**: merge 6762eb096 no ar 1 |
 | **O309** | O223-AVISO-DO-EMPATE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O310** | O256-E4-FALTA-O-RAIO-X | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O311** | O206-PUSH-NATIVO-E-COBRANCA-DE-DISPUTA | ABERTA -- fila 2 (UI). O painel de cobra |
