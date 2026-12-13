@@ -3689,6 +3689,8 @@ DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script
 - 20:47 colhido DIA-DA-BATIDA-JUIZ-UNICO inteira_a32/r.rc (20:44 rc=0): verde sobre a arvore da PAR; remonta sobre a main.
 - 21:00 colhido EV-NA-BRECHA-1611 entrada_c1/r.rc (20:59 rc=0): ENTRADA-DE-OBRA nao abre obra autonoma. Destinos: soma x desenho -> MOTOR-LE-O-TURNO; placar R1, R32 e R63-64 -> APOSENTA-ORACULO-1112-1645; R51 e R74 -> O73; pilula E4 fechada na O74, sobra aviso no wizard. Alcance na frota ainda nao medido.
 - 22:13 DESPACHO SELOS-LENTOS: construcao dos 3 selos -> opus (copia wt-opus-selos-lentos-220503).
+- 22:44 colhido PAR-PELO-TURNO pares_que_somem/r.rc (22:40 rc=0): 24 casos; nos dias de 3 batidas com 1 marco da pausa sem luz o juiz publica dois pedacos e a ata publica o par inteiro, que nao existe no mapa do juiz, e o dia some.
+- 22:44 colhido PAR-PELO-TURNO construtor_he_c13/r.rc (22:39 rc=0): tolerancia de volta a da main, 2 RED e 2 mutantes; commit e conferencia do diff a seguir.
 - 22:41 colhido SAIDA-NOTURNA-NO-DIA-CERTO verif_c39/r.rc (22:37 rc=0): bloqueia 2: o POST da reabertura nao alcanca o terminal que o Vigia diz corrigivel (juizes.py:2013) e faltou anexar os patches dos mutantes. Arquivo do onde: outro que o da c38, sem laco. construtor_c40 (Codex) no ar
 - 22:41 superado INTERVALO-ABAIXO-DO-MINIMO-1112-0912 recorte_c39/r.rc (22:41 rc=130): parado pela volta c40 (HOOK-9G-SUPERADAS-1212-1908); os mutantes que rodaram morreram
 - 22:41 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 laco_c39/r.rc (22:37 rc=0): DECIDIDO PELA LEI LEI-AKITA 1 e 6 e MENOS-E-MAIS-1112-1615: redesenhar a guarda do TipoEscala com uma lista unica de jornadas e pausas, mesmo recorte do aval | contestavel. construtor_c40 (Codex) no ar

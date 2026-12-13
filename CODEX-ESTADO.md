@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 22:39** · publicado em **12/12/2026 22:41** (UTC-3)
+> Ultima resposta processada: **12/12/2026 22:46** · publicado em **12/12/2026 22:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 22:46 · sessao ef891ef302a1 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
+
+O pré-filtro de `perguntas_corrigiveis` agora inclui terminais de `fato_ocupado` com carimbo de materialização e texto. A guarda existente decide pela leitura composta. O ramo comum continua exigindo instante e texto na coluna. [app/chamados/juizes.py:1997](/home/ronald/wt-codex-saida-noturna-no-dia-certo-213907/app/chamados/juizes.py:1997)
+
+O RED cobre o mesmo PK antes e depois do carimbo, a contagem do modal e o POST que o devolve a pendente com uma linha `REABERTURA`. A propriedade compara os conjuntos do Vigia e da disputa nos seis estados da matriz. [app/chamados/tests/test_a27_recusa_com_dono.py:1021](/home/ronald/wt-codex-saida-noturna-no-dia-certo-213907/app/chamados/tests/test_a27_recusa_com_dono.py:1021)
+
+- **M01** restaura a exigência do instante na coluna e exclui a resposta vigente só na trilha. [Patch](/home/ronald/wt-codex-saida-noturna-no-dia-certo-213907/app/mutantes_c40/m01-prefiltro-antigo.patch:4)
+- **M02** admite qualquer pergunta com texto e inclui indevidamente o controle sem terminal. [Patch](/home/ronald/wt-codex-saida-noturna-no-dia-certo-213907/app/mutantes_c40/m02-prefiltro-so-texto.patch:4)
+- **M03** faz a guarda ler a coluna crua e classifica incorretamente os casos de resposta e reabertura vigentes só na trilha. [Patch](/home/ronald/wt-codex-saida-noturna-no-dia-certo-213907/app/mutantes_c40/m03-terminal-le-coluna.patch:4)
+
+Os três patches passaram em `git apply --check`. A simulação em memória detectou os desvios esperados e os sete testes existentes sem banco passaram. SQL, POST, RED na base, mutantes pela suíte e ocorrência em produção [nao verificado]. [app/r.md:13](/home/ronald/wt-codex-saida-noturna-no-dia-certo-213907/app/r.md:13) [nao verificado]
 
 ## 12/12 22:39 · sessao 9b3065209451 · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -496,14 +508,4 @@ O erro HTTP sem toast tem outro caminho no código. O middleware pode recusar o 
 
 O anexo mostra as duas alterações dos mutantes e o recorte das execuções. A entrega nos caminhos `app/mutantes_c1/` e `app/r.md`, a mensagem de commit e uma nova execução independente ficam [nao verificado]. `x_mutantes.patch:1`, `x_red_c1.txt:2`, `bin/codex_pergunta.sh:864`
 
-## 12/12 21:52 · sessao 3c7ce2fcbbfe · PAR-PELO-TURNO · construtor · origem=Code
-
-[app/r.md](/home/ronald/wt-codex-par-pelo-turno-214144/app/r.md:1) registra os 40 rastros da he_c10. Apliquei 38 correções de gabarito, fixture ou selo e restaurei o `expectedFailure` da main para o F7c do motor direto. A única mudança de produção foi o nome local `_intra` no teto do export. [Censo](/home/ronald/wt-codex-par-pelo-turno-214144/app/r.md:9) · [Teto do export](/home/ronald/wt-codex-par-pelo-turno-214144/app/folha/porta_export.py:356) [nao verificado]
-
-**Achado mantido:** no F7c da v3, a main descontava os 60 minutos de pausa e retornava 270 trabalhados. A cópia lê o desconto zero publicado pelo 12×36 e retorna 330. A asserção continua cobrando 270. [Conta e referências](/home/ronald/wt-codex-par-pelo-turno-214144/app/r.md:50) [nao verificado]
-
-Passaram sem banco os 43 testes da catraca e os 9 de Chamados. As sondas reproduziram os REDs ao zerar a duração da fixture, restaurar `_indenizada` e retirar a intra do cálculo da dobra no escritor ou no vigia. O mutante do B023 restaura a lambda que captura `empresa` dentro do laço. [Verificação e mutantes](/home/ronald/wt-codex-par-pelo-turno-214144/app/r.md:58) [nao verificado]
-
-Suíte com banco, Ruff e certificação de Code e Opus [nao verificado]. [Pendências](/home/ronald/wt-codex-par-pelo-turno-214144/app/r.md:66) [nao verificado]
-
-_2610 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2611 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
