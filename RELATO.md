@@ -4190,6 +4190,14 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 09:58 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 pouso_comboio7b/r.rc (09:53 rc=0): passo do intervalo relancado sozinho com a linha DESENHO no alto do topo
 - 09:58 PAR-PELO-TURNO: volta da he_c25 lida: 6 vermelhos em 3 classes (test_D2_desligado_sem_celula x4, mypy em dia_pago.py:403, corpo do Partido); entram na he_c26, ainda sem commit
 - 09:58 LOST-UPDATE-AUSENCIA: c3b bff16ebaf cobra a trava a cada edicao, com mutante que tira a trava do comando; volta, 10 mutantes e verificador encadeados no ar
+- 10:07 colhido DP-LOTE-SEM-TRAVA construtor_c4/r.rc (09:53 rc=0): commit 6356660fd (ruff do teste do cron curado antes); volta, 23 mutantes e verificador encadeado no ar em recorte_c4
+- 10:07 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN host_c2/r.rc (09:56 rc=14): 14 de 138 selos vermelhos no comboio 23d6c5caf; os mesmos 14 rodam agora na base ffbefbfed (host_base) para separar o que ja era da main
+- 10:07 colhido SELOS-LENTOS laco_o8/r.rc (09:57 rc=0): DECIDIDO PELA LEI PARADA 3(c) e MENOS-E-MAIS: reduzir escopo | contestavel. O censo volta a um arquivo so, sem particao, e saem os mecanismos que a divisao trouxe; contrato D1 a D5 em laco_o8/r.md; prazo 15/12 07:15
+- 10:07 DESPACHO SELOS-LENTOS: o9 reduzida -> opus (petrea), na copia da o8
+- 10:07 PAR-PELO-TURNO he_c26 commitada 31e0b1ff2: alem da entrega, dia sem medicao de retencao volta a ficar sem valor em vez de lista vazia (fechamento.py), tipo do ajuste em dia_pago.py e dois dubles; volta e 13 mutantes no ar em recorte_he_c26
+- 10:07 DESPACHO PAR-PELO-TURNO: obra inteira contra a main em tres partes (motor; leitores e dinheiro; gabaritos) -> Codex verificador, verif_he_c26a, b e c. O motor esta coberto pelo COMBOIO-PELA-REGRA-1012-2130 (livre no escopo da obra, quatro invariantes); a partilha do par e conferida contra elas
+- 10:07 vagas Codex: 3 na PAR; a 4a fica para os verificadores encadeados de DP-LOTE, SAIDA e LOST. FOLHA-ONLINE, MOTOR-LE-O-TURNO, EV-NA-BRECHA travadas por: pouso da PAR; COMPETENCIA-PAGA por: PREVISTO-ZERADO, que espera a FOLHA; AVISO-ABONO e DESLIGADO por: LOST e SAIDA
+- 10:07 DESPACHO O308: c6 remontada sobre a main -> suite inteira
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
