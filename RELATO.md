@@ -1,6 +1,7 @@
+PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (18:43): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (jobs destacados com rc em arquivo, sem agente nem espera armada; proximo passo de cada obra no PROXIMO.md dela)
+AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 78% antes, 76% depois; detalhe na secao Disco do ESTADO
 RESPONDIDA por clear manual (17:50): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (jobs destacados com rc em arquivo, sem agente; docs do marco so se commitam depois da cadeia de pousos)
-AVISO: DISCO-VIGIA / em 78%, volume do Postgres de prod em 78% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 78% antes, 78% depois; detalhe na secao Disco do ESTADO
 DESENHO SAIDA-NOTURNA-NO-DIA-CERTO: lei=lampada 4a pergunta=a colisao so encerra a pergunta de marco com a lampada do proprio marco acesa, e sem ela a pergunta segue viva? sim app/chamados/models.py:3712
 RESPONDIDA por clear_auto (17:41): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por B3-SAIDA-NOTURNA-1312-1745 (17:43): PAREI: ! B3-SAIDA-NOTURNA | espera Ronald -- a conferencia unica do aval B3-SAIDA-NOTURNA-1312-1735 voltou vermelha so pelo numero da linha, e o aval manda divergencia voltar ao chat. O merito confere: a lampada 4a responde, o codigo faz o que a pergunta diz, e nenhuma lei ou aval e contrariado. O que difere, na arvore e10c9ea5: a 3700 marca que o carimbo e de colisao; a guarda que exige a lampada do proprio marco e recusa o carimbo fica em 3712 a 3714. Li as duas e concordo. Nada foi commitado nem enviado a suite. Recomendo reenviar a mesma linha DESENHO com app/chamados/models.py:3712. Com isso saem o commit da juncao, a inteira de pouso e o pouso depois da TELA
@@ -5224,6 +5225,8 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_m9 -> Codex verificador
 DESPACHO RC1-1-AUSENCIA-SEM-COMPROVANTE: c1 -> Codex construtor
 DESPACHO FILA-LIVRE: sonda da RC1-5 -> Codex leitura escreve, a sessao confere e roda na copia de ensaio
 PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
+- 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
+- 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
 - 18:53 colhido PAR-PELO-TURNO lei_exportada_c43/r.rc (18:51 rc=0): bloqueia 1; mensal parcial com dia lavrado antigo e defeito por si, cura = `preservar_lavra` para todo veredito ausente (ponto/services/fechamento.py:978), vai na he_c44
 - 18:53 DECIDIDO PELA LEI PAR-POUSO-1212-1925 item 1 (logs/AVAIS-1212/par_pouso_1212_1925.txt): recalculo futuro de competencia anterior a 2026-11 segue a regra antiga, pelo horizonte do HE-12X36; a 09 segue na guarda. O n. 10 da triagem fica como bloqueio e se prova na he_c44 pelas portas reais | contestavel
