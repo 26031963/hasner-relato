@@ -3904,6 +3904,18 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 04:17 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN laco_l7e/r.rc (04:14 rc=0): DECIDIDO PELA LEI (LACO): continuar, uma linha, contagem conferida por inteiro. Construtor l7f no ar. contestavel
 - 04:17 DESPACHO SELO-PERFORMANCE-RESPOSTA-NO-FUTURO: construtor c1 -> Codex (bug provado que travou pouso de produto; teto 55 intocado)
 - 04:17 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: l7f -> Codex construtor
+- 04:18 colhido FILA-LIVRE entrada_1312_p1/r.rc (04:17 rc=0): 13 obras lidas, nenhuma para baixa integral. O235, TELA-DIZ e PWA-SYNC cabem em aviso; CDV em validacao no cadastro. Sondas de quantidade no ar em sondas_1312 (sombra, usuario sem escrita); nenhum construtor abre antes dos numeros.
+- 04:18 BACKLOG e PROXIMO em dia: RAIOX, AUSENCIA e ATOMICIDADE FEITAS; CARD e PUSH fechadas sem obra; cinco linhas novas de fila.
+- 04:22 colhido PAR-PELO-TURNO recorte_he_c20/r.rc (04:18 rc=10): a suite inteira da c20 rodou 20159 testes com 1 vermelho, test_RED_c7_borda_20_21_com_troca_6x1_para_12x36, que ainda pedia o feriado vencendo a troca de vinculo. DECIDIDO PELA LEI L-132 (caso C04 do contrato): o teste segue a regra | contestavel. construtor_he_c20b corrige so o teste; mutantes_he_c20 roda os 9 mutantes que nao tinham rodado.
+- 04:22 colhido SELO-PERFORMANCE-RESPOSTA-NO-FUTURO construtor_c1/r.rc (04:19 rc=0): carimbo fixo duas horas antes do relogio do selo e GET medido com 200; commit na copia; volta e 4 mutantes em recorte_c1.
+- 04:22 SELOS-LENTOS: volta o4 entregue pelo construtor opus, commit b85c0be21; verif_o4 no ar e volta_o4 na fila atras das provas da l6c (uma bateria de host por vez).
+- 04:22 INTERVALO-ABAIXO-DO-MINIMO-1112-0912: arvore nova montada sobre a main c3f1a165d e o acerto do selo (wt-comboio-prod3-042125), diff da obra identico ao aprovado; inteira_comboio3 atras da volta do calendario.
+- 04:22 DESPACHO PAR-PELO-TURNO: teste da L-132 -> Codex | mutantes da c20 -> pista
+- 04:22 DESPACHO SELOS-LENTOS: verificacao da o4 -> Codex | medida dos tres -> VM em janela livre
+- 04:23 colhido SAIDA-NOTURNA-NO-DIA-CERTO recorte_c46/r.rc (04:21 rc=01): volta verde, candidata 795 testes OK, 12 de 13 mutantes mortos; o M20 altera competencia_trancada.py, arquivo igual ao da main e fora do diff da obra.
+- 04:23 colhido SAIDA-NOTURNA-NO-DIA-CERTO verif_c46/r.rc (04:21 rc=9): nao rodou por causa do M20; relancado a mao as 04:22. Arvore de pouso c47 montada sobre a main nova e o acerto do selo; inteira_c47 atras da volta do calendario.
+- 04:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN provas_l6c/r.rc (04:21 rc=0): suite_pista_c16 e suite_pouso_na_pista verdes nas duas montagens, selo_espera verde na candidata; os tres esmeris seguem vermelhos pela divida real ja na fila; verif_l6c no ar.
+- 04:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l7f/r.rc (04:22 rc=0): as 16 contagens da hora da secao conferem a linha inteira; o mutante que contava 11 por 1 morre. Prova pareada em prova_par/l7f e verif_l7f no ar.
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente

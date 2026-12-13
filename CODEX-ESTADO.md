@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 04:17** · publicado em **13/12/2026 04:17** (UTC-3)
+> Ultima resposta processada: **13/12/2026 04:22** · publicado em **13/12/2026 04:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 04:22 · sessao 2861c71ab5b1 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
+
+RESUMO: verde | proximo: Code e Opus verificarem o delta e as provas | onde: bin/tests/test_hora_da_secao_nao_e_futura.sh:166
+
+**RED-CERTO.** Troquei em memória `vistos += 1` por `vistos += 11` na `julga`. O selo da base saiu verde (`rc=0`, 12,14 s) e reportou 22 títulos no RELATO. Com D1 isolada, `git real: passado no mesmo dia (-120 min 00 s)` derrubou o mutante (`rc=1`) ao receber 11 em vez de 1. No selo final, `data no inicio 24/10: passado` derrubou o mesmo mutante (`rc=1`). `bin/tests/test_hora_da_secao_nao_e_futura.sh:106`, `:166`, `:212`, `:270`, `:273`
+
+**RELATO.** O selo completo saiu `rc=0`, com 2 títulos julgáveis e 0 no futuro, em **12,39 s** com a raiz protegida por Landlock e **12,81 s** com a raiz gravável. Sob Landlock, a escrita ficou restrita ao fixture temporário e a `/dev/null`. O fixture foi removido. A cópia segue na base `30d56a2da835ab3f14b462275750b2821812b90b` com apenas o diff do selo. `bin/tests/test_hora_da_secao_nao_e_futura.sh:18`, `:19`, `:110`, `:311`
+
+**D1 e D2.** As 16 asserções de contagem agora exigem o prefixo `hora_da_secao: ` e a quebra de linha final. A comparação estrutural confirmou que `julga`, `confere` e todos os casos foram preservados. Cada trecho novo contém o trecho anterior, de modo que uma saída já rejeitada continua rejeitada. `bin/tests/test_hora_da_secao_nao_e_futura.sh:51`, `:122`, `:166`
+
+As outras 15 asserções ajustadas ficam no mesmo arquivo.
+
+- **Git real** — passado (`:221`), rascunho pontual (`:225`), rascunho futuro (`:229`), rascunho legado pontual (`:234`), rascunho legado futuro (`:238`), futuro (`:244`) e futuro na linha 10389 (`:253`). [Selo, linha 221](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-041712/bin/tests/test_hora_da_secao_nao_e_futura.sh:221)
+- **Blame simulado** — matriz das três formas (`:270`), travessão colado (`:276`), letra colada (`:279`), data declarada no título (`:284`), data do relógio para rascunho (`:297`), anterior ao marco inicial (`:300`), formato desconhecido (`:302`) e zero títulos (`:305`). Os dois casos de zero também derrubaram o mutante que imprime `10` quando `vistos == 0`, aceito na base. [Selo, linha 270](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-041712/bin/tests/test_hora_da_secao_nao_e_futura.sh:270)
+
+**Regressões.** `git blame -L 10282,10282` caiu no fixture curto. Interromper a leitura após a linha 10282 caiu em `git real: futuro na linha 10389`. Também saíram `rc=1` as variações que invertem passado ou futuro no mesmo dia e nas viradas de dia e mês, ignoram futuros de `+116` a `+120 min` ou de `+116 min 01 s`, comparam só o minuto, ignoram o teto do host, usam a autoria do `blame` no rascunho ou ignoram o rascunho legado. A equivalência literal com os sete mutantes históricos e a execução do contraexemplo `18:xx` ficam [nao verificado]. `bin/tests/test_hora_da_secao_nao_e_futura.sh:148`, `:210`, `:224`, `:233`, `:252`, `:267`, `:285`, `:293` · `x_laudo_l7e.md:5`, `:11`
+
+## 13/12 04:19 · sessao 72d312b2e993 · SELO-PERFORMANCE-RESPOSTA-NO-FUTURO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar RED, GREEN e mutantes na sessão | onde: app/core/tests/test_selo_performance.py:366
+
+A fixture grava as respostas às 13h UTC, depois do evento perguntado e duas horas antes do início do relógio do selo. O relógio usa `INICIO_RELOGIO` com `tick=True`. O GET medido exige HTTP 200. A alteração ficou em um arquivo e preservou os 16 tetos e os 16 casos da base. [Relógio](/home/ronald/wt-codex-selo-performance-resposta-no-futuro-041712/app/core/tests/test_selo_performance.py:284) · [Fixture](/home/ronald/wt-codex-selo-performance-resposta-no-futuro-041712/app/core/tests/test_selo_performance.py:299) · [Medidor](/home/ronald/wt-codex-selo-performance-resposta-no-futuro-041712/app/core/tests/test_selo_performance.py:344)
+
+Os dois testes deram RED com a fixture e o medidor da base e GREEN com a cura na checagem em memória. O teste de fixture exige nove perguntas com carimbo e pelo menos uma hora de folga. A execução com Django e banco, incluindo a contagem de consultas do calendário, fica [nao verificado]. [Teste da fixture](/home/ronald/wt-codex-selo-performance-resposta-no-futuro-041712/app/core/tests/test_selo_performance.py:366) · [Teste do GET](/home/ronald/wt-codex-selo-performance-resposta-no-futuro-041712/app/core/tests/test_selo_performance.py:378) [nao verificado]
+
+- **`timezone.now()`** — trocar o carimbo fixo pelo relógio corrente. O teste falhou porque o carimbo ultrapassou o limite de 14h UTC. [Teste da fixture](/home/ronald/wt-codex-selo-performance-resposta-no-futuro-041712/app/core/tests/test_selo_performance.py:371) [nao verificado]
+- **Folga zero** — gravar `INICIO_RELOGIO` como carimbo. O teste falhou porque 15h UTC ultrapassa o mesmo limite. [Teste da fixture](/home/ronald/wt-codex-selo-performance-resposta-no-futuro-041712/app/core/tests/test_selo_performance.py:371) [nao verificado]
+- **GET medido sem conferência** — remover a asserção sobre `r1.status_code`. O teste falhou porque o segundo GET devolveu 500 e o medidor retornou sem lançar `AssertionError`. [Teste do GET](/home/ronald/wt-codex-selo-performance-resposta-no-futuro-041712/app/core/tests/test_selo_performance.py:378) [nao verificado]
 
 ## 13/12 04:17 · sessao 2aa63cb0cb6b · FILA-LIVRE · leitura · origem=Code
 
@@ -484,45 +513,4 @@ RESUMO: bloqueia 3 | proximo: passo 1 | onde: x_contrato_v3.md:31,36,88,95
 
 A conferência foi estática. Houve sobreposição curta de recortes em `app/ponto/tests/test_par_pelo_turno_he_c14.py:37`. Hash Git da cópia, comparação com a `main`, execução de testes, banco, logs e TXT emitido [nao verificado].
 
-## 13/12 03:45 · sessao f478d036dc30 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
-
-RESUMO: verde | proximo: certificação pelo Code e pelo Opus | onde: bin/tests/test_leitores_de_chave.sh:111
-
-O caso (j) voltou a vetar todo `orfas.[]` nas linhas 177–181 de `materializacao.py`, em `producao` e `lacunas`. A checagem da lambda `_h_ok` continua ativa e lê o fonte com `utf-8-sig`, como o censo. O hash do instrumento coincide com o da base. `bin/tests/test_leitores_de_chave.sh:94` · `bin/tests/test_leitores_de_chave.sh:111` · `bin/tests/test_leitores_de_chave.sh:115` · `bin/leitores_de_chave.py:762`
-
-**RED pareado no recorte do caso (j)**
-
-| Prova | l5b | l5c | Contraprova na l5c |
-|---|---:|---:|---|
-| `orfas.[].hora` na linha 179 em `producao` | `rc=0` | `rc=1` | Retirar o filtro restaurado e sua asserção volta a aceitar o registro. `bin/tests/test_leitores_de_chave.sh:111` |
-| Mesmo registro em `lacunas` | `rc=0` | `rc=1` | A mesma retirada volta a aceitar o registro. `bin/tests/test_leitores_de_chave.sh:118` |
-| Fonte com BOM UTF-8 | `rc=1` | `rc=0` | Repor `utf-8` na sonda faz `ast.parse` rejeitar `U+FEFF`. O JSON do censo ficou idêntico byte a byte. `bin/tests/test_leitores_de_chave.sh:94` · `bin/leitores_de_chave.py:762` |
-
-As contraprovas anteriores continuaram caindo no ponto esperado. Foram repetidos o retorno `1` seletivo na consulta por `orfas`, as quatro remoções de `PARAMS`, a contaminação da lambda, as 12 redireções numéricas e as alterações dos dois argvs do placar. O selo completo também passou pelos mutantes de parâmetro, função e `RETURNS`. `bin/tests/test_leitores_de_chave.sh:52` · `bin/tests/test_leitores_de_chave.sh:75` · `bin/tests/test_leitores_de_chave.sh:115` · `bin/tests/test_leitores_de_chave.sh:150` · `bin/tests/test_leitores_de_chave.sh:203` · `bin/tests/test_placar_conta_o_retido_do_lastro.sh:561` · `bin/tests/test_placar_conta_o_retido_do_lastro.sh:588`
-
-| Raiz | Tempo do selo | CPU somada | Retorno |
-|---|---:|---:|---:|
-| Gravável | 163,41 s | 135,50 s | `0` |
-| Somente leitura via Landlock | 157,08 s | 133,38 s | `0` |
-
-As duas rodadas ficaram abaixo do teto de 300 s e do alvo de 150 s de CPU. `bin/suite_impacto_host.sh:13` · `bin/tests/test_leitores_de_chave.sh:345`
-
-O `git status --porcelain=v1 --untracked-files=all` mostrou a raiz limpa inicialmente e listou apenas ` M bin/tests/test_leitores_de_chave.sh` antes e depois das rodadas. Os temporários foram removidos e o `HEAD` segue em `d780e1de0e78f83f9f62760df2d4fe23c6092d03`. `bin/tests/test_leitores_de_chave.sh:111`
-
-## 13/12 03:45 · sessao a6fd8b20abc6 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
-
-RESUMO: bloqueia 1 | proximo: cobrir de 116 a 120 minutos de adiantamento no Git real com relógio fixo | onde: bin/tests/test_hora_da_secao_nao_e_futura.sh:189
-
-**Bloqueio. A prova de adiantamento longo recuperou 115 minutos, mas perdeu parte da faixa que a main exercitava.** Um mutante em `julga` que ignore futuros **no mesmo dia** a partir de 116 minutos passa por toda a bateria da candidata e preserva o verde pareado. O maior avanço no mesmo dia é `16:30` contra `14:35`, de 115 minutos. Na main, com geração e autoria às `14:31`, o mesmo `16:3x` fica 119 minutos à frente e a asserção exige vermelho. O contraexemplo foi conferido pela comparação dos instantes. A execução desse mutante em Git real fica [nao verificado]. `07659dc8a:bin/tests/test_hora_da_secao_nao_e_futura.sh:63` · `07659dc8a:bin/tests/test_hora_da_secao_nao_e_futura.sh:72` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:107` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:189` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:245` · `x_provas.txt:11`
-
-**O caso exato do laudo anterior está curado.** O Git real agora exige passado para `12:3x` e futuro para `16:3x` às `14:35`, com contagem e acusação conferidas. O selo mantém a forma legada, o menor instante entre autoria e relógio e o percurso do `RELATO` inteiro. A contagem passou a exigir data válida e referência desde o marco. Zero julgáveis dá vermelho. `x_laudo_anterior.md:3` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:39` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:91` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:119` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:188` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:230`
-
-**A prova pareada bate com a causa.** A main saiu `rc=1` com zero títulos vistos. Seu padrão exigia `DD/MM` logo após `##`. Os dois títulos da cópia usam data entre parênteses e hora no início. A candidata reconhece ambos e saiu `rc=0`, com dois julgáveis e zero futuros. O retorno bruto do `git blame` da base fica [nao verificado]. `x_provas.txt:1` · `x_provas.txt:5` · `x_provas.txt:11` · `07659dc8a:bin/tests/test_hora_da_secao_nao_e_futura.sh:25` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:37` · `app/docs/RELATO.md:10282` · `app/docs/RELATO.md:10389`
-
-**FILA — mutante de recorte.** O `-L 10282,10282` declarado cai já no primeiro fixture curto, por pedir linha inexistente. O fixture longo cobre a perda silenciosa por outro caminho. Ele exige dois julgáveis e a acusação do futuro na linha 10389, mesmo quando um recorte até 10282 devolve um título válido. Os demais mutantes relatados têm asserções que exercitam a regra alterada. `x_entrega.md:5` · `x_entrega.md:13` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:195` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:230`
-
-**Escrita, relógio e falhas.** As escritas explícitas da prova ficam no `mktemp` e o `trap` remove `${T:?}`. Os casos usam instantes fixos, com uma leitura do relógio na chamada viva. Falha de preparo, Git ausente e `blame` com retorno de erro saem vermelho. **FILA:** falha do `rm` no `trap` pode preservar o verde, como na main. A entrega relata verde sob Landlock. A execução em `bwrap` e o `git status` bruto ficam [nao verificado]. `bin/tests/test_hora_da_secao_nao_e_futura.sh:18` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:53` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:149` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:163` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:286` · `07659dc8a:bin/tests/test_hora_da_secao_nao_e_futura.sh:60` · `x_entrega.md:15`
-
-**FILA — viradas com os títulos reais.** `11:59 FUJ-FECHA` passaria se entrasse às `23:59` de 30/11 ou 31/12 anunciando as `11:59` do dia seguinte. O selo usa o dia da autoria. O `25/11 13:58` entre parênteses cairia com autoria em 31/10 do mesmo ano, mas passaria com autoria em 31/12 se a intenção fosse novembro do ano seguinte. O ano também vem da autoria, como já ocorria na main para a forma legada. Adiantamento efetivo desses títulos fica [nao verificado]. `app/docs/RELATO.md:10282` · `app/docs/RELATO.md:10389` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:78` · `bin/tests/test_hora_da_secao_nao_e_futura.sh:96` · `07659dc8a:bin/tests/test_hora_da_secao_nao_e_futura.sh:42`
-
-_2764 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2766 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
