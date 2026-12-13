@@ -5165,6 +5165,8 @@ DESPACHO LIMPEZA-1-1212-0850: lei_bateria -> Codex leitura
 - 17:26 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: decisao do laco da m5 (continuar, reduzir, redesenhar) -> Codex leitura, laco_m5
 - 17:26 SAIDA-NOTURNA-NO-DIA-CERTO: opus final APROVOU tambem a arvore sobre a TELA (e10c9ea5, final/laudo_c58b.md, 0 bloqueio). Falta so a soltura do B3; depois inteira de pouso e pouso apos a TELA
 - 17:28 LIMPEZA-3-DISCO-1212-1318: juncao 10f17b332 sobre a TELA, digest igual ao aprovado (e9fb2602); inteira_pouso na fila e pouso_h2 armado, so age com a TELA no ar; grava a lista com nomes e o df antes do merge
+- 17:29 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN laco_m5/r.rc (17:29 rc=0): o Codex manda REDUZIR. 14 linhas da obra passam a dizer que a regra esta no proprio corte ou que a lei citada e so lastro; as 7 setas com o mesmo defeito ja estavam na main e vao a fila. construtor_m6 (Codex) aberto, so LEIS.md
+- 17:33 colhido ESPURIA-TELA-RETRATADA-UM-JEITO recorte_c2/r.rc (17:33 rc=10) e verif_c2/r.rc (17:33 rc=9): a volta passou inteira (20.109 testes), mas o recorte caiu em 6 erros de test_resolver_f1a_grade, "leitor_celula sem sobras_das_linhas". E a falha por ordem de teste ja registrada (TESTE-APOIO-LEITOR-CELULA-POR-ORDEM), nao da obra. recorte_c2b sem esse modulo, que a volta cobriu na mesma arvore; verif_c2b encadeado
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
 |---|---|---|
