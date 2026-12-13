@@ -3722,6 +3722,13 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 01:55 colhido PAR-PELO-TURNO verif_he_c18a/r.rc (01:52 rc=9): nao rodou, volta vermelha
 - 01:55 colhido PAR-PELO-TURNO verif_he_c18b/r.rc (01:52 rc=9): nao rodou, volta vermelha
 - 01:55 colhido PAR-PELO-TURNO inteira_he_c18/r.rc (01:52 rc=9): nao rodou, recorte vermelho
+- 01:56 DESPACHO INTERVALO-ABAIXO-DO-MINIMO-1112-0912: leitura final da c41n -> opus verificador (os 2 achados do verif_c41m e a sonda das chaves vao anexos)
+- 01:56 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 inteira_c41n/r.rc (01:54 rc=0): inteira de pouso verde na pista3, 20045 testes, certificada no sha 6f31b2766
+- 02:02 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 opus final c41n: APROVADO, 0 bloqueios, arvore=66459a9068efaf13b60d339887da3a888ee72541 (final/laudo_c41n.md); pousa primeiro, apos o ensaio da sombra. Fila: chaves '0' e '00' repetem o aviso; legado em violacao recusa qualquer edicao, contagem [nao verificado].
+- 02:02 colhido SELOS-LENTOS volta_o2/r.rc (01:53 rc=1): unico vermelho test_alarme_vigia_a_sessao (crontab fora da jaula, igual na base); colhido SELOS-LENTOS verif_o2/r.rc (01:58 rc=0): bloqueia 5 (antes 4, arquivo do onde diferente, nao dispara LACO). Procedentes: veredito do mutante, limpeza com mktemp vazio, pedido partido no FIFO, duracao de health_prazo e trilha_fifo. Descartados: reuso de PID e filho ininterruptivel (sem caso real em lote de minutos), KILL antes do guarda (sobra so pasta em /tmp).
+- 02:02 DESPACHO SELOS-LENTOS: o3 -> opus construtor (brief_o3.md, petrea), mesma copia 220503
+- 02:02 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN provas_final/r.rc (01:52 rc=00): mutantes da l1h todos mortos; colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l3b/r.rc (01:54 rc=0): bloqueia 1 (antes 2, nao dispara LACO), DESCARTADO: o wrapper e a prova real nao leem _SELO_SONDA_AMB, Z nem W_ORIG, ninguem os exporta, e o ramo so roda com CODEX_SELO_REAL=1; vai anexo ao opus final.
+- 02:02 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: arvore unica l1+l2+l3 ac3bceeca (guardado=61314593) -> opus final
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
