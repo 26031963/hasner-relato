@@ -1,7 +1,49 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 05:36** · publicado em **13/12/2026 05:38** (UTC-3)
+> Ultima resposta processada: **13/12/2026 05:43** · publicado em **13/12/2026 05:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 05:43 · sessao 2c2455c9cc79 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
+
+O C16 agora usa uma cópia própria da porta para cada um dos três casos. Removi `repoe_juiz` e os dois testes da reposição, preservei as asserções dos casos e reduzi o selo de 453 para 433 linhas. [bin/tests/test_suite_pista_c16.sh](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-053741/bin/tests/test_suite_pista_c16.sh:408) [nao verificado]
+
+A base local e a candidata rodaram em raízes temporárias sob `bin/` e saíram com `rc=0`. Para D4, alterei isoladamente o `certifica_rc` esperado de `127` para `126` nas duas ausências e de `0` para `126` na sobrescrita. Cada quebra encerrou o selo com `rc=1` e a mesma mensagem na base e na candidata. [app/r.md](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-053741/app/r.md:15)
+
+O mutante que remove a cópia e os dois `export` falhou na guarda do segundo caso de ausência. A guarda também recusou um link para a fonte e um juiz com bytes diferentes. Ao retirar a guarda, a rodada com essas duas alterações saiu com `rc=0`. [app/r.md](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-053741/app/r.md:31)
+
+A execução na main, a suíte com banco e a certificação pelo Code e pelo opus ficam [nao verificado]. [nao verificado]
+
+## 13/12 05:40 · sessao ed6f1b431dbe · SMOKE-PRAZO-CURTO-DEMAIS · verificador · origem=Code
+
+RESUMO: bloqueia 1 | proximo: recuperar a cobertura do alarme positivo curto após a partida | onde: app/core/tests/test_smoke_feriado_chromium_encerramento.py:155
+
+### Vermelho da suite [nao verificado]
+
+O único vermelho dos 20.075 testes saiu da espera por `construcao.pronta`: aos 30 ms, o chamador ainda esperava a publicação que vem depois da entrada no `Popen`. A pane injetada no relógio só pode ocorrer na leitura seguinte, ao calcular o saldo do alarme. O atraso de 150 ms reproduziu o mesmo erro na base em 0,032 s. O vermelho localiza o vencimento na espera pela partida. Quanto desse tempo foi gasto no `Popen` ou no escalonamento da thread fica [nao verificado]. `x_vermelho.txt:15` `x_vermelho.txt:21` `app/core/tests/smoke_processo.py:27` `app/core/tests/smoke_processo.py:48` `app/core/tests/smoke_processo.py:52` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:68`
+
+### BLOQUEIO
+
+- **A entrada inválida perdeu a cobertura do alarme com saldo positivo curto.** Com partida rápida, um defeito que elevasse saldos entre 0 e 100 ms para 500 ms faria a main ultrapassar o teto de 350 ms. Na cópia, o mesmo defeito deixaria intacto o saldo próximo de 1 s e o teste poderia passar. Os dois testes de 80 ms forçam vencimento durante a construção, e o que inspeciona o alarme exige saldo zero. Dá para recuperar essa prova com folga para o lançamento e um saldo curto controlado depois da partida. Esse contraexemplo é por leitura, com execução [nao verificado]. `app/core/tests/smoke_processo.py:52` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:43` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:80` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:150`
+
+### Testes mudados e mutantes [nao verificado]
+
+| Teste | O que continua pegando | [nao verificado]
+|---|---|
+| Falha ao calcular saldo | Injeta a falha depois da criação do filho e exige a mesma exceção, recolhimento com `SIGKILL` e retorno em menos de 1 s para um filho que dormiria 3 s. No anexo, **A** morre pelo código `0` em vez de `-9`, e **B** pela troca da instância da exceção. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:68` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:73` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:76` |
+| Falha no `Timer.start` | Continua exigindo a mesma exceção e recolhimento com `SIGKILL`. No anexo, **A** morre primeiro pelo tempo de espera natural, 3,168 s contra o teto de 1 s. **B** morre pela identidade da exceção. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:136` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:145` |
+| Entrada inválida | Continua exigindo `AssertionError` de prazo com `UnicodeEncodeError` no contexto e retorno antes do sono natural. **A** e **B** passam nesse caso porque alteram o tratamento de falha na preparação ou partida do alarme, anterior ao `communicate`. O mutante existente que cancela o alarme antes da saída do contexto ainda esbarra, por leitura, no sono de 2,5 s contra o teto de 2 s. A execução desse mutante fica [nao verificado]. `app/core/tests/smoke_processo.py:53` `app/core/tests/smoke_processo.py:61` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:154` `app/core/tests/smoke_feriado_chromium_mutantes.py:428` |
+
+A entrega registra os três verdes com 150 ms de atraso em 0,156 s, 0,155 s e 1,001 s. O recorte confirma dois `FAIL` para cada mutante, nos testes de relógio e `start`. O vermelho da suite identifica outro SHA. A certificação de `f8895eb` e a aplicação exata dos patches ficam [nao verificado]. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:56` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:124` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:150` `x_recorte.txt:5` `x_recorte.txt:8` `x_vermelho.txt:32`
+
+### FILA
+
+- **Partida abaixo de 200 ms.** Nenhuma asserção de sucesso do arquivo exige isso. Os cenários de 80 ms querem o vencimento durante a construção e dão janelas separadas de 500 ms ou 1 s para observar o trabalho da thread. Os demais usam prazos de chamada de 1 s ou mais, ou recusam o prazo antes do `Popen`. Nos cenários CDP, os 1.000 ms contam da publicação de `fim` até a saída do dublê. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:41` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:94` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:100` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:110` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:167` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:175` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:383` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:447`
+- **Máquina cheia.** Os tetos de 1 s incluem partida, escalonamento e recolhimento. Na entrada inválida, a partida ainda disputa o prazo de 1 s, e a duração total pode passar de 2 s se o alarme, a saída do filho ou o retorno do chamador atrasarem. A asserção de duração roda depois do retorno, e `Future.result()` espera sem timeout próprio. Os 3 s do brief ficam [nao verificado] como limite garantido. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:66` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:134` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:150` `app/core/tests/smoke_processo.py:27` `app/core/tests/smoke_processo.py:31` `app/core/tests/smoke_processo.py:63`
+- **Falso verde herdado.** O teste que quer provar que o prazo vence sem o callback aceita a mensagem do timeout da construção. Se a thread atrasar mais de 1 s, ele pode passar sem exercer o epílogo que pretendia verificar. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:100` `app/core/tests/smoke_processo.py:29` `app/core/tests/smoke_processo.py:67`
+
+### Quem lê `smoke_processo`
+
+A cópia tem 37 módulos de teste que chamam o helper: 27 em `core`, 3 em `chamados`, 2 em `escala`, 4 em `pautas` e 1 em `ponto`. O selo também lê o fonte, e o executor de mutantes inspeciona e substitui as funções em memória. No diff fornecido, a mudança de cobertura está nos três testes de encerramento: os caminhos de falha pós-partida ficaram mais estáveis na prova de 150 ms, e o alarme positivo curto perdeu o caso descrito no bloqueio. Os demais chamadores, o selo e o executor de mutantes ficaram fora do diff. `app/core/tests/test_smoke_chromium.py:115` `app/chamados/tests/test_smoke_clique_regularizacao_criar.py:71` `app/escala/tests/test_smoke_clique_wizard_preview.py:98` `app/pautas/tests/test_smoke_clique_pauta_lida.py:128` `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:97` `app/core/tests/test_selo_smoke_processo.py:1679` `app/core/tests/smoke_feriado_chromium_mutantes.py:385` `x_diff.txt:1`
 
 ## 13/12 05:36 · sessao b1acc7c73150 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · leitura · origem=Code
 
@@ -853,22 +895,4 @@ As três rodadas diretas saíram com **rc 1 e 0/24 casos** porque `/tmp` estava 
 
 O mutante trocou o molde fixo por `"${TMPDIR:-/tmp}/tv1b-fixture.XXXXXXXX"`. A prova detectou o molde errado e o selo mutado saiu com rc 1 tanto com `TMPDIR` contendo espaço quanto com `TMPDIR` apontando para `bin/`. [RED-CERTO](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-045925/app/r.md:48)
 
-## 13/12 05:02 · sessao babd2ad268df · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir suite e REDs e passar ao opus verificador | onde: bin/tests/test_suite_pista_c16.sh:408
-
-O C16 integral retornou rc 0 em **24,36 s**. Quando o juiz some do caminho chamado, o dublê registra `juiz ausente no caminho chamado` e executa o Bash naquele caminho, que devolve 127. A cópia substituta saiu. [bin/tests/test_suite_pista_c16.sh:68](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-045759/bin/tests/test_suite_pista_c16.sh:68)
-
-O mutante apaga o juiz imediatamente antes da chamada em `oom_duplo` e em `historico_cabecalho`, escolhido como positivo de pouso por exigir rc 0 e `certifica_rc=0`. Com o dublê antigo, os dois cenários adulterados passaram e o selo retornou rc 1. Com a correção, ambos foram rejeitados pelo motivo exato e registraram `certifica_rc=127`. Ao apagar a regra de reprovação por ausência, os dois testes voltaram a falhar. O mutante de sobrescrita foi preservado. [bin/tests/test_suite_pista_c16.sh:223](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-045759/bin/tests/test_suite_pista_c16.sh:223) · [bin/tests/test_suite_pista_c16.sh:408](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-045759/bin/tests/test_suite_pista_c16.sh:408) [nao verificado]
-
-Os rc e tempos das rodadas em raiz temporária sob `app/` estão no [relatório app/r.md](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-045759/app/r.md:1). Hash Git da base, modos históricos, bateria completa, main e produção [nao verificado].
-
-## 13/12 05:00 · sessao 52678d8c557d · O175 · construtor · origem=Code
-
-O175 c1 implementada. `materializar_turnos` recusa o lote inteiro antes da primeira chamada ao núcleo e lista cada empresa, competência e marco bloqueante. Aprovação e tranca isoladas permitem executar. A conferência cobre os marcos lidos antes da escrita, sem serializar publicações concorrentes. [materializar_turnos.py:28](/home/ronald/wt-codex-o175-045342/app/ponto/management/commands/materializar_turnos.py:28)
-
-Os seis casos da matriz e o caso adicional de aprovação e tranca estão em [test_materializar_turnos.py:111](/home/ronald/wt-codex-o175-045342/app/ponto/tests/test_materializar_turnos.py:111). O relato registra o RED esperado e descreve os nove mutantes. Eles conferem só as pontas, bloqueiam só exportada, bloqueiam só paga, passam `None` ao calendário, conferem dentro do laço de escrita, bloqueiam aprovada, tratam TXT revogado como entrega, retornam sucesso sem recompor ou bloqueiam trancada. [r.md:9](/home/ronald/wt-codex-o175-045342/app/r.md:9)
-
-Na checagem isolada sem banco, os sete cenários falharam na base e passaram com a cura. Cada mutante fez falhar seu cenário correspondente, e os nove patches passaram em `git apply --check`. A suíte Django com banco, o RED de integração e a certificação por Code e opus seguem [nao verificado]. [r.md:21](/home/ronald/wt-codex-o175-045342/app/r.md:21) [nao verificado]
-
-_2806 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2808 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

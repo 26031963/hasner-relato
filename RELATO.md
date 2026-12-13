@@ -4007,6 +4007,10 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 05:37 CORRECAO da triagem da l8d: o wrapper pergunta o tipo de bin/ so na copia do construtor (codex_pergunta.sh:1041); o descarte do bloqueio 2 continua, com o motivo corrigido em verif_l8d/triagem.md. Nas sondas_1312c o segundo numero de cada par e colab-dia
 - 05:37 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN laco_l6f/r.rc (05:36 rc=0): DECIDIDO PELA LEI PARADA 3(c): redesenhar | contestavel. A funcao repoe_juiz sai do C16 e cada caso de ausencia usa copia propria da porta (-24 linhas); os dois achados somem com ela
 - 05:37 PUXADA SELOS-DE-HOST-VERMELHOS-NO-MAIN l6g -> vaga Codex construtor: so bin/tests/test_suite_pista_c16.sh, base 843522218
+- 05:41 PUXADA PAR-PELO-TURNO he_c22 -> vaga 1: passo 3 do contrato v4 (particao do par, aberto e bloqueado), base 1f329b234; a volta da c21b segue rodando e, se acusar mais que os dois testes conhecidos, entra volta corretiva antes do passo 4
+- 05:42 ACHADO DESLIGADO-PORTA-DO-CHAMADO: a c17 (ca84a4590) esta pronta desde 29/11 (inteira 18551 OK, opus final aprovado) e o B3 dela foi rearmado pelo Ronald em 29/11 16:27 (logs/disjuntor.log:2108); falta so juntar com a main, 17 arquivos e 29 trechos em conflito
+- 05:42 DESPACHO DESLIGADO-PORTA-DO-CHAMADO: mapa da juncao da c17 com a main -> Codex leitura (retoma_1312) | juncao -> Codex construtor depois do mapa
+- 05:42 DESPACHO LOST-UPDATE-AUSENCIA: dossie (escritores, concorrencia, matriz) -> Codex leitura | cura -> Codex construtor depois do dossie
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
