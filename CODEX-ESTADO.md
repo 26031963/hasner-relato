@@ -1,7 +1,461 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 20:46** · publicado em **13/12/2026 20:47** (UTC-3)
+> Ultima resposta processada: **13/12/2026 20:51** · publicado em **13/12/2026 20:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 20:51 · sessao 25bd5e9b72e4 · PAR-PELO-TURNO · leitura · origem=Code
+
+RESUMO: achado | proximo: rodar a sonda na sombra | onde: bin/sombra.sh:618
+
+```python
+import json
+import logging
+import re
+import sys
+from contextlib import contextmanager, redirect_stderr, redirect_stdout
+from copy import copy
+from datetime import date, datetime, time, timedelta
+from decimal import Decimal
+from io import StringIO
+from unittest.mock import patch
+
+from django.db import connection, transaction
+from django.db.models import Q
+from django.utils import timezone
+
+from colaboradores.models import Colaborador
+from core import feriados, regua_cct
+from escala import alimentacao
+from escala.models import EscalaColaborador
+from escala.utils import intervalo_declarado_do_dia, minutos_previstos_do_dia
+from ponto import turnos
+from ponto.calculador.nucleo import periodos_do_resultado
+from ponto.janelas import janela_atual, janela_fechamento
+from ponto.models import DecisaoHE, DiaPago, FechamentoMensal
+from ponto.motor_calculo_v2 import Motor12x36ComEscala, MotorBase
+from ponto.services.dia_pago import CAMPOS
+from ponto.services.fechamento import (
+    MARCOS,
+    apurar_por_fatia,
+    marcos_da_competencia,
+    recalcular_fechamento_mes,
+)
+
+# x_motor_casos_he.py.txt:12 e x_casos_medidos.txt:2
+ALVO = (
+    (278, 2, 8, "2026-07-24"),
+    (442, 2, 8, "2026-08-19"),
+    (570, 2, 9, "2026-08-22"),
+    (820, 2, 9, "2026-09-03"),
+    (876, 3, 9, "2026-09-13"),
+    (599, 2, 10, "2026-10-16"),
+    (788, 2, 10, "2026-09-30"),
+    (992, 2, 10, "2026-10-16"),
+)
+ANO = 2026
+UM = timedelta(days=1)
+PAD = 3 * UM
+EC820 = {949, 1380}
+TIPOS = {"E", "S"}
+PAPEIS_ATA = {"E", "S", "Ei", "Si", "X", "Xi"}
+DECISOES = {"autorizado", "nao", "desconhecida"}
+CARIMBO = re.compile(r"(?:relogio|legais|semanal_44|\?)"
+                     r"\|p5h=[01?]\|hr=[01?]\|fd=[01?]")
+
+
+def codigo(valor, permitidos):
+    return valor if valor in permitidos else None
+
+
+def valor_json(valor):
+    if isinstance(valor, datetime):
+        return (timezone.localtime(valor) if timezone.is_aware(valor) else valor).isoformat()
+    if isinstance(valor, (date, time)):
+        return valor.isoformat()
+    if isinstance(valor, Decimal):
+        return float(valor)
+    raise TypeError(type(valor).__name__)
+
+
+def marca(batida):
+    if batida is None:
+        return None
+    return {"id": turnos.identidade_da_batida(batida), "instante": batida.timestamp}
+
+
+def dias(de, ate):
+    return (de + i * UM for i in range((ate - de).days + 1))
+
+
+def lote_do_caso(colab, dia):
+    # app/ponto/turnos.py:3188
+    de = timezone.make_aware(datetime.combine(dia - UM, time.min))
+    ate = timezone.make_aware(datetime.combine(dia + UM, time.max))
+    return list(turnos.batidas_apuraveis(colab, de, ate).order_by("timestamp", "pk"))
+
+
+def batidas_publicadas(lote):
+    return [
+        dict(marca(b), pk=b.pk, tipo=codigo(b.tipo, TIPOS), intervalo=b.is_intervalo)
+        for b in lote
+    ]
+
+
+def cadastro(colab, de, ate, incluir=()):
+    celulas = alimentacao.celulas_do_periodo([colab.pk], de, ate)
+    ids = {c.escala_geradora_id for c in celulas.values() if c.escala_geradora_id}
+    escalas = alimentacao.escalas_do_periodo(colab.pk, de, ate, mais=ids.union(incluir))
+    return celulas, sorted(escalas, key=lambda ec: ec.data_inicio)
+
+
+def dna_do_dia(colab, dia, celulas, escalas, folgas=None):
+    # app/escala/models.py:1109 e app/escala/utils.py:2370
+    cel = celulas.get((colab.pk, dia))
+    dna = (cel.dna or {}) if cel else {}
+    dono = alimentacao.vinculo_do_dia(colab.pk, dia, escalas, celulas=celulas)
+    marcos = dna.get("marcos") or {}
+    return dict(
+        dia=dia, celula=cel.pk if cel else None, trabalha=cel.trabalha if cel else None,
+        geradora=cel.escala_geradora_id if cel else None, vinculo=dono.pk if dono else None,
+        dna_versao=dna.get("dna_versao"), dna_intervalo_livre=dna.get("intervalo_livre"),
+        dna_marcos={k: marcos.get(k) for _, k in CelulaDia.chaves_do_turno()},
+        previsto=minutos_previstos_do_dia(colab, dia, celulas=celulas, folgas=folgas, escalas=escalas),
+        intervalo_declarado=intervalo_declarado_do_dia(
+            colab, dia, celulas=celulas, folgas=folgas, escalas=escalas),
+        cadastros=[
+            dict(vinculo=ec.pk, tipo_escala=ec.tipo_escala_id, ciclo=ec.tipo_escala.tipo_ciclo,
+                 vigencia=[ec.data_inicio, ec.data_fim],
+                 cobre=alimentacao.vinculo_cobre_a_data(ec, dia),
+                 marcos_hi_hf_hii_hfi=ec.marcos_do_dia(dia, celulas=celulas))
+            for ec in escalas
+            if ec.pk in (EC820 if colab.pk == 820 else ())
+            or alimentacao.vinculo_cobre_a_data(ec, dia)
+        ],
+    )
+
+
+def linha_financeira(obj, extras=()):
+    if obj is None:
+        return None
+    return {k: getattr(obj, k) for k in ("pk", *CAMPOS, *extras) if hasattr(obj, k)}
+
+
+def gravado(colab, mes, dia):
+    # app/ponto/models.py:315,401 e app/ponto/services/dia_pago.py:399
+    consulta = DiaPago.objects.filter(colaborador_id=colab.pk, mes=mes, ano=ANO)
+    consulta = consulta.filter(Q(data=dia, tipo=DiaPago.TIPO_DIA) | Q(tipo=DiaPago.TIPO_AJUSTE))
+    linhas = []
+    for linha in consulta.order_by("tipo", "versao", "pk"):
+        linhas.append(dict(
+            linha_financeira(linha, ("data", "lavrado_em", "furo_apurado")),
+            tipo=codigo(linha.tipo, {DiaPago.TIPO_DIA, DiaPago.TIPO_AJUSTE}),
+            versao=codigo(linha.versao, {"motor", "oraculo"}),
+            versao_motor=linha.versao_motor if CARIMBO.fullmatch(linha.versao_motor or "") else None,
+        ))
+    mensal = FechamentoMensal.objects.filter(colaborador_id=colab.pk, mes=mes, ano=ANO).first()
+    valor = linha_financeira(mensal, ("horas_extras", "turnos_abertos", "semanas_dsr_ok",
+                                     "semanas_dsr_perdido", "derivado_em", "atualizado_em"))
+    if valor is not None:
+        valor["status"] = codigo(mensal.status, {"aberto", "aprovado", "exportado"})
+    marcos = marcos_da_competencia(colab.empresa_id, mes, ANO)
+    return dict(dia_pago=linhas, mensal=valor, marcos_competencia={k: marcos[k] for k in MARCOS})
+
+
+def decisoes_vigentes(colab, de, ate):
+    # app/ponto/models.py:1282 e app/ponto/motor_calculo_v2.py:1643
+    qs = DecisaoHE.objects.vigentes().filter(colaborador_id=colab.pk, data__range=(de, ate))
+    return [
+        dict(pk=d.pk, dia=d.data, estado=codigo(d.estado, DECISOES),
+             origem=codigo(d.origem, {"admin", "sistema"}), minutos=d.minutos_na_decisao,
+             decidida_em=d.decidida_em, atualizada_em=d.atualizada_em)
+        for d in qs.order_by("data", "pk")
+    ]
+
+
+class Observacao:
+    # x_motor_casos_he.py.txt:19 e app/ponto/services/fechamento.py:369,418,456
+    def __init__(self):
+        self.juizos = []
+        self.fatias = []
+        self.reguas = {}
+        self.convencoes = {}
+        self.apuracao = None
+
+    def perfil(self, frame, evento, retorno):
+        if evento != "return" or retorno is None:
+            return
+        codigo_frame = frame.f_code
+        locais = frame.f_locals
+        pai = frame.f_back
+
+        if codigo_frame is regua_cct.regua_para.__code__ and pai is not None:
+            if pai.f_code is regua_cct.get_motor_cct.__code__:
+                sindicato = locais.get("sind")
+                self.convencoes[id(pai)] = sindicato.pk if sindicato else None
+        elif codigo_frame is regua_cct.get_motor_cct.__code__:
+            self.reguas[retorno] = (
+                locais["competencia"], bool(locais["ativa"]), self.convencoes.pop(id(frame), None),
+            )
+        elif codigo_frame is MotorBase._turnos_do_juiz.__code__:
+            vinculo = locais["escala_colaborador"]
+            self.juizos.append((
+                locais["self"], vinculo, locais["data_ini"], locais["data_fim"], retorno,
+                1 if pai and pai.f_code is apurar_por_fatia.__code__ else 0,
+            ))
+        elif codigo_frame is MotorBase.calcular_mes.__code__ and pai is not None:
+            if pai.f_code is apurar_por_fatia.__code__:
+                self.fatias.append((
+                    locais["self"], locais["escala_colaborador"], locais["data_ini"],
+                    locais["data_fim"], retorno, tuple(locais["jornadas_he"]),
+                ))
+        elif codigo_frame is apurar_por_fatia.__code__:
+            self.apuracao = retorno
+
+    @contextmanager
+    def ativo(self):
+        anterior = sys.getprofile()
+        try:
+            sys.setprofile(self.perfil)
+            yield
+        finally:
+            sys.setprofile(anterior)
+
+
+def teto(c9):
+    return None if c9 is None else c9._asdict()
+
+
+def par_no_recorte(identidade, ids):
+    return bool(identidade and any(ponta in ids for ponta in identidade))
+
+
+def juizo_publicado(turno, vinculo):
+    # app/ponto/turnos.py:43,515,1324,1613
+    pausas = turnos.intervalos_do_turno(turno, com_batidas=True)
+    return dict(
+        dia=turno.data_turno, vinculo=vinculo, par=turno.identidade,
+        entrada=marca(turno.entrada), saida=marca(turno.saida),
+        aberto=turno.aberto, cruza_meia_noite=turno.cross_meianoite,
+        fecho_posicional=turno.fecho_posicional, saida_posicional=turno.saida_posicional,
+        c9=teto(turno.c9), pausas=[(marca(a), marca(z)) for a, z in pausas],
+        marcas=[
+            dict(marca(b), entrada=b is turno.entrada, saida=b is turno.saida,
+                 papel_ata=codigo(getattr(b, "_papel_ata", None), PAPEIS_ATA),
+                 interna_pelo_juiz=bool(getattr(b, "_intra_dur", False)))
+            for b in turno.batidas
+        ],
+    )
+
+
+def pontas_publicadas(periodo):
+    return [
+        dict(par=m.ponta.identidade, batida=m.ponta.batida, marco=m.ponta.marco,
+             sentido=codigo(m.ponta.sentido, {"antes", "depois", "entrada", "saida", "E", "S"}),
+             decisao=codigo(m.ponta.decisao, DECISOES), medida=m.medida, pendente=m.pendente)
+        for m in periodo.medidas_das_pontas
+    ]
+
+
+def par_publicado(motor, esc, resultado, periodo):
+    # app/ponto/motor_calculo_v2.py:220,1153,2059,2109,3175,3344
+    dia = resultado.dia_da_jornada.get(id(periodo))
+    identidade = periodo.identidade_par
+    julgado = motor._turnos_por_par_calc.get(identidade)
+    trechos = periodo.particao_do_par
+    grupo = periodo.grupo_he
+    return dict(
+        dia=dia, vinculo=esc.pk, par=identidade, entrada=periodo.entrada, saida=periodo.saida,
+        aberto=periodo.turno_aberto, folga=periodo.folga_trabalhada, c9=teto(periodo.c9),
+        estado=periodo.estado_par,
+        dia_juiz=julgado.data_turno if julgado else None,
+        par_juiz=julgado.identidade if julgado else None,
+        saida_juiz=marca(julgado.saida) if julgado else None,
+        envelope=identidade == julgado.identidade if julgado else None,
+        grupo_he=dict(entrada=grupo[0], par=grupo[1]) if grupo else None,
+        previsto=motor._jornada_do_dia(dia) if dia else None,
+        intervalo_declarado=motor._intervalo_descontado_no_dia(dia) if dia else None,
+        decisao_aplicada=codigo(motor._decisao_he_no_dia(dia), DECISOES) if dia else None,
+        pausa_julgada=periodo.pausa_julgada, pausa_descontada=periodo.intra_descontada,
+        intra_devida=periodo.intra_devida, intra_indenizada=periodo.minutos_intrajornada_indenizada,
+        trabalhado=periodo.minutos_trabalhados, base=periodo.minutos_base_da_he,
+        fim_base=periodo.saida_da_base_da_he, fora_janela=periodo.minutos_fora_janela,
+        noturno_relogio=periodo.minutos_noturnos_relogio,
+        noturno_legal=periodo.minutos_noturnos_legais,
+        he50=periodo.minutos_extra_50, he100=periodo.minutos_extra_100,
+        he100_feriado=periodo.minutos_extra_100_feriado,
+        he50_noturna=periodo.minutos_extra_50_noturna, he100_noturna=periodo.minutos_extra_100_noturna,
+        cauda_autorizada=periodo.minutos_cauda_autorizada,
+        cauda_autorizada_noturna=periodo.minutos_noturnos_da_cauda_autorizada,
+        retirada_dobra=periodo.minutos_retirados_da_dobra, banco=periodo.contribuicao_ao_banco,
+        pontas=pontas_publicadas(periodo),
+        particao=[
+            dict(inicio=t.inicio, fim=t.fim, papel=t.papel, par=t.par[2],
+                 creditado=t.papel in ("base", "cauda"),
+                 pausa_julgada=t.pausa_julgada, pausa_descontada=t.pausa_descontada,
+                 vao_sem_gozo=t.vao_sem_gozo)
+            for t in trechos
+        ],
+    )
+
+
+def publicar(obs, colab, dia, lote, emitir):
+    if obs.apuracao is None or not obs.fatias:
+        raise LookupError
+    ids = {turnos.identidade_da_batida(b) for b in lote}
+    def perto(turno):
+        return turno.data_turno == dia or any(turnos.identidade_da_batida(b) in ids for b in turno.batidas)
+
+    dias_decisao = {dia - UM, dia, dia + UM}
+    for motor, esc, de, ate, julgados, modo in obs.juizos:
+        selecionados = [t for t in julgados if perto(t)]
+        if not selecionados and not (colab.pk == 820 and esc and esc.pk in EC820 and modo == 2):
+            continue
+        usadas = {turnos.identidade_da_batida(b) for t in selecionados for b in t.batidas}
+        emitir("JUIZ", modo=modo, fatia=[de, ate], vinculo=esc.pk if esc else None,
+               motor=type(motor).__name__, envelope_max_s=turnos.ENVELOPE_FECHO_SEGUNDOS,
+               atas_recusadas=sorted(d for d in julgados.atas_recusadas if dia - UM <= d <= dia + UM),
+               turnos=[juizo_publicado(t, esc.pk if esc else None) for t in selecionados],
+               marcas_sem_turno=[
+                   dict(marca(b), papel_ata=codigo(getattr(b, "_papel_ata", None), PAPEIS_ATA),
+                        eco=bool(getattr(b, "_eco_flush", False)))
+                   for b in julgados.batidas
+                   if turnos.identidade_da_batida(b) in ids - usadas
+               ])
+
+    elegiveis = 0
+    fechados = set()
+    for motor, esc, de, ate, resultado, grupos in obs.fatias:
+        pares = [p for p in periodos_do_resultado(resultado)
+                 if resultado.dia_da_jornada.get(id(p)) == dia or par_no_recorte(p.identidade_par, ids)]
+        if not pares and not de <= dia <= ate:
+            continue
+        data_regua, ativa, convencao = obs.reguas[motor]
+        versao = motor._versao_he_para(dia)
+        elegiveis += int(type(motor) is Motor12x36ComEscala
+                         and esc.tipo_escala.tipo_ciclo == "12x36" and versao == 6)
+        emitir("REGUA", fatia=[de, ate], data_regua=data_regua, vinculo=esc.pk,
+               motor=type(motor).__name__, ciclo=esc.tipo_escala.tipo_ciclo, versao_he=versao,
+               regime=codigo(colab.empresa.regime_trabalhista, {"clt", "cct"}),
+               cct_ativa=ativa, convencao_id=convencao, prorrogacao=motor.prorrogacao_noturna_pos5h,
+               fator=motor.fator_hora_noturna, feriado=motor.eh_feriado(dia),
+               dobra=motor._feriado_dobra_no_dia(dia), dobra_cadastrada=motor.feriado_em_dobra)
+        for p in pares:
+            linha = par_publicado(motor, esc, resultado, p)
+            if linha["dia"] is not None:
+                dias_decisao.add(linha["dia"])
+            if linha["dia"] == dia and p.saida is not None and not p.turno_aberto:
+                fechados.add(p.identidade_par)
+            emitir("PAR", fatia=de, **linha)
+        for d, grupo in grupos:
+            if d == dia or any(par_no_recorte(p.identidade_par, ids) for p, _ in grupo):
+                emitir("GRUPO", fatia=de, dia=d, vinculo=esc.pk,
+                       membros=[{"par": p.identidade_par, "base": base} for p, base in grupo])
+
+    r = obs.apuracao.resultado
+    emitir("APURACAO", fechados_no_dia=len(fechados), fatias_elegiveis=elegiveis,
+           saldo_banco_motor_h=r.saldo_banco_horas, reflexo_dsr_motor_h=r.horas_reflexo_dsr,
+           anomalias=len(r.anomalias))
+    emitir("DECISAO", linhas=decisoes_vigentes(colab, min(dias_decisao), max(dias_decisao)))
+    return elegiveis
+
+
+def perguntar_820(obs, colab, dia, lote, celulas, escalas, montar):
+    if colab.pk != 820:
+        return
+    por_id = {ec.pk: ec for ec in escalas}
+    for pk in sorted(EC820):
+        ec = por_id[pk]
+        de, ate = dia - UM, dia + UM
+        motor = montar(ec, de, ate)
+        julgamento = motor._turnos_do_juiz(lote, de, ate, ec.tipo_escala, ec, colab.pk)
+        obs.juizos.append((motor, ec, de, ate, julgamento, 2))
+
+
+def fabricar(colab, ini, fim, celulas, escalas, folgas, calendario, vinculo_em_memoria=False):
+    # Interfaces de alimentação em app/ponto/services/fechamento.py:947 e
+    # app/ponto/services/espelho.py:1077. A fábrica continua dona dos parâmetros.
+    def montar(esc, de, ate):
+        previstos = {d for d in dias(de, ate)
+                     if esc.eh_dia_trabalho(d, celulas=celulas, folgas=folgas)}
+        motor = regua_cct.get_motor_cct(
+            colab, de, tipo_escala=esc.tipo_escala, feriados=calendario,
+            datas_previstas_trabalho=previstos,
+        )
+        motor.celulas_alimentadas = celulas
+        motor.folgas_alimentadas = folgas
+        if vinculo_em_memoria:
+            for d in dias(ini - PAD, fim + PAD):
+                motor._previsto_min[d] = minutos_previstos_do_dia(
+                    colab, d, celulas=celulas, folgas=folgas, escalas=escalas)
+                motor._intervalo_desc_min[d] = intervalo_declarado_do_dia(
+                    colab, d, celulas=celulas, folgas=folgas, escalas=escalas)
+        return motor
+
+    return montar
+
+
+def historico(colab, mes, dia, emitir):
+    lote = lote_do_caso(colab, dia)
+    emitir("BATIDA", linhas=batidas_publicadas(lote))
+    emitir("GRAVADO", **gravado(colab, mes, dia))
+    ini, fim = janela_fechamento(mes, ANO, colab.empresa)
+    celulas, escalas = cadastro(colab, ini - PAD, fim + PAD, EC820 if colab.pk == 820 else ())
+    for d in dias(dia - UM, dia + UM):
+        emitir("DNA", **dna_do_dia(colab, d, celulas, escalas))
+
+    obs = Observacao()
+    with obs.ativo():
+        devido = recalcular_fechamento_mes(
+            mes, ANO, empresa_id=colab.empresa_id, colaborador_ids=[colab.pk],
+            somente_leitura=True, lavrar_dias_pagos=False, calcular_devido=True,
+            retornar_objeto=True, propagar_falha=True, agora=timezone.now(),
+        )
+        if colab.pk == 820:
+            calendario = feriados.feriados_do_colab(colab, ini - PAD, fim + PAD,
+                                                    vinculos=escalas, celulas=celulas)
+            montar = fabricar(colab, ini, fim, celulas, escalas, None, calendario)
+            perguntar_820(obs, colab, dia, lote, celulas, escalas, montar)
+    publicar(obs, colab, dia, lote, emitir)
+    emitir("DEVIDO", mensal=linha_financeira(devido.get(colab.pk)))
+
+
+def deslocar_instante(instante, salto):
+    local = timezone.localtime(instante)
+    return timezone.make_aware(local.replace(tzinfo=None) + salto, timezone.get_current_timezone())
+
+
+def deslocar_blob(obj, salto):
+    # Datas das lâmpadas em app/ponto/management/commands/gerar_celulas.py:69.
+    # A ata também pode carregar instante_batida, app/escala/utils.py:335.
+    if isinstance(obj, list):
+        return [deslocar_blob(v, salto) for v in obj]
+    if isinstance(obj, dict):
+        novo = {}
+        for k, v in obj.items():
+            if k in {"instante", "instante_batida"} and isinstance(v, str):
+                instante = datetime.fromisoformat(v)
+                novo[k] = (deslocar_instante(instante, salto) if timezone.is_aware(instante)
+                           else instante + salto).isoformat()
+            else:
+                novo[k] = deslocar_blob(v, salto)
+        return novo
+    return obj
+
+
+def transposto(colab, mes, origem, emitir):
+    # x_casos_e_itens.md:26. A semana inteira preserva o dia da semana.
+    alvo = 11 if mes in (8, 9) else 12
+    ini, fim = janela_fechamento(alvo, ANO, colab.empresa)
+    ini_origem, _ = janela_fechamento(mes, ANO, colab.empresa)
+    salto = timedelta(weeks=round((ini - ini_origem).days / 7))
+    dia = origem + salto
+    if janela_atual(dia, colab.empresa) != (ini, fim):
+        raise ValueError
+    emitir("DESTINO", origem=origem, dia=dia, competencia=alvo, janela=[ini, fim], salto_dias=salto.days)
+
+ 
+
+[truncado em 20000 de 26649 caracteres]
 
 ## 13/12 20:46 · sessao 0c4742bc56c3 · DIA-ERRO-ENTRADA-DA-SAIDA · leitura · origem=Code
 
@@ -1062,21 +1516,4 @@ As duas consultas leem o histórico cru e o apurável. Se houver marca viva na v
 
 Passaram 16 testes selecionados de Resolver e três catracas estáticas, estas com `unittest.TestCase` no lugar de `SimpleTestCase`. A suíte nova parou no import de `django.contrib`. Os ensaios de template e C11 encontraram módulos Django ausentes. Certificação com banco **[nao verificado]**. `app/ponto/tests/test_resolver_f1a_grade.py:62` `app/ponto/tests/test_resolver_passa_na_frente.py:378` `app/core/tests/test_medida_turno_do_par.py:506` `app/ponto/tests/test_retratada_um_jeito.py:5` `app/ponto/tests/test_resolver_f1a_grade.py:23` `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:294`
 
-## 13/12 20:12 · sessao 8656b9a55220 · RC1-1-AUSENCIA-SEM-COMPROVANTE · verificador · origem=Code
-
-RESUMO: verde | fila 4 | proximo: rodar a suíte Django | onde: app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:26
-
-**BLOQUEIA — 0.** O bloqueio anterior fechou. O patch passou em `git apply --check` e recompôs exatamente os dois blobs de produção da c2 indicados no diff, com os testes da c3. O RED anexado rodou quatro testes e falhou apenas nas duas comparações esperadas, pela frase antiga no modelo e na migration. `x_red_c2_patch.txt:1` `x_diff_c3.txt:1` `x_red.txt:12` `x_red.txt:18` [nao verificado]
-
-Reli os dois diffs completos. Os três arquivos cumprem D1–D4. A mudança de produção se limita ao `help_text` do modelo e da `0080`. Os testes cobrem recebimento, anexo posterior, aprovação administrativa e férias avulsas com e sem anexo, exigindo `ferias_derivada` e ausência de gravação. `x_diff_obra.txt:1` `app/ponto/models.py:588` `app/ponto/migrations/0080_alter_tipoausencia_exige_documento.py:16` `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:37` `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:86`
-
-**FILA — 4 preexistentes**
-
-1. PWA mostra “obrigatório” e permite envio vazio. A ajuda generaliza a espera ao lançamento administrativo. `app/templates/ponto/submeter_ausencia.html:50` `app/templates/ponto/submeter_ausencia.html:83` `mensageria/nucleo/cards/procedimento_atestado_por_horas.md:23`
-2. Aprovação em lote atribui bloqueio por falta de documento a “anexo com tipo que desconta”. `app/ponto/services/ausencia.py:774` `app/ponto/views.py:2472`
-3. A frase antiga consta na `0051`, e a descrição do selo A4 ainda fala em recusa. `app/ponto/migrations/0051_tipoausencia.py:20` `app/ponto/tests/test_a4_estados_com_porta.py:26`
-4. PWA e API oferecem Férias, e a porta veta férias avulsas pela falta de origem. `app/ponto/views.py:2791` `app/api/views.py:1842` `app/ponto/services/ausencia.py:330`
-
-Hash do commit da cópia, execução da suíte Django, persistência real, SQL efetivo e produção [nao verificado]. [nao verificado]
-
-_3154 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3155 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
