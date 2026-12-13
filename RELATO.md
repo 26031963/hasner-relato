@@ -3841,6 +3841,44 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 03:31 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: volta l8b, construtor_l8b/brief.md (petrea) -> opus construtor; l7d -> Codex construtor
 - 03:31 DESPACHO CARD-SEM-DIA-OFERECE-FORMULARIO: entrada de obra e dossie -> Codex leitura
 - 03:31 DESPACHO PUSH-DISPUTA-SEM-PERGUNTA: entrada de obra e dossie -> Codex leitura
+- 03:42 colhido SELOS-LENTOS volta_o3/r.rc (03:30 rc=143): cancelada por mim; o verificador reprovou a o3 antes; a o4 esta com o construtor opus.
+- 03:42 colhido PAR-PELO-TURNO confere_contrato2/r.rc (03:33 rc=0): contrato v2 bloqueia 4; a v3 foi escrita (logs/PAR-PELO-TURNO/CONTRATO.md) e esta em conferencia.
+- 03:42 DECIDIDO PELA LEI RAMO2-LEI-A-0303-0755 + L-085: par C9 nao herda nem da heranca em dia comum; no feriado com vao menor que 6 h o par seguinte herda, com ou sem C9 | contestavel.
+- 03:42 DECIDIDO PELA LEI L-097 (1) e emenda + TRES-DECISOES-0712-0800 (2): o sim do DP na dobra C9 encerra a conferencia e o feriado dentro do marco paga pelo ciclo junto com a ponta; sem sim fica 0 HE e o banco inteiro | contestavel.
+- 03:42 DECIDIDO PELA LEI CONFERE-RESPOSTAS-1112-0115 (d): a porta do export que nao muda e classificar_export/montar_linhas; medir e testemunha e acompanha o numero do motor | contestavel.
+- 03:42 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l5b/r.rc (03:33 rc=0): bloqueia 2; procedente; volta l5c.
+- 03:42 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: l5c -> Codex construtor; prova pareada e verificador da l7d -> Codex verificador.
+- 03:42 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c46/r.rc (03:30 rc=0): commitada c2f05f9c3; recorte com 13 mutantes e verificador em seguida.
+- 03:42 DESPACHO SAIDA-NOTURNA-NO-DIA-CERTO: recorte e verificador da c46 -> Codex verificador.
+- 03:42 colhido ATOMICIDADE-PORTA-NO-MAIN inteira_comboio/r.rc (03:27 rc=1): 1 vermelho em 20073 (test_calendario, 94 consultas contra teto 55); o comboio 2 sem a INTERVALO discrimina a causa.
+- 03:42 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l7d/r.rc (03:37 rc=0): commitada a25d6e756; em prova e verificacao.
+- 03:42 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN provas_l4c_grav/r.rc (03:37 rc=0): verde tambem com raiz gravavel; l4c pronta para o comboio de instrumentos.
+- 03:42 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN provas_r3/r.rc (03:36 rc=0): verificador da l6b disparado.
+- 03:42 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN provas_l6b/r.rc (03:36 rc=0): provas prontas.
+- 03:42 SELOS-DE-HOST-VERMELHOS-NO-MAIN l8b: G2 G3 G4 verdes; G1 decidida por mim (o selo do handoff confere o settings pela raiz instalada e julga o resto pela copia); construtor retomado.
+- 03:42 colhido CARD-SEM-DIA-OFERECE-FORMULARIO dossie/r.rc (03:37 rc=0): defeito confirmado no codigo (fio.py:624 oferece formulario que a porta recusa); mao dupla; sonda na sombra no ar.
+- 03:42 colhido PUSH-DISPUTA-SEM-PERGUNTA dossie/r.rc (03:38 rc=0): defeito confirmado (disputa_emissao.py:684 convida sem pergunta); mao dupla; sonda na sombra no ar.
+- 03:42 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 pouso_c41n/r.rc (03:13 rc=1): recusado pelo B3; espera o libera B3 do Ronald.
+- 03:45 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l6b/r.rc (03:41 rc=0): bloqueia 2; procedente; a copia da mordida nao levava os textos que o censo le.
+- 03:45 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: l6c -> Codex construtor; prova nos dois ambientes -> sessao.
+- 03:47 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l7d/r.rc (03:45 rc=0): bloqueia 1; procedente (faixa de 116 a 120 minutos); mesmo selo e mesma contagem da l7c.
+- 03:47 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l7: verif_l7c e verif_l7d bloqueiam 1 no mesmo selo; Codex leitura decide em laco_l7d; sem construtor novo ate la.
+- 03:47 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l5c/r.rc (03:45 rc=0): commitada 9a38f84fa; prova pareada e verificador em serie.
+- 03:47 SELOS-DE-HOST-VERMELHOS-NO-MAIN l8b: entregue e commitada b43b249c2; 21 mutantes mortos; provas nos dois caminhos, verificador e disjuntor inteiro em serie.
+- 03:47 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l5c e verif_l8b -> Codex verificador | laco_l7d -> Codex leitura.
+- 03:47 colhido ATOMICIDADE-PORTA-NO-MAIN recorte_c5/r.rc (03:46 rc=00): candidata 500 testes verde, RED vermelho na base, 17 mutantes mortos de 17; falta a suite do comboio 2 e o opus final.
+- 03:50 colhido PAR-PELO-TURNO confere_contrato3/r.rc (03:49 rc=0): passo 1 livre; bloqueia 3 de passos seguintes, corrigidos no CONTRATO v4 (sim muda recorte em cauda; recusa zera a ponta; folga-feriado recusada fica como hoje).
+- 03:50 DESPACHO PAR-PELO-TURNO he_c20: passo 1 do contrato (dia do par na troca de vinculo; C04 C05 C23b C38) -> Codex construtor.
+- 03:50 PUXADA PAR-PELO-TURNO -> vaga 2.
+- 03:51 DESPACHO CARD-SEM-DIA-OFERECE-FORMULARIO: c1 (recusa unica da porta no card e na API, 5 REDs) -> Codex construtor; mao dupla, base 07659dc8a.
+- 03:51 PUXADA CARD-SEM-DIA-OFERECE-FORMULARIO -> vaga 3.
+- 03:55 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l6c/r.rc (03:52 rc=0): copia dos esmeris leva todo o universo do censo; commit a74efc04a; provas nos dois ambientes pela sessao (provas_l6c), depois verif_l6c.
+- 03:55 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN laco_l7d/r.rc (03:50 rc=0): DECIDIDO PELA LEI LEI-AKITA 5, 6 e 8: redesenhar a prova da l7 com matriz fixa de distancias | contestavel.
+- 03:55 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: l7e (60 casos em Git real e 3.600 por segundo no blame simulado) -> Codex construtor; verif_l6c -> Codex verificador.
+- 03:55 PUXADA SELOS-DE-HOST-VERMELHOS-NO-MAIN -> vaga 4.
+- 03:58 colhido ATOMICIDADE-PORTA-NO-MAIN inteira_comboio2/r.rc (03:57 rc=0): copia unica sem a INTERVALO verde, 19991 testes, certifica_rc=0 (RAIOX, AUSENCIA e ATOMICIDADE). O vermelho do calendario (94 consultas, teto 55) so existe com a INTERVALO junto: se resolve antes do pouso dela.
+- 03:58 DESPACHO ATOMICIDADE-PORTA-NO-MAIN: leitura final da 800e4d5fc -> opus verificador; pouso em sequencia preparado (pouso_comboio2).
+- 03:58 DESPACHO INTERVALO-ABAIXO-DO-MINIMO-1112-0912: causa das 94 consultas no calendario com as tres obras juntas -> Codex leitura.
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
