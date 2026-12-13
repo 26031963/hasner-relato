@@ -4003,6 +4003,10 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 05:33 colhido PAR-PELO-TURNO construtor_he_c21b/r.rc (05:28 rc=0): passo 2 corrigido, commit 1f329b234; 60 testes sem banco e 3 catracas verdes; c14 e c18 guardam gabarito anterior ao contrato v4 (C06, C07, D2) e entram como D0 do passo 3. Volta e 17 mutantes no ar em recorte_he_c21b
 - 05:33 superado PAR-PELO-TURNO recorte_he_c19/r.rc (05:32 rc=143): cancelado pela volta nova c21b (conduta do HOOK-9G-SUPERADAS); 28 mutantes mortos, 0 vivos, 13 sem rodar, que voltam na verificacao da obra inteira
 - 05:33 colhido FILA-LIVRE sondas_1312c/r.rc (05:28 rc=0): abono parcial 8 colabs/8 dias/1942 min; desligado com chamado acionavel 19/78; retratada 37/62; ausencia concorrente na edicao 207/1085 (exposicao), rederivacao 0; aviso de abono em dia trabalhado 14/21; seletor GLPI 0; atestado em folga 9/22, 2/9, 1/1; reversao 0
+- 05:37 CORRECAO da linha 05:33 do recorte_he_c19 da PAR: sao 43 mutantes, 28 mortos, 0 vivos e 15 sem resultado (eu tinha escrito 13). Todos voltam na verificacao da obra inteira
+- 05:37 CORRECAO da triagem da l8d: o wrapper pergunta o tipo de bin/ so na copia do construtor (codex_pergunta.sh:1041); o descarte do bloqueio 2 continua, com o motivo corrigido em verif_l8d/triagem.md. Nas sondas_1312c o segundo numero de cada par e colab-dia
+- 05:37 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN laco_l6f/r.rc (05:36 rc=0): DECIDIDO PELA LEI PARADA 3(c): redesenhar | contestavel. A funcao repoe_juiz sai do C16 e cada caso de ausencia usa copia propria da porta (-24 linhas); os dois achados somem com ela
+- 05:37 PUXADA SELOS-DE-HOST-VERMELHOS-NO-MAIN l6g -> vaga Codex construtor: so bin/tests/test_suite_pista_c16.sh, base 843522218
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
@@ -9228,6 +9232,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 05:36:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1ad8c042fb (793 car., na trilha privada)
 
 **13/12 05:19:03 disjuntor (NEGOU B1)** -- agente a9c22d28a3d0b1da1 -- ToolSearch -- alvo sha1:da39a3ee5e (0 car., na trilha privada)
 

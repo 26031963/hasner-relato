@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 05:31** · publicado em **13/12/2026 05:32** (UTC-3)
+> Ultima resposta processada: **13/12/2026 05:36** · publicado em **13/12/2026 05:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 05:36 · sessao b1acc7c73150 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · leitura · origem=Code
+
+RESUMO: achado | proximo: redesenhar o C16 com uma cópia da porta por caso de ausência e refazer o pareado | onde: bin/tests/test_suite_pista_c16.sh:420
+
+**DECIDIDO PELA LEI, PARADA 3(c): redesenhar | contestável.** Os dois laudos registram `bloqueia 2` no mesmo arquivo. A decisão da l6e já isolou o problema na escrita introduzida pela reposição. Descartar a cópia que sofreu a remoção elimina essa escrita na origem e preserva o par que morde. Cabe ao Code conferir, aplicar e registrar a decisão no RELATO antes de abrir outro construtor. `x_laudo_l6e.md:1` · `x_laudo_l6f.md:1` · `x_decisao_l6e.md:3–11` · `CLAUDE.md:11–13,212–219` · `app/docs/LEIS.md:99`
+
+O blob local do C16 confere com o hash da candidata no pareado. A abertura direta de `07659dc8a` nesta cópia ficou [nao verificado]. As respostas sobre o código da main usam a reconstrução registrada na decisão anterior. A execução da main parou no `mktemp`. `x_provas.txt:2–6` · `x_decisao_l6e.md:5`
+
+1. **Corrida na reposição — fila.** **Main:** segundo o cotejo fornecido, o selo não pegava esse defeito. O dublê recorria ao juiz da fonte e o selo terminava sem repor o arquivo chamado. **Árvore atual:** `pwd -P` confere um nome que o `mv` resolve de novo, e o `cat` reabre pelo nome o arquivo criado por `mktemp`. **Produtor real durante a reposição: nenhum nas portas examinadas.** A suite grava as provas em `T/suite-pouso.*` e encerra a rota antes de `roda` devolver o controle. O SSH dublado grava recibo e log enquanto a suite roda. A troca de `porta/bin` do próprio selo é síncrona e antecede a chamada de teste. A corrida ficou [nao verificado]. A escrita nova foi a regressão da l6e. A corrida residual segue o destino do saldo pelo critério de produtor da lei viva. `07659dc8a:bin/tests/test_suite_pista_c16.sh:57–63,375–378` (via `x_decisao_l6e.md:9`) · `bin/suite.sh:681–690,756–759,821–827` · `bin/tests/test_suite_pista_c16.sh:142,163,176–188,408–417,445–448` · `CLAUDE.md:162–167`
+
+2. **Retorno 0 sem reinstalar após a ausência — fila no escopo do C16.** **Main:** segundo o mesmo cotejo, o selo não pegava esse defeito, pois não tinha a etapa de reinstalação. **Árvore atual:** depois de cada RED, o selo só exige o sucesso de `repoe_juiz`. O próximo `rm -f` aceita a ausência, a sobrescrita recria o arquivo e o teste de link já começa com uma entrada instalada. **Produtor real durante a reposição: nenhum.** O `printf` da sobrescrita roda depois e mascara a omissão. O retorno 0 sem escrita é um contraexemplo por leitura, com execução [nao verificado]. O pedido do C16 exige que a ausência no caminho chamado reprove pelo motivo próprio. A reinstalação é uma etapa da fixture atual. `07659dc8a:bin/tests/test_suite_pista_c16.sh:375–378` (via `x_decisao_l6e.md:9`) · `bin/tests/test_suite_pista_c16.sh:420–442` · `x_laudo_l6f.md:7` · `x_decisao_l6e.md:15`
+
+**Custo e verificação.** A reposição é dispensável. Dentro do laço, um subshell por cenário pode criar uma cópia da porta, exportar `SELO_PORTA` e `SELO_JUIZ` para ela, conferir que o juiz começa regular e com os bytes da fonte, e executar as duas asserções existentes. O `EXIT` já recolhe `T`. A conta por leitura é **8 linhas acrescentadas e 32 retiradas, saldo −24**, sem contar linhas em branco. Saem as 11 linhas da função, a chamada no laço e as 20 linhas dos testes da reposição. Isso fecha o primeiro achado eliminando a operação e o segundo sem linhas dedicadas a provar reinstalação. Para esse desenho, basta refazer o pareado, com os dois REDs de ausência e o RED de sobrescrita, além da conferência do Code prevista na PARADA 3(c). `bin/tests/test_suite_pista_c16.sh:8–18,64–75,408–453` · `CLAUDE.md:212–219` · `app/docs/CORTES.md:637–638`
+
+Se a reposição ficar, o segundo achado fecha com **2 linhas no laço**, reaproveitando a checagem de arquivo regular, sem link e com os bytes da fonte. A prova precisa mostrar que retornar 0 sem instalar agora reprova. Isso, isoladamente, dispensa nova volta obrigatória. Para o primeiro achado, manter a função exige cobrir tanto a resolução do destino quanto a reabertura do temporário. O mínimo completo em linhas fica [nao verificado]. Uma correção que passe a tratar concorrência entra no rito de revisão do corte. `bin/tests/test_suite_pista_c16.sh:408–425,441–442` · `app/docs/LEIS.md:99` · `app/docs/CORTES.md:637–638`
+
+**O pareado fornecido, sozinho, não cumpre o PRONTO do aval.** Ele registra main `rc=1` no `mktemp` e candidata `rc=0`, com os dois REDs de ausência e o de sobrescrita. A ligação desse vermelho com o censo do log de base mais novo, o registro dos itens (1) e (2) junto ao aval anterior, o censo e a primeira fatia no RELATO e a conferência do `PROXIMO` vigente ficam [nao verificado]. Para usar a exceção num pouso com selo vermelho, o aval exige a mesma saída na main, log de base gravado e diff sem tocar arquivo que o selo lê ou testa. `x_provas.txt:2–22` · `x_aval_0010.txt:1` · `app/docs/PROMPTS.md:3613` · `app/docs/BACKLOG.md:1191`
 
 ## 13/12 05:31 · sessao 60db566b22a3 · O308 · construtor · origem=Code
 
@@ -853,24 +871,4 @@ Os seis casos da matriz e o caso adicional de aprovação e tranca estão em [te
 
 Na checagem isolada sem banco, os sete cenários falharam na base e passaram com a cura. Cada mutante fez falhar seu cenário correspondente, e os nove patches passaram em `git apply --check`. A suíte Django com banco, o RED de integração e a certificação por Code e opus seguem [nao verificado]. [r.md:21](/home/ronald/wt-codex-o175-045342/app/r.md:21) [nao verificado]
 
-## 13/12 04:58 · sessao 3b6e790c8798 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: corrigir a resolução de TMPDIR e preservar o caso job-vivo | onde: bin/tests/test_rc_sem_colher_trava_vencida.sh:8
-
-## BLOQUEIO
-
-1. **A recusa de `TMPDIR` pode ser contornada por um link seguido de `..`.** O `cd` lógico resolve o `..` antes de `pwd -P` mostrar o caminho físico. Em `bin/tests`, usei `TMPDIR=/proc/self/cwd/..`: `cd -P` confirmou que o destino físico era `bin/`, mas o selo passou `/proc/<pid>/tv1b-fixture.XXXXXXXX` ao `mktemp` simulado. A recusa foi pulada. Com um atalho equivalente sob um diretório gravável, o selo pode medir e sair 0 usando outro destino. Esse rc 0 completo fica [nao verificado]. `bin/tests/test_rc_sem_colher_trava_vencida.sh:8`, `bin/tests/test_rc_sem_colher_trava_vencida.sh:13`.
-2. **Um `TMPDIR` gravável com espaço muda o caso `job-vivo`.** O selo põe o caminho absoluto da fixture no `argv` do `sleep`. Na sondagem sem criar arquivos, o regex do juiz reconheceu o processo com `/tmp/selos-host/...` e perdeu o mesmo processo com `/tmp/selos host/...`. Nesse cenário, a trava vencida pode sair com rc 3 onde o controle exige 0. A base construía esse caminho sob `bin/`, sem depender de `TMPDIR`. `x_diff.txt:17`, `bin/tests/test_rc_sem_colher_trava_vencida.sh:109`, `bin/tests/test_rc_sem_colher_trava_vencida.sh:137`, `bin/rc_sem_colher.py:187`, `bin/rc_sem_colher.py:637`.
-
-## Demais verificações
-
-- **Traps.** Ambos são armados depois da atribuição bem-sucedida. `${VAR:?}` barra valor vazio ou ausente antes de chamar `rm`. As aspas preservam um argumento único. O furo mantém `--`, e a trava recebe um caminho absoluto. `bin/tests/test_furo_encadeado_ao_cartorio.sh:3`, `bin/tests/test_furo_encadeado_ao_cartorio.sh:6`, `bin/tests/test_rc_sem_colher_trava_vencida.sh:7`, `bin/tests/test_rc_sem_colher_trava_vencida.sh:18`.
-- **Instrumento e rc.** A trava continua carregando `bin/rc_sem_colher.py` e comparando rc e saída dos 24 casos com os mesmos argumentos do juiz. A opção `--sem-mutantes` sai depois dessas comparações. Para `bin/` direto e `bin/tests`, a sondagem devolveu rc 1 com os dois diagnósticos antes de alcançar `mktemp` ou Python. A recusa explícita e a falha de criação saem com rc 1. `bin/tests/test_rc_sem_colher_trava_vencida.sh:9`, `bin/tests/test_rc_sem_colher_trava_vencida.sh:20`, `bin/tests/test_rc_sem_colher_trava_vencida.sh:120`, `bin/tests/test_rc_sem_colher_trava_vencida.sh:125`, `bin/tests/test_rc_sem_colher_trava_vencida.sh:154`.
-- **Caminho antigo.** A busca na cópia achou `tv1b-fixture` só no novo `mktemp`. A limpeza usa `tmp`, o varredor percorre `*.sh`, a suíte chama `test_*.sh` e a regra de ignore é genérica para `logs/`. `bin/tests/test_rc_sem_colher_trava_vencida.sh:13`, `bin/tests/test_rc_sem_colher_trava_vencida.sh:18`, `bin/tests/test_rm_com_guarda.sh:44`, `bin/suite_impacto_host.sh:7`, `.gitignore:53`.
-- **Mutantes.** O varredor deu rc 0 nos dois selos e rc 1 na linha exata de cada guarda retirada em memória. Para a fixture devolvida a `bin/`, a entrega registra falha por localização em raiz gravável e falha de `mktemp` antes do Python em raiz só leitura. Os três mutantes internos registram os desvios esperados, e o código exige rc e saída exatos antes de imprimir `MORTO`. A aplicação dos patches de `app/mutantes_l10/` fica [nao verificado]. `bin/tests/test_rm_com_guarda.sh:55`, `x_entrega.md:28`, `x_provas.txt:42`, `bin/tests/test_rc_sem_colher_trava_vencida.sh:170`.
-
-## FILA
-
-- O varredor de `bin/` inteiro ainda dá rc 1 com 43 ocorrências na cópia. A entrega registra 45 na base. A execução integral da suíte fica [nao verificado]. `bin/tests/test_rm_com_guarda.sh:65`, `x_entrega.md:7`, `bin/suite_impacto_host.sh:13`.
-
-_2805 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2806 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
