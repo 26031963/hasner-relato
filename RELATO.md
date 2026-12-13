@@ -4138,6 +4138,12 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 08:29 DESPACHO PAR-PELO-TURNO: he_c25 (duble sem medidas_das_pontas e passo 5, caso C30) -> Codex construtor
 - 08:29 DESPACHO O308: c5 (so mostra o vinculo gravado, sobre a main) -> Codex construtor
 - 08:29 DECIDIDO (PARADA 5): SAIDA c51 e INTERVALO remontadas sobre a main ffbefbfed antes da prova, para a arvore certificada ser a que pousa; a da INTERVALO passa a ser 664fb4d54, com diff igual ao aprovado em afa0fbbf0
+- 08:39 colhido LOST-UPDATE-AUSENCIA verif_c2b/r.rc (08:30 rc=0): bloqueia 6; os seis conferidos no codigo. Cinco vao a c3 (ordem de trava, irmas num ato so, leitor da peca, reenvio concorrente, 409 do app); o arquivo orfao em rollback externo ja existe na main e vai a fila. Triagem: procedente.
+- 08:39 colhido O308 construtor_c5/r.rc (08:32 rc=0): diff conferido (11 linhas de tela, 1 chave de contexto); commit 5a3256e92, recorte_c5 no ar com verif_c5 encadeado.
+- 08:39 DESPACHO LOST-UPDATE-AUSENCIA: construtor_c3 -> Codex construtor
+- 08:39 PUXADA LOST-UPDATE-AUSENCIA -> vaga 2
+- 08:40 colhido SELOS-LENTOS medida_o7/r.rc (08:37 rc=0): os 4 selos abaixo de 300 s, em serie na jaula: vagas 227 s, B3 247 s, censo 158 s, censo parte 2 156 s; todos rc 0 (logs/SELOS-LENTOS/medida_o7/medida.tsv).
+- 08:40 DESPACHO SELOS-LENTOS: verif_o7 -> Codex verificador
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
