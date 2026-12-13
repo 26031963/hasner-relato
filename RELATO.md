@@ -4278,6 +4278,11 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 11:57 DESPACHO SELOS-LENTOS: provas_j1 (residuo, recibo extra, D1 a D5 contra cf04fba7d) -> opus | verificador -> Codex
 - 12:01 colhido LOST-UPDATE-AUSENCIA verif_c4/r.rc (12:00 rc=0): bloqueia 5 em services/ausencia.py; a c3b bloqueou 5 no mesmo arquivo, o laco dispara e a obra fica sem construtor ate a decisao
 - 12:01 DESPACHO LOST-UPDATE-AUSENCIA: laco_c4 (continuar, reduzir ou redesenhar) -> Codex leitura
+- 12:03 colhido SELOS-LENTOS provas_j1/main.rc (12:03 rc=0): sinal intermediario do opus das provas; os proximos saem com outra extensao
+- 12:05 colhido DP-LOTE-SEM-TRAVA construtor_c5/r.rc (12:04 rc=0): commit 57fbd852b, dois arquivos; recorte_c5 no ar (volta, candidata, sinal da c4, main e 23+3 mutantes) com verif_c5 encadeado
+- 12:05 colhido PAR-PELO-TURNO recorte_he_c27/r.rc (12:04 rc=1): vermelho esperado, a he_c27 esta superada pela he_c28; nenhum mutante sem morte
+- 12:08 colhido LOST-UPDATE-AUSENCIA laco_c4/r.rc (12:07 rc=0): DECIDIDO PELA LEI L-001, L-004, L-007 e L-123: redesenhar, de volta ao pedido literal (tres escritores), com a trava dos donos na origem do nascimento | contestavel; citacoes conferidas em ausencia.py:75, 608, 768, 1307 e no diff do abandono. Saem da obra a peca na raiz no cron e o commit por colaborador no abandono, cada um com linha na fila
+- 12:08 DESPACHO LOST-UPDATE-AUSENCIA: c5 (brief D1 a D10) -> Codex construtor | conferencia e commit -> sessao
 - 11:49 colhido PAR-PELO-TURNO laco_c27/r.rc (11:46 rc=0): DECIDIDO PELA LEI CLAUDE.md 7b PARADA 3 (LACO) e L-095: REDUZIR a lista fechada de 10 curas; regua de pausa, realizado da grade e paridade da sombra seguem com os donos | contestavel. Citacoes conferidas em motor_calculo_v2.py:603, adaptador_motor.py:60-135, porta_export.py:412-418 e fechamento.py:981-990. Escolha tecnica dentro dela: faltando veredito em dia de competencia aberta, a lavra inteira do colaborador espera, com o motivo
 - 11:49 DESPACHO PAR-PELO-TURNO: he_c28 -> Codex construtor (brief com 10 curas, 105 vermelhos da volta e 24 da juncao; ruff e mypy localizados em motor_calculo_v2.py:21, :2084 e :2087)
 - 11:49 PUXADA PAR-PELO-TURNO -> vaga 1
