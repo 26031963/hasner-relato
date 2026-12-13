@@ -4244,6 +4244,8 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 00:43 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1/r.rc (00:34 rc=0): achado procedente (o wrapper escrevia fora da pasta do teste; ajudante ausente passava verde); curado em 64afc6e8e, 8 mutantes vermelhos na jaula, verif_l1b no ar
 - 00:43 colhido LIMPEZA-1-1212-0850 lei_bateria/r.rc (00:38 rc=0): bloqueia 3. Todo pouso deve a bateria de host inteira, inclusive a EMENDA. Decisao do Code (PARADA 5): a LIMPEZA-1 perde os 4 arquivos de app/, l1 e l2 pousam antes, e uma bateria so na arvore do comboio. ATOMICIDADE-PORTA-NO-MAIN c2 18320057c sobre a main: selo de 19 violacoes para 0; volta_c2 no ar
 - 00:36 colhido RAIOX-DIAS-DERIVA construtor_c5/r.rc (00:32 rc=0): cinco testes vermelhos na base e verdes com a cura (em memoria); diff lido; commit 2ccf2ebda na copia. No ar recorte_c5 (volta, candidata, RED na base, 5 mutantes) e depois verif_c5.
+- 10:12 colhido PAR-PELO-TURNO verif_he_c26b/r.rc (10:11 rc=0): bloqueia 7 em porta_export.py:328; a volta c19b bloqueava 6 no mesmo arquivo, entao dispara o LACO quando as partes a e c chegarem
+- 10:12 DECISAO TECNICA O308: B3 nao segura (mao dupla, mao_unica.py falso); inteira_c6 no ar sobre 536965fbe e pouso encadeado em pouso_c6
 DESPACHO RAIOX-DIAS-DERIVA: verif_c5 -> Codex verificador
 - 00:36 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN leitura_baixa/r.rc (00:32 rc=0): o selo test_baixa_diferida_host guarda contrato vivo (integrador, registro da baixa, entrega): cura, nao apaga. Construtor l2 no ar.
 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: construtor_l2 -> Codex construtor
