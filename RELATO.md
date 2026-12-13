@@ -1,6 +1,7 @@
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:25 (rotulo DECISOES corrigido)
 
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:23 (formato do censo corrigido)
+AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 74% antes, 74% depois; detalhe na secao Disco do ESTADO
 
 PAREI: ! INTERVALO-ABAIXO-DO-MINIMO-1112-0912 | espera Ronald: libera B3 so para a arvore 66459a9068efaf13b60d339887da3a888ee72541 (c41n, commit 6f31b2766). O desenho ja foi respondido (DESENHO-INTERVALO-1212-1225), o opus final novo aprovou com 0 bloqueios e a inteira deu 20045 verdes; o B3 recusou o merge 2 vezes (03:07 e 03:13) porque a reprovacao de 11/12 esta nos transcripts da sessao 5cf47e5b e ele so le os da sessao atual (bin/disjuntor.py:1346). Main intacta em 07659dc8a. So a obra para; a fila segue.
 
@@ -3879,6 +3880,22 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 03:58 colhido ATOMICIDADE-PORTA-NO-MAIN inteira_comboio2/r.rc (03:57 rc=0): copia unica sem a INTERVALO verde, 19991 testes, certifica_rc=0 (RAIOX, AUSENCIA e ATOMICIDADE). O vermelho do calendario (94 consultas, teto 55) so existe com a INTERVALO junto: se resolve antes do pouso dela.
 - 03:58 DESPACHO ATOMICIDADE-PORTA-NO-MAIN: leitura final da 800e4d5fc -> opus verificador; pouso em sequencia preparado (pouso_comboio2).
 - 03:58 DESPACHO INTERVALO-ABAIXO-DO-MINIMO-1112-0912: causa das 94 consultas no calendario com as tres obras juntas -> Codex leitura.
+- 04:02 colhido CARD-SEM-DIA-OFERECE-FORMULARIO construtor_c1/r.rc (03:59 rc=0): c1 c30bc2711 commitada; volta, recorte, mutantes e verificador encadeados em recorte_c1.
+- 04:02 colhido PAR-PELO-TURNO construtor_he_c20/r.rc (04:00 rc=0): passo 1 de 6 entregue, a7ee8893c; C04 da 240 em D e 240 em D+1; recorte com 9 mutantes no ar em recorte_he_c20. Verificador da obra inteira so depois dos passos, porque antes do 6 o contrato esta incompleto por construcao.
+- 04:02 ATOMICIDADE-PORTA-NO-MAIN: opus final APROVADO, bloqueia 0 (final/laudo_c5.md), fila de 5 itens; selo de host test_atomicidade_da_porta.sh rc=0 na arvore que pousa. Pouso em sequencia de RAIOX, AUSENCIA e ATOMICIDADE disparado.
+- 04:02 DESPACHO PAR-PELO-TURNO: passo 2 (identidade e credito unico) -> Codex construtor he_c21 sobre a a7ee8893c.
+- 04:02 PUXADA PAR-PELO-TURNO -> vaga 2
+- 04:07 colhido ATOMICIDADE-PORTA-NO-MAIN pouso_comboio2/r.rc (04:02 rc=0): NO AR os tres, RAIOX 00d5b2e31, AUSENCIA 3b2bd1eea e ATOMICIDADE c3f1a165d, cada um com deploy rc=0; arvore da main ab347cc6c igual a certificada (Ran 19991 OK). Smoke: tres rotas provadas por deploy e zero erro em saas_core e saas_ui nos cinco minutos seguintes. B3 livre nas tres.
+- 04:07 medida RAIOX, AUSENCIA e ATOMICIDADE: opus final 1 por obra de mao unica (RAIOX e ATOMICIDADE) e nenhum reprovou depois do Codex aprovar; AUSENCIA foi mao dupla.
+- 04:07 colhido CARD-SEM-DIA-OFERECE-FORMULARIO sonda/r.rc (04:00 rc=0): em 3550 chamados na tela e no app, zero sem dia oferece hora ou escape; zero colaborador atingido. DECIDIDO PELA LEI ENTRADA-DE-OBRA item 2: nao e obra, fecha sem pouso; a cura pronta fica em refs/rescaldo/card-sem-dia-c1 (c30bc2711) e o recorte foi cancelado. contestavel
+- 04:07 colhido PUSH-DISPUTA-SEM-PERGUNTA sonda/r.rc (04:00 rc=0): 3 aberturas com trilha na janela e nenhuma sem pergunta; 104 disputas sem pendente propria, nenhuma com canal de aviso. DECIDIDO PELA LEI ENTRADA-DE-OBRA item 2: nao e obra, fecha; o defeito de codigo fica descrito no dossie. contestavel
+- 04:07 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l5c/r.rc (04:00 rc=0): bloqueia 2, um e a prova do placar que ainda roda em provas_l5c_l8b, outro e a redirecao numerica com barra; triagem quando a prova chegar.
+- 04:07 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l7e/r.rc (04:01 rc=0): 60 casos em Git real e 3600 simulados, sete mutantes mortos, 22.9 s; commit 30d56a2da; prova pareada e verificador no ar em verif_l7e.
+- 04:07 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l8b/r.rc (04:03 rc=0): bloqueia 8 contra 4 da volta anterior, mesmo arquivo no resumo. LACO (PARADA 3 (c)): Codex leitura laco_l8b decide continuar, reduzir ou redesenhar; fatia l8 sem construtor novo ate la.
+- 04:09 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 calendario_94/r.rc (04:07 rc=0): a leitura nao achou consulta nova da INTERVALO no GET do calendario; suspeito principal e o instante das respostas da fixture contra o relogio do GET [nao verificado]. Medida no ar em calendario_medida: mesmo teste isolado e em classe, na arvore com e na sem a INTERVALO. Teto 55 intocado.
+- 04:09 DESPACHO FILA-LIVRE: entrada das 13 obras livres -> Codex leitura (entrada_1312_p1); construtor so depois da sonda de cada uma.
+- 04:10 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN provas_l5c_l8b/r.rc (04:09 rc=0): o selo do disjuntor inteiro da l8b sai verde na jaula em 683 s; handoff, suite uma vez e hook com par base e candidata gravado. Falta o par do placar da l5c, no ar em provas_l5c_placar.
+- 04:10 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN provas_l5c_placar/r.rc (04:10 rc=0): par do placar gravado na mesma jaula. Triagem do verif_l5c: a redirecao numerica ja escapava na main (test_placar_conta_o_retido_do_lastro.sh:405, linha que o diff nao toca) e vai a fila; a prova que faltava agora existe. Conferencia de fecho no ar em verif_l5c_fecho.
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
