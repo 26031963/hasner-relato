@@ -5099,6 +5099,36 @@ DESPACHO LIMPEZA-1-1212-0850: lei_bateria -> Codex leitura
 - 16:27 LACO (PARADA 3 (c)) LIMPEZA-3-DISCO-1212-1318: 1, 1 e 1 no mesmo arquivo. DESPACHO LIMPEZA-3-DISCO-1212-1318: laco_7 com a medida nova -> Codex leitura. Construtor fechado, nada apagado
 - 16:30 colhido LIMPEZA-3-DISCO-1212-1318 laco_7/r.rc (16:28 rc=0): REDUZIR. DECIDIDO PELA LEI L-004 e PARADA 3 (c): so conta no grupo quem tem o papel provado pelo proprio processo e pelo dono do servico; duvida veta a passada | contestavel. Ensaio novo: programa trocado volta a ser legivel e perde o nome antigo, entao a prova existe. Texto do laco aplicado; 4a conferencia -> Codex verificador. Nada apagado
 - 16:33 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_m3/r.rc (16:30 rc=0): tres selos verdes na copia, sete nascentes trocadas, filtro de markdown fora, 3 mutantes caem; commit bb10ef43d, merge montado sobre bb45bd176, mapa regenerado sem mudanca. DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_m3 -> Codex verificador | host_m3 e inteira_m3 -> shell
+- 16:33 colhido CODEX-WS-ILEGIVEIS-1312-1610 r.rc (16:30 rc=0): 4a conferencia bloqueia 1 no mesmo (g) (prova do papel atual depois de troca de executavel); LACO da PARADA 3 (c): laco_8 no Codex com o ensaio de tres casos; nenhum construtor ate a decisao
+- 16:33 colhido PAR-PELO-TURNO triagem_he_c32/r.rc (16:31 rc=0): he_c32 medida, 161 vermelhos em 75 grupos, causa por causa; com o contrato v5.2 gravado as 16:11, as tres condicoes do item (1) do aval PAR-MEDE-ANTES-1312-1555 estao em logs/PAR-PELO-TURNO; 49 da sombra por chamada antiga, 37 por leitor que deixou de transportar a HE do par
+- 16:34 DESPACHO PAR-PELO-TURNO: regressoes de producao da triagem (HE por par nos leitores, selecao por identidade, dia sem resposta, testemunha do TXT, celula sem marcos, identidade na ata) -> Codex construtor he_c34 | sombra registrada sem desfazer a gravacao e testes com chamada antiga -> Codex construtor he_c35; arquivos sem cruzamento, base 3e7a96c31, so dentro do v5.2
+- 16:34 PUXADA PAR-PELO-TURNO -> vaga 1 (he_c34) e vaga 2 (he_c35)
+- 16:35 colhido SAIDA-NOTURNA-NO-DIA-CERTO verif_c58/r.rc (16:33 rc=0): bloqueia 0, 2 de fila: rotulo "estoque antigo" da medida do Vigia sem corte de idade (vigiar_fio_morto.py:237) e selo de leitores que nao ve `if not p.materializada_em` (test_contract_leitores_vitalidade.py:350); recorte_c58 945 verdes e 3 mutantes caem; inteira pre-opus no ar sobre a juncao com a main, depois opus final e B3
+- 16:36 colhido LIMPEZA-3-DISCO-1212-1318 laco_8/r.rc (16:34 rc=0): LACO manda redesenhar so a prova de LOGIN pelo executavel do proprio PID; medido: essa leitura e negada nas conexoes SSH e no ajudante (logs/avais/CODEX-WS-ILEGIVEIS-1312-1610/x_medida_exe.txt); aplicado o resto do texto com a prova que da para ler e o limite escrito; 5a conferencia no Codex; se bloquear, vira `lei:` no topo com numeros
+- 16:36 superado CODEX-WS-ILEGIVEIS-1312-1610 v4/r.rc (16:35 rc=0): guarda da 4a conferencia, ja colhida
+- 16:37 colhido ESPURIA-TELA-RETRATADA-UM-JEITO recorte_c1/r.rc (16:35 rc=10): volta vermelha: grade do resolver entrega lista onde a c1 pede consulta, PDF da rescisao sem saldo_banco no teste, marca viva das 08:00 ausente num caso; construtor_c2 no Codex; verif_c1/r.rc (16:35 rc=9) nao rodou porque o recorte nao fechou
+- 16:37 colhido ESPURIA-TELA-RETRATADA-UM-JEITO verif_c1/r.rc (16:35 rc=9): nao rodou, recorte vermelho
+- 16:37 PUXADA ESPURIA-TELA-RETRATADA-UM-JEITO -> vaga 3 (c2)
+- 16:37 PUXADA ESPURIA-TELA-RETRATADA-UM-JEITO -> vaga 4 (c2b): a cura tirou uma derivacao de dia do calendario (55 -> 54) e o registro da catraca faltou no commit; arquivo unico app/core/tests/test_medida_turno_do_par.py, sem cruzar com a c2
+- 16:44 recebido o aval LIMPEZA-3-SO-O-HASH-1312-1638 (PROMPTS; reenviado 16:44, nada refeito). DESPACHO LIMPEZA-3-SO-O-HASH-1312-1638: diff de bin/retencao_disco.py e do selo bin/tests/test_disco_estado.sh -> sessao | conferencia em uma passada -> Codex verificador | APROVA-DIFF -> opus final
+- 16:44 DECISAO TECNICA LIMPEZA-3-DISCO-1212-1318: o selo nomeia arquivo da lista fechada e o wrapper ainda o recusa ao Codex; a linha que sai e o mutante dela sao um diff so, por isso a sessao constroi e o Codex confere | contestavel
+- 16:44 superado CODEX-WS-ILEGIVEIS-1312-1610 r.rc (16:36 rc=0): a conferencia apontou 1 bloqueio no (g), que caiu com o aval novo
+- 16:44 colhido LIMPEZA-3-DISCO-1212-1318 selo_h1/r.rc (16:42 rc=1): so a contagem de saidas do selo (2 -> 3, a copia de obra viva agora sai); ajustada, selo de novo no ar
+- 16:44 colhido LIMPEZA-3-DISCO-1212-1318 red_h1/r.rc (16:42 rc=1): RED certo, 2 falhas na main, as duas na copia de obra viva que ficava presa
+- 16:44 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_m3/r.rc (16:37 rc=0): bloqueia 3 (m2 = 6, outro arquivo, sem LACO) -- duas nascentes e uma linha do indice vao a volta m4; os tres patches de mutante ficam como prova em logs, fora do commit
+- 16:44 PUXADA SELOS-DE-HOST-VERMELHOS-NO-MAIN -> vaga 3 (construtor_m4, so as tres referencias)
+- 16:44 colhido ESPURIA-TELA-RETRATADA-UM-JEITO construtor_c2/r.rc (16:42 rc=0): tres causas curadas; o bloqueio que ele aponta e a catraca, feita pela c2b
+- 16:44 colhido ESPURIA-TELA-RETRATADA-UM-JEITO construtor_c2b/r.rc (16:42 rc=0): catraca 55 -> 54 registrada. c2 = ab81e4101 na raia; recorte_c2 no ar e verif_c2 encadeado
+- 16:45 vaga 4 livre sem obra elegivel: da raia PRODUTO, INTERVALO, FOLHA-ONLINE, MOTOR-LE-O-TURNO, COMPETENCIA-PAGA, VAO e EC141 esperam o pouso da PAR; NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA e [nome] estao fechadas; as ferramentas esperam PUBLICADOR e ACORDA j2
+- 16:48 vaga 4, resto da ordem conferido: ORACULO e ATELA encerradas; DIA sem fatia que abra; BECO-FATIA-3-EXPORT-FORA tem dossie, mas PAR-PELO-TURNO e FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO mudam app/folha/export.py (RAIAS 1) e ela espera as duas pousarem
+- 16:49 colhido LIMPEZA-3-DISCO-1212-1318 selo_h1/r.rc (16:48 rc=0): verde, 62 mutantes mordem, entre eles o que reintroduz a guarda por obra. Commit na copia; conferencia unica do Codex no ar
+- 16:49 colhido PUBLICADOR-NUMA-PASSADA inteira_pouso/r.rc (16:48 rc=0): verde no 932dcd792; o pouso_p1 segue sozinho
+- 16:50 colhido PUBLICADOR-NUMA-PASSADA pouso_p1/r.rc (16:49 rc=0): NO AR 24802d48a, deploy OK, 3 cascas e 3 rotas, importerror_500=0. INCOMPLETO: 1o efeito real (tempo da raspagem na publicacao) e os 4 itens de fila da p2
+- 16:50 ORIGEM-DISPUTA-S84-RETRO: juncao refeita sobre a main nova, 27c0731d1, arvore 5fbb12224; digest c488f787 igual ao do opus final. inteira_pouso no ar e pouso_k1 encadeado, com migrate. O commit de docs da main espera esse pouso (ele exige a main em 24802d48a)
+- 16:50 CLEAR: marco fechado, mas o agente da ACORDA j2 esta vivo e a guarda do hook recusa o CLEAR com agente sem entrega; a fila segue
+- 16:50 colhido PAR-PELO-TURNO construtor_he_c34/r.rc (16:49 rc=0): D1 a D7 curadas; bloqueia 4, um deles app/relatorios/pdf_espelho.py:300 fora da lista do pedido
+- 16:50 colhido PAR-PELO-TURNO construtor_he_c35/r.rc (16:50 rc=0)
+- 16:50 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_m4/r.rc (16:49 rc=0)
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
 |---|---|---|
@@ -9749,6 +9779,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 16:49:27 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c2c3087701 (2875 car., na trilha privada)
+
+**13/12 16:46:28 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d75a0bb596 (2288 car., na trilha privada)
 
 **13/12 16:01:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:81a5d80458 (648 car., na trilha privada)
 
