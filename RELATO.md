@@ -4123,6 +4123,15 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 08:09 colhido SELOS-LENTOS medida_o6/r.rc (08:03 rc=1): vagas 230 s e B3 242 s dentro do teto; censo 301 s rc=124 fora
 - 08:09 decisao tecnica SELOS-LENTOS (PARADA 5): o selo do censo se divide em dois arquivos com os 168 mutantes e todos os casos preservados; teto de 300 s intocado; construtor opus o7 (petrea)
 - 08:09 DESPACHO SELOS-LENTOS: o7 -> opus
+- 08:14 colhido O175 inteira_comboio6/r.rc (08:09 rc=0): inteira de pouso do comboio O175 + HOLERITE verde na pista3, Ran 20005 OK, certifica rc=0, arvore 2848263d6; dois opus finais no ar, um por obra
+- 08:14 colhido DP-LOTE-SEM-TRAVA construtor_c3c/r.rc (08:09 rc=0): a saida informada na triagem toma a trava comum; commit 06dfe5baa; PUXADA DP-LOTE-SEM-TRAVA c3d -> Codex construtor, so o duble do C10
+- 08:14 colhido O308 verif_c4/r.rc (08:04 rc=0): bloqueia 6, triagem procedente; mesmo par de arquivos e contagem 5, 5 e 6 -> LACO, laco_c4 no Codex leitura; sem construtor ate a decisao
+- 08:18 colhido FILA-LIVRE sonda_d_script/r.rc (08:11 rc=0): script de medida das 11 obras conferido (transacao READ ONLY, rollback, so contagens); rodando na sombra em logs/FILA-LIVRE/sondas_1312d
+- 08:19 colhido DP-LOTE-SEM-TRAVA construtor_c3d/r.rc (08:16 rc=0): duble do C10 exige trava antes da gravacao; commitada; recorte com 16 mutantes e verificador encadeado no ar
+- 08:19 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c51/r.rc (08:18 rc=0): diff conferido, a recusa de data voltou a ter um escritor so e veredito_celula.py ficou igual ao da main; commitada; segue recorte
+- 08:19 colhido O308 laco_c4/r.rc (08:18 rc=0): reduzir; a c4 nao pousa com lista
+- 08:19 DECIDIDO PELA LEI L-002 e LEI-AKITA 9: O308 c5 nasce sobre a main e so mostra o vinculo gravado no assistente, com a edicao rotulada como proposta; sai todo o estado novo do botao e do GET | contestavel
+- 08:19 opus final APROVADO, 0 bloqueio, para O175 (6 filas) e HOLERITE-SHARE-WEBVIEW (5 filas), arvore 2848263d6; pouso em sequencia lancado em logs/O175/pouso_comboio6; a arvore afa0fbbf0 da INTERVALO sera remontada sobre a main nova
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
