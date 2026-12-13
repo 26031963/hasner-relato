@@ -3688,6 +3688,13 @@ DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script
 - 20:27 colhido CADEIA-DO-CONTRATO-20 mede_c7/r.rc (20:25 rc=0): medida completa em prod, so leitura. A (ata de sobras): 09 e 10 diferem so no diagnostico (154 e 138 colabs na empresa 2), 11 = 0, 12 = 2 dias de 1 colab. B (tipo fora do mapa): 305 colabs dependem do codigo, o que nao prova resposta errada; Codex responde a ENTRADA-DE-OBRA em entrada_c7.
 - 20:47 colhido DIA-DA-BATIDA-JUIZ-UNICO inteira_a32/r.rc (20:44 rc=0): verde sobre a arvore da PAR; remonta sobre a main.
 - 21:00 colhido EV-NA-BRECHA-1611 entrada_c1/r.rc (20:59 rc=0): ENTRADA-DE-OBRA nao abre obra autonoma. Destinos: soma x desenho -> MOTOR-LE-O-TURNO; placar R1, R32 e R63-64 -> APOSENTA-ORACULO-1112-1645; R51 e R74 -> O73; pilula E4 fechada na O74, sobra aviso no wizard. Alcance na frota ainda nao medido.
+- 22:10 colhido SELOS-LENTOS confere_2205c/r.rc (22:09 rc=0): a minha correcao dizia "selo intocado" onde o aval diz "nao afrouxar"; corrigido. Script da medida por selo escrito (logs/SELOS-LENTOS/medida/lanca.sh). Quarta conferencia no ar (confere_2205d).
+- 22:07 colhido SELOS-LENTOS confere_2205b/r.rc (22:07 rc=0): merito intacto; faltavam provas e duas ressalvas no texto e no brief. Corrigido; terceira conferencia no ar (confere_2205c).
+- 22:07 LIMPEZA-1-1212-0850: na bateria de host, test_atomicidade_da_porta e test_baixa_diferida_host saem vermelhos com a mesma saida na base b6f833100 (logs/LIMPEZA-1-1212-0850/host_p1_base); nao sao da obra.
+- 22:06 colhido LIMPEZA-1-1212-0850 inteira_p1/r.rc (22:06 rc=0): inteira de pouso verde na arvore 260ab25df. Falta a bateria de host (host_p1), o opus final e o pouso da EMENDA antes.
+- 22:05 colhido SELOS-LENTOS confere_2205/r.rc (22:03 rc=0): zero divergencia de merito; redacao corrigida (a HOOK ja esta no ar, a medida da base ja existe, base do construtor = main 07659dc8a, inventario do n_vagas 57 casos e 88 mutantes). Brief novo e reconferencia no ar (confere_2205b); verde abre o construtor opus.
+- 22:04 PRE-APROVADO volta superada: PAR-PELO-TURNO, job 1212215407_4df3df82 (he_c11) cancelado na pista; a he_c12 contem a he_c11 e refaz a mesma volta inteira. Log logs/PAR-PELO-TURNO/recorte_he_c11/volta.log.
+- 22:04 colhido PAR-PELO-TURNO construtor_he_c12/r.rc (22:02 rc=0): he_c12 5d599866a. O par comum de 12x36 sem cauda volta a descontar a pausa marcada na releitura da v3 (270 min, antes 330). O gabarito de test_ramo2b_c2t_escopo.py volta aos bytes da main. Volta inteira, RED, 11 mutantes e verificador no ar.
 - 22:01 colhido AUSENCIA-EFEITO-POS-SALVAR-FILA construtor_c2/r.rc (21:59 rc=0): a recusa agora e medida depois das tarefas ja enfileiradas e de um quadro. Recorte com 4 mutantes no ar; o verificador sai se der verde.
 - 22:01 colhido DIA-DA-BATIDA-JUIZ-UNICO pouso_a32/r.rc (22:00 rc=0): no ar, commit 07659dc8a, deploy ok. Na fila da obra: medir em prod se o par depois da meia-noite traz a saida do plantao anterior sem a entrada.
 - 22:01 DESPACHO SELOS-LENTOS-RETOMA-1212-2205: conferencia do aval -> Codex verificador (logs/SELOS-LENTOS/confere_2205) | 3 selos da lista fechada -> opus construtor, depois da conferencia | verificacao -> Codex.
@@ -8768,6 +8775,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 22:05:05 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:40dc83f92a (38 car., na trilha privada)
 
 **12/12 22:03:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4e4e9f7969 (720 car., na trilha privada)
 
