@@ -241,7 +241,7 @@ lista — ela e o que esta EM PE._
 | **O232** | L-115 POUSO 2 -- A BORDA QUE NASCE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O233** | CONTADOR DE RAIA SEM COMMIT | ABERTO -- para o proximo pouso de INSTRU |
 | **O234** | O SELO DE PUBLICACAO NAO VE CONTAGEM VENCIDA | livre -- toca so `bin/tests/`, nao toca  |
-| **O235** | BO-WIZARD-DIZ-O-QUE-GRAVA | ABERTO -- **medido antes de uma linha de |
+| **O235** | BO-WIZARD-DIZ-O-QUE-GRAVA | **FEITA 13/12 15:39, no ar em 59562219b* |
 | **O236** | A RETENCAO MOVE A POPULACAO DO TXT, E ERA ELA O MEU "O GRAVADO MUDOU" | espera `!` |
 | **O237** | TRES FORQUILHAS DE SOMBRA E O SELO DE PORTA QUE FALTA | livre -- toca so `bin/`. Fila de INSTRUM |
 | **O238** | O CARIMBO `atualizado_em` NAO TESTEMUNHA NUMERO, E A TRILHA DA PORTA NOMEIA O MODELO ERRAD | livre -- (2) e trilha, nao numero. (1) n |

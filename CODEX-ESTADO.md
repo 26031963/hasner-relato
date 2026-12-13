@@ -1,7 +1,133 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 15:37** · publicado em **13/12/2026 15:36** (UTC-3)
+> Ultima resposta processada: **13/12/2026 15:41** · publicado em **13/12/2026 15:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 15:41 · sessao f51d64042b25 · TELA-DIZ-TIPO-DO-TOQUE · construtor · origem=Code
+
+RESUMO: achado | proximo: rodar o RED e os quatro mutantes no Chromium nas duas cascas | onde: app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:164
+
+- **D1.** `ignorada_intervalo` mostra “Este toque não foi registrado. ” seguido de `d.mensagem` intacta. O `status` seleciona o ramo e `textContent` renderiza o rótulo. O teste usa a mesma mensagem nos dois avisos e verifica que a tag `<em>` permanece literal. [Ramo do conflito](/home/ronald/wt-codex-tela-diz-tipo-do-toque-140900/app/templates/ponto/bater_ponto_v2.html:175) · [Renderização](/home/ronald/wt-codex-tela-diz-tipo-do-toque-140900/app/templates/ponto/bater_ponto_v2.html:157) · [Asserções](/home/ronald/wt-codex-tela-diz-tipo-do-toque-140900/app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:153) [nao verificado]
+- **D2.** `ja_registrada` exibe somente `d.mensagem`. O diff se limita ao ramo dos avisos e à cobertura de teste. `ok`, confirmação indeterminada, erro HTTP, offline e os dois escritores da API permanecem como na base. [Tratamento 2xx](/home/ronald/wt-codex-tela-diz-tipo-do-toque-140900/app/templates/ponto/bater_ponto_v2.html:169) · [HTTP e offline](/home/ronald/wt-codex-tela-diz-tipo-do-toque-140900/app/templates/ponto/bater_ponto_v2.html:371) · [API core](/home/ronald/wt-codex-tela-diz-tipo-do-toque-140900/app/api/views_core.py:669) · [API](/home/ronald/wt-codex-tela-diz-tipo-do-toque-140900/app/api/views.py:680) [nao verificado]
+- **D3.** A cobertura nas duas cascas volta a exigir verde `#16a34a` para `ok` com tipo `E` e confirmação indeterminada para `ok`, `ja_registrada` e `ignorada_intervalo` sem mensagem. [Cor](/home/ronald/wt-codex-tela-diz-tipo-do-toque-140900/app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:141) · [Ausência de mensagem](/home/ronald/wt-codex-tela-diz-tipo-do-toque-140900/app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:157) [nao verificado]
+- **D4.** Executei o JavaScript da batida com DOM e POST simulados, reaproveitando as asserções do teste. Na base, só `ignorada_intervalo` falhou, pela ausência da frase de recusa. Na entrega, as três funções de teste passaram na sondagem isolada. [RED](/home/ronald/wt-codex-tela-diz-tipo-do-toque-140900/app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:170) [nao verificado]
+
+### Mutantes
+
+Cada patch passou em `git apply --check` sobre a entrega. As falhas abaixo foram observadas na sondagem isolada. [Asserções de cor](/home/ronald/wt-codex-tela-diz-tipo-do-toque-140900/app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:146) · [Asserções de aviso e texto](/home/ronald/wt-codex-tela-diz-tipo-do-toque-140900/app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:168) [nao verificado]
+
+**M1.** Retira a frase de recusa. Falha em `ignorada_intervalo` pelo texto incompleto. [Teste](/home/ronald/wt-codex-tela-diz-tipo-do-toque-140900/app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:170) [nao verificado]
+
+```diff
+diff --git a/templates/ponto/bater_ponto_v2.html b/templates/ponto/bater_ponto_v2.html
+--- a/templates/ponto/bater_ponto_v2.html
++++ b/templates/ponto/bater_ponto_v2.html
+@@ -174,5 +174,5 @@
+       if(d.status==='ja_registrada'){ v2Aviso(d.mensagem); return; }
+       if(d.status==='ignorada_intervalo'){
+-        v2Aviso('Este toque não foi registrado. ' + d.mensagem);
++        v2Aviso(d.mensagem);
+         return;
+       }
+```
+
+**M2.** Acrescenta a recusa a `ja_registrada`. Falha pelo texto excedente. [Teste](/home/ronald/wt-codex-tela-diz-tipo-do-toque-140900/app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:170) [nao verificado]
+
+```diff
+diff --git a/templates/ponto/bater_ponto_v2.html b/templates/ponto/bater_ponto_v2.html
+--- a/templates/ponto/bater_ponto_v2.html
++++ b/templates/ponto/bater_ponto_v2.html
+@@ -172,5 +172,5 @@
+     if(d && typeof d.mensagem==='string'){
+       if(d.status==='ok'){ v2Sucesso(d.tipo, d.mensagem); return; }
+-      if(d.status==='ja_registrada'){ v2Aviso(d.mensagem); return; }
++      if(d.status==='ja_registrada'){ v2Aviso('Este toque não foi registrado. ' + d.mensagem); return; }
+       if(d.status==='ignorada_intervalo'){
+         v2Aviso('Este toque não foi registrado. ' + d.mensagem);
+```
+
+**M3.** Força laranja para `E`. Falha com `#FF6B00` onde o teste espera `#16a34a`. [Teste](/home/ronald/wt-codex-tela-diz-tipo-do-toque-140900/app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:146) [nao verificado]
+
+```diff
+diff --git a/templates/ponto/bater_ponto_v2.html b/templates/ponto/bater_ponto_v2.html
+--- a/templates/ponto/bater_ponto_v2.html
++++ b/templates/ponto/bater_ponto_v2.html
+@@ -161,5 +161,5 @@
+   }
+   function v2Sucesso(tipo, texto){
+-    var verde=(tipo==='E'); [nao verificado]
++    var verde=false; [nao verificado]
+     v2TelaCheia('<div style="width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:16px;background:'+(verde?'#dcfce7':'#fff3e0')+';"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="'+(verde?'#16a34a':'#FF6B00')+'" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></div>', texto); [nao verificado]
+   }
+```
+
+**M4.** Mostra sucesso nos três status conhecidos quando falta `mensagem`. Os três casos falham na asserção do ícone de aviso. [Teste](/home/ronald/wt-codex-tela-diz-tipo-do-toque-140900/app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:168) [nao verificado]
+
+```diff
+diff --git a/templates/ponto/bater_ponto_v2.html b/templates/ponto/bater_ponto_v2.html
+--- a/templates/ponto/bater_ponto_v2.html
++++ b/templates/ponto/bater_ponto_v2.html
+@@ -170,4 +170,8 @@
+     var d;
+     try{ d=await r.json(); }catch(_){}
++    if(d && d.mensagem===undefined && (d.status==='ok' || d.status==='ja_registrada' || d.status==='ignorada_intervalo')){
++      v2Sucesso(d.tipo, '');
++      return;
++    }
+     if(d && typeof d.mensagem==='string'){
+       if(d.status==='ok'){ v2Sucesso(d.tipo, d.mensagem); return; }
+```
+
+### Dúvidas
+
+O smoke parou na importação de `django.test`. O RED em `base.html` e `base_app.html`, os quatro mutantes nessas cascas, a suíte completa e a leitura do novo aviso em produção seguem **[nao verificado]**. [Importação](/home/ronald/wt-codex-tela-diz-tipo-do-toque-140900/app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:12) · [Cascas](/home/ronald/wt-codex-tela-diz-tipo-do-toque-140900/app/ponto/tests/test_camera_alternativa_previa.py:38) [nao verificado]
+
+## 13/12 15:40 · sessao c801405e5855 · LIMPEZA-3-DISCO-1212-1318 · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: redesenhar a baixa em codex_ws e pedir corte se for para aceitar PIDs opacos | onde: x_texto_corrigido.txt:8
+
+1. **Redesenhar a baixa.** A PARADA 3(c) dispara pelo mesmo `onde` e pelo placar 1 → 1. O recorte para cópias íntegras e listadas já foi feito. A sonda achou 107 candidatas pelos sinais legíveis e 89 PIDs opacos. `remove > 0` com a guarda completa segue [nao verificado]. `CLAUDE.md:212–226`, `app/docs/CORTES.md:636`, `x_conferencia_5.md:1`, `x_conferencia_6.md:1`, `x_texto_corrigido.txt:6`, `x_medida_guardas.txt:12–16`
+
+2. **nao existe** na cópia e no dado fornecido. A unidade roda como usuário, o `pwdx` já usado omite PIDs ilegíveis e `docker top` cobre PIDs de contêiner. O `cwd` do `bash` e do `login` de root do host ficou ilegível. `bin/hasner-relato.service:7–15`, `bin/relato.sh:48`, `bin/rc_sem_colher.py:478–484`, `bin/deploy.sh:334`, `x_medida_guardas.txt:12–16`
+
+3. **A lacuna é herdada.** O produtor já ignora leituras inconclusivas. Pela leitura permissiva de “as demais guardas ficam”, a fatia pode manter essa conduta e contar os opacos. Pela leitura literal da proibição de tocar cópia em uso, a contagem só registra a dúvida. Recriar a cópia pelo Git atende uma chamada futura e deixa o `cwd` antigo no inode anterior. A L-004 manda aplicar a condição literal, e o BACKLOG registra uma cópia preservada por processo ilegível. Baixar sob essa dúvida exige corte explícito do Ronald. `bin/retencao_disco.py:103–131`, `bin/retencao_disco.py:293–325`, `x_aval_literal.txt:1`, `x_conferencia_6.md:3`, `bin/codex_pergunta.sh:860–870`, `app/docs/LEIS.md:62`, `app/docs/BACKLOG.md:3338`
+
+4. **(g)** Preservar as guardas. No seco e antes de apagar, inclusive sob o nome temporário, vetar a cópia se `argv`, `cwd`, `fd` ou `maps` indicar uso, ou se algum PID vivo opaco ficar sem prova de exclusão. `x_aval_literal.txt:1`, `x_conferencia_6.md:5–7`, `bin/retencao_disco.py:307–324`
+
+**Pergunta ao Ronald.** Você mantém o veto por cópia ou autoriza uma exceção explícita para os PIDs opacos? `CLAUDE.md:219–221`, `x_aval_literal.txt:1`
+
+- **A. Manter o veto e redesenhar a prova.** Adia a liberação dos 8,43 GiB candidatos até haver prova por cópia. `x_medida_guardas.txt:15`, `x_conferencia_6.md:5`
+- **B. Autorizar a baixa com os opacos contados na trilha.** Pode liberar até 8,43 GiB da amostra, aceitando o risco de quebrar aberturas relativas de um processo vivo. `x_medida_guardas.txt:15`, `x_conferencia_6.md:3`, `x_texto_corrigido.txt:8`
+
+## 13/12 15:37 · sessao 068dfbb30bc5 · DP-LOTE-SEM-TRAVA · verificador · origem=Code
+
+RESUMO: bloqueia 1 | proximo: serializar a escrita da API e selar a corrida no PostgreSQL | onde: app/api/views.py:1957
+
+### BLOQUEIO
+
+**A obra abre um ciclo Chamado ↔ Justificativa com o POST da API.** O lote agora trava o Chamado vivo com `FOR UPDATE` antes de travar a Justificativa. A API pode atualizar essa mesma Justificativa, preencher `chamado_origem` antes nulo e ficar esperando o `KEY SHARE` da FK no Chamado. O lote fica esperando a linha que a API já atualizou. No cron, a mesma inversão pode ocorrer com a chave única da pendente durante o `INSERT`. O escritor da API é herdado. A obra criou esses pares de concorrência no lote e no cron. O efeito do ciclo é abortar uma operação. Ocorrência em produção, dinheiro errado, mudança em exportada e corrupção silenciosa por esse ciclo [nao verificado]. `app/api/urls.py:84` · `app/api/views.py:1949–1966` · `app/ponto/models.py:176–195` · `app/ponto/views.py:1981` · `app/ponto/services/justificativa.py:131–150,338–345` · `app/chamados/models.py:3223–3225` · `app/ponto/management/commands/processar_alertas_turno.py:397–409`
+
+### Os três bloqueios do laudo
+
+1. **Retorno × falta comum, fechado.** O lançador pega Empresa e Colaborador antes de consultar ou inserir a falta. O retorno já tem o Colaborador e reaproveita a trava. Quem chega depois relê o fato. Justificativa e faltas seguem no mesmo `atomic`. O recorte informa 121 testes verdes e mutantes da trava e da divisão do retorno vermelhos. Sobram os caminhos herdados de férias e do cron com vários colaboradores. Férias usam outro tipo na chave. `app/ponto/services/ausencia.py:75–85,437–448,477–487` · `app/ponto/models.py:839–845` · `app/ponto/services/regularizacao.py:89–126` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:961–988,991–1019` · `app/ponto/management/commands/marcar_abandono_provisorio.py:22,76` · `x_red.txt:2,31,35`
+2. **Fronteira do cron, fechada.** Anúncio e apontamento começam após o commit da criação. O teste mede `(True, 1)` na entrada e o recorte registra vermelho para o mutante que só antecipa o apontamento. Se o apontamento falha, ficam a Justificativa e sua origem. Se falha após gravar o ponteiro, ele também fica. Sobram a guarda do ponteiro lida antes da trava e o `pos_20` que impede nova tentativa. Falha no `stdout` ainda impede apontar. `app/ponto/management/commands/processar_alertas_turno.py:315–323,397–429` · `app/chamados/services/vinculos.py:81–90` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:1182,1236–1241` · `x_red.txt:32,34`
+3. **Perda dos dias anteriores, fechada para Ausência e Justificativa sob `atomic`.** A preparação tem savepoint próprio e cada dia tem o seu. O recorte registra vermelho para voltar ao savepoint único e para continuar após erro. Sobra a exposição herdada da Batida sob transação externa. A leitura do colaborador da Batida agora também é capturada pelo sinal. `app/ponto/signals.py:104–119,172–209` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:617–659` · `x_red.txt:3,30,33`
+
+### Sinal
+
+- **Com isolamento**, erro Python ou SQL ao ler o colaborador ou calcular os dias deixa zero dias julgados. Erro no primeiro dia deixa zero lavras anteriores. No segundo, preserva a primeira. No último, preserva todas as anteriores. O trecho que falhou volta, os dias seguintes ficam sem tentativa e o fato que disparou o sinal pode confirmar. O sinal retorna normalmente e registra um `ERROR` com `operacao=julgar_celula`, ID do fato, causa e traceback. `app/ponto/signals.py:104–119,184–209` · `app/core/observ.py:73–91` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:617–643`
+- **Lavra adiada.** Os callbacks de dias anteriores sobrevivem até o commit externo. O rollback do savepoint do dia descarta o callback registrado nele. Há uma distinção dentro do cartório. Ele pode desfazer a tentativa interna e **depois** agendar um novo julgamento para o mesmo dia. Se o savepoint do dia confirmar, esse callback roda após o commit. Falha no callback ocorre fora do sinal e passa pelo `robust=True`. `app/ponto/signals.py:113–119` · `app/ponto/services/cartorio.py:2428–2435,2495–2499` · `app/chamados/services/trava_do_colaborador.py:20` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:629–636`
+- **Em autocommit**, a exceção ainda para o laço e é registrada. O fato salvo e as lavras já confirmadas ficam. O dia que falhou só desfaz o trecho coberto pelo próprio `atomic` do cartório. **Batida sob transação externa** segue sem savepoint do sinal. Erro Python capturado pode deixar escrita parcial do dia. SQL que escape do isolamento interno pode comprometer a transação externa. A resposta final de cada chamador nesse caso [nao verificado]. `app/ponto/signals.py:104–119,172–181` · `app/ponto/services/cartorio.py:2426,2480–2499` · `app/core/observ.py:128–137`
+
+### Ordem, leitores e custo
+
+- **Ordem.** Lote, avulsa e rejeições acessórias de web/sync fazem Colaborador → Disputa → Chamado → Justificativa. O fecho DST conserva a ordem do chamador. Cron, saída informada e retorno passam a tomar o mesmo prefixo. O retorno segue para Ausência e lavra da Célula, com possível lavra da Justificativa antes das faltas. O cartório direto toma Empresa → Colaborador. Com Colaborador já preso, evita pedir Empresa e adia a lavra quando precisa dela. Aprovação e materialização de Justificativa já travam os donos primeiro. Lançamento e edição ordinários de Ausência tomam os donos antes da linha, e a edição ordinária de Célula toma Colaborador antes da Célula. O ciclo demonstrado acima passa pela FK da API. Censo exaustivo das demais combinações [nao verificado]. `app/ponto/services/justificativa.py:150,161–165,310–312,338–345,505–507` · `app/ponto/services/entrada_sincronizada.py:42–55` · `app/ponto/services/triagem_batida.py:264–276,604–618` · `app/ponto/services/regularizacao.py:89–138` · `app/ponto/services/ausencia.py:75–100,442` · `app/ponto/portas/celula.py:701–712` · `app/ponto/services/cartorio.py:1055–1091,2440–2447`
+- **Leitores do retorno.** Na mesma transação, `ch.analisar()` acorda o cartório pelo sinal do Chamado. A leitura já enxerga a Justificativa pendente e as faltas escritas. Se a lavra foi adiada, a Célula ainda tem a ata anterior. O cálculo dos minutos da falta lê a escala e o DNA. O consumidor de Ausência roda após o commit, depois do callback de lavra daquele save. Outra conexão pode ver os fatos novos com a ata antiga entre o commit e o callback. O TXT lê o veredito persistido para decidir retenção, logo essa janela alcança uma porta de produção. Resultado diferente no TXT, valor errado ou alteração efetiva de exportada [nao verificado]. `app/ponto/services/regularizacao.py:93–142` · `app/chamados/models.py:313,867–874` · `app/chamados/signals.py:222–230` · `app/ponto/models.py:890–900` · `app/escala/utils.py:2419–2430` · `app/ponto/signals.py:288–316` · `app/folha/export.py:1093–1098,1403,1437–1454`
+- **Consultas.** O isolamento acrescenta `2 + 2N` comandos de controle para `N` dias bem-sucedidos contra zero na base do diff, e `2N` a mais que a c5. Falha na preparação custa 3. Falha no dia `k` custa `2k + 3`. São zero consultas de dados novas pelo isolamento. O topo de cron, retorno e saída informada acrescenta três `SELECT` de trava por entrada. No lote DP, são cinco leituras na seleção de um item pendente contra uma na base. O sinal de Batida acrescenta zero savepoints. A rejeição acessória web/sync ficou mais cara quando há Justificativa vinculada. Contagem líquida do cartório, callbacks e tetos medidos neste hash [nao verificado]. `app/ponto/signals.py:104–119,172–181` · `app/chamados/models.py:3201–3225` · `app/ponto/services/justificativa.py:131–150,338–345` · `app/ponto/views.py:1975–1987` · `app/ponto/tests/test_selo_chokepoint_escrita.py:343–354,462–489`
+
+### FILA
+
+O `save()` integral da API já podia sobrescrever uma decisão concorrente em silêncio. O admin editável e a reabertura de uma Justificativa terminal sem saída também são herdados e têm portas de produção. O efeito em dinheiro ou exportada desses casos [nao verificado]. A identidade Git da cópia e a reprodução independente dos REDs [nao verificado]. `app/api/views.py:1949–1957` · `app/ponto/admin.py:18–22` · `app/config/urls.py:24` · `app/ponto/services/regularizacao.py:104–108` · `x_red.txt:1–4`
 
 ## 13/12 15:37 · sessao feea1f9ef28e · ACORDA-NA-PORTA-USO · construtor · origem=Code
 
@@ -426,68 +552,4 @@ RESUMO: bloqueia 2 | proximo: validar a lista publicada tambem na retomada e vet
 
 4. **(h) Autoria e escopo.** Fecha o bloqueio de autoria no texto. O Codex pode escrever o selo novo fora da lista fechada, e o selo antigo roda inteiro com `ws_obra`. Resultado pós-diff [nao verificado]. As brechas de (e) e (g) ainda permitem baixa fora das condições do aval. As 81 `wt-*` seguem à espera de aval próprio. `x_texto_corrigido.txt:3`, `x_texto_corrigido.txt:9`, `bin/codex_pergunta.sh:293–302`, `bin/tests/test_disco_estado.sh:707`, `CLAUDE.md:297–305`, `x_aval_literal.txt:1`
 
-## 13/12 15:15 · sessao 337a4301260d · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: pedir ! para LEIS.md e fechar o censo | onde: app/docs/RELATO.md:4466
-
-1. **O vermelho anterior foi respondido em parte.** O texto separou a âncora e o mapa, restringiu a fatia ao índice e exigiu que erro do leitor dê vermelho. Na cópia, o selo atual saiu com `rc=1` e apontou 138 IDs faltantes. `x_texto_corrigido.txt:3` · `x_texto_corrigido.txt:4` · `x_brief_leis.md:25` · `bin/tests/test_leis_indice.sh:25` · `bin/tests/test_leis_indice.sh:68`
-
-2. **`app/docs/LEIS.md` também pede `!`.** O PRONTO do 0010 manda registrar o censo e a primeira fatia no RELATO. A reconferência limitou `app/` aos registros exigidos pelo PRONTO. O aval das 14:05 autorizou três células de `LEIS.md` no comboio, e o das 14:15 dispensou dois selos naquele pouso. `app/docs/PROMPTS.md:3868` · `app/docs/RELATO.md:4466` · `app/docs/PROMPTS.md:3876` · `app/docs/PROMPTS.md:3877`
-
-3. **O censo ainda está aberto.** Acrescente o censo de etiquetas como leitor e a fixture como leitora e escritora em memória. Nomeie o construtor como escritor dos dois blocos e registre o fluxo de publicação: RELATO → raspador → cópia pública → selo de publicação. A lista completa dos 11 selos citados no RELATO está [nao verificado]. `app/folha/tests/_inventario_c3_mutantes.py:100` · `bin/tests/test_grade_fonte_em_dados.py:772` · `app/docs/LEIS.md:212` · `app/docs/LEIS.md:398` · `bin/relato.sh:232` · `bin/raspar_publico.py:40` · `bin/tests/test_publicacao_sem_nome.sh:60` · `app/docs/RELATO.md:4372`
-
-## 13/12 15:15 · sessao fdb38833f6b2 · LIMPEZA-3-DISCO-1212-1318 · verificador · origem=Code
-
-RESUMO: bloqueia 3 | proximo: exigir prova da lista publicada, fechar a lacuna de uso vivo e corrigir a autoria do selo | onde: x_texto_corrigido.txt:6 [nao verificado]
-
-1. **Dos dois bloqueios anteriores, só o piso foi resolvido.** As 12 ficam com 0,91 GiB e o lote segue fechado. Entraram as correções das linhas da guarda e da ordem depois da PUBLICADOR. A publicação da lista de 81 está [nao verificado]. As 98 cópias e os 7,74 GiB constam do texto, com saída da sonda [nao verificado]. O contador de 309 também inclui hashes nunca vistos. `x_ato2_saida.txt:13`, `app/docs/RELATO.md:4817`, `x_texto_corrigido.txt:2`, `x_texto_corrigido.txt:5`, `x_medida.txt:13`
-
-2. **Publicação.** O (e) substitui a guarda por obra por uma condição que aceita qualquer menção ao SHA. Isso permite aplicar antes de a lista sair no ar. A passada automática roda antes da publicação, e o RELATO pode ser retido. Exija que o SHA seja uma entrada da lista de remoção já publicada. Após três dias, a L-109 move a lista para o arquivo. Se a cópia ainda depender da d1, ela fica até republicação. `x_aval_literal.txt:1`, `x_texto_corrigido.txt:6`, `bin/relato.sh:48`, `bin/relato.sh:70`, `bin/relato.sh:262`, `app/docs/LEIS.md:137`
-
-3. **Uso vivo.** Um processo com arquivo da cópia ainda mapeado em memória, FD fechado e argv/cwd fora dela pode escapar. A reconferência também só lê cwd/fd e a trilha. Cópia concreta nessa situação [nao verificado]. `bin/retencao_disco.py:126`, `bin/retencao_disco.py:293`, `bin/retencao_disco.py:315`
-
-4. **Escopo e autoria.** O (e) amplia a permissão ao aceitar menção como lista. O (g) abre uma exceção ao rito: o selo cita `hook_stop_fila1` e `disjuntor`, então a fatia nova espera o pouso do wrapper para o Codex construí-lo. O Opus faz a linha e o selo da ORIGEM pelo corte 2010. `x_aval_literal.txt:1`, `x_texto_corrigido.txt:8`, `bin/tests/test_disco_estado.sh:573`, `CLAUDE.md:297`, `CLAUDE.md:305`, `x_aval_2010.txt:1`
-
-## 13/12 15:14 · sessao 95d94049412e · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: achado | bloqueia 2 | proximo: Code reproduzir os REDs e encaminhar D3 e B27 ao verificador | onde: app/ponto/turnos.py:60
-
-- **D1 e D4.** O motor ordena por instante e identidade, como o juiz. A edição ficou em `remover_duplicatas`. O selo BUG100 passou em memória. `app/ponto/motor_calculo_v2.py:1056` · `app/ponto/turnos.py:1222` · `app/ponto/tests/test_bug100_intra_da_autoridade.py:168`
-- **D2.** A comparação usa a última marca retida do mesmo tipo. No contato de 10h, comparar só com a última marca da lista deixava passar 10:01 S e 10:02 E. A janela continua estrita, com 2:59 descartado e 3:00 preservado. As 24 permutações do contato deram dois pares de 120 min, 0 HE e nenhuma pergunta. `app/ponto/motor_calculo_v2.py:77` · `app/ponto/motor_calculo_v2.py:1066` · `app/ponto/tests/test_par_pelo_turno_he_c31.py:33`
-- **D3.** A origem transportada prevalece sobre a ordem de memória. Sem PK **e** sem origem, o juiz recorre a `id()`. Na sonda com 08E, 10S/10E e 12S, inverter a ordem de memória do contato mudou de **240 min sem perguntas** para **120 min e uma pergunta de entrada sem saída**. `app/ponto/turnos.py:56` · `app/ponto/turnos.py:1222` · `app/ponto/tests/test_par_pelo_turno_he_c31.py:65`
-- **D5.** Os quatro testes falharam por asserção na base e passaram com a cura, em memória com dublês de Django. Os pinos da he_c29, he_c30 e B27 ficaram intactos, pois cobravam identidade ou invariância. Os dois primeiros passaram em memória. O B27 tem um erro anterior à asserção, confirmado com dublê de apuração: `_B` fornece `.id` e o pino lê `.pk`. Suíte Django e produção **[nao verificado]**. `app/ponto/tests/test_par_pelo_turno_he_c31.py:33` · `app/ponto/tests/test_par_pelo_turno_he_c29.py:218` · `app/ponto/tests/test_par_pelo_turno_he_c30.py:269` · `app/ponto/tests/test_o280_bateria_da_lei.py:109` · `app/ponto/tests/test_o280_bateria_da_lei.py:4952`
-
-**D6.** Os patches passaram separadamente em `git apply --check`. D1 derrubou contato e origem transportada. D2 derrubou duplicata intercalada e borda. Trocar `<` por `<=` também derrubou a borda. `app/ponto/tests/test_par_pelo_turno_he_c31.py:33`
-
-**Mutante D1**
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -1063,7 +1063,7 @@
-             return []
-         from ponto.turnos import identidade_da_batida
- 
--        batidas.sort(key=lambda b: (localizar(b.timestamp), identidade_da_batida(b)))
-+        batidas.sort(key=lambda b: (localizar(b.timestamp), b.tipo == 'E', identidade_da_batida(b)))
-         limpas = []
-         ultima_por_tipo = {}
-         for b in batidas:
-```
-
-**Mutante D2**
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -1070,5 +1070,6 @@
-             instante = localizar(b.timestamp)
-             anterior = ultima_por_tipo.get(b.tipo)
--            if anterior is not None and instante - anterior < self.DUPLICATA:
-+            if (anterior is not None and b.tipo == limpas[-1].tipo
-+                    and instante - anterior < self.DUPLICATA):
-                 continue
-             limpas.append(b)
-```
-
-_2996 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2999 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
