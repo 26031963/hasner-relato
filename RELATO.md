@@ -4041,6 +4041,9 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 06:18 colhido HOLERITE-SHARE-WEBVIEW DOSSIE/r.rc (06:18 rc=0): a saida ja existe na tela (botao Abrir no navegador); cabe na origem, so o aviso muda; 0 pergunta de lei
 - 06:18 DECIDIDO ENTRADA-DE-OBRA HOLERITE-SHARE-WEBVIEW: obra pequena, aviso que aponta o botao existente; 379 usuarios pelo registro de beacons | contestavel
 - 06:18 DESPACHO HOLERITE-SHARE-WEBVIEW: c1 -> Codex construtor, entra quando a vaga abrir
+- 06:23 colhido PAR-PELO-TURNO construtor_he_c22b/r.rc (06:18 rc=0): diff lido inteiro, commit ade15b9eb; intermitente descarta a proposta sobreposta antes de guarda-la, ParDoTurno declara a identidade, testemunha do export cria a base pelo construtor
+- 06:23 superado PAR-PELO-TURNO volta_he_c22/r.rc (06:19 rc=superado): job 1213060936_7a438f1c cancelado ainda na fila, trocado pelo recorte_he_c22b no mesmo ato
+- 06:23 DESPACHO PAR-PELO-TURNO: recorte da c22b (volta + 31 mutantes) -> pista3 | passo 4 do contrato v4 (rubrica, noturno, banco) -> Codex construtor he_c23, na fila da vaga (PORTAO ate 07:30)
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
