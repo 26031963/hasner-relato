@@ -3,7 +3,7 @@ PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por co
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:23 (formato do censo corrigido)
 AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
 
-PAREI: ! INTERVALO-ABAIXO-DO-MINIMO-1112-0912 | espera Ronald: libera B3 para a arvore que o opus final NOVO aprovar sobre a main c3f1a165d (a 66459a9068ef, aprovada, ficou velha com os tres pousos das 04:02). O desenho ja foi respondido (DESENHO-INTERVALO-1212-1225); o codigo da c41n nao muda, entra junto so a fixture do selo do calendario.
+PAREI: ! INTERVALO-ABAIXO-DO-MINIMO-1112-0912 | espera Ronald: libera B3 para a arvore afa0fbbf0e19dbbb61562dbe758f187a08100342, APROVADA pelo opus final NOVO (07:57, 0 bloqueio, logs/INTERVALO-ABAIXO-DO-MINIMO-1112-0912/final/laudo_comboio4.md), inteira verde 20076 testes, main c3f1a165d. O desenho ja foi respondido (DESENHO-INTERVALO-1212-1225); o codigo da c41n nao muda, entra junto so a fixture do selo do calendario.
 
 RESPONDIDA por retomada pos-clear (17:54): PAREI: ! CLEAR | espera Ronald
 DESENHO CRON-NAO-CABE-SOMBRA-87-MIN: lei=juiz unico pergunta=a grade da c26, com a duracao medida como fonte unica de horario e prazo (corte B6, app/config/crons.py:115), solta o merge? sim, so a arvore 1419be8df4fb0533b04d05e4412dab62cb624b15 -- aval CRON-LIBERA-B3-1212-1720
@@ -4105,6 +4105,17 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 07:45 colhido O175 recorte_c3/r.rc (07:44 rc=00): volta verde, 27 OK, base 12 falhas, 5 mutantes mortos; verif_c3 no ar
 - 07:45 colhido HOLERITE-SHARE-WEBVIEW recorte_c1/r.rc (07:44 rc=00): volta verde, 11 OK, base 8 falhas, 5 mutantes mortos; verif_c1 no ar
 - 07:45 colhido SELOS-LENTOS construtor_o6/m_ca.rc (07:45 rc=0): medida intermediaria do agente o6, ele mesmo le
+- 07:53 colhido DP-LOTE-SEM-TRAVA construtor_c3/r.rc (07:46 rc=0): commit 728d39cc8; a trava nova na regularizacao cruza com o get_or_create do cron de alertas (lido na fonte, nao executado); fatia c3b lancada: o cron toma a ordem comum antes de criar a justificativa
+- 07:53 colhido HOLERITE-SHARE-WEBVIEW verif_c1/r.rc (07:46 rc=0): 2 bloqueios DESCARTADOS (patches e relatorio fora da copia por conduta; estao em logs); triagem.md vai ao opus final
+- 07:53 colhido O175 verif_c3/r.rc (07:48 rc=0): 1 bloqueio DESCARTADO (mesmo motivo); triagem.md vai ao opus final
+- 07:53 O175 + HOLERITE em comboio sobre a main c3f1a165d: b27d8f593, arvore 2848263d6; suite inteira lancada (logs/O175/inteira_comboio6)
+- 07:53 SELOS-LENTOS: o6 commitada 46b2bfa65 (agente mediu 168/168 mutantes, 847 s de CPU, 347 s de parede com a VM carregada); medida de aceite dos 3 selos lancada (logs/SELOS-LENTOS/medida_o6)
+- 07:53 INTERVALO-ABAIXO-DO-MINIMO-1112-0912: o opus final da arvore afa0fbbf0 respondeu aprovado sem conseguir gravar o laudo (pedido sem a abertura LEITURA FINAL); sem laudo nao vale; leitura final NOVA aberta
+- 07:58 colhido SAIDA-NOTURNA-NO-DIA-CERTO verif_c50/r.rc (07:51 rc=0): bloqueia 3; 1 e 2 procedentes na fonte (a data recusa antes da plausibilidade; o retorno corta carimbo, devolucao e lote), 3 descartado (patches em logs)
+- 07:58 LACO SAIDA-NOTURNA-NO-DIA-CERTO: mesmo arquivo nos dois laudos e bloqueios de 1 para 3 -> Codex leitura decide continuar, reduzir ou redesenhar (laco_c50); sem construtor novo ate aplicar
+- 07:58 colhido PAR-PELO-TURNO construtor_he_c24/r.rc (07:51 rc=0): passo 4 fechado na copia, commit ee685bdeb; recorte_he_c24 no ar com a volta e 10 mutantes; fechamento.py entra com uma opcao explicita para a lavratura
+- 07:58 colhido FILA-LIVRE entrada_1312/r.rc (07:52 rc=0): nenhuma obra abre ja; o resto precisa de medida ou vira saida simples
+- 07:58 INTERVALO-ABAIXO-DO-MINIMO-1112-0912: opus final NOVO aprovou a arvore afa0fbbf0 com 0 bloqueio e 7 itens de fila; falta so a liberacao do B3 pelo Ronald
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
