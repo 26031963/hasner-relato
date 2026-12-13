@@ -5296,6 +5296,9 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 20:11 DESPACHO ACORDA-NA-PORTA-USO: j6 -> opus (petrea aberta antes do 0950, rito antigo)
 - 20:12 colhido RC1-1-AUSENCIA-SEM-COMPROVANTE verif_c3b/r.rc (20:12 rc=0): verde, fila 4; falta a inteira da juncao j1, depois opus final (migration)
 - 20:16 colhido ESPURIA-TELA-RETRATADA-UM-JEITO construtor_c4/r.rc (20:14 rc=0): a pergunta curta perdeu o filtro de data, teste da saida de D+2 e da retratada antiga, commit 78272f313; recorte com 11 mutantes e verificador encadeados
+- 20:20 colhido PAR-PELO-TURNO escreve_v6b/r.rc (20:17 rc=0): v6 escrito, com buracos por erro meu de envio: os anexos somavam 730 KB e o wrapper corta em 300, entao triagem, laudos e batidas dos casos nao foram lidos (5 dos 19 itens e os gabaritos ficaram sem resposta)
+- 20:20 DESPACHO PAR-PELO-TURNO: casos e 19 itens, funcoes do motor, funcoes dos outros arquivos -> Codex leitura (3 em paralelo), juncao do v6 encadeada -> Codex leitura
+- 20:20 superado TROCA-DE-POSTO-SEM-VINCULO inteira_pouso/r.rc (20:19 rc=0): inteira verde da bdb7f8bf6 (Ran 20172), arvore que a c3 substituiu; nao serve ao pouso, que pede a inteira da juncao da c3
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
