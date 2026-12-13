@@ -1,7 +1,7 @@
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:25 (rotulo DECISOES corrigido)
 
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:23 (formato do censo corrigido)
-AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 74% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
 
 PAREI: ! INTERVALO-ABAIXO-DO-MINIMO-1112-0912 | espera Ronald: libera B3 para a arvore que o opus final NOVO aprovar sobre a main c3f1a165d (a 66459a9068ef, aprovada, ficou velha com os tres pousos das 04:02). O desenho ja foi respondido (DESENHO-INTERVALO-1212-1225); o codigo da c41n nao muda, entra junto so a fixture do selo do calendario.
 
@@ -15,7 +15,7 @@ RESPONDIDA por HOOK-9G-RETOMA-1212-1615 (16:12): PAREI: ! HOOK-STOP-9G-1012-1335
 RESPONDIDA por CRON-POUSA-1212-1525 (15:24): PAREI: ! CRON-NAO-CABE-SOMBRA-87-MIN: a conferencia do CRON-POUSA-1212-1510 divergiu em 2 pontos de redacao: (1) os dois avais citados cobrem so o cartorio, a extensao a todos os elos nasce no proprio 1510; (2) "duracao orcada dele" tem de dizer "do elo anterior", como a c22 faz. Texto corrigido em logs/avais/CRON-POUSA-1212-1510/texto_corrigido.txt | espera Ronald
 RESPONDIDA por conferencia do CRON-POUSA-1212-1510 (15:13): PAREI: censo-CRON-NAO-CABE-SOMBRA-87-MIN | espera Codex
 
-AVISO: CLEAR devido desde 14:37
+AVISO: CLEAR devido desde 05:19
 RESPONDIDA por HE-12X36-1212-1505 (15:06): PAREI: ! HE-12X36-DOIS-PARES: a conferencia do HE-12X36-1212-1440 divergiu em 3 (lei citada; alcance por competencia; matriz da PAR fechada em 7, 10 e 14); texto corrigido em logs/avais/HE-12X36-1212-1440/r.md | espera Ronald
 RESPONDIDA por CRON-POUSA-1212-1510 (15:06): PAREI: ! CRON-NAO-CABE-SOMBRA-87-MIN: a conferencia do CRON-POUSA-1212-1440 divergiu: a c22 tambem troca a espera de 900 s da corrente (folha e export) por prazo da grade, e o aval so deixa mudar horario; o medidor conta ensaio que deu FALHOU, e o aval proibe mexer na conta | espera Ronald
 
@@ -3984,6 +3984,18 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 05:18 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: l6f -> Codex construtor, um arquivo
 - 05:18 PUXADA SELOS-DE-HOST-VERMELHOS-NO-MAIN -> vaga 2
 - 05:18 SELOS-LENTOS: agente opus da o5 parou no limite de gasto do disjuntor (05:17) com entrega parcial; vagas 236 s e B3 282 s verdes, censo sem medida; a sessao mede em serie
+- 05:18 DESPACHO SELOS-LENTOS: medidas que faltaram da o5 (guarda, plantas no wrapper, censo inteiro) -> execucao em serie, medidas_o5
+- 05:20 MEDIDA HOOK-STOP-9G-1012-1335: quatro Stops reais com a v15 no ar = 86, 103, 144 e 37 MB (antes 285); dois passam de 100, a obra nao fecha (logs/HOOK-STOP-9G-1012-1335/time_stop.log)
+- 05:20 DESPACHO HOOK-STOP-9G-1012-1335: causa do que ainda cresce com a sessao -> Codex leitura, causa_stop_real
+- 05:20 B3 armado tambem em SAIDA-NOTURNA-NO-DIA-CERTO e SELOS-LENTOS (trilha do Stop 05:19): o merge das duas vai precisar de saida pelo rito da PARADA 4
+- 05:22 colhido O308 verif_c1/r.rc (05:19 rc=0): bloqueia 5, todos procedentes e conferidos no codigo: salvar sem mexer recusado pelo piso, troca para escala sem ciclo herda a data antiga, seta de mes vira gravacao, recuo errado no 24x48, previa com ancora vazia
+- 05:22 DESPACHO O308: volta c2 (tira a busca por outro dia e o caso de ancora vazia; seta nao e escolha; no_op antes do piso) -> Codex construtor
+- 05:22 PUXADA O308 -> vaga 3
+- 05:22 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l6f/r.rc (05:22 rc=0): commit 843522218, um arquivo, dois casos novos e tres mutantes mortos; diff lido inteiro
+- 05:22 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: prova pareada do C16 e verificacao da l6f -> Codex verificador
+- 05:24 colhido HOOK-STOP-9G-1012-1335 causa_stop_real/r.rc (05:24 rc=0): dois caminhos passam de 100 MB com a cauda ja limitada a 4 MB, mais a prova do RELATO; cura na mesma obra (aval 1615), depois do produto
+- 05:24 colhido FILA-LIVRE leitura_1312_p3/r.rc (05:24 rc=0): 8 candidatas e 9 baixas; volume ainda nao medido
+- 05:24 DESPACHO FILA-LIVRE: medir seis candidatas pela consulta pronta -> sonda na sombra, sondas_1312b
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
@@ -9209,6 +9221,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 05:19:03 disjuntor (NEGOU B1)** -- agente a9c22d28a3d0b1da1 -- ToolSearch -- alvo sha1:da39a3ee5e (0 car., na trilha privada)
+
+**13/12 05:18:55 disjuntor (NEGOU B1)** -- agente a9c22d28a3d0b1da1 -- Read -- alvo sha1:de41c15a57 (101 car., na trilha privada)
 
 **13/12 05:17:09 disjuntor (NEGOU B1)** -- agente a9c22d28a3d0b1da1 -- Bash -- alvo sha1:4829b39dcc (160 car., na trilha privada)
 
