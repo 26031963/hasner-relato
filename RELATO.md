@@ -5234,6 +5234,9 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 19:13 ACORDA-NA-PORTA-USO j5 = 9c88fe922: RED pela propria _pede (cai com '.40' no lugar de '0.40'), verde com a cura; volta do meio e verificador encadeados em verif_j5
 - 19:13 colhido PAR-REDUZ-1312-1915 r.rc (19:12 rc=0): conferencia unica vermelha, tres divergencias; conferem o a6 e o veto de 08 a 10; a conta certa dos bloqueios e 19, pela lista unica da triagem (18 = laudo A 11 + B 7, sem C e sem o riscado da suite)
 - 19:13 colhido PAR-PELO-TURNO escreve_v6/r.rc (19:12 rc=9): o v6 nao saiu, como previsto com a conferencia vermelha; pergunta no topo
+- 19:21 colhido ACORDA-NA-PORTA-USO verif_j5/r.rc (19:20 rc=9): selo do censo passou; test_b3_solta_sozinho.sh saiu vermelho sem nenhuma linha de falha e sem a linha final, sinal de teto de 300 s por selo [nao verificado]; verif_j5b mede o selo sozinho e repete a volta na mesma arvore, sem mexer no teto
+- 19:21 colhido COBPARC-FUROS-LEITOR-PARCIAL DOSSIE/r.rc (19:20 rc=0): defeito confirmado, tres perguntas sobre a palavra mensal da causa; construtor nao abre ate a resposta
+- 19:21 DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: as tres perguntas pela lei viva -> Codex (PARADA 3)
 - 19:06 EV-NA-BRECHA-1611: a trava da fatia 1 caiu em 12/12 22:15 e ninguem retomou; sonda_r3 mede na copia de ensaio as 5 partes que faltavam (empresa 2 comp 10, empresas 3 e 4 comps 10 e 11)
 - 19:06 conferencia de vagas: 3 de 4 Codex em uso (PAR c43c, FILA-LIVRE, ACORDA); a 4a fica para os verificadores encadeados de ESPURIA, RC1-1, O143, TROCA-DE-POSTO, LOST-UPDATE e DP-LOTE. Travadas: INTERVALO, MOTOR-LE-O-TURNO, FOLHA-ONLINE e EC141 <- pouso da PAR; VAO <- 20/20
 - 19:06 DESPACHO COLHE-AUTO: FILA-LIVRE/decide_1312g (decisao dos 8 itens medidos), ACORDA-NA-PORTA-USO/laudo_lote3_j4 (leitura da queda do lote 3) -> Codex

@@ -1,7 +1,580 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 19:16** · publicado em **13/12/2026 19:16** (UTC-3)
+> Ultima resposta processada: **13/12/2026 19:21** · publicado em **13/12/2026 19:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 19:21 · sessao 8d407f167f10 · FILA-LIVRE · leitura · origem=Code
+
+RESUMO: achado | bloqueia 5 | proximo: rodar a sonda na copia de ensaio e conferir as unioes observaveis | onde: app/chamados/services/materializacao.py:603
+
+```python
+import sys
+
+sys.dont_write_bytecode = True
+
+import json
+import logging
+import re
+from collections import Counter, defaultdict
+from contextlib import ExitStack, redirect_stderr, redirect_stdout
+from copy import copy
+from datetime import date, datetime, time, timedelta
+from functools import lru_cache
+from pathlib import Path
+from unittest.mock import patch
+
+from django.db import DatabaseError, connection, connections, transaction
+from django.db.models import BooleanField, Case, OuterRef, Q, Value, When
+from django.utils import timezone
+from django.utils.dateparse import parse_datetime
+
+NV = "[nao verificado]"
+COMPETENCIAS = ((10, 2026), (11, 2026), (12, 2026))
+SEM_DATA = "sem data"
+UM_DIA = timedelta(days=1)
+UM_MICROSSEGUNDO = timedelta(microseconds=1)
+AGORA = timezone.now()
+HOJE = timezone.localdate(AGORA)
+
+
+class FalhaDeLeitura(BaseException):
+    def __init__(self, tipo, mensagem, origem=None):
+        super().__init__(mensagem)
+        self.tipo = tipo
+        self.origem = origem
+
+
+class Descarte:
+    def write(self, texto):
+        return len(texto)
+
+    def flush(self):
+        pass
+
+
+def local(arquivo, linha):
+    partes = Path(arquivo).parts
+    nome = "/".join(partes[partes.index("app"):]) if "app" in partes else Path(arquivo).name
+    return f"{nome}:{linha}"
+
+
+def origem_do_erro(erro):
+    tb = erro.__traceback__
+    ultimo = None
+    ultimo_do_app = None
+    while tb is not None:
+        arquivo = tb.tb_frame.f_code.co_filename
+        ultimo = local(arquivo, tb.tb_lineno)
+        if "app" in Path(arquivo).parts:
+            ultimo_do_app = ultimo
+        tb = tb.tb_next
+    return ultimo_do_app or ultimo or NV
+
+
+def erro_publico(erro):
+    if isinstance(erro, FalhaDeLeitura):
+        return {
+            "tipo": erro.tipo,
+            "onde": erro.origem or origem_do_erro(erro),
+            "mensagem": str(erro),
+        }
+    mensagens = {
+        "TimeoutError": "Prazo da leitura excedido.",
+        "OperationalError": "A operacao de leitura do banco falhou.",
+        "AttributeError": "A resposta veio sem um atributo exigido.",
+        "KeyError": "A resposta veio sem uma chave exigida.",
+        "TypeError": "A chamada de leitura recebeu uma forma inesperada.",
+        "ValueError": "A leitura devolveu um valor fora do contrato.",
+    }
+    tipo = type(erro).__name__
+    return {
+        "tipo": tipo,
+        "onde": origem_do_erro(erro),
+        "mensagem": mensagens.get(tipo, "A leitura levantou uma excecao."),
+    }
+
+
+def proteger_sql(executar, sql, params, many, contexto):
+    if contexto["connection"].alias != connection.alias:
+        raise FalhaDeLeitura("OutraConexao", "Consulta fora da conexao protegida.")
+    if many or not re.match(r"^\s*(SELECT|WITH|SHOW|SAVEPOINT|RELEASE|ROLLBACK)\b", sql, re.I):
+        raise FalhaDeLeitura("ComandoForaDaLeitura", "Comando SQL recusado.")
+    if re.search(r"\bFOR\s+(?:NO\s+KEY\s+)?UPDATE\b|\bFOR\s+(?:KEY\s+)?SHARE\b", sql, re.I):
+        raise FalhaDeLeitura("TravaDeLinha", "Pedido de trava de linha recusado.")
+    try:
+        return executar(sql, params, many, contexto)
+    except DatabaseError as erro:
+        causa = erro.__cause__
+        estado = getattr(causa, "sqlstate", None) or getattr(causa, "pgcode", None)
+        mensagem = {
+            "57014": "Consulta SQL cancelada ou com prazo excedido.",
+            "25006": "PostgreSQL recusou comando em transacao de leitura.",
+            "42P01": "Relacao esperada ausente da copia.",
+            "42703": "Coluna esperada ausente da copia.",
+        }.get(estado, "Consulta PostgreSQL falhou.")
+        raise FalhaDeLeitura(type(erro).__name__, mensagem, origem_do_erro(erro)) from erro
+
+
+@lru_cache(maxsize=1)
+def usuario_sistema_lido():
+    # app/core/utils.py:6
+    from django.contrib.auth.models import User
+
+    return User.objects.only("pk").get(username="sistema")
+
+
+class Sonda:
+    def __init__(self, item, *, total_exato, balde_sem_data=False):
+        from chamados.services.vigia_fio import _em_operacao
+        from colaboradores.queries import empresas_visiveis
+        from ponto.janelas import janela_fechamento
+
+        # app/chamados/services/vigia_fio.py:282; app/ponto/janelas.py:66
+        self.item = item
+        self.total_exato = total_exato
+        self.balde_sem_data = balde_sem_data
+        self.empresas = {e.pk: e for e in _em_operacao(empresas_visiveis())}
+        self.janelas = {
+            (eid, mes, ano): janela_fechamento(mes, ano, emp)
+            for eid, emp in self.empresas.items()
+            for mes, ano in COMPETENCIAS
+        }
+        self.linhas = defaultdict(dict)
+        self.erros = []
+
+    def envelope(self):
+        return (
+            min(ini for ini, _ in self.janelas.values()),
+            max(fim for _, fim in self.janelas.values()),
+        )
+
+    def chave(self, empresa, dia):
+        if dia is None:
+            if self.balde_sem_data and empresa in self.empresas:
+                return empresa, SEM_DATA, None
+            return None
+        for mes, ano in COMPETENCIAS:
+            chave = empresa, mes, ano
+            janela = self.janelas.get(chave)
+            if janela is not None and janela[0] <= dia <= janela[1]:
+                return chave
+        return None
+
+    def marcar(self, colab, dia, unidade, rotulos, *, positivo=False, incerto=False):
+        chave = self.chave(colab.empresa_id, dia)
+        if chave is not None:
+            assinatura = tuple(sorted(rotulos))
+            self.linhas[chave][unidade] = colab.pk, assinatura, positivo, incerto
+
+    def falha_registrada(self, logger, operacao, erro, **_contexto):
+        if (logger, operacao) == ("chamados.materializacao", "tipo_marco_divergente"):
+            # app/chamados/services/materializacao.py:603
+            return
+        if self.item == "CXR-BECO-SEM-BATIDA-FORA-DA-LAVRA" and (
+            logger, operacao
+        ) == ("chamados.vigia_fio", "fio_do_admin_lista"):
+            # app/chamados/services/vigia_fio.py:185
+            self.erros.append({"etapa": "lista", "erro": erro_publico(erro)})
+            return
+        frame = sys._getframe(1)
+        onde = origem_do_erro(erro) if erro.__traceback__ else local(
+            frame.f_code.co_filename, frame.f_lineno,
+        )
+        raise FalhaDeLeitura(
+            type(erro).__name__, "O leitor registrou falha interna.", onde,
+        ) from erro
+
+    def publicar(self):
+        chaves = list(sorted(self.janelas))
+        if self.balde_sem_data:
+            chaves.extend((eid, SEM_DATA, None) for eid in sorted(self.empresas))
+        if not chaves:
+            print({"item": self.item, "universo": "universo vazio"}, flush=True)
+            return
+
+        bases = {}
+        for chave in chaves:
+            eid, mes, ano = chave
+            bases[chave] = {
+                "item": self.item,
+                "empresa_id": eid,
+                "competencia": mes if ano is None else f"{mes:02d}/{ano}",
+            }
+            linhas = self.linhas[chave].values()
+            universo = (
+                {"unidades": len(linhas), "colaboradores_distintos": len({r[0] for r in linhas})}
+                if linhas else "universo vazio"
+            )
+            print({**bases[chave], "universo": universo}, flush=True)
+
+        unioes = defaultdict(set)
+        com_lacunas = defaultdict(set)
+        universos = defaultdict(set)
+        for chave in chaves:
+            linhas = self.linhas[chave].values()
+            if not linhas:
+                continue
+            eid = chave[0]
+            por_unidade = Counter()
+            por_colab = defaultdict(set)
+            positivos = set()
+            incertos = set()
+            for cid, rotulos, positivo, incerto in linhas:
+                assinatura = (
+                    *rotulos,
+                    "positivo_observavel" if positivo else "sem_positivo_observavel",
+                    "indeterminado" if incerto else "leitura_concluida",
+                )
+                por_unidade[assinatura] += 1
+                por_colab[cid].add(assinatura)
+                if positivo:
+                    positivos.add(cid)
+                if incerto:
+                    incertos.add(cid)
+            perfis = Counter(tuple(sorted(perfil)) for perfil in por_colab.values())
+            print({
+                **bases[chave],
+                "resultado": dict(sorted(por_unidade.items())),
+                "combinacoes_por_colaborador": dict(sorted(perfis.items())),
+                "uniao_observavel": len(positivos),
+                "uniao": len(positivos) if self.total_exato and not incertos else NV,
+            }, flush=True)
+            universos[eid].update(por_colab)
+            unioes[eid].update(positivos)
+            com_lacunas[eid].update(incertos)
+
+        periodo = "10-12/2026 + sem data" if self.balde_sem_data else "10-12/2026"
+        for eid in sorted(self.empresas):
+            base = {"item": self.item, "empresa_id": eid, "competencia": periodo}
+            if not universos[eid]:
+                print({**base, "universo": "universo vazio"}, flush=True)
+                continue
+            print({
+                **base,
+                "universo_colaboradores_distintos": len(universos[eid]),
+                "uniao_observavel": len(unioes[eid]),
+                "colaboradores_com_leitura_indeterminada": len(com_lacunas[eid]),
+                "uniao": len(unioes[eid]) if self.total_exato and not com_lacunas[eid] else NV,
+            }, flush=True)
+        for erro in self.erros:
+            print({"item": self.item, **erro}, flush=True)
+
+
+def perguntas(sonda):
+    from chamados.models import PerguntaDisputa
+
+    return PerguntaDisputa.objects.filter(disputa__colaborador__empresa_id__in=sonda.empresas)
+
+
+def carregar(qs):
+    return qs.select_related(
+        "disputa__colaborador__empresa", "disputa__chamado__celula",
+        "chamado_destino__celula", "celula", "batida_origem",
+    ).prefetch_related("decisoes")
+
+
+def data_do_contexto(valor):
+    if not valor:
+        return None
+    try:
+        return date.fromisoformat(str(valor)[:10])
+    except ValueError:
+        return None
+
+
+def bloco_1(s):
+    from chamados.catalogo.modulos import CALADOS_POR_ISENCAO
+    from chamados.catalogo.motor import COBRANCA
+    from chamados.juizes import _celula_furada
+    from chamados.models import ChamadoColaborador
+    from chamados.services import disputa_emissao as de, pergunta_no_app as app
+    from chamados.services.declaracao_texto import _marcos_faltantes
+    from chamados.services.fabrica_da_celula import limbo_vai_a_pauta, motivos_a_perguntar
+    from colaboradores.models import Colaborador
+    from ponto.models import Ausencia
+    from ponto.services.cartorio import parcial_so_lista
+    from ponto.turnos import (
+        CargaDaJanela, _pelo_efeito, _q_cobertura, ausencia_cobre,
+        ausencia_explica_o_dia_inteiro, dia_do_turno_da_celula,
+    )
+
+    # app/docs/PROMPTS.md:1984; app/chamados/services/materializacao.py:60
+    def ausencia_inteira(colab, dia):
+        a = ausencia_cobre(colab, dia, para="cobranca") if dia is not None else None
+        return a is not None and ausencia_explica_o_dia_inteiro(a)
+
+    for (eid, _mes, _ano), (ini, fim) in s.janelas.items():
+        ids = _pelo_efeito(
+            Ausencia.objects.filter(colaborador__empresa_id=eid), "cobranca",
+        ).filter(_q_cobertura(ini, fim)).order_by().values("colaborador_id")
+        colabs = list(Colaborador.objects.filter(pk__in=ids).select_related("empresa"))
+        if not colabs:
+            continue
+        carga = CargaDaJanela(colabs, ini, fim)
+        chamados = defaultdict(list)
+        for ch in ChamadoColaborador.objects.filter(
+            colaborador_id__in=[c.pk for c in colabs],
+            colaborador__situacao="ativo", status_local__in=COBRANCA,
+            modulo_origem__in=CALADOS_POR_ISENCAO,
+        ).select_related("celula"):
+            dia = app._dia(ch)
+            if dia is not None and ini <= dia <= fim:
+                chamados[ch.colaborador_id, dia].append(ch)
+        por_dia = defaultdict(list)
+        for p in carregar(perguntas(s).filter(
+            disputa__colaborador_id__in=[c.pk for c in colabs],
+            conversa=False, data_evento__range=(ini, fim),
+        )):
+            por_dia[p.disputa.colaborador_id, p.data_evento].append(p)
+
+        for c in colabs:
+            vivas = app.perguntas_do_app(c, em_lote=True, agora=AGORA)
+            no_app = {p.chamado_destino_id for p in vivas}
+            for d in carga.cobertura(c, "cobranca"):
+                dia = dia_do_turno_da_celula(d)
+                a = de._coberto_por_ausencia(c, dia)
+                a_proposto = ausencia_inteira(c, dia)
+                b = _celula_furada(c, dia.isoformat())
+                flags = {
+                    "a_cala" if a else "a_passaria",
+                    {True: "b_acusa", False: "b_cala", None: "b_indeterminado"}[b],
+                }
+                cel = carga.celula(c.pk, d)
+                estado, _ = _marcos_faltantes(c, dia.isoformat())
+                if cel is None or estado == "sem_celula":
+                    flags.add("ata_sem_resposta")
+                else:
+                    lista = parcial_so_lista(c.pk, d, cel.ata, cel.julgada_em, AGORA)
+                    flags.add("lista_dp" if lista else "fora_da_lista_dp")
+                    motivos = motivos_a_perguntar(cel, HOJE, AGORA)
+                    if motivos:
+                        flags.add("emissao_pauta_dp" if limbo_vai_a_pauta(cel, motivos)
+                                  else "emissao_com_motivo")
+                    else:
+                        flags.add("emissao_sem_motivo")
+
+                # app/chamados/services/pergunta_no_app.py:164
+                mudou = False
+                for ch in chamados[c.pk, d]:
+                    ch.colaborador = c
+                    if estado == "sem_celula":
+                        continue
+                    antes = app.retencao(ch, no_app, vivas, HOJE)
+                    with patch.object(de, "_coberto_por_ausencia", ausencia_inteira):
+                        depois = app.retencao(ch, no_app, vivas, HOJE)
+                    if antes != depois:
+                        mudou = True
+                        flags.add("muda_resposta_do_passivo")
+                        if app.dono(antes) != app.dono(depois):
+                            flags.add("muda_dono_do_passivo")
+                    else:
+                        flags.add("passivo_sem_mudanca")
+                # app/chamados/services/disputa_emissao.py:1961
+                for p in por_dia[c.pk, d]:
+                    plano = de.reabrir_credor_de_pergunta_viva(p, executar=False, agora=AGORA)
+                    if plano == "reabriria":
+                        flags.add("reabertura_planejada")
+                    elif plano and "credor_toca_exportada" in plano:
+                        flags.add("reabertura_recusada_k6")
+                    elif plano:
+                        flags.add("reabertura_recusada")
+                    else:
+                        flags.add("sem_ato_de_reabertura")
+                if a != a_proposto:
+                    flags.add("a_sensivel_ao_aval")
+                s.marcar(c, d, (c.pk, d), flags, positivo=mudou, incerto=a != a_proposto)
+
+
+def recusa_de_origem(p, memo, origem=None):
+    from chamados.models import BatidaRetratadaNaoEFato, EpisodioSemDiaDoTurno
+    from chamados.services.fio import recusa_batida_retratada
+
+    prova = copy(p)
+    prova.conversa = False
+    if origem is not None:
+        prova.batida_origem_id = origem
+    try:
+        recusa_batida_retratada(prova, memo)
+    except BatidaRetratadaNaoEFato:
+        return "retratada"
+    except EpisodioSemDiaDoTurno:
+        return "episodio_sem_dia"
+    return "sem_recusa"
+
+
+def bloco_2(s):
+    from chamados.catalogo.motivos import FAMILIA_BATIDA, motivos_da_familia
+    from chamados.management.commands.backfill_decisoes_pergunta import (
+        _grupos_fora, admin_decidiu_sem_ato, horizonte_por_empresa,
+    )
+    from chamados.models import PerguntaDisputa
+    from chamados.services.fio import CHAVE_DA_FAMILIA, universo_da_linha, veto_de_competencia
+    from ponto.turnos import batidas_apuraveis
+
+    # app/chamados/services/fio.py:1874; app/chamados/migrations/0053_pergunta_unica_por_familia.py:42
+    campos = CHAVE_DA_FAMILIA[FAMILIA_BATIDA]
+    motivos = motivos_da_familia(FAMILIA_BATIDA)
+    ini, fim = s.envelope()
+    sementes = perguntas(s).filter(
+        Q(data_evento__range=(ini, fim)) | Q(data_evento__isnull=True),
+        motivo__in=motivos, batida_origem__isnull=False,
+    ).exclude(batida_origem_id__in=batidas_apuraveis(None).order_by().values("pk"))
+    indice = next(x for x in PerguntaDisputa._meta.constraints
+                  if x.name == "pergunta_unica_por_episodio")
+    qs = PerguntaDisputa.objects.filter(
+        batida_origem_id__in=sementes.order_by().values("batida_origem_id"),
+        motivo__in=motivos,
+    ).annotate(
+        no_indice=Case(When(indice.condition, then=Value(True)),
+                      default=Value(False), output_field=BooleanField()),
+    )
+    grupos = defaultdict(list)
+    memo = {}
+    for p in carregar(qs).iterator(chunk_size=500):
+        grupos[tuple(getattr(p, campo) for campo in campos)].append(p)
+    grupos = [ps for ps in grupos.values()
+              if any(recusa_de_origem(p, memo) == "retratada" for p in ps)]
+    pks = [p.pk for ps in grupos for p in ps]
+    if not pks:
+        return
+
+    # app/chamados/management/commands/backfill_decisoes_pergunta.py:121
+    candidatos = set(admin_decidiu_sem_ato(pks=pks))
+    sem_data = set(admin_decidiu_sem_ato(sem_dia=True, pks=pks))
+    horizonte_diverge = any(linha[3] for linha in horizonte_por_empresa())
+    por_dono = defaultdict(list)
+    for ps in grupos:
+        for p in ps:
+            if p.pk in candidatos:
+                por_dono[p.colaborador_id].append(p)
+    vetadas, sem_competencia = set(), set()
+    for ps in por_dono.values():
+        empresa = ps[0].colaborador.empresa
+        memo_k6 = {}
+        componentes = [{p.pk, *(q.pk for q in universo_da_linha(p))} for p in ps]
+        fora, _, sem_comp = _grupos_fora(
+            componentes, lambda dias: veto_de_competencia(empresa, dias, memo_k6),
+        )
+        vetadas.update(fora)
+        sem_competencia.update(sem_comp)
+
+    for ps in grupos:
+        duplicado = len(ps) > 1
+        colide = sum(p.no_indice for p in ps) > 1
+        tem_sem_data = any(p.data_evento is None for p in ps)
+        for p in ps:
+            c = p.disputa.colaborador
+            flags = {"grupo_duplicado" if duplicado else "grupo_unitario"}
+            if colide:
+                flags.add("colide_no_indice")
+            if tem_sem_data:
+                flags.add("grupo_com_sem_data")
+            if p.pk in sem_data:
+                flags.add("admin_sem_ato_fora_do_horizonte_sem_data")
+            elegivel = p.pk in candidatos and not (
+                horizonte_diverge or p.pk in vetadas or p.pk in sem_competencia
+            )
+            if p.pk in candidatos:
+                flags.add("silencio_elegivel_na_leitura" if elegivel else "silencio_barrado")
+            if p.pk in vetadas:
+                flags.add("veto_k6")
+            if p.pk in sem_competencia:
+                flags.add("competencia_indeterminada")
+            if horizonte_diverge and p.pk in candidatos:
+                flags.add("horizonte_diverge")
+            s.marcar(c, p.data_evento, p.pk, flags, positivo=duplicado or elegivel)
+
+
+def bloco_3(s):
+    from chamados.catalogo.motivos import FAMILIA_BATIDA, motivos_da_familia
+    from chamados.juizes import perguntas_corrigiveis
+    from chamados.models import DecisaoPergunta, PerguntaDisputa
+    from core.models import LogAuditoria
+    from ponto.turnos import batidas_apuraveis
+
+    ini, fim = s.env
+
+[truncado em 20000 de 49521 caracteres]
+
+## 13/12 19:20 · sessao 7575aae29d2f · COBPARC-FUROS-LEITOR-PARCIAL · censo · origem=Code
+
+RESUMO: achado | bloqueia 3 | proximo: fechar as tres respostas de lei antes de abrir o construtor | onde: app/folha/causas.py:79
+
+# Dossiê — COBPARC-FUROS-LEITOR-PARCIAL
+
+A entrada como **OBRA** está demonstrada para o diagnóstico. O filtro atual descarta a parcial carimbada antes de contar previstos e furos. A sonda encontrou **52 dias previstos omitidos em 17–36 colaboradores**, **23 dias com furo nominal omitido em 11–22**, e **8 dias cuja inclusão mudou a palavra da causa em 5–8**. Só a empresa 2 em novembro teve **10 colaboradores distintos** com furo omitido, atingindo o limiar da obra. A troca isolada do filtro também muda quais casos chegam às heurísticas de causa. É aí que a proposta do anexo precisa de corte. (`app/folha/causas.py:39–46`, `app/folha/causas.py:79–108`, `CLAUDE.md:233–238`, `x_medida.txt:17–39`)
+
+## 1. Mapa curto
+
+`classificar_causa` devolve `causa`, `evidencia`, `dias_previstos` e `dias_furo` para o plano de ação do fechamento. O fechamento materializa o resultado para a lista do DP e para o Retrato. Hoje, a parcial rotulada `ausencia` fica em `uteis`, pode contribuir com órfãs e minutos realizados, e fica fora de `prev` e `furo`. (`app/folha/causas.py:1–8`, `app/folha/causas.py:28–46`, `app/folha/causas.py:84–85`, `app/ponto/services/fechamento.py:1316–1328`, `app/ponto/services/fechamento_lista.py:124–126`, `app/folha/retrato_folha.py:1153–1174`)
+
+| Ordem atual | Resposta e papel da parcial hoje |
+|---|---|
+| Grade ausente ou isenção | `indeterminado` ou `sem_furo`, ambos com `0/0`, antes de ler os dias. (`app/folha/causas.py:32–37`) |
+| Sem previsão | `sem_escala` ou `sem_previsao_escala`. Minutos e células da parcial ficam fora de `_preve`, mas sua órfã pode escolher a segunda palavra. (`app/folha/causas.py:39–64`) |
+| Régua com classe reconhecida | A classe do vínculo de referência da janela escolhe a causa depois de `_preve`. A parcial hoje pode deixar a janela sem previsão e impedir que se chegue à régua. (`app/folha/causas.py:13–20`, `app/folha/causas.py:56–70`, `app/ponto/services/fechamento.py:1061–1064`, `app/ponto/services/fechamento.py:1320–1327`) |
+| Sem furo nominal entre os previstos | `orfa_isolada` até dois dias com órfãs, `indeterminado` acima disso, depois `realizado_zero` ou `sem_furo`. A parcial já pesa em órfãs e realizado, mas seus minutos previstos e suas pontas apagadas ficam fora. (`app/folha/causas.py:72–90`) |
+| Com furo e sem veredito da régua | Em ordem, `adesao_zero`, `escala_fase_nao_declarada`, `dias_trocados`, `falta_real`. Furo e fase da parcial ficam fora. A órfã da parcial já pode impedir `adesao_zero`, mas só órfã de `folga` abre `dias_trocados`. (`app/folha/causas.py:41–46`, `app/folha/causas.py:92–108`) |
+
+## 2. Censo de leitores e escritores
+
+Há três contagens homônimas relevantes. O JSON conta dias do diagnóstico. A coluna mensal `dias_previstos` conta `trabalho` **e** `ausencia` para prontidão. O ranking conta linhas de `FuroDiario` que têm marcos furados. (`app/folha/causas.py:39–46`, `app/ponto/services/fechamento.py:1292–1296`, `app/folha/export.py:1176–1183`, `app/escala/services/furos_diarios.py:176–181`)
+
+| Leitor | Efeito da obra e uso do valor |
+|---|---|
+| **Lista do fechamento, tela inicial e lote** | `montar_resumos` passa o JSON gravado. A célula mostra a palavra, usa a evidência no tooltip e publica a palavra como valor da coluna. Palavra e evidência podem mudar após regravar. Os dois contadores do JSON ficam dentro do objeto e só aparecem quando a frase os inclui. Uso de conferência. (`app/ponto/views.py:1063–1075`, `app/ponto/views.py:1172–1174`, `app/ponto/services/fechamento_lista.py:124–126`, `app/templates/ponto/_fech_linha.html:29–32`, `app/templates/ponto/_fech_lote.html:8`) |
+| **Lavrador do Retrato, tela, PDF e Raio-X** | `_causas_gravadas` extrai somente `causa`. Para item já classificado como `furo_espelho`, a palavra escolhe o `tipo`. Após nova lavra, podem mudar a pílula, sua contagem e as linhas do recorte filtrado. Status, motivo, datas e saldo vêm de outras entradas. O comando soma status no relatório e grava as linhas em `--apply`. Tela, PDF e Raio-X leem o recorte do Retrato. (`app/folha/retrato_folha.py:416–427`, `app/folha/retrato_folha.py:629–675`, `app/folha/retrato_folha.py:1153–1174`, `app/folha/retrato_folha.py:1215–1255`, `app/folha/management/commands/lavrar_retrato_folha.py:65–79`, `app/folha/views_retrato.py:196–200`, `app/folha/views_retrato.py:260`, `app/folha/views_retrato.py:394–419`, `app/folha/views_retrato.py:520`) |
+| **Prontidão da lista** | O número fica igual. `prontidao` compara a **coluna mensal** com zero e usa as horas previstas como denominador. O classificador escreve outro valor, dentro do JSON. (`app/ponto/services/fechamento_lista.py:89`, `app/folha/export.py:1176–1211`, `app/ponto/services/fechamento.py:1323–1331`) |
+| **Retenção, TXT, PDF dos retidos e PDF de validação** | O diagnóstico deixa os números e a seleção dessas portas intactos pelo código. O bloqueio `furo_espelho` vem de `motivos_retencao_celula`. O TXT seleciona os itens `entra` e monta rubricas. O PDF dos retidos usa os itens e dias do preview. O vínculo com valor efetivamente entregue está **[nao verificado]**. (`app/folha/export.py:802–858`, `app/folha/export.py:1093–1105`, `app/folha/export.py:1448–1454`, `app/folha/views.py:826–847`, `app/folha/views.py:855`, `x_medida.txt:17–39`) |
+| **Ranking web/PDF e listas de pendências** | A contagem própria fica igual. `ranking_colabs` agrega e ordena `dias_furo` de `FuroDiario`. O ranking web e PDF exibem a razão, e as listas exibem o número. A seleção dos retidos de cadastro usa `classificar_export` em separado. (`app/escala/services/furos_diarios.py:176–181`, `app/escala/services/furos_diarios.py:231–236`, `app/templates/relatorios/ranking_furos.html:58–72`, `app/relatorios/views.py:1704–1739`, `app/relatorios/views_pend.py:23–26`, `app/relatorios/views_pend.py:55–96`, `app/templates/relatorios/pendencias_cadastro.html:50`, `app/templates/relatorios/pendencias_espelho.html:50`) |
+| **Comandos de recálculo, comparação e restauração** | `recalcular_fechamento` soma e compara `CAMPOS`, inclusive a coluna mensal, e seu `fechamentos_mexidos` pode deixar passar uma mudança só na causa. As fotos de `aplicar_09_corte_b`, `aplicar_09_he_intra`, os diffs `diff_col900`, `diff_passivo_s84`, `diff_janela_he_total` e os snapshots/restores leem a coluna mensal. `e6_piso_autopsia` a imprime. `mapa_divergencia` soma e cruza um conjunto local homônimo. Esses números ficam iguais com a troca no classificador. (`app/ponto/management/commands/aplicar_09_corte_b.py:71–78`, `app/ponto/management/commands/aplicar_09_corte_b.py:204–205`, `app/ponto/management/commands/aplicar_09_he_intra.py:43–48`, `app/ponto/management/commands/aplicar_09_he_intra.py:125–128`, `app/ponto/management/commands/recalcular_fechamento.py:54–66`, `app/ponto/management/commands/recalcular_fechamento.py:153–166`, `app/ponto/management/commands/diff_col900.py:38–45`, `app/ponto/management/commands/diff_passivo_s84.py:42–50`, `app/ponto/management/commands/diff_janela_he_total.py:87–115`, `bin/snapshot_relavratura_10_2026.py:22–31`, `bin/snapshot_o263_comp10.py:38–58`, `bin/diff_o118_col221.py:23–38`, `app/ponto/management/commands/e6_piso_autopsia.py:124`, `app/ponto/management/commands/mapa_divergencia.py:235–262`) |
+| **Hash e Pauta DP** | O hash inclui a causa inteira e a coluna mensal. Uma alteração só no JSON pode mexer no hash e acionar a conferência de concorrência do comando de Pauta. O comparador numérico da Pauta usa `CAMPOS`, que deixa o JSON fora, e uma mudança só nele não cria aviso automático por `_publicar_movimento_exportado`. Essa comparação protege a escrita da Pauta. (`app/ponto/portas/regen_exportada.py:37–38`, `app/ponto/portas/regen_exportada.py:56–91`, `app/ponto/services/fechamento.py:613–624`, `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:111–130`, `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:185–190`) |
+| **Testes** | Leitura direta do resultado em `test_causas`, `test_causas_sem_previsao`, fronteira do remap e razão das sobras. O teste do vínculo espiona a entrada da régua. Os testes do Retrato verificam a tabela de causas, o tipo gravado e a ausência de segunda chamada. Os de ranking conferem a contagem própria. Os de fechamento, export e recálculo exercitam a coluna mensal. São asserções e fixtures, sem efeito financeiro em execução de produção. (`app/folha/tests/test_causas.py:22–85`, `app/folha/tests/test_causas_sem_previsao.py:38–69`, `app/escala/tests/test_fronteira_remap.py:45–78`, `app/ponto/tests/test_razao_sobra_leitores.py:330–338`, `app/ponto/tests/test_semselo5_causa_espelho_pelo_vinculo_da_janela.py:42–66`, `app/folha/tests/test_retrato_folha_quadros.py:292–311`, `app/folha/tests/test_retrato_folha_quadros.py:1343–1373`, `app/folha/tests/test_retrato_folha_tela2.py:580–584`, `app/escala/tests/test_furos_diarios.py:87`, `app/ponto/tests/test_o48_sem_celula_nao_e_zero.py:178–210`, `app/folha/tests/test_porta_do_export.py:540`, `app/ponto/tests/test_o208_contador_do_recalculo.py:32`) |
+
+**Escritores.** `classificar_causa` monta as chaves do JSON. `recalcular_fechamento_mes` atribui a causa, atribui `None` se o classificador falhar e persiste pelo `save()` de aberto ou pelo `update()` dos demais. A mesma porta deriva a coluna mensal de `_dt_trab` e usa `None` quando a grade fica sem resposta. O modo em memória entrega o objeto inteiro ou o recorte de `CAMPOS`. `restaurar_fechamento` aceita esses campos por nome e repõe valores conhecidos. Os scripts históricos de restore também escrevem a coluna via `CAMPOS`. O lavrador escreve `RetratoFolha.linhas`, e `apurar` escreve a base `FuroDiario` do ranking. O `dias_previstos` do propositor é `len(prev)` da proposta de escala e viaja no seu payload, com fonte própria. (`app/folha/causas.py:28–46`, `app/ponto/services/fechamento.py:1292–1345`, `app/ponto/services/fechamento.py:1357–1415`, `app/ponto/services/fechamento.py:1664–1704`, `app/ponto/services/fechamento.py:2097–2112`, `bin/restore_relavratura_10_2026.py:34–80`, `bin/restore_o263_comp10.py:27–50`, `app/folha/management/commands/lavrar_retrato_folha.py:77–79`, `app/escala/services/furos_diarios.py:53–57`, `app/escala/services/propositor.py:558–589`, `app/api/views_mensageria.py:2036`)
+
+## 3. O que muda nos ramos que leem `prev`
+
+| Ramo | Com a inclusão isolada | Resposta pela lei |
+|---|---|---|
+| `_preve` | Só uma parcial com minutos lavrados ou células já tira a janela de `sem_escala` ou `sem_previsao_escala` e permite consultar a régua. | Correto para a pergunta sobre previsão. A parcial conserva a previsão do dia. O carimbo sozinho, sem minutos ou células, continua insuficiente para `_preve`. (`app/folha/causas.py:47–70`, `app/chamados/juizes.py:494–504`, `app/docs/LEIS.md:97`) |
+| `realizado_zero` | Os minutos previstos da parcial passam a abrir o ramo. Com uma ponta dispensada e outra pendente, `n_furo=0` e realizado zero já bastam para escrever “células ok”. | O zero de realizado tem sentido próprio. A pendência da ata continua indeterminada e a dispensa continua sem batida. A evidência atual e a pílula `nao_bate` exigem resposta no item 10.1. (`app/folha/causas.py:79–90`, `app/ponto/services/cartorio.py:970–983`, `app/escala/services/leitor_celula.py:173–203`, `app/folha/retrato_folha.py:283–285`, `app/docs/LEIS.md:97`, `app/docs/LEIS.md:131`) |
+| `adesao_zero` | Uma ou mais parciais furadas podem completar `n_furo == n_prev`, mesmo com batida casada e sem órfãs. Uma parcial sem furo também pode quebrar a igualdade antiga. | A igualdade mede dias com algum marco apagado. Ela é insuficiente para afirmar “nenhuma batida” ou escolher `nao_bate`. Item 10.2. (`app/folha/causas.py:41–46`, `app/folha/causas.py:92–95`, `app/folha/retrato_folha.py:283–287`, `app/docs/LEIS.md:97`, `app/docs/LEIS.md:122`) |
+| `sem_ancora` | A parcial pode passar a contar na evidência e levar a `escala_fase_nao_declarada`, se alcançar o ramo depois da régua e de `adesao_zero`. | Correto ler a fase já declarada na ata. A entrada nova expõe a precedência de `adesao_zero` no caso anterior. (`app/folha/causas.py:66–70`, `app/folha/causas.py:92–99`, `app/ponto/services/cartorio.py:763–779`, `app/escala/services/leitor_celula.py:546–553`, `app/docs/LEIS.md:73`, `app/docs/LEIS.md:97`) |
+| `dias_trocados` e residual `falta_real` | O furo da parcial pode abrir `dias_trocados` com órfã na folga e aumentar o número na evidência. Sem órfã na folga, pode abrir `falta_real`. | A ata sustenta a existência dos fatos em cada dia. Um marco apagado com batida no mesmo dia não prova “previsto sem batida”, troca de dias ou falta do dia. O Retrato traduz as palavras para `folga` e `falta`. Item 10.2. (`app/folha/causas.py:100–108`, `app/folha/retrato_folha.py:278–287`, `app/docs/LEIS.md:122`) |
+
+## 4. `missing` nas duas grades
+
+- **Montador.** Na parcial aprovada com período, a posição antes `missing` cujo marco previsto cai dentro do período vira `missing=False`, `hora=None`, `status=None`, `dispensada=<tipo>`. Fora do período, a posição sem batida continua `missing=True` na grade viva. A integral limpa as posições. `sem_periodo` conserva as posições e segue como cadastro. O teto pertence à lavra. (`app/escala/utils.py:1290–1313`, `app/escala/utils.py:1341–1384`, `app/ponto/services/cartorio.py:1596–1608`, `app/docs/CORTES.md:478`)
+- **Ata e leitor.** O cartório grava a dispensada com `acesa=True`, sem `luz`, e leva `dispensada`. Uma cobrada vencida e apagada tem `acesa=False` e volta como `missing=True`. Uma cobrada pendente tem `acesa=None` e volta como `missing=False`, sem hora, com `acesa_lavrada=None`. A ata agregada conserva `n_missing`, mas perde a identidade do marco. (`app/ponto/services/cartorio.py:626–627`, `app/ponto/services/cartorio.py:713–759`, `app/ponto/services/cartorio.py:970–983`, `app/escala/services/leitor_celula.py:170–233`)
+- **Dado suficiente.** `ausencia_parcial_cobra_o_resto` basta para reconhecer o **dia** carimbado. `_miss` basta para contar dias com ao menos um `missing` na projeção lavrada. A afirmação de que houve batida, de que todas as células estão resolvidas ou de que o período está cadastrado exige ler os respectivos sinais já publicados. A ata sem carimbo fica fora da ampliação. O leitor transporta o carimbo da ata e não consulta a ausência atual para completar o passado. (`app/chamados/juizes.py:494–504`, `app/folha/causas.py:23–25`, `app/escala/services/leitor_celula.py:173–233`, `app/escala/services/leitor_celula.py:558–579`)
+
+## 5. Leis herdadas
+
+- **L-002, L-061 e L-099.** Ler a mesma autoridade e a lâmpada lavrada. Corrigir a divergência do leitor. Cadastro e batida têm tratamento pelo seu dono. (`app/docs/LEIS.md:60`, `app/docs/LEIS.md:97`, `app/docs/LEIS.md:124`)
+- **L-006, L-088, L-089 e L-103.** O período é cadastro. Furo é marco em aberto. Falta exige dia previsto sem trabalho e sem justificativa. Ausência com efeito só alcança dia de trabalho. Zero de realizado sem par é zero declarado. Os cortes **COBERTURA-PARCIAL-PERIODO**, **COBERTURA-ABONO-DO-PERIODO** e **PARCIAL-BORDA-V2-2511** fixam a ida a cadastro sem horas, a virada pelo dia de início e a borda inclusiva do marco previsto. (`app/docs/LEIS.md:64`, `app/docs/LEIS.md:122–123`, `app/docs/LEIS.md:131`, `app/docs/CORTES.md:478`, `app/docs/CORTES.md:489`, `app/docs/CORTES.md:664`)
+- **L-070, L-110, L-121 e L-124.** Caso que morde, resposta primeiro pela regra, reconstrução da competência aberta pela porta quando couber e horizonte para frente com passado em foto até fato novo. **SEM-SELO-CAUSA-ESPELHO-09** e **RESPOSTAS-TOPO-2710-1720** tratam de um precedente delimitado de causa/hash e vínculo de referência. (`app/docs/LEIS.md:99`, `app/docs/LEIS.md:138`, `app/docs/LEIS.md:144–147`, `app/docs/CORTES.md:468`, `app/docs/CORTES.md:471`, `app/docs/CORTES.md:521`)
+- **L-092 e L-113 com DINHEIRO 2.** A distinção vigente é a guarda da competência, detalhada no item 8. (`app/docs/LEIS.md:127`, `app/docs/LEIS.md:160–161`)
+
+## 6. Contrato de entrada e escala
+
+Uma janela inclusiva de **um colaborador por competência**, pelo corte de sua empresa. O insumo é `grade_do_fechamento` → `grade_da_celula` → `CelulaDia.ata`. A régua é a `regua_classe` do vínculo de referência da janela. A unidade do resultado é **dia do turno**. Várias pontas apagadas somam um dia furado. Para a ampliação, entram `trabalho` e parcial reconhecida pelo predicado existente. Isentos saem antes da conta. `fora_envelope` e `fora_vinculo` ficam fora de `uteis`. Integral, folga, falta aprovada e `sem_celula` ficam fora de `prev`. A porta trata uma janela toda sem célula dentro do vínculo como sem resposta. (`app/folha/export.py:329–338`, `app/escala/services/leitor_celula.py:487–526`, `app/ponto/services/fechamento.py:1061–1064`, `app/ponto/services/fechamento.py:1289–1296`, `app/ponto/services/fechamento.py:1323–1345`, `app/folha/causas.py:10`, `app/folha/causas.py:23–46`, `app/chamados/juizes.py:494–504`)
+
+A escala observada é empresas **2, 3 e 4**, competências **10–12/2026**, parciais carimbadas, fora os isentos. A empresa 3 e dezembro da empresa 4 tiveram universo vazio no recorte de causa. As faixas de pessoas são limites a partir dos subtotais mensais por empresa. A união exata, as atas sem carimbo, a distribuição das trocas por ramo e o dinheiro entregue estão **[nao verificado]**. Houve **zero** cruzamentos com TXT vigente nos dias publicados e o recorte de emissão sem data veio vazio. (`x_medida.txt:17–39`, `app/folha/export.py:668–706`)
+
+## 7. Matriz RED
+
+Montar a grade a partir da **ata real**, usando um cenário de escala, batidas e ausência como o teste de marco dentro/fora do período. Para o teto, passar pela lavra e pelo leitor. A população nominal da sonda foi agregada, então os cenários abaixo são reproduções de regra. Execução dos REDs e dos mutantes **[nao verificado]**. (`app/ponto/tests/test_cobparc_marco_no_periodo.py:124–204`, `app/ponto/services/cartorio.py:1596–1608`, `app/escala/services/leitor_celula.py:541–565`, `x_medida.txt:17–39`)
+
+| RED | Entrada → resposta da regra | Mutante que cai |
+|---|---|---|
+| 1 | Normal completo + parcial aprovada com uma ponta dentro do período e outra vencida e apagada, sem veredito de escala → **2 previstos, 1 furo**, com a ponta descoberta identificada. O anexo propõe `falta_real`, que é a queda atual após incluir o dia. A palavra de apresentação depende de 10.2. (`app/ponto/tests/test_cobparc_marco_no_periodo.py:176–194`, `app/folha/causas.py:39–46`, `app/folha/causas.py:92–108`) | Restaurar filtro só por `trabalho`; excluir a parcial inteira ao ver uma dispensada. |
+| 2 | Mesmo normal + ausência integral → **1 previsto, 0 furos**. Repetir com parcial isento → **0/0**, `sem_furo`. (`app/folha/causas.py:35–43`, `app/escala/utils.py:1380–1382`) | Admitir qualquer `ausencia`; passar pelo filtro antes de respeitar a isenção. |
+| 3 | Parcial com entrada dispensada e saída sem luz, antes do teto e no instante inclusivo de vencimento → **1/0** antes, **1/1** no teto. Antes, pendência fica indeterminada e dispensa fica sem hora. A palavra de zero fica em 10.1. (`app/ponto/services/cartorio.py:925–955`, `app/ponto/services/cartorio.py:970–983`, `app/escala/services/leitor_celula.py:173–203`) | Contar `hora=None` como furo, ou tratar `acesa=None` como apagada. |
+| 4 | Uma parcial com previsão lavrada, uma batida casada e outra ponta cobrada apagada, sem órfãs → **1/1**; existe batida e existe furo. Repetir com classe `FASE_INVERTIDA` → **1/1**, `escala_fase_deslocada`. (`app/folha/causas.py:13–20`, `app/folha/causas.py:56–70`, `app/folha/causas.py:92–95`, `app/docs/LEIS.md:122`) | Conservar a afirmação “nenhuma batida” pela igualdade dos dias; deixar `_preve` fora da ampliação; deslocar a precedência da régua. |
+| 5 | Normal completo + parcial furada com `sem_ancora` lavrado → **2/1**, `escala_fase_nao_declarada`. Repetir sem `sem_ancora`, com órfã de folga e batida casada 
+
+[truncado em 20000 de 27770 caracteres]
 
 ## 13/12 19:16 · sessao b27f690bd358 · - · - · origem=Ronald (tmux)
 
@@ -698,493 +1271,4 @@ RESUMO: bloqueia 1 | fila 3 | proximo: alinhar a frase ao alcance do pedido comu
 
 **RED.** O anexo registra candidata verde e quatro falhas pelos motivos esperados: frase antiga, recusa, prazo `None` e transição ausente. Os quatro patches passaram em `git apply --check`. A linha `volta rc=0` só informa o retorno. Execução independente na base e suíte Django [nao verificado]. `x_red.txt:1` `x_red.txt:2` `x_red.txt:3` `x_red.txt:4` `x_red.txt:5` `x_red.txt:6` `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:4`
 
-## 13/12 18:35 · sessao dff3bef1073d · - · - · origem=Ronald (tmux)
-
-- **B3/C3, BLOQUEIA.** O atestado perde a publicação positiva e trata `cadastro_zero` sem aviso gravado como lista limpa. A cura fica no `medir → concluir → lavrar → estado_da_porta`, transportando dia, base inclusive zero e estado, e declarando `NÃO MEDIDO` quando falta evidência. O RED em 11/2026 passa C30 sem dia pelo mensal, classificador e selo com outro colaborador apto, e confere as três recusas. Mata `continue` no retido sem aviso, base lida de trabalhado e carimbo que descarta prova positiva. A conta por família fica na bateria e na fatia 2/4. `app/folha/porta_export.py:585` · `app/folha/porta_export.py:669` · `app/folha/porta_export.py:797` · `app/folha/porta_export.py:889` · `app/folha/porta_export.py:1385` · `app/folha/porta_export.py:1495` · `x_contrato_v5_2.md:246` · `x_contrato_v5_2.md:249`
-- **B4, BLOQUEIA.** Comercial 6x1, 08–16, sem pausa declarada, janela ativa, batidas 08:00/16:30 e `sim` produzem estaticamente T510/base480/HE30/intra60. O teto lê base 480 menos previsto 480 e a porta compara com HE30 e veta. Manter a 7ª testemunha legada no seu domínio e tirar a comparação incompatível do veto PAR, mantendo diagnóstico e prova financeira independente. O mutante reinsere esse diagnóstico em `falhas_proprias`. Execução ponta a ponta [nao verificado]. `app/escala/models.py:603` · `app/escala/utils.py:2385` · `app/ponto/motor_calculo_v2.py:2023` · `app/ponto/motor_calculo_v2.py:2091` · `app/ponto/motor_calculo_v2.py:2233` · `app/ponto/motor_calculo_v2.py:3676` · `app/ponto/motor_calculo_v2.py:3825` · `app/folha/porta_export.py:371` · `app/folha/porta_export.py:789` · `x_contrato_v5_2.md:248`
-- **C4, BLOQUEIA na entrega obrigatória.** C16/C17 Partido e C26 Partido noturno exigem a conta pela regra e P9. A exigência adicional de reproduzir exatamente cada geometria injetada pelo juiz em lavra integral é extra. C06 com PKs invertidos cobra o filtro. C27 aceita a composição 60/245. A unicidade no banco impede as batidas simultâneas que essas exigências adicionais pressupõem. C30a/b/c exigem lote → fechamento → foto TXT, inclusive no caso `cadastro_zero` sem data. O produtor natural de C30a sem injeção fica [nao verificado]. C19 exige chamador de produção, e o selo atual aceita referência. O RED do TXT deve isolar lista não vazia com `valor=0` nas três portas. P9 e os rótulos distintos de C38 seguem obrigatórios. `app/docs/LEIS.md:159` · `app/ponto/models.py:109` · `app/ponto/tests/test_par_pelo_turno_he_c31.py:43` · `app/ponto/tests/test_par_pelo_turno_he_c22.py:102` · `app/ponto/tests/test_par_pelo_turno_he_c26.py:106` · `app/ponto/tests/test_par_pelo_turno_he_c27.py:108` · `app/ponto/tests/test_par_pelo_turno_he_c25.py:125` · `app/ponto/tests/test_par_pelo_turno_he_c26.py:73` · `app/ponto/tests/test_par_pelo_turno_he_c30.py:47` · `x_contrato_v5_2.md:241` · `x_contrato_v5_2.md:246` · `x_contrato_v5_2.md:247`
-- **Dois vermelhos.** No recorte reduzido, o fuzz cura no produto ao retirar a serialização de `identidade_batida` em célula e ata. Os únicos leitores da chave nova são testes, e a identidade interna do juiz segue em `turnos.py:56`. O riscado falha porque o mesmo aviso de 6 min chega com `identidade_par` e `instante_batida`. Se o transporte mínimo conserva esses campos, a cura é comparar os quatro campos do aviso no teste e preservar as asserções de riscado e de conta. `app/escala/utils.py:328` · `app/ponto/services/cartorio.py:751` · `app/escala/tests/test_grade_fuzz.py:96` · `app/ponto/motor_calculo_v2.py:2159` · `app/ponto/services/espelho.py:737` · `app/colaboradores/tests/test_relogio_riscado_calendario.py:155`
-- **Laço.** O gatilho histórico fica [nao verificado] porque o anexo só traz nomes e o recibo da inteira prova duas falhas em uma volta. **REDUZIR ESCOPO** vem da ordem explícita do aval. `CLAUDE.md:204` · `x_laudos_anteriores.txt:1` · `x_vizinhos.txt` [nao verificado] · `x_aval.txt:1`
-
-## 13/12 18:32 · sessao 788b7d98378f · FILA-LIVRE · leitura · origem=Code
-
-RESUMO: achado | bloqueia 6 | proximo: executar a sonda na cópia de ensaio | onde: app/chamados/services/fio.py:1480
-
-```python
-import sys
-
-sys.dont_write_bytecode = True
-
-import logging
-import re
-from collections import Counter, defaultdict
-from contextlib import redirect_stderr, redirect_stdout
-from datetime import date, datetime, time, timedelta
-from functools import lru_cache
-from importlib import import_module
-from types import SimpleNamespace
-from unittest.mock import patch
-
-from django.db import DatabaseError, connection, transaction
-from django.db.models import BooleanField, Case, OuterRef, Q, Value, When
-from django.utils import timezone
-
-NV = "[nao verificado]"
-COMPETENCIAS = ((10, 2026), (11, 2026), (12, 2026))
-UM_DIA = timedelta(days=1)
-AGORA = timezone.now()
-HOJE = timezone.localdate(AGORA)
-
-
-class FalhaDeLeitura(BaseException):
-    def __init__(self, tipo):
-        self.tipo = tipo
-
-
-class Descarte:
-    def write(self, texto):
-        return len(texto)
-
-    def flush(self):
-        pass
-
-
-def somente_leitura(executar, sql, params, many, contexto):
-    # A transação READ ONLY também é imposta pelo PostgreSQL.
-    if not re.match(r"^\s*(SELECT|WITH|SHOW|SAVEPOINT|RELEASE|ROLLBACK)\b", sql, re.I):
-        raise FalhaDeLeitura("ComandoForaDaLeitura")
-    if re.search(r"\bFOR\s+(?:NO\s+KEY\s+)?UPDATE\b|\bFOR\s+(?:KEY\s+)?SHARE\b", sql, re.I):
-        raise FalhaDeLeitura("BloqueioDeLinha")
-    try:
-        return executar(sql, params, many, contexto)
-    except DatabaseError as erro:
-        # Preserva a falha mesmo quando o leitor da aplicação captura Exception.
-        raise FalhaDeLeitura(type(erro).__name__) from erro
-
-
-def falha_registrada(_logger, _operacao, erro, **_contexto):
-    # app/core/observ.py:73 — leva a falha ao resultado, sem publicar o log.
-    raise FalhaDeLeitura(type(erro).__name__) from erro
-
-
-@lru_cache(maxsize=1)
-def usuario_sistema_lido():
-    # app/core/utils.py:6 — lê a identidade que o juiz espera, sem inicializá-la.
-    from django.contrib.auth.models import User
-
-    try:
-        return User.objects.only("pk").get(username="sistema")
-    except User.DoesNotExist as erro:
-        raise FalhaDeLeitura(type(erro).__name__) from erro
-
-
-def observar(funcao, *args, campo=None):
-    # app/chamados/juizes.py:525 e app/chamados/services/disputa_emissao.py:47
-    # Os dois leitores têm except best-effort. O trace se limita ao corpo chamado.
-    observado = None
-
-    def eventos(frame, evento, arg):
-        nonlocal observado
-        if evento == "exception" and isinstance(arg[1], Exception):
-            raise FalhaDeLeitura(type(arg[1]).__name__) from arg[1]
-        if evento == "return" and campo is not None:
-            observado = frame.f_locals.get(campo)
-        return eventos
-
-    def entrar(frame, evento, _arg):
-        if evento == "call" and frame.f_code is funcao.__code__:
-            return eventos
-        return None
-
-    anterior = sys.gettrace()
-    try:
-        sys.settrace(entrar)
-        resposta = funcao(*args)
-    finally:
-        sys.settrace(anterior)
-    return resposta, observado
-
-
-class Contagem:
-    def __init__(self):
-        self.unidades = set()
-        self.colabs = set()
-        self.dias = set()
-        self.sem_dia = set()
-        self.referencias_sem_turno = set()
-        self.grupos = set()
-
-    def incluir(self, cid, dia, unidade, referencia, grupo):
-        self.unidades.add(unidade)
-        self.colabs.add(cid)
-        if dia is None:
-            self.sem_dia.add(unidade)
-            if referencia is not None:
-                self.referencias_sem_turno.add((cid, referencia))
-        else:
-            self.dias.add((cid, dia))
-        if grupo is not None:
-            self.grupos.add(grupo)
-
-    def resumo(self, entregue):
-        return {
-            "unidades": len(self.unidades),
-            "colaboradores_distintos": len(self.colabs),
-            "colab_dias_turno_distintos": len(self.dias),
-            "colab_dias_turno_em_competencia_exportada": len(self.dias) if entregue else 0,
-            "unidades_sem_dia_do_turno": len(self.sem_dia),
-            "colab_datas_de_referencia_sem_turno": len(self.referencias_sem_turno),
-            "colab_datas_de_referencia_em_competencia_exportada": (
-                len(self.referencias_sem_turno) if entregue else 0
-            ),
-            "grupos_indice_distintos": len(self.grupos),
-        }
-
-
-class Sonda:
-    def __init__(self):
-        from chamados.services.vigia_fio import _em_operacao
-        from colaboradores.queries import empresas_visiveis
-        from folha.export import competencia_entregue
-        from folha.models import ExportacaoDominio, anotar_vigencia, so_vigentes
-        from ponto.janelas import janela_fechamento
-
-        # app/chamados/services/vigia_fio.py:282,556
-        self.empresas = {e.pk: e for e in _em_operacao(empresas_visiveis())}
-        self.janelas = {
-            (eid, mes, ano): janela_fechamento(mes, ano, empresa)
-            for eid, empresa in self.empresas.items()
-            for mes, ano in COMPETENCIAS
-        }
-        self.dados = defaultdict(Contagem)
-        self.secoes = {}
-
-        registros = ExportacaoDominio.objects.filter(
-            empresa_id__in=self.empresas, mes__in=(10, 11, 12), ano=2026,
-        ).only("empresa_id", "mes", "ano", "gerado_em", "invalidada_em")
-        vigentes = defaultdict(list)
-        for reg in so_vigentes(anotar_vigencia(list(registros))):
-            vigentes[reg.empresa_id, reg.mes, reg.ano].append(reg)
-        self.entregas = {
-            chave: competencia_entregue(*chave, exportacoes=vigentes[chave])
-            for chave in self.janelas
-        }
-
-    def secao(self, universo, *casos):
-        self.secoes[universo] = casos
-
-    def chave(self, colab, dia):
-        from ponto.janelas import janela_atual
-
-        if dia is None or colab.empresa_id not in self.empresas:
-            return None
-        _, fim = janela_atual(dia, self.empresas[colab.empresa_id])
-        chave = (colab.empresa_id, fim.month, fim.year)
-        return chave if chave in self.janelas else None
-
-    def marcar(self, secao, colab, dia, *casos, unidade=None, referencia=None, grupo=None):
-        chave = self.chave(colab, dia if dia is not None else referencia)
-        if chave is None:
-            return
-        if unidade is None:
-            unidade = (colab.pk, dia)
-        for rotulo in ("universo", *casos):
-            self.dados[chave, secao, rotulo].incluir(
-                colab.pk, dia, unidade, referencia, grupo,
-            )
-
-    def publicar(self, item):
-        if not self.janelas:
-            print({"item": item, "universo": "universo vazio"}, flush=True)
-            return
-        for chave in sorted(self.janelas):
-            eid, mes, ano = chave
-            for secao, casos in self.secoes.items():
-                base = {
-                    "item": item, "empresa_id": eid,
-                    "competencia": f"{mes:02d}/{ano}", "recorte": secao,
-                }
-                universo = self.dados[chave, secao, "universo"]
-                entregue = self.entregas[chave]
-                if not universo.unidades:
-                    print({**base, "universo": "universo vazio"}, flush=True)
-                    continue
-                print({**base, "universo": universo.resumo(entregue)}, flush=True)
-                print({
-                    **base, "resultado": {
-                        caso: self.dados[chave, secao, caso].resumo(entregue)
-                        for caso in casos
-                    },
-                }, flush=True)
-
-
-def perguntas(sonda):
-    from chamados.models import PerguntaDisputa
-
-    return PerguntaDisputa.objects.filter(
-        disputa__colaborador__empresa_id__in=sonda.empresas,
-    )
-
-
-def carregar_perguntas(qs):
-    return qs.select_related(
-        "disputa__colaborador__empresa", "celula",
-        "chamado_destino__celula", "disputa__chamado__celula",
-    ).prefetch_related("decisoes")
-
-
-def envelope(sonda):
-    return (
-        min(ini for ini, _ in sonda.janelas.values()),
-        max(fim for _, fim in sonda.janelas.values()),
-    )
-
-
-def bloco_1(s):
-    from chamados.juizes import _celula_furada, dia_sem_trabalho
-    from chamados.services.materializacao import _coberto_por_ausencia
-    from colaboradores.models import Colaborador
-    from ponto.catalogo.ausencias import parciais_vigentes
-    from ponto.models import Ausencia
-    from ponto.services.lastro import marcos_apagados
-    from ponto.turnos import (
-        CargaDaJanela, _pelo_efeito, _q_cobertura, cobre_parte_do_dia,
-        dia_do_turno_da_celula,
-    )
-
-    sec = "parcial_vencedora_na_cobranca"
-    s.secao(sec, "ambos_calam", "ambos_calam_com_prova_no_rotulo_de_ausencia",
-            "a_cala_b_acusa", "a_cala_b_sem_resposta", "b_cala_a_nao")
-    parciais = parciais_vigentes()
-    for eid, mes, ano in s.janelas:
-        ini, fim = s.janelas[eid, mes, ano]
-        ids = _pelo_efeito(Ausencia.objects.filter(
-            colaborador__empresa_id=eid, tipo__in=parciais,
-        ), "cobranca").filter(_q_cobertura(ini, fim)).order_by().values("colaborador_id")
-        colabs = list(Colaborador.objects.filter(pk__in=ids).select_related("empresa"))
-        carga = CargaDaJanela(colabs, ini, fim)
-        for colab in colabs:
-            for data, ausencia in carga.cobertura(colab, "cobranca").items():
-                if not cobre_parte_do_dia(ausencia, parciais=parciais):
-                    continue
-                dia = dia_do_turno_da_celula(data)
-                a = _coberto_por_ausencia(colab, dia)
-                b, _ = observar(_celula_furada, colab, dia.isoformat())
-                casos = []
-                if a and b is False:
-                    casos.append("ambos_calam")
-                    cel = carga.celula(colab.pk, data)
-                    if (
-                        cel is not None and cel.trabalha is not False
-                        and (cel.ata or {}).get("tipo_dia") == "ausencia"
-                        and dia_sem_trabalho(cel)
-                        and marcos_apagados(cel, incluir_sem_par=True, apenas_apagados=True)
-                    ):
-                        casos.append("ambos_calam_com_prova_no_rotulo_de_ausencia")
-                if a and b is True:
-                    casos.append("a_cala_b_acusa")
-                if a and b is None:
-                    casos.append("a_cala_b_sem_resposta")
-                if not a and b is False:
-                    casos.append("b_cala_a_nao")
-                s.marcar(sec, colab, dia, *casos)
-
-
-def bloco_2(s):
-    from chamados.catalogo.query import texto_pergunta_com_data
-    from chamados.juizes import ausencia_parcial_cobra_o_resto
-    from chamados.models import DisputaSupervisao
-    from chamados.services.disputa_emissao import MOTIVOS_DATADOS_SET, _data_furo_da_grade
-    from colaboradores.models import Colaborador
-    from escala.models import CelulaDia
-    from escala.services.leitor_celula import grade_da_celula
-    from folha.causas import classificar_causa
-    from ponto.services.fechamento import vinculo_de_referencia
-    from ponto.turnos import CargaDaJanela, dia_do_turno_da_celula
-    from relatorios.furos import contagem_de_marcos, marcos_apagados
-
-    s.secao("causa", "omite_previsto", "omite_furo_nominal", "muda_causa",
-            "furo_sem_marco_nominal_na_grade")
-    s.secao("emissao_sem_data", "leitor_sem_data", "leitor_devolve_dia")
-    parciais_com_furo = defaultdict(set)
-    for chave, (ini, fim) in s.janelas.items():
-        eid, _, _ = chave
-        ids = CelulaDia.objects.filter(
-            colaborador__empresa_id=eid, data__range=(ini, fim),
-            ata__cobertura_parcial=True,
-        ).order_by().values("colaborador_id")
-        colabs = list(Colaborador.objects.filter(pk__in=ids).select_related("empresa"))
-        carga = CargaDaJanela(colabs, ini, fim)
-        for colab in colabs:
-            cels = carga.celulas_de(colab.pk, ini, fim)
-            escalas = carga.vinculos_de(colab.pk)
-            grade = grade_da_celula(
-                colab, ini, fim, celulas={d: c for (_, d), c in cels.items()},
-                escalas=escalas,
-            )
-            if grade["isento_ponto"]:
-                continue
-            esc = vinculo_de_referencia(colab.pk, ini, fim, escalas, cels)
-            regua = {"classe": getattr(esc, "regua_classe", "") or ""}
-            atual = classificar_causa(grade, regua=regua)
-            for i, linha in enumerate(grade["dias"]):
-                if not ausencia_parcial_cobra_o_resto(linha):
-                    continue
-                dia = dia_do_turno_da_celula(linha["data"])
-                _, furados = contagem_de_marcos(linha)
-                if furados:
-                    parciais_com_furo[colab.pk].add(dia)
-                # Mede a sensibilidade do classificador ao rótulo com o resto da grade intacto.
-                dias = list(grade["dias"])
-                dias[i] = dict(linha, tipo_dia="trabalho")
-                contraste = classificar_causa(dict(grade, dias=dias), regua=regua)
-                casos = []
-                if contraste["dias_previstos"] > atual["dias_previstos"]:
-                    casos.append("omite_previsto")
-                if contraste["dias_furo"] > atual["dias_furo"] and marcos_apagados(
-                    linha["celulas"], linha["marcos"],
-                ):
-                    casos.append("omite_furo_nominal")
-                if contraste["causa"] != atual["causa"]:
-                    casos.append("muda_causa")
-                if furados and not marcos_apagados(linha["celulas"], linha["marcos"]):
-                    casos.append("furo_sem_marco_nominal_na_grade")
-                s.marcar("causa", colab, dia, *casos)
-
-    disputas = DisputaSupervisao.objects.filter(
-        colaborador_id__in=parciais_com_furo,
-    ).select_related("colaborador__empresa", "chamado")
-    for disputa in disputas.iterator(chunk_size=500):
-        motivos = [
-            motivo for motivo in set(disputa.motivos or ()) & MOTIVOS_DATADOS_SET
-            if texto_pergunta_com_data(motivo, disputa.contexto) is None
-        ]
-        if not motivos:
-            continue
-        resposta, dia = observar(_data_furo_da_grade, disputa, campo="ref")
-        if dia not in parciais_com_furo[disputa.colaborador_id]:
-            continue
-        caso = "leitor_sem_data" if resposta is None else "leitor_devolve_dia"
-        for motivo in motivos:
-            s.marcar("emissao_sem_data", disputa.colaborador, dia, caso,
-                     unidade=(disputa.pk, motivo))
-
-
-def bloco_3(s):
-    from chamados.management.commands.backfill_decisoes_pergunta import admin_decidiu_sem_ato
-    from chamados.models import PerguntaDisputa
-    from chamados.services.fio import perguntas_sobre_batida_retratada
-
-    s.secao("retratadas", "admin_sem_ato")
-    s.secao("familia_do_indice", "em_grupo_duplicado", "grupo_pre_horizonte",
-            "grupo_misto", "grupo_colide_0053", "grupo_com_linha_sem_referencia",
-            "em_grupo_duplicado_e_admin_sem_ato")
-    migracao = import_module("chamados.migrations.0053_pergunta_unica_por_familia")
-    indice = next(c for c in PerguntaDisputa._meta.constraints
-                  if c.name == "pergunta_unica_por_episodio")
-    retratadas = perguntas_sobre_batida_retratada()["pks"]
-    sem_ato = set(admin_decidiu_sem_ato(pks=retratadas))
-    linhas = list(perguntas(s).filter(pk__in=retratadas)
-                  .select_related("disputa__colaborador__empresa").annotate(
-                      elegivel_0053=Case(When(indice.condition, then=Value(True)),
-                                          default=Value(False), output_field=BooleanField()),
-                  ))
-    grupos = defaultdict(list)
-    for p in linhas:
-        s.marcar("retratadas", p.disputa.colaborador, None,
-                 *(("admin_sem_ato",) if p.pk in sem_ato else ()),
-                 unidade=p.pk, referencia=p.data_evento)
-        if p.motivo in migracao.MOTIVOS_BATIDA:
-            grupos[p.batida_origem_id, p.motivo].append(p)
-
-    for chave, membros in grupos.items():
-        elegiveis = sum(p.elegivel_0053 for p in membros)
-        pre = sum(p.data_evento is not None and p.data_evento < migracao.HORIZONTE_DO_FATO
-                  for p in membros)
-        grupo_casos = []
-        if len(membros) > 1:
-            grupo_casos.append("em_grupo_duplicado")
-            if pre == len(membros):
-                grupo_casos.append("grupo_pre_horizonte")
-            if pre and elegiveis:
-                grupo_casos.append("grupo_misto")
-            if elegiveis >= 2:
-                grupo_casos.append("grupo_colide_0053")
-            if any(p.data_evento is None for p in membros):
-                grupo_casos.append("grupo_com_linha_sem_referencia")
-        for p in membros:
-            casos = list(grupo_casos)
-            if grupo_casos and p.pk in sem_ato:
-                casos.append("em_grupo_duplicado_e_admin_sem_ato")
-            s.marcar("familia_do_indice", p.disputa.colaborador, None, *casos,
-                     unidade=p.pk, referencia=p.data_evento, grupo=chave)
-
-
-def bloco_4(s):
-    from chamados.juizes import perguntas_corrigiveis, q_respondida_com_texto
-    from chamados.models import DisputaSupervisao
-    from ponto.turnos import batidas_apuraveis
-
-    sec = "respondidas_com_origem_fora_da_apuracao"
-    s.secao(sec, "corrigiveis", "corrigiveis_conversa")
-    candidatas = perguntas(s).filter(
-        q_respondida_com_texto(), data_evento__range=envelope(s),
-        batida_origem__isnull=False,
-    ).exclude(batida_origem_id__in=batidas_apuraveis(None).order_by().values("pk"))
-    por_disputa = defaultdict(list)
-    for p in candidatas.select_related("disputa__colaborador__empresa").iterator(chunk_size=500):
-        if s.chave(p.disputa.colaborador, p.data_evento):
-            por_disputa[p.disputa_id].append(p)
-    for disputa in DisputaSupervisao.objects.filter(pk__in=por_disputa):
-        corrigiveis = set(perguntas_corrigiveis(disputa).values_list("pk", flat=True))
-        for p in por_disputa[disputa.pk]:
-            casos = []
-            if p.pk in corrigiveis:
-                casos.append("corrigiveis")
-                if p.conversa:
-                    casos.append("corrigiveis_conversa")
-            s.marcar(sec, p.disputa.colaborador, None, *casos,
-                     unidade=p.pk, referencia=p.data_evento)
-
-
-def bloco_5(s):
-    from chamados.catalogo.motor import VIVOS
-    from chamados.reconciliador import no_ato_de_aprovar, retencao_da_retratacao
-    from ponto.models import Justificativa
-    from ponto.turnos import dia_do_turno_da_celula
-
-    sec = "justificativas_aprovadas"
-    s.secao(sec, "sem_autor", "sem_instante", "sem_autor_ou_instante", "origem_viva",
-            "sem_autor_ou_instante_e_origem_viva", "origem_viva_retida",
-            "origem_viva_sem_retencao_nesse_leitor")
-    qs = Justificativa.objects.filter(
-        colaborador__empresa_id__in=s.empresas, status="aprovada",
-        data_turno__range=envelope(s),
-    ).select_related("colaborador__empresa", "chamado_origem")
-    for j in qs.iterator(chunk_size=500):
-        colab = j.colaborador
-        dia = dia_do_turno_da_celula(j.data_turno)
-        if not s.chave(colab, dia):
-            continue
-        casos = []
-        if j.aprovada_por_id is None:
-            casos.append("sem_autor")
-        if j.aprovada_em is None:
-            casos.append("sem_instante")
-        sem_trilha = bool(casos)
-        if sem_trilha:
-            casos.append("sem_autor_ou_instante")
-        ch = j.chamado_origem
-        if ch is not None and ch.status_local in VIVOS:
-            casos.append("origem_viva")
-            if sem_trilha:
-                casos.append("sem_autor_ou_instante_e_origem_viva")
-            with no_ato_de_aprovar(j.pk):
-                retida = retencao_da_retratacao(ch)
-            casos.append("origem_viva_retida" if retida else
-                         "origem_viva_sem_retencao_nesse_leitor")
-      
-
-[truncado em 20000 de 40191 caracteres]
-
-_3116 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3118 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
