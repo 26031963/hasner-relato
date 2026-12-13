@@ -1,7 +1,16 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 21:41** · publicado em **12/12/2026 21:41** (UTC-3)
+> Ultima resposta processada: **12/12/2026 21:44** · publicado em **12/12/2026 21:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 21:44 · sessao 5fb97f80a3d1 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
+
+Implementei a c39 e registrei a entrega em [app/r.md:1](/home/ronald/wt-codex-saida-noturna-no-dia-certo-213907/app/r.md:1). O alcance do fato ocupado lê a resposta composta, o vigia carrega as decisões em lote e o dublê compartilhado passou a devolver as sete listas e `total=0`. [juizes.py:2005](/home/ronald/wt-codex-saida-noturna-no-dia-certo-213907/app/chamados/juizes.py:2005) [vigia_fio.py:880](/home/ronald/wt-codex-saida-noturna-no-dia-certo-213907/app/chamados/services/vigia_fio.py:880) [test_e4a2_c5_memoria.py:130](/home/ronald/wt-codex-saida-noturna-no-dia-certo-213907/app/chamados/tests/test_e4a2_c5_memoria.py:130) [nao verificado]
+
+- **Mutante de leitura:** passar a pergunta crua a `pergunta_respondida` inverte os dois resultados esperados entre `sem_resposta` e `corrigiveis`. O caso de texto na coluna sem carimbo foi semeado por `update`, pois a porta de escrita rejeita esse par. [test_a27_recusa_com_dono.py:999](/home/ronald/wt-codex-saida-noturna-no-dia-certo-213907/app/chamados/tests/test_a27_recusa_com_dono.py:999) [fio.py:2073](/home/ronald/wt-codex-saida-noturna-no-dia-certo-213907/app/chamados/services/fio.py:2073)
+- **Mutante de consultas:** retirar `prefetch_related('decisoes')` do vigia deve quebrar a igualdade entre as contagens para uma e três perguntas da mesma competência. O teste também exige uma consulta à tabela de decisões em cada medição. [test_a27_recusa_com_dono.py:1029](/home/ronald/wt-codex-saida-noturna-no-dia-certo-213907/app/chamados/tests/test_a27_recusa_com_dono.py:1029) [nao verificado]
+
+Passaram 39 testes locais em memória, e um ensaio com o compositor e o juiz reais confirmou as duas inversões do mutante de leitura. **[nao verificado]** Execução dos novos REDs e mutantes com ORM, contagem SQL observada, suíte inteira c39 e efeito em produção. [app/r.md:13](/home/ronald/wt-codex-saida-noturna-no-dia-certo-213907/app/r.md:13) [nao verificado]
 
 ## 12/12 21:41 · sessao 28adb8f3d0e1 · LIMPEZA-1-1212-0850 · verificador · origem=Code
 
@@ -967,38 +976,4 @@ A regra da tabela é o `exclude(conversa=False, data_evento__range=...)`. Com **
 | **Duas recusadas sem terminal** | O estado nasce no acumulado anterior à c38 e já estava na fila contratual da volta. Lote e passivo podem manter ambas prontas. Enquanto ambas continuarem recusando, a guarda pode manter a disputa aberta a cada tentativa. A guarda só lê. Dinheiro errado, exportada alterada e corrupção silenciosa nesse caso [nao verificado]. `app/chamados/services/materializacao.py:2417` · `app/chamados/services/passivo_validado.py:617` · `app/chamados/tests/test_a27_recusa_com_dono.py:423` · `x_laudo_c37.md:58` |
 | **Coluna bruta e acervo** | Os leitores herdados incluem validação, fecho do chamado, lavra, passivo, reabertura histórica da tranca e o contador antigo por dono. A validação pode agendar recálculo pelo **dia do pedido**, enquanto o plantio usa o **instante declarado**. O Vigia novo mede o terminal legado sem lastro, e o POST corrige com trilha a parte elegível. A existência de conversa com carimbo histórico de tranca, o efeito financeiro e o saneamento do acervo fechado ou trancado ficam [nao verificado]. `app/chamados/services/validacao.py:829` · `app/chamados/models.py:391` · `app/chamados/models.py:417` · `app/chamados/veredito_lavrado.py:286` · `app/chamados/services/passivo_validado.py:620` · `app/chamados/services/competencia_trancada.py:290` · `app/chamados/services/vigia_fio.py:833` · `app/chamados/services/vigia_fio.py:871` · `app/chamados/juizes.py:1997` · `app/chamados/services/disputa_emissao.py:1730` |
 
-## 12/12 21:02 · sessao 9f039839c357 · EMENDA-V3-1212-2015 · verificador · origem=Code
-
-RESUMO: verde | proximo: colher as provas do rito pétreo e da próxima volta das seis obras | onde: CLAUDE.md:301 [nao verificado]
-
-**0. Os três bloqueios da e1 estão fechados pelo texto gravado.** [x_laudo_e1.md:1]
-
-| Bloqueio da e1 | Cura gravada |
-|---|---|
-| Achado fora do escopo podia sumir | A sessão confere **todo** achado recebido, inclusive fora de 5(e), e registra classe, motivo, destino e evidência. O saldo fora do marco segue ao ESMERIL. `.claude/skills/cura-e-selos/SKILL.md:42–46` · `CLAUDE.md:168` |
-| Fila podia inflar o B3 | A sessão registra um veredito por **chamada**. `procedente` exige `N > 0` confirmado. Só fila ou improcedência dá `descartado`. O código valida o identificador e o hash da resposta e conta as chamadas cujo último veredito é `procedente`. `.claude/skills/cura-e-selos/SKILL.md:47–48` · `bin/disjuntor.py:1563–1566` · `bin/disjuntor.py:1586–1594` · `bin/disjuntor.py:1694–1696` |
-| Pré-verificação limpa com inteira pendente ficava sem saída | Com `N=M=0` e nenhum portão reprovado, a saída é `verde \| fila 0`. A inteira pendente vai em `proximo:` e continua exigida antes do opus final e do pouso. `.claude/skills/codex-e-agentes/SKILL.md:61–67` · `.claude/skills/suite-e-pistas/SKILL.md:20–25` · `.claude/skills/cura-e-selos/SKILL.md:50–51` · `CLAUDE.md:172` |
-
-**1. Gravado contra o texto conferido.** Os sete arquivos da cópia batem com os hashes de destino de `x_diff.patch`. O texto de e2 incorpora literalmente T1, T2 e T3. `x_diff.patch` · `x_texto_e2.md:3–14`
-
-| Item | Comparação |
-|---|---|
-| (a) PRINCÍPIO 7b | Igual ao conferido. `CLAUDE.md:158–170` |
-| (b) CODEX 5(b) | T1 amplia a triagem a todo achado e exige destino. T2 acrescenta o registro por chamada. O restante do bloco confere. `.claude/skills/cura-e-selos/SKILL.md:42–50` |
-| (c) Verificador | As duas substituições conferem. Dinheiro remete aos itens 1 e 2, e a triagem fica no corpo do handback. `.claude/agents/verificador.md:17–26` |
-| (d) RESUMO | T3 troca a condição do verde e manda nomear o portão pendente em `proximo:`. Os outros formatos e a colheita conferem. `.claude/skills/codex-e-agentes/SKILL.md:61–71` |
-| (e) Lápide e selo | O item (1) histórico e o literal retirado da 7b estão na Lápide 73. O ID entrou no `.ref`. Em memória, os 879 hashes bateram com o composto de `CLAUDE.md` e das 16 skills. Retirar `Duvida bloqueia.` deixou um hash sem par. `app/docs/LAPIDES.md:817–824` · `bin/tests/claude_md_regras.ref:59` · `bin/tests/claude_md_linhas.ref:769` · `bin/tests/test_claude_md_regras_preservadas.sh:93–97` · `bin/tests/test_claude_md_regras_preservadas.sh:116–128` |
-
-**2. Corte, PROIBIDOS e PRONTO.** O texto cumpre o corte e preserva DINHEIRO 1, exportada, inteira verde e B3. O diff deixa `bin/mao_unica.py` e `bin/disjuntor.py` intactos. O juiz devolveu mão dupla por caminho para os sete arquivos. O rito pétreo exige opus final e `APROVA-DIFF` de todo modo, e os `.ref` em `bin/` acionam a cobrança do recibo antes da decisão do B3 por caminho. `x_corte.txt:1` · `CLAUDE.md:158–174` · `CLAUDE.md:301` · `.claude/skills/dinheiro-e-exportacao/SKILL.md:20–39` · `bin/mao_unica.py:220–237` · `bin/disjuntor.py:2378–2390` · `bin/disjuntor.py:2460`
-
-O **PRONTO textual** está na cópia. A conferência anterior à construção pelo wrapper, a autoria pelo opus, o vínculo com o hash informado, a execução do selo de host, o opus final independente, o recibo, o pouso próprio e a aplicação em INTERVALO, DIA, SAÍDA, FOLHA, PAR e HOOK-STOP-9G estão **[nao verificado]**. O texto conferido situa a aplicação na primeira volta nova após o pouso da emenda. A cópia registra que a HOOK v13 já tinha sido colhida e disparado o LAÇO. `x_corte.txt:1` · `CLAUDE.md:297–305` · `app/docs/RELATO.md:3688` · `.claude/skills/raias-e-pouso/SKILL.md:46–49`
-
-**3. Compatibilidade e leitores.** Zero contradições bloqueantes no conjunto das skills e no `CLAUDE.md`. A prova por porta de produção ou dado real vale para a triagem da LEI-AKITA 6. RED, bateria obrigatória, vermelho de contrato em 20/20, PARADA 2–4 e LAÇO conservam seus gatilhos. A autoria pelo opus nesta obra vem do corte específico. `x_corte.txt:1` · `CLAUDE.md:22–25` · `CLAUDE.md:162–172` · `CLAUDE.md:189–218` · `.claude/skills/estrutural/SKILL.md:13` · `.claude/skills/cura-e-selos/SKILL.md:49–57` · `.claude/skills/paradas-e-avais/SKILL.md:20–34`
-
-Os leitores continuam compatíveis. A colheita em um Bash usa o rc e a primeira linha, mantém `onde:` para o LAÇO e abre o corpo nas condições escritas. A conferência de aval conserva `verde|vermelho`, e o escritor exige a chamada real para gravar verde. O B3 lê `APROVADO` ou `REPROVADO` na primeira linha do handback e busca o selo no corpo. `.claude/skills/codex-e-agentes/SKILL.md:61–71` · `.claude/skills/relato-e-pendentes/SKILL.md:28–38` · `CLAUDE.md:212–218` · `bin/disjuntor.py:3595–3606` · `bin/disjuntor.py:688–712` · `bin/disjuntor.py:772–788`
-
-**4. Regras vivas perdidas.** Nenhuma encontrada no diff. A regra substituída está na Lápide 73. Permanecem o motivo do improcedente, a lista quando não há opus, o reexame da fila pelo opus e a saída restrita aos itens com problema. `app/docs/LAPIDES.md:817–824` · `.claude/skills/cura-e-selos/SKILL.md:42–48` · `.claude/agents/verificador.md:19–23`
-
-**5. Decisão de um achado.** Sim. Primeiro se verificam os bloqueios. Dinheiro errado, competência exportada, corrupção ou mistura silenciosa, falta de volta, regressão criada pela volta, bug provado no caminho, entrega obrigatória ou PRONTO faltante e dúvida bloqueiam. Reprodução só em memória com ausência de produtor demonstrada segue para o saldo se nenhum outro critério bloquear. Órfão deixado pela volta sai no mesmo commit. Fora do marco vai ao ESMERIL. CADASTRO e BATIDA vão ao admin. Só saldo elegível de ESTRUTURA vira fatia da mesma obra, com `fatia k/N` fora da identidade. `CLAUDE.md:162–170` · `.claude/agents/verificador.md:19–20` · `.claude/skills/cura-e-selos/SKILL.md:23–25` · `.claude/skills/cura-e-selos/SKILL.md:42–50`
-
-_2588 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2589 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
