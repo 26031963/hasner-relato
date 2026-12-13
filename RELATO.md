@@ -5152,6 +5152,10 @@ DESPACHO LIMPEZA-1-1212-0850: lei_bateria -> Codex leitura
 - 17:08 colhido LOST-UPDATE-AUSENCIA construtor_c9/r.rc (17:08 rc=0): commit aa1da41a3, so testes; o limite mora no banco (trava 1 s, comando 6 s), num auxiliar unico usado por c4 e c7. Recorte_c9 no ar: os mesmos 21 mutantes mais 2 do auxiliar, o que pendurava vai primeiro; o verif_c9 sai sozinho se der verde
 - 17:11 colhido PAR-PELO-TURNO construtor_he_c37/r.rc (17:10 rc=0): commit 28e105399, tres curas de producao com RED e mutante; sobram 2 que o Codex nao mede sem ambiente, mypy e a 56a consulta do calendario. Diagnostico proprio no ar, na base e na raia (diag_he_c37)
 - 17:12 colhido PAR-PELO-TURNO construtor_he_c38/r.rc (17:11 rc=0): 14 arquivos so de teste na raia; nenhum numero da regra mudou. Falta curar sombra, F3b, B22, mypy, consulta extra, catracas e mapa
+- 17:17 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN host_m4/r.rc (17:15 rc=1): 15 de 16 selos verdes; o esmeril_turno_censo e a divida da main, ja liberada por B3-COMBOIO-LIBERA-1312-1345; 16 de 19 mutantes caem, os 3 vivos cobrem o destino das setas, que o laco tirou do selo
+- 17:17 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_m4/r.rc (rc=0): bloqueia 1 (m3 = 3, sem LACO), duas linhas do indice. DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: construtor_m5 -> Codex construtor, so app/docs/LEIS.md, conferindo de uma vez todas as linhas que citam simbolo
+- 17:17 PUXADA SELOS-DE-HOST-VERMELHOS-NO-MAIN -> vaga livre (construtor_m5)
+- 17:19 SAIDA-NOTURNA-NO-DIA-CERTO: inteira_c58 colhida verde (20.157 testes, rc 0, recibo 1213163454_050248a7). Juncao sobre a candidata da ORIGEM (27c0731d1) sem conflito e com o mesmo diff de codigo da arvore testada; arvore 553f3b2e. Opus final aberto. O B3 da obra esta armado desde 04:43 (3 voltas procedentes): com o laudo aprovado, a pergunta sobe ao Ronald.
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
 |---|---|---|
@@ -9802,6 +9806,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 17:18:15 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a815231e34 (706 car., na trilha privada)
 
 **13/12 17:11:13 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:bafef9b87c (490 car., na trilha privada)
 
