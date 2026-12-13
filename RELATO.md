@@ -5223,6 +5223,16 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_m9 -> Codex verificador
 DESPACHO RC1-1-AUSENCIA-SEM-COMPROVANTE: c1 -> Codex construtor
 DESPACHO FILA-LIVRE: sonda da RC1-5 -> Codex leitura escreve, a sessao confere e roda na copia de ensaio
 PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
+- 18:27 colhido PAR-PELO-TURNO verif_he_c42b/r.rc (18:25 rc=0): 7 bloqueios e 3 de fila em leitores e dinheiro; varios ja estavam na main, a triagem pelo contrato v5.2 sai junto com a parte A
+- 18:27 colhido O143 DOSSIE/r.rc (18:25 rc=0): 13 pessoas, 45 de 46 dias fora da lista; cabe na lista e na pauta que ja existem, sem mecanismo novo
+- 18:26 recebido ESCADA-PELA-COTA-1312-1825 (PROMPTS; item novo no BACKLOG). Cota 7d agora 89%
+DESPACHO ESCADA-PELA-COTA-1312-1825: conferencia unica -> Codex | construtor pelo rito da petrea depois do verde
+- 18:25 colhido PAR-PELO-TURNO verif_he_c42c/r.rc (18:24 rc=0): 5 bloqueios e 5 de fila nos gabaritos. O 1 cai: a pergunta citou RAMO2-LEI-A (03/12) sem a L-132 (11/12), que e posterior e o contrato v5.2 aplica ao C04
+DECIDIDO PELA LEI L-132: C04 fica 240 min em D e 240 em D+1, tambem com feriado em D | contestavel
+- 18:25 colhido FILA-LIVRE o168_legados/r.rc (18:24 rc=0): item 1 da O168 sem caso; a classe nova so foi medida na porta interna, falta medir no ato real (pessoas que passam pelas guardas do chamador) antes de subir a lei
+- 18:24 colhido SAIDA-NOTURNA-NO-DIA-CERTO pouso_c58/r.rc (18:24 rc=0): no ar em 41e8db7be, deploy verde e tres rotas provadas; docs do marco depois da LIMPEZA-3
+- 18:24 colhido SAIDA-NOTURNA-NO-DIA-CERTO inteira_pouso/r.rc (18:23 rc=0): inteira verde da arvore fe0e372cc; pouso_c58 segue na cadeia destacada
+- 18:24 colhido LIMPEZA-3-DISCO-1212-1318 inteira_pouso_h3/r.rc (18:23 rc=0): inteira verde; pouso_h3 depois da SAIDA-NOTURNA
 - 18:22 colhido LOST-UPDATE-AUSENCIA verif_c9/r.rc (18:20 rc=0): 2 bloqueios (eram 4 na c6, nao e laco): arquivo orfao quando a consulta do teto falha, e cron que conta transicao desfeita. Os dois conferidos no codigo
 - 18:22 colhido FILA-LIVRE entrada_1312_p10/r.rc (18:20 rc=0): 8 itens lidos; 2 fecham sem obra e 6 pedem numero de pessoas, estados no BACKLOG
 DESPACHO LOST-UPDATE-AUSENCIA: construtor_c10 (os dois bloqueios) -> Codex construtor
@@ -9896,6 +9906,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 18:27:21 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3ce1278bfb (801 car., na trilha privada)
 
 **13/12 17:25:46 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8cbe002c82 (1265 car., na trilha privada)
 
