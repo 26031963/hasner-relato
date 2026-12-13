@@ -1,7 +1,9 @@
-PAREI: ! CLEAR | espera Ronald
-RESPONDIDA por CONFERENCIA-MAO-DUPLA-1312-1940 (19:39): PAREI: ! CLEAR | espera Ronald
+PAREI: ! PAR-PELO-TURNO | espera Ronald -- a conferencia unica do aval PAR-REDUZ-1312-1945 voltou vermelha em um ponto, e o v6 nao foi escrito. O aval manda todo motor fora do 12x36 atual voltar ao numero da main; os avais DOIS-BANG-V3-1012-1520, LEI-DO-C9-NO-COMBOIO-1012-1657 e PAR-POUSO-1212-1925 mandam o sinal C9 (turno que passa do teto do dia) vir do juiz do turno em todos os leitores, Partido e Comercial inclusive. Na main, o teto ainda pode cortar esse turno em dois. A: a lei de 23/11 e o C9 valem tambem no Partido e no Comercial, como excecao a volta a main; a obra cresce de novo. B (recomendo): o v6 fica so no 12x36 atual; a lei de 23/11 e o C9 dos outros motores viram a fatia seguinte da PAR, com nome no BACKLOG, e a linha DESENHO do PAR-POUSO passa a dizer "nos leitores do 12x36 atual desde 2026-11". O resto do aval confere. Laudo logs/avais/PAR-REDUZ-1312-1945/r.md
+RESPONDIDA por RETOMA manual (19:46): PAREI: ! CLEAR | espera Ronald
+PAREI: ! CONFERENCIA-MAO-DUPLA-1312-1940 | espera Ronald -- a conferencia unica voltou vermelha: o aval cita so os quatro danos (dinheiro errado, exportada, dado corrompido, sem volta), mas hoje tambem barram o pouso a regressao criada pela volta, o bug provado no caminho, a entrega ou o PRONTO faltando, a duvida e a inteira vermelha. A (recomendo): esses seguem barrando, e so o resto dos achados de mao dupla vira lista; concorrencia, schema, multi-tenant e petrea ficam fora da regra nova. B: so os quatro danos barram, e obra com regressao ou bug provado pode pousar com lista. Minuta pronta da A em logs/avais/CONFERENCIA-MAO-DUPLA-1312-1940/r.md, secao 5
 AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 78% antes, 76% depois; detalhe na secao Disco do ESTADO
-PAREI: ! PAR-PELO-TURNO | espera Ronald -- o aval PAR-REDUZ-1312-1915 reduz a obra aos 8 casos medidos, mas todos sao das comps 08 a 10, que ele manda deixar na regra antiga; nas comps 11 e 12 a medida achou zero caso que muda. Ao pe da letra a obra pousa sem mudar conta nenhuma, e ficam sem destino a HE do 12x36 por jornada (HE-12X36-1212-1530) e a lei de 23/11. A: o v6 entrega essas duas leis desde a comp 11, so no 12x36 atual; os 8 casos viram aviso ao DP; os outros motores voltam a main. B: a PAR fecha so com o aviso, e cada lei vai para obra propria. Laudo logs/avais/PAR-REDUZ-1312-1915/r.md
+RESPONDIDA por CONFERENCIA-MAO-DUPLA-1312-1940 (19:39): PAREI: ! CLEAR | espera Ronald
+RESPONDIDA por PAR-REDUZ-1312-1945 (19:46, opcao A): PAREI: ! PAR-PELO-TURNO | espera Ronald -- o aval PAR-REDUZ-1312-1915 reduz a obra aos 8 casos medidos, mas todos sao das comps 08 a 10, que ele manda deixar na regra antiga; nas comps 11 e 12 a medida achou zero caso que muda. Ao pe da letra a obra pousa sem mudar conta nenhuma, e ficam sem destino a HE do 12x36 por jornada (HE-12X36-1212-1530) e a lei de 23/11. A: o v6 entrega essas duas leis desde a comp 11, so no 12x36 atual; os 8 casos viram aviso ao DP; os outros motores voltam a main. B: a PAR fecha so com o aviso, e cada lei vai para obra propria. Laudo logs/avais/PAR-REDUZ-1312-1915/r.md
 RESPONDIDA por clear_auto (19:30; tambem RETOMA-AUTO e RETOMA-VAGA): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por COLHE-AUTO (19:05): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (18:43): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (jobs destacados com rc em arquivo, sem agente nem espera armada; proximo passo de cada obra no PROXIMO.md dela)
@@ -5266,6 +5268,11 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 19:06 DESPACHO COLHE-AUTO: FILA-LIVRE/decide_1312g (decisao dos 8 itens medidos), ACORDA-NA-PORTA-USO/laudo_lote3_j4 (leitura da queda do lote 3) -> Codex
 - 19:06 colhido ACORDA-NA-PORTA-USO verif_j4/r.rc (18:55 rc=9): volta vermelha na bateria de selos, o executor do selo trocou a resposta de canal ('.40' x '0.40'), o lote 3 caiu e 183 de 184 unidades rodaram; o verificador nao saiu; causa [nao verificado], em leitura no Codex
 - 19:06 colhido FILA-LIVRE rodada_1312g/r.rc (19:02 rc=0): a sonda terminou na copia de ensaio; o item CXR-BECO-SEM-BATIDA-FORA-DA-LAVRA saiu com erro e ficou sem numero [nao verificado]; a decisao dos 8 pela ENTRADA-DE-OBRA esta no Codex
+- 19:49 colhido CONFERENCIA-MAO-DUPLA-1312-1940 logs/avais/CONFERENCIA-MAO-DUPLA-1312-1940/r.rc (19:41 rc=0): vermelha, pergunta no topo; ate a resposta vale o PRINCIPIO escrito
+- 19:49 DESPACHO PAR-PELO-TURNO: conferencia unica do aval PAR-REDUZ-1312-1945 -> Codex verificador | v6 com os 19 itens, encadeado na conferencia verde -> Codex leitura | conferencia do v6 -> sessao
+- 19:49 colhido COBPARC-FUROS-LEITOR-PARCIAL construtor_c1/r.rc (19:46 rc=0): commit 38d912f51; DESPACHO RED da base, 15 mutantes e volta do meio -> pista
+- 19:49 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN inteira_m10/r.rc (19:45 rc=0): verde, 20.161 testes, recibo 1213185218_9f18ef94; DESPACHO opus final da m10 -> opus
+- 19:51 colhido PAR-PELO-TURNO logs/avais/PAR-REDUZ-1312-1945/r.rc (19:50 rc=0): vermelha em 1 ponto (lei de 23/11 e C9 nos motores que voltam a main), pergunta no topo; superado PAR-PELO-TURNO escreve_v6b/r.rc (19:50 rc=9): o v6 nao saiu, espera a resposta
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
@@ -9988,6 +9995,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 19:48:38 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4e66e353fe (3237 car., na trilha privada)
 
 **13/12 19:40:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e2f441b27b (3057 car., na trilha privada)
 
