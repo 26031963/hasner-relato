@@ -1,6 +1,6 @@
 RESPONDIDA por COLHE-AUTO (19:05): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (18:43): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (jobs destacados com rc em arquivo, sem agente nem espera armada; proximo passo de cada obra no PROXIMO.md dela)
-AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 78% antes, 76% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 78% antes, 76% depois; detalhe na secao Disco do ESTADO
 RESPONDIDA por clear manual (17:50): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (jobs destacados com rc em arquivo, sem agente; docs do marco so se commitam depois da cadeia de pousos)
 DESENHO SAIDA-NOTURNA-NO-DIA-CERTO: lei=lampada 4a pergunta=a colisao so encerra a pergunta de marco com a lampada do proprio marco acesa, e sem ela a pergunta segue viva? sim app/chamados/models.py:3712
 RESPONDIDA por clear_auto (17:41): PAREI: ! CLEAR | espera Ronald
@@ -5225,6 +5225,14 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_m9 -> Codex verificador
 DESPACHO RC1-1-AUSENCIA-SEM-COMPROVANTE: c1 -> Codex construtor
 DESPACHO FILA-LIVRE: sonda da RC1-5 -> Codex leitura escreve, a sessao confere e roda na copia de ensaio
 PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
+- 19:10 DESPACHO PAR-REDUZ-1312-1915: conferencia do aval (uma passada), contrato v6, classificacao dos bloqueios e voltas -> Codex | motor dos 8 casos medidos na copia de ensaio -> sessao lanca o script | conferencia do v6 e opus final -> Code
+- 19:10 colhido PAR-PELO-TURNO construtor_he_c43c/r.rc (19:07 rc=0): bloqueia 6; curou 1, 2, 8, 16 e 19 e so escreveu teste para 3, 4, 5, 6, 7 e 9, porque o aval do motor nao ia no pedido; guardada sem commit em guardada_he_c43c/he_c43c.patch ate o v6 dizer se entra; a he_c44 nao abre
+- 19:10 colhido ACORDA-NA-PORTA-USO laudo_lote3_j4/r.rc (19:09 rc=0): defeito do selo test_censo_antes_da_vaga.sh:536, que ja vinha da base: a leitura com prazo de 1 s descarta o pedaco lido quando vence no meio da resposta; cura na leitura, com RED que forca o corte
+- 19:06 EV-NA-BRECHA-1611: a trava da fatia 1 caiu em 12/12 22:15 e ninguem retomou; sonda_r3 mede na copia de ensaio as 5 partes que faltavam (empresa 2 comp 10, empresas 3 e 4 comps 10 e 11)
+- 19:06 conferencia de vagas: 3 de 4 Codex em uso (PAR c43c, FILA-LIVRE, ACORDA); a 4a fica para os verificadores encadeados de ESPURIA, RC1-1, O143, TROCA-DE-POSTO, LOST-UPDATE e DP-LOTE. Travadas: INTERVALO, MOTOR-LE-O-TURNO, FOLHA-ONLINE e EC141 <- pouso da PAR; VAO <- 20/20
+- 19:06 DESPACHO COLHE-AUTO: FILA-LIVRE/decide_1312g (decisao dos 8 itens medidos), ACORDA-NA-PORTA-USO/laudo_lote3_j4 (leitura da queda do lote 3) -> Codex
+- 19:06 colhido ACORDA-NA-PORTA-USO verif_j4/r.rc (18:55 rc=9): volta vermelha na bateria de selos, o executor do selo trocou a resposta de canal ('.40' x '0.40'), o lote 3 caiu e 183 de 184 unidades rodaram; o verificador nao saiu; causa [nao verificado], em leitura no Codex
+- 19:06 colhido FILA-LIVRE rodada_1312g/r.rc (19:02 rc=0): a sonda terminou na copia de ensaio; o item CXR-BECO-SEM-BATIDA-FORA-DA-LAVRA saiu com erro e ficou sem numero [nao verificado]; a decisao dos 8 pela ENTRADA-DE-OBRA esta no Codex
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
