@@ -5237,6 +5237,13 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 19:21 colhido ACORDA-NA-PORTA-USO verif_j5/r.rc (19:20 rc=9): selo do censo passou; test_b3_solta_sozinho.sh saiu vermelho sem nenhuma linha de falha e sem a linha final, sinal de teto de 300 s por selo [nao verificado]; verif_j5b mede o selo sozinho e repete a volta na mesma arvore, sem mexer no teto
 - 19:21 colhido COBPARC-FUROS-LEITOR-PARCIAL DOSSIE/r.rc (19:20 rc=0): defeito confirmado, tres perguntas sobre a palavra mensal da causa; construtor nao abre ate a resposta
 - 19:21 DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: as tres perguntas pela lei viva -> Codex (PARADA 3)
+- 19:22 colhido FILA-LIVRE sondas_1312h/r.rc (19:21 rc=0): sonda dos sete itens escrita pelo Codex, so leitura (transacao READ ONLY, zero escrita no grep); rodada_1312h na copia de ensaio
+- 19:22 colhido RC1-1-AUSENCIA-SEM-COMPROVANTE volta_c2/r.rc (19:22 rc=0): volta do meio verde, candidata verde, 8 mutantes mortos; verif_c2 segue
+- 19:26 colhido COBPARC-FUROS-LEITOR-PARCIAL lei_c0/r.rc (19:25 rc=0): casos 1 e 2 decididos pela lei e tecnica (palavra `indeterminado` com o fato lavrado)
+- 19:26 DECIDIDO PELA LEI CORTE COBERTURA-PARCIAL-PERIODO (CORTES.md:478): parcial sem periodo conta em dias_previstos e nao em dias_furo, porque a batida dela nao e julgada e o dia e CADASTRO | contestavel
+- 19:26 DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: sonda que separa os 23 dias em com e sem periodo -> Codex; o construtor so abre se a obra ainda passar na ENTRADA-DE-OBRA
+- 19:26 colhido RC1-1-AUSENCIA-SEM-COMPROVANTE verif_c2/r.rc (19:26 rc=0): bloqueia 1 em app/ponto/models.py:588, mesmo arquivo e mesma contagem do verif_c1
+- 19:26 LACO RC1-1-AUSENCIA-SEM-COMPROVANTE: verif_c1 e verif_c2 param no mesmo ponto com 1 e 1; DESPACHO laco_c2 -> Codex leitura decide entre continuar, reduzir e redesenhar; sem construtor novo ate la
 - 19:06 EV-NA-BRECHA-1611: a trava da fatia 1 caiu em 12/12 22:15 e ninguem retomou; sonda_r3 mede na copia de ensaio as 5 partes que faltavam (empresa 2 comp 10, empresas 3 e 4 comps 10 e 11)
 - 19:06 conferencia de vagas: 3 de 4 Codex em uso (PAR c43c, FILA-LIVRE, ACORDA); a 4a fica para os verificadores encadeados de ESPURIA, RC1-1, O143, TROCA-DE-POSTO, LOST-UPDATE e DP-LOTE. Travadas: INTERVALO, MOTOR-LE-O-TURNO, FOLHA-ONLINE e EC141 <- pouso da PAR; VAO <- 20/20
 - 19:06 DESPACHO COLHE-AUTO: FILA-LIVRE/decide_1312g (decisao dos 8 itens medidos), ACORDA-NA-PORTA-USO/laudo_lote3_j4 (leitura da queda do lote 3) -> Codex
