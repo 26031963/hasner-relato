@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 13/12/2026 12:49:37.** Transcript: `7d491039-2a20-418e-a489-1c82d9dd16ff.jsonl` (11.4 MB). Acoes na janela: **165**.
+**Medido em 13/12/2026 12:55:16.** Transcript: `7d491039-2a20-418e-a489-1c82d9dd16ff.jsonl` (11.4 MB). Acoes na janela: **167**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 12:54:22 | Bash |  | `cd /home/ronald/saas-hasner; python3 /tmp/claude-1001/s/884857497107/scratchpad/rel.py "colhido DP-LOTE-SEM-TRAVA recorte_c5/r.rc (12:48 rc=00): recorte e candidata verdes; verif_c5 rodando" >/dev/null M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep - ...` |
+| 12:54:13 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/884857497107/scratchpad; grep -n "def _pertence_fila1\\|def _censo_nega\\|fora da fila 1" bin/disjuntor.py; L=$(grep -n "def _pertence_fila1" bin/disjuntor.py \| cut -d: -f1); sed -n "${L},$((L+45))p" bin/disjuntor.py \| cut -c1-200 python3 - <<'E' import sys;sys.path.insert(0,'bin') import disjuntor as d, inspect, hook_stop_fila1 as h for f in ('/ ...` |
 | 12:49:05 | Bash |  | `cd /home/ronald/saas-hasner; python3 bin/disjuntor.py --censo PAR-PELO-TURNO 2>&1 \| tail -3; echo "censo rc=$?"; cat logs/PAR-PELO-TURNO/construtor_he_c29/lanca.sh \| cut -c1-330 M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/r ...` |
 | 12:48:56 | Bash | Escreve o brief e o lançador da próxima volta da PAR e confere o censo | `cd /home/ronald/saas-hasner; P=logs/PAR-PELO-TURNO; D=$P/construtor_he_c29; mkdir -p $D $P/base_07659dc8a; git archive 07659dc8a1e28b35f52f50ba4f314a3a8640c048 app/escala app/ponto app/folha app/colaboradores/services app/relatorios app/templates/ponto/espelho.html app/templates/colaboradores/partials/_calendario_grade.html app/pautas/management \| tar -x -C $P/base_07659dc8a; du -sh $P/base_07659 ...` |
 | 12:48:06 | Bash |  | `cd /home/ronald/saas-hasner; sed -n 45,110p logs/PAR-PELO-TURNO/separa_c28/r.md \| cut -c1-1300` |
