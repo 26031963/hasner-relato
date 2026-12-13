@@ -3954,6 +3954,10 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 04:59 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l10/r.rc (04:58 rc=0): bloqueia 2, os dois por a fixture ler TMPDIR; prova pareada boa (trava vencida rc 1 na main, rc 0 na fatia; furo rc 0 nas duas).
 - 04:59 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: l10b -> Codex (molde fixo em /tmp, o bloco de recusa sai). PUXADA SELOS-DE-HOST-VERMELHOS-NO-MAIN -> vaga 4.
 - 04:59 colhido FILA-LIVRE sondas_1312/r.rc (04:24 rc=0): decisao registrada, PROXIMO atualizado.
+- 05:02 colhido O175 construtor_c1/r.rc (05:00 rc=0): c1 commitada b16373827; o comando confere os marcos por empresa e recusa o lote antes da 1a escrita; 9 mutantes aplicam. recorte_c1 (volta, base, mutantes) no ar, verificador Codex encadeado.
+- 05:03 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l10b/r.rc (05:02 rc=0): commitada 57daa9ae4, molde fixo em /tmp; prova pareada e verificador no ar.
+- 05:03 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l6e/r.rc (05:02 rc=0): commitada 8f8f28f93, C16 reprova juiz ausente; prova pareada e verificador no ar.
+- 05:03 colhido SELO-PERFORMANCE-RESPOSTA-NO-FUTURO recorte_c1/r.rc (05:01 rc=00): volta verde e 4 mutantes mortos; verificador Codex no ar.
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
