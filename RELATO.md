@@ -4269,6 +4269,13 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 11:34 LACO PAR-PELO-TURNO: porta_export.py bloqueava na he_c26b (7) e bloqueia na he_c27b (8); o Codex leitura decide entre continuar, reduzir e redesenhar antes de construtor novo
 - 11:34 DESPACHO PAR-PELO-TURNO: laco, triagem unica e contrato da he_c28 -> Codex leitura (laco_c27) | conferencia das citacoes e brief -> sessao | construcao -> Codex
 - 11:34 SELOS-LENTOS: linha do BACKLOG no contrato do aval 1115; fatia 2/2 registrada como SELOS-LENTOS-CENSO-300, sem vez ate 16/12 18:00, com o A/B medido; as duas copias do A/B removidas, patches guardados em logs/SELOS-LENTOS/ab_git
+- 11:53 colhido DP-LOTE-SEM-TRAVA verif_c4/r.rc (11:52 rc=0): bloqueia 2, os dois conferidos no codigo (signals.py:204 e test_dp_lote_rejeita_sob_trava.py:449); arquivo e contagem mudaram contra a c3d, o laco nao dispara
+- 11:53 DESPACHO DP-LOTE-SEM-TRAVA: c5 -> Codex construtor
+- 11:53 PUXADA DP-LOTE-SEM-TRAVA -> vaga 1
+- 11:53 colhido DP-LOTE-SEM-TRAVA construtor_c5/r.rc (11:53 rc=2): o wrapper recusou a copia 094500, com app/logs e app/media deixados pela suite; Codex nao chamado; relancado em copia limpa do mesmo commit
+- 11:54 colhido LOST-UPDATE-AUSENCIA recorte_c4/r.rc (11:54 rc=00): volta verde, candidata 64 testes OK, mutantes com falha; verif_c4 encadeado
+- 11:57 colhido SELOS-LENTOS medida_j1/r.rc (11:57 rc=0), os tres no sha cf04fba7d: vagas 241 s, B3 256 s, censo 348 s com teto de 420 s; load da VM 8
+- 11:57 DESPACHO SELOS-LENTOS: provas_j1 (residuo, recibo extra, D1 a D5 contra cf04fba7d) -> opus | verificador -> Codex
 - 11:49 colhido PAR-PELO-TURNO laco_c27/r.rc (11:46 rc=0): DECIDIDO PELA LEI CLAUDE.md 7b PARADA 3 (LACO) e L-095: REDUZIR a lista fechada de 10 curas; regua de pausa, realizado da grade e paridade da sombra seguem com os donos | contestavel. Citacoes conferidas em motor_calculo_v2.py:603, adaptador_motor.py:60-135, porta_export.py:412-418 e fechamento.py:981-990. Escolha tecnica dentro dela: faltando veredito em dia de competencia aberta, a lavra inteira do colaborador espera, com o motivo
 - 11:49 DESPACHO PAR-PELO-TURNO: he_c28 -> Codex construtor (brief com 10 curas, 105 vermelhos da volta e 24 da juncao; ruff e mypy localizados em motor_calculo_v2.py:21, :2084 e :2087)
 - 11:49 PUXADA PAR-PELO-TURNO -> vaga 1
