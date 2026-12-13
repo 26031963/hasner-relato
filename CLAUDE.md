@@ -155,11 +155,19 @@ Nao nasce script novo nem muda a volta: so se usa (rito da suite e da inteira em
 - BANCO SOMBRA (E2): so `bin/sombra.sh --refazer`, nunca scripts/restore_tenant.sh; SOMBRA-INCREMENTAL por `--incremental`, e `--cobre INI FIM` guarda o DIFF de folha; settings `config.settings.sombra`, container sem rede. SOMBRA-MASCARA-2 apaga a GEO: cron de geo se mede em PROD em dry, nunca na sombra. Dado pessoal: nao exportar.
 
 ## 7b. MODO DE TRABALHO (regras de conduta -- vivem AQUI, nao se repetem em prompt)
-PRINCIPIO (SIMPLIFICA-V3-2211-1726; historia: LAPIDES.md#lap-73). Manda sobre toda regra abaixo.
-  MAO UNICA bloqueia o pouso: grava dinheiro errado, mexe em competencia exportada, corrompe ou mistura dado em silencio, nao
-  tem volta. MAO DUPLA pousa com a lista do que falta; a rede e `bin/deploy.sh` + `git revert`. CLASSIFICACAO PADRAO: todo
-  diff que toca `ponto/`, `folha/`, fechamento, celula, export ou holerite e MAO UNICA; mao dupla so fora desses caminhos
+PRINCIPIO (SIMPLIFICA-V3-2211-1726, emendado pelo corte Ronald EMENDA-V3-1212-2015; historia: LAPIDES.md#lap-73). Manda sobre toda regra abaixo.
+  CLASSIFICACAO PADRAO: todo diff que toca `ponto/`, `folha/`, fechamento, celula, export ou holerite e MAO UNICA; mao dupla so fora desses caminhos
   (juiz unico `bin/mao_unica.py::mao_unica`, com motor, migrations e apagar arquivo que prod usa; diff ilegivel = mao unica).
+  A classificacao por caminho rege o rito proporcional e a aplicacao do B3 no merge, nos termos da PARADA 4.
+  O bloqueio do pouso se julga por achado. Bloqueia o achado que grava dinheiro errado, mexe em competencia exportada,
+  corrompe ou mistura dado em silencio ou nao tem volta. Bloqueiam a regressao criada pela volta, o bug provado no caminho
+  da fatia e a entrega obrigatoria ou o PRONTO da fatia nao cumpridos (L-096 e L-114 quando couberem).
+  Para este portao, o corte define a prova da LEI-AKITA 6 como reproducao por porta de producao ou por dado real.
+  Reproducao so em memoria, com ausencia de produtor nas portas de producao pertinentes demonstrada, segue o destino do saldo.
+  Duvida bloqueia.
+  Orfao deixado pela volta sai no mesmo commit pela L-111. Achado fora do marco segue o ESMERIL. CADASTRO e BATIDA vao
+  a lista do admin pela L-099. So saldo elegivel de ESTRUTURA vira fatia da mesma obra, com nome canonico e fatia k/N no
+  registro. Satisfeitos os demais portoes, a obra pousa com a lista do que falta. A rede e `bin/deploy.sh` + `git revert`.
   FICA: nucleo da LEI-AKITA (origem, RED primeiro, escopo literal, construir em copia), DINHEIRO, exportada, zonas
   inviolaveis, os `!`, um run por banco, suite verde antes de todo pouso, deploy so pelo `bin/deploy.sh`. PROPORCIONAL:
   revisao do Codex, opus final, mutante e censo obrigatorios em mao unica, concorrencia, schema ou multi-tenant; nos demais,
@@ -176,7 +184,7 @@ PARADA E AUTONOMIA (funde PAREI-DE-LEI-NAO-DEVOLVE-TURNO, PAREI-SO-LEI, AUTONOMI
   `bin/tests/test_hook_parei_so_lei.sh`). LAPIDES.md#lap-45 LAPIDES.md#lap-46
   LAPIDES.md#lap-17 LAPIDES.md#lap-16 LAPIDES.md#lap-11 LAPIDES.md#lap-49. AUTONOMIA-DE-CODIGO (historia: LAPIDES.md#lap-77): a frase do item
   5 vai ao CORTES.md citando este aval; vale fora de S-BATIDA/S-ESCALA (CORTES-DOS-CONTRATOS item 4).
-  1. PARADA tem nome no topo do RELATO: `PAREI: ! <trava> | espera <quem>` (prefixo `PAREI:`; o `PAREI !` estaciona SO a obra dele, como a `lei:` ja faz: a sessao segue despachando as demais e acorda a obra quando o `!` chega (linha `RESPONDIDA por`); o turno so volta quando nenhuma obra sobra despachavel e ao menos uma esta em `!`; o que exige `!` (item 2) continua exigindo; aval DUAS-PARADAS-0512-1630 item 3, juiz `bin/hook_stop_fila1.py::_estacionadas`, que o Stop, o `rc_sem_colher` e o alarme perguntam; o TOPO e o bloco `hook_stop_fila1.bloco_do_topo` (gerador unico `linhas_do_topo`) e ACABA na 1a secao `## ` ou no 2o `# RELATO`, nunca em linha de diario `- HH:MM`: abaixo disso e historia, e `PAREI:`/`lei:` de la nao estacionam; acima, toda `PAREI !`/`lei:` sem `RESPONDIDA por` estaciona a obra andavel que nomeia, inclusive a escrita no diario de dias anteriores -- com o RELATO sem `# RELATO` no inicio o bloco vai ate a 1a `## ` e inclui o diario, e `lei:` antiga ainda nele estaciona a obra dela (sai de `_despachaveis`, a OBRA OCIOSA cala) ate ser RESPONDIDA ou sair do topo) ou `ESPERANDO:
+  1. PARADA tem nome no topo do RELATO: `PAREI: ! <trava> | espera <quem>` (prefixo `PAREI:`; o `PAREI !` estaciona SO a obra dele, como a `lei:` ja faz: a sessao segue despachando as demais e acorda a obra quando o `!` chega (linha `RESPONDIDA por`); por esse `PAREI` o turno so volta quando nenhuma obra sobra despachavel e ao menos uma esta em `!`; o que exige `!` (item 2) continua exigindo; `PAREI: ! CLEAR` e `PAREI: ! COTA` ficam fora desse estacionamento, e cada uma so libera o turno pela porta propria dela no Stop; aval DUAS-PARADAS-0512-1630 item 3, juiz `bin/hook_stop_fila1.py::_estacionadas`, que o Stop e o `rc_sem_colher` perguntam; o TOPO e o bloco `hook_stop_fila1.bloco_do_topo` (gerador unico `linhas_do_topo`) e ACABA na 1a secao `## ` ou no 2o `# RELATO`, nunca em linha de diario `- HH:MM`: abaixo disso e historia, e `PAREI:`/`lei:` de la nao estacionam; acima, toda `lei:` e todo `PAREI !` que nao seja CLEAR nem COTA nem cite SONDA (a obra se le antes do 1o `|`), sem `RESPONDIDA por`, estaciona a obra andavel que nomeia, inclusive a escrita no diario de dias anteriores -- com o RELATO sem `# RELATO` no inicio o bloco vai ate a 1a `## ` e inclui o diario, e `lei:` antiga ainda nele estaciona a obra dela (sai de `_despachaveis`, a OBRA OCIOSA cala) ate ser RESPONDIDA ou sair do topo) ou `ESPERANDO:
      <produtor> | pid=N | arquivo=<c>`, produtor vivo. Trava sem nome nao e trava; fila pendente so AVISA.
   2. O QUE EXIGE `!` (NUNCA pre-aprovado, e so dele): tocar o GRAVADO de competencia EXPORTADA; dado de ESCALA ou VINCULO
      (inclusive retroativo); apagar ou voltar ao HEAD arquivo que PROD usa; regra de negocio fora do pedido; qualquer
