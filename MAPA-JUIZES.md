@@ -24,7 +24,7 @@ esperam migrar -- a lista so encolhe).
 **SEM JUIZ declarado** (2):
 
 - **a batida e espuria (cluster)?** -- nao migrada: `detectar_cluster_espurio --apply` e o cluster-guard de `escala/utils.py` decidem em sitios diferentes
-- **o par e relampago?** -- nao migrada: `detectar_par_relampago` lavra C13 em competencia aberta e relata a exportada para a Pauta DP. `tripwire_celulas` le `pares_relampago`.
+- **o par e relampago?** -- nao migrada: `detectar_par_relampago` decide e lavra C13 em competencia aberta e relata a exportada para a Pauta DP. O sinal de BATIDA vai para Cadastro x Realidade (PAR-RELAMPAGO-A-LISTA-DO-ADMIN c3); `tripwire_celulas` le `pares_relampago`
 
 ## Familia `turno/marcos`
 
@@ -33,6 +33,7 @@ esperam migrar -- a lista so encolhe).
 | a entrada atrasou ou a saida adiantou alem da tolerancia? | `ponto/motor_calculo_v2.py::MotorBase.aplicar_tolerancia` |
 | a proxima batida e entrada ou saida? | `ponto/turnos.py::proximo_tipo_de` |
 | a que turno (data_turno) pertence a batida? | `ponto/turnos.py::turnos_do_colab` |
+| este dia tem turno aberto descontada a sobra? | `ponto/juiz_dia_aberto.py::dia_aberto_descontada_a_sobra` |
 | este turno tem dois blocos (e partido)? | `escala/servico_jornada.py::eh_turno_partido` |
 | ha quanto tempo o turno esta aberto? | `ponto/turnos.py::turno_aberto_ha` |
 | ha turno aberto vivo agora? | `ponto/turnos.py::turno_aberto_de` |
@@ -66,6 +67,7 @@ esperam migrar -- a lista so encolhe).
 | pergunta | juiz (dono) |
 |---|---|
 | o vinculo cobre a data? | `escala/alimentacao.py::vinculo_cobre_a_data` |
+| qual a razao desta ocorrencia que sobrou na grade? | `escala/orfa_classe.py::razao_da_sobra` |
 | qual vinculo vale neste dia? | `escala/alimentacao.py::vinculo_do_dia` |
 
 ## Familia `ausencia/ferias`
@@ -97,6 +99,7 @@ esperam migrar -- a lista so encolhe).
 | a ausencia do dia suspende, fecha ou levanta a cobranca viva? | `chamados/services/silencio_ausencia.py::reconciliar_por_ausencia` |
 | a cobranca do dia cala porque a celula lavrada diz que o dia nao e de trabalho? | `chamados/juizes.py::dia_sem_trabalho` |
 | a cobranca ficou orfa depois da regeneracao? | `escala/services/regeneracao.py::cobranca_orfa` |
+| a cobranca sem furo pode ser executada pelo sistema? | `ponto/supra_juiz.py::pode_executar_csf` |
 | a disputa pode fechar? | `chamados/models.py::DisputaSupervisao.pode_fechar` |
 | a fabrica de perguntas alcanca o chamado (e se nao, por que)? | `chamados/services/disputa_emissao.py::motivo_fora_da_fabrica` |
 | a pergunta da disputa esta viva? | `chamados/juizes.py::pergunta_viva` |
@@ -106,7 +109,6 @@ esperam migrar -- a lista so encolhe).
 | este dia veta o nascimento/reabertura automatica de chamado de turno? | `ponto/services/furos_vetados.py::motivo_do_veto` |
 | o chamado e duplicado (mesmo fato)? | `chamados/models.py::ChamadoColaborador.abrir` |
 | o chamado esta vivo? | `chamados/catalogo/motor.py::VIVOS` |
-| o chamado tem resposta do colaborador SEM veredito e por isso nao pode ser encerrado pelo sistema? | `ponto/supra_juiz.py::pode_executar_csf` |
 | o dia da pergunta esta arquivado pela tranca da competencia (trancada e nao tocada pelo admin depois)? | `chamados/juizes.py::dia_da_pergunta_trancado` |
 | o dia passado sem turno previsto do colaborador ja esta entregue ao DP como pendencia de CADASTRO? | `chamados/services/fabrica_da_celula.py::pauta_cadastro_existente` |
 | o prazo (SLA) do chamado estourou? | `chamados/catalogo/motor.py::prazo_estourou` |
@@ -161,6 +163,7 @@ esperam migrar -- a lista so encolhe).
 | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `escala/servico_jornada.py::classificar_falta` |
 | o dia oferece "Resolver dia" (a decisao do dia esta pendente na celula)? | `colaboradores/services/calendario.py::resolver_dia_oferecido` |
 | o periodo de ferias esta vencido ou vencendo? | `ferias/models.py::status_de_periodo` |
+| para onde a tela volta (parametro de volta/redirect, inclusive a ponte WebView) -- destino interno ou padrao? | `core/respostas.py::destino_volta` |
 | quais os totais da competencia (horas, HE, noturno, faltas)? | `folha/export.py::eventos_do_fechamento` |
 | quais sao os turnos do colaborador (pares de batida)? | `ponto/turnos.py::turnos_do_colab` |
 | qual competencia a tela mostra? | `ponto/janelas.py::janela_atual` |
@@ -171,7 +174,7 @@ esperam migrar -- a lista so encolhe).
 
 - **numero de tela sem autoridade declarada (score, faixa de horario, atraso de sincronizacao)?** -- score (produtor inteiro por conta propria, pendentes A1/C1), faixa manha/tarde/noite e atraso de sincronizacao -- pergunta de negocio de cada tela, vem na fatia dela
 
-**PENDENTES nesta familia**: 109 leitor(es) com regra propria, esperando migrar.
+**PENDENTES nesta familia**: 108 leitor(es) com regra propria, esperando migrar.
 
 ## Familia `portas`
 
@@ -179,20 +182,20 @@ esperam migrar -- a lista so encolhe).
 |---|---|
 | a porta de escrita tem uso humano e smoke de clique? | `core/portas_da_tela.py::censo` |
 
-**PENDENTES nesta familia**: 124 leitor(es) com regra propria, esperando migrar.
+**PENDENTES nesta familia**: 123 leitor(es) com regra propria, esperando migrar.
 
 ## Totais
 
 | familia | juizes | sem juiz | pendentes |
 |---|---|---|---|
 | `batida` | 5 | 2 | 0 |
-| `turno/marcos` | 15 | 0 | 0 |
+| `turno/marcos` | 16 | 0 | 0 |
 | `celula/precedencia` | 10 | 0 | 0 |
-| `escala` | 2 | 0 | 0 |
+| `escala` | 3 | 0 | 0 |
 | `ausencia/ferias` | 17 | 0 | 0 |
 | `chamado` | 24 | 0 | 0 |
 | `fechamento` | 9 | 0 | 0 |
 | `feriado/prazo` | 6 | 2 | 11 |
-| `tela` | 11 | 1 | 109 |
-| `portas` | 1 | 0 | 124 |
-| **total** | **100** | **5** | **244** |
+| `tela` | 12 | 1 | 108 |
+| `portas` | 1 | 0 | 123 |
+| **total** | **103** | **5** | **242** |
