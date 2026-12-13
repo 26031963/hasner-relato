@@ -4058,6 +4058,13 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 06:44 colhido SMOKE-PRAZO-CURTO-DEMAIS laco_c2/r.rc (06:40 rc=0): decisao aplicada; recorte_c3 com 5 mutantes e verif_c3 encadeado no ar
 - 06:44 colhido O308 recorte_c3/r.rc (06:41 rc=01): volta verde, candidata 52 testes OK, base 21 vermelhos, 10 de 11 mutantes mortos; o c3_01 caiu no transporte da excecao do paralelo e se repete em serie no recorte_c3b
 - 06:44 colhido O308 verif_c3/r.rc (06:41 rc=9): nao rodou, esperava o recorte; sobe pelo recorte_c3b
+- 06:54 colhido SELOS-LENTOS medida_o5/r.rc (06:48 rc=1): vagas 243 s e B3 242 s verdes; censo cortado no teto de 300 s (logs/SELOS-LENTOS/medida_o5/medida.tsv). A rodada sem teto deu 347 s de parede e 929 s de CPU. Volta o6: cortar CPU por passada, todo caso e todo mutante ficam (brief_o6.md)
+- 06:54 colhido SAIDA-NOTURNA-NO-DIA-CERTO recorte_c48b/r.rc (06:36 rc=00): 853 testes OK e 15 mutantes mortos
+- 06:54 colhido SAIDA-NOTURNA-NO-DIA-CERTO verif_c48b/r.rc (06:44 rc=0): 1 bloqueio procedente, conferido em veredito_celula.py:305: o pedido que a porta recusa gravava a trilha da data. Cura c50 no Codex
+- 06:54 colhido O175 recorte_c2/r.rc (06:37 rc=00): 23 testes OK, base vermelha, 9 mutantes mortos
+- 06:54 colhido O175 verif_c2/r.rc (06:41 rc=0): 2 bloqueios procedentes: so a empresa atual era conferida, e a classe antiga do teste le o relogio solto. DECISAO TECNICA (PARADA 5, a mais restritiva): conferir todas as empresas do cadastro. Cura c3 no Codex
+- 06:54 colhido HOLERITE-SHARE-WEBVIEW construtor_c1/r.rc (06:43 rc=0): commit cc533cc51; recorte com volta, base e 5 mutantes no ar, verificador encadeado
+- 06:54 DESPACHO SELOS-LENTOS: perfil e corte de CPU do censo_antes_da_vaga -> opus (obra de petrea aberta antes do 0950)
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
