@@ -1,7 +1,7 @@
 RESPONDIDA por clear_auto (09:58): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR; seguem destacados com rc em arquivo: SAIDA recorte_c52 e verif_c52, DP-LOTE construtor_c4, LOST recorte_c3b e verif_c3b, SELOS-LENTOS laco_o8, SELOS-DE-HOST host_c2
 RESPONDIDA por pouso 149a38f6d (09:53), solta consumida: DESENHO INTERVALO-ABAIXO-DO-MINIMO-1112-0912: lei=juiz unico pergunta=o piso do art. 71 no cadastro e na lista do DP se julga por um juiz so (app/escala/models.py:6), solta o merge? sim, so a arvore 664fb4d542c287ebee0280f93197322b464e576e -- aval LIBERA-B3-INTERVALO-V2-1312-0930
 AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
-AVISO: CLEAR devido desde 10:33
+AVISO: CLEAR devido desde 10:45
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:25 (rotulo DECISOES corrigido)
 
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:23 (formato do censo corrigido)
@@ -4223,6 +4223,9 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 10:36 colhido LOST-UPDATE-AUSENCIA recorte_c3b/r.rc (10:36 rc=00): copia limpa, volta e recorte rodados, 10 de 10 mutantes morrem; verif_c3b encadeado
 - 10:42 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c53/r.rc (10:41 rc=0): D3 retirada, 43 testes sem banco verdes, 5 mutantes; conferido seletor igual ao da main e vigia so conta; commit 65b5bac73ef681ee8f6d32607b90c0565b29c526
 - 10:42 DESPACHO SAIDA-NOTURNA-NO-DIA-CERTO: recorte_c53 (volta, candidata, 5 mutantes) na pista, verif_c53 encadeado -> Codex
+- 10:46 colhido LOST-UPDATE-AUSENCIA verif_c3b/r.rc (10:43 rc=0): bloqueia 5, em ponto/services/ausencia.py:89. O anterior (c2b) tinha 6, em ponto/views.py:2924: o arquivo mudou e a contagem caiu, o LACO nao dispara. Conferi no codigo os cinco sitios (ausencia.py, views.py, marcar_abandono_provisorio.py, rejulgar_status_por_tipo.py).
+- 10:46 DESPACHO LOST-UPDATE-AUSENCIA: c4 -> Codex construtor. PUXADA LOST-UPDATE-AUSENCIA -> vaga livre. Entram os bloqueios 1 (ferias recusa antes de travar), 2 (abandono um ato por colaborador), 4 (cron e dry leem a peca da raiz) e 5 (dois primeiros envios do mesmo fato).
+- 10:46 FILA LOST-UPDATE-AUSENCIA, bloqueio 3 do laudo c3b: rejeitar um intervalo que ja tem irma aprovada rejeita so as irmas abertas. Motivo de nao entrar: o filtro ja e assim na main, em aprovar e em rejeitar, e mudar isso e regra de negocio fora do pedido. Vai anexo ao opus final.
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
