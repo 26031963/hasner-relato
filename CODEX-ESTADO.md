@@ -1,7 +1,209 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 15:41** · publicado em **13/12/2026 15:42** (UTC-3)
+> Ultima resposta processada: **13/12/2026 15:51** · publicado em **13/12/2026 15:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 15:51 · sessao 5a8a8e3ce694 · PUBLICADOR-NUMA-PASSADA · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 2 | proximo: fazer o selo reprovar uma segunda varredura real | onde: bin/tests/test_nome_numa_varredura.sh:109
+
+**BLOQUEIA**
+
+- O teto conta chamadas aos padrões instrumentados. Injetei uma segunda varredura completa das corridas em `mascarar` e `achados`, e o teste passou nas duas operações. `bin/tests/test_nome_numa_varredura.sh:20`, `bin/tests/test_nome_numa_varredura.sh:99`
+
+**FILA**
+
+- Um CPF com dígitos Unicode pode ficar exposto no diagnóstico de recusa após a troca de um token. Reproduzido também com o laço antigo. `bin/nome_no_texto.py:191`, `bin/nome_no_texto.py:222`, `bin/raspar_publico.py:36`
+- `apos_id` conta um casamento mesmo quando o texto fica intacto. `bin/nome_no_texto.py:181`, `bin/nome_no_texto.py:191`
+
+**Verificado**
+
+- Em 36.072 comparações sintéticas com o laço antigo do diff, texto, contadores e ordem dos achados coincidiram, inclusive com sobreposição, repassada e Unicode. Nenhum caso mascarou a mais ou a menos. Na etapa de tokens, 400 mil caracteres e um token deram 4,3 ms no antigo e 45,9 ms no novo. `bin/nome_no_texto.py:56`, `bin/nome_no_texto.py:146`, `bin/nome_no_texto.py:169`
+- Chaves e assinaturas preservadas. O Codex, o relato e o estado do Codex chegam pelo raspador. O teste da Grade reordena `tok_solto`. `bin/nome_no_texto.py:69`, `bin/nome_no_texto.py:169`, `bin/nome_no_texto.py:197`, `bin/codex_pergunta.sh:883`, `bin/relato.sh:226`, `bin/codex_estado.sh:30`, `bin/tests/test_grade_publicada.py:343`
+- Selo novo passou. As mutações em memória caíram por borda, perda de consulta, exceção, caixa e Unicode. Os patches originais, o selo público integral e a igualdade de bytes e ordem em produção ficam [nao verificado]. `bin/tests/test_nome_numa_varredura.sh:42`, `bin/tests/test_publicacao_sem_nome.sh:32`, `x_equivalencia_real.txt:17`
+
+## 13/12 15:51 · sessao 5e624be82892 · - · - · origem=Ronald (tmux)
+
+- `CLAUDE.md:11-23,123-140` e `app/docs/LEIS.md:59-60,76,88` determinam fonte única: exibição lê marcações cruas, apuração lê `batidas_apuraveis`, PDF e espelho leem o mesmo juiz de dia. `app/docs/CORTES.md:344` determina o dia do turno que reclama a PK e o dia local quando nenhum turno a reclama. L-085 rege o dia de início da jornada (`app/docs/LEIS.md:119`). Presença apurável consome só marcas vivas (`app/docs/CORTES.md:673`).
+- A autoridade de estado é `Batida.retratada_em`, separada de `aprovada` (`app/ponto/models.py:65-70`). A leitura crua já existe em `app/ponto/turnos.py:3126-3146`, por PK, preservando dias das vivas e reapresentando marcas retratadas só em memória. `timestamp` e `tipo` vêm do registro (`app/ponto/models.py:25-27`). Mesmo minuto pode conter duas PKs com segundos distintos (`app/ponto/models.py:105-109`, `app/ponto/turnos.py:3036-3053`).
+- `app/docs/CORTES.md:341-342` estabelece motivo obrigatório pela porta humana, trilha e desfazer em 7 dias, além de limitar o ícone de decisão humana a ato humano. `app/ponto/services/retratar_humano.py:76-98,146-178,187-206` lê motivo por PK e grava/desfaz pela porta. `app/ponto/services/retratar_humano.py:11-12` registra riscado em tela e asterisco em documento. O calendário chama marca automática de “DECISAO HUMANA” quando inexiste `b.decisao` (`app/templates/colaboradores/partials/_calendario_grade.html:138`). A lacuna é a exposição do motivo por audiência. Exemplo de texto livre de uma retratação: (a) status comum e detalhes onde já autorizados, (b) propagação também do motivo cadastrado a colaborador/PDF, com revisão de contrato. [não verificado]
+- Na virada, calendário usa data local da retratada (`app/colaboradores/services/calendario.py:373-378`) e o PDF auditável usa reapresentação em memória (`app/relatorios/pdf_espelho.py:259-261`, `app/ponto/turnos.py:3132-3145,3194-3199,3229-3240`). Se E às 22h e S retratada às 02h, a regra de projeção pode usar (a) juiz vigente em reapresentação só de leitura, S em D se reclamada, ou (b) dia civil D+1 para qualquer retratada, pois a marca saiu dos turnos vivos. `app/docs/CORTES.md:344` manda obedecer ao juiz mas não explicita o universo reapresentado, e L-085 rege a jornada. [não verificado]
+- `CLAUDE.md:158-174` e `app/docs/CORTES.md:646` classificam diff em `ponto/` como mão única, com censo, mutante, revisão e opus. `CLAUDE.md:233-238` exige alcance em pessoas e dias na entrada de obra, com limiar de 10 e condição de dinheiro errado exportado. A divergência de software sustenta a classe **OBRA**; abertura formal pelo critério quantitativo da sonda fica [não verificado]. `CLAUDE.md:189-202,218-221` e `app/docs/LEIS.md:140` exigem duas opções com custo para lacuna real.
+- `.claude/skills/cura-e-selos/SKILL.md:13-19,25-27` exige contrato, RED, censo e semântica comum. `.claude/skills/fila-e-dossie/SKILL.md:32-34` exige dossiê e matriz. `.claude/skills/front-ui/SKILL.md:14-16` disciplina as duas cascas. `.claude/skills/dinheiro-e-exportacao/SKILL.md:25-36`, `app/docs/CORTES.md:671`, `app/docs/LEIS.md:127,160-161` distinguem projeção online e competência guardada ou não guardada. Nenhuma regeneração decorre do contrato de exibição.
+- Padrão principal literal `single source of truth / um juiz por pergunta` (`app/docs/PLANO-PADROES.md:55-58`). `Immutable event log + compensating event` / `batida so retratada` é a invariante preservada (`app/docs/GLOSSARIO.md:28`). `app/docs/LEIS.md:146` exige que o padrão declarado seja realizado. Os testes existentes de transição/isolamento estão em `app/ponto/tests/test_porta_retratar_batida.py:94,132,201,223` e `app/ponto/tests/test_batidas_apuraveis.py:32,46`.
+
+## 13/12 15:47 · sessao 3878e5894d96 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
+
+RESUMO: verde | proximo: Code repetir a comparação byte a byte e certificar os selos | onde: bin/tests/test_mapa_juizes.sh:63
+
+O único valor alterado no registro foi o motivo de `o par e relampago?`. A comparação por AST confirmou que chaves, perguntas, sítios, assinaturas e predicados foram preservados. O mapa foi regravado integralmente com os bytes do gerador. [app/core/juizes.py:1239, bin/gerar_mapa_juizes.py:66]
+
+### RED observado e mutantes
+
+- **Base gravada.** O selo de host saiu com `rc=1` e apontou apenas a ausência de `ponto/juiz_dia_aberto.py::dia_aberto_descontada_a_sobra`. Depois da regeneração, saiu com `rc=0`, `FAMS=6 REFS=78`. [app/core/juizes.py:221, bin/tests/test_mapa_juizes.sh:45, bin/tests/test_mapa_juizes.sh:63]
+- **Base regenerada em memória.** A guarda `GuardasDoEmbutidoTest.test_MORDE_textos_descrevem_a_lavra_do_cron` passou com o Markdown antigo gravado e falhou na projeção da base, na asserção de `lavra C13`. Com o motivo corrigido, passou também na projeção regenerada. Executei o método existente com `unittest.TestCase` no lugar de `django.test.SimpleTestCase`. [app/ponto/tests/test_guardas_par_relampago.py:9, app/ponto/tests/test_guardas_par_relampago.py:34]
+- **`01.patch`.** O patch devolve o texto antigo do motivo ao registro. Apliquei o conteúdo do patch em memória e regenerei o Markdown em memória antes de executar a mesma guarda. A única linha da projeção que mudou foi a do par relâmpago, e a guarda matou o mutante com `AssertionError: 'lavra C13' not found`. [bin/mutantes_m1_mapa/01.patch:5, app/docs/MAPA-JUIZES.md:27, app/ponto/tests/test_guardas_par_relampago.py:39]
+- **`mapa_cron_retrata`.** O mutante existente encontrou uma única ocorrência da frase longa no mapa corrigido. A substituição por `decide e RETRATA` também fez a guarda falhar na asserção de `lavra C13`. [app/ponto/tests/par_relampago_mutantes.py:367, app/ponto/tests/par_relampago_mutantes.py:424, app/ponto/tests/test_guardas_par_relampago.py:39]
+
+### Censo do motivo
+
+- **Produção.** O gerador lê o valor e o publica. O RELATO encaminha o mapa à raspagem, que lê o documento inteiro e o compara com os padrões de dados pessoais. Nenhum leitor de produção encontrado compara a redação específica do motivo com um valor esperado. O diagrama usa as chaves e a contagem de `SEM_JUIZ`. [bin/gerar_mapa_juizes.py:48, bin/relato.sh:226, bin/relato.sh:234, bin/raspar_publico.py:28, bin/nome_no_texto.py:134, app/core/management/commands/gerar_diagrama.py:753, app/core/management/commands/gerar_diagrama.py:782]
+- **Testes.** O contrato de batida exige que o motivo esteja preenchido. A guarda lê a linha do Markdown e exige `lavra C13` e `tripwire_celulas`. O mutador procura a frase longa e exige uma ocorrência. O selo de publicação varre o documento inteiro em busca de dados pessoais. O selo de mapa lê o Markdown para conferir famílias, referências de juízes e a marca de geração. [app/ponto/tests/test_contract_juiz_batida.py:204, app/ponto/tests/test_guardas_par_relampago.py:37, app/ponto/tests/par_relampago_mutantes.py:368, app/ponto/tests/par_relampago_mutantes.py:424, bin/tests/test_publicacao_sem_nome.sh:60, bin/tests/test_mapa_juizes.sh:24, bin/tests/test_mapa_juizes.sh:42, bin/tests/test_mapa_juizes.sh:61]
+
+### Diff do mapa
+
+| Mudança | Linha no mapa | Fonte no registro |
+|---|---|---|
+| Motivo do par relâmpago passa a conter `lavra C13 em competencia aberta e relata a exportada para a Pauta DP` | `app/docs/MAPA-JUIZES.md:27` | `app/core/juizes.py:1239` |
+| Entra `dia_aberto_descontada_a_sobra` | `app/docs/MAPA-JUIZES.md:36` | `app/core/juizes.py:221` |
+| Entra `razao_da_sobra` | `app/docs/MAPA-JUIZES.md:70` | `app/core/juizes.py:1342` |
+| A pergunta de `pode_executar_csf` vira “a cobranca sem furo pode ser executada pelo sistema?” e muda de posição pela ordenação | `app/docs/MAPA-JUIZES.md:102`, `bin/gerar_mapa_juizes.py:44` | `app/core/juizes.py:318` |
+| Entra `destino_volta` | `app/docs/MAPA-JUIZES.md:166` | `app/core/juizes.py:748`, `app/core/juizes.py:764` |
+| Pendentes de `tela` passam de 109 para 108 | `app/docs/MAPA-JUIZES.md:177` | `app/core/juizes.py:770` |
+| Pendentes de `portas` passam de 124 para 123 | `app/docs/MAPA-JUIZES.md:185` | `app/core/juizes.py:1073` |
+| Total de juízes de `turno/marcos` passa de 15 para 16 | `app/docs/MAPA-JUIZES.md:192` | `app/core/juizes.py:221` |
+| Total de juízes de `escala` passa de 2 para 3 | `app/docs/MAPA-JUIZES.md:194` | `app/core/juizes.py:1342` |
+| Totais de `tela` passam de 11 para 12 juízes e de 109 para 108 pendentes | `app/docs/MAPA-JUIZES.md:199` | `app/core/juizes.py:764`, `app/core/juizes.py:770` |
+| Total de pendentes de `portas` passa de 124 para 123 | `app/docs/MAPA-JUIZES.md:200` | `app/core/juizes.py:1073` |
+| Total geral passa de 100 para 103 juízes e de 244 para 242 pendentes, com 5 sem juiz | `app/docs/MAPA-JUIZES.md:201`, `bin/gerar_mapa_juizes.py:62` | `app/core/juizes.py:221`, `app/core/juizes.py:764`, `app/core/juizes.py:770`, `app/core/juizes.py:1073`, `app/core/juizes.py:1342` |
+
+### Reprodução byte a byte
+
+Execute a partir de `app/`. O comando abaixo captura a saída do gerador em memória e a compara com o mapa gravado. Para regravar, acrescente `--gravar` depois de `python3 -`. [bin/gerar_mapa_juizes.py:15, bin/gerar_mapa_juizes.py:66]
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'
+from io import StringIO
+from pathlib import Path
+import sys
+
+gerador = Path("../bin/gerar_mapa_juizes.py")
+mapa = Path("docs/MAPA-JUIZES.md")
+saida = StringIO(newline="\n")
+
+def abrir(caminho, modo, *, encoding):
+    assert (caminho, modo, encoding) == ("/app/docs/MAPA-JUIZES.md", "w", "utf-8")
+    return saida
+
+exec(compile(gerador.read_bytes(), str(gerador), "exec"), {"open": abrir})
+dados = saida.getvalue().encode("utf-8")
+if sys.argv[1:] == ["--gravar"]:
+    mapa.write_bytes(dados)
+else:
+    assert mapa.read_bytes() == dados, "MAPA-JUIZES.md difere da projeção"
+PY
+```
+
+Execução pelo runner Django, suíte completa, publicação e certificação pelo Code e pelo Opus [nao verificado]. [nao verificado]
+
+## 13/12 15:44 · sessao b536d1e8b29a · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
+
+RESUMO: verde | proximo: certificação do Code e verificação do Opus | onde: bin/tests/test_inventario_gerador.sh:6
+
+Migrei as 65 etiquetas para `caminho.py::nome_qualificado` ou `caminho.md#chave`. Nas quatro baterias, só o campo `nascente` mudou. CMP-16 aponta para `_dias_sem_decisao` e AUS-06 para a pergunta sobre o recibo de férias. [app/ponto/tests/test_inventario_escala.py:191, app/ponto/tests/test_inventario_ausencia.py:148, app/folha/tests/test_inventario_folha.py:134, app/folha/tests/test_inventario_competencia.py:475]
+
+Gerador e censo chamam o mesmo resolvedor. Ambos recusam âncoras ausentes, ambíguas e no formato antigo. O guia publica a linha atual em `arquivo:linha`. Os testes conferiram a retenção da emissão anterior, o manifesto e o reuso. [app/folha/tests/_inventario_bateria.py:90, app/folha/tests/_inventario_c3_mutantes.py:132, bin/gerar_inventario.py:265, bin/gerar_inventario.py:277, bin/gerar_inventario.py:698, bin/tests/test_grade_fonte_em_dados.py:927]
+
+**RED observado.** Na base, reproduzi 25 falhas nos 21 testes do selo, 24 por CMP-16 e uma por AUS-06. Os dois testes de publicação, rodados à parte, também pararam em CMP-16. Para observar o RED específico dos cinco testes novos, ajustei em memória os ponteiros numéricos de CMP-16, AUS-06 e ESC-09. Assim, os cinco falharam pelas regras que exercitam. Na cópia final passaram os 21 testes originais, os cinco novos e os dois de publicação. [app/folha/tests/test_inventario_competencia.py:475, app/ponto/tests/test_inventario_ausencia.py:148, app/ponto/tests/test_inventario_escala.py:354, bin/tests/test_grade_fonte_em_dados.py:883, bin/tests/test_grade_publicada.py:806, bin/tests/test_inventario_gerador.sh:6]
+
+| Mutante | Motivo da morte observada |
+|---|---|
+| `bin/mutantes_m1_ancora/01.patch:8` | Aceita a primeira ocorrência de uma âncora duplicada. Gerador e censo aceitaram a duplicata em Python e em Markdown. `bin/tests/test_grade_fonte_em_dados.py:961` |
+| `bin/mutantes_m1_ancora/02.patch:9` | Devolve a linha 1 quando a âncora some. Gerador e censo aceitaram a remoção nas duas fontes. `bin/tests/test_grade_fonte_em_dados.py:950` |
+| `bin/mutantes_m1_ancora/03.patch:19` | Fixa a primeira linha resolvida. A função e a chave da tabela mantiveram as linhas antigas após a inserção. `bin/tests/test_grade_fonte_em_dados.py:900` |
+| `bin/mutantes_m1_ancora/04.patch:58` | Faz o censo usar uma cópia do resolvedor. O teste detectou que o censo deixou de chamar o resolvedor da bateria. `bin/tests/test_grade_fonte_em_dados.py:883` |
+| `bin/mutantes_m1_ancora/05.patch:8` | Volta a aceitar `caminho:linha`. Gerador e censo aceitaram a etiqueta numérica de CMP-16. `bin/tests/test_grade_fonte_em_dados.py:976` |
+
+**[nao verificado]** Suíte Django com banco, emissão em produção, certificação do Code e verificação do Opus. [nao verificado]
+
+## 13/12 15:43 · sessao 9c2fcd670ae6 · ORIGEM-DISPUTA-S84-RETRO · verificador · origem=Code
+
+RESUMO: achado | proximo: rodar a suíte inteira e conferir o grafo com a 0079 da Folha | onde: app/ponto/migrations/0079_alter_batida_origem_s84.py:7
+
+**BLOQUEIO.** Nenhuma regressão da candidata isolada foi demonstrada. O recorte registra 12 testes verdes. A integração com a `0079` da Folha tem uma condição de bloqueio: se as duas migrations ficarem como folhas independentes de `ponto`, o Django recusa o grafo. A obra introduz essa colisão potencial ao adicionar sua própria folha. O arquivo e a dependência da outra `0079` ficam [nao verificado]. `x_red.txt:2` · `x_red.txt:28` · `app/ponto/migrations/0079_alter_batida_origem_s84.py:7` · `app/docs/RELATO.md:1388` · `app/docs/RELATO.md:4783`
+
+**FILA.** Já na main, o espelho web omitia a procedência, alguns painéis exibiam a chave crua, o tooltip recebia entidades HTML e o PDF cortava a observação. A obra melhora o rótulo onde a procedência já aparece. A repetição no ramo sem carimbo e o detalhe do corte estão na seção 5. `app/templates/ponto/espelho.html:77` · `app/templates/ponto/espelho.html:254` · `app/templates/core/dashboard2.html:287` · `app/templates/core/_origem_batida.html:14` · `app/relatorios/pdf_espelho.py:658`
+
+### 1. D1 a D5
+
+- **D1 — Cumprida.** A chave `disputa_s84_retro` recebe **Marcação retroativa de disputa (S84)** nas choices usadas pelo campo. `app/ponto/models.py:16` · `app/ponto/models.py:23` · `app/ponto/models.py:49`
+- **D2 — Cumprida.** O serviço lê o rótulo do modelo e preserva a saída para valores desconhecidos. A frase usa esse rótulo nos três ramos de vínculo. `app/ponto/services/procedencia_batida.py:28` · `app/ponto/services/procedencia_batida.py:75`
+- **D3 — Cumprida na cópia.** A `0079` depende da `0078_ausencia_agendamento_ferias` e contém um único `AlterField`, sem operação de dados. `app/ponto/migrations/0079_alter_batida_origem_s84.py:6` · `app/ponto/migrations/0079_alter_batida_origem_s84.py:10`
+- **D4 — Cumprida.** O plantio passa e grava a chave literal. A guarda por prefixo, a lista de intocáveis e a classificação de aparelho preservam o tratamento da S84. `app/chamados/services/materializacao.py:1704` · `app/ponto/registro_batida.py:224` · `app/ponto/management/commands/detectar_par_relampago.py:114` · `app/ponto/services/veredito_celula.py:20` · `app/ponto/registro_batida.py:101`
+- **D5 — Cumprida no diff fornecido.** São os quatro arquivos autorizados. A migration altera somente a declaração do campo. A cópia veio sem metadados Git, então confirmei o conteúdo local e usei o diff anexado para delimitar os arquivos. A identidade Git do hash e o estado gravado em produção ficam [nao verificado]. `app/ponto/models.py:23` · `app/ponto/services/procedencia_batida.py:28` · `app/ponto/migrations/0079_alter_batida_origem_s84.py:11` · `app/ponto/tests/test_procedencia_batida.py:42`
+
+### 2. Quem escreve e quem lê
+
+- **Escrita.** O ramo `hora` do materializador fornece `disputa_s84_retro`, a porta `registrar_batida` grava o argumento e o materializador liga a pergunta e registra a trilha. O ramo `data_hora` fornece `disputa_ancora`. As portas API/PWA, a regularização externa e o veredito também passam origens à mesma porta. Há ainda uma reclassificação de batida existente: a aprovação offline chama `anotar` com `origem='app'`. O comando de ensaio usa `semear` para escrita em lote. `app/chamados/services/materializacao.py:1703` · `app/chamados/services/materializacao.py:1760` · `app/chamados/services/materializacao.py:1779` · `app/chamados/services/materializacao.py:1824` · `app/ponto/registro_batida.py:223` · `app/api/views.py:660` · `app/api/views_core.py:649` · `app/ponto/services/triagem_batida.py:699` · `app/chamados/services/regularizacao_ext.py:67` · `app/ponto/services/veredito_celula.py:490` · `app/ponto/views.py:483` · `app/ponto/registro_batida.py:365` · `app/ponto/registro_batida.py:473`
+- **Leitores que mudam.** O campo passa a aceitar a chave, `get_origem_display()` ganha o rótulo e o filtro do Admin oferece `?origem__exact=disputa_s84_retro`. O Admin usa `origem` na coluna e no filtro e é de leitura. A procedência é o leitor explícito de `Batida.ORIGEM_CHOICES` em produção que encontrei. A renderização integral do Admin fica [nao verificado]. `app/ponto/models.py:49` · `app/ponto/tests/test_procedencia_batida.py:44` · `app/ponto/tests/test_procedencia_batida.py:61` · `app/ponto/admin.py:11` · `app/core/admin.py:53` · `app/ponto/services/procedencia_batida.py:31`
+- **Seleção e regras.** Auditoria, passivo e vigia consultam a chave literal. O par-relâmpago consulta o prefixo. Veredito e flip consultam os intocáveis. A procedência exclui `app`; selfie, cron de selfie, adesão e fila offline têm seus próprios filtros. Esses caminhos usam o valor gravado. `app/chamados/management/commands/auditar_disputas.py:103` · `app/ponto/services/passivo_s84.py:53` · `app/ponto/management/commands/vigia_plantio_overnight.py:30` · `app/ponto/management/commands/vigia_plantio_overnight.py:73` · `app/ponto/management/commands/detectar_par_relampago.py:114` · `app/ponto/services/veredito_celula.py:420` · `app/ponto/services/flip_auto.py:238` · `app/ponto/services/procedencia_batida.py:42` · `app/ponto/registro_batida.py:116` · `app/ponto/management/commands/marcar_foto_ausente_retro.py:68` · `app/colaboradores/services/senha_provisoria.py:24` · `app/ponto/views.py:452`
+- **API, templates e JavaScript.** Espelho v2 e diagnóstico diário devolvem a chave crua. O diagnóstico também alimenta a ficha e a mensageria. Os dois `api_me` selecionam `origem` internamente e devolvem a contagem de batidas. Modal do painel e histórico, tabela e mapa do colaborador exibem o valor cru. As cores e os ícones desses caminhos vêm do tipo, do estado da linha ou da presença de procedência. A apresentação no app nativo e a existência de consumidores externos que validem a enumeração ficam [nao verificado]. `app/api/views.py:1441` · `app/ponto/services/dia_do_colab.py:61` · `app/colaboradores/services/ficha.py:282` · `mensageria/nucleo/core_client.py:352` · `app/api/views.py:304` · `app/api/views.py:363` · `app/api/views_core.py:290` · `app/api/views_core.py:349` · `app/core/views.py:980` · `app/core/views.py:1005` · `app/templates/core/dashboard2.html:269` · `app/templates/core/dashboard2.html:287` · `app/templates/colaboradores/detalhe.html:184` · `app/templates/colaboradores/detalhe.html:237` · `app/templates/core/_origem_batida.html:14`
+- **SQL, importação, agregação e exportação.** O SQL da conferência incremental inclui `origem` no hash dos dados crus. O AEJ web devolve `410` e aponta para sincronização Nexti externa, cujo código fica [nao verificado]. Nos caminhos examinados, a API monta os dicionários diretamente, o contador de `/me/` conta linhas, o TXT consulta apuração e vigência, e o PDF é o exportador que consome o rótulo. Há ainda cópia crua na simulação, no diagnóstico de slots, na trilha do passivo e na nota do detector de ausências. `bin/sombra_incremental.sh:34` · `bin/sombra_incremental.sh:76` · `app/ponto/views.py:58` · `app/api/views.py:1436` · `app/api/views.py:363` · `app/folha/export.py:668` · `app/folha/export.py:1033` · `app/relatorios/pdf_espelho.py:650` · `app/ponto/services/simular_dia.py:32` · `app/chamados/management/commands/medir_ramo_slot_celula.py:141` · `app/ponto/management/commands/passivo_disputa_retro.py:168` · `app/ponto/management/commands/detectar_ausencias.py:879`
+
+### 3. `NAO_DECLARADOS` e texto antigo
+
+O teste retirado da main exigia que a S84 estivesse no mapa auxiliar, fora das choices e com rótulo humano. As duas primeiras condições foram revogadas pelo brief. A terceira tem cobertura no display, na procedência e no teste de que valor desconhecido continua visível. O teste de `chamados` ainda injeta `NAO_DECLARADOS={}` no ambiente local, mas verifica texto de **Ajuste Manual** e a trilha de validação/materialização. Essa sobra já existia na main e fica em **FILA**. `x_diff_obra.txt` [nao verificado quanto à linha do anexo] · `app/ponto/tests/test_procedencia_batida.py:50` · `app/ponto/tests/test_procedencia_batida.py:75` · `app/ponto/tests/test_procedencia_batida.py:92` · `app/ponto/tests/test_procedencia_batida.py:173` · `app/chamados/tests/test_e4c_f8_sem_banco.py:125`
+
+A busca pelo rótulo antigo não encontrou comparação literal ativa na cópia. Tela e PDF consomem a frase montada. O comentário do calendário guarda a formulação histórica, e o backlog ainda descreve a chave como fora das choices. É **FILA** de documentação que já vinha da main. `app/templates/core/_origem_batida.html:14` · `app/ponto/services/procedencia_batida.py:99` · `app/colaboradores/services/calendario.py:738` · `app/docs/BACKLOG.md:1864`
+
+### 4. Migration, SQL e trava
+
+A definição anterior e a nova mantêm `CharField`, `max_length=20` e `default='app'`. A diferença é a choice. A previsão para o PostgreSQL é **nenhum DDL ou DML sobre `ponto_batida` e nenhuma trava de tabela nela por essa operação**. A aplicação ainda registra a migration em `django_migrations`. O SQL emitido e as travas observadas ficam [nao verificado]. `app/ponto/migrations/0031_alter_batida_origem.py:16` · `app/ponto/migrations/0079_alter_batida_origem_s84.py:11` · `app/requirements.txt:13`
+
+O recorte verde inclui a igualdade entre o campo da migration e o do modelo. Isso verifica o campo alvo. O resultado de `makemigrations --check --dry-run` para a árvore inteira fica [nao verificado]. O Python disponível não importa `django.core.management`. Na integração, o grafo precisa terminar com uma única folha de `ponto`; o teste também fixa o nome e a dependência atuais e precisa acompanhar eventual encadeamento. `app/manage.py:9` · `app/ponto/tests/test_procedencia_batida.py:95` · `x_red.txt:2` · `x_red.txt:28`
+
+### 5. O que aparece na tela e no PDF
+
+| Superfície | Antes e depois |
+|---|---|
+| **Espelho web do colaborador e do gestor** | Com ou sem pergunta, as listas mostram hora e tipo sem a frase de procedência. Já era assim na main, embora o montador anexe a frase. `app/ponto/views.py:119` · `app/ponto/views.py:211` · `app/templates/ponto/espelho.html:77` · `app/templates/ponto/espelho.html:155` · `app/templates/ponto/espelho.html:254` · `app/ponto/services/espelho.py:761` |
+| **Calendário do DP/gestor** | Onde o ícone aparece, **“plantada por resposta de disputa (passivo S84)”** vira **“Marcação retroativa de disputa (S84)”**. Com pergunta, segue a data/autor da validação, o carimbo de materialização disponível ou o número da pergunta e o aviso de falta de carimbo. Sem pergunta, segue “Sem pergunta de origem registrada” e a indicação do histórico. Para órfã sem permissão de veredito, a linha mostra a razão da sobra sem o ícone de procedência. `app/colaboradores/views.py:2030` · `app/templates/colaboradores/partials/_calendario_grade.html:136` · `app/templates/core/_origem_batida.html:14` · `app/ponto/services/procedencia_batida.py:52` · `app/ponto/services/procedencia_batida.py:75` |
+| **PDF auditável e informacional** | Ambos usam o mesmo renderizador. Nas observações sai a hora seguida da mesma procedência, com o rótulo novo e o complemento correspondente à presença da pergunta. O limite é de **120 caracteres para todas as observações do dia**. O rótulo novo libera dez caracteres. No ensaio em memória com uma única nota e pergunta sem carimbo, a candidata termina em “ainda sem”, antes de dizer o que falta. A renderização do PDF e a incidência real desse corte ficam [nao verificado]. `app/relatorios/pdf_espelho.py:650` · `app/relatorios/pdf_espelho.py:658` · `app/relatorios/pdf_espelho.py:748` · `app/relatorios/pdf_espelho.py:800` · `app/ponto/services/procedencia_batida.py:81` |
+
+**FILA de texto já presente na main.** O ramo sem carimbo repete “disputa”. O `title` recebe sequências como `&oacute;` via interpolação comum, e o conversor do PDF apaga `&aacute;` em “está”, produzindo “est” quando o trecho cabe. O rótulo novo melhora o caso sem pergunta ao retirar a atribuição direta a uma resposta. `app/ponto/services/procedencia_batida.py:75` · `app/ponto/services/procedencia_batida.py:81` · `app/ponto/services/procedencia_batida.py:85` · `app/ponto/services/procedencia_batida.py:99` · `app/templates/core/_origem_batida.html:14`
+
+### 6. REDs, mutantes e cobertura retirada
+
+| Prova | Resultado |
+|---|---|
+| **Campo, display e filtro** | Na main, o campo dá erro e os outros dois subtestes falham. M1 repete os três sinais esperados ao retirar a choice, além de quebrar a paridade com a migration e o rótulo da procedência. A classe exata da exceção do campo fica [nao verificado]. `app/ponto/tests/test_procedencia_batida.py:44` · `x_red.txt:4` · `x_red.txt:11` |
+| **Procedência com e sem pergunta** | A main e M2 falham nos dois subtestes do rótulo e na prova que troca a choice em memória. M2 também derruba o teste anterior que exige o modelo como fonte. `app/ponto/tests/test_procedencia_batida.py:63` · `app/ponto/tests/test_procedencia_batida.py:90` · `app/ponto/tests/test_procedencia_batida.py:168` · `x_red.txt:8` · `x_red.txt:18` |
+| **Migration** | Na main, falta o módulo pedido pelo teste. M3 morre pelo motivo correto no carregamento do grafo, antes do teste de dependência. M5 falha no teste estrutural ao acrescentar uma segunda operação, mesmo sendo um `RunPython.noop`. `app/ponto/tests/test_procedencia_batida.py:95` · `app/ponto/tests/test_procedencia_batida.py:100` · `x_red.txt:7` · `x_red.txt:23` · `x_red.txt:26` · `x_red.txt:28` |
+| **Selfie** | A main passa, como deve passar uma prova de preservação. M4 falha ao tornar a selfie S84 exigível aos 91 minutos. Já havia cobertura da dispensa para PWA. `app/ponto/tests/test_procedencia_batida.py:107` · `app/ponto/tests/test_selfie_ausente_juiz.py:45` · `x_red.txt:3` · `x_red.txt:24` |
+| **Mutante c2 de `lookup_choices`** | O recorte comprova a candidata e o RED do filtro por falta da opção em M1. A execução Django do mutante que restaura `lookup_choices` fica [nao verificado]. `app/ponto/tests/test_procedencia_batida.py:55` · `app/ponto/tests/test_procedencia_batida.py:61` · `x_red.txt:2` · `x_red.txt:14` |
+
+### 7. Efeito sobre batidas existentes
+
+Pela leitura do código, **nenhuma mudança de cálculo, dinheiro, selfie, vigia, veredito de célula ou competência exportada** decorre da nova choice. A chave persistida é a mesma, a seleção de batidas apuráveis lê retratação e janela, e a competência entregue lê a exportação vigente. O efeito sobre registros existentes é de validação e apresentação, inclusive no texto de PDFs gerados depois da mudança. A comparação de valores na frota, a divisão das S84 com e sem pergunta e a suíte inteira ficam [nao verificado]. `app/ponto/models.py:49` · `app/ponto/turnos.py:3023` · `app/ponto/services/fechamento.py:252` · `app/ponto/registro_batida.py:116` · `app/ponto/management/commands/vigia_plantio_overnight.py:73` · `app/ponto/services/veredito_celula.py:420` · `app/folha/export.py:668` · `app/relatorios/pdf_espelho.py:650`
+
+## 13/12 15:43 · sessao 22302424f64d · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
+
+RESUMO: verde | proximo: suite e certificação pelo Code, seguida da verificação pelo opus | onde: bin/tests/test_leis_indice.sh:115
+
+O selo local passou com os **350 IDs cobertos**. O índice ganhou **130 entradas ATO e 8 vínculos com leis existentes**, preservando os títulos e todas as linhas anteriores. A base e a cópia final têm zero IDs em comum entre os dois blocos. O selo agora compara IDs literais, valida os destinos na tabela de leis e preserva `item N`, `(i)/(ii)` e intervalos. As outras três checagens ficaram idênticas à base. `app/docs/LEIS.md:212`, `app/docs/LEIS.md:402`, `app/docs/LEIS.md:528`, `app/docs/LEIS.md:537`, `bin/tests/test_leis_indice.sh:36`, `bin/tests/test_leis_indice.sh:88`, `bin/tests/test_leis_indice.sh:115`
+
+Dos 11 pares do anexo, três foram para ATO após o cotejo:
+
+- `LU-17` escolhe o nome da nascente como motivo. A L-007 exige o registro do motivo. `app/docs/CORTES.json:1652`, `app/docs/LEIS.md:65`, `app/docs/LEIS.md:436`
+- `DST-L2-1800` fixa a consulta do cartório ao juiz `dia_sem_trabalho`. A L-061 rege a leitura da célula ou ata pelos consumidores. `app/docs/CORTES.json:1991`, `app/docs/LEIS.md:97`, `app/docs/LEIS.md:480`
+- `CORTE-CADERNO-1330-3-DONO-DO-DIA` fixa o próprio dia e seus insumos como unidade de classificação. A L-099 atribui o destino por categoria. `app/docs/CORTES.json:2198`, `app/docs/LEIS.md:124`, `app/docs/LEIS.md:489`
+
+**RED observado.** Na base `2a8c89fd6d965c71a9e1fc208569e89eb9015e85`, o selo retornou `rc 1`, `RED (1)`, com 138 IDs ausentes. Com o índice completo e o leitor antigo, ainda retornou `rc 1` por 13 IDs rejeitados pela regex. Com a cura, retornou `rc 0` antes e depois dos mutantes. `bin/tests/test_leis_indice.sh:25`, `bin/tests/test_leis_indice.sh:36`, `bin/tests/test_leis_indice.sh:75`, `bin/tests/test_leis_indice.sh:115`
+
+| Mutante | Motivo do `RED (1)`, `rc 1` |
+|---|---|
+| `bin/mutantes_m1_leis/01.patch:4` | Apaga `O168-JUIZ-CSF`. O selo acusa o ID simples ausente. |
+| `bin/mutantes_m1_leis/02.patch:4` | Apaga `RESPOSTAS-COERENCIA-1.1`. O selo acusa o ID com ponto, por inteiro. |
+| `bin/mutantes_m1_leis/03.patch:4` | Apaga `MODO-COMUM-PASSADO-SEM-TURNO (…)`. O selo acusa o ID inteiro, incluindo espaços, parênteses, vírgula e minúsculas. |
+| `bin/mutantes_m1_leis/04.patch:4` | Troca o destino por `L-999`. O selo acusa lei fora da tabela. |
+| `bin/mutantes_m1_leis/05.patch:4` | Deixa `LU-10` só em prosa. O selo acusa declaração ausente. |
+| `bin/mutantes_m1_leis/06.patch:4` | O leitor imprime `OK` e depois lança erro. A saída do Python com erro deixa o selo vermelho. |
+| `bin/mutantes_m1_leis/07.patch:4` | O leitor encerra com sucesso e captura vazia. O selo acusa falha do leitor. |
+| `bin/mutantes_m1_leis/08.patch:4` | Declara `E3-V10-QUAL-MAIN` também em ATO. O selo acusa presença nos dois blocos. |
+| `bin/mutantes_m1_leis/09.patch:4` | Retira a seta para `L-129`. O selo acusa mapeamento ausente. |
+| `bin/mutantes_m1_leis/10.patch:4` | Aponta para `L-999` e põe uma linha com esse número fora da tabela de leis. O selo acusa lei fora da tabela. |
+
+Suite do Code, verificação do opus, execução no main e produção [nao verificado]. [nao verificado]
 
 ## 13/12 15:41 · sessao f51d64042b25 · TELA-DIZ-TIPO-DO-TOQUE · construtor · origem=Code
 
@@ -374,182 +576,4 @@ RESUMO: bloqueia 2 | proximo: reconferir a redução antes do construtor | onde:
 
 A janela de leitura de `bin/retencao_disco.py:184–329` excedeu o limite pedido.
 
-## 13/12 15:24 · sessao c7f4dffbbfae · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: fechar os dois censos e pedir ! para regenerar o mapa | onde: x_brief_ancora.md:9; x_brief_mapa.md:19
-
-**Antes de abrir os construtores**
-
-- **Âncora:** são os oito do dossiê. Sete são testes ou auxiliares de teste. O oitavo é a ferramenta `bin/gerar_inventario.py`, fora de `app/`. Falta fechar o censo com o parser compartilhado, a fixture que lê e reescreve etiquetas em memória e o fluxo da emissão até os testes de publicação. Feito isso, a âncora pode abrir com o aval atual. `x_aval_literal.txt:1` · `x_brief_ancora.md:5` · `app/folha/tests/_inventario_bateria.py:36` · `bin/tests/test_grade_fonte_em_dados.py:733` · `bin/tests/test_grade_fonte_em_dados.py:873` · `bin/gerar_inventario.py:275` · `bin/relato.sh:175` · `bin/tests/test_grade_publicada.py:781` · `.claude/skills/fila-e-dossie/SKILL.md:34`
-- **Mapa:** faltam no censo o gerador como leitor do motivo e escritor do Markdown, o contrato de batida que exige motivo preenchido, o diagrama que lê chaves e contagens, o mutante que substitui o texto em memória e o fluxo de publicação. Na cópia, nenhum leitor de produção encontrado compara o literal. A guarda e o mutante comparam a frase no Markdown. `bin/gerar_mapa_juizes.py:48` · `bin/gerar_mapa_juizes.py:66` · `app/ponto/tests/test_contract_juiz_batida.py:204` · `app/core/management/commands/gerar_diagrama.py:782` · `app/ponto/tests/test_guardas_par_relampago.py:39` · `app/ponto/tests/par_relampago_mutantes.py:368` · `app/ponto/tests/par_relampago_mutantes.py:408` · `bin/relato.sh:234` · `bin/raspar_publico.py:28` · `bin/raspar_publico.py:40` · `bin/tests/test_publicacao_sem_nome.sh:60`
-- **Mapa também espera Ronald.** O selo exige a referência de `dia_aberto_descontada_a_sobra` no Markdown gravado. A prévia e a troca do motivo deixam esse selo vermelho. Regenerar é o rito previsto, mas a L-002 não amplia a exceção literal do aval. `app/core/juizes.py:221` · `app/docs/MAPA-JUIZES.md:35` · `bin/tests/test_mapa_juizes.sh:24` · `bin/tests/test_mapa_juizes.sh:46` · `app/docs/LEIS.md:60` · `CLAUDE.md:31` · `x_aval_literal.txt:1`
-
-**Detalhes do diff**
-
-- **Âncora:** nenhum outro arquivo de `app/` é necessário para o selo. O dado registra 23 casos verdes com as duas correções em memória. O verde da migração das 65 etiquetas fica [nao verificado]. `x_dossie.md:5` · `x_brief_ancora.md:21` · `bin/tests/test_inventario_gerador.sh:6`
-- **Mapa:** para matar o mutante do registro, regenere a projeção em memória antes de aplicar a guarda que lê o Markdown. Nos dois briefs, a entrega em `app/r.md` também excede o escopo literal e deve ser encaminhada fora de `app/`. `x_brief_mapa.md:23` · `app/ponto/tests/test_guardas_par_relampago.py:37` · `x_brief_ancora.md:29` · `x_brief_mapa.md:26` · `x_aval_literal.txt:1`
-
-## 13/12 15:22 · sessao 05e12aa32b2a · PUBLICADOR-NUMA-PASSADA · construtor · origem=Code
-
-RESUMO: verde 5 | proximo: Code verificar o RED e os mutantes | onde: bin/tests/test_nome_numa_varredura.sh:30
-
-`mascarar` e `achados` compartilham uma varredura por dicionário. Tokens excepcionais mantêm a regex própria e a ordem anterior. A conferência dos 134 caracteres da classe encontrou a mesma equivalência de `IGNORECASE`. `bin/nome_no_texto.py:55–66`, `bin/nome_no_texto.py:106–166`, `bin/nome_no_texto.py:210–221`
-
-O selo passou. Na base, o teste de custo falhou em ambas as operações com 900 buscas individuais. Na cópia, cada operação fez uma varredura de corridas e uma busca excepcional. `bin/tests/test_nome_numa_varredura.sh:94–117`
-
-**Patches dos mutantes que falharam no selo**
-
-- Remover `(?<![{_PALAVRA}\[])` de `_BORDA` fez a máscara atingir texto entre colchetes. `bin/nome_no_texto.py:57`, `bin/tests/test_nome_numa_varredura.sh:42`
-- Trocar `indice = u['indice_token']` por `indice = {}` deixou um token elegível sem máscara. `bin/nome_no_texto.py:107`, `bin/tests/test_nome_numa_varredura.sh:42`
-- Inserir `if token is not None: return` antes de escolher o padrão suprimiu as buscas excepcionais. `bin/nome_no_texto.py:108`, `bin/tests/test_nome_numa_varredura.sh:73`
-- Remover `and _vale_a_forma(forma, gerado)` fez a máscara atingir prosa em minúsculas. `bin/nome_no_texto.py:112`, `bin/tests/test_nome_numa_varredura.sh:42`
-
-Também falharam as mutações que retiraram a normalização Unicode, a inclusão de prefixos, `APOS_ID.subn` e `CPF.subn`. `bin/nome_no_texto.py:66`, `bin/nome_no_texto.py:78`, `bin/nome_no_texto.py:191–192`
-
-`test_publicacao_sem_nome.sh` ficou [nao verificado] porque depende de Docker e do banco. `bin/tests/test_publicacao_sem_nome.sh:37–47`
-
-## 13/12 15:22 · sessao cb5dd2738586 · LIMPEZA-3-DISCO-1212-1318 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: corrigir a restauração do resto e a exceção de uso ilegível | onde: x_texto_corrigido.txt:6 e :8
-
-**Antes de abrir o construtor**
-
-1. **(e)** Fecha a exigência da lista publicada na retomada, mas manda restaurar `.rm.<sha>` se o nome estiver livre. O resto pode estar incompleto, e o wrapper reutiliza `<sha>` só por ser um diretório. Deixe o resto parado até provar que a cópia está íntegra. `x_texto_corrigido.txt:6`, `bin/retencao_disco.py:301–325`, `bin/codex_pergunta.sh:860–866`
-2. **(g)** Fecha o caso do PID comum ilegível, mas a exceção ainda pode liberar baixa com uso inconclusivo. A máquina do ato confere montagens antes de dispensar PIDs de contêiner e classifica daemons pelo `argv`. Exija prova para a dispensa. Uso concreto nessa situação [nao verificado]. `x_texto_corrigido.txt:8`, `x_ato_maquina.txt:17`, `x_ato_maquina.txt:54–66`, `x_aval_literal.txt:1`
-
-**Escopo e autoria.** Certos. Codex no produtor e no selo novo fora da lista fechada, com opus final e `APROVA-DIFF`. Opus na skill e no selo da ORIGEM após a PUBLICADOR. As 81 `wt-*` ficam fora desta revisão. `x_texto_corrigido.txt:3–4`, `x_texto_corrigido.txt:9`, `x_aval_2010.txt:1`, `bin/codex_pergunta.sh:293–302`
-
-**No diff.** Verificador e opus final conferem o destino efetivo do push, a distinção entre restos da baixa antiga e da baixa pela lista, e o selo antigo inteiro com `ws_obra`. Resultados [nao verificado]. `bin/relato.sh:244–262`, `x_texto_corrigido.txt:6`, `bin/tests/test_disco_estado.sh:707`
-
-## 13/12 15:22 · sessao 4b12b25b72de · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: verde | bloqueia 0 | proximo: Code rodar a suíte e conferir os REDs | onde: app/ponto/motor_calculo_v2.py:1056
-
-- **D1.** Uma marca oposta retida protege a batida apenas se estiver estritamente entre os dois instantes. O caso das seis marcas preserva a saída das 10:02. `app/ponto/motor_calculo_v2.py:1073` · `app/ponto/tests/test_par_pelo_turno_he_c32.py:18`
-- **D2.** O teste sem contato enumera 64 sequências de tipos e calcula o esperado por sequência de um só tipo. O teste com contato confere os IDs sobreviventes em 240 permutações. Os três testes novos falharam por asserção na base e passaram com a cura, em memória. `app/ponto/tests/test_par_pelo_turno_he_c32.py:18` · `app/ponto/tests/test_par_pelo_turno_he_c32.py:24` · `app/ponto/tests/test_par_pelo_turno_he_c32.py:42`
-- **D3.** A ordem segue por instante e identidade. A janela continua estrita em três minutos. Os quatro testes da he_c31 e o selo BUG100 passaram em memória. `app/ponto/motor_calculo_v2.py:77` · `app/ponto/motor_calculo_v2.py:1066` · `app/ponto/tests/test_par_pelo_turno_he_c31.py:33` · `app/ponto/tests/test_bug100_intra_da_autoridade.py:168`
-- **D4.** O B27 lê `.id` do dublê. Os dois pinos passaram com apuração em memória. A releitura real do B27 fica [nao verificado]. `app/ponto/tests/test_o280_bateria_da_lei.py:106` · `app/ponto/tests/test_o280_bateria_da_lei.py:4952`
-- **D5.** **Sem produtor** de duas batidas sem PK e sem origem no mesmo instante nas portas da cópia. Fechamento e espelho carregam batidas gravadas. O juiz carrega o histórico gravado e acrescenta até uma tentativa sem PK por chamada. `app/ponto/services/fechamento.py:856` · `app/ponto/services/espelho.py:1058` · `app/ponto/turnos.py:3273` · `app/ponto/turnos.py:3349` · `app/ponto/turnos.py:3371`
-- **D6.** Os quatro patches abaixo passaram individualmente em `git apply --check` e provocaram os REDs indicados em memória. Na P1, nove testes passaram em memória e 14 pararam na importação de `django.db`. Suíte Django e produção [nao verificado]. `app/ponto/tests/test_par_pelo_turno_he_c32.py:18` · `app/ponto/tests/test_par_pelo_turno_p1.py:55`
-
-**D1 · Voltar à he_c31.** Apaga a saída das 10:02, ID 4. `app/ponto/tests/test_par_pelo_turno_he_c32.py:21`
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -1067,16 +1067,8 @@
-         limpas = []
-         ultima_por_tipo = {}
--        ultimas_antes_do_instante = {}
--        tipo_oposto = {'E': 'S', 'S': 'E'}
--        instante_anterior = None
-         for b in batidas:
-             instante = localizar(b.timestamp)
--            if instante != instante_anterior:
--                ultimas_antes_do_instante = ultima_por_tipo.copy()
--                instante_anterior = instante
-             anterior = ultima_por_tipo.get(b.tipo)
--            outra = ultimas_antes_do_instante.get(tipo_oposto[b.tipo])
--            if (anterior is not None and instante - anterior < self.DUPLICATA
--                    and (outra is None or outra <= anterior)):
-+            if anterior is not None and instante - anterior < self.DUPLICATA:
-                 continue
-             limpas.append(b)
-```
-
-**D1 · Contar os extremos como intermediários.** Retém indevidamente os IDs 4 e 5 no contato. `app/ponto/tests/test_par_pelo_turno_he_c32.py:49`
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -1067,16 +1067,11 @@
-         limpas = []
-         ultima_por_tipo = {}
--        ultimas_antes_do_instante = {}
-         tipo_oposto = {'E': 'S', 'S': 'E'}
--        instante_anterior = None
-         for b in batidas:
-             instante = localizar(b.timestamp)
--            if instante != instante_anterior:
--                ultimas_antes_do_instante = ultima_por_tipo.copy()
--                instante_anterior = instante
-             anterior = ultima_por_tipo.get(b.tipo)
--            outra = ultimas_antes_do_instante.get(tipo_oposto[b.tipo])
-+            outra = ultima_por_tipo.get(tipo_oposto[b.tipo])
-             if (anterior is not None and instante - anterior < self.DUPLICATA
--                    and (outra is None or outra <= anterior)):
-+                    and (outra is None or outra < anterior)):
-                 continue
-             limpas.append(b)
-```
-
-**D2(a) · Incluir três minutos na janela.** Apaga a marca das 10:03 na sequência de seis entradas. `app/ponto/tests/test_par_pelo_turno_he_c32.py:39`
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -1077,5 +1077,5 @@
-             anterior = ultima_por_tipo.get(b.tipo)
-             outra = ultimas_antes_do_instante.get(tipo_oposto[b.tipo])
--            if (anterior is not None and instante - anterior < self.DUPLICATA
-+            if (anterior is not None and instante - anterior <= self.DUPLICATA
-                     and (outra is None or outra <= anterior)):
-                 continue
-```
-
-**D2(b) · Tirar o desempate por identidade.** Na ordem `[1, 2, 4, 5, 3]`, sobrevive o ID 5 no lugar do 3. `app/ponto/tests/test_par_pelo_turno_he_c32.py:49`
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -1062,7 +1062,5 @@
-         if not batidas:
-             return []
--        from ponto.turnos import identidade_da_batida
--
--        batidas.sort(key=lambda b: (localizar(b.timestamp), identidade_da_batida(b)))
-+        batidas.sort(key=lambda b: localizar(b.timestamp))
-         limpas = []
-         ultima_por_tipo = {}
-```
-
-## 13/12 15:21 · sessao 1709e68fc844 · O235 · verificador · origem=Code
-
-RESUMO: verde | proximo: rodar a suíte inteira e, se passar, pousar | onde: app/templates/escala/wizard_tipo_escala.html:112
-
-## BLOQUEIO
-
-**Nenhum identificado.** O bloqueio anterior foi resolvido. Para dia com horário próprio e sem par de pausa, a frase nova descreve corretamente o limite da conferência do piso no cadastro. O caso que abriu o bloqueio, segunda de 5h sem par, passa pelo cadastro sem conferência do piso daquele dia. `app/templates/escala/wizard_tipo_escala.html:112` · `app/escala/models.py:762` · `app/escala/models.py:806` · `app/escala/tests/test_o235_ajuda_do_intervalo.py:72`
-
-**1. Portas e casos.** Criar do zero, criar sob pai e editar no wizard passam por `salvar_tipo`. O admin passa pelo `ModelForm` e por `salvar_tipo_no_admin`. A derivação parte do mapa existente e aceita ajustes. Todas essas escritas chegam ao `TipoEscala.save()`, que deriva o modo e valida antes de gravar. A cópia comum omite o mapa. O diff fornecido preserva essas portas. `app/escala/views_wizard.py:98` · `app/escala/services/cadastro_tipo.py:267` · `app/escala/services/cadastro_tipo.py:309` · `app/escala/admin.py:8` · `app/escala/admin.py:24` · `app/escala/services/cadastro_tipo.py:376` · `app/escala/services/cadastro_tipo.py:391` · `app/escala/services/cadastro_tipo.py:425` · `app/escala/models.py:920`
-
-- **4h, 5h e 6h exatas, sem par.** O piso da tabela é zero até 4h e 15 minutos acima de 4h até 6h. O cadastro pula a conferência do dia próprio sem par em toda essa faixa. O padrão da escala tem validação própria. `app/escala/models.py:16` · `app/escala/models.py:782` · `app/escala/models.py:806`
-- **Acima de 6h, sem par.** Num dia de trabalho sem indenização, o cadastro exige 60 minutos. No modo fixo, o dia próprio sem par conta zero e fica sem janela fixa, mesmo quando o padrão tem pausa. No modo duração, conta a duração cadastrada. O modo é derivado do conjunto da escala. A virada da meia-noite entra pela duração bruta. Por exemplo, 22h–04h dá 6h e 22h–05h dá 7h. No 12x36, o cadastro trata o dia declarado como possível dia de plantão, cuja fase vem do vínculo. `app/escala/models.py:241` · `app/escala/models.py:345` · `app/escala/models.py:713` · `app/escala/models.py:804` · `app/ponto/juiz_batida.py:153` · `app/escala/models.py:1429`
-- **Par parcial e caso que falsificaria a frase fora do seu escopo.** A grade envia só entrada e saída quando falta uma ponta da pausa. Se o mapa com uma única ponta chegar diretamente ao cadastro, o modelo recusa o formato. Já um dia de **6h com par completo de 10 minutos** é conferido e recusado pelo piso de 15. A frase seria falsa se apresentada também para dias com par completo. `app/templates/escala/wizard_tipo_escala.html:449` · `app/escala/models.py:701` · `app/escala/models.py:764` · `app/escala/models.py:594`
-
-**2. Outra frase acrescentada.** Nenhuma contradição encontrada. A outra alteração de texto explica a gravação do campo de duração. Vazio na criação deixa o default de 60, vazio na edição conserva o valor e o texto `0` atribui zero. A ajuda da grade descreve a janela e a conferência do dia. `app/templates/escala/wizard_tipo_escala.html:99` · `app/templates/escala/wizard_tipo_escala.html:112` · `app/escala/models.py:109` · `app/escala/services/cadastro_tipo.py:246`
-
-**3. Rotas e encaixe.** Os GETs de criação, criação sob pai e edição renderizam o mesmo template, em página cheia ou fragmento HTMX. A ajuda da grade aparece na etapa Horários para personalizada, 5x2, 6x1, semanal e 12x36. A ajuda de duração fica no bloco padrão, oculto na personalizada. Os textos permitem quebra de linha pelo HTML. A exibição visual em todas as combinações de rota e largura fica [nao verificado]. `app/escala/urls.py:21` · `app/escala/views_wizard.py:65` · `app/escala/views_wizard.py:89` · `app/templates/escala/wizard_tipo_escala.html:94` · `app/templates/escala/wizard_tipo_escala.html:109` · `app/templates/escala/wizard_tipo_escala.html:264`
-
-**4. Gravação, recusa, RED e mutante.** O teste novo chama a porta `salvar_tipo`, como pede o brief. Para 5h, relê do banco e exige o mapa exato e o modo fixo. Para 9h, exige `ValidationError` com a origem `horarios_por_dia[0]`, zero minutos e piso de 60, além de contagem de registros igual. O smoke cobre o GET real de edição no drawer, o payload de prévia e a reabertura após salvar pelo serviço. O POST HTTP final fica fora desses dois testes. `app/escala/tests/test_o235_ajuda_do_intervalo.py:64` · `app/escala/tests/test_o235_ajuda_do_intervalo.py:72` · `app/escala/tests/test_o235_ajuda_do_intervalo.py:80` · `app/escala/tests/test_smoke_clique_wizard_preview.py:153` · `app/escala/tests/test_smoke_clique_wizard_preview.py:201`
-
-O recorte informa **8/8 na candidata** e as mesmas duas falhas na produção da c1 e no mutante. Em leitura, confirmei que as duas asserções textuais passam no HTML candidato e falham no HTML da c1, no mutante e no HTML da main reconstruído do diff anexado. O patch anexado passou em `git apply --check`. O recorte não traz a linha efetiva das falhas do runner. A execução integral independente e a identidade dos commits ficam [nao verificado]. Os três blobs da cópia coincidem com os IDs do diff anexado. `x_red.txt:2` · `x_red.txt:3` · `x_red.txt:6` · `x_mutante.txt:9` · `app/escala/tests/test_o235_ajuda_do_intervalo.py:58` · `app/escala/tests/test_smoke_clique_wizard_preview.py:206`
-
-## FILA
-
-- **Exceções já na main.** “Só confere quando passa de 6 horas” dá uma condição necessária. Uma garantia de conferência para todo dia acima de 6h seria falsa. Exemplo concreto que chega à tela: editar pelo wizard um 12x36 já marcado como indenizável no admin e declarar um plantão próprio 07h–19h sem par. A edição conserva a flag e o modelo pula a conferência do piso desse dia. Um domingo de folga num 5x2 também fica fora dessa conferência quando o dia próprio vem sem par. `app/escala/admin.py:19` · `app/escala/services/cadastro_tipo.py:181` · `app/escala/services/cadastro_tipo.py:267` · `app/escala/models.py:797` · `app/escala/models.py:817` · `app/escala/models.py:980`
-- **Ajuda antiga e largura mínima, já na main.** A instrução de deixar as horas fixas vazias para indenizar continua imprecisa, pois a flag é independente. A personalizada ainda usa “deixe vazio quando o dia nao tem intervalo”. O formulário mantém largura mínima de 340 px, relevante para o encaixe em telas estreitas. `app/templates/escala/wizard_tipo_escala.html:17` · `app/templates/escala/wizard_tipo_escala.html:89` · `app/templates/escala/wizard_tipo_escala.html:293` · `app/escala/models.py:107`
-
-## 13/12 15:19 · sessao f9fae465c7f1 · LIMPEZA-3-DISCO-1212-1318 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | proximo: validar a lista publicada tambem na retomada e vetar uso vivo inconclusivo | onde: x_texto_corrigido.txt:6 e :8 [nao verificado]
-
-1. **Piso e redação.** As 12 ficam: 0,91 GiB, abaixo do piso de 1 GiB. Entraram as correções das linhas da guarda, da ordem após a PUBLICADOR e do rótulo do contador em (i). O anexo das 81 `wt-*` mostra o pedido de aval. A lista por item está [nao verificado]. `x_ato2_saida.txt:13–14`, `x_texto_corrigido.txt:2–3`, `x_texto_corrigido.txt:10`, `x_medida.txt:14`, `x_relato_lista.txt:1` [nao verificado]
-
-2. **(e) Publicação.** O SHA inteiro basta como entrada da lista no blob do commit efetivamente publicado. Que o `origin/HEAD` local corresponda ao destino do push está [nao verificado]. A L-109 pausa as baixas que ainda dependem da d1 até republicação. Falta cobrir a retomada: se uma baixa deixar `.rm.<sha>`, o produtor atual tenta concluí-la na passada seguinte sem passar pela guarda por obra. Essa via também precisa conferir a lista. `x_texto_corrigido.txt:6–7`, `bin/relato.sh:48`, `bin/relato.sh:262`, `app/docs/LEIS.md:137`, `bin/retencao_disco.py:220–230`, `bin/retencao_disco.py:301–325`
-
-3. **(g) Uso vivo.** Cobre o mapeamento legível no plano e na reconferência. Um processo cujo único sinal seja um `maps` ilegível ainda pode escapar. Cópia concreta nessa situação [nao verificado]. `x_texto_corrigido.txt:8`, `bin/retencao_disco.py:126–131`, `bin/retencao_disco.py:293–298`, `x_aval_literal.txt:1`
-
-4. **(h) Autoria e escopo.** Fecha o bloqueio de autoria no texto. O Codex pode escrever o selo novo fora da lista fechada, e o selo antigo roda inteiro com `ws_obra`. Resultado pós-diff [nao verificado]. As brechas de (e) e (g) ainda permitem baixa fora das condições do aval. As 81 `wt-*` seguem à espera de aval próprio. `x_texto_corrigido.txt:3`, `x_texto_corrigido.txt:9`, `bin/codex_pergunta.sh:293–302`, `bin/tests/test_disco_estado.sh:707`, `CLAUDE.md:297–305`, `x_aval_literal.txt:1`
-
-_2999 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3005 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
