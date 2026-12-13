@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 16:16** · publicado em **13/12/2026 16:18** (UTC-3)
+> Ultima resposta processada: **13/12/2026 16:25** · publicado em **13/12/2026 16:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 16:25 · sessao 29be6b777e98 · LIMPEZA-3-DISCO-1212-1318 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | proximo: fechar o enquadramento de LOGIN e FORA e reconferir pelo laço | onde: x_texto_execucao.txt:8–14
+
+**Bloqueio único — alcance do (g).** O texto mantém o veto por uso legível, a conferência sob o nome temporário e as quatro contagens. O laço usa `comm`, pai e cgroup para selecionar candidatos a LOGIN. O (g) usa esses campos para conceder a exceção, embora possam persistir após `exec`. Em FORA, `docker-<id>` precisa identificar os contêineres medidos. Para as seis units, o cgroup precisa identificar o serviço aprovado, inclusive quando houver outros processos no grupo. A prova exigida é de pertencimento. Vivo com leitura inconclusiva em qualquer etapa vai para RESTO. Vale a L-004. `x_texto_execucao.txt:8–14`, `x_laco_6.md:5–9`, `x_aval_novo.txt:1`, `app/docs/LEIS.md:62`
+
+**Sonda.** ROOT 51. FORA 24 medidos, sendo 18 Postgres e seis serviços do host. Pelo filtro escrito, sete `sshd` passam em LOGIN e o `sd-pam` depende de `MainPID` [nao verificado]. Pelo laço, os oito ficam em RESTO com a prova fornecida. Excluídos 181 do núcleo, oito mortos e 14 desaparecidos. Baixa efetiva [nao verificado]. `x_medida_prova.txt:2–51`, `x_texto_execucao.txt:11–14`, `x_laco_6.md:9`
+
+**Porta do construtor.** A PARADA 3(c) exige decisão aplicada e registrada no RELATO, mais reconferência verde com recibo quando exigível. Registro e recibo [nao verificado]. A lista prévia é compatível com a L-109. `x_conferencia_v2.md:1`, `CLAUDE.md:212–226`, `x_texto_execucao.txt:6–7`, `app/docs/LEIS.md:137`
+
+**Detalhes do diff.** A ordem após a PUBLICADOR vem do aval das 15h. O `if` dos 309 também veta hash inédito e chamada aberta com PID vivo. O seco atual lista candidatos e bytes, a ação confere igualdade, e o RELATO roda a retenção antes do push. `x_texto_execucao.txt:2–7,16`, `x_aval_1500.txt:1`, `bin/retencao_disco.py:225–230,301–324,554–568`, `bin/relato.sh:48–50,260–262`
+
+## 13/12 16:22 · sessao d43a426d3694 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · leitura · origem=Code
+
+RESUMO: reduzir | proximo: fechar o diff do aval e conferir os três selos | onde: CLAUDE.md:212
+
+O laço disparou com **5 → 6 bloqueios no mesmo arquivo**. A próxima volta fica com o aval de ponta a ponta e corta a ampliação dos leitores Markdown. `x_laudo_m1a.md:1`, `x_laudo_m2.md:1`, `CLAUDE.md:163`, `CLAUDE.md:212`
+
+**Aval e pronto.** O item 2 cobre os oito arquivos do inventário, só o motivo em `juizes.py` sem juiz, assinatura ou predicado novo, só os 138 IDs no índice de `LEIS.md` e só a saída do gerador em `MAPA-JUIZES.md`. O pronto pede GiB e `df` no RELATO e os três selos verdes na main. O RELATO registra 80/81 cópias, 6,31 GiB, `/` de 78% para 76% e uma cópia vetada pela guarda. Verde na main **[nao verificado]**. `x_aval.txt:1`, `app/docs/RELATO.md:5025`, `app/docs/RELATO.md:5034`
+
+| Bloqueio m2 | Juízo e ação |
+|---|---|
+| **1. Escopo** | A lista vale para a **m2**. `SEM_JUIZ` e o mapa têm aval na obra inteira. O gerador do inventário está fora da lista de escrita m2, consta no censo e sustenta a emissão `arquivo:linha`. Ficam os três. O gerador do mapa normaliza o motivo, e o censo busca `::` com resultado igual nas duas redações, conforme o laudo. `x_brief_m2.md:5`, `x_aval.txt:1`, `bin/gerar_inventario.py:275`, `bin/gerar_mapa_juizes.py:48`, `app/core/mapa/contrato.py:167`, `x_laudo_m1b.md:1` |
+| **2. Nascentes** | **Regressão de referência da volta.** As chaves resolvem, mas o gerador publica o sítio escolhido. Corrigir as sete abaixo. Os dois vermelhos herdados eram AUS-06 e CMP-16, com linhas vazias. As duas correções ficam. `bin/gerar_inventario.py:275`, `app/ferias/services.py:504`, `app/folha/export.py:1376`, `app/docs/FILA.md:55`, `app/folha/export.py:1387` |
+| **3. Filtro compartilhado** | **Defeito do leitor novo, demonstrado em memória.** Nas quatro fontes lidas, contei **0 cercas**, inclusive em citação ou lista, e **1** comentário em código inline, fechado na própria linha, sem esconder âncora. Tirar o filtro genérico. O tratamento desses exemplos vai à fila do instrumento. `app/docs/FILA.md:4`, `app/docs/BACKLOG.md:2163`, `app/folha/tests/_inventario_bateria.py:51`, `x_laudo_m2.md:1`, `CLAUDE.md:166` |
+| **4. Tabela cercada** | **Limitação herdada**, reproduzida em memória. A main já conta linhas da tabela no texto bruto. Tirar a checagem extra de destinos e preservar a cobertura dos dois blocos. Ler o ID inteiro no primeiro literal de cada entrada: a regex antiga perde IDs reais com ponto, espaços ou parênteses. `bin/tests/test_leis_indice.sh:25`, `bin/tests/test_leis_indice.sh:44`, `app/docs/CORTES.json:1417`, `app/docs/CORTES.json:1725` |
+| **5. RESOLVER-B3** | **Erro introduzido no índice.** Manter o ID e remeter ao próprio corte. O juiz consultado cobre a tranca, a porta decide a recusa e o corte também fixa o prazo de exibição no app. `app/docs/CORTES.json:2507`, `app/ponto/services/veredito_celula.py:371` |
+| **6. Patches** | **Entrega do brief da m2, fora do pronto do aval.** Saem os quatro patches dedicados ao filtro retirado. Preservar prova e mutantes das mudanças que ficam, conforme o rito. Existência e aplicação dos quatro patches **[nao verificado]**. `x_brief_m2.md:37`, `x_aval.txt:1`, `CLAUDE.md:172` |
+
+**Nascentes.** Ficam as demais trocas do diff. Entre as contestadas na m1a, ficam ESC‑07 no cálculo da folga, ESC‑10 no cálculo mensal da HE, AUS‑09 na pergunta da FILA, CMP‑05 no juiz da dobra, e AUS‑12/CMP‑10‑PONTO/CMP‑11‑PONTO nos casos que testemunham as verificações combinadas. `app/escala/models.py:1391`, `app/ponto/motor_calculo_v2.py:3700`, `app/docs/FILA.md:66`, `app/ponto/motor_calculo_v2.py:1017`, `app/ponto/tests/test_inventario_ausencia.py:263`, `app/folha/tests/test_inventario_competencia.py:356`, `app/folha/tests/test_inventario_competencia.py:394`
+
+- **ESC‑04 e FOL‑12** → `_data_do_turno`, que decide o dia. **FOL‑09** → `eventos_do_fechamento`, que compõe a rubrica de atraso. `app/ponto/turnos.py:255`, `app/folha/export.py:463`
+- **FOL‑13** → `montar_linhas_export`, que monta as linhas cujos totais o teste agrega. **FOL‑10** → o próprio caso como testemunha das parcelas. A rubrica de normais segue pendente. `app/folha/export.py:802`, `app/folha/tests/test_inventario_folha.py:348`, `app/folha/tests/test_inventario_folha.py:269`, `app/docs/FILA.md:56`
+- **CMP‑12** → `informativo_rescisao` pelo aviso ao DP. **CMP‑14** → `sai_pela_rescisao` pelo destino do acerto. O classificador aplica o destino e o caso CMP‑14 confere o recorte das horas. `app/folha/export.py:1350`, `app/folha/export.py:54`, `app/folha/export.py:980`, `app/folha/tests/test_inventario_competencia.py:538`
+
+**Fecho da volta.** Manter as setas GPS/DST para L‑002, os ponteiros O168/TELA e o mapa regenerado. Limitar `#` às linhas de tabela usadas em FILA/BACKLOG, com ambiguidade rejeitada. Retirar do diff as mudanças de BACKLOG, HANDOFF, PROMPTS e RELATO alheias ao aval e as reversões do template e dos dois testes do O235. `app/docs/LEIS.md:60`, `app/docs/CORTES.json:1792`, `app/docs/CORTES.json:1991`, `app/docs/CORTES.json:1414`, `app/docs/CORTES.json:2522`, `bin/gerar_mapa_juizes.py:66`, `app/docs/FILA.md:19`, `app/docs/BACKLOG.md:2163`, `x_aval.txt:1`, `app/templates/escala/wizard_tipo_escala.html:99`, `app/escala/tests/test_o235_ajuda_do_intervalo.py:30`, `app/escala/tests/test_smoke_clique_wizard_preview.py:207`
+
+## 13/12 16:19 · sessao 905b34cecb36 · LIMPEZA-3-DISCO-1212-1318 · leitura · origem=Code
+
+RESUMO: reduzir | proximo: reconferir o (g) com as exceções limitadas aos grupos do corte | onde: x_texto_execucao.txt:8
+
+1. **O corte diz:** “A copia do codex_ws pode sair mesmo com processo que a limpeza nao consegue ler, nos dois grupos medidos: os de root e os de login do proprio usuario (conexoes SSH e ajudante de login), cada grupo contado a parte na trilha a cada passada; os outros servicos ficam fora porque ja foi provado que nao entram na pasta. Vale porque so sai copia igual ao git, arquivo a arquivo, refeita por git archive.” Ronald aceita a incerteza de uso nos dois grupos e dá a razão. `x_aval_novo.txt:1` `x_pergunta_respondida.txt:1`
+
+2. **Prova disponível.** A unidade sem privilégio recebeu `Permission` em `exe` e teve `fd` ilegível. Pai, `cgroup` e início podem sobreviver a `exec`. ACL e montagens atuais deixam em aberto um descritor herdado. Exigir prova de desuso de ROOT ou LOGIN já reconhecidos desfaz o corte. Exigir evidência de que o PID pertence ao grupo aplica a L-004. `x_medida_prova.txt:2–34` `x_medida_guardas.txt:1–12` `x_conferencia_v2.md:5–6` `app/docs/LEIS.md:62`
+
+3. **Perda possível.** O `rm` retira os nomes da árvore. Um descritor de arquivo já aberto pode seguir válido, mas novas aberturas relativas ao `cwd` ou a um descritor da pasta podem falhar. `git archive` repõe os arquivos em outra árvore e deixa o processo preso ao diretório antigo. Ocorrência em produção [nao verificado]. `bin/retencao_disco.py:263–290` `bin/retencao_disco.py:307–325` `bin/codex_pergunta.sh:860–870` `x_laco_5.md:7`
+
+**(g) Para o construtor.** No seco e na reconferência de cada baixa, inclusive sob o nome temporário, qualquer sinal legível de uso em `argv`, `cwd`, `fd` ou `maps` veta a cópia. Para vivos ilegíveis, ROOT e LOGIN só dispensam a leitura dentro dos grupos do corte. FORA fica restrito aos serviços medidos já excluídos pelo corte. `comm`, pai e `cgroup` delimitam candidatos a LOGIN. ACL, credenciais e montagens jamais estendem FORA a outros serviços. Enquadramento inconclusivo é RESTO e veta a passada de `codex_ws`. Excluir núcleo, mortos e desaparecidos por confirmação. Contar os quatro grupos no seco e na trilha do apply, inclusive zeros sob `--quieto`. Aplicar a lista publicada, a igualdade ao Git e as demais guardas de (e)–(g). `x_aval_novo.txt:1` `x_texto_execucao.txt:5–13` `x_conferencia_v2.md:5–7` `CLAUDE.md:175–179` [nao verificado]
+
+**Construtor fechado agora.** O empate 1→1 dispara o laço. A abertura depende da aplicação registrada da decisão e da reconferência verde com recibo válido, quando exigível. A lei resolve o alcance. A identificação em cada passada é a pendência técnica, e `remove > 0` segue [nao verificado]. `x_conferencia_v1.md:1` `x_conferencia_v2.md:1` `CLAUDE.md:212–226` `x_medida_guardas.txt:14–16` [nao verificado]
 
 ## 13/12 16:16 · sessao 150c1d0348ff · LIMPEZA-3-DISCO-1212-1318 · verificador · origem=Code
 
@@ -596,97 +647,4 @@ A lacuna de lei de agrupamento é demonstrável. Às 07h em D+1, a retratada vai
 
 A apresentação pode compartilhar uma projeção por PK com `retratada_em` como fonte de situação e `decisao_de` como fonte de trilha humana. O rótulo geral não pode inferir autoria humana de toda marca com `retratada_em`. O recorte web também exige eliminar a duplicação de critérios da faixa e do card para a única marcação retratada. O padrão literal é `single source of truth / um juiz por pergunta`. O diff em `ponto/` cai na classificação vigente de mão única. `app/ponto/models.py:68`, `app/ponto/services/retratar_humano.py:84`, `app/ponto/services/espelho.py:153`, `app/ponto/services/espelho.py:176`, `app/templates/ponto/espelho.html:179`, `app/docs/PLANO-PADROES.md:49`, `CLAUDE.md:158`.
 
-## 13/12 15:51 · sessao 5a8a8e3ce694 · PUBLICADOR-NUMA-PASSADA · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 2 | proximo: fazer o selo reprovar uma segunda varredura real | onde: bin/tests/test_nome_numa_varredura.sh:109
-
-**BLOQUEIA**
-
-- O teto conta chamadas aos padrões instrumentados. Injetei uma segunda varredura completa das corridas em `mascarar` e `achados`, e o teste passou nas duas operações. `bin/tests/test_nome_numa_varredura.sh:20`, `bin/tests/test_nome_numa_varredura.sh:99`
-
-**FILA**
-
-- Um CPF com dígitos Unicode pode ficar exposto no diagnóstico de recusa após a troca de um token. Reproduzido também com o laço antigo. `bin/nome_no_texto.py:191`, `bin/nome_no_texto.py:222`, `bin/raspar_publico.py:36`
-- `apos_id` conta um casamento mesmo quando o texto fica intacto. `bin/nome_no_texto.py:181`, `bin/nome_no_texto.py:191`
-
-**Verificado**
-
-- Em 36.072 comparações sintéticas com o laço antigo do diff, texto, contadores e ordem dos achados coincidiram, inclusive com sobreposição, repassada e Unicode. Nenhum caso mascarou a mais ou a menos. Na etapa de tokens, 400 mil caracteres e um token deram 4,3 ms no antigo e 45,9 ms no novo. `bin/nome_no_texto.py:56`, `bin/nome_no_texto.py:146`, `bin/nome_no_texto.py:169`
-- Chaves e assinaturas preservadas. O Codex, o relato e o estado do Codex chegam pelo raspador. O teste da Grade reordena `tok_solto`. `bin/nome_no_texto.py:69`, `bin/nome_no_texto.py:169`, `bin/nome_no_texto.py:197`, `bin/codex_pergunta.sh:883`, `bin/relato.sh:226`, `bin/codex_estado.sh:30`, `bin/tests/test_grade_publicada.py:343`
-- Selo novo passou. As mutações em memória caíram por borda, perda de consulta, exceção, caixa e Unicode. Os patches originais, o selo público integral e a igualdade de bytes e ordem em produção ficam [nao verificado]. `bin/tests/test_nome_numa_varredura.sh:42`, `bin/tests/test_publicacao_sem_nome.sh:32`, `x_equivalencia_real.txt:17`
-
-## 13/12 15:51 · sessao 5e624be82892 · - · - · origem=Ronald (tmux)
-
-- `CLAUDE.md:11-23,123-140` e `app/docs/LEIS.md:59-60,76,88` determinam fonte única: exibição lê marcações cruas, apuração lê `batidas_apuraveis`, PDF e espelho leem o mesmo juiz de dia. `app/docs/CORTES.md:344` determina o dia do turno que reclama a PK e o dia local quando nenhum turno a reclama. L-085 rege o dia de início da jornada (`app/docs/LEIS.md:119`). Presença apurável consome só marcas vivas (`app/docs/CORTES.md:673`).
-- A autoridade de estado é `Batida.retratada_em`, separada de `aprovada` (`app/ponto/models.py:65-70`). A leitura crua já existe em `app/ponto/turnos.py:3126-3146`, por PK, preservando dias das vivas e reapresentando marcas retratadas só em memória. `timestamp` e `tipo` vêm do registro (`app/ponto/models.py:25-27`). Mesmo minuto pode conter duas PKs com segundos distintos (`app/ponto/models.py:105-109`, `app/ponto/turnos.py:3036-3053`).
-- `app/docs/CORTES.md:341-342` estabelece motivo obrigatório pela porta humana, trilha e desfazer em 7 dias, além de limitar o ícone de decisão humana a ato humano. `app/ponto/services/retratar_humano.py:76-98,146-178,187-206` lê motivo por PK e grava/desfaz pela porta. `app/ponto/services/retratar_humano.py:11-12` registra riscado em tela e asterisco em documento. O calendário chama marca automática de “DECISAO HUMANA” quando inexiste `b.decisao` (`app/templates/colaboradores/partials/_calendario_grade.html:138`). A lacuna é a exposição do motivo por audiência. Exemplo de texto livre de uma retratação: (a) status comum e detalhes onde já autorizados, (b) propagação também do motivo cadastrado a colaborador/PDF, com revisão de contrato. [não verificado]
-- Na virada, calendário usa data local da retratada (`app/colaboradores/services/calendario.py:373-378`) e o PDF auditável usa reapresentação em memória (`app/relatorios/pdf_espelho.py:259-261`, `app/ponto/turnos.py:3132-3145,3194-3199,3229-3240`). Se E às 22h e S retratada às 02h, a regra de projeção pode usar (a) juiz vigente em reapresentação só de leitura, S em D se reclamada, ou (b) dia civil D+1 para qualquer retratada, pois a marca saiu dos turnos vivos. `app/docs/CORTES.md:344` manda obedecer ao juiz mas não explicita o universo reapresentado, e L-085 rege a jornada. [não verificado]
-- `CLAUDE.md:158-174` e `app/docs/CORTES.md:646` classificam diff em `ponto/` como mão única, com censo, mutante, revisão e opus. `CLAUDE.md:233-238` exige alcance em pessoas e dias na entrada de obra, com limiar de 10 e condição de dinheiro errado exportado. A divergência de software sustenta a classe **OBRA**; abertura formal pelo critério quantitativo da sonda fica [não verificado]. `CLAUDE.md:189-202,218-221` e `app/docs/LEIS.md:140` exigem duas opções com custo para lacuna real.
-- `.claude/skills/cura-e-selos/SKILL.md:13-19,25-27` exige contrato, RED, censo e semântica comum. `.claude/skills/fila-e-dossie/SKILL.md:32-34` exige dossiê e matriz. `.claude/skills/front-ui/SKILL.md:14-16` disciplina as duas cascas. `.claude/skills/dinheiro-e-exportacao/SKILL.md:25-36`, `app/docs/CORTES.md:671`, `app/docs/LEIS.md:127,160-161` distinguem projeção online e competência guardada ou não guardada. Nenhuma regeneração decorre do contrato de exibição.
-- Padrão principal literal `single source of truth / um juiz por pergunta` (`app/docs/PLANO-PADROES.md:55-58`). `Immutable event log + compensating event` / `batida so retratada` é a invariante preservada (`app/docs/GLOSSARIO.md:28`). `app/docs/LEIS.md:146` exige que o padrão declarado seja realizado. Os testes existentes de transição/isolamento estão em `app/ponto/tests/test_porta_retratar_batida.py:94,132,201,223` e `app/ponto/tests/test_batidas_apuraveis.py:32,46`.
-
-## 13/12 15:47 · sessao 3878e5894d96 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
-
-RESUMO: verde | proximo: Code repetir a comparação byte a byte e certificar os selos | onde: bin/tests/test_mapa_juizes.sh:63
-
-O único valor alterado no registro foi o motivo de `o par e relampago?`. A comparação por AST confirmou que chaves, perguntas, sítios, assinaturas e predicados foram preservados. O mapa foi regravado integralmente com os bytes do gerador. [app/core/juizes.py:1239, bin/gerar_mapa_juizes.py:66]
-
-### RED observado e mutantes
-
-- **Base gravada.** O selo de host saiu com `rc=1` e apontou apenas a ausência de `ponto/juiz_dia_aberto.py::dia_aberto_descontada_a_sobra`. Depois da regeneração, saiu com `rc=0`, `FAMS=6 REFS=78`. [app/core/juizes.py:221, bin/tests/test_mapa_juizes.sh:45, bin/tests/test_mapa_juizes.sh:63]
-- **Base regenerada em memória.** A guarda `GuardasDoEmbutidoTest.test_MORDE_textos_descrevem_a_lavra_do_cron` passou com o Markdown antigo gravado e falhou na projeção da base, na asserção de `lavra C13`. Com o motivo corrigido, passou também na projeção regenerada. Executei o método existente com `unittest.TestCase` no lugar de `django.test.SimpleTestCase`. [app/ponto/tests/test_guardas_par_relampago.py:9, app/ponto/tests/test_guardas_par_relampago.py:34]
-- **`01.patch`.** O patch devolve o texto antigo do motivo ao registro. Apliquei o conteúdo do patch em memória e regenerei o Markdown em memória antes de executar a mesma guarda. A única linha da projeção que mudou foi a do par relâmpago, e a guarda matou o mutante com `AssertionError: 'lavra C13' not found`. [bin/mutantes_m1_mapa/01.patch:5, app/docs/MAPA-JUIZES.md:27, app/ponto/tests/test_guardas_par_relampago.py:39]
-- **`mapa_cron_retrata`.** O mutante existente encontrou uma única ocorrência da frase longa no mapa corrigido. A substituição por `decide e RETRATA` também fez a guarda falhar na asserção de `lavra C13`. [app/ponto/tests/par_relampago_mutantes.py:367, app/ponto/tests/par_relampago_mutantes.py:424, app/ponto/tests/test_guardas_par_relampago.py:39]
-
-### Censo do motivo
-
-- **Produção.** O gerador lê o valor e o publica. O RELATO encaminha o mapa à raspagem, que lê o documento inteiro e o compara com os padrões de dados pessoais. Nenhum leitor de produção encontrado compara a redação específica do motivo com um valor esperado. O diagrama usa as chaves e a contagem de `SEM_JUIZ`. [bin/gerar_mapa_juizes.py:48, bin/relato.sh:226, bin/relato.sh:234, bin/raspar_publico.py:28, bin/nome_no_texto.py:134, app/core/management/commands/gerar_diagrama.py:753, app/core/management/commands/gerar_diagrama.py:782]
-- **Testes.** O contrato de batida exige que o motivo esteja preenchido. A guarda lê a linha do Markdown e exige `lavra C13` e `tripwire_celulas`. O mutador procura a frase longa e exige uma ocorrência. O selo de publicação varre o documento inteiro em busca de dados pessoais. O selo de mapa lê o Markdown para conferir famílias, referências de juízes e a marca de geração. [app/ponto/tests/test_contract_juiz_batida.py:204, app/ponto/tests/test_guardas_par_relampago.py:37, app/ponto/tests/par_relampago_mutantes.py:368, app/ponto/tests/par_relampago_mutantes.py:424, bin/tests/test_publicacao_sem_nome.sh:60, bin/tests/test_mapa_juizes.sh:24, bin/tests/test_mapa_juizes.sh:42, bin/tests/test_mapa_juizes.sh:61]
-
-### Diff do mapa
-
-| Mudança | Linha no mapa | Fonte no registro |
-|---|---|---|
-| Motivo do par relâmpago passa a conter `lavra C13 em competencia aberta e relata a exportada para a Pauta DP` | `app/docs/MAPA-JUIZES.md:27` | `app/core/juizes.py:1239` |
-| Entra `dia_aberto_descontada_a_sobra` | `app/docs/MAPA-JUIZES.md:36` | `app/core/juizes.py:221` |
-| Entra `razao_da_sobra` | `app/docs/MAPA-JUIZES.md:70` | `app/core/juizes.py:1342` |
-| A pergunta de `pode_executar_csf` vira “a cobranca sem furo pode ser executada pelo sistema?” e muda de posição pela ordenação | `app/docs/MAPA-JUIZES.md:102`, `bin/gerar_mapa_juizes.py:44` | `app/core/juizes.py:318` |
-| Entra `destino_volta` | `app/docs/MAPA-JUIZES.md:166` | `app/core/juizes.py:748`, `app/core/juizes.py:764` |
-| Pendentes de `tela` passam de 109 para 108 | `app/docs/MAPA-JUIZES.md:177` | `app/core/juizes.py:770` |
-| Pendentes de `portas` passam de 124 para 123 | `app/docs/MAPA-JUIZES.md:185` | `app/core/juizes.py:1073` |
-| Total de juízes de `turno/marcos` passa de 15 para 16 | `app/docs/MAPA-JUIZES.md:192` | `app/core/juizes.py:221` |
-| Total de juízes de `escala` passa de 2 para 3 | `app/docs/MAPA-JUIZES.md:194` | `app/core/juizes.py:1342` |
-| Totais de `tela` passam de 11 para 12 juízes e de 109 para 108 pendentes | `app/docs/MAPA-JUIZES.md:199` | `app/core/juizes.py:764`, `app/core/juizes.py:770` |
-| Total de pendentes de `portas` passa de 124 para 123 | `app/docs/MAPA-JUIZES.md:200` | `app/core/juizes.py:1073` |
-| Total geral passa de 100 para 103 juízes e de 244 para 242 pendentes, com 5 sem juiz | `app/docs/MAPA-JUIZES.md:201`, `bin/gerar_mapa_juizes.py:62` | `app/core/juizes.py:221`, `app/core/juizes.py:764`, `app/core/juizes.py:770`, `app/core/juizes.py:1073`, `app/core/juizes.py:1342` |
-
-### Reprodução byte a byte
-
-Execute a partir de `app/`. O comando abaixo captura a saída do gerador em memória e a compara com o mapa gravado. Para regravar, acrescente `--gravar` depois de `python3 -`. [bin/gerar_mapa_juizes.py:15, bin/gerar_mapa_juizes.py:66]
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'
-from io import StringIO
-from pathlib import Path
-import sys
-
-gerador = Path("../bin/gerar_mapa_juizes.py")
-mapa = Path("docs/MAPA-JUIZES.md")
-saida = StringIO(newline="\n")
-
-def abrir(caminho, modo, *, encoding):
-    assert (caminho, modo, encoding) == ("/app/docs/MAPA-JUIZES.md", "w", "utf-8")
-    return saida
-
-exec(compile(gerador.read_bytes(), str(gerador), "exec"), {"open": abrir})
-dados = saida.getvalue().encode("utf-8")
-if sys.argv[1:] == ["--gravar"]:
-    mapa.write_bytes(dados)
-else:
-    assert mapa.read_bytes() == dados, "MAPA-JUIZES.md difere da projeção"
-PY
-```
-
-Execução pelo runner Django, suíte completa, publicação e certificação pelo Code e pelo Opus [nao verificado]. [nao verificado]
-
-_3022 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3025 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
