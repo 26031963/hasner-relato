@@ -1,7 +1,106 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **12/12/2026 23:26** · publicado em **12/12/2026 23:29** (UTC-3)
+> Ultima resposta processada: **12/12/2026 23:36** · publicado em **12/12/2026 23:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 12/12 23:36 · sessao bdd15dc74fb6 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · leitura · origem=Code
+
+RESUMO: bloqueia 3 | proximo: continuar com duas correcoes locais e fechar D9 | onde: app/escala/models.py:764
+
+O LAÇO disparou com 3 → 3 no mesmo arquivo. **Continuar no recorte do cadastro e do quadro do DP.** A c40 fechou os três exemplos da c39. Os novos achados apontam duas condições locais do modelo e uma pendência de entrega. Cabe ao Code conferir e registrar a decisão antes de abrir construtor. `x_laudo_c39.md:1` · `x_laudo_c40.md:1` · `CLAUDE.md:193–201` · `x_red_recorte.txt:64`
+
+## 1–3. Base, c39, portas e efeito
+
+| Bloqueio | Main, base do diff | c39 | c40 e efeito |
+|---|---|---|---|
+| **1. HPD integral com janela de 60, modo `duracao` e duração 59** | **Mesmo aceite na validação.** O HPD `07:00–07:00` media zero pelo módulo de 1440. O padrão de 4 h também tinha piso zero. O quadro ainda não existia. `app/escala/models.py:594–597`, `:607–618`, `:699–704` (base) · `x_diff_base_c40.patch:1` | **Recusava e projetava 59/60.** O integral saía da passagem explícita, mas a segunda passagem encontrava `'0'` trabalhado e media a duração. `app/escala/models.py:748–759`, `:814–855`, `:864–877` (c39) | **Recusa a menos em `clean()` e `full_clean()`, aviso a menos no DP.** A janela passa com 60 e `< 1440` tira a duração da passagem seguinte. O `save()` completo deriva `fixo`, portanto o caso do laudo não grava o mapa em duração por essa porta. `app/escala/models.py:756–765`, `:795–828`, `:915–922` · `app/relatorios/pendencias.py:138–147` |
+| **2. `clean()` direto com `'59'` em jornada de 8 h** | **Comportamento diferente.** Comparava o texto bruto com o piso inteiro e dava `TypeError`. `app/escala/models.py:594–601`, `:607–618` (base) | **Recusava com o motivo de 59/60.** A duração chegava ao `int()` do juiz. `app/escala/models.py:639–661` (c39) · `app/ponto/juiz_batida.py:153–157` | **Recusa a menos em memória.** O filtro de tipo pula `'59'`. `full_clean()` e `save()` continuam recusando depois da conversão. O desvio não grava cadastro, célula ou dinheiro. Se a projeção receber a mesma instância em memória, também pula a medição. `app/escala/models.py:356–360`, `:594–618`, `:825–829`, `:921–922` · `x_laudo_c40.md:1` |
+| **3. Quatro patches D9** | **Exigência da c40.** Equivalente na base [nao verificado]. `x_contrato_brief_c40.md:36` | Entrega histórica de mutantes da c39 [nao verificado]. `x_laudo_c39.md:1` | **Pendência de entrega.** O laudo registra quatro `git apply --check` bem-sucedidos e ausência do diretório contratado na cópia. Presença no commit integral e morte dos quatro mutantes [nao verificado]. O artefato não é uma escrita de cadastro, célula, folha ou exportada. `x_laudo_c40.md:1` · `x_contrato_brief_c40.md:36` | [nao verificado]
+
+**Produtor do bloqueio 1.** Nas portas conferidas, o mapa com `hii` e `hfi` completos grava em **`fixo`**, se a validação passar. O modo vem da presença do par, inclusive sob `'01'`. `app/escala/models.py:241–250`, `:915–922`
+
+| Porta | Caminho e resultado |
+|---|---|
+| `derivar_tipo` → `save()` | Clona os campos, aplica os ajustes e salva. Com o mapa do laudo, grava em `fixo`, inclusive se um ajuste atribuir `duracao` antes do `save()`. `app/escala/services/cadastro_tipo.py:425–440` · `app/escala/models.py:915–922` |
+| Admin | O formulário deriva `fixo` antes da validação do modelo. O salvamento deriva o modo novamente. `app/escala/admin.py:8–24` · `app/escala/services/cadastro_tipo.py:376–382` |
+| Wizard | O POST lê o JSON, o serviço atribui o mapa e chama `save()` completo. Grava em `fixo`. `app/escala/views_wizard.py:53–59`, `:98–112` · `app/escala/services/cadastro_tipo.py:267–269`, `:308–309` |
+| Cópia | Copia os pares escalares e deixa o HPD de fora. Na instância exata do laudo, sem primeiro par escalar, a cópia grava em `duracao` **sem aquele mapa**. Com primeiro par escalar completo, grava em `fixo`. `app/escala/services/cadastro_tipo.py:391–412` · `app/escala/models.py:241–250` |
+| Ajuste automático | A4 escreve o par escalar e a duração. A7 desloca os escalares e FOLGA troca a folga. Todos chegam a `derivar_tipo()`. Com o HPD completo preservado, gravam em `fixo` antes da troca do vínculo. `app/escala/services/escala_auto_executor.py:61–84`, `:100–102` · `app/escala/services/cadastro_tipo.py:425–440` |
+
+A reclassificação parcial grava só `tipo_base`, portanto pode conservar um estado já existente. O GET de teste semeia HPD com `update()` em um tipo fixo. **Produtor atual ou registro real do mapa integral gravado em duração [nao verificado].** A sonda conta 48 mapas sem abrir o conteúdo. `app/escala/services/cadastro_tipo.py:118–139` · `app/escala/tests/test_hpd_art71.py:245–284` · `x_sonda_prod_1606.txt:3–7`
+
+Para o bloqueio 2, a reprodução é atribuir `'59'` à instância e chamar `clean()`. O Admin usa `ModelForm` sobre um campo inteiro. O wizard atribui `int` para dígitos e ignora `'abc'` na duração. Chamador de produção que entregue a string crua a `clean()` direto [nao verificado]. `app/escala/models.py:109`, `:356–360` · `app/escala/admin.py:8–19` · `app/escala/services/cadastro_tipo.py:240–248`
+
+No estado legado exato do bloqueio 1, o DNA de um dia trabalhado suprime os marcos da pausa fixa. Sem par escalar, o leitor histórico pode devolver a duração de 59 no ramo livre da ata. A omissão no GET, por si, não regenera célula nem altera folha. Uma edição aceita pode acionar a regeneração existente, que barra dias exportados. Diferença efetiva em célula, dinheiro ou exportada nos três bloqueios [nao verificado]. `app/escala/models.py:335–354` · `app/ponto/management/commands/gerar_celulas.py:88–93` · `app/ponto/juiz_batida.py:177–188`, `:407–417` · `app/escala/views.py:121–129` · `app/escala/services/cadastro_tipo.py:309–325` · `app/ponto/portas/celula.py:332–342` · `app/folha/export.py:1276`
+
+## 4. Aval, PRONTO e emenda
+
+O aval pede **trava no `TipoEscala` com motivo** para jornada acima de 6 h com pausa abaixo de 60, sem indenização nem SDF, e **uma lista de tipos vigentes** para o DP. MENOS-E-MAIS limita a cura à origem e ao aviso simples. O aval de desenho exige o juiz `intervalo_cadastrado`, a restauração das fixtures da c14 e novo opus final. O quadro atual filtra piso 60 e orienta conferir SDF. Dispensa automática de SDF, restauração exata das fixtures, primeira regra na ABRANGÊNCIA e identidade `590 = 157` [nao verificado]. `x_aval_1615.txt:1` · `x_aval_menos_e_mais.txt:1` · `x_aval_desenho_1225.txt:1` · `app/docs/LEIS.md:80` · `app/escala/views.py:121–129` · `app/relatorios/pendencias.py:138–147` · `app/templates/escala/tipos_lista.html:30–35` · `x_sonda_prod_1606.txt:33–40`
+
+- **1 entra pela trava e pelo quadro.** AKITA **1** coloca a cura no gerador comum. AKITA **6** mantém na volta a perda de cobertura entre c39 e c40. AKITA **5** pede RED com janela 60 e duração 59, controle com duração 60 e testemunha no GET. O produtor histórico continua uma pergunta de cadastro. `CLAUDE.md:11–15`, `:22–25` · `app/escala/models.py:753–765`, `:825–829` · `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:53`
+- **2 entra por preservação da recusa do modelo.** AKITA **1** aponta para a leitura do campo e do juiz existentes. AKITA **6** mantém o aceite novo da c40 na volta. AKITA **5** pede RED de `'59'` em `clean()` e o controle dos erros de campo nas portas completas. `CLAUDE.md:11–13`, `:22–25` · `app/escala/models.py:109`, `:609–618` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:486–500`
+- **3 entra pelo D9.** AKITA **5** exige prova adversarial e o D9 especifica os quatro patches reaplicáveis. O requisito de caminho vem do brief. `CLAUDE.md:22–23`, `:153–161` · `x_contrato_brief_c40.md:36` · `bin/codex_pergunta.sh:897`
+
+**Sem a emenda**, vale a triagem 5(b) viva. Os dois achados procedentes voltam à cura e o D9 continua pendente. O diff integral toca `ponto/` e segue o rito de mão única. O recorte registra 177 verdes. Suíte inteira da c40 e novo opus final [nao verificado]. `CLAUDE.md:153–161` · `.claude/skills/cura-e-selos/SKILL.md:38–51` · `x_diff_base_c40.patch:1` · `x_red_recorte.txt:2` · `x_aval_desenho_1225.txt:1`
+
+**Com a emenda pousada**, caminho decide rito e cada achado decide bloqueio. A reprodução só em memória, sem produtor, perde força como bug de produção. O **1** ainda perde cobertura entregue na c39 e parte do quadro. O **2** é regressão criada pela própria volta. O **3** continua entrega obrigatória enquanto o D9 estiver escrito assim. A emenda muda a fundamentação e o rito de fila, e mantém a decisão de continuar. O laudo da emenda aprova seu diff e condiciona o pouso aos vizinhos e às duas bases já aprovadas no main. Fecho desses portões [nao verificado]. `x_emenda.txt:1` · `x_emenda_laudo_final.md:1–10` · `x_laudo_c40.md:1` · `x_contrato_brief_c40.md:36` [nao verificado]
+
+## 5. Mudança mínima para o HPD integral
+
+Em `app/escala/models.py:764`, **sai 1 linha e entra 1**. A linha seguinte, mostrada para contexto, continua zerando a pendência quando a janela já forneceu a ocorrência ou o modo é fixo. A duração continua sujeita ao calendário na passagem seguinte. `app/escala/models.py:757–765`, `:795–818`
+
+```python
+                if not (livre and jornada > 360 and declarado >= piso_intervalo_art71(jornada)):
+                    jornadas_sem_pausa[str(chave)] = 0
+```
+
+| Caso dos laudos | Resultado pela leitura do trecho |
+|---|---|
+| **c39/1. Integral em domingo de folga** | Janela 59 recusa no POST e dá `Dom: 59/60` no DP. Janela 60 passa e sai do quadro. O par explícito é julgado antes do calendário. `app/escala/models.py:757–765`, `:799–812` · `app/escala/tests/test_hpd_art71.py:245–284` |
+| **c39/1. Integral em `'01'`** | Janela 59 recusa com `[01]` e dá `Ter: 59/60`. Janela 60 passa e sai do quadro. O leitor operacional continua buscando a chave canônica textual ou inteira. `app/escala/models.py:231–238`, `:757–765` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:665–686` |
+| **c39/2. Pares sobrepostos por 59 s** | A soma segue `30+30` pela régua de minutos. A geometria recusa a sobreposição pelos segundos. Pares contíguos passam, inclusive na virada, e retorno após a saída recusa. A base recusava o exemplo exato pelo piso do primeiro par de 30. `app/escala/models.py:608–618` (base) · `app/escala/models.py:725–751` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:439–484` |
+| **c39/3. `'abc'` em 4 h e controle de 8 h** | O trecho do HPD não interfere. Em 4 h o piso retorna antes da medição. Em 8 h a duração inválida segue como erro do campo em `full_clean()` e `save()`. `app/escala/models.py:609–618`, `:921–922` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:486–500` |
+| **c40/1. Integral em segunda trabalhada, janela 60 e duração 59** | A janela passa e a jornada fica elegível para a duração. `clean()` e `full_clean()` recusam, o DP volta a mostrar uma ocorrência `Seg: 59/60`, e duração 60 limpa o aviso. Com janela 59, a janela dá a recusa e a ocorrência primeiro. Com `save()` completo, o mapa válido deriva `fixo`. `app/escala/models.py:757–765`, `:795–828`, `:915–922` |
+| **c40/2 e c40/3** | `'59'` direto no padrão ainda exige a correção abaixo. O trecho não entrega os patches. `app/escala/models.py:609–618`, `:778–784` · `x_contrato_brief_c40.md:36` |
+
+## 6. Duração textual
+
+Reusar a conversão do próprio `PositiveSmallIntegerField` com `to_python()` e manter `intervalo_cadastrado()` como leitor dos minutos. A conversão verifica a entrada sem alterar a instância. A captura abaixo preserva a devolução do erro pelo campo nas portas completas. **Essa proposta acrescenta um `except ValidationError`**, então a próxima volta precisa registrar a alteração técnica ao D8, que vedava tratamento novo na c40. No diff do método, saem 3 linhas e entram 7, mantendo a atribuição de `duracao`. `app/escala/models.py:109`, `:609–618`, `:921–922` · `app/ponto/juiz_batida.py:153–157` · `x_contrato_brief_c40.md:25–36` · `.claude/skills/paradas-e-avais/SKILL.md:40–41`
+
+```python
+    def _intervalo_para_piso(self, jornada, pausas):
+        from django.core.exceptions import ValidationError
+        from ponto.juiz_batida import intervalo_cadastrado
+
+        if not piso_intervalo_art71(jornada):
+            return None, ''
+        duracao = self.intervalo_duracao_min
+        if pausas is None and duracao and not isinstance(duracao, int):
+            campo = self._meta.get_field('intervalo_duracao_min')
+            try:
+                campo.to_python(duracao)
+            except ValidationError:
+                return None, ''
+        return intervalo_cadastrado(self, cadastro=True, pausas=pausas)
+```
+
+Resultados esperados para padrão de **8 h**, modo duração, sem janela e sem indenização, com os demais campos válidos. Para vazio explícito, preservei a leitura da c39 de zero minutos no juiz. A execução da proposta está [nao verificado]. `app/escala/models.py:16–20`, `:109`, `:594–618`, `:921–922` · `app/escala/models.py:639–661` (c39) · `app/ponto/juiz_batida.py:153–157`
+
+| Duração | `clean()` | `full_clean()` | `save()` |
+|---|---|---|---|
+| `'abc'` | Sem medição de piso | `ValidationError` do campo | Mesmo erro antes da gravação |
+| `'59'` | Recusa 59/60 | Converte para `59` e recusa 59/60 | Recusa 59/60 antes da gravação |
+| `59` | Recusa 59/60 | Recusa 59/60 | Recusa 59/60 antes da gravação |
+| `''` ou `None` explícito | Recusa 0/60 | Erro do campo e recusa 0/60 | Mesmos erros antes da gravação |
+
+Em **4 h**, `clean()` pula o piso nos quatro casos. `full_clean()` e `save()` ainda rejeitam `'abc'` e vazio explícito pelo campo. `'59'` e `59` passam pelo piso zero. Omitir o campo usa o default 60. `app/escala/models.py:16–20`, `:109`, `:609–618`, `:921–922` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:486–500`
+
+## 7–8. Patches e próxima volta
+
+**Patches em `logs/` fecham a entrega quando o brief registrar esse destino, os quatro forem reaplicáveis e houver prova de mordida.** D9 pede `app/mutantes_c40/` na entrega da c40. O rito geral exige o mutante e sua evidência, e o wrapper pede a descrição no relato. O contrato citado não exige levar os patches ao merge. `logs/` é ignorado pelo Git e o Dockerfile copia a árvore de `app/`, portanto o destino em `logs/` mantém o material de ensaio fora da imagem. `x_contrato_brief_c40.md:36` · `x_laudo_c40.md:1` · `bin/codex_pergunta.sh:897` · `.gitignore:53–54` · `app/Dockerfile:37–40` · `app/.dockerignore:13`
+
+- **Entra na volta** a linha do HPD, a conversão da duração e o fecho dos quatro patches com destino explicitado. Os REDs novos devem distinguir a janela integral válida da duração insuficiente no GET e `'59'` de `'abc'` nas três portas. Preservar os REDs de folga, `'01'`, geometria em segundos e erro de campo. Depois vêm a inteira e o novo opus final do aval. `CLAUDE.md:22–25` · `app/escala/models.py:609–618`, `:757–765` · `app/escala/tests/test_hpd_art71.py:245–284` · `app/escala/tests/test_intervalo_piso_art71_cadastro.py:439–500` · `x_aval_desenho_1225.txt:1`
+- **Vai para a fila** localizar a origem de eventual legado em duração, sanear CSV e chaves e tratar gravação parcial. São investigações ou alterações em outras escritas e leitores. Geometria geral do HPD, SDF/CCT, motor e célula seguem o recorte D7. A evidência da regra na ABRANGÊNCIA fica vinculada à obra indicada no aval. `app/escala/services/cadastro_tipo.py:118–139` · `app/escala/models.py:231–238`, `:953–957` · `x_contrato_brief_c40.md:34` · `x_aval_1615.txt:1` · `x_sonda_prod_1606.txt:3–7`
 
 ## 12/12 23:26 · sessao e96ddd1363d5 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · verificador · origem=Code
 
@@ -517,18 +616,4 @@ RESUMO: vermelho | bloqueia 1 | proximo: alinhar no brief a chamada de aceite co
 
 4. **Recorte vivo.** Nenhuma contradição identificada. O recorte sustenta os pousos da HOOK e da DIA, a base da cópia, a substituição da medida herdada pela integral da HOOK e o registro da fatia. A aprovação do opus final da EMENDA está documentada para a fatia `e2`; aprovação além dela é [nao verificado]. (x_aval_corrigido.txt:2–7, x_vivo.txt:1–11, x_vivo.txt:23–24, x_vivo.txt:30–34, x_vivo.txt:46, x_medida.txt:17–31, x_medida.txt:44–50)
 
-## 12/12 22:09 · sessao bb5835af5fc1 · SELOS-LENTOS · verificador · origem=Code
-
-RESUMO: vermelho | proximo: alinhar o aval e o brief, definir a coleta por selo e reconferir antes de abrir o Opus | onde: x_aval_corrigido.txt:5
-
-1. **Lacunas da conferência anterior.** Fecharam a retirada do “só” sobre o recibo da EMENDA, a inclusão de `app/docs/` no gatilho da volta do meio, o alcance do corte das 08:20, o caminho do recibo, o SHA da cópia e o `rc novo no RELATO` como condição de pronto. A fatia já aparece registrada no BACKLOG. O aceite agora exige janela sem concorrência, início, fim, rc e saída por selo, além dos controles no diff. A prova integral separada durante a dispensa ficou expressamente com a sessão. (x_conferencia_2.md:4–10, x_aval_corrigido.txt:3–7, x_cortes.txt:674, x_cortes.txt:677, x_brief.md:2, x_brief.md:11–14, x_vivo.txt:25–27, app/docs/BACKLOG.md:1523)
-
-   **Sobram** a coleta por selo e a situação atual da trava da EMENDA. A chamada canônica recebe a cópia, percorre todos os `test_*.sh` em série e, em caso de sucesso, imprime só o total de verdes. Se o `lanca.sh` da sessão entrega os registros individuais exigidos, [nao verificado]. Na EMENDA, o recorte de 21:20 lista o recibo e os pousos da HOOK e da DIA. A HOOK pousou. O pouso da DIA e a composição atual da trava são [nao verificado]. O `confere.rc` desta rodada vem depois da resposta, conforme a instrução da rodada. (x_brief.md:3, x_brief.md:13–14, bin/suite_impacto_host.sh:5–26, bin/suite_impacto_host.sh:47–58, x_vivo.txt:39, app/docs/RELATO.md:3699, bin/disjuntor.py:3581–3586)
-
-2. **Mérito do aval.** Sim, na leitura literal. O original proíbe **afrouxar** o selo. O corrigido manda deixá-lo **intocado**, o que alcança as edições dos três selos autorizadas no próprio texto. Cabe restabelecer a proibição original. A retirada da previsão de que *todo* pouso sairia vermelho corrige uma generalização cujo efeito por pouso futuro é [nao verificado]. (x_aval.txt:1, x_aval_corrigido.txt:4–5, app/docs/BACKLOG.md:1522)
-
-3. **Brief do construtor.** As três edições e a cura do `mtime` cabem no aval literal. O brief exige preservar casos, controles, mutantes e a falha causal de cada mutante. Falta explicitar a **volta do meio** antes da medida integral da candidata e atribuir sua execução. A ordem consta no corrigido. O brief também precisa indicar como a sessão fará a coleta individual exigida pela prova. (x_aval.txt:1, x_aval_corrigido.txt:5, x_brief.md:3–14, bin/tests/test_censo_antes_da_vaga.sh:181–183, bin/tests/test_censo_antes_da_vaga.sh:928–930)
-
-4. **Recorte vivo.** “Selo intocado” contradiz o escopo de construção dos três selos no BACKLOG. O recorte confirma a medida de referência da HOOK, seu pouso às 21:59, a base `07659dc8a` da cópia e o registro da fatia. Os dois selos verdes da EMENDA constam da sonda. (x_aval_corrigido.txt:2–6, app/docs/BACKLOG.md:1522–1523, app/docs/RELATO.md:3698–3699, x_vivo.txt:25–27, x_medida.txt:48–50)
-
-_2616 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2617 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
