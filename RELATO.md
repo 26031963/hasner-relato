@@ -5224,6 +5224,12 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_m9 -> Codex verificador
 DESPACHO RC1-1-AUSENCIA-SEM-COMPROVANTE: c1 -> Codex construtor
 DESPACHO FILA-LIVRE: sonda da RC1-5 -> Codex leitura escreve, a sessao confere e roda na copia de ensaio
 PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
+- 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
+- 18:53 colhido PAR-PELO-TURNO lei_exportada_c43/r.rc (18:51 rc=0): bloqueia 1; mensal parcial com dia lavrado antigo e defeito por si, cura = `preservar_lavra` para todo veredito ausente (ponto/services/fechamento.py:978), vai na he_c44
+- 18:53 DECIDIDO PELA LEI PAR-POUSO-1212-1925 item 1 (logs/AVAIS-1212/par_pouso_1212_1925.txt): recalculo futuro de competencia anterior a 2026-11 segue a regra antiga, pelo horizonte do HE-12X36; a 09 segue na guarda. O n. 10 da triagem fica como bloqueio e se prova na he_c44 pelas portas reais | contestavel
+- 18:52 colhido PAR-PELO-TURNO construtor_he_c43/r.rc (18:50 rc=0): bloqueia 1, parou sem mudar a copia porque eu nao anexei a prova do item 1 do aval 1555; a prova existe (inteira_he_c32: pedido e recibo 1213155321_3e7a96c3 com o mesmo SHA, copia limpa, 161 vermelhos; triagem_he_c32/r.md; contrato v5.2)
+- 18:52 DESPACHO PAR-PELO-TURNO: he_c43b, mesmo escopo com a prova anexada -> Codex construtor
+- 18:52 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: m10 = 9f18ef94b, a m9 sobre a main 1379f63ee, 3 selos rc=0 na copia; inteira -> pista3; verde -> opus final com APROVA-DIFF -> pouso ate 15/12 07:15
 - 18:48 DESPACHO PAR-PELO-TURNO: he_c43 (nucleo, foto e volta a main da identidade na grade) -> Codex construtor; alcance da L-113 na exportada fora da guarda -> Codex leitura; he_c44 (TXT, consumidores do dia, provas e teto) depois das duas
 - 18:48 PUXADA PAR-PELO-TURNO he_c43 -> vaga Codex
 - 18:48 colhido PAR-PELO-TURNO triagem_he_c42/r.rc (18:41 rc=0): bloqueia 19, fila 8, manda reduzir escopo; saem a identidade publicada na grade e na ata, as projecoes, o retrato e a conta da sombra
