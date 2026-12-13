@@ -4093,6 +4093,7 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 07:22 DECIDIDO (técnica, PARADA 5) PAR-PELO-TURNO: gabarito HE 0 da he_c10 fica; a releitura desconta da base a mesma pausa que desconta do trabalhado; gabarito duvidoso não para mais a volta, sai vermelho no relatório
 - 07:25 colhido SELOS-LENTOS construtor_o6/m_ca.rc (07:24 rc=0): medida intermediária do agente o6, que segue
 - 07:27 colhido DP-LOTE-SEM-TRAVA recorte_c2/r.rc (07:27 rc=00): volta verde, candidata verde, mutantes rodados; verificador encadeado
+- 07:33 colhido O308 construtor_c4/r.rc (07:29 rc=0): versao reduzida commitada e59b8b50f sobre a main; diff lido contra o brief, sem tocar a porta do vinculo; 7 mutantes aplicam; recorte_c4 com verif_c4 encadeado no ar
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
