@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 13/12/2026 20:21:13.** Transcript: `94976689-cc87-432a-929f-1f699e8ed169.jsonl` (6.0 MB). Acoes na janela: **93**.
+**Medido em 13/12/2026 20:26:36.** Transcript: `94976689-cc87-432a-929f-1f699e8ed169.jsonl` (6.0 MB). Acoes na janela: **94**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 20:24:53 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date +%H:%M for f in logs/PAR ...` |
 | 20:19:46 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'EOF' p='/home/ronald/saas-hasner/app/docs/RELATO.md'; t=open(p,encoding='utf-8').read().split('\n') i=next(n for n,l in enumerate(t) if l.startswith('- 20:20 DESPACHO PAR-PELO-TURNO')) t[i+1:i+1]=['- 20:20 superado TROCA-DE-POSTO-SEM-VINCULO inteira_pouso/r.rc (20:19 rc=0): inteira verde da bdb7f8bf6 (Ran 20172), arvore que a c3 substituiu; nao serve ao po ...` |
 | 20:19:38 | Bash |  | `cd /home/ronald/saas-hasner; T=logs/TROCA-DE-POSTO-SEM-VINCULO echo "== rc $(cat $T/inteira_pouso/r.rc) mtime $(date -r $T/inteira_pouso/r.rc +%H:%M)"; grep -hE 'ROTA PISTA\|AMBIENTE sha=\|^Ran \|^(OK\|FAILED)($\| \()' $T/inteira_pouso/*.log 2>/dev/null \| tail -6 \| cut -c1-250 echo "== proximo"; head -2 $T/PROXIMO.md \| cut -c1-500 echo "== diario"; grep -nE '^- 20:(1\|2)' app/docs/RELATO.md \|  ...` |
 | 20:18:31 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date +%H:%M for f in logs/PAR ...` |
