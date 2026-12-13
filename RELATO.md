@@ -1,4 +1,4 @@
-PAREI: ! CLEAR | espera Ronald
+RESPONDIDA por clear_auto (17:00): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (16:22): PAREI: ! CLEAR | espera Ronald
 AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 78% antes, 77% depois; detalhe na secao Disco do ESTADO
 RESPONDIDA por CODEX-WS-ILEGIVEIS-1312-1610 (16:10, opcao A): PAREI: ! LIMPEZA-3-DISCO-1212-1318 | espera Ronald: corrijo um numero meu. Eu disse que os 89 processos ilegiveis eram de root; nem todos sao. Medido 15:59: 51 de root, 25 de outros servicos (provado que nao entram na pasta) e 7 do proprio usuario ronald, que sao conexoes SSH abertas e o ajudante de login. O aval CODEX-WS-ROOT-1312-1600 so cobre os de root. A (recomendo): vale tambem para esses de login do ronald, contados a parte na trilha; libera ate 8,43 GiB, com o mesmo risco da opcao B, agora em processo de login. B: nao vale; a limpeza nova nao libera nada, porque o ajudante de login esta sempre vivo. Nada foi apagado. A fila segue
@@ -5139,6 +5139,14 @@ DESPACHO LIMPEZA-1-1212-0850: lei_bateria -> Codex leitura
 - 16:56 colhido TELA-DIZ-TIPO-DO-TOQUE verif_c2/r.rc (16:52 rc=0): verde, fila 3 da main. Juncao 9782c400f empilhada na arvore da ORIGEM; inteira_pouso no ar; o juiz diz mao unica, logo opus final antes do pouso
 - 16:56 ACORDA-NA-PORTA-USO: volta j2 entregue pelo opus, 4493e8f0d, seis selos verdes na copia; verif_j2 no Codex
 - 16:56 CLEAR: nenhum agente vivo; trabalhos destacados com rc em arquivo e PROXIMO.md escrito por obra
+- 17:00 recebido o aval LOST-PENDURADA-1312-1658 (PROMPTS). DESPACHO LOST-UPDATE-AUSENCIA: conferencia unica do aval -> Codex verificador | censo da classe job sem teto (ENTRADA-DE-OBRA) -> Codex leitura | cura do teste, volta c9 -> Codex construtor, com a conferencia verde | cancelar o job -> sessao
+- 17:00 LOST-UPDATE-AUSENCIA: job 1213153711_afa94a85 cancelado na pista3 as 16:58 (rc 0); nenhum outro job tocado, a vaga foi ao proximo da fila. Log guardado em logs/LOST-UPDATE-AUSENCIA/recorte_c8/job_07_pendurado.log
+- 17:00 superado LOST-UPDATE-AUSENCIA recorte_c8/r.rc (16:59 rc=137): parado no mutante 07. A candidata passou (160 testes) e a volta tambem; 6 mutantes caem, o 07 pendurou e os seguintes nao rodaram. Causa lida no codigo: test_lost_update_ausencia_c7.py:51 abre outra conexao sem limite de espera, e com o mutante 07 ela espera a linha que a propria thread principal segura; a reproducao fica para a c9
+- 17:00 colhido PAR-PELO-TURNO construtor_he_c36/r.rc (16:56 rc=0): verde, app/relatorios/pdf_espelho.py:300; espera a triagem_he_c35 para a volta he_c37
+- 17:01 colhido ACORDA-NA-PORTA-USO verif_j2/r.rc (16:58 rc=0): bloqueia 7, fila 2 (logs/ACORDA-NA-PORTA-USO/verif_j2/r.md); o maior: a cadeia le a queda esperada do RED como erro e para antes dos mutantes. DESPACHO ACORDA-NA-PORTA-USO: j3 -> opus (a porta do Codex esta na petrea), curando so o que se reproduz por porta real
+- 17:02 colhido PAR-PELO-TURNO triagem_he_c35/r.rc (17:01 rc=0): 36 vermelhos por causa, 11 bloqueiam; producao: envelope sem vinculo (adaptador_motor.py:127), identidade da lampada (escala/utils.py:315), chave orfa no retrato, 56 consultas no calendario. he_c36 entrou na raia: 87b3dc548
+- 17:02 DESPACHO PAR-PELO-TURNO: producao, he_c37 -> Codex construtor | testes com fixture antiga, he_c38 -> Codex construtor; arquivos separados. Sombra (C9 antecipacao e cauda), F3b e B22 ficam para a volta seguinte, com a leitura do escopo do aval PAR-MEDE-ANTES-1312-1555 item (3)
+- 17:02 PUXADA PAR-PELO-TURNO -> vaga 2 (he_c37) e vaga 4 (he_c38)
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
 |---|---|---|
@@ -9789,6 +9797,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 17:00:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1168c3b205 (540 car., na trilha privada)
 
 **13/12 16:53:56 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:63bbe5a3fc (688 car., na trilha privada)
 
