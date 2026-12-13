@@ -4011,6 +4011,13 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 05:42 ACHADO DESLIGADO-PORTA-DO-CHAMADO: a c17 (ca84a4590) esta pronta desde 29/11 (inteira 18551 OK, opus final aprovado) e o B3 dela foi rearmado pelo Ronald em 29/11 16:27 (logs/disjuntor.log:2108); falta so juntar com a main, 17 arquivos e 29 trechos em conflito
 - 05:42 DESPACHO DESLIGADO-PORTA-DO-CHAMADO: mapa da juncao da c17 com a main -> Codex leitura (retoma_1312) | juncao -> Codex construtor depois do mapa
 - 05:42 DESPACHO LOST-UPDATE-AUSENCIA: dossie (escritores, concorrencia, matriz) -> Codex leitura | cura -> Codex construtor depois do dossie
+- 05:50 colhido O308 construtor_c2/r.rc (05:31 rc=0): commit 4ac2431b5; cinco bloqueios viraram um, o pedido sem mudanca abaixo do piso. c3 no ar: o veredito "nada mudou" sai antes dos vetos e o executor volta sem gravar nele.
+- 05:50 colhido SELOS-LENTOS medidas_o5/r.rc (05:32 rc=0): censo mata 168/168, igual a base, mas leva 347 s com a VM carregada; falta a medida em janela livre. Cinco plantas de declaracao alterada saem rc 0 no selo: quem as pega tem de ser a conferencia externa do inventario, ainda por provar.
+- 05:50 colhido O175 recorte_c1/r.rc (05:37 rc=10): 19998 testes, 3 falhas, todas de lista que enumera leitor da tranca ou teste sem relogio. c2 055ffb552 atualiza as duas listas; recorte_c2 no ar com verificador encadeado.
+- 05:50 superado O175 verif_c1/r.rc (05:37 rc=9): nao rodou, recorte vermelho; vale o verif_c2.
+- 05:50 colhido SMOKE-PRAZO-CURTO-DEMAIS recorte_c1/r.rc (05:37 rc=00): verde.
+- 05:50 colhido SMOKE-PRAZO-CURTO-DEMAIS verif_c1/r.rc (05:40 rc=0): bloqueia 1, procedente: perdeu-se a prova do alarme com saldo curto. c2 no ar, so um teste novo com relogio controlado.
+- 05:50 PUXADA O308 c3 -> vaga Codex | SMOKE-PRAZO-CURTO-DEMAIS c2 -> vaga Codex
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
