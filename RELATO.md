@@ -5223,6 +5223,17 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_m9 -> Codex verificador
 DESPACHO RC1-1-AUSENCIA-SEM-COMPROVANTE: c1 -> Codex construtor
 DESPACHO FILA-LIVRE: sonda da RC1-5 -> Codex leitura escreve, a sessao confere e roda na copia de ensaio
 PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
+- 18:32 colhido FILA-LIVRE sondas_1312g/r.rc (18:32 rc=0): sonda de 8 itens lida inteira (transacao so de leitura, so contagens); rodando na copia de ensaio em rodada_1312g
+- 18:32 colhido RC1-1-AUSENCIA-SEM-COMPROVANTE volta_c1/r.rc (18:31 rc=0): volta e candidata verdes, os 4 mutantes morreram pelo motivo deles; verificador Codex encadeado
+- 18:31 colhido LOST-UPDATE-AUSENCIA construtor_c10/r.rc (18:30 rc=0): os 2 bloqueios da c9 curados, commit 256298c55 na raia; recorte com 25 mutantes na pista e verificador encadeado
+- 18:31 colhido ESCADA-PELA-COTA-1312-1825 r.rc (18:28 rc=0): conferencia verde, uma passada; quem constroi e o Codex, e o wrapper ainda recusa o disjuntor a ele
+- 18:31 PUXA ESCADA-PELA-COTA-1312-1825 -> PETREA-CODEX-1212-0945: a guarda do wrapper so abre o disjuntor ao Codex depois do pouso dela, que espera a PAR e a HOOK-STOP-9G
+- 18:31 colhido PAR-PELO-TURNO verif_he_c42a/r.rc (18:28 rc=0): 11 bloqueios e 5 de fila; o 6 cai pela L-132
+- 18:31 colhido PAR-PELO-TURNO recorte_he_c42_vizinhos/r.rc (18:29 rc=1): 3931 testes, 2 vermelhos (chave nova na grade e no relogio riscado); triagem unica dos tres laudos no Codex
+- 18:29 colhido TROCA-DE-POSTO-SEM-VINCULO construtor_c1/r.rc (18:27 rc=0): quatro portas avisam o posto do vinculo; recorte, base e 7 mutantes na pista
+- 18:29 colhido LIMPEZA-3-DISCO-1212-1318 pouso_h3/r.rc (18:26 rc=0): no ar em e136489d6; 101 copias iguais ao git (7,97 GiB) esperam a proxima passada da retencao -- NO AR SEM EFEITO ate ela rodar
+- 18:29 PUXADA O143 -> vaga de construtor
+- 18:29 DECIDIDO (PARADA 5) O143: a pauta vence no primeiro dia depois do fim da competencia, a mesma conta da pauta de pre-fechamento; se ja passou, vence no dia da lavra | contestavel
 - 18:27 colhido PAR-PELO-TURNO verif_he_c42b/r.rc (18:25 rc=0): 7 bloqueios e 3 de fila em leitores e dinheiro; varios ja estavam na main, a triagem pelo contrato v5.2 sai junto com a parte A
 - 18:27 colhido O143 DOSSIE/r.rc (18:25 rc=0): 13 pessoas, 45 de 46 dias fora da lista; cabe na lista e na pauta que ja existem, sem mecanismo novo
 - 18:26 recebido ESCADA-PELA-COTA-1312-1825 (PROMPTS; item novo no BACKLOG). Cota 7d agora 89%
