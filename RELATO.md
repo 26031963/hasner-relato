@@ -1,7 +1,7 @@
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:25 (rotulo DECISOES corrigido)
 
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:23 (formato do censo corrigido)
-AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
 
 PAREI: ! INTERVALO-ABAIXO-DO-MINIMO-1112-0912 | espera Ronald: libera B3 para a arvore que o opus final NOVO aprovar sobre a main c3f1a165d (a 66459a9068ef, aprovada, ficou velha com os tres pousos das 04:02). O desenho ja foi respondido (DESENHO-INTERVALO-1212-1225); o codigo da c41n nao muda, entra junto so a fixture do selo do calendario.
 
@@ -4088,6 +4088,11 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 07:17 DESPACHO LOST-UPDATE-AUSENCIA: c2b, as duas telas de rejeição declaram que não cancelam -> Codex construtor
 - 07:19 colhido SMOKE-PRAZO-CURTO-DEMAIS laco_c3/r.rc (07:17 rc=0): DECIDIDO PELA LEI CLAUDE.md 7b PRINCIPIO: pronta com a lista, mão dupla só de teste | contestavel; a inteira do comboio certifica
 - 07:19 INTERVALO-ABAIXO-DO-MINIMO-1112-0912: comboio remontado sobre a main c3f1a165d com SELO-PERFORMANCE e SMOKE-PRAZO na frente (e6149b2b9, mesmo diff da volta aprovada); inteira de pouso na pista3
+- 07:21 colhido PAR-PELO-TURNO recorte_he_c23p/r.rc (07:18 rc=1): 75 falhas e 16 erros em 73 nomes; os 39 da c22b seguem e 34 são novos; o passo 4 está pela metade, a continuação leva a lista inteira
+- 07:22 DESPACHO PAR-PELO-TURNO: he_c24, fecha o passo 4 e classifica os 73 nomes vermelhos -> Codex construtor
+- 07:22 DECIDIDO (técnica, PARADA 5) PAR-PELO-TURNO: gabarito HE 0 da he_c10 fica; a releitura desconta da base a mesma pausa que desconta do trabalhado; gabarito duvidoso não para mais a volta, sai vermelho no relatório
+- 07:25 colhido SELOS-LENTOS construtor_o6/m_ca.rc (07:24 rc=0): medida intermediária do agente o6, que segue
+- 07:27 colhido DP-LOTE-SEM-TRAVA recorte_c2/r.rc (07:27 rc=00): volta verde, candidata verde, mutantes rodados; verificador encadeado
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente

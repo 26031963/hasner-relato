@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 07:17** · publicado em **13/12/2026 07:19** (UTC-3)
+> Ultima resposta processada: **13/12/2026 07:29** · publicado em **13/12/2026 07:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 07:29 · sessao fefb6bda924d · O308 · construtor · origem=Code
+
+O308 c4 implementado. Ao reabrir, o assistente mostra o início da apuração e o início do turno gravados, com a sugestão em linha própria. O formulário conserva o par gravado e **Salvar** começa desabilitado até uma escolha. O fluxo de abertura, setas, clique, opções e troca de tipo está no [r.md](/home/ronald/wt-codex-o308-070647/app/r.md:3).
+
+Os sete mutantes fazem a abertura marcar a opção da mudança, preencher os campos com a sugestão, aplicar a proposta pela seta, usar o início gravado como teto do clique, deixar **Salvar** habilitado ao abrir, mostrar a sugestão na linha do gravado ou apagar a data digitada na segunda troca para 5x2. Os sete patches passaram em `git apply --check`. [Mutantes e asserções esperadas](/home/ronald/wt-codex-o308-070647/app/r.md:24)
+
+A prova do censo cobre a regeneração da célula quando o par já está gravado. O mutante desse controle é encerrar o executor em `no_op` antes da regeneração. [Teste do censo](/home/ronald/wt-codex-o308-070647/app/escala/tests/test_cura_de_fase_virada_data.py:155) [nao verificado]
+
+Suíte com banco, REDs na BASE, falhas da suíte sob os mutantes e HTMX no navegador [nao verificado]. [Verificações locais](/home/ronald/wt-codex-o308-070647/app/r.md:40) [nao verificado]
 
 ## 13/12 07:17 · sessao 6056f65402aa · SMOKE-PRAZO-CURTO-DEMAIS · leitura · origem=Code
 
@@ -605,15 +615,4 @@ Entreguei a c22b. O intermitente apura o envelope sobreposto uma vez, com um can
 
 Suíte Django integral, mypy, produção e DIFF na sombra [nao verificado]. A certificação segue com o Code e o opus verificador. [Relato](/home/ronald/wt-codex-par-pelo-turno-060920/app/r.md:34) [nao verificado]
 
-## 13/12 06:18 · sessao 47f8749e14c5 · - · - · origem=Ronald (tmux)
-
-- **Lei 07/10** é a L-113, “O sistema calcula o que tem”. Revoga a pauta DP como pré-condição do ato e descreve as guardas de competência exportada. A obrigação específica de avisar e reaproveitar a checagem no sentinela está no backlog da cópia. `app/docs/LEIS.md:160`, `app/docs/PROMPTS.md:1077`, `app/docs/BACKLOG.md:2883`.
-- **A frase do backlog contraria a regra vigente.** O corte B-B21 determina que as horas batidas contam e o abono cobre o saldo previsto. `por_dia_da_grade` calcula `coberto = min(realizado, previsto)`, mantém o coberto no realizado e abona `previsto - coberto`. A ausência inteira zera os descontos de atraso e saída antecipada. Na grade, ela pode ocultar células e órfãs de exibição, enquanto a apuração lê o realizado pela autoridade do dia. `app/docs/PROMPTS.md:1370`, `app/docs/CORTES.md:428`, `app/ponto/services/dia_pago.py:410–436`, `app/ponto/motor_calculo_v2.py:1186–1207`, `app/escala/utils.py:1343–1385`, `app/escala/utils.py:2004–2031`.
-- **Texto proposto:** “Há batida de ponto neste dia. As horas trabalhadas continuam no cálculo. O abono cobre apenas a parte da jornada prevista que essas horas não cobrem.” Para vários dias, listar só as datas com batida apurável. `app/docs/BACKLOG.md:2883`, `app/ponto/services/dia_pago.py:410–436`, `app/ponto/turnos.py:2931–2947,3425–3452`.
-- **Fonte compartilhada:** `batidas_do_dia_turno` retorna as batidas do turno e exclui retratadas. Já há teste de retratação e meia-noite e uso como predicado booleano em emissão de disputa. O vigia de ausência já tem contador e envio semanal ao DP, via command e cron existentes. `app/ponto/turnos.py:3425–3452`, `app/ponto/tests/test_selo_f4_universo_do_dia.py:68–88`, `app/chamados/services/disputa_emissao.py:834–836`, `app/ponto/services/vigia_ausencia.py:50–57,227–243`, `app/ponto/management/commands/vigiar_familia_ausencia.py:15–30`, `app/config/crons.py:790–792`.
-- **Porta extra, copiloto:** confirma e escreve por `lancar_ausencia_porta` e `criar_ausencia`. Frase atual “Lancado: %s de %s em %s. Esta em Ausencias.” `app/core/views_ia.py:990–1006`, `app/ponto/services/checar_ausencia.py:43–48`. O lançamento administrativo usa `resposta_acao(tipo='aviso')` para avisos de afastamento e de frequência de atestado. `app/ponto/views.py:2665–2687`, `app/core/respostas.py:145–164`.
-- **A obra é mão única.** Padrão Single Source of Truth, um juiz por pergunta. O conjunto de arquivos de uma cura nas portas entra em `ponto/`. `app/docs/PLANO-PADROES.md:49,55–58`, `app/docs/GLOSSARIO.md:11–12`, `bin/mao_unica.py:4–8,23,199–205`.
-- **Cruzamentos escritos:** HAIKU-TRIAGEM-BO pede a mesma checagem em rotina futura, sem construção registrada. LOST-UPDATE-AUSENCIA mexe em `editar_ausencia_registro` e `mudar_estado`. RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER cruza criar/editar/aprovar. LOTE7-ATOMIC-ENGOLIR-SEM-SAVEPOINT cita `decidir`, e ATOMICIDADE-PORTA-NO-MAIN cita outro trecho do mesmo arquivo. A dependência ACORDA fatia 2 já está registrada como pousada. `app/docs/BACKLOG.md:2882,2658,824,904,2659`, `app/docs/RELATO.md:1155`.
-- **Perguntas de lei: 0.** A escrita cobre efeito financeiro, aviso sem trava e reutilização pelo sentinela. A frase de interface deve seguir B-B21. `app/docs/LEIS.md:160`, `app/docs/PROMPTS.md:1370`, `app/docs/BACKLOG.md:2883`.
-
-_2838 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2839 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
