@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 08:48** · publicado em **13/12/2026 08:49** (UTC-3)
+> Ultima resposta processada: **13/12/2026 08:52** · publicado em **13/12/2026 08:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 08:52 · sessao ed6b7164b54f · LOST-UPDATE-AUSENCIA · construtor · origem=Code
+
+Implementei a c3 e registrei as decisões D1–D12, o censo de chamadores e os motivos esperados de cada RED no [r.md](/home/ronald/wt-codex-lost-update-ausencia-083508/app/r.md:1).
+
+A abertura do ato agora trava Empresa → Colaborador → Ausência, reaproveita as travas registradas e recusa a escrita se o dono mudou. A rejeição do intervalo desfaz todas as irmãs e suas trilhas se uma for recusada. O aviso sai no commit. [Ordem e conferência](/home/ronald/wt-codex-lost-update-ausencia-083508/app/ponto/services/ausencia.py:75) · [Rejeição do intervalo](/home/ronald/wt-codex-lost-update-ausencia-083508/app/ponto/views.py:2905) [nao verificado]
+
+Reabrir e rejulgar reconhecem a peça da raiz. Os reenvios concorrentes da mesma rejeitada devolvem `200 ja_recebido`. O upload direto de linha decidida volta a responder `409` antes de ler o arquivo. [Rejulgamento](/home/ronald/wt-codex-lost-update-ausencia-083508/app/ponto/services/ausencia.py:736) · [Reabertura](/home/ronald/wt-codex-lost-update-ausencia-083508/app/ponto/services/ausencia.py:1399) · [API](/home/ronald/wt-codex-lost-update-ausencia-083508/app/api/views.py:3068)
+
+Os nove mutantes passaram em `git apply --check`. Eles antecipam Ausência ou Colaborador, pedem Empresa com Colaborador já travado, retiram o atomic do grupo, antecipam o aviso, fazem rejulgar ou reabrir pelo documento local, restauram a recusa do reenvio concorrente ou leem o arquivo antes do estado. [Mutantes e asserções](/home/ronald/wt-codex-lost-update-ausencia-083508/app/r.md:68)
+
+A troca de plantão ainda toma a carta antes do Colaborador e cruza a nova ordem. A suíte PostgreSQL e os REDs e mutantes nela ficam **[nao verificado]**, para certificação pelo Code e verificação pelo opus. [Troca de plantão](/home/ronald/wt-codex-lost-update-ausencia-083508/app/r.md:32) · [Verificação disponível](/home/ronald/wt-codex-lost-update-ausencia-083508/app/r.md:62) [nao verificado]
+
+## 13/12 08:49 · sessao 83a2ceac3c7f · PAR-PELO-TURNO · construtor · origem=Code
+
+Implementei o C30 e corrigi os dublês do C11. O aviso **«não sei»** chega ao fechamento e à foto candidata ao TXT. A liberação existente lê o aviso em `motivos_retencao_espelho`, a alteração adicional em `folha/export.py`. Dias já lavrados são preservados. [r.md](/home/ronald/wt-codex-par-pelo-turno-083005/app/r.md:1) · [export.py](/home/ronald/wt-codex-par-pelo-turno-083005/app/folha/export.py:1439) · [dia_pago.py](/home/ronald/wt-codex-par-pelo-turno-083005/app/ponto/services/dia_pago.py:410)
+
+Na sonda sem banco, os três C30 falharam na base e passaram com a mudança. Os seis mutantes foram rejeitados. [Testes C30](/home/ronald/wt-codex-par-pelo-turno-083005/app/ponto/tests/test_par_pelo_turno_he_c25.py:119) · [Tabela de mutantes](/home/ronald/wt-codex-par-pelo-turno-083005/app/r.md:29) [nao verificado]
+
+| Mutante | Teste que o derrubou | [nao verificado]
+|---|---|
+| Falha do previsto vira zero | C30b |
+| Falha da decisão vira ausência de decisão | C30c |
+| Leitura perde o savepoint | C30b e C30c |
+| Dia perde o aviso no fechamento | C30a, C30b e C30c |
+| Colaborador some do lote | C30a, C30b e C30c |
+| Dia lavrado é sobrescrito | C30b e C30c |
+
+**[nao verificado]** Volta inteira, ruff, mypy, PostgreSQL, emissão física do TXT e certificação por Code e opus. A precedência de `cadastro_zero` na foto com **0 h** também ficou pendente. [Limites da verificação](/home/ronald/wt-codex-par-pelo-turno-083005/app/r.md:44)
 
 ## 13/12 08:48 · sessao b15f950d326d · SELOS-LENTOS · verificador · origem=Code
 
@@ -511,21 +540,4 @@ O diff fornecido toca os quatro caminhos autorizados. A guarda termina antes do 
 - **Limites herdados da atribuição.** Com `empresa_folha` nula, o marco atribui o holerite à empresa atual. Isso pode deixar passar um turno antigo com cortes diferentes. Exemplo deduzido: em 23/09, A com corte 21 confere outubro e B com corte 26 confere setembro. Se o holerite antigo de outubro ficou sem `empresa_folha` e a pessoa está hoje em B, o marco cai em B/outubro, fora das duas triplas conferidas nesse dia. O upload avulso sem lote também fica fora de `paga`, e uma alteração do corte pode mudar a competência atribuída à mesma data. Ocorrência e impacto em produção [nao verificado]. `app/holerite/models.py:120` · `app/holerite/views.py:1190` · `app/ponto/services/fechamento.py:1848` · `app/colaboradores/views.py:545` · `app/ponto/janelas.py:36` · `app/ponto/management/commands/materializar_turnos.py:34`
 - **Publicação concorrente.** TXT ou lote podem ser publicados depois da leitura dos marcos e antes da escrita. É o limite declarado da conferência prévia. O BACKLOG registra a medição em sombra de 998 linhas para 402 colaboradores em setembro nas empresas 2, 3 e 4. Estado atual, alterações reais em produção, suíte inteira e opus final [nao verificado]. `app/ponto/management/commands/materializar_turnos.py:3` · `app/ponto/management/commands/materializar_turnos.py:37` · `app/ponto/management/commands/materializar_turnos.py:48` · `app/folha/views.py:266` · `app/holerite/management/commands/processar_lote_holerite.py:131` · `app/docs/BACKLOG.md:1618`
 
-## 13/12 07:46 · sessao ea2dd785fabb · HOLERITE-SHARE-WEBVIEW · verificador · origem=Code
-
-[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
-
-## 13/12 07:46 · sessao b94dcf4972da · DP-LOTE-SEM-TRAVA · construtor · origem=Code
-
-A regularização agora toma a ordem comum de travas no início da transação, antes de ler ou gravar a justificativa. [regularizacao.py:89](/home/ronald/wt-codex-dp-lote-sem-trava-073836/app/ponto/services/regularizacao.py:89)
-
-Os quatro casos com PostgreSQL cobrem `INSERT` e `UPDATE` contra sync e triagem. A asserção `Ordem errada` verifica a sequência pelo SQL, e `pg_blocking_pids` verifica a espera pela trava. [testes de concorrência:410](/home/ronald/wt-codex-dp-lote-sem-trava-073836/app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:410) [nao verificado]
-
-- O primeiro mutante remove a chamada à trava comum. [01-sem-trava.patch:3](/home/ronald/wt-codex-dp-lote-sem-trava-073836/app/mutantes_c3/01-sem-trava.patch:3)
-- O segundo move a chamada para depois da criação ou atualização da justificativa. [02-trava-depois-da-gravacao.patch:12](/home/ronald/wt-codex-dp-lote-sem-trava-073836/app/mutantes_c3/02-trava-depois-da-gravacao.patch:12)
-
-A validação ainda permite que uma saída feche o turno antes da trava. Nesse caso, a regularização segue com o resultado da validação anterior. O censo também apontou que o cron pode inserir uma justificativa na transação do `get_or_create` sem antes travar o Colaborador. O relato registra os dois achados e a cobertura dos três testes sem banco retirados. [r.md:3](/home/ronald/wt-codex-dp-lote-sem-trava-073836/app/r.md:3) · [r.md:29](/home/ronald/wt-codex-dp-lote-sem-trava-073836/app/r.md:29) [nao verificado]
-
-Os dois testes sem banco passaram, e os dois patches passaram em `git apply --check` a partir da raiz. Suíte com banco, RED na base e morte dos mutantes **[nao verificado]**. [r.md:37](/home/ronald/wt-codex-dp-lote-sem-trava-073836/app/r.md:37) [nao verificado]
-
-_2861 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2863 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

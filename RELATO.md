@@ -3,7 +3,7 @@ PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por co
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:23 (formato do censo corrigido)
 AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
 
-PAREI: ! INTERVALO-ABAIXO-DO-MINIMO-1112-0912 | espera Ronald: libera B3 para a arvore afa0fbbf0e19dbbb61562dbe758f187a08100342, APROVADA pelo opus final NOVO (07:57, 0 bloqueio, logs/INTERVALO-ABAIXO-DO-MINIMO-1112-0912/final/laudo_comboio4.md), inteira verde 20076 testes, main c3f1a165d. O desenho ja foi respondido (DESENHO-INTERVALO-1212-1225); o codigo da c41n nao muda, entra junto so a fixture do selo do calendario.
+PAREI: ! INTERVALO-ABAIXO-DO-MINIMO-1112-0912 | espera Ronald: libera B3 para a arvore 664fb4d542c287ebee0280f93197322b464e576e, APROVADA pelo opus final NOVO (08:52, 0 bloqueio, logs/INTERVALO-ABAIXO-DO-MINIMO-1112-0912/final/laudo_comboio7.md) e com a suite inteira verde (Ran 20090 OK, certifica_rc=0); pousam em sequencia calendario, smoke e intervalo. A arvore afa0fbbf0 ficou velha com os pousos das 08:20
 
 RESPONDIDA por retomada pos-clear (17:54): PAREI: ! CLEAR | espera Ronald
 DESENHO CRON-NAO-CABE-SOMBRA-87-MIN: lei=juiz unico pergunta=a grade da c26, com a duracao medida como fonte unica de horario e prazo (corte B6, app/config/crons.py:115), solta o merge? sim, so a arvore 1419be8df4fb0533b04d05e4412dab62cb624b15 -- aval CRON-LIBERA-B3-1212-1720
@@ -4146,6 +4146,11 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 08:40 DESPACHO SELOS-LENTOS: verif_o7 -> Codex verificador
 - 08:50 COMBOIO DE INSTRUMENTOS remontado sobre a main ffbefbfed em /home/ronald/wt-comboio-instr-084520, cabeca 23d6c5caf: l1, l2, l3, EMENDA-V3, LIMPEZA-1, LIMPEZA-2, l4c, l5c, l7f, l10b, l8d, l6g e SELOS-LENTOS o7. 12 fatias com diff igual ao da origem; a l10b teve conflito em test_rc_sem_colher_trava_vencida.sh, resolvido com a copia de modulos da l4c e a mensagem da l10b (selo rc=0 na jaula). Cadeia em logs/SELOS-DE-HOST-VERMELHOS-NO-MAIN/comboio2/cadeia.txt
 - 08:50 BATERIA DE HOST unica do comboio no ar desde 08:49 (138 selos): logs/SELOS-DE-HOST-VERMELHOS-NO-MAIN/host_c2. test_rm_com_guarda saiu rc=1 na previa; tambem vermelho na bateria host_p1, comparar a saida com a main antes do pouso
+- 08:55 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 inteira_comboio7/r.rc (08:46 rc=0): Ran 20090 OK, certifica_rc=0, arvore 664fb4d54; opus final novo APROVADO (final/laudo_comboio7.md), 0 bloqueio e 9 itens de fila (2 novos: ajustar_escalas_auto.py:95 sem tratar ValidationError; cadastro_tipo.py:391 copia sem intervalo_indenizavel)
+- 08:55 colhido SELOS-LENTOS verif_o7/r.rc (08:48 rc=0): bloqueia 4 -- leitura em Bash para no NUL, mutante trocado sob o mesmo nome, limpeza sem tratar erro ao iniciar rm/chmod, falta a prova de tempo pela volta de host
+- 08:55 colhido PAR-PELO-TURNO construtor_he_c25/r.rc (08:49 rc=0): passo 5 entregue (veredito ausente vira "nao sei" do dia); diff lido, classificar_export e montar_linhas intactos, a retencao que ja existe passa a ver o dia; segue a volta
+- 08:55 DESPACHO SELOS-LENTOS: LACO (verif_o4 4 -> verif_o7 4, mesmo arquivo) -> Codex leitura laco_o7; triagem da o7 = procedente (NUL, mutante trocado e OSError conferidos no codigo; a prova de tempo vem da bateria host_c2)
+- 08:55 PAR-PELO-TURNO he_c25 commitada (a1d4ca845), 6 mutantes aplicam; volta e recorte no ar (recorte_he_c25)
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
