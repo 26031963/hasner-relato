@@ -1,6 +1,6 @@
 RESPONDIDA por clear manual (17:50): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (jobs destacados com rc em arquivo, sem agente; docs do marco so se commitam depois da cadeia de pousos)
 DESENHO SAIDA-NOTURNA-NO-DIA-CERTO: lei=lampada 4a pergunta=a colisao so encerra a pergunta de marco com a lampada do proprio marco acesa, e sem ela a pergunta segue viva? sim app/chamados/models.py:3712
-AVISO: DISCO-VIGIA / em 78%, volume do Postgres de prod em 78% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 78% antes, 77% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 78%, volume do Postgres de prod em 78% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 78% antes, 78% depois; detalhe na secao Disco do ESTADO
 RESPONDIDA por clear_auto (17:41): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por B3-SAIDA-NOTURNA-1312-1745 (17:43): PAREI: ! B3-SAIDA-NOTURNA | espera Ronald -- a conferencia unica do aval B3-SAIDA-NOTURNA-1312-1735 voltou vermelha so pelo numero da linha, e o aval manda divergencia voltar ao chat. O merito confere: a lampada 4a responde, o codigo faz o que a pergunta diz, e nenhuma lei ou aval e contrariado. O que difere, na arvore e10c9ea5: a 3700 marca que o carimbo e de colisao; a guarda que exige a lampada do proprio marco e recusa o carimbo fica em 3712 a 3714. Li as duas e concordo. Nada foi commitado nem enviado a suite. Recomendo reenviar a mesma linha DESENHO com app/chamados/models.py:3712. Com isso saem o commit da juncao, a inteira de pouso e o pouso depois da TELA
 RESPONDIDA por B3-SAIDA-NOTURNA-1312-1745 (17:43, substituida inteira): DESENHO SAIDA-NOTURNA-NO-DIA-CERTO: lei=lampada 4a pergunta=a colisao so encerra a pergunta de marco com a lampada do proprio marco acesa, e sem ela a pergunta segue viva? sim app/chamados/models.py:3700
@@ -5196,6 +5196,21 @@ DESPACHO ACORDA-NA-PORTA-USO: verif_j3 -> Codex verificador; selos inteiros do w
 - 17:47 colhido PAR-PELO-TURNO construtor_he_c40/r.rc (17:46 rc=0): F3b e sombra C9 curadas, 11 testes sem banco no relatorio do construtor; suite e banco [nao verificado]
 - 17:47 MARCO TELA-DIZ-TIPO-DO-TOQUE no ar af62b1756 (colhido pouso_c2/r.rc (17:47 rc=0)), prova em logs/TELA-DIZ-TIPO-DO-TOQUE/pouso_c2/deploy_1.log
 - 17:47 PAR-PELO-TURNO construtor_he_c39/r.rc (rc=0 17:45:55) chegou: RESUMO: verde | proximo: Code rodar mypy, selo do calendário e suíte integral | onde: app/ponto/tests/test_par_pelo_turno_he_c39.py:33
+- 17:52 retomada por clear manual do Ronald. colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_m7/r.rc (17:49 rc=0): bloqueia 1 (eram 4, nao e LACO), tres cortes sem a seta da lei que emendam ou aplicam; o censo dos 138 textos achou mais tres da classe. m8 = 65712df99, seis setas, selo do indice e do mapa OK na copia
+DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_m8 -> Codex verificador
+- 17:52 colhido ACORDA-NA-PORTA-USO verif_j3/r.rc (17:50 rc=0): bloqueia 6, fila 2 (j2 tinha 7, outro arquivo, nao e LACO): definicao de teste do RED, identidade do recibo na colheita, espaco na cadeia, prazo da etapa em voo, residuo da prova, 125 da infra na volta
+DESPACHO ACORDA-NA-PORTA-USO: construtor_j4 -> opus (bin/codex_pergunta.sh e selos da petrea)
+DESPACHO FILA-LIVRE: as 5 linhas seguintes do bloco OBRAS pela ENTRADA-DE-OBRA -> Codex leitura (entrada_1312_p7)
+- 17:53 PAR-PELO-TURNO: he_c39 e he_c40 juntas sem conflito na wt-par-he-c36-165200 (sobre 70f008120, sem commit); falta a he_c41
+- 17:55 colhido PAR-PELO-TURNO construtor_he_c41/r.rc (17:53 rc=0): a bateria soma os abertos das duas listas e o B22 leva a identidade das marcas; as tres curas em dc0d35784 na copia, ruff limpo
+DESPACHO PAR-PELO-TURNO: gerador do diagrama e recorte de 50 modulos (recorte_he_c41) -> sessao, destacado
+- 17:55 FILA-LIVRE entrada_1312_p7: a primeira chamada levava o BACKLOG inteiro (2 MB) e foi parada; relancada 17:53 com as 266 linhas abertas resumidas
+- 17:55 colhido LIMPEZA-3-DISCO-1212-1318 inteira_pouso/r.rc (17:54 rc=0): inteira da h2 verde, so medida; o pouso segue pela h3, na cadeia depois da SAIDA-NOTURNA
+- 17:56 colhido ACORDA-NA-PORTA-USO selos_j3/r.rc (17:55 rc=0): test_codex_pergunta e test_codex_n_vagas verdes na j3; nao muda a j4, que cura o laudo do verif_j3
+DESPACHO FILA-LIVRE: RC1-1 a RC1-6 e JUSTIFICATIVA-PELA-SOMA pela ENTRADA-DE-OBRA -> Codex leitura (entrada_1312_p8)
+- 17:58 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_m8/r.rc (17:57 rc=0): bloqueia 1, sete setas que faltam e seis que sobram; mesmo arquivo do m7 e contagem igual = LACO, a obra fica sem construtor ate a decisao
+DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_m8 -> Codex leitura
+- 17:58 PAR-PELO-TURNO: verificador da obra em tres partes (verif_he_c41a, b e c, sobre 8fbde8443) encadeado ao recorte_he_c41; so sai se o recorte fechar verde
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
 |---|---|---|
