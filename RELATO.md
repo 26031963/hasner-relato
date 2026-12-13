@@ -3920,6 +3920,13 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 04:26 colhido PAR-PELO-TURNO construtor_he_c20b/r.rc (04:25 rc=0): o teste da borda 20/21 passa a pedir o que a L-132 manda; commit 740679c86; recorte_he_c20b no ar com a producao da c19 como vermelho.
 - 04:26 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l6c/r.rc (04:25 rc=0): bloqueia 3; os tres esmeris e o pouso_na_pista fecharam; l6d no Codex para espera e c16; a prova com tempo e estado e da sessao.
 - 04:26 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: l6d -> Codex | desenho_dado_vivo (seis selos que medem a maquina, e rm_com_guarda) -> Codex leitura | l9 (codex_limite e codex_sonda, lista fechada) -> opus
+- 04:31 colhido PAR-PELO-TURNO construtor_he_c21/r.rc (04:28 rc=0): passo 2 do contrato entregue, 63 testes em memoria e 15 mutantes; commit a891edb24 com a c20b somada em dd6b2dc41; volta no banco no ar para listar os testes antigos que leem o mapa por hora.
+- 04:31 colhido PAR-PELO-TURNO recorte_he_c20b/r0.txt (04:27 rc=10): 11 erros de tabela ausente porque o recorte so tinha classe sem banco; refeito com modulo de banco.
+- 04:31 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l7f/r.rc (04:28 rc=0): 1 descartado (heredoc e fixture usam o mesmo TMPDIR, nas duas arvores) e 1 cumprido (18:xx na fila); l7f 53009cc15 pronta para o comboio.
+- 04:31 colhido SELOS-LENTOS verif_o4/r.rc (04:26 rc=0): bloqueia 4 pela quarta volta; Codex leitura laco_o4 decide entre volta curta, reduzir ou redesenhar.
+- 04:31 colhido SELOS-LENTOS volta_o4/r.rc (04:23 rc=1): unico vermelho test_alarme_vigia_a_sessao, que sai com a LIMPEZA-2 do comboio.
+- 04:31 colhido FILA-LIVRE sondas_1312/r.rc (04:24 rc=0): O175 regrava 402 colabs e muda conteudo em 16; DP-LOTE 152 colabs; O308 339; O235 169; TELA-DIZ 59; abaixo do corte: E4A2 0, PAUTA-PACKER 0, CDV-11 0, RETRATAR 1, TELA-VOLTA 1, PWA-SYNC 4, O122 3.
+- 04:31 l8c entregue pelo opus: 4 selos em commits separados ate a48a22ed3; verificador Codex e test_disjuntor inteiro na jaula no ar.
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
