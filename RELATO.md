@@ -3742,6 +3742,34 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 02:14 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN censo_resto/r.rc (02:12 rc=0): causa dos 19 selos que sobravam; 5 pedem cura em app/ (orfaos da L-111, etiqueta CMP-16, MAPA-JUIZES, celulas PROTEGE da L-131 a L-133, indice de cortes), que este aval nao permite: vao como fatia de produto/docs.
 - 02:14 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: l5 (placar e leitores_de_chave), l6 (seis selos que escrevem na raiz ou contam o bin inteiro), l7 (hora da secao) -> Codex construtor | disjuntor, handoff, hooks, import tardio, inventario pessoal, uma_vez_por_arvore -> opus. PUXADA SELOS-DE-HOST-VERMELHOS-NO-MAIN -> vagas 2, 3 e 4.
 - 02:15 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: l8 (disjuntor, hook_nao_e_copia, uma_vez_por_arvore, handoff_sessao) -> opus (copia wt-opus-selos-host-l8-021522).
+- 02:21 aval FOCO-PRODUTO-1312-0220 recebido (PROMPTS; literal em logs/AVAIS-1312/). DESPACHO PAR-PELO-TURNO: conferencia do aval -> Codex verificador em confere_1312_0220/; matriz de geometrias -> Codex leitura depois do recibo; nenhum construtor da PAR abre ate o contrato novo; a volta he_c19 termina
+- 02:21 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l4/r.rc (02:17 rc=0): 7 selos com a mordida fora da arvore julgada; diff lido pela sessao (so os 7 arquivos, nenhuma pergunta apagada); segue commit, prova pareada e verificador Codex
+- 02:22 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l8/log/red_handoff_sessao.out.rc (02:21 rc=1): vermelho de base medido pelo construtor, intermediario
+- 02:22 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l8/log/green_jaula_hook_nao_e_copia.out.rc (02:22 rc=0): intermediario do construtor
+- 02:27 aval FOCO-PRODUTO-V2-1312-0225 recebido (PROMPTS; literal em logs/AVAIS-1312/), substitui inteiro o 0220. DESPACHO PAR-PELO-TURNO: conferencia do V2 -> Codex verificador em confere_1312_0225/; matriz em tres partes -> Codex leitura depois do recibo. A conferencia do 0220 bloqueou 2 trechos escritos pela sessao (destino da c19; suspensao de obra ja aberta): os dois sairam da redacao.
+- 02:27 colhido PAR-PELO-TURNO confere_1312_0220/r.rc (02:22 rc=0): bloqueia 2 na redacao da sessao; superado pelo V2.
+- 02:28 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l7/r.rc (02:25 rc=0): 1 selo, commit 64fc4afe3; prova e verificador na fila.
+- 02:28 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN provas_l4/r.rc (02:27 rc=0): 7 selos base rc 1, candidata rc 0; rm_com_guarda igual nas duas.
+- 02:29 colhido ATOMICIDADE-PORTA-NO-MAIN recorte_c4/r.rc (02:29 rc=1): 5 vermelhos em 19983, todos em dois testes cujo duble de transacao nao aninha; construtor_c5 no ar, so teste.
+- 02:29 PUXADA ATOMICIDADE-PORTA-NO-MAIN -> vaga 3
+- 02:30 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN provas_l7/r.rc (02:29 rc=0): selo da hora da secao com base rc 1 e candidata rc 0; verificador da l7 no ar.
+- 02:30 colhido PAR-PELO-TURNO confere_1312_0225/r.rc (02:29 rc=0): bloqueia 1, procede. A sessao tinha descartado o item 4 do verif_he_c17a (feriado com troca de vinculo) pelo RAMO2-LEI-A; a L-132, de 11/12, e posterior e especifica: 240 min ficam em 21/11, comp 12. DECIDIDO PELA LEI L-132: o descarte cai e o caso entra na matriz assim | contestavel. Redacao corrigida, reconferencia em confere_1312_0225b/.
+- 02:32 colhido SAIDA-NOTURNA-NO-DIA-CERTO recorte_c44/r.rc (02:22 rc=0): volta 20010 OK, candidata 811 OK, 29 de 29 mutantes mortos.
+- 02:32 colhido SAIDA-NOTURNA-NO-DIA-CERTO verif_c44/r.rc (02:29 rc=0): bloqueia 2 (autor da validacao fora da foto; recusa de data sem trilha). LACO: mesmo arquivo do verif_c40 e contagem de 1 para 2.
+- 02:32 DESPACHO SAIDA-NOTURNA-NO-DIA-CERTO: laco_c44 -> Codex leitura (continuar, reduzir ou redesenhar)
+- 02:33 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l4/r.rc (02:31 rc=0): bloqueia 4, os 4 procedem; construtor_l4b no Codex.
+- 02:33 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l5/r.rc (02:30 rc=0): e01f425c8, diff lido inteiro; o pendente dele (rodar na jaula da bateria) esta em provas_l5, com verificador encadeado.
+- 02:33 colhido PAR-PELO-TURNO confere_1312_0225b/r.rc (02:33 rc=0): zero bloqueio de merito; dois ajustes de redacao aplicados e reconferidos em confere_1312_0225c/, porque o recibo so fecha com a 1a linha verde.
+- 02:33 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l4b/r.rc (02:33 rc=2): recusado antes do Codex, so porque o recibo do aval 0225 ainda nao existia; relanca sozinho com o recibo.
+- 02:33 FOCO-PRODUTO-V2-1312-0225: moratoria de ferramenta e a linha PUBLICADOR-NUMA-PASSADA no BACKLOG; a proxima bateria de selos de host ja entra na fila (produto, SELOS-DE-HOST, SELOS-LENTOS, EMENDA-V3).
+- 02:36 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l7/r.rc (02:33 rc=0): bloqueia 4, os 4 procedem (a forma antiga perdia titulos, autoria adiantada liberava futuro, rascunho barrava a regua, prova sem blame real); brief da l7b pronto, abre junto do recibo.
+- 02:36 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: construtor_l7b -> Codex construtor (wt-codex-selos-de-host-vermelhos-no-main-023901)
+- 02:36 colhido PAR-PELO-TURNO confere_1312_0225c/r.rc (02:34 rc=0): vermelho so pela falta de "se ja colado" no cabecalho; reposto, volta d no ar.
+- 02:36 colhido ATOMICIDADE-PORTA-NO-MAIN construtor_c5/r.rc (02:35 rc=0): 41c482109, so os dois dubles de transacao; recorte_c5 com REDs e 17 mutantes, verificador encadeado.
+- 02:41 colhido PAR-PELO-TURNO confere_1312_0225d/r.rc (02:37 rc=0): aval FOCO-PRODUTO-V2-1312-0225 conferido VERDE, recibo gravado; matriz no ar em tres partes
+- 02:41 colhido SAIDA-NOTURNA-NO-DIA-CERTO laco_c44/r.rc (02:36 rc=0): DECIDIDO PELA LEI L-001, L-004, L-007, L-061 e L-130: REDUZIR ESCOPO | contestavel; foto volta a da main, sai o veto de fecho, entra a trilha da recusa de data; construtor_c45 no ar
+- 02:41 DESPACHO SAIDA-NOTURNA-NO-DIA-CERTO: construtor_c45 -> Codex; a fila ganhou FOTO-DA-REABERTURA-MEIOS-PARES e ENCERRAR-PERGUNTAS-FORA-DA-TRAVA
+- 02:41 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l6/r.rc (02:38 rc=0): tres selos curados; celula, chamado e turno voltam a enxergar o plantio e param em orfaos de app/ (fila ORFAOS-DOS-CENSOS-DE-HOST); commit faf91839e, provas na fila
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
@@ -8967,6 +8995,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 02:33:01 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:66111136f3 (57 car., na trilha privada)
 
 **13/12 01:44:05 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:4cb3849104 (1494 car., na trilha privada)
 
