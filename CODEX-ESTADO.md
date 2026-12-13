@@ -1,7 +1,56 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 17:11** · publicado em **13/12/2026 17:13** (UTC-3)
+> Ultima resposta processada: **13/12/2026 17:21** · publicado em **13/12/2026 17:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 17:21 · sessao d932dbfa67c9 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir o RED e os mutantes, depois opus verificar | onde: app/docs/LEIS.md:434
+
+Das 32 entradas do anexo, 20 passaram a remeter ao próprio corte no formato de `CORTE-CADERNO-1330-3-DONO-DO-DIA`, e 12 conservaram a referência original. O diff tem apenas essas 20 substituições. Todos os IDs, textos e números de lei foram preservados. Entrega sem commit. [app/docs/LEIS.md:397](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-171700/app/docs/LEIS.md:397), [app/docs/LEIS.md:487](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-171700/app/docs/LEIS.md:487) [nao verificado]
+
+### Censo das 32 entradas
+
+| Linha | ID | Veredito e motivo |
+|---|---|---|
+| `app/docs/LEIS.md:397` | `PROPORCAO-POR-RISCO` | **Próprio corte.** `main` classifica o diff e rejeita B indevida. O corte também determina a sequência de verificações e o smoke. `bin/selo_proporcao.py:163`, `app/docs/CORTES.json:1372` |
+| `app/docs/LEIS.md:398` | `PROPORCAO-POR-RISCO-B3-RESPOSTA` | **Próprio corte.** `motivo_b` classifica um caminho com a lista recebida. O corte exige que todos os arquivos da obra passem e condiciona a ampliação da lista a novo corte. `bin/selo_proporcao.py:110`, `bin/selo_proporcao.py:151`, `app/docs/CORTES.json:1379` |
+| `app/docs/LEIS.md:399` | `PROPORCAO-POR-RISCO-DOCS-E-PWA` | **Próprio corte.** `motivo_b` aplica listas recebidas. O corte nomeia a inclusão de `app/docs/*.md` e as três exceções de PWA. `bin/selo_proporcao.py:110`, `app/docs/CORTES.json:1386` |
+| `app/docs/LEIS.md:403` | `O168-JUIZ-DO-VEREDITO` | **Próprio corte.** O método lista respostas sem veredito. O corte também determina que o CSF use esse predicado para decidir sobre o pai ou destino seguro. `app/chamados/models.py:2022`, `app/ponto/supra_juiz.py:728`, `app/docs/CORTES.json:1414` |
+| `app/docs/LEIS.md:404` | `RESPOSTAS-COERENCIA-1.1` | **Mantém.** `estado_inicial` recebe ausência sem anexo em `aguardando_documento` quando o tipo exige o comprovante. `app/ponto/services/ausencia.py:926`, `app/docs/CORTES.json:1421` |
+| `app/docs/LEIS.md:405` | `RESPOSTAS-COERENCIA-1.2` | **Próprio corte.** `vencendo` só aceita períodos adquiridos na janela. A classe `vencido` e sua exibição separada também fazem parte do corte. `app/ferias/models.py:255`, `app/ferias/views.py:37`, `app/docs/CORTES.json:1428` |
+| `app/docs/LEIS.md:406` | `RESPOSTAS-COERENCIA-1.3` | **Mantém.** O juiz cobra uma fração de pelo menos 14 dias pelo máximo da lista. As demais frações entram na contagem, sem mínimo individual nesse predicado. `app/ferias/models.py:251`, `app/ferias/models.py:264`, `app/docs/CORTES.json:1435` |
+| `app/docs/LEIS.md:419` | `E3-V10-DEGRAU-DONO-E-PORTA` | **Próprio corte.** `_portas_da_tarefa` escolhe dono e rota a partir de ações e ofertas já apuradas. O corte também fixa o juiz do vencimento e manda contar os dias sem porta. `app/chamados/services/tarefa_do_dia.py:790`, `app/docs/CORTES.json:1533` |
+| `app/docs/LEIS.md:420` | `LU-01` | **Mantém.** `_portas_da_tarefa` seleciona a porta do chamado e publica o dono do residual `decidir` pela escada de verbos. `app/chamados/services/tarefa_do_dia.py:839`, `app/chamados/services/tarefa_do_dia.py:864`, `app/chamados/juizes.py:1917`, `app/docs/CORTES.json:1540` |
+| `app/docs/LEIS.md:421` | `LU-02` | **Mantém.** Residuais históricos ou `None` ficam fora da seleção. Sem outra ação alcançável, a rota fica vazia. `app/chamados/services/verbos.py:18`, `app/chamados/services/tarefa_do_dia.py:833`, `app/docs/CORTES.json:1547` |
+| `app/docs/LEIS.md:422` | `LU-03` | **Próprio corte.** A função publica a ação direta do admin como porta. O corte também manda o vigia ler o juiz para preencher seus baldes. `app/chamados/services/tarefa_do_dia.py:852`, `app/chamados/services/vigia_fio.py:644`, `app/docs/CORTES.json:1554` |
+| `app/docs/LEIS.md:424` | `LU-05` | **Mantém.** `DONO_DO_FIO` põe `ninguem` no balde próprio `sem_acao_disponivel` da Folha. `app/folha/retrato_folha.py:228`, `app/docs/CORTES.json:1568` |
+| `app/docs/LEIS.md:425` | `LU-06` | **Mantém.** O corte nomeia `particao_do_app` como regra única e remete a cura de resposta sem texto a outro corte. A partição lê o juiz da resposta. `app/chamados/services/pergunta_no_app.py:106`, `app/docs/CORTES.json:1575` |
+| `app/docs/LEIS.md:426` | `LU-07` | **Mantém.** `_portas_da_tarefa` publica `porta_app` quando o dono é o colaborador. `app/chamados/services/tarefa_do_dia.py:844`, `app/docs/CORTES.json:1582` |
+| `app/docs/LEIS.md:428` | `LU-09` | **Mantém.** O fluxo seleciona a pergunta pela `batida_origem` e trata a foto mesmo fora do prazo. `app/api/foto_recebida.py:38`, `app/api/foto_recebida.py:99`, `app/docs/CORTES.json:1596` |
+| `app/docs/LEIS.md:434` | `LU-15` | **Próprio corte.** `q_dos_fatos` filtra perguntas por motivo, data e marco. O corte define a identidade do chamado pela chave do catálogo e pelo dia do fato. `app/chamados/models.py:3283`, `app/docs/CORTES.json:1638` |
+| `app/docs/LEIS.md:440` | `LU-21` | **Mantém.** `recobrar_questionario` renova o prazo do chamado e registra a recobrança na auditoria. `app/chamados/services/disputa_emissao.py:1872`, `app/chamados/services/disputa_emissao.py:1889`, `app/docs/CORTES.json:1680` |
+| `app/docs/LEIS.md:449` | `GRADE-FOLGA-JUIZ (GRADE-v5)` | **Próprio corte.** O predicado julga uma folga candidata. O corte também fixa o universo da pessoa e nomeia o juiz que seleciona a folga do dia. `app/ponto/precedencia.py:206`, `app/ponto/precedencia.py:212`, `app/docs/CORTES.json:1750` |
+| `app/docs/LEIS.md:450` | `VETO-EC-NONE + JUIZ-MOTIVO-DO-VETO` | **Próprio corte.** `motivo_do_veto` devolve a razão do veto. O corte abrange cinco módulos, o efeito de cadastro e a passagem do ato humano com trilha. `app/ponto/services/furos_vetados.py:30`, `app/docs/CORTES.json:1757` |
+| `app/docs/LEIS.md:452` | `E3-STATUS-JUIZ (ADR 0002 D4)` | **Mantém.** `status_do_dia_lavrado` delega ao mesmo juiz em lote a decisão entre o estado lavrado e o anterior ao encerramento. `app/ponto/status_dia.py:201`, `app/docs/CORTES.json:1778` |
+| `app/docs/LEIS.md:453` | `FIO-E0-V4 (FIO-COM-ASSENTO-E0)` | **Próprio corte.** `tarefa_do_dia` responde por ações, donos e portas. O corte também condiciona a existência do juiz à retirada certificada dos cinco respondedores anteriores. `app/chamados/services/tarefa_do_dia.py:1240`, `app/docs/CORTES.json:1785` |
+| `app/docs/LEIS.md:479` | `END-L1-1800` | **Mantém.** `botao_da_proposta` decide a oferta a partir da proposta e do vínculo, inclusive para propostas fora da C7. `app/escala/services/cadastro_realidade.py:907`, `app/docs/CORTES.json:1998` |
+| `app/docs/LEIS.md:480` | `END-L2-1800` | **Próprio corte.** O predicado identifica o 6x1 com A2 ou A8. A ação no Plano de Folgas e a supressão do botão de troca são decididas pelos consumidores. `app/escala/services/cadastro_realidade.py:795`, `app/escala/services/cadastro_realidade.py:886`, `app/escala/services/cadastro_realidade.py:922`, `app/docs/CORTES.json:2005` |
+| `app/docs/LEIS.md:492` | `LEI-RESOLVER-COM-PERGUNTA-ABERTA-2311-1306` | **Próprio corte.** `veredito_celula` executa o ato sob trava. O calendário decide a oferta do botão, que também faz parte do corte. `app/ponto/services/veredito_celula.py:349`, `app/colaboradores/services/calendario.py:96`, `app/docs/CORTES.json:2326` |
+| `app/docs/LEIS.md:500` | `RESPOSTA-LEI-C20-PURO-2311-1450` | **Próprio corte.** A função confere a trava e relê o dono. O corte também muda o que o C20 consulta e situa a entrega depois da F5. `app/chamados/services/trava_do_colaborador.py:87`, `app/chamados/juizes.py:1174`, `app/docs/CORTES.json:2390` |
+| `app/docs/LEIS.md:508` | `PARCIAL-BORDA-V2-2511` | **Próprio corte.** A função julga a borda da batida real pela direção. O corte também preserva a regra inclusiva do marco previsto e determina o uso do juiz pelo suprajuiz. `app/ponto/turnos.py:2743`, `app/docs/CORTES.json:2459` |
+| `app/docs/LEIS.md:511` | `FOLGA-ALCANCA-O-DIA-0312-0950` | **Próprio corte.** `alterar_folga` é uma das portas. O corte abrange também `lancar_folga`, o DIFF antes da gravação e a decisão por competência. `app/escala/folgas.py:318`, `app/escala/folgas.py:422`, `app/docs/CORTES.json:2499` |
+| `app/docs/LEIS.md:513` | `ESPELHO-ONLINE-0312-1810` | **Próprio corte.** O skill registra a premissa da folha on-line e os efeitos para o DP. O corte também decide três aplicações concretas, incluindo aviso e trilha no caso 8. `.claude/skills/dinheiro-e-exportacao/SKILL.md:25`, `app/docs/CORTES.json:2515` |
+| `app/docs/LEIS.md:514` | `TELA-JUIZ-DESTINO-0312-2200` | **Próprio corte.** `destino_volta` valida o destino. O corte também manda todas as portas de volta e a ponte WebView consultarem o juiz. `app/core/respostas.py:80`, `app/core/views.py:1231`, `app/api/views.py:3007`, `app/docs/CORTES.json:2522` |
+| `app/docs/LEIS.md:520` | `SELO-SO-QUANDO-MUDA-1212-0840` | **Próprio corte.** `escopo_host` decide o alcance da bateria intermediária. O corte também fixa a bateria completa no pouso e manda retirar a segunda execução do disjuntor. `bin/suite_impacto.py:199`, `app/docs/CORTES.json:2571` |
+| `app/docs/LEIS.md:523` | `PETREA-CODEX-1212-0945` | **Próprio corte.** A cláusula atual incorpora a antecipação da reescrita pelo aval das 09:50. O prazo original das 09:45 fica registrado no próprio corte. `CLAUDE.md:293`, `CLAUDE.md:303`, `app/docs/CORTES.json:2595`, `app/docs/CORTES.json:2603` |
+| `app/docs/LEIS.md:524` | `PETREA-CODEX-JA-1212-0950` | **Mantém.** A cláusula declara vigência imediata, aplica o marco de abertura das obras e cita DIETA-CODEX e HOOK-STOP-9G no rito anterior. `CLAUDE.md:297`, `CLAUDE.md:303`, `app/docs/CORTES.json:2603` |
+
+### RED e verificações locais
+
+- A checagem em memória acusou as 20 remissões na base e passou com a edição. Cada mutante restaurou, em uma cópia em memória, a antiga remissão `regra viva em ...` de uma única linha, preservando seu ID e as outras 19 correções. Cada mutante fez a checagem acusar exatamente a linha restaurada. Não há arquivo de teste novo na cópia. `app/docs/LEIS.md:397`, `app/docs/LEIS.md:434`, `app/docs/LEIS.md:492`, `app/docs/LEIS.md:523`
+- Passaram na cópia `test_leis_indice`, `test_inventario_gerador` (28 + 2 testes) e `test_mapa_juizes`. O selo do índice verifica os IDs e por isso também passou na base. `bin/tests/test_leis_indice.sh:34`, `bin/tests/test_inventario_gerador.sh:6`, `bin/tests/test_mapa_juizes.sh:66`
+- Certificação pelo Code e pelo opus, execução na main e dados de produção [nao verificado].
 
 ## 13/12 17:11 · sessao fb1d0d4cdc4c · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -716,23 +765,4 @@ Atualizei somente o histórico e os registros da catraca. A lógica dos testes e
 
 Selo de `chamados`, suíte integral e certificação [nao verificado]. [nao verificado]
 
-## 13/12 16:37 · sessao bd4dadef9291 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 2 | proximo: corrigir as referências e incluir os três patches no diff | onde: app/docs/LEIS.md:487
-
-**BLOQUEIA**
-
-1. **Entrega.** Os três arquivos `bin/mutantes_m3/NN.patch` exigidos faltam na cópia e no diff. Os hunks do anexo passaram em `git apply --check` pela entrada padrão. `x_brief.md:34`, `x_brief.md:37`, `x_mutantes.txt:1`
-2. **Nascentes.** As 65 resolvem e as sete prescritas conferem. **FOL-07** aponta para a pergunta sobre unidade, mas o caso verifica a rubrica e a data produzidas por `montar_bloco_falta`. **FOL-14** aponta para `registrar`, que arquiva bytes já montados. O caso verifica a emissão pela porta e a vigência decidida por `competencia_entregue`. `bin/gerar_inventario.py:265`, `app/folha/tests/test_inventario_folha.py:221`, `app/folha/export.py:215`, `app/folha/tests/test_inventario_folha.py:437`, `app/folha/models.py:174`, `app/folha/views.py:249`, `app/folha/export.py:668`
-3. **Índice.** O diff acrescenta 138 entradas e preserva texto e numeração das leis. `RESOLVER-B3` remete ao próprio corte. Já `CORTE-CADERNO-1330-3-DONO-DO-DIA` declara regra viva no oráculo, enquanto o corte deixa a escolha da autoridade para o brief e o backlog registra que o oráculo carece de chamador de produção. `app/docs/LEIS.md:397`, `app/docs/LEIS.md:487`, `app/docs/LEIS.md:512`, `app/docs/LEIS.md:574`, `app/docs/CORTES.json:2198`, `app/docs/BACKLOG.md:1236`
-
-**FILA**
-
-1. O selo acusa ID ausente, inclusive com ponto, espaço ou parênteses, e ignora citação posterior na entrada. Uma entrada inteira dentro de comentário ainda conta, limitação herdada. A validação do destino da seta saiu pelo recorte do laço. `bin/tests/test_leis_indice.sh:37`, `bin/tests/test_leis_indice.sh:52`, `bin/tests/test_grade_fonte_em_dados.py:738`
-2. `nascente` rejeita duplicatas no formato usado pelas tabelas. Reproduzi aceitação com um `id` HTML sem aspas, forma sem produtor nas tabelas lidas. Na leitura herdada de `lei`, gerador e censo também aceitaram uma pergunta duplicada na FILA. `app/folha/tests/_inventario_bateria.py:41`, `app/folha/tests/_inventario_bateria.py:80`, `app/folha/tests/_inventario_bateria.py:131`, `app/docs/FILA.md:64`
-
-**Conferido.** As quatro baterias escrevem `nascente`, gerador e censo compartilham o resolvedor, e o `relato` publica a emissão e os docs. O mapa bate byte a byte com o gerador. Os leitores de produção encontrados usam as chaves de `SEM_JUIZ`. O gerador do mapa renderiza o motivo. O filtro e seus auxiliares saíram. Sobrou `PYTHONDONTWRITEBYTECODE` no selo com imports apenas da biblioteca padrão. `app/ponto/tests/test_inventario_escala.py:254`, `app/ponto/tests/test_inventario_ausencia.py:148`, `app/folha/tests/test_inventario_folha.py:257`, `app/folha/tests/test_inventario_competencia.py:430`, `app/folha/tests/_inventario_c3_mutantes.py:132`, `bin/gerar_inventario.py:277`, `bin/relato.sh:175`, `bin/relato.sh:232`, `app/core/juizes.py:1239`, `app/core/management/commands/gerar_diagrama.py:753`, `bin/gerar_mapa_juizes.py:48`, `bin/tests/test_leis_indice.sh:16`
-
-Os três selos passaram na cópia. Em memória, o mutante 01 deu `OK` indevido, o 02 aceitou a duplicata no gerador e no censo, e o 03 caiu por `âncora ausente` nos dois. Main, banco e produção [nao verificado]. `bin/tests/test_leis_indice.sh:92`, `bin/tests/test_mapa_juizes.sh:66`, `bin/tests/test_inventario_gerador.sh:6`, `bin/tests/test_grade_fonte_em_dados.py:738`, `bin/tests/test_grade_fonte_em_dados.py:993`, `app/folha/tests/_inventario_c3_mutantes.py:132`
-
-_3052 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3053 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

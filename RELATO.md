@@ -5156,6 +5156,8 @@ DESPACHO LIMPEZA-1-1212-0850: lei_bateria -> Codex leitura
 - 17:17 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_m4/r.rc (rc=0): bloqueia 1 (m3 = 3, sem LACO), duas linhas do indice. DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: construtor_m5 -> Codex construtor, so app/docs/LEIS.md, conferindo de uma vez todas as linhas que citam simbolo
 - 17:17 PUXADA SELOS-DE-HOST-VERMELHOS-NO-MAIN -> vaga livre (construtor_m5)
 - 17:19 SAIDA-NOTURNA-NO-DIA-CERTO: inteira_c58 colhida verde (20.157 testes, rc 0, recibo 1213163454_050248a7). Juncao sobre a candidata da ORIGEM (27c0731d1) sem conflito e com o mesmo diff de codigo da arvore testada; arvore 553f3b2e. Opus final aberto. O B3 da obra esta armado desde 04:43 (3 voltas procedentes): com o laudo aprovado, a pergunta sobe ao Ronald.
+- 17:21 colhido LIMPEZA-3-DISCO-1212-1318 inteira_h2/r.rc (17:20 rc=0): 20.101 testes verdes na arvore aa6e22385, recibo 1213165436_aa6e2238. Opus final com APROVA-DIFF aberto sobre o digest e9fb2602; pouso depois da ORIGEM e da TELA
+- 17:22 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_m5/r.rc (17:21 rc=0): 20 das 32 linhas do indice passam a remeter ao proprio corte, 12 ficam; commit d3d8a75ce. Colhido inteira_m4/r.rc (17:16 rc=0): 20.101 testes verdes. Juncao nova em wt-pouso-selos-m5-172200, digest do codigo igual ao da m4 (6371e8b5), mapa identico; verif_m5 curto no ar
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
 |---|---|---|
