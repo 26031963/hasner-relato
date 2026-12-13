@@ -1,7 +1,42 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 16:52** · publicado em **13/12/2026 16:54** (UTC-3)
+> Ultima resposta processada: **13/12/2026 16:56** · publicado em **13/12/2026 16:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 16:56 · sessao e89533f73fc2 · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certifica a suíte e os REDs, opus verifica | onde: app/relatorios/pdf_espelho.py:300
+
+O coletor mensal preserva o aviso sem dia e continua excluindo avisos datados fora da janela. O PDF exibe o rótulo completo publicado pelo motor em um parágrafo próprio, sem o corte de 40 caracteres do cabeçalho. O filtro de sobras usa o ID da batida e já aceita o aviso sem dia. A porta do TXT chama o mesmo coletor. [pdf_espelho.py:300](/home/ronald/wt-codex-par-pelo-turno-165300/app/relatorios/pdf_espelho.py:300) · [pdf_espelho.py:387](/home/ronald/wt-codex-par-pelo-turno-165300/app/relatorios/pdf_espelho.py:387) · [espelho.py:247](/home/ronald/wt-codex-par-pelo-turno-165300/app/ponto/services/espelho.py:247) · [porta_export.py:623](/home/ronald/wt-codex-par-pelo-turno-165300/app/folha/porta_export.py:623) [nao verificado]
+
+**RED-CERTO em memória.** Com substitutos para Django e ReportLab, a base falhou com `TypeError` no coletor e com a ausência do rótulo no desenho. Os dois testes passaram com a cura. Cada mutante reproduziu apenas a falha correspondente e passou em `git apply --check`. Suíte integral, PDF renderizado com ReportLab e execução da porta do TXT [nao verificado]. [Teste do coletor](/home/ronald/wt-codex-par-pelo-turno-165300/app/ponto/tests/test_par_pelo_turno_he_c36.py:24) · [Teste do desenho](/home/ronald/wt-codex-par-pelo-turno-165300/app/ponto/tests/test_par_pelo_turno_he_c36.py:47) [nao verificado]
+
+**Mutantes para o `r.md`**, aplicáveis separadamente sobre a entrega.
+
+1. Remover a guarda `None` restaura a comparação entre `date` e `None`. [pdf_espelho.py:302](/home/ronald/wt-codex-par-pelo-turno-165300/app/relatorios/pdf_espelho.py:302)
+
+```diff
+--- a/app/relatorios/pdf_espelho.py
++++ b/app/relatorios/pdf_espelho.py
+@@ -301,3 +301,3 @@
+             (a for a in resultado.anomalias
+-             if a.dia_turno is None or data_ini <= a.dia_turno <= fim_dos_cards), dias),
++             if data_ini <= a.dia_turno <= fim_dos_cards), dias),
+         'entradas_turno_aberto': set().union(*(dia['entradas_turno_aberto'] for dia in dias)),
+```
+
+2. Remover o parágrafo do aviso sem dia faz a causa publicada sumir do desenho. [pdf_espelho.py:394](/home/ronald/wt-codex-par-pelo-turno-165300/app/relatorios/pdf_espelho.py:394) [nao verificado]
+
+```diff
+--- a/app/relatorios/pdf_espelho.py
++++ b/app/relatorios/pdf_espelho.py
+@@ -393,5 +393,2 @@
+     story.append(_t_tit)
+-    for aviso in anomalias:
+-        if aviso.dia_turno is None:
+-            story.append(Paragraph(escape(getattr(aviso, 'rotulo', str(aviso))), style_alerta))
+ 
+```
 
 ## 13/12 16:52 · sessao 2e45585f7135 · TELA-DIZ-TIPO-DO-TOQUE · verificador · origem=Code
 
@@ -725,27 +760,4 @@ RESUMO: bloqueia 1 | proximo: aplicar a PARADA 3(c) e reconferir o (g) antes do 
 
 **Detalhes do diff.** A ordem após a PUBLICADOR vem do aval das 15:00. O `if` associado aos 309 também veta chamada aberta com PID vivo. A decomposição dos 309 está [nao verificado]. O seco atual lista candidatos e bytes. A igualdade é conferida na ação. A lista prévia é compatível com a L-109, e a retenção roda antes do push do ciclo. `x_texto_execucao.txt:2–7`, `x_texto_execucao.txt:15`, `x_aval_1500.txt:1`, `bin/retencao_disco.py:208`, `bin/retencao_disco.py:225–227`, `bin/retencao_disco.py:301–324`, `bin/retencao_disco.py:554–568`, `app/docs/LEIS.md:137`, `bin/relato.sh:48–50`, `bin/relato.sh:260–262`
 
-## 13/12 16:16 · sessao f14b27a66544 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
-
-RESUMO: bloqueia 6 | fila 1 | proximo: corrigir os leitores Markdown, rever as nascentes e reenviar o diff com os patches | onde: app/folha/tests/_inventario_bateria.py:82
-
-### BLOQUEIA
-
-1. **Escopo.** O diff para a main muda `SEM_JUIZ` em arquivo de produção, regenera o mapa e altera o gerador fora da lista autorizada. `x_brief.md:5`, `x_brief.md:36`, `app/core/juizes.py:1239`, `app/docs/MAPA-JUIZES.md:27`, `bin/gerar_inventario.py:265`
-2. **Nascentes.** As 65 resolvem, mas **ESC-04/FOL-12** apontam para o mapa que lê `data_turno`, decidido em `_data_do_turno`. **FOL-09** aponta para a lavra diária, enquanto a emissão lê o fechamento e compõe a rubrica. **FOL-13** aponta para a porta que delega a montagem e cujos totais são comparados no teste. **CMP-12/14** apontam para a tela de rescisão, enquanto os casos exercitam o classificador do TXT e, no CMP-12, o informativo diretamente. **FOL-10** aponta só para a lacuna da rubrica de normais. `app/folha/tests/_inventario_c3_mutantes.py:163`, `app/ponto/motor_calculo_v2.py:987`, `app/ponto/turnos.py:255`, `app/ponto/services/dia_pago.py:292`, `app/folha/export.py:463`, `app/folha/views.py:237`, `app/folha/tests/test_inventario_folha.py:348`, `app/folha/services/rescisao.py:89`, `app/folha/tests/test_inventario_competencia.py:148`, `app/folha/tests/test_inventario_competencia.py:453`, `app/docs/FILA.md:56`
-3. **Filtro compartilhado.** Reproduzi em memória uma âncora aceita dentro de `> ~~~`. Uma cerca sem fecho dentro de um item de lista engole a declaração seguinte, já fora do item. Um `<!--` literal em código inline também esconde declarações reais nos dois leitores. Cerca simples com til, comentário multilinha e duplicata visível deram o resultado esperado. `app/folha/tests/_inventario_bateria.py:82`, `app/folha/tests/_inventario_bateria.py:119`, `bin/tests/test_leis_indice.sh:38`
-4. **Tabela de leis.** Pus a tabela inteira dentro de `~~~` em memória. A checagem das setas ainda devolveu `OK`, porque busca a tabela no texto bruto. `bin/tests/test_leis_indice.sh:50`
-5. **Regra viva incompleta.** `RESOLVER-B3` aponta para o juiz que responde se o dia está trancado. A recusa é decidida na porta, e o corte também fixa o prazo de exibição da pergunta resolvida no app. `app/docs/LEIS.md:512`, `app/docs/CORTES.json:2507`, `app/chamados/juizes.py:1110`, `app/ponto/services/veredito_celula.py:371`
-6. **Patches ausentes da cópia.** Reproduzi quatro mutações equivalentes em memória. 01/02 fizeram gerador e censo aceitarem a âncora escondida. 03/04 devolveram `OK` para os dois IDs escondidos. Os quatro arquivos entregáveis e sua aplicação com `git apply` ficam [nao verificado]. `x_brief.md:37`, `x_red.txt:1`, `bin/tests/test_grade_fonte_em_dados.py:738`, `bin/tests/test_grade_fonte_em_dados.py:1007`
-
-### FILA
-
-- Os leitores antigos do guia ainda aceitam lei e pendência citadas só em exemplo cercado. Reproduzi em memória. `app/folha/tests/_inventario_bateria.py:164`
-
-### Conferido
-
-- As duas setas aplicam a L-002, uma ao predicado de GPS e outra à consulta do cartório. O diff mexe só no índice de `LEIS.md`. O168 e TELA apontam para os juízes nomeados nos cortes. Dos quatro que passaram a “no próprio corte”, confirmei que o filtro de status segue fora de `classificar_export`. A implementação integral de LU-12, da fila de reserva e do corte da folha fica [nao verificado]. `app/docs/LEIS.md:60`, `app/docs/LEIS.md:409`, `app/docs/LEIS.md:528`, `app/docs/CORTES.json:1792`, `app/docs/CORTES.json:1991`, `app/chamados/models.py:2022`, `app/core/respostas.py:80`, `app/folha/export.py:830`
-- As quatro baterias escrevem `nascente`. Gerador e censo leem a âncora pelo mesmo resolvedor. O gerador emite `arquivo:linha` para a publicação. O índice é lido pelo selo e publicado pelo `relato`. O mapa é gerado a partir de `JUIZES` e `SEM_JUIZ`. `app/ponto/tests/test_inventario_escala.py:191`, `app/ponto/tests/test_inventario_ausencia.py:37`, `app/folha/tests/test_inventario_folha.py:134`, `app/folha/tests/test_inventario_competencia.py:176`, `app/folha/tests/_inventario_c3_mutantes.py:132`, `bin/gerar_inventario.py:277`, `bin/relato.sh:175`, `bin/relato.sh:232`, `bin/tests/test_leis_indice.sh:48`, `bin/gerar_mapa_juizes.py:48`
-- Passaram 30 testes de inventário, dois de publicação e os selos de leis e do mapa. Banco, produção e execução na base ficam [nao verificado]. `bin/tests/test_inventario_gerador.sh:6`, `bin/tests/test_leis_indice.sh:120`, `bin/tests/test_mapa_juizes.sh:66`
-
-_3040 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3041 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
