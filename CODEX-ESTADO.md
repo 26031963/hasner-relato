@@ -1,7 +1,103 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 09:36** · publicado em **13/12/2026 09:38** (UTC-3)
+> Ultima resposta processada: **13/12/2026 09:45** · publicado em **13/12/2026 09:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 09:45 · sessao 8369114ce98f · O308 · verificador · origem=Code
+
+RESUMO: verde | proximo: encerrar a verificação da c6 | onde: app/templates/colaboradores/partials/_fase_12x36.html:15
+
+## BLOQUEIO
+
+**Zero no recorte da c6.** “Não há vínculo ativo gravado.” corresponde ao filtro `ativa=True`. O parcial mostra os campos do vínculo selecionado e identifica os controles abaixo como “Proposta de alteração”. O diff acrescenta a chave de leitura e os dois blocos de texto. `x_diff.txt:1`, `app/colaboradores/views_fase.py:45`, `app/colaboradores/views_fase.py:104`, `app/templates/colaboradores/partials/_fase_12x36.html:8`, `app/templates/colaboradores/partials/_fase_12x36.html:15`
+
+### 1. Qual vínculo aparece e quem escreve os campos
+
+A view seleciona o `EscalaColaborador` do `cid` com `ativa=True` e maior `data_inicio`, carrega o tipo relacionado e passa o registro como `vinculo_gravado`. O `template_id` do GET escolhe o tipo da proposta. A apuração de um dia usa a vigência e, quando houver, a geradora da célula dentro dessa vigência. `app/colaboradores/views_fase.py:44`, `app/colaboradores/views_fase.py:47`, `app/colaboradores/views_fase.py:104`, `app/escala/alimentacao.py:213`, `app/escala/alimentacao.py:282`
+
+| Campo mostrado | Escrita e leitura |
+|---|---|
+| Nome da escala | O cadastro grava `template_nome` e `descricao`. O modelo gera `codigo` quando necessário. O executor grava a FK `tipo_escala`. O parcial lê o nome **atual** do tipo relacionado, com preferência por nome, descrição e código, nessa ordem. `app/escala/services/cadastro_tipo.py:186`, `app/escala/services/cadastro_tipo.py:309`, `app/escala/models.py:761`, `app/colaboradores/services/vinculo.py:276`, `app/colaboradores/services/vinculo.py:292`, `app/templates/colaboradores/partials/_fase_12x36.html:11` |
+| Início da apuração | O executor grava `data_inicio` na criação. No reaproveitamento, o juiz já encontrou a linha pelo início enviado. O parcial formata a data gravada em `dd/mm/aaaa`. `app/colaboradores/services/vinculo.py:102`, `app/colaboradores/services/vinculo.py:261`, `app/colaboradores/services/vinculo.py:289`, `app/templates/colaboradores/partials/_fase_12x36.html:12` |
+| Início do turno | O executor grava `data_ancora_colaborador` na criação e aplica a âncora explícita na atualização. Correções retroativas também escrevem o campo, e a invalidação pode limpá-lo. O parcial lê o valor persistido. `app/colaboradores/services/vinculo.py:274`, `app/colaboradores/services/vinculo.py:282`, `app/colaboradores/services/vinculo.py:295`, `app/colaboradores/services/vinculo.py:982`, `app/colaboradores/services/vinculo.py:992`, `app/templates/colaboradores/partials/_fase_12x36.html:13` |
+
+- **Futuro e múltiplos ativos.** Aparece o ativo de maior início, inclusive se for futuro. No caso a, em 18/10, a linha mostra `19/10/2026` nas duas datas, embora o registro anterior cubra o dia 18. Um registro com `data_fim` passada e `ativa=True` também entra na seleção. `app/colaboradores/views_fase.py:45`, `app/escala/alimentacao.py:213`, `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:79`
+- **Encerrado, sem vínculo e turno vazio.** Com um tipo cíclico resolvido, um encerrado com `ativa=False` e a ausência de qualquer vínculo produzem a mesma frase. Com vínculo ativo e âncora nula, aparecem a data de apuração gravada e “Não informado” no turno. `app/colaboradores/views_fase.py:45`, `app/colaboradores/views_fase.py:50`, `app/templates/colaboradores/partials/_fase_12x36.html:10`, `app/templates/colaboradores/partials/_fase_12x36.html:13`, `app/templates/colaboradores/partials/_fase_12x36.html:15`
+- **Salvar pode atingir outra linha.** O juiz procura pelo colaborador e pelo início **enviado**, inclusive entre inativos. O resultado pode ser reaproveitamento, criação ou `no_op`. Uma gravação pode fechar vigências anteriores e absorver posteriores. No caso a, a linha mostra início em 19/10 e a proposta preenche 18/10. `app/colaboradores/services/vinculo.py:102`, `app/colaboradores/services/vinculo.py:119`, `app/colaboradores/services/vinculo.py:216`, `app/colaboradores/services/vinculo.py:255`, `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:86`
+
+### 2. GET, cálculo e Salvar contra a main
+
+Pelo diff fornecido, **nenhum ramo muda o cálculo da view, os parâmetros dos GETs, o estado do botão ou os valores do POST**. A view calcula as três prévias antes de acrescentar a chave, com `mudanca` como padrão. No ramo cíclico, `cal.ancora` continua alimentando o campo oculto e o script continua preenchendo o início proposto. O caso a caracteriza o par `18/10 + 17/10`. O caso com célula avulsa caracteriza `12/10 + 18/10`, ao lado do par gravado `03/10 + 03/10`. `x_diff.txt:1`, `app/colaboradores/views_fase.py:54`, `app/colaboradores/views_fase.py:81`, `app/colaboradores/views_fase.py:98`, `app/templates/colaboradores/partials/_fase_12x36.html:19`, `app/templates/colaboradores/partials/_fase_12x36.html:52`, `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:87`, `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:118`
+
+O formulário envia `template_id`, `data_inicio`, `data_ancora`, `modo=direto` e `confirm_txt`, montado no clique. Os demais controles nomeados do formulário incluem `q` e, no ramo cíclico, `modo_inicio` e `data_declarada`. A view entrega `request.POST` ao mesmo juiz. A linha gravada só contém texto. `app/templates/colaboradores/partials/painel_vinculo.html:149`, `app/templates/colaboradores/partials/painel_vinculo.html:155`, `app/templates/colaboradores/partials/painel_vinculo.html:163`, `app/templates/colaboradores/partials/painel_vinculo.html:167`, `app/templates/colaboradores/partials/painel_vinculo.html:175`, `app/templates/colaboradores/partials/_fase_12x36.html:8`, `app/templates/colaboradores/partials/_fase_12x36.html:33`, `app/templates/colaboradores/partials/_fase_12x36.html:46`, `app/colaboradores/views.py:437`
+
+### 3. Chamadores e chave ausente
+
+As duas renderizações de `_fase_12x36.html` estão na mesma view. O painel chama a rota no carregamento. Troca de tipo, setas, clique no calendário, rádios e edição da data declarada voltam a ela. O wizard usa `fase_do_ciclo` e `_fase_ciclo.html`, compartilhando o calendário interno. `app/colaboradores/urls.py:15`, `app/colaboradores/views_fase.py:52`, `app/colaboradores/views_fase.py:116`, `app/colaboradores/views_fase.py:130`, `app/templates/colaboradores/partials/painel_vinculo.html:157`, `app/templates/colaboradores/partials/_fase_12x36.html:4`, `app/templates/colaboradores/partials/_fase_12x36.html:22`, `app/templates/colaboradores/partials/_fase_12x36.html:33`, `app/templates/colaboradores/partials/_fase_12x36.html:46`, `app/templates/colaboradores/partials/_calendario_fase.html:8`, `app/templates/colaboradores/partials/_fase_ciclo.html:4`
+
+Um contexto cíclico sem a chave cairia na frase de ausência. O único ramo cíclico encontrado sempre envia a chave, inclusive com `None`. Para 5x2, outro tipo sem fase ou tipo não resolvido, o ramo sem a chave omite os dois blocos novos, mantém a âncora oculta gravada ou vazia e revela a caixa de início sem reatribuir seu valor. Na troca de cíclica para 5x2, isso pode deixar na caixa o início proposto antes da troca. `app/escala/services/fase_na_tela.py:20`, `app/colaboradores/views_fase.py:47`, `app/colaboradores/views_fase.py:104`, `app/templates/colaboradores/partials/_fase_12x36.html:7`, `app/templates/colaboradores/partials/_fase_12x36.html:54`
+
+### 4. O que os testes pegam [nao verificado]
+
+Os sete testes chamam o GET com relógio congelado, exigem exatamente um `div` marcado e comparam seu texto inteiro. Cada fixture verifica o resultado correspondente. `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:20`, `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:56`, `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:66`
+
+| Caso | O que faria falhar |
+|---|---|
+| a. Futuro | Trocar o par gravado pelo proposto ou alterar os campos caracterizados da proposta. `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:79` |
+| b. Datas distintas | Inverter ou igualar `05/10` e `03/10`. `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:89` |
+| c. Turno vazio | Preencher a âncora nula com o início ou uma sugestão. `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:94` |
+| d. Encerrado | Mostrar o encerrado como ativo ou restaurar a frase antiga. `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:99` |
+| Sem vínculo | Alterar a frase de ausência, inclusive pela remoção de “ativo”. `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:106` |
+| e. Célula avulsa | Substituir o gravado pela proposta, mudar os campos caracterizados ou retirar o rótulo da proposta. `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:111` |
+| f. Tipo diferente | Mostrar o nome do tipo escolhido ou trocar as datas gravadas esperadas. `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:122` |
+
+**Sim, há formas de passar com a tela errada.** Uma linha marcada correta mas escondida e outra visível sem o marcador passam pelo comparador. O caso e aceita o rótulo em outro ponto do HTML. Em a e e, inverter as datas gravadas passa isoladamente porque elas coincidem, enquanto b e f detectam a inversão. Os sete casos deixam em aberto a escolha entre dois ativos, a mistura entre pessoas e os fallbacks do nome. A checagem da proposta lê o HTML e o script, sem executar o POST. `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:23`, `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:66`, `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:72`, `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:79`, `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:118`, `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:132`
+
+O recorte relata **65 verdes na candidata**, **7 falhas na base** e **12, 2 e 1** nos mutantes de envio do início gravado, frase antiga e turno herdado, respectivamente. Por inspeção, a e e pegam o início enviado, os dois casos de ausência pegam a frase antiga e c pega a herança do turno. Total por mutante e identificação de cada teste que falhou são evidências distintas. `x_red.txt:2`, `x_red.txt:3`, `x_red.txt:4`, `x_red.txt:5`, `x_red.txt:6`, `x_mutantes.txt:7`, `x_mutantes.txt:17`, `x_mutantes.txt:27`, `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:87`, `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:97`, `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:104`, `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:109`, `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:120`
+
+### 5. Dados, consultas e texto
+
+A linha usa o vínculo da pessoa resolvida pelo `cid` e três campos simples do tipo já carregado com `select_related`. A origem exclui batidas, células e o `template_id` da proposta. Por inspeção, o acréscimo faz **zero consultas novas por linha**. A frase de ausência diz exatamente o que o filtro procura, e as datas gravadas ficam acima do rótulo da proposta. `app/colaboradores/views_fase.py:44`, `app/colaboradores/views_fase.py:104`, `app/templates/colaboradores/partials/_fase_12x36.html:8`
+
+## FILA
+
+- **Acesso dentro do tenant.** A fase e o painel já autorizavam por `ver_cadastro` e buscavam a pessoa por `cid`, sem aplicar o filtro de empresa ou posto do helper de visibilidade. Assim, o vínculo é sempre da pessoa do `cid`, mas a rota por si só não restringe quais pessoas do tenant um titular dessa permissão pode consultar. O painel anterior já entregava o tipo e as duas datas do vínculo sob essa permissão. `app/colaboradores/views_fase.py:38`, `app/colaboradores/views.py:269`, `app/colaboradores/mixins.py:238`, `app/colaboradores/mixins.py:322`, `app/templates/colaboradores/partials/painel_vinculo.html:143`, `app/templates/colaboradores/partials/painel_vinculo.html:159`, `app/templates/colaboradores/partials/painel_vinculo.html:167`, `app/config/settings/saas.py:68`
+- **Proposta e legendas.** O 24x48 é projetado com passo de dois dias onde o vínculo usa três. “A mesma da escala atual” pode sair de um único dia respondido por célula avulsa. “Marcado pela paridade real” também aparece quando, sem batidas, a sugestão reaproveita a âncora. `app/escala/services/propositor.py:218`, `app/escala/models.py:1304`, `app/colaboradores/views_fase.py:62`, `app/colaboradores/views_fase.py:101`, `app/escala/models.py:1105`, `app/escala/services/fase_na_tela.py:65`, `app/templates/colaboradores/partials/_fase_12x36.html:36`
+- **Edição e envio.** O seletor escreve o novo ID antes de o GET trocar o parcial. Salvar nesse intervalo pode combinar tipo novo com datas anteriores. A confirmação usa o texto editável da busca e o juiz usa o ID oculto. A troca de tipo sem modo explícito volta para `mudanca`, esvaziar a data declarada volta à sugestão, e uma recusa HTMX pode recarregar o painel. `app/static/js/hasner-filter.js:65`, `app/templates/colaboradores/partials/_fase_12x36.html:4`, `app/templates/colaboradores/partials/painel_vinculo.html:176`, `app/colaboradores/services/vinculo.py:54`, `app/colaboradores/views_fase.py:81`, `app/colaboradores/views.py:465`, `app/templates/colaboradores/vincular.html:167`
+
+**[nao verificado]** Hash, pai e comparação Git independente. A comparação acima usa o diff do anexo. Também ficam [nao verificado] a execução individual dos testes e dos mutantes, o GET real em Django nesta revisão, o fluxo HTMX e o clique de Salvar em navegador, a contagem de SQL em execução, o isolamento efetivo entre tenants e a ocorrência dos cenários em produção. A entrega descreve uma checagem isolada com Jinja2 e o recorte traz totais, sem resultados individuais nem registros de produção por pessoa. `x_diff.txt:1`, `x_entrega_c6.md:5`, `x_red.txt:1` [nao verificado]
+
+## 13/12 09:44 · sessao 32692a8d09e3 · INTERVALO-ABAIXO-DO-MINIMO-1112-0912 · verificador · origem=Code
+
+RESUMO: verde | bloqueia 2 | proximo: a sessão fecha a exclusão do pouso e confere a árvore da reversão antes de relançar | onde: x_pouso.txt:38 [nao verificado]
+
+O aval e a linha DESENHO conferem. Os dois bloqueios são do roteiro da sessão. O V2 dá a palavra do Ronald para a árvore e a ordem indicadas. `x_aval.txt:1` `x_linha_desenho.txt:1` `x_pouso.txt:38–43`
+
+### 1. Fatos do aval
+
+- **PAREI, laudo e zero bloqueios.** O topo pede o B3 da árvore `664fb4d542c287ebee0280f93197322b464e576e`, cita o opus final novo às 08:52 e registra zero bloqueios. O laudo diz `APROVADO`, repete a árvore e confirma zero bloqueios. A menção a `afa0fbbf0` descreve o topo anterior. O carimbo independente do opus às 08:52, a hora de 09:22 do PAREI e a eventual colagem do aval das 09:25 ficam [nao verificado]. `x_topo_relato.txt:6` `x_laudo.md:1–6,36` `x_aval.txt:1`
+- **Inteira, certificado, árvore e ordem.** O job `1213082451_25a3ea95` registra `Ran 20090`, `OK` com 95 pulados e 28 falhas esperadas, `rc=0` e `certifica_rc=0`. O SHA certificado aponta para a árvore do aval. O roteiro segue calendário `b2054f78b` → smoke `bed6223fe` → intervalo `25a3ea95a`. O certificado é da ponta. `x_suite_e_arvores.txt:5–11` `x_topo_relato.txt:6` `x_pouso.txt:7–10,22–27`
+
+### 2 e 3. Lei viva e linha DESENHO
+
+A palavra do Ronald basta para liberar esse B3. O MENOS-E-MAIS nomeia a validação na origem e a lista única ao DP. O laudo registra zero juiz novo, nenhuma escrita acrescentada em célula, folha ou exportação, e `guardado=nenhum`. A L-105 e a L-107 exigem cada merge e deploy no mesmo ato, como prevê a sequência de três pousos. A sessão deve registrar o DESENHO e marcar o PAREI `RESPONDIDA por LIBERA-B3-INTERVALO-V2-1312-0930`. `CLAUDE.md:158–184` `app/docs/LEIS.md:62,69,133,135` `x_laudo.md:12–16,37` `x_skill_paradas.txt:20–39` `x_pouso.txt:23–44`
+
+A linha é literal e foi aceita por `linhas_libera_b3` na cópia. O aval de 12/12 já mandava a guarda ler o juiz único. A guarda e a lista chamam a mesma comparação, e a lista filtra as violações de 60 minutos. O V2 responde pelo merge desta árvore. A linha preserva esse alcance e a lei existente. O leitor aceita o DESENHO e limpa `arvore_solta`, de modo que a restrição ao hash fica a cargo do roteiro. `x_linha_desenho.txt:1` `x_aval.txt:1` `app/docs/PROMPTS.md:3757,3823` `app/escala/models.py:6–20,356–360,594–623,830–835` `app/relatorios/pendencias.py:138–142` `bin/disjuntor.py:1032–1055,1903–1923`
+
+### 4 e 5. Travas e conferência anterior
+
+**O recibo fechou.** O roteiro chama o leitor oficial, que exige `rc=0`, hora válida, linha inteira e SHA-256 do `r.md` vivo. O escritor `--grava-confere` exige a prova da chamada real do verificador. A existência do recibo desta conferência fica [nao verificado]. O `cmp` dos arquivos de cada passo e a inserção da prova no corpo antes do commit também entraram no roteiro. A execução dessa comparação fica [nao verificado]. `x_laudo_da_conferencia_0930.md:1` `x_pouso.txt:11–14,27–34` `bin/disjuntor.py:3330,3397–3426,3490–3506,3612–3623` `.claude/skills/raias-e-pouso/SKILL.md:41–45`
+
+1. **Bloqueio da sessão — publicação concorrente.** Se o `HEAD` já andou ao começar um passo, sai `rc=9` e conserva os anteriores. Se outro Git segura o índice após o commit, ou se a conferência prévia diverge, sai `rc=7` com o merge já gravado. O `index.lock` segura operações que precisam daquele índice durante o deploy. Uma cadeia da própria cópia escreve na árvore viva por `cp` e usa `/tmp/cadeia.lock`, que o roteiro não toma. Como o HUP importa do disco, a conferência posterior pode acusar a troca quando ela já foi ao ar. A sessão precisa garantir exclusão dos escritores e publicadores desde antes do merge até a prova do deploy. `x_pouso.txt:17–27,34–44` `bin/trava.sh:57–70` `bin/molde_fatia/cadeia.sh:11,35–48` `bin/deploy.sh:301–305,338–351`
+2. **Bloqueio da sessão — reversão sem árvore conferida.** Se o deploy falha e o `HEAD` já mudou, sai `rc=7` sem reverter. Se o `HEAD` ainda é o merge, o roteiro solta a trava, reverte e chama o segundo deploy sem conferir a árvore restaurada. Outro escritor pode entrar nesse intervalo, e a primeira falha pode ter ocorrido depois do HUP. A reversão precisa compartilhar a exclusão do pouso e conferir o pai restaurado e os arquivos antes do segundo reload, com prova depois. Hoje, mesmo que `revert+deploy` falhe, o roteiro só registra o retorno e para. `x_pouso.txt:40–44` `bin/deploy.sh:338–351,394–404` `.claude/skills/raias-e-pouso/SKILL.md:59–65`
+
+O deploy da cópia lê o índice com `git ls-files -u` e lê o `HEAD` para o carimbo. Essas chamadas dispensam escrita no índice. O roteiro solta o `index.lock` antes do revert e no `EXIT` normal. Uma interrupção que impeça o `EXIT` ou uma falha do `rm` pode deixar a trava no disco. A guarda B3 do hook de mensagem roda quando há `MERGE_HEAD`. `bin/deploy.sh:95–101,408–420` `bin/arvore_sem_conflito.sh:19–24` `bin/commit_msg.sh:29–43` `x_pouso.txt:16–21,41–44`
+
+### 6. Mensagens
+
+- **Calendário.** A fixture antecede o relógio e a mensagem já atribui o certificado à ponta. `x_mensagens.txt:2–7` `app/core/tests/test_selo_performance.py:299–301,366–375,432–436` `x_suite_e_arvores.txt:7–10`
+- **Smoke.** Ajuste de redação da sessão. “Prazo maior” pede uma comparação com a base [nao verificado]. A cópia mostra 60 s para o cenário Node. Nos dois testes de falha de preparação, o tempo é medido e a asserção reprova a partir de 1 s. Essa formulação é mais precisa que “atraso menor que 1 s [...] não é medido”. `x_mensagens.txt:12–17` `x_laudo.md:21,30` `app/core/tests/smoke_processo.py:13` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:66–78,140–148,494–499`
+- **Intervalo.** A mensagem distingue o uso do tipo legado da tentativa de salvar uma edição ainda irregular. O quadro usa tipos de vínculos vigentes e lista as violações do piso de 60 minutos. Quantos tipos de produção são atingidos fica [nao verificado]. `x_mensagens.txt:22–28` `x_laudo.md:27–28,39` `app/escala/models.py:923–927` `app/escala/views.py:121–128` `app/relatorios/pendencias.py:138–142`
 
 ## 13/12 09:36 · sessao 6b016fa34a6d · SELOS-LENTOS · verificador · origem=Code
 
@@ -571,17 +667,4 @@ A recusa de data em disputa voltou a ser gravada apenas pelo materializador. No 
 
 O Ruff 0.17.4 passou nos seis arquivos Python alterados. O Ruff 0.16.4 fixado e a prova A2.7 com banco ficam [nao verificado]. A prova adicional da grade parou por falta de `django.template`. A certificação fica com o Code e o verificador. [Relato da entrega](/home/ronald/wt-codex-saida-noturna-no-dia-certo-080923/app/r.md:44) [nao verificado]
 
-## 13/12 08:16 · sessao 7c80219accbf · DP-LOTE-SEM-TRAVA · construtor · origem=Code
-
-Atualizei o dublê do C10. O teste exige uma única chamada a `trava_na_ordem` com o PK do colaborador e `abertas_do_colaborador=True`, seguida de `update_or_create`, ambas dentro do `atomic`. A asserção de `data_turno` e `saida_informada` foi preservada. Os 16 testes do módulo passaram em memória. [Teste C10](/home/ronald/wt-codex-dp-lote-sem-trava-081430/app/ponto/tests/test_dia_batida_leitores_c10.py:267) [nao verificado]
-
-- **Sem a trava.** Removi em memória o import e a chamada, mantendo o `atomic`. O teste falhou porque registrou `update_or_create` onde esperava a trava. [Asserção](/home/ronald/wt-codex-dp-lote-sem-trava-081430/app/ponto/tests/test_dia_batida_leitores_c10.py:298) [nao verificado]
-- **Trava depois da escrita.** Mova a chamada para logo após `update_or_create`, ainda dentro do `atomic`, e o teste falha na mesma posição. Esse resultado foi reproduzido em memória. [Registro do mutante](/home/ronald/wt-codex-dp-lote-sem-trava-081430/app/r.md:8) [nao verificado]
-
-Suíte PostgreSQL, REDs de concorrência da c3c, ocorrência em produção e certificação pelo Code e pelo opus [nao verificado]. [Entrega](/home/ronald/wt-codex-dp-lote-sem-trava-081430/app/r.md:1) [nao verificado]
-
-## 13/12 08:11 · sessao d6c2a5de7d28 · FILA-LIVRE · leitura · origem=Code
-
-[resposta retida: senha_atribuida -- nao se publica credencial nem caminho de segredo]
-
-_2874 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2876 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -3,7 +3,8 @@ PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por co
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:23 (formato do censo corrigido)
 AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
 
-PAREI: ! INTERVALO-ABAIXO-DO-MINIMO-1112-0912 | espera Ronald: libera B3 para a arvore 664fb4d542c287ebee0280f93197322b464e576e, APROVADA pelo opus final NOVO (08:52, 0 bloqueio, logs/INTERVALO-ABAIXO-DO-MINIMO-1112-0912/final/laudo_comboio7.md) e com a suite inteira verde (Ran 20090 OK, certifica_rc=0); pousam em sequencia calendario, smoke e intervalo. A arvore afa0fbbf0 ficou velha com os pousos das 08:20
+DESENHO INTERVALO-ABAIXO-DO-MINIMO-1112-0912: lei=juiz unico pergunta=o piso do art. 71 no cadastro e na lista do DP se julga por um juiz so (app/escala/models.py:6), solta o merge? sim, so a arvore 664fb4d542c287ebee0280f93197322b464e576e -- aval LIBERA-B3-INTERVALO-V2-1312-0930
+RESPONDIDA por LIBERA-B3-INTERVALO-V2-1312-0930 (09:47): PAREI: ! INTERVALO-ABAIXO-DO-MINIMO-1112-0912 | espera Ronald: libera B3 para a arvore 664fb4d542c287ebee0280f93197322b464e576e, APROVADA pelo opus final NOVO (08:52, 0 bloqueio, logs/INTERVALO-ABAIXO-DO-MINIMO-1112-0912/final/laudo_comboio7.md) e com a suite inteira verde (Ran 20090 OK, certifica_rc=0); pousam em sequencia calendario, smoke e intervalo. A arvore afa0fbbf0 ficou velha com os pousos das 08:20
 
 RESPONDIDA por retomada pos-clear (17:54): PAREI: ! CLEAR | espera Ronald
 DESENHO CRON-NAO-CABE-SOMBRA-87-MIN: lei=juiz unico pergunta=a grade da c26, com a duracao medida como fonte unica de horario e prazo (corte B6, app/config/crons.py:115), solta o merge? sim, so a arvore 1419be8df4fb0533b04d05e4412dab62cb624b15 -- aval CRON-LIBERA-B3-1212-1720
@@ -4171,6 +4172,17 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 09:24 colhido O308 construtor_c6/r.rc (09:21 rc=0): commit dfd165241, recorte no ar
 - 09:29 superado INTERVALO-ABAIXO-DO-MINIMO-1112-0912 confere_1312_0925/r.rc (09:27 rc=0): o aval V2 das 09:30 substitui; os 2 bloqueios do roteiro de pouso foram corrigidos
 - 09:29 DESPACHO INTERVALO-ABAIXO-DO-MINIMO-1112-0912: confere_1312_0930 -> Codex verificador (aval LIBERA-B3-INTERVALO-V2-1312-0930, linha DESENHO literal)
+- 09:47 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 confere_1312_0930/r.rc (09:33 rc=0): aval e linha DESENHO aceitos, dois furos do roteiro de pouso da sessao; roteiro refeito
+- 09:47 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 confere_1312_0940/r.rc (09:44 rc=0): verde no aval e na linha; dois ajustes do roteiro feitos antes de lancar (trava /tmp/cadeia.lock do comeco ao fim; reversao com arvore conferida antes e depois do reload); redacao da mensagem do smoke corrigida; recibo gravado
+- 09:47 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c52/r.rc (09:27 rc=0): commit 129db3b1b; test_ui_resposta_diz_o_que_e.py tocado fora da lista, so a chamada esperada, aceito
+- 09:47 colhido PAR-PELO-TURNO construtor_he_c26/r.rc (09:34 rc=0): passo 6 entregue, falta migrar um duble fora da lista (test_ramo2b_c2u_export.py) e rodar com banco
+- 09:47 colhido SELOS-LENTOS verif_o8/r.rc (09:36 rc=0): bloqueia 5 no mesmo arquivo da o7 (4); dispara o LACO
+- 09:47 colhido LOST-UPDATE-AUSENCIA recorte_c3/r.rc (09:33 rc=10): 1 FAIL em 20023, test_atomicidade_rederivar_minutos cobra a trava na primeira leitura; o comando agora le o dono antes e trava na ordem comum; teste a ajustar
+- 09:47 superado LOST-UPDATE-AUSENCIA verif_c3/r.rc (09:33 rc=9): nao rodou, recorte nao verde
+- 09:47 colhido O308 recorte_c6/r.rc (09:42 rc=00): verde, 3 mutantes mortos
+- 09:47 colhido O308 verif_c6/r.rc (09:45 rc=0): verde, zero bloqueio; segue para a inteira sobre a ponta do comboio 7
+- 09:47 DESPACHO SELOS-LENTOS: laco_o8 -> Codex leitura (mesmo arquivo em duas voltas, 4 e 5 bloqueios)
+- 09:47 DESPACHO DP-LOTE-SEM-TRAVA: construtor_c4 -> Codex construtor. DECISAO TECNICA: o savepoint entra so nos receivers de Justificativa e Ausencia; os de Batida ficam como estao, porque o teto de consultas do chokepoint tem folga zero e nao sobe; a exposicao da batida vira linha de fila
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
