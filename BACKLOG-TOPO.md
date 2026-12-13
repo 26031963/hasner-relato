@@ -189,7 +189,7 @@ lista — ela e o que esta EM PE._
 | **O178** | A ROTA DE "CADASTRO" E "BATIDA" DA L-099 E UM SILENCIO, MEDIDO | espera aval |
 | **O179** | A FORMA INVERSA DO `cadastro_zero`: PREVISTO ALTO E TRABALHADAS ZERO | ABERTA, nao medida ate a causa. Dono ain |
 | **O180** | 2.986 CELULAS VIVEM ALEM DO `data_fim` DA PROPRIA GERADORA, EM 102 COLABORADORES | espera `!` |
-| **O181** | A TRILHA NOMINAL DO O85 E MUDA EM PROD | ABERTA. Dono = ESTRUTURA: o sistema nao  |
+| **O181** | A TRILHA NOMINAL DO O85 E MUDA EM PROD | FECHADA 13/12 18:03 sem obra: a trilha g |
 | **O182** | O COMANDO CANONICO DA SEC.3 NAO PASSA PELA TRAVA QUE A PROPRIA SEC.3 EXIGE | em voo |
 | **O183** | O CAMPO `urgencia` DECLARA 4 VALORES E O BANCO TEM 6 -- 494 LINHAS, 468 VIVAS | espera `!` |
 | **O184** | `minutos_previstos_periodo` E CODIGO MORTO COM CERTIDAO, e a docstring dele ENSINA ERRADO | BAIXA INVENTARIO-PODA 07/12: B (prova lo |

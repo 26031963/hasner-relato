@@ -5214,6 +5214,15 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_m8 -> Codex leitura
 - 17:59 colhido PAR-PELO-TURNO recorte_he_c41/r.rc (17:58 rc=1): 989 testes, 1 vermelho (era 36 no he_c35); o teste cobra a foto de HE no inicio do calculo, como o contrato v5.2 P12, e a he_c39 le na primeira pergunta = erro da D1 do meu brief; cura na he_c42, o teste nao muda
 DESPACHO PAR-PELO-TURNO: construtor_he_c42 -> Codex construtor
 - 18:00 PAR-PELO-TURNO he_c42: a foto de HE volta ao inicio do calculo, antes do juiz, e so para empresa com janela de HE (as 3 perguntas do motor passam por ela); copia wt-codex-par-pelo-turno-180200 sobre 8fbde8443
+- 18:02 colhido FILA-LIVRE entrada_1312_p7/r.rc (18:01 rc=0): O125 e O143 = cadastro, O168-FILA-OPUS e O178 = obra so se a sonda passar do limiar, O181 = sem obra
+DESPACHO FILA-LIVRE: sonda de O125, O143, O168-FILA-OPUS, O178 e O181 -> Codex leitura escreve, a sessao confere e roda na copia de ensaio
+- 18:03 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN laco_m8/r.rc (18:01 rc=0): DECIDIDO PELO LACO = reduzir; nenhum leitor depende da seta, ela sai das 138 linhas; m9 16cf6c3a4 na copia, 133 em ATO e 5 em lei, resto igual a base, 3 selos verdes
+DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_m9 -> Codex verificador
+- 18:03 O181 FECHADA sem obra: INFO ligado em prod e 2.857 linhas da trilha nominal no ponto.log vivo (logs/FILA-LIVRE/sonda_o181/saida.out); o defeito saiu no b139562ed de 21/10
+- 18:05 colhido FILA-LIVRE entrada_1312_p8/r.rc (18:04 rc=0): RC1-1 = so o texto, ao construtor; RC1-5 = medir antes; RC1-4 e RC1-6 esperam a PAR pelos arquivos em comum; RC1-2 e RC1-3 seguem fora; JUSTIFICATIVA-PELA-SOMA ja estava substituida por corte posterior
+DESPACHO RC1-1-AUSENCIA-SEM-COMPROVANTE: c1 -> Codex construtor
+DESPACHO FILA-LIVRE: sonda da RC1-5 -> Codex leitura escreve, a sessao confere e roda na copia de ensaio
+PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
 |---|---|---|
