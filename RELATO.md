@@ -4285,6 +4285,7 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 12:08 DESPACHO LOST-UPDATE-AUSENCIA: c5 (brief D1 a D10) -> Codex construtor | conferencia e commit -> sessao
 - 12:19 colhido SAIDA-NOTURNA-NO-DIA-CERTO recorte_c54/r.rc (12:19 rc=00): volta verde, candidata 896 testes OK, 5 mutantes e o controle com falha; verif_c54 no ar
 - 12:21 colhido PAR-PELO-TURNO construtor_he_c28/r.rc (12:20 rc=124): teto de 32 min bateu na escrita do relatorio; codigo, 13 testes e 9 mutantes estavam na copia, dentro dos arquivos do brief; commit 152158124; recorte_he_c28 no ar (volta inteira, producao da he_c27, 23 mutantes)
+- 12:27 colhido LOST-UPDATE-AUSENCIA construtor_c5/r.rc (12:26 rc=0): D1 a D7 no codigo, producao menor que a c4 (6 arquivos contra 8 na comparacao com a main); commit 709c23d30; recorte_c5 no ar (volta, producao da c4 e da main, 12 mutantes) com verif_c5 encadeado
 - 11:49 colhido PAR-PELO-TURNO laco_c27/r.rc (11:46 rc=0): DECIDIDO PELA LEI CLAUDE.md 7b PARADA 3 (LACO) e L-095: REDUZIR a lista fechada de 10 curas; regua de pausa, realizado da grade e paridade da sombra seguem com os donos | contestavel. Citacoes conferidas em motor_calculo_v2.py:603, adaptador_motor.py:60-135, porta_export.py:412-418 e fechamento.py:981-990. Escolha tecnica dentro dela: faltando veredito em dia de competencia aberta, a lavra inteira do colaborador espera, com o motivo
 - 11:49 DESPACHO PAR-PELO-TURNO: he_c28 -> Codex construtor (brief com 10 curas, 105 vermelhos da volta e 24 da juncao; ruff e mypy localizados em motor_calculo_v2.py:21, :2084 e :2087)
 - 11:49 PUXADA PAR-PELO-TURNO -> vaga 1
@@ -9518,6 +9519,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 12:30:03 disjuntor (NEGOU B1)** -- agente a1bfbf243abf4ad6f -- Bash -- alvo sha1:b7e4f9d5d2 (782 car., na trilha privada)
 
 **13/12 11:46:39 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f79b1753ad (321 car., na trilha privada)
 
