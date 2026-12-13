@@ -1,7 +1,70 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 17:21** · publicado em **13/12/2026 17:23** (UTC-3)
+> Ultima resposta processada: **13/12/2026 17:29** · publicado em **13/12/2026 17:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 17:29 · sessao c7dce332667f · SELOS-DE-HOST-VERMELHOS-NO-MAIN · leitura · origem=Code
+
+RESUMO: vermelho | proximo: reduzir as remissões ao que cada destino sustenta | onde: app/docs/LEIS.md:404
+
+1. **Regra.** O índice exige uma entrada por corte e origem fiel. A remissão ao próprio corte basta quando ele contém a decisão. Um destino apresentado como regra inteira precisa cobrir todas as cláusulas. Se uma `L-NNN` dá só o lastro, a linha deve explicitar isso. O aval autoriza editar o índice dos 138 IDs e preserva o texto das leis. O selo confere presença e estrutura. `app/docs/LEIS.md:3`, `app/docs/LEIS.md:140`, `app/docs/CORTES.md:3`, `app/docs/BACKLOG.md:899`, `x_aval.txt:1`, `bin/tests/test_leis_indice.sh:34`, `bin/tests/test_leis_indice.sh:65`, `x_verif_m5.md:5`
+
+2. **REDUZIR ESCOPO.** Os bloqueios passaram de 1 para 2 no mesmo arquivo. **Continuar** com ponteiros de implementação preserva o atalho para o código, mas custa conferir cláusula por cláusula e deixa de fora o que o ponteiro omite. **Reduzir** custa revisar só as remissões abaixo e abre mão dos atalhos de implementação. **Redesenhar** custa mudar e provar o formato ou o selo, deixando a entrega imediata dependente de outro trabalho. A redução cabe no aval e mantém os 138 IDs. `CLAUDE.md:212`, `x_verif_m4.md:1`, `x_verif_m5.md:1`, `x_aval.txt:1`
+
+3. **Texto exato das 12 remissões a substituir.** `app/docs/LEIS.md:404`, `app/docs/LEIS.md:524`, `app/docs/CORTES.md:534`, `app/docs/CORTES.md:536`
+
+```markdown
+- `RESPOSTAS-COERENCIA-1.1` (regra escrita no proprio corte; sem L-NNN pela MORATORIA-DE-LEI)
+- `RESPOSTAS-COERENCIA-1.3` (regra escrita no proprio corte; sem L-NNN pela MORATORIA-DE-LEI)
+- `LU-01` (regra escrita no proprio corte; sem L-NNN pela MORATORIA-DE-LEI)
+- `LU-02` (regra escrita no proprio corte; sem L-NNN pela MORATORIA-DE-LEI)
+- `LU-05` (regra escrita no proprio corte; sem L-NNN pela MORATORIA-DE-LEI)
+- `LU-06` (regra escrita no proprio corte; sem L-NNN pela MORATORIA-DE-LEI)
+- `LU-07` (regra escrita no proprio corte; sem L-NNN pela MORATORIA-DE-LEI)
+- `LU-09` (regra escrita no proprio corte; sem L-NNN pela MORATORIA-DE-LEI)
+- `LU-21` (regra escrita no proprio corte; sem L-NNN pela MORATORIA-DE-LEI)
+- `E3-STATUS-JUIZ (ADR 0002 D4)` (regra escrita no proprio corte; sem L-NNN pela MORATORIA-DE-LEI)
+- `END-L1-1800` (regra escrita no proprio corte; sem L-NNN pela MORATORIA-DE-LEI)
+- `PETREA-CODEX-JA-1212-0950` (regra escrita no proprio corte; sem L-NNN pela MORATORIA-DE-LEI)
+```
+
+4. **Fora dos 32.** Li as entradas de 106 IDs e confrontei as 11 setas numeradas com seus destinos. Nove setas dão lastro parcial. Por exemplo, L-130 trata da resposta, enquanto `CORTE-RESSUSCITAR-TEM-DONO` decide também quem recebe a pergunta e quando ela vai ao DP. As duas setas para L-131 e L-132 já declaram o item. A conferência cláusula por cláusula das demais entradas fica [nao verificado]. `app/docs/LEIS.md:397`, `app/docs/LEIS.md:528`, `app/docs/LEIS.md:538`, `app/docs/LEIS.md:153`, `app/docs/CORTES.md:606`
+
+```markdown
+- `DST-L2-1800` -> **L-002** (lastro; decisao especifica no proprio corte)
+- `JUIZ-TEM-GPS-NASCE` -> **L-002** (lastro; decisao especifica no proprio corte)
+- `COMPLEMENTO-1-CORTE-U163-NO-K6` -> **L-092** (lastro; decisao especifica no proprio corte)
+- `CORTE-U163-NO-K6` -> **L-092** (lastro; decisao especifica no proprio corte)
+- `CORTE-BUG-PAR-FORA163` -> **L-092** (lastro; decisao especifica no proprio corte)
+- `F5-L1-VALE-L130-1811` -> **L-130** (lastro; decisao especifica no proprio corte)
+- `CORTE-RESSUSCITAR-TEM-DONO` -> **L-130** (lastro da resposta; dono e destino no proprio corte)
+- `RESPOSTAS-1711-1050` -> **L-130** (lastro da ressuscitacao; demais decisoes no proprio corte)
+- `CORTE-F2-RESSUSCITAR-GRAVA-ATO` -> **L-130** (lastro da resposta; ato e guardas no proprio corte)
+```
+
+5. **Fecho.** O próximo verificador deve cobrar os 138 IDs preservados, textos e numeração de lei intactos e cada remissão conferida contra o corte inteiro. Destino parcial deve declarar seu alcance e apontar para o corte. O pronto da obra exige os três selos verdes na main. Hash Git, main e produção [nao verificado]. `bin/tests/test_leis_indice.sh:42`, `x_verif_m5.md:15`, `x_aval.txt:1`
+
+## 13/12 17:25 · sessao dd16e58ea193 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 2 | proximo: remeter os dois cortes de coerência ao próprio texto | onde: app/docs/LEIS.md:404
+
+**BLOQUEIA**
+
+- `RESPOSTAS-COERENCIA-1.1`: `estado_inicial` cobre o recebimento sem anexo. O corte também manda corrigir o texto do modelo, que ainda diz que o lançamento é recusado. `app/docs/LEIS.md:404`, `app/docs/CORTES.json:1421`, `app/ponto/services/ausencia.py:926`, `app/ponto/models.py:587`
+- `RESPOSTAS-COERENCIA-1.3`: `violacoes_de_fracionamento` cobre a regra dos 14 dias. O corte também manda corrigir o aviso da tela, cuja redação já foi ajustada no template. A remissão cobre só o predicado. `app/docs/LEIS.md:406`, `app/docs/CORTES.json:1435`, `app/ferias/models.py:264`, `app/templates/ferias/agendar.html:10`
+
+**FILA**
+
+- O leitor do selo aceitou `LU-15` dentro de comentário no teste em memória. `bin/tests/test_leis_indice.sh:37`
+- Reproduzi em memória a segunda âncora HTML sem aspas ignorada e a pergunta duplicada da FILA reduzida à última ocorrência. Existência de produtor atual [nao verificado]. `app/folha/tests/_inventario_bateria.py:41`, `app/folha/tests/_inventario_bateria.py:80`, `app/folha/tests/_inventario_bateria.py:131`
+
+**Conferido.** `LU-15` e `LEI-RESOLVER-COM-PERGUNTA-ABERTA` foram curados. Abri os 12 destinos mantidos e encontrei as duas remissões parciais acima. As 20 trocas retiraram endereços de código, alguns ausentes do próprio corte, como `folga_trabalhada_no_6x1` e `escopo_host`. As decisões seguem nos cortes. `app/docs/LEIS.md:404`, `app/docs/LEIS.md:524`, `app/docs/LEIS.md:434`, `app/docs/LEIS.md:492`, `app/docs/CORTES.json:2005`, `app/docs/CORTES.json:2571`
+
+Os blobs do diff conferem. IDs, textos, números e ordem foram preservados. O selo passou com 101 leis e continua conferindo a presença dos IDs e a estrutura da tabela. `app/docs/LEIS.md:397`, `bin/tests/test_leis_indice.sh:37`, `bin/tests/test_leis_indice.sh:65`
+
+O `relato` publica o arquivo inteiro. O selo de proteção e o inventário leem a tabela de leis. O disjuntor controla o anexo pelo nome. `bin/relato.sh:232`, `bin/tests/test_lei_protege_sitio.sh:49`, `app/folha/tests/_inventario_bateria.py:139`, `bin/disjuntor.py:2995`
+
+Main, produção, demais selos e o RED do construtor [nao verificado].
 
 ## 13/12 17:21 · sessao d932dbfa67c9 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
 
@@ -701,68 +764,4 @@ RESUMO: verde | proximo: certificação pelo Code e verificação pelo opus | on
 
 Na cópia, passaram os selos do índice e do mapa e os 30 testes do selo do gerador. Suite com banco, main, produção e certificação pelo Code e pelo opus [nao verificado]. `bin/tests/test_leis_indice.sh:92`, `bin/tests/test_mapa_juizes.sh:66`, `bin/tests/test_inventario_gerador.sh:6`
 
-## 13/12 16:42 · sessao 7b3e5f97b3d4 · ESPURIA-TELA-RETRATADA-UM-JEITO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: autorizar o ajuste do registro da catraca e rodar a régua | onde: app/core/tests/test_medida_turno_do_par.py:130
-
-- **D1 · Grade do Resolver.** `values_list()` devolvia uma lista no dublê da grade, e o `.first()` seguinte quebrava. A busca agora chama `.first()` diretamente sobre a consulta filtrada e ordenada. Seleciona até uma batida na janela, com uma consulta e sem materializar o histórico. As asserções da grade ficaram intactas. O mesmo leitor atende calendário, espelho web e PDF. A rescisão fornece a projeção crua que já carregou. `app/ponto/tests/test_resolver_passa_na_frente.py:41`, `app/ponto/tests/test_resolver_f1a_grade.py:148`, `app/ponto/services/marcacao_exibida.py:20`, `app/colaboradores/services/calendario.py:361`, `app/ponto/services/espelho.py:182`, `app/relatorios/pdf_espelho.py:261`.
-- **D2 · Saída das 02h na rescisão.** A porta real sempre acrescenta `saldo_banco` antes de chamar o renderizador. O serviço fornece o campo inclusive quando ainda não há fechamento. O teste agora prepara o campo pelo mesmo serviço, preservando as asserções da virada. `app/folha/views_rescisao.py:100`, `app/relatorios/services.py:110`, `app/relatorios/pdf_espelho.py:741`, `app/folha/services/rescisao.py:71`, `app/ponto/tests/test_retratada_um_jeito.py:64`, `app/ponto/tests/test_retratada_um_jeito.py:186`.
-- **D3 · Duas marcas às 08h.** A viva sem previsto sai como sobra vinculada na faixa e no card do espelho. No PDF, ela aparece no texto cinza como `*08:00`, na mesma célula em que a retratada aparece como `08:00 (Marcação retratada)`. O teste procurava a viva entre os triângulos das marcas do turno. Agora confere sua PK na sobra, uma ocorrência de cada marca no texto e a igualdade da apuração. O desenho isolado confirmou as duas ocorrências. `app/escala/utils.py:1981`, `app/ponto/services/espelho.py:774`, `app/templates/ponto/espelho.html:162`, `app/templates/ponto/espelho.html:264`, `app/relatorios/pdf_espelho.py:573`, `app/ponto/tests/test_retratada_um_jeito.py:153`.
-
-**Catraca pendente.** O censo reproduziu a baixa de 55 para 54 derivações e de 52 para 51 em B1. `contexto_calendario` perde uma ocorrência B1 e entra em `B2_menos_B1` após a remoção do agrupamento civil na c1. Os seis testes da catraca passaram com esses ajustes somente em memória. O registro em disco está fora dos arquivos autorizados. A mesma baixa também derruba o selo dependente de `chamados`. `app/core/tests/test_medida_turno_do_par.py:130`, `app/core/tests/test_medida_turno_do_par.py:209`, `app/core/tests/test_medida_turno_do_par.py:275`, `app/core/tests/test_medida_turno_do_par.py:330`, `app/chamados/tests/test_e3_c8c_sem_banco.py:153`.
-
-**Mutante novo · D1.** Restaura `.values_list()` antes de `.first()`. O trecho de carga da grade passou com a cura e reproduziu `AttributeError: 'list' object has no attribute 'first'` com o mutante em memória. Patch conferido com `git apply --check` na raiz. `app/ponto/services/marcacao_exibida.py:23`, `app/ponto/tests/test_resolver_f1a_grade.py:148`.
-
-```diff
-diff --git a/app/ponto/services/marcacao_exibida.py b/app/ponto/services/marcacao_exibida.py
---- a/app/ponto/services/marcacao_exibida.py
-+++ b/app/ponto/services/marcacao_exibida.py
-@@ -20,7 +20,7 @@ def retratadas_por_dia(colab, ini, fim, *, marcacoes_cruas=None):
-         candidata = Batida.objects.filter(
-             colaborador_id=getattr(colab, 'pk', colab), retratada_em__isnull=False,
-             timestamp__gte=inicio, timestamp__lt=limite,
--        ).order_by('pk').first()
-+        ).order_by('pk').values_list('pk', flat=True).first()
-         if candidata is None:
-             return {}
-         from ponto.turnos import marcacoes_cruas_por_dia
-```
-
-Passaram os 15 testes do Resolver F1-a e os 11 testes estáticos do contrato de data civil, estes com `unittest` no lugar da classe de teste do Django. A grade completa, os testes com banco, o teto de consultas, os seis mutantes da c1 e a régua inteira ficam [nao verificado]. `app/ponto/tests/test_resolver_f1a.py:62`, `app/ponto/tests/test_contract_no_batida_date.py:465`, `app/core/tests/test_selo_performance.py:432`.
-
-## 13/12 16:42 · sessao e4eefb478af7 · ESPURIA-TELA-RETRATADA-UM-JEITO · construtor · origem=Code
-
-RESUMO: verde | proximo: verificação pelo Code e pelo opus verificador | onde: app/core/tests/test_medida_turno_do_par.py:30
-
-Atualizei somente o histórico e os registros da catraca. A lógica dos testes e da medida ficou intacta. [Histórico](/home/ronald/wt-codex-espuria-tela-retratada-um-jeito-163800/app/core/tests/test_medida_turno_do_par.py:30) · [Registros](/home/ronald/wt-codex-espuria-tela-retratada-um-jeito-163800/app/core/tests/test_medida_turno_do_par.py:131) [nao verificado]
-
-### Medida antes da edição
-
-| Item | Base `bb45bd176` | Cópia |
-|---|---:|---:|
-| Pareadores / ocorrências | 9 / 9 | 9 / 9 |
-| Derivações de dia / ocorrências | 55 / 109 | 54 / 108 |
-| A1 / ocorrências | 6 / 6 | 6 / 6 |
-| A2 / ocorrências | 15 / 16 | 15 / 16 |
-| B1 / ocorrências | 52 / 106 | 51 / 105 |
-| B2 / ocorrências | 172 / 261 | 172 / 260 |
-| Sítios nomeados | 3 | 3 |
-| Funções na composição | 54 | 54 |
-| `A2_menos_A1` | 9 | 9 |
-| `B2_menos_B1` | 120 | 121 |
-| Arquivos medidos | 799 | 800 |
-
-[Instrumento da medida](/home/ronald/wt-codex-espuria-tela-retratada-um-jeito-163800/app/core/medida_turno_do_par.py:335)
-
-- A única saída de B1 foi `contexto_calendario`, pela remoção de `localdate(_b.timestamp)` em `bb45bd176:app/colaboradores/services/calendario.py:378`. A função entrou em `B2_menos_B1` porque ainda calcula a data de `hoje`. No espelho, só mudaram as linhas das ocorrências já medidas. [Delegação](/home/ronald/wt-codex-espuria-tela-retratada-um-jeito-163800/app/colaboradores/services/calendario.py:361) · [Data de hoje](/home/ronald/wt-codex-espuria-tela-retratada-um-jeito-163800/app/colaboradores/services/calendario.py:297) · [Espelho](/home/ronald/wt-codex-espuria-tela-retratada-um-jeito-163800/app/ponto/services/espelho.py:1074)
-- O arquivo novo entrou no universo sem acrescentar uma derivação. `retratadas_por_dia` usa os limites de instante para buscar candidatas e conserva as chaves de dia do mapa publicado por `marcacoes_cruas_por_dia`. [Leitor](/home/ronald/wt-codex-espuria-tela-retratada-um-jeito-163800/app/ponto/services/marcacao_exibida.py:16) · [Mapa publicado](/home/ronald/wt-codex-espuria-tela-retratada-um-jeito-163800/app/ponto/turnos.py:3126) [nao verificado]
-
-### Receita sem banco e RED
-
-- **Antes da edição:** 43 testes, 6 falhas, rc 1. O registro ainda exigia 55 derivações e uma ocorrência de `contexto_calendario` em B1. A publicação dos candidatos também divergia. [Catracas](/home/ronald/wt-codex-espuria-tela-retratada-um-jeito-163800/app/core/tests/test_medida_turno_do_par.py:532) · [Candidatos](/home/ronald/wt-codex-espuria-tela-retratada-um-jeito-163800/app/core/tests/test_medida_turno_do_par.py:630) [nao verificado]
-- **Depois da edição:** 43 testes passaram em 74,419 s, rc 0. [Receita do cabeçalho](/home/ronald/wt-codex-espuria-tela-retratada-um-jeito-163800/app/core/tests/test_medida_turno_do_par.py:44) [nao verificado]
-- **Mutante em memória:** reagrupei as retratadas com `timezone.localdate(_b.timestamp)`. Os três testes existentes selecionados falharam, rc 1. O total subiu de 54 para 55, a ocorrência B1 reapareceu e `contexto_calendario` saiu de `B2_menos_B1`. [Ponto da mutação](/home/ronald/wt-codex-espuria-tela-retratada-um-jeito-163800/app/colaboradores/services/calendario.py:362) [nao verificado]
-
-Selo de `chamados`, suíte integral e certificação [nao verificado]. [nao verificado]
-
-_3053 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3055 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
