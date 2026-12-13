@@ -1,6 +1,7 @@
+PAREI: ! LIMPEZA-3-DISCO-1212-1318 | espera Ronald: corrijo um numero meu. Eu disse que os 89 processos ilegiveis eram de root; nem todos sao. Medido 15:59: 51 de root, 25 de outros servicos (provado que nao entram na pasta) e 7 do proprio usuario ronald, que sao conexoes SSH abertas e o ajudante de login. O aval CODEX-WS-ROOT-1312-1600 so cobre os de root. A (recomendo): vale tambem para esses de login do ronald, contados a parte na trilha; libera ate 8,43 GiB, com o mesmo risco da opcao B, agora em processo de login. B: nao vale; a limpeza nova nao libera nada, porque o ajudante de login esta sempre vivo. Nada foi apagado. A fila segue
 RESPONDIDA por clear_auto (15:50): PAREI: ! CLEAR | espera Ronald
-RESPONDIDA por CODEX-WS-ROOT-1312-1600 (15:57, opcao B): PAREI: ! LIMPEZA-3-DISCO-1212-1318 | espera Ronald: a limpeza do codex_ws pode baixar copia quando ha processo de root que ela nao consegue ler? Sempre ha algum (89 na medida). A: nao pode; a limpeza nova nao libera nada ate haver outra prova. B (recomendo): pode, com o numero desses processos gravado na trilha; libera ate 8,43 GiB (107 copias iguais ao git), e o risco e um processo de root com a pasta aberta ali perder os arquivos dela. A limpeza de hoje ja ignora esses processos. A fila segue
 AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
+RESPONDIDA por CODEX-WS-ROOT-1312-1600 (15:57, opcao B): PAREI: ! LIMPEZA-3-DISCO-1212-1318 | espera Ronald: a limpeza do codex_ws pode baixar copia quando ha processo de root que ela nao consegue ler? Sempre ha algum (89 na medida). A: nao pode; a limpeza nova nao libera nada ate haver outra prova. B (recomendo): pode, com o numero desses processos gravado na trilha; libera ate 8,43 GiB (107 copias iguais ao git), e o risco e um processo de root com a pasta aberta ali perder os arquivos dela. A limpeza de hoje ja ignora esses processos. A fila segue
 PAREI: ! CLEAR | espera Ronald -- RESPONDIDA por RETOMA-AUTO e COLHE-AUTO (15:06): colher, despachar e rearmar a espera
 RESPONDIDA por ATO-E-ANCORA-1312-1520 item 1 (as 81 saem; ato no ar 15:21): antes: PAREI: ! ATO-DAS-COPIAS-WT | espera Ronald: autoriza tirar as 81 copias listadas (6,43 GiB)? As 12 do aval somam 0,91 GiB e o piso do ato e 1 GiB; as demais passam nas mesmas guardas, com ref de volta. A fila segue
 RESPONDIDA por ATO-E-ANCORA-1312-1530 (15:28; MAPA-JUIZES.md liberado, so a saida do gerador): antes: PAREI: ! MAPA-DOS-JUIZES-EM-DOCS | espera Ronald: libera gravar em app/docs/MAPA-JUIZES.md a saida literal do gerador bin/gerar_mapa_juizes.py? O aval ATO-E-ANCORA-1312-1525 pede test_mapa_juizes verde e proibe outro arquivo de app/; o selo le esse arquivo, e sem ele segue vermelho. A fila segue
@@ -5066,6 +5067,13 @@ DESPACHO LIMPEZA-1-1212-0850: lei_bateria -> Codex leitura
 - 15:57 colhido PAR-MEDE-ANTES-1312-1550 r.rc (15:55 rc=0)
 - 15:57 colhido ESPURIA-TELA-RETRATADA-UM-JEITO DOSSIE/r.rc (15:54 rc=0). DECIDIDO PELA LEI L-038, PDF-SEM-REGRA-PROPRIA e LEIS-AGRUPA-87-0612-1900 item 1: a retratada aparece no dia do turno que a reclamaria | contestavel; motivo e autor seguem so onde ja aparecem. PUXADA ESPURIA-TELA-RETRATADA-UM-JEITO -> vaga Codex: construtor_c1
 - 15:57 recebido CODEX-WS-ROOT-1312-1600 (LIMPEZA-3 = B). DESPACHO LIMPEZA-3-DISCO-1212-1318: conferencia do aval -> Codex; mudanca no produtor -> Codex construtor; lista, apagamento e df -> sessao
+- 15:59 colhido ACORDA-NA-PORTA-USO construtor_a2/r.rc (15:57 rc=0): cadeia de fases pronta na copia, um RED por regra com mutante; falta a parte da porta (construtor_o1, opus) para juntar.
+- 15:59 LIMPEZA-3-DISCO-1212-1318: conferencia do CODEX-WS-ROOT-1312-1600 no ar. Medido: dos processos ilegiveis, 51 sao de root; os de outros servicos nao tem permissao de entrar na pasta.
+- 15:59 colhido PAR-MEDE-ANTES-1312-1555 r.rc (15:59 rc=0): verde, nenhum conflito com lei, recibo gravado. Duas entregas entram na fatia: a falha da sombra deixa de derrubar a gravacao, e a lista do DP (Plano de Escalas) ganha as batidas e o motivo do dia sem resposta.
+- 16:00 ACORDA-NA-PORTA-USO: a parte da porta (construtor_o1, opus) chegou; as duas metades juntas em wt-junta-acorda-na-porta-uso-160100 e os seis selos da obra rodando nela (junta_1). Porta e ACORDA so pousam juntas.
+- 16:02 colhido CODEX-WS-ROOT-1312-1600 r.rc (16:01 rc=0): bloqueia 1, o corte fala de processo de root e ha 7 ilegiveis do proprio usuario. Confere com a medida (x_medida_donos.txt). PAROU com o numero (LEI-AKITA 9); pergunta no topo, brief d1 pronto e sem construtor.
+- 16:03 colhido PAR-PELO-TURNO pontos_v5_2/r.rc (16:01 rc=0): os quatro pontos tem resposta; a deduplicacao antes do juiz fica na fatia 1, a conta do teto sai da testemunha do TXT. DESPACHO PAR-PELO-TURNO: texto inteiro do v5.2 -> Codex leitura (escreve_v5_2); conferencia do diff -> sessao.
+- 16:03 colhido PUBLICADOR-NUMA-PASSADA host_p1/r.rc (16:02 rc=0): nenhum selo verde na main ficou vermelho; dois ja sao vermelhos nas duas arvores. Falta a inteira_p1.
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
 |---|---|---|
@@ -9716,6 +9724,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 16:01:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:81a5d80458 (648 car., na trilha privada)
 
 **13/12 15:32:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e22947372c (353 car., na trilha privada)
 
