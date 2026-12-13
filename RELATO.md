@@ -1,7 +1,7 @@
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:25 (rotulo DECISOES corrigido)
 
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:23 (formato do censo corrigido)
-AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
 
 PAREI: ! INTERVALO-ABAIXO-DO-MINIMO-1112-0912 | espera Ronald: libera B3 para a arvore 664fb4d542c287ebee0280f93197322b464e576e, APROVADA pelo opus final NOVO (08:52, 0 bloqueio, logs/INTERVALO-ABAIXO-DO-MINIMO-1112-0912/final/laudo_comboio7.md) e com a suite inteira verde (Ran 20090 OK, certifica_rc=0); pousam em sequencia calendario, smoke e intervalo. A arvore afa0fbbf0 ficou velha com os pousos das 08:20
 
@@ -4156,6 +4156,19 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 09:05 DESPACHO PAR-PELO-TURNO: he_c26 (passo 6 do contrato v4: leitores, testemunha do TXT por familia, retirada do que refaz conta) -> Codex construtor sobre a1d4ca845
 - 09:08 colhido SELOS-LENTOS laco_o7/r.rc (09:00 rc=0): DECIDIDO PELA LEI PARADA 3(c) e MENOS-E-MAIS: continuar com uma volta curta (o8) nos quatro bloqueios do verif_o7 | contestavel; decisoes D1 a D4 em logs/SELOS-LENTOS/laco_o7/r.md
 - 09:08 colhido O308 recorte_c5/r.rc (09:05 rc=00): volta verde, candidata 64 testes OK, producao da base vermelha (6), 3 mutantes mortos; verif_c5 em seguida
+- 09:24 DESPACHO INTERVALO-ABAIXO-DO-MINIMO-1112-0912: confere_1312_0925 -> Codex verificador (aval LIBERA-B3-INTERVALO-1312-0925; pouso calendario, smoke, intervalo preparado e parado ate a conferencia)
+- 09:24 DESPACHO SELOS-LENTOS: o8 -> opus (petrea) | verif_o8 -> Codex verificador; entregue 6fff84355, so recortes provados; o teto de 300 s vale por arquivo, a soma das duas partes do censo se publica como numero
+- 09:24 DESPACHO SAIDA-NOTURNA-NO-DIA-CERTO: c52 -> Codex construtor (a reabertura do fato ocupado so pela supervisao, com a competencia entregue lida sob a trava)
+- 09:24 DESPACHO O308: c6 -> Codex construtor | verif_c6 -> Codex verificador (final de mao dupla)
+- 09:24 DESPACHO DP-LOTE-SEM-TRAVA: laco_c3d -> Codex leitura | c4 -> Codex construtor
+- 09:24 LACO DP-LOTE-SEM-TRAVA: verif_c2 e verif_c3d bloqueiam 3 no mesmo arquivo (justificativa.py:338). DECIDIDO PELA LEI L-001, L-004 e L-081: redesenhar so os limites de transacao (savepoint dentro do engolir do sinal, criacao do cron confirmada antes do apontamento) | contestavel
+- 09:24 colhido DP-LOTE-SEM-TRAVA recorte_c3d/r.rc (09:05 rc=00): 91 testes verdes, 16 mutantes mortos
+- 09:24 colhido DP-LOTE-SEM-TRAVA verif_c3d/r.rc (09:11 rc=0): bloqueia 3, procedentes
+- 09:24 colhido DP-LOTE-SEM-TRAVA laco_c3d/r.rc (09:22 rc=0): redesenhar os limites das transacoes, D1 a D4
+- 09:24 colhido SAIDA-NOTURNA-NO-DIA-CERTO recorte_c51/r.rc (08:58 rc=00): 861 testes verdes, 5 mutantes mortos
+- 09:24 colhido SAIDA-NOTURNA-NO-DIA-CERTO verif_c51/r.rc (09:07 rc=0): bloqueia 2, procedentes, arquivo diferente da c50
+- 09:24 colhido O308 verif_c5/r.rc (09:08 rc=0): bloqueia 1 (frase), era 6; procedente
+- 09:24 colhido O308 construtor_c6/r.rc (09:21 rc=0): commit dfd165241, recorte no ar
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
