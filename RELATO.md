@@ -3736,6 +3736,12 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 02:09 SELOS-DE-HOST-VERMELHOS-NO-MAIN l1+l2+l3: opus final APROVADO, bloqueia 0, APROVA-DIFF guardado=61314593 (final/laudo_l123.md). Pousa no comboio de instrumentos, depois dos produtos.
 - 02:09 colhido RAIOX-DIAS-DERIVA recorte_c6/r.rc (02:08 rc=00): candidata verde com 256 testes, RED da c5 com 1 falha, 5 mutantes mortos.
 - 02:09 Comboio de instrumentos com a LIMPEZA-2 r8 encaixada; faltam a l4 e a SELOS-LENTOS para uma bateria de host so.
+- 02:10 colhido LIMPEZA-1-1212-0850 host_p1/r.rc (02:10 rc=37): 139 selos um a um na jaula, arvore antiga 260ab25df; os vermelhos sao os da base (censo_1312 compara) e seguem na SELOS-DE-HOST-VERMELHOS-NO-MAIN. A bateria que vale para o pouso sera a do comboio.
+- 02:11 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN censo_1312/r.rc (02:10 rc=0): CENSO da main 07659dc8a: 37 selos caem na jaula; 29 com saida igual a da base, 6 diferem so em caminho temporario ou tempo, 1 fora por tempo (censo_antes_da_vaga) e 1 com falha so da obra.
+- 02:11 A falha so da obra era da LIMPEZA-1: tocava gerar_estado.py::gerar sem citar a L-120. Lida a lei, o commit cita; comboio refeito sem mudar arquivo: LIMPEZA-1 cfcb98ac4, LIMPEZA-2 cb3f621cf.
+- 02:14 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN censo_resto/r.rc (02:12 rc=0): causa dos 19 selos que sobravam; 5 pedem cura em app/ (orfaos da L-111, etiqueta CMP-16, MAPA-JUIZES, celulas PROTEGE da L-131 a L-133, indice de cortes), que este aval nao permite: vao como fatia de produto/docs.
+- 02:14 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: l5 (placar e leitores_de_chave), l6 (seis selos que escrevem na raiz ou contam o bin inteiro), l7 (hora da secao) -> Codex construtor | disjuntor, handoff, hooks, import tardio, inventario pessoal, uma_vez_por_arvore -> opus. PUXADA SELOS-DE-HOST-VERMELHOS-NO-MAIN -> vagas 2, 3 e 4.
+- 02:15 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: l8 (disjuntor, hook_nao_e_copia, uma_vez_por_arvore, handoff_sessao) -> opus (copia wt-opus-selos-host-l8-021522).
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
