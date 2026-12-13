@@ -5291,6 +5291,7 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 20:08 DESPACHO ESPURIA-TELA-RETRATADA-UM-JEITO: c4 -> Codex construtor
 - 20:08 colhido PAR-REDUZ-B-1312-2005 r.rc (20:07 rc=0): verde; o v6 sai encadeado em logs/PAR-PELO-TURNO/escreve_v6b
 - 20:08 colhido MAO-DUPLA-A-1312-2005 r.rc (20:07 rc=0): os itens do aval conferem; sobraram tres que ele nao cita. DECIDIDO PELA LEI LEI-PELO-CODEX (c) e CLAUSULA PETREA: o laco segue segurando construtor ate a decisao; texto corrigido pede reconferencia verde so quando o recibo for exigivel, ou dispensa literal; o Codex escreve o CLAUDE.md depois do pouso da mudanca do wrapper -- contestavel; reversao: tirar a frase da minuta antes do pouso dela. Regra vale como conduta desde agora
+- 20:10 colhido LOST-UPDATE-AUSENCIA verif_c10b/r.rc (20:08 rc=0): bloqueia 2. O 1o (falta o teste do espelho de ferias) procede e e o que a c11 cura; o 2o (erro de SELECT interrompe a simulacao do cron) julgado improcedente: a simulacao nao grava nada, a da main tambem para em SELECT que falha (a fila dela e um SELECT sem guarda) e engolir o erro seria band-aid (LEI-AKITA 1) -- vai a lista e o verificador da c11 e o opus final julgam de novo. Arquivo do onde diferente do verif_c9: laco nao dispara. Juncao j1 e inteira no ar
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
@@ -10013,6 +10014,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 20:10:00 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:b2df1146c5 (893 car., na trilha privada)
 
 **13/12 20:07:47 disjuntor (NEGOU B3-MERGE)** -- agente principal -- Bash -- alvo sha1:befddd3272 (1048 car., na trilha privada)
 
