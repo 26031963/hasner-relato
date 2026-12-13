@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 16:50** · publicado em **13/12/2026 16:51** (UTC-3)
+> Ultima resposta processada: **13/12/2026 16:52** · publicado em **13/12/2026 16:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 16:52 · sessao 2e45585f7135 · TELA-DIZ-TIPO-DO-TOQUE · verificador · origem=Code
+
+RESUMO: verde | fila 3 | proximo: liberar c2 | onde: app/templates/ponto/bater_ponto_v2.html:175
+
+**BLOQUEIA — 0**
+
+- O bloqueio da c1 fechou. “Este toque não foi registrado.” fala da tentativa atual. A frase da API vem intacta e fala da marca anterior. Nas duas views, `ignorada_intervalo` só sai quando a porta recusa a colisão antes do `create`. Uma marca reaproveitada sai como `ja_registrada`. `app/templates/ponto/bater_ponto_v2.html:175` · `app/api/views_core.py:664` · `app/api/views.py:675` · `app/ponto/registro_batida.py:219` · `app/ponto/services/resposta_batida.py:22`
+- Sem regressão da volta em `ok`, `ja_registrada`, confirmação indeterminada, erro HTTP ou offline. O rótulo 2xx e o toast HTTP usam `textContent`. O `innerHTML` da confirmação recebe só o ícone. `app/templates/ponto/bater_ponto_v2.html:154` · `app/templates/ponto/bater_ponto_v2.html:169` · `app/templates/ponto/bater_ponto_v2.html:371` · `app/templates/core/_dialogo.html:37`
+- O RED fecha nas duas cascas pela leitura do código. A c1 e M1 perdem a recusa. M2 acrescenta recusa à repetição. M3 pinta `E` de laranja. M4 dá check aos três corpos sem mensagem. Na main são sete falhas por casca: cor e texto do sucesso, dois avisos fixos e três status conhecidos sem mensagem. A candidata passou no recorte. O significado de `volta rc=0`, os valores das asserções e a reexecução independente ficam [nao verificado]. `x_red.txt:1` · `x_red.txt:3` · `x_red.txt:18` · `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:141` · `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:153`
+
+**FILA — 3 da main**
+
+- Acentos ausentes na frase de conflito. `app/api/views_core.py:674` · `app/api/views.py:685`
+- Replay offline retira a pendência em 2xx sem mostrar o desfecho individual. `app/static/pwa.js:158`
+- Confirmação online omite o aviso e os metadados da disputa. `app/api/views_core.py:800` · `app/templates/ponto/bater_ponto_v2.html:173`
 
 ## 13/12 16:50 · sessao d428c2d9662e · LIMPEZA-3-DISCO-1212-1318 · verificador · origem=Code
 
@@ -732,19 +748,4 @@ RESUMO: bloqueia 6 | fila 1 | proximo: corrigir os leitores Markdown, rever as n
 - As quatro baterias escrevem `nascente`. Gerador e censo leem a âncora pelo mesmo resolvedor. O gerador emite `arquivo:linha` para a publicação. O índice é lido pelo selo e publicado pelo `relato`. O mapa é gerado a partir de `JUIZES` e `SEM_JUIZ`. `app/ponto/tests/test_inventario_escala.py:191`, `app/ponto/tests/test_inventario_ausencia.py:37`, `app/folha/tests/test_inventario_folha.py:134`, `app/folha/tests/test_inventario_competencia.py:176`, `app/folha/tests/_inventario_c3_mutantes.py:132`, `bin/gerar_inventario.py:277`, `bin/relato.sh:175`, `bin/relato.sh:232`, `bin/tests/test_leis_indice.sh:48`, `bin/gerar_mapa_juizes.py:48`
 - Passaram 30 testes de inventário, dois de publicação e os selos de leis e do mapa. Banco, produção e execução na base ficam [nao verificado]. `bin/tests/test_inventario_gerador.sh:6`, `bin/tests/test_leis_indice.sh:120`, `bin/tests/test_mapa_juizes.sh:66`
 
-## 13/12 16:12 · sessao 4b34dc499ab6 · LIMPEZA-3-DISCO-1212-1318 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | proximo: corrigir a prova de LOGIN e FORA no (g) e reconferir pelo laço | onde: x_texto_execucao.txt:8
-
-**Bloqueio único — (g).** As quatro classes cabem no aval, mas o reconhecimento proposto pode dispensar processos fora do corte. A L-004 exige fechar essa condição antes do construtor. `x_aval_novo.txt:1`, `x_texto_execucao.txt:8`, `app/docs/LEIS.md:62`, `CLAUDE.md:212–226`
-
-- **ROOT:** os 51 processos de usuário com UID 0 cabem na exceção. Os 185 do núcleo ficam fora da contagem. Qualquer sinal legível de uso ainda veta. `x_medida_donos.txt:13–14`, `x_texto_execucao.txt:8`
-- **LOGIN:** a sonda indica seis `sshd` e um `sd-pam`. Título, PPID e cgroup dão indícios. A menor troca é exigir identidade confirmada pelo executável ou pelo gestor de login, vinculada a PID e `starttime`. A leitura dessa prova pela unidade está [nao verificado]. `x_medida_donos.txt:22–33`, `bin/hook_stop_fila1.py:678–698`, `bin/hook_stop_fila1.py:727–744`
-- **FORA:** os 25 serviços medidos têm grupos sem `ronald` nas credenciais mostradas. A ACL de `/home/ronald` dá travessia ao grupo `ronald` e a `fernando`. Para dispensar cada PID, conferir credenciais de filesystem, capacidades e visão das montagens. A ACL prova o acesso pelo caminho do host sob essas condições. A visibilidade completa pela unidade está [nao verificado]. `x_medida_donos.txt:2–21`, `x_medida_guardas.txt:16`, `bin/hasner-relato.service:7–15`
-- **RESTO:** qualquer vivo opaco sem prova veta a baixa. Excluir desaparecidos, mortos e processos do núcleo por estado confirmado. `cmdline` vazio sozinho deixa a identidade inconclusiva. `x_texto_execucao.txt:8`, `bin/hook_stop_fila1.py:727–744`
-
-**Elegibilidade:** nenhuma baixa demonstrada. Os 107 são candidatos da sonda anterior, somando 8,43 GiB. A classificação completa na mesma passada e a lista publicada estão [nao verificado]. `x_medida_guardas.txt:1–16`, `x_pergunta_respondida.txt:1`, `x_texto_execucao.txt:6–8` [nao verificado]
-
-**Detalhes do diff.** O plano já lê `fd` com `argv` e `cwd`. O mesmo `if` dos hashes recentes ou inéditos também veta chamada aberta com PID vivo. A decomposição dos 309 está [nao verificado]. Explicitar a saída do seco como sua trilha de contagem e gravar os quatro grupos no apply, inclusive zeros sob `--quieto`. A lista prévia é compatível com a L-109. A retenção roda antes do push do ciclo. `bin/retencao_disco.py:126–131`, `bin/retencao_disco.py:225–227`, `bin/retencao_disco.py:641–642`, `x_texto_execucao.txt:6–9`, `app/docs/LEIS.md:137`, `bin/relato.sh:48–50`, `bin/relato.sh:260–262`
-
-_3039 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3040 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

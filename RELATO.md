@@ -1,6 +1,6 @@
 RESPONDIDA por clear_auto (16:22): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por CODEX-WS-ILEGIVEIS-1312-1610 (16:10, opcao A): PAREI: ! LIMPEZA-3-DISCO-1212-1318 | espera Ronald: corrijo um numero meu. Eu disse que os 89 processos ilegiveis eram de root; nem todos sao. Medido 15:59: 51 de root, 25 de outros servicos (provado que nao entram na pasta) e 7 do proprio usuario ronald, que sao conexoes SSH abertas e o ajudante de login. O aval CODEX-WS-ROOT-1312-1600 so cobre os de root. A (recomendo): vale tambem para esses de login do ronald, contados a parte na trilha; libera ate 8,43 GiB, com o mesmo risco da opcao B, agora em processo de login. B: nao vale; a limpeza nova nao libera nada, porque o ajudante de login esta sempre vivo. Nada foi apagado. A fila segue
-AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 78% antes, 77% depois; detalhe na secao Disco do ESTADO
 RESPONDIDA por clear_auto (15:50): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por CODEX-WS-ROOT-1312-1600 (15:57, opcao B): PAREI: ! LIMPEZA-3-DISCO-1212-1318 | espera Ronald: a limpeza do codex_ws pode baixar copia quando ha processo de root que ela nao consegue ler? Sempre ha algum (89 na medida). A: nao pode; a limpeza nova nao libera nada ate haver outra prova. B (recomendo): pode, com o numero desses processos gravado na trilha; libera ate 8,43 GiB (107 copias iguais ao git), e o risco e um processo de root com a pasta aberta ali perder os arquivos dela. A limpeza de hoje ja ignora esses processos. A fila segue
 PAREI: ! CLEAR | espera Ronald -- RESPONDIDA por RETOMA-AUTO e COLHE-AUTO (15:06): colher, despachar e rearmar a espera
@@ -9779,6 +9779,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 16:53:56 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:63bbe5a3fc (688 car., na trilha privada)
 
 **13/12 16:49:27 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c2c3087701 (2875 car., na trilha privada)
 
