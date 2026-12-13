@@ -4082,6 +4082,12 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 07:11 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c50/r.rc (07:06 rc=0): uma guarda de entrada da correção para fio, chamado e Resolver; commit 41965a34c
 - 07:11 DESPACHO SAIDA-NOTURNA-NO-DIA-CERTO: recorte c50 -> suite (4 mutantes) | verificador encadeado -> Codex
 - 07:11 colhido SMOKE-PRAZO-CURTO-DEMAIS recorte_c3/r.rc (07:11 rc=00): volta, candidata e mutantes como esperado; verificador no ar
+- 07:15 colhido SMOKE-PRAZO-CURTO-DEMAIS verif_c3/r.rc (07:14 rc=0): bloqueia 1 (teto de 1 s nas duas falhas injetadas)
+- 07:15 LAÇO SMOKE-PRAZO-CURTO-DEMAIS: terceiro laudo com 1 bloqueio no mesmo arquivo; DESPACHO SMOKE-PRAZO-CURTO-DEMAIS: decisão -> Codex leitura
+- 07:17 colhido LOST-UPDATE-AUSENCIA construtor_c2/r.rc (07:16 rc=0): quatro falhas curadas; commit 7631379b3
+- 07:17 DESPACHO LOST-UPDATE-AUSENCIA: c2b, as duas telas de rejeição declaram que não cancelam -> Codex construtor
+- 07:19 colhido SMOKE-PRAZO-CURTO-DEMAIS laco_c3/r.rc (07:17 rc=0): DECIDIDO PELA LEI CLAUDE.md 7b PRINCIPIO: pronta com a lista, mão dupla só de teste | contestavel; a inteira do comboio certifica
+- 07:19 INTERVALO-ABAIXO-DO-MINIMO-1112-0912: comboio remontado sobre a main c3f1a165d com SELO-PERFORMANCE e SMOKE-PRAZO na frente (e6149b2b9, mesmo diff da volta aprovada); inteira de pouso na pista3
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente

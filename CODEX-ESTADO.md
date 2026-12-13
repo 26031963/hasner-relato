@@ -1,7 +1,79 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 07:06** · publicado em **13/12/2026 07:11** (UTC-3)
+> Ultima resposta processada: **13/12/2026 07:17** · publicado em **13/12/2026 07:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 07:17 · sessao 6056f65402aa · SMOKE-PRAZO-CURTO-DEMAIS · leitura · origem=Code
+
+RESUMO: achado | proximo: dar por pronta com a lista e conferir a suite integral do hash antes do pouso | onde: app/core/tests/test_smoke_feriado_chromium_encerramento.py:78
+
+**1. O c3 mostra uma perda de cobertura de teste.** O diff fornecido altera só o teste de encerramento. O vermelho registrado foi na espera de 30 ms por `pronta`, antes da leitura que injeta a falha do relógio. Impacto em produção [nao verificado]. `x_diff.txt:1` `x_laudo_c3.md:9` [smoke_processo.py:27](/home/ronald/codex_ws/f71763db70932a1c8eb12b1c9a14601761f324e6/app/core/tests/smoke_processo.py:27)
+
+As duas panes injetadas, no cálculo do saldo e no `Timer.start`, passam pelo mesmo `except`, que sinaliza o grupo, recolhe o filho e relança a exceção original. O prazo vencido depois da partida gera `AssertionError` no epílogo. As três exceções chegam ao mesmo `_Construcao.__exit__`, que publica o erro no `Future`. Já o prazo vencido enquanto se espera `pronta` sai direto no chamador, antes de `resultado.result()`. [smoke_processo.py:29](/home/ronald/codex_ws/f71763db70932a1c8eb12b1c9a14601761f324e6/app/core/tests/smoke_processo.py:29) [smoke_processo.py:53](/home/ronald/codex_ws/f71763db70932a1c8eb12b1c9a14601761f324e6/app/core/tests/smoke_processo.py:53) [smoke_processo.py:67](/home/ronald/codex_ws/f71763db70932a1c8eb12b1c9a14601761f324e6/app/core/tests/smoke_processo.py:67) [smoke_processo.py:84](/home/ronald/codex_ws/f71763db70932a1c8eb12b1c9a14601761f324e6/app/core/tests/smoke_processo.py:84)
+
+**O atraso que escapa é seletivo.** Uma espera real de **500 ms depois de `processo.wait()` e antes do `raise`** no `except` da preparação passaria pelos dois tetos de 1 s se o restante de cada chamada levasse menos de 500 ms. A identidade da exceção e o `SIGKILL` ainda passariam. Os casos de prazo com saldo curto seguem pelo epílogo, e o teste de falha no `communicate` confere a identidade da exceção sem medir duração. Já 500 ms aplicados a **toda** publicação em `__exit__` estourariam os 350 ms do teste de entrada inválida. O recorte registra o mutante de publicação vermelho só nesse teste. A execução do atraso seletivo fica [nao verificado]. [smoke_processo.py:56](/home/ronald/codex_ws/f71763db70932a1c8eb12b1c9a14601761f324e6/app/core/tests/smoke_processo.py:56) [test_smoke_feriado_chromium_encerramento.py:76](/home/ronald/codex_ws/f71763db70932a1c8eb12b1c9a14601761f324e6/app/core/tests/test_smoke_feriado_chromium_encerramento.py:76) [teste:145](/home/ronald/codex_ws/f71763db70932a1c8eb12b1c9a14601761f324e6/app/core/tests/test_smoke_feriado_chromium_encerramento.py:145) [teste:180](/home/ronald/codex_ws/f71763db70932a1c8eb12b1c9a14601761f324e6/app/core/tests/test_smoke_feriado_chromium_encerramento.py:180) [teste:215](/home/ronald/codex_ws/f71763db70932a1c8eb12b1c9a14601761f324e6/app/core/tests/test_smoke_feriado_chromium_encerramento.py:215) `x_recorte_c3.txt:18`
+
+**2. O achado entra na lista do que falta.** O juiz retornou `mao dupla`, código 0, para o único caminho do diff fornecido. `LEIS.md` registra a V3 como regra de pista. `CORTES.md` e o PRINCÍPIO da 7b reservam o bloqueio de mão única para risco como dinheiro errado, competência exportada ou corrupção silenciosa de dados. Os três laudos com `bloqueia 1` no mesmo arquivo disparam a decisão do LAÇO. A suíte integral verde continua sendo condição de pouso. O recorte tem `rc=0`, mas a certificação integral de `f71763db70932a1c8eb12b1c9a14601761f324e6` fica [nao verificado]. [bin/mao_unica.py:230](/home/ronald/codex_ws/f71763db70932a1c8eb12b1c9a14601761f324e6/bin/mao_unica.py:230) [bin/mao_unica.py:281](/home/ronald/codex_ws/f71763db70932a1c8eb12b1c9a14601761f324e6/bin/mao_unica.py:281) [LEIS.md:215](/home/ronald/codex_ws/f71763db70932a1c8eb12b1c9a14601761f324e6/app/docs/LEIS.md:215) [CORTES.md:638](/home/ronald/codex_ws/f71763db70932a1c8eb12b1c9a14601761f324e6/app/docs/CORTES.md:638) [CLAUDE.md:158](/home/ronald/codex_ws/f71763db70932a1c8eb12b1c9a14601761f324e6/CLAUDE.md:158) [CLAUDE.md:204](/home/ronald/codex_ws/f71763db70932a1c8eb12b1c9a14601761f324e6/CLAUDE.md:204) `x_laudo_c1.md:1` `x_laudo_c2.md:1` `x_laudo_c3.md:1` `x_recorte_c3.txt:1`
+
+**3. DECIDIDO PELA LEI CLAUDE.md §7b: dar por pronta com a lista | contestavel.** [CLAUDE.md:159](/home/ronald/codex_ws/f71763db70932a1c8eb12b1c9a14601761f324e6/CLAUDE.md:159)
+
+| Opção | Custo e cobertura que fica faltando |
+|---|---|
+| **Dar por pronta com a lista** | Dispensa outra volta de construção. Fica registrada a perda de detecção de atrasos intermediários após as duas panes. Os mutantes de recolhimento e troca da exceção continuam vermelhos no recorte. `x_diff.txt:16` `x_diff.txt:31` `x_recorte_c3.txt:2` `x_recorte_c3.txt:5` |
+| **Continuar** | A menor mudança é marcar o relógio real no ponto de cada injeção, na terceira leitura e no `Timer.start`, e medir dali até o retorno da exceção, com os tetos de 160 e 350 ms. Manter os 5 s para `pronta` tira a partida do cronômetro curto. Custa editar dois testes e reconferir o delta. A medida ainda sofre com escalonamento depois da injeção. [teste:66](/home/ronald/codex_ws/f71763db70932a1c8eb12b1c9a14601761f324e6/app/core/tests/test_smoke_feriado_chromium_encerramento.py:66) [teste:134](/home/ronald/codex_ws/f71763db70932a1c8eb12b1c9a14601761f324e6/app/core/tests/test_smoke_feriado_chromium_encerramento.py:134) `x_diff.txt:16` `x_diff.txt:31` |
+| **Reduzir o escopo** | Manter só o ajuste da pane do relógio reduz o diff, mas devolve os 60 ms de partida aos casos de `start` e entrada inválida, perde as provas de saldo controlado e mantém a lacuna de latência no caso do relógio. `x_diff.txt:9` `x_diff.txt:26` [teste:150](/home/ronald/codex_ws/f71763db70932a1c8eb12b1c9a14601761f324e6/app/core/tests/test_smoke_feriado_chromium_encerramento.py:150) [teste:183](/home/ronald/codex_ws/f71763db70932a1c8eb12b1c9a14601761f324e6/app/core/tests/test_smoke_feriado_chromium_encerramento.py:183) |
+| **Redesenhar** | Separar a prova de ordem com dublês da prova de integração com filho real exige mais montagem e reconferência. O caso com dublês pode provar a ordem entre recolher e publicar, mas deixa a latência real do recolhimento a cargo da integração. [smoke_processo.py:48](/home/ronald/codex_ws/f71763db70932a1c8eb12b1c9a14601761f324e6/app/core/tests/smoke_processo.py:48) [smoke_processo.py:91](/home/ronald/codex_ws/f71763db70932a1c8eb12b1c9a14601761f324e6/app/core/tests/smoke_processo.py:91) |
+
+## 13/12 07:16 · sessao 3e4e1a9d0d3e · LOST-UPDATE-AUSENCIA · construtor · origem=Code
+
+Cura c2 entregue em [app/r.md](/home/ronald/wt-codex-lost-update-ausencia-070647/app/r.md:1), com a varredura D6. A trava nomeia `Ausencia`, e `decidir` infere o cancelamento pela foto anterior à trava quando `cancelar` é omitido. O teste cobre as duas recusas sem gravação e o cancelamento da foto aprovada. [Serviço](/home/ronald/wt-codex-lost-update-ausencia-070647/app/ponto/services/ausencia.py:75) · [Decisão](/home/ronald/wt-codex-lost-update-ausencia-070647/app/ponto/services/ausencia.py:1117) · [Teste](/home/ronald/wt-codex-lost-update-ausencia-070647/app/ponto/tests/test_lost_update_ausencia.py:138) [nao verificado]
+
+- O mutante **01** força `False` quando `cancelar` é omitido. O RED ocorre quando a foto aprovada deveria poder ser rejeitada. [Patch](/home/ronald/wt-codex-lost-update-ausencia-070647/app/mutantes_c2/01-cancelar-sempre-falso-quando-omitido.patch:5)
+- O mutante **02** infere `cancelar` pela linha travada. O RED ocorre quando a aprovação concorrente faz a rejeição da foto aberta passar, embora o teste exija recusa. [Patch](/home/ronald/wt-codex-lost-update-ausencia-070647/app/mutantes_c2/02-cancelar-lido-da-linha-travada.patch:5) [nao verificado]
+
+Os 14 patches da c1 estavam ausentes da base e foram reconstruídos pelo anexo. Os 16 patches passaram no `git apply --check` da raiz. O dublê corrigido, a catraca isolada e o RED em memória foram conferidos. A suite com banco, Ruff, mypy e a execução dos mutantes em PostgreSQL ficam [nao verificado]. [Registro das verificações](/home/ronald/wt-codex-lost-update-ausencia-070647/app/r.md:31) [nao verificado]
+
+## 13/12 07:14 · sessao a620d336825a · SMOKE-PRAZO-CURTO-DEMAIS · verificador · origem=Code
+
+RESUMO: bloqueia 1 | proximo: recuperar a prova de retorno rápido após as duas falhas injetadas | onde: app/core/tests/test_smoke_feriado_chromium_encerramento.py:78
+
+## BLOQUEIO
+
+- **Os dois testes de falha na preparação do alarme perderam cobertura de latência.** Ambos ainda exigem a exceção original e o recolhimento com `SIGKILL`, mas os tetos passaram de 160 ms e 350 ms para 1 s. Um atraso de 500 ms em `_Construcao.__exit__` antes de publicar um `RuntimeError`, com o filho já recolhido e a partida rápida, faria os dois falharem na main e caberia nos dois tetos novos. O selo confere a chamada a `resultado.result()`, sem verificar o tempo de publicação da exceção. A execução desse contraexemplo fica [nao verificado]. `x_diff.txt:16` `x_diff.txt:31` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:76` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:145` `app/core/tests/smoke_processo.py:91` `app/core/tests/test_selo_smoke_processo.py:970`
+
+## Vermelho da suíte [nao verificado]
+
+O único vermelho ocorreu quando venceram os 30 ms de espera por `construcao.pronta`. No caminho normal, a thread publica esse evento ao entrar no `Popen`, antes da leitura que injeta o `RuntimeError`. O traceback localiza a falha na espera pela partida. A divisão do atraso entre escalonamento da thread e abertura do processo fica [nao verificado]. O vermelho também não demonstra defeito no tratamento da pane de relógio, pois a asserção que saiu foi a da espera por `pronta`. O recibo dos 20.075 testes é de `fa7b42c0`. A suíte integral de `f71763db` e a comparação independente com `c3f1a165d` ficam [nao verificado]. `x_vermelho.txt:15` `x_vermelho.txt:21` `x_vermelho.txt:32` `app/core/tests/smoke_processo.py:27` `app/core/tests/smoke_processo.py:48` `app/core/tests/smoke_processo.py:54` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:68`
+
+## Testes e mutantes [nao verificado]
+
+| Teste | Cobertura e motivo do vermelho | [nao verificado]
+|---|---|
+| Falha ao calcular saldo | Ainda injeta a pane na terceira leitura e exige a mesma exceção e `SIGKILL`. O recorte registra A e B falhando. O laudo anterior atribui A ao código `0` em vez de `-9` e B à troca da instância. A asserção exata no recorte final fica [nao verificado]. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:68` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:76` `x_recorte.txt:5` `x_recorte.txt:8` `x_laudo_c1.md:15` |
+| Falha no `Timer.start` | Ainda exige a mesma exceção e `SIGKILL`. O recorte registra A e B falhando. No laudo anterior, A esperou a saída natural e bateu primeiro no teto de 1 s, e B falhou na identidade da exceção. A asserção exata no recorte final fica [nao verificado]. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:136` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:145` `x_recorte.txt:7` `x_recorte.txt:10` `x_laudo_c1.md:16` |
+| Entrada inválida | Exige o `AssertionError` de prazo com `Stdout:`, `UnicodeEncodeError` no contexto, uma partida a 31,25 ms e retorno em menos de 350 ms desde a partida. Se o cancelamento antecipado impedir o callback, o relógio controlado faz escapar o `UnicodeEncodeError` original, fora da exceção esperada. O mesmo explica, por leitura, o `ERROR` do prazo inteiro quando o filho sai em 2,5 s antes do alarme de 5 s. O piso de 500 ms produz intervalo incorreto. O recorte registra ainda que a publicação atrasada falhou somente aqui. Os tracebacks finais desses casos ficam [nao verificado]. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:150` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:167` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:176` `app/core/tests/smoke_feriado_chromium_mutantes.py:428` `app/core/tests/smoke_processo.py:63` `x_recorte.txt:12` `x_recorte.txt:17` `x_recorte.txt:20` |
+| Saldo positivo com entrada válida | O `Timer.start` real recebe 62,5 ms. O teste exige a exceção de prazo, recolhimento com `SIGKILL` e retorno em menos de 2 s para um filho que dormiria 8 s. A entrega mostra os dois mutantes morrendo na igualdade do intervalo, antes da asserção de duração, com `[0.5]` e `[5]` em vez de `[0.0625]`. O recorte final registra ambos os `FAIL`. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:183` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:204` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:211` `x_entrega.md:39` `x_entrega.md:49` `x_recorte.txt:13` `x_recorte.txt:18` |
+
+## Laudo da c2 e decisão do laço
+
+**O bloqueio específico da c2 fechou.** A entrada inválida agora exercita um saldo abaixo de 60 ms e pega o piso de 500 ms nessa faixa. Um atraso de 500 ms na publicação da exceção também ultrapassa os 350 ms medidos desde a chamada a `Timer.start`. O recorte registra o controle verde e ambos os mutantes vermelhos nesse caso. A entrega mostra 150 ms de atraso injetado para o teste de 62,5 ms. A execução final dos **dois** saldos com esse atraso fica [nao verificado]. `x_laudo_c2.md:5` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:151` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:156` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:179` `app/core/tests/smoke_processo.py:91` `x_recorte.txt:2` `x_recorte.txt:17` `x_recorte.txt:20` `x_entrega.md:20`
+
+| Leitura | O que o helper recebe |
+|---|---|
+| 1 | `0` no marco inicial. `app/core/tests/smoke_processo.py:20` |
+| 2 | `0` antes de subir a thread. Sobram 5 s para `pronta.wait`. `app/core/tests/smoke_processo.py:27` |
+| 3 | `4,96875` na entrada inválida e `4,9375` na válida, depois do `Popen`. Os intervalos resultam em 31,25 ms e 62,5 ms. `app/core/tests/smoke_processo.py:52` `app/core/tests/smoke_processo.py:54` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:151` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:184` |
+| 4 | Repete a terceira se o epílogo chegar ao lado direito do `or`. Se o callback marcou `expirou`, a leitura é pulada. Se o callback faltar e o filho sair, o relógio continua abaixo de 5 s e o epílogo deixa de produzir a exceção de prazo exigida. `app/core/tests/smoke_processo.py:40` `app/core/tests/smoke_processo.py:68` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:164` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:201` |
+
+## Quem lê `smoke_processo`
+
+Contei **36 módulos de teste com chamada direta** na cópia, sendo 26 em `core`, 3 em `chamados`, 2 em `escala`, 4 em `pautas` e 1 em `ponto`. O selo lê o fonte e confere a fórmula do saldo. O executor de mutantes inspeciona e substitui funções em memória e passa a incluir o teste de 62,5 ms quando carrega a classe inteira. Pelo diff, só o módulo de encerramento muda de cobertura direta. Ganha as duas provas do saldo real e perde a detecção dos atrasos intermediários nas duas falhas injetadas. `app/core/tests/test_smoke_chromium.py:115` `app/chamados/tests/test_smoke_clique_regularizacao_criar.py:71` `app/escala/tests/test_smoke_clique_wizard_preview.py:98` `app/pautas/tests/test_smoke_clique_pauta_lida.py:128` `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:97` `app/core/tests/test_selo_smoke_processo.py:840` `app/core/tests/test_selo_smoke_processo.py:1679` `app/core/tests/smoke_feriado_chromium_mutantes.py:385` `app/core/tests/smoke_feriado_chromium_mutantes.py:898` `x_diff.txt:1`
+
+## FILA
+
+- **Partida abaixo de 200 ms.** Nenhum teste do arquivo exige essa janela para abrir processo ou thread. Os casos de 80 ms esperam o vencimento durante a construção e observam o trabalho em janelas separadas de 250 ms a 1 s. Os saldos de 31,25 ms e 62,5 ms são intervalos para o alarme após o `Popen`. No CDP, os 1.000 ms começam no evento `fim`. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:41` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:94` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:151` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:184` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:434`
+- **Máquina cheia.** Os tetos de 1 s e 2 s podem falhar com o helper correto. O de 350 ms começa imediatamente antes do `Timer.start` real e inclui escalonamento do alarme, saída do filho, publicação da exceção e retorno ao chamador. Ao tirar a construção da medida, ele dá mais folga para o mesmo atraso depois do disparo nominal. Ainda há uma ordenação possível em que só a cópia falha: se ambos chegam ao alarme aos 50 ms, a main pode terminar antes de uma pausa da CPU aos 75 ms, enquanto o alarme da cópia só vence por volta dos 81 ms. Se o retorno fica para depois de 400 ms, a cópia estoura o teto. A frequência relativa sob carga fica [nao verificado]. `x_diff.txt:37` `app/core/tests/smoke_processo.py:31` `app/core/tests/smoke_processo.py:54` `app/core/tests/smoke_processo.py:91` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:78` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:145` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:156` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:180` `app/core/tests/test_smoke_feriado_chromium_encerramento.py:213`
+- **Falso verde herdado.** `test_prazo_vencido_independe_do_callback` aceita o prefixo da mensagem de timeout da construção. Se `pronta` atrasar mais de 1 s, o teste pode passar sem exercitar o epílogo que pretende verificar. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:100` `app/core/tests/smoke_processo.py:29` `app/core/tests/smoke_processo.py:68`
 
 ## 13/12 07:06 · sessao ccddfff5af31 · SAIDA-NOTURNA-NO-DIA-CERTO · construtor · origem=Code
 
@@ -544,75 +616,4 @@ Suíte Django integral, mypy, produção e DIFF na sombra [nao verificado]. A ce
 - **Cruzamentos escritos:** HAIKU-TRIAGEM-BO pede a mesma checagem em rotina futura, sem construção registrada. LOST-UPDATE-AUSENCIA mexe em `editar_ausencia_registro` e `mudar_estado`. RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER cruza criar/editar/aprovar. LOTE7-ATOMIC-ENGOLIR-SEM-SAVEPOINT cita `decidir`, e ATOMICIDADE-PORTA-NO-MAIN cita outro trecho do mesmo arquivo. A dependência ACORDA fatia 2 já está registrada como pousada. `app/docs/BACKLOG.md:2882,2658,824,904,2659`, `app/docs/RELATO.md:1155`.
 - **Perguntas de lei: 0.** A escrita cobre efeito financeiro, aviso sem trava e reutilização pelo sentinela. A frase de interface deve seguir B-B21. `app/docs/LEIS.md:160`, `app/docs/PROMPTS.md:1370`, `app/docs/BACKLOG.md:2883`.
 
-## 13/12 06:18 · sessao d907cb600dee · HOLERITE-SHARE-WEBVIEW · leitura · origem=Code
-
-RESUMO: achado | proximo: escrever RED nas duas cascas e corrigir o aviso para apontar a saída que já existe | onde: app/templates/holerite/ver.html:270
-
-O anexo e a linha da cópia registram **2.997 de 3.000 beacons com `canShare(files)=false`, 379 usuários**, fila 2 e cura pelo servidor, sem build do app. A quantidade de dias afetados e o resultado dos cliques em **Abrir no navegador** estão [nao verificado]. Usei o anexo `x_backlog.md` e a linha correspondente da cópia. `app/docs/BACKLOG.md:1970`
-
-### 1. O que acontece hoje
-
-1. **Salvar / Compartilhar** nasce escondido. A página busca o PDF com a sessão, guarda os bytes, tenta criar um `File` e consulta `navigator.canShare({ files: [arq] })`. Se `canShare` faltar ou devolver `false`, o botão continua escondido, o aviso aparece e o código tenta enviar o beacon `share_recusado`. O pdf.js ainda recebe uma cópia dos bytes para desenhar o documento. Se a própria criação do `File` falhar, esse ramo tenta enviar o beacon e retorna sem exibir aviso. `app/templates/holerite/ver.html:42,90,168,256`
-2. A frase literal é **“Este aparelho nao permite compartilhar o arquivo por aqui. Abra o holerite pelo computador para baixar.”** Ela manda ao computador e omite as ações disponíveis no celular. `app/templates/holerite/ver.html:51,270`
-3. **No WebView detectado**, aparecem **Abrir no navegador** e **Voltar**. O primeiro pede o link ao servidor, exibe um campo selecionável e tenta copiá-lo. A pessoa precisa colá-lo no navegador. **Fora do WebView**, aparecem **PDF**, que aponta para o download direto, e **Voltar**. Nas duas variantes, **Voltar** leva a **Meus holerites**. `app/templates/holerite/ver.html:51,204,224`; `app/templates/core/_btn_pdf.html:34`; `app/holerite/urls.py:45`
-
-### 2. Saída no celular e sessão
-
-**Já existe saída pelo navegador do celular.** Um aviso acionável encaminha ao download e permite que a pessoa depois anexe o arquivo. O compartilhamento direto pelo botão continua condicionado ao `canShare` do aparelho. O selo da rota externa exige resposta `200` com PDF em anexo para um cliente anônimo com UA de Chrome Android. A conclusão do download e do envio em aparelho real está [nao verificado]. `app/templates/holerite/ver.html:224,270,277`; `app/holerite/tests/test_selo_link_fora_do_gate.py:77`; `app/holerite/tests/test_selo_link_temporario.py:63`
-
-| Rota | Autenticação e resposta |
-|---|---|
-| `GET /holerite/<id>/download/` | Login Django e guarda de titular ou usuário com `ver_folha`. Entrega `Content-Type: application/pdf` e `Content-Disposition: attachment` com nome de arquivo. `app/config/urls.py:33`; `app/holerite/urls.py:46`; `app/holerite/views.py:1234,1383,1439,1467` |
-| `GET /holerite/<id>/link/` | Mesmo login e mesma guarda. Devolve JSON com a URL assinada. `app/holerite/urls.py:52`; `app/holerite/views.py:1419` |
-| `GET /holerite/link/<token>/` | A sessão do app fica no WebView. A rota externa aceita o token como credencial, inclusive em cliente anônimo, e tem isenção do gate de plataforma. O token vale 24 horas, vincula o documento ao titular cadastrado e dá `404` se inválido, vencido ou se o titular mudou. Entrega o mesmo PDF como anexo. `app/holerite/urls.py:51`; `app/holerite/views.py:1394`; `app/holerite/link_temporario.py:28,45`; `app/holerite/tests/test_selo_link_temporario.py:63` |
-
-### 3–4. Cascas, selos e censo fechado da mudança
-
-- **Entradas e leitor do template** — **Meus holerites** do titular, lista do DP, resultado da busca e lista da célula apontam para a mesma view. A view renderiza um único template com o JS inline. `app/templates/holerite/meus.html:22`; `app/templates/holerite/lista_dp.html:66`; `app/templates/holerite/_busca_resultado.html:22`; `app/templates/holerite/_celula_lista.html:145`; `app/holerite/urls.py:47`; `app/holerite/views.py:1338`; `app/templates/holerite/ver.html:65`
-- **Quem decide e quem lê** — `app_shell` fornece `base_app.html` ou `base.html` via `modo_app`. Separadamente, `em_webview` fornece `no_webview` por UA com `wv` ou carimbo iOS. O template lê os dois valores, e o JS lê a presença de `btn-link`. `app/config/settings/base.py:83`; `app/core/context_processors.py:194`; `app/core/utils.py:67`; `app/holerite/views.py:1251,1338`; `app/templates/holerite/ver.html:1,51,204`
-- **Escritores do aviso** — `prepararCompartilhar` escreve a recusa e o erro de compartilhamento em `#share-msg`. O clique escreve ali o erro de geração, e `mostrarLink` escreve o campo e a instrução de cópia. Como o clique e a busca do PDF correm em paralelo, uma recusa tardia pode apagar o campo já exibido. O beacon tem escritor separado, `core.observ.evento`, via `ver_holerite_erro`. `app/templates/holerite/ver.html:169,204,224,256`; `app/holerite/views.py:1343,1366`; `app/core/observ.py:94,152`
-- **Selos** — O selo de compartilhar prende botão inicialmente oculto, `canShare` com arquivo, reaproveitamento dos bytes, nome e `AbortError`. O selo do visualizador prende a ausência do link **PDF** no WebView e sua presença fora. O contrato L9 prende o rótulo **PDF**. A frase que manda ao computador fica livre nesses selos. `app/holerite/tests/test_selo_ver_compartilhar.py:100,108,112,119,126`; `app/holerite/tests/test_selo_ver_visualizador.py:176,203`; `app/core/tests/test_contract_btn_pdf.py:87,93`
-
-### 5. Menor cura e RED
-
-Editar `app/templates/holerite/ver.html` para escolher a frase pela presença de `btn-link`, preservando o campo caso o link já tenha sido exibido. Acrescentar o RED em `app/holerite/tests/test_selo_ver_compartilhar.py`, executando o JS da página renderizada. `app/templates/holerite/ver.html:204,224,256`; `app/holerite/tests/test_selo_ver_compartilhar.py:95`
-
-- **WebView, casca `base_app.html`** — “Para baixar o holerite neste celular, toque em ‘Abrir no navegador’. Copie o link e cole no navegador do celular.” RED com `canShare` falso e ausente. Clicar com clipboard indisponível deve deixar o campo copiável, inclusive se a resposta do link chegar antes dos bytes do PDF. `app/templates/holerite/ver.html:51,169,204,224,270`
-- **Navegador, casca `base.html`** — “Para baixar o holerite, toque em ‘PDF’.” RED com `canShare` falso e ausente. Conferir que o texto aponta ao link **PDF** renderizado. Com `canShare` verdadeiro, conferir nas duas cascas que **Salvar / Compartilhar** aparece e recebe o arquivo. `app/templates/holerite/ver.html:54,270,277`; `app/templates/core/_btn_pdf.html:34`
-
-### 6–7. Portões, padrão e lei
-
-- **Smoke de clique** — O escopo proposto é o template filho com JS inline e seu teste. O portão de smoke do Ronald nas duas cascas se aplica a `static/js/`, service worker e bases ou seus includes. Os REDs acima cobrem o clique específico desta tela. `app/templates/holerite/ver.html:1,65`; `app/docs/CONDUTAS.md:50`
-- **Mão única** — Toca holerite pelo caminho do template e do teste. O classificador casa `holerite` no caminho, inclusive sob `templates/`. A proposta fica na apresentação, com as rotas de entrega existentes. `bin/mao_unica.py:22,199`; `CLAUDE.md:157`; `app/holerite/views.py:1375,1394,1419`
-- **Padrão** — `padrao=Single Source of Truth`. As duas cascas usam o mesmo visualizador, e o aviso aponta à ação já renderizada. L4 sustenta só oferecer ação que funciona, e L9 fixa **PDF**. Pela entrada de obra, a saída já existe, a incidência em usuários consta no anexo e a intervenção cabe no aviso da própria tela. `app/docs/GLOSSARIO.md:11`; `app/docs/PLANO-PADROES.md:61`; `app/docs/LEIS-UI.md:39,95`; `CLAUDE.md:225`; `app/docs/BACKLOG.md:1970`
-
-**PERGUNTAS DE LEI — 0.** A lei escrita cobre a reutilização da saída existente e o rótulo de download. Execução dos REDs e confirmação independente do hash da cópia [nao verificado]. `CLAUDE.md:225`; `app/docs/LEIS-UI.md:39,95`
-
-## 13/12 06:01 · sessao e87ff5238b61 · PAR-PELO-TURNO · construtor · origem=Code
-
-Implementei a partição do passo 3 e concentrei no motor a publicação de trabalhado, base da HE, recortes e pendências. A sondagem sem banco passou em **43 testes**, incluindo os **16 novos**. A entrega segue **bloqueada por dois selos**. [Escritor único](/home/ronald/wt-codex-par-pelo-turno-053822/app/ponto/motor_calculo_v2.py:2113) · [Relatório caso a caso](/home/ronald/wt-codex-par-pelo-turno-053822/app/r.md:1) [nao verificado]
-
-Os **dez mutantes** compilaram e foram derrubados por asserção. Eles duplicam um trecho, abrem um buraco, descontam a pausa duas vezes, voltam a somar campos no aberto, publicam o bruto no bloqueado, fazem do vão um recorte, arredondam por trecho, deixam a base ausente, recortam sem marco na célula ou fazem o 12x36 medir por conta própria. [Patches e resultados](/home/ronald/wt-codex-par-pelo-turno-053822/app/r.md:52)
-
-- O controle intermitente de 01/11 já falhava na base. A montagem entrega uma proposta adicional e o selo exige um único candidato. [Selo c14](/home/ronald/wt-codex-par-pelo-turno-053822/app/ponto/tests/test_par_pelo_turno_he_c14.py:215)
-- O selo da testemunha do TXT está fora da lista de arquivos do brief e ainda chama a porta de escrita removida. [Selo da testemunha](/home/ronald/wt-codex-par-pelo-turno-053822/app/ponto/tests/test_ramo2b_porta_7a_testemunha.py:52)
-
-Suíte Django integral, contagem SQL e verificação de frota [nao verificado]. A certificação fica com Code e opus. [Limites da entrega](/home/ronald/wt-codex-par-pelo-turno-053822/app/r.md:69) [nao verificado]
-
-## 13/12 05:58 · sessao 429a1c08fb33 · O308 · construtor · origem=Code
-
-O308 c3 entregue. O juiz reconhece o `no_op` antes do piso e do veto de âncora futura. Posto e desligamento continuam sendo exigidos. O executor retorna sem gravar em `direto` e `aceite`. [Juiz](/home/ronald/wt-codex-o308-055100/app/colaboradores/services/vinculo.py:62) · [Executor](/home/ronald/wt-codex-o308-055100/app/colaboradores/services/vinculo.py:175)
-
-Os testes cobrem as recusas de escrita, os pedidos idênticos e a preservação integral das linhas de vínculo, célula, auditoria, histórico e chamado. A leitura dos testes de trilha e histórico encontrou expectativas compatíveis. [Testes](/home/ronald/wt-codex-o308-055100/app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:192) · [Relatório e REDs esperados](/home/ronald/wt-codex-o308-055100/app/r.md:1) [nao verificado]
-
-- Faz o piso voltar a barrar `no_op`. [Mutante 01](/home/ronald/wt-codex-o308-055100/app/mutantes_c3/01-piso-julga-no-op.patch:8)
-- Faz a âncora futura gravada voltar a barrar `no_op`. [Mutante 02](/home/ronald/wt-codex-o308-055100/app/mutantes_c3/02-ancora-futura-julga-no-op.patch:8)
-- Remove o retorno antecipado e deixa o executor entrar na escrita em `no_op`. [Mutante 03](/home/ronald/wt-codex-o308-055100/app/mutantes_c3/03-executor-grava-no-op.patch:8)
-- Libera `atualizar` abaixo do piso. [Mutante 04](/home/ronald/wt-codex-o308-055100/app/mutantes_c3/04-piso-ignora-atualizar.patch:8)
-- Libera `criar` abaixo do piso. [Mutante 05](/home/ronald/wt-codex-o308-055100/app/mutantes_c3/05-piso-ignora-criar.patch:8)
-
-Os cinco patches passaram no `git apply --check` individualmente. A sondagem em memória observou as regressões esperadas, e a inspeção estática encontrou referência para todos os imports. [Verificação local](/home/ronald/wt-codex-o308-055100/app/r.md:33)
-
-Suíte Django, REDs com banco e certificação pelo Code e pelo Opus [nao verificado]. [nao verificado]
-
-_2835 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2838 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
