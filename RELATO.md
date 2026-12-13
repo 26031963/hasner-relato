@@ -5223,6 +5223,12 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_m9 -> Codex verificador
 DESPACHO RC1-1-AUSENCIA-SEM-COMPROVANTE: c1 -> Codex construtor
 DESPACHO FILA-LIVRE: sonda da RC1-5 -> Codex leitura escreve, a sessao confere e roda na copia de ensaio
 PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
+- 18:12 colhido FILA-LIVRE sondas_1312e/r.rc (18:11 rc=0): O178, O143, O125 e O181 medidos na empresa 2; O168 caiu no limite de 8 s da consulta e repete em sondas_1312f, com O178 e O143 em todas as empresas em uso
+- 18:12 O125 nao abre obra: em producao o vigia `furos_sem_cobranca.medir` da 2 colaboradores e 2 dias na competencia atual (logs/FILA-LIVRE/sonda_o125_prod/saida.out); os 16 sem push da copia vem da mascara que apaga o endereco de entrega; CADASTRO fora da lista = 2 colaboradores na 10/2026, na copia
+- 18:11 colhido RC1-1-AUSENCIA-SEM-COMPROVANTE construtor_c1/r.rc (18:10 rc=0): texto, migration de estado 0080 e teste; diff conferido; o bloqueio citado e so a prova com banco, que roda em volta_c1
+- 18:10 colhido PAR-PELO-TURNO construtor_he_c42/r.rc (18:10 rc=0): foto de HE lida uma vez antes do juiz, so para empresa com janela; diff conferido e aplicado; recorte e prova do RED no ar
+- 18:08 colhido FILA-LIVRE sonda_e_script/r.rc (18:08 rc=0): script conferido, transacao READ ONLY; roda na copia de ensaio em logs/FILA-LIVRE/sondas_1312e/
+- 18:07 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_m9/r.rc (18:06 rc=0): 138 IDs conformes; bloqueia 1, so a prova dos tres selos na main. Ensaio da juncao da m9 sobre af62b1756: sem conflito, test_leis_indice, test_mapa_juizes e test_inventario_gerador rc=0 (logs/SELOS-DE-HOST-VERMELHOS-NO-MAIN/ensaio_juncao_m9/). Repetir sobre a main que sair da cadeia de pousos; producao [nao verificado]
 #### FANTASMAS-CRONICOS-1212-1312 (logs/FANTASMAS-CRONICOS-1212-1312/sonda/r.md; amostra conferida: crons.py:392 e :397, BACKLOG, os dois comandos)
 | pergunta | 91 do reconciliar_fantasmas | 10 do fechar_chamados_ausencia |
 |---|---|---|
