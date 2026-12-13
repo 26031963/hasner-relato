@@ -4118,6 +4118,11 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 07:58 INTERVALO-ABAIXO-DO-MINIMO-1112-0912: opus final NOVO aprovou a arvore afa0fbbf0 com 0 bloqueio e 7 itens de fila; falta so a liberacao do B3 pelo Ronald
 - 08:03 colhido DP-LOTE-SEM-TRAVA construtor_c3b/r.rc (07:56 rc=0): cron de alertas na ordem comum, commit 345218c30; a busca achou a mesma classe na saida informada pela triagem; c3c no ar para fechar a classe
 - 08:03 colhido O308 recorte_c4/r.rc (07:58 rc=0): volta verde, candidata 70 OK, base 13F+1E, 7 de 7 mutantes mortos; verificador no ar
+- 08:09 colhido SAIDA-NOTURNA-NO-DIA-CERTO laco_c50/r.rc (08:03 rc=0): DECIDIDO PELA LEI L-004, L-007, L-061, L-085 e L-130: REDUZIR ESCOPO -- sai a recusa antecipada de data do Resolver e de validar_pergunta; o veto volta a morar so em materializacao.py::_materializar_uma; referencias conferidas na fonte | contestavel
+- 08:09 PUXADA SAIDA-NOTURNA-NO-DIA-CERTO -> vaga Codex: construtor_c51 com a lista fechada do laco
+- 08:09 colhido SELOS-LENTOS medida_o6/r.rc (08:03 rc=1): vagas 230 s e B3 242 s dentro do teto; censo 301 s rc=124 fora
+- 08:09 decisao tecnica SELOS-LENTOS (PARADA 5): o selo do censo se divide em dois arquivos com os 168 mutantes e todos os casos preservados; teto de 300 s intocado; construtor opus o7 (petrea)
+- 08:09 DESPACHO SELOS-LENTOS: o7 -> opus
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
