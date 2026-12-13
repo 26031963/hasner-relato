@@ -3693,6 +3693,28 @@ DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script
 - 00:04 DECIDIDO PELA LEI L-097 emendada + corte 24/11 08:30: caso 4b = 236 trabalhados, 146 de base, ponta de 90; o 146 do teste era a regra anterior. DECIDIDO PELA LEI L-115 (2b) + L-087: caso G = 60 aberto, a marca interna so e miolo quando a celula nao tem batida sobrando. A ata legada segue 419. A data civil sai de `_saida_efetiva` | contestavel
 - 00:29 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN confere_1312_0010e/r.rc (00:26 rc=0): verde, recibo gravado; (1) e (2) do aval VERMELHO-DE-BASE-HOST-1312-0010 registrados junto do 0612-2210 no PROMPTS. CENSO ate 00:28 na main 07659dc8a, mesma montagem e caminho (censo_1312/censo.tsv, segue crescendo com a bateria da LIMPEZA-1): 4 vermelhos com rc e saida iguais aos da candidata -- test_codex_limite, test_baixa_diferida_host, test_alarme_vigia_a_sessao, test_atomicidade_da_porta; test_censo_antes_da_vaga=124 fora (SELOS-LENTOS). PRIMEIRA FATIA: test_codex_limite (escreve em logs/ da raiz, so leitura na jaula) -> opus construtor_l1, so o selo. Alarme: o arquivo guardado sai na LIMPEZA-2, e o selo junto. Atomicidade: as violacoes moram em app/, fora do aval, fica registrada. Baixa diferida -> Codex leitura_baixa decide apagar ou curar
 - 00:43 DESPACHO PAR-PELO-TURNO: construtor_he_c17 (so testes), verif_he_c16 -> Codex. DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l1b, verif_l2 -> Codex. PUXA LIMPEZA-1-1212-0850 -> ATOMICIDADE-PORTA-NO-MAIN: o selo dela e vermelho na main e o diff da LIMPEZA-1 cruza o que ele le
+- 01:25 colhido RAIOX-DIAS-DERIVA verif_c5/r.rc (01:15 rc=0): bloqueia 1 (o detalhe de ferias conta com len proprio ao lado da coluna que le a funcao); procedente pela UMA contagem do DESTRAVA-0303-0645. Fila: custo por retido, relogio interno de classificar_export
+- 01:25 colhido RAIOX-DIAS-DERIVA recorte_c5/r.rc (01:20 rc=00): volta, candidata, RED na base e 5 mutantes
+- 01:25 DESPACHO RAIOX-DIAS-DERIVA: construtor_c6 -> Codex construtor
+- 01:25 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c44/r.rc (01:19 rc=0): duas leituras como a main; obra remontada sobre a main em 66757f5bd; no ar recorte_c44 e depois verif_c44
+DESPACHO SAIDA-NOTURNA-NO-DIA-CERTO: verif_c44 -> Codex verificador
+- 01:25 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l2c/r.rc (01:20 rc=0): matriz 12/12 em /tmp, dois mutantes mortos, jaula verde; commit 29d2c0452
+DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
+- 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
+- 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
+- 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
+- 01:19 decisao tecnica (PARADA 5; RAIAS 5): o produto pousa antes dos instrumentos -- INTERVALO remontada direto sobre a main 07659dc8a (6f31b2766, mesmo diff da f1320a6d9), inteira de pouso na pista
+- 01:19 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 recorte_c41m/r.rc (01:18 rc=00): volta, candidata, REDs e mutantes verdes, copia limpa
+- 01:18 DESPACHO ATOMICIDADE-PORTA-NO-MAIN: volta_c3 -> VM/pista; verif_c3 -> Codex
+- 01:18 colhido ATOMICIDADE-PORTA-NO-MAIN construtor_c3/r.rc (01:17 rc=0): c3 136cb08ea, atomic(savepoint=False) nos 12 blocos, recusas depois da trava, tetos intocados
+- 01:17 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l1f -> Codex; l3 (test_codex_sonda) -> opus construtor
+- 01:17 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN laco_l1e/r.rc (01:16 rc=0): DECIDIDO PELA LEI-AKITA 1, 5 e 6: continuar, repondo a guarda de HEAD | contestavel; l1f b3c9e86b2 verde limpa, com atributo hostil e na jaula, e vermelha sem repositorio
+- 01:14 DESPACHO SAIDA-NOTURNA-NO-DIA-CERTO: c44 -> Codex construtor; SELOS-DE-HOST-VERMELHOS-NO-MAIN: l2c -> Codex construtor, laco_l1e -> Codex leitura
+- 01:14 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1d 1 e verif_l1e 1, mesmo selo; l1 sem construtor ate a leitura decidir
+- 01:14 decisao tecnica (PARADA 5) SAIDA c44: o lote nao e guardado em nome; foto e falta de instante leem cada uma a sua projecao, como a main ja faz
+- 01:14 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c43/r.rc (01:09 rc=0): parou na D5 (3 provas nao fecham com a tupla guardada em nome); nada mudado
+- 01:14 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1e/r.rc (01:12 rc=0): bloqueia 1 (checagem de HEAD da raiz saiu); procedente
+- 01:14 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l2b/r.rc (01:08 rc=0): bloqueia 1 (.esteira presente com .git em arquivo nao era varrida); procedente
 - 01:11 DESPACHO PAR-PELO-TURNO: c18 -> Codex construtor (pontas liquidas, recorte do aberto, porta do TXT com C9, dois pontos a provar por RED); verif_l1e -> Codex
 - 01:11 DECIDIDO PELA LEI RAMO2-LEI-A-0303-0755: no feriado a heranca abaixo de 6 h vence tambem na troca de vinculo (o exemplo do corte e a propria virada, 240+300); a L-132 vale fora do feriado | contestavel
 - 01:11 triagem PAR-PELO-TURNO c17: descartado banco do C9 (aval PAR-C9-BANCO-0712-1438, o C9 segue no banco) e feriado na virada (linha acima); os dois vao ANEXOS ao opus final; o resto procedente na c18
