@@ -3688,6 +3688,12 @@ DESPACHO [nome]-NA-IMPRESSAO, NASCE-EM-ENTREGUE, PERGUNTA-DUPLICATA-1110: script
 - 20:27 colhido CADEIA-DO-CONTRATO-20 mede_c7/r.rc (20:25 rc=0): medida completa em prod, so leitura. A (ata de sobras): 09 e 10 diferem so no diagnostico (154 e 138 colabs na empresa 2), 11 = 0, 12 = 2 dias de 1 colab. B (tipo fora do mapa): 305 colabs dependem do codigo, o que nao prova resposta errada; Codex responde a ENTRADA-DE-OBRA em entrada_c7.
 - 20:47 colhido DIA-DA-BATIDA-JUIZ-UNICO inteira_a32/r.rc (20:44 rc=0): verde sobre a arvore da PAR; remonta sobre a main.
 - 21:00 colhido EV-NA-BRECHA-1611 entrada_c1/r.rc (20:59 rc=0): ENTRADA-DE-OBRA nao abre obra autonoma. Destinos: soma x desenho -> MOTOR-LE-O-TURNO; placar R1, R32 e R63-64 -> APOSENTA-ORACULO-1112-1645; R51 e R74 -> O73; pilula E4 fechada na O74, sobra aviso no wizard. Alcance na frota ainda nao medido.
+- 21:42 colhido PAR-PELO-TURNO recorte_he_c10/r.rc (21:40 rc=1): 40 vermelhos em 20134. A conta voltou a da main, e sobraram gabaritos que a propria PAR tinha escrito com o desconto de 60 min; mais a catraca do turno (9 para 8), o ruff e um nome de variavel. DESPACHO PAR-PELO-TURNO: he_c11, sem tocar o motor, o que nao fechar volta como achado -> Codex construtor. O DIFF de dinheiro da he_c10 segue no ar como leitura de impacto; o do pouso se refaz na arvore final.
+- 21:39 colhido SAIDA-NOTURNA-NO-DIA-CERTO inteira_c38/r.rc (21:37 rc=1): 18 vermelhos em 20005, duas classes: 8 pelo alcance do fato ocupado que le a pergunta crua (juizes.py:2003, L-130 pede a composta), 10 por duble de teste sem o contador novo. DESPACHO SAIDA-NOTURNA-NO-DIA-CERTO: c39, so isso -> Codex construtor.
+- 21:38 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 construtor_c39/r.rc (21:36 rc=0): 59f21fb10, leitor de hora do cadastro no lugar da lista a mao, diff lido inteiro; recorte_c39 no ar com 51 mutantes.
+- 21:38 colhido COPIAR-TIPO-PERDE-HORARIO entrada_c2/r.rc (21:37 rc=0): NAO ABRE (ENTRADA-DE-OBRA 2). A 366 tem sabado 07h-11h proprio e a origem nao tem; a 357 (vinculo encerrado 09/08) tem mapa proprio; 0 colab com perda provada. O defeito do codigo e real: vai como complemento da TIPOESCALA-SEM-TRILHA, mesma funcao.
+- 21:37 AVAL LIMPEZA-1-DESTRAVA-1212-2130 recebido. DESPACHO LIMPEZA-1-1212-0850: conferencia contra os vivos -> Codex verificador | depois fatia 2 (12 scripts) -> Codex leitura | remontagens -> sessao | opus final -> opus.
+- 21:37 colhido EV-NA-BRECHA-1611 sonda_r2/r.rc (21:35 rc=124): passou de 25 min; o container seguiu vivo contra o banco de prod e foi parado pela sessao (so leitura). Inteiro so empresa 2 comp 11: 783 colabs, 24273 colab-dias, perda provada (`ausente`) em 19 dias, 9 colabs, 101,5 h; 5877 dias sem identidade na grade, sem veredito. As outras 5 partes [nao medido]: vao na sombra, depois do DIFF da PAR.
 - 21:35 colhido COPIAR-TIPO-PERDE-HORARIO entrada_c1/r.rc (21:35 rc=0): 11 copias em prod, 8 divergem da origem, 3 colabs vigentes; so a 366 (1 colab) difere em horarios_por_dia. Falta a pergunta 2 da ENTRADA-DE-OBRA (dinheiro errado ja exportado?): entrada_c2 -> Codex sonda.
 - 21:32 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 recorte_c38/r.rc (21:31 rc=1): 1 falha em 20011, test_MORDE_a_ordem_do_turno_tem_UM_dono, criada pela c38 (chaves de marco a mao em escala/models.py:727). DESPACHO INTERVALO-ABAIXO-DO-MINIMO-1112-0912: c39, so essa linha -> Codex construtor.
 - 21:32 colhido CADEIA-DO-CONTRATO-20 baixas_c1/r.rc (21:31 rc=0): baixa em RC1-3-FRACAO-14 e DASHBOARD-V2-ROTULO-A-MAO; LANCAR-AUSENCIA e O169 ja estavam fechadas; seguem abertas PERGUNTA-DUPLICATA (D8), O261-E-F5C (registro do juiz pede corte), TELA-6X1 e O142 (sem medida).
@@ -8746,6 +8752,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**12/12 21:40:45 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a591b1627e (435 car., na trilha privada)
 
 **12/12 21:24:40 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:91c064a415 (57 car., na trilha privada)
 
