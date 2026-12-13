@@ -4018,6 +4018,23 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 05:50 colhido SMOKE-PRAZO-CURTO-DEMAIS recorte_c1/r.rc (05:37 rc=00): verde.
 - 05:50 colhido SMOKE-PRAZO-CURTO-DEMAIS verif_c1/r.rc (05:40 rc=0): bloqueia 1, procedente: perdeu-se a prova do alarme com saldo curto. c2 no ar, so um teste novo com relogio controlado.
 - 05:50 PUXADA O308 c3 -> vaga Codex | SMOKE-PRAZO-CURTO-DEMAIS c2 -> vaga Codex
+- 06:14 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l6g/r.rc (05:43 rc=0): l6g 5816f4a28 commitada
+- 06:14 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l6g/r.rc (05:57 rc=0): verificador verde, C16 vermelho na base e verde na candidata; todas as fatias prontas para o comboio de instrumentos
+- 06:14 colhido LOST-UPDATE-AUSENCIA DOSSIE/r.rc (05:50 rc=0): dossie fechado, 10 transicoes na matriz
+- 06:14 colhido DESLIGADO-PORTA-DO-CHAMADO retoma_1312/r.rc (05:51 rc=0): 3 bloqueios na c17; refazer o recorte sobre a main, com os 29 trechos como mapa
+- 06:14 colhido SMOKE-PRAZO-CURTO-DEMAIS construtor_c2/r.rc (05:54 rc=0): c2 a9467605d commitada, recorte e verificador no ar
+- 06:14 colhido O308 construtor_c3/r.rc (05:58 rc=0): c3 3a73bf7ab commitada, recorte e verificador no ar
+- 06:14 colhido PAR-PELO-TURNO construtor_he_c22/r.rc (06:01 rc=0): passo 3 commitado 7a438f1cb (um escritor da particao, 16 testes novos, 10 mutantes); volta da suite no ar
+- 06:14 superado PAR-PELO-TURNO recorte_he_c21b/r.rc (06:09 rc=superado): volta da c21b 20178 testes, 5 vermelhos: 3 do gabarito que a c22 ajusta, 1 intermitente de 01/11 e 1 de tipagem, os dois na c22b; 4 de 4 mutantes julgados mortos; o resto cancelado pela volta nova
+- 06:14 colhido SAIDA-NOTURNA-NO-DIA-CERTO inteira_c49b/r.rc (05:59 rc=0): 20028 testes OK na arvore ab1baf3bb
+- 06:14 DECISAO TECNICA LOST-UPDATE-AUSENCIA (PARADA 5): trava so a linha da Ausencia, na ordem que decidir e o H06 ja usam; a ordem global Colaborador x Ausencia segue na fila MAPA-TRAVAS (aval H12H06-B-SIMPLES) | contestavel
+- 06:14 PRE-APROVADO cancelar volta superada: job 1213060110 da PAR na pista3 (mutante da c21b), log logs/PAR-PELO-TURNO/recorte_he_c21b
+- 06:14 DESPACHO PAR-PELO-TURNO: he_c22b -> Codex construtor (tipagem do par, proposta sobreposta no intermitente, teste da porta removida)
+- 06:14 PUXADA PAR-PELO-TURNO -> vaga 1
+- 06:14 DESPACHO LOST-UPDATE-AUSENCIA: c1 -> Codex construtor, brief pronto, entra quando o portao abrir as 07:30
+- 06:14 DESPACHO AVISO-ABONO-EM-DIA-TRABALHADO: dossie -> Codex leitura
+- 06:14 DESPACHO HOLERITE-SHARE-WEBVIEW: dossie curto -> Codex leitura
+- 06:14 DESPACHO DESLIGADO-PORTA-DO-CHAMADO: fatias e brief da menor -> Codex leitura
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
