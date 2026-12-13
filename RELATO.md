@@ -1,9 +1,8 @@
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:25 (rotulo DECISOES corrigido)
 
 PAREI: censo-AUSENCIA-EFEITO-POS-SALVAR-FILA | espera Codex -- RESPONDIDA por construtor_c1/brief.md 21:23 (formato do censo corrigido)
-AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 74% antes, 74% depois; detalhe na secao Disco do ESTADO
 
-PAREI: ! INTERVALO-ABAIXO-DO-MINIMO-1112-0912 | espera Ronald: libera B3 so para a arvore 66459a9068efaf13b60d339887da3a888ee72541 (c41n, commit 6f31b2766). O desenho ja foi respondido (DESENHO-INTERVALO-1212-1225), o opus final novo aprovou com 0 bloqueios e a inteira deu 20045 verdes; o B3 recusou o merge 2 vezes (03:07 e 03:13) porque a reprovacao de 11/12 esta nos transcripts da sessao 5cf47e5b e ele so le os da sessao atual (bin/disjuntor.py:1346). Main intacta em 07659dc8a. So a obra para; a fila segue.
+PAREI: ! INTERVALO-ABAIXO-DO-MINIMO-1112-0912 | espera Ronald: libera B3 para a arvore que o opus final NOVO aprovar sobre a main c3f1a165d (a 66459a9068ef, aprovada, ficou velha com os tres pousos das 04:02). O desenho ja foi respondido (DESENHO-INTERVALO-1212-1225); o codigo da c41n nao muda, entra junto so a fixture do selo do calendario.
 
 RESPONDIDA por retomada pos-clear (17:54): PAREI: ! CLEAR | espera Ronald
 DESENHO CRON-NAO-CABE-SOMBRA-87-MIN: lei=juiz unico pergunta=a grade da c26, com a duracao medida como fonte unica de horario e prazo (corte B6, app/config/crons.py:115), solta o merge? sim, so a arvore 1419be8df4fb0533b04d05e4412dab62cb624b15 -- aval CRON-LIBERA-B3-1212-1720
@@ -3896,6 +3895,15 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 04:09 DESPACHO FILA-LIVRE: entrada das 13 obras livres -> Codex leitura (entrada_1312_p1); construtor so depois da sonda de cada uma.
 - 04:10 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN provas_l5c_l8b/r.rc (04:09 rc=0): o selo do disjuntor inteiro da l8b sai verde na jaula em 683 s; handoff, suite uma vez e hook com par base e candidata gravado. Falta o par do placar da l5c, no ar em provas_l5c_placar.
 - 04:10 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN provas_l5c_placar/r.rc (04:10 rc=0): par do placar gravado na mesma jaula. Triagem do verif_l5c: a redirecao numerica ja escapava na main (test_placar_conta_o_retido_do_lastro.sh:405, linha que o diff nao toca) e vai a fila; a prova que faltava agora existe. Conferencia de fecho no ar em verif_l5c_fecho.
+- 04:12 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN laco_l8b/r.rc (04:10 rc=0): DECIDIDO PELA LEI (LACO): a l8b se parte em uma fatia por selo; dos oito pontos, quatro sao regressao, tres sao item nao cumprido e um e fila. Construtor opus l8c na copia nova com os quatro selos independentes. contestavel
+- 04:12 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l7e/r.rc (04:11 rc=0): bloqueia 1, a contagem e conferida como trecho e onze passaria por um. LACO dispara (l7d 1, l7e 1, mesmo arquivo): decisao no ar em laco_l7e, sem construtor novo ate la.
+- 04:12 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: l8c -> opus (selos da lista fechada) | laco_l7e e verif_l5c_fecho -> Codex
+- 04:15 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l5c_fecho/r.rc (04:12 rc=0): VERDE. Fatia l5c (9a38f84fa) pronta para o comboio de instrumentos, com a fila registrada no laudo.
+- 04:15 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 calendario_medida/r.rc (04:14 rc=0): test_calendario verde nas 6 rodadas, isolado e na classe, com e sem a INTERVALO. As 94 consultas so apareceram na inteira do comboio 1: o que varia e estado herdado. Sonda que planta cada suspeito no ar em calendario_estado, arvore descartavel sobre a main.
+- 04:17 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 calendario_estado/r.rc (04:15 rc=0): calendario faz 53 consultas com a resposta no passado e 94 com a resposta carimbada depois do GET, o numero exato do vermelho do comboio 1. Nao e da INTERVALO: a fixture do selo grava a resposta no relogio da maquina. O que fez o relogio recuar na pista3 fica [nao verificado].
+- 04:17 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN laco_l7e/r.rc (04:14 rc=0): DECIDIDO PELA LEI (LACO): continuar, uma linha, contagem conferida por inteiro. Construtor l7f no ar. contestavel
+- 04:17 DESPACHO SELO-PERFORMANCE-RESPOSTA-NO-FUTURO: construtor c1 -> Codex (bug provado que travou pouso de produto; teto 55 intocado)
+- 04:17 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: l7f -> Codex construtor
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
@@ -9121,6 +9129,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 04:13:03 disjuntor (NEGOU MODELO)** -- agente principal -- Agent general-purpose -- alvo sha1:935ee1ff73 (40 car., na trilha privada)
 
 **13/12 03:17:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:67370dcaca (581 car., na trilha privada)
 
