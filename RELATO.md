@@ -3820,6 +3820,17 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 03:19 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l4c/r.rc (03:12 rc=0): 4 selos mudados, falta a prova fora do sandbox
 - 03:19 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l5b/r.rc (03:15 rc=0): verde do construtor, falta a prova pareada e o verificador
 - 03:19 colhido SELOS-LENTOS construtor_o3/r.rc (03:12 rc=0): E1 a E5 curadas, commit 6e4d15686; falta volta, verificador e medida
+- 03:26 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l6b/r.rc (03:19 rc=0): entregue no 2bbe64255; os tres esmeris seguem vermelhos so pela divida de app/, que tem linha propria (ORFAOS-DOS-CENSOS-DE-HOST)
+- 03:26 colhido SAIDA-NOTURNA-NO-DIA-CERTO recorte_c45/r.rc (03:19 rc=10): volta vermelha, 11 falhas e 2 erros em 19995 testes, quatro causas, todas da obra; c46 no Codex
+- 03:26 colhido SAIDA-NOTURNA-NO-DIA-CERTO verif_c45/r.rc (03:19 rc=9): nao rodou, a volta veio vermelha
+- 03:26 colhido FILA-LIVRE leitura_1312_p1/r.rc (03:19 rc=0): obras a abrir, comeca em CARD-SEM-DIA-OFERECE-FORMULARIO
+- 03:26 colhido FILA-LIVRE leitura_1312_p2/r.rc (03:20 rc=0): oito obras a abrir e cerca de 22 para baixa sem construtor
+- 03:26 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN provas_l8/r.rc (03:22 rc=0): prova pareada pronta, verificador rodando
+- 03:26 Comboio de produto sem a INTERVALO montado (RAIOX, AUSENCIA, ATOMICIDADE; topo 800e4d5fc) e na pista 2, job 1213032309_800e4d5f: os tres nao dependem dela e nao esperam o B3 (PARADA 5)
+- 03:26 DISPARO DO LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l7: mesmo selo, 1 e 1 bloqueio; Codex leitura em laco_l7 decide antes de construtor novo
+- 03:27 DECIDIDO PELA LEI LEIS-2711-1610 (B) (intermitente=main): na PAR o intermitente com marco fica como na main (720, recorte 30, na figura 19:00-07:30); o corte especifico vale sobre o geral da cauda que vira, que nao o cita | contestavel
+- 03:27 DECIDIDO PELA LEI L-132, L-085 e L-097 emendada: CONTRATO v2 da PAR mantem as tres respostas de 03:03; o sim no feriado com dobra paga o par inteiro menos o indenizado | contestavel
+- 03:27 DESPACHO PAR-PELO-TURNO: reconferencia do CONTRATO v2 e plano de construcao da he_c20 -> Codex leitura (confere_contrato2); construtor so depois dela
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
