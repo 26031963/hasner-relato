@@ -3946,6 +3946,14 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 04:53 DESPACHO PAR-PELO-TURNO: autopsia dos 72 vermelhos da c21 -> Codex leitura
 - 04:53 PUXADA O175 -> vaga Codex construtora (logs/O175/construtor_c1); amostra do dossie conferida em dia_pago.py:748 e fechamento.py:1827
 - 04:53 DESPACHO O175: dossie, construtor c1 -> Codex | opus final -> opus
+- 04:57 colhido O308 construtor_c1/r.rc (04:51 rc=0): diff lido, commit 0bc5d803a, recorte_c1 no ar com verif_c1 encadeado.
+- 04:57 colhido DP-LOTE-SEM-TRAVA DOSSIE/r.rc (04:50 rc=0): 0 perguntas de lei; a PAR (c3f1a165d..dd6b2dc41) nao toca nenhum dos quatro arquivos, entao abre agora.
+- 04:57 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_l10/r.rc (04:51 rc=0): commit 2ca31dd59, prova pareada e verif_l10 no ar.
+- 04:57 DESPACHO DP-LOTE-SEM-TRAVA: construtor_c1 -> Codex | leitura final -> opus. PUXADA DP-LOTE-SEM-TRAVA -> vaga 2.
+- 04:57 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: l6e -> Codex (verif_l6d procedente: o C16 passava com o juiz apagado; falso verde criado pela propria fatia). PUXADA SELOS-DE-HOST-VERMELHOS-NO-MAIN -> vaga 3.
+- 04:59 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l10/r.rc (04:58 rc=0): bloqueia 2, os dois por a fixture ler TMPDIR; prova pareada boa (trava vencida rc 1 na main, rc 0 na fatia; furo rc 0 nas duas).
+- 04:59 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: l10b -> Codex (molde fixo em /tmp, o bloco de recusa sai). PUXADA SELOS-DE-HOST-VERMELHOS-NO-MAIN -> vaga 4.
+- 04:59 colhido FILA-LIVRE sondas_1312/r.rc (04:24 rc=0): decisao registrada, PROXIMO atualizado.
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente

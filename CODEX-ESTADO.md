@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 04:51** · publicado em **13/12/2026 04:52** (UTC-3)
+> Ultima resposta processada: **13/12/2026 04:58** · publicado em **13/12/2026 04:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 04:58 · sessao 3b6e790c8798 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
+
+RESUMO: bloqueia 2 | proximo: corrigir a resolução de TMPDIR e preservar o caso job-vivo | onde: bin/tests/test_rc_sem_colher_trava_vencida.sh:8
+
+## BLOQUEIO
+
+1. **A recusa de `TMPDIR` pode ser contornada por um link seguido de `..`.** O `cd` lógico resolve o `..` antes de `pwd -P` mostrar o caminho físico. Em `bin/tests`, usei `TMPDIR=/proc/self/cwd/..`: `cd -P` confirmou que o destino físico era `bin/`, mas o selo passou `/proc/<pid>/tv1b-fixture.XXXXXXXX` ao `mktemp` simulado. A recusa foi pulada. Com um atalho equivalente sob um diretório gravável, o selo pode medir e sair 0 usando outro destino. Esse rc 0 completo fica [nao verificado]. `bin/tests/test_rc_sem_colher_trava_vencida.sh:8`, `bin/tests/test_rc_sem_colher_trava_vencida.sh:13`.
+2. **Um `TMPDIR` gravável com espaço muda o caso `job-vivo`.** O selo põe o caminho absoluto da fixture no `argv` do `sleep`. Na sondagem sem criar arquivos, o regex do juiz reconheceu o processo com `/tmp/selos-host/...` e perdeu o mesmo processo com `/tmp/selos host/...`. Nesse cenário, a trava vencida pode sair com rc 3 onde o controle exige 0. A base construía esse caminho sob `bin/`, sem depender de `TMPDIR`. `x_diff.txt:17`, `bin/tests/test_rc_sem_colher_trava_vencida.sh:109`, `bin/tests/test_rc_sem_colher_trava_vencida.sh:137`, `bin/rc_sem_colher.py:187`, `bin/rc_sem_colher.py:637`.
+
+## Demais verificações
+
+- **Traps.** Ambos são armados depois da atribuição bem-sucedida. `${VAR:?}` barra valor vazio ou ausente antes de chamar `rm`. As aspas preservam um argumento único. O furo mantém `--`, e a trava recebe um caminho absoluto. `bin/tests/test_furo_encadeado_ao_cartorio.sh:3`, `bin/tests/test_furo_encadeado_ao_cartorio.sh:6`, `bin/tests/test_rc_sem_colher_trava_vencida.sh:7`, `bin/tests/test_rc_sem_colher_trava_vencida.sh:18`.
+- **Instrumento e rc.** A trava continua carregando `bin/rc_sem_colher.py` e comparando rc e saída dos 24 casos com os mesmos argumentos do juiz. A opção `--sem-mutantes` sai depois dessas comparações. Para `bin/` direto e `bin/tests`, a sondagem devolveu rc 1 com os dois diagnósticos antes de alcançar `mktemp` ou Python. A recusa explícita e a falha de criação saem com rc 1. `bin/tests/test_rc_sem_colher_trava_vencida.sh:9`, `bin/tests/test_rc_sem_colher_trava_vencida.sh:20`, `bin/tests/test_rc_sem_colher_trava_vencida.sh:120`, `bin/tests/test_rc_sem_colher_trava_vencida.sh:125`, `bin/tests/test_rc_sem_colher_trava_vencida.sh:154`.
+- **Caminho antigo.** A busca na cópia achou `tv1b-fixture` só no novo `mktemp`. A limpeza usa `tmp`, o varredor percorre `*.sh`, a suíte chama `test_*.sh` e a regra de ignore é genérica para `logs/`. `bin/tests/test_rc_sem_colher_trava_vencida.sh:13`, `bin/tests/test_rc_sem_colher_trava_vencida.sh:18`, `bin/tests/test_rm_com_guarda.sh:44`, `bin/suite_impacto_host.sh:7`, `.gitignore:53`.
+- **Mutantes.** O varredor deu rc 0 nos dois selos e rc 1 na linha exata de cada guarda retirada em memória. Para a fixture devolvida a `bin/`, a entrega registra falha por localização em raiz gravável e falha de `mktemp` antes do Python em raiz só leitura. Os três mutantes internos registram os desvios esperados, e o código exige rc e saída exatos antes de imprimir `MORTO`. A aplicação dos patches de `app/mutantes_l10/` fica [nao verificado]. `bin/tests/test_rm_com_guarda.sh:55`, `x_entrega.md:28`, `x_provas.txt:42`, `bin/tests/test_rc_sem_colher_trava_vencida.sh:170`.
+
+## FILA
+
+- O varredor de `bin/` inteiro ainda dá rc 1 com 43 ocorrências na cópia. A entrega registra 45 na base. A execução integral da suíte fica [nao verificado]. `bin/tests/test_rm_com_guarda.sh:65`, `x_entrega.md:7`, `bin/suite_impacto_host.sh:13`.
 
 ## 13/12 04:51 · sessao f610f6a2a9eb · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
 
@@ -551,21 +571,4 @@ RESUMO: bloqueia 3 | proximo: restaurar a medição do bin real, testar o juiz n
 
 **FILA.** O auxiliar Python de Espera pode retornar `1` e o instrumento seguir. Os plantios `.sh` podem passar mesmo com essa parte da varredura inoperante. É a falha herdada já registrada no laudo anterior. A dívida dos três esmeris continua visível e separada das falhas de plantio. `bin/selo_espera_por_processo.sh:45` · `bin/tests/test_selo_espera_processo_morde.sh:24` · `x_laudo_anterior.md:17` · `x_entrega.md:25`
 
-## 13/12 04:22 · sessao 2861c71ab5b1 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
-
-RESUMO: verde | proximo: Code e Opus verificarem o delta e as provas | onde: bin/tests/test_hora_da_secao_nao_e_futura.sh:166
-
-**RED-CERTO.** Troquei em memória `vistos += 1` por `vistos += 11` na `julga`. O selo da base saiu verde (`rc=0`, 12,14 s) e reportou 22 títulos no RELATO. Com D1 isolada, `git real: passado no mesmo dia (-120 min 00 s)` derrubou o mutante (`rc=1`) ao receber 11 em vez de 1. No selo final, `data no inicio 24/10: passado` derrubou o mesmo mutante (`rc=1`). `bin/tests/test_hora_da_secao_nao_e_futura.sh:106`, `:166`, `:212`, `:270`, `:273`
-
-**RELATO.** O selo completo saiu `rc=0`, com 2 títulos julgáveis e 0 no futuro, em **12,39 s** com a raiz protegida por Landlock e **12,81 s** com a raiz gravável. Sob Landlock, a escrita ficou restrita ao fixture temporário e a `/dev/null`. O fixture foi removido. A cópia segue na base `30d56a2da835ab3f14b462275750b2821812b90b` com apenas o diff do selo. `bin/tests/test_hora_da_secao_nao_e_futura.sh:18`, `:19`, `:110`, `:311`
-
-**D1 e D2.** As 16 asserções de contagem agora exigem o prefixo `hora_da_secao: ` e a quebra de linha final. A comparação estrutural confirmou que `julga`, `confere` e todos os casos foram preservados. Cada trecho novo contém o trecho anterior, de modo que uma saída já rejeitada continua rejeitada. `bin/tests/test_hora_da_secao_nao_e_futura.sh:51`, `:122`, `:166`
-
-As outras 15 asserções ajustadas ficam no mesmo arquivo.
-
-- **Git real** — passado (`:221`), rascunho pontual (`:225`), rascunho futuro (`:229`), rascunho legado pontual (`:234`), rascunho legado futuro (`:238`), futuro (`:244`) e futuro na linha 10389 (`:253`). [Selo, linha 221](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-041712/bin/tests/test_hora_da_secao_nao_e_futura.sh:221)
-- **Blame simulado** — matriz das três formas (`:270`), travessão colado (`:276`), letra colada (`:279`), data declarada no título (`:284`), data do relógio para rascunho (`:297`), anterior ao marco inicial (`:300`), formato desconhecido (`:302`) e zero títulos (`:305`). Os dois casos de zero também derrubaram o mutante que imprime `10` quando `vistos == 0`, aceito na base. [Selo, linha 270](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-041712/bin/tests/test_hora_da_secao_nao_e_futura.sh:270)
-
-**Regressões.** `git blame -L 10282,10282` caiu no fixture curto. Interromper a leitura após a linha 10282 caiu em `git real: futuro na linha 10389`. Também saíram `rc=1` as variações que invertem passado ou futuro no mesmo dia e nas viradas de dia e mês, ignoram futuros de `+116` a `+120 min` ou de `+116 min 01 s`, comparam só o minuto, ignoram o teto do host, usam a autoria do `blame` no rascunho ou ignoram o rascunho legado. A equivalência literal com os sete mutantes históricos e a execução do contraexemplo `18:xx` ficam [nao verificado]. `bin/tests/test_hora_da_secao_nao_e_futura.sh:148`, `:210`, `:224`, `:233`, `:252`, `:267`, `:285`, `:293` · `x_laudo_l7e.md:5`, `:11`
-
-_2785 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2786 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
