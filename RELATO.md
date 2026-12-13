@@ -4269,6 +4269,14 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 11:34 LACO PAR-PELO-TURNO: porta_export.py bloqueava na he_c26b (7) e bloqueia na he_c27b (8); o Codex leitura decide entre continuar, reduzir e redesenhar antes de construtor novo
 - 11:34 DESPACHO PAR-PELO-TURNO: laco, triagem unica e contrato da he_c28 -> Codex leitura (laco_c27) | conferencia das citacoes e brief -> sessao | construcao -> Codex
 - 11:34 SELOS-LENTOS: linha do BACKLOG no contrato do aval 1115; fatia 2/2 registrada como SELOS-LENTOS-CENSO-300, sem vez ate 16/12 18:00, com o A/B medido; as duas copias do A/B removidas, patches guardados em logs/SELOS-LENTOS/ab_git
+- 11:49 colhido PAR-PELO-TURNO laco_c27/r.rc (11:46 rc=0): DECIDIDO PELA LEI CLAUDE.md 7b PARADA 3 (LACO) e L-095: REDUZIR a lista fechada de 10 curas; regua de pausa, realizado da grade e paridade da sombra seguem com os donos | contestavel. Citacoes conferidas em motor_calculo_v2.py:603, adaptador_motor.py:60-135, porta_export.py:412-418 e fechamento.py:981-990. Escolha tecnica dentro dela: faltando veredito em dia de competencia aberta, a lavra inteira do colaborador espera, com o motivo
+- 11:49 DESPACHO PAR-PELO-TURNO: he_c28 -> Codex construtor (brief com 10 curas, 105 vermelhos da volta e 24 da juncao; ruff e mypy localizados em motor_calculo_v2.py:21, :2084 e :2087)
+- 11:49 PUXADA PAR-PELO-TURNO -> vaga 1
+- 11:49 colhido DP-LOTE-SEM-TRAVA recorte_c4b/r.rc (11:46 rc=00): base com 28 falhas, c4_05 e c4_06 mortos; verif_c4 no ar
+- 11:43 colhido SELOS-LENTOS construtor_t1/r.rc (11:34 rc=0): teto de 420 s so do censo, RED pela lista inteira de chamadas e 8 mutantes mortos no relato do construtor. Candidata j1 = cf04fba7d (o8, o10 e teto sobre a main) em wt-opus-selos-lentos-114220; medida dos 3 selos no ar
+- 11:43 colhido SAIDA-NOTURNA-NO-DIA-CERTO construtor_c54/r.rc (11:37 rc=0): o estoque antigo saiu do esperado do carimbo. A sessao tirou do teste novo a leitura de bin/fio_estado.py, que o container da suite nao monta. Commit f2745f4de; volta, recorte com 6 mutantes e verificador encadeado no ar
+- 11:44 colhido DP-LOTE-SEM-TRAVA verif_c4/r.rc (11:43 rc=9) e recorte_c4/r.rc (rc=03): 20 mutantes mortos, candidata 113 OK; base, c4_05 e c4_06 sem veredito (MaybeEncodingError no runner paralelo). Os tres refeitos em um processo em recorte_c4b, com o verif_c4 encadeado
+- 11:44 CONFERENCIA DE VAGA: nenhum construtor andavel. PAR travada por laco_c27; SAIDA, LOST e DP-LOTE pelo proprio recorte; SELOS-LENTOS pela medida; FOLHA, MOTOR-LE-O-TURNO, INTERVALO, EV-NA-BRECHA e EC141 pelo pouso da PAR; COMPETENCIA-PAGA por PREVISTO-ZERADO, que espera a FOLHA; PUBLICADOR e ACORDA pela moratoria
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
@@ -9494,6 +9502,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 11:46:39 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f79b1753ad (321 car., na trilha privada)
 
 **13/12 10:44:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:92758f3939 (724 car., na trilha privada)
 
