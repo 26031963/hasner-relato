@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 20:51** · publicado em **13/12/2026 20:55** (UTC-3)
+> Ultima resposta processada: **13/12/2026 20:57** · publicado em **13/12/2026 20:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 20:57 · sessao 5a97aba564b4 · DP-LOTE-SEM-TRAVA · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 3 | proximo: alinhar a gravação do admin à ordem de travas e adiar o Web Push/FCM do repasse | onde: app/ponto/admin.py:18
+
+### BLOQUEIO
+
+1. **O POST fecha o ciclo do laudo c6a com lote e cron, mas cria um ciclo com o admin.** Lote, cron e POST agora pegam Colaborador antes de Disputa → Chamado → Justificativa. Já a edição do admin grava a Justificativa dentro da transação do formulário e o sinal tenta Empresa → Colaborador. Com célula existente e dia elegível, o POST pode segurar Colaborador esperando a Justificativa que o admin segura. Se o POST for a vítima, a exceção escapa da API. A porta administrativa é herdada e o par de concorrência com o POST é novo. Ocorrência, dinheiro errado, alteração de exportada e corrupção silenciosa [nao verificado]. `app/ponto/admin.py:18` · `app/config/urls.py:24` · `app/ponto/signals.py:204` · `app/ponto/services/cartorio.py:1081` · `app/api/views.py:1927` · `app/api/views.py:1952` · `app/ponto/services/justificativa.py:338` · `app/ponto/management/commands/processar_alertas_turno.py:397`
+2. **O aviso à supervisão do laudo c6b foi corrigido. O aviso ao colaborador ainda pode escapar do rollback.** A lavra chama o emissor, que repassa a cobrança e pode enviar Web Push/FCM antes do commit. O envio é herdado. A obra ampliou a janela com o `atomic` do item e a c7 também pôs o sinal do POST dentro da transação da justificativa e do vínculo. Uma falha posterior pode deixar o colaborador com aviso de revisão sem a disputa correspondente. O teste registra só o aviso à supervisão e troca os dois envios ao colaborador por mocks. Dinheiro errado, alteração de exportada e ocorrência real [nao verificado]. `app/ponto/services/cartorio.py:2110` · `app/ponto/management/commands/detectar_ausencias.py:815` · `app/chamados/services/disputa_emissao.py:1334` · `app/chamados/services/disputa_emissao.py:1933` · `app/ponto/tests/test_dp_lote_api_e_push.py:90`
+
+### FILA
+
+1. **Vínculos e cron.** O POST pode devolver `ok` com uma pendente nova apontando para o chamado, enquanto o ponteiro inverso continua na terminal anterior. A guarda do apontamento ainda lê a instância antes da trava. O cron confirma a criação antes de anunciar e apontar, mas `pos_20` já registrado impede nova tentativa após falha. São caminhos herdados, com vínculo inconsistente silencioso possível. Efeito em dinheiro ou exportada [nao verificado]. `app/api/views.py:1964` · `app/chamados/services/vinculos.py:81` · `app/ponto/management/commands/processar_alertas_turno.py:315` · `app/ponto/management/commands/processar_alertas_turno.py:410`
+2. **Decisão terminal.** Retorno e saída informada ainda podem repor `pendente`. A materialização pode aprovar uma terminal e gerar batida. São escritores de produção herdados. A mudança de estado é demonstrável no código. Efeito financeiro ou em exportada [nao verificado]. `app/ponto/services/regularizacao.py:93` · `app/ponto/services/triagem_batida.py:264` · `app/ponto/services/justificativa.py:505` · `app/ponto/services/justificativa.py:543`
+3. **Sinal de Batida.** Ausência e Justificativa preservam lavras anteriores com um savepoint por dia. Batida sob transação externa segue sem esse isolamento. A exposição é herdada. Resposta do chamador, escrita parcial efetiva, dinheiro errado e alteração de exportada [nao verificado]. `app/ponto/signals.py:104` · `app/ponto/signals.py:172` · `app/ponto/signals.py:184`
+
+### Demais verificações
+
+- **Campos e significados.** App, web, cron, retorno e triagem escrevem `colaborador`, `data_turno`, `tipo` e `descricao` na criação ou atualização. A auto-rejeição também escreve `descricao`. O histórico do app e o painel DP exibem esses dados. DP e automações escrevem `status`. Só a decisão humana preenche os carimbos de autor e hora e, na rejeição, `motivo_rejeicao`. O modelo carimba criação e atualização. Cartório lê atualização como fato novo, enquanto o card DP a usa como data da decisão em linhas terminais. Folha lê o dia da aprovada. `app/api/views.py:1952` · `app/api/views.py:2039` · `app/ponto/views.py:1687` · `app/ponto/views.py:1815` · `app/ponto/services/justificativa.py:317` · `app/ponto/models.py:162` · `app/ponto/services/cartorio.py:413` · `app/ponto/services/fechamento.py:871`
+- **Dia, texto e origem.** API, web e cron escrevem `chamado_origem`. O apontador grava `justificativa_relacionada` e `atualizado_em` no Chamado. DST lê os dois vínculos como união, a aprovação parte da origem e o fecho testa o ponteiro inverso. A busca lê módulo, estado vivo e dia pelo juiz existente, com prioridade à célula. O chamado de justificativa recebe texto e dia na abertura. A edição da justificativa atualiza o texto da própria linha. `app/ponto/services/justificativa.py:16` · `app/chamados/juizes.py:103` · `app/api/views.py:1935` · `app/ponto/views.py:1705` · `app/ponto/management/commands/processar_alertas_turno.py:399` · `app/chamados/services/vinculos.py:65` · `app/ponto/services/justificativa.py:54` · `app/ponto/services/justificativa.py:301` · `app/chamados/models.py:1333`
+- **Ordem e 400.** Aprovações, rejeições, materialização, DST, sync, triagem e retorno serializam pelo Colaborador. O formulário web também começa por ele. Ausência ordinária pega Empresa → Colaborador → Ausência. Edição de Célula pega Colaborador → Célula. A lavra do POST adia o trecho que precisaria pedir Empresa depois de Colaborador. O 400 ambíguo sai antes de escrita e libera as travas ao fechar a transação externa. O topo acrescenta três `SELECT`s de trava. Censo de outros ciclos e custo total [nao verificado]. `app/api/views.py:1927` · `app/chamados/models.py:3201` · `app/ponto/views.py:1636` · `app/ponto/views.py:1871` · `app/ponto/services/justificativa.py:150` · `app/ponto/services/justificativa.py:363` · `app/ponto/services/ausencia.py:75` · `app/ponto/portas/celula.py:701` · `app/ponto/services/cartorio.py:2426`
+- **Exceção no POST.** Se escapar antes do commit, voltam a justificativa, o vínculo, o chamado criado no ato e as escritas da lavra na transação. O sucesso de 200 fica depois do `atomic`. Na base, uma falha no apontamento podia deixar chamado e justificativa já gravados. Erro absorvido pelo sinal desfaz a lavra daquele dia e permite confirmar a justificativa. Se a linha já foi decidida, o POST cria outra pendente com `batida_entrada=NULL`, permitida pelas duas chaves. Tela exibida pelo app em falha [nao verificado]. `app/api/views.py:1927` · `app/api/views.py:1952` · `app/ponto/models.py:190` · `app/ponto/signals.py:104`
+- **Push da supervisão.** Uma chamada por passagem elegível do emissor, após o commit externo ou na hora em autocommit. Empresa, título, corpo e URL são os mesmos. Grupos e usuários são consultados na hora do envio, então a lista efetiva pode variar entre registro e commit. Exceção do envio registra `colab` no stderr. Falhas de Web Push tratadas internamente seguem a regra anterior. Entrega efetiva e envio único por chamado [nao verificado]. `app/ponto/management/commands/detectar_ausencias.py:787` · `app/chamados/push_utils.py:49` · `app/chamados/push_utils.py:89`
+- **REDs e selos.** As duas corridas caem na base e no mutante 01 pela espera no Colaborador. O 02 cai pelos `update_fields`; o teste mede as colunas escritas. Na base, a corrida isolada permite sobrescrever os quatro campos da decisão. No 03, preserva os campos mas devolve o ID antigo. Base e 04 permitem o aviso antes do rollback. O selo sem banco conserva dia da célula, dia declarado e ambiguidade, com dublês novos para o `atomic` e a releitura. Na base, a asserção nova de chamada à trava falha antes das antigas. O C10 conserva a virada e perdeu a checagem simulada da ordem, hoje coberta em SQL. O recorte relata 150 verdes e os quatro mutantes mortos. Primeira asserção executada, suíte completa e identidade Git da cópia [nao verificado]. `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:68` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:291` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:442` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:464` · `app/ponto/tests/test_dp_lote_api_e_push.py:106` · `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:138` · `app/ponto/tests/test_dia_batida_leitores_c10.py:267` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:1193` · `x_red.txt:2`
+- **Escopo.** A c7 reutiliza juiz e apontador e mantém a autenticação, o texto HTTP e a permissão do DP. O log do push ganha o ID solicitado. Na obra inteira, a contagem passa a deduplicar PK e distinguir já decididas, inexistentes e inválidas. Nova dispensa no selo sem banco [nao verificado]. `app/api/views.py:1898` · `app/api/views.py:1925` · `app/api/views.py:1972` · `app/ponto/views.py:1963` · `app/ponto/views.py:1974` · `app/ponto/management/commands/detectar_ausencias.py:800` · `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:143`
 
 ## 13/12 20:51 · sessao 25bd5e9b72e4 · PAR-PELO-TURNO · leitura · origem=Code
 
@@ -1457,63 +1482,4 @@ A troca confirmada pelos dois juízos vem primeiro. Sem troca, no mesmo vínculo
 
 [truncado em 20000 de 56873 caracteres]
 
-## 13/12 20:14 · sessao f8319bf57fbc · ESPURIA-TELA-RETRATADA-UM-JEITO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar a suíte com banco e o mutante c3 | onde: app/ponto/tests/test_retratada_um_jeito.py:247
-
-- **E1.** A sondagem busca só a PK de uma retratada do colaborador, sem filtro de data. Sem retratada, devolve `{}` em uma consulta. Com retratada, `marcacoes_cruas_por_dia` decide o dia. Mantive `.first()` para preservar o contrato do dublê do calendário. `app/ponto/services/marcacao_exibida.py:10` `app/ponto/tests/test_retratada_um_jeito.py:181` `app/ponto/turnos.py:3126` `app/chamados/tests/e3_lu3_apoio.py:16`
-- **E2.** Em memória, com o juiz real e a carga ORM dublada, o plantão 24×48 com entrada às 23h30 de 08/09 reclamou a saída das 01h de 10/09 para 08/09. O teste com banco fecha o mensal em D e confere o dia e o rótulo no calendário, no espelho web e nos quatro PDFs. Também compara presença, minutos e totais com os valores anteriores à inclusão da retratada. A execução com banco e os renders ficam **[nao verificado]**. `app/ponto/turnos.py:3239` `app/ponto/tests/test_retratada_um_jeito.py:75` `app/ponto/tests/test_retratada_um_jeito.py:118` `app/ponto/tests/test_retratada_um_jeito.py:247`
-- **E3.** O teste cadastra uma única retratada em D−45 e exige que ela fique fora das seis saídas. Em memória, a cura devolveu `{}` após três leituras simuladas. A c3 também devolveu `{}`, encerrando na primeira leitura. O teste com banco exige as três consultas para provar que a decisão chegou ao juiz. `app/ponto/tests/test_retratada_um_jeito.py:287` `app/ponto/turnos.py:3131` `app/ponto/turnos.py:3201`
-
-**E4. Consultas adicionais sobre a c3**, por colaborador com apenas a retratada antiga, bem fora da janela. A conta vem dos caminhos de leitura. SQL real **[nao verificado]**.
-
-| Saída | Consultas a mais | Onde |
-|---|---:|---|
-| Calendário | +2 | `app/colaboradores/services/calendario.py:361` |
-| Espelho web | +2 | `app/ponto/services/espelho.py:182` |
-| PDF mensal | +2 | `app/relatorios/pdf_espelho.py:271` |
-| PDF avulso | +2 | `app/relatorios/views.py:1155` `app/relatorios/pdf_espelho.py:741` |
-| PDF lote | +2 por coleta. +4 se coletar no mensal e repetir no informacional | `app/relatorios/services.py:265` |
-| PDF e prévia de rescisão | +0. A coleta já passa o mapa cru | `app/relatorios/pdf_espelho.py:264` `app/folha/services/rescisao.py:104` |
-
-As duas consultas leem o histórico cru e o apurável. Se houver marca viva na vizinhança, o custo adicional passa a +6 a +8 por coleta nos leitores que passam pela sondagem, conforme a carga de vínculos. O teto do calendário segue em 55. A medição da rota com retratada antiga fica **[nao verificado]**. `app/ponto/turnos.py:3131` `app/ponto/turnos.py:3171` `app/ponto/turnos.py:3211` `app/escala/alimentacao.py:148` `app/core/tests/test_selo_performance.py:260`
-
-**RED-CERTO.** O mutante abaixo restaura a c3. Em memória, ele apagou a saída D+2 do mapa e reduziu de três para uma as leituras da antiga. Essas são as condições que derrubam a asserção de dia de E2 e a de consultas de E3. O patch passou no `git apply --check`. `app/ponto/services/marcacao_exibida.py:13` `app/ponto/tests/test_retratada_um_jeito.py:271` `app/ponto/tests/test_retratada_um_jeito.py:294`
-
-```diff
---- a/app/ponto/services/marcacao_exibida.py
-+++ b/app/ponto/services/marcacao_exibida.py
-@@ -1,18 +1,26 @@
-+import datetime
-+
-+from django.utils import timezone
-+
-+
- ROTULO_RETRATADA = 'Marcação retratada'
- 
- 
- def retratadas_por_dia(colab, ini, fim, *, marcacoes_cruas=None):
-     """Retratadas por PK e pelo dia publicado pelo juiz da marcação. [nao verificado]
- 
--    Só o juiz recorta por dia: um turno pode incluir marcas fora da janela civil.
-     A rescisão já carrega a projeção crua para exibir também as marcas vivas.
-     """
-     if marcacoes_cruas is None:
-         from ponto.models import Batida
- 
-+        um_dia = datetime.timedelta(days=1)
-+        inicio = timezone.make_aware(datetime.datetime.combine(ini - um_dia, datetime.time.min))
-+        limite = timezone.make_aware(datetime.datetime.combine(fim + 2 * um_dia, datetime.time.min))
-         candidata = Batida.objects.filter(
-             colaborador_id=getattr(colab, 'pk', colab), retratada_em__isnull=False,
--        ).only('pk').order_by('pk').first()
-+            timestamp__gte=inicio, timestamp__lt=limite,
-+        ).order_by('pk').first()
-         if candidata is None:
-             return {}
-         from ponto.turnos import marcacoes_cruas_por_dia
-```
-
-Passaram 16 testes selecionados de Resolver e três catracas estáticas, estas com `unittest.TestCase` no lugar de `SimpleTestCase`. A suíte nova parou no import de `django.contrib`. Os ensaios de template e C11 encontraram módulos Django ausentes. Certificação com banco **[nao verificado]**. `app/ponto/tests/test_resolver_f1a_grade.py:62` `app/ponto/tests/test_resolver_passa_na_frente.py:378` `app/core/tests/test_medida_turno_do_par.py:506` `app/ponto/tests/test_retratada_um_jeito.py:5` `app/ponto/tests/test_resolver_f1a_grade.py:23` `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:294`
-
-_3155 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3156 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
