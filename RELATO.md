@@ -5223,6 +5223,17 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_m9 -> Codex verificador
 DESPACHO RC1-1-AUSENCIA-SEM-COMPROVANTE: c1 -> Codex construtor
 DESPACHO FILA-LIVRE: sonda da RC1-5 -> Codex leitura escreve, a sessao confere e roda na copia de ensaio
 PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
+- 18:22 colhido LOST-UPDATE-AUSENCIA verif_c9/r.rc (18:20 rc=0): 2 bloqueios (eram 4 na c6, nao e laco): arquivo orfao quando a consulta do teto falha, e cron que conta transicao desfeita. Os dois conferidos no codigo
+- 18:22 colhido FILA-LIVRE entrada_1312_p10/r.rc (18:20 rc=0): 8 itens lidos; 2 fecham sem obra e 6 pedem numero de pessoas, estados no BACKLOG
+DESPACHO LOST-UPDATE-AUSENCIA: construtor_c10 (os dois bloqueios) -> Codex construtor
+DESPACHO FILA-LIVRE: sondas_1312g (escrever a sonda dos 6 itens e da COBPARC) -> Codex leitura; rodar na copia de ensaio -> sessao
+PUXADA TROCA-DE-POSTO-SEM-VINCULO -> vaga de construtor
+DESPACHO TROCA-DE-POSTO-SEM-VINCULO: construtor_c1 (aviso nas quatro portas) -> Codex construtor
+- 18:20 colhido FILA-LIVRE entrada_1312_p9/r.rc (18:19 rc=0): 7 itens lidos; 3 fecham (BUG-PAR-F6, TENTATIVA-DO-ADMIN e o recorte principal da COBPARC-FUROS), 3 sao so aviso e 1 se mede antes
+- 18:19 colhido FILA-LIVRE sondas_1312f/r.rc (18:18 rc=0): O143 tem 13 colaboradores, 12 fora da lista, e entra em dossie; O178 tem 2 e nao abre; O168 tem 0 pai de disputa no caso do item 1, e outra classe de chamado foi a leitura
+- 18:19 colhido FILA-LIVRE sonda_rc15/r.rc (18:18 rc=0): RC1-5 com 0 celulas no ramo, em 50.177 celulas de trabalho (controle em sonda_rc15/controle.out); fecha sem obra
+DESPACHO O143: DOSSIE -> Codex censo
+DESPACHO O168-FILA-OPUS: logs/FILA-LIVRE/o168_legados -> Codex leitura
 - 18:17 colhido PAR-PELO-TURNO mutantes_he_c42/r.rc (18:17 rc=00): candidata verde, os cinco mutantes e a versao anterior vermelhos; verif_he_c42a, b e c lancados no hash 78d23fccc
 - 18:17 colhido PAR-PELO-TURNO recorte_he_c42/r.rc (18:16 rc=0): 994 testes, 0 vermelhos, ruff 0, no hash 78d23fccc; o verificador em tres partes espera so os mutantes
 - 18:17 colhido FILA-LIVRE sonda_f_script/r.rc (18:11 rc=0): script da medida da RC1-5 conferido; roda na copia de ensaio depois da sondas_1312f, com limite de 60 s por consulta
