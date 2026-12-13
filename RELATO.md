@@ -4054,6 +4054,10 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 06:41 colhido LOST-UPDATE-AUSENCIA construtor_c1/r.rc (06:36 rc=0): entrega lida inteira; commit b3e665c2e mais 03491ba58 (dois testes herdados passam a esperar a recusa do segundo clique, que a tela ja dava); recorte_c1 com volta, producao da base, 14 mutantes e verificador encadeado no ar
 - 06:41 FILA-LIVRE: BACKLOG baixado, 26 obras que o sistema ja faz (13 conferidas no codigo pela sessao, as outras pela leitura do Codex) e 11 fechadas sem obra por medida abaixo de 10 colabs; frase errada da AVISO-ABONO corrigida; REG-EXTERNA, CDV-D4, ABONO-PARCIAL e FDS-C7 vao a lista do DP
 - 06:41 SELOS-LENTOS o5: selo das vagas 243 s rc=0 na medida de aceite; faltam B3 e censo
+- 06:44 DECIDIDO PELO LACO SMOKE-PRAZO-CURTO-DEMAIS: continuar (laco_c2/r.md), so o teste da entrada invalida muda, com saldo exato de 31.25 ms; a sessao conferiu contra smoke_processo.py e aplicou como c3
+- 06:44 colhido SMOKE-PRAZO-CURTO-DEMAIS laco_c2/r.rc (06:40 rc=0): decisao aplicada; recorte_c3 com 5 mutantes e verif_c3 encadeado no ar
+- 06:44 colhido O308 recorte_c3/r.rc (06:41 rc=01): volta verde, candidata 52 testes OK, base 21 vermelhos, 10 de 11 mutantes mortos; o c3_01 caiu no transporte da excecao do paralelo e se repete em serie no recorte_c3b
+- 06:44 colhido O308 verif_c3/r.rc (06:41 rc=9): nao rodou, esperava o recorte; sobe pelo recorte_c3b
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
