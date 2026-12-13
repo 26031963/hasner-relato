@@ -1,7 +1,16 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 07:32** · publicado em **13/12/2026 07:37** (UTC-3)
+> Ultima resposta processada: **13/12/2026 07:37** · publicado em **13/12/2026 07:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 07:37 · sessao 0ac0e07180b3 · LOST-UPDATE-AUSENCIA · construtor · origem=Code
+
+As duas views de rejeição agora passam `cancelar=False`. Se a ausência foi aprovada entre a abertura da tela e o POST, o lote devolve a frase inteira no JSON do item, e a tela individual a devolve no toast de erro. Os testes conferem que a linha aprovada e sua trilha ficam intactas, sem envio de push. Na tela individual, uma irmã gravada antes da recusa permanece rejeitada. [views.py:2491](/home/ronald/wt-codex-lost-update-ausencia-071742/app/ponto/views.py:2491) · [views.py:2924](/home/ronald/wt-codex-lost-update-ausencia-071742/app/ponto/views.py:2924) · [r.md:7](/home/ronald/wt-codex-lost-update-ausencia-071742/app/r.md:7) [nao verificado]
+
+- **Mutante do lote** retira `cancelar=False` da chamada em lote. O teste falha porque o JSON anuncia duas rejeições e zero recusas. [Patch](/home/ronald/wt-codex-lost-update-ausencia-071742/app/mutantes_c2b/01-lote-sem-cancelar-falso.patch:8) · [Teste](/home/ronald/wt-codex-lost-update-ausencia-071742/app/ponto/tests/test_lost_update_ausencia.py:396) [nao verificado]
+- **Mutante individual** retira `cancelar=False` da chamada no laço do intervalo. O teste falha porque o toast anuncia três dias processados. [Patch](/home/ronald/wt-codex-lost-update-ausencia-071742/app/mutantes_c2b/02-individual-sem-cancelar-falso.patch:8) · [Teste](/home/ronald/wt-codex-lost-update-ausencia-071742/app/ponto/tests/test_lost_update_ausencia.py:434) [nao verificado]
+
+Os patches passaram em `git apply --check`. Com persistência dublada, os dois testes passaram com a cura, falharam na base e cada mutante fez falhar apenas o teste da própria tela. Suite Django, PostgreSQL e produção [nao verificado]. [r.md:28](/home/ronald/wt-codex-lost-update-ausencia-071742/app/r.md:28) [nao verificado]
 
 ## 13/12 07:32 · sessao 451c85f2b2a5 · DP-LOTE-SEM-TRAVA · verificador · origem=Code
 
@@ -636,26 +645,4 @@ Para os REDs, uma batida no turno acende o aviso, zero marcas apuráveis deixa a
 
 A6 já emite pauta semanal de ausência ao DP e oferece os mesmos contadores pela mensageria. A assinatura A9 do Esmeril usa dois ou mais registros e requer célula, portanto seu alcance difere do aviso solicitado. Eu proporia o mesmo predicado para os retornos da porta de ausência e o contador A6. Para incluir atestado com abono, ler `efeito` do catálogo vivo. Texto proposto: “Atenção: há batidas apuráveis nos dias de turno [datas]. As horas trabalhadas continuam no cálculo. Confira se o abono corresponde ao período que precisa justificar.” `app/ponto/services/vigia_ausencia.py:50`, `app/ponto/services/vigia_ausencia.py:151–243`, `app/config/crons.py:790–792`, `app/api/views_mensageria.py:1422–1433`, `app/ponto/services/esmeril_espelho.py:101–107`, `app/ponto/services/esmeril_espelho.py:142–143`, `app/ponto/models.py:853–855`, `app/ponto/catalogo/ausencias.py:95–106`, `app/docs/GLOSSARIO.md:11–12`, `app/docs/GLOSSARIO.md:26–28`.
 
-## 13/12 06:19 · sessao c2ab5946afdd · - · - · origem=Ronald (tmux)
-
-Nenhuma das portas de lançamento ou aprovação que conferi mostra aviso de abono em dia com batida apurável. O alerta homônimo do motor é de pontualidade após apuração. `app/ponto/views.py:2683`, `app/ponto/views.py:2468`, `app/ponto/views.py:2888`, `app/api/views.py:1811`, `app/api/views.py:1815`, `app/ponto/motor_calculo_v2.py:1189`.
-
-- **Tela DP** — `Ausencia lancada para {nome}.` Soma avisos de INSS e acúmulo de atestados nos casos específicos. `app/ponto/views.py:2631`, `app/ponto/views.py:2669`, `app/ponto/views.py:2674`, `app/ponto/views.py:2683`.
-- **Aprovação em lote** — `{ok} ausência(s) aprovada(s).` Soma contagem de recusadas, bloqueadas por anexo com tipo que desconta e ausências já decididas ou ausentes. O JS mostra `d.msg`. `app/ponto/views.py:2461`, `app/ponto/views.py:2468`, `app/templates/ponto/ausencias.html:316`.
-- **Aprovação individual de atestado** — `Ausencia aprovada - {n} dia(s) processado(s).` Push `Ausência aprovada` e `{tipo} — {n} dia(s) abonado(s).` `app/ponto/views.py:2874`, `app/ponto/views.py:2877`, `app/ponto/views.py:2888`.
-- **PWA colaborador** — `Ausencia enviada. {n} dia(s) aguardando aprovacao do DP.` ou `Ausencia registrada ({n} dia(s)). Falta o documento: envie ate {dd/mm} pelo app.` `app/ponto/views.py:2766`, `app/ponto/views.py:2786`.
-- **API** — `{'status': 'ok', 'id': ...}` ou `{'status': 'ja_recebido', 'id': ...}` no reenvio. Abre chamado de ausência enviada pelo colaborador, com push `Aguarda validacao do DP.` Frase na interface nativa [nao verificado]. `app/api/views.py:1777`, `app/api/views.py:1811`, `app/api/views.py:1815`, `app/ponto/services/ausencia.py:826`.
-- **Haiku** — `Lancado: {tipo} de {nome} em {data}. Esta em Ausencias.` `app/core/views_ia.py:997`, `app/core/views_ia.py:1005`, `app/ponto/services/checar_ausencia.py:43`.
-- **Resolver dia** — `Dia resolvido (justificado) -- {dd/mm}: ausencia #{id} {tipo}.` Em lote, `Lote (justificado): {n} dia(s) resolvido(s)` com eventuais recusas. `app/ponto/views.py:3629`, `app/ponto/views.py:3648`, `app/ponto/views.py:3655`, `app/ponto/services/veredito_celula.py:501`.
-- **Edição de ausência** — `Ausencia atualizada. Chamados reconciliam no proximo passe do juiz.` Pode trocar tipo e período de uma aprovada. `app/ponto/views.py:3033`, `app/ponto/views.py:3055`, `app/ponto/services/ausencia.py:646`, `app/ponto/services/ausencia.py:686`.
-- **Commands** — `marcar_abandono_provisorio` cria `falta` pendente e imprime `[OK] Candidatos: {n}. Ausencias criadas: {n}.` `rederivar_minutos_h06_comp11` edita registros existentes, inclusive atestados, e emite `aus#{id} col{cid} {tipo} {data} {resultado} {antes}->{depois} {motivo}` e resumo. `sincronizar_status_ferias` pode acionar o espelho de férias aprovadas quando a linha falta, com relatório `APLICADO: ...` ou `DRY-RUN: ...`. Command genérico de abono avulso [nao verificado]. `app/ponto/management/commands/marcar_abandono_provisorio.py:76`, `app/ponto/management/commands/marcar_abandono_provisorio.py:101`, `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:63`, `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:169`, `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:275`, `app/ferias/management/commands/sincronizar_status_ferias.py:42`, `app/ferias/services.py:973`, `app/ferias/models.py:448`, `app/ponto/services/ausencia.py:1384`.
-
-A materialização de disputa também registra atestado em `criar_ausencia` para decisão posterior. O Django admin usa a classe `SoLeitura`. `app/chamados/services/materializacao.py:1082`, `app/chamados/services/materializacao.py:1144`, `app/ponto/admin.py:37`.
-
-Para a menor cura, compartilhar a derivação informativa no serviço, com `dias_da_ausencia`, `efeito_vigente` e `batidas_do_dia_turno`, alimentando a criação direta, a decisão que aprova e a edição se esta entrar no alcance. Propagar dias em campo aditivo ou metadado de retorno, preservando contratos atuais. A aprovação chama `decidir` sem passar pela criação. O vigia semanal existente oferece o canal ao DP e chama `contadores` em leitura. A rotina Haiku do backlog pede a mesma detecção por autor e período e é só registro. `app/ponto/services/ausencia.py:262`, `app/ponto/services/ausencia.py:614`, `app/ponto/services/ausencia.py:1058`, `app/ponto/turnos.py:2931`, `app/ponto/turnos.py:3425`, `app/ponto/catalogo/ausencias.py:293`, `app/ponto/services/vigia_ausencia.py:227`, `app/docs/BACKLOG.md:2882`.
-
-Frase proposta coerente com o código: “Atenção: há batidas apuráveis nestes dias do turno: {datas}. O abono cobre apenas a parte da jornada prevista que o trabalho apurado não cobriu.” A lei 07/10 encontrada é L-113, que retira o bloqueio por recalcular competência exportada e a pauta como pré-condição. O aviso fica explícito no backlog, e B-B21 de 23/10 diz que horas batidas contam. A afirmação de remoção do trabalho é conflitante com a regra vigente e a fórmula. `app/docs/LEIS.md:160`, `app/docs/BACKLOG.md:2883`, `app/docs/PROMPTS.md:1370`, `app/ponto/services/dia_pago.py:428`, `app/ponto/motor_calculo_v2.py:1190`.
-
-Colisões documentadas no arquivo de origem incluem `LOTE7-ATOMIC-ENGOLIR-SEM-SAVEPOINT`, `LOST-UPDATE-AUSENCIA` e `ATOMICIDADE-PORTA-NO-MAIN`. `app/docs/BACKLOG.md:904`, `app/docs/BACKLOG.md:2658`, `app/docs/BACKLOG.md:2659`.
-
-_2840 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2841 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

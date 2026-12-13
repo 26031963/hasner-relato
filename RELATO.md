@@ -4094,6 +4094,17 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 07:25 colhido SELOS-LENTOS construtor_o6/m_ca.rc (07:24 rc=0): medida intermediária do agente o6, que segue
 - 07:27 colhido DP-LOTE-SEM-TRAVA recorte_c2/r.rc (07:27 rc=00): volta verde, candidata verde, mutantes rodados; verificador encadeado
 - 07:33 colhido O308 construtor_c4/r.rc (07:29 rc=0): versao reduzida commitada e59b8b50f sobre a main; diff lido contra o brief, sem tocar a porta do vinculo; 7 mutantes aplicam; recorte_c4 com verif_c4 encadeado no ar
+- 07:38 colhido DP-LOTE-SEM-TRAVA recorte_c2/r.rc (07:27 rc=00): volta e candidata verdes, 10 mutantes mortos
+- 07:38 colhido DP-LOTE-SEM-TRAVA verif_c2/r.rc (07:32 rc=0): bloqueia 3 -- 1 procede (a regularizacao do retorno grava a justificativa antes de travar a pessoa), 1 em parte (3 testes sem banco nao caem por assercao na main), 1 descartado (patches ficam em logs). Triagem em verif_c2/triagem.md
+- 07:38 PUXADA DP-LOTE-SEM-TRAVA c3 -> vaga Codex: cura na origem, regularizacao.py toma a ordem comum; fila: rejeicao do DP pode voltar a pendente pela regularizacao
+- 07:39 colhido LOST-UPDATE-AUSENCIA construtor_c2b/r.rc (07:37 rc=0): as duas telas de rejeitar recusam a ausencia que mudou de estado; commit ec49920bf; recorte_c2b com 18 mutantes e verif_c2b no ar
+- 07:40 DESPACHO FILA-LIVRE: porta ENTRADA-DE-OBRA das candidatas livres (entrada_1312) -> Codex leitura; duas vagas de construtor esperam a resposta
+- 07:43 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 inteira_comboio4/r.rc (07:39 rc=0): 20076 testes OK, certificador rc 0, hash e6149b2b9, arvore afa0fbbf0; opus final novo despachado (laudo_comboio4)
+- 07:44 colhido SAIDA-NOTURNA-NO-DIA-CERTO recorte_c50/r.rc (07:43 rc=00): volta verde, 858 OK, 4 mutantes mortos pela assercao certa; arvore de pouso 534f2f4ba montada limpa sobre o comboio da INTERVALO (as duas esperam o mesmo B3)
+- 07:44 FILA TESTE-APOIO-LEITOR-CELULA-POR-ORDEM: test_resolver_f1a_grade cai com "leitor_celula sem sobras_das_linhas" quando o duble de test_resolver_f1a entra antes do 1o import real (chamados/tests/e3_lu3_apoio.py:38); ja esta na main, so teste; visto em 2 de 5 rodadas do recorte de 280
+- 07:45 colhido O175 recorte_c3/r.rc (07:44 rc=00): volta verde, 27 OK, base 12 falhas, 5 mutantes mortos; verif_c3 no ar
+- 07:45 colhido HOLERITE-SHARE-WEBVIEW recorte_c1/r.rc (07:44 rc=00): volta verde, 11 OK, base 8 falhas, 5 mutantes mortos; verif_c1 no ar
+- 07:45 colhido SELOS-LENTOS construtor_o6/m_ca.rc (07:45 rc=0): medida intermediaria do agente o6, ele mesmo le
 - 01:23 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: laco_l1f -> Codex leitura (redesenho na mesa: CODEX_VIVO volta a ser a raiz, so as escritas em /tmp)
 - 01:23 LACO SELOS-DE-HOST-VERMELHOS-NO-MAIN l1: verif_l1e 1 e verif_l1f 1, mesmo selo; nada se commita ate a leitura decidir
 - 01:23 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_l1f/r.rc (01:19 rc=0): bloqueia 1 (com repo de teste, a raiz com objeto faltando sai verde); procedente
