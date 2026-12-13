@@ -4300,6 +4300,8 @@ DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: verif_l2c -> Codex verificador
 - 12:41 colhido PAR-PELO-TURNO separa_c28/r.rc (12:40 rc=0): da porta do TXT, da ata e das fotos parte nao se separa do nucleo; sombra e desenho de tela se separam (logs/PAR-PELO-TURNO/separa_c28/r.md)
 - 12:42 PAR-PELO-TURNO, decisao tecnica pelo aval PAR-DETERMINISTICA-1312-1230 (PARADA 5, contestavel), o que NAO se separa do nucleo e fica na he_c29: a promocao de feriado que respeita a retencao do C9 (app/ponto/services/dia_pago.py:137), o noturno lavrado na promocao (app/ponto/calculador/regras.py:407), o veto do TXT pelo aviso de apuracao (app/folha/export.py:1465), a pendencia que a Gestao fotografa (app/ponto/services/espelho.py:793), instante e identidade da marca gravados na ata (app/ponto/services/cartorio.py:748), avisos e datas da foto mensal (app/folha/retrato_folha.py:1256), o rotulo do C9 na foto da Gestao (app/ponto/services/teto_na_lista.py:85) e o guarda de aviso sem dia no PDF do espelho (app/relatorios/pdf_espelho.py:300). SAEM a conta nova da testemunha do TXT, a aritmetica da sombra e o desenho de tela e de PDF dos retidos. Na porta do TXT fica so a ligacao minima que conta o caso sem medicao como falha e barra a emissao: devolver a porta inteira a base quebra a medicao da empresa (app/folha/porta_export.py:319). Prova: logs/PAR-PELO-TURNO/separa_c28/r.md
 - 12:43 CONFERENCIA DE VAGA: construtor Codex 0/4. Travadas por pouso em arquivo comum: AVISO-ABONO-EM-DIA-TRABALHADO (LOST-UPDATE-AUSENCIA), DESLIGADO-PORTA-DO-CHAMADO (SAIDA, LOST-UPDATE, DP-LOTE), MOTOR-LE-O-TURNO (PAR-PELO-TURNO). PAR-PELO-TURNO he_c29 espera a triagem_c28
+- 12:47 colhido PAR-PELO-TURNO triagem_c28/r.rc (12:44 rc=0): 46 vermelhos classificados; a escolha do par ignora a troca pela ata, backfill retido pode gravar o mensal e carimbo verde antigo pode liberar o TXT; as tres curas entram na he_c29 -- fatia 1/4
+- 12:47 aval PAR-CONTRATO-V51-1312-1245 recebido (corte Ronald): contrato v5.1 em logs/PAR-PELO-TURNO/contrato_v5_1.md; linhas 2/4, 3/4 e 4/4 do BACKLOG sob o ID da PAR. DESPACHO PAR-CONTRATO-V51-1312-1245: conferencia do aval e caso C39 -> Codex verificador
 - 11:49 colhido PAR-PELO-TURNO laco_c27/r.rc (11:46 rc=0): DECIDIDO PELA LEI CLAUDE.md 7b PARADA 3 (LACO) e L-095: REDUZIR a lista fechada de 10 curas; regua de pausa, realizado da grade e paridade da sombra seguem com os donos | contestavel. Citacoes conferidas em motor_calculo_v2.py:603, adaptador_motor.py:60-135, porta_export.py:412-418 e fechamento.py:981-990. Escolha tecnica dentro dela: faltando veredito em dia de competencia aberta, a lavra inteira do colaborador espera, com o motivo
 - 11:49 DESPACHO PAR-PELO-TURNO: he_c28 -> Codex construtor (brief com 10 curas, 105 vermelhos da volta e 24 da juncao; ruff e mypy localizados em motor_calculo_v2.py:21, :2084 e :2087)
 - 11:49 PUXADA PAR-PELO-TURNO -> vaga 1
@@ -9533,6 +9535,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 12:46:35 disjuntor (NEGOU B3-MERGE)** -- agente principal -- Bash -- alvo sha1:adcb07a5fa (697 car., na trilha privada)
 
 **13/12 12:30:03 disjuntor (NEGOU B1)** -- agente a1bfbf243abf4ad6f -- Bash -- alvo sha1:b7e4f9d5d2 (782 car., na trilha privada)
 
