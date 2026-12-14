@@ -1,4 +1,4 @@
-AVISO: CLEAR devido desde 23:46
+AVISO: CLEAR devido desde 23:51
 PAREI: ! PAR-PELO-TURNO | espera Ronald -- a Pauta da competencia 09 (gravado, devido pela regra dela e devido com a HE por jornada) e entrega desta fatia pelo aval HE-12X36-1212-1530, e o comando so faz o terceiro lado se mexer em linhas do motor que nenhum aval cobre (app/ponto/motor_calculo_v2.py:2158-2175 e :3097-3112). A medida desse lado ja existe, feita na sombra pela funcao real, com o gravado intacto: 3 colaboradores de 712 mudam na 09, +18,03 h de HE (col570 +11,84; col820 +2,52; col876 +3,67), separada por rubrica em logs/PAR-PELO-TURNO/verif_he_c5/x_medida.txt. A: libera essas linhas do motor so para a simulacao; custa mais uma volta de construcao, testes e conferencia antes do pouso. B (recomendo): o motor nao muda; os 3 casos vao ao DP em lista, com os numeros refeitos na arvore que vai pousar e o gravado ao lado, e o comando da Pauta vira linha propria no BACKLOG. Custo: o comando segue sem o terceiro lado, e hoje ele ja mostra o gravado como se fosse o calculo de hoje na 09, defeito anterior a esta obra. Testes e verificador da volta 4 seguem; o pouso espera a resposta. Laudo logs/PAR-PELO-TURNO/pauta_09/r.md
 AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
 RESPONDIDA por clear_auto (23:33): PAREI: ! CLEAR | espera Ronald
@@ -5508,6 +5508,12 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 23:49 colhido ESPURIA-TELA-RETRATADA-UM-JEITO laco_c6/r.rc (23:48 rc=0)
 - 23:49 DECIDIDO PELA LEI CLAUDE.md 7b PRINCIPIO: ESPURIA-TELA-RETRATADA-UM-JEITO pousa como esta; o verbete da hora riscada em decisoes_humanas ja existia na main e vai ao BACKLOG no marco, com a cura escrita em laco_c6/r.md item 3 | contestavel
 - 23:49 DESPACHO ESPURIA-TELA-RETRATADA-UM-JEITO: juncao 15cde9d0a sobre a main e44400dfe, sem conflito; inteira_j1 -> pista | opus final (laudo_j1) -> opus verificador
+- 23:54 colhido PAR-PELO-TURNO logs/PAR-PELO-TURNO/sonda_09_tres_lados/r.rc (23:49 rc=0): sem mexer no motor nao ha terceiro lado da 09 sobre os mesmos pares; a medida antiga vale como diferenca entre duas apuracoes completas. Refeita na arvore da v6_5 por medida_09_b (sombra, so leitura); a 1a tentativa caiu por pasta de montagem ausente na copia, sem medir.
+- 23:54 colhido PAR-PELO-TURNO verif_v6_5a (23:51 rc=0): bloqueia 8, fila 1; verif_v6_5b (23:51 rc=0): bloqueia 6, fila 3. LACO nao dispara: em fechamento.py 7 -> 6, total 23 -> 14. DESPACHO PAR-PELO-TURNO: triagem_v6_5a e triagem_v6_5b -> Codex leitura.
+- 23:54 ESPURIA-TELA-RETRATADA-UM-JEITO: opus final APROVADO arvore=8a9abda9b (bloqueia 0, fila 5), logs/ESPURIA-TELA-RETRATADA-UM-JEITO/final/laudo_j1.md; pouso_j1 pronto, espera a inteira.
+- 23:54 colhido LOST-UPDATE-AUSENCIA recorte_c13 (23:52 rc=0): volta verde, 0 mutantes vivos. colhido ACORDA-NA-PORTA-USO bateria_j9 (23:50 rc=0): 105 selos, 12 vermelhos, 4 acima de 240 s; DESPACHO ACORDA-NA-PORTA-USO: os mesmos 16 na base -> shell destacado (bateria_base_j9).
+- 23:55 colhido O143 verif_c5 (23:55 rc=0): bloqueia 0, fila 3; o recorte_c5 segue na pista.
+- 23:56 colhido LOST-UPDATE-AUSENCIA verif_c13 (23:55 rc=0): bloqueia 1 (aprovar e rejeitar avisam com o tipo da primeira leitura quando o alvo sai das abertas), fila 1. LACO dispara (views.py, 1 e 1). DESPACHO LOST-UPDATE-AUSENCIA: laco_c13 -> Codex leitura.
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
@@ -10230,6 +10236,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 23:55:40 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7aaca1dd33 (735 car., na trilha privada)
+
+**13/12 23:52:42 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:6e0fccdd37 (2868 car., na trilha privada)
 
 **13/12 23:28:11 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:1b97683ff3 (1932 car., na trilha privada)
 
