@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 04:19** · publicado em **14/12/2026 04:22** (UTC-3)
+> Ultima resposta processada: **14/12/2026 04:35** · publicado em **14/12/2026 04:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 14/12 04:35 · sessao 4d4552600f36 · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code rodar a suíte e os mutantes com banco, depois revisão do Opus | onde: app/ponto/tests/test_par_pelo_turno_v6_volta14_portas.py:198
+
+1. **Duas matrículas.** O sinal de alteração da vigência chama `regenerar_celulas_vinculo`, que planta as células. A montagem agora substitui o par pelo mesmo padrão de `lote` da volta 6, com `trabalha`, DNA, origem `editada` e veredito `concorde`. `app/escala/signals.py:73`, `app/ponto/portas/celula.py:341`, `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:49`, `app/ponto/tests/test_par_pelo_turno_v6_volta14_portas.py:65`
+
+2. **Mensal de outubro.** A mudança de vigência em `lote` agenda o recálculo, cujo `get_or_create` já cria o mensal. A montagem busca esse registro e grava 4,5 h trabalhadas e 0,5 h de HE 50%. `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:47`, `app/ponto/portas/celula.py:984`, `app/ponto/services/fechamento.py:2437`, `app/ponto/services/fechamento.py:1339`, `app/ponto/tests/test_par_pelo_turno_v6_volta14_portas.py:202`
+
+3. **Dublê de `ponto.turnos`.** O dublê do escritor agora carrega `ENVELOPE_FECHO_SEGUNDOS` da fonte real. O coletor C11 tem outro dublê, com a apuração substituída, e sai dele antes de chamar o escritor. O C15n também usa o escritor compartilhado. Remover o atributo do dublê reproduziu o `ImportError` no C11 e nos quatro testes do escritor. `app/ponto/turnos.py:434`, `app/ponto/janelas.py:18`, `app/ponto/tests/test_razao_sobra_fechamento.py:61`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:272`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:552`, `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:149`
+
+4. **Célula editada na troca.** `lavrar_veredito` escreve a ata da apuração. O teste compara a preservação de origem, `escala_geradora_id`, DNA e `trabalha`, e cobra na ata os **240 minutos realizados** do par de 09:00 a 13:00. Mutante proposto: omitir `ata=_ata` na chamada do cartório. [nao verificado] `app/escala/models.py:1960`, `app/ponto/portas/celula.py:1282`, `app/ponto/services/cartorio.py:2231`, `app/ponto/tests/test_par_pelo_turno_v6_volta14.py:149`
+
+5. **Catraca.** Saiu `fatia_ini_busca = inicio_fatia_he.date()` em `99ae83086:app/ponto/services/fechamento.py:453`. A fatia elegível usa os instantes do envelope. Só a contagem B1 de `apurar_por_fatia` passou de 3 para 2. Reintroduzir a linha em memória fez a catraca falhar pela contagem. `app/ponto/services/fechamento.py:487`, `app/core/tests/test_medida_turno_do_par.py:315`, `app/core/tests/test_medida_turno_do_par.py:567`
+
+6. **Seis casos das portas.** A revisão encontrou outra barreira nos dois retries. A vigência aberta cobria 15 a 20/10 sem células e retinha a matrícula. Encerrar no dia 14 eliminou as seis retenções na execução em memória do classificador. Os valores esperados do TXT foram mantidos. `app/folha/export.py:1428`, `app/ponto/tests/test_par_pelo_turno_v6_volta14_portas.py:195`
+   - **POST.** Mutantes propostos: ignorar o veto por consulta sem resposta ou contar também a pessoa sem código entre as omitidas que vetam o lote. [nao verificado] `app/folha/views.py:199`, `app/folha/porta_export.py:1546`, `app/ponto/tests/test_par_pelo_turno_v6_volta14_portas.py:105`
+   - **Regerador.** Mutantes propostos: ignorar o veto quando falta previsto ou descartar a segunda matrícula ao montar as linhas. [nao verificado] `app/folha/management/commands/regerar_txt_dominio.py:118`, `app/folha/export.py:838`, `app/ponto/tests/test_par_pelo_turno_v6_volta14_portas.py:129`
+   - **Retry.** Mutante proposto: remover `recuperar_novo(velho)`. O primeiro caso perde o arquivo `NOVO` de valor 50 e o segundo registra a substituição mesmo com a falha de publicação. [nao verificado] `app/folha/management/commands/regerar_txt_dominio.py:106`, `app/ponto/tests/test_par_pelo_turno_v6_volta14_portas.py:216`, `app/ponto/tests/test_par_pelo_turno_v6_volta14_portas.py:232`
+
+**Verificação local.** Passaram 43 testes da catraca, 15 da sobra e do C15n, e o caso C11 isolado com a função real de dia civil e o fuso dublado em memória. A execução da suíte com banco e dos mutantes assinalados fica [nao verificado]. `app/core/tests/test_medida_turno_do_par.py:47`, `app/ponto/tests/test_razao_sobra_fechamento.py:134`, `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:54`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:523`, `app/chamados/veredito_lavrado.py:95`
+
+## 14/12 04:34 · sessao 6a02b8dbdd47 · ACORDA-NA-PORTA-USO · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 4 | proximo: vincular o laudo à devolução de B e unificar a decisão de C | onde: bin/colher_rc.py:182
+
+**BLOQUEIA**
+
+1. **Outro laudo verde ainda arma C.** Reproduzi em memória: B devolve verde, outra chamada legítima do wrapper substitui `r.md` e `.id` no mesmo destino e SHA, e o `r.rc` original fica intacto. A colheita aceita e fixa o laudo novo. A devolução de B guarda a prova do disparo e o mtime do recibo, sem a identidade da resposta que deu o verde. `bin/acorda.py:402` `bin/acorda.py:463` `bin/codex_pergunta.sh:1111` `bin/codex_pergunta.sh:1192` `bin/colher_rc.py:182`
+2. **Gatilho sumido dá dois vereditos.** Antes de gravar `DEVOLVIDO`, a ACORDA e a espera reconhecem o `SHA_PLANO` de C e decidem `laudo_invalido`. A colheita passa o plano e o mtime sem a identidade de `PROXIMO.md`. Reproduzi `aguarda_gatilho` na colheita para a mesma publicação, o que barra a transição explícita até o cron registrar a devolução. Para colher pelo próprio gatilho sumido, a CLI ainda exige que o arquivo exista. `bin/rc_sem_colher.py:406` `bin/rc_sem_colher.py:436` `bin/colher_rc.py:47` `bin/colher_rc.py:224` `bin/colher_rc.py:234`
+3. **A devolução pode ficar muda com o recibo presente.** Reproduzi em memória `DEVOLVIDO laudo_invalido`, recibo já colhido e outro job vivo da obra. As três listas ficam vazias nessa passagem. Sem o outro job, sai `OBRA PARADA … travada=ver/r.rc`, sem o motivo que ficou na trilha. O disjuntor depende do veredito desse juiz. `bin/rc_sem_colher.py:597` `bin/rc_sem_colher.py:698` `bin/rc_sem_colher.py:752` `bin/rc_sem_colher.py:788` `bin/disjuntor.py:3929`
+4. **A porta perdeu a conferência dos lançadores na borda do GO.** Se um `lanca.sh` some durante a admissão, o wrapper ainda chama o construtor e pode commitar. A releitura posterior só impede armar. O selo de lançador ausente cobre a entrada, e o de releitura cobre a troca durante o Codex. `bin/codex_pergunta.sh:591` `bin/codex_pergunta.sh:621` `bin/codex_pergunta.sh:1072` `bin/codex_pergunta.sh:1198` `bin/tests/test_codex_pergunta.sh:1389` `bin/tests/test_codex_pergunta.sh:1426`
+
+**Redução, estados e corridas**
+
+- O caminho original dos achados 1 e 3 da j16 saiu. A verde abre B após aceite. B que devolve `75/LIMITE`, `1`, `124` ou vence antes do GO recusa C direta e via TRAVA. A saída decidida é a sessão conferir o novo laudo e abrir a `pre-opus` por fora. Continuam admitidos C após B verde e o verificador chamado pela sessão desde A. A volta operacional em produção fica [nao verificado]. `bin/acorda.py:271` `bin/colher_rc.py:147` `bin/tests/test_colher_rc.sh:865` `bin/tests/test_colher_rc.sh:986` `x_laco_j16.md:14`
+- Sem gatilho que tenha nascido, espera até 180 s e devolve por prazo. Se sumiu depois de vinculado, vale a divergência do item 2. Gravado `laudo_invalido`, o mesmo `PROXIMO.md` fica armado no texto e fora dos pendentes mesmo se o recibo voltar. Regravado por rename com novo mtime, perde o vínculo anterior. Sem recibo volta a esperar o prazo. Com recibo, pode aparecer pendente até a ACORDA recusar a identidade no disparo. `bin/acorda.py:432` `bin/acorda.py:705` `bin/rc_sem_colher.py:406` `bin/rc_sem_colher.py:444`
+- A trava da resposta cobre o GO contra outra chamada do wrapper, curando a troca pós-colheita da j16 nesse caminho. `lanca.lock` serializa dois disparos. Morte depois de `LANCADO` deixa `aguarda_recibo`; vencido o teto, sem job nem lease, a espera acusa `sem_executor` e a sessão pode publicar o rc. `SHA_PLANO` legado mantém a origem e impede GO de C. `bin/acorda.py:608` `bin/acorda.py:638` `bin/acorda.py:705` `bin/rc_sem_colher.py:358` `bin/rc_sem_colher.py:764`
+
+**Leitores e selos**
+
+- Wrapper e colheita escrevem `PROXIMO.md`; `_plano` lê estado, dono, gatilho, cabeça, SHA e cadeia. O executor escreve `r.rc`; a ACORDA lê código e mtime, e a espera tem parser próprio para `.rc`. O wrapper escreve `r.md` e `.id` (`obra/papel/hash/pid/fim/sha`). A colheita valida obra, papel, hash e digest; a ACORDA compara a identidade dos três arquivos. Na trilha, a ACORDA escreve `RESERVADO`, `LANCADO` e `DEVOLVIDO`; a colheita escreve `origem/trava/laudo` em `SHA_PLANO` e o vínculo da TRAVA. `_trilha` lê esses campos, e a ACORDA também relê `DEVOLVIDO` para deduplicar. `bin/codex_pergunta.sh:601` `bin/codex_pergunta.sh:1192` `bin/colher_rc.py:178` `bin/colher_rc.py:270` `bin/colher_rc.py:324` `bin/acorda.py:236` `bin/acorda.py:258` `bin/acorda.py:593` `bin/acorda.py:650` `bin/acorda.py:726` `bin/rc_sem_colher.py:230` `bin/rc_sem_colher.py:333`
+- D1 exige rc 2, motivo e preservação dos três registros. 41 controla o GO; 42–47 exercitam troca, sidecar, recibo, pós-reserva, trava e legado. `124` é controle na j16. O caso 31 só cobre gatilho que nunca nasceu. Faltam casos para os itens 1–3. `PROIBIDOS` e `JUIZ-FECHADA` seguem iguais no delta. Os novos imports e auxiliares conferidos têm uso. `bin/tests/test_colher_rc.sh:920` `bin/tests/test_acorda.sh:1281` `bin/tests/test_acorda.sh:1548` `bin/tests/test_rc_sem_colher.sh:1607` `bin/codex_pergunta.sh:292` `bin/acorda.py:705` `bin/rc_sem_colher.py:449`
+
+**FILA · 4.** Escrita fora das travas ainda passa entre a última conferência e o GO em memória, com produtor legítimo nessa janela [nao verificado]. Linha parcial é ignorada pela espera e barra os dois escritores. Infra de impacto ainda pode sair `1`. A skill chama a ACORDA de escritora única do rc, embora a recuperação de executor morto preveja escrita pela sessão. `bin/acorda.py:610` `bin/acorda.py:652` `bin/colher_rc.py:278` `bin/rc_sem_colher.py:343` `bin/suite_impacto.py:294` `.claude/skills/codex-e-agentes/SKILL.md:65` `bin/rc_sem_colher.py:104`
+
+Conferi sintaxe e rodei sondas em memória. Selos e mutantes integrais nesta cópia, corrida real e aceite de 2 h [nao verificado]. [nao verificado]
+
+## 14/12 04:31 · sessao 6c1c3697ca85 · DP-LOTE-SEM-TRAVA · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 4 | proximo: repor a checagem dos campos gravados | onde: app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:280
+
+1. **RED da main.** `x_red.txt:3` registra as quatro falhas. Pelo código, as primeiras quedas esperadas são decisão sobrescrita (`app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:252`), batida de saída indevida (`:271`), descrição perdida (`:288`) e dono antigo reposto (`:312`). A primeira asserção efetivamente atingida em cada execução fica [nao verificado]. As quatro corridas ainda exigem bloqueio observado via `pg_blocking_pids` e espera na trava do colaborador (`:95`, `:218`, `:263`, `:283`, `:298`, `:320`). A c12 perdeu a checagem exata dos campos da c11. Acrescentar `descricao` ao `UPDATE` do DP, por exemplo, escaparia às asserções atuais (`:280`, `:380`, `app/ponto/services/justificativa.py:339`).
+2. **Savepoint do teste.** A edição entre leitura e gravação é artificial. O teste desfaz a trava da leitura e conserva a instância antiga. Na obra, o `FOR UPDATE` fica no mesmo `atomic` da gravação. O teste ainda verifica os dois avisos antes e depois do commit externo (`app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:361`, `:375`, `:381`, `app/ponto/services/justificativa.py:348`).
+3. **Mutantes.** Os dez ficaram vermelhos (`x_red.txt:4` a `:13`). Pelo código, 01 mede presença do `FOR UPDATE`; 02, decisão e descrição preservadas; 03, ordem da trava; 04, troca de dono; 05, commit por item; 06, aviso após commit; 07, preservação da saída na edição artificial; 08, deduplicação; 09, classificação da já decidida; 10, persistência após erro SQL. O 02 também derruba a edição injetada porque o teste identifica a leitura pelo parâmetro `pendente`. Primeiras asserções executadas [nao verificado]. (`app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:252`, `:280`, `:288`, `:312`, `:325`, `:340`, `:362`, `:378`, `:422`, `:464`)
+4. **FILA — lote × retorno.** A main já tinha a inversão pela aprovação avulsa. A obra acrescenta o lote ao ciclo. O efeito demonstrável é um ato ou julgamento abortado, que pode ser refeito. Na mesma disputa, o `save()` integral do lote da main podia pisar na edição do retorno. Dinheiro errado, escrita em exportada, perda silenciosa nova ou efeito irreversível [nao verificado]. A triagem registra duas gravações em maio, com tentativas abortadas fora da contagem. (`x_triagem_c11.md:3`, `app/ponto/services/justificativa.py:161` na main, `app/ponto/services/justificativa.py:348`, `app/ponto/services/regularizacao.py:104`, `app/ponto/services/cartorio.py:1064`, `CLAUDE.md:162`)
+5. **Nenhum outro bloqueio de produção demonstrado.** A fila soma o ciclo com retorno, os escritores legados, a mudança na rejeição avulsa e as lacunas dos testes. Identidade Git da cópia e ocorrência em produção [nao verificado]. (`x_triagem_c11.md:3`, `x_laudo_c11.md:12`, `app/ponto/services/justificativa.py:461`, `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:280`)
 
 ## 14/12 04:19 · sessao 2706bfa7a0dc · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -876,310 +933,4 @@ O mutante abaixo remove a trava que dispara a entrega no teste. Na simulação e
 
 Execução dos selos e dos mutantes na suíte Django/PostgreSQL **[nao verificado]**. [nao verificado]
 
-## 14/12 03:32 · sessao fd8608fd115f · ACORDA-NA-PORTA-USO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar os selos e conferir os três mutantes, seguido da leitura do Opus | onde: bin/colher_rc.py:147
-
-### Cura
-
-- Removi o rearme de C após B devolvida sem entrega, incluindo a lista de motivos, a caminhada de elos, a hora do `DEVOLVIDO` e a adaptação do motivo na preparação. `colher_rc.py` caiu 58 linhas. C após B verde, C pelo laudo chamado pela sessão desde A e o rearme j14 da própria fase vencida passaram nos controles isolados. `bin/colher_rc.py:147` `bin/colher_rc.py:235` `bin/rc_sem_colher.py:353`
-- A colheita grava em `SHA_PLANO` uma identidade que cobre os bytes e a versão de `r.md`, `r.md.id` e `r.rc`. A ACORDA toma o `flock` de `r.md.lock`, confere a identidade antes da reserva e repete a conferência imediatamente antes do GO. Uma divergência, ausência ou trava ocupada devolve a etapa à sessão por `laudo_invalido`. `bin/colher_rc.py:270` `bin/acorda.py:320` `bin/acorda.py:339` `bin/acorda.py:601` `bin/acorda.py:695` `bin/rc_sem_colher.py:428` `bin/codex_pergunta.sh:989`
-- O leitor de `SHA_PLANO` aceita a linha legada. A espera e a colheita continuam usando o elo de origem para a devolução por prazo. A ACORDA exige a identidade para o GO de C. `bin/rc_sem_colher.py:310` `bin/rc_sem_colher.py:356` `bin/colher_rc.py:210` `bin/colher_rc.py:245` `bin/acorda.py:700`
-
-### Casos existentes que passam a recusar
-
-- `fase_c_apos_b_sem_entrega`, nas seis variantes, e `fase_c_na_pasta_de_b_vencida`. `bin/tests/test_colher_rc.sh:982` `bin/tests/test_colher_rc.sh:995`
-- O controle de aceite de `recusa_prova_da_sessao_apos_b` e os controles de aceite de `recusa_c_sem_a_cadeia_de_b` passam a recusar. As asserções de motivo desses casos precisam acompanhar a retirada do caminho de recuperação. `bin/tests/test_colher_rc.sh:1009` `bin/tests/test_colher_rc.sh:1044`
-- O controle B verde de `fase_c_pelo_veredito` precisa de um sidecar válido na fixture. O wrapper grava esse sidecar na entrega verde. `bin/tests/test_colher_rc.sh:865` `bin/codex_pergunta.sh:1186`
-
-### Casos RED
-
-- B devolvida em `75/LIMITE`, laudo verde posterior, direto e via TRAVA → `rc=2`, com PROXIMO, RELATO e trilha preservados. `bin/colher_rc.py:147` `bin/tests/test_colher_rc.sh:921`
-- B devolvida em `rc_1`, laudo verde posterior, direto e via TRAVA → `rc=2`, com os três registros preservados. `bin/colher_rc.py:147` `bin/tests/test_colher_rc.sh:921`
-- B devolvida por prazo sem GO, laudo verde posterior, direto e via TRAVA, incluindo entrega na pasta de B → `rc=2`, com os três registros preservados. `bin/colher_rc.py:157` `bin/colher_rc.py:245` `bin/tests/test_colher_rc.sh:995`
-- B devolvida em `124`, laudo verde posterior, direto e via TRAVA → `rc=2`, com os três registros preservados. A base já recusou essa variante na sonda isolada. `bin/colher_rc.py:167` `bin/acorda.py:270`
-- C armada com `r.rc=0`, laudo substituído por outro verde → `DEVOLVIDO laudo_invalido`, sem GO. `bin/acorda.py:339` `bin/acorda.py:703`
-- C armada com `r.rc=0`, só o sidecar substituído → `DEVOLVIDO laudo_invalido`, sem GO. `bin/acorda.py:339` `bin/acorda.py:703`
-- C armada com `r.rc=0`, recibo reescrito com `rc=0` e o mesmo mtime → `DEVOLVIDO laudo_invalido`, sem GO. Vale também quando a troca ocorre após a reserva. `bin/acorda.py:339` `bin/acorda.py:609` `bin/acorda.py:703`
-- C armada com os três arquivos intactos, trava da resposta em poder de outro titular → `DEVOLVIDO laudo_invalido`, sem GO. `bin/acorda.py:320` `bin/acorda.py:695`
-- C com linha antiga de `SHA_PLANO` → o leitor recupera o elo de origem e a passagem devolve `laudo_invalido`, sem GO. `bin/rc_sem_colher.py:356` `bin/acorda.py:700`
-
-As sondas isoladas compararam a base, a cura e os três mutantes, com GO simulado. M1 reabriu `LIMITE` direto e via TRAVA, M2 deixou passar as trocas e a contenção, e M3 perdeu o elo legado. Os três patches passaram em `git apply --check`. Preservação dos três registros pela CLI nos novos casos, selos completos, certificação Code/Opus e cadeia real [nao verificado]. `bin/colher_rc.py:147` `bin/acorda.py:695` `bin/rc_sem_colher.py:356`
-
-### Mutantes
-
-**M1 — restaura o aceite após `LIMITE`.** `bin/colher_rc.py:151`
-
-```diff
-diff --git a/bin/colher_rc.py b/bin/colher_rc.py
---- a/bin/colher_rc.py
-+++ b/bin/colher_rc.py
-@@ -151,6 +151,11 @@
-         return
-     if retorno is None:
-         raise Recusa('falta o vinculo da TRAVA com a devolucao do PROXIMO')
-+    if tipo == 'inteira' and retorno.motivo == 'LIMITE':
-+        for (_, lanca, _), (prova, origem, _) in trilha.publicacoes.items():
-+            if lanca == retorno.lanca and prova[:2] == (sha, retorno.publicacao):
-+                retorno = trilha.devolvidos.get((pasta.name, origem), retorno)
-+                break
-     visitadas = set()
-     while depois_da_trava and retorno.motivo == 'prazo_publicacao':
-         visitadas.add(retorno.publicacao)
-```
-
-**M2 — omite a trava e a comparação com a identidade gravada.** `bin/acorda.py:693`
-
-```diff
-diff --git a/bin/acorda.py b/bin/acorda.py
---- a/bin/acorda.py
-+++ b/bin/acorda.py
-@@ -693,7 +693,7 @@
-                     if plano is None or plano[2] != passo.sha or info.st_mtime != passo.publicado_em: [nao verificado]
-                         continue
-                     inteira = plano[3][0] == ('inteira', lanca)
--                    with (_trava_laudo(plano[0]) if inteira else nullcontext(True)) as travado:
-+                    with nullcontext(True) as travado:
-                         decisao = _passo(raiz, plano, ac.trilha.pares_lancados, passo.publicado_em) [nao verificado]
-                         antes_go = None
-                         if inteira:
-@@ -701,8 +701,7 @@
-                             elo = ac.trilha.publicacoes.get(chave)
- 
-                             def confere_laudo():
--                                if (travado and elo and elo[2] and _le_prova(decisao.prova) == elo[0]
--                                        and _identidade_laudo(plano[0]) == elo[2]):
-+                                if elo and elo[2]:
-                                     return True
-                                 devolve(proximo.parent, Devolucao(rc_rel, passo.lanca, 'laudo_invalido', passo.publicado_em)) [nao verificado]
-                                 return False
-```
-
-**M3 — torna a identidade obrigatória na leitura e perde a linha legada.** `bin/rc_sem_colher.py:358`
-
-```diff
-diff --git a/bin/rc_sem_colher.py b/bin/rc_sem_colher.py
---- a/bin/rc_sem_colher.py
-+++ b/bin/rc_sem_colher.py
-@@ -358,7 +358,7 @@
-                 prova, separador, origem = detalhe.partition(' origem=')
-                 if separador:
-                     identidade = AC._le_prova(prova)
--                    elo = re.fullmatch(r'([0-9]+(?:\.[0-9]+)?) trava=([a-f0-9]{64})(?: laudo=([a-f0-9]{64}))?', origem)
-+                    elo = re.fullmatch(r'([0-9]+(?:\.[0-9]+)?) trava=([a-f0-9]{64}) laudo=([a-f0-9]{64})', origem)
-                     if identidade is not None and elo is not None:
-                         trilha.publicacoes[rc, lanca, elo[2]] = identidade, float(elo[1]), elo[3]
-             elif evento == 'RESERVADO':
-```
-
-## 14/12 03:20 · sessao 84c067d687e2 · ACORDA-NA-PORTA-USO · leitura · origem=Code
-
-RESUMO: achado (REDUZIR ESCOPO) | proximo: retirar o rearme de C após B sem entrega e conferir o laudo até o GO | onde: bin/colher_rc.py:232
-
-**Os três achados**
-
-1. **Laudo de outra publicação — bloqueia.** A j16 reabriu o caminho que aceitava a recuperação na j11 e recusava na j13/j14. O defeito é da obra, na reabertura da j16. A verde → B devolvida → wrapper termina uma chamada de verificador da mesma obra e SHA, feita para outra publicação → sessão apresenta `r.rc=0` na colheita → C pode armar. O sidecar identifica a chamada, mas omite a publicação. O pior efeito é rodar C com a triagem de outra volta. O aceite com `fim` anterior e mtimes posteriores saiu em memória. Reprodução da sequência completa pela porta em produção [nao verificado]. `x_2_laudo_j14.md:2`, `x_1_laudo_j16.md:5`, `bin/codex_pergunta.sh:1192`, `bin/colher_rc.py:230`
-2. **Troca entre colheita e GO — bloqueia.** A falha é da transição v2 da obra. A base já disparava por rc verde. Após a sessão armar C, outra chamada do wrapper no mesmo destino pode substituir `r.md` e `.id`, deixando `r.rc` intacto. No cron seguinte, a releitura do plano e do rc ainda permite o GO. O pior efeito é uma inteira verde seguida do verificador final armado sobre uma triagem invalidada. A troca foi reproduzida em memória. Corrida pela porta em produção [nao verificado]. `bin/acorda.py:81` (lado base de `x_7_diff_todo.txt`), `bin/codex_pergunta.sh:824`, `bin/codex_pergunta.sh:1110`, `bin/acorda.py:638`, `x_1_laudo_j16.md:6`
-3. **B com timeout — fila para o rearme automático.** O `124` do wrapper é herdado. A lacuna é da lista de recuperação da j16. B recebe GO → wrapper vence → executor grava `124` → ACORDA devolve → laudo verde da sessão ainda recebe recusa, direta ou via TRAVA, nos casos em memória. O pior efeito é exigir que a sessão abra a inteira. A recusa fechada só bloqueia o pouso quando impede entrega obrigatória ou o PRONTO. `bin/codex_pergunta.sh:1099`, `bin/acorda.py:542`, `bin/colher_rc.py:24`, `x_1_laudo_j16.md:7`, `CLAUDE.md:162`, `app/docs/BACKLOG.md:2539`
-
-A sonda traz **14 `LANCADO`**, o último em **05/12 às 21:32**, e **1 `124` de construtor em 196 marcadores**. `CODEX_RESULTADO` é emitido pelo construtor. Frequência de B, dos rearmes e das trocas [nao verificado]. `x_8_medidas.txt:2`, `x_8_medidas.txt:6`, `bin/codex_pergunta.sh:482`
-
-**Até ir ao ar.** C roda bateria de host e inteira `pre-opus` sem recorte, com final Codex opcional em dupla elegível. Um C indevido pode gastar pista e produzir um verde intermediário. O rito ainda exige a leitura final aplicável, a inteira de pouso certificada na árvore final e B3 no merge. Para esta obra pétrea, exige Opus final completo e `APROVA-DIFF` antes de merge e deploy. Pelo rito, portanto, há outra leitura. `bin/acorda.py:197`, `bin/suite.sh:266`, `app/docs/BACKLOG.md:2539`, `CLAUDE.md:301`, `.claude/skills/suite-e-pistas/SKILL.md:18`, `.claude/skills/raias-e-pouso/SKILL.md:46`, `bin/disjuntor.py:2374`
-
-**Menor mecanismo.** **(a)** Curar o ramo mantém os seis aceites de B1, mas exige ligar a nova chamada à publicação, fixar o laudo até o GO e tratar `124`. **(b)** Cortar o ramo faz os seis casos de B1 voltarem a recusar por decisão. A sessão confere o novo laudo, faz a triagem e abre a `pre-opus` por fora. Preserva a promessa do v2, inclusive C após B verde e a via em que a sessão é a pré-verificadora desde A. O rearme após **B já devolvida sem entrega** cresceu nas voltas. **(c)** Armar B nova com pasta própria também preserva o v2, mas gasta outra chamada e precisa provar o rearme quando o gatilho de A já foi consumido. Em (b) e (c), B2 e as recusas de recibo órfão, gatilho trocado e TRAVA antiga seguem exigíveis. `x_2_laudo_j14.md:2`, `x_4_contrato.md:2`, `app/docs/PROMPTS.md:3883`, `bin/colher_rc.py:223`, `bin/rc_sem_colher.py:436`, `bin/tests/test_colher_rc.sh:1212`
-
-**Recorte.** A classificação de infra da volta pode pousar separada e já distinguir montagem ou base inválida de teste vermelho. O formato da cadeia, o juiz, a porta limpa e a colheita/espera precisam pousar juntos. Saem por inteiro o rearme excepcional e os quatro encurtamentos j6–j9 já cortados no laço anterior. A colheita aparece em cinco marcos, j3/j11/j13/j14/j16. Custo exato por parte, retirada integral dos deltas de teste, árvore de pouso e aceite em 2 h [nao verificado]. `bin/volta_intermediaria.sh:47`, `bin/suite_impacto.py:298`, `x_5_interface.md:2`, `x_3_laco_j11.md:3`, `x_3_laco_j11.md:23`, `x_6_recorte.txt:34`, `app/docs/BACKLOG.md:2539`
-
-**DECIDIDO PELA LEI — REDUZIR ESCOPO, retirando o rearme após B sem entrega.** `CLAUDE.md:162`, `CLAUDE.md:175`, `CLAUDE.md:212`
-
-- **Fechar a saída de B.** Codex em `bin/colher_rc.py`. Opus em `bin/tests/test_colher_rc.sh`. **RED:** `75/LIMITE`, `1`, prazo sem GO e `124` recusam C mesmo com laudo verde posterior, direto ou via TRAVA, preservando PROXIMO, RELATO e trilha. **Mutante:** restaurar o aceite após LIMITE. `bin/colher_rc.py:147`, `bin/colher_rc.py:298`, `bin/tests/test_colher_rc.sh:982`, `CLAUDE.md:274`, `CLAUDE.md:297`
-- **Fixar a prova de C.** Codex em `bin/colher_rc.py`, `bin/rc_sem_colher.py` e `bin/acorda.py`. Opus em `bin/tests/test_colher_rc.sh` e `bin/tests/test_acorda.sh`. Gravar a identidade do laudo aceito na publicação existente e reconferir laudo, sidecar e recibo sob a trava de resposta até o GO. **RED:** trocar a resposta após armar C, mantendo `r.rc=0`, impede GO. **Mutante:** omitir a comparação com a identidade gravada. `bin/colher_rc.py:349`, `bin/acorda.py:638`, `bin/disjuntor.py:1586`, `app/docs/RELATO.md:5013`, `CLAUDE.md:297`
-- **Separar a cura de infra para pouso próprio.** Codex em `bin/suite.sh`, `bin/suite_impacto.py`, `bin/volta_intermediaria.sh` e `bin/tests/test_volta_intermediaria_rc.sh`. **RED:** base inexistente pela porta da volta devolve `71`. **Mutante:** voltar a devolver `1` para essa base. `CLAUDE.md:279`, `bin/volta_intermediaria.sh:49`, `bin/tests/test_volta_intermediaria_rc.sh:78`
-
-## 14/12 03:20 · sessao 3625731585f2 · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar os 11 REDs e mutantes, com revisão do opus | onde: app/ponto/tests/test_par_pelo_turno_v6_volta12.py:45
-
-As curas e os 11 testes estão na cópia. As sondas em memória reproduziram os dois desvios de cálculo e o do C9. Com as curas, a virada deu **1.740/0 min** e **1.500/240 min** com vão de 6 h. A troca deu **540/240 min**, com e sem feriado. O C9 publicou **240 min desde 08h**, com T **1.020**, N **420** e HE **0/0**. [app/ponto/tests/test_par_pelo_turno_v6_volta12.py:45] [app/ponto/tests/test_par_pelo_turno_v6_volta12.py:100] [app/ponto/tests/test_par_pelo_turno_v6_volta12.py:141] [nao verificado]
-
-Onze testes existentes de Gestão, revogação e ordem de travas passaram em memória com um dublê de `django.db`. Os 13 arquivos compilaram em memória. Os hunks abaixo conferem com a árvore entregue e compilam após a mutação. A extração automática dos diffs leu os arquivos inteiros. A execução Django dos novos REDs, dos mutantes e da matriz de acervo fica **[nao verificado]**. [app/ponto/tests/test_feriado_l097_c11.py:103] [app/ponto/tests/test_feriado_l097_c11.py:345] [app/ponto/tests/test_os6_ordem_trava_he_memoria.py:15] [nao verificado]
-
-| Decisão | Causa, cura e RED | Leitores |
-|---|---|---|
-| **A1** | A carga direita perdia a entrada do par anterior. A carga e o recorte elegíveis agora alcançam o par inteiro. O teste cobra **1.740/0**, **1.500/240** no vão de 6 h e cada par uma vez. [app/ponto/janelas.py:12] [app/ponto/services/fechamento.py:451] [app/ponto/tests/test_par_pelo_turno_v6_volta12.py:45] | Folha e espelho. [app/ponto/services/fechamento.py:917] [app/ponto/services/espelho.py:1070] | [nao verificado]
-| **A2** | O juízo Comercial da borda perdia o fecho anterior. Na saída do 12x36 elegível, os dois lados recebem o juízo da véspera. O teste pela tela cobra **540/240** em dia comum e feriado, **240** no Comercial sozinho e **240/240** nos controles da troca inversa e entre dois 12x36. [app/ponto/services/fechamento.py:425] [app/ponto/tests/test_par_pelo_turno_v6_volta12.py:100] | Folha e espelho consomem a composição por fatia. [app/ponto/services/fechamento.py:1049] [app/ponto/services/espelho.py:1218] | [nao verificado]
-| **A3** | O marco bruto do C9 sobrescrevia o limite efetivo da base. O publicador conserva **08h**, base **780** e cauda **240** com janela de saída. O controle com a saída desativada cobra **300 desde 07h**. [app/ponto/motor_calculo_v2.py:2142] [app/ponto/tests/test_par_pelo_turno_v6_volta12.py:141] | A pendência publicada chega ao espelho e à Gestão. [app/ponto/services/espelho.py:729] [app/ponto/services/he_pendente_lavrado.py:99] | [nao verificado]
-| **A4** | O estado financeiro da medida publicada podia aparecer como rótulo. O espelho agora consulta o leitor vigente também nesses dias. O teste cobra **30 min e `sem_decisao`** nas duas saídas após revogar. [app/ponto/services/espelho.py:946] [app/ponto/tests/test_par_pelo_turno_v6_volta12.py:167] | Espelho e Gestão leem a vigência da decisão. [app/ponto/services/gestao_he.py:69] [app/ponto/services/he_pendente_lavrado.py:99] | [nao verificado]
-| **A5/B5** | O veto acumulava `None` do legado e a Pauta descartava conteúdo novo pela chave. O veto agora considera os dias da fatia elegível. A discussão recebe uma atualização quando mudam motivo, batidas ou escala. Os testes cobram **60 min de HE50** no legado, **8 h de HE100 preservadas** no elegível, o próximo colaborador gravado e nenhuma mensagem na repetição idêntica. [app/ponto/services/fechamento.py:482] [app/pautas/management/commands/pauta_pago_x_devido_exportada.py:61] [app/ponto/tests/test_par_pelo_turno_v6_volta12_portas.py:68] [app/ponto/tests/test_par_pelo_turno_v6_volta12_portas.py:125] | O POST e o comando da Pauta convergem na composição do fechamento. [app/ponto/views.py:1276] [app/ponto/services/fechamento.py:1050] [app/pautas/management/commands/pauta_pago_x_devido_exportada.py:159] | [nao verificado]
-| **A6** | A matriz existente cobre o recálculo legado da **08 entregue** e da **10 paga sem TXT**, a guarda da **09 entregue** e os vetos isolados por entrega ou pagamento em **11 e 12**. [app/ponto/tests/test_par_pelo_turno_acervo.py:145] [app/ponto/tests/test_par_pelo_turno_acervo.py:367] [app/ponto/tests/test_par_pelo_turno_acervo.py:423] [app/ponto/tests/test_par_pelo_turno_acervo.py:463] | Execução da matriz **[nao verificado]**. |
-| **B1** | O selo só conferia dias faltantes quando a publicação inteira estava vazia. O teste cobra **`0150=100`** com as duas pontas autorizadas e **zero exportações** ao retirar a segunda publicação. [app/folha/porta_export.py:376] [app/ponto/tests/test_par_pelo_turno_v6_volta12_portas.py:165] | O POST e o regerador consomem o carimbo. [app/folha/porta_export.py:589] [app/folha/porta_export.py:1528] | [nao verificado]
-| **B2** | O TXT já podia ler **0 h de HE100** enquanto o mensal ainda guardava **8 h**. Sob Empresa e Colaborador, o POST confronta as rubricas elegíveis do TXT em mãos com as do gravado. O teste cobra **zero aprovações e registros** antes da relavra e **0 h** no mensal, no diário e no TXT depois. [app/folha/views.py:193] [app/folha/views.py:235] [app/ponto/tests/test_par_pelo_turno_v6_volta12_portas.py:212] | O carimbo e o registro do TXT recebem o resultado da mesma conferência. [app/folha/views.py:255] [app/folha/views.py:288] | [nao verificado]
-| **B3** | O avulso podia remover o último comprovante de lote publicado. Sob Empresa, a porta usa a mesma consulta do marco pago e recusa a substituição. O teste cobra **zero TXT**, `paga=True` e **8 h de HE100 preservadas** antes da ciência. [app/holerite/views.py:1198] [app/ponto/services/fechamento.py:1966] [app/ponto/tests/test_par_pelo_turno_v6_volta12_portas.py:249] | O fechamento lê o marco pago pelo mesmo conjunto de holerites. [app/ponto/services/fechamento.py:1994] | [nao verificado]
-| **B4** | O marco sozinho vetava a Gestão legada. A revisão usa o vínculo do dia e a foto usa a elegibilidade da empresa. O teste cobra **30 min** na foto do Comercial pago e **zero revogações elegíveis**, com a foto do 12x36 paga preservada. [app/ponto/portas/he.py:551] [app/ponto/services/he_pendente_lavrado.py:229] [app/ponto/services/he_pendente_lavrado.py:300] [app/ponto/tests/test_par_pelo_turno_v6_volta12_portas.py:275] | O lavrador publica o retrato que a Gestão lê. [app/ponto/services/he_pendente_lavrado.py:331] [app/ponto/services/gestao_he.py:397] | [nao verificado]
-| **B6** | Uma falha de arquivo após o commit deixava o registro confirmado sem `NOVO`. O retry recupera os bytes pelo hash antes da saída por entrega ou por conteúdo idêntico. O teste cobra **um registro e um arquivo do mesmo hash** após `OSError`, além de **zero registros, arquivos, aprovações e trilhas** na recusa final. [app/folha/management/commands/regerar_txt_dominio.py:57] [app/folha/management/commands/regerar_txt_dominio.py:102] [app/folha/management/commands/regerar_txt_dominio.py:151] [app/ponto/tests/test_par_pelo_turno_v6_volta12_portas.py:307] | O regerador lê o TXT vigente e sua trilha de geração. [app/folha/management/commands/regerar_txt_dominio.py:62] [app/folha/management/commands/regerar_txt_dominio.py:99] | [nao verificado]
-
-### Mutantes para o Code
-
-Cada bloco identificado é um mutante independente. O B4 reúne os dois hunks da mesma regra. Os caminhos partem da raiz da cópia.
-
-```diff
-# A1 — a carga direita volta a perder a entrada de 19/11.
---- a/app/ponto/janelas.py
-+++ b/app/ponto/janelas.py
-@@ -20,3 +20,2 @@
-         # O par que cede o dia de feriado pode começar antes da véspera do corte.
--        inicio -= MARGEM_BATIDAS_APURACAO
-         saida = datetime.datetime.combine(fim, datetime.time.max)
-
-# A2 — o juízo Comercial volta a impedir a confirmação compartilhada da troca.
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -424,7 +424,4 @@
-                                 marcacoes, vespera, dia, anterior.tipo_escala, anterior, colab.id)
--                            if juiz_anterior.he_por_jornada and not juiz_seguinte.he_por_jornada:
--                                turnos_seguintes = turnos_anteriores
--                            else:
--                                turnos_seguintes = juiz_seguinte._turnos_do_juiz(
--                                    marcacoes, vespera, dia, seguinte.tipo_escala, seguinte, colab.id)
-+                            turnos_seguintes = juiz_seguinte._turnos_do_juiz(
-+                                marcacoes, vespera, dia, seguinte.tipo_escala, seguinte, colab.id)
-                             juizos = (turnos_anteriores, turnos_seguintes)
-
-# A3 — o marco bruto volta a publicar 300 min desde 07h com janela de saída.
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2145,11 +2145,8 @@
-         if periodo.he_retida_c9 and not autorizado:
--            if s_base == s_crua:
--                janela = self._janela_do_dia(e_crua, s_crua)
--                if not janela or not janela['saida_ativa'] or janela['marco_saida'] is None:
--                    from ponto.janela_he import marco_de_saida
--
--                    c9 = periodo.c9
--                    marco = marco_de_saida(s_crua, c9['hi'], c9['hf'], e_crua, c9['data_turno'])
--                    if marco is not None:
--                        marco_da_ponta = max(e_base, min(marco, s_crua))
-+            from ponto.janela_he import marco_de_saida
-+
-+            c9 = periodo.c9
-+            marco = marco_de_saida(s_crua, c9['hi'], c9['hf'], e_crua, c9['data_turno'])
-+            if marco is not None:
-+                marco_da_ponta = max(e_base, min(marco, s_crua))
-         pausas = _intersecao(_uniao_de_trechos(pausas), ((e_crua, s_crua),))
-
-# A4 — a medida publicada volta a ditar o rótulo do espelho. [nao verificado]
---- a/app/ponto/services/espelho.py
-+++ b/app/ponto/services/espelho.py
-@@ -948,3 +948,5 @@
-             if _d['he_fora_da_janela']:
--                _d['he_estado'] = _estado_do_dia_he(_vivo_he, colaborador.pk, _d['data'])
-+                medida = _publicadas_he.get(_d['data'])
-+                _d['he_estado'] = (medida['estado'] if medida is not None
-+                                   else _estado_do_dia_he(_vivo_he, colaborador.pk, _d['data']))
-                 _d['he_decisao_rotulo'] = _rotulo_he[_d['he_estado']]
-
-# A5 — o None legado volta a vetar a reserva de 60 min.
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -480,4 +480,3 @@
-                         motor, batidas_fatia, fatia_ini, fatia_fim, esc, colab.id)
--                    if elegivel:
--                        dias_previsto_sem_resposta.update(dias_sem_previsto & _dias_da_fatia)
-+                    dias_previsto_sem_resposta.update(dias_sem_previsto & _dias_da_fatia)
-                     if r_fatia is None:
-
-# B1 — a publicação parcial volta a obter carimbo.
---- a/app/folha/porta_export.py
-+++ b/app/folha/porta_export.py
-@@ -388,3 +388,3 @@
-     dias_a_conferir = (set(dias_com_trabalho) - dias_legados) | dias_elegiveis
--    if dias_a_conferir - dias_publicados:
-+    if not autoridade.periodos_he and dias_a_conferir - dias_publicados:
-         return 'jornada trabalhada sem publicação da HE'
-
-# B2 — a linha de 8 h volta a poder ser carimbada com TXT de 0 h.
---- a/app/folha/views.py
-+++ b/app/folha/views.py
-@@ -235,14 +235,2 @@
-         recusa = conferir_emissao_he(empresa, mes, ano, conteudo, travar=True)
--        if not recusa and elegiveis:
--            gravados = list(fechamentos.filter(colaborador_id__in=elegiveis.intersection(_entra_ids)))
--            if gravados:
--                matriculas = {(f.colaborador.codigo_dominio or '').strip().zfill(10) for f in gravados}
--                linhas_gravadas, _ = montar_linhas_export(empresa, mes, ano, itens=_itens, fechamentos=gravados)
--
--                def rubricas_do_carimbo(registros):
--                    return sorted(linha for linha in registros if (partes := partes_da_linha(linha))
--                                  and partes.get('matricula') in matriculas)
--
--                if rubricas_do_carimbo(linhas) != rubricas_do_carimbo(linhas_gravadas):
--                    recusa = 'As rubricas do TXT divergem do fechamento gravado. Recalcule a competência e tente de novo.'
-         if recusa:
-
-# B3 — o avulso volta a apagar o último comprovante.
---- a/app/holerite/views.py
-+++ b/app/holerite/views.py
-@@ -1197,14 +1197,2 @@
-                              'apagaria a prova do que ela assinou.' % (colab.nome, mes, ano)))
--                ids_antigos = [h.pk for h in _antigos]
--                for empresa in Empresa.objects.filter(pk__in=donos):
--                    provas = holerites_que_comprovam_pagamento(empresa.pk, mes, ano)
--                    if (provas.filter(pk__in=ids_antigos).exists()
--                            and not provas.exclude(pk__in=ids_antigos).exists()
--                            and tem_fatia_com_he_por_jornada(empresa, mes, ano)):
--                        from core.respostas import resposta_render
--
--                        return resposta_render(
--                            request, 'holerite/upload.html', {'colaboradores': colaboradores},
--                            ok=False, msg='Este é o último holerite do lote publicado da competência. ' [nao verificado]
--                                          'O documento foi preservado. Confira o lote antes de substituir.')
-                 for _h in _antigos:
-
-# B4 — o marco volta a vetar a revisão e a foto do Comercial.
---- a/app/ponto/services/he_pendente_lavrado.py
-+++ b/app/ponto/services/he_pendente_lavrado.py
-@@ -234,6 +234,3 @@
-     if competencia_entregue_ou_paga(empresa.pk, mes, ano):
--        from ponto.services.fechamento import tem_fatia_com_he_por_jornada
--
--        if tem_fatia_com_he_por_jornada(empresa, mes, ano):
--            return None, None
-+        return None, None
-     travar_retrato(empresa, mes, ano)
---- a/app/ponto/portas/he.py
-+++ b/app/ponto/portas/he.py
-@@ -551,5 +551,3 @@
-         mes, ano = competencia_do_fato(colaborador, data)
--        if (competencia_entregue_ou_paga(colaborador.empresa_id, mes, ano)
--                and tem_fatia_com_he_por_jornada(
--                    colaborador.empresa, mes, ano, colaborador_id=colaborador.pk, dia=data)):
-+        if competencia_entregue_ou_paga(colaborador.empresa_id, mes, ano):
-             return {'revogada': False, 'por_que_nao': 'competência entregue ou paga',
-
-# B5 — a chave sozinha volta a descartar conteúdo novo.
---- a/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
-+++ b/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
-@@ -85,11 +85,3 @@
-         if pai is not None:
--            respostas = pai.respostas.nao_canceladas().filter(texto__startswith=chave,
--                                                              destinatario_departamento='dp')
--            inicio = respostas.exclude(texto__contains=fecho + ' (cont.) ').order_by('-pk').first()
--            anteriores = list(respostas.filter(pk__gte=(inicio or pai).pk)
--                              .order_by('pk').values_list('texto', flat=True))
--            if inicio is None:
--                anteriores.insert(0, pai.texto)
--            if anteriores == partes:
--                return
-+            return
-         campos = dict(autor_user=services.autor_sistema(informado='ti'), destinatario_departamento='dp',
-
-# B6 — o retry volta a sair por entregue com o NOVO ausente.
---- a/app/folha/management/commands/regerar_txt_dominio.py
-+++ b/app/folha/management/commands/regerar_txt_dominio.py
-@@ -101,3 +101,2 @@
-                         and competencia_entregue_ou_paga(eid, MES, ANO)):
--                    self.recuperar_novo(velho)
-                     self.stdout.write('emp%s: A competência já foi entregue ou paga.' % eid)
-```
-
-_3300 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3303 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
