@@ -1,6 +1,7 @@
+PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (21:45): PAREI: ! CLEAR | espera Ronald
-RESPONDIDA por COLHE-AUTO (21:10): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (jobs destacados com rc em arquivo, sem agente nem espera armada; proximo passo de cada obra no PROXIMO.md dela)
 AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
+RESPONDIDA por COLHE-AUTO (21:10): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (jobs destacados com rc em arquivo, sem agente nem espera armada; proximo passo de cada obra no PROXIMO.md dela)
 RESPONDIDA por PECA-E-PISTA-1312-2100 (20:56): PAREI: ! CLEAR | espera Ronald
 DESENHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: lei=juiz unico pergunta=selo que mede a maquina viva se prova na raiz viva e os demais na jaula, sem segundo executor? sim bin/suite_impacto_host.sh:5
 RESPONDIDA por clear_auto (20:44): PAREI: ! CLEAR | espera Ronald
@@ -5387,6 +5388,13 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 21:49 DESPACHO FILA-LIVRE: sonda do historico conferida (so leitura) -> copia de ensaio, na fila depois da rodada_134 (rodada_5h/r.rc)
 - 21:50 colhido PAR-PELO-TURNO construtor_v6_2/r.rc (21:49 rc=0): bloqueia 3, declarados por quem construiu: testes com banco por rodar, um selo fora da lista de escrita (test_o219_versao_da_regra.py:79) e gabaritos de oito colaboradores incompletos. O motor mudou so nas linhas que o aval libera (30 trechos conferidos); commit c3261cf41; ruff com 2 avisos, vao na volta seguinte
 - 21:50 DESPACHO PAR-PELO-TURNO: candidata, vizinhos, RED da base e 23 mutantes -> pista (recorte_v6_2/r.rc)
+- 21:52 colhido ACORDA-NA-PORTA-USO verif_j7/r.rc (21:50 rc=9): a volta do meio caiu em um selo so, test_b3_solta_sozinho.sh, cortado sem linha final: 81 dos 101 mutantes rodaram, todos mortos. Causa pelo que se le: o teto de 300 s da bateria (o selo levava 258 s sozinho); o verificador nao saiu
+- 21:52 DESPACHO ACORDA-NA-PORTA-USO: tempo por linha do selo do B3 -> medida destacada (mede_b3_j7/r.rc) | j8, baratear o selo sem tirar caso -> opus construtor (petrea aberta antes do 0950)
+- 21:52 colhido PAR-PELO-TURNO red_v6_1/r.rc (21:52 rc=0): os testes de fronteira e acervo passam na main (28 de 28) e caem na raia antiga (18 falhas); o RED da volta 1 vale
+- 21:53 colhido DP-LOTE-SEM-TRAVA verif_c8/r.rc (21:52 rc=9): a suite de 20079 testes caiu em 5, todos da c8: import de chamados no topo de ponto/admin.py (contrato A16), colaborador de teste sem CPF e a corrida admin x app, que nao previa a segunda gravacao feita pela lavra. O verificador nao saiu
+- 21:53 DESPACHO DP-LOTE-SEM-TRAVA: c9, so essas cinco -> Codex construtor (construtor_c9/r.rc)
+- 21:56 colhido COBPARC-FUROS-LEITOR-PARCIAL construtor_c3/r.rc (21:55 rc=0): verde no recorte em memoria de quem construiu (31 testes, 28 mutantes mortos); testes com banco por rodar; commit 24e08e26a, so folha/causas.py e o teste
+- 21:56 DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: candidata, RED da c2, 28 mutantes e volta do meio -> pista (recorte_c3) | verificador -> Codex (verif_c3), encadeado
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
