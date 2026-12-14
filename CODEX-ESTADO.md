@@ -1,7 +1,103 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 03:20** · publicado em **14/12/2026 03:20** (UTC-3)
+> Ultima resposta processada: **14/12/2026 03:32** · publicado em **14/12/2026 03:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 14/12 03:32 · sessao fd8608fd115f · ACORDA-NA-PORTA-USO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar os selos e conferir os três mutantes, seguido da leitura do Opus | onde: bin/colher_rc.py:147
+
+### Cura
+
+- Removi o rearme de C após B devolvida sem entrega, incluindo a lista de motivos, a caminhada de elos, a hora do `DEVOLVIDO` e a adaptação do motivo na preparação. `colher_rc.py` caiu 58 linhas. C após B verde, C pelo laudo chamado pela sessão desde A e o rearme j14 da própria fase vencida passaram nos controles isolados. `bin/colher_rc.py:147` `bin/colher_rc.py:235` `bin/rc_sem_colher.py:353`
+- A colheita grava em `SHA_PLANO` uma identidade que cobre os bytes e a versão de `r.md`, `r.md.id` e `r.rc`. A ACORDA toma o `flock` de `r.md.lock`, confere a identidade antes da reserva e repete a conferência imediatamente antes do GO. Uma divergência, ausência ou trava ocupada devolve a etapa à sessão por `laudo_invalido`. `bin/colher_rc.py:270` `bin/acorda.py:320` `bin/acorda.py:339` `bin/acorda.py:601` `bin/acorda.py:695` `bin/rc_sem_colher.py:428` `bin/codex_pergunta.sh:989`
+- O leitor de `SHA_PLANO` aceita a linha legada. A espera e a colheita continuam usando o elo de origem para a devolução por prazo. A ACORDA exige a identidade para o GO de C. `bin/rc_sem_colher.py:310` `bin/rc_sem_colher.py:356` `bin/colher_rc.py:210` `bin/colher_rc.py:245` `bin/acorda.py:700`
+
+### Casos existentes que passam a recusar
+
+- `fase_c_apos_b_sem_entrega`, nas seis variantes, e `fase_c_na_pasta_de_b_vencida`. `bin/tests/test_colher_rc.sh:982` `bin/tests/test_colher_rc.sh:995`
+- O controle de aceite de `recusa_prova_da_sessao_apos_b` e os controles de aceite de `recusa_c_sem_a_cadeia_de_b` passam a recusar. As asserções de motivo desses casos precisam acompanhar a retirada do caminho de recuperação. `bin/tests/test_colher_rc.sh:1009` `bin/tests/test_colher_rc.sh:1044`
+- O controle B verde de `fase_c_pelo_veredito` precisa de um sidecar válido na fixture. O wrapper grava esse sidecar na entrega verde. `bin/tests/test_colher_rc.sh:865` `bin/codex_pergunta.sh:1186`
+
+### Casos RED
+
+- B devolvida em `75/LIMITE`, laudo verde posterior, direto e via TRAVA → `rc=2`, com PROXIMO, RELATO e trilha preservados. `bin/colher_rc.py:147` `bin/tests/test_colher_rc.sh:921`
+- B devolvida em `rc_1`, laudo verde posterior, direto e via TRAVA → `rc=2`, com os três registros preservados. `bin/colher_rc.py:147` `bin/tests/test_colher_rc.sh:921`
+- B devolvida por prazo sem GO, laudo verde posterior, direto e via TRAVA, incluindo entrega na pasta de B → `rc=2`, com os três registros preservados. `bin/colher_rc.py:157` `bin/colher_rc.py:245` `bin/tests/test_colher_rc.sh:995`
+- B devolvida em `124`, laudo verde posterior, direto e via TRAVA → `rc=2`, com os três registros preservados. A base já recusou essa variante na sonda isolada. `bin/colher_rc.py:167` `bin/acorda.py:270`
+- C armada com `r.rc=0`, laudo substituído por outro verde → `DEVOLVIDO laudo_invalido`, sem GO. `bin/acorda.py:339` `bin/acorda.py:703`
+- C armada com `r.rc=0`, só o sidecar substituído → `DEVOLVIDO laudo_invalido`, sem GO. `bin/acorda.py:339` `bin/acorda.py:703`
+- C armada com `r.rc=0`, recibo reescrito com `rc=0` e o mesmo mtime → `DEVOLVIDO laudo_invalido`, sem GO. Vale também quando a troca ocorre após a reserva. `bin/acorda.py:339` `bin/acorda.py:609` `bin/acorda.py:703`
+- C armada com os três arquivos intactos, trava da resposta em poder de outro titular → `DEVOLVIDO laudo_invalido`, sem GO. `bin/acorda.py:320` `bin/acorda.py:695`
+- C com linha antiga de `SHA_PLANO` → o leitor recupera o elo de origem e a passagem devolve `laudo_invalido`, sem GO. `bin/rc_sem_colher.py:356` `bin/acorda.py:700`
+
+As sondas isoladas compararam a base, a cura e os três mutantes, com GO simulado. M1 reabriu `LIMITE` direto e via TRAVA, M2 deixou passar as trocas e a contenção, e M3 perdeu o elo legado. Os três patches passaram em `git apply --check`. Preservação dos três registros pela CLI nos novos casos, selos completos, certificação Code/Opus e cadeia real [nao verificado]. `bin/colher_rc.py:147` `bin/acorda.py:695` `bin/rc_sem_colher.py:356`
+
+### Mutantes
+
+**M1 — restaura o aceite após `LIMITE`.** `bin/colher_rc.py:151`
+
+```diff
+diff --git a/bin/colher_rc.py b/bin/colher_rc.py
+--- a/bin/colher_rc.py
++++ b/bin/colher_rc.py
+@@ -151,6 +151,11 @@
+         return
+     if retorno is None:
+         raise Recusa('falta o vinculo da TRAVA com a devolucao do PROXIMO')
++    if tipo == 'inteira' and retorno.motivo == 'LIMITE':
++        for (_, lanca, _), (prova, origem, _) in trilha.publicacoes.items():
++            if lanca == retorno.lanca and prova[:2] == (sha, retorno.publicacao):
++                retorno = trilha.devolvidos.get((pasta.name, origem), retorno)
++                break
+     visitadas = set()
+     while depois_da_trava and retorno.motivo == 'prazo_publicacao':
+         visitadas.add(retorno.publicacao)
+```
+
+**M2 — omite a trava e a comparação com a identidade gravada.** `bin/acorda.py:693`
+
+```diff
+diff --git a/bin/acorda.py b/bin/acorda.py
+--- a/bin/acorda.py
++++ b/bin/acorda.py
+@@ -693,7 +693,7 @@
+                     if plano is None or plano[2] != passo.sha or info.st_mtime != passo.publicado_em: [nao verificado]
+                         continue
+                     inteira = plano[3][0] == ('inteira', lanca)
+-                    with (_trava_laudo(plano[0]) if inteira else nullcontext(True)) as travado:
++                    with nullcontext(True) as travado:
+                         decisao = _passo(raiz, plano, ac.trilha.pares_lancados, passo.publicado_em) [nao verificado]
+                         antes_go = None
+                         if inteira:
+@@ -701,8 +701,7 @@
+                             elo = ac.trilha.publicacoes.get(chave)
+ 
+                             def confere_laudo():
+-                                if (travado and elo and elo[2] and _le_prova(decisao.prova) == elo[0]
+-                                        and _identidade_laudo(plano[0]) == elo[2]):
++                                if elo and elo[2]:
+                                     return True
+                                 devolve(proximo.parent, Devolucao(rc_rel, passo.lanca, 'laudo_invalido', passo.publicado_em)) [nao verificado]
+                                 return False
+```
+
+**M3 — torna a identidade obrigatória na leitura e perde a linha legada.** `bin/rc_sem_colher.py:358`
+
+```diff
+diff --git a/bin/rc_sem_colher.py b/bin/rc_sem_colher.py
+--- a/bin/rc_sem_colher.py
++++ b/bin/rc_sem_colher.py
+@@ -358,7 +358,7 @@
+                 prova, separador, origem = detalhe.partition(' origem=')
+                 if separador:
+                     identidade = AC._le_prova(prova)
+-                    elo = re.fullmatch(r'([0-9]+(?:\.[0-9]+)?) trava=([a-f0-9]{64})(?: laudo=([a-f0-9]{64}))?', origem)
++                    elo = re.fullmatch(r'([0-9]+(?:\.[0-9]+)?) trava=([a-f0-9]{64}) laudo=([a-f0-9]{64})', origem)
+                     if identidade is not None and elo is not None:
+                         trilha.publicacoes[rc, lanca, elo[2]] = identidade, float(elo[1]), elo[3]
+             elif evento == 'RESERVADO':
+```
 
 ## 14/12 03:20 · sessao 84c067d687e2 · ACORDA-NA-PORTA-USO · leitura · origem=Code
 
@@ -1326,73 +1422,4 @@ Cada bloco é um mutante independente, aplicável a partir da raiz da cópia. `a
                  self.stdout.write('emp%s registrado id=%s (reexportacao=%s)' % (eid, novo.pk, novo.reexportacao))
 ```
 
-## 14/12 01:59 · sessao 07db62025028 · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: obter ! para alimentar a fatia 11 com o crédito legado do par | onde: app/ponto/services/fechamento.py:446
-
-**Virada 10→11.** A sonda em memória reproduziu **480 min em outubro e 240 em novembro**, com **240 min de crédito repetido** para o segundo par. No controle em que o teto legado corta o par, reproduziu **0/240**. A fatia 11 recebe batidas a partir da véspera e o fechamento só passa os dois juízos de borda quando há troca de vínculo. Falta, na chamada ao motor, o crédito de outubro identificado pelos dois PKs. A linha 52 da tabela 2 autoriza consumir a identidade na admissão. A alimentação necessária pede `!` em `app/ponto/services/fechamento.py:446`. Pagamento efetivo [nao verificado]. `app/ponto/janelas.py:12` · `app/ponto/services/fechamento.py:325` · `app/ponto/services/fechamento.py:369` · `app/ponto/services/fechamento.py:418` · `app/ponto/services/fechamento.py:446` · `x_2_gabarito_e_tabela_2.md:52`
-
-O teste independente de outubro exportado compara o mensal e as diárias gravadas e exige **240 min no total para os mesmos dois PKs**. A asserção que deve falhar recebe **480 min** na sonda. O controle do teto continua na volta 6. Quando houver alimentação, o mutante da decisão 2 será remover o veto de admissão para o par já creditado em outubro. Patch desse mutante [nao verificado]. `app/ponto/tests/test_par_pelo_turno_v6_volta9.py:109` · `app/ponto/tests/test_par_pelo_turno_v6_volta9.py:133` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:102` · `app/ponto/motor_calculo_v2.py:2959`
-
-| Decisão | Entrega |
-|---|---|
-| **1. Dia do par** | Troca confirmada tem precedência. O feriado herda com vão **< 6 h** pela saída julgada. Em dia comum vale o dia do juiz. A sonda deu **480/0** no a6 feriado e **240/240** a 6 h exatas, com HE zero. Hunk da main `2689–2692`, linha 52 da tabela 2. Testes do a6 na lavra, da saída julgada e da troca confirmada. `app/ponto/motor_calculo_v2.py:2935` · `app/ponto/motor_calculo_v2.py:2957` · `app/ponto/tests/test_par_pelo_turno_v6_volta9.py:138` · `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:175` · `app/ponto/tests/test_par_pelo_turno_fronteira.py:426` · `x_2_gabarito_e_tabela_2.md:52` |
-| **3. HE antes do DSR** | O agrupamento existente usa a jornada resolvida e o previsto do dia. A sonda deu HE **0/0** para `19–23 / 03–07` em duas jornadas e **120/60** para `22–05 / 06–09` com pausa julgada e P420. A fixture da volta 6 usa marcos **22h30–06h30**, com pausa **05h–06h**, para que o leitor obtenha P420 líquido. O teste de lavra da volta 9 cobra reflexo zero e inclui o controle de uma jornada com HE **120/120**. Âncora anterior a `2859`, linha 56 da tabela 2. `app/ponto/motor_calculo_v2.py:3149` · `app/ponto/motor_calculo_v2.py:3169` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:159` · `app/ponto/tests/test_par_pelo_turno_v6_volta9.py:83` · `x_2_gabarito_e_tabela_2.md:56` |
-| **4. Asserções** | C37 cobra **120/0 por par**, mensal **8/4/0** e diárias **4/2/0**. C38 comum cobra D+1 em `359:59` e `360:00`. A saída julgada usa feriado em D, com **345 min herdando** e **375 min separando**. O Plano B cobra **2 dias com atas e 0 após removê-las**. O a6 da fronteira foi preservado. `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:81` · `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:122` · `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:175` · `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:312` · `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:339` · `app/ponto/tests/test_par_pelo_turno_fronteira.py:447` |
-
-**Mutantes para o r.md.** Os de `x_3` **1b, 1c, 2, 3a, 3b, 4 e 7** continuam aplicáveis. O **1a** foi reescrito abaixo. A sonda reproduziu o desvio dos três patches novos e `git apply --check` confirmou a aplicação independente. RED-CERTO em Django, suíte e paridade integral com a main [nao verificado]. `x_3_entrega_v6_9a.md` · `app/ponto/motor_calculo_v2.py:2937` · `app/ponto/motor_calculo_v2.py:3149`
-
-**1a reescrito.** Retira a herança do a6 feriado julgado. O caso de 5 h volta a **240/240**. `app/ponto/tests/test_par_pelo_turno_v6_volta9.py:138`
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2935,6 +2935,6 @@
-                     if dia_da_virada is not None:
-                         data_jornada = dia_da_virada
--                    elif not cobertura and (not self.he_por_jornada or (
-+                    elif veredito is None and not cobertura and (not self.he_por_jornada or (
-                             _gap_h < 6 and self.eh_feriado(_prev_dj))):
-                         data_jornada = _prev_dj
-                         jornada = jornada_anterior
-```
-
-**1, borda estrita.** A igualdade passa a herdar. O caso de 6 h muda para **480/0**. `app/ponto/tests/test_par_pelo_turno_v6_volta9.py:138`
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2935,7 +2935,7 @@
-                     if dia_da_virada is not None:
-                         data_jornada = dia_da_virada
-                     elif not cobertura and (not self.he_por_jornada or (
--                            _gap_h < 6 and self.eh_feriado(_prev_dj))):
-+                            _gap_h <= 6 and self.eh_feriado(_prev_dj))):
-                         data_jornada = _prev_dj
-                         jornada = jornada_anterior
-             _prev_dj = data_jornada
-```
-
-**3, grupo anterior pelo vão.** O caso comum `19–23 / 03–07` passa de **0/0** para **120/120** de HE. `app/ponto/tests/test_par_pelo_turno_v6_volta9.py:83`
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -3146,7 +3146,13 @@
-             for p in resultado.periodos + resultado.periodos_ft:
-                 if p.particao_do_par is not None:
-                     dia = _dia_jornada_por_periodo[id(p)]
--                    grupos.setdefault((dia, jornada_por_periodo[id(p)]), []).append(p)
-+                    chave = (dia, jornada_por_periodo[id(p)])
-+                    if grupos:
-+                        chave_anterior = next(reversed(grupos))
-+                        anterior = grupos[chave_anterior][-1]
-+                        if anterior.saida and 0 <= (p.entrada - anterior.saida).total_seconds() <= 21600:
-+                            chave = chave_anterior
-+                    grupos.setdefault(chave, []).append(p)
-             for (dia, _), pares in grupos.items():
-                 # Períodos normais e FT chegam de listas distintas, em ordem de crédito.
-                 pares.sort(key=lambda p: p.entrada)
-```
-
-_3282 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3283 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
