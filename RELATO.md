@@ -1,6 +1,6 @@
-PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (jobs destacados com rc em arquivo, sem agente nem espera armada; proximo passo de cada obra no PROXIMO.md dela)
+RESPONDIDA por COLHE-AUTO (21:10): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (jobs destacados com rc em arquivo, sem agente nem espera armada; proximo passo de cada obra no PROXIMO.md dela)
 RESPONDIDA por PECA-E-PISTA-1312-2100 (20:56): PAREI: ! CLEAR | espera Ronald
-AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
 DESENHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: lei=juiz unico pergunta=selo que mede a maquina viva se prova na raiz viva e os demais na jaula, sem segundo executor? sim bin/suite_impacto_host.sh:5
 RESPONDIDA por clear_auto (20:44): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por PAR-REDUZ-B-1312-2005 (opcao B): PAREI: ! PAR-PELO-TURNO | espera Ronald -- a conferencia unica do aval PAR-REDUZ-1312-1945 voltou vermelha em um ponto, e o v6 nao foi escrito. O aval manda todo motor fora do 12x36 atual voltar ao numero da main; os avais DOIS-BANG-V3-1012-1520, LEI-DO-C9-NO-COMBOIO-1012-1657 e PAR-POUSO-1212-1925 mandam o sinal C9 (turno que passa do teto do dia) vir do juiz do turno em todos os leitores, Partido e Comercial inclusive. Na main, o teto ainda pode cortar esse turno em dois. A: a lei de 23/11 e o C9 valem tambem no Partido e no Comercial, como excecao a volta a main; a obra cresce de novo. B (recomendo): o v6 fica so no 12x36 atual; a lei de 23/11 e o C9 dos outros motores viram a fatia seguinte da PAR, com nome no BACKLOG, e a linha DESENHO do PAR-POUSO passa a dizer "nos leitores do 12x36 atual desde 2026-11". O resto do aval confere. Laudo logs/avais/PAR-REDUZ-1312-1945/r.md
@@ -5344,6 +5344,17 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 21:02 DECIDIDO PELA LEI ORDEM-VIVA-E-SO-O-TOPO-0303-0210: a regra 3 segura a fila livre, que e o BACKLOG depois do topo; o topo da ORDEM VIVA segue podendo construir | contestavel
 - 21:02 PUXA PECA-E-PISTA-1312-2100 -> PETREA-CODEX-1212-0945 (mudanca do wrapper e do disjuntor): o texto mora em CLAUDE.md e .claude/, e o wrapper ainda recusa esse diff ao Codex. Ate o pouso, as quatro regras valem como conduta
 - 21:02 1a aplicacao das regras do PECA-E-PISTA: regra 4 feita (20:56); regras 1, 2 e 3 sem caso ainda (nenhuma obra nova de bin/ aberta, nenhuma inteira de pre-opus pedida com as duas pistas cheias, nenhuma obra nova da fila livre segurada); cada uma ganha linha no primeiro caso real
+- 21:10 recebido COLHE-AUTO (PROMPTS): colher os parados, despachar as vagas pela ORDEM VIVA e rearmar a espera
+- 21:15 colhido O143 logs/O143/verif_c2/r.rc (21:03 rc=0): bloqueia 4. Tres viram a c3 (medida nova nao derruba a antiga; dono do dia pelo juiz de agora; so a pauta do sistema conta como entrega)
+- 21:15 O143, PARADA 5 (decisao tecnica): o selo que enumera quem chama o escritor da pauta declara a lavra, porque o corte de 03/10 manda a pauta nascer dela (PROMPTS.md:600); a proibicao era do brief da sessao, nao de lei. Reversao: tirar a linha do selo e a chamada na lavra | contestavel
+- 21:15 DESPACHO O143: c3 -> Codex construtor (wt-codex-o143-211500, base 6505db6a0). PUXADA O143 -> vaga 1
+- 21:15 colhido ACORDA-NA-PORTA-USO logs/ACORDA-NA-PORTA-USO/mede_nvagas_j6/r.rc (21:05 rc=0): o selo das vagas passa sozinho, mas leva 371 s e o teto e 300 s. DESPACHO ACORDA-NA-PORTA-USO: j7 -> opus construtor (petrea aberta antes do 0950), so o selo
+- 21:15 colhido ESPURIA-TELA-RETRATADA-UM-JEITO logs/ESPURIA-TELA-RETRATADA-UM-JEITO/construtor_c5/r.rc (21:06 rc=0): c5 commitada 312327b74; recorte_c5 com 12 mutantes e verif_c5 encadeados
+- 21:15 colhido DP-LOTE-SEM-TRAVA logs/DP-LOTE-SEM-TRAVA/construtor_c8/r.rc (21:09 rc=0): c8 commitada a3058e51f; recorte_c8 com os mutantes da c2 a c8 e verif_c8 encadeados. Pousa so depois da LOST-UPDATE-AUSENCIA
+- 21:15 colhido PAR-PELO-TURNO logs/PAR-PELO-TURNO/construtor_v6_1/r.rc (21:03 rc=0): volta 1 commitada f07a83619 (so teste); red_v6_1 roda os dois testes na main e na raia
+- 21:15 colhido PAR-PELO-TURNO logs/PAR-PELO-TURNO/sonda_casos_q2/r.rc (21:07 rc=0): sonda corrigida rodou na copia de ensaio, 8 casos, 0 erros (rodada_casos_c). DESPACHO PAR-PELO-TURNO: gabarito dos oito casos e brief da volta 2 -> Codex leitura, brief_v6_2
+- 21:15 colhido FILA-LIVRE logs/FILA-LIVRE/le_1312h/r.rc (21:07 rc=0): E1-DUPLICATA-SOBRE-RETRATADA deu 0 pessoas nas 3 empresas e FECHA sem obra. Itens 5, 6 e 7 rodam separados (rodada_1312i). DESPACHO FILA-LIVRE: sonda dos itens 1, 3 e 4 -> Codex sonda
+- 21:15 vagas: 1 de 4 construtores Codex (O143). As outras 3 ficam sem obra nova pela regra 3 do PECA-E-PISTA: a pista tem 3 suites no ar e fila; na raia PRODUTO, tudo depois da PAR espera o pouso dela
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
@@ -10066,6 +10077,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 21:14:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:88e06c4d29 (536 car., na trilha privada)
 
 **13/12 20:59:43 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7bb256d80b (5121 car., na trilha privada)
 
