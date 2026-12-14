@@ -5624,6 +5624,10 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - DESPACHO PAR-PELO-TURNO: recorte_v6_10 (copia 5d512537b, 66 sabotagens) -> pista | verif_v6_10a e verif_v6_10b, depois do recorte verde -> Codex. O B3 recusou a juncao das duas voltas em forma de merge na copia; a volta virou commits comuns, e o merge na main segue preso ate um verificador final novo aprovar.
 - 02:12 colhido ACORDA-NA-PORTA-USO recorte_j14/r.rc (02:11 rc=0): 29 selos verdes, 16 sabotagens pegas, 0 vivas, 2 controles; o verificador le agora.
 - DESPACHO PAR-PELO-TURNO: v6_11 (as 9 falhas da candidata da v6_10: 1 motivo de recusa trocado no codigo, 8 de montagem ou de esperado antigo no teste) -> Codex construtor
+- 02:14 colhido ACORDA-NA-PORTA-USO verif_j14/r.rc (02:14 rc=1): sem laudo; o servico do Codex interrompeu a chamada no meio, por filtro automatico de conteudo (logs/codex/ACORDA-NA-PORTA-USO_20261214_021118_2112097.jsonl).
+- DESPACHO ACORDA-NA-PORTA-USO: verificacao da j14 -> opus verificador (CODEX item 5 (d): mais de 3 voltas, e falha do Codex); nao e o opus final
+- 02:15 colhido PAR-PELO-TURNO recorte_v6_10/r.rc (02:14 rc=1): candidata 227 testes, 3 falhas e 6 erros; vizinhos 1016 testes, 22 erros, sendo 19 no test_feriado_um_juiz por duble incompleto e 3 repetidos da candidata; com a producao da v6_8 os testes novos caem (13 falhas e 6 erros em 28); sabotagens e verificadores nao rodaram.
+- DESPACHO PAR-PELO-TURNO: v6_11b (dubles do test_feriado_um_juiz, so esse arquivo) -> Codex construtor, em paralelo com a v6_11
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
