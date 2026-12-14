@@ -1,7 +1,84 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 02:07** · publicado em **14/12/2026 02:13** (UTC-3)
+> Ultima resposta processada: **14/12/2026 02:20** · publicado em **14/12/2026 02:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 14/12 02:20 · sessao a6a7bbb04195 · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code rodar a suíte com Django | onde: app/requirements.txt:13
+
+Corrigi os dublês em um único arquivo. A comparação com a base confirmou os mesmos 60 casos e as mesmas asserções. A sonda em memória reproduziu os 18 erros detalhados no anexo e executou os 21 casos da classe de lavratura com zero falhas após a correção. A suíte com Django ficou [nao verificado]. [test_feriado_um_juiz.py](/home/ronald/wt-codex-par-pelo-turno-021535/app/ponto/tests/test_feriado_um_juiz.py:13) · [requirements.txt](/home/ronald/wt-codex-par-pelo-turno-021535/app/requirements.txt:13) [nao verificado]
+
+| Ocorrências | Causa e correção |
+|---|---|
+| 17 erros de `order_by` | O fechamento chama `order_by('pk')` antes do laço. O cenário compartilhado, o universo vazio de C8 e o caso C14 com duas pessoas agora devolvem uma consulta em memória que ordena por `pk`. [fechamento.py:822](/home/ronald/wt-codex-par-pelo-turno-021535/app/ponto/services/fechamento.py:822) · [C8](/home/ronald/wt-codex-par-pelo-turno-021535/app/ponto/tests/test_feriado_um_juiz.py:176) · [cenário compartilhado](/home/ronald/wt-codex-par-pelo-turno-021535/app/ponto/tests/test_feriado_um_juiz.py:289) · [C14](/home/ronald/wt-codex-par-pelo-turno-021535/app/ponto/tests/test_feriado_um_juiz.py:598) |
+| 1 erro de `empresa_id` | A guarda lia um campo ausente no dublê de C4. O dublê agora tem `id=1`, `empresa_id=None` e `empresa=None`, e o caso chega à falha de `bulk_create` que o teste injeta. [dia_pago.py:169](/home/ronald/wt-codex-par-pelo-turno-021535/app/ponto/services/dia_pago.py:169) · [C4](/home/ronald/wt-codex-par-pelo-turno-021535/app/ponto/tests/test_feriado_um_juiz.py:148) | [nao verificado]
+| `colaborador_id` | As batidas do cenário agora carregam `colaborador_id=1`. A sonda isolada confirmou a leitura do campo pelo juiz de turno. O vínculo com o 19º erro citado no brief fica [nao verificado]. [dublê da batida](/home/ronald/wt-codex-par-pelo-turno-021535/app/ponto/tests/test_feriado_um_juiz.py:388) · [turnos.py:3327](/home/ronald/wt-codex-par-pelo-turno-021535/app/ponto/turnos.py:3327) |
+
+**RED e mutantes em memória.** Voltar às listas simples reproduziu os 17 `AttributeError`. Devolver a entrada sem ordenar fez `[2, 1]` falhar contra `[1, 2]`. Remover `empresa_id` ou `colaborador_id` reproduziu o `AttributeError` no respectivo leitor. Remover o `atomic()` de `lavrar` fez a asserção existente de C4 receber `[]` em vez de `['lavra anterior']`. [ordenação](/home/ronald/wt-codex-par-pelo-turno-021535/app/ponto/tests/test_feriado_um_juiz.py:14) · [guarda](/home/ronald/wt-codex-par-pelo-turno-021535/app/ponto/services/dia_pago.py:169) · [leitor da batida](/home/ronald/wt-codex-par-pelo-turno-021535/app/ponto/turnos.py:3327) · [asserção C4](/home/ronald/wt-codex-par-pelo-turno-021535/app/ponto/tests/test_feriado_um_juiz.py:149)
+
+## 14/12 02:18 · sessao aa6946ad04ed · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code rodar a suíte, os REDs e os mutantes | onde: app/ponto/services/fechamento.py:1184
+
+1. A ordem das travas podia devolver `ordem_travas` antes de verificar o marco da passagem elegível. O fechamento agora devolve `competencia_entregue` quando a entrega ou o pagamento já existe e reconfirma o marco sob a trava da Empresa. O teste do acervo trava explicitamente outro colaborador e conserva o esperado. `app/ponto/services/fechamento.py:1184` · `app/ponto/services/fechamento.py:1205` · `app/ponto/tests/test_par_pelo_turno_acervo.py:160`
+2. As três chamadas que autorizavam HE sem motivo agora enviam um motivo válido. Em `EmissaoVolta9Test`, delimitei o vínculo aos dois dias da jornada, montei a folga e os vereditos e acrescentei a conferência da classificação real antes dos testes de emissão. Sem essa montagem, a classificação podia reter o colaborador por dia sem célula ou sem veredito. `app/ponto/portas/he.py:209` · `app/ponto/tests/test_par_pelo_turno_v6_volta9_portas.py:114` · `app/ponto/tests/test_par_pelo_turno_v6_volta9_portas.py:149` · `app/folha/export.py:1428` · `app/folha/tests/test_porta_do_export.py:917`
+3. O dublê declara a passagem inelegível e fornece `foto_he` e `dias_previsto_sem_resposta`. Ele passou a usar a guarda real com a leitura de exportação dublada. Os quatro testes do escritor em memória passaram. O caso C11 também passou com isolamento em memória da leitura do dia civil. Ao omitir `tem_he_por_jornada` do dublê nesse ensaio, reproduzi o `AttributeError`. `app/ponto/tests/test_razao_sobra_fechamento.py:102` · `app/ponto/tests/test_razao_sobra_fechamento.py:130` · `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:523` · `app/chamados/veredito_lavrado.py:95`
+4. A aprovação individual agora cobra `ok=True`, carimbo gravado com autor e data, 2 h de HE50 no mensal e na diária e `200` no TXT. O teste põe o valor antigo de 1,25 h na instância imediatamente antes do `save`. A asserção do mensal distingue o `save(update_fields=...)` do `save()` inteiro. `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:306` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:331` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:344` · `app/ponto/services/fechamento.py:1737`
+
+Compilei os seis arquivos alterados em memória. `git diff --check` e `git apply --check` dos três patches passaram. Suíte Django, corrida PostgreSQL e morte dos três mutantes nos testes de integração [nao verificado]. A certificação fica com o Code e o opus verificador. [nao verificado]
+
+### Patches para o `r.md`
+
+**1a — Retira a conferência anterior à ordem das travas.** O teste do acervo exige `competencia_entregue` mesmo com outro colaborador travado. `app/ponto/tests/test_par_pelo_turno_acervo.py:171`
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -1181,8 +1181,7 @@
+                     from folha.export import entrega_travada_antes, entregas_travadas, travar_entrega
+ 
+                     empresa_carregada = colab.empresa_id
+-                    if (empresas_com_competencia_guardada(mes, ano, empresa_ids=(empresa_carregada,))
+-                            or (passagem_he and competencia_entregue_ou_paga(empresa_carregada, mes, ano))):
++                    if empresas_com_competencia_guardada(mes, ano, empresa_ids=(empresa_carregada,)):
+                         barrados_na_escrita[colab.pk] = (empresa_carregada, 'competencia_entregue')
+                         continue
+                     travados = colaboradores_travados()
+```
+
+**1b — Retira a reconferência sob a trava da Empresa.** O teste do holerite publica enquanto o recálculo espera pela trava e exige zero processados e as 8 h preservadas. `app/ponto/tests/test_par_pelo_turno_v6_volta9_portas.py:140`
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -1202,9 +1202,6 @@
+                         if empresas_com_competencia_guardada(mes, ano, empresa_ids=(empresa_carregada,)):
+                             barrados_na_escrita[colab.pk] = (empresa_carregada, 'competencia_entregue')
+                             continue
+-                    if passagem_he and competencia_entregue_ou_paga(empresa_carregada, mes, ano):
+-                        barrados_na_escrita[colab.pk] = (empresa_carregada, 'competencia_entregue')
+-                        continue
+                     PerguntaDisputa.trava_na_ordem(colab.pk)
+                     empresa_relida = (Colaborador.objects.filter(pk=colab.pk).order_by('pk')
+                                       .values_list('empresa_id', flat=True).first())
+```
+
+**4 — Troca a gravação do carimbo por `save()` inteiro.** O mutante leva 1,25 h ao mensal, onde o teste exige 2 h. `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:331` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:345`
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -1734,7 +1734,7 @@
+             atual.status = 'aprovado'
+             atual.aprovado_por = por
+             atual.aprovado_em = timezone.now()
+-            atual.save(update_fields=['status', 'aprovado_por', 'aprovado_em'])
++            atual.save()
+         return atual
+ 
+ 
+```
 
 ## 14/12 02:07 · sessao 2eb3ea03b626 · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -1471,182 +1548,4 @@ RESUMO: bloqueia 2 | proximo: Code rodar mypy e o teste Django com os mutantes |
 
 Mypy, suíte Django, RED na suíte e certificação pelo Code e pelo opus [nao verificado]. [nao verificado]
 
-## 14/12 00:57 · sessao 2798b636f729 · ACORDA-NA-PORTA-USO · construtor · origem=Code
-
-RESUMO: achado | proximo: completar os selos delegados e conferir o RED-CERTO pelo Code | onde: bin/acorda.py:197
-
-Alterei os sete arquivos do brief. O RED de L6 reproduziu `rc=1` onde se esperava `71`. Na versão final, passaram 10 casos selecionados de impacto, 11 casos do selo da cadeia e a sonda de C com host vermelho. Os cinco patches abaixo passaram em `git apply --check`. A execução integral do selo de impacto foi interrompida ao identificar fixtures que escrevem em caminhos ignorados. Os casos do wrapper após a última alteração, os selos delegados, a bateria completa de host e o aceite em 2 h ficam [nao verificado]. `bin/tests/test_suite_impacto.py:666`, `bin/tests/test_suite_impacto.py:797`, `bin/tests/test_acorda_cadeia_v2.sh:37`, `bin/acorda.py:197`
-
-### L1 · Seleção e queda das provas
-
-RED e mutantes exigem todos os módulos enxertados, pelo nome exato e uma vez cada. A descoberta usa a mesma regra da suite. Se `_FailedTest` aparece, a ACORDA devolve `71` mesmo quando a saída inclui `Ran 1` e `FAILED`. A espera usa o mesmo juiz de avanço da ACORDA. `bin/acorda.py:653`, `bin/acorda.py:686`, `bin/acorda.py:836`, `bin/acorda.py:863`, `bin/suite.sh:313`, `bin/rc_sem_colher.py:392`
-
-**RED para `test_acorda.sh`.** Um sufixo de método inexistente recebe `1` antes de rodar a suite. Com o nome exato do módulo e a saída de importação `_FailedTest`, a prova recebe `71` e a próxima etapa fica fechada. Outro caso usa um módulo alheio no `--only` dos mutantes e espera `1` sem executar o mutante. O patch restaura o aceite por prefixo, aceita a saída do carregador e volta a conferir `--only` só no RED. `bin/tests/test_acorda.sh:1238`, `bin/acorda.py:686`, `bin/acorda.py:851`, `bin/acorda.py:871`
-
-```diff
-diff --git a/bin/acorda.py b/bin/acorda.py
---- a/bin/acorda.py
-+++ b/bin/acorda.py
-@@ -687,6 +687,6 @@
-     """As provas exigem o nome exato de cada modulo enxertado, uma vez."""
-     nomes = {c.removeprefix('app/').removesuffix('.py').replace('/', '.') for c in enxertados}
--    alheios = sorted(set(rotulos) - nomes)
--    faltam = sorted(nomes - set(rotulos))
-+    alheios = [r for r in rotulos if not any(r == n or r.startswith(n + ".") for n in nomes)]
-+    faltam = sorted(n for n in nomes if not any(r == n or r.startswith(n + ".") for r in rotulos))
-     repetidos = len(rotulos) != len(set(rotulos))
-     if alheios or faltam or repetidos:
-@@ -851,6 +851,5 @@
-     if rc != 1:
-         raise _SemProva(rc if rc > 0 else 128 - rc, f'a suite da prova saiu com rc {rc}') [nao verificado]
--    erro_carregador = re.search(r'\b_FailedTest\b|^ImportError: Failed to import test module:', texto, re.M)
--    if erro_carregador or not (
-+    if not (
-         re.search(rf'^ROTA PISTA: host=\S+ job=\S+ sha={derivado}$', texto, re.M)
-         and re.search(r'^ROTA PISTA: fim job=\S+ rc=[0-9]+ -> 1$', texto, re.M)
-@@ -871,5 +870,6 @@
-             raise _SemProva(71, 'copia suja')
-         enxertos, modulos = _enxertos_red(copia, base, sha)
--        _confere_only(argv[argv.index('--only') + 1].split(), modulos)
-+        if tipo == 'red':
-+            _confere_only(argv[argv.index('--only') + 1].split(), modulos)
-         with tempfile.TemporaryDirectory() as pasta:
-             indice = Path(pasta, 'index')
-```
-
-### L2 · Identidade da devolução
-
-A colheita revalida SHA, publicação, mtime do gatilho e veredito pelo juiz da ACORDA. Sob `lanca.lock`, a TRAVA publicada pela colheita ganha um vínculo com a devolução no `disparos.tsv`. A espera confere esse mesmo vínculo ao ler a TRAVA de um recibo da cadeia. A abertura de C exige laudo verde, inclusive pelo caminho do verificador despachado pela sessão. `bin/acorda.py:338`, `bin/acorda.py:368`, `bin/acorda.py:421`, `bin/colher_rc.py:115`, `bin/colher_rc.py:236`, `bin/rc_sem_colher.py:303`, `bin/rc_sem_colher.py:605`
-
-**RED para `test_colher_rc.sh` e `test_rc_sem_colher.sh`.** Publique A vencida, instale TRAVA pela colheita antes do cron e ofereça a B um recibo verde de A anterior com o mesmo SHA. Espere `2` e nenhuma troca do `PROXIMO`. Com o `r.rc=0` do verificador e `RESUMO: achado`, C também recebe `2`. Na espera, uma TRAVA editada à mão com o mesmo texto e mtime diferente perde o vínculo. O controle publica a TRAVA pela colheita após A verde. O teste em memória de `_prepara` precisa acolher o sexto retorno, que carrega o vínculo para a publicação. O mutante volta a aproveitar lançamentos antigos, dispensa o motivo verde e ignora o vínculo na espera. `bin/tests/test_colher_rc.sh:264`, `bin/tests/test_colher_rc.sh:785`, `bin/tests/test_colher_rc.sh:829`, `bin/colher_rc.py:139`, `bin/colher_rc.py:233`, `bin/rc_sem_colher.py:622`
-
-```diff
-diff --git a/bin/colher_rc.py b/bin/colher_rc.py
---- a/bin/colher_rc.py
-+++ b/bin/colher_rc.py
-@@ -142,7 +142,11 @@
-         return
-     anterior = _ABRE[cadeia[0][0]]
--    motivo = {'volta': 'fase_concluida', 'verificador': 'laudo_verde'}[anterior]
-+    if retorno is None or retorno.motivo == "prazo_publicacao":
-+        for _, lanca, prova in reversed(trilha.pares_lancados):
-+            identidade = acorda._le_prova(prova)
-+            if identidade and identidade[0] == sha and raiz / lanca == gatilho.with_name("lanca.sh"):
-+                return
-     if retorno is not None:
--        if (raiz / retorno.rc == gatilho and retorno.motivo == motivo
-+        if (raiz / retorno.rc == gatilho
-                 and _reconfere_origem(raiz, pasta, retorno, anterior, sha, trilha)):
-             return
-diff --git a/bin/rc_sem_colher.py b/bin/rc_sem_colher.py
---- a/bin/rc_sem_colher.py
-+++ b/bin/rc_sem_colher.py
-@@ -622,5 +622,5 @@
-     nomeada = re.fullmatch(r'(lei|!|B3|pr[eé]-requisito)\s+(.+)', motivo, re.IGNORECASE)
-     if nomeada:
--        if publicado: [nao verificado]
-+        if False and publicado: [nao verificado]
-             rc_rel = str(rc.relative_to(ac.raiz))
-             lanca_rel = str(rc.with_name('lanca.sh').relative_to(ac.raiz))
-```
-
-### L5 · Posse na limpeza
-
-O commit derivado leva o nome da prova e um identificador aleatório. A ACORDA registra a prova sob `lanca.lock` antes de criar a pasta. A remoção confere o registro e o HEAD da worktree, usa `rmdir` para uma pasta vazia sem worktree registrada e passa o valor esperado ao apagar refs. A suite publica a ref de pista. A limpeza conserva refs de pista de derivados legados cuja exclusividade ela não consegue provar. `bin/acorda.py:750`, `bin/acorda.py:779`, `bin/acorda.py:801`, `bin/suite.sh:636`
-
-**RED para `test_acorda.sh`.** Rode duas provas com a mesma árvore no mesmo segundo e encerre uma. Espere SHAs distintos e a outra ref e cópia intactas. Depois, recolha um registro residual cujo caminho foi reutilizado por uma worktree com outro HEAD. Essa worktree deve sobreviver. Como controle da criação interrompida, um registro com pasta vazia deve ser recolhido. O mutante tira a conferência de HEAD e apaga a cópia reutilizada. `bin/tests/test_acorda.sh:1280`, `bin/acorda.py:750`, `bin/acorda.py:801`
-
-```diff
-diff --git a/bin/acorda.py b/bin/acorda.py
---- a/bin/acorda.py
-+++ b/bin/acorda.py
-@@ -760,6 +760,5 @@
-                      if p.partition('\0')[0] == f'worktree {wt}'), None)
-     if registro is not None:
--        if f'HEAD {derivado}' in registro:
--            _git_prova(vivo, 'worktree', 'remove', '-f', '-f', str(wt))
-+        _git_prova(vivo, 'worktree', 'remove', '-f', '-f', str(wt))
-     elif os.path.lexists(wt):
-         try:
-```
-
-### L6 · Infraestrutura até o recibo
-
-Base ausente ou `git diff` falho saem da volta com `71`. A porta também devolve `71` quando falta a montagem de host, e `suite.sh` repassa o rc do seletor. O executor grava o rc recebido em `r.rc`. O timeout **de um selo de host** segue vermelho e devolve a sessão, conforme o veredito emitido pela bateria existente. `bin/volta_intermediaria.sh:15`, `bin/volta_intermediaria.sh:46`, `bin/suite_impacto.py:296`, `bin/suite.sh:277`, `bin/acorda.py:524`, `bin/suite_impacto_host.sh:17`
-
-**RED escrito em `test_suite_impacto.py`.** Um SHA de forma válida mas ausente, `bin/tests` ausente e `git diff` do seletor com `124` exigem `71`, `VOLTA_INFRA` e nenhuma execução da suite de testes. O timeout do seletor é distinto do timeout de um selo de host, coberto pelo caso que mantém `1`. O mutante volta a colapsar as saídas de infraestrutura em `1`. `bin/tests/test_suite_impacto.py:853`, `bin/tests/test_suite_impacto.py:862`, `bin/tests/test_suite_impacto.py:869`, `bin/tests/test_suite_impacto.py:889`, `bin/tests/test_suite_impacto.py:963`
-
-```diff
-diff --git a/bin/volta_intermediaria.sh b/bin/volta_intermediaria.sh
---- a/bin/volta_intermediaria.sh
-+++ b/bin/volta_intermediaria.sh
-@@ -26,5 +26,5 @@
-       fi ;;
-   esac
--  return 71
-+  return 1
- }
- if [ "$#" = 2 ] && [ "$1" = --somente-host ]; then
-@@ -54,5 +54,5 @@
-   else
-     echo "FALHA RUFF: git diff da base '$BASE' para HEAD falhou"
--    ruff_rc=71
-+    ruff_rc=1
-   fi
-   if [ -n "$PY" ]; then
-diff --git a/bin/suite.sh b/bin/suite.sh
---- a/bin/suite.sh
-+++ b/bin/suite.sh
-@@ -275,5 +275,5 @@
-   if [ -z "${VOLTA_PORQUE:-}" ] || [ "$_volta_rc" != 0 ]; then cat "$_porq" >&2; fi
-   [ -n "${VOLTA_PORQUE:-}" ] || rm -f "$_porq"
--  [ "$_volta_rc" = 0 ] || { echo "bin/suite.sh: --volta falhou para '$_wt'" >&2; exit "$_volta_rc"; } [nao verificado]
-+  [ "$_volta_rc" = 0 ] || { echo "bin/suite.sh: --volta falhou para '$_wt'" >&2; exit 1; } [nao verificado]
-   if [ "$_decisao" != INTEIRA ]; then
-     _sel=(); for _l in $_decisao; do
-diff --git a/bin/suite_impacto.py b/bin/suite_impacto.py
---- a/bin/suite_impacto.py
-+++ b/bin/suite_impacto.py
-@@ -297,5 +297,5 @@
-         if roda is None:
-             print(f'FALHA IMPACTO: {razao}', file=sys.stderr)
--            return 71
-+            return 1
-         print(f'HOST {"executa" if roda else "dispensa"}: {razao}', file=sys.stderr, flush=True)
-         if roda:
-```
-
-### C · Host antes da inteira
-
-A ACORDA mantém o lançador literal e acrescenta `--volta <SHA>` ao executá-lo. Com `--motivo pre-opus`, essa entrada de `suite.sh` roda a bateria da candidata antes da inteira. A ACORDA lê o recibo resultante para decidir a devolução. `bin/acorda.py:197`, `bin/acorda.py:368`, `bin/suite.sh:255`, `bin/volta_intermediaria.sh:15`
-
-**RED para `test_acorda.sh`.** Arme C com laudo verde, um selo de host vermelho e uma suite que devolveria verde. Espere `r.rc=1`, devolução à sessão e nenhuma execução da suite. O controle com host verde deve chegar à inteira mesmo sem mapa de impacto. O mutante restaura a chamada direta da suite. `bin/tests/test_suite_impacto.py:1040`, `bin/tests/test_suite_impacto.py:1058`, `bin/acorda.py:203`
-
-```diff
-diff --git a/bin/acorda.py b/bin/acorda.py
---- a/bin/acorda.py
-+++ b/bin/acorda.py
-@@ -203,5 +203,5 @@
-     if tipo == 'inteira':
-         # Com --motivo pre-opus, --volta entra pela bateria da candidata e usa a inteira sem recorte.
--        return (*comando, '--volta', sha)
-+        return comando
-     if tipo not in {'red', 'mutantes'}:
-         return comando
-```
-
-**RED delegado de `test_codex_pergunta.sh`.** Um despacho válido deve arquivar a mensagem antes de armar a cópia limpa pelo SHA do commit. A troca de `mv` por `cp` deixa a mensagem de entrada no lugar e deve derrubar o selo. Execução [nao verificado]. `bin/codex_pergunta.sh:652`, `bin/codex_pergunta.sh:1197`, `bin/tests/test_codex_pergunta.sh:1639`
-
-## 14/12 00:56 · sessao 871aae1a223e · LOST-UPDATE-AUSENCIA · leitura · origem=Code
-
-RESUMO: bloqueia 2 | fila 0 | proximo: provar rollback na aprovação e emitir a recusa após liberar as travas | onde: app/ponto/views.py:2848
-
-1. **O bloqueio mudou.** A c13 decidia irmãs mesmo quando o alvo já tinha fechado. A c15 relê o alvo sob trava, recusa antes do laço e envolve cada grupo em um único `atomic`. No rollback, a lacuna é de prova. Retirar o `atomic` no mutante 11 pode derrubar a abertura antes de qualquer decisão. A asserção exata dessa rodada fica [nao verificado]. `x_laudo_c13.md:5`, `x_laudo_c15.md:5`, `app/ponto/services/ausencia.py:93`, `app/ponto/services/ausencia.py:1083`, `app/ponto/views.py:2848`, `app/ponto/views.py:2938`.
-
-2. **Rejeição:** o 16 prova a detecção do commit parcial. Caiu na asserção dos estados gravados. A raiz ficou `rejeitada`. A checagem da trilha `A4:` vem depois e não foi alcançada nessa rodada. **Aprovação:** o 17 sobreviveu. Falta, no teste da c5, chamar a aprovação sem transação externa, deixar uma irmã gravar e fazer a seguinte recusar. O teste deve conferir estados e trilha revertidos, sem push nem FCM. O teste da c15 cobre a recusa antes do laço e o sucesso do grupo. A falta da prova obrigatória bloqueia pelo PRINCÍPIO. `x_resultado_dos_mutantes.txt:1–5`, `app/ponto/tests/test_lost_update_ausencia_c5.py:429–445`, `app/ponto/tests/test_lost_update_ausencia_c15.py:108–121`, `CLAUDE.md:162–174`.
-
-3. **A recusa sob trava também bloqueia.** A volta introduziu I/O síncrono de log dentro da transação nos retornos do gate e de horário inválido. O formulário Aprovar do DP é um produtor pela rota de produção. Ocorrência, duração e contenção reais ficam [nao verificado]. A regressão do escopo das travas está no caminho executável e, pelo PRINCÍPIO, sai da fila e vira bloqueio. `x_laudo_c15.md:9`, `app/templates/ponto/partials/painel_ausencia.html:323`, `app/ponto/urls.py:67`, `app/ponto/views.py:2848–2868`, `app/core/respostas.py:150`, `app/core/recusa_critica.py:85`, `app/config/settings/saas.py:160–163`, `CLAUDE.md:162–167`.
-
-4. **Continuar, com cura localizada.** Emitir as duas recusas após sair do `atomic` e testar a fronteira. Completar o caso de rollback da aprovação e colher o recorte verde com 16 e 17 falhando nas checagens de persistência e com a trilha conferida. Após nova verificação, fazer a junção e rodar a inteira na árvore integrada, seguida do opus final. `CLAUDE.md:212–219`, `app/ponto/views.py:2853`, `app/ponto/views.py:2867`, `app/ponto/tests/test_lost_update_ausencia_c5.py:429`, `.claude/skills/cura-e-selos/SKILL.md:42–54`, `.claude/skills/raias-e-pouso/SKILL.md:41–45`.
-
-_3264 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3266 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
