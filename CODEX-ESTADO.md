@@ -1,7 +1,76 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 01:53** · publicado em **14/12/2026 01:54** (UTC-3)
+> Ultima resposta processada: **14/12/2026 01:59** · publicado em **14/12/2026 01:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 14/12 01:59 · sessao 07db62025028 · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: obter ! para alimentar a fatia 11 com o crédito legado do par | onde: app/ponto/services/fechamento.py:446
+
+**Virada 10→11.** A sonda em memória reproduziu **480 min em outubro e 240 em novembro**, com **240 min de crédito repetido** para o segundo par. No controle em que o teto legado corta o par, reproduziu **0/240**. A fatia 11 recebe batidas a partir da véspera e o fechamento só passa os dois juízos de borda quando há troca de vínculo. Falta, na chamada ao motor, o crédito de outubro identificado pelos dois PKs. A linha 52 da tabela 2 autoriza consumir a identidade na admissão. A alimentação necessária pede `!` em `app/ponto/services/fechamento.py:446`. Pagamento efetivo [nao verificado]. `app/ponto/janelas.py:12` · `app/ponto/services/fechamento.py:325` · `app/ponto/services/fechamento.py:369` · `app/ponto/services/fechamento.py:418` · `app/ponto/services/fechamento.py:446` · `x_2_gabarito_e_tabela_2.md:52`
+
+O teste independente de outubro exportado compara o mensal e as diárias gravadas e exige **240 min no total para os mesmos dois PKs**. A asserção que deve falhar recebe **480 min** na sonda. O controle do teto continua na volta 6. Quando houver alimentação, o mutante da decisão 2 será remover o veto de admissão para o par já creditado em outubro. Patch desse mutante [nao verificado]. `app/ponto/tests/test_par_pelo_turno_v6_volta9.py:109` · `app/ponto/tests/test_par_pelo_turno_v6_volta9.py:133` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:102` · `app/ponto/motor_calculo_v2.py:2959`
+
+| Decisão | Entrega |
+|---|---|
+| **1. Dia do par** | Troca confirmada tem precedência. O feriado herda com vão **< 6 h** pela saída julgada. Em dia comum vale o dia do juiz. A sonda deu **480/0** no a6 feriado e **240/240** a 6 h exatas, com HE zero. Hunk da main `2689–2692`, linha 52 da tabela 2. Testes do a6 na lavra, da saída julgada e da troca confirmada. `app/ponto/motor_calculo_v2.py:2935` · `app/ponto/motor_calculo_v2.py:2957` · `app/ponto/tests/test_par_pelo_turno_v6_volta9.py:138` · `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:175` · `app/ponto/tests/test_par_pelo_turno_fronteira.py:426` · `x_2_gabarito_e_tabela_2.md:52` |
+| **3. HE antes do DSR** | O agrupamento existente usa a jornada resolvida e o previsto do dia. A sonda deu HE **0/0** para `19–23 / 03–07` em duas jornadas e **120/60** para `22–05 / 06–09` com pausa julgada e P420. A fixture da volta 6 usa marcos **22h30–06h30**, com pausa **05h–06h**, para que o leitor obtenha P420 líquido. O teste de lavra da volta 9 cobra reflexo zero e inclui o controle de uma jornada com HE **120/120**. Âncora anterior a `2859`, linha 56 da tabela 2. `app/ponto/motor_calculo_v2.py:3149` · `app/ponto/motor_calculo_v2.py:3169` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:159` · `app/ponto/tests/test_par_pelo_turno_v6_volta9.py:83` · `x_2_gabarito_e_tabela_2.md:56` |
+| **4. Asserções** | C37 cobra **120/0 por par**, mensal **8/4/0** e diárias **4/2/0**. C38 comum cobra D+1 em `359:59` e `360:00`. A saída julgada usa feriado em D, com **345 min herdando** e **375 min separando**. O Plano B cobra **2 dias com atas e 0 após removê-las**. O a6 da fronteira foi preservado. `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:81` · `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:122` · `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:175` · `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:312` · `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:339` · `app/ponto/tests/test_par_pelo_turno_fronteira.py:447` |
+
+**Mutantes para o r.md.** Os de `x_3` **1b, 1c, 2, 3a, 3b, 4 e 7** continuam aplicáveis. O **1a** foi reescrito abaixo. A sonda reproduziu o desvio dos três patches novos e `git apply --check` confirmou a aplicação independente. RED-CERTO em Django, suíte e paridade integral com a main [nao verificado]. `x_3_entrega_v6_9a.md` · `app/ponto/motor_calculo_v2.py:2937` · `app/ponto/motor_calculo_v2.py:3149`
+
+**1a reescrito.** Retira a herança do a6 feriado julgado. O caso de 5 h volta a **240/240**. `app/ponto/tests/test_par_pelo_turno_v6_volta9.py:138`
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2935,6 +2935,6 @@
+                     if dia_da_virada is not None:
+                         data_jornada = dia_da_virada
+-                    elif not cobertura and (not self.he_por_jornada or (
++                    elif veredito is None and not cobertura and (not self.he_por_jornada or (
+                             _gap_h < 6 and self.eh_feriado(_prev_dj))):
+                         data_jornada = _prev_dj
+                         jornada = jornada_anterior
+```
+
+**1, borda estrita.** A igualdade passa a herdar. O caso de 6 h muda para **480/0**. `app/ponto/tests/test_par_pelo_turno_v6_volta9.py:138`
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2935,7 +2935,7 @@
+                     if dia_da_virada is not None:
+                         data_jornada = dia_da_virada
+                     elif not cobertura and (not self.he_por_jornada or (
+-                            _gap_h < 6 and self.eh_feriado(_prev_dj))):
++                            _gap_h <= 6 and self.eh_feriado(_prev_dj))):
+                         data_jornada = _prev_dj
+                         jornada = jornada_anterior
+             _prev_dj = data_jornada
+```
+
+**3, grupo anterior pelo vão.** O caso comum `19–23 / 03–07` passa de **0/0** para **120/120** de HE. `app/ponto/tests/test_par_pelo_turno_v6_volta9.py:83`
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -3146,7 +3146,13 @@
+             for p in resultado.periodos + resultado.periodos_ft:
+                 if p.particao_do_par is not None:
+                     dia = _dia_jornada_por_periodo[id(p)]
+-                    grupos.setdefault((dia, jornada_por_periodo[id(p)]), []).append(p)
++                    chave = (dia, jornada_por_periodo[id(p)])
++                    if grupos:
++                        chave_anterior = next(reversed(grupos))
++                        anterior = grupos[chave_anterior][-1]
++                        if anterior.saida and 0 <= (p.entrada - anterior.saida).total_seconds() <= 21600:
++                            chave = chave_anterior
++                    grupos.setdefault(chave, []).append(p)
+             for (dia, _), pares in grupos.items():
+                 # Períodos normais e FT chegam de listas distintas, em ordem de crédito.
+                 pares.sort(key=lambda p: p.entrada)
+```
 
 ## 14/12 01:53 · sessao cbe0ccd9c367 · PAR-PELO-TURNO · leitura · origem=Code
 
@@ -1396,37 +1465,4 @@ RESUMO: bloqueia 1 | fila 1 | proximo: reancorar o mutante 11 para testar o roll
 - **A ordem segue empresa → colaborador → ausência.** O laço reutiliza as duas primeiras travas para o mesmo dono. O gate mantém os textos de confirmação e precede o mesmo erro `Periodo invalido`. Estado fechado e férias do alvo são recusados antes de ambos. Férias entre as irmãs abortam o grupo. O lote recusa por ID e segue os demais. A API usa criação e anexo. `app/ponto/services/ausencia.py:75`, `app/ponto/services/ausencia.py:92`, `app/ponto/services/ausencia.py:130`, `app/ponto/services/ausencia.py:880`, `app/ponto/services/ausencia.py:1207`, `app/ponto/views.py:2451`, `app/ponto/views.py:2492`, `app/ponto/views.py:2850`, `app/ponto/views.py:2868`, `app/api/views.py:1777`, `app/api/views.py:3096`.
 - **Os anexos registram 174 testes na candidata, com uma falha esperada.** O RED e `c15_01` têm 68 falhas do contrato da recusa. `c15_02` tem 16 em linhas e trilha. `c13_01` tem 10 em tipo nos avisos e na trilha, mais 68 na recusa. A causa dos dois erros de `c7_05`, a execução independente e a corrida real em produção ficam [nao verificado]. `x_red.txt:2`, `x_red.txt:4`, `x_red.txt:27`, `x_red.txt:32`, `x_red.txt:35`, `x_red.txt:43`. [nao verificado]
 
-## 14/12 00:46 · sessao 864cdb017c8b · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code rodar a suíte Django, o mypy e o RED de F1 com o mutante | onde: app/ponto/tests/test_par_pelo_turno_v6_volta2.py:454
-
-- **F1.** O zero vinha do `DiaPago` **oráculo**. O marco de meia-noite, introduzido para publicar a pendência do C9 na Gestão, também encurtava de 540 para 240 min a base que o oráculo usa no gatilho da indenização. A cura conserva a base medida e usa o marco julgado para publicar a ponta. Na sonda sem banco, o oráculo voltou a **1 h de indenização**, com **540 min trabalhados**, **HE 0/0** e **300 min pendentes**. O mensal e o `DiaPago` motor leem os 60 min publicados pelo período. A regressão existente é o RED de F1. [Motor](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/motor_calculo_v2.py:2142) · [Base lida pelo oráculo](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/calculador/alimentacao.py:630) · [Gatilho da indenização](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/calculador/regras.py:868) · [Mensal](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/services/fechamento.py:1309) · [DiaPago motor](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/services/dia_pago.py:214) · [RED](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/tests/test_par_pelo_turno_v6_volta2.py:489) [nao verificado]
-- **F2.** Anotei `grupos` com a chave formada pelo dia e pela identidade do par julgado, ou pelos instantes do par quando falta a identidade. O valor é uma lista de `PeriodoCalculo`. A apuração de HE e a publicação do noturno consomem esses grupos. Mypy [nao verificado]. [Identidade das batidas](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/turnos.py:46) · [Origem da chave](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/motor_calculo_v2.py:2894) · [Grupos e leitores](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/motor_calculo_v2.py:3135)
-- **F3.** A leitura confere com x_2 item 1 e x_3 §1. O juiz publicou dois fechados com vão de **4 h**, acima do teto de pausa de **3 h**. Pela A1, cada jornada desconta seu próprio previsto de **240 min**. O teste agora exige **120 e 240 min trabalhados**, ambos com **HE 0/0**, e continua conferindo as pontas e o dia publicados pelo fechamento. [Teto de pausa](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/turnos.py:433) · [Teste e regra citada](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/tests/test_ata_com_par_disjunto.py:92) [nao verificado]
-- **F4.** A falta aprovada usada pela emissão da 8792 passou a usar `Ausencia.data`. O dublê de empresa do espelho ganhou `pk`. Corrigi a montagem de `escala.alimentacao` em `test_razao_sobra_fechamento.py`, porque é desse auxiliar compartilhado que o teste C11 chama o escritor real e que outros selos de fechamento também dependem. [Ausência na emissão](/home/ronald/wt-codex-par-pelo-turno-004000/app/folha/tests/test_porta_do_export.py:780) · [Campo do modelo](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/models.py:754) · [Empresa do espelho](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/tests/test_feriado_l097_c11.py:225) · [Auxiliar compartilhado](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/tests/test_razao_sobra_fechamento.py:89) · [Chamada do C11](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/tests/test_razao_sobra_c11_sem_banco.py:552) [nao verificado]
-
-**Contas esperadas na volta 6**
-
-- **Jornadas distintas.** Movo o início do 12x36 para o dia seguinte antes de inserir o Comercial, liberando a chave única. Pela conta de x_2 itens 1 e 2, espero **480 min** no mesmo dia, com HE e reflexo DSR zerados. Na virada 10/11, espero **0/240 min**, pois o primeiro par de **510 min** excede o teto legado de **480 min**. Na virada 11/12, espero **240/240 min**, inclusive na troca Comercial → 12x36. Gravados e IDs pela porta Django [nao verificado]. [Chave única](/home/ronald/wt-codex-par-pelo-turno-004000/app/escala/models.py:1143) · [Cenários e leitores do teste](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/tests/test_par_pelo_turno_v6_volta6.py:101) [nao verificado]
-- **Trecho fechado.** Comparei mensal e diária em `Decimal` com a mesma precisão de duas casas. Pela conta de x_2 item 8, o trecho 19h–01h deve dar **360 min trabalhados** e **180 min noturnos de relógio**, equivalentes a **3,4286 h noturnas legais**, com um turno aberto. A entrada isolada deve manter um turno aberto e zerar trabalhado e noturno. Gravados pela porta Django [nao verificado]. [Publicação do noturno](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/motor_calculo_v2.py:3123) · [Teste](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/tests/test_par_pelo_turno_v6_volta6.py:174) [nao verificado]
-
-Sete testes sem banco passaram com os dublês do Django em memória. A sintaxe dos seis arquivos e `git diff --check` passaram. A suíte Django, o RED pela lavra e a certificação pelo Code e pelo opus ficam [nao verificado]. [Selos de feriado](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/tests/test_feriado_l097_c11.py:278) · [Selo C11](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/tests/test_razao_sobra_c11_sem_banco.py:523) · [Selos do escritor](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/tests/test_razao_sobra_fechamento.py:128) [nao verificado]
-
-**Mutante F1**
-
-O patch passa em `git apply --check`. Na sonda em memória, ele volta a usar o marco da pendência como fim da base e reproduz o RED esperado de **1 h contra 0 h**, com a ponta ainda em **300 min**. [Partição](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/motor_calculo_v2.py:2151) · [Asserção da lavra](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/tests/test_par_pelo_turno_v6_volta2.py:489)
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2151,6 +2151,7 @@
-                 if marco is not None:
-                     # Com a janela vazia, o marco da pendência preserva a base já medida para a intra.
-                     marco_da_ponta = max(e_base, min(marco, s_crua))
-+                    s_base = marco_da_ponta
-         pausas = _intersecao(_uniao_de_trechos(pausas), ((e_crua, s_crua),))
-         base = _sem_pausas(e_base, s_base, pausas)
-         antes = _sem_pausas(e_crua, e_base, pausas)
-```
-
-_3262 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3263 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
