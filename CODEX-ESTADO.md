@@ -1,7 +1,84 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 00:59** · publicado em **14/12/2026 01:01** (UTC-3)
+> Ultima resposta processada: **14/12/2026 01:02** · publicado em **14/12/2026 01:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 14/12 01:02 · sessao bef73bfcbbc3 · LOST-UPDATE-AUSENCIA · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code rodar a suíte e o RED-CERTO | onde: app/ponto/tests/test_lost_update_ausencia_c16.py:50
+
+A cura está na cópia. `git apply --check` aceitou o mutante J1, o 16 original e o 17 refeito. O 17 original falhou porque o contexto do horário inválido mudou. A compilação dos três arquivos e a checagem de espaços passaram. Suíte e RED-CERTO com transação real [nao verificado]. O brief veda acesso ao banco. `app/ponto/views.py:2864`, `app/ponto/views.py:2939`, `app/ponto/tests/test_lost_update_ausencia_c5.py:429`, `app/ponto/tests/test_lost_update_ausencia_c16.py:50`.
+
+- **J1.** A aprovação abre e relê o alvo, passa pelo gate e valida o horário, nessa ordem. Gate e horário inválido levantam `AusenciaInvalida` antes de qualquer decisão. O tratamento fora do `atomic` entrega o mesmo texto, tipo e destino a `resposta_acao`. `app/ponto/views.py:2848`, `app/ponto/views.py:2864`, `app/ponto/views.py:2893`, `app/core/respostas.py:145`.
+- **J2.** Os dois testes exercitam HTMX e POST comum e registram o estado da conexão no `warning` do core. A asserção espera `[False]`. Na base e no mutante J1, o retorno dentro do `atomic` deve produzir `[True]`. O RED observado [nao verificado]. `app/core/recusa_critica.py:85`, `app/ponto/tests/test_lost_update_ausencia_c16.py:37`, `app/ponto/tests/test_lost_update_ausencia_c16.py:50`, `app/ponto/tests/test_lost_update_ausencia_c16.py:63`.
+- **J3.** O teste chama a aprovação sem transação externa e observa a porta real. Exige que a raiz já esteja aprovada com trilha A4 quando a próxima irmã, a de férias, é recusada. Depois confere a frase na tela, as três linhas restauradas, a trilha A4, push e FCM. O 17 refeito permite que a primeira decisão e sua trilha sobrevivam, o que deve falhar nas duas checagens de persistência. O RED observado [nao verificado]. `app/ponto/tests/test_lost_update_ausencia_c5.py:429`, `app/ponto/tests/test_lost_update_ausencia_c5.py:447`, `app/ponto/tests/test_lost_update_ausencia_c5.py:463`, `app/ponto/views.py:2866`.
+- **J4.** O teste existente de rejeição passou a conferir a trilha A4 pelos IDs das três irmãs. O 16 original desloca o laço para transações por irmã, permitindo que a rejeição e a trilha da raiz sobrevivam. O anexo registra a falha anterior nos estados. A rodada com a checagem ampliada [nao verificado]. `app/ponto/tests/test_lost_update_ausencia_c5.py:427`, `app/ponto/tests/test_lost_update_ausencia_c5.py:440`, `app/ponto/tests/test_lost_update_ausencia_c5.py:467`, `x_sabotagens_16_e_17.txt:1`.
+- **J5.** O delta de produção fica nas duas recusas da aprovação individual. O caminho de sucesso continua contando as decisões no laço e agendando o aviso com `on_commit`. `app/ponto/views.py:2850`, `app/ponto/views.py:2864`, `app/ponto/views.py:2866`, `app/ponto/views.py:2890`.
+
+**Mutante J1**
+
+Restaura a emissão das duas recusas dentro do `atomic`. Patch para `git apply` a partir da raiz da cópia. `app/ponto/views.py:2849`, `app/ponto/views.py:2861`.
+
+```diff
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -2849,7 +2849,8 @@
+             abrir_decisao_individual(a)
+             _okg, _msgg = gate_aprovacao_ausencia(a, confirmado=confirmado)
+             if not _okg:
+-                raise AusenciaInvalida(_msgg)
++                from django.urls import reverse
++                return resposta_acao(request, ok=False, msg=_msgg, redirect_url=reverse('ponto:lista_ausencias'))
+             raiz = a.documento_referencia or a
+             irmaos = Ausencia.objects.filter(
+                 Q(pk=raiz.pk) | Q(documento_referencia=raiz),
+@@ -2861,8 +2862,10 @@
+                 try:
+                     _ini_p = datetime.datetime.strptime(_pi, '%H:%M').time()
+                     _fim_p = datetime.datetime.strptime(_pf, '%H:%M').time()
+-                except ValueError as e:
+-                    raise AusenciaInvalida('Periodo invalido: informe inicio e fim (HH:MM).') from e
++                except ValueError:
++                    from django.urls import reverse
++                    return resposta_acao(request, ok=False, redirect_url=reverse('ponto:lista_ausencias'),
++                                         msg='Periodo invalido: informe inicio e fim (HH:MM).')
+             for _irmao in irmaos:
+                 _a4_decidir(_irmao, 'aprovada', por=request.user, request=request,
+                             decisor=request.user, aprovada_em=timezone.now(), hora_ini=_ini_p, hora_fim=_fim_p,
+```
+
+**Mutante 17 refeito**
+
+Mantém a abertura do alvo sob trava e desloca o laço para que cada irmã possa confirmar sua própria transação. `app/ponto/views.py:2848`, `app/ponto/views.py:2866`.
+
+```diff
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -2863,17 +2863,18 @@
+                     _fim_p = datetime.datetime.strptime(_pf, '%H:%M').time()
+                 except ValueError as e:
+                     raise AusenciaInvalida('Periodo invalido: informe inicio e fim (HH:MM).') from e
+-            for _irmao in irmaos:
++        for _irmao in irmaos:
++            with _tx.atomic():
+                 _a4_decidir(_irmao, 'aprovada', por=request.user, request=request,
+                             decisor=request.user, aprovada_em=timezone.now(), hora_ini=_ini_p, hora_fim=_fim_p,
+                             confirmado=_irmao.pk != a.pk or confirmado)
+                 if _irmao.pk == a.pk:
+                     a = _irmao
+                 n += 1
+-            if confirmado:
+-                from core.auditoria import registrar_log
+-                registrar_log(request, 'aprovar', 'Ausencia', a.pk,
+-                              'Aprovada como %s APESAR do anexo (confirmado pelo DP)' % a.tipo)
++        if confirmado:
++            from core.auditoria import registrar_log
++            registrar_log(request, 'aprovar', 'Ausencia', a.pk,
++                          'Aprovada como %s APESAR do anexo (confirmado pelo DP)' % a.tipo)
+ 
+         def avisar():
+             push_colaborador( [nao verificado]
+```
 
 ## 14/12 00:59 · sessao cf91068f87c8 · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -848,14 +925,4 @@ As **204 indeterminadas** são ofertas sem desfecho medido, em 141 dias-colabora
 
 | proximo: teste vermelho do backfill pelo complemento do apply | onde: app/chamados/management/commands/backfill_fio_morto_e4b.py:407
 
-## 14/12 00:01 · sessao 424796b70679 · PAR-PELO-TURNO · leitura · origem=Code
-
-RESUMO: verde (vale a leitura i, sem linha a tirar) | proximo: refazer o devido dos três casos da 09 para a lista do DP, registrar o terceiro lado no BACKLOG e seguir a volta 4 | onde: x_1_aval.txt:1 [nao verificado]
-
-1. **A pergunta usou a numeração da candidata.** `2158–2175` apura HE por jornada. `3097–3111` chama essa apuração por dia e calcula a contribuição ao banco. `3112` abre o DSR. Na **main**, os blocos de HE estão ausentes e o DSR começa em `2859`. Pelos deslocamentos do diff, os mesmos números na main caem na soma de intrajornada e no desconto de intervalo noturno (`2158–2175`), e no cálculo de noturnas e na preparação da HE de feriado (`3097–3112`). `x_2_laudo_pauta.md:11,15` · `app/ponto/motor_calculo_v2.py:2158–2175,3097–3112,2345–2362,3377–3394` · `x_6_diff_motor.txt` (hunks `-1992/+2130`, `-2000/+2183`, `-2857/+3095`, `-3099/+3379`).
-
-2. **Vale (i).** Ela diverge da referência literal à main no parêntese. A opção B, a proibição de abrir volta de motor por esta pergunta e o corte do 1530 “só nesse ponto” delimitam a decisão à Pauta da 09. A leitura (ii) contraria esses três pontos e retiraria a HE por jornada que os avais mantêm para o `Motor12x36ComEscala` no ciclo `12x36` desde `2026-11`, conforme o horizonte da L-124. O gravado da 09 fica intocado. `x_1_aval.txt:1` · `x_2_laudo_pauta.md:27` · `x_3_aval_he.txt:1` · `x_4_aval_reduz.txt:2–3` · `x_5_aval_reduz_b.txt:1` · `app/docs/LEIS.md:62,147`.
-
-3. **Nenhuma linha a tirar.** Os trechos citados servem ao cálculo vigente. A versão vem da competência, a partição e a apuração dependem de `he_por_jornada`, e o diff não acrescenta o modo de simulação histórica pedido na opção A. `app/core/regua_cct.py:428–444` · `app/ponto/services/cartorio.py:162–167,309–321` · `app/ponto/motor_calculo_v2.py:899–905,3097–3112,3381–3383` · `x_2_laudo_pauta.md:15,26–27`.
-
-_3247 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3248 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
