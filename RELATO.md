@@ -1,4 +1,4 @@
-AVISO: CLEAR devido desde 05:13
+AVISO: CLEAR devido desde 05:26
 PAREI: ! LOST-UPDATE-AUSENCIA | espera Ronald -- falta so liberar o B3 para a arvore 3301e7b3b5d1c8fcfb678bce268643bc2df21f5f (commit 03ccd0522). Opus final novo de 14/12 03:08 APROVA com 0 bloqueio e 12 itens de fila (logs/LOST-UPDATE-AUSENCIA/final/laudo_j3.md); inteira verde com 20.277 testes, certificada; sem migration. O portao nao solta sozinho: a reprovacao anterior foi lida noutra sessao (BACKLOG B3-NAO-LE-SESSAO-ANTERIOR) e a obra tem 3 voltas Codex procedentes. Resposta que libera: `libera B3 LOST-UPDATE-AUSENCIA arvore=3301e7b3b5d1c8fcfb678bce268643bc2df21f5f`. O pouso esta pronto e so serve enquanto a main for 034d5cce2
 AVISO: DISCO-VIGIA / em 79%, volume do Postgres de prod em 79% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 78% antes, 78% depois; detalhe na secao Disco do ESTADO
 PAREI: ! DP-LOTE-SEM-TRAVA | espera Ronald -- falta so liberar o B3 para a arvore 56498710dc83174cad5c279574b349baf08d8b4d (commit e43496573, em cima da LOST). Opus final de 14/12 05:00 APROVA com 0 bloqueio e 7 itens de fila (logs/DP-LOTE-SEM-TRAVA/final/laudo_j1.md); inteira verde com 20.287 testes, certificada; sem migration. Pousa logo depois da LOST. Resposta que libera: `libera B3 DP-LOTE-SEM-TRAVA arvore=56498710dc83174cad5c279574b349baf08d8b4d`
@@ -5728,6 +5728,8 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 05:00 DP-LOTE-SEM-TRAVA: laudo final APROVADO na arvore 56498710d (bloqueia 0, fila 7; `final/laudo_j1.md`). Pouso depois da LOST e da palavra do Ronald no B3. Corrigir no pouso: mensagem do commit omite a rejeicao avulsa e BACKLOG:2488 ainda descreve a c7.
 - DESPACHO PAR-PELO-TURNO: laco_v6_15 -> Codex leitura
 - PUXADA API-RETIDOS-ROTULO -> vaga 3 (05:15): junto vao BACKFILL-ATO-DO-DIA-REABRIR, E3-RESTO-I3a e E3-RESTO-I3b, todos saida simples ja decidida; K9, HJ-091 e FRAC5 (avisos ao DP) ficam para a fatia seguinte
+- 05:24 colhido PAR-PELO-TURNO construtor_v6_15b/r.rc (05:24 rc=0): emissao do TXT curada nos quatro pontos (B1, isencao sem resposta, B2, B4), nada rodado; diff em conferencia, falta o recorte com cinco mutantes.
+- 05:25 colhido API-RETIDOS-ROTULO construtor_c1/r.rc (05:25 rc=0): codigo e testes entregues, nada rodado; diff em conferencia, expectativas antigas de test_e4b_classe_e_memoria.py a conferir.
 - DESPACHO API-RETIDOS-ROTULO: construtor_c1 -> Codex construtor
 - DESPACHO PAR-PELO-TURNO: construtor_v6_15a -> Codex construtor
 - DESPACHO PAR-PELO-TURNO: construtor_v6_15b -> Codex construtor
