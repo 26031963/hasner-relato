@@ -5662,6 +5662,7 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 02:51 colhido PAR-PELO-TURNO triagem_v6_12a/r.rc (02:50 rc=0): os 6 da parte a procedem (o 1 e o 2 com a condicao de os pares fecharem como na sonda), fila 1; o 5 e o mesmo da parte b. Conferencia no codigo antes do brief unico.
 - 02:54 colhido DP-LOTE-SEM-TRAVA laco_c10/r.rc (02:53 rc=0): decidido REDUZIR, so a rejeicao em lote sobre a main; admin e FCM ficam como no ar e os riscos antigos vao a fila. DECIDIDO PELA LEI 7b: reduzir escopo | contestavel.
 - 02:54 PAR-PELO-TURNO: os itens 3 e 4 da parte a conferidos no codigo e procedem (motor_calculo_v2.py::_publicar_particao troca a saida efetiva pelo marco bruto; espelho.py:962 le medida estado em vez da decisao vigente). Contagem dos itens 1 e 2 rodando no ensaio, so leitura: logs/PAR-PELO-TURNO/censo_v6_12.
+- 02:55 DESPACHO DP-LOTE-SEM-TRAVA: construtor_c11 (so o lote, sobre a main 034d5cce2) -> Codex
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
