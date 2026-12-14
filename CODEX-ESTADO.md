@@ -1,7 +1,26 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 00:13** · publicado em **14/12/2026 00:20** (UTC-3)
+> Ultima resposta processada: **14/12/2026 00:23** · publicado em **14/12/2026 00:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 14/12 00:23 · sessao d8f86337996e · DP-LOTE-SEM-TRAVA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar a suíte PostgreSQL e os quatro mutantes, seguido da verificação Opus | onde: app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:629
+
+- **K1–K2 · Admin.** Cada tentativa usa uma chamada à trava global para reunir o dono atual, o novo dono e os donos e linhas dos Chamados ligados pelos dois vínculos, inclusive fechados. A edição também inclui a origem proposta no formulário. Se a releitura amplia o conjunto, o savepoint é desfeito e a operação tenta uma segunda vez. Se o conjunto cresce de novo, a transação é desfeita e o operador recebe uma mensagem de erro pelo `message_user` padrão, com redirecionamento. [Conjunto e tentativas](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/ponto/admin.py:33) · [Mensagem e portas do admin](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/ponto/admin.py:68)
+- **K3 · DP.** A conferência ficou na rejeição. Se a justificativa relida pertence a outro dono, a porta retorna `None` antes de gravar ou disparar aviso. O lote conta zero rejeições para o item. A avulsa usa o mesmo retorno e as portas de batida podem seguir sem exceção. Aprovação e materialização conservam o contrato de `travar_origem_antes`. [Trava e retorno](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/ponto/services/justificativa.py:112) · [Rejeição](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/ponto/services/justificativa.py:339) · [Contagem](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/ponto/views.py:1981) · [Batida sincronizada](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/ponto/services/entrada_sincronizada.py:46) · [Triagem](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/ponto/services/triagem_batida.py:608)
+- **K4–K5 · Push.** No callback pós-commit, o Web Push sai primeiro em autocommit. O FCM relê o token e despacha sob a trava do colaborador. Cada canal registra sua própria falha. As duas APIs limpam o token com um `UPDATE` na linha do dono antigo. A trava global com apenas o ID trava essa mesma linha, então a transferência espera o despacho ou deixa o token vazio antes da releitura. O callback também atende à abertura, à agregação e à âncora de disputa. [Callback](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/chamados/services/disputa_emissao.py:1948) · [Abertura e agregação](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/chamados/services/disputa_emissao.py:686) · [Âncora](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/chamados/services/disputa_emissao.py:1426) · [API](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/api/views.py:2424) · [API core](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/api/views_core.py:995) · [UPDATE](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/colaboradores/services/colaborador.py:164) · [Trava de linha](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/chamados/models.py:3201) [nao verificado]
+
+**K6–K7 · Asserções que devem derrubar os mutantes**
+
+| Mutante | Teste e asserção | [nao verificado]
+|---|---|
+| [01 · Remove o ponteiro inverso do conjunto do admin](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/mutantes_c10/01-admin-sem-ponteiro-inverso.patch:8) | Exclusões cruzadas exige que a segunda espere pelos dois donos. O teste de dois crescimentos exige dois conjuntos sucessivos e a mensagem de erro. [Exclusões](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:662) · [Dois crescimentos](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:704) | [nao verificado]
+| [02 · Remove a conferência do dono no DP](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/mutantes_c10/02-dp-sem-conferencia-do-dono.patch:8) | Troca de dono na entrada do DP exige zero rejeições, justificativa pendente e nenhum aviso. [Teste](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:726) | [nao verificado]
+| [03 · Usa o token da instância capturada](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/mutantes_c10/03-fcm-token-capturado.patch:11) | Transferência entre commit e callback exige `messaging.send.assert_not_called()`. [Teste](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/ponto/tests/test_dp_lote_api_e_push.py:244) | [nao verificado]
+| [04 · Despacha depois de soltar a trava](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/mutantes_c10/04-fcm-fora-da-trava.patch:11) | Transferência durante o despacho exige espera no `UPDATE` de `Colaborador` e a trava do destinatário registrada durante `messaging.send`. [Teste](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/ponto/tests/test_dp_lote_api_e_push.py:270) | [nao verificado]
+
+**Verificação local.** Passaram 10 testes sem banco, a catraca estática de travas com `unittest.TestCase` no lugar de `django.test`, e `git apply --check` nos quatro patches. Os controles com doubles falharam sob cada mutante. A suíte PostgreSQL, os REDs de integração, a certificação dos mutantes e os efeitos em produção ficam **[nao verificado]**. [Testes sem banco](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:23) · [Catraca](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/chamados/tests/test_e1_v7_catracas.py:385) [nao verificado]
 
 ## 14/12 00:13 · sessao 06d682550dce · DP-LOTE-SEM-TRAVA · leitura · origem=Code
 
@@ -664,126 +683,4 @@ RESUMO: verde (pousa como está, com a linha de fila) | proximo: registrar o ach
 
 A ponte, o cliente e o contexto repassam o JSON ao prompt. O teste de mensageria cobra o bloco, e o golden usa o payload inteiro. Na fila, um RED na rota real deve exigir o riscado genérico fora de `decisoes_humanas` e o sinal humano dentro. Isso cobre a classificação que escapou ao teste de texto e dispensa uma terceira volta desta obra por esse achado. `app/api/views_mensageria.py:1783–1786` `mensageria/nucleo/core_client.py:311–313` `mensageria/nucleo/ferramentas.py:430` `mensageria/nucleo/ferramentas.py:750–765` `mensageria/nucleo/copiloto.py:379` `mensageria/nucleo/tests/test_ferramenta_legenda.py:16–27` `eval/oraculo.py:73` `eval/golden.py:169–172` `app/colaboradores/tests/test_legenda_calendario.py:40–45` `CLAUDE.md:168–172`
 
-## 13/12 23:47 · sessao bcc080035f37 · O143 · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: Code rodar RED-CERTO e suíte com Django | onde: app/escala/tests/test_o143_batida_sem_vinculo.py:451
-
-### Entrega
-
-- **K1.** Quando a C3 está gravada e a C14 falha, a lista vazia conserva o retrato e exibe `C14 sem medida` no HTML e no PDF. O teste também cobre o retorno `None` antes da lavra e depois de uma lavra completa com as duas medidas vazias. `app/escala/services/cadastro_realidade.py:1062` · `app/templates/escala/cadastro_x_realidade.html:17` · `app/escala/views.py:539` · `app/escala/tests/test_o143_batida_sem_vinculo.py:451`
-- **K2.** Todo dia com C14 consulta o juiz. A lista reaproveita a cobertura do próprio carregador de `InsumosDoDono`, retira a C14 dos dias corrigidos e publica na C13 a resposta atual do juiz. Os testes cobrem C14 isolada, correção parcial e C14 com C13. `app/escala/services/cadastro_realidade.py:1230` · `app/escala/services/cadastro_realidade.py:1254` · `app/escala/tests/test_o143_batida_sem_vinculo.py:485` · `app/escala/tests/test_o143_batida_sem_vinculo.py:512`
-- **K3.** O escritor e o seletor usam a mesma definição do texto. O formato completo identifica a pauta nova na deduplicação e na contagem do vigia, inclusive após perda de privilégio do autor. A prévia consulta esse seletor sem resolver o autor. O E4 voltou ao filtro só por argumentos nomeados e conserva `AmbienteDaFonte` para carregar a definição compartilhada. `app/chamados/services/fabrica_da_celula.py:306` · `app/chamados/services/fabrica_da_celula.py:326` · `app/chamados/services/fabrica_da_celula.py:390` · `app/chamados/management/commands/vigiar_fio_morto.py:205` · `app/escala/management/commands/lavrar_previsto_cego.py:84` · `app/chamados/tests/test_e4_c20.py:56` · `app/chamados/tests/test_e4_c20.py:89`
-- **K4.** O teste de falha na escrita da pauta voltou a conferir `data_ref == HOJE`. `app/escala/tests/test_o143_batida_sem_vinculo.py:380`
-
-### RED e validação
-
-Os seis testes E4 passaram. A checagem AST da ordem trava, consulta e escrita passou com `SimpleTestCase` substituído em memória. O teste de integração de O143 parou na importação de `django.contrib`. Sua execução com banco, a renderização real de HTML/PDF, a suíte integral e os efeitos em produção ficam **[nao verificado]**. `app/chamados/tests/test_e4_c20.py:18` · `app/chamados/tests/test_juiz_pauta_cadastro_sem_turno.py:265` · `app/escala/tests/test_o143_batida_sem_vinculo.py:5`
-
-As sondas executaram os serviços da cópia com dublês em memória. Cada sonda falhou na base, passou na candidata e voltou à mesma falha com seu mutante. Os cinco patches passaram em `git apply --check`. `app/escala/services/cadastro_realidade.py:1062` · `app/escala/services/cadastro_realidade.py:1230` · `app/escala/services/cadastro_realidade.py:1256` · `app/chamados/services/fabrica_da_celula.py:312`
-
-| Regra | Falha observada na base e no mutante | Asserção correspondente |
-|---|---|---|
-| K1 | A lista retornou `None` apesar de a C3 estar gravada | `app/escala/tests/test_o143_batida_sem_vinculo.py:462` |
-| K2 isolada | A C14 de 07/10 continuou na lista após corrigir somente aquele dia | `app/escala/tests/test_o143_batida_sem_vinculo.py:503` |
-| K2 com C13 | A C13 ficou `CADASTRO` onde o juiz respondeu `BATIDA` | `app/escala/tests/test_o143_batida_sem_vinculo.py:530` |
-| K3 texto | A pauta manual foi contada e bloqueou a entrega. Resultado `(1, False)` em vez de `(0, True)` | `app/escala/tests/test_o143_batida_sem_vinculo.py:584` |
-| K3 prévia | O dublê registrou `INSERT INTO auth_user` com o usuário `sistema` ausente | `app/escala/tests/test_o143_batida_sem_vinculo.py:308` |
-
-### Mutantes
-
-**K1.** Recoloca o retorno antecipado quando a lista está vazia. `app/escala/services/cadastro_realidade.py:1062`
-
-```diff
-diff --git a/app/escala/services/cadastro_realidade.py b/app/escala/services/cadastro_realidade.py
---- a/app/escala/services/cadastro_realidade.py
-+++ b/app/escala/services/cadastro_realidade.py
-@@ -1060,7 +1060,7 @@
-     d = ler_lavra() or {}
-     por_colab = d.get('por_colab') or {}
-     c14_sem_medida = not cego_meta['sem_medida'] and cego_meta['c14_sem_medida']
--    if not por_colab and not cad and not c14_sem_medida:
-+    if not por_colab and not cad:
-         return None
-     ids = {int(k) for k in por_colab} | set(cad)
-     vinc = _vinculos(sorted(ids), hoje)
-```
-
-**K2, C14 isolada.** Restringe a consulta obrigatória aos dias com mais de uma assinatura. `app/escala/services/cadastro_realidade.py:1230`
-
-```diff
-diff --git a/app/escala/services/cadastro_realidade.py b/app/escala/services/cadastro_realidade.py
---- a/app/escala/services/cadastro_realidade.py
-+++ b/app/escala/services/cadastro_realidade.py
-@@ -1227,7 +1227,7 @@
-     resp, col, ins, cxr_do = {}, {}, {}, None
-     for (cid, k), assinaturas in sorted(por_dia.items()):
-         itens = [a for a in assinaturas if a['codigo'] in DONO_PELO_JUIZ]
--        tem_c14 = any(a['codigo'] == 'C14' for a in itens)
-+        tem_c14 = len(assinaturas) > 1 and any(a['codigo'] == 'C14' for a in itens)
-         if not tem_c14 and len({a.get('dono_do_dia') for a in itens}) <= 1:
-             if itens:
-                 dono_lavrado = _dono_resolvido([(i['codigo'], i.get('dono_do_dia')) for i in itens])
-```
-
-**K2, C14 com C13.** Faz a C13 herdar o dono que a C14 trouxe da lavra. `app/escala/services/cadastro_realidade.py:1256`
-
-```diff
-diff --git a/app/escala/services/cadastro_realidade.py b/app/escala/services/cadastro_realidade.py
---- a/app/escala/services/cadastro_realidade.py
-+++ b/app/escala/services/cadastro_realidade.py
-@@ -1256,6 +1256,8 @@
-         for a in assinaturas:
-             if a['codigo'] == 'C14' and not cadastro_do_dia(cid, dia)['sem_vinculo_no_dia']:
-                 cad[cid].remove(a)
-+            elif tem_c14 and a['codigo'] == 'C13':
-+                a['dono_do_dia'] = next(i['dono_do_dia'] for i in itens if i['codigo'] == 'C14')
-             else:
-                 a['dono_do_dia'] = dono
-         if not cad[cid]:
-```
-
-**K3, texto.** Volta a reconhecer a pauta nova só pelo prefixo. `app/chamados/services/fabrica_da_celula.py:319`
-
-```diff
-diff --git a/app/chamados/services/fabrica_da_celula.py b/app/chamados/services/fabrica_da_celula.py
---- a/app/chamados/services/fabrica_da_celula.py
-+++ b/app/chamados/services/fabrica_da_celula.py
-@@ -316,14 +316,10 @@
- 
-     from pautas.models import ANCORA_COLAB, Pauta
- 
--    data = r'[0-9]{2}/[0-9]{2}/[0-9]{4}'
--    batida_sem_vinculo = (re.escape(PAUTA_BATIDA_SEM_VINCULO)
--                         .replace(r'\{nome\}', '.*')
--                         .replace(r'\{dia\}', data)
--                         .replace(r'\{prazo\}', data))
-+    batida_sem_vinculo = re.escape(PAUTA_BATIDA_SEM_VINCULO.partition('. ')[0] + '.')
-     q = Pauta.objects.vivas() if vivas else Pauta.objects.all()
-     return q.filter(
--        texto__regex=rf'\A(?:{re.escape(PAUTA_SEM_TURNO)}|{batida_sem_vinculo}\Z)',
-+        texto__regex=rf'\A(?:{re.escape(PAUTA_SEM_TURNO)}|{batida_sem_vinculo})',
-         ancora_tipo=ANCORA_COLAB, destinatario_departamento='dp', pai__isnull=True,
-     )
- 
-```
-
-**K3, prévia.** Reintroduz no seletor a resolução de autor que pode criar o usuário `sistema`. `app/chamados/services/fabrica_da_celula.py:312` · `app/core/utils.py:18`
-
-```diff
-diff --git a/app/chamados/services/fabrica_da_celula.py b/app/chamados/services/fabrica_da_celula.py
---- a/app/chamados/services/fabrica_da_celula.py
-+++ b/app/chamados/services/fabrica_da_celula.py
-@@ -315,7 +315,9 @@
-     import re
- 
-     from pautas.models import ANCORA_COLAB, Pauta
--
-+    from pautas.services import autor_sistema
-+
-+    autor_sistema('ti')
-     data = r'[0-9]{2}/[0-9]{2}/[0-9]{4}'
-     batida_sem_vinculo = (re.escape(PAUTA_BATIDA_SEM_VINCULO)
-                          .replace(r'\{nome\}', '.*')
-```
-
-_3237 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3238 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
