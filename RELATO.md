@@ -5555,6 +5555,9 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 00:49 colhido LOST-UPDATE-AUSENCIA verif_c15/r.rc (00:48 rc=0): bloqueia 1, fila 1. Procedente: a sabotagem 11 cai pela mensagem de "transacao aberta", nao pelo estado das irmas (test_lost_update_ausencia_c5.py:429). O codigo nao muda; duas sabotagens novas (cada irma comita sozinha, na rejeicao e na aprovacao) em mutante_c15.
 - 00:49 LACO da LOST-UPDATE-AUSENCIA: views.py nos dois ultimos laudos (c13 e c15), bloqueios 1 e 1; laco_c15 abre no Codex com o resultado das sabotagens.
 - DESPACHO LOST-UPDATE-AUSENCIA: laco_c15 -> Codex leitura | mutante_c15 -> pista 2
+- 00:54 PAR-PELO-TURNO, candidata v6_7: 207 testes, sobram 2 (um tipo para o mypy em motor_calculo_v2.py:3150 e a montagem de um teste do TXT); o intervalo indenizado do C9 e as duas jornadas passaram com banco.
+- DESPACHO PAR-PELO-TURNO: construtor_v6_8 (as 2 falhas) -> Codex construtor
+- 00:55 colhido LOST-UPDATE-AUSENCIA mutante_c15/r.rc (00:54 rc=1): a 16 (rejeicao) cai pelo estado gravado das irmas; a 17 (aprovacao) SOBREVIVE com 174 testes OK: nenhum teste prova que a aprovacao recusada no meio desfaz as anteriores. O codigo ja usa uma transacao so; falta a prova. laco_c15 le esse resultado e decide.
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
