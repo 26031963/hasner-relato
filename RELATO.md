@@ -5361,6 +5361,13 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 21:25 PUXADA PAR-PELO-TURNO -> vaga de construtor Codex
 - 21:28 colhido O143 logs/O143/construtor_c3/r.rc (21:24 rc=0): c3 = ebc8f96fd (copia de trabalho), os tres bloqueios do verif_c2 curados na entrega; recorte com 37 mutantes e verif_c3 encadeado
 - 21:28 colhido LOST-UPDATE-AUSENCIA logs/LOST-UPDATE-AUSENCIA/inteira_j1/r.rc (21:25 rc=0): inteira verde, 20.210 testes em 40e8475a7; a main andou com a RC1-1 (migracao), entao a juncao j2 = f894c9b23, mesmo diff sobre bfe07657d, vai a inteira de novo porque a arvore certificada e a que pousa; opus final espera o verif_c11
+- 21:31 colhido PAR-PELO-TURNO logs/PAR-PELO-TURNO/gabarito_v6_2b/r.rc (21:30 rc=0): gabarito de 599, 788 e 992 escrito com a condicao de cada conta; a linha antiga do 788 estava errada. Achado: em 442, 820 e 992 o juiz fecha um 1o par que a apuracao nao publica (130, 151 e 485 min); no 992 o dia gravado da comp 10 confirma a falta
+- 21:31 DESPACHO PAR-PELO-TURNO: por que o 1o par some, se a v6 ja cobre, e sonda de frota -> Codex leitura (par_que_some)
+- 21:31 colhido TROCA-DE-POSTO-SEM-VINCULO logs/TROCA-DE-POSTO-SEM-VINCULO/recorte_c3/r.rc (21:28 rc=0): recorte da c3 verde, mutantes mortos; verif_c3 andando
+- 21:33 colhido TROCA-DE-POSTO-SEM-VINCULO logs/TROCA-DE-POSTO-SEM-VINCULO/verif_c3/r.rc (21:32 rc=0): bloqueia 1 (views.py:349, falha injetada no relogio do servidor), fila 4
+- 21:33 LACO TROCA-DE-POSTO-SEM-VINCULO: verif_c2 e verif_c3 no mesmo views.py, 1 bloqueio e 1 bloqueio; sem construtor novo ate a decisao
+- 21:33 DESPACHO TROCA-DE-POSTO-SEM-VINCULO: decidir pela lei entre continuar, reduzir, redesenhar ou seguir -> Codex leitura (laco_c3)
+- 21:33 colhido COBPARC-FUROS-LEITOR-PARCIAL logs/COBPARC-FUROS-LEITOR-PARCIAL/recorte_c2/r.rc (21:31 rc=0): recorte da c2 verde, mutantes mortos; verif_c2 andando
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
