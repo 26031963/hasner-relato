@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 00:09** · publicado em **14/12/2026 00:13** (UTC-3)
+> Ultima resposta processada: **14/12/2026 00:13** · publicado em **14/12/2026 00:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 14/12 00:13 · sessao 06d682550dce · DP-LOTE-SEM-TRAVA · leitura · origem=Code
+
+RESUMO: achado (REDUZIR) | proximo: recortar o lote, fechar as corridas do admin e retirar o FCM do repasse | onde: app/ponto/admin.py:28
+
+**C9, admin.** A exclusão individual e a ação em massa são chamadas por staff autorizado. A main fazia o `SET_NULL` sem a trava antecipada que cria o ciclo entre exclusões cruzadas. A troca de dono já era possível. A volta acrescentou o outro ciclo, em que o admin segura B enquanto o lote do DP, disparado pelo painel, trava A e relê por PK a linha já de B. Pior efeito demonstrável pelo caminho é operação abortada ou lavra revertida com erro registrado. `app/ponto/admin.py:28` · `app/ponto/admin.py:48` · `app/chamados/models.py:82` · `app/templates/ponto/fila_justificativas.html:188` · `app/ponto/services/justificativa.py:339` · `app/ponto/signals.py:104`
+
+**Admin em produção.** A rota `/admin/ponto/justificativa/` está registrada e é editável. Vale o padrão Django de staff ativo e permissões do modelo por operação. Uso efetivo [nao verificado]. Uma contagem de `LogEntry` por tenant, período e ação mediria inclusões, edições e exclusões registradas. Consultas e tentativas abortadas ficam fora dessa contagem. `app/config/settings/saas.py:77` · `app/config/urls.py:24` · `app/ponto/admin.py:21` · `app/ponto/admin.py:52`
+
+Voltar só o admin à main reabre a regressão da c7 enquanto ficar a trava nova do POST do app. O POST, se vítima, pode falhar e reverter. Trancar também os donos **e as linhas** dos Chamados ligados, inclusive fechados, fecha a exclusão cruzada. Ainda é preciso conferir o dono relido pelo DP, senão resta a possibilidade de abortar ou perder a lavra. A reversão do admin exige `!`. `app/api/views.py:1927` · `app/api/views.py:1952` · `app/chamados/models.py:3215` · `app/ponto/services/justificativa.py:339` · `CLAUDE.md:181`
+
+**C9, FCM.** Cartório → emissor de ausências → repasse. A main chamava o FCM ainda sob a trava do colaborador. A volta passou a usar a instância capturada após o commit. O app autenticado pode transferir o token de A para B nesse intervalo. Aprovação e rejeição de ausência já exemplificam a classe de envio adiado. A exposição nova do repasse bloqueia aqui, pois pode revelar a revisão de A a B. Entrega indevida observada e identidade exata da main [nao verificado]. `app/ponto/services/cartorio.py:2110` · `app/ponto/management/commands/detectar_ausencias.py:821` · `app/chamados/services/disputa_emissao.py:1073` · `app/chamados/services/disputa_emissao.py:1951` · `app/api/views.py:2424` · `app/ponto/views.py:2907` · `app/ponto/views.py:2974`
+
+Reler o token só encolhe a janela. Para garantir o destino **no despacho**, é preciso validar o dono exclusivo e serializar a transferência até `messaging.send`. Para garantir **quem vê** após uma troca de sessão, o push precisa levar só um sinal neutro e o app deve buscar o conteúdo com a sessão do destinatário. `app/api/views.py:2424` · `app/chamados/fcm_utils.py:73` · `app/chamados/fcm_utils.py:101`
+
+**DECISÕES da próxima volta**
+
+- **Lote.** Preservar a releitura da pendente, a escrita parcial, o atomic por item e a contagem por PK. RED: DST vence e sua descrição fica. Mutante: tirar o filtro pendente. O recorte relata 180 verdes, mas o pouso da fatia isolada segue [nao verificado]. `app/ponto/views.py:1957` · `app/ponto/services/justificativa.py:317` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:398` · `x_5_red.txt:2`
+- **Admin e DP.** Reusar a ordem global com os vínculos dos dois lados e validar o conjunto sob trava antes de gravar. Se mudou, desfazer a tentativa e devolver conflito explícito. RED: exclusões cruzadas terminam e troca de dono durante a entrada do DP recusa a tentativa obsoleta. Mutante: excluir os Chamados inversos do conjunto. `app/ponto/admin.py:26` · `app/ponto/services/justificativa.py:339` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:611`
+- **Repasse.** Manter Web Push pós-commit e suspender FCM nesse caminho. Quem só recebe FCM perde esse aviso até a cura de sessão. RED: em rollback, zero avisos, e após commit com token transferido, só Web Push. Mutante: restaurar o FCM com o token capturado. `app/chamados/services/disputa_emissao.py:1334` · `app/chamados/services/disputa_emissao.py:1946` · `app/ponto/tests/test_dp_lote_api_e_push.py:145`
+
+**DECIDIDO PELA LEI 7b: REDUZIR ESCOPO | contestável.** As regressões ficam na condição de pouso da fatia, com suíte inteira verde. Vínculo e cron herdados, reabertura terminal, sinal de Batida e FCM legado vão à fila. Dinheiro errado, exportada alterada e frequência em produção [nao verificado]. `CLAUDE.md:158` · `CLAUDE.md:167` · `CLAUDE.md:203` · `app/docs/BACKLOG.md:2482` · `app/api/views.py:1964` · `app/ponto/services/regularizacao.py:104` · `app/ponto/signals.py:172`
 
 ## 14/12 00:09 · sessao 7181eff67607 · DP-LOTE-SEM-TRAVA · verificador · origem=Code
 
@@ -764,16 +786,4 @@ diff --git a/app/chamados/services/fabrica_da_celula.py b/app/chamados/services/
                           .replace(r'\{nome\}', '.*')
 ```
 
-## 13/12 23:45 · sessao 184bc72f2c5c · ESPURIA-TELA-RETRATADA-UM-JEITO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 0 | proximo: retirar a hora riscada genérica de `decisoes_humanas` e testar o JSON entregue ao Copiloto | onde: app/colaboradores/legenda_calendario.py:48
-
-1. **O texto foi corrigido. A classificação no Copiloto ainda bloqueia.** O `quer_dizer` e o tooltip da legenda coincidem. A grade risca toda retratada e mostra o ícone e o tooltip de autoria, data e motivo somente quando `b.decisao` vem da retratação humana vigente. A apuração exclui as retratadas. O JSON, porém, ainda agrupa o verbete genérico `hora riscada` em `decisoes_humanas`, e essa chave chega ao prompt. Assim, a descrição distingue os casos, mas a categoria ainda apresenta o riscado como sinal humano. A resposta efetiva do Copiloto em produção fica [nao verificado]. `app/colaboradores/legenda_calendario.py:31` `app/templates/colaboradores/partials/_calendario_legenda.html:27` `app/templates/colaboradores/partials/_calendario_grade.html:140` `app/ponto/services/retratar_humano.py:98` `app/ponto/turnos.py:3026` `app/colaboradores/legenda_calendario.py:48` `app/api/views_mensageria.py:1784` `mensageria/nucleo/ferramentas.py:765` `mensageria/nucleo/copiloto.py:379`
-
-2. **Outro texto.** O procedimento que o Copiloto consulta fala de autoria e motivo no caso específico de correção validada pelo administrador. A seção de ponto do Manual do Administrador tampouco atribui toda retratação a uma pessoa. `mensageria/nucleo/cards/procedimento_corrigir_batida.md:26` `mensageria/nucleo/cards/procedimento_corrigir_batida.md:29` `app/templates/core/manual.html:142` `app/templates/core/manual.html:148`
-
-3. **Testes.** Os dois ajustes de montagem preservaram as asserções. A caracterização mantém o mesmo dublê e passa a aceitar o atributo ausente com `create=True`. A sondagem só acrescenta `timestamp` ao dublê. O `c6_01-texto-antigo` teve uma única falha, no teste novo que compara os textos e exige a distinção. A asserção exata registrada no traceback fica [nao verificado]. `app/ponto/tests/test_caracterizacao_espelho_unit.py:36` `app/ponto/tests/test_caracterizacao_espelho_unit.py:48` `app/ponto/tests/test_resolver_f1a_grade.py:87` `app/ponto/tests/test_resolver_f1a_grade.py:102` `app/colaboradores/tests/test_legenda_calendario.py:32` `x_red.txt:20` `x_red.txt:21`
-
-4. **Mutantes 01 e 02.** Sim, na rodada anexada. A candidata passou os 183 testes. O 01 teve 14 falhas, incluindo os casos de madrugada na borda. O 02 teve uma falha, no caso das duas marcas no mesmo minuto. Os dois resumos registram falhas sem erros de montagem. `x_red.txt:2` `x_red.txt:3` `x_red.txt:10` `x_red.txt:16` `x_red.txt:18` `x_red.txt:19` [nao verificado]
-
-_3236 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3237 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
