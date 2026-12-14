@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 00:40** · publicado em **14/12/2026 00:40** (UTC-3)
+> Ultima resposta processada: **14/12/2026 00:48** · publicado em **14/12/2026 00:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 14/12 00:48 · sessao f20a4f84fb88 · LOST-UPDATE-AUSENCIA · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 1 | proximo: reancorar o mutante 11 para testar o rollback das irmãs | onde: app/ponto/views.py:2938
+
+**BLOQUEIA**
+
+- **O vermelho do 11 não comprova o rollback.** Se o mutante remove o `atomic` como descrito, no trecho do teste sem transação externa a abertura do alvo devolve `Erro: O ato sobre a ausência exige uma transação aberta.` antes do laço. A asserção pela frase de férias já falha ali. O patch aplicado e a asserção exata da rodada ficam [nao verificado]. `x_red.txt:18`, `app/ponto/services/ausencia.py:93`, `app/ponto/views.py:2938`, `app/ponto/tests/test_lost_update_ausencia_c5.py:429`.
+
+**FILA**
+
+- **A recusa antecipada da aprovação agora registra o aviso de recusa sob trava.** Gate e horário inválido retornam antes de gravar decisão, mas `resposta_acao` chama o logger antes de sair do `atomic`. Na c14 esses retornos ocorriam sem adquirir as travas. Duração e contenção em produção [nao verificado]. `app/ponto/views.py:2848`, `app/ponto/views.py:2867`, `app/core/respostas.py:150`, `app/core/recusa_critica.py:85`.
+
+**Delta conferido**
+
+- **A corrida da c13 fechou nas duas views.** Se o alvo fecha após o `get`, raiz ou filha, a releitura recusa antes de alterar irmãs, gravar trilha de decisão ou agendar push/FCM. A tela usa a mensagem de estado mudado de `decidir`. Se já chegou fechado, inclusive no segundo clique tardio, conserva o erro do primeiro `get`. O painel envia `raiz.pk` mesmo na filha aberta. Um POST direto à filha aberta segue pelas abertas do grupo. `app/ponto/views.py:2836`, `app/ponto/views.py:2849`, `app/ponto/views.py:2893`, `app/ponto/views.py:2930`, `app/ponto/views.py:2939`, `app/ponto/views.py:2964`, `app/ponto/services/ausencia.py:1077`, `app/ponto/services/ausencia.py:1217`, `app/templates/ponto/partials/painel_ausencia.html:320`.
+- **A ordem segue empresa → colaborador → ausência.** O laço reutiliza as duas primeiras travas para o mesmo dono. O gate mantém os textos de confirmação e precede o mesmo erro `Periodo invalido`. Estado fechado e férias do alvo são recusados antes de ambos. Férias entre as irmãs abortam o grupo. O lote recusa por ID e segue os demais. A API usa criação e anexo. `app/ponto/services/ausencia.py:75`, `app/ponto/services/ausencia.py:92`, `app/ponto/services/ausencia.py:130`, `app/ponto/services/ausencia.py:880`, `app/ponto/services/ausencia.py:1207`, `app/ponto/views.py:2451`, `app/ponto/views.py:2492`, `app/ponto/views.py:2850`, `app/ponto/views.py:2868`, `app/api/views.py:1777`, `app/api/views.py:3096`.
+- **Os anexos registram 174 testes na candidata, com uma falha esperada.** O RED e `c15_01` têm 68 falhas do contrato da recusa. `c15_02` tem 16 em linhas e trilha. `c13_01` tem 10 em tipo nos avisos e na trilha, mais 68 na recusa. A causa dos dois erros de `c7_05`, a execução independente e a corrida real em produção ficam [nao verificado]. `x_red.txt:2`, `x_red.txt:4`, `x_red.txt:27`, `x_red.txt:32`, `x_red.txt:35`, `x_red.txt:43`. [nao verificado]
+
+## 14/12 00:46 · sessao 864cdb017c8b · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code rodar a suíte Django, o mypy e o RED de F1 com o mutante | onde: app/ponto/tests/test_par_pelo_turno_v6_volta2.py:454
+
+- **F1.** O zero vinha do `DiaPago` **oráculo**. O marco de meia-noite, introduzido para publicar a pendência do C9 na Gestão, também encurtava de 540 para 240 min a base que o oráculo usa no gatilho da indenização. A cura conserva a base medida e usa o marco julgado para publicar a ponta. Na sonda sem banco, o oráculo voltou a **1 h de indenização**, com **540 min trabalhados**, **HE 0/0** e **300 min pendentes**. O mensal e o `DiaPago` motor leem os 60 min publicados pelo período. A regressão existente é o RED de F1. [Motor](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/motor_calculo_v2.py:2142) · [Base lida pelo oráculo](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/calculador/alimentacao.py:630) · [Gatilho da indenização](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/calculador/regras.py:868) · [Mensal](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/services/fechamento.py:1309) · [DiaPago motor](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/services/dia_pago.py:214) · [RED](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/tests/test_par_pelo_turno_v6_volta2.py:489) [nao verificado]
+- **F2.** Anotei `grupos` com a chave formada pelo dia e pela identidade do par julgado, ou pelos instantes do par quando falta a identidade. O valor é uma lista de `PeriodoCalculo`. A apuração de HE e a publicação do noturno consomem esses grupos. Mypy [nao verificado]. [Identidade das batidas](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/turnos.py:46) · [Origem da chave](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/motor_calculo_v2.py:2894) · [Grupos e leitores](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/motor_calculo_v2.py:3135)
+- **F3.** A leitura confere com x_2 item 1 e x_3 §1. O juiz publicou dois fechados com vão de **4 h**, acima do teto de pausa de **3 h**. Pela A1, cada jornada desconta seu próprio previsto de **240 min**. O teste agora exige **120 e 240 min trabalhados**, ambos com **HE 0/0**, e continua conferindo as pontas e o dia publicados pelo fechamento. [Teto de pausa](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/turnos.py:433) · [Teste e regra citada](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/tests/test_ata_com_par_disjunto.py:92) [nao verificado]
+- **F4.** A falta aprovada usada pela emissão da 8792 passou a usar `Ausencia.data`. O dublê de empresa do espelho ganhou `pk`. Corrigi a montagem de `escala.alimentacao` em `test_razao_sobra_fechamento.py`, porque é desse auxiliar compartilhado que o teste C11 chama o escritor real e que outros selos de fechamento também dependem. [Ausência na emissão](/home/ronald/wt-codex-par-pelo-turno-004000/app/folha/tests/test_porta_do_export.py:780) · [Campo do modelo](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/models.py:754) · [Empresa do espelho](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/tests/test_feriado_l097_c11.py:225) · [Auxiliar compartilhado](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/tests/test_razao_sobra_fechamento.py:89) · [Chamada do C11](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/tests/test_razao_sobra_c11_sem_banco.py:552) [nao verificado]
+
+**Contas esperadas na volta 6**
+
+- **Jornadas distintas.** Movo o início do 12x36 para o dia seguinte antes de inserir o Comercial, liberando a chave única. Pela conta de x_2 itens 1 e 2, espero **480 min** no mesmo dia, com HE e reflexo DSR zerados. Na virada 10/11, espero **0/240 min**, pois o primeiro par de **510 min** excede o teto legado de **480 min**. Na virada 11/12, espero **240/240 min**, inclusive na troca Comercial → 12x36. Gravados e IDs pela porta Django [nao verificado]. [Chave única](/home/ronald/wt-codex-par-pelo-turno-004000/app/escala/models.py:1143) · [Cenários e leitores do teste](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/tests/test_par_pelo_turno_v6_volta6.py:101) [nao verificado]
+- **Trecho fechado.** Comparei mensal e diária em `Decimal` com a mesma precisão de duas casas. Pela conta de x_2 item 8, o trecho 19h–01h deve dar **360 min trabalhados** e **180 min noturnos de relógio**, equivalentes a **3,4286 h noturnas legais**, com um turno aberto. A entrada isolada deve manter um turno aberto e zerar trabalhado e noturno. Gravados pela porta Django [nao verificado]. [Publicação do noturno](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/motor_calculo_v2.py:3123) · [Teste](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/tests/test_par_pelo_turno_v6_volta6.py:174) [nao verificado]
+
+Sete testes sem banco passaram com os dublês do Django em memória. A sintaxe dos seis arquivos e `git diff --check` passaram. A suíte Django, o RED pela lavra e a certificação pelo Code e pelo opus ficam [nao verificado]. [Selos de feriado](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/tests/test_feriado_l097_c11.py:278) · [Selo C11](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/tests/test_razao_sobra_c11_sem_banco.py:523) · [Selos do escritor](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/tests/test_razao_sobra_fechamento.py:128) [nao verificado]
+
+**Mutante F1**
+
+O patch passa em `git apply --check`. Na sonda em memória, ele volta a usar o marco da pendência como fim da base e reproduz o RED esperado de **1 h contra 0 h**, com a ponta ainda em **300 min**. [Partição](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/motor_calculo_v2.py:2151) · [Asserção da lavra](/home/ronald/wt-codex-par-pelo-turno-004000/app/ponto/tests/test_par_pelo_turno_v6_volta2.py:489)
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2151,6 +2151,7 @@
+                 if marco is not None:
+                     # Com a janela vazia, o marco da pendência preserva a base já medida para a intra.
+                     marco_da_ponta = max(e_base, min(marco, s_crua))
++                    s_base = marco_da_ponta
+         pausas = _intersecao(_uniao_de_trechos(pausas), ((e_crua, s_crua),))
+         base = _sem_pausas(e_base, s_base, pausas)
+         antes = _sem_pausas(e_crua, e_base, pausas)
+```
 
 ## 14/12 00:40 · sessao 55d43799e2f4 · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
 
@@ -661,39 +712,4 @@ Causa comum, perguntas de contagem em produção, totais obra/main, REDs e mutan
 
 - `x_laudo.md`, `x_laco_c29.md` e `x_gabarito_e_limites_do_motor.md` [nao verificado].
 
-## 13/12 23:55 · sessao 88e80795de97 · LOST-UPDATE-AUSENCIA · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 1 | proximo: corrigir e testar a decisão individual quando o alvo sai das abertas | onde: app/ponto/views.py:2866
-
-**BLOQUEIA**
-
-- **A c13 ainda emite aviso pela foto inicial.** Se outro ato corrige e cancela o alvo entre a primeira leitura e a consulta das abertas, a aprovação ou rejeição individual processa só as irmãs restantes e envia o tipo antigo do alvo, inclusive com zero dias. A aprovação confirmada ainda pode registrar `Aprovada como …` no alvo cancelado. É o mesmo defeito na saída que a c13 mexeu. O teste cobre raiz e irmã editadas que continuam no grupo. `app/ponto/views.py:2842`, `:2866`, `:2878`, `:2893`, `:2931`, `:2942`, `:2963`, `:2985`, `app/ponto/tests/test_lost_update_ausencia_c13.py:36`.
-
-**FILA**
-
-- **Reabertura pelo formulário.** É da mesma família de saída divergente. O chamado persistente usa a linha reaberta, enquanto o push direto e a contagem usam o formulário. A sonda fornecida mostrou um dia informado e três preservados. A reabertura da mesma linha já era prevista pelo BUG 113. Ocorrência em produção [nao verificado]. `app/ponto/views.py:2774`, `:2777`, `:2781`, `app/ponto/services/ausencia.py:913`, `:1484`, `app/docs/TICKETS.md:548`.
-
-**Demais verificações**
-
-- **Bloqueio 1 da j2 fechado nas três portas.** A descrição é composta após a releitura sob trava. Sem edição concorrente, rejeitar sem motivo preserva o texto, com motivo gera `Rejeitada: motivo` e só põe ` | ` se já houver texto. Cancelar preserva `Cancelada pelo admin (usuário, dd/mm/aaaa): `, inclusive o espaço final quando a descrição está vazia. `app/ponto/views.py:2499`, `:2537`, `:2988`, `app/ponto/services/ausencia.py:1201`, `:1227`, `app/ponto/tests/test_lost_update_ausencia_c12.py:55`, `:91`.
-- **Chamadores e trilha.** Nenhum chamador localizado ainda passa `descricao` a `decidir`, inclusive via `**kwargs`. A API usa criação/anexo. Os cancelamentos pedem `cancelar=True` e só leem `_antes_do_ato` após sucesso. Edição e curador também preenchem a própria foto antes de consumi-la. `app/ponto/views.py:86`, `:2534`, `:2542`, `:2985`, `:2990`, `:3062`, `app/ponto/services/ausencia.py:762`, `:1188`, `:1224`, `:1931`, `app/api/views.py:1777`, `:3094`, `app/ponto/management/commands/curar_ausencia_sem_fim.py:57`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1810`.
-- **Mutantes.** O anexo registra 172 testes verdes na candidata e 15 falhas no RED da j2. Os três novos caíram nas asserções certas de descrição, trilha e tipo. Cinco antigos apontam para os testes esperados. O `c7_05` mostra dois `ERROR` sem traceback, então a causa nesta rodada fica [nao verificado]. Os 19 restantes só tiveram a aplicação conferida. A morte deles nesta árvore e a execução independente ficam [nao verificado]. `x_red.txt:1`, `:4`, `:10`, `:35`, `:38`, `:47`, `:54`. [nao verificado]
-- **C5.** Peça na raiz e commit por colaborador têm destino escrito. A marca `_reaberta` voltou e os três vermelhos da c5 constam como curados na c6. Outro corte sem registro fica [nao verificado], pois a cópia não traz o diff histórico da c5. `app/docs/RELATO.md:4326`, `:4349`, `:4354`, `app/docs/BACKLOG.md:3320`, `:3322`, `app/ponto/services/ausencia.py:1507`.
-
-## 13/12 23:55 · sessao e6ffd4e9c718 · O143 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 3 | proximo: rodar os REDs e a integração O143 no PostgreSQL | onde: app/escala/tests/test_o143_batida_sem_vinculo.py:451
-
-**BLOQUEIA — nenhum encontrado.**
-
-- **G1.** Reproduzi em memória os três retornos: sem lavra → `None`, C3 vazia com falha da C14 → retrato com `linhas=[]` e `C14 sem medida`, ambas medidas e vazias → `None`. HTML e PDF chegam ao resumo pela fonte. Os fechadores C7/C8 e o vigia continuam lendo coleções vazias. `app/escala/services/cadastro_realidade.py:1062` · `app/templates/escala/cadastro_x_realidade.html:17` · `app/escala/views.py:540` · `app/escala/management/commands/fechar_avisos_regua_na_lista.py:28` · `app/ponto/management/commands/fechar_chamados_vinculo_na_lista.py:36` · `app/chamados/services/vigia_fio.py:196`
-- **G2.** Em memória, a C14 isolada ficou `CADASTRO / Conferir vínculo` e saiu de dois dias para um e depois zero conforme a cobertura. Com C13, ambas ficaram `CADASTRO` antes da correção e só a C13 ficou, como `BATIDA`, depois. O único chamador ignora `resp`, que ainda guarda o dia julgado. Totais, dias, vigia e fila do admin leem o estado após a retirada. O contador de pautas segue contando a pauta enquanto viva. `app/escala/services/cadastro_realidade.py:1059` · `app/escala/services/cadastro_realidade.py:1133` · `app/escala/services/cadastro_realidade.py:1257` · `app/escala/services/cadastro_realidade.py:1295` · `app/chamados/services/vigia_fio.py:273` · `app/chamados/services/fabrica_da_celula.py:359`
-- **G3 e prévia.** O prefixo manual ficou fora da contagem e da deduplicação. O texto automático continuou reconhecido com outro autor, vivo e no histórico. O teste em Tcl ARE casou a saída de `escrever()` com acentos, espaços, quebra de linha e metacaracteres no nome. A pauta antiga conservou o reconhecimento pelo prefixo. A prévia em memória contou uma candidata com e sem `sistema`, sem resolver autor. `app/chamados/services/fabrica_da_celula.py:319` · `app/chamados/services/fabrica_da_celula.py:341` · `app/pautas/services.py:186` · `app/escala/management/commands/lavrar_previsto_cego.py:84`
-
-**FILA**
-
-1. **Integração e REDs.** Seis E4 e 14 testes estruturais passaram, os últimos com `SimpleTestCase` dublado. O143 parou no import de `django.contrib`. HTML/PDF reais, REDs dos testes Django, casamento e plano no PostgreSQL, SQL da prévia e produção ficam [nao verificado]. O seletor mantém os filtros de âncora e DP, com regex no lugar do `LIKE` e sem filtro de autor. `app/chamados/tests/test_e4_c20.py:18` · `app/chamados/tests/test_juiz_pauta_cadastro_sem_turno.py:235` · `app/escala/tests/test_o143_batida_sem_vinculo.py:5` · `app/chamados/services/fabrica_da_celula.py:326` · `app/pautas/models.py:113`
-2. **Consultas.** Sem C14, os caminhos de consulta são os mesmos pela fonte. Com C11 e C14, em estado estável a folga indefinida dá o mesmo `CADASTRO`, com uma segunda consulta ao juiz. O carregador de vínculo roda por dia com C14. O custo na frota fica [nao verificado]. `app/escala/services/cadastro_realidade.py:585` · `app/escala/services/cadastro_realidade.py:1230` · `app/ponto/management/commands/e6_oraculo.py:98` · `app/ponto/supra_juiz.py:190`
-3. **Força dos testes.** K4 voltou com `data_ref == HOJE` e a classe congela o relógio. Os testes conferem saídas, mas após a correção já injetam C9 e C13 como `BATIDA`, então podem deixar passar a simples preservação desse dono. O teste de texto ganhou o mesmo autor para manual e automática e a perda de privilégio. Seu ramo legado ainda pula a checagem de contagem e deduplicação, e falta quebra de linha no nome no teste Django. `app/escala/tests/test_o143_batida_sem_vinculo.py:38` · `app/escala/tests/test_o143_batida_sem_vinculo.py:380` · `app/escala/tests/test_o143_batida_sem_vinculo.py:526` · `app/escala/tests/test_o143_batida_sem_vinculo.py:534` · `app/escala/tests/test_o143_batida_sem_vinculo.py:567`
-
-_3242 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3244 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
