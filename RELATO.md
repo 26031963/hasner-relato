@@ -1,6 +1,7 @@
+RESPONDIDA por RETOMA pos-clear (22:13): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por PROXIMO-INTERVALO-PRE-1312-2200 (22:00; a fila segue): antes: PAREI: ! CLEAR | espera Ronald
+AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
 RESPONDIDA por clear_auto (21:45): PAREI: ! CLEAR | espera Ronald
-AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
 RESPONDIDA por COLHE-AUTO (21:10): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (jobs destacados com rc em arquivo, sem agente nem espera armada; proximo passo de cada obra no PROXIMO.md dela)
 RESPONDIDA por PECA-E-PISTA-1312-2100 (20:56): PAREI: ! CLEAR | espera Ronald
 DESENHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: lei=juiz unico pergunta=selo que mede a maquina viva se prova na raiz viva e os demais na jaula, sem segundo executor? sim bin/suite_impacto_host.sh:5
@@ -5404,6 +5405,12 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 22:05 colhido PAR-PELO-TURNO logs/PAR-PELO-TURNO/sonda_par_some/r.rc (22:03 rc=0): frota inteira, 0 erros. Na regra de hoje a selecao pela ata retira 24 pares fechados no 12x36 com escala: 8 na comp 10, 6 na 11 e 10 na 12. A volta 2 nao passa por essa selecao no caminho elegivel; falta o teste que prove
 - 22:05 DESPACHO PAR-PELO-TURNO: RED do par que some, mutante e o que se perde ao sair da selecao -> Codex leitura (red_par_some)
 - 22:06 colhido ACORDA-NA-PORTA-USO logs/ACORDA-NA-PORTA-USO/construtor_j8/r.md: o selo do B3 roda em 3 fatias, sem tirar caso nem mutante; so recortes rodaram. A sessao mede o selo inteiro (mede_b3_j8); passa com ate 240 s
+- 22:13 retomada pos-clear (aval RETOMA pos-clear 22:0x): PAREI ! CLEAR do topo RESPONDIDA; dois resultados a colher; as demais obras do topo tem job vivo
+- 22:13 colhido COBPARC-FUROS-LEITOR-PARCIAL construtor_c4/r.rc (22:09 rc=0): so o teste mudou; commit d71ef9f30
+- 22:13 DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: candidata com banco, RED da c2, 28 mutantes e volta do meio -> pista (recorte_c4) | verificador -> Codex (verif_c4), encadeado
+- 22:13 colhido ACORDA-NA-PORTA-USO mede_b3_j8/r.rc (22:09 rc=0): selo do B3 em 184 s (era 332 s, teto 300 s), 81 casos e 101 mutantes; commit 3af0f13fc, so o selo
+- 22:13 DESPACHO ACORDA-NA-PORTA-USO: volta do meio -> VM (verif_j8) | verificador -> Codex, encadeado
+- 22:13 DESPACHO FILA-LIVRE: entrada de obra de 15 itens do BACKLOG (entrada_1312_p11 e p12) -> Codex leitura; pista cheia, entao sem construtor de obra nova (PECA-E-PISTA-1312-2100)
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
