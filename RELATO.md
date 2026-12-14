@@ -5503,6 +5503,11 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 23:46 colhido ESPURIA-TELA-RETRATADA-UM-JEITO verif_c6/r.rc (23:45 rc=0): bloqueia 1, fila 0; o texto esta certo, mas o verbete da hora riscada segue na lista decisoes_humanas que o Copiloto recebe (legenda_calendario.py:48)
 - 23:46 LACO ESPURIA-TELA-RETRATADA-UM-JEITO (PARADA 3c): verif_c5b e verif_c6 no mesmo arquivo, bloqueios 1 e 1; sem construtor ate a decisao
 - 23:46 DESPACHO ESPURIA-TELA-RETRATADA-UM-JEITO: decisao do laco pela lei viva (laco_c6) -> Codex leitura
+- 23:47 colhido O143 construtor_c5/r.rc (23:47 rc=0): os quatro bloqueios da c4 curados, diff conferido; commit ffba5afce na copia 233900
+- 23:47 DESPACHO O143: recorte_c5 (volta, candidata, 43 mutantes) -> pista | verificador do delta (verif_c5) -> Codex verificador
+- 23:49 colhido ESPURIA-TELA-RETRATADA-UM-JEITO laco_c6/r.rc (23:48 rc=0)
+- 23:49 DECIDIDO PELA LEI CLAUDE.md 7b PRINCIPIO: ESPURIA-TELA-RETRATADA-UM-JEITO pousa como esta; o verbete da hora riscada em decisoes_humanas ja existia na main e vai ao BACKLOG no marco, com a cura escrita em laco_c6/r.md item 3 | contestavel
+- 23:49 DESPACHO ESPURIA-TELA-RETRATADA-UM-JEITO: juncao 15cde9d0a sobre a main e44400dfe, sem conflito; inteira_j1 -> pista | opus final (laudo_j1) -> opus verificador
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
