@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 02:53** · publicado em **14/12/2026 02:54** (UTC-3)
+> Ultima resposta processada: **14/12/2026 03:03** · publicado em **14/12/2026 03:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 14/12 03:03 · sessao 495385deb88a · DP-LOTE-SEM-TRAVA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar a suíte, o RED na main e os dez mutantes | onde: app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:117
+
+**Cura**
+
+- **K1 e K3.** O lote normaliza os PKs e processa cada um uma vez. A porta abre uma transação por item, trava a origem na ordem da casa e relê a justificativa pendente com `select_for_update`. Já decidida tem mensagem própria. PK inexistente ou inválido conta como erro. Troca de dono conta como conflito, sem gravação, aviso ou incremento de rejeitadas. `app/ponto/views.py:1969`, `app/ponto/services/justificativa.py:117`, `app/ponto/services/justificativa.py:343`
+- **K2.** Lote, avulsa e automática gravam por `_gravar_rejeicao`. As portas do DP gravam `status`, `aprovada_por`, `aprovada_em`, `motivo_rejeicao` e `atualizado_em`. A automática grava `status` e `descricao`, com o sufixo de auto-rejeição. A mudança em relação à main é a escrita parcial do DP. Os valores atribuídos a cada campo são os mesmos. `app/ponto/services/justificativa.py:327`, `app/ponto/services/justificativa.py:422`, `app/ponto/services/justificativa.py:451`
+- **K4 e K5.** O lote agenda Web Push e FCM com `on_commit`, com os textos da main e registro de falha por canal. Na main, o `UPDATE` do lote ocorria em autocommit e o cartório registrava a exceção depois. Sob o novo `atomic`, o erro de SQL pode abortar o item. O receiver da Justificativa usa savepoint para o julgamento da rejeição do DP e faz o rollback antes do registro da falha. Os receivers de Batida e Ausência passam pelo ramo sem savepoint. A contagem de consultas em execução está [nao verificado]. `app/ponto/views.py:1937`, `app/ponto/views.py:1983`, `app/ponto/signals.py:97`, `app/ponto/signals.py:168`, `app/ponto/signals.py:198`, `app/core/observ.py:86`
+- **K6 e K8.** A aprovação avulsa e a rejeição automática dos chamados ficaram nos testes como concorrentes reais do lote, com duas conexões PostgreSQL. A troca de dono é simulada com um `UPDATE` na segunda transação, sem depender do admin. O diff de produção se limita a `views.py`, `services/justificativa.py` e `signals.py`. `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:48`, `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:242`, `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:271`, `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:285`, `app/ponto/views.py:1937`, `app/ponto/services/justificativa.py:327`, `app/ponto/signals.py:198`
+
+**Leitores do censo.** A aprovação em lote, a avulsa e a materialização de saída chamam `travar_origem_antes`. A rejeição avulsa chama a porta por PK. Os dois fechos do cartório e o reconciliador chamam a rejeição automática. `app/ponto/views.py:1872`, `app/ponto/services/justificativa.py:168`, `app/ponto/services/justificativa.py:524`, `app/ponto/services/justificativa.py:461`, `app/ponto/services/cartorio.py:1137`, `app/ponto/services/cartorio.py:1858`, `app/chamados/reconciliador.py:663`
+
+**K7 · Mutantes e asserções esperadas**
+
+| Mutante em `app/mutantes_c11/` | Teste e asserção que deve derrubá-lo | [nao verificado]
+|---|---|
+| `01` tira o `select_for_update` da justificativa | Lote ganha da aprovação. Exige `FOR UPDATE` na justificativa antes do `save`. `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:254` |
+| `02` tira o filtro `pendente` | DST ganha do lote. Exige que a descrição com o sufixo automático, o carimbo antigo e os campos de decisão vazios sobrevivam à tentativa do DP. `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:271` |
+| `03` troca a trava da origem por leitura simples do dono | Aprovação ganha do lote e lote ganha da aprovação. Ambos exigem que o concorrente espere pela trava do colaborador. `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:215`, `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:242`, `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:254` |
+| `04` tira a conferência do dono | Troca de dono. Compara a linha inteira e exige que só o `colaborador_id` tenha mudado. `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:297` |
+| `05` põe o lote inteiro numa transação | Erro no segundo item. Exige que o primeiro aviso já tenha saído quando começa a gravação do segundo. `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:386` |
+| `06` chama o aviso imediatamente | Aviso no commit e falha por canal. Ambos exigem zero chamadas antes do commit. O segundo também exige uma tentativa por canal e o registro da falha. `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:339`, `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:347` |
+| `07` troca a escrita parcial por `save()` | Lote ganha da aprovação. Exige os cinco `update_fields` do DP. `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:263` |
+| `08` converte repetido em erro | PK repetido com zeros à esquerda. Exige sucesso, duas rejeições e duas tentativas por canal. `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:307` |
+| `09` converte já decidida em erro | Lote misto. Exige mensagem própria para a decidida e exatamente dois erros, do inexistente e do inválido. `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:319` |
+| `10` troca o savepoint do julgamento por contexto vazio | Erro real de SQL injetado na leitura da célula. Exige rejeição persistida e os dois canais lendo `rejeitada` em autocommit. Na main, a asserção de julgamento dentro da transação é o RED esperado. `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:394`, `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:424` |
+
+Conferi a sintaxe, o diff e a aplicação isolada dos dez patches com `git apply --check`. Em memória, conferi a independência dos canais e a ordem de rollback e registro. Suíte, RED na main, execução dos mutantes em PostgreSQL e efeitos em produção estão [nao verificado]. `app/mutantes_c11/01-sem-select-for-update.patch:1`, `app/mutantes_c11/10-sem-savepoint-do-julgamento.patch:1`, `app/ponto/views.py:1937`, `app/ponto/signals.py:106`
 
 ## 14/12 02:53 · sessao a759cbc7f5b1 · DP-LOTE-SEM-TRAVA · leitura · origem=Code
 
@@ -1422,16 +1452,4 @@ Ajustei somente a montagem dos testes de cópia do ajuste, backfill, cadastro ze
                  self.stdout.write('emp%s registrado id=%s (reexportacao=%s)' % (eid, novo.pk, novo.reexportacao))
 ```
 
-## 14/12 01:40 · sessao a05ddfefd083 · ACORDA-NA-PORTA-USO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED-CERTO e Opus verificar | onde: bin/tests/test_colher_rc.sh:1067
-
-Só o selo foi modificado. Os três casos novos e seus controles passaram isoladamente na j14, com caminhos das fixtures remapeados e a passagem da ACORDA executada no mesmo processo. Cada mutante foi aplicado em memória. [bin/tests/test_colher_rc.sh:1067](/home/ronald/wt-codex-acorda-na-porta-uso-013700/bin/tests/test_colher_rc.sh:1067) [nao verificado]
-
-- `recusa_rearme_fase_b_lancada` → **n3**, remove a checagem do `LANCADO` → caiu em `assert retorno.origem is None`. Quando o recibo de rc 1 sumiu e o `PROXIMO` envelheceu, o mutante deixou um elo de rearme na devolução vinculada à `TRAVA`. O caso também confirmou as recusas com os recibos de rc 1 e 75 presentes. [Mutante](/home/ronald/wt-codex-acorda-na-porta-uso-013700/bin/rc_sem_colher.py:324), [asserção](/home/ronald/wt-codex-acorda-na-porta-uso-013700/bin/tests/test_colher_rc.sh:899)
-- `recusa_rearme_fase_c_com_gatilho_refeito` → **n5**, remove a comparação da prova com o mtime do gatilho → caiu em `assert codigo == 2`. C venceu sem lançamento e o mutante aceitou o rearme com o mtime refeito, devolvendo `rc=0`. [Mutante](/home/ronald/wt-codex-acorda-na-porta-uso-013700/bin/colher_rc.py:161), [asserção](/home/ronald/wt-codex-acorda-na-porta-uso-013700/bin/tests/test_colher_rc.sh:926)
-- `recusa_trava_reposta_apos_devolucao_posterior` → **n7**, remove a checagem de devolução posterior → caiu em `assert codigo == 2`. Com o texto e o mtime da `TRAVA` anterior restaurados, o mutante aceitou o rearme e devolveu `rc=0`. [Mutante](/home/ronald/wt-codex-acorda-na-porta-uso-013700/bin/colher_rc.py:243), [asserção](/home/ronald/wt-codex-acorda-na-porta-uso-013700/bin/tests/test_colher_rc.sh:953)
-
-Execução direta pelo Bash com os caminhos originais, bateria completa, produção e certificação pelo Code e pelo Opus [nao verificado].
-
-_3278 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3279 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
