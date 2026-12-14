@@ -1,7 +1,243 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 00:23** · publicado em **14/12/2026 00:23** (UTC-3)
+> Ultima resposta processada: **14/12/2026 00:28** · publicado em **14/12/2026 00:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 14/12 00:28 · sessao c48ffbc4141b · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code executar os REDs Django e conferir os mutantes | onde: app/manage.py:11
+
+Implementei as dez decisões combinadas. A sintaxe dos arquivos e a aplicação dos dez patches passaram na checagem local. Quatro selos sem banco passaram. O teste Django parou no import de `django.core`, antes de acessar banco. Os REDs pelas portas, a suíte e os resultados em produção ficam [nao verificado]. `app/manage.py:11` · `app/ponto/tests/test_os6_ordem_trava_he_memoria.py:15` · `app/ponto/tests/test_feriado_l097_c11.py:345`
+
+### Decisões e provas
+
+| Decisão | Mudança, leitores e contraexemplo |
+|---|---|
+| **A1/A2** | O agrupamento de HE recebe a identidade da jornada e a herança respeita o dia julgado nas duas bordas da fatia. O DSR lê as faixas do grupo e o dia publicado. A sonda isolada reproduziu `120/120 → 0/0` no mesmo dia, `0/240` na virada 10/11 com o primeiro par acima do teto legado e `240/240` na 11/12. O RED inclui Comercial → 12x36. C37 com os dois pares dentro da janela continua como controle. `app/ponto/motor_calculo_v2.py:2937` · `app/ponto/motor_calculo_v2.py:3137` · `app/ponto/motor_calculo_v2.py:3232` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:100` · `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:81` |
+| **A3** | O fechamento e o espelho carregam a borda de 26 h, e a fatia elegível recebe a saída. A sonda do juiz fechou 26 h e separou 26 h + 1 s. O RED confere os IDs no espelho e o crédito no mensal e no `DiaPago`, inclusive na competência seguinte. `app/ponto/janelas.py:12` · `app/ponto/services/fechamento.py:418` · `app/ponto/services/fechamento.py:886` · `app/ponto/services/espelho.py:1074` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:142` |
+| **A4** | A janela noturna da jornada alcança os trechos creditados e o split das faixas. A sonda isolada passou de 420 para 600 min de relógio, com 120/60 min de HE noturna. O RED também pede 420 min com a prorrogação desligada. Mensal e `DiaPago` leem a publicação do motor. `app/ponto/motor_calculo_v2.py:1200` · `app/ponto/motor_calculo_v2.py:3146` · `app/ponto/services/fechamento.py:1249` · `app/ponto/services/dia_pago.py:207` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:157` |
+| **A5** | O C9 pendente com dobra usa o marco do juiz quando a janela deixa a base na saída bruta. A sonda isolada publicou 300 min de ponta, com 540 trabalhados e HE 0/0. O espelho transporta as pontas para a Gestão. O caso autorizado continua coberto pelo teste de 8 h de HE100. `app/ponto/motor_calculo_v2.py:2142` · `app/ponto/janela_he.py:203` · `app/ponto/services/he_pendente_lavrado.py:99` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:185` · `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:454` |
+| **A8** | O escritor de noturno recebe os minutos do trecho fechado creditado no turno aberto. A sonda isolada passou de zero para 180 min noturnos sobre 360 trabalhados. O RED confere mensal e `DiaPago` e cobre a entrada aberta sem trecho fechado. `app/ponto/motor_calculo_v2.py:3121` · `app/ponto/services/dia_pago.py:207` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:173` |
+| **A6/B1** | O fechamento lê o `None` antes da lavra, conserva mensal e `DiaPago`, registra motivo, batidas e escala na Pauta DP e segue para o próximo colaborador. O RED usa o POST, uma lavra anterior de 8 h, outro colaborador apto e `{}` como controle gravável. `app/ponto/services/fechamento.py:1018` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:61` · `app/ponto/views.py:1250` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:199` |
+| **B2** | A testemunha exige o dia exato no `DiaPago`, base publicada e estado respondido. POST, registro e regerador leem o mesmo veto. O RED usa outro colaborador com lavra em dia diferente, aceita HE zero quando o dia correto chega e cobre a recusa tardia no POST. A sonda isolada do leitor cobriu base e estado ausentes. A produção espontânea desses dois campos ausentes pela porta inteira fica [nao verificado]. `app/folha/porta_export.py:374` · `app/folha/views.py:231` · `app/folha/models.py:186` · `app/folha/management/commands/regerar_txt_dominio.py:102` · `app/folha/tests/test_porta_do_export.py:806` |
+| **B3** | O veto usa a testemunha e o formato do TXT. O montador continua emitindo o dia decidido da 8792. O teste passa a exigir um dia de falta aprovada com zero horas e confere o registro de HE quando a diária tem valor divergente. `app/folha/porta_export.py:1489` · `app/folha/export.py:850` · `app/folha/tests/test_porta_do_export.py:773` |
+| **B4** | A revogação elegível toma Empresa antes de Colaborador. A porta relavra fechamento e Gestão no mesmo ato. O RED usa `lavrar_he_pendente --apply` com 30 min frente ao limite de 20. O selo legado cobre a ordem da guarda da 09. `app/ponto/portas/he.py:151` · `app/ponto/portas/he.py:562` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:236` · `app/ponto/tests/test_os6_ordem_trava_he_memoria.py:31` |
+| **B5** | A Gestão pergunta por entrega ou pagamento sob a trava de Empresa antes da revisão e reconfirma antes de publicar. O RED pede novembro explicitamente, conserva a foto de 20 min com TXT vigente ou só holerite publicado e pede 21 min na abertura. A corrida com o publicador de holerite fica [nao verificado]. `app/ponto/services/he_pendente_lavrado.py:190` · `app/ponto/services/he_pendente_lavrado.py:237` · `app/ponto/management/commands/lavrar_he_pendente.py:38` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:249` · `app/holerite/management/commands/processar_lote_holerite.py:131` |
+| **B6** | A aprovação individual relê o mensal sob a trava da entrega. Em aberto, grava status, autor e data da aprovação. O RED intercala POST, recálculo e regerador e pede 2 h no mensal, na diária e no TXT. `app/ponto/views.py:1539` · `app/ponto/services/fechamento.py:1669` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:281` |
+
+A sonda de A2 também mostrou que a versão antiga pode atribuir os dois pares a outubro quando o primeiro fecha abaixo do teto. A prova 10/11 usa o primeiro par acima do teto, como na triagem. A divisão de dois pares curtos foi medida entre duas competências elegíveis, 11/12. `app/ponto/turnos.py:1492` · `app/ponto/motor_calculo_v2.py:2937` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:100`
+
+Atualizei o teste que exigia o veto monetário de B3 e a alimentação simulada de dois selos de transação para as novas leituras de elegibilidade e entrega. `app/folha/tests/test_porta_do_export.py:773` · `app/ponto/tests/test_os6_ordem_trava_he_memoria.py:99` · `app/ponto/tests/test_feriado_l097_c11.py:410`
+
+### Mutantes
+
+**A1/A2** — deixa o contexto emprestar o dia e restaura a chave diária. Na sonda, volta a juntar duas jornadas do mesmo dia e a concentrar os 480 min da virada curta na 11. `app/ponto/motor_calculo_v2.py:2937` · `app/ponto/motor_calculo_v2.py:3137`
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2941,3 +2941,3 @@
+                         mesmo_turno = identidade is not None and identidade == _prev_identidade
+-                        if not par_de_contexto or mesmo_turno:
++                        if True:
+                             if data_jornada != _prev_dj or mesmo_turno:
+@@ -3136,3 +3136,3 @@
+                     dia = _dia_jornada_por_periodo[id(p)]
+-                    grupos.setdefault((dia, jornada_por_periodo[id(p)]), []).append(p)
++                    grupos.setdefault((dia, None), []).append(p)
+             for (dia, _), pares in grupos.items():
+```
+
+**A3** — restaura a borda de um dia na carga e no filtro da fatia. A saída de 26 h fica fora. `app/ponto/janelas.py:12`
+
+```diff
+--- a/app/ponto/janelas.py
++++ b/app/ponto/janelas.py
+@@ -16,3 +16,3 @@
+     inicio = datetime.datetime.combine(ini - MARGEM_BATIDAS_APURACAO, datetime.time.min)
+-    if he_por_jornada:
++    if False:
+         from ponto.turnos import ENVELOPE_FECHO_SEGUNDOS
+```
+
+**A4** — devolve a janela a cada par. A sonda volta a 420 min noturnos e ao split noturno 0/0 no segundo par. `app/ponto/motor_calculo_v2.py:3146`
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -3141,11 +3141,2 @@
+                 janelas = None
+-                if self.prorrogacao_noturna_pos5h and len(pares) > 1:
+-                    trechos = _uniao_de_trechos(
+-                        trecho for p in pares for nome in ('base', 'cauda') for trecho in p.particao_do_par[nome])
+-                    if trechos:
+-                        janelas = _janelas_noturnas_unidas(trechos[0][0], trechos[-1][1], True)
+-                        for p in pares:
+-                            self._escrever_noturnas(p, p.efetivo_entrada, p.efetivo_saida, janelas=janelas)
+-                            if p.minutos_extra_100_feriado:
+-                                self._escrever_dobra_do_dia([p], janelas=janelas)
+                 if not self.eh_feriado(dia):
+```
+
+**A5** — volta a encerrar a base na batida bruta com janela vazia. A ponta de 300 min some na sonda. `app/ponto/motor_calculo_v2.py:2142`
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2143,10 +2143,2 @@
+         e_crua, s_crua = periodo.entrada, periodo.saida
+-        if periodo.he_retida_c9 and not autorizado and s_base == s_crua:
+-            c9 = periodo.c9
+-            if self._feriado_dobra_no_dia(c9['data_turno']):
+-                from ponto.janela_he import marco_de_saida
+-
+-                marco = marco_de_saida(s_crua, c9['hi'], c9['hf'], e_crua, c9['data_turno'])
+-                if marco is not None:
+-                    s_base = max(e_base, min(marco, s_crua))
+         pausas = _intersecao(_uniao_de_trechos(pausas), ((e_crua, s_crua),))
+```
+
+**A8** — suprime a publicação do noturno no turno aberto. A sonda conserva os 360 min trabalhados e volta a zero de noturno. `app/ponto/motor_calculo_v2.py:3121`
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -3119,4 +3119,2 @@
+                 _abs[0].minutos_fora_janela = float(_fora_a)
+-                if self.he_por_jornada:
+-                    self._escrever_noturnas(_abs[0], None, None, relogio_creditado=_noturno_a)
+                 # O credito do dia aberto leva a soma das bases dos pares fechados e o marco do ultimo
+```
+
+**A6/B1** — trata a falha como mapa vazio e deixa a lavra avançar. `app/ponto/services/fechamento.py:1018`
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -1017,3 +1017,3 @@
+             continue
+-        if grava and passagem_he and _ap.foto_he is None:
++        if grava and passagem_he and (_ap.foto_he or {}) is None:
+             from pautas.management.commands.pauta_pago_x_devido_exportada import avisar_consulta_he_indisponivel
+```
+
+**B2** — aceita qualquer dia lavrado no mês como prova da publicação. `app/folha/porta_export.py:374`
+
+```diff
+--- a/app/folha/porta_export.py
++++ b/app/folha/porta_export.py
+@@ -379,2 +379,4 @@
+         return 'apuração da HE sem resposta'
++    if dias_lavrados:
++        return ''
+     dias = autoridade.resultado.dia_da_jornada or {}
+```
+
+**B3** — restaura o veto da 8792 reconstruída com `horas_falta > 0`. `app/folha/porta_export.py:1516`
+
+```diff
+--- a/app/folha/porta_export.py
++++ b/app/folha/porta_export.py
+@@ -1516,2 +1516,16 @@
+         return 'TXT recusado: registro sem rubrica reconhecida.'
++    from folha.export import classificar_export, partes_da_linha
++    from ponto.models import DiaPago
++
++    itens = classificar_export(empresa, mes, ano)
++    colaboradores = {i['codigo_dominio'].zfill(10): i['colaborador_id'] for i in itens}
++    for linha in linhas:
++        registro = partes_da_linha(linha)
++        if registro['reg'] == '10' and registro['rubrica'] == '8792':
++            faltas = DiaPago.objects.filter(
++                colaborador_id=colaboradores.get(registro['matricula']), mes=mes, ano=ano,
++                versao='motor', tipo=DiaPago.TIPO_DIA, horas_falta__gt=0,
++            ).count()
++            if faltas != registro['valor']:
++                return 'TXT recusado: rubrica 8792 diverge da lavra.'
+     return ''
+```
+
+**B4** — reserva a precedência da trava de Empresa à guarda histórica. `app/ponto/portas/he.py:162`
+
+```diff
+--- a/app/ponto/portas/he.py
++++ b/app/ponto/portas/he.py
+@@ -162,7 +162,2 @@
+             guardada = (mes, ano) in GUARDA_COMPETENCIA
+-            if revogacao and not guardada:
+-                from ponto.services.fechamento import tem_fatia_com_he_por_jornada
+-
+-                guardada = tem_fatia_com_he_por_jornada(
+-                    colaborador.empresa, mes, ano, colaborador_id=colaborador.pk)
+             if guardada:
+```
+
+**B5** — veta apenas TXT entregue. O caso pago sem TXT volta a publicar a foto. `app/ponto/services/he_pendente_lavrado.py:201` · `app/ponto/services/he_pendente_lavrado.py:242`
+
+```diff
+--- a/app/ponto/services/he_pendente_lavrado.py
++++ b/app/ponto/services/he_pendente_lavrado.py
+@@ -191,3 +191,3 @@
+     """Revê as recusas em atos individuais e mede a foto final sob a trava do retrato."""
+-    from folha.export import travar_entrega
++    from folha.export import competencia_entregue, travar_entrega
+     from ponto import janelas
+@@ -200,3 +200,3 @@
+             travar_entrega(empresa.pk)
+-            if competencia_entregue_ou_paga(empresa.pk, mes, ano):
++            if competencia_entregue(empresa.pk, mes, ano):
+                 return None, None
+@@ -237,7 +237,6 @@
+ def _publicar_lote(empresa, mes, ano, ini, fim, revogadas):
+-    from folha.export import travar_entrega
+-    from ponto.services.fechamento import competencia_entregue_ou_paga
++    from folha.export import competencia_entregue, travar_entrega
+ 
+     travar_entrega(empresa.pk)
+-    if competencia_entregue_ou_paga(empresa.pk, mes, ano):
++    if competencia_entregue(empresa.pk, mes, ano):
+         return None, None
+```
+
+**B6** — restaura o `save()` inteiro do mensal carregado antes do recálculo e da entrega. `app/ponto/services/fechamento.py:1669`
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -1669,26 +1669,8 @@
+ def aprovar(fechamento, *, por):
+-    """Carimba a aprovação individual sobre o mensal relido sob a trava de entrega."""
+-    from django.db import transaction
+-
+-    from folha.export import travar_entrega
+-    from ponto.models import FechamentoMensal
+-
+-    empresa_id = fechamento.colaborador.empresa_id
+-    with transaction.atomic():
+-        if empresa_id:
+-            travar_entrega(empresa_id)
+-        atual = (FechamentoMensal.objects.select_for_update(of=('self',)).select_related('colaborador__empresa')
+-                 .filter(pk=fechamento.pk).first())
+-        if atual is None or atual.colaborador.empresa_id != empresa_id:
+-            return None
+-        if (empresa_id and competencia_entregue_ou_paga(empresa_id, atual.mes, atual.ano)
+-                and tem_fatia_com_he_por_jornada(atual.colaborador.empresa, atual.mes, atual.ano,
+-                                                  colaborador_id=atual.colaborador_id)):
+-            return None
+-        if atual.status != 'aprovado':
+-            atual.status = 'aprovado'
+-            atual.aprovado_por = por
+-            atual.aprovado_em = timezone.now()
+-            atual.save(update_fields=['status', 'aprovado_por', 'aprovado_em'])
+-        return atual
++    """Carimba a aprovação individual sobre o objeto carregado pela view."""
++    fechamento.status = 'aprovado'
++    fechamento.aprovado_por = por
++    fechamento.aprovado_em = timezone.now()
++    fechamento.save()
++    return fechamento
+ 
+```
 
 ## 14/12 00:23 · sessao d8f86337996e · DP-LOTE-SEM-TRAVA · construtor · origem=Code
 
@@ -671,16 +907,4 @@ raise SystemExit(rc)
 - **Nesta cópia, sim, para empresa e competência com fatia elegível à HE por jornada.** A view recusa se a competência já foi entregue ou paga, antes de abrir a conferência. `conferir_emissao_he` repete a guarda, e `ExportacaoDominio.registrar` a chama sob transação antes de criar o registro. Fora da elegibilidade, a conferência de HE devolve vazio. A 09 fica fora desse veto novo pelo horizonte da versão 6. `app/folha/views.py:133–145,227–236` · `app/folha/porta_export.py:1537–1559` · `app/folha/models.py:178–198` · `app/ponto/services/fechamento.py:1915–1941` · `app/ponto/services/cartorio.py:161–167`
 - **Na cópia identificada no RELATO como `main` `96ad814d3`, a entrega anterior por si só não barrava a emissão.** A porta liberava pelo estado `PRONTA`. Depois disso, o registrador criava outro registro com `reexportacao=True` se já houvesse um, e a view devolvia o TXT com aviso. A ponta atual da referência `main` está **[nao verificado]**. `app/docs/RELATO.md:4269` · `96ad814d3:app/folha/porta_export.py:847–859,1393–1429` · `96ad814d3:app/folha/models.py:174–188` · `96ad814d3:app/folha/views.py:133–140,264–279`
 
-## 13/12 23:48 · sessao cd170a42095c · ESPURIA-TELA-RETRATADA-UM-JEITO · leitura · origem=Code
-
-RESUMO: verde (pousa como está, com a linha de fila) | proximo: registrar o achado no ESMERIL e seguir pelos portões de pouso | onde: app/colaboradores/legenda_calendario.py:48
-
-1. **Vai para a fila.** A classificação já existia na main, conforme o dado fornecido. O diff corrigiu o texto e conservou o agrupamento. O c6 aponta uma categoria enganosa no JSON consultivo, fora dos gatilhos do PRINCÍPIO: dinheiro, exportada, corrupção ou mistura silenciosa de dado, irreversibilidade, regressão da volta, bug provado no caminho da fatia ou entrega obrigatória pendente. Resposta efetiva do Copiloto em produção e suíte inteira da candidata [nao verificado]. `x_diff_legenda.txt:5` `x_laudo_c6.md:3` `app/api/views_mensageria.py:1784` `CLAUDE.md:162–172`
-
-2. **O contrato é a exibição da marcação crua.** A volta cobre calendário, espelho e PDF. O app do colaborador fica na fatia 2. Alinhar a classificação recebida pelo Copiloto fica fora da entrega obrigatória desta fatia. `x_backlog.txt:2268` `app/docs/BACKLOG.md:2268` `app/docs/RELATO.md:7841`
-
-3. **Cura para a fila, na fonte.** Renomear a chave altera o JSON e exige ajustar os dois testes que a leem. Qualificar só a descrição já foi feito e conserva a categoria. Mover o verbete genérico para outra lista e reservar em `DECISOES` um verbete para o **ícone e tooltip da retratação humana** resolve toda a classe apontada pelo c6. O selo de sinais deve conferir os verbetes humanos em vez de contar a frase no HTML. O selo do veredito continua cobrando `Dia decidido` na chave, e o de colaboradores deve incluir a nova lista na paridade de rótulos e buscar nela a hora riscada. A grade já aplica a lei: riscado para toda retratada, sinal de decisão somente com `b.decisao`. `app/colaboradores/legenda_calendario.py:28–48` `app/core/tests/test_selo_espelho_sinais.py:97–112` `app/core/tests/test_selo_marca_do_veredito.py:132–143` `app/colaboradores/tests/test_legenda_calendario.py:14–35` `app/colaboradores/tests/test_e4cal_l1_r8_rodape_le_o_nucleo.py:74` `app/templates/colaboradores/partials/_calendario_grade.html:140` `app/docs/TICKETS.md:1257`
-
-A ponte, o cliente e o contexto repassam o JSON ao prompt. O teste de mensageria cobra o bloco, e o golden usa o payload inteiro. Na fila, um RED na rota real deve exigir o riscado genérico fora de `decisoes_humanas` e o sinal humano dentro. Isso cobre a classificação que escapou ao teste de texto e dispensa uma terceira volta desta obra por esse achado. `app/api/views_mensageria.py:1783–1786` `mensageria/nucleo/core_client.py:311–313` `mensageria/nucleo/ferramentas.py:430` `mensageria/nucleo/ferramentas.py:750–765` `mensageria/nucleo/copiloto.py:379` `mensageria/nucleo/tests/test_ferramenta_legenda.py:16–27` `eval/oraculo.py:73` `eval/golden.py:169–172` `app/colaboradores/tests/test_legenda_calendario.py:40–45` `CLAUDE.md:168–172`
-
-_3238 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3239 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
