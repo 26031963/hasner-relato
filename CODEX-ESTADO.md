@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 22:32** · publicado em **13/12/2026 22:34** (UTC-3)
+> Ultima resposta processada: **13/12/2026 22:36** · publicado em **13/12/2026 22:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 22:36 · sessao 6d47507f83ef · LOST-UPDATE-AUSENCIA · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 1 | proximo: cobrir falha de SELECT no dry manual | onde: app/ponto/services/ausencia.py:1330
+
+**BLOQUEIA — 0**
+
+- **Bloqueio 1 fechado.** O teste chama `criar_ausencia` com o vínculo de férias, a mesma porta usada pelo espelho. Entra em autocommit, vê a linha após o INSERT, exige que o mesmo `DatabaseError` (`22012`) suba e consulta o banco de novo, esperando zero linhas. `app/ponto/services/ausencia.py:437`, `app/ponto/services/ausencia.py:1557`, `app/ponto/tests/test_lost_update_ausencia_c10.py:28`, `app/ponto/tests/test_lost_update_ausencia_c10.py:128`
+- **`c7_04` falhou pelo motivo certo.** O SELECT deslocado roda após o commit e a contagem dá `1 != 0`. Todos os mutantes listados deram `rc=1`. Motivos dos demais, inclusive eventual erro de montagem [nao verificado]. `app/ponto/services/ausencia.py:665`, `x_red.txt:48`, `x_red.txt:75`
+- **Isolamento.** Data e relógio fixos, dados próprios, storage em memória e limpeza das linhas pelo `TransactionTestCase`. Independência de ordem por execução [nao verificado]. `app/ponto/tests/test_lost_update_ausencia.py:28`, `app/ponto/tests/test_lost_update_ausencia_c10.py:25`, `app/ponto/tests/test_lost_update_ausencia_c10.py:106`
+
+**FILA — 1**
+
+- **Dry manual.** O erro demonstrado foi injetado com `SELECT 1 / 0`. Produtor em produção [nao verificado]. Segundo o laudo, a main não fazia esses dois SELECTs. Se um SELECT próprio propagar `DatabaseError`, o comando também aborta antes de imprimir. O tratamento interno da main [nao verificado]. Na c11, os novos SELECTs podem cortar a rodada e suprimir a prévia inteira, sem alterar dados. O agendamento usa `--apply`. `x_laudo_c10b.md:8`, `app/ponto/tests/test_lost_update_ausencia_c10.py:46`, `app/ponto/services/ausencia.py:1323`, `app/ponto/management/commands/escalonar_documentos_ausencia.py:26`, `app/config/crons.py:766`
+
+Identidade Git da cópia e execução independente [nao verificado].
 
 ## 13/12 22:32 · sessao a3e0d2f6cbbd · FILA-LIVRE · leitura · origem=Code
 
@@ -1530,231 +1546,4 @@ Os trechos abaixo estão em formato `git apply --unidiff-zero`, a partir da raiz
 
 Pauta, quatro vetos de escrita, portão TXT, registros do pouso e impacto das competências 11 e 12 seguem para a volta 3. A guarda existente continua restrita e a leitura do acervo é a prova prevista nesta volta. `x_contrato_v6.md: seção Voltas` · `app/ponto/services/fechamento.py:39` · `app/ponto/tests/test_par_pelo_turno_acervo.py:123`
 
-## 13/12 21:49 · sessao 395a34b11b02 · FILA-LIVRE · leitura · origem=Code
-
-RESUMO: achado 1 | proximo: medir os rastros na sombra | onde: app/chamados/reconciliador.py:1976
-
-**1. Estoque vazio.** Não prova que ninguém foi atingido. O seletor só vê pergunta sem destino, sem carimbo e com disputa aberta. A emissão e o caminho da batida chamam a mesma porta. Uma costura bem-sucedida ou um carimbo c1 já tira a pergunta desse estoque. O anexo mostrou vazio para as empresas 2, 3 e 4 de 10 a 12/2026. Setembro e o total de escritas passadas ficam [nao verificado]. (`app/chamados/reconciliador.py:1755`, `app/chamados/reconciliador.py:1857`, `app/chamados/services/disputa_emissao.py:469`, `app/ponto/signals.py:242`, `x_saida_5.txt:3`)
-
-**2. Rastros gravados.**
-
-| Ramo | O que fica |
-|---|---|
-| Destino vivo | FK `chamado_destino`, `data_evento` se a pergunta estava sem dia, e `veredito_lavrado`, `julgado_em`, `janela_expira_em`. A mudança acorda o outbox da célula. A auditoria `religar_celula_da_pergunta` aparece quando a FK da **célula** passa de nula a preenchida. O save comum do destino fica sem auditoria própria. (`app/chamados/services/fio.py:1088`, `app/chamados/services/fio.py:1172`, `app/chamados/services/fio.py:1252`, `app/chamados/signals.py:267`) |
-| HIST | A mesma costura, seguida do S128. O laço do destino pula a pergunta que o C7 dá por trancada. Quando carimba, grava a via do fato, o instante e o autor, relavra o veredito e, se houver texto e couber, grava resposta/validação e seus atos em `DecisaoPergunta`. O S128 também pode fechar disputa ou carimbar pergunta sem credor em outro laço, com trilha própria. A cerca da entregue pode desfazer a costura junto com o fecho. (`app/chamados/reconciliador.py:2002`, `app/chamados/services/disputa_emissao.py:2196`, `app/chamados/services/disputa_emissao.py:2265`, `app/chamados/services/disputa_emissao.py:2312`, `app/chamados/models.py:3740`, `app/chamados/models.py:3783`) |
-| c1 | `via_resolucao='sem_turno_aberto'`, `materializada_em` e `materializada_por`. Essa chamada só grava o carimbo. Se a disputa fechar, ficam `fechada_em`, autor, resolução e auditoria `disputa_fechada`. O C6 dá a pergunta por morta quando lê a tranca, e o c1 usa essa resposta para seguir até o carimbo. (`app/chamados/reconciliador.py:402`, `app/chamados/juizes.py:1634`, `app/chamados/models.py:3665`, `app/chamados/models.py:3753`, `app/chamados/models.py:2333`) |
-| c2 | No nascimento ficam `criado_em`, `contexto_json.data_turno`, `origem='reconciliador_c2'` e a trilha `nascimento_chamado`. No renascimento, a transição e a nota datada são da porta genérica, compartilhada com outros emissores. Se a costura passar, grava os campos do primeiro ramo e pode religar a célula. O chamado pode já ter sido gravado quando a costura retorna recusa. (`app/chamados/reconciliador.py:879`, `app/chamados/reconciliador.py:1100`, `app/chamados/reconciliador.py:1144`, `app/chamados/models.py:80`, `app/chamados/models.py:306`, `app/chamados/models.py:1038`, `app/chamados/models.py:1088`, `app/chamados/models.py:1840`) |
-
-**Tranca no instante.** Dá para confirmar casos com assinatura do ramo, dia identificável e carimbo dentro do último intervalo de tranca preservado. Para a costura simples, a FK pode vir do nascimento da pergunta e `julgado_em` pode ser sobrescrito por outra lavra. Retrancar também sobrescreve `fechado_em` e limpa `reaberto_em`. O melhor teto **do acervo rastreável** é a união dos pares pessoa–dia compatíveis com os rastros e com uma competência que conserva registro de tranca, incluindo as reabertas. Pessoas com dia indeterminado entram à parte. O teto histórico de toda a produção fica [nao verificado]. (`app/chamados/services/disputa_emissao.py:454`, `app/chamados/veredito_lavrado.py:283`, `app/ponto/services/fechamento.py:1714`, `app/ponto/services/fechamento.py:1743`, `app/ponto/views.py:1567`)
-
-**3. Entrada de obra.**
-
-- **Já faz?** Parcialmente. O S128 protege o carimbo no laço do destino. O C7 limita o alcance novo, mas o HIST em dia trancado volta ao casamento antigo por igualdade, e o c1 ainda pode carimbar. A guarda de alcance novo do c2 só é exigida para os motivos fora de `MOTIVOS_C1`. (`CLAUDE.md:233`, `app/chamados/reconciliador.py:1000`, `app/chamados/reconciliador.py:1098`, `app/chamados/reconciliador.py:1950`, `app/chamados/reconciliador.py:1964`, `app/chamados/services/disputa_emissao.py:2198`)
-- **Quanto afeta?** Pessoas, dias e efeito em dinheiro exportado [nao verificado]. O número de pessoas e dias fica para a sonda. (`CLAUDE.md:235`, `app/docs/BACKLOG.md:954`)
-- **Cabe na origem?** Sim. A emissão e a batida convergem em `reatar_pergunta_orfa`. O encaixe é reaproveitar o juiz de tranca antes da primeira escrita de cada ramo, com o dia do fato daquele ramo. No HIST isso precisa ocorrer antes da costura, pois o S128 vem depois. (`CLAUDE.md:236`, `app/chamados/services/disputa_emissao.py:469`, `app/chamados/reconciliador.py:1883`, `app/chamados/reconciliador.py:2002`, `app/chamados/juizes.py:1161`)
-
-**4. Sonda.** O bloco emite só agregados. `certo` exige assinatura direta de c1 ou nascimento c2, instante dentro do último intervalo gravado e ausência de toque reconhecido pelo juiz. `incerto` inclui o restante do teto rastreável. A competência usa o corte e a empresa do cadastro da foto. A atribuição histórica em caso de transferência ou mudança de corte fica [nao verificado]. O executável `bin/sonda_leitura.sh --sombra <arquivo.py>` cria temporário e registra a execução em log local. A sonda ficou no chat e sua execução está [nao verificado]. (`app/ponto/janelas.py:72`, `app/colaboradores/views.py:1467`, `app/chamados/juizes.py:1243`, `app/chamados/juizes.py:1413`, `bin/sonda_leitura.sh:56`, `bin/sonda_leitura.sh:216`, `bin/sonda_leitura.sh:248`)
-
-```python
-import logging
-from collections import Counter, defaultdict
-from datetime import date
-
-from django.db import connection, transaction
-from django.db.models import Case, CharField, Exists, OuterRef, Q, When
-from django.db.models.fields.json import KeyTextTransform, KeyTransform
-
-from chamados.catalogo.modulos import MOTIVOS, MOTIVOS_APOSENTADOS
-from chamados.juizes import _admin_tocou_os_dias_depois, dias_trancados
-from chamados.models import ChamadoColaborador, FollowupChamado, PerguntaDisputa
-from chamados.reconciliador import _MOTIVOS_REATAVEIS
-from chamados.services.fio import ACAO_RECHAVEAR
-from colaboradores.models import Colaborador, Empresa
-from core.models import LogAuditoria
-from escala.models import CelulaDia
-from ponto.janelas import janela_atual
-from ponto.models import PeriodoFechado
-
-ANO, MESES = 2026, (9, 10, 11, 12)
-C1 = PerguntaDisputa.VIA_SEM_TURNO_ABERTO
-C2 = "reconciliador_c2"
-RELIGAR = "religar_celula_da_pergunta"
-erros = Counter()
-
-
-def data(raw):
-    if raw in (None, "", "None"):
-        return None
-    try:
-        return raw if isinstance(raw, date) else date.fromisoformat(str(raw)[:10])
-    except (TypeError, ValueError) as exc:
-        erros[type(exc).__name__] += 1
-        return None
-
-
-def consultar(juiz, itens):
-    respostas = []
-    for inicio in range(0, len(itens), 500):
-        lote = itens[inicio:inicio + 500]
-        try:
-            with transaction.atomic():
-                resultado = juiz(lote)
-        except Exception as exc:
-            erros[type(exc).__name__] += 1
-            resultado = [None] * len(lote)
-        respostas.extend(resultado)
-    return respostas
-
-
-def medir():
-    empresas = Empresa.objects.only("pk", "dia_inicio_competencia").in_bulk()
-    colabs = Colaborador.objects.only("pk", "empresa").in_bulk()
-    for c in colabs.values():
-        if c.empresa_id in empresas:
-            c.empresa = empresas[c.empresa_id]
-
-    periodos = {
-        (p.empresa_id, p.mes): p
-        for p in PeriodoFechado.objects.filter(ano=ANO, mes__in=MESES).only(
-            "empresa", "mes", "fechado_em", "reaberto_em"
-        )
-    }
-    pares, provas, sem_dia = defaultdict(set), defaultdict(set), defaultdict(set)
-
-    def registrar(cid, datas, dia_forte=None, instante=None):
-        c = colabs[cid]
-        dias = {d for raw in datas if (d := data(raw)) is not None}
-        if not dias:
-            for mes in MESES:
-                chave = (c.empresa_id, mes)
-                if chave in periodos:
-                    sem_dia[chave].add(cid)
-        for dia in dias:
-            fim = janela_atual(dia, c.empresa)[1]
-            chave = (c.empresa_id, fim.month)
-            if fim.year != ANO or chave not in periodos:
-                continue
-            par = (cid, dia)
-            pares[chave].add(par)
-            pf = periodos[chave]
-            if (dia == dia_forte and instante and pf.fechado_em < instante
-                    and (pf.reaberto_em is None or instante < pf.reaberto_em)):
-                provas[chave].add(par)
-
-    # fio.py:1103 e :1374. A auditoria da célula é compartilhada.
-    mudancas, religacoes = defaultdict(set), defaultdict(set)
-    trilha = LogAuditoria.objects.filter(
-        modelo="PerguntaDisputa", objeto_id__isnull=False,
-        acao__in=(ACAO_RECHAVEAR, RELIGAR),
-    ).order_by()
-    for pid, acao, antes, depois in trilha.values_list(
-        "objeto_id", "acao", "valor_antes", "valor_depois"
-    ).iterator(chunk_size=2000):
-        if acao == ACAO_RECHAVEAR:
-            mudancas[pid].update(((antes or {}).get("data_evento"),
-                                  (depois or {}).get("data_evento")))
-        elif isinstance((depois or {}).get("celula_id"), int):
-            religacoes[pid].add(depois["celula_id"])
-    celulas = dict(CelulaDia.objects.filter(
-        pk__in={pk for ids in religacoes.values() for pk in ids}
-    ).values_list("pk", "data"))
-
-    ref = Case(*(When(motivo=m, then=KeyTextTransform(
-        "data", KeyTransform(m, "disputa__contexto")
-    )) for m in _MOTIVOS_REATAVEIS), output_field=CharField())
-    prefixo = "chamado_destino__"
-    data_catalogo = Case(*(When(
-        **{prefixo + "modulo_origem": modulo},
-        then=KeyTextTransform(spec["chave_data"], prefixo + "contexto_json"),
-    ) for modulo, spec in {**MOTIVOS_APOSENTADOS, **MOTIVOS}.items()
-        if spec.get("chave_data")), output_field=CharField())
-    perguntas = PerguntaDisputa.objects.filter(
-        motivo__in=_MOTIVOS_REATAVEIS, conversa=False,
-    ).filter(
-        Q(chamado_destino__isnull=False)
-        | Q(via_resolucao__in=(C1, "completude_turno", "adesao", "chamado_encerrado",
-                               PerguntaDisputa.VIA_CADASTRO_FOLGA,
-                               PerguntaDisputa.VIA_AUSENCIA_DIA))
-        | Q(disputa__resolucao__startswith="Reconciliador: sem turno aberto no dia;")
-        | Q(pk__in=trilha.values("objeto_id"))
-    ).annotate(ref_sonda=ref, data_catalogo_sonda=data_catalogo).order_by()
-    for pid, cid, dia, cel, destino, via, em, ref_dia, cel_dest, cat, ctx in (
-        perguntas.values_list(
-            "pk", "disputa__colaborador_id", "data_evento", "celula__data",
-            "chamado_destino_id", "via_resolucao", "materializada_em", "ref_sonda",
-            "chamado_destino__celula__data", "data_catalogo_sonda",
-            "chamado_destino__contexto_json__data_turno",
-        ).iterator(chunk_size=2000)
-    ):
-        dias_auditados = [celulas.get(pk) for pk in religacoes.get(pid, ())]
-        dia_c1 = dia if via == C1 and not destino and pid not in mudancas else None
-        registrar(cid, [dia, cel, ref_dia, cel_dest, cat, ctx,
-                       *mudancas.get(pid, ()), *dias_auditados], dia_c1, em)
-
-    # reconciliador.py:880 e models.py:1088. A nota de renascimento é genérica.
-    nota = FollowupChamado.objects.filter(
-        chamado_id=OuterRef("pk"), autor_tipo="sistema",
-        conteudo__startswith="Reaberto: a premissa que originou este chamado voltou a ser",
-    )
-    chamados = ChamadoColaborador.objects.filter(modulo_origem="batida_ausente").filter(
-        Q(contexto_json__origem=C2) | Q(Exists(nota))
-    ).order_by()
-    for cid, origem, ctx, cel, em in chamados.values_list(
-        "colaborador_id", "contexto_json__origem", "contexto_json__data_turno",
-        "celula__data", "criado_em",
-    ).iterator(chunk_size=2000):
-        dia_ctx = data(ctx)
-        dia_c2 = dia_ctx if origem == C2 and (cel is None or cel == dia_ctx) else None
-        registrar(cid, [dia_ctx, cel], dia_c2, em)
-
-    def totais(conjunto, pessoas_sem_dia=()):
-        return {
-            "pessoas": len({cid for cid, _ in conjunto} | set(pessoas_sem_dia)),
-            "dias": len({dia for _, dia in conjunto}),
-            "pessoa_dia": len(conjunto),
-            "pessoas_sem_dia": len(pessoas_sem_dia),
-        }
-
-    for empresa_id in sorted(empresas):
-        for mes in MESES:
-            chave = (empresa_id, mes)
-            universo = sorted(pares[chave])
-            hoje = {
-                par for par, sim in zip(universo, consultar(
-                    dias_trancados, [(colabs[cid], dia) for cid, dia in universo]
-                )) if sim is True
-            }
-            pf = periodos.get(chave)
-            certos = provas[chave] & hoje
-            if pf is not None and pf.reaberto_em is not None:
-                historicos = sorted(provas[chave])
-                tocados = consultar(_admin_tocou_os_dias_depois, [
-                    (colabs[cid], dia, pf.fechado_em) for cid, dia in historicos
-                ])
-                certos = {par for par, tocou in zip(historicos, tocados) if tocou is False}
-            print({
-                "empresa_id": empresa_id, "competencia": f"{mes:02d}/{ANO}",
-                "certo": totais(certos),
-                "incerto": totais(pares[chave] - certos, sem_dia[chave]),
-                "teto_rastreavel": totais(pares[chave], sem_dia[chave]),
-                "trancado_hoje_C7": totais(hoje),
-            })
-
-
-nivel = logging.root.manager.disable
-try:
-    logging.disable(logging.CRITICAL)
-    with transaction.atomic(durable=True):
-        with connection.cursor() as cursor:
-            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-        medir()
-except Exception as exc:
-    erros[type(exc).__name__] += 1
-    print({"medicao_interrompida": True})
-finally:
-    logging.disable(nivel)
-    print({"erros_por_classe": dict(sorted(erros.items()))})
-    print("SONDA_COMPLETA")
-```
-
-_3192 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3193 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
