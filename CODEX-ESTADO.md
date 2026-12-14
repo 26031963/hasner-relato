@@ -1,7 +1,35 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 00:28** · publicado em **14/12/2026 00:29** (UTC-3)
+> Ultima resposta processada: **14/12/2026 00:32** · publicado em **14/12/2026 00:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 14/12 00:32 · sessao c4b1a49f8ebe · ACORDA-NA-PORTA-USO · verificador · origem=Code
+
+RESUMO: bloqueia 7 | fila 3 | proximo: corrigir o lastro das fases e comprovar a bateria no SHA de pouso | onde: bin/colher_rc.py:127
+
+**BLOQUEIA**
+
+1. **L1 — RED e mutantes.** A descoberta passou a usar a régua da suite, mas o RED aceita qualquer sufixo de classe ou método. Em memória, um rótulo inexistente passou e a saída `Ran 1` / `FAILED (errors=1)` do carregador foi aceita como queda. Mutantes aceitam `--only` alheio aos testes enxertados. Os casos 34–35 cobrem outros rótulos e a mutação de teste. `bin/suite.sh:319`, `bin/acorda.py:630`, `bin/acorda.py:753`, `bin/acorda.py:771`, `bin/tests/test_acorda.sh:1247`
+2. **L2 — recibo de outra volta pela colheita real.** Em memória, `_prepara` recusou A vencida → B, aceitou A vencida → TRAVA com `--transicao-de` e então aceitou TRAVA → B pela volta antiga do mesmo SHA. A edição manual chega ao mesmo ramo. O RED atual grava `DEVOLVIDO` antes da TRAVA. Outra variante aceita abrir C com `laudo_achado` e rc 0, pois confere o caminho do recibo sem exigir o motivo verde. `bin/colher_rc.py:127`, `bin/colher_rc.py:139`, `bin/colher_rc.py:191`, `bin/tests/test_colher_rc.sh:785`, `app/docs/BACKLOG.md:2539`
+3. **L5 — limpeza pode atingir prova alheia.** A prova cria `refs/acorda/prova/<nome>` após `mkdir` e `flock`. O `finally` apaga a ref de pista, a cópia e o registro. Após morte, a passagem lê o registro e tenta o mesmo sob flock. KILL antes do registro deixa pasta vazia sem leitor. Duas provas do mesmo derivado podem compartilhar `refs/pista/<sha>` e uma apagar a ref enquanto a outra ainda a usa. Um registro residual também autoriza remover uma cópia que reutilizou o caminho, sem conferir seu HEAD. A retenção automática só remove `codex_ws` de nome hexadecimal e protege worktrees registradas. `bin/acorda.py:674`, `bin/acorda.py:685`, `bin/acorda.py:715`, `bin/acorda.py:739`, `bin/suite.sh:636`, `bin/retencao_disco.py:207`, `bin/retencao_disco.py:535`
+4. **L6 — infra ainda sai 1 por portas reais.** A tabela corrigiu suite 2 e Ruff/Docker 125. Base inválida chega pelo lançador e `git diff` falho vira `ruff_rc=1`, ainda exigido pelo selo. Host sem montagem ou atingido pelo timeout também retorna 1, inclusive pelo seletor da volta do meio. `bin/acorda.py:139`, `bin/volta_intermediaria.sh:28`, `bin/volta_intermediaria.sh:65`, `bin/tests/test_suite_impacto.py:847`, `bin/suite_impacto_host.sh:17`, `bin/suite_impacto_host.sh:40`, `bin/suite_impacto.py:302`
+5. **J6 — fatia morta pode passar.** O livro rejeita item ausente ou repetido, mas o pai descarta todo rc de `wait`. Uma fatia morta após a última linha passa com o livro completo. Um caso que só retorna erro também pode ganhar zero falhas, pois o livro mede apenas `_falha`. O mutante é aceito por qualquer `FALHA`, limitação herdada. Raiz, wrapper, repo e vagas são próprios de cada fatia. `bin/tests/test_codex_pergunta.sh:1651`, `bin/tests/test_codex_pergunta.sh:1673`, `bin/tests/test_codex_pergunta.sh:1684`
+6. **J9 — montagem pode contar como morte.** Em memória, falha na escrita do brief seguida de recusa do CLI virou uma única `FALHA` e acionou a parada. `PREPARO`, `EXECUTOR` e rc fora do contrato anteriores ainda reprovam quando registrados. Os posteriores ficam cortados. O DEBUG desarma ao voltar a `_familia` e a marca de um subshell não sobe ao pai na sonda. A restauração confere árvore e repo, mas não espera um escritor residual. Os seis filhos explícitos têm `wait`. A garantia com filho residual fica [nao verificado]. Os 401 s informados excedem a meta de 330 s. A folga de 19 s sob carga maior fica [nao verificado]. `bin/tests/test_censo_antes_da_vaga.sh:169`, `bin/tests/test_censo_antes_da_vaga.sh:738`, `bin/tests/test_censo_antes_da_vaga.sh:1852`, `bin/tests/test_censo_antes_da_vaga.sh:2218`, `bin/tests/test_censo_antes_da_vaga.sh:2235`, `bin/tests/test_censo_antes_da_vaga.sh:2270`, `x_j9_brief.md:13`, `bin/suite_impacto_host.sh:14`
+7. **Host — falta o portão do pouso.** A fase C chama `suite.sh` direto e seu caminho `pre-opus` passa fora da bateria exigida pela skill. A comparação dos 16 também deixa de fora selos tocados, entre eles `test_censo_antes_da_vaga`, `test_codex_n_vagas`, `test_b3_solta_sozinho` e `test_codex_pergunta`. Faltam bateria completa na montagem e no SHA do pouso, e, para cada vermelho invocado, os dois SHAs, rc e saída idênticos byte a byte, mais `--name-status --no-renames` e censo por arquivo:linha provando que o diff não toca o que o selo lê. O aval de base exclui rc 124. A 0715 era nominal a três selos e expirou com SELOS-LENTOS. Seguem devidos inteira certificada, opus final, APROVA-DIFF e B3. `bin/acorda.py:46`, `bin/suite.sh:256`, `bin/suite.sh:821`, `.claude/skills/suite-e-pistas/SKILL.md:20`, `CLAUDE.md:146`, `CLAUDE.md:301`, `app/docs/CORTES.md:674`, `app/docs/PROMPTS.md:3614`, `app/docs/BACKLOG.md:1193`, `app/docs/BACKLOG.md:1524`, `x_j10_bateria.txt:19`
+
+**FILA**
+
+1. **Base.** Os 11 vermelhos comparados são dívida da base pelo dado fornecido. `test_disjuntor` já excedia 300 s na base, com 645 s contra 661 s na j9. Uma rodada por lado não atribui os 16 s à obra. Os três `rmdir` estão guardados e o recorte posterior ficou verde. `x_j10_bateria.txt:2`, `x_j10_recorte.txt:1`, `bin/tests/test_acorda.sh:902`, `bin/tests/test_acorda.sh:1295`, `bin/tests/test_volta_intermediaria_rc.sh:36`
+2. **Concorrência herdada.** `lanca.lock` serializa a ACORDA. Dois construtores da mesma obra em cópias distintas podem substituir `construindo`, e o primeiro pode commitar antes de descobrir a troca. Depois de `LANCADO` sem recibo, não há relançamento. Após 180 s a espera acusa `sem_executor`, salvo se enxergar job ou lease da obra, inclusive alheio à etapa. `bin/codex_pergunta.sh:610`, `bin/codex_pergunta.sh:1198`, `bin/acorda.py:513`, `bin/rc_sem_colher.py:395`, `bin/rc_sem_colher.py:693`
+3. **Trilha parcial herdada.** Uma cauda sem `\n` derruba a passagem da ACORDA e é ignorada pelo leitor da espera. `bin/acorda.py:526`, `bin/rc_sem_colher.py:311`
+
+**Demais conferências**
+
+- **L3/L4.** Espaço extra, tab e espaço final foram recusados nos dois caminhos em memória. Os 180 s limitam cada novo GO desde a publicação. Leio “em voo preserva” como permissão para colher a etapa já lançada, sem prazo para matar a cadeia inteira. A sonda aceitou conclusão tardia. Troca de plano antes do GO é revalidada por SHA, mtime e passo. `bin/acorda.py:171`, `bin/acorda.py:238`, `bin/acorda.py:333`, `bin/acorda.py:562`, `app/docs/BACKLOG.md:2539`
+- **Campos e wrapper.** A porta escreve `estado`, `quem`, `travada por`, `lanca`, `sha` e `cadeia`. A colheita instala o candidato e ACORDA/espera usam `_plano`. O executor publica `rc=N`; ACORDA lê o início e a lista usa regex mais permissiva e o mtime para a marca V6. `_registra` escreve hora, evento, autor, rc, lançador, geração e detalhe. ACORDA deduplica devolução por publicação. A espera lê reservas, a prova anterior a `pid=` e a devolução por obra/rc. `JUIZ-FECHADA` e `PROIBIDOS` seguem iguais no delta. A checagem de lançador no GO saiu, deixando entrada e rearme. A skill promete identidade que o fallback da colheita não garante. `bin/codex_pergunta.sh:292`, `bin/codex_pergunta.sh:585`, `bin/codex_pergunta.sh:601`, `bin/codex_pergunta.sh:1072`, `bin/colher_rc.py:163`, `bin/colher_rc.py:237`, `bin/acorda.py:252`, `bin/acorda.py:376`, `bin/acorda.py:478`, `bin/acorda.py:526`, `bin/rc_sem_colher.py:228`, `bin/rc_sem_colher.py:313`, `.claude/skills/codex-e-agentes/SKILL.md:81`
+- **J5/J7/J8.** No pipe em memória, J5 recompôs `0.40`, o leitor velho perdeu o `0` e `EXECUTOR` foi rejeitado como rc. O wrapper tem outras leituras com prazo que falham ao cortar, e o `select` da ACORDA só protege a chegada do primeiro byte. Em J7, os cinco shims chegam pelos casos que os armam, `_CONFS` usa conteúdo inteiro e reposiciona `main`, e os oito lotes mantêm guarda e inventário 57/88. A espera com fd aberto durou o prazo no processo e no subshell. fd inválido ou EOF permite giro limitado pelos contadores. A segunda medida de J7 fica [nao verificado]. Em J8, caso, controle e mutantes ficam juntos, as auto-provas ficam na fatia 0 e o pai exige livro e `FIM` com rc 3. `$1=bin/` segue só com casos, sem chamador externo localizado. O RED da máscara velha está no relato da j6. Dependência cruzada entre todos os casos fica [nao verificado]. `bin/tests/test_censo_antes_da_vaga.sh:535`, `bin/tests/test_censo_antes_da_vaga.sh:2202`, `bin/codex_pergunta.sh:512`, `bin/acorda.py:401`, `bin/tests/test_codex_n_vagas.sh:108`, `bin/tests/test_codex_n_vagas.sh:185`, `bin/tests/test_codex_n_vagas.sh:319`, `bin/tests/test_codex_n_vagas.sh:355`, `bin/tests/test_codex_n_vagas.sh:1413`, `bin/tests/test_b3_solta_sozinho.sh:1630`, `bin/tests/test_b3_solta_sozinho.sh:1679`, `bin/tests/test_b3_solta_sozinho.sh:1756`, `bin/tests/test_b3_solta_sozinho.sh:1979`
+
+Fiz sondas em memória e `bash -n`. Selos integrais nesta leitura, `x_volta.txt`, censo completo de órfãos e aceite real em 2 h ficam [nao verificado].
 
 ## 14/12 00:28 · sessao c48ffbc4141b · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -657,254 +685,4 @@ Em memória, um par deu **30/0**. O C37 com dois deu **120/240** e **6 h de DSR*
 
 Mensal e DiaPago leem as faixas do motor. O espelho lê o pago da lavra e ainda consulta o juiz legado para o realizado. Igualdade com a ata e a Gestão, repetição das escritas, paridade integral de 08–10 e dos demais motores, e impacto real de 11–12 [nao verificado]. `app/ponto/services/fechamento.py:1234–1240` · `app/ponto/services/dia_pago.py:202–216` · `app/ponto/services/espelho.py:620,829–837`
 
-## 13/12 23:49 · sessao 9f11f40ca002 · PAR-PELO-TURNO · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: autorizar a valoração da HE da 09 sobre os pares históricos antes do DSR | onde: app/ponto/motor_calculo_v2.py:3097
-
-## 1. O que a medida antiga mediu
-
-A sonda antiga rodou o serviço real três vezes por competência. Passou `versao_he=0` para `por_par`, `None` para `declarada` e `VERSAO_HE_POR_JORNADA` para `por_jornada`. Usou `somente_leitura=True`, `calcular_devido=True`, `lavrar_dias_pagos=False` e rollback por passagem. O script também gravava o JSON em `/sombra/impacto_he_c2.json`. `x_sonda_que_mediu.py:8,18–32,53–55` [nao verificado]
-
-Na 09, os três retornos tinham 712 colaboradores. `declarada` e `por_par` coincidiram nos campos comparados. `por_jornada` mudou `col570`, `col820` e `col876`, com **+18,03 h de HE** e **+23,6846 h de reflexo no DSR**. A comparação operou sobre os campos mensais devolvidos. A igualdade dos pares, dias de jornada, pausas e decisões entre as passagens antigas está **[nao verificado]**. Esses números valem como diferença entre duas execuções completas da medida antiga. O delta isolado da valoração sobre o mesmo pareamento está **[nao verificado]**. `x_medida.txt:9–14` · `x_sonda_que_mediu.py:33–52`
-
-**Nesta cópia, a chamada antiga deixou de caber na assinatura do serviço.** `recalcular_fechamento_mes` já não recebe `versao_he`. A fábrica tira a versão da competência empresarial. A 09 resolve para a versão 1, e a versão 6 começa na 11 e habilita a passagem para a classe exata `Motor12x36ComEscala` no ciclo `12x36`. `app/ponto/services/fechamento.py:663–668,971–988` · `app/core/regua_cct.py:428–444` · `app/ponto/services/cartorio.py:161–167,304–321` · `app/ponto/motor_calculo_v2.py:899–905`
-
-Um patch em memória que antecipasse o horizonte da versão 6 para `2026-09` faria a fábrica aceitar a passagem nova. Ele também mudaria a leitura dos papéis da ata, o tratamento do teto no pareamento, a atribuição de dia na virada, a leitura das decisões de HE e o tratamento de pausas e noturno. O DSR dessa execução completa seria calculado **depois** da valoração nova. A versão 6 continuaria excluída da consulta padrão de versão do cartório. Esse patch serve para comparar as passagens completas. Quais desses efeitos apareceriam nos três casos raspados nesta árvore está **[nao verificado]**. `app/ponto/services/cartorio.py:304–321` · `app/ponto/motor_calculo_v2.py:1049–1066,1184–1190,2705–2717,2801–2810,2896–2916,3097–3112,3182–3199`
-
-O item 2 do laudo procede. No ramo histórico, o par pode ter segmento e base de HE sem `particao_do_par`. `_apurar_he_por_jornada` exige `particao_do_par['autorizadas']` para valorar o par. Chamá-la depois de `calcular_mes` deixaria o reflexo semanal com os valores de HE que o DSR já somou. Para o terceiro lado falta uma entrada na passagem mensal que entregue à função a partição autorizada, com lastro nos mesmos pares, dias, pausas e decisões da 09, e aplique a valoração antes do DSR. `app/ponto/motor_calculo_v2.py:310,2132–2151,2158–2175,3097–3112,3182–3199,3327–3383`
-
-## 2. Sonda de leitura para 09/2026
-
-Execute o bloco a partir de `app/` desta cópia, em ambiente já conectado à rede da sombra e com a credencial `leitor` provisionada. O comando recebe o código em memória e imprime JSON por linha. O lançador `bin/sonda_leitura.sh` altera a role, reaplica concessões e copia a sonda para um arquivo, por isso o bloco entra diretamente no Django. A inicialização suprime a criação do diretório e dos arquivos de log dos settings. `bin/sonda_leitura.sh:111–160,217–240` · `app/config/settings/sombra.py:29–51` · `app/config/settings/saas.py:118–139,161–163`
-
-O universo é o do serviço para **cada empresa da sombra**, com uma linha por colaborador e os campos canônicos, excluídos mês e ano. Zero sai como zero, e a ausência de valor sai como `null` com motivo. O terceiro lado também sai como `null` com o motivo do bloqueio. A sonda imprime parciais por empresa, compara o SHA-256 de todo o `FechamentoMensal` e do `DiaPago` da 09 antes e depois, e usa uma nova transação de leitura para o hash final, que também pode acusar mudança concorrente. O `rc` é `3` quando os dois lados disponíveis e os hashes fecham, `2` em falha de leitura, ausência ou diferença de hash, e `124` no corte. O limite externo encerra o processo em até 60 minutos. Sintaxe e emissão parcial com falhas simuladas conferidas em memória. Execução na sombra, duração real e hashes resultantes **[nao verificado]**. `app/ponto/services/fechamento.py:541–603,663–691,756–762,802–815,1402–1408,2184–2188` · `app/ponto/portas/regen_exportada.py:77–84` · `app/ponto/management/commands/aplicar_09_corte_b.py:71–78` · `app/ponto/models.py:319–324`
-
-```bash
-timeout --kill-after=5s 3595s python -B -u -c '
-import hashlib
-import json
-import logging
-import os
-import time
-from collections import Counter
-from contextlib import contextmanager
-from importlib import import_module
-from unittest.mock import patch
-
-ANO, MES, LOTE = 2026, 9, 64
-PRAZO = time.monotonic() + 55 * 60
-CORTE = "prazo da apuracao esgotado"
-TERCEIRO = "sem porta de HE por jornada sobre os pares historicos antes do DSR"
-
-
-class PrazoAtingido(BaseException):
-    pass
-
-
-class FalhaSQL(Exception):
-    pass
-
-
-def emitir(tipo, **dados):
-    print(json.dumps({"tipo": tipo, **dados}, cls=DjangoJSONEncoder,
-                     ensure_ascii=True, sort_keys=True), flush=True)
-
-
-@contextmanager
-def foto():
-    with schema_context("juliani"), transaction.atomic():
-        with connection.cursor() as cursor:
-            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-            cursor.execute("SET LOCAL statement_timeout = 45000")
-            cursor.execute("SELECT current_database(), current_user, current_schema()")
-            identidade = cursor.fetchone()
-            cursor.execute("SHOW transaction_read_only")
-            if identidade != ("sombra", "leitor", "juliani") or cursor.fetchone() != ("on",):
-                raise RuntimeError("conexao inesperada")
-        yield
-
-
-def hash_linhas(qs):
-    digest = hashlib.sha256()
-    total = 0
-    for linha in qs.order_by("pk").values_list().iterator(chunk_size=2000):
-        serial = json.dumps(linha, default=str, sort_keys=True, ensure_ascii=True)
-        digest.update((serial + "\n").encode("utf-8"))
-        total += 1
-    return {"linhas": total, "sha256": digest.hexdigest()}
-
-
-def hashes():
-    return {"FechamentoMensal": hash_linhas(FechamentoMensal.objects.all()),
-            "DiaPago_09": hash_linhas(DiaPago.objects.filter(mes=MES, ano=ANO))}
-
-
-def tentativa(ler):
-    falha_sql = False
-
-    def observar(execute, sql, params, many, context):
-        nonlocal falha_sql
-        if time.monotonic() >= PRAZO:
-            raise PrazoAtingido()
-        try:
-            return execute(sql, params, many, context)
-        except Exception:
-            falha_sql = True
-            raise
-
-    try:
-        if time.monotonic() >= PRAZO:
-            raise PrazoAtingido()
-        with transaction.atomic():
-            with connection.execute_wrapper(observar):
-                valor = ler()
-            if falha_sql:
-                raise FalhaSQL()
-        return valor, None
-    except PrazoAtingido:
-        return None, CORTE
-    except Exception as exc:
-        return None, f"falha em SQL ({type(exc).__name__})" if falha_sql else type(exc).__name__
-
-
-def devido(empresa, ids, agora):
-    valores, erro = tentativa(lambda: recalcular_fechamento_mes(
-        MES, ANO, empresa_id=empresa, colaborador_ids=ids, agora=agora,
-        somente_leitura=True, calcular_devido=True, lavrar_dias_pagos=False,
-        propagar_falha=True,
-    ))
-    if erro is None:
-        return {cid: (valores.get(cid), None) for cid in ids}
-    if len(ids) == 1 or erro == CORTE:
-        return dict.fromkeys(ids, (None, erro))
-    meio = len(ids) // 2
-    return devido(empresa, ids[:meio], agora) | devido(empresa, ids[meio:], agora)
-
-
-def motivo_ausencia(valores, erro, motivo_sem_linha):
-    if erro:
-        return erro
-    if valores is None:
-        return motivo_sem_linha
-    faltam = [r for r in RUBRICAS if valores.get(r) is None]
-    return "sem valor em " + ", ".join(faltam) if faltam else None
-
-
-def medir_empresa(empresa, pessoas, agora):
-    chave = {"empresa": empresa, "competencia": "2026-09"}
-    emitir("universo_empresa", **chave, universo=len(pessoas))
-    ausencias = Counter()
-    cortou = False
-    for inicio in range(0, len(pessoas), LOTE):
-        lote = pessoas[inicio:inicio + LOTE]
-        respostas = devido(empresa, [c.pk for c in lote], agora)
-        for colab in lote:
-            g, erro_g = tentativa(lambda: valores_do_gravado(colab, MES, ANO))
-            d, erro_d = respostas[colab.pk]
-            motivo_g = motivo_ausencia(g, erro_g, "sem FechamentoMensal gravado")
-            motivo_d = motivo_ausencia(d, erro_d, "servico sem resposta para o colaborador")
-            ausencias["gravado"] += int(motivo_g is not None)
-            ausencias["devido_09"] += int(motivo_d is not None)
-            cortou |= CORTE in (erro_g, erro_d)
-            emitir("colaborador", **chave, colaborador=f"col{colab.pk}",
-                   rubricas={r: {"gravado": (g or {}).get(r),
-                                 "devido_09": (d or {}).get(r),
-                                 "devido_he_jornada": None} for r in RUBRICAS},
-                   motivos={k: v for k, v in {
-                       "gravado": motivo_g, "devido_09": motivo_d,
-                       "devido_he_jornada": TERCEIRO}.items() if v})
-        emitir("parcial_empresa", **chave, universo=len(pessoas),
-               linhas=min(inicio + LOTE, len(pessoas)), sem_resposta=dict(ausencias))
-    emitir("fim_empresa", **chave, universo=len(pessoas), linhas=len(pessoas),
-           sem_resposta={**ausencias, "devido_he_jornada": len(pessoas)})
-    return bool(sum(ausencias.values())), cortou
-
-
-def rodar():
-    agora = timezone.now()
-    antes = None
-    falhou = cortou = False
-    try:
-        with foto():
-            antes = hashes()
-            emitir("hash_antes", **antes)
-            empresas = list(Empresa.objects.order_by("pk").values_list("pk", flat=True))
-            emitir("escopo", competencia="2026-09", empresas=empresas, instante=agora)
-            if not empresas:
-                raise RuntimeError("sombra sem empresas")
-            for eid in empresas:
-                try:
-                    with transaction.atomic():
-                        pessoas = list(universo_da_competencia(MES, ANO, eid)
-                                       .only("pk").order_by("pk"))
-                except Exception as exc:
-                    emitir("fim_empresa", empresa=eid, universo=None,
-                           motivo=f"universo indisponivel ({type(exc).__name__})")
-                    falhou = True
-                    continue
-                falha_empresa, corte_empresa = medir_empresa(eid, pessoas, agora)
-                falhou |= falha_empresa
-                cortou |= corte_empresa
-    finally:
-        if antes is not None:
-            try:
-                with foto():
-                    depois = hashes()
-                emitir("hash_depois", **depois, iguais=(antes == depois))
-                falhou |= antes != depois
-            except Exception as exc:
-                emitir("hash_depois", estado="[nao verificado]", motivo=type(exc).__name__)
-                falhou = True
-    if cortou:
-        return 124
-    return 2 if falhou else 3
-
-
-def sem_criar_diretorio(caminho, *args, **kwargs):
-    if os.fspath(caminho) != "/app/logs":
-        raise RuntimeError("criacao de diretorio recusada")
-
-
-os.environ["DJANGO_SETTINGS_MODULE"] = "config.settings.sombra"
-with patch.object(os, "makedirs", sem_criar_diretorio):
-    cfg = import_module("config.settings.sombra")
-cfg.LOGGING_CONFIG = None
-logging.disable(logging.CRITICAL)
-db = cfg.DATABASES["default"]
-if (db["NAME"], db["USER"], db["HOST"]) != ("sombra", "leitor", "sombra_db"):
-    raise SystemExit("configuracao de leitura da sombra esperada")
-opcoes = db.setdefault("OPTIONS", {})
-opcoes["options"] = (opcoes.get("options", "") +
-                      " -c default_transaction_read_only=on").strip()
-opcoes["connect_timeout"] = 10
-
-import django
-django.setup()
-
-from django.core.serializers.json import DjangoJSONEncoder
-from django.db import connection, transaction
-from django.utils import timezone
-from django_tenants.utils import schema_context
-from colaboradores.models import Empresa
-from ponto.management.commands.aplicar_09_corte_b import CAMPOS
-from ponto.models import DiaPago, FechamentoMensal
-from ponto.portas.regen_exportada import valores_do_gravado
-from ponto.services.fechamento import recalcular_fechamento_mes, universo_da_competencia
-
-RUBRICAS = tuple(r for r in CAMPOS if r not in ("mes", "ano"))
-try:
-    rc = rodar()
-except Exception as exc:
-    emitir("falha", estado="[nao verificado]", motivo=type(exc).__name__)
-    rc = 2
-emitir("fim", rc=rc, motivo_terceiro=TERCEIRO)
-raise SystemExit(rc)
-'
-```
-
-## 3. Reexportação do TXT
-
-- **Nesta cópia, sim, para empresa e competência com fatia elegível à HE por jornada.** A view recusa se a competência já foi entregue ou paga, antes de abrir a conferência. `conferir_emissao_he` repete a guarda, e `ExportacaoDominio.registrar` a chama sob transação antes de criar o registro. Fora da elegibilidade, a conferência de HE devolve vazio. A 09 fica fora desse veto novo pelo horizonte da versão 6. `app/folha/views.py:133–145,227–236` · `app/folha/porta_export.py:1537–1559` · `app/folha/models.py:178–198` · `app/ponto/services/fechamento.py:1915–1941` · `app/ponto/services/cartorio.py:161–167`
-- **Na cópia identificada no RELATO como `main` `96ad814d3`, a entrega anterior por si só não barrava a emissão.** A porta liberava pelo estado `PRONTA`. Depois disso, o registrador criava outro registro com `reexportacao=True` se já houvesse um, e a view devolvia o TXT com aviso. A ponta atual da referência `main` está **[nao verificado]**. `app/docs/RELATO.md:4269` · `96ad814d3:app/folha/porta_export.py:847–859,1393–1429` · `96ad814d3:app/folha/models.py:174–188` · `96ad814d3:app/folha/views.py:133–140,264–279`
-
-_3239 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3240 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
