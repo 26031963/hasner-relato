@@ -5577,6 +5577,17 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - DESPACHO PAR-PELO-TURNO: laco_v6_8b -> Codex leitura; verif_v6_8a e recorte_v6_8 seguem
 - 01:17 colhido PAR-PELO-TURNO verif_v6_8a/r.rc (01:16 rc=0): bloqueia 7, fila 3 (a v6_5a tinha 8: caiu, o LACO nao dispara nesta parte). Vai a triagem independente antes de qualquer volta: produtor em producao, o que a main ja faz e os limites do motor.
 - DESPACHO PAR-PELO-TURNO: triagem_v6_8a -> Codex leitura
+- 01:18 ACORDA-NA-PORTA-USO j13 entregue pelo opus e commitada na copia (c107848e8); o RED novo achou regressao da j12: fase vencida sem lancar nao rearma mais (bin/colher_rc.py:139). Nenhum selo tocado rodou inteiro ainda.
+- DESPACHO ACORDA-NA-PORTA-USO: construtor_j14 -> Codex (so bin/colher_rc.py e vizinhos; os selos ja tem o caso)
+- 01:19 colhido PAR-PELO-TURNO laco_v6_8b/r.rc (01:17 rc=0): continuar no recorte ja avalizado; 5 bloqueiam (veto do acervo, consulta sem resposta, teto no carimbo, pagamento fora da trava, NOVO sem emissao) e 1 vai a fila (TXT e mensal em estados diferentes). Nenhuma decisao mexe no motor. Amostra a conferir antes do construtor; a volta v6_9 espera triagem_v6_8a e recorte_v6_8.
+- 01:20 colhido COBPARC-FUROS-LEITOR-PARCIAL construtor_c6/r.rc (01:19 rc=0): as 5 decisoes do laco_j2 aplicadas, causas.py de 181 para 174 linhas; commit 824ecdb9c na copia. Recorte com 43 mutantes (11 novos, 9 antigos reescritos para a mesma regra) e verificador da obra inteira na sequencia.
+- DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: verif_c6 -> Codex verificador (abre sozinho com o recorte_c6 verde)
+- 01:23 colhido COBPARC-FUROS-LEITOR-PARCIAL recorte_c6/r.rc (01:23 rc=10): 197 de 198 verdes; o teste de porta novo aprova declaracao sem documento e a porta recusa. Erro do teste, nao da obra. Nenhum mutante rodou.
+- 01:23 superado COBPARC-FUROS-LEITOR-PARCIAL verif_c6/r.rc (01:23 rc=9): nao abriu porque o recorte nao ficou verde; reabre com a c6b.
+- DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: construtor_c6b -> Codex (so o teste)
+- 01:25 colhido O143 recorte_c5/r.rc (01:23 rc=0): 204 testes verdes, todos os mutantes cairam. Juncao j1 = ebcaae27d (ffba5afce sobre a arvore da ESPURIA 1821a8b38), inteira_j1 na pista. CORRIGE o registro anterior: a obra e MAO UNICA (toca fabrica_da_celula.py), leva opus final.
+- 01:25 colhido PAR-PELO-TURNO triagem_v6_8a/r.rc (01:23 rc=0): dos 7 bloqueios do verificador a, 5 sao da obra e 2 ja existem na main; entram na volta v6_9 junto com os 5 do laco b.
+- DESPACHO O143: inteira_j1 -> pista | opus final depois do verde
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
