@@ -1,4 +1,4 @@
-PAREI: ! CLEAR | espera Ronald
+RESPONDIDA por RETOMA pos-clear (22:44): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (22:17): PAREI: ! CLEAR | espera Ronald
 AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
 RESPONDIDA por RETOMA pos-clear (22:13): PAREI: ! CLEAR | espera Ronald
@@ -5431,6 +5431,18 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 22:29 DESPACHO PAR-PELO-TURNO: volta 3 do v6 -> Codex construtor (construtor_v6_3), copia 212600 sobre c3261cf41; motor so na tabela do aval; os dois pontos que pedem ! ficam proibidos no brief
 - 22:33 colhido FILA-LIVRE sondas_1312j/r.rc (22:32 rc=0): sonda dos itens da p11 e da p12 escrita; conferido que so le, recusa fora da sombra e as linhas fixas batem com o HEAD
 - 22:33 DESPACHO FILA-LIVRE: rodar a sonda na sombra -> VM (rodada_1312j), atras da rodada_5h; recusa rc=7 se fechamento.py ou o motor mudarem antes
+- 22:46 colhido LOST-UPDATE-AUSENCIA verif_c11/r.rc (22:36 rc=0): nenhum bloqueio, 1 item de fila (erro de SELECT na simulacao manual do cron, a mesma questao ja julgada na c10); recorte_c11 verde com os mutantes mortos e inteira_j2 verde com 20.214 testes
+- 22:46 DESPACHO LOST-UPDATE-AUSENCIA: leitura final da j2 (f894c9b23, arvore 3c1d0b244) -> opus verificador; aprovou -> pouso
+- 22:46 colhido ACORDA-NA-PORTA-USO mede_censo_j8/r.rc (22:37 rc=0): o selo do censo passa inteiro, mas leva 590 s contra o teto de 420 s da bateria; era mesmo o tempo
+- 22:46 DESPACHO ACORDA-NA-PORTA-USO: j9, encurtar so esse selo sem tirar caso nem mexer no teto -> opus construtor; a sessao mede depois
+- 22:46 colhido TROCA-DE-POSTO-SEM-VINCULO inteira_j3/r.rc (22:44 rc=0): suite inteira verde em e9bb113cf; pousa logo depois da LOST-UPDATE-AUSENCIA, sobre a qual foi montada
+- 22:48 colhido FILA-LIVRE rodada_1312i/r.rc (22:46 rc=5): item 5 com universo vazio e item 7 medido; o item 6 (C6-TETO-MARCO-PENDENTE) foi cortado aos 90 min sem imprimir nada, segue [nao verificado]
+- 22:48 colhido FILA-LIVRE rodada_134/r.rc (22:46 rc=0): itens 1, 3 e 4 medidos na sombra, a ler
+- 22:48 colhido FILA-LIVRE rodada_5h/r.rc (22:46 rc=0): historico do item 5 medido, a ler
+- 22:48 colhido FILA-LIVRE rodada_1312j/r.rc (22:47 rc=0): o rc 0 nao vale, nenhum item foi medido; a checagem inicial da sonda usava len(connections), que o Django nao aceita, e todos deram TypeError
+- 22:48 DESPACHO FILA-LIVRE: sonda com essa linha corrigida, agora com rc 5 se algum item der erro -> VM na sombra (rodada_1312j2) | leitura das saidas 5, 7, 134 e 5h e a sonda do item 6 mais curta -> Codex leitura (le_1312k)
+- 22:50 ACORDA-NA-PORTA-USO j9 entregue pelo opus e conferida no diff: no mutante, a primeira falha encerra a familia de casos; contagens, prazos e teto iguais; amostra de 14 mutantes pelo relato dele, selo inteiro ainda nao rodado
+- 22:50 DESPACHO ACORDA-NA-PORTA-USO: medir o selo inteiro da j9 e comparar as mortes com as da j8 -> VM (mede_censo_j9)
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
