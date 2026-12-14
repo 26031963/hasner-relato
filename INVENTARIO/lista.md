@@ -1,6 +1,6 @@
 donos ESTRUTURA: 7
-deploy: 2026-12-13 23:29:38.795247 6527bbb010fdec8d68ef64c085db002ca05dddcd 0
-hora: 2026-12-13T23:32:07-03:00
+deploy: 2026-12-14 02:23:33.568087 dfbbb4289fbd2b2be74cb7fb5baf1c2a9298d326 0
+hora: 2026-12-14T02:28:58-03:00
 
 ## Bateria
 
