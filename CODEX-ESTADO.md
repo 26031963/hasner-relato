@@ -1,7 +1,155 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 01:26** · publicado em **14/12/2026 01:27** (UTC-3)
+> Ultima resposta processada: **14/12/2026 01:32** · publicado em **14/12/2026 01:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 14/12 01:32 · sessao a2e50d3beca2 · ACORDA-NA-PORTA-USO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED-CERTO e Opus verificar | onde: bin/colher_rc.py:146
+
+**R1 e R3.** Depois da TRAVA, a colheita percorre os vínculos das publicações vencidas de B ou C e reconfere a devolução verde de origem pelo SHA, pela publicação, pelo mtime do gatilho e pelo motivo. O elo que faltava era **fase publicada → devolução que a armou**. A colheita grava esse elo em `SHA_PLANO`, no `disparos.tsv` existente. No vencimento, tanto a ACORDA quanto a colheita levam o elo ao `DEVOLVIDO`. Quando falta um elo, a recusa identifica a publicação vencida. A identidade da publicação combina dispositivo, inode e texto, preservando o vínculo quando o selo envelhece o mesmo arquivo com `utime`. `bin/colher_rc.py:122`, `bin/colher_rc.py:146`, `bin/colher_rc.py:265`, `bin/acorda.py:349`, `bin/acorda.py:428`, `bin/acorda.py:613`, `bin/rc_sem_colher.py:310`, `bin/rc_sem_colher.py:357`, `bin/tests/test_colher_rc.sh:859`
+
+**R2.** A colheita recusa o rearme quando o histórico contém uma devolução posterior. A espera também lê a trilha e usa o vínculo da TRAVA em `proximo_colhido`. `bin/colher_rc.py:234`, `bin/rc_sem_colher.py:304`, `bin/rc_sem_colher.py:658`
+
+| Recusa | Cobertura observada |
+|---|---|
+| A vencida com recibo verde de publicação anterior do mesmo SHA | `recibo_de_outra_publicacao`, com TRAVA antes e depois da passagem da ACORDA. `bin/tests/test_colher_rc.sh:797`, `bin/tests/test_colher_rc.sh:814`, `bin/tests/test_colher_rc.sh:821` |
+| B lançada e devolvida em rc 1 ou 75 | Sem caso no selo. A sonda lançou B, registrou cada devolução, publicou a TRAVA e obteve rc 2 na tentativa de rearmar. Outra sonda retirou o recibo e envelheceu o `PROXIMO`; o `LANCADO` continuou impedindo o elo de rearme. `bin/rc_sem_colher.py:324`, `bin/colher_rc.py:166` |
+| Laudo com achado | `fase_c_pelo_veredito`, pelo lançamento da ACORDA e pelo lastro da sessão. A sonda de rearme também recusou C após trocar o laudo de verde para achado. `bin/tests/test_colher_rc.sh:865`, `bin/colher_rc.py:174` |
+| Gatilho com mtime refeito | `recibo_de_outra_publicacao`, com e sem TRAVA. A sonda de rearme refez o mtime do recibo do verificador depois do vencimento de C e obteve rc 2. `bin/tests/test_colher_rc.sh:829`, `bin/colher_rc.py:159` |
+| TRAVA escrita à mão, sem vínculo | `trava-a-mao` em `recibo_de_outra_publicacao`. Na espera, `caso_trava_vinculo` cobre mtime e texto diferentes. `bin/tests/test_colher_rc.sh:846`, `bin/tests/test_rc_sem_colher.sh:1141` |
+| Publicação posterior já devolvida pela ACORDA | Sem caso no selo. A sonda fez a ACORDA devolver uma publicação posterior, restaurou o texto e o mtime da TRAVA anterior e obteve rc 2 ao tentar armar B. `bin/colher_rc.py:243` |
+
+**Execução.** Rodei `test_colher_rc.sh --memoria` diretamente. Em fixtures com caminhos remapeados para evitar arquivos ignorados e com a sonda de saúde simulada, os 29 casos de `test_colher_rc.sh` passaram. Na base `c107848e8`, `rearma_fase_b_vencida` falhou no segundo armamento. O mutante R1 falhou na mesma asserção. As sondas passaram para dois vencimentos seguidos de B e de C, inclusive C aberta por verificador lançado pela ACORDA. `bin/tests/test_colher_rc.sh:223`, `bin/tests/test_colher_rc.sh:852`, `bin/tests/test_colher_rc.sh:968`, `bin/colher_rc.py:146`
+
+De `test_rc_sem_colher.sh`, rodei `caso_trava_vinculo`, `caso_plano_na_fase`, `caso_plano_parado` e `caso_colhe_proximo` isoladamente, com Git simulado nas fixtures. Os quatro passaram. A bateria integral no ambiente original, os demais casos da espera e o aceite em produção ficam [nao verificado]. `bin/tests/test_rc_sem_colher.sh:1099`, `bin/tests/test_rc_sem_colher.sh:1128`, `bin/tests/test_rc_sem_colher.sh:1141`, `bin/tests/test_rc_sem_colher.sh:1224`
+
+**TRAVA editada mais de 5 s depois do rc.** Sim, `bb45bd176` já aplicava o mesmo corte antes da pergunta sobre o vínculo. O efeito é retirar aquele rc das listas `RC SEM COLHER` e `RC SEM PROXIMA`. Para disparar uma fase, a ACORDA precisa de uma publicação armada válida. Para rearmar B ou C pela colheita após uma TRAVA, a porta exige o vínculo. `bb45bd176:bin/rc_sem_colher.py:156`, `bb45bd176:bin/rc_sem_colher.py:494`, `bb45bd176:bin/rc_sem_colher.py:582`, `bin/rc_sem_colher.py:403`, `bin/rc_sem_colher.py:681`, `bin/colher_rc.py:151`
+
+### Mutantes
+
+Os sete patches passaram em `git apply --check` sobre a cura e derrubaram os casos ou sondas indicados na execução isolada. `bin/tests/test_colher_rc.sh:797`, `bin/tests/test_colher_rc.sh:852`, `bin/tests/test_colher_rc.sh:865`, `bin/rc_sem_colher.py:324`, `bin/colher_rc.py:159`, `bin/colher_rc.py:243`
+
+**R1 — desliga a cadeia após a TRAVA.** Cai `rearma_fase_b_vencida`. `bin/tests/test_colher_rc.sh:862`
+
+```diff
+diff --git a/bin/colher_rc.py b/bin/colher_rc.py
+--- a/bin/colher_rc.py
++++ b/bin/colher_rc.py
+@@ -245,5 +245,5 @@
+                     if ultima is not None and (ultima > publicacao or registrado is not None and ultima != publicacao):
+                         raise Recusa('a ACORDA ja devolveu uma publicacao posterior')
+-                _confere_gatilho(raiz, proximo.parent, plano, retorno, trilha, depois_da_trava=decisao is None)
++                _confere_gatilho(raiz, proximo.parent, plano, retorno, trilha)
+                 if fase_com_gatilho and retorno is not None:
+                     vinculo = Vinculo(retorno, registrado is not None, plano)
+```
+
+**R2 — aceita A vencida quando falta o elo.** Cai `recibo_de_outra_publicacao`. `bin/tests/test_colher_rc.sh:819`
+
+```diff
+diff --git a/bin/colher_rc.py b/bin/colher_rc.py
+--- a/bin/colher_rc.py
++++ b/bin/colher_rc.py
+@@ -156,5 +156,5 @@
+         elo = trilha.devolvidos.get((pasta.name, retorno.origem))
+         if elo is None:
+-            raise Recusa(f'falta o vinculo da publicacao vencida {retorno.publicacao} com a devolucao que a armou')
++            return
+         _, _, gatilho_em = acorda._recibo(gatilho)
+         if (raiz / retorno.rc != gatilho or elo.publicacao in visitadas or gatilho_em is None
+```
+
+**R2 — ignora o `LANCADO` de B.** Cai a sonda que exige uma devolução sem elo de rearme depois de um lançamento seguido de rc 1, retirada do recibo e envelhecimento do `PROXIMO`. `bin/rc_sem_colher.py:324`
+
+```diff
+diff --git a/bin/rc_sem_colher.py b/bin/rc_sem_colher.py
+--- a/bin/rc_sem_colher.py
++++ b/bin/rc_sem_colher.py
+@@ -322,9 +322,4 @@
+                 or decisao.prova != AC._prova(sha, retorno.publicacao, gatilho)):
+             return retorno
+-        for _, lanca, prova in self.pares_lancados:
+-            if lanca == retorno.lanca:
+-                lancado = AC._le_prova(prova)
+-                if lancado is None or lancado[1] in (publicacao, retorno.publicacao):
+-                    return retorno
+         return retorno._replace(prova=decisao.prova, origem=origem)
+ 
+ 
+```
+
+**R2 — dispensa o veredito verde do laudo com lastro.** Caem `fase_c_pelo_veredito` e a sonda de C vencida com laudo trocado para achado. `bin/tests/test_colher_rc.sh:885`, `bin/colher_rc.py:182`
+
+```diff
+diff --git a/bin/colher_rc.py b/bin/colher_rc.py
+--- a/bin/colher_rc.py
++++ b/bin/colher_rc.py
+@@ -179,6 +179,5 @@
+             if (codigo == 0 and recebido_em >= retorno.recebido_em
+                     and (lastro.get('obra'), lastro.get('papel'), lastro.get('hash')) == (pasta.name, 'verificador', sha)
+-                    and lastro['sha'] == disjuntor._sha_arquivo(laudo)
+-                    and acorda._laudo(gatilho, retorno.recebido_em) == 'laudo_verde'):
++                    and lastro['sha'] == disjuntor._sha_arquivo(laudo)):
+                 return
+     raise Recusa(f'{gatilho.relative_to(pasta)}: o recibo verde nao e da etapa {anterior} desta volta e deste SHA') [nao verificado]
+```
+
+**R2 — dispensa a identidade do gatilho no elo vencido.** Cai a sonda que altera o mtime do recibo do verificador depois do vencimento de C. `bin/colher_rc.py:161`
+
+```diff
+diff --git a/bin/colher_rc.py b/bin/colher_rc.py
+--- a/bin/colher_rc.py
++++ b/bin/colher_rc.py
+@@ -159,5 +159,4 @@
+         _, _, gatilho_em = acorda._recibo(gatilho)
+         if (raiz / retorno.rc != gatilho or elo.publicacao in visitadas or gatilho_em is None
+-                or retorno.prova != acorda._prova(sha, retorno.publicacao, gatilho_em)
+                 or not _e_etapa(raiz, pasta.name, tipo, raiz / retorno.lanca, sha)):
+             raise Recusa('a devolucao vencida nao e da fase deste gatilho e SHA')
+```
+
+**R2 — aceita TRAVA sem vínculo.** Cai `trava-a-mao`. `bin/tests/test_colher_rc.sh:849`
+
+```diff
+diff --git a/bin/colher_rc.py b/bin/colher_rc.py
+--- a/bin/colher_rc.py
++++ b/bin/colher_rc.py
+@@ -150,5 +150,5 @@
+         return
+     if retorno is None:
+-        raise Recusa('falta o vinculo da TRAVA com a devolucao do PROXIMO')
++        return
+     visitadas = set()
+     while depois_da_trava and retorno.motivo == 'prazo_publicacao':
+```
+
+**R2 — ignora a devolução posterior.** Cai a sonda que restaura a TRAVA anterior após a ACORDA devolver outra publicação. `bin/colher_rc.py:243`
+
+```diff
+diff --git a/bin/colher_rc.py b/bin/colher_rc.py
+--- a/bin/colher_rc.py
++++ b/bin/colher_rc.py
+@@ -241,8 +241,4 @@
+                     raise Recusa('o recibo mudou desde a devolucao do PROXIMO')
+                 fase_com_gatilho = plano[3][0][0] != 'red'
+-                if fase_com_gatilho and retorno is not None:
+-                    ultima = next((versao for nome, versao in reversed(trilha.devolvidos) if nome == obra), None)
+-                    if ultima is not None and (ultima > publicacao or registrado is not None and ultima != publicacao):
+-                        raise Recusa('a ACORDA ja devolveu uma publicacao posterior')
+                 _confere_gatilho(raiz, proximo.parent, plano, retorno, trilha, depois_da_trava=decisao is None)
+                 if fase_com_gatilho and retorno is not None:
+```
+
+## 14/12 01:31 · sessao bc7cb9fb247f · COBPARC-FUROS-LEITOR-PARCIAL · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar a suíte e conferir o mutante | onde: app/folha/tests/test_causas.py:551
+
+O teste agora usa `with freeze_time(agora)`. Ao sair do corpo, `MEDIA_ROOT` é restaurado, a pasta temporária é removida e o relógio do teste é fechado, nessa ordem. A comparação da árvore sintática confirmou que os passos, valores e asserções foram preservados. [app/folha/tests/test_causas.py:543](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-013000/app/folha/tests/test_causas.py:543) [nao verificado]
+
+A sonda sem banco falhou na versão original por fechamento fora de ordem e passou após o ajuste. O mutante, aplicado só em memória, trocou apenas `with freeze_time(agora)` por `self.enterContext(freeze_time(agora))`. A sonda voltou a falhar quando o relógio da classe tentou fechar antes do relógio do teste. [app/folha/tests/test_causas.py:551](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-013000/app/folha/tests/test_causas.py:551) [nao verificado]
+
+Suíte Django com banco e Freezegun real [nao verificado]. [nao verificado]
 
 ## 14/12 01:26 · sessao cd9dbe917420 · COBPARC-FUROS-LEITOR-PARCIAL · construtor · origem=Code
 
@@ -1163,50 +1311,4 @@ RESUMO: achado | proximo: Code rodar a suíte PostgreSQL e os quatro mutantes, s
 
 **Verificação local.** Passaram 10 testes sem banco, a catraca estática de travas com `unittest.TestCase` no lugar de `django.test`, e `git apply --check` nos quatro patches. Os controles com doubles falharam sob cada mutante. A suíte PostgreSQL, os REDs de integração, a certificação dos mutantes e os efeitos em produção ficam **[nao verificado]**. [Testes sem banco](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:23) · [Catraca](/home/ronald/wt-codex-dp-lote-sem-trava-001500/app/chamados/tests/test_e1_v7_catracas.py:385) [nao verificado]
 
-## 14/12 00:13 · sessao 06d682550dce · DP-LOTE-SEM-TRAVA · leitura · origem=Code
-
-RESUMO: achado (REDUZIR) | proximo: recortar o lote, fechar as corridas do admin e retirar o FCM do repasse | onde: app/ponto/admin.py:28
-
-**C9, admin.** A exclusão individual e a ação em massa são chamadas por staff autorizado. A main fazia o `SET_NULL` sem a trava antecipada que cria o ciclo entre exclusões cruzadas. A troca de dono já era possível. A volta acrescentou o outro ciclo, em que o admin segura B enquanto o lote do DP, disparado pelo painel, trava A e relê por PK a linha já de B. Pior efeito demonstrável pelo caminho é operação abortada ou lavra revertida com erro registrado. `app/ponto/admin.py:28` · `app/ponto/admin.py:48` · `app/chamados/models.py:82` · `app/templates/ponto/fila_justificativas.html:188` · `app/ponto/services/justificativa.py:339` · `app/ponto/signals.py:104`
-
-**Admin em produção.** A rota `/admin/ponto/justificativa/` está registrada e é editável. Vale o padrão Django de staff ativo e permissões do modelo por operação. Uso efetivo [nao verificado]. Uma contagem de `LogEntry` por tenant, período e ação mediria inclusões, edições e exclusões registradas. Consultas e tentativas abortadas ficam fora dessa contagem. `app/config/settings/saas.py:77` · `app/config/urls.py:24` · `app/ponto/admin.py:21` · `app/ponto/admin.py:52`
-
-Voltar só o admin à main reabre a regressão da c7 enquanto ficar a trava nova do POST do app. O POST, se vítima, pode falhar e reverter. Trancar também os donos **e as linhas** dos Chamados ligados, inclusive fechados, fecha a exclusão cruzada. Ainda é preciso conferir o dono relido pelo DP, senão resta a possibilidade de abortar ou perder a lavra. A reversão do admin exige `!`. `app/api/views.py:1927` · `app/api/views.py:1952` · `app/chamados/models.py:3215` · `app/ponto/services/justificativa.py:339` · `CLAUDE.md:181`
-
-**C9, FCM.** Cartório → emissor de ausências → repasse. A main chamava o FCM ainda sob a trava do colaborador. A volta passou a usar a instância capturada após o commit. O app autenticado pode transferir o token de A para B nesse intervalo. Aprovação e rejeição de ausência já exemplificam a classe de envio adiado. A exposição nova do repasse bloqueia aqui, pois pode revelar a revisão de A a B. Entrega indevida observada e identidade exata da main [nao verificado]. `app/ponto/services/cartorio.py:2110` · `app/ponto/management/commands/detectar_ausencias.py:821` · `app/chamados/services/disputa_emissao.py:1073` · `app/chamados/services/disputa_emissao.py:1951` · `app/api/views.py:2424` · `app/ponto/views.py:2907` · `app/ponto/views.py:2974`
-
-Reler o token só encolhe a janela. Para garantir o destino **no despacho**, é preciso validar o dono exclusivo e serializar a transferência até `messaging.send`. Para garantir **quem vê** após uma troca de sessão, o push precisa levar só um sinal neutro e o app deve buscar o conteúdo com a sessão do destinatário. `app/api/views.py:2424` · `app/chamados/fcm_utils.py:73` · `app/chamados/fcm_utils.py:101`
-
-**DECISÕES da próxima volta**
-
-- **Lote.** Preservar a releitura da pendente, a escrita parcial, o atomic por item e a contagem por PK. RED: DST vence e sua descrição fica. Mutante: tirar o filtro pendente. O recorte relata 180 verdes, mas o pouso da fatia isolada segue [nao verificado]. `app/ponto/views.py:1957` · `app/ponto/services/justificativa.py:317` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:398` · `x_5_red.txt:2`
-- **Admin e DP.** Reusar a ordem global com os vínculos dos dois lados e validar o conjunto sob trava antes de gravar. Se mudou, desfazer a tentativa e devolver conflito explícito. RED: exclusões cruzadas terminam e troca de dono durante a entrada do DP recusa a tentativa obsoleta. Mutante: excluir os Chamados inversos do conjunto. `app/ponto/admin.py:26` · `app/ponto/services/justificativa.py:339` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:611`
-- **Repasse.** Manter Web Push pós-commit e suspender FCM nesse caminho. Quem só recebe FCM perde esse aviso até a cura de sessão. RED: em rollback, zero avisos, e após commit com token transferido, só Web Push. Mutante: restaurar o FCM com o token capturado. `app/chamados/services/disputa_emissao.py:1334` · `app/chamados/services/disputa_emissao.py:1946` · `app/ponto/tests/test_dp_lote_api_e_push.py:145`
-
-**DECIDIDO PELA LEI 7b: REDUZIR ESCOPO | contestável.** As regressões ficam na condição de pouso da fatia, com suíte inteira verde. Vínculo e cron herdados, reabertura terminal, sinal de Batida e FCM legado vão à fila. Dinheiro errado, exportada alterada e frequência em produção [nao verificado]. `CLAUDE.md:158` · `CLAUDE.md:167` · `CLAUDE.md:203` · `app/docs/BACKLOG.md:2482` · `app/api/views.py:1964` · `app/ponto/services/regularizacao.py:104` · `app/ponto/signals.py:172`
-
-## 14/12 00:09 · sessao 7181eff67607 · DP-LOTE-SEM-TRAVA · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 4 | proximo: cobrir os Chamados ligados na trava do admin e revalidar o destino FCM após o commit | onde: app/ponto/admin.py:28
-
-### BLOQUEIO
-
-1. **A exclusão pode criar um deadlock entre dois pedidos do admin.** Trocar o dono preserva o ponteiro inverso do Chamado. Com duas justificativas que trocaram de dono entre si em dias distintos, cada exclusão pode travar o Chamado vivo do dono atual e depois esperar pelo Chamado do outro dono para fazer `SET_NULL`. As duas exclusões podem ficar esperando uma pela outra. A obra acrescentou a primeira trava a esse caminho. Há outra inversão após troca de dono: o DP pode ler A, travar A e reler por PK a justificativa já de B. Se o admin segurar B esperando essa justificativa, o sinal do DP pode pedir B durante a lavra. O dano possível é uma operação abortada ou uma lavra revertida com erro registrado. Ocorrência em produção, dinheiro errado, alteração de exportada e corrupção silenciosa [nao verificado]. `app/config/urls.py:24` · `app/ponto/admin.py:28` · `app/chamados/models.py:82` · `app/chamados/models.py:3225` · `app/ponto/services/justificativa.py:131` · `app/ponto/services/justificativa.py:339` · `app/ponto/services/cartorio.py:1090` · `app/ponto/signals.py:104`
-
-2. **O FCM adiado pode enviar ao aparelho de outro colaborador.** O repasse antes enviava com a trava do colaborador ainda tomada. Agora o callback usa a instância capturada, cujo `fcm_token` pode ter sido transferido depois da liberação da trava. A API de aparelho compartilhado remove o token de A e o registra em B. Se isso ocorrer antes do callback, o código ainda pode mandar a revisão de A ao aparelho agora registrado em B. A obra abriu essa janela no repasse. O teste troca o transporte por um registrador que confere o PK e, portanto, não detecta a troca de aparelho. Entrega indevida observada, dinheiro errado e alteração de exportada [nao verificado]. `app/chamados/services/disputa_emissao.py:1073` · `app/chamados/services/disputa_emissao.py:1335` · `app/chamados/services/disputa_emissao.py:1936` · `app/chamados/services/disputa_emissao.py:1951` · `app/chamados/fcm_utils.py:101` · `app/api/urls.py:99` · `app/api/views.py:2424` · `app/ponto/tests/test_dp_lote_api_e_push.py:134`
-
-### FILA
-
-1. **Vínculo e cron, herdados.** O POST pode confirmar uma nova pendente enquanto o Chamado ainda aponta para a terminal. A guarda do apontador lê antes da trava. No cron, `pos_20` pode impedir nova tentativa após falha. Há inconsistência silenciosa possível nas portas reais. Dinheiro e exportada [nao verificado]. `app/api/views.py:1964` · `app/chamados/services/vinculos.py:81` · `app/ponto/management/commands/processar_alertas_turno.py:315`
-2. **Decisão terminal, herdada.** Retorno, saída informada e formulário integral do admin podem repor `pendente`. A materialização pode aprovar uma terminal e gerar batida. A corrida com POST primeiro confirma `pendente` ao final e documenta a sobrescrita. Dinheiro e exportada [nao verificado]. `app/ponto/services/regularizacao.py:104` · `app/ponto/services/triagem_batida.py:266` · `app/ponto/services/justificativa.py:507` · `app/ponto/services/justificativa.py:543` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:552`
-3. **Sinal de Batida, herdado.** Sob transação externa, segue sem o savepoint por dia de Ausência e Justificativa. Efeito persistido, resposta ao usuário, dinheiro e exportada [nao verificado]. `app/ponto/signals.py:108` · `app/ponto/signals.py:172` · `app/ponto/signals.py:184` · `app/ponto/signals.py:205`
-4. **Releitura do dono, criada nesta volta.** Cada divergência desfaz as travas da tentativa. O laço pode repetir indefinidamente sob trocas sucessivas porque recompõe o conjunto e não tem limite. Travamento observado ou dano persistido [nao verificado]. `app/ponto/admin.py:31` · `app/chamados/services/trava_do_colaborador.py:26`
-
-### Demais respostas
-
-- **Ordem.** Inclusão, edição, troca de dono, exclusão individual e em massa passam por Colaborador → Disputa → Chamado antes da primeira escrita do admin. Isso fecha o ciclo anterior com o POST para dono estável. Web, cron, retorno e saída informada entram pelo Colaborador. Aprovação, rejeição DP, sync e triagem passam pela trava da origem ou pela rejeição comum. O DST chega pelo Chamado. Ausência começa por Empresa → Colaborador, e a edição de Célula começa por Colaborador. Na lavra disparada pelo admin, o trecho que exige Empresa fica para depois do commit. As duas corridas do recorte mantêm o dono fixo. `app/ponto/admin.py:28` · `app/api/views.py:1927` · `app/ponto/views.py:1638` · `app/ponto/management/commands/processar_alertas_turno.py:398` · `app/ponto/services/regularizacao.py:90` · `app/ponto/services/triagem_batida.py:265` · `app/ponto/services/justificativa.py:150` · `app/ponto/services/justificativa.py:363` · `app/ponto/services/entrada_sincronizada.py:44` · `app/ponto/services/ausencia.py:75` · `app/ponto/portas/celula.py:703` · `app/ponto/services/cartorio.py:2426` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:520`
-- **Campos.** O admin grava os campos editáveis. App, web, cron, retorno e saída informada gravam dono, dia, tipo e descrição na criação ou na atualização. Web e automações também preenchem entrada e/ou saída declarada. DP e materialização gravam decisão, autor, hora e batida gerada. A rejeição humana grava o motivo, e a automática anota a descrição. Histórico e painel exibem esses dados. Cartório trata `atualizado_em` como fato novo, enquanto o contador DP o trata como data de decisão. Folha usa o dia da aprovada. App, web e cron gravam a origem e chamam o apontador do vínculo inverso. DST lê a união dos dois vínculos, e o fecho lê o inverso. Outro leitor de latitude/longitude da Justificativa [nao verificado]. `app/ponto/models.py:139` · `app/ponto/admin.py:47` · `app/api/views.py:1952` · `app/api/views.py:2039` · `app/ponto/views.py:1705` · `app/ponto/views.py:1815` · `app/ponto/services/justificativa.py:225` · `app/ponto/services/justificativa.py:317` · `app/ponto/services/cartorio.py:413` · `app/ponto/services/fechamento.py:871` · `app/chamados/services/vinculos.py:81` · `app/ponto/services/justificativa.py:301` · `app/chamados/models.py:1333`
-- **Falhas e push.** Exceção que escapa desfaz a escrita e o `LogEntry` da mesma transação. Na exclusão, o log e a remoção caem juntos, inclusive em massa. Erro absorvido pelo sinal reverte a lavra do dia, fica registrado e pode deixar o formulário confirmar. Tela exata em falha e rollback do log por injeção [nao verificado]. O rollback descarta o aviso. Há um callback por chamada elegível, imediato em autocommit, com texto, URL, silêncio e previstos definidos na chamada. Web Push consulta assinaturas na hora do envio. Exceções são registradas, e uma exceção do Web Push ainda pode impedir a tentativa FCM. Entrega efetiva [nao verificado]. `app/ponto/admin.py:43` · `app/ponto/admin.py:49` · `app/ponto/admin.py:61` · `app/ponto/signals.py:104` · `app/core/observ.py:73` · `app/chamados/services/disputa_emissao.py:1913` · `app/chamados/push_utils.py:24`
-- **REDs, selos e escopo.** O recorte relata 180 verdes e oito falhas na base. As seis do admin medem espera no Colaborador ou trava antes da escrita. As duas de push medem rollback e silêncio/previstos. C9-01 tira a trava, C9-02 atrasa a trava e C9-03 injeta a falha que `engolido.assert_not_called()` deve pegar. C8-03/04 antecipam seus canais e C8-05 deixa os previstos vazios na chamada. A primeira asserção atingida em cada execução e a identidade Git da cópia [nao verificado]. O selo sem banco ainda exige trava, dia da célula, dia declarado e 400 por ambiguidade. O C10 perdeu a asserção simulada de ordem, coberta em SQL, e conserva a virada. A volta usa o juiz e o apontador existentes e preserva permissões e texto. Na obra inteira, a contagem e a mensagem do lote mudaram para deduplicar e distinguir já decididas de erros. `x_red.txt:2–6` · `x_red.txt:42–44` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:300` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:540` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:578` · `app/ponto/tests/test_dp_lote_api_e_push.py:158` · `app/ponto/tests/test_dp_lote_api_e_push.py:187` · `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:158` · `app/ponto/tests/test_dia_batida_leitores_c10.py:267` · `app/ponto/admin.py:54` · `app/ponto/views.py:1974`
-
-_3255 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3257 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -5591,6 +5591,11 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - DESPACHO PAR-PELO-TURNO: construtor_v6_9a (calculo: 5 itens) -> Codex | construtor_v6_9b (portas, aviso e TXT: 5 decisoes) -> Codex | sem arquivo em comum
 - 01:27 colhido COBPARC-FUROS-LEITOR-PARCIAL construtor_c6b/r.rc (01:26 rc=0): o teste anexa o documento pela porta antes de aprovar; nenhuma assercao mudou; commit 9cf40af0e.
 - DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: recorte_c6b -> pista | verif_c6b -> Codex verificador (abre sozinho com o recorte verde)
+- 01:29 colhido COBPARC-FUROS-LEITOR-PARCIAL recorte_c6b/r.rc (01:28 rc=10): as assercoes do teste novo passaram; o erro e da limpeza do relogio congelado no fim do teste. 197 de 198 verdes, nenhum mutante rodou.
+- 01:29 superado COBPARC-FUROS-LEITOR-PARCIAL verif_c6b/r.rc (01:28 rc=9): nao abriu; reabre com a c6c.
+- DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: construtor_c6c -> Codex (so a abertura dos contextos do teste)
+- 01:31 colhido COBPARC-FUROS-LEITOR-PARCIAL construtor_c6c/r.rc (01:31 rc=0): relogio e pasta temporaria do teste abrem e fecham em ordem; commit 1a20c9f00.
+- DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: recorte_c6c -> pista | verif_c6c -> Codex verificador (abre sozinho com o recorte verde)
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
