@@ -1,7 +1,41 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 03:32** · publicado em **14/12/2026 03:33** (UTC-3)
+> Ultima resposta processada: **14/12/2026 03:36** · publicado em **14/12/2026 03:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 14/12 03:36 · sessao 6e0ee52285e6 · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: achado 2 | proximo: Code rodar os dois selos e mutantes na pista | onde: app/ponto/tests/test_s3_leitor_nao_chama_motor.py:139, app/ponto/tests/test_revisar_par_relampago.py:311
+
+**S3.** O censo acusava a chamada nova a `autoridade_do_periodo`. O serviço extrai apenas `p.c9`, com o estado e a geometria do par. O comando mede e grava o retrato. No request, a lista lê `ultimo_lavrado`. Cadastrei o serviço em `FORA_PORQUE_NAO_LEEM_DINHEIRO` como escritor de retrato C9. O selo continua cobrando que a chamada exista e que a exceção cite a linha que a justifica. `app/ponto/services/teto_na_lista.py:92`, `app/ponto/management/commands/lavrar_teto_do_dia.py:28`, `app/ponto/management/commands/lavrar_teto_do_dia.py:34`, `app/escala/services/cadastro_realidade.py:434`, `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:139`, `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:278`, `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:343`.
+
+Os quatro casos S3 passaram em um ensaio com `unittest.TestCase` no lugar da classe-base Django. Remover a entrada em memória reproduziu o RED do anexo, com `['ponto/services/teto_na_lista.py']` na lista de chamadas novas. `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:245`.
+
+```diff
+--- a/app/ponto/tests/test_s3_leitor_nao_chama_motor.py
++++ b/app/ponto/tests/test_s3_leitor_nao_chama_motor.py
+@@ -139,3 +139 @@
+-    'ponto/services/teto_na_lista.py':
+-        'ponto/services/teto_na_lista.py:92 -- extrai apenas p.c9, com estado e geometria do par, sem rubrica',
+ }
+```
+
+**C13.** `ExportacaoDominio.registrar` passou a adquirir a trava da empresa. O SQL dessa trava reentrava no interceptador enquanto `entregas` ainda estava vazia. A marcação agora ocorre antes de chamar o registrador real, no mesmo ponto, antes de executar a trava da revisão. As asserções continuam exigindo uma única entrega, a recusa por competência entregue e nenhuma trilha. Nos outros interceptadores, os dois capturadores só registram SQL, e os que disparam ações já marcam a execução antes da chamada. `app/folha/models.py:186`, `app/folha/porta_export.py:1535`, `app/ponto/tests/test_revisar_par_relampago.py:320`, `app/ponto/tests/test_revisar_par_relampago.py:328`, `app/ponto/tests/test_revisar_par_relampago.py:340`, `app/ponto/tests/test_revisar_par_relampago.py:448`, `app/ponto/tests/test_revisar_par_relampago.py:473`, `app/ponto/tests/test_revisar_par_relampago.py:859`.
+
+O mutante abaixo remove a trava que dispara a entrega no teste. Na simulação em memória, ele derrubou a asserção `Competência entregue`. Apagar a marcação antecipada também reproduziu a recursão na simulação. `app/ponto/services/par_relampago_na_lista.py:183`, `app/ponto/tests/test_revisar_par_relampago.py:322`, `app/ponto/tests/test_revisar_par_relampago.py:328`.
+
+```diff
+--- a/app/ponto/services/par_relampago_na_lista.py
++++ b/app/ponto/services/par_relampago_na_lista.py
+@@ -182,5 +182,3 @@
+     with transaction.atomic(savepoint=False):
+-        for empresa_id in sorted(empresa_ids):
+-            travar_entrega(empresa_id)
+         PerguntaDisputa.trava_na_ordem(colab_id)
+         return list(Batida.objects.select_for_update().filter(
+```
+
+Execução dos selos e dos mutantes na suíte Django/PostgreSQL **[nao verificado]**. [nao verificado]
 
 ## 14/12 03:32 · sessao fd8608fd115f · ACORDA-NA-PORTA-USO · construtor · origem=Code
 
@@ -1220,206 +1254,4 @@ Compilei os seis arquivos alterados em memória. `git diff --check` e `git apply
  
 ```
 
-## 14/12 02:07 · sessao 2eb3ea03b626 · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code rodar O80, GUARDA-10-B, os REDs isolados e os mutantes | onde: app/ponto/tests/test_par_pelo_turno_acervo.py:361
-
-A cura está na cópia. A compilação em memória dos 13 arquivos Python alterados, o `git diff --check` e o `git apply --check` dos 14 mutantes passaram. Suíte Django, motivo observado de cada RED, morte dos mutantes, corrida PostgreSQL e impacto de 11/12 [nao verificado]. A certificação cabe ao Code e ao opus verificador. `app/ponto/tests/test_par_pelo_turno_acervo.py:361` · `app/ponto/tests/test_par_pelo_turno_v6_volta9_portas.py:139`
-
-### Decisões e REDs
-
-1. **Fechamento.** O legado volta a gravar pela L-113. K6 conserva a 09 entregue. A passagem elegível confere entregue **ou** paga sob a trava da Empresa, antes da primeira escrita e na ordem Empresa → Colaborador. O aviso da L-113 acompanha as competências em que houve lavra. A matriz cobre as 40 células, e o RED de fato novo cobra **4 h e zero HE** na 08 entregue, na 10 paga sem TXT e no controle inelegível. A 09 entregue conserva **123 h e 9 h de HE50**. Mutantes **M1** e **M1b**. `app/ponto/services/fechamento.py:1177,1204,1644` · `app/ponto/tests/test_par_pelo_turno_acervo.py:361,457`
-2. **DiaPago.** As duas lavras do fechamento recebem a autorização do mesmo ato. As portas avulsas conservam o filtro de elegibilidade, e o retrato diário recupera K6 com trilha. Os controles da 10 entregue voltam a cobrar a cópia do ajuste e o carimbo do furo. O mutante **D** barra esses controles. `app/ponto/services/fechamento.py:1529,1592` · `app/ponto/services/dia_pago.py:164,417,506,594,738` · `app/ponto/tests/test_par_pelo_turno_acervo.py:145,221,287,417`
-3. **Cartório.** A ata já lavrada fica preservada no dia elegível entregue ou pago até fato novo. Usei o leitor existente de fatos e o vínculo do dia para distinguir a relavra ordinária. A ordem de travas e as guardas próprias da ata continuam valendo. A matriz cobra a ata intacta na passagem vetada. O RED com um novo par de batidas cobra atualização da ata mesmo na 11 entregue. O mutante **A** suprime essa atualização. `app/ponto/services/cartorio.py:401,1073,1316,2474` · `app/ponto/tests/test_par_pelo_turno_acervo.py:361,502`
-4. **Retrato e TXT.** O retrato, o POST e o regerador restringem a recusa à fatia elegível. `registrar` conserva a conferência final sob a trava. O RED da 10 entregue cobra passagem do POST ao carimbo e, no regerador, dois registros, um vigente, bytes e hash preservados no anterior, vínculo ao substituto e `NOVO` após o commit. O RED de 11/12 cobra recusa e zero emissões com cada marco isolado. Mutantes **R**, **P**, **T** e **M5**. `app/folha/management/commands/lavrar_retrato_folha.py:80` · `app/folha/views.py:137,274` · `app/folha/porta_export.py:1526` · `app/folha/models.py:178` · `app/folha/management/commands/regerar_txt_dominio.py:55,126` · `app/ponto/tests/test_par_pelo_turno_acervo.py:417,519` · `app/folha/tests/test_porta_do_export.py:1015`
-5. **Aprovação, reabertura e restauração.** As operações individuais e em lote voltam a aceitar o carimbo em entregue. A aprovação individual mantém `update_fields`. A restauração recupera a Pauta da L-113 e preserva a guarda histórica. O RED cobra gravação e trilha na 11 entregue e recusa da restauração na 09. O mutante **S** repõe o veto na aprovação individual. `app/ponto/services/fechamento.py:1705,1717,1740,1745,1774` · `app/ponto/tests/test_par_pelo_turno_acervo.py:571`
-6. **Selos.** Haiku, forma do TXT, Q1 e invalidação voltaram ao conteúdo da `ba4dfa32f`. `cadastro_zero` voltou a manter a diária trabalhada e agora usa uma publicação de HE válida na fixture. O caso de coleção vazia continua separado. O80 e GUARDA-10-B ficaram sem edição e sua execução está [nao verificado]. `app/folha/tests/test_haiku_export.py:79` · `app/folha/tests/test_l113_a0_forma_do_txt.py:150` · `app/folha/tests/test_l113_a0b_vigia_do_txt.py:380` · `app/folha/tests/test_txt_invalidado_com_trilha.py:37` · `app/folha/tests/test_porta_do_export.py:715,987` · `app/ponto/tests/test_o80_selo_l092.py:98` · `app/ponto/tests/test_guarda_10_b.py:152`
-
-Os sete mutantes de `x_2` ainda se aplicam. **M1** passa a ser julgado pelos marcos isolados na fatia elegível. **M2a/M2b** conservam os REDs de consulta e aviso ao DP. **M3a/M3b** conservam o diagnóstico do teto elegível e a exigência de publicação com lastro. O teto legado recupera o tratamento anterior do previsto. **M4** conserva a prova da ordem das travas na publicação do holerite. **M5** conserva o RED da recusa tardia, com o hunk atualizado após a volta de `invalidar`. `app/ponto/tests/test_par_pelo_turno_acervo.py:361,417` · `app/ponto/tests/test_par_pelo_turno_v6_volta9_portas.py:63,101,139` · `app/folha/porta_export.py:670` · `app/folha/tests/test_porta_do_export.py:956,987,1015` · `app/folha/management/commands/regerar_txt_dominio.py:126`
-
-### Patches para o `r.md`
-
-Cada bloco é um mutante independente, aplicável a partir da raiz da cópia. `app/ponto/services/fechamento.py:1996` · `app/folha/management/commands/regerar_txt_dominio.py:126`
-
-**M1 — exige os dois marcos.** `app/ponto/tests/test_par_pelo_turno_acervo.py:361,417`
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -1997,3 +1997,3 @@
-     marcos = marcos_da_competencia(empresa_id, mes, ano)
--    return marcos['exportada'] or marcos['paga']
-+    return marcos['exportada'] and marcos['paga']
- 
-```
-
-**M1b — aplica o veto fora da passagem elegível.** `app/ponto/tests/test_par_pelo_turno_acervo.py:457`
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -1177,3 +1177,3 @@
-             with transacao:
--                if grava and colab.empresa_id and ((mes, ano) in GUARDA_COMPETENCIA or passagem_he):
-+                if grava and colab.empresa_id:
-                     from chamados.models import PerguntaDisputa
-@@ -1203,3 +1203,3 @@
-                             continue
--                    if passagem_he and competencia_entregue_ou_paga(empresa_carregada, mes, ano):
-+                    if competencia_entregue_ou_paga(empresa_carregada, mes, ano):
-                         barrados_na_escrita[colab.pk] = (empresa_carregada, 'competencia_entregue')
-```
-
-**D — aplica o veto às portas avulsas legadas do DiaPago.** `app/ponto/tests/test_par_pelo_turno_acervo.py:221,287`
-
-```diff
---- a/app/ponto/services/dia_pago.py
-+++ b/app/ponto/services/dia_pago.py
-@@ -169,3 +169,3 @@
-     empresa = colab.empresa_id
--    if not empresa or not tem_fatia_com_he_por_jornada(colab.empresa, mes, ano, colaborador_id=colab.pk):
-+    if not empresa:
-         return False
-```
-
-**A — barra a ata mesmo com fato novo.** `app/ponto/tests/test_par_pelo_turno_acervo.py:502`
-
-```diff
---- a/app/ponto/services/cartorio.py
-+++ b/app/ponto/services/cartorio.py
-@@ -1329,3 +1329,3 @@
-                                                      or competencia_entregue_ou_paga(c.empresa_id, *comp))
--                if competencias_do_acervo[comp] and not houve_fato_novo(c.pk, cel.data, cel.julgada_em, agora):
-+                if competencias_do_acervo[comp]:
-                     out['pulados'] += 1
-```
-
-**R — impede a gravação do retrato legado.** `app/ponto/tests/test_par_pelo_turno_acervo.py:361`
-
-```diff
---- a/app/folha/management/commands/lavrar_retrato_folha.py
-+++ b/app/folha/management/commands/lavrar_retrato_folha.py
-@@ -81,4 +81,3 @@
-                     travar_entrega(_emp.pk)
--                    if (tem_fatia_com_he_por_jornada(_emp, _m, _an)
--                            and competencia_entregue_ou_paga(_emp.pk, _m, _an)):
-+                    if competencia_entregue_ou_paga(_emp.pk, _m, _an):
-                         self.stdout.write('emp%s %02d/%s: competência entregue ou paga' % (_emp.pk, _m, _an))
-```
-
-**P — recusa o POST legado antes da conferência.** `app/ponto/tests/test_par_pelo_turno_acervo.py:519`
-
-```diff
---- a/app/folha/views.py
-+++ b/app/folha/views.py
-@@ -137,3 +137,3 @@
-     travar_entrega(empresa.pk)
--    if tem_fatia_com_he_por_jornada(empresa, mes, ano) and competencia_entregue_ou_paga(empresa.pk, mes, ano):
-+    if competencia_entregue_ou_paga(empresa.pk, mes, ano):
-         from core.respostas import resposta_acao
-```
-
-**T — retira `invalidar`, deixando o anterior sem data e sem vínculo ao substituto.** `app/ponto/tests/test_par_pelo_turno_acervo.py:519`
-
-```diff
---- a/app/folha/management/commands/regerar_txt_dominio.py
-+++ b/app/folha/management/commands/regerar_txt_dominio.py
-@@ -126,3 +126,2 @@
-                 if velho is not None:
--                    velho.invalidar(motivo=o['motivo'], substituida_por=novo, por=_u)
-                     self.stdout.write('emp%s id=%s INVALIDADO, substituido por id=%s (conteudo e hash intactos)'
-```
-
-**S — repõe o veto na aprovação individual.** `app/ponto/tests/test_par_pelo_turno_acervo.py:571`
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -1731,2 +1731,4 @@
-             return None
-+        if competencia_entregue_ou_paga(empresa_id, atual.mes, atual.ano):
-+            return None
-         if atual.status != 'aprovado':
-```
-
-**M2a — deixa a lavra prosseguir com previsto indisponível.** `app/ponto/tests/test_par_pelo_turno_v6_volta9_portas.py:63`
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -1040,3 +1040,3 @@
-             motivos_consulta.append('consulta de HE sem resposta')
--        if _ap.dias_previsto_sem_resposta:
-+        if False:
-             datas = ', '.join(dia.isoformat() for dia in _ap.dias_previsto_sem_resposta)
-```
-
-**M2b — deixa a leitura do devido prosseguir com a foto indisponível.** `app/ponto/tests/test_par_pelo_turno_v6_volta9_portas.py:101`
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -1038,3 +1038,3 @@
-         motivos_consulta = []
--        if _ap.foto_he is None:
-+        if grava and _ap.foto_he is None:
-             motivos_consulta.append('consulta de HE sem resposta')
-```
-
-**M3a — conta o diagnóstico de teto elegível como falha.** `app/folha/tests/test_porta_do_export.py:956`
-
-```diff
---- a/app/folha/porta_export.py
-+++ b/app/folha/porta_export.py
-@@ -809,3 +809,3 @@
-                         else len(dif_pdf) + len(dif_topo) + len(no_builder) + len(dif_cal)
--                             + len(dif_rubrica) + len(sem_medida_he)
-+                             + len(dif_rubrica) + len(sem_medida_he) + len(teto_elegivel)
-                              + (len(_he_trava_dias)
-```
-
-**M3b — aceita coleção vazia com lastro de jornada trabalhada.** `app/folha/tests/test_porta_do_export.py:987`
-
-```diff
---- a/app/folha/porta_export.py
-+++ b/app/folha/porta_export.py
-@@ -383,7 +383,2 @@
-     dias = resultado.dia_da_jornada or {}
--    if not autoridade.periodos_he:
--        periodos = (*resultado.periodos, *resultado.periodos_ft)
--        dias_legados = {dias.get(id(p)) for p in periodos if not p.particao_do_par}
--        if set(dias_com_trabalho) - dias_legados or any(p.particao_do_par for p in periodos):
--            return 'jornada trabalhada sem publicação da HE'
-     for periodo in autoridade.periodos_he:
-```
-
-**M4 — retira a trava da Empresa na publicação do holerite.** `app/ponto/tests/test_par_pelo_turno_v6_volta9_portas.py:139`
-
-```diff
---- a/app/holerite/management/commands/processar_lote_holerite.py
-+++ b/app/holerite/management/commands/processar_lote_holerite.py
-@@ -140,4 +140,2 @@
-                 # O marco pago é lido pelo fechamento sob Empresa. O lote vem depois.
--                for empresa in sorted(empresas):
--                    travar_entrega(empresa)
-                 if publicar:
-```
-
-**M5 — publica `NOVO` antes do registro e da recusa tardia.** `app/folha/tests/test_porta_do_export.py:1015`
-
-```diff
---- a/app/folha/management/commands/regerar_txt_dominio.py
-+++ b/app/folha/management/commands/regerar_txt_dominio.py
-@@ -98,4 +98,3 @@
- 
--                if not o['aplicar']:
--                    publicar_arquivo()
-+                publicar_arquivo()
-                 # QUEM RESPONDE "DIVERGIU?" E O JUIZ, e esta era a comparacao INLINE que o tornava
-@@ -129,3 +128,2 @@
-                                       % (eid, velho.pk, novo.pk))
--                transaction.on_commit(publicar_arquivo)
-                 self.stdout.write('emp%s registrado id=%s (reexportacao=%s)' % (eid, novo.pk, novo.reexportacao))
-```
-
-_3283 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3284 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
