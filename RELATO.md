@@ -5558,6 +5558,15 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 00:54 PAR-PELO-TURNO, candidata v6_7: 207 testes, sobram 2 (um tipo para o mypy em motor_calculo_v2.py:3150 e a montagem de um teste do TXT); o intervalo indenizado do C9 e as duas jornadas passaram com banco.
 - DESPACHO PAR-PELO-TURNO: construtor_v6_8 (as 2 falhas) -> Codex construtor
 - 00:55 colhido LOST-UPDATE-AUSENCIA mutante_c15/r.rc (00:54 rc=1): a 16 (rejeicao) cai pelo estado gravado das irmas; a 17 (aprovacao) SOBREVIVE com 174 testes OK: nenhum teste prova que a aprovacao recusada no meio desfaz as anteriores. O codigo ja usa uma transacao so; falta a prova. laco_c15 le esse resultado e decide.
+- 00:57 colhido COBPARC-FUROS-LEITOR-PARCIAL inteira_j2/r.rc (00:56 rc=0): suite inteira de a152167e3 verde na pista3, 20222 testes, certificada.
+- DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: leitura final -> opus verificador
+- 00:58 colhido LOST-UPDATE-AUSENCIA laco_c15/r.rc (00:56 rc=0): continuar com cura localizada; recusa do gate e de horario saem fora da transacao, e a aprovacao ganha prova do desfazer.
+- DESPACHO LOST-UPDATE-AUSENCIA: construtor_c16 -> Codex
+- 00:58 colhido PAR-PELO-TURNO recorte_v6_7/r.rc (00:57 rc=1): so as duas falhas ja conhecidas (mypy e montagem do teste), na candidata e nos vizinhos; o RED sobre a v6_5 cai.
+- 00:58 colhido ACORDA-NA-PORTA-USO construtor_j12/r.rc (00:57 rc=0): parte do Codex entregue; selos da petrea, wrapper e retirada dos encurtamentos seguem no opus.
+- DESPACHO ACORDA-NA-PORTA-USO: construtor_j13 (selos da petrea, wrapper e SKILL) -> opus
+- 01:00 colhido PAR-PELO-TURNO construtor_v6_8/r.rc (00:59 rc=0): filtro do motor com o tipo certo e a falta do teste com autor; nenhum valor muda.
+- DESPACHO PAR-PELO-TURNO: recorte_v6_8 com 57 sabotagens -> pista; verif_v6_8a e verif_v6_8b -> Codex, abrem com o recorte verde
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
