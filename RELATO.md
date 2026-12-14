@@ -5443,6 +5443,13 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 22:48 DESPACHO FILA-LIVRE: sonda com essa linha corrigida, agora com rc 5 se algum item der erro -> VM na sombra (rodada_1312j2) | leitura das saidas 5, 7, 134 e 5h e a sonda do item 6 mais curta -> Codex leitura (le_1312k)
 - 22:50 ACORDA-NA-PORTA-USO j9 entregue pelo opus e conferida no diff: no mutante, a primeira falha encerra a familia de casos; contagens, prazos e teto iguais; amostra de 14 mutantes pelo relato dele, selo inteiro ainda nao rodado
 - 22:50 DESPACHO ACORDA-NA-PORTA-USO: medir o selo inteiro da j9 e comparar as mortes com as da j8 -> VM (mede_censo_j9)
+- 22:53 LOST-UPDATE-AUSENCIA j2 REPROVADA no opus final (ACHADO, 1 bloqueio, conferido no codigo): rejeitar em lote e os dois cancelamentos montam a descricao antes da trava e gravam por cima da corrigida (views.py:2499, :2542, :2988; ausencia.py:1240). A c1 curava e a c5 (709c23d30) tirou a cura e o teste sem registro. Dinheiro e status nao mudam
+- 22:53 DESPACHO LOST-UPDATE-AUSENCIA: c12 (H1 a H5, com o teste de volta nas tres portas) sobre f894c9b23 -> Codex construtor (construtor_c12)
+- 22:53 TROCA-DE-POSTO-SEM-VINCULO: a j3 estava empilhada na j2 reprovada; juncao refeita direto sobre a main = d1eb8fa95, os 3 arquivos iguais aos da j3; inteira na pista (inteira_j4); verde -> pouso sozinha, mao dupla
+- 22:53 colhido ESPURIA-TELA-RETRATADA-UM-JEITO verif_c5/r.rc (22:51 rc=0): bloqueia 2, os dois da prova (mutantes 01 e 02 caiam por nome que faltava; contra a main os modulos novos nem carregavam). O produto nao muda
+- 22:53 DESPACHO ESPURIA-TELA-RETRATADA-UM-JEITO: recorte_c5b (2 mutantes refeitos e a producao da main com o modulo novo) -> pista; verde -> verificador Codex (verif_c5b)
+- 22:54 colhido PAR-PELO-TURNO construtor_v6_3/r.rc (22:53 rc=0): volta 3 entregue; linhas do motor conferidas uma a uma com a tabela do aval, nenhuma fora; commit e96c9f36a. Faltam Pauta por rubrica, transporte no TXT e o impacto das comps 11 e 12
+- 22:54 DESPACHO PAR-PELO-TURNO: recorte_v6_3 (bateria, vizinhos, RED contra a main, 29 mutantes) -> pista
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
