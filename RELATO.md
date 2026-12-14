@@ -1,4 +1,5 @@
-AVISO: CLEAR devido desde 02:58
+AVISO: CLEAR devido desde 03:08
+PAREI: ! LOST-UPDATE-AUSENCIA | espera Ronald -- falta so liberar o B3 para a arvore 3301e7b3b5d1c8fcfb678bce268643bc2df21f5f (commit 03ccd0522). Opus final novo de 14/12 03:08 APROVA com 0 bloqueio e 12 itens de fila (logs/LOST-UPDATE-AUSENCIA/final/laudo_j3.md); inteira verde com 20.277 testes, certificada; sem migration. O portao nao solta sozinho: a reprovacao anterior foi lida noutra sessao (BACKLOG B3-NAO-LE-SESSAO-ANTERIOR) e a obra tem 3 voltas Codex procedentes. Resposta que libera: `libera B3 LOST-UPDATE-AUSENCIA arvore=3301e7b3b5d1c8fcfb678bce268643bc2df21f5f`. O pouso esta pronto e so serve enquanto a main for 034d5cce2
 RESPONDIDA por PAR-PAUTA-09-B-1312-2400 (00:00, opcao B: motor nao muda por esta pergunta; 3 casos da 09 em lista ao DP; comando da Pauta no BACKLOG): PAREI: ! PAR-PELO-TURNO | espera Ronald -- a Pauta da competencia 09 (gravado, devido pela regra dela e devido com a HE por jornada) e entrega desta fatia pelo aval HE-12X36-1212-1530, e o comando so faz o terceiro lado se mexer em linhas do motor que nenhum aval cobre (app/ponto/motor_calculo_v2.py:2158-2175 e :3097-3112). A medida desse lado ja existe, feita na sombra pela funcao real, com o gravado intacto: 3 colaboradores de 712 mudam na 09, +18,03 h de HE (col570 +11,84; col820 +2,52; col876 +3,67), separada por rubrica em logs/PAR-PELO-TURNO/verif_he_c5/x_medida.txt. A: libera essas linhas do motor so para a simulacao; custa mais uma volta de construcao, testes e conferencia antes do pouso. B (recomendo): o motor nao muda; os 3 casos vao ao DP em lista, com os numeros refeitos na arvore que vai pousar e o gravado ao lado, e o comando da Pauta vira linha propria no BACKLOG. Custo: o comando segue sem o terceiro lado, e hoje ele ja mostra o gravado como se fosse o calculo de hoje na 09, defeito anterior a esta obra. Testes e verificador da volta 4 seguem; o pouso espera a resposta. Laudo logs/PAR-PELO-TURNO/pauta_09/r.md
 AVISO: DISCO-VIGIA / em 78%, volume do Postgres de prod em 78% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 78% antes, 78% depois; detalhe na secao Disco do ESTADO
 RESPONDIDA por clear_auto (23:33): PAREI: ! CLEAR | espera Ronald
@@ -5667,6 +5668,8 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 03:00 DESPACHO PAR-PELO-TURNO: construtor_v6_12 (partes a e b num brief so, base a2a0a703e, wt 025926) -> Codex; a contagem de pessoas dos itens 1 e 2 segue em censo_v6_12
 - 03:00 colhido PAR-PELO-TURNO censo_v6_12/r.rc (02:59 rc=0): contagem no ensaio, empresas 1 a 4, 08 a 12/2026. Virada com feriado e vao < 6 h: 0 casos. Troca 12x36 para Comercial com marcas nos dois dias: 6 candidatas, todas na 11. C9 com extra declarada: 0. Recusa revogada com marca no dia: 11 dias (4 na 11, 7 na 12). Previsto sem resposta: 0. Nada muda no brief; as 6 trocas e os 11 dias se conferem na sonda de impacto antes do pouso.
 - 03:03 colhido LOST-UPDATE-AUSENCIA inteira_j3/r.rc (03:03 rc=0): inteira verde na pista 2, 20.277 testes, certificada no sha 03ccd0522. Abre o opus final novo em final/laudo_j3.md; pouso_j3 montado.
+- 03:04 colhido DP-LOTE-SEM-TRAVA construtor_c11/r.rc (03:03 rc=0): so a rejeicao em lote sobre a main, 3 arquivos de produto e 1 de teste; diff lido inteiro, ruff limpo, commit 65021c69e na copia; recorte_c11 com base e 10 mutantes, verif_c11 encadeado.
+- 03:09 LOST-UPDATE-AUSENCIA: opus final novo APROVA a j3 (bloqueia 0, fila 12); o portao B3 recusou (rc 3) e nada foi lancado; pergunta ao Ronald no topo. DP-LOTE e PAR tambem estao com o B3 armado por voltas Codex (5 e 6): vao pedir a mesma palavra no pouso. A DP-LOTE nao precisa esperar a LOST: a c11 nasce da main.
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
@@ -10389,6 +10392,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**14/12 03:09:40 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:1181f513c7 (2166 car., na trilha privada)
 
 **14/12 02:54:35 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2689080938 (319 car., na trilha privada)
 
