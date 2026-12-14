@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 02:37** · publicado em **14/12/2026 02:37** (UTC-3)
+> Ultima resposta processada: **14/12/2026 02:41** · publicado em **14/12/2026 02:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 14/12 02:41 · sessao 2fffc025c38f · PAR-PELO-TURNO · verificador · origem=Code
+
+RESUMO: bloqueia 7 | fila 2 | proximo: vincular o carimbo do TXT à apuração emitida e corrigir as guardas das portas reais | onde: app/folha/porta_export.py:1526
+
+### BLOQUEIA
+
+1. **TXT aceita prova incompleta e conteúdo divergente.** Rodei o conferidor em memória com carimbo verde. Aceitou `0150=800` onde o caso devia emitir `50`, e aceitou a mesma linha com competência `202610` no registro de novembro. Também aceitou dois dias trabalhados com publicação só do primeiro. A checagem de ausência só percorre todos os dias quando a coleção inteira está vazia. POST, regerador e registro compartilham esse conferidor. A main já aceitava o conteúdo no registro, e a lacuna de cobertura é da testemunha nova. `app/folha/porta_export.py:376,1526` · `app/folha/models.py:178` · `app/folha/tests/test_porta_do_export.py:917`
+2. **O POST pode emitir um número e aprovar outro.** Com **8 h de HE100** lavradas, uma decisão de HE retira as 8 h. Se ela confirmar antes da leitura do POST e a relavra ainda estiver esperando a Empresa, o TXT pode sair com **0 h**, enquanto o POST aprova a linha de **8 h**. O registro fecha a competência e a relavra seguinte encontra o veto. A main já separava o cálculo do TXT do carimbo gravado. O veto posterior é novo. `app/ponto/portas/he.py:220,256` · `app/ponto/services/fechamento.py:1205,1715,2389` · `app/folha/views.py:136,190,224,237,275`
+3. **Upload avulso pode apagar o marco pago.** Em novembro, sem TXT e com um único holerite de lote publicado, o DP pode substituí-lo por upload avulso antes da ciência. A porta apaga o anterior e cria outro sem lote. Reproduzi em memória a leitura de `paga=False`. O recálculo então pode trocar **8 h por 0 h de HE100** onde deveria preservar as **8 h**. O leitor da main já ignorava o avulso. A proteção nova herda o furo. `app/holerite/views.py:1167,1188,1190` · `app/holerite/models.py:173` · `app/ponto/services/fechamento.py:1978,1205` · `app/ponto/tests/test_par_pelo_turno_v6_volta9_portas.py:140`
+4. **O veto do mês alcança dias legados.** Em novembro entregue, com troca de 12x36 para Comercial, `apurar_furo_da_exportada` recebe um dia Comercial com furo e `furo_apurado=NULL`. Rodei a porta em memória. O devido é `True` nesse dia e o resultado é **zero atualizações**, pois a guarda vê qualquer fatia elegível do mês. O cron da Gestão também veta antes de verificar o motor, inclusive empresa só Comercial paga sem TXT. Esses vetos são novos. `app/ponto/management/commands/apurar_furo_da_exportada.py:111,131` · `app/ponto/services/dia_pago.py:164,738` · `app/ponto/services/he_pendente_lavrado.py:190,241` · `app/config/crons.py:1691`
+5. **O previsto sem resposta tem alcance e aviso inconsistentes.** No POST ou no comando, um `None` numa fatia legada também veta o colaborador inteiro. No vetor legado de **240 min previstos de reserva e 300 trabalhados**, a main publicava **60 min de HE50** e a cópia mantém o gravado anterior. Na fatia elegível, mensal, diária e ajuste são preservados e o lote segue. Se já houver Pauta de falha de HE, uma falha posterior de previsto com outras batidas deixa **zero avisos atualizados**. A colheita de furos em leitura também omite o colaborador sem encaminhar o aviso. `app/ponto/motor_calculo_v2.py:1549,1566` · `app/ponto/services/fechamento.py:472,1038` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:70,79` · `app/ponto/management/commands/apurar_furo_da_exportada.py:111`
+6. **O backfill histórico continua capaz de escrever no pouso.** Na 10 paga sem TXT, `lavrar_dias_pagos` toma o ramo do motor e substitui diária e ajuste. No vetor sem movimento, cabe lavrar **0 h / 0 HE** pela rotina legada. No pouso, o devido é **zero escritas**, inclusive se os valores coincidirem. A porta só comprova o hash do mensal. A main já permitia essa escrita. Execução no pouso [nao verificado]. `x_decisao_da_lei.md:23` · `app/ponto/management/commands/lavrar_dias_pagos.py:107,135` · `app/ponto/services/fechamento.py:1178,1529` · `app/ponto/services/dia_pago.py:417`
+7. **Registro pode ficar sem `NOVO`.** Simulei `OSError` no callback do regerador. O arquivo e seu anúncio falham depois do commit. A nova tentativa encontra competência entregue ou TXT idêntico e sai sem repor o arquivo. Na recusa final, o POST desfaz aprovação e auditoria, e `--aplicar` deixa **zero `NOVO`**. O ensaio emite sem registrar por desenho. A main escrevia o arquivo antes do registro. `app/folha/management/commands/regerar_txt_dominio.py:55,95,113,118,131` · `app/folha/views.py:274,283`
+
+### Matriz e prova
+
+- **Mensal, diária e ajuste**, nos casos puros da matriz, seguem **G** com TXT vigente e linha na guarda, **V** na fatia elegível entregue ou paga e **L** nas demais células. Ata olha o vínculo do dia e admite fato novo. RetratoFolha e TXT vetam por empresa. Aprovação e reabertura escrevem o carimbo. Restauração mantém o veto histórico pela linha da guarda. POST e regerador seguram Empresa durante a emissão. O job de holerite segue Empresa → Colaborador, quando necessário → Lote. As exceções estão acima. `app/ponto/services/fechamento.py:1178,1706,1741,1805` · `app/ponto/services/cartorio.py:1316` · `app/folha/management/commands/lavrar_retrato_folha.py:80` · `app/holerite/management/commands/processar_lote_holerite.py:138`
+- **Fila 1 — leitores.** O motor publica dia, partição e decisão. Espelho e Gestão leem esses campos, e a recusa automática pula consulta sem resposta. Mensal e DiaPago recebem as rubricas do motor. O TXT ainda recalcula o teto para diagnóstico e consulta o estado vivo de HE separadamente da foto. `app/ponto/motor_calculo_v2.py:2160` · `app/ponto/services/espelho.py:728,801` · `app/ponto/services/ponta_pequena.py:98` · `app/ponto/services/dia_pago.py:228` · `app/folha/porta_export.py:678,803`
+- **Fila 2 — prova.** Há contas manuais de jornadas separadas, C9 e folga. A troca de **200 para 400** no TXT decorre de **120 + 120 min** nos dois dias da fixture. Os testes citados congelam o relógio. A matriz usa motores puros, o teste de publicação ausente esvazia a coleção inteira e o de `NOVO` cobre recusa e commit bem-sucedido. Suíte Django, corrida PostgreSQL, impacto e incidência em produção [nao verificado]. `app/ponto/tests/test_par_pelo_turno_v6_volta9.py:82,198,211` · `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:292` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:34,347` · `app/ponto/tests/test_par_pelo_turno_acervo.py:367` · `app/folha/tests/test_porta_do_export.py:902,999,1027`
 
 ## 14/12 02:37 · sessao a4b49c18b033 · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
 
@@ -1652,58 +1672,4 @@ diff --git a/app/folha/causas.py b/app/folha/causas.py
      prev = trabalho + parciais
 ```
 
-## 14/12 01:17 · sessao dd816b5f0f23 · PAR-PELO-TURNO · leitura · origem=Code
-
-RESUMO: bloqueia 5 | proximo: continuar com os vetos do acervo, a leitura do devido e a prova do TXT | onde: app/ponto/services/fechamento.py:1014
-
-**Decisão: continuar no recorte já avalizado.** O 7b julga cada achado pela porta real e pela entrega obrigatória. A base de comparação é `9dc391ff3`, pelo diff fornecido. A main viva, a suíte e as corridas em banco ficam [nao verificado]. `CLAUDE.md:24–25`, `CLAUDE.md:158–174`, `CLAUDE.md:204–216`, `app/docs/LEIS.md:159`, `x_05_aval_b_2005.txt:1`, `x_10_diff_portas_e_txt.txt:1`
-
-1. **BLOQUEIA · Acervo.** O POST Recalcular pode trocar **123 h/9 h HE50 por 0/0** na 10 paga sem TXT. Cartório, cron do retrato e regerador também deixam passar o histórico. O risco da 10 é legado e fica igual. A obra melhora o veto na 11 elegível, mas o aval exige preservar os quatro gravados também antes da 11. O dado confirma col599 pago, sem prova de regravação. `app/ponto/views.py:1276`, `app/ponto/services/fechamento.py:39–51`, `app/ponto/services/fechamento.py:1014`, `app/ponto/tests/test_par_pelo_turno_acervo.py:69`, `app/ponto/services/cartorio.py:1306`, `app/folha/management/commands/lavrar_retrato_folha.py:81`, `app/folha/management/commands/regerar_txt_dominio.py:129`, `x_04_aval.txt:3`, `x_saida_casos.txt:144`
-2. **FILA · TXT e mensal em estados diferentes.** O POST monta **200** do recálculo, carimba o mensal de **1,25 h** e o regerador monta **125** do gravado. A separação das fontes e o risco desse vetor ficam iguais à base. A obrigação desta fatia é provar transporte e veto. A coerência dos valores fica com **ESTRUTURA**, na fatia **TXT pela lavra** da PAR. A invalidação por mudança de insumo já está em `PORTA-EXPORT-FOTO-NAO-INVALIDA`. `app/folha/views.py:190–196`, `app/folha/views.py:224–240`, `app/folha/management/commands/regerar_txt_dominio.py:91`, `app/folha/porta_export.py:1501–1517`, `app/docs/BACKLOG.md:2505`, `app/docs/BACKLOG.md:3323`, `x_07_leis.txt:1`
-3. **BLOQUEIA · Consulta sem resposta.** Recalcular preserva **8 h HE100** e tenta avisar o DP, mas `pauta_pago_x_devido_exportada` usa a leitura que pode publicar **0 h** no novo C9. O aborto por devido ausente é legado. O zero desse ramo e a perda do aviso exigido bloqueiam. O número da base na mesma falha fica [nao verificado]. O terceiro lado da Pauta da 09 já saiu por aval. `app/ponto/services/fechamento.py:1014–1026`, `app/ponto/services/fechamento.py:1427`, `app/ponto/motor_calculo_v2.py:3372–3374`, `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:156–165`, `x_06_aval_pauta_09_b.txt:1`, `x_07_leis.txt:1`
-4. **BLOQUEIA · Teto no carimbo.** O clique dispara o selo, que soma o comparador legado às falhas. A nova partição faz a conta acusar **30 > 0**; o contrato reserva essa conta ao diagnóstico nesta fatia. `app/folha/porta_export.py:648–653`, `app/folha/porta_export.py:775–779`, `app/folha/porta_export.py:1542–1556`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:219–220`, `x_07_leis.txt:1`
-5. **BLOQUEIA · Publicação do pagamento fora da trava.** O job do holerite pode marcar a 11 paga depois da última checagem e antes da escrita mensal. A janela é legada, mas passa a admitir valores novos da PAR. A aprovação individual já restringe a escrita aos campos de aprovação. Leitura pré-trava, lote e reabertura são saldo de **ESTRUTURA**, no `MAPA-TRAVAS`; o marco pago tem dono em `COMPETENCIA-PAGA-UM-JUIZ`. `app/holerite/management/commands/processar_lote_holerite.py:124–147`, `app/ponto/services/fechamento.py:1174`, `app/ponto/services/fechamento.py:1436–1448`, `app/ponto/services/fechamento.py:1657–1707`, `app/ponto/views.py:1503`, `app/docs/BACKLOG.md:2196`, `app/docs/BACKLOG.md:2524`, `x_04_aval.txt:3`
-6. **BLOQUEIA · `NOVO` sem emissão.** `regerar_txt_dominio --aplicar` grava antes do registro. A escrita antecipada é legada, mas o segundo veto é novo. Na virada do dia, pode sobrar **1 `NOVO` e 0 registros**, quando são devidos **0 e 0**. O POST marca rollback. O teste troca a aprovação real por mock. `app/folha/management/commands/regerar_txt_dominio.py:102–133`, `app/folha/porta_export.py:1461`, `app/folha/models.py:185–188`, `app/folha/views.py:280–285`, `app/folha/tests/test_porta_do_export.py:690–701`
-
-**TXT em produção.** Um dia pode barrar **a emissão inteira da empresa na competência**. Desde 11/2026, basta um `Motor12x36ComEscala`, ciclo `12x36`, em `19h–07h`, com previsto de 720 min, janela de saída ativa, saída às `07h30` autorizada, sem pausa e com intra indenizável. Com intervalo declarado zero, a base legada da saída autorizada dá **750 − 720 = 30** e passa por esse teto. A partição nova dá **720 − 720 = 0** no teto e publica **30 min de HE50**. Também há veto novo por prova de HE ausente e por competência elegível já entregue ou paga. Nenhum TXT errado que a base recusava foi demonstrado como aceito pela obra. **125 e 200** com o mesmo verde expõem a brecha legada de valor. Frequência em produção [nao verificado]. `app/ponto/motor_calculo_v2.py:899–905`, `app/ponto/motor_calculo_v2.py:2063–2070`, `app/ponto/motor_calculo_v2.py:2173–2193`, `app/folha/porta_export.py:355–370`, `app/folha/porta_export.py:775–779`, `app/folha/porta_export.py:1495–1517`, `app/folha/views.py:190–240`
-
-Segurar a obra prolonga a HE descontada por par e adia a correção de jornada e noturno. Para a 10 e para o par **200/125**, esperar sem corrigir suas origens deixa a exposição igual. Os vetos e os deltas novos justificam segurar este hash. `app/docs/CORTES.md:653–654`, `app/docs/BACKLOG.md:2432`, `CLAUDE.md:162–167`, `app/ponto/services/fechamento.py:1014`, `app/folha/views.py:190–240`
-
-**Brief da volta · CENSO FECHADO**
-
-```text
-leitores:
-- app/ponto/services/fechamento.py:1014
-- app/ponto/services/fechamento.py:1912
-- app/pautas/management/commands/pauta_pago_x_devido_exportada.py:156
-- app/folha/porta_export.py:374
-- app/folha/porta_export.py:648
-- app/folha/porta_export.py:1489
-escritores:
-- app/ponto/services/fechamento.py:1436
-- app/ponto/services/fechamento.py:1730
-- app/ponto/services/dia_pago.py:398
-- app/ponto/services/dia_pago.py:572
-- app/ponto/services/dia_pago.py:722
-- app/ponto/services/cartorio.py:2221
-- app/ponto/portas/regen_exportada.py:266
-- app/folha/management/commands/lavrar_retrato_folha.py:86
-- app/holerite/management/commands/processar_lote_holerite.py:125
-- app/pautas/management/commands/pauta_pago_x_devido_exportada.py:60
-- app/ponto/services/fechamento.py:1657
-- app/folha/views.py:267
-- app/folha/models.py:178
-- app/folha/management/commands/regerar_txt_dominio.py:109
-```
-
-**DECISÕES**
-
-1. Vetar na origem, antes da primeira escrita, pelo marco entregue **ou** pago e com alcance histórico. **RED** — 10 paga sem TXT preserva **123 h/9 h HE50**, ata e retrato intactos, **0 novas emissões**. **Mutante** — exigir versão 6 para vetar. `x_04_aval.txt:3`, `app/ponto/services/fechamento.py:1014`, `app/ponto/tests/test_par_pelo_turno_acervo.py:69`
-2. Propagar a consulta indisponível pelo fechamento à Pauta existente, com motivo, batidas e escala. Seguir o lote e devolver erro de publicação por colaborador. **RED** — C9 de **540 min**, **8 h HE100** preservadas, devido indisponível, **1 aviso DP**, segundo colaborador processado. **Mutante** — converter `None` em `{}`. `app/ponto/services/fechamento.py:1018–1026`, `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:156–165`, `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:200–235`
-3. Na medição elegível, deixar o teto como diagnóstico e exigir dia, base e estado com lastro, inclusive quando a coleção vier vazia. **RED** — **30 min HE50** liberam o TXT; o mesmo lote sem publicação exigida veta. **Mutante** — somar o teto elegível às falhas. `app/folha/porta_export.py:374–392`, `app/folha/porta_export.py:648–653`, `app/folha/porta_export.py:775–779`
-4. Serializar a publicação do pagamento com o escritor financeiro pela trava da empresa. **RED** — se o pagamento comita primeiro, ficam **8 h HE100**, com **0 relavras**. **Mutante** — publicar só sob a trava do lote. `app/holerite/management/commands/processar_lote_holerite.py:124–147`, `app/ponto/services/fechamento.py:1141–1176`
-5. Fechar o veto no registro e publicar `NOVO` de um apply só após commit. **RED** — recusa tardia, inclusive na virada, deixa **0 `NOVO`, 0 exportações, 0 aprovações e 0 trilhas novas**, usando aprovação real no POST. **Mutante** — publicar `NOVO` antes de registrar. `app/folha/management/commands/regerar_txt_dominio.py:102–133`, `app/folha/models.py:185–198`, `app/folha/views.py:267–285`
-
-**Motor:** nenhuma decisão precisa alterá-lo. A foto, a partição e as faixas já estão publicadas. **Contagem que mudaria a decisão: nenhuma.** O impacto de HE, noturno e banco em 11/12 continua devido antes do pouso e está [nao verificado]. `app/ponto/services/fechamento.py:483–489`, `app/ponto/motor_calculo_v2.py:2163–2195`, `app/docs/LEIS.md:138`, `app/docs/LEIS.md:159`, `x_04_aval.txt:4`
-
-_3271 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3272 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
