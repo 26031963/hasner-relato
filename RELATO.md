@@ -5359,6 +5359,8 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 21:25 colhido PAR-PELO-TURNO logs/PAR-PELO-TURNO/brief_v6_2/r.rc (21:23 rc=0): brief da volta 2 pronto, 0 pergunta de lei; linhas do motor liberadas pelo `!` COMBOIO-PELA-REGRA-1012-2130 e pelo HE-12X36-1212-1530; a trava de escrita em competencia exportada e paga fica para a volta 3, antes do pouso
 - 21:25 DESPACHO PAR-PELO-TURNO: volta 2 das duas leis -> Codex construtor (construtor_v6_2) | gabarito de 599, 788 e 992, que a leitura anterior nao alcancou -> Codex leitura (gabarito_v6_2b)
 - 21:25 PUXADA PAR-PELO-TURNO -> vaga de construtor Codex
+- 21:28 colhido O143 logs/O143/construtor_c3/r.rc (21:24 rc=0): c3 = ebc8f96fd (copia de trabalho), os tres bloqueios do verif_c2 curados na entrega; recorte com 37 mutantes e verif_c3 encadeado
+- 21:28 colhido LOST-UPDATE-AUSENCIA logs/LOST-UPDATE-AUSENCIA/inteira_j1/r.rc (21:25 rc=0): inteira verde, 20.210 testes em 40e8475a7; a main andou com a RC1-1 (migracao), entao a juncao j2 = f894c9b23, mesmo diff sobre bfe07657d, vai a inteira de novo porque a arvore certificada e a que pousa; opus final espera o verif_c11
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
