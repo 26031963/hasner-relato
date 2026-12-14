@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 14/12/2026 05:27:11.** Transcript: `eac92a5d-7de1-48c0-ab56-cbd4a6b3cdf2.jsonl` (65.5 MB). Acoes na janela: **1027**.
+**Medido em 14/12/2026 05:29:46.** Transcript: `eac92a5d-7de1-48c0-ab56-cbd4a6b3cdf2.jsonl` (65.5 MB). Acoes na janela: **1030**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 05:29:42 | Bash | Marcar a colheita e esperar o próximo resultado | `cd /home/ronald/saas-hasner; sed -i "/^- DESPACHO API-RETIDOS-ROTULO: construtor_c1/i - $(date +%H:%M) colhido ACORDA-NA-PORTA-USO recorte_j18/r.rc (05:29 rc=0): 29 selos, 0 vermelho, 0 mutante vivo; verif_j18 abriu sozinho." app/docs/RELATO.md; ls logs/ACORDA-NA-PORTA-USO/verif_j18; head -3 logs/ACORDA-NA-PORTA-USO/PROXIMO.md \| cut -c1-250; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; pyt ...` |
+| 05:29:38 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/API-RETIDOS-ROTULO; cat $D/construtor_c1/lanca.sh; echo "== brief"; cat $D/construtor_c1/brief.md; W=/home/ronald/wt-codex-api-retidos-rotulo-051539; echo "== erro"; grep -nE -A12 "^(ERROR\|FAIL): " $D/recorte_c1/candidata.log \| grep -vE "^--$" \| cut -c1-300 \| head -60; echo "== comando/limbo"; grep -nE "def _comando\|def test_P4_limbo_de_irma\|def test_mutan ...` |
+| 05:29:28 | Bash |  | `cd /home/ronald/saas-hasner; cat /tmp/claude-1001/-home-ronald-saas-hasner/5cf47e5b-517f-4db3-8ad6-fe5716ed75e1/tasks/blgeudufz.output; python3 bin/rc_sem_colher.py; echo "juiz=$?"; find logs -mindepth 2 -name 'r.rc' -mmin -7 2>/dev/null \| while read f; do echo "$f $(cat $f) \| $(head -1 $(dirname $f)/r.md 2>/dev/null \| cut -c1-400)"; done; echo "== 15b"; cat logs/PAR-PELO-TURNO/recorte_v6_15b/r ...` |
 | 05:26:29 | Bash |  | `cd /home/ronald/saas-hasner; sed -i '1,6s/CLEAR devido desde [0-9:]*/CLEAR devido desde 05:26/' app/docs/RELATO.md; head -1 app/docs/RELATO.md \| cut -c1-200; echo "== 15b"; cat logs/PAR-PELO-TURNO/recorte_v6_15b/red.txt; python3 bin/rc_sem_colher.py; echo "juiz=$?"; date` |
 | 05:26:17 | Bash |  | `cd /home/ronald/saas-hasner; sed -i "1a - 14/12 $(date +%H:%M): sobram K9, HJ-091 e FRAC5 (avisos ao DP) e as 204 da RAIZ d; nada aqui abre construtor; os avisos entram no marco da API-RETIDOS-ROTULO -- travada por: logs/API-RETIDOS-ROTULO/recorte_c1/r.rc" logs/FILA-LIVRE/PROXIMO.md; python3 bin/rc_sem_colher.py; echo "juiz=$?"; date` |
 | 05:26:14 | Bash |  | `cd /home/ronald/saas-hasner; cat logs/FILA-LIVRE/PROXIMO.md \| cut -c1-1500 \| head -20; ls -lat logs/FILA-LIVRE \| head -8; echo "== vagas"; python3 bin/codex_vagas_estado.py 2>&1 \| head -12; date` |

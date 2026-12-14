@@ -5730,7 +5730,9 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - PUXADA API-RETIDOS-ROTULO -> vaga 3 (05:15): junto vao BACKFILL-ATO-DO-DIA-REABRIR, E3-RESTO-I3a e E3-RESTO-I3b, todos saida simples ja decidida; K9, HJ-091 e FRAC5 (avisos ao DP) ficam para a fatia seguinte
 - 05:24 colhido PAR-PELO-TURNO construtor_v6_15b/r.rc (05:24 rc=0): emissao do TXT curada nos quatro pontos (B1, isencao sem resposta, B2, B4), nada rodado; diff em conferencia, falta o recorte com cinco mutantes.
 - 05:25 colhido API-RETIDOS-ROTULO construtor_c1/r.rc (05:25 rc=0): codigo e testes entregues, nada rodado; diff em conferencia, expectativas antigas de test_e4b_classe_e_memoria.py a conferir.
+- 05:29 colhido ACORDA-NA-PORTA-USO recorte_j18/r.rc (05:29 rc=0): 29 selos, 0 vermelho, 0 mutante vivo; verif_j18 abriu sozinho.
 - DESPACHO API-RETIDOS-ROTULO: construtor_c1 -> Codex construtor
+- DESPACHO API-RETIDOS-ROTULO: construtor_c2 -> Codex construtor (PUXADA, so teste)
 - DESPACHO PAR-PELO-TURNO: construtor_v6_15a -> Codex construtor
 - DESPACHO PAR-PELO-TURNO: construtor_v6_15b -> Codex construtor
 - 05:14 PAR-PELO-TURNO: DECIDIDO PELA LEI PRINCIPIO 7b e aval PAR-REDUZ-1312-1945: reduzir (logs/PAR-PELO-TURNO/decisao_v6_15.md); o desconto novo da pausa curta sai, A3 nao procede, A7 e portao do pouso | contestavel
