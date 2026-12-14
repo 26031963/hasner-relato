@@ -1,7 +1,358 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 21:43** · publicado em **13/12/2026 21:46** (UTC-3)
+> Ultima resposta processada: **13/12/2026 21:49** · publicado em **13/12/2026 21:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 21:49 · sessao 59dc101ae478 · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: bloqueia 3 | proximo: conferir os REDs e a lavra em base de teste | onde: app/ponto/tests/test_par_pelo_turno_v6_volta2.py:32
+
+Escrevi a candidata na cópia a partir de `f07a836191c62838bf8cea66199bc2f39836bcb2`. A versão HE 6 entra na competência empresarial 11/2026. A fábrica exige classe exata `Motor12x36ComEscala` e ciclo `12x36`. A impressão do cartório continua lendo a versão pelo assunto `cartorio`. Os dois testes da volta 1 conservam suas expectativas. [Fábrica](/home/ronald/wt-codex-par-pelo-turno-212600/app/core/regua_cct.py:428) · [Cartório](/home/ronald/wt-codex-par-pelo-turno-212600/app/ponto/services/cartorio.py:162) · [Fronteira](/home/ronald/wt-codex-par-pelo-turno-212600/app/ponto/tests/test_par_pelo_turno_fronteira.py:473) · [Acervo](/home/ronald/wt-codex-par-pelo-turno-212600/app/ponto/tests/test_par_pelo_turno_acervo.py:123)
+
+A sonda em memória observou **C37 HE 120/240**, **C28 N 1.500 com prorrogação e 480 sem**, **C9 fechado em 540**, corte em **26 h + 1 s** e base de banco de **244 min** na figura sem C9. Executou também a pausa declarada da ata e os dois fechos auxiliares. Os 17 arquivos passaram na análise sintática e o `git diff --check` passou. As execuções Django ficaram **[nao verificado]**. `manage.py:11` · `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:60,81,117,161,172,184`
+
+### Casos e resultados
+
+| Caso | Caminho | Etiqueta | Esperado na raia | Esperado na main | Candidata |
+|---|---|---|---|---|---|
+| D1 · porta e corte 21–20 | Régua → fábrica → juiz. `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:32` | `regra_vigente` | A versão é fornecida como consulta por dia. Ordem e virada [nao verificado]. `raia/app/core/regua_cct.py:437,462` | Outubro em v4. Os dois caminhos elegíveis ainda sem v6. `app/ponto/services/cartorio.py:162` | Asserções escritas para as duas entradas da fábrica, simples, 6x1, versão ausente e corte. Execução [nao verificado]. |
+| D2 · P12 e falha | Espelho → duas fatias com a mesma instância → Gestão. `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:201,275` | `regra_vigente` | Foto tardia descrita no anexo. `x_casos_e_itens.md:54` | O carregador é acionado pela janela do par. `app/ponto/motor_calculo_v2.py:1828` no hash-base | Teste cobra `240/0/30 → 270/30/0` nas duas fatias e recusa automática somente com consulta respondida. Execução [nao verificado]. |
+| D3 · C9, 26 h e pausa da ata | Juiz e adaptador. `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:81,172,184` | `regra_vigente` | Fechado com C9 em 540. `raia/app/ponto/turnos.py:1613` | Em memória, 540 separado pelo teto diário. `app/ponto/turnos.py:1453` no hash-base | Em memória, 540 fechado com C9, 26 h fecha e 26 h + 1 s separa. Pausa declarada e fechos auxiliares observados. |
+| D4 · C04, C05, C38 e vão de 345 | Juiz → dia financeiro. `app/ponto/tests/test_par_pelo_turno_fronteira.py:426` · `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:101,148` | `regra_vigente` | Borda exata de feriado [nao verificado]. | Borda legada inclusiva. `app/ponto/motor_calculo_v2.py:2667` no hash-base | Teste cobra feriado em `359:59`, `360:00` e `360:01`, além de `23:30 → 05:15` com saída financeira às 23h. Execução [nao verificado]. |
+| D5 · C28 e fragmentação | Partição → noturno → Gestão. `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:117,130` | `regra_vigente` | União prevista pela implementação da raia. `raia/app/ponto/motor_calculo_v2.py:105,117` | Em memória, a soma com prorrogação dá N1.560. `app/ponto/motor_calculo_v2.py:82` no hash-base | Em memória, N1.500 ou N480, com fatores 1 e 8/7. Teste da ponta cobra 70 s consolidados em 1 min. Execução Django [nao verificado]. |
+| D6 · C37 e banco 244 | Fábrica → pares → HE → mensal e `DiaPago`. `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:60,161,249` | `regra_vigente` | HE120/240 se a raia conservar os dois pares e alimentar a versão. `raia/app/ponto/motor_calculo_v2.py:3315,3331` | Em memória, HE240/0 por par. `app/ponto/motor_calculo_v2.py:3147` no hash-base | Em memória, HE120/240, N360 e T244 na figura sem C9. Lavra e idempotência [nao verificado]. |
+| D7 · C9 com dobra | CCT → mensal, calculador, `DiaPago`, lista e snapshot. `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:323` | `regra_vigente` | A lista ainda apresenta o fechado como separado. `x_casos_e_itens.md:66` | Separação legada pelo teto. `app/ponto/turnos.py:1453` no hash-base | Fixture cobra T540, HE100 zero antes do `sim`, HE100 540 após a decisão e os mesmos IDs no snapshot. Execução [nao verificado]. |
+| D8 · 4d, O85 e acervo | Fronteira, lavra e portas de leitura. `app/ponto/tests/test_par_pelo_turno_fronteira.py:179` · `app/ponto/tests/test_par_pelo_turno_acervo.py:123` · `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:362` | `compatibilidade_temporaria` | REDs e controles comparativos [nao verificado]. | Expectativas existentes da volta 1. | Teste novo cobra crédito único do par atribuído à véspera elegível. Execução comparativa [nao verificado]. |
+
+### Bloqueios para a conferência
+
+1. **Django indisponível na cópia.** O comando parou ao importar `django.core`, antes de alcançar as fixtures. Ficam pendentes a sequência raia → main → candidata, o RED-CERTO pela porta real e a persistência de mensal, `DiaPago` e snapshot. O caso de dobra em folga precisa de prova própria pelo caminho de `particionar_ft`. `manage.py:11` · `app/ponto/calculador/regras.py:398` · `app/ponto/services/dia_pago.py:139,394` · [nao verificado]
+2. **Selo anterior fora da lista de escrita.** `test_o219_versao_da_regra.py` exige que `REGRA_VERSOES` seja exatamente a tupla de cinco versões. A declaração exigida pelo brief acrescenta a sexta e preserva a seleção da versão 5 para o cartório. O selo precisa conferir o conteúdo por assunto. `app/ponto/tests/test_o219_versao_da_regra.py:79` · `app/ponto/services/cartorio.py:162,305`
+3. **Gabaritos combinados e pontos do motor pendentes.** Para col278 falta confirmar o grupo, a partição e a decisão aplicada. Para col442 falta o destino financeiro do primeiro fechado. Para col570 faltam envelope, C9 e split noturno. Para col820 faltam o crédito do primeiro par e a composição por vínculo. Para col876 falta confirmar a foto e o grupo da candidata. Para col599, col788 e col992 faltam as publicações completas de destino, incluindo o terceiro fechado de col788 e a partição de col992. No motor, a linha **3073 do hash-base** ainda precisa de conferência para o caso de pausa na entrada autorizada com fim da base igual ao fim creditado. A extensão posicional de dois abertos e a publicação completa do trecho fechado em turno aberto também ficam pendentes. `x_gabarito_e_limites_do_motor.md: seção 1` · `x_saida_casos.txt:161` · `app/ponto/motor_calculo_v2.py:3073,2783–2857` no hash-base · [nao verificado]
+
+### Mutantes
+
+Os trechos abaixo estão em formato `git apply --unidiff-zero`, a partir da raiz da cópia. Cada hunk é uma mutação independente e foi conferido com `git apply --check`. A sonda em memória observou os efeitos dos mutantes de **26 h + 1 s**, **união noturna** e **faixa de 120**. A execução dos outros mutantes pelos testes Django está [nao verificado]. `app/ponto/turnos.py:1504` · `app/ponto/motor_calculo_v2.py:123,2157`
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -123 +123 @@
+-    return _uniao_de_trechos(janelas)
++    return tuple(janelas)
+@@ -903 +903 @@
+-        if type(self) is Motor12x36ComEscala and getattr(tipo_escala, 'tipo_ciclo', None) == '12x36':
++        if isinstance(self, Motor12x36):
+@@ -906 +906 @@
+-            self.he_por_jornada = versao_he is not None and versao_he >= VERSAO_HE_POR_JORNADA
++            self.he_por_jornada = True
+@@ -2157 +2157 @@
+-            saldo_50 -= p.minutos_extra_50
++            saldo_50 = 120.0
+@@ -2697 +2697 @@
+-            foto = getattr(self, '_foto_he_da_passagem', Ellipsis)
++            foto = Ellipsis
+@@ -2891 +2891 @@
+-                        data_jornada = dia_da_virada
++                        data_jornada = _prev_dj
+@@ -2892,2 +2892 @@
+-                    elif not cobertura and not (
+-                            self.he_por_jornada and _gap_h == 6 and self.eh_feriado(_prev_dj)):
++                    elif not cobertura:
+@@ -2912 +2912,2 @@
+-            _prev_fim = localizar(saida_julgada) if saida_julgada else None
++            _prev_fim = (self._janela_do_par(entrada_local, localizar(saida))[1]
++                         if self.he_por_jornada and saida else localizar(saida_julgada))
+@@ -3082 +3082 @@
+-                self._apurar_he_por_jornada(dia, pares)
++                pass
+@@ -3086 +3086 @@
+-                    saldo = p.minutos_trabalhados - p.minutos_extra
++                    saldo = _trabalhado_da_base_da_he(p) - p.minutos_extra
+@@ -3293 +3293 @@
+-            periodo.he_retida_c9 = periodo.c9 is not None and estado != 'autorizado'
++            periodo.he_retida_c9 = False
+--- a/app/core/regua_cct.py
++++ b/app/core/regua_cct.py
+@@ -443 +443 @@
+-    kwargs['versao_he'] = versao_para(competencia_he or competencia,
++    kwargs['versao_he'] = versao_para((competencia_he or competencia).replace(day=1),
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1116 +1116 @@
+-        teto_s = ENVELOPE_FECHO_SEGUNDOS if teto_do_dia_sinaliza else _teto_s_da_jornada(marcos, cont_max_s)
++        teto_s = _teto_s_da_jornada(marcos, cont_max_s)
+@@ -1210 +1210 @@
+-        teto_s = ENVELOPE_FECHO_SEGUNDOS if teto_do_dia_sinaliza else _teto_s_da_jornada(marcos, cont_max_s)
++        teto_s = _teto_s_da_jornada(marcos, cont_max_s)
+@@ -1503 +1503 @@
+-                if teto_do_dia_sinaliza:
++                if False:
+@@ -1504 +1504 @@
+-                    _teto_fecho, _do_dia_fecho = ENVELOPE_FECHO_SEGUNDOS, False
++                    _teto_fecho, _do_dia_fecho = ENVELOPE_FECHO_SEGUNDOS + 1, False
+@@ -1610 +1610 @@
+-                         papel_por_minuto=papel_por_minuto, teto_do_dia_sinaliza=teto_do_dia_sinaliza)
++                         papel_por_minuto=None, teto_do_dia_sinaliza=teto_do_dia_sinaliza)
+--- a/app/ponto/janela_he.py
++++ b/app/ponto/janela_he.py
+@@ -219 +219 @@
+-            ponta['segundos'] += segundos
++            ponta['segundos'] += round(segundos / 60) * 60
+--- a/app/ponto/services/ponta_pequena.py
++++ b/app/ponto/services/ponta_pequena.py
+@@ -100,2 +100 @@
+-            tot['consulta de HE indisponível'] += 1
+-            continue
++            _m = 25
+--- a/app/ponto/calculador/alimentacao.py
++++ b/app/ponto/calculador/alimentacao.py
+@@ -637 +637 @@
+-            rubricas_motor=rubricas_motor.get(k),
++            rubricas_motor=None,
+--- a/app/ponto/services/teto_na_lista.py
++++ b/app/ponto/services/teto_na_lista.py
+@@ -114 +114 @@
+-                        **({'estado': p['estado'], 'entrada_id': p['entrada'].pk, 'saida_id': p['saida'].pk}
++                        **({'estado': 'separado', 'entrada_id': p['entrada'].pk, 'saida_id': p['saida'].pk}
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -460,0 +461,2 @@
++            if _campo == 'periodos':
++                _ja.extend(_valores)
+@@ -1062 +1062 @@
+-            if marcas_he:
++            if False:
+```
+
+Pauta, quatro vetos de escrita, portão TXT, registros do pouso e impacto das competências 11 e 12 seguem para a volta 3. A guarda existente continua restrita e a leitura do acervo é a prova prevista nesta volta. `x_contrato_v6.md: seção Voltas` · `app/ponto/services/fechamento.py:39` · `app/ponto/tests/test_par_pelo_turno_acervo.py:123`
+
+## 13/12 21:49 · sessao 395a34b11b02 · FILA-LIVRE · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: medir os rastros na sombra | onde: app/chamados/reconciliador.py:1976
+
+**1. Estoque vazio.** Não prova que ninguém foi atingido. O seletor só vê pergunta sem destino, sem carimbo e com disputa aberta. A emissão e o caminho da batida chamam a mesma porta. Uma costura bem-sucedida ou um carimbo c1 já tira a pergunta desse estoque. O anexo mostrou vazio para as empresas 2, 3 e 4 de 10 a 12/2026. Setembro e o total de escritas passadas ficam [nao verificado]. (`app/chamados/reconciliador.py:1755`, `app/chamados/reconciliador.py:1857`, `app/chamados/services/disputa_emissao.py:469`, `app/ponto/signals.py:242`, `x_saida_5.txt:3`)
+
+**2. Rastros gravados.**
+
+| Ramo | O que fica |
+|---|---|
+| Destino vivo | FK `chamado_destino`, `data_evento` se a pergunta estava sem dia, e `veredito_lavrado`, `julgado_em`, `janela_expira_em`. A mudança acorda o outbox da célula. A auditoria `religar_celula_da_pergunta` aparece quando a FK da **célula** passa de nula a preenchida. O save comum do destino fica sem auditoria própria. (`app/chamados/services/fio.py:1088`, `app/chamados/services/fio.py:1172`, `app/chamados/services/fio.py:1252`, `app/chamados/signals.py:267`) |
+| HIST | A mesma costura, seguida do S128. O laço do destino pula a pergunta que o C7 dá por trancada. Quando carimba, grava a via do fato, o instante e o autor, relavra o veredito e, se houver texto e couber, grava resposta/validação e seus atos em `DecisaoPergunta`. O S128 também pode fechar disputa ou carimbar pergunta sem credor em outro laço, com trilha própria. A cerca da entregue pode desfazer a costura junto com o fecho. (`app/chamados/reconciliador.py:2002`, `app/chamados/services/disputa_emissao.py:2196`, `app/chamados/services/disputa_emissao.py:2265`, `app/chamados/services/disputa_emissao.py:2312`, `app/chamados/models.py:3740`, `app/chamados/models.py:3783`) |
+| c1 | `via_resolucao='sem_turno_aberto'`, `materializada_em` e `materializada_por`. Essa chamada só grava o carimbo. Se a disputa fechar, ficam `fechada_em`, autor, resolução e auditoria `disputa_fechada`. O C6 dá a pergunta por morta quando lê a tranca, e o c1 usa essa resposta para seguir até o carimbo. (`app/chamados/reconciliador.py:402`, `app/chamados/juizes.py:1634`, `app/chamados/models.py:3665`, `app/chamados/models.py:3753`, `app/chamados/models.py:2333`) |
+| c2 | No nascimento ficam `criado_em`, `contexto_json.data_turno`, `origem='reconciliador_c2'` e a trilha `nascimento_chamado`. No renascimento, a transição e a nota datada são da porta genérica, compartilhada com outros emissores. Se a costura passar, grava os campos do primeiro ramo e pode religar a célula. O chamado pode já ter sido gravado quando a costura retorna recusa. (`app/chamados/reconciliador.py:879`, `app/chamados/reconciliador.py:1100`, `app/chamados/reconciliador.py:1144`, `app/chamados/models.py:80`, `app/chamados/models.py:306`, `app/chamados/models.py:1038`, `app/chamados/models.py:1088`, `app/chamados/models.py:1840`) |
+
+**Tranca no instante.** Dá para confirmar casos com assinatura do ramo, dia identificável e carimbo dentro do último intervalo de tranca preservado. Para a costura simples, a FK pode vir do nascimento da pergunta e `julgado_em` pode ser sobrescrito por outra lavra. Retrancar também sobrescreve `fechado_em` e limpa `reaberto_em`. O melhor teto **do acervo rastreável** é a união dos pares pessoa–dia compatíveis com os rastros e com uma competência que conserva registro de tranca, incluindo as reabertas. Pessoas com dia indeterminado entram à parte. O teto histórico de toda a produção fica [nao verificado]. (`app/chamados/services/disputa_emissao.py:454`, `app/chamados/veredito_lavrado.py:283`, `app/ponto/services/fechamento.py:1714`, `app/ponto/services/fechamento.py:1743`, `app/ponto/views.py:1567`)
+
+**3. Entrada de obra.**
+
+- **Já faz?** Parcialmente. O S128 protege o carimbo no laço do destino. O C7 limita o alcance novo, mas o HIST em dia trancado volta ao casamento antigo por igualdade, e o c1 ainda pode carimbar. A guarda de alcance novo do c2 só é exigida para os motivos fora de `MOTIVOS_C1`. (`CLAUDE.md:233`, `app/chamados/reconciliador.py:1000`, `app/chamados/reconciliador.py:1098`, `app/chamados/reconciliador.py:1950`, `app/chamados/reconciliador.py:1964`, `app/chamados/services/disputa_emissao.py:2198`)
+- **Quanto afeta?** Pessoas, dias e efeito em dinheiro exportado [nao verificado]. O número de pessoas e dias fica para a sonda. (`CLAUDE.md:235`, `app/docs/BACKLOG.md:954`)
+- **Cabe na origem?** Sim. A emissão e a batida convergem em `reatar_pergunta_orfa`. O encaixe é reaproveitar o juiz de tranca antes da primeira escrita de cada ramo, com o dia do fato daquele ramo. No HIST isso precisa ocorrer antes da costura, pois o S128 vem depois. (`CLAUDE.md:236`, `app/chamados/services/disputa_emissao.py:469`, `app/chamados/reconciliador.py:1883`, `app/chamados/reconciliador.py:2002`, `app/chamados/juizes.py:1161`)
+
+**4. Sonda.** O bloco emite só agregados. `certo` exige assinatura direta de c1 ou nascimento c2, instante dentro do último intervalo gravado e ausência de toque reconhecido pelo juiz. `incerto` inclui o restante do teto rastreável. A competência usa o corte e a empresa do cadastro da foto. A atribuição histórica em caso de transferência ou mudança de corte fica [nao verificado]. O executável `bin/sonda_leitura.sh --sombra <arquivo.py>` cria temporário e registra a execução em log local. A sonda ficou no chat e sua execução está [nao verificado]. (`app/ponto/janelas.py:72`, `app/colaboradores/views.py:1467`, `app/chamados/juizes.py:1243`, `app/chamados/juizes.py:1413`, `bin/sonda_leitura.sh:56`, `bin/sonda_leitura.sh:216`, `bin/sonda_leitura.sh:248`)
+
+```python
+import logging
+from collections import Counter, defaultdict
+from datetime import date
+
+from django.db import connection, transaction
+from django.db.models import Case, CharField, Exists, OuterRef, Q, When
+from django.db.models.fields.json import KeyTextTransform, KeyTransform
+
+from chamados.catalogo.modulos import MOTIVOS, MOTIVOS_APOSENTADOS
+from chamados.juizes import _admin_tocou_os_dias_depois, dias_trancados
+from chamados.models import ChamadoColaborador, FollowupChamado, PerguntaDisputa
+from chamados.reconciliador import _MOTIVOS_REATAVEIS
+from chamados.services.fio import ACAO_RECHAVEAR
+from colaboradores.models import Colaborador, Empresa
+from core.models import LogAuditoria
+from escala.models import CelulaDia
+from ponto.janelas import janela_atual
+from ponto.models import PeriodoFechado
+
+ANO, MESES = 2026, (9, 10, 11, 12)
+C1 = PerguntaDisputa.VIA_SEM_TURNO_ABERTO
+C2 = "reconciliador_c2"
+RELIGAR = "religar_celula_da_pergunta"
+erros = Counter()
+
+
+def data(raw):
+    if raw in (None, "", "None"):
+        return None
+    try:
+        return raw if isinstance(raw, date) else date.fromisoformat(str(raw)[:10])
+    except (TypeError, ValueError) as exc:
+        erros[type(exc).__name__] += 1
+        return None
+
+
+def consultar(juiz, itens):
+    respostas = []
+    for inicio in range(0, len(itens), 500):
+        lote = itens[inicio:inicio + 500]
+        try:
+            with transaction.atomic():
+                resultado = juiz(lote)
+        except Exception as exc:
+            erros[type(exc).__name__] += 1
+            resultado = [None] * len(lote)
+        respostas.extend(resultado)
+    return respostas
+
+
+def medir():
+    empresas = Empresa.objects.only("pk", "dia_inicio_competencia").in_bulk()
+    colabs = Colaborador.objects.only("pk", "empresa").in_bulk()
+    for c in colabs.values():
+        if c.empresa_id in empresas:
+            c.empresa = empresas[c.empresa_id]
+
+    periodos = {
+        (p.empresa_id, p.mes): p
+        for p in PeriodoFechado.objects.filter(ano=ANO, mes__in=MESES).only(
+            "empresa", "mes", "fechado_em", "reaberto_em"
+        )
+    }
+    pares, provas, sem_dia = defaultdict(set), defaultdict(set), defaultdict(set)
+
+    def registrar(cid, datas, dia_forte=None, instante=None):
+        c = colabs[cid]
+        dias = {d for raw in datas if (d := data(raw)) is not None}
+        if not dias:
+            for mes in MESES:
+                chave = (c.empresa_id, mes)
+                if chave in periodos:
+                    sem_dia[chave].add(cid)
+        for dia in dias:
+            fim = janela_atual(dia, c.empresa)[1]
+            chave = (c.empresa_id, fim.month)
+            if fim.year != ANO or chave not in periodos:
+                continue
+            par = (cid, dia)
+            pares[chave].add(par)
+            pf = periodos[chave]
+            if (dia == dia_forte and instante and pf.fechado_em < instante
+                    and (pf.reaberto_em is None or instante < pf.reaberto_em)):
+                provas[chave].add(par)
+
+    # fio.py:1103 e :1374. A auditoria da célula é compartilhada.
+    mudancas, religacoes = defaultdict(set), defaultdict(set)
+    trilha = LogAuditoria.objects.filter(
+        modelo="PerguntaDisputa", objeto_id__isnull=False,
+        acao__in=(ACAO_RECHAVEAR, RELIGAR),
+    ).order_by()
+    for pid, acao, antes, depois in trilha.values_list(
+        "objeto_id", "acao", "valor_antes", "valor_depois"
+    ).iterator(chunk_size=2000):
+        if acao == ACAO_RECHAVEAR:
+            mudancas[pid].update(((antes or {}).get("data_evento"),
+                                  (depois or {}).get("data_evento")))
+        elif isinstance((depois or {}).get("celula_id"), int):
+            religacoes[pid].add(depois["celula_id"])
+    celulas = dict(CelulaDia.objects.filter(
+        pk__in={pk for ids in religacoes.values() for pk in ids}
+    ).values_list("pk", "data"))
+
+    ref = Case(*(When(motivo=m, then=KeyTextTransform(
+        "data", KeyTransform(m, "disputa__contexto")
+    )) for m in _MOTIVOS_REATAVEIS), output_field=CharField())
+    prefixo = "chamado_destino__"
+    data_catalogo = Case(*(When(
+        **{prefixo + "modulo_origem": modulo},
+        then=KeyTextTransform(spec["chave_data"], prefixo + "contexto_json"),
+    ) for modulo, spec in {**MOTIVOS_APOSENTADOS, **MOTIVOS}.items()
+        if spec.get("chave_data")), output_field=CharField())
+    perguntas = PerguntaDisputa.objects.filter(
+        motivo__in=_MOTIVOS_REATAVEIS, conversa=False,
+    ).filter(
+        Q(chamado_destino__isnull=False)
+        | Q(via_resolucao__in=(C1, "completude_turno", "adesao", "chamado_encerrado",
+                               PerguntaDisputa.VIA_CADASTRO_FOLGA,
+                               PerguntaDisputa.VIA_AUSENCIA_DIA))
+        | Q(disputa__resolucao__startswith="Reconciliador: sem turno aberto no dia;")
+        | Q(pk__in=trilha.values("objeto_id"))
+    ).annotate(ref_sonda=ref, data_catalogo_sonda=data_catalogo).order_by()
+    for pid, cid, dia, cel, destino, via, em, ref_dia, cel_dest, cat, ctx in (
+        perguntas.values_list(
+            "pk", "disputa__colaborador_id", "data_evento", "celula__data",
+            "chamado_destino_id", "via_resolucao", "materializada_em", "ref_sonda",
+            "chamado_destino__celula__data", "data_catalogo_sonda",
+            "chamado_destino__contexto_json__data_turno",
+        ).iterator(chunk_size=2000)
+    ):
+        dias_auditados = [celulas.get(pk) for pk in religacoes.get(pid, ())]
+        dia_c1 = dia if via == C1 and not destino and pid not in mudancas else None
+        registrar(cid, [dia, cel, ref_dia, cel_dest, cat, ctx,
+                       *mudancas.get(pid, ()), *dias_auditados], dia_c1, em)
+
+    # reconciliador.py:880 e models.py:1088. A nota de renascimento é genérica.
+    nota = FollowupChamado.objects.filter(
+        chamado_id=OuterRef("pk"), autor_tipo="sistema",
+        conteudo__startswith="Reaberto: a premissa que originou este chamado voltou a ser",
+    )
+    chamados = ChamadoColaborador.objects.filter(modulo_origem="batida_ausente").filter(
+        Q(contexto_json__origem=C2) | Q(Exists(nota))
+    ).order_by()
+    for cid, origem, ctx, cel, em in chamados.values_list(
+        "colaborador_id", "contexto_json__origem", "contexto_json__data_turno",
+        "celula__data", "criado_em",
+    ).iterator(chunk_size=2000):
+        dia_ctx = data(ctx)
+        dia_c2 = dia_ctx if origem == C2 and (cel is None or cel == dia_ctx) else None
+        registrar(cid, [dia_ctx, cel], dia_c2, em)
+
+    def totais(conjunto, pessoas_sem_dia=()):
+        return {
+            "pessoas": len({cid for cid, _ in conjunto} | set(pessoas_sem_dia)),
+            "dias": len({dia for _, dia in conjunto}),
+            "pessoa_dia": len(conjunto),
+            "pessoas_sem_dia": len(pessoas_sem_dia),
+        }
+
+    for empresa_id in sorted(empresas):
+        for mes in MESES:
+            chave = (empresa_id, mes)
+            universo = sorted(pares[chave])
+            hoje = {
+                par for par, sim in zip(universo, consultar(
+                    dias_trancados, [(colabs[cid], dia) for cid, dia in universo]
+                )) if sim is True
+            }
+            pf = periodos.get(chave)
+            certos = provas[chave] & hoje
+            if pf is not None and pf.reaberto_em is not None:
+                historicos = sorted(provas[chave])
+                tocados = consultar(_admin_tocou_os_dias_depois, [
+                    (colabs[cid], dia, pf.fechado_em) for cid, dia in historicos
+                ])
+                certos = {par for par, tocou in zip(historicos, tocados) if tocou is False}
+            print({
+                "empresa_id": empresa_id, "competencia": f"{mes:02d}/{ANO}",
+                "certo": totais(certos),
+                "incerto": totais(pares[chave] - certos, sem_dia[chave]),
+                "teto_rastreavel": totais(pares[chave], sem_dia[chave]),
+                "trancado_hoje_C7": totais(hoje),
+            })
+
+
+nivel = logging.root.manager.disable
+try:
+    logging.disable(logging.CRITICAL)
+    with transaction.atomic(durable=True):
+        with connection.cursor() as cursor:
+            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+        medir()
+except Exception as exc:
+    erros[type(exc).__name__] += 1
+    print({"medicao_interrompida": True})
+finally:
+    logging.disable(nivel)
+    print({"erros_por_classe": dict(sorted(erros.items()))})
+    print("SONDA_COMPLETA")
+```
 
 ## 13/12 21:43 · sessao 2743ea680a22 · COBPARC-FUROS-LEITOR-PARCIAL · leitura · origem=Code
 
@@ -2282,374 +2633,4 @@ def transposto(colab, mes, origem, emitir):
 
 [truncado em 20000 de 26649 caracteres]
 
-## 13/12 20:46 · sessao 0c4742bc56c3 · DIA-ERRO-ENTRADA-DA-SAIDA · leitura · origem=Code
-
-RESUMO: achado | bloqueia 1 | proximo: rodar a sonda e medir a exposicao no TXT entregue | onde: app/ponto/services/justificativa.py:173
-
-O envelope aceita um arquivo do chamador e a opção `--sombra`. Recusa argumentos extras, caminho iniciado por `-`, arquivo inexistente ou que não consegue abrir, dono divergente e árvore sem `manage.py`. Executa no schema `juliani` com a role `leitor` e devolve stdout e stderr combinados, com filtro de avisos. O wrapper do Codex raspa essa saída antes de anexá-la. O envelope mantém arquivo de credencial e trilha próprios. [bin/sonda_leitura.sh:65](/home/ronald/codex_ws/9dc391ff329f2d0ae228e97cea00acc407095b78/bin/sonda_leitura.sh:65) · `bin/sonda_leitura.sh:84` · `bin/sonda_leitura.sh:134` · `bin/sonda_leitura.sh:233` · `bin/sonda_leitura.sh:249` · `bin/codex_pergunta.sh:872`
-
-**Universo.** A lê todas as pendentes com saída informada e vínculo de batida gerada nulo. B usa `aprovada_em` desde 01/10/2026, inclusive, no fuso do projeto. Aprovadas com saída e sem carimbo ficam num contador à parte. A empresa é a do cadastro atual. A sonda carrega o histórico apurável inteiro dos colaboradores de A e dos de B com vínculo gerado, em lotes de 32. `app/ponto/models.py:140` · `app/ponto/models.py:168` · `app/colaboradores/models.py:321` · `app/config/settings/base.py:94` · `app/ponto/turnos.py:3001` · `app/ponto/turnos.py:3149`
-
-**Leitura do JSON.** `empresa_id: null` é o total, e os pares distintos usam o `data_turno` gravado. B separa a saída informada em dia posterior ao gravado. C também mostra a virada do par canônico quando ele existe e a entrega K6 das competências gravada, canônica e civil. A competência sai como `[AAAAMM, entregue]`. Nas amostras de B, cada linha traz o ID do colaborador, a virada do par canônico e essas três competências, nessa ordem. `app/ponto/models.py:148` · `app/ponto/turnos.py:319` · `app/ponto/turnos.py:3233` · `app/ponto/janelas.py:69` · `app/folha/export.py:668`
-
-A aprovação pode ficar sem vínculo de saída, e o campo também é limpo se a batida vinculada for apagada. A justificativa guarda o carimbo da aprovação, e o serviço tenta enviar o aviso. O recebimento do aviso, o estado na data da aprovação e o impacto financeiro estão **[nao verificado]**. Conferi a sintaxe e a agregação com dados simulados. A execução no Django e os números de produção estão **[nao verificado]**. `app/ponto/models.py:168` · `app/ponto/services/justificativa.py:173` · `app/ponto/services/justificativa.py:225` · `app/ponto/services/justificativa.py:259`
-
-```python
-import json
-import logging
-from collections import defaultdict
-from datetime import datetime
-from heapq import merge
-from itertools import chain, islice, zip_longest
-from operator import attrgetter
-from types import SimpleNamespace
-
-from django.db import connection, transaction
-from django.db.models import Q
-from django.utils import timezone
-
-from colaboradores.models import Empresa
-from folha.export import competencia_entregue
-from folha.models import ExportacaoDominio, anotar_vigencia
-from ponto.janelas import janela_atual
-from ponto.models import Justificativa
-from ponto.turnos import (
-    _carregar_dias_das_batidas,
-    _versao_reapresentada,
-    batidas_apuraveis,
-    data_local,
-)
-
-LIMITE = 30
-LOTE = 32
-A_GRUPOS = (
-    'A_universo', 'A_entrada_apuravel', 'A_vinculo_ausente',
-    'A_vinculo_retratado', 'A_vinculo_outro_colaborador', 'A_vinculo_tipo_invalido',
-    'A_vinculo_inapuravel', 'A_saida_sem_par', 'A_dia_divergente',
-    'A_sem_par_ou_dia_divergente', 'A_afetadas',
-)
-B_GRUPOS = (
-    'B_universo', 'B_sem_batida_gerada', 'B_gerada_vinculo_invalido',
-    'B_gerada_retratada', 'B_dia_canonico_indisponivel',
-    'B_dia_divergente', 'B_dia_confere',
-)
-VIRADAS = ('com_virada_informada', 'sem_virada_informada')
-
-
-class Contagem:
-    def __init__(self):
-        self.n = 0
-        self.pares = set()
-        self.casos = []
-
-    def incluir(self, j, caso=None):
-        self.n += 1
-        self.pares.add((j.colaborador_id, j.data_turno))
-        if caso is not None and len(self.casos) < LIMITE:
-            self.casos.append(caso)
-
-    def resultado(self):
-        saida = dict(
-            justificativas=self.n,
-            colaboradores=len({c for c, _ in self.pares}),
-            pares_colaborador_dia_gravado=len(self.pares),
-        )
-        if self.casos:
-            saida.update(casos=self.casos, casos_omitidos=self.n - len(self.casos))
-        return saida
-
-
-def problemas_entrada(j):
-    entrada = j.batida_entrada
-    if entrada is None:
-        return ['A_vinculo_ausente']
-    return [grupo for grupo, problema in (
-        ('A_vinculo_retratado', not batidas_apuraveis(None, batidas=[entrada])),
-        ('A_vinculo_outro_colaborador', entrada.colaborador_id != j.colaborador_id),
-        ('A_vinculo_tipo_invalido', entrada.tipo != 'E'),
-    ) if problema]
-
-
-def competencias(j, empresa, canonico, civil):
-    chaves = []
-    for dia in (j.data_turno, canonico, civil):
-        if dia is None:
-            chaves.append(None)
-        else:
-            _, fim = janela_atual(dia, empresa)
-            chaves.append((empresa.pk, fim.month, fim.year))
-    return tuple(chaves)
-
-
-def entregas_em_lote(chaves):
-    if not chaves:
-        return {}
-    empresas, meses, anos = map(set, zip(*chaves))
-    registros = ExportacaoDominio.objects.filter(
-        empresa_id__in=empresas, mes__in=meses, ano__in=anos,
-    ).only('empresa', 'mes', 'ano', 'gerado_em', 'invalidada_em').order_by()
-    por_chave = defaultdict(list)
-    registros = [r for r in registros if (r.empresa_id, r.mes, r.ano) in chaves]
-    for r in anotar_vigencia(registros):
-        por_chave[r.empresa_id, r.mes, r.ano].append(r)
-    return {k: competencia_entregue(*k, exportacoes=por_chave[k]) for k in chaves}
-
-
-def medir():
-    empresas = Empresa.objects.only('dia_inicio_competencia').in_bulk()
-    corte = timezone.make_aware(datetime(2026, 10, 1))
-    pendente = Q(status='pendente', batida_gerada__isnull=True)
-    aprovada = Q(status='aprovada') & (
-        Q(aprovada_em__gte=corte) | Q(aprovada_em__isnull=True)
-    )
-    qs = (
-        Justificativa.objects.filter(pendente | aprovada, saida_informada__isnull=False)
-        .select_related('colaborador', 'batida_entrada', 'batida_gerada')
-        .only(
-            'status', 'aprovada_em', 'data_turno', 'saida_informada',
-            'colaborador__empresa', 'batida_entrada__colaborador',
-            'batida_entrada__tipo', 'batida_entrada__retratada_em',
-            'batida_gerada__colaborador', 'batida_gerada__tipo',
-            'batida_gerada__retratada_em', 'batida_gerada__timestamp',
-        )
-        .order_by('pk')
-    )
-    por_colab = defaultdict(list)
-    for j in qs.iterator(chunk_size=1000):
-        por_colab[j.colaborador_id].append(j)
-
-    grupos = defaultdict(lambda: defaultdict(Contagem))
-    por_competencia = defaultdict(lambda: defaultdict(Contagem))
-
-    def marcar(j, grupo, caso=None):
-        for escopo in (None, j.colaborador.empresa_id):
-            grupos[escopo][grupo].incluir(j, caso)
-
-    achados_b = []
-    universo_historico = dict(colaboradores=0, batidas_apuraveis=0, tentativas_distintas=0)
-    colaboradores = iter(sorted(por_colab))
-    while ids := list(islice(colaboradores, LOTE)):
-        tentativas = defaultdict(lambda: defaultdict(list))
-        aprovadas = []
-        for cid in ids:
-            for j in por_colab.pop(cid):
-                if j.status == 'pendente':
-                    tentativas[cid][j.saida_informada].append(j)
-                elif j.aprovada_em is not None:
-                    aprovadas.append(j)
-                else:
-                    marcar(j, 'B_fora_do_recorte_sem_aprovada_em')
-
-        ids_b = {j.colaborador_id for j in aprovadas if j.batida_gerada_id is not None}
-        ids_historico = ids_b | tentativas.keys()
-        historico = defaultdict(list)
-        if ids_historico:
-            bats = (
-                batidas_apuraveis(None).filter(colaborador_id__in=ids_historico)
-                .order_by('colaborador_id', 'timestamp', 'pk')
-            )
-            for b in bats.iterator(chunk_size=2000):
-                historico[b.colaborador_id].append(b)
-            universo_historico['colaboradores'] += len(ids_historico)
-            universo_historico['batidas_apuraveis'] += sum(map(len, historico.values()))
-
-        mapas = _carregar_dias_das_batidas(ids_b, batidas_lidas={None: historico}) if ids_b else {}
-        viradas_no_par = {
-            (cid, t.saida.pk, t.data_turno): t.cross_meianoite
-            for cid, (turnos, _) in mapas.items()
-            for t in turnos if t.entrada is not None and t.saida is not None
-        }
-        for j in aprovadas:
-            virada = VIRADAS[0] if data_local(j.saida_informada) > j.data_turno else VIRADAS[1]
-            marcar(j, 'B_universo')
-            marcar(j, ('B_universo', virada))
-            b = j.batida_gerada
-            dia = None
-            virada_canonica = None
-            civil = data_local(j.saida_informada)
-            if b is None:
-                grupo = 'B_sem_batida_gerada'
-            elif b.tipo != 'S' or b.colaborador_id != j.colaborador_id:
-                grupo = 'B_gerada_vinculo_invalido'
-            else:
-                civil = data_local(b.timestamp)
-                _, dias = mapas.get(j.colaborador_id, ((), {}))
-                dia = dias.get(b.pk)
-                virada_canonica = viradas_no_par.get((j.colaborador_id, b.pk, dia))
-                if not batidas_apuraveis(None, batidas=[b]):
-                    grupo = 'B_gerada_retratada'
-                elif dia is None:
-                    grupo = 'B_dia_canonico_indisponivel'
-                elif dia != j.data_turno:
-                    grupo = 'B_dia_divergente'
-                else:
-                    marcar(j, 'B_dia_confere')
-                    marcar(j, ('B_dia_confere', virada))
-                    continue
-            marcar(j, 'afetadas_A_ou_B')
-            chaves = competencias(j, empresas[j.colaborador.empresa_id], dia, civil)
-            achados_b.append((j, grupo, virada, virada_canonica, chaves))
-
-        # Uma tentativa T1 por colaborador por rodada, depois das gravadas no empate.
-        rodadas = zip_longest(*(por_instante.items() for por_instante in tentativas.values()))
-        for rodada in rodadas:
-            ativas = {cid: item for cid, item in zip(tentativas, rodada) if item is not None}
-            universo_historico['tentativas_distintas'] += len(ativas)
-            versoes = []
-            for cid, (instante, _) in ativas.items():
-                tentativa = _versao_reapresentada(
-                    SimpleNamespace(pk=None, colaborador_id=cid, timestamp=instante, tipo='S')
-                )
-                versoes.append(merge(historico[cid], (tentativa,), key=attrgetter('timestamp')))
-            simuladas = _carregar_dias_das_batidas(
-                ativas, batidas_exibicao=chain.from_iterable(versoes),
-            )
-            for cid, (_, justificativas) in ativas.items():
-                turnos, dias = simuladas[cid]
-                com_par = any(
-                    t.entrada is not None and t.saida is not None and t.saida.pk is None
-                    for t in turnos
-                )
-                for j in justificativas:
-                    marcar(j, 'A_universo')
-                    problemas = problemas_entrada(j)
-                    if problemas:
-                        marcar(j, 'A_vinculo_inapuravel')
-                    for grupo in problemas or ['A_entrada_apuravel']:
-                        marcar(j, grupo)
-                    dia_diverge = dias[None] != j.data_turno
-                    if not com_par:
-                        marcar(j, 'A_saida_sem_par')
-                    if dia_diverge:
-                        marcar(j, 'A_dia_divergente')
-                    if not com_par or dia_diverge:
-                        marcar(j, 'A_sem_par_ou_dia_divergente')
-                    if problemas or not com_par or dia_diverge:
-                        marcar(j, 'A_afetadas', j.colaborador_id)
-                        marcar(j, 'afetadas_A_ou_B')
-
-    entregas = entregas_em_lote({k for *_, chaves in achados_b for k in chaves if k is not None})
-    for j, grupo, virada, virada_canonica, chaves in achados_b:
-        comps = tuple(
-            (k[2] * 100 + k[1], entregas[k]) if k is not None else (None, None)
-            for k in chaves
-        )
-        marcar(j, grupo)
-        marcar(j, (grupo, virada), (j.colaborador_id, virada_canonica, *comps))
-        for escopo in (None, j.colaborador.empresa_id):
-            por_competencia[escopo][grupo, virada, virada_canonica, comps].incluir(j)
-        if any(entregue is True for _, entregue in comps):
-            marcar(j, 'C_alguma_competencia_entregue')
-
-    saida = [dict(universo_historico=universo_historico)]
-    for escopo in (None, *sorted(empresas)):
-        g = grupos[escopo]
-        saida.append(dict(
-            empresa_id=escopo,
-            A={nome: g[nome].resultado() for nome in A_GRUPOS},
-            B={
-                nome: dict(total=g[nome].resultado(),
-                           **{v: g[nome, v].resultado() for v in VIRADAS})
-                for nome in B_GRUPOS
-            },
-            B_fora_do_recorte_sem_aprovada_em=g['B_fora_do_recorte_sem_aprovada_em'].resultado(),
-            C=[
-                dict(grupo=nome, virada=v, virada_no_par_canonico=vc,
-                     gravada=c[0], canonica=c[1], civil=c[2], **contagem.resultado())
-                for (nome, v, vc, c), contagem in por_competencia[escopo].items()
-            ],
-            C_alguma_competencia_entregue=g['C_alguma_competencia_entregue'].resultado(),
-            afetadas_A_ou_B=g['afetadas_A_ou_B'].resultado(),
-        ))
-    return saida
-
-
-logging.disable(logging.CRITICAL)
-try:
-    with transaction.atomic(), connection.cursor() as cursor:
-        cursor.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY')
-        resultado = medir()
-    for linha in resultado:
-        print(json.dumps(linha, separators=(',', ':')))
-except Exception:
-    print('{"erro":"falha_na_sonda"}')
-    raise SystemExit(1) from None
-```
-
-Use `afetadas_A_ou_B.colaboradores` na linha total. Abaixo de 10 colaboradores e com ausência de dinheiro errado já exportado confirmada, vira lista ao DP. `CLAUDE.md:233`  
-Use `C_alguma_competencia_entregue` para localizar a exposição ao TXT vigente. O valor errado já exportado permanece **[nao verificado]** até a conferência financeira. `app/folha/export.py:668` · `app/folha/services/vigia_txt.py:260`
-
-## 13/12 20:42 · sessao e908ccc738cc · PAR-PELO-TURNO · leitura · origem=Code
-
-RESUMO: achado | proximo: qual é o SHA da main viva e qual é o diff integral desde 07659dc8a? | onde: Perguntas abertas
-
-# Contrato v6 da PAR-PELO-TURNO
-
-**Raia `78d23fccc412f804f782baa2f6c72ff38ca0381e`, base indicada `07659dc8a`.** Este contrato substitui integralmente o v5.2. Vale o PAR-REDUZ-1312-1945 com a precedência do PAR-REDUZ-B-1312-2005. A candidata é comparada com a main viva inteira. O SHA, o diff integral da main viva e a paridade executada ficam [nao verificado]. `x_v6_rascunho.md:5` · `x_aval.txt:1–5` · `x_aval_b_2005.txt:1`
-
-## 0. Objetivo e alcance
-
-- **HE do 12x36 por jornada.** No 12x36 atual, desde a competência 2026-11, descontar o previsto uma vez por jornada e consumir a faixa HE50 uma vez. Até 2026-10 vale a regra da competência, por par. A versão fica em `REGRA_VERSOES`, com horizonte 2026-11. A Pauta da 09 mede em memória a diferença dessa cura por rubrica, contra o gravado preservado. `x_aval.txt:2–3` · `x_leis.txt:12` · `app/ponto/services/cartorio.py:163–166,286–307` · `app/ponto/motor_calculo_v2.py:3315–3345`
-- **Lei de 23/11 no mesmo recorte.** Antecipação e prorrogação pertencem à jornada julgada. Mantém-se o separador pausa × jornada da classe, inclusive a pausa da ata sem teto. O teto declarado de duração, previsto de relógio + 4 h, sinaliza C9 no par fechado. O envelope de 26 h continua separando. Motor e calculador leem o mesmo C9 do juiz do turno. A cauda do turno que vira entra integralmente no trabalhado e no noturno aplicável, com zero HE automática na cauda e pendência na Gestão, inclusive em dia de dobra. Em dia sem C9, a base do banco semanal conserva seu significado. `x_aval.txt:2` · `x_aval_b_2005.txt:1` · `app/docs/PROMPTS.md:2852,3667,3674` · `app/docs/LEIS.md:85–86,117,119` · `app/ponto/turnos.py:105–120,1462–1468,1613–1622`
-- **Entradas e autoridade.** Usar batidas apuráveis, vínculo, escala, célula e DNA do previsto, papéis e pausa da ata, calendário, CCT e decisões de HE. A identidade do par é a das duas marcas. O juiz publica dia, par, pausa e C9. A apuração publica trechos e rubricas pelos escritores existentes. A seleção de envelope e fragmento fora do recorte é a da main. `x_aval.txt:2–3` · `app/docs/LEIS.md:115,119,158` · `app/ponto/turnos.py:43–74,3188` · `app/ponto/motor_calculo_v2.py:1032–1056,2697–2716`
-- **Acervo.** O pouso preserva mensal, `DiaPago` diário e ajuste, ata e retrato de toda competência exportada **ou** paga, inclusive desde 2026-11 e fora da `GUARDA_COMPETENCIA`. Ler os dois marcos por `marcos_da_competencia`. A guarda genérica pode deixar passar exportada fora da sua lista. Para este pouso vale o veto específico do aval, comprovado nos quatro gravados. Fato novo fora do pouso segue a regra da competência e a guarda aplicável. `x_aval.txt:3` · `x_leis.txt:12` · `app/docs/LEIS.md:147,160–161` · `app/ponto/services/fechamento.py:759–795,1879–1903`
-
-### Fila e linha de pouso [nao verificado]
-
-| Fatia | Entrega |
-|---|---|
-| **1/5** | Núcleo das duas leis no 12x36 atual. `x_fila_da_obra.txt:1` |
-| **2/5** | **PAR-PELO-TURNO — lei de 23/11 e C9 do Partido e do Comercial.** Registrar a linha no BACKLOG e iniciar depois do pouso da 1. Até lá, valem pareamento, períodos, números e lista C9 legados da main nesses motores. `x_aval_b_2005.txt:1` · `x_conferencia_b.md:3–5` · `x_fila_da_obra.txt:2` | [nao verificado]
-| **3/5** | TXT pela lavra, com C18/C26. Caso sem medição segue vetado. `x_fila_da_obra.txt:3` |
-| **4/5** | Grade, ata e espelho pela lavra e por identidade, incluindo calendário C22, projeção 60/245 do C27 e riscado C35. `x_fila_da_obra.txt:4` |
-| **5/5** | Retrato e PDF pela lavra, incluindo motivo e contagem de dias do C30. `x_fila_da_obra.txt:5` |
-
-A linha do RELATO passa a dizer **“DESENHO PAR-PELO-TURNO: lei=juiz unico; C9 do juiz do turno (`_turnos_do_juiz`) nos leitores do 12x36 atual desde 2026-11; merge so da arvore que o opus final NOVO aprovar.”** O aval B prevalece sobre “todos os leitores” do RELATO. Na cópia, a definição de `_turnos_do_juiz` está na linha 1032. `x_aval_b_2005.txt:1` · `x_conferencia_b.md:3,9` · `app/docs/RELATO.md:133` · `app/ponto/motor_calculo_v2.py:1032`
-
-## 1. Porta única das duas leis
-
-Decidir a habilitação **uma vez, antes de qualquer pareamento**, pelo contexto já conhecido da apuração do vínculo e da competência empresarial. A porta exige a classe exata `Motor12x36ComEscala`, `tipo_escala.tipo_ciclo == '12x36'` e a versão da HE cujo horizonte começa em 2026-11. A montagem usa `get_motor_cct` → `get_motor`, a competência da janela da empresa e `versao_para(..., assunto='he')`. A mesma decisão acompanha o juiz, a adaptação, a partição, o excedente e os leitores. Marcas de contexto na véspera ou após a meia-noite conservam a decisão da apuração. A versão da HE fica fora da impressão e da ata. `x_aval.txt:2–3` · `x_aval_b_2005.txt:1` · `app/core/regua_cct.py:428–484` · `app/ponto/services/cartorio.py:163–166,286–307` · `app/ponto/janelas.py:72–75` · `app/ponto/services/fechamento.py:947–980`
-
-Na virada de vínculo, `apurar_por_fatia` já chama `_turnos_do_juiz` para os dois vínculos antes de `calcular_mes`. A habilitação aplicável a cada vínculo tem de chegar pronta a esses juízos. A foto das decisões de HE da passagem elegível também antecede o primeiro juiz e serve às fatias elegíveis. Na cópia, o juiz e a montagem precedem o teste amplo de classe, a partição e a retenção já ocorreram quando `_apurar_excedente_da_jornada` consulta a versão, e `Motor12x36` simples passa no teste de classe. Portanto antecipar apenas a consulta do excedente, ou fazê-la apenas dentro de `calcular_mes`, deixa a porta incompleta. `app/ponto/services/fechamento.py:352–381,399–418` · `app/ponto/motor_calculo_v2.py:2656–2663,2697–2716,2766–2769,2881–2905,3331–3345` · `x_casos_e_itens.md:54`
-
-| Caminho | Resultado contratado |
-|---|---|
-| `Motor12x36ComEscala`, ciclo `12x36`, desde 2026-11 | As duas leis. Cobrir a base explícita com escala e a base `12x36` que a fábrica encaminha ao motor com escala. `app/ponto/motor_calculo_v2.py:3956–3968,4006–4018,4067–4072` |
-| Mesma classe e ciclo, até 2026-10 | Main viva, com HE da competência por par. Os oito medidos são aviso ao DP. `x_aval.txt:2–3` · `app/ponto/services/cartorio.py:286–307` |
-| `Motor12x36ComEscala`, ciclo diferente | Main viva, inclusive o Partido contínuo que cruza meia-noite e recebe essa classe por geometria. `app/ponto/motor_calculo_v2.py:4071–4105` |
-| `Motor12x36` simples, inclusive motor sem escala do O85 | Main viva, mesmo com versão 6 disponível. `app/ponto/motor_calculo_v2.py:2766–2769,3193,4053–4058` · `app/ponto/services/fechamento.py:1050–1077` |
-| `MotorTurnoPartido`, `MotorTurnoPartidoNoturno`, `MotorComercial`, `MotorPlantao` e `MotorIntermitente` | Main viva em cada versão. Isso inclui rubricas diárias e semanais, DSR, pausa, cauda e lista de separação pelo teto. A herança de classe do Intermitente não abre a porta. `x_aval.txt:2` · `x_aval_b_2005.txt:1` · `app/ponto/motor_calculo_v2.py:3348,3641,3922–3995` · `app/ponto/services/teto_na_lista.py:68` |
-
-### 1a. Destino das funções e dos leitores
-
-As duas tabelas abaixo consolidam os inventários fornecidos. **Fica** significa conservar a parcela indicada sob a porta única e usar a main viva fora dela. **Sai** significa retirar o acréscimo da raia e conservar a resposta legada que ele substituiu. Onde o inventário dizia que a lei de 23/11 inteira saía, prevalecem o objetivo expresso do primeiro aval e o adiamento específico do segundo. `x_funcoes_motor.md:3–11` · `x_funcoes_outros.md:3–9` · `x_aval.txt:2–3` · `x_aval_b_2005.txt:1` · `x_conferencia_b.md:3–5`
-
-**Motor.** `M` indica `app/ponto/motor_calculo_v2.py`. `T` indica `app/ponto/turnos.py`. As referências apontam o corpo da cópia, salvo indicação expressa de anexo ou lei. `x_funcoes_motor.md:9`
-
-| Funções, tipos e dependências | Destino e fundamento |
-|---|---|
-| `get_motor`, `MotorBase.__init__`, `VERSAO_HE_POR_JORNADA` | **Fica** a alimentação da versão na fábrica e no motor. Consumir a decisão antes do primeiro juiz. Seleção de classe, feriado e demais estados do construtor conservam a main, exceto os estados locais necessários às publicações abaixo. A lei manda “VERSAO NOVA declarada em REGRA_VERSOES” com horizonte 2026-11. `M:848,866–917,4040–4119` · `x_leis.txt:12` |
-| `MotorBase.calcular_mes`, `montar_periodos`, `calcular_periodo`, `_apurar_excedente_da_jornada` da base | **Ficam** o transporte do juiz, o grupo da jornada, a partição e a publicação das faixas antes do DSR no caminho elegível. **Saem** a interface ampliada para os outros motores, o filtro geral novo no mensal, a seleção paralela e as supressões gerais de falta, abono e DSR. O tratamento já existente dos trechos fechados de um turno aberto segue a L-115 e usa a publicação elegível quando alcançado. A lei diz “antecipacao/prorrogacao = mesma jornada” e “nenhuma porta nova”. `M:2610–2669,2697–2716,2766–2828,2881–2950,2964–3012,3037–3072,3183–3192` · `app/docs/PROMPTS.md:2852` · `app/docs/LEIS.md:158` |
-| `calcular_mes.dias_dos_pares`, `pares_fechados`, `par_da_fatia`, `_dia_do_turno`, `_dia_do_turno_do_par` | **Fica** a associação interna por identidade indispensável para acompanhar o dia, a pausa e o C9 que o juiz deu ao par. Preservar a confirmação da troca pelos dois juízos e a saída julgada para medir o vão. **Saem** a seleção nova de par/pausa específica do Partido e as mudanças gerais de herança e degradação de data. “C9 pelo juiz do turno” e “jornada nao atravessa troca de vinculo”. `M:1057,1111,2735–2828` · `app/docs/PROMPTS.md:3667` · `app/docs/LEIS.md:119,155` |
-| `_turnos_do_juiz`, `_periodos_via_autoridade`, `Motor12x36.montar_periodos`, `Motor12x36.calcular_periodo`, `Motor12x36ComEscala.calcular_periodo` | **Ficam** o mesmo par, dia, pausa, C9 e a base elegível entregues à HE e aos leitores. Se o par foi julgado antes do adaptador, reutilizar esse veredito. Montagem, conta avulsa e pontualidade fora desse efeito ficam na main. “C9 vem do juiz do turno” em qualquer leitor do recorte. `M:608–615,1032–1056,3202–3294,3956–3968` · `app/docs/PROMPTS.md:3667,3674` · `x_aval_b_2005.txt:1` |
-| `turnos_via_autoridade`, `_periodos_pelo_marco`, `_instante_real`, `batida_da_luz` e imports locais de `ParDoTurno`, identidade, DNA e `logging` | **Fica** em `_periodos_pelo_marco` somente a preservação da identidade e do C9 recebidos quando a ata participa do caso elegível. A forma da célula/ata e a recuperação legada do instante voltam à main. **Saem** a escolha nova por sobreposição e o algoritmo geral de seleção de luz por minuto. `turnos_via_autoridade` fica como receita legada e referência do vigia. “C9 vem do juiz do turno” e a segunda linha bruta da cauda deve cair. `M:550–615,617–790` · `app/docs/PROMPTS.md:3667,3674` |
-| `_MarcosComPrevisao` e seus métodos, `_marcos_do_pareamento`, `prever`, `_alimentacao_dos_marcos`, imports de `marcos_dna_do_pareamento` e `vinculo_cobre_a_data` | **Saem** a suplementação geral de bordas por previsão e a injeção nova de células para pontualidade. A leitura dos marcos declarados do dia para C9 **fica** no juiz. A lei pede “teto previsto+4h” e “separador pausa x jornada como esta por classe”. `M:536–547,994–1056,1789–1793` · `T:105–120,1252–1253,1588–1622` · `app/docs/PROMPTS.md:2852` |
-| `remover_duplicatas`, `_copia_de_trabalho`, imports de `copy`, identidade e `copiar_batida_para_parear`, `MARGEM_BATIDAS_APURACAO` e `batidas_apuraveis` no mensal | **Fica** a preservação da identidade interna na cópia elegível, inclusive a origem de uma marca sem PK quando atravessa uma cópia. **Saem** a troca geral da política de deduplicação e a antecipação geral do filtro no mensal. O juiz continua lendo as marcas apuráveis. A lei preserva os papéis e proíbe “mudar batida”. `M:1059–1086,2581–2622,2656–2663` · `T:56–71,3188` · `app/docs/PROMPTS.md:2852` · `x_casos_e_itens.md:74` |
-| `PeriodoCalculo`, `__post_init__`, `trechos_da_rubrica`, `minutos_da_rubrica`, `_PontaDoPar`, `_MedidaDaPonta`, `TrechoDoPar`, `bruto`, `liberavel` | **Ficam** os campos e métodos que representam identidade, C9, base, cauda, recorte, pausa, medidas e estado de rubrica da publicação elegível. Conservar a escrita coerente de minutos e instante da base. **Saem** a marca `grupo_he` como motivo de falta de medição, os campos exclusivos de seleção paralela e a validação mais permissiva como mudança geral. “Cauda do turno que vira = trabalhado integral, 0 HE automatica, pendencia na Gestao”. `M:181–310,2054–2171,3341–3345` · `app/docs/PROMPTS.md:3667` · `app/folha/porta_export.py:398–424` |
-| `_JanelaHE`, `_janela_do_dia`, `_entrada_efetiva`, `_saida_efetiva`, `_janela_do_par`, `CAUDA_DO_TURNO_QUE_CRUZA_NO_TRABALHADO`, `replace` e imports de marcos | **Ficam** o dia e o marco julgados, a classificação da virada e da ponta, e as dependências usadas para publicar essa janela no caminho elegível. **Saem** os deltas gerais de L-084, pontualidade, tratamento de célula sem `hi` e extensão da cauda ao Partido. `minutos_ate_o_marco` e `_borda_posicional` conservam o uso legado onde existia. A cauda “CONTA no trabalhado e no noturno” e a janela classifica sua HE. `M:81,858,1795–1893,1913–2045` · `app/docs/LEIS.md:117–119` · `app/docs/PROMPTS.md:3667` |
-| `_escrever_base_da_he`, `_validar_base_da_he`, `_gravar_base_da_he`, `_trabalhado_da_base_da_he`, `_montar_particao`, `_publicar_particao` | **Ficam** montagem e publicação únicas de base, cauda, recorte e pausa, com a medida liberável de cada ponta e o fim da base. A escrita conjunta e o tratamento de base ausente da main valem no legado. **Sai** a validação geral isolada que relaxa esse contrato. “Trabalhado integral” exige distinguir cauda creditada de recorte, e “pendencia na Gestao” exige uma medida com lastro no par. `M:2054–2171` · `app/docs/LEIS.md:115,117` · `app/docs/PROMPTS.md:3667,3674` |
-| `_uniao_de_trechos`, `_janelas_noturnas`, `minutos_noturnos`, `minutos_noturnos_dos_intervalos`, `MAX_TURNO_MIN` | **Fica** a interseção dos trechos creditados com a união das janelas noturnas, sob a régua da empresa/CCT. Fora da porta ficam as funções e a constante legadas. O juiz continua dono do teto de 26 h. A lei proíbe “pagar 2x a noite creditada no dia seguinte”. `M:105–145` · `T:1462–1468` · `app/docs/PROMPTS.md:2852` · `app/docs/LEIS.md:85–86` |
-| `calcular_noturnas`, `_noturno_dos_trechos`, `_escrever_noturnas`, `_noturno_das_pontas_autorizadas`, `_aplicar_he_noturna`, `he_noturna` e import de `minutos_inteiros` | **Ficam** a medida sobre trechos creditados, o fator da régua e o split de HE que lê a base e a ponta autorizada uma vez. **Sai** o argumento novo `trechos_extra` sem uso necessário nesse encadeamento. O cálculo noturno legado continua disponível aos demais chamadores. A cauda “CONTA no trabalhado e no noturno” e a mesma noite entra uma vez. `M:464–502,1145–1203` · `app/docs/LEIS.md:85–86,117` · `app/docs/PROMPTS.md:2852` |
-| `_reter_he_do_c9`, `_escrever_dobra_do_dia`, `_feriado_dobra_no_dia`, `_dia_sem_previsto_fora_da_janela` | **Ficam** a retenção do par C9, a pendência da cauda e a guarda para que o escritor de dobra não recomponha HE automática retida. A regra de feriado, o rateio legado e o a6 são os da main. **Saem** a reclassificação geral de feriado autorizado e a reescrita geral de folga sem previsto. O C9 não pode perder o trabalhado integral por passar por esses leitores no caminho elegível. “0 HE automatica, pendencia na Gestao tambem em dia de dobra”. `M:1089,1663–1787,2173–2196,2900–2905` · `app/docs/PROMPTS.md:3667` · `x_aval.txt:2` |
-| `_limite_com_suprimido`, `_intra_minima`, `_publicar_intervalo`, `_intra_real`, `_carimbar_segmento` e `_intervalo_descontado_no_dia` | **Fica** o consumo do limite existente pela jornada e a leitura da pausa julgada e do desconto aplicável. Fórmula, leitor de intervalo e demais publicações de intra seguem a main. **Sai** a mudança geral do contrato de intra, incluindo deslocamentos de imports e de tratamento de exceção sem efeito exigido pela PAR. “O intervalo CADASTRADO sempre sai da jornada”. `M:1557–1578,2198–2250,2295,3232–3243` · `app/docs/LEIS.md:79–82` · `x_leis.txt:12` |
-| `Motor12x36._faixas_do_excedente_do_par`, `_faixas_do_excedente_da_jornada`, `_publicar_excedente`, `_apurar_excedente_da_jornada` | **Ficam** saldo previsto e tolerância por jornada, consumo único da faixa de 120 min e publicação por par das faixas e do subconjunto noturno. A ponta liberada usa a medida da decisão existente. **Saem** o piso automático de cauda na conta por par, a consulta tardia da versão, a exceção por divergência sem callback e a publicação de `grupo_he` para dispensar medição. No histórico, o corpo legado desconta por par. “Previsto descontado uma vez por jornada”. `M:3290–3345` · `x_leis.txt:12` · `app/docs/PROMPTS.md:3667` |
-| `_publicar_contribuicoes_ao_banco`, `_finalizar_rubricas_do_mes`, `ResultadoMes` | **Fica** a prova da contribuição da apuração elegível e da preservação da base de banco em dia sem C9. **Saem** o finalizador compartilhado da raia e o uso novo da contribuição no acumulador do Comercial. Na cópia, só o Comercial consome esse campo de produção e calcula `saldo_banco_horas`. O fechamento e a lavra repassam o saldo que receberam. O observável dos §§ 4a–4b não cria um acumulador mensal 12x36. Preservar a forma legada de `ResultadoMes`, inclusive `dias_sem_previsto_fora_da_janela` onde a main o usa. “Banco semanal (trab_por_dia) igual a base em dia sem C9”. `M:325–336,3164–3181,3838–3865` · `app/ponto/services/fechamento.py:1401–1402` · `app/ponto/services/dia_pago.py:399–409` · `app/docs/PROMPTS.md:3667` |
-| `_previsto_do_dia`, `_jornada_do_dia`, `_empresa_da_janela_do_dia`, `_extra_declarada`, `_carregar_decisoes_he`, `_consultar_decisoes_he`, `_decisao_he_no_dia`, `_savepoint_da_leitura` e imports locais correspondentes | **Ficam** a foto elegível antes dos juízos, a resposta reutilizada e a contenção de falha necessária à lista existente. Consulta vazia respondida continua sendo resposta. **Saem** os estados paralelos de falha, as mudanças gerais de fallback de previsto, extra e empresa, e auxiliares sem chamador após o recorte. Os imports de cadastro, decisão, `logging` e transação seguem os corpos que ficarem. O aval manda “lista unica ao DP que ja existe” e veda mecanismo novo. `M:174–177,1454–1528,1581–1661,2656–2663` · `x_leis.txt:1` · `x_aval.txt:3` |
-| `VereditoAusente`, `PREFIXO`, `__new__`, `__getnewargs__`, import de `nullcontext`, import global de `logging`, `Tuple`, `TYPE_CHECKING`, `C9`, `PeriodosDoMotor` | **Saem** o tipo novo de aviso e o prefixo serializado, com `nullcontext` se perder o chamador. Restaurar imports legados onde usados. **Ficam** os imports de tipo e `C9` necessários ao transporte elegível e a anotação do adaptador onde efetivamente usada. “Sem mecanismo novo” e “C9 pelo juiz do turno”. `M:16–25,148–177,272,608,3183` · `app/docs/PROMPTS.md:3667` · `x_aval.txt:3` |
-| `_acusa_cadastro_x_realidade`, `_aplicar_teto_pontualidade`, `aplicar_tolerancia`, `_julgar_pontualidade` e seus imports de marcos | **Saem** as alterações gerais de diagnóstico e pontualidade. A leitura de um cadastro que governa o dia continua necessária ao C9, com a L-084 preservada. A lei de 23/11 pede o sinal de duração sobre a jornada declarada e mantém o separador. `M:1223,1895,2335–2561,3968` · `T:1588–1622` · `app/docs/LEIS.md:118` · `app/docs/PROMPTS.md:2852` |
-| `_escrever_he_diaria`, `MotorTurnoPartido` e `MotorComercial` (`montar_periodos`, `calcular_periodo`, `calcular_mes`, `_finalizar_rubricas_do_mes`), `_ganho_noturno_na_base`, imports de identidade/intervalos no Partido | **Saem** os deltas de partição, cauda, HE diária ou semanal, dobra, banco e DSR próprios desses motores. Repor os overrides e leitores da main, inclusive para a classe Partido Noturno por herança. O B adia a lei e o C9 do Partido e do Comercial para a fatia 2. `M:1205–1221,3360–3640,3653–3921,3971–3978` · `x_aval_b_2005.txt:1` |
-| `MotorPlantao.montar_periodos`, `MotorPlantao.
-
-[truncado em 20000 de 86931 caracteres]
-
-_3172 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3174 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
