@@ -1,4 +1,5 @@
 AVISO: CLEAR devido desde 23:02
+PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (22:59): PAREI: ! CLEAR | espera Ronald
 AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
 RESPONDIDA por RETOMA pos-clear (22:44): PAREI: ! CLEAR | espera Ronald
@@ -5479,6 +5480,9 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 23:16 colhido ESPURIA-TELA-RETRATADA-UM-JEITO construtor_c6/r.rc (23:16 rc=0): legenda da tela e a do Copiloto com o mesmo texto, presas por teste; c6 = da1ef50cd. DESPACHO ESPURIA-TELA-RETRATADA-UM-JEITO: recorte_c6 (volta do meio, 11 modulos, 3 mutantes) -> pista; verde -> verificador Codex (verif_c6), so o delta
 - 23:24 colhido ACORDA-NA-PORTA-USO verif_j9/r.rc (23:21 rc=9): volta do meio vermelha no test_disjuntor.sh, saida cortada no meio e sem a linha de fecho, o que aponta para o teto de 300 s [nao verificado]; a j9 nao toca bin/disjuntor.py. As 7 voltas cairam uma a uma em selos de host diferentes, porque a bateria para no primeiro; agora bateria_j9 mede os 105 que faltam, com tempo e saida de cada um, sem parar
 - 23:24 colhido COBPARC-FUROS-LEITOR-PARCIAL laco_c4/r.rc (23:22 rc=0): DECIDIDO PELA LEI 7b, PARADA 3(c): CONTINUAR com uma volta curta | contestavel. Resta 1 regressao (lista diz 'nunca bateu' com realizado positivo na mesma ata); o traco da lista quando a causa e sem_furo vai ao ESMERIL; zero efeito em minutos, valores, retencao e TXT pelo codigo. DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: construtor_c5 -> Codex construtor (copia 232600)
+- 23:28 colhido TROCA-DE-POSTO-SEM-VINCULO inteira_j4/r.rc (23:27 rc=0): Ran 20178, OK, em d1eb8fa95; pouso_j4 lancado (mao dupla, sem migrate)
+- 23:30 colhido TROCA-DE-POSTO-SEM-VINCULO pouso_j4/r.rc (23:29 rc=0): MARCO, no ar em 6527bbb01 (mao dupla pelo juiz, sem migrate, /health/ do saas_core 200). A 1a tentativa parou antes do merge: faltavam no pouso_j4 o log e o espera da pista; o meu comando tambem chamou o juiz de mao unica com argumento errado e disparou o pouso sem esperar a resposta, refeito com os caminhos (mao dupla) antes do merge valer. Saldo na linha TROCA-DE-POSTO-SALDO do BACKLOG
+- 23:30 colhido PAR-PELO-TURNO construtor_v6_4/r.rc (23:28 rc=0): provas, versao da HE, veto do acervo e conferencia do TXT entregues; volta 4 = a2570f6aa, no motor so a ancora da versao; a Pauta da 09 nao entrou, pede outra linha do motor. DESPACHO PAR-PELO-TURNO: recorte_v6_4 (47 mutantes) -> pista | pauta_09 (cabe sem o motor? segura o pouso?) -> Codex leitura. Ao verificador: a conferencia nova recusa TXT de competencia ja entregue; conferir se a reexportacao da main ja recusava
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
@@ -10201,6 +10205,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 23:28:11 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:1b97683ff3 (1932 car., na trilha privada)
 
 **13/12 22:01:35 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:696897bfda (5780 car., na trilha privada)
 

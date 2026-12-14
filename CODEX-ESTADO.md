@@ -1,7 +1,256 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 23:22** · publicado em **13/12/2026 23:26** (UTC-3)
+> Ultima resposta processada: **13/12/2026 23:28** · publicado em **13/12/2026 23:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 23:28 · sessao 543be008b5eb · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: bloqueia 2 | proximo: liberar a âncora da Pauta da 09 e executar o RED-CERTO no Code | onde: app/ponto/motor_calculo_v2.py:2169
+
+Entreguei as decisões **1, 2, 3 e 5**. A **Pauta da 09** ficou pendente por depender de um ponto do motor fora da âncora autorizada. Os 16 arquivos alterados compilaram em memória e `git diff --check` passou. A suíte Django, Ruff, mypy e a certificação pelo Code e pelo opus ficam [nao verificado]. `app/manage.py:10` · `app/ponto/motor_calculo_v2.py:905,2169` · `app/folha/porta_export.py:1537`
+
+### 1. Quatro provas da volta 3
+
+O CNPJ saiu do prefixo excluído. Os três cenários protegidos exigem a mensagem do veto e preservam a foto. A competência aberta exige a gravação do retrato com o carimbo de uma rodada distinta. A prova da pausa entrega `_PapeisDaAta`, fixa as capturas por iteração e conserva os dois gabaritos. A fixture da sobra C11 expõe o leitor consumido pelo adaptador. `app/ponto/tests/test_par_pelo_turno_acervo.py:51,159,184` · `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:211` · `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:36` · `app/ponto/adaptador_motor.py:82`
+
+**RED.** Os quatro casos C11 passaram com `_hoje` da fonte e o fuso injetado. Retirar o leitor da fixture reproduziu quatro erros de importação. Nessa rodada isolada, 31 dos 33 casos C11 passaram e os dois casos de HTML pararam na ausência de `django.template`. A matriz do retrato, a prova da pausa e o Ruff B023 ficam [nao verificado]. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:637,741,751,868` · `app/ponto/tests/test_par_pelo_turno_acervo.py:159` · `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:211`
+
+### 2. Versão da HE
+
+Motor, pré-teste do fechamento e lista do teto leem a mesma decisão cumulativa. A tabela preserva o formato de pares versão–horizonte, com adesão explícita das versões exclusivas da HE. O motor continua exigindo a classe exata e o ciclo `12x36`. `app/ponto/services/cartorio.py:162,288,320` · `app/ponto/motor_calculo_v2.py:899` · `app/ponto/services/fechamento.py:1920` · `app/ponto/services/teto_na_lista.py:81`
+
+**RED e contraprova.** Em memória, as versões HE 5, 6 e 7 deram falso, verdadeiro e verdadeiro no motor e no pré-teste. Cada igualdade derrubou a versão 7 no leitor alterado. Na lista do teto, a versão 7 publicou o par fechado e a igualdade deixou a lista vazia. Passaram 23 selos O219 isolados. A base deixou a versão 7 do cartório entrar na HE de setembro e outubro. A candidata preservou as respostas `None`, `1` e `4` para 08 a 10. O selo com `freezegun` e a prova integrada ficam [nao verificado]. `app/ponto/tests/test_o219_versao_da_regra.py:84,143,220` · `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:65,490`
+
+### 3. Veto do acervo
+
+O backfill devolve o motivo antes de alterar `furo_apurado` ou `lavrado_em`, e o comando publica a recusa. A retificação usa `RegenRecusada` antes da primeira escrita de célula. Esse é o sinal que o consumidor do passivo validado já converte em recusa com reversão do ato. Quando o chamador já tomou a trava do colaborador, a retificação verifica a ordem antes de tentar adquirir a trava da empresa. `app/ponto/services/dia_pago.py:725` · `app/ponto/management/commands/apurar_furo_da_exportada.py:131,172` · `app/ponto/portas/regen_exportada.py:268` · `app/chamados/services/passivo_validado.py:449,534`
+
+**RED e contraprova.** Com uma linha nula na sonda, novembro foi recusado e outubro atualizou os dois campos. O mutante atualizou os dois em novembro. Na retificação, a candidata recusou e o mutante alcançou o escritor da primeira célula. Os testes Django cobram exportada, paga sem TXT e ambas, com competência aberta como controle do backfill. Persistência e concorrência pela porta real ficam [nao verificado]. O furo é consumido pelo espelho e pela testemunha da folha. `app/ponto/tests/test_par_pelo_turno_acervo.py:220,251` · `app/ponto/services/espelho.py:450` · `app/folha/porta_export.py:479`
+
+### 4. Pauta da 09
+
+O comando atual omite `calcular_devido=True`. Na competência guardada, esse ramo devolve o próprio gravado. Para completar os três lados, o ponto que precisa de aval é o **tratamento da partição histórica na valoração por jornada**, em `app/ponto/motor_calculo_v2.py:2158`, com a chamada antes do reflexo semanal. A apuração antiga conserva o segmento e a base, mas não publica `particao_do_par`. A chamada direta sobre um par legado reproduziu `TypeError` ao ler `['autorizadas']`. Forçar a versão 6 na apuração inteira também muda o despacho do pareamento. Calcular as faixas após a composição deixaria o reflexo semanal com a HE anterior. Deixei a Pauta sem alteração parcial. Seus REDs, mutantes, deduplicação e os valores dos três colaboradores da 09 ficam [nao verificado]. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:121,184` · `app/ponto/services/fechamento.py:802` · `app/ponto/motor_calculo_v2.py:1066,2169,3104,3182,3382` · `app/pautas/services.py:334`
+
+### 5. Emissão do TXT
+
+A testemunha registra a versão e os casos sem medida. POST, modelo e regerador consultam a mesma função. O POST consulta antes da aprovação, e o regerador consulta antes de `NOVO` também no ensaio. Nas entradas que registram o TXT, a consulta toma a trava do pedido vigente. A comparação usa o `DiaPago` e os formatadores Domínio para conferir as rubricas do candidato. A montagem do arquivo continua nas portas existentes. O download lê os bytes registrados. `app/folha/porta_export.py:537,844,1187,1460,1537` · `app/folha/views.py:228,240,567` · `app/folha/models.py:185` · `app/folha/management/commands/regerar_txt_dominio.py:102`
+
+**RED e contraprova.** A sonda da função comum recusou lista ausente, lista não vazia, versão ausente e HE divergente. Os quatro mutantes correspondentes aceitaram. O registro válido da rubrica `0150` trouxe `125` centésimos, e a competência histórica passou pela saída legada. Os testes Django cobram a falta de medida ao lado de um apto, a recusa nas três entradas e a igualdade entre o registro `10` do ensaio, do POST e do modelo. Essas execuções ficam [nao verificado]. `app/folha/porta_export.py:1543,1554` · `app/folha/tests/test_porta_do_export.py:715,740,768`
+
+### Mutantes independentes
+
+Os blocos passaram por `git apply --check --unidiff-zero` a partir da raiz. As mortes observadas foram nas sondas descritas acima. A execução dos demais mutantes pelo Code fica [nao verificado].
+
+**1. Repor o CNPJ excluído.** `app/ponto/tests/test_par_pelo_turno_acervo.py:51`
+
+```diff
+diff --git a/app/ponto/tests/test_par_pelo_turno_acervo.py b/app/ponto/tests/test_par_pelo_turno_acervo.py
+--- a/app/ponto/tests/test_par_pelo_turno_acervo.py
++++ b/app/ponto/tests/test_par_pelo_turno_acervo.py
+@@ -51 +51 @@
+-                razao_social=f'PAR acervo {situacao}', cnpj=f'[cpf]{numero:03d}',
++                razao_social=f'PAR acervo {situacao}', cnpj=f'[cpf]{numero:03d}',
+```
+
+**1. Repor o `dict` na fixture da ata.** `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:213`
+
+```diff
+diff --git a/app/ponto/tests/test_par_pelo_turno_v6_volta2.py b/app/ponto/tests/test_par_pelo_turno_v6_volta2.py
+--- a/app/ponto/tests/test_par_pelo_turno_v6_volta2.py
++++ b/app/ponto/tests/test_par_pelo_turno_v6_volta2.py
+@@ -213 +212,0 @@
+-        from ponto.turnos import _PapeisDaAta
+@@ -221,3 +220,2 @@
+-                papeis = _PapeisDaAta()
+-                papeis.update((b.timestamp.replace(tzinfo=None), papel)
+-                              for b, papel in zip(lote, ('E', 'Xi', 'Xi', 'S'), strict=True))
++                papeis = {b.timestamp.replace(tzinfo=None): papel
++                          for b, papel in zip(lote, ('E', 'Xi', 'Xi', 'S'), strict=True)}
+```
+
+**1. Recapturar as variáveis do laço.** `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:226`
+
+```diff
+diff --git a/app/ponto/tests/test_par_pelo_turno_v6_volta2.py b/app/ponto/tests/test_par_pelo_turno_v6_volta2.py
+--- a/app/ponto/tests/test_par_pelo_turno_v6_volta2.py
++++ b/app/ponto/tests/test_par_pelo_turno_v6_volta2.py
+@@ -226 +226 @@
+-                def observar(*args, transportadas=transportadas, entrada=lote[0].timestamp, **kwargs):
++                def observar(*args, **kwargs):
+@@ -228 +228 @@
+-                    transportadas.append(trio[2][entrada])
++                    transportadas.append(trio[2][lote[0].timestamp])
+```
+
+**1. Retirar o leitor do módulo falso C11.** `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:38`
+
+```diff
+diff --git a/app/ponto/tests/test_razao_sobra_c11_sem_banco.py b/app/ponto/tests/test_razao_sobra_c11_sem_banco.py
+--- a/app/ponto/tests/test_razao_sobra_c11_sem_banco.py
++++ b/app/ponto/tests/test_razao_sobra_c11_sem_banco.py
+@@ -38 +37,0 @@
+-             pausas_batidas_do_turno=lambda _: (),
+```
+
+**2. Admitir na HE a versão de outro assunto.** `app/ponto/services/cartorio.py:313`
+
+```diff
+diff --git a/app/ponto/services/cartorio.py b/app/ponto/services/cartorio.py
+--- a/app/ponto/services/cartorio.py
++++ b/app/ponto/services/cartorio.py
+@@ -313 +313 @@
+-            (v < VERSAO_HE_POR_JORNADA or v in VERSOES_EXCLUSIVAS_HE) if assunto == 'he'
++            True if assunto == 'he'
+```
+
+**2. Exigir igualdade no motor.** `app/ponto/motor_calculo_v2.py:905`
+
+```diff
+diff --git a/app/ponto/motor_calculo_v2.py b/app/ponto/motor_calculo_v2.py
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -905 +905 @@
+-            self.he_por_jornada = versao_he_por_jornada(versao_he)
++            self.he_por_jornada = versao_he_por_jornada(versao_he) and versao_he == 6
+```
+
+**2. Exigir igualdade no pré-teste.** `app/ponto/services/fechamento.py:1934`
+
+```diff
+diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -1934 +1934 @@
+-    if not versao_he_por_jornada(versao):
++    if not versao_he_por_jornada(versao) or versao != 6:
+```
+
+**2. Exigir igualdade na lista do teto.** `app/ponto/services/teto_na_lista.py:81`
+
+```diff
+diff --git a/app/ponto/services/teto_na_lista.py b/app/ponto/services/teto_na_lista.py
+--- a/app/ponto/services/teto_na_lista.py
++++ b/app/ponto/services/teto_na_lista.py
+@@ -81 +81 @@
+-                    if versao_he_por_jornada(versao):
++                    if versao_he_por_jornada(versao) and versao == 6:
+```
+
+**3. Ignorar o veto no backfill do furo.** `app/ponto/services/dia_pago.py:733`
+
+```diff
+diff --git a/app/ponto/services/dia_pago.py b/app/ponto/services/dia_pago.py
+--- a/app/ponto/services/dia_pago.py
++++ b/app/ponto/services/dia_pago.py
+@@ -733 +733 @@
+-                if competencia_entregue_ou_paga(colab.empresa_id, mes, ano):
++                if competencia_entregue_ou_paga(colab.empresa_id, mes, ano) and False:
+```
+
+**3. Ignorar o veto na retificação.** `app/ponto/portas/regen_exportada.py:270`
+
+```diff
+diff --git a/app/ponto/portas/regen_exportada.py b/app/ponto/portas/regen_exportada.py
+--- a/app/ponto/portas/regen_exportada.py
++++ b/app/ponto/portas/regen_exportada.py
+@@ -270 +270 @@
+-        if (empresa
++        if (False and empresa
+```
+
+**5. Omitir `cadastro_zero` da testemunha.** `app/folha/porta_export.py:540`
+
+```diff
+diff --git a/app/folha/porta_export.py b/app/folha/porta_export.py
+--- a/app/folha/porta_export.py
++++ b/app/folha/porta_export.py
+@@ -540,2 +539,0 @@
+-        if versao_he is not None and it.get('motivo') == 'cadastro_zero':
+-            sem_medida_he.append({'colab': it['colaborador_id'], 'motivo': it['detalhe']})
+```
+
+**5. Ler lista ausente como lista vazia.** `app/folha/porta_export.py:1556`
+
+```diff
+diff --git a/app/folha/porta_export.py b/app/folha/porta_export.py
+--- a/app/folha/porta_export.py
++++ b/app/folha/porta_export.py
+@@ -1556 +1556 @@
+-    sem_medida = detalhe.get('sem_medida_he')
++    sem_medida = detalhe.get('sem_medida_he', [])
+```
+
+**5. Aceitar lista não vazia.** `app/folha/porta_export.py:1557`
+
+```diff
+diff --git a/app/folha/porta_export.py b/app/folha/porta_export.py
+--- a/app/folha/porta_export.py
++++ b/app/folha/porta_export.py
+@@ -1557 +1557 @@
+-    if sem_medida != []:
++    if sem_medida is None:
+```
+
+**5. Presumir a versão quando ausente.** `app/folha/porta_export.py:1554`
+
+```diff
+diff --git a/app/folha/porta_export.py b/app/folha/porta_export.py
+--- a/app/folha/porta_export.py
++++ b/app/folha/porta_export.py
+@@ -1554 +1554 @@
+-    if not versao_he_por_jornada(versao) or detalhe.get('versao_he') != versao:
++    if not versao_he_por_jornada(versao) or detalhe.get('versao_he', versao) != versao:
+```
+
+**5. Omitir a comparação com a lavra.** `app/folha/porta_export.py:1559`
+
+```diff
+diff --git a/app/folha/porta_export.py b/app/folha/porta_export.py
+--- a/app/folha/porta_export.py
++++ b/app/folha/porta_export.py
+@@ -1559 +1559 @@
+-    return _conferir_valores_do_txt(empresa, mes, ano, conteudo)
++    return ''
+```
+
+**5. Pular a consulta no POST.** `app/folha/views.py:231`
+
+```diff
+diff --git a/app/folha/views.py b/app/folha/views.py
+--- a/app/folha/views.py
++++ b/app/folha/views.py
+@@ -134 +133,0 @@
+-    from folha.porta_export import conferir_emissao_he
+@@ -231 +230 @@
+-        recusa = conferir_emissao_he(empresa, mes, ano, conteudo, travar=True)
++        recusa = ''
+```
+
+**5. Pular a consulta no modelo.** `app/folha/models.py:186`
+
+```diff
+diff --git a/app/folha/models.py b/app/folha/models.py
+--- a/app/folha/models.py
++++ b/app/folha/models.py
+@@ -183 +182,0 @@
+-        from folha.porta_export import conferir_emissao_he
+@@ -186 +185 @@
+-            recusa = conferir_emissao_he(empresa, mes, ano, conteudo, travar=True)
++            recusa = ''
+```
+
+**5. Pular a consulta no regerador.** `app/folha/management/commands/regerar_txt_dominio.py:102`
+
+```diff
+diff --git a/app/folha/management/commands/regerar_txt_dominio.py b/app/folha/management/commands/regerar_txt_dominio.py
+--- a/app/folha/management/commands/regerar_txt_dominio.py
++++ b/app/folha/management/commands/regerar_txt_dominio.py
+@@ -50 +49,0 @@
+-        from folha.porta_export import conferir_emissao_he
+@@ -102 +101 @@
+-                recusa = conferir_emissao_he(e, MES, ANO, conteudo, travar=o['aplicar'])
++                recusa = ''
+```
 
 ## 13/12 23:22 · sessao e08402ff5892 · COBPARC-FUROS-LEITOR-PARCIAL · leitura · origem=Code
 
@@ -1670,14 +1919,4 @@ Aplique o aval B no recorte **classe exata `Motor12x36ComEscala`, ciclo `12x36`,
 
 [truncado em 20000 de 25186 caracteres]
 
-## 13/12 22:26 · sessao 0223adebedaf · - · - · origem=Ronald (tmux)
-
-**Backfill.** `ato_do_dia` fornece o plano nativo e omite `agora` na prévia interna. A comparação usa `carga_da_tarefa`, `tarefa_do_dia`, `porta_da_tarefa` e `reabrir_credor_de_pergunta_viva(executar=False, agora=AGORA)`. Limbo e guarda são classes separadas, pois o comando retira ambas da execução. O resultado depois da reabertura fica [nao verificado]. `app/chamados/management/commands/backfill_fio_morto_e4b.py:85`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:438`, `app/chamados/services/tarefa_do_dia.py:1185`, `app/chamados/services/tarefa_do_dia.py:1235`, `app/chamados/services/tarefa_do_dia.py:1240`, `app/chamados/services/disputa_emissao.py:1961`.
-
-**RAIZ K9.** `_recusa_do_dia` com o relógio fixo e `competencia_fechada_para_celula(fontes=True)` medem a interseção de declaração aceita e dia protegido, com TXT, holerite ou ambos. O bloqueio até hoje ocorre antes da leitura da célula existente. A persistência da folga e os efeitos nos demais dias ficam [nao verificado]. `app/ponto/services/declarar_dia.py:98`, `app/folha/export.py:709`, `app/ponto/portas/celula.py:334`, `app/escala/folgas.py:318`.
-
-**RAIZ b/e.** `_dia_do_fato`, `_viva_em_competencia_aberta` e `fato_do_marco_no_espelho` sobre a célula exata medem as elegíveis com FK nula. A prova ausente é o discriminante de b. A prova presente dá a elegibilidade estrita de e. Custódia do destino e gravação efetiva ficam [nao verificado]. `app/chamados/services/fio.py:1971`, `app/chamados/reconciliador.py:942`, `app/chamados/juizes.py:1039`, `app/chamados/rejuncao.py:142`, `app/chamados/services/fio.py:1236`.
-
-**RAIZ d.** `_fatos_das_perguntas(com_fio=True)` carrega em lote `validavel_no_fio`. `entrega_que_barra_a_validacao` dá a recusa K6 onde a porta a aplica. O aceite de folga segue antes por outra porta. A paridade integral do POST e a releitura sob trava ficam [nao verificado]. `app/chamados/services/tarefa_do_dia.py:387`, `app/chamados/services/tarefa_do_dia.py:482`, `app/chamados/services/validacao.py:219`, `app/chamados/services/validacao.py:758`, `app/chamados/services/validacao.py:801`.
-
-_3209 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3210 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
