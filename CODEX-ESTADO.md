@@ -1,7 +1,95 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 05:08** · publicado em **14/12/2026 05:08** (UTC-3)
+> Ultima resposta processada: **14/12/2026 05:09** · publicado em **14/12/2026 05:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 14/12 05:09 · sessao 6fb0e0a35013 · COBPARC-FUROS-LEITOR-PARCIAL · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar os casos pela porta real e certificar os mutantes | onde: app/folha/causas.py:147
+
+A guarda da órfã agora usa o mesmo juiz que seleciona as parciais elegíveis. Quando o leitor entrega `tipo_dia='folga'`, a ata declarou folga ou a célula tem `trabalha=False`. O juiz reconhece os dois casos, então basta consultá-lo. O RED pela porta confere a folga coberta como `ausencia`, com `trabalha=False` e a órfã lavrada. Espera `indeterminado`, 1 previsto, 1 furo, 1 parcial com período e 1 dia com batida sem marco. Na mesma janela sem a órfã, espera `adesao_zero`. `app/folha/causas.py:47` `app/folha/causas.py:147` `app/escala/services/leitor_celula.py:527` `app/chamados/juizes.py:520` `app/folha/tests/test_causas.py:746`
+
+**Rota de (i)**
+
+1. O ciclo intermitente devolve folga ao gerador. O teste gera a célula e usa `editar_dia` com `so_se_folga=True` para gravar `trabalha=True`. `app/escala/models.py:948` `app/ponto/portas/celula.py:1038` `app/ponto/portas/celula.py:711` `app/ponto/portas/celula.py:728` `app/folha/tests/test_causas.py:618`
+2. O teste cria a declaração, anexa o documento e aprova o período pela porta de ausência. Sem batida no dia editado, a grade pula a abertura posicional e o overlay registra a cobertura parcial. O cartório lavra o tipo, os minutos e a cobertura. `app/folha/tests/test_causas.py:495` `app/folha/tests/test_causas.py:623` `app/escala/utils.py:1691` `app/escala/utils.py:1923` `app/escala/utils.py:1342` `app/ponto/services/cartorio.py:773` `app/ponto/services/cartorio.py:800`
+3. Para a variante com órfã, o teste registra uma batida na folga do vínculo anterior. A grade atribui a sobra à data civil, o cartório a lavra e o leitor a entrega ao classificador. O teste espera `sem_escala` sem órfã e `sem_previsao_escala` com órfã, ambos com 1 previsto e 0 furos. `app/folha/tests/test_causas.py:625` `app/escala/utils.py:1963` `app/escala/utils.py:1981` `app/ponto/services/cartorio.py:780` `app/escala/services/leitor_celula.py:551` `app/folha/tests/test_causas.py:640`
+
+O legado recebeu a correção no comentário de `dias_trocados`. Os dois testes foram renomeados conforme suas asserções. `app/folha/causas.py:106` `app/folha/tests/test_causas.py:397` `app/folha/tests/test_causas.py:787`
+
+A sondagem em memória passou os mesmos 34 testes puros antes e depois e reproduziu `falta_real` na base e `indeterminado` com a cura. As duas execuções pela porta real e a suíte com banco ficam [nao verificado]. `app/folha/tests/test_causas.py:49` `app/folha/tests/test_causas.py:116` `app/folha/tests/test_causas.py:601` `app/folha/tests/test_causas.py:746`
+
+**Mutantes de `app/folha/causas.py`**
+
+1. Voltar ao rótulo `folga` produz `falta_real` na sondagem. O teste que deve matar o mutante pela porta é `test_orfa_em_folga_coberta_por_parcial_impede_falta_real`. `app/folha/tests/test_causas.py:746`
+
+```diff
+@@ -144,7 +144,7 @@
+     cls = (regua or {}).get('classe')
+     fases = {data for data in previstos if dias[data].get('sem_ancora')}
+     fase_parcial = fases & parciais
+-    orfa_em_folga = any(_dia_sem_trabalho_pelo_juiz(dias[data]) for data in orfas)
++    orfa_em_folga = any(dias[data].get('tipo_dia') == 'folga' for data in orfas)
+ 
+     if not previstos or (not com_previsao and not sem_apuracao_previstos):
+         causa = 'sem_previsao_escala' if orfas else 'sem_escala'  # (i)
+```
+
+2. Retirar a guarda de (viii) também produz `falta_real` na sondagem. O mesmo teste pela porta exige `indeterminado`. `app/folha/tests/test_causas.py:769`
+
+```diff
+@@ -162,7 +162,7 @@
+         (dias[data].get('minutos_realizados') or 0) > 0 for data in previstos
+     ):
+         causa = 'sem_furo'  # (vii)
+-    elif furos_sem_sinais and not orfa_em_folga:
++    elif furos_sem_sinais:
+         causa = 'falta_real'  # (viii)
+     else:
+         causa = 'indeterminado'  # (ix)
+```
+
+3. Fixar (i) em `indeterminado` fez o teste em memória falhar. O caso novo pela porta exige as duas causas de escala. `app/folha/tests/test_causas.py:219` `app/folha/tests/test_causas.py:601`
+
+```diff
+@@ -147,7 +147,7 @@
+     orfa_em_folga = any(_dia_sem_trabalho_pelo_juiz(dias[data]) for data in orfas)
+ 
+     if not previstos or (not com_previsao and not sem_apuracao_previstos):
+-        causa = 'sem_previsao_escala' if orfas else 'sem_escala'  # (i)
++        causa = 'indeterminado'  # (i)
+     elif cls in DA_REGUA:
+         causa = DA_REGUA[cls]  # (ii)
+     elif furos_sem_sinais == previstos and not orfas and not fase_parcial:
+```
+
+4. Retirar o teto de (vi) fez `test_dia_previsto_sem_ata_precede_orfa_em_folga` falhar. Com três dias com órfã, o mutante devolveu `orfa_isolada`. O teste exige `indeterminado`. `app/folha/tests/test_causas.py:204`
+
+```diff
+@@ -156,7 +156,7 @@
+         causa = 'escala_fase_nao_declarada'  # (iv)
+     elif not furos and (cadastro_apagado or sem_apuracao_previstos):
+         causa = 'indeterminado'  # (v)
+-    elif not furos and 1 <= len(orfas) <= 2:
++    elif not furos and orfas:
+         causa = 'orfa_isolada'  # (vi)
+     elif not furos and not orfas and any(
+         (dias[data].get('minutos_realizados') or 0) > 0 for data in previstos
+```
+
+5. Pular (ii) fez `test_regua_e_sem_ancora_precedem_adesao_zero_na_parcial` falhar. O mutante devolveu `escala_fase_nao_declarada`. O teste exige `escala_fase_deslocada`. `app/folha/tests/test_causas.py:155`
+
+```diff
+@@ -148,8 +148,6 @@
+ 
+     if not previstos or (not com_previsao and not sem_apuracao_previstos):
+         causa = 'sem_previsao_escala' if orfas else 'sem_escala'  # (i)
+-    elif cls in DA_REGUA:
+-        causa = DA_REGUA[cls]  # (ii)
+     elif furos_sem_sinais == previstos and not orfas and not fase_parcial:
+         causa = 'adesao_zero'  # (iii)
+     elif fases and (furos or fase_parcial):
+```
 
 ## 14/12 05:08 · sessao 5ed16d4224ff · PAR-PELO-TURNO · leitura · origem=Code
 
@@ -1027,37 +1115,4 @@ A ACORDA lê a decisão para registrar a devolução e os pendentes para lançar
  
 ```
 
-## 14/12 03:55 · sessao b373a10953c6 · PAR-PELO-TURNO · verificador · origem=Code
-
-RESUMO: bloqueia 5 | fila 1 | proximo: impedir perda e duplicação de pares antes da lavra | onde: app/ponto/services/fechamento.py:454
-
-### BLOQUEIA
-
-| Achado | Entrada, porta, devido → apurado |
-|---|---|
-| **1. Virada 11→12 perde 240 min** | Feriado em 20/11, `20/11 19h–21/11 19h` e `22/11 00h–04h`, mesmo vínculo, vão de 5 h. Pelo carregador do POST e `apurar_por_fatia`, **1.680/0 → 1.440/0 min**, com **240 noturnos de relógio perdidos**. Novembro corta a carga às 01h59 de 22/11. Dezembro fecha o segundo par e o devolve ao feriado de novembro. `app/ponto/janelas.py:12–25` · `app/ponto/services/fechamento.py:454,917` · `app/ponto/motor_calculo_v2.py:2937–2967` · `app/docs/CORTES.md:666` |
-| **2. Troca com célula editada duplica 240 min** | A tela troca 12x36 por Comercial em D+1 e conserva a célula editada com a geradora encerrada. Feriado em D, `20h–05h` e `09h–13h`. No fechamento em memória, **540/240 → 780/240 min**. A célula sem dono derruba a confirmação da borda, e o segundo par entra nas duas fatias. Com célula regenerada, saiu **540/240**, com e sem feriado, mas a confirmação usa duas vezes o juízo anterior. `app/colaboradores/views.py:399` · `app/ponto/portas/celula.py:345` · `app/escala/alimentacao.py:290–298` · `app/ponto/services/fechamento.py:395–430,497–510` · `app/docs/LEIS.md:155` |
-| **3. `Sim` encerra a pendência no feriado e perde a HE** | 12x36 elegível sem dobra, P720, janela ativa, `19h–12h`, C9 e `sim` pela Gestão. A ponta de **300 min** sai da pendência e entra em `autorizadas`. HE50/100 devida **120/180 → 0/0**. Em dia comum, a mesma entrada deu **120/180**. O feriado pula o escritor da jornada e a conta por par lê só a base de 720. `app/ponto/portas/he.py:183` · `app/ponto/motor_calculo_v2.py:2158–2177,3170–3171,3485–3513` · `app/docs/LEIS.md:117` · `x_leis.txt:12` |
-| **4. Trecho fechado de turno aberto perde HE e reflexo** | P240, pausa cadastrada `01h–02h`, marcas `E19h S01h E02h`, com repouso em D+1. O fechamento credita **360 trabalhados e 180 noturnos de relógio**, mas perde a partição do trecho. HE50/100 **120/0 → 0/0**, reflexo **120 → 0 min** na janela de dois dias ensaiada. `app/ponto/registro_batida.py:171` · `app/ponto/motor_calculo_v2.py:3107–3151,3242–3265` · `x_gabarito_e_limites_do_motor.md:55–56` |
-| **5. O veto do acervo ainda depende da versão** | **08 entregue fora da guarda** e **10 paga sem TXT**. Devido no pouso **zero escritas**. O POST e o backfill ainda alcançam mensal, diária e ajuste. Cartório e `lavrar_retrato_folha --apply` também têm caminho de escrita. A matriz da candidata cobra essa escrita legada e espera **123/9 h → 0/0 h** no mensal sintético. Escritas efetivas em produção [nao verificado]. `x_aval.txt:3` · `app/ponto/services/fechamento.py:1187–1216,1476–1508` · `app/ponto/services/cartorio.py:1316–1344` · `app/folha/management/commands/lavrar_retrato_folha.py:80–87` · `app/ponto/tests/test_par_pelo_turno_acervo.py:367–420` |
-
-### Confronto do motor
-
-| Função ou trecho | Linhas da main | Veredito pela tabela 2 |
-|---|---|---|
-| `__init__`, `get_motor` | 841, 3928, 3997–4007 | Liberado. `x_gabarito_e_limites_do_motor.md:47` |
-| `_turnos_do_juiz`, `_periodos_via_autoridade`, preparo de `calcular_mes` | 557–579, 970–985, 2599–2609 | Liberado. `x_gabarito_e_limites_do_motor.md:48–50` |
-| `_foto_decisoes_he`, `_carregar_decisoes_he`, início de `calcular_mes` | 1569–1592, 2521–2533 | Liberado. `x_gabarito_e_limites_do_motor.md:49` |
-| `PeriodoCalculo`, `_publicar_particao`, `Motor12x36.calcular_periodo` | 208–266, 1976–1992, 2742–2745, 3053–3063, 3081–3101, 3121–3124 | Liberado. A publicação continua com os defeitos 3 e 4. `x_gabarito_e_limites_do_motor.md:51,56` |
-| `calcular_mes`, identidade, herança e admissão | 2630–2636, 2660–2667, 2678–2691, 2707 | Liberado para consumir o dia resolvido. `x_gabarito_e_limites_do_motor.md:52` |
-| `_saida_efetiva`, união noturna, `calcular_noturnas`, `_escrever_noturnas`, `_aplicar_he_noturna` | 82–121, 1089–1147, 1927–1948 | Liberado. `x_gabarito_e_limites_do_motor.md:53–54` |
-| `calcular_mes` no turno aberto e antes do DSR, `_apurar_he_por_jornada`, `_escrever_dobra_do_dia` | 2783–2857, inserção antes de 2859, 1994–2016 | Liberado. Nenhum hunk fora das âncoras no diff fornecido. `x_gabarito_e_limites_do_motor.md:55–63` |
-
-### Controles e fila
-
-- **Triagem.** Em memória, o A1 original deu **1.740/0** a 5 h e **1.500/240** a 6 h. A2 passou com célula regenerada e falhou com editada. A3 deu **240 desde 08h** com janela e **300 desde 07h** sem ela. A4 lê a decisão vigente no espelho. A5 deu **60 min de HE50** no legado e sinalizou o `None` injetado na fatia elegível. A6 segue aberto no acervo. POST, lavra e revogação em Django [nao verificado]. `app/ponto/tests/test_par_pelo_turno_v6_volta12.py:49,109,153,179` · `app/ponto/services/espelho.py:943–950` · `app/ponto/services/fechamento.py:479–484,1045–1067`
-- **Dia e faixa.** Na matriz em memória, o segundo par foi para **D** só com feriado em D e vão de 5 h, inclusive com os dois dias feriados. Nos demais casos foi para **D+1**, inclusive a 6 h exatas e no controle com folga. Um par deu HE **120/120**. Dois e três pares disjuntos no mesmo dia deram **240/0** e **360/0**, com uma faixa por jornada. No turno `19h–07h`, pausa de 30 min deu **T690/N390/HE120+90**. Abaixo do piso, 10 min deram **T720/N420/HE120+120**. A 26 h o par fechou com C9 e HE zero. A 26 h + 1 s separou. Duas passagens da mesma sonda deram resultado igual. `app/ponto/turnos.py:434,526,572–575,1510–1525` · `app/ponto/motor_calculo_v2.py:2179–2196,2937–2967,3142–3171`
-- **Campos e leitores.** Cartório e fábrica dão a versão pela competência empresarial. O juiz dá PKs, dia, pausa e C9. O motor leva instantes locais à partição, converte trechos em minutos e publica pontas em segundos. Calculador e `DiaPago` leem dia financeiro e rubricas e convertem para horas. Espelho e Gestão leem ponta arredondada e decisão vigente. O relógio da ata e o realizado civil do espelho têm outra fonte. A contribuição por par tem prova em teste. DSR e saldo mensal vão pelo ajuste. Igualdade das lavras, impacto completo 11/12 e paridade 08–10 e demais motores contra a main [nao verificado]. `app/core/regua_cct.py:428–445` · `app/ponto/turnos.py:43–83` · `app/ponto/motor_calculo_v2.py:2142–2177,3172–3178` · `app/ponto/calculador/alimentacao.py:561–578` · `app/ponto/services/dia_pago.py:225–233,399–419` · `app/ponto/services/espelho.py:620,684,802,949` · `app/ponto/services/he_pendente_lavrado.py:69–110`
-- **FILA 1 · 10→11.** Reproduzi **480/240** para `19h–23h / 03h–07h` quando outubro admite os dois pares. Crédito único daria **480/0** nesse lote. A sessão dispensou mecanismo. A sonda cobre a geometria observada nas empresas 1–4, com zero vãos de até 6 h no corte observado. Conciliação dos quatro PKs com o pago, cortes fora da amostra, par legado separado pelo teto e dezembro completo [nao verificado]. `x_medida_da_virada.txt:3–25` · `x_decisao_da_lei.md:25–34` · `app/ponto/motor_calculo_v2.py:2937–2967`
-
-_3310 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3311 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

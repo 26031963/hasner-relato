@@ -5727,8 +5727,14 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 05:00 colhido PAR-PELO-TURNO verif_v6_15a/r.rc (04:58 rc=0): bloqueia 7, fila 1, mesmo arquivo do 14a (fechamento.py, eram 5). LACO dispara: laco_v6_15 no Codex leitura julga os 11 das duas metades e escolhe continuar, reduzir ou redesenhar; sem construtor antes dele.
 - 05:00 DP-LOTE-SEM-TRAVA: laudo final APROVADO na arvore 56498710d (bloqueia 0, fila 7; `final/laudo_j1.md`). Pouso depois da LOST e da palavra do Ronald no B3. Corrigir no pouso: mensagem do commit omite a rejeicao avulsa e BACKLOG:2488 ainda descreve a c7.
 - DESPACHO PAR-PELO-TURNO: laco_v6_15 -> Codex leitura
+- DESPACHO PAR-PELO-TURNO: construtor_v6_15a -> Codex construtor
+- DESPACHO PAR-PELO-TURNO: construtor_v6_15b -> Codex construtor
+- 05:14 PAR-PELO-TURNO: DECIDIDO PELA LEI PRINCIPIO 7b e aval PAR-REDUZ-1312-1945: reduzir (logs/PAR-PELO-TURNO/decisao_v6_15.md); o desconto novo da pausa curta sai, A3 nao procede, A7 e portao do pouso | contestavel
+- 05:13 colhido PAR-PELO-TURNO laco_v6_15/conta/r.rc (05:12 rc=0): contagem na sombra com o codigo da v6_14c (599f31bef), 11 e 12: A1=0 A2=0 A4=0 A5=0, A6=1 e B3 com 1 sim exposto (empresa 2, 11). Elegiveis lidos na 11: 374 em 4 empresas.
 - 05:03 colhido COBPARC-FUROS-LEITOR-PARCIAL verif_c8/r.rc (04:59 rc=0): bloqueia 2, fila 4. Eram 5: sem LACO. Conferido: folga coberta por parcial chega como ausencia (escala/utils.py:1343) e causas.py:147 so olhava folga, entao saia falta_real em vez de indeterminado. O 2o e caso real que falta na linha (i). c9 curta no Codex.
 - DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: construtor_c9 -> Codex construtor
+- 05:11 colhido COBPARC-FUROS-LEITOR-PARCIAL construtor_c9/r.rc (05:09 rc=0): c9 = c7c6b5f95 (wt 050342); a orfa em folga coberta por parcial se pergunta ao juiz `_dia_sem_trabalho_pelo_juiz` (causas.py:147); linha (i) com caso pela porta real; recorte_c9 no ar com 19 mutantes e abre o verif_c9
+- 05:11 colhido PAR-PELO-TURNO laco_v6_15/r.rc (05:08 rc=0): reduzir, bloqueia 10, fila 0 (fechamento.py:487); contagem das entradas em 11 e 12 no ar na sombra; decisao em seguida
 - 04:58 ACORDA j18b entregue pelo opus e lida: conferencia dos lancadores no GO pelo juiz existente, 4 selos; commit c0cb56e61. recorte_j18 (29 selos inteiros, 29 provas) -> verif_j18 encadeado.
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
@@ -10452,6 +10458,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**14/12 05:11:33 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:7494d1f4e3 (186 car., na trilha privada)
 
 **14/12 04:35:44 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f68782c5c6 (339 car., na trilha privada)
 
