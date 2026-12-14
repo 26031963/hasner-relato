@@ -1,7 +1,107 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 22:54** · publicado em **13/12/2026 22:55** (UTC-3)
+> Ultima resposta processada: **13/12/2026 23:01** · publicado em **13/12/2026 23:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 23:01 · sessao 8a2fcec33481 · FILA-LIVRE · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: registrar a lacuna de cobertura, sem abrir obra | onde: app/ponto/services/cxr_na_lista.py:68
+
+O anexo `x_saida_7.txt` registra **96 dias de 11 colaboradores** na competência 12/2026. São 85 dias de 10 pessoas na empresa 2 e 11 dias de uma pessoa na empresa 3. Nos 96, a sonda marcou `beco_real`, `lacuna_da_lavra` e `motor_manteve_estrutura`, com `uniao_observavel=0`. O código confirma a lacuna: `medir` só visita quem tem uma `Batida` na janela e só marca como coberto quem conseguiu ler. A presença dos 96 em telas ou carimbos efetivos de produção fica [nao verificado]. `app/ponto/services/cxr_na_lista.py:62–79`, `app/ponto/services/cxr_na_lista.py:111–133`
+
+### 1. Onde esses dias podem aparecer
+
+| Caminho | Quem entra e o que se vê |
+|---|---|
+| **Vigia do fio** | O censo de alcance aceita zero batida. Parte dos dias que retêm a folha por `furo_espelho`, nas competências e empresas da rodada. O dia passado sem porta que chega ao beco soma em `fio_morto_alcance` e fica no carimbo por célula, colaborador e data, mesmo acima do limite da lista. O censo antigo exige chamado vivo ligado à célula. Zero batida por si só não exclui, mas o anexo não mostra quais dos 96 tinham esse chamado. `app/folha/fora_da_folha.py:150–169`, `app/chamados/services/vigia_fio.py:319–325`, `app/chamados/services/vigia_fio.py:566–591`, `app/chamados/services/vigia_fio.py:632–633`, `app/chamados/services/vigia_fio.py:704–712`, `app/chamados/management/commands/vigiar_fio_morto.py:299–310` |
+| **Alarme de dono ausente** | Um dia listado com dono vazio devolve `(True, None)`. O contador `fio_do_admin_sem_resposta` é para falha da lista na rodada, quando `_dias` fica `None`. Se o dia listado cair na classe `e` sem pergunta viva, o detalhe pode ser `dia_na_lista_dono_nenhum`. Com `ESTRUTURA`, vira `dia_na_lista_dono_estrutura`. Ambos seguem no alcance. O alcance tem esperado zero no carimbo e fica fora das chaves que disparam a saída de alarme do cron. `app/chamados/services/vigia_fio.py:185–216`, `app/chamados/services/vigia_fio.py:686–712`, `app/chamados/management/commands/vigiar_fio_morto.py:85–109` |
+| **Lista do DP** | **C12 exclui** quem tem zero batida, pois só mostra itens da lavra. **C5 inclui** dias com veredito lavrado `nunca_bateu`, até ontem e com a guarda de desligamento. O DP pode ver a data, o dono `-` e o link de adesão ou ausência. **C11 admite** quem tem zero batida, mas exige folga não definida, célula indefinida, pergunta viva nas condições do beco e ausência de porta. Com esses insumos, o juiz real devolve **CADASTRO** antes de consultar a CXR. O teste que produz `None` ou `ESTRUTURA` na C11 substitui esse juiz por um `mock`. O enquadramento dos 96 por assinatura fica [nao verificado]. `app/escala/views.py:525–545`, `app/escala/services/cadastro_realidade.py:165–174`, `app/escala/services/cadastro_realidade.py:233–243`, `app/escala/services/cadastro_realidade.py:446–464`, `app/escala/services/cadastro_realidade.py:542–597`, `app/escala/services/cadastro_realidade.py:1091–1103`, `app/ponto/management/commands/e6_oraculo.py:99–111`, `app/ponto/tests/test_cxr_tela_le_o_motor.py:399–434` |
+| **Previsto sem batida** | Espelho e cartão conseguem mostrar o dia sem marcação. Quando há furo apurado e nenhuma decisão, a pessoa vê **Em aberto (a decidir)**. A auditoria do DP lista os dias cujo status é `irregular`. Na prévia do TXT, o DP pode ver a pessoa em **Mês vazio**, com nome, código e situação no TXT, sem proposta de horário. Já a pauta de dias em aberto só conta quem **entra** no TXT, então deixa de fora quem está retido. O anexo não traz os status exibidos para os 96. `app/ponto/services/espelho.py:1067–1085`, `app/relatorios/cartao_pela_celula.py:291–312`, `app/relatorios/furos.py:139–171`, `app/folha/previa.py:53–60`, `app/folha/previa.py:95–107`, `app/folha/views.py:788–799`, `app/ponto/services/dias_em_aberto.py:107–119` |
+| **Tabuleiro** | No **ESTADO**, quem acompanha a operação vê o total de `fio_morto_alcance` contra o esperado e o universo do carimbo, sem linhas por pessoa. Um dia com zero batida pode contribuir pelo censo de alcance. O diagrama do **Tabuleiro** mostra os papéis dos crons, sem ler dias de colaboradores. `bin/gerar_estado.py:235–243`, `bin/fio_estado.py:165–194`, `app/core/management/commands/gerar_diagrama.py:229–256` |
+
+### 2. O que muda com `ESTRUTURA`
+
+Para DP e colaborador, a troca por `ESTRUTURA` **não cria ação nova**. Onde a lista usa o dono para escolher a porta, a linha muda de “Dono ainda nao lavrado” para “Com o sistema: em cura”, ambas sem link. Na C5, o link de adesão ou ausência independe do dono. Para o vigia, ambos ficam fora da mesa de BATIDA/CADASTRO e, quando entram no detalhe da classe `e`, muda o rótulo. `app/escala/services/cadastro_realidade.py:756–758`, `app/escala/services/cadastro_realidade.py:813–827`, `app/chamados/services/vigia_fio.py:202–208`, `app/chamados/services/vigia_fio.py:686–707`
+
+O efeito demonstrável é de **rótulo e contagem**. O exportador tira o desconto das faltas decididas. O comando que reata perguntas da C11 usa as perguntas e o pai LIMBO na fila, sem decidir pelo `dono_do_dia`. A L-099 destina divergências estruturais à equipe do sistema. Dinheiro errado já exportado ou mudança de chamado atribuível à lacuna dos 96 fica [nao verificado]. `app/folha/export.py:169–181`, `app/folha/export.py:843–855`, `app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:54–72`, `app/docs/LEIS.md:124`
+
+### 3. Motivo do recorte e leitores afetados
+
+O motivo escrito é para **lavrar fora do request**: o espelho da frota em duas competências custa caro. A L-040 e o corte registram que a C12 lê a publicação do motor. O relato de `6a5e5ad8` registra a exclusão dos sem batida como achado deixado em fila. Uma justificativa específica para escolher `Batida` como universo em comentário, LEIS, CORTES, LÁPIDES ou no commit citado fica [nao verificado]. `app/ponto/services/cxr_na_lista.py:7–15`, `app/config/crons.py:1910–1918`, `app/docs/LEIS.md:176`, `app/docs/CORTES.md:477`, `app/docs/RELATO-ARQUIVO.md:47393–47400`
+
+Ampliar `medir` muda o denominador e a cobertura da lavra. A cobertura é lida pela **C5, C11 e conciliação de dono por dia**, pela **classificação das sobras na grade** e pelo comando de **férias com batida**, que ainda exige batida apurável no dia. A **C12** lê os itens publicados, então só ganha linha quando o motor publica um item. `app/ponto/services/cxr_na_lista.py:118–148`, `app/escala/services/cadastro_realidade.py:233–243`, `app/escala/services/cadastro_realidade.py:446–464`, `app/escala/services/cadastro_realidade.py:587–597`, `app/escala/services/cadastro_realidade.py:1217–1229`, `app/escala/utils.py:1028–1057`, `app/ferias/management/commands/listar_ferias_com_batida.py:39–57`
+
+### 4. Decisão
+
+**Saída simples na origem, por registro no item existente.** O motor já responde e a lavra deixa uma lacuna real de cobertura. Os 11 colaboradores passam do limiar numérico da ENTRADA-DE-OBRA, mas o efeito demonstrado de lavrar `ESTRUTURA` é diagnóstico e não pede ação nova do DP nem do colaborador. A conclusão para o backlog é **96 dias medidos na sombra, cobertura ausente, classificação direta ESTRUTURA, sem ação humana decorrente demonstrada**. `CLAUDE.md:233–238`, `app/docs/BACKLOG.md:945`, `app/ponto/services/cxr_na_lista.py:165–184`, `app/escala/services/cadastro_realidade.py:813–827`
+
+## 13/12 22:59 · sessao 4aa404e2a801 · LOST-UPDATE-AUSENCIA · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code rodar a suite e os dois mutantes com banco | onde: app/ponto/views.py:2876
+
+- **H1** — As três views passam o acréscimo e sua posição. `decidir` compõe a descrição após `_abrir_ato`, preservando o separador, a descrição vazia e a rejeição sem motivo. `app/ponto/views.py:2497`, `:2534`, `:2979`, `app/ponto/services/ausencia.py:1201`, `:1226`.
+- **H2** — `decidir` captura `status`, `tipo`, `data`, `data_fim` e `minutos` da linha relida, com o formato anterior. As duas trilhas usam essa captura para `valor_antes` e para o tipo e a data da frase. `app/ponto/services/ausencia.py:1223`, `app/ponto/views.py:2542`, `:2984`.
+- **H3** — Removi o parâmetro `descricao` de `decidir`. O censo encontrou zero chamadores que ainda passam a descrição pronta. `app/ponto/services/ausencia.py:1188`, `app/ponto/views.py:86`, `:2497`, `:2534`, `:2979`.
+- **H4** — Os três testes intercalam uma edição real entre a leitura da view e a decisão. Conferem a descrição nas três portas e a trilha nos dois cancelamentos, incluindo a mudança de tipo, data, data final e minutos. Também cobrem descrição vazia e preenchida sem edição concorrente. `app/ponto/tests/test_lost_update_ausencia_c12.py:29`, `:55`, `:72`.
+- **H5** — A distinção entre cancelar e rejeitar continua a usar a foto quando o chamador deixa a escolha para o serviço. A ordem das travas, as validações, a transição, os avisos e a projeção seguem pelos mesmos caminhos. Os testes fixam a data e a hora. `app/ponto/services/ausencia.py:75`, `:88`, `:1192`, `:1202`, `:1257`, `:1277`, `app/ponto/views.py:2888`, `:2957`, `app/ponto/tests/test_lost_update_ausencia_c12.py:21`.
+
+**Verificação.** Na execução isolada, com substitutos em memória para Django e persistência, a base teve cinco falhas de asserção: três de descrição e duas de `valor_antes`. A c12 passou os três testes. Os mutantes reproduziram, respectivamente, as três e as duas falhas, sem erros de montagem. A compilação em memória e `git apply --check` dos dois patches passaram. Suíte Django/PostgreSQL e certificação pelo Code e pelo Opus [não verificado]. `app/ponto/tests/test_lost_update_ausencia_c12.py:55`, `:69`, `:91`, `:98`, `:102`.
+
+**Achado remanescente da c5.** Pelo anexo, a aprovação e a rejeição individuais deixaram de passar a instância `a` do alvo à decisão do grupo. A trilha da aprovação confirmada ainda usa `a.tipo`, e os avisos das duas portas ainda usam `a.get_tipo_display()`. Uma edição intercalada pode, portanto, deixar o tipo antigo nesses textos. O trecho ficou fora da cura c12. Reprodução com banco [não verificado]. `app/ponto/views.py:2834`, `:2869`, `:2876`, `:2882`, `:2886`, `:2926`, `:2941`, `:2949`, `:2953`.
+
+**Mutante 1 — descrição pela foto**
+
+Lê `texto_atual` antes de `_abrir_ato`. `test_rejeitar_lote_compoe_descricao_relida` e os dois testes de cancelamento falham porque a descrição guarda `texto velho` no lugar de `texto fresco`. `app/ponto/tests/test_lost_update_ausencia_c12.py:55`, `:92`, `:98`, `:102`.
+
+```diff
+--- a/app/ponto/services/ausencia.py
++++ b/app/ponto/services/ausencia.py
+@@ -1197,6 +1197,7 @@
+     dados_do_gate_na_foto = (ausencia.tipo, ausencia.documento.name, ausencia.registrado_por_id)
+     if veredito not in ('aprovada', 'rejeitada'):
+         raise TransicaoInvalida('Veredito invalido: %r.' % veredito)
++    texto_atual = ausencia.descricao or ''
+     _abrir_ato(ausencia)
+     _recusar_derivada_de_ferias(ausencia)
+     if editar_periodo:
+@@ -1225,7 +1226,6 @@
+                                  'data_fim': str(ausencia.data_fim), 'minutos': ausencia.minutos}
+     descricao = None
+     if acrescimo_descricao is not None:
+-        texto_atual = ausencia.descricao or ''
+         if antepor_descricao:
+             descricao = acrescimo_descricao + texto_atual
+         else:
+```
+
+**Mutante 2 — `valor_antes` pela foto**
+
+Captura `_antes_do_ato` antes de `_abrir_ato`. `test_cancelar_lote_usa_descricao_e_trilha_relidas` e `test_cancelar_individual_usa_descricao_e_trilha_relidas` falham porque `valor_antes` registra `falta`, as datas antigas e `480` minutos, em vez de `saida_antecipada`, da nova data com fim vazio e de `45` minutos. `app/ponto/tests/test_lost_update_ausencia_c12.py:78`, `:94`, `:98`, `:102`.
+
+```diff
+--- a/app/ponto/services/ausencia.py
++++ b/app/ponto/services/ausencia.py
+@@ -1197,6 +1197,9 @@
+     dados_do_gate_na_foto = (ausencia.tipo, ausencia.documento.name, ausencia.registrado_por_id)
+     if veredito not in ('aprovada', 'rejeitada'):
+         raise TransicaoInvalida('Veredito invalido: %r.' % veredito)
++    if cancelar and veredito == 'rejeitada':
++        ausencia._antes_do_ato = {'status': ausencia.status, 'tipo': ausencia.tipo, 'data': str(ausencia.data),
++                                 'data_fim': str(ausencia.data_fim), 'minutos': ausencia.minutos}
+     _abrir_ato(ausencia)
+     _recusar_derivada_de_ferias(ausencia)
+     if editar_periodo:
+@@ -1220,9 +1223,6 @@
+         _validar_periodo(ausencia, hora_ini, hora_fim)
+         _antes_periodo = {'hora_ini': ausencia.hora_ini.strftime('%H:%M') if ausencia.hora_ini else None,
+                           'hora_fim': ausencia.hora_fim.strftime('%H:%M') if ausencia.hora_fim else None}
+-    if cancelar and veredito == 'rejeitada':
+-        ausencia._antes_do_ato = {'status': ausencia.status, 'tipo': ausencia.tipo, 'data': str(ausencia.data),
+-                                 'data_fim': str(ausencia.data_fim), 'minutos': ausencia.minutos}
+     descricao = None
+     if acrescimo_descricao is not None:
+         texto_atual = ausencia.descricao or ''
+```
 
 ## 13/12 22:54 · sessao 849164353867 · FILA-LIVRE · leitura · origem=Code
 
@@ -1606,21 +1706,4 @@ RESUMO: verde | proximo: Code rodar a suíte com Postgres e conferir os RED com 
 - Suprimir `_ata_ate_o_teto` deixa S apagada antes da hora. Trocar `<=` por `<` deixa S pendente no instante inclusivo. Cada mutante derrubou a asserção correspondente. `app/ponto/services/cartorio.py:955,970–983` · `app/folha/tests/test_causas.py:431,450–456`
 - Publicar a contagem só quando há pendências suprime a evidência de **1 dispensada e 0 pendentes** no caso da órfã e derruba a asserção acrescentada. `app/folha/causas.py:105–106` · `app/folha/tests/test_causas.py:483`
 
-## 13/12 22:09 · sessao cf40cac1709a · - · - · origem=Ronald (tmux)
-
-A sonda anterior mediu a ausência das duas pontas exatas. Os 39 dias-pessoa e os 4 pares retirados pela ata têm denominadores distintos. Os outros desencontros podem nascer no segundo pareamento, no corte da jornada após montagem ou na publicação agregada de trechos de turno aberto. O recorte financeiro pode reduzir trabalhad​o com as pontas brutas intactas. A contribuição de cada mecanismo para o total da frota fica [nao verificado]. `x_sonda_frota.txt:7` · `app/ponto/motor_calculo_v2.py:553–607,1035–1065,2856–2921,2992–3071,3269–3322`
-
-Enviei ao agente principal a sonda em texto. Ela observa o fechamento em leitura, subtrai da união de trechos julgados a união de pares fechados publicados, descontando apenas as pausas reconhecidas pelo juiz do lado julgado. O numerador usa a classe exata e o ciclo 12x36. A cobertura inclui todos os pares normais e de folga publicados para a pessoa, mesmo com outro dia financeiro ou motor. O85 tem medida própria porque contribui ao fechamento fora da lista publicada de períodos. `app/ponto/services/fechamento.py:415–471,997–1025,1076–1091` · `app/ponto/calculador/nucleo.py:367–405` · `app/ponto/turnos.py:529–578`
-
-A sonda imprime agregados por empresa e competência, contabiliza uma exceção por pessoa por classe e termina com `SONDA_COMPLETA`. A execução fica [nao verificado]. O wrapper usa o `app/` da raiz ou `SONDA_ARVORE`, monta a árvore para leitura e escreve arquivos operacionais e trilha. `bin/sonda_leitura.sh:111–174,216–245`
-
-## 13/12 22:08 · sessao 20d917d6ae68 · - · - · origem=Ronald (tmux)
-
-- O juiz elegível já recebe os papéis da ata. O fechamento prepara o mapa com o lote e entra no contexto da ata. `_turnos_do_juiz` reutiliza esse mapa ou o calcula com as células alimentadas. `parear_turnos` usa o papel por minuto e conserva o instante da batida. O caso de 23/09 continua representável como `07:01–14:59`, com pausa de 59 min e 419 min líquidos. A execução dessa figura pela porta elegível fica [nao verificado]. `app/ponto/services/fechamento.py:416–436` · `app/ponto/motor_calculo_v2.py:1050–1065` · `app/ponto/turnos.py:917–938,1342–1364,1434–1439,1584–1610` · `app/ponto/tests/test_selo_motor_nao_pareia_pelo_tipo_gravado.py:104–118`
-- O mapa por minuto tem guardas próprias. Ele se abstém quando uma luz corresponde a mais de uma batida, quando as duas pontas ultrapassam a distância da L-084 ou quando sobras internas tornam a leitura ambígua. O legado recuperava a primeira batida por minuto e usava a guarda `_dentro <= _acesas`. Há diferença de cobertura possível mesmo com ata alinhada. Incidência e impacto [nao verificado]. `app/ponto/turnos.py:1682–1695,1735–1781,1812–1848` · `app/ponto/motor_calculo_v2.py:703–716,739–752,776–795`
-- A pausa declarada viaja como `Xi` sem teto máximo e é pareada primeiro. O adaptador elegível aplica o piso de 15 min de `intervalos_do_turno`. O leitor legado copiava a pausa da ata com os instantes das batidas sem esse piso. Uma pausa lavrada de 10 min num 12x36 de 19h a 07h, com todas as quatro luzes e sem outras marcas, expõe o delta de transporte. O cálculo desconta os intervalos recebidos em par integral de mais de 360 min. A execução e a incidência ficam [nao verificado]. `app/ponto/turnos.py:522–529,569–573,825–843,1899–1911` · `app/ponto/adaptador_motor.py:80–85` · `app/ponto/juiz_batida.py:375–399` · `app/ponto/motor_calculo_v2.py:796–832,3314–3351`
-- Ata desalinhada, aberta ou vazia já deixava a geometria responder. O mapa segue se abstendo quando não há papel admissível. O DNA pode continuar alimentando os marcos de geometria mesmo sem ata. A igualdade das geometrias integralmente fica [nao verificado], pois o ramo elegível usa a receita do juiz com sinalização do teto do dia. `app/ponto/motor_calculo_v2.py:678–683,718–745,1042–1065` · `app/ponto/juiz_batida.py:240–246,290–299,321–329,351–360` · `app/ponto/turnos.py:1735–1738,1763–1768,1434–1439`
-- `_dias_pelo_marco` e `_dias_tipo_divergente` inicializam em zero e o bypass suprime os incrementos. O comando de diagnóstico imprime `_dias_pelo_marco` como dias que a ata explica, então perde visibilidade de cobertura no elegível. Efeito financeiro desses contadores [nao verificado]. `app/ponto/motor_calculo_v2.py:630–638,783–785,1020–1021` · `app/ponto/management/commands/plano_b_no_dinheiro.py:104–124,157–161`
-- A preservação do par, papel e pausa já julgados cabe no v6 §§ 0, 1a e 2, P9 e item 17. Curas no transporte e no diagnóstico cabem nesse recorte. O piso monetário de pausa curta tem regra escrita própria, inclusive a confirmação do caso `01:00–01:02`. Uma preferência nova para vereditos realmente incompatíveis exige corte próprio. Para o primeiro fechado disjunto, conservar o veredito do juiz com os papéis da ata atende o transporte contratado sem impor que um par do dia apague o outro. Li L-031/L-032, L-084, L-085, L-087, L-095, L-097, L-132, L-115, R1-A-i, R2b, regra de 23/11, QUATRO item 3, DOIS-BANG-V3 e a versão de HE desde 2026-11. `x_contrato_v6.md:9–12,48–52,78,130,259` · `app/docs/LEIS.md:79–82,115,117–121,155,158,184` · `app/docs/PROMPTS.md:193,1491,2852,3659,3668,3675,3718,3840–3841`
-
-_3196 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3198 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

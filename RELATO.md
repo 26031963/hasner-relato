@@ -1,6 +1,8 @@
+AVISO: CLEAR devido desde 23:02
+RESPONDIDA por clear_auto (22:59): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por RETOMA pos-clear (22:44): PAREI: ! CLEAR | espera Ronald
-RESPONDIDA por clear_auto (22:17): PAREI: ! CLEAR | espera Ronald
 AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
+RESPONDIDA por clear_auto (22:17): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por RETOMA pos-clear (22:13): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por PROXIMO-INTERVALO-PRE-1312-2200 (22:00; a fila segue): antes: PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (21:45): PAREI: ! CLEAR | espera Ronald
@@ -5450,6 +5452,16 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 22:53 DESPACHO ESPURIA-TELA-RETRATADA-UM-JEITO: recorte_c5b (2 mutantes refeitos e a producao da main com o modulo novo) -> pista; verde -> verificador Codex (verif_c5b)
 - 22:54 colhido PAR-PELO-TURNO construtor_v6_3/r.rc (22:53 rc=0): volta 3 entregue; linhas do motor conferidas uma a uma com a tabela do aval, nenhuma fora; commit e96c9f36a. Faltam Pauta por rubrica, transporte no TXT e o impacto das comps 11 e 12
 - 22:54 DESPACHO PAR-PELO-TURNO: recorte_v6_3 (bateria, vizinhos, RED contra a main, 29 mutantes) -> pista
+- 22:57 colhido FILA-LIVRE le_1312k/r.rc (22:54 rc=0): 5 itens medidos, 3 fechados pela ENTRADA-DE-OBRA (COBPARC-AUSENCIA-CALA-DOIS-JUIZES, RETRATADA-CONVERSA-E-REABRIR, REATAR-ESCREVE-EM-DIA-TRANCADO), 1 saida simples na origem (JUSTIFICATIVA-ADMIN), 1 passa dos 10 colaboradores (CXR-BECO: 11 pessoas, 96 dias)
+- 22:57 DESPACHO FILA-LIVRE: CXR-BECO, se algum aviso ja mostra os 96 dias -> Codex leitura (le_1312m); C6-TETO-MARCO-PENDENTE, sonda curta de 27 min -> sombra (rodada_1312l)
+- 22:57 sonda cortada por tempo deixa o container vivo: dois restos da FILA-LIVRE (rodada_1312h desde 19:22 e rodada_1312i desde 21:13), so leitura, parados por mim depois de casar horario e hash do script
+- 22:58 colhido ACORDA-NA-PORTA-USO mede_censo_j9/r.rc (22:56 rc=0): selo do censo verde em 401 s (teto 420), 168 mutantes mortos como na j8, mesmas familias e mesma falha; commit 6082276a3
+- 22:58 DESPACHO ACORDA-NA-PORTA-USO: volta do meio da j9 -> host; verde -> verificador Codex (verif_j9)
+- 22:59 DESPACHO PAR-PELO-TURNO: portas de gravacao, Pauta, TXT, a comparacao da versao da HE, brief da volta 4 e sonda de impacto L-110 das comps 11 e 12 -> Codex leitura (prepara_v6_4), em paralelo ao recorte
+- 23:00 colhido LOST-UPDATE-AUSENCIA construtor_c12/r.rc (22:59 rc=0): descricao e antes do cancelamento saem da linha relida nas tres portas; diff conferido, commit 331d5622e, os 27 mutantes aplicam. Achado 1: a trilha e os avisos da aprovacao e da rejeicao individuais ainda citam o tipo da foto (views.py:2876, :2882, :2949), ja na main, com produtor (tela do DP)
+- 23:00 DESPACHO LOST-UPDATE-AUSENCIA: c13, esse achado, sobre 331d5622e (LEI-AKITA 6) -> Codex construtor (construtor_c13); depois recorte com os mutantes, verificador, juncao, inteira e leitura final
+- 23:00 vagas: 1 de 4 construtores Codex (LOST-UPDATE-AUSENCIA c13). As outras 3 ficam sem obra nova pela regra 3 do PECA-E-PISTA-1312-2100 (pista cheia); raia PRODUTO travada por: pouso da PAR-PELO-TURNO, que espera recorte_v6_3 e prepara_v6_4
+- 23:02 colhido FILA-LIVRE le_1312m/r.rc (23:01 rc=0): CXR-BECO fecha sem obra; os 96 dias de 11 pessoas ficam sem dono lavrado, mas o dono seria ESTRUTURA e so mudaria rotulo e contagem; dinheiro ja exportado [nao verificado]; estado no BACKLOG
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
