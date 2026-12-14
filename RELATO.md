@@ -5571,6 +5571,8 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: laco_j2 (decidir a forma e classificar a reprovacao) -> Codex
 - 01:03 colhido LOST-UPDATE-AUSENCIA construtor_c16/r.rc (01:02 rc=0): recusas emitidas fora da transacao; testes do desfazer na aprovacao e na rejeicao; 14 sabotagens aplicam (2 reancoradas).
 - DESPACHO LOST-UPDATE-AUSENCIA: recorte_c16 -> pista; verif_c16 -> Codex, abre com o recorte verde
+- 01:10 colhido COBPARC-FUROS-LEITOR-PARCIAL laco_j2/r.rc (01:09 rc=0): DECIDIDO PELA LEI L-061/L-088/L-089 e PRINCIPIO 7b: reduzir escopo | contestavel. Os 2 bloqueios procedem e ha um 3o (o zero generico esconde a orfa lavrada). Modo comum dos verificadores: tema perguntado e nao visto nos 2 primeiros.
+- DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: construtor_c6 -> Codex
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
