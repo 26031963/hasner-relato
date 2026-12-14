@@ -5368,6 +5368,11 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 21:33 LACO TROCA-DE-POSTO-SEM-VINCULO: verif_c2 e verif_c3 no mesmo views.py, 1 bloqueio e 1 bloqueio; sem construtor novo ate a decisao
 - 21:33 DESPACHO TROCA-DE-POSTO-SEM-VINCULO: decidir pela lei entre continuar, reduzir, redesenhar ou seguir -> Codex leitura (laco_c3)
 - 21:33 colhido COBPARC-FUROS-LEITOR-PARCIAL logs/COBPARC-FUROS-LEITOR-PARCIAL/recorte_c2/r.rc (21:31 rc=0): recorte da c2 verde, mutantes mortos; verif_c2 andando
+- 21:38 colhido TROCA-DE-POSTO-SEM-VINCULO logs/TROCA-DE-POSTO-SEM-VINCULO/laco_c3/r.rc (21:36 rc=0): DECIDIDO PELA LEI 7b PRINCIPIO (EMENDA-V3): seguir como esta | contestavel. O relogio so falhou com duble e nao ha produtor nas portas da copia; o bloqueio e os 4 itens vao a fila da obra no marco
+- 21:38 TROCA-DE-POSTO-SEM-VINCULO: juncao e9bb113cf sobre a LOST-UPDATE j2 (f894c9b23), linhas iguais as da c3; inteira_j3 lancada; vale para o pouso so se a LOST-UPDATE pousar com essa mesma arvore
+- 21:38 colhido COBPARC-FUROS-LEITOR-PARCIAL logs/COBPARC-FUROS-LEITOR-PARCIAL/verif_c2/r.rc (21:37 rc=0): bloqueia 2 em causas.py (pendencia some da evidencia; parcial com orfa sai como sem batida), fila 2
+- 21:38 LACO COBPARC-FUROS-LEITOR-PARCIAL: verif_c1 e verif_c2 no mesmo causas.py, 2 bloqueios e 2 bloqueios; sem construtor novo ate a decisao
+- 21:38 DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: decidir pela lei entre continuar, reduzir, redesenhar ou seguir, e achar a causa comum -> Codex leitura (laco_c2)
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
