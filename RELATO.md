@@ -5610,6 +5610,12 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 01:46 O143: opus final APROVADO, arvore 5ae26d045, bloqueia 0, fila 7 (logs/O143/final/laudo_j1.md). O pouso_j1 esta no ar e so anda depois do pouso verde da ESPURIA.
 - 01:48 colhido PAR-PELO-TURNO construtor_v6_9b/r.rc (01:47 rc=0): cinco itens entregues; o item 1 recusa recalcular toda competencia entregue ou paga e bate nos selos da L-113 (test_o80_selo_l092.py:98, test_guarda_10_b.py:152). Sem commit ate a leitura da lei.
 - DESPACHO PAR-PELO-TURNO: lei_v6_9b (L-113 x aval PAR-REDUZ na competencia entregue ou paga) -> Codex leitura
+- 01:50 colhido PAR-PELO-TURNO lei_v6_9a/r.rc (01:48 rc=0): nenhuma lei em aberto; a v6_9a acerta o dia comum, erra o feriado e deixa 240 min pagos duas vezes na virada 10 para 11.
+- 01:50 DECIDIDO PELA LEI L-085, LEI-DO-DIA-NO-COMBOIO-1012-1638 (PROMPTS.md:3673) e RAMO2-LEI-A (CORTES.md:666), PAR-PELO-TURNO: dia comum = cada par no dia do juiz do turno; feriado com vao menor que 6 h = tudo no primeiro dia; uma faixa de HE por jornada. A frase do contrato sobre a borda do dia comum cai, porque corte do Ronald vence contrato | contestavel
+- DESPACHO PAR-PELO-TURNO: v6_10a (item 1 da 9a) -> Codex construtor. PUXADA PAR-PELO-TURNO -> vaga livre
+- 01:54 colhido PAR-PELO-TURNO lei_v6_9b/r.rc (01:53 rc=0): nenhuma lei em aberto; a v6_9b recusava todo recalculo comum de competencia entregue ou paga.
+- 01:54 DECIDIDO PELA LEI L-113 (LEIS.md:160) e aval PAR-REDUZ-1312-1945, PAR-PELO-TURNO: fora da guarda da 09 a rotina recalcula entregue ou paga pela regra dela; o veto da obra fica so no 12x36 atual de 11/2026 em diante | contestavel
+- DESPACHO PAR-PELO-TURNO: v6_10b (item 1 da 9b) -> Codex construtor. PUXADA PAR-PELO-TURNO -> vaga livre
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
