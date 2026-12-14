@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 00:07** · publicado em **14/12/2026 00:07** (UTC-3)
+> Ultima resposta processada: **14/12/2026 00:09** · publicado em **14/12/2026 00:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 14/12 00:09 · sessao 7181eff67607 · DP-LOTE-SEM-TRAVA · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 4 | proximo: cobrir os Chamados ligados na trava do admin e revalidar o destino FCM após o commit | onde: app/ponto/admin.py:28
+
+### BLOQUEIO
+
+1. **A exclusão pode criar um deadlock entre dois pedidos do admin.** Trocar o dono preserva o ponteiro inverso do Chamado. Com duas justificativas que trocaram de dono entre si em dias distintos, cada exclusão pode travar o Chamado vivo do dono atual e depois esperar pelo Chamado do outro dono para fazer `SET_NULL`. As duas exclusões podem ficar esperando uma pela outra. A obra acrescentou a primeira trava a esse caminho. Há outra inversão após troca de dono: o DP pode ler A, travar A e reler por PK a justificativa já de B. Se o admin segurar B esperando essa justificativa, o sinal do DP pode pedir B durante a lavra. O dano possível é uma operação abortada ou uma lavra revertida com erro registrado. Ocorrência em produção, dinheiro errado, alteração de exportada e corrupção silenciosa [nao verificado]. `app/config/urls.py:24` · `app/ponto/admin.py:28` · `app/chamados/models.py:82` · `app/chamados/models.py:3225` · `app/ponto/services/justificativa.py:131` · `app/ponto/services/justificativa.py:339` · `app/ponto/services/cartorio.py:1090` · `app/ponto/signals.py:104`
+
+2. **O FCM adiado pode enviar ao aparelho de outro colaborador.** O repasse antes enviava com a trava do colaborador ainda tomada. Agora o callback usa a instância capturada, cujo `fcm_token` pode ter sido transferido depois da liberação da trava. A API de aparelho compartilhado remove o token de A e o registra em B. Se isso ocorrer antes do callback, o código ainda pode mandar a revisão de A ao aparelho agora registrado em B. A obra abriu essa janela no repasse. O teste troca o transporte por um registrador que confere o PK e, portanto, não detecta a troca de aparelho. Entrega indevida observada, dinheiro errado e alteração de exportada [nao verificado]. `app/chamados/services/disputa_emissao.py:1073` · `app/chamados/services/disputa_emissao.py:1335` · `app/chamados/services/disputa_emissao.py:1936` · `app/chamados/services/disputa_emissao.py:1951` · `app/chamados/fcm_utils.py:101` · `app/api/urls.py:99` · `app/api/views.py:2424` · `app/ponto/tests/test_dp_lote_api_e_push.py:134`
+
+### FILA
+
+1. **Vínculo e cron, herdados.** O POST pode confirmar uma nova pendente enquanto o Chamado ainda aponta para a terminal. A guarda do apontador lê antes da trava. No cron, `pos_20` pode impedir nova tentativa após falha. Há inconsistência silenciosa possível nas portas reais. Dinheiro e exportada [nao verificado]. `app/api/views.py:1964` · `app/chamados/services/vinculos.py:81` · `app/ponto/management/commands/processar_alertas_turno.py:315`
+2. **Decisão terminal, herdada.** Retorno, saída informada e formulário integral do admin podem repor `pendente`. A materialização pode aprovar uma terminal e gerar batida. A corrida com POST primeiro confirma `pendente` ao final e documenta a sobrescrita. Dinheiro e exportada [nao verificado]. `app/ponto/services/regularizacao.py:104` · `app/ponto/services/triagem_batida.py:266` · `app/ponto/services/justificativa.py:507` · `app/ponto/services/justificativa.py:543` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:552`
+3. **Sinal de Batida, herdado.** Sob transação externa, segue sem o savepoint por dia de Ausência e Justificativa. Efeito persistido, resposta ao usuário, dinheiro e exportada [nao verificado]. `app/ponto/signals.py:108` · `app/ponto/signals.py:172` · `app/ponto/signals.py:184` · `app/ponto/signals.py:205`
+4. **Releitura do dono, criada nesta volta.** Cada divergência desfaz as travas da tentativa. O laço pode repetir indefinidamente sob trocas sucessivas porque recompõe o conjunto e não tem limite. Travamento observado ou dano persistido [nao verificado]. `app/ponto/admin.py:31` · `app/chamados/services/trava_do_colaborador.py:26`
+
+### Demais respostas
+
+- **Ordem.** Inclusão, edição, troca de dono, exclusão individual e em massa passam por Colaborador → Disputa → Chamado antes da primeira escrita do admin. Isso fecha o ciclo anterior com o POST para dono estável. Web, cron, retorno e saída informada entram pelo Colaborador. Aprovação, rejeição DP, sync e triagem passam pela trava da origem ou pela rejeição comum. O DST chega pelo Chamado. Ausência começa por Empresa → Colaborador, e a edição de Célula começa por Colaborador. Na lavra disparada pelo admin, o trecho que exige Empresa fica para depois do commit. As duas corridas do recorte mantêm o dono fixo. `app/ponto/admin.py:28` · `app/api/views.py:1927` · `app/ponto/views.py:1638` · `app/ponto/management/commands/processar_alertas_turno.py:398` · `app/ponto/services/regularizacao.py:90` · `app/ponto/services/triagem_batida.py:265` · `app/ponto/services/justificativa.py:150` · `app/ponto/services/justificativa.py:363` · `app/ponto/services/entrada_sincronizada.py:44` · `app/ponto/services/ausencia.py:75` · `app/ponto/portas/celula.py:703` · `app/ponto/services/cartorio.py:2426` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:520`
+- **Campos.** O admin grava os campos editáveis. App, web, cron, retorno e saída informada gravam dono, dia, tipo e descrição na criação ou na atualização. Web e automações também preenchem entrada e/ou saída declarada. DP e materialização gravam decisão, autor, hora e batida gerada. A rejeição humana grava o motivo, e a automática anota a descrição. Histórico e painel exibem esses dados. Cartório trata `atualizado_em` como fato novo, enquanto o contador DP o trata como data de decisão. Folha usa o dia da aprovada. App, web e cron gravam a origem e chamam o apontador do vínculo inverso. DST lê a união dos dois vínculos, e o fecho lê o inverso. Outro leitor de latitude/longitude da Justificativa [nao verificado]. `app/ponto/models.py:139` · `app/ponto/admin.py:47` · `app/api/views.py:1952` · `app/api/views.py:2039` · `app/ponto/views.py:1705` · `app/ponto/views.py:1815` · `app/ponto/services/justificativa.py:225` · `app/ponto/services/justificativa.py:317` · `app/ponto/services/cartorio.py:413` · `app/ponto/services/fechamento.py:871` · `app/chamados/services/vinculos.py:81` · `app/ponto/services/justificativa.py:301` · `app/chamados/models.py:1333`
+- **Falhas e push.** Exceção que escapa desfaz a escrita e o `LogEntry` da mesma transação. Na exclusão, o log e a remoção caem juntos, inclusive em massa. Erro absorvido pelo sinal reverte a lavra do dia, fica registrado e pode deixar o formulário confirmar. Tela exata em falha e rollback do log por injeção [nao verificado]. O rollback descarta o aviso. Há um callback por chamada elegível, imediato em autocommit, com texto, URL, silêncio e previstos definidos na chamada. Web Push consulta assinaturas na hora do envio. Exceções são registradas, e uma exceção do Web Push ainda pode impedir a tentativa FCM. Entrega efetiva [nao verificado]. `app/ponto/admin.py:43` · `app/ponto/admin.py:49` · `app/ponto/admin.py:61` · `app/ponto/signals.py:104` · `app/core/observ.py:73` · `app/chamados/services/disputa_emissao.py:1913` · `app/chamados/push_utils.py:24`
+- **REDs, selos e escopo.** O recorte relata 180 verdes e oito falhas na base. As seis do admin medem espera no Colaborador ou trava antes da escrita. As duas de push medem rollback e silêncio/previstos. C9-01 tira a trava, C9-02 atrasa a trava e C9-03 injeta a falha que `engolido.assert_not_called()` deve pegar. C8-03/04 antecipam seus canais e C8-05 deixa os previstos vazios na chamada. A primeira asserção atingida em cada execução e a identidade Git da cópia [nao verificado]. O selo sem banco ainda exige trava, dia da célula, dia declarado e 400 por ambiguidade. O C10 perdeu a asserção simulada de ordem, coberta em SQL, e conserva a virada. A volta usa o juiz e o apontador existentes e preserva permissões e texto. Na obra inteira, a contagem e a mensagem do lote mudaram para deduplicar e distinguir já decididas de erros. `x_red.txt:2–6` · `x_red.txt:42–44` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:300` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:540` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:578` · `app/ponto/tests/test_dp_lote_api_e_push.py:158` · `app/ponto/tests/test_dp_lote_api_e_push.py:187` · `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:158` · `app/ponto/tests/test_dia_batida_leitores_c10.py:267` · `app/ponto/admin.py:54` · `app/ponto/views.py:1974`
 
 ## 14/12 00:07 · sessao 1ee6a97de90c · LOST-UPDATE-AUSENCIA · construtor · origem=Code
 
@@ -752,31 +776,4 @@ RESUMO: bloqueia 1 | fila 0 | proximo: retirar a hora riscada genérica de `deci
 
 4. **Mutantes 01 e 02.** Sim, na rodada anexada. A candidata passou os 183 testes. O 01 teve 14 falhas, incluindo os casos de madrugada na borda. O 02 teve uma falha, no caso das duas marcas no mesmo minuto. Os dois resumos registram falhas sem erros de montagem. `x_red.txt:2` `x_red.txt:3` `x_red.txt:10` `x_red.txt:16` `x_red.txt:18` `x_red.txt:19` [nao verificado]
 
-## 13/12 23:43 · sessao 1d35a75d5746 · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: verde 2 | proximo: certificação pelo Code e pelo opus verificador | onde: app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:67
-
-- **K1.** Renomeei o auxiliar para `lavrar_testemunha` e atualizei as três chamadas. Na inspeção dos testes alterados pela volta 4, ele era o único auxiliar com prefixo `test`. Execução da classe e do restante da suíte [nao verificado]. [Definição](folha/tests/test_porta_do_export.py:677) · [Chamadas](folha/tests/test_porta_do_export.py:734), [753](folha/tests/test_porta_do_export.py:753), [772](folha/tests/test_porta_do_export.py:772)
-- **K2.** Reproduzi o `SyntaxError: 'return' outside function` na base. O teste agora executa o recorte real dentro de uma função, passa pela conferência com um dublê e preserva as três asserções originais. **Sem banco, 2 de 2 passaram.** [Retorno que causava o erro](folha/views.py:236) · [Recorte executado](ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:49) · [Testes](ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:67)
-- **RED-CERTO.** O mutante remove a chamada de `conferir_emissao_he` e o retorno de recusa. Em memória, o teste novo falhou porque `count()` foi chamado uma vez. O teste original passou. `git apply --check` aceitou o patch abaixo. [Conferência removida pelo mutante](folha/views.py:231) · [Asserção que matou o mutante](ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:76)
-
-```diff
-diff --git a/app/folha/views.py b/app/folha/views.py
---- a/app/folha/views.py
-+++ b/app/folha/views.py
-@@ -228,12 +228,6 @@
- 
-         linhas, _ = montar_linhas_export(empresa, mes, ano, itens=_itens, fechamentos=_fechs_lido)
-         conteudo = conteudo_do_txt(linhas)
--        recusa = conferir_emissao_he(empresa, mes, ano, conteudo, travar=True)
--        if recusa:
--            from core.respostas import resposta_acao
--            from django.urls import reverse
--
--            return resposta_acao(request, ok=False, msg=recusa, redirect_url=reverse('folha:exportar'))
-         _n_auto = _apv.count()
-         if _n_auto:
-             from ponto.services.fechamento import aprovar_lote
-```
-
-_3235 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3236 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
