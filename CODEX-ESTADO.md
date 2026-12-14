@@ -1,7 +1,77 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 04:38** · publicado em **14/12/2026 04:40** (UTC-3)
+> Ultima resposta processada: **14/12/2026 04:46** · publicado em **14/12/2026 04:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 14/12 04:46 · sessao 02a24e761a01 · ACORDA-NA-PORTA-USO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir os RED e Opus verificar a volta | onde: bin/acorda.py:366
+
+### Cura
+
+1. **Laudo vinculado ao recibo.** A leitura compartilhada recusa `r.md` ou `r.md.id` com mtime em nanossegundos posterior ao de `r.rc`. A colheita e a conferência antes do GO usam essa mesma função. No caminho do executor, o wrapper promove a resposta e grava o sidecar antes de retornar. O executor só então publica o recibo. [acorda.py:366](/home/ronald/wt-codex-acorda-na-porta-uso-043937/bin/acorda.py:366) · [colher_rc.py:176](/home/ronald/wt-codex-acorda-na-porta-uso-043937/bin/colher_rc.py:176) · [acorda.py:634](/home/ronald/wt-codex-acorda-na-porta-uso-043937/bin/acorda.py:634) · [codex_pergunta.sh:1113](/home/ronald/wt-codex-acorda-na-porta-uso-043937/bin/codex_pergunta.sh:1113) · [codex_pergunta.sh:1187](/home/ronald/wt-codex-acorda-na-porta-uso-043937/bin/codex_pergunta.sh:1187) · [acorda.py:595](/home/ronald/wt-codex-acorda-na-porta-uso-043937/bin/acorda.py:595)
+2. **Gatilho sumido.** A CLI entrega ao juiz o texto e o `stat` da publicação corrente. O juiz calcula o mesmo vínculo que a espera e a ACORDA e reconhece `laudo_invalido` antes do cron. A chave V6 exige o mtime do recibo indicado na marca. Com o gatilho ausente, a CLI recusa sua própria marca e aceita a transição para TRAVA com a marca de outro recibo válido da obra. [colher_rc.py:227](/home/ronald/wt-codex-acorda-na-porta-uso-043937/bin/colher_rc.py:227) · [rc_sem_colher.py:410](/home/ronald/wt-codex-acorda-na-porta-uso-043937/bin/rc_sem_colher.py:410) · [acorda.py:664](/home/ronald/wt-codex-acorda-na-porta-uso-043937/bin/acorda.py:664) · [colher_rc.py:47](/home/ronald/wt-codex-acorda-na-porta-uso-043937/bin/colher_rc.py:47) · [colher_rc.py:201](/home/ronald/wt-codex-acorda-na-porta-uso-043937/bin/colher_rc.py:201)
+3. **Devolução visível.** A lista da espera do disjuntor mostra `OBRA PARADA … travada=laudo_invalido:logs/<OBRA>/<etapa>/r.rc` com ou sem recibo e com ou sem outro job vivo. A obra já listada em `RC SEM COLHER` é omitida de `OBRA PARADA`. Quando a sessão publica outro `PROXIMO`, a lista passa a julgar essa publicação. [rc_sem_colher.py:762](/home/ronald/wt-codex-acorda-na-porta-uso-043937/bin/rc_sem_colher.py:762) · [rc_sem_colher.py:784](/home/ronald/wt-codex-acorda-na-porta-uso-043937/bin/rc_sem_colher.py:784) · [rc_sem_colher.py:1058](/home/ronald/wt-codex-acorda-na-porta-uso-043937/bin/rc_sem_colher.py:1058) · [disjuntor.py:3929](/home/ronald/wt-codex-acorda-na-porta-uso-043937/bin/disjuntor.py:3929)
+
+### RED e controles em memória
+
+- **M1 · B devolvida verde.** Outra chamada troca a resposta e o sidecar com o mesmo SHA e `r.rc` intacto. Esperado `rc=2`, com plano, RELATO e trilha preservados. A base armou C. `bin/acorda.py:366`, `bin/colher_rc.py:189`.
+- **M1 · Verificador chamado pela sessão desde A.** A mesma troca preserva o `r.rc` original. Esperado `rc=2` e preservação dos três registros. A base armou C. `bin/colher_rc.py:172`, `bin/acorda.py:366`.
+- **M1 · Apenas o laudo ou apenas o sidecar fica 1 ns mais novo que o recibo.** Cada variante deve recusar a colheita. A base aceitou ambas. `bin/acorda.py:362`.
+- **M1 · Vínculo antigo aponta para o trio trocado.** Mesmo com o hash correspondente ao trio, a conferência pré-GO deve devolver `laudo_invalido`. A base autorizou a passagem. `bin/acorda.py:634`.
+- **M2 · Gatilho some antes do cron.** A CLI recebe uma marca válida de outro recibo da obra e um candidato TRAVA. Esperado `rc=0` e `DEVOLVIDO laudo_invalido`. A base recusou com `aguarda_gatilho`. `bin/colher_rc.py:227`, `bin/colher_rc.py:257`, `bin/colher_rc.py:287`.
+- **M3 · Recibo já colhido, outro job vivo.** Esperada uma `OBRA PARADA` com `laudo_invalido`. A base retornou lista vazia. `bin/rc_sem_colher.py:762`, `bin/rc_sem_colher.py:789`.
+- **M3 · Recibo já colhido, sem job vivo.** Esperada a mesma linha com motivo. A base mostrou apenas `travada=ver/r.rc`. `bin/rc_sem_colher.py:762`, `bin/rc_sem_colher.py:797`.
+
+B verde intacta e laudo intacto da sessão armaram C. Também passaram os controles de mtime igual, recusa da marca do recibo ausente, publicação substituída, parada sem recibo e ausência de duplicata em `RC SEM COLHER`. As 16 sondas passaram na cópia e os oito RED reapareceram na base e nos mutantes correspondentes. Passaram também `preserva_transicao_v2` e dez casos em memória de `test_acorda_cadeia_v2.sh`. `bin/acorda.py:366`, `bin/colher_rc.py:202`, `bin/rc_sem_colher.py:410`, `bin/rc_sem_colher.py:784`, `bin/tests/test_colher_rc.sh:1239`, `bin/tests/test_acorda_cadeia_v2.sh:291`.
+
+### Selos com impacto pela leitura
+
+- `test_acorda.sh` · `caso_42` a `caso_47` esperam `travada=ver/r.rc`. O novo veredito inclui `laudo_invalido` e o caminho relativo à raiz. Execução integral [nao verificado]. `bin/tests/test_acorda.sh:1537`, `bin/rc_sem_colher.py:764`.
+- `test_acorda.sh` · A fixture `_colhe` escreve o laudo depois do recibo nos `caso_1`, `caso_3` a `caso_15` exceto `caso_2`, e nos `caso_18`, `caso_19`, `caso_20`, `caso_21`, `caso_28`, `caso_29`, `caso_32` e `caso_37`. A ordem da fixture precisa refletir a publicação do executor nos caminhos que esperam GO. Execução integral [nao verificado]. `bin/tests/test_acorda.sh:169`, `bin/tests/test_acorda.sh:291`, `bin/tests/test_acorda.sh:588`, `bin/tests/test_acorda.sh:959`, `bin/tests/test_acorda.sh:1231`, `bin/tests/test_acorda.sh:1303`.
+- `test_colher_rc.sh` · `fase_c_pelo_veredito`, `fase_c_pelo_lastro`, `recusa_prova_da_sessao`, `recusa_rearme_fase_c_com_gatilho_refeito` e `dispara` têm controles positivos com sidecar escrito depois do mtime dado ao recibo. Execução integral [nao verificado]. `bin/tests/test_colher_rc.sh:877`, `bin/tests/test_colher_rc.sh:895`, `bin/tests/test_colher_rc.sh:966`, `bin/tests/test_colher_rc.sh:1031`, `bin/tests/test_colher_rc.sh:1140`, `bin/tests/test_colher_rc.sh:1192`.
+
+### Mutantes
+
+Os três patches passaram em `git apply --check` na raiz da cópia. A execução dos mutantes usou código carregado em memória. ACORDA real, selos integrais e aceite em produção [nao verificado]. `bin/acorda.py:366`, `bin/colher_rc.py:227`, `bin/rc_sem_colher.py:762`.
+
+**M1.** Retira a comparação de mtime. `bin/acorda.py:366`.
+
+```diff
+--- a/bin/acorda.py
++++ b/bin/acorda.py
+@@ -365,4 +365,2 @@
+     laudo_em, sidecar_em, recibo_em = mtimes
+-    if max(laudo_em, sidecar_em) > recibo_em:
+-        return None  # O executor publica o recibo depois da resposta e do sidecar.
+     return identidade.hexdigest()
+```
+
+**M2.** Retira a identidade da publicação corrente da decisão da CLI. `bin/colher_rc.py:227`.
+
+```diff
+--- a/bin/colher_rc.py
++++ b/bin/colher_rc.py
+@@ -226,4 +226,3 @@
+     if versao_proximo is not None and not ja_instalado:
+-        ac_atual = juiz.Acorda(raiz, agora, trilha=trilha, publicacao=(plano_atual, versao_proximo.st_mtime),
+-                               proximo_lido=proximo_lido)
++        ac_atual = juiz.Acorda(raiz, agora, trilha=trilha, publicacao=(plano_atual, versao_proximo.st_mtime))
+         if transicao_de is None:
+```
+
+**M3.** Volta a exigir recibo ausente para listar `laudo_invalido` na regra de plano devolvido. `bin/rc_sem_colher.py:762`.
+
+```diff
+--- a/bin/rc_sem_colher.py
++++ b/bin/rc_sem_colher.py
+@@ -761,4 +761,3 @@
+     if decisao and (
+-            decisao.motivo == 'laudo_invalido' and ac.plano_do(decisao.rc)[3][0][0] == 'inteira'
+-            or decisao.motivo in ('prazo_publicacao', 'laudo_invalido') and not os.path.lexists(decisao.rc)):
++            decisao.motivo in ('prazo_publicacao', 'laudo_invalido') and not os.path.lexists(decisao.rc)):
+         return f'{decisao.motivo}:{decisao.rc.relative_to(ac.raiz)}'
+```
 
 ## 14/12 04:38 · sessao 0ded17f988a5 · ACORDA-NA-PORTA-USO · leitura · origem=Code
 
@@ -902,36 +972,4 @@ RESUMO: bloqueia 2 | fila 3 | proximo: corrigir a inversão de travas do lote e 
 
 9. **Folha e exportada.** A rejeição `pendente → rejeitada` mantém o conjunto de abonos, que lê `aprovada`. A célula pode mudar pelo cartório e agendar recálculo. O lote agora entra com o dono travado e pode adiar lavras que exigem Empresa, inclusive a ata sem par. O TXT lê a célula para retenção, então o instante da lavra importa. A guarda de competência entregue continua no recálculo. Alteração de rubrica, previsto ou competência já exportada causada pela obra [nao verificado]. `app/ponto/services/fechamento.py:871` · `app/ponto/portas/celula.py:1133` · `app/ponto/services/cartorio.py:2426` · `app/ponto/services/cartorio.py:1735` · `app/folha/export.py:1311` · `app/ponto/services/fechamento.py:1079`
 
-## 14/12 03:39 · sessao 18628fc94f63 · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar os 11 REDs e os mutantes em Django/Postgres, com revisão do opus | onde: app/ponto/tests/test_par_pelo_turno_v6_volta12.py:109
-
-A única alteração de produção recria a pasta do `NOVO` no momento da publicação. Passei os 43 testes da CATRACA em memória e os dois testes do carimbo sem banco. A sonda isolada do TXT confirmou os bytes e o hash com a pasta ausente. Os 11 REDs em Django/Postgres e a morte dos mutantes do x_A nessas portas ficam [nao verificado]. `app/folha/management/commands/regerar_txt_dominio.py:19` · `app/core/tests/test_medida_turno_do_par.py:566` · `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:68`
-
-| Queda | Causa e correção |
-|---|---|
-| **Troca 12x36 → Comercial · montagem** | A célula editada de D+1 ainda nomeava o vínculo encerrado. O juiz devolvia dia sem dono e a borda ficava sem o vínculo Comercial. A troca pela tela regenera células de origem `gerada`; o teste agora passa por esse caminho e confere geradora, DNA e os **480 min previstos** antes de cobrar **9 h + 4 h = 13 h**, com e sem feriado. A sonda isolada confirmou as duas respostas do juiz de vínculo. Uma célula editada real também é preservada pela porta. `app/escala/alimentacao.py:287` · `app/ponto/portas/celula.py:345` · `app/ponto/services/fechamento.py:398` · `app/ponto/tests/test_par_pelo_turno_v6_volta12.py:86` |
-| **Gestão do Comercial pago · montagem** | O 12x36 elegível fornecia a ponta pela publicação da HE. No Comercial, a grade precisava da ata com a saída de **12h30**, e o lote de batidas por `bulk_create` deixava essa ata ausente. O teste agora lavra a ata pelo cartório em competência aberta, confere os **30 min** e então paga e baixa o limite para 20. O controle do 12x36 pago fica em uma transação revertida antes de montar o Comercial. `app/ponto/services/espelho.py:729` · `app/escala/services/leitor_celula.py:541` · `app/ponto/tests/test_par_pelo_turno_v6_volta12_portas.py:281` |
-| **Pauta com respostas a mais · montagem** | A troca do lote apagava batidas depois de recriar as células. A exclusão aciona o cartório, e a lavra da ata pode disparar um recálculo com insumos intermediários. O teste agora acrescenta o novo par de uma vez e cobra zero respostas antes do POST, uma após a mudança e a mesma resposta após repetir. O número exato de recálculos intermediários no x_9 fica [nao verificado]. `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:49` · `app/ponto/signals.py:165` · `app/ponto/portas/celula.py:1124` · `app/ponto/tests/test_par_pelo_turno_v6_volta12_portas.py:153` |
-| **`regerar_txt` · produção e montagem** | O helper de teste restaurava `PASTA` antes do commit externo. O callback então podia encontrar o diretório ausente. A publicação agora cria o diretório antes do temporário e mantém a substituição atômica. O teste mantém `PASTA` até o commit, remove o diretório antes do callback e confere um `NOVO` com o hash do registro. O teste B6 continua cobrando recuperação no retry e zero registros, arquivos, aprovações e trilhas na recusa final. `app/folha/management/commands/regerar_txt_dominio.py:19` · `app/folha/management/commands/regerar_txt_dominio.py:103` · `app/folha/tests/test_porta_do_export.py:1078` · `app/ponto/tests/test_par_pelo_turno_v6_volta12_portas.py:327` |
-| **CATRACA · registro** | `apurar_por_fatia` passou de **2 para 3 ocorrências B1**. A terceira extrai o dia inicial do envelope de carga elegível. O total permanece em **55 funções de derivação**, com **110 ocorrências**. Voltar o registro a 2 em memória fez a asserção falhar. `app/ponto/services/fechamento.py:451` · `app/core/tests/test_medida_turno_do_par.py:30` · `app/core/tests/test_medida_turno_do_par.py:314` |
-
-Na revisão das duas classes novas, corrigi os pontos compartilhados pelas quedas seguintes. O espelho recebe `agora` do relógio congelado e recorta a janela pedida. O controle Comercial grava **18h–22h** antes de salvar a mudança de tipo. B1 e B6 reaproveitam a empresa já criada, e B1 atualiza as células que a extensão da vigência pode ter gerado. O dublê sem banco fornece o parser real `partes_da_linha` e declara o conjunto vazio de elegíveis, cobrindo também a leitura que viria logo após o import. `app/ponto/tests/test_par_pelo_turno_v6_volta12.py:43` · `app/ponto/tests/test_par_pelo_turno_v6_volta12.py:139` · `app/folha/tests/test_porta_do_export.py:905` · `app/ponto/tests/test_par_pelo_turno_v6_volta12_portas.py:182` · `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:38`
-
-**RED-CERTO.** Os hunks do x_A continuam aplicáveis. A1 retira o dia extra do envelope. A2 volta a pedir ao juiz Comercial o fecho da véspera. A3 restaura o marco bruto do C9. A4 volta a ler o estado financeiro no rótulo. A5 amplia o veto ao `None` legado. `app/ponto/janelas.py:21` · `app/ponto/services/fechamento.py:425` · `app/ponto/motor_calculo_v2.py:2146` · `app/ponto/services/espelho.py:949` · `app/ponto/services/fechamento.py:481`
-
-B1 só detecta falta de publicação quando a coleção está vazia. B2 pula a comparação das rubricas. B3 permite apagar a última prova do lote. B4 veta foto ou revogação legada só pelo marco. B5 deduplica só pela chave. B6 sai por entrega antes de recuperar o arquivo. `app/folha/porta_export.py:389` · `app/folha/views.py:236` · `app/holerite/views.py:1198` · `app/ponto/services/he_pendente_lavrado.py:234` · `app/ponto/portas/he.py:551` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:85` · `app/folha/management/commands/regerar_txt_dominio.py:103`
-
-O mutante complementar de B6 retira a criação da pasta. Na sonda isolada, ele reproduziu `FileNotFoundError` e deixou zero arquivos. O RED pela transação Django fica [nao verificado]. `app/folha/management/commands/regerar_txt_dominio.py:19` · `app/folha/tests/test_porta_do_export.py:1084`
-
-```diff
---- a/app/folha/management/commands/regerar_txt_dominio.py
-+++ b/app/folha/management/commands/regerar_txt_dominio.py
-@@ -19,4 +19,3 @@
- def _publicar_novo(caminho, conteudo):
--    caminho.parent.mkdir(parents=True, exist_ok=True)
-     temporario = None
-     try:
-```
-
-_3304 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3305 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
