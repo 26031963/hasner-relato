@@ -5588,6 +5588,9 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 01:25 colhido O143 recorte_c5/r.rc (01:23 rc=0): 204 testes verdes, todos os mutantes cairam. Juncao j1 = ebcaae27d (ffba5afce sobre a arvore da ESPURIA 1821a8b38), inteira_j1 na pista. CORRIGE o registro anterior: a obra e MAO UNICA (toca fabrica_da_celula.py), leva opus final.
 - 01:25 colhido PAR-PELO-TURNO triagem_v6_8a/r.rc (01:23 rc=0): dos 7 bloqueios do verificador a, 5 sao da obra e 2 ja existem na main; entram na volta v6_9 junto com os 5 do laco b.
 - DESPACHO O143: inteira_j1 -> pista | opus final depois do verde
+- DESPACHO PAR-PELO-TURNO: construtor_v6_9a (calculo: 5 itens) -> Codex | construtor_v6_9b (portas, aviso e TXT: 5 decisoes) -> Codex | sem arquivo em comum
+- 01:27 colhido COBPARC-FUROS-LEITOR-PARCIAL construtor_c6b/r.rc (01:26 rc=0): o teste anexa o documento pela porta antes de aprovar; nenhuma assercao mudou; commit 9cf40af0e.
+- DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: recorte_c6b -> pista | verif_c6b -> Codex verificador (abre sozinho com o recorte verde)
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)

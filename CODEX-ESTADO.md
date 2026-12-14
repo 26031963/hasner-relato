@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 01:23** · publicado em **14/12/2026 01:24** (UTC-3)
+> Ultima resposta processada: **14/12/2026 01:26** · publicado em **14/12/2026 01:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 14/12 01:26 · sessao cd9dbe917420 · COBPARC-FUROS-LEITOR-PARCIAL · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code rodar x_1 e os mutantes | onde: app/folha/tests/test_causas.py:562
+
+- O teste anexa um PDF pela porta `anexar_documento` antes de aprovar a declaração. O anexo fica em `MEDIA_ROOT` temporário, limpo ao fim do teste. A porta grava o arquivo e passa a declaração para `aguardando_decisao`. (`app/folha/tests/test_causas.py:557`, `app/ponto/services/ausencia.py:1020`, `app/ponto/services/ausencia.py:1034`)
+- A declaração de 60 minutos atende à regra de parcial, e `decidir` grava o período das 10h às 11h no mesmo ato da aprovação. Fixei o relógio dois dias após a folga para que o vigia julgue datas passadas. (`app/folha/tests/test_causas.py:550`, `app/folha/tests/test_causas.py:559`, `app/ponto/turnos.py:2697`, `app/ponto/services/ausencia.py:1100`, `app/ponto/services/cartorio.py:2415`)
+- A ata lavra a cobertura parcial, o leitor a transporta e o juiz reconhece a folga por `trabalha=False`. As asserções continuam exigindo 5 previstos, 5 furos e `adesao_zero`. (`app/ponto/services/cartorio.py:801`, `app/escala/services/leitor_celula.py:564`, `app/chamados/juizes.py:520`, `app/folha/tests/test_causas.py:567`)
+
+**RED.** Retirar o anexo do teste reproduz o erro do dado raspado. O mutante da porta apaga a transição para `aguardando_decisao`, deixando `decidir` levantar `TransicaoInvalida`. O mutante do leitor apaga a exclusão da folga em `classificar_causa`, fazendo a parcial virar o sexto dia previsto. (`app/folha/tests/test_causas.py:562`, `app/ponto/services/ausencia.py:974`, `app/ponto/services/ausencia.py:1034`, `app/folha/causas.py:49`)
+
+A checagem estática confirmou que só o teste indicado mudou e que suas asserções foram preservadas. Execução no banco, limpeza em execução e resultado dos mutantes [nao verificado]. (`app/folha/tests/test_causas.py:543`)
 
 ## 14/12 01:23 · sessao 69087bcd8152 · PAR-PELO-TURNO · leitura · origem=Code
 
@@ -1197,82 +1209,4 @@ RESUMO: bloqueia 2 | fila 4 | proximo: cobrir os Chamados ligados na trava do ad
 - **Falhas e push.** Exceção que escapa desfaz a escrita e o `LogEntry` da mesma transação. Na exclusão, o log e a remoção caem juntos, inclusive em massa. Erro absorvido pelo sinal reverte a lavra do dia, fica registrado e pode deixar o formulário confirmar. Tela exata em falha e rollback do log por injeção [nao verificado]. O rollback descarta o aviso. Há um callback por chamada elegível, imediato em autocommit, com texto, URL, silêncio e previstos definidos na chamada. Web Push consulta assinaturas na hora do envio. Exceções são registradas, e uma exceção do Web Push ainda pode impedir a tentativa FCM. Entrega efetiva [nao verificado]. `app/ponto/admin.py:43` · `app/ponto/admin.py:49` · `app/ponto/admin.py:61` · `app/ponto/signals.py:104` · `app/core/observ.py:73` · `app/chamados/services/disputa_emissao.py:1913` · `app/chamados/push_utils.py:24`
 - **REDs, selos e escopo.** O recorte relata 180 verdes e oito falhas na base. As seis do admin medem espera no Colaborador ou trava antes da escrita. As duas de push medem rollback e silêncio/previstos. C9-01 tira a trava, C9-02 atrasa a trava e C9-03 injeta a falha que `engolido.assert_not_called()` deve pegar. C8-03/04 antecipam seus canais e C8-05 deixa os previstos vazios na chamada. A primeira asserção atingida em cada execução e a identidade Git da cópia [nao verificado]. O selo sem banco ainda exige trava, dia da célula, dia declarado e 400 por ambiguidade. O C10 perdeu a asserção simulada de ordem, coberta em SQL, e conserva a virada. A volta usa o juiz e o apontador existentes e preserva permissões e texto. Na obra inteira, a contagem e a mensagem do lote mudaram para deduplicar e distinguir já decididas de erros. `x_red.txt:2–6` · `x_red.txt:42–44` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:300` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:540` · `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:578` · `app/ponto/tests/test_dp_lote_api_e_push.py:158` · `app/ponto/tests/test_dp_lote_api_e_push.py:187` · `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:158` · `app/ponto/tests/test_dia_batida_leitores_c10.py:267` · `app/ponto/admin.py:54` · `app/ponto/views.py:1974`
 
-## 14/12 00:07 · sessao 1ee6a97de90c · LOST-UPDATE-AUSENCIA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar a suíte e conferir o RED e os mutantes | onde: app/ponto/tests/test_lost_update_ausencia_c15.py:117
-
-- **H1.** Aprovar e rejeitar chamam `abrir_decisao_individual` dentro da transação, antes do gate de aprovação e da consulta do grupo. O serviço usa `_abrir_ato` na ordem de travas existente e, se o alvo saiu de `ABERTAS`, levanta o mesmo erro de estado mudado que `decidir`. `app/ponto/views.py:2848`, `app/ponto/views.py:2938`, `app/ponto/services/ausencia.py:75`, `app/ponto/services/ausencia.py:88`, `app/ponto/services/ausencia.py:1083`, `app/ponto/services/ausencia.py:1217`.
-- **H2.** A recusa vai pelo caminho de erro da tela antes de qualquer decisão de irmã, trilha de aprovação ou rejeição, push ou FCM do ato. `app/ponto/views.py:2849`, `app/ponto/views.py:2896`, `app/ponto/views.py:2939`, `app/ponto/views.py:2967`.
-- **H3 e censo da primeira leitura.** Nas duas views, após a trava, resta apenas o PK como identidade do alvo. Antes da releitura, `_abrir_ato` usa o tipo na guarda de férias e os IDs do colaborador e da empresa para travar. Depois da releitura, confere o ID do colaborador. Raiz, grupo e gate usam o alvo relido. As views passam a usar a própria instância que `decidir` releu para montar os avisos e, na aprovação, a trilha confirmada. `app/ponto/views.py:2836`, `app/ponto/views.py:2850`, `app/ponto/views.py:2870`, `app/ponto/views.py:2930`, `app/ponto/views.py:2940`, `app/ponto/views.py:2946`, `app/ponto/services/ausencia.py:88`.
-- **H4.** Cada porta cobre alvo raiz ou filha, zero ou uma irmã aberta, com fechamento por cancelamento ou aprovação concorrente. A c13 segue intacta e os dois métodos passaram na simulação da edição intercalada. Execução da c13 em Django/PostgreSQL [nao verificado]. `app/ponto/tests/test_lost_update_ausencia_c15.py:57`, `app/ponto/tests/test_lost_update_ausencia_c15.py:108`, `app/ponto/tests/test_lost_update_ausencia_c13.py:79`.
-- **H5.** O diff se restringe às duas decisões individuais e à entrada do serviço. Período, textos, contagem e agendamento do aviso no commit seguem como antes. A confirmação continua sendo exigida apenas do alvo. `app/ponto/services/ausencia.py:1083`, `app/ponto/views.py:2860`, `app/ponto/views.py:2872`, `app/ponto/views.py:2893`, `app/ponto/views.py:2964`.
-- **H6.** O teste fecha o alvo logo após o `get` inicial, com datas fixas. Confere a recusa na tela, todas as linhas do grupo, a trilha, push e FCM. Cada porta também tem um controle sem corrida. `app/ponto/tests/test_lost_update_ausencia_c15.py:22`, `app/ponto/tests/test_lost_update_ausencia_c15.py:57`, `app/ponto/tests/test_lost_update_ausencia_c15.py:72`, `app/ponto/tests/test_lost_update_ausencia_c15.py:87`.
-
-**RED sem banco.** Na execução com substitutos em memória, os dois métodos c15 passaram na candidata. Na base, ambos falharam nas asserções da corrida, com 68 falhas de asserção e zero erros de execução. A base devolveu sucesso e enviou avisos até com zero dias. Com irmã aberta, mudou a linha e gravou a transição. A aprovação confirmada também gravou trilha no alvo fechado. A sintaxe passou e os dois patches abaixo passaram em `git apply --check`. A suíte Django/PostgreSQL e a certificação pelo Code e pelo Opus [nao verificado]. `app/ponto/tests/test_lost_update_ausencia_c15.py:72`, `app/ponto/tests/test_lost_update_ausencia_c15.py:117`, `app/ponto/tests/test_lost_update_ausencia_c15.py:120`.
-
-**Mutante 1 — pula o alvo fechado e decide as irmãs.** Remove a recusa do serviço. Derrubou `test_aprovar_recusa_grupo_quando_alvo_fechou` e `test_rejeitar_recusa_grupo_quando_alvo_fechou` nas mesmas 68 asserções da base, na simulação. `app/ponto/services/ausencia.py:1083`, `app/ponto/tests/test_lost_update_ausencia_c15.py:117`, `app/ponto/tests/test_lost_update_ausencia_c15.py:120`.
-
-```diff
---- a/app/ponto/services/ausencia.py
-+++ b/app/ponto/services/ausencia.py
-@@ -1084,6 +1084,4 @@
-     """Trava e relê o alvo na transação da decisão do grupo."""
-     _abrir_ato(ausencia)
--    if ausencia.status not in ABERTAS:
--        raise _estado_mudou(ausencia)
- 
- 
-```
-
-**Mutante 2 — recusa depois de gravar as irmãs.** Deixa a transação concluir e só então levanta a recusa. Derrubou os mesmos dois testes nas 16 asserções de linhas e trilha dos casos com irmã aberta. A recusa na tela e a ausência de avisos passaram na simulação. `app/ponto/views.py:2848`, `app/ponto/views.py:2938`, `app/ponto/tests/test_lost_update_ausencia_c15.py:72`, `app/ponto/tests/test_lost_update_ausencia_c15.py:117`, `app/ponto/tests/test_lost_update_ausencia_c15.py:120`.
-
-```diff
---- a/app/ponto/services/ausencia.py
-+++ b/app/ponto/services/ausencia.py
-@@ -1085,5 +1085,5 @@
-     _abrir_ato(ausencia)
-     if ausencia.status not in ABERTAS:
--        raise _estado_mudou(ausencia)
-+        return _estado_mudou(ausencia)
- 
- 
---- a/app/ponto/views.py
-+++ b/app/ponto/views.py
-@@ -2847,5 +2847,5 @@
-         n = 0
-         with _tx.atomic():      # um irmao recusado pela porta nao deixa os anteriores aprovados
--            abrir_decisao_individual(a)
-+            recusa = abrir_decisao_individual(a)
-             _okg, _msgg = gate_aprovacao_ausencia(a, confirmado=confirmado)
-             if not _okg:
-@@ -2874,8 +2874,11 @@
-                     a = _irmao
-                 n += 1
--            if confirmado:
-+            if confirmado and recusa is None:
-                 from core.auditoria import registrar_log
-                 registrar_log(request, 'aprovar', 'Ausencia', a.pk,
-                               'Aprovada como %s APESAR do anexo (confirmado pelo DP)' % a.tipo)
-+
-+        if recusa:
-+            raise recusa
- 
-         def avisar():
-@@ -2937,5 +2940,5 @@
-         n = 0
-         with _tx.atomic():
--            abrir_decisao_individual(a)
-+            recusa = abrir_decisao_individual(a)
-             raiz = a.documento_referencia or a
-             irmaos = Ausencia.objects.filter(
-@@ -2949,4 +2952,7 @@
-                     a = _irmao
-                 n += 1
-+
-+        if recusa:
-+            raise recusa
- 
-         def avisar():
-```
-
-_3254 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3255 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
