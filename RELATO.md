@@ -5596,6 +5596,8 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: construtor_c6c -> Codex (so a abertura dos contextos do teste)
 - 01:31 colhido COBPARC-FUROS-LEITOR-PARCIAL construtor_c6c/r.rc (01:31 rc=0): relogio e pasta temporaria do teste abrem e fecham em ordem; commit 1a20c9f00.
 - DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: recorte_c6c -> pista | verif_c6c -> Codex verificador (abre sozinho com o recorte verde)
+- 01:36 colhido ACORDA-NA-PORTA-USO construtor_j14/r.rc (01:32 rc=0): a fase vencida sem lancar volta a ser armada pela volta verde que a armou; commit fdf2827af na copia; tres recusas so caiam em sonda avulsa, a j15 as prende no selo.
+- DESPACHO ACORDA-NA-PORTA-USO: recorte_j14 (29 selos, RED e mutantes) -> VM | j15 (tres casos no selo) -> Codex construtor
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
@@ -10318,6 +10320,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**14/12 01:35:26 disjuntor (NEGOU MODELO)** -- agente principal -- Agent general-purpose -- alvo sha1:bd43278e19 (47 car., na trilha privada)
 
 **14/12 00:02:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2da4e0e2be (1746 car., na trilha privada)
 
