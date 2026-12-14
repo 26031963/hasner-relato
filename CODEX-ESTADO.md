@@ -1,7 +1,73 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 03:47** · publicado em **14/12/2026 03:47** (UTC-3)
+> Ultima resposta processada: **14/12/2026 03:53** · publicado em **14/12/2026 03:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 14/12 03:53 · sessao b699e57d64e2 · COBPARC-FUROS-LEITOR-PARCIAL · leitura · origem=Code
+
+RESUMO: achado REDESENHAR | proximo: fechar uma evidência factual e uma precedência para a janela com parcial | onde: app/folha/causas.py:92
+
+O disparo por `onde:` não ocorreu: c6d aponta `fechamento.py` e c7 aponta `causas.py`. A decisão responde à consulta expressa. Repetição das mesmas falhas na suíte inteira [nao verificado]. `CLAUDE.md:212–219` · `x_2_laudo_c6d.md:1` · `x_1_laudo_c7.md:1` [nao verificado]
+
+| c7 | Main na mesma janela, produtor e decisão |
+|---|---|
+| **1. CADASTRO encobre órfã** | **Bloqueia.** A main excluía as duas parciais e publicava a órfã. A obra cria o retorno que a omite. Aprovação do DP produz a parcial com ou sem período, a geração produz trabalho sem ata e o cartório lavra a sobra. A correção preserva `3/0`, `indeterminado` e muda dica/hash. `x_5_causas_na_main.txt:39–43,60–82` · `app/ponto/views.py:2857–2875` · `app/ponto/portas/celula.py:1038–1044` · `app/ponto/services/cartorio.py:773–806` · `app/folha/causas.py:92–106,149–155` |
+| **2. Zero lavrado na janela** | **Bloqueia.** Na combinação descrita, a main ficava sem previstos. A obra publica zero para a janela, embora a guarda só conte previstos. O leitor produz `sem_celula` e projeta zero na folga cuja célula ainda está sem ata. A correção muda dica/hash. `x_5_causas_na_main.txt:39–42,58–66,84–90` · `app/escala/services/leitor_celula.py:517–528,549–559` · `app/folha/causas.py:149–172` |
+| **3. “Nenhuma falta” e “nenhuma célula missing”** | **Bloqueia no misto.** Os literais vêm da main. Na janela de parcial dispensada, órfã e falta aprovada, a main ficava em `sem_previsao_escala`. A aprovação produz `falta`, que fica fora dos previstos. Na variante agregada, a main já podia dizer “nenhuma célula missing” com `missing` fora dos previstos. A correção muda dica/hash. `x_5_causas_na_main.txt:39–43,60–90` · `app/escala/utils.py:1329–1340` · `app/folha/causas.py:156–172` · `app/folha/tests/test_causas.py:890–904` |
+| **4. “1 de 2 sem batida”** | **Bloqueia.** As duas parciais ficavam fora na main. A aprovação e a lavra produzem uma parcial furada e outra dispensada, ambas sem batida. A obra reutiliza a frase com um numerador que conta apenas dias **com furo** e sem sinais. Vale também para `dias_trocados`. Corrigir o recorte muda dica/hash. `x_5_causas_na_main.txt:39–43,100–108` · `app/escala/utils.py:1352–1378` · `app/folha/causas.py:64–85,175–184` |
+| **5. Órfã vira trabalho em folga** | **Bloqueia quando a parcial abre o ramo. Fila no legado sem parcial.** A batida avulsa tem produtor e pode ter zero realizado lavrado. Com furo comum e sem precedência superior, a main já publica a mesma acusação. Com furo só da parcial, a obra abre esse caminho. A inferência é estrutural, do leitor mensal. A sobra é dado de BATIDA. Corrigir a causa também muda pílula e tipo no Retrato. `app/ponto/registro_batida.py:221–229` · `app/escala/utils.py:1961–1983,2198–2218` · `x_5_causas_na_main.txt:93–108` · `app/folha/causas.py:175–184` · `app/folha/retrato_folha.py:267–291,416–427` · `app/docs/LEIS.md:124` |
+
+O POST de recálculo chega à grade mensal, ao classificador e ao JSON gravado. Lista e lote leem causa e dica. O Retrato lê a causa para tipar linhas já retidas. Minutos, valores, retenção e TXT têm entradas próprias. O pior efeito comum é mudar o **hash do gravado**, inclusive em exportada fora da guarda. A Pauta DP compara campos que excluem esse JSON. Ocorrência em produção [nao verificado]. `app/ponto/views.py:1250–1276` · `app/ponto/services/fechamento.py:39–53,613–624,1259–1260,1292–1331,1413` · `app/templates/ponto/_fech_linha.html:29–32` · `app/templates/ponto/_fech_lote.html:8` · `app/folha/retrato_folha.py:416–427` · `app/folha/export.py:838–855,1093–1098` · `app/ponto/portas/regen_exportada.py:56–90` · `app/ponto/management/commands/aplicar_09_corte_b.py:71–78`
+
+Pelo PRINCÍPIO, fica em **fila** a ata montada sem `minutos_realizados`: o escritor atual sempre preenche o campo e produtor histórico dessa forma [nao verificado]. Retirar o insumo do juiz em memória também fica em fila, pois o leitor o entrega em todo dia que entra em previstos. A folga de template tem produtor. A lacuna é o RED que injeta `trabalha=False`. `CLAUDE.md:162–170` · `app/ponto/services/cartorio.py:773–775` · `app/escala/services/leitor_celula.py:527–567` · `app/ponto/portas/celula.py:1038–1044` · `app/folha/tests/test_causas.py:607–638`
+
+**Entrega.** A cópia já conta uma vez cada dia elegível de parcial com furo lavrado, separa CADASTRO e exclui folga pelo juiz. O alvo registrado é **23 dias omitidos entre 52 previstos, 11–22 colaboradores**. A sonda anterior registrou **8 dias com troca de palavra**. O trecho de `x_8` termina antes do resultado mensal e a recuperação dos 23 pela c7 em produção [nao verificado]. A c7 relata **9.520** comparações sem parcial com JSON idêntico e **34** testes em memória. `x_7_linha_backlog.md:1` · `x_4_lei.md:21–23` · `x_8_medida.txt:40` · `x_1_laudo_c7.md:15–20` · `app/folha/causas.py:41–54`
+
+| Opção | Diff estimado e efeito |
+|---|---|
+| **a. Frase a frase** | Pequeno e espalhado. Preserva a dica detalhada. Fecha 1–4 e a frase do 5, com a pílula `dias trocados` ainda sem lastro. Mantém os cruzamentos de precedência da c6d. `app/folha/causas.py:92–184` |
+| **b. Contagens e precedência única** | Médio, concentrado no classificador. Fecha 1–5 no misto. Troca os selos de redação e as pílulas inferidas de `falta`/`dias trocados`. A dica perde a prosa da régua, casadas, dispensas, pendências e a explicação dos 240 minutos. Os 240 continuam como prova pela ata. Atende ao MENOS-E-MAIS ao reaproveitar os fatos lavrados e retirar conclusões por ramo. `CLAUDE.md:175–179` · `app/folha/causas.py:55–184` · `app/folha/tests/test_causas.py:640–686` |
+| **c. Só contagem e frase fixa** | Menor, com ajuste de tela se o subtotal precisar aparecer sob `sem_furo`. Elimina as frases de 2–5, deixa a inferência da pílula do 5 se conservar a causa e mantém 1 aberto. Reabre a perda de órfã e sem ata da c6d e a incoerência de `sem_furo` se reaproveitar a causa legada com contador positivo. `x_2_laudo_c6d.md:6–7` · `x_4_lei.md:21–23` · `app/templates/ponto/_fech_linha.html:29–32` |
+
+**DECISÕES da próxima volta**
+
+1. **Universo e compatibilidade.** `app/folha/causas.py` e `app/folha/tests/test_causas.py`. Selecionar pelo juiz e conservar a saída da main byte a byte sem parcial elegível. **RED:** pela geração do template, aprovar parcial em folga junto de cinco comuns furados e exigir JSON legado `5/5`, `adesao_zero`. **Mutante:** retirar o juiz da seleção. `app/folha/causas.py:41–54` · `app/folha/tests/test_causas.py:607–638`
+2. **Uma evidência no misto.** Mesmos arquivos. Texto único **E**: `Previstos P | Previstos com furo de batida F (parciais com período FP) | Dias do vínculo sem apuração A (previstos AP) | Dias do vínculo com órfã O | CADASTRO C parciais sem período (CA com marco apagado)`. Contar dias sem célula ou ata em **A**, com o subconjunto previsto em **AP**. **RED:** pela lavra e pelo leitor, cruzar parcial dispensada, CADASTRO apagado, trabalho sem ata e órfã em folga. Exigir `3/0`, `indeterminado`, `AP=1`, `O=1`, `C=CA=1`. **Mutante:** omitir `O` quando `CA>0`. `app/escala/services/leitor_celula.py:517–567` · `app/folha/causas.py:81–106,149–155`
+3. **Limite do pouso.** `app/ponto/services/fechamento.py` e `app/folha/tests/test_causas.py`. Restringir a nova projeção gravada às competências abertas, usando a detecção de exportadas existente. **RED:** recálculo de exportada fora da guarda com parcial elegível e demais entradas fixas conserva JSON e hash. **Mutante:** gravar a projeção nova também nessa exportada. `CLAUDE.md:189–192` · `app/ponto/services/fechamento.py:728–749,1323–1328,1413` · `app/ponto/portas/regen_exportada.py:56–74`
+
+A tabela da decisão 2 é de **primeira condição satisfeita**. A régua usa os seis mapeamentos existentes. `app/folha/causas.py:13–20,122–184`
+
+| Causa | Condição | Texto |
+|---|---|---|
+| Legada | Grade ausente, isenção ou janela sem parcial elegível | Main byte a byte |
+| `sem_previsao_escala` / `sem_escala` | Previstos sem duração nem marcos e `AP=0`, com / sem órfã | E |
+| `DA_REGUA[classe]` | Classe reconhecida no vínculo de referência | E |
+| `adesao_zero` | Todos os previstos com furo, sem casada, órfã, pendência ou realizado positivo nesses dias, sem órfã na janela e sem fase parcial | E |
+| `escala_fase_nao_declarada` | Fase lavrada em previsto e há furo ou fase na parcial | E |
+| `indeterminado` | `F=0` e `CA>0` ou `AP>0` | E |
+| `orfa_isolada` | `F=0` e uma ou duas datas com órfã | E |
+| `sem_furo` | `F=O=0` e realizado positivo lavrado | E no JSON, traço na lista |
+| `indeterminado` | Demais casos, inclusive furo com órfã em folga | E |
+
+**DECIDIDO PELA LEI 7b e L-061/L-088/L-099 — REDESENHAR a montagem mensal da janela com parcial | contestável.** `CLAUDE.md:162–179,218–221` · `app/docs/LEIS.md:97,122–124`
+
+## 14/12 03:52 · sessao fdcd9092ade4 · DP-LOTE-SEM-TRAVA · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code rodar o RED-CERTO no PostgreSQL | onde: app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:288
+
+As quatro corridas conferem o estado persistido e a resposta antes de validar a ordem da trava. A espera continua sendo comprovada pelo `pg_blocking_pids`. A entrega altera apenas o teste e o patch 07. [Teste](/home/ronald/wt-codex-dp-lote-sem-trava-034802/app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:90) · [Patch 07](/home/ronald/wt-codex-dp-lote-sem-trava-034802/app/mutantes_c12/07-grava-linha-inteira.patch:5) [nao verificado]
+
+**Primeira queda prevista com a main `034d5cce2`** [nao verificado]
+
+- `test_aprovacao_ganha_do_lote` cai na comparação da decisão persistida. O lote sobrescreve a aprovação e seu autor com a rejeição do DP. [Teste:252](/home/ronald/wt-codex-dp-lote-sem-trava-034802/app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:252) [nao verificado]
+- `test_lote_ganha_da_aprovacao_antes_de_gravar` cai na consulta da batida de saída. A aprovação cria a batida enquanto o lote está pausado, e a gravação do lote deixa a batida órfã. [Teste:271](/home/ronald/wt-codex-dp-lote-sem-trava-034802/app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:271) [nao verificado]
+- `test_dst_ganha_do_lote_com_descricao_relida` cai na comparação da descrição. O lote grava a descrição que leu antes de o DST acrescentar o motivo da rejeição automática. [Teste:288](/home/ronald/wt-codex-dp-lote-sem-trava-034802/app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:288) [nao verificado]
+- `test_lote_recusa_troca_de_dono_entre_leitura_e_trava` cai na comparação da linha inteira. A gravação do lote repõe o dono antigo. [Teste:312](/home/ronald/wt-codex-dp-lote-sem-trava-034802/app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:312) [nao verificado]
+- `test_avisos_so_saem_no_commit_real` ainda cai no `assert_not_called` do push. A main envia o aviso antes do commit externo. [Teste:378](/home/ronald/wt-codex-dp-lote-sem-trava-034802/app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:378) [nao verificado]
+
+**Mutante 07.** O patch grava todos os campos concretos exceto a PK apenas na rejeição do DP. `motivo_rejeicao` continua em `update_fields`, preservando a condição do savepoint no sinal. Em `test_avisos_so_saem_no_commit_real`, um savepoint libera a trava da leitura para a segunda conexão editar `saida_informada` antes da gravação. A comparação após o commit derruba o mutante se ele repuser a saída antiga. [Patch:9](/home/ronald/wt-codex-dp-lote-sem-trava-034802/app/mutantes_c12/07-grava-linha-inteira.patch:9) · [Sinal:202](/home/ronald/wt-codex-dp-lote-sem-trava-034802/app/ponto/signals.py:202) · [Teste:366](/home/ronald/wt-codex-dp-lote-sem-trava-034802/app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:366) · [Asserção:380](/home/ronald/wt-codex-dp-lote-sem-trava-034802/app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:380) [nao verificado]
+
+A sintaxe Python, o `git diff --check` e a aplicabilidade do patch passaram nas checagens locais. Execução da suíte, quedas na main e morte do mutante em PostgreSQL [nao verificado]. [Teste](/home/ronald/wt-codex-dp-lote-sem-trava-034802/app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:1) · [Patch](/home/ronald/wt-codex-dp-lote-sem-trava-034802/app/mutantes_c12/07-grava-linha-inteira.patch:1) [nao verificado]
 
 ## 14/12 03:47 · sessao 98fea2989b8b · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
 
@@ -942,157 +1008,4 @@ RESUMO: achado 1 | proximo: Code rodar a suite e certificar o RED-CERTO | onde: 
 - **Varredura.** Nenhum outro número no arquivo pressupõe uma só jornada para essa fixture. Os demais testes montam suas próprias batidas com `self.lote`. [Montagem dos lotes](/home/ronald/wt-codex-par-pelo-turno-022755/app/ponto/tests/test_par_pelo_turno_v6_volta6.py:40) · [Demais testes](/home/ronald/wt-codex-par-pelo-turno-022755/app/ponto/tests/test_par_pelo_turno_v6_volta6.py:103) [nao verificado]
 - **RED em memória.** O controle passou nas asserções finais. Trocar `atual.save(update_fields=[...])` por `atual.save()` fez o `pre_save` gravar `1.25` e derrubou a asserção do mensal. Zerar a HE50 de qualquer uma das diárias também a derrubou. Fazer a `0150` ler a diária produziu `200` e derrubou a asserção do TXT. A execução integral do teste Django e da suíte fica [nao verificado]. [Save da aprovação](/home/ronald/wt-codex-par-pelo-turno-022755/app/ponto/services/fechamento.py:1737) · [Valor plantado](/home/ronald/wt-codex-par-pelo-turno-022755/app/ponto/tests/test_par_pelo_turno_v6_volta6.py:331) · [Asserções finais](/home/ronald/wt-codex-par-pelo-turno-022755/app/ponto/tests/test_par_pelo_turno_v6_volta6.py:344) [nao verificado]
 
-## 14/12 02:28 · sessao 2c1e515a81ff · ACORDA-NA-PORTA-USO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code rodar os selos e conferir RED-CERTO, depois opus verificar | onde: bin/colher_rc.py:147
-
-A colheita agora arma C pelo laudo verde da sessão após `LIMITE`, `rc_1` ou `prazo_publicacao` de B, com ou sem TRAVA. Ela reconfere a volta verde do mesmo SHA e exige que tanto o recibo quanto o laudo sejam posteriores à devolução de B. A trilha registra a hora com precisão de segundos, então o corte começa no segundo seguinte. `bin/colher_rc.py:147`, `bin/colher_rc.py:202`, `bin/colher_rc.py:230`, `bin/acorda.py:421`
-
-O `DEVOLVIDO` de B em `LIMITE` ou `rc_1` guarda o caminho da saída, mas perde o elo com a volta. A colheita recupera esse elo do `SHA_PLANO` que armou B e o confirma com `LANCADO`. Para B vencida, usa a prova e a origem que o próprio `DEVOLVIDO` já pode guardar. O leitor da trilha também entrega a hora do primeiro `DEVOLVIDO` de cada publicação. `bin/acorda.py:417`, `bin/colher_rc.py:174`, `bin/colher_rc.py:330`, `bin/rc_sem_colher.py:311`, `bin/rc_sem_colher.py:333`
-
-A mesma trilha atende à passagem da ACORDA e ao juiz da espera. A colheita usa esses leitores para conferir o PROXIMO atual, a TRAVA e o candidato antes de publicar. `bin/acorda.py:577`, `bin/rc_sem_colher.py:417`, `bin/rc_sem_colher.py:637`, `bin/colher_rc.py:247`
-
-**Verificação local.** Os seis cenários principais deram rc 2 na base e rc 0 com a cura em memória. Ao todo, 33 cenários deram o resultado esperado. Os cinco mutantes inverteram os resultados indicados abaixo, e os cinco patches passaram em `git apply --check`. O selo `test_colher_rc.sh --memoria` passou em `preserva_transicao_v2`. A execução integral dos selos, a bateria de host e a passagem real da ACORDA ficam [nao verificado]. `bin/colher_rc.py:247`, `bin/colher_rc.py:407`, `bin/tests/test_colher_rc.sh:223`
-
-**Casos para os selos**
-
-Nos seis REDs, A está verde, a cadeia aponta para a mesma obra e SHA, e a sessão apresenta recibo rc 0 e laudo verde com sidecar válido após a devolução de B. Cada caso aceito deve publicar C e a marca V6. Em cada recusa, o esperado é rc 2 com PROXIMO e RELATO preservados. `bin/colher_rc.py:230`, `bin/colher_rc.py:315`, `bin/colher_rc.py:367`, `bin/colher_rc.py:407`
-
-- B devolvida em `LIMITE`, direto → rc 0, arma C. `bin/colher_rc.py:147`
-- B devolvida em `LIMITE`, com TRAVA vinculada → rc 0, arma C. `bin/colher_rc.py:294`
-- B devolvida em `rc_1`, direto → rc 0, arma C. `bin/colher_rc.py:174`
-- B devolvida em `rc_1`, com TRAVA vinculada → rc 0, arma C. `bin/colher_rc.py:294`
-- B devolvida por prazo sem lançamento, direto → rc 0, arma C. `bin/colher_rc.py:165`
-- B devolvida por prazo sem lançamento, com TRAVA vinculada → rc 0, arma C. `bin/colher_rc.py:210`
-- B devolvida por prazo sem lançamento e a sessão entrega na própria pasta de B → rc 0, arma C. `bin/colher_rc.py:298`
-- B devolvida com `laudo_achado` e a sessão entrega verde posterior → rc 2. `bin/colher_rc.py:232`
-- B devolvida com `laudo_vermelho` e a sessão entrega verde posterior → rc 2. `bin/colher_rc.py:232`
-- **Contraexemplo** — A verde, B em `LIMITE`, laudo válido escrito entre A e a devolução de B, recibo posterior a B → rc 2 pelo mtime do laudo. `bin/colher_rc.py:154`, `bin/colher_rc.py:240`
-- Laudo posterior a B, recibo anterior à devolução → rc 2 pelo mtime do recibo. `bin/colher_rc.py:240`
-- Laudo e recibo no mesmo segundo registrado para o `DEVOLVIDO` de B → rc 2. `bin/colher_rc.py:154`
-- Sidecar de outra obra, demais provas válidas → rc 2. `bin/colher_rc.py:241`
-- Sidecar de outro papel, demais provas válidas → rc 2. `bin/colher_rc.py:241`
-- Sidecar de outro SHA, demais provas válidas → rc 2. `bin/colher_rc.py:241`
-- Sidecar correto e bytes do laudo trocados → rc 2. `bin/colher_rc.py:242`
-- Recibo candidato consta como lançado pela ACORDA → rc 2. `bin/colher_rc.py:230`
-- A volta da cadeia saiu vermelha → rc 2. `bin/colher_rc.py:186`, `bin/colher_rc.py:234`
-- A origem apontada por B sumiu, mas existe outra devolução verde da mesma obra e SHA → rc 2. `bin/colher_rc.py:190`
-- B em `rc_1` sem `SHA_PLANO` que a liga à origem → rc 2. `bin/colher_rc.py:176`
-- B em `LIMITE` sem `LANCADO` com a prova da sua publicação → rc 2. `bin/colher_rc.py:181`
-- B tem recibo de falha, mas falta o `DEVOLVIDO` de B → rc 2. `bin/colher_rc.py:149`
-- TRAVA escrita à mão sem vínculo com B → rc 2. `bin/colher_rc.py:208`
-- A ACORDA já devolveu publicação posterior → rc 2. `bin/colher_rc.py:308`
-- Pedido para rearmar B após `LIMITE` → rc 2. `bin/colher_rc.py:225`
-- Pedido para rearmar B após `rc_1` → rc 2. `bin/colher_rc.py:225`
-
-**Mutantes**
-
-Cada bloco aplica separadamente sobre a cura.
-
-**M1 — Apaga a recuperação de B sem entrega.** Os seis REDs principais voltam a rc 2. `bin/colher_rc.py:232`
-
-```diff
-diff --git a/bin/colher_rc.py b/bin/colher_rc.py
---- a/bin/colher_rc.py
-+++ b/bin/colher_rc.py
-@@ -229,8 +229,6 @@
-         # O sidecar prova a chamada da sessao. A volta ancora a cadeia.
-         if anterior == 'verificador' and str(gatilho.with_name('lanca.sh').relative_to(raiz)) not in trilha.lancas:
-             limite = retorno.recebido_em
--            if retorno.motivo in _B_SEM_ENTREGA:
--                retorno, limite = _volta_de_b_sem_entrega(raiz, pasta, retorno, sha, trilha)
-             if retorno.motivo == 'fase_concluida' and _reconfere_origem(raiz, pasta, retorno, 'volta', sha, trilha):
-                 limite = max(limite, retorno.recebido_em)
-                 laudo = str(gatilho.with_name('r.md'))
-```
-
-**M2 — Substitui o elo ausente por uma devolução verde da obra.** O caso com a origem ausente passa indevidamente a rc 0. `bin/colher_rc.py:190`
-
-```diff
-diff --git a/bin/colher_rc.py b/bin/colher_rc.py
---- a/bin/colher_rc.py
-+++ b/bin/colher_rc.py
-@@ -188,6 +188,9 @@
-             if acorda._foto_devolucao(raiz, decisao, retorno.publicacao) != retorno:
-                 raise Recusa('o resultado do verificador mudou desde a devolucao')
-         elo = trilha.devolvidos.get((pasta.name, origem))
-+        if elo is None:
-+            elo = next((d for (obra, _), d in trilha.devolvidos.items()
-+                        if obra == pasta.name and d.motivo == 'fase_concluida'), None)
-         if elo is None:
-             raise Recusa('falta o DEVOLVIDO que armou o verificador')
-         _, _, gatilho_em = acorda._recibo(raiz / rc)
-```
-
-**M3 — Usa a hora da volta verde como corte.** Laudo antigo, recibo antigo e par do mesmo segundo de B passam indevidamente a rc 0. `bin/colher_rc.py:233`
-
-```diff
-diff --git a/bin/colher_rc.py b/bin/colher_rc.py
---- a/bin/colher_rc.py
-+++ b/bin/colher_rc.py
-@@ -231,6 +231,7 @@
-             limite = retorno.recebido_em
-             if retorno.motivo in _B_SEM_ENTREGA:
-                 retorno, limite = _volta_de_b_sem_entrega(raiz, pasta, retorno, sha, trilha)
-+                limite = retorno.recebido_em
-             if retorno.motivo == 'fase_concluida' and _reconfere_origem(raiz, pasta, retorno, 'volta', sha, trilha):
-                 limite = max(limite, retorno.recebido_em)
-                 laudo = str(gatilho.with_name('r.md'))
-```
-
-**M4 — Apaga o reconhecimento do prazo de B ao sair da TRAVA.** B vencida com TRAVA volta a rc 2 por divergência de gatilho. `bin/colher_rc.py:210`
-
-```diff
-diff --git a/bin/colher_rc.py b/bin/colher_rc.py
---- a/bin/colher_rc.py
-+++ b/bin/colher_rc.py
-@@ -208,8 +208,6 @@
-         raise Recusa('falta o vinculo da TRAVA com a devolucao do PROXIMO')
-     visitadas = set()
-     while depois_da_trava and retorno.motivo == 'prazo_publicacao':
--        if tipo == 'inteira' and _e_etapa(raiz, pasta.name, 'verificador', raiz / retorno.lanca, sha):
--            break
-         visitadas.add(retorno.publicacao)
-         elo = trilha.devolvidos.get((pasta.name, retorno.origem))
-         if elo is None:
-```
-
-**M5 — Apaga o reconhecimento do prazo quando a sessão entrega na pasta de B.** O caso volta a rc 2 porque o recibo novo muda a leitura do PROXIMO já devolvido. `bin/colher_rc.py:298`
-
-```diff
-diff --git a/bin/colher_rc.py b/bin/colher_rc.py
---- a/bin/colher_rc.py
-+++ b/bin/colher_rc.py
-@@ -295,11 +295,6 @@
-                 retorno = trilha.origem_trava(obra, atual, publicacao)
-                 registrado = retorno
-             else:
--                # A sessao pode completar a B vencida na pasta que ficou sem lancamento.
--                if (registrado is not None and registrado.motivo == 'prazo_publicacao'
--                        and decisao.motivo == 'recibo_sem_lancamento' and plano is not None
--                        and plano[3][0][0] == 'inteira' and plano[0] == decisao.lanca.with_name('r.rc')):
--                    decisao = decisao._replace(motivo='prazo_publicacao')
-                 retorno = trilha.foto_devolucao(raiz, decisao, proximo, atual, versao_proximo)
-             if plano is not None:
-                 if registrado is not None and registrado != retorno:
-```
-
-## 14/12 02:26 · sessao b99dba13d0dc · LOST-UPDATE-AUSENCIA · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 3 | proximo: juntar a c17 e rodar a suíte inteira na árvore integrada | onde: app/ponto/views.py:2893
-
-**BLOQUEIA**
-
-- Zero no delta. Em autocommit, as duas recusas da aprovação e os `except` de ambas as views montam a resposta e registram a recusa após sair do `atomic` local. Push e FCM da decisão passam por `on_commit`. Com transação externa, o rollback do savepoint libera as travas adquiridas ali. Travas anteriores, ou mantidas após sucesso, ainda podem coexistir com a resposta. `app/ponto/views.py:2848–2898`, `app/ponto/views.py:2935–2969`, `app/chamados/services/trava_do_colaborador.py:19`.
-- O portão continua antes do horário. As frases e o tipo `erro` são os mesmos: HTMX `204` com toast, POST comum `302` para `lista_ausencias`. O alias antigo já capturava a mesma classe, inclusive férias, estado mudado e validação de período em `decidir`, sem `Erro:`. O genérico conserva o prefixo. `app/ponto/views.py:83`, `app/ponto/views.py:2850–2898`, `app/ponto/services/ausencia.py:1073`, `app/ponto/services/ausencia.py:1176–1227`, `app/ponto/tests/test_lost_update_ausencia_c16.py:50–73`.
-- Os testes provam rollback nas duas views. Veem a raiz gravada com A4 antes da recusa da irmã de férias e depois conferem as três linhas, a trilha e os avisos da decisão. O RED da c15 e o J1 caíram em `[True] != [False]`. O 16 deixou a raiz `rejeitada`, o 17 deixou `aprovada`, e ambos deixaram A4. O anexo registra 177 testes verdes com uma falha esperada. Reexecução independente [nao verificado]. `app/ponto/tests/test_lost_update_ausencia_c5.py:447–476`, `x_red.txt:2–6`, `x_red.txt:39–45`.
-
-**FILA**
-
-1. Sob trava ainda há escritas de banco de status e auditoria, log síncrono do fechamento e um caminho de `post_save` que pode enviar push à supervisão. Os mocks da c5 cobrem os avisos ao colaborador. Ocorrência real [nao verificado]. `app/ponto/services/ausencia.py:1132–1142`, `app/ponto/services/fechamento.py:2007–2017`, `app/ponto/signals.py:170`, `app/ponto/services/cartorio.py:2110`, `app/ponto/management/commands/detectar_ausencias.py:786`, `app/ponto/tests/test_lost_update_ausencia_c5.py:458`.
-2. Se a montagem das duas recusas antecipadas levantar exceção, ela agora escapa do fallback `Erro:` da própria view. Falha recuperável desse tipo na rota [nao verificado]. `app/ponto/views.py:2893–2898`.
-3. A c5 trocou a exigência de zero A4 na raiz pela igualdade com o estado inicial de todo o grupo. A prova de rollback ganhou alcance e passou a aceitar A4 preexistente. `c15 app/ponto/tests/test_lost_update_ausencia_c5.py:445`, `app/ponto/tests/test_lost_update_ausencia_c5.py:440–472`.
-
-Fora do diff, lote e API usam as portas de estado, o painel faz os POSTs, a auditoria lê o A4 e o consumidor de chamados espera o commit. Nas dependências lidas, nenhuma exige o aviso antigo sob trava. Demais consumidores [nao verificado]. `app/ponto/views.py:2461`, `app/api/views.py:1831`, `app/api/views.py:3096`, `app/templates/ponto/partials/painel_ausencia.html:323`, `app/core/views.py:701`, `app/ponto/signals.py:281–299`.
-
-_3287 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3289 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
