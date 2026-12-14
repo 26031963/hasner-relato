@@ -1,7 +1,42 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 04:35** · publicado em **14/12/2026 04:37** (UTC-3)
+> Ultima resposta processada: **14/12/2026 04:38** · publicado em **14/12/2026 04:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 14/12 04:38 · sessao 0ded17f988a5 · ACORDA-NA-PORTA-USO · leitura · origem=Code
+
+RESUMO: achado (CONTINUAR) | proximo: ligar o laudo à devolução de B, unificar o veredito de C e restaurar a conferência no GO | onde: bin/colher_rc.py:182
+
+O laço disparou pelo mesmo `onde:` e pela subida de 3 para 4 bloqueios. O dado de produção traz 14 `LANCADO` e um `124` de construtor em 196 resultados. Ocorrência dos quatro defeitos por porta real e aceite em 2 h **[nao verificado]**. `x_1_laudo_j17.md:1`, `x_2_laudo_j16.md:1`, `x_6_medidas.txt:2–9`, `CLAUDE.md:212–217`
+
+| Achado | Origem, porta, prova e pior efeito |
+|---|---|
+| **1 · Bloqueia** | **Da obra, já na j16.** Executor publica o rc de B → ACORDA devolve verde → sessão chama outro verificador no mesmo destino e SHA → o wrapper troca `r.md` e `.id` → a colheita fixa a troca com o `r.rc` antigo. Reproduzido em memória. O selo 42 troca **depois** de armar C. Pior efeito: inteira e eventual final Codex amparados pela triagem de outra chamada. `bin/acorda.py:402–406`, `bin/codex_pergunta.sh:1110–1115,1187–1194`, `bin/colher_rc.py:174–188`, `bin/tests/test_acorda.sh:1559–1564`, `x_8_delta_j16_j17.txt`, hunk `@@ -222` |
+| **2 · Bloqueia por dúvida** | **Da j17.** Sessão arma C pela colheita → seu `r.rc` some → espera e cron leem o vínculo e devolvem `laudo_invalido` → antes do registro no cron, a transição lê `aguarda_gatilho`. A CLI também recusa usar o próprio rc ausente. Divergência reproduzida em memória. Busquei o removedor no executor, no wrapper, na colheita e na limpeza de provas. Produtor do sumiço **[nao verificado]**. Pior efeito: a sessão fica sem a transição, mesmo com a devolução já reconhecida pela espera. `bin/acorda.py:583–599,874`, `bin/codex_pergunta.sh:1187–1194`, `bin/colher_rc.py:47–54,224–243`, `bin/rc_sem_colher.py:406–450`, `x_1_laudo_j17.md:6`, `CLAUDE.md:165–167` |
+| **3 · Bloqueia** | **Da j17**, sobre o filtro de job vivo herdado. Sessão colhe B e arma C → outra chamada do wrapper toma a trava da resposta → cron grava `laudo_invalido` com rc presente → a marca já colhida e outro job da obra podem calar as três listas. Em memória, sem o job, sai só `travada=ver/r.rc`. Pior efeito: a espera passa sem acordar a sessão para a devolução. `bin/codex_pergunta.sh:993–998`, `bin/acorda.py:704–716`, `bin/rc_sem_colher.py:597–611,698–722,752–790`, `bin/disjuntor.py:3920–3932`, `x_1_laudo_j17.md:7` |
+| **4 · Bloqueia** | **Regressão da obra, já na j16.** A base conferia existência, symlink e caminho canônico no GO. O diff integral do wrapper retirou o laço. O despacho da pétrea foi para Opus o1. Autor do hunk **[nao verificado]**. A sessão despacha `--encadeia` → entrada passa → lançador some durante a admissão → wrapper dá GO e pode commitar antes de recusar a armação. Procurei o removedor no wrapper, no cron da ACORDA e na limpeza de provas. Produtor nessa janela **[nao verificado]**. Os selos cobrem ausência na entrada e troca durante o Codex. `x_7_diff_todo.txt`, lado base `bin/codex_pergunta.sh:1057–1061`, `app/docs/RELATO.md:5013`, `bin/acorda.py:874`, `bin/codex_pergunta.sh:591,622,1072–1093,1198`, `bin/tests/test_codex_pergunta.sh:1389,1426` |
+
+O v2 promete **triagem da sessão → inteira `pre-opus` se verde → final Codex armado em dupla elegível**. O executor da inteira fica implícito no contrato. A cópia arma C por transição explícita da sessão. `x_5_contrato.md:2`, `app/docs/BACKLOG.md:2539`, `.claude/skills/codex-e-agentes/SKILL.md:75–85`
+
+**Custo no x_7.** Contagem conservadora de **100 linhas físicas dedicadas à armação de C**, incluindo a via do verificador da sessão. `acorda.py` soma 62 (`_trava_laudo` 18, `_identidade_laudo` 24, `_confere_laudo` 6, `_executa` 2, `_passagem` 12). `colher_rc.py` soma 20 (`_confere_gatilho` 18, `_registra_vinculo` 2). `rc_sem_colher.py` soma 18 (`_gatilho_vinculado` 11, `_a_lancar` 6, `_plano_parado` 1). O subtotal exclui linhas compartilhadas com B e com a execução da inteira. `bin/acorda.py:320–363,610–611,627–632,704–716`, `bin/colher_rc.py:171–188,293–294`, `bin/rc_sem_colher.py:406–416,445–450,759`
+
+- **(a) Curar na origem.** Preserva o v2, fecha x_1/1–4 e mantém fechados x_2/1–3. Reaproveita recibo, trilha, trava e a porta que já roda host antes da inteira. `bin/acorda.py:199–207,476–487,705`, `bin/colher_rc.py:147–189`, `bin/suite.sh:266–277`
+- **(b) Encerrar a cadeia em B.** Remove x_1/1–3 e os caminhos de x_2/1–3. O item 4 continua. A sessão pode cumprir a inteira pela porta `pre-opus`, mas encerrar toda a cadeia perde o **final Codex armado**. A regressão de host da j11 reaparece se a sessão chamar a suite direta. Só Ronald pode cortar a promessa, por corte literal ou `!` nos seus limites. `app/docs/BACKLOG.md:2539`, `x_4_laco_j11.md:17`, `.claude/skills/suite-e-pistas/SKILL.md:20–23`, `app/docs/PROMPTS.md:3883`, `CLAUDE.md:208–210`
+- **(c) Sessão abre a inteira e arma só o final elegível.** Preserva as etapas literais e elimina os mesmos caminhos de C de ambos os laudos. Mantém o item 4 e exige uma transição nova, do recibo da inteira manual ao final armado. Sem vínculo ao SHA e à publicação, reabre a classe de recibo alheio. Ganho líquido de linhas **[nao verificado]**. `x_5_contrato.md:2`, `bin/colher_rc.py:123–145,166–189`, `bin/acorda.py:438–453`
+
+**Pouso independente.** `bin/volta_intermediaria.sh`, `bin/suite.sh`, `bin/suite_impacto.py` e `bin/tests/test_volta_intermediaria_rc.sh`. Primeiro efeito mensurável: uma base inexistente pela porta da volta passa de `1` a `71`, grava `VOLTA_INFRA` e encerra sem chamar a suite. Medição em produção **[nao verificado]**. `x_7_diff_todo.txt`, lado base `bin/volta_intermediaria.sh:28–45`, `bin/volta_intermediaria.sh:46–69,99–107`
+
+**Decisões da próxima volta.** Codex constrói `bin/` comum. Opus constrói o wrapper e os selos que nomeiam a pétrea, pelo rito da obra aberta em 05/12. `CLAUDE.md:274–284,293–301`, `bin/codex_pergunta.sh:312–321`, `app/docs/RELATO.md:5013`
+
+| Decisão e arquivos | RED e mutante |
+|---|---|
+| **Vincular B à própria resposta.** Codex em `bin/acorda.py` e `bin/colher_rc.py`. Opus em `bin/codex_pergunta.sh` e `bin/tests/test_colher_rc.sh`. Levar a identidade produzida sob a trava da resposta até a devolução e compará-la na colheita. | **RED** Segunda chamada verde no mesmo destino e SHA entre a devolução e a colheita, com rc original. Recusa sem alterar plano, relato ou trilha. **Mutante** Aceitar somente obra, papel, SHA e mtime. `bin/codex_pergunta.sh:1187–1194`, `bin/acorda.py:402–406`, `bin/colher_rc.py:174–188,316–333` |
+| **Uma decisão para o gatilho sumido.** Codex em `bin/rc_sem_colher.py` e `bin/colher_rc.py`. Opus em `bin/tests/test_colher_rc.sh`. Usar a identidade da publicação corrente na transição explícita sem recibo. | **RED** Gatilho vinculado some, e a CLI reconhece a mesma devolução antes do cron. **Mutante** Passar à colheita só plano e mtime. `bin/rc_sem_colher.py:398–450`, `bin/colher_rc.py:47–54,224–243` |
+| **Entregar o motivo à espera.** Codex em `bin/rc_sem_colher.py`. Opus em `bin/tests/test_rc_sem_colher.sh`. | **RED** Com recibo colhido e outro job vivo, a espera lista `laudo_invalido` no primeiro passe. **Mutante** Exigir gatilho ausente para listar o motivo. `bin/rc_sem_colher.py:752–790`, `bin/disjuntor.py:3929–3932` |
+| **Restaurar o juiz no GO.** Opus em `bin/codex_pergunta.sh` e `bin/tests/test_codex_pergunta.sh`. Chamar o juiz existente após a admissão e antes do GO. | **RED** Lançador some durante a admissão. Sai rc 2, sem chamar Codex nem mudar HEAD. **Mutante** Retirar a chamada ao juiz nessa borda. `bin/codex_pergunta.sh:586,1069–1093`, `bin/tests/test_codex_pergunta.sh:1389,1426` |
+| **Destacar a infra para pouso próprio.** Codex nos quatro arquivos do recorte acima. | **RED** Base inexistente devolve `71` pela porta da volta. **Mutante** Voltar a classificar falha de base como `1`. `bin/volta_intermediaria.sh:49–69,85–100`, `bin/tests/test_volta_intermediaria_rc.sh:57–67` |
+
+**DECIDIDO PELA LEI — CONTINUAR com a cura na origem e o v2 íntegro.** `CLAUDE.md:11–16,162–167,175–179,212–219`, `app/docs/PROMPTS.md:3883`
 
 ## 14/12 04:35 · sessao 4d4552600f36 · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -899,38 +934,4 @@ O mutante complementar de B6 retira a criação da pasta. Na sonda isolada, ele 
      try:
 ```
 
-## 14/12 03:36 · sessao 6e0ee52285e6 · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: achado 2 | proximo: Code rodar os dois selos e mutantes na pista | onde: app/ponto/tests/test_s3_leitor_nao_chama_motor.py:139, app/ponto/tests/test_revisar_par_relampago.py:311
-
-**S3.** O censo acusava a chamada nova a `autoridade_do_periodo`. O serviço extrai apenas `p.c9`, com o estado e a geometria do par. O comando mede e grava o retrato. No request, a lista lê `ultimo_lavrado`. Cadastrei o serviço em `FORA_PORQUE_NAO_LEEM_DINHEIRO` como escritor de retrato C9. O selo continua cobrando que a chamada exista e que a exceção cite a linha que a justifica. `app/ponto/services/teto_na_lista.py:92`, `app/ponto/management/commands/lavrar_teto_do_dia.py:28`, `app/ponto/management/commands/lavrar_teto_do_dia.py:34`, `app/escala/services/cadastro_realidade.py:434`, `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:139`, `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:278`, `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:343`.
-
-Os quatro casos S3 passaram em um ensaio com `unittest.TestCase` no lugar da classe-base Django. Remover a entrada em memória reproduziu o RED do anexo, com `['ponto/services/teto_na_lista.py']` na lista de chamadas novas. `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:245`.
-
-```diff
---- a/app/ponto/tests/test_s3_leitor_nao_chama_motor.py
-+++ b/app/ponto/tests/test_s3_leitor_nao_chama_motor.py
-@@ -139,3 +139 @@
--    'ponto/services/teto_na_lista.py':
--        'ponto/services/teto_na_lista.py:92 -- extrai apenas p.c9, com estado e geometria do par, sem rubrica',
- }
-```
-
-**C13.** `ExportacaoDominio.registrar` passou a adquirir a trava da empresa. O SQL dessa trava reentrava no interceptador enquanto `entregas` ainda estava vazia. A marcação agora ocorre antes de chamar o registrador real, no mesmo ponto, antes de executar a trava da revisão. As asserções continuam exigindo uma única entrega, a recusa por competência entregue e nenhuma trilha. Nos outros interceptadores, os dois capturadores só registram SQL, e os que disparam ações já marcam a execução antes da chamada. `app/folha/models.py:186`, `app/folha/porta_export.py:1535`, `app/ponto/tests/test_revisar_par_relampago.py:320`, `app/ponto/tests/test_revisar_par_relampago.py:328`, `app/ponto/tests/test_revisar_par_relampago.py:340`, `app/ponto/tests/test_revisar_par_relampago.py:448`, `app/ponto/tests/test_revisar_par_relampago.py:473`, `app/ponto/tests/test_revisar_par_relampago.py:859`.
-
-O mutante abaixo remove a trava que dispara a entrega no teste. Na simulação em memória, ele derrubou a asserção `Competência entregue`. Apagar a marcação antecipada também reproduziu a recursão na simulação. `app/ponto/services/par_relampago_na_lista.py:183`, `app/ponto/tests/test_revisar_par_relampago.py:322`, `app/ponto/tests/test_revisar_par_relampago.py:328`.
-
-```diff
---- a/app/ponto/services/par_relampago_na_lista.py
-+++ b/app/ponto/services/par_relampago_na_lista.py
-@@ -182,5 +182,3 @@
-     with transaction.atomic(savepoint=False):
--        for empresa_id in sorted(empresa_ids):
--            travar_entrega(empresa_id)
-         PerguntaDisputa.trava_na_ordem(colab_id)
-         return list(Batida.objects.select_for_update().filter(
-```
-
-Execução dos selos e dos mutantes na suíte Django/PostgreSQL **[nao verificado]**. [nao verificado]
-
-_3303 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3304 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
