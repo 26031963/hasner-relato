@@ -1,4 +1,5 @@
-PAREI: ! CLEAR | espera Ronald
+PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (jobs destacados com rc em arquivo, sem agente nem espera armada; proximo passo de cada obra no PROXIMO.md dela)
+RESPONDIDA por PECA-E-PISTA-1312-2100 (20:56): PAREI: ! CLEAR | espera Ronald
 DESENHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: lei=juiz unico pergunta=selo que mede a maquina viva se prova na raiz viva e os demais na jaula, sem segundo executor? sim bin/suite_impacto_host.sh:5
 AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 76% depois; detalhe na secao Disco do ESTADO
 RESPONDIDA por clear_auto (20:44): PAREI: ! CLEAR | espera Ronald
@@ -5323,6 +5324,26 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 20:45 PUXADA PAR-PELO-TURNO -> vaga livre de construtor
 - 20:56 recebido o aval PECA-E-PISTA-1312-2100 (PROMPTS). DESPACHO PECA-E-PISTA-1312-2100: conferencia unica, lugar e menor texto de cada regra -> Codex verificador | cancelar a suite superada -> sessao
 - 20:56 PRE-APROVADO (a), 1a aplicacao da regra 4 do PECA-E-PISTA-1312-2100: cancelada a inteira_j1 da COBPARC-FUROS-LEITOR-PARCIAL (pista 2, job 1213202749_4a743f01, sha 4a743f018, superada pela c2 5cccd3edd), `ssh pista cancela` rc 0. O job ainda estava na fila, nao tinha comecado a rodar; log logs/COBPARC-FUROS-LEITOR-PARCIAL/inteira_j1/suite.log
+- 21:00 superado COBPARC-FUROS-LEITOR-PARCIAL inteira_j1/r.rc (20:56 rc=71): efeito do cancelamento; a inteira sai de novo com a juncao da c2, depois do recorte e do verificador verdes
+- 21:00 colhido RC1-1-AUSENCIA-SEM-COMPROVANTE inteira_j1/r.rc (20:50 rc=0): inteira verde (Ran 20165, e181917d4 sobre a main viva 9dc391ff3). DESPACHO RC1-1-AUSENCIA-SEM-COMPROVANTE: opus final com APROVA-DIFF -> opus verificador
+- 21:00 RC1-1-AUSENCIA-SEM-COMPROVANTE: opus final APROVADO, 0 bloqueio (logs/RC1-1-AUSENCIA-SEM-COMPROVANTE/final/laudo_j1.md); fila: docstrings velhos em ausencia.py:4 e test_a4_estados_com_porta.py:26, e o "(obrigatorio)" do PWA decidido por tipo pago (submeter_ausencia.html:83)
+- 21:00 colhido ESPURIA-TELA-RETRATADA-UM-JEITO verif_c4/r.rc (20:48 rc=9): nao rodou, a volta inteira da c4 caiu em 6 de 20112 testes, todos no mesmo duble de consulta sem o metodo `only`. DESPACHO ESPURIA-TELA-RETRATADA-UM-JEITO: c5 -> Codex construtor
+- 21:00 colhido DP-LOTE-SEM-TRAVA verif_c7/r.rc (20:57 rc=0): bloqueia 2, fila 3. O admin da justificativa pega as travas na ordem inversa do POST novo, e o aviso ao colaborador ainda sai antes do commit. DESPACHO DP-LOTE-SEM-TRAVA: c8 -> Codex construtor
+- 21:00 PUXADA ESPURIA-TELA-RETRATADA-UM-JEITO c5 e DP-LOTE-SEM-TRAVA c8 -> vagas de construtor (obras ja em voo)
+- 21:00 colhido DIA-ERRO-ENTRADA-DA-SAIDA medida_q/r.rc (20:46 rc=0): sonda conferida, so leitura, e rodada na copia de ensaio
+- 21:00 colhido DIA-ERRO-ENTRADA-DA-SAIDA rodada_q/r.rc (20:57 rc=0): 6 justificativas pendentes com saida informada, 3 colaboradores afetados, todos da empresa 2, zero em competencia entregue; das aprovadas desde 01/10, a unica confere. Abaixo de 10 e sem dinheiro exportado: pela ENTRADA-DE-OBRA vira lista ao DP (logs/DIA-ERRO-ENTRADA-DA-SAIDA/rodada_q/saida.out), nao obra. FECHADA
+- 21:00 colhido FILA-LIVRE rodada_1312h/r.rc (20:52 rc=5): a sonda parou no limite de 90 minutos, dentro do quinto de sete itens. DESPACHO FILA-LIVRE: ler a saida parcial e dizer por que o quinto bloco demora -> Codex leitura
+- 21:00 colhido ACORDA-NA-PORTA-USO verif_j6/r.rc (20:55 rc=9): a volta do meio caiu em um selo, test_codex_n_vagas.sh, sem nenhuma linha de saida; hipotese: o teto de 300 s da bateria. DESPACHO ACORDA-NA-PORTA-USO: o selo sozinho na copia, com tempo e carga -> medida destacada
+- 21:00 colhido PAR-PELO-TURNO sonda_casos_q/r.rc (20:51 rc=0): sonda dos oito casos, so leitura
+- 21:00 superado PAR-PELO-TURNO rodada_casos/r.rc (20:57 rc=5): nao rodou, a porta da sombra so aceita script em logs/sombra/
+- 21:00 colhido PAR-PELO-TURNO rodada_casos_b/r.rc (20:59 rc=0): rodou, mas os oito casos deram erro dentro da sonda; a causa volta ao Codex
+- 21:01 RC1-1-AUSENCIA-SEM-COMPROVANTE: pouso com migrate lancado (logs/RC1-1-AUSENCIA-SEM-COMPROVANTE/pouso_j1). DESPACHO PAR-PELO-TURNO: sonda dos oito casos corrigida pelo erro lido -> Codex leitura
+- 21:02 colhido RC1-1-AUSENCIA-SEM-COMPROVANTE pouso_j1/r.rc (21:01 rc=0): NO AR em aefb9a086, 0080 aplicada, nenhuma migration pendente, texto novo lido dentro do saas_core e /health/ 200 (o health=000 do r.rc foi endereco errado do roteiro). FECHADA
+- 21:02 colhido PECA-E-PISTA-1312-2100 r.rc (21:00 rc=0): conferencia vermelha so por duas definicoes; o lugar e o texto minimo das quatro regras estao em logs/avais/PECA-E-PISTA-1312-2100/r.md
+- 21:02 DECIDIDO PELA LEI LEI-AKITA 9: "todas as vagas de pista ocupadas" = ocupacao confirmada nas duas pistas (rodando + na fila >= 2 em cada); pista fora do ar nao conta como ocupada | contestavel
+- 21:02 DECIDIDO PELA LEI ORDEM-VIVA-E-SO-O-TOPO-0303-0210: a regra 3 segura a fila livre, que e o BACKLOG depois do topo; o topo da ORDEM VIVA segue podendo construir | contestavel
+- 21:02 PUXA PECA-E-PISTA-1312-2100 -> PETREA-CODEX-1212-0945 (mudanca do wrapper e do disjuntor): o texto mora em CLAUDE.md e .claude/, e o wrapper ainda recusa esse diff ao Codex. Ate o pouso, as quatro regras valem como conduta
+- 21:02 1a aplicacao das regras do PECA-E-PISTA: regra 4 feita (20:56); regras 1, 2 e 3 sem caso ainda (nenhuma obra nova de bin/ aberta, nenhuma inteira de pre-opus pedida com as duas pistas cheias, nenhuma obra nova da fila livre segurada); cada uma ganha linha no primeiro caso real
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
@@ -10045,6 +10066,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**13/12 20:59:43 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7bb256d80b (5121 car., na trilha privada)
 
 **13/12 20:55:52 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:720e8902a8 (372 car., na trilha privada)
 
