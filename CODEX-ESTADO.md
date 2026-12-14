@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 05:43** · publicado em **14/12/2026 05:45** (UTC-3)
+> Ultima resposta processada: **14/12/2026 06:01** · publicado em **14/12/2026 06:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 14/12 06:01 · sessao f6c98c540383 · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 4 | proximo: corrigir a guarda de (viii) e testar intermitente convocado com orfa | onde: app/folha/causas.py:147
+
+**BLOQUEIA**
+
+- **A c9 trata trabalho intermitente como folga.** O gerador grava `trabalha=False` no intermitente, mas a grade pode lavrar `trabalho` com batidas casadas e uma órfã. Reproduzi em memória uma jornada de 02h a 08h com sobra às 09h, junto de uma parcial elegível furada. O espelho mostra a jornada e a sobra. Com `P=2, F=1, O=1`, a c8 devolve `falta_real` pela linha (viii) e a c9 troca para `indeterminado`, porque o juiz toma o `False` por dia sem trabalho. Execução integrada em banco [nao verificado]. `app/escala/models.py:944–951` · `app/ponto/portas/celula.py:1038–1044` · `app/escala/tests/test_dia_batida_c1.py:79–155,249–255` · `app/ponto/services/espelho.py:687–701,856` · `app/chamados/juizes.py:507–522` · `app/folha/causas.py:147–168`
+
+**Conferência**
+
+- As linhas (i)–(ix) estão na ordem do brief. `P` vazio é inalcançável no misto. Os dois casos originais do c8 têm RED pela porta na c9, inclusive as duas saídas de (i). Sem parcial elegível, causa, contagens e evidência coincidem com a base por inspeção. `app/folha/causas.py:32–112,118–168` · `app/folha/tests/test_causas.py:601–640,746–769` · `x_diff_obra.txt:45` · `x_red.txt:1–3,57–68`
+- Dia com célula leva a chave mesmo com ata vazia. `sem_celula` entra em A por curto-circuito e sai sem órfã. `fora_vinculo` é filtrado. Se uma grade defeituosa provocar `KeyError`, o fechamento continua e grava `causa_espelho=None`. `app/escala/services/leitor_celula.py:517–559` · `app/folha/causas.py:39,127–147` · `app/ponto/services/fechamento.py:1323–1332,1413`
+- Lista e lote exibem causa e evidência. O Retrato lê a causa dos já retidos por furo e mantém `dias_trocados` no mapa para o legado. Os contadores do JSON entram no hash. Leitor individual ou dependência de frase [nao verificado]. Minutos, valores, retenção e TXT seguem entradas próprias. `app/ponto/services/fechamento_lista.py:126` · `app/templates/ponto/_fech_linha.html:29–32` · `app/templates/ponto/_fech_lote.html:8` · `app/folha/retrato_folha.py:279,423–427,1171–1174` · `app/ponto/portas/regen_exportada.py:56–74` · `app/ponto/services/fechamento.py:1292–1331` · `app/folha/export.py:838–855,1093–1098`
+- O anexo registra 211 verdes e 19 mutantes mortos. Os cinco da c9 atingem as regras declaradas. O `n1_G1` também falha pela ausência da chave `pendente`. (ix) só é atingida indiretamente pelo retorno de `dias_trocados`. A c9 renomeia dois testes antigos e preserva as expectativas. Reexecução integral e recuperação dos 23 dias em produção [nao verificado]. `x_red.txt:1–90` · `x_mutantes.txt:1` · `x_diff_c9.txt:42` [nao verificado]
+
+**FILA**
+
+1. Exportada, JSON e hash, conforme fila já registrada. `x_2_laudo_c8.md:19` · `app/ponto/portas/regen_exportada.py:56–90`
+2. Órfã sem ata visível no espelho e ausente do mensal. Na borda da demissão, reproduzi em memória a perda de `O` até com ata, pois o leitor corta o dia com órfã, zero realizado e nenhuma lâmpada acesa. `app/escala/services/leitor_celula.py:58–64,316–329,517–525` · `app/ponto/services/espelho.py:479,508,856`
+3. Ata antiga sem `minutos_realizados`. Produtor histórico [nao verificado]. `app/ponto/services/cartorio.py:773–775`
+4. Os resíduos do laudo c8 foram corrigidos. Resta o comentário do módulo que diz que a régua manda sempre, embora (i) venha antes. `app/folha/causas.py:7–8,106–107,149–152` · `app/folha/tests/test_causas.py:397,787`
 
 ## 14/12 05:43 · sessao 785eb2d9684b · PAR-PELO-TURNO · leitura · origem=Code
 
@@ -1387,25 +1409,4 @@ O v2 promete **triagem da sessão → inteira `pre-opus` se verde → final Code
 
 **DECIDIDO PELA LEI — CONTINUAR com a cura na origem e o v2 íntegro.** `CLAUDE.md:11–16,162–167,175–179,212–219`, `app/docs/PROMPTS.md:3883`
 
-## 14/12 04:35 · sessao 4d4552600f36 · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: Code rodar a suíte e os mutantes com banco, depois revisão do Opus | onde: app/ponto/tests/test_par_pelo_turno_v6_volta14_portas.py:198
-
-1. **Duas matrículas.** O sinal de alteração da vigência chama `regenerar_celulas_vinculo`, que planta as células. A montagem agora substitui o par pelo mesmo padrão de `lote` da volta 6, com `trabalha`, DNA, origem `editada` e veredito `concorde`. `app/escala/signals.py:73`, `app/ponto/portas/celula.py:341`, `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:49`, `app/ponto/tests/test_par_pelo_turno_v6_volta14_portas.py:65`
-
-2. **Mensal de outubro.** A mudança de vigência em `lote` agenda o recálculo, cujo `get_or_create` já cria o mensal. A montagem busca esse registro e grava 4,5 h trabalhadas e 0,5 h de HE 50%. `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:47`, `app/ponto/portas/celula.py:984`, `app/ponto/services/fechamento.py:2437`, `app/ponto/services/fechamento.py:1339`, `app/ponto/tests/test_par_pelo_turno_v6_volta14_portas.py:202`
-
-3. **Dublê de `ponto.turnos`.** O dublê do escritor agora carrega `ENVELOPE_FECHO_SEGUNDOS` da fonte real. O coletor C11 tem outro dublê, com a apuração substituída, e sai dele antes de chamar o escritor. O C15n também usa o escritor compartilhado. Remover o atributo do dublê reproduziu o `ImportError` no C11 e nos quatro testes do escritor. `app/ponto/turnos.py:434`, `app/ponto/janelas.py:18`, `app/ponto/tests/test_razao_sobra_fechamento.py:61`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:272`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:552`, `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:149`
-
-4. **Célula editada na troca.** `lavrar_veredito` escreve a ata da apuração. O teste compara a preservação de origem, `escala_geradora_id`, DNA e `trabalha`, e cobra na ata os **240 minutos realizados** do par de 09:00 a 13:00. Mutante proposto: omitir `ata=_ata` na chamada do cartório. [nao verificado] `app/escala/models.py:1960`, `app/ponto/portas/celula.py:1282`, `app/ponto/services/cartorio.py:2231`, `app/ponto/tests/test_par_pelo_turno_v6_volta14.py:149`
-
-5. **Catraca.** Saiu `fatia_ini_busca = inicio_fatia_he.date()` em `99ae83086:app/ponto/services/fechamento.py:453`. A fatia elegível usa os instantes do envelope. Só a contagem B1 de `apurar_por_fatia` passou de 3 para 2. Reintroduzir a linha em memória fez a catraca falhar pela contagem. `app/ponto/services/fechamento.py:487`, `app/core/tests/test_medida_turno_do_par.py:315`, `app/core/tests/test_medida_turno_do_par.py:567`
-
-6. **Seis casos das portas.** A revisão encontrou outra barreira nos dois retries. A vigência aberta cobria 15 a 20/10 sem células e retinha a matrícula. Encerrar no dia 14 eliminou as seis retenções na execução em memória do classificador. Os valores esperados do TXT foram mantidos. `app/folha/export.py:1428`, `app/ponto/tests/test_par_pelo_turno_v6_volta14_portas.py:195`
-   - **POST.** Mutantes propostos: ignorar o veto por consulta sem resposta ou contar também a pessoa sem código entre as omitidas que vetam o lote. [nao verificado] `app/folha/views.py:199`, `app/folha/porta_export.py:1546`, `app/ponto/tests/test_par_pelo_turno_v6_volta14_portas.py:105`
-   - **Regerador.** Mutantes propostos: ignorar o veto quando falta previsto ou descartar a segunda matrícula ao montar as linhas. [nao verificado] `app/folha/management/commands/regerar_txt_dominio.py:118`, `app/folha/export.py:838`, `app/ponto/tests/test_par_pelo_turno_v6_volta14_portas.py:129`
-   - **Retry.** Mutante proposto: remover `recuperar_novo(velho)`. O primeiro caso perde o arquivo `NOVO` de valor 50 e o segundo registra a substituição mesmo com a falha de publicação. [nao verificado] `app/folha/management/commands/regerar_txt_dominio.py:106`, `app/ponto/tests/test_par_pelo_turno_v6_volta14_portas.py:216`, `app/ponto/tests/test_par_pelo_turno_v6_volta14_portas.py:232`
-
-**Verificação local.** Passaram 43 testes da catraca, 15 da sobra e do C15n, e o caso C11 isolado com a função real de dia civil e o fuso dublado em memória. A execução da suíte com banco e dos mutantes assinalados fica [nao verificado]. `app/core/tests/test_medida_turno_do_par.py:47`, `app/ponto/tests/test_razao_sobra_fechamento.py:134`, `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:54`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:523`, `app/chamados/veredito_lavrado.py:95`
-
-_3322 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3323 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
