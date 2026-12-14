@@ -6,7 +6,7 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 14/12/2026 11:28:52.** Transcript: `eac92a5d-7de1-48c0-ab56-cbd4a6b3cdf2.jsonl` (68.4 MB). Acoes na janela: **1058**.
+**Medido em 14/12/2026 11:33:52.** Transcript: `eac92a5d-7de1-48c0-ab56-cbd4a6b3cdf2.jsonl` (68.4 MB). Acoes na janela: **1047**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
@@ -1057,14 +1057,3 @@ porque comando do Code ja carregou nome real numa sonda._
 | 23:34:21 | Bash |  | `cd /home/ronald/saas-hasner; set -e; L=logs/FILA-LIVRE/le_1312n; mkdir $L cp logs/FILA-LIVRE/rodada_1312j2/saida.out $L/x_saida_j2.txt; cp logs/FILA-LIVRE/rodada_1312j2/sonda.py $L/x_sonda_j2.py cp logs/FILA-LIVRE/rodada_1312l/saida.out $L/x_saida_c6.txt; cp logs/FILA-LIVRE/rodada_1312l/sonda.py $L/x_sonda_c6.py for i in HJ-093 API-RETIDOS-ROTULO BACKFILL-ATO-DO-DIA-REABRIR RAIZ-DA-DISPUTA-FILA VI ...` |
 | 23:33:59 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M; sed -n '5440,5500p' app/docs/RELATO.md \| cut -c1-420; echo "== erros j2"; grep -nE "'erro'\|Traceback\|Error" logs/FILA-LIVRE/rodada_1312j2/saida.out \| cut -c1-400 \| head -20; echo "== uniao j2"; grep -n "UNIAO" logs/FILA-LIVRE/rodada_1312j2/saida.out \| cut -c1-700; echo "== itens j2"; grep -oE "'item': '[^']+'" logs/FILA-LIVRE/rodada_1312j2/saida.out  ...` |
 | 23:33:53 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M; cat logs/FILA-LIVRE/rodada_1312j2/r.rc logs/FILA-LIVRE/rodada_1312l/r.rc; echo "== l"; cat logs/FILA-LIVRE/rodada_1312l/saida.out; echo "== j2 estrutura"; grep -nE "^(==\|#\|\[\|ITEM\|item\|TOTAL\|RESUMO\|universo)" logs/FILA-LIVRE/rodada_1312j2/saida.out \| cut -c1-260 \| head -60; head -c 1500 logs/FILA-LIVRE/rodada_1312j2/saida.out; echo ...; tail -c 15 ...` |
-| 23:33:47 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M; for d in rodada_1312j2 rodada_1312l rodada_1312i; do echo "== $d"; ls -la --time-style=+%H:%M logs/FILA-LIVRE/$d \| cut -c20-; tail -3 logs/FILA-LIVRE/$d/*.log 2>/dev/null \| cut -c1-300; done; ps -eo pid,etimes,args \| grep -E "sombra\|1312" \| grep -v grep \| cut -c1-180 \| head; echo "== EC141"; ls -la --time-style=+%d/%m-%H:%M logs/EC141-JORNADA-42H-10 ...` |
-| 23:33:38 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M; echo "== vagas"; python3 bin/codex_vagas_estado.py 2>&1 \| tail -8 \| cut -c1-300; ps -eo pid,etimes,args \| grep -E "lanca.sh\|codex_pergunta" \| grep -v grep \| cut -c1-170; echo "== docker"; docker ps --format '{{.Names}} {{.Status}} {{.Image}}' \| head -30; uptime for o in FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO MOTOR-LE-O-TURNO CADEIA-DO-CONTRATO-20 COMPETE ...` |
-| 23:33:30 | Skill |  | `paradas-e-avais` |
-| 23:33:29 | Skill |  | `raias-e-pouso` |
-| 23:33:29 | Skill |  | `codex-e-agentes` |
-| 23:33:29 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M; for o in TROCA-DE-POSTO-SEM-VINCULO PAR-PELO-TURNO LOST-UPDATE-AUSENCIA COBPARC-FUROS-LEITOR-PARCIAL ACORDA-NA-PORTA-USO ESPURIA-TELA-RETRATADA-UM-JEITO FILA-LIVRE O143 DP-LOTE-SEM-TRAVA INTERVALO-PRE-ASSINALADO-CONTRATO; do echo "== $o"; head -c 1800 logs/$o/PROXIMO.md; echo; done; echo "== diario 13/12"; grep -n "^## " app/docs/RELATO.md \| head -5; tail ...` |
-| 23:33:24 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M; python3 - <<'E' p='app/docs/RELATO.md';s=open(p).read() a='\nPAREI: ! CLEAR \| espera Ronald\n' i=s.index(a); assert i<200 import time s=s[:i]+'\nRESPONDIDA por clear_auto ('+time.strftime('%H:%M')+'): PAREI: ! CLEAR \| espera Ronald\n'+s[i+len(a):] open(p,'w').write(s) E head -3 app/docs/RELATO.md \| cut -c1-200 grep -rn "CLEAR devido" bin \| head -5 echo ...` |
-| 23:33:16 | Skill |  | `relato-e-pendentes` |
-| 23:33:16 | Skill |  | `fila-e-dossie` |
-| 23:33:16 | Bash |  | `cd /home/ronald/saas-hasner; python3 bin/rc_sem_colher.py; echo "rc=$?"; bin/trava_teste.sh --quem; grep -n "ORDEM-VIVA-1212-1925" app/docs/BACKLOG.md \| cut -c1-3500 \| head -5` |
-| 23:33:15 | Bash |  | `cd /home/ronald/saas-hasner; date '+%d/%m %H:%M'; head -c 9000 app/docs/RELATO.md; echo; echo ======; cat esteira.pausada \| head; ls -la esteira.pausada; git status --short \| head -40` |
