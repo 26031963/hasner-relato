@@ -1,7 +1,7 @@
 AVISO: CLEAR devido desde 23:02
 RESPONDIDA por clear_auto (22:59): PAREI: ! CLEAR | espera Ronald
-RESPONDIDA por RETOMA pos-clear (22:44): PAREI: ! CLEAR | espera Ronald
 AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
+RESPONDIDA por RETOMA pos-clear (22:44): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (22:17): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por RETOMA pos-clear (22:13): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por PROXIMO-INTERVALO-PRE-1312-2200 (22:00; a fila segue): antes: PAREI: ! CLEAR | espera Ronald

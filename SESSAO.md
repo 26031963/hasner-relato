@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 13/12/2026 23:02:49.** Transcript: `3bd7d450-60a0-4a24-887d-3409a905e1a5.jsonl` (1.1 MB). Acoes na janela: **25**.
+**Medido em 13/12/2026 23:05:43.** Transcript: `3bd7d450-60a0-4a24-887d-3409a905e1a5.jsonl` (1.1 MB). Acoes na janela: **26**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 23:03:04 | Bash | Põe o aviso no topo e espera o próximo resultado | `cd /home/ronald/saas-hasner; grep -n '^AVISO: CLEAR devido' app/docs/RELATO.md \| head -5 \| cut -c1-160; sed -i '1s/^/AVISO: CLEAR devido desde 23:02\n/' app/docs/RELATO.md; head -2 app/docs/RELATO.md \| cut -c1-120; grep -n 'a_hora\\|CLEAR devido' bin/hook_stop_fila1.py \| head -12 M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 ...` |
 | 23:02:45 | Bash | Põe o aviso de CLEAR no topo e atualiza o handoff | `cd /home/ronald/saas-hasner; grep -q '^AVISO: CLEAR devido' app/docs/RELATO.md \|\| sed -i '1s/^/AVISO: CLEAR devido desde 23:02\n/' app/docs/RELATO.md; head -2 app/docs/RELATO.md \| cut -c1-120; bash bin/handoff_sessao.sh 2>&1 \| tail -3; date +%H:%M; python3 bin/rc_sem_colher.py; echo rc=$?; cat logs/LOST-UPDATE-AUSENCIA/construtor_c13/r.rc 2>/dev/null; head -1 logs/LOST-UPDATE-AUSENCIA/construt ...` |
 | 23:02:24 | Bash | Esperar o próximo resultado de qualquer obra | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 23:02:18 | Bash | Registra a decisão do CXR-BECO no BACKLOG, RELATO e PROXIMO | `cd /home/ronald/saas-hasner; sed -n 60,79p app/ponto/services/cxr_na_lista.py; echo ...; sed -n 811,828p app/escala/services/cadastro_realidade.py python3 - "$(date +%H:%M)" <<'P' import sys h=sys.argv[1] p='app/docs/BACKLOG.md'; L=open(p).read().split('\n') k=[i for i,l in enumerate(L) if l.startswith('\| CXR-BECO-SEM-BATIDA-FORA-DA-LAVRA \|')]; assert len(k)==1 c=L[k[0]]; n=c.count('\|') c=c.rep ...` |
