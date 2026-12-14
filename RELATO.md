@@ -5616,6 +5616,9 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 01:54 colhido PAR-PELO-TURNO lei_v6_9b/r.rc (01:53 rc=0): nenhuma lei em aberto; a v6_9b recusava todo recalculo comum de competencia entregue ou paga.
 - 01:54 DECIDIDO PELA LEI L-113 (LEIS.md:160) e aval PAR-REDUZ-1312-1945, PAR-PELO-TURNO: fora da guarda da 09 a rotina recalcula entregue ou paga pela regra dela; o veto da obra fica so no 12x36 atual de 11/2026 em diante | contestavel
 - DESPACHO PAR-PELO-TURNO: v6_10b (item 1 da 9b) -> Codex construtor. PUXADA PAR-PELO-TURNO -> vaga livre
+- 02:03 colhido PAR-PELO-TURNO construtor_v6_10a/r.rc (01:59 rc=0): dia do segundo par curado; o construtor pediu linha nova no fechamento para a virada 10 para 11.
+- 02:03 medido em prod, so leitura (logs/PAR-PELO-TURNO/virada_10_11/controle.txt): 0 pessoas com par de ate 6 h na virada 10 para 11; controle: 272 pessoas cruzam a virada e o mesmo predicado acha 4 ocorrencias na 10 e 7 na 11 fora dela, 1 delas no 12x36 (col219, par de 1 min em 14/11).
+- 02:03 DECIDIDO PELA LEI ENTRADA-DE-OBRA-1112-1620, PAR-PELO-TURNO: 0 pessoas, sem mecanismo no fechamento e sem pedir `!`; ajuste retroativo que crie o caso vai a lista do DP | contestavel
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
