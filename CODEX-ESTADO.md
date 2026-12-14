@@ -1,7 +1,83 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **13/12/2026 21:41** · publicado em **13/12/2026 21:41** (UTC-3)
+> Ultima resposta processada: **13/12/2026 21:43** · publicado em **13/12/2026 21:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 13/12 21:43 · sessao 2743ea680a22 · COBPARC-FUROS-LEITOR-PARCIAL · leitura · origem=Code
+
+RESUMO: bloqueia 2 | proximo: CONTINUAR com uma volta curta em folha/causas.py | onde: app/folha/causas.py:96
+
+## 1. O que a c2 curou da c1
+
+- **Pendência inventada: curou a falsa pendência.** O leitor agora transporta `pendente=True` da lâmpada, e o classificador lê esse carimbo. O teste preserva a hora da lâmpada antiga de estado desconhecido e confirma zero pendentes pelo juiz e pela evidência. A entrega de G1 ficou incompleta na direção inversa: a pendência verdadeira ainda some da evidência em outros retornos. `app/escala/services/leitor_celula.py:193–205` · `app/folha/causas.py:96–113` · `app/folha/tests/test_causas.py:212–248`
+- **Fase invisível sem furo: curou a seleção da causa.** Parcial prevista com `sem_ancora` chega a `escala_fase_nao_declarada` com `1/0` e realizado positivo. A régua reconhecida continua ganhando. O teste passa o sinal pela lavra e pela leitura da ata, com o `sem_ancora` fornecido pelo cenário de teste. `app/folha/causas.py:83–103` · `app/ponto/services/cartorio.py:763–776` · `app/escala/services/leitor_celula.py:549–554` · `app/folha/tests/test_causas.py:250–268`
+
+## 2. Quem produz e grava as duas atas
+
+**Entrada apagada e saída pendente. Há produtor no código de produção.** A grade escreve `tipo_dia='ausencia'`, `cobertura_parcial` e `periodo_parcial` para a ausência aprovada que cobre parte do dia. Uma parcial no meio de um turno de duas pontas pode deixar os dois marcos fora do período de dispensa. O vigia roda com `--apply` e chama `julgar_celula(..., teto_de_hoje=True)` quando há marco vencido e o dia passa pelo filtro de candidatas. Um colaborador em atividade, com histórico de batida e sem batida apurável naquele turno, passa pelo caminho normal. Com E às 08:00 e S às 17:00, às 10:00 a E já venceu e a S ainda está antes do teto. O cartório lavra a E sem luz como `acesa=False` e `_ata_ate_o_teto` troca apenas a S apagada e ainda não vencida por `acesa=None, pendente=True`. O limite é inclusivo em `marco + 30 min`. `app/escala/utils.py:1309–1313,1341–1378` · `app/config/crons.py:402` · `app/ponto/services/vigia_de_hora.py:23–31,70–85,163–183` · `app/ponto/services/cartorio.py:713–748,925–955,970–983,1417–1425,1596–1615,2480–2485`
+
+**Entrada apagada, saída dispensada e órfã. Há produtor no código de produção.** A grade guarda como órfã a batida apurável que ficou sem marco. Um cenário para a prova é um turno de 12:00 a 19:00, sem intervalo, com uma E solta às 09:32 fora do envelope de alinhamento e ausência parcial aprovada das 18:00 às 19:00. A entrada prevista fica apagada. A grade escreve `dispensada=<tipo da ausência>` na saída sem batida porque o marco previsto cai na borda inclusiva do período. O cartório copia a dispensa para uma lâmpada acesa sem luz e lavra a hora da órfã em `orfas`. A primeira lavra do dia passado pode entrar pelo `processar_cartorio --apply`. `app/escala/utils.py:660–704,1371–1381,1958–1999,2097–2100,2245–2251` · `app/ponto/turnos.py:2713–2740` · `app/ponto/services/cartorio.py:623–627,744–748,773–782` · `app/config/crons.py:671` · `app/ponto/management/commands/processar_cartorio.py:61–70`
+
+**A gravação é comum aos dois caminhos.** O cartório entrega a ata a `lavrar_veredito` e `carimbar` persiste o campo pela porta da célula. O fechamento lê `CelulaDia.ata` pela grade da competência. O leitor projeta `missing`, `dispensada`, `pendente` e `orfas`, e `lastro.marcos_pendentes` lê o carimbo diretamente da mesma ata. Isso demonstra os produtores pelo código. A ocorrência dessas duas combinações em produção e a execução ponta a ponta nesta revisão estão [nao verificado]. `app/ponto/services/cartorio.py:2178–2215` · `app/ponto/portas/celula.py:1114–1123,1281–1287,1374–1395` · `app/folha/export.py:329–338` · `app/escala/services/leitor_celula.py:170–205,543–567` · `app/ponto/services/lastro.py:150–162`
+
+## 3. Qual resposta é pior para o DP
+
+Comparação para a mesma janela cujo único dia previsto seria a parcial, sem isenção nem veredito da régua. A coluna **main** deriva do lado removido do diff fornecido. O HEAD implantado e o hash Git da cópia estão [nao verificado]. `x_diff.txt:45` · `app/folha/causas.py:39–64` na base do diff.
+
+| Ata | Main do diff | C2 e enquadramento |
+|---|---|---|
+| E apagada, S pendente | **0 previstos / 0 furos**, `sem_escala` — “sem marcos ou sem dia previsto na janela”. A main omite o dia. `app/folha/causas.py:39–64` na base do diff. | **1/1**, `adesao_zero` — “nenhuma batida”, com **1 pendente** omitida. **G1 obrigatório incompleto** e bug no caminho da fatia. O rótulo novo **nunca bateu** é pior para o DP porque transforma uma ata provisória em conclusão sobre a adesão. `app/folha/causas.py:96–113` · `app/templates/ponto/_fech_linha.html:31` · `app/docs/LEIS.md:97,102` |
+| E apagada, S dispensada, órfã lavrada | **0/0**, `sem_previsao_escala` — “bate em 1 dia(s) e a escala nao preve nada”. A main omite a previsão e reconhece a batida. `app/folha/causas.py:39–64` na base do diff. | **1/1**, `falta_real` — “1 de 1 dia(s) previsto(s) sem batida”. **Regressão criada pela obra** e bug no caminho da fatia. **Falta** é pior para o DP porque contradiz a batida que a própria ata registra e converte um marco em aberto em acusação. `app/folha/causas.py:59–61,97–98,134–149` · `app/templates/ponto/_fech_linha.html:31` · `app/docs/LEIS.md:122` |
+
+## 4. Cura da classe
+
+Os quatro achados têm a mesma causa de desenho: o classificador passa a contar a parcial como prevista, mas cada ramo escolhe sozinho quais fatos da ata considera. Na c1 isso permitiu inventar pendência e esconder fase sem furo. Na c2 o carimbo certo ficou restrito ao ramo de zero realizado e zero furos, enquanto a órfã só barrou `adesao_zero` e ficou fora da conta que sustenta `falta_real`. `x_laudo_c1.md:5–6` · `x_laudo_c2.md:5–6` · `app/folha/causas.py:60–70,96–113,134–149`
+
+A cura cabe em **`classificar_causa`**. Leia uma vez os fatos lavrados da parcial. Use o `resultado` já existente para levar a evidência a toda saída diagnóstica aplicável, inclusive régua e fase. Para as três frases que afirmam dia sem batida, use uma só contagem dos furos que sustentam essa afirmação. Uma parcial com batida casada, órfã no próprio dia ou ponta ainda pendente mantém seu furo nominal e sai dessa contagem. Se nenhum furo sustentar a afirmação e a régua ou a fase não decidirem, publique `indeterminado` com os fatos. A simplificação é concreta: sai a montagem de pendência de dentro de um ramo, sai o sufixo de batida casada montado em separado e as três frases passam a usar o mesmo conjunto de dias. O padrão é **Single Source of Truth**, com a ata como fonte e zero juiz novo. `app/folha/causas.py:49–70,91–149` · `app/ponto/supra_juiz.py:104–111` · `app/docs/GLOSSARIO.md:11` · `app/docs/LEIS.md:60,97,122,146` · `CLAUDE.md:175–179`
+
+## 5. Impacto e competência exportada
+
+- **Minutos, valores e linhas do TXT:** pelo código, zero mudança atribuível ao diff com as mesmas entradas. O fechamento apura minutos, coluna mensal de previstos e retenção separadamente. O TXT seleciona por status de exportação e monta rubricas pelos campos financeiros. O ranking conta `FuroDiario`. A lista e o lote podem mudar de rótulo e evidência, e o hash inclui o JSON inteiro. Após nova lavra, o Retrato também pode mudar o tipo e o recorte de linhas já retidas por `furo_espelho`. `app/ponto/services/fechamento.py:1292–1331` · `app/folha/export.py:823–845,1093–1105,1448–1454` · `app/escala/services/furos_diarios.py:176–179` · `app/ponto/services/fechamento_lista.py:124–126` · `app/templates/ponto/_fech_lote.html:8` · `app/ponto/portas/regen_exportada.py:56–73` · `app/folha/retrato_folha.py:416–427,1171–1174,1254`
+- **Exportada:** a sonda fornecida registra zero dias cruzados com competência entregue no recorte. Fora da guarda, um recálculo posterior pode regravar `causa_espelho` e mudar o hash de uma exportada, inclusive com o mensal aprovado. Dentro da guarda, **09/2026** nesta cópia, o recálculo genérico veta a empresa com TXT vigente e reconfirma sob trava. Uma mudança só no JSON fica fora do comparador numérico que publica a Pauta DP. Escrita efetiva em exportada e efeito em produção estão [nao verificado]. `x_brief_c1.md:7` · `app/docs/LEIS.md:160–161` · `app/ponto/services/fechamento.py:39–53,613–624,1079–1111,1363–1415,1867–1879` · `app/ponto/portas/regen_exportada.py:77–90`
+
+**DECIDIDO PELA LEI 7b, PARADA 3(c): CONTINUAR | contestavel.** Os dois achados ainda bloqueiam, e uma volta curta no classificador corrige a origem da divergência usando os carimbos e a saída existentes. `CLAUDE.md:162–178,212–219` · `app/docs/LEIS.md:59–60,97,122`
+
+## Brief c3 — COBPARC-FUROS-LEITOR-PARCIAL
+
+**PAPEL:** construir. **BASE:** cópia da c2 indicada como `5cccd3eddfddbaab014e8c72901c479b877e3670`, identidade Git [nao verificado]. **ARQUIVOS:** `app/folha/causas.py` e `app/folha/tests/test_causas.py`. **Juízes novos:** 0. D1–D8 e G1–G5 seguem como contrato desta volta. `x_brief_c1.md:20–27` · `x_brief_c2.md:20–24` · `app/folha/causas.py:28`
+
+### CENSO FECHADO
+
+leitores:
+
+- `app/folha/causas.py:28` — diagnóstico sobre a grade lavrada.
+- `app/escala/services/leitor_celula.py:170,489` — projeção da ata, inclusive carimbos e órfãs.
+- `app/ponto/services/lastro.py:150` — referência da contagem de pendências no RED.
+- `app/ponto/services/fechamento_lista.py:126` e `app/templates/ponto/_fech_linha.html:29` — JSON, palavra e evidência da lista.
+- `app/folha/retrato_folha.py:1173` e `app/ponto/portas/regen_exportada.py:56` — palavra para o Retrato e JSON para o hash.
+
+escritores:
+
+- `app/escala/utils.py:1341–1378` — parcial, período e dispensa na grade.
+- `app/ponto/services/cartorio.py:763–809,970–983,2178–2215` — ata, órfãs, pendência e chamada da porta de gravação.
+- `app/ponto/portas/celula.py:1374–1395` — persistência da ata.
+- `app/folha/causas.py:28,65` — conteúdo de `causa_espelho`.
+- `app/ponto/services/fechamento.py:1323–1328,1363–1415` — gravação de `causa_espelho`.
+- `app/folha/management/commands/lavrar_retrato_folha.py:77–79` — materialização das linhas do Retrato.
+
+### DECISÕES
+
+1. Preserve o universo de previstos, a contagem por dia com `missing` e a exceção de CADASTRO para `sem_periodo`. Preserve a isenção, `_preve`, a prioridade da régua e a fase lavrada mesmo com zero furos. `app/folha/causas.py:32–63,83–103` · `app/docs/CORTES.md:478`
+2. Por `resultado`, publique os fatos da parcial independentemente da causa escolhida. Conte dispensa e pendência pelos respectivos carimbos, inclusive com **zero dispensadas e pendência positiva**. Preserve a evidência de CADASTRO, de zero realizado quando aplicável e de batida lavrada, distinguindo casada de órfã. Uma lâmpada antiga de estado desconhecido continua sem pendência na evidência. `app/folha/causas.py:65–70,105–115,134–149` · `app/escala/services/leitor_celula.py:193–205` · `app/ponto/services/lastro.py:150–162`
+3. Faça `adesao_zero`, `dias_trocados` e `falta_real` compartilharem a conta dos furos que sustentam “sem batida”. Exclua dessa conta a parcial com pendência, batida casada ou órfã no próprio dia. Conte o dia uma vez em `dias_furo`, mesmo quando coexistirem os sinais. Em janela mista, outro furo pode sustentar a causa e a evidência deve mostrar quais fatos pertencem à parcial. Preserve a resposta inteira de janela sem parcial. `app/folha/causas.py:53–63,96–149` · `app/ponto/supra_juiz.py:104–111` · `app/docs/LEIS.md:97,102,122` · `x_brief_c1.md:24–26`
+
+### RED
+
+1. **Só pendência, sem dispensa.** Com relógio fixo, grave pela porta do vigia/cartório a parcial com E vencida e apagada e S pendente. Releia a ata persistida e a grade. Exija **1 previsto / 1 furo**, `indeterminado`, evidência de marco apagado e **0 dispensadas / 1 pendente**, com igualdade a `len(lastro.marcos_pendentes(celula))`. No instante inclusivo do teto da S, confirme que o carimbo some e que a segunda ponta apagada continua somando um só dia de furo. O RED deve matar tanto o mutante que exige dispensa para mostrar pendência quanto o que só mostra pendência com zero furos. `x_laudo_c2.md:5,13` · `app/ponto/services/cartorio.py:945–983` · `app/folha/causas.py:105–113`
+2. **Órfã no mesmo dia do furo.** Grave pelo cartório a parcial com E apagada, S dispensada e órfã. Releia e afirme os três fatos na ata e na grade, depois **1/1**, `indeterminado`, com evidência da órfã e do marco apagado. Em janela mista, acrescente um dia comum furado sem batida e afirme **2/2**, com apenas esse dia sustentando a frase “sem batida”. Mate o mutante que volta a ignorar a órfã na conta residual. `app/ponto/services/cartorio.py:623–627,773–782,2178–2215` · `app/escala/services/leitor_celula.py:543–554` · `app/folha/causas.py:134–149`
+3. **Retornos antes da heurística.** Pela mesma ata com pendência, prove que a régua reconhecida ganha e conserva a evidência. No caso com fase lavrada e zero furos, prove `escala_fase_nao_declarada` com a contagem de pendência. Reexecute as guardas de lâmpada antiga, projeção de chave única, CADASTRO, todos os furos com batida casada, zero realizado e igualdade integral sem parcial. Registre RED por asserção e mutantes que mordem. `app/folha/causas.py:83–115,134–138` · `app/folha/tests/test_causas.py:151–194,212–268` · `app/escala/tests/test_t41_leitor_celula.py:279`
+
+**Limites da volta.** Edite só os dois arquivos declarados. Use a grade, a ata, os juízes e a porta de teste já existentes. A volta fica no diagnóstico mensal, com os dois itens de fila da c1 fora do aceite. Sem alteração em grade, ata, emissão, retenção, ranking, coluna mensal ou TXT. Sem relavrar histórico ou aplicar em competência exportada. Confira o encaixe com a guarda `sem_ata` da outra raia antes do pouso. Suíte com banco, mutantes desta volta e merge com `a73c61dd4` estão [nao verificado]. `x_brief_c1.md:27` · `x_brief_c2.md:24` · `x_laudo_c1.md:10–13` · `app/docs/BACKLOG.md:2527` · `CLAUDE.md:171–178,189–192`
 
 ## 13/12 21:41 · sessao fe2f5fb71521 · PAR-PELO-TURNO · leitura · origem=Code
 
@@ -2576,116 +2652,4 @@ As duas tabelas abaixo consolidam os inventários fornecidos. **Fica** significa
 
 [truncado em 20000 de 86931 caracteres]
 
-## 13/12 20:41 · sessao 90a79eb0aa76 · COBPARC-FUROS-LEITOR-PARCIAL · construtor · origem=Code
-
-RESUMO: verde | proximo: Code rodar a suíte Django e os mutantes, opus verificar | onde: app/folha/causas.py:99
-
-- **G1.** O leitor transporta `pendente=True` quando a lâmpada traz o carimbo. O classificador conta esse campo. O teste passa a mesma ata lavrada pelo cartório ao leitor e ao juiz real `marcos_pendentes`. Ambos dão **1 pendente**. (`app/ponto/services/cartorio.py:980`, `app/ponto/services/lastro.py:150`, `app/escala/services/leitor_celula.py:203`, `app/folha/causas.py:110`, `app/folha/tests/test_causas.py:232`)
-- **G2.** A lâmpada antiga tem hora de batida e `acesa_lavrada=None`. O juiz retorna zero e a evidência registra **0 pendentes**. (`app/folha/tests/test_causas.py:212`)
-- **G3.** O teste compara a célula inteira, os marcos e as contagens lavradas. A única diferença esperada é a chave `pendente`. No `rg`, as comparações de chaves encontradas para essa projeção são testes de contrato. Espelho, propositor e tarefa do dia consultam campos nomeados. A nova chave tem leitura explícita no classificador. (`app/escala/tests/test_t41_leitor_celula.py:173`, `app/escala/tests/test_t41_leitor_celula.py:279`, `app/escala/services/leitor_celula.py:543`, `app/ponto/services/espelho.py:343`, `app/ponto/propositor.py:38`, `app/chamados/services/tarefa_do_dia.py:116`, `app/folha/causas.py:110`)
-- **G4.** Após lavra e leitura reais da ata, a parcial com `sem_ancora` e realizado positivo sai `escala_fase_nao_declarada`, com **1 previsto e 0 furos**. A régua do vínculo tem precedência. A guarda D7 passou na base e na candidata com o resultado inteiro do dia normal, `sem_furo`, **1/0** e a evidência legada. (`app/folha/causas.py:91`, `app/folha/causas.py:99`, `app/folha/tests/test_causas.py:188`, `app/folha/tests/test_causas.py:250`)
-- **G5.** A edição ficou nos quatro arquivos do brief. A FILA sobre adesão no dia normal e a FILA sobre `fechamentos_mexidos` seguem fora desta volta. (`app/folha/causas.py:59`, `app/folha/causas.py:97`, `app/ponto/management/commands/recalcular_fechamento.py:163`)
-
-**RED primeiro.** No ensaio em memória, a base teve quatro falhas de asserção. A lâmpada antiga deu `1` em vez de `0`, a lâmpada do cartório chegou sem o carimbo, a comparação da projeção acusou a chave ausente e a parcial sem furo saiu `sem_furo`. A candidata passou **42 testes** no mesmo ensaio, com substitutos apenas para carregar a infraestrutura indisponível e com as funções reais de lavra, leitura, lastro e classificação. O runner Django parou no import de `django.test`. Suíte Django, integração com banco e produção **[nao verificado]**. (`app/folha/tests/test_causas.py:226`, `app/folha/tests/test_causas.py:248`, `app/folha/tests/test_causas.py:265`, `app/escala/tests/test_t41_leitor_celula.py:287`)
-
-**Mutantes.** Cada patch abaixo passou em `git apply --check` na raiz, individualmente sobre a candidata. Cada mutação derrubou o teste indicado por asserção no ensaio em memória. Dos 15 patches do anexo c1, apenas o nº 13 perdeu o contexto de aplicação. A versão refeita está ao fim. (`app/escala/tests/test_t41_leitor_celula.py:287`, `app/folha/tests/test_causas.py:109`, `app/folha/tests/test_causas.py:139`, `app/folha/tests/test_causas.py:226`, `app/folha/tests/test_causas.py:242`, `app/folha/tests/test_causas.py:265`)
-
-**G1. Retira o transporte do carimbo.** Falham a comparação da projeção e a igualdade com o juiz. (`app/escala/tests/test_t41_leitor_celula.py:287`, `app/folha/tests/test_causas.py:242`)
-
-```diff
---- a/app/escala/services/leitor_celula.py
-+++ b/app/escala/services/leitor_celula.py
-@@ -200,8 +200,6 @@
-                 _c['isencao'] = True
-             if l_.get('dispensada'):    # COBERTURA-PARCIAL-UM-JUIZ: o marcador da ata volta a celula
-                 _c['dispensada'] = l_['dispensada']
--            if l_.get('pendente'):
--                _c['pendente'] = True
-             out.append(_c)
-         marcos = [{'tipo': l_.get('tipo'), 'hora': l_.get('hora')} for l_ in lamp]
-         return out, marcos
-```
-
-**G2. Volta a deduzir pendência de `acesa_lavrada=None`.** A lâmpada antiga volta a somar `1`. (`app/folha/tests/test_causas.py:226`)
-
-```diff
---- a/app/folha/causas.py
-+++ b/app/folha/causas.py
-@@ -107,7 +107,7 @@
-         evidencia = '%d dia(s) previsto(s), %d com cobertura parcial e zero minuto realizado.' % (n_prev, len(parciais))
-         celulas = [c for d in parciais for c in (d.get('celulas') or []) if isinstance(c, dict)]
-         dispensadas = sum(bool(c.get('dispensada')) for c in celulas)
--        pendentes = sum(bool(c.get('pendente')) for c in celulas)
-+        pendentes = sum(1 for c in celulas if c.get('hora_prevista') and c.get('acesa_lavrada', False) is None)
-         if dispensadas or pendentes:
-             evidencia += ' Nas parciais, %d ponta(s) dispensada(s) e %d pendente(s).' % (dispensadas, pendentes)
-         return resultado(causa='indeterminado', evidencia=evidencia)
-```
-
-**G4. Exige furo para consultar a fase.** A parcial volta a sair `sem_furo`. (`app/folha/tests/test_causas.py:265`)
-
-```diff
---- a/app/folha/causas.py
-+++ b/app/folha/causas.py
-@@ -96,7 +96,7 @@
-     fase_parcial = any(d.get('sem_ancora') for d in parciais)
-     if n_furo == n_prev and not com_orfa and not com_batida_casada and not fase_parcial:
-         return resultado(causa='adesao_zero', evidencia='nenhuma batida em %d dia(s) previsto(s)' % n_prev)
--    if n_furo or fase_parcial:
-+    if n_furo:
-         n_sem_ancora = sum(1 for d in prev if d.get('sem_ancora'))
-         if n_sem_ancora:
-             return resultado(causa='escala_fase_nao_declarada',
-```
-
-**Todos os furos com batida casada.** Retira a saída `indeterminado` e derruba a asserção do resultado `1/1` com batida casada. (`app/folha/tests/test_causas.py:109`)
-
-```diff
---- a/app/folha/causas.py
-+++ b/app/folha/causas.py
-@@ -132,10 +132,6 @@
- 
-     # 4. furo real, sem veredito de escala
-     furos_para_causa = n_furo - com_batida_casada
--    if not furos_para_causa:
--        return resultado(causa='indeterminado',
--                         evidencia='%d de %d dia(s) previsto(s) com marco apagado. %d dia(s) com batida casada.'
--                         % (n_furo, n_prev, com_batida_casada))
-     evidencia_casada = ''
-     if com_batida_casada:
-         evidencia_casada = '. %d dia(s) com marco apagado e batida casada.' % com_batida_casada
-```
-
-**Evidência de pendência.** Zera a contagem com o carimbo presente. A evidência diverge do juiz real. (`app/folha/tests/test_causas.py:240`)
-
-```diff
---- a/app/folha/causas.py
-+++ b/app/folha/causas.py
-@@ -107,7 +107,7 @@
-         evidencia = '%d dia(s) previsto(s), %d com cobertura parcial e zero minuto realizado.' % (n_prev, len(parciais))
-         celulas = [c for d in parciais for c in (d.get('celulas') or []) if isinstance(c, dict)]
-         dispensadas = sum(bool(c.get('dispensada')) for c in celulas)
--        pendentes = sum(bool(c.get('pendente')) for c in celulas)
-+        pendentes = 0
-         if dispensadas or pendentes:
-             evidencia += ' Nas parciais, %d ponta(s) dispensada(s) e %d pendente(s).' % (dispensadas, pendentes)
-         return resultado(causa='indeterminado', evidencia=evidencia)
-```
-
-**C1 nº 13 refeito.** Restringe a contagem de `sem_ancora` a `trabalho`. Caem os testes de fase da parcial com e sem furo. (`app/folha/causas.py:99`, `app/folha/tests/test_causas.py:139`, `app/folha/tests/test_causas.py:265`)
-
-```diff
---- a/app/folha/causas.py
-+++ b/app/folha/causas.py
-@@ -97,7 +97,7 @@
-     if n_furo == n_prev and not com_orfa and not com_batida_casada and not fase_parcial:
-         return resultado(causa='adesao_zero', evidencia='nenhuma batida em %d dia(s) previsto(s)' % n_prev)
-     if n_furo or fase_parcial:
--        n_sem_ancora = sum(1 for d in prev if d.get('sem_ancora'))
-+        n_sem_ancora = sum(1 for d in trabalho if d.get('sem_ancora'))
-         if n_sem_ancora:
-             return resultado(causa='escala_fase_nao_declarada',
-                              evidencia='%d dia(s) sem fase declarada no vinculo' % n_sem_ancora)
-```
-
-_3171 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3172 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
