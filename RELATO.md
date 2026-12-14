@@ -1,7 +1,7 @@
 AVISO: CLEAR devido desde 23:35
 PAREI: ! PAR-PELO-TURNO | espera Ronald -- a Pauta da competencia 09 (gravado, devido pela regra dela e devido com a HE por jornada) e entrega desta fatia pelo aval HE-12X36-1212-1530, e o comando so faz o terceiro lado se mexer em linhas do motor que nenhum aval cobre (app/ponto/motor_calculo_v2.py:2158-2175 e :3097-3112). A medida desse lado ja existe, feita na sombra pela funcao real, com o gravado intacto: 3 colaboradores de 712 mudam na 09, +18,03 h de HE (col570 +11,84; col820 +2,52; col876 +3,67), separada por rubrica em logs/PAR-PELO-TURNO/verif_he_c5/x_medida.txt. A: libera essas linhas do motor so para a simulacao; custa mais uma volta de construcao, testes e conferencia antes do pouso. B (recomendo): o motor nao muda; os 3 casos vao ao DP em lista, com os numeros refeitos na arvore que vai pousar e o gravado ao lado, e o comando da Pauta vira linha propria no BACKLOG. Custo: o comando segue sem o terceiro lado, e hoje ele ja mostra o gravado como se fosse o calculo de hoje na 09, defeito anterior a esta obra. Testes e verificador da volta 4 seguem; o pouso espera a resposta. Laudo logs/PAR-PELO-TURNO/pauta_09/r.md
-RESPONDIDA por clear_auto (23:33): PAREI: ! CLEAR | espera Ronald
 AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
+RESPONDIDA por clear_auto (23:33): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (22:59): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por RETOMA pos-clear (22:44): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (22:17): PAREI: ! CLEAR | espera Ronald
@@ -5491,6 +5491,8 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 23:36 DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: recorte_c5 (candidata, RED contra a c4, 32 mutantes, volta do meio) -> pista; verde -> verificador Codex (verif_c5), so o delta
 - 23:36 colhido PAR-PELO-TURNO pauta_09/r.rc (23:34 rc=0): bloqueia 1; a Pauta da 09 e devida nesta fatia e o terceiro lado pede linhas do motor fora dos avais. PAREI ! no topo com a medida que ja existe; recorte_v6_4 segue
 - 23:36 DESPACHO PAR-PELO-TURNO: se a medida antiga da 09 vale com o mesmo pareamento, sonda dos tres lados na arvore da volta 4 e a reexportacao no TXT contra a main -> Codex leitura (sonda_09_tres_lados); serve as duas opcoes do PAREI
+- 23:38 colhido O143 verif_c4/r.rc (23:37 rc=0): bloqueia 4, todos criados pela obra -- lista vazia some se a C14 falhar, dono antigo depois de corrigir o vinculo, pauta reconhecida pelo autor e previa que pode criar usuario. O laco nao dispara: o `onde:` da verif_c2 era outro arquivo
+- 23:38 DESPACHO O143: c5, os quatro bloqueios em duas funcoes, sem mecanismo novo -> Codex construtor (base c3590d2b7, copia 233900)
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
