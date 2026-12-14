@@ -5355,6 +5355,10 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 21:15 colhido PAR-PELO-TURNO logs/PAR-PELO-TURNO/sonda_casos_q2/r.rc (21:07 rc=0): sonda corrigida rodou na copia de ensaio, 8 casos, 0 erros (rodada_casos_c). DESPACHO PAR-PELO-TURNO: gabarito dos oito casos e brief da volta 2 -> Codex leitura, brief_v6_2
 - 21:15 colhido FILA-LIVRE logs/FILA-LIVRE/le_1312h/r.rc (21:07 rc=0): E1-DUPLICATA-SOBRE-RETRATADA deu 0 pessoas nas 3 empresas e FECHA sem obra. Itens 5, 6 e 7 rodam separados (rodada_1312i). DESPACHO FILA-LIVRE: sonda dos itens 1, 3 e 4 -> Codex sonda
 - 21:15 vagas: 1 de 4 construtores Codex (O143). As outras 3 ficam sem obra nova pela regra 3 do PECA-E-PISTA: a pista tem 3 suites no ar e fila; na raia PRODUTO, tudo depois da PAR espera o pouso dela
+- 21:21 colhido FILA-LIVRE logs/FILA-LIVRE/sonda_134/r.rc (21:20 rc=0): sonda nova dos itens 1, 3 e 4, so leitura; roda na copia de ensaio depois dos itens 5 a 7 (rodada_134)
+- 21:25 colhido PAR-PELO-TURNO logs/PAR-PELO-TURNO/brief_v6_2/r.rc (21:23 rc=0): brief da volta 2 pronto, 0 pergunta de lei; linhas do motor liberadas pelo `!` COMBOIO-PELA-REGRA-1012-2130 e pelo HE-12X36-1212-1530; a trava de escrita em competencia exportada e paga fica para a volta 3, antes do pouso
+- 21:25 DESPACHO PAR-PELO-TURNO: volta 2 das duas leis -> Codex construtor (construtor_v6_2) | gabarito de 599, 788 e 992, que a leitura anterior nao alcancou -> Codex leitura (gabarito_v6_2b)
+- 21:25 PUXADA PAR-PELO-TURNO -> vaga de construtor Codex
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
