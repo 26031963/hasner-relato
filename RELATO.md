@@ -5401,6 +5401,9 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 22:02 DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: c4, so os dois testes e a classe deles -> Codex construtor
 - 22:02 colhido ACORDA-NA-PORTA-USO mede_b3_j7/r.rc (21:57 rc=0): o selo do B3 passa sozinho em 332 s, acima do teto de 300 s; 208 s antes do primeiro mutante. DESPACHO ACORDA-NA-PORTA-USO: j8, repartir o selo -> opus construtor (petrea aberta antes do 0950)
 - 22:02 colhido DP-LOTE-SEM-TRAVA construtor_c9/r.rc (21:58 rc=0): as cinco falhas tratadas, corridas com banco por rodar; commit e7ff3c91b. DESPACHO DP-LOTE-SEM-TRAVA: volta do meio, base e mutantes -> pista (recorte_c9) | verificador -> Codex (verif_c9), encadeado
+- 22:05 colhido PAR-PELO-TURNO logs/PAR-PELO-TURNO/sonda_par_some/r.rc (22:03 rc=0): frota inteira, 0 erros. Na regra de hoje a selecao pela ata retira 24 pares fechados no 12x36 com escala: 8 na comp 10, 6 na 11 e 10 na 12. A volta 2 nao passa por essa selecao no caminho elegivel; falta o teste que prove
+- 22:05 DESPACHO PAR-PELO-TURNO: RED do par que some, mutante e o que se perde ao sair da selecao -> Codex leitura (red_par_some)
+- 22:06 colhido ACORDA-NA-PORTA-USO logs/ACORDA-NA-PORTA-USO/construtor_j8/r.md: o selo do B3 roda em 3 fatias, sem tirar caso nem mutante; so recortes rodaram. A sessao mede o selo inteiro (mede_b3_j8); passa com ate 240 s
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
