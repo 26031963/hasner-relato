@@ -1,7 +1,39 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 03:36** · publicado em **14/12/2026 03:36** (UTC-3)
+> Ultima resposta processada: **14/12/2026 03:39** · publicado em **14/12/2026 03:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 14/12 03:39 · sessao 18628fc94f63 · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar os 11 REDs e os mutantes em Django/Postgres, com revisão do opus | onde: app/ponto/tests/test_par_pelo_turno_v6_volta12.py:109
+
+A única alteração de produção recria a pasta do `NOVO` no momento da publicação. Passei os 43 testes da CATRACA em memória e os dois testes do carimbo sem banco. A sonda isolada do TXT confirmou os bytes e o hash com a pasta ausente. Os 11 REDs em Django/Postgres e a morte dos mutantes do x_A nessas portas ficam [nao verificado]. `app/folha/management/commands/regerar_txt_dominio.py:19` · `app/core/tests/test_medida_turno_do_par.py:566` · `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:68`
+
+| Queda | Causa e correção |
+|---|---|
+| **Troca 12x36 → Comercial · montagem** | A célula editada de D+1 ainda nomeava o vínculo encerrado. O juiz devolvia dia sem dono e a borda ficava sem o vínculo Comercial. A troca pela tela regenera células de origem `gerada`; o teste agora passa por esse caminho e confere geradora, DNA e os **480 min previstos** antes de cobrar **9 h + 4 h = 13 h**, com e sem feriado. A sonda isolada confirmou as duas respostas do juiz de vínculo. Uma célula editada real também é preservada pela porta. `app/escala/alimentacao.py:287` · `app/ponto/portas/celula.py:345` · `app/ponto/services/fechamento.py:398` · `app/ponto/tests/test_par_pelo_turno_v6_volta12.py:86` |
+| **Gestão do Comercial pago · montagem** | O 12x36 elegível fornecia a ponta pela publicação da HE. No Comercial, a grade precisava da ata com a saída de **12h30**, e o lote de batidas por `bulk_create` deixava essa ata ausente. O teste agora lavra a ata pelo cartório em competência aberta, confere os **30 min** e então paga e baixa o limite para 20. O controle do 12x36 pago fica em uma transação revertida antes de montar o Comercial. `app/ponto/services/espelho.py:729` · `app/escala/services/leitor_celula.py:541` · `app/ponto/tests/test_par_pelo_turno_v6_volta12_portas.py:281` |
+| **Pauta com respostas a mais · montagem** | A troca do lote apagava batidas depois de recriar as células. A exclusão aciona o cartório, e a lavra da ata pode disparar um recálculo com insumos intermediários. O teste agora acrescenta o novo par de uma vez e cobra zero respostas antes do POST, uma após a mudança e a mesma resposta após repetir. O número exato de recálculos intermediários no x_9 fica [nao verificado]. `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:49` · `app/ponto/signals.py:165` · `app/ponto/portas/celula.py:1124` · `app/ponto/tests/test_par_pelo_turno_v6_volta12_portas.py:153` |
+| **`regerar_txt` · produção e montagem** | O helper de teste restaurava `PASTA` antes do commit externo. O callback então podia encontrar o diretório ausente. A publicação agora cria o diretório antes do temporário e mantém a substituição atômica. O teste mantém `PASTA` até o commit, remove o diretório antes do callback e confere um `NOVO` com o hash do registro. O teste B6 continua cobrando recuperação no retry e zero registros, arquivos, aprovações e trilhas na recusa final. `app/folha/management/commands/regerar_txt_dominio.py:19` · `app/folha/management/commands/regerar_txt_dominio.py:103` · `app/folha/tests/test_porta_do_export.py:1078` · `app/ponto/tests/test_par_pelo_turno_v6_volta12_portas.py:327` |
+| **CATRACA · registro** | `apurar_por_fatia` passou de **2 para 3 ocorrências B1**. A terceira extrai o dia inicial do envelope de carga elegível. O total permanece em **55 funções de derivação**, com **110 ocorrências**. Voltar o registro a 2 em memória fez a asserção falhar. `app/ponto/services/fechamento.py:451` · `app/core/tests/test_medida_turno_do_par.py:30` · `app/core/tests/test_medida_turno_do_par.py:314` |
+
+Na revisão das duas classes novas, corrigi os pontos compartilhados pelas quedas seguintes. O espelho recebe `agora` do relógio congelado e recorta a janela pedida. O controle Comercial grava **18h–22h** antes de salvar a mudança de tipo. B1 e B6 reaproveitam a empresa já criada, e B1 atualiza as células que a extensão da vigência pode ter gerado. O dublê sem banco fornece o parser real `partes_da_linha` e declara o conjunto vazio de elegíveis, cobrindo também a leitura que viria logo após o import. `app/ponto/tests/test_par_pelo_turno_v6_volta12.py:43` · `app/ponto/tests/test_par_pelo_turno_v6_volta12.py:139` · `app/folha/tests/test_porta_do_export.py:905` · `app/ponto/tests/test_par_pelo_turno_v6_volta12_portas.py:182` · `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:38`
+
+**RED-CERTO.** Os hunks do x_A continuam aplicáveis. A1 retira o dia extra do envelope. A2 volta a pedir ao juiz Comercial o fecho da véspera. A3 restaura o marco bruto do C9. A4 volta a ler o estado financeiro no rótulo. A5 amplia o veto ao `None` legado. `app/ponto/janelas.py:21` · `app/ponto/services/fechamento.py:425` · `app/ponto/motor_calculo_v2.py:2146` · `app/ponto/services/espelho.py:949` · `app/ponto/services/fechamento.py:481`
+
+B1 só detecta falta de publicação quando a coleção está vazia. B2 pula a comparação das rubricas. B3 permite apagar a última prova do lote. B4 veta foto ou revogação legada só pelo marco. B5 deduplica só pela chave. B6 sai por entrega antes de recuperar o arquivo. `app/folha/porta_export.py:389` · `app/folha/views.py:236` · `app/holerite/views.py:1198` · `app/ponto/services/he_pendente_lavrado.py:234` · `app/ponto/portas/he.py:551` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:85` · `app/folha/management/commands/regerar_txt_dominio.py:103`
+
+O mutante complementar de B6 retira a criação da pasta. Na sonda isolada, ele reproduziu `FileNotFoundError` e deixou zero arquivos. O RED pela transação Django fica [nao verificado]. `app/folha/management/commands/regerar_txt_dominio.py:19` · `app/folha/tests/test_porta_do_export.py:1084`
+
+```diff
+--- a/app/folha/management/commands/regerar_txt_dominio.py
++++ b/app/folha/management/commands/regerar_txt_dominio.py
+@@ -19,4 +19,3 @@
+ def _publicar_novo(caminho, conteudo):
+-    caminho.parent.mkdir(parents=True, exist_ok=True)
+     temporario = None
+     try:
+```
 
 ## 14/12 03:36 · sessao 6e0ee52285e6 · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -1191,67 +1223,4 @@ Corrigi os dublês em um único arquivo. A comparação com a base confirmou os 
 
 **RED e mutantes em memória.** Voltar às listas simples reproduziu os 17 `AttributeError`. Devolver a entrada sem ordenar fez `[2, 1]` falhar contra `[1, 2]`. Remover `empresa_id` ou `colaborador_id` reproduziu o `AttributeError` no respectivo leitor. Remover o `atomic()` de `lavrar` fez a asserção existente de C4 receber `[]` em vez de `['lavra anterior']`. [ordenação](/home/ronald/wt-codex-par-pelo-turno-021535/app/ponto/tests/test_feriado_um_juiz.py:14) · [guarda](/home/ronald/wt-codex-par-pelo-turno-021535/app/ponto/services/dia_pago.py:169) · [leitor da batida](/home/ronald/wt-codex-par-pelo-turno-021535/app/ponto/turnos.py:3327) · [asserção C4](/home/ronald/wt-codex-par-pelo-turno-021535/app/ponto/tests/test_feriado_um_juiz.py:149)
 
-## 14/12 02:18 · sessao aa6946ad04ed · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code rodar a suíte, os REDs e os mutantes | onde: app/ponto/services/fechamento.py:1184
-
-1. A ordem das travas podia devolver `ordem_travas` antes de verificar o marco da passagem elegível. O fechamento agora devolve `competencia_entregue` quando a entrega ou o pagamento já existe e reconfirma o marco sob a trava da Empresa. O teste do acervo trava explicitamente outro colaborador e conserva o esperado. `app/ponto/services/fechamento.py:1184` · `app/ponto/services/fechamento.py:1205` · `app/ponto/tests/test_par_pelo_turno_acervo.py:160`
-2. As três chamadas que autorizavam HE sem motivo agora enviam um motivo válido. Em `EmissaoVolta9Test`, delimitei o vínculo aos dois dias da jornada, montei a folga e os vereditos e acrescentei a conferência da classificação real antes dos testes de emissão. Sem essa montagem, a classificação podia reter o colaborador por dia sem célula ou sem veredito. `app/ponto/portas/he.py:209` · `app/ponto/tests/test_par_pelo_turno_v6_volta9_portas.py:114` · `app/ponto/tests/test_par_pelo_turno_v6_volta9_portas.py:149` · `app/folha/export.py:1428` · `app/folha/tests/test_porta_do_export.py:917`
-3. O dublê declara a passagem inelegível e fornece `foto_he` e `dias_previsto_sem_resposta`. Ele passou a usar a guarda real com a leitura de exportação dublada. Os quatro testes do escritor em memória passaram. O caso C11 também passou com isolamento em memória da leitura do dia civil. Ao omitir `tem_he_por_jornada` do dublê nesse ensaio, reproduzi o `AttributeError`. `app/ponto/tests/test_razao_sobra_fechamento.py:102` · `app/ponto/tests/test_razao_sobra_fechamento.py:130` · `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:523` · `app/chamados/veredito_lavrado.py:95`
-4. A aprovação individual agora cobra `ok=True`, carimbo gravado com autor e data, 2 h de HE50 no mensal e na diária e `200` no TXT. O teste põe o valor antigo de 1,25 h na instância imediatamente antes do `save`. A asserção do mensal distingue o `save(update_fields=...)` do `save()` inteiro. `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:306` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:331` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:344` · `app/ponto/services/fechamento.py:1737`
-
-Compilei os seis arquivos alterados em memória. `git diff --check` e `git apply --check` dos três patches passaram. Suíte Django, corrida PostgreSQL e morte dos três mutantes nos testes de integração [nao verificado]. A certificação fica com o Code e o opus verificador. [nao verificado]
-
-### Patches para o `r.md`
-
-**1a — Retira a conferência anterior à ordem das travas.** O teste do acervo exige `competencia_entregue` mesmo com outro colaborador travado. `app/ponto/tests/test_par_pelo_turno_acervo.py:171`
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -1181,8 +1181,7 @@
-                     from folha.export import entrega_travada_antes, entregas_travadas, travar_entrega
- 
-                     empresa_carregada = colab.empresa_id
--                    if (empresas_com_competencia_guardada(mes, ano, empresa_ids=(empresa_carregada,))
--                            or (passagem_he and competencia_entregue_ou_paga(empresa_carregada, mes, ano))):
-+                    if empresas_com_competencia_guardada(mes, ano, empresa_ids=(empresa_carregada,)):
-                         barrados_na_escrita[colab.pk] = (empresa_carregada, 'competencia_entregue')
-                         continue
-                     travados = colaboradores_travados()
-```
-
-**1b — Retira a reconferência sob a trava da Empresa.** O teste do holerite publica enquanto o recálculo espera pela trava e exige zero processados e as 8 h preservadas. `app/ponto/tests/test_par_pelo_turno_v6_volta9_portas.py:140`
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -1202,9 +1202,6 @@
-                         if empresas_com_competencia_guardada(mes, ano, empresa_ids=(empresa_carregada,)):
-                             barrados_na_escrita[colab.pk] = (empresa_carregada, 'competencia_entregue')
-                             continue
--                    if passagem_he and competencia_entregue_ou_paga(empresa_carregada, mes, ano):
--                        barrados_na_escrita[colab.pk] = (empresa_carregada, 'competencia_entregue')
--                        continue
-                     PerguntaDisputa.trava_na_ordem(colab.pk)
-                     empresa_relida = (Colaborador.objects.filter(pk=colab.pk).order_by('pk')
-                                       .values_list('empresa_id', flat=True).first())
-```
-
-**4 — Troca a gravação do carimbo por `save()` inteiro.** O mutante leva 1,25 h ao mensal, onde o teste exige 2 h. `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:331` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:345`
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -1734,7 +1734,7 @@
-             atual.status = 'aprovado'
-             atual.aprovado_por = por
-             atual.aprovado_em = timezone.now()
--            atual.save(update_fields=['status', 'aprovado_por', 'aprovado_em'])
-+            atual.save()
-         return atual
- 
- 
-```
-
-_3284 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3285 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -5683,6 +5683,9 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 03:33 DESPACHO PAR-PELO-TURNO: v6_13t os dois testes vizinhos, sem arquivo em comum com a v6_13 -> Codex construtor
 - 03:34 colhido PAR-PELO-TURNO recorte_v6_12b/r.rc (03:34 rc=1): candidata e vizinhos vermelhos, ja em cura na v6_13 e na v6_13t; o RED sobre a v6_11c nao vale como prova (os mesmos testes tem erro de montagem na candidata); RED e mutantes vao ao recorte da v6_13.
 - 03:36 colhido PAR-PELO-TURNO construtor_v6_13t/r.rc (03:36 rc=0): os dois testes vizinhos corrigidos, so montagem e cadastro do selo S3; diff guardado em logs/PAR-PELO-TURNO/construtor_v6_13t/v6_13t.patch, entra no commit da v6_13; execucao no recorte.
+- 03:40 colhido PAR-PELO-TURNO construtor_v6_13/r.rc (03:39 rc=0): as quedas da v6_12 eram montagem de teste; producao so recria a pasta do TXT ao publicar. Commit unico 99ae83086 na copia (com a v6_13t), ruff limpo; recorte_v6_13 no ar, 94 mutantes, e abre verif_v6_14a/b se a prova fechar
+- 03:42 colhido DP-LOTE-SEM-TRAVA recorte_c11/r.rc (03:41 rc=00): candidata 500 testes OK, a producao da main cai nos testes novos e os 10 mutantes morrem; copia limpa; verif_c11 aberto
+- 03:42 colhido COBPARC-FUROS-LEITOR-PARCIAL recorte_c7/r.rc (03:42 rc=00): candidata, mutantes e volta inteira fecham, copia igual ao commit b273bd764; verif_c7 aberto
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
