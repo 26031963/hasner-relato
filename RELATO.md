@@ -1,6 +1,7 @@
+RESPONDIDA por clear_auto (22:17): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por RETOMA pos-clear (22:13): PAREI: ! CLEAR | espera Ronald
-RESPONDIDA por PROXIMO-INTERVALO-PRE-1312-2200 (22:00; a fila segue): antes: PAREI: ! CLEAR | espera Ronald
 AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
+RESPONDIDA por PROXIMO-INTERVALO-PRE-1312-2200 (22:00; a fila segue): antes: PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por clear_auto (21:45): PAREI: ! CLEAR | espera Ronald
 RESPONDIDA por COLHE-AUTO (21:10): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (jobs destacados com rc em arquivo, sem agente nem espera armada; proximo passo de cada obra no PROXIMO.md dela)
 RESPONDIDA por PECA-E-PISTA-1312-2100 (20:56): PAREI: ! CLEAR | espera Ronald
@@ -5411,6 +5412,13 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 22:13 colhido ACORDA-NA-PORTA-USO mede_b3_j8/r.rc (22:09 rc=0): selo do B3 em 184 s (era 332 s, teto 300 s), 81 casos e 101 mutantes; commit 3af0f13fc, so o selo
 - 22:13 DESPACHO ACORDA-NA-PORTA-USO: volta do meio -> VM (verif_j8) | verificador -> Codex, encadeado
 - 22:13 DESPACHO FILA-LIVRE: entrada de obra de 15 itens do BACKLOG (entrada_1312_p11 e p12) -> Codex leitura; pista cheia, entao sem construtor de obra nova (PECA-E-PISTA-1312-2100)
+- 22:16 colhido O143 recorte_c3/r.rc (22:11 rc=1): 20182 testes, 2 vermelhos, os dois da volta 3 -- o update do snapshot sem carimbo e duas assercoes no teste errado
+- 22:16 superado O143 verif_c3/r.rc (22:11 rc=9): nao abriu, recorte vermelho
+- 22:16 DESPACHO O143: c4, so o comando da lavra e o teste -> Codex construtor
+- 22:18 retomada pos-clear (clear_auto): nenhum rc sem colher; trabalhos destacados vivos; espera unica rearmada
+- 22:18 colhido PAR-PELO-TURNO red_par_some/r.rc (22:12 rc=0): bloqueia 1; os tres pares que somem passam pela montagem se o juiz os devolver fechados, mas falta rodar o RED pela porta real e conferir o transporte da pausa declarada no 12x36 elegivel (app/ponto/adaptador_motor.py:80-85); entra na volta 3 junto com o recorte_v6_2
+- 22:18 colhido PAR-PELO-TURNO recorte_v6_2/r.rc (22:18 rc=1): candidata 43 testes com 5 falhas; vizinhos 925 com 18 falhas e 48 erros, 37 deles o mesmo ImportError; RED da base morde (6 falhas e 13 erros em 15); mutantes nao rodaram porque a candidata nao ficou verde
+- 22:18 DESPACHO PAR-PELO-TURNO: triagem das falhas da volta 2 e brief da volta 3 -> Codex leitura (triagem_v6_2)
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
