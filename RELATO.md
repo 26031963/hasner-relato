@@ -5619,6 +5619,11 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 02:03 colhido PAR-PELO-TURNO construtor_v6_10a/r.rc (01:59 rc=0): dia do segundo par curado; o construtor pediu linha nova no fechamento para a virada 10 para 11.
 - 02:03 medido em prod, so leitura (logs/PAR-PELO-TURNO/virada_10_11/controle.txt): 0 pessoas com par de ate 6 h na virada 10 para 11; controle: 272 pessoas cruzam a virada e o mesmo predicado acha 4 ocorrencias na 10 e 7 na 11 fora dela, 1 delas no 12x36 (col219, par de 1 min em 14/11).
 - 02:03 DECIDIDO PELA LEI ENTRADA-DE-OBRA-1112-1620, PAR-PELO-TURNO: 0 pessoas, sem mecanismo no fechamento e sem pedir `!`; ajuste retroativo que crie o caso vai a lista do DP | contestavel
+- 02:09 colhido PAR-PELO-TURNO construtor_v6_10b/r.rc (02:07 rc=0): veto de entregue ou paga so na passagem elegivel; o legado volta a recalcular.
+- 02:09 PRE-APROVADO (a), PAR-PELO-TURNO: recorte da v6_8 parado com 38 de 57 sabotagens feitas, volta superada; as que ainda cabem rodam de novo na v6_10.
+- DESPACHO PAR-PELO-TURNO: recorte_v6_10 (copia 5d512537b, 66 sabotagens) -> pista | verif_v6_10a e verif_v6_10b, depois do recorte verde -> Codex. O B3 recusou a juncao das duas voltas em forma de merge na copia; a volta virou commits comuns, e o merge na main segue preso ate um verificador final novo aprovar.
+- 02:12 colhido ACORDA-NA-PORTA-USO recorte_j14/r.rc (02:11 rc=0): 29 selos verdes, 16 sabotagens pegas, 0 vivas, 2 controles; o verificador le agora.
+- DESPACHO PAR-PELO-TURNO: v6_11 (as 9 falhas da candidata da v6_10: 1 motivo de recusa trocado no codigo, 8 de montagem ou de esperado antigo no teste) -> Codex construtor
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
