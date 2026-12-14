@@ -5419,6 +5419,11 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 22:18 colhido PAR-PELO-TURNO red_par_some/r.rc (22:12 rc=0): bloqueia 1; os tres pares que somem passam pela montagem se o juiz os devolver fechados, mas falta rodar o RED pela porta real e conferir o transporte da pausa declarada no 12x36 elegivel (app/ponto/adaptador_motor.py:80-85); entra na volta 3 junto com o recorte_v6_2
 - 22:18 colhido PAR-PELO-TURNO recorte_v6_2/r.rc (22:18 rc=1): candidata 43 testes com 5 falhas; vizinhos 925 com 18 falhas e 48 erros, 37 deles o mesmo ImportError; RED da base morde (6 falhas e 13 erros em 15); mutantes nao rodaram porque a candidata nao ficou verde
 - 22:18 DESPACHO PAR-PELO-TURNO: triagem das falhas da volta 2 e brief da volta 3 -> Codex leitura (triagem_v6_2)
+- 22:21 colhido FILA-LIVRE entrada_1312_p11/r.rc (22:19 rc=0): 7 itens lidos, nenhum abre obra hoje; dois ja resolvidos ou sem perda provada, cinco viram aviso ou lista ao DP; estados no BACKLOG
+- 22:21 colhido O143 construtor_c4/r.rc (22:20 rc=0): carimbo na segunda gravacao e as duas conferencias de volta ao teste certo, conferidos no diff; commit c3590d2b7 na copia 221800
+- 22:21 DESPACHO O143: recorte com 39 mutantes e a volta do meio -> pista (recorte_c4) | verificador das voltas 3 e 4, encadeado -> Codex verificador (verif_c4); dois mutantes antigos refeitos porque a c4 mudou a linha vizinha
+- 22:22 colhido FILA-LIVRE entrada_1312_p12/r.rc (22:21 rc=0): 8 itens lidos, nenhum abre obra hoje; um fecha, os outros ficam em aviso, cadastro ou texto ate medir pessoas; dinheiro errado ja exportado [nao verificado] nos oito; estados no BACKLOG
+- 22:22 DESPACHO FILA-LIVRE: sonda que mede as pessoas dos itens da p11 e da p12 -> Codex leitura (sondas_1312j)
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
