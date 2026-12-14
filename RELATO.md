@@ -5604,6 +5604,12 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 01:44 colhido PAR-PELO-TURNO construtor_v6_9a/r.rc (01:39 rc=0): entregou os itens 1, 2, 3, 4 e 7; o item 1 contradiz 14 assercoes antigas do contrato (a6, C37, C38). Sem commit ate a leitura da lei.
 - DESPACHO PAR-PELO-TURNO: lei_v6_9a (dia e HE do segundo par) -> Codex leitura
 - DESPACHO ACORDA-NA-PORTA-USO: verif_j14 -> Codex verificador, depois do recorte_j14
+- 01:46 colhido LOST-UPDATE-AUSENCIA recorte_c16/r.rc (01:44 rc=0): testes verdes e 14 sabotagens caem; a volta caiu so numa regra de estilo do teste novo (B023). c17 = 9726245d0 corrige o teste, sem produto.
+- 01:46 superado LOST-UPDATE-AUSENCIA verif_c16/r.rc (01:44 rc=9): nao rodou; vai o verif_c17.
+- DESPACHO LOST-UPDATE-AUSENCIA: verif_c17 -> Codex verificador, depois do recorte_c17
+- 01:46 O143: opus final APROVADO, arvore 5ae26d045, bloqueia 0, fila 7 (logs/O143/final/laudo_j1.md). O pouso_j1 esta no ar e so anda depois do pouso verde da ESPURIA.
+- 01:48 colhido PAR-PELO-TURNO construtor_v6_9b/r.rc (01:47 rc=0): cinco itens entregues; o item 1 recusa recalcular toda competencia entregue ou paga e bate nos selos da L-113 (test_o80_selo_l092.py:98, test_guarda_10_b.py:152). Sem commit ate a leitura da lei.
+- DESPACHO PAR-PELO-TURNO: lei_v6_9b (L-113 x aval PAR-REDUZ na competencia entregue ou paga) -> Codex leitura
 - 18:55 colhido TROCA-DE-POSTO-SEM-VINCULO recorte_c1/r.rc (18:54 rc=1): 11 testes e 7 mutantes certos; volta de 20116 testes com 1 vermelho, o ruff B023 no espiao do teste novo; c2 = 3c64a07aa troca so a assinatura dele, recorte com o ruff junto e verificador no ar
 - 18:55 superado TROCA-DE-POSTO-SEM-VINCULO verif_c1/r.rc (18:54 rc=9): nao rodou, o recorte nao estava verde; segue em verif_c2
 - 18:53 colhido PAR-PELO-TURNO construtor_he_c43b/r.rc (18:52 rc=0): bloqueia 1, pediu os 161 tracebacks inteiros; he_c43c no ar com a secao inteira, compactada sem perda (volta conferida byte a byte)
