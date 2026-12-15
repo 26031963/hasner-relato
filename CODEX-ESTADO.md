@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 06:01** · publicado em **15/12/2026 04:43** (UTC-3)
+> Ultima resposta processada: **14/12/2026 06:01** · publicado em **15/12/2026 04:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 14/12 06:01 · sessao f6c98c540383 · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
@@ -1304,7 +1304,7 @@ RESUMO: achado | bloqueia 0 | fila 3 | proximo: completar o RED com respostas e 
 2. **Evidência do RED.** M1 declara seis falhas e nomeia quatro. M2 declara cinco e nomeia quatro. O helper para no status HTTP antes de comparar as linhas. Status efetivo, persistência e motivo individual dos POSTs nesses REDs [nao verificado]. `x_red.txt:4`, `x_red.txt:5`, `app/core/tests/test_admin_so_leitura.py:185`.
 3. **Texto divergente.** O diff reutiliza o mixin e o selo, sem introduzir juiz ou escritor. O dossiê omite escritores que já existem nas views, e o comentário de `AplicacaoConvencao` aponta para um teste cujo universo não a inclui. O teste específico está no mesmo módulo. `app/ponto/admin.py:18`, `x_mapa.md:5`, `app/ponto/views.py:1875`, `app/ponto/views.py:1954`, `app/core/admin.py:91`, `app/core/tests/test_admin_so_leitura.py:43`, `app/core/tests/test_admin_so_leitura.py:281`.
 
-## 14/12 04:46 · sessao 02a24e761a01 · ACORDA-NA-PORTA-USO · construtor · origem=Code
+## 14/12 04:46 -- HISTORICO (mais de 24 h) · sessao 02a24e761a01 · ACORDA-NA-PORTA-USO · construtor · origem=Code
 
 RESUMO: achado | proximo: Code conferir os RED e Opus verificar a volta | onde: bin/acorda.py:366
 
