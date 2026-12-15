@@ -6,10 +6,15 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 14/12/2026 23:19:50.** Transcript: `eac92a5d-7de1-48c0-ab56-cbd4a6b3cdf2.jsonl` (70.6 MB). Acoes na janela: **19**.
+**Medido em 14/12/2026 23:25:19.** Transcript: `eac92a5d-7de1-48c0-ab56-cbd4a6b3cdf2.jsonl` (70.7 MB). Acoes na janela: **24**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 23:22:40 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'EOF' p='app/docs/RELATO.md'; t=open(p).read().split('\n') assert t[1].startswith('PAREI: ! COTA') t[0],t[1]=t[1],t[0]; open(p,'w').write('\n'.join(t)) EOF bash bin/handoff_sessao.sh >/dev/null 2>&1; echo "handoff rc=$?"; head -2 app/docs/RELATO.md \| cut -c1-80` |
+| 23:22:25 | Bash |  | `cd /home/ronald/saas-hasner; T=$(date +%H:%M) sed -i "1a - 14/12 $T: POUSADA, no ar em 1b3b1f618 (pouso_j3 rc=0, health 200, sem migrate pendente); fila de 12 itens no BACKLOG -- travada por: nada" logs/LOST-UPDATE-AUSENCIA/PROXIMO.md sed -i "1a - 14/12 $T: POUSADA, no ar em d0c687aea (pouso_j1 rc=0, health 200, sem migrate pendente); fila F1-F7 no BACKLOG, F1 primeiro -- travada por: nada" logs/D ...` |
+| 23:22:17 | Bash |  | `cd /home/ronald/saas-hasner; for o in ACORDA-NA-PORTA-USO API-RETIDOS-ROTULO COBPARC-FUROS-LEITOR-PARCIAL PAR-PELO-TURNO LOST-UPDATE-AUSENCIA DP-LOTE-SEM-TRAVA; do echo "== $o: $(sed -n 2p logs/$o/PROXIMO.md 2>/dev/null \| cut -c1-110)"; done` |
+| 23:22:11 | Bash |  | `cd /home/ronald/saas-hasner; python3 bin/rc_sem_colher.py \| cut -c1-200; echo "juiz=${PIPESTATUS[0]}"; grep -c "^- 23:1[6-9] colhido\\|^- 23:2[0-9] colhido" app/docs/RELATO.md; grep "^- 23:[12][0-9] colhido" app/docs/RELATO.md \| cut -c1-90` |
+| 23:22:07 | Bash |  | `cd /home/ronald/saas-hasner; date; python3 bin/rc_sem_colher.py \| grep -v "^OBRA OCIOSA"; echo "juiz=$?"` |
 | 23:18:28 | Bash |  | `cd /home/ronald/saas-hasner; T=$(date +%H:%M); A='/^- DESPACHO API-RETIDOS-ROTULO: construtor_c1/i' sed -i "$A - $T colhido DP-LOTE-SEM-TRAVA pouso_j1/r.rc (23:17 rc=0): MARCO, no ar em d0c687aea (arvore 56498710d igual a certificada, inteira pista3 verde), migrate pendente 0, /health/ do saas_core 200; mensagem do merge ja nomeia a rejeicao avulsa (F6)." app/docs/RELATO.md sed -i "$A - $T MARCO L ...` |
 | 23:18:16 | Bash |  | `cd /home/ronald/saas-hasner; git show 034d5cce2 -- app/docs/RELATO.md \| grep -n 'MARCO' \| head -5 \| cut -c1-250` |
 | 23:18:14 | Bash |  | `cd /home/ronald/saas-hasner; git show 034d5cce2 -- app/docs/RELATO.md \| grep -n '^+## \\|^+MARCO\\|^+### ' \| head; grep -n "^## MARCO\\|^### MARCO" app/docs/RELATO.md \| head -3` |
