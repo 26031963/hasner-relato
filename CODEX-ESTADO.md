@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 06:01** · publicado em **15/12/2026 04:49** (UTC-3)
+> Ultima resposta processada: **14/12/2026 06:01** · publicado em **15/12/2026 04:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 14/12 06:01 · sessao f6c98c540383 · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
@@ -1275,7 +1275,7 @@ RESUMO: bloqueia 4 | fila 3 | proximo: corrigir a classificação do TXT e prova
 
 **Prova.** O motor publica dia, base, estado e resposta. Lavra, espelho e Gestão consomem a publicação. O teto elegível ainda refaz a conta como diagnóstico. A comparação usa linhas `10` por matrícula e ignora as datas das linhas `11`. Também reproduzi recusa de um TXT certo por falha em pessoa isenta, com matrícula e zero eventos, e a paginação das 31 datas. Os testes novos congelam o relógio e usam valores fixos, como **30 min → `0150=50`**, mas deixam de fora os contraexemplos acima. Mudança de esperado no diff fornecido, suíte Django, mutantes, impacto 11/12 e hashes de pouso 08–10 [nao verificado]. `app/ponto/motor_calculo_v2.py:2162–2175` · `app/ponto/calculador/alimentacao.py:557–575` · `app/ponto/services/espelho.py:799–804` · `app/ponto/services/he_pendente_lavrado.py:99–119` · `app/folha/porta_export.py:673–688,1538–1565` · `app/folha/export.py:247–254,430–436` · `app/ponto/tests/test_par_pelo_turno_v6_volta14_portas.py:105–157,216–245,292–314`
 
-## 14/12 04:53 · sessao 8e077eadd118 · JUSTIFICATIVA-ADMIN-FORA-DA-PORTA · verificador · origem=Code
+## 14/12 04:53 -- HISTORICO (mais de 24 h) · sessao 8e077eadd118 · JUSTIFICATIVA-ADMIN-FORA-DA-PORTA · verificador · origem=Code
 
 RESUMO: achado | bloqueia 0 | fila 3 | proximo: completar o RED com respostas e efeitos dos POSTs | onde: app/core/tests/test_admin_so_leitura.py:185
 
