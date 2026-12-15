@@ -6,8 +6,6 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 15/12/2026 11:58:17.** Transcript: `eac92a5d-7de1-48c0-ab56-cbd4a6b3cdf2.jsonl` (72.4 MB). Acoes na janela: **1**.
+**Medido em 15/12/2026 12:03:46.** Transcript: `eac92a5d-7de1-48c0-ab56-cbd4a6b3cdf2.jsonl` (72.4 MB). Acoes na janela: **0**.
 
-| hora | ferramenta | o que | comando |
-|---|---|---|---|
-| 00:00:05 | Bash |  | `cd /home/ronald/saas-hasner; date; python3 bin/rc_sem_colher.py \| grep -v "^OBRA OCIOSA" \| cut -c1-160; head -1 app/docs/RELATO.md \| cut -c1-60` |
+_Nenhuma acao nas ultimas 12 h._
