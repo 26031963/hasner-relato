@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 06:01** · publicado em **15/12/2026 05:38** (UTC-3)
+> Ultima resposta processada: **14/12/2026 06:01** · publicado em **15/12/2026 05:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 14/12 06:01 · sessao f6c98c540383 · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
@@ -25,7 +25,7 @@ RESUMO: bloqueia 1 | fila 4 | proximo: corrigir a guarda de (viii) e testar inte
 3. Ata antiga sem `minutos_realizados`. Produtor histórico [nao verificado]. `app/ponto/services/cartorio.py:773–775`
 4. Os resíduos do laudo c8 foram corrigidos. Resta o comentário do módulo que diz que a régua manda sempre, embora (i) venha antes. `app/folha/causas.py:7–8,106–107,149–152` · `app/folha/tests/test_causas.py:397,787`
 
-## 14/12 05:43 · sessao 785eb2d9684b · PAR-PELO-TURNO · leitura · origem=Code
+## 14/12 05:43 -- HISTORICO (mais de 24 h) · sessao 785eb2d9684b · PAR-PELO-TURNO · leitura · origem=Code
 
 RESUMO: 15 portados, 2 SUPERADOS | proximo: rodar os portados | onde: app/ponto/janelas.py:29
 
@@ -353,7 +353,7 @@ Regra retirada — o C9 retido sem autorização pode usar o marco nominal para 
 
 Deve cair — o teste sem dobra e sem janela exige a ponta das 00h às 05h na Gestão. `app/ponto/tests/test_par_pelo_turno_v6_volta9.py:198`.
 
-## 14/12 05:42 · sessao 85567f8aa15a · API-RETIDOS-ROTULO · verificador · origem=Code
+## 14/12 05:42 -- HISTORICO (mais de 24 h) · sessao 85567f8aa15a · API-RETIDOS-ROTULO · verificador · origem=Code
 
 RESUMO: bloqueia 3 | fila 3 | proximo: corrigir a leitura da IA e o filtro por pergunta, retirar a edição do teste antigo | onde: mensageria/nucleo/ferramentas.py:1247
 
@@ -378,7 +378,7 @@ RESUMO: bloqueia 3 | fila 3 | proximo: corrigir a leitura da IA e o filtro por p
 
 A comparação usa o patch fornecido e a cópia. Validação dos hashes por Git, reexecução da suíte e efeitos em produção: [nao verificado]. [nao verificado]
 
-## 14/12 05:40 · sessao 3f5c900df336 · ACORDA-NA-PORTA-USO · leitura · origem=Code
+## 14/12 05:40 -- HISTORICO (mais de 24 h) · sessao 3f5c900df336 · ACORDA-NA-PORTA-USO · leitura · origem=Code
 
 RESUMO: achado (REDESENHAR) | proximo: vincular o laudo ao recibo de B na origem e unificar o veredito | onde: bin/colher_rc.py:182
 
@@ -417,7 +417,7 @@ A regra de memória exige demonstrar ausência de produtor nas portas pertinente
 
 **DECIDIDO PELA LEI — REDESENHAR pela opção (b), com o v2 íntegro e novo construtor só após conferência e registro pelo Code.** `CLAUDE.md:11–16,162–179,212–219` `app/docs/PROMPTS.md:3883`
 
-## 14/12 05:39 · sessao 7fcbb30c7920 · - · - · origem=Ronald (tmux)
+## 14/12 05:39 -- HISTORICO (mais de 24 h) · sessao 7fcbb30c7920 · - · - · origem=Ronald (tmux)
 
 **REDESENHAR com o contrato v2.** O executor entrega recibo e laudo da mesma chamada, ligados à publicação, ao SHA e ao disparo. Cron, espera e colheita leem o desfecho pela mesma regra. A sessão continua decidindo a triagem. Isso ataca a origem da troca e das divergências sem cortar a inteira nem o final armado. `CLAUDE.md:11–16,26–32,212–219`, `app/docs/BACKLOG.md:2539`, `bin/acorda.py:593–605,632–637`, `bin/colher_rc.py:171–189`
 
@@ -428,14 +428,14 @@ A regra de memória exige demonstrar ausência de produtor nas portas pertinente
 
 **Pouso próprio.** `bin/volta_intermediaria.sh`, `bin/suite.sh`, `bin/suite_impacto.py` e `bin/tests/test_volta_intermediaria_rc.sh`, todos Codex. Dependem entre si e das portas de host e recursos já existentes. Base inexistente muda de `1` para `71`, grava `VOLTA_INFRA` e evita chamar a suite. Selo atual da base inexistente e medição em produção [nao verificado]. `x_7_diff_todo.txt` lado base `bin/volta_intermediaria.sh:28–45`, `bin/volta_intermediaria.sh:17,41,49–69,87–107`, `bin/suite.sh:266–277`, `bin/suite_impacto.py:296–307`, `bin/tests/test_volta_intermediaria_rc.sh:13–28`, `CLAUDE.md:279–284`
 
-## 14/12 05:39 · sessao 42cd0c8328d9 · - · - · origem=Ronald (tmux)
+## 14/12 05:39 -- HISTORICO (mais de 24 h) · sessao 42cd0c8328d9 · - · - · origem=Ronald (tmux)
 
 - **#2 bloqueia.** A j18 recupera a primeira colheita pela porta, mas expõe a falha de retomada. A sessão arma C, o `ver/r.rc` some e a sessão instala TRAVA pelo `volta/r.rc`. A trilha liga a TRAVA ao `ver/r.rc` ausente. Se houver interrupção entre a publicação de `PROXIMO` e a gravação de `RELATO`, repetir com `volta/r.rc` recusa V6. O selo chama a entrada real da colheita em fixture, remove o gatilho artificialmente e para na primeira instalação. A repetição só consta da sonda em memória. `bin/colher_rc.py:219–227,287,323–335`, `bin/rc_sem_colher.py:683–689`, `bin/tests/test_colher_rc.sh:206–212,1230–1249`, `x_1_laudo_j18.md:6`, `CLAUDE.md:162–167`. Procurei o removedor no executor, colheita, limpeza de provas e retenção. O construtor avulso pode limpar `r.rc` se a sessão escolher resposta com basename `r` naquela pasta, fora do rito de pastas novas. Uso real, outro produtor legítimo e recuperação operacional [nao verificado]. `bin/acorda.py:595–602,850–894`, `bin/colher_rc.py:78–98`, `bin/retencao_disco.py:391–413`, `bin/codex_pergunta.sh:251–276,809,1023–1026`, `.claude/skills/codex-e-agentes/SKILL.md:60–65`.
 - **#3 bloqueia.** Da obra, antecede j18. A publica verde, sessão colhe e arma B, B não obtém GO em 180 s, outro job da obra aparece para a espera. O cron decide prazo, mas `OBRA PARADA` nominal exige recibo ausente e a classificação genérica é calada pelo job. Sem job, só resta o caminho da trava. A sessão pode consultar a trilha e retomar, mas o aviso obrigatório falha. Caso exato em memória. Selos exercitam separadamente prazo sem gatilho e laudo inválido de C com gatilho e job. `bin/acorda.py:435–456,676–684`, `bin/rc_sem_colher.py:579–598,601–616,756–793`, `bin/disjuntor.py:3929`, `bin/tests/test_rc_sem_colher.sh:1194–1211,1227–1245`, `x_1_laudo_j18.md:7`, `app/docs/BACKLOG.md:2539`, `CLAUDE.md:162–167`.
 - **REDs.** Para TRAVA, simular interrupção após instalar `PROXIMO`, repetir pela colheita e exigir uma marca e trilha sem duplicação. Mutante que exige o rc ausente como rc da marca. Para prazo, armar B, manter `volta/r.rc` colhido e outro job vivo, exigir uma linha nominal com rc 3. Mutante que volta a exigir ausência do recibo. Codex nos dois módulos de `bin/`, Opus nos selos ligados à pétrea pelo despacho e rito da obra. `bin/colher_rc.py:323–335`, `bin/rc_sem_colher.py:683–689,756–793`, `app/docs/RELATO.md:5013`, `CLAUDE.md:274–284,293–301`.
 - **Decisões de x3.** Juiz no GO cumprido. A data só aproxima o vínculo à resposta. O gatilho ausente ganha veredito comum na primeira passagem e abre a repetição quebrada. A espera ganha o motivo para `laudo_invalido` de C, enquanto prazo com recibo permanece mudo. O RED de ancestral errado já era lacuna da obra. `bin/codex_pergunta.sh:1074`, `bin/acorda.py:366,407–426,819`, `bin/colher_rc.py:219–227,287,330`, `bin/rc_sem_colher.py:683–689,756–793`, `x_3_laco_j17.md:25`.
 
-## 14/12 05:39 · sessao 26ec408b050b · - · - · origem=Ronald (tmux)
+## 14/12 05:39 -- HISTORICO (mais de 24 h) · sessao 26ec408b050b · - · - · origem=Ronald (tmux)
 
 - **1 bloqueia.** Defeito da obra desde j16. O executor publica `r.rc` após o wrapper liberar a trava. Outra chamada da sessão pode produzir `r.md` e `.id` para o mesmo destino e SHA antes da publicação do primeiro recibo. Se os horários passarem, a colheita fixa a resposta que estiver ali e o GO confere essa mesma resposta. A troca com mtime igual ou anterior saiu em memória. A corrida real [nao verificado]. Pode abrir inteira e final com triagem alheia, reversível refazendo a triagem antes do pouso. [x_4_laco_j16.md:5] [bin/codex_pergunta.sh:989] [bin/acorda.py:595] [bin/colher_rc.py:174] [bin/acorda.py:632] [x_1_laudo_j18.md:5] [CLAUDE.md:162–167] [nao verificado]
 - **2 bloqueia pela retomada.** Vínculo da obra exposto pela j18. O selo usa `unlink` de fixture e prova a primeira TRAVA via `volta/r.rc`. A repetição saiu em memória. A colheita publica `PROXIMO` antes do `RELATO`. Na repetição, o vínculo exige `ver/r.rc`. Produtor do sumiço [nao verificado] após busca no wrapper, executor, colheita, limpeza de provas e scripts. A mesma devolução pode nascer com recibo presente se outra chamada do wrapper segurar a trava no GO de C. A sequência completa por essa porta [nao verificado]. Pior efeito é recuperação interrompida e marca V6 pendente, reversível por intervenção da sessão. [bin/tests/test_colher_rc.sh:1230–1250] [bin/colher_rc.py:287–335] [bin/rc_sem_colher.py:681–686] [bin/acorda.py:708–716] [bin/acorda.py:879] [CLAUDE.md:162–167]
