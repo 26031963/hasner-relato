@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 06:01** · publicado em **15/12/2026 05:13** (UTC-3)
+> Ultima resposta processada: **14/12/2026 06:01** · publicado em **15/12/2026 05:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 14/12 06:01 · sessao f6c98c540383 · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
@@ -692,7 +692,7 @@ Os **42 mutantes do catálogo** falharam com `AssertionError` e com a mensagem e
 | 1057 | `evento_para_apos_recusa` |
 | 1071 | `trava_perde_cascata`, `trava_C_fora_de_ordem` |
 
-## 14/12 05:25 · sessao dd72027ffad7 · API-RETIDOS-ROTULO · construtor · origem=Code
+## 14/12 05:25 -- HISTORICO (mais de 24 h) · sessao dd72027ffad7 · API-RETIDOS-ROTULO · construtor · origem=Code
 
 RESUMO: vermelho 3 | proximo: Code validar os REDs na cópia e conferir as expectativas legadas | onde: app/chamados/tests/test_e4b_classe_e_memoria.py:778
 
@@ -876,7 +876,7 @@ Furo perde os rótulos de unidade e universo — [`test_comando_rotula_universo_
          self.stdout.write('  com porta (tarefa do dia): fila %s | pergunta %s | app %s ; acao %s ; sem canal com a tarefa em nao_sei: %s'
 ```
 
-## 14/12 05:24 · sessao dc4766c30ae9 · PAR-PELO-TURNO · construtor · origem=Code
+## 14/12 05:24 -- HISTORICO (mais de 24 h) · sessao dc4766c30ae9 · PAR-PELO-TURNO · construtor · origem=Code
 
 RESUMO: achado 4 | proximo: Code roda a suíte e aplica os cinco mutantes | onde: app/ponto/tests/test_par_pelo_turno_v6_volta15_portas.py:136
 
