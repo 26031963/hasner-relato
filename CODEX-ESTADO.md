@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 06:01** · publicado em **15/12/2026 05:27** (UTC-3)
+> Ultima resposta processada: **14/12/2026 06:01** · publicado em **15/12/2026 05:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 14/12 06:01 · sessao f6c98c540383 · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
@@ -442,7 +442,7 @@ A regra de memória exige demonstrar ausência de produtor nas portas pertinente
 - **3 bloqueia.** A obra adicionou o prazo sobre filtro herdado. A sessão colhe a volta verde e arma B. Sem GO por 180 s, a porta decide `prazo_publicacao`; outro job da obra vivo pode calar a espera. O selo pela porta cobre `laudo_invalido` de C, e a variante B com recibo presente só saiu em memória. A sessão pode ficar sem aviso, recuperável por conferência manual. [bin/acorda.py:431–450] [bin/rc_sem_colher.py:579,762,784,793] [bin/tests/test_rc_sem_colher.sh:1227] [x_1_laudo_j18.md:7] [CLAUDE.md:162–167] [nao verificado]
 - **4 bloqueia.** Defeito da obra desde a introdução do executor RED. A sessão pode declarar A no lançador da volta e despachar o wrapper com base B. O wrapper garante que a candidata é filha de B. A ACORDA toma A do lançador e aceita qualquer ancestral. A sonda em memória comprova o enxerto em A, e o falso `RED-CERTO` integral por porta [nao verificado]. O teste pode já passar na base real, invalidando o aceite. Tem volta refazendo a prova sobre o pai. [bin/codex_pergunta.sh:649,1074] [bin/acorda.py:147,212,798,819] [x_1_laudo_j18.md:8] [CLAUDE.md:162–167] [nao verificado]
 
-## 14/12 05:34 · sessao 5382e158980b · ACORDA-NA-PORTA-USO · verificador · origem=Code
+## 14/12 05:34 -- HISTORICO (mais de 24 h) · sessao 5382e158980b · ACORDA-NA-PORTA-USO · verificador · origem=Code
 
 RESUMO: bloqueia 4 | fila 4 | proximo: vincular o laudo ao recibo que deu o verde e fechar a devolução e a retomada | onde: bin/colher_rc.py:182
 
@@ -463,7 +463,7 @@ RESUMO: bloqueia 4 | fila 4 | proximo: vincular o laudo ao recibo que deu o verd
 
 O delta preserva `PROIBIDOS` e `JUIZ-FECHADA`. A recusa no GO voltou, e o caso distingue entrada, borda e controle. M2 cobre a primeira TRAVA, M3 cobre a devolução registrada com job vivo. Os imports novos têm uso. `bash -n` e dez casos em memória passaram; selos integrais nesta cópia, corridas reais e aceite de 2 h [nao verificado]. `bin/codex_pergunta.sh:292` `bin/codex_pergunta.sh:312` `bin/codex_pergunta.sh:1074` `bin/tests/test_codex_pergunta.sh:1431` `bin/tests/test_colher_rc.sh:1230` `bin/tests/test_rc_sem_colher.sh:1227` `bin/tests/test_acorda_cadeia_v2.sh:115`
 
-## 14/12 05:34 · sessao c785ab1d67d5 · PAR-PELO-TURNO · construtor · origem=Code
+## 14/12 05:34 -- HISTORICO (mais de 24 h) · sessao c785ab1d67d5 · PAR-PELO-TURNO · construtor · origem=Code
 
 RESUMO: achado | proximo: Code rodar os REDs pelas portas e conferir os mutantes | onde: app/ponto/tests/test_par_pelo_turno_v6_volta15.py:62
 
@@ -638,7 +638,7 @@ As sondas em memória exercitaram os mutantes da margem, do O85, do C9, do notur
                              b.pk for t in motor._turnos_juiz_calc
 ```
 
-## 14/12 05:33 · sessao e750404b7ff3 · API-RETIDOS-ROTULO · construtor · origem=Code
+## 14/12 05:33 -- HISTORICO (mais de 24 h) · sessao e750404b7ff3 · API-RETIDOS-ROTULO · construtor · origem=Code
 
 RESUMO: verde 52 | proximo: certificação pelo Code e revisão pelo Opus | onde: app/chamados/tests/test_e4b_classe_e_memoria.py:775
 
