@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 06:01** · publicado em **15/12/2026 04:56** (UTC-3)
+> Ultima resposta processada: **14/12/2026 06:01** · publicado em **15/12/2026 05:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 14/12 06:01 · sessao f6c98c540383 · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
@@ -1199,7 +1199,7 @@ with transaction.atomic():
 
 [truncado em 20000 de 24569 caracteres]
 
-## 14/12 04:59 · sessao e1c07e0624e5 · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
+## 14/12 04:59 -- HISTORICO (mais de 24 h) · sessao e1c07e0624e5 · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
 
 RESUMO: bloqueia 2 | fila 4 | proximo: corrigir a guarda de folga e testar a linha (i) pela porta real | onde: app/folha/causas.py:147
 
@@ -1221,7 +1221,7 @@ RESUMO: bloqueia 2 | fila 4 | proximo: corrigir a guarda de folga e testar a lin
 3. **Ata antiga sem `minutos_realizados`.** O escritor atual preenche o campo. Produtor histórico [nao verificado]. `app/ponto/services/cartorio.py:773–775` · `app/escala/services/leitor_celula.py:554`
 4. **Resíduos.** Há nomes de testes que ainda prometem conferir frases removidas. O comentário de `dias_trocados` no legado ainda toma órfã por trabalho em folga. `app/folha/tests/test_causas.py:397,721` · `app/folha/causas.py:104–110`
 
-## 14/12 04:58 · sessao 798d5231c4a7 · PAR-PELO-TURNO · verificador · origem=Code
+## 14/12 04:58 -- HISTORICO (mais de 24 h) · sessao 798d5231c4a7 · PAR-PELO-TURNO · verificador · origem=Code
 
 RESUMO: bloqueia 7 | fila 1 | proximo: corrigir a admissão dos pares e fechar os REDs de HE e noturno | onde: app/ponto/services/fechamento.py:530
 
@@ -1258,7 +1258,7 @@ Reproduzi os vetores sintéticos em memória com o juiz, o motor e `apurar_por_f
 - **Campos e leitores.** Cartório e fábrica passam versão pela competência empresarial. O juiz fornece identidade, dia, pausa e C9. A troca usa instantes das pontas e publica dia e PK do vínculo. O motor usa instantes locais, rubricas em minutos e pontas em segundos. Calculador e `DiaPago` convertem para horas. DSR e saldo mensal vão no ajuste. Ata e realizado civil têm fonte própria. O O85 já rompe a igualdade com a apuração fatiada no caso 2. A repetição do vetor 10→11 deu o mesmo resultado em memória. Igualdade das lavras, repetição do POST e paridade integral de 08–10 e dos demais motores contra a main [nao verificado]. `app/core/regua_cct.py:428–445` · `app/ponto/services/fechamento.py:173–185,1213–1220` · `app/ponto/calculador/alimentacao.py:561–578` · `app/ponto/services/dia_pago.py:221–234,403–411` · `app/ponto/services/espelho.py:729–731,928–950`
 - **FILA 1 — 10→11.** `19h–23h / 03h–07h` deu **480/240** quando a regra antiga já creditou os dois. Crédito único daria **480/0**. Vale a decisão de seguir sem mecanismo. A medida tem zero candidatos no corte observado das empresas 1–4. Conciliação do pago pelos quatro PKs, fecho novo onde o legado separou pelo teto, cortes fora da amostra e dezembro completo [nao verificado]. `x_medida_da_virada.txt:3–27` · `x_decisao_da_lei.md:25–34` · `app/ponto/motor_calculo_v2.py:2941–2984`
 
-## 14/12 04:57 · sessao 16809fc1d4ad · PAR-PELO-TURNO · verificador · origem=Code
+## 14/12 04:57 -- HISTORICO (mais de 24 h) · sessao 16809fc1d4ad · PAR-PELO-TURNO · verificador · origem=Code
 
 RESUMO: bloqueia 4 | fila 3 | proximo: corrigir a classificação do TXT e provar as duas portas com decisão de HE pendente de relavra | onde: app/folha/management/commands/regerar_txt_dominio.py:139
 
