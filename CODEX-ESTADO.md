@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 06:01** · publicado em **14/12/2026 06:01** (UTC-3)
+> Ultima resposta processada: **14/12/2026 06:01** · publicado em **15/12/2026 04:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 14/12 06:01 · sessao f6c98c540383 · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
@@ -1374,7 +1374,7 @@ Os três patches passaram em `git apply --check` na raiz da cópia. A execução
          return f'{decisao.motivo}:{decisao.rc.relative_to(ac.raiz)}'
 ```
 
-## 14/12 04:38 · sessao 0ded17f988a5 · ACORDA-NA-PORTA-USO · leitura · origem=Code
+## 14/12 04:38 -- HISTORICO (mais de 24 h) · sessao 0ded17f988a5 · ACORDA-NA-PORTA-USO · leitura · origem=Code
 
 RESUMO: achado (CONTINUAR) | proximo: ligar o laudo à devolução de B, unificar o veredito de C e restaurar a conferência no GO | onde: bin/colher_rc.py:182
 
