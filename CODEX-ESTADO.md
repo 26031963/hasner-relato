@@ -1,6 +1,6 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **14/12/2026 06:01** · publicado em **15/12/2026 05:00** (UTC-3)
+> Ultima resposta processada: **14/12/2026 06:01** · publicado em **15/12/2026 05:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
 ## 14/12 06:01 · sessao f6c98c540383 · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
@@ -977,7 +977,7 @@ Os testes existentes mantêm seus esperados. A falta de código já permitia o l
 
 Validei a sintaxe dos quatro arquivos, o `git diff --check` e casos isolados em memória. A suíte Django com banco, os REDs na base, os mutantes pelas portas e a paridade de 08–10 ficam [nao verificado]. A certificação cabe ao Code e ao opus verificador. [nao verificado]
 
-## 14/12 05:09 · sessao 6fb0e0a35013 · COBPARC-FUROS-LEITOR-PARCIAL · construtor · origem=Code
+## 14/12 05:09 -- HISTORICO (mais de 24 h) · sessao 6fb0e0a35013 · COBPARC-FUROS-LEITOR-PARCIAL · construtor · origem=Code
 
 RESUMO: achado | proximo: Code rodar os casos pela porta real e certificar os mutantes | onde: app/folha/causas.py:147
 
@@ -1065,7 +1065,7 @@ A sondagem em memória passou os mesmos 34 testes puros antes e depois e reprodu
      elif fases and (furos or fase_parcial):
 ```
 
-## 14/12 05:08 · sessao 5ed16d4224ff · PAR-PELO-TURNO · leitura · origem=Code
+## 14/12 05:08 -- HISTORICO (mais de 24 h) · sessao 5ed16d4224ff · PAR-PELO-TURNO · leitura · origem=Code
 
 RESUMO: reduzir | bloqueia 10 | fila 0 | proximo: retirar o desconto novo de pausa curta e fechar a admissão por par | onde: app/ponto/services/fechamento.py:487
 
