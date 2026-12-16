@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 19:17** · publicado em **16/12/2026 19:19** (UTC-3)
+> Ultima resposta processada: **16/12/2026 19:25** · publicado em **16/12/2026 19:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 19:25 · sessao 92b7b2c94588 · - · - · origem=Ronald (tmux)
+
+- **Vagas e lease.** Abertura e revalidação usam `vagas_codex` do blob de `main`, com universo de quatro definido pelo titular. Na cópia, a configuração traz N=4 e meta de 30 s. Os flocks da vaga e da worktree são a autoridade. `vaga.k.json` e `vagas.log` registram o que aconteceu. `SEM_VAGA` é rc 75 tanto por falta de vaga elegível quanto por N+1 no universo inteiro. `MESMA_WT` é rc 2 por contenção do inode da worktree, mesmo com outra vaga livre. A meta, o gate e o slot podem devolver rc 75 com motivos distintos, e a M6 volta a conferir pausa, N e lease antes do GO. `bin/codex_vagas.conf:1-2`, `.claude/skills/codex-e-agentes/SKILL.md:47-58`, `bin/codex_admissao.py:54-70`, `bin/codex_admissao.py:194-269`, `bin/codex_pergunta.sh:556-565`, `bin/codex_pergunta.sh:670-751`, `bin/codex_pergunta.sh:915-969`, `bin/codex_pergunta.sh:1025-1058`.
+- **Portão.** Com outra vaga viva, o wrapper recusa com rc 2 `PORTAO` por janela fechada 06:00–07:30, `/health/` sem 200 em 5 s, latência acima de p95, medidas ausentes ou inválidas ou lançador legado sem lease de worktree. `bin/acorda.py` extrai e executa as próprias funções do wrapper e lê seu status, e chama a verificação mesmo sem um teste prévio `vivas > 0`. O teste de equivalência deve passar pelos dois chamadores e preservar a âncora enquanto a ACORDA depender dela. `.claude/skills/codex-e-agentes/SKILL.md:53-56`, `bin/codex_pergunta.sh:711-734`, `bin/codex_health.sh:5-13`, `bin/acorda.py:116-131`, `bin/acorda.py:147-184`.
+- **LIMITE.** O wrapper procura indícios no stderr ou em linhas de eventos de erro do JSONL somente com rc diferente de 0 e 124. O append bem-sucedido em `limite.log` precede o rc 75. A falha do append rende rc 3. O construtor converte 2 ou 75 brutos sem evidência em 1 `FALHA_EXECUCAO`. O disjuntor lê o texto do RELATO sobre `rc 75` ou falha para a exceção sonnet de leitura/censo/sonda. O ESTADO lê o log, e os selos conferem exit status, marcador, trilha e quantidade de invocações. `bin/codex_pergunta.sh:1143-1168`, `CLAUDE.md:285-287`, `bin/disjuntor.py:3949`, `bin/disjuntor.py:4051-4084`, `bin/codex_limite_estado.py:21-45`, `bin/gerar_estado.py:257-260`, `bin/tests/test_codex_limite.sh:30-64`, `bin/tests/test_codex_n_vagas.sh:710-715`.
+- **Sonda e anexos.** `--sonda` encaminha um único caminho ao envelope, cujo modo padrão é prod. `--sombra` pertence ao helper, e `SONDA_ARVORE` muda o código montado, mantendo a seleção de banco. O envelope tem efeitos de infraestrutura mesmo com role leitora, o que justifica mantê-lo fora do runner sobre cópias. Falha de envelope, nomes ou raspagem rende rc 4 antes do Codex. O corte de 300.000 bytes incide sobre a saída agregada após raspar, sem rc próprio. O wrapper verifica arquivo regular e caminho resolvido, enquanto o raspador decodifica UTF-8 estrito. Isso recusa bytes inválidos em UTF-8 e deixa binários compatíveis com UTF-8 fora de uma guarda geral. `bin/codex_pergunta.sh:114-121`, `bin/codex_pergunta.sh:162-165`, `bin/codex_pergunta.sh:551`, `bin/codex_pergunta.sh:832-839`, `bin/codex_pergunta.sh:872-884`, `bin/sonda_leitura.sh:55-71`, `bin/sonda_leitura.sh:93-105`, `bin/sonda_leitura.sh:115-194`, `bin/sonda_leitura.sh:225-249`, `bin/raspar_publico.py:23-40`, `bin/tests/test_codex_sonda.sh:105-122`.
+- **Leitores de trilha.** O selo confronta `CODEX_RESULTADO` com exit status. A própria regra do marcador só vale depois da instalação do trap do construtor. O ESTADO lê `vagas.log`; o vigia cruza JSON e flock sob a meta; a ACORDA lê `r.rc`; a triagem toma o lock da resposta e confere `.id` com o hash da resposta. Consumidor operacional do marcador inteiro [nao verificado]. `bin/tests/prova_codex_pergunta_real.sh:85-90`, `bin/codex_pergunta.sh:463-476`, `bin/codex_pergunta.sh:547-548`, `bin/codex_vagas_estado.py:22-53`, `bin/rc_sem_colher.py:735-763`, `bin/acorda.py:81-107`, `bin/disjuntor.py:1580-1609`.
+
+## 16/12 19:24 · sessao bcac5587bfcb · - · - · origem=Ronald (tmux)
+
+- `CODEX_OBRA` vazio e `CODEX_PAPEL` vazio ou fora dos cinco valores dão rc 2 antes de chamar o Codex, após as verificações anteriores do CLI, caminhos e REF. `bin/rito.py` monta o comando de chamada, `bin/disjuntor.py` examina as atribuições da invocação e o Stop prova o censo pelo processo vivo e seu ambiente. Consumidor direto desse rc precoce [nao verificado]. `.claude/skills/codex-e-agentes/SKILL.md:16-20`, `bin/codex_pergunta.sh:121-144`, `bin/rito.py:70-83`, `bin/disjuntor.py:2961-2976`, `bin/hook_stop_fila1.py:867-907`.
+- `--anexo` ausente, caminho não regular ou `realpath` falho dá rc 2. Sonda e anexos são concatenados em ordem, com cabeçalhos, e raspados como UTF-8 estrito. Falha na lista de nomes, no envelope ou no raspador dá rc 4. A guarda de binário é indireta pela decodificação. O código aceita entrada decodificável até que outra regra a recuse. O teto silencioso é `head -c 300000` sobre a soma já raspada. `ANEXO-ENXUTO` julga a volta e o basename no pre-tool. O registro ANEXO-CORTADO substitui a proposta de rc 4 por conduta de dividir acima do teto. `bin/codex_pergunta.sh:115,163-165,872-884,911`, `bin/raspar_publico.py:20,28-40`, `bin/disjuntor.py:2993-2999`, `app/docs/BACKLOG.md:3332`.
+- O rc 4 chega ao `fim` de `chamadas.log` após `ini`; não há `.rc` dessa chamada nessa fase porque fd 7 ainda não foi adquirido. `codex_limite_estado.py` lê o rc de `fim` para exibição. Consumidor automático específico de rc 4 [nao verificado]. `bin/codex_pergunta.sh:803-820,857-858,872-884,980-993`, `bin/codex_limite_estado.py:49-68,82-89`.
+- A trava exclusiva `<resposta>.lock` cobre a publicação e os sidecars. Abertura append via diretório preso, com `O_NOFOLLOW`, validação de regularidade/inode e rejeição de hardlink. O antigo `-L` junto à abertura foi retirado por redundância com a checagem do FD. A triagem toma `LOCK_SH|LOCK_NB` e devolve seu próprio rc 4 quando não pode examinar a volta. `bin/codex_pergunta.sh:193-219,973-993`, `bin/disjuntor.py:1580-1611`, `.claude/skills/cura-e-selos/SKILL.md:47-49`.
+- `r.md` novo pode já estar publicado quando inventário ou executor falha. `.id` velho sai antes do executor e só nasce em sucesso com resposta promovida, SHA e inode conferidos. Falha de promoção, saída ausente com rc 0 ou falha de `.id` leva a rc 3. A triagem exige `.id`, papel verificador e SHA do arquivo. O confere de aval exige adicionalmente `ini`/`fim` com `fim` rc 0 e prova temporal e textual. `bin/codex_pergunta.sh:1012-1018,1092-1107,1145-1170,1171-1183`, `bin/disjuntor.py:1562-1569,1603-1611,3491-3522,3543-3570`.
+- `.rc` só no construtor se a chamada publicou `ini` e tomou a trava. Publica `chamada=<id> rc=N fim=<hora>` após a linha `fim`, por temporário e `mv -fT`. Falha vira 3 `FALHA_TRILHA` e tenta retirar `.id`. Falha tardia no próprio `.rc` pode deixar a linha `fim` anterior com outro rc. `rc_sem_colher` lê o número e o conteúdo/mtime com uma abertura. `acorda.py` e a leitura de consumo exigem primeiro token `rc=0` ou `0`, portanto aguardam o `r.rc` da sessão para essa cadeia. `bin/codex_pergunta.sh:98,800-829`, `bin/rc_sem_colher.py:219-222,229-261,313-315,406-410`, `bin/acorda.py:81-82,93-105`, `bin/disjuntor.py:3929-3932`.
+- Na equivalência em cópias, cobrir os limiares de 299999/300000/300001 bytes já raspados, múltiplos anexos ordenados, invalidade UTF‑8, corte multibyte, falha de raspagem, respostas antigas, contenção com triagem, substituição tardia de inode e E/S das duas trilhas. Manter as relações entre id de chamada, JSONL, `.rc`, PID, tempos e SHA. O Stop e ANEXO-ENXUTO também reconhecem a invocação do wrapper, de modo que a comparação deve cobrir esses consumidores. `bin/codex_pergunta.sh:796-829,872-884,973-1018,1171-1183`, `bin/tests/test_codex_pergunta.sh:688,748-821,1321`, `bin/tests/test_disjuntor.sh:2288-2290`, `bin/hook_stop_fila1.py:871-907`, `bin/disjuntor.py:2961-2999`.
+
+## 16/12 19:24 · sessao 17d46af6cf59 · - · - · origem=Ronald (tmux)
+
+- **Papéis e construtor.** A skill exige obra/papel, cópia por `git archive` para os quatro papéis de leitura e escrita exclusiva do construtor em `app/` e `bin/`. O inventário recusa caminhos proibidos, a remoção da cópia é conduta do Code sob `flock -n`, e `LEASE_PERDIDA` impede aproveitar ou remover a cópia. `.claude/skills/codex-e-agentes/SKILL.md:16-21`, `.claude/skills/codex-e-agentes/SKILL.md:36-47`.
+- **Censo e inventário.** O wrapper lê qualquer rc diferente de zero do `--censo` e o converte em rc 2 antes da vaga. A política histórica e a vigência atual estão distintas. A cláusula permite parte da pétrea em obras novas sujeitas ao pouso do instrumento, mas a cópia avaliada mantém o bloqueio nestes caminhos. `bin/codex_pergunta.sh:669`, `bin/tests/test_codex_pergunta.sh:262`, `bin/tests/test_codex_pergunta.sh:278`, `app/docs/LAPIDES.md:959`, `CLAUDE.md:293-305`, `app/docs/CORTES.md:681-682`.
+- **Leitores das regras.** O disjuntor extrai as tags de `PROIBIDOS` e compila o bloco `JUIZ-FECHADA` do wrapper para decidir abertura de construtor opus. A ACORDA extrai `_recusa_portao` e `_portao` e lê o zero do subprocesso da guarda. São dependências do código do wrapper que a comparação em sombra deve conservar. `bin/disjuntor.py:3991-4030`, `bin/disjuntor.py:4100-4116`, `bin/acorda.py:116-131`.
+- **APROVA-DIFF.** O wrapper protege `final/` como saída do Codex. O disjuntor compila `FRONTEIRA-FINAL`, autoriza a escrita do laudo pelo verificador final da própria obra e, no merge com caminhos guardados, exige o digest em laudo regular de cada obra. O rc 5 pertence ao B3 e o hook de commit o converte em rc 1. `bin/codex_pergunta.sh:168-188`, `bin/disjuntor.py:2470-2500`, `bin/disjuntor.py:2503-2589`, `bin/disjuntor.py:2628-2688`, `bin/commit_msg.sh:39-41`.
+- **Leitores de sinais.** Triagem lê `.id`, valida SHA e usa a `.lock` do wrapper com `LOCK_SH|LOCK_NB`. A conferência de aval liga `r.md`, `.id`, `ini` e `fim` rc 0 pela chave da chamada, mtime e ID do aval nos 240 caracteres iniciais raspados. O juiz de espera interpreta `.rc`, a ACORDA exige zero para a etapa seguinte, e o painel lê rc de `chamadas.log`. `bin/disjuntor.py:1562-1610`, `bin/disjuntor.py:3490-3578`, `bin/rc_sem_colher.py:219-220`, `bin/acorda.py:81-105`, `bin/codex_limite_estado.py:63-89`.
+- **Casos para equivalência em cópia.** Os selos do wrapper já descrevem arquivos livres e proibidos, selos novos/editados/apagados/esvaziados, rota de symlink, inventário ilegível, HEAD alterado, APROVA-DIFF por obra, digest errado, nomes em bytes, identidade com cauda e fronteira resolvida. `bin/tests/test_codex_pergunta.sh:487-542`, `bin/tests/test_codex_pergunta.sh:1004-1060`, `bin/tests/test_wrapper2_lista_fechada.sh:119-209`. Execução dos selos e equivalência observada [nao verificado].
+
+## 16/12 19:23 · sessao 666b36736ceb · O10-D-PERMUTA-RECIPROCA · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: decidir a ordem de travas entre edição, troca e permuta | onde: app/ponto/portas/celula.py:703
+
+Na main, `editar_dia` trava o colaborador em `app/ponto/portas/celula.py:703` e depois a célula em `app/ponto/portas/celula.py:712`. A obra exige a ordem inversa em `trocar_plantao` e `permutar_plantoes`, e o teste sela a sequência carta → célula → colaborador. `bdbff7c4a:app/ponto/portas/celula.py:754`, `bdbff7c4a:app/ponto/portas/celula.py:1016`, `bdbff7c4a:app/ponto/tests/test_o10d_permuta_reciproca.py:394`.
+
+Com as duas ordens, uma edição e uma troca sobre a mesma célula podem ficar esperando pela trava que a outra tomou. Alinhar a ordem exige mudar o comportamento de um dos lados. Impasse em execução [nao verificado]. `app/ponto/portas/celula.py:703`, `bdbff7c4a:app/ponto/portas/celula.py:754`.
+
+Parei pela decisão 3 antes de aplicar o diff. Suítes, RED e mutantes [nao verificado].
 
 ## 16/12 19:17 · sessao 1878388454df · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -257,124 +294,4 @@ O **RED-CERTO** falhou na base e passou na cura em memória. O mutante que resta
 
 A catraca mediu **55 → 55** derivações. Quatro das seis verificações selecionadas passaram em memória. As duas de registro exato ficaram vermelhas porque a projeção passou de `apurar_por_fatia` para `_batidas_com_dia`. O registro `DIVIDA_DIA_DA_BATIDA` continua com **48 entradas**. Testes com banco e suíte completa [nao verificado]. [test_medida_turno_do_par.py:135](/home/ronald/wt-codex-par-pelo-turno-181207/app/core/tests/test_medida_turno_do_par.py:135) · [test_medida_turno_do_par.py:547](/home/ronald/wt-codex-par-pelo-turno-181207/app/core/tests/test_medida_turno_do_par.py:547) · [test_medida_turno_do_par.py:569](/home/ronald/wt-codex-par-pelo-turno-181207/app/core/tests/test_medida_turno_do_par.py:569) · [test_contract_no_batida_date.py:446](/home/ronald/wt-codex-par-pelo-turno-181207/app/ponto/tests/test_contract_no_batida_date.py:446) [nao verificado]
 
-## 16/12 18:20 · sessao 895ca96a35ab · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: verde | bloqueia 0 | proximo: Code rodar O85, aprovação individual e mypy | onde: app/ponto/services/fechamento.py:219
-
-- **O85.** A fixture agora congela 12/11 às 20h em São Paulo, 23h UTC do mesmo dia. A base dava 13/11 em UTC. Os dois testes com banco ficam [nao verificado]. `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:113–148`
-- **TXT sem banco.** O recorte passou a buscar o import antes do `with` e executa a classificação e a conferência dentro do trecho transacional. Os dois testes passaram. Em memória, retirar `abertos_gravados` derrubou o teste do carimbo, e suprimir a recusa da HE derrubou o teste que exige zero chamadas a `count()`. `app/folha/views.py:136,209–261` · `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:54–81`
-- **Razão da sobra.** O dublê compartilhado recebeu `marcas_da_borda_he=()`. Os quatro testes afetados passaram, com `_hoje` extraído da fonte para rodar o C11 sem Django. Retirar o campo do dublê reproduziu os quatro `AttributeError`. `app/ponto/tests/test_razao_sobra_fechamento.py:115–118` · `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:552` · `app/chamados/veredito_lavrado.py:95–104`
-- **Aprovação individual.** O mock intercala a entrega uma vez, na classificação do fechamento lido. As chamadas seguintes seguem a função real. O ensaio do callback em memória reproduziu a recursão da base e confirmou uma única intercalação na cópia. O teste com banco fica [nao verificado]. `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:306–360` · `app/ponto/views.py:1528–1530`
-- **Catraca.** A contagem caiu de **57 para 55**. As três verificações da catraca e os três MORDE passaram em memória. Na comparação com a base, a fatia de **12/11** reteve as mesmas seis batidas de **11 a 13/11**. As cargas esparsas devolveram as mesmas células de **09 a 16/11** e a janela ampliada do juiz foi **10 a 15/11** nas duas versões. O ensaio detectou os mutantes que usam os extremos da consulta para carregar células ou limitam o juiz a `ini/fim`. `app/ponto/services/fechamento.py:219–259,462–470` · `app/core/tests/test_medida_turno_do_par.py:511,537,567,644,787,926`
-- **Mypy.** A única alteração no motor foi anotar `pares_admitidos` na própria linha. O executável está ausente no ambiente local, então o resultado do mypy fica [nao verificado]. `app/ponto/motor_calculo_v2.py:2892` · `app/core/tests/test_contract_mypy.py:19–26`
-
-## 16/12 18:11 · sessao 2b4c63e7f58d · PAR-PELO-TURNO · leitura · origem=Code
-
-RESUMO: vermelho | bloqueia 0 | proximo: corrigir os dublês, revisar os dois B1 da borda e obter o diagnóstico completo do mypy | onde: app/ponto/tests/test_par_pelo_turno_v6_volta15.py:117, app/ponto/services/fechamento.py:231, app/core/tests/test_contract_mypy.py:23
-
-## Candidata e vizinhos
-
-### O85 — dois testes de classe (c), relógio da fixture [nao verificado]
-
-Ambos caem em `assertEqual(DIA, self.vinculo.data_fim)`. O esperado era **12/11/2026** e o gravado foi **13/11/2026**. A fixture congela `12/11 às 22h −03`, que corresponde a `13/11 às 01h UTC`. A view passa `datetime.date.today()` ao serviço, que persiste a data recebida. Fixar o relógio do teste num horário que caia em 12/11 nos dois fusos permite chegar aos asserts de O85. O ajuste fica na fixture, fora do motor. `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:31` · `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:113–124` · `app/escala/views.py:283` · `app/colaboradores/services/vinculo.py:842`
-
-| Teste | Resultado que o erro impediu de medir | [nao verificado]
-|---|---|
-| `test_o85_recebe_as_marcas_do_par_herdado_que_foi_creditado` | No 12×36 encerrado no feriado de 12/11, com `20h–00h` e `05h–09h`, o vão de 5 h permite a herança. O teste espera **480 min** no mensal, **480/0 min** nas diárias de 12 e 13/11 e os quatro IDs nas marcas julgadas. Valores efetivos [nao verificado]. `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:113–115,127–143` · `app/ponto/motor_calculo_v2.py:2937–2943` · `app/ponto/services/fechamento.py:608–613` |
-| `test_controle_o85_conserva_quatro_horas_sem_vinculo` | Com `20h–00h` e `08h–12h`, o vão de 8 h deixa o segundo par no dia sem vínculo. O teste espera **480 min** no mensal e **240/240 min** nas diárias de 12 e 13/11. Valores efetivos [nao verificado]. `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:113–115,127–148` · `app/ponto/motor_calculo_v2.py:2906–2908` · `app/ponto/services/fechamento.py:1254–1258,1279–1308` |
-
-### TXT sem banco — dois testes de classe (c), recorte AST [nao verificado]
-
-Os dois recebem `StopIteration` em `_executar_ato`. O teste procura um `ImportFrom` de `ponto.services.fechamento` **dentro** do `with` transacional. Na cópia, esse import está antes do `with`. O recorte termina antes de executar a classificação ou a conferência. `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:51–65` · `app/folha/views.py:136,209–216`
-
-- `test_RED_carimbo_txt_le_turnos_gravados_em_ambos_os_sentidos` esperava travas `{1: (), 2: ('turno_aberto',), 3: ()}`, todos com status `entra` e uma consulta de carimbo com `[1]`. Valores efetivos [nao verificado]. `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:68–73`
-- `test_RED_conferencia_he_bloqueia_antes_de_contar_o_carimbo` esperava a resposta sentinela da recusa e zero chamadas a `count()`. A cópia põe a recusa antes de `_apv.count()`. A execução desse trecho pelo teste [nao verificado]. `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:75–78` · `app/folha/views.py:250–261`
-
-### Razão da sobra — quatro testes de classe (c), dublê incompleto [nao verificado]
-
-O `SimpleNamespace` que dubla `apurar_por_fatia` omite `marcas_da_borda_he`. O contrato real de `_Apuracao` fornece `()` por padrão, e o fechamento lê o campo diretamente. O valor visto pelos quatro testes foi `AttributeError` antes da gravação. O ajuste é completar o dublê compartilhado. `app/ponto/tests/test_razao_sobra_fechamento.py:115–127` · `app/ponto/services/fechamento.py:105,1189`
-
-| Teste | Esperado que ficou sem avaliação | [nao verificado]
-|---|---|
-| `test_exportada_sem_guarda_avisa_com_turnos_antes_e_depois` | Gravar `0` e emitir um aviso ao DP para `1:2026-11` com `pago 1 -> devido 0`. `app/ponto/tests/test_razao_sobra_fechamento.py:140–146` |
-| `test_exportada_sem_guarda_com_mensal_igual_nao_avisa` | Gravar `0` sobre `0` e manter a lista de avisos vazia. `app/ponto/tests/test_razao_sobra_fechamento.py:153–154` |
-| `test_grava_so_o_turno_que_a_sobra_nao_cobre` | Gravar `1` turno aberto. `app/ponto/tests/test_razao_sobra_fechamento.py:176–180` |
-| `test_RED_batida_sem_foto_veta_o_mesmo_turno_ao_gravar_e_exibir` | Obter `(0, 0, 0, False)` para gravado, tela, PDF e calendário. O escritor levanta o erro antes do assert da tupla. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:552–556` |
-
-### Aprovação individual — classe (c), mock reentrante
-
-`test_aprovacao_individual_preserva_mensal_e_diaria_depois_da_entrega` recebe `RecursionError`. A view chama a classificação com `fechamentos=[_lido]`. O `side_effect` intercepta a chamada, recalcula e dispara `regerar_txt_dominio --aplicar`. No ramo elegível, o comando chama o mesmo mock com `fechamentos=gravados`, o que dispara o comando de novo. O ponto do ajuste é limitar a intercalação à classificação da aprovação. O assert esperava `ok=True`, HE50 de **4 h no mensal e 2 h em cada diária**, status aprovado pelo autor e `[400]` na rubrica `0150` do TXT. Valores finais [nao verificado]. `app/ponto/views.py:1528–1530` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:319–339,344–355` · `app/folha/management/commands/regerar_txt_dominio.py:117–118,150–155`
-
-### Catraca — duas falhas da medição real e três falhas no cenário de mutação
-
-O registro congela **55** derivações. Na cópia, `_contexto_da_fatia_he.carregar` e `_contexto_da_fatia_he.julgar` têm duas chamadas `data_local(...timestamp)` cada, fora do registro congelado. Elas delimitam a carga e a janela entregue ao juiz. O detector B1 conta essas chamadas pela forma da expressão. A medição sustenta a alteração no inventário. Um dia de jornada ou valor financeiro errado por causa dessas chamadas fica [nao verificado]. A catraca exige revisar a alta na origem. `app/core/tests/test_medida_turno_do_par.py:135,314–316,499–505` · `app/ponto/services/fechamento.py:224–239,248–256` · `app/core/medida_turno_do_par.py:217–226,425–428`
-
-| Teste | Classe e causa | [nao verificado]
-|---|---|
-| `test_CATRACA_linhas_reais_congeladas_exigem_registro_no_mesmo_commit` | **(d)**. `assertEqual` esperava o dicionário congelado e recebeu outro. A diferença visível inclui `_contexto_da_fatia_he.carregar/B1: 2`, ausente no registro. Diff integral do anexo [nao verificado]. `app/core/tests/test_medida_turno_do_par.py:314–316,553–569` · `app/ponto/services/fechamento.py:231–232` |
-| `test_CATRACA_numeros_exatos_e_registro_no_mesmo_commit` | **(d)**. `assertLessEqual` recebeu **57** contra limite **55**, com `derivacoes_de_dia SUBIU`. O contrato estrutural falhou. Erro de cálculo pela regra [nao verificado]. `app/core/tests/test_medida_turno_do_par.py:135,499–505,537–549` |
-| `test_MORDE_candidato_amplo_novo_e_publicado_sem_travar_a_catraca` | **(c)**. O mutante usa a cópia real como base. A catraca trava em **57 ≤ 55** antes de conferir `civil` em B2 e `adaptador` em A2. Esperava passar a catraca e encontrar os dois candidatos. `app/core/tests/test_medida_turno_do_par.py:502,514–535,787–793` |
-| `test_MORDE_chamada_morta_no_juiz_exige_registro_da_composicao` | **(c)**. A mesma base trava em **57 ≤ 55**. Esperava passar a catraca numérica, encontrar `novo` na composição do juiz e obter a exceção de composição com `MESMO commit`. `app/core/tests/test_medida_turno_do_par.py:502,523–535,644–651` |
-| `test_MORDE_numero_curado_pede_registro_no_mesmo_commit` | **(c)**. O subteste reduz **57 para 56**. A comparação com **55** ainda dá `SUBIU`, e `assertRaisesRegex` esperava `MESMO commit`, a mensagem de uma baixa. Com a base registrada, a redução simulada seria **55 para 54**. `app/core/tests/test_medida_turno_do_par.py:135,499–505,926–932` |
-
-### Mypy — classe (d), diagnóstico truncado
-
-`test_mypy_zero` viu **código de saída 1** e esperava **0**. As cinco linhas visíveis em `turnos.py` são notas `annotation-unchecked`. O assert imprime apenas os sufixos de stdout e stderr, e o trace colado termina nas notas. O diagnóstico que causou o retorno 1, seu arquivo de origem e a atribuição à volta 15 ficam [nao verificado]. `app/core/tests/test_contract_mypy.py:19–26` · `app/ponto/turnos.py:1694,1711–1712,1817–1818`
-
-## RED histórico de v6.14c em x_4
-
-Para os 17 nomes do RED histórico, x_4 traz a lista de falhas. O assert que efetivamente caiu, a exceção e o valor visto naquele hash ficam **[nao verificado]**. A classe histórica é **(d)**. Estes são os esperados localizáveis na cópia lida. `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:62,91,136,145,150,199,220,243` · `app/ponto/tests/test_par_pelo_turno_v6_volta15_portas.py:136,158,173,180,199,242,256,272,282`
-
-| Teste | Esperado na cópia | [nao verificado]
-|---|---|
-| `test_quatro_pares_pertencem_a_novembro_antes_do_recorte` | Quatro pares no dia do corte, **5.100 min em novembro e 0 em dezembro**. `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:62–78` |
-| `test_borda_sem_fecho_preserva_lavras_e_abre_uma_discussao_ao_dp` | Zero colaboradores processados nos dois POSTs, **4 h** no mensal e na diária, uma discussão de borda ao DP. `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:91–111` |
-| `test_o85_recebe_as_marcas_do_par_herdado_que_foi_creditado` e `test_controle_o85_conserva_quatro_horas_sem_vinculo` | Vigência até 12/11, diárias de **480/0** e **240/240 min**, respectivamente. `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:124,127–148` |
-| `test_sim_da_gestao_preserva_o_marco_do_c9_com_saida_desativada` | **1.020 min** trabalhados, ponta pendente de **360 min** e, após o sim, HE50/HE100 de **120/240 min**, com base de **660 min**. `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:150–173` |
-| `test_vazio_na_madrugada_nao_prorroga_o_noturno` | Noturno de relógio **90/0 min** por par, **102,86 min** legais na diária e **1,71 h** no mensal. `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:192–202` |
-| `test_pausa_curta_preserva_o_desconto_financeiro_da_jornada_ate_seis_horas` | **300 min** trabalhados, **60/0 min** de HE50/HE100 e **0 min** de desconto. `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:209–222` |
-| `test_post_reapura_a_foto_quando_a_gestao_relavra_antes_da_escrita` | HE100 do mensal e da diária passa de **8/8 h a 0/0 h** e termina em **0/0 h**. `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:243–263` |
-| `test_regerador_recusa_matricula_que_so_entra_na_apuracao_ate_relavra` e `test_post_recusa_matricula_que_so_entra_no_gravado_ate_relavra` | Recusa por `divergem`, sem emissão enquanto as matrículas divergirem. `app/ponto/tests/test_par_pelo_turno_v6_volta15_portas.py:126–129,136–163` |
-| `test_post_recusa_sem_foto_quando_rubrica_gravada_esta_fora_do_catalogo` e `test_regerador_recusa_sem_foto_quando_rubrica_gravada_esta_fora_do_catalogo` | Recusa com `1 colaborador(es) sem resposta`, sem emissão. `app/ponto/tests/test_par_pelo_turno_v6_volta15_portas.py:173–187` |
-| `test_retry_recupera_novo_do_regerador_que_a_tela_ja_substituiu` | POST com valor **100**, `OSError` simulado na publicação e retry `IDENTICO` recuperando o `NOVO` de valor **50**. `app/ponto/tests/test_par_pelo_turno_v6_volta15_portas.py:199–220` |
-| `test_post_avisa_dp_uma_vez_mesmo_recusando_o_txt` e `test_aplicar_avisa_dp_uma_vez_mesmo_recusando_o_txt` | Recusa por falta de resposta, um aviso ao DP mesmo com retry e lavras preservadas. `app/ponto/tests/test_par_pelo_turno_v6_volta15_portas.py:232–270` |
-| `test_aviso_da_pessoa_isenta_sobrevive_a_recusa_no_registro` e `test_aviso_da_pessoa_isenta_sobrevive_ao_layout_recusado_no_aplicar` | Aviso ao DP sobrevive à `Recusa final do registro` no POST e ao `CommandError` de `rubrica inválida` no `--aplicar`. `app/ponto/tests/test_par_pelo_turno_v6_volta15_portas.py:272–292` |
-
-Nenhuma falha da candidata ou dos vizinhos demonstrou classe **(a)** ou justificou corrigir esperado financeiro por classe **(b)**. Os ajustes identificados ficam nos testes, fora dos pontos de intervenção do motor. Usei a tabela 2 reproduzida em x_6. O arquivo indicado em `logs/PAR-PELO-TURNO/lei_v6_9a/x_04_gabarito_e_tabela_2.md:41–63` e os resultados após os ajustes ficam [nao verificado]. `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:124` · `app/ponto/tests/test_razao_sobra_fechamento.py:115–118` · `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:53–59` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:319–339`
-
-## 16/12 18:09 · sessao 65480c5f4210 · ACORDA-NA-PORTA-USO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: repetir a volta em cópia limpa | onde: bin/tests/test_volta_intermediaria_rc.sh:10
-
-A volta deve ser descartada pelo rito (`rc 3`). Usei `TMPDIR` dentro de `bin/` e o selo criou arquivos temporários `.log` e `.bak` ignorados pelo Git. O `trap` removeu esses arquivos ao encerrar. `.gitignore:10,35` `bin/tests/test_volta_intermediaria_rc.sh:10–11,29–30,48`
-
-O diff de `x_2` ficou aplicado aos quatro arquivos, sem trechos omitidos por dependência de ACORDA, colheita ou trilha. `bin/volta_intermediaria.sh:15–101` `bin/suite.sh:269–277,362,849` `bin/suite_impacto.py:296–306` `bin/tests/test_volta_intermediaria_rc.sh:24–128`
-
-- **RED na base:** a referência inexistente devolveu `1`, deixou o log sem `VOLTA_INFRA` e chamou a suíte simulada. Com a cura, devolveu `71`, gravou `VOLTA_INFRA` e pulou a suíte. `bin/volta_intermediaria.sh:49–69,87–100` `bin/tests/test_volta_intermediaria_rc.sh:24–36`
-- **Mutante:** acrescentei `ruff_rc == 71` à condição de vermelho em uma cópia do script. A asserção falhou porque a volta devolveu `1` e gravou `VOLTA_VERMELHA`, mesmo com a suíte pulada. `bin/tests/test_volta_intermediaria_rc.sh:71–82`
-
-O selo local passou com consultas Git em leitura e preparação da fixture simulada. A suíte real, a certificação do Code e do Opus e o efeito em produção ficam [nao verificado]. `bin/tests/test_volta_intermediaria_rc.sh:13–22,94–128`
-
-O commit com `LEI-AKITA` ficou pendente pela proibição explícita de `git commit` no brief. [nao verificado] [nao verificado]
-
-## 16/12 18:09 · sessao 1c104f1c45c8 · API-RETIDOS-ROTULO · construtor · origem=Code
-
-RESUMO: verde | proximo: certificação pelo Code e pelo Opus | onde: app/api/views_mensageria.py:229
-
-- **API.** Frota, foto da empresa e consulta ao vivo voltaram a publicar a rescisão em `bloqueios`. Ela continua em `modulo_proprio`, fora da contagem de `retidos`. `app/api/views_mensageria.py:229`, `:280`, `:292`
-- **Backfill.** A rota do dia só indica quando consultar o app. A exclusão exige que a própria pergunta esteja entre as pendentes e tenha a ação `Responder`. No teste misto, A sai e B continua candidata à reabertura. `app/chamados/management/commands/backfill_fio_morto_e4b.py:91` `app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:83`
-
-**RED-CERTO.** Os dois testes novos falharam por asserção na base `15604d825` e passaram com a correção. Os mutantes em memória reproduziram as mesmas falhas:
-
-- Restaurar o filtro `FORA_DA_CONTA` em `bloqueios` da frota derrubou `nao_sao_pendencia_rescisao` de `1` para `0`. O teste chamou `prontidao_da_folha` real com dublês de cache e cliente HTTP. `app/api/tests/test_prontidao_folha_rotulos.py:90` `mensageria/nucleo/ferramentas.py:1289`
-- Substituir a condição por pergunta pela rota `porta_app` do dia fez a lista de candidatas voltar de `[31]` para `[]`. `app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:83`
-
-Passaram **16 testes dos dois arquivos com dublês** e **52 testes do E4B sem banco**. Integração via Django e suíte completa [nao verificado]. `app/api/tests/test_prontidao_folha_rotulos.py:18` `app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:24` `app/chamados/tests/test_e4b_classe_e_memoria.py:1`
-
-**Commit pendente.** A regra da volta veda `git commit`. Linha preparada conforme `CLAUDE.md:59`: [nao verificado]
-
-```text
-LEI-AKITA: origem=classificar_export e C19, testemunha=prontidao_da_folha e consulta_do_app, RED=ressalva de rescisao e oferta por pergunta, quem-mais-le=mensageria/eval/tarefa_do_dia, juizes novos=0, padrao=Single Source of Truth
-```
-
-_3346 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3350 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -1,3 +1,6 @@
+PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (contexto cheio 16/12 19:24; jobs destacados com rc em arquivo: PAR recorte_v6_16 (7b1c25fb4, verde abre verif_v6_16a/b), ACORDA recorte_vp2 (verde abre verif_vp2), O10-D lei_ordem_j1 (Codex leitura, ordem de trava), ESMERIL fatia3_mapa, COBPARC recorte_c11, API recorte_c5; JUSTIFICATIVA no ar 076f44eb1; proximo passo de cada obra no PROXIMO.md dela)
+RESPONDIDA por juncao_j1/brief.md (19:24; censo com arquivo:linha, construtor rodou): PAREI: censo-O10-D-PERMUTA-RECIPROCA | espera Codex
+
 RESPONDIDA por clear_auto (19:18): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (contexto cheio 16/12 19:16; jobs destacados com rc em arquivo: PAR construtor_v6_16e, COBPARC recorte_c11, API recorte_c5, JUSTIFICATIVA inteira_j1b; ACORDA vp3 8ed3d868f commitada, proximo recorte_vp sobre a main (molde recorte_volta_propria) e verif_vp2; proximo passo de cada obra no PROXIMO.md dela)
 RESPONDIDA por COLHE-AUTO (19:00): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (contexto cheio 16/12 18:51; jobs destacados com rc em arquivo: API recorte_c4, JUSTIFICATIVA leitura_relogio, ACORDA medida_selos_teto, COBPARC recorte_c10; PAR v6_16d = 686ad600d, proximo recorte_v6_16; proximo passo de cada obra no PROXIMO.md dela)
 AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
@@ -5801,6 +5804,16 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 19:13 colhido ACORDA-NA-PORTA-USO construtor_vp2/r.rc (19:12 rc=0): verde, timeout 124/137 de selo de host sai 71/VOLTA_INFRA e o selo de impacto exige o 71 da volta propria (81 testes de impacto rc=0 em copia temporaria; Git real [nao verificado]); commitada 263ec2459. DESPACHO ACORDA-NA-PORTA-USO: construtor_vp3 -> Codex (teto unico 900 s, o maior medido 704 s; cura o bloqueio unico do verif_j19).
 - 19:14 colhido PAR-PELO-TURNO recorte_v6_16/r.rc (19:13 rc=1): candidata 293 com 1 ERROR (test_par_pelo_turno_v6_volta6.py:357, ExportacaoDominio.DoesNotExist; o duble durante_classificacao reescrito na v6_16 074c39beb); vizinhos 1937 OK; RED 16 FAIL (morde); mutantes nao rodaram (candidata vermelha). DESPACHO PAR-PELO-TURNO: construtor_v6_16e -> Codex (so o teste; producao intocada).
 - 19:16 colhido ACORDA-NA-PORTA-USO construtor_vp3/r.rc (19:15 rc=0): verde, TETO_SELO_HOST=900 unico (a excecao 420 do censo sai); RED 300 na base e mutante 900->300 caem. Commitada 8ed3d868f.
+- 19:22 colhido PAR-PELO-TURNO construtor_v6_16e/r.rc (19:17 rc=0): so o teste (test_par_pelo_turno_v6_volta6.py:330), o duble fornece o item elegivel durante o regerador e a asercao da entrega sobe ao pre_save; ruff limpo; commitada 7b1c25fb4 na copia 181207. recorte_v6_16 relancado com H novo (rodada anterior em recorte_v6_16/v1); verif_v6_16a/b com hash e delta novos.
+- 19:22 colhido JUSTIFICATIVA-ADMIN-FORA-DA-PORTA inteira_j1b/r.rc (19:18 rc=0): Ran 20290 OK (skipped=95, expected failures=28), recibo 1216190203_a5ccdc0f, CERTIFICA rc=0 oom=0. A falha da inteira_j1 nao repetiu (ordem da suite, main). Mao unica (ponto/admin.py): DESPACHO JUSTIFICATIVA-ADMIN-FORA-DA-PORTA: opus final -> opus (verificador, final/laudo_j1.md).
+- 19:20 ACORDA-NA-PORTA-USO recorte_vp2 lancado (aval PAR-TXT-O10D-RUNNER-1612-1825 item 2, 2a vaga): vp3 8ed3d868f na copia 181502 sobre a main f14150f0b; candidata test_volta_intermediaria_rc.sh + test_suite_impacto.py, RED com os 4 bin/ da base, mutante TETO 900->300, volta intermediaria; verde abre verif_vp2.
+- 19:21 DESPACHO O10-D-PERMUTA-RECIPROCA: juncao_j1 -> Codex construtor (aval PAR-TXT-O10D-RUNNER-1612-1825 item 4; bdbff7c4a sobre f14150f0b, 6 conflitos so em ponto/portas/celula.py, ours=main theirs=obra; PROXIMO.md aberto em logs/O10-D-PERMUTA-RECIPROCA). Load 3,4 antes da rajada.
+- 19:21 DESPACHO ESMERIL-DA-FABRICA: fatia3_mapa -> Codex leitura (aval PAR-TXT-O10D-RUNNER-1612-1825 item 5, vaga ociosa; so mapa e contrato, nada em bin/ vivo).
+- 19:22 colhido JUSTIFICATIVA-ADMIN-FORA-DA-PORTA opus final (agente verificador): APROVADO arvore=782d6cb8e | bloqueia 0 | fila 3 (logs/JUSTIFICATIVA-ADMIN-FORA-DA-PORTA/final/laudo_j1.md). Fila: F1 SET_NULL de aprovada_por ao excluir User (anterior, esmeril); F2 test_retratada_um_jeito.py:238 intermitente na main (aparece tambem na arvore 91034b8aa da API, sem a obra); F3 comentario de ponto/admin.py:4-7 ('quatro entidades'). Item 2 do verif_c1 sai (base.log mostra o efeito). Sem reprovacao na obra: B3 nao armado.
+- 19:23 POUSO JUSTIFICATIVA-ADMIN-FORA-DA-PORTA pouso_j1 lancado (molde pouso_j1 da DP-LOTE: merge --no-ff de a5ccdc0f2 sobre f14150f0b, cmp contra a copia wt-justadmin-j1-180421, deploy --sem-migrate, revert se recusar).
+- 19:24 colhido JUSTIFICATIVA-ADMIN-FORA-DA-PORTA pouso_j1/r.rc (19:23 rc=0): NO AR, merge 076f44eb1 (tree = a5ccdc0f2), deploy --sem-migrate, migrate_pendente=0, health=200.
+- 19:24 colhido O10-D-PERMUTA-RECIPROCA juncao_j1/r.rc (19:23 rc=0): bloqueia 1, nada aplicado (DECISAO 3): ordem de trava -- main editar_dia colaborador->celula (celula.py:703,712), obra carta->celula->colaborador (bdbff7c4a celula.py:754,1016; teste :394). DESPACHO O10-D-PERMUTA-RECIPROCA: lei_ordem_j1 -> Codex leitura (LEI-PELO-CODEX: ordem da casa pela lei viva; decide quem se adapta).
+- 19:22 O10-D-PERMUTA-RECIPROCA juncao_j1: 1a volta recusou o nome da copia (wt-codex-o10-d-...), 2a o censo sem arquivo:linha (PAREI censo no topo); brief com censo arquivo:linha e relancado.
 - DESPACHO API-RETIDOS-ROTULO: construtor_c1 -> Codex construtor
 - DESPACHO API-RETIDOS-ROTULO: construtor_c2 -> Codex construtor (PUXADA, so teste)
 - DESPACHO PAR-PELO-TURNO: construtor_v6_15a -> Codex construtor
@@ -10534,6 +10547,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**16/12 19:23:31 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6861f438e3 (179 car., na trilha privada)
+
+**16/12 19:22:22 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7888583ba8 (87 car., na trilha privada)
+
+**16/12 19:22:05 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:9a329f9ee9 (49 car., na trilha privada)
 
 **16/12 19:09:38 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:42b3cef532 (134 car., na trilha privada)
 
