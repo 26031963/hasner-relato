@@ -5836,6 +5836,16 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 20:13 colhido API-RETIDOS-ROTULO construtor_c7/r.rc (20:09 rc=0): 7 testes passam a esperar responder_no_app; segue commit e recorte.
 - 20:13 colhido COBPARC-FUROS-LEITOR-PARCIAL construtor_c12/r.rc (20:12 rc=0): a condicao do realizado muda resposta (entrada sem par em folga parcial); teste novo, codigo igual; segue commit e recorte.
 - 20:14 API c7 = e8887bdb8, recorte_c7 (RED e 3 mutantes) no ar; COBPARC c12 = f7447036f, recorte_c12 no ar; verde abre o verificador de cada uma.
+- 20:16 colhido PAR-PELO-TURNO recorte_v6_17/r.rc (20:09 rc=1): RED vermelho como devia; cairam 2 testes da porta do export que pediam o veto ao ensaio (test_porta_do_export.py:781 e :881), regra que a triagem mudou. Testes ajustados, 29 de 29 verdes; v6.17d = 60a210787; recorte_v6_17d no ar, verde abre os verificadores a e b.
+- 20:16 colhido ESMERIL-3B-ORQUESTRADOR-1612-2012 r.rc (20:15 rc=0): vermelho, 4 divergencias respondidas por lei escrita (logs/avais/ESMERIL-3B-ORQUESTRADOR-1612-2012/r.md).
+- 20:16 DECIDIDO PELA LEI PARADA 3: divergencia que a lei escrita responde se corrige e se registra; ao chat vai o aviso | contestavel
+- 20:16 DECIDIDO PELA LEI PARADA 3 (c), RAIAS 3 e CODEX 2: a 3b automatiza so os passos mecanicos ja armados; aceite do RED, triagem de laudo, opus final e as devolucoes do juiz da espera continuam acordando a sessao | contestavel
+- 20:16 DECIDIDO PELA LEI LEI-AKITA 8: 62% sai; vale 276 turnos e 1,208 ponto de cota nas janelas abertas por COLHE-AUTO (72,8% de 18:09 a 19:48), que contam todo o trabalho da janela, nao so a colheita | contestavel
+- 20:16 DECIDIDO PELA LEI INSTRUMENTO-SO-COM-EFEITO: o pronto da 3b leva tambem um LANCADO de volta real na trilha da ACORDA, com hora | contestavel
+- 20:16 colhido API-RETIDOS-ROTULO recorte_s1/r.rc (20:14 rc=0): parte 1 com RED vermelho e volta verde; inteira_s1 no ar.
+- 20:16 PAR-PELO-TURNO: anexos dos verificadores passavam de 300.000 bytes; delta sem os testes (estao na arvore) e trava de tamanho nos dois lancadores.
+- 20:18 colhido ESMERIL-DA-FABRICA fatia3b_contrato/r.rc (20:17 rc=0): contrato entregue (logs/ESMERIL-DA-FABRICA/fatia3b_contrato/r.md), 4 fatias: recibo e relogio; vez, falha e morte; RED e laudo antes da inteira; corte do envelope. Aval corrigido em reconferencia; construtor depois do pouso da ACORDA-NA-PORTA-USO.
+- 20:18 colhido API-RETIDOS-ROTULO inteira_s1/r.rc (20:16 rc=2): motivo escrito fora da forma aceita, suite nao rodou; relancada.
 - 20:02 colhido O10D-RESPOSTAS-V2-1612-2000 r.rc (20:02 rc=0): confere VERMELHO, 1 divergencia (efeito da carta permuta na folha) -> volta ao Ronald; construtor_j3 nao abre. O resto fechou: cartas fora da regra 2, tela do admin na fatia 2, ordem dos avisos espera, sem documento, rejeitada.
 - 20:01 colhido PAR-PELO-TURNO construtor_v6_17a/r.rc (20:01 rc=0): achado = falta rodar com banco; A1, A2 e A3 curados, commit b9ee5bbd4 (copia 195701); motor so no trecho liberado; 3 mutantes caem em memoria; espera a 17b.
 - 19:59 colhido PAR-PELO-TURNO construtor_v6_17c/r.rc (19:58 rc=0): verde, B2 curado em lavrar_retrato_folha.py:80, commit a23ce4046 (copia 195703); RED e mutante caem em memoria; com banco [nao verificado]; espera 17a e 17b para juntar.
