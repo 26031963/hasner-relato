@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 18:20** · publicado em **16/12/2026 18:24** (UTC-3)
+> Ultima resposta processada: **16/12/2026 18:40** · publicado em **16/12/2026 18:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 18:40 · sessao 2736335fba0d · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: vermelho | bloqueia 1 | proximo: Code revisar os registros congelados da catraca | onde: app/core/tests/test_medida_turno_do_par.py:547
+
+A alteração ficou em `fechamento.py`. A geometria inicial e as batidas extras usam `_batidas_com_dia`. A carga de células e feriados usa os dias devolvidos para a primeira e a última marca, com um dia de margem em cada ponta. [fechamento.py:219](/home/ronald/wt-codex-par-pelo-turno-181207/app/ponto/services/fechamento.py:219) · [fechamento.py:230](/home/ronald/wt-codex-par-pelo-turno-181207/app/ponto/services/fechamento.py:230) · [fechamento.py:363](/home/ronald/wt-codex-par-pelo-turno-181207/app/ponto/services/fechamento.py:363)
+
+Na sonda sem banco da fatia de **12/11**, a base e a cura carregaram as mesmas células de **09 a 16/11** e os mesmos feriados da fixture, em **09, 11, 12, 14 e 16/11**. O juiz recebeu a janela de **10 a 15/11** e a fatia reteve as mesmas seis batidas de **11 a 13/11**. O recorte coincide com o anexo `x_1`; a execução direta da v6_15 fica [nao verificado]. [fechamento.py:240](/home/ronald/wt-codex-par-pelo-turno-181207/app/ponto/services/fechamento.py:240) · [janelas.py:61](/home/ronald/wt-codex-par-pelo-turno-181207/app/ponto/janelas.py:61)
+
+O **RED-CERTO** falhou na base e passou na cura em memória. O mutante que restaurou `map(data_local, instantes)` nas extras ignorou o dia devolvido pela autoridade e carregou **09–11/11** quando o teste exigia **08–10/11**. O mutante que restaurou a conversão direta no lote separado da geometria também morreu, pois gravou no cache o dia do timestamp. Na sonda esparsa, usar os extremos da consulta fez a carga pedir também **08/11**. [fechamento.py:237](/home/ronald/wt-codex-par-pelo-turno-181207/app/ponto/services/fechamento.py:237) · [fechamento.py:364](/home/ronald/wt-codex-par-pelo-turno-181207/app/ponto/services/fechamento.py:364) [nao verificado]
+
+A catraca mediu **55 → 55** derivações. Quatro das seis verificações selecionadas passaram em memória. As duas de registro exato ficaram vermelhas porque a projeção passou de `apurar_por_fatia` para `_batidas_com_dia`. O registro `DIVIDA_DIA_DA_BATIDA` continua com **48 entradas**. Testes com banco e suíte completa [nao verificado]. [test_medida_turno_do_par.py:135](/home/ronald/wt-codex-par-pelo-turno-181207/app/core/tests/test_medida_turno_do_par.py:135) · [test_medida_turno_do_par.py:547](/home/ronald/wt-codex-par-pelo-turno-181207/app/core/tests/test_medida_turno_do_par.py:547) · [test_medida_turno_do_par.py:569](/home/ronald/wt-codex-par-pelo-turno-181207/app/core/tests/test_medida_turno_do_par.py:569) · [test_contract_no_batida_date.py:446](/home/ronald/wt-codex-par-pelo-turno-181207/app/ponto/tests/test_contract_no_batida_date.py:446) [nao verificado]
 
 ## 16/12 18:20 · sessao 895ca96a35ab · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -1127,92 +1139,4 @@ Os testes existentes mantêm seus esperados. A falta de código já permitia o l
 
 Validei a sintaxe dos quatro arquivos, o `git diff --check` e casos isolados em memória. A suíte Django com banco, os REDs na base, os mutantes pelas portas e a paridade de 08–10 ficam [nao verificado]. A certificação cabe ao Code e ao opus verificador. [nao verificado]
 
-## 14/12 05:09 -- HISTORICO (mais de 24 h) · sessao 6fb0e0a35013 · COBPARC-FUROS-LEITOR-PARCIAL · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar os casos pela porta real e certificar os mutantes | onde: app/folha/causas.py:147
-
-A guarda da órfã agora usa o mesmo juiz que seleciona as parciais elegíveis. Quando o leitor entrega `tipo_dia='folga'`, a ata declarou folga ou a célula tem `trabalha=False`. O juiz reconhece os dois casos, então basta consultá-lo. O RED pela porta confere a folga coberta como `ausencia`, com `trabalha=False` e a órfã lavrada. Espera `indeterminado`, 1 previsto, 1 furo, 1 parcial com período e 1 dia com batida sem marco. Na mesma janela sem a órfã, espera `adesao_zero`. `app/folha/causas.py:47` `app/folha/causas.py:147` `app/escala/services/leitor_celula.py:527` `app/chamados/juizes.py:520` `app/folha/tests/test_causas.py:746`
-
-**Rota de (i)**
-
-1. O ciclo intermitente devolve folga ao gerador. O teste gera a célula e usa `editar_dia` com `so_se_folga=True` para gravar `trabalha=True`. `app/escala/models.py:948` `app/ponto/portas/celula.py:1038` `app/ponto/portas/celula.py:711` `app/ponto/portas/celula.py:728` `app/folha/tests/test_causas.py:618`
-2. O teste cria a declaração, anexa o documento e aprova o período pela porta de ausência. Sem batida no dia editado, a grade pula a abertura posicional e o overlay registra a cobertura parcial. O cartório lavra o tipo, os minutos e a cobertura. `app/folha/tests/test_causas.py:495` `app/folha/tests/test_causas.py:623` `app/escala/utils.py:1691` `app/escala/utils.py:1923` `app/escala/utils.py:1342` `app/ponto/services/cartorio.py:773` `app/ponto/services/cartorio.py:800`
-3. Para a variante com órfã, o teste registra uma batida na folga do vínculo anterior. A grade atribui a sobra à data civil, o cartório a lavra e o leitor a entrega ao classificador. O teste espera `sem_escala` sem órfã e `sem_previsao_escala` com órfã, ambos com 1 previsto e 0 furos. `app/folha/tests/test_causas.py:625` `app/escala/utils.py:1963` `app/escala/utils.py:1981` `app/ponto/services/cartorio.py:780` `app/escala/services/leitor_celula.py:551` `app/folha/tests/test_causas.py:640`
-
-O legado recebeu a correção no comentário de `dias_trocados`. Os dois testes foram renomeados conforme suas asserções. `app/folha/causas.py:106` `app/folha/tests/test_causas.py:397` `app/folha/tests/test_causas.py:787`
-
-A sondagem em memória passou os mesmos 34 testes puros antes e depois e reproduziu `falta_real` na base e `indeterminado` com a cura. As duas execuções pela porta real e a suíte com banco ficam [nao verificado]. `app/folha/tests/test_causas.py:49` `app/folha/tests/test_causas.py:116` `app/folha/tests/test_causas.py:601` `app/folha/tests/test_causas.py:746`
-
-**Mutantes de `app/folha/causas.py`**
-
-1. Voltar ao rótulo `folga` produz `falta_real` na sondagem. O teste que deve matar o mutante pela porta é `test_orfa_em_folga_coberta_por_parcial_impede_falta_real`. `app/folha/tests/test_causas.py:746`
-
-```diff
-@@ -144,7 +144,7 @@
-     cls = (regua or {}).get('classe')
-     fases = {data for data in previstos if dias[data].get('sem_ancora')}
-     fase_parcial = fases & parciais
--    orfa_em_folga = any(_dia_sem_trabalho_pelo_juiz(dias[data]) for data in orfas)
-+    orfa_em_folga = any(dias[data].get('tipo_dia') == 'folga' for data in orfas)
- 
-     if not previstos or (not com_previsao and not sem_apuracao_previstos):
-         causa = 'sem_previsao_escala' if orfas else 'sem_escala'  # (i)
-```
-
-2. Retirar a guarda de (viii) também produz `falta_real` na sondagem. O mesmo teste pela porta exige `indeterminado`. `app/folha/tests/test_causas.py:769`
-
-```diff
-@@ -162,7 +162,7 @@
-         (dias[data].get('minutos_realizados') or 0) > 0 for data in previstos
-     ):
-         causa = 'sem_furo'  # (vii)
--    elif furos_sem_sinais and not orfa_em_folga:
-+    elif furos_sem_sinais:
-         causa = 'falta_real'  # (viii)
-     else:
-         causa = 'indeterminado'  # (ix)
-```
-
-3. Fixar (i) em `indeterminado` fez o teste em memória falhar. O caso novo pela porta exige as duas causas de escala. `app/folha/tests/test_causas.py:219` `app/folha/tests/test_causas.py:601`
-
-```diff
-@@ -147,7 +147,7 @@
-     orfa_em_folga = any(_dia_sem_trabalho_pelo_juiz(dias[data]) for data in orfas)
- 
-     if not previstos or (not com_previsao and not sem_apuracao_previstos):
--        causa = 'sem_previsao_escala' if orfas else 'sem_escala'  # (i)
-+        causa = 'indeterminado'  # (i)
-     elif cls in DA_REGUA:
-         causa = DA_REGUA[cls]  # (ii)
-     elif furos_sem_sinais == previstos and not orfas and not fase_parcial:
-```
-
-4. Retirar o teto de (vi) fez `test_dia_previsto_sem_ata_precede_orfa_em_folga` falhar. Com três dias com órfã, o mutante devolveu `orfa_isolada`. O teste exige `indeterminado`. `app/folha/tests/test_causas.py:204`
-
-```diff
-@@ -156,7 +156,7 @@
-         causa = 'escala_fase_nao_declarada'  # (iv)
-     elif not furos and (cadastro_apagado or sem_apuracao_previstos):
-         causa = 'indeterminado'  # (v)
--    elif not furos and 1 <= len(orfas) <= 2:
-+    elif not furos and orfas:
-         causa = 'orfa_isolada'  # (vi)
-     elif not furos and not orfas and any(
-         (dias[data].get('minutos_realizados') or 0) > 0 for data in previstos
-```
-
-5. Pular (ii) fez `test_regua_e_sem_ancora_precedem_adesao_zero_na_parcial` falhar. O mutante devolveu `escala_fase_nao_declarada`. O teste exige `escala_fase_deslocada`. `app/folha/tests/test_causas.py:155`
-
-```diff
-@@ -148,8 +148,6 @@
- 
-     if not previstos or (not com_previsao and not sem_apuracao_previstos):
-         causa = 'sem_previsao_escala' if orfas else 'sem_escala'  # (i)
--    elif cls in DA_REGUA:
--        causa = DA_REGUA[cls]  # (ii)
-     elif furos_sem_sinais == previstos and not orfas and not fase_parcial:
-         causa = 'adesao_zero'  # (iii)
-     elif fases and (furos or fase_parcial):
-```
-
-_3330 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3331 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
