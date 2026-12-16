@@ -1,7 +1,106 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 20:03** · publicado em **16/12/2026 20:07** (UTC-3)
+> Ultima resposta processada: **16/12/2026 20:15** · publicado em **16/12/2026 20:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 20:15 · sessao c6b79dd72713 · - · - · origem=Ronald (tmux)
+
+- `rito.py` valida e imprime o comando de abertura, delega a colheita ao escritor existente e manda a sessão executar o próximo. Sua espera roda a `ESPERA_UNICA` e devolve a ação à sessão. `bin/rito.py:41-47,50-83,94-101,115-125`
+- A sessão confere os achados do verificador, registra classe, motivo e destino. B3 recebe só procedimento confirmado por chamada, com `.id`, SHA e trava compartilhada. O limiar é uma reprovação final ou três voltas Codex procedentes. Fila e improcedência entram como `descartado`. `.claude/skills/cura-e-selos/SKILL.md:35-57`, `bin/disjuntor.py:151-154,1580-1628,1854-1875`
+- LACO compara arquivo de `onde:` e contagem em dois verificadores, ou os mesmos testes vermelhos na inteira de duas voltas. Sem prova não dispara. Quando dispara, segura o construtor até a sessão conferir e aplicar a decisão do Codex leitura. `CLAUDE.md:212-225` [nao verificado]
+- RED-CERTO exige conferência do motivo e do mutante pela sessão. Toda alteração pétrea exige mão única, opus final completo e `APROVA-DIFF` no diff do pouso. Para obra pós-0950, a guarda da cópia ainda depende de pousar a mudança do wrapper/disjuntor/selo antes de aceitar o diff no Codex. `.claude/skills/codex-e-agentes/SKILL.md:21-36`, `CLAUDE.md:293-307`, `bin/disjuntor.py:2464-2475,2549-2578`
+- Um run por banco continua pelas portas existentes. A volta intermediária devolve `1` para vermelho, `75` para sem vez, `3` quando a suíte não rodou, e escreve `.log`, `.porque`, `.fim`. A inteira de pouso roda pela própria cópia e a prova vincula job e SHA. `CLAUDE.md:171-174`, `bin/volta_intermediaria.sh:63-106`, `bin/suite.sh:863-896`, `.claude/skills/suite-e-pistas/SKILL.md:15-25,46`
+- `COLHE-AUTO` pede colher, despachar vagas na ordem e rearmar espera. `RETOMA-VAGA` aparece oferecendo vaga e acionando despacho; o despertador externo aparece no registro, a implementação viva fica [nao verificado]. `app/docs/PROMPTS.md:3795,3896,3899,3907`, `app/docs/BACKLOG.md:2169,2465`
+- Para o corte, o `rc 4` e a listagem de nomes/tamanhos são proposta mínima fundamentada na tentativa anterior, substituída por só registrar e dividir. O aval enviado reinscreve o achado na ESMERIL. `bin/codex_pergunta.sh:873-884`, `app/docs/PROMPTS.md:3914-3915`, `app/docs/BACKLOG.md:3332`, `x_aval.txt:1`
+- As cinco linhas `COLHE-AUTO` visíveis antes de 19:48 somam 276 turnos, dos quais 18 sub, e 1.208 pontos de `%COTA`; a janela visível semiaberta soma 333 turnos e 1.659 pontos. O denominador dos 62% do aval fica [nao verificado]. `x_veraval_antes.txt:2-10`, `x_veraval_fonte.txt:38-47`
+- Uma janela auxiliar de `disjuntor.py:3991-4120` passou do alvo por dez linhas. Leitura apenas. [nao verificado]
+
+## 16/12 20:15 · sessao 5e241ff054df · - · - · origem=Ronald (tmux)
+
+- A sessão colhe com `rito.py colheita`, que usa `colher_rc.colher`, lê o rc do produtor e devolve `proximo=executar-proximo`. O escritor valida a marca V6 por obra, caminho e mtime, toma `lanca.lock` e publica `PROXIMO.md` antes da marca no RELATO. A abertura do rito só imprime o comando. A espera só grava a prova e devolve `proximo=colher`. (`bin/rito.py:41-83`, `bin/rito.py:94-101`, `bin/colher_rc.py:86-134`, `bin/colher_rc.py:137-168`)
+- A espera pergunta ao juiz no começo e volta a perguntar a cada 5 s quando há `.rc` recente. Juiz 3 significa pendência. Juiz 1 é defeito. O teto de 300 s encerra a espera com sucesso de transporte. O rc verde consumido ou com plano fresco elegível fica fora. Falta de `r.rc` pode deixar a trava pendurada, pois o ramo exige arquivo existente. OCIOSA só protege a cabeça da raia elegível após 600 s. (`bin/disjuntor.py:3918-3932`, `bin/rc_sem_colher.py:383-411`, `bin/rc_sem_colher.py:630-675`, `bin/rc_sem_colher.py:799-825`, `bin/rc_sem_colher.py:892-926`, `app/docs/BACKLOG.md:1526`)
+- Stop valida prova no RELATO e `ESPERANDO`, aplica B4/orçamento, respeita estacionadas e só avisa por borda da fila. B3 bloqueia o merge. (`bin/hook_stop_fila1.py:1842-1928`, `bin/hook_stop_fila1.py:1931-1971`)
+- COLHE-AUTO é recebido como aval de colher tudo, despachar pela ORDEM VIVA e rearmar a espera. RETOMA-VAGA vem documentado como despertador e deu despacho de construtor. O cron histórico do host aponta para `/home/ronald/despertador/acorda_code.sh`, fora da cópia. Código literal de emissão e condições exatas [nao verificado]. (`app/docs/PROMPTS.md:3795`, `app/docs/PROMPTS.md:3896`, `app/docs/PROMPTS.md:3899`, `app/docs/PROMPTS.md:3907`, `app/docs/RELATO.md:2493`, `app/docs/RELATO.md:9129`)
+- A sessão continua dona do motivo certo do RED, da confirmação de todo achado, da triagem B3 e da aplicação da decisão de LAÇO. A 3b pode consumir aceite já conferido e vinculado ao resultado. Sem prova, devolve divergência. O LAÇO requer mesmo arquivo `onde:` e contagem sem queda ou os mesmos testes vermelhos na inteira por duas voltas. Sem prova, fica suspenso e nenhum construtor abre durante o LAÇO confirmado. (`app/docs/BACKLOG.md:2539`, `.claude/skills/cura-e-selos/SKILL.md:41-50`, `CLAUDE.md:211-220`)
+- As cinco linhas COLHE-AUTO anteriores à linha 19:48 somam 276 TURNOS, 18 SUB e 1,208 %COTA. Frente a 1,659 %COTA da janela semiaberta, são 72,8%. A linha iniciada às 19:48 acrescenta 0,327 e avança 19 minutos, o que dá 60,8% se incluída. Os 62% do aval ficam [nao verificado] com o recorte fornecido. A fonte agrega todo uso de assistente, inclusive SUB, até o próximo aval ou o teto de 60 min. (`x_veraval_antes.txt:1-11`, `x_veraval_fonte.txt:18-43`, `x_aval.txt:1`)
+
+## 16/12 20:12 · sessao d83e454bda46 · COBPARC-FUROS-LEITOR-PARCIAL · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code rodar o teste com a base, o mutante e o recorte | onde: app/folha/tests/test_causas.py:833
+
+Sim, a condição muda a resposta. O montador do intermitente casa uma entrada sozinha, a cobertura parcial preserva essa célula e o realizado fica em zero sem par fechado. O leitor entrega a hora e o zero juntos. [escala/utils.py:1691](escala/utils.py#L1691), [escala/utils.py:1352](escala/utils.py#L1352), [ponto/turnos.py:716](ponto/turnos.py#L716), [escala/services/leitor_celula.py:549](escala/services/leitor_celula.py#L549)
+
+Acrescentei o teste pela mesma porta da c11, com a folga parcial e outra parcial furada. A regra (iii) dá `adesao_zero`, com 1 dia previsto e 1 furo. A alteração ficou no teste. [folha/tests/test_causas.py:833](folha/tests/test_causas.py#L833), [folha/causas.py:160](folha/causas.py#L160)
+
+Na prova em memória, a asserção passou com a base. O mutante remove `minutos_realizados > 0` da alternativa que aceita célula com hora. Com ele, a mesma asserção falhou com `falta_real`, 2 dias previstos e 2 furos. O `TestCase` completo pelo vigia e o recorte ficam [nao verificado]. [folha/causas.py:51](folha/causas.py#L51), [folha/tests/test_causas.py:845](folha/tests/test_causas.py#L845)
+
+## 16/12 20:10 · sessao f6d9a19def2f · O10D-EFEITO-PERMUTA-1612-2008 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: decidir se a carta fica em Ausencia com filtro na origem ou em registro documental próprio | onde: app/ponto/services/fechamento.py:911
+
+**Não existe efeito neutro no cadastro.** O catálogo e `TipoAusencia` oferecem só `abona`, `desconta` e `suprime`. `bloqueia_ponto=False` deixa a carta fora do aviso de batida. As células trocadas gravam o dia cedido como folga e o assumido como trabalho. (`app/ponto/catalogo/ausencias.py:44,326`, `app/ponto/models.py:575,589`, `app/ponto/services/aviso_da_batida.py:79`, `app/ponto/portas/celula.py:865`)
+
+**Carta aprovada com um quarto efeito hipotético `neutro`, `parcial=False` e leitores intactos**
+
+| Leitor | Dia cedido | Dia assumido | Linha que decide |
+|---|---|---|---|
+| Precedência | **Sim.** `permuta` ganha da folga na faixa `atestado`. | **Sim.** Ganha do trabalho. O campo `era_dia_previsto` continua vindo da célula. | `app/ponto/precedencia.py:46,79,363,381,396–407` |
+| Grade | **Sim.** Troca `folga` por `ausencia`. | **Sim.** Troca `trabalho` por `ausencia`. Nos dois dias limpa células e órfãs. | `app/escala/utils.py:1310,1332–1345,1379–1381` |
+| Fechamento | **Não** no previsto do motor, que já era folga. | **Sim.** O quarto valor cai no `!= DESCONTA` e retira o dia do previsto do motor. | `app/ponto/services/fechamento.py:904–912,940–943` |
+| Abono pela grade | **Não** em minutos de abono numa folga com zero previsto. | **Sim**, se faltar realizado. `tipo_dia='ausencia'` abona a diferença entre previsto e realizado, inclusive com efeito `neutro`. | `app/ponto/services/dia_pago.py:422–436`, `app/ponto/services/fechamento.py:1306–1310` |
+| Exportação 8792 e 8932 | **Não** com `neutro`. `desconta` entra na 8792 e `abona` entra na 8932. | **Não** com `neutro`. As duas rubricas usam o mesmo filtro por tipo e aprovação, sem testar o previsto da célula. | `app/folha/export.py:87–92,169–181,193–205` |
+| `efeito_ausencia` | **Não** diretamente. | **Não** diretamente. Só `ABONA` justifica e só `SUPRIME` retira o previsto neste serviço. O mapa escolhe uma carta por dia antes desse teste e pode encobrir outra ausência se houver sobreposição. | `app/ponto/services/efeito_ausencia.py:48–65`, `app/ponto/turnos.py:2832–2833,2897–2899,2925–2927` |
+| Crédito parcial | **Não.** | **Não.** Exige tipo pago e cobertura parcial. | `app/ponto/services/credito_parcial.py:29–31` |
+| Motor, pela alimentação do fechamento | **Não** no ramo de falta, abono e DSR, pois o dia já era folga. | **Sim.** Recebe o previsto filtrado e deixa de apurar falta nesse dia se estiver sem trabalho. | `app/ponto/services/fechamento.py:942–951`, `app/ponto/motor_calculo_v2.py:2888–2904` |
+| Espelho/PDF | **Sim.** Muda ícone e palavra do dia. | **Sim.** Mesma regra. O quarto efeito cai em `ABONADO` e a palavra sai com “(abonado)”. | `app/ponto/services/espelho.py:325–331,868–873,895`, `app/ponto/services/dia_decidido.py:278,403–404,479–482,523–528`, `app/relatorios/pdf_espelho.py:625–626` |
+| Lâmpadas, aviso e pergunta | **Não** há lâmpada a mudar na folga sem marcos. **Não** há novo aviso nem cobrança normal de furo. | **Sim** nas lâmpadas e na pergunta. A ata dispensa marcos apagados e a cobertura integral pode calar a cobrança. **Não** há novo aviso ao registrar a batida. | `app/ponto/services/cartorio.py:872–884`, `app/chamados/juizes.py:522,544–546`, `app/chamados/services/materializacao.py:83–87`, `app/ponto/services/aviso_da_batida.py:79` |
+
+**Divergência.** Semente, catálogo e faixa não neutralizam a carta. A precedência inclui toda ausência não rejeitada e a cobertura da folha inclui toda aprovada. `FORA_DO_8932` resolve só essa rubrica. Para manter a carta em `Ausencia`, é preciso autorizar a exclusão na origem dos fatos do dia e na cobertura que alimenta a folha, hoje protegida pelo aval. (`x_aval.txt:1`, `app/ponto/precedencia.py:273–279,381`, `app/ponto/turnos.py:2613–2616,2897`, `app/ponto/services/fechamento.py:894`, `app/folha/export.py:198`)
+
+**Pergunta.** A carta deve **(a)** ficar em `Ausencia`, autorizando o filtro documental nos pontos de origem que alimentam jornada, folha e cobrança, ou **(b)** ir para um registro documental próprio, revendo a exigência de `Ausencia.tipo='permuta'`? (`x_aval.txt:1`, `app/ponto/precedencia.py:381`, `app/ponto/turnos.py:2613–2616`)
+
+**Menor encaixe se for (a).** Além do filtro, acrescentar o efeito em `TipoAusencia.EFEITO_CHOICES` e `permuta` em `Ausencia.TIPO_CHOICES`. Incluir `permuta` no catálogo de fallback e no cadastro ativo por nova migration com `AlterField` para os dois campos e semente `RunPython` idempotente após a `0080`. O encaixe da carta é dia único, anexo obrigatório, sem bloqueio e sem parcial. O agrupamento do catálogo também precisa de rótulo próprio, pois hoje todo efeito diferente de `abona` aparece como “desconta ou suprime”. (`app/ponto/models.py:575–592,604,665,753`, `app/ponto/catalogo/ausencias.py:87,278,314–323`, `app/ponto/migrations/0052_seed_tipoausencia.py:30–47`, `app/ponto/migrations/0070_alter_ausencia_tipo.py:19`, `app/ponto/migrations/0080_alter_tipoausencia_exige_documento.py:4`)
+
+Mudam as asserções dos três efeitos, da partição e dos grupos em `app/ponto/tests/test_catalogo_ausencias.py:18,39,56`, e a fábrica da O10-D em `app/ponto/tests/test_o10d_permuta_reciproca.py:75`, que hoje herda carta `declaracao` em espera de `app/ponto/tests/test_o10b_editar_dia_troca.py:106`. Os selos de paridade dos choices, da semente e da API já enumeram suas fontes e devem passar com o cadastro novo. (`app/ponto/tests/test_catalogo_ausencias.py:10–16`, `app/ponto/tests/test_cadastro_tipo.py:14–18`, `app/api/tests/test_api_ausencias_tipos.py:46–51`)
+
+Hash Git, execução dos testes e efeito observado em produção [nao verificado]. [nao verificado]
+
+**CENSO FECHADO deste ponto**
+
+leitores:
+
+- app/ponto/catalogo/ausencias.py:267,293 e app/ponto/models.py:854 — efeito vigente
+- app/ponto/turnos.py:2608,2651,2832,2897 e app/ponto/precedencia.py:79,381 — cobertura e precedência
+- app/escala/utils.py:1310 e app/escala/services/leitor_celula.py:525,541 — grade e ata
+- app/ponto/services/ausencia.py:176 e app/ponto/services/fechamento.py:904,1307 — insumo e fechamento
+- app/ponto/services/dia_pago.py:430 e app/folha/export.py:140,169,193 — abono de grade e rubricas
+- app/ponto/services/efeito_ausencia.py:48,59 e app/ponto/services/credito_parcial.py:30 — efeitos e crédito
+- app/ponto/motor_calculo_v2.py:1187,2888 — pontualidade, falta, abono e DSR
+- app/ponto/services/espelho.py:597,603,326,1114 e app/ponto/services/dia_decidido.py:403,523 — espelho e palavra
+- app/ponto/services/aviso_da_batida.py:79, app/ponto/services/cartorio.py:872, app/chamados/juizes.py:522,544 e app/chamados/services/materializacao.py:83 — aviso, lâmpadas e pergunta
+
+escritores:
+
+- app/ponto/migrations/0052_seed_tipoausencia.py:33 e app/ponto/services/ausencia.py:1957,1959 — semente e cadastro
+- app/ponto/services/ausencia.py:666,776,1132 e app/ponto/tests/test_o10b_editar_dia_troca.py:107 — cartas e aprovação
+- app/ponto/portas/celula.py:731,740,867,1161 — células trocadas
+- app/ponto/services/cartorio.py:773,880,2183,2386 e app/ponto/portas/celula.py:1742,1757 — ata, lâmpadas e precedência
+- app/ponto/services/fechamento.py:1386 e app/ponto/services/dia_pago.py:395 — fechamento e lavratura por dia
+
+## 16/12 20:09 · sessao fd8cc7f5538d · API-RETIDOS-ROTULO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir o RED e os mutantes, seguido do opus verificador | onde: app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:19
+
+Atualizei sete arquivos de teste do censo para `responder_no_app` por instância. Na revalidação, a oferta é `False` no plano inicial e `True` sob a trava. O dublê de `consulta_do_app` ficou no teste que prova a ausência da segunda leitura. Isolei também o teste do relógio padrão com os mesmos dublês do caso vizinho. A contagem dos asserts do selo conferiu. [backfill](/home/ronald/wt-codex-api-retidos-rotulo-200703/app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:143) · [consulta](/home/ronald/wt-codex-api-retidos-rotulo-200703/app/chamados/tests/test_e3_degrau_dono_e_porta.py:283) · [selo](/home/ronald/wt-codex-api-retidos-rotulo-200703/app/chamados/tests/test_e4c_f5_duble_conforme.py:89) [nao verificado]
+
+Os casos de formato falharam na base e passaram na candidata. A rodada ampliada passou **218 testes em memória**, com um substituto de `freezegun` para o relógio do backfill e as classes ORM fora da execução. [relógio](/home/ronald/wt-codex-api-retidos-rotulo-200703/app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:41) · [esquema](/home/ronald/wt-codex-api-retidos-rotulo-200703/app/chamados/tests/test_e3_c8b_sem_banco.py:107) · [matriz](/home/ronald/wt-codex-api-retidos-rotulo-200703/app/chamados/tests/test_e3_portas_tarefa.py:767) [nao verificado]
+
+- **Ignorar a oferta no backfill** fez o plano devolver `[30, 31]` em vez de `[31]` e reabrir o credor na revalidação. [plano](/home/ronald/wt-codex-api-retidos-rotulo-200703/app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:251) · [revalidação](/home/ronald/wt-codex-api-retidos-rotulo-200703/app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:150)
+- **Propagar a oferta para todas as instâncias do dia** fez o plano devolver `[]` em vez de `[31]`. [asserção](/home/ronald/wt-codex-api-retidos-rotulo-200703/app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:251)
+- **Retirar a exceção de `absorcao_rejeitada`** produziu `sem_porta_de_sistema:responder/colaborador` em vez de `reabrir_credor`. [asserção](/home/ronald/wt-codex-api-retidos-rotulo-200703/app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:277)
+- **Retirar a publicação da chave e preservar o cálculo da rota** fez cair as asserções de formato. [instâncias](/home/ronald/wt-codex-api-retidos-rotulo-200703/app/chamados/tests/test_e3_portas_v6_sem_banco.py:53) · [esquema](/home/ronald/wt-codex-api-retidos-rotulo-200703/app/chamados/tests/test_e3_c8b_sem_banco.py:107)
+
+Suíte completa, ORM e produção [nao verificado]. [nao verificado]
 
 ## 16/12 20:03 · sessao 07a97ae8a42c · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -662,57 +761,4 @@ Na coluna de leitores, **painel** é o leitor do rc já gravado em `chamadas.log
 - **Sonda e anexos.** `--sonda` encaminha um único caminho ao envelope, cujo modo padrão é prod. `--sombra` pertence ao helper, e `SONDA_ARVORE` muda o código montado, mantendo a seleção de banco. O envelope tem efeitos de infraestrutura mesmo com role leitora, o que justifica mantê-lo fora do runner sobre cópias. Falha de envelope, nomes ou raspagem rende rc 4 antes do Codex. O corte de 300.000 bytes incide sobre a saída agregada após raspar, sem rc próprio. O wrapper verifica arquivo regular e caminho resolvido, enquanto o raspador decodifica UTF-8 estrito. Isso recusa bytes inválidos em UTF-8 e deixa binários compatíveis com UTF-8 fora de uma guarda geral. `bin/codex_pergunta.sh:114-121`, `bin/codex_pergunta.sh:162-165`, `bin/codex_pergunta.sh:551`, `bin/codex_pergunta.sh:832-839`, `bin/codex_pergunta.sh:872-884`, `bin/sonda_leitura.sh:55-71`, `bin/sonda_leitura.sh:93-105`, `bin/sonda_leitura.sh:115-194`, `bin/sonda_leitura.sh:225-249`, `bin/raspar_publico.py:23-40`, `bin/tests/test_codex_sonda.sh:105-122`.
 - **Leitores de trilha.** O selo confronta `CODEX_RESULTADO` com exit status. A própria regra do marcador só vale depois da instalação do trap do construtor. O ESTADO lê `vagas.log`; o vigia cruza JSON e flock sob a meta; a ACORDA lê `r.rc`; a triagem toma o lock da resposta e confere `.id` com o hash da resposta. Consumidor operacional do marcador inteiro [nao verificado]. `bin/tests/prova_codex_pergunta_real.sh:85-90`, `bin/codex_pergunta.sh:463-476`, `bin/codex_pergunta.sh:547-548`, `bin/codex_vagas_estado.py:22-53`, `bin/rc_sem_colher.py:735-763`, `bin/acorda.py:81-107`, `bin/disjuntor.py:1580-1609`.
 
-## 16/12 19:24 · sessao bcac5587bfcb · - · - · origem=Ronald (tmux)
-
-- `CODEX_OBRA` vazio e `CODEX_PAPEL` vazio ou fora dos cinco valores dão rc 2 antes de chamar o Codex, após as verificações anteriores do CLI, caminhos e REF. `bin/rito.py` monta o comando de chamada, `bin/disjuntor.py` examina as atribuições da invocação e o Stop prova o censo pelo processo vivo e seu ambiente. Consumidor direto desse rc precoce [nao verificado]. `.claude/skills/codex-e-agentes/SKILL.md:16-20`, `bin/codex_pergunta.sh:121-144`, `bin/rito.py:70-83`, `bin/disjuntor.py:2961-2976`, `bin/hook_stop_fila1.py:867-907`.
-- `--anexo` ausente, caminho não regular ou `realpath` falho dá rc 2. Sonda e anexos são concatenados em ordem, com cabeçalhos, e raspados como UTF-8 estrito. Falha na lista de nomes, no envelope ou no raspador dá rc 4. A guarda de binário é indireta pela decodificação. O código aceita entrada decodificável até que outra regra a recuse. O teto silencioso é `head -c 300000` sobre a soma já raspada. `ANEXO-ENXUTO` julga a volta e o basename no pre-tool. O registro ANEXO-CORTADO substitui a proposta de rc 4 por conduta de dividir acima do teto. `bin/codex_pergunta.sh:115,163-165,872-884,911`, `bin/raspar_publico.py:20,28-40`, `bin/disjuntor.py:2993-2999`, `app/docs/BACKLOG.md:3332`.
-- O rc 4 chega ao `fim` de `chamadas.log` após `ini`; não há `.rc` dessa chamada nessa fase porque fd 7 ainda não foi adquirido. `codex_limite_estado.py` lê o rc de `fim` para exibição. Consumidor automático específico de rc 4 [nao verificado]. `bin/codex_pergunta.sh:803-820,857-858,872-884,980-993`, `bin/codex_limite_estado.py:49-68,82-89`.
-- A trava exclusiva `<resposta>.lock` cobre a publicação e os sidecars. Abertura append via diretório preso, com `O_NOFOLLOW`, validação de regularidade/inode e rejeição de hardlink. O antigo `-L` junto à abertura foi retirado por redundância com a checagem do FD. A triagem toma `LOCK_SH|LOCK_NB` e devolve seu próprio rc 4 quando não pode examinar a volta. `bin/codex_pergunta.sh:193-219,973-993`, `bin/disjuntor.py:1580-1611`, `.claude/skills/cura-e-selos/SKILL.md:47-49`.
-- `r.md` novo pode já estar publicado quando inventário ou executor falha. `.id` velho sai antes do executor e só nasce em sucesso com resposta promovida, SHA e inode conferidos. Falha de promoção, saída ausente com rc 0 ou falha de `.id` leva a rc 3. A triagem exige `.id`, papel verificador e SHA do arquivo. O confere de aval exige adicionalmente `ini`/`fim` com `fim` rc 0 e prova temporal e textual. `bin/codex_pergunta.sh:1012-1018,1092-1107,1145-1170,1171-1183`, `bin/disjuntor.py:1562-1569,1603-1611,3491-3522,3543-3570`.
-- `.rc` só no construtor se a chamada publicou `ini` e tomou a trava. Publica `chamada=<id> rc=N fim=<hora>` após a linha `fim`, por temporário e `mv -fT`. Falha vira 3 `FALHA_TRILHA` e tenta retirar `.id`. Falha tardia no próprio `.rc` pode deixar a linha `fim` anterior com outro rc. `rc_sem_colher` lê o número e o conteúdo/mtime com uma abertura. `acorda.py` e a leitura de consumo exigem primeiro token `rc=0` ou `0`, portanto aguardam o `r.rc` da sessão para essa cadeia. `bin/codex_pergunta.sh:98,800-829`, `bin/rc_sem_colher.py:219-222,229-261,313-315,406-410`, `bin/acorda.py:81-82,93-105`, `bin/disjuntor.py:3929-3932`.
-- Na equivalência em cópias, cobrir os limiares de 299999/300000/300001 bytes já raspados, múltiplos anexos ordenados, invalidade UTF‑8, corte multibyte, falha de raspagem, respostas antigas, contenção com triagem, substituição tardia de inode e E/S das duas trilhas. Manter as relações entre id de chamada, JSONL, `.rc`, PID, tempos e SHA. O Stop e ANEXO-ENXUTO também reconhecem a invocação do wrapper, de modo que a comparação deve cobrir esses consumidores. `bin/codex_pergunta.sh:796-829,872-884,973-1018,1171-1183`, `bin/tests/test_codex_pergunta.sh:688,748-821,1321`, `bin/tests/test_disjuntor.sh:2288-2290`, `bin/hook_stop_fila1.py:871-907`, `bin/disjuntor.py:2961-2999`.
-
-## 16/12 19:24 · sessao 17d46af6cf59 · - · - · origem=Ronald (tmux)
-
-- **Papéis e construtor.** A skill exige obra/papel, cópia por `git archive` para os quatro papéis de leitura e escrita exclusiva do construtor em `app/` e `bin/`. O inventário recusa caminhos proibidos, a remoção da cópia é conduta do Code sob `flock -n`, e `LEASE_PERDIDA` impede aproveitar ou remover a cópia. `.claude/skills/codex-e-agentes/SKILL.md:16-21`, `.claude/skills/codex-e-agentes/SKILL.md:36-47`.
-- **Censo e inventário.** O wrapper lê qualquer rc diferente de zero do `--censo` e o converte em rc 2 antes da vaga. A política histórica e a vigência atual estão distintas. A cláusula permite parte da pétrea em obras novas sujeitas ao pouso do instrumento, mas a cópia avaliada mantém o bloqueio nestes caminhos. `bin/codex_pergunta.sh:669`, `bin/tests/test_codex_pergunta.sh:262`, `bin/tests/test_codex_pergunta.sh:278`, `app/docs/LAPIDES.md:959`, `CLAUDE.md:293-305`, `app/docs/CORTES.md:681-682`.
-- **Leitores das regras.** O disjuntor extrai as tags de `PROIBIDOS` e compila o bloco `JUIZ-FECHADA` do wrapper para decidir abertura de construtor opus. A ACORDA extrai `_recusa_portao` e `_portao` e lê o zero do subprocesso da guarda. São dependências do código do wrapper que a comparação em sombra deve conservar. `bin/disjuntor.py:3991-4030`, `bin/disjuntor.py:4100-4116`, `bin/acorda.py:116-131`.
-- **APROVA-DIFF.** O wrapper protege `final/` como saída do Codex. O disjuntor compila `FRONTEIRA-FINAL`, autoriza a escrita do laudo pelo verificador final da própria obra e, no merge com caminhos guardados, exige o digest em laudo regular de cada obra. O rc 5 pertence ao B3 e o hook de commit o converte em rc 1. `bin/codex_pergunta.sh:168-188`, `bin/disjuntor.py:2470-2500`, `bin/disjuntor.py:2503-2589`, `bin/disjuntor.py:2628-2688`, `bin/commit_msg.sh:39-41`.
-- **Leitores de sinais.** Triagem lê `.id`, valida SHA e usa a `.lock` do wrapper com `LOCK_SH|LOCK_NB`. A conferência de aval liga `r.md`, `.id`, `ini` e `fim` rc 0 pela chave da chamada, mtime e ID do aval nos 240 caracteres iniciais raspados. O juiz de espera interpreta `.rc`, a ACORDA exige zero para a etapa seguinte, e o painel lê rc de `chamadas.log`. `bin/disjuntor.py:1562-1610`, `bin/disjuntor.py:3490-3578`, `bin/rc_sem_colher.py:219-220`, `bin/acorda.py:81-105`, `bin/codex_limite_estado.py:63-89`.
-- **Casos para equivalência em cópia.** Os selos do wrapper já descrevem arquivos livres e proibidos, selos novos/editados/apagados/esvaziados, rota de symlink, inventário ilegível, HEAD alterado, APROVA-DIFF por obra, digest errado, nomes em bytes, identidade com cauda e fronteira resolvida. `bin/tests/test_codex_pergunta.sh:487-542`, `bin/tests/test_codex_pergunta.sh:1004-1060`, `bin/tests/test_wrapper2_lista_fechada.sh:119-209`. Execução dos selos e equivalência observada [nao verificado].
-
-## 16/12 19:23 · sessao 666b36736ceb · O10-D-PERMUTA-RECIPROCA · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: decidir a ordem de travas entre edição, troca e permuta | onde: app/ponto/portas/celula.py:703
-
-Na main, `editar_dia` trava o colaborador em `app/ponto/portas/celula.py:703` e depois a célula em `app/ponto/portas/celula.py:712`. A obra exige a ordem inversa em `trocar_plantao` e `permutar_plantoes`, e o teste sela a sequência carta → célula → colaborador. `bdbff7c4a:app/ponto/portas/celula.py:754`, `bdbff7c4a:app/ponto/portas/celula.py:1016`, `bdbff7c4a:app/ponto/tests/test_o10d_permuta_reciproca.py:394`.
-
-Com as duas ordens, uma edição e uma troca sobre a mesma célula podem ficar esperando pela trava que a outra tomou. Alinhar a ordem exige mudar o comportamento de um dos lados. Impasse em execução [nao verificado]. `app/ponto/portas/celula.py:703`, `bdbff7c4a:app/ponto/portas/celula.py:754`.
-
-Parei pela decisão 3 antes de aplicar o diff. Suítes, RED e mutantes [nao verificado].
-
-## 16/12 19:17 · sessao 1878388454df · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar o teste com banco, o mutante e as suítes | onde: app/ponto/tests/test_par_pelo_turno_v6_volta6.py:330
-
-O defeito estava no dublê. Ao delegar a classificação do regerador à função real, ele expôs uma lacuna da fixture: o vínculo seguia ativo após os dois dias com células. O classificador reteve o colaborador com `furo_espelho` por `sem_celula`, e o regerador saiu sem linhas antes de gravar a exportação. `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:300` · `app/folha/export.py:1093` · `app/folha/export.py:1434` · `app/folha/management/commands/regerar_txt_dominio.py:177`
-
-O diff está no teste. O dublê fornece o item elegível durante o regerador, e o `pre_save` exige que o registro já exista quando a aprovação for gravada. O teste mantém as conferências de 4 horas no mensal, 2 em cada diária e `400` na rubrica `0150` do TXT. `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:330` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:345` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:357`
-
-**RED-CERTO em memória.** O dublê anterior reproduziu `DoesNotExist` e a candidata passou. Substituir o corpo de `durante_classificacao` por `return [item]` suprimiu a intercalação e fez o teste falhar com `AssertionError: Entrega intercalada ausente na aprovação.` `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:322` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:345`
-
-Execução com banco e suítes da candidata e dos vizinhos [nao verificado].
-
-## 16/12 19:15 · sessao dbcfec29fb40 · ACORDA-NA-PORTA-USO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar a suíte, o RED e o mutante | onde: bin/suite_impacto_host.sh:6
-
-Todos os selos de host usam **900 s**, inclusive o censo. O comentário cita os 704 s medidos para `test_disjuntor.sh` no anexo x_1. Os códigos 124 e 137 continuam retornando **71/VOLTA_INFRA**. [bin/suite_impacto_host.sh:5](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/suite_impacto_host.sh:5) [bin/suite_impacto_host.sh:16](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/suite_impacto_host.sh:16)
-
-- **RED na base.** A asserção recebeu 300 s de um selo comum. Os diagnósticos de timeout mostraram 420 s para o censo e 300 s para o outro selo. [bin/tests/test_suite_impacto.py:929](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_suite_impacto.py:929) [bin/tests/test_suite_impacto.py:940](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_suite_impacto.py:940)
-- **Mutante.** Troquei `TETO_SELO_HOST=900` por `TETO_SELO_HOST=300` numa cópia temporária. Falharam a asserção do teto efetivo e as duas asserções do diagnóstico. [bin/suite_impacto_host.sh:6](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/suite_impacto_host.sh:6) [bin/tests/test_suite_impacto.py:929](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_suite_impacto.py:929) [bin/tests/test_suite_impacto.py:940](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_suite_impacto.py:940)
-- **Na cópia corrigida**, passaram os três testes focados. Os casos de teto e `VOLTA_INFRA` também passaram com `bwrap` simulado. [bin/tests/test_suite_impacto.py:94](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_suite_impacto.py:94) [bin/tests/test_suite_impacto.py:917](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_suite_impacto.py:917) [nao verificado]
-
-Suíte de impacto completa e bateria real de host [nao verificado]. [nao verificado]
-
-_3364 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3369 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
