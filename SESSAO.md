@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 16/12/2026 19:48:34.** Transcript: `71026bc8-6fbd-4699-8d72-f935c9fbb4d1.jsonl` (3.4 MB). Acoes na janela: **105**.
+**Medido em 16/12/2026 19:51:43.** Transcript: `71026bc8-6fbd-4699-8d72-f935c9fbb4d1.jsonl` (3.4 MB). Acoes na janela: **107**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 19:50:54 | Bash | Registra a conferência vermelha e espera o próximo resultado | `python3 - <<'E' import datetime H=datetime.datetime.now().strftime('%H:%M') p='app/docs/RELATO.md'; L=open(p,encoding='utf-8').read().split('\n') L.insert(0,"lei: O10-D-PERMUTA-RECIPROCA \| espera Ronald -- 2 divergencias do aval O10D-RESPOSTAS-1612-1945 (logs/avais/O10D-RESPOSTAS-1612-1945/r.md). (1) as 4 cartas da propria permuta tambem sao Ausencia nas 4 celulas: (a) ficam fora da regra 2 e val ...` |
+| 19:50:35 | Bash |  | `cat logs/avais/O10D-RESPOSTAS-1612-1945/r.md; ls logs/CONTRAPROVA-COMP11 \| head; ls logs/API-RETIDOS-ROTULO/recorte_c5; cat logs/API-RETIDOS-ROTULO/recorte_c5/r.rc` |
 | 19:48:13 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 19:48:11 | Bash |  | `grep -rn "4/6/8\\|2-8 min\\|2 a 8 min\\|2–8 min" app/docs/RELATO.md app/docs/BACKLOG.md app/docs/PROMPTS.md logs/AVAIS-1* 2>/dev/null \| cut -c1-420 \| head -8; ls -d logs/*PAUTA* logs/*COMP11* logs/*CONFER* logs/*TXT11* 2>/dev/null` |
 | 19:48:07 | Bash | Registra o aval e as quatro colheitas nos documentos | `python3 - <<'E' import re t=open('logs/AVAIS-1612/tolerancia_prepara_1612_1935.txt').read() i=t.find('4/6/8'); print(t[i-100:i+500]) E python3 - <<'E' import subprocess,datetime,io H=datetime.datetime.now().strftime('%H:%M') def rd(p): return open(p,encoding='utf-8').read() def wr(p,s): open(p,'w',encoding='utf-8').write(s) # PROMPTS p='app/docs/PROMPTS.md'; s=rd(p); assert 'O10D-RESPOSTAS-1612-19 ...` |
