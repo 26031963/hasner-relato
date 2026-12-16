@@ -5854,6 +5854,12 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 20:24 DESPACHO O10-D-PERMUTA-RECIPROCA: conferencia do ponto -> Codex verificador (logs/avais/O10D-CARTA-PROPRIA-1612-2024); verde -> construtor_j3 -> Codex
 - 20:24 aval PARALELO-1612-2024 recebido (PROMPTS; literal em logs/AVAIS-1612/): AVISO-ABONO com construtor ja e leitura unica dos 4 itens de ausencia.
 - 20:24 DESPACHO PARALELO-1612-2024: conferencia -> Codex verificador (logs/avais/PARALELO-1612-2024) | 4 itens com sonda de producao -> Codex leitura (logs/ENTRADA-AUSENCIA-4-1612) | AVISO-ABONO-EM-DIA-TRABALHADO -> Codex construtor, depois da conferencia. Ponto em aberto levado a ela: app/ponto/views.py tambem esta no diff da PAR.
+- 20:30 colhido PAR-PELO-TURNO recorte_v6_17d/r.rc (20:24 rc=1): 5 quedas, todas em teste que nao acompanhou a cura; v6.17e (ea7f08a32) corrige 3 arquivos de teste, 36 verdes; recorte_v6_17e no ar, verde abre os dois verificadores.
+- 20:30 colhido ESMERIL-3B-ORQUESTRADOR-1612-2012 r.rc (20:25 rc=0): verde, recibo gravado (confere.rc 20:29); construtor depois do pouso da ACORDA-NA-PORTA-USO.
+- 20:30 colhido O10D-CARTA-PROPRIA-1612-2024 r.rc (20:27 rc=0): verde, recibo gravado. Decisao tecnica: sem comando para aprovar carta nesta fatia, so a porta; a tela e a fatia 2.
+- 20:30 DESPACHO O10-D-PERMUTA-RECIPROCA: construtor_j3 -> Codex
+- 20:30 colhido ENTRADA-AUSENCIA-4-1612 r.rc (20:27 rc=0): ENTRADA-DE-OBRA dos 4 itens, nenhuma obra: REJEITA-COM-IRMA fecha (0 casos); PECA-NA-RAIZ, REENVIO-ANEXO e ABANDONO-FRONTEIRA viram lista ao DP. Numeros no BACKLOG.
+- 20:30 colhido ACORDA-NA-PORTA-USO cura_selo_docker/r.rc (20:27 rc=0): o caso do banco vivo roda fora da jaula pela main, os da arvore dentro; a cura espera o censo_host_vp3, que diz quantos selos sofrem do mesmo.
 - 20:02 colhido O10D-RESPOSTAS-V2-1612-2000 r.rc (20:02 rc=0): confere VERMELHO, 1 divergencia (efeito da carta permuta na folha) -> volta ao Ronald; construtor_j3 nao abre. O resto fechou: cartas fora da regra 2, tela do admin na fatia 2, ordem dos avisos espera, sem documento, rejeitada.
 - 20:01 colhido PAR-PELO-TURNO construtor_v6_17a/r.rc (20:01 rc=0): achado = falta rodar com banco; A1, A2 e A3 curados, commit b9ee5bbd4 (copia 195701); motor so no trecho liberado; 3 mutantes caem em memoria; espera a 17b.
 - 19:59 colhido PAR-PELO-TURNO construtor_v6_17c/r.rc (19:58 rc=0): verde, B2 curado em lavrar_retrato_folha.py:80, commit a23ce4046 (copia 195703); RED e mutante caem em memoria; com banco [nao verificado]; espera 17a e 17b para juntar.
