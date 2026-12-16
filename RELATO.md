@@ -1,6 +1,8 @@
+PAREI: censo-API-RETIDOS-ROTULO | espera Codex -- RESPONDIDA por construtor_c4/brief.md 18:47 (CENSO FECHADO com DECISOES escrito, construtor relancado)
+
 AVAL A CUMPRIR NA RETOMADA: PAR-TXT-O10D-RUNNER-1612-1825 (literal logs/AVAIS-1612/par_txt_o10d_runner_1612_1825.txt): PAR prioridade total; ACORDA 2a; vagas_codex no teto medido; O10-D com vaga de sobra (PROXIMO novo, juncao da bdbff7c4a); ESMERIL-DA-FABRICA fatia 3 so leitura em sombra; itens no BACKLOG na retomada
-PAREI: ! CLEAR | RESPONDIDA por clear_auto (18:09): espera Ronald -- contexto cheio (16/12 18:09); vivos: COBPARC recorte_c10 (verde abre verif_c10), API construtor_c3, ACORDA construtor_j19red e construtor_volta_propria, PAR leitura_recorte_v6_15, JUSTIFICATIVA-ADMIN inteira_j1 (pista3); retomar colhendo pelo rc_sem_colher
 AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
+PAREI: ! CLEAR | RESPONDIDA por clear_auto (18:09): espera Ronald -- contexto cheio (16/12 18:09); vivos: COBPARC recorte_c10 (verde abre verif_c10), API construtor_c3, ACORDA construtor_j19red e construtor_volta_propria, PAR leitura_recorte_v6_15, JUSTIFICATIVA-ADMIN inteira_j1 (pista3); retomar colhendo pelo rc_sem_colher
 PAREI: ! COTA | RESPONDIDA por RETOMA-VAGA e COLHE-AUTO (16/12 18:01; a mensagem seguinte encerra a escada, bin/disjuntor.py:2804): espera Ronald -- escada 14/12 23:22: LOST e DP-LOTE no ar; nada novo abre. Retomar por ACORDA (aplicar laco_j18), API c3, COBPARC c10, PAR (ler recorte_v6_15), JUSTIFICATIVA-ADMIN (juncao sobre a main nova).
 AVISO: CLEAR devido desde 23:16
 DESENHO DP-LOTE-SEM-TRAVA: lei=escritor unico pergunta=a rejeicao em lote do DP trava e rele a justificativa antes de gravar, sem sobrescrever o que outro ato escreveu? sim app/ponto/views.py:1938, solta o merge? sim, so a arvore 56498710dc83174cad5c279574b349baf08d8b4d -- aval LIBERA-B3-LOST-DPLOTE-1412-2320
@@ -5772,6 +5774,13 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 18:35 colhido ACORDA-NA-PORTA-USO recorte_vp/r.rc (18:29 rc=0 red=1 volta=1): selo verde e RED vermelho; volta caiu na bateria de selos como a j19 -- provavel vermelho da base, ler na retomada.
 - 18:35 clear nao dado, seguiu (PAREI ! CLEAR de 18:20 expirou, 10 min sem /clear; saiu do topo).
 - 18:36 PAR-PELO-TURNO: v6_16 conferida; a janela de carga ainda deriva dia por map(data_local) (fechamento.py:231, derivacao escondida do detector, LEI-AKITA 2 e aval 1612-1825 item 1). Commit intermediario 074c39beb. DESPACHO PAR-PELO-TURNO: construtor_v6_16b -> Codex (dia pela autoridade de batidas_geometria_com_dia ou janela de/ate).
+- 18:44 colhido PAR-PELO-TURNO construtor_v6_16b/r.rc (18:40 rc=0): bloqueia 1 so pelo registro da catraca (test_medida_turno_do_par.py:547): o dia das extras sai de _batidas_com_dia, a mesma autoridade da geometria; catraca 55 -> 55, a derivacao escondida saiu. Diff lido e commitado na copia 181207 = 9a4b9af78. DESPACHO PAR-PELO-TURNO: construtor_v6_16c -> Codex (so o registro da catraca, sem alta). Retomada pos-clear: PAREI ! CLEAR de 18:09 ja RESPONDIDA por clear_auto.
+- 18:44 DESPACHO ACORDA-NA-PORTA-USO: leitura_volta_j19_vp -> Codex (selos test_b3_solta_sozinho.sh na j19 e test_codex_pergunta.sh na vp: copia ou base?) | DESPACHO API-RETIDOS-ROTULO: leitura_c3 -> Codex (2 ERROR test_e4b_c4_orm_protocolo: c3 ou expectativa velha?) | DESPACHO JUSTIFICATIVA-ADMIN-FORA-DA-PORTA: leitura_j1 -> Codex (3 FAIL test_retratada_um_jeito: obra ou main f14150f0b?)
+- 18:45 vagas (aval PAR-TXT-O10D-RUNNER-1612-1825 item 3): load 4.17/4 nucleos com a volta da COBPARC recorte_c10 e 4 Codex (PAR c16c + 3 leituras); sem vaga de sobra: O10-D (item 4) e ESMERIL fatia 3 (item 5) esperam; aval no BACKLOG (linha PAR-TXT-O10D-RUNNER-1612-1825).
+- 18:46 colhido PAR-PELO-TURNO construtor_v6_16c/r.rc (18:45 rc=0): catraca verde (43 em memoria; 55->55 pares, 109->108 ocorrencias, divida 48); commit e0a31d3c5 na copia 181207. Achado no caminho (LEI-AKITA 6): test_contract_no_batida_date vermelho -- 2 registros obsoletos de apurar_por_fatia e derivacao NOVA em parear_turnos (turnos.py:1262, data_local para o teto do dia, nascida no e96c9f36a, ausente na main), contra o aval 1612-1825 item 1. DESPACHO PAR-PELO-TURNO: construtor_v6_16d -> Codex (cura na origem, sem registrar alta).
+- 18:47 colhido API-RETIDOS-ROTULO leitura_c3/r.rc (18:46 rc=0): bloqueia 0; os 2 ERROR sao fixture (c): o duble de tarefa omite pergunta_id que o contrato publica (tarefa_do_dia.py:46, conferido); a c3 passou a ler a chave (backfill_fio_morto_e4b.py:92). DESPACHO API-RETIDOS-ROTULO: construtor_c4 -> Codex (pergunta_id=None no duble; depois recorte_c4).
+- 18:47 superado API-RETIDOS-ROTULO construtor_c4/r.rc (18:47 rc=2): PRE_CHECK, brief sem CENSO fechado; censo escrito (1 escritor, 2 leitores, 1 decisao) e construtor_c4 relancado.
+- 18:48 colhido JUSTIFICATIVA-ADMIN-FORA-DA-PORTA leitura_j1/r.rc (18:48 rc=0): 0 falha da obra; os 3 FAIL de test_retratada_um_jeito.py:238 tem codigo e teste identicos na main f14150f0b; a arvore de codigo de e43496573 (inteira verde 14/12) = a da main => mesmo codigo, resultado diferente, suspeita de relogio real (bug no caminho, LEI-AKITA 6; segura todo pouso pela suite). DESPACHO JUSTIFICATIVA-ADMIN-FORA-DA-PORTA: leitura_relogio -> Codex (achar a leitura do relogio fora do congelamento e a classe).
 - DESPACHO API-RETIDOS-ROTULO: construtor_c1 -> Codex construtor
 - DESPACHO API-RETIDOS-ROTULO: construtor_c2 -> Codex construtor (PUXADA, so teste)
 - DESPACHO PAR-PELO-TURNO: construtor_v6_15a -> Codex construtor
@@ -10505,6 +10514,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**16/12 18:47:13 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9538ef86e2 (430 car., na trilha privada)
+
+**16/12 18:47:00 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:7e8749094e (44 car., na trilha privada)
 
 **14/12 23:18:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d3c22ee5de (214 car., na trilha privada)
 
