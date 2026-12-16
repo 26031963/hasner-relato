@@ -5792,6 +5792,10 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 19:01 clear nao dado, seguiu (PAREI ! CLEAR de 19:01 expirou, 10 min sem /clear; saiu do topo).
 - 19:01 colhido JUSTIFICATIVA-ADMIN-FORA-DA-PORTA so_retratada/r.rc (19:01 rc=0): o modulo sozinho na copia j1 passa (10 testes OK, recibo 1216190056_a5ccdc0f); a falha da inteira_j1 depende da ordem da suite (poluicao entre testes), nao da obra nem do relogio. inteira_j1b relancada; se repetir, a poluicao vira achado da main com dono.
 - 19:02 PAR-PELO-TURNO recorte_v6_16 lancado (molde recorte_v6_15; copia 181207 em 686ad600d; candidata + contrato de batidas + catraca + razao_sobra; RED sobre 599f31bef; 79 mutantes, v15_a_borda_calada nao aplica na v6_16 e vai na pergunta); verde abre verif_v6_16a e verif_v6_16b (hash e delta atualizados).
+- 19:05 colhido COBPARC-FUROS-LEITOR-PARCIAL construtor_c11/r.rc (19:04 rc=0): achado, a parcial com batida casada e realizado entra em P mesmo com trabalha=False e a orfa desse dia sai da guarda de folga (causas.py:46-53,153); sonda em memoria base indeterminado -> cura falta_real. Commitada na copia 56213764e. recorte_c11 lancado: RED sobre b55d725cb, 23 mutantes (17 portados com contexto 1, 3 reescritos na linha nova, 3 novos da c11); verde abre verif_c11 (obra inteira, laudo c10 anexo).
+- 19:06 colhido ACORDA-NA-PORTA-USO verif_vp/r.rc (19:05 rc=0): bloqueia 4 | fila 2. Procedem: 1 (test_suite_impacto.py:796 ainda exige 1 onde a volta propria da 71/VOLTA_INFRA; fixture so instala volta_intermediaria.sh em rota()) e 2 (timeout 124/137 de selo de host vira vermelho 1, suite_impacto_host.sh:17 -- foi o que derrubou a volta da j19). Improcedente: 4 (commit 898fa745f existe). Fila: 3 (selecao/pista com falso vermelho, regra anterior a obra) e as 2 variantes do recorte. DESPACHO ACORDA-NA-PORTA-USO: construtor_vp2 -> Codex (bloqueios 1 e 2, base 898fa745f, wt 181502).
+- 19:07 colhido ACORDA-NA-PORTA-USO verif_j19/r.rc (19:06 rc=0): bloqueia 1 | fila 4 (de 4 bloqueios na j18 para 1). A cura do achado 4 (base = sha^, 71 antes do diff) esta na origem; o unico bloqueio e o teto de 300 s da bateria de host (suite_impacto_host.sh:8) contra selos verdes de 704/480/372 s -- e infra da vp, nao da j19. Fila: mutante _arvore_red(sha) sobrevive (acorda.py:978) e J18.1-3. DECIDIDO (PARADA 5): o teto vai na vp (pouso proprio), na volta seguinte a vp2, com o valor medido; a j19 espera o pouso da vp e refaz a volta pela porta. contestavel.
+- 19:10 colhido API-RETIDOS-ROTULO recorte_c4/r.rc (19:09 rc=0): candidata 933 OK, RED da c2 cai 5, volta=1 (inteira 20235, 4 FAIL): 3 sao test_retratada_um_jeito (a falha da main que a JUSTIFICATIVA rastreia, inteira_j1b no ar) e 1 e da OBRA: test_e4c_f5_duble_conforme.py:16 fixa 122 asserts em test_e4b_classe_e_memoria e a c2 (15604d825) levou a 128. verif_c4 nao abriu. DESPACHO API-RETIDOS-ROTULO: construtor_c5 -> Codex (so a contagem fixada, base 91034b8aa).
 - DESPACHO API-RETIDOS-ROTULO: construtor_c1 -> Codex construtor
 - DESPACHO API-RETIDOS-ROTULO: construtor_c2 -> Codex construtor (PUXADA, so teste)
 - DESPACHO PAR-PELO-TURNO: construtor_v6_15a -> Codex construtor
@@ -10525,6 +10529,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**16/12 19:09:38 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:42b3cef532 (134 car., na trilha privada)
 
 **16/12 18:47:13 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9538ef86e2 (430 car., na trilha privada)
 
