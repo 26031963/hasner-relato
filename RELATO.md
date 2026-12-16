@@ -5869,6 +5869,19 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 20:43 colhido API-RETIDOS-ROTULO recorte_c7/r.rc (20:43 rc=0): parte 2 verde; verif_c7 aberto.
 - 20:44 DESPACHO ACORDA-NA-PORTA-USO: leitura_selos_mundo -> Codex (os outros 4 selos que leem o docker vivo)
 - 20:45 colhido AVISO-ABONO-EM-DIA-TRABALHADO construtor_c1/r.rc (20:44 rc=0): diff conferido, c1 = fe2676d76; recorte_c1 no ar (candidata, RED, 9 mutantes, volta), verde abre verif_c1.
+- 20:46 colhido O10-D-PERMUTA-RECIPROCA construtor_j3/r.rc (20:45 rc=0): diff conferido contra o brief, j3 = 06b782c07; recorte_j3 no ar (candidata e 10 mutantes), verde abre verif_j3; a volta com selos de host espera a cura do docker da ACORDA.
+- 20:47 colhido PAR-PELO-TURNO verif_v6_17b/r.rc (20:46 rc=0): bloqueia 5, fila 1, onde app/folha/porta_export.py:577; a volta anterior tinha 4 no mesmo arquivo: LACO (PARADA 3 (c)). Obra sem construtor ate a decisao de laco_v6_17b; verif_v6_17a segue.
+- 20:47 DESPACHO PAR-PELO-TURNO: laco_v6_17b (continuar, reduzir ou redesenhar, com a triagem dos 5) -> Codex leitura
+- 20:47 colhido O10-D-PERMUTA-RECIPROCA recorte_j3/r.rc (20:46 rc=2): nenhum teste rodou, tenants.test_isolamento nao e label da suite; tirado do recorte e relancado. O teste de isolamento roda em teste_motor antes do pouso.
+- 20:49 colhido ACORDA-NA-PORTA-USO leitura_selos_mundo/r.rc (20:47 rc=0): os 4 selos que leem o docker tem parte de mundo e parte de arvore; cura num executor so, e o inventario roda o selo da main contra a arvore candidata no mesmo envelope de container da suite.
+- 20:49 DECIDIDO PELO CODE (PARADA 5), obra ACORDA-NA-PORTA-USO: a sentinela de docker na jaula fica fora (MENOS-E-MAIS) e vai a fila; os dois selos que nomeiam arquivos da petrea so o opus constroi ate o pouso da mudanca do wrapper.
+- 20:49 DESPACHO ACORDA-NA-PORTA-USO: construtor_selos_mundo (executor e 5 selos, copia wt-acorda-selos-mundo-2055 sobre 8ed3d868f) -> opus
+- 20:52 colhido PAR-PELO-TURNO verif_v6_17a/r.rc (20:50 rc=0): bloqueia 3, fila 3, onde app/ponto/motor_calculo_v2.py:3394; a volta anterior tinha 3 no mesmo arquivo: LACO (PARADA 3 (c)). O item 3 aponta linha do motor fora da tabela liberada: a leitura decide se sai do motor antes de virar pergunta.
+- 20:52 DESPACHO PAR-PELO-TURNO: laco_v6_17a (continuar, reduzir ou redesenhar o calculo) -> Codex leitura
+- 20:52 colhido AVISO-ABONO-EM-DIA-TRABALHADO recorte_c1/r.rc (20:49 rc=1): 1025 de 1026 verdes; o teste da batida pendente nao mandava o motivo que o dia com pergunta aberta exige. So o teste mudou; recorte_c2 no ar.
+- 20:53 colhido PAR-PELO-TURNO laco_v6_17b/r.rc (20:52 rc=0): REDUZIR. B1 e B2 conferidos no codigo (porta_export.py:577 e o continue da exportada em lavrar_retrato_folha.py).
+- 20:53 DECIDIDO PELA LEI PARADA 3 (c) e MENOS-E-MAIS: reduzir | contestavel: saem do nucleo os vetos por empresa no retrato e por mes no furo diario; o placar do retrato vai a fatia da Folha; nada novo no motor nem no fechamento.
+- 20:53 DESPACHO PAR-PELO-TURNO: construtor_v6_18a (TXT e pauta do clique), construtor_v6_18b (retrato) -> Codex construtor; a parte de fechamento.py e dia_pago.py espera o laco_v6_17a para nao disputar arquivo
 - 20:02 colhido O10D-RESPOSTAS-V2-1612-2000 r.rc (20:02 rc=0): confere VERMELHO, 1 divergencia (efeito da carta permuta na folha) -> volta ao Ronald; construtor_j3 nao abre. O resto fechou: cartas fora da regra 2, tela do admin na fatia 2, ordem dos avisos espera, sem documento, rejeitada.
 - 20:01 colhido PAR-PELO-TURNO construtor_v6_17a/r.rc (20:01 rc=0): achado = falta rodar com banco; A1, A2 e A3 curados, commit b9ee5bbd4 (copia 195701); motor so no trecho liberado; 3 mutantes caem em memoria; espera a 17b.
 - 19:59 colhido PAR-PELO-TURNO construtor_v6_17c/r.rc (19:58 rc=0): verde, B2 curado em lavrar_retrato_folha.py:80, commit a23ce4046 (copia 195703); RED e mutante caem em memoria; com banco [nao verificado]; espera 17a e 17b para juntar.
@@ -10619,6 +10632,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**16/12 20:51:45 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2a4179e019 (5704 car., na trilha privada)
 
 **16/12 20:24:44 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5db54c671e (327 car., na trilha privada)
 
