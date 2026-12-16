@@ -1,8 +1,8 @@
 PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (contexto cheio 16/12 18:51; jobs destacados com rc em arquivo: API recorte_c4, JUSTIFICATIVA leitura_relogio, ACORDA medida_selos_teto, COBPARC recorte_c10; PAR v6_16d = 686ad600d, proximo recorte_v6_16; proximo passo de cada obra no PROXIMO.md dela)
 PAREI: censo-API-RETIDOS-ROTULO | espera Codex -- RESPONDIDA por construtor_c4/brief.md 18:47 (CENSO FECHADO com DECISOES escrito, construtor relancado)
+AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
 
 AVAL A CUMPRIR NA RETOMADA: PAR-TXT-O10D-RUNNER-1612-1825 (literal logs/AVAIS-1612/par_txt_o10d_runner_1612_1825.txt): PAR prioridade total; ACORDA 2a; vagas_codex no teto medido; O10-D com vaga de sobra (PROXIMO novo, juncao da bdbff7c4a); ESMERIL-DA-FABRICA fatia 3 so leitura em sombra; itens no BACKLOG na retomada
-AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (18:09): espera Ronald -- contexto cheio (16/12 18:09); vivos: COBPARC recorte_c10 (verde abre verif_c10), API construtor_c3, ACORDA construtor_j19red e construtor_volta_propria, PAR leitura_recorte_v6_15, JUSTIFICATIVA-ADMIN inteira_j1 (pista3); retomar colhendo pelo rc_sem_colher
 PAREI: ! COTA | RESPONDIDA por RETOMA-VAGA e COLHE-AUTO (16/12 18:01; a mensagem seguinte encerra a escada, bin/disjuntor.py:2804): espera Ronald -- escada 14/12 23:22: LOST e DP-LOTE no ar; nada novo abre. Retomar por ACORDA (aplicar laco_j18), API c3, COBPARC c10, PAR (ler recorte_v6_15), JUSTIFICATIVA-ADMIN (juncao sobre a main nova).
 AVISO: CLEAR devido desde 23:16
