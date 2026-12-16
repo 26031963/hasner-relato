@@ -1,4 +1,3 @@
-PAREI: ! CLEAR | espera Ronald -- contexto cheio (16/12 18:20); vivos: COBPARC recorte_c10, ACORDA recorte_vp, PAR construtor_v6_16; a ler: API recorte_c3, JUSTIFICATIVA inteira_j1, ACORDA recorte_j19 (linhas colhido de 18:20)
 AVAL A CUMPRIR NA RETOMADA: PAR-TXT-O10D-RUNNER-1612-1825 (literal logs/AVAIS-1612/par_txt_o10d_runner_1612_1825.txt): PAR prioridade total; ACORDA 2a; vagas_codex no teto medido; O10-D com vaga de sobra (PROXIMO novo, juncao da bdbff7c4a); ESMERIL-DA-FABRICA fatia 3 so leitura em sombra; itens no BACKLOG na retomada
 AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (18:09): espera Ronald -- contexto cheio (16/12 18:09); vivos: COBPARC recorte_c10 (verde abre verif_c10), API construtor_c3, ACORDA construtor_j19red e construtor_volta_propria, PAR leitura_recorte_v6_15, JUSTIFICATIVA-ADMIN inteira_j1 (pista3); retomar colhendo pelo rc_sem_colher
@@ -5769,6 +5768,10 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 18:20 colhido API-RETIDOS-ROTULO recorte_c3/r.rc (18:13 rc=1): candidata 933 testes, 2 ERROR em chamados.tests.test_e4b_c4_orm_protocolo (RED_entrega_*), verificador nao abriu; proximo: ler o trace e decidir se e da c3 (backfill) ou vizinho.
 - 18:20 colhido JUSTIFICATIVA-ADMIN-FORA-DA-PORTA inteira_j1/r.rc (18:18 rc=1): 20290 testes, 3 FAIL em ponto.tests.test_retratada_um_jeito (saida_02h_retratada_aparece_na_vespera); proximo: conferir se a falha e da obra ou da main f14150f0b.
 - 18:20 colhido ACORDA-NA-PORTA-USO recorte_j19/r.rc (18:19 rc=0 red=1 volta=1): selo verde e RED vermelho, mas a volta caiu na bateria de selos (auto-C5-sem-rastro, auto-C5-sem-rastro-c19); proximo: ler se e da j19 ou da base c0cb56e61.
+- 18:35 colhido PAR-PELO-TURNO construtor_v6_16/r.rc (18:20 rc=0): verde, bloqueia 0 (fechamento.py:219); proximo: commit na copia 181207 e recorte_v6_16 com os 15 mutantes portados.
+- 18:35 colhido ACORDA-NA-PORTA-USO recorte_vp/r.rc (18:29 rc=0 red=1 volta=1): selo verde e RED vermelho; volta caiu na bateria de selos como a j19 -- provavel vermelho da base, ler na retomada.
+- 18:35 clear nao dado, seguiu (PAREI ! CLEAR de 18:20 expirou, 10 min sem /clear; saiu do topo).
+- 18:36 PAR-PELO-TURNO: v6_16 conferida; a janela de carga ainda deriva dia por map(data_local) (fechamento.py:231, derivacao escondida do detector, LEI-AKITA 2 e aval 1612-1825 item 1). Commit intermediario 074c39beb. DESPACHO PAR-PELO-TURNO: construtor_v6_16b -> Codex (dia pela autoridade de batidas_geometria_com_dia ou janela de/ate).
 - DESPACHO API-RETIDOS-ROTULO: construtor_c1 -> Codex construtor
 - DESPACHO API-RETIDOS-ROTULO: construtor_c2 -> Codex construtor (PUXADA, so teste)
 - DESPACHO PAR-PELO-TURNO: construtor_v6_15a -> Codex construtor
