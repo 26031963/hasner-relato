@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 16/12/2026 20:53:45.** Transcript: `71026bc8-6fbd-4699-8d72-f935c9fbb4d1.jsonl` (13.0 MB). Acoes na janela: **268**.
+**Medido em 16/12/2026 20:56:45.** Transcript: `71026bc8-6fbd-4699-8d72-f935c9fbb4d1.jsonl` (13.7 MB). Acoes na janela: **271**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 20:56:05 | Bash | Faz o commit na cópia, registra e espera | `cd /home/ronald/saas-hasner; P=$PWD/logs/PAR-PELO-TURNO; W=/home/ronald/wt-codex-par-pelo-turno-205302; D=$P/construtor_v6_18b sed -i 's#padrao=n/a (medida)#padrao=Single Writer Principle#' $D/msg_commit.txt git -C $W add app/folha/management/commands/lavrar_retrato_folha.py app/folha/tests/test_par_pelo_turno_v6_volta17_retrato.py && git -C $W commit -q -F $D/msg_commit.txt; git -C $W log --oneli ...` |
+| 20:55:56 | Bash | Confere e prepara o commit da parte do retrato | `cd /home/ronald/saas-hasner; P=$PWD/logs/PAR-PELO-TURNO; W=/home/ronald/wt-codex-par-pelo-turno-205302; D=$P/construtor_v6_18b [ -f $W/app/r.md ] && mv $W/app/r.md $D/relatorio.md mkdir -p $P/recorte_v6_18/mutantes; python3 - <<'E' import re s=open('/home/ronald/saas-hasner/logs/PAR-PELO-TURNO/construtor_v6_18b/r.md').read() m=re.findall(r'```diff\n(.*?)```',s,re.S); open('/home/ronald/saas-hasner ...` |
+| 20:55:46 | Bash |  | `cd /home/ronald/saas-hasner; P=logs/PAR-PELO-TURNO; head -c 3500 $P/construtor_v6_18b/r.md; W=$(ls -d /home/ronald/wt-codex-par-pelo-turno-*02 \| tail -1); echo; echo $W; git -C $W status --short; git -C $W diff; ls -la $P/*/r.rc --time-sort 2>/dev/null \| head -4; ls -t $P/*/r.rc \| head -4; python3 bin/rc_sem_colher.py` |
 | 20:53:19 | Bash | Lança os dois construtores da v6.18 e espera | `cd /home/ronald/saas-hasner; P=$PWD/logs/PAR-PELO-TURNO; B=ea7f08a32d9d93bd0393407570b0695a7ad9ade5 HS=$(date +%H%M) mk(){ D=$P/construtor_v6_18$1; mkdir -p $D; cp $P/laco_v6_17b/r.md $D/x_decisao_do_laco.md; cp $P/verif_v6_17b/r.md $D/x_laudo_v6_17b.md; cp $P/laco_v6_17b/{x_aval.txt,x_aval_b_2005.txt,x_leis.txt,x_decisao_da_lei.md} $D/; sed "s#construtor_v6_17b#construtor_v6_18$1#; s#wt-codex-par ...` |
 | 20:52:48 | Bash |  | `cd /home/ronald/saas-hasner; P=logs/PAR-PELO-TURNO; W=/home/ronald/wt-par-v617-201701; git -C $W show ea7f08a32:app/folha/porta_export.py \| sed -n 566,610p; git -C $W show ea7f08a32:app/folha/management/commands/lavrar_retrato_folha.py \| sed -n 60,100p; ls $P/construtor_v6_17b $P/construtor_v6_17c; cat $P/construtor_v6_17b/lanca.sh; cat $P/construtor_v6_17c/brief.md $P/construtor_v6_17c/q.md 2>/ ...` |
 | 20:52:43 | Bash |  | `cd /home/ronald/saas-hasner; cat logs/PAR-PELO-TURNO/laco_v6_17b/r.md; tail -2 logs/O10-D-PERMUTA-RECIPROCA/recorte_j3/red.txt \| cut -c1-200` |
