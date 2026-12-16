@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 18:48** · publicado em **16/12/2026 18:48** (UTC-3)
+> Ultima resposta processada: **16/12/2026 18:50** · publicado em **16/12/2026 18:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 18:50 · sessao 3aae8e9d7bae · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code e opus verificador conferirem suite, RED e mutantes | onde: app/ponto/tests/test_contract_no_batida_date.py:466
+
+O pareador reaproveita o dia civil que `_ivm_de` já calcula. Com `teto_do_dia_sinaliza` ativo, essa leitura completa o mapa antes das consultas à véspera e preserva os marcos enviados pelo chamador. A derivação extra saiu. [app/ponto/turnos.py:1275](/home/ronald/wt-codex-par-pelo-turno-181207/app/ponto/turnos.py:1275)
+
+Os dois registros obsoletos de `apurar_por_fatia` deram lugar a um registro J de `_batidas_com_dia`, que alimenta a seleção da fatia e a geometria. O contrato ficou com zero sítios sem registro e zero entradas obsoletas. [app/ponto/tests/test_contract_no_batida_date.py:374](/home/ronald/wt-codex-par-pelo-turno-181207/app/ponto/tests/test_contract_no_batida_date.py:374) · [app/ponto/services/fechamento.py:363](/home/ronald/wt-codex-par-pelo-turno-181207/app/ponto/services/fechamento.py:363)
+
+| Medida em memória | Antes | Depois |
+|---|---:|---:|
+| Contrato de batidas | 10/11 | 11/11 |
+| Testes da catraca | 43/43 | 43/43 | [nao verificado]
+| Pares / ocorrências de pareadores | 9 / 9 | 9 / 9 |
+| Pares / ocorrências de derivação | 55 / 108 | 55 / 108 |
+| `DIVIDA_DIA_DA_BATIDA` | 48 | 48 |
+
+[Contrato](/home/ronald/wt-codex-par-pelo-turno-181207/app/ponto/tests/test_contract_no_batida_date.py:466) · [Catraca](/home/ronald/wt-codex-par-pelo-turno-181207/app/core/tests/test_medida_turno_do_par.py:537) · [Ocorrências](/home/ronald/wt-codex-par-pelo-turno-181207/app/core/tests/test_medida_turno_do_par.py:553) · [Dívida](/home/ronald/wt-codex-par-pelo-turno-181207/app/ponto/tests/test_contract_no_batida_date.py:445)
+
+**Mutantes em memória.** Restaurar o bloco da base que chamava `data_local(b.timestamp)` para preencher o mapa tornou o contrato vermelho pelo sítio sem registro em `parear_turnos`. Substituir `data_local(b.timestamp)` por `None` em `_batidas_com_dia` também tornou o contrato vermelho, dessa vez pelo registro J obsoleto. [Asserção](/home/ronald/wt-codex-par-pelo-turno-181207/app/ponto/tests/test_contract_no_batida_date.py:471) · [Sítio de fechamento](/home/ronald/wt-codex-par-pelo-turno-181207/app/ponto/services/fechamento.py:222)
+
+O pareador também coincidiu com a base em 3.000 lotes sintéticos, com dependências substituídas em memória. Django `SimpleTestCase`, banco e produção [nao verificado]. [app/ponto/turnos.py:1231](/home/ronald/wt-codex-par-pelo-turno-181207/app/ponto/turnos.py:1231)
 
 ## 16/12 18:48 · sessao 445d3bed4db0 · API-RETIDOS-ROTULO · construtor · origem=Code
 
@@ -666,11 +688,4 @@ A regra de memória exige demonstrar ausência de produtor nas portas pertinente
 - **REDs.** Para TRAVA, simular interrupção após instalar `PROXIMO`, repetir pela colheita e exigir uma marca e trilha sem duplicação. Mutante que exige o rc ausente como rc da marca. Para prazo, armar B, manter `volta/r.rc` colhido e outro job vivo, exigir uma linha nominal com rc 3. Mutante que volta a exigir ausência do recibo. Codex nos dois módulos de `bin/`, Opus nos selos ligados à pétrea pelo despacho e rito da obra. `bin/colher_rc.py:323–335`, `bin/rc_sem_colher.py:683–689,756–793`, `app/docs/RELATO.md:5013`, `CLAUDE.md:274–284,293–301`.
 - **Decisões de x3.** Juiz no GO cumprido. A data só aproxima o vínculo à resposta. O gatilho ausente ganha veredito comum na primeira passagem e abre a repetição quebrada. A espera ganha o motivo para `laudo_invalido` de C, enquanto prazo com recibo permanece mudo. O RED de ancestral errado já era lacuna da obra. `bin/codex_pergunta.sh:1074`, `bin/acorda.py:366,407–426,819`, `bin/colher_rc.py:219–227,287,330`, `bin/rc_sem_colher.py:683–689,756–793`, `x_3_laco_j17.md:25`.
 
-## 14/12 05:39 -- HISTORICO (mais de 24 h) · sessao 26ec408b050b · - · - · origem=Ronald (tmux)
-
-- **1 bloqueia.** Defeito da obra desde j16. O executor publica `r.rc` após o wrapper liberar a trava. Outra chamada da sessão pode produzir `r.md` e `.id` para o mesmo destino e SHA antes da publicação do primeiro recibo. Se os horários passarem, a colheita fixa a resposta que estiver ali e o GO confere essa mesma resposta. A troca com mtime igual ou anterior saiu em memória. A corrida real [nao verificado]. Pode abrir inteira e final com triagem alheia, reversível refazendo a triagem antes do pouso. [x_4_laco_j16.md:5] [bin/codex_pergunta.sh:989] [bin/acorda.py:595] [bin/colher_rc.py:174] [bin/acorda.py:632] [x_1_laudo_j18.md:5] [CLAUDE.md:162–167] [nao verificado]
-- **2 bloqueia pela retomada.** Vínculo da obra exposto pela j18. O selo usa `unlink` de fixture e prova a primeira TRAVA via `volta/r.rc`. A repetição saiu em memória. A colheita publica `PROXIMO` antes do `RELATO`. Na repetição, o vínculo exige `ver/r.rc`. Produtor do sumiço [nao verificado] após busca no wrapper, executor, colheita, limpeza de provas e scripts. A mesma devolução pode nascer com recibo presente se outra chamada do wrapper segurar a trava no GO de C. A sequência completa por essa porta [nao verificado]. Pior efeito é recuperação interrompida e marca V6 pendente, reversível por intervenção da sessão. [bin/tests/test_colher_rc.sh:1230–1250] [bin/colher_rc.py:287–335] [bin/rc_sem_colher.py:681–686] [bin/acorda.py:708–716] [bin/acorda.py:879] [CLAUDE.md:162–167]
-- **3 bloqueia.** A obra adicionou o prazo sobre filtro herdado. A sessão colhe a volta verde e arma B. Sem GO por 180 s, a porta decide `prazo_publicacao`; outro job da obra vivo pode calar a espera. O selo pela porta cobre `laudo_invalido` de C, e a variante B com recibo presente só saiu em memória. A sessão pode ficar sem aviso, recuperável por conferência manual. [bin/acorda.py:431–450] [bin/rc_sem_colher.py:579,762,784,793] [bin/tests/test_rc_sem_colher.sh:1227] [x_1_laudo_j18.md:7] [CLAUDE.md:162–167] [nao verificado]
-- **4 bloqueia.** Defeito da obra desde a introdução do executor RED. A sessão pode declarar A no lançador da volta e despachar o wrapper com base B. O wrapper garante que a candidata é filha de B. A ACORDA toma A do lançador e aceita qualquer ancestral. A sonda em memória comprova o enxerto em A, e o falso `RED-CERTO` integral por porta [nao verificado]. O teste pode já passar na base real, invalidando o aceite. Tem volta refazendo a prova sobre o pai. [bin/codex_pergunta.sh:649,1074] [bin/acorda.py:147,212,798,819] [x_1_laudo_j18.md:8] [CLAUDE.md:162–167] [nao verificado]
-
-_3336 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3337 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
