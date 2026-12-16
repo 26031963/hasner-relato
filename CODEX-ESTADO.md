@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 20:34** · publicado em **16/12/2026 20:35** (UTC-3)
+> Ultima resposta processada: **16/12/2026 20:36** · publicado em **16/12/2026 20:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 20:36 · sessao c255e02b9de4 · PARALELO-1612-2024 · verificador · origem=Code
+
+RESUMO: verde | proximo: seguir com o RED e o verde da fatia 1 | onde: x_aval_v2.txt:3 [nao verificado]
+
+1. **Resolver avulso.** A fatia 1 põe o aviso em **Resolver dia → Justificado** e deixa **Justificados em lote** para a fatia 2. A view usa `acoes` na mensagem de uma data e resume os sucessos por contagem quando recebe várias. Monte a nova lista depois do fecho e da auditoria, como prevê o aval. Para manter o recorte mesmo com um único dia marcado no lote, use o campo `data` do formulário avulso como critério. O lote envia `datas`. `x_aval_v2.txt:3`, `x_aval_v2.txt:4`, `app/ponto/views.py:3610`, `app/ponto/views.py:3657`, `app/ponto/views.py:3670`, `app/ponto/views.py:3679`, `app/ponto/services/veredito_celula.py:524`, `app/ponto/services/veredito_celula.py:532`, `app/templates/ponto/partials/_veredito_dia.html:45`, `app/templates/colaboradores/partials/_calendario_grade.html:152`
+
+2. **Quatro linhas medidas.** O anexo do BACKLOG vivo traz as quatro medições e a nota do RELATO. Na cópia, as linhas ainda aparecem em `FILA`. O registro sem commit cabe na L-106. Nas linhas vivas, atualize a coluna `FILA: medir` para refletir as saídas abaixo. `x_backlog_vivo.txt:1`, `x_backlog_vivo.txt:5`, `app/docs/BACKLOG.md:3319`, `app/docs/BACKLOG.md:3322`, `app/docs/LEIS.md:134`, `CLAUDE.md:238`
+
+   - **Rejeita com irmã aprovada** fecha no recorte medido. São 0 intervalos, 0 colaboradores e 0 dias em aprovada + aberta e em aprovada + rejeitada. Tentativas históricas [nao verificado]. `x_backlog_vivo.txt:1`, `x_leitura_dos_4_itens.md:7`
+   - **Peça na raiz** vai à lista do DP. Hoje são 0 intervalos, 0 colaboradores e 0 dias. Em qualquer estado são 2 intervalos, 2 colaboradores e 4 dias. `x_backlog_vivo.txt:2`, `x_leitura_dos_4_itens.md:11`
+   - **Reenvio de anexo** vai à lista do DP. São 53 anexos em 40 colaboradores, com edição próxima em 3, 5, 6 e 9 IDs nas janelas de 1, 10, 60 e 1.440 minutos. Edição entre os dois passos [nao verificado]. `x_backlog_vivo.txt:3`, `x_leitura_dos_4_itens.md:15`
+   - **Abandono** vai à lista do DP. São 152 linhas, 9 colaboradores e 52 datas de criação. Os 21,7 s são da leitura do laço, com 543 colaboradores varridos e 259 candidatos. Duração do `--apply` e espera do TXT [nao verificado]. `x_backlog_vivo.txt:4`, `x_leitura_dos_4_itens.md:17`, `x_leitura_dos_4_itens.md:19`
 
 ## 16/12 20:34 · sessao 8bd8aa242329 · PARALELO-1612-2024 · verificador · origem=Code
 
@@ -695,87 +708,4 @@ escritores:
 - app/ponto/portas/celula.py:1161,867,731 — duas trocas e quatro edições pela porta
 - app/ponto/portas/celula.py:743,878,1168,1182 — trilhas e avisos
 
-## 16/12 20:01 · sessao aef00f935758 · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar os REDs pelas portas e a suíte, depois conferir com o opus | onde: app/ponto/tests/test_par_pelo_turno_v6_volta17_portas.py:32
-
-- **A1.** O feriado simples era condição para manter o marco após o `sim`. Com janela vigente, base e ponta agora usam as 07h antes e depois da decisão em dia comum. Em memória, T ficou em 1.020 min, a base ficou em 660 min, a pendência caiu de 360 para zero e a HE passou de 0/0 para 120/240. O mutante voltou a pagar 120/180. O controle em feriado simples passou. A publicação alimenta o Espelho e a Gestão, cujo `sim` dispara a relavra. `app/ponto/motor_calculo_v2.py:3399` · `app/ponto/motor_calculo_v2.py:2147` · `app/ponto/services/espelho.py:430` · `app/ponto/services/gestao_he.py:426` · `app/ponto/portas/he.py:255`
-- **A2.** O par fechado das 12h–16h escondia o aberto das 05h porque o fechamento consultava só o último turno. A borda agora cruza todos os `Turno.aberto` julgados com o dia financeiro da fatia. Em memória, a apuração manteve 4 h e entregou as três marcas ao ramo que veta a lavra e chama a Pauta. O mutante entregou zero marcas. O teste do POST exige zero processados, 4 h preservadas no mensal e na diária e uma pauta com as três marcas. `app/ponto/services/fechamento.py:602` · `app/ponto/services/fechamento.py:649` · `app/ponto/services/fechamento.py:1200` · `app/ponto/tests/test_par_pelo_turno_v6_volta17_portas.py:64`
-- **A3.** A dupla distância apagava o C9 no juiz. O caminho elegível agora sinaliza pelo teto declarado, e a L-084 continua afastando a janela no motor. Em memória, o par 15h–11h fechou com C9 960/1.200, T 1.200 e HE 0/0. O mutante fechou sem C9. Os controles no teto, no ciclo 6x1 e na competência 10 passaram. O motor usa o sinal para reter a HE automática e a lista de teto lê o mesmo C9. `app/ponto/turnos.py:61` · `app/ponto/motor_calculo_v2.py:1069` · `app/ponto/motor_calculo_v2.py:1890` · `app/ponto/motor_calculo_v2.py:2182` · `app/ponto/services/teto_na_lista.py:93` · `app/ponto/tests/test_par_pelo_turno_v6_volta17.py:11`
-
-**Verificação local.** Passaram 25 casos em memória com dublês e 54 testes de análise estática. Os três mutantes abaixo foram aplicados individualmente em memória e cada um fez falhar apenas seu caso. Execução dos testes A1 e A2 pelas portas Django, suíte inteira e certificação pelo Code e pelo opus [nao verificado]. O Python disponível não carrega `django.test`. `app/ponto/tests/test_par_pelo_turno_fronteira.py:63` · `app/ponto/tests/test_contract_no_batida_date.py:466` · `app/core/tests/test_medida_turno_do_par.py:511` · `app/ponto/tests/test_par_pelo_turno_v6_volta17_portas.py:5`
-
-**A1 — restaura a condição de feriado simples**
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -3398,14 +3398,16 @@ class Motor12x36(MotorBase):
-                 periodo.entrada, periodo.saida, _j=padrao, com_base_da_he=True)
-             marco_da_ponta = _s_he
-             if (periodo.c9 is not None and _s_he == periodo.saida
--                    and (periodo.he_retida_c9 or autorizado)
-                     and (not janela or not janela['saida_ativa'] or janela['marco_saida'] is None)):
-                 from ponto.janela_he import marco_de_saida
- 
-                 c9 = periodo.c9
--                marco_da_ponta = marco_de_saida(
--                    periodo.saida, c9['hi'], c9['hf'], periodo.entrada, c9['data_turno']) or _s_he
--                if janela:
-+                feriado_simples = (janela and self.eh_feriado(dia_decisao)
-+                                   and not self._feriado_dobra_no_dia(dia_decisao))
-+                if periodo.he_retida_c9 or (autorizado and feriado_simples):
-+                    marco_da_ponta = marco_de_saida(
-+                        periodo.saida, c9['hi'], c9['hf'], periodo.entrada, c9['data_turno']) or _s_he
-+                if feriado_simples:
-                     _s_he = marco_da_ponta
-             e_base = min(e, periodo.saida)
-             s_base = min(max(_s_he, e_base), periodo.saida)
-```
-
-**A2 — volta a consultar só o último turno**
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -599,13 +599,12 @@ def apurar_por_fatia(colab, ini, fim, batidas, escalas, celulas, montar_motor, *
-                     if elegivel:
-                         creditados = (*r_fatia.periodos, *r_fatia.periodos_ft)
-                         periodos_he.extend(creditados)
--                        entradas_abertas = {t.entrada.timestamp for t in turnos_da_fatia if t.aberto}
--                        if entradas_abertas:
-+                        if turnos_da_fatia and turnos_da_fatia[-1].aberto:
-+                            entrada_aberta = turnos_da_fatia[-1].entrada.timestamp
-                             dias_pendentes = {
-                                 r_fatia.dia_da_jornada[id(p)] for p in creditados
--                                if p.turno_aberto and p.entrada in entradas_abertas
--                                and dias_civis[p.entrada] > fatia_fim
--                                and r_fatia.dia_da_jornada[id(p)] in _dias_da_fatia
-+                                if p.turno_aberto and p.entrada == entrada_aberta
-+                                and dias_civis[entrada_aberta] > fatia_fim
-                                 and motor.eh_feriado(r_fatia.dia_da_jornada[id(p)])
-                             }
-                             if dias_pendentes:
-```
-
-**A3 — repõe a dupla distância no sinalizador**
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -63,7 +63,12 @@ def _sinalizar_teto_do_par(entrada, saida, marcos, data_turno):
-     vao_s = (saida.timestamp - entrada.timestamp).total_seconds()
-     if not declarado or vao_s <= teto_s:
-         return
-+    from ponto.motor_calculo_v2 import MotorBase
-+
-     hi, hf = marcos[:2]
-+    if (_dist_marco(entrada.timestamp, [hi]) > MotorBase.CADASTRO_NAO_DESCREVE_MIN
-+            and _dist_marco(saida.timestamp, [hf]) > MotorBase.CADASTRO_NAO_DESCREVE_MIN):
-+        return
-     saida._c9_fechado = {
-         'data_turno': data_turno, 'entrada': entrada, 'saida': saida, 'hi': hi, 'hf': hf,
-         'teto_min': teto_s / 60, 'vao_min': vao_s / 60, 'estado': 'fechado_acima_do_teto',
-```
-
-_3380 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3381 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
