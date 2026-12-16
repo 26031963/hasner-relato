@@ -5866,6 +5866,9 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 20:36 DESPACHO AVISO-ABONO-EM-DIA-TRABALHADO: construtor_c1 -> Codex
 - 20:38 colhido API-RETIDOS-ROTULO inteira_s1/r.rc (20:37 rc=0): Ran 20296 OK, job 1216201654_f8dc13d6; pouso_s1 lancado (parte 1, mao dupla, sem migrate).
 - 20:39 colhido API-RETIDOS-ROTULO pouso_s1/r.rc (20:38 rc=0): MARCO da parte 1 no ar, 91234154e, deploy --sem-migrate, health 200. Smoke de leitura em prod 11/2026: 625 fechamentos = 319 no TXT + 244 retidos + 62 modulo proprio, 4 empresas, todas fecham (pouso_s1/smoke.log). Antes a API dizia 306 retidos.
+- 20:43 colhido API-RETIDOS-ROTULO recorte_c7/r.rc (20:43 rc=0): parte 2 verde; verif_c7 aberto.
+- 20:44 DESPACHO ACORDA-NA-PORTA-USO: leitura_selos_mundo -> Codex (os outros 4 selos que leem o docker vivo)
+- 20:45 colhido AVISO-ABONO-EM-DIA-TRABALHADO construtor_c1/r.rc (20:44 rc=0): diff conferido, c1 = fe2676d76; recorte_c1 no ar (candidata, RED, 9 mutantes, volta), verde abre verif_c1.
 - 20:02 colhido O10D-RESPOSTAS-V2-1612-2000 r.rc (20:02 rc=0): confere VERMELHO, 1 divergencia (efeito da carta permuta na folha) -> volta ao Ronald; construtor_j3 nao abre. O resto fechou: cartas fora da regra 2, tela do admin na fatia 2, ordem dos avisos espera, sem documento, rejeitada.
 - 20:01 colhido PAR-PELO-TURNO construtor_v6_17a/r.rc (20:01 rc=0): achado = falta rodar com banco; A1, A2 e A3 curados, commit b9ee5bbd4 (copia 195701); motor so no trecho liberado; 3 mutantes caem em memoria; espera a 17b.
 - 19:59 colhido PAR-PELO-TURNO construtor_v6_17c/r.rc (19:58 rc=0): verde, B2 curado em lavrar_retrato_folha.py:80, commit a23ce4046 (copia 195703); RED e mutante caem em memoria; com banco [nao verificado]; espera 17a e 17b para juntar.

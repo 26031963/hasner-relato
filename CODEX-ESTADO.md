@@ -1,7 +1,47 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 20:36** · publicado em **16/12/2026 20:40** (UTC-3)
+> Ultima resposta processada: **16/12/2026 20:46** · publicado em **16/12/2026 20:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 20:46 · sessao 01f842a87ec2 · PAR-PELO-TURNO · verificador · origem=Code
+
+RESUMO: bloqueia 5 | fila 1 | proximo: corrigir o selo, a Pauta do clique e as duas fronteiras de escrita | onde: app/folha/porta_export.py:577
+
+**BLOQUEIA**
+
+1. **B1 — o selo ainda veta pessoa fora do TXT.** A tem vínculo 12x36, está sem código Domínio e ainda está sem mensal. B está apto. Pelo cadastro, B deve sair sozinho com `0150=50`. Em memória, o comando do selo marcou A como “sem fechamento para a classificação” e as duas portas emitiram **zero TXT**. A main excluía A pelo código. `app/colaboradores/views.py:399,1410` · `app/folha/export.py:986` · `app/folha/porta_export.py:573–579,1610–1631`
+2. **B2 — o cron ainda veta o Comercial em 11 entregue fora da guarda.** Com A elegível e B Comercial, a matriz preserva A e permite que B receba `furo_espelho`. O `--apply` gravou **zero retratos** em memória e B ficou com motivo vazio. A main atualizava o retrato inteiro. O teste novo exige zero escritas nessa variante, contrariando a matriz. `x_decisao_da_lei.md:5–17` · `app/config/crons.py:1769` · `app/folha/management/commands/lavrar_retrato_folha.py:82–95` · `app/folha/tests/test_par_pelo_turno_v6_volta17_retrato.py:104`
+3. **O veto diário alcança a fatia Comercial da mesma pessoa.** Em 11 entregue fora da guarda, com troca de vínculo e um dia Comercial apurado com furo, `apurar_furo_da_exportada --apply` deveria gravar `furo_apurado=True` naquele dia. Em memória, a presença de 12x36 em outra data deixou o campo **NULL**, com **zero escritas**. A main preenchia a coluna. O mesmo veto mensal por pessoa alcança todo o `DiaPago` no botão Recalcular. `app/colaboradores/views.py:399–449` · `app/ponto/management/commands/apurar_furo_da_exportada.py:132` · `app/ponto/services/dia_pago.py:164–179,737–743` · `app/ponto/services/fechamento.py:1343–1372`
+4. **B4 — o selo apura a falha e o clique deixa o DP sem aviso.** Com A apto e consulta de HE sem resposta, o selo fica vermelho. O POST deve recusar o TXT, preservar a lavra e publicar **uma Pauta** com motivo, batidas e escala. Em memória, recusou e publicou **zero pautas**. O retorno pelo selo vem antes da coleta e o comando do selo só grava o resultado da medição. A main carecia desse aviso. `x_leis.txt:1` · `app/folha/views.py:150–153,196–200` · `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:219–220`
+5. **A restauração pode mudar o valor entre a conferência e a aprovação.** Intercalei em memória a escrita que `desvio_o68b --reverter` pode fazer sem a trava da Empresa. O POST conferiu **30 min**, aprovou um mensal com **60 min** e registrou `0150=50`. Com os lados divergentes, a emissão deveria recusar. A restauração já escapava da trava na main. `app/ponto/management/commands/desvio_o68b.py:192–199` · `app/ponto/services/fechamento.py:2000–2010` · `app/folha/views.py:248–265,300–309` · `app/folha/models.py:185–196`
+
+**FILA 1.** O `--apply` imprimiu **0 entram / 2 bloqueados** e gravou **1 entra / 1 bloqueado** em memória. O placar antecede a mescla. Tela e PDF reordenam por suas próprias chaves. O detalhe por pessoa usa a primeira linha em caso de duplicidade, e a mescla preserva a ordem interna desse grupo. `app/folha/management/commands/lavrar_retrato_folha.py:68–98` · `app/folha/views_retrato.py:232,407` · `app/folha/retrato_folha.py:970–983`
+
+**Conferências.** Os seis testes em memória passaram, com relógio fixo e `0150=50` explícito. B3 gera ensaio válido sem registrar. No apply, `NOVO` e seu anúncio vêm após o commit. Em memória, uma falha de disco após o commit deixou o registro sem arquivo e a empresa seguinte emitiu. O comando prevê recuperação na repetição. `app/folha/tests/test_par_pelo_turno_v6_volta17_txt.py:122,376–489` · `app/folha/tests/test_par_pelo_turno_v6_volta17_retrato.py:87` · `app/folha/management/commands/regerar_txt_dominio.py:62–79,168–195,225–234`
+
+O POST mantém leitura, conferência, aprovação e registro dentro do `atomic`. A recusa tardia marca rollback, e a Pauta já coletada sai depois. A publicação do holerite toma Empresa antes de Colaborador e Lote. A comparação confronta presença e linhas de rubrica das matrículas elegíveis. O registro reconfere selo, versão, lista de ausências e layout. Os testes de catálogo, presença em um só lado e rollback real foram lidos. Execução com banco, corrida em PostgreSQL, impacto em produção e histórico das duas expectativas alteradas [nao verificado]. `app/folha/views.py:127–143,245–309` · `app/folha/porta_export.py:1539–1558,1587–1638` · `app/holerite/management/commands/processar_lote_holerite.py:139–157` · `app/ponto/tests/test_par_pelo_turno_v6_volta15_portas.py:136–196` · `app/folha/tests/test_porta_do_export.py:1037`
+
+## 16/12 20:45 · sessao f062b700132e · O10-D-PERMUTA-RECIPROCA · construtor · origem=Code
+
+RESUMO: vermelho 1 | proximo: Code executar RED-CERTO e suite | onde: app/r.md:22
+
+A permuta exige quatro cartas aprovadas e com documento no registro `CartaPermuta`. A porta valida grupo, papel, colaborador, contraparte e data antes da primeira edição. Ausência viva em qualquer das quatro células barra o ato com colaborador, dia, tipo e status no aviso. A troca simples segue usando `Ausencia`. [ponto/portas/celula.py:834](/home/ronald/wt-codex-o10-d-permuta-reciproca-203017/app/ponto/portas/celula.py:834) [ponto/portas/celula.py:1009](/home/ronald/wt-codex-o10-d-permuta-reciproca-203017/app/ponto/portas/celula.py:1009) [ponto/portas/celula.py:1103](/home/ronald/wt-codex-o10-d-permuta-reciproca-203017/app/ponto/portas/celula.py:1103)
+
+Os quatro mutantes pedidos aceitam carta em espera, olham só o dia assumido, ignoram `aguardando_documento` ou removem a trilha da decisão. As asserções correspondentes estão no [r.md](/home/ronald/wt-codex-o10-d-permuta-reciproca-203017/app/r.md:7). Corrigi o mutante de feriado no caminho presente na base, em [colaboradores/tests/test_feriado_matriz_p1.py:70](/home/ronald/wt-codex-o10-d-permuta-reciproca-203017/app/colaboradores/tests/test_feriado_matriz_p1.py:70).
+
+Os 12 arquivos Python compilaram em memória, `git diff --check` passou e seis testes do censo e do gate de escala passaram com `unittest`. Suite com banco, isolamento entre schemas, migração, Ruff e certificação RED-CERTO seguem [nao verificado]. [r.md:22](/home/ronald/wt-codex-o10-d-permuta-reciproca-203017/app/r.md:22) [nao verificado]
+
+## 16/12 20:44 · sessao 5c38df5f58b4 · AVISO-ABONO-EM-DIA-TRABALHADO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code roda suíte, RED e mutantes, depois opus verifica | onde: app/r.md:11
+
+O Resolver avulso exibe o aviso de abono em dia trabalhado após o fecho do chamado e a gravação da auditoria. O Haiku acrescenta o mesmo aviso à confirmação e mantém o motivo `escrita_aplicada`. `app/ponto/services/veredito_celula.py:524`, `app/core/views_ia.py:1003`
+
+O vigia usa a mesma consulta na semana ISO anterior. A pauta mostra o total e um exemplo com datas e registrador. O retorno traz todas as ocorrências. O custo previsto é uma leitura de aprovadas com o registrador e uma chamada ao juiz de batidas por dia elegível. `app/ponto/services/vigia_ausencia.py:50`, `app/r.md:9`
+
+Os mutantes descritos trocam o dia do turno por `timestamp__date`, antecipam o aviso para antes do fecho, ignoram o efeito vigente e duplicam a consulta no vigia. [Relatório RED-CERTO](/home/ronald/wt-codex-aviso-abono-em-dia-trabalhado-203458/app/r.md:11)
+
+Sintaxe, `git diff --check` e ensaio em memória conferidos. Suíte com banco, RED na base, mutantes e ponta a ponta [nao verificado]. `app/r.md:25`
 
 ## 16/12 20:36 · sessao c255e02b9de4 · PARALELO-1612-2024 · verificador · origem=Code
 
@@ -524,188 +564,4 @@ Os casos de formato falharam na base e passaram na candidata. A rodada ampliada 
 
 Suíte completa, ORM e produção [nao verificado]. [nao verificado]
 
-## 16/12 20:03 · sessao 07a97ae8a42c · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir os REDs e mutantes, depois Opus verificar | onde: app/folha/tests/test_par_pelo_turno_v6_volta17_txt.py:376
-
-Os cinco testes novos passaram na candidata e falharam por asserção na base `7b1c25fb4cb7303054ece6493a2beb6b329a0f91`. Os quatro mutantes falharam nos testes correspondentes. Também passaram 54 testes das catracas em memória. Suíte Django com banco, concorrência em PostgreSQL e efeito em produção [nao verificado]. `app/folha/tests/test_par_pelo_turno_v6_volta17_txt.py:376` · `app/core/tests/test_medida_turno_do_par.py:492` · `app/ponto/tests/test_contract_no_batida_date.py:465`
-
-| Decisão | Causa, cura e leitores | Motivo do RED |
-|---|---|---|
-| B1 | A classificação já excluía A sem código, mas o selo ainda contava sua HE desconhecida. A medição e a recusa das portas agora leem o mesmo critério. POST e `--aplicar` emitiram somente B com `0150=50` e uma pauta de A. Com código em A, as duas portas emitiram zero TXT. `app/folha/export.py:986` · `app/folha/porta_export.py:576` · `app/folha/porta_export.py:1579` · `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:219` | A reaparece em `sem_medida_he` e torna o selo vermelho. `app/folha/tests/test_par_pelo_turno_v6_volta17_txt.py:376` |
-| B3 | A conferência de emissão barrava o ensaio. O ensaio valida o layout e gera um `NOVO` com `0150=50` por empresa entregue ou paga, com zero registros novos. O comparador continua lendo o vigente e `--aplicar` continua vetando essas competências na fatia elegível. `app/folha/management/commands/regerar_txt_dominio.py:129` · `app/folha/management/commands/regerar_txt_dominio.py:169` · `app/folha/export.py:743` | Saem zero arquivos em vez de dois, um para cada competência da fixture. `app/folha/tests/test_par_pelo_turno_v6_volta17_txt.py:403` |
-| B4 | O rollback da emissão levava a pauta junto. POST e comando agora chamam o escritor existente depois de encerrar a transação da emissão. O comando relata o `OSError` por empresa, segue o lote e relança o primeiro erro ao final. Os testes preservaram 8 h no mensal e na diária, uma raiz com motivo, duas batidas e uma escala. A empresa seguinte emitiu. `app/folha/views.py:127` · `app/folha/porta_export.py:1539` · `app/folha/management/commands/regerar_txt_dominio.py:82` · `app/folha/management/commands/regerar_txt_dominio.py:232` | A pauta cai de uma para zero tanto na falha de `makedirs` quanto na falha de registro pelo POST. `app/folha/tests/test_par_pelo_turno_v6_volta17_txt.py:431` · `app/folha/tests/test_par_pelo_turno_v6_volta17_txt.py:446` |
-| B4, repetição | O escritor comparava só o último bloco. Agora compara todos os blocos completos ativos da raiz. O fechamento também usa esse escritor. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:92` · `app/ponto/services/fechamento.py:1218` | HE → previsto → mesma HE volta a gerar três blocos em vez de dois. `app/folha/tests/test_par_pelo_turno_v6_volta17_txt.py:473` |
-
-**Mutantes contra a candidata**
-
-B1, medir todos os elegíveis classificados. `app/folha/porta_export.py:575`
-
-```diff
---- a/app/folha/porta_export.py
-+++ b/app/folha/porta_export.py
-@@ -575,6 +575,5 @@
-     ids_classificados = {it['colaborador_id'] for it in itens}
--    ids_impedidos = {it['colaborador_id'] for it in itens if it['motivo'] in _IMPEDIMENTOS_INDEPENDENTES_DO_TXT}
-     sem_medida_he.extend({'colab': cid, 'motivo': 'sem fechamento para a classificação'}
-                          for cid in sorted(elegiveis_he - ids_classificados))
--    ids_a_medir = (elegiveis_he & ids_classificados) - ids_impedidos
-+    ids_a_medir = elegiveis_he & ids_classificados
-     dias_elegiveis_he = {}
-```
-
-B3, voltar a conferir a emissão no ensaio. `app/folha/management/commands/regerar_txt_dominio.py:172`
-
-```diff
---- a/app/folha/management/commands/regerar_txt_dominio.py
-+++ b/app/folha/management/commands/regerar_txt_dominio.py
-@@ -172,4 +172,3 @@
-                         break
--                if linhas and o['aplicar']:
--                    recusa = conferir_emissao_he(e, MES, ANO, conteudo, travar=True)
-+                    recusa = conferir_emissao_he(e, MES, ANO, conteudo, travar=o['aplicar'])
-                     if recusa:
-```
-
-B4, publicar o aviso dentro da transação da emissão. `app/folha/porta_export.py:1543`
-
-```diff
---- a/app/folha/porta_export.py
-+++ b/app/folha/porta_export.py
-@@ -1543,7 +1543,7 @@
-     avisos = {}
--    try:
--        with transaction.atomic():
-+    with transaction.atomic():
-+        try:
-             yield avisos
--    finally:
--        if avisos:
--            publicar_avisos_consulta_do_txt(empresa_id, mes, ano, avisos, elegiveis)
-+        finally:
-+            if avisos:
-+                publicar_avisos_consulta_do_txt(empresa_id, mes, ano, avisos, elegiveis)
-```
-
-B4, comparar só o último bloco. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:100`
-
-```diff
---- a/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
-+++ b/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
-@@ -99,3 +99,3 @@
-             cabeca_antiga = f'{chave}. Motivo: {motivo}. {fecho}'
--            for bloco in blocos:
-+            for bloco in blocos[-1:]:
-                 if any(cancelado_em is not None for _, cancelado_em in bloco):
-```
-
-## 16/12 20:03 · sessao 974ffe4dd4a3 · API-RETIDOS-ROTULO · construtor · origem=Code
-
-RESUMO: vermelho | proximo: Code conferir o RED, os mutantes e os testes de formato | onde: app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:19
-
-A tarefa publica `responder_no_app` por instância e usa esse campo para atribuir a porta ao colaborador. O backfill lê a oferta publicada em ambos os planejamentos. A instância com `absorcao_rejeitada` continua candidata a `reabrir_credor`, mesmo quando a tarefa exibe `Responder`. Retirei `LavrarFuroSemCanalRotulosTest` e seu import de `StringIO`. `app/chamados/services/tarefa_do_dia.py:815` `app/chamados/management/commands/backfill_fio_morto_e4b.py:90,447,532` `app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:183`
-
-**RED observado em memória**
-
-- Na base, a consulta injetada interrompeu o plano. Com a cura, o plano terminou com apenas a irmã do histórico em `reabrir_credor`. `app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:241`
-- Na base, a absorção rejeitada com carimbo vigente saiu como `sem_porta_de_sistema`. Com a cura, a mesma pergunta entrou em `reabrir_credor` e conservou `porta_app` com dono `colab`. `app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:236,256`
-- Os dois testes novos e os quatro controles de recusa, bang e limbo passaram. Como `freezegun` estava indisponível, usei um substituto em memória para fixar o relógio dos controles antigos. `app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:86,93,160,172,241,256`
-
-**Testes de formato preservados** [nao verificado]
-
-| Teste ou dublê | Valor esperado com a publicação nova | [nao verificado]
-|---|---|
-| Dublê em `test_backfill_ato_do_dia_rotulos.py:19`, usado nos testes das linhas 41, 113 e 145 | `True` na oferta simulada. Na revalidação, `False` no plano inicial e `True` sob trava. | [nao verificado]
-| Comparações em `test_e3_portas_v6_sem_banco.py:53,83,95` | `responder_no_app=False` nas instâncias comparadas. As asserções anteriores de rota e dono passaram. |
-| Esquema em `test_e3_c8b_sem_banco.py:107` | Incluir a chave `responder_no_app`. |
-| Comparações em `test_e3_portas_tarefa.py:550,767` | `True` na linha 550 e `False` na linha 767. As duas matrizes passaram com esses valores acrescentados aos esperados apenas em memória. |
-| Dublês em `test_e4b_classe_e_memoria.py:618` e `test_e4b_c4_orm_protocolo.py:115` | `False`. Os dois casos passaram com a leitura da chave ausente como falsa. |
-
-O recorte ampliado registrou 14 falhas de formato, contando subtestes, e dois erros de importação por Django indisponível. Suíte completa, ORM e produção [nao verificado]. `app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:19` `app/chamados/tests/test_e3_portas_v6_sem_banco.py:53,83,95` `app/chamados/tests/test_e3_c8b_sem_banco.py:107` `app/chamados/tests/test_e3_degrau_dono_e_porta.py:287` `app/chamados/tests/test_e3_portas_tarefa.py:21`
-
-**Mutantes executados em memória**
-
-1. O backfill ignora a oferta publicada. `test_plano_usa_oferta_da_instancia_sem_segunda_consulta` falhou com `[30, 31]` em vez de `[31]`. `app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:251`
-
-```diff
---- a/app/chamados/management/commands/backfill_fio_morto_e4b.py
-+++ b/app/chamados/management/commands/backfill_fio_morto_e4b.py
-@@ -91,7 +91,7 @@
-     # A oferta da tarefa substitui a reabertura quando o escritor pode receber a resposta.
-     responder_no_app = {
-         i['pergunta_id'] for i in t['instancias']
--        if i.get('responder_no_app') and i['razao'] != 'absorcao_rejeitada'
-+        if False
-     }
-     atos, pids, humanos = [], {}, []
-     for p in (PerguntaDisputa.objects.filter(disputa__colaborador=colab, data_evento=dia)
-```
-
-2. A oferta vale para o dia inteiro. `test_plano_usa_oferta_da_instancia_sem_segunda_consulta` falhou com `[]` em vez de `[31]`. `app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:251`
-
-```diff
---- a/app/chamados/services/tarefa_do_dia.py
-+++ b/app/chamados/services/tarefa_do_dia.py
-@@ -818,6 +818,8 @@
-             any(a['acao'] == RESPONDER and a['de'] == COLABORADOR for a in i['acoes'])
-         )
-     colab_tem_porta = any(i['responder_no_app'] for i in out['instancias'])
-+    for i in out['instancias']:
-+        i['responder_no_app'] = colab_tem_porta
-     terminais = alimentacao.get('ancoras_terminais', ())
-     admin_alcancavel = [
-         (a, i['pergunta_id']) for i in out['instancias'] for a in i['acoes']
-```
-
-3. O backfill ignora `absorcao_rejeitada`. `test_absorcao_rejeitada_com_carimbo_vigente_continua_no_plano` falhou com `sem_porta_de_sistema:responder/colaborador` em vez de `reabrir_credor`. `app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:277`
-
-```diff
---- a/app/chamados/management/commands/backfill_fio_morto_e4b.py
-+++ b/app/chamados/management/commands/backfill_fio_morto_e4b.py
-@@ -91,7 +91,7 @@
-     # A oferta da tarefa substitui a reabertura quando o escritor pode receber a resposta.
-     responder_no_app = {
-         i['pergunta_id'] for i in t['instancias']
--        if i.get('responder_no_app') and i['razao'] != 'absorcao_rejeitada'
-+        if i.get('responder_no_app')
-     }
-     atos, pids, humanos = [], {}, []
-     for p in (PerguntaDisputa.objects.filter(disputa__colaborador=colab, data_evento=dia)
-```
-
-## 16/12 20:02 · sessao 70d9e355b093 · O10D-RESPOSTAS-V2-1612-2000 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: decidir o efeito da carta permuta na jornada e na folha | onde: x_aval.txt:4
-
-**1. As duas divergências anteriores ficaram respondidas.** As quatro cartas ficam fora da regra (2) e passam por validação própria. A fatia 1 fecha com RED e recusa na fonte, a tela do admin fica na fatia 2 e o app nativo fica fora da obra. Mesmo dia já é recusado. Falta acertar a mensagem, a docstring, o teste e o BACKLOG da cópia. (x_confere_anterior.md:1, x_aval.txt:3–5, app/ponto/portas/celula.py:1068,1096, app/ponto/tests/test_o10d_permuta_reciproca.py:323, app/docs/BACKLOG.md:2780)
-
-**2. Tipo gravado.** A cópia não define `Ausencia.tipo='permuta'`. `troca_turno` é de `Justificativa`, inclusive no contrato da API. Nos testes, `_cartas` chama a fábrica da O10-B, que grava as quatro como `declaracao`, `aguardando_decisao`, em nome do admin de teste. A porta recebe os registros prontos. O par simples exige documento e recusa rejeitadas, sem exigir tipo nem aprovação. O10-C-SOLO prevê dois anexos fornecidos pelo admin. Tipo ativo e cartas em produção [nao verificado]. (app/ponto/models.py:130,665, app/ponto/catalogo/ausencias.py:87, app/api/views.py:1959,2001, app/ponto/tests/test_o10d_permuta_reciproca.py:45,75, app/ponto/tests/test_o10b_editar_dia_troca.py:106, app/ponto/portas/celula.py:838,851,1104, app/docs/PROMPTS.md:1907)
-
-O menor caminho para um `Ausencia.tipo` novo é cadastrar `permuta` ativo, de dia único e com anexo obrigatório. O cadastro vivo dispensa migration de esquema e mudança de `choices`. Para distribuir o tipo de forma versionada, acrescente a semente e uma migration de dados. Se alterar os `choices` estáticos, registre também o `AlterField`. Esse encaixe é técnico. O efeito exige lei: `abona` entra no fechamento e na rubrica 8932, `desconta` entra como falta e `suprime` retira o previsto. Mesmo com `bloqueia_ponto=False`, a precedência padrão classifica o tipo novo na faixa de atestado. (app/ponto/models.py:575,753, app/ponto/views_tipos_ausencia.py:64,94, app/ponto/catalogo/ausencias.py:267, app/ponto/services/ausencia.py:381,610, app/ponto/migrations/0052_seed_tipoausencia.py:30, app/ponto/migrations/0070_alter_ausencia_tipo.py:19, app/ponto/services/fechamento.py:904, app/folha/export.py:169,193, app/ponto/precedencia.py:76,381, CLAUDE.md:193–201)
-
-**Divergência.** A carta `permuta` aprovada deve **(a)** servir só de prova, sem efeito na jornada ou folha, ou **(b)** abonar o dia como ausência aprovada, inclusive na 8932? (x_aval.txt:4, app/docs/PROMPTS.md:2015, app/ponto/models.py:575, app/folha/export.py:193)
-
-**3. Regra (2).** O juiz existente resolve: consultar as quatro células, excluir os quatro IDs e usar `esta_aberta` para as duas esperas, além de `aprovada`. A consulta já descarta rejeitadas e devolve as linhas para avisar colaborador, dia, tipo e status. Na cópia, ela só consulta os dias assumidos e projeta o tipo. Pelo aval, atestado aprovado no dia cedido também barra. A L-089 trata do efeito da ausência no dia previsto e é compatível com essa recusa. (x_aval.txt:4, app/ponto/portas/celula.py:1015, app/ponto/turnos.py:2972, app/ponto/models.py:715, app/ponto/services/ausencia.py:1030, app/docs/LEIS.md:123)
-
-**4. Avisos e testes.** Hoje a recíproca lista **sem documento → rejeitada** e aceita espera com anexo. O par simples verifica **rejeitada → sem documento**. Para a recíproca, o encaixe é acumular **espera** (“carta da permuta ainda nao aprovada pelo DP”) **→ sem documento → rejeitada**, antes da primeira escrita. Usam `declaracao` em espera como sucesso os testes G01–G03, o de ordem das travas e o de pós-commit da O10-D, além dos testes de par simples na O10-B. (x_aval.txt:4, app/ponto/portas/celula.py:851,1130, app/ponto/tests/test_o10d_permuta_reciproca.py:130,150,162,379,477, app/ponto/tests/test_o10b_editar_dia_troca.py:106,146,239)
-
-**5. Lei viva.** Nos trechos lidos, juiz único, escrita pela porta e `!` de escala são compatíveis com a entrega. A L-111 trata de função que perdeu o último chamador. O corte da recusa administrativa trata de criar, editar e aprovar ausência. O literal integral de 09/11 [nao verificado]. (CLAUDE.md:126,189, app/docs/LEIS.md:60,139, .claude/skills/cura-e-selos/SKILL.md:23, app/docs/CORTES.md:497,597)
-
-**CENSO FECHADO da cura**
-
-leitores:
-
-- app/ponto/portas/celula.py:1015,1104,1147 — sobreposição, cartas e repetição do ato
-- app/ponto/turnos.py:2931,2950 e app/ponto/models.py:715 — cobertura, interseção e estado
-- app/ponto/catalogo/ausencias.py:267, app/api/views.py:1823 e app/ponto/forms.py:61 — tipo vigente
-- app/ponto/precedencia.py:381, app/escala/utils.py:1310, app/ponto/services/fechamento.py:904, app/folha/export.py:193 e app/ponto/services/aviso_da_batida.py:79 — efeitos do tipo
-- app/ponto/tests/test_o10d_permuta_reciproca.py:83 — chamador da recíproca na cópia
-
-escritores:
-
-- app/ponto/services/ausencia.py:666,1091,1946 — criação, estado e cadastro de tipo
-- app/ponto/tests/test_o10b_editar_dia_troca.py:106 — cartas dos testes
-- app/ponto/portas/celula.py:1161,867,731 — duas trocas e quatro edições pela porta
-- app/ponto/portas/celula.py:743,878,1168,1182 — trilhas e avisos
-
-_3381 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3384 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
