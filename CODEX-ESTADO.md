@@ -1,7 +1,81 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 18:09** · publicado em **16/12/2026 18:10** (UTC-3)
+> Ultima resposta processada: **16/12/2026 18:11** · publicado em **16/12/2026 18:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 18:11 · sessao 2b4c63e7f58d · PAR-PELO-TURNO · leitura · origem=Code
+
+RESUMO: vermelho | bloqueia 0 | proximo: corrigir os dublês, revisar os dois B1 da borda e obter o diagnóstico completo do mypy | onde: app/ponto/tests/test_par_pelo_turno_v6_volta15.py:117, app/ponto/services/fechamento.py:231, app/core/tests/test_contract_mypy.py:23
+
+## Candidata e vizinhos
+
+### O85 — dois testes de classe (c), relógio da fixture [nao verificado]
+
+Ambos caem em `assertEqual(DIA, self.vinculo.data_fim)`. O esperado era **12/11/2026** e o gravado foi **13/11/2026**. A fixture congela `12/11 às 22h −03`, que corresponde a `13/11 às 01h UTC`. A view passa `datetime.date.today()` ao serviço, que persiste a data recebida. Fixar o relógio do teste num horário que caia em 12/11 nos dois fusos permite chegar aos asserts de O85. O ajuste fica na fixture, fora do motor. `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:31` · `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:113–124` · `app/escala/views.py:283` · `app/colaboradores/services/vinculo.py:842`
+
+| Teste | Resultado que o erro impediu de medir | [nao verificado]
+|---|---|
+| `test_o85_recebe_as_marcas_do_par_herdado_que_foi_creditado` | No 12×36 encerrado no feriado de 12/11, com `20h–00h` e `05h–09h`, o vão de 5 h permite a herança. O teste espera **480 min** no mensal, **480/0 min** nas diárias de 12 e 13/11 e os quatro IDs nas marcas julgadas. Valores efetivos [nao verificado]. `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:113–115,127–143` · `app/ponto/motor_calculo_v2.py:2937–2943` · `app/ponto/services/fechamento.py:608–613` |
+| `test_controle_o85_conserva_quatro_horas_sem_vinculo` | Com `20h–00h` e `08h–12h`, o vão de 8 h deixa o segundo par no dia sem vínculo. O teste espera **480 min** no mensal e **240/240 min** nas diárias de 12 e 13/11. Valores efetivos [nao verificado]. `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:113–115,127–148` · `app/ponto/motor_calculo_v2.py:2906–2908` · `app/ponto/services/fechamento.py:1254–1258,1279–1308` |
+
+### TXT sem banco — dois testes de classe (c), recorte AST [nao verificado]
+
+Os dois recebem `StopIteration` em `_executar_ato`. O teste procura um `ImportFrom` de `ponto.services.fechamento` **dentro** do `with` transacional. Na cópia, esse import está antes do `with`. O recorte termina antes de executar a classificação ou a conferência. `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:51–65` · `app/folha/views.py:136,209–216`
+
+- `test_RED_carimbo_txt_le_turnos_gravados_em_ambos_os_sentidos` esperava travas `{1: (), 2: ('turno_aberto',), 3: ()}`, todos com status `entra` e uma consulta de carimbo com `[1]`. Valores efetivos [nao verificado]. `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:68–73`
+- `test_RED_conferencia_he_bloqueia_antes_de_contar_o_carimbo` esperava a resposta sentinela da recusa e zero chamadas a `count()`. A cópia põe a recusa antes de `_apv.count()`. A execução desse trecho pelo teste [nao verificado]. `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:75–78` · `app/folha/views.py:250–261`
+
+### Razão da sobra — quatro testes de classe (c), dublê incompleto [nao verificado]
+
+O `SimpleNamespace` que dubla `apurar_por_fatia` omite `marcas_da_borda_he`. O contrato real de `_Apuracao` fornece `()` por padrão, e o fechamento lê o campo diretamente. O valor visto pelos quatro testes foi `AttributeError` antes da gravação. O ajuste é completar o dublê compartilhado. `app/ponto/tests/test_razao_sobra_fechamento.py:115–127` · `app/ponto/services/fechamento.py:105,1189`
+
+| Teste | Esperado que ficou sem avaliação | [nao verificado]
+|---|---|
+| `test_exportada_sem_guarda_avisa_com_turnos_antes_e_depois` | Gravar `0` e emitir um aviso ao DP para `1:2026-11` com `pago 1 -> devido 0`. `app/ponto/tests/test_razao_sobra_fechamento.py:140–146` |
+| `test_exportada_sem_guarda_com_mensal_igual_nao_avisa` | Gravar `0` sobre `0` e manter a lista de avisos vazia. `app/ponto/tests/test_razao_sobra_fechamento.py:153–154` |
+| `test_grava_so_o_turno_que_a_sobra_nao_cobre` | Gravar `1` turno aberto. `app/ponto/tests/test_razao_sobra_fechamento.py:176–180` |
+| `test_RED_batida_sem_foto_veta_o_mesmo_turno_ao_gravar_e_exibir` | Obter `(0, 0, 0, False)` para gravado, tela, PDF e calendário. O escritor levanta o erro antes do assert da tupla. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:552–556` |
+
+### Aprovação individual — classe (c), mock reentrante
+
+`test_aprovacao_individual_preserva_mensal_e_diaria_depois_da_entrega` recebe `RecursionError`. A view chama a classificação com `fechamentos=[_lido]`. O `side_effect` intercepta a chamada, recalcula e dispara `regerar_txt_dominio --aplicar`. No ramo elegível, o comando chama o mesmo mock com `fechamentos=gravados`, o que dispara o comando de novo. O ponto do ajuste é limitar a intercalação à classificação da aprovação. O assert esperava `ok=True`, HE50 de **4 h no mensal e 2 h em cada diária**, status aprovado pelo autor e `[400]` na rubrica `0150` do TXT. Valores finais [nao verificado]. `app/ponto/views.py:1528–1530` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:319–339,344–355` · `app/folha/management/commands/regerar_txt_dominio.py:117–118,150–155`
+
+### Catraca — duas falhas da medição real e três falhas no cenário de mutação
+
+O registro congela **55** derivações. Na cópia, `_contexto_da_fatia_he.carregar` e `_contexto_da_fatia_he.julgar` têm duas chamadas `data_local(...timestamp)` cada, fora do registro congelado. Elas delimitam a carga e a janela entregue ao juiz. O detector B1 conta essas chamadas pela forma da expressão. A medição sustenta a alteração no inventário. Um dia de jornada ou valor financeiro errado por causa dessas chamadas fica [nao verificado]. A catraca exige revisar a alta na origem. `app/core/tests/test_medida_turno_do_par.py:135,314–316,499–505` · `app/ponto/services/fechamento.py:224–239,248–256` · `app/core/medida_turno_do_par.py:217–226,425–428`
+
+| Teste | Classe e causa | [nao verificado]
+|---|---|
+| `test_CATRACA_linhas_reais_congeladas_exigem_registro_no_mesmo_commit` | **(d)**. `assertEqual` esperava o dicionário congelado e recebeu outro. A diferença visível inclui `_contexto_da_fatia_he.carregar/B1: 2`, ausente no registro. Diff integral do anexo [nao verificado]. `app/core/tests/test_medida_turno_do_par.py:314–316,553–569` · `app/ponto/services/fechamento.py:231–232` |
+| `test_CATRACA_numeros_exatos_e_registro_no_mesmo_commit` | **(d)**. `assertLessEqual` recebeu **57** contra limite **55**, com `derivacoes_de_dia SUBIU`. O contrato estrutural falhou. Erro de cálculo pela regra [nao verificado]. `app/core/tests/test_medida_turno_do_par.py:135,499–505,537–549` |
+| `test_MORDE_candidato_amplo_novo_e_publicado_sem_travar_a_catraca` | **(c)**. O mutante usa a cópia real como base. A catraca trava em **57 ≤ 55** antes de conferir `civil` em B2 e `adaptador` em A2. Esperava passar a catraca e encontrar os dois candidatos. `app/core/tests/test_medida_turno_do_par.py:502,514–535,787–793` |
+| `test_MORDE_chamada_morta_no_juiz_exige_registro_da_composicao` | **(c)**. A mesma base trava em **57 ≤ 55**. Esperava passar a catraca numérica, encontrar `novo` na composição do juiz e obter a exceção de composição com `MESMO commit`. `app/core/tests/test_medida_turno_do_par.py:502,523–535,644–651` |
+| `test_MORDE_numero_curado_pede_registro_no_mesmo_commit` | **(c)**. O subteste reduz **57 para 56**. A comparação com **55** ainda dá `SUBIU`, e `assertRaisesRegex` esperava `MESMO commit`, a mensagem de uma baixa. Com a base registrada, a redução simulada seria **55 para 54**. `app/core/tests/test_medida_turno_do_par.py:135,499–505,926–932` |
+
+### Mypy — classe (d), diagnóstico truncado
+
+`test_mypy_zero` viu **código de saída 1** e esperava **0**. As cinco linhas visíveis em `turnos.py` são notas `annotation-unchecked`. O assert imprime apenas os sufixos de stdout e stderr, e o trace colado termina nas notas. O diagnóstico que causou o retorno 1, seu arquivo de origem e a atribuição à volta 15 ficam [nao verificado]. `app/core/tests/test_contract_mypy.py:19–26` · `app/ponto/turnos.py:1694,1711–1712,1817–1818`
+
+## RED histórico de v6.14c em x_4
+
+Para os 17 nomes do RED histórico, x_4 traz a lista de falhas. O assert que efetivamente caiu, a exceção e o valor visto naquele hash ficam **[nao verificado]**. A classe histórica é **(d)**. Estes são os esperados localizáveis na cópia lida. `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:62,91,136,145,150,199,220,243` · `app/ponto/tests/test_par_pelo_turno_v6_volta15_portas.py:136,158,173,180,199,242,256,272,282`
+
+| Teste | Esperado na cópia | [nao verificado]
+|---|---|
+| `test_quatro_pares_pertencem_a_novembro_antes_do_recorte` | Quatro pares no dia do corte, **5.100 min em novembro e 0 em dezembro**. `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:62–78` |
+| `test_borda_sem_fecho_preserva_lavras_e_abre_uma_discussao_ao_dp` | Zero colaboradores processados nos dois POSTs, **4 h** no mensal e na diária, uma discussão de borda ao DP. `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:91–111` |
+| `test_o85_recebe_as_marcas_do_par_herdado_que_foi_creditado` e `test_controle_o85_conserva_quatro_horas_sem_vinculo` | Vigência até 12/11, diárias de **480/0** e **240/240 min**, respectivamente. `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:124,127–148` |
+| `test_sim_da_gestao_preserva_o_marco_do_c9_com_saida_desativada` | **1.020 min** trabalhados, ponta pendente de **360 min** e, após o sim, HE50/HE100 de **120/240 min**, com base de **660 min**. `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:150–173` |
+| `test_vazio_na_madrugada_nao_prorroga_o_noturno` | Noturno de relógio **90/0 min** por par, **102,86 min** legais na diária e **1,71 h** no mensal. `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:192–202` |
+| `test_pausa_curta_preserva_o_desconto_financeiro_da_jornada_ate_seis_horas` | **300 min** trabalhados, **60/0 min** de HE50/HE100 e **0 min** de desconto. `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:209–222` |
+| `test_post_reapura_a_foto_quando_a_gestao_relavra_antes_da_escrita` | HE100 do mensal e da diária passa de **8/8 h a 0/0 h** e termina em **0/0 h**. `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:243–263` |
+| `test_regerador_recusa_matricula_que_so_entra_na_apuracao_ate_relavra` e `test_post_recusa_matricula_que_so_entra_no_gravado_ate_relavra` | Recusa por `divergem`, sem emissão enquanto as matrículas divergirem. `app/ponto/tests/test_par_pelo_turno_v6_volta15_portas.py:126–129,136–163` |
+| `test_post_recusa_sem_foto_quando_rubrica_gravada_esta_fora_do_catalogo` e `test_regerador_recusa_sem_foto_quando_rubrica_gravada_esta_fora_do_catalogo` | Recusa com `1 colaborador(es) sem resposta`, sem emissão. `app/ponto/tests/test_par_pelo_turno_v6_volta15_portas.py:173–187` |
+| `test_retry_recupera_novo_do_regerador_que_a_tela_ja_substituiu` | POST com valor **100**, `OSError` simulado na publicação e retry `IDENTICO` recuperando o `NOVO` de valor **50**. `app/ponto/tests/test_par_pelo_turno_v6_volta15_portas.py:199–220` |
+| `test_post_avisa_dp_uma_vez_mesmo_recusando_o_txt` e `test_aplicar_avisa_dp_uma_vez_mesmo_recusando_o_txt` | Recusa por falta de resposta, um aviso ao DP mesmo com retry e lavras preservadas. `app/ponto/tests/test_par_pelo_turno_v6_volta15_portas.py:232–270` |
+| `test_aviso_da_pessoa_isenta_sobrevive_a_recusa_no_registro` e `test_aviso_da_pessoa_isenta_sobrevive_ao_layout_recusado_no_aplicar` | Aviso ao DP sobrevive à `Recusa final do registro` no POST e ao `CommandError` de `rubrica inválida` no `--aplicar`. `app/ponto/tests/test_par_pelo_turno_v6_volta15_portas.py:272–292` |
+
+Nenhuma falha da candidata ou dos vizinhos demonstrou classe **(a)** ou justificou corrigir esperado financeiro por classe **(b)**. Os ajustes identificados ficam nos testes, fora dos pontos de intervenção do motor. Usei a tabela 2 reproduzida em x_6. O arquivo indicado em `logs/PAR-PELO-TURNO/lei_v6_9a/x_04_gabarito_e_tabela_2.md:41–63` e os resultados após os ajustes ficam [nao verificado]. `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:124` · `app/ponto/tests/test_razao_sobra_fechamento.py:115–118` · `app/ponto/tests/test_razao_sobra_c6_txt_sem_banco.py:53–59` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:319–339`
 
 ## 16/12 18:09 · sessao 65480c5f4210 · ACORDA-NA-PORTA-USO · construtor · origem=Code
 
@@ -1264,26 +1338,4 @@ with transaction.atomic():
 
 [truncado em 20000 de 24569 caracteres]
 
-## 14/12 04:59 -- HISTORICO (mais de 24 h) · sessao e1c07e0624e5 · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 4 | proximo: corrigir a guarda de folga e testar a linha (i) pela porta real | onde: app/folha/causas.py:147
-
-**BLOQUEIA**
-
-1. **A parcial aprovada encobre a folga na linha (viii).** Junte uma parcial elegível furada, sem sinais, a uma folga do template com batida órfã. Aprove também uma parcial nessa folga. A ata passa a dizer `ausencia`, preserva a órfã e a célula continua com `trabalha=False`. Sai `P=1, F=1, O=1, falta_real`. Pela tabela, a órfã na folga exige `indeterminado`. Os REDs exercitam a parcial em folga e a órfã em folga separadamente. `app/escala/utils.py:1981–1998,1332–1381` · `app/ponto/services/cartorio.py:773–806` · `app/folha/causas.py:147–168` · `app/folha/tests/test_causas.py:545–566,692–703`
-2. **Falta o RED real da linha (i).** As nove linhas estão na ordem do brief. No bloco misto, `P` vazio é inalcançável. O teste do vínculo encerrado cai no legado e o teste de `P` sem duração nem marcos monta os dias em memória. Há uma rota candidata pelo código: feriado de horista intermitente editado para trabalho, sem batida de entrada, com parcial aprovada. A edição e o caminho sem marcos existem. A sequência completa fica [nao verificado]. `app/folha/causas.py:46–51,119,149–168` · `app/folha/tests/test_causas.py:219–231,568–599` · `app/ponto/views.py:3705–3715` · `app/escala/utils.py:1686–1693,1750–1752,1923–1946`
-
-**Conferência**
-
-- **Insumo e legado.** Dia com célula sempre traz a chave, inclusive com ata vazia. `sem_celula` entra em A pelo curto-circuito e `fora_vinculo` é filtrado. Se uma grade defeituosa provocar `KeyError`, grava-se `causa_espelho=None` e o fechamento continua. Sem parcial elegível, causa, contagens e evidência coincidem com a base por inspeção. `app/escala/services/leitor_celula.py:517–559` · `app/ponto/services/fechamento.py:1259–1266,1323–1332,1413` · `app/folha/causas.py:32–112` · `x_diff_obra.txt:45`
-- **C7, leitores e dinheiro.** A evidência única cura os cinco exemplos do laudo, com a variante de folga acima. Lista e lote exibem causa e dica. O Retrato usa a causa para tipar linhas já retidas. `dias_trocados` segue atendido no legado. Os dois contadores do JSON trafegam com o objeto e entram no hash, sem leitor individual localizado. Minutos, valores, retenção e TXT seguem por entradas próprias. `app/folha/causas.py:104–112,118–178` · `app/ponto/services/fechamento_lista.py:126` · `app/templates/ponto/_fech_linha.html:29–32` · `app/templates/ponto/_fech_lote.html:8` · `app/folha/retrato_folha.py:279,423–427,1171–1174` · `app/ponto/portas/regen_exportada.py:56–74` · `app/ponto/services/fechamento.py:1292–1331` · `app/folha/export.py:838–855,1093–1098`
-- **Prova anexada.** O registro traz 209 testes verdes e 14 mutantes mortos. Os seis pedidos atingem juiz, O, A, precedência V/VI, `dias_trocados` e CADASTRO em F. `n1_G1` também falha pela chave ausente. Faltam mutantes diretos para (ii), (vi) e (viii). Os ajustes antigos conferidos correspondem à evidência e à tabela. Reexecução e recuperação dos 23 dias em produção [nao verificado]. `x_red.txt:1` · `x_mutantes.txt:1` · `app/folha/tests/test_causas.py:219,545,617,785,914`
-
-**FILA**
-
-1. **Órfã sem ata.** Em dia sem célula ou com célula sem ata, o espelho pode mostrar a sobra da grade viva enquanto o mensal publica A e `O=0`. É o limite da fonte lavrada que o relato precisa explicitar. `app/escala/services/leitor_celula.py:316–329,517–525,548–559` · `app/ponto/services/espelho.py:507–508,856`
-2. **Exportada.** JSON e hash podem mudar no recálculo fora da guarda. Segue a fila já registrada. `app/ponto/services/fechamento.py:1323–1328,1413` · `app/ponto/portas/regen_exportada.py:56–90`
-3. **Ata antiga sem `minutos_realizados`.** O escritor atual preenche o campo. Produtor histórico [nao verificado]. `app/ponto/services/cartorio.py:773–775` · `app/escala/services/leitor_celula.py:554`
-4. **Resíduos.** Há nomes de testes que ainda prometem conferir frases removidas. O comentário de `dias_trocados` no legado ainda toma órfã por trabalho em folga. `app/folha/tests/test_causas.py:397,721` · `app/folha/causas.py:104–110`
-
-_3328 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3329 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
