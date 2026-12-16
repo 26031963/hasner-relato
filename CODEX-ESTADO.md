@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 19:12** · publicado em **16/12/2026 19:13** (UTC-3)
+> Ultima resposta processada: **16/12/2026 19:17** · publicado em **16/12/2026 19:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 19:17 · sessao 1878388454df · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar o teste com banco, o mutante e as suítes | onde: app/ponto/tests/test_par_pelo_turno_v6_volta6.py:330
+
+O defeito estava no dublê. Ao delegar a classificação do regerador à função real, ele expôs uma lacuna da fixture: o vínculo seguia ativo após os dois dias com células. O classificador reteve o colaborador com `furo_espelho` por `sem_celula`, e o regerador saiu sem linhas antes de gravar a exportação. `app/ponto/tests/test_par_pelo_turno_v6_volta2.py:300` · `app/folha/export.py:1093` · `app/folha/export.py:1434` · `app/folha/management/commands/regerar_txt_dominio.py:177`
+
+O diff está no teste. O dublê fornece o item elegível durante o regerador, e o `pre_save` exige que o registro já exista quando a aprovação for gravada. O teste mantém as conferências de 4 horas no mensal, 2 em cada diária e `400` na rubrica `0150` do TXT. `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:330` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:345` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:357`
+
+**RED-CERTO em memória.** O dublê anterior reproduziu `DoesNotExist` e a candidata passou. Substituir o corpo de `durante_classificacao` por `return [item]` suprimiu a intercalação e fez o teste falhar com `AssertionError: Entrega intercalada ausente na aprovação.` `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:322` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:345`
+
+Execução com banco e suítes da candidata e dos vizinhos [nao verificado].
+
+## 16/12 19:15 · sessao dbcfec29fb40 · ACORDA-NA-PORTA-USO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar a suíte, o RED e o mutante | onde: bin/suite_impacto_host.sh:6
+
+Todos os selos de host usam **900 s**, inclusive o censo. O comentário cita os 704 s medidos para `test_disjuntor.sh` no anexo x_1. Os códigos 124 e 137 continuam retornando **71/VOLTA_INFRA**. [bin/suite_impacto_host.sh:5](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/suite_impacto_host.sh:5) [bin/suite_impacto_host.sh:16](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/suite_impacto_host.sh:16)
+
+- **RED na base.** A asserção recebeu 300 s de um selo comum. Os diagnósticos de timeout mostraram 420 s para o censo e 300 s para o outro selo. [bin/tests/test_suite_impacto.py:929](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_suite_impacto.py:929) [bin/tests/test_suite_impacto.py:940](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_suite_impacto.py:940)
+- **Mutante.** Troquei `TETO_SELO_HOST=900` por `TETO_SELO_HOST=300` numa cópia temporária. Falharam a asserção do teto efetivo e as duas asserções do diagnóstico. [bin/suite_impacto_host.sh:6](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/suite_impacto_host.sh:6) [bin/tests/test_suite_impacto.py:929](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_suite_impacto.py:929) [bin/tests/test_suite_impacto.py:940](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_suite_impacto.py:940)
+- **Na cópia corrigida**, passaram os três testes focados. Os casos de teto e `VOLTA_INFRA` também passaram com `bwrap` simulado. [bin/tests/test_suite_impacto.py:94](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_suite_impacto.py:94) [bin/tests/test_suite_impacto.py:917](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_suite_impacto.py:917) [nao verificado]
+
+Suíte de impacto completa e bateria real de host [nao verificado]. [nao verificado]
 
 ## 16/12 19:12 · sessao cc51ea85dedc · ACORDA-NA-PORTA-USO · construtor · origem=Code
 
@@ -353,30 +377,4 @@ Passaram **16 testes dos dois arquivos com dublês** e **52 testes do E4B sem ba
 LEI-AKITA: origem=classificar_export e C19, testemunha=prontidao_da_folha e consulta_do_app, RED=ressalva de rescisao e oferta por pergunta, quem-mais-le=mensageria/eval/tarefa_do_dia, juizes novos=0, padrao=Single Source of Truth
 ```
 
-## 16/12 18:08 · sessao 72e0cbdbebb2 · ACORDA-NA-PORTA-USO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir suite, RED e mutante | onde: bin/acorda.py:803
-
-A validação exige o primeiro pai da candidata. Em A → B → candidata, declarar A devolve `71` com motivo explícito antes do diff e da montagem. Declarar B chega à montagem e à medição no selo. `bin/acorda.py:802–805` `bin/tests/test_acorda_cadeia_v2.sh:291–324`
-
-- **RED na base:** A retornou `0` em vez de `71`. B passou como controle. `bin/tests/test_acorda_cadeia_v2.sh:296–316`
-- **Com a cura:** 12 testes passaram no selo local. `bin/tests/test_acorda_cadeia_v2.sh:327`
-- **Mutante em memória:** removi a comparação com `sha^` e sua recusa, voltando a aceitar qualquer ancestral. O teste caiu pelo mesmo `0 != 71`. `bin/acorda.py:802–804` `bin/tests/test_acorda_cadeia_v2.sh:316`
-
-As alterações ficaram na cópia, conforme a regra «nunca git commit» do brief. Commit, suite ampla, execução da prova na pista e certificação pelo Code e pelo Opus [nao verificado]. [nao verificado]
-
-`LEI-AKITA: origem=bin/acorda.py:802, testemunha=bin/codex_pergunta.sh:649–651, RED=bin/tests/test_acorda_cadeia_v2.sh:291, quem-mais-le=bin/acorda.py:212 e :798 e bin/codex_pergunta.sh:649, juizes novos=0, padrao=n/a (instrumento)`
-
-## 16/12 18:07 · sessao 42c641152ae8 · COBPARC-FUROS-LEITOR-PARCIAL · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: Code rodar o RED e os casos da c9 pela porta | onde: app/folha/tests/test_causas.py:771
-
-A guarda de (viii) só conta a órfã como de folga quando o juiz diz “sem trabalho” e o leitor devolve `tipo_dia` diferente de `trabalho`. Os comentários agora registram que (i) precede o veredito da régua. [folha/causas.py:6](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-050342/app/folha/causas.py:6) · [folha/causas.py:147](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-050342/app/folha/causas.py:147)
-
-**RED em memória.** Com `trabalha=False` e o dia lido como `trabalho`, a base retornou `indeterminado` com `P=2, F=1, O=1`. A correção retornou `falta_real`. O mutante que remove `tipo_dia != 'trabalho'` voltou a falhar na mesma asserção. A rodada corrigida teve 37 verificações em memória, incluindo os resultados esperados da c9. A execução integrada do novo teste e dos REDs da c9 está [nao verificado]. [folha/tests/test_causas.py:601](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-050342/app/folha/tests/test_causas.py:601) · [folha/tests/test_causas.py:746](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-050342/app/folha/tests/test_causas.py:746) · [folha/tests/test_causas.py:804](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-050342/app/folha/tests/test_causas.py:804) [nao verificado]
-
-**Fila do juiz.** `dia_sem_trabalho` responde “sem trabalho” por `trabalha=False` mesmo com `trabalho` lavrado e batidas casadas. O teste cobre a célula gerada com `False` e a mesma célula após `editar_dia` gravar `True`. [chamados/juizes.py:522](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-050342/app/chamados/juizes.py:522) · [escala/services/leitor_celula.py:549](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-050342/app/escala/services/leitor_celula.py:549) · [folha/tests/test_causas.py:791](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-050342/app/folha/tests/test_causas.py:791) [nao verificado]
-
-O diff ficou na cópia, sem commit, conforme a proibição expressa nas regras da volta. [nao verificado]
-
-_3344 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3346 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
