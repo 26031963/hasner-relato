@@ -1,7 +1,84 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 20:29** · publicado em **16/12/2026 20:30** (UTC-3)
+> Ultima resposta processada: **16/12/2026 20:34** · publicado em **16/12/2026 20:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 20:34 · sessao 8bd8aa242329 · PARALELO-1612-2024 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: explicitar o Resolver avulso e registrar as quatro linhas medidas | onde: app/docs/BACKLOG.md:3319
+
+**1. Disputa de arquivos.** Cruzei os sete arquivos do censo, testes inclusive, com os 60 caminhos da PAR e os caminhos nomeados da O10-D. A interseção é zero nas duas comparações, contando `app/ponto/models.py` e `app/core/portas.py` entre os acréscimos da j3. A lista nominal dos testes adicionais da j3 está [nao verificado]. Pela regra de raias, consultar `views.py`, `models.py` ou `portas/celula.py` é compatível com a construção em paralelo. O critério é o arquivo que a fatia vai alterar. `x_arquivos_das_vizinhas.txt:28`, `x_arquivos_das_vizinhas.txt:89`, `.claude/skills/raias-e-pouso/SKILL.md:36`
+
+**2. Aviso ao admin.** As duas portas comportam o aviso sem editar `app/ponto/views.py` se a fatia 1 disser **Resolver dia → Justificado, avulso**, mais **confirmação do Haiku**. Na cópia, os dois retornos ainda trazem apenas a confirmação atual. RED, verde e exibição executada estão [nao verificado]. `app/ponto/services/veredito_celula.py:535`, `app/core/views_ia.py:1005`
+
+- **Resolver avulso.** A view junta `r['acoes']` em `oks[0]`, incorpora o texto à mensagem de sucesso e o entrega a `resposta_acao`. O lote **Justificados** usa `len(oks)` e só acrescenta detalhes das recusas. Com duas ou mais datas, anexar o aviso a `acoes` deixa o aviso invisível ao admin. O encaixe é levar **Justificados em lote** à fatia 2 junto das demais mudanças em `views.py`. `app/templates/ponto/partials/_veredito_dia.html:52`, `app/templates/ponto/partials/_veredito_lote_barra.html:13`, `app/ponto/views.py:3657`, `app/ponto/views.py:3670`, `app/ponto/views.py:3679`, `app/core/respostas.py:159`
+- **Chamado e trilha.** O fecho usa `acoes` para montar o texto gravado no chamado. A auditoria usa a lista na descrição e em `valor_depois`. Para o `Justificado` bem-sucedido, monte uma **nova lista para o retorno** depois do fecho e da chamada de auditoria, com o aviso calculado sobre a ausência devolvida pelo ato. `app/ponto/services/veredito_celula.py:505`, `app/ponto/services/veredito_celula.py:243`, `app/ponto/services/veredito_celula.py:524`, `app/ponto/services/veredito_celula.py:532`, `app/ponto/services/veredito_celula.py:535`
+- **Haiku e vigia.** O Haiku recebe a ausência já aprovada. Acrescente o aviso só ao JSON `resposta`, que a tela exibe. A trilha do intake lê `motivo`, que continua `escrita_aplicada`. A consulta comum lê o efeito vigente `ABONA` e usa `dias_da_ausencia` e `batidas_do_dia_turno`. O vigia usa as mesmas datas nas aprovadas, por período e `registrado_por`, na pauta semanal do DP. A frase deve preservar a regra do cálculo: as horas trabalhadas contam e o abono cobre só o previsto descoberto. `app/ponto/services/checar_ausencia.py:43`, `app/core/views_ia.py:889`, `app/core/views_ia.py:997`, `app/core/views_ia.py:1003`, `app/templates/core/_copiloto.html:187`, `app/ponto/models.py:854`, `app/ponto/turnos.py:2931`, `app/ponto/turnos.py:3425`, `app/ponto/services/vigia_ausencia.py:238`, `app/ponto/services/dia_pago.py:410`
+
+**3. Item 2.** A leitura anexada sustenta **um fechamento no recorte medido e três encaminhamentos ao DP**. O pronto do aval literal exige uma linha por item no BACKLOG. As quatro linhas da cópia ainda estão em `FILA`, sem os números da sonda. A regra também pede registrar a saída simples no RELATO. Dinheiro errado já exportado está [nao verificado] nos quatro itens. `x_aval.txt:1`, `x_aval_v2.txt:6`, `app/docs/BACKLOG.md:3319`, `app/docs/BACKLOG.md:3320`, `app/docs/BACKLOG.md:3321`, `app/docs/BACKLOG.md:3322`, `CLAUDE.md:235`, `CLAUDE.md:238`
+
+| Item | Linha para registro |
+|---|---|
+| AUSENCIA-REJEITA-COM-IRMA-APROVADA | **Fecha no recorte medido.** 0 intervalos, 0 colaboradores e 0 dias nos dois cruzamentos, aprovada + aberta e aprovada + rejeitada. A porta rejeita só as abertas. Tentativas históricas [nao verificado]. `x_leitura_dos_4_itens.md:7`, `app/ponto/views.py:2947`, `app/ponto/services/ausencia.py:1030` |
+| AUSENCIA-PECA-NA-RAIZ | **Lista ao DP.** Fila atual: 0 intervalos, 0 colaboradores e 0 dias. Em qualquer estado: 2 intervalos, 2 colaboradores e 4 dias. Cobrança indevida no histórico [nao verificado]. `x_leitura_dos_4_itens.md:11`, `app/ponto/views.py:2216`, `app/ponto/services/ausencia.py:1358` |
+| AUSENCIA-REENVIO-ANEXO-NO-FATO-CERTO | **Lista ao DP.** 53 anexos em 40 colaboradores. Edição próxima em 3, 5, 6 e 9 IDs nas janelas de 1, 10, 60 e 1.440 minutos, respectivamente. Edição entre os dois passos do mesmo reenvio, anexo indevido e colaboradores e dias afetados [nao verificado]. `x_leitura_dos_4_itens.md:15`, `app/api/views.py:1805`, `app/ponto/services/ausencia.py:1159` |
+| ABANDONO-FRONTEIRA-DO-APPLY | **Lista ao DP.** 152 linhas em 9 colaboradores e 52 datas de criação. Leitura do laço em 21,7 s, com 543 varridos e 259 candidatos. Duração do `--apply`, espera efetiva do TXT e dias afetados [nao verificado]. `x_leitura_dos_4_itens.md:19`, `app/ponto/management/commands/marcar_abandono_provisorio.py:22`, `app/folha/export.py:599` |
+
+## CENSO FECHADO
+
+O censo fixa o recorte proposto, com o teste do Resolver na entrada HTTP, o da confirmação no Haiku e o da pauta no vigia. O diff do construtor está [nao verificado]. `app/ponto/tests/test_veredito_view.py:44`, `app/core/tests/test_haiku_cirurgico.py:93`, `app/ponto/tests/test_a6_vigia_familia_ausencia.py:178`
+
+leitores:
+
+- app/ponto/services/veredito_celula.py:535
+- app/ponto/views.py:3657
+- app/core/respostas.py:159
+- app/core/views_ia.py:1005
+- app/templates/core/_copiloto.html:187
+- app/ponto/models.py:815
+- app/ponto/models.py:854
+- app/ponto/catalogo/ausencias.py:293
+- app/ponto/turnos.py:2931
+- app/ponto/turnos.py:3001
+- app/ponto/turnos.py:3425
+- app/ponto/services/vigia_ausencia.py:50
+- app/ponto/services/vigia_ausencia.py:238
+- app/ponto/management/commands/vigiar_familia_ausencia.py:24
+- app/api/views_mensageria.py:1422
+- app/api/views_mensageria.py:2219
+
+escritores:
+
+- app/ponto/services/veredito_celula.py:505
+- app/ponto/services/veredito_celula.py:524
+- app/ponto/services/veredito_celula.py:532
+- app/ponto/services/checar_ausencia.py:46
+- app/core/views_ia.py:1003
+- app/ponto/models.py:882
+- app/ponto/services/ausencia.py:666
+- app/ponto/services/ausencia.py:776
+- app/ponto/services/ausencia.py:1132
+- app/ponto/services/ausencia.py:1940
+- app/ponto/services/ausencia.py:1946
+- app/ponto/registro_batida.py:223
+- app/ponto/registro_batida.py:365
+- app/ponto/registro_batida.py:402
+- app/ponto/registro_batida.py:409
+- app/chamados/services/nota.py:103
+- app/ponto/portas/celula.py:1203
+- app/core/observ.py:152
+- app/pautas/semanal.py:276
+- app/pautas/services.py:203
+
+arquivos:
+
+- app/ponto/services/ausencia.py:320
+- app/ponto/services/veredito_celula.py:535
+- app/core/views_ia.py:1005
+- app/ponto/services/vigia_ausencia.py:50
+- app/ponto/tests/test_veredito_view.py:44
+- app/core/tests/test_haiku_cirurgico.py:93
+- app/ponto/tests/test_a6_vigia_familia_ausencia.py:178
 
 ## 16/12 20:29 · sessao b3e70c12c652 · PARALELO-1612-2024 · verificador · origem=Code
 
@@ -701,31 +778,4 @@ RESUMO: achado | proximo: Code rodar os REDs pelas portas e a suíte, depois con
          'teto_min': teto_s / 60, 'vao_min': vao_s / 60, 'estado': 'fechado_acima_do_teto',
 ```
 
-## 16/12 19:58 · sessao 74b4fba17b5d · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code e opus verificarem B2 | onde: app/folha/management/commands/lavrar_retrato_folha.py:80
-
-- **B2, paga sem TXT.** Na base, um único elegível acionava o veto para toda a empresa. Agora, sob a trava da Empresa, o comando consulta o mesmo juiz por colaborador, reaproveita as linhas gravadas dos elegíveis e atualiza as demais. Se essas demais linhas já estiverem iguais, a rodada pula a escrita e conserva `lavrado_em`. `app/folha/management/commands/lavrar_retrato_folha.py:80` · `app/ponto/services/fechamento.py:2190`
-- **Exportada.** Na fatia da PAR, o veto continua integral, inclusive na empresa mista. Fora da fatia, vale a lavra legada prevista na matriz da base. `app/folha/management/commands/lavrar_retrato_folha.py:83` · `app/ponto/tests/test_par_pelo_turno_acervo.py:373`
-- **Leitores e chamada.** `montar_linhas` lê a fonte do retrato, a tela consulta o gravado e o cron chama o mesmo comando com `--apply`. `app/folha/retrato_folha.py:1215` · `app/folha/views_retrato.py:194` · `app/config/crons.py:1769`
-- **RED em memória, com relógio fixo.** A base e o mutante falharam na mesma asserção, pois B ficou com motivo vazio. A candidata preservou o JSON de A byte a byte, gravou uma única linha de B com `furo_espelho` e fez zero escritas na segunda rodada e nos dois controles. Passaram 35 testes sem banco. `app/folha/tests/test_par_pelo_turno_v6_volta17_retrato.py:87` · `app/folha/tests/test_os6_fio_unico_sem_banco.py:200` · `app/folha/tests/test_os6_botao_do_dia_c5.py:39`
-
-Suíte Django com banco, concorrência real e efeito em produção [nao verificado]. [nao verificado]
-
-**Mutante B2.** A condição volta a enviar a competência paga ao `continue` da empresa inteira. `app/folha/management/commands/lavrar_retrato_folha.py:85`
-
-```diff
---- a/app/folha/management/commands/lavrar_retrato_folha.py
-+++ b/app/folha/management/commands/lavrar_retrato_folha.py
-@@ -82,7 +82,7 @@
-                     _elegiveis = {str(cid) for cid in colaboradores_com_fatia_he_por_jornada(_emp, _m, _an)}
-                     if _elegiveis:
-                         _marcos = marcos_da_competencia(_emp.pk, _m, _an)
--                        if _marcos['exportada']:
-+                        if _marcos['exportada'] or _marcos['paga']:
-                             self.stdout.write('emp%s %02d/%s: competência entregue ou paga' % (_emp.pk, _m, _an))
-                             continue
-                         if _marcos['paga']:
-```
-
-_3379 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3380 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
