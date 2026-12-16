@@ -1,4 +1,4 @@
-PAREI: ! COTA | espera Ronald -- escada 14/12 23:22: LOST e DP-LOTE no ar; nada novo abre. Retomar por ACORDA (aplicar laco_j18), API c3, COBPARC c10, PAR (ler recorte_v6_15), JUSTIFICATIVA-ADMIN (juncao sobre a main nova).
+PAREI: ! COTA | RESPONDIDA por RETOMA-VAGA e COLHE-AUTO (16/12 18:01; a mensagem seguinte encerra a escada, bin/disjuntor.py:2804): espera Ronald -- escada 14/12 23:22: LOST e DP-LOTE no ar; nada novo abre. Retomar por ACORDA (aplicar laco_j18), API c3, COBPARC c10, PAR (ler recorte_v6_15), JUSTIFICATIVA-ADMIN (juncao sobre a main nova).
 AVISO: CLEAR devido desde 23:16
 AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
 DESENHO DP-LOTE-SEM-TRAVA: lei=escritor unico pergunta=a rejeicao em lote do DP trava e rele a justificativa antes de gravar, sem sobrescrever o que outro ato escreveu? sim app/ponto/views.py:1938, solta o merge? sim, so a arvore 56498710dc83174cad5c279574b349baf08d8b4d -- aval LIBERA-B3-LOST-DPLOTE-1412-2320
@@ -5753,6 +5753,8 @@ PUXADA RC1-1-AUSENCIA-SEM-COMPROVANTE -> vaga de construtor
 - 23:18 colhido DP-LOTE-SEM-TRAVA pouso_j1/r.rc (23:17 rc=0): MARCO, no ar em d0c687aea (arvore 56498710d igual a certificada, inteira pista3 verde), migrate pendente 0, /health/ do saas_core 200; mensagem do merge ja nomeia a rejeicao avulsa (F6).
 - 23:18 MARCO LOST-UPDATE-AUSENCIA (1b3b1f618) e DP-LOTE-SEM-TRAVA (d0c687aea), as duas no ar pelo bin/deploy.sh, aval LIBERA-B3-LOST-DPLOTE-1412-2320; smoke = /health/ 200 e migrate sem pendencia nos dois pousos. Filas ao BACKLOG: 12 itens de logs/LOST-UPDATE-AUSENCIA/final/laudo_j3.md e F1-F7 de logs/DP-LOTE-SEM-TRAVA/final/laudo_j1.md (F1 primeiro: POST do app pode desfazer a rejeicao do lote, app/api/views.py:1949).
 - 23:22 ESCADA Ronald: nada novo abre; os rc pendentes (laco_j18, verif_c2, verif_c9, mutantes_portados_v6_15, recorte_v6_15, pousos da LOST e da DP-LOTE) estao registrados aqui e no PROXIMO de cada obra, sem despacho; juiz rc_sem_colher rc 0.
+- 18:02 triagem COBPARC-FUROS-LEITOR-PARCIAL verif_c9: 1 procedente (regressao da volta: intermitente com dia lavrado trabalho vira folga na causas.py:147), fila 4 ao BACKLOG no marco. DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: construtor_c10 -> Codex.
+- 18:02 triagem API-RETIDOS-ROTULO verif_c2: 2 procedentes (copiloto perde a rescisao em bloqueios, views_mensageria.py:220; backfill exclui pela rota do dia, backfill_fio_morto_e4b.py:90), 1 improcedente (o teste antigo mudou pela decisao 1 da c2). Copiloto fora de app/: a API volta a publicar todos os motivos em bloqueios. DESPACHO API-RETIDOS-ROTULO: construtor_c3 -> Codex.
 - DESPACHO API-RETIDOS-ROTULO: construtor_c1 -> Codex construtor
 - DESPACHO API-RETIDOS-ROTULO: construtor_c2 -> Codex construtor (PUXADA, so teste)
 - DESPACHO PAR-PELO-TURNO: construtor_v6_15a -> Codex construtor
