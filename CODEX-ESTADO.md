@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 19:06** · publicado em **16/12/2026 19:10** (UTC-3)
+> Ultima resposta processada: **16/12/2026 19:12** · publicado em **16/12/2026 19:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 19:12 · sessao cc51ea85dedc · ACORDA-NA-PORTA-USO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar o RED-CERTO e registrar o commit | onde: bin/suite_impacto_host.sh:17
+
+A bateria devolve `71` para timeout `124` ou `137` e emite `VOLTA_INFRA` com o nome do selo e o teto vigente. A volta repassa `71`. Um selo que sai com `1` continua vermelho. [bin/suite_impacto_host.sh:7](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/suite_impacto_host.sh:7) · [bin/volta_intermediaria.sh:15](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/volta_intermediaria.sh:15)
+
+O selo de impacto passou a instalar a porta na fixture comum e a exigir `71` e `VOLTA_INFRA` na volta para base inválida e falhas de `git diff`, `git ls-files` e diff do Ruff. Também alinhei o caso de `bin/tests` ausente ao `71` que a volta já devolvia. [bin/tests/test_suite_impacto.py:113](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_suite_impacto.py:113) · [casos de infra](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_suite_impacto.py:794) · [pasta ausente](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_suite_impacto.py:878) [nao verificado]
+
+- **Execução local.** Sete casos focados rodaram diretamente com `rc=0`. As execuções integrais em cópias temporárias também deram `rc=0` nos 81 testes de impacto e no selo de RC da volta. Nessas cópias, redirecionei os arquivos ignorados e simulei o Git do selo shell. A execução integral com os caminhos originais e Git real fica [nao verificado]. [selo de impacto](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_suite_impacto.py:917) · [selo de RC da volta](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_volta_intermediaria_rc.sh:13) [nao verificado]
+- **RED observado.** Contra `f14150f0b`, os casos de infra saíram `1` onde o selo exige `71`. Os mutantes que restauram `1` nas falhas de escopo ou de base e diff do Ruff, aceitam a pasta ausente como vermelho, tratam `124` ou `137` como vermelho, convertem um vermelho real em `71` ou trocam o `71` do host por `1` na volta fizeram os respectivos selos sair `1`. [escopo](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/suite_impacto.py:297) · [base e Ruff](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/volta_intermediaria.sh:48) · [host](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_suite_impacto.py:933) · [repasse](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_volta_intermediaria_rc.sh:59)
+
+## 16/12 19:11 · sessao e2014160ff47 · API-RETIDOS-ROTULO · construtor · origem=Code
+
+RESUMO: verde 1 | proximo: Code rodar o selo completo | onde: app/chamados/tests/test_e4c_f5_duble_conforme.py:36
+
+Atualizei apenas a contagem de `test_e4b_classe_e_memoria` de 122 para 128 e registrei a c2 (`15604d825`) no comentário. A c2 acrescentou seis asserts líquidos sem enfraquecer a cobertura. A recusa no plano agora exige o diagnóstico com pergunta e motivo, e a recusa no ato ainda exige `segue_sem_porta`, com o motivo na mesma linha. [Contagem fixada](/home/ronald/wt-codex-api-retidos-rotulo-052958/app/chamados/tests/test_e4c_f5_duble_conforme.py:35) · [Asserts da c2](/home/ronald/wt-codex-api-retidos-rotulo-052958/app/chamados/tests/test_e4b_classe_e_memoria.py:775)
+
+**RED-CERTO.** Em `unittest`, o teste existente falhou na base da cópia com `128 != 122` e passou na candidata. O mutante restaurou `122` em memória apenas nessa entrada e reproduziu a mesma falha. [Teste de contagem](/home/ronald/wt-codex-api-retidos-rotulo-052958/app/chamados/tests/test_e4c_f5_duble_conforme.py:89) [nao verificado]
+
+Selo completo via Django e suíte inteira [nao verificado]. `django.test` estava indisponível no Python local. [nao verificado]
 
 ## 16/12 19:06 · sessao 5ec467b93913 · ACORDA-NA-PORTA-USO · verificador · origem=Code
 
@@ -358,30 +379,4 @@ A guarda de (viii) só conta a órfã como de folga quando o juiz diz “sem tra
 
 O diff ficou na cópia, sem commit, conforme a proibição expressa nas regras da volta. [nao verificado]
 
-## 16/12 18:05 · sessao 8b0b6cde943d · - · - · origem=Ronald (tmux)
-
-OK
-
-## 14/12 06:01 -- HISTORICO (mais de 24 h) · sessao f6c98c540383 · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 4 | proximo: corrigir a guarda de (viii) e testar intermitente convocado com orfa | onde: app/folha/causas.py:147
-
-**BLOQUEIA**
-
-- **A c9 trata trabalho intermitente como folga.** O gerador grava `trabalha=False` no intermitente, mas a grade pode lavrar `trabalho` com batidas casadas e uma órfã. Reproduzi em memória uma jornada de 02h a 08h com sobra às 09h, junto de uma parcial elegível furada. O espelho mostra a jornada e a sobra. Com `P=2, F=1, O=1`, a c8 devolve `falta_real` pela linha (viii) e a c9 troca para `indeterminado`, porque o juiz toma o `False` por dia sem trabalho. Execução integrada em banco [nao verificado]. `app/escala/models.py:944–951` · `app/ponto/portas/celula.py:1038–1044` · `app/escala/tests/test_dia_batida_c1.py:79–155,249–255` · `app/ponto/services/espelho.py:687–701,856` · `app/chamados/juizes.py:507–522` · `app/folha/causas.py:147–168`
-
-**Conferência**
-
-- As linhas (i)–(ix) estão na ordem do brief. `P` vazio é inalcançável no misto. Os dois casos originais do c8 têm RED pela porta na c9, inclusive as duas saídas de (i). Sem parcial elegível, causa, contagens e evidência coincidem com a base por inspeção. `app/folha/causas.py:32–112,118–168` · `app/folha/tests/test_causas.py:601–640,746–769` · `x_diff_obra.txt:45` · `x_red.txt:1–3,57–68`
-- Dia com célula leva a chave mesmo com ata vazia. `sem_celula` entra em A por curto-circuito e sai sem órfã. `fora_vinculo` é filtrado. Se uma grade defeituosa provocar `KeyError`, o fechamento continua e grava `causa_espelho=None`. `app/escala/services/leitor_celula.py:517–559` · `app/folha/causas.py:39,127–147` · `app/ponto/services/fechamento.py:1323–1332,1413`
-- Lista e lote exibem causa e evidência. O Retrato lê a causa dos já retidos por furo e mantém `dias_trocados` no mapa para o legado. Os contadores do JSON entram no hash. Leitor individual ou dependência de frase [nao verificado]. Minutos, valores, retenção e TXT seguem entradas próprias. `app/ponto/services/fechamento_lista.py:126` · `app/templates/ponto/_fech_linha.html:29–32` · `app/templates/ponto/_fech_lote.html:8` · `app/folha/retrato_folha.py:279,423–427,1171–1174` · `app/ponto/portas/regen_exportada.py:56–74` · `app/ponto/services/fechamento.py:1292–1331` · `app/folha/export.py:838–855,1093–1098`
-- O anexo registra 211 verdes e 19 mutantes mortos. Os cinco da c9 atingem as regras declaradas. O `n1_G1` também falha pela ausência da chave `pendente`. (ix) só é atingida indiretamente pelo retorno de `dias_trocados`. A c9 renomeia dois testes antigos e preserva as expectativas. Reexecução integral e recuperação dos 23 dias em produção [nao verificado]. `x_red.txt:1–90` · `x_mutantes.txt:1` · `x_diff_c9.txt:42` [nao verificado]
-
-**FILA**
-
-1. Exportada, JSON e hash, conforme fila já registrada. `x_2_laudo_c8.md:19` · `app/ponto/portas/regen_exportada.py:56–90`
-2. Órfã sem ata visível no espelho e ausente do mensal. Na borda da demissão, reproduzi em memória a perda de `O` até com ata, pois o leitor corta o dia com órfã, zero realizado e nenhuma lâmpada acesa. `app/escala/services/leitor_celula.py:58–64,316–329,517–525` · `app/ponto/services/espelho.py:479,508,856`
-3. Ata antiga sem `minutos_realizados`. Produtor histórico [nao verificado]. `app/ponto/services/cartorio.py:773–775`
-4. Os resíduos do laudo c8 foram corrigidos. Resta o comentário do módulo que diz que a régua manda sempre, embora (i) venha antes. `app/folha/causas.py:7–8,106–107,149–152` · `app/folha/tests/test_causas.py:397,787`
-
-_3342 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3344 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
