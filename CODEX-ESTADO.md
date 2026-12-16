@@ -1,7 +1,156 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 20:02** · publicado em **16/12/2026 20:03** (UTC-3)
+> Ultima resposta processada: **16/12/2026 20:03** · publicado em **16/12/2026 20:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 20:03 · sessao 07a97ae8a42c · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir os REDs e mutantes, depois Opus verificar | onde: app/folha/tests/test_par_pelo_turno_v6_volta17_txt.py:376
+
+Os cinco testes novos passaram na candidata e falharam por asserção na base `7b1c25fb4cb7303054ece6493a2beb6b329a0f91`. Os quatro mutantes falharam nos testes correspondentes. Também passaram 54 testes das catracas em memória. Suíte Django com banco, concorrência em PostgreSQL e efeito em produção [nao verificado]. `app/folha/tests/test_par_pelo_turno_v6_volta17_txt.py:376` · `app/core/tests/test_medida_turno_do_par.py:492` · `app/ponto/tests/test_contract_no_batida_date.py:465`
+
+| Decisão | Causa, cura e leitores | Motivo do RED |
+|---|---|---|
+| B1 | A classificação já excluía A sem código, mas o selo ainda contava sua HE desconhecida. A medição e a recusa das portas agora leem o mesmo critério. POST e `--aplicar` emitiram somente B com `0150=50` e uma pauta de A. Com código em A, as duas portas emitiram zero TXT. `app/folha/export.py:986` · `app/folha/porta_export.py:576` · `app/folha/porta_export.py:1579` · `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:219` | A reaparece em `sem_medida_he` e torna o selo vermelho. `app/folha/tests/test_par_pelo_turno_v6_volta17_txt.py:376` |
+| B3 | A conferência de emissão barrava o ensaio. O ensaio valida o layout e gera um `NOVO` com `0150=50` por empresa entregue ou paga, com zero registros novos. O comparador continua lendo o vigente e `--aplicar` continua vetando essas competências na fatia elegível. `app/folha/management/commands/regerar_txt_dominio.py:129` · `app/folha/management/commands/regerar_txt_dominio.py:169` · `app/folha/export.py:743` | Saem zero arquivos em vez de dois, um para cada competência da fixture. `app/folha/tests/test_par_pelo_turno_v6_volta17_txt.py:403` |
+| B4 | O rollback da emissão levava a pauta junto. POST e comando agora chamam o escritor existente depois de encerrar a transação da emissão. O comando relata o `OSError` por empresa, segue o lote e relança o primeiro erro ao final. Os testes preservaram 8 h no mensal e na diária, uma raiz com motivo, duas batidas e uma escala. A empresa seguinte emitiu. `app/folha/views.py:127` · `app/folha/porta_export.py:1539` · `app/folha/management/commands/regerar_txt_dominio.py:82` · `app/folha/management/commands/regerar_txt_dominio.py:232` | A pauta cai de uma para zero tanto na falha de `makedirs` quanto na falha de registro pelo POST. `app/folha/tests/test_par_pelo_turno_v6_volta17_txt.py:431` · `app/folha/tests/test_par_pelo_turno_v6_volta17_txt.py:446` |
+| B4, repetição | O escritor comparava só o último bloco. Agora compara todos os blocos completos ativos da raiz. O fechamento também usa esse escritor. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:92` · `app/ponto/services/fechamento.py:1218` | HE → previsto → mesma HE volta a gerar três blocos em vez de dois. `app/folha/tests/test_par_pelo_turno_v6_volta17_txt.py:473` |
+
+**Mutantes contra a candidata**
+
+B1, medir todos os elegíveis classificados. `app/folha/porta_export.py:575`
+
+```diff
+--- a/app/folha/porta_export.py
++++ b/app/folha/porta_export.py
+@@ -575,6 +575,5 @@
+     ids_classificados = {it['colaborador_id'] for it in itens}
+-    ids_impedidos = {it['colaborador_id'] for it in itens if it['motivo'] in _IMPEDIMENTOS_INDEPENDENTES_DO_TXT}
+     sem_medida_he.extend({'colab': cid, 'motivo': 'sem fechamento para a classificação'}
+                          for cid in sorted(elegiveis_he - ids_classificados))
+-    ids_a_medir = (elegiveis_he & ids_classificados) - ids_impedidos
++    ids_a_medir = elegiveis_he & ids_classificados
+     dias_elegiveis_he = {}
+```
+
+B3, voltar a conferir a emissão no ensaio. `app/folha/management/commands/regerar_txt_dominio.py:172`
+
+```diff
+--- a/app/folha/management/commands/regerar_txt_dominio.py
++++ b/app/folha/management/commands/regerar_txt_dominio.py
+@@ -172,4 +172,3 @@
+                         break
+-                if linhas and o['aplicar']:
+-                    recusa = conferir_emissao_he(e, MES, ANO, conteudo, travar=True)
++                    recusa = conferir_emissao_he(e, MES, ANO, conteudo, travar=o['aplicar'])
+                     if recusa:
+```
+
+B4, publicar o aviso dentro da transação da emissão. `app/folha/porta_export.py:1543`
+
+```diff
+--- a/app/folha/porta_export.py
++++ b/app/folha/porta_export.py
+@@ -1543,7 +1543,7 @@
+     avisos = {}
+-    try:
+-        with transaction.atomic():
++    with transaction.atomic():
++        try:
+             yield avisos
+-    finally:
+-        if avisos:
+-            publicar_avisos_consulta_do_txt(empresa_id, mes, ano, avisos, elegiveis)
++        finally:
++            if avisos:
++                publicar_avisos_consulta_do_txt(empresa_id, mes, ano, avisos, elegiveis)
+```
+
+B4, comparar só o último bloco. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:100`
+
+```diff
+--- a/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
++++ b/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
+@@ -99,3 +99,3 @@
+             cabeca_antiga = f'{chave}. Motivo: {motivo}. {fecho}'
+-            for bloco in blocos:
++            for bloco in blocos[-1:]:
+                 if any(cancelado_em is not None for _, cancelado_em in bloco):
+```
+
+## 16/12 20:03 · sessao 974ffe4dd4a3 · API-RETIDOS-ROTULO · construtor · origem=Code
+
+RESUMO: vermelho | proximo: Code conferir o RED, os mutantes e os testes de formato | onde: app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:19
+
+A tarefa publica `responder_no_app` por instância e usa esse campo para atribuir a porta ao colaborador. O backfill lê a oferta publicada em ambos os planejamentos. A instância com `absorcao_rejeitada` continua candidata a `reabrir_credor`, mesmo quando a tarefa exibe `Responder`. Retirei `LavrarFuroSemCanalRotulosTest` e seu import de `StringIO`. `app/chamados/services/tarefa_do_dia.py:815` `app/chamados/management/commands/backfill_fio_morto_e4b.py:90,447,532` `app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:183`
+
+**RED observado em memória**
+
+- Na base, a consulta injetada interrompeu o plano. Com a cura, o plano terminou com apenas a irmã do histórico em `reabrir_credor`. `app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:241`
+- Na base, a absorção rejeitada com carimbo vigente saiu como `sem_porta_de_sistema`. Com a cura, a mesma pergunta entrou em `reabrir_credor` e conservou `porta_app` com dono `colab`. `app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:236,256`
+- Os dois testes novos e os quatro controles de recusa, bang e limbo passaram. Como `freezegun` estava indisponível, usei um substituto em memória para fixar o relógio dos controles antigos. `app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:86,93,160,172,241,256`
+
+**Testes de formato preservados** [nao verificado]
+
+| Teste ou dublê | Valor esperado com a publicação nova | [nao verificado]
+|---|---|
+| Dublê em `test_backfill_ato_do_dia_rotulos.py:19`, usado nos testes das linhas 41, 113 e 145 | `True` na oferta simulada. Na revalidação, `False` no plano inicial e `True` sob trava. | [nao verificado]
+| Comparações em `test_e3_portas_v6_sem_banco.py:53,83,95` | `responder_no_app=False` nas instâncias comparadas. As asserções anteriores de rota e dono passaram. |
+| Esquema em `test_e3_c8b_sem_banco.py:107` | Incluir a chave `responder_no_app`. |
+| Comparações em `test_e3_portas_tarefa.py:550,767` | `True` na linha 550 e `False` na linha 767. As duas matrizes passaram com esses valores acrescentados aos esperados apenas em memória. |
+| Dublês em `test_e4b_classe_e_memoria.py:618` e `test_e4b_c4_orm_protocolo.py:115` | `False`. Os dois casos passaram com a leitura da chave ausente como falsa. |
+
+O recorte ampliado registrou 14 falhas de formato, contando subtestes, e dois erros de importação por Django indisponível. Suíte completa, ORM e produção [nao verificado]. `app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:19` `app/chamados/tests/test_e3_portas_v6_sem_banco.py:53,83,95` `app/chamados/tests/test_e3_c8b_sem_banco.py:107` `app/chamados/tests/test_e3_degrau_dono_e_porta.py:287` `app/chamados/tests/test_e3_portas_tarefa.py:21`
+
+**Mutantes executados em memória**
+
+1. O backfill ignora a oferta publicada. `test_plano_usa_oferta_da_instancia_sem_segunda_consulta` falhou com `[30, 31]` em vez de `[31]`. `app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:251`
+
+```diff
+--- a/app/chamados/management/commands/backfill_fio_morto_e4b.py
++++ b/app/chamados/management/commands/backfill_fio_morto_e4b.py
+@@ -91,7 +91,7 @@
+     # A oferta da tarefa substitui a reabertura quando o escritor pode receber a resposta.
+     responder_no_app = {
+         i['pergunta_id'] for i in t['instancias']
+-        if i.get('responder_no_app') and i['razao'] != 'absorcao_rejeitada'
++        if False
+     }
+     atos, pids, humanos = [], {}, []
+     for p in (PerguntaDisputa.objects.filter(disputa__colaborador=colab, data_evento=dia)
+```
+
+2. A oferta vale para o dia inteiro. `test_plano_usa_oferta_da_instancia_sem_segunda_consulta` falhou com `[]` em vez de `[31]`. `app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:251`
+
+```diff
+--- a/app/chamados/services/tarefa_do_dia.py
++++ b/app/chamados/services/tarefa_do_dia.py
+@@ -818,6 +818,8 @@
+             any(a['acao'] == RESPONDER and a['de'] == COLABORADOR for a in i['acoes'])
+         )
+     colab_tem_porta = any(i['responder_no_app'] for i in out['instancias'])
++    for i in out['instancias']:
++        i['responder_no_app'] = colab_tem_porta
+     terminais = alimentacao.get('ancoras_terminais', ())
+     admin_alcancavel = [
+         (a, i['pergunta_id']) for i in out['instancias'] for a in i['acoes']
+```
+
+3. O backfill ignora `absorcao_rejeitada`. `test_absorcao_rejeitada_com_carimbo_vigente_continua_no_plano` falhou com `sem_porta_de_sistema:responder/colaborador` em vez de `reabrir_credor`. `app/chamados/tests/test_backfill_ato_do_dia_rotulos.py:277`
+
+```diff
+--- a/app/chamados/management/commands/backfill_fio_morto_e4b.py
++++ b/app/chamados/management/commands/backfill_fio_morto_e4b.py
+@@ -91,7 +91,7 @@
+     # A oferta da tarefa substitui a reabertura quando o escritor pode receber a resposta.
+     responder_no_app = {
+         i['pergunta_id'] for i in t['instancias']
+-        if i.get('responder_no_app') and i['razao'] != 'absorcao_rejeitada'
++        if i.get('responder_no_app')
+     }
+     atos, pids, humanos = [], {}, []
+     for p in (PerguntaDisputa.objects.filter(disputa__colaborador=colab, data_evento=dia)
+```
 
 ## 16/12 20:02 · sessao 70d9e355b093 · O10D-RESPOSTAS-V2-1612-2000 · verificador · origem=Code
 
@@ -566,25 +715,4 @@ Todos os selos de host usam **900 s**, inclusive o censo. O comentário cita os 
 
 Suíte de impacto completa e bateria real de host [nao verificado]. [nao verificado]
 
-## 16/12 19:12 · sessao cc51ea85dedc · ACORDA-NA-PORTA-USO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar o RED-CERTO e registrar o commit | onde: bin/suite_impacto_host.sh:17
-
-A bateria devolve `71` para timeout `124` ou `137` e emite `VOLTA_INFRA` com o nome do selo e o teto vigente. A volta repassa `71`. Um selo que sai com `1` continua vermelho. [bin/suite_impacto_host.sh:7](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/suite_impacto_host.sh:7) · [bin/volta_intermediaria.sh:15](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/volta_intermediaria.sh:15)
-
-O selo de impacto passou a instalar a porta na fixture comum e a exigir `71` e `VOLTA_INFRA` na volta para base inválida e falhas de `git diff`, `git ls-files` e diff do Ruff. Também alinhei o caso de `bin/tests` ausente ao `71` que a volta já devolvia. [bin/tests/test_suite_impacto.py:113](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_suite_impacto.py:113) · [casos de infra](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_suite_impacto.py:794) · [pasta ausente](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_suite_impacto.py:878) [nao verificado]
-
-- **Execução local.** Sete casos focados rodaram diretamente com `rc=0`. As execuções integrais em cópias temporárias também deram `rc=0` nos 81 testes de impacto e no selo de RC da volta. Nessas cópias, redirecionei os arquivos ignorados e simulei o Git do selo shell. A execução integral com os caminhos originais e Git real fica [nao verificado]. [selo de impacto](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_suite_impacto.py:917) · [selo de RC da volta](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_volta_intermediaria_rc.sh:13) [nao verificado]
-- **RED observado.** Contra `f14150f0b`, os casos de infra saíram `1` onde o selo exige `71`. Os mutantes que restauram `1` nas falhas de escopo ou de base e diff do Ruff, aceitam a pasta ausente como vermelho, tratam `124` ou `137` como vermelho, convertem um vermelho real em `71` ou trocam o `71` do host por `1` na volta fizeram os respectivos selos sair `1`. [escopo](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/suite_impacto.py:297) · [base e Ruff](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/volta_intermediaria.sh:48) · [host](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_suite_impacto.py:933) · [repasse](/home/ronald/wt-codex-acorda-na-porta-uso-181502/bin/tests/test_volta_intermediaria_rc.sh:59)
-
-## 16/12 19:11 · sessao e2014160ff47 · API-RETIDOS-ROTULO · construtor · origem=Code
-
-RESUMO: verde 1 | proximo: Code rodar o selo completo | onde: app/chamados/tests/test_e4c_f5_duble_conforme.py:36
-
-Atualizei apenas a contagem de `test_e4b_classe_e_memoria` de 122 para 128 e registrei a c2 (`15604d825`) no comentário. A c2 acrescentou seis asserts líquidos sem enfraquecer a cobertura. A recusa no plano agora exige o diagnóstico com pergunta e motivo, e a recusa no ato ainda exige `segue_sem_porta`, com o motivo na mesma linha. [Contagem fixada](/home/ronald/wt-codex-api-retidos-rotulo-052958/app/chamados/tests/test_e4c_f5_duble_conforme.py:35) · [Asserts da c2](/home/ronald/wt-codex-api-retidos-rotulo-052958/app/chamados/tests/test_e4b_classe_e_memoria.py:775)
-
-**RED-CERTO.** Em `unittest`, o teste existente falhou na base da cópia com `128 != 122` e passou na candidata. O mutante restaurou `122` em memória apenas nessa entrada e reproduziu a mesma falha. [Teste de contagem](/home/ronald/wt-codex-api-retidos-rotulo-052958/app/chamados/tests/test_e4c_f5_duble_conforme.py:89) [nao verificado]
-
-Selo completo via Django e suíte inteira [nao verificado]. `django.test` estava indisponível no Python local. [nao verificado]
-
-_3362 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3364 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
