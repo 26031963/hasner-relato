@@ -1,7 +1,57 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 22:16** · publicado em **16/12/2026 22:17** (UTC-3)
+> Ultima resposta processada: **16/12/2026 22:24** · publicado em **16/12/2026 22:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 22:24 · sessao ce6a65be55c8 · ORFAOS-DOS-CENSOS-DE-HOST · construtor · origem=Code
+
+RESUMO: achado | proximo: Code verificar a suíte e o RED | onde: app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:199
+
+Antes de recusar a resposta e antes de gravar o veredito, os dois testes agora exigem pai vivo, retenção pelo juiz e exatamente uma recusa na trilha. A docstring registra essas garantias. As asserções anteriores foram preservadas. `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:12`, `:199`, `:216`
+
+A sintaxe e o `git diff --check` passaram. Suíte e execução do RED com banco [nao verificado]. `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:199`
+
+O mutante abaixo passou em `git apply --check`. Ele faz o gate autorizar o fechamento sem registrar a recusa por conversa. A ausência dessa trilha deve fazer os dois testes falharem na nova pré-condição, com a mensagem `pre-condicao: pai vivo, retido pelo juiz e com uma recusa na trilha`. Resultado da execução [nao verificado]. `app/chamados/models.py:731`, `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:200`, `:217`
+
+```diff
+diff --git a/app/chamados/models.py b/app/chamados/models.py
+--- a/app/chamados/models.py
++++ b/app/chamados/models.py
+@@ -735,14 +735,6 @@
+         `conversa_exige_decisao_humana` na trilha e no fio.
+         `registrar=False` apenas consulta o juiz. -> bool (True = pode fechar)
+         """
+-        if not self.tem_guarda_de_conversa_no_reconciliar():
+-            return True
+-        from ponto.supra_juiz import perguntas_que_seguram_csf
+-        _pend = perguntas_que_seguram_csf(self, **corte)
+-        if not _pend:
+-            return True
+-        if registrar:
+-            self._registrar_recusa_por_conversa(_pend)
+-        return False
++        return True
+ 
+     def _registrar_recusa_por_conversa(self, pendentes):
+```
+
+## 16/12 22:19 · sessao aae66a690541 · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 6 | proximo: alinhar o mensal à ata e cobrir as variantes no RED | onde: app/folha/causas.py:131
+
+**BLOQUEIA**
+
+1. **Furo lavrado vira `sem_furo`.** Reproduzi em memória uma parcial com período, lâmpadas nominais acesas e `batida_sem_par` lavrada pelo cartório. O Raio-X mostra a ponta sem par. O mensal grava **P=1, F=0, `sem_furo`** porque lê só `celulas[].missing`. O teste do cartório cobre a produção dessa ata. `app/ponto/tests/test_atela_pergunta_sem_par_lote.py:53` · `app/relatorios/furos.py:231` · `app/folha/causas.py:23` · `app/folha/causas.py:131`
+2. **CADASTRO some em folga trabalhada.** Com uma parcial elegível furada e uma parcial sem período em folga trabalhada, a ata conserva `sem_periodo` e o juiz do dia acusa `PARCIAL_SEM_PERIODO`. Reproduzi **P=1, F=1, O=1, C=0** no mensal. Pelo universo de C do brief, **C=1**. `x_brief_c8.md:23` · `app/ponto/services/ausencia.py:1069` · `app/ponto/supra_juiz.py:433` · `app/folha/causas.py:128`
+3. **O aviso da c13 falta quando a folga trabalhada é a terceira data com órfã.** Com uma parcial dispensada e duas datas com órfã, sai `orfa_isolada`. Ao juntar a folga com parcial, zero previsto e 210 realizados, reproduzi **P=1, F=0, O=3, `indeterminado`**. A folga muda a causa e o aviso exigido some porque o código exige `furos_sem_sinais`. `x_brief_c13.md:22` · `app/folha/tests/test_causas.py:852` · `app/folha/causas.py:166` · `app/folha/causas.py:184`
+
+**Conferência**
+
+- As nove condições estão em ordem. A c13 corrige o caso da c12 no mensal lendo a previsão lavrada. Sem parcial elegível, causa, contagens e evidência seguem a base. `sem_celula` chega sem a chave e entra em A por curto-circuito. Dias com célula levam o insumo. Se houver `KeyError`, o fechamento prossegue e grava `causa_espelho=None`. `app/folha/causas.py:39` · `app/folha/causas.py:134` · `app/folha/causas.py:156` · `x_diff_obra.txt:45` · `app/escala/services/leitor_celula.py:525` · `app/escala/services/leitor_celula.py:559` · `app/ponto/services/fechamento.py:1323`
+- Lista e lote exibem causa e evidência. O Retrato lê a causa de quem já foi retido e conserva `dias_trocados` para o legado. Os dois contadores do JSON entram no hash. Outro leitor funcional ou dependência da frase [nao verificado]. Pelo código, minutos, valores, retenção e TXT usam entradas próprias. `app/ponto/services/fechamento_lista.py:126` · `app/templates/ponto/_fech_linha.html:29` · `app/templates/ponto/_fech_lote.html:8` · `app/folha/retrato_folha.py:279` · `app/folha/retrato_folha.py:1173` · `app/ponto/portas/regen_exportada.py:56` · `app/ponto/services/fechamento.py:1292` · `app/folha/export.py:838` · `app/folha/export.py:1093`
+- Em memória, o mutante 1 alterou o placar e a causa da folga, o 2 suprimiu só o aviso e o 3 perdeu o previsto do intermitente. A c13 reforçou as asserções dos dois testes antigos e preservou suas saídas esperadas. O anexo registra 215 verdes. Suíte ORM nesta revisão, identidade Git e ocorrência dos três achados em produção [nao verificado]. `x_mutantes.txt:1` · `x_red.txt:1` · `app/folha/tests/test_causas.py:812` · `app/folha/tests/test_causas.py:837`
+
+**FILA 6** — JSON e hash de exportada fora da guarda, com trilha. Órfã sem ata ou na borda da demissão. Ata antiga sem realizado. Juiz de origem ainda responde “sem trabalho” para o intermitente com `trabalha=False`. Comentário de chaves iguais com `pendente` condicional e ramo P vazio redundante. Prova antiga do `c8_2` pendente e regra (ix) genérica sem mutante direto demonstrado. `x_laudo_c12.md:13` · `app/ponto/portas/regen_exportada.py:289` · `app/chamados/juizes.py:520` · `app/escala/services/leitor_celula.py:203` · `app/folha/causas.py:54` · `app/folha/causas.py:156`
 
 ## 16/12 22:16 · sessao 748c6eb2e522 · ORFAOS-DOS-CENSOS-DE-HOST · verificador · origem=Code
 
@@ -550,72 +600,4 @@ DECISOES:
 
 A conferência foi de leitura. Os três selos completos, os REDs propostos e a volta após as curas ficam **[nao verificado]**. Os selos completos criam cópias e módulos de plantio. `bin/tests/test_esmeril_celula_censo.sh:26,104`, `bin/tests/test_esmeril_chamado_censo.sh:25,97`, `bin/tests/test_esmeril_turno_censo.sh:33,131`.
 
-## 16/12 21:32 · sessao 81e8340f807a · COBPARC-FUROS-LEITOR-PARCIAL · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code rodar a suíte ORM e conferir o RED | onde: app/folha/causas.py:49
-
-A parcial em dia que o juiz classifica como sem trabalho entra em previstos quando `minutos_previstos` lavrado é maior que zero. Quando a folga trabalhada explica o resultado misto indeterminado, a evidência registra os minutos realizados lidos da grade. `app/folha/causas.py:49` · `app/folha/causas.py:184`
-
-| Caso | Resultado no ensaio em memória |
-|---|---|
-| Intermitente com 360 previstos e 360 realizados, junto da parcial furada | P=2, F=1, O=1, `falta_real`. `app/folha/tests/test_causas.py:812` |
-| Folga comum com intervalo, junto da parcial furada | P=1, F=1, O=1, `indeterminado`, com “dia com parcial aprovada, 0 minuto previsto e 210 minutos realizados”. `app/folha/tests/test_causas.py:877` |
-| A mesma folga isolada | P=0, F=0, `sem_previsao_escala`. `app/folha/tests/test_causas.py:881` |
-
-Na base e no mutante 1, a janela mista falhou com P=2 e `falta_real`, e a isolada falhou com P=1 e `orfa_isolada`. O mutante 2 falhou na janela mista pela ausência da frase, com o placar e a causa esperados. Os testes da c11 e da c12 foram atualizados e nenhum teste foi removido. `app/folha/tests/test_causas.py:812` · `app/folha/tests/test_causas.py:837` · `app/folha/tests/test_causas.py:877`
-
-Com a cura, passaram 45 testes no ensaio em memória e mais 5 em `test_causas_sem_previsao`. O ensaio executou o montador, o pareamento, a construção da ata e o leitor reais, com alimentação e persistência em memória. Suíte ORM e efeito em produção [nao verificado]. `app/escala/utils.py:2245` · `app/ponto/turnos.py:1892` · `app/ponto/services/cartorio.py:763` · `app/escala/services/leitor_celula.py:489` · `app/folha/tests/test_causas_sem_previsao.py:35`
-
-**Mutante 1 — restaura a guarda de batida casada com realizado positivo.** `app/folha/causas.py:42` · `app/folha/causas.py:51`
-
-```diff
---- a/app/folha/causas.py
-+++ b/app/folha/causas.py
-@@ -42 +42 @@
--        from ponto.supra_juiz import _dia_sem_trabalho_pelo_juiz
-+        from ponto.supra_juiz import _celulas_com_hora, _dia_sem_trabalho_pelo_juiz
-@@ -51 +51 @@
--                or (d.get('minutos_previstos') or 0) > 0
-+                or ((d.get('minutos_realizados') or 0) > 0 and _celulas_com_hora(d.get('celulas')))
-```
-
-**Mutante 2 — omite o fato da evidência.** `app/folha/causas.py:184`
-
-```diff
---- a/app/folha/causas.py
-+++ b/app/folha/causas.py
-@@ -181,11 +181,5 @@
-         f'Com batida sem marco: {len(orfas)}. '
-         f'CADASTRO: {len(cadastro)} parcial(is) sem periodo, {len(cadastro_apagado)} com marco apagado.'
-     )
--    if causa == 'indeterminado' and furos_sem_sinais and orfas_em_folga:
--        for data, dia in dias.items():
--            if data in orfas_em_folga and ausencia_parcial_cobra_o_resto(dia):
--                realizados = dia.get('minutos_realizados') or 0
--                if (dia.get('minutos_previstos') or 0) == 0 and realizados > 0:
--                    evidencia += f' dia com parcial aprovada, 0 minuto previsto e {realizados} minutos realizados.'
-     return {'dias_furo': len(furos), 'dias_previstos': len(previstos),
-             'causa': causa, 'evidencia': evidencia}
-```
-
-## 16/12 21:29 · sessao d27b8e380fee · AVISO-ABONO-EM-DIA-TRABALHADO · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 3 | proximo: isolar a falha do aviso, limitar ao avulso e preservar os casos novos na pauta | onde: app/ponto/services/veredito_celula.py:535
-
-**BLOQUEIO**
-
-1. **A consulta pode esconder um lançamento gravado.** No Resolver, roda depois do `atomic` do veredito. No Haiku, roda em autocommit depois do `atomic` de `criar_ausencia`. Se lançar exceção, a ausência fica gravada e o sucesso vira 500. O Resolver também perde a reconciliação posterior e o Haiku perde o fecho da trilha `ia_acao_turno`. `app/ponto/services/veredito_celula.py:365` `app/ponto/services/veredito_celula.py:535` `app/ponto/views.py:3661` `app/ponto/services/ausencia.py:462` `app/core/views_ia.py:886` `app/core/views_ia.py:1007` `app/config/settings/saas.py:83`
-2. **O lote já executa a consulta da fatia 1.** O POST de Justificados chama o mesmo serviço para cada data. Com várias datas, faz as leituras extras e descarta o texto do aviso. Uma falha pode interromper o lote depois de gravar parte dele. `app/templates/ponto/partials/_veredito_lote_barra.html:14` `app/ponto/views.py:3653` `app/ponto/views.py:3678` `app/ponto/services/veredito_celula.py:535`
-3. **A pauta pode ocultar casos novos.** Duas semanas com os mesmos totais e outros abonos ou registradores geram outra pauta com “sem mudança”. Com mais de quatro linhas acesas, a linha nova também pode virar “e mais N”. As duas APIs descartam `ocorrencias`, e o link abre todas as aprovadas da janela. `app/pautas/semanal.py:175` `app/pautas/semanal.py:245` `app/ponto/services/vigia_ausencia.py:67` `app/api/views_mensageria.py:1428` `app/api/views_mensageria.py:2229`
-
-**FILA**
-
-1. **Vigia.** Mede a semana ISO anterior e usa a semana da execução para o teto. Os contadores antigos têm janelas próprias. Soma um SELECT de aprovadas e até sete chamadas por abono, cada uma relendo o histórico do colaborador. Mudam `linhas` e `total_aceso` da API do DP, `linhas` e `acesos` da revisão geral e a saída do command. Custo aceitável e uso em produção [nao verificado]. `app/ponto/services/vigia_ausencia.py:54` `app/ponto/services/vigia_ausencia.py:88` `app/ponto/turnos.py:3166` `app/pautas/semanal.py:214` `app/api/views_mensageria.py:1427` `app/api/views_mensageria.py:2229` `app/ponto/management/commands/vigiar_familia_ausencia.py:24`
-2. **Relógio e RED.** As asserções antigas ficaram, mas o dia 16 fixo deixa de exercitar o ajuste de data junto ao corte padrão do dia 21. Os nove mutantes caíram no anexo. M2 mistura retratação e dia civil, mas também cai no caso de só retratadas. A suíte inteira da c3 segue [nao verificado]. `app/ponto/tests/test_veredito_view.py:16` `app/ponto/tests/test_veredito_view.py:38` `app/colaboradores/models.py:46` `x_red.txt:9` `x_red.txt:31`
-3. **Rótulos antigos.** Ainda há “cinco” ou “sete” no vigia, no command, nas APIs e na ferramenta do Haiku. O horário publicado de 07:30 também diverge do cron de 08:42. `app/ponto/services/vigia_ausencia.py:11` `app/ponto/management/commands/vigiar_familia_ausencia.py:3` `app/api/views_mensageria.py:1411` `app/api/views_mensageria.py:2209` `mensageria/nucleo/ferramentas.py:1680` `app/config/crons.py:790`
-
-**Portas e variantes.** Os cinco cenários aparecem nos testes HTTP da candidata verde do recorte. Os negativos do Resolver compartilham o controle positivo da marca restante. A consulta usa os juízes vigentes de efeito, dias e batidas. Sem fim, um tipo comum vale um dia e um indeterminado vai até hoje na porta. Minutos e meia jornada seguem o mesmo critério por dia, inclusive com marca fora da meia jornada. Batida de posto de outra empresa entra se o juiz a atribuir ao turno do mesmo colaborador. Essas variantes ponta a ponta ficam [nao verificado]. `x_red.txt:1` `app/ponto/tests/test_veredito_view.py:83` `app/ponto/tests/test_veredito_view.py:110` `app/ponto/tests/test_aviso_abono_dia_trabalhado.py:36` `app/core/tests/test_haiku_cirurgico.py:107` `app/ponto/services/ausencia.py:258` `app/ponto/turnos.py:2931` `app/ponto/turnos.py:3166` `app/ponto/models.py:93`
-
-Em sucesso, o aviso fica fora do chamado e do `LogAuditoria`. O comparador de toque lê a presença de `acoes` na auditoria, antes da cópia usada no toast. O Haiku fecha a trilha pelo `motivo` do JSON. `app/ponto/services/veredito_celula.py:524` `app/ponto/services/veredito_celula.py:532` `app/chamados/juizes.py:1513` `app/core/views_ia.py:887`
-
-_3417 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3419 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
