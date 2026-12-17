@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 16:50** · publicado em **17/12/2026 16:51** (UTC-3)
+> Ultima resposta processada: **17/12/2026 16:56** · publicado em **17/12/2026 16:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 16:56 · sessao a4289330fbeb · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 3 | proximo: corrigir o revert e os selos | onde: bin/deploy.sh:153
+
+**BLOQUEIA**
+
+1. **Revert de emergência pior que na main.** Um selo vermelho pode deixar o revert no disco sem recarregar os workers. O vigia da esteira ignora o rc do deploy e pode declarar sucesso se os testes passarem. O vigia de logins também passa pelo portão. `x_1_diff.txt:1` `bin/deploy.sh:153` `app/core/esteira_vigia.py:1331` `app/core/esteira_vigia.py:1355` `bin/vigia_logins.sh:87`
+2. **Publicação vaza a coleta com `bash -x`.** Rodei com Docker falso. O rastreio imprimiu o nome sintético na atribuição de `resposta` e no `printf`. `bin/tests/test_publicacao_sem_nome.sh:144` `bin/tests/test_publicacao_sem_nome.sh:150`
+3. **Inventário repassa erros brutos.** Confirmei com Docker falso que um erro de montagem imprime o caminho com nome. O mesmo `tail` pode expor mensagens e caminhos de traceback do Python. `bin/tests/test_inventario_pessoal_no_commit.sh:39` `bin/tests/test_inventario_pessoal_no_commit.sh:131`
+4. **Contraexemplo fora dos mutantes.** O predicado acusa `ZEBRANTE.md`, mas deixa passar `col152_ZEBRANTE.md`. Confirmei com o nome sintético. Com conteúdo limpo, o selo pode dar verde. `bin/nome_no_texto.py:56` `bin/tests/test_publicacao_sem_nome.sh:182` `bin/tests/test_publicacao_sem_nome.sh:198`
+
+**FILA**
+
+1. `--reload-agendado` é isento e pode publicar código novo já no bind-mount via HUP. A isenção é anterior. `bin/deploy.sh:133` `bin/deploy.sh:240` `bin/deploy.sh:310`
+2. A publicação mede o índice e os arquivos locais. Uma cópia local já raspada pode dar verde enquanto a versão pública segue antiga. `bin/tests/test_publicacao_sem_nome.sh:174` `bin/tests/test_publicacao_sem_nome.sh:188` `bin/relato.sh:262`
+3. O ensaio já imprimia nomes de bancos proibidos, basenames e linhas ofensivas. `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:130` `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:155`
+
+`--sem-sombra`, `--restart`, `--reload-copia` e `--sem-migrate` passam pelos três selos. `--conferir` sai sem publicar. O rc impresso é o do selo e o deploy sai 1. Em x_5, os rc finais dos mutantes são 1. `bin/deploy.sh:63` `bin/deploy.sh:82` `bin/deploy.sh:92` `bin/deploy.sh:153` `bin/deploy.sh:227` `x_5_red_dois_selos.txt:38`
+
+Com Docker simulado ausente, os três `--viva` saíram 1. Sem argumento, ensaio e publicação remetem ao `--viva`. O inventário avisa quando não mede e mede com Docker. As provas retiradas cobriam a versão intermediária da régua. O atalho atual lê o carimbo e o laço chama os selos sem argumento. Produção e suítes completas [nao verificado]. `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:114` `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:138` `bin/tests/test_publicacao_sem_nome.sh:144` `bin/tests/test_publicacao_sem_nome.sh:206` `bin/tests/test_inventario_pessoal_no_commit.sh:112` `bin/regua.sh:84` `bin/regua.sh:138` `x_4_brief_dois_selos.md:6`
 
 ## 17/12 16:50 · sessao bb4f7e6f2d8b · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
 
@@ -2214,151 +2235,4 @@ Com dublês locais, o teste da régua deu rc 1 com a ordem da base e os dois sel
  if ! "$(dirname "${BASH_SOURCE[0]}")/node_check.sh"; then
 ```
 
-## 17/12 15:55 · sessao be8a3c88c7c8 · O317 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED e mutantes no PostgreSQL de teste | onde: app/chamados/tests/test_o317_b1_lavra_unica.py:116
-
-O diff está pronto na cópia. `_trabalhar_o_par` limita a supressão ao ato, e a REGEN registra a chave `(empresa, colaborador, mês, ano)` a partir do retorno do escritor. A batida e a célula omitem apenas essa chave. Quando há cobrança viva, a célula mantém a fila durável e grava os pedidos restantes dentro do mesmo `atomic`. `mudou` continua decidindo a Pauta. `app/chamados/services/passivo_validado.py:527` · `app/ponto/registro_batida.py:255` · `app/ponto/portas/regen_exportada.py:282` · `app/ponto/services/fechamento.py:2196` · `app/ponto/portas/celula.py:406` · `app/ponto/portas/celula.py:1524` · `app/chamados/services/passivo_validado.py:547`
-
-**Verificação.** Passaram 120 testes existentes sem banco. Os cinco mutantes passaram em `git apply --check`. A tentativa de rodar o teste pela porta real, antes e depois da cura, parou na importação de `django.core`. O RED na base, o resultado da cura com commit real e a morte dos mutantes seguem [nao verificado]. `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:54` · `app/chamados/tests/test_dia_batida_c1.py:33` · `app/ponto/tests/test_cadastro_futuro_c5e.py:134` · `app/ponto/tests/test_e4b_c5_sem_banco.py:123` · `app/manage.py:11`
-
-Os sete testes usam data fixa e empresa integrada ao Domínio. R3 induz falha na leitura da grade caso a segunda lavra seja tentada. R4 fixa hashes iguais e observa o escritor real. R5 controla a leitura de cobrança para o despacho direto e cria uma cobrança viva para a rota durável. R6 desfaz o par, registra a próxima batida da mesma chave pela porta oficial e só então reaplica o lote. `app/chamados/tests/test_o317_b1_lavra_unica.py:35` · `app/chamados/tests/test_o317_b1_lavra_unica.py:131` · `app/chamados/tests/test_o317_b1_lavra_unica.py:148` · `app/chamados/tests/test_o317_b1_lavra_unica.py:165` · `app/chamados/tests/test_o317_b1_lavra_unica.py:185` · `app/chamados/tests/test_o317_b1_lavra_unica.py:208`
-
-### Chamadores na cópia
-
-| Função | Chamadores de produção |
-|---|---|
-| `_trabalhar_o_par`, `acompanhar_lavra_da_regen`, `regenerar_em_exportada` | `reparar` chama `_trabalhar_o_par`, que chama as outras duas. `app/chamados/services/passivo_validado.py:442` · `app/chamados/services/passivo_validado.py:534` · `app/chamados/services/passivo_validado.py:543` |
-| `_fechamento_por_evento` | `registrar_batida` e `anotar`. `app/ponto/registro_batida.py:228` · `app/ponto/registro_batida.py:387` |
-| `regenerar_celulas_vinculo` | REGEN, regeneração de um dia, geração de células, cadastro futuro, correção retroativa, serviços de vínculo, folgas, cadastro de tipo, executor de escala automática e sinais de escala. `app/ponto/portas/regen_exportada.py:275` · `app/ponto/portas/celula.py:1296` · `app/ponto/management/commands/gerar_celulas.py:323` · `app/ponto/services/cadastro_futuro.py:65` · `app/colaboradores/management/commands/corrigir_escala_retroativa.py:231` · `app/colaboradores/services/vinculo.py:330` · `app/colaboradores/services/vinculo.py:913` · `app/colaboradores/services/vinculo.py:962` · `app/escala/folgas.py:308` · `app/escala/folgas.py:408` · `app/escala/folgas.py:414` · `app/escala/services/cadastro_tipo.py:354` · `app/escala/services/escala_auto_executor.py:107` · `app/escala/services/escala_auto_executor.py:147` · `app/escala/signals.py:73` · `app/escala/signals.py:125` |
-| `_o_chao_do_dia_mudou` | Regeneração do vínculo, edição do dia, pós-commit de troca e permuta de plantões, e reversão da regeneração. `app/ponto/portas/celula.py:378` · `app/ponto/portas/celula.py:409` · `app/ponto/portas/celula.py:464` · `app/ponto/portas/celula.py:783` · `app/ponto/portas/celula.py:807` · `app/ponto/portas/celula.py:929` · `app/ponto/portas/celula.py:1252` · `app/ponto/portas/celula.py:1392` |
-| `agendar_mensal_das_celulas`, `_emitir_pedido_recalculo` | O primeiro atende à reescrita e geração de células e às portas de reversão de snapshot e ajuste de vínculo. O segundo atende à regeneração do vínculo. `app/ponto/portas/celula.py:571` · `app/ponto/portas/celula.py:1492` · `app/colaboradores/services/vinculo.py:1043` · `app/colaboradores/services/vinculo.py:1146` · `app/ponto/portas/celula.py:413` |
-| `recalcular_por_evento` | Registro e exclusão de batida, despacho e lavra de célula, decisão e revogação de HE e validação de chamado. `app/ponto/registro_batida.py:276` · `app/ponto/registro_batida.py:446` · `app/ponto/portas/celula.py:1410` · `app/ponto/portas/celula.py:1563` · `app/ponto/portas/he.py:250` · `app/ponto/portas/he.py:549` · `app/chamados/services/validacao.py:635` · `app/chamados/services/validacao.py:816` |
-
-LEI-AKITA: origem=app/chamados/services/passivo_validado.py:515, testemunha=app/ponto/portas/regen_exportada.py:282, RED=app/chamados/tests/test_o317_b1_lavra_unica.py:116, quem-mais-le=app/ponto/services/fechamento.py:2196 e app/ponto/portas/celula.py:1524, juizes novos=0, padrao=Single Writer Principle
-
-### Mutantes independentes sobre o diff entregue
-
-**(a) Suprime a publicação da chave lavrada.** R1 deve acusar a segunda escrita, R2 a perda do retrato e R3 a Pauta adicional. [nao verificado] `app/chamados/tests/test_o317_b1_lavra_unica.py:116` · `app/chamados/tests/test_o317_b1_lavra_unica.py:123` · `app/chamados/tests/test_o317_b1_lavra_unica.py:131`
-
-```diff
-diff --git a/app/ponto/portas/regen_exportada.py b/app/ponto/portas/regen_exportada.py
---- a/app/ponto/portas/regen_exportada.py
-+++ b/app/ponto/portas/regen_exportada.py
-@@ -289,8 +289,6 @@
-         retratar_exportada(colaborador, mes, ano)
-         _h_depois = hash_do_gravado(colaborador, mes, ano)
-         chave_lavrada = (colaborador.empresa_id, colaborador.pk, mes, ano) if lavrados else None
--        if lavras_regen is not None and chave_lavrada is not None:
--            lavras_regen.add(chave_lavrada)
-         for emitir_pedido in pedidos_duraveis:
-             emitir_pedido()
-         _depois = valores_do_gravado(colaborador, mes, ano)
-```
-
-**(b) Cala por colaborador.** Os dois casos R5 devem acusar a perda da lavra vizinha. [nao verificado] `app/chamados/tests/test_o317_b1_lavra_unica.py:165` · `app/chamados/tests/test_o317_b1_lavra_unica.py:185`
-
-```diff
-diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -2193,7 +2193,7 @@
-                     chave = (atual.empresa_id, competencia) if serializar else competencia
-                     if chave in competencias:
-                         continue
--                    if lavras_regen and (atual.empresa_id, colaborador_id, _m, _a) in lavras_regen:
-+                    if lavras_regen and any(cid == colaborador_id for _, cid, _, _ in lavras_regen):
-                         continue
-                     opcoes = {'pautas_dp': pautas_do_evento} if serializar or pautas_dp is not None else {}
-                     processados = recalcular_fechamento_mes(
-diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -1521,7 +1521,7 @@
-     representante = {}
-     for dia in sorted(dias):
-         mes, ano = competencia_do_fato(colaborador, dia)
--        if lavras_regen and (colaborador.empresa_id, colaborador.pk, mes, ano) in lavras_regen:
-+        if lavras_regen and any(cid == colaborador.pk for _, cid, _, _ in lavras_regen):
-             continue
-         representante.setdefault((mes, ano), dia)
-     usuario = autor or getattr(REQUISICAO_DA_TRILHA.get(), 'user', None)
-```
-
-**(c) Retém a supressão até o commit.** O rollback descarta a limpeza do mutante e R6 deve acusar que a próxima batida ficou sem lavra. [nao verificado] `app/chamados/tests/test_o317_b1_lavra_unica.py:208`
-
-```diff
-diff --git a/app/ponto/registro_batida.py b/app/ponto/registro_batida.py
---- a/app/ponto/registro_batida.py
-+++ b/app/ponto/registro_batida.py
-@@ -251,9 +251,16 @@
-             getattr(batida, 'colaborador_id', '?'), exc_info=True)
- 
- 
-+_lavras_retidas = None
-+
-+
- @contextmanager
- def acompanhar_lavra_da_regen(colaboradores, lavras_regen):
-     """Vincula às instâncias do plantio o resultado da REGEN do mesmo par."""
-+    from django.db import transaction
-+
-+    global _lavras_retidas
-+    _lavras_retidas = lavras_regen
-     with ExitStack() as restaurar:
-         for colab in {id(c): c for c in colaboradores}.values():
-             if hasattr(colab, '_lavras_regen_do_plantio'):
-@@ -262,6 +269,7 @@
-                 restaurar.callback(delattr, colab, '_lavras_regen_do_plantio')
-             colab._lavras_regen_do_plantio = lavras_regen
-         yield
-+    transaction.on_commit(lavras_regen.clear)
- 
- 
- def _fechamento_por_evento(colaborador, quando, motivo, *, batida, criada=False, data_turno=None, dias_lavrados=()):
-@@ -271,7 +279,7 @@
-         dias = {*dias_do_salvamento(batida, criada=criada), *dias_lavrados}
-         if data_turno is not None:
-             dias.add(data_turno)
--        lavras_regen = getattr(colaborador, '_lavras_regen_do_plantio', None) if criada else None
-+        lavras_regen = getattr(colaborador, '_lavras_regen_do_plantio', _lavras_retidas) if criada else None
-         opcoes = {'lavras_regen': lavras_regen} if lavras_regen is not None else {}
-         recalcular_por_evento(colaborador, quando, motivo=motivo,
-                               dias_da_jornada=tuple(sorted(dias)), serializar=True, **opcoes)
-```
-
-**(d) Condiciona a supressão a `mudou`.** R4 deve acusar a segunda lavra com hashes iguais. [nao verificado] `app/chamados/tests/test_o317_b1_lavra_unica.py:148`
-
-```diff
-diff --git a/app/ponto/portas/regen_exportada.py b/app/ponto/portas/regen_exportada.py
---- a/app/ponto/portas/regen_exportada.py
-+++ b/app/ponto/portas/regen_exportada.py
-@@ -289,7 +289,7 @@
-         retratar_exportada(colaborador, mes, ano)
-         _h_depois = hash_do_gravado(colaborador, mes, ano)
-         chave_lavrada = (colaborador.empresa_id, colaborador.pk, mes, ano) if lavrados else None
--        if lavras_regen is not None and chave_lavrada is not None:
-+        if lavras_regen is not None and chave_lavrada is not None and _h_antes != _h_depois:
-             lavras_regen.add(chave_lavrada)
-         for emitir_pedido in pedidos_duraveis:
-             emitir_pedido()
-```
-
-**(e) Libera o pedido durável redundante.** R5 durável deve acusar a lavra extra após o consumo. [nao verificado] `app/chamados/tests/test_o317_b1_lavra_unica.py:185`
-
-```diff
-diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -1521,8 +1521,6 @@
-     representante = {}
-     for dia in sorted(dias):
-         mes, ano = competencia_do_fato(colaborador, dia)
--        if lavras_regen and (colaborador.empresa_id, colaborador.pk, mes, ano) in lavras_regen:
--            continue
-         representante.setdefault((mes, ano), dia)
-     usuario = autor or getattr(REQUISICAO_DA_TRILHA.get(), 'user', None)
-     pedido = {'autor_id': getattr(usuario, 'pk', None), 'motivo': motivo,
-```
-
-_3872 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3873 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
