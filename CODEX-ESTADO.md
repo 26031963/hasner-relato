@@ -1,7 +1,79 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 23:45** · publicado em **16/12/2026 23:49** (UTC-3)
+> Ultima resposta processada: **16/12/2026 23:54** · publicado em **16/12/2026 23:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 23:54 · sessao 2c6d6a2a466d · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: bloqueia 7 | fila 4 | proximo: corrigir a publicação V6 e a devolução do recibo, depois reconferir os sete bloqueios | onde: bin/colher_rc.py:168
+
+Os seis arquivos conferidos na cópia batem com os blobs do diff fornecido. O HEAD da exportação e a execução em produção ficam [nao verificado]. O recorte registra `cand=0 base=1 vivos=0`. Os cinco mutantes saem com `rc=1` em `test_colher_rc` e `rc=0` em `test_rito`. O shell integral e os selos do Opus ficam [nao verificado]. [x_diff_inteiro.patch:1] [x_red.txt:1] [x_red.txt:15] [x_relatorio.md:7]
+
+## BLOQUEIO
+
+1. **O GO ainda abre a porta por caminho.** No caso anterior, cabeça e elo passam pelo filtro e o GO recebe o texto do `lanca.sh` já julgado. A confirmação continua sem fixar a identidade da porta chamada. Se a porta mudar entre a confirmação e a abertura pelo shell, roda a versão que estiver no caminho. Na variante da intermediária, a cópia e a saída continuam sem vínculo com a obra, e a intermediária já escreve e trabalha antes da guarda de SHA e geração da pista. [bin/acorda.py:93] [bin/acorda.py:150] [bin/acorda.py:178] [bin/acorda.py:303] [bin/acorda.py:359] [bin/rc_sem_colher.py:670] [bin/volta_intermediaria.sh:18] [bin/suite.sh:417] [nao verificado]
+
+2. **O mesmo par ainda pode receber dois GOs.** Com trilha íntegra, os dois cron serializam, a reserva inconclusiva continua bloqueada depois de 180 s e a recusa explícita do titular permite gravar `SEM_GO`. Se o truncamento remover a tentativa em linhas inteiras, a conferência do último `\n` passa e o par volta a ficar livre. Mesmo com trilha íntegra, um `FIM` sem saída seguido de regravação do gatilho, ainda dentro da janela do mesmo plano, perde o vínculo em `_lancamento` e faz `_reservado` pular a tentativa concluída. [bin/acorda.py:186] [bin/acorda.py:296] [bin/acorda.py:333] [bin/acorda.py:361] [bin/rc_sem_colher.py:478] [bin/rc_sem_colher.py:535]
+
+3. **O `FIM` ainda captura o arquivo que encontrou.** No caso anterior, uma troca antes da captura pode entrar como recibo daquele PID. Depois da captura, uma troca com os mesmos bytes e mtime conserva a identidade que vai para a trilha. Na triagem, a regra também alcança o laudo e o `.id`, e o `cat` reabre o laudo por caminho após o julgamento. O PID do `.id` é o do wrapper e o da trilha é o do executor. O vínculo entre ambos fica [nao verificado]. [bin/acorda.py:116] [bin/acorda.py:272] [bin/rc_sem_colher.py:284] [bin/rc_sem_colher.py:312] [bin/rc_sem_colher.py:492] [bin/rc_sem_colher.py:520] [bin/codex_pergunta.sh:1180]
+
+4. **A espera pelo `FIM` corrige a foto comum e ainda tem uma corrida.** Com `LANCADO` correspondente e zero fixo de 10 s, a foto agora segura a saída até 179 s, sem liberar o elo, e deixa de segurá-la aos 180 s. Um `rc=1` no arquivo ou um `FIM ?` associado ao PID encerra essa supressão. A variante que ainda acorda cedo é o executor publicar `r.rc` após o GO e antes de a passagem gravar `LANCADO`. O leitor da espera dispensa `lanca.lock` e `_aguarda_fim` exige PID já registrado, apesar do comentário sobre a reserva. A morte da passagem antes de destacar o leitor também continua podendo deixar o término sem `FIM`. [bin/tests/test_colher_rc.sh:642] [bin/acorda.py:364] [bin/codex_admissao.py:295] [bin/rc_sem_colher.py:486] [bin/rc_sem_colher.py:655] [bin/rc_sem_colher.py:1177]
+
+   **O que ainda pode ficar calado.** Um `FIM` de PID errado é ignorado, então um zero fica até 180 s como se o fim ainda estivesse pendente. Um zero escrito por outro produtor no caminho de uma etapa lançada também pode ser segurado nessa janela, pois a espera confere a identidade do **gatilho**, e da **saída** só usa zero, caminho e mtime. Para uma saída de passo sem `LANCADO` correspondente, `_aguarda_fim` não a segura. O retorno à lista continua sujeito à foto geral, que escolhe um recibo por obra e pode suprimir a linha por marca V6 ou escrita mais nova. O teto de 180 s limita a supressão pelo `FIM` para um mtime fixo. [bin/rc_sem_colher.py:379] [bin/rc_sem_colher.py:478] [bin/rc_sem_colher.py:655] [bin/rc_sem_colher.py:675] [bin/rc_sem_colher.py:276] [bin/rc_sem_colher.py:759]
+
+5. **O histórico legado ainda muda o rearme e a colheita.** Um `RESERVADO` ou `LANCADO` antigo sem os campos novos pode vetar indefinidamente o par ou outro par que compartilhe um lado. Com plano armado, esse `LANCADO` não dá a prova nova de consumo. Sem plano reconhecido, vale o atalho por caminho e segundo, que pode calar um zero substituído no mesmo segundo. Esse atalho continua alcançando uma saída que já figurou como gatilho antigo, mesmo no cenário em que remover o plano desliga `_aguarda_fim`. Na cabeça mecânica, publicar plano fresco sobre zero velho continua suficiente para torná-lo elegível. [bin/rc_sem_colher.py:350] [bin/rc_sem_colher.py:478] [bin/rc_sem_colher.py:535] [bin/rc_sem_colher.py:563] [bin/rc_sem_colher.py:630] [bin/tests/test_colher_rc.sh:254] [bin/tests/test_colher_rc.sh:662]
+
+6. **A porta passou a enxergar o aceite da chamada. Ainda pode publicar pela metade.** Eis o texto usado em cada ramo. [bin/colher_rc.py:104] [bin/colher_rc.py:120] [bin/colher_rc.py:132] [nao verificado]
+
+   | Ramo | Texto julgado e efeito |
+   |---|---|
+   | Plano novo, chave inédita | Julga o RELATO com a linha fornecida já inserida em memória. O caso anterior da cabeça passa. Em caso de sucesso, a porta publica o plano e depois esse RELATO. [bin/colher_rc.py:104] [bin/colher_rc.py:114] [bin/colher_rc.py:168] [bin/tests/test_colher_rc.sh:611] |
+   | Candidato idêntico ao instalado, chave inédita | Também julga o RELATO com a linha inserida. Conserva mtime e identidade do plano instalado e grava só o RELATO. O elo logo após o RED com `FIM` provado passa. [bin/colher_rc.py:114] [bin/colher_rc.py:168] [bin/tests/test_colher_rc.sh:575] [bin/tests/test_colher_rc.sh:615] |
+   | Chave já colhida | Julga com o RELATO gravado. O `RED-CERTO` enviado só no argumento não completa a marca legada. Se ainda precisa armar o verificador, recusa com `aceite RED-CERTO sem prova`. Se o plano idêntico já tem `LANCADO` correspondente, a porta pode retornar sucesso por consumo, mesmo sem aceite gravado hoje. Nesse caso, ela reconhece o lançamento, e o sufixo do argumento continua descartado. [bin/colher_rc.py:104] [bin/colher_rc.py:121] [bin/rc_sem_colher.py:606] [bin/rc_sem_colher.py:829] [bin/tests/test_colher_rc.sh:619] |
+   | Comparação com o plano anterior ao candidato | Julga o plano anterior com o RELATO gravado, inclusive quando julgou o candidato com a linha em memória. Preserva o anterior já colhido e válido ou recusa a troca se ele ainda tem passo utilizável. [bin/colher_rc.py:128] |
+
+   No fluxo normal, nenhum ramo arma um verificador novo usando somente um aceite descartado. O caso de meia gravação é concreto: o plano novo já passou pelo `rename`, o produtor troca o `r.rc` antes da segunda confirmação, a porta sai com `rc=1` e o plano fica publicado sem a marca. Uma falha ao publicar o RELATO depois do primeiro `rename` tem a mesma janela, sem reversão. Também permanecem o reaproveitamento de aceite para outro recibo do mesmo caminho, minuto e SHA e a aprovação com um único token de teste `ok`, sem conferir o conjunto exigido. Na cabeça, o juiz usa o próprio gatilho como RED, sem provar que veio da etapa RED. [bin/colher_rc.py:74] [bin/colher_rc.py:168] [bin/colher_rc.py:190] [bin/rc_sem_colher.py:395] [bin/rc_sem_colher.py:606] [app/docs/PROMPTS.md:3225] [nao verificado]
+
+7. **O laço ainda pode perder a devolução pelo relógio.** No caso anterior, a consulta de entrada segura o gatilho de um plano fresco. Se o `ctime` do recibo já era anterior à marca recuada e nenhum outro `.rc` muda, o `find` impede nova consulta. Aos 180 s o juiz devolveria o gatilho, mas a espera pode sair só aos 300 s, com sucesso por timeout e sem imprimir a devolução. Uma mudança apenas em `disparos.tsv` também não dispara consulta. Para uma saída recém-criada o `ctime` geralmente permite a reconsulta, mas o selo fornecido simula `timeout` com saída 124 imediata e mede só a entrada. [bin/rc_sem_colher.py:646] [bin/disjuntor.py:3918] [bin/disjuntor.py:3929] [bin/tests/test_colher_rc.sh:395]
+
+## Leitores e mudanças de resposta
+
+| Leitor | Efeito na candidata |
+|---|---|
+| Cron da ACORDA | O cron de minuto chama `--uma-vez`. A passagem lê `pendentes`, usa `vai_consumir` e reconfirma antes de GO. `_aguarda_fim` só atua na foto da colheita. Para o pré-verificador, o cron julga o RELATO gravado. [app/config/crons.py:346] [bin/acorda.py:333] [bin/acorda.py:359] [bin/rc_sem_colher.py:437] [bin/rc_sem_colher.py:675] |
+| Disjuntor | `ESPERA_UNICA` recebe as listas novas e conserva o filtro de reconsulta por `ctime`. Na triagem, o juiz chama `_le_id` do disjuntor. `paradas()` pode agora imprimir o motivo de devolução em vez do caminho simples, quando a obra tem trava e nenhum job ou lease vivo. [bin/disjuntor.py:1562] [bin/disjuntor.py:3929] [bin/rc_sem_colher.py:497] [bin/rc_sem_colher.py:908] |
+| `hook_stop_fila1` | Fornece `_estacionadas` à elegibilidade de GO e à lista de ociosas. O cron passa como universo a própria obra, usando o texto da sua foto. A resposta direta do Stop usa o juiz existente. A espera pela saída já lançada não consulta o estacionamento novamente. [bin/hook_stop_fila1.py:1732] [bin/rc_sem_colher.py:567] [bin/rc_sem_colher.py:655] [bin/rc_sem_colher.py:1086] |
+| Rito | `colheita` recebe o novo julgamento da porta, `espera` executa `ESPERA_UNICA` e `estado` prepara o resumo do juiz e o comando `vercodex`. `abertura` agora exige `--encadeia` do construtor e o recusa nos demais papéis. O uso do flag na chamada direta da sessão real fica [nao verificado]. [bin/rito.py:41] [bin/rito.py:50] [bin/rito.py:88] [bin/rito.py:96] [bin/tests/test_rito.sh:191] |
+| `ESTADO.md` | No gerador conferido, as seções de vagas e disjuntores leem as trilhas próprias. O resumo preparado por `rito estado` pode mudar pelos mesmos filtros da espera. O leitor `vercodex` do host e outros consumidores externos ficam [nao verificado]. [bin/gerar_estado.py:262] [bin/gerar_estado.py:276] [bin/rito.py:88] |
+
+## FILA
+
+1. **Opus — `test_acorda.sh`.** A lista anterior continua valendo, com a espera do `FIM` acrescentada aos controles de retorno. Prepare RELATO e lançadores canônicos. Conte GOs pelo efeito da fixture e confira as sete colunas, incluindo `FIM`, depois que o leitor destacado terminar. [bin/tests/test_acorda.sh:49] [bin/tests/test_acorda.sh:78] [bin/tests/test_acorda.sh:112] [bin/acorda.py:320]
+
+   | Casos | Alteração para o selo |
+   |---|---|
+   | **1–3** | **1** um GO canônico. **2** zero GO com gatilho errado e um com o correto. **3** zero GO com vermelho e um após o zero. [bin/tests/test_acorda.sh:179] [bin/tests/test_acorda.sh:189] [bin/tests/test_acorda.sh:203] |
+   | **4–6** | **4** dois cron do mesmo par dão um GO. Após `FIM`, teste par distinto com alvo livre. **5** preserve a queda antes do GO e confira separadamente o reinício, o vencimento sem prova e o `SEM_GO` comprovado. **6** cobre o órfão sem lançador e um GO depois do rearme. [bin/tests/test_acorda.sh:217] [bin/tests/test_acorda.sh:251] [bin/tests/test_acorda.sh:321] | [nao verificado]
+   | **7, 8, 18, 19** | Mova a instrumentação do lançador para a fixture da rota. **7** sem ID, rc 71 e zero fallback. **8** pausa após GO, geração antiga recusada e nova aceita. **18** SHA do plano, executor e pedido iguais. **19** divergência com rc 71, zero pedido e zero fallback. [bin/tests/test_acorda.sh:409] [bin/tests/test_acorda.sh:480] [bin/tests/test_acorda.sh:495] [bin/tests/test_acorda.sh:683] [bin/tests/test_acorda.sh:699] |
+   | **9–17** | **9–15**, na ordem: estado, dono, campo duplicado, pausa, saída preexistente, pasta repetida e symlink. Em cada um, zero reserva e GO antes da correção e um GO depois. **16–17** acrescentem o positivo em que só o SHA é corrigido. [bin/tests/test_acorda.sh:519] [bin/tests/test_acorda.sh:536] [bin/tests/test_acorda.sh:553] [bin/tests/test_acorda.sh:573] [bin/tests/test_acorda.sh:594] [bin/tests/test_acorda.sh:611] [bin/tests/test_acorda.sh:644] [bin/tests/test_acorda.sh:661] [bin/tests/test_acorda.sh:671] |
+   | **20–24** | **20 e 23** produzam os recibos nos executores e aguardem os `FIM`. Preservem três pares e plano intacto. No **20**, grave o aceite do RED antes do pré-verificador. **21** faça mão única com aceite e diff válidos lançar a leitura. Para vermelho e tipos vedados, confira a devolução depois do `FIM`. **22** deixe faltar só a prova do lançamento manual e confira zero GO e nenhuma supressão pela espera de `FIM`. **24** produza 71 ou zero no executor e mantenha as contagens de GO para RED, mutantes, Opus e pouso. [bin/tests/test_acorda.sh:725] [bin/tests/test_acorda.sh:752] [bin/tests/test_acorda.sh:787] [bin/tests/test_acorda.sh:799] [bin/tests/test_acorda.sh:815] [bin/tests/test_acorda.sh:840] | [nao verificado]
+
+2. **Opus — `test_rc_sem_colher.sh`.** Em **1042**, faça `_plano_armado` instalar uma porta mecânica elegível. Em **1059**, confirme que o laço consultou o juiz depois da chegada do zero e esperou até o teto. Em **1079**, preserve a entrada silenciosa e duas consultas, com a segunda depois do vencimento, e adicione a variante de `ctime` anterior ao recuo. Atualize os mutantes de zero, seleção de pendência e teto para que atinjam o código atual. Os controles históricos de `LANCADO`, vermelho e segundo anterior continuam exercitando o ramo legado. Para o caso novo de saída, use `LANCADO` com publicação e geração correspondentes e confira a lista inteira antes de `FIM`, com `FIM ?` e aos 179/180 s. [bin/tests/test_rc_sem_colher.sh:945] [bin/tests/test_rc_sem_colher.sh:1042] [bin/tests/test_rc_sem_colher.sh:1059] [bin/tests/test_rc_sem_colher.sh:1079] [bin/tests/test_rc_sem_colher.sh:1415] [bin/tests/test_rc_sem_colher.sh:1436] [bin/tests/test_colher_rc.sh:642]
+
+3. **Provar os efeitos com o titular e o laço reais da fixture.** A chamada direta do selo do rito é montada pelo próprio teste. O selo de mão única substitui admissão, GO e leitor. A concorrência conta eventos. Acrescente o contador no executor e cubra sinal e as duas bordas entre GO, `LANCADO` e `FIM`. No selo da porta, provoque o conflito depois do primeiro `rename` e confira os dois arquivos e o retorno. [bin/tests/test_rito.sh:163] [bin/tests/test_rito.sh:191] [bin/tests/test_colher_rc.sh:449] [bin/tests/test_colher_rc.sh:561] [bin/tests/test_colher_rc.sh:568] [bin/colher_rc.py:168] [nao verificado]
+
+4. **Fechar o aceite operacional.** O dado traz a régua anterior de 276 turnos e 1,208 ponto de `%COTA` em 99 min. `LANCADO > 0` real no `vercode` em mão única, com hora, SHA e PID, ausência de pouso ou `!` disparado e medida posterior comparável ficam [nao verificado]. [x_1_conferencia_verde.md:53] [x_2_texto_corrigido.md:12] [x_red.txt:15] [nao verificado]
+
+## 16/12 23:54 · sessao 73a903ff7e80 · O10-D-PERMUTA-RECIPROCA · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 1 | proximo: registrar a fatia 2 no BACKLOG e corrigir a regra de datas | onde: app/docs/BACKLOG.md:2780
+
+- **BLOQUEIA.** O aval exige registrar a tela admin como fatia 2. Na cópia, o BACKLOG omite esse registro e ainda diz `d1=d2 aceito`, embora a porta recuse datas iguais. A implementação da tela fica para a fatia 2. `x_aval_v2.txt:4`, `app/docs/BACKLOG.md:2780`, `app/ponto/portas/celula.py:1131`
+- **FILA.** A j8 remove a ampliação da corrida da j7 ao repor a consulta por lado. A janela entre a consulta e a gravação da trilha segue em `O10-D-FERIAS-NO-MEIO-DA-PERMUTA`. O espelho pula a trava dos donos. Corrida e dano em produção [nao verificado]. `app/ponto/portas/celula.py:1036`, `app/ponto/portas/celula.py:1214`, `app/ponto/services/ausencia.py:441`, `app/ponto/services/ausencia.py:1574`
+
+**Conferência da porta.** Com vínculo vencido e lavra juntos, prevalece o vínculo, como na j6, e a recusa inclui as ausências. Uma suspensão viva de 02 a 05/11 para cada dono cobre as quatro células de 03 e 04/11. Após cartas válidas, `igual`, aplicação e recusa consultam cada célula uma vez. Dois registros sobrepostos do mesmo tipo e status podem gerar texto idêntico para a mesma célula. Esse dado em produção [nao verificado]. `app/ponto/portas/celula.py:993`, `app/ponto/portas/celula.py:1014`, `app/ponto/portas/celula.py:1197`, `app/ponto/turnos.py:2976`, `app/ponto/models.py:843`
+
+**Travas e RED.** A consulta roda no mesmo `atomic`, depois de donos, cartas e células. O selo intercepta as quatro consultas na aplicação, inclusive com célula faltante, e na repetição. As docstrings alteradas descrevem essa ordem. O recorte registra oito falhas na base, nos testes de acúmulo e de ordem, e os 19 mutantes falham em testes pertinentes. A asserção exata de cada morte, o traceback de M10 e o vínculo ao hash completo ficam [nao verificado]. `app/ponto/portas/celula.py:1098`, `app/ponto/portas/celula.py:1128`, `app/ponto/tests/test_o10d_permuta_reciproca.py:565`, `app/ponto/tests/test_o10d_permuta_reciproca.py:619`, `x_red.txt:2`, `x_red.txt:9`, `x_red.txt:17`, `x_red.txt:36`
 
 ## 16/12 23:45 · sessao 92e9968fda77 · - · - · origem=Ronald (tmux)
 
@@ -984,171 +1056,4 @@ A lei escrita resolve o **rito atual**. A lacuna só surge se a pergunta for **a
 - **A. Curar os selos sob o teto vigente.** Custo de perfil, construção pétrea e nova prova no SHA da cura, seguida de volta, inteira e opus final. É o caminho já autorizado. `CLAUDE.md:293–307`, `.claude/skills/paradas-e-avais/SKILL.md:40–49`, `.claude/skills/cura-e-selos/SKILL.md:49–54`.
 - **B. Pedir `!` literal e temporário para os nomes comprovados.** Fixar escopo, dono, expiração, `124` com zero `FALHA` até o corte e prova integral verde sem teto no SHA de cada pouso, mantendo os demais portões. Custo de conferência e prova adicional por SHA. Só `codex_pergunta` e `disjuntor` já somavam **15 min 46 s** na árvore anterior do comboio. O custo na r3 é [nao verificado]. `CLAUDE.md:189–203`, `CLAUDE.md:219–226`, `app/docs/CORTES.md:674`, `x_aval_comboio_v2.txt:1`.
 
-## 16/12 23:20 · sessao 4376278da023 · O10-D-PERMUTA-RECIPROCA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar RED-CERTO e suíte, depois opus verificar | onde: app/ponto/portas/celula.py:1197
-
-A consulta de ausência roda imediatamente antes de `igual` na repetição. Na aplicação, roda por lado e acumula os impedimentos. As recusas por CNPJ, vínculo, desligamento e lavra incluem a ausência com o mesmo texto. Só os dois arquivos do brief foram alterados. [celula.py:1001](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/portas/celula.py:1001), [celula.py:1197](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/portas/celula.py:1197), [test_o10d_permuta_reciproca.py:266](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:266)
-
-Os dois arquivos compilaram em memória, `git diff --check` passou e os seis diffs abaixo passaram em `git apply --check` contra a candidata. Suíte, RED na base e execução dos mutantes [nao verificado]. Na leitura inicial, uma janela de 131 linhas excedeu a referência de ~120. [celula.py:987](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/portas/celula.py:987), [test_o10d_permuta_reciproca.py:445](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:445) [nao verificado]
-
-### RED esperado
-
-| Caso | Asserção esperada |
-|---|---|
-| Ausência com falta de plantão, CNPJ diferente, vínculo vencido ou lavra | A base j7 perde o outro motivo. O teste de vínculo exige ambos os avisos também após uma permuta aplicada. [test_o10d_permuta_reciproca.py:287](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:287) | [nao verificado]
-| Repetição intacta nas quatro células | Os três estados vivos dão `recusada` com o aviso completo. `rejeitada` dá `igual`. O teste verifica escritas, callbacks e estado das células. [test_o10d_permuta_reciproca.py:184](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:184) | [nao verificado]
-| Ordem das travas | Donos, cartas, células e consulta. A j7 consulta antes de entrar nas barreiras na aplicação e antes de conferir a ausência de reedição na repetição. A aplicação também cobre a célula faltante. [test_o10d_permuta_reciproca.py:565](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:565), [test_o10d_permuta_reciproca.py:619](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:619) |
-
-### Mutantes independentes
-
-Cada diff parte da candidata de 116.285 bytes. [celula.py:987](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/portas/celula.py:987)
-
-**(a)** Pula a guarda de `igual`. A repetição com ausência viva retornaria `igual`. 116.019 bytes. [test_o10d_permuta_reciproca.py:184](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:184)
-
-```diff
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -1196,6 +1196,2 @@
-                     ).exists():
--                        _barr = _ausencias_vivas_da_permuta(lados)
--                        if _barr:
--                            _locais.extend({'dias': 0, 'de': None, 'ate': None, 'texto': t} for t in _barr)
--                            raise _PermutaRecusada(None)
-                         return 'igual'
-```
-
-**(b1)** Omite o aviso de ausência na recusa por CNPJ. 116.129 bytes. [test_o10d_permuta_reciproca.py:291](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:291)
-
-```diff
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -1203,4 +1203,2 @@
-             if _emp is None or _emp != _empresa_do_colab(colab_b.pk):
--                _locais.extend({'dias': 0, 'de': None, 'ate': None, 'texto': t}
--                               for t in _ausencias_vivas_da_permuta(lados))
-                 raise _PermutaRecusada('permuta entre EMPRESAS diferentes (CNPJ) nao existe (regra 3)')
-```
-
-**(b2)** Omite o aviso de ausência na recusa por vínculo ou desligamento. 116.248 bytes. [test_o10d_permuta_reciproca.py:295](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:295)
-
-```diff
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -1021,3 +1021,3 @@
-     if out:
--        return out + _ausencias_vivas_da_permuta(lados)
-+        return out
-     # (4) competencia LAVRADA (TXT emitido ou holerite publicado): a guarda da regeneracao, nas quatro celulas. [nao verificado]
-```
-
-**(b3)** Omite o aviso de ausência na recusa por lavra. 116.253 bytes. [test_o10d_permuta_reciproca.py:307](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:307)
-
-```diff
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -1034,3 +1034,3 @@
-     if out:
--        return out + _ausencias_vivas_da_permuta(lados)
-+        return out + []
-     for c, cede, assume in lados:
-```
-
-**(c)** Restaura a recusa exclusiva da j7. O caso com falta de plantão perderia esse aviso. 115.937 bytes. [test_o10d_permuta_reciproca.py:287](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:287)
-
-```diff
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -1021,3 +1021,3 @@
-     if out:
--        return out + _ausencias_vivas_da_permuta(lados)
-+        return out
-     # (4) competencia LAVRADA (TXT emitido ou holerite publicado): a guarda da regeneracao, nas quatro celulas. [nao verificado]
-@@ -1034,5 +1034,4 @@
-     if out:
--        return out + _ausencias_vivas_da_permuta(lados)
-+        return out
-     for c, cede, assume in lados:
--        out.extend(_ausencias_vivas_da_permuta(((c, cede, assume),)))
-         try:
-@@ -1175,2 +1174,6 @@
-             lados = [(colab_a, d1, d2), (colab_b, d2, d1)]
-+            _barr = _ausencias_vivas_da_permuta(lados)
-+            if _barr:
-+                _locais.extend({'dias': 0, 'de': None, 'ate': None, 'texto': t} for t in _barr)
-+                raise _PermutaRecusada(None)
-             trilha_pk = LogAuditoria.objects.filter(
-@@ -1196,6 +1199,2 @@
-                     ).exists():
--                        _barr = _ausencias_vivas_da_permuta(lados)
--                        if _barr:
--                            _locais.extend({'dias': 0, 'de': None, 'ate': None, 'texto': t} for t in _barr)
--                            raise _PermutaRecusada(None)
-                         return 'igual'
-@@ -1203,4 +1202,2 @@
-             if _emp is None or _emp != _empresa_do_colab(colab_b.pk):
--                _locais.extend({'dias': 0, 'de': None, 'ate': None, 'texto': t}
--                               for t in _ausencias_vivas_da_permuta(lados))
-                 raise _PermutaRecusada('permuta entre EMPRESAS diferentes (CNPJ) nao existe (regra 3)')
-```
-
-**(d)** Consulta as quatro células antes da trava dos donos e reaproveita os avisos. Os dois selos encontrariam a consulta antes das travas. 116.199 bytes. [test_o10d_permuta_reciproca.py:565](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:565), [test_o10d_permuta_reciproca.py:619](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:619)
-
-```diff
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -1021,3 +1021,3 @@
-     if out:
--        return out + _ausencias_vivas_da_permuta(lados)
-+        return out
-     # (4) competencia LAVRADA (TXT emitido ou holerite publicado): a guarda da regeneracao, nas quatro celulas. [nao verificado]
-@@ -1034,5 +1034,4 @@
-     if out:
--        return out + _ausencias_vivas_da_permuta(lados)
-+        return out
-     for c, cede, assume in lados:
--        out.extend(_ausencias_vivas_da_permuta(((c, cede, assume),)))
-         try:
-@@ -1136,2 +1135,3 @@
-             # A trava dos dois donos cobre também células ausentes e precede as guardas de interjornada e DSR.
-+            _ausencias = _ausencias_vivas_da_permuta([(colab_a, d1, d2), (colab_b, d2, d1)])
-             _donos = (colab_a.pk, colab_b.pk)
-@@ -1196,3 +1196,3 @@
-                     ).exists():
--                        _barr = _ausencias_vivas_da_permuta(lados)
-+                        _barr = _ausencias
-                         if _barr:
-@@ -1204,5 +1204,5 @@
-                 _locais.extend({'dias': 0, 'de': None, 'ate': None, 'texto': t}
--                               for t in _ausencias_vivas_da_permuta(lados))
-+                               for t in _ausencias)
-                 raise _PermutaRecusada('permuta entre EMPRESAS diferentes (CNPJ) nao existe (regra 3)')
--            _barr = _barreiras_da_permuta(lados, _emp)
-+            _barr = _barreiras_da_permuta(lados, _emp) + _ausencias
-             if _barr:
-```
-
-## 16/12 23:12 · sessao 31f5c60c7a26 · O10-D-PERMUTA-RECIPROCA · leitura · origem=Code
-
-RESUMO: achado | REDUZIR | proximo: repor a ordem da j6 e completar a recusa por ausência | onde: app/ponto/portas/celula.py:1175
-
-**1. Os achados.** O laço disparou de 1 para 2 bloqueios no mesmo arquivo. O bloqueio 1 nasceu na j7: a recusa antecipada esconde CNPJ, vínculo ou lavra e deixa de acumular ausência com falta de plantão. No 2, a j6 já tinha uma janela entre a consulta de cada lado e a última escrita do ato, a trilha da permuta, depois das duas trocas. A j7 abriu um trecho adicional antes da consulta antiga, passando pela busca de trilha, eventual comparação das células, CNPJ, vínculo e lavra. `x_laudo_j6.md:1`, `x_laudo_j7.md:1`, `CLAUDE.md:212`, `x_diff_j7.patch:40`, `app/ponto/portas/celula.py:1014`, `app/ponto/portas/celula.py:1174`, `app/ponto/portas/celula.py:1211`, `app/ponto/portas/celula.py:1219`
-
-O POST de férias trava o período aquisitivo. O espelho grava `ferias` aprovada sem tomar a trava dos donos que o atestado do DP usa. O cartório pula dia futuro. Confirmação concorrente em produção **[nao verificado]**. No mesmo dia, a precedência lê os dois fatos e dá efeito a férias. O cartório carimba a ata e o fechamento lê a cobertura. A escala permutada continua gravada. Se o plantão precisar ser redistribuído, a correção é do DP pela porta de edição de escala. `app/ferias/views.py:315`, `app/ferias/services.py:575`, `app/ponto/services/ausencia.py:442`, `app/ponto/services/ausencia.py:1574`, `app/ponto/services/cartorio.py:2372`, `app/ponto/services/cartorio.py:2415`, `app/ponto/precedencia.py:379`, `app/ponto/precedencia.py:396`, `app/ponto/services/fechamento.py:894`, `app/ponto/portas/celula.py:734`
-
-**2. As formas.**
-
-- **(a) j7.** Pega a ausência em toda repetição com cartas válidas. Perde motivos e antecipa a leitura no caminho que escreve. `app/ponto/portas/celula.py:1174`, `app/ponto/portas/celula.py:1201`
-- **(b) Dois pontos.** Cumpre o aval quando a repetição chegaria a `igual`. No caminho de aplicação, repõe a lista e a janela da j6 se a chamada ficar **por lado**, no ponto antigo. Sobra um furo: vínculo vencido derruba a comparação e a barreira de vínculo devolve antes da ausência. O V2 exige que a recusa também diga colaborador, dia, tipo e status. `x_diff_j7.patch:40`, `app/ponto/portas/celula.py:1014`, `app/ponto/portas/celula.py:1187`, `x_aval_v2.txt:3`
-- **(c) Escolha.** Use a função de ausência imediatamente antes de `igual` e, na aplicação, no ponto da j6 por lado. Nas saídas antecipadas de CNPJ, vínculo e lavra, acrescente a ausência ao motivo já encontrado. Cada caminho consulta cada célula uma vez. O V2 já dá a regra. `app/ponto/portas/celula.py:987`, `app/ponto/portas/celula.py:1014`, `app/ponto/portas/celula.py:1196`, `x_aval_v2.txt:3`, `CLAUDE.md:175`
-
-**3. Fila.** Retire a ampliação criada pela j7. Para a janela herdada, proponho uma linha de apuração no BACKLOG junto à O10-D: *Férias confirmadas entre a guarda e a trilha da permuta — reproduzir pelas portas e medir o efeito*. A fila de remarcação F-346 cobre outro ato. O saldo fica em fila pela evidência disponível. Reprodução pela porta com violação do aval ou efeito vedado volta ao bloqueio. O pouso segue no `!` de escala. `CLAUDE.md:162`, `app/docs/LEIS.md:124`, `app/docs/BACKLOG.md:2780`, `app/docs/BACKLOG.md:2801`, `app/docs/CORTES.md:597`
-
-**4. Construção.**
-
-- `app/ponto/portas/celula.py:987` e `app/ponto/tests/test_o10d_permuta_reciproca.py:184`. **RED:** repetição intacta com os três estados vivos recusa sem escrever e rejeitada dá `igual`. Repetição com vínculo vencido fala os dois motivos. Aplicação com falta de plantão acumula os dois. **Mutantes:** pular a guarda do `igual`, omitir ausência numa saída antecipada e voltar à recusa exclusiva da j7. O selo existente deve interceptar também a consulta de ausência na aplicação e na repetição. **RED do selo:** donos → cartas → células → consulta, inclusive com célula faltante na aplicação. **Mutante:** mover a consulta para antes das travas. `app/ponto/tests/test_o10d_permuta_reciproca.py:291`, `app/ponto/tests/test_o10d_permuta_reciproca.py:516`
-- `app/docs/BACKLOG.md:2780`. Corrigir `d1=d2 aceito` e registrar a tela admin como fatia 2. **Conferência RED:** a linha atual falha nos dois pontos. **Mutantes de texto:** restaurar o aceite ou omitir a fatia 2. `x_aval_v2.txt:2`, `x_aval_v2.txt:4`
-
-A saída truncada levou à releitura parcial de algumas janelas. Execução dos REDs e mutantes **[nao verificado]**.
-
-_3469 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3471 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
