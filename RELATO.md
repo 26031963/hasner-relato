@@ -8457,6 +8457,8 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 06:57 colhido ACORDA-NA-PORTA-USO medida_rm/r.rc (06:55 rc=0): test_rm_com_guarda verde com a copia limpa
 - 06:58 colhido UI-SETAS-CLASSE recorte_s4/r.rc (06:56 rc=0): 3436 testes verdes, commit de4ee8877; a 1a volta_s4 nao testou (app/staticfiles vazio na copia), pasta removida e volta relancada
 - 06:59 colhido DESLIGADO-PORTA-DO-CHAMADO volta_c19h/r.rc (06:58 rc=0): volta verde
+- 07:01 colhido ACORDA-NA-PORTA-USO prova_viva_h1/r.rc (06:55 rc=1): os 8 de maquina viva verdes na raiz; fora da lista sobram os tres censos (ORFAOS p2) e rm_com_guarda, ja verde em medida_rm
+- 07:01 colhido PREVISTO-ZERADO-SEM-GUARDA volta_c9/r.rc (07:01 rc=0): volta verde
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
