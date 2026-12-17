@@ -8178,6 +8178,15 @@ TOTAIS: bloqueios do opus pegos 5/14 vigentes (+3 parciais); falsos positivos de
 - 01:10 DESPACHO PAR-PELO-TURNO: integrador_v6_20 -> Codex construtor (motor so nas linhas do PAR-MOTOR-LISTA-1612-2319) | PUXADA PAR-PELO-TURNO -> vaga livre.
 - 01:11 colhido COBPARC-FUROS-LEITOR-PARCIAL inteira_j16/r.rc (01:10 rc=0): 20354 testes OK, pista3 job 1217005701_18450431, sha 184504317 = arvore de ensaio ca9dd0e60, oom=0.
 - 01:11 DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: opus final novo e independente sobre 184504317 -> opus (laudo final/laudo_j16.md).
+- 01:16 colhido COBPARC-FUROS-LEITOR-PARCIAL opus final (final/laudo_j16.md): REPROVADO, classe ACHADO, 1 bloqueio: leitor_celula.py:203-204 escreve `pendente` na celula e ninguem em producao le desde a c14 (L-111). Conferido por grep em app/: so lastro.py:138 e 162, e leem a lampada da ata. Nao muda numero nem dinheiro. Causa minha: o brief da c14 proibiu tocar o arquivo. O bloqueio do verif_c14 segue na fila, o opus concordou. A inteira_j16 nao serve mais; arvore e inteira se refazem.
+- 01:16 DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: construtor_c15 (tira o orfao, testes leem a ata) -> Codex construtor | postmortem_j16 (classe da reprovacao) -> Codex censo | PUXADA COBPARC-FUROS-LEITOR-PARCIAL -> vaga livre.
+- 01:16 colhido ESMERIL-DA-FABRICA diag_censo_s1/r.rc (01:14 rc=0): o selo passa sozinho em 542 s com carga 10. CORRIGE a linha da volta_s1: e teto, 420 s na bateria; nesta copia o rc 124 sai como "vermelho" com saida vazia (bin/suite_impacto_host.sh:17), e o aviso VOLTA_INFRA so existe na ACORDA. volta_s2 espera a volta_s4 e carga abaixo de 6; o teto nao muda.
+- 01:17 colhido COBPARC-FUROS-LEITOR-PARCIAL construtor_c15/r.rc (01:16 rc=2): a porta recusou antes de chamar o Codex, falta o recibo do aval COBPARC-ARVORE-ENSAIO-1712-0057. CORRIGE a linha das 00:59 ("nao ha reconferencia"): com o opus reprovando, construtor abre. Texto corrigido em logs/avais/COBPARC-ARVORE-ENSAIO-1712-0057/x_texto_corrigido.md.
+- 01:17 DESPACHO COBPARC-ARVORE-ENSAIO-1712-0057: reconferencia -> Codex verificador; verde grava o recibo e abre a c15 (encadeia.sh).
+- 01:17 colhido ACORDA-NA-PORTA-USO volta_s4/r.rc (01:17 rc=71): VOLTA_INFRA, test_b3_solta_sozinho.sh no teto de 300 s com carga 10 a 11; a arvore nao mudou e nenhum vermelho real apareceu. Duas baterias pesadas ao mesmo tempo (diag da ESMERIL e esta) foi erro meu de agenda. volta_s5 entra depois da volta_s2 da ESMERIL, com carga abaixo de 6.
+- 01:17 colhido COBPARC-FUROS-LEITOR-PARCIAL postmortem_j16/r.rc (01:17 rc=0): classe (b), viu e a triagem descartou. O verif_c14 trazia o orfao no item FILA 6 e a triagem das 00:05, minha, o deixou na fila contra a L-111; custou uma inteira e um opus final. Nao e falha do Codex nem MODO-COMUM.
+- 01:20 colhido COBPARC-ARVORE-ENSAIO-1712-0057 r.rc (01:19 rc=0): vermelho por omissao (motivo do pouso, forma do ERRO-BOBO, formula do registro); nenhum item contraria regra. Precisao aceita: o ensaio so se refaz se a arvore efetiva mudar. DECIDIDO PELA LEI PARADA 3 (LEI-PELO-CODEX): entra a redacao do Codex, literal | contestavel.
+- 01:20 DESPACHO COBPARC-ARVORE-ENSAIO-1712-0057: reconferencia 2 -> Codex verificador; verde grava o recibo e abre a c15.
 - 00:56 COBPARC-FUROS-LEITOR-PARCIAL: commit de ensaio 184504317 de um pai em /home/ronald/wt-ensaio-cobparc-005606, arvore ca9dd0e60 igual a juncao de 1a18280e2 (ponta do comboio da ORFAOS) com 22787f7d2; cmp de 5013 arquivos, 0 diferentes; inteira pre-opus no ar. Se a ORFAOS nao pousar, a arvore se refaz.
 - 00:51 colhido PETREA-CODEX-1212-0945 dossie_w1/r.rc (00:50 rc=0): os 4 bloqueios existem, com cura e RED de cada um. Pergunta 1 do dossie: DECIDIDO PELA LEI PARADA 5 (a mais restritiva): selo que so nomeia deploy ou raspador na base ou na copia fica com o opus | contestavel.
 - 00:51 DESPACHO PETREA-CODEX-1212-0945: construcao -> opus em /home/ronald/wt-opus-petrea-005133, sobre a ponta da ACORDA (que toca o disjuntor e o mesmo selo) | pouso depois da ESMERIL fatia 1 e da ACORDA.
@@ -10889,6 +10898,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 01:16:25 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:4815dd4948 (54 car., na trilha privada)
 
 **17/12 00:52:14 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c4ba22c53e (718 car., na trilha privada)
 
