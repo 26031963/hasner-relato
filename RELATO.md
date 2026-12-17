@@ -8360,6 +8360,13 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 05:07 colhido O122-ETAPA-2 construtor_c1/r.rc (05:05 rc=0): c1 = f3afec085, diff conferido, 9 mutantes
 - 05:14 DESPACHO FILA-LIVRE: le_1712n (questionario reaberto, ancora, HJ-071, HJ-075, orfa por proximidade) -> Codex leitura
 - 05:15 colhido PREVISTO-ZERADO-SEM-GUARDA volta_c7/r.rc (05:15 rc=0): volta verde, verificador aberto
+- 05:19 colhido PETREA-CODEX-1212-0945 volta_w3/r.rc (05:18 rc=1): so test_censo_antes_da_vaga, causa unica, o molde do selo pedia ao opus bin/disjuntor.py, que agora e do Codex; w4c troca o molde
+- 05:20 colhido FILA-LIVRE sondas_1712c/r.rc (05:19 rc=0): 16 linhas medidas na sombra, contagens cruas
+- 05:20 DESPACHO FILA-LIVRE: le_1712o (cruzar as 16 medidas com o codigo) -> Codex leitura
+- 05:21 colhido PREVISTO-ZERADO-SEM-GUARDA verif_c7/r.rc (05:20 rc=0): bloqueia 2, corrida com a entrega do TXT e erro de SQL do juiz dentro do ato
+- 05:21 colhido PREVISTO-ZERADO-SEM-GUARDA inteira_c7/r.rc (05:20 rc=3): nao rodou, verificador com bloqueio
+- 05:21 LACO PREVISTO-ZERADO-SEM-GUARDA: fechamento.py nas voltas 6 e 7, contagem 1 e 2; laco_c7 no Codex leitura decide, sem construtor ate la
+- 05:21 colhido O10-D-PERMUTA-RECIPROCA inteira_j13b/r.rc (05:20 rc=0): 20349 testes verdes
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
