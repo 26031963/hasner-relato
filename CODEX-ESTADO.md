@@ -1,7 +1,85 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 23:32** · publicado em **16/12/2026 23:32** (UTC-3)
+> Ultima resposta processada: **16/12/2026 23:35** · publicado em **16/12/2026 23:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 23:35 · sessao 66be984e03d3 · PAR-PELO-TURNO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir o destino dos itens 5 e 6 e seguir com o núcleo independente | onde: x_texto_corrigido.md:6
+
+**Itens 1–3 — verdes no texto.** O item 1 reproduz a lista fechada. O item 2 resolve o R8 nas duas pontas com a chave `not autorizado`, nas guardas existentes, mantendo o alerta definitivo acima do teto com recusa ou silêncio. O item 3 resolve a objeção da conferência anterior ao exigir uma única gravação por **dia julgado**, somando os grupos antes da chamada ao escritor existente, inclusive com um só par ou sem janela noturna unida. O blob do motor coincide com o do patch. O commit completo, a implementação e a execução dos REDs estão [nao verificado]. `x_texto_corrigido.md:2–4` · `x_aval.txt:1` · `x_conferencia_lista_2.md:3–5` · `x_diff_motor_19a2.patch:2` · `app/ponto/motor_calculo_v2.py:2036` · `app/ponto/motor_calculo_v2.py:2094` · `app/ponto/motor_calculo_v2.py:3151` · `app/ponto/motor_calculo_v2.py:3504` · `app/docs/LEIS.md:115`
+
+**Item 4 — destino admitido, com baixa condicionada.** A guarda do motor e a classificação do leitor ficam vinculadas ao mesmo encaminhamento. Se surgir folga-feriado 12x36 sem C9 com a cláusula ligada, suba a lacuna com `motor_calculo_v2.py:1792–1795` e `regras.py:425–438`. A sonda reporta zero pessoas com a cláusula ligada nas quatro datas e nos dois sindicatos consultados. A baixa pela ENTRADA-DE-OBRA exige também ausência de dinheiro errado já exportado. Essa condição e os registros no RELATO e no BACKLOG estão [nao verificado]. `x_texto_corrigido.md:5` · `x_laudo_tres_trechos.md:3–5` · `CLAUDE.md:233–238` · `app/ponto/motor_calculo_v2.py:1792` · `app/ponto/calculador/regras.py:425`
+
+**Item 5 — vermelho em `x_texto_corrigido.md:6`.** Restrinja o destino já avalizado na fatia 2/5 à lei de 23/11 e ao C9 de **Partido e Comercial**. O 24x48 com motor Plantão e os demais caminhos legados ficam fora do núcleo e precisam de destino expresso em fatia da própria PAR ou em obra dona já registrada. Reusar o cálculo 12x36 por geometria é insuficiente para entrar no núcleo, que exige ciclo 12x36, `Motor12x36ComEscala` e versão vigente desde 2026-11. `x_aval_reduz_b.txt:1` · `x_backlog_fatia2.txt:1` · `x_aval_v2.txt:1` · `app/ponto/motor_calculo_v2.py:905` · `app/ponto/motor_calculo_v2.py:4216` · `app/ponto/services/cartorio.py:162–167`
+
+**Item 6 — vermelho em `x_texto_corrigido.md:7`.** O texto já inclui os dois leitores e identifica a dependência do Comercial. Corrija a linha `lei:` para pedir o `!` de `:3949` e da consolidação da dobra dos `periodos_ft`, hoje excluídos em `:4007` e `:4023`, preservando a base semanal. O caso escrito confirma **450 min de dobra, 420 noturnos**. Para o Plantão, registre o caminho próprio por `:4216` → `:3507`. Para o Partido, registre que a conta de FT nasce na promoção compartilhada e que o escritor do motor em `:3772` recebe os períodos regulares. O aval da fatia 2 decide a espera da extensão de 23/11 e do C9. A cura da dobra legada ainda precisa de destino expresso e de `!` para os sítios adicionais do motor. A linha no topo do RELATO e pagamento duplicado em produção estão [nao verificado]. `x_aval.txt:1` · `x_aval_reduz_b.txt:1` · `x_backlog_fatia2.txt:1` · `app/ponto/motor_calculo_v2.py:3507` · `app/ponto/motor_calculo_v2.py:3757–3772` · `app/ponto/motor_calculo_v2.py:3949` · `app/ponto/motor_calculo_v2.py:4007–4035` · `app/ponto/motor_calculo_v2.py:4216` · `app/ponto/calculador/regras.py:440–457` · `app/ponto/services/dia_pago.py:154–160` · `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:54–56`
+
+**Item 7 — verde no texto.** Podem seguir a vigência pela juíza, o `ValueError` na segunda aprovação e a garantia transacional até a lavra. A triagem dos testes precede a rodada. A cópia tem teste com intercalação por mock. A prova em duas transações, a matriz, o impacto em 09 e 11, ruff e mypy estão [nao verificado]. `x_texto_corrigido.md:8` · `x_aval_v2.txt:1` · `app/escala/alimentacao.py:284–296` · `app/folha/tests/test_porta_folha.py:58–65` · `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:243–263`
+
+## 16/12 23:35 · sessao aeac7e3078f5 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: bloqueia 7 | fila 4 | proximo: corrigir a candidata e reconferir antes do selo do Opus | onde: bin/acorda.py:150
+
+## BLOQUEIO
+
+1. **O GO fixa o texto do `lanca.sh`, mas executa as portas por caminho.** Com as portas intactas, cabeça e elo passam pelo mesmo filtro, que recusa as chamadas diretas vedadas, inclusive quando rotuladas como `red`. A troca do próprio `lanca.sh` depois da confirmação também fica fora do GO, que recebe o texto já lido. A brecha é a porta chamada por esse texto. A confirmação compara a pendência, sem fixar a identidade de `bin/suite.sh`, `bin/volta_intermediaria.sh` ou `bin/codex_pergunta.sh`. Uma porta substituída entre a confirmação e a abertura pelo shell roda sob o rótulo permitido. Além disso, `volta_intermediaria.sh` recebe cópia e saída sem vínculo com a obra e começa a escrever e trabalhar antes da guarda de SHA e geração da pista. [bin/acorda.py:93] [bin/acorda.py:135] [bin/acorda.py:303] [bin/acorda.py:359] [bin/rc_sem_colher.py:653] [bin/volta_intermediaria.sh:18] [bin/volta_intermediaria.sh:71] [bin/suite.sh:417]
+
+2. **A trava serializa dois cron, mas a deduplicação depende de a trilha conservar o histórico.** Com a trilha íntegra, há `RESERVADO` persistido antes do GO. Reinício entre reserva e PID deixa tentativa inconclusiva, bloqueada mesmo depois de 180 s. Só a recusa explícita do titular grava `SEM_GO`. Já um truncamento que retire linhas inteiras e deixe `\n` passa na conferência. Se sumir a tentativa e a saída ainda estiver ausente, outra passagem pode dar GO para o mesmo par. Há também repetição dentro do mesmo plano fresco se a tentativa terminou sem saída e o gatilho foi reescrito com outro mtime. `_lancamento` perde o vínculo e `_reservado` pula o `FIM` anterior, embora o GO anterior esteja provado. [bin/acorda.py:186] [bin/acorda.py:296] [bin/acorda.py:333] [bin/acorda.py:361] [bin/codex_admissao.py:288] [bin/rc_sem_colher.py:478] [bin/rc_sem_colher.py:535]
+
+3. **O `FIM` prova o que estava no caminho quando o leitor olhou.** Se outro produtor substituir o `r.rc` entre a escrita pelo executor e a captura, o leitor pode carimbar a substituição como recibo daquele PID. Depois do `FIM`, uma regravação com os mesmos bytes e mtime também conserva a identidade usada pelo juiz. `ctime` e inode só entram na conferência da leitura, sem chegar à trilha. Na triagem, o mesmo problema alcança o laudo e o `.id`. A validação exige um PID numérico no `.id`, enquanto o laudo lido pelo `cat` é aberto novamente por caminho. O `.id` do wrapper registra o PID do wrapper, e a trilha registra o PID do executor. O vínculo entre os dois fica [nao verificado]. [bin/acorda.py:272] [bin/acorda.py:307] [bin/rc_sem_colher.py:284] [bin/rc_sem_colher.py:312] [bin/rc_sem_colher.py:492] [bin/rc_sem_colher.py:520] [bin/codex_pergunta.sh:1180]
+
+4. **A saída normal de `--uma-vez` preserva a lease. A janela entre PID e leitor destacado ainda perde o término.** No fluxo normal, o executor herda os descritores da lease, o leitor mantém o pipe aberto, e o titular converte `SIGTERM` do executor em `RC 143`. O leitor fecha o pipe antes de disputar `lanca.lock` para gravar `FIM`. Se a passagem morrer depois do GO e antes de destacar o leitor, o EOF pode fazer o titular matar o executor sem emitir `RC`. Se o leitor já estiver vivo e perder o titular, pode gravar `?`, que não libera elo. Também dá para a sessão acordar cedo no fluxo normal. Um `r.rc` intermediário já visível, sem `FIM`, fica fora de `pendentes` e pode aparecer como `RC SEM COLHER` antes de o leitor gravar a conclusão. [bin/acorda.py:272] [bin/acorda.py:320] [bin/acorda.py:364] [bin/acorda.py:383] [bin/codex_admissao.py:135] [bin/codex_admissao.py:148] [bin/codex_admissao.py:295] [bin/rc_sem_colher.py:276] [bin/rc_sem_colher.py:574] [bin/rc_sem_colher.py:738]
+
+5. **Trilha antiga pode bloquear o rearme e mudar a colheita.** Um `RESERVADO` ou `LANCADO` antigo sem os detalhes novos pode vetar indefinidamente o par e outro par que compartilhe o gatilho ou o lançador. Com `PROXIMO` armado, o mesmo `LANCADO` antigo deixa de provar consumo. Sem plano reconhecido, continua valendo o atalho por caminho e segundo, que pode calar um zero reescrito naquele mesmo segundo. Um plano recém-publicado também pode armar a cabeça com um zero antigo. Para cabeça mecânica, a janela usa a publicação e o juiz só pede que o gatilho existente seja zero. [bin/rc_sem_colher.py:350] [bin/rc_sem_colher.py:478] [bin/rc_sem_colher.py:535] [bin/rc_sem_colher.py:563] [bin/rc_sem_colher.py:628] [bin/rc_sem_colher.py:650] [nao verificado]
+
+6. **A porta V6 pode exigir o aceite que a própria chamada precisa publicar.** Na cabeça de pré-verificador, ou no elo logo após o RED, a colheita julga a pendência com o RELATO anterior à marca fornecida. Se o `RED-CERTO` ainda estiver só no argumento, o plano pode cair como inválido antes de a linha ser escrita. Se já houver `colhido` legado da mesma chave, a porta também não o complementa. O leitor novo reaproveita o parser e o cálculo de hora V6, mas aceita um único teste `ok`, sem conferir o conjunto de testes exigido pela regra de aceite, e pode reaproveitar uma marca do mesmo caminho, minuto e SHA para um recibo novo. O pré-verificador usa `_name_status` para legibilidade do diff. A decisão de mão única para Opus final continua na regra existente. [bin/colher_rc.py:94] [bin/colher_rc.py:104] [bin/colher_rc.py:129] [bin/rc_sem_colher.py:395] [bin/rc_sem_colher.py:606] [app/docs/PROMPTS.md:3225] [.claude/skills/cura-e-selos/SKILL.md:56] [nao verificado]
+
+7. **A janela de elegibilidade tem um predicado compartilhado, mas a espera ainda tem um segundo `180` literal.** Caso concreto: a sessão começa a esperar com um `PROXIMO` fresco, gatilho com `ctime` de mais de 180 s e nenhuma outra mudança de `.rc`. A consulta inicial pode calar o gatilho. Quando vence o plano, o `find` ainda não autoriza nova consulta, e a devolução pode ficar até o teto de 300 s. O selo novo substitui `timeout` por um retorno imediato de 124, então suas três fotos verificam o juiz na entrada e não esse comportamento no laço. [bin/rc_sem_colher.py:563] [bin/rc_sem_colher.py:644] [bin/disjuntor.py:3918] [bin/disjuntor.py:3929] [bin/tests/test_colher_rc.sh:394]
+
+## Censo da trilha e da reserva
+
+| Campo | Escrita e leitura |
+|---|---|
+| Hora, evento, `acorda:PID`, gatilho, lançador, geração | `_registra` mantém sete colunas. `_trilha` agrupa por par, lê a geração e usa a hora de `RESERVADO` e `LANCADO`. Lê o campo `acorda:PID` como `_quem`, sem usá-lo como prova. [bin/acorda.py:186] [bin/rc_sem_colher.py:350] |
+| `SHA_PLANO`, publicação, identidade do gatilho, papel | A passagem grava SHA e os três valores de `RESERVADO`. A publicação contém mtime, ctime, dispositivo, inode e hash do texto. O gatilho contém mtime em ns e SHA-256. `_trilha` monta a tentativa. `_lancamento`, `_reservado`, `_proximo_passo` e `_laudo` usam esses campos. [bin/acorda.py:361] [bin/rc_sem_colher.py:284] [bin/rc_sem_colher.py:353] [bin/rc_sem_colher.py:478] [bin/rc_sem_colher.py:497] [bin/rc_sem_colher.py:535] [bin/rc_sem_colher.py:583] |
+| `LANCADO`, `SEM_GO`, `FIM` | O titular fornece o PID e o RC. A passagem grava o PID e, na recusa explícita, repete os dados da reserva em `SEM_GO`. O leitor destacado grava PID, RC, instante em ns e identidade do recibo ou `-`. Para verificador, acrescenta caminho do laudo em hex e identidades do laudo e do `.id`. `_trilha` associa a conclusão por par, geração e PID. `_recibo_do_fim` e `_laudo` conferem os arquivos vivos. [bin/codex_admissao.py:298] [bin/acorda.py:272] [bin/acorda.py:364] [bin/rc_sem_colher.py:367] [bin/rc_sem_colher.py:492] |
+| Pausa, Stop, disjuntor e ESTADO | `pausar.sh` escreve geração e pausa sob `lanca.lock`; a passagem e o juiz leem ambas, e a pista reconfere a geração. O Stop fornece o juiz de estacionamento. O disjuntor chama `rc_sem_colher.py` na espera e fornece o leitor do `.id`. A colheita lê `_trilha` pelo juiz. No gerador de ESTADO conferido, vagas e disjuntores vêm de trilhas próprias. Leitores operacionais fora da cópia ficam [nao verificado]. [bin/pausar.sh:34] [bin/pausar.sh:74] [bin/acorda.py:336] [bin/rc_sem_colher.py:439] [bin/suite.sh:417] [bin/hook_stop_fila1.py:1732] [bin/disjuntor.py:1562] [bin/disjuntor.py:3929] [bin/colher_rc.py:104] [bin/gerar_estado.py:262] | [nao verificado]
+
+## FILA
+
+1. **Opus, atualizar o selo legado.** A quebra abaixo é por leitura estática. `_arvore` não prepara RELATO, o lançador comum só incrementa contador e `_rastro` exclui apenas `SHA_PLANO`, portanto um `FIM` válido também muda a asserção. Prepare RELATO e portas fictícias com a forma real de chamada. Conte GO e valide os detalhes das sete colunas, inclusive `FIM`, em vez de apagar o evento da verificação. [bin/tests/test_acorda.sh:49] [bin/tests/test_acorda.sh:78] [bin/tests/test_acorda.sh:112] [bin/rc_sem_colher.py:563]
+
+   | Casos | Quebra e cobrança a preservar |
+   |---|---|
+   | **1, 2, 3** | O controle positivo nunca sai com o lançador-contador. Preserve, respectivamente, um GO canônico, zero GO com gatilho errado e zero GO com recibo vermelho. [bin/tests/test_acorda.sh:179] [bin/tests/test_acorda.sh:189] [bin/tests/test_acorda.sh:203] |
+   | **4, 5, 6** | **4** perde o GO concorrente e espera exclusão permanente por caminho; exercite dois leitores do mesmo par e, após `FIM`, um par distinto com alvo livre. **5** não chega à queda de borda; preserve a queda entre reserva e GO e teste, em separado, reinício, vencimento e `SEM_GO` comprovado. **6** preserva a cobrança do órfão sem lançador, mas perde o controle que rearma; restaure um GO válido após armar. [bin/tests/test_acorda.sh:217] [bin/tests/test_acorda.sh:251] [bin/tests/test_acorda.sh:321] | [nao verificado]
+   | **7, 8, 18, 19** | O lançador de suite tem instrumentação antes e depois da chamada e é recusado antes de `geracao.shell`. Mova a barreira para a fixture da rota e preserve: **7** sem ID, rc 71 e zero fallback; **8** pausa entre GO e pedido, geração antiga recusada e nova aceita; **18** SHA do plano, do executor e do pedido iguais; **19** SHA divergente, rc 71, zero pedido e zero fallback. [bin/tests/test_acorda.sh:409] [bin/tests/test_acorda.sh:442] [bin/tests/test_acorda.sh:480] [bin/tests/test_acorda.sh:495] [bin/tests/test_acorda.sh:683] [bin/tests/test_acorda.sh:699] | [nao verificado]
+   | **9 a 15** | Caem nos controles positivos depois de corrigir, na ordem, estado, dono, campo duplicado, pausa, recibo de saída preexistente, pasta repetida e symlink. Mantenha zero GO e zero reserva antes de cada correção e um GO depois. **16 e 17** seguem negativos por SHA inválido; dê a eles uma fixture elegível que dispare quando só o SHA é corrigido. [bin/tests/test_acorda.sh:519] [bin/tests/test_acorda.sh:536] [bin/tests/test_acorda.sh:553] [bin/tests/test_acorda.sh:573] [bin/tests/test_acorda.sh:594] [bin/tests/test_acorda.sh:611] [bin/tests/test_acorda.sh:644] [bin/tests/test_acorda.sh:661] [bin/tests/test_acorda.sh:671] |
+   | **20 a 24** | **20 e 23** perdem o primeiro GO e depois dependeriam de recibos escritos à mão; faça os executores produzirem os recibos, aguarde os `FIM` e preserve os três pares e o plano intacto. **21** precisa de controles com aceite e diff válidos: mão única deve admitir o pré-verificador de leitura, e rc vermelho e tipos vedados devem devolver à sessão. **22** fica verde por motivos extras; torne os lançadores elegíveis e deixe faltar só a prova do passo manual. **24** precisa produzir 71 ou zero dentro do executor e manter a contagem exata para falha no RED, falha nos mutantes, Opus e pouso. [bin/tests/test_acorda.sh:725] [bin/tests/test_acorda.sh:752] [bin/tests/test_acorda.sh:787] [bin/tests/test_acorda.sh:799] [bin/tests/test_acorda.sh:815] [bin/tests/test_acorda.sh:840] | [nao verificado]
+
+2. **Cobrir também o selo externo da espera.** `test_rc_sem_colher.sh` arma a cabeça com um arquivo que só tem shebang. Isso compromete o controle pendente e faz o caso de vencimento poder acordar já na entrada. Use uma porta mecânica elegível e preserve a exigência de duas consultas, com a segunda após o vencimento. [bin/tests/test_rc_sem_colher.sh:1042] [bin/tests/test_rc_sem_colher.sh:1059] [bin/tests/test_rc_sem_colher.sh:1079]
+
+3. **Fazer os mutantes morderem pelo efeito observado.** M1 remove o flag de uma chamada escrita no próprio teste e prova o duplo, deixando a chamada direta da sessão [nao verificado]. O controle de mão única substitui admissão, GO e leitor de término. A concorrência conta eventos e merece também um contador no executor. Exercite o titular real em fixture, conte o efeito de cada GO e mantenha o caso de sinal do Opus, cuja execução está [nao verificado]. [bin/tests/test_rito.sh:163] [bin/tests/test_rito.sh:191] [bin/tests/test_colher_rc.sh:449] [bin/tests/test_colher_rc.sh:519] [bin/tests/test_colher_rc.sh:561] [nao verificado]
+
+4. **Fechar a evidência de aceite.** O recorte fornecido registra `cand=0 base=1 vivos=0`. O relato fornecido declara a volta inválida e situa as fixtures sob diretórios atingidos pelo ignore. O caminho efetivo dessas execuções, a suíte completa da candidata final, o `LANCADO > 0` real em mão única com hora, SHA e PID, e a medida posterior ficam [nao verificado]. A régua anterior fornecida é de 276 turnos e 1,208 ponto de `%COTA` em 99 min. [x_red.txt:19] [x_relatorio.md:3] [.gitignore:53] [bin/tests/test_colher_rc.sh:6] [bin/tests/test_rito.sh:32] [nao verificado]
+
+## 16/12 23:33 · sessao e45fa71bcb61 · TESTE-RETRATADA-INTERMITENTE · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 2 | proximo: alinhar docstring | onde: app/core/tests/test_contract_fuso_uma_fonte.py:21
+
+**BLOQUEIO 0**
+
+- **Fuso.** Continua caindo com `America/Sao_Paulo` fixo. Antes e agora a prova compara `BRT_TZ` com `Pacific/Kiritimati`. A candidata acrescenta a checagem de identidade de `Marcacoes`. A sonda anexada registra base 3 falhas, candidata 0 e mutante 5, incluindo a falha de identidade. Runner Django [nao verificado]. `x_diff.patch:20` `x_red.txt:1` `x_relatorio.md:5` `app/core/tests/test_contract_fuso_uma_fonte.py:81`
+- **Processo.** O alias isolado fica fora de `sys.modules`. O corpo do espelho consulta o cache de `ZoneInfo` e não registra fonte nem conecta signal diretamente. `override_settings` dispara `setting_changed` na entrada e na saída. Efeitos efetivos dos receptores sobre `TZ` e caches, e mudanças internas no ReportLab [nao verificado]. `app/core/tests/test_contract_fuso_uma_fonte.py:78` `app/relatorios/pdf_espelho.py:14` `app/relatorios/pdf_espelho.py:38`
+- **Produção.** O `[]` da sonda vem do `isinstance` do teste. O PDF instancia `Marcacoes` e desenha os pares diretamente. Ocorrência em produção [nao verificado]. `app/ponto/tests/test_retratada_um_jeito.py:24` `app/ponto/tests/test_retratada_um_jeito.py:111` `app/relatorios/pdf_espelho.py:595` `app/relatorios/pdf_espelho.py:157`
+
+**FILA 2**
+
+1. **Docstring.** A do arquivo promete conferir a hora impressa. A do método descreve a constante, e as mensagens correspondem às duas asserções. `app/core/tests/test_contract_fuso_uma_fonte.py:21` `app/core/tests/test_contract_fuso_uma_fonte.py:76` `app/core/tests/test_contract_fuso_uma_fonte.py:85`
+2. **Ordem em `app/`.** `test_juiz_unico_eventos` reimporta módulos com restauração e importa `escala.alimentacao` dentro do `patch.dict`. Se for a primeira carga, a referência pode ficar no pacote após a saída do patch. Queda de vizinho [nao verificado]. O A16 restaura `sys.modules` em `finally`, e a troca de `leitor_celula` no C11 fica dentro do patch de apoio. Outro `reload` direto em Python em `app/` não apareceu na busca. `app/ponto/tests/test_juiz_unico_eventos.py:151` `app/ponto/tests/test_juiz_unico_eventos.py:167` `app/core/tests/test_contract_direcao_a16.py:149` `app/core/tests/test_contract_direcao_a16.py:167` `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:538` `app/chamados/tests/e3_lu3_apoio.py:167`
+
+O blob do teste confere com o índice da candidata. O commit completo [nao verificado]. `x_diff.patch:17` [nao verificado]
 
 ## 16/12 23:32 · sessao 76b8db2a2418 · PAR-PELO-TURNO · verificador · origem=Code
 
@@ -848,63 +926,4 @@ RESUMO: bloqueia 1 | proximo: identificar a marca vigente que vincula o aceite R
 
 Parei antes de editar conforme a regra de escopo. A atualização de `colher_rc.py` ficou pendente da validação compartilhada da leitura de triagem. A porta já publica o candidato e a marca V6 sob `lanca.lock`. Cura, REDs, mutantes, suíte, disparo real em mão única e medição posterior [nao verificado]. (`bin/colher_rc.py:137–168`)
 
-## 16/12 23:03 · sessao 178ad3766d8e · TESTE-RETRATADA-INTERMITENTE · construtor · origem=Code
-
-RESUMO: verde 1 | proximo: Code conferir a dupla Django na ordem fuso → retratada, com `--parallel 1` | onde: app/core/tests/test_contract_fuso_uma_fonte.py:75
-
-Alterei apenas o teste de fuso. Ele importa o módulo compartilhado antes da troca de fuso, carrega uma instância isolada sob `Pacific/Kiritimati` e confere que `Marcacoes` continua sendo a mesma classe no módulo compartilhado. [app/core/tests/test_contract_fuso_uma_fonte.py:75](/home/ronald/wt-codex-teste-retratada-intermitente-230001/app/core/tests/test_contract_fuso_uma_fonte.py:75) [nao verificado]
-
-Na sonda sem banco, fuso → retratada perdeu `('E', '22:00')` na base para avulso, lote e rescisão. A candidata passou nos três subcasos. A comparação de fuso ainda falhou com `America/Sao_Paulo` fixo. Execução da dupla pelo runner Django [nao verificado]. `app/ponto/tests/test_retratada_um_jeito.py:235`, `app/core/tests/test_contract_fuso_uma_fonte.py:85`
-
-A outra chamada direta a `reload` encontrada fica em `bin/backlog_estado.py:61`. O teste a executa em subprocesso. `bin/tests/test_hook_stop_borda.sh:175`
-
-O mutante repõe `reload(mod)`. A comparação de fuso passa e a asserção de identidade falha na sonda. `app/core/tests/test_contract_fuso_uma_fonte.py:85`, `app/core/tests/test_contract_fuso_uma_fonte.py:87`
-
-```diff
---- a/app/core/tests/test_contract_fuso_uma_fonte.py
-+++ b/app/core/tests/test_contract_fuso_uma_fonte.py
-@@ -79,9 +79,7 @@
- 
-         marcacoes_antes = mod.Marcacoes
-         with override_settings(TIME_ZONE='Pacific/Kiritimati'):
--            spec = importlib.util.spec_from_file_location('relatorios._pdf_espelho_teste_fuso', mod.__file__)
--            isolado = importlib.util.module_from_spec(spec)
--            spec.loader.exec_module(isolado)
-+            isolado = importlib.reload(mod)
-             self.assertEqual(str(isolado.BRT_TZ), 'Pacific/Kiritimati',
-                              'a constante nao acompanhou o settings')
-         self.assertIs(mod.Marcacoes, marcacoes_antes, 'o teste trocou a classe no modulo compartilhado') [nao verificado]
-```
-
-## 16/12 23:00 · sessao 8320c2c8f983 · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: obter o `lanca.sh` produtor e o `r.rc` raspado da mesma execução | onde: bin/codex_pergunta.sh:98
-
-**A decisão 3 bloqueia a fatia 1.** A trilha grava o par gatilho/lançador, a geração, o SHA do plano e o PID do Bash lançado. O produtor de `logs/<OBRA>/<etapa>/r.rc` é o `lanca.sh` da sessão. Nos selos da cópia, o recibo simulado tem apenas o código de retorno, com ou sem hora. Com esses campos, um zero recém-gravado no mesmo caminho pode vir tanto da execução registrada quanto de outra execução. O campo que distingue os dois casos no recibo real está [nao verificado]. (`bin/acorda.py:109–113`, `bin/acorda.py:195–212`, `bin/acorda.py:238–245`, `bin/codex_pergunta.sh:95–100`, `bin/tests/test_acorda.sh:97–100`, `bin/tests/test_colher_rc.sh:315–329`)
-
-**A mesma lacuna alcança a decisão 7.** O `.id` vincula o laudo à chamada do verificador. O vínculo entre essa chamada e o `r.rc` que abriria a leitura segue [nao verificado]. `colher_rc.py` já publica o plano separado e a marca V6 sob a trava, após consultar o juiz compartilhado. A evidência que falta fica no produtor do recibo. (`bin/codex_pergunta.sh:1171–1183`, `bin/disjuntor.py:1603–1611`, `bin/colher_rc.py:94–113`, `bin/colher_rc.py:155–168`)
-
-Parei antes de editar, conforme a regra de escopo. Para retomar, falta uma amostra raspada do produtor e do recibo da mesma execução que mostre qual dado existente identifica o lançamento. Com essa prova, a regra dos 180 s pode ser aplicada no predicado que já é consultado pela ACORDA, pela colheita e pela espera. (`x_2_texto_corrigido.md:8`, `bin/rc_sem_colher.py:399–410`, `bin/acorda.py:232–235`, `bin/colher_rc.py:104–125`, `bin/disjuntor.py:3919–3932`)
-
-Cura, REDs, mutantes, suíte, lançamento real em mão única e medição depois [nao verificado]. [nao verificado]
-
-## 16/12 22:58 · sessao 1781f055ef63 · TESTE-RETRATADA-INTERMITENTE · leitura · origem=Code
-
-RESUMO: o teste de fuso recria `Marcacoes` e o extrator do teste fica com a classe antiga | proximo: isolar a carga do teste de fuso | onde: app/core/tests/test_contract_fuso_uma_fonte.py:88
-
-**Onde some.** `_coletar_dados_espelho` usa `dia['batidas']` no avulso e no lote. Na rescisão, usa marcações cruas e copia a condição de órfã por PK. `_build_story` desenha as marcas vivas com a classe `Marcacoes` vigente. O teste importou essa classe antes dos dois `reload`s e seu `isinstance` rejeita o objeto novo, mesmo quando ele contém `('E', '22:00')`. A sonda em memória reproduziu esse `[]`. `app/relatorios/pdf_espelho.py:258`, `app/relatorios/pdf_espelho.py:569`, `app/relatorios/pdf_espelho.py:595`, `app/ponto/tests/test_retratada_um_jeito.py:24`, `app/ponto/tests/test_retratada_um_jeito.py:111`, `app/core/tests/test_contract_fuso_uma_fonte.py:88`
-
-**Por que alterna.** A falha aparece quando o teste de fuso roda depois da importação do teste de retratada e antes dele no mesmo processo. A distribuição dos workers nas rodadas anexadas é [nao verificado]. Esse mecanismo independe de relógio, memo, ordem de query, PK reaproveitada e mapas de vínculo ou célula. O mensal, o espelho e o calendário conferem a retratada das 02h. A cobrança positiva das 22h só ocorre nos três subcasos por origem. `app/core/runner_quarentena.py:52`, `app/core/tests/test_contract_fuso_uma_fonte.py:88`, `app/ponto/tests/test_retratada_um_jeito.py:226`
-
-**Entrada de obra.** Por esse mecanismo, o PDF de espelho ou rescisão preserva a entrada que o renderizador recebeu. O falso vermelho afeta três subcasos da suíte. Impacto real em produção [nao verificado]. A cura cabe no teste de fuso, com a biblioteca padrão. `app/relatorios/pdf_espelho.py:595`, `app/relatorios/pdf_espelho.py:754`, `app/relatorios/pdf_espelho.py:769`, `app/ponto/tests/test_retratada_um_jeito.py:235`, `app/core/tests/test_contract_fuso_uma_fonte.py:86`
-
-**CENSO FECHADO — identidade de `Marcacoes`**
-
-- **Leitores:** construtor do PDF `app/relatorios/pdf_espelho.py:595` e extrator do teste `app/ponto/tests/test_retratada_um_jeito.py:111`.
-- **Escritores:** definição da classe `app/relatorios/pdf_espelho.py:116`, referência capturada `app/ponto/tests/test_retratada_um_jeito.py:24`, recargas da classe `app/core/tests/test_contract_fuso_uma_fonte.py:88` e `app/core/tests/test_contract_fuso_uma_fonte.py:94`.
-
-**DECISÕES / ARQUIVOS.** Carregar uma instância isolada de `pdf_espelho` sob o fuso alternativo e conferir a identidade da classe no módulo compartilhado antes e depois. A alteração proposta fica em `app/core/tests/test_contract_fuso_uma_fonte.py:75`.
-
-**RED / mutante.** Rodar `test_MORDE_o_espelho_acompanha_o_settings` seguido de `test_saida_02h_retratada_aparece_na_vespera_inclusive_na_borda`, com `--parallel 1`. O RED deve cair nas três origens. O mutante que repõe `reload(mod)` deve derrubar também a asserção de identidade. Execução Django [nao verificado]. `app/core/tests/test_contract_fuso_uma_fonte.py:76`, `app/ponto/tests/test_retratada_um_jeito.py:238`
-
-_3460 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3463 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
