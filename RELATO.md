@@ -9173,6 +9173,23 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 15:40 PUXADA O317 -> Codex leitura laco_b1
 - 15:41 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN fora_da_jaula2/r.rc (15:41 rc=1): rm_com_guarda verde com a guarda da copia w5; inventario vermelho so por falta de .env
 - 15:41 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: selos ensaio e publicacao e bin/regua.sh -> Codex construtor n1 | inventario (nomeia deploy.sh) -> opus
+- 15:42 construtor_n1 recusado duas vezes antes de abrir (secao DECISOES fora do censo, ja corrigida; e aval LIBERA-B3-SELOS-1312-2005 sem conferencia gravada)
+- 15:42 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: conferencia do aval LIBERA-B3-SELOS-1312-2005 -> Codex verificador, com o construtor n1 encadeado ao verde
+- 15:42 colhido ESMERIL-DA-FABRICA laco_r5/r.rc (15:41 rc=0): DECIDIDO PELA LEI PARADA 3(c) e MENOS-E-MAIS: reduzir. A fatia 3 (runner) fica guardada em copia, os 2 achados viram aviso e a obra volta as fatias 1 e 3b; efeito em folha zero | contestavel
+- 15:43 colhido BO-[nome]-DESTRAVA recorte_c7/r.rc (15:42 rc=1): 3.085 testes, 4 erros, todos no duble Carga de test_raiz_disputa_col476.py:123, que nao tem dia_trancado; codigo de producao sem falha
+- 15:43 superado BO-[nome]-DESTRAVA verif_c7/r.rc (15:42 rc=3)
+- 15:43 superado BO-[nome]-DESTRAVA inteira_c7/r.rc (15:42 rc=3)
+- 15:43 PUXADA BO-[nome]-DESTRAVA -> Codex construtor c8, so teste
+- 15:44 colhido O317 laco_b1/r.rc (15:43 rc=0): DECIDIDO PELA LEI-AKITA 1, 5, 7 e PARADA 3(c): redesenhar; a REGEN diz a chave que lavrou e so ela perde o pedido repetido. 43 colabs expostos se houver apply, acima do limite de 10 | contestavel
+- 15:44 achado O317: o callback do pos-commit apaga o retrato que a REGEN gravou no DiaPago da exportada, mesmo com minutos iguais; entra no RED da b2
+- 15:44 PUXADA O317 -> Codex construtor b2
+- 15:44 colhido O122-ETAPA-2 laco_c6/r.rc (15:43 rc=0): DECIDIDO PELA LEI 7b: continuar com cura local; efeito em folha 0 colabs e 0 minutos, mas o erro 500 e regressao criada pela c6 | contestavel
+- 15:44 PUXADA O122-ETAPA-2 -> Codex construtor c7
+- 15:45 colhido LIBERA-B3-SELOS-1312-2005 r.rc (15:44 rc=0): conferencia verde, recibo gravado; o aval ja se cumpriu em 13/12 e nada resta dele
+- 15:45 PUXADA SELOS-DE-HOST-VERMELHOS-NO-MAIN -> Codex construtor n1
+- 15:45 nota para conferir a n1: a medicao viva tem de rodar na regua mesmo com carimbo JA VERDE, e falha de execucao sai como NAO MEDIDO (bin/regua.sh:85 e :138)
+- 15:45 colhido INTERVALO-PRE-ASSINALADO-CONTRATO quanto_afeta/r.rc (15:39 rc=0): a main erra os casos 12 e 15 mesmo com cadastro certo; historico 207 jornadas de 74 colabs e 93 de 43. Corte: 10 ou mais colabs nas comps 09 a 11 segue o laco; menos, lista ou aviso
+- 15:47 colhido BO-[nome]-DESTRAVA construtor_c8/r.rc (15:47 rc=0): duble do col476 pergunta ao juiz; 14 dubles no censo, so este alcancava a leitura nova; commit 085d69744
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
