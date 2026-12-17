@@ -1,7 +1,83 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 14:14** · publicado em **17/12/2026 14:16** (UTC-3)
+> Ultima resposta processada: **17/12/2026 14:21** · publicado em **17/12/2026 14:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 14:21 · sessao 4cb51b2449f3 · A4-HISTORICO-UMA-ESPERA · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 7 | proximo: refazer o RED da colagem antiga com falha na frase | onde: app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:116
+
+A c2 removeu a frase padrão órfã apontada em x_5. `PENDENTE` sem `espera` agora levanta `ValueError`, e o teste antigo que exigia a frase padrão deu lugar a um teste desse contrato. As duas chamadas de produção que podem montar uma palavra `PENDENTE` passam a espera. O bloqueio desta volta é a prova do RED da colagem antiga. `app/ponto/services/dia_decidido.py:259–267,476–479,669–674` · `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:58–64`
+
+## BLOQUEIO
+
+**M1 não demonstra a regressão de texto.** O anexo x_9 registra 147 `ERROR` em m1. A colagem da base chamava o compositor sem `espera`, o que, com a guarda da c2, levanta antes de devolver o rótulo. O RED precisa chegar à comparação entre a frase antiga e a nova na matriz, no drawer e na prévia e CSV. O RED de x_5 era da c1. `x_9_red.txt:2` · `app/ponto/services/dia_decidido.py:265–267,669–674` · `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:116` · `app/ponto/tests/test_drawer_ausencia_no_molde.py:146–149` · `app/relatorios/tests/test_atestados_lote_tela.py:182–192`
+
+## Censo e comportamento
+
+- **Quatro chamadas de produção.** `do_dia` recebe do espelho um pedido filtrado por `ABERTAS` e passa `ESPERA[status]`. O histórico usa `veredito_do_lancamento` e passa o texto de `ESPERA` ou de `get_status_display()`. As outras chamadas, no fim de `do_dia` e em `rotulo_de`, recebem vereditos que excluem `PENDENTE`. O parâmetro continua com um significado, o texto da espera do pedido aberto. O `None` default permite omitir o argumento nos outros vereditos. Nenhum outro órfão apareceu nos pontos tocados. `app/ponto/services/espelho.py:314–332,900–907` · `app/ponto/services/ausencia.py:1030` · `app/ponto/services/dia_decidido.py:217–218,398–431,476–494,498–540,551–556,669–674`
+- **Escrita e leitura do rótulo.** `cartao_do_dia` escreve o rótulo inicial e `linha_do_tempo` o substitui para abertos com a mesma composição do dia. O drawer imprime o rótulo na linha e o passa com `escapejs` ao lightbox, que usa `textContent`. A prévia imprime a frase na tabela e em “Documentos faltando”. O CSV escreve a frase em `situacao` e o código em `status`. O PDF do espelho lê `palavra_dia` pronta. A rota de lote oferece HTML, CSV e ZIP. Leitor de e-mail ou consumidor externo do CSV [nao verificado]. `app/ponto/services/dia_decidido.py:571–578,669–674` · `app/ponto/views.py:2103–2125` · `app/templates/ponto/partials/painel_ausencia.html:198,228` · `app/templates/core/_drawer_generico.html:46–67` · `app/templates/relatorios/atestados_lote.html:79–94` · `app/ponto/services/atestados_lote.py:118–131` · `app/relatorios/pdf_espelho.py:625–627` · `app/relatorios/views.py:378–398`
+- **Nenhum leitor interno encontrado depende de `Tipo (espera)`.** A busca da lista mira as linhas da tabela de ausências. Os filtros leem datas, tipo e status. Cor e resumo usam o veredito. Filhas são excluídas por `documento_referencia`, e o ZIP resolve colisões pelo nome de arquivo. O selo antigo exigia a presença de `aguardando`, sem depender dos parênteses. As contagens saem das mesmas linhas renderizadas, conforme L1. A c2 usa o compositor existente e mantém separados rótulo, status e veredito. `app/templates/ponto/ausencias.html:97–100` · `app/ponto/services/atestados_lote.py:57–84,145–155` · `app/ponto/services/dia_decidido.py:646–652,669–674,689–703` · `app/ponto/tests/test_linha_do_tempo.py:86–93` · `app/docs/LEIS-UI.md:12–25`
+- **Matriz e estados fechados.** São 136 combinações dos 17 tipos do catálogo congelado, dois estados, com e sem anexo, zero e 90 minutos. A frase usa o nome de apresentação seguido de uma espera. O caso cadastrado `Exame (tr.)` preserva o parêntese. Os dois estados abertos reais da árvore constam no mapa. Ao esvaziá-lo, o teste prova que o histórico usa o texto devolvido pelo modelo. Aprovada e rejeitada seguem pelo cartão original, com o mesmo texto e a mesma cor da base. Catálogo vigente e dados reais de produção [nao verificado]. `app/ponto/catalogo/ausencias.py:87–105,161–175` · `app/ponto/services/ausencia.py:1030` · `app/ponto/services/dia_decidido.py:146–149,498–540,669–674` · `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:110–166`
+
+## Testes e limites da prova [nao verificado]
+
+- **M2 a M5.** As falhas listadas em x_9 atingem as asserções esperadas para mapa copiado, mesma frase nos dois estados, corte no parêntese e alteração da rejeitada. **N02 e N03** falham no teste que exige `ValueError` sem espera. **N04** também registra 147 `ERROR`. Para a mutação que omite `espera`, o erro é coerente com a guarda, mas o anexo resumido não traz o traceback para confirmar a causa de cada erro [nao verificado]. `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:62–64,110–166` · `app/ponto/services/dia_decidido.py:265–267,673–674`
+- **Os dublês limitam o alcance da matriz.** Ela fixa o catálogo, a consulta e `tipo_real`. O drawer usa rota e ORM reais, com storage em memória e um cabeçalho PNG suficiente para a identificação do tipo. Isso cobra o HTML e o título do lightbox. A entrega do arquivo, sua decodificação no navegador e o storage de produção ficam [nao verificado]. O lote usa ORM real e lê o CSV da resposta. As antigas asserções de cardinalidade, veredito, data e resumo têm equivalentes ou cobertura mais forte. A expectativa da frase padrão foi retirada de propósito e substituída pela do erro. `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:62–64,88–123` · `app/ponto/tests/test_drawer_ausencia_no_molde.py:116–149` · `app/ponto/models.py:859–868` · `app/ponto/views.py:2207–2224` · `app/relatorios/tests/test_atestados_lote_tela.py:155–192`
+
+## FILA
+
+1. O catálogo já encurta nomes e usa `Licença` tanto para maternidade quanto para paternidade. `app/ponto/catalogo/ausencias.py:129–175`
+2. O botão do rodapé usa o partial da L9, mas abre um histórico anual em HTML com consulta própria, só de aprovadas. O teste do drawer cobra a URL e `hx-btn`. `app/templates/ponto/partials/painel_ausencia.html:258` · `app/ponto/views.py:3091–3106,3145` · `app/ponto/tests/test_drawer_ausencia_no_molde.py:137–139`
+3. O rodapé de decisão ainda escreve “Aguardando o documento” no template, fora do mapa da espera, ponto anterior de L7. `app/templates/ponto/partials/painel_ausencia.html:322,341` · `app/ponto/models.py:736–745` · `app/docs/LEIS-UI.md:77–80`
+4. O push ao DP ainda diz “Aguarda validacao do DP.” mesmo quando o chamado recém-criado registra que falta o documento. `app/ponto/services/ausencia.py:923–946` · `app/ponto/views.py:2773–2784`
+5. O alerta do histórico anual ainda imprime emoji, ponto anterior de L10. `app/templates/ponto/historico_atestados.html:10–14` · `app/docs/LEIS-UI.md:120–122`
+6. O dia exige a chave em `ESPERA`, enquanto o histórico tem fallback. Os dois estados atuais estão no mapa. `app/ponto/services/dia_decidido.py:146–149,479,674` · `app/ponto/services/ausencia.py:1030`
+7. O aviso de reversão monta a espera à mão e pode dizer “o anexo ja esta la” ao devolver ao DP uma ausência sem anexo de um tipo que dispensa documento. A confirmação de envio também tem frases próprias. `app/ponto/views.py:2792–2794,2828–2832` · `app/ponto/services/ausencia.py:1055–1062,1499`
+
+Os quatro blobs conferem com o diff anexado. A cópia é um export sem metadados Git, então a identidade do commit completo fica [nao verificado]. O anexo x_9 relata 125 testes verdes na candidata. A execução independente e a contagem de produção ficam [nao verificado]. `bin/codex_pergunta.sh:860–866` · `x_9_red.txt:1`
+
+## 17/12 14:19 · sessao 30b3447400dd · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: bloqueia 5 | fila 5 | proximo: fechar as entradas de sombra e corrigir os vereditos da matriz | onde: bin/codex_runner_compara.py:492
+
+O anexo registra **40 iguais, sete `NAO COBERTO` e 13 controles declarados mortos no RED**. O laudo abaixo é de leitura. A identidade Git da cópia no hash pedido, a execução dos selos e o estado do vivo ficam [nao verificado]. `x_7_matriz.txt:2–4`
+
+## BLOQUEIO
+
+1. **As entradas internas ainda podem executar código real.** No fluxo nominal, o `PATH` da fixture tem o `codex` falso na frente, o comparador comprova a resolução antes de rodar o wrapper e o titular toma vaga no repositório descartável. Na entrada direta, `--runner` carrega o Python indicado e aceita `fakebin/codex` pelo caminho. `rodar()` aceita qualquer executável regular dentro da pasta e o lança com as permissões do processo. Os argumentos de sandbox só têm efeito se o executável os aplicar. A CLI pública do runner, sem estado preparado nem executor, recusa antes desse ponto. `bin/codex_runner_compara.py:200–209`, `:261–275`, `:312–326`, `:492–504`, `bin/codex_runner.py:369–389`, `:409–420`, `bin/codex_pergunta.sh:671–695`
+
+2. **A proteção de caminho ainda deixa uma janela de escrita fora da cópia.** A checagem barra symlink estático para a raiz principal identificada e arquivo regular já com hardlink. Depois dela, o replay reabre a trilha em append pelo nome e o runner abre JSONL e stderr pelos caminhos originais. Um ancestral trocado entre checagem e abertura pode redirecionar a escrita. `limite.log` tem defesa mais forte por descritor, `O_NOFOLLOW` e contagem de links, mas o diretório ainda é aberto pelo caminho. Com `SIGKILL` no comparador, a limpeza da pasta temporária pode ficar pendente. O timeout de `rodar()` também carece da garantia de encerramento do grupo que o titular usa ao receber EOF. O anexo registra que `vagas.log` cresceu duas linhas e que `bin` vivo ficou igual. O caminho do log e a autoria dessas linhas ficam [nao verificado]. `bin/codex_runner.py:120–149`, `:295–311`, `:371–393`, `bin/codex_runner_compara.py:286–306`, `:521`, `bin/codex_admissao.py:139–163`, `x_7_matriz.txt:6`
+
+3. **Fora do Git, `DIVERGENTE rc 1` atribui ao runner uma decisão que ele não tomou.** A recusa `ARVORE_VIVA_INDETERMINADA` é correta. Ela ocorre na preparação do runner, antes das guardas, e chega ao comparador como mero retorno do subprocesso. O resultado certo para os 40 pares é `NAO EXECUTADO`, com rc global `3`. Vale fechar no pré-check. Se o wrapper já rodou os sete casos exclusivos dele, esses sete podem conservar `NAO COBERTO`. `bin/codex_runner.py:105–118`, `:344–351`, `bin/codex_runner_compara.py:446–452`, `:525–559`, `x_7_matriz.txt:12–20`
+
+4. **O RED de isolamento depende do chamador e pode contar a falha errada como morte.** `replay_vivo()` chama o replay no próprio processo. Ao retirar a guarda do destino, o mutante passa a consultar o pai do comparador, que pode ser `timeout`. O RED conta qualquer perda do texto esperado como morte. Se a execução avançar até um erro de fixture, a exceção do controle pode escapar e derrubar o resumo inteiro. Rode o controle com pai e fixture próprios e exija o efeito previsto, com verificação do destino descartável. O controle de `LOGD` também precisa chegar a uma tentativa de escrita com executor preparado. Hoje entrega pergunta ausente e nenhum executor. `bin/codex_runner_compara.py:286–302`, `:705–713`, `:805–832`, `:546–559`, `bin/codex_runner.py:173–179`, `:369–370`
+
+5. **A matriz pode dizer `IGUAL` com artefato indevido.** `ler()` devolve `None` para diretório, FIFO e symlink pendente, assim como para caminho ausente. Um runner que deixe um diretório em `exec.jsonl` após uma recusa ainda satisfaz a checagem de ausência. Compare existência e tipo antes de comparar bytes. Preserve a distinção para o diretório de `limite.log` plantado de propósito no caso de falha de abertura. `bin/codex_runner_compara.py:245–250`, `:329–330`, `:373–376`, `:470–477`
+
+## Os cinco bloqueios da volta 1
+
+| Volta 1 | Situação na r2 |
+|---|---|
+| 1. Oráculo recortado, topologia e `final/` | **Curado para os casos citados.** A fixture copia o wrapper byte a byte, relê a cópia e roda o arquivo inteiro com Bash. A topologia sem sítio e a saída em `final/` aparecem como `NAO COBERTO`. `bin/codex_runner_compara.py:96–99`, `:218–221`, `:409–437`, `:484–489` |
+| 2. Estado, promoção, fecho e marcador | **Curado para os casos citados.** O titular é o real da cópia. Promoção falha, inventário, zero bruto e falha de `.rc` têm veredito próprio do wrapper. O marcador, quando esperado, é único e o último do stderr. A comparação de artefatos ainda tem o bloqueio 5. `bin/codex_runner_compara.py:100–108`, `:222–223`, `:338–346`, `:355–397`, `bin/codex_pergunta.sh:691–704`, `:1071–1085` |
+| 3. Locale e NUL | **Curado nos casos exercitados.** A matriz fornece `C` e `C.UTF-8` aos dois lados. O runner corta a mensagem em bytes e retira NUL como a substituição de comando do Bash. `bin/codex_runner_compara.py:93–112`, `:200–202`, `bin/codex_runner.py:275–283`, `bin/codex_pergunta.sh:1148–1154` |
+| 4. Temporário no `bin/` vivo | **Curado no caminho nominal.** O comparador confere o próprio caminho antes de criar o temporário sob `--pasta`. A garantia contra troca de caminho e morte no meio segue no bloqueio 2. `bin/codex_runner_compara.py:513–524`, `bin/codex_runner.py:102–149` |
+| 5. Entradas injetadas fora da cópia | **Parcial.** `--replay`, `--runner` e `rodar()` ganharam checagens de destino. A identidade do código executado e o vínculo entre checagem e escrita continuam abertos. `bin/codex_runner_compara.py:279–326`, `:492–504`, `bin/codex_runner.py:344–393` |
+
+## FILA
+
+1. **Delimitar a prova da fixture.** O titular, o raspador e o mascarador vêm da cópia. A fixture provisiona vagas livres com `N=1`, força o censo a aceitar, fornece nomes e envelope sintéticos, fixa uma CPU e o relógio e fornece saúde `200`. O `mv` delega ao real, salvo na falha de `.rc` injetada. O vivo pode recusar no censo, na vaga, no portão ou na montagem do dado antes do mesmo executor. O relógio fixo também impede medir o vencimento da espera por slot. O `124` da matriz é injetado, e a execução do runner tem um teto externo de 10 s. `IGUAL` vale para as guardas 1 e 2 sob esse estado. Nos sete casos marcados o runner nem roda e o veredito é `NAO COBERTO`. Nos demais, há subprocesso do runner mesmo nas recusas com zero chamadas ao executor. O prompt copiado do wrapper prova o repasse de stdin. Ele deixa a resolução, raspagem e montagem para a guarda 3. `bin/codex_runner_compara.py:144–164`, `:183–184`, `:217–244`, `:409–458`, `:484–489`, `bin/codex_pergunta.sh:664–735`, `:872–884`, `:933–959`, `bin/codex_runner.py:387–389`
+
+2. **Fechar o contrato de saída do runner.** Com o wrapper atual, a ajuda automática foi retirada, `LIMITE` vale 75 e o zero bruto vira recusa `3` antes de qualquer fecho. A fonte fornecida ainda pode declarar `LIMITE=256`. Com quota, a API devolve `256` e a porta interna pode terminar com status de processo `0`. Valide o intervalo do status na fonte. O stderr do executor também é repassado literalmente e pode conter uma linha com aparência de sucesso. `bin/codex_pergunta.sh:108`, `bin/codex_runner.py:35–37`, `:322–330`, `:394–424`, `bin/codex_runner_compara.py:501–504`, `:865–866`
+
+3. **Selos.** A leitura estática dos selos conferidos não aponta vermelho pela inclusão dos dois `.py`. Os censos `#G` e `#V` leem fontes nomeadas. O `JUIZ-FECHADA` confere 12 caminhos e os selos que os citam. As varreduras de `bin/*.py` procuram cortes no topo do `RELATO` ou uma âncora específica. Resultado executado [nao verificado]. `bin/tests/test_codex_pergunta.sh:1533–1534`, `bin/tests/test_codex_n_vagas.sh:1368–1372`, `bin/tests/test_wrapper2_lista_fechada.sh:25–45`, `bin/tests/test_parei_estaciona_so_a_obra.sh:426–459`, `bin/tests/test_vigia_arvore_delega_no_relato.sh:29`, `:65–72`
+
+4. **Enxugar o comparador.** Grave em `caso.json` só os cinco campos que o replay consome. Concentre as asserções detalhadas de `.id`, `.rc` e vínculo com `ini/fim` nos casos que provam essas fases. Emita o diff unificado sob demanda e preserve os patches na entrega. Preserve também a prova do falso, a contagem de chamadas, o argv, os bytes e tipos dos artefatos, a ordem do marcador e o efeito específico de cada RED. `bin/codex_runner_compara.py:234`, `:292–309`, `:355–397`, `:447–477`, `:678–682`, `:823–861`
+
+5. **Próxima fatia — guarda 3, em cópia e sombra.** Resolver pergunta e anexos uma vez e montar o prompt de cada lado com os mesmos insumos iniciais, nomes sintéticos e envelope local de um argumento. Medir separadamente a pergunta raspada no `ini` e o dado raspado no prompt. `bin/codex_pergunta.sh:123–126`, `:162–165`, `:832–913`  
+   **CENSO FECHADO.** Leitores dos insumos: censo, projeção e revalidação da vaga, raspagem do `ini`, agregador e stdin do executor. Escritores: wrapper para `q.txt`, `ini`, bruto, recorte e `CAB`, e raspador para `SESSAO.md`. `bin/codex_pergunta.sh:422–433`, `:669`, `:841–858`, `:873–913`, `:1074–1089`, `bin/raspar_publico.py:19–40`  
+   **RED.** Comparar bytes, ordem e argv. Cobrir troca de symlink após resolução, lista inválida, envelope que falha, UTF-8 inválido, NUL e 299.999, 300.000 e 300.001 bytes após raspar, inclusive corte multibyte. Exigir zero chamadas nas recusas e um efeito específico por mutante. Sem pouso. Troca do wrapper só com aval do Ronald. `bin/codex_pergunta.sh:124–126`, `:551`, `:873–913`, `bin/raspar_publico.py:25–40`, `x_6_aval.txt:1`
 
 ## 17/12 14:14 · sessao 6731d50b8229 · BO-[nome]-DESTRAVA · construtor · origem=Code
 
@@ -1930,164 +2006,4 @@ RESUMO: achado | proximo: Code roda os 11 casos ORM e o Ruff para certificação
 
 **Quem mais lê.** O ensaio ORM de backfill usa o mesmo enxerto. O A2 da âncora compartilha a fixture de entrega com o A4. O executor da sonda consome os atos de feriado, e o contrato do esmeril lê os arquivos ajustados para Ruff. `chamados/tests/test_e4_backfill.py:239`, `chamados/tests/test_saida_noturna_c56_ancora.py:159`, `ponto/tests/folha_c89_sonda.py:469`, `core/tests/test_contract_esmeril.py:22`
 
-## 17/12 13:19 · sessao ce4b758d5f70 · WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar a suíte Django e os três REDs, Opus verificar | onde: app/colaboradores/tests/test_fase_12x36_tela.py:119
-
-Diff nos quatro arquivos do brief, com `HEAD` em `d773334968720de51cf098962ba33e2e6504dc9f`. A compilação Python, `git diff --check` e os três `git apply --check` passaram. Suíte Django e REDs de ponta a ponta [nao verificado]. `app/escala/services/fase_na_tela.py:244` · `app/colaboradores/views.py:248` · `app/colaboradores/tests/test_fase_12x36_tela.py:119` · `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:251`
-
-- **Zero.** Com `data_fim` preenchida, `dias_que_mudam` fica `None`. A docstring explica que Salvar pode limpar o fim e estender a cobertura com a mesma paridade. O teste exige o aviso no controle sem fim e, após preencher o fim, exige que a prévia omita o aviso e que o POST limpe o fim e grave o plantão de 16/10. `app/escala/services/fase_na_tela.py:217` · `app/colaboradores/services/vinculo.py:296` · `app/colaboradores/tests/test_fase_12x36_tela.py:135`
-- **Dia.** Salvar folgas usa uma leitura de `timezone.localdate()` para o histórico e os dois meses. O painel usa a mesma fonte de data que a cópia. O teste compara as datas renderizadas com as duas fotos persistidas e exige dezembro de 2026 e janeiro de 2027. `app/colaboradores/views.py:248` · `app/colaboradores/views.py:287` · `app/colaboradores/services/vinculo.py:181` · `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:288`
-- **Fuso.** A configuração do Django define `America/Sao_Paulo`. Em processos com `tzset`, `Settings.__init__` aplica esse fuso por `os.environ["TZ"] = self.TIME_ZONE` e `time.tzset()` em `django/conf/__init__.py`. Numeração dessas linhas e fuso efetivo em produção [nao verificado]. O teste desloca o processo para UTC e confirma 01/01 no processo enquanto o Django ainda vê 31/12. `app/config/settings/base.py:94` · `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:253`
-
-### Mutantes independentes
-
-**Sem a guarda do fim.** A sonda isolada devolveu zero na base e no mutante. No teste Django, o RED esperado é a prévia afirmar zero apesar do plantão de 16/10 gravado pelo POST. `app/colaboradores/tests/test_fase_12x36_tela.py:153`
-
-```diff
---- a/app/escala/services/fase_na_tela.py
-+++ b/app/escala/services/fase_na_tela.py
-@@ -241,7 +241,6 @@
-         lote = plantoes_atuais if plantoes_atuais is not None else plantoes_do_vinculo_no_mes(ec_atual, mes, ano)
-         plantao = {d for d in dias_mes if d in (lote if desde and d < desde else novo_mes)}
-         if (ec_atual is not None and ec_atual.ativa and te.pk == ec_atual.tipo_escala_id
--                and ec_atual.data_fim is None
-                 and desde is not None and desde >= ec_atual.data_inicio
-                 and not lote.tem_foto
-                 and (not te.folga_calendario_padrao_id
-```
-
-**Salvar folgas volta ao relógio do processo.** A sonda isolada selecionou janeiro e fevereiro nesse caminho. O RED esperado é a foto de Salvar folgas divergir da cópia. `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:292`
-
-```diff
---- a/app/colaboradores/views.py
-+++ b/app/colaboradores/views.py
-@@ -245,7 +245,8 @@
-     from colaboradores.services.vinculo import trocar_calendario_de_folga
-     trocar_calendario_de_folga(ec, cal, autor=request.user, motivo='tela do vinculo (escala-folgas)')
-     from colaboradores.services.historico_vinculo import registrar_mudanca  # HX-HISTORICO-ESCALA
--    hoje = timezone.localdate()
-+    from datetime import date
-+    hoje = date.today()
-     registrar_mudanca(ec.colaborador, 'folgas', _folga_antes, str(cal) if cal else 'padrao do template',
-                       hoje, autor=request.user)
-     prox_ano, prox_mes = (hoje.year + 1, 1) if hoje.month == 12 else (hoje.year, hoje.month + 1)
-```
-
-**Painel volta ao relógio do processo.** A sonda isolada selecionou janeiro e fevereiro na projeção. O RED esperado é o painel renderizar datas diferentes das gravadas pela cópia. `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:290`
-
-```diff
---- a/app/colaboradores/views.py
-+++ b/app/colaboradores/views.py
-@@ -284,7 +284,7 @@
-     # Zero persistencia: eh_dia_trabalho() usa ancora do colab quando disponivel.
-     import datetime as _dt
-     from escala.models import AgendaDia as _AgendaDia
--    hoje = timezone.localdate()
-+    hoje = _dt.date.today()
-     agenda_14d = []
-     if escala_ativa:
-         # AgendaDia tem precedencia. Indexa por data pra evitar N+1.
-```
-
-## 17/12 13:12 · sessao 009578e35c4a · BO-PILULA-DISSONANTE-FALLBACK · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar render, RED e mutantes | onde: app/chamados/tests/test_badge_topo_coerente.py:49
-
-O fallback do badge devolve `None` e registra a exceção com `exc_info=True`. O menu exibe “Chamados — Contagem indisponível” sem bolinha. A Central exibe “Contagem indisponível” ao lado da contagem de registrados. [context_processors.py:92](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/core/context_processors.py:92) · [base.html:175](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/templates/base.html:175) · [painel_gestao.html:203](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/templates/chamados/painel_gestao.html:203)
-
-A mensagem da cadeia está em [msg_construtor_c1.txt:1](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/msg_construtor_c1.txt:1). O tripwire continua cobrindo `navbar_context` pelas chamadas à fila em registrados e no badge do colaborador. [test_tripwire_contagem_de_pendencia.py:61](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/core/tests/test_tripwire_contagem_de_pendencia.py:61) · [context_processors.py:149](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/core/context_processors.py:149) · [context_processors.py:185](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/core/context_processors.py:185)
-
-| Item | Arquivo:linha | Teste que cobra | Quem mais lê | [nao verificado]
-|---|---|---|---|
-| Falha ao vivo devolve `None` e registra a exceção | `app/core/context_processors.py:92` | `test_falha_do_vivo_deixa_badge_sem_valor_e_registra_excecao`, `app/chamados/tests/test_badge_topo_coerente.py:49` | Menu e Central, `app/templates/base.html:175` e `app/templates/chamados/painel_gestao.html:202` |
-| Título e bolinha distinguem falha, zero e 5 | `app/templates/base.html:175` | `test_templates_distinguem_falha_zero_e_soma_dos_verbos`, `app/chamados/tests/test_badge_topo_coerente.py:61` | A Central herda o menu, `app/templates/chamados/painel_gestao.html:1` |
-| Central troca a manchete na falha e exibe 17 registrados | `app/templates/chamados/painel_gestao.html:202` | Mesmo teste de render, `app/chamados/tests/test_badge_topo_coerente.py:92` | A view da Central renderiza o painel, `app/chamados/views.py:768` |
-
-O RED esperado na base é `17` no lugar de `None` no teste do processor e um título numérico no lugar da mensagem de indisponibilidade no teste de render. As contraprovas usam `0` e `2 + 3`. [test_badge_topo_coerente.py:34](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/chamados/tests/test_badge_topo_coerente.py:34) · [test_badge_topo_coerente.py:49](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/chamados/tests/test_badge_topo_coerente.py:49) · [test_badge_topo_coerente.py:61](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/chamados/tests/test_badge_topo_coerente.py:61) [nao verificado]
-
-O teste renderiza o template da Central com o contexto do badge. A view também tem uma chamada própria a `particionar_verbos` antes do render. Render, suíte, banco, RED e execução dos mutantes [nao verificado]. [test_badge_topo_coerente.py:69](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/chamados/tests/test_badge_topo_coerente.py:69) · [views.py:728](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/chamados/views.py:728) · [painel.py:230](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/chamados/services/painel.py:230) [nao verificado]
-
-### Mutantes sobre a árvore final
-
-**1. Voltar `qs_na_fila`** — a asserção de `None` recebe `17`. `app/chamados/tests/test_badge_topo_coerente.py:52` [nao verificado].
-
-```diff
---- a/app/core/context_processors.py
-+++ b/app/core/context_processors.py
-@@ -90,7 +90,8 @@
-                 return exige_o_admin(particionar_verbos(qs_vivos())['contagens'])
-             except Exception:
-                 logger.warning('navbar: contagem de chamados para decidir indisponível', exc_info=True)
--                return None
-+                from chamados.services.painel import qs_na_fila
-+                return qs_na_fila().count()
- 
-         # UMA LEITURA DA LAVRA POR REQUEST (06/09, ITEM 6d). O badge e a
-         # idade saem da MESMA linha; duas lazies com dois SELECTs custariam uma
-```
-
-**2. Devolver `0`** — a asserção de `None` recebe `0`. `app/chamados/tests/test_badge_topo_coerente.py:52` [nao verificado].
-
-```diff
---- a/app/core/context_processors.py
-+++ b/app/core/context_processors.py
-@@ -90,7 +90,7 @@
-                 return exige_o_admin(particionar_verbos(qs_vivos())['contagens'])
-             except Exception:
-                 logger.warning('navbar: contagem de chamados para decidir indisponível', exc_info=True)
--                return None
-+                return 0
- 
-         # UMA LEITURA DA LAVRA POR REQUEST (06/09, ITEM 6d). O badge e a
-         # idade saem da MESMA linha; duas lazies com dois SELECTs custariam uma
-```
-
-**3. Tirar o log** — `assertLogs` não captura o aviso esperado. `app/chamados/tests/test_badge_topo_coerente.py:51` [nao verificado].
-
-```diff
---- a/app/core/context_processors.py
-+++ b/app/core/context_processors.py
-@@ -89,7 +89,6 @@
-                 from chamados.services.verbos import exige_o_admin, particionar_verbos
-                 return exige_o_admin(particionar_verbos(qs_vivos())['contagens'])
-             except Exception:
--                logger.warning('navbar: contagem de chamados para decidir indisponível', exc_info=True)
-                 return None
- 
-         # UMA LEITURA DA LAVRA POR REQUEST (06/09, ITEM 6d). O badge e a
-```
-
-**4. Tratar zero como indisponível no menu** — a contraprova de zero encontra a frase de indisponibilidade. `app/chamados/tests/test_badge_topo_coerente.py:81` [nao verificado].
-
-```diff
---- a/app/templates/base.html
-+++ b/app/templates/base.html
-@@ -172,7 +172,7 @@
-         <li>
-           {% with contagem=badge_chamados %}
-           <a href="{% url 'chamados:painel_gestao' %}" class="hx-item" style="position:relative;"
--             title="Chamados{% if contagem == None %} — Contagem indisponível{% elif contagem %} — {{badge_chamados}} pra decidir · {{badge_registrados}} registrados, atualizado {{badge_lavrado_texto}}{% endif %}">
-+             title="Chamados{% if contagem == None or contagem == 0 %} — Contagem indisponível{% elif contagem %} — {{badge_chamados}} pra decidir · {{badge_registrados}} registrados, atualizado {{badge_lavrado_texto}}{% endif %}">
-             {% if contagem %}<span style="position:absolute;top:2px;right:2px;background:#ef4444;color:white;border-radius:999px;font-size:9px;font-weight:700;padding:1px 4px;min-width:14px;text-align:center;">{{badge_chamados}}</span>{% endif %}
-             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-               <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
-```
-
-**5. Mostrar `None` no painel** — a manchete esperada ao lado de `17 registrados` desaparece. `app/chamados/tests/test_badge_topo_coerente.py:92` [nao verificado].
-
-```diff
---- a/app/templates/chamados/painel_gestao.html
-+++ b/app/templates/chamados/painel_gestao.html
-@@ -200,7 +200,7 @@
-     {% with contagem=badge_chamados %}
-     <span style="font-size:11px;color:var(--hx-slate-500);white-space:nowrap;">
-       {% if contagem == None %}
--        Contagem indisponível
-+        {{ badge_chamados }}
-       {% else %}
-         <strong style="font-size:13px;color:var(--hx-slate-700);">{{ badge_chamados }}</strong> pra decidir <span style="opacity:.75;">(validar + decidir)</span>
-       {% endif %}
-```
-
-_3783 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3785 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

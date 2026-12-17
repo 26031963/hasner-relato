@@ -8991,6 +8991,16 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 14:14 DESPACHO BO-[nome]-DESTRAVA: verif_c6 -> Codex verificador, depois do recorte e da volta
 - 14:15 colhido ESMERIL-DA-FABRICA recorte_r2b/r.rc (14:15 rc=0): runner em copia contra o wrapper, 40 iguais, 0 divergentes, 7 nao cobertos, 40 mutantes mortos; verif_r2 em curso
 - 14:15 DESPACHO FILA-LIVRE: le_1712ad -> Codex leitura (a partir da CELULA-DE-ESTADO-TEM-FORMA)
+- 14:18 colhido A4-HISTORICO-UMA-ESPERA volta_c2/r.rc (14:18 rc=0): volta do meio verde na c2; verif_c2 e inteira_c2 seguem pela cadeia
+- 14:19 colhido PAR-PELO-TURNO recorte_f9/r.rc (14:19 rc=0): recorte verde, 0 mutantes vivos, copia igual; volta, verificador e inteira da f9 seguem pela cadeia
+- 14:19 colhido ESMERIL-DA-FABRICA verif_r2/r.rc (14:19 rc=0): bloqueia 5, fila 5; dos cinco da volta 1, tres curados e dois parciais
+- 14:19 LACO ESMERIL-DA-FABRICA fatia 3: mesmo arquivo do onde (bin/codex_runner_compara.py) e 5 bloqueios nas duas voltas; sem construtor novo ate a decisao
+- 14:19 DESPACHO ESMERIL-DA-FABRICA: laco_r2 -> Codex leitura
+- 14:20 superado PAR-PELO-TURNO volta_f9/r.rc (14:19 rc=1): nenhum teste rodou; pistas cheias, caiu na VM e a copia nao tem .env; volta_f9b repete ate haver pista
+- 14:20 superado PAR-PELO-TURNO verif_f9/r.rc (14:19 rc=3): consequencia da volta_f9; verif_f9b
+- 14:20 superado PAR-PELO-TURNO inteira_f9/r.rc (14:19 rc=3): consequencia da volta_f9; inteira_f9b
+- 14:20 superado PAR-PELO-TURNO recorte_f9b/r.rc (14:20 rc=0): copia do resultado do recorte_f9, mesmo hash
+- 14:20 colhido LASTRO-PARTE-2-FILA-OPUS recorte_c3/r.rc (14:20 rc=0): recorte verde, 0 mutantes vivos; volta, verificador e inteira seguem pela cadeia
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
