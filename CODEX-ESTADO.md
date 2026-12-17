@@ -1,7 +1,222 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 13:00** · publicado em **17/12/2026 13:01** (UTC-3)
+> Ultima resposta processada: **17/12/2026 13:03** · publicado em **17/12/2026 13:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 13:03 · sessao d5be07924f18 · FILA-LIVRE · leitura · origem=Code
+
+RESUMO: achado | obras 0, saidas simples 3, medir 2 | proximo: medir BUGPAR103 e A4 antes de abrir obra | onde: CLAUDE.md:233
+
+A triagem usa a cópia entregue. A correspondência com o hash `77853afbf8696bc6058370e329d6f2cf1f9e43e3` ficou [nao verificado], pois a cópia não contém metadados Git. Usei dois intervalos de `sed` acima do limite pedido, sem justificar antes. [nao verificado]
+
+### 1. LOTE7-ATOMIC-ENGOLIR-SEM-SAVEPOINT · saída simples
+
+- **Ainda existe na cópia.** `decidir` roda sob `atomic` e chega ao `save` por `mudar_estado`. A rejeição de férias faz `save` linha a linha dentro do próprio `atomic`. O receiver de `Ausencia` chama `_julgar_dias` sem `usando_savepoint`. O helper já sabe abrir o savepoint antes de `engolir` capturar a exceção, mas essa proteção só entra quando o chamador passa o alias. O cartório ainda faz a primeira leitura da célula antes de abrir a transação da lavra. [ausencia.py:1194](/home/ronald/codex_ws/77853afbf8696bc6058370e329d6f2cf1f9e43e3/app/ponto/services/ausencia.py:1194), `app/ponto/services/ausencia.py:1132`, `app/ponto/services/ausencia.py:1669`, `app/ponto/signals.py:97`, `app/ponto/signals.py:179`, `app/ponto/signals.py:198`, `app/ponto/services/cartorio.py:2417`, `app/core/observ.py:85`.
+- **Entrada.** O dado fornecido registra zero falhas de cartório vindas de ausência nas duas cascas desde 04/11, ou zero pessoas e zero dias **entre as ocorrências observadas**. A cobertura fora desse recorte e eventual reflexo em exportado ficam [nao verificado]. A sonda usa `_dias_ausencia` sobre os atos retidos para dimensionar exposição. A trilha persistida não recupera atos desfeitos. `app/ponto/signals.py:151`, `app/ponto/services/ausencia.py:1139`, `app/ponto/services/ausencia.py:1684`, `app/core/observ.py:129`.
+- **Saída simples.** Registrar o zero observado e manter o aviso existente do cartório como testemunha de recorrência. `CLAUDE.md:233`, `app/core/observ.py:73`.
+
+### 2. LOTE7-RELOGIO-LINHA-SEM-FIM · saída simples
+
+- **O cálculo já faz.** `_acordar_projecao` pula insumo igual e reaproveita o teto durante todo o ato, inclusive entre antes e depois. A primeira linha mudada sem fim ainda lê o relógio e consulta a última competência carimbada. O juiz `dias_da_ausencia` fornece os dias. O teste da competência futura cobre a razão de manter esse teto. `app/ponto/services/ausencia.py:180`, `app/ponto/services/ausencia.py:218`, `app/ponto/turnos.py:2922`, `app/ponto/tests/test_lote7_fato_de_ausencia_acorda_projecao.py:419`.
+- **Entrada.** O anexo informa **734 em 837 na sombra** e fechamento em 17/12. Pessoas, dias e reprodução do custo ficam [nao verificado]. A sonda mede pessoas, dias e chamadas ao teto em um cenário sintético de entrada do estoque aberto em lote por pessoa. `app/docs/BACKLOG.md:907`, `app/ponto/services/ausencia.py:164`, `app/ponto/services/ausencia.py:218`.
+- **Saída simples.** Manter a linha fechada conforme o anexo e registrar o custo residual como observação. `CLAUDE.md:233`, `app/ponto/services/ausencia.py:228`.
+
+### 3. BUGPAR103-PAUTA-RELE-A-LINHA · medir
+
+- **Ainda existe na cópia, na Pauta.** A porta relê a pergunta sob trava, consulta K6 e retorna antes de escrever se falta dia ou a competência está entregue. Depois de `nao_caso`, o comando volta à instância de `elegiveis`. K6 consulta a entrega naquele momento, mas usa o dia e a empresa da instância antiga. O `104` do anexo aponta para o arquivo de reversão nesta cópia. O defeito está em `121–125`. `app/chamados/services/validacao.py:364`, `app/chamados/services/materializacao.py:876`, `app/chamados/management/commands/bug_par_103.py:54`, `app/chamados/management/commands/bug_par_103.py:104`, `app/chamados/management/commands/bug_par_103.py:118`.
+- **Entrada.** O arquivo do universo congela 103 perguntas. Pessoas, dias com Pauta incorreta e ocorrência histórica da corrida ficam [nao verificado]. A sonda chama o predicado da porta e `competencia_do_fato` sobre duas leituras, sem trava. Um aviso na própria Pauta pode mandar conferir o caso, mas a lista confiável exige reler a linha na origem da saída. `app/chamados/services/universo_bug_par.py:12`, `app/chamados/services/materializacao.py:266`, `app/chamados/management/commands/bug_par_103.py:118`, `CLAUDE.md:233`.
+- **Se a medida justificar obra.** Origem `Command.handle`. No trecho afetado, o leitor do K6 é a montagem da Pauta após `nao_caso`, os escritores são a inclusão na lista em memória e a emissão em `stdout`. O arquivo de reversão é escrito antes, e o consumidor externo da saída fica [nao verificado]. O `bin/mao_unica.py` deu **mão dupla** para comando e teste. Padrão **Single Source of Truth / Aggregate Root**, com o mesmo K6 e a pergunta relida. **RED proposto** muda o dia de uma pergunta entre a foto e a porta, faz a porta recusar e exige uma única entrada com a competência nova. **Mutantes** reaproveitar a instância velha e manter a entrada antiga junto da nova. `app/chamados/management/commands/bug_par_103.py:96`, `app/chamados/management/commands/bug_par_103.py:110`, `app/chamados/services/validacao.py:364`, `app/chamados/tests/test_bug_par_103.py:119`, `bin/mao_unica.py:220`, `app/docs/GLOSSARIO.md:11`.
+
+### 4. BO-PILULA-DISSONANTE-FALLBACK · saída simples
+
+- **Ainda existe na cópia.** A lavra e o caminho vivo usam `exige_o_admin` para somar Validar e Decidir. Sem lavra utilizável e com erro no vivo, o badge de staff conta `qs_na_fila`, que atende à cobrança. A navbar e o painel exibem esse mesmo `badge_chamados`. Pessoas e dias que viram a divergência em produção ficam [nao verificado]. A sonda força os dois degraus indisponíveis e mede a diferença entre os universos e seus fatos. `app/core/management/commands/lavrar_badge_navbar.py:73`, `app/core/context_processors.py:68`, `app/core/context_processors.py:87`, `app/core/context_processors.py:154`, `app/chamados/services/painel.py:158`, `app/templates/base.html:173`, `app/templates/chamados/painel_gestao.html:200`.
+- **Saída simples.** Na origem do badge, retirar a contagem de cobrança desse ramo e mostrar **“Contagem indisponível”** quando lavra e vivo falharem. `CLAUDE.md:11`, `CLAUDE.md:233`, `app/core/context_processors.py:87`, `app/docs/GLOSSARIO.md:26`.
+
+### 5. A4-PUSH-E-BOTAO-DA-ESPERA · medir [nao verificado]
+
+- **Push ainda dissonante.** `estado_inicial` distingue espera do documento e espera do DP. API e formulário web chamam `abrir_chamado_ausencia_colab`, que envia a mesma frase quando cria o chamado, inclusive na espera do documento. O vocabulário de espera já existe. Cabe corrigir a frase no emissor como aviso. Pessoas, dias e entregas reais ficam [nao verificado]. `app/ponto/services/ausencia.py:1044`, `app/ponto/services/ausencia.py:925`, `app/ponto/services/ausencia.py:944`, `app/api/views.py:1826`, `app/ponto/views.py:2783`, `app/ponto/services/dia_decidido.py:146`.
+- **PDF indisponível na cópia.** O lote oferece botões CSV e ZIP. Com filtros válidos, `formato=pdf` cai na prévia HTML, pois a view só despacha CSV e ZIP. O botão PDF descrito no anexo, seus cliques e o volume de pessoas e dias ficam [nao verificado]. A sonda mede o alcance da prévia pelo GET real, com o render interceptado em memória. Um aviso na tela pode informar os formatos disponíveis. A entrega de PDF tem decisão pendente de medida. `app/templates/relatorios/atestados_lote.html:46`, `app/relatorios/views.py:378`, `app/relatorios/views.py:385`, `app/relatorios/views.py:397`, `CLAUDE.md:233`.
+- **Se a medida justificar obra.** No push, o leitor do estado é o emissor compartilhado, `ChamadoColaborador.abrir` persiste o chamado e `push_dp` publica para o DP. No lote, a rota GET consome `_LOTE.linhas` e emite o formato, enquanto o template oferece as ações. O classificador deu **mão única** para `ponto/` e **mão dupla** para view e template do lote. Padrão **Single Source of Truth / Aggregate Root**. **RED e mutantes propostos** cobrem espera documental com a frase fixa antiga e uma requisição PDF válida que cai na prévia HTML. `app/ponto/services/ausencia.py:925`, `app/chamados/push_utils.py:64`, `app/relatorios/urls.py:15`, `app/relatorios/views.py:378`, `bin/mao_unica.py:220`, `app/docs/GLOSSARIO.md:11`.
+
+### Script único de leitura
+
+Para execução futura via stdin, a partir de `app/`, com `PGOPTIONS='-c default_transaction_read_only=on' python -B -`. As entradas são `FILA_SONDA_SCHEMA`, `FILA_SONDA_EMPRESA`, `FILA_SONDA_DE`, `FILA_SONDA_ATE` e `FILA_SONDA_STAFF_PK` de uma conta autorizada a ver o lote. O badge usa o universo do tenant e o BUGPAR usa o universo congelado da empresa. As demais sondas usam o intervalo indicado para os atos ou dias, conforme a fonte. Validei a sintaxe. A execução com Django e banco ficou [nao verificado]. `app/config/settings/saas.py:83`, `app/config/settings/saas.py:119`, `app/chamados/management/commands/bug_par_103.py:50`, `app/core/context_processors.py:87`, `app/relatorios/views.py:347`.
+
+```python
+import json
+import logging
+import os
+from collections import defaultdict
+from datetime import date, timedelta
+from types import SimpleNamespace
+from unittest.mock import PropertyMock, patch
+
+import django
+from django.conf import settings
+
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings.saas")
+settings.LOGGING_CONFIG = None
+logging.disable(logging.CRITICAL)
+django.setup()
+
+from django.contrib.auth import get_user_model
+from django.db import connection
+from django.http import HttpResponse
+from django.test import RequestFactory
+from django.utils import timezone
+
+from chamados.juizes import dia_do_fato
+from chamados.management.commands.bug_par_103 import _competencia_falante
+from chamados.models import ChamadoColaborador, PerguntaDisputa
+from chamados.services import materializacao as mat, painel, verbos
+from chamados.services.universo_bug_par import _carregar_universo_bug_par
+from core.context_processors import navbar_context
+from core.models import LogAuditoria, PlacarNavbar
+from ponto.models import Ausencia
+from ponto.services import ausencia as aus, fechamento
+from ponto.signals import _dias_ausencia
+from ponto.turnos import dias_da_ausencia
+from relatorios import views as rel
+
+ini = date.fromisoformat(os.environ["FILA_SONDA_DE"])
+fim = date.fromisoformat(os.environ["FILA_SONDA_ATE"])
+empresa = int(os.environ["FILA_SONDA_EMPRESA"])
+if fim < ini or not connection.get_autocommit() or connection.in_atomic_block:
+    raise SystemExit("Recorte ou modo de conexão inválido.")
+with connection.cursor() as cursor:
+    cursor.execute("SHOW transaction_read_only")
+    if cursor.fetchone()[0] != "on":
+        raise SystemExit("A conexão precisa estar em modo somente leitura.")
+connection.set_schema(os.environ["FILA_SONDA_SCHEMA"])
+
+
+def agregado(pares):
+    pares = set(pares)
+    return dict(pessoas=len({p for p, _ in pares}),
+                dias=len({d for _, d in pares if d is not None}),
+                pessoa_dias=sum(d is not None for _, d in pares))
+
+
+def spans(a):
+    return ((a.colaborador_id, d) for d in dias_da_ausencia(
+        a.tipo, a.data, a.data_fim, ini, fim))
+
+
+def janela_de_criacao(qs):
+    return qs.filter(criado_em__date__range=(ini, fim))
+
+
+def atomic():
+    decisao = janela_de_criacao(LogAuditoria.objects.filter(
+        modelo="Ausencia", acao="editar", descricao__startswith="A4: estado ",
+        valor_depois__status__in=("aprovada", "rejeitada")))
+    ferias = janela_de_criacao(LogAuditoria.objects.filter(
+        modelo="Ausencia", acao="rejeitar",
+        valor_depois__agendamento_ferias__isnull=False))
+    ids = set((decisao | ferias).values_list("objeto_id", flat=True))
+    linhas = Ausencia.objects.filter(pk__in=ids, colaborador__empresa_id=empresa)
+    alcance = agregado((a.colaborador_id, d) for a in linhas for d in _dias_ausencia(a))
+    return dict(alcance_em_linhas_retidas=alcance, falhas_historicas=None)
+
+
+def relogio():
+    grupos = defaultdict(list)
+    qs = Ausencia.objects.filter(colaborador__empresa_id=empresa,
+                                data_fim__isnull=True, data__lte=fim).select_related("colaborador__empresa")
+    for a in qs:
+        grupos[a.colaborador].append(a.pk)
+    pares = set()
+    consultas = 0
+
+    def capturar(colab, de, *, ate, motivo):
+        de, ate = max(de, ini), min(ate, fim)
+        pares.update((colab.pk, de + timedelta(days=i))
+                     for i in range((ate - de).days + 1))
+        return 0
+
+    for colab, ids in grupos.items():
+        insumos = aus._insumo_da_folha(ids)
+        with patch.object(fechamento, "invalidar_fechamento", side_effect=capturar), \
+             patch.object(aus, "_teto_da_linha_aberta", wraps=aus._teto_da_linha_aberta) as teto:
+            aus._acordar_projecao(colab, {}, insumos, motivo="sonda")
+            consultas += teto.call_count
+    return dict(dias_e_pessoas_no_recorte=agregado(pares), consultas_de_teto=consultas)
+
+
+def bugpar():
+    base = PerguntaDisputa.objects.filter(
+        pk__in=_carregar_universo_bug_par().U103,
+        disputa__colaborador__empresa_id=empresa).select_related("disputa__colaborador__empresa")
+    foto = list(base.order_by("pk"))
+    relidas = base.in_bulk()
+
+    def pauta(p):
+        if p is None:
+            return None
+        k6 = mat.competencia_do_fato(p, p.disputa.colaborador.empresa)
+        return _competencia_falante(k6) if k6 is None or k6[2] else None
+
+    atuais = [p for p in relidas.values() if pauta(p) is not None]
+    mudaram = [p for p in foto if pauta(p) != pauta(relidas.get(p.pk))]
+
+    def alcance(linhas):
+        return agregado((p.disputa.colaborador_id, p.data_evento) for p in linhas)
+
+    return dict(foto=len(foto), pautaveis=alcance(atuais),
+                candidatas_ao_ato=alcance(p for p in relidas.values()
+                                         if mat.paridade_absolvida_bug_par_103(p)),
+                mudanca_entre_leituras=alcance(mudaram), impacto_historico=None)
+
+
+def badge():
+    agora = timezone.now()
+    part = verbos.particionar_verbos(painel.qs_vivos(), agora=agora)
+    certo = verbos.exige_o_admin(part["contagens"])
+    decidir = {pk for pk, v in part["mapa"].items() if v in verbos.VERBOS_DO_ADMIN}
+    fila = set(painel.qs_na_fila(agora=agora).values_list("pk", flat=True))
+    staff = SimpleNamespace(is_staff=True, is_authenticated=True)
+    with patch.object(PlacarNavbar.objects, "only", return_value=SimpleNamespace(first=lambda: None)), \
+         patch.object(verbos, "particionar_verbos", side_effect=RuntimeError("sonda")):
+        mostrado = int(str(navbar_context(SimpleNamespace(user=staff))["badge_chamados"]))
+    dif = ChamadoColaborador.objects.filter(pk__in=decidir ^ fila).select_related("celula")
+    return dict(canonico=certo, exibido_com_falhas_forcadas=mostrado,
+                divergencia=agregado((c.colaborador_id, dia_do_fato(c, fortes=True)) for c in dif),
+                audiencia_historica=None)
+
+
+def a4():
+    chamados = janela_de_criacao(ChamadoColaborador.objects.filter(
+        modulo_origem="ausencia_colab", colaborador__empresa_id=empresa))
+    ids = {ctx["ausencia_id"] for ctx in chamados.values_list("contexto_json", flat=True)
+           if ctx and ctx.get("ausencia_id") and "tem_documento" in ctx
+           and aus.estado_inicial(ctx.get("tipo"), ctx["tem_documento"])[0] == "aguardando_documento"}
+    pendentes = Ausencia.objects.filter(pk__in=ids, colaborador__empresa_id=empresa)
+    push = agregado(par for a in pendentes for par in spans(a)) [nao verificado]
+    req = RequestFactory().get("/relatorios/atestados/lote/", {
+        "empresa": empresa, "de": str(ini), "ate": str(fim), "formato": "pdf"})
+    req.user = get_user_model().objects.get(pk=int(os.environ["FILA_SONDA_STAFF_PK"]))
+    contexto = {}
+
+    def capturar(request, template, ctx):
+        contexto.update(ctx)
+        return HttpResponse(content_type="text/html")
+
+    with patch.object(rel, "render", side_effect=capturar), \
+         patch.object(Ausencia, "tipo_real", new_callable=PropertyMock, return_value=None):
+        resp = rel.atestados_lote(req)
+    linhas = contexto.get("linhas")
+    pdf = None if linhas is None else agregado(par for x in linhas for par in spans(x["ausencia"]))
+    return dict(push=push, pdf=pdf, http=resp.status_code, [nao verificado]
+                previa_html=linhas is not None, tentativas_e_entregas_historicas=None)
+
+
+for sonda in (atomic, relogio, bugpar, badge, a4):
+    try:
+        resultado = sonda()
+    except Exception:
+        resultado = {"estado": "[nao verificado]"}
+    print(json.dumps({sonda.__name__: resultado}))
+```
 
 ## 17/12 13:00 · sessao a62d0cb4f7b9 · UI-SETAS-CLASSE · leitura · origem=Code
 
@@ -1708,119 +1923,4 @@ Ficam fora da coleta a docstring, os textos de evidência, a comparação de `ca
 
 Reexecução local, identidade da cópia pelo hash e comportamento em produção [nao verificado].
 
-## 17/12 11:55 · sessao f2faa538bc5f · BO-ROTULO-TERCEIRO-VOCABULARIO · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: Code rodar a suíte e conferir os mutantes | onde: app/chamados/tests/test_rotulo_do_estado_um_nome.py:213
-
-O render simulado agora repassa `request` ao `render_to_string`, como fazem as duas views. As asserções seguem cobrando “Falta a sua resposta” para o titular e “Com o DP” para o gestor, com o `title` do estado, nas duas views. `app/chamados/tests/test_rotulo_do_estado_um_nome.py:213`, `app/chamados/tests/test_rotulo_do_estado_um_nome.py:219`, `app/chamados/views.py:273`, `app/chamados/views.py:566`
-
-Segui os dois templates, o `base.html`, os includes e os context processors. Para os GETs do teste, as mensagens são opcionais, a leitura da sessão tem fallback e a navbar consulta o schema da conexão. Simulei o cache do processor de IA como indisponível para evitar que uma falta no cache dispare a consulta HTTP. `app/templates/chamados/detalhe.html:10`, `app/templates/chamados/detalhe_local.html:12`, `app/templates/base.html:334`, `app/config/settings/base.py:77`, `app/core/utils.py:52`, `app/core/context_processors.py:16`, `app/core/context_processors_ia.py:22`, `app/core/views_ia.py:32`, `app/chamados/tests/test_rotulo_do_estado_um_nome.py:216`
-
-O ensaio isolado com dublês reproduziu os dois `AttributeError` na tag real ao retirar `request=req`. Com o repasse, verificou as quatro combinações de view e usuário. A suíte Django e as falhas comportamentais dos seis mutantes ficam **[nao verificado]**. Nenhum dos 15 mutantes da c3 mudou de contexto no patch. Os dois mutantes de detalhe seguem mirando a asserção do titular. `app/core/templatetags/url_perfil.py:15`, `app/chamados/tests/test_rotulo_do_estado_um_nome.py:213`, `app/chamados/tests/test_rotulo_do_estado_um_nome.py:223`, `app/templates/chamados/detalhe_local.html:45`, `app/templates/chamados/detalhe.html:38`
-
-A busca nas três telas e nos testes localizou `get_status_local_display` em duas expectativas de desfecho. Fora dos testes, a ocorrência encontrada é a anotação do backlog. Nenhuma asserção encontrada cobra o texto cru como rótulo nessas três telas. `app/chamados/tests/test_rotulo_do_estado_um_nome.py:95`, `app/chamados/tests/test_rotulo_do_estado_um_nome.py:148`, `app/chamados/tests/test_ui_fatia2_taxonomia.py:60`, `app/docs/BACKLOG.md:2709`
-
-| Item | Arquivo:linha | Teste que cobra | Quem mais lê | [nao verificado]
-|---|---|---|---|
-| Cartão | `app/templates/chamados/partials/_card_atendimento.html:24` | `test_cartao_mostra_rotulo_e_title` em `app/chamados/tests/test_rotulo_do_estado_um_nome.py:44` | As duas abas de Meu Atendimento em `app/templates/chamados/meu_atendimento.html:127` e `:144` |
-| Painel da justificativa | `app/templates/ponto/partials/painel_justificativa.html:80` | `test_painel_da_justificativa_mostra_rotulo_e_title` em `app/chamados/tests/test_rotulo_do_estado_um_nome.py:72` | View da justificativa em `app/ponto/views.py:1764` |
-| Linha do histórico | `app/templates/relatorios/historico_chamados.html:123` | `test_linha_do_historico_mostra_rotulo_e_title` em `app/chamados/tests/test_rotulo_do_estado_um_nome.py:79` | View do histórico em `app/relatorios/views.py:820` |
-| Filtro do histórico | `app/templates/relatorios/historico_chamados.html:57` | `test_filtro_do_historico_usa_rotulo_da_linha`, `test_filtro_do_historico_distingue_os_encerrados_pelo_title` e `test_filtro_recebe_palavra_da_fonte` em `app/chamados/tests/test_rotulo_do_estado_um_nome.py:113`, `:120` e `:129` | A busca lê os mesmos valores em `app/relatorios/views.py:767` e `:800` |
-| Pauta tardia | `app/chamados/services/resposta_tardia.py:64` | `test_pauta_tardia_diz_o_desfecho_do_chamado` em `app/chamados/tests/test_rotulo_do_estado_um_nome.py:140` | A resposta pelo fio chama o serviço em `app/chamados/views.py:1069` |
-| Detalhes local e GLPI | `app/templates/chamados/detalhe_local.html:45` e `app/templates/chamados/detalhe.html:38` | `test_detalhes_mostram_a_pendencia_so_para_o_titular` em `app/chamados/tests/test_rotulo_do_estado_um_nome.py:201` | Ambas usam o filtro `espera` de `app/chamados/templatetags/chamados_tags.py:72` |
-
-### Patches RED
-
-Os seis patches passaram individualmente em `git apply --check`. Na ordem abaixo, eles restauram o rótulo cru no cartão, na justificativa e na linha do histórico, escrevem as opções do filtro à mão, igualam os textos de `resolvido` e `fechado` e restauram o rótulo cru na pauta. `app/templates/chamados/partials/_card_atendimento.html:24`, `app/templates/ponto/partials/painel_justificativa.html:80`, `app/templates/relatorios/historico_chamados.html:123`, `app/templates/relatorios/historico_chamados.html:57`, `app/chamados/services/verbos.py:181`, `app/chamados/services/resposta_tardia.py:64`
-
-```diff
---- a/app/templates/chamados/partials/_card_atendimento.html
-+++ b/app/templates/chamados/partials/_card_atendimento.html
-@@ -21,7 +21,7 @@
-         {% elif chamado.status_local == 'em_analise' %}background:#fef9c3;color:#854d0e;
-         {% elif chamado.status_local == 'resolvido' %}background:#dbeafe;color:#1e40af;
-         {% else %}background:#f1f5f9;color:#64748b;{% endif %}">
--        {{ esp.0 }}
-+        {{ chamado.get_status_local_display }}
-       </span>
-       {% endwith %}
-     </div>
-```
-
-```diff
---- a/app/templates/ponto/partials/painel_justificativa.html
-+++ b/app/templates/ponto/partials/painel_justificativa.html
-@@ -77,7 +77,7 @@
-     <div style="background:#f0f6ff;border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:12px;">
-       <div style="font-weight:600;color:#0f172a;">Chamado #{{ chamado.pk }} — {{ chamado.assunto|default:chamado.titulo }}</div>
-       {% with esp=chamado.status_local|estado_no_registro %}
--      <div style="color:#64748b;font-size:11px;margin-top:2px;"><span title="{{ esp.1 }}">{{ esp.0 }}</span> · {{ chamado.get_urgencia_display }}</div>
-+      <div style="color:#64748b;font-size:11px;margin-top:2px;"><span title="{{ esp.1 }}">{{ chamado.get_status_local_display }}</span> · {{ chamado.get_urgencia_display }}</div>
-       {% endwith %}
-       <a href="{% url 'chamados:painel_gestao' %}?colab={{ colab.pk }}" target="_blank"
-          style="font-size:11px;color:#0078d4;text-decoration:none;display:inline-block;margin-top:6px;">
-```
-
-```diff
---- a/app/templates/relatorios/historico_chamados.html
-+++ b/app/templates/relatorios/historico_chamados.html
-@@ -120,7 +120,7 @@
-             <div style="font-size:11px;color:#64748b;margin-top:3px;">
-               <span style="display:inline-block;padding:2px 8px;background:#eff6ff;color:#0078d4;border-radius:4px;font-weight:600;">{{ c.area|default:"—" }}</span>
-               {% with esp=c.status_local|estado_no_registro %}
--              <span title="{{ esp.1 }}" style="display:inline-block;padding:2px 8px;background:#f1f5f9;color:#475569;border-radius:4px;margin-left:4px;">{{ esp.0 }}</span>
-+              <span title="{{ esp.1 }}" style="display:inline-block;padding:2px 8px;background:#f1f5f9;color:#475569;border-radius:4px;margin-left:4px;">{{ c.get_status_local_display }}</span>
-               {% endwith %}
-               {% if c.modulo_origem %}<span style="margin-left:8px;color:var(--hx-slate-500);">{{ c.modulo_origem }}</span>{% endif %}
-             </div>
-```
-
-```diff
---- a/app/templates/relatorios/historico_chamados.html
-+++ b/app/templates/relatorios/historico_chamados.html
-@@ -54,10 +54,10 @@
-         <label style="font-size:11px;color:#64748b;font-weight:600;display:block;margin-bottom:4px;">Status</label>
-         <select name="status" style="width:100%;padding:6px 10px;border-radius:8px;border:1px solid #e2e8f0;font-size:12px;background:white;">
-           <option value="">Todos</option>
--          {% opcoes_status_historico as opcoes_status %}
--          {% for status, texto in opcoes_status %}
--            <option value="{{ status }}" {% if f_status == status %}selected{% endif %}>{{ texto }}</option>
--          {% endfor %}
-+          <option value="aberto"     {% if f_status == 'aberto' %}selected{% endif %}>Aberto</option>
-+          <option value="em_analise" {% if f_status == 'em_analise' %}selected{% endif %}>Em análise</option>
-+          <option value="resolvido"  {% if f_status == 'resolvido' %}selected{% endif %}>Resolvido</option>
-+          <option value="fechado"    {% if f_status == 'fechado' %}selected{% endif %}>Fechado</option>
-         </select>
-       </div>
- 
-```
-
-```diff
---- a/app/chamados/services/verbos.py
-+++ b/app/chamados/services/verbos.py
-@@ -178,8 +178,6 @@
-     """No registro, o desfecho terminal também aparece no texto visível."""
-     st = (status_local or '').strip()
-     texto, title = rotulo_para_pessoa(st)
--    if st in TERMINAIS:
--        texto = f'{texto} · {title.split(maxsplit=1)[0]}'
-     return texto, title
- 
- 
-```
-
-```diff
---- a/app/chamados/services/resposta_tardia.py
-+++ b/app/chamados/services/resposta_tardia.py
-@@ -61,7 +61,7 @@
-         from chamados.services.verbos import rotulo_de_registro
-         from pautas.services import escrever
-         autor = User.objects.filter(is_superuser=True, is_active=True).order_by('pk').first()
--        rotulo, _ = rotulo_de_registro(chamado.status_local)
-+        rotulo = chamado.get_status_local_display()
-         rotulo = rotulo[:1].lower() + rotulo[1:]
-         pauta = escrever(
-             autor_user=autor, destinatario_departamento='dp', ancora_tipo='chamado', ancora_id=str(chamado.pk),
-```
-
-_3760 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3761 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
