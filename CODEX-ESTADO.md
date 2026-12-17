@@ -1,7 +1,186 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 18:58** · publicado em **17/12/2026 19:02** (UTC-3)
+> Ultima resposta processada: **17/12/2026 19:05** · publicado em **17/12/2026 19:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 19:05 · sessao 83d75e5032d8 · MOTOR-LE-O-TURNO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code rodar o RED-CERTO integrado e a suíte Django da cópia | onde: app/ponto/tests/test_teto_vira_aviso.py:153
+
+A cura está na cópia sobre `21d230c64dffc61d92b26975bf6021d61c1352cc`. Os três fechos usam a mesma guarda de 26 h. O teto diário gera aviso depois de a borda ser aceita. O leitor usa o resultado final e deduplica pelas duas PKs. Guardei no carimbo também a duração já medida no fecho, para a lavra só converter a unidade. `app/ponto/turnos.py:172`, `app/ponto/turnos.py:186`, `app/ponto/turnos.py:380`, `app/ponto/turnos.py:1072`, `app/ponto/turnos.py:1165`, `app/ponto/turnos.py:1476`
+
+A lavra conserva a chave `par_separado_pelo_teto` e o formato dos itens. O marcador `pares_fechados` fica no retrato e permite à tela preservar a redação histórica de par separado. A lista continua encaminhando pelo dono lavrado pelo juiz. Conferi em memória o texto, os minutos e o dono nos dois formatos. A ajuda do comando de lavra ainda descreve a regra antiga. `app/ponto/services/teto_na_lista.py:13`, `app/ponto/services/teto_na_lista.py:72`, `app/ponto/services/teto_na_lista.py:88`, `app/escala/services/cadastro_realidade.py:426`, `app/escala/services/cadastro_realidade.py:1090`, `app/ponto/management/commands/lavrar_teto_do_dia.py:20`
+
+**Verificação local.** Com adaptação dos imports do Django, rodei 63 testes de pareamento e contrato na cópia, 11 controles na base e 43 testes da catraca estrutural. Os oito casos de mudança exercitados na base falharam por asserção. Cada um dos oito mutantes abaixo provocou a falha indicada e passou em `git apply --check`. A execução integrada dos domingos, do feriado, da lavra e da bateria A6/A6b fica [nao verificado]. O ambiente não oferece `django.test`. A suíte, o aceite do Code e a verificação do opus ficam [nao verificado]. `app/ponto/tests/test_teto_vira_aviso.py:38`, `app/ponto/tests/test_teto_vira_aviso.py:106`, `app/core/tests/test_medida_turno_do_par.py:510`
+
+### Dez domingos
+
+O **antes** vem do raspado x_3 §6. O **depois** é a expectativa da fixture, com teto de **732 min**. Cada linha cobra as duas pontas do par, a presença da entrada no espelho e as duas pontas pendentes na Gestão, com estado `sem_decisao` e zero HE automática. A fixture explicita vigência, saída ativa, piso zero, extra declarada zero e ausência de decisão. Execução integrada e efeito financeiro de produção [nao verificado]. `app/ponto/tests/test_teto_vira_aviso.py:15`, `app/ponto/tests/test_teto_vira_aviso.py:113`, `app/ponto/tests/test_teto_vira_aviso.py:163`
+
+| Caso no raspado x_3 §6 | Antes | Depois esperado na fixture |
+|---|---|---|
+| col129 · 25/10 · 17:30 → 06:30 | Entrada aberta e saída órfã | Par de 780 min com aviso, pendência 240 + 48 min |
+| col129 · 01/11 · 17:30 → 06:30 | Entrada aberta e saída órfã | Par de 780 min com aviso, pendência 240 + 48 min |
+| col129 · 08/11 · 17:30 → 06:30 | Entrada aberta e saída órfã | Par de 780 min com aviso, pendência 240 + 48 min |
+| col129 · 15/11 · 17:30 → 06:30 | Entrada aberta e saída órfã | Par de 780 min com aviso, pendência 240 + 48 min |
+| col129 · 29/11 · 17:32 → 06:32 | Entrada aberta e saída órfã | Par de 780 min com aviso, pendência 238 + 50 min |
+| col155 · 25/10 · 17:28 → 06:29 | Entrada aberta e saída órfã | Par de 781 min com aviso, pendência 242 + 47 min |
+| col155 · 01/11 · 17:29 → 06:31 | Entrada aberta e saída órfã | Par de 782 min com aviso, pendência 241 + 49 min |
+| col155 · 15/11 · 17:29 → 06:32 | Entrada aberta e saída órfã | Par de 783 min com aviso, pendência 241 + 50 min |
+| col155 · 22/11 · 17:30 → 06:28 | Entrada aberta e saída órfã | Par de 778 min com aviso, pendência 240 + 46 min |
+| col155 · 29/11 · 17:28 → 06:29 | Entrada aberta e saída órfã | Par de 781 min com aviso, pendência 242 + 47 min |
+
+### Inversões do aval TETO-VIRA-AVISO-1712-1805
+
+| Caso | Antes | Depois |
+|---|---|---|
+| col879, com o papel das batidas declarado na fixture | Candidata de 1.287 min recusada | Fecha com aviso sobre 780 min. Papel da entrada em produção [nao verificado]. `app/ponto/tests/test_h_portao_teto_do_dia.py:23` |
+| Col129 A | Par de 780 min separado | Fecha com aviso sobre 732 min. `app/ponto/tests/test_col129_par_separado_pelo_teto.py:36` |
+| Col129 E | Par de 918 min separado, com registro no C9 | Fecha com aviso sobre 780 min. `app/ponto/tests/test_col129_par_separado_pelo_teto.py:69` |
+| Col129 F | Entrada aberta e órfã reconhecidas entre instâncias | Um aviso para o par fechado mesmo com cópias das duas pontas. A prova de troca real de vínculo fica [nao verificado]. `app/ponto/tests/test_col129_par_separado_pelo_teto.py:84`, `app/ponto/tests/test_teto_vira_aviso.py:131` |
+| L-115 no O68b | Candidata posicional recusada pelo teto de 720 min | Fecha com aviso de 752 min. `app/ponto/tests/test_saida_pela_posicao_entre_turnos.py:249` |
+| Pino A6 | Esperava turno aberto e zero trabalhado | Cobra par fechado de 1.020 min, aviso sobre 960 min e 1.020 min trabalhados. A execução pelo motor fica [nao verificado]. `app/ponto/tests/test_o280_bateria_da_lei.py:2248` |
+| Cadastro x Realidade | Mostrava o par separado | Mostra a jornada fechada para conferência. O cadastro corrigido continua tirando a linha. Os testes de dono BATIDA agora têm uma entrada realmente sem saída. Execução Django [nao verificado]. `app/ponto/tests/test_col129_teto_vira_lista.py:71`, `app/ponto/tests/test_col129_teto_vira_lista.py:211`, `app/ponto/tests/test_col129_teto_vira_lista.py:250` |
+
+Os demais REDs de mudança cobrem o cadastro de 23 h que antes admitia 26 h + 1 min, a pausa deslocada que agora carimba só a saída aceita e o O95 que fecha a candidata de 750 min sobre teto de 720 min após a batida posterior. O feriado sintético é previsto na escala e cobra aviso, pendência visível e zero HE automática pelas pontas [nao verificado]. `app/ponto/tests/test_teto_vira_aviso.py:49`, `app/ponto/tests/test_teto_vira_aviso.py:81`, `app/ponto/tests/test_teto_vira_aviso.py:93`, `app/ponto/tests/test_teto_vira_aviso.py:211`
+
+Os controles passaram na base e na cópia em memória. Incluem 26 h exatas e 26 h + 1 min sem marcos, saída esquecida seguida de nova entrada, plantão 12×36 com pausa na madrugada, L-084, par dentro do teto e recusas da absorção. A lista nominal por colab, dia e valor para o DP antes do pouso fica [nao verificado]. `app/ponto/tests/test_teto_vira_aviso.py:39`, `app/ponto/tests/test_teto_vira_aviso.py:57`, `app/ponto/tests/test_teto_vira_aviso.py:67`, `app/ponto/tests/test_col129_par_separado_pelo_teto.py:56`, `app/ponto/tests/test_col129_par_separado_pelo_teto.py:77`, `app/ponto/tests/test_col129_par_separado_pelo_teto.py:96`, `app/docs/PROMPTS.md:3975`
+
+### Mutantes
+
+**1. Teto diário volta a cortar no fluxo.** Falha na geometria da pausa deslocada. Um par simples pode ser recuperado pelo O68b, por isso a pausa é a prova desse sítio. `app/ponto/tests/test_teto_vira_aviso.py:87`
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1432,5 +1432,7 @@
+             if cur is not None:
+                 dur_s = (b.timestamp - cur["entrada"].timestamp).total_seconds()
+-                if _excede_envelope_de_fecho(dur_s):
++                marcos_do_fecho = (marcos_por_dia or {}).get(timezone.localdate(cur["entrada"].timestamp))
++                if (_excede_envelope_de_fecho(dur_s)
++                        or dur_s > _teto_s_da_jornada(marcos_do_fecho, ENVELOPE_FECHO_SEGUNDOS)):
+                     turnos.append(_mk(cur, None, _vespera(cur), cont_max_s))
+                     turnos.append(_mk({"entrada": None, "batidas": [b]}, b, _vespera(None, b), cont_max_s))
+```
+
+**2. Teto diário volta a cortar no O68b.** Falha no fecho da candidata posicional. `app/ponto/tests/test_saida_pela_posicao_entre_turnos.py:253`
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1070,5 +1070,5 @@
+         # A recusa já decidida na absorção conserva a guarda anterior para essa candidata.
+         recusada_na_absorcao = (id(t.entrada), id(_sai)) in separadas_na_absorcao
+-        if _excede_envelope_de_fecho(dur_s) or ((not do_dia or recusada_na_absorcao) and dur_s > teto_s):
++        if _excede_envelope_de_fecho(dur_s) or (dur_s > teto_s):
+             i += 1
+             continue
+```
+
+**3. Teto diário volta a cortar no O95.** Falha no fecho da pausa sem volta após o fato posterior. `app/ponto/tests/test_teto_vira_aviso.py:99`
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1163,5 +1163,5 @@
+             out.append(t)
+             continue
+-        if _excede_envelope_de_fecho(dur_s) or (not do_dia and dur_s > teto_s):
++        if _excede_envelope_de_fecho(dur_s) or dur_s > teto_s:
+             out.append(t)
+             continue
+```
+
+**4. Remove o corte de 26 h.** Falha nas duas recusas de 26 h + 1 min. `app/ponto/tests/test_teto_vira_aviso.py:46`, `app/ponto/tests/test_teto_vira_aviso.py:53`
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -379,5 +379,5 @@
+ 
+ def _excede_envelope_de_fecho(dur_s):
+-    return dur_s > ENVELOPE_FECHO_SEGUNDOS
++    return False
+ 
+ 
+```
+
+**5. Carimba antes de aceitar a borda.** Falha porque a ida ao intervalo recebe o carimbo. `app/ponto/tests/test_teto_vira_aviso.py:89`
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1432,4 +1432,8 @@
+             if cur is not None:
+                 dur_s = (b.timestamp - cur["entrada"].timestamp).total_seconds()
++                marcos = (marcos_por_dia or {}).get(timezone.localdate(cur["entrada"].timestamp))
++                teto_s, do_dia = _teto_da_jornada(marcos, ENVELOPE_FECHO_SEGUNDOS)
++                if do_dia:
++                    _declara_excesso_do_teto(cur["entrada"], b, marcos, teto_s, dur_s)
+                 if _excede_envelope_de_fecho(dur_s):
+                     turnos.append(_mk(cur, None, _vespera(cur), cont_max_s))
+@@ -1471,8 +1475,4 @@
+                     turnos.append(_mk({"entrada": None, "batidas": [b]}, b, _vespera(None, b), cont_max_s))
+                     continue
+-                marcos = (marcos_por_dia or {}).get(timezone.localdate(cur["entrada"].timestamp))
+-                teto_s, do_dia = _teto_da_jornada(marcos, ENVELOPE_FECHO_SEGUNDOS)
+-                if do_dia:
+-                    _declara_excesso_do_teto(cur["entrada"], b, marcos, teto_s, dur_s)
+                 cur["batidas"].append(b)
+                 turnos.append(_mk(cur, b, _vespera(cur), cont_max_s))
+```
+
+**6. Leitor volta a exigir turno aberto.** Falha na contagem do aviso do col129. `app/ponto/tests/test_col129_par_separado_pelo_teto.py:42`
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -192,5 +192,5 @@
+     out, vistos = [], set()
+     for t in turnos:
+-        if t.aberto or t.entrada is None or t.saida is None:
++        if not t.aberto or t.entrada is None or t.saida is None:
+             continue
+         carimbo = getattr(t.saida, '_excesso_do_teto', None)
+```
+
+**7. Publica aviso em L-084.** Falha porque o par com as duas pontas distantes passa a aparecer na lista. `app/ponto/tests/test_col129_par_separado_pelo_teto.py:61`
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -173,11 +173,4 @@
+     """Registra na saída do par aceito os marcos e o teto usados pelo juiz."""
+     if dur_s <= teto_s:
+-        return
+-    from ponto.motor_calculo_v2 import MotorBase
+-
+-    # L-084: o cadastro não descreve o dia quando as duas pontas se afastam.
+-    limite = MotorBase.CADASTRO_NAO_DESCREVE_MIN
+-    if (_dist_marco(entrada.timestamp, [marcos[0]]) > limite
+-            and _dist_marco(saida.timestamp, [marcos[1]]) > limite):
+         return
+     saida._excesso_do_teto = (entrada, marcos, teto_s, dur_s)
+```
+
+**8. Deduplica por instância.** Falha porque as cópias do mesmo par passam a produzir dois avisos. `app/ponto/tests/test_col129_par_separado_pelo_teto.py:94`
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -199,7 +199,8 @@
+         entrada, marcos, teto_s, vao_s = carimbo
+         par = (_k(t.entrada), _k(t.saida))
+-        if _k(entrada) != par[0] or par in vistos:
++        instancias = (id(t.entrada), id(t.saida))
++        if _k(entrada) != par[0] or instancias in vistos:
+             continue
+-        vistos.add(par)
++        vistos.add(instancias)
+         out.append({'data_turno': t.data_turno, 'entrada': t.entrada, 'saida': t.saida,
+                     'hi': marcos[0], 'hf': marcos[1],
+```
 
 ## 17/12 18:58 · sessao 7e1e4d7deb86 · FOLHA-ESTRATIFICA-1712-1845 · censo · origem=Code
 
@@ -2178,98 +2357,4 @@ Preservar os selos de dia da véspera, absorção, piso e realizado longo. O cen
 
 [truncado em 20000 de 35549 caracteres]
 
-## 17/12 18:08 · sessao 12408333d26f · BO-[nome]-DESTRAVA · leitura · origem=Code
-
-RESUMO: achado | proximo: aplicar m03, m04 e m05 separadamente | onde: app/folha/retrato_folha.py:987
-
-Os três diffs passaram em `git apply --check` na cópia local. Confirmei as falhas abaixo com as mutações só em memória. Os quatro blobs conferem com `x_0_delta.txt`. A identidade do commit completo fica [nao verificado]. `app/folha/portas_retencao.py:289`, `app/folha/retrato_folha.py:1132`, `app/colaboradores/views.py:1076`, `app/folha/tests/test_bo_deise_destrava.py:357`, `app/chamados/tests/e4_catracas.py:8`
-
-### c6_m03
-
-Reexibe o botão e a orientação de plano de folgas para uma data trancada depois da lavra, quando a competência ainda não foi entregue. `app/folha/portas_retencao.py:289`, `app/folha/retrato_folha.py:1058`
-
-```diff
-diff --git a/app/folha/portas_retencao.py b/app/folha/portas_retencao.py
---- a/app/folha/portas_retencao.py
-+++ b/app/folha/portas_retencao.py
-@@ -289,9 +289,7 @@
-         entregue = competencia_entregue(colab.empresa_id, *competencia)
-     trancadas = {dia for dia in candidatas_a_resposta if carga.dia_trancado(colab, dia)}
-     for dia, plano in planos.items():
--        if dia in trancadas:
--            resultados[dia] = ((), 'competencia_trancada', False)
--        elif entregue:
-+        if entregue:
-             resultados[dia] = ((), 'competencia_entregue', False)
-         elif pode_abrir(plano['tela']):
-             resultados[dia] = ((plano,), 'com_botao', False)
-```
-
-Caíram `test_trancada_depois_da_lavra_perde_o_botao_e_a_orientacao` e `test_trancada_depois_da_lavra_com_colaborador_isento`, ambos ao encontrar o botão na lista que deveria estar vazia. `app/folha/tests/test_bo_deise_destrava.py:350`, `app/folha/tests/test_bo_deise_destrava.py:357`, `app/folha/tests/test_bo_deise_destrava.py:364`
-
-### c6_m04
-
-Omite de “O que destrava” os rótulos que vêm dos botões autorizados quando o resumo usa as orientações de folga, tanto na gaveta quanto na leitura sem `dias_vigentes`. `app/folha/retrato_folha.py:1132`, `app/folha/retrato_folha.py:1138`
-
-```diff
-diff --git a/app/folha/retrato_folha.py b/app/folha/retrato_folha.py
---- a/app/folha/retrato_folha.py
-+++ b/app/folha/retrato_folha.py
-@@ -1132,15 +1132,10 @@
-     if dias_vigentes is not None and any('orientacoes' in dia for dia in dias_vigentes.values()):
-         rotulos = [rotulo for dia in dias_vigentes.values() for rotulo in dia.get('orientacoes', ())]
--        rotulos.extend(porta['rotulo'] for porta in portas_visiveis or ()
--                       if not (porta['tela'] == 'plano_folgas'
--                               and 'orientacoes' in dias_vigentes.get(porta.get('data'), {})))
-         _destrava = ' · '.join(dict.fromkeys(rotulos))
-     elif dias_vigentes is None and (folgas := folgas_do_mes_gravadas(linha)):
-         rotulos = [DEFINIR_FOLGA_DO_MES]
--        rotulos.extend(porta['rotulo'] for porta in portas_visiveis or ()
--                       if not (porta['tela'] == 'plano_folgas' and porta.get('data') in folgas))
-         if datas_de_resposta_gravadas(linha):
-             rotulos.append(DESTRAVA['colab'])
-         _destrava = ' · '.join(dict.fromkeys(rotulos))
-     elif portas_visiveis is not None:
-         _destrava = texto_das_portas(portas_visiveis)
-```
-
-Caíram `test_linha_mista_mantem_resposta_na_data_devida_quando_admin_pode_validar` e `test_so_o_dia_aberto_oferece_acao_quando_o_outro_tranca` pela ausência de `Validar no fio` no resumo. `app/folha/tests/test_bo_deise_destrava.py:289`, `app/folha/tests/test_bo_deise_destrava.py:406`
-
-### c6_m05
-
-Repete rótulos iguais em “O que destrava” ao remover a deduplicação dos dois ramos que montam o resumo de folga. `app/folha/retrato_folha.py:1137`, `app/folha/retrato_folha.py:1144`
-
-```diff
-diff --git a/app/folha/retrato_folha.py b/app/folha/retrato_folha.py
---- a/app/folha/retrato_folha.py
-+++ b/app/folha/retrato_folha.py
-@@ -1134,14 +1134,14 @@
-         rotulos.extend(porta['rotulo'] for porta in portas_visiveis or ()
-                        if not (porta['tela'] == 'plano_folgas'
-                                and 'orientacoes' in dias_vigentes.get(porta.get('data'), {})))
--        _destrava = ' · '.join(dict.fromkeys(rotulos))
-+        _destrava = ' · '.join(rotulos)
-     elif dias_vigentes is None and (folgas := folgas_do_mes_gravadas(linha)):
-         rotulos = [DEFINIR_FOLGA_DO_MES]
-         rotulos.extend(porta['rotulo'] for porta in portas_visiveis or ()
-                        if not (porta['tela'] == 'plano_folgas' and porta.get('data') in folgas))
-         if datas_de_resposta_gravadas(linha):
-             rotulos.append(DESTRAVA['colab'])
--        _destrava = ' · '.join(dict.fromkeys(rotulos))
-+        _destrava = ' · '.join(rotulos)
-     elif portas_visiveis is not None:
-         _destrava = texto_das_portas(portas_visiveis)
-         fio = FIO_DO_CARTORIO.get(fio_da_linha(linha))
-```
-
-Caiu `test_linha_mista_mantem_resposta_na_data_devida_quando_admin_pode_validar`. As duas portas produzem duas ocorrências de `Validar no fio` no resumo, cuja asserção espera uma. `app/folha/tests/test_bo_deise_destrava.py:287`, `app/folha/tests/test_bo_deise_destrava.py:289`
-
-### c6_m07
-
-Deixa passar `Sem porta` ou `Sem leitura` para uma data de folga quando a marca já consta da foto gravada. `app/folha/retrato_folha.py:987`, `app/templates/folha/_retrato_o_que_fazer.html:47`
-
-O retorno que o anexo queria introduzir já é o da cópia, então o mesmo m07 produz um diff vazio. Ao inserir cada marca só na foto em memória, confirmei que a gaveta a recebe em `retrato_linha` e que a data mantém um único estado vigente, `com_botao`. `app/folha/retrato_folha.py:989`, `app/folha/retrato_folha.py:1043`, `app/folha/retrato_folha.py:1055`, `app/colaboradores/views.py:1088`
-
-`test_fio_nada_com_folga_tem_um_estado_na_gaveta_e_na_sonda` passou na cópia. A lavra atual já exclui a marca quando grava `folga_do_mes`, e o teste usa essa foto recém-lavrada. Inserir `FOLGA` em `dias_sem_porta` antes de abrir a gaveta faria a asserção da linha 417 cair na própria base. `app/folha/fora_da_folha.py:265`, `app/folha/tests/test_bo_deise_destrava.py:409`, `app/folha/tests/test_bo_deise_destrava.py:417`
-
-_3928 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3929 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

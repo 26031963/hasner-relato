@@ -9454,6 +9454,11 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 18:52 colhido UI-SETAS-CLASSE construtor_s10/r.rc (18:52 rc=0): 1 linha no juiz e 3 testes; 30 mutantes na lista; commit b7de2229f
 - 18:54 colhido NOTURNO-NAO-APURADO teto_1820/r.rc (18:53 rc=0): turno que cruza muda 19, 23 e 24 pessoas nas comps 10 a 12 (1.283, 608 e 910 min de saida antecipada); nos que nao cruzam 84 a 89 pessoas, fora do alcance do aval; lei: no topo
 - 18:58 colhido FOLHA-ESTRATIFICA-1712-1845 estrat_1/r.rc (18:58 rc=1): roteiro entregue, lancador quebrou na extracao; roteiro extraido a mao e rodando na sombra
+- 19:04 volta_n9 morreu as 18:14 sem rc (parou em TESTES, nenhum processo vivo); relancada so a volta e o verificador (lanca2.sh), viva_n9 ja verde 18:14
+- 19:05 juncao_1905: a 3b (aeebd31de) junta sem conflito com a main 21d230c64 e com a SELOS n9 7399ba265 (merge-tree rc=0 nas duas); contagem de mutantes por dia em mutantes_por_dia.sh: 17/12 = 539 ate 19:05 (458 na medida das 17:45)
+- 19:06 colhido MOTOR-LE-O-TURNO construtor_t1/r.rc (19:05 rc=0): cura em turnos.py, teto_na_lista.py e cadastro_realidade.py, 10 domingos como RED, 8 mutantes; commit 7064edf7f
+- 19:06 obra encerrada sem pouso (FOLHA-ESTRATIFICA-1712-1845 item 2); a classe_1815 seguiu para a estratificacao em logs/FOLHA-ESTRATIFICA-1712-1845/estrat_1
+- 19:07 colhido BO-[nome]-DESTRAVA volta_c9/r.rc (19:07 rc=0): volta verde, verificador c9 segue na cadeia
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
