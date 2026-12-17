@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 00:34** · publicado em **17/12/2026 00:34** (UTC-3)
+> Ultima resposta processada: **17/12/2026 00:40** · publicado em **17/12/2026 00:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 00:40 · sessao 2367ce86d433 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 0 | proximo: testar com a porta real e exigir o retorno do juiz no laço | onde: bin/tests/test_rc_sem_colher.sh:1088
+
+### BLOQUEIA
+
+1. **A pergunta ausente foi curada. A porta falsa ainda muda o veredito dos casos 20 e 21.** A fixture agora cria `r.q.md` e o duplo exige leitura. Uma entrada concreta é `CODEX_TIMEOUT=0` no ambiente do selo. A ACORDA repassa a variável, o duplo produz `FIM 0` e a porta real recusa com `rc=2`, derrubando a asserção de `FIM 0` dos dois casos. [bin/tests/test_acorda.sh:87] [bin/tests/test_acorda.sh:125] [bin/acorda.py:353] [bin/codex_pergunta.sh:159] [bin/tests/test_acorda.sh:885] [bin/tests/test_acorda.sh:933]
+
+2. **As duas esperas ainda podem dar verde sem o juiz do laço ler o zero.** Se a entrada ficar suspensa logo após escrever em `consultas`, o produtor pode publicar antes da primeira leitura, como no laudo anterior. O `sleep 1` continua antes da publicação. Se a segunda consulta registrar a partida e for interrompida pelo teto de 4 s antes de ler o recibo, os casos aceitam a contagem de duas e a ausência da obra na saída. Se o produtor atrasar até depois do teto, só há uma consulta e os dois controles podem ficar vermelhos. [bin/tests/test_rc_sem_colher.sh:911] [bin/tests/test_rc_sem_colher.sh:1057] [bin/tests/test_rc_sem_colher.sh:1064] [bin/tests/test_rc_sem_colher.sh:1073] [bin/tests/test_rc_sem_colher.sh:1088] [bin/disjuntor.py:3929] [bin/rc_sem_colher.py:1177] [nao verificado]
+
+**Força dos mutantes.** O delta preserva os mutantes. A nova contagem pode dar uma falsa morte a `encadeado-desligado-espera` quando o produtor atrasa e só há uma consulta. O executor do mutante aceita qualquer falha do caso como morte. [x_so_a_cura.patch:19] [bin/tests/test_rc_sem_colher.sh:1065] [bin/tests/test_rc_sem_colher.sh:1353] [bin/tests/test_rc_sem_colher.sh:1495]
+
+Execução dos casos e mutantes e ocorrência em produção **[nao verificado]**.
+
+## 17/12 00:39 · sessao 2b70aba93591 · COBPARC-FUROS-LEITOR-PARCIAL · leitura · origem=Code
+
+RESUMO: achado | proximo: decidir como materializar a candidata limpa em copia | onde: bin/commit_msg.sh:33
+
+1. **Ambos alcançam commits de merge em cópia.** O hook dispara com `MERGE_HEAD`, em toda worktree, sem testar a branch. Cobra primeiro `APROVA-DIFF` se o diff traz `bin/` ou migrations (rc 5). Depois, em mão única, B3 armado recusa (rc 3). O aval de 29/11 registrou o recorte por primeiro pai `main`, mas o hook lido não o aplica. `bin/commit_msg.sh:2–5,33–41` · `bin/disjuntor.py:2395–2417,2492–2499,2588` · `app/docs/PROMPTS.md:3302`
+
+2. **LACUNA.** A lei manda juntar em cópia e pousar a árvore que a inteira certificou, com `cmp` antes do commit. A skill documenta que rebase, cherry-pick e commit comum ficam fora dessa cobrança. Permissão ou proibição geral de squash, rebase ou cherry-pick **para montar essa candidata** [nao verificado]. Há aval nominal de squash na CATRACA. `app/docs/LEIS.md:135` · `.claude/skills/raias-e-pouso/SKILL.md:41–47` · `.claude/skills/codex-e-agentes/SKILL.md:35` · `app/docs/PROMPTS.md:3539`
+
+   - **Junção sem commit em cópia, para `pre-opus`.** Custo: a foto só incorpora mudanças em `app/`, a certificação de pouso exige cópia limpa e a foto alcançável sem `OBRA:` impede a soltura automática do B3 se tiver a mesma árvore. `bin/suite.sh:578–582,607–636,790–795` · `bin/disjuntor.py:1550–1558`
+   - **Commit de ensaio de um pai em cópia limpa, se decidido para o caso.** Custo: provar por `cmp` que reproduz a junção e manter o vínculo da árvore com `OBRA:`. A pista confere o SHA da candidata. `.claude/skills/raias-e-pouso/SKILL.md:41–42` · `bin/disjuntor.py:1523–1533` · `bin/pista_certifica.sh:54–56`
+
+3. **O merge na main continua julgado.** O hook passa o `write-tree` do índice. Na soltura vinculada por ACHADO, **`bin/disjuntor.py:2427`** compara a árvore gravada com a aprovada, fora de `app/docs/`. O `APROVA-DIFF` recalcula `HEAD → árvore gravada`, com a mesma exclusão, e exige o digest no laudo de cada obra. `bin/commit_msg.sh:20,39` · `bin/disjuntor.py:2427–2434,2488–2499,2559,2573–2578`
 
 ## 17/12 00:34 · sessao 1b421d70b838 · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -801,34 +828,4 @@ RESUMO: bloqueia 7 | fila 4 | proximo: corrigir a candidata e reconferir antes d
 
 4. **Fechar a evidência de aceite.** O recorte fornecido registra `cand=0 base=1 vivos=0`. O relato fornecido declara a volta inválida e situa as fixtures sob diretórios atingidos pelo ignore. O caminho efetivo dessas execuções, a suíte completa da candidata final, o `LANCADO > 0` real em mão única com hora, SHA e PID, e a medida posterior ficam [nao verificado]. A régua anterior fornecida é de 276 turnos e 1,208 ponto de `%COTA` em 99 min. [x_red.txt:19] [x_relatorio.md:3] [.gitignore:53] [bin/tests/test_colher_rc.sh:6] [bin/tests/test_rito.sh:32] [nao verificado]
 
-## 16/12 23:33 · sessao e45fa71bcb61 · TESTE-RETRATADA-INTERMITENTE · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 2 | proximo: alinhar docstring | onde: app/core/tests/test_contract_fuso_uma_fonte.py:21
-
-**BLOQUEIO 0**
-
-- **Fuso.** Continua caindo com `America/Sao_Paulo` fixo. Antes e agora a prova compara `BRT_TZ` com `Pacific/Kiritimati`. A candidata acrescenta a checagem de identidade de `Marcacoes`. A sonda anexada registra base 3 falhas, candidata 0 e mutante 5, incluindo a falha de identidade. Runner Django [nao verificado]. `x_diff.patch:20` `x_red.txt:1` `x_relatorio.md:5` `app/core/tests/test_contract_fuso_uma_fonte.py:81`
-- **Processo.** O alias isolado fica fora de `sys.modules`. O corpo do espelho consulta o cache de `ZoneInfo` e não registra fonte nem conecta signal diretamente. `override_settings` dispara `setting_changed` na entrada e na saída. Efeitos efetivos dos receptores sobre `TZ` e caches, e mudanças internas no ReportLab [nao verificado]. `app/core/tests/test_contract_fuso_uma_fonte.py:78` `app/relatorios/pdf_espelho.py:14` `app/relatorios/pdf_espelho.py:38`
-- **Produção.** O `[]` da sonda vem do `isinstance` do teste. O PDF instancia `Marcacoes` e desenha os pares diretamente. Ocorrência em produção [nao verificado]. `app/ponto/tests/test_retratada_um_jeito.py:24` `app/ponto/tests/test_retratada_um_jeito.py:111` `app/relatorios/pdf_espelho.py:595` `app/relatorios/pdf_espelho.py:157`
-
-**FILA 2**
-
-1. **Docstring.** A do arquivo promete conferir a hora impressa. A do método descreve a constante, e as mensagens correspondem às duas asserções. `app/core/tests/test_contract_fuso_uma_fonte.py:21` `app/core/tests/test_contract_fuso_uma_fonte.py:76` `app/core/tests/test_contract_fuso_uma_fonte.py:85`
-2. **Ordem em `app/`.** `test_juiz_unico_eventos` reimporta módulos com restauração e importa `escala.alimentacao` dentro do `patch.dict`. Se for a primeira carga, a referência pode ficar no pacote após a saída do patch. Queda de vizinho [nao verificado]. O A16 restaura `sys.modules` em `finally`, e a troca de `leitor_celula` no C11 fica dentro do patch de apoio. Outro `reload` direto em Python em `app/` não apareceu na busca. `app/ponto/tests/test_juiz_unico_eventos.py:151` `app/ponto/tests/test_juiz_unico_eventos.py:167` `app/core/tests/test_contract_direcao_a16.py:149` `app/core/tests/test_contract_direcao_a16.py:167` `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:538` `app/chamados/tests/e3_lu3_apoio.py:167`
-
-O blob do teste confere com o índice da candidata. O commit completo [nao verificado]. `x_diff.patch:17` [nao verificado]
-
-## 16/12 23:32 · sessao 76b8db2a2418 · PAR-PELO-TURNO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: registrar no topo do RELATO o pedido de ! da dobra legada e completar os destinos dos itens 4–6 | onde: x_texto_corrigido.md:7
-
-**Itens 1–3. A cura do núcleo cabe na lista.** O item 1 reproduz os sítios do aval. O hash do arquivo do motor coincide com o blob de origem do patch. A identidade do commit completo está [nao verificado]. No item 2, a chave da cópia provisória deve receber `not autorizado`. As duas guardas podem lê-la com padrão `True`, preservando as assinaturas. Isso cala a medição provisória quando há autorização e conserva o alerta definitivo com recusa ou silêncio, quando passa do teto. A execução do R8 está [nao verificado]. `x_texto_corrigido.md:2` · `x_texto_corrigido.md:3` · `x_aval.txt:1` · `x_diff_motor_19a2.patch:2` · `app/ponto/motor_calculo_v2.py:2036` · `app/ponto/motor_calculo_v2.py:2094` · `app/ponto/motor_calculo_v2.py:3392` · `app/ponto/tests/test_ramo2b_turno_que_cruza.py:129`
-
-No item 3, a saída antecipada da passagem `he_por_jornada` tira a primeira escrita por par. A escrita consolidada cabe em `3152–3169`, sob o juiz positivo, inclusive com um só par ou sem janela noturna unida. Explicite que a unidade da dobra é o **dia julgado**. A chave atual do grupo inclui a identidade da jornada, de modo que uma chamada por grupo pode repetir a materialização se dois grupos tiverem o mesmo dia. A ocorrência desse caso na população dada está [nao verificado]. `x_texto_corrigido.md:4` · `x_aval_v2.txt:1` · `app/docs/LEIS.md:115` · `app/docs/LEIS.md:119` · `app/ponto/motor_calculo_v2.py:3151` · `app/ponto/motor_calculo_v2.py:3504`
-
-- **Item 4 — vermelho no destino.** Manter a guarda nesta volta cabe no aval. A sonda reporta zero pessoas com a cláusula ligada nas quatro datas e nos dois sindicatos consultados. Dinheiro errado já exportado e alcance fora desse recorte estão [nao verificado]. Corrija a baixa para registrar a saída no **RELATO e no BACKLOG**, com correção de cadastro ou lista ao DP se a condição sobre dinheiro exportado se confirmar. Se aparecer folga-feriado 12x36 com a cláusula ligada, a lacuna sobre o desbloqueio sobe ao Ronald com `motor_calculo_v2.py:1792–1795` e o motivo. `x_texto_corrigido.md:5` · `x_laudo_tres_trechos.md:3` · `x_laudo_tres_trechos.md:5` · `CLAUDE.md:233` · `CLAUDE.md:238` · `app/ponto/motor_calculo_v2.py:1792`
-- **Item 5 — vermelho por deixar parte do ponto sem destino.** Para o 12x36 sem C9 e com CCT ligada, vincule `regras.py:425–438` ao mesmo encaminhamento do item 4. Para os ciclos do item 6, inclua `regras.py:440–457` na conferência do leitor. Esse trecho ainda deriva a noturna da dobra nos caminhos sem C9, e trocar só `dia_pago.py:154–160` deixa essa derivação ativa. `x_texto_corrigido.md:6` · `app/ponto/calculador/regras.py:425` · `app/ponto/calculador/regras.py:440` · `app/ponto/services/dia_pago.py:154` · `app/docs/LEIS.md:115`
-- **Item 6 — vermelho. A linha fora da lista já é identificável.** No Comercial, `:3949` grava a dobra por par, e o fechamento do motor agrupa apenas `resultado.periodos`, deixando os pares de folga em `periodos_ft`. O caso de regra com 90 minutos diurnos num par e 420 noturnos com 60 de suprimido no outro dá **450 de dobra, dos quais 420 noturnos**. Somar as dobras gravadas separadamente dá 450, dos quais **360 noturnos**. Para fechar esse caminho com uma única conta de origem, é preciso suprimir a escrita em `:3949` para os pares que serão consolidados e incluir os pares de folga na consolidação. O texto já manda parar nesse ponto e entregar o restante. Falta nomear agora a dependência em `lei:` no topo do RELATO, com linha e motivo, e encaminhar a cura do outro motor a uma fatia da própria obra ou à obra dona já registrada, conforme o V2. Pagamento duplicado em produção [nao verificado]. `x_texto_corrigido.md:7` · `x_aval.txt:1` · `x_aval_v2.txt:1` · `app/ponto/motor_calculo_v2.py:3053` · `app/ponto/motor_calculo_v2.py:3949` · `app/ponto/motor_calculo_v2.py:4007` · `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:54`
-- **Item 7 — o núcleo independente pode seguir.** A vigência fica com a juíza existente, inclusive para a geradora encerrada. A segunda aprovação volta a levantar `ValueError`. A aceitação das rubricas novas depende da dobra corrigida e da conferência dos consumidores. A garantia até a lavra continua exigindo teste concorrente reproduzível. A cópia tem releitura sob trava e um teste com intercalação por mock. A prova em duas transações, a matriz de isolamento, ruff, mypy e o impacto nas competências 09 e 11 estão [nao verificado]. `x_texto_corrigido.md:8` · `x_aval_v2.txt:1` · `app/escala/alimentacao.py:284` · `app/ponto/services/fechamento.py:389` · `app/ponto/services/fechamento.py:1387` · `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:243` · `app/folha/tests/test_porta_folha.py:58` · `x_avais_motor.txt:7`
-
-_3479 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3481 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
