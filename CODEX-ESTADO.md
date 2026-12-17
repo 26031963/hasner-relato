@@ -1,7 +1,249 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 21:32** · publicado em **16/12/2026 21:35** (UTC-3)
+> Ultima resposta processada: **16/12/2026 21:38** · publicado em **16/12/2026 21:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 21:38 · sessao 9b2674c6065f · O10-D-PERMUTA-RECIPROCA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar RED-CERTO e suíte em PostgreSQL | onde: app/ponto/tests/test_o10d_permuta_reciproca.py:184
+
+- `trocar_plantao` perdeu `permuta_id` e recusa `CartaPermuta` com indicação de `permutar_plantoes`. O teste cobre cartas aprovadas do mesmo grupo e de grupos diferentes, com checagem de escritas, trilhas e callbacks. [celula.py:799](/home/ronald/wt-codex-o10-d-permuta-reciproca-213401/app/ponto/portas/celula.py:799) · [test_o10d_permuta_reciproca.py:578](/home/ronald/wt-codex-o10-d-permuta-reciproca-213401/app/ponto/tests/test_o10d_permuta_reciproca.py:578) [nao verificado]
+- `editar_dia` e `permutar_plantoes` compartilham a comparação de origem, `trabalha`, DNA atual e escala geradora. A permuta também consulta a trilha para detectar reedição posterior, inclusive quando o novo DNA coincide com o cadastro atual. Os testes cobrem a repetição intacta, o DNA desatualizado e a reedição por outro autor. [celula.py:644](/home/ronald/wt-codex-o10-d-permuta-reciproca-213401/app/ponto/portas/celula.py:644) · [celula.py:1165](/home/ronald/wt-codex-o10-d-permuta-reciproca-213401/app/ponto/portas/celula.py:1165) · [test_o10d_permuta_reciproca.py:170](/home/ronald/wt-codex-o10-d-permuta-reciproca-213401/app/ponto/tests/test_o10d_permuta_reciproca.py:170) [nao verificado]
+- `registrar` usa a limpeza existente para recolher o upload deste ato quando falha o `INSERT` ou a trilha. Cada falha é testada com storage próprio, conferindo a linha, a trilha e o conteúdo do arquivo anterior. [carta_permuta.py:9](/home/ronald/wt-codex-o10-d-permuta-reciproca-213401/app/ponto/portas/carta_permuta.py:9) · [test_carta_permuta.py:80](/home/ronald/wt-codex-o10-d-permuta-reciproca-213401/app/ponto/tests/test_carta_permuta.py:80)
+- Isolei os subcasos de carta inválida com rollback próprio. Fixei em 03/12 a data do substituto no teste de rollback e no comentário. [test_o10d_permuta_reciproca.py:351](/home/ronald/wt-codex-o10-d-permuta-reciproca-213401/app/ponto/tests/test_o10d_permuta_reciproca.py:351) · [test_o10d_permuta_reciproca.py:643](/home/ronald/wt-codex-o10-d-permuta-reciproca-213401/app/ponto/tests/test_o10d_permuta_reciproca.py:643) [nao verificado]
+
+Os quatro arquivos compilaram e `git diff --check` passou. Com dependências simuladas em memória, reproduzi os três defeitos na base, conferi a cura e reproduzi cada defeito com seu mutante. A suíte Django, o RED-CERTO em PostgreSQL e a regressão O10-B ficam [nao verificado]. [config/settings/ci.py:6](/home/ronald/wt-codex-o10-d-permuta-reciproca-213401/app/config/settings/ci.py:6) [nao verificado]
+
+### Mutantes
+
+Os três diffs passaram em `git apply --check` sobre a cura.
+
+**M1** remove a recusa pública. Na simulação, os dois pares chegaram à escrita e ao agendamento. Tamanho de `celula.py` em bytes, 115368 → 114994. [celula.py:823](/home/ronald/wt-codex-o10-d-permuta-reciproca-213401/app/ponto/portas/celula.py:823)
+
+```diff
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -819,11 +819,4 @@
+     dentro do atomic, ANTES de o 2o lado ser recusado e o par desfeito.
+     """
+-    from ponto.models import CartaPermuta
+-
+-    if isinstance(ausencia_cedente, CartaPermuta) or isinstance(ausencia_substituto, CartaPermuta):
+-        if barrados is not None:
+-            barrados.append({'dias': 0, 'de': None, 'ate': None,
+-                             'texto': 'troca de plantao: CartaPermuta deve passar por permutar_plantoes'})
+-        return 'recusada'
+     return _trocar_plantao(ausencia_cedente, ausencia_substituto, autor=autor, motivo=motivo, agora=agora,
+                           barrados=barrados, apesar_da_lavra=apesar_da_lavra, rabo_adiado=rabo_adiado)
+```
+
+**M2** restaura o `igual` da base. Na simulação, o DNA desatualizado e a reedição posterior voltaram a dar `igual`. Tamanho de `celula.py` em bytes, 115368 → 114740. [celula.py:1165](/home/ronald/wt-codex-o10-d-permuta-reciproca-213401/app/ponto/portas/celula.py:1165)
+
+```diff
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -1163,26 +1163,15 @@
+             if _locais:
+                 raise _PermutaRecusada(None)
+-            trilha_pk = LogAuditoria.objects.filter(
+-                acao='permutar_plantoes', valor_depois__carta_modelo='CartaPermuta',
+-                valor_depois__permuta_id=_pid, valor_depois__cartas=_pks,
+-            ).order_by('-pk').values_list('pk', flat=True).first()
+-            if trilha_pk is not None:
+-                esperado = {(colab_a.pk, d1): False, (colab_b.pk, d1): True, (colab_b.pk, d2): False,
+-                            (colab_a.pk, d2): True}
+-                celulas = {(c.colaborador_id, c.data): c for c in _celulas_do_ato}
+-                for (cid, dia), trabalha in esperado.items():
+-                    vinculo = vinculo_do_dia_carregado(cid, dia)
+-                    if vinculo is None or not _celula_editada_igual(
+-                        celulas.get((cid, dia)), trabalha, montar_dna(vinculo, dia, trabalha), vinculo.pk,
+-                    ):
+-                        break
+-                else:
+-                    # Uma reedição pode coincidir com o DNA atual. A trava dos donos serializa a
+-                    # trilha das mesmas células, inclusive quando o relógio empata.
+-                    if not LogAuditoria.objects.filter(
+-                        acao='editar_dia', modelo='CelulaDia', objeto_id__in=[c.pk for c in celulas.values()],
+-                        pk__gt=trilha_pk,
+-                    ).exists():
+-                        return 'igual'
++            # IDEMPOTENCIA: as mesmas cartas, ja permutadas, e o estado das 4 celulas o da permuta -> 'igual'
++            _esperado = {(colab_a.pk, d1): False, (colab_b.pk, d1): True, (colab_b.pk, d2): False,
++                         (colab_a.pk, d2): True}
++            _cels = {(c.colaborador_id, c.data): c for c in _celulas_do_ato}
++            if (all(k in _cels and _cels[k].origem == 'editada' and _cels[k].trabalha is v
++                    for k, v in _esperado.items())
++                    and LogAuditoria.objects.filter(
++                        acao='permutar_plantoes', valor_depois__carta_modelo='CartaPermuta',
++                        valor_depois__permuta_id=_pid, valor_depois__cartas=_pks,
++                    ).exists()):
++                return 'igual'
+             _emp = _empresa_do_colab(colab_a.pk)
+             if _emp is None or _emp != _empresa_do_colab(colab_b.pk):
+```
+
+**M3** remove a limpeza do upload. Na simulação, o arquivo novo ficou no storage nas duas falhas. Tamanho de `carta_permuta.py` em bytes, 3107 → 2989. [carta_permuta.py:30](/home/ronald/wt-codex-o10-d-permuta-reciproca-213401/app/ponto/portas/carta_permuta.py:30)
+
+```diff
+--- a/app/ponto/portas/carta_permuta.py
++++ b/app/ponto/portas/carta_permuta.py
+@@ -29,6 +29,4 @@
+                            'status': carta.status, 'tem_documento': bool(carta.documento)})
+     except Exception:
+-        if upload_pendente and carta.documento._committed:
+-            _apagar_anexo_escrito_agora(carta, nome_antes)
+         raise
+     return carta
+```
+
+## 16/12 21:37 · sessao 9f96e837482e · ORFAOS-DOS-CENSOS-DE-HOST · construtor · origem=Code
+
+RESUMO: vermelho | proximo: Code certificar o RED-CERTO e encaminhar as duas escritas à raia do detector | onde: bin/tests/test_esmeril_chamado_censo.sh:51
+
+A busca estática localizou os dois nomes nas definições, nos testes e na documentação. Removi `irma_da_validacao` e `pais_segurados_pela_conversa` com uma lápide em cada arquivo. A comparação por AST confirmou que a única alteração executável em produção foi a remoção dos dois `def`. O comentário de K6 agora descreve a consulta pelo dia do fato. `app/chamados/services/validacao.py:210`, `app/chamados/services/validacao.py:224`, `app/chamados/juizes.py:2847`.
+
+Retirei as asserções do contador e preservei as de recusa, trilha, reconciliação, corrida e gravação do par. Passaram 11 testes sem banco, incluindo os de K6. `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:164`, `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:205`, `app/ponto/tests/test_fechar3_troca_escala_gate.py:523`, `app/chamados/tests/test_e4c_f5_validacao_plantio.py:162`, `app/chamados/tests/test_e4c_f5_validacao_plantio.py:244`, `app/chamados/tests/test_bug_par_sem_banco.py:22`, `app/chamados/tests/test_fio_k6_sem_banco.py:13`.
+
+### Censo e RED
+
+| Saída de `python3 bin/esmeril_chamado_censo.py` | Antes | Depois |
+|---|---:|---:|
+| Sem chamador e sem dono (`bin/esmeril_chamado_censo.py:191`) | 2 | 0 |
+| Sem chamador, incluindo os declarados (`bin/esmeril_chamado_censo.py:190`) | 8 | 6 |
+| Com chamador (`bin/esmeril_chamado_censo.py:189`) | 1046 | 1046 |
+| Escritas fora da porta (`bin/esmeril_chamado_censo.py:220`) | 2 | 2 |
+
+- **L-111.** Restaurar o corpo original de qualquer um dos dois órfãos isoladamente, em memória, fez o censo voltar de `0` para `1`. O plantio do selo, também em memória, levou os órfãos de `0` para `1` e as escritas de `2` para `4`. `bin/esmeril_chamado_censo.py:169`, `bin/tests/test_esmeril_chamado_censo.sh:98`.
+- **M1.** Antecipa o inventário da irmã para fora do `atomic` e mantém a reconferência da trava viva. Com I/O simulado, a recusa ocorreu e as leituras foram `[False, True]`, o que viola a asserção de que todas ocorreram dentro do `atomic`. `app/chamados/tests/test_e4c_f5_validacao_plantio.py:21`, `app/chamados/tests/test_e4c_f5_validacao_plantio.py:146`.
+- **M2.** Substitui a trava compartilhada pela trava anterior, com eleição da irmã pela função viva e sem reconferência. Com I/O simulado, a mudança de escopo passou pela trava sem a recusa esperada pelo teste de corrida. `app/chamados/tests/test_e4c_f5_validacao_plantio.py:40`, `app/chamados/tests/test_e4c_f5_validacao_plantio.py:162`.
+
+Selo completo [nao verificado]. O script cria uma cópia temporária fora da raiz, por isso executei o plantio em memória. Suítes com banco, execução dos runners M1/M2 com PostgreSQL e identidade do hash da base [nao verificado]. `bin/tests/test_esmeril_chamado_censo.sh:23`, `bin/tests/test_esmeril_chamado_censo.sh:65`, `app/chamados/tests/test_e4c_f5_validacao_plantio.py:84`.
+
+### Substituição exata da linha em `app/docs/JUIZES.md:118`
+
+```text
+  conversa no fecho   ponto/supra_juiz.py::pode_executar_csf (O168): le o juiz DisputaSupervisao.respostas_sem_veredito na origem e no destino. O executor CSF consulta o O168, e os dois fechos FIO-DUP do cartorio passam por reconciliar. So o gate ChamadoColaborador._gate_conversa_do_pai, so para pais de disputa_supervisao, registra a recusa na trilha fechamento_recusado (motivo conversa_exige_decisao_humana) e no fio (nota retido_pela_conversa), inclusive quando o materializador tenta fechar o pai. Selos chamados/tests/test_o168_pai_com_conversa_no_gate.py e ponto/tests/test_fechar3_troca_escala_gate.py.
+```
+
+## 16/12 21:37 · sessao 3bae8508e4ec · AVISO-ABONO-EM-DIA-TRABALHADO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code verificar RED, mutantes e suíte, seguido do Opus | onde: app/ponto/services/veredito_celula.py:535
+
+- No Resolver, a consulta roda dentro do `atomic`, depois do fecho do fio e de `registrar_log`. O aviso entra apenas na cópia de `acoes` usada no retorno. `app/ponto/services/veredito_celula.py:522` `app/ponto/services/veredito_celula.py:532`
+- No Haiku, lançamento, auditoria e consulta compartilham um `atomic`. A `AusenciaInvalida` do lançamento mantém a resposta `intake_recusado` após o rollback. A exceção da consulta sobe. **Except/fallback novos no diff: 0.** `app/core/views_ia.py:998`
+- O vigia e o command indicam oito contadores e segunda às 08:42, conforme o cron. A consulta, o texto do aviso e o cálculo do contador foram preservados. `app/ponto/services/vigia_ausencia.py:3` `app/ponto/services/vigia_ausencia.py:19` `app/ponto/services/vigia_ausencia.py:50` `app/ponto/management/commands/vigiar_familia_ausencia.py:3` `app/ponto/management/commands/vigiar_familia_ausencia.py:16` `app/config/crons.py:790` `app/ponto/services/ausencia.py:251`
+
+Os três REDs consultam o estado após a exceção. Na base, a primeira asserção que deve falhar no Resolver e no Haiku encontra a ausência gravada. No lote de três dias, a asserção deve encontrar dois dias gravados quando espera somente o primeiro. Validei a sintaxe e a aplicação dos diffs abaixo com `git apply --check`. A execução dos REDs, a queda dos mutantes e os verdes da c3 ficam [nao verificado]. `app/ponto/tests/test_veredito_view.py:161` `app/ponto/tests/test_veredito_view.py:185` `app/core/tests/test_haiku_cirurgico.py:169`
+
+**Mutante 1.** Move a consulta do Resolver para fora do `atomic` e deve derrubar os REDs do avulso e do lote. O arquivo passa de 32.990 para 32.967 bytes. `app/ponto/services/veredito_celula.py:535` `app/ponto/tests/test_veredito_view.py:140` `app/ponto/tests/test_veredito_view.py:167`
+
+```diff
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -533,10 +533,11 @@
+                       'veredito %s do colab #%s em %s: %s' % (veredito, colaborador.pk, data, '; '.join(acoes)),
+                       valor_depois={'veredito': veredito, 'acoes': acoes, 'erros': erros})
+-        if veredito == 'justificado' and not erros:
+-            from ponto.services.ausencia import datas_de_abono_com_batidas, texto_aviso_abono_com_batidas
+-
+-            aviso = texto_aviso_abono_com_batidas(datas_de_abono_com_batidas(aus))
+-            if aviso:
+-                # O toast do Resolver avulso coloca o ponto final ao montar a mensagem.
+-                acoes = [*acoes, aviso.removesuffix('.')]
++
++    if veredito == 'justificado' and not erros:
++        from ponto.services.ausencia import datas_de_abono_com_batidas, texto_aviso_abono_com_batidas
++
++        aviso = texto_aviso_abono_com_batidas(datas_de_abono_com_batidas(aus))
++        if aviso:
++            # O toast do Resolver avulso coloca o ponto final ao montar a mensagem.
++            acoes = [*acoes, aviso.removesuffix('.')]
+     return {'ok': not erros, 'veredito': veredito, 'acoes': acoes, 'erros': erros}
+```
+
+**Mutante 2.** Move a consulta do Haiku para fora do `atomic` e deve derrubar o RED da confirmação. O arquivo passa de 51.724 para 51.721 bytes. `app/core/views_ia.py:1009` `app/core/tests/test_haiku_cirurgico.py:148`
+
+```diff
+--- a/app/core/views_ia.py
++++ b/app/core/views_ia.py
+@@ -1007,5 +1007,6 @@
+         registrar_log(request, 'ia_lancou_ausencia', 'Ausencia', a.pk,
+                       ('Ausencia proposta pelo Haiku, aceita por %s: %s de %s' % (quem, a.tipo, colab.nome))[:200])
+-        aviso = texto_aviso_abono_com_batidas(datas_de_abono_com_batidas(a))
++
++    aviso = texto_aviso_abono_com_batidas(datas_de_abono_com_batidas(a))
+     resposta = 'Lancado: %s de %s em %s. Esta em Ausencias.' % (
+         a.get_tipo_display(), colab.nome, a.data.strftime('%d/%m/%Y'))
+```
+
+## 16/12 21:35 · sessao 15b485f722cc · - · - · origem=Ronald (tmux)
+
+RESUMO: bloqueia 3 | proximo: corrigir a copia dos selos e baixar os orfaos fora de turnos.py | onde: bin/suite_impacto_host.sh:7
+
+## Entrada de obra
+
+- **Já faz?** As rotas vivas já usam as autoridades corretas nos quatro cortes propostos. A validação usa `travar_o_ato_do_plantio`; o gate de conversa usa o juiz do CSF; a regeneração usa `cobranca_orfa`; e o encerramento avulso e em lote usa `_dia_encerrado_motivo_puro`. A baixa é de código órfão e a outra cura é no instrumento. `CLAUDE.md:233–238`, `app/chamados/services/validacao.py:765`, `app/chamados/models.py:731`, `app/ponto/management/commands/gerar_celulas.py:257`, `app/ponto/turnos.py:2074,2148`.
+- **Quanto afeta?** No anexo, célula **6 → 8**, chamado **0 → 2** sem dono e **0 → 2** atribuições sinalizadas, turno **3 → 6**. A volta intermediária encerra no primeiro selo vermelho. Colaboradores, dias e dinheiro exportado afetados em produção: **[nao verificado]**. `bin/esmeril_celula_censo_de_hoje.txt:5`, `bin/esmeril_chamado_censo_de_hoje.txt:2,29`, `bin/esmeril_turno_censo_de_hoje.txt:5`, `bin/suite_impacto_host.sh:7–19`.
+- **Cabe na origem?** Sim. Lápide e baixa dos testes exclusivos no sítio, pela L-111. Cópia da árvore e classificação das duas atribuições se corrigem no selo. O backlog já registra essa baixa. `app/docs/LEIS.md:139`, `app/docs/BACKLOG.md:3335`, `bin/tests/test_esmeril_celula_censo.sh:66–85`, `bin/tests/test_esmeril_turno_censo.sh:98–112`, `bin/esmeril_chamado_censo.py:99–118,201–216`.
+
+## Censo por função
+
+Na cópia, os três nomes novos em **célula e turno** são `_dia_encerrado_puro`, `_validar_horarios_por_dia` e `contador_pk_multipla_reivindicacao`. Célula passa de 6 para 8 porque `minutos_previstos_periodo` já saiu por `1e3f4bd5a`, com lápide. Em **chamado**, entram `irma_da_validacao` e `pais_segurados_pela_conversa` como sem dono. `fila_de_orfas` e `sequencia_relogio_x_jornada` são falsos positivos **como novidade** no diff: o `grep | diff` compara a linha inteira, inclusive o número da linha. Continuam com zero chamador na cópia. `bin/esmeril_celula_censo_de_hoje.txt:8–42`, `bin/esmeril_turno_censo_de_hoje.txt:8–24`, `bin/esmeril_chamado_censo_de_hoje.txt:24–47`, `app/escala/utils.py:2287`, `bin/tests/test_esmeril_celula_censo.sh:42`, `bin/tests/test_esmeril_turno_censo.sh:55`.
+
+Para cada função abaixo, a busca nominal na cópia deu **zero chamada de produção** por nome, import com apelido, `getattr` literal, template, URL, comando ou cron versionado. O AST considera imports e literais, e a busca textual complementa a inspeção de templates e scripts. Nomes montados em runtime e cron instalado no host: **[nao verificado]**. `bin/esmeril_comum.py:29–40,49–70`, `bin/esmeril_celula_censo.py:153–197`, `bin/esmeril_turno_censo.py:258–298`, `bin/esmeril_chamado_censo.py:169–180`.
+
+| Função | Histórico conferido com `git log -S` | Veredito e testes | [nao verificado]
+|---|---|---|
+| `_dia_encerrado_puro` | `fff2d262e` a introduziu com leitores. `d871bcca8` tirou o último, de `dias_encerrados`. `app/ponto/turnos.py:2078,2148` | **APAGAR após PAR.** Zero teste exclusivo. `test_c1_dias_encerrados.py` só cita o nome na docstring e testa `dia_encerrado` e `dias_encerrados`. Corrigir a docstring e manter os testes de paridade. `app/ponto/tests/test_c1_dias_encerrados.py:4,14,26–53` |
+| `_validar_horarios_por_dia` | `25a3ea95a` retirou a chamada de `TipoEscala.clean`, que hoje usa a guarda unificada do piso. `app/escala/models.py:356–360,672–674` | **DECLARAR.** A proteção de `escala/models.py` já consta nos dois censos. O único teste direto é `test_MORDE_o_validador_por_dia_usa_o_mesmo_juiz`, com dois casos. O método pertence a `TipoEscala` e a proteção existente é por arquivo. `app/escala/models.py:23`, `app/escala/tests/test_w6x1_horario_por_dia.py:36–47`, `bin/esmeril_celula_censo.py:91–95`, `bin/esmeril_turno_censo.py:97–101` |
+| `contador_pk_multipla_reivindicacao` | Nasceu sem leitor de produção em `f668a038d`, junto com o uso em teste. `app/ponto/turnos.py:1882–1889` | **DECLARAR** como contador da prova RF4.1, com a proteção da PAR enquanto `turnos.py` estiver em voo. O teste importa o módulo via `importlib` e mede dois cenários, `par_fechado` e `saida_orfa`. Em cada um cobra uma PK repetida na janela de dois dias e conjunto vazio na janela de um dia. `app/ponto/tests/test_juiz_unico_eventos.py:162,288–309`, `app/docs/RELATO.md:4417,4453` |
+| `irma_da_validacao` | `9abae82b0` tirou o uso no K6 e `15b70e9c9` tirou o último, em `validar_pergunta`. `app/chamados/services/validacao.py:210–235,765` | **APAGAR.** Zero teste exclusivo. `RunnerMutanteM1` e `RunnerMutanteM2` injetam uma chamada à função em código mutado. Reescrever o plantio de ambos antes da baixa, preservando a corrida e os REDs de validação, mesa e correção. `_resposta_de_hora` tem leitores vivos. `app/chamados/tests/test_e4c_f5_validacao_plantio.py:21–42,58–63,103–130,153–235`, `app/chamados/services/validacao.py:294,789` |
+| `pais_segurados_pela_conversa` | Nasceu sem leitor de produção em `89becf4a6`. `a67bb702c` mudou o contador para consultar o juiz atual e `3640491da` acrescentou a asserção FIO-DUP em teste. Nenhum dos dois introduziu chamador de produção. `app/chamados/juizes.py:2847–2867`, `app/ponto/tests/test_fechar3_troca_escala_gate.py:495–526` | **APAGAR.** Retirar `segurados` de `_estado` e as asserções do contador. Retargetar `test_RED_contador_pergunta_ao_juiz_hoje_resposta_recusada_nao_segura` e `test_veredito_da_segunda_resposta_fecha_o_pai_pela_cascata_e_o_contador_volta_a_0` para os fatos da recusa e do fecho. Em `test_PRESERVA_fio_dup_preserva_resposta_sem_veredito_so_na_origem`, saem só o import e a última asserção. Corrigir o mapa do juiz. `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:67–76,193–246`, `app/ponto/tests/test_fechar3_troca_escala_gate.py:495–526`, `app/docs/JUIZES.md:118` |
+| `fila_de_orfas` | Já estava na base de célula. Nasceu sem leitor de produção em `827d7848f`. As voltas O10-B acrescentaram casos de teste. `bin/esmeril_celula_censo_de_hoje.txt:20–24`, `app/escala/services/regeneracao.py:158` | **APAGAR.** Saem `test_fila_de_orfas_enxerga_o_caso_e_nao_escreve`, `test_fila_de_orfas_enxerga_a_celula_editada`, `test_fila_de_orfas_le_o_mais_novo_quando_ha_os_dois` e `test_RED_edicao_antes_nao_cala_a_janela_historica`. Manter a prova da regra de reescrita em `test_so_a_regeneracao_cala_a_janela` e os leitores vivos de `cobranca_orfa`. `app/escala/tests/test_cobranca_orfa_regeneracao.py:252`, `app/escala/tests/test_o10b_orfa_edicao.py:88,156–182`, `app/ponto/supra_juiz.py:681`, `app/ponto/management/commands/gerar_celulas.py:257` |
+| `sequencia_relogio_x_jornada` | Já estava nas duas bases. Nasceu em `20b6f30f4` como contador de cutover, com teste e sem leitor de produção. `bin/esmeril_celula_censo_de_hoje.txt:38`, `bin/esmeril_turno_censo_de_hoje.txt:20`, `app/ponto/turnos.py:2475` | **DECLARAR.** Dono Code, esperado **0** divergências desde o corte. Delega a `sequencia_na_jornada`. O teste `test_MORDE_o_contador_ve_a_sequencia_do_dia_de_relogio` prova **1 de 3** no caso plantado. Total em produção **[nao verificado]**. `bin/tests/test_esmeril_turno_censo.sh:8–14`, `app/ponto/turnos.py:2475–2485`, `app/ponto/tests/test_turno_sequencia_na_jornada.py:87–93` |
+
+As demais retenções são anteriores à base. `calibrar_ancora_se_aplicavel` perdeu os chamadores em `eb5545268` e segue protegido pela bateria da GRADE, com três testes diretos. `pausas_de_celulas` nasceu em `10832b451` com o teste da segunda pausa e já tem a mesma proteção. `com_dia_sem_celula` nasceu em `98f48f2ae` como tripwire e já tem dono declarado em chamado. `bin/esmeril_celula_censo_de_hoje.txt:8–18,32–36`, `bin/esmeril_turno_censo_de_hoje.txt:8–18`, `app/escala/tests/test_leitores_segundo_intervalo.py:209–223`, `bin/esmeril_chamado_censo.py:129–132`.
+
+## Estado e cópia
+
+**`status_local:383` e `:398` são falsos positivos de persistência.** Em `_vivas_entre`, `self` recebe `novo`. Para a pergunta cujo destino é esse chamado, `_p.chamado_destino` recebe a **mesma instância**. O C6 lê o estado simulado na chave do memo e, quando chega ao ramo de materialização que consulta o destino, lê esse mesmo objeto. O `finally` restaura `_antes` em qualquer saída. A lista devolvida alimenta a recusa, o tripwire ou o plano de reata. Quando há reata, a porta grava a costura da **pergunta**. A transição do **chamado** tem atribuição própria em `:242`, `save` em `:313` e relavra com carga fresca depois do `save`. `app/chamados/models.py:238–243,313–333,376–422,437–468`, `app/chamados/juizes.py:890–902,949–1005,1713–1722`, `app/chamados/services/fio.py:1253–1256`.
+
+**DECLARAR as duas operações em memória em `_DECLARADAS`.** Motivo medido no fluxo: **2 atribuições, 3 pontos de chamada, 0 gravações do estado simulado**. Restringir a exceção ao par atribuição/restauração de `self.status_local`, com restauração no `finally`. A linha que produz o falso positivo é `bin/esmeril_chamado_censo.py:111–112`, que emite qualquer atribuição ao atributo. A decisão de vermelho vem em `:213–216`. Os dois contratos Django já registram a exceção. `app/chamados/models.py:238,354,410`, `app/chamados/tests/test_contract_status_nucleo.py:9–14`, `app/chamados/tests/test_selo_status_so_pelas_portas.py:40–42`.
+
+**O `PermissionError` interrompe a mordida de célula e turno.** O vermelho da contagem já foi decidido antes, em `bin/tests/test_esmeril_celula_censo.sh:37–43` e `bin/tests/test_esmeril_turno_censo.sh:50–56`. A quebra vem na passagem que inclui `.json`: `copyfile` tenta abrir `app/logs`, enquanto o relatório textual do censo já tolera `OSError` e segue. Aplicar a mesma exclusão explícita de `app/logs` na enumeração da raiz e da cópia, com diagnóstico visível do caminho excluído. Para falha em arquivo dentro da superfície, emitir caminho e erro e falhar. Preservar o `cmp` antes do plantio. `bin/tests/test_esmeril_celula_censo.sh:66–85,97–101`, `bin/tests/test_esmeril_turno_censo.sh:98–112,122–126`, `bin/esmeril_celula_censo.py:175–190`, `bin/esmeril_turno_censo.py:287–298`.
+
+## Brief para o construtor
+
+**ARQUIVOS:**
+
+1. **Instrumento, sem conflito com PAR.** `bin/esmeril_comum.py`, `bin/esmeril_{celula,chamado,turno}_censo.py`, `bin/tests/test_esmeril_{celula,chamado,turno}_censo.sh`. Corrigir o universo da cópia e declarar o par de atribuições em memória. `bin/esmeril_comum.py:29`, `bin/esmeril_chamado_censo.py:63,111–118`, `bin/tests/test_esmeril_celula_censo.sh:74`, `bin/tests/test_esmeril_turno_censo.sh:98`.
+2. **Produto, fora de PAR.** `app/chamados/services/validacao.py`, `app/chamados/juizes.py`, os três módulos de teste citados para essas baixas, `app/docs/JUIZES.md` e `bin/esmeril_chamado_censo_de_hoje.txt`. A dependência histórica de SAÍDA já consta como pousada no ancestral `41e8db7be`. A baixa de `fila_de_orfas` também está livre de conflito de fonte: `app/escala/services/regeneracao.py`, os dois testes citados e a base de célula. `app/docs/RELATO.md:4453,5943`, `app/docs/LEIS.md:139`, `bin/tests/test_esmeril_celula_censo.sh:39–46`.
+3. **Depois da PAR.** `app/ponto/turnos.py`, a docstring de `app/ponto/tests/test_c1_dias_encerrados.py` e as bases de célula e turno. `turnos.py` é o cruzamento de escrita. `motor_calculo_v2.py` entra na leitura do censo de turno. `fechamento.py` e `dia_pago.py` ficam fora do diff proposto. `app/docs/RELATO.md:3443,4453`, `bin/esmeril_turno_censo.py:61–67`, `app/ponto/turnos.py:1882,2078,2475`.
+
+## CENSO FECHADO
+
+leitores:
+
+1. Os quatro cortes têm zero leitor de produção localizado. Preservar `travar_o_ato_do_plantio`, o gate de conversa, `cobranca_orfa` e o juiz de encerramento avulso/em lote. `app/chamados/services/validacao.py:765`, `app/chamados/models.py:731`, `app/ponto/supra_juiz.py:681`, `app/ponto/turnos.py:2074,2148`.
+2. Os dois contadores retidos têm prova nominal de RF4.1 e do cutover G5. A guarda de cadastro e as funções da GRADE têm os donos descritos acima. `app/ponto/tests/test_juiz_unico_eventos.py:288–309`, `app/ponto/tests/test_turno_sequencia_na_jornada.py:87–93`, `bin/esmeril_turno_censo.py:97–101`.
+
+escritores:
+
+1. Dois pontos de simulação em memória e zero persistência desse estado. A escrita efetiva segue por `_gravar_estado`. `app/chamados/models.py:242,313,383–399`.
+2. Cada baixa leva lápide, ajuste dos testes e atualização da base correspondente no mesmo commit. Registrar os retidos por nome e motivo. `app/docs/LEIS.md:139`, `bin/tests/test_esmeril_celula_censo.sh:39–46`, `bin/tests/test_esmeril_turno_censo.sh:51–56`.
+
+DECISOES:
+
+1. Ordem proposta: instrumento → produto chamado → fechamento célula/turno após PAR. A baixa de `fila_de_orfas` está pronta para construção independente. Com a catraca atual, só sua remoção deixa célula em **7 contra 6**. Para pousá-la antes, a catraca precisa registrar nominalmente a pendência de `turnos.py` e continuar rejeitando entradas novas sem dono. Na ordem proposta, a base de célula fecha com as duas baixas no mesmo pouso. `bin/esmeril_celula_censo.py:91–95,192–207`, `bin/tests/test_esmeril_celula_censo.sh:33–46`, `app/docs/RELATO.md:4453`.
+2. Regravar a base de turno depois de conferir os retidos e os literais no novo hash. Na cópia, o teto já deu **13 → 12**: saíram dois `26h` de `parear_turnos` e entrou um em `ENVELOPE_FECHO_SEGUNDOS`. Resultado após PAR **[nao verificado]**. `bin/esmeril_turno_censo_de_hoje.txt:29–43`, `app/ponto/turnos.py:390,1178`, `bin/esmeril_turno_censo.py:231–255`.
+
+## RED
+
+1. **Cópia.** Plantar JSON ilegível em `app/logs` numa fixture externa à árvore julgada. Exigir exclusão explícita, igualdade raiz/cópia e chegada à mordida. Plantar `.py` ilegível dentro da superfície e exigir falha com seu caminho. `bin/tests/test_esmeril_celula_censo.sh:74–101`, `bin/tests/test_esmeril_turno_censo.sh:98–126`.
+2. **Catracas.** Preservar célula **+1 órfão**; turno **+2 órfãos, +1 teto de 30h** e mesmo total de juízes declarados sem leitor; chamado **+1 órfão, +2 escritores**, por atributo e ORM. Mutar também com um `update(status_local=...)` dentro de `_vivas_entre`, que deve aparecer mesmo com a declaração do par em memória. `bin/tests/test_esmeril_celula_censo.sh:103–124`, `bin/tests/test_esmeril_turno_censo.sh:130–169`, `bin/tests/test_esmeril_chamado_censo.sh:97–133`, `bin/esmeril_chamado_censo.py:99–118`.
+3. **Produto.** Reintroduzir cada `def` baixada sem leitor e exigir vermelho nominal. No M1 de validação, antecipar a leitura da irmã para fora do `atomic`; no M2, voltar à trava sem reconferência. Ambos devem falhar pelo contrato de corrida. Na simulação, retirar a restauração ou introduzir `save()` e cobrar que a instância e o banco conservem o estado de entrada. Manter as provas do juiz de encerramento, do gate de conversa e do FIO-DUP. `app/chamados/tests/test_e4c_f5_validacao_plantio.py:21–42,103–145`, `app/chamados/tests/test_e4b_classe_e_memoria.py:604–614`, `app/chamados/tests/test_o261e_f1_selo_encerramento.py:55–87`, `app/ponto/tests/test_c1_dias_encerrados.py:26–53`, `app/ponto/tests/test_fechar3_troca_escala_gate.py:495–526`.
+
+A conferência foi de leitura. Os três selos completos, os REDs propostos e a volta após as curas ficam **[nao verificado]**. Os selos completos criam cópias e módulos de plantio. `bin/tests/test_esmeril_celula_censo.sh:26,104`, `bin/tests/test_esmeril_chamado_censo.sh:25,97`, `bin/tests/test_esmeril_turno_censo.sh:33,131`.
 
 ## 16/12 21:32 · sessao 81e8340f807a · COBPARC-FUROS-LEITOR-PARCIAL · construtor · origem=Code
 
@@ -643,116 +885,4 @@ RESUMO: bloqueia 5 | fila 1 | proximo: corrigir o selo, a Pauta do clique e as d
 
 O POST mantém leitura, conferência, aprovação e registro dentro do `atomic`. A recusa tardia marca rollback, e a Pauta já coletada sai depois. A publicação do holerite toma Empresa antes de Colaborador e Lote. A comparação confronta presença e linhas de rubrica das matrículas elegíveis. O registro reconfere selo, versão, lista de ausências e layout. Os testes de catálogo, presença em um só lado e rollback real foram lidos. Execução com banco, corrida em PostgreSQL, impacto em produção e histórico das duas expectativas alteradas [nao verificado]. `app/folha/views.py:127–143,245–309` · `app/folha/porta_export.py:1539–1558,1587–1638` · `app/holerite/management/commands/processar_lote_holerite.py:139–157` · `app/ponto/tests/test_par_pelo_turno_v6_volta15_portas.py:136–196` · `app/folha/tests/test_porta_do_export.py:1037`
 
-## 16/12 20:45 · sessao f062b700132e · O10-D-PERMUTA-RECIPROCA · construtor · origem=Code
-
-RESUMO: vermelho 1 | proximo: Code executar RED-CERTO e suite | onde: app/r.md:22
-
-A permuta exige quatro cartas aprovadas e com documento no registro `CartaPermuta`. A porta valida grupo, papel, colaborador, contraparte e data antes da primeira edição. Ausência viva em qualquer das quatro células barra o ato com colaborador, dia, tipo e status no aviso. A troca simples segue usando `Ausencia`. [ponto/portas/celula.py:834](/home/ronald/wt-codex-o10-d-permuta-reciproca-203017/app/ponto/portas/celula.py:834) [ponto/portas/celula.py:1009](/home/ronald/wt-codex-o10-d-permuta-reciproca-203017/app/ponto/portas/celula.py:1009) [ponto/portas/celula.py:1103](/home/ronald/wt-codex-o10-d-permuta-reciproca-203017/app/ponto/portas/celula.py:1103)
-
-Os quatro mutantes pedidos aceitam carta em espera, olham só o dia assumido, ignoram `aguardando_documento` ou removem a trilha da decisão. As asserções correspondentes estão no [r.md](/home/ronald/wt-codex-o10-d-permuta-reciproca-203017/app/r.md:7). Corrigi o mutante de feriado no caminho presente na base, em [colaboradores/tests/test_feriado_matriz_p1.py:70](/home/ronald/wt-codex-o10-d-permuta-reciproca-203017/app/colaboradores/tests/test_feriado_matriz_p1.py:70).
-
-Os 12 arquivos Python compilaram em memória, `git diff --check` passou e seis testes do censo e do gate de escala passaram com `unittest`. Suite com banco, isolamento entre schemas, migração, Ruff e certificação RED-CERTO seguem [nao verificado]. [r.md:22](/home/ronald/wt-codex-o10-d-permuta-reciproca-203017/app/r.md:22) [nao verificado]
-
-## 16/12 20:44 · sessao 5c38df5f58b4 · AVISO-ABONO-EM-DIA-TRABALHADO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code roda suíte, RED e mutantes, depois opus verifica | onde: app/r.md:11
-
-O Resolver avulso exibe o aviso de abono em dia trabalhado após o fecho do chamado e a gravação da auditoria. O Haiku acrescenta o mesmo aviso à confirmação e mantém o motivo `escrita_aplicada`. `app/ponto/services/veredito_celula.py:524`, `app/core/views_ia.py:1003`
-
-O vigia usa a mesma consulta na semana ISO anterior. A pauta mostra o total e um exemplo com datas e registrador. O retorno traz todas as ocorrências. O custo previsto é uma leitura de aprovadas com o registrador e uma chamada ao juiz de batidas por dia elegível. `app/ponto/services/vigia_ausencia.py:50`, `app/r.md:9`
-
-Os mutantes descritos trocam o dia do turno por `timestamp__date`, antecipam o aviso para antes do fecho, ignoram o efeito vigente e duplicam a consulta no vigia. [Relatório RED-CERTO](/home/ronald/wt-codex-aviso-abono-em-dia-trabalhado-203458/app/r.md:11)
-
-Sintaxe, `git diff --check` e ensaio em memória conferidos. Suíte com banco, RED na base, mutantes e ponta a ponta [nao verificado]. `app/r.md:25`
-
-## 16/12 20:36 · sessao c255e02b9de4 · PARALELO-1612-2024 · verificador · origem=Code
-
-RESUMO: verde | proximo: seguir com o RED e o verde da fatia 1 | onde: x_aval_v2.txt:3 [nao verificado]
-
-1. **Resolver avulso.** A fatia 1 põe o aviso em **Resolver dia → Justificado** e deixa **Justificados em lote** para a fatia 2. A view usa `acoes` na mensagem de uma data e resume os sucessos por contagem quando recebe várias. Monte a nova lista depois do fecho e da auditoria, como prevê o aval. Para manter o recorte mesmo com um único dia marcado no lote, use o campo `data` do formulário avulso como critério. O lote envia `datas`. `x_aval_v2.txt:3`, `x_aval_v2.txt:4`, `app/ponto/views.py:3610`, `app/ponto/views.py:3657`, `app/ponto/views.py:3670`, `app/ponto/views.py:3679`, `app/ponto/services/veredito_celula.py:524`, `app/ponto/services/veredito_celula.py:532`, `app/templates/ponto/partials/_veredito_dia.html:45`, `app/templates/colaboradores/partials/_calendario_grade.html:152`
-
-2. **Quatro linhas medidas.** O anexo do BACKLOG vivo traz as quatro medições e a nota do RELATO. Na cópia, as linhas ainda aparecem em `FILA`. O registro sem commit cabe na L-106. Nas linhas vivas, atualize a coluna `FILA: medir` para refletir as saídas abaixo. `x_backlog_vivo.txt:1`, `x_backlog_vivo.txt:5`, `app/docs/BACKLOG.md:3319`, `app/docs/BACKLOG.md:3322`, `app/docs/LEIS.md:134`, `CLAUDE.md:238`
-
-   - **Rejeita com irmã aprovada** fecha no recorte medido. São 0 intervalos, 0 colaboradores e 0 dias em aprovada + aberta e em aprovada + rejeitada. Tentativas históricas [nao verificado]. `x_backlog_vivo.txt:1`, `x_leitura_dos_4_itens.md:7`
-   - **Peça na raiz** vai à lista do DP. Hoje são 0 intervalos, 0 colaboradores e 0 dias. Em qualquer estado são 2 intervalos, 2 colaboradores e 4 dias. `x_backlog_vivo.txt:2`, `x_leitura_dos_4_itens.md:11`
-   - **Reenvio de anexo** vai à lista do DP. São 53 anexos em 40 colaboradores, com edição próxima em 3, 5, 6 e 9 IDs nas janelas de 1, 10, 60 e 1.440 minutos. Edição entre os dois passos [nao verificado]. `x_backlog_vivo.txt:3`, `x_leitura_dos_4_itens.md:15`
-   - **Abandono** vai à lista do DP. São 152 linhas, 9 colaboradores e 52 datas de criação. Os 21,7 s são da leitura do laço, com 543 colaboradores varridos e 259 candidatos. Duração do `--apply` e espera do TXT [nao verificado]. `x_backlog_vivo.txt:4`, `x_leitura_dos_4_itens.md:17`, `x_leitura_dos_4_itens.md:19`
-
-## 16/12 20:34 · sessao 8bd8aa242329 · PARALELO-1612-2024 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: explicitar o Resolver avulso e registrar as quatro linhas medidas | onde: app/docs/BACKLOG.md:3319
-
-**1. Disputa de arquivos.** Cruzei os sete arquivos do censo, testes inclusive, com os 60 caminhos da PAR e os caminhos nomeados da O10-D. A interseção é zero nas duas comparações, contando `app/ponto/models.py` e `app/core/portas.py` entre os acréscimos da j3. A lista nominal dos testes adicionais da j3 está [nao verificado]. Pela regra de raias, consultar `views.py`, `models.py` ou `portas/celula.py` é compatível com a construção em paralelo. O critério é o arquivo que a fatia vai alterar. `x_arquivos_das_vizinhas.txt:28`, `x_arquivos_das_vizinhas.txt:89`, `.claude/skills/raias-e-pouso/SKILL.md:36`
-
-**2. Aviso ao admin.** As duas portas comportam o aviso sem editar `app/ponto/views.py` se a fatia 1 disser **Resolver dia → Justificado, avulso**, mais **confirmação do Haiku**. Na cópia, os dois retornos ainda trazem apenas a confirmação atual. RED, verde e exibição executada estão [nao verificado]. `app/ponto/services/veredito_celula.py:535`, `app/core/views_ia.py:1005`
-
-- **Resolver avulso.** A view junta `r['acoes']` em `oks[0]`, incorpora o texto à mensagem de sucesso e o entrega a `resposta_acao`. O lote **Justificados** usa `len(oks)` e só acrescenta detalhes das recusas. Com duas ou mais datas, anexar o aviso a `acoes` deixa o aviso invisível ao admin. O encaixe é levar **Justificados em lote** à fatia 2 junto das demais mudanças em `views.py`. `app/templates/ponto/partials/_veredito_dia.html:52`, `app/templates/ponto/partials/_veredito_lote_barra.html:13`, `app/ponto/views.py:3657`, `app/ponto/views.py:3670`, `app/ponto/views.py:3679`, `app/core/respostas.py:159`
-- **Chamado e trilha.** O fecho usa `acoes` para montar o texto gravado no chamado. A auditoria usa a lista na descrição e em `valor_depois`. Para o `Justificado` bem-sucedido, monte uma **nova lista para o retorno** depois do fecho e da chamada de auditoria, com o aviso calculado sobre a ausência devolvida pelo ato. `app/ponto/services/veredito_celula.py:505`, `app/ponto/services/veredito_celula.py:243`, `app/ponto/services/veredito_celula.py:524`, `app/ponto/services/veredito_celula.py:532`, `app/ponto/services/veredito_celula.py:535`
-- **Haiku e vigia.** O Haiku recebe a ausência já aprovada. Acrescente o aviso só ao JSON `resposta`, que a tela exibe. A trilha do intake lê `motivo`, que continua `escrita_aplicada`. A consulta comum lê o efeito vigente `ABONA` e usa `dias_da_ausencia` e `batidas_do_dia_turno`. O vigia usa as mesmas datas nas aprovadas, por período e `registrado_por`, na pauta semanal do DP. A frase deve preservar a regra do cálculo: as horas trabalhadas contam e o abono cobre só o previsto descoberto. `app/ponto/services/checar_ausencia.py:43`, `app/core/views_ia.py:889`, `app/core/views_ia.py:997`, `app/core/views_ia.py:1003`, `app/templates/core/_copiloto.html:187`, `app/ponto/models.py:854`, `app/ponto/turnos.py:2931`, `app/ponto/turnos.py:3425`, `app/ponto/services/vigia_ausencia.py:238`, `app/ponto/services/dia_pago.py:410`
-
-**3. Item 2.** A leitura anexada sustenta **um fechamento no recorte medido e três encaminhamentos ao DP**. O pronto do aval literal exige uma linha por item no BACKLOG. As quatro linhas da cópia ainda estão em `FILA`, sem os números da sonda. A regra também pede registrar a saída simples no RELATO. Dinheiro errado já exportado está [nao verificado] nos quatro itens. `x_aval.txt:1`, `x_aval_v2.txt:6`, `app/docs/BACKLOG.md:3319`, `app/docs/BACKLOG.md:3320`, `app/docs/BACKLOG.md:3321`, `app/docs/BACKLOG.md:3322`, `CLAUDE.md:235`, `CLAUDE.md:238`
-
-| Item | Linha para registro |
-|---|---|
-| AUSENCIA-REJEITA-COM-IRMA-APROVADA | **Fecha no recorte medido.** 0 intervalos, 0 colaboradores e 0 dias nos dois cruzamentos, aprovada + aberta e aprovada + rejeitada. A porta rejeita só as abertas. Tentativas históricas [nao verificado]. `x_leitura_dos_4_itens.md:7`, `app/ponto/views.py:2947`, `app/ponto/services/ausencia.py:1030` |
-| AUSENCIA-PECA-NA-RAIZ | **Lista ao DP.** Fila atual: 0 intervalos, 0 colaboradores e 0 dias. Em qualquer estado: 2 intervalos, 2 colaboradores e 4 dias. Cobrança indevida no histórico [nao verificado]. `x_leitura_dos_4_itens.md:11`, `app/ponto/views.py:2216`, `app/ponto/services/ausencia.py:1358` |
-| AUSENCIA-REENVIO-ANEXO-NO-FATO-CERTO | **Lista ao DP.** 53 anexos em 40 colaboradores. Edição próxima em 3, 5, 6 e 9 IDs nas janelas de 1, 10, 60 e 1.440 minutos, respectivamente. Edição entre os dois passos do mesmo reenvio, anexo indevido e colaboradores e dias afetados [nao verificado]. `x_leitura_dos_4_itens.md:15`, `app/api/views.py:1805`, `app/ponto/services/ausencia.py:1159` |
-| ABANDONO-FRONTEIRA-DO-APPLY | **Lista ao DP.** 152 linhas em 9 colaboradores e 52 datas de criação. Leitura do laço em 21,7 s, com 543 varridos e 259 candidatos. Duração do `--apply`, espera efetiva do TXT e dias afetados [nao verificado]. `x_leitura_dos_4_itens.md:19`, `app/ponto/management/commands/marcar_abandono_provisorio.py:22`, `app/folha/export.py:599` |
-
-## CENSO FECHADO
-
-O censo fixa o recorte proposto, com o teste do Resolver na entrada HTTP, o da confirmação no Haiku e o da pauta no vigia. O diff do construtor está [nao verificado]. `app/ponto/tests/test_veredito_view.py:44`, `app/core/tests/test_haiku_cirurgico.py:93`, `app/ponto/tests/test_a6_vigia_familia_ausencia.py:178`
-
-leitores:
-
-- app/ponto/services/veredito_celula.py:535
-- app/ponto/views.py:3657
-- app/core/respostas.py:159
-- app/core/views_ia.py:1005
-- app/templates/core/_copiloto.html:187
-- app/ponto/models.py:815
-- app/ponto/models.py:854
-- app/ponto/catalogo/ausencias.py:293
-- app/ponto/turnos.py:2931
-- app/ponto/turnos.py:3001
-- app/ponto/turnos.py:3425
-- app/ponto/services/vigia_ausencia.py:50
-- app/ponto/services/vigia_ausencia.py:238
-- app/ponto/management/commands/vigiar_familia_ausencia.py:24
-- app/api/views_mensageria.py:1422
-- app/api/views_mensageria.py:2219
-
-escritores:
-
-- app/ponto/services/veredito_celula.py:505
-- app/ponto/services/veredito_celula.py:524
-- app/ponto/services/veredito_celula.py:532
-- app/ponto/services/checar_ausencia.py:46
-- app/core/views_ia.py:1003
-- app/ponto/models.py:882
-- app/ponto/services/ausencia.py:666
-- app/ponto/services/ausencia.py:776
-- app/ponto/services/ausencia.py:1132
-- app/ponto/services/ausencia.py:1940
-- app/ponto/services/ausencia.py:1946
-- app/ponto/registro_batida.py:223
-- app/ponto/registro_batida.py:365
-- app/ponto/registro_batida.py:402
-- app/ponto/registro_batida.py:409
-- app/chamados/services/nota.py:103
-- app/ponto/portas/celula.py:1203
-- app/core/observ.py:152
-- app/pautas/semanal.py:276
-- app/pautas/services.py:203
-
-arquivos:
-
-- app/ponto/services/ausencia.py:320
-- app/ponto/services/veredito_celula.py:535
-- app/core/views_ia.py:1005
-- app/ponto/services/vigia_ausencia.py:50
-- app/ponto/tests/test_veredito_view.py:44
-- app/core/tests/test_haiku_cirurgico.py:93
-- app/ponto/tests/test_a6_vigia_familia_ausencia.py:178
-
-_3399 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3403 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
