@@ -9251,6 +9251,10 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 16:35 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: a duracao cadastrada sai de um dia interrompido antes da pausa (150 min viram 90)? -> Codex leitura (lei viva, L-031, L-032 e art. 71), com a conta de jornadas por comp
 - 16:37 deploy.sh da n5 pronto na copia (opus): tres selos com --viva antes do migrate, 30 casos verdes, vermelho no deploy da main e tres mutantes caem (logs/SELOS-DE-HOST-VERMELHOS-NO-MAIN/deploy_n5/red.txt)
 - 16:37 colhido PAUTA-09-TERCEIRO-LADO construtor_b8/r.rc (16:37 rc=0): previsto sem resposta vira sem_devido; cadeia b8 no ar
+- 16:39 colhido DESLIGADO-PORTA-DO-CHAMADO quanto_afeta_k4_sonda/r.rc (16:39 rc=0): comps 09 a 11 com 130 desligados com chamado aberto, 50 com pergunta, 30 com disputa; nenhum retido na folha
+- 16:39 LACO DESLIGADO-PORTA-DO-CHAMADO: 130 colabs passam do limite de 10, e nenhum dinheiro exportado errado foi provado; a obra se reduz ao nucleo (portas de nascimento e reuso, reabertura, efetivacao, passivo); saem os mecanismos dos bloqueios 2, 4 e 5
+- 16:39 DESPACHO DESLIGADO-PORTA-DO-CHAMADO: recorte arquivo a arquivo e censo fechado -> Codex censo
+- 16:40 fatias 1 e 3b da ESMERIL-DA-FABRICA seguem guardadas; a cura da jaula (SELOS n5) esta com deploy.sh pronto e construtor no ar
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.

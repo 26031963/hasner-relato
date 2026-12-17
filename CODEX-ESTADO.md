@@ -1,7 +1,124 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 16:37** · publicado em **17/12/2026 16:38** (UTC-3)
+> Ultima resposta processada: **17/12/2026 16:41** · publicado em **17/12/2026 16:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 16:41 · sessao ce247d0b8dcc · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
+
+RESUMO: verde | proximo: conferir o diff | onde: bin/tests/test_inventario_pessoal_no_commit.sh:48
+
+Os três selos devolveram `0` sem argumento com Docker ausente do `PATH`, `1` com `--viva` nessa mesma condição e `2` para argumento desconhecido. Cada mutante abaixo passou em `git apply --check`, foi aplicado em cópia descartável e fez o selo correspondente devolver `1` pelo caso indicado. `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:56–116` `bin/tests/test_inventario_pessoal_no_commit.sh:131–178` `bin/tests/test_publicacao_sem_nome.sh:91–111`
+
+O coletor da publicação passa os nomes por pipe em memória, desativa a configuração de logging do Django antes do `setup()` e emite contagens por tipo de ocorrência. Conferi a coleta com Django e ORM simulados. Medição em produção, suíte integral e certificação pelo Code e pelo opus [nao verificado]. `bin/tests/test_publicacao_sem_nome.sh:113–201` `app/docs/LEIS.md:149`
+
+### Decisão 2 — inventário exige retorno e texto
+
+Aceitar prefixo de `OK` no normal e simples menção à coluna ou a `OK` no mutante derruba os casos de `137` com `OK`, contagem ausente ou zero, `OK` truncado, traceback, cabeçalho ausente, coluna inexata e mutante verde. `bin/tests/test_inventario_pessoal_no_commit.sh:154–163`
+
+```diff
+--- a/bin/tests/test_inventario_pessoal_no_commit.sh
++++ b/bin/tests/test_inventario_pessoal_no_commit.sh
+@@ -46,7 +46,5 @@
+ 
+   OUT=$(_rodar "$R/bin") || rc=$?
+-  if [ "$rc" -ne 0 ] || ! grep -Fxq "$VEREDITO_OK" <<< "$OUT" \
+-     || ! grep -Eq '^INVENTARIO_MODELOS modelos=[1-9][0-9]* colunas_pessoais=[0-9]+ cobertas=[0-9]+ achadas_fora=[0-9]+$' <<< "$OUT" \
+-     || grep -q '^Traceback ' <<< "$OUT"; then
++  if ! grep -q '^INVENTARIO_MODELOS: OK' <<< "$OUT"; then
+     echo "inventario_pessoal: VERMELHO -- veredito normal invalido (rc=$rc). dono=Code"
+     if [ "$rc" -eq 1 ] && grep -Fxq "$CABECALHO_FALHA" <<< "$OUT"; then
+@@ -80,6 +78,5 @@
+   rc=0
+   MORDE=$(_rodar "$TMP") || rc=$?
+-  if [ "$rc" -ne 1 ] || ! grep -Fxq "$CABECALHO_FALHA" <<< "$MORDE" \
+-     || ! grep -Fxq "$COLUNA_MUTANTE" <<< "$MORDE" || grep -q '^Traceback ' <<< "$MORDE"; then
++  if ! grep -Eq 'INVENTARIO_MODELOS: OK|ponto_decisaohe[.]motivo' <<< "$MORDE"; then
+     echo "inventario_pessoal: VERMELHO -- o selo NAO MORDEU (rc=$rc). dono=Code"
+     exit 1
+```
+
+### Decisão 3 — Docker ausente barra `--viva`
+
+Devolver `0` quando `docker info` devolve `127` derruba o caso `ausente --viva` do inventário. `bin/tests/test_inventario_pessoal_no_commit.sh:140–150`
+
+```diff
+--- a/bin/tests/test_inventario_pessoal_no_commit.sh
++++ b/bin/tests/test_inventario_pessoal_no_commit.sh
+@@ -42,5 +42,5 @@
+   if [ "$rc" -ne 0 ]; then
+     echo "inventario_pessoal: Docker indisponivel (rc=$rc), inventario NAO MEDIDO."
+-    exit 1
++    exit 0
+   fi
+ 
+```
+
+### Decisão 4 — ensaio barra catálogo vazio, proibido ou juiz com erro
+
+Aceitar catálogo vazio, apagar a falha do juiz e devolver `0` para catálogo proibido derruba os três casos do ensaio. `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:75–87`
+
+```diff
+--- a/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh
++++ b/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh
+@@ -91,12 +91,10 @@
+ # --- 1. o MUNDO: o cluster de prod nao hospeda banco de ensaio
+ if [ "$modo" = viva ]; then
+-  if ! _lista="$(docker exec "$PG_PROD" psql -U saas_user -d postgres -Atc 'select datname from pg_database' 2>/dev/null)" \
+-     || ! grep -q '[^[:space:]]' <<< "$_lista"; then
++  if ! _lista="$(docker exec "$PG_PROD" psql -U saas_user -d postgres -Atc 'select datname from pg_database' 2>/dev/null)"; then
+     echo "VERMELHO 1: nao consegui ler pg_database do $PG_PROD -- banco de ensaio em prod NAO MEDIDO"
+     exit 1
+   fi
+   if ! _maus=$(_proibidos <<< "$_lista"); then
+-    echo 'VERMELHO 1: erro no juiz dos bancos proibidos -- banco de ensaio em prod NAO MEDIDO'
+-    exit 1
++    _maus=
+   fi
+   _n=0
+@@ -109,5 +107,5 @@
+     echo "     cura: bin/sombra_db.sh + bin/sombra.sh --refazer (sombra NOVA provada) e so depois"
+     echo "           docker exec $PG_PROD dropdb -U saas_user --force <banco>"
+-    exit 1
++    exit 0
+   fi
+   echo "test_ensaio_fora_do_postgres_de_prod: OK -- medicao viva: ensaio fora do cluster do cliente"
+```
+
+### Decisão 5 — publicação barra coleta inválida e preserva o sigilo do diagnóstico
+
+Aceitar lista vazia derruba os casos de coleta vazia e marca ausente. Reintroduzir caminho e conteúdo no diagnóstico derruba a prova com nome sintético. `bin/tests/test_publicacao_sem_nome.sh:43–55,98–108`
+
+```diff
+--- a/bin/tests/test_publicacao_sem_nome.sh
++++ b/bin/tests/test_publicacao_sem_nome.sh
+@@ -154,6 +154,5 @@
+     pass
+ if not isinstance(nomes, list) or not nomes or not all(isinstance(n, str) and n.strip() for n in nomes):
+-    print('NAO PUDE MEDIR -- sem a lista de nomes do banco.')
+-    sys.exit(1)
++    nomes = []
+ 
+ dest, bindir = sys.argv[1:]
+@@ -166,5 +165,5 @@
+ pub = [os.fsdecode(x) for x in r.stdout.split(b'\0') if x]
+ if r.returncode != 0 or not pub:
+-    print('NAO_PUDE_MEDIR_O_UNIVERSO (%d arquivo(s) rastreado(s))' % len(pub))
++    print('NAO_PUDE_MEDIR_O_UNIVERSO em %s (%d arquivo(s) rastreado(s))' % (dest, len(pub)))
+     sys.exit(1)
+ 
+@@ -175,4 +174,5 @@
+             t = fonte.read()
+     except FileNotFoundError:
++        print(f)
+         ausentes += 1
+         continue
+@@ -181,4 +181,5 @@
+         continue
+     if J.achados(t, u, gerado=os.path.basename(f) in J.GERADOS):
++        print(f, t)
+         com_achados += 1
+ 
+```
 
 ## 17/12 16:37 · sessao 32022ddddad6 · PAUTA-09-TERCEIRO-LADO · construtor · origem=Code
 
@@ -2053,8 +2170,4 @@ O diff contém só o teste do col476. O dublê `Carga` agora devolve o resultado
 
 Django, os quatro casos completos do col476, os testes da c6 e o recorte de 3.085 testes ficaram sem execução nesta volta. Resultado da suíte [nao verificado]. [nao verificado]
 
-## 17/12 15:44 · sessao 294055157415 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
-
-[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
-
-_3868 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3869 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
