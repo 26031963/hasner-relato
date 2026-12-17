@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 01:51** · publicado em **17/12/2026 01:53** (UTC-3)
+> Ultima resposta processada: **17/12/2026 01:57** · publicado em **17/12/2026 01:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 01:57 · sessao 546ded66f117 · COBPARC-FUROS-LEITOR-PARCIAL · construtor · origem=Code
+
+RESUMO: verde | proximo: Code rodar a suíte e o RED, depois opus verificar | onde: app/folha/tests/test_causas.py:275
+
+A candidata altera apenas `app/folha/tests/test_causas.py`. Os quatro cenários da base passaram com a ata lavrada e conservaram as causas e os contadores esperados. O classificador conta furos via `marcos_apagados`. As novas asserções consultam `marcos_pendentes` na mesma ata entregue ao classificador. `app/folha/causas.py:131` · `app/relatorios/furos.py:46` · `app/folha/tests/test_causas.py:275`
+
+| Sítio na base | O que provava | Cobertura na candidata |
+|---|---|---|
+| `app/folha/tests/test_causas.py:206` | A precedência da falta de ata sobre a órfã em folga. A variante pendente repetia o caso com duas dispensas e uma órfã. | Removi a variante. O caso vizinho conserva a precedência e `test_pendencia_lavrada_tem_a_mesma_contagem_do_juiz` exige a saída carimbada. `app/folha/tests/test_causas.py:202` · `app/folha/tests/test_causas.py:304` |
+| `app/folha/tests/test_causas.py:239` | `indeterminado`, 1 previsto e 0 furos, com uma ata sintética sem lâmpadas entregue ao classificador. | Removi o duplicado. `test_pendencia_lavrada_tem_a_mesma_contagem_do_juiz` prova o mesmo resultado com entrada dispensada e saída pendente na ata lida. `app/folha/tests/test_causas.py:304` |
+| `app/folha/tests/test_causas.py:351` | Dois dias furados e uma órfã, mesmo apagando a chave da célula. | Lava quatro marcos na ata da parcial. Exige que apenas a saída das 19h esteja pendente e preserva `indeterminado`, 2 previstos e 2 furos. `app/folha/tests/test_causas.py:344` |
+| `app/folha/tests/test_causas.py:397` | Um dia comum furado na janela mista, com 2 ou 3 dias previstos, mesmo apagando a chave da célula. | Exige a saída das 19h pendente na ata do dia comum e conserva `indeterminado` e 1 furo nas duas janelas. `app/folha/tests/test_causas.py:387` |
+| `app/folha/tests/test_causas.py:1106` | A saída tinha `acesa_lavrada=None` antes do teto e virava furo no teto. | Acrescentei a exigência da saída das 17h carimbada antes do teto. Reproduzi a asserção em memória, onde apagar o carimbo devolveu `[]`. Execução do caso com banco [nao verificado]. `app/folha/tests/test_causas.py:1118` |
+
+**RED em memória.** Os quatro casos originais passaram com a chave retirada. Na candidata, apagar só `pendente` da lâmpada derrubou individualmente os três testes que cobrem os quatro sítios. Todos esperavam a saída das 19h e receberam `[]`. A reprodução dos quatro cenários com ata também caiu no mutante 1, incluindo a variante removida da linha 206. `app/folha/tests/test_causas.py:284` · `app/folha/tests/test_causas.py:304` · `app/folha/tests/test_causas.py:344` · `app/folha/tests/test_causas.py:387`
+
+O executor em memória rodou 41 testes com `unittest`, carregando as funções puras da cópia porque Django e `freezegun` estavam indisponíveis no ambiente. A candidata passou nos 41. O mutante 1 teve 5 falhas por omitir saídas carimbadas. O mutante 2 teve 6 falhas por incluir lâmpadas sem carimbo, entre elas a entrada apagada das 23h e a saída sem batida das 07h30. A suíte no executor do projeto e a certificação pelo Code e pelo opus ficam [nao verificado]. `app/folha/tests/test_causas.py:5` · `app/folha/tests/test_causas.py:284` · `app/folha/tests/test_causas.py:367`
+
+**Mutante 1** — devolve sempre `[]`. `app/ponto/services/lastro.py:160`
+
+```diff
+--- a/app/ponto/services/lastro.py
++++ b/app/ponto/services/lastro.py
+@@ -159,7 +159,5 @@
+     Lista vazia = nenhum marco em aberto na ata (dia passado, ou dia de hoje ja vencido)."""
+-    return [{'hora': lamp.get('hora'), 'tipo': lamp.get('tipo')}
+-            for lamp in ((getattr(cel, 'ata', None) or {}).get('lampadas') or [])
+-            if isinstance(lamp, dict) and lamp.get('pendente')]
++    return []
+ 
+ 
+ def _lastro_da_ponta(cel, sem_par):
+```
+
+**Mutante 2** — admite também lâmpadas apagadas ou sem hora de batida, pelo campo `luz`. `app/ponto/services/lastro.py:162`
+
+```diff
+--- a/app/ponto/services/lastro.py
++++ b/app/ponto/services/lastro.py
+@@ -159,7 +159,8 @@
+     Lista vazia = nenhum marco em aberto na ata (dia passado, ou dia de hoje ja vencido)."""
+     return [{'hora': lamp.get('hora'), 'tipo': lamp.get('tipo')}
+             for lamp in ((getattr(cel, 'ata', None) or {}).get('lampadas') or [])
+-            if isinstance(lamp, dict) and lamp.get('pendente')]
++            if isinstance(lamp, dict) and (lamp.get('pendente')
++                                          or lamp.get('acesa') is False or not lamp.get('luz'))]
+ 
+ 
+ def _lastro_da_ponta(cel, sem_par):
+```
 
 ## 17/12 01:51 · sessao 678e32398bc1 · PAR-PELO-TURNO · leitura · origem=Code
 
@@ -378,15 +429,4 @@ RESUMO: vermelho | proximo: completar o aval e reconferir quando exigível | ond
 >
 > Corrigir pela regra escrita e registrar no RELATO `DECIDIDO PELA LEI <L-NNN ou secao>: <opcao> | contestavel` quando couber. Quando `AVAL-CONFERIDO` for exigível, abrir construtor após reconferência verde com prova da chamada real pelo wrapper e recibo válido, ou com dispensa literal do Ronald. Subir ao Ronald só lacuna real de lei, com duas opções e o custo de cada. Segue a fila independente. PAREI só em lei ou `!`. `CLAUDE.md:218–232` [nao verificado]
 
-## 17/12 01:17 · sessao 9d03c26efcfc · COBPARC-FUROS-LEITOR-PARCIAL · censo · origem=Code
-
-RESUMO: achado | proximo: devolver o órfão à cura pela L-111 | onde: app/escala/services/leitor_celula.py:203
-
-1. **Quem perguntou.** O enunciado do `verif_c14` pediu a obra “INTEIRA contra a base” e perguntou no item 8: “Ficou orfao, comentario que mente ou regra repetida?” O brief restringiu a construção com “Nada em leitor_celula.py”, e o relatório registrou a retirada de `furos_sem_sinais`. A verificação abrangia o órfão. `x_2_pergunta_verif_c14.md:3` · `x_2_pergunta_verif_c14.md:11` · `x_4_brief_c14.md:36` · `x_5_relatorio_c14.md:12`
-2. **Quem triou.** O verificador registrou em **FILA 6** que “a projeção de `pendente` ficou sem leitor funcional localizado”. A triagem liberou o pouso com zero bloqueios e justificou a ida para a fila do achado de CADASTRO sob `sem_furo`. Para o órfão, falta o registro da decisão específica, com motivo, destino e responsável [nao verificado]. `x_3_resposta_verif_c14.md:13` · `x_6_triagem.txt:8202` · `.claude/skills/cura-e-selos/SKILL.md:42`
-
-**Classe (b) — viu e a triagem descartou como bloqueio.** O verificador identificou a projeção órfã, e ela ficou em fila quando a triagem liberou o pouso. A cópia ainda grava `pendente` na célula da grade, e o laudo atribui à c14 a retirada do único leitor funcional dessa chave. A L-111 exigia retirar a projeção e os testes que a sustentavam no mesmo commit. `.claude/skills/cura-e-selos/SKILL.md:60` · `x_3_resposta_verif_c14.md:13` · `x_6_triagem.txt:8202` · `app/escala/services/leitor_celula.py:203` · `x_1_laudo_j16.md:11` · `CLAUDE.md:168` · `.claude/skills/cura-e-selos/SKILL.md:14`
-
-**Pergunta antes da inteira.** Depois de retirar a leitura de `pendente` em `causas.py`, quem ainda lê essa chave na célula da grade em produção, com arquivo e linha, e, se o total for zero, onde a projeção e os testes que a sustentam saem no mesmo commit pela L-111? `x_1_laudo_j16.md:11` · `app/escala/services/leitor_celula.py:203` · `CLAUDE.md:168`
-
-_3510 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3511 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
