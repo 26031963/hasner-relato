@@ -8459,6 +8459,11 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 06:59 colhido DESLIGADO-PORTA-DO-CHAMADO volta_c19h/r.rc (06:58 rc=0): volta verde
 - 07:01 colhido ACORDA-NA-PORTA-USO prova_viva_h1/r.rc (06:55 rc=1): os 8 de maquina viva verdes na raiz; fora da lista sobram os tres censos (ORFAOS p2) e rm_com_guarda, ja verde em medida_rm
 - 07:01 colhido PREVISTO-ZERADO-SEM-GUARDA volta_c9/r.rc (07:01 rc=0): volta verde
+- 07:06 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA recorte_c1/r.rc (07:05 rc=1): 13 de 15 mutantes mortos; m11 e m12 (feriado) sem teste, e o selo pede tirar o arquivo da lista sem relogio
+- 07:06 superado WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA verif_c1/r.rc (07:05 rc=3): nao abriu; c2 = 2403ce452 so com teste e lista, cadeia relancada
+- 07:08 DESPACHO DESLIGADO-PORTA-DO-CHAMADO triagem_c19h: verdade, produtor e menor cura dos 7 bloqueios -> Codex leitura; matricula nula -> sonda da sessao
+- 07:08 colhido DESLIGADO-PORTA-DO-CHAMADO verif_c19h/r.rc (07:07 rc=0): 7 bloqueios e 3 de fila; 1o laudo da fatia refeita, sem LACO; nenhum construtor antes da triagem
+- 07:08 colhido DESLIGADO-PORTA-DO-CHAMADO inteira_c19h/r.rc (07:07 rc=3): nao rodou, verificador com bloqueio
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
