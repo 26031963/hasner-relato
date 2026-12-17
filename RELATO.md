@@ -9259,6 +9259,10 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 16:42 selo do inventario feito pelo opus: 8 mutantes caem e a medida viva deu verde (96 modelos, 0 coluna fora)
 - 16:43 colhido INTERVALO-PRE-ASSINALADO-CONTRATO lei_turno_curto/r.rc (16:42 rc=0): dos 41 vermelhos, quase todos sao expectativa antiga; a lei so nao diz quanto da duracao sem horario sai de dia interrompido (trabalho de ate 360 min); sonda da contagem no ar na sombra, com o codigo da c54
 - 16:44 superado INTERVALO-PRE-ASSINALADO-CONTRATO sonda_turno_curto/r.rc (16:43 rc=125): a copia nao tinha app/media; pasta criada e sonda relancada
+- 16:47 colhido O317 recorte_b2/r.rc (16:47 rc=0): 1.085 testes verdes, base sem a cura com 7 vermelhos e os 5 mutantes caem
+- 16:48 colhido DESLIGADO-PORTA-DO-CHAMADO recorte_nucleo_k5/r.rc (16:48 rc=0): nucleo com 99 dos 101 arquivos, 37 deles em parte; a via propria de desligamento fica porque o pronto a exige; 0 pergunta de lei
+- 16:48 PUXADA DESLIGADO-PORTA-DO-CHAMADO k5 -> vaga Codex: so o nucleo, com os bloqueios 1, 3 e 6
+- 16:50 fatias 1 e 3b da ESMERIL-DA-FABRICA esperam o pouso da SELOS: deploy.sh e selo do inventario prontos (ef548e465), faltam os dois selos do n6
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.

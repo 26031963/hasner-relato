@@ -1,7 +1,232 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 16:42** · publicado em **17/12/2026 16:46** (UTC-3)
+> Ultima resposta processada: **17/12/2026 16:50** · publicado em **17/12/2026 16:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 16:50 · sessao bb4f7e6f2d8b · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
+
+RESUMO: verde | proximo: conferir o diff | onde: bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:79
+
+Os dois selos passaram com dublês em um `PATH` sem Docker. Sem argumento retornaram `0` e avisaram que a medição viva exige `--viva`. Com `--viva` retornaram `1`. Com argumento inválido retornaram `2`. `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:79` `bin/tests/test_publicacao_sem_nome.sh:95`
+
+A publicação mantém a coleta em memória, define `LOGGING_CONFIG = None` antes de inicializar o Django e conta cada arquivo afetado por tipo de sítio, `CAMINHO` ou `CONTEUDO`. No caso sintético com nome nos dois sítios, o selo retornou `1` e imprimiu apenas as contagens por tipo. A base expôs o nome sintético no diagnóstico do mesmo caso. `bin/tests/test_publicacao_sem_nome.sh:107` `bin/tests/test_publicacao_sem_nome.sh:130` `bin/tests/test_publicacao_sem_nome.sh:149` `bin/tests/test_publicacao_sem_nome.sh:180`
+
+Os três diffs passaram em `git apply --check` e fizeram os selos correspondentes retornarem `1` nas cópias de prova. Suíte inteira, medição em produção e certificação pelo Code e pelo opus [nao verificado]. `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:79` `bin/tests/test_publicacao_sem_nome.sh:95`
+
+**Decisão 3.** O mutante remove o aviso da candidata e devolve `0` para Docker indisponível em `--viva` e para argumento inválido. Os três casos ficam vermelhos nos dois selos. `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:79` `bin/tests/test_publicacao_sem_nome.sh:95`
+
+```diff
+--- a/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh
++++ b/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh
+@@ -30,3 +30,3 @@
+   echo 'test_ensaio_fora_do_postgres_de_prod: argumento invalido. Use sem argumento ou --viva.' >&2
+-  exit 2
++  exit 0
+ fi
+@@ -117,3 +117,3 @@
+     echo "VERMELHO 1: nao consegui ler pg_database do $PG_PROD -- banco de ensaio em prod NAO MEDIDO"
+-    exit 1
++    exit 0
+   fi
+@@ -137,3 +137,2 @@
+ fi
+-echo 'medicao viva: execute com --viva na raiz viva.'
+ 
+--- a/bin/tests/test_publicacao_sem_nome.sh
++++ b/bin/tests/test_publicacao_sem_nome.sh
+@@ -31,3 +31,3 @@
+   echo 'test_publicacao_sem_nome: argumento invalido. Use sem argumento ou --viva.' >&2
+-  exit 2
++  exit 0
+ fi
+@@ -145,3 +145,3 @@
+     echo 'test_publicacao_sem_nome: NAO PUDE MEDIR -- sem a lista de nomes do banco.'
+-    exit 1
++    exit 0
+   fi
+@@ -205,3 +205,2 @@
+ fi
+-echo 'medicao viva: execute com --viva na raiz viva.'
+ 
+```
+
+**Decisão 4.** O mutante aceita catálogo vazio, segue após encontrar banco proibido e converte erro do juiz em sucesso. Caem os casos de catálogo vazio e proibido e o erro do juiz nas duas portas. `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:84` `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:100`
+
+```diff
+--- a/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh
++++ b/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh
+@@ -43,3 +43,3 @@
+ # O caso 4 chama o mesmo juiz do caso 1, com uma lista de datname sintetica.
+-_proibidos() { _grep_ou_vazio -E '^(sombra|juliani_ref_.*)$'; }
++_proibidos() { _grep_ou_vazio -E '^(sombra|juliani_ref_.*)$'; return 0; }
+ 
+@@ -114,4 +114,3 @@
+ if [ "$modo" = viva ]; then
+-  if ! _lista="$(docker exec "$PG_PROD" psql -U saas_user -d postgres -Atc 'select datname from pg_database' 2>/dev/null)" \
+-     || ! grep -q '[^[:space:]]' <<< "$_lista"; then
++  if ! _lista="$(docker exec "$PG_PROD" psql -U saas_user -d postgres -Atc 'select datname from pg_database' 2>/dev/null)"; then
+     echo "VERMELHO 1: nao consegui ler pg_database do $PG_PROD -- banco de ensaio em prod NAO MEDIDO"
+@@ -132,3 +131,2 @@
+     echo "           docker exec $PG_PROD dropdb -U saas_user --force <banco>"
+-    exit 1
+   fi
+```
+
+**Decisão 5.** O mutante grava a coleta em disco, aceita lista vazia ou sem marca e imprime o caminho e o conteúdo do achado. Caem os casos de lista vazia, marca inicial ausente, marca final ausente, nome no diagnóstico e o controle verde com `TMPDIR` indisponível. `bin/tests/test_publicacao_sem_nome.sh:101` `bin/tests/test_publicacao_sem_nome.sh:107`
+
+```diff
+--- a/bin/tests/test_publicacao_sem_nome.sh
++++ b/bin/tests/test_publicacao_sem_nome.sh
+@@ -148,4 +148,6 @@
+ 
+-  # O pipe leva a coleta em memoria ao descritor 3. O stdin leva o codigo do juiz.
+-  if ! printf '%s\n' "$resposta" | python3 - "$DEST" "$RAIZ/bin" 3<&0 2>/dev/null <<'PY_VARREDURA'
++  TEMP_COLETA=$(mktemp -d) || exit 1
++  trap 'rm -rf "$TEMP_COLETA"' EXIT
++  printf '%s\n' "$resposta" > "$TEMP_COLETA/coleta" || exit 1
++  if ! python3 - "$DEST" "$RAIZ/bin" 3<"$TEMP_COLETA/coleta" 2>/dev/null <<'PY_VARREDURA'
+ import json
+@@ -159,8 +161,6 @@
+         linhas = fonte.read().split('\n')
+-    inicio = linhas.index('__SELO_PUBLICACAO_NOMES_INICIO__')
+-    if linhas[inicio + 2] == '__SELO_PUBLICACAO_NOMES_FIM__':
+-        nomes = json.loads(linhas[inicio + 1])
+-except (ValueError, IndexError):
++    nomes = json.loads(next(linha for linha in linhas if linha.startswith('[')))
++except (ValueError, StopIteration):
+     pass
+-if not isinstance(nomes, list) or not nomes or not all(isinstance(n, str) and n.strip() for n in nomes):
++if not isinstance(nomes, list) or not all(isinstance(n, str) and n.strip() for n in nomes):
+     print('NAO PUDE MEDIR -- sem a lista de nomes do banco.')
+@@ -191,2 +191,3 @@
+         totais['CONTEUDO'] += 1
++        print(f, t)
+ 
+```
+
+## 17/12 16:48 · sessao 7d83b352dc73 · DESLIGADO-PORTA-DO-CHAMADO · censo · origem=Code
+
+RESUMO: fica o núcleo com a via própria de desligamento e as curas 1, 3 e 6 | proximo: construir o recorte e provar os REDs | onde: app/docs/BACKLOG.md:2344
+
+## Tabela 1
+
+O x_4 traz **101 caminhos nominais** e declara **102 arquivos** no rodapé. A tabela cobre os 101 caminhos escritos. O eventual 102º caminho e a identidade Git da cópia ficam [nao verificado]. O x_5 termina em `app/ponto/utils.py`. A partir desse ponto e nos testes ausentes do patch, a classificação usa o comportamento visível na cópia. A comparação exata dos hunks com a base fica [nao verificado].
+
+| # | Arquivo e linha | Decisão | Motivo |
+|---:|---|---|---|
+| 1 | `app/api/foto_recebida.py:71` | FICA | A foto relê sob a trava e preserva o episódio encerrado. |
+| 2 | `app/api/tests/test_desligado_recusa_chamado.py:32` | FICA | Cobre batida preservada e recusa de chamado e justificativa na API. |
+| 3 | `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:108` | FICA | Mantém a prova da cobrança da justificativa com os dublês da guarda nova. |
+| 4 | `app/api/views.py:759` | FICA | Traduz a recusa da disputa, da justificativa, do chamado e da correção nas quatro bordas. |
+| 5 | `app/api/views_core.py:747` | FICA | Preserva a resposta de batida gravada quando a disputa é recusada. |
+| 6 | `app/chamados/juizes.py:774` | FICA | A via encerra a cobrança sem testemunhar o fato e retira a pergunta da correção. |
+| 7 | `app/chamados/management/commands/auditar_invariantes_chamados.py:680` | FICA EM PARTE | Ficam a violação I5f e a contagem separada I5g exigidas para distinguir os vivos automáticos dos assinados, com a cronologia desconhecida no dry do passivo e a apresentação geral voltando à base. |
+| 8 | `app/chamados/management/commands/smoke_chamados.py:103` | FICA | O smoke acusa explicitamente a recusa das portas que exercita. |
+| 9 | `app/chamados/migrations/0061_via_desligamento.py:8` | FICA | Registra a escolha exigida no campo existente. |
+| 10 | `app/chamados/models.py:143` | FICA EM PARTE | Ficam nascimento e reuso sob C, reabertura e assinatura, ciência, fecho com corte, travas e proteções da via, com recusa da identidade encerrada em `3582` no contrato de recusa de `3470`, sem devolver a linha como reuso bem-sucedido. |
+| 11 | `app/chamados/services/abertura.py:164` | FICA | A abertura pelo DP julga antes do dedup e propaga a recusa antes de nota ou push. |
+| 12 | `app/chamados/services/acoes_chamado.py:298` | FICA EM PARTE | Ficam o motivo no ato de transição e o tratamento da corrida, com a mensagem gravada na ordem da base. |
+| 13 | `app/chamados/services/acoes_disputa.py:264` | FICA EM PARTE | Ficam reabertura administrativa atômica, tratamento de recusa da âncora, da correção e do repasse, com sucesso comunicado apenas para o efeito confirmado. |
+| 14 | `app/chamados/services/adesao.py:89` | FICA EM PARTE | Ficam o manejo de `None` e do retorno de `reabrir`, com o veto automático de `VIA_CASCADE` concentrado na porta comum. |
+| 15 | `app/chamados/services/declaracao_texto.py:293` | FICA | As duas declarações guardam a identidade sob trava e tratam o atendimento recusado. |
+| 16 | `app/chamados/services/disputa_emissao.py:678` | FICA EM PARTE | Ficam guardas sob C antes de estoque e escrita, ordem de travas e recusas individuais em emissão, repasse, âncora, resposta e correção, saindo `encerrados` por motivo e o sucesso do repasse esvaziado pela recusa. |
+| 17 | `app/chamados/services/fabrica_da_celula.py:167` | FICA | Compartilha a releitura sob a trava entre a relavra protegida e a emissão. |
+| 18 | `app/chamados/services/fecho_runtime.py:146` | FICA | A porta comum transporta o motivo até a transição assinada. |
+| 19 | `app/chamados/services/fio.py:981` | FICA EM PARTE | Ficam o motivo e a recusa no POST, com a ordem da base, e entram as guardas em `reapontar_resolvedora` e `rechavear_data_evento` para o B3. |
+| 20 | `app/chamados/services/materializacao.py:978` | FICA | A leitura de aplicação reconhece o encerramento por desligamento. |
+| 21 | `app/chamados/services/regularizacao_ext.py:240` | FICA | O lote novo depende do chamado e o reuso do lote consulta a situação antes do dedup. |
+| 22 | `app/chamados/services/relavra_via.py:178` | FICA | Exclui a via do descarimbo e relê os donos antes de religar a cobrança. |
+| 23 | `app/chamados/services/trava_do_colaborador.py:112` | FICA | A releitura de situação e empresa é compartilhada pela estampa da aquisição de C. |
+| 24 | `app/chamados/services/trilha_reabertura.py:18` | FICA | A recusa, a assinatura e a classificação do passivo têm consumidores no núcleo. |
+| 25 | `app/chamados/services/validacao.py:768` | FICA EM PARTE | Ficam o estado e as guardas sob trava em validar, recusar e conferir data, preservando as recusas antecipadas da base onde continuam válidas. |
+| 26 | `app/chamados/signals.py:143` | FICA EM PARTE | Ficam as supressões dos efeitos cobertos pela cascata e sai a supressão do receiver que retoma a regularização pós-commit. |
+| 27 | `app/chamados/tests/duble_pergunta.py:9` | FICA | O dublê sustenta testes das portas que passam a ler a via. |
+| 28 | `app/chamados/tests/e4b_c12_ast.py:248` | FICA EM PARTE | Fica o reconhecimento da porta e do `ato=` adiado exigido pelos sítios retidos. |
+| 29 | `app/chamados/tests/e4b_c12_sitios.json:159` | FICA EM PARTE | Ficam S20 e as entradas de transição humana, alinhadas às chamadas do recorte. |
+| 30 | `app/chamados/tests/test_a27_recusa_com_dono.py:475` | FICA | Preserva a prova da muda ao lado da resposta já julgada. |
+| 31 | `app/chamados/tests/test_c20_juiz3_outbox.py:118` | FICA EM PARTE | Ficam atomicidade do chamado com o evento e rollback do savepoint de `criar`. |
+| 32 | `app/chamados/tests/test_c7_red_minimos.py:221` | FICA | Cobra a via própria e o fecho da disputa com resposta sem veredito. |
+| 33 | `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:45` | FICA | Adapta o dublê do carimbo que agora conhece a via própria. |
+| 34 | `app/chamados/tests/test_cef_c1_sem_banco.py:168` | FICA EM PARTE | Ficam os dublês das travas e da via e as provas de episódio, contexto e foto, ajustados à emissão sem veto por motivo. |
+| 35 | `app/chamados/tests/test_cef_c3_sem_banco.py:54` | FICA | O dublê acompanha a guarda de dono na resposta e mantém os casos de recepção e upload. |
+| 36 | `app/chamados/tests/test_desligado_porta_do_chamado.py:51` | FICA EM PARTE | Ficam portas, assinaturas, classificação, relavra e recusas de lote e repasse, sai a realocação ampla em `351` e a fixture de `282` fica com expectativa de recusa real e sem sucesso vazio. |
+| 37 | `app/chamados/tests/test_desligado_porta_do_chamado_corrida.py:91` | FICA | Prova as ordens de commit de `criar`, `abrir`, sinal web, emissão e ciência. |
+| 38 | `app/chamados/tests/test_e1_fila.py:200` | FICA | A declaração e o repasse retêm o contrato de ordem C → D → Chamado → Pergunta. |
+| 39 | `app/chamados/tests/test_e1_fila_v2_2_integracao.py:64` | FICA | Preserva a prova de ordem e recusa do repasse real. |
+| 40 | `app/chamados/tests/test_e1_fila_v2_2_recusa.py:146` | FICA EM PARTE | Ficam a recusa declarada, a trilha após savepoint e os dublês correspondentes ao contrato retido. |
+| 41 | `app/chamados/tests/test_e1_fila_v2_2_trava.py:128` | FICA | O dublê acompanha a reentrada sob as travas da cascata. |
+| 42 | `app/chamados/tests/test_e1_v15e_contrato_de_saida.py:130` | FICA EM PARTE | O selo admite a recusa explícita sem linha e continua exigindo dia do juiz para toda saída com linha. |
+| 43 | `app/chamados/tests/test_e1_v15g.py:199` | FICA | Preserva a prova de reuso de episódio comum e a ordem das travas. |
+| 44 | `app/chamados/tests/test_e1_v5_ordem_trava.py:100` | FICA | Protege a ordem de travas das portas mantidas. |
+| 45 | `app/chamados/tests/test_e1_volta2.py:181` | FICA | A guarda do repasse segue depois da trava e antes da escrita. |
+| 46 | `app/chamados/tests/test_e4_expand.py:120` | FICA EM PARTE | Ficam os dublês necessários às guardas de dono e via, à reabertura e ao escopo da cascata. |
+| 47 | `app/chamados/tests/test_e4b_c12_orm.py:152` | FICA | Exercita a cascata com resposta e compara o gravado da competência exportada. |
+| 48 | `app/chamados/tests/test_e4b_c4v7_memoria.py:110` | FICA | O harness de receivers acompanha o escopo mantido. |
+| 49 | `app/chamados/tests/test_e4b_classe_e_memoria.py:17` | FICA | O dublê compartilhado atende à leitura composta usada nos casos de reabertura e fecho. |
+| 50 | `app/chamados/tests/test_e4c_f5_h4_resposta_apos_absorcao.py:78` | FICA EM PARTE | Ficam os ajustes das âncoras dos mutantes das portas de resposta e declaração preservadas. |
+| 51 | `app/chamados/tests/test_emissao_reata_orfa.py:70` | FICA | Cobra recusa para desligado e reata legítima para ativo. |
+| 52 | `app/chamados/tests/test_estampa_nao_decide.py:143` | FICA | O memo retido precisa do selo de que a estampa indexa e o juiz decide. |
+| 53 | `app/chamados/tests/test_f2_ressuscitar_tarefa_igual.py:196` | FICA | Cobra que o chamado de desligado preserve a pergunta de outro dono. |
+| 54 | `app/chamados/tests/test_juiz_via.py:38` | FICA | Exige destino explícito da via na classificação de testemunha. |
+| 55 | `app/chamados/tests/test_o168_fechadores_fora_do_gate.py:28` | FICA | O inventário acompanha o fecho da cascata em `_efetivar`. |
+| 56 | `app/chamados/tests/test_o261e_f1_porta_encerramento.py:327` | FICA | Cobra o fecho da pergunta antes do chamado pelo executor retido. |
+| 57 | `app/chamados/tests/test_o261e_f2_porta_carimbo.py:674` | FICA | Sela o carimbo pela porta canônica com via própria. |
+| 58 | `app/chamados/tests/test_os6_relogio_memoria.py:197` | FICA EM PARTE | Ficam o caso do silêncio no corte e as adaptações do harness para carimbo e receivers retidos. |
+| 59 | `app/chamados/tests/test_porta_disputa_ciclo.py:114` | FICA | O contrato de correção de cartão passa a incluir a recusa `desligado`. |
+| 60 | `app/chamados/tests/test_raiz_disputa_costura.py:164` | FICA EM PARTE | Sai a expectativa de devolver a encerrada com dia corrente, fica a identidade intacta e entram os REDs da costura e do rechaveamento sob C. |
+| 61 | `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:314` | FICA EM PARTE | Ficam as adaptações dos dublês das duas portas de correção para ler dono e via. |
+| 62 | `app/chamados/tests/test_selo_dedup_premissa_viva.py:128` | FICA | Cobra o veto antes do reuso e preserva os controles para vivo e cascata. |
+| 63 | `app/chamados/tests/test_selo_ordem_de_trava_disputa_colaborador.py:149` | FICA | A ordem continua sendo regra da emissão, reabertura e cascata. |
+| 64 | `app/chamados/tests/test_via_resolucao.py:28` | FICA | Sela a escolha persistida exigida pelo núcleo. |
+| 65 | `app/chamados/views.py:132` | FICA | Traduz as recusas das aberturas e da correção, preservando a ciência condicionada ao resultado. |
+| 66 | `app/chamados/views_arquivar.py:56` | FICA | O resgate que reabre um chamado de desligado passa pela assinatura e pelo gate. |
+| 67 | `app/chamados/views_regularizacao.py:54` | FICA | A view reconhece a recusa de abrir ou reusar lote antes de redirecionar. |
+| 68 | `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:33` | FICA | Seleciona intenções vencidas e consome pelo executor comum. |
+| 69 | `app/colaboradores/services/desligamento.py:137` | FICA EM PARTE | Ficam agendamento, efetivação, universo travado, cascata e trilha, com a liquidação reaproveitada no dry e o informativo integral ligado ao histórico. |
+| 70 | `app/colaboradores/services/vinculo.py:189` | FICA EM PARTE | Fica a releitura sob C antes da escrita no ramo de aceite, com recusa segura de `criar` e push pós-commit do aceite, e a mudança ampla do vínculo direto volta à base. |
+| 71 | `app/colaboradores/tests/test_desligamento_liquida_fio.py:188` | FICA EM PARTE | Ficam as provas de liquidação, informação ao DP, foto, residual, rollback e gravado, ajustando o retroativo de foto para a recusa por identidade e adicionando o histórico acima de 400. |
+| 72 | `app/colaboradores/tests/test_desligamento_liquida_fio_corrida.py:61` | FICA | Prova efetivação única, reagendamento vencedor e recomposição do universo. |
+| 73 | `app/colaboradores/tests/test_desligar_guards.py:37` | FICA EM PARTE | Ficam a idempotência do histórico e a data inválida, com asserção de zero S89 desde a primeira efetivação. |
+| 74 | `app/colaboradores/tests/test_escala_aceite.py:98` | FICA | O teste segue o push pós-commit da porta de aceite retida. |
+| 75 | `app/colaboradores/tests/test_lote3_desligado_sem_porta.py:219` | FICA | A trilha do cron e a proteção contra efetivação repetida continuam no núcleo. |
+| 76 | `app/colaboradores/tests/test_selo_bug95_vinculo_de_desligado.py:97` | FICA EM PARTE | Do caso novo fica a corrida de aceite, saindo a expectativa da guarda nova no vínculo direto. |
+| 77 | `app/colaboradores/tests/test_selo_bug96_demissao_no_futuro.py:122` | FICA | Cobre intenção, data efetiva e histórico sem chamado S89. |
+| 78 | `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:391` | FICA EM PARTE | Fica o censo do painel como destino do informativo e o restante segue o teste da base. |
+| 79 | `app/core/tests/testes_sem_relogio.txt:1` | VOLTA A BASE | A lista geral de relógio fica fora do recorte e as três remoções do x_4 estão [nao verificado]. |
+| 80 | `app/escala/regua_defesa.py:309` | FICA EM PARTE | Fica a captura da recusa do executor quando a realocação passa pelo aceite retido. |
+| 81 | `app/ponto/management/commands/detectar_ausencias.py:301` | FICA | O cron respeita a recusa de abertura antes de reabrir, anexar nota ou contar emissão. |
+| 82 | `app/ponto/services/geofence.py:357` | FICA | Guarda sob C a busca direta e a anexação ao chamado de geofence. |
+| 83 | `app/ponto/services/justificativa.py:489` | FICA | Preserva a rejeição da justificativa e condiciona o aviso ao chamado entregue. |
+| 84 | `app/ponto/services/triagem_batida.py:102` | FICA EM PARTE | Ficam a abertura do sinal de acesso, a guarda do sinal fora de horário e o reuso de anuência sob C, preservando as bordas da batida. |
+| 85 | `app/ponto/tests/test_atela_pergunta_sem_par.py:624` | FICA EM PARTE | Fica a adaptação do dublê que prova a origem factual chegando à porta do repasse. |
+| 86 | `app/ponto/tests/test_cadastro_futuro_c5e.py:347` | FICA EM PARTE | Fica o ajuste da contagem de relógio justificado pelo executor e pelo juiz retidos. |
+| 87 | `app/ponto/tests/test_cadastro_futuro_sem_banco.py:394` | VOLTA A BASE | O dublê da releitura ampla serve ao teste do vínculo direto, que volta à base. |
+| 88 | `app/ponto/tests/test_desligado_recusa_sinalizacao.py:42` | FICA EM PARTE | Ficam anuência, batida admitida, turno aberto e ping, e o veto forçado em `114` fica fora do RED de desligamento coberto pela corrida real. |
+| 89 | `app/ponto/tests/test_dia_batida_c1.py:56` | FICA | O dublê acompanha a guarda do sinal fora de horário e mantém a prova do dia factual. |
+| 90 | `app/ponto/tests/test_o169_legado_encerrado_por_idade.py:168` | FICA | Cobra que o cron de legado respeite a porta comum de reabertura. |
+| 91 | `app/ponto/tests/test_os6_turno_aberto_saida.py:203` | FICA | O dublê do fechamento acompanha o carimbo protegido. |
+| 92 | `app/ponto/tests/test_resolver_f1a.py:511` | FICA | O teste do fecho por silêncio acompanha a dependência do escopo da cascata. |
+| 93 | `app/ponto/tests/test_resolver_passa_na_frente.py:274` | FICA EM PARTE | Fica a adaptação do dublê para a via nas portas de carimbo e validação. |
+| 94 | `app/ponto/utils.py:33` | FICA | Sem posto e férias guardam o reuso diário e tratam o retorno de `criar`. |
+| 95 | `app/ponto/views.py:306` | FICA | O sinal web guarda busca e renovação sob C e o ping já gravado segue quando a abertura recusa. |
+| 96 | `app/templates/chamados/detalhe_local.html:397` | FICA EM PARTE | Fica o campo de motivo do ato de reabertura, com o fluxo combinado de mensagem e status conforme a base. |
+| 97 | `app/templates/chamados/fio_colaborador.html:277` | FICA EM PARTE | Fica o motivo para o resolvido reabrível no formulário que o fio já oferece. |
+| 98 | `app/templates/chamados/partials/_lista_chamados.html:123` | FICA | O resgate que reabre envia o motivo à porta assinada. |
+| 99 | `app/templates/chamados/partials/modal_fio.html:715` | FICA EM PARTE | Fica o motivo do chamado resolvido quando o cartão oferece transição. |
+| 100 | `app/templates/chamados/partials/painel_chamado_turno.html:82` | FICA EM PARTE | Fica o motivo no formulário de resolvido e o fechado continua acessível pelo link ao detalhe. |
+| 101 | `app/templates/ponto/triagem/fora_horario.html` | FICA | A triagem exibe a recusa de anuência produzida pela guarda. `app/ponto/services/triagem_batida.py:332` |
+
+## Via gravada e menor recorte
+
+**A via própria fica.** O pronto manda encerrar por desligamento a respondida sem veredito e a viva de disputa já fechada que segura o chamado-alvo. O corte LU-11 estende a via própria às mudas. A coluna `via_resolucao` já existe. A `0061` acrescenta uma escolha ao `CharField` existente. O menor recorte que atende à lei mantém o carimbo, a escolha, os leitores de cobrança e os guardas dos escritores. Remover a escolha também eliminaria a distinção que esses leitores e escritores usam para preservar o encerramento após readmissão. `app/docs/BACKLOG.md:740` `app/docs/BACKLOG.md:2344` `app/docs/CORTES.md:561` `app/chamados/migrations/0051_decisao_pergunta.py:110` `app/chamados/migrations/0061_via_desligamento.py:8` `app/chamados/models.py:3133` `app/chamados/models.py:4264`
+
+- **B1.** Voltar o receiver de retomada à base em `signals.py:143`. O callback pós-commit usa o materializador existente, que ainda confere disputa aberta e só retoma lote confirmado sem materialização. O RED precisa fechar a última disputa pela **cascata**, além do controle de fecho comum. `app/chamados/signals.py:133` `app/chamados/services/regularizacao_ext.py:118` `app/chamados/services/regularizacao_ext.py:214` `app/chamados/tests/test_reg_externa_disputa_beco.py:150`
+- **B3.** Relê a pergunta sob C e recusa pela via antes de alterar dia, destino, célula, lavra ou outbox. Na costura, a guarda alcança também o destino nulo e vem antes de preparar a data. Os comandos existentes de ida e volta passam pelos escritores e já consomem a recusa. `app/chamados/services/fio.py:1190` `app/chamados/services/fio.py:1340` `app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:135` `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:445` `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:559`
+- **B6.** Usar o JSON integral que a efetivação já grava. Vincular o evento ao PK da linha de histórico e fazer o painel de vínculo, destino do push, renderizar dia, pergunta e resposta desse ato. O resumo cabe no campo atual de 400 caracteres. A informação completa fica disponível no mesmo percurso do DP, inclusive para desligamento retroativo. Essa é a opção de implementação escolhida no censo. O x_2 projetou **15** colaboradores acima do limite em 09–11. `app/colaboradores/services/desligamento.py:264` `app/colaboradores/models.py:579` `app/colaboradores/views.py:325` `app/templates/colaboradores/partials/painel_vinculo.html:59` `x_2_medida.txt:3`
+- **Passivo.** Criar `reparar_passivo_desligamento` em dry por padrão, com candidatos, assinados, cronologia desconhecida e vínculos de pergunta/disputa/chamado. O corte escrito mantém **só dry** até haver reversão com trilha. O futuro apply relê o lote sob trava, usa as mesmas portas e exige foto anterior, trilha por ato e reversão compensatória que recusa alteração posterior ao lote. A reversão da `0061` trata a escolha do campo e os dados da liquidação exigem a porta própria. `app/docs/BACKLOG.md:2040` `app/docs/BACKLOG.md:2344` `app/docs/RELATO.md:8219` `app/chamados/services/trilha_reabertura.py:45` `app/chamados/migrations/0061_via_desligamento.py:8`
+- **B2, B4 e B5.** Retirar a devolução da canônica encerrada como reuso com dia de saída, o conjunto `encerrados` po
+
+[truncado em 20000 de 34134 caracteres]
 
 ## 17/12 16:42 · sessao 9e32f14aa120 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -2136,186 +2361,4 @@ diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
      pedido = {'autor_id': getattr(usuario, 'pk', None), 'motivo': motivo,
 ```
 
-## 17/12 15:53 · sessao 9ddf76b45eea · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
-
-RESUMO: verde | proximo: conferir o diff | onde: bin/regua.sh:134
-
-Sem argumento, o selo de ensaio roda os casos 2–4 e o de publicação roda os sintéticos e a conferência da máscara. Ambos imprimem a linha pedida sobre a medição viva e retornam rc 2 para argumentos inválidos. Cada porta usa o juiz existente. `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:27` `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:145` `bin/tests/test_publicacao_sem_nome.sh:31` `bin/tests/test_publicacao_sem_nome.sh:114`
-
-A régua descobre os selos pela declaração `# SELO_HOST_VIVA` e chama os dois com `--viva` na raiz viva, depois do laço. Lista vazia ou falha de qualquer selo barra a régua e grava `FALHOU`. O atalho do carimbo ficou depois desse portão, então a medição também ocorre quando a suíte é reaproveitada. `bin/regua.sh:134` `bin/regua.sh:153` `bin/regua.sh:167`
-
-Na execução local com dublês, os dois selos deram rc 1 na base e rc 0 após a cura no modo sem argumento. O trecho da régua chamou os dois selos depois do laço e barrou a falha simulada. Os seis mutantes abaixo deram rc 1. `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:74` `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:107` `bin/tests/test_publicacao_sem_nome.sh:93` `bin/regua.sh:140`
-
-Medição em produção, bateria completa na jaula e certificação pelo Code e pelo opus **[nao verificado]**.
-
-### Mutantes independentes
-
-1. **Ensaio entra na medição viva sem argumento.** Cai o caso com Docker indisponível. `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:74`
-
-```diff
---- a/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh
-+++ b/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh
-@@ -143,5 +143,5 @@
- 
- # --- 1. o MUNDO: o cluster de prod nao hospeda banco de ensaio
--if [ "$modo" = viva ]; then
-+if true; then
-   if ! _lista="$(docker exec "$PG_PROD" psql -U saas_user -d postgres -Atc 'select datname from pg_database' 2>/dev/null)" \
-      || ! grep -q '[^[:space:]]' <<< "$_lista"; then
-```
-
-2. **Publicação entra na coleta viva sem argumento.** Cai o caso com Docker indisponível. `bin/tests/test_publicacao_sem_nome.sh:93`
-
-```diff
---- a/bin/tests/test_publicacao_sem_nome.sh
-+++ b/bin/tests/test_publicacao_sem_nome.sh
-@@ -112,5 +112,5 @@
- fi
- 
--if [ "$modo" = viva ]; then
-+if true; then
-   DEST="${DEST_RELATO:-/home/ronald/hasner-relato}"
-   TMP=$(mktemp -d) || exit 1
-```
-
-3. **Catálogo com `juliani_ref_x` deixa de barrar.** Cai o caso vivo que exige rc 1. `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:79`
-
-```diff
---- a/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh
-+++ b/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh
-@@ -156,5 +156,5 @@
-     echo "     cura: bin/sombra_db.sh + bin/sombra.sh --refazer (sombra NOVA provada) e so depois"
-     echo "           docker exec $PG_PROD dropdb -U saas_user --force <banco>"
--    exit 1
-+    :
-   fi
-   echo "test_ensaio_fora_do_postgres_de_prod: OK -- medicao viva: ensaio fora do cluster do cliente"
-```
-
-4. **O `HOST` literal vira `saas_db`.** Cai o caso 3 no modo sem argumento. `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:194`
-
-```diff
---- a/app/config/settings/sombra.py
-+++ b/app/config/settings/sombra.py
-@@ -45,5 +45,5 @@
- # bin/recursos.sh), e este e o UNICO sitio onde o host do banco de ensaio mora: os
- # seis `docker run` de ensaio da casa migram por aqui, sem flag nova em nenhum.
--HOST_DO_BANCO = 'sombra_db'
-+HOST_DO_BANCO = 'saas_db'
- 
- DATABASES['default']['NAME'] = NOME_DO_BANCO  # noqa: F405
-```
-
-5. **O juiz perde a detecção de CPF.** Cai o sintético `cpf` no modo sem argumento. `bin/tests/test_publicacao_sem_nome.sh:200`
-
-```diff
---- a/bin/nome_no_texto.py
-+++ b/bin/nome_no_texto.py
-@@ -220,5 +220,3 @@
-             fora.append('%sTOKEN_DE_NOME (%d letras, forma %s)'
-                         % (pre, len(token), 'CAIXA ALTA' if alta else 'nao-minuscula'))
--    for m in CPF.finditer(texto):
--        fora.append('%sCPF %s' % (pre, m.group(0)))
-     return fora
-```
-
-6. **A régua perde a chamada com `--viva`.** Cai o caso que exige as duas chamadas vivas depois das duas chamadas sem argumento. `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:107`
-
-```diff
---- a/bin/regua.sh
-+++ b/bin/regua.sh
-@@ -138,5 +138,5 @@
-     [ -f "$_selo" ] || continue
-     if grep -Fxq '# SELO_HOST_VIVA' "$_selo"; then
--      if ! _SAIDA_SELO="$(bash "$_selo" --viva 2>&1)"; then
-+      if ! _SAIDA_SELO="$(true)"; then
-         echo "REGUA VERMELHA: selo de host $(basename "$_selo") -- medicao viva falhou, suite nem rodou." [nao verificado]
-         echo "$_SAIDA_SELO" | sed 's/^/   /'
-```
-
-## 17/12 15:50 · sessao 69cbcb6b3873 · O122-ETAPA-2 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code rodar a suíte e os mutantes | onde: app/escala/views.py:129
-
-A lista e o fragmento carregam os vínculos primeiro e filtram a população uma vez pelos IDs do catálogo, antes do recorte. A busca, o painel, a árvore e o total passam a usar essa população filtrada. Um painel solicitado para o tipo excluído fica vazio. `app/escala/views.py:114` · `app/escala/views.py:129` · `app/escala/views.py:162` · `app/escala/views.py:198` · `app/escala/views.py:223`
-
-Na sonda em memória, a c6 deu `KeyError` em R1 e R2 e total **2** para uma árvore com **1** pessoa em R3. Com a cura, os três testes passaram nas duas rotas, incluindo o controle R4 com total e árvore iguais a **2**. A sonda usou ORM simulado e o fragmento adaptado para Jinja. Suíte Django/PostgreSQL, orçamento de consultas e smoke de clique [nao verificado]. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:196` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:213` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:223` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:233`
-
-Os três mutantes passaram em `git apply --check`. Cada bloco se aplica separadamente sobre a cura, a partir da raiz da cópia. `app/escala/views.py:129`
-
-**(a) Sem o filtro.** Recompõe a view da c6 e derruba R1, R2 e R3. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:213` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:223` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:233`
-
-```diff
-diff --git a/app/escala/views.py b/app/escala/views.py
---- a/app/escala/views.py
-+++ b/app/escala/views.py
-@@ -125,11 +125,6 @@
-             posto = postos[vinculo.posto_id]
-             populacao.append({'colab': colab, 'posto': posto, 'praca': posto.praca,
-                               'escala': vinculo.tipo_escala})
--
--    # O catálogo pode ter perdido um tipo desde a leitura dos vínculos.
--    if tipos is not None:
--        ids_tipos = {tipo.pk for tipo in tipos}
--        populacao = [p for p in populacao if p['escala'].pk in ids_tipos]
- 
-     recorte = cfiltro.aplicar(populacao, {campo: valor for campo, valor in filtro.items() if campo != 'q'})
-     busca = filtro.get('q')
-```
-
-**(b) Filtro só na busca.** Derruba R2 com `KeyError` no painel e R3 com total **2** para árvore **1**. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:223` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:233`
-
-```diff
-diff --git a/app/escala/views.py b/app/escala/views.py
---- a/app/escala/views.py
-+++ b/app/escala/views.py
-@@ -126,11 +126,6 @@
-             populacao.append({'colab': colab, 'posto': posto, 'praca': posto.praca,
-                               'escala': vinculo.tipo_escala})
- 
--    # O catálogo pode ter perdido um tipo desde a leitura dos vínculos.
--    if tipos is not None:
--        ids_tipos = {tipo.pk for tipo in tipos}
--        populacao = [p for p in populacao if p['escala'].pk in ids_tipos]
--
-     recorte = cfiltro.aplicar(populacao, {campo: valor for campo, valor in filtro.items() if campo != 'q'})
-     busca = filtro.get('q')
-     tipos_encontrados = set()
-@@ -144,6 +139,9 @@
-                 prefetch_related_objects(
-                     [t for t in tipos if t.tipo_ciclo == TipoEscala.CICLO_PERSONALIZADO], 'blocos_ciclo',
-                 )
-+        else:
-+            ids_tipos = {tipo.pk for tipo in tipos}
-+            recorte = [p for p in recorte if p['escala'].pk in ids_tipos]
-         if so_hora:
-             tipos_encontrados = {t.pk for t in tipos if _hora_inicio_casa(hora, t.hora_inicio)}
-             recorte = [p for p in recorte if p['escala'].pk in tipos_encontrados]
-```
-
-**(c) Filtro depois do total.** Derruba R3 porque o total inclui a pessoa do tipo excluído. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:249`
-
-```diff
-diff --git a/app/escala/views.py b/app/escala/views.py
---- a/app/escala/views.py
-+++ b/app/escala/views.py
-@@ -126,6 +126,7 @@
-             populacao.append({'colab': colab, 'posto': posto, 'praca': posto.praca,
-                               'escala': vinculo.tipo_escala})
- 
-+    total = len(populacao)
-     # O catálogo pode ter perdido um tipo desde a leitura dos vínculos.
-     if tipos is not None:
-         ids_tipos = {tipo.pk for tipo in tipos}
-@@ -159,7 +160,7 @@
-     for pessoa in recorte:
-         grupos[pessoa['escala'].pk].append(pessoa)
-     return grupos, {
--        'postos': postos, 'pracas': pracas, 'total': len(populacao),
-+        'postos': postos, 'pracas': pracas, 'total': total,
-         'tipos_de_pessoas': tipos_de_pessoas, 'tipos_da_busca': tipos_encontrados,
-     }
- 
-```
-
-_3870 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3872 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
