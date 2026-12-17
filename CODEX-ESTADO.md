@@ -1,7 +1,150 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 05:03** · publicado em **17/12/2026 05:04** (UTC-3)
+> Ultima resposta processada: **17/12/2026 05:05** · publicado em **17/12/2026 05:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 05:05 · sessao 60e9d5a028d0 · O122-ETAPA-2 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar os REDs e os mutantes | onde: app/escala/views.py:151
+
+Diff entregue na cópia, sem commit. `git diff --check` passou. Conferi a sintaxe Python, os pares de tags de bloco dos templates, a expansão textual padrão do filtro compartilhado e a aplicação isolada dos nove patches com `git apply --check`. RED na base, execução dos mutantes, consultas HTTP, tetos medidos e clique em Chromium [nao verificado]. [nao verificado]
+
+Uma busca por dependências enumerou caminhos fora da cópia, inclusive na árvore viva. A busca foi de nomes de arquivos. [nao verificado]
+
+### O que mudou
+
+- `app/escala/views.py:100` carrega os vínculos de hoje em lote pela juíza e recorta pelo posto do vínculo decidido. A lista, o fragmento e o JSON usam os mesmos grupos. A árvore é montada em memória e a lixeira consulta referências de qualquer data. O quadro do DP usa a mesma data da carga. `app/escala/views.py:129`, `app/escala/views.py:151`, `app/escala/views.py:225`, `app/escala/views.py:239`
+- `app/templates/escala/tipos_lista.html:69` instala o filtro universal de praça, posto e `q` e o controle **Só em uso**, inicialmente desligado. A barra de gestão e o quadro de intervalos ficam na página completa. `app/templates/escala/tipos_lista.html:20`, `app/templates/escala/tipos_lista.html:30`
+- `app/templates/escala/_tipos_resultado.html:7` renderiza grupos expansíveis, escalas zeradas esmaecidas, destaques e contadores que abrem o painel pela própria rota do Plano. Na busca por escala, inclusive sem uso, o grupo abre e a escala fica destacada. Na busca por pessoa, o painel abre agrupado e mostra nome, matrícula, posto e empresa. `app/escala/views.py:164`, `app/templates/escala/_tipos_resultado.html:23`, `app/templates/escala/_tipos_resultado.html:73`
+- `app/templates/core/_filtro_campos.html:56` permite ocultar faixa alfabética e seletor de escala e configurar o rótulo de `q`. Os padrões reproduzem textualmente a saída anterior. `app/templates/core/_filtro_campos.html:91`, `app/templates/core/_filtro_campos.html:101`
+- `app/escala/tests/test_escala_roster.py:49` cobre vigência e autoridade da célula. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:91` cobre paridade, toggle, buscas, lixeira, orçamento de consultas, autorização e clique.
+
+### Mensagens dos REDs
+
+| Mutante | Teste e mensagem esperada na base | [nao verificado]
+|---|---|
+| M1 | `test_uso_de_hoje_respeita_vigencia_e_geradora` — “Hoje conta uma pessoa na geradora da célula e zera a concorrente, a futura e a encerrada.” `app/escala/tests/test_escala_roster.py:49` |
+| M2 | `test_mesmo_recorte_na_lista_no_fragmento_e_no_json` — “Praça, posto do vínculo decidido e q devem recortar as mesmas pessoas nas três leituras.” `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:91` |
+| M3 | `test_so_em_uso_preserva_raiz_com_uso_proprio_ou_de_filha` — “Só em uso retira os zeros e conserva as raízes com uso direto ou de uma filha.” `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:121` |
+| M4 | `test_q_de_pessoa_abre_painel_agrupado_e_destaca_na_primeira_carga` — “A primeira carga por nome abre o painel com todas as escalas encontradas.” `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:144` |
+| M5 | `test_q_busca_nome_e_codigo_de_escala_mesmo_sem_uso` — “Nome e código da escala conservam o uso e destacam o resultado de q.” `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:163` |
+| M6 | `test_lixeira_depende_das_referencias_e_das_filhas` — “A lixeira exige zero vínculos em qualquer data ou posto e zero filhas cadastradas.” `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:179` |
+| M7 | `test_consultas_de_dados_constantes_com_frota_maior` — “As consultas de dados não podem crescer com tipos e colaboradores.” `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:196` |
+| M8 | `test_rotas_da_ui_e_as_tres_leituras_exigem_ver_escalas` — “A terceira leitura deve entregar o fragmento na rota autorizada.” O mutante deve cair em “Sem ver_escalas, lista, fragmento e JSON precisam recusar a leitura.” `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:245` |
+| M9 | `test_contador_entrega_url_resolvida_e_abre_o_painel` — “O contador precisa fornecer um endereço navegável para seu painel.” O mutante deve cair em “O contador deve pedir o fragmento na própria rota do Plano.” `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:263` |
+
+### Mutantes independentes
+
+**M1 · `test_uso_de_hoje_respeita_vigencia_e_geradora`** — volta a exigir `ativa=True` do vínculo decidido. `app/escala/views.py:110`
+
+```diff
+--- a/app/escala/views.py
++++ b/app/escala/views.py
+@@ -109,3 +109,3 @@
+         vinculo = vinculos[colab.pk]
+-        if vinculo is not None:
++        if vinculo is not None and vinculo.ativa:
+             posto = postos[vinculo.posto_id]
+```
+
+**M2 · `test_mesmo_recorte_na_lista_no_fragmento_e_no_json`** — apaga o recorte no JSON. `app/escala/views.py:241`
+
+```diff
+--- a/app/escala/views.py
++++ b/app/escala/views.py
+@@ -240,3 +240,3 @@
+     """Retorna as pessoas do dia na escala, com o mesmo filtro aplicado ao Plano.""" [nao verificado]
+-    pessoas, _ = _pessoas_por_tipo(_filtro_tipos(request.GET), timezone.localdate())
++    pessoas, _ = _pessoas_por_tipo({}, timezone.localdate())
+     colabs = [{
+```
+
+**M3 · `test_so_em_uso_preserva_raiz_com_uso_proprio_ou_de_filha`** — retira a exceção da raiz com uso direto. `app/escala/views.py:142`
+
+```diff
+--- a/app/escala/views.py
++++ b/app/escala/views.py
+@@ -141,3 +141,3 @@
+         filhas = [f for f in descendentes(raiz) if not so_em_uso or uso[f.pk]]
+-        if not so_em_uso or uso[raiz.pk] or filhas:
++        if not so_em_uso or filhas:
+             arvore.append({'tipo': raiz, 'filhas': filhas,
+```
+
+**M4 · `test_q_de_pessoa_abre_painel_agrupado_e_destaca_na_primeira_carga`** — exige seleção explícita para abrir o painel. `app/escala/views.py:168`
+
+```diff
+--- a/app/escala/views.py
++++ b/app/escala/views.py
+@@ -167,3 +167,3 @@
+         for pk, grupo in pessoas.items()
+-        if (str(pk) == painel if painel else pk in dados['tipos_de_pessoas'])
++        if str(pk) == painel
+     ]
+```
+
+**M5 · `test_q_busca_nome_e_codigo_de_escala_mesmo_sem_uso`** — tira nome e código da escala da busca aplicada às pessoas. `app/escala/views.py:115`
+
+```diff
+--- a/app/escala/views.py
++++ b/app/escala/views.py
+@@ -114,5 +114,3 @@
+ 
+-    recorte = cfiltro.aplicar(populacao, filtro, leitor={
+-        'nome': lambda p: p['colab'].nome + '\n' + _texto_busca_tipo(p['escala']),
+-    })
++    recorte = cfiltro.aplicar(populacao, filtro)
+     busca = filtro.get('q')
+```
+
+**M6 · `test_lixeira_depende_das_referencias_e_das_filhas`** — deixa o histórico inativo fora da guarda visual. `app/escala/views.py:157`
+
+```diff
+--- a/app/escala/views.py
++++ b/app/escala/views.py
+@@ -156,3 +156,3 @@
+     tipos = list(TipoEscala.objects.annotate(
+-        tem_vinculo=Exists(EscalaColaborador.objects.filter(tipo_escala_id=OuterRef('pk'))),
++        tem_vinculo=Exists(EscalaColaborador.objects.filter(tipo_escala_id=OuterRef('pk'), ativa=True)),
+         tem_filha=Exists(TipoEscala.objects.filter(template_pai_id=OuterRef('pk'))),
+```
+
+**M7 · `test_consultas_de_dados_constantes_com_frota_maior`** — apaga a carga em lote dos blocos usados pelos rótulos personalizados. `app/escala/views.py:159`
+
+```diff
+--- a/app/escala/views.py
++++ b/app/escala/views.py
+@@ -158,3 +158,3 @@
+         tem_filha=Exists(TipoEscala.objects.filter(template_pai_id=OuterRef('pk'))),
+-    ).prefetch_related('blocos_ciclo').order_by('tipo_ciclo', 'codigo'))
++    ).order_by('tipo_ciclo', 'codigo'))
+     por_id = {tipo.pk: tipo for tipo in tipos}
+```
+
+**M8 · `test_rotas_da_ui_e_as_tres_leituras_exigem_ver_escalas`** — remove `ver_escalas` da lista e do fragmento servido por ela. `app/escala/views.py:149`
+
+```diff
+--- a/app/escala/views.py
++++ b/app/escala/views.py
+@@ -148,3 +148,2 @@
+ @login_required
+-@acao_required('ver_escalas')  # J3 rbac 20/07: juiz por acao (leitura)
+ @vary_on_headers('HX-Request')
+```
+
+**M9 · `test_contador_entrega_url_resolvida_e_abre_o_painel`** — restaura o endereço antigo `/painel/` no contador da filha. `app/templates/escala/_tipos_resultado.html:44`
+
+```diff
+--- a/app/templates/escala/_tipos_resultado.html
++++ b/app/templates/escala/_tipos_resultado.html
+@@ -43,4 +43,4 @@
+             {% if n %}
+-            <a id="uso-{{ f.pk }}" href="{{ url_tipos }}?{% if recorte %}{{ recorte }}&amp;{% endif %}painel={{ f.pk }}"
+-               hx-get="{{ url_tipos }}?{% if recorte %}{{ recorte }}&amp;{% endif %}painel={{ f.pk }}" hx-target="#tipos-resultado" hx-swap="innerHTML"
++            <a id="uso-{{ f.pk }}" href="{{ url_tipos }}{{ f.pk }}/painel/"
++               hx-get="{{ url_tipos }}{{ f.pk }}/painel/" hx-target="#tipos-resultado" hx-swap="innerHTML"
+                title="Ver pessoas nesta escala" style="font-size:10px;color:#0078d4;margin-right:8px;font-weight:600;">{{ n }}</a>
+```
 
 ## 17/12 05:03 · sessao 21deb0b922f1 · UI-SETAS-CLASSE · construtor · origem=Code
 
@@ -920,20 +1063,4 @@ O diff está nos sete arquivos do brief. O smoke de Chromium também procura o `
 
 `git diff --check` e a compilação Python em memória passaram. Nas sondas isoladas, conferi empresa vazia, filtros com `&`, `+` e acentos, troca de competência nos dois sentidos, rejeição de origem `//externo.example` e perda do pai de Exportar ao retirar `da_pagina_pai`. O RED de base e a rodada com o diff pararam no import de `django.core`. A suíte, o navegador e os mutantes de integração ficam [nao verificado]. [Empacotamento dos filtros](/home/ronald/wt-codex-ui-setas-classe-042002/app/core/templatetags/nav_extras.py:60) · [Import que bloqueou a suíte](/home/ronald/wt-codex-ui-setas-classe-042002/app/manage.py:11) [nao verificado]
 
-## 17/12 04:27 · sessao 4d47f2e97fac · O10-D-PERMUTA-RECIPROCA · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 3 | proximo: barrar superusuário inativo nas duas portas e provar com RED | onde: app/colaboradores/mixins.py:326
-
-**BLOQUEIA — permissão na origem.** J13 acrescentou as ações certas: `editar_escalas` como na edição de dia e `editar_ausencias` como na decisão de ausência. O aval segue aberto porque `tem_acao` libera o superusuário inativo, inclusive na repetição da permuta. Para usuário comum, o juiz delega a `get_all_permissions`. Nas três portas, `None` ou autor sem PK dá `ValueError`. Um `User` com ação pode atuar sem vínculo com colaborador. `app/docs/BACKLOG.md:2780`, `app/colaboradores/mixins.py:322`, `app/ponto/views.py:2160`, `app/ponto/views.py:3713`, `app/ponto/portas/carta_permuta.py:22`, `app/ponto/portas/carta_permuta.py:51`, `app/ponto/portas/celula.py:1129`, `app/ponto/tests/test_o10d_permuta_reciproca.py:98`
-
-**Ordem e caminhos.** A recusa por permissão antecede as travas, a leitura da trilha e as escritas. A permuta devolve `recusada` e, se recebeu lista, inclui `{dias: 0, de: None, ate: None, texto: ...}`, compatível com os leitores. A decisão levanta `ValueError`. A troca pública barra `CartaPermuta`; o auxiliar privado aplica o par sem guarda própria e seu ramo de carta é alcançado pela permuta na cópia. O censo atribui as duas escritas de carta à mesma porta. `app/ponto/portas/celula.py:824`, `app/ponto/portas/celula.py:1135`, `app/ponto/portas/celula.py:1185`, `app/ponto/portas/celula.py:1224`, `app/ponto/portas/celula.py:1243`, `app/ponto/portas/carta_permuta.py:53`, `app/ponto/views.py:3744`, `app/core/tests/test_censo_escritas.py:361`
-
-**Testes e campos.** Os positivos com uma só ação preservam as provas de trava, autoria e trilha. O superusuário da fixture deixa essas provas de autorização a cargo dos REDs, mas o R3 ainda exige a recusa por empresa e o teste de tenants ainda compara documento, status e trilha por schema. `registrar` grava `criado_por` e a carta pendente. `decidir` grava `status`, `decidido_por` e `decidido_em` e audita o antes/depois com autor e motivo. A permuta lê status e documento e usa `carta_modelo`, `permuta_id` e `cartas` na repetição. G01 lê `celulas`, `pedido_id` e o ID propagado às trilhas filhas. `app/ponto/tests/test_carta_permuta.py:27`, `app/ponto/tests/test_o10d_permuta_reciproca.py:214`, `app/ponto/tests/test_o10d_permuta_reciproca.py:442`, `app/tenants/test_isolamento.py:50`, `app/ponto/portas/carta_permuta.py:26`, `app/ponto/portas/carta_permuta.py:67`, `app/ponto/portas/celula.py:1171`, `app/ponto/portas/celula.py:1185`
-
-**FILA**
-
-1. `registrar` aceita usuário inativo com PK e grava documento, carta pendente e trilha. Encontrei chamadas só em testes na cópia. A tela é fatia 2 e dano em produção fica [nao verificado]. `app/ponto/portas/carta_permuta.py:18`, `app/ponto/tests/test_carta_permuta.py:21`, `app/docs/BACKLOG.md:3355`
-2. O recorte relata 1.253 testes OK. **a/d** caem nos mesmos dois REDs da permuta, **b** nos dois subcasos da decisão e **c** no positivo e em um subcaso. A causa exata de cada morte e o vínculo da execução com o hash ficam [nao verificado]. O RED da decisão verifica estado final e ausência de trilha, sem capturar SQL. O selo da permuta observa só a primeira trava por tabela. `x_red.txt:1`, `app/ponto/tests/test_carta_permuta.py:52`, `app/ponto/tests/test_o10d_permuta_reciproca.py:181`, `app/ponto/tests/test_o10d_permuta_reciproca.py:608`
-3. A docstring agora acerta `pedido_id` opcional. Ainda generaliza a recusa em `barrados`, que depende de lista e não cobre os `ValueError` de entrada. No pós-commit, o cartório ainda pode reler o relógio. `app/ponto/portas/celula.py:1106`, `app/ponto/portas/celula.py:1127`, `app/ponto/portas/celula.py:1243`, `app/ponto/portas/celula.py:536`, `app/ponto/services/cartorio.py:2405`
-
-_3601 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3602 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
