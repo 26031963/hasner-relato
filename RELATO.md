@@ -1,4 +1,5 @@
 RESPONDIDA por compactacao 17/12 08:13: PAREI ! CLEAR | esperava Ronald -- PRONTO PARA CLEAR (contexto cheio 17/12 08:08; jobs destacados com rc em arquivo: UI-SETAS construtor_s5 (cura do opus final, copia wt-codex-ui-setas-classe-080600; depois commit, cadeia, opus final novo), RAIZ-DA-DISPUTA-FILA DOSSIE, LASTRO recorte_c1 (cadeia c1), DESLIGADO recorte_c19i, PREVISTO volta_c10, O122 volta_c4, WIZARD volta_c3, HJ-071 volta_c1, ORFAOS prova_viva_p2b e medida_p2b_rep, ACORDA censos_ensaio, PILHA medida_trava; scripts de colheita e cadeia em /tmp/claude-1001/s/204834583257/scratchpad: novo.sh, marca.py, cadeia.sh; juncoes de COBPARC e O10-D se refazem quando vier a resposta)
+PAREI: ! CLEAR | espera Ronald
 PAREI: ! B3 COBPARC-FUROS-LEITOR-PARCIAL | espera Ronald -- liberar o merge so da arvore 00bc4263064b331d5fa40f39d6b683f0a6be7440: opus final novo APROVADO, 0 bloqueio (logs/COBPARC-FUROS-LEITOR-PARCIAL/final/laudo_j17.md), inteira verde; a solta automatica nao enxerga a reprovacao de 14/12, gravada em outra sessao. A fila segue.
 AVISO: DISCO-VIGIA / em 78%, volume do Postgres de prod em 78% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 78% antes, 78% depois; detalhe na secao Disco do ESTADO
 PAREI: ! O10-D-PERMUTA-RECIPROCA | espera Ronald -- pousar a fonte da permuta de plantao (4 celulas, migration 0081_cartapermuta, sem tela e sem chamador em producao), arvore 268387c857c9c7de58aa424fdfa0774cb91acc3e: opus final APROVADO, 0 bloqueio (logs/O10-D-PERMUTA-RECIPROCA/final/laudo_j13.md), inteira verde com 20349 testes, selo do inventario pessoal verde (selo_j13/log2.txt). A fila segue.
@@ -8533,6 +8534,16 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 08:16 RAIZ-DA-DISPUTA-FILA FECHADA sem obra, ENTRADA-DE-OBRA (1) ja faz: a decisao das 08:14 (rotulo 'Conferir resposta no Fio') CAIU na conferencia: o alvo bruto nao chega a tela, toda publicacao passa por destinos_das_datas e o aviso ja aparece | contestavel
 - 08:16 colhido PREVISTO-ZERADO-SEM-GUARDA volta_c10/r.rc (08:16 rc=0): volta verde; verificador Codex em curso
 - 08:17 DESPACHO FILA-LIVRE: proximas obras de produto andaveis -> Codex leitura (4 vagas construtoras livres)
+- 08:19 superado O122-ETAPA-2 verif_c4/r.rc (07:54 rc=3): nao abriu por causa do m01, equivalente; parada de 07:54 a 08:18 por falha minha, ninguem acordou
+- 08:19 superado O122-ETAPA-2 inteira_c4/r.rc (07:54 rc=3): nao rodou, refeita em inteira_c4b
+- 08:19 colhido UI-SETAS-CLASSE commit_s5/r.rc (08:13 rc=0): s5 = 290583708; recorte, volta, verificador e inteira no ar
+- 08:20 colhido PILHA-DA-BATIDA-RECALCULO-INLINE DOSSIE/r.rc (08:19 rc=0): a espera por Empresa esta medida, quem segura nao; sem construtor ate medir o dono da trava e a fase dele
+- 08:22 PILHA-DA-BATIDA-RECALCULO-INLINE medida_dono no ar: so leitura de pg_locks, quem segura a linha de Empresa e em que segundo toca cada tabela; 3 janelas de prova agora e 17:30 a 20:05
+- 08:22 DESLIGADO-PORTA-DO-CHAMADO recorte_c19i: mutante c_06 (push ao DP sem chamado criado) sobreviveu e e alcancavel por veto da porta; teste novo no passo K, em copia a parte
+- 08:23 colhido PREVISTO-ZERADO-SEM-GUARDA verif_c10/r.rc (08:22 rc=0): bloqueia 1, procedente: transferencia de empresa no meio do ato deixa o carimbo velho; fila 6
+- 08:23 colhido PREVISTO-ZERADO-SEM-GUARDA inteira_c10/r.rc (08:22 rc=3): nao rodou, verificador com bloqueio
+- 08:23 PREVISTO-ZERADO-SEM-GUARDA c11: a guarda exclui so a empresa guardada, sem listar as livres; a contagem caiu de 2 para 1, nao e laco
+- 08:23 DESPACHO PREVISTO-ZERADO-SEM-GUARDA: construtor_c11 -> Codex construtor
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
