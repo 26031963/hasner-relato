@@ -1,9 +1,35 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 05:55** · publicado em **17/12/2026 05:54** (UTC-3)
+> Ultima resposta processada: **17/12/2026 05:56** · publicado em **17/12/2026 05:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
-## 17/12 05:55 · sessao fa8381442f8a · - · - · origem=Ronald (tmux)
+## 17/12 05:56 · sessao 8beb26fc8b23 · WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar a suíte e certificar os REDs com o opus verificador | onde: app/colaboradores/tests/test_fase_12x36_tela.py:328
+
+O diff está na cópia. A prévia 12x36 mostra a data completa que o formulário envia e usa o mesmo piso e a mesma mensagem de recusa do POST. A resposta recusada mantém o alvo HTMX vazio. Uma opção aceita ou uma escala sem ciclo devolve um único **Salvar**, com o `onclick` original da trilha. `app/colaboradores/services/vinculo.py:53`, `app/colaboradores/views_fase.py:98`, `app/templates/colaboradores/partials/_salvar_vinculo.html:1`
+
+A contagem compara os dias de plantão no mês a partir de D. A opção selecionada exibe o aviso de zero ou de mês anterior ao início. A legenda do cinza aparece no calendário do vínculo 12x36. O `no_op` do cadastro continua decidido no juiz. `app/escala/services/fase_na_tela.py:222`, `app/colaboradores/views_fase.py:115`, `app/templates/colaboradores/partials/_calendario_fase.html:24`, `app/colaboradores/services/vinculo.py:134`
+
+**Carregadores e consultas.** Confirmei no código que `base.html` e `base_app.html` usam o drawer compartilhado e que a lista também injeta o painel com o alvo dentro do formulário, antes de chamar `htmx.process`. O GET inicial do painel acrescenta zero consultas. O GET da fase com vínculo acrescenta duas leituras em lote, de células e folgas, compartilhadas pelas três opções e em substituição às leituras diárias da grade mensal. Se o vínculo atual for semanal e folgar em feriado, há uma terceira leitura em lote. O piso aproveita a empresa carregada no mesmo SELECT. Saldo líquido de SQL e smoke no navegador [nao verificado]. `app/templates/base.html:399`, `app/templates/base_app.html:154`, `app/templates/core/_drawer_generico.html:34`, `app/templates/colaboradores/vincular.html:145`, `app/templates/colaboradores/partials/painel_vinculo.html:173`, `app/colaboradores/views_fase.py:46`, `app/escala/services/fase_na_tela.py:178`
+
+**Outros leitores.** Retrato, Retenção e Tarefa do Dia abrem o mesmo painel. O assistente de tipo de escala usa a grade compartilhada. O juiz do vínculo também atende o chat, a régua de defesa e o comando de censo. `app/folha/retrato_folha.py:1003`, `app/folha/portas_retencao.py:38`, `app/chamados/services/tarefa_do_dia.py:941`, `app/templates/colaboradores/partials/_fase_ciclo.html:4`, `app/colaboradores/services/troca_pelo_chat.py:58`, `app/escala/regua_defesa.py:311`, `app/ponto/management/commands/censo_fase_12x36.py:427`
+
+**REDs escritos**
+
+| Caso | Mutante que o teste derruba | [nao verificado]
+|---|---|
+| Corte 15, véspera e igualdade | Fixar corte 21, usar a data local da tela, trocar `<` por `<=`, aparar D ou manter a promessa para a data recusada. `app/colaboradores/tests/test_fase_12x36_tela.py:328` |
+| Três datas distintas | Usar sempre a data da mudança no resumo ou enviar outra D no formulário. `app/colaboradores/tests/test_fase_12x36_tela.py:348` |
+| Zero no mês | Comparar totais, usar outra opção ou contar dias anteriores a D. `app/colaboradores/tests/test_fase_12x36_tela.py:361` |
+| Mês inteiro anterior | Suprimir a condição de anterioridade e deixar cair no aviso de zero. `app/colaboradores/tests/test_fase_12x36_tela.py:384` |
+| Legenda | Remover a legenda ou exibi-la também no assistente de tipo de escala. `app/colaboradores/tests/test_fase_12x36_tela.py:390` |
+| Carga, recusa e retorno | Remover o alvo vazio ou o OOB, duplicar o botão ou perder o `onclick`. `app/colaboradores/tests/test_fase_12x36_tela.py:399` |
+| Escala sem ciclo | Emitir o OOB somente no ramo cíclico. `app/colaboradores/tests/test_fase_12x36_tela.py:415` |
+
+O selo de **“Rejulga todos os dias”** ficou no caso aceito. A sintaxe Python, `git diff --check` e as verificações auxiliares em memória passaram. O Python disponível falhou ao importar `django.core`. A suíte Django, os REDs na base e a rodada formal dos mutantes ficam [nao verificado]. `app/colaboradores/tests/test_fase_12x36_tela.py:219`, `app/manage.py:11`
+
+## 17/12 05:55 · sessao fa8381442f8a · UI-SETAS-CLASSE · construtor · origem=Code
 
 RESUMO: achado | proximo: Code rodar a suíte e os mutantes e Opus verificar | onde: app/folha/views.py:87
 
@@ -1030,54 +1056,4 @@ O C9 já chega à tela, ao PDF e ao vigia por uma única lavra, e a C12 já inje
 
 A menor fatia é passar `agora` obrigatório do comando ao serviço, derivando ambos os dias dele. É uma correção de Clock Injection na origem, que cadastro e aviso não efetuam. Mantém o escritor `lavrar` da chave e os leitores existentes, ajusta o chamador direto no teste e acrescenta dois REDs, um com virada entre leituras e outro estrutural que cobre a borda e a assinatura. L-128 já decide o padrão. A fila `RELOGIO-FORA-DA-BORDA` trata do instrumento pós-20, e PAR-PELO-TURNO se sobrepõe ao C9 e ao escritor singular. Trava específica dessa fatia [nao verificado]. [L-128](app/docs/LEIS.md:152) · [ADR](app/docs/PLANO-PADROES.md:97) · [Fila própria](app/docs/BACKLOG.md:946) · [Instrumento](app/docs/BACKLOG.md:2628) · [PAR](app/docs/BACKLOG.md:2160) · [Escritor](app/ponto/services/teto_na_lista.py:110) · [Teste direto](app/ponto/tests/test_col129_teto_vira_lista.py:139) · [Modelo dos REDs](app/ponto/tests/test_cxr_tela_le_o_motor.py:438)
 
-## 17/12 04:58 · sessao 928018a92f65 · - · - · origem=Ronald (tmux)
-
-**C2 permanece na cópia.** `colabs_em_revisao` conserva a linha enquanto o colaborador registrado na lavra continuar no mesmo `posto_id` e passar pelo filtro de desligamento. A coordenada atual e `vinculo_diverge` ficam fora desse filtro. A lista usa o resultado para exibir C8. O geofence usa o mesmo resultado e também considera chamado legado vivo. Quando uma batida recebe a classificação `fora`, esse estado pode convertê-la em alerta de cadastro sem push. A programação semanal explica a janela de até sete dias em funcionamento normal. O leitor não tem expiração própria. `app/ponto/services/vinculo_na_lista.py:127-155`, `app/escala/services/cadastro_realidade.py:395-404`, `app/ponto/services/geofence.py:64-83`, `app/ponto/services/geofence.py:292-329`, `app/config/crons.py:646`.
-
-**Já faz em outro caminho.** O catálogo de chamados recebe `vinculo_diverge` no reconciliador, chamado pelo `post_save` de batida. Ele pode retratar o chamado vivo cuja premissa caducou. A nova lavra também pode eliminar a linha C8, porque reprocessa as evidências contra o cadastro atual. Há ainda carimbo de obsolescência por alerta individual. Nenhuma dessas operações atualiza imediatamente o filtro C8 após corrigir a coordenada. `app/ponto/signals.py:245-254`, `app/chamados/reconciliador.py:299-304`, `app/chamados/reconciliador.py:1772-1798`, `app/ponto/services/vinculo_na_lista.py:66-95`, `app/ponto/management/commands/detectar_vinculo_divergente.py:32-52`, `app/ponto/management/commands/reconciliar_alertas_geofence.py:30-52`.
-
-**Quanto afeta.** O impacto causal ficou [nao verificado]. A sombra zera latitude, longitude e precisão das batidas. Sem GPS, a régua retorna `None`. A própria lavra guarda o posto por ID, sem a coordenada que valia quando foi produzida. A sonda abaixo mede o estoque C8 e o cruzamento desse estoque atual com alertas gravados nos últimos sete dias de 24 horas, desde a lavra mais recente. Os dias são os dias civis locais de criação do alerta. Os números do cruzamento indicam alcance para investigar, e o contador `sem_veredito` evidencia a limitação da máscara. `bin/sombra_regras_pessoais.py:70-77`, `bin/sombra_mascara_pessoal.py:16-21`, `bin/sombra.sh:203-206`, `app/ponto/services/geofence.py:40-67`, `app/ponto/services/vinculo_na_lista.py:98-109`, `app/ponto/models.py:231-248`. Corpo para o arquivo aceito por `bin/sonda_leitura.sh --sombra` em `bin/sonda_leitura.sh:5,239-240`. Execução [nao verificado].
-
-```python
-from datetime import datetime, timedelta
-
-from django.utils import timezone
-from django_tenants.utils import schema_context
-
-from colaboradores.models import Colaborador
-from ponto.models import AlertaGeofence
-from ponto.services.geofence import vinculo_diverge
-from ponto.services.vinculo_na_lista import colabs_em_revisao, ultimo_lavrado
-
-with schema_context('juliani'):
-    agora = timezone.now()
-    lavra = ultimo_lavrado()
-    revisao = colabs_em_revisao()
-    regua = {
-        c.pk: vinculo_diverge(c)
-        for c in Colaborador.objects.filter(pk__in=revisao).select_related('posto').iterator()
-    }
-    pares = set()
-    if lavra.get('medido_em'):
-        inicio = max(agora - timedelta(days=7), datetime.fromisoformat(lavra['medido_em']))
-        alertas = AlertaGeofence.objects.filter(
-            colaborador_id__in=revisao,
-            tipo='vinculo_divergente',
-            criado_em__gte=inicio,
-            criado_em__lt=agora,
-        ).values_list('colaborador_id', 'criado_em')
-        pares = {(cid, timezone.localdate(em)) for cid, em in alertas.iterator()}
-    print('c2_lavras_disponiveis', int(bool(lavra.get('medido_em'))), flush=True)
-    print('c2_colabs_hoje', len(revisao), flush=True)
-    print('c2_colabs_regua_false', sum(v is False for v in regua.values()), flush=True)
-    print('c2_colabs_sem_veredito', sum(v is None for v in regua.values()), flush=True)
-    print('c2_colabs_com_alerta_no_cruzamento', len({cid for cid, _ in pares}), flush=True)
-    print('c2_dias_com_alerta_no_cruzamento', len({dia for _, dia in pares}), flush=True)
-    print('c2_pares_no_cruzamento', len(pares), flush=True)
-```
-
-**Origem, lei e menor fatia.** A tela já valida formato da coordenada e raio positivo e grava no mesmo `Posto`. A informação que falta é consumir o veredito de caducidade na fonte comum da revisão, sob L-001, L-002, L-099 e L-123. `BACKLOG` coloca a C2 na fila 1 para medir e abre a questão dos legados em linha própria, com contador e dono. Proposta: em `vinculo_na_lista.colabs_em_revisao`, usar a régua existente e retirar a linha somente com `False`, preservando `None` e a união por chamado vivo. O escritor da lavra permanece `detectar_vinculo_divergente` → `lavrar`. Fechar o comportamento nos leitores C8, geofence e fechador nominal. Medir o custo na via de acusação da batida antes do pouso. `app/colaboradores/views.py:803-829,898-917`, `app/colaboradores/services/estrutura.py:66-79`, `app/docs/LEIS.md:59-61,78,124,146`, `app/docs/CORTES.md:470`, `app/docs/BACKLOG.md:1875,1910,1915`, `app/ponto/management/commands/fechar_chamados_vinculo_na_lista.py:31-60`, `app/api/views_core.py:764`.
-
-**RED esperado.** Partir do teste que hoje cobre a troca de posto. Lavrar uma divergência, ajustar só a coordenada do mesmo posto para que a régua dê `False`, manter o caso sem chamado legado e exigir C8 ausente, `_cadastro_em_revisao` falso e alerta `ponto_fora` em uma batida precisa efetivamente fora. A posição de teste deve manter pelo menos 80% das dez batidas recentes dentro; controles preservam `None` e chamado legado vivo. Falha esperada por leitura, execução [nao verificado]. `app/ponto/tests/test_c2_vinculo_vira_lista.py:73-85`, `app/ponto/tests/test_c2fix_cadastro_em_revisao_uniao.py:61-82`, `app/ponto/services/geofence.py:33-67,308-329`.
-
-_3616 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3617 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

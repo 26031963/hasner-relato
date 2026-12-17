@@ -3,8 +3,8 @@ PAREI: ! O10-D-PERMUTA-RECIPROCA | espera Ronald -- pousar a fonte da permuta de
 AVISO: DISCO-VIGIA / em 78%, volume do Postgres de prod em 78% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 78% antes, 78% depois; detalhe na secao Disco do ESTADO
 
 lei: PAR-PELO-TURNO | a volta 21 caiu na PARADA do aval PAR-INTEGRADOR-V2-1612-2253, fim do item 4 (falha causal repetida e cura que quebra outra invariante); so o Ronald reabre construtor. Numeros: 685 testes, 32 falhas novas (volta 20: 1 nova), 7/7 mutantes mortos; causas em logs/PAR-PELO-TURNO/causa_v6_21/r.md: 29 de teste ou rotulo (23 do cartorio em memoria, 3 do fato novo na 11, consulta sem resposta, plano B e o modulo que saiu) e 3 de produto -- HE indevida no vao C9 so na diaria de conferencia (`oraculo`), com o mensal e a diaria oficial certos; regen da 11 que ignora a recusa da lavra; publicacao do TXT novo sem garantir a pasta. Leitura estatica acha mais: escolha do TXT vigente, aprovacao que regrava a linha inteira, validacao de formato do TXT. Leis lidas: o proprio aval (manda parar), L-113 e DINHEIRO 2 (decidem o recalculo da 11, nao a reabertura), L-110 (portao, nao reabertura). (a) volta 22, um construtor: repor so o que o corte tirou demais; custo uma volta completa; a HE da diaria de conferencia fica na obra O-DIA-PAGO S5. (b) voltar a 20 e cortar de novo, menor; custo duas voltas, e a expansao que o aval mandou sair fica ate la. Recomendo (a).
-AVISO: CLEAR devido desde 05:49
-AVISO: ACORDA-NA-PORTA-USO com inteira verde e leitura final em curso; o pouso espera ate 08:00 a resposta sobre COBPARC e O10-D, porque muda a arvore que elas tem aprovada (DECISAO TECNICA, PARADA 5; roteiro pronto em logs/ACORDA-NA-PORTA-USO/pouso_s7)
+AVISO: CLEAR devido desde 05:57
+AVISO: ACORDA-NA-PORTA-USO reprovada no opus final por falta da bateria de selos de host; a area isolada da bateria nao tem docker, medida e leitura em curso; ESMERIL e PETREA esperam a mesma cura
 
 lei: COBPARC-FUROS-LEITOR-PARCIAL | RESPONDIDA por COBPARC-ARVORE-ENSAIO-1712-0057 (opcao a) -- como montar a arvore de prova com o B3 armado. O portao recusa a juncao com a main tambem em copia (rc 3, 1 reprovacao ACHADO de 14/12), e a soltura pelo opus final pede um commit `OBRA:` com essa mesma arvore ja existente (bin/disjuntor.py::_tree_da_obra). Lidas e nao respondem: L-107 (manda juntar em copia, nao diz a forma), LEIS-DA-TARDE-2911-1450 item 1 (so APROVA-DIFF), LIBERA-B3-CATRACA-0512-1515 (squash, nominal da CATRACA). (a) commit de ensaio de um pai em copia, `cmp` igual a juncao, e o merge na main segue julgado; custo: a copia fica sem o portao do merge. (b) voce solta com `DESENHO COBPARC-FUROS-LEITOR-PARCIAL`; custo: 1 resposta sua por obra armada. Recomendo (a). Prova: logs/COBPARC-FUROS-LEITOR-PARCIAL/lei_juncao/r.md
 lei: PAR-PELO-TURNO | RESPONDIDA por PAR-MOTOR-LISTA-1612-2319 (23:18, opcao b) -- 1 divergencia do aval PAR-INTEGRADOR-V2-1612-2253 (logs/avais/PAR-INTEGRADOR-V2-1612-2253/r.md): o item 3 libera o motor "so nas linhas ja liberadas pelos avais da PAR", e o ultimo aval de motor, COMBOIO-PELA-REGRA-1012-2130 (PROMPTS.md:3700), liberou sem lista de linhas, sob 4 invariantes. Nao respondem: COMBOIO (nao diz se o V2 o restringe), DOIS-BANG-V3 e LEI-DO-C9 (listas de outras bases), PARADA 2 e LEI-AKITA 9 (pedem o escopo literal, que aqui tem duas leituras). A cura pede 3 sitios em motor_calculo_v2.py na base 309f5bca4: alerta provisorio (2036, 2094, 3393-3396), dobra do feriado gravada uma vez so (3152-3169 e 3504-3507). (a) vale o COMBOIO: motor livre no escopo da PAR sob as 4 invariantes; custo: o limite e conferido pelo resultado, nao por linha. (b) lista fechada: so esses 3 sitios nessa base; custo: novo `!` a cada linha que a cura pedir fora deles. Recomendo (a).
@@ -8403,6 +8403,13 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 05:51 colhido ACORDA-NA-PORTA-USO inteira_s7/r.rc (05:50 rc=0): 20296 testes verdes na pista, arvore igual
 - 05:51 DESPACHO ACORDA-NA-PORTA-USO: leitura final -> opus
 - 05:52 colhido DESLIGADO-PORTA-DO-CHAMADO recorte_c19g/r.rc (05:51 rc=0): teste novo passa e o a_06 cai; passo G = e161166b1, so teste
+- 05:55 colhido UI-SETAS-CLASSE construtor_s3/r.rc (05:55 rc=0): s3 = 8b52c6f81, 9 arquivos, 15 mutantes; recorte, volta, verificador e inteira armados
+- 05:57 opus final ACORDA-NA-PORTA-USO REPROVOU por prova (05:57): a inteira_s7 nao rodou os selos de host (bin/suite.sh:269 exige --volta); 0 defeito de codigo bloqueante, 8 de fila (final/laudo_s7.md)
+- 05:57 CORRECAO da linha das 03:17: o vermelho da volta_s6 NAO era passageiro -- a jaula da bateria (bin/suite_impacto_host.sh, --tmpfs /run) nao tem docker; medido; a inteira tambem nao repete a bateria
+- 05:57 DESPACHO ACORDA-NA-PORTA-USO: leitura da causa da jaula -> Codex (le_jaula) | medida dos 140 selos -> shell (medida_h1)
+- 05:57 superado ESMERIL-DA-FABRICA volta_s6/r.rc (05:57 rc=75): parada por mim, cairia na jaula sem docker
+- 05:57 superado PETREA-CODEX-1212-0945 volta_w4c/r.rc (05:57 rc=75): cancelada antes de comecar, mesma causa
+- 05:58 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA construtor_c1/r.rc (05:56 rc=0): c1 = b16f5e3b7, 8 arquivos, 15 mutantes; cadeia armada
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -11129,6 +11136,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 05:56:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b6c941a2d5 (691 car., na trilha privada)
+
+**17/12 05:56:06 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:632087fc7d (577 car., na trilha privada)
 
 **17/12 03:52:45 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:107482f940 (416 car., na trilha privada)
 
