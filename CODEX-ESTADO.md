@@ -1,7 +1,227 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 20:17** · publicado em **17/12/2026 20:19** (UTC-3)
+> Ultima resposta processada: **17/12/2026 20:21** · publicado em **17/12/2026 20:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 20:21 · sessao 9232cce942ff · O317 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar suite, REDs e mutantes | onde: app/ponto/services/fechamento.py:636
+
+**Diff pronto em cinco arquivos autorizados.**
+
+- **B1.** A cobertura pertence ao pedido emitido pelo próprio ato. A baixa exige a mesma chave, janela e calendário lavrado. Pedidos antigos sem essa comprovação seguem para apuração. `app/chamados/services/passivo_validado.py:534` · `app/ponto/portas/celula.py:1533` · `app/ponto/services/fechamento.py:749`
+- **B2.** Falha ou recusa do oráculo impede a publicação da chave. O retorno habitual de processados foi preservado. `app/ponto/services/fechamento.py:1546` · `app/ponto/services/fechamento.py:1563` · `app/ponto/portas/regen_exportada.py:296`
+
+Escolhi comparar a janela e os registros de feriado já carregados pelo escritor, incluindo a margem das batidas. O custo adicional é uma consulta ao calendário por conferência de cobertura. Alterações de feriados de outras abrangências também podem provocar reapuração. Tempo de execução [nao verificado]. `app/ponto/services/fechamento.py:627`
+
+### REDs
+
+| Caso | Vermelho esperado na b3 |
+|---|---|
+| R10 | Pedido anterior recebe baixa sem nova lavra após alteração do calendário. `app/chamados/tests/test_o317_b1_lavra_unica.py:427` |
+| R11 | A diária de 20/07 permanece na competência após mudança do corte. `app/chamados/tests/test_o317_b1_lavra_unica.py:452` |
+| R12 | A falha do oráculo recebe baixa financeira e impede a recuperação. `app/chamados/tests/test_o317_b1_lavra_unica.py:482` |
+
+Os nove REDs anteriores foram conservados. Análise sintática dos cinco arquivos, `git diff --check` e aplicabilidade dos blocos abaixo conferidas. Execução da suite, motivos efetivos dos REDs e morte dos mutantes [nao verificado]. [nao verificado]
+
+### Chamadores
+
+O consumidor durável permanece em `app/chamados/reconciliador.py:1650`. Os demais chamadores incluem POST de recálculo, comandos de fechamento e lavratura de diárias, eventos de HE e regeneração de cadastro. As opções novas são facultativas. `app/ponto/views.py:1276` · `app/ponto/management/commands/recalcular_fechamento.py:130` · `app/ponto/management/commands/lavrar_dias_pagos.py:108` · `app/ponto/portas/he.py:250` · `app/ponto/services/cadastro_futuro.py:65`
+
+### Mutantes independentes
+
+Cada bloco é aplicável individualmente sobre a entrega, a partir da raiz da cópia. Resultados esperados abaixo [nao verificado].
+
+**a — R1, R2 e R3.** Repete a lavra pela batida. `app/chamados/tests/test_o317_b1_lavra_unica.py:136`
+
+```diff
+--- a/app/ponto/registro_batida.py
++++ b/app/ponto/registro_batida.py
+@@ -273,5 +273,5 @@
+             dias.add(data_turno)
+         lavras_regen = getattr(colaborador, '_lavras_regen_do_plantio', None) if criada else None
+-        opcoes = {'lavras_regen': lavras_regen} if lavras_regen is not None else {}
++        opcoes = {}
+         recalcular_por_evento(colaborador, quando, motivo=motivo,
+                               dias_da_jornada=tuple(sorted(dias)), serializar=True, **opcoes)
+```
+
+**b — R1 e R2.** Repete a lavra pela célula. `app/chamados/tests/test_o317_b1_lavra_unica.py:143`
+
+```diff
+--- a/app/ponto/portas/regen_exportada.py
++++ b/app/ponto/portas/regen_exportada.py
+@@ -268,6 +268,5 @@
+         _n = 0
+         pedidos_duraveis = []
+-        despacho = ({'lavras_regen': lavras_regen, 'pedidos_duraveis': pedidos_duraveis}
+-                    if lavras_regen is not None else {})
++        despacho = {}
+         for _ec, _de, _ate in _plano:
+             # O HORIZONTE (estender a regeneracao ate o fim da competencia atual) e do vinculo ATIVO, como era:
+```
+
+**c — R4.** Exige alteração do hash para reconhecer lavra. `app/chamados/tests/test_o317_b1_lavra_unica.py:170`
+
+```diff
+--- a/app/ponto/portas/regen_exportada.py
++++ b/app/ponto/portas/regen_exportada.py
+@@ -294,5 +294,5 @@
+         chave_lavrada = None
+         chave = (colaborador.empresa_id, colaborador.pk, mes, ano)
+-        if (lavras_regen is not None and lavrados and chave in lavras_completas and _depois
++        if (lavras_regen is not None and _h_antes != _h_depois and lavrados and chave in lavras_completas and _depois
+                 and all(_depois[campo] is not None for campo in (
+                     'minutos_previstos', 'minutos_abonados', 'minutos_realizados',
+```
+
+**d — R5 direto e durável.** Suprime a competência vizinha. `app/chamados/tests/test_o317_b1_lavra_unica.py:197` · `app/chamados/tests/test_o317_b1_lavra_unica.py:224`
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -2237,7 +2237,5 @@
+                     if chave in competencias:
+                         continue
+-                    if lavras_regen and _insumos_da_lavra_conferem(
+-                            atual, _m, _a, lavras_regen.get((atual.empresa_id, colaborador_id, _m, _a))):
+-                        competencias.add(chave)
++                    if lavras_regen:
+                         continue
+                     opcoes = {'pautas_dp': pautas_do_evento} if serializar or pautas_dp is not None else {}
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -1530,4 +1530,6 @@
+     for cel in CelulaDia.objects.filter(colaborador_id=colaborador.pk, data__in=chaves_por_dia).order_by('data'):
+         chave = chaves_por_dia[cel.data]
++        if lavras_regen and chave not in lavras_regen:
++            continue
+         # Só o INSERT deste ato recebe a prova da lavra. O consumidor relê os insumos.
+         emitir_evento_celula(cel, pedido_recalculo=(dict(pedido, chave_lavrada=chave,
+```
+
+**e — R6.** Conserva cobertura após rollback. `app/chamados/tests/test_o317_b1_lavra_unica.py:258`
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -2204,4 +2204,8 @@
+ 
+     colaborador_id = getattr(colaborador, 'pk', colaborador)
++    if lavras_regen is not None:
++        recalcular_por_evento.lavras_anteriores = lavras_regen
++    else:
++        lavras_regen = getattr(recalcular_por_evento, 'lavras_anteriores', None)
+ 
+     if no_atomic_do_ato:
+```
+
+**f — R7.** Publica chave com grade ausente. `app/chamados/tests/test_o317_b1_lavra_unica.py:295`
+
+```diff
+--- a/app/ponto/portas/regen_exportada.py
++++ b/app/ponto/portas/regen_exportada.py
+@@ -294,8 +294,5 @@
+         chave_lavrada = None
+         chave = (colaborador.empresa_id, colaborador.pk, mes, ano)
+-        if (lavras_regen is not None and lavrados and chave in lavras_completas and _depois
+-                and all(_depois[campo] is not None for campo in (
+-                    'minutos_previstos', 'minutos_abonados', 'minutos_realizados',
+-                ))):
++        if lavras_regen is not None and lavrados and chave in lavras_completas and _depois:
+             chave_lavrada = chave
+             lavras_regen[chave] = lavras_completas[chave]
+```
+
+**g — R8.** Suprime a emissão do evento coberto. `app/chamados/tests/test_o317_b1_lavra_unica.py:336`
+
+```diff
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -1530,4 +1530,6 @@
+     for cel in CelulaDia.objects.filter(colaborador_id=colaborador.pk, data__in=chaves_por_dia).order_by('data'):
+         chave = chaves_por_dia[cel.data]
++        if lavras_regen and chave in lavras_regen:
++            continue
+         # Só o INSERT deste ato recebe a prova da lavra. O consumidor relê os insumos.
+         emitir_evento_celula(cel, pedido_recalculo=(dict(pedido, chave_lavrada=chave,
+```
+
+**h — R9.** Conserva o atributo na instância após o ato. `app/chamados/tests/test_o317_b1_lavra_unica.py:370`
+
+```diff
+--- a/app/ponto/registro_batida.py
++++ b/app/ponto/registro_batida.py
+@@ -260,5 +260,5 @@
+                 restaurar.callback(setattr, colab, '_lavras_regen_do_plantio', colab._lavras_regen_do_plantio)
+             else:
+-                restaurar.callback(delattr, colab, '_lavras_regen_do_plantio')
++                pass
+             colab._lavras_regen_do_plantio = lavras_regen
+         yield
+```
+
+**i — R10.** Dá baixa em pedido anterior durante a REGEN seguinte. `app/chamados/tests/test_o317_b1_lavra_unica.py:418`
+
+```diff
+--- a/app/ponto/portas/regen_exportada.py
++++ b/app/ponto/portas/regen_exportada.py
+@@ -300,4 +300,10 @@
+             chave_lavrada = chave
+             lavras_regen[chave] = lavras_completas[chave]
++            from django.utils import timezone
++            from escala.models import EventoCelula
++            EventoCelula.objects.filter(
++                colaborador_id=colaborador.pk, recalculado_em__isnull=True,
++                pedido_recalculo__chave_lavrada=list(chave),
++            ).update(recalculado_em=timezone.now())
+         for emitir_pedido in pedidos_duraveis:
+             emitir_pedido()
+```
+
+**i-feriado — R10.** Aceita cobertura com calendário alterado. `app/chamados/tests/test_o317_b1_lavra_unica.py:427`
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -643,5 +643,5 @@
+     ini, fim = janela
+     feriados = carregar(ini - MARGEM_BATIDAS_APURACAO, fim + MARGEM_BATIDAS_APURACAO)
+-    return insumos.get('feriados') == _feriados_da_lavra(janela, feriados)
++    return True
+ 
+ 
+```
+
+**j — R11.** Aceita cobertura após mudança de corte. `app/chamados/tests/test_o317_b1_lavra_unica.py:452`
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -639,5 +639,5 @@
+ 
+     janela = janela_fechamento(mes, ano, colab.empresa)
+-    if not insumos or insumos.get('janela') != [d.isoformat() for d in janela]:
++    if not insumos:
+         return False
+     ini, fim = janela
+```
+
+**k — R12.** Publica cobertura com falha do oráculo. `app/chamados/tests/test_o317_b1_lavra_unica.py:482`
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -1561,5 +1561,5 @@
+             if falha_lavra is None:
+                 processados += 1
+-                if lavras_completas is not None and not somente_leitura and not falhou_oraculo:
++                if lavras_completas is not None and not somente_leitura:
+                     janela = (_data_ini, _data_fim)
+                     lavras_completas[(colab.empresa_id, colab.pk, mes, ano)] = {
+```
+
+**LEI-AKITA padrao=Single Writer Principle | certificação pendente | onde: app/ponto/services/fechamento.py:1563**
 
 ## 17/12 20:17 · sessao 4884e30fef83 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
 
@@ -3079,59 +3299,4 @@ def medir_competencia(mes, universo, usuarios, saida, agora):
 
 [truncado em 20000 de 23163 caracteres]
 
-## 17/12 19:37 · sessao d82ae526c87f · NOTURNO-NAO-APURADO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code conferir a suíte Django, o RED e os mutantes | onde: app/ponto/tests/test_entrada_igual_saida.py:172
-
-A e1 aumentava indevidamente o desconto da pausa de **20 para 30 minutos**. No 12x36 e no Comercial de 19h a 7h, com 60 minutos cadastrados e pausa julgada das 18h50 às 19h20, a entrada às 18h40 recupera 10 minutos líquidos. O trabalhado passa de **780 para 790**, o desconto fica em **20**, a indenização em **40** e a base de HE em **700**. `app/ponto/tests/test_ramo2b_c2h_saida.py:229`, `app/ponto/tests/test_entrada_igual_saida.py:172`
-
-O diff está na cópia sobre `153c671f91ad8044d57bbe145f82fa0e7820572e`. O motor usa a pausa julgada para recortar o trabalho e o noturno recuperados e publica o desconto pela faixa anterior. O calculador conserva esse desconto inclusive quando a pausa termina no marco e o desconto é zero. `app/ponto/motor_calculo_v2.py:2125`, `app/ponto/motor_calculo_v2.py:2168`, `app/ponto/calculador/alimentacao.py:40`, `app/ponto/calculador/alimentacao.py:583`
-
-| Caso herdado | Gabarito escrito no teste | [nao verificado]
-|---|---|
-| 12x36 de 19h a 0h e de 19h a 7h | Ambos cruzam. **310** e **730** trabalhados, com **20** de desconto em cada. `app/ponto/tests/test_ramo2b_c2u_escopo.py:38` |
-| Releitura da pausa no 12x36 e no Comercial | Ambos cruzam. **790** trabalhados, base **700**, desconto **20**, indenização **40** e HE **0**. `app/ponto/tests/test_ramo2b_c2h_saida.py:247` |
-| Segmentos da pausa no 12x36 e no Comercial | Ambos cruzam. Faixa de trabalho desde **18h40**, com o vão de **18h50 a 19h20**. A base mede os **20** minutos de pausa a partir das 19h. `app/ponto/tests/test_ramo2b_c2h_saida.py:265` |
-| 12x36 de 19h a 7h, batidas às 18h51 e 7h06 | Cruza. **675** trabalhados e HE **0**. `app/ponto/tests/test_janela_he_saida.py:83` |
-| Mesmo turno, saída às 7h | Cruza. **669** trabalhados e HE **0**. `app/ponto/tests/test_janela_he_saida.py:100` |
-
-O RED novo falhou por asserção nos quatro subcasos sobre a base e1. A e1 devolvia **30** quando o desconto esperado era **20**, e **10** quando era **0**. Na candidata, passaram **21 testes com compatibilidade em memória**, incluindo os oito da e1. No teste de borda da e1, corrigi o gabarito do desconto de **40 para 20** e mantive as asserções de trabalho, noturno e base de HE. Os dois gabaritos de `test_janela_he_saida.py` passaram com os pares e o dia de jornada fornecidos em memória. A execução deles pelo ORM e a suíte Django integral ficam [nao verificado]. `app/ponto/tests/test_entrada_igual_saida.py:151`, `app/ponto/tests/test_entrada_igual_saida.py:172`, `app/ponto/tests/test_janela_he_saida.py:65`
-
-**Mutantes independentes executados em memória**
-
-Retirar a recuperação da entrada derruba os cinco casos herdados atualizados. Nos dois casos simulados de `test_janela_he_saida.py`, voltam **666** e **660**. `app/ponto/motor_calculo_v2.py:1917`, `app/ponto/tests/test_ramo2b_c2u_escopo.py:38`, `app/ponto/tests/test_ramo2b_c2h_saida.py:247`, `app/ponto/tests/test_ramo2b_c2h_saida.py:265`, `app/ponto/tests/test_janela_he_saida.py:83`, `app/ponto/tests/test_janela_he_saida.py:100`
-
-```diff
--        e = entrada if preservar and fe and s is not None and entrada < s else e_anterior
-+        e = e_anterior
-```
-
-Publicar como desconto de pausa o valor usado no cálculo do trabalho derruba o RED novo e o teste de borda da e1. `app/ponto/motor_calculo_v2.py:2168`, `app/ponto/tests/test_entrada_igual_saida.py:172`, `app/ponto/tests/test_entrada_igual_saida.py:151`
-
-```diff
--        periodo.intra_descontada = medida.desconto
-+        periodo.intra_descontada = medida.desconto_no_trabalho
-```
-
-Omitir a pausa da faixa de trabalho quando o desconto é zero derruba os dois subcasos do RED em que a pausa termina às 19h. O leitor passa de **810 para 820** trabalhados. `app/ponto/calculador/alimentacao.py:40`, `app/ponto/tests/test_entrada_igual_saida.py:172`
-
-```diff
--    return desconto, pausas if desconto > 0 or entrada_da_base is not None else ()
-+    return desconto, pausas if desconto > 0 else ()
-```
-
-Incluir o vão anterior ao marco na conferência do desconto derruba os quatro subcasos do RED por registrar uma divergência indevida. `app/ponto/calculador/alimentacao.py:159`, `app/ponto/tests/test_entrada_igual_saida.py:172`
-
-```diff
--        _desconto_medido = _tirado - _pausa_antes_da_base + _sem_horario
-+        _desconto_medido = _tirado + _sem_horario
-```
-
-Incluir o mesmo vão na pausa publicada pela rubrica derruba os quatro subcasos do RED. `app/ponto/calculador/alimentacao.py:583`, `app/ponto/tests/test_entrada_igual_saida.py:172`
-
-```diff
--            minutos_trabalhados=mins, pausa_min=v.pausas.get(k_str, 0.0) - _pausa_antes_da_base,
-+            minutos_trabalhados=mins, pausa_min=v.pausas.get(k_str, 0.0),
-```
-
-_3961 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3962 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
