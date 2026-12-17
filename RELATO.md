@@ -8273,6 +8273,7 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 03:17 colhido FILA-LIVRE le_1712b/r.rc (03:15 rc=0): de 16 linhas, 1 fecha (O198), 1 espera a PAR, 1 a DESLIGADO, 3 vao a cadastro; o resto se decide pela sonda unica, no ar na sombra
 - 03:17 colhido ACORDA-NA-PORTA-USO volta_s6/r.rc (03:15 rc=1): unico vermelho foi test_ensaio_fora_do_postgres_de_prod, docker exec que nao respondeu; isolado na mesma arvore deu verde as 03:17; causa nao provada (o selo descarta o erro); segue para a inteira, que repete a bateria
 - 03:17 PRE-APROVADO: inteira_j10 da O10-D trocada da fila da pista 2 para a pista3, que voltou; mesmo hash
+- 03:29 colhido ESPURIA-TELA-RETRATADA-UM-JEITO inteira_j1/r.rc (03:28 rc=0): inteira verde da juncao f75120289 (COBPARC + fatia 2); o pouso espera a COBPARC ou as 08:00
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
