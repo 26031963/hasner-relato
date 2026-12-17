@@ -1,7 +1,48 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 11:55** · publicado em **17/12/2026 11:57** (UTC-3)
+> Ultima resposta processada: **17/12/2026 12:01** · publicado em **17/12/2026 12:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 12:01 · sessao 163fb964ac0f · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 1 | proximo: anexar os patches RED com três linhas de contexto | onde: x_3_brief_s2.txt:22
+
+**O bloqueio de código foi corrigido.** `m5` e `m6` registram os vermelhos pedidos em s2. O bloqueio de entrega continua: o recorte traz as saídas dos testes, e os patches unificados exigidos em s1 e s2 ficam [nao verificado]. `x_4_laudo_anterior.txt:3–4`, `x_2_brief.txt:26–32`, `x_3_brief_s2.txt:22–26`, `x_9_red.txt:16–25`. [nao verificado]
+
+### 1. O que a varredura colhe hoje
+
+Colhe as **16 causas distintas** do classificador. As constantes produzidas no parcial também aparecem no legado, então a igualdade com `TIPO_POR_CAUSA`, sozinha, passa mesmo se a coleta das atribuições locais for retirada. `app/folha/causas.py:13–19`, `app/folha/causas.py:70–115`, `app/folha/causas.py:148–162`, `app/folha/tests/test_retrato_folha_quadros.py:369–379`.
+
+| Forma | Sítios |
+|---|---|
+| Dicionário literal | `app/folha/causas.py:33` `indeterminado`, `app/folha/causas.py:36` `sem_furo`. |
+| Keyword com literal | `app/folha/causas.py:70` `sem_previsao_escala`, `:73` `sem_escala`, `:85` `orfa_isolada`, `:89` `indeterminado`, `:95` `realizado_zero`, `:98` `sem_furo`, `:102` `adesao_zero`, `:105` `escala_fase_nao_declarada`, `:112` `dias_trocados`, `:115` `falta_real`. |
+| Valores de `DA_REGUA` | `app/folha/causas.py:14` `escala_sem_folga_definida`, `:15` `escala_fase_deslocada`, `:16` `escala_horario_errado`, `:17` `escala_ciclo_errado`, `:18` `escala_intervalo_errado`, `:19` `escala_template_degenerado`. |
+| Atribuição local com ternário | `app/folha/causas.py:148` `sem_previsao_escala` e `sem_escala`. |
+| Atribuição local com literal | `app/folha/causas.py:152` `escala_fase_nao_declarada`, `:154` `indeterminado`, `:156` `orfa_isolada`, `:160` `sem_furo`, `:162` `indeterminado`. |
+| Repasses | `app/folha/causas.py:79` keyword com `DA_REGUA[cls]`, `:150` atribuição com `DA_REGUA[cls]`, `:183` dicionário com o nome `causa`. |
+
+Ficam fora da coleta a docstring, os textos de evidência, a comparação de `causa` e a condição `orfas` do ternário. A atribuição anotada é coberta com fonte sintética. `app/folha/causas.py:29–37`, `app/folha/causas.py:148`, `app/folha/causas.py:164–183`, `app/folha/tests/test_retrato_folha_quadros.py:327–329`.
+
+### 2. Isenções e outras portas
+
+- **As duas isenções são seguras na cópia.** O nome `causa` devolvido no dicionário vem dos ramos locais já colhidos. Os dois acessos a `DA_REGUA[cls]` têm guarda de pertinência e repassam os seis valores do literal. `app/folha/causas.py:13–19`, `app/folha/causas.py:77–80`, `app/folha/causas.py:147–162`, `app/folha/causas.py:183`.
+- **O fechamento persiste e a lista exibe.** O fechamento atribui ao atributo `causa_espelho` o retorno do classificador ou `None` em caso de exceção, com persistência por `save()` ou `update()`. A lista repassa o JSON na chave `'causa'`, e o template lê `r.causa.causa`. O selo deve cobrar os valores no classificador. `app/ponto/services/fechamento.py:1323–1328`, `app/ponto/services/fechamento.py:1370`, `app/ponto/services/fechamento.py:1386`, `app/ponto/services/fechamento.py:1413`, `app/ponto/services/fechamento_lista.py:126`, `app/templates/ponto/_fech_linha.html:29–31`.
+- **O retrato lê por tupla e escreve por chave.** Desempacota `(colaborador_id, causa_espelho)`, lê `.get('causa')`, grava por colaborador em `_out[_cid]` e usa o valor em `_tipo_cru`, que consulta `TIPO_POR_CAUSA`. As tuplas de previsto cego e faltas do dia e a chave `'causa'` do chamado de régua degenerada pertencem a outros diagnósticos, fora desse selo. `app/folha/retrato_folha.py:1171–1174`, `app/folha/retrato_folha.py:1254`, `app/folha/retrato_folha.py:425–427`, `app/escala/services/previsto_cego.py:114`, `app/escala/services/previsto_cego.py:236–253`, `app/ponto/services/faltas_de_hoje.py:67–70`, `app/escala/regua_defesa.py:72–76`.
+- **Fila 1.** Se o classificador passar a criar valores por atributo, desempacotamento ou escrita em chave, inclusive mutação de `DA_REGUA`, o filtro de alvos `ast.Name` pode deixar essa escrita passar. São formas fora do escopo de s2. `app/folha/tests/test_retrato_folha_quadros.py:259–269`, `x_3_brief_s2.txt:19–20`.
+
+### 3. Testes, ordem de visita e RED [nao verificado]
+
+| Teste ou regra | O que o recorte e o código demonstram | [nao verificado]
+|---|---|
+| Atribuição simples e anotada | `m6` derruba o teste de `nova_simples`. `m2` derruba o de `nova_anotada` e o caso anotado de valor desconhecido. `app/folha/tests/test_retrato_folha_quadros.py:324–329`, `app/folha/tests/test_retrato_folha_quadros.py:353–358`, `x_9_red.txt:6–8`, `x_9_red.txt:19–25`. |
+| Duas pontas e exclusão da condição | `m1` derruba a coleta da segunda ponta e as duas variantes do teste aninhado, que exige as três pontas. `m5` derruba as variantes de dict e keyword. O mesmo teste exige dict e keyword colhidos em ternário fora de valor de causa. `app/folha/tests/test_retrato_folha_quadros.py:331–350`, `x_9_red.txt:2–5`, `x_9_red.txt:16–18`. |
+| Texto solto na condição | Esse teste isolado passa com a visita indevida à condição, pois a visita geral já ignora um literal solto. Seu vermelho em `m6` vem da perda da atribuição. O teste com dict e keyword é o que demonstra a correção de s2. `app/folha/tests/test_retrato_folha_quadros.py:253–269`, `app/folha/tests/test_retrato_folha_quadros.py:335–350`, `x_9_red.txt:16–25`. |
+| Erro com linha e selo fonte → mapa | `m3` derruba os quatro casos que exigem `linha 2: Call`. `m4` derruba o selo que exige mapear a causa nova do parcial. O recorte registra 118 testes e `rc=0` na candidata. `app/folha/tests/test_retrato_folha_quadros.py:353–358`, `app/folha/tests/test_retrato_folha_quadros.py:369–374`, `x_9_red.txt:1`, `x_9_red.txt:9–15`. |
+
+**A ordem preserva a visita fora das condições excluídas.** A fila começa na raiz e acrescenta todos os filhos na ordem de `ast.iter_child_nodes`. Ao processar a atribuição, o dict ou a keyword, `_colher` marca a raiz da condição e percorre recursivamente as duas pontas antes de a fila avançar. A condição, inclusive a de ternário aninhado, é descendente do nó que dispara a coleta e fica marcada antes de sair da fila. O `continue` impede enfileirar seus filhos. Fora dessas subárvores, a visita segue em largura como antes, até eventual erro de valor desconhecido previsto pelo contrato. `app/folha/tests/test_retrato_folha_quadros.py:230–269`, `x_2_brief.txt:18–19`, `x_3_brief_s2.txt:16`.
+
+Reexecução local, identidade da cópia pelo hash e comportamento em produção [nao verificado].
 
 ## 17/12 11:55 · sessao f2faa538bc5f · BO-ROTULO-TERCEIRO-VOCABULARIO · construtor · origem=Code
 
@@ -1453,35 +1494,4 @@ RESUMO: verde | proximo: registrar a correção e seguir o rito do opus final so
 - **Pétrea e recibo.** `bin/disjuntor.py` está na JUIZ-FECHADA e a obra segue o rito antigo, com opus construtor. Antes do merge, a suíte inteira da árvore da junção precisa estar verde e o novo opus final deve gravar `APROVA-DIFF CUSTO-DE-COORDENACAO-TURNOS-1012-0235 guardado=<sha256>` em `logs/CUSTO-DE-COORDENACAO-TURNOS-1012-0235/final/laudo_*.md`, para o diff que vai pousar, excluído `app/docs/`. O k3 declara ausência de recibo. A exceção de partida cobre só os itens 1 e 3. Árvore da junção, inteira e recibo novo [nao verificado]. bin/codex_pergunta.sh:293–302, CLAUDE.md:293–302, app/docs/CORTES.md:681–682, .claude/skills/cura-e-selos/SKILL.md:50–51, .claude/skills/codex-e-agentes/SKILL.md:28–32, x_laudo.md:4–6, app/docs/PROMPTS.md:3656.
 - **Risco aceito.** O laudo registra a reprodução em memória do processo antigo que abre a saída depois. A ausência de produtor em produção fica [nao verificado]. x_aval.txt:1, x_brief.md:23, x_laudo.md:10–18, CLAUDE.md:165–167.
 
-## 17/12 11:24 · sessao 150fb775a315 · - · - · origem=Ronald (tmux)
-
-**Abertura.** O defeito passa pela entrada de obra como problema de origem com impacto medido. A vaga do construtor segue condicionada ao pós-dia 20 e ao pouso de `competencia_ja_paga`. A cópia registra esta última obra travada e carece da definição do juiz em código de produção. O aval fornecido estabelece ordem origem → passivo → `!` por empresa e competência. Dispensa das condições da fila [nao verificado]. `CLAUDE.md:233`, `app/docs/BACKLOG.md:1507`, `app/docs/GRADE-MESTRA.md:911`, `app/docs/RELATO.md:2533`, `app/docs/RELATO.md:5306`.
-
-**Definição vigente.** A cobertura do vínculo é início/fim inclusivos, com recusa ao inativo sem fim. `vinculo_do_dia` escolhe qual vínculo cobre o dia e invalida uma geradora nomeada fora da vigência. A demissão efetiva prevalece para **exigibilidade**, conforme o aval de 5/12. `esta_desligado` entrega o estado atual, sem data. Já existe resposta temporal de exigibilidade em T4.2 `_fora`, declarada para o Cartório, o supra e a grade. Em dia ulterior à demissão efetiva, ela escolhe entre cura e DP com base em qualquer batida apurável a partir da meia-noite civil de D+1, em toda a vida restante. Dia D sem fato na ata recebe dispensa. Esse juiz tem granularidade e dependências próprias do realizado. `app/escala/alimentacao.py:213`, `app/escala/alimentacao.py:277`, `app/docs/CORTES.md:533`, `app/colaboradores/services/desligamento.py:26`, `app/docs/PROMPTS.md:3551`, `app/docs/PROMPTS.md:3552`, `app/docs/PROMPTS.md:3570`, `app/escala/services/leitor_celula.py:38`.
-
-O recorte LU-13 começa **depois de D** e resguarda editadas, com batida e exportadas. Preservar último dia de trabalho, readmissão, marcações e cauda noturna é parte do complemento. L-085 atribui a cauda ao dia de início, sem criar nova jornada no D+1, e L-132 separa o par iniciado depois de uma troca de vínculo. O caso com marca própria pós-demissão é DP/readmissão, com preservação das batidas. A reativação apaga a data de demissão atual, registra a reativação e depende de novo vínculo administrativo. `app/docs/CORTES.md:563`, `app/docs/BACKLOG.md:1509`, `app/docs/LEIS.md:119`, `app/docs/LEIS.md:155`, `app/docs/PROMPTS.md:3551`, `app/colaboradores/services/desligamento.py:273`.
-
-**Perguntas de lei/desenho que podem alterar a implementação**
-
-1. A previsão de data ulterior à demissão anunciada para um aviso **ainda ativo** deve parar em D, ou só parar quando o evento se efetivar? BUG 96 conserva a escala até D e o RED O66 afirma exigibilidade enquanto a situação ainda é ativa, mas ambos deixam em aberto a célula prevista previamente para depois de D. Há também a lacuna inversa: desligado sem data não oferece D para recorte. `app/colaboradores/services/desligamento.py:143`, `app/chamados/tests/test_o66_classe_c_memoria.py:299`, `app/colaboradores/models.py:325`, `app/docs/CORTES.md:563`.
-2. Qual trilha distingue readmissão real de vínculo futuro órfão? `esta_desligado` conhece o estado atual, `vinculo_do_dia` conhece cobertura, o histórico contém eventos e o complemento manda preservar readmissão. Nenhum destes, isolado, declara o pareamento histórico a usar na limpeza. Qual representação cancela o futuro sem `fim < início`? L-021 proíbe esse par e o escritor atual recusa o fechamento. `app/docs/BACKLOG.md:1506`, `app/docs/BACKLOG.md:1509`, `app/colaboradores/services/desligamento.py:273`, `app/colaboradores/models.py:548`, `app/docs/LEIS.md:72`, `app/colaboradores/services/vinculo.py:853`.
-3. Na guarda **com batida** do passivo, vale marca apurável no dia do turno, qualquer marca física inclusive retratada, e a proteção é do dia ou de todo o colaborador? A L-025 é sobre apuração, o T4.2 usa batida apurável em qualquer dia ulterior e corte civil, e o juiz do dia da batida oferece cauda, órfã civil e reapresentação pontual. LU-13 dá a direção sem escolher este universo. Manter todos os estratos no censo. `app/docs/CORTES.md:563`, `app/docs/LEIS.md:76`, `app/escala/services/leitor_celula.py:38`, `app/ponto/turnos.py:3024`, `app/ponto/turnos.py:3070`.
-4. LU-14 “remover com trilha” admite conservar linha como `trabalha=False` sem marcos, ou exige remoção física? O ramo atual conserva a linha para vínculos de perguntas e denuncia a reescrita futura. Até hoje retém a geradora histórica e só carimba trilha por linha se houver cobrança no dia. Qual alcance e denúncia para retroativo entre D+1 e hoje? O complemento-3 retirou o contrato prévio e o novo aval mantém `!` depois do DIFF. `app/docs/CORTES.md:564`, `app/docs/LEIS.md:71`, `app/ponto/portas/celula.py:281`, `app/docs/PROMPTS.md:2421`, `app/docs/RELATO-ARQUIVO.md:45457`.
-5. O contrato retirado levantou também pago fora, afastado e efeito lateral do invalidador. Pago fora depende da autoridade `competencia_ja_paga`, não da leitura de lavra exportada. A lei do INSS já resolve a origem para afastado com vínculo vigente, que deve ter célula. Aplicar `afastado_hoje` como exclusão adicional do passivo [nao verificado]. O `save` do vínculo pode zerar carimbo da competência protegida, e é obra de outro escopo; no passivo, provar proteção inclusive de carimbos. `app/docs/RELATO-ARQUIVO.md:45461`, `app/docs/PROMPTS.md:1328`, `app/docs/PROMPTS.md:2328`, `app/docs/RELATO.md:2533`, `app/docs/BACKLOG.md:1508`, `app/escala/signals.py:145`.
-
-**Contrato e RED.** As fontes são vínculo com vigência, status e data do colaborador, proveniência da `CelulaDia`, marcas dos juízes existentes e competência pela janela da empresa. Unidade dia-colaborador, única no banco, e contagem de pessoas distintas por estrato. `CelulaDia.gerada_em` comparado ao `HistoricoVinculo.criado_em` mede anterioridade da linha onde existe evento, não o estado histórico do bit, pois a regeneração mantém `gerada_em` e só guarda DNA imediatamente anterior. Usar os REDs da regra antes do código. `app/escala/models.py:1821`, `app/escala/models.py:1841`, `app/escala/models.py:1975`, `app/colaboradores/models.py:584`, `app/ponto/services/fechamento.py:1926`, `app/docs/LEIS.md:138`.
-
-| Caso | RED proposto pela regra |
-|---|---|
-| Vínculo cobre D−1 e D | `trabalha=True` quando é dia do ciclo; preservar último dia. D sem marca não retém. `app/escala/alimentacao.py:213`, `app/docs/PROMPTS.md:3552`, `app/docs/BACKLOG.md:1509` |
-| D+1 com cauda de plantão iniciado D | A marca fica em D e zero nova jornada em D+1 pelo resto do plantão. `app/docs/LEIS.md:119`, `app/docs/LEIS.md:155` |
-| D+1 com desligamento efetivo, vínculo sem fim ou com início posterior | Nenhum `trabalha=True` novo no gerador ou no ramo de criação da regeneração; `EscalaColaborador` e colaborador iguais no antes/depois. `app/docs/PROMPTS.md:3551`, `app/docs/LEIS.md:67`, `app/ponto/portas/celula.py:334`, `app/ponto/portas/celula.py:1033` |
-| Dia depois de fim do vínculo, sem demissão | O vínculo expirado continua sem poder gerar esse dia; o vínculo sucessor válido responde pelos próprios dias. `app/escala/alimentacao.py:213`, `app/ponto/management/commands/gerar_celulas.py:269` |
-| Readmissão comprovada | Preservar turno do vínculo novo e último dia/realizado do antigo, sem preencher automaticamente o intervalo sem vigência. `app/docs/BACKLOG.md:1509`, `app/colaboradores/services/desligamento.py:273` |
-| Editada, com batida, exportada ou 09 guardada | Contar em estrato próprio e provar zero mudança de célula, batida e gravado; marca do dia pós-D encaminhada ao DP. `app/docs/CORTES.md:563`, `app/docs/PROMPTS.md:3551`, `app/docs/LEIS.md:161` |
-| Afastado com vínculo vigente | Continua gerando célula e deixa a ausência cobrir o dia. `app/docs/PROMPTS.md:1328`, `app/ponto/portas/celula.py:996` |
-| Existente gerada elegível | Só depois da origem; teste da porta exige trilha/reversão e segunda execução sem mudança, após decisão sobre a forma da remoção. `app/docs/CORTES.md:564`, `app/docs/LEIS.md:65`, `app/docs/LEIS.md:71`, `app/docs/LEIS.md:144` |
-
-**Padrão literal.** “single source of truth / um juiz por pergunta” e “Bitemporal data | vinculo do dia x vinculo de hoje”. A célula mantém o padrão “Single Source of Truth / Aggregate Root” com exceção formal da regeneração. A intervenção em `ponto/` é mão única e mover a regra para uma autoridade já existente dispensa migration como desenho mínimo, condicionado às perguntas. `app/docs/PLANO-PADROES.md:55`, `app/docs/GLOSSARIO.md:11`, `app/docs/GLOSSARIO.md:27`, `CLAUDE.md:159`.
-
-_3741 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3742 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
