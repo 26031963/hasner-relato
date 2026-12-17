@@ -1,3 +1,5 @@
+PAREI: censo-BO-ROTULO-TERCEIRO-VOCABULARIO | espera Codex
+
 RESPONDIDA por clear_auto (15:16): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (contexto cheio 17/12 15:10; nenhum agente vivo; main em f4e2da078, nada pousou desde 450d93e77; jobs destacados com rc em arquivo. Primeiro passo: colher pelo bin/rc_sem_colher.py. Scripts da sessao em /tmp/claude-1001/s/862828675801/scratchpad: marca.py, constr.sh, cadeia.sh, mut.py, varre_todas.py. Espera resposta do Ronald: alcance da entrada na NOTURNO-NAO-APURADO)
 
 RESPONDIDA por brief com arquivo:linha (14:55, construtor aceito na vaga): PAREI: censo-PORTA-DO-EXPORT-SEM-BECO | espera Codex
@@ -9119,6 +9121,15 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 15:19 colhido LASTRO-PARTE-2-FILA-OPUS construtor_c4/r.rc (15:17 rc=0): verde, commit 33d9937a9 na copia; recorte, volta, verificador e inteira encadeados
 - 15:20 colhido PAUTA-09-TERCEIRO-LADO DOSSIE/r.rc (15:17 rc=0): zero pergunta de lei; B7 cabe no comando e no teste; o terceiro lado pede ! de motor e fica fora; sonda_b7 mede a 09 na sombra
 - 15:20 PUXADA PAUTA-09-TERCEIRO-LADO fatia B7 -> vaga de construtor Codex (construtor_b7)
+- 15:21 colhido ESMERIL-DA-FABRICA construtor_r5/r.rc (15:19 rc=0): uma linha na fixture do comparador, commit 6cca98b85 na copia; matriz, RED e verif_r5 encadeados
+- 15:21 colhido MOTOR-LE-O-TURNO sonda_mapa_vazio/r.rc (15:20 rc=0): sombra, comps 10 e 11, 694 colabs, 1.336 chamadas, nenhuma com mapa vazio e 0 casos
+- 15:21 DECIDIDO PELA LEI ENTRADA-DE-OBRA (1) e (2): a sobra de _vespera com mapa vazio nao vira construtor; a cura ja esta na main (turnos.py:1241-1290) | contestavel
+- 15:23 colhido BO-ROTULO-TERCEIRO-VOCABULARIO verif_c5/r.rc (15:22 rc=0): bloqueia 2, a pilula le a fila do DP e o detalhe nao tem acao; decisao tecnica (PARADA 5): a pilula le aguarda_o_colaborador sobre as perguntas do cartao
+- 15:23 colhido BO-ROTULO-TERCEIRO-VOCABULARIO volta_c5/r.rc (15:17 rc=0): verde
+- 15:23 superado BO-ROTULO-TERCEIRO-VOCABULARIO inteira_c5/r.rc (15:22 rc=3): nao rodou por causa dos 2 bloqueios
+- 15:23 PUXADA BO-ROTULO-TERCEIRO-VOCABULARIO -> vaga de construtor Codex (construtor_c6)
+- 15:24 colhido O317 construtor_b1/r.rc (15:22 rc=0): commit 3103fe933 na copia, 6 mutantes; recorte, volta, verificador e inteira encadeados
+- 15:24 colhido PAUTA-09-TERCEIRO-LADO sonda_b7/r.rc (15:23 rc=0): sombra, comp 09, so leitura: 435 colabs com gravado diferente do apurado, 141 iguais, 153 sem gravado, 28 fora do universo, 4 em empresa nao entregue (universo 761). Em HE, 29 colabs, apurado menos gravado = -39,40 h. Hoje o comando diz sem movimento para todos; ele so abre Pauta com lista fechada e --escrever, e o gravado fica como esta
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -11845,6 +11856,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 15:23:55 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:04bd1687a0 (56 car., na trilha privada)
+
+**17/12 15:23:12 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:04bd1687a0 (56 car., na trilha privada)
 
 **17/12 15:09:30 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:36fa3fca91 (30 car., na trilha privada)
 
