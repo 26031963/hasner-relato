@@ -1,7 +1,78 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 15:25** · publicado em **17/12/2026 15:25** (UTC-3)
+> Ultima resposta processada: **17/12/2026 15:33** · publicado em **17/12/2026 15:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 15:33 · sessao c3b44de5736f · SELOS-DE-HOST-VERMELHOS-NO-MAIN · leitura · origem=Code
+
+[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
+
+## 17/12 15:32 · sessao ca8a59ed2b08 · BO-ROTULO-TERCEIRO-VOCABULARIO · construtor · origem=Code
+
+Implementei a c6. A pílula do titular usa `aguarda_o_colaborador` sobre as perguntas do próprio cartão. Se uma pergunta continua viva no destino cancelado, a pendência aparece no cartão que oferece o formulário. A fila do DP segue usando seus créditos. `app/chamados/services/fio.py:602` `app/chamados/services/verbos.py:30`
+
+Os detalhes local e GLPI oferecem **Responder em Meu Atendimento** quando o titular tem uma pergunta pendente em um cartão visível. A pílula tem tooltip próprio. `app/chamados/views.py:212` `app/templates/chamados/detalhe_local.html:56` `app/templates/chamados/detalhe.html:49` `app/chamados/services/verbos.py:162`
+
+O [r.md](/home/ronald/wt-codex-bo-rotulo-terceiro-vocabulario-152309/app/r.md:32) descreve nove mutantes independentes. Eles restauram os créditos na pílula, transferem a pergunta ao pai, contam pergunta sem vitalidade, retiram o link de cada detalhe, mostram o link ao gestor, ignoram a visibilidade, restauram o tooltip anterior ou introduzem consulta por cartão. Todos passaram em `git apply --check`.
+
+O RED ORM, a suíte e a falha esperada com cada mutante ficam para o Code. O Python disponível não tem `django.core` e o brief veda acesso ao banco. [nao verificado] [nao verificado]
+
+## 17/12 15:32 · sessao f48ea69aa757 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 2 | proximo: cobrir --encadeia válido e corrigir a resolução de anexo | onde: bin/codex_runner_compara.py:74
+
+**BLOQUEIO — 2**
+
+1. **A matriz pode ficar verde com o cabeçalho encadeado divergente.** Os dois casos com `--encadeia` terminam em rc 2, antes do executor. Trocar `msg_` por `mensagem_` só na linha `COMMIT:` do wrapper passaria por toda a matriz, embora mudasse o stdin de um construtor com cadeia válida. A linha atual bateu na sonda em memória. Falta um caso que chegue ao executor e mate essa mutação. `bin/codex_runner_compara.py:74`, `bin/codex_runner_compara.py:579`, `bin/codex_pergunta.sh:896`, `bin/codex_runner.py:321`
+2. **Um anexo com quebra de linha no fim do nome pode produzir bytes diferentes.** Para dois arquivos vizinhos, `nota` e `nota\n`, com conteúdos distintos, a chamada com `nota\n` passa pelo teste `-f` do wrapper. A substituição `$(realpath …)` remove a quebra final e o `cat` lê `nota`. O runner preserva a quebra no caminho resolvido e lê `nota\n`. Os rótulos do anexo coincidem. Confirmei a remoção da quebra pelo Bash em memória. A matriz só usa `anexo-a` e `anexo-b`. `bin/codex_pergunta.sh:164`, `bin/codex_pergunta.sh:880`, `bin/codex_runner.py:242`, `bin/codex_runner.py:294`, `bin/codex_runner_compara.py:131`
+
+**Brief e paridade do stdin**
+
+| Item | Veredito |
+|---|---|
+| 1. Montagem e ordem | As molduras conferem na sonda em memória com os cinco papéis, construtor com e sem cadeia, com e sem dado e pergunta sem quebra final. A matriz chega ao stdin em `construtor`, `leitura` e `sonda`, sempre com a mesma pergunta terminada em LF. `prompt_ordem` combina sonda e dois anexos. A resolução de caminho tem a divergência acima. `bin/codex_runner.py:313`, `bin/codex_pergunta.sh:887`, `bin/codex_runner_compara.py:86`, `bin/codex_runner_compara.py:131`, `bin/codex_runner_compara.py:275` |
+| 2. Raspagem e recusas | Usa o raspador existente com `python3 -I` e destino `SESSAO.md`. Falha do envelope ou do raspador retorna rc 4 antes do executor. Há REDs que exigem uma chamada e rc 97 quando a recusa é removida. `bin/codex_runner.py:281`, `bin/codex_runner.py:297`, `bin/codex_runner.py:479`, `bin/codex_pergunta.sh:878`, `bin/codex_runner_compara.py:770`, `bin/codex_runner_compara.py:1164` |
+| 3. Corte | Ambos cortam o raspado em 300.000 bytes, sem aviso. Conferi em memória os três insumos do selo. No de 300.001 bytes, `0xc3` fica no prompt, `0xa9` fica fora e o rodapé começa no byte seguinte. `bin/codex_runner.py:308`, `bin/codex_runner.py:337`, `bin/codex_pergunta.sh:884`, `bin/codex_pergunta.sh:911`, `bin/codex_runner_compara.py:124` |
+| 4. Comparação | O replay registra os bytes em hexadecimal. O comparador ajusta só o caminho da worktree no cabeçalho do construtor. Em divergência, informa tamanho, SHA-256 e primeira posição. `bin/codex_runner_compara.py:348`, `bin/codex_runner_compara.py:492`, `bin/codex_runner_compara.py:579` |
+| 5. Envelope | A fixture instala o falso, inclusive com saída em stderr e falha injetável. O wrapper recebe esse caminho pelo ambiente e o runner usa o executável da fixture. `bin/codex_runner_compara.py:242`, `bin/codex_runner_compara.py:269`, `bin/codex_pergunta.sh:877`, `bin/codex_runner.py:281` |
+| 6. Evidência da rodada | O código imprime HEAD, os três SHA-256 e a fixture. Confere `abriu` e `fechou` para a mesma vaga, obra e PID. A inicialização em `main` casa com a ref gravada pela fixture. A pendência da r3 fechou no código. O vínculo do placar à r5 ainda está em fila. `bin/codex_runner_compara.py:216`, `bin/codex_runner_compara.py:234`, `bin/codex_runner_compara.py:512`, `bin/codex_runner_compara.py:652`, `x_6_entrega_r5.md:9` |
+
+**Prova de mudança no texto.** No caso `leitura_rc_75`, alterei em memória só a linha do wrapper de `Toda afirmacao` para `toda afirmacao`. O comparador devolveu `executor.stdin`, com 446 bytes dos dois lados, SHA-256 distintos e primeira diferença na posição 122, `t` no wrapper e `T` no runner. Usei um hash de fixture simulado de 40 caracteres e a pergunta do caso. Esse é um caso que falharia. A linha `COMMIT:` tem o furo de cobertura do bloqueio 1. `bin/codex_pergunta.sh:901`, `bin/codex_runner.py:327`, `bin/codex_runner_compara.py:100`, `bin/codex_runner_compara.py:492`
+
+**Isolamento.** Na matriz e no RED, o wrapper encontra o falso no `PATH` da fixture e o runner recebe seu caminho conferido. `CODEX_VIVO`, `LOGD` e `TMPDIR` apontam para a fixture. Os REDs de isolamento usam destinos sentinela dentro da pasta descartável. Nessa via, a vaga é da fixture e o executor recebe o raspado ou nenhuma chamada nas duas recusas. Os mutantes que passam o bruto o entregam ao replay falso. A pergunta segue literal nos dois lados. A variação de `vagas.log` do anexo fica sem atribuição à rodada **[nao verificado]**. `bin/codex_runner_compara.py:242`, `bin/codex_runner_compara.py:308`, `bin/codex_runner_compara.py:362`, `bin/codex_runner_compara.py:967`, `bin/codex_pergunta.sh:672`, `bin/codex_pergunta.sh:909`, `bin/codex_runner.py:294`, `bin/codex_runner.py:479`, `x_4_matriz_e_red.txt:21`
+
+**FILA — 2**
+
+1. **Vincular o placar à r5.** A seleção tem 54 casos, sete deles `NAO COBERTO`, e sete mutantes novos da guarda 3. A entrega traz comandos e patches. O extrato traz os totais, mas faltam as linhas `HEAD`, `SHA256` e `VAGA` da execução integral. A cópia disponível também não resolveu `HEAD`. A igualdade de todos os casos, a preservação dos resultados anteriores e o RED integral no hash pedido ficam **[nao verificado]**. `bin/codex_runner_compara.py:104`, `bin/codex_runner_compara.py:131`, `bin/codex_runner_compara.py:759`, `x_3_entrega.md:11`, `x_4_matriz_e_red.txt:18`, `x_6_entrega_r5.md:9`
+2. **Completar as sondas de stdin.** Levar `censo`, `verificador` e a pergunta sem LF até o replay. Guardar no RED a troca de uma linha comum do wrapper demonstrada acima. `bin/codex_runner_compara.py:65`, `bin/codex_runner_compara.py:131`, `bin/codex_runner_compara.py:275`, `bin/codex_runner_compara.py:579`
+
+A primeira coleta pediu janelas maiores que o limite e teve saída truncada. As sondas foram em memória, sem rodar a matriz ou o RED integrais. `bin/codex_runner.py:1`, `bin/codex_runner_compara.py:1`
+
+**Próxima fatia proposta, só em cópia, após fechar a guarda 3**
+
+- **Guardas.** Portar o pré-check de saída e de topologia do construtor. Começar pelos casos `leitura_com_flag_em_final` e `common_dir_sem_sitio`. A troca do wrapper segue condicionada ao aval do Ronald. `bin/codex_runner_compara.py:104`, `bin/codex_pergunta.sh:232`, `bin/codex_pergunta.sh:553`, `app/docs/BACKLOG.md:3367`
+- **CENSO FECHADO.** A fixture fornece repositório normal ou bare, worktree, resposta e `LOGD`. Wrapper e runner leem os caminhos resolvidos e o `git-common-dir`. O comparador lê rc, motivo, chamadas, artefatos e trilha de vaga. `bin/codex_runner_compara.py:208`, `bin/codex_runner_compara.py:254`, `bin/codex_pergunta.sh:130`, `bin/codex_runner_compara.py:422`, `bin/codex_runner_compara.py:512`
+- **RED.** Retirar a reserva de `final/` ou a exigência de sítio da vaga deve derrubar a recusa esperada. Na cura, ambos recusam com zero chamadas e zero abertura de vaga. `bin/codex_runner_compara.py:104`, `bin/codex_runner_compara.py:428`, `bin/codex_pergunta.sh:553`, `bin/codex_pergunta.sh:749`
+
+## 17/12 15:29 · sessao e4b10d719513 · BO-PILULA-DISSONANTE-FALLBACK · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 2 | proximo: cobrir pela rota a falha da partição e corrigir a origem da contagem da Central | onde: app/chamados/services/painel.py:230
+
+**Bloqueios**
+
+1. **A Central quebra se `particionar_verbos` falhar também na montagem do painel.** A rota chama `montar_contexto_painel` antes do `render`. A exceção da partição sobe sem tratamento e a mensagem de indisponibilidade fica inacessível. O teste renderiza os templates com o contexto injetado, pulando justamente a chamada que quebra. [app/chamados/views.py:728](/home/ronald/codex_ws/042b0f56ea3a0b49bf78d0a13952daf04377253b/app/chamados/views.py:728) · [app/chamados/services/painel.py:230](/home/ronald/codex_ws/042b0f56ea3a0b49bf78d0a13952daf04377253b/app/chamados/services/painel.py:230) · [app/chamados/tests/test_badge_topo_coerente.py:70](/home/ronald/codex_ws/042b0f56ea3a0b49bf78d0a13952daf04377253b/app/chamados/tests/test_badge_topo_coerente.py:70)
+2. **Um gestor sem `is_staff` e com colaborador pode ver a própria fila sob o rótulo “pra decidir (validar + decidir)”.** A rota admite gestores por grupo. Para esse usuário, o contexto fornece `qs_na_fila(f_colab=...).count()` e o painel o imprime como soma administrativa. O cruzamento de universos já existia no diff anterior. Para um gestor sem `is_staff` e sem colaborador, faltam as duas chaves e o painel fica com os rótulos sem números. Staff sem colaborador recebe o contexto de staff. `app/chamados/views.py:37`, `app/core/context_processors.py:154`, `app/core/context_processors.py:159`, `app/core/context_processors.py:185`, `app/templates/chamados/painel_gestao.html:200`, `x_1_diff.patch` [nao verificado em produção]
+
+**Conferido**
+
+- No ramo staff, sem lavra e com falha no cálculo, o badge resolve para `None` e registra `WARNING` com a exceção. Os dois templates usam `== None` com o `SimpleLazyObject`. No render de teste, a falha mostra “Contagem indisponível” no título do topo, sem bolinha, e no painel, com `17 registrados`. Zero dá título “Chamados”, sem bolinha, e `0 pra decidir` no painel. Com Validar 2 e Decidir 3, ambos mostram 5. `app/core/context_processors.py:87`, `app/core/context_processors.py:154`, `app/templates/base.html:173`, `app/templates/chamados/painel_gestao.html:200`, `app/chamados/tests/test_badge_topo_coerente.py:61`
+- Os leitores de produção do **contexto** são `base.html` e `painel_gestao.html`. A auditoria lê o **campo lavrado**. O diff preserva o cálculo individual, a lavra e `badge_registrados`. A asserção anterior de coerência foi preservada e o tripwire ainda encontra `qs_na_fila` nos ramos de registrados e colaborador. `app/templates/base.html:173`, `app/templates/chamados/painel_gestao.html:200`, `app/chamados/management/commands/auditar_invariantes_chamados.py:1298`, `app/core/context_processors.py:131`, `app/core/context_processors.py:185`, `app/chamados/tests/test_badge_topo_coerente.py:29`, `app/core/tests/test_tripwire_contagem_de_pendencia.py:392`
+- O recorte fornecido como `x_9_red.txt` relata 66 testes aprovados na candidata e falha nos cinco mutantes. As asserções cobram o retorno à fila, a troca de `None` por zero, a remoção do log, zero marcado como indisponível no topo e a manchete incorreta no painel. Os patches exatos dos mutantes e a execução em produção ficam [nao verificado]. `x_9_red.txt:1`, `x_9_red.txt:2`, `x_9_red.txt:5`, `x_9_red.txt:8`, `x_9_red.txt:10`, `x_9_red.txt:12`, `app/chamados/tests/test_badge_topo_coerente.py:49`
+
+**Fila**
+
+1. Com cálculo vivo positivo e sem lavra, o título termina em “atualizado” sem idade. O teste confere apenas o trecho anterior. `app/core/context_processors.py:124`, `app/templates/base.html:175`, `app/chamados/tests/test_badge_topo_coerente.py:85`
+2. `app/msg_construtor_c1.txt`, pedido no brief, está ausente na cópia. `x_2_brief.md:32`
 
 ## 17/12 15:25 · sessao 9af36d6d68f7 · PAUTA-09-TERCEIRO-LADO · construtor · origem=Code
 
@@ -985,309 +1056,4 @@ Fora essa divergência e a emenda deliberada, o `!` delimitado, o RED, a mão ú
 
 **5. Noturno em folga com HE recusada.** Para **folga comum efetivamente trabalhada**, os cortes são compatíveis. O de 30/09 manda pagar o adicional. O de 26/10 manda levar o dia inteiro sem previsto à Gestão de HE. Os cortes de 27–29/11 mantêm a pendência da folga comum e tratam da exceção e da recusa no fluxo de **feriado**. A pendência continua sujeita ao portão do TXT, cujo corte de 17/12 prevê reter só o colaborador acima do limite e sem decisão. A confirmação do trabalho em cada folga raspada e o valor devido por colaborador ficam [nao verificado]. `app/docs/PROMPTS.md:299`, `app/docs/PROMPTS.md:1494`, `app/docs/PROMPTS.md:3176`, `app/docs/PROMPTS.md:3251`, `app/docs/LEIS.md:117`, `app/docs/CORTES.md:690`.
 
-## 17/12 15:06 · sessao 65c2c601c8b5 · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 8 | proximo: selar a transição da trilha antiga antes do pouso | onde: bin/acorda.py:484
-
-## BLOQUEIO
-
-1. **Reserva f2 sem inode pode prender a obra inteira.** Uma última tentativa com `RESERVADO` de três campos, `LANCADO` com executor e leitor, e sem `FIM` entra em `_reservas_abertas`. Mesmo depois de os dois processos saírem e a lease soltar, o cron exige quatro campos e a baixa agora recusa a reserva. O juiz barra até um gatilho independente da mesma obra. A f3 ainda permitia à sessão dar baixa nesse estado. Se o leitor original já saiu sem gravar `FIM`, falta uma porta de recuperação na cópia. Quantas reservas desse formato existem no pouso [nao verificado]. `bin/rc_sem_colher.py:337`, `bin/rc_sem_colher.py:390`, `bin/rc_sem_colher.py:493`, `bin/rc_sem_colher.py:744`, `bin/acorda.py:377`, `bin/acorda.py:427`, `bin/acorda.py:484`, `x_1_diff_f4.patch:6`
-
-2. **O veto legado alcança um recibo comprovadamente novo.** O parser aceita `RESERVADO` com a identidade de A seguido de `LANCADO` com PID único. Publique B, de identidade diferente, no mesmo caminho, e aponte o plano para outro lançador elegível. A f4 ainda veta B pelo caminho do gatilho. A regra julgada pede a recusa quando a trilha deixa A e B indistinguíveis. O selo troca o recibo no mesmo caminho e confere só a listagem. Para conferir elegibilidade, troca também o caminho do gatilho. `x_5_julgamento.md:9`, `bin/tests/test_colher_rc.sh:172`, `bin/tests/test_colher_rc.sh:1360`, `bin/tests/test_colher_rc.sh:1369`, `bin/rc_sem_colher.py:489`, `bin/rc_sem_colher.py:550`, `bin/rc_sem_colher.py:740`
-
-3. **A colheita passou a poder rearmar um recibo legado já disparado.** Sequência aceita pelo código: `LANCADO` PID único sem reserva vinculante, `FIM` correspondente, o mesmo verde ainda no caminho, V6 já gravada e `PROXIMO` ainda apontando ao lançador original. A sessão reapresenta a marca com outro lançador elegível. Na f3, o consumo pela hora classificava o plano anterior como armado e a colheita o preservava. Na f4, o `FIM` tira o gatilho do veto legado, o consumo perde o vínculo e a colheita pode instalar o novo plano. A próxima passagem pode dar o segundo GO. A presença dessa sequência na trilha viva [nao verificado]. `x_1_diff_f4.patch:46`, `bin/rc_sem_colher.py:418`, `bin/rc_sem_colher.py:489`, `bin/rc_sem_colher.py:640`, `bin/rc_sem_colher.py:793`, `bin/rc_sem_colher.py:990`, `bin/colher_rc.py:130`, `bin/colher_rc.py:169`, `bin/acorda.py:604`
-
-## Julgamento e saída da sessão
-
-- **x_5, item 1.** O mesmo gatilho com `LANCADO` legado sem `FIM` barra o GO pelo lançador alternativo e devolve a pendência. A cura na origem tem as duas bordas acima. Para PID único sem reserva, a sessão pode colher o resultado comprovado e publicar o passo seguinte com um gatilho genuinamente novo, ou registrar um plano terminal quando couber. Isso encaminha a obra. A entrada antiga continua na trilha e a baixa exige uma tentativa aberta. O julgamento relata 16 pares, sem as linhas necessárias para atribuir uma saída a cada um [nao verificado]. `x_5_julgamento.md:7`, `bin/rc_sem_colher.py:337`, `bin/rc_sem_colher.py:740`, `bin/rc_sem_colher.py:982`, `bin/rc_sem_colher.py:1095`, `bin/colher_rc.py:144`, `bin/acorda.py:480`
-- **x_5, itens 2 e 3.** A baixa sem identidade foi curada na origem, sob `lanca.lock`, antes de abrir a etapa. Com identidade correta, executor ou leitor registrado vivo ou incerto barra a baixa. A lease original viva também barra, inclusive se a pasta foi movida. O leitor pode gravar `FIM`, o cron pode reconciliar com a prova exigida e a sessão pode usar `--baixa-manual` quando a lease soltar. O vínculo com o descritor do titular ficou fora da f4 por decisão do brief. `x_2_brief.md:27`, `bin/acorda.py:373`, `bin/acorda.py:419`, `bin/acorda.py:476`, `bin/acorda.py:484`, `bin/acorda.py:489`, `bin/acorda.py:499`, `bin/acorda.py:626`
-- **Consumo armado.** Um verde legado efetivamente usado, sem vínculo demonstrável, pode reaparecer em consultas sucessivas. `RC SEM COLHER` tem corte de 24 h e respeita a marca V6. Só marcar `colhido` pode deixar `RC SEM PROXIMA` se o plano armado continuar sem prova de consumo. A sessão resolve a pendência pela colheita com um próximo válido. `bin/rc_sem_colher.py:156`, `bin/rc_sem_colher.py:258`, `bin/rc_sem_colher.py:793`, `bin/rc_sem_colher.py:931`, `bin/rc_sem_colher.py:1020`, `bin/colher_rc.py:121`
-
-## FILA
-
-- **A→B→A e morte falsa.** A ACORDA pode fotografar A, o titular confirmar e herdar B, e A voltar antes do segundo `lstat`. A reserva identifica A. Se executor e leitor saírem e um descendente mantiver B, a reconciliação ou a baixa pode fechar pela identidade errada. A f4 preserva essa fronteira. A porta que produz A→B→A na pasta da etapa em produção [nao verificado]. `bin/acorda.py:275`, `bin/acorda.py:436`, `bin/acorda.py:502`, `bin/acorda.py:567`, `bin/acorda.py:587`, `bin/codex_admissao.py:295`
-- **Lease da substituta.** Com identidade válida na reserva, a baixa ainda pode tomar temporariamente a trava da pasta atual antes de comparar os inodes. Ela solta a trava ao sair. Esse caminho já existia na f3. `bin/acorda.py:493`, `bin/acorda.py:499`, `bin/acorda.py:502`, `bin/acorda.py:509`
-- **Trilha nova, segundo GO após `FIM`.** Depois do fim, a reserva deixa o índice da obra. Uma republicação direta do mesmo recibo para outro lançador elegível consulta outro par e pode partir de novo. A deduplicação da f3 já tinha essa fronteira. `bin/rc_sem_colher.py:337`, `bin/rc_sem_colher.py:493`, `bin/rc_sem_colher.py:640`, `app/docs/RELATO.md:500`
-- **Cinco itens herdados.** Tradução do `75` remoto da suíte, origem do marcador `LIMITE`, cauda incompleta, espera que só reconsulta diante de `.rc` e limitador de `RECUSA` por par. `bin/suite.sh:391`, `bin/codex_pergunta.sh:1142`, `bin/acorda.py:382`, `bin/disjuntor.py:4019`, `bin/rc_sem_colher.py:809`
-
-**Mutante provável.** Retirar só a checagem do PID do leitor na baixa. O selo põe o executor vivo e o leitor em `0 ?`. O caso que deve matar o mutante tem executor morto, lease solta e leitor vivo aguardando `lanca.lock` para gravar `FIM`. Sobrevivência por execução [nao verificado]. `bin/acorda.py:367`, `bin/acorda.py:373`, `bin/acorda.py:489`, `bin/tests/test_colher_rc.sh:1282`
-
-**Prova disponível.** Os cinco blobs conferem com os destinos dos diffs. O vínculo com o commit pedido [nao verificado]. `x_1_diff_f4.patch:2`, `x_7_diff_fatia.patch:2`. `x_9` registra três selos com rc 0. Nos três mutantes, a saída exibida é a falha injetada de publicação do caso `sem_marca_orfa`. A mordida na assertiva esperada de cada mutante [nao verificado]. `x_9_red.txt:1`, `x_9_red.txt:4`, `bin/tests/test_colher_rc.sh:841`, `bin/tests/test_colher_rc.sh:855`. A verificação foi estática e uma janela de leitura passou do limite, com 150 linhas [nao verificado].
-
-## 17/12 15:05 · sessao 14ecac26c07e · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: achado | bloqueia 0 | proximo: Code roda a matriz e o RED integral | onde: bin/codex_runner_compara.py:616
-
-O diff está na cópia em `64a783b51aa1a66dc11e0bbf3d41e8aa92e33ea6`. O runner monta o prompt a partir da pergunta e dos anexos resolvidos, chama o raspador existente e corta o dado raspado em 300.000 bytes. O rodapé começa logo depois do último byte, sem aviso adicional, como no wrapper. (`bin/codex_runner.py:234`, `bin/codex_runner.py:263`, `bin/codex_runner.py:313`, `bin/codex_pergunta.sh:884`, `bin/codex_pergunta.sh:911`)
-
-O comparador ajusta o caminho da cópia no cabeçalho do oráculo e confronta os bytes do stdin. Em divergência, mostra tamanho, SHA-256 e a primeira posição diferente, com índice a partir de zero. O placar imprime o HEAD, os três SHA-256, a fixture e o par `abriu`/`fechou` filtrado por obra e PID. Conferi o placar com uma trilha sintética e confirmei que uma abertura sem fecho diverge. A trilha da matriz integral fica [nao verificado]. (`bin/codex_runner_compara.py:491`, `bin/codex_runner_compara.py:511`, `bin/codex_runner_compara.py:657`)
-
-### Controles antes e depois
-
-Antes, o laudo registrava 47 casos, 16 controles e sete `NAO COBERTO`. A seleção agora tem 54 casos, com sete sondas novas e zero promoções de `NAO COBERTO`. Compilei os 47 mutantes de caso. O resultado integral dos 47 casos anteriores fica [nao verificado]. (`x_4_matriz_e_red.txt:2`, `x_4_matriz_e_red.txt:19`, `bin/codex_runner_compara.py:104`, `bin/codex_runner_compara.py:131`, `bin/codex_runner_compara.py:958`)
-
-Nas sondas locais, executei o trecho real de montagem do wrapper e o runner com replay falso. A resolução da origem foi simulada na fixture sem metadados Git. Os cinco casos de stdin deram bytes iguais com a cura e divergiram com seus mutantes. As duas recusas deram rc 4 e zero chamadas registradas, enquanto os mutantes deram rc 97 e uma chamada. (`bin/codex_pergunta.sh:873`, `bin/codex_runner_compara.py:328`, `bin/codex_runner_compara.py:758`, `bin/codex_runner_compara.py:1161`)
-
-| Controle | Efeito observado com o mutante |
-|---|---|
-| Ordem dos anexos | Primeiro byte diferente `a` → `b`, com o mesmo tamanho. `bin/codex_runner_compara.py:758` |
-| Raspagem | O bruto chega ao stdin, `[` → `N`, com 23 bytes a mais. `bin/codex_runner_compara.py:760` |
-| 299.999 bytes | Limite de 299.998 perde um byte do dado. `bin/codex_runner_compara.py:763` |
-| 300.000 bytes | Limite de 299.999 perde um byte do dado. `bin/codex_runner_compara.py:765` |
-| 300.001 bytes | Limite de 300.001 inclui `0xa9`, o segundo byte do caractere cortado. `bin/codex_runner_compara.py:767` |
-| Falha do envelope | Ignora o rc do falso e registra uma chamada. `bin/codex_runner_compara.py:769` |
-| Falha da raspagem | Encaminha o bruto após a recusa e registra uma chamada. `bin/codex_runner_compara.py:771` |
-
-### Comandos para o Code
-
-A partir da raiz da cópia, o primeiro comando executa a matriz e o segundo acrescenta os controles e mutantes do RED. (`bin/codex_runner_compara.py:632`, `bin/codex_runner_compara.py:685`)
-
-```bash
-FIXTURE=$(mktemp -d "$PWD/app/esmeril-guarda3.XXXXXX")
-export PYTHONDONTWRITEBYTECODE=1
-args=(--pasta "$FIXTURE" --wrapper bin/codex_pergunta.sh --runner bin/codex_runner.py)
-python3 -B bin/codex_runner_compara.py "${args[@]}"
-python3 -B bin/codex_runner_compara.py "${args[@]}" --red
-```
-
-### Mutantes
-
-Cada bloco se aplica separadamente à cura. Os sete passaram em `git apply --check`. (`bin/codex_runner_compara.py:758`, `bin/codex_runner_compara.py:841`)
-
-**Ordem dos anexos** (`bin/codex_runner.py:294`)
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -293,3 +293,3 @@
-                     raise Recusa(4, mensagem)
--            for nome_anexo, anexo in anexos:
-+            for nome_anexo, anexo in reversed(anexos):
-                 arquivo.write(os.fsencode(f"== anexo: {nome_anexo} ==\n"))
-```
-
-**Pular a raspagem** (`bin/codex_runner.py:297`)
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -296,2 +296,3 @@
-                 arquivo.write(destinos.conferir(anexo, pasta).read_bytes())
-+        return bruto.read_bytes()[:CORTE_PROMPT]
-         raspador = destinos.conferir(fonte.with_name("raspar_publico.py"), pasta)
-```
-
-**Corte com 299.999 bytes** (`bin/codex_runner.py:308`)
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -307,3 +307,3 @@
-             with (pub / "SESSAO.md").open("rb") as raspado:
--                return raspado.read(CORTE_PROMPT)
-+                return raspado.read(CORTE_PROMPT - 2)
-         except (OSError, subprocess.TimeoutExpired) as erro:
-```
-
-**Corte com 300.000 bytes** (`bin/codex_runner.py:308`)
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -307,3 +307,3 @@
-             with (pub / "SESSAO.md").open("rb") as raspado:
--                return raspado.read(CORTE_PROMPT)
-+                return raspado.read(CORTE_PROMPT - 1)
-         except (OSError, subprocess.TimeoutExpired) as erro:
-```
-
-**Corte com 300.001 bytes** (`bin/codex_runner.py:308`)
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -307,3 +307,3 @@
-             with (pub / "SESSAO.md").open("rb") as raspado:
--                return raspado.read(CORTE_PROMPT)
-+                return raspado.read(CORTE_PROMPT + 1)
-         except (OSError, subprocess.TimeoutExpired) as erro:
-```
-
-**Falha do envelope** (`bin/codex_runner.py:292`)
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -291,3 +291,3 @@
-                     raise Recusa(4, mensagem) from erro
--                if resultado.returncode:
-+                if False:
-                     raise Recusa(4, mensagem)
-```
-
-**Falha da raspagem** (`bin/codex_runner.py:305`)
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -305,3 +305,3 @@
-             if resultado.returncode:
--                raise Recusa(4, "codex: raspagem recusou (rc 4)")
-+                return bruto.read_bytes()[:CORTE_PROMPT]
-             with (pub / "SESSAO.md").open("rb") as raspado:
-```
-
-## 17/12 14:58 · sessao cd818c44b3b5 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: achado | proximo: obter aval para preparar os pares por dia antes do cálculo | onde: app/ponto/motor_calculo_v2.py:2742
-
-O laço mensal atribui o dia e já calcula cada par. Para cumprir a decisão de apurar o déficit uma vez por jornada e publicá-lo após o último vão reconhecido, preciso reunir os pares pelo dia já atribuído antes dessa chamada. O trecho `2697–2776` está fora do censo autorizado. A cura ficou pendente nesse ponto. [app/ponto/motor_calculo_v2.py:2697] [app/ponto/motor_calculo_v2.py:2742] [app/docs/LEIS.md:154]
-
-Escrevi 14 métodos de teste, incluindo o caso 15, o controle `60/20 → 40` e a conferência de motor e oráculo no `DiaPago`. A sintaxe passou pela análise do Python. A suíte e os REDs por valor estão [nao verificado]. [app/ponto/tests/test_intervalo_pre_assinalado.py:47] [app/ponto/tests/test_intervalo_pre_assinalado.py:77] [app/ponto/tests/test_intervalo_pre_assinalado.py:127] [app/ponto/tests/test_intervalo_pre_assinalado.py:215] [nao verificado]
-
-A entrega desta volta contém somente o arquivo novo de testes. O motor e as expectativas vizinhas ficaram intactos. Os diffs aplicáveis dos mutantes dependem da cura pendente. [app/ponto/tests/test_intervalo_pre_assinalado.py:1] [app/ponto/motor_calculo_v2.py:2742] [nao verificado]
-
-LEI-AKITA padrao=Single Writer Principle. [app/docs/LEIS.md:154]
-
-## 17/12 14:56 · sessao 0ed960c58b16 · RECALCULO-APAGA-APROVACAO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar C2–C4 na base e verificar a suíte e os mutantes antes do opus | onde: app/ponto/tests/test_recalculo_apaga_aprovacao.py:201
-
-O diff está na cópia, em [fechamento.py](/home/ronald/wt-codex-recalculo-apaga-aprovacao-144729/app/ponto/services/fechamento.py:1363) e [test_recalculo_apaga_aprovacao.py](/home/ronald/wt-codex-recalculo-apaga-aprovacao-144729/app/ponto/tests/test_recalculo_apaga_aprovacao.py:28).
-
-- **Recálculo sem TXT vigente.** O mensal lido aberto usa a lista já existente de colunas calculadas. A criação continua pelo `get_or_create`, e a escrita mensal e a do `DiaPago` continuam na mesma transação. O recorte entregue conserva o escritor anterior, a guarda e o caminho de Pauta. `app/ponto/services/fechamento.py:1077` · `app/ponto/services/fechamento.py:1159` · `app/ponto/services/fechamento.py:1171` · `app/ponto/services/fechamento.py:1363` · `app/ponto/services/fechamento.py:1426` · `app/ponto/services/fechamento.py:1522`
-- **Aprovação individual sem TXT vigente.** O `UPDATE` condicional por PK grava `status`, `aprovado_por`, `aprovado_em` e `atualizado_em`. A releitura devolve a linha gravada ou levanta `DoesNotExist` se ela sumiu. A segunda aprovação mantém o `ValueError` e a mensagem do modelo. O ramo entregue segue pelo `save()` anterior. `app/ponto/services/fechamento.py:1608` · `app/ponto/services/fechamento.py:1615` · `app/ponto/models.py:497`
-- **Efeitos do `save()`.** Os dois escritores registram explicitamente `atualizado_em`, que vinha do `auto_now`. O recálculo continua registrando `derivado_em`. A inspeção do `save()` do modelo encontrou a recusa de segunda aprovação e a chamada a `super().save()`. A busca na cópia não encontrou receptor de `pre_save` ou `post_save` para o mensal. Receptores instalados em execução [nao verificado]. `app/ponto/models.py:484` · `app/ponto/models.py:497` · `app/ponto/apps.py:7` · `app/ponto/services/fechamento.py:1386` · `app/ponto/services/fechamento.py:1415` · `app/ponto/services/fechamento.py:1617`
-
-Os oito casos foram escritos com o serviço ainda na base. As corridas usam POSTs em threads distintas, conferem os PIDs dos backends PostgreSQL e liberam o ato atrasado depois do retorno e da leitura pós-commit do primeiro. Os REDs esperados são a comparação final do carimbo em C2, do carimbo e da observação em C3 e das cifras e da derivação em C4. Sintaxe, diff e aplicabilidade dos mutantes abaixo passaram nas verificações estáticas. Execução em PostgreSQL, ponto efetivo de falha, morte dos mutantes e suíte [nao verificado]. `app/ponto/tests/test_recalculo_apaga_aprovacao.py:118` · `app/ponto/tests/test_recalculo_apaga_aprovacao.py:212` · `app/ponto/tests/test_recalculo_apaga_aprovacao.py:230` · `app/ponto/tests/test_recalculo_apaga_aprovacao.py:248`
-
-**Mutantes independentes**
-
-**(a)** Volta ao `save()` integral quando o recálculo leu aberto. C2 e C3 devem falhar na comparação final. `app/ponto/tests/test_recalculo_apaga_aprovacao.py:212` · `app/ponto/tests/test_recalculo_apaga_aprovacao.py:230`
-
-```diff
-diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -1360,7 +1360,7 @@
-                     # `motivos_espelho`/`causa_espelho`/`previsto_em`. Nao ha segunda derivacao aqui: e a
-                     # escolha entre entregar o objeto ou uma fatia dele.
-                     leitura[colab.pk] = _forma_da_leitura(fechamento, retornar_objeto)
--                elif fechamento.status == 'aberto' and colab.empresa_id in _exportadas:
-+                elif fechamento.status == 'aberto':
-                     # O48 passo 6: o carimbo da lavra vai AQUI, no ramo que ESCREVE, e nao junto da
-                     # derivacao do previsto (linha ~671), que mora dentro de um `try`: carimbar la daria
-                     # registro gravado SEM carimbo quando a grade falha, que e exatamente a ambiguidade
-```
-
-**(b)** Restaura o `save()` integral da aprovação. C4 deve flagrar a reposição das cifras e da derivação antigas. `app/ponto/tests/test_recalculo_apaga_aprovacao.py:248`
-
-```diff
-diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -1602,26 +1602,7 @@
- def aprovar(fechamento, *, por):
--    """Carimba um mensal e devolve a linha gravada."""
--    from django.db import transaction
--    from folha.export import competencia_entregue
--    from ponto.models import FechamentoMensal
--
--    if competencia_entregue(fechamento.colaborador.empresa_id, fechamento.mes, fechamento.ano):
--        fechamento.status = 'aprovado'
--        fechamento.aprovado_por = por
--        fechamento.aprovado_em = timezone.now()
--        fechamento.save()
--        return fechamento
--
--    linha = FechamentoMensal.objects.filter(pk=fechamento.pk)
--    with transaction.atomic():
--        alterados = linha.exclude(status='aprovado').update(
--            status='aprovado', aprovado_por=por,
--            aprovado_em=timezone.now(), atualizado_em=timezone.now(),
--        )
--        gravado = linha.get()
--        if not alterados:
--            raise ValueError(
--                'Fechamento aprovado nao pode ser alterado. '
--                'Reabra explicitamente antes de editar.'
--            )
--    return gravado
-+    """Um colaborador (aprovar_colaborador): save inteiro, como sempre foi."""
-+    fechamento.status = 'aprovado'
-+    fechamento.aprovado_por = por
-+    fechamento.aprovado_em = timezone.now()
-+    fechamento.save()
-+    return fechamento
-```
-
-**(c)** Retira a condição de estado. C5 deve falhar porque o segundo POST deixa de levantar `ValueError`. `app/ponto/tests/test_recalculo_apaga_aprovacao.py:255`
-
-```diff
-diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -1614,7 +1614,7 @@
- 
-     linha = FechamentoMensal.objects.filter(pk=fechamento.pk)
-     with transaction.atomic():
--        alterados = linha.exclude(status='aprovado').update(
-+        alterados = linha.update(
-             status='aprovado', aprovado_por=por,
-             aprovado_em=timezone.now(), atualizado_em=timezone.now(),
-         )
-```
-
-**(d)** Omite `horas_trabalhadas` do recálculo. C1–C4 e C6 devem falhar na conferência da lavra. `app/ponto/tests/test_recalculo_apaga_aprovacao.py:109`
-
-```diff
-diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -1385,7 +1385,6 @@
-                     # secao 4 do CLAUDE.md ja descreve ("a forense le a versao nova achando que le a original").
-                     FechamentoMensal.objects.filter(pk=fechamento.pk).update(
-                         atualizado_em=timezone.now(),
--                        horas_trabalhadas=fechamento.horas_trabalhadas,
-                         horas_noturnas=fechamento.horas_noturnas,
-                         horas_extras=fechamento.horas_extras,
-                         horas_extras_50=fechamento.horas_extras_50,
-```
-
-**(e1)** Omite o autor. **(e2)** omite o instante. Cada variante deve derrubar C2, C4, C5 e C6 na comparação do carimbo. `app/ponto/tests/test_recalculo_apaga_aprovacao.py:210` · `app/ponto/tests/test_recalculo_apaga_aprovacao.py:246` · `app/ponto/tests/test_recalculo_apaga_aprovacao.py:265` · `app/ponto/tests/test_recalculo_apaga_aprovacao.py:282`
-
-```diff
-diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -1615,7 +1615,7 @@
-     linha = FechamentoMensal.objects.filter(pk=fechamento.pk)
-     with transaction.atomic():
-         alterados = linha.exclude(status='aprovado').update(
--            status='aprovado', aprovado_por=por,
-+            status='aprovado',
-             aprovado_em=timezone.now(), atualizado_em=timezone.now(),
-         )
-         gravado = linha.get()
-```
-
-```diff
-diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -1616,7 +1616,7 @@
-     with transaction.atomic():
-         alterados = linha.exclude(status='aprovado').update(
-             status='aprovado', aprovado_por=por,
--            aprovado_em=timezone.now(), atualizado_em=timezone.now(),
-+            atualizado_em=timezone.now(),
-         )
-         gravado = linha.get()
-         if not alterados:
-```
-
-Para os controles, retirar a gravação na reabertura deve derrubar C6 na limpeza do carimbo. Dispensar `turno_aberto` na view deve derrubar C7 na resposta do POST. Retirar `(9, 2026)` da guarda deve derrubar C8 na contagem de processados. Execução desses mutantes [nao verificado]. `app/ponto/services/fechamento.py:1635` · `app/ponto/views.py:1533` · `app/ponto/services/fechamento.py:39` · `app/ponto/tests/test_recalculo_apaga_aprovacao.py:280` · `app/ponto/tests/test_recalculo_apaga_aprovacao.py:293` · `app/ponto/tests/test_recalculo_apaga_aprovacao.py:308`
-
-LEI-AKITA padrao=Single Writer Principle `app/docs/GLOSSARIO.md:12` · `app/core/portas.py:505`
-
-_3835 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3839 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
