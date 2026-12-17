@@ -1,7 +1,92 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 20:59** · publicado em **16/12/2026 21:01** (UTC-3)
+> Ultima resposta processada: **16/12/2026 21:10** · publicado em **16/12/2026 21:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 21:10 · sessao 642c7553a865 · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar os REDs pelas portas e executar a suíte | onde: app/ponto/tests/test_par_pelo_turno_v6_volta18.py:40
+
+A cura está nos oito arquivos do brief. A sintaxe e `git diff --check` passaram. Os cinco patches de mutação abaixo passaram em `git apply --check`. As sondas em memória distinguiram a candidata dos mutantes da cauda, da escolha do dono, do veto diário e da ordem das travas. POSTs, lavras com Django, SQL real, corrida PostgreSQL e suíte completa [nao verificado]. `app/ponto/tests/test_par_pelo_turno_v6_volta18.py:40,76,122` · `app/ponto/tests/test_par_pelo_turno_acervo.py:259` · `app/ponto/tests/test_par_pelo_turno_v6_volta15_portas.py:307`
+
+1. **Gestão.** A L-084 afastava a janela geométrica e o `sim` dependia dessa janela para classificar a cauda. O marco C9 agora permanece às 07h nos dois estados, com a L-084 preservando a geometria das batidas. A sonda deu **1.020 min trabalhados, 480 min de base, 540→0 min pendentes e HE 0/0→120/420**. O teste confere o POST, o mensal, a diária e a segunda relavra. O Espelho alimenta a Gestão com a publicação da partição, e o fechamento consome as faixas. As alterações do motor em `3390–3392,3399,3406` estão na **tabela 2, linha 51**, âncora main `3053–3063`. `app/ponto/motor_calculo_v2.py:2147,2173,3390` · `app/ponto/services/espelho.py:421,430` · `app/ponto/services/he_pendente_lavrado.py:102` · `app/ponto/tests/test_par_pelo_turno_v6_volta18.py:40` · `x_gabarito_e_limites_do_motor.md:51`
+2. **Dono do par.** A cobertura da primeira fatia podia consumir os PKs antes de a vencedora receber o dia. O fechamento consulta `vinculo_do_dia` antes do recorte da fatia elegível e entrega os dias de crédito ao motor. Na sonda de seleção, a ativa `05–09` venceu nas duas ordens, inclusive com geradora na véspera. O teste exige os mesmos dois PKs uma vez, **240 min e HE 0/0** no mensal e na diária. Recalcular e Espelho leem a mesma composição. `app/escala/alimentacao.py:240` · `app/ponto/services/fechamento.py:422,478,577,1201` · `app/ponto/services/espelho.py:1218` · `app/ponto/tests/test_par_pelo_turno_v6_volta18.py:76`
+3. **Admissão no motor.** Retirei `_pares_admitidos_he` do motor e do fechamento. A troca confirmada tem precedência e o veto por dia fica na **tabela 2, linha 52**, âncora main `2707`, correspondente a `2961–2967` da candidata. A remoção da preparação corresponde ao laço main `2660–2667`, na mesma linha da tabela. A exclusão após main `2716` devolve o fluxo direto ao cálculo naquele ponto. O selo verifica o módulo inteiro do motor. `app/ponto/motor_calculo_v2.py:2891,2961,2976` · `app/ponto/services/fechamento.py:577` · `app/ponto/tests/test_par_pelo_turno_v6_volta18.py:122` · `x_gabarito_e_limites_do_motor.md:52`
+4. **Backfill B3.** O veto mensal alcançava o dia Comercial da mesma pessoa. A porta consulta `tem_fatia_com_he_por_jornada` com `dia=` sob a trava da Empresa. Na sonda, o Comercial recebeu `True` e a linha 12x36 preservou o `NULL` e o carimbo. O comando informa os dias vetados. Fiz o `--apply` usar uma única passagem na transação para que a reversão, salva antes do commit, liste as escritas efetivas. `app/ponto/services/dia_pago.py:728,735,751` · `app/ponto/management/commands/apurar_furo_da_exportada.py:115,124,192` · `app/ponto/tests/test_par_pelo_turno_acervo.py:259`
+5. **Restauração B5.** O mensal era travado sem passar pela trava da Empresa usada pelo TXT. No `desvio_o68b --reverter`, a ordem agora é **Empresa → Colaborador → Mensal**, com releitura do dono antes da restauração. A trava fica no comando. Isso preserva a ordem de `diff_reclassificar_partido`, que pode chamar a restauração depois de recalcular a frota, e das duas portas de restauração da 09. O selo verifica a ordem no SQL e exige que a conferência de **30 min**, diante de **60 min gravados**, deixe o mensal aberto e gere zero TXT. `app/ponto/management/commands/desvio_o68b.py:197,200,209` · `app/ponto/services/fechamento.py:2008` · `app/ponto/management/commands/diff_reclassificar_partido.py:256,285` · `app/ponto/management/commands/aplicar_09_corte_b.py:249,296` · `app/ponto/management/commands/aplicar_09_he_intra.py:147` · `app/folha/views.py:142,255,303` · `app/ponto/tests/test_par_pelo_turno_v6_volta15_portas.py:307`
+
+### Mutantes contra a candidata
+
+**1. Exigir janela geométrica para o `sim`.** Na sonda, a autorização perdeu a HE da cauda. `app/ponto/motor_calculo_v2.py:3392`
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -3391,3 +3391,3 @@
+                 janela is not None or self._empresa_da_janela_do_dia(dia_decisao) is not None)
+-            autorizado = estado == 'autorizado' if janela_c9 else bool(janela and janela['autorizado'])
++            autorizado = bool(janela) and (estado == 'autorizado' if janela_c9 else janela['autorizado'])
+             padrao = {**janela, 'autorizado': False} if janela else None
+```
+
+**2–3. Admitir pela primeira vigência que cobre o dia.** Na sonda, o encerrado venceu quando veio primeiro. `app/ponto/services/fechamento.py:427`
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -426,3 +426,3 @@
+                 dia = fatia_ini + i * um_dia
+-                dono, _ = carregar_dono(dia)
++                dono = next((v for v in escalas if vinculo_cobre_a_data(v, dia)), None)
+                 if dono is not None and dono.pk == esc.pk:
+```
+
+**3. Selo estrutural.** Reintroduzir a leitura de `_pares_admitidos_he` e a admissão após main `2716`. `app/ponto/tests/test_par_pelo_turno_v6_volta18.py:122`
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2891,2 +2891,3 @@
+         _prev_identidade = jornada_anterior = None
++        pares_admitidos = getattr(self, '_pares_admitidos_he', set())
+         self._veredito_em_calculo: Optional[tuple] = None
+@@ -2976,2 +2977,6 @@
+                 continue  # jornada da competencia seguinte
++            if identidade is not None and saida_julgada is not None:
++                if identidade in pares_admitidos:
++                    continue
++                pares_admitidos.add(identidade)
+             # BUG 100 (09/09): entra o que a AUTORIDADE julgou ser intervalo
+```
+
+**4. Omitir `dia=`.** Na sonda, o veto alcançou as duas linhas e o Comercial ficou nulo. `app/ponto/services/dia_pago.py:737`
+
+```diff
+--- a/app/ponto/services/dia_pago.py
++++ b/app/ponto/services/dia_pago.py
+@@ -736,3 +736,3 @@
+             vetados = {d for _pk, d, _lav in abertas if tem_fatia_com_he_por_jornada(
+-                colab.empresa, mes, ano, colaborador_id=colab.pk, dia=d)}
++                colab.empresa, mes, ano, colaborador_id=colab.pk)}
+         gravaveis = [(pk, d, lav) for pk, d, lav in abertas if d not in vetados]
+```
+
+**5. Suprimir a trava da Empresa.** Na sonda, a sequência começou pelo Colaborador e seguiu para o Mensal. `app/ponto/management/commands/desvio_o68b.py:197`
+
+```diff
+--- a/app/ponto/management/commands/desvio_o68b.py
++++ b/app/ponto/management/commands/desvio_o68b.py
+@@ -144,3 +144,3 @@
+         from ponto.models import FechamentoMensal
+-        from folha.export import classificar_export, travar_entrega
++        from folha.export import classificar_export
+         from ponto.services.fechamento import restaurar_fechamento
+@@ -196,4 +196,2 @@
+             with transaction.atomic():
+-                for empresa_id in sorted(empresas):
+-                    travar_entrega(empresa_id)
+                 PerguntaDisputa.trava_na_ordem(sorted(atingidos))
+```
 
 ## 16/12 20:59 · sessao a9ad605b7ead · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -661,19 +746,4 @@ Confirmo o verde da v3. As quatro divergências da v1 e os dois pontos pendentes
 
 **Escopo e ordem.** Na comparação com a lei, o código e os números fornecidos, nenhuma divergência nova. A 3b usa o `--encadeia` existente, `bin/acorda.py`, `bin/rc_sem_colher.py` e seus selos. O contrato de sete etapas fica congelado, o construtor espera o pouso da ACORDA-NA-PORTA-USO e a PAR-PELO-TURNO tem prioridade. Se o diff tocar selo que nomeia item da lista fechada, vale o rito da pétrea, com mão única, opus final e `APROVA-DIFF` antes do merge. `x_aval.txt:1`, `x_aval_v3.txt:6–7`, `bin/acorda.py:4–14`, `bin/codex_pergunta.sh:293–302`, `app/docs/BACKLOG.md:2006`, `CLAUDE.md:293–305`, `app/docs/CORTES.md:681–682`
 
-## 16/12 20:22 · sessao 1ece9b3e0fa5 · ESMERIL-3B-ORQUESTRADOR-1612-2012 · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar a reconferência no RELATO e seguir com o contrato e o mapa em leitura | onde: CLAUDE.md:222 [nao verificado]
-
-**As quatro divergências da v1 e os dois pontos da v2 ficaram resolvidos. O texto corrigido está dentro do aval do Ronald.** `x_aval.txt:1`, `x_aval_v3.txt:1–7`, `app/docs/LEIS.md:62`.
-
-1. **Divergência do Codex.** A lei escrita resolve o que já está previsto, a decisão fica no RELATO e só lacuna real de lei sobe ao Ronald. A fila independente segue. Quando exigível, a abertura do construtor continua condicionada à reconferência verde pelo wrapper com recibo válido ou à dispensa literal. `x_aval_v3.txt:2`, `CLAUDE.md:193–203`, `CLAUDE.md:218–225`, `app/docs/LEIS.md:140`.
-2. **Quando a sessão acorda.** A automação fica nos passos mecânicos já armados. A sessão mantém o laço, o aceite do RED, a triagem do laudo, o opus final, o pouso e as devoluções da espera única. O juiz já conta como colhido o rc zero consumido pela ACORDA ou pendente dentro do teto de 180 s. A gravação automática de `colhido` no RELATO pertence à F2, que segue congelada. `x_aval_v3.txt:3`, `CLAUDE.md:212–218`, `CLAUDE.md:250–260`, `bin/rc_sem_colher.py:399–410`, `app/docs/PROMPTS.md:3493`, `app/docs/PROMPTS.md:3502`, `app/docs/BACKLOG.md:2539`.
-3. **Medida antes, também pendente na v2.** As cinco janelas `COLHE-AUTO` anteriores à abertura das 19:48 somam **276 turnos e 1,208 ponto percentual de cota estimada**. O total das nove janelas é 1,659 ponto percentual, então `1,208 ÷ 1,659` dá **72,8%**. A fonte agrega o uso da sessão por janela. O custo isolado da colheita fica [nao verificado]. `x_aval_v3.txt:4`, `x_veraval_antes.txt:2–11`, `x_veraval_fonte.txt:30–47`, `app/docs/LEIS.md:61`.
-4. **Critério de pronto.** A v3 exige a medida depois em janela comparável e um `LANCADO` de volta real na trilha da ACORDA, com arquivo e hora no RELATO. Isso atende à exigência de primeiro efeito real em produção. A ocorrência desse efeito para a 3b fica [nao verificado]. `x_aval_v3.txt:5`, `.claude/skills/raias-e-pouso/SKILL.md:67–72`, `bin/acorda.py:227–245`.
-
-**Registro do corte, o outro ponto da v2.** Os 300.000 bytes batem com o `head -c` aplicado depois da raspagem, sem aviso nem rc próprio de truncamento. O item 5 limita o achado a registro como fatia da mesma obra, sem construtor e sem data, conforme o aval que substituiu a autorização anterior. `x_aval_v3.txt:6`, `bin/codex_pergunta.sh:873–884`, `app/docs/PROMPTS.md:3914–3915`, `app/docs/BACKLOG.md:3332`.
-
-**Escopo e ordem.** A 3b fica em `bin/acorda.py`, `bin/rc_sem_colher.py` e seus selos, pela entrada `--encadeia` existente e com o contrato de sete etapas congelado. Os selos que nomeiam itens da lista fechada seguem o rito da pétrea, com mão única, opus final e `APROVA-DIFF` antes do merge. O construtor da 3b espera o pouso da ACORDA-NA-PORTA-USO e a PAR-PELO-TURNO mantém a prioridade. `x_aval.txt:1`, `x_aval_v3.txt:6–7`, `bin/codex_pergunta.sh:145–146`, `bin/codex_pergunta.sh:293–302`, `CLAUDE.md:293–305`, `app/docs/CORTES.md:681–682`, `app/docs/BACKLOG.md:2006`.
-
-_3393 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3394 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
