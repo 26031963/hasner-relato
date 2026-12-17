@@ -9190,6 +9190,11 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 15:45 nota para conferir a n1: a medicao viva tem de rodar na regua mesmo com carimbo JA VERDE, e falha de execucao sai como NAO MEDIDO (bin/regua.sh:85 e :138)
 - 15:45 colhido INTERVALO-PRE-ASSINALADO-CONTRATO quanto_afeta/r.rc (15:39 rc=0): a main erra os casos 12 e 15 mesmo com cadastro certo; historico 207 jornadas de 74 colabs e 93 de 43. Corte: 10 ou mais colabs nas comps 09 a 11 segue o laco; menos, lista ou aviso
 - 15:47 colhido BO-[nome]-DESTRAVA construtor_c8/r.rc (15:47 rc=0): duble do col476 pergunta ao juiz; 14 dubles no censo, so este alcancava a leitura nova; commit 085d69744
+- 15:49 colhido INTERVALO-PRE-ASSINALADO-CONTRATO sonda_quanto/r.rc (15:48 rc=0): pausa pre-assinalada sem batida que a main indeniza: comp 09 457 jornadas de 125 colabs e 27.556 min (ja exportada), 10 494 de 128 e 29.867 min, 11 562 de 155 e 34.188 min; desconto que falta: 11 703 jornadas de 171 colabs e 40.864 min. Acima de 10 colabs: segue o rito | contestavel
+- 15:49 corrigir a 09 exportada fica fora da obra e so anda com ! do Ronald
+- 15:49 PUXADA INTERVALO-PRE-ASSINALADO-CONTRATO -> Codex construtor c54 (177 vermelhos da c53: 78 de uma variavel sem valor, 99 a decidir pela regra)
+- 15:50 colhido O122-ETAPA-2 construtor_c7/r.rc (15:50 rc=0): a populacao se filtra uma vez pelo catalogo, 5 linhas na view e 3 testes; commit 6880590e9
+- 15:52 PUXA ESMERIL-DA-FABRICA -> SELOS-DE-HOST-VERMELHOS-NO-MAIN: as voltas das fatias 1 e 3b so rodam com a jaula da bateria curada; construtor n1 aberto 15:44
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.

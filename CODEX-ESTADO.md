@@ -1,7 +1,92 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 15:47** · publicado em **17/12/2026 15:47** (UTC-3)
+> Ultima resposta processada: **17/12/2026 15:50** · publicado em **17/12/2026 15:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 15:50 · sessao 69cbcb6b3873 · O122-ETAPA-2 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code rodar a suíte e os mutantes | onde: app/escala/views.py:129
+
+A lista e o fragmento carregam os vínculos primeiro e filtram a população uma vez pelos IDs do catálogo, antes do recorte. A busca, o painel, a árvore e o total passam a usar essa população filtrada. Um painel solicitado para o tipo excluído fica vazio. `app/escala/views.py:114` · `app/escala/views.py:129` · `app/escala/views.py:162` · `app/escala/views.py:198` · `app/escala/views.py:223`
+
+Na sonda em memória, a c6 deu `KeyError` em R1 e R2 e total **2** para uma árvore com **1** pessoa em R3. Com a cura, os três testes passaram nas duas rotas, incluindo o controle R4 com total e árvore iguais a **2**. A sonda usou ORM simulado e o fragmento adaptado para Jinja. Suíte Django/PostgreSQL, orçamento de consultas e smoke de clique [nao verificado]. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:196` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:213` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:223` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:233`
+
+Os três mutantes passaram em `git apply --check`. Cada bloco se aplica separadamente sobre a cura, a partir da raiz da cópia. `app/escala/views.py:129`
+
+**(a) Sem o filtro.** Recompõe a view da c6 e derruba R1, R2 e R3. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:213` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:223` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:233`
+
+```diff
+diff --git a/app/escala/views.py b/app/escala/views.py
+--- a/app/escala/views.py
++++ b/app/escala/views.py
+@@ -125,11 +125,6 @@
+             posto = postos[vinculo.posto_id]
+             populacao.append({'colab': colab, 'posto': posto, 'praca': posto.praca,
+                               'escala': vinculo.tipo_escala})
+-
+-    # O catálogo pode ter perdido um tipo desde a leitura dos vínculos.
+-    if tipos is not None:
+-        ids_tipos = {tipo.pk for tipo in tipos}
+-        populacao = [p for p in populacao if p['escala'].pk in ids_tipos]
+ 
+     recorte = cfiltro.aplicar(populacao, {campo: valor for campo, valor in filtro.items() if campo != 'q'})
+     busca = filtro.get('q')
+```
+
+**(b) Filtro só na busca.** Derruba R2 com `KeyError` no painel e R3 com total **2** para árvore **1**. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:223` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:233`
+
+```diff
+diff --git a/app/escala/views.py b/app/escala/views.py
+--- a/app/escala/views.py
++++ b/app/escala/views.py
+@@ -126,11 +126,6 @@
+             populacao.append({'colab': colab, 'posto': posto, 'praca': posto.praca,
+                               'escala': vinculo.tipo_escala})
+ 
+-    # O catálogo pode ter perdido um tipo desde a leitura dos vínculos.
+-    if tipos is not None:
+-        ids_tipos = {tipo.pk for tipo in tipos}
+-        populacao = [p for p in populacao if p['escala'].pk in ids_tipos]
+-
+     recorte = cfiltro.aplicar(populacao, {campo: valor for campo, valor in filtro.items() if campo != 'q'})
+     busca = filtro.get('q')
+     tipos_encontrados = set()
+@@ -144,6 +139,9 @@
+                 prefetch_related_objects(
+                     [t for t in tipos if t.tipo_ciclo == TipoEscala.CICLO_PERSONALIZADO], 'blocos_ciclo',
+                 )
++        else:
++            ids_tipos = {tipo.pk for tipo in tipos}
++            recorte = [p for p in recorte if p['escala'].pk in ids_tipos]
+         if so_hora:
+             tipos_encontrados = {t.pk for t in tipos if _hora_inicio_casa(hora, t.hora_inicio)}
+             recorte = [p for p in recorte if p['escala'].pk in tipos_encontrados]
+```
+
+**(c) Filtro depois do total.** Derruba R3 porque o total inclui a pessoa do tipo excluído. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:249`
+
+```diff
+diff --git a/app/escala/views.py b/app/escala/views.py
+--- a/app/escala/views.py
++++ b/app/escala/views.py
+@@ -126,6 +126,7 @@
+             populacao.append({'colab': colab, 'posto': posto, 'praca': posto.praca,
+                               'escala': vinculo.tipo_escala})
+ 
++    total = len(populacao)
+     # O catálogo pode ter perdido um tipo desde a leitura dos vínculos.
+     if tipos is not None:
+         ids_tipos = {tipo.pk for tipo in tipos}
+@@ -159,7 +160,7 @@
+     for pessoa in recorte:
+         grupos[pessoa['escala'].pk].append(pessoa)
+     return grupos, {
+-        'postos': postos, 'pracas': pracas, 'total': len(populacao),
++        'postos': postos, 'pracas': pracas, 'total': total,
+         'tipos_de_pessoas': tipos_de_pessoas, 'tipos_da_busca': tipos_encontrados,
+     }
+ 
+```
 
 ## 17/12 15:47 · sessao e257558a86b8 · BO-[nome]-DESTRAVA · construtor · origem=Code
 
@@ -1134,151 +1219,4 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B ../bin/codex_runner_compara.py \
   --runner ../bin/codex_runner.py --red
 ```
 
-## 17/12 15:17 · sessao 41d8b86f9dae · PAUTA-09-TERCEIRO-LADO · censo · origem=Code
-
-RESUMO: achado | proximo: RED da 09 pela porta real do comando | onde: app/pautas/management/commands/pauta_pago_x_devido_exportada.py:126
-
-## 1. ENTRADA-DE-OBRA
-
-**Já faz?** O comando consulta a entrega e lê o mensal gravado, mas, na 09 guardada, a chamada que deveria calcular o devido recebe esse mesmo mensal. O laudo relata `123/123`, `sem_movimento` e nenhuma Pauta de diferença na fixture. A cópia confirma o caminho causal. A execução da fixture nesta cópia e a emissão desse resultado ao DP estão [nao verificado]. `x_laudo_b7.md:1` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:114–132` · `app/ponto/services/fechamento.py:766–783`
-
-**Quanto afeta?** O dado raspado registra **3 colaboradores, col570, col820 e col876, com +18,03 h de HE no ensaio antigo pela função real**, com o gravado intacto. Esse total é do ensaio da variante. O número de colaboradores e dias atingidos pelo B7 na cópia, os dois deltas por rubrica, as ausências de resposta e a diferença perante o TXT vigente ou o efetivamente pago no Domínio estão [nao verificado]. Os 64 citados na saída da guarda pertencem ao corte histórico da 09. `x_aval_pauta09.txt:1` · `x_pauta_09.md:5,13` · `app/ponto/services/fechamento.py:37–44` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:54–57`
-
-**Cabe na origem?** Sim. B7 é fatia da **PAUTA-09-TERCEIRO-LADO**, confirmada pelo item 3. O comando já é a origem da comparação e o fechamento já oferece a leitura do devido. A valoração por jornada pertence ao motor. O aval fornecido resolve a divergência de destino ainda aberta na cópia e pede o RED pela porta real antes da cura, em mão única. `x_aval.txt:1` · `x_backlog.txt:1` · `app/docs/RELATO.md:3` · `app/docs/BACKLOG.md:3346` · `app/ponto/services/fechamento.py:627–651` · `CLAUDE.md:159–165`
-
-**Sonda de leitura pronta para a sombra.** Rodar o bloco no `tenant_command shell` do schema da sombra. Ele mede **gravado → apurado pela regra da 09**, imprime as rubricas divergentes por `colNN` e conta as saídas, incluindo mensal fora do universo e pessoa elegível sem mensal. Usa o universo, o K6, a comparação e o recálculo reais. O rumo **apurado → simulado por jornada** depende da entrada em memória descrita na seção 5. Na mesma foto, colher os dias pelo `resultado.dia_da_jornada` do motor e comparar HE50/100, parcelas noturnas, DSR e saldo mensal de banco. Execução e resultados da sombra [nao verificado]. `app/ponto/services/fechamento.py:505,627–651,434–439` · `app/folha/export.py:668–706` · `app/ponto/portas/regen_exportada.py:77–84,342–346` · `app/ponto/motor_calculo_v2.py:3011` · `app/ponto/management/commands/aplicar_09_corte_b.py:71–78`
-
-```python
-from collections import Counter
-
-from django.db import connection, transaction
-from django.utils import timezone
-
-from colaboradores.models import Colaborador
-from folha.export import competencia_entregue
-from ponto.models import FechamentoMensal
-from ponto.portas.regen_exportada import _diferente, valores_do_gravado
-from ponto.services.fechamento import recalcular_fechamento_mes, universo_da_competencia
-
-mes, ano = 9, 2026
-with transaction.atomic():
-    with connection.cursor() as cursor:
-        cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-
-    agora = timezone.now()
-    elegiveis = set(universo_da_competencia(mes, ano).values_list("pk", flat=True))
-    com_mensal = set(FechamentoMensal.objects.filter(
-        mes=mes, ano=ano,
-    ).values_list("colaborador_id", flat=True))
-    entrega, contagem = {}, Counter()
-
-    for colab in Colaborador.objects.filter(pk__in=elegiveis | com_mensal).order_by("pk"):
-        empresa = colab.empresa_id
-        if empresa not in entrega:
-            entrega[empresa] = competencia_entregue(empresa, mes, ano)
-        pago = valores_do_gravado(colab, mes, ano) if entrega[empresa] else None
-        if not entrega[empresa] or pago is None or colab.pk not in elegiveis:
-            motivo = ("nao_entregue" if not entrega[empresa] else
-                      "sem_gravado" if pago is None else "fora_do_universo")
-            contagem[motivo] += 1
-            print(f"col{colab.pk}", motivo)
-            continue
-
-        devido = recalcular_fechamento_mes(
-            mes, ano, colaborador_ids=[colab.pk], somente_leitura=True,
-            calcular_devido=True, propagar_falha=True, agora=agora,
-        ).get(colab.pk)
-        if devido is None:
-            contagem["sem_devido"] += 1
-            print(f"col{colab.pk}", "sem_devido")
-            continue
-
-        dif = {k: (v, devido[k]) for k, v in pago.items()
-               if k not in ("mes", "ano") and _diferente(v, devido[k])}
-        contagem["com_diferenca" if dif else "sem_movimento"] += 1
-        if dif:
-            print(f"col{colab.pk}", dif)
-
-    print(dict(contagem), "universo", len(elegiveis | com_mensal))
-```
-
-## 2. Caminho inteiro do comando
-
-1. `handle` valida a competência e a lista fechada de PKs, deduplica os IDs e mede a lista inteira antes da escrita. `_medir` resolve os colaboradores, tira o hash e chama uma vez por empresa `competencia_entregue`, o K6. O K6 exige `ExportacaoDominio` vigente e sem invalidação para a empresa e a competência. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:65–119` · `app/folha/export.py:668–706`
-2. **Pago** vem de `valores_do_gravado`, que busca `FechamentoMensal` por colaborador, mês e ano e recorta o `CAMPOS` canônico. O cabeçalho descreve o gravado conferido **neste ato** e orienta conferir o pago no Domínio. `app/ponto/portas/regen_exportada.py:62–84` · `app/ponto/management/commands/aplicar_09_corte_b.py:71–78` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:54–57,121–125`
-3. **Devido atual do comando** vem de `recalcular_fechamento_mes(..., somente_leitura=True).get(pk)`. `calcular_devido` fica no padrão `False`. A guarda da 09 intersecta o universo com as empresas entregues pelo mesmo K6, lê o próprio mensal, destaca a instância e devolve o mesmo `CAMPOS`. O comando compara os campos com `_diferente` e classifica como `sem_movimento`, fora do laço que gera a Pauta. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:126–132,160–167` · `app/ponto/services/fechamento.py:627–632,718–720,766–783,1841–1846,1867–1879,2088–2101` · `app/ponto/portas/regen_exportada.py:342–346`
-4. **Com `calcular_devido=True`**, o caminho passa pela janela da empresa, pelas batidas e células, pelas fatias de vínculo e por `get_motor_cct(colab, fatia_ini, ...)`. Na cópia, a fábrica escolhe classe e régua pelo cadastro e pela CCT. Para `Motor12x36ComEscala`, a HE normal vem do ramo histórico **por par** de `Motor12x36.calcular_periodo`. O Cartório responde **versão 1** para a 09, mas esse seletor versiona a regra do Cartório. A fábrica desta cópia carece do seletor de versão de HE descrito no laudo da candidata. `app/ponto/services/fechamento.py:828–843,935–968,413–418` · `app/core/regua_cct.py:428–479` · `app/ponto/motor_calculo_v2.py:3141–3167,3839–3846,3928–3960` · `app/ponto/services/cartorio.py:161–166,284–303` · `x_laudo_b7.md:1,3`
-5. O fechamento devolve a apuração em memória. Para diferenças, o comando monta cabeça e filhas. Em `--escrever`, reserva antes o JSON de reversão, trava pessoa e mensal, reconfere o hash e deduplica pela chave de colaborador e competência. `--reverter` cancela pela porta da Pauta e pula as já feitas pelo DP. `app/ponto/services/fechamento.py:1139–1156,1356–1362` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:143–227,230–242,249–294`
-
-## 3. O devido da 09 e o terceiro lado
-
-- **Regra vigente da 09.** A L-092 e a emenda da L-113 preservam o gravado da exportada guardada e mandam levar ao DP os dois números. O devido é a apuração dos fatos da competência, com a janela da empresa, cadastro, batidas, pausas e decisões aplicáveis. A L-097 mantém pendente a HE fora da janela sem autorização. Na saída, preserva o trecho trabalhado e o noturno conforme a emenda, enquanto classifica a HE desse trecho. A L-110 exige gabarito pela regra escrita. O resultado histórico do motor serve como referência para medir a divergência. `app/docs/LEIS.md:117,127,138,160–161` · `app/ponto/services/fechamento.py:832–843,935–968`
-- **Terceiro lado.** Continua fazendo sentido como comparação em memória sobre os mesmos pares, dias e decisões. A L-085 fixa o dia da jornada, o corte de HE manda descontar o previsto uma vez por jornada e o V3-HE-ANCORA define o transbordo da última ponta em ordem reversa. A declaração da regra nova previa horizonte oficial desde a 11 e simulação da 09. O encerramento da PAR deixou a HE por jornada à espera de medida e o aval do item 3 confirmou a dona do B7. Assim, a Pauta distingue **gravado → apuração histórica da 09 → simulação com HE por jornada**. A candidata encerrada carece de efeito oficial. `app/docs/LEIS.md:119` · `app/docs/PROMPTS.md:1744,3837,3840–3841,3913,3966` · `x_pauta_09.md:5` · `x_aval.txt:1` · `x_backlog.txt:1`
-
-## 4. CENSO FECHADO
-
-Fronteira do B7, da leitura de entrega e cifras até a escrita da Pauta, com as portas vizinhas que usam as mesmas autoridades. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:98–139,143–227` · `app/ponto/services/fechamento.py:627–657`
-
-- `app/folha/export.py:668` (lê a entrega vigente, usada pelo comando e pela guarda).
-- `app/ponto/services/fechamento.py:1802` (lê empresas exportadas pelos marcos e pelo K6).
-- `app/ponto/portas/regen_exportada.py:62` (lê a impressão do mensal).
-- `app/ponto/portas/regen_exportada.py:77` (lê as cifras gravadas pelo recorte canônico).
-- `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:98` (lê a lista, a entrega, o pago e o devido).
-- `app/ponto/services/fechamento.py:766` (leitor padrão da guardada, devolve o mensal).
-- `app/ponto/services/fechamento.py:935` (monta o motor por fatia).
-- `app/core/regua_cct.py:428` (fábrica de escala e régua CCT).
-- `app/ponto/services/cartorio.py:284` (lê a versão da regra do Cartório pelo horizonte).
-- `app/ponto/motor_calculo_v2.py:2742` (lê pares julgados e registra o dia da jornada).
-- `app/ponto/motor_calculo_v2.py:3146` (apura a HE histórica por par).
-- `app/ponto/motor_calculo_v2.py:2922` (lê as HEs dos pares para o DSR semanal).
-- `app/ponto/services/fechamento.py:1356` (devolve as cifras em memória).
-- `app/escala/folgas.py:838` (outro consumidor explícito de `calcular_devido`, com Pauta própria em `app/escala/folgas.py:858`).
-- `app/ponto/services/fechamento.py:2104` (leitura padrão do mensal usada por espelho e cartão).
-- `app/folha/views.py:182` (lê o fechamento padrão para classificar e montar o TXT).
-- `app/folha/management/commands/simular_folha.py:130` (lê o fechamento padrão na simulação da folha).
-- `app/ponto/services/diff_frota.py:84` (lê o recálculo em memória para DIFF).
-- `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:230` (lê a Pauta existente para deduplicar).
-- `app/pautas/services.py:113` (formata as cifras na Pauta).
-- `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:157` (escreve a reversão, com atualização em `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:207`).
-- `app/pautas/services.py:203` (escreve cabeça e filhas pela porta de Pauta).
-- `app/pautas/services.py:317` (escreve cancelamento pela mesma autoridade de Pauta).
-- `app/pautas/views.py:33` (lê a caixa de Pautas pelo serviço).
-- `app/ponto/services/fechamento.py:1363` (escreve cifras do mensal, com `update` para o outro ramo em `app/ponto/services/fechamento.py:1386`).
-- `app/ponto/services/dia_pago.py:394` (escreve a lavra de `DiaPago`, chamada quando `grava` em `app/ponto/services/fechamento.py:1417`).
-- `app/ponto/services/fechamento.py:1522` (emite aviso automático de exportada no ramo escritor).
-- `app/ponto/portas/regen_exportada.py:274` (porta vizinha que chama o recálculo escritor e retrata `DiaPago`).
-- `app/ponto/services/fechamento.py:1645` (restaura mensal conhecido, com veto pela linha da guarda em `app/ponto/services/fechamento.py:1675`).
-- `app/ponto/services/fechamento.py:1590` (escreve aprovação em lote, com aprovação individual em `app/ponto/services/fechamento.py:1602`).
-
-## 5. Menor desenho, RED, controles e mutantes
-
-**Desenho.** No comando, pedir `somente_leitura=True, calcular_devido=True` para a apuração histórica. Para a terceira cifra, transportar uma opção de chamada restrita à Pauta da 09 e à leitura pura. Na origem, aplicar a valoração por jornada após fixar os pares e antes do DSR, só na classe exata `Motor12x36ComEscala` com ciclo `12x36`. Reusar a base líquida da HE, o limite já julgado, a decisão da janela, o tratamento do suprimido e a autoridade do split noturno. A opção cabe como argumento transitório. O comando recebe e apresenta as cifras, com motivo quando faltarem insumos da simulação. O registro do Cartório continua respondendo pelo horizonte oficial. A menor entrega que já cabe na cópia é a comparação histórica de dois lados. O terceiro requer alteração no motor, sujeita ao `!` específico dessa zona. `app/ponto/services/fechamento.py:627–651,935–968` · `app/ponto/motor_calculo_v2.py:1127–1147,1975–1992,2018–2040,2742–2745,2859,3053–3094,3141–3167,3959–3960` · `app/ponto/services/cartorio.py:162–166` · `app/docs/LEIS.md:59–62` · `CLAUDE.md:118–119` · `x_aval_pauta09.txt:1` · `x_pauta_09.md:5,9–11`
-
-**Respostas esperadas, antes do código.** Usar `call_command` com entrega vigente real, mensal semeado e batidas da fixture, no padrão do teste do próprio comando. Execução dos REDs e mutantes [nao verificado]. `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:55–94` · `app/docs/LEIS.md:138` · `x_aval.txt:1`
-
-| Caso pela porta real | Resposta esperada |
-|---|---|
-| **R1. 09 guardada, mensal com `horas_reflexo_dsr=123`, nenhuma HE apurável.** | `123 → 0` no reflexo, `com_diferenca=1`, cabeça e filha em `--escrever`. No defeito atual, o laudo observa o autoespelho. `app/ponto/motor_calculo_v2.py:2922–2946` · `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:103–122` · `x_laudo_b7.md:1` |
-| **R2. 09 guardada, duas bases elegíveis de 360 e 450 min na mesma jornada, limite líquido de 660 min, sem suprimido, com gravado igual à apuração histórica.** | **HE50/HE100 em minutos `0/0 → 0/0 → 120/30`**. A diferença exclusiva do terceiro lado gera Pauta. Com uma semana completa, um dia trabalhado, DSR devido e nenhuma outra HE, o reflexo é `0 → 0 → 15 h`. Gabarito sintético. `app/docs/LEIS.md:119` · `app/docs/PROMPTS.md:3837` · `app/ponto/motor_calculo_v2.py:3146–3167,2922–2946` |
-| **R3. Mesmas pontas da fixture, com o excedente fora da janela e sem autorização, e um segundo colaborador apurável.** | O trecho pendente acrescenta **0 min de HE** à simulação. Se faltarem insumos para produzir o terceiro lado, a saída registra o motivo e o segundo colaborador segue. `app/docs/LEIS.md:117` · `app/ponto/motor_calculo_v2.py:1950–1973,3053–3058` · `x_pauta_09.md:5,11` |
-
-**Controles.** Um só par, dois dias de jornada distintos, virada de meia-noite, outra classe ou ciclo, folga/feriado, empresa sem TXT vigente, sem mensal e fora do universo. Preservar os contratos de dry, reversão e deduplicação, inclusive Pauta já feita. Conferir antes/depois todos os campos de `FechamentoMensal` e `DiaPago`, além do TXT vigente. O hash atual do comando tem exclusões. `app/docs/LEIS.md:117,119` · `app/ponto/motor_calculo_v2.py:2742–2778,3121–3139,3948–3960` · `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:134–202,223–248,387` · `app/ponto/portas/regen_exportada.py:56–74` · `x_pauta_09.md:5`
-
-**Mutantes a matar.** Omitir `calcular_devido` com R1. Descontar o previsto por par, deixar a Pauta depender só de `pago ≠ histórico` ou aplicar a HE depois do DSR com R2. Contar a cauda pendente ou perder a linha de ausência com R3. Afrouxar o recorte por classe/ciclo, ligar a lavra em leitura ou perder a deduplicação com os controles. `app/ponto/services/fechamento.py:720,766,1417` · `app/ponto/motor_calculo_v2.py:2859,2929–2946,3151–3167` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:130–132,160,183–196`
-
-## 6. Arquivos previstos × obras em voo
-
-Para os dois lados, o menor diff é **comando e teste do comando**. A simulação acrescenta a passagem explícita em `app/ponto/services/fechamento.py` e a valoração em `app/ponto/motor_calculo_v2.py`, condicionada ao aval de motor. O registro pedido para a sequência é `logs/PAUTA-09-TERCEIRO-LADO/PROXIMO.md`. Diff das outras árvores e identidade Git da cópia no hash informado [nao verificado]. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:126` · `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:103` · `app/ponto/services/fechamento.py:935` · `app/ponto/motor_calculo_v2.py:2859` · `CLAUDE.md:119` · `x_aval.txt:1`
-
-| Obra | Cruzamento na cópia |
-|---|---|
-| **RECALCULO-APAGA-APROVACAO** | Arquivo comum `fechamento.py`. B8 é o escritor concorrente, na leitura do mensal, `save()` e aprovação. B7 usa o caminho de leitura. B8 tem prioridade registrada. `app/docs/BACKLOG.md:3344` · `app/ponto/services/fechamento.py:1139–1173,1356–1370,1602–1607` |
-| **FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO** | Contrato comum de fechamento lido e proteção da 09. A cadeia c95 segue e a aplicação do passivo espera B1. B7 opta pelo devido no próprio comando, deixando os leitores normais sob o contrato padrão. `app/docs/BACKLOG.md:2618` · `app/docs/PROMPTS.md:3967` · `app/ponto/services/fechamento.py:2104–2112` · `app/folha/views.py:181–188` |
-| **O317 B1** | A REGEN e o evento da batida alcançam o recálculo escritor. A lavra duplicada pertence à O317. O B7 usa somente a porta de leitura. `app/docs/BACKLOG.md:3345` · `app/chamados/services/passivo_validado.py:534` · `app/ponto/portas/regen_exportada.py:264–283` · `app/ponto/registro_batida.py:254–261` |
-| **PORTA-DO-EXPORT-SEM-BECO** | B7 consome o K6. B3 trata a ordem de aprovação e validação do layout do POST, depois da fatia que retém só o colaborador com HE pendente. `app/folha/export.py:668` · `app/folha/views.py:187–221,237–248` · `app/docs/BACKLOG.md:2513` · `x_aval.txt:1` |
-
-## 7. Perguntas de lei
-
-**Zero para o recorte B7.** A lei e os cortes escritos respondem a proteção da 09, a janela e a decisão de HE, o dia da jornada, o desconto único e o destino da terceira cifra. A pendência é de **medida** e de **aval explícito para tocar o motor nesta fatia**. O aval de destino manda abrir o registro e fazer o RED. O corte anterior sobre a Pauta veda a volta de motor por aquela pergunta. `app/docs/LEIS.md:117,119,127,138,160–161` · `app/docs/PROMPTS.md:1744,3837,3840–3841` · `CLAUDE.md:119` · `x_aval_pauta09.txt:1` · `x_aval.txt:1`
-
-_3850 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3851 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
