@@ -8979,6 +8979,11 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 14:02 DESPACHO BO-[nome]-DESTRAVA: c6 com os dois arquivos na lista -> Codex construtor
 - 14:04 colhido DESLIGADO-PORTA-DO-CHAMADO construtor_k4/r.rc (14:04 rc=0): reuso da encerrada volta com o dia, estado no vocabulario, dubles leem o metodo real; commit 1c7a52555 na copia
 - 14:04 DESPACHO DESLIGADO-PORTA-DO-CHAMADO: verif_k4 -> Codex verificador, depois do recorte e da volta
+- 14:08 colhido ESMERIL-DA-FABRICA construtor_r2/r.rc (14:06 rc=0): comparador roda o wrapper inteiro em repositorio descartavel; a sessao repete a matriz antes do verificador
+- 14:08 DESPACHO ESMERIL-DA-FABRICA: matriz com mutantes -> sessao (recorte_r2) | verif_r2 -> Codex verificador
+- 14:09 colhido CAL-RODAPE-E-PDF-SEM-CERTIDAO volta_c2/r.rc (14:09 rc=0): volta do meio verde, verificador aberto pela cadeia
+- 14:10 superado ESMERIL-DA-FABRICA recorte_r2/r.rc (14:10 rc=3): o comparador rodou direto sob timeout e o controle do replay le o processo pai; repete com bash no meio
+- 14:10 superado ESMERIL-DA-FABRICA verif_r2/r.rc (14:10 rc=3): nao abriu porque a matriz acima nao fechou; reaberto junto
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -11705,6 +11710,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 14:10:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e82143f01e (493 car., na trilha privada)
+
+**17/12 14:08:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6f6af487f6 (676 car., na trilha privada)
 
 **17/12 13:59:33 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:3e1e0910a5 (2170 car., na trilha privada)
 
