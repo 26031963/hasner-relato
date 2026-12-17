@@ -1,7 +1,55 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 21:29** · publicado em **16/12/2026 21:29** (UTC-3)
+> Ultima resposta processada: **16/12/2026 21:32** · publicado em **16/12/2026 21:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 21:32 · sessao 81e8340f807a · COBPARC-FUROS-LEITOR-PARCIAL · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code rodar a suíte ORM e conferir o RED | onde: app/folha/causas.py:49
+
+A parcial em dia que o juiz classifica como sem trabalho entra em previstos quando `minutos_previstos` lavrado é maior que zero. Quando a folga trabalhada explica o resultado misto indeterminado, a evidência registra os minutos realizados lidos da grade. `app/folha/causas.py:49` · `app/folha/causas.py:184`
+
+| Caso | Resultado no ensaio em memória |
+|---|---|
+| Intermitente com 360 previstos e 360 realizados, junto da parcial furada | P=2, F=1, O=1, `falta_real`. `app/folha/tests/test_causas.py:812` |
+| Folga comum com intervalo, junto da parcial furada | P=1, F=1, O=1, `indeterminado`, com “dia com parcial aprovada, 0 minuto previsto e 210 minutos realizados”. `app/folha/tests/test_causas.py:877` |
+| A mesma folga isolada | P=0, F=0, `sem_previsao_escala`. `app/folha/tests/test_causas.py:881` |
+
+Na base e no mutante 1, a janela mista falhou com P=2 e `falta_real`, e a isolada falhou com P=1 e `orfa_isolada`. O mutante 2 falhou na janela mista pela ausência da frase, com o placar e a causa esperados. Os testes da c11 e da c12 foram atualizados e nenhum teste foi removido. `app/folha/tests/test_causas.py:812` · `app/folha/tests/test_causas.py:837` · `app/folha/tests/test_causas.py:877`
+
+Com a cura, passaram 45 testes no ensaio em memória e mais 5 em `test_causas_sem_previsao`. O ensaio executou o montador, o pareamento, a construção da ata e o leitor reais, com alimentação e persistência em memória. Suíte ORM e efeito em produção [nao verificado]. `app/escala/utils.py:2245` · `app/ponto/turnos.py:1892` · `app/ponto/services/cartorio.py:763` · `app/escala/services/leitor_celula.py:489` · `app/folha/tests/test_causas_sem_previsao.py:35`
+
+**Mutante 1 — restaura a guarda de batida casada com realizado positivo.** `app/folha/causas.py:42` · `app/folha/causas.py:51`
+
+```diff
+--- a/app/folha/causas.py
++++ b/app/folha/causas.py
+@@ -42 +42 @@
+-        from ponto.supra_juiz import _dia_sem_trabalho_pelo_juiz
++        from ponto.supra_juiz import _celulas_com_hora, _dia_sem_trabalho_pelo_juiz
+@@ -51 +51 @@
+-                or (d.get('minutos_previstos') or 0) > 0
++                or ((d.get('minutos_realizados') or 0) > 0 and _celulas_com_hora(d.get('celulas')))
+```
+
+**Mutante 2 — omite o fato da evidência.** `app/folha/causas.py:184`
+
+```diff
+--- a/app/folha/causas.py
++++ b/app/folha/causas.py
+@@ -181,11 +181,5 @@
+         f'Com batida sem marco: {len(orfas)}. '
+         f'CADASTRO: {len(cadastro)} parcial(is) sem periodo, {len(cadastro_apagado)} com marco apagado.'
+     )
+-    if causa == 'indeterminado' and furos_sem_sinais and orfas_em_folga:
+-        for data, dia in dias.items():
+-            if data in orfas_em_folga and ausencia_parcial_cobra_o_resto(dia):
+-                realizados = dia.get('minutos_realizados') or 0
+-                if (dia.get('minutos_previstos') or 0) == 0 and realizados > 0:
+-                    evidencia += f' dia com parcial aprovada, 0 minuto previsto e {realizados} minutos realizados.'
+     return {'dias_furo': len(furos), 'dias_previstos': len(previstos),
+             'causa': causa, 'evidencia': evidencia}
+```
 
 ## 16/12 21:29 · sessao d27b8e380fee · AVISO-ABONO-EM-DIA-TRABALHADO · verificador · origem=Code
 
@@ -707,104 +755,4 @@ arquivos:
 - app/core/tests/test_haiku_cirurgico.py:93
 - app/ponto/tests/test_a6_vigia_familia_ausencia.py:178
 
-## 16/12 20:29 · sessao b3e70c12c652 · PARALELO-1612-2024 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: recortar o aviso fora de views.py e registrar o item 2 como medição pendente | onde: .claude/skills/raias-e-pouso/SKILL.md:36
-
-## 1. Construção em paralelo
-
-**O dossiê inteiro disputa arquivo com a PAR.** O diff fornecido mexe em `aprovar_colaborador`, e o aviso mexeria em outras funções de `app/ponto/views.py`. RAIAS 1 usa **arquivo em comum** como critério para construção simultânea. A L-107 rege o merge e o deploy. Deixar o pouso para depois da PAR resolve a ordem de publicação. Para construir agora, o diff precisa sair de `views.py`. `x_aval.txt:1`, `app/ponto/views.py:1539`, `app/ponto/views.py:2638`, `.claude/skills/raias-e-pouso/SKILL.md:36`, `app/docs/LEIS.md:135`
-
-**Menor recorte com aviso visível ao DP já na cópia:** uma consulta informativa em `services/ausencia.py` e uma saída na confirmação de lançamento já existente no Haiku. Essa porta usa a mesma criação aprovada da tela e aceita um intervalo. É uma escolha de recorte para o brief. O botão **Lançar ausência** e as demais saídas de `views.py` entram depois da PAR. O trabalho de triagem automática do Haiku tem linha própria de só registro. `app/core/views_ia.py:983`, `app/core/views_ia.py:997`, `app/ponto/services/checar_ausencia.py:43`, `app/ponto/views.py:2694`, `app/docs/BACKLOG.md:2890`
-
-O recorte abaixo fica fora dos arquivos fornecidos para PAR e O10-D j2. O RELATO localiza a junção da O10-D em `portas/celula.py` e registra a pendência de ordem de trava. A lista final de arquivos da j3 está [nao verificado]. `app/docs/RELATO.md:5809`, `app/docs/RELATO.md:5814`
-
-## 2. Trava e vez de pouso [nao verificado]
-
-**A trava da LOST caiu.** O anexo registra `1b3b1f618` em 14/12 às 23:17:06 com retorno `0`. O RELATO identifica esse merge como LOST-UPDATE-AUSENCIA e registra `health 200` e zero migrations pendentes. O merge `d0c687aea` é o da DP-LOTE. A espera que ficou escrita no BACKLOG do aviso está vencida. `app/docs/RELATO.md:5759`, `app/docs/RELATO.md:5761`, `app/docs/BACKLOG.md:2891`
-
-**A vez “depois do pouso da ACORDA fatia 2” também já passou.** O RELATO identifica a queda dessa trava no pouso das 14:56, merge `01987fb8b`. A obra posterior `ACORDA-FATIA2-0612` também consta como pousada, em `4f68724a8`. Pode-se atualizar o brief e retirar as duas esperas vencidas, respeitada a prioridade da PAR. `app/docs/RELATO.md:7486`, `app/docs/RELATO.md:7509`, `app/docs/RELATO.md:1232`, `app/docs/RELATO.md:8`
-
-## 3. Dossiê de 13/12 na cópia atual
-
-**A regra do aviso confere.** A frase antiga ainda aparece na própria linha do BACKLOG, ao lado da correção. A opção simples é trocar o literal antigo pelo texto aprovado para o brief: “Atenção: há batidas de ponto apuráveis no período ({datas}). As horas trabalhadas continuam no cálculo. O abono cobre apenas a parte da jornada prevista que essas horas não cobrem.” A instrução de avisar sem travar está na linha da obra. O efeito no cálculo vem do B-B21. `app/docs/BACKLOG.md:2891`, `app/docs/PROMPTS.md:1370`, `app/ponto/services/dia_pago.py:410`, `app/ponto/services/dia_pago.py:428`
-
-O RELATO registra **14 colaboradores, 14 dias e 21 lançamentos** para o aviso. Distribuição por porta, autor ou estado e efeito financeiro exportado estão [nao verificado]. O hash informado da cópia está [nao verificado] porque o diretório não expõe metadados Git. `app/docs/RELATO.md:4118`
-
-| Sítio da seção 5 | Âncora atual |
-|---|---|
-| Efeito, férias, dias da ausência e batidas do turno | `app/ponto/catalogo/ausencias.py:95`, `app/ponto/catalogo/ausencias.py:293`, `app/ponto/models.py:854`, `app/ponto/services/ausencia.py:383`, `app/ponto/turnos.py:2931`, `app/ponto/turnos.py:3425` |
-| Origem da criação, reabertura e edição de tipo ou faixa | `app/ponto/services/ausencia.py:320`, `app/ponto/services/ausencia.py:454`, `app/ponto/services/ausencia.py:666`, `app/ponto/services/ausencia.py:727`, `app/ponto/services/ausencia.py:776`, `app/ponto/services/ausencia.py:1454`, `app/ponto/services/ausencia.py:1484`, `app/ponto/services/ausencia.py:1515` |
-| Origem da aprovação e da edição de período | `app/ponto/services/ausencia.py:1083`, `app/ponto/services/ausencia.py:1091`, `app/ponto/services/ausencia.py:1195`, `app/ponto/services/ausencia.py:1263`, `app/ponto/services/ausencia.py:1287` |
-| Tela DP e respostas de criação, lote, aprovação individual, reabertura e edições | `app/ponto/views.py:2638`, `app/ponto/views.py:2694`, `app/ponto/views.py:2471`, `app/ponto/views.py:2485`, `app/templates/ponto/ausencias.html:316`, `app/ponto/views.py:2877`, `app/ponto/views.py:2902`, `app/ponto/views.py:2822`, `app/ponto/views.py:2831`, `app/ponto/views.py:2921`, `app/ponto/views.py:2924`, `app/ponto/views.py:3054`, `app/ponto/views.py:3076`, `app/core/respostas.py:143` |
-| Resolver dia, PWA, API e Haiku | `app/ponto/services/veredito_celula.py:505`, `app/ponto/services/veredito_celula.py:535`, `app/ponto/views.py:3672`, `app/ponto/views.py:3679`, `app/ponto/views.py:2773`, `app/ponto/views.py:2794`, `app/api/views.py:1777`, `app/api/views.py:1809`, `app/api/views.py:1810`, `app/api/views.py:1814`, `app/core/views_ia.py:997`, `app/core/views_ia.py:1005` |
-| Commands de correção e disputa | `app/ponto/services/ausencia.py:1929`, `app/ponto/management/commands/curar_ausencia_sem_fim.py:50`, `app/ponto/management/commands/curar_ausencia_sem_fim.py:67`, `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:171`, `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:277`, `app/chamados/services/materializacao.py:1082`, `app/chamados/services/materializacao.py:1105` |
-| Vigia, autor e pauta semanal | `app/ponto/models.py:815`, `app/ponto/services/vigia_ausencia.py:50`, `app/ponto/services/vigia_ausencia.py:227`, `app/ponto/services/vigia_ausencia.py:238`, `app/config/crons.py:790`, `app/docs/BACKLOG.md:2890`, `app/docs/BACKLOG.md:2891` |
-| Cruzamentos anotados no dossiê | LOST `app/docs/BACKLOG.md:2665`, LOTE7 `app/docs/BACKLOG.md:906`, RECUSA `app/docs/BACKLOG.md:825`, HAIKU `app/docs/BACKLOG.md:2890` |
-
-**O que a LOST mudou no desenho.** A criação normal toma as travas dos donos antes de procurar o mesmo fato e escrever. Edição e decisão relêem a linha sob trava e gravam os campos do ato. Na aprovação individual, o intervalo passa por um único `atomic`, e a resposta de sucesso vem após a saída dele. O aviso deve ler a **linha devolvida pelo ato bem-sucedido**, com o tipo e o intervalo efetivos. Na aprovação em grupo, deve juntar só as datas das linhas efetivamente aprovadas quando essa porta entrar. O reenvio idempotente da API conserva `ja_recebido` e o mesmo ID. `app/ponto/services/ausencia.py:75`, `app/ponto/services/ausencia.py:88`, `app/ponto/services/ausencia.py:437`, `app/ponto/services/ausencia.py:480`, `app/ponto/services/ausencia.py:776`, `app/ponto/services/ausencia.py:1132`, `app/ponto/services/ausencia.py:1207`, `app/ponto/views.py:2858`, `app/ponto/views.py:2877`, `app/ponto/views.py:2902`, `app/api/views.py:1805`
-
-**Primeira fatia proposta:** confirmação do lançamento aprovado no Haiku e leitura do **mesmo resultado** pelo vigia semanal, só para aprovadas, por período e `registrado_por`. O sentinela entra porque o quinto caso, como escrito, exige igualdade entre as datas do aviso e as do vigia. Se o pronto for reduzido ao aviso no retorno, a opção mais simples é levar a asserção do vigia inteira para a fatia seguinte. Para os cinco casos literais, basta o canal semanal existente. `app/core/views_ia.py:997`, `app/ponto/models.py:815`, `app/ponto/services/vigia_ausencia.py:238`, `app/docs/BACKLOG.md:2891`, `x_dossie.md: seção 6`
-
-RED e verde na mesma porta, com efeito vigente `ABONA`, `dias_da_ausencia` e `batidas_do_dia_turno`. O lançamento tem sucesso nos cinco casos. `app/ponto/models.py:854`, `app/ponto/turnos.py:2931`, `app/ponto/turnos.py:3425`, `app/docs/BACKLOG.md:2891`
-
-1. Uma batida apurável, inclusive pendente de validação → aviso com a data do turno. `app/ponto/turnos.py:3004`, `app/ponto/turnos.py:3444`
-2. Dia sem batida → sucesso sem aviso. `app/ponto/turnos.py:3444`
-3. Só retratadas → sucesso sem aviso. Uma marca apurável remanescente acende o aviso. `app/ponto/turnos.py:3023`, `app/ponto/tests/test_selo_f4_universo_do_dia.py:68`
-4. Entrada às 19h em D e saída às 7h em D+1 → aviso só para D. `app/ponto/tests/test_selo_f4_universo_do_dia.py:77`
-5. D a D+2, com marcas em D e D+2 → um aviso com essas duas datas, e o vigia encontra as mesmas datas na aprovada. `app/ponto/turnos.py:2931`, `app/ponto/turnos.py:3444`, `app/ponto/services/vigia_ausencia.py:238`, `app/docs/BACKLOG.md:2891`
-
-## 4. ENTRADA-DE-OBRA
-
-**Uma leitura única para quatro itens cabe.** Cada item precisa de três respostas próprias: **já faz?**, **quantos colaboradores e dias são afetados, com dinheiro errado já exportado?**, **cabe aviso ou cadastro na origem?** Abaixo de 10 colaboradores e sem dinheiro errado já exportado, a saída é cadastro ou lista ao DP. A saída simples vai ao **RELATO e ao BACKLOG**. Se passar nas três, o laudo pode indicar **candidata a obra**. A abertura fica para outro aval, pois este proíbe obra nova. `CLAUDE.md:233`, `CLAUDE.md:235`, `CLAUDE.md:237`, `x_aval.txt:1`
-
-| Item | O que a cópia permite conferir | Medida que falta |
-|---|---|---|
-| Rejeita com irmã aprovada | A rejeição percorre as irmãs abertas. A aprovada fica fora do conjunto. `app/ponto/views.py:2947`, `app/ponto/views.py:2950` | Intervalos, colaboradores, dias e dinheiro errado já exportado [nao verificado]. `app/docs/BACKLOG.md:3319` |
-| Peça na raiz | A tela serve a peça da raiz. O rejulgador e a reabertura consultam o documento da própria linha, e a fila consulta status e prazo da linha. `app/ponto/views.py:2216`, `app/ponto/services/ausencia.py:804`, `app/ponto/services/ausencia.py:1358`, `app/ponto/services/ausencia.py:1499` | Irmãs aguardando com peça na raiz, colaboradores, dias e efeito exportado [nao verificado]. `app/docs/BACKLOG.md:3320` |
-| Reenvio no fato certo | Há identificação do mesmo fato na criação. O anexo posterior passa pela instância e confere a abertura sob trava, sem comparar o tipo e a data originais do envio. `app/ponto/services/ausencia.py:478`, `app/ponto/services/ausencia.py:1159`, `app/api/views.py:3096` | Reenvios com edição entre as etapas, colaboradores, dias e efeito exportado [nao verificado]. `app/docs/BACKLOG.md:3321` |
-| Fronteira do apply de abandono | A transação envolve o `handle` inteiro e o laço de colaboradores. Mudar a unidade de rollback foi deixado para decisão explícita. `app/ponto/management/commands/marcar_abandono_provisorio.py:22`, `app/ponto/management/commands/marcar_abandono_provisorio.py:43`, `app/docs/BACKLOG.md:3322` | Duração, espera do TXT, colaboradores, dias e efeito exportado [nao verificado]. `app/docs/BACKLOG.md:3322` |
-
-**Correção mais simples para o item 2:** nesta rodada, entregar a leitura estática e marcar as quatro medições como `[nao verificado]`. Os números fornecidos medem o aviso de abono. O pronto com quatro números exige as quatro sondas de leitura e seus resultados raspados. A existência dos `PROXIMO.md` dos quatro itens está [nao verificado]. `app/docs/RELATO.md:4118`, `app/docs/BACKLOG.md:3319`, `app/docs/BACKLOG.md:3322`, `CLAUDE.md:234`
-
-## CENSO FECHADO
-
-leitores:
-
-- app/core/views_ia.py:1005
-- app/ponto/models.py:854
-- app/ponto/catalogo/ausencias.py:293
-- app/ponto/turnos.py:2931
-- app/ponto/turnos.py:3001
-- app/ponto/turnos.py:3425
-- app/ponto/services/vigia_ausencia.py:50
-- app/ponto/services/vigia_ausencia.py:238
-- app/ponto/management/commands/vigiar_familia_ausencia.py:24
-- app/api/views_mensageria.py:1422
-- app/api/views_mensageria.py:2219
-
-escritores:
-
-- app/ponto/services/checar_ausencia.py:46
-- app/ponto/services/ausencia.py:666
-- app/ponto/services/ausencia.py:776
-- app/ponto/services/ausencia.py:1132
-- app/ponto/services/ausencia.py:1940
-- app/ponto/services/ausencia.py:1946
-- app/ponto/registro_batida.py:171
-- app/ponto/registro_batida.py:365
-- app/ponto/registro_batida.py:383
-- app/ponto/registro_batida.py:402
-- app/ponto/registro_batida.py:477
-- app/pautas/semanal.py:276
-- app/pautas/services.py:203
-
-arquivos:
-
-- app/ponto/services/ausencia.py:454
-- app/core/views_ia.py:1005
-- app/ponto/services/vigia_ausencia.py:50
-- app/core/tests/test_haiku_cirurgico.py:93
-- app/ponto/tests/test_a6_vigia_familia_ausencia.py:124
-
-_3398 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3399 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
