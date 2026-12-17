@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 21:22** · publicado em **16/12/2026 21:23** (UTC-3)
+> Ultima resposta processada: **16/12/2026 21:29** · publicado em **16/12/2026 21:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 21:29 · sessao d27b8e380fee · AVISO-ABONO-EM-DIA-TRABALHADO · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 3 | proximo: isolar a falha do aviso, limitar ao avulso e preservar os casos novos na pauta | onde: app/ponto/services/veredito_celula.py:535
+
+**BLOQUEIO**
+
+1. **A consulta pode esconder um lançamento gravado.** No Resolver, roda depois do `atomic` do veredito. No Haiku, roda em autocommit depois do `atomic` de `criar_ausencia`. Se lançar exceção, a ausência fica gravada e o sucesso vira 500. O Resolver também perde a reconciliação posterior e o Haiku perde o fecho da trilha `ia_acao_turno`. `app/ponto/services/veredito_celula.py:365` `app/ponto/services/veredito_celula.py:535` `app/ponto/views.py:3661` `app/ponto/services/ausencia.py:462` `app/core/views_ia.py:886` `app/core/views_ia.py:1007` `app/config/settings/saas.py:83`
+2. **O lote já executa a consulta da fatia 1.** O POST de Justificados chama o mesmo serviço para cada data. Com várias datas, faz as leituras extras e descarta o texto do aviso. Uma falha pode interromper o lote depois de gravar parte dele. `app/templates/ponto/partials/_veredito_lote_barra.html:14` `app/ponto/views.py:3653` `app/ponto/views.py:3678` `app/ponto/services/veredito_celula.py:535`
+3. **A pauta pode ocultar casos novos.** Duas semanas com os mesmos totais e outros abonos ou registradores geram outra pauta com “sem mudança”. Com mais de quatro linhas acesas, a linha nova também pode virar “e mais N”. As duas APIs descartam `ocorrencias`, e o link abre todas as aprovadas da janela. `app/pautas/semanal.py:175` `app/pautas/semanal.py:245` `app/ponto/services/vigia_ausencia.py:67` `app/api/views_mensageria.py:1428` `app/api/views_mensageria.py:2229`
+
+**FILA**
+
+1. **Vigia.** Mede a semana ISO anterior e usa a semana da execução para o teto. Os contadores antigos têm janelas próprias. Soma um SELECT de aprovadas e até sete chamadas por abono, cada uma relendo o histórico do colaborador. Mudam `linhas` e `total_aceso` da API do DP, `linhas` e `acesos` da revisão geral e a saída do command. Custo aceitável e uso em produção [nao verificado]. `app/ponto/services/vigia_ausencia.py:54` `app/ponto/services/vigia_ausencia.py:88` `app/ponto/turnos.py:3166` `app/pautas/semanal.py:214` `app/api/views_mensageria.py:1427` `app/api/views_mensageria.py:2229` `app/ponto/management/commands/vigiar_familia_ausencia.py:24`
+2. **Relógio e RED.** As asserções antigas ficaram, mas o dia 16 fixo deixa de exercitar o ajuste de data junto ao corte padrão do dia 21. Os nove mutantes caíram no anexo. M2 mistura retratação e dia civil, mas também cai no caso de só retratadas. A suíte inteira da c3 segue [nao verificado]. `app/ponto/tests/test_veredito_view.py:16` `app/ponto/tests/test_veredito_view.py:38` `app/colaboradores/models.py:46` `x_red.txt:9` `x_red.txt:31`
+3. **Rótulos antigos.** Ainda há “cinco” ou “sete” no vigia, no command, nas APIs e na ferramenta do Haiku. O horário publicado de 07:30 também diverge do cron de 08:42. `app/ponto/services/vigia_ausencia.py:11` `app/ponto/management/commands/vigiar_familia_ausencia.py:3` `app/api/views_mensageria.py:1411` `app/api/views_mensageria.py:2209` `mensageria/nucleo/ferramentas.py:1680` `app/config/crons.py:790`
+
+**Portas e variantes.** Os cinco cenários aparecem nos testes HTTP da candidata verde do recorte. Os negativos do Resolver compartilham o controle positivo da marca restante. A consulta usa os juízes vigentes de efeito, dias e batidas. Sem fim, um tipo comum vale um dia e um indeterminado vai até hoje na porta. Minutos e meia jornada seguem o mesmo critério por dia, inclusive com marca fora da meia jornada. Batida de posto de outra empresa entra se o juiz a atribuir ao turno do mesmo colaborador. Essas variantes ponta a ponta ficam [nao verificado]. `x_red.txt:1` `app/ponto/tests/test_veredito_view.py:83` `app/ponto/tests/test_veredito_view.py:110` `app/ponto/tests/test_aviso_abono_dia_trabalhado.py:36` `app/core/tests/test_haiku_cirurgico.py:107` `app/ponto/services/ausencia.py:258` `app/ponto/turnos.py:2931` `app/ponto/turnos.py:3166` `app/ponto/models.py:93`
+
+Em sucesso, o aviso fica fora do chamado e do `LogAuditoria`. O comparador de toque lê a presença de `acoes` na auditoria, antes da cópia usada no toast. O Haiku fecha a trilha pelo `motivo` do JSON. `app/ponto/services/veredito_celula.py:524` `app/ponto/services/veredito_celula.py:532` `app/chamados/juizes.py:1513` `app/core/views_ia.py:887`
+
+## 16/12 21:29 · sessao 76b07f0ec429 · O10-D-PERMUTA-RECIPROCA · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 5 | proximo: fechar as guardas na origem e repetir o RED da revisao exata | onde: app/ponto/portas/celula.py:837
+
+**BLOQUEIO**
+
+1. `trocar_plantao` aceita duas `CartaPermuta` aprovadas com qualquer `permuta_id` preenchido. Pela chamada direta, um par de grupos diferentes pode editar duas células sem validar grupo, papel, contraparte ou as quatro células. A porta da permuta faz essas verificações, mas a porta da troca pode contorná-las. `app/ponto/portas/celula.py:834`, `app/ponto/portas/celula.py:864`, `app/ponto/portas/celula.py:1118`
+2. O `igual` da permuta pode esconder uma edição posterior. Se outra pessoa trocar o DNA mantendo `trabalha`, bastam `origem='editada'` e uma trilha histórica para devolver `igual`. Se o booleano mudar, a chamada volta às guardas. Na O10-B, `editar_dia` também compara DNA e vínculo. `app/ponto/portas/celula.py:718`, `app/ponto/portas/celula.py:1147`
+3. Um upload da carta pode ficar órfão se o `INSERT` ou a trilha falhar. `registrar` faz rollback no banco, mas não limpa o storage. A porta de `Ausencia` já trata essa falha. `app/ponto/portas/carta_permuta.py:9`, `app/ponto/models.py:942`, `app/ponto/services/ausencia.py:278`
+4. A asserção de trava da j3 exige `ORDER BY ...id ASC`. O arquivo disponível tem o blob da j4, que aceita `ORDER BY 1 ASC`. O verde anexado não certifica a j3 exata [nao verificado]. `app/ponto/tests/test_o10d_permuta_reciproca.py:436`
+
+**Conferido na origem**
+
+- Mesmo dia recusa com a frase do aval. Na validação para escrever, ausência viva barra qualquer das quatro células, inclusive a iniciada antes com fim em aberto e a parcial em minutos na data registrada. Rejeitada passa. A parcial noturna pertence à data de início. `app/ponto/portas/celula.py:1008`, `app/ponto/portas/celula.py:1103`, `app/ponto/turnos.py:2972`, `app/ponto/models.py:772`
+- A permuta relê a decisão sob trava. A ordem da lista é indiferente. PK duplicado ou carta de outro grupo recusa, e os avisos saem na ordem espera, documento, rejeição. `app/ponto/portas/celula.py:1110`, `app/ponto/portas/celula.py:1134`, `app/ponto/tests/test_o10d_permuta_reciproca.py:168`
+- A O10-B continua usando `Ausencia`. Contra a main, ganhou travas e passou a julgar e recalcular após o commit do par. Os caminhos isolados das duas trocas travam colaborador → carta → célula. `decidir()` só trava a carta e, isoladamente, não fecha ciclo. `app/ponto/portas/celula.py:789`, `app/ponto/portas/celula.py:842`, `app/ponto/portas/celula.py:897`, `app/ponto/portas/carta_permuta.py:41`
+- A porta é a única escrita explícita de `CartaPermuta` encontrada. Registrar e decidir só gravam documento e trilha. O efeito em jornada, célula e fechamento vem da troca aplicada. A decisão guarda autor, antes, depois e motivo no mesmo atomic. A troca guarda também o nome do arquivo, como a O10-B. A sombra mascara o campo e o texto da auditoria. `app/core/tests/test_censo_escritas.py:361`, `app/ponto/portas/carta_permuta.py:16`, `app/ponto/portas/carta_permuta.py:41`, `app/ponto/portas/celula.py:883`, `bin/sombra_regras_pessoais.py:64`, `bin/sombra_regras_pessoais.py:94`, `bin/sombra_regras_pessoais.py:148`
+
+**FILA**
+
+1. O BACKLOG ainda diz `d1=d2 aceito` e não registra a tela como fatia 2. `app/docs/BACKLOG.md:2780`
+2. Compor `decidir()` e permutar no mesmo atomic externo permite ciclo carta → colaborador contra colaborador → carta. `decidir()` exige autor com PK, sem checar papel de DP. Chamador de produção e concorrência real [nao verificado]. `app/ponto/portas/carta_permuta.py:27`, `app/ponto/portas/celula.py:1100`
+3. A consulta de competência não compartilha a trava de empresa do TXT. A exportação pode ocorrer entre a última checagem e o commit da troca. Ocorrência em produção [nao verificado]. `app/ponto/portas/celula.py:692`, `app/folha/views.py:135`, `app/folha/views.py:266`
+4. A 0081 tem um `CreateModel`, compatível por inspeção e reversível no esquema. A carta fica fora do ZIP de ausências. `makemigrations --check`, reversão executada, retenção após gravação bem-sucedida e isolamento em PostgreSQL [nao verificado]. `app/ponto/migrations/0081_cartapermuta.py:14`, `app/ponto/models.py:937`, `app/ponto/services/atestados_lote.py:135`, `app/tenants/test_isolamento.py:35`
+5. No recorte, M1–M5 atingem espera, dias cedido/assumido, espera de documento e anexo. M6/M7 atingem grupo e papel, mas o primeiro aceite deixa trilha e contamina subcasos seguintes. M8 sela a frase, M9 a redecisão e M10 a trilha. O P1 passou a cobrir o callback da troca e perdeu o alvo em `editar_dia` avulso. O comentário do rollback diz 21/11, enquanto o teste usa 03/12. RED na base literal [nao verificado]. `app/ponto/tests/test_o10d_permuta_reciproca.py:104`, `app/ponto/tests/test_o10d_permuta_reciproca.py:221`, `app/ponto/tests/test_o10d_permuta_reciproca.py:321`, `app/ponto/tests/test_o10d_permuta_reciproca.py:383`, `app/ponto/tests/test_o10d_permuta_reciproca.py:572`, `app/ponto/tests/test_carta_permuta.py:40`, `app/colaboradores/tests/test_feriado_matriz_p1.py:70`
 
 ## 16/12 21:22 · sessao cbfccd9ea728 · COBPARC-FUROS-LEITOR-PARCIAL · leitura · origem=Code
 
@@ -761,57 +807,4 @@ arquivos:
 - app/core/tests/test_haiku_cirurgico.py:93
 - app/ponto/tests/test_a6_vigia_familia_ausencia.py:124
 
-## 16/12 20:27 · sessao 72555908f616 · ACORDA-NA-PORTA-USO · leitura · origem=Code
-
-RESUMO: vermelho | proximo: puxar a cura do executor em fatia da SELOS-DE-HOST-VERMELHOS-NO-MAIN | onde: bin/suite_impacto_host.sh:55
-
-**Dono.** A LEI-AKITA 6 manda tratar o bloqueio agora. A origem é a bateria de host, e o desenho já registrado para a **SELOS-DE-HOST-VERMELHOS-NO-MAIN** manda provar máquina viva na raiz viva e árvore candidata na jaula, com um executor. Recomendo reabrir essa obra em fatia própria. A ACORDA depende da cura e seu recorte excluiu mexer no executor. O aval geral venceu em 15/12 às 07:15. O 0612-2210 cobre dois testes nominais e o aval do B3 cobria uma árvore específica. [CLAUDE.md:24] [app/docs/RELATO.md:17] [app/docs/RELATO.md:5552] [app/docs/BACKLOG.md:3323] [app/docs/PROMPTS.md:3613] [app/docs/PROMPTS.md:3614] [app/docs/PROMPTS.md:3905] [nao verificado]
-
-**Cura mínima.** Recomendo **(c)**. No próprio `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh`, explicitar os modos mundo e árvore, mantendo o juiz `_proibidos` compartilhado com o caso 4 e a execução direta completa. Em `bin/suite_impacto_host.sh`, o portão roda o caso 1 da **main confiável** fora da jaula, roda os casos 2–4 da candidata dentro e fecha com os dois resultados. Consulta falha ou vazia segue `NAO MEDIDO` e bloqueia. O portão conserva o rc fora da jaula, o glob continua inteiro e a candidata fica sem Docker. **(a)** preserva a medição, mas transportar o dado é dispensável. **(b)** exige ligar o selo às portas que o devem rodar, pois o pre-push atual só chama selos nominais. A cura proposta fica **fora da pétrea**. Incluir a medida no `bin/pre-push.sh` entraria na pétrea. [bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:30] [bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:38] [bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:89] [bin/suite_impacto_host.sh:10] [bin/suite_impacto_host.sh:55] [bin/pre-push.sh:12] [bin/codex_pergunta.sh:293] [CLAUDE.md:293]
-
-**Outros selos com dependência viva na cópia**
-
-| Selo | Quando a jaula tira o recurso |
-|---|---|
-| `test_inventario_pessoal_no_commit.sh` | Docker e rede do container. Sem o `run`, falta o `OK` e sai 1. Sem guarda de disponibilidade. [bin/tests/test_inventario_pessoal_no_commit.sh:20] [bin/tests/test_inventario_pessoal_no_commit.sh:31] |
-| `test_publicacao_sem_nome.sh` | Docker e banco vivo. Sem a lista, sai 1 com `NAO PUDE MEDIR`. [bin/tests/test_publicacao_sem_nome.sh:43] |
-| `test_prepush_testa_o_commit.sh` | Cai se `staticfiles` existir e o binário Docker estiver no PATH sem daemon. Só pula o caso 3 se faltar o diretório ou o binário. [bin/tests/test_prepush_testa_o_commit.sh:82] [bin/tests/test_prepush_testa_o_commit.sh:97] |
-| `test_cpuset_de_teste.sh` | `docker ps` sem resposta deixa zero invasores. Pode sair verde com a parte viva sem medida. [bin/tests/test_cpuset_de_teste.sh:37] [bin/tests/test_cpuset_de_teste.sh:50] | [nao verificado]
-| `test_fabricante_seco.sh` | `crontab -l` ilegível dá aviso por padrão e vermelho no modo estrito. [bin/tests/test_fabricante_seco.sh:237] |
-| `test_codex_estado_evento.sh` | Pula o evento real se `systemctl --user` estiver indisponível. [bin/tests/test_codex_estado_evento.sh:99] |
-| `test_handoff_sessao.sh` | Chama handoff com `git fetch`, cujo erro é ignorado pelo script. O teste do disco usa uma raiz de fixture. [bin/tests/test_handoff_sessao.sh:173] [bin/handoff_sessao.sh:37] [bin/tests/test_disco_estado.sh:571] | [nao verificado]
-
-O anexo mostra a primeira falha. O executor para ali. O rc dos selos seguintes nessa rodada fica **[nao verificado]**. [x_volta.log:5] [bin/suite_impacto_host.sh:22]
-
-**Cobertura hoje.** Fora da jaula, a régua roda a pasta quando passa do atalho `JA VERDE`. O RELATO também registra rodadas avulsas na raiz viva. Com a cura, o caso 1 roda em cada pouso pela porta de volta e em cada volta intermediária que aciona host. Push avulso e chamada direta da suite apenas com `--motivo` seguem sem essa garantia. [bin/regua.sh:84] [bin/regua.sh:138] [app/docs/RELATO.md:4418] [bin/volta_intermediaria.sh:72] [bin/suite_impacto.py:296] [bin/suite.sh:255] [bin/pre-push.sh:16] [nao verificado]
-
-## CENSO FECHADO
-
-- **ESCRITORES** — `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh` emite a medida e `bin/suite_impacto_host.sh` fecha o rc. [bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:38] [bin/suite_impacto_host.sh:16]
-- **LEITORES** — `bin/volta_intermediaria.sh` consome saída e rc, `bin/suite_impacto.py` propaga o resultado, `bin/regua.sh` chama o selo direto e `INFRA.md` documenta o contrato. [bin/volta_intermediaria.sh:15] [bin/suite_impacto.py:301] [bin/regua.sh:138] [app/docs/INFRA.md:31]
-- **PORTAS** — `--somente-host` e inteira de pre-opus/pouso convergem em `_roda_host`. A primeira prova da cura precisa exercitar o executor novo, pois a chamada usa o da raiz. [bin/volta_intermediaria.sh:17] [bin/volta_intermediaria.sh:29] [bin/volta_intermediaria.sh:72] [nao verificado]
-- **TESTES** — Estender `bin/tests/test_suite_impacto.py`. RED com Docker falso disponível só fora, uma consulta da main e casos 2–4 da candidata na jaula. Mutante que aceita consulta vazia tem de cair. Execução da cura **[nao verificado]**. [bin/tests/test_suite_impacto.py:893] [bin/tests/test_suite_impacto.py:947] [bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:38]
-
-## 16/12 20:27 · sessao 3c3f6aa8f69d · ENTRADA-AUSENCIA-4-1612 · leitura · origem=Code
-
-RESUMO: achado 3 | proximo: registrar 1 fechamento e 3 listas ao DP | onde: app/docs/BACKLOG.md:3319
-
-Avaliei o código da cópia e os números da sonda fornecida. Correspondência com a `main`, linhas de `sonda.py` e dinheiro errado já exportado [nao verificado]. Corte de entrada em `CLAUDE.md:233`.
-
-**AUSENCIA-REJEITA-COM-IRMA-APROVADA.** Já preserva a irmã aprovada e rejeita as abertas do intervalo sem travar o grupo. Cabe aviso simples de rejeição parcial se o caso aparecer. A sonda mede a coexistência de estados. Tentativas históricas de rejeição [nao verificado]. `app/ponto/views.py:2947`, `app/ponto/services/ausencia.py:1030`.
-
-`| AUSENCIA-REJEITA-COM-IRMA-APROVADA | FECHA | 0 intervalos, 0 colabs, 0 dias tanto no recorte aprovada+aberta quanto em aprovada+rejeitada |` `app/docs/BACKLOG.md:3319`
-
-**AUSENCIA-PECA-NA-RAIZ.** A tela serve a peça da raiz. A cobrança usa estado e prazo da irmã. Rejulgamento e reabertura olham o anexo local. Cabe conferência dos dois históricos pelo DP. A sonda mede diretamente a fila atual. Cobrança indevida no histórico [nao verificado]. `app/ponto/views.py:2216`, `app/ponto/services/ausencia.py:1358`, `app/ponto/services/ausencia.py:804`, `app/ponto/services/ausencia.py:1499`.
-
-`| AUSENCIA-PECA-NA-RAIZ | LISTA AO DP | Hoje 0 intervalos, 0 colabs, 0 dias. Qualquer estado: 2 intervalos, 2 colabs, 4 dias |` `app/docs/BACKLOG.md:3320`
-
-**AUSENCIA-REENVIO-ANEXO-NO-FATO-CERTO.** A API encontra o mesmo fato por colab, tipo e início. Depois, o anexo relê a linha sob trava e confere se falta documento, sem revalidar tipo e início. Validação de cadastro não cobre a corrida. Cabe conferir os IDs no DP. A sonda mede proximidade temporal. Edição entre os dois passos do mesmo reenvio, anexo indevido e colabs/dias dos candidatos [nao verificado]. `app/ponto/services/ausencia.py:478`, `app/api/views.py:1805`, `app/ponto/services/ausencia.py:1159`.
-
-`| AUSENCIA-REENVIO-ANEXO-NO-FATO-CERTO | LISTA AO DP | 53 anexos em 40 colabs. Edição próxima em 3/5/6/9 IDs a 1/10/60/1440 min |` `app/docs/BACKLOG.md:3321`
-
-**ABANDONO-FRONTEIRA-DO-APPLY.** O comando inteiro roda em uma transação. O TXT pode esperar até o fim se pedir a mesma trava de empresa enquanto o comando a detém. A execução declarada é ação de RH sob ordem, fora do cron. Cabe aviso ao RH para evitar rodar durante a geração do TXT. Executor real, duração do `--apply`, espera efetiva do TXT e dias afetados [nao verificado]. `app/ponto/management/commands/marcar_abandono_provisorio.py:22`, `app/ponto/services/ausencia.py:442`, `app/folha/export.py:599`, `app/folha/views.py:135`, `app/config/crons.py:1515`.
-
-`| ABANDONO-FRONTEIRA-DO-APPLY | LISTA AO DP | 152 linhas em 9 colabs, 52 datas de criação. Leitura do laço: 21,7 s, 543 varridos, 259 candidatos. Conferir o passivo e avisar o RH |` `app/docs/BACKLOG.md:3322`
-
-_3396 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3398 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
