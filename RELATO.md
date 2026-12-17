@@ -9414,6 +9414,9 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 18:19 PUXADA BO-ROTULO-TERCEIRO-VOCABULARIO c7 -> vaga Codex
 - 18:19 colhido FOLHA-ONLINE-MEDE-ANTES-1712-1815 r.rc (18:18 rc=0): vermelha; falta no aval a condicao de nenhum dinheiro exportado errado
 - 18:21 colhido RECALCULO-APAGA-APROVACAO construtor_c3/r.rc (18:20 rc=0): commit 9bb58a123; cadeia c3 no ar, 11 mutantes ao fim
+- 18:23 colhido ENTRADA-IGUAL-SAIDA-1712-1820 r.rc (18:22 rc=0): vermelha; o alcance esta certo, mas a proibicao do teto contraria a lei de 01/10 (PROMPTS:14); medindo quantas pessoas isso move
+- 18:23 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO medida_1815/r.rc (18:22 rc=0): comp 10 161 colabs com minuto diferente, comp 11 0 (5 so texto), comp 12 4; passa de 10 na comp 10, a obra nao encerra e o numero vai ao Ronald
+- 18:26 18:27 ESMERIL-DA-FABRICA espera a inteira e o pouso da SELOS n9; nada dela anda antes, a 3b ja contem a fatia 1
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.

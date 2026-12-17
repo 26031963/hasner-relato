@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 18:20** · publicado em **17/12/2026 18:21** (UTC-3)
+> Ultima resposta processada: **17/12/2026 18:22** · publicado em **17/12/2026 18:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 18:22 · sessao e13cf22fd495 · ENTRADA-IGUAL-SAIDA-1712-1820 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: decidir se a entrada recuperada é exceção ao teto da L-093 | onde: app/docs/PROMPTS.md:14
+
+**1. Alcance da entrada.** O aval fecha a pergunta do item 3 do laudo 1505. A entrada acompanha o ramo de saída que está na cópia: só 12x36 e Comercial com **turno previsto** que cruza a meia-noite, com Partido fora. A L-097 ainda manda contar a entrada a partir do marco, justamente o trecho que o corte 1505 manda emendar no pouso. A redação ampla da emenda de **saída** na L-097 não estende por si só o alcance da **entrada**. Os 9 colaboradores e 862 minutos são declarados no aval. A igualdade entre os dois alcances da sonda fica [nao verificado]. `x_aval.txt:1`, `app/docs/LEIS.md:117`, `app/docs/CORTES.md:692`, `app/docs/PROMPTS.md:3052`, `app/docs/PROMPTS.md:3087`, `app/ponto/motor_calculo_v2.py:1945`
+
+O vermelho é pelo **teto**, cujo corte de 01/10 manda contar o trabalhado real **antes da janela**, inclusive minutos bloqueados como HE. O 1820 manda excluir justamente a contribuição da antecipação ao teto. Isso muda o resultado mesmo com as batidas cruas e sem dupla contagem. A vedação de compensação da L-097 sustenta preservar o julgamento das pontas. Para excluir o minuto também do teto, a emenda precisa explicitar a exceção ao corte de 01/10. `x_aval.txt:1`, `app/docs/LEIS.md:113`, `app/docs/LEIS.md:117`, `app/docs/PROMPTS.md:14`, `app/ponto/tests/test_l093_trabalhado_real.py:52`
+
+**2. Alcance do `!` do 1505.** O item (3) cobre o recorte e os sítios em que se prova o mesmo efeito. O limite é a propagação direta da entrada de trabalho separada da entrada da HE. `app/docs/CORTES.md:692`, `CLAUDE.md:119`, `CLAUDE.md:189`
+
+| Sítio | Veredito |
+|---|---|
+| `janela_he.entrada_efetiva` e `MotorBase._entrada_efetiva` | **Coberto.** A primeira é a âncora literal. A segunda entrega seu marco e sua sobra ao motor e mantém o aviso de teto de cadastro. `app/docs/CORTES.md:692`, `app/ponto/janela_he.py:107`, `app/ponto/motor_calculo_v2.py:1885` |
+| `_janela_do_par` e o predicado hoje em `_saida_efetiva` | **Coberto** para compartilhar o alcance e entregar as duas geometrias. O par já lê a janela uma vez e compõe as duas pontas. `app/ponto/motor_calculo_v2.py:1944`, `app/ponto/motor_calculo_v2.py:1965` |
+| Contas do **12x36** e do **Comercial** | **Cobertas.** Hoje cada uma usa o mesmo `e` no trabalho e na base. Separar essas entradas exige ajustar duração, interseção da pausa e carimbo que alimenta o noturno. `app/ponto/motor_calculo_v2.py:3053`, `app/ponto/motor_calculo_v2.py:3094`, `app/ponto/motor_calculo_v2.py:3509`, `app/ponto/motor_calculo_v2.py:3551` |
+| Porta da base, `_gravar_base_da_he` e `_escrever_base_da_he` | **Coberta.** Hoje só materializa uma base distinta quando muda a saída. Uma entrada distinta também precisa publicar a base pela mesma porta. `app/ponto/motor_calculo_v2.py:242`, `app/ponto/motor_calculo_v2.py:1976`, `app/ponto/motor_calculo_v2.py:1987` |
+| Leitores diretos da base | **Cobertos** para consumir o mesmo fato. O leitor numérico, a dobra e a soma diária/semanal já recebem os minutos pela base. O split noturno, os segmentos e as pontas do oráculo, a releitura por período e o transporte do crédito de par fechado para o aberto precisam respeitar o novo limite inicial onde leem a geometria. `app/ponto/motor_calculo_v2.py:281`, `app/ponto/motor_calculo_v2.py:1138`, `app/ponto/motor_calculo_v2.py:2002`, `app/ponto/motor_calculo_v2.py:2841`, `app/ponto/motor_calculo_v2.py:3625`, `app/ponto/calculador/alimentacao.py:123`, `app/ponto/calculador/alimentacao.py:169`, `app/ponto/calculador/periodo.py:759` |
+| Alterar a regra do teto, o pareamento/D+1 ou a política de pausa | **Fora** da cláusula de mesmo efeito. O teto é uma conta distinta. Dia/pareamento e política da pausa têm donos próprios. `app/docs/CORTES.md:689`, `app/docs/CORTES.md:692`, `app/docs/BACKLOG.md:2537`, `app/docs/BACKLOG.md:2900`, `app/ponto/motor_calculo_v2.py:1334` |
+
+**3. Menor cura.** Usar um único predicado com `com_base_da_he`, a flag de classe e `turno_cruza_meia_noite(hi, hf)`, sobre a janela já resolvida em `_janela_do_par`. Aproveitar o limite que `_entrada_efetiva` já calcula como início da base. Quando o predicado vale e há recorte, a batida vira a entrada de trabalho. A base é a interseção do par efetivo com os dois limites de HE, vazia se eles se encontram ou se invertem. Trabalho e noturno leem o par efetivo, cada faixa desconta só a pausa julgada que a intercepta, e a porta existente publica os minutos e as pontas da base. Piso, extra declarada, autorização e aviso de cadastro seguem pela régua que já os resolve. A pendência continua visível pelo mesmo caminho da saída preservada, independente do riscado. `app/escala/servico_jornada.py:104`, `app/ponto/janela_he.py:126`, `app/ponto/janela_he.py:244`, `app/ponto/janela_he.py:309`, `app/ponto/motor_calculo_v2.py:1875`, `app/ponto/motor_calculo_v2.py:1944`, `app/ponto/motor_calculo_v2.py:1965`, `app/ponto/motor_calculo_v2.py:1976`, `app/ponto/motor_calculo_v2.py:3061`
+
+Partido chama sem `com_base_da_he`. Plantão reaproveita o cálculo do 12x36 e Intermitente o herda, ambos com a flag desligada. Os três seguem pelo recorte que já usam. `app/ponto/motor_calculo_v2.py:3198`, `app/ponto/motor_calculo_v2.py:3809`, `app/ponto/motor_calculo_v2.py:3833`, `app/ponto/motor_calculo_v2.py:3868`, `app/ponto/motor_calculo_v2.py:3877`
+
+**4. Pontualidade.** Hoje `entrada` e `saida` cruas entram na tolerância contra os marcos. O `e` efetivo também entra antes, na consulta do dia dos marcos e no teste de distância à entrada prevista. A cura deve deixar o julgamento de atraso e antecipada nas batidas cruas e nos marcos da jornada, sem alimentar essas decisões com a nova entrada de trabalho ou com a entrada da base da HE. `app/ponto/motor_calculo_v2.py:2306`, `app/ponto/motor_calculo_v2.py:2350`, `app/ponto/motor_calculo_v2.py:2470`, `app/ponto/motor_calculo_v2.py:3600`, `app/ponto/motor_calculo_v2.py:3851`
+
+Hoje o teto lê `_previsto_do_dia`, soma `minutos_atraso` e `minutos_saida_antecipada` e limita o total a `max(0, previsto − Σ(trabalhados + fora_janela))`, com rateio proporcional. Pela instrução do 1820, `minutos_trabalhados` ganha a antecipação líquida, `minutos_fora_janela` deixa de somar esse trecho recuperado, e **o insumo de trabalho do teto também precisa excluir essa antecipação líquida**, inclusive no oráculo que chama o mesmo teto. Só transferir os minutos de um campo ao outro preserva a compensação que já existe. Exemplo deduzido do código, sem pausa: previsto 23h–05h, batidas 22h30–04h30. Hoje são `330 + 30`, teto zero. A mera transferência dá `360 + 0`, também zero. Pela exceção pedida, o teto lê 330 e permite os 30 minutos de saída antecipada. Esse é o RED que distingue as duas regras. `app/docs/PROMPTS.md:14`, `app/ponto/motor_calculo_v2.py:1318`, `app/ponto/motor_calculo_v2.py:1334`, `app/ponto/calculador/alimentacao.py:596`, `app/ponto/calculador/regras.py:281`
+
+**5. Comp 11.** O CORTES registra a 11 como já paga em 03/12. O 1505 prescreve o TXT pelo fluxo vigente e uma lista de diferenças ao DP. A exportação vigente da 11 por empresa fica [nao verificado]. O código resolve isso por `competencia_entregue`, a partir do TXT vigente de cada empresa. `app/docs/CORTES.md:673`, `app/docs/CORTES.md:692`, `app/folha/export.py:668`
+
+Depois do pouso, o botão e o comando de recálculo chegam ao escritor mensal. Batida, célula e decisão de HE também chegam a ele por `recalcular_por_evento`, inclusive em competência passada. A emissão ou reemissão do TXT reapura em memória e registra a exportação pela sua própria porta. `app/ponto/views.py:1276`, `app/ponto/management/commands/recalcular_fechamento.py:130`, `app/ponto/registro_batida.py:261`, `app/ponto/portas/celula.py:1396`, `app/ponto/portas/he.py:250`, `app/ponto/services/fechamento.py:2195`, `app/folha/views.py:181`, `app/folha/views.py:266`
+
+Existe mecanismo para proteger o **gravado** por todas essas entradas no escritor: `GUARDA_COMPETENCIA` combinada com exportação vigente. A tabela só contém **09/2026**. Para a 11, o fluxo genérico apenas registra a passagem por exportada e segue pela L-113. O horizonte de `versao_para` é reaproveitável para manter a regra anterior na 11 pelo dia julgado, mas hoje não seleciona a regra da janela de HE. Horizonte preserva a régua. A guarda é que veta a escrita. Antes do pouso, a proteção exigida pelo aval precisa ser demonstrada no evento e no caminho do TXT. `app/docs/LEIS.md:147`, `app/docs/LEIS.md:161`, `app/ponto/services/fechamento.py:39`, `app/ponto/services/fechamento.py:720`, `app/ponto/services/fechamento.py:747`, `app/ponto/services/cartorio.py:284`, `app/ponto/motor_calculo_v2.py:1564`
+
+**6. Construção e pouso.** A INTERVALO é dona da pausa julgada que alimenta o laço mensal, as contas do par e a releitura. Seu escopo foi refeito sem a PAR e o construtor espera a medida da 11, incluindo o controle 540/0/540. A MOTOR-LE-O-TURNO é dona do par e do dia julgado, incluindo D+1. Seu escopo também foi refeito sem a PAR. O BACKLOG corrige a frase do item (5) do 1505: a PAR encerrou sem pouso e deixou de travá-la. O sítio `:2691` pertence à VAO-DA-JORNADA-JUIZ. `app/docs/CORTES.md:688`, `app/docs/CORTES.md:689`, `app/docs/BACKLOG.md:2900`, `app/docs/BACKLOG.md:2537`, `app/docs/PROMPTS.md:3609`, `app/ponto/motor_calculo_v2.py:2742`, `app/ponto/calculador/periodo.py:751`
+
+A ordem escrita põe **INTERVALO antes de MOTOR-LE-O-TURNO** e deixa a fatia 1820 sem posição expressa entre elas. O encaixe técnico que proponho é **INTERVALO → entrada do NOTURNO → MOTOR-LE-O-TURNO** para os diffs que se sobrepõem. Construir a entrada sobre a pausa já assentada, depois da decisão sobre o teto, e reconferir a MOTOR sobre essa base. Leitura e RED podem adiantar enquanto isso. O `!` anterior de `2663–2690` tinha condição expressa de pouso do comboio e precisa ser conferido no escopo reapontado antes de editar esse trecho. Cada pouso da mão única passa por verificador e opus final. `app/docs/BACKLOG.md:9`, `app/docs/CORTES.md:689`, `app/docs/PROMPTS.md:3787`, `CLAUDE.md:159`, `CLAUDE.md:171`, `CLAUDE.md:208`
 
 ## 17/12 18:20 · sessao 9118b2052441 · RECALCULO-APAGA-APROVACAO · construtor · origem=Code
 
@@ -2157,35 +2194,4 @@ x_3 dá a interseção por arquivo. A tabela indica o ponto de composição que 
 
 [truncado em 20000 de 32752 caracteres]
 
-## 17/12 17:44 · sessao 785521486f87 · ESMERIL-DA-FABRICA · leitura · origem=Code
-
-RESUMO: vermelho | proximo: devolver ao chat a excecao do RED-CERTO e trocar “uma vez por obra” por “uma vez por arvore candidata ao portao final” | onde: .claude/skills/codex-e-agentes/SKILL.md:23
-
-**1. O que diverge no aval**
-
-| Regra viva | Efeito de `x_1` |
-|---|---|
-| **PRINCIPIO** exige mutante em mão única, concorrência, schema e multi-tenant, e deixa os demais casos a critério. `CLAUDE.md:171–174`, `app/docs/CORTES.md:652–653`, `app/docs/LEIS.md:224` | **Muda de momento.** A exigência do portão continua. A expressão “sem mutante” nas voltas intermediárias conflita com o RED-CERTO. `x_1_aval.txt:1`, `.claude/skills/codex-e-agentes/SKILL.md:22–23` |
-| **RED-CERTO do construtor** exige que a sessão confira o motivo certo do RED **e o mutante da regra**. Cada teste novo precisa falhar quando o mutante retira a regra. `.claude/skills/codex-e-agentes/SKILL.md:21–23`, `bin/codex_pergunta.sh:897`, `app/docs/LEIS.md:149` | **Contradiz o literal.** “Roda RED-CERTO […] sem mutante” só fecha se a dispensa atingir a bateria completa e a volta conservar o mutante da regra. `x_1_aval.txt:1`, `.claude/skills/codex-e-agentes/SKILL.md:22–23` |
-| **Mão dupla** homologa com RED-CERTO + mutantes + inteira + verificador Codex. `CLAUDE.md:306–307`, `.claude/skills/cura-e-selos/SKILL.md:55–57` | **Continua igual na homologação.** A frase de `x_1` que vincula a bateria à abertura do opus final precisa alcançar também a homologação de mão dupla, cujo verificador final é o Codex. `x_1_aval.txt:1`, `CLAUDE.md:306–307` |
-| **MODO-COMUM** exige selo que morde mutante para fechar a obra de estrutura. A L-070 exige caso que morde para selo com mock ou sobre a saída. `.claude/skills/cura-e-selos/SKILL.md:66`, `app/docs/LEIS.md:99` | **Continuam iguais.** Também seguem as exigências nominais de cada fatia. Os cortes F2–F9, por exemplo, exigem mordida já para o RED entrar no brief. `app/docs/CORTES.md:532`, `:588`, `:591`, `:604`, `:624`, `:632`. Os nove mutantes da L-129 aparecem como evidência do selo. `app/docs/LEIS.md:151` |
-
-**2. Âncora única.** O rito escrito de todo recorte mora em **VOLTA DO MEIO**, `CLAUDE.md:146–150`. A skill `suite-e-pistas` documenta a chamada e o escopo da suite. O laço da bateria por recorte aparece no lançador da sessão mostrado no anexo. `.claude/skills/suite-e-pistas/SKILL.md:20–24`, `x_2_recorte_de_hoje.txt:3–13`
-
-Frase proposta, após `CLAUDE.md:149`:
-
-> Nas cadeias novas, inclusive de obras em curso, cada recorte roda o RED-CERTO com o mutante da regra e os testes da fatia, e a bateria completa roda uma vez por arvore candidata ao portao final, depois do verificador sem bloqueio e antes da inteira. [nao verificado]
-
-**3. Pétrea e construtor.** `CLAUDE.md` é pétrea pela tag `p_claudemd`. Hoje o wrapper ainda recusa esse diff ao Codex. O Opus constrói as obras do rito antigo. Para esta fatia nova, o Codex é o construtor previsto **depois do pouso do wrapper**, que é pré-requisito. O diff exige opus final completo e `APROVA-DIFF` antes do merge. `bin/codex_pergunta.sh:285`, `CLAUDE.md:294–305`, `app/docs/BACKLOG.md:2963`
-
-**4. Ordem, sobrevivente e nova árvore.**
-
-- A volta do meio vem antes do verificador e da inteira. O RED-CERTO mantém a mordida nessa volta. No portão de mão única, a ordem proposta para a **bateria completa** é verificador sem bloqueio → mutantes → inteira verde → opus final. A L-126 já põe mutantes antes da inteira, e `cura-e-selos` exige a inteira verde antes do opus. O encadeamento **documentado** de `--encadeia` é diferente, `red → mutantes → inteira → verificador` opcional, com verificador automático só em mão dupla. O executor segue a ordem do plano recebido. `CLAUDE.md:146–149`, `app/docs/LEIS.md:149`, `.claude/skills/cura-e-selos/SKILL.md:38–51`, `bin/acorda.py:4–14`, `:85–105`
-- `x_3` exige o resumo do verificador sem bloqueio, mas pode abrir a inteira sem prova dos mutantes. `x_2` pode gravar `rc=0 mutantes_vivos=1`, pois `rc` vem da candidata. **Sobreviveu, volta ao construtor para corrigir o teste ou a cura e verificar de novo**, antes de liberar o portão. `x_3_inteira_de_hoje.txt:4–7`, `x_2_recorte_de_hoje.txt:3–13`, `CLAUDE.md:162–164`, `.claude/skills/cura-e-selos/SKILL.md:38–51`
-- **Mudou a árvore após o opus, roda de novo.** A reprovação reabre a verificação, a inteira verde precisa ser da árvore da obra e a aprovação final é do diff que pousa. “Uma vez por obra” não comporta essa segunda execução no literal de `x_1`. `.claude/skills/cura-e-selos/SKILL.md:50–51`, `.claude/skills/codex-e-agentes/SKILL.md:29–32`, `x_1_aval.txt:1`
-
-**5. O que a volta deixa escapar.** Ruff, testes de impacto, contratos estruturais e selos de host quando cabíveis exercitam a candidata. Sem a bateria, a volta deixa de provar que os testes acusam cada regressão simulada por ela. O RED-CERTO cobre a mordida do teste novo contra o mutante da sua regra, pelo motivo certo. A bateria ainda precisa provar as outras mordidas. No anexo, `x_2` registra as falhas, mas seu critério automático aceita qualquer linha `FAILED (` como mordida. `bin/volta_intermediaria.sh:2–6`, `.claude/skills/suite-e-pistas/SKILL.md:20–23`, `.claude/skills/codex-e-agentes/SKILL.md:22–23`, `x_2_recorte_de_hoje.txt:8–10`
-
-A base de 458 é a contagem declarada no aval. A execução efetiva dos lançadores e a contagem de 24 h depois ficam **[nao verificado]**. `x_1_aval.txt:1`
-
-_3917 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3918 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
