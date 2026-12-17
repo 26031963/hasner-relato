@@ -1,7 +1,113 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 13:12** · publicado em **17/12/2026 13:12** (UTC-3)
+> Ultima resposta processada: **17/12/2026 13:23** · publicado em **17/12/2026 13:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 13:23 · sessao b7740c4b6189 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: vermelho | proximo: retirar do item 4 a espera pelo pouso da O10-D e reconferir | onde: x_texto_corrigido.md:6 [nao verificado]
+
+1. **A divergência da conferência 1 foi corrigida.** O item 5 manda corrigir e registrar `DECIDIDO PELA LEI` quando a lei escrita responde. Ao Ronald sobe a lacuna real, com números, duas opções e seus custos. O texto, porém, restringe o literal ao condicionar o commit da ORDEM VIVA ao pouso da O10-D. `x_conferencia_1.md:3`, `x_texto_corrigido.md:6–7`, `x_aval.txt:1`, `CLAUDE.md:218–225` [nao verificado]
+
+2. **A nova espera contraria a regra de que o `!` estaciona a própria obra e a fila independente segue.** A cópia registra a O10-D à espera do `!` de escala. O juiz da ORDEM VIVA verifica o marcador e o bloco RAIAS no `HEAD`, e o `APROVA-DIFF` exclui `app/docs/` do cálculo. A alegada exigência operacional de manter a `main` parada fica [nao verificado]. `CLAUDE.md:188–193`, `app/docs/RELATO.md:2`, `bin/rc_sem_colher.py:828–856`, `bin/disjuntor.py:2568–2589`
+
+**Nota.** Linha em `OBRAS`, marcador e bloco RAIAS podem entrar juntos no commit do marco, conforme a L-106. O pronto posterior às 13:20 e os três jobs vivos ficam [nao verificado]. `app/docs/LEIS.md:134`, `app/docs/CORTES.md:51`, `x_texto_corrigido.md:8`, `x_vivo.txt:1`
+
+## 17/12 13:21 · sessao a175322f8401 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir a cláusula de retorno ao chat e reconferir o aval | onde: CLAUDE.md:218
+
+**Divergência do literal.** A frase “divergencia volta ao chat” é ampla demais. Quando a lei escrita resolve a divergência, o Code corrige, registra `DECIDIDO PELA LEI … | contestavel` e segue. Ao Ronald sobe a lacuna real, com duas opções e seus custos. A conferência do corte da PETREA aplicou essa mesma regra à mesma frase. Se `AVAL-CONFERIDO` for exigível, o texto corrigido precisa de reconferência verde e recibo válido antes do construtor. `x_aval.txt:1`, `CLAUDE.md:218–225`, `app/docs/RELATO.md:8174–8177`
+
+1. **A trava `medida_h1` venceu.** Os dois `PROXIMO` de 05:57 apontam para o mesmo recibo, que saiu às 06:53:19 com `rc=0`, 140 selos medidos e 9 vermelhos. A coleta informa `77853afbf` no ar e registra o primeiro disparo às 12:55:01. Isso libera **voltas novas sobre a main**. A ordem de pouso é **ESMERIL fatia 1 → PETREA wrapper → fatias seguintes**, com inteira verde, Opus final e `APROVA-DIFF` da árvore de cada pouso. O RELATO identifica `d05ecd889` como a cura dos selos. O conteúdo das junções, o verde das novas voltas e os recibos finais ficam [nao verificado]. `x_vivo.txt:10–28`, `x_vivo.txt:30–35`, `app/docs/RELATO.md:8171–8172`, `app/docs/PROMPTS.md:3940`, `CLAUDE.md:301–307`, `.claude/skills/raias-e-pouso/SKILL.md:41–49`
+
+2. **A fatia 2 da 3b pode ser construída sobre `main + fatia 1`.** A fatia 1 da ESMERIL ocupa o primeiro degrau do V3. A próxima é **vez, falha e morte**, em vaga livre depois de atender a prioridade da PAR. A espera pelo pouso da ACORDA na última coluna deve sair no mesmo ato. Na cópia ela está em `3367` e na coleta em `3370`, mero deslocamento. O Codex pode escrever `bin/acorda.py` e `bin/rc_sem_colher.py`. A guarda atual recusa `bin/tests/test_rc_sem_colher.sh` porque ele nomeia o disjuntor e o wrapper. O juiz lê o texto da candidata **e** da base, então retirar a menção da candidata sozinho não libera o selo. Ele segue pelo rito pétreo, com Opus enquanto vigorar a guarda atual. `x_aval.txt:1`, `x_aval_3b_v3.txt:1`, `x_vivo.txt:3`, `app/docs/BACKLOG.md:3367`, `app/docs/PROMPTS.md:3933–3934`, `bin/tests/test_rc_sem_colher.sh:2–14`, `bin/codex_pergunta.sh:293–302`, `bin/codex_pergunta.sh:347–357`, `CLAUDE.md:297–305`
+
+3. **O runner cabe no corte em cópia.** O item 3 substitui a restrição de **só leitura em sombra** do item 5 do 1825 pela construção em sombra. O arquivo novo e o comparador que recebe o caminho do wrapper ficam em cópias isoladas, com insumos controlados e sem chamador vivo. O corte autoriza esse ensaio dentro da moratória. A proteção da L-111 exige que o runner fique fora da árvore viva, mesmo sem chamador de produção. Wrapper, disjuntor e `bin/` vivo ficam intocados. A troca depende de novo aval do Ronald. `x_aval_1825.txt:1`, `x_aval.txt:1`, `app/docs/PROMPTS.md:3502`, `app/docs/PROMPTS.md:3553`, `app/docs/LEIS.md:139`, `bin/codex_pergunta.sh:293–302`
+
+4. **A ORDEM VIVA precisa fechar num único commit.** A reescrita inteira deve trazer uma linha aberta `| <ID da nova ordem> | … |` dentro de `OBRAS`, mover `<!-- ORDEM-VIVA-TOPO: <ID> -->` para esse ID e publicar `<!-- RAIAS <ID>: PRODUTO=…;SOBRA=…;INSTRUMENTO=…;PAREI=… -->` com o mesmo carimbo. Use IDs separados por vírgulas, com ESMERIL e PETREA em `INSTRUMENTO` na ordem de pouso e PAR com a primeira vaga. As fichas atuais das duas obras estão depois de `OBRAS:FIM`. O hook exige que o **alvo do marcador** esteja dentro do bloco e andável. O juiz das raias exige marcador válido na árvore e no `HEAD` e compara o comentário RAIAS inteiro com o do `HEAD`. Cada raia toma o primeiro ID que ainda conta como cabeça, inclusive um ID sem ficha no bloco. `x_aval.txt:1`, `app/docs/BACKLOG.md:8–9`, `app/docs/BACKLOG.md:2958`, `app/docs/BACKLOG.md:3355`, `app/docs/BACKLOG.md:3367`, `bin/hook_stop_fila1.py:266–285`, `bin/rc_sem_colher.py:679–698`, `bin/rc_sem_colher.py:717–725`, `bin/rc_sem_colher.py:828–871`
+
+5. **O pronto do aval fica [nao verificado].** A coleta é de 13:18. O corte pede `PROXIMO` das duas obras com passo posterior às 13:20 e job vivo de cada uma das três fatias no `vercode`. O disparo da ACORDA é evidência para a retomada, e o pronto do V3 ainda pede `LANCADO > 0` da própria volta, inclusive em mão única, mais a medida antes/depois. Fora da cláusula de retorno ao chat, os itens 1 a 4 cabem na lei escrita com os limites acima. `x_vivo.txt:1`, `x_vivo.txt:22–24`, `x_aval.txt:1`, `x_aval_3b_v3.txt:1`, `.claude/skills/raias-e-pouso/SKILL.md:67–72`
+
+## 17/12 13:20 · sessao b2e371a4626c · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code roda os 11 casos ORM e o Ruff para certificação com o opus | onde: chamados/tests/test_saida_noturna_c56_ancora.py:210
+
+| Casos | Defeito | Causa | Cura |
+|---|---|---|---|
+| Ausência, decisão seguida de edição | Teste | O teste observava `invalidar_fechamento`. O ato agora chama `recalcular_por_evento`. `ponto/services/ausencia.py:232` | Exige uma chamada por ato, com o colaborador, a competência e o modo de invalidação esperados. `ponto/tests/test_lost_update_ausencia.py:140` |
+| Ausência, edição seguida de decisão | Teste | A porta recebe os fins das competências tocadas pelo intervalo relido. `ponto/services/ausencia.py:221` | O intervalo cruza o corte. O teste exige a derivação nos dois dias e uma chamada que leve as duas competências do colaborador. `ponto/tests/test_lost_update_ausencia.py:175` |
+| Falha no teto, porta genérica, INSS e anexo homônimo — 3 casos | Teste | O seletor exigia um filtro por `derivado_em` que saiu da leitura do teto. `ponto/services/ausencia.py:180` | A injeção intercepta o `SELECT` atual depois de confirmar o INSERT e o upload. Os três casos continuam exigindo SQLSTATE `22012` e conferindo o rollback. `ponto/tests/test_lost_update_ausencia_c10.py:35` |
+| Trava do mensal exportado | Teste | A trava é adquirida no `atomic` externo da escrita. Nesse nível, a pilha de savepoints é vazia. `ponto/services/fechamento.py:1133`, `ponto/services/fechamento.py:1219` | Semeia um mensal existente e exige a releitura travada antes da escrita, dentro do mesmo bloco atômico. `ponto/tests/test_regen_previsto_exato_orm.py:114` |
+| Geração e sincronização da foto de folgas — 2 casos | Teste | A ordem adotada é Empresa → Colaborador → Vínculo. `folha/export.py:601`, `ponto/services/fechamento.py:2647`, `escala/folgas.py:185` | Os dois testes cobram essa ordem no SQL. A sincronização também continua cobrando a trava da célula antes da relavra. `escala/tests/test_gerador_folgas.py:65`, `escala/tests/test_gerador_folgas.py:102` |
+| A4 da âncora | Teste | O mensal da fixture tinha somente o carimbo de aprovação. O44 permite o toque nesse estado. O registro administrativo aplica a guarda às competências do recorte com TXT vigente. `chamados/services/validacao.py:213`, `ponto/registro_batida.py:205`, `ponto/services/fechamento.py:1990` | A fixture grava um TXT vigente e põe a competência do teste sob guarda. Continua exigindo `COMPETENCIA_APROVADA`, validação preservada e pergunta corrigível, e passa a conferir a ausência da batida. `chamados/tests/test_saida_noturna_c56_ancora.py:112`, `chamados/tests/test_saida_noturna_c56_ancora.py:210` |
+| Enxerto do backfill — 2 casos | Teste | `_executar_dia` passou para um `atomic` interno ao bloco que contém o veto. `chamados/management/commands/backfill_fio_morto_e4b.py:504`, `chamados/management/commands/backfill_fio_morto_e4b.py:531` | O localizador reconhece a chamada aninhada e continua exigindo exatamente um ponto de enxerto. `chamados/tests/e4b_c4_verificar.py:46` |
+| Ajuda do intervalo e smoke do sábado — 2 casos | Teste | A edição exige o dia do ato. `escala/services/cadastro_tipo.py:307` | As duas edições passam o dia explicitamente. `escala/tests/test_o235_ajuda_do_intervalo.py:39`, `escala/tests/test_smoke_clique_wizard_preview.py:220` |
+| `test_ruff_zero` — 6 apontamentos | Teste/sonda | A função da sonda capturava variáveis do laço, e o teste de cadastro tinha um import ocioso. `ponto/tests/folha_c89_sonda.py:402`, `ponto/tests/test_cadastro_futuro_sem_banco.py:24` | Cada ato captura os dados do próprio feriado. O import saiu. `ponto/tests/folha_c89_sonda.py:402`, `ponto/tests/test_cadastro_futuro_sem_banco.py:24` |
+
+**RED-CERTO.** Reproduzi os dois vermelhos do localizador em memória. Com a cura, o mutante que troca `if guardada` por `if False` chega à asserção `dia de competencia entregue entrou no ato`. Duplicar o par consulta/veto aciona a exigência de ponto único. Os 61 ensaios focados sem banco, os 48 selos e o preflight passaram. Quatro ensaios adicionais do C7 pararam no import de `django.db`. Os 11 casos ORM do anexo e o Ruff ficam [nao verificado]. `chamados/tests/e4b_c4_verificar.py:65`, `chamados/tests/e4b_c4_verificar.py:135`, `chamados/tests/e4b_c4_verificar.py:266`, `chamados/tests/test_e4b_c4_orm_protocolo.py:182`, `ponto/tests/test_cadastro_futuro_sem_banco.py:336`, `chamados/tests/test_e4b_c4v14_memoria.py:51`
+
+**Quem mais lê.** O ensaio ORM de backfill usa o mesmo enxerto. O A2 da âncora compartilha a fixture de entrega com o A4. O executor da sonda consome os atos de feriado, e o contrato do esmeril lê os arquivos ajustados para Ruff. `chamados/tests/test_e4_backfill.py:239`, `chamados/tests/test_saida_noturna_c56_ancora.py:159`, `ponto/tests/folha_c89_sonda.py:469`, `core/tests/test_contract_esmeril.py:22`
+
+## 17/12 13:19 · sessao ce4b758d5f70 · WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar a suíte Django e os três REDs, Opus verificar | onde: app/colaboradores/tests/test_fase_12x36_tela.py:119
+
+Diff nos quatro arquivos do brief, com `HEAD` em `d773334968720de51cf098962ba33e2e6504dc9f`. A compilação Python, `git diff --check` e os três `git apply --check` passaram. Suíte Django e REDs de ponta a ponta [nao verificado]. `app/escala/services/fase_na_tela.py:244` · `app/colaboradores/views.py:248` · `app/colaboradores/tests/test_fase_12x36_tela.py:119` · `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:251`
+
+- **Zero.** Com `data_fim` preenchida, `dias_que_mudam` fica `None`. A docstring explica que Salvar pode limpar o fim e estender a cobertura com a mesma paridade. O teste exige o aviso no controle sem fim e, após preencher o fim, exige que a prévia omita o aviso e que o POST limpe o fim e grave o plantão de 16/10. `app/escala/services/fase_na_tela.py:217` · `app/colaboradores/services/vinculo.py:296` · `app/colaboradores/tests/test_fase_12x36_tela.py:135`
+- **Dia.** Salvar folgas usa uma leitura de `timezone.localdate()` para o histórico e os dois meses. O painel usa a mesma fonte de data que a cópia. O teste compara as datas renderizadas com as duas fotos persistidas e exige dezembro de 2026 e janeiro de 2027. `app/colaboradores/views.py:248` · `app/colaboradores/views.py:287` · `app/colaboradores/services/vinculo.py:181` · `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:288`
+- **Fuso.** A configuração do Django define `America/Sao_Paulo`. Em processos com `tzset`, `Settings.__init__` aplica esse fuso por `os.environ["TZ"] = self.TIME_ZONE` e `time.tzset()` em `django/conf/__init__.py`. Numeração dessas linhas e fuso efetivo em produção [nao verificado]. O teste desloca o processo para UTC e confirma 01/01 no processo enquanto o Django ainda vê 31/12. `app/config/settings/base.py:94` · `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:253`
+
+### Mutantes independentes
+
+**Sem a guarda do fim.** A sonda isolada devolveu zero na base e no mutante. No teste Django, o RED esperado é a prévia afirmar zero apesar do plantão de 16/10 gravado pelo POST. `app/colaboradores/tests/test_fase_12x36_tela.py:153`
+
+```diff
+--- a/app/escala/services/fase_na_tela.py
++++ b/app/escala/services/fase_na_tela.py
+@@ -241,7 +241,6 @@
+         lote = plantoes_atuais if plantoes_atuais is not None else plantoes_do_vinculo_no_mes(ec_atual, mes, ano)
+         plantao = {d for d in dias_mes if d in (lote if desde and d < desde else novo_mes)}
+         if (ec_atual is not None and ec_atual.ativa and te.pk == ec_atual.tipo_escala_id
+-                and ec_atual.data_fim is None
+                 and desde is not None and desde >= ec_atual.data_inicio
+                 and not lote.tem_foto
+                 and (not te.folga_calendario_padrao_id
+```
+
+**Salvar folgas volta ao relógio do processo.** A sonda isolada selecionou janeiro e fevereiro nesse caminho. O RED esperado é a foto de Salvar folgas divergir da cópia. `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:292`
+
+```diff
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -245,7 +245,8 @@
+     from colaboradores.services.vinculo import trocar_calendario_de_folga
+     trocar_calendario_de_folga(ec, cal, autor=request.user, motivo='tela do vinculo (escala-folgas)')
+     from colaboradores.services.historico_vinculo import registrar_mudanca  # HX-HISTORICO-ESCALA
+-    hoje = timezone.localdate()
++    from datetime import date
++    hoje = date.today()
+     registrar_mudanca(ec.colaborador, 'folgas', _folga_antes, str(cal) if cal else 'padrao do template',
+                       hoje, autor=request.user)
+     prox_ano, prox_mes = (hoje.year + 1, 1) if hoje.month == 12 else (hoje.year, hoje.month + 1)
+```
+
+**Painel volta ao relógio do processo.** A sonda isolada selecionou janeiro e fevereiro na projeção. O RED esperado é o painel renderizar datas diferentes das gravadas pela cópia. `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:290`
+
+```diff
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -284,7 +284,7 @@
+     # Zero persistencia: eh_dia_trabalho() usa ancora do colab quando disponivel.
+     import datetime as _dt
+     from escala.models import AgendaDia as _AgendaDia
+-    hoje = timezone.localdate()
++    hoje = _dt.date.today()
+     agenda_14d = []
+     if escala_ativa:
+         # AgendaDia tem precedencia. Indexa por data pra evitar N+1.
+```
 
 ## 17/12 13:12 · sessao 009578e35c4a · BO-PILULA-DISSONANTE-FALLBACK · construtor · origem=Code
 
@@ -1662,245 +1768,4 @@ O RED executado contra a base inteira [nao verificado]. Pelo diff, a base tinha 
 
 **Escopo entregue.** A c1 acrescentou as três cores, a legenda dos estados presentes e quatro testes. O diff ficou nos dois arquivos do brief e preservou a seleção e a ordem dos cartões, os números dos dias e a lista de furos. A c1 não incluía mudança no rodapé. A identificação independente do hash Git da cópia [nao verificado]. `x_1_diff.patch:1`, `x_2_brief.md:5`, `x_2_brief.md:18`, `x_2_brief.md:24`, `app/relatorios/furos.py:164`, `app/relatorios/furos_pdf.py:59`, `app/relatorios/furos_pdf.py:72`
 
-## 17/12 12:22 · sessao 4429f50c3442 · REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: decidir a regra de feriado local no vínculo único, medir SQL no Code e passar ao opus | onde: app/ponto/services/esmeril_espelho.py:200
-
-A1 e A6 agora leem os períodos compostos por `apurar_por_fatia`. Cada motor recebe o tipo do vínculo e a data inicial da fatia. Os limiares de 180 minutos em três datas para A1 e de 10 minutos em três ocorrências para A6 são aplicados à janela inteira. O mesmo `except` mantém A1 e A6 ausentes se a apuração falhar. `app/ponto/services/esmeril_espelho.py:79`, `app/ponto/services/esmeril_espelho.py:205`, `app/ponto/services/esmeril_espelho.py:215`
-
-**Conflito entre os itens 2 e 6.** Com um único vínculo 6x1 e um feriado municipal em 11/11, a sonda em memória deu HE de **30, 30 e 30 min** na base, com A6. A cópia, alimentada com o feriado do vínculo, deu **30, 510 e 30 min**, sem A6. Mantive a alimentação por vínculo do item 2. A igualdade exigida pelo item 6 falha nesse cenário. `app/ponto/motor_calculo_v2.py:30`, `app/ponto/motor_calculo_v2.py:3652`, `app/ponto/services/esmeril_espelho.py:200`, `app/ponto/tests/test_esmeril_regua_por_dia.py:189`
-
-Usei a porta diretamente porque `autoridade_do_periodo` também injeta previstos e justificativas, o que pode alterar os sinais. O Esmeril conserva a cobertura de ausência inteira e reaproveita as cargas de células, vínculos, folgas e feriados. `app/ponto/services/espelho.py:1162`, `app/ponto/services/esmeril_espelho.py:188`, `app/ponto/services/esmeril_espelho.py:203`
-
-### REDs pela entrada `assinaturas_do_colab`
-
-Rodada em memória com o motor e a porta reais e cargas simuladas. A base teve seis falhas de asserção e passou no controle de vínculo único. A cópia passou nos sete casos. `app/ponto/tests/test_esmeril_regua_por_dia.py:64`
-
-| Caso | Resposta da regra | Base | Cópia |
-|---|---|---|---|
-| Tipos diferentes | A6 em 09, 11 e 13/11, com o tipo de cada fatia. | A6 nas mesmas datas, mas os três dias foram julgados pelo comercial final. | Passou. `app/ponto/tests/test_esmeril_regua_por_dia.py:135` |
-| Mesmo tipo, fases diferentes | A fase antiga classifica 09/11 como trabalho. A1 reúne 09, 11 e 12/11. | A1 ausente. | Passou. `app/ponto/tests/test_esmeril_regua_por_dia.py:147` |
-| CCT no corte | A CCT semanal vigora a partir de 12/11. A6 ausente. | A CCT inicial gerou A6 em 12, 13 e 14/11. | Passou. `app/ponto/tests/test_esmeril_regua_por_dia.py:159` |
-| Virada na volta da pausa | 660 min na jornada de 09/11, uma vez, pelo vínculo antigo. | 570 + 90 min em dois períodos pelo vínculo novo. | Passou. `app/ponto/tests/test_esmeril_regua_por_dia.py:170` |
-| Buraco entre vínculos | O par de 120 min fica fora da apuração dos sinais. | O par entrou pelo vínculo final. A1 e A6 ficaram ausentes. | Passou. `app/ponto/tests/test_esmeril_regua_por_dia.py:180` |
-| Vínculo único sem feriado local | 480 min no turno com pausa e A6 em 10, 11 e 12/11. | Passou. | Passou. `app/ponto/tests/test_esmeril_regua_por_dia.py:189` |
-| Fatia intermitente | `MotorIntermitente`, três jornadas de 340 min, sem A1, A6 ou folga trabalhada. | Usou `Motor12x36ComEscala` na fatia antiga. | Passou. `app/ponto/tests/test_esmeril_regua_por_dia.py:200` |
-
-**Consultas.** Na sonda por pessoa, as chamadas simuladas de células caíram de **11 para 2** com um ou dois vínculos. As de feriados caíram de **6 para 1** com um vínculo e de **15 para 1** com dois. A montagem CCT ficou em **1 para 1** e **1 para 2**, respectivamente. `so_escala` teve as mesmas chamadas de células, vínculos e turnos nos dois lados. Teto de SQL antes e depois, suíte Django e certificação [nao verificado]. `app/ponto/tests/test_esmeril_regua_por_dia.py:64`, `app/ponto/services/esmeril_espelho.py:118`, `app/ponto/services/esmeril_espelho.py:188`
-
-### Mutantes
-
-Os cinco diffs passaram em `git apply --check` separadamente. Cada variante foi executada em memória e falhou nas assertivas indicadas. `app/ponto/tests/test_esmeril_regua_por_dia.py:135`
-
-**1. Vínculo do fim em cada fatia.** Falharam tipos diferentes, fases diferentes, virada e intermitente. `app/ponto/services/esmeril_espelho.py:205`
-
-```diff
---- a/app/ponto/services/esmeril_espelho.py
-+++ b/app/ponto/services/esmeril_espelho.py
-@@ -204,4 +204,5 @@
- 
-             def montar_motor(esc, fatia_ini, _fatia_fim):
-+                esc = vinculo_do_dia_carregado(c.pk, fim) or esc
-                 motor = get_motor_cct(c, fatia_ini, tipo_escala=esc.tipo_escala, feriados=feriados)
-                 exige_memos(motor)
-@@ -209,4 +210,11 @@
-                 motor.folgas_alimentadas = folgas
-                 motor.dias_com_ausencia_inteira = ausencias_inteiras
-+                calcular = motor.calcular_mes
-+
-+                def calcular_com_vinculo_final(batidas, inicio, fim, **kwargs):
-+                    kwargs.update(tipo_escala=esc.tipo_escala, escala_colaborador=esc)
-+                    return calcular(batidas, inicio, fim, **kwargs)
-+
-+                motor.calcular_mes = calcular_com_vinculo_final
-                 return motor
- 
-```
-
-**2. CCT na data inicial da janela.** Reapareceu A6 no caso da virada de CCT. `app/ponto/tests/test_esmeril_regua_por_dia.py:159`
-
-```diff
---- a/app/ponto/services/esmeril_espelho.py
-+++ b/app/ponto/services/esmeril_espelho.py
-@@ -204,5 +204,5 @@
- 
-             def montar_motor(esc, fatia_ini, _fatia_fim):
--                motor = get_motor_cct(c, fatia_ini, tipo_escala=esc.tipo_escala, feriados=feriados)
-+                motor = get_motor_cct(c, ini, tipo_escala=esc.tipo_escala, feriados=feriados)
-                 exige_memos(motor)
-                 motor.celulas_alimentadas = celulas_da_geometria
-```
-
-**3. Limiar por fatia.** Sumiram A6 no caso de tipos diferentes e A1 no caso de fases diferentes. `app/ponto/tests/test_esmeril_regua_por_dia.py:135`, `app/ponto/tests/test_esmeril_regua_por_dia.py:147`
-
-```diff
---- a/app/ponto/services/esmeril_espelho.py
-+++ b/app/ponto/services/esmeril_espelho.py
-@@ -211,10 +211,13 @@
-                 return motor
- 
--            r = apurar_por_fatia(c, ini, fim, bs, escalas, celulas, montar_motor,
--                                celulas_da_geometria=celulas_da_geometria).resultado
-+            apuracao = apurar_por_fatia(c, ini, fim, bs, escalas, celulas, montar_motor,
-+                                        celulas_da_geometria=celulas_da_geometria)
-+            r = apuracao.resultado
-         except Exception:   # noqa: BLE001 -- o motor que cai nao derruba o retrato; a assinatura fica sem A1/A6
-             r = None
-         if r is not None:
--            sig.update(_sinais_do_motor(r.periodos))
-+            for inicio, fim_fatia, _, _ in apuracao.regua_por_fatia:
-+                periodos = [p for p in r.periodos if inicio <= r.dia_da_jornada[id(p)] <= fim_fatia]
-+                sig.update(_sinais_do_motor(periodos))
-     rep10 = collections.defaultdict(set)
-     for ch in ChamadoColaborador.objects.filter(colaborador=c, status_local__in=VIVOS):
-```
-
-**4. Dia do buraco contado.** Os 120 min entraram pelo vínculo anterior, cuja vigência o mutante estendeu. `app/ponto/tests/test_esmeril_regua_por_dia.py:180`
-
-```diff
---- a/app/ponto/services/esmeril_espelho.py
-+++ b/app/ponto/services/esmeril_espelho.py
-@@ -189,4 +189,8 @@
-         c.pk, pad_ini, pad_fim, mais={cel.escala_geradora_id for cel in celulas_da_geometria.values()}),
-         key=lambda esc: esc.data_inicio)
-+    for anterior, seguinte in zip(escalas, escalas[1:]):
-+        vespera = seguinte.data_inicio - datetime.timedelta(days=1)
-+        if anterior.data_fim is not None and anterior.data_fim < vespera:
-+            anterior.data_fim = vespera
-     if escalas:
-         primeiro_dia_batidas = ini - datetime.timedelta(days=1)
-```
-
-**5. Motor da última fatia para a janela.** Falharam tipos diferentes, fases diferentes, virada, buraco e intermitente. Na virada, o recálculo pelo último motor devolveu dois períodos de 570 e 90 min. `app/ponto/tests/test_esmeril_regua_por_dia.py:170`
-
-```diff
---- a/app/ponto/services/esmeril_espelho.py
-+++ b/app/ponto/services/esmeril_espelho.py
-@@ -211,6 +211,9 @@
-                 return motor
- 
--            r = apurar_por_fatia(c, ini, fim, bs, escalas, celulas, montar_motor,
--                                celulas_da_geometria=celulas_da_geometria).resultado
-+            apuracao = apurar_por_fatia(c, ini, fim, bs, escalas, celulas, montar_motor,
-+                                        celulas_da_geometria=celulas_da_geometria)
-+            r = apuracao.motor.calcular_mes(
-+                bs, ini, fim, tipo_escala=apuracao.esc.tipo_escala,
-+                escala_colaborador=apuracao.esc, colaborador_id=c.id)
-         except Exception:   # noqa: BLE001 -- o motor que cai nao derruba o retrato; a assinatura fica sem A1/A6
-             r = None
-```
-
-## 17/12 12:16 · sessao 26d3436c0f3d · BO-[nome]-DESTRAVA · construtor · origem=Code
-
-RESUMO: verde 1 | proximo: Code conferir o RED e rodar as pendências com Django e Node.js | onde: app/folha/retrato_folha.py:1061
-
-| Defeito | Cura | Teste que cobra | Quem mais lê | [nao verificado]
-|---|---|---|---|
-| A reabertura das portas importava `DESTRAVA` ao entrar na função e dava `ImportError` com o dublê do caso. `app/chamados/tests/e3_portas_apoio.py:18` | O import passou para `if folgas`, junto do único uso nessa função. `app/folha/retrato_folha.py:1061` | `test_retrato_grava_as_acoes_da_folha_e_reabre_suas_telas`. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:944` | O painel e a sonda chamam a função. A gaveta também lê o mapa `DESTRAVA`. `app/colaboradores/views.py:1076`, `app/folha/management/commands/sondar_botoes_do_retrato.py:69`, `app/folha/retrato_folha.py:1112` |
-
-A mudança ficou em `app/folha/retrato_folha.py:1061`. Na revisão dos demais acessos da obra, `folgas_do_mes_gravadas` calcula a condição do ramo e `datas_de_resposta_gravadas` já é chamada dentro de `if folgas` nos dois leitores. `app/folha/retrato_folha.py:1041`, `:1063`, `:1118`, `:1121`
-
-**RED.** O caso do anexo deu `ImportError` na base, passou na cópia e voltou a dar o mesmo `ImportError` com o mutante em memória. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:973`, `app/folha/retrato_folha.py:1029` na base
-
-**Rodada sem banco**
-
-- **Folha:** 8 módulos, 114 testes contabilizados, zero erros ou falhas. Os 4 registros de pulo por falta de Node.js ou do renderizador Django ficam [nao verificado]. `app/folha/tests/test_os6_botao_do_dia_c6.py:263`, `:346`
-- **E3:** 20 módulos, 291 testes contabilizados, 288 passaram. Os 3 erros por falta de `django.db` se repetiram com a fonte da base. Esses casos ficam [nao verificado]. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:287`, `app/chamados/tests/test_e3_r3_c7_sem_banco.py:222`, `app/chamados/tests/test_e3_tarefa_admin_sem_banco.py:215`
-- Os módulos `test_e3_mutantes_alvo` e `test_e3_porta_A_escritor_do_par` e as classes sem banco selecionadas de `test_e3_diff_sombra` e `test_e3_portas_tarefa` pararam no import de Django. Esses casos e a suíte completa ficam [nao verificado]. `app/chamados/tests/test_e3_mutantes_alvo.py:9`, `app/chamados/tests/test_e3_porta_A_escritor_do_par.py:28`, `app/chamados/tests/test_e3_diff_sombra.py:7`, `app/chamados/tests/test_e3_portas_tarefa.py:21`
-
-**Mutante.** Este patch devolve o import ao topo da função e restaura o `ImportError` do caso do anexo. `app/folha/retrato_folha.py:1061`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:973`
-
-```diff
---- a/app/folha/retrato_folha.py
-+++ b/app/folha/retrato_folha.py
-@@ -1026,6 +1026,7 @@
-                             somente_com_destino=False, somente_estados=False):
-     """Situação de cada data com ação e, quando pedidos, links da gaveta."""
-     from chamados.services.tarefa_do_dia import chave_do_endereco, dono_e_acao_do_fio, link_do_endereco
-+    from folha.fora_da_folha import DESTRAVA
-     from folha.portas_retencao import (SEM_VERBO_POR_DATA, _destinos_publicados, acoes_por_data_gravadas,
-                                       datas_de_resposta_gravadas, destinos_vigentes, dias_sem_acao_exigivel_na_foto,
-                                       estado_da_data, folgas_do_mes_gravadas, portas_da_retencao)
-@@ -1058,8 +1059,6 @@
-             else:
-                 dias[data] = estado_da_data(data, 'sem_portao', rotulo=f'{DEFINIR_FOLGA_DO_MES}. {ENCAMINHAR_FOLGA}')
-         if folgas:
--            from folha.fora_da_folha import DESTRAVA
--
-             for data in sorted(datas_de_resposta_gravadas(linha, folgas)):
-                 dias[data] = estado_da_data(data, 'sem_acao_exigivel', rotulo=DESTRAVA['colab'])
-         if somente_estados:
-```
-
-## 17/12 12:16 · sessao eac246320699 · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: Code rodar o caso com e sem i_14 | onde: app/chamados/tests/test_desligado_porta_do_chamado.py:282
-
-A pergunta nova, pelo caminho do código, é **`orfao_14h`**, do turno de **19/10/2026**, com `origem_marco='nominal'` e `via_resolucao=''`. O anexo `x_1_falha.txt` confirma a presença de uma pergunta na disputa nova. Os valores da linha gravada estão [nao verificado]. (`app/chamados/services/disputa_emissao.py:895`, `app/chamados/services/disputa_emissao.py:948`, `app/chamados/models.py:3171`)
-
-1. Na fixture original, `saida_sem_entrada` correspondia à entrada das 08h. A abertura do chamado disparava o cartório, que remontava a grade a partir das batidas apuráveis. Sem batidas, a nova ata gravava também a saída das 17h como apagada. (`app/chamados/services/declaracao_texto.py:43`, `app/chamados/signals.py:243`, `app/ponto/services/cartorio.py:1367`, `app/ponto/services/cartorio.py:1516`)
-2. O repasse lia a ata relavrada e mapeava `('fim', 'S')` para `orfao_14h`. A busca de `PerguntaDisputa.abrir` inclui o motivo na identidade. A entrada encerrada era devolvida intacta, enquanto a saída tinha outra identidade e ganhava uma linha na disputa nova. (`app/chamados/services/disputa_emissao.py:1292`, `app/chamados/services/declaracao_texto.py:45`, `app/chamados/models.py:3401`, `app/chamados/models.py:3582`, `app/chamados/models.py:3685`)
-
-| Causa | Arquivo:linha | O que mudou | Assert que mata o mutante |
-|---|---|---|---|
-| A saída acesa na fixture não tinha batida. O rejulgamento expunha um segundo marco faltante, sem pergunta antiga encerrada. | `app/chamados/tests/test_desligado_porta_do_chamado.py:291`, `app/chamados/tests/test_desligado_porta_do_chamado.py:300` | A ata começa com as duas pontas apagadas. O teste lê os marcos pelo leitor de produção, tira cada motivo do mesmo mapa e confirma o carimbo `desligamento` em cada pergunta antiga. As datas e os asserts originais foram preservados. | `self.assertEqual(chamado.status_local, 'aberto')`, em `app/chamados/tests/test_desligado_porta_do_chamado.py:349`. |
-
-O i_14 do anexo `x_2` se aplica em `app/chamados/services/disputa_emissao.py:922`. Ele troca `return motivos, not pergunta_gravada.encerrada_no_desligamento()` por `return motivos, True`. A porta ainda devolve a pergunta antiga intacta, então o assert de disputa sem perguntas passa. O `True` chega ao repasse, que chama `ch.analisar()` e grava `em_analise`. A comparação final com `aberto` é o RED esperado. (`app/chamados/models.py:3582`, `app/chamados/services/disputa_emissao.py:957`, `app/chamados/services/disputa_emissao.py:1297`, `app/chamados/catalogo/motor.py:112`, `app/chamados/tests/test_desligado_porta_do_chamado.py:347`)
-
-Sintaxe Python e `git diff --check` conferidos no único arquivo alterado. Execução Django com e sem i_14 [nao verificado]. (`app/chamados/tests/test_desligado_porta_do_chamado.py:282`)
-
-## 17/12 12:15 · sessao b33e840a4740 · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 1 | proximo: liberar a entrega | onde: app/folha/tests/test_retrato_folha_quadros.py:259
-
-### 1. O que a varredura colhe
-
-Colhe as **16 causas distintas** produzidas hoje. O diff altera apenas o arquivo de teste. `x_1_diff.txt:1`, `app/folha/causas.py:13–19`, `app/folha/causas.py:33–36`, `app/folha/causas.py:70–115`, `app/folha/causas.py:148–183`, `app/folha/retrato_folha.py:267–291`.
-
-| Forma | Sítios e valores |
-|---|---|
-| Chave literal `'causa'` | `app/folha/causas.py:33` `indeterminado`, `app/folha/causas.py:36` `sem_furo`. |
-| Keyword `causa=` com literal | `app/folha/causas.py:70` `sem_previsao_escala`, `:73` `sem_escala`, `:85` `orfa_isolada`, `:89` `indeterminado`, `:95` `realizado_zero`, `:98` `sem_furo`, `:102` `adesao_zero`, `:105` `escala_fase_nao_declarada`, `:112` `dias_trocados`, `:115` `falta_real`. |
-| Valores do mapa literal `DA_REGUA` | `app/folha/causas.py:14` `escala_sem_folga_definida`, `:15` `escala_fase_deslocada`, `:16` `escala_horario_errado`, `:17` `escala_ciclo_errado`, `:18` `escala_intervalo_errado`, `:19` `escala_template_degenerado`. |
-| Atribuição local com ternário | `app/folha/causas.py:148` `sem_previsao_escala` e `sem_escala`. |
-| Atribuição local com literal | `app/folha/causas.py:152` `escala_fase_nao_declarada`, `:154` `indeterminado`, `:156` `orfa_isolada`, `:160` `sem_furo`, `:162` `indeterminado`. |
-| Repasses | Keyword em `app/folha/causas.py:79`, atribuição em `:150` e valor da chave `'causa'` em `:183`. O despacho também repassa os retornos do parcial em `:53` e do legado em `:55`. |
-
-Ficam fora da coleta a docstring, os textos de evidência, a comparação com `indeterminado` e a condição `orfas` do ternário. A atribuição anotada aparece no teste sintético. `app/folha/causas.py:29–37`, `app/folha/causas.py:148`, `app/folha/causas.py:164–183`, `app/folha/tests/test_retrato_folha_quadros.py:327–329`.
-
-### 2. As duas isenções
-
-Nenhuma esconde causa na cópia. O nome `causa` devolvido em `:183` recebe valor em todos os ramos de `:148–162`. Os dois acessos a `DA_REGUA[cls]` têm guarda de pertinência e repassam os seis valores colhidos no mapa literal. `app/folha/causas.py:13–19`, `app/folha/causas.py:77–80`, `app/folha/causas.py:147–162`, `app/folha/causas.py:183`.
-
-### 3. Outras portas
-
-- **Atributo e persistência.** O fechamento atribui `fechamento.causa_espelho` com o retorno do classificador ou `None` em caso de exceção, e persiste por `save()` ou `update()`. A lista repassa o JSON na chave `'causa'` e o template lê `r.causa.causa`. O selo cobra os valores na fonte do classificador. `app/ponto/services/fechamento.py:1323–1328`, `app/ponto/services/fechamento.py:1370`, `app/ponto/services/fechamento.py:1386`, `app/ponto/services/fechamento.py:1413`, `app/ponto/services/fechamento_lista.py:126`, `app/templates/ponto/_fech_linha.html:29–31`, `app/folha/tests/test_retrato_folha_quadros.py:369–379`.
-- **Tupla e chave atribuída.** O retrato desempacota `(_cid, _ce)`, lê `_ce.get('causa')`, grava em `_out[_cid]` e entrega o valor a `_tipo_cru`, que consulta `TIPO_POR_CAUSA`. Previsto cego, faltas do dia e o chamado de régua degenerada carregam diagnósticos próprios, fora desse selo. `app/folha/retrato_folha.py:1171–1174`, `app/folha/retrato_folha.py:1254`, `app/folha/retrato_folha.py:425–427`, `app/escala/services/previsto_cego.py:114`, `app/escala/services/previsto_cego.py:236–253`, `app/ponto/services/faltas_de_hoje.py:67–70`, `app/escala/regua_defesa.py:72–76`.
-- **Fila 1.** Uma futura escrita de causa no classificador por atributo, desempacotamento ou chave, inclusive mutação de `DA_REGUA`, pode escapar ao filtro de alvos `ast.Name`. O contrato s2 deixa essas formas fora da entrega. `app/folha/tests/test_retrato_folha_quadros.py:259–269`, `x_3_brief_s2.txt:19–20`.
-
-### 4. O que os testes demonstram [nao verificado]
-
-O teste com **texto solto na condição** passa mesmo com a visita indevida à condição. A varredura geral já ignora um literal solto. Seu vermelho em `m6` vem da perda da atribuição simples. O teste com **dicionário e keyword** derruba `m5`, exige as três pontas dos ternários aninhados e exige a coleta das duas formas na condição de um ternário fora de valor de causa. `app/folha/tests/test_retrato_folha_quadros.py:251–269`, `app/folha/tests/test_retrato_folha_quadros.py:335–351`, `x_9_red.txt:16–25`.
-
-A igualdade entre fonte e mapa também passa se a coleta da atribuição local sumir, porque os valores atuais do parcial já aparecem no legado ou em `DA_REGUA`. O teste de `nova_simples` e o mutante que acrescenta uma causa exclusiva do parcial cobrem essa lacuna. Os vermelhos adicionais de `m1` e `m6` acompanham as regras removidas, como detalhado abaixo. `app/folha/causas.py:70–115`, `app/folha/causas.py:148–162`, `app/folha/tests/test_retrato_folha_quadros.py:324–325`, `app/folha/tests/test_retrato_folha_quadros.py:369–379`, `x_9_red.txt:2–5`, `x_9_red.txt:14–15`, `x_9_red.txt:19–25`.
-
-### 5. Laudo anterior e ordem de visita
-
-Os dois bloqueios de `x_4` estão corrigidos. O `continue` poda a subárvore da condição de um ternário que dá valor a causa, e `x_5` entrega os patches. Fora dessas subárvores, a fila visita os filhos em largura na ordem de `ast.iter_child_nodes`, até eventual erro de valor desconhecido previsto no contrato. `_colher` roda no nó que dispara a coleta e marca as condições antes de a fila chegar aos descendentes, inclusive nas duas pontas de ternários aninhados. Assim, a ordem de visita não deixa uma condição escapar antes da marcação. `x_4_laudo_anterior.txt:3–4`, `x_2_brief.txt:18–19`, `x_3_brief_s2.txt:16`, `app/folha/tests/test_retrato_folha_quadros.py:230–269`, `x_5_patches_red.txt:1–71`.
-
-### 6. Patches do RED
-
-Os seis patches têm três linhas de contexto de cada lado e passaram em `git apply --check` contra a cópia. O cabeçalho de `m2` aponta para `:248` e o contexto aplica em `:256`, com deslocamento de oito linhas. Cada alteração explica os vermelhos registrados. `x_5_patches_red.txt:1–71`, `app/folha/tests/test_retrato_folha_quadros.py:256`, `x_9_red.txt:2–25`.
-
-| Mutante | Regra quebrada e teste que cobra | [nao verificado]
-|---|---|
-| `m1_perde_a_2a_ponta` | Retira a coleta de `orelse`. Falham o teste da segunda ponta e os dois subcasos do ternário aninhado. `x_5_patches_red.txt:4–11`, `app/folha/tests/test_retrato_folha_quadros.py:331–351`, `x_9_red.txt:2–5`. |
-| `m2_perde_a_anotada` | Retira `AnnAssign`. Falham a coleta de `nova_anotada` e a exigência de erro para valor anotado desconhecido. `x_5_patches_red.txt:15–23`, `app/folha/tests/test_retrato_folha_quadros.py:327–329`, `app/folha/tests/test_retrato_folha_quadros.py:353–358`, `x_9_red.txt:6–8`. |
-| `m3_cala_o_desconhecido` | Retira o `AssertionError`. Falham os quatro subcasos que exigem `linha 2: Call`. `x_5_patches_red.txt:27–35`, `app/folha/tests/test_retrato_folha_quadros.py:353–358`, `x_9_red.txt:9–13`. |
-| `m4_causa_nova_na_producao` | Introduz `causa_nova_parcial` só no parcial. O selo fonte → mapa acusa a chave sem tipo. `x_5_patches_red.txt:39–47`, `app/folha/causas.py:160`, `app/folha/tests/test_retrato_folha_quadros.py:369–374`, `x_9_red.txt:14–15`. |
-| `m5_le_a_condicao` | Retira a poda e deixa `so_condicao` entrar nos dois subcasos, por dicionário e por keyword. `x_5_patches_red.txt:51–59`, `app/folha/tests/test_retrato_folha_quadros.py:339–351`, `x_9_red.txt:16–18`. |
-| `m6_sem_atribuicao_simples` | Restringe a coleta de `causa` à anotada. Falham a coleta simples, quatro casos de ternário dependentes dela e o subcaso de atribuição simples com valor desconhecido. `x_5_patches_red.txt:63–71`, `app/folha/tests/test_retrato_folha_quadros.py:324–358`, `x_9_red.txt:19–25`. |
-
-O bloqueio de entrega de `x_6` está fechado. O recorte registra 118 testes com `rc=0` na candidata. Reexecução local da suíte, identidade Git da cópia pelo hash e comportamento em produção ficam [nao verificado]. `x_6_laudo_s3.txt:1–3`, `x_2_brief.txt:26–32`, `x_3_brief_s2.txt:22–26`, `x_5_patches_red.txt:1–71`, `x_9_red.txt:1`. [nao verificado]
-
-_3764 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3768 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
