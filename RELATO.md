@@ -9358,6 +9358,11 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 17:49 DESPACHO PAUTA-09-TERCEIRO-LADO causa_b9: por que a celula da 09 virou folga -> Codex
 - 17:50 colhido EC141-JORNADA-42H-1012-1110 sonda_1712/r.rc (17:50 rc=0): so 1 pessoa medida; 267 fora do controle semanal e 315 excluidas por filtro do roteiro (folga trabalhada 65, feriado ou ausencia 65, contraprova 104, vinculo misto 67, incompleta 13, medida 1). O numero nao serve como impacto
 - 17:50 DESPACHO EC141-JORNADA-42H-1012-1110 sonda_1712b: roteiro que mede todos e rotula em vez de excluir -> Codex
+- 17:51 colhido EC141-JORNADA-42H-1012-1110 construtor_cad1/r.rc (17:47 rc=2): aval EC141-PA9-PA10-1112-1250 conferido verde (17:51); construtor relancado
+- 17:52 os tres selos da viva_n8 deram rc=0; volta, verificador e inteira n8 no ar
+- 17:52 colhido EC141-PA9-PA10-1112-1250 r.rc (17:51 rc=0): verde, confere.rc gravado
+- 17:54 colhido REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE verif_c5/r.rc (17:53 rc=0): bloqueia 2 (antes 3, noutro arquivo: laco nao dispara). (1) dois vinculos na mesma janela com celula sem geradora fazem as duas fatias contarem o mesmo par, defeito que ja vive no apurador da folha; (2) falha na borda apaga A1 e A6 calada. Fila 5
+- 17:54 DESPACHO REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE causa_c5: medida do (1) na folha e cura dos dois -> Codex
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.

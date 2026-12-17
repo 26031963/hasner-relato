@@ -1,7 +1,121 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 17:46** · publicado em **17/12/2026 17:50** (UTC-3)
+> Ultima resposta processada: **17/12/2026 17:55** · publicado em **17/12/2026 17:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 17:55 · sessao 3da2b9195fe8 · BO-[nome]-DESTRAVA · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 2 | proximo: alinhar texto e botão ao estado vigente e preservar a resposta devida na própria data | onde: app/folha/portas_retencao.py:259
+
+**1. A orientação ainda escapa da tranca e da entrega.** Na lavra, as duas guardas funcionam para o estado lido. Na gaveta, reproduzi em memória três resultados: após trancar, o detalhe diz “Competência trancada” e o botão some, mas o resumo ainda manda definir a folga. Se o colaborador também se tornou isento, o C19 devolve `isento_ponto` antes de chegar à tranca e o botão reaparece. Se a empresa exporta depois da foto, sem trancar, o botão continua disponível até a relavra. A exportação admite retidos e registra o TXT em um ato distinto da tranca. `app/folha/fora_da_folha.py:228`, `app/folha/fora_da_folha.py:266`, `app/folha/portas_retencao.py:283`, `app/folha/retrato_folha.py:1066`, `app/folha/retrato_folha.py:1130`, `app/chamados/services/tarefa_do_dia.py:229`, `app/folha/views.py:228`, `app/folha/views.py:266`, `app/ponto/services/fechamento.py:1770`
+
+**2. Uma folga pode esconder uma resposta devida na mesma data.** O C19 publica `fio='colab'` quando há pergunta pendente no app com ação `RESPONDER`. A lavra conserva esse fio, mas a gaveta exclui toda data com `folga_do_mes` da lista de respostas. Reproduzi a saída com a própria fixture do BO, que grava `fio='colab'` no mesmo dia e exige que o resumo omita a resposta. Isso suprime na gaveta o que a L-129 atribui ao colaborador. Ocorrência em produção [nao verificado]. `app/chamados/services/tarefa_do_dia.py:821`, `app/chamados/services/tarefa_do_dia.py:846`, `app/folha/portas_retencao.py:259`, `app/folha/retrato_folha.py:1073`, `app/folha/tests/test_bo_deise_destrava.py:86`, `app/folha/tests/test_bo_deise_destrava.py:242`, `app/docs/LEIS.md:151`
+
+### 0. Os cinco bloqueios da c4
+
+| Bloqueio de `x_b` | Veredito |
+|---|---|
+| Tranca e competência entregue | Parcial. A lavra filtra o estado lido naquele momento. A abertura ainda apresenta os casos do bloqueio 1. A checagem da entrega também antecede o `update_or_create`, então uma exportação concorrente pode se intercalar entre a leitura e a gravação da projeção. `app/folha/fora_da_folha.py:224`, `app/folha/fora_da_folha.py:266`, `app/folha/management/commands/lavrar_retrato_folha.py:64`, `app/folha/management/commands/lavrar_retrato_folha.py:77` |
+| Linha mista e “Sem porta” | Curado no caso da c4, com folga, resposta e validação em datas distintas. A lavra exclui a data orientada de `dias_sem_porta` e `dias_sem_leitura`, e o resumo reúne os rótulos visíveis sem repetir. Restam as duas divergências acima. `app/folha/fora_da_folha.py:270`, `app/folha/retrato_folha.py:1130`, `app/folha/tests/test_bo_deise_destrava.py:276` |
+| `limbo_id` de outro vínculo | Curado. O registro leva a classificação e o endereço do Plano. A lavra dispensa a consulta de pais do LIMBO. `app/escala/services/cadastro_realidade.py:231`, `app/folha/portas_retencao.py:298`, `app/folha/tests/test_bo_deise_destrava.py:389` |
+| Consulta por vínculo e mês | Curado. A carga lê meses civis inteiros. Para o mesmo estado do cadastro, o lote e o avulso verificam a mesma existência de `FolgaDia` por vínculo, ano e mês, inclusive se a única folga estiver fora da janela da folha. Sem `folgas`, mantém-se o `.exists()` anterior, inclusive para os chamadores que fornecem seu próprio juiz de vínculo. `app/escala/alimentacao.py:83`, `app/escala/models.py:1380`, `app/ponto/supra_juiz.py:212`, `app/ponto/services/cartorio.py:1318` |
+| Dublê da c2 | Curado no ponto pedido. Os testes dublam `_carga_do_cadastro` e executam a seleção real, com asserção de que a carga foi pedida. O dublê ainda fixa o veredito diário como `False`, portanto esses testes deixam passar defeitos internos da carga. O BO cobre parte disso com o método real do vínculo e repositórios em memória. `app/folha/tests/test_os6_botao_do_dia.py:19`, `app/folha/tests/test_os6_fio_unico_sem_banco.py:149`, `app/folha/tests/test_bo_deise_destrava.py:56`, `app/folha/tests/test_bo_deise_destrava.py:105` |
+
+**Foto com as duas marcas.** A base nunca escreveu `folga_do_mes` e a candidata grava a orientação excluindo as duas marcas. Sob a premissa de que a obra nunca pousou, a limpeza em `linha_do_colab` é ramo morto para o acervo e deve sair. O teste fabrica essa foto com `append`. Existência em produção [nao verificado]. `x_1_diff.txt:1`, `app/folha/fora_da_folha.py:266`, `app/folha/retrato_folha.py:987`, `app/folha/tests/test_bo_deise_destrava.py:372`
+
+**0b. Janela da c7.** Todo dia que pode receber orientação pertence ao período da folha. O retentor percorre esse período, com limites de admissão e demissão, e `_cg` usa o mesmo período, ampliado se houver turnos de férias na borda. Com corte 21, 30/10 pertence à folha de novembro. Uma folga em 01/10 pode resolver o cadastro de outubro sem que 01/10 precise entrar na carga da tarefa. No caminho real, um dia fora da carga falharia antes em `tarefa()`. Se o colaborador sumisse entre a seleção e a recarga, `grade()` acessaria `_cadastro[cid]` antes do novo leitor. Nenhum caso normal alcançando o novo `ValueError` foi demonstrado. Se uma exceção escapar, o comando interrompe a rodada e preserva as fotos já gravadas nas iterações anteriores. `app/ponto/janelas.py:22`, `app/folha/export.py:1394`, `app/folha/export.py:1429`, `app/folha/fora_da_folha.py:150`, `app/folha/fora_da_folha.py:235`, `app/folha/fora_da_folha.py:258`, `app/chamados/services/tarefa_do_dia.py:687`, `app/chamados/services/tarefa_do_dia.py:708`, `app/folha/management/commands/lavrar_retrato_folha.py:57`
+
+**0c. Dublês.** Nenhum outro dublê alcançável ficou de fora no censo conferido. O BO já responde a `dia_trancado`. Os dublês OS6 com indefinida fixam folga definida ou exercitam só a tarefa. O outro caminho de `relavra_retrato` usa a carga real do col265 e motivo `espelho_cobrado`. A c8 corrige o `AttributeError` do col476, mas seu dublê avulso dispensa os limites da carga. `app/folha/tests/test_bo_deise_destrava.py:153`, `app/folha/tests/test_os6_fio_unico_sem_banco.py:162`, `app/folha/tests/test_os6_fio_unico_sem_banco.py:243`, `app/chamados/tests/test_raiz_disputa_acervo.py:442`, `app/folha/tests/test_raiz_disputa_col476.py:123`
+
+### 1–7. Cadastro, leitores e custo
+
+1. **Origem.** A seleção exige `espelho_indefinida`, exclui `PARCIAL_SEM_PERIODO` e só publica após `folga_nao_definida` e o `CADASTRO` do L-099. A comparação com o avulso vale para o veredito cadastral das datas candidatas, pois ambos usam o vínculo da data e `_insumos_do_vinculo`. A geradora só vale na própria vigência, inclusive na troca no meio do mês. Sem vínculo, o sinal de folga é falso. Desligado sai antes da seleção. Afastado passa pelo retentor, conforme o veredito e os protestos da célula. `app/escala/services/cadastro_realidade.py:215`, `app/ponto/management/commands/e6_oraculo.py:98`, `app/escala/alimentacao.py:276`, `app/ponto/supra_juiz.py:191`, `app/ponto/supra_juiz.py:212`, `app/folha/export.py:1341`, `app/folha/export.py:1408`
+2. **Leitores.** A gaveta e a sonda de botões mudam. A sonda muda a distribuição dos estados, com o mesmo universo de datas. O PDF do Retrato usa LED, motivos e dias. O PDF de retidos e o vigia do fio usam o universo anterior à publicação. O vigia de retido calado lê o dono mensal. Barra, legenda e app seguem suas fontes. A sonda do dossiê que chama `o_que_fazer` sem botões recebe o resumo novo. “Pacote” distinto do PDF e do `simular_folha` [nao verificado]. `app/colaboradores/views.py:1074`, `app/folha/management/commands/sondar_botoes_do_retrato.py:54`, `app/folha/views_retrato.py:437`, `app/folha/views.py:845`, `app/chamados/services/vigia_fio.py:584`, `app/folha/vigia_retido_calado.py:77`, `app/folha/retrato_folha.py:149`, `app/folha/retrato_folha.py:1171`, `app/chamados/services/pergunta_no_app.py:121`, `x_sonda.py:112`
+3. **Hash e dinheiro.** A chave muda o JSON do Retrato. Status, fio, dono mensal, TXT, hash e cálculo financeiro continuam nas fontes que já usavam. O `simular_folha` compara TXT e dados de retenção. `--apply` atualiza a foto da mesma empresa e competência mesmo que só a chave mude, sem criar outra versão para comparação. `app/folha/fora_da_folha.py:274`, `app/folha/retrato_folha.py:1264`, `app/folha/export.py:768`, `app/folha/management/commands/simular_folha.py:202`, `app/folha/management/commands/lavrar_retrato_folha.py:77`
+4. **Foto antiga e correção posterior.** Sem a chave, vale o caminho anterior. A orientação vem da foto, enquanto a gaveta consulta a tarefa vigente para o destino. Confirmei em memória que cadastrar a folga mantém a instrução e o link da foto antiga e que a relavra retira a chave. A rodada automática cobre a competência atual e a anterior. Fora delas, a atualização depende de relavra explícita. Prazo efetivo em produção [nao verificado]. `app/folha/retrato_folha.py:1046`, `app/folha/retrato_folha.py:1136`, `app/folha/portas_retencao.py:274`, `app/folha/tests/test_bo_deise_destrava.py:435`, `app/folha/retrato_folha.py:1417`, `app/config/crons.py:1769`
+5. **Consistência por data.** Na linha mista testada, folga, resposta e validação ficam nas respectivas datas, com um estado por data e resumo sem duplicatas. O contador geral conserva o universo. A igualdade entre instrução, estado e botão cai nos dois bloqueios. `app/folha/tests/test_bo_deise_destrava.py:276`, `app/folha/tests/test_bo_deise_destrava.py:355`, `app/folha/management/commands/sondar_botoes_do_retrato.py:72`
+6. **Permissão e dados.** O link novo da gaveta exige `ver_escalas` e `editar_escalas`. O DP sem edição recebe encaminhamento. O hub já oferece um caminho de leitura para quem tem acesso ao hub e `ver_escalas`, e os POSTs exigem edição. A chave acrescenta classificação, data e endereço com empresa, mês e ano, sem nome, CPF ou ID de chamado. `app/colaboradores/views.py:991`, `app/folha/retrato_folha.py:1064`, `app/templates/core/config/hub.html:49`, `app/escala/views_plano_folgas.py:35`, `app/escala/views_plano_folgas.py:133`, `app/folha/portas_retencao.py:298`, `app/chamados/services/tarefa_do_dia.py:1097`
+7. **Custo por rodada.** Some, por empresa e competência, **0** sem candidatas. Com candidatas, **2–3** para células e vínculos, **+1** de folgas quando há vínculos carregados e **+1–2** de entrega se o juiz encontra folga indefinida. São até **6** por empresa e competência, nenhuma consulta nova por pessoa, e nenhuma para o novo leitor da tranca. Total observado na frota [nao verificado]. `app/escala/services/cadastro_realidade.py:197`, `app/escala/alimentacao.py:75`, `app/escala/alimentacao.py:149`, `app/folha/export.py:697`, `app/folha/models.py:203`, `app/chamados/services/tarefa_do_dia.py:708`
+
+### 8–9. Provas e fila
+
+- **REDs.** Os 12 blobs da cópia batem com o diff fornecido. A identidade do commit [nao verificado]. Rodei em memória os 16 testes do BO e 31 casos de OS6 e do selo L-129, com `unittest.TestCase` no lugar de `django.test.SimpleTestCase` no selo. O `x_9` registra 3.085 testes verdes e mutantes específicos para as duas trancas, exportada na lavra, resumo, duplicata, vínculo, mês, LIMBO, lote e dublê. O mutante amplo mistura falhas e erros, portanto o motivo exato de cada RED individual [nao verificado]. Django e col476 integral nesta cópia [nao verificado]. `x_1_diff.txt:1`, `x_9_red.txt:1`, `x_9_red.txt:40`, `x_9_red.txt:60`, `app/folha/tests/test_bo_deise_destrava.py:81`, `app/folha/tests/test_l129_fora_da_folha_so_le_a_tarefa.py:77`
+- **Casos que faltam.** Cobrar o resumo junto com o botão após trancar, a tranca mascarada por isenção, a entrega posterior à foto e `RESPONDER` junto com folga no mesmo dia. Falta também ligar o retentor à carga real num corte de mês e provar a borda superior do mês civil com a única folga após o fim da janela. Hoje o teste do `ValueError` chama o método isolado e o teste de mês parcial cobre o dia 1. `app/folha/tests/test_bo_deise_destrava.py:313`, `app/folha/tests/test_bo_deise_destrava.py:345`, `app/folha/tests/test_bo_deise_destrava.py:396`, `app/folha/tests/test_raiz_disputa_col476.py:128`
+- **Fila 2, da base.** `classificar_export` ainda usa um relógio próprio no caminho sem borda, e os carregadores já repetiam a composição de células, geradoras e vínculos. A obra reutiliza o juiz cadastral e conserva o significado de `fio` e `dono`. Os bloqueios novos estão na leitura da orientação e na coerência da UI. `app/folha/fora_da_folha.py:141`, `app/folha/export.py:1394`, `app/escala/services/cadastro_realidade.py:186`, `app/escala/alimentacao.py:365`, `app/folha/retrato_folha.py:1286`
+
+## 17/12 17:53 · sessao a4a2176d28ff · REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 5 | proximo: impedir a dupla apuração e separar falha de carga de falha do motor | onde: app/ponto/services/fechamento.py:297
+
+## BLOQUEIO
+
+1. **O vínculo que aparece só no pad saiu da lista julgada. A dupla apuração apontada no mesmo item do x_4 continua.** Refeito o caso do laudo, o inativo sem `data_fim`, citado só pela célula de `ini−1`, fica fora da consulta ordinária e do `mais=`. Com uma célula sem geradora dentro da janela e nenhum outro candidato, o par de 08h–10h fica sem apuração. O x_9 registra falha do teste ao restaurar as geradoras do pad. `app/escala/alimentacao.py:150`, `app/ponto/services/esmeril_espelho.py:123`, `app/ponto/services/esmeril_espelho.py:190`, `app/ponto/tests/test_esmeril_regua_por_dia.py:214`, `x_9_red.txt:2`
+
+   O outro contraexemplo ainda passa. Considere dois vínculos 6x1 de mesma régua, com inícios distintos, ambos cobrindo a janela, dois dias de trabalho com a mesma HE e células sem geradora. `_dono_do_dia` fica vazio. Cada fatia recebe os dois pares, a composição concatena quatro períodos e A6 conta quatro ocorrências em dois dias. Na main, o Esmeril rodava um motor para o vínculo escolhido no fim e ficava abaixo do limiar. O defeito já estava no apurador da folha e a volta o trouxe para o diagnóstico do Esmeril. A lavra pode publicar esse A6 indevido. Ocorrência na frota [nao verificado]. `app/escala/models.py:1143`, `app/escala/models.py:1831`, `app/ponto/services/fechamento.py:237`, `app/ponto/services/fechamento.py:297`, `app/ponto/services/fechamento.py:330`, `app/ponto/services/fechamento.py:394`, `app/ponto/services/fechamento.py:423`, `app/ponto/services/esmeril_espelho.py:87`, `app/ponto/services/esmeril_espelho.py:351`, anexo `x_1_diff.patch`
+
+2. **Feriados e ausências propagam erro. A carga interna da borda ainda pode apagar A1/A6 da janela inteira.** Refeito o caso do x_4, uma falha nas cargas iniciais sai da função. Uma falha em `calcular_mes` preserva A5 no teste e emite um `WARNING` por chamada, com ID, período e classe da exceção. O `try` também cobre a consulta de `escalas_do_dia` na borda, a preparação das atas e a composição. Contraexemplo pelo fluxo: a primeira fatia já tem três ocorrências de A1, e a consulta do dono de `fim+1` falha ao preparar a segunda. `apurar_por_fatia` sai sem devolver o composto, o Esmeril avisa e publica a janela sem A1. A consulta de borda por essa porta é nova no Esmeril em relação à main. O aviso da c5 tornou a perda visível no logger. Ocorrência em produção [nao verificado]. `app/ponto/services/esmeril_espelho.py:194`, `app/ponto/services/esmeril_espelho.py:207`, `app/ponto/services/fechamento.py:269`, `app/ponto/services/fechamento.py:358`, `app/ponto/services/fechamento.py:404`, `app/ponto/services/fechamento.py:423`, `app/ponto/tests/test_esmeril_regua_por_dia.py:247`, anexo `x_1_diff.patch`
+
+**O bloqueio das folgas foi curado.** Na janela de 03 a 07/12, com 03, 05 e 07 sem célula, a busca sob demanda acha 30/11 como a folga mais próxima. As distâncias de 3, 5 e 7 dias classificam os três como trabalho. O mapa mensal da c3 começava em 01/12, achava 29/12 e classificava os três como folga, levando os períodos para `periodos_ft`, fora de A1/A6. O teste compara as duas classificações pelo método real do vínculo e o x_9 registra que restaurar o mapa derruba o caso. `app/escala/alimentacao.py:93`, `app/escala/models.py:1490`, `app/ponto/motor_calculo_v2.py:2776`, `app/ponto/services/esmeril_espelho.py:219`, `app/ponto/tests/test_esmeril_regua_por_dia.py:225`, `x_9_red.txt:9`
+
+## Carga do Esmeril e da folha
+
+| Campo | Comparação para o mesmo `ini…fim` |
+|---|---|
+| Vínculos candidatos | Mesmo carregador, mesma ordem por início e mesmo `mais=` das geradoras da janela individual. A sobreposição do bloqueio está na distribuição de dias pelas fatias. `app/ponto/services/esmeril_espelho.py:190`, `app/ponto/services/fechamento.py:865`, `app/ponto/services/fechamento.py:297` |
+| Células | Esmeril carrega uma pessoa em `ini−2…fim+1` e recorta a entrada das fatias. A folha fornece o envelope da frota. Os mapas de DNA e atas entregues ao motor têm alcances diferentes e podem mudar o pareamento. Uma divergência resultante em A1/A6 [nao verificado]. `app/ponto/services/esmeril_espelho.py:121`, `app/ponto/turnos.py:1861`, `app/ponto/services/fechamento.py:814`, `app/ponto/services/fechamento.py:961`, `app/ponto/services/fechamento.py:399`, `app/ponto/motor_calculo_v2.py:970` |
+| Bordas da geometria | **O vínculo novo fica só na geometria.** `carregar_dono` consulta candidatos locais em `ini−1` e `fim+1` e guarda o dono em `donos_dos_turnos`. O laço de fatias continua percorrendo `escalas`. A folha pode buscar a célula da borda que faltou no envelope. O Esmeril já fornece o mapa do pad. O vínculo pode mudar a atribuição de um par na virada. `app/ponto/services/fechamento.py:262`, `app/ponto/services/fechamento.py:266`, `app/ponto/services/fechamento.py:278`, `app/ponto/services/fechamento.py:358` |
+| Feriados | Mesmo juiz pelo município do posto do vínculo do dia. O Esmeril carrega linhas para `ini−1…fim+1` por pessoa. A folha reaproveita as linhas do envelope ampliado e pode resolver as pontas sem célula. A dobra pode mudar A6 quando muda o feriado atribuído à jornada. Divergência entre as duas cargas em uma jornada concreta [nao verificado]. `app/ponto/services/esmeril_espelho.py:197`, `app/ponto/services/fechamento.py:804`, `app/ponto/services/fechamento.py:859`, `app/core/feriados.py:150`, `app/ponto/motor_calculo_v2.py:2002` |
+| Ausências | Mesma cobertura `para='folha'` para o abono integral que zera atraso e antecipada. A folha também fornece justificativas e previstos com supressões. Justificativas entram no DSR. Os previstos podem interferir no fallback de folga semanal. Mudança em A1/A6 por esse fallback [nao verificado]. `app/ponto/turnos.py:2827`, `app/ponto/services/fechamento.py:894`, `app/ponto/services/fechamento.py:940`, `app/ponto/motor_calculo_v2.py:1070`, `app/ponto/motor_calculo_v2.py:1187`, `app/ponto/motor_calculo_v2.py:2731`, `app/ponto/motor_calculo_v2.py:2874` |
+| Folgas | Ambos consultam sob demanda. A folha também percorre os dias da fatia para montar os previstos. O contraexemplo de dezembro tem a mesma classificação pelos dois caminhos. `app/ponto/services/esmeril_espelho.py:200`, `app/ponto/services/fechamento.py:940`, `app/ponto/motor_calculo_v2.py:907`, `app/ponto/tests/test_esmeril_regua_por_dia.py:237` |
+| Batidas | Ambos excluem retratadas, carregam um dia civil de cada lado e aplicam o mesmo recorte por fatia. O Esmeril inclui as frações após `23:59:59` no último dia do pad. Efeito dessa fração em A1/A6 [nao verificado]. `app/ponto/services/esmeril_espelho.py:193`, `app/ponto/janelas.py:12`, `app/ponto/turnos.py:3014`, `app/ponto/services/fechamento.py:394` |
+
+## Custo e regressões
+
+**SQL de `FolgaDia` por pessoa na lavra.** Na c3, o mapa custava **1 consulta** quando alcançava a carga do motor e **0** nas saídas anteriores. Na c5, cada chamada ao juiz custa **0** com célula, **1** sem foto no mês, **2** com foto quando a decisão termina na data exata ou no ciclo, e **4** quando precisa buscar as folgas anterior e posterior. No caso de dezembro são **12 consultas só para classificar os três pares**. Previsto, intervalo e banco de horas comercial podem fazer outras chamadas. A main já consultava sob demanda. Total por pessoa e multiplicação efetiva na frota [nao verificado]. `app/escala/alimentacao.py:83`, `app/escala/models.py:1226`, `app/escala/models.py:1425`, `app/escala/models.py:1448`, `app/escala/models.py:1495`, `app/ponto/motor_calculo_v2.py:1425`, `app/ponto/motor_calculo_v2.py:1499`, `app/ponto/motor_calculo_v2.py:3743`, `app/ponto/services/esmeril_espelho.py:259`, anexos `x_1_diff.patch` e `x_4_laudo_c3.md`
+
+- **A5, A9 e `so_escala`.** A5 e a medida de órfãs continuam lendo a ata das células da janela. A9 usa `ausencia_id` e pelo menos duas batidas nos mesmos turnos. `so_escala` conserva a consulta direta e sai antes das cargas de A1/A6. O teste da falha no motor confirma A5. Execução específica de A9 e `so_escala` na c5 [nao verificado]. `app/escala/models.py:1975`, `app/ponto/services/esmeril_espelho.py:118`, `app/ponto/services/esmeril_espelho.py:155`, `app/ponto/services/esmeril_espelho.py:165`, `app/ponto/tests/test_esmeril_regua_por_dia.py:269`
+- **Encerrado, LIMBO e intermitente.** O encerrado dentro da janela pode gerar A1/A6 na sua vigência. O encerrado antes dela tem a fatia pulada. A frota exige vínculo vigente hoje. A11 continua consultando LIMBO no fim antes da saída sem células. A fatia intermitente usa `MotorIntermitente`, com teste que cobra a classe, os três pares e ausência de períodos de folga trabalhada. Nenhuma regressão específica da mudança de aviso apareceu nesses caminhos. `app/ponto/services/fechamento.py:278`, `app/ponto/services/fechamento.py:314`, `app/colaboradores/queries.py:62`, `app/ponto/services/esmeril_espelho.py:116`, `app/ponto/motor_calculo_v2.py:3951`, `app/ponto/tests/test_esmeril_regua_por_dia.py:296`, anexo `x_3_entrega.md`
+
+## Testes e mutantes [nao verificado]
+
+| Caso | O que o teste cobra | [nao verificado]
+|---|---|
+| Tipos distintos, mesma régua com fases distintas e CCT no corte | Tipos e períodos corretos mesmo quando A6 coincide com a main, A1 agregada entre fases e data inicial de cada fatia. A troca de CCT é simulada. `app/ponto/tests/test_esmeril_regua_por_dia.py:80`, `app/ponto/tests/test_esmeril_regua_por_dia.py:160`, `app/ponto/tests/test_esmeril_regua_por_dia.py:172`, `app/ponto/tests/test_esmeril_regua_por_dia.py:184` |
+| Virada na pausa e buraco de vínculo | Um período de 660 min no vínculo antigo e zero períodos para o par no buraco. Conferir só A1/A6 vazios deixaria passar os dois defeitos. `app/ponto/tests/test_esmeril_regua_por_dia.py:195`, `app/ponto/tests/test_esmeril_regua_por_dia.py:205` |
+| Geradora só no pad e folga fora do pad | O x_9 registra falha nos dois testes ao restaurar as cargas antigas. O primeiro cobra ausência de período. O segundo cobra classificação igual à consulta direta. `app/ponto/tests/test_esmeril_regua_por_dia.py:214`, `app/ponto/tests/test_esmeril_regua_por_dia.py:225`, `x_9_red.txt:2`, `x_9_red.txt:9` |
+| Erros de carga e aviso | Sem aviso caem o `assertLogs` e o selo do `except: pass`. Com nome no aviso, o teste cobra a ausência do nome. Ao mover as cargas para dentro do `try`, o x_9 registra duas falhas, coerentes com os dois `assertRaises`. O trecho fornecido omite os tracebacks das asserções. `app/ponto/tests/test_esmeril_regua_por_dia.py:265`, `app/ponto/tests/test_esmeril_regua_por_dia.py:277`, `app/ponto/tests/test_esmeril_regua_por_dia.py:281`, `app/ponto/tests/test_contract_no_except_pass.py:73`, `x_9_red.txt:4`, `x_9_red.txt:11` |
+| Vínculo único e intermitente | Vínculo único é controle de A6 e dos 480 min. No intermitente, rodar o tipo final em todos os dias quebra o contrato de classe e de períodos. `app/ponto/tests/test_esmeril_regua_por_dia.py:285`, `app/ponto/tests/test_esmeril_regua_por_dia.py:296`, anexo `x_4_laudo_c3.md` |
+
+## FILA
+
+1. **Data e recorrência.** A1/A6 publicam a data civil da entrada. A6 conta períodos com repetição da data, regra herdada da main. A duplicação do mesmo par por duas fatias é o bloqueio acima. `app/ponto/services/esmeril_espelho.py:83`, `app/ponto/services/fechamento.py:434`, `app/docs/LEIS.md:119`, anexo `x_1_diff.patch`
+2. **Último segundo.** A diferença de microssegundos no fim do pad já existia. Efeito em A1/A6 [nao verificado]. `app/ponto/services/esmeril_espelho.py:196`, `app/ponto/janelas.py:18`, anexo `x_1_diff.patch`
+3. **Janela sem células.** O Esmeril mantém a saída anterior às cargas do motor quando a janela inteira está sem célula. A folha chama o apurador com os candidatos e as batidas que carregou. `app/ponto/services/esmeril_espelho.py:125`, `app/ponto/services/fechamento.py:965`, anexo `x_1_diff.patch`
+4. **Custo da lavra.** O total de SQL por pessoa e o tempo na frota continuam [nao verificado]. O x_9 dá tempo de suítes com 69 testes na candidata e 65 nos mutantes. `app/ponto/services/esmeril_espelho.py:265`, `x_9_red.txt:1`
+5. **Cobertura dos dublês.** Faltou desligar `carregar_bordas_da_geometria` num caso positivo em que um vínculo exclusivo de `ini−1` ou `fim+1` é necessário para acertar o par. O teste negativo atual sai antes de chamar o apurador. Faltou também retirar o feriado municipal mantendo as fatias. A fixture fornece feriados vazios, simula CCT e substitui `turnos_do_colab`, então pode esconder defeitos de praça, cadastro CCT e integração com A9. Para os bloqueios, faltam casos de duas vigências sem dono e de falha na carga da borda depois de uma fatia válida. `app/ponto/tests/test_esmeril_regua_por_dia.py:80`, `app/ponto/tests/test_esmeril_regua_por_dia.py:95`, `app/ponto/tests/test_esmeril_regua_por_dia.py:195`, `app/ponto/tests/test_esmeril_regua_por_dia.py:214`, `app/ponto/tests/test_esmeril_regua_por_dia.py:247`
+
+Execução independente dos testes, identidade Git do hash e alcance em produção [nao verificado]. [nao verificado]
+
+## 17/12 17:51 · sessao 2cfac035db7a · EC141-PA9-PA10-1112-1250 · verificador · origem=Code
+
+RESUMO: verde | proximo: colher cad1 e aguardar o pouso da INTERVALO para o cálculo | onde: app/docs/BACKLOG.md:2009
+
+O aval fecha PA9 e PA10 sem contrariar a regra viva. O laudo de 08:15 segurava somente o pouso que ativasse a liquidação e a exportação correspondentes. A resposta está registrada em `app/docs/PROMPTS.md:3751`, `app/docs/RELATO.md:2114` e `app/docs/BACKLOG.md:2010`. `x_aval.txt:1` · `x_motor_0815.md:24–25`
+
+**Conferência**
+
+- **PA9.** O fechamento soma e arredonda as horas, e `montar_linha_10` serializa a quantidade de HE em centésimos de hora. O divisor local está arquivado e sem leitor. Isso é compatível com o aval, que deixa a valoração no Domínio e manda o DP trocar **Horas mês para 210**, com vigência em **16/12/2026**, antes de calcular dezembro. O aval aceita o pagamento a maior se o Domínio usar 210 para a HE de 1–15/12. A publicação do procedimento, a proporcionalização efetiva, a troca pelo DP e o valor pago estão [nao verificado]. `x_aval.txt:1` · `app/ponto/services/fechamento.py:431–433` · `app/ponto/services/fechamento.py:1188–1193` · `app/folha/export.py:34–45` · `app/folha/export.py:843–850` · `app/core/views_config.py:458–466` · `.claude/skills/dinheiro-e-exportacao/SKILL.md:40–44`
+- **PA10.** A L-026 existe na linha **77**. Os cinco métodos citados nela existem. `corte_da_empresa` lê `Empresa.dia_inicio_competencia`, e as janelas usam esse corte. Com corte 21, a comp 12 vai de **21/11 a 20/12**, e a seguinte é **01/2027**. A emissão única com origem dezembro vem do aval. A L-085 mantém inteiro na comp 12 o plantão iniciado em 20/12, mesmo com saída em 21/12. A vedação ao TXT de reposição consta do próprio aval e é compatível com o corte ESPELHO-ONLINE de **03/12**. A atribuição específica a **27/11** fica [nao verificado]. `x_aval.txt:1` · `app/docs/LEIS.md:77` · `app/docs/LEIS.md:119` · `app/ponto/janelas.py:22–84` · `app/docs/CORTES.md:382` · `app/docs/CORTES.md:678`
+- **Guarda e escopo.** A guarda da cópia inclui **09/2026**, e sua proteção por empresa usa o K6, `competencia_entregue`. A permissão geral da L-113 fora da guarda convive com a proibição específica da EC141 de tocar **qualquer competência exportada**. O `!` anterior autoriza o motor no escopo do dossiê v3. `x_aval.txt:1` · `app/ponto/services/fechamento.py:39–45` · `app/ponto/services/fechamento.py:1867–1879` · `app/folha/export.py:668–706` · `app/docs/LEIS.md:160–161` · `.claude/skills/dinheiro-e-exportacao/SKILL.md:30–39` · `app/docs/PROMPTS.md:3651` · `app/docs/PROMPTS.md:3733` · `CLAUDE.md:189–192`
+
+**Para a construção**
+
+- **Exige:** carga por vigência com leitor, HE em horas no TXT e preservação dos minutos por fase e origem até a fronteira da folha. Na PA10, lançar o saldo conhecido após o dia 20 **uma vez em 01/2027**, com origem dezembro, e provar emissão única em reprocessamento pela bateria de cálculo. O formato operacional da marca de origem está [nao verificado]. `x_aval.txt:1` · `x_motor_0815.md:24–25` · `app/docs/LEIS.md:64` · `app/docs/LEIS.md:138` · `.claude/skills/validacao-do-calculo/SKILL.md:11–16`
+- **Proíbe:** pôr divisor ou valor em reais no motor ou no TXT, emitir TXT de reposição, duplicar o saldo, cravar a data no motor, criar lei e mexer na guardada 09/2026 ou em qualquer competência exportada. `x_aval.txt:1` · `app/docs/PROMPTS.md:3651` · `app/docs/PROMPTS.md:3733` · `app/docs/PROMPTS.md:3751`
+
+**Fila e linhas atuais.** A PAR saiu da trava. A Ordem Viva está no `app/docs/BACKLOG.md:2009`, e a linha da obra está em `app/docs/BACKLOG.md:2010`. O retrato fornecido registra o despacho de **cad1** para cadastro e leitor em `regua_para`, com pouso junto do cálculo após a INTERVALO. O estado efetivo do construtor e do pouso está [nao verificado]. Na cópia, os registros do laudo e da resposta estão em `app/docs/RELATO.md:2018` e `app/docs/RELATO.md:2114`. `app/docs/CORTES.md:691–692` · `x_registros.txt` (trecho `app/docs/RELATO.md:9347` e `app/docs/RELATO.md:9352`)
+
+Usei o literal fornecido em `x_aval.txt:1`. O literal sob `logs/` e a identidade Git da cópia estão [nao verificado].
 
 ## 17/12 17:46 · sessao b277fa363a1e · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · leitura · origem=Code
 
@@ -1512,227 +1626,4 @@ A opção selecionada exibe **“A fase marcada é a mesma da escala atual.”**
                     resumo_inicio=resumo_inicio, aviso_mes=aviso_mes)
 ```
 
-## 17/12 17:09 · sessao b55a8fb81bfa · INTERVALO-TURNO-CURTO-1712-1710 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: devolver ao chat a divergência do Cadastro × Realidade (C2) | onde: app/escala/services/cadastro_realidade.py:304
-
-1. **Regra viva.** Feita a precisão da L-032, não encontrei outro conflito normativo no aval. A divergência é concreta: “como o sistema já faz hoje” e “proibido mudar o que o sistema já conta” dão resultados incompatíveis no C2. Para um dia elegível de 4 h, com 60 min cadastrados por duração e sem pausa batida, o aval manda contar 240 min e o C2 usa 180 min na média. `app/docs/CORTES.md:700` (anexo) · `app/docs/LEIS.md:82` · `CLAUDE.md:31` · `app/escala/services/cadastro_realidade.py:301` · `app/escala/services/cadastro_realidade.py:304`
-
-2. **Leitores na cópia.** A equivalência com a `main` e os valores gravados em produção ficam [nao verificado].
-
-   | Leitor | O que faz até 4 h, sem horário de pausa e sem pausa batida |
-   |---|---|
-   | Motor | Não desconta a duração cadastrada dos minutos trabalhados. `app/ponto/motor_calculo_v2.py:3068` · `app/ponto/motor_calculo_v2.py:3093` · `app/ponto/motor_calculo_v2.py:3205` · `app/ponto/motor_calculo_v2.py:3530` · `app/ponto/motor_calculo_v2.py:3550` |
-   | Célula | O juiz devolve a duração cadastrada sem janela de pausa. O **C2** usa esse valor e já o desconta, sem guarda de 4 h. A grade do realizado conserva o tempo. `app/ponto/juiz_batida.py:407` · `app/ponto/juiz_batida.py:433` · `app/escala/services/cadastro_realidade.py:301` · `app/escala/services/cadastro_realidade.py:304` · `app/escala/utils.py:2202` · `app/ponto/turnos.py:743` |
-   | Espelho | O realizado conserva o tempo no modo duração. O campo pago lê `DiaPago`, cuja rubrica de trabalhadas recebe os minutos do motor. `app/ponto/services/espelho.py:285` · `app/ponto/turnos.py:743` · `app/ponto/services/espelho.py:842` · `app/ponto/services/dia_pago.py:202` |
-   | Banco de horas | O comercial usa a base de HE do motor, sem desconto adicional pela duração cadastrada. O saldo semanal ainda deduz as extras pagas e a jornada proporcional. `app/ponto/motor_calculo_v2.py:281` · `app/ponto/motor_calculo_v2.py:3624` · `app/ponto/motor_calculo_v2.py:3734` · `app/ponto/motor_calculo_v2.py:3747` |
-
-3. **Fronteira.** O aval fala do dia efetivamente cumprido, medido antes do desconto da pausa. Com **4 h exatas**, conta inteiro, mesmo se o previsto for maior. Com **4 h 01 min** que já ultrapassaram o limiar e **60 min** cadastrados, a leitura conjunta do aval e da L-032 manda descontar **os 60 min**, restando **3 h 01 min**. Os 15 min são o piso da faixa, e a regra escrita não limita o desconto ao minuto excedente. O aval não especifica como tratar uma marcação de borda que faça a batida bruta e a jornada efetiva ficarem em lados opostos do limiar. `app/docs/CORTES.md:700` (anexo) · `app/docs/LEIS.md:82` · `app/docs/LEIS.md:117` · `app/escala/models.py:16`
-
-4. **Intervalo com horário.** O corte se limita ao cadastro **sem horário**. Para pausa fixa sem batida, a L-032 mantém a dedução do intervalo cadastrado na janela declarada do dia. No realizado, sai somente a parte dessa janela que cai dentro da presença. A L-031 rege a indenização da pausa não batida. `app/docs/CORTES.md:700` (anexo) · `app/docs/LEIS.md:79` · `app/docs/LEIS.md:82` · `app/docs/PROMPTS.md:3629` · `app/ponto/turnos.py:743`
-
-## 17/12 17:09 · sessao 2d4ab3af30c9 · HJ026-DOMINGO-1712-1705 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir a regra no aval e seguir com os REDs e a localização do corte | onde: app/docs/PROMPTS.md:2852
-
-1. **A divergência é a regra de pareamento.** O aval diz que só um vão de 11 h ou mais separa jornada. A V3 realmente dizia isso, mas foi substituída pela V4, e a sequência chegou à V6. Na V6, o teto diário vira sinal C9, o limite de 26 h continua cortando e a separação entre pausa e jornada segue a classe. Para o par antecipado abaixo de 26 h, o resultado esperado continua sendo uma jornada, com a antecipação na Gestão de HE para decisão. O RED primeiro, o `!` para tocar no motor e o destino administrativo dos casos de cadastro ou batida estão de acordo com as regras. A classificação individual dos outros três casos fica [nao verificado]. `x_aval.txt:1` (anexo), `app/docs/PROMPTS.md:2829`, `app/docs/PROMPTS.md:2839`, `app/docs/PROMPTS.md:2844`, `app/docs/PROMPTS.md:2852`, `CLAUDE.md:22`, `CLAUDE.md:189`, `app/docs/LEIS.md:124`.
-
-2. **Na cópia, o teto do dia ainda separa o par.** O aval de 26/10 pôs previsto + 4 h no fecho, com a exceção da L-084 quando as duas pontas distam mais de 3 h dos marcos. O corte de 28/10, opção (c), manteve esse teto e mandou os pares separados à lista Cadastro x Realidade. O ramo está em `parear_turnos`, que deixa a entrada aberta e a saída órfã. O relato histórico registra esse mecanismo para os dois colaboradores, com pares de 779–784 min contra teto de 732 min. O aval novo libera os REDs e a localização do corte para esta fatia. A aplicação da regra no cálculo vivo continua sujeita ao encerramento da PAR, cujo encaminhamento registrado para os cortes de teto foi lista ao DP e bateria do motor v3. `app/docs/PROMPTS.md:1484`, `app/docs/PROMPTS.md:1486`, `app/docs/PROMPTS.md:1599`, `app/ponto/turnos.py:89`, `app/ponto/turnos.py:1453`, `app/docs/RELATO.md:10208`, `app/docs/CORTES.md:691`, `app/docs/RELATO.md:15`, `x_aval.txt:1` (anexo).
-
-3. **Nota de contagem.** São seis datas distintas, quatro na comp 11 e duas na 12. Se ambos os colaboradores tivessem ocorrência em todas, seriam 12 dias-colaborador. Os 2.404 min são um agregado, e o corpus registra outro recorte histórico de 11 casos, seis de um colaborador e cinco do outro. A lista dos dez dias-colaborador deste aval fica [nao verificado]. `x_aval.txt:1` (anexo), `app/docs/RELATO.md:10208`.
-
-4. **A exportação da comp 11 fica [nao verificado].** O aval a chama de exportada, o corte das 15:03 diz que o TXT “sai pelo caminho de hoje” e os registros anteriores dizem que a 11 ainda não estava entregue. A proibição do aval vale para a obra. Uma cura no juiz pode alcançar o gravado no próximo evento da comp 11, mesmo sem recálculo manual. Alteração de batida ou decisão de HE chama `recalcular_por_evento`, que resolve a competência do fato e chama `recalcular_fechamento_mes`, escritor do `FechamentoMensal`. A guarda da cópia só lista 09/2026. Se a 11 estiver exportada e houver diferença, o escritor prevê aviso no log e Pauta DP com antes e depois. O disparo efetivo e qualquer regravação ficam [nao verificado]. `x_aval.txt:1` (anexo), `app/docs/CORTES.md:694`, `app/docs/RELATO.md:8289`, `app/docs/RELATO.md:8732`, `app/ponto/registro_batida.py:254`, `app/ponto/portas/he.py:245`, `app/ponto/services/fechamento.py:39`, `app/ponto/services/fechamento.py:733`, `app/ponto/services/fechamento.py:1386`, `app/ponto/services/fechamento.py:1522`, `app/ponto/services/fechamento.py:2189`.
-
-5. **Nota de referências.** `BACKLOG:2533` aponta para JUSTIFICATIVA-PAGA-O-PERIODO. A linha de MOTOR-LE-O-TURNO é `app/docs/BACKLOG.md:2537`. `app/docs/PROMPTS.md:2829` aponta corretamente para a V3 histórica. A divergência é tratá-la como regra vigente, conforme a substituição em `app/docs/PROMPTS.md:2852`.
-
-## 17/12 17:08 · sessao 51c5818c58f6 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar a suíte e conferir os REDs, opus verificar, Ronald cortar B-I27c | onde: app/ponto/motor_calculo_v2.py:2904
-
-O laço mensal e o trecho R3 agora recebem medidas do mesmo rateio diário. Na execução isolada, com cadastro de 60 min, o par e a cauda consumiram **60/0** quando o primeiro par tinha 120 min e **30/30** quando tinha 30 min. Na base, a cauda consumiu outros 60 min nos dois casos. A pausa posicional de 50 min suprimiu o desconto pré-assinalado e deixou **10 min de indenização na cauda**, pela L-031/L-131. [app/ponto/motor_calculo_v2.py:2106] [app/ponto/tests/test_intervalo_pre_assinalado.py:81] [app/ponto/tests/test_intervalo_pre_assinalado.py:117]
-
-**Verificação.** Compilei em memória os oito arquivos do diff, rodei `git diff --check` e executei os 16 testes de `IntervaloPreAssinaladoTest` com substitutos em memória para as dependências de Django e ORM. Os dois testes novos deram RED na base. Os oito patches abaixo passaram em `git apply --check` e as alterações correspondentes produziram os REDs indicados na execução isolada. O runner oficial parou no import de `django.core`. A suíte, o GET/POST integrado, a competência 11 e a medição `540/0/540` ficam [nao verificado]. [app/manage.py:11] [app/ponto/tests/test_intervalo_pre_assinalado.py:47] [nao verificado]
-
-**LEI-AKITA padrao=Single Writer Principle**. [app/ponto/motor_calculo_v2.py:2106] [app/docs/LEIS.md:154]
-
-### Motor e decisões de fixture
-
-| Sítio | Alteração |
-|---|---|
-| `app/ponto/motor_calculo_v2.py:2106` | A pausa posicional entregue pelo pareador entra no mesmo cálculo de gozo, desconto e devido. |
-| `app/ponto/motor_calculo_v2.py:2851` | A coleta R3 acontece antes do rateio. A guarda da entrada já paga e do trecho invertido continua aplicada em `:2897`. |
-| `app/ponto/motor_calculo_v2.py:2904` | Uma chamada por jornada prepara as medidas dos pares fechados e dos trechos R3 elegíveis. |
-| `app/ponto/motor_calculo_v2.py:2958` | O trecho R3 usa a medida preparada e leva seus valores de pausa ao período aberto. O leitor de insumos do calculador passa pelo ramo de aberto antes de recolher esses campos. A paridade desse leitor para R3 fica [nao verificado]. [app/ponto/calculador/alimentacao.py:98] |
-
-- **Par relâmpago.** Com a janela 02–03, o pareador deixou `00:02 S` e `01:00 E` em turnos distintos na checagem isolada. `par_completo` exige as duas marcas no mesmo turno encerrado. A lista recebe dia `None` e retira o verbo do sinal vizinho. A janela 01–02, aplicada só ao teste dos dois sinais, reuniu as três marcas no mesmo turno na checagem isolada e ficou fora do par de quatro minutos. [app/ponto/turnos.py:1365] [app/ponto/turnos.py:2177] [app/ponto/services/par_relampago_na_lista.py:328] [app/ponto/tests/test_revisar_par_relampago.py:226] [nao verificado]
-- **B6, PL, D12F e N12S.** O validador do modelo exige pausa nas jornadas cadastradas dessas fixtures. B6 tem piso de 15 min e as outras três têm piso de 60 min. Declarei 60 min por duração nas quatro e acrescentei quatro controles, de **300, 1.380, 620 e 645 min** trabalhados, com **D=60 e I=0**. Também preservei a fronteira de HE de 10/11 min em D12F com saídas às 20:10 e 20:11. Os controles de fixture pelo runner Django ficam [nao verificado]. [app/escala/models.py:6] [app/escala/models.py:594] [app/escala/models.py:828] [app/ponto/tests/test_o280_bateria_da_lei.py:3680] [app/ponto/tests/test_o280_bateria_da_lei.py:5726]
-- **Bob.** O caso 2 passa de 378 para **438 min** e D sem batida de 60 para **0**. O caso 4b passa de 86 para **146 min** e conserva 130 min fora da janela. O caso 8 continua com **291 min** e guarda `(0, 1)` para a pausa que cai dentro do par já pago. Os três números foram reproduzidos com o motor e o pareador na execução isolada. [app/ponto/tests/test_bob_dia_pago_se_contradiz.py:157] [app/ponto/tests/test_bob_dia_pago_se_contradiz.py:202] [app/ponto/tests/test_bob_dia_pago_se_contradiz.py:220]
-
-**PENDENTE DE CORTE — B-I27c.** O asserto original continua em **150 min**. Com o cadastro válido de 60 min por duração, o anexo x₂ registra **90 min** na base. O caso continua pendente para a jornada efetiva de até 240 min, com o mesmo asserto e sem asserto adicional para essa faixa. [app/ponto/tests/test_o280_bateria_da_lei.py:4280] [app/ponto/motor_calculo_v2.py:2120]
-
-### Os 41 vermelhos do anexo x₂
-
-**T** trabalho, **D** desconto, **I** indenização, **N** noturno de relógio/legal e **HE** horas extras. Valores em minutos. A coluna **Entrega** registra os gabaritos da cópia. Execução oficial [nao verificado].
-
-| # | Teste | Antigo | Entrega | Regra | [nao verificado]
-|---:|---|---|---|---|
-| 1 | F2 Família 1 — `test_o280_bateria_da_lei.py:3666` | T360, I0 | T300, I0 | L-031/L-032, duração |
-| 2 | A6 Família 2 — `test_o280_bateria_da_lei.py:3954` | T1020, I60, HE300 | T960, D60, I0, HE300 | L-031/L-032 |
-| 3 | A6b Família 2 — `test_o280_bateria_da_lei.py:3960` | T840, I60, HE300 | T780, D60, I0, HE300 | L-031/L-032 |
-| 4 | F7e — `test_o280_bateria_da_lei.py:3872` | T630, D0, I60, HE90 | T570, D60, I0, HE90 | L-031/L-032 |
-| 5 | A10 — `test_o280_bateria_da_lei.py:3963` | T720, HE0 | T660, HE0 | L-032, previsto zero |
-| 6 | F2 Família 4 — `test_o280_bateria_da_lei.py:4402` | T360, N300/342,86 | T300, N300/342,86 | L-032, duração sem posição |
-| 7 | F7f — `test_o280_bateria_da_lei.py:4474` | T660, N390/445,71 | T600, N330/377,14 | L-032, janela 01–02 |
-| 8 | B-I27c — `test_o280_bateria_da_lei.py:4280` | T150 esperado, T90 no x₂ | T150 esperado, pendente de corte | Decisão 6, T8 |
-| 9 | B-I27f 07:00 — `test_o280_bateria_da_lei.py:4322` | T1440, atraso 0 | T1380, atraso 0 | L-032, plantão que cruza |
-| 10 | B-I27f 07:30 — `test_o280_bateria_da_lei.py:4322` | T1410, atraso 30 | T1350, atraso 30 | L-032/L-093 |
-| 11 | F9c — `test_o280_bateria_da_lei.py:4103` | T300, D0, I0 | T240, D60, I0 | L-084/L-031/L-032 |
-| 12 | A9 — `test_o280_bateria_da_lei.py:4874` | T900, CxR0 | T840, CxR0 | L-032 |
-| 13 | A6 Absurdo — `test_o280_bateria_da_lei.py:4764` | T1020, I60, HE300 | T960, D60, I0, HE300 | L-031/L-032 |
-| 14 | A6b Absurdo — `test_o280_bateria_da_lei.py:4767` | T840, I60, HE300 | T780, D60, I0, HE300 | L-031/L-032 |
-| 15 | A7 — `test_o280_bateria_da_lei.py:4770` | T1560 | T1500 | L-032 |
-| 16 | A15 — `test_o280_bateria_da_lei.py:4790` | T1439 | T1379 | L-032 |
-| 17 | F10e — `test_o280_bateria_da_lei.py:4585` | T660, HE100 feriado 0 | T600, HE100 feriado 0 | L-032/L-085 |
-| 18 | I26-A1 — `test_o280_bateria_da_lei.py:5671` | T680, atraso 40 | T620, atraso 40 | L-032/L-093 |
-| 19 | I26-A3 — `test_o280_bateria_da_lei.py:5685` | T300, atraso 0 | T240, atraso 0 | L-032, T8 |
-| 20 | I26-A4 — `test_o280_bateria_da_lei.py:5707` | T600, antecipada 120 | T540, antecipada 120 | L-032/L-093 |
-| 21 | I26-A6 — `test_o280_bateria_da_lei.py:5726` | T730, HE0 | T670, HE0 | L-032, duração |
-| 22 | I26-A7 — `test_o280_bateria_da_lei.py:5726` | T731, HE11 | T671, HE0 | L-032, duração |
-| 23 | I26-D1 — `test_o280_bateria_da_lei.py:5811` | T426, atraso 234 | T366, atraso 294 | L-032/L-093 |
-| 24 | I26-E2 — `test_o280_bateria_da_lei.py:5867` | T630, atraso 30 | T570, atraso 90 | L-032/L-093 |
-| 25 | I26-E5 — `test_o280_bateria_da_lei.py:5881` | T540, atraso 120 | T480, atraso 180 | L-032/L-093 |
-| 26 | I26-F1 — `test_o280_bateria_da_lei.py:5902` | T705, atraso 15 | T645, atraso 15 | L-032/L-093 |
-| 27 | I26-F2 — `test_o280_bateria_da_lei.py:5909` | T690, antecipada 30 | T630, antecipada 30 | L-032/L-093 |
-| 28 | I26-F3 — `test_o280_bateria_da_lei.py:5916` | T696, atraso/antecipada 12/12 | T636, atraso/antecipada 12/12 | L-032/L-093 |
-| 29 | B-B27 — `test_o280_bateria_da_lei.py:5300` | T540 em 14 ordens, T600 em 4, T300 em 6 | T540 em 18 ordens, T300 em 6 | L-032, janela do par sobrevivente |
-| 30 | B-I28 — `test_o280_bateria_da_lei.py:5250` | T735, I60, HE11 | T675, I0, HE0 | L-031/L-032, base HE de 671 |
-| 31 | B-P4b — `test_o280_bateria_da_lei.py:5381` | T720, D0, I60 | T660, D60, I0 | L-031/L-032, cópia zerada |
-| 32 | B17 jornada — `test_o287_leg2_absurdos_do_esmeril.py:263` | T720, I60 | T660, I0 | L-031/L-032/L-085 |
-| 33 | B17 soma das competências — `test_o287_leg2_absurdos_do_esmeril.py:268` | 720 | 660 | L-090, jornada inteira na comp. 10 |
-| 34 | B21 jornada — `test_o287_leg2_absurdos_do_esmeril.py:301` | T720, I60, abono 0 | T660, I0, abono 0 | L-031/L-032/L-089 |
-| 35 | B21 soma com abono — `test_o287_leg2_absurdos_do_esmeril.py:309` | 720 | 660 | L-089, cancelamento do abono |
-| 36 | B19 — `test_o287_leg2_absurdos_do_esmeril.py:202` | T720, I60 | T660, I0 | L-084/L-031/L-032 |
-| 37 | B22 — `test_o287_leg2_absurdos_do_esmeril.py:211` | T720, I60, um aberto | T660, I0, um aberto | R3/L-031/L-032 |
-| 38 | B32 — `test_o287_leg2_absurdos_do_esmeril.py:223` | FT720 | FT660 | L-086/L-032 |
-| 39 | Manter as duas — `test_revisar_par_relampago.py:226` | 2 no primeiro GET, 1 observado no x₂ | 2 antes do POST e 1 depois, fixture 01–02 | Turno comum |
-| 40 | Furo só de intervalo — `test_furo_so_intervalo_nao_retem.py:184` | Campos `intervalo` diferentes | Campos iguais, cadastro 60 por janela | DNA e L-033 |
-| 41 | Ata legada — `test_ata_legada_sem_acesa.py:23` | `(0, sem cadastro)` | `(60, janela declarada)` | DNA, pontas ausentes e pausas batidas vazias |
-
-O pino de B-I28 agora também cobra que os 11 min da cauda saiam do trabalho. Com os efetivos do caso injetados na execução isolada, a pausa por duração já zerou a HE enquanto a cauda continuou paga. A asserção adicional mantém a mordida na geometria da L-097. [app/ponto/tests/test_o280_bateria_da_lei.py:5257]
-
-### Mutantes
-
-Cada bloco se aplica separadamente a partir da raiz da cópia.
-
-**Saldo novo no R3.** Faz a cauda voltar a consumir 60 min. O controle integral passa de 60/0 para 60/60 e o parcial de 30/30 para 30/60. [app/ponto/tests/test_intervalo_pre_assinalado.py:81]
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2961,5 +2961,5 @@
-             _saida_base_a = None
-             for _e_a, _s_a, janela, _itv_a in trechos:
--                self._intervalo_preparado = janela, next(medidas_por_dia[_d_a])
-+                next(medidas_por_dia[_d_a])
-                 try:
-                     _pc = self.calcular_periodo(_e_a, _s_a, _itv_a)
-```
-
-**Pausa posicional ignorada.** Com o vão de 50 min, o primeiro par volta de T120 para T60 e a cauda perde I10. [app/ponto/tests/test_intervalo_pre_assinalado.py:117]
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2882,6 +2882,4 @@
-                     if _f0_a is not None and _ia.timestamp == _f0_a.timestamp:
-                         _pares_a.append((_za.timestamp, _ult_a.timestamp, ()))
--                        pausa = (localizar(_ia.timestamp), localizar(_za.timestamp))
--                        pausas_posicionais_por_dia[_d_a] = {pausa[1]: (pausa,)}
-                     else:
-                         self._dia_aberto_pausa_no_par_pago += 1
-```
-
-**Decisão 2 da c54, flag do cadastro.** Força `True` e troca T/D/I de `660/60/0` para `720/0/60`. [app/ponto/tests/test_intervalo_pre_assinalado.py:54]
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2109,4 +2109,5 @@
-         internos = [self._intervalos_na_janela(janela[0], janela[1], intervalos)
-                     for _, _, janela, intervalos in pares]
-+        indenizavel = True
-         pausas_posicionais = pausas_posicionais or {}
-         vaos = [pausas_posicionais.get(localizar(entrada), ()) for entrada, _, _, _ in pares]
-```
-
-**Decisão 3 da c54, déficit sem tolerância.** Reintroduz dez minutos de tolerância e zera I10 na cauda. [app/ponto/tests/test_intervalo_pre_assinalado.py:117]
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2146,4 +2146,6 @@
-             devido, sum(m.gozado for m in medidas), desconto_sem_batida, indenizavel or tem_batida,
-         )
-+        if tem_batida and 0 < suprimido <= TOLERANCIA_INTRA_MIN:
-+            suprimido = indenizado = 0
-         # L-131: a pausa interna pertence ao próprio par. O vão entre pares pertence ao sucessor.
-         # Sem vão reconhecido, o maior par fechado carrega a rubrica, como nos controles de dobra.
-```
-
-**Decisão 4 da c54, portador da L-131.** Leva I30 ao sucessor do primeiro vão e muda a distribuição `0/0/30` para `0/30/0`. [app/ponto/tests/test_intervalo_pre_assinalado.py:207]
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2148,5 +2148,5 @@
-         # L-131: a pausa interna pertence ao próprio par. O vão entre pares pertence ao sucessor.
-         # Sem vão reconhecido, o maior par fechado carrega a rubrica, como nos controles de dobra.
--        portador = max((i for i, (dentro, vao) in enumerate(zip(internos, vaos)) if dentro or vao),
-+        portador = min((i for i, (dentro, vao) in enumerate(zip(internos, vaos)) if dentro or vao),
-                        default=max(range(len(pares)), key=lambda i: pares[i][2][1] - pares[i][2][0]))
-         medidas[portador].devido = devido
-```
-
-**Decisão 5 da c54, pausa reconhecida no par curto.** Apaga o desconto e troca T/D de `270/60` para `330/0`. [app/ponto/tests/test_intervalo_pre_assinalado.py:173]
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2136,4 +2136,6 @@
-             desconto = self._intra_real(pausas) + sem_horario
-             desconto_base = self._intra_real(pausas_na_base) + sem_horario_na_base
-+            if dentro and (s - e).total_seconds() <= 360 * 60:
-+                desconto = desconto_base = 0
-             sem_batida = desconto if descontar_cadastro else 0
-             desconto_sem_batida += sem_batida
-```
-
-**Duração declarada ignorada.** Troca T/D de `660/60` para `720/0` com flag `False`. O mesmo desconto é cobrado pelos quatro controles de cadastro. [app/ponto/tests/test_intervalo_pre_assinalado.py:66] [app/ponto/tests/test_o280_bateria_da_lei.py:3680]
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2118,5 +2118,5 @@
-         tem_batida = any(intervalos for _, _, _, intervalos in pares) or any(vaos)
-         descontar_cadastro = not tem_batida and not indenizavel
--        saldo_sem_horario = cadastrado if descontar_cadastro and fonte == 'duracao declarada' else 0
-+        saldo_sem_horario = 0
-         medidas = []
-         bruto = 0
-```
-
-**Janela posicionada ignorada.** Apaga a interseção e troca T/D de `660/60` para `720/0`. [app/ponto/tests/test_intervalo_pre_assinalado.py:54]
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2127,5 +2127,5 @@
-             bruto_base = max(0, (fim_base - e).total_seconds() / 60)
-             bruto += bruto_base
--            pausas = self._intervalos_na_janela(e, s, janelas) if descontar_cadastro else dentro
-+            pausas = () if descontar_cadastro else dentro
-             pausas_na_base = pausas if fim_base == s else self._intervalos_na_janela(e, fim_base, pausas)
-             # L-097(b): a pausa da cauda reduz o trabalho. Só o gozo dentro da base abate o mínimo.
-```
-
-_3899 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3902 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
