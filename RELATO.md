@@ -8469,6 +8469,11 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 07:08 colhido PREVISTO-ZERADO-SEM-GUARDA inteira_c9/r.rc (07:07 rc=3): nao rodou, verificador com bloqueio
 - 07:10 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA recorte_c2/r.rc (07:10 rc=0): candidata verde (102 testes), m11 e m12 mortos; 15 de 15 com os 13 do c1
 - 07:12 ACORDA-NA-PORTA-USO espera o pouso da ORFAOS-DOS-CENSOS-DE-HOST p2b, dona dos tres censos vermelhos
+- 07:15 colhido PREVISTO-ZERADO-SEM-GUARDA laco_c9/r.rc (07:14 rc=0): REDESENHAR, bloqueia 3, fila 4; trava de Empresa na entrada do ato (D); aprovacao individual e reabertura sobem a bloqueio pelo PRONTO
+- 07:15 PREVISTO-ZERADO-SEM-GUARDA, conferencia MENOS-E-MAIS: D muda muitas portas sem custo medido; desenho_c10 (Codex leitura) fecha o censo e compara com a trava na propria linha do mensal; construtor so depois | contestavel
+- 07:16 O122-ETAPA-2 c3 parada por mim no mutante 8: 3324 testes com 1 falha e 1 erro, os dois do proprio teste (ciclo da filha diferente do pai; filtro sem os campos vazios do formulario)
+- 07:16 O122-ETAPA-2 c4 = 03c200925 (so testes): 19 verdes; cadeia recorte, volta, verificador final e inteira no ar
+- 07:16 colhido DESLIGADO-PORTA-DO-CHAMADO triagem_c19h/r.rc (07:16 rc=0): CONTINUAR, 8 bloqueios (os 7 do laudo mais analisar com estado velho), fila 2 (403 das APIs; token velho do FCM); uma volta com um construtor
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
