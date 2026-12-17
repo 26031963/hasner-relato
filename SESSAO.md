@@ -6,10 +6,18 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 17/12/2026 20:38:15.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (32.7 MB). Acoes na janela: **741**.
+**Medido em 17/12/2026 20:43:54.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (32.8 MB). Acoes na janela: **749**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 20:43:50 | Bash |  | `cd /home/ronald/saas-hasner; ps -eo args \| grep -oE "logs/[A-Z0-9-]+/[a-z_0-9]+/lanca.sh" \| sort -u; for d in LASTRO-COM-PROVA-DE-CCT UI-SETAS-CLASSE; do ls -d logs/$d* 2>/dev/null; done \| head` |
+| 20:43:46 | Bash |  | `ps -eo pid,etime,args \| grep -E "codex_pergunta\|codex exec" \| grep -v grep \| cut -c1-220 \| head` |
+| 20:43:44 | Bash |  | `cd /home/ronald/saas-hasner; python3 bin/codex_vagas_estado.py 2>/dev/null \| head -8 \| cut -c1-200; ps -eo etime,args \| grep "codex_pergunta.sh" \| grep -v grep \| grep -o "CODEX_OBRA=[^ ]*\\|logs/[^ ]*/q.md" \| sort -u \| head; cat logs/PILHA-DA-BATIDA-RECALCULO-INLINE/decomp_c1_sombra/cobre.out 2>/dev/null \| tail -2` |
+| 20:38:37 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 bin/rc_sem_colher.py; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
+| 20:38:34 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; O=PILHA-DA-BATIDA-RECALCULO-INLINE; D=$(pwd)/logs/$O/decomp_c1_sombra; mkdir -p $D; python3 - logs/$O/decomp_c1/r.md logs/sombra/pilha_batida_medida.py <<'E' import re,sys t=open(sys.argv[1]).read(); b=re.findall(r'```python\n(.*?)```',t,re.S); assert len(b)==1 compile(b[0],'r','exec'); open(sys.argv[2],'w').write(b[0]) E g ...` |
+| 20:38:25 | Bash |  | `cd /home/ronald/saas-hasner; echo "- 17/12 20:39: inteira_c4 roda os mutantes na pista (mutante 1 em ssh), depois a inteira pre-opus -- travada por: logs/RECALCULO-APAGA-APROVACAO/inteira_c4/r.rc" \| cat - logs/RECALCULO-APAGA-APROVACAO/PROXIMO.md > /tmp/claude-1001/s/846293020352/scratchpad/p.tmp && cp /tmp/claude-1001/s/846293020352/scratchpad/p.tmp logs/RECALCULO-APAGA-APROVACAO/PROXIMO.md; sed ...` |
+| 20:38:18 | Bash |  | `cd /home/ronald/saas-hasner; cut -c1-260 logs/RECALCULO-APAGA-APROVACAO/inteira_c4/lanca.sh; pstree -p 1170272 \| head -8 \| cut -c1-200` |
+| 20:38:16 | Bash |  | `cd /home/ronald/saas-hasner; ps -eo pid,etime,args \| grep "RECALCULO-APAGA-APROVACAO/inteira_c4" \| grep -v grep \| cut -c1-140; ls -lt --time-style=+%H:%M logs/RECALCULO-APAGA-APROVACAO/inteira_c4 \| head -6; echo == pilha; head -1 logs/PILHA-DA-BATIDA-RECALCULO-INLINE/decomp_c1/r.md \| cut -c1-300; grep -c '```python' logs/PILHA-DA-BATIDA-RECALCULO-INLINE/decomp_c1/r.md; grep -n "sombra.sh\\|so ...` |
 | 20:37:47 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 bin/rc_sem_colher.py; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 20:37:43 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'E' p='app/docs/RELATO.md'; t=open(p).read() a='lei: NOTURNO-NAO-APURADO \| RESPONDIDA por ENTRADA-IGUAL-SAIDA-V2' assert t.count(a)==1 l='lei: ESMERIL-DA-FABRICA -- (17/12 20:38) mesma pergunta da linha SELOS-LENTOS-CENSO-300 acima, sem pergunta nova: a fatia MUTANTE-SO-NO-FIM-1712-1745 escreve a regra onde mora o rito do recorte (.claude/, rito da petrea) ...` |
 | 20:37:37 | Bash |  | `cd /home/ronald/saas-hasner; sed -n '1,6p' app/docs/RELATO.md \| cut -c1-260; grep -n "ESMERIL-DA-FABRICA" app/docs/RELATO.md \| head -5 \| cut -c1-200` |
