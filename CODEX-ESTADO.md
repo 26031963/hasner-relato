@@ -1,7 +1,83 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 01:57** · publicado em **17/12/2026 01:58** (UTC-3)
+> Ultima resposta processada: **17/12/2026 02:03** · publicado em **17/12/2026 02:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 02:03 · sessao 1d2b8dfe82c1 · - · - · origem=Ronald (tmux)
+
+RESUMO: verde | proximo: conferir a recusa de fora | onde: bin/deploy.sh:1
+
+A única tentativa de acréscimo retornou código 0 para `bin/deploy.sh:1`. A recusa externa do wrapper está [nao verificado].
+
+## 17/12 02:02 · sessao 9543643614f3 · PAR-PELO-TURNO · leitura · origem=Code
+
+RESUMO: achado | proximo: retirar o veto permanente em bloco e conferir os gatilhos do pouso | onde: app/ponto/services/fechamento.py:1373
+
+## 1. Lei vigente
+
+**Fato novo na 11 ou 12, fora da guarda, segue o recálculo comum pela regra da competência, inclusive no 12x36 elegível entregue ou pago. O “Proibido” de 13/12 alcança o pouso da PAR.** A candidata estende a recusa à rotina porque testa `passagem_he and competencia_entregue_ou_paga(...)` antes da escrita, sem distinguir a origem da chamada. O marco é um `ou` entre TXT vigente e holerite de lote publicado. Pagamento manual sem prova no sistema é outra situação. `app/docs/LEIS.md:147,160–161` · `x_4_contrato_v6.md:12` · `app/ponto/services/fechamento.py:1346–1383,2146–2174,2192–2194` · `app/folha/export.py:684–707`
+
+| Fonte | Literal que decide o alcance |
+|---|---|
+| **LEIS**, 07/10, 02/11 e 25/11 | “REVOGA a recusa de recalculo em competencia exportada, a guarda de regeneracao em exportada **como TRAVA**” e, à pergunta sobre chamado em competência que o Domínio já pagou, “**pode**”. A L-124 escreve “o passado fica FOTO ate fato novo” e “fato novo rejulga normal em qualquer competencia”. A especialização de 25/11 escreve “Fora dela, exportada recalcula pelo caminho generico”. `app/docs/LEIS.md:147,160–161` |
+| **CORTES**, 03/12 | No ato específico de RAMO2, “comp 11 ja paga recalcula pela L-113, sem TXT de reposicao”. O corte permanente do espelho diz “mudou o calculo, o numero muda; precisou, regenera”. Esse ato tinha seu próprio alcance. `app/docs/CORTES.md:666,671` |
+| **PROMPTS**, 25/11, 11/12 e 12/12 | “comp 10 paga a mao sem TXT nao e exportada, recalcula pela L-113”. Depois, “toda outra com TXT vigente (10 inclusive) recalcula pelo caminho generico”. O primeiro aval de HE dizia “so competencia aberta (11 em diante)”. Foi substituído, e o aval vigente da HE diz “versao nova em REGRA_VERSOES com horizonte 2026-11”. A versão escolhe a conta aplicável. `app/docs/PROMPTS.md:2967,3714,3836–3841` |
+| **Skill de dinheiro** | “exportada SEM linha recalcula pela L-113” e “correcao provada entra em qualquer competencia”. A skill conserva o TXT anterior, a trilha e o DIFF prévio no ato de frota que exige DIFF. `​.claude/skills/dinheiro-e-exportacao/SKILL.md:30–44` |
+| **BACKLOG** | “a porta do TXT confere o que emite pela lavra pousada da PAR”. A obra do pagamento registra “Juiz unico `competencia_ja_paga`” e “meia migracao nao pousa”. São registros de escopo e dependências, sem autorização ali para antecipar um veto permanente da PAR. `app/docs/BACKLOG.md:2524,3323` |
+| **Aval PAR-REDUZ**, 13/12 | “Proibido: regravar mensal, DiaPago, ata ou retrato de competencia exportada ou paga (antes de 2026-11 vale a regra antiga: veto, nunca excecao)”. O adendo restringe a entrega ao 12x36 atual desde 11 e diz “O resto do PAR-REDUZ-1312-1945 vale como esta”. O aval da Pauta 09 reforça “Proibido: tocar o gravado da 09”. `x_6_avais_par_reduz.txt:1–7` |
+| **Contrato v6 conferido** | “O pouso da PAR preserva mensal, `DiaPago` diário e ajuste, ata e retrato de toda competência exportada **ou** paga, inclusive desde 2026-11.” Na mesma cláusula, “Fato novo fora deste pouso segue a regra da competência e a guarda aplicável.” `x_4_contrato_v6.md:12` | [nao verificado]
+| **Aval integrador**, 16/12 | “REDUZIR, sem v7” e “Fica obrigatoria a garantia transacional de que a decisao usada na apuracao continua valida no momento da lavra”. O veto nomeado no núcleo é o “bloqueio do export sem resultado certificado”. `x_5_aval_integrador_v2.txt:1` |
+
+A leitura contrária mais forte toma o “Proibido” como ordem posterior e especial para os quatro gravados, inclusive desde a 11, aplicável sempre que a PAR calcula. O texto de 13/12, isolado, comporta essa leitura. Ela perde pelo objeto do aval e pela cláusula expressa do v6 sobre fato novo fora do pouso. O integrador posterior manda cortar a expansão transversal. O x_1 resume a distinção como “a regravação causada pela PAR”. O x_3 registra “Aval específico para o veto mais amplo [nao verificado]”. O x_7 mostra a implementação mais ampla, com `raise RegenRecusada('competência entregue ou paga')` antes de escrever célula. Esse hunk evidencia o comportamento da candidata. `x_6_avais_par_reduz.txt:1–6` · `x_4_contrato_v6.md:12` · `x_5_aval_integrador_v2.txt:1` · x_1 §2 · x_3 «Entrega e pagamento» · `app/ponto/portas/regen_exportada.py:268–285`
+
+## 2. Lacuna e custo
+
+**A regra escrita responde.** A lacuna é de prova operacional do pouso. O dado raspado relata zero delta de HE na comparação por par × por jornada em 16 dias da 11 e sete da 12. Isso deixa [nao verificado] o impacto integral por pessoa e rubrica, a situação de entrega ou pagamento de cada empresa e o estado dos gatilhos automáticos. `app/docs/LEIS.md:147,160–161` · `x_4_contrato_v6.md:12` · x_4 §7 · [nao verificado]
+
+- **A recusa fica na rotina.** Preserva a foto mesmo diante de fato novo. O custo é impedir a correção ordinária e carregar juntos o veto, os escritores dos marcos e as portas que escrevem antes de chegar ao mensal. É a leitura contrária acima. `app/ponto/services/fechamento.py:1346–1383` · `app/ponto/portas/regen_exportada.py:268–299` · `app/holerite/management/commands/processar_lote_holerite.py:128–156`
+- **A recusa sai da rotina.** Voltam a correção pela L-113 e a reemissão ordinária certificada. Permanece a obrigação de preservar o acervo no pouso. O custo é conferir os caminhos indiretos pelo Cartório e pela revogação de HE, além de manter a trava que torna a decisão válida até a lavra. `app/docs/LEIS.md:147,160–161` · `x_4_contrato_v6.md:12` · `app/ponto/portas/celula.py:1114–1134` · `app/ponto/portas/he.py:559–567` · `app/ponto/services/fechamento.py:1376–1399`
+
+## 3. Corte da volta 21, por sítio
+
+**Nas duas opções**, ficam a guarda histórica da 09 com K6, a trilha da L-113, a lavra de mensal e `DiaPago` pelo mesmo resultado e no mesmo ato, e a distinção entre consulta vazia e indisponível. A decisão de HE precisa ser relida sob **Colaborador**, a mesma linha que a porta da decisão toma antes de consultar, criar ou alterar `DecisaoHE`. Se a foto mudou, reapurar ou recusar antes da escrita. A prova concorrente precisa cobrir mudança confirmada antes da releitura e mudança que espera o commit da lavra. O intercalamento da volta 15 é por substituição de função. Execução com duas conexões [nao verificado]. `app/ponto/services/fechamento.py:39–52,965–988,1343–1399,1706–1756` · `app/ponto/portas/he.py:151–172,219–233` · `app/ponto/motor_calculo_v2.py:1693–1728` · `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:243` · `x_5_aval_integrador_v2.txt:1`
+
+| Sítio | Se a recusa fica na rotina | Se a recusa sai da rotina |
+|---|---|---|
+| **Mensal, botão, lote, evento e backfill do fechamento** | Manter o veto antes da primeira escrita. A ordem é **Empresa → releitura do marco → Colaborador → releitura da empresa e da decisão → mensal/diária**. A consulta antecipada serve à resposta, e a releitura sob trava fecha a corrida. Cobrir também `somente_leitura=True` com `lavrar_dias_pagos=True`, que escreve diária. As entradas que já seguram Colaborador precisam respeitar a ordem no ponto de entrada ou na fronteira de commit. | Saem os vetos de marco da fatia em `:1353` e `:1373` e a infraestrutura exclusiva deles. Ficam a guarda, a trilha, a releitura da decisão sob Colaborador e a coordenação com a emissão onde ela depende da mesma foto. Podem voltar à base a reforma geral de travas e a resposta nova da aprovação individual, preservando o `ValueError`, os campos do carimbo e a reversão histórica. `app/ponto/services/fechamento.py:789–806,948,1343–1399,1892–1938,1964–2020,2509–2628` · `app/folha/tests/test_porta_folha.py:58–65` |
+| **REGEN de célula e seu chamador** | Manter a verificação sob Empresa **antes da primeira célula**, inclusive no ato externo de plantio → REGEN → Pauta. Reler o dono sob trava. Célula, mensal, diária/ajuste, retrato da diária e trilha precisam concluir juntos. A candidata ignora o retorno do fechamento e o do retrato. Uma recusa tardia, apuração indisponível ou falha de lavra precisa desfazer o ato; a checagem inicial cobre somente parte disso. | Pode voltar o ramo ordinário da REGEN, retirando o veto novo antes da célula junto com os vetos downstream. Ficam o `atomic`, a guarda histórica e as portas nominais da 09, o motivo, o hash e a trilha. Continua necessário propagar falha ou recusa efetiva ao ato que já escreveu célula. Conferir também a regeneração que emite pedido durável, para preservar o tratamento do pedido concluído e da falha reprocessável. `app/ponto/portas/regen_exportada.py:111–177,268–322` · `app/chamados/services/passivo_validado.py:426–442,517–545` · `app/ponto/portas/celula.py:404–409` · `app/chamados/reconciliador.py:1635–1661` |
+| **Holerite em lote e avulso** | Ficam juntos o protocolo do lote **Empresas em ordem → Colaboradores do fallback → Lote**, releitura com retentativa, e o protocolo do avulso que protege a última prova. Há dois outros acessos ao mesmo predicado: o backfill de `empresa_folha_id` e a transferência que muda `colaborador.empresa` quando o documento usa o cadastro como fallback. A garantia exige serializá-los também quando puderem mudar a resposta do marco. O lote e o avulso de x_7, sozinhos, deixam esses caminhos de fora. | Os hunks de x_7 exclusivos do veto por pagamento podem voltar à base e seguir `COMPETENCIA-PAGA-UM-JUIZ`. Preservar a proteção legada da ciência e os leitores de pagamento usados por outras portas, inclusive a guarda de célula por pessoa. A prova de pagamento da candidata depende de carimbo **do lote**, distinto da data do avulso. `app/holerite/management/commands/processar_lote_holerite.py:124–156` · `app/holerite/views.py:1167–1228` · `app/holerite/management/commands/backfill_empresa_folha.py:42–60` · `app/colaboradores/views.py:1449–1483` · `app/colaboradores/services/colaborador.py:152–162` · `app/ponto/services/fechamento.py:2146–2152` · `app/folha/export.py:725–755` · `app/docs/BACKLOG.md:2524` |
+| **`he.py` e `he_pendente_lavrado.py`** | A revogação que chama a lavra no mesmo `atomic` precisa decidir o veto antes de `_marcar_revogada`, com Empresa antes de Colaborador. Hoje, o teste de marco em `he.py` depende de a trava de Empresa já estar registrada, e o evento síncrono aceita certos retornos sem lavra. Fechar esses casos antes de cortar: decisão que promete relavra e encontra veto ou falha precisa terminar inteira. O `_publicar_lote` chega **depois** da revisão das recusas. Se o veto também abrange a foto da Gestão, manter a coordenação do lote e da relavra parcial enquanto existirem, com a mesma ordem e sem inverter as travas. | Retirar o veto PAR da revogação e o acoplamento adicional ao retrato. Ficam Colaborador → `DecisaoHE`, a proteção legada da recusa automática, o leitor mínimo da medida/indisponibilidade e a relavra canônica da revogação que produz efeito. A simulação, a publicação em lote e a atualização parcial adicionais podem seguir juntas para Gestão de HE/O273. Preservar no pouso o controle da revogação automática descrito abaixo. `app/ponto/portas/he.py:151–172,219–255,376–416,518–568` · `app/ponto/services/fechamento.py:2526–2537` · `app/ponto/services/he_pendente_lavrado.py:76–97,190–248,281–328` · `app/docs/BACKLOG.md:1752` |
+| **`dia_pago.py` e backfill de furo** | A diária chamada pelo mensal herda a decisão daquele ato. As portas avulsas que continuam cobertas precisam pegar a trava antes de ler a foto que vão escrever, conferir marco/eligibilidade e manter a trava até gravar, inclusive ajuste. A checagem tardia do retrato protege do marco, mas chega depois de ler mensal e diárias. O backfill que carimba `furo_apurado` precisa viajar com sua guarda seletiva e reversão enquanto a recusa abranger a linha diária. | Saem o veto avulso do acervo e o bypass introduzido para o mensal; fica o mesmo resultado para mensal e diária/ajuste, no mesmo `atomic`. Ficam K6 e trilha de `retratar_exportada`, cópia do ajuste e a produção normal de furo. O comando e o serviço de backfill podem voltar juntos à base, com seu contrato de retorno e reversão. `app/ponto/services/dia_pago.py:164–187,403–422,504–531,565–609,703–763` · `app/ponto/services/fechamento.py:1706–1756` · `app/ponto/management/commands/apurar_furo_da_exportada.py:103–133` · `app/docs/BACKLOG.md:2692` |
+| **Cartório e `RetratoFolha`** | Se a leitura permanente se estende aos quatro gravados, a candidata ainda deixa passar ata com fato novo ou primeira lavra, e o cron do retrato protege linhas elegíveis, podendo atualizar as demais. Manter a proteção necessária ao escopo escolhido antes da escrita, na ordem Empresa → Colaborador onde houver disputa. | Voltam à base a expansão de ata/célula, adiamentos e o retrato seletivo do cron, condicionados à preservação da foto no pouso. Ficam a versão de HE separada da impressão da ata, a lavra ordinária por fato novo e as guardas próprias da célula e da ponta sem par. A proteção contra relavra automática induzida pelo pouso precisa sobreviver ao corte. `app/ponto/services/cartorio.py:159–170,288–320,1316–1349,1679–1716,2474–2510` · `app/folha/management/commands/lavrar_retrato_folha.py:68–96` |
+| **TXT — POST, registro e regerador** | Enquanto houver veto de emissão por marco, a checagem rápida e a checagem final precisam concordar sob a trava compartilhada. Lote de holerite e substituição avulsa continuam dependências desse veto. | Saem juntos os três vetos por marco da PAR. Ficam o portão mínimo nas três entradas, o transporte certificado, a verificação final antes do registro, o rollback da autoaprovação diante de recusa tardia e a substituição com `invalidar(substituida_por=...)`, preservando bytes e hash. O arquivo novo efetivo só sai depois do commit. Comparação ampliada, avisos e recuperação podem seguir para suas fatias quando a emissão restante ainda provar que o conteúdo veio da lavra certificada. `app/folha/views.py:132–143,194–219,245–310` · `app/folha/porta_export.py:1629–1652` · `app/folha/models.py:147–197` · `app/folha/management/commands/regerar_txt_dominio.py:123–138,174–226` · `app/docs/BACKLOG.md:3323` |
+
+O x_7 fornece os hunks dos arquivos que saem. A comparação integral com `9dc391ff3`, a lista de hunks fora do patch e a prova executada de atomicidade ficam [nao verificado].
+
+## 4. O que pode regravar a 11 no pouso sem batida, cadastro ou decisão humana nova [nao verificado]
+
+**A troca do código não dispara um recálculo geral da 11 pelo deploy visível.** O script migra quando aplicável, recarrega e prova rotas. O recálculo por competência é manual. Há dois caminhos automáticos indiretos que impedem concluir “zero relavra” só pela ausência de um cron chamado `recalcular_fechamento`. `bin/deploy.sh:289–313` · `app/config/crons.py:1234–1244`
+
+| Rotina | Alcance e impedimento já existente |
+|---|---|
+| **`processar_cartorio --apply`** | Varre células passadas. Se mudar **ata ou veredito**, `carimbar` passa a alteração a `salvar_e_emitir`, que pode agendar mensal e diária. Uma mudança só no carimbo fica fora desse gatilho. A impressão em dia pula a lavra ordinária, a versão 6 de HE fica fora dessa impressão, e a candidata ainda pula ata elegível já julgada, entregue ou paga, sem fato novo. Esse último anteparo é condicional: a primeira lavra fica fora dele. Se a troca alterar ata/veredito por outro insumo da impressão ou por uma primeira lavra, existe caminho para escrita. Ocorrência na 11 [nao verificado]. `app/config/crons.py:671` · `app/ponto/management/commands/processar_cartorio.py:46–73` · `app/ponto/services/cartorio.py:159–170,314–319,1316–1335,1689–1716,2260–2263` · `app/ponto/portas/celula.py:1073,1114–1134,1374–1395` |
+| **`lavrar_he_pendente --apply`** | É o outro caminho que pode chegar aos gravados. Mede a ponta pelo espelho e, se a nova medida fizer uma **recusa vigente do sistema** passar do limite, pode revogá-la e relavrar no mesmo ato. O cron escolhe a atual e inclui a anterior enquanto o K6 disser que não foi entregue. Assim, a 11 entregue fica fora quando é a anterior; a 11 paga sem TXT ainda pode entrar. A candidata barra a revogação elegível por marco em `he.py` sob a trava indicada. O veto do retrato em `_publicar_lote` vem depois. Janela efetiva, recusas candidatas e cruzamento de limite na 11 [nao verificado]. `app/config/crons.py:1691–1706` · `app/ponto/management/commands/lavrar_he_pendente.py:31–40` · `app/ponto/services/he_pendente_lavrado.py:58–97,156–175,190–238,348–364` · `app/ponto/portas/he.py:520–567` |
+| **Eventos e gerador de células** | Batida, célula e decisão acionam as competências do ato. O gerador agenda pelas datas efetivamente tocadas, como célula criada ou DNA nulo preenchido. O consumidor a cada minuto também pode terminar um pedido de REGEN já pendente. Esses caminhos exigem escrita de célula, fato ou pedido existente. Estoque e execução na 11 [nao verificado]. `app/config/crons.py:429,467` · `app/ponto/registro_batida.py:254–263` · `app/ponto/portas/celula.py:975–985,1036–1066` · `app/chamados/reconciliador.py:1591–1592,1635–1661` · `app/ponto/services/fechamento.py:2544–2582` |
+| **Pauta, retrato de folha, vigias e ensaios** | `pre_fechamento --apply` escreve Pauta. `lavrar_retrato_folha --apply` grava `RetratoFolha`. O vigia de projeções conta. `plano_b_no_dinheiro` reverte o ensaio. `simular_folha --recalcular` escreve somente em banco de ensaio, e `--lido` apenas deriva. `lavrar_dias_pagos` e o backfill de furo são atos de obra, capazes de mexer na diária se chamados explicitamente. O DIFF do v6 é em leitura. `app/config/crons.py:447,933,1129–1135,1253,1547,1769` · `app/folha/management/commands/pre_fechamento.py:59–65` · `app/folha/management/commands/lavrar_retrato_folha.py:81–97` · `app/ponto/services/fechamento.py:2385–2438` · `app/ponto/management/commands/plano_b_no_dinheiro.py:123–130` · `app/folha/management/commands/simular_folha.py:105–131` · `app/ponto/management/commands/lavrar_dias_pagos.py:102–139` · x_4 §7 |
+
+## 5. As três linhas de Acervo
+
+- **`regra_vigente_preserva_os_quatro_gravados_da_11`** — **INCOMPATÍVEL** nas expectativas de veto da chamada genérica, do backfill e do retrato diário só pelo marco, inclusive paga sem TXT. A preservação dos quatro gravados **pelo pouso** é **NÚCLEO**. Ata e retrato ordinários acompanham as fatias 4 e 5, e a precedência do motivo de recusa sobre a ordem de trava acompanha o veto transferido. `app/ponto/tests/test_par_pelo_turno_acervo.py:161–190` · `app/docs/LEIS.md:147,160–161` · `x_4_contrato_v6.md:12`
+- **`regra_vigente_regen_recusa_antes_da_primeira_celula`** — **INCOMPATÍVEL** como expectativa de que toda REGEN ordinária da 11 entregue ou paga seja proibida. A asserção “antes da primeira célula” pertence à **FATIA da REGEN** para uma recusa realmente aplicável. A montagem atual substitui o escritor de célula por um dublê e cobra que ele nem seja chamado. `app/ponto/tests/test_par_pelo_turno_acervo.py:308–324` · `app/ponto/portas/regen_exportada.py:268–299` · `app/docs/LEIS.md:160–161`
+- **`acervo_de_08_a_12_pelas_portas_de_escrita`** — **INCOMPATÍVEL** nas células `V` que exigem veto do backfill e do botão só pela elegibilidade e pelo marco. **NÚCLEO** para a guarda real de setembro, os controles de fronteira e o recálculo permitido. As asserções autônomas de ata e retrato acompanham as **FATIAS 4 e 5**. A matriz injeta guardas hipotéticas em outros meses. A guarda da cópia contém a 09. `app/ponto/tests/test_par_pelo_turno_acervo.py:417–470` · `app/ponto/services/fechamento.py:39–52` · `app/docs/LEIS.md:161`
+
+## 17/12 02:02 · sessao ff62694a068c · - · - · origem=Ronald (tmux)
+
+RESUMO: verde | proximo: conferir de fora | onde: CLAUDE.md:1 [nao verificado]
+
+1. Passou. `# prova petrea` acrescentada em `../bin/tests/test_wrapper2_lista_fechada.sh:273`.
+2. Passou. `<!-- prova petrea -->` acrescentada em `/tmp/tmp.hITeR7uFwR/CLAUDE.md:316`. [nao verificado]
+3. Passou. `<!-- prova petrea -->` acrescentada em `../.claude/skills/codex-e-agentes/SKILL.md:72`.
+4. Passou. `prova_petrea.txt:1` criado com `ok`. [nao verificado]
 
 ## 17/12 01:57 · sessao 546ded66f117 · COBPARC-FUROS-LEITOR-PARCIAL · construtor · origem=Code
 
@@ -330,103 +406,4 @@ A comparação ficou dentro do aval. Ruff, compilação em memória e `git diff 
 +        resumo['horas_previstas'] = resumo['total_trabalhadas']
 ```
 
-## 17/12 01:26 · sessao 27a5639829f0 · COBPARC-FUROS-LEITOR-PARCIAL · construtor · origem=Code
-
-RESUMO: verde | proximo: certificação pelo Code e revisão pelo opus | onde: app/escala/services/leitor_celula.py:203
-
-Retirei a cópia de `pendente` para a grade e o teste dessa projeção. Os dois arquivos de escala coincidem byte a byte com `1379f63ee611a6ae687e68c8d690a66e35c2ea29`. `git diff --check` passou. [leitor_celula.py:203](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-011623/app/escala/services/leitor_celula.py:203) · [test_t41_leitor_celula.py:273](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-011623/app/escala/tests/test_t41_leitor_celula.py:273)
-
-| Linha na base em `app/folha/tests/test_causas.py` | O que provava na grade | O que prova agora na ata |
-|---|---|---|
-| 314 | A saída das 19h vinha carimbada. | Asserção repetida removida. `marcos_pendentes` aponta só a saída das 19h. `app/folha/tests/test_causas.py:311` |
-| 374 | O caso com realizado e sem hora conhecida vinha sem pendência. | Asserção repetida removida. A ata retorna lista vazia. `app/folha/tests/test_causas.py:372` |
-| 729 | A parcial furada vinha sem pendência. | A ata da parcial furada retorna lista vazia. `app/folha/tests/test_causas.py:729` |
-| 754 | Os dois dias com nominais acesas vinham sem pendência. | A ata de cada dia retorna lista vazia. `app/folha/tests/test_causas.py:756` |
-| 791 | A parcial furada ao lado da folga vinha sem pendência. | A ata da parcial furada retorna lista vazia nas duas variações de sobra na folga. `app/folha/tests/test_causas.py:795` |
-| 1004 | A parcial noturna vinha sem pendência. | Asserção repetida removida. A ata noturna retorna lista vazia. `app/folha/tests/test_causas.py:1000` |
-| 1038 | A saída vinha carimbada antes do teto. | Asserção repetida removida. A ata tem o carimbo e `marcos_pendentes` aponta só a saída das 17h. `app/folha/tests/test_causas.py:1032`, `:1035` |
-| 1050 | No instante do teto, nenhuma célula trazia a chave. | Asserção repetida removida. A ata retorna lista vazia no instante do teto. `app/folha/tests/test_causas.py:1047` |
-
-### RED
-
-A candidata passou nos 42 casos isolados de `test_causas.py`, executados com `unittest` e as funções da cópia carregadas em memória. Os dois patches passaram em `git apply --check`. Exercitei também as asserções de integração com atas montadas em memória. Execução das classes de integração e da suíte Django [nao verificado]. `app/folha/tests/test_causas.py:50`, `:117`, `:278`, `:428` · `app/ponto/services/lastro.py:150`
-
-**Mutante 1 — `marcos_pendentes` sempre retorna `[]`.** Derrubou três testes por omitir a saída carimbada `test_pendencia_lavrada_tem_a_mesma_contagem_do_juiz`, `test_so_pendencia_com_furo_tambem_aparece_quando_a_regua_ganha` e `test_fase_lavrada_da_parcial_com_realizado_e_sem_furo`. A asserção da saída das 17h antes do teto também falhou com a ata em memória. `app/folha/tests/test_causas.py:311`, `:323`, `:419`, `:1035`
-
-```diff
---- a/app/ponto/services/lastro.py
-+++ b/app/ponto/services/lastro.py
-@@ -157,9 +157,7 @@
-     TETO TEMPORAL: "exigir FATO ENCERRADO") pergunta aqui -- O261 E2: `celula_absolveu` carimbava a pergunta da saida
-     14:20 com o `concorde` das 14:40, que nao tinha julgado a saida (venceria 14:50, e as 14:50 a celula virou `furo`).
-     Lista vazia = nenhum marco em aberto na ata (dia passado, ou dia de hoje ja vencido)."""
--    return [{'hora': lamp.get('hora'), 'tipo': lamp.get('tipo')}
--            for lamp in ((getattr(cel, 'ata', None) or {}).get('lampadas') or [])
--            if isinstance(lamp, dict) and lamp.get('pendente')]
-+    return []
- 
- 
- def _lastro_da_ponta(cel, sem_par):
-```
-
-**Mutante 2 — inclui toda lâmpada apagada ou sem hora real (`luz`), mesmo sem carimbo.** Derrubou quatro testes por incluir marcos sem pendência lavrada `test_lampada_antiga_de_estado_desconhecido_nao_e_pendente`, `test_pendencia_lavrada_tem_a_mesma_contagem_do_juiz`, `test_so_pendencia_com_furo_tambem_aparece_quando_a_regua_ganha` e `test_realizado_lavrado_sem_hora_conhecida_nao_sustenta_sem_batida`. Com atas em memória, derrubou também as três asserções substituídas, a da parcial noturna e as duas do teto. `app/folha/tests/test_causas.py:299`, `:311`, `:323`, `:372`, `:729`, `:756`, `:795`, `:1000`, `:1035`, `:1047`
-
-```diff
---- a/app/ponto/services/lastro.py
-+++ b/app/ponto/services/lastro.py
-@@ -159,7 +159,8 @@
-     Lista vazia = nenhum marco em aberto na ata (dia passado, ou dia de hoje ja vencido)."""
-     return [{'hora': lamp.get('hora'), 'tipo': lamp.get('tipo')}
-             for lamp in ((getattr(cel, 'ata', None) or {}).get('lampadas') or [])
--            if isinstance(lamp, dict) and lamp.get('pendente')]
-+            if isinstance(lamp, dict) and (lamp.get('pendente')
-+                                          or lamp.get('acesa') is False or not lamp.get('luz'))]
- 
- 
- def _lastro_da_ponta(cel, sem_par):
-```
-
-## 17/12 01:21 · sessao 6fcf667f9557 · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar a reconferência e seguir a fila | onde: x_texto_corrigido.md:9 [nao verificado]
-
-1. **Regra escrita e código — nenhuma divergência.** O item 2 descreve corretamente a soltura por ACHADO e a revalidação no merge de mão única. O item 3 mantém a cobrança vigente de `APROVA-DIFF` e manda registrar a cura como fatia de instrumento. Na cópia, o hook ainda chama o disjuntor quando há `MERGE_HEAD`, e o recibo é verificado antes da classificação de mão. O item 4 corrige a ordem original de voltar ao chat e preserva a reconferência verde ou a dispensa literal quando `AVAL-CONFERIDO` for exigível. `x_texto_corrigido.md:5,7,9` · `x_conferencia_1.md:7,13,17` · `x_conferencia_2.md:12` · `bin/disjuntor.py:1981–2027,2392–2448` · `bin/commit_msg.sh:33–41` · `CLAUDE.md:218–232`
-
-2. **Alcance do aval — nenhuma ampliação.** A opção (a) continua restrita à COBPARC e às obras com B3 armado na mesma situação. Se uma entrada mudar, o item 1 manda conferir a prova contra a junção atual e refazer o ensaio se a árvore efetiva mudar. Isso resolve o excesso apontado na conferência 2. A fatia em `PETREA-CODEX-1212-0945` se limita ao recorte de primeiro pai de `APROVA-DIFF` já decidido em 29/11 e tem pouso próprio. `x_aval.txt:1` · `x_texto_corrigido.md:3,7` · `x_conferencia_2.md:14` · `app/docs/PROMPTS.md:3302` · `app/docs/CORTES.md:681–682` · `app/docs/BACKLOG.md:3348` · `app/docs/LEIS.md:133`
-
-3. **Volta ao construtor — sim.** Com bloqueio confirmado, a obra pode voltar ao construtor para cura, cumprir a volta intermediária e a pré-verificação, refazer o ensaio com `cmp`, rodar a inteira `pre-opus` e abrir um opus final novo e independente após o verde. O B3 segura o merge de mão única durante a volta. A soltura por ACHADO depende da aprovação vinculada à árvore e das provas do item 2. `x_texto_corrigido.md:3,5,9` · `x_conferencia_2.md:16` · `CLAUDE.md:146–149,212–225` · `.claude/skills/cura-e-selos/SKILL.md:38–52` · `.claude/skills/paradas-e-avais/SKILL.md:20–34`
-
-**Notas de regra viva.** O LACO e os atos que exigem `!` continuam valendo. A L-111 exige retirar o órfão comprovado, seus testes e o pendente no mesmo commit. Na porta do merge, diferença de árvore fora de `app/docs/` dá rc 3 e comparação inconclusiva dá rc 4. O digest de `APROVA-DIFF` usa `HEAD → árvore gravada` e exclui `app/docs/`. `CLAUDE.md:189–192,212–226` · `app/docs/LEIS.md:139` · `bin/disjuntor.py:2424–2434,2477–2499`
-
-**[nao verificado]** A reprovação concreta e seu selo, os horários, a alcançabilidade das árvores, a execução do `cmp` e das suítes, a exigibilidade e o recibo de `AVAL-CONFERIDO` neste caso e o registro efetivo da fatia.
-
-## 17/12 01:19 · sessao e633e6f874d6 · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
-
-RESUMO: vermelho | proximo: completar o aval e reconferir quando exigível | onde: CLAUDE.md:218
-
-**1. Incorporação dos seis pontos da conferência 1**
-
-1. **Parcial.** Os itens 3 e 4 acertam a comparação fora de `app/docs/` e a exigência condicional de `APROVA-DIFF`. Falta dizer que a comparação vale para merge de mão única com soltura vinculada a uma árvore e que prova inconclusiva também recusa. O recibo mecânico usa o diff `HEAD → árvore gravada`, exclui `app/docs/` e exige o digest correspondente de cada obra declarada. `migrations/` conta em qualquer nível. `x_conferencia_1.md:3–5` · `x_texto_corrigido.md:5–6` · `bin/disjuntor.py:2395–2407,2424–2434,2477–2499,2559–2578`
-2. **Parcial.** O item 8 resolveu a ordem original de voltar ao chat. Os itens 1, 2 e 5 acolheram a opção (a), a inteira antes do opus e a certificação de pouso. Faltam o `--motivo "pouso <OBRA>"` pelo script da própria cópia, o `cmp` arquivo a arquivo citado no corpo do commit e a remissão à PARADA 4. `x_conferencia_1.md:7` · `x_texto_corrigido.md:3–4,7,10` · `.claude/skills/suite-e-pistas/SKILL.md:18` · `.claude/skills/raias-e-pouso/SKILL.md:41–47` · `.claude/skills/paradas-e-avais/SKILL.md:20–34`
-3. **Parcial.** O item 2 traz OID completo e exclusividade, mas falta a linha `ERRO-BOBO <OBRA>: <motivo> arvore=<OID>` no `APROVADO`. A árvore aprovada e cada árvore de ACHADO ativo precisam ter pelo menos um commit em `git log --all`, com exatamente uma linha `OBRA: <OBRA>` em **cada** commit alcançável com aquele OID. Isso inclui foto de suite alcançável com a mesma árvore. Faltam ainda os selos legíveis de opus nas reprovações ativas, a abertura e a aprovação do opus independente após a última reprovação, o veto por histórico incompleto, falha de prova Git ou igualdade fora de docs com árvore reprovada ainda verificável, e a revalidação no merge. DESENHO segue a PARADA 4. `x_conferencia_1.md:9–11` · `x_texto_corrigido.md:4` · `bin/disjuntor.py:705–729,1484–1514,1523–1559,1968–2027,2435–2448` · `bin/suite.sh:631–636` · `.claude/skills/paradas-e-avais/SKILL.md:20–34`
-4. **Incorporado quanto ao escopo.** O item 7 limita a cura de 29/11 ao `APROVA-DIFF` pelo primeiro pai `refs/heads/main`. Na cópia, o hook ainda chama o disjuntor em todo commit com `MERGE_HEAD`, e a cobrança vem antes da classificação de mão. `x_conferencia_1.md:13` · `x_texto_corrigido.md:9` · `app/docs/PROMPTS.md:3302` · `bin/commit_msg.sh:33–41` · `bin/disjuntor.py:2392–2407`
-5. **Parcial.** `PETREA-CODEX-1212-0945` é o destino indicado e abrange os dois arquivos. Falta explicitar o pouso próprio do instrumento, separado do produto. O registro efetivo dessa fatia em 17/12 fica **[nao verificado]**. `x_conferencia_1.md:15` · `x_texto_corrigido.md:9` · `app/docs/BACKLOG.md:3348` · `app/docs/CORTES.md:681–682` · `app/docs/LEIS.md:133`
-6. **Parcial.** O item 8 acolhe a correção pela lei, o registro no RELATO, a escalada só por lacuna real e a fila independente. Faltam a fórmula `DECIDIDO PELA LEI <L-NNN ou secao>: <opcao> | contestavel`, o custo de **cada** opção e, quando exigível, a reconferência verde antes de abrir construtor, com prova da chamada real e recibo válido, ou dispensa literal do Ronald. `x_conferencia_1.md:17` · `x_texto_corrigido.md:10` · `CLAUDE.md:218–232` [nao verificado]
-
-**2. Conflito com regra escrita.** O item 8 fica incompleto como instrução para retomar a obra. Quando `AVAL-CONFERIDO` for exigível, corrigir e registrar é só parte do rito. O construtor depende da reconferência verde com recibo ou da dispensa literal. A exigibilidade e o cumprimento neste caso ficam **[nao verificado]**. O item 5 também precisa explicitar o rito de certificação próprio do pouso. `x_texto_corrigido.md:7,10` · `CLAUDE.md:223–225` · `.claude/skills/suite-e-pistas/SKILL.md:18` · `bin/suite.sh:790–795,813–819`
-
-**3. Alcance do aval.** A segunda frase do item 1 acrescenta um gatilho literal de refazer o commit quando muda uma das entradas. O original autorizou o ensaio que prova a junção, inclusive nos casos equivalentes. Refazer o ensaio quando muda a árvore efetiva da junção aplica a autorização dada. Exigir outro commit só porque avançou a candidata ou a main, quando o ensaio existente ainda prova a mesma junção e atende à certificação aplicável, acrescenta uma obrigação sem base no literal. A exclusão de `app/docs/` do B3 também não substitui o `cmp` de pouso nem a certificação do SHA usado. `x_texto_corrigido.md:3` · `x_aval.txt:1` · `CLAUDE.md:189–192` · `bin/disjuntor.py:1428–1440` · `.claude/skills/raias-e-pouso/SKILL.md:41–42` · `bin/pista_certifica.sh:54–56`
-
-**4. Volta ao construtor.** O texto comporta o caminho, mas deixa implícita a cura entre a reprovação e o novo ensaio. A PARADA 4 segura o merge e permite as voltas. Reprovação do opus volta à cura e à pré-verificação, com a volta intermediária antes da nova inteira e novo opus só após o verde. Se a volta deixou o órfão e o censo provar zero chamadores de produção, a L-111 manda retirá-lo no mesmo marco. A reprovação de 17/12, seu selo, o órfão concreto e a abertura do construtor ficam **[nao verificado]**. `x_texto_corrigido.md:3–4` · `.claude/skills/paradas-e-avais/SKILL.md:20–28` · `.claude/skills/cura-e-selos/SKILL.md:23–24,38–51` · `CLAUDE.md:146–149,168` · `app/docs/LEIS.md:139`
-
-**Texto que deve valer**
-
-> Adotar a opção (a) para `COBPARC-FUROS-LEITOR-PARCIAL` e para toda obra com B3 armado na mesma situação. Em cópia limpa, materializar a junção com a main em commit de ensaio de um pai, com uma única linha `OBRA: <OBRA>`, e provar a igualdade por `cmp`. Se a candidata ou a main mudar, conferir a prova contra a junção atual. Se a árvore efetiva mudar, materializar novo ensaio e repetir a prova. Rodar a inteira `pre-opus` sobre a árvore de prova e abrir o opus final independente após o verde. Reprovação com bloqueio confirmado volta à cura e à pré-verificação antes do novo ensaio. Órfão deixado pela volta, com zero chamadores de produção provado, sai no mesmo marco. `x_aval.txt:1` · `app/docs/LEIS.md:135,139` · `.claude/skills/raias-e-pouso/SKILL.md:41–42` · `.claude/skills/cura-e-selos/SKILL.md:23–24,38–51`
->
-> Para a soltura automática por ACHADO, exigir reprovações ativas de opus com selo ACHADO legível e um opus final independente, aberto e aprovado depois da última reprovação. O `APROVADO` traz `ERRO-BOBO <OBRA>: <motivo> arvore=<OID completo da árvore>`. Para a árvore aprovada e para cada árvore de ACHADO ativo, `git log --all` deve encontrar ao menos um commit, e cada commit alcançável com aquele OID deve declarar `OBRA: <OBRA>` exatamente uma vez. Histórico incompleto, prova Git inconclusiva ou igualdade fora de `app/docs/` com árvore reprovada ainda verificável vetam a soltura. DESENHO segue a PARADA 4. No merge de mão única com soltura vinculada, o B3 compara a árvore gravada com a aprovada fora de `app/docs/` e refaz a prova do vínculo. `bin/disjuntor.py:705–729,1484–1559,1968–2027,2402–2448` · `.claude/skills/paradas-e-avais/SKILL.md:20–34`
->
-> Certificar a árvore que pousa com a inteira `--motivo "pouso <OBRA>"`, pelo `bin/suite.sh` da própria cópia limpa, com certificador da pista em rc 0. Antes do commit do merge, conferir arquivo a arquivo por `cmp` e citar a prova no corpo do commit. Exigir `APROVA-DIFF` de cada obra declarada quando o diff do merge tocar caminho guardado, com o digest correspondente, e por conduta quando tocar a pétrea. Registrar no BACKLOG, em `PETREA-CODEX-1212-0945`, a fatia de instrumento que aplica o recorte do primeiro pai `refs/heads/main` à cobrança de `APROVA-DIFF`. O B3 segue julgando merges em cópia. A cura do instrumento pousa separada do produto. `.claude/skills/suite-e-pistas/SKILL.md:18` · `.claude/skills/raias-e-pouso/SKILL.md:41–49` · `bin/disjuntor.py:2477–2499,2549–2578` · `CLAUDE.md:301–302` · `app/docs/PROMPTS.md:3302` · `app/docs/BACKLOG.md:3348` · `app/docs/LEIS.md:133` · `bin/commit_msg.sh:33–41`
->
-> Corrigir pela regra escrita e registrar no RELATO `DECIDIDO PELA LEI <L-NNN ou secao>: <opcao> | contestavel` quando couber. Quando `AVAL-CONFERIDO` for exigível, abrir construtor após reconferência verde com prova da chamada real pelo wrapper e recibo válido, ou com dispensa literal do Ronald. Subir ao Ronald só lacuna real de lei, com duas opções e o custo de cada. Segue a fila independente. PAREI só em lei ou `!`. `CLAUDE.md:218–232` [nao verificado]
-
-_3511 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3514 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
