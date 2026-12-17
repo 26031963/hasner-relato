@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 23:54** · publicado em **16/12/2026 23:54** (UTC-3)
+> Ultima resposta processada: **17/12/2026 00:04** · publicado em **17/12/2026 00:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 00:04 · sessao b02158f8322c · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 6 | proximo: cobrir CADASTRO com todas as lâmpadas acesas no RED | onde: app/folha/causas.py:157
+
+**BLOQUEIA**
+
+- **O mensal esconde CADASTRO.** Reproduzi em memória uma parcial aprovada sem período, com quatro batidas casadas e 480 minutos realizados. O juiz do dia acusa `PARCIAL_SEM_PERIODO`. O mensal grava `P=1/F=0/O=0/C=1/CA=0`, escolhe `sem_furo` e a lista esconde a evidência. A linha (vii) da c8 permite essa saída literal. A decisão 5 da c14 exige que a causa seja sustentada pelo fato lavrado. A mesma guarda aceita uma saída ainda pendente com realizado positivo. `app/ponto/supra_juiz.py:433` · `app/folha/causas.py:153` · `app/templates/ponto/_fech_linha.html:29` · `x_brief_c8.md:24` · `x_brief_c14.md:29`
+
+**Conferência**
+
+- O produtor só omite o insumo em `fora_vinculo` e `sem_celula`. O primeiro é filtrado e o segundo entra em A. Reproduzi em memória as duas pontas sem par com um dia `sem_celula` na mesma janela. Ambas contam em F e aparecem na evidência. Um `KeyError` hipotético grava `causa_espelho=None` e o fechamento segue. `app/escala/services/leitor_celula.py:517` · `app/escala/services/leitor_celula.py:559` · `app/folha/causas.py:123` · `app/ponto/services/fechamento.py:1323`
+- Sem parcial elegível, o JSON segue a base. Lista e lote usam causa e evidência. O Retrato usa a causa para tipar linhas já retidas e ainda mapeia `dias_trocados` do legado. Os dois contadores do JSON entram no hash. Minutos, valores, retenção e TXT seguem entradas próprias. `x_diff_obra.txt:45` · `app/folha/causas.py:55` · `app/ponto/services/fechamento_lista.py:126` · `app/templates/ponto/_fech_lote.html:8` · `app/folha/retrato_folha.py:279` · `app/folha/retrato_folha.py:1173` · `app/ponto/portas/regen_exportada.py:56` · `app/ponto/services/fechamento.py:1306` · `app/folha/export.py:838` · `app/folha/export.py:1093`
+- O anexo registra 218 verdes. Os cinco mutantes caem pelo motivo anunciado. O de P cai pela folga `0/210`, e o intermitente `360/360` passa por ele. O restante de (ix) segue sem mutante direto. As mudanças de expectativa antigas acompanham o corte de (iii) e (viii). `x_red.txt:1` · `x_red.txt:22` · `app/folha/tests/test_causas.py:835` · `app/folha/tests/test_causas.py:886` · `app/folha/causas.py:161` · `x_diff_c14.txt:109`
+
+**FILA 6** — Mantidos os itens da c13, com o ramo impossível de P vazio removido. O juiz de origem ainda responde “sem trabalho” ao intermitente com `trabalha=False` e a projeção de `pendente` ficou sem leitor funcional localizado. `x_laudo_c13.md:17` · `app/folha/causas.py:48` · `app/chamados/juizes.py:520` · `app/escala/services/leitor_celula.py:203`
+
+Reexecução ORM, identidade Git e ocorrência em produção [nao verificado].
 
 ## 16/12 23:54 · sessao 2c6d6a2a466d · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -1009,51 +1027,4 @@ RESUMO: bloqueia 1 | fila 4 | proximo: exigir status aprovado na consulta e test
 - No Haiku, o `on_commit` da ausência passa a rodar depois da consulta e é descartado no rollback. A invalidação de folha continua síncrona, sem recálculo. O cartório tem caminho de push síncrono antes do commit. Disparo desse ramo no cenário de falha [nao verificado]. `app/ponto/signals.py:179` `app/ponto/signals.py:311` `app/ponto/services/ausencia.py:729` `app/ponto/services/fechamento.py:1963` `app/ponto/services/cartorio.py:2154` `app/ponto/management/commands/detectar_ausencias.py:790`
 - **C6 pega o segundo e o terceiro dia.** Qualquer trilha nova de veredito nas duas células derruba o teste. No primeiro, exige uma linha do Resolver pela chave `acoes`. O anexo registra a queda do mutante por tirar a consulta do `atomic`. O lote ainda consulta por dia, e o texto do aviso no lote segue para a fatia 2. `app/ponto/tests/test_veredito_view.py:187` `app/ponto/tests/test_veredito_view.py:193` `x_red.txt:11` `app/ponto/views.py:3653` `app/ponto/views.py:3679` `x_brief_c4.md:7`
 
-## 16/12 23:20 · sessao 27728af08432 · ACORDA-NA-PORTA-USO · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: medir os dois selos por fase e devolver a cura ao opus construtor | onde: bin/suite_impacto_host.sh:28
-
-### 1. Vigência em 16/12
-
-A volta r3 parou em `test_codex_pergunta.sh`. O executor cortou o selo aos 300 s com rc `124` e devolveu `71/VOLTA_INFRA`. O `FALHA IMPACTO` do anexo é a mensagem do agregador. O resultado integral do selo no SHA r3 é [nao verificado]. A inteira `pre-opus` e a de `pouso` também exigem rc `0` da bateria de host para começar. `x_volta_r3.txt:2`, `x_volta_r3.txt:6`, `bin/suite_impacto_host.sh:24–37`, `bin/suite_impacto.py:301–306`, `bin/volta_intermediaria.sh:74–82`.
-
-| Corte | Vigência e condição literal |
-|---|---|
-| **SELOS-LENTOS-TETO-1312-1115** | Vigente na cópia. Só `test_censo_antes_da_vaga.sh` tem **420 s**. `test_codex_n_vagas.sh`, `test_b3_solta_sozinho.sh` e os demais têm **300 s**. A fatia 2/2 fica sem vez até 16/12 às 18h e deve trazer os 168 mutantes de volta aos 300 s. Esse horário é o fim da espera da fatia. A remoção do teto de 420 s depende da entrega dela. `app/docs/BACKLOG.md:1524–1525`, `bin/suite_impacto_host.sh:8–17`. |
-| **TETO-HOST-1212-0715** | Encerrado com SELOS-LENTOS no comboio de 13/12 às 14h22. O limite externo era 15/12 às 07h15. Só cobria `test_codex_n_vagas.sh`, `test_censo_antes_da_vaga.sh` e `test_b3_solta_sozinho.sh`, na volta e na inteira do comboio, com **rc 124 e zero `FALHA` até o corte**. Exigia prova integral verde dos três, sem teto, uma vez em separado no SHA de cada pouso. `app/docs/CORTES.md:317`, `app/docs/CORTES.md:674`, `app/docs/BACKLOG.md:1524`, `app/docs/RELATO.md:4444–4445`. |
-| **COMBOIO-POUSA-JA-V2-1312-1306** | Consumido no mesmo pouso. Acrescentava `test_codex_pergunta.sh`, `test_suite_motivo.sh` e `test_disjuntor.sh` à regra anterior **só naquele pouso**, com corte em 300 s, zero `FALHA` do selo e prova integral verde sem teto no SHA que pousasse. Mantinha bateria, inteira verde, opus final completo por obra e `APROVA-DIFF`. Substituiu inteiro o 1300. `x_aval_comboio_v2.txt:1`, `app/docs/PROMPTS.md:3880`, `app/docs/BACKLOG.md:3313–3314`, `app/docs/RELATO.md:4444–4445`. |
-| **VERMELHO-DE-BASE-HOST-1312-0010** | Venceu, no máximo, em 15/12 às 07h15. Valia na bateria **de pouso**, para vermelho real com mesmo selo, montagem, rc e saída byte a byte na main que era base do pouso. Exigia gravar os dois SHAs, rc e saídas, e mostrar por arquivo que o diff poupava tudo o que o selo lia ou testava. Excluía `124` expressamente. O pai `0612-2210` era nominal para `Fatia2RegistroTest` e `test_alarme_vigia_a_sessao.sh`, com expiração por item no pouso da dona. A remoção do alarme pousou. Para `Fatia2RegistroTest`, a comparação é pelo mesmo teste e assert. `app/docs/PROMPTS.md:3613–3614`, `app/docs/PROMPTS.md:3617`, `app/docs/BACKLOG.md:2897`, `app/docs/BACKLOG.md:3312`. |
-
-**Nenhum aval vigente libera esta volta ou dá passagem geral a uma obra que toque `bin/`.** `SELO-SO-QUANDO-MUDA` delimita a volta. Toque em `bin/`, `.claude/`, `CLAUDE.md` ou `app/docs/` aciona a bateria. No anexo, o próprio executor anunciou `app/docs/BACKLOG.md`. O rito desta obra exige volta verde, inteira verde, opus final completo para a pétrea e `APROVA-DIFF` do diff guardado por obra antes do merge. O digest cobre o diff inteiro, exceto `app/docs/`. `x_volta_r3.txt:1`, `app/docs/CORTES.md:678`, `CLAUDE.md:146–150`, `CLAUDE.md:301–307`, `.claude/skills/cura-e-selos/SKILL.md:38–54`, `bin/disjuntor.py:2488–2499`, `bin/disjuntor.py:2549–2589`.
-
-### 2. Encurtar ou repartir, e quem constrói
-
-**É permitido como cura técnica**, com cada caso, controle e mutante preservado e com veredito obrigatório pela bateria normal. Ela descobre cada `test_*.sh` e aplica o teto por arquivo. `SO_CASOS` é uma sonda de RED/GREEN que sai `3` quando verde e omite a bateria de mutantes. O selo irmão usa esse modo e exige os dois nomes atuais na lista fechada. Uma repartição precisa preservar esses contratos. `CLAUDE.md:22–32`, `CLAUDE.md:189–192`, `.claude/skills/paradas-e-avais/SKILL.md:40–49`, `bin/suite_impacto_host.sh:8–37`, `bin/tests/test_codex_pergunta.sh:1325–1330`, `bin/tests/test_wrapper2_lista_fechada.sh:39–43`, `bin/tests/test_wrapper2_lista_fechada.sh:65–70`.
-
-**Nesta obra, constrói o opus, em `wt-*`.** A obra abriu em 05/12, antes do corte 0950 de 12/12, e os dois selos são pétreos pela `JUIZ-FECHADA`. O despacho anterior para repartir o selo B3 na mesma obra aplicou esse rito. Em obra pétrea aberta depois do 0950, os itens entregues e seus selos, inclusive mistos, passam ao Codex após o pouso da adaptação do wrapper e do disjuntor. O opus constrói `deploy.sh`, `raspar_publico.py`, seus selos exclusivos e `.git*`. A guarda desta cópia ainda recusa caminhos da lista fechada no inventário do Codex. `app/docs/BACKLOG.md:2539`, `app/docs/CORTES.md:681–682`, `app/docs/RELATO.md:5427`, `CLAUDE.md:280–284`, `CLAUDE.md:293–305`, `bin/codex_pergunta.sh:293–302`, `bin/codex_pergunta.sh:347–357`.
-
-### 3. Onde vai o tempo e qual é o menor desenho
-
-- **`test_codex_pergunta.sh`.** A forma relê o wrapper por ocorrência de `python3 -I`. O corpo roda quatro papéis de leitura e **171 casos** contra o original. `_nova_wt` faz `git worktree add` e `_roda` abre o wrapper em outro processo, com Codex falso. `c_lista_grande` cria 900 entradas Git. Revalidação e pausa sondam a cada 50 ms, com até 200 iterações nas esperas limitadas. Os testes de FIFO usam `timeout 20` como limite de guarda. Depois, cada uma das **178 linhas de mutação** abre um Python, relê o original, regrava o wrapper e repete o caso associado. A r3 imprimiu a prova de forma e cortou antes do placar final de mutantes. `bin/tests/test_codex_pergunta.sh:58–76`, `bin/tests/test_codex_pergunta.sh:124–161`, `bin/tests/test_codex_pergunta.sh:287–295`, `bin/tests/test_codex_pergunta.sh:328–342`, `bin/tests/test_codex_pergunta.sh:622–631`, `bin/tests/test_codex_pergunta.sh:1005–1011`, `bin/tests/test_codex_pergunta.sh:1290–1338`, `bin/tests/test_codex_pergunta.sh:1514–1545`, `x_volta_r3.txt:2–5`.
-- **`test_disjuntor.sh`.** Há provas iniciais de espelho e cópia fiel, **47 casos normais, 44 controles e 200 mutantes declarados**. Cada controle e mutante prepara uma raiz gravável, copia os instrumentos e consulta a base do checador. Cada mutante ainda lança Python para aplicar a edição e repete o caso inteiro. Casos como `b3_codex` repetem triagens e merges Git reais. Entre as esperas, `trilha_relato` exercita o prazo do escritor sob trava, `b3cx_trava` o prazo do estado, e `b3cx_resposta_trava` espera **4 s** sondando que a resposta ainda não apareceu, além de duas pausas de 0,3 s. Os `sleep 15/30` dos detentores de trava são interrompidos nos caminhos normais desses casos. `bin/tests/test_disjuntor.sh:741–750`, `bin/tests/test_disjuntor.sh:1223–1233`, `bin/tests/test_disjuntor.sh:1349–1368`, `bin/tests/test_disjuntor.sh:1537–1546`, `bin/tests/test_disjuntor.sh:1780–1793`, `bin/tests/test_disjuntor.sh:1855–1870`, `bin/tests/test_disjuntor.sh:1925–2006`, `bin/tests/test_disjuntor.sh:2319–2326`, `bin/disjuntor.py:375–386`, `app/core/esteira_vigia.py:850–863`.
-
-**Menor repartição a ensaiar, sem contar com ganho de otimização.** Dois selos para `codex_pergunta`, frente aos 348–363 s históricos. Três para `disjuntor`, frente aos 613–661 s históricos, porque dois de 300 s sequer comportam essa carga serial. Distribuir por **tempo medido**, mantendo cada cenário inteiro, fixture gravável própria e um inventário que confira a união de casos, controles e mutantes. Preservar os nomes atuais e a interface `SO_CASOS`. Para tentar reduzir antes de repartir, os primeiros pontos a medir são a geração em lote das mutações do wrapper e a preparação de uma cópia fiel reutilizável como molde para as raízes descartáveis do disjuntor. `app/docs/RELATO.md:5325`, `app/docs/RELATO.md:5556`, `app/docs/RELATO.md:5796`, `x_aval_comboio_v2.txt:1`, `bin/tests/test_codex_pergunta.sh:1520–1539`, `bin/tests/test_disjuntor.sh:1925–1943`, `bin/tests/test_disjuntor.sh:1979–2006`.
-
-**Caber com folga no r3 está [nao verificado].** Falta cronometrar, na mesma montagem de host e sem bateria concorrente, preparação, casos originais, controles, cópia/aplicação por mutante e execução de cada caso associado. Depois, medir cada arquivo proposto no SHA da cura, pela bateria normal, com o inventário completo e rc `0`. Usaria **270 s por arquivo** como meta de engenharia para deixar 30 s de margem. `app/docs/PROMPTS.md:3870`, `bin/suite_impacto_host.sh:8–37`, `bin/suite_impacto_host.sh:57–75`.
-
-### 4. Outros selos acima de 300 s nos anexos
-
-- `test_suite_motivo.sh`: **368 s**, verde sem teto na árvore anterior do comboio. `x_aval_comboio_v2.txt:1`, `app/docs/PROMPTS.md:3880`.
-- `test_censo_antes_da_vaga.sh`: **362,8 s** na o10, com 168 mutantes mortos. Tem teto próprio de 420 s. `x_aval_selos_lentos.txt:1`, `app/docs/BACKLOG.md:1524`.
-- `test_b3_solta_sozinho.sh`: **332 s** na medida j7, dos quais **208 s** antes do primeiro mutante. Também há medidas abaixo do teto, **296 s** na base anterior e **270 s** na j19. `app/docs/RELATO.md:5325`, `app/docs/RELATO.md:5427`, `app/docs/RELATO.md:5796`.
-
-Tempo integral desses três no SHA r3 e medida anexa acima de 300 s para `test_codex_n_vagas.sh` [nao verificado]. O `test_ensaio_fora_do_postgres_de_prod` aparece como vermelho de montagem na vp2, sem duração acima do teto demonstrada. `app/docs/RELATO.md:5850`.
-
-### 5. O que exigiria decisão nova
-
-A lei escrita resolve o **rito atual**. A lacuna só surge se a pergunta for **autorizar passagem excepcional com o timeout ainda presente**. O PRINCÍPIO e a L-105 exigem suite verde. A L-074 define o veredito pelo rc. `SELO-SO-QUANDO-MUDA` define quando a bateria entra. `TETO-HOST-ESCOPO` liberava alterações do executor fora do teto. `SELOS-LENTOS-TETO` só cobre o censo. `0715` e `1306` encerraram. `0010` venceu e excluía `124`, e `2210` tem outros nomes. O contrato v2 exige a volta verde antes da inteira. Nenhum desses textos dá o novo `!`. `CLAUDE.md:162–174`, `app/docs/LEIS.md:103`, `app/docs/LEIS.md:133`, `app/docs/CORTES.md:674–678`, `app/docs/BACKLOG.md:1524–1525`, `app/docs/BACKLOG.md:2539`, `app/docs/PROMPTS.md:3613–3614`, `app/docs/PROMPTS.md:3880`.
-
-- **A. Curar os selos sob o teto vigente.** Custo de perfil, construção pétrea e nova prova no SHA da cura, seguida de volta, inteira e opus final. É o caminho já autorizado. `CLAUDE.md:293–307`, `.claude/skills/paradas-e-avais/SKILL.md:40–49`, `.claude/skills/cura-e-selos/SKILL.md:49–54`.
-- **B. Pedir `!` literal e temporário para os nomes comprovados.** Fixar escopo, dono, expiração, `124` com zero `FALHA` até o corte e prova integral verde sem teto no SHA de cada pouso, mantendo os demais portões. Custo de conferência e prova adicional por SHA. Só `codex_pergunta` e `disjuntor` já somavam **15 min 46 s** na árvore anterior do comboio. O custo na r3 é [nao verificado]. `CLAUDE.md:189–203`, `CLAUDE.md:219–226`, `app/docs/CORTES.md:674`, `x_aval_comboio_v2.txt:1`.
-
-_3471 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3472 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

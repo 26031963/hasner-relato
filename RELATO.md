@@ -8150,6 +8150,9 @@ TOTAIS: bloqueios do opus pegos 5/14 vigentes (+3 parciais); falsos positivos de
 - 23:42 ORFAOS-DOS-CENSOS-DE-HOST: opus final APROVADO, 0 bloqueios (logs/ORFAOS-DOS-CENSOS-DE-HOST/final/laudo_p1.md); antes do pouso rodam os 2 mutantes no banco e os 2 selos de host que leem JUIZES.md (prova_p1). Fila: parametro irma sem chamador (validacao.py:207, 213, 223), nome do juiz na descricao (chamados/models.py:755), falsos escritores em models.py:383 e 398 ate a parte do detector
 - 23:44 colhido PAR-MOTOR-LISTA-1612-2319 r.rc (23:43 rc=0): verde nos 7 itens, recibo gravado; o integrador da PAR abre com a matriz das 00:01
 - 23:46 colhido DOBRA-FT-FORA-DO-12X36 entrada_1/r.rc (23:44 rc=0): achado. Na folga em feriado promovida a HE 100%, o mensal e o DiaPago refazem a conta por dia; o motor sozinho da 60 min a menos so na parte noturna. O Partido ate a 10 perde a noturna na promocao (caso de 360 min). O TXT leva o total da HE 100% de feriado, que nao muda nos casos. Alcance sendo medido na sombra (sonda_1), so agregado.
+- 00:05 colhido TESTE-RETRATADA-INTERMITENTE inteira_c1/r.rc (00:05 rc=0): (17/12) verde, certificada em 9603dc6df (Ran=20296, rc=0, oom=0). Pousa no comboio com a ORFAOS parte 1, que espera prova_p1, inteira_p1b e o ensaio do dia.
+- 00:05 colhido COBPARC-FUROS-LEITOR-PARCIAL verif_c14/r.rc (00:04 rc=0): (17/12) bloqueia 1 pelo verificador, 0 para o pouso: parcial sem periodo em janela sem furo sai `sem_furo` e a coluna Causa nao mostra o CADASTRO. A base ja respondia assim, o item (vii) do aceite permite, e o aviso segue pela retencao (folha/portas_retencao.py:16). Vai a fila (folha/causas.py, ramo v). Reproducao so em memoria. Laco nao dispara: 3 -> 1.
+- 00:04 colhido DOBRA-FT-FORA-DO-12X36 sonda_1/r.rc (00:03 rc=0): (17/12) zero nas 15 linhas, sem dizer quantos casos olhou e sem o 6x1 com geometria 12x36; nao vale como medida. sonda_2 conta o universo em todos os ciclos.
 - 23:58 colhido COBPARC-FUROS-LEITOR-PARCIAL recorte_c14/r.rc (23:58 rc=00): candidata verde e 0 mutantes vivos (o rc junta os dois numeros), volta=0, copia intacta em 22787f7d2; verif_c14 abriu sozinho.
 - 23:55 colhido O10-D-PERMUTA-RECIPROCA verif_j8/r.rc (23:54 rc=0): bloqueia 1 pelo verificador, 0 procedente: o registro da fatia 2 e do d1=d2 recusado ja esta no BACKLOG vivo (linhas 2780 e 3359); a copia so tem o BACKLOG antigo, e doc da copia nao pousa. Fila 1 ja tem linha (O10-D-FERIAS-NO-MEIO-DA-PERMUTA). recorte_j8 verde: base vermelha, 19 mutantes mortos. Inteira depois da matriz da PAR e do comboio da ORFAOS; pouso no `!` de escala.
 - 23:55 colhido ESMERIL-DA-FABRICA verif_f1d/r.rc (23:54 rc=0): bloqueia 7 pelo verificador, 0 procedente novo. Os 2 procedentes do verif_f1c estao curados no caso deles (itens 4 e 6). Os itens 1, 2, 3, 5 e 7 repetem os ja triados as 23:37. As sobras novas (r.rc antes do LANCADO; r.rc trocado entre as duas gravacoes da porta; plano publicado sem a linha) vao a fila: so por leitura, sem reproducao por porta, e o passo volta a sessao, sem dinheiro nem dado do cliente. Laudo sobe ao opus final.
@@ -10838,6 +10841,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 00:04:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1723b2a9e2 (709 car., na trilha privada)
 
 **16/12 23:37:33 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e072094150 (524 car., na trilha privada)
 
