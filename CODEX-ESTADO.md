@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 17:41** · publicado em **17/12/2026 17:41** (UTC-3)
+> Ultima resposta processada: **17/12/2026 17:44** · publicado em **17/12/2026 17:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 17:44 · sessao 785521486f87 · ESMERIL-DA-FABRICA · leitura · origem=Code
+
+RESUMO: vermelho | proximo: devolver ao chat a excecao do RED-CERTO e trocar “uma vez por obra” por “uma vez por arvore candidata ao portao final” | onde: .claude/skills/codex-e-agentes/SKILL.md:23
+
+**1. O que diverge no aval**
+
+| Regra viva | Efeito de `x_1` |
+|---|---|
+| **PRINCIPIO** exige mutante em mão única, concorrência, schema e multi-tenant, e deixa os demais casos a critério. `CLAUDE.md:171–174`, `app/docs/CORTES.md:652–653`, `app/docs/LEIS.md:224` | **Muda de momento.** A exigência do portão continua. A expressão “sem mutante” nas voltas intermediárias conflita com o RED-CERTO. `x_1_aval.txt:1`, `.claude/skills/codex-e-agentes/SKILL.md:22–23` |
+| **RED-CERTO do construtor** exige que a sessão confira o motivo certo do RED **e o mutante da regra**. Cada teste novo precisa falhar quando o mutante retira a regra. `.claude/skills/codex-e-agentes/SKILL.md:21–23`, `bin/codex_pergunta.sh:897`, `app/docs/LEIS.md:149` | **Contradiz o literal.** “Roda RED-CERTO […] sem mutante” só fecha se a dispensa atingir a bateria completa e a volta conservar o mutante da regra. `x_1_aval.txt:1`, `.claude/skills/codex-e-agentes/SKILL.md:22–23` |
+| **Mão dupla** homologa com RED-CERTO + mutantes + inteira + verificador Codex. `CLAUDE.md:306–307`, `.claude/skills/cura-e-selos/SKILL.md:55–57` | **Continua igual na homologação.** A frase de `x_1` que vincula a bateria à abertura do opus final precisa alcançar também a homologação de mão dupla, cujo verificador final é o Codex. `x_1_aval.txt:1`, `CLAUDE.md:306–307` |
+| **MODO-COMUM** exige selo que morde mutante para fechar a obra de estrutura. A L-070 exige caso que morde para selo com mock ou sobre a saída. `.claude/skills/cura-e-selos/SKILL.md:66`, `app/docs/LEIS.md:99` | **Continuam iguais.** Também seguem as exigências nominais de cada fatia. Os cortes F2–F9, por exemplo, exigem mordida já para o RED entrar no brief. `app/docs/CORTES.md:532`, `:588`, `:591`, `:604`, `:624`, `:632`. Os nove mutantes da L-129 aparecem como evidência do selo. `app/docs/LEIS.md:151` |
+
+**2. Âncora única.** O rito escrito de todo recorte mora em **VOLTA DO MEIO**, `CLAUDE.md:146–150`. A skill `suite-e-pistas` documenta a chamada e o escopo da suite. O laço da bateria por recorte aparece no lançador da sessão mostrado no anexo. `.claude/skills/suite-e-pistas/SKILL.md:20–24`, `x_2_recorte_de_hoje.txt:3–13`
+
+Frase proposta, após `CLAUDE.md:149`:
+
+> Nas cadeias novas, inclusive de obras em curso, cada recorte roda o RED-CERTO com o mutante da regra e os testes da fatia, e a bateria completa roda uma vez por arvore candidata ao portao final, depois do verificador sem bloqueio e antes da inteira. [nao verificado]
+
+**3. Pétrea e construtor.** `CLAUDE.md` é pétrea pela tag `p_claudemd`. Hoje o wrapper ainda recusa esse diff ao Codex. O Opus constrói as obras do rito antigo. Para esta fatia nova, o Codex é o construtor previsto **depois do pouso do wrapper**, que é pré-requisito. O diff exige opus final completo e `APROVA-DIFF` antes do merge. `bin/codex_pergunta.sh:285`, `CLAUDE.md:294–305`, `app/docs/BACKLOG.md:2963`
+
+**4. Ordem, sobrevivente e nova árvore.**
+
+- A volta do meio vem antes do verificador e da inteira. O RED-CERTO mantém a mordida nessa volta. No portão de mão única, a ordem proposta para a **bateria completa** é verificador sem bloqueio → mutantes → inteira verde → opus final. A L-126 já põe mutantes antes da inteira, e `cura-e-selos` exige a inteira verde antes do opus. O encadeamento **documentado** de `--encadeia` é diferente, `red → mutantes → inteira → verificador` opcional, com verificador automático só em mão dupla. O executor segue a ordem do plano recebido. `CLAUDE.md:146–149`, `app/docs/LEIS.md:149`, `.claude/skills/cura-e-selos/SKILL.md:38–51`, `bin/acorda.py:4–14`, `:85–105`
+- `x_3` exige o resumo do verificador sem bloqueio, mas pode abrir a inteira sem prova dos mutantes. `x_2` pode gravar `rc=0 mutantes_vivos=1`, pois `rc` vem da candidata. **Sobreviveu, volta ao construtor para corrigir o teste ou a cura e verificar de novo**, antes de liberar o portão. `x_3_inteira_de_hoje.txt:4–7`, `x_2_recorte_de_hoje.txt:3–13`, `CLAUDE.md:162–164`, `.claude/skills/cura-e-selos/SKILL.md:38–51`
+- **Mudou a árvore após o opus, roda de novo.** A reprovação reabre a verificação, a inteira verde precisa ser da árvore da obra e a aprovação final é do diff que pousa. “Uma vez por obra” não comporta essa segunda execução no literal de `x_1`. `.claude/skills/cura-e-selos/SKILL.md:50–51`, `.claude/skills/codex-e-agentes/SKILL.md:29–32`, `x_1_aval.txt:1`
+
+**5. O que a volta deixa escapar.** Ruff, testes de impacto, contratos estruturais e selos de host quando cabíveis exercitam a candidata. Sem a bateria, a volta deixa de provar que os testes acusam cada regressão simulada por ela. O RED-CERTO cobre a mordida do teste novo contra o mutante da sua regra, pelo motivo certo. A bateria ainda precisa provar as outras mordidas. No anexo, `x_2` registra as falhas, mas seu critério automático aceita qualquer linha `FAILED (` como mordida. `bin/volta_intermediaria.sh:2–6`, `.claude/skills/suite-e-pistas/SKILL.md:20–23`, `.claude/skills/codex-e-agentes/SKILL.md:22–23`, `x_2_recorte_de_hoje.txt:8–10`
+
+A base de 458 é a contagem declarada no aval. A execução efetiva dos lançadores e a contagem de 24 h depois ficam **[nao verificado]**. `x_1_aval.txt:1`
 
 ## 17/12 17:41 · sessao 50d368abe071 · EC141-JORNADA-42H-1012-1110 · leitura · origem=Code
 
@@ -1667,23 +1698,4 @@ Saíram do diff da obra, com conteúdo idêntico a `35ae89c42`, [app/core/tests/
 
 **Verificação local.** Passaram 129 testes sem banco. A execução ORM ficou bloqueada porque o Python disponível não importa `django.core`. A materialização da batida após a cascata, a renderização do painel, o SQL do N5 e do dry, as corridas e a comparação do gravado da exportada ficam [nao verificado]. A certificação fica com o Code e o opus. `app/manage.py:11` · `app/chamados/tests/test_e4b_c12_orm.py:204`
 
-## 17/12 17:05 · sessao 6e35ca5703f6 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 5 | proximo: corrigir a exceção de reversão e separar a medição viva da régua | onde: bin/deploy.sh:156
-
-**BLOQUEIA**
-
-1. **Revert curado só pelo prefixo.** Um commit comum com título `Revert "..."` ou `Reapply "..."` pula os selos. O próprio teste faz isso com `commit --allow-empty`. Revert com título próprio ou integrado por merge cujo HEAD diga `Merge ...` ainda trava se um selo estiver vermelho. Outro produtor real desses títulos [nao verificado]. `bin/deploy.sh:156` `bin/tests/test_deploy_portoes_antes_do_migrate.sh:119`
-2. **Regressão nova na volta da cópia.** A cadeia publica a fatia antes do commit. Se a régua falhar e, nesse intervalo, a publicação ficar vermelha, o `trap` restaura os arquivos, mas o novo portão barra o HUP da restauração. Os workers podem ficar com a fatia desfeita, e a cadeia ainda imprime `DESFEITA e recarregada`. A main não tinha esse portão. `bin/molde_fatia/cadeia.sh:25` `bin/molde_fatia/cadeia.sh:48` `bin/deploy.sh:160` `x_1_diff.txt:5`
-3. **Inventário ainda derruba a régua.** A régua chama sem argumento. Com `docker info` verde, o inventário roda o checador real e qualquer falha dele ainda derruba a régua. Na jaula, a volta chama sem argumento e tem a saída por dublê quando o Docker não responde. `bin/regua.sh:138` `bin/tests/test_inventario_pessoal_no_commit.sh:125` `bin/tests/test_inventario_pessoal_no_commit.sh:136` `bin/suite_impacto_host.sh:25` `bin/suite_impacto_host.sh:68`
-4. **Inventário ainda imprime saída antes de validar.** Com dublê retornando 137, `--viva` imprimiu `INVENTARIO_MODELOS: OK` e terminou 1. Sem rastreio, a mensagem bruta do erro simulado sumiu. Com `bash -x` ou `SHELLOPTS=xtrace`, o caminho com nome sintético apareceu. `bin/tests/test_inventario_pessoal_no_commit.sh:55` `bin/tests/test_inventario_pessoal_no_commit.sh:136`
-
-**Aviso, rc e medição.** O aviso diz `NAO foram medidos`. Se as outras guardas passam, o revert sai 0 e ainda grava o mesmo `0` no histórico e imprime `deploy: OK`. Selo vermelho ou ausente faz o deploy sair 1. Esteira e vigia de logins usam `revert --no-edit` sem `-m`, portanto não revertem merges por essa chamada. A esteira ignora o rc do deploy. O vigia acusa falha e termina 2 pelo alarme. O roteiro de pouso documenta `revert -m 1`. O assunto efetivo e o rc dos `lanca.sh` [nao verificado]. `bin/deploy.sh:92` `bin/deploy.sh:156` `bin/deploy.sh:434` `app/core/esteira_vigia.py:1331` `bin/vigia_logins.sh:87` `app/docs/MODO-CHAT-CODEX.md:70`
-
-A publicação passou com medição e sem expor o nome sintético nas duas formas de rastreio. Ensaio e publicação condicionam o `OK` de `--viva` à leitura do catálogo e à varredura local, respectivamente. `bin/tests/test_publicacao_sem_nome.sh:2` `bin/tests/test_publicacao_sem_nome.sh:194` `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:114`
-
-**FILA (5).** `_` no juiz, com ocorrência nos 37 caminhos [nao verificado]. Reload agendado isento. Publicação mede a cópia local. Ensaio imprime nome de banco e linha ofensiva, com nome de pessoa em produção [nao verificado]. `auto_revert` ignora o rc. `bin/nome_no_texto.py:56` `bin/deploy.sh:133` `bin/tests/test_publicacao_sem_nome.sh:195` `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:130` `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:159` `app/core/esteira_vigia.py:1335`
-
-Hash da cópia, produção e suítes completas [nao verificado].
-
-_3897 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3898 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
