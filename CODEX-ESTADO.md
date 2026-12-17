@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 06:33** · publicado em **17/12/2026 06:35** (UTC-3)
+> Ultima resposta processada: **17/12/2026 06:45** · publicado em **17/12/2026 06:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 06:45 · sessao 6a2f1ef8de55 · O122-ETAPA-2 · construtor · origem=Code
+
+RESUMO: vermelho | proximo: Code rodar a suíte e certificar os REDs | onde: app/escala/tests/test_o122_etapa2_clique.py:148
+
+A correção e os testes estão na cópia. Conferi a sintaxe, comparei 1.152 combinações de busca e hora inicial com o JS e exercitei mutantes em sondas isoladas. A execução da suíte Django, o clique no Chromium e a medição de consultas ficam [nao verificado]. [views.py:100](/home/ronald/wt-codex-o122-etapa-2-063538/app/escala/views.py:100) · [hasner-filter.js:8](/home/ronald/wt-codex-o122-etapa-2-063538/app/static/js/hasner-filter.js:8) · [test_o122_etapa2_clique.py:148](/home/ronald/wt-codex-o122-etapa-2-063538/app/escala/tests/test_o122_etapa2_clique.py:148) · [test_o122_etapa2_filtro_em_tipos.py:292](/home/ronald/wt-codex-o122-etapa-2-063538/app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:292) [nao verificado]
+
+### O que mudou por arquivo e decisão
+
+1. `tipos_lista.html` recupera `escala-plano-abertos` e grava só o gesto no `summary`. A recarga reabre os guardados. O contador repõe abertos e fechados como estavam antes da troca. Um filtro novo abre a união dos guardados com os destacados pelo servidor. [tipos_lista.html:89](/home/ronald/wt-codex-o122-etapa-2-063538/app/templates/escala/tipos_lista.html:89)
+2. `_tipos_resultado.html` identifica os grupos no `<details>` nativo. O JS fica em `tipos_lista.html`, delegado em `#tipos-resultado`. A abertura pelo `summary` continua nativa. [\_tipos_resultado.html:7](/home/ronald/wt-codex-o122-etapa-2-063538/app/templates/escala/_tipos_resultado.html:7) · [tipos_lista.html:108](/home/ronald/wt-codex-o122-etapa-2-063538/app/templates/escala/tipos_lista.html:108)
+3. `views.py` usa a faixa da hora inicial no carregador compartilhado pelo destaque, contadores, painel e JSON. Os limites seguem o JS, inclusive `0` na faixa noturna e `1` a `4` na madrugada. [views.py:100](/home/ronald/wt-codex-o122-etapa-2-063538/app/escala/views.py:100) · [views.py:133](/home/ronald/wt-codex-o122-etapa-2-063538/app/escala/views.py:133) · [views.py:269](/home/ronald/wt-codex-o122-etapa-2-063538/app/escala/views.py:269) · [hasner-filter.js:8](/home/ronald/wt-codex-o122-etapa-2-063538/app/static/js/hasner-filter.js:8)
+4. `views.py` inclui `nome_canonico` na busca textual. A lista reaproveita os blocos já carregados. O JSON com busca textual pode carregar os blocos dos tipos personalizados em uma consulta em lote, sem consulta por linha. [views.py:95](/home/ronald/wt-codex-o122-etapa-2-063538/app/escala/views.py:95) · [views.py:137](/home/ronald/wt-codex-o122-etapa-2-063538/app/escala/views.py:137) · [views.py:188](/home/ronald/wt-codex-o122-etapa-2-063538/app/escala/views.py:188)
+5. `test_o122_etapa2_filtro_em_tipos.py` documenta no docstring que o `q` universal alcança as filhas de todos os grupos e cobre horário, rótulo canônico, praça com posto e virada local. `test_o122_etapa2_clique.py` exercita o filtro universal e os contadores com a página e os fragmentos da view real, entregues ao HTMX sem rede. [test_o122_etapa2_filtro_em_tipos.py:1](/home/ronald/wt-codex-o122-etapa-2-063538/app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:1) · [test_o122_etapa2_filtro_em_tipos.py:186](/home/ronald/wt-codex-o122-etapa-2-063538/app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:186) · [test_o122_etapa2_clique.py:49](/home/ronald/wt-codex-o122-etapa-2-063538/app/escala/tests/test_o122_etapa2_clique.py:49)
+
+### Mutantes para o RED-CERTO
+
+| Teste | Mutante que deve derrubar o teste | [nao verificado]
+|---|---|
+| [Contadores da filha e do `summary`](/home/ronald/wt-codex-o122-etapa-2-063538/app/escala/tests/test_o122_etapa2_clique.py:176) | Retirar a exclusão de links e botões do gesto do `summary`. O clique no contador da raiz passa a alterar a memória. |
+| [Grupo destacado que a pessoa fechou](/home/ronald/wt-codex-o122-etapa-2-063538/app/escala/tests/test_o122_etapa2_clique.py:183) | Restaurar apenas os abertos na troca pelo contador. O destaque do servidor reabre B. |
+| [Recarga](/home/ronald/wt-codex-o122-etapa-2-063538/app/escala/tests/test_o122_etapa2_clique.py:191) | Retirar a restauração inicial. B continua fechado após recarregar. |
+| [Novo filtro](/home/ronald/wt-codex-o122-etapa-2-063538/app/escala/tests/test_o122_etapa2_clique.py:195) | Retirar a restauração após a troca pelo filtro. B fecha apesar de estar guardado. |
+| [Sem clique](/home/ronald/wt-codex-o122-etapa-2-063538/app/escala/tests/test_o122_etapa2_clique.py:199) | Montar o painel na carga sem `painel` nem busca de pessoa. O painel aparece antes do clique. |
+| [`q=7`](/home/ronald/wt-codex-o122-etapa-2-063538/app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:186) | Usar `hora_fim` ou permitir CPF e nome no ramo numérico. O recorte perde a diurna ou passa a incluir a noturna. |
+| [`q=19`](/home/ronald/wt-codex-o122-etapa-2-063538/app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:208) | Exigir a hora exata. A escala das 22:00 some. |
+| [`q=13`](/home/ronald/wt-codex-o122-etapa-2-063538/app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:224) | Reativar a busca textual para a hora. A 12x36 com `13` no rótulo entra no recorte. |
+| [Rótulo canônico](/home/ronald/wt-codex-o122-etapa-2-063538/app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:236) | Retirar `nome_canonico` do texto pesquisável. O trecho com dia e horário deixa de destacar a filha. |
+| [Praça e posto incompatíveis](/home/ronald/wt-codex-o122-etapa-2-063538/app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:253) | Retirar só `praca` de `_filtro_tipos`. O posto sozinho deixa a pessoa passar. |
+| [Vínculo às 23h30 locais](/home/ronald/wt-codex-o122-etapa-2-063538/app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:263) | Trocar `timezone.localdate()` por `timezone.now().date()` na lista ou no JSON. A leitura passa para o dia seguinte em UTC e exclui o vínculo cedo. |
 
 ## 17/12 06:33 · sessao 549f7db4a9a8 · O122-ETAPA-2 · verificador · origem=Code
 
@@ -530,222 +560,4 @@ A revisão foi estática e em somente leitura. Execução dos REDs, mutantes, su
 - **BO-0611-07-E4B-COBRE:** 1 dia col407 de 806 retidos, candidato a um ato no planejador, não confirmação do item 07. O registro na cópia identifica o caso 07 como col836 em 14/10, fora do universo do DRY histórico; teste o par exato. O censo tira competências guardadas e `ato_do_dia` prospectivo não executa. `_PORTA` aceita `rejulgar`, mas o executor apenas devolve `rejulgar_janela`; outros atos também podem recusar. Destino: fatia O261. Pergunta: col836 14/10 está retido na competência dada pela janela, em qual rota/causa, com qual guarda e ato disponível? Col407 tem registro de passivo F8 e guarda recusando apply em outro marco; valor exportado [nao verificado]. `RELATO-ARQUIVO.md:46989`, `BACKLOG.md:1348,2587,2719`, `vigia_fio.py:524–539,576–592`, `backfill_fio_morto_e4b.py:35–38,85–126,202–238`. [nao verificado]
 - **ORIGEM-DISPUTA-NAO-DECLARADOS-VAZIO:** 251 de 139.928 valores fora das choices, 18 pessoas e 109 dias civis. O item é lacuna de teste, não contagem de erro financeiro. S84 já declarado e seu teste verifica fallback para valor fora da escolha. O selo E4C usa `manual` e `NAO_DECLARADOS={}` que não pertence ao leitor real. A procedência exibe valor cru, ou aviso para vazio, e usa carimbo se houver. `disputa_ancora` sai de escritor vivo fora das choices, sem FK no registro mostrado, mas com `pergunta_pk` na trilha. Destino: fatia da ORIGEM-DISPUTA-S84-RETRO com a vizinha de âncora, declarando valor no modelo e migração só de estado, teste representativo e sem reescrita de batida. Sonda conta âncora/vazias/outros com/sem lastro, aprovada/retratada e competência entregue; contribuição a rubricas erradas [nao verificado]. `test_e4c_f8_sem_banco.py:116–139`, `ponto/models.py:16–24`, `test_procedencia_batida.py:88–100`, `procedencia_batida.py:28–31,68–89`, `materializacao.py:1827–1839,1859–1875`, `registro_batida.py:223–224`, `BACKLOG.md:1865,3441–3442`.
 
-## 17/12 05:22 · sessao bf5c18d2dd8c · FILA-LIVRE · leitura · origem=Code
-
-RESUMO: reabertura preserva o histórico, mas ainda retira respostas vigentes; as outras quatro lacunas seguem no código | proximo: rodar a sonda em sombra antes de abrir as fatias | onde: app/docs/BACKLOG.md:2836,3298,3334,3414,3418
-
-O anexo registra os cinco achados de fila. Ele não traz contagens de execução. Impacto em produção, execução da sonda e resultados da suíte Django ficam **[nao verificado]**. `x_1_linhas.txt:2838,3300,3337,3421,3425` [nao verificado]
-
-## 1. REABRIR-QUESTIONARIO-DESTRUTIVO
-
-- **Existe?** A perda do histórico foi curada. O escritor grava uma foto em `DecisaoPergunta` no mesmo ato que limpa a resposta vigente. O modal exibe essa foto em “Respostas anteriores”. Ainda existe a recobrança indevida pelo POST **Reabrir questionário** quando a disputa é mista: se houver respostas corrigíveis, ele as devolve a pendente antes de considerar as perguntas que já aguardavam resposta. `app/chamados/views.py:1429` · `app/chamados/services/disputa_emissao.py:1696,1730,1748` · `app/templates/chamados/partials/modal_fio.html:207`
-- **Já faz? Cabe na origem?** Sim. O modal já oferece **Cobrar resposta**, que envia aviso e registra o envio. O POST de reabertura também já usa `recobrar_questionario` se houver pergunta muda viva e zero corrigíveis. A confirmação já informa que a resposta vigente sai da pergunta. Para simplesmente cobrar, a ação existente resolve. Para o POST lidar corretamente com disputa mista, a decisão precisa estar sob a trava da porta. `app/templates/chamados/partials/modal_fio.html:378,405` · `app/chamados/views_cobrar.py:24` · `app/chamados/views.py:1439` · `app/chamados/services/acoes_disputa.py:105`
-- **Quanto afeta?** A sonda conta o estoque misto pelos juízes de corrigibilidade e vitalidade. Conta também respostas arquivadas por reabertura no dia do ato. A foto registra o que saiu da pergunta. A intenção do clique e a existência de outra pendência naquele instante são **[nao verificado]**. `app/chamados/juizes.py:971,1997` · `app/chamados/models.py:4311` · `app/chamados/services/disputa_emissao.py:1730`
-- **Lei, fatia e RED esperado.** `REABRIR-NAO-DESTROI` consta como pousada. O complemento segue na porta da família chamado, **depois do export**. L-007 exige escritor e trilha. L-130 manda tirar texto e instante juntos quando a intenção é realmente corrigir. A menor fatia é decidir a recobrança sob a trava em `views.py`/`acoes_disputa.py`, com o mesmo critério no detalhe e no modal. Reusar `recobrar_questionario` para cobrança e `reabrir_para_correcao` para correção explícita. RED esperado no POST misto com uma corrigível e uma pendente viva: a pendente é cobrada e a resposta vigente, seu instante e sua trilha ficam intactos. Usar a bateria de reabertura da UI como base. `app/docs/BACKLOG.md:846,1250,3298` · `app/docs/LEIS.md:65,153` · `app/chamados/services/disputa_emissao.py:1663,1846` · `app/templates/chamados/detalhe_local.html:322` · `app/chamados/tests/test_ui_resposta_diz_o_que_e.py:412`
-
-## 2. ANCORA-GUARDA-E-DIA-FILA
-
-- **Existe? Já faz?** As duas lacunas seguem. A emissão verifica categoria, estado e duplicata antes da trava e segue para `abrir_conversa` sem reler essas condições. A porta de conversa grava o dia civil do pedido e deixa a linha fora do índice de unicidade das perguntas de fato. A validação envia esse dia civil ao fechamento. O plantio já resolve o dia pelo instante declarado e, se criar uma batida nova, a porta da batida também agenda o fechamento pelos dias apurados. O reaproveitamento de uma batida idêntica retorna antes desse agendamento. O segundo caminho pode cobrir a competência certa, com o primeiro ainda recebendo a data errada. `app/chamados/services/disputa_emissao.py:1361,1376,1416` · `app/chamados/models.py:3331,4288` · `app/chamados/services/validacao.py:815` · `app/chamados/services/materializacao.py:643,1819` · `app/ponto/registro_batida.py:199,228,254`
-- **Quanto afeta? Cabe na origem?** A sonda conta perguntas não materializadas que coexistem para o mesmo chamado-alvo. Para o dia, compara a validação vigente com o dia que o plantio resolve e conta à parte a troca de competência pela função real do fechamento. O fechamento trabalha por competência. Callback executado, efeito financeiro e duplicatas já desfeitas são **[nao verificado]**. Cadastro ou aviso não fecha a race. Uma declaração retroativa válida continua precisando do dia declarado. `app/chamados/services/disputa_emissao.py:1368` · `app/chamados/services/materializacao.py:643,1795` · `app/ponto/services/fechamento.py:1926,2174,2211`
-- **Lei, fatia e REDs esperados.** A fila exige medir duplicata e dia antes da abertura. B2 preserva `data_evento` como dia do pedido na conversa, e L-112 reserva a definição da fase ao cadastro do vínculo. Primeiro, em `disputa_emissao.py`, reler o chamado e repetir a guarda de duplicata sob a trava, na mesma porta usada pelo detalhe e pelo fio. REDs: dois pedidos simultâneos geram uma única pergunta pendente e um chamado encerrado durante a espera não recebe pergunta. Depois, em `validacao.py`, usar o dia já resolvido pelo plantio da âncora para o evento do fechamento. RED: pedido e primeira entrada em competências diferentes, verificando os argumentos enviados ao fechamento. Preservar como controle a nova confirmação legítima após a colisão tratada pelo teste A3. `app/docs/BACKLOG.md:3334` · `app/docs/LEIS.md:162` · `app/chamados/views.py:457` · `app/chamados/services/fio.py:779` · `app/chamados/tests/test_fio_ancora.py:88` · `app/chamados/tests/test_saida_noturna_c56_ancora.py:193`
-
-## 3. HJ-071
-
-- **Existe? Já faz?** Falta mostrar o par `hora_ini–hora_fim` no dia do turno. A aprovação e a edição já gravam o par pela mesma porta de `Ausencia`. O espelho já recebe a ausência eleita para o dia. O cartão mostra o rótulo e o PDF usa a palavra do dia, que pode trazer a duração abonada. A duração e o horário previsto da escala são outros dados. `app/ponto/models.py:769` · `app/ponto/services/ausencia.py:1188,1262` · `app/ponto/services/espelho.py:597,868` · `app/templates/ponto/espelho.html:206` · `app/relatorios/pdf_espelho.py:609,625` · `app/ponto/services/dia_decidido.py:274`
-- **Quanto afeta? Cabe na origem?** A sonda conta o tipo `declaracao` com par completo ou incompleto no cadastro e quantos pares completos são eleitos pela mesma cobertura do espelho. Usei `declaracao` como o código de **Declaração de comparecimento**. Para registro sem período, o DP já pode preencher pela porta. Para registro completo, a fatia é de exibição. O estoque e o alcance dos tipos adicionais de declaração são **[nao verificado]**. `app/ponto/models.py:674,772` · `app/ponto/turnos.py:2876,2931` · `app/ponto/views.py:2910`
-- **Lei, fatia e RED esperado.** HJ-071 manda medir a gravação primeiro e fica na fila 2 de UI. O corte da cobertura parcial já define a origem do período. Projetar uma vez no dado do dia em `ponto/services/espelho.py` e consumir no cartão e no PDF. O escritor continua sendo `ausencia.decidir`. RED esperado nos dois renders com uma declaração `23:00–07:00`: o mesmo par aparece no dia inicial do turno. Controle de legado: registro sem par não ganha horário inventado. `app/docs/BACKLOG.md:3414` · `app/docs/CORTES.md:478,489` · `app/docs/LEIS.md:60` · `app/ponto/services/ausencia.py:1176,1195` · `app/relatorios/pdf_espelho.py:242`
-
-## 4. HJ-075-EC-FIRST
-
-- **Existe? Já faz?** A API escolhe um `EscalaColaborador` ativo por `.first()` e usa seu tipo de escala nos 14 dias. `eh_dia_trabalho` pode acertar pela célula do dia, enquanto horários e cabeçalho ainda saem do vínculo escolhido no início. O juiz `vinculo_do_dia` já existe e considera a geradora da célula e a vigência. O `SEMSELO5` ainda lista a rota como aberta. A hipótese de cache do HJ-075 fica **[nao verificado]**. `app/api/views.py:898,913,939` · `app/escala/models.py:1228` · `app/escala/alimentacao.py:240,282` · `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:207` · `app/docs/BACKLOG.md:3417`
-- **Quanto afeta? Cabe na origem?** A sonda chama a rota real, observa qual vínculo ela usa e compara por dia com `escala_vigente`. Conta divergência de vínculo para contas ativas, inclusive quando apenas um caminho encontra vínculo. Divergência visível em cada payload fica **[nao verificado]**. Validar vigências ajuda a corrigir cadastro impossível. Uma troca válida dentro dos 14 dias ainda exige que a API pergunte pelo vínculo de cada dia. `app/api/views.py:898,911` · `app/escala/servico_jornada.py:15` · `app/docs/LEIS.md:72,124`
-- **Lei, fatia e RED esperado.** Fila 1 estrutural, **juiz antes do sítio**, com L-002 e o juiz já registrado. A fatia é a rota em `api/views.py`: carregar a janela, ler `vinculo_do_dia` e os marcos da célula para cada dia, e usar o vínculo de hoje no cabeçalho. Escritores de vínculo e célula ficam fora da fatia. RED esperado pela rota: vínculo atual e sucessor com horários distintos, troca no meio da janela e cada dia com os horários do próprio vínculo. Acrescentar o caso sem vínculo vigente hoje e com um vínculo futuro. Após migrar, a rota sai da lista aberta do selo. `app/docs/BACKLOG.md:3418` · `app/docs/LEIS.md:60` · `app/core/juizes.py:1339` · `app/escala/models.py:1237` · `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:207,367`
-
-## 5. ACESA-ORFA-PROXIMIDADE
-
-- **Existe? Já faz?** Sim. Com parte do DNA presente na régua e um marco ausente dela, `lampadas_do_dia` pode acender esse marco com uma órfã a até 30 minutos. `ata_do_dia` conserva a mesma hora em `orfas`. Rodei a função real isolada com DNA `08:00–17:00`, régua só com a entrada e órfã `17:20`: a interseção foi **1**, contra **0** no controle sem a órfã. A correção O118 já alimenta o pareador com as pausas do DNA. O ramo para marco fora da régua continua aberto. `app/ponto/services/cartorio.py:670,690,731,771,780` · `app/escala/utils.py:28,66`
-- **Quanto afeta? Cabe na origem?** A sonda recompõe a grade pela entrada usada no cartório e chama `ata_do_dia` com e sem as órfãs. Conta dias em que uma hora órfã acrescenta uma luz, evitando tratar como prova a mera coincidência de duas batidas no mesmo minuto. É uma reprodução sobre os insumos da sombra. Quantas atas históricas foram gravadas assim é **[nao verificado]**. Cadastro ou aviso não resolve a dupla atribuição. `app/ponto/services/cartorio.py:1352,1370,1378` · `app/ponto/tests/test_o118_orfa_que_acendeu.py:110` · `app/core/juizes.py:222`
-- **Lei, fatia e RED esperado.** A fila põe a correção depois do item 3 do TIPO e separa mudança de formato de mudança de leitor. Fechar a atribuição na grade/pareador em `escala/utils.py` e fazer `lampadas_do_dia` consumir essa atribuição, tanto na ata em memória da grade quanto no cartório. A gravação passa por `lavrar_veredito`. Os leitores de lâmpadas e sobras continuam lendo a ata. RED esperado: acrescentar ao selo O118 a régua sem um marco do DNA com sobra a até 30 min. A mesma ocorrência deve ter um destino único. Manter os controles de duas batidas no mesmo minuto e de órfã legítima. `app/docs/BACKLOG.md:2110,2833,2834,2836` · `app/docs/LEIS.md:97` · `app/escala/utils.py:1849,2043` · `app/ponto/services/cartorio.py:2183` · `app/ponto/portas/celula.py:1203` · `app/escala/services/leitor_celula.py:170,247` · `app/ponto/tests/test_o118_orfa_que_acendeu.py:86,110,149`
-
-## Sonda única de leitura
-
-Para `bin/sonda_leitura.sh --sombra /caminho/sonda_fila.py`. A janela é **01/10 a 16/12/2026**, inclusiva. A API usa **hoje a hoje + 13**, conforme a rota. Os dias de plantio correspondentes podem cair fora da janela do pedido. `colab_dias` conta pares distintos e `datas` conta dias de calendário distintos. A sintaxe foi validada. Execução com Django e banco **[nao verificado]**. `bin/sonda_leitura.sh:56,67,216,239` · `app/api/views.py:906`
-
-```python
-from collections import Counter, defaultdict
-from datetime import date, datetime, time, timedelta
-import logging
-from unittest.mock import patch
-
-from django.utils import timezone
-from django_tenants.utils import schema_context
-from rest_framework.test import APIRequestFactory, force_authenticate
-
-from api.views import api_escala_v2
-from chamados.juizes import pergunta_viva, perguntas_corrigiveis, q_nao_respondida
-from chamados.models import DecisaoPergunta, DisputaSupervisao, PerguntaDisputa
-from chamados.services.materializacao import _dia_do_plantio, instante_da_resposta_data_hora
-from colaboradores.models import Colaborador
-from escala.models import CelulaDia, EscalaColaborador
-from escala.servico_jornada import escala_vigente
-from escala.utils import montar_grade_prevista_periodo
-from ponto.models import Ausencia
-from ponto.services.cartorio import ata_do_dia
-from ponto.services.fechamento import competencia_do_fato
-from ponto.turnos import batidas_apuraveis, cobertura_ausencia_periodo, dias_da_ausencia
-
-INI, FIM = date(2026, 10, 1), date(2026, 12, 16)
-AGORA = timezone.now()
-HOJE = timezone.localdate(AGORA)
-UM_DIA = timedelta(days=1)
-logging.disable(logging.CRITICAL)
-
-
-def imprime(rotulo, pares):
-    print(f"{rotulo} colaboradores={len({c for c, _ in pares})} "
-          f"colab_dias={len(pares)} datas={len({d for _, d in pares})}", flush=True)
-
-
-def reabertura():
-    respostas, pendencias = set(), set()
-    for d in DisputaSupervisao.objects.filter(fechada_em__isnull=True).iterator():
-        corrigiveis = list(perguntas_corrigiveis(d).values_list("data_evento", flat=True))
-        if not corrigiveis:
-            continue
-        qs = PerguntaDisputa.objects.filter(q_nao_respondida(), disputa=d).prefetch_related("decisoes")
-        pendentes = [p.data_evento for p in qs if pergunta_viva(p, agora=AGORA)]
-        if pendentes:
-            respostas.update((d.colaborador_id, dia) for dia in corrigiveis if dia and INI <= dia <= FIM)
-            pendencias.update((d.colaborador_id, dia) for dia in pendentes if dia and INI <= dia <= FIM)
-    imprime("reabertura_mista_respostas_corrigiveis", respostas)
-    imprime("reabertura_mista_pendencias_vivas", pendencias)
-
-    reabertura_ato = DecisaoPergunta.REABERTURA
-    qs = PerguntaDisputa.objects.filter(
-        decisoes__ato=reabertura_ato, decisoes__ato_em__date__range=(INI, FIM)
-    ).select_related("disputa").prefetch_related("decisoes").distinct()
-    fotos = {(p.disputa.colaborador_id, timezone.localdate(a.ato_em))
-             for p in qs.iterator(chunk_size=200) for a in p.respostas_anteriores()
-             if a.ato == reabertura_ato and INI <= timezone.localdate(a.ato_em) <= FIM
-             and (a.ato_texto or "").strip()}
-    imprime("reabertura_resposta_arquivada_dia_do_ato", fotos)
-
-
-def ancora():
-    grupos = defaultdict(list)
-    ancoras = PerguntaDisputa.objects.filter(
-        motivo="ancora_ausente", chamado_destino__categoria="ancora_limbo")
-    for alvo, cid, dia in ancoras.filter(materializada_em__isnull=True).values_list(
-            "chamado_destino_id", "disputa__colaborador_id", "data_evento").iterator():
-        grupos[alvo].append((cid, dia))
-    duplicadas = {(cid, d) for ps in grupos.values() if len(ps) > 1
-                  for cid, d in ps if d and INI <= d <= FIM}
-    imprime("ancora_duplicatas_sem_materializacao", duplicadas)
-
-    pedidos, fatos, competencias, ilegivel = set(), set(), set(), set()
-    qs = PerguntaDisputa.objects.filter(
-        motivo="ancora_ausente", conversa=True, tipo_resposta="data_hora",
-        data_evento__range=(INI, FIM)).select_related(
-            "disputa__colaborador__empresa", "celula").prefetch_related("decisoes")
-    for p in qs.iterator(chunk_size=200):
-        if DecisaoPergunta.composta(p).validada_em is None:
-            continue
-        instante = instante_da_resposta_data_hora(p, [])
-        dia = _dia_do_plantio(p, instante) if instante is not None else None
-        c = p.disputa.colaborador
-        chave = (c.pk, p.data_evento)
-        if dia is None:
-            ilegivel.add(chave)
-        elif dia != p.data_evento:
-            pedidos.add(chave)
-            fatos.add((c.pk, dia))
-            if competencia_do_fato(c, p.data_evento) != competencia_do_fato(c, dia):
-                competencias.add(chave)
-    imprime("ancora_dia_do_pedido_diverge", pedidos)
-    imprime("ancora_dia_de_plantio_correspondente", fatos)
-    imprime("ancora_competencia_diverge_dia_do_pedido", competencias)
-    imprime("ancora_validada_sem_dia_apuravel", ilegivel)
-
-
-def declaracao():
-    gravado, incompleto, espelho = set(), set(), set()
-    qs = Ausencia.objects.filter(tipo="declaracao", data__lte=FIM)
-    for a in qs.iterator():
-        dias = dias_da_ausencia(a.tipo, a.data, a.data_fim, INI, FIM)
-        destino = gravado if a.hora_ini is not None and a.hora_fim is not None else incompleto
-        destino.update((a.colaborador_id, dia) for dia in dias)
-    for cid in {c for c, _ in gravado | incompleto}:
-        for dia, a in cobertura_ausencia_periodo(cid, INI, FIM, para="cobranca").items():
-            if a.tipo == "declaracao" and a.hora_ini is not None and a.hora_fim is not None:
-                espelho.add((cid, dia))
-    imprime("hj071_declaracao_periodo_gravado", gravado)
-    imprime("hj071_declaracao_periodo_incompleto", incompleto)
-    imprime("hj071_declaracao_com_periodo_eleita_no_espelho", espelho)
-
-
-def escala_app():
-    divergencias = set()
-    fabrica = APIRequestFactory()
-    original = EscalaColaborador.eh_dia_trabalho
-    usados = {}
-
-    def observar(ec, dia, *args, **kwargs):
-        usados[dia] = ec.pk
-        return original(ec, dia, *args, **kwargs)
-
-    contas = Colaborador.objects.filter(usuario__is_active=True).select_related("usuario")
-    for c in contas.iterator():
-        usados.clear()
-        req = fabrica.get("/api/escala/v2/")
-        force_authenticate(req, user=c.usuario)
-        with patch.object(EscalaColaborador, "eh_dia_trabalho", observar):
-            with patch.object(timezone, "now", return_value=AGORA):
-                resposta = api_escala_v2(req)
-        if resposta.status_code != 200:
-            raise RuntimeError("A API de escala recusou a consulta da sonda")
-        for i in range(14):
-            dia = HOJE + i * UM_DIA
-            ec = escala_vigente(c, dia)
-            if usados.get(dia) != getattr(ec, "pk", None):
-                divergencias.add((c.pk, dia))
-    imprime("hj075_vinculo_do_dia_diverge", divergencias)
-
-
-def orfas():
-    def acesas(ata):
-        return Counter(l["luz"] for l in ata["lampadas"] if l["acesa"] and l.get("luz"))
-
-    def meia_noite(dia):
-        return timezone.make_aware(datetime.combine(dia, time.min))
-
-    atingidos = set()
-    janela = CelulaDia.objects.filter(data__range=(INI, FIM))
-    for cid in janela.order_by().values_list("colaborador_id", flat=True).distinct().iterator():
-        cels = list(janela.filter(colaborador_id=cid).select_related("colaborador").order_by("data"))
-        c, d0, d1 = cels[0].colaborador, cels[0].data, cels[-1].data
-        bs = list(batidas_apuraveis(c, meia_noite(d0 - UM_DIA),
-                  meia_noite(d1 + 3 * UM_DIA) - timedelta(microseconds=1)))
-        ref = d1 + UM_DIA
-        grade = montar_grade_prevista_periodo(c, bs, dias=(d1 - d0).days + 2, ref=ref, agora=AGORA)
-        por_data = {ref - i * UM_DIA: dia for i, dia in enumerate(grade["dias"])}
-        for cel in cels:
-            dia = por_data.get(cel.data)
-            if not dia or not dia.get("orfas"):
-                continue
-            marcos = grade.get("marcos") or []
-            ata = ata_do_dia(dia, marcos, cel.dna, incluir_razoes=False)
-            controle = ata_do_dia(dict(dia, orfas=[]), marcos, cel.dna, incluir_razoes=False)
-            if (acesas(ata) - acesas(controle)).keys() & set(ata["orfas"]):
-                atingidos.add((cid, cel.data))
-    imprime("acesa_orfa_reproduzida_na_ata", atingidos)
-
-
-with schema_context("juliani"):
-    reabertura()
-    ancora()
-    declaracao()
-    escala_app()
-    orfas()
-```
-
-_3623 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3624 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
