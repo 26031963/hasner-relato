@@ -8788,6 +8788,21 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 11:25 RETOMA: avais O155-B-1712-1120 e CUSTO-ITEM2-A-1712-1120 conferidos verdes, recibo gravado (grava rc=0 nos dois). colhido O155-B-1712-1120 r.rc (11:24 rc=0)
 - 11:25 colhido PAR-PELO-TURNO recorte_f7/r.rc (11:23 rc=1), verif_f7/r.rc (11:23 rc=3) e inteira_f7/r.rc (11:23 rc=3): candidata 8d9825941 com 23 falhas e 27 erros em 3108, mutantes nao rodaram. DESPACHO PAR-PELO-TURNO: causa de cada falha e cura (construtor_f8) -> Codex
 - 11:25 DESPACHO CUSTO-DE-COORDENACAO-TURNOS-1012-0235: opus final k4 sobre a juncao com a main 73f009e4d -> opus verificador
+- 11:26 colhido O155-B-1712-1120 r.rc (11:24 rc=0): verde
+- 11:26 colhido CUSTO-ITEM2-A-1712-1120 r.rc (11:24 rc=0): verde
+- 11:26 colhido BO-[nome]-DESTRAVA construtor_c3/r.rc (11:25 rc=0)
+- 11:26 BO-[nome]-DESTRAVA c3: diff conferido, commit 4439eebdf sobre a main 73f009e4d; a resposta da folga do mes mora no cadastro, a Folha so le, selo da L-129 intacto. Cadeia c3 no ar: recorte (folha, escala e drawer, 7 mutantes), volta do meio, verificador Codex e inteira
+- 11:27 ACORDA-NA-PORTA-USO: opus final k3 segue vivo depois do clear, avisado de que a main andou para 73f009e4d; falta o laudo_k3.md
+- 11:27 colhido LASTRO-PARTE-2-FILA-OPUS construtor_c3/r.rc (11:27 rc=0)
+- 11:27 LASTRO-PARTE-2-FILA-OPUS c3: diff conferido, commit c01c188e7 sobre a main 73f009e4d; a frase do dia conta as orfas da ata e os dois servicos leem a mesma funcao. Cadeia c3 no ar: recorte com 15 mutantes, volta do meio, verificador Codex e inteira
+- 11:28 CUSTO item 2: opus final k4 APROVADO, 0 bloqueios, recibo sobre 91832b60 (laudo_k4.md). Falta o recibo da ORFAOS e o da ACORDA para o merge do instrumento
+- 11:28 DESPACHO O10-D-PERMUTA-RECIPROCA: causa dos 9 selos vermelhos da bateria (host_j14_mede) -> Codex leitura (triagem_selos)
+- 11:28 colhido O10-D-PERMUTA-RECIPROCA host_j14_mede/r.rc (10:46 rc=1): 138 selos, 9 vermelhos, 3 fora do teto
+- 11:29 ACORDA k3: opus final deu o conteudo por aprovado, 0 bloqueios, mas o hook recusou gravar o laudo (o /clear separou o pedido do agente do transcript). Sem recibo, sem pouso: opus final k4 novo, com o relato como insumo
+- 11:29 ORFAOS parte 2 instrumento: opus final k4 aberto para o recibo do 2o merge (digest 91832b60)
+- 11:30 colhido O50-CELULA-APOS-DESLIGAMENTO DOSSIE/r.rc (11:28 rc=0): o gerador ja respeita o fim declarado do vinculo (DECIDIDO PELA LEI L-001: a O50 prova e cura o caminho do desligamento que deixa cobertura depois da demissao); 5 perguntas abertas
+- 11:30 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: censo na sombra -> sonda so leitura; as 5 perguntas pela lei viva -> Codex leitura (decisao_lei)
+- 11:30 colhido BO-ROTULO-TERCEIRO-VOCABULARIO volta_c2/r.rc (11:29 rc=0): volta do meio verde; verificador Codex e inteira seguem na cadeia
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -11514,6 +11529,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 11:28:20 disjuntor (NEGOU LAUDO)** -- agente ad46fd9e8fb4d5317 -- Write -- alvo sha1:35d36255bd (67 car., na trilha privada)
 
 **17/12 11:20:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a96ee8af33 (401 car., na trilha privada)
 
