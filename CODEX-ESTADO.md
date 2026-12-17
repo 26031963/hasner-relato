@@ -1,7 +1,93 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 18:51** · publicado em **17/12/2026 18:51** (UTC-3)
+> Ultima resposta processada: **17/12/2026 18:52** · publicado em **17/12/2026 18:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 18:52 · sessao 592f0bd6b5b0 · UI-SETAS-CLASSE · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar a suíte e conferir os REDs integrados | onde: app/core/respostas.py:116
+
+1. **Juiz.** Com `recusar_fragmento`, o padrão também passa pela checagem do último `partial`. Um valor preenchido cai em `/`. Um valor vazio preserva o padrão. O teste também cobra o resultado sem a opção. Em execução isolada do método de teste, a base e o mutante falharam em quatro subcasos e a cópia passou. `app/core/respostas.py:115` `app/core/tests/test_destino_volta.py:47`
+2. **Folha e Exportar.** O teste da Folha confere o trio dos seletores dentro do formulário POST. O teste da Prévia, partindo de cada tela, confere os três ocultos do mini-formulário. A comparação por contagem acusa campos ausentes ou duplicados. Com a view e a asserção executadas em memória, a Prévia passou e o mutante falhou pela ausência de `('mes', '9')`. `app/folha/tests/test_volta_do_fechamento.py:116` `app/folha/tests/test_volta_do_fechamento.py:125` `app/folha/tests/test_volta_do_fechamento.py:195`
+3. **Histórico, Inteligência e Retrato.** Cada percurso já tem a asserção correspondente. Os quatro mutantes abaixo isolam Histórico, alerta, tabela e barra OOB. A execução integrada desses REDs fica [nao verificado]. `app/core/tests/test_setas_voltar_origem.py:237` `app/core/tests/test_setas_voltar_origem.py:267` `app/core/tests/test_setas_voltar_origem.py:271` `app/folha/tests/test_volta_do_fechamento.py:164`
+4. **Reescolha.** O teste existente de Chromium agora reescolhe a empresa depois de limpar e alterar o período. Cobra a ida com empresa e `07/2024`, a competência aberta e a volta limpa para Folha. A execução no Chromium fica [nao verificado]. `app/core/tests/test_setas_voltar_origem.py:207` `app/core/tests/test_setas_voltar_origem.py:217` `app/core/tests/test_setas_voltar_origem.py:226`
+5. **Escopo.** A única alteração de produção está no retorno do juiz. O arquivo `holerite/tests/test_holerite_destino_volta.py` está ausente na cópia. Os testes existentes de volta do Holerite ficam em `app/core/tests/test_setas_voltar_origem.py:326` e `app/core/tests/test_setas_voltar_origem.py:372`. A suíte Django fica [nao verificado]. `app/core/respostas.py:116`
+
+### Mutantes
+
+Os seis blocos passaram em `git apply --check` na raiz da cópia.
+
+**1. Juiz.** Remove a recusa de fragmento do padrão. `test_juiz_recusa_fragmento_tambem_no_padrao` falhou no `assertEqual` que cobra `/` e recebeu `/padrao/?partial=0`. `app/core/tests/test_destino_volta.py:57`
+
+```diff
+--- a/app/core/respostas.py
++++ b/app/core/respostas.py
+@@ -115,4 +115,3 @@
+     if recusar_fragmento and _parametros_url(query_final).get('partial', [''])[-1]:
+-        return padrao if (_destino_permitido(request, padrao)
+-                         and not _parametros_url(urlsplit(padrao).query).get('partial', [''])[-1]) else '/'
++        return padrao if _destino_permitido(request, padrao) else '/'
+     if sem_mescla:
+```
+
+**2. Folha e Exportar.** Remove o mês oculto da Prévia. Em `test_previa_da_folha_e_do_exportar_volta_a_cada_pai`, a asserção do trio cobrou `('mes', '9')` e encontrou zero ocorrências na execução isolada. `app/folha/tests/test_volta_do_fechamento.py:122` `app/folha/tests/test_volta_do_fechamento.py:204`
+
+```diff
+--- a/app/folha/views.py
++++ b/app/folha/views.py
+@@ -421,3 +421,2 @@
+         partes.append('<input type="hidden" name="empresa" value="' + str(empresa.pk) + '">')
+-        partes.append('<input type="hidden" name="mes" value="' + str(mes) + '">')
+         partes.append('<input type="hidden" name="ano" value="' + str(ano) + '">')
+```
+
+**3. Histórico.** Faz o perfil com edição voltar à Folha. Em `test_historico_volta_a_uma_tela_que_o_perfil_pode_abrir`, a asserção esperada para o RED é `assertTemplateUsed(volta, template)`, com `folha/exportar.html` no subcaso com edição. [nao verificado] `app/core/tests/test_setas_voltar_origem.py:242` `app/core/tests/test_setas_voltar_origem.py:254`
+
+```diff
+--- a/app/folha/views.py
++++ b/app/folha/views.py
+@@ -540,3 +540,3 @@
+     from django.shortcuts import render
+-    rota_volta, rotulo_volta = ('folha:exportar', 'Exportar') if tem_acao(
++    rota_volta, rotulo_volta = ('folha:index', 'Exportar') if tem_acao(
+         request.user, 'editar_folha',
+```
+
+**3. Inteligência, alerta.** Retira a origem do link **Ver perfil**. Em `test_alerta_e_tabela_de_inteligencia_voltam_com_os_filtros`, o subcaso `ida='alerta'` cobra `assertEqual(voltas, [destino])` com a URL filtrada da Inteligência. [nao verificado] `app/core/tests/test_setas_voltar_origem.py:267` `app/core/tests/test_setas_voltar_origem.py:287`
+
+```diff
+--- a/app/templates/inteligencia/index.html
++++ b/app/templates/inteligencia/index.html
+@@ -61,3 +61,3 @@
+       {% if a.colaborador %}
+-      <a href="{% next_para 'colaboradores:detalhe' a.colaborador.id %}" style="font-size:10px;color:#0078d4;text-decoration:none;white-space:nowrap;">Ver perfil</a>
++      <a href="{% url 'colaboradores:detalhe' a.colaborador.id %}" style="font-size:10px;color:#0078d4;text-decoration:none;white-space:nowrap;">Ver perfil</a>
+       {% endif %}
+```
+
+**3. Inteligência, tabela.** Retira a origem da URL usada para montar o link da linha. No mesmo teste, o subcaso `ida='tabela'` cobra `assertEqual(voltas, [destino])` com a URL filtrada. [nao verificado] `app/core/tests/test_setas_voltar_origem.py:271` `app/core/tests/test_setas_voltar_origem.py:287`
+
+```diff
+--- a/app/templates/inteligencia/index.html
++++ b/app/templates/inteligencia/index.html
+@@ -252,3 +252,3 @@
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+-{% next_para 'colaboradores:detalhe' 0 as detalhe_tabela_url %}
++{% url 'colaboradores:detalhe' 0 as detalhe_tabela_url %}
+ <script>
+```
+
+**3. Retrato, barra OOB.** Esvazia a origem na inclusão do fragmento. O Fechamento passa a exibir **Painel de Gestão**. Em `test_barra_trocada_volta_com_o_recorte_novo_e_todas_as_empresas`, a asserção esperada para o RED é `assertEqual(len(hrefs), 1)` ao procurar **Voltar**. [nao verificado] `app/templates/ponto/fechamento.html:6` `app/folha/tests/test_volta_do_fechamento.py:89` `app/folha/tests/test_volta_do_fechamento.py:164`
+
+```diff
+--- a/app/templates/folha/_retrato_parcial.html
++++ b/app/templates/folha/_retrato_parcial.html
+@@ -7,3 +7,3 @@
+ {% include "folha/_retrato_lista.html" %}
+-{% include "folha/_retrato_barra.html" with oob=1 %}
++{% include "folha/_retrato_barra.html" with oob=1 origem_fechamento="" %}
+ {% include "core/_filtro_estados.html" with fu=fu oob=1 %}
+```
 
 ## 17/12 18:51 · sessao b3f6a00b1652 · MOTOR-LE-O-TURNO · verificador · origem=Code
 
@@ -1880,136 +1966,4 @@ Já existe **aviso de turno longo** no C7. O realizado de um par fechado pode ma
 
 **Limite da prova.** Os 2.404 min dos dez domingos são antecipação bruta de dois colaboradores no raspado. Os 9 colabs e as contagens 13/13/5 do aval têm alcance diferente. Cadastro efetivo de HE, decisões por dia, delta por rubrica, publicação em produção e REDs verdes ficam [nao verificado]. Na cópia, `RELATO.md:3` trata de outra obra e a linha da obra-mãe está em `BACKLOG.md:2537`. `x_1_aval.txt:1`, `x_4_hj026.txt:1`, `x_5_sitio.md`, `app/docs/RELATO.md:3`, `app/docs/BACKLOG.md:2537`
 
-## 17/12 18:03 · sessao d3785584e8be · EC141-JORNADA-42H-1012-1110 · construtor · origem=Code
-
-RESUMO: achado | proximo: conferir o diff | onde: app/core/regua_cct.py:313
-
-O diff na cópia entrega o cadastro de carga semanal e o leitor em `regua_para`. A vigência inclui as duas pontas, e a exceção do posto do vínculo do dia prevalece sobre a regra geral. Em dia descoberto, os dois valores numéricos retornam `None` e `carga_fonte` informa que falta cadastro. A migration semeia 2.640 min e 1 repouso até 15/12/2026, 2.520 min e 2 repousos de 16/12/2026 a 15/12/2027, e 2.400 min e 2 repousos a partir de 16/12/2027. Usei `date.min` para representar a primeira fase, cujo início o brief deixou em aberto. `app/core/regua_cct.py:299,313,356` · `app/core/migrations/0018_carga_semanal.py:13,20,30`
-
-A tela de Configurações usa o aviso **sem efeito no calculo (declarado, ainda nao consumido)**. O encerramento encurta a vigência e preserva a leitura dos dias anteriores. A desativação retira a linha de toda a sua vigência. A substituição é um novo cadastro. Cada gravação da porta tem autoria, motivo e trilha na mesma transação, com trava por alcance e exclusão de sobreposição no PostgreSQL. `app/core/views_config.py:471,482` · `app/core/configuracao_efeito.py:260` · `app/core/services/carga_semanal.py:35,53,64,99` · `app/core/models.py:219,227`
-
-### Censo
-
-| Campos | Escritores | Leitores |
-|---|---|---|
-| `inicio`, `fim`, `posto`, `ativo` | A migration semeia as fases gerais. `cadastrar` cria a linha e `corrigir` altera `fim` ou `ativo`. | `regua_para` seleciona a vigência. A tela exibe os registros. `app/core/migrations/0018_carga_semanal.py:20` · `app/core/services/carga_semanal.py:64,99` · `app/core/regua_cct.py:299` · `app/templates/core/config/carga_semanal.html:21` |
-| `minutos_semana`, `repousos_semana`, `fonte` | Migration e `cadastrar`. | `regua_para` publica `carga_semanal_min`, `repousos_semana` e `carga_fonte`. A tela e a trilha leem os valores registrados. `app/core/migrations/0018_carga_semanal.py:20` · `app/core/services/carga_semanal.py:43,64` · `app/core/regua_cct.py:309,356` · `app/templates/core/config/carga_semanal.html:24` |
-| `motivo`, `criado_em`, `criado_por` | A porta grava motivo e autor. O ORM gera o instante. A semente registra fonte e motivo com autor vazio. | Tela e trilha. `app/core/services/carga_semanal.py:43,53,64` · `app/core/models.py:202` · `app/core/migrations/0018_carga_semanal.py:20` · `app/templates/core/config/carga_semanal.html:27` |
-
-`get_motor_cct` continua consumindo os quatro parâmetros declarados, e `folha/export.py` lê a cláusula de dobra. O teste de controle cobre as demais chaves da régua e a impressão do motor. `app/core/regua_cct.py:86,422,484` · `app/folha/export.py:380` · `app/core/tests/test_carga_semanal.py:120`
-
-### RED-CERTO
-
-Antes da alteração, a sonda sem banco falhou em 15/12/2026 porque faltavam carga e repousos no retorno. Na entrega, sondas com dados sintéticos em memória exercitaram os cinco mutantes do leitor e os dois desvios na porta de escrita. Os oito casos de `test_contract_parametro_nao_mente` passaram com `unittest.TestCase` no lugar de `SimpleTestCase`. Os sete blocos abaixo passaram em `git apply --check`. A suíte Django, a execução da migration, a exclusão no PostgreSQL e a certificação pelo Code e pelo opus seguem **[nao verificado]**. `app/core/tests/test_carga_semanal.py:68,138,148,175` · `app/core/tests/test_contract_parametro_nao_mente.py:98`
-
-**Fim exclusivo.** O caso de 15/12/2026 e 15/12/2027 perde a última data de cada fase. `app/core/tests/test_carga_semanal.py:68`
-
-```diff
---- a/app/core/regua_cct.py
-+++ b/app/core/regua_cct.py
-@@ -306,3 +306,3 @@
-     linha = (CargaSemanal.objects.filter(alcances, ativo=True, inicio__lte=competencia)
--             .filter(Q(fim__isnull=True) | Q(fim__gte=competencia))
-+             .filter(Q(fim__isnull=True) | Q(fim__gt=competencia))
-              .order_by(F('posto_id').asc(nulls_last=True))
-```
-
-**Início exclusivo.** O caso das duas viradas perde o primeiro dia das fases de 42 h e 40 h. `app/core/tests/test_carga_semanal.py:72`
-
-```diff
---- a/app/core/regua_cct.py
-+++ b/app/core/regua_cct.py
-@@ -305,3 +305,3 @@
-         alcances |= Q(posto_id=posto_id)
--    linha = (CargaSemanal.objects.filter(alcances, ativo=True, inicio__lte=competencia)
-+    linha = (CargaSemanal.objects.filter(alcances, ativo=True, inicio__lt=competencia)
-              .filter(Q(fim__isnull=True) | Q(fim__gte=competencia))
-```
-
-**Regra geral vence a exceção.** O posto documentado recebe 2.520 min em vez dos 2.640 min cadastrados. `app/core/tests/test_carga_semanal.py:76`
-
-```diff
---- a/app/core/regua_cct.py
-+++ b/app/core/regua_cct.py
-@@ -307,3 +307,3 @@
-              .filter(Q(fim__isnull=True) | Q(fim__gte=competencia))
--             .order_by(F('posto_id').asc(nulls_last=True))
-+             .order_by(F('posto_id').asc(nulls_first=True))
-              .values_list('minutos_semana', 'repousos_semana', 'fonte').first())
-```
-
-**Posto de hoje.** A leitura histórica passa a usar o título da lotação atual, inclusive no dia sem vínculo. `app/core/tests/test_carga_semanal.py:83`
-
-```diff
---- a/app/core/regua_cct.py
-+++ b/app/core/regua_cct.py
-@@ -355,3 +355,3 @@
-         tipo_ciclo = getattr(getattr(ec, 'tipo_escala', None), 'tipo_ciclo', None)
--    minutos, repousos, fonte = _carga_na_data(competencia, getattr(ec, 'posto_id', None))
-+    minutos, repousos, fonte = _carga_na_data(competencia, getattr(colaborador, 'posto_id', None))
-     return {
-```
-
-**Sobreposição aceita.** Remove a recusa da porta e desloca as duas exclusões para linhas inativas. Com o esquema criado a partir da migration mutada, os testes da porta e da inserção direta esperam recusas que deixam de ocorrer. `app/core/tests/test_carga_semanal.py:138,148`
-
-```diff
---- a/app/core/services/carga_semanal.py
-+++ b/app/core/services/carga_semanal.py
-@@ -90,4 +90,2 @@
-         sobrepostas = sobrepostas.filter(inicio__lte=linha.fim)
--    if sobrepostas.exists():
--        raise CadastroInvalido('Há sobreposição de vigências ativas no mesmo alcance.')
-     linha.save()
---- a/app/core/models.py
-+++ b/app/core/models.py
-@@ -223,3 +223,3 @@
-                 ],
--                condition=models.Q(ativo=True, posto__isnull=True),
-+                condition=models.Q(ativo=False, posto__isnull=True),
-             ),
-@@ -236,3 +236,3 @@
-                 ],
--                condition=models.Q(ativo=True, posto__isnull=False),
-+                condition=models.Q(ativo=False, posto__isnull=False),
-             ),
---- a/app/core/migrations/0018_carga_semanal.py
-+++ b/app/core/migrations/0018_carga_semanal.py
-@@ -74,3 +74,3 @@
-                         ],
--                        condition=models.Q(ativo=True, posto__isnull=True),
-+                        condition=models.Q(ativo=False, posto__isnull=True),
-                     ),
-@@ -86,3 +86,3 @@
-                         ],
--                        condition=models.Q(ativo=True, posto__isnull=False),
-+                        condition=models.Q(ativo=False, posto__isnull=False),
-                     ),
-```
-
-**Padrão de 2.640 min na lacuna.** O dia descoberto ganha carga e repouso sem linha vigente. `app/core/tests/test_carga_semanal.py:92`
-
-```diff
---- a/app/core/regua_cct.py
-+++ b/app/core/regua_cct.py
-@@ -309,2 +309,2 @@
-              .values_list('minutos_semana', 'repousos_semana', 'fonte').first())
--    return linha if linha is not None else (None, None, 'falta cadastro de carga semanal')
-+    return linha if linha is not None else (2640, 1, 'falta cadastro de carga semanal')
-```
-
-**Criação sem trilha.** A linha é gravada e o teste não encontra o evento com autor, motivo e retrato. `app/core/tests/test_carga_semanal.py:175,203`
-
-```diff
---- a/app/core/services/carga_semanal.py
-+++ b/app/core/services/carga_semanal.py
-@@ -93,3 +93,2 @@
-     linha.save()
--    _trilha('carga_semanal_criar', linha, None, quem, motivo)
-     return linha
-```
-
-Os demais casos falham ao restringir a regra geral a um regime, alterar a impressão da régua, recusar dias consecutivos, remover as guardas de motivo, fonte, usuário ou permissão, retirar a deduplicação, sobrescrever os dados da criação, permitir gravação após falha de auditoria, descartar o formulário recusado ou duplicar e reverter a semente fora do seu alcance. A execução desses casos no Django está **[nao verificado]**. `app/core/tests/test_carga_semanal.py:105,120,161,166,175,186,203,209,222,236,246`
-
-LEI-AKITA: origem=app/core/services/carga_semanal.py:64, testemunha=app/core/regua_cct.py:313, RED=app/core/tests/test_carga_semanal.py:68, quem-mais-le=app/core/regua_cct.py:454 e app/folha/export.py:380, juizes novos=0, padrao=Single Writer Principle (`app/docs/GLOSSARIO.md:12`)
-
-_3926 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3927 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
