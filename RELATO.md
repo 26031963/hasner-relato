@@ -8803,6 +8803,12 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 11:30 colhido O50-CELULA-APOS-DESLIGAMENTO DOSSIE/r.rc (11:28 rc=0): o gerador ja respeita o fim declarado do vinculo (DECIDIDO PELA LEI L-001: a O50 prova e cura o caminho do desligamento que deixa cobertura depois da demissao); 5 perguntas abertas
 - 11:30 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: censo na sombra -> sonda so leitura; as 5 perguntas pela lei viva -> Codex leitura (decisao_lei)
 - 11:30 colhido BO-ROTULO-TERCEIRO-VOCABULARIO volta_c2/r.rc (11:29 rc=0): volta do meio verde; verificador Codex e inteira seguem na cadeia
+- 11:32 opus final k4 APROVADO, 0 bloqueios, recibo gravado sobre 91832b60; a mensagem do merge foi corrigida (RED da main de hoje, uma LEI-AKITA por obra) e o commit da copia virou 5d766864e, mesma arvore bf8c4d56b; o pouso espera o laudo k4 da ACORDA
+- 11:35 colhido BO-ROTULO-TERCEIRO-VOCABULARIO verif_c2/r.rc (11:34 rc=0): bloqueia 2, fila 7 -- o cartao diz Com o DP quando falta a resposta da pessoa, e o historico esconde o desfecho; cura no leitor unico verbos.py (decisao tecnica, PARADA 5)
+- 11:35 PUXADA BO-ROTULO-TERCEIRO-VOCABULARIO c3 -> construtor Codex, sobre 978660ece (c2 rebaseada na main)
+- 11:35 Os 7 itens de fila do verif_c2 (API com mapa proprio e em_analise cru, PDF com codigo cru, erro de transicao com codigo) vao ao ESMERIL da obra
+- 11:36 colhido PAR-PELO-TURNO construtor_f8/r.rc (11:35 rc=0): das 50 falhas, 2 causas no codigo (import em aprovar, atomic da exportada) e o resto em teste antigo; f8 commitada 2e9f75b27, cadeia no ar
+- 11:36 colhido DESLIGADO-PORTA-DO-CHAMADO recorte_c19i/r.rc (11:36 rc=0): recorte e mutantes verdes; volta do meio e verificador seguem na cadeia
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -11529,6 +11535,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 11:32:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3834ba1eb5 (1771 car., na trilha privada)
 
 **17/12 11:28:20 disjuntor (NEGOU LAUDO)** -- agente ad46fd9e8fb4d5317 -- Write -- alvo sha1:35d36255bd (67 car., na trilha privada)
 
