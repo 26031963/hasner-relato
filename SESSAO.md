@@ -6,10 +6,17 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 17/12/2026 18:56:46.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (19.8 MB). Acoes na janela: **264**.
+**Medido em 17/12/2026 19:02:21.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (20.7 MB). Acoes na janela: **271**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 18:59:01 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 bin/rc_sem_colher.py; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out; tail -1 $S/e.out` |
+| 18:58:57 | Bash |  | `cd /home/ronald/saas-hasner; python3 bin/codex_vagas_estado.py 2>&1 \| tail -8; date +%H:%M` |
+| 18:58:55 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/FOLHA-ESTRATIFICA-1712-1845/estrat_1; ls -la $D/saida* $D/setsid3.out 2>&1; pgrep -af "estrat_1" \| head` |
+| 18:58:51 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/FOLHA-ESTRATIFICA-1712-1845/estrat_1; cat $D/setsid3.out \| tail -5; cat $D/r.rc 2>/dev/null; ls -la $D \| tail -6; cat /tmp/claude-1001/s/846293020352/scratchpad/sonda3.sh \| head -20` |
+| 18:58:48 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; D=logs/FOLHA-ESTRATIFICA-1712-1845/estrat_1; sed -n '14,772p' $D/r.md > $D/roteiro.py; python3 -m py_compile $D/roteiro.py && echo compila; grep -nE "\.save\(\|\.update\(\|\.delete\(\|create\(\|bulk_" $D/roteiro.py \| grep -v "Counter\\|\.update(\(_\\|{\\|minutos\\|query\\|somas\)" \| head; grep -n "AGORA\\|MESES\\|sombra"  ...` |
+| 18:58:42 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/FOLHA-ESTRATIFICA-1712-1845/estrat_1; grep -c '```python' $D/r.md; grep -n '^```' $D/r.md \| head; wc -c $D/r.md; cat $D/setsid.out \| tail -5` |
+| 18:58:39 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/FOLHA-ESTRATIFICA-1712-1845/estrat_1; cat $D/r.rc; tail -5 $D/codex.out \| cut -c1-300; head -c 3000 $D/r.md; echo; ls $D; head -c 600 $D/saida.txt; tail -c 800 $D/saida.err` |
 | 18:54:16 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; sed -i '0,/^lei: NOTURNO-NAO-APURADO -- (17\/12/s//lei: NOTURNO-NAO-APURADO \| (17\/12/' app/docs/RELATO.md; grep -c '^lei: NOTURNO-NAO-APURADO \| (17/12' app/docs/RELATO.md python3 bin/rc_sem_colher.py; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out; tail -1 $S/e.out` |
 | 18:54:12 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; H=$(date +%H:%M) python3 - "$H" <<'E' import sys h=sys.argv[1]; p='app/docs/RELATO.md'; L=open(p).read().split('\n') i=next(n for n,l in enumerate(L[:12]) if l.startswith('lei: ')) L.insert(i,f"lei: NOTURNO-NAO-APURADO -- (17/12 {h}, conferencia do ENTRADA-IGUAL-SAIDA-1712-1820) Quem entra antes do marco num turno que cruza ...` |
 | 18:53:55 | Bash |  | `cd /home/ronald/saas-hasner; sed -n 1,8p app/docs/RELATO.md \| cut -c1-600; echo ==; head -c 2500 logs/avais/ENTRADA-IGUAL-SAIDA-1712-1820/r.md; echo; sed -n 14p app/docs/PROMPTS.md \| cut -c1-500; tail -c 1500 logs/NOTURNO-NAO-APURADO/teto_1820/r.md` |

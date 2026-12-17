@@ -9453,6 +9453,7 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 18:51 colhido COMP11-SEM-TRAVA-1712-1845 r.rc (18:51 rc=0): verde, recibo gravado; correcoes do laudo entraram no brief
 - 18:52 colhido UI-SETAS-CLASSE construtor_s10/r.rc (18:52 rc=0): 1 linha no juiz e 3 testes; 30 mutantes na lista; commit b7de2229f
 - 18:54 colhido NOTURNO-NAO-APURADO teto_1820/r.rc (18:53 rc=0): turno que cruza muda 19, 23 e 24 pessoas nas comps 10 a 12 (1.283, 608 e 910 min de saida antecipada); nos que nao cruzam 84 a 89 pessoas, fora do alcance do aval; lei: no topo
+- 18:58 colhido FOLHA-ESTRATIFICA-1712-1845 estrat_1/r.rc (18:58 rc=1): roteiro entregue, lancador quebrou na extracao; roteiro extraido a mao e rodando na sombra
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
