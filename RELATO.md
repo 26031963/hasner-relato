@@ -8984,6 +8984,13 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 14:09 colhido CAL-RODAPE-E-PDF-SEM-CERTIDAO volta_c2/r.rc (14:09 rc=0): volta do meio verde, verificador aberto pela cadeia
 - 14:10 superado ESMERIL-DA-FABRICA recorte_r2/r.rc (14:10 rc=3): o comparador rodou direto sob timeout e o controle do replay le o processo pai; repete com bash no meio
 - 14:10 superado ESMERIL-DA-FABRICA verif_r2/r.rc (14:10 rc=3): nao abriu porque a matriz acima nao fechou; reaberto junto
+- 14:13 colhido ESMERIL-DA-FABRICA construtor_f3/r.rc (14:12 rc=0): 9 decisoes entregues, 14 mutantes; commit c4a2ef141 na copia
+- 14:13 DESPACHO ESMERIL-DA-FABRICA: verif_f3 -> Codex verificador, depois dos selos e mutantes
+- 14:13 colhido CAL-RODAPE-E-PDF-SEM-CERTIDAO verif_c2/r.rc (14:12 rc=0): bloqueia 0, fila 2 (cor por data no PDF da rota; fundo igual de sem_certidao e sem_dados no HTML, pendencia anterior); inteira em curso
+- 14:14 colhido BO-[nome]-DESTRAVA construtor_c6/r.rc (14:14 rc=0): cinco bloqueios tratados, 14 mutantes; commit 9c735aa84 na copia
+- 14:14 DESPACHO BO-[nome]-DESTRAVA: verif_c6 -> Codex verificador, depois do recorte e da volta
+- 14:15 colhido ESMERIL-DA-FABRICA recorte_r2b/r.rc (14:15 rc=0): runner em copia contra o wrapper, 40 iguais, 0 divergentes, 7 nao cobertos, 40 mutantes mortos; verif_r2 em curso
+- 14:15 DESPACHO FILA-LIVRE: le_1712ad -> Codex leitura (a partir da CELULA-DE-ESTADO-TEM-FORMA)
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.

@@ -1,9 +1,244 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 14:12** · publicado em **17/12/2026 14:11** (UTC-3)
+> Ultima resposta processada: **17/12/2026 14:14** · publicado em **17/12/2026 14:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
-## 17/12 14:12 · sessao 407a3152c2c4 · - · - · origem=Ronald (tmux)
+## 17/12 14:14 · sessao 6731d50b8229 · BO-[nome]-DESTRAVA · construtor · origem=Code
+
+RESUMO: verde | proximo: certificação pelo Code e pelo Opus verificador | onde: app/folha/tests/test_bo_deise_destrava.py:303
+
+A gaveta orienta a definir a folga do mês civil da data. Quem tem acesso recebe o botão do Plano de Folgas. Quem precisa encaminhar recebe a instrução na própria data. `app/folha/retrato_folha.py:1061` `app/folha/tests/test_bo_deise_destrava.py:243` `app/folha/tests/test_bo_deise_destrava.py:268`
+
+| Decisão | Alteração e leitores | O que ficou vermelho na base |
+|---|---|---|
+| Tranca | A lavra consulta `dias_trancados` em lote e consulta `competencia_entregue`. A gaveta revalida pelo C19 e mostra **Competência trancada** sem botão quando a tranca é posterior. O comando de lavra e a sonda passam por esses caminhos. `app/folha/fora_da_folha.py:224` `app/folha/portas_retencao.py:264` `app/folha/retrato_folha.py:1061` `app/folha/management/commands/lavrar_retrato_folha.py:65` `app/folha/management/commands/sondar_botoes_do_retrato.py:69` | A chave era gravada em dia trancado ou competência exportada. O botão sobrevivia à tranca posterior. `app/folha/tests/test_bo_deise_destrava.py:303` `app/folha/tests/test_bo_deise_destrava.py:309` `app/folha/tests/test_bo_deise_destrava.py:314` |
+| Linha mista | O resumo conserva **Validar no fio** uma vez. A data com plano ou encaminhamento sai de **Sem porta**, inclusive ao abrir uma foto antiga que gravou os dois. No caso de duas datas, a sonda contou dois estados. `app/folha/retrato_folha.py:987` `app/folha/retrato_folha.py:1129` `app/folha/fora_da_folha.py:274` `app/templates/folha/_retrato_o_que_fazer.html:47` `app/folha/tests/test_bo_deise_destrava.py:324` | O resumo omitia o rótulo de validação e a foto marcava a data da folga como **Sem porta**. `app/folha/tests/test_bo_deise_destrava.py:277` `app/folha/tests/test_bo_deise_destrava.py:324` |
+| LIMBO | A lavra grava a classificação e o destino do Plano. A consulta de pai saiu desse caminho. O Beco continua lendo `pais_limbo_vivos`. `app/escala/services/cadastro_realidade.py:213` `app/folha/portas_retencao.py:249` `app/folha/portas_retencao.py:298` `app/escala/services/cadastro_realidade.py:561` | A lavra consultava o pai e gravava `limbo_id`. `app/folha/tests/test_bo_deise_destrava.py:243` `app/folha/tests/test_bo_deise_destrava.py:358` |
+| Consultas | A carga lê `FolgaDia` uma vez por janela de meses civis completos. Na fonte em memória, houve uma chamada ao filtro para uma pessoa e uma para três. A janela iniciada em 30/10 viu a folga de 01/10. O juiz manteve a resposta avulsa e recebeu a carga pelo vínculo da data. Cartório, `supra_juiz` e `emitir_furo_retroativo` continuam usando a interface avulsa. `app/escala/alimentacao.py:83` `app/escala/services/cadastro_realidade.py:202` `app/escala/models.py:1380` `app/ponto/supra_juiz.py:162` `app/ponto/services/cartorio.py:1318` `app/ponto/management/commands/supra_juiz.py:150` `app/ponto/management/commands/emitir_furo_retroativo.py:68` | A base fazia duas consultas para dois pares vínculo/mês e três para três pessoas. O caso de janela parcial esperava o filtro por mês completo, e o juiz avulso ainda não aceitava `folgas`. `app/folha/tests/test_bo_deise_destrava.py:344` `app/folha/tests/test_bo_deise_destrava.py:365` `app/folha/tests/test_bo_deise_destrava.py:372` `app/folha/tests/test_bo_deise_destrava.py:389` |
+| Dublê | Os selos OS6 e Retrato por motivo alimentam `_carga_do_cadastro`. O selo de retenção exige a chamada com a pessoa, a janela e `com_folgas=True`. `app/folha/tests/test_os6_botao_do_dia.py:19` `app/folha/tests/test_os6_fio_unico_sem_banco.py:153` `app/folha/tests/test_retrato_porta_pelo_motivo.py:138` | O dublê devolvia a resposta mensal inteira e o teste não via a chamada à carga. `app/folha/tests/test_os6_fio_unico_sem_banco.py:153` |
+
+A rodada ampliada executou 181 testes, com 177 aprovados e quatro pulados. Na revisão final, os 43 focais passaram. Os casos selecionados falharam na base, e os 14 mutantes abaixo passaram em `git apply --check` e derrubaram suas asserções quando executados isoladamente em memória. `app/folha/tests/test_bo_deise_destrava.py:277` `app/folha/tests/test_os6_fio_unico_sem_banco.py:243`
+
+O módulo que importa `django.template` ficou sem execução por falta dessa dependência. Suíte completa, SQL em banco e comportamento em produção [nao verificado]. `app/folha/tests/test_retrato_porta_pelo_motivo.py:19`
+
+## Mutantes independentes
+
+**1. Ignorar a tranca só na lavra.** `app/folha/tests/test_bo_deise_destrava.py:303`
+
+```diff
+--- a/app/folha/fora_da_folha.py
++++ b/app/folha/fora_da_folha.py
+@@ -268,5 +268,5 @@
+             dono_folga = donos_folga.get(cid, {}).get(d['data'])
+             if com_motivos_por_dia:
+-                if dono_folga is not None and (cid, d['data']) not in trancados:
++                if dono_folga is not None:
+                     _publicacao['folga_do_mes'] = publicacao_da_folga_do_mes(dono_folga, empresa.pk, _data)
+                 _motivos_por_dia.append({'data': _data, 'motivo': d['motivo']})
+```
+
+**2. Publicar em competência exportada.** `app/folha/tests/test_bo_deise_destrava.py:309`
+
+```diff
+--- a/app/folha/fora_da_folha.py
++++ b/app/folha/fora_da_folha.py
+@@ -227,5 +227,5 @@
+             from folha.export import competencia_entregue
+ 
+-            if competencia_entregue(empresa.pk, mes, ano):
++            if False and competencia_entregue(empresa.pk, mes, ano):
+                 donos_folga = {}
+             else:
+```
+
+**3. Ignorar a tranca só na gaveta.** `app/folha/tests/test_bo_deise_destrava.py:314`
+
+```diff
+--- a/app/folha/portas_retencao.py
++++ b/app/folha/portas_retencao.py
+@@ -281,7 +281,5 @@
+                                     pode_abrir=pode_abrir, retidos=retidos)
+     for dia, plano in planos.items():
+-        if (tarefas[dia] or {}).get('razao') == 'competencia_trancada':
+-            resultados[dia] = ((), 'sem_acao_exigivel', False)
+-        elif pode_abrir(plano['tela']):
++        if pode_abrir(plano['tela']):
+             resultados[dia] = ((plano,), 'com_botao', False)
+         else:
+```
+
+**4. Retirar do resumo as portas das outras datas.** `app/folha/tests/test_bo_deise_destrava.py:277`
+
+```diff
+--- a/app/folha/retrato_folha.py
++++ b/app/folha/retrato_folha.py
+@@ -1129,6 +1129,4 @@
+     if folgas:
+         rotulos = [DEFINIR_FOLGA_DO_MES]
+-        rotulos.extend(porta['rotulo'] for porta in portas_visiveis or ()
+-                       if not (porta['tela'] == 'plano_folgas' and porta.get('data') in folgas))
+         if datas_de_resposta_gravadas(linha, folgas):
+             rotulos.append(DESTRAVA['colab'])
+```
+
+**5. Repetir os rótulos no resumo.** `app/folha/tests/test_bo_deise_destrava.py:277`
+
+```diff
+--- a/app/folha/retrato_folha.py
++++ b/app/folha/retrato_folha.py
+@@ -1133,5 +1133,5 @@
+         if datas_de_resposta_gravadas(linha, folgas):
+             rotulos.append(DESTRAVA['colab'])
+-        _destrava = ' · '.join(dict.fromkeys(rotulos))
++        _destrava = ' · '.join(rotulos)
+     elif portas_visiveis is not None:
+         _destrava = texto_das_portas(portas_visiveis)
+```
+
+**6. Gravar “Sem porta” junto da orientação de folga.** `app/folha/tests/test_bo_deise_destrava.py:324`
+
+```diff
+--- a/app/folha/fora_da_folha.py
++++ b/app/folha/fora_da_folha.py
+@@ -274,5 +274,5 @@
+             if _f == 'nao_sei' and 'folga_do_mes' not in _publicacao:
+                 _sem_leitura.append(_data)
+-            if _f == 'nada' and 'folga_do_mes' not in _publicacao:
++            if _f == 'nada':
+                 _sem_porta.append(_data)
+             if _acao['acao']:
+```
+
+**7. Deixar “Sem porta” reaparecer ao ler uma foto antiga.** `app/folha/tests/test_bo_deise_destrava.py:324`
+
+```diff
+--- a/app/folha/retrato_folha.py
++++ b/app/folha/retrato_folha.py
+@@ -987,11 +987,5 @@
+ def linha_do_colab(retrato, colab_id):
+     """A linha com os dias do colaborador na leitura do retrato gravado."""
+-    from folha.portas_retencao import folgas_do_mes_gravadas
+-
+-    linha = linhas_por_colab_do_retrato(retrato).get(str(colab_id))
+-    if linha is not None and (folgas := folgas_do_mes_gravadas(linha)):
+-        return dict(linha, **{campo: [dia for dia in linha.get(campo) or () if dia not in folgas]
+-                              for campo in ('dias_sem_porta', 'dias_sem_leitura')})
+-    return linha
++    return linhas_por_colab_do_retrato(retrato).get(str(colab_id))
+ 
+ 
+```
+
+**8. Usar o primeiro vínculo em todas as datas.** `app/folha/tests/test_bo_deise_destrava.py:344`
+
+```diff
+--- a/app/ponto/supra_juiz.py
++++ b/app/ponto/supra_juiz.py
+@@ -184,5 +184,5 @@
+ 
+     def _f(data):
+-        return _insumos_do_vinculo(vinculo_do_dia(colaborador_id, data, escalas, celulas=celulas), data, _cache,
++        return _insumos_do_vinculo(escalas[0] if escalas else None, data, _cache,
+                                    celulas.get((colaborador_id, data)), julgar_vinculo, folgas=folgas)
+     return _f
+```
+
+**9. Reusar a resposta de um mês em outro.** `app/folha/tests/test_bo_deise_destrava.py:344`
+
+```diff
+--- a/app/ponto/supra_juiz.py
++++ b/app/ponto/supra_juiz.py
+@@ -220,5 +220,5 @@
+                 'sem_vinculo_em_dia_de_trabalho': bool(celula is not None and celula.trabalha
+                                                        and not julgar_vinculo(data, celula.ata).apos_demissao)}
+-    k = (ec.pk, data.year, data.month)
++    k = ec.pk
+     if k not in cache:
+         argumento = {} if folgas is None else {'folgas': folgas}
+```
+
+**10. Voltar a consultar e gravar o pai LIMBO da pessoa.** `app/folha/tests/test_bo_deise_destrava.py:243` `app/folha/tests/test_bo_deise_destrava.py:358`
+
+```diff
+--- a/app/folha/fora_da_folha.py
++++ b/app/folha/fora_da_folha.py
+@@ -270,4 +270,9 @@
+                 if dono_folga is not None and (cid, d['data']) not in trancados:
+                     _publicacao['folga_do_mes'] = publicacao_da_folga_do_mes(dono_folga, empresa.pk, _data)
++                    from chamados.services.limbo_folgas import pais_limbo_vivos
++
++                    pai = pais_limbo_vivos([cid]).get(cid)
++                    if pai is not None:
++                        _publicacao['folga_do_mes']['limbo_id'] = pai.pk
+                 _motivos_por_dia.append({'data': _data, 'motivo': d['motivo']})
+                 _publicacoes.append(_publicacao)
+```
+
+**11. Trocar a carga em lote pela consulta por par vínculo/mês.** `app/folha/tests/test_bo_deise_destrava.py:372`
+
+```diff
+--- a/app/escala/services/cadastro_realidade.py
++++ b/app/escala/services/cadastro_realidade.py
+@@ -222,5 +222,5 @@
+     ini = min(map(min, candidatas.values()))
+     fim = max(map(max, candidatas.values()))
+-    _, cadastro = _carga_do_cadastro({(ini, fim): candidatas.keys()}, colabs, com_folgas=True)
++    _, cadastro = _carga_do_cadastro({(ini, fim): candidatas.keys()}, colabs)
+     folgas = {cid: [dia for dia in dias if cadastro[cid, ini](dia)['folga_nao_definida']]
+               for cid, dias in candidatas.items()}
+```
+
+**12. Cortar da carga as folgas fora das datas candidatas.** `app/folha/tests/test_bo_deise_destrava.py:365`
+
+```diff
+--- a/app/escala/services/cadastro_realidade.py
++++ b/app/escala/services/cadastro_realidade.py
+@@ -205,5 +205,6 @@
+ 
+             vinculos = sorted({ec.pk for escalas in escs.values() for ec in escalas})
+-            insumos['folgas'] = folgas_do_periodo(vinculos, ini, fim)
++            insumos['folgas'] = {pk: frozenset(d for d in dias if ini <= d <= fim)
++                                 for pk, dias in folgas_do_periodo(vinculos, ini, fim).items()}
+         for cid in cids:
+             cad[(cid, ini)] = cadastro_do_dia(col[cid], escs.get(cid, []), celulas, **insumos)
+```
+
+**13. Fazer o juiz aceitar qualquer folga do vínculo, independentemente do mês e ano.** `app/folha/tests/test_bo_deise_destrava.py:389`
+
+```diff
+--- a/app/escala/models.py
++++ b/app/escala/models.py
+@@ -1390,6 +1390,5 @@
+             return False
+         if folgas is not None:
+-            return not any(d.year == data.year and d.month == data.month
+-                           for d in folgas.get(self.pk, ()))
++            return not folgas.get(self.pk)
+         return not FolgaDia.objects.filter(
+             escala_colaborador=self, data__year=data.year, data__month=data.month).exists()
+```
+
+**14. Voltar a dublar a resposta mensal inteira.** `app/folha/tests/test_os6_fio_unico_sem_banco.py:153`
+
+```diff
+--- a/app/folha/tests/test_os6_botao_do_dia.py
++++ b/app/folha/tests/test_os6_botao_do_dia.py
+@@ -18,11 +18,5 @@
+ 
+ def cadastro_com_folga_definida():
+-    def carga(por_jan, colabs, *, com_folgas=False):
+-        def ler_dia(data):
+-            return {'folga_nao_definida': False}
+-
+-        return {}, {(cid, ini): ler_dia for (ini, _), cids in por_jan.items() for cid in cids}
+-
+-    return patch('escala.services.cadastro_realidade._carga_do_cadastro', side_effect=carga)
++    return patch('escala.services.cadastro_realidade.folgas_indefinidas_do_mes', return_value={})
+ 
+ 
+```
+
+## 17/12 14:12 · sessao 407a3152c2c4 · CAL-RODAPE-E-PDF-SEM-CERTIDAO · verificador · origem=Code
 
 RESUMO: achado | bloqueia 0 | fila 2 | proximo: testar a associação entre data, estado e rótulo no PDF | onde: app/relatorios/tests/test_furos_pdf_vocabulario.py:155
 
@@ -1855,343 +2090,4 @@ O teste renderiza o template da Central com o contexto do badge. A view também 
        {% endif %}
 ```
 
-## 17/12 13:11 · sessao b7f687ff16f7 · UI-SETAS-CLASSE · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO e suíte, depois Opus verificar | onde: app/core/respostas.py:115
-
-Folha e Exportar abrem com empresa em branco e mês e ano civis. A Folha volta do Fechamento para a rota inicial. Com empresa escolhida na tela, o clique envia a empresa e o período exibido na ida. O visualizador do Holerite recusa a volta quando o último `partial` da query mesclada tem valor não vazio, inclusive `0`, e usa o padrão do perfil. `app/folha/views.py:93` · `app/folha/views.py:445` · `app/templates/folha/index.html:17` · `app/templates/folha/index.html:35` · `app/core/respostas.py:114` · `app/holerite/views.py:1350`
-
-Usei uma leitura do relógio por tela e parti do `href` original a cada clique, de modo que limpar a empresa também descarte o recorte de um clique anterior. Em Prévia e Raio-X, a volta preserva a query que já estava na URL da página pai. Os seletores abrem com os valores civis. `app/folha/views.py:92` · `app/folha/views.py:444` · `app/templates/folha/index.html:38` · `app/folha/views.py:365` · `app/folha/views.py:692` · `app/folha/tests/test_volta_do_fechamento.py:164`
-
-Conferi estaticamente a sintaxe Python, a sintaxe do JS no V8, o diff e a aplicação isolada dos 22 patches abaixo sobre a árvore final. A suíte, o Chromium, o RED observado, a morte dos mutantes e o comportamento em produção ficam [nao verificado]. [nao verificado]
-
-| Item | Arquivo:linha | Teste que cobra | Quem mais lê | [nao verificado]
-|---|---|---|---|
-| Seletores do TXT em 25/12/2026, com mês solto, ano solto, só empresa e par completo no GET | `app/folha/views.py:93`, `app/folha/views.py:445` | Campos renderizados nas duas telas em `app/folha/tests/test_volta_do_fechamento.py:101` | Formulário da Folha em `app/templates/folha/index.html:76`, Prévia em `app/templates/folha/exportar.html:26`, campos ocultos e POST em `app/folha/views.py:419` e `app/folha/views.py:104` |
-| Ida sem JS, escolha no clique, limpeza e reabertura | `app/templates/folha/index.html:17`, `app/templates/folha/index.html:35` | Ida e volta sem JS em `app/core/tests/test_setas_voltar_origem.py:149`, clique no Chromium em `app/core/tests/test_setas_voltar_origem.py:206` | Janela do Fechamento em `app/ponto/views.py:1128`, seta em `app/templates/ponto/fechamento.html:8` |
-| Prévia e Raio-X levam o trio na ida e voltam à página pai | `app/folha/views.py:365`, `app/folha/views.py:692` | Prévia com e sem `Referer` e Raio-X nas duas telas em `app/folha/tests/test_volta_do_fechamento.py:164`, `app/folha/tests/test_volta_do_fechamento.py:186`, `app/folha/tests/test_volta_do_fechamento.py:194` | `next_para` em `app/core/templatetags/nav_extras.py:91`, seta em `app/templates/ponto/fechamento.html:8` |
-| Recusa de fragmento e volta por perfil | `app/core/respostas.py:80`, `app/core/respostas.py:114`, `app/holerite/views.py:1345` | Gestor sem `editar_folha`, `partial` efetivo, titular e casca app simulada em `app/core/tests/test_setas_voltar_origem.py:351`, `app/core/tests/test_setas_voltar_origem.py:369`, `app/core/tests/test_setas_voltar_origem.py:394`, `app/core/tests/test_setas_voltar_origem.py:418` | Busca em `app/holerite/views.py:1136`, seta em `app/templates/holerite/ver.html:56`. A tag comum e as respostas de ação usam o padrão da opção em `app/core/templatetags/nav_extras.py:42` e `app/core/respostas.py:174` |
-| Rota DP serve a matriz. Template legado usa `{% url %}` novamente | `app/holerite/urls.py:7`, `app/holerite/views.py:95`, `app/templates/holerite/lista_dp.html:66` | Volta da busca e da célula servida em `app/core/tests/test_setas_voltar_origem.py:323` e `app/core/tests/test_setas_voltar_origem.py:334`. Selo de PDF em `app/holerite/tests/test_selo_ha_download_attachment.py:139` | Links da busca e da célula em `app/templates/holerite/_busca_resultado.html:29` e `app/templates/holerite/_celula_lista.html:148` |
-| Retrato inteiro e OOB, com contagem do atalho pela rota no HTML inteiro | `app/folha/views_retrato.py:343`, `app/templates/folha/_retrato_barra.html:93`, `app/templates/folha/_retrato_parcial.html:8` | Volta e troca de barra em `app/folha/tests/test_volta_do_fechamento.py:131` e `app/folha/tests/test_volta_do_fechamento.py:136`. O48 em `app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:361` | Fechamento e setas de competência em `app/templates/ponto/fechamento.html:8` e `app/templates/ponto/fechamento.html:36` |
-| Âncora K8 da main, pendente aberto | `app/core/juizes.py:837` | Valores civis em `app/folha/tests/test_volta_do_fechamento.py:101`. Prova específica da âncora [nao verificado] | Render de Exportar em `app/folha/views.py:93` |
-
-## Seis mutantes novos
-
-Cada bloco é um patch independente. Os motivos de RED abaixo são os esperados pela leitura das asserções. A execução está [nao verificado].
-
-**N1 · Empresa no `href` inicial.** O teste sem JS encontra `empresa` na query de ida. `app/core/tests/test_setas_voltar_origem.py:149`
-
-```diff
---- a/app/templates/folha/index.html
-+++ b/app/templates/folha/index.html
-@@ -15,7 +15,11 @@
-       <a id="folha-rescisao" href="{{ rescisao_url }}" class="hx-btn" style="font-size:11px;padding:4px 12px;"
-          onclick="if (window.abrirDrawer) { event.preventDefault(); window.abrirDrawer('Rescisão', this.href, 920); }">Rescisão</a>
-       {% url 'folha:index' as folha_url %}
--      {% next_para 'ponto:fechamento' origem=folha_url as fechamento_url %}
-+      {% if request.GET.empresa %}
-+        {% next_para 'ponto:fechamento' origem=folha_url empresa=request.GET.empresa as fechamento_url %}
-+      {% else %}
-+        {% next_para 'ponto:fechamento' origem=folha_url as fechamento_url %}
-+      {% endif %}
-       <a id="btn-fechamento-nav" href="{{ fechamento_url }}" class="hx-btn" style="font-size:11px;padding:4px 12px;">Fechamento</a>
-       <button type="button" class="hx-btn hx-btn-primary" style="font-size:11px;padding:4px 12px;"
-               onclick="folhaAbrirRaiox()">🔎 Raio-X</button>
-```
-
-**N2 · Empresa selecionada pelo GET.** Os campos renderizados deixam de ter a empresa em branco nas duas telas. `app/folha/tests/test_volta_do_fechamento.py:101`
-
-```diff
---- a/app/templates/folha/index.html
-+++ b/app/templates/folha/index.html
-@@ -87,7 +87,7 @@
-             hx-include="#sel-empresa,#sel-mes,#sel-ano">
-             <option value="">Selecione a empresa...</option>
-             {% for e in empresas %}
--            <option value="{{ e.pk }}">{{ e.razao_social }}</option>
-+            <option value="{{ e.pk }}"{% if e.pk|stringformat:"s" == request.GET.empresa %} selected{% endif %}>{{ e.razao_social }}</option>
-             {% endfor %}
-           </select>
-         </div>
---- a/app/templates/folha/exportar.html
-+++ b/app/templates/folha/exportar.html
-@@ -26,7 +26,7 @@
-         <select name="empresa" required hx-get="{% url 'folha:preview_exportacao' %}" hx-target="#preview-box" hx-include="[name='mes'],[name='ano']" hx-trigger="change" class="w-full">
-           <option value="">Selecione...</option>
-           {% for e in empresas %}
--          <option value="{{ e.pk }}">{{ e.razao_social }}</option>
-+          <option value="{{ e.pk }}"{% if e.pk|stringformat:"s" == request.GET.empresa %} selected{% endif %}>{{ e.razao_social }}</option>
-           {% endfor %}
-         </select>
-       </div>
-```
-
-**N3 · Metade do período pelo GET e metade civil.** `mes=8` renderiza `08/2026` e `ano=2025` renderiza `12/2025`, em vez do `12/2026` cobrado pelo teste. Este é também o `m03_mes_ou_ano` do x_3 reescrito sobre os seletores. `app/folha/tests/test_volta_do_fechamento.py:101`
-
-```diff
---- a/app/folha/views.py
-+++ b/app/folha/views.py
-@@ -7,6 +7,7 @@
- from .export import codigo_no_sistema_dominio, validar_layout_dominio, janela_competencia
- from colaboradores.models import Empresa
- from colaboradores.queries import empresas_visiveis
-+from core.sanitiza import ano_ou, mes_ou
- from core.templatetags.nav_extras import next_para
- 
- 
-@@ -92,8 +93,8 @@
-     agora = timezone.now()
-     return render(request, 'folha/exportar.html', {
-         'empresas': empresas_visiveis(),
--        'mes_atual': agora.month,
--        'ano_atual': agora.year,
-+        'mes_atual': mes_ou(request.GET.get('mes'), agora.month) if not request.GET.get('ano') else agora.month,
-+        'ano_atual': ano_ou(request.GET.get('ano'), agora.year) if not request.GET.get('mes') else agora.year,
-         'meses': range(1, 13),
-         'anos': range(2024, agora.year + 2),
-     })
-@@ -445,8 +446,8 @@
-     return render(request, 'folha/index.html', {
-         'empresas': empresas_visiveis(),
-         'exportacoes_recentes': exportacoes_recentes,
--        'mes_atual': agora.month,
--        'ano_atual': agora.year,
-+        'mes_atual': mes_ou(request.GET.get('mes'), agora.month) if not request.GET.get('ano') else agora.month,
-+        'ano_atual': ano_ou(request.GET.get('ano'), agora.year) if not request.GET.get('mes') else agora.year,
-         'meses': range(1, 13),
-         'anos': range(2024, agora.year + 2),
-     })
-```
-
-**N4 · Julgar `partial` antes da mesclagem.** `partial=1` vindo só de `filtros` passa, e `partial=1` sobrescrito por um último valor vazio é recusado. `app/core/tests/test_setas_voltar_origem.py:369`
-
-```diff
---- a/app/core/respostas.py
-+++ b/app/core/respostas.py
-@@ -95,6 +95,8 @@
-         return destino
- 
-     url = urlsplit(destino)
-+    if recusar_fragmento and _parametros_url(url.query).get('partial', [''])[-1]:
-+        return padrao if _destino_permitido(request, padrao) else '/'
-     query = dict(parametros or {}) if not permitida else {}
-     query.update(_parametros_url(url.query))
-     query.update(_parametros_url(dados.get('filtros', '')))
-@@ -112,8 +114,6 @@
-     if dados.get('posicao'):
-         query[_POSICAO_VOLTA] = dados['posicao']
-     query_final = url.query if sem_mescla else urlencode(query, doseq=True)
--    if recusar_fragmento and _parametros_url(query_final).get('partial', [''])[-1]:
--        return padrao if _destino_permitido(request, padrao) else '/'
-     if sem_mescla:
-         return destino
-     return urlunsplit(url._replace(query=query_final, fragment=dados.get('ancora') or url.fragment))
-```
-
-**N5 · Aceitar `partial` no visualizador.** O gestor volta ao fragmento da busca. O titular com `ver_folha` perde a volta para Meus. `app/core/tests/test_setas_voltar_origem.py:369` · `app/core/tests/test_setas_voltar_origem.py:394`
-
-```diff
---- a/app/holerite/views.py
-+++ b/app/holerite/views.py
-@@ -1347,7 +1347,7 @@
-         lista_dp: pode_ver_folha,
-         reverse('holerite:buscar_colab'): pode_ver_folha,
-     }
--    voltar_url = destino_volta(request, recusar_fragmento=True)
-+    voltar_url = destino_volta(request)
-     if not destinos_permitidos.get(urlsplit(voltar_url).path):
-         voltar_url = meus if titular else lista_dp
-     return render(request, 'holerite/ver.html', {
-```
-
-**N6 · Readmitir Exportar.** A seta do gestor sem `editar_folha` leva ao redirecionamento de Exportar, e a prova exige a matriz com resposta 200. `app/core/tests/test_setas_voltar_origem.py:351`
-
-```diff
---- a/app/holerite/views.py
-+++ b/app/holerite/views.py
-@@ -1346,6 +1346,7 @@
-         meus: colaborador is not None,
-         lista_dp: pode_ver_folha,
-         reverse('holerite:buscar_colab'): pode_ver_folha,
-+        reverse('folha:exportar'): pode_ver_folha,
-     }
-     voltar_url = destino_volta(request, recusar_fragmento=True)
-     if not destinos_permitidos.get(urlsplit(voltar_url).path):
-```
-
-## Mutantes do x_3 reescritos
-
-`m03` corresponde ao patch N3. `m05_empresa_inexistente` perde o alvo com a retirada da leitura e da validação de empresa do GET. `m09_js_ignora_servidor` perde o alvo com a retirada de `data-periodo-escolhido`. `m11_js_null` perde o alvo com a retirada da leitura de `filtros` pelo JS. `m04` passa a suprimir a empresa escolhida no ponto em que ela efetivamente entra na ida. `app/folha/views.py:93` · `app/folha/views.py:445` · `app/templates/folha/index.html:19` · `app/templates/folha/index.html:35`
-
-**m01 · Injetar o período civil na ida inicial.** A query ganha recorte e o Fechamento perde o uso da janela no caso sem seleção. `app/core/tests/test_setas_voltar_origem.py:128`
-
-```diff
---- a/app/templates/folha/index.html
-+++ b/app/templates/folha/index.html
-@@ -15,7 +15,7 @@
-       <a id="folha-rescisao" href="{{ rescisao_url }}" class="hx-btn" style="font-size:11px;padding:4px 12px;"
-          onclick="if (window.abrirDrawer) { event.preventDefault(); window.abrirDrawer('Rescisão', this.href, 920); }">Rescisão</a>
-       {% url 'folha:index' as folha_url %}
--      {% next_para 'ponto:fechamento' origem=folha_url as fechamento_url %}
-+      {% next_para 'ponto:fechamento' origem=folha_url mes=mes_atual ano=ano_atual as fechamento_url %}
-       <a id="btn-fechamento-nav" href="{{ fechamento_url }}" class="hx-btn" style="font-size:11px;padding:4px 12px;">Fechamento</a>
-       <button type="button" class="hx-btn hx-btn-primary" style="font-size:11px;padding:4px 12px;"
-               onclick="folhaAbrirRaiox()">🔎 Raio-X</button>
-```
-
-**m02 · Injetar o período civil no envelope.** A prova exige que o envelope da Folha contenha apenas `destino`. `app/core/tests/test_setas_voltar_origem.py:111` · `app/core/tests/test_setas_voltar_origem.py:128`
-
-```diff
---- a/app/templates/folha/index.html
-+++ b/app/templates/folha/index.html
-@@ -15,7 +15,8 @@
-       <a id="folha-rescisao" href="{{ rescisao_url }}" class="hx-btn" style="font-size:11px;padding:4px 12px;"
-          onclick="if (window.abrirDrawer) { event.preventDefault(); window.abrirDrawer('Rescisão', this.href, 920); }">Rescisão</a>
-       {% url 'folha:index' as folha_url %}
--      {% next_para 'ponto:fechamento' origem=folha_url as fechamento_url %}
-+      {% envelope_volta folha_url mes=mes_atual ano=ano_atual as volta_civil %}
-+      {% next_para 'ponto:fechamento' envelope=volta_civil as fechamento_url %}
-       <a id="btn-fechamento-nav" href="{{ fechamento_url }}" class="hx-btn" style="font-size:11px;padding:4px 12px;">Fechamento</a>
-       <button type="button" class="hx-btn hx-btn-primary" style="font-size:11px;padding:4px 12px;"
-               onclick="folhaAbrirRaiox()">🔎 Raio-X</button>
-```
-
-**m04 · Omitir a empresa escolhida.** O clique produz só mês e ano, e a prova exige os três pares de ida. `app/core/tests/test_setas_voltar_origem.py:206`
-
-```diff
---- a/app/templates/folha/index.html
-+++ b/app/templates/folha/index.html
-@@ -40,7 +40,6 @@
-       var v=folhaSel();
-       var url=new URL(hrefInicial);
-       if(v.e){
--        url.searchParams.set('empresa', v.e);
-         url.searchParams.set('mes', v.m);
-         url.searchParams.set('ano', v.a);
-       }
-```
-
-**m06 · Recolocar a URL bruta como origem.** A tag volta a adotar o caminho completo da requisição, que contém a query recebida. `app/core/templatetags/nav_extras.py:60` · `app/core/tests/test_setas_voltar_origem.py:149`
-
-```diff
---- a/app/templates/folha/index.html
-+++ b/app/templates/folha/index.html
-@@ -15,7 +15,7 @@
-       <a id="folha-rescisao" href="{{ rescisao_url }}" class="hx-btn" style="font-size:11px;padding:4px 12px;"
-          onclick="if (window.abrirDrawer) { event.preventDefault(); window.abrirDrawer('Rescisão', this.href, 920); }">Rescisão</a>
-       {% url 'folha:index' as folha_url %}
--      {% next_para 'ponto:fechamento' origem=folha_url as fechamento_url %}
-+      {% next_para 'ponto:fechamento' as fechamento_url %}
-       <a id="btn-fechamento-nav" href="{{ fechamento_url }}" class="hx-btn" style="font-size:11px;padding:4px 12px;">Fechamento</a>
-       <button type="button" class="hx-btn hx-btn-primary" style="font-size:11px;padding:4px 12px;"
-               onclick="folhaAbrirRaiox()">🔎 Raio-X</button>
-```
-
-**m07 · Ignorar a guarda de empresa.** O clique sem empresa passa a publicar um recorte. `app/core/tests/test_setas_voltar_origem.py:206`
-
-```diff
---- a/app/templates/folha/index.html
-+++ b/app/templates/folha/index.html
-@@ -39,7 +39,7 @@
-     b.addEventListener('click', function(){
-       var v=folhaSel();
-       var url=new URL(hrefInicial);
--      if(v.e){
-+      if(true){
-         url.searchParams.set('empresa', v.e);
-         url.searchParams.set('mes', v.m);
-         url.searchParams.set('ano', v.a);
-```
-
-**m08 · Ignorar mudanças no período exibido.** O teste troca `12/2026` por `08/2025` com empresa escolhida e cobra os novos valores na ida. `app/core/tests/test_setas_voltar_origem.py:206`
-
-```diff
---- a/app/templates/folha/index.html
-+++ b/app/templates/folha/index.html
-@@ -36,13 +36,14 @@
-     var b=document.getElementById('btn-fechamento-nav');
-     if(!b) return;
-     var hrefInicial=b.href;
-+    var periodoInicial=folhaSel();
-     b.addEventListener('click', function(){
-       var v=folhaSel();
-       var url=new URL(hrefInicial);
-       if(v.e){
-         url.searchParams.set('empresa', v.e);
--        url.searchParams.set('mes', v.m);
--        url.searchParams.set('ano', v.a);
-+        url.searchParams.set('mes', periodoInicial.m);
-+        url.searchParams.set('ano', periodoInicial.a);
-       }
-       b.href=url.href;
-     });
-```
-
-**m10 · Reusar o `href` do clique anterior.** Depois de limpar a empresa, o próximo clique conserva os três parâmetros da ida anterior. `app/core/tests/test_setas_voltar_origem.py:206`
-
-```diff
---- a/app/templates/folha/index.html
-+++ b/app/templates/folha/index.html
-@@ -38,7 +38,7 @@
-     var hrefInicial=b.href;
-     b.addEventListener('click', function(){
-       var v=folhaSel();
--      var url=new URL(hrefInicial);
-+      var url=new URL(b.href);
-       if(v.e){
-         url.searchParams.set('empresa', v.e);
-         url.searchParams.set('mes', v.m);
-```
-
-**s7_01 · Só empresa no GET força o período civil na ida.** A prova sem JS cobra ida sem recorte e abertura em janeiro de 2027. `app/core/tests/test_setas_voltar_origem.py:149`
-
-```diff
---- a/app/templates/folha/index.html
-+++ b/app/templates/folha/index.html
-@@ -15,7 +15,11 @@
-       <a id="folha-rescisao" href="{{ rescisao_url }}" class="hx-btn" style="font-size:11px;padding:4px 12px;"
-          onclick="if (window.abrirDrawer) { event.preventDefault(); window.abrirDrawer('Rescisão', this.href, 920); }">Rescisão</a>
-       {% url 'folha:index' as folha_url %}
--      {% next_para 'ponto:fechamento' origem=folha_url as fechamento_url %}
-+      {% if request.GET.empresa and not request.GET.mes and not request.GET.ano %}
-+        {% next_para 'ponto:fechamento' origem=folha_url empresa=request.GET.empresa mes=mes_atual ano=ano_atual as fechamento_url %}
-+      {% else %}
-+        {% next_para 'ponto:fechamento' origem=folha_url as fechamento_url %}
-+      {% endif %}
-       <a id="btn-fechamento-nav" href="{{ fechamento_url }}" class="hx-btn" style="font-size:11px;padding:4px 12px;">Fechamento</a>
-       <button type="button" class="hx-btn hx-btn-primary" style="font-size:11px;padding:4px 12px;"
-               onclick="folhaAbrirRaiox()">🔎 Raio-X</button>
-```
-
-**s7_02 · Manter o período depois de limpar a empresa.** A ida passa a levar `empresa=` e o período exibido depois da limpeza. `app/core/tests/test_setas_voltar_origem.py:206`
-
-```diff
---- a/app/templates/folha/index.html
-+++ b/app/templates/folha/index.html
-@@ -36,10 +36,12 @@
-     var b=document.getElementById('btn-fechamento-nav');
-     if(!b) return;
-     var hrefInicial=b.href;
-+    var periodoEscolhido=false;
-     b.addEventListener('click', function(){
-       var v=folhaSel();
-       var url=new URL(hrefInicial);
--      if(v.e){
-+      if(v.e) periodoEscolhido=true;
-+      if(periodoEscolhido){
-         url.searchParams.set('empresa', v.e);
-         url.searchParams.set('mes', v.m);
-         url.searchParams.set('ano', v.a);
-```
-
-**s7_03 · Empresa e meio período no GET criam recorte híbrido no `href`.** Os casos de mês solto e ano solto com empresa passam a produzir query de ida. `app/core/tests/test_setas_voltar_origem.py:149`
-
-```diff
---- a/app/templates/folha/index.html
-+++ b/app/templates/folha/index.html
-@@ -15,7 +15,13 @@
-       <a id="folha-rescisao" href="{{ res
-
-[truncado em 20000 de 26605 caracteres]
-
-_3782 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3783 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
