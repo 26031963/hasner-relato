@@ -9392,7 +9392,19 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 18:12 superado FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO recorte_c96e/r.rc (18:12 rc=3)
 - 18:12 superado FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO verif_c96e/r.rc (18:12 rc=3)
 - 18:12 superado FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO inteira_c96e/r.rc (18:12 rc=3)
-- 18:13 18:15 n9 pronta (7250dbefc): selo do hook verde na jaula, quatro selos medidos no deploy, 11 de 11 mutantes mortos; ensaio 763d2aefc e cadeia n9 no ar
+- 18:13 18:15 n9 pronta (7250dbefc): selo do hook verde na jaula, quatro selos medidos no deploy, 11 de 11 mutantes mortos; ensaio 7399ba265 e cadeia n9 no ar
+- 18:15 colhido RECALCULO-APAGA-APROVACAO volta_c2/r.rc (18:08 rc=0)
+- 18:15 colhido RECALCULO-APAGA-APROVACAO verif_c2/r.rc (18:12 rc=0) bloqueia 2: o recalculo pode lavrar a diaria sem a linha do mes; falta a prova do RED na base
+- 18:15 superado RECALCULO-APAGA-APROVACAO inteira_c2/r.rc (18:13 rc=3)
+- 18:15 PUXADA RECALCULO-APAGA-APROVACAO c3 no Codex
+- 18:15 colhido BO-[nome]-DESTRAVA mutantes_c9/r.rc (18:08 rc=0): m03, m04 e m05 reescritos na lista; o m07 ficou sem diff, porque a mudanca dele ja e o codigo da c9 (a guarda saiu da leitura e mora na lavra, fora_da_folha.py:265): perguntar ao opus final
+- 18:15 colhido EC141-JORNADA-42H-1012-1110 volta_cad1/r.rc (18:09 rc=1): nome errado da migration 0057; corrigido, volta_cad2 no ar
+- 18:15 colhido EC141-JORNADA-42H-1012-1110 brief_calc/r.rc (18:13 rc=0): calculo nasce na apuracao compartilhada (fechamento.py:167), depois do pouso da INTERVALO
+- 18:15 colhido MOTOR-LE-O-TURNO teto_aviso_dossie/r.rc (18:11 rc=0): cura em turnos.py:1453, falta a resposta da comp 11
+- 18:15 colhido TETO-VIRA-AVISO-1712-1805 r.rc (18:07 rc=0)
+- 18:15 colhido PAUTA-09-TERCEIRO-LADO construtor_b9/r.rc (18:13 rc=0): filha que explica o previsto zero; commit b84f4f366, cadeia b9 no ar com 11 mutantes na lista
+- 18:15 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN viva_n9/r.rc (18:14 rc=0)
+- 18:15 MUTANTE-SO-NO-FIM: em uso nas cadeias novas (PAUTA-09 b9, BO-[nome] c9); a frase do CLAUDE.md espera o pouso da PETREA
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -12119,6 +12131,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 18:15:37 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ee81e76b4e (483 car., na trilha privada)
+
+**17/12 18:13:40 disjuntor (NEGOU B3-MERGE)** -- agente principal -- Bash -- alvo sha1:ae13cb7555 (1918 car., na trilha privada)
 
 **17/12 17:47:25 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:56929d2aef (53 car., na trilha privada)
 
