@@ -8328,6 +8328,11 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 04:29 colhido O10-D-PERMUTA-RECIPROCA verif_j13/r.rc (04:27 rc=0): 1 bloqueio triado para a fila (superusuario inativo no juiz tem_acao, igual na main e sem chamador de producao; verif_j13/triagem.md)
 - 04:30 colhido UI-SETAS-CLASSE construtor_f2/r.rc (04:28 rc=0): f1 e f2 juntas na copia 042002; smoke do Retrato ajustado ao href com query; recorte com 16 mutantes, volta, verificador e inteira em cadeia
 - 04:30 DESPACHO FILA-LIVRE: funil das linhas abertas que faltavam triar -> Codex leitura (le_1712g, h, i)
+- 04:40 colhido FILA-LIVRE le_1712g/r.rc (04:40 rc=0): funil das 99 primeiras linhas lido
+- 04:40 FILA-LIVRE: sondas_1712h armada na sombra (linhas 1228, 1293, 1300, 1594 e 1661 do BACKLOG, script do le_1712g); nenhuma candidata a obra nas 99 primeiras linhas
+- 04:43 colhido DESLIGADO-PORTA-DO-CHAMADO recorte_c19e/r.rc (04:42 rc=1): 13 falhas em 19014 testes, 4 causas (numero de linha em selo, import sobrando, teste do savepoint, selo da estampa); nenhuma repete as 34 do c19d
+- 04:43 PUXADA DESLIGADO-PORTA-DO-CHAMADO -> vaga: construtor_c19f (passo F)
+- 04:43 colhido FILA-LIVRE le_1712h/r.rc (04:42 rc=0): 2 candidatas a obra, ESMERIL-EXIGE-MEMOS-NO-TRY e O122-ETAPA-2
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
