@@ -9433,6 +9433,14 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 18:41 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_c7/r.rc (18:41 rc=0): candidata verde, RED mordeu
 - 18:41 colhido UI-SETAS-CLASSE volta_s9/r.rc (18:41 rc=0)
 - 18:41 a FOLHA-ONLINE encerrou sem pouso (FOLHA-ESTRATIFICA-1712-1845) e deixou de travar a c12
+- 18:44 colhido PORTA-DO-EXPORT-SEM-BECO volta_c2/r.rc (18:43 rc=1): inteira 20449, 1 erro, duble sem motivo em test_atela_pergunta_sem_par
+- 18:44 superado PORTA-DO-EXPORT-SEM-BECO verif_c2/r.rc (18:43 rc=3): volta c2 nao verde
+- 18:44 aval COMP11-SEM-TRAVA-1712-1845 registrado; DESPACHO COMP11-SEM-TRAVA-1712-1845: reconferencia do texto corrigido -> Codex | cura do teto em turnos.py e teto_na_lista.py -> Codex construtor, depois da reconferencia
+- 18:45 colhido PAUTA-09-TERCEIRO-LADO recorte_b9/r.rc (18:44 rc=0): candidata verde, RED mordeu
+- 18:45 superado PORTA-DO-EXPORT-SEM-BECO inteira_c2/r.rc (18:43 rc=3): volta c2 nao verde
+- 18:46 colhido PORTA-DO-EXPORT-SEM-BECO construtor_c3/r.rc (18:45 rc=0): duble com motivo, commit 92c31fa2f
+- 18:46 superado PORTA-DO-EXPORT-SEM-BECO inteira_c2/r.rc (18:43 rc=3): volta c2 nao verde
+- 18:46 colhido UI-SETAS-CLASSE verif_s9/r.rc (18:45 rc=0): bloqueia 2, procedente: padrao com fragmento no juiz e prova por percurso
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
