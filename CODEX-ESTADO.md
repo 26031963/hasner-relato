@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 21:10** · publicado em **16/12/2026 21:12** (UTC-3)
+> Ultima resposta processada: **16/12/2026 21:15** · publicado em **16/12/2026 21:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 21:15 · sessao 0903f3a590dd · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 6 | proximo: preservar a folga com batidas de intervalo no recorte de previstos | onde: app/folha/causas.py:49
+
+**BLOQUEIA**
+
+1. **A c11 transforma folga trabalhada em dia previsto.** Reproduzi em memória uma folga de escala com parcial aprovada, batidas 08h–12h e intervalo marcado 10h–10h30. A ata leva **zero previsto, 210 min realizados, duas marcas de intervalo e duas órfãs**. As marcas de intervalo satisfazem a guarda da c11. Com outra parcial furada, sai `falta_real`, **P=2/F=1/O=1**. Mantida a folga fora de P, sai `indeterminado`, **P=1/F=1/O=1**. Só com essa folga na janela, a c11 também troca o legado `sem_previsao_escala` 0/0 por `orfa_isolada` 1/0. A porta de ajuste grava `is_intervalo` e o montador aloca essas marcas mesmo em folga. Execução integrada [nao verificado]. `app/ponto/services/veredito_celula.py:448` · `app/ponto/services/veredito_celula.py:489` · `app/escala/utils.py:1944` · `app/escala/utils.py:1969` · `app/folha/causas.py:49` · `app/folha/causas.py:153`
+
+**Conferência**
+
+- As linhas (i)–(ix) estão na ordem. Quando a seleção fica vazia, causa, contagens e evidência seguem a base. A c11 cura o caso 02h–08h do laudo e a c12 cobre a entrada sem par. `app/folha/causas.py:54` · `app/folha/causas.py:156` · `x_diff_obra.txt:45` · `app/folha/tests/test_causas.py:811` · `app/folha/tests/test_causas.py:833`
+- `sem_celula` chega sem a chave e entra em A por curto-circuito. Todo dia com célula leva o insumo, inclusive com ata vazia. Se uma grade defeituosa gerar `KeyError`, o fechamento segue e grava `causa_espelho=None`. `app/escala/services/leitor_celula.py:517` · `app/escala/services/leitor_celula.py:559` · `app/folha/causas.py:133` · `app/ponto/services/fechamento.py:1323` · `app/ponto/services/fechamento.py:1413`
+- Lista e lote exibem causa e evidência. O Retrato usa a causa dos já retidos e mantém `dias_trocados` para o legado. Os contadores do JSON entram no hash e ficaram sem leitor funcional localizado. Minutos, valores, retenção e TXT usam entradas próprias. `app/ponto/services/fechamento_lista.py:126` · `app/templates/ponto/_fech_linha.html:29` · `app/templates/ponto/_fech_lote.html:8` · `app/folha/retrato_folha.py:279` · `app/folha/retrato_folha.py:1173` · `app/ponto/portas/regen_exportada.py:56` · `app/ponto/services/fechamento.py:1292` · `app/folha/export.py:838` · `app/folha/export.py:1093`
+
+**FILA**
+
+1. Exportada fora da guarda pode mudar JSON e hash, com trilha. `app/ponto/portas/regen_exportada.py:289`
+2. Órfã sem ata ou na borda da demissão pode ficar fora de O. `app/escala/services/leitor_celula.py:58` · `app/ponto/services/espelho.py:508`
+3. Ata antiga sem `minutos_realizados`. Produtor histórico [nao verificado]. `app/ponto/services/cartorio.py:773`
+4. O juiz ainda responde “sem trabalho” para intermitente trabalhado com `trabalha=False`. A c11 contorna a resposta no mensal. `app/chamados/juizes.py:520` · `app/folha/causas.py:49`
+5. O comentário promete chaves iguais, embora `pendente` seja condicional. O ramo `P` vazio repete uma condição que a entrada já exclui. `app/escala/services/leitor_celula.py:203` · `app/escala/services/leitor_celula.py:212` · `app/folha/causas.py:54` · `app/folha/causas.py:156`
+6. O anexo registra 214 verdes e os quatro mutantes c10/c11 falhando nos testes esperados. (ix) segue sem mutante direto. O `c8_2` acusa casos com O=0, nos quais só omitir O não altera o resultado. A mutação literal caiu em memória no caso com O=1. As expectativas antigas conferidas foram preservadas. Patches antigos completos, suíte integrada, commits e recuperação em produção [nao verificado]. `x_red.txt:1` · `x_red_c11.txt:19` · `app/folha/tests/test_causas.py:49` · `app/folha/tests/test_causas.py:134` · `app/folha/tests/test_causas.py:146`
 
 ## 16/12 21:10 · sessao 642c7553a865 · PAR-PELO-TURNO · construtor · origem=Code
 
@@ -732,18 +755,4 @@ escritores:
 - app/ponto/portas/celula.py:878
 - app/ponto/portas/celula.py:1168
 
-## 16/12 20:25 · sessao 5824d77ef7fc · ESMERIL-3B-ORQUESTRADOR-1612-2012 · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar a reconferência no RELATO e seguir com o contrato e o mapa em leitura | onde: CLAUDE.md:222 [nao verificado]
-
-Confirmo o verde da v3. As quatro divergências da v1 e os dois pontos pendentes da v2 foram resolvidos. A correção respeita o escopo literal do aval. `x_aval.txt:1`, `x_aval_v3.txt:1–7`, `CLAUDE.md:218–225`, `app/docs/LEIS.md:62`
-
-1. **Divergência do Codex.** O item 1 manda corrigir pela lei escrita e registrar a decisão no RELATO. Só a lacuna real de lei sobe ao Ronald, e a fila independente segue. Quando exigível, a abertura do construtor depende de reconferência verde pelo wrapper com recibo válido ou de dispensa literal. `x_aval_v3.txt:2`, `CLAUDE.md:193–203`, `CLAUDE.md:218–225` [nao verificado]
-2. **Quando a sessão acorda.** O item 2 limita a automação aos passos mecânicos já armados e preserva laço, aceite do RED, triagem do laudo, opus final, pouso e devoluções da espera única. O juiz atual já conta como colhido o rc zero consumido ou a consumir pela ACORDA dentro do prazo. A F2, que gravaria `colhido` no RELATO, segue congelada. `x_aval_v3.txt:3`, `CLAUDE.md:212–218`, `CLAUDE.md:250–260`, `bin/rc_sem_colher.py:399–410`, `app/docs/PROMPTS.md:3493`, `app/docs/BACKLOG.md:2539`
-3. **Percentual, pendente na v2.** As cinco janelas `COLHE-AUTO` anteriores à abertura das 19:48 somam **276 turnos e 1,208 ponto percentual de cota estimada**. São **72,8%** dos 1,659 pontos do recorte. O `veraval` soma todo o trabalho de cada janela. O custo isolado da colheita fica [nao verificado]. `x_aval_v3.txt:4`, `x_veraval_antes.txt:2–11`, `x_veraval_fonte.txt:30–45`, `app/docs/LEIS.md:61`
-4. **Critério de pronto.** O item 4 exige a medida depois, em janela comparável, e um `LANCADO` de volta real da 3b, com arquivo e hora no RELATO. Isso atende à exigência de primeiro efeito real em produção. A ocorrência desse efeito fica [nao verificado]. `x_aval_v3.txt:5`, `.claude/skills/raias-e-pouso/SKILL.md:67–72`, `bin/acorda.py:227–245`
-5. **Registro do corte, pendente na v2.** O wrapper corta o conjunto já raspado em **300.000 bytes**, sem aviso nem rc próprio de truncamento. O item 5 autoriza apenas o registro como fatia da mesma obra no BACKLOG, sem construtor e sem data, conforme o aval vigente. `x_aval_v3.txt:6`, `bin/codex_pergunta.sh:873–884`, `app/docs/PROMPTS.md:3914–3915`, `app/docs/BACKLOG.md:3332`
-
-**Escopo e ordem.** Na comparação com a lei, o código e os números fornecidos, nenhuma divergência nova. A 3b usa o `--encadeia` existente, `bin/acorda.py`, `bin/rc_sem_colher.py` e seus selos. O contrato de sete etapas fica congelado, o construtor espera o pouso da ACORDA-NA-PORTA-USO e a PAR-PELO-TURNO tem prioridade. Se o diff tocar selo que nomeia item da lista fechada, vale o rito da pétrea, com mão única, opus final e `APROVA-DIFF` antes do merge. `x_aval.txt:1`, `x_aval_v3.txt:6–7`, `bin/acorda.py:4–14`, `bin/codex_pergunta.sh:293–302`, `app/docs/BACKLOG.md:2006`, `CLAUDE.md:293–305`, `app/docs/CORTES.md:681–682`
-
-_3394 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3395 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
