@@ -1,7 +1,300 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 13:28** · publicado em **17/12/2026 13:28** (UTC-3)
+> Ultima resposta processada: **17/12/2026 13:38** · publicado em **17/12/2026 13:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 13:38 · sessao b0421a8cd7e4 · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: verde 26 | proximo: Code conferir a matriz e os mutantes na copia | onde: bin/codex_runner_compara.py:38
+
+A matriz em sombra saiu com **26 iguais, 0 divergentes e 0 sem execução**. Cada um dos **26 mutantes** foi executado isoladamente no caso correspondente e produziu **0 iguais, 1 divergente e 0 sem execução**, com rc `1`. Uma entrada sem trechos reconhecíveis do wrapper produziu zero casos executados e rc `3`. A certificação fica com o Code e o Opus. [bin/codex_runner_compara.py:38](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner_compara.py:38) [bin/codex_runner_compara.py:288](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner_compara.py:288)
+
+| Decisão | Entrega |
+|---|---|
+| 1 | O runner valida CLI, origem, obrigatórias, papel e timeout. Ao alcançar a fatia seguinte, emite `FORA_ESCOPO`. Um `0` classificado sai com rc `3` e motivo `FALHA_OPERACIONAL`. [bin/codex_runner.py:90](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner.py:90) [bin/codex_runner.py:280](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner.py:280) |
+| 2 | O comparador passa o executor falso como argumento do runner. A chamada direta sem executor e estado preparado recusa com `FORA_ESCOPO`. [bin/codex_runner.py:296](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner.py:296) [bin/codex_runner_compara.py:178](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner_compara.py:178) |
+| 3 | O comparador recebe os dois caminhos e cria duas cópias independentes do mesmo estado inicial, com repositório local, logs, temporários e relógio fixo. O oráculo executa trechos Bash do wrapper com a resolução da ref, o prompt e o veredito de inventário fornecidos pela fixture. A execução integral do wrapper e das fases intercaladas fica [nao verificado]. [bin/codex_runner_compara.py:82](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner_compara.py:82) [bin/codex_runner_compara.py:146](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner_compara.py:146) [bin/codex_runner_compara.py:250](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner_compara.py:250) |
+| 4 | A comparação inclui rc, stderr, stdout, marcador, argv, stdin, contagem de execuções, presença e conteúdo dos arquivos e linhas de `limite.log`. A única normalização troca o prefixo de cada cópia por `<COPIA>`. [bin/codex_runner_compara.py:219](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner_compara.py:219) |
+| 5 | Divergência imprime caso, campo e os dois valores, com rc `1`. Caso sem execução ou matriz sem casos executados sai com rc `3`. [bin/codex_runner_compara.py:274](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner_compara.py:274) [bin/codex_runner_compara.py:309](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner_compara.py:309) |
+| 6 | Tetos, motivos, padrão de `LIMITE` e remapeamento vêm do texto recebido. As mensagens de diagnóstico e a montagem do argv foram traduzidas para Python e são comparadas com o Bash. [bin/codex_runner.py:21](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner.py:21) [bin/codex_runner.py:143](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner.py:143) [bin/codex_runner.py:192](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner.py:192) |
+| 7 | A primeira rodada teve duas divergências em `limite.log`. O wrapper transforma a quebra de linha da evidência em um espaço. O runner passou a preservar esse byte. [bin/codex_pergunta.sh:1150](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_pergunta.sh:1150) [bin/codex_runner.py:215](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner.py:215) | [nao verificado]
+
+### Mutantes RED
+
+Cada patch parte da mesma versão entregue de `bin/codex_runner.py`. Os nomes correspondem às entradas da matriz e podem ser selecionados com `--caso`. [bin/codex_runner_compara.py:38](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner_compara.py:38) [bin/codex_runner_compara.py:292](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner_compara.py:292)
+
+**`flag_sem_valor`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -98 +98 @@
+-            raise Recusa(2, f"{flag} pede <{valores[flag]}>")
++            break
+```
+
+**`obra_ausente`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -144 +144 @@
+-    if not obra:
++    if False:
+```
+
+**`papel_ausente`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -146 +146 @@
+-    if papel not in regras.papeis:
++    if papel and papel not in regras.papeis:
+```
+
+**`papel_desconhecido`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -146 +146 @@
+-    if papel not in regras.papeis:
++    if not papel:
+```
+
+**`ref_invalida`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -139 +139 @@
+-    if not git(vivo, "rev-parse", "--verify", f"{ref}^{{commit}}"): [nao verificado]
++    if False:
+```
+
+**`timeout_zero`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -157 +157 @@
+-    if not re.fullmatch(r"[0-9]+", timeout) or timeout == "0" or zero_inicial:
++    if not re.fullmatch(r"[0-9]+", timeout) or zero_inicial:
+```
+
+**`timeout_zero_inicial`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -157 +157 @@
+-    if not re.fullmatch(r"[0-9]+", timeout) or timeout == "0" or zero_inicial:
++    if not re.fullmatch(r"[0-9]+", timeout) or timeout == "0":
+```
+
+**`timeout_acima_teto`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -160 +160 @@
+-    if pedido is None or pedido > teto:
++    if pedido is None:
+```
+
+**`timeout_sete_digitos`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -160 +160 @@
+-    if pedido is None or pedido > teto:
++    if pedido is not None and pedido > teto:
+```
+
+**`ref_antes_obra`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -288,0 +289 @@
++        timeout = configurar(regras, flags, obra, papel, env.get("CODEX_TIMEOUT"))
+@@ -290 +290,0 @@
+-        timeout = configurar(regras, flags, obra, papel, env.get("CODEX_TIMEOUT"))
+```
+
+**`papel_antes_timeout`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -145,0 +146,4 @@
++    timeout = override or "1"
++    zero_inicial = timeout.startswith("0") and len(timeout) > 1
++    if not re.fullmatch(r"[0-9]+", timeout) or timeout == "0" or zero_inicial:
++        raise Recusa(2, f"CODEX_TIMEOUT tem de ser inteiro positivo de segundos (veio: '{timeout}')")
+@@ -156,3 +159,0 @@
+-    zero_inicial = timeout.startswith("0") and len(timeout) > 1
+-    if not re.fullmatch(r"[0-9]+", timeout) or timeout == "0" or zero_inicial:
+-        raise Recusa(2, f"CODEX_TIMEOUT tem de ser inteiro positivo de segundos (veio: '{timeout}')")
+```
+
+**`flags_antes_timeout`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -149,3 +148,0 @@
+-    if "--encadeia" in flags and (papel != "construtor" or "--construtor" not in flags):
+-        raise Recusa(2, "--encadeia so existe no papel construtor com --construtor <wt> "
+-                        f"(veio papel '{papel}'): rc 2, Codex nao chamado")
+@@ -158,0 +156,3 @@
++    if "--encadeia" in flags and (papel != "construtor" or "--construtor" not in flags):
++        raise Recusa(2, "--encadeia so existe no papel construtor com --construtor <wt> "
++                        f"(veio papel '{papel}'): rc 2, Codex nao chamado")
+```
+
+**`construtor_sem_flag`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -182 +182 @@
+-    elif "--construtor" not in flags:
++    elif False:
+```
+
+**`rc_0`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -260 +260 @@
+-    if rc not in regras.rc_ignora_limite:
++    if rc not in regras.rc_ignora_limite - {0}:
+```
+
+**`rc_0_corte`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -306 +306 @@
+-        raise Recusa(rc or 3, f"sombra: FORA_ESCOPO depois do classificador (rc classificado={rc})", motivo)
++        raise Recusa(rc, f"sombra: FORA_ESCOPO depois do classificador (rc classificado={rc})", motivo)
+```
+
+**`rc_124`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -260 +260 @@
+-    if rc not in regras.rc_ignora_limite:
++    if rc not in regras.rc_ignora_limite - {124}:
+```
+
+**`rc_2`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -267 +267 @@
+-    if papel == "construtor" and rc in regras.remapeia:
++    if papel == "construtor" and rc in regras.remapeia - {2}:
+```
+
+**`rc_75`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -267 +267 @@
+-    if papel == "construtor" and rc in regras.remapeia:
++    if papel == "construtor" and rc in regras.remapeia - {75}:
+```
+
+**`rc_generico`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -272 +272 @@
+-        return rc, regras.motivos_executor.get(str(rc), regras.motivos_executor["*"])
++        return 1, regras.motivos_executor.get(str(rc), regras.motivos_executor["*"])
+```
+
+**`rc_3_bruto`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -272 +272 @@
+-        return rc, regras.motivos_executor.get(str(rc), regras.motivos_executor["*"])
++        return rc, None
+```
+
+**`limite_jsonl`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -217 +217 @@
+-    sinais = grep(eventos + resultado.stderr, "-i", "-E", regras.padrao_limite)
++    sinais = grep(resultado.stderr, "-i", "-E", regras.padrao_limite)
+```
+
+**`limite_stderr`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -217 +217 @@
+-    sinais = grep(eventos + resultado.stderr, "-i", "-E", regras.padrao_limite)
++    sinais = grep(eventos, "-i", "-E", regras.padrao_limite)
+```
+
+**`quota_so_resposta`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -261 +261 @@
+-        msg = evidencia(regras, resultado)
++        msg = evidencia(regras, Execucao(rc, resultado.jsonl, resultado.stderr + preparado.nova.read_bytes()))
+```
+
+**`falha_grava_limite`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -250,2 +250 @@
+-            raise Recusa(3, "codex: limite.log nao gravado (a falha nao vira LIMITE) (rc 3)",
+-                         regras.trilha) from None
++            pass
+```
+
+**`inventario_antes_limite`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -258,2 +257,0 @@
+-    if preparado.inventario_recusado:
+-        raise Recusa(3, motivo=regras.inventario)
+```
+
+**`leitura_rc_75`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -267 +267 @@
+-    if papel == "construtor" and rc in regras.remapeia:
++    if rc in regras.remapeia:
+```
 
 ## 17/12 13:28 · sessao c883d05d398d · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -1714,14 +2007,4 @@ Para o mutante principal, retirar o savepoint só da borda de `Ausencia` deve fa
 
 Uma janela de `sed` foi de 142 linhas em `app/colaboradores/management/commands/corrigir_escala_retroativa.py:83`, além do tamanho pedido. Nesse trecho, a saída do comando imprime o estado anterior e a auditoria guarda o vínculo. A disponibilidade dessa saída em produção é [nao verificado]. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:118–136,198–219`
 
-## 17/12 12:34 · sessao 6417172869c5 · - · - · origem=Ronald (tmux)
-
-**Entrada da obra.** O achado persiste na cópia: `montar_dna` produz a mesma representação de marcos para `None` e `False`, e a reversão grava `False` quando `marcos` é nulo ou ausente. A distinção é operacional: o juiz de cobrança considera `False` folga, enquanto `None` permanece indeterminado. A cura cabe na porta existente. A contagem de pessoas, dias e efeito exportado permanece [nao verificado], portanto a entrada quantitativa segue pendente. [app/ponto/management/commands/gerar_celulas.py:73] [app/ponto/portas/celula.py:923] [app/chamados/juizes.py:507] [CLAUDE.md:233]
-
-**Regra e padrão.** DECIDIDO PELA LEI L-020 e L-081: repor o triestado provado e recusar estado anterior indeterminado pela evidência, preservando a célula e a foto para exame. L-022 e o aval literal do juiz sustentam a distinção entre limbo e folga. LEI-AKITA exige origem, escritor único, auditoria com antes/depois e motivo, RED pela regra e medição real. `padrao=celula soberana / fonte unica`, com a distinção tipada entre desconhecido e fato vazio já descrita no Glossário. Zero perguntas de lei para essa fatia. [app/docs/LEIS.md:71] [app/docs/LEIS.md:73] [app/docs/LEIS.md:110] [CLAUDE.md:11] [CLAUDE.md:22] [CLAUDE.md:26] [CLAUDE.md:193] [app/docs/GLOSSARIO.md:11] [app/docs/GLOSSARIO.md:34] [app/docs/CORTES.md:470]
-
-**Sonda.** Por tenant, enumerar células geradas com foto anterior utilizável pelos mesmos limites da porta e obter o vínculo pelo `vinculo_do_dia` do comando real. Aplicar a guarda real `_competencias_exportadas(_empresa_do_colab(...), colaborador_id=...)`. Em fixtures/cópia, invocar `reverter_regeneracao_dia` interceptando o primeiro `UPDATE` antes de escrita e contar pessoas distintas e pares pessoa/data cujo `trabalha` seria `False` com anterior sem triestado provado. Publicar separadamente verdade histórica comprovada, se existir, e teto de estoque ambíguo. O DRY do comando imprime o `hi` ou `FOLGA` e passa adiante, sem consultar a porta. [CLAUDE.md:29] [app/ponto/management/commands/aplicar_col900.py:173] [app/ponto/portas/celula.py:916] [app/ponto/portas/celula.py:939] [app/ponto/management/commands/gerar_celulas.py:135]
-
-**Forma da cura e cruzamentos.** A porta deve capturar DNA e triestado do mesmo ato e consumir ambos atomicamente na reversão. Ausência de captura precisa ser distinguível do `None` capturado. Revisar os dois ramos da regeneração, inclusive a reescrita passada/hoje sem cobrança que hoje pode deixar o `dna_anterior` do ato anterior. Se o modelo ganhar campo, o catálogo do selo deve reconhecer sua autoria. A porta cruza quatro obras no x_2, FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO, O10-D-PERMUTA-RECIPROCA, PAR-PELO-TURNO e PREVISTO-ZERADO-SEM-GUARDA. Se necessário, `app/escala/models.py` cruza FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO, O122-ETAPA-2 e WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA. A regra de coordenação é por arquivo. [app/ponto/portas/celula.py:309] [app/ponto/portas/celula.py:345] [app/ponto/portas/celula.py:939] [app/escala/tests/test_d3_guarda_da_linha_celula.py:38] [.claude/skills/raias-e-pouso/SKILL.md:35] [app/docs/CORTES.md:661] [x_2_arquivos_em_voo.md, anexo fornecido]
-
-_3770 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3771 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
