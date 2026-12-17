@@ -1,7 +1,131 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 04:50** · publicado em **17/12/2026 04:51** (UTC-3)
+> Ultima resposta processada: **17/12/2026 04:52** · publicado em **17/12/2026 04:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 04:52 · sessao da342c74af6c · O122-ETAPA-2 · leitura · origem=Code
+
+RESUMO: achado | bloqueia 0 | proximo: construir o recorte de HOJE e ligar o painel ao mesmo resultado | onde: app/templates/escala/tipos_lista.html:237
+
+## 1. Aval e estado da cópia
+
+| O aval pede | O que já existe |
+|---|---|
+| Filtro universal de praça, posto e `q` em `/escala/tipos/`. O complemento de O148/O152 cita também `escala` no mesmo componente. | A barra de gestão da casa está instalada, com um quadro **Atalhos** e **Nova escala** no wizard. O filtro universal existe no Retrato da Folha. Nesta tela ainda há busca de escala no navegador. `app/docs/PROMPTS.md:1524`, `app/docs/CORTES.md:450`, `app/escala/views.py:107`, `app/templates/escala/tipos_lista.html:21`, `app/templates/escala/tipos_lista.html:70`, `app/templates/folha/retrato_folha.html:50` |
+| `uso` sai dos vínculos decididos para HOJE. Escala com zero fica apagada e o toggle **Só em uso** esconde os zeros. | A lista ainda conta linhas com `ativa=True`, inclusive com início futuro ou fim passado. O contador está presente nas filhas. A raiz mostra quantidade de filhas. O toggle está pendente. `app/docs/PROMPTS.md:1524`, `app/escala/views.py:85`, `app/templates/escala/tipos_lista.html:99`, `app/templates/escala/tipos_lista.html:131` |
+| `q` destaca a escala da pessoa e abre o painel. | A busca atual encontra texto e horários de **escala** e expande grupos. O clique do contador destaca a filha e abre o espaço do painel, mas pede `/painel/`, rota ausente do URLconf de escalas. `app/docs/PROMPTS.md:1524`, `app/templates/escala/tipos_lista.html:192`, `app/templates/escala/tipos_lista.html:234`, `app/escala/urls.py:23` |
+| Badges que filtram e Cadastro × Realidade na etapa 3. | O link atual de Cadastro × Realidade já está no título. O lápis da raiz editável já abre o mesmo wizard da filha, pelo aval posterior `UI-EDITAR-RAIZ`. `app/docs/PROMPTS.md:1524`, `app/templates/escala/tipos_lista.html:25`, `app/templates/escala/tipos_lista.html:97`, `app/docs/BACKLOG.md:2159` |
+| Fila 2, `wt-ui`, núcleo intocado, depois do pouso da guarda do FECHAR. Link de avaliação antes, selo nas duas cascas e smoke de clique do Ronald. | O corte `ESPINHA-ANTES-DA-UI` revogou a tomada da pista pela O122. O backlog mantém a espera na linha da etapa 2 e registra a guarda do FECHAR como **NO AR** em `927d8a02`. O aval de 24/10 recolocou a barra na pauta depois da reversão da etapa 1, e o include está na cópia. Link de avaliação e smoke da etapa 2 [nao verificado]. `app/docs/CORTES.md:392`, `app/docs/BACKLOG.md:51`, `app/docs/BACKLOG.md:1393`, `app/docs/BACKLOG.md:1913`, `app/docs/PROMPTS.md:1422`, `app/docs/PROMPTS.md:1524`, `app/templates/escala/tipos_lista.html:21` |
+
+A dispensa de proposta do corte de 03/10 era da **etapa 1**. Para a prova visual, o aval posterior registrou **estilo calculado** como critério da etapa 0. O corte pede comparação em Chromium para cada pílula ou atalho novo. O estado implantado da etapa 2 e a correspondência Git da cópia com o hash informado ficam [nao verificado]. `app/docs/CORTES.md:390`, `app/docs/PROMPTS.md:718`
+
+## 2. Leitores, escritores e alcance
+
+- **Lista.** `lista_tipos_escala` monta e passa `uso`. `get_item` devolve zero para chave ausente. A filha usa o valor no contador clicável e para decidir se mostra a lixeira. A raiz ainda tem um contador de filhas, separado do uso direto do tipo. `app/escala/views.py:85`, `app/escala/views.py:120`, `app/core/templatetags/hasner_filters.py:53`, `app/templates/escala/tipos_lista.html:99`, `app/templates/escala/tipos_lista.html:131`
+- **JSON e painel.** `escala:colaboradores_escala` chama `colaboradores_por_escala` e devolve `total` e a lista ordenada por nome, com ID, nome, matrícula e empresa, uma linha por vínculo marcado ativo. O chamador HTTP encontrado na cópia é o teste de roster. O teste RBAC também chama a view diretamente. Na tela, clicar na linha só abre e destaca. Clicar no contador pede o `/painel/` ausente, portanto o único conteúdo inicial comprovado é “Selecione uma escala para editar”. Chamadores externos e comportamento implantado [nao verificado]. `app/escala/urls.py:30`, `app/escala/views.py:134`, `app/escala/tests/test_escala_roster.py:41`, `app/colaboradores/tests/test_j2_politica_dp.py:64`, `app/templates/escala/tipos_lista.html:118`, `app/templates/escala/tipos_lista.html:155`, `app/templates/escala/tipos_lista.html:234`
+- **Busca.** O campo global chama `buscaGlobalEscalas`, que percorre raízes e filhas pelo texto e horários do DOM. O campo de cada raiz chama `filtrarFilhos`, que delega a `hxFiltra`. O autocomplete `buscar_escalas` é outra porta, usada na seleção de escala. `escala_buscar_colabs` busca por nome entre pessoas com situação `ativo`, exclui quem já tem vínculo marcado ativo no tipo e limita a 30. `app/templates/escala/tipos_lista.html:70`, `app/templates/escala/tipos_lista.html:107`, `app/templates/escala/tipos_lista.html:192`, `app/templates/escala/tipos_lista.html:230`, `app/escala/views.py:200`, `app/escala/views.py:248`
+- **Outros leitores da pergunta.** O caderno de espelhos lista colaboradores por tipo a partir de `ativa=True` e exclui desligados pelo juiz próprio. A sugestão de destino da régua agrega os ativos da mesma empresa. O censo de meio período, o texto de desvio e o chamado de limbo de folgas também contam ou percorrem vínculos ativos do tipo. **Minha Escala** faz a leitura inversa, da pessoa para a escala, pelo flag. O quadro DP do próprio Plano usa cobertura por data em SQL e pode ver dois tipos candidatos para a mesma pessoa. Esses caminhos ficam fora do delta desta entrega, cujo aval nomeia o contador e o painel do Plano. `app/relatorios/views.py:862`, `app/relatorios/views.py:885`, `app/escala/regua_defesa.py:238`, `app/escala/services/meio_periodo.py:67`, `app/chamados/services/desvio_escala.py:100`, `app/chamados/services/limbo_folgas.py:58`, `app/escala/views.py:17`, `app/escala/views.py:121`, `app/docs/PROMPTS.md:1524`
+- **Excluir e desativar.** O GET de exclusão exige `editar_escalas`, veta tipo de sistema e raiz, conta vínculos com o flag ligado e desligado e veta filhos antes de chamar `delete()`. A FK do vínculo usa `PROTECT`. **A mudança alcança a condição visual da lixeira**. Ela deve ler existência de referências em qualquer data e filhos cadastrados, pois zero no recorte pode coexistir com histórico, agendamento ou uso em outro posto. A guarda do escritor continua com seu universo de referências. Na cópia, a porta que “desativa” é `escala_remove_colab`: desativa o **vínculo** pela porta `encerrar_vinculo`. Rota que desative `TipoEscala` [nao verificado]. O flag `is_template` controla a oferta para seleção. `app/templates/escala/tipos_lista.html:133`, `app/escala/views.py:170`, `app/escala/views.py:270`, `app/escala/services/cadastro_tipo.py:415`, `app/escala/models.py:125`, `app/escala/models.py:999`, `app/escala/urls.py:30`
+
+## 3. A juíza e o recorte
+
+Use **`vinculos_do_dia_carregado(ids, hoje)`** uma vez. Ela chama `vinculos_dos_dias`, carrega as células, os candidatos e, quando falta, o vínculo que a célula nomeou. Devolve `{id: vínculo ou None}` em 2–3 consultas para um lote não vazio. A singular delega ao mesmo lote e devolve um vínculo ou `None`. `vinculo_do_dia` decide sem SQL. Os helpers `vinculo_cobre_a_data` e `q_vinculo_cobre_a_data` dizem se o vínculo é candidato, em Python e SQL respectivamente. `app/escala/alimentacao.py:213`, `app/escala/alimentacao.py:227`, `app/escala/alimentacao.py:240`, `app/escala/alimentacao.py:328`, `app/escala/alimentacao.py:332`, `app/escala/alimentacao.py:346`
+
+| Caso | Resposta da regra |
+|---|---|
+| Dois vínculos cobrem HOJE | A geradora da célula vence se encontrada e dentro das datas. Geradora ausente da carga ou fora das datas dá `None`. Sem geradora, vence `ativa=True` e, dentro do mesmo estado, o início mais recente. Em empate exato, `max` pega o primeiro candidato recebido. A unicidade declarada é pessoa + início. `app/escala/alimentacao.py:281`, `app/escala/models.py:1142` |
+| Pessoa desligada | As três formas de perguntar pelo vínculo devolvem o mesmo vencedor ou `None`, pois a situação da pessoa não entra na escolha. O desligamento regular encerra os vínculos ativos na data gravada. Se o fim for hoje, a vigência inclui hoje. Se foi ontem, fica fora. O juiz `esta_desligado` responde outra pergunta, pelo estado gravado. Para o Plano, aplicar o universo literal do aval, com vínculo decidido para HOJE. `app/escala/alimentacao.py:223`, `app/escala/alimentacao.py:281`, `app/colaboradores/services/desligamento.py:26`, `app/colaboradores/services/desligamento.py:167`, `app/docs/CORTES.md:533`, `app/docs/PROMPTS.md:1524` |
+| Vínculo sem fim | Ativo e já iniciado é candidato. Inativo e sem fim fica fora da cobertura normal. Há uma borda da implementação: com célula que nomeia esse vínculo, o ramo da geradora confere datas e pode devolvê-lo mesmo inativo e sem fim. Reproduzir o resultado da juíza no Plano e na sonda. `app/escala/alimentacao.py:197`, `app/escala/alimentacao.py:223`, `app/escala/alimentacao.py:281`, `app/escala/alimentacao.py:367` |
+
+### Filtro, permissão e encaixe
+
+O **Retrato da Folha** já lê GET com `cfiltro.ler`, aplica em memória com `cfiltro.aplicar` e passa `fu` ao partial da casa. O leitor fornece os PKs de praça e posto e o nome/CPF que `q` busca. Os campos HTMX ficam fora do alvo trocado e o campo de texto tem debounce. No Plano, escolha o vínculo primeiro e aplique o filtro depois, com `vínculo.posto` e `Posto.praca`. O lote já carrega `posto__municipio`, que é outro campo. Tire as opções de praça e posto da população carregada antes de aplicar `q`. `app/folha/views_retrato.py:65`, `app/folha/views_retrato.py:116`, `app/folha/views_retrato.py:216`, `app/folha/views_retrato.py:298`, `app/core/filtro.py:68`, `app/core/filtro.py:159`, `app/templates/core/_filtro_universal.html:20`, `app/templates/core/_filtro_campos.html:75`, `app/escala/alimentacao.py:154`, `app/colaboradores/models.py:230`
+
+Mantenha o include de gestão existente e encaixe o filtro da casa no lugar da busca global avulsa. O seletor `escala` atende a busca pelo tipo dentro do mesmo componente. A configuração dos campos pode ficar no partial compartilhado, com os padrões dos consumidores atuais. Os links do contador podem pedir um fragmento HTML à própria lista, com o mesmo GET e o tipo selecionado. A resposta HTML e o JSON usam as mesmas listas agrupadas por tipo. `app/templates/escala/tipos_lista.html:21`, `app/templates/escala/tipos_lista.html:70`, `app/templates/core/_filtro_campos.html:58`, `app/templates/core/_filtro_campos.html:93`, `app/templates/folha/retrato_folha.html:50`, `app/escala/urls.py:12`, `app/escala/urls.py:30`, `app/docs/CORTES.md:450`, `app/docs/LEIS.md:60`
+
+**Permissão atual:** quem passa `ver_escalas` recebe a leitura global desta tela **dentro do tenant**. A lista e o JSON não aplicam escopo de empresa ou posto, e supervisão recebe essa ação na semeadura. `get_postos_visiveis` e `get_colaboradores_visiveis` têm recortes próprios e não são chamados por essas views. O desenho conserva a autorização atual nas duas leituras e deriva as opções dos vínculos que a leitura usa. Permissões efetivas dos usuários em produção [nao verificado]. `app/escala/views.py:83`, `app/escala/views.py:132`, `app/colaboradores/mixins.py:200`, `app/colaboradores/mixins.py:238`, `app/colaboradores/mixins.py:322`, `app/colaboradores/mixins.py:355`
+
+## 4. Consultas e REDs
+
+**Hoje, por inspeção:** 2 consultas fixas da lista, catálogo e `GROUP BY` dos vínculos ativos. A renderização acrescenta uma leitura da FK por tipo com pai, duas por raiz (`variantes.count` e `variantes.all`) e leituras de `blocos_ciclo` nos rótulos personalizados, inclusive duas chamadas possíveis por filha. O quadro DP acrescenta a consulta de tipos com `IN (subquery de cobertura)`. A view JSON usa 1 consulta com joins. Total HTTP medido [nao verificado]. `app/escala/views.py:88`, `app/escala/views.py:121`, `app/escala/views.py:138`, `app/templates/escala/tipos_lista.html:83`, `app/templates/escala/tipos_lista.html:99`, `app/templates/escala/tipos_lista.html:114`, `app/escala/models.py:450`, `app/escala/models.py:515`
+
+**Teto proposto para o selo:** **7 consultas de dados** por GET da lista ou fragmento, **8 com o quadro DP**, **5 no JSON**. A conta é 1 de pessoas com empresa, até 3 do lote, 1 de postos com praça, 1 de tipos com existência de referências para a lixeira e 1 de prefetch dos blocos. Monte a árvore em memória por `template_pai_id`. O quadro DP mantém sua consulta atual. O teto exclui sessão, RBAC e contexto da casca. Capture inclusive a renderização, com uma frota pequena e outra maior, raízes, filhas personalizadas e uma célula cuja geradora exige a terceira consulta do lote. Valores pós-mudança são orçamento de teste [nao verificado]. `app/escala/alimentacao.py:147`, `app/escala/alimentacao.py:365`, `app/escala/views.py:121`, `app/colaboradores/mixins.py:126`, `app/config/settings/base.py:77`, `app/docs/LEIS.md:99`
+
+| RED | Resultado a fixar |
+|---|---|
+| Vínculo com início amanhã ou encerrado ontem com `ativa=True` | Zero no tipo por esse vínculo, mesmo se uma célula de hoje ainda o nomear. Se houver outra geradora válida que a célula nomeie, ela responde pelo dia. `app/escala/alimentacao.py:223`, `app/escala/alimentacao.py:281` |
+| Posto deixa a raiz sem filha em uso | Com **Só em uso** ligado, a raiz some se também tem zero uso direto. Se a própria raiz tem uso, ela fica e abre o próprio roster. Com o toggle desligado, catálogo visível e zeros esmaecidos. Critério de exibição adotado para concretizar o aval. `app/docs/PROMPTS.md:1524`, `app/templates/escala/tipos_lista.html:83` |
+| Lista, painel e JSON com praça/posto/`q` iguais | `uso[tipo] == len(pessoas_do_tipo) == total` para o tipo. Uma pessoa aparece uma vez, no tipo vencedor. `q` com acerto expande e destaca os tipos encontrados e abre o painel. Se casar vários tipos, o painel mostra os resultados agrupados, sem seleção arbitrária. `app/docs/PROMPTS.md:1524`, `app/docs/LEIS.md:60`, `app/escala/alimentacao.py:332` |
+| Zero no recorte, com vínculo histórico, futuro ou em outro posto | Uso visível zero e lixeira indisponível. A guarda da porta segue vetando referências. `app/escala/views.py:179`, `app/escala/models.py:1002` |
+| `saas_ui` e `saas_core` | UI: resolver lista e JSON, autorizar com `ver_escalas`, testar recorte e clique até abrir o painel. Core: selar que seu URLconf continua restrito a API/health e que `/escala/tipos/` não resolve nele. O Caddy envia a tela à UI. O selo de navegador da casa também distingue `base.html` e `base_app.html`. Esta tela estende a primeira. `Caddyfile:8`, `app/config/urls.py:27`, `app/config/urls_core.py:4`, `app/core/tests/test_smoke_chromium.py:172`, `app/templates/escala/tipos_lista.html:1` |
+
+**Menor fatia que pousa sozinha:** trocar juntos o contador e o roster, instalar o filtro da casa, ligar a busca e o clique ao painel, e desacoplar a lixeira do `uso` recortado. Dá para fazer em view e templates, mais os selos. A rota de lista já oferece a entrada para o fragmento e o JSON tem rota própria. O aval da etapa mantém link de avaliação e smoke de clique mesmo com a fatia restrita a view e templates. Frase de smoke proposta: “No Plano de Escalas, filtre um posto, busque uma pessoa, confira a escala destacada e abra o contador. O número deve bater com a lista do painel.” `app/docs/PROMPTS.md:1524`, `app/docs/LEIS.md:101`, `app/escala/urls.py:12`, `app/escala/urls.py:30`, `app/templates/escala/tipos_lista.html:131`
+
+## 5. Sonda de leitura
+
+Corpo para um arquivo passado a `bin/sonda_leitura.sh --sombra <arquivo.py>`. Compara o universo integral, sem filtros de tela. Uma pessoa conta como alterada se mudar sua contribuição por tipo, inclusive uma troca de tipo que preserve o total individual. Um tipo conta como alterado se mudar seu total. O anexo traz registros de aval, sem linhas de vínculos que permitam calcular esses números. Sintaxe conferida. Execução na sombra e resultados de produção [nao verificado]. `bin/sonda_leitura.sh:54`, `bin/sonda_leitura.sh:239`, `app/escala/views.py:91`, `app/escala/alimentacao.py:332`, `app/docs/PROMPTS.md:1524`
+
+```python
+from collections import Counter, defaultdict
+import json
+
+from django.db.models import Count
+from django.utils import timezone
+from django_tenants.utils import schema_context
+
+from colaboradores.models import Colaborador
+from escala.alimentacao import vinculos_do_dia_carregado
+from escala.models import EscalaColaborador
+
+with schema_context('juliani'):
+    hoje = timezone.localdate()
+    antes_por_pessoa = defaultdict(Counter)
+    antes_por_tipo = Counter()
+    linhas = (
+        EscalaColaborador.objects.filter(ativa=True)
+        .order_by()
+        .values_list('colaborador_id', 'tipo_escala_id')
+        .annotate(n=Count('id'))
+    )
+    for pessoa, tipo, quantidade in linhas:
+        antes_por_pessoa[pessoa][tipo] = quantidade
+        antes_por_tipo[tipo] += quantidade
+
+    ids = list(Colaborador.objects.values_list('pk', flat=True).order_by())
+    depois_por_pessoa = {}
+    depois_por_tipo = Counter()
+    for pessoa, vinculo in vinculos_do_dia_carregado(ids, hoje).items():
+        if vinculo is not None:
+            tipo = vinculo.tipo_escala_id
+            depois_por_pessoa[pessoa] = Counter({tipo: 1})
+            depois_por_tipo[tipo] += 1
+
+    print(json.dumps({
+        'pessoas_com_contagem_alterada': sum(
+            antes_por_pessoa.get(pessoa) != depois_por_pessoa.get(pessoa)
+            for pessoa in antes_por_pessoa.keys() | depois_por_pessoa.keys()
+        ),
+        'tipos_com_contagem_alterada': sum(
+            antes_por_tipo[tipo] != depois_por_tipo[tipo]
+            for tipo in antes_por_tipo.keys() | depois_por_tipo.keys()
+        ),
+    }))
+```
+
+## CENSO FECHADO
+
+leitores: `lista_tipos_escala`, `tipos_lista.html`, o painel lateral e `colaboradores_por_escala`. O caderno de espelhos, a régua, o censo de meio período, o desvio e o limbo de folgas são leitores vizinhos. `app/escala/views.py:85`, `app/escala/views.py:134`, `app/templates/escala/tipos_lista.html:131`, `app/relatorios/views.py:885`, `app/escala/regua_defesa.py:251`, `app/escala/services/meio_periodo.py:80`, `app/chamados/services/desvio_escala.py:106`, `app/chamados/services/limbo_folgas.py:65`
+
+escritores: `lista_tipos_escala` monta `uso` em memória. A fatia é de leitura. O cadastro tem portas próprias para salvar, copiar e excluir tipo e para executar ou encerrar vínculo. `app/escala/views.py:91`, `app/escala/views_wizard.py:98`, `app/escala/services/cadastro_tipo.py:391`, `app/escala/services/cadastro_tipo.py:415`, `app/colaboradores/services/vinculo.py:171`, `app/colaboradores/services/vinculo.py:824`
+
+DECISOES:
+
+1. Ler `timezone.localdate()` uma vez e chamar o lote oficial antes de recortar praça, posto, escala e `q`. A autoridade da célula, a vigência e o desempate vêm da juíza. **Aval O122-ETAPA-2 e L-002.** `app/docs/PROMPTS.md:1524`, `app/docs/LEIS.md:60`, `app/escala/alimentacao.py:281`, `app/escala/alimentacao.py:332`
+2. Derivar contador, destaque, painel e JSON da mesma lista por tipo. Toggle desligado de início, zero esmaecido, raiz retida por uso direto ou por filha em uso quando ligado. Busca com vários acertos abre os grupos encontrados. São escolhas de apresentação para cumprir o **aval da etapa 2**. `app/docs/PROMPTS.md:1524`, `app/templates/escala/tipos_lista.html:83`, `app/templates/escala/tipos_lista.html:131`
+3. Reusar o filtro universal ao lado da barra de gestão existente, com `ver_escalas` nas duas leituras. Preservar as guardas de escrita e dar à lixeira o predicado de referências do cadastro. **O148/O152, L-002 e L-096.** `app/docs/CORTES.md:450`, `app/docs/LEIS.md:60`, `app/docs/LEIS.md:116`, `app/escala/views.py:132`, `app/escala/views.py:170`, `app/templates/escala/tipos_lista.html:21`
+4. Selar renderização em lote com tetos 7/8/5, igualdade entre contador e painel, rotas nas duas cascas e clique real na UI. Publicar link de avaliação antes, colher smoke
+
+[truncado em 20000 de 20774 caracteres]
 
 ## 17/12 04:50 · sessao 53234c55bdaf · UI-PILULA-HE-CENTRAL-COMPETENCIA-EM-FECHAMENTO · construtor · origem=Code
 
@@ -575,14 +699,4 @@ Nos selos inspecionados, o chokepoint cria a escala fora da captura e mede batid
 
 Em `invalidar_fechamento`, a consulta à guarda deve ficar no savepoint por competência, antes da bifurcação `count()`/`update()`. A frota hoje consulta o mesmo juiz antes de delegar, então remover ali o `if` externo evita leitura duplicada e deixa a decisão na porta do mensal. `app/ponto/services/fechamento.py:1992` · `app/ponto/services/fechamento.py:2003` · `app/ponto/portas/celula.py:115`
 
-## 17/12 04:18 · sessao 1b29a397134b · - · - · origem=Ronald (tmux)
-
-O mensal segue `Colaborador.empresa_id` do cadastro. Seu identificador é `(colaborador, mês, ano)`. A seleção normal do TXT também filtra pela empresa atual do colaborador. `app/ponto/models.py:409` · `app/ponto/models.py:489` · `app/folha/export.py:830`
-
-O juiz dos recálculos ordinários e da invalidação mensal da frota é `empresas_com_competencia_guardada`. Ele exige a chave cadastrada e usa K6 para o TXT vigente da tripla `(empresa, mês, ano)`. A guarda da escrita da célula chama K9, que combina K6 com holerite publicado da própria pessoa. `app/ponto/services/fechamento.py:745` · `app/ponto/services/fechamento.py:766` · `app/ponto/services/fechamento.py:1867` · `app/ponto/portas/celula.py:128` · `app/ponto/management/commands/gerar_celulas.py:182` · `app/folha/export.py:729`
-
-Numa transferência A→B já gravada, o mesmo mensal é avaliado pela guarda de B quando se usa o cadastro atual. Se apenas A tem TXT vigente, o juiz mensal libera B. Se apenas B tem TXT vigente, veta. O TXT de A continua registrado para A. A janela do fato retroativo também pode mudar conforme o corte de B. Uma troca detectada durante o recálculo causa `empresa_alterada` e pula a escrita. A frota usa a instância recebida, que pode vir de antes da transferência. A porta de edição de célula, por sua vez, relê o cadastro. Ocorrência desse cenário na sonda [nao verificado]. `app/colaboradores/views.py:1491` · `app/ponto/services/fechamento.py:1106` · `app/ponto/services/fechamento.py:1916` · `app/ponto/portas/celula.py:124` · `app/ponto/portas/celula.py:622` · `app/folha/models.py:75`
-
-Com o juiz atual e uma empresa previamente resolvida, cada tripla consultada custa quatro `SELECT`s se faltar qualquer registro de TXT e cinco se houver algum registro, mesmo revogado. O caminho mais curto por `colaborador_ids` relê a empresa por chave, elevando a cinco ou seis. Uma pré-seleção dos mensais candidatos restringe o custo a uma consulta para os pares cadastrados mais quatro ou cinco por candidato. Isso é custo deduzido do código. Execução em banco [nao verificado]. `app/ponto/services/fechamento.py:1815` · `app/ponto/services/fechamento.py:1842` · `app/folha/export.py:700` · `app/folha/models.py:203`
-
-_3595 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3596 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
