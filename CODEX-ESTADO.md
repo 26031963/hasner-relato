@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 23:35** · publicado em **16/12/2026 23:37** (UTC-3)
+> Ultima resposta processada: **16/12/2026 23:43** · publicado em **16/12/2026 23:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 23:43 · sessao b26368950e34 · PAR-PELO-TURNO · verificador · origem=Code
+
+RESUMO: verde | proximo: seguir com o núcleo no integrador | onde: x_texto_corrigido.md:8 [nao verificado]
+
+**1. Os sete itens cabem no aval e na lei viva.** Os itens 1–3 mantêm a lista fechada. O R8 usa a janela provisória e as duas guardas existentes, preservando o alerta definitivo acima do teto na recusa ou no silêncio. A dobra do 12x36 elegível passa a uma única gravação por **dia julgado**, sob o juiz existente, somando os grupos antes de gravar, inclusive com um par só ou sem janela noturna unida. O item 7 mantém a vigência com a juíza, o `ValueError` na segunda aprovação e a prova concorrente da validade da decisão até a lavra. (`x_texto_corrigido.md:2–4`, `x_texto_corrigido.md:8`, `x_aval.txt:1`, `x_aval_v2.txt:1`, `app/ponto/motor_calculo_v2.py:2036`, `app/ponto/motor_calculo_v2.py:2094`, `app/ponto/motor_calculo_v2.py:3151–3169`, `app/ponto/motor_calculo_v2.py:3392–3396`, `app/ponto/motor_calculo_v2.py:3504–3507`, `app/docs/LEIS.md:115–120`)
+
+**2. Os pontos vermelhos têm destino.** As mudanças de assinatura da 19a2 saem e a escrita por par cede à consolidação do dia no núcleo. No item 4, a guarda e a classificação da folga-feriado 12x36 sem C9 ficam juntas na fila aberta. A sonda aponta zero pessoas com a cláusula ligada nas quatro datas e nos dois sindicatos consultados. Se surgir o caso, sobem os dois trechos ao Ronald. A baixa depende da prova sobre dinheiro exportado e do registro da saída no RELATO e no BACKLOG. Nos itens 5–6, a **fatia 6/6 da própria PAR** dá destino à dobra legada, inclui o 6x1 com geometria 12x36 e os demais caminhos que chegam a `3507`, cobre os dois leitores e deixa o `!` do motor pendente no `lei:` anexado. O caso escrito exige **450 min de dobra, 420 noturnos**. (`x_conferencia_lista_1.md:1`, `x_conferencia_lista_4.md:3–6`, `x_texto_corrigido.md:3–7`, `x_laudo_tres_trechos.md:5`, `x_lei_no_topo.txt:1`, `x_lei_no_topo.txt:6`, `x_lei_no_topo.txt:10`, `CLAUDE.md:233–238`, `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:54–56`)
+
+**3. Nenhum dos ciclos legados dos itens 5–6 entra no núcleo.** O núcleo exige ciclo 12x36, `Motor12x36ComEscala` e versão vigente desde 2026-11. A fatia 2 leva a lei de 23/11 e o C9 de **Partido e Comercial**. A fatia 6/6 cobre a dobra legada, incluindo o Comercial, o 24x48 com motor Plantão e a promoção compartilhada da folga no Partido. Em `x_texto_corrigido.md:6`, alinhe a referência `2/5` a `2/6`, como já consta no BACKLOG anexado. A divergência é de numeração, com o mesmo escopo e destino. (`x_aval_reduz_b.txt:1`, `x_backlog_fatia2.txt:1`, `x_lei_no_topo.txt:5–6`, `x_texto_corrigido.md:6–7`, `app/ponto/motor_calculo_v2.py:904–908`, `app/ponto/services/cartorio.py:162–167`)
+
+O blob do motor da cópia coincide com a origem do patch. (`x_diff_motor_19a2.patch:2`) O commit completo, os registros vivos, o alcance fora da sonda, a existência de dinheiro errado já exportado, a implementação final, a prova em duas transações, os REDs, a matriz, o impacto em 09/11, ruff e mypy ficam [nao verificado]. [nao verificado]
+
+## 16/12 23:41 · sessao e293b48659c7 · PAR-PELO-TURNO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: registrar a dobra legada como fatia numerada da PAR ou encaminhá-la à obra dona já registrada, e seguir com o núcleo | onde: x_texto_corrigido.md:6
+
+- **Itens 1–3 verdes.** A lista de linhas coincide com o aval. O R8 cabe no dicionário da janela e nas duas guardas existentes, com alerta definitivo acima do teto na recusa ou no silêncio. A dobra fica em uma chamada por dia julgado, depois de somar os grupos do mesmo dia, inclusive com um só par ou sem janela noturna unida. Isso resolve as objeções sobre as assinaturas da 19a2 e a escrita por par ou por grupo. `x_texto_corrigido.md:2–4` · `x_aval.txt:1` · `app/ponto/motor_calculo_v2.py:2036,2094,3151–3169,3393–3396,3504–3507` · `app/docs/LEIS.md:115,119–120`
+- **Item 4 verde, com a fila aberta.** A guarda e a classificação têm o mesmo destino. A sonda reporta zero pessoas em quatro datas e dois sindicatos. Se aparecer folga-feriado 12x36 sem C9 com a cláusula ligada, sobem os dois trechos. A baixa exige verificar a ausência de dinheiro errado já exportado e registrar a saída simples no RELATO e no BACKLOG. Essa ausência está [nao verificado]. `x_texto_corrigido.md:5` · `x_lei_no_topo.txt:5` · `x_laudo_tres_trechos.md:5` · `CLAUDE.md:233–238` [nao verificado]
+- **Itens 5 e 6 vermelhos no destino da dobra legada.** A fatia 2/5 está correta e leva somente a lei de 23/11 e o C9 de Partido e Comercial. O núcleo desta volta exige ciclo 12x36, `Motor12x36ComEscala` e versão vigente desde 2026-11. Corrija a expressão “obra própria” e o registro correspondente para identificar uma **fatia numerada da PAR** ou a **obra dona já registrada**, como exige o V2. Inclua expressamente os demais ciclos que chegam à escrita legada de `:3507`, como 6x1 com geometria 12x36. A linha do BACKLOG no anexo enumera Comercial, Plantão e Partido. `x_texto_corrigido.md:6–7` · `x_lei_no_topo.txt:4` · `x_aval_v2.txt:1` · `x_aval_reduz_b.txt:1` · `x_backlog_fatia2.txt:1` · `app/ponto/motor_calculo_v2.py:905–908,3507,4293–4299` · `app/ponto/services/cartorio.py:162–167`
+- **Item 6 verde quanto às linhas e ao motivo do `!`.** O pedido anexado identifica a escrita por par e a exclusão de `periodos_ft` no Comercial, além do caminho do Plantão. O texto inclui os dois leitores e localiza a conta de FT do Partido na promoção compartilhada. O caso escrito exige **450 min de dobra, 420 noturnos**. O trecho anexado documenta o pedido e permite seguir com o núcleo independente. `x_lei_no_topo.txt:1,4` · `x_texto_corrigido.md:7` · `app/ponto/motor_calculo_v2.py:3757–3772,3949,4007,4023,4216` · `app/ponto/calculador/regras.py:440–457` · `app/ponto/services/dia_pago.py:154–160` · `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:54–56`
+- **Item 7 verde no texto.** Seguem a vigência pela juíza, o `ValueError` na segunda aprovação e a garantia da decisão até a lavra. A triagem dos testes precede a rodada. A cópia tem um teste com intercalação por mock. Implementação final, prova em duas transações, REDs, matriz, impacto em 09/11, ruff, mypy e efeito em produção estão [nao verificado]. O blob do motor coincide com a origem do patch. O commit completo e o estado dos registros vivos estão [nao verificado]. `x_texto_corrigido.md:8` · `x_aval_v2.txt:1` · `app/escala/alimentacao.py:284–296` · `app/folha/tests/test_porta_folha.py:58–65` · `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:243–263` · `x_diff_motor_19a2.patch:2`
+
+## 16/12 23:40 · sessao f988913ca1f0 · - · - · origem=Ronald (tmux)
+
+RESUMO: vermelho | proximo: corrigir o destino dos itens 5 e 6 e seguir com o núcleo independente | onde: x_texto_corrigido.md:6
+
+**Itens 1–3 — verdes no texto.** A lista do motor coincide com o aval. O item 2 resolve o R8 nas duas pontas com `not autorizado` e preserva o alerta definitivo acima do teto com recusa ou silêncio. O item 3 resolve a objeção da conferência anterior ao exigir uma única materialização por **dia julgado**, com os grupos do mesmo dia consolidados antes da escrita, sob o juiz existente. O blob do motor coincide com a origem do patch. O SHA completo, a implementação e a execução dos testes estão [nao verificado]. `x_texto_corrigido.md:2–4` · `x_aval.txt:1` · `x_conferencia_lista_2.md:3–5` · `x_diff_motor_19a2.patch:2` · `app/ponto/motor_calculo_v2.py:2036` · `app/ponto/motor_calculo_v2.py:2094` · `app/ponto/motor_calculo_v2.py:3151` · `app/ponto/motor_calculo_v2.py:3507` · `app/docs/LEIS.md:115` · `app/docs/LEIS.md:119`
+
+**Item 4 — destino admitido, com baixa condicionada.** O texto vincula a guarda do motor e a classificação do leitor ao mesmo encaminhamento. Se surgir folga-feriado 12x36 sem C9 com a cláusula ligada, leve ao Ronald os dois sítios e o motivo. A sonda reporta zero pessoas com a cláusula ligada nas quatro datas e nos dois sindicatos consultados. A baixa pela ENTRADA-DE-OBRA exige também ausência de dinheiro errado já exportado. Essa condição, o alcance fora da sonda e os registros no RELATO e no BACKLOG estão [nao verificado]. `x_texto_corrigido.md:5` · `x_laudo_tres_trechos.md:3–5` · `CLAUDE.md:233–238` · `app/ponto/motor_calculo_v2.py:1792` · `app/ponto/calculador/regras.py:425`
+
+**Item 5 — vermelho em `x_texto_corrigido.md:6`.** Restrinja o destino já avalizado na fatia 2/5 à aplicação da lei de 23/11 e do C9 a **Partido e Comercial**. O 24x48 com motor Plantão e os demais caminhos legados precisam de destino expresso em fatia da própria PAR ou em obra dona já registrada. Todos os caminhos legados citados nos itens 5 e 6 ficam fora do núcleo. O núcleo exige ciclo 12x36, `Motor12x36ComEscala` e a versão vigente desde 2026-11. `x_aval_reduz_b.txt:1` · `x_backlog_fatia2.txt:1` · `x_aval_v2.txt:1` · `app/ponto/motor_calculo_v2.py:905` · `app/ponto/motor_calculo_v2.py:4216` · `app/ponto/services/cartorio.py:162–167`
+
+**Item 6 — vermelho em `x_texto_corrigido.md:7`.** Dê à **dobra legada** um destino expresso pelo V2. A fatia 2/5 já registrada cobre a extensão de 23/11 e do C9. No `lei:` do topo do RELATO, discrimine o pedido de `!` do Comercial em `:3949` e nos pontos de consolidação de `periodos_ft` em `:4007` e `:4023`, preservando a base semanal. Registre também o caminho do Plantão de `:4216` a `:3507` e o do Partido, cuja conta de folga-feriado nasce na promoção compartilhada, enquanto `:3772` recebe os períodos regulares. Mantenha os dois leitores no encaminhamento, pois `regras.py:440–457` deriva a noturna e `dia_pago.py:154–160` refaz a conta sem C9. O teste escrito confirma o gabarito de **450 min de dobra, 420 noturnos**. O registro efetivo no RELATO e pagamento duplicado em produção estão [nao verificado]. `x_aval.txt:1` · `x_aval_v2.txt:1` · `x_backlog_fatia2.txt:1` · `app/ponto/motor_calculo_v2.py:3507` · `app/ponto/motor_calculo_v2.py:3757–3772` · `app/ponto/motor_calculo_v2.py:3949` · `app/ponto/motor_calculo_v2.py:4007–4035` · `app/ponto/motor_calculo_v2.py:4216` · `app/ponto/calculador/regras.py:440` · `app/ponto/services/dia_pago.py:154` · `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:54–56`
+
+**Item 7 — verde no texto.** O núcleo independente pode seguir com a vigência pela juíza, o `ValueError` na segunda aprovação e a garantia da decisão até a lavra. A triagem dos testes precede a rodada. A cópia tem teste com intercalação por mock. A prova em duas transações, a matriz, o impacto em 09 e 11, ruff e mypy estão [nao verificado]. `x_texto_corrigido.md:8` · `x_aval_v2.txt:1` · `app/escala/alimentacao.py:284–296` · `app/folha/tests/test_porta_folha.py:58–65` · `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:243–263`
 
 ## 16/12 23:35 · sessao 66be984e03d3 · PAR-PELO-TURNO · verificador · origem=Code
 
@@ -877,53 +913,4 @@ O aval responde diretamente: **sob a trava, a segunda aprovação volta a levant
 
 A comparação própria, a guarda da regravação e a janela provisória já aparecem em voltas anteriores. Isso prova **persistência no código**. O histórico também registra uma tentativa anterior encerrada por devoluções recorrentes de pausa/intra. Para a v6.18, a repetição da **mesma falha causal já diagnosticada** na volta integrada seguinte, ou uma cura que quebre outra invariante antes satisfeita, está [nao verificado]. O dado disponível sustenta devolver a divergência de escopo ao Ronald e aplicar a regra já escrita de uma materialização. `599f31bef/app/ponto/services/fechamento.py:329` · `7b1c25fb4/app/ponto/motor_calculo_v2.py:3172` · `ea7f08a32/app/ponto/motor_calculo_v2.py:3395` · `app/docs/PROMPTS.md:3728` · `x_triagem.md:17` · `x_aval.txt:1`
 
-## 16/12 23:08 · sessao 508da40230a3 · O10-D-PERMUTA-RECIPROCA · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 5 | proximo: preservar os motivos da recusa e fechar a corrida com férias | onde: app/ponto/portas/celula.py:1175
-
-**BLOQUEIA**
-
-1. **A ausência viva passou a esconder outros motivos.** Com cartas válidas, ausência e vínculo vencido, competência lavrada ou empresa diferente, a base informava esse impedimento. Com ausência e dia cedido sem plantão, a base acumulava os dois avisos. A j7 devolve só o aviso de ausência. Todo caminho que consultava ausência continua consultando. Data igual e cartas inválidas continuam saindo antes. `x_diff_j7.patch:40`, `app/ponto/portas/celula.py:1131`, `app/ponto/portas/celula.py:1163`, `app/ponto/portas/celula.py:1175`, `app/ponto/portas/celula.py:1201`
-2. **A j7 amplia a janela de corrida com férias.** O atestado do DP usa a mesma trava dos donos. O agendamento de férias trava o período aquisitivo, e o espelho pula a trava do colaborador. Férias futuras podem confirmar entre a consulta nova e o ponto onde a base consultava. As trocas seguem sem reler a ausência. Execução concorrente em banco [nao verificado]. `app/ponto/views.py:2638`, `app/ponto/services/ausencia.py:442`, `app/ferias/views.py:315`, `app/ferias/services.py:498`, `app/ponto/services/ausencia.py:1574`, `app/ponto/services/cartorio.py:2415`, `x_diff_j7.patch:40`, `app/ponto/portas/celula.py:1211`
-
-**J6 fechado na origem.** Por leitura, uma `suspensao` de 02 a 05/11 cobre os dias 03 e 04. Para A e B, isso alcança A cede, A assume, B cede e B assume. Os três estados vivos recusam antes da trilha e do `igual`, sem escrita. Rejeitada fica fora da consulta. `app/ponto/models.py:675`, `app/ponto/turnos.py:2972`, `app/ponto/services/ausencia.py:1030`, `app/ponto/portas/celula.py:993`, `app/ponto/portas/celula.py:1174`
-
-**Mutantes.** O recorte registra seis falhas no RED da j7, J5.1–3 nos testes de porta pública, DNA/reedição e upload, e M1–M9 nos testes das regras indicadas. M10 atinge os testes de trilha, com duas falhas e um erro. A asserção exata de cada morte, o traceback de M10 e o vínculo da execução ao hash completo ficam [nao verificado]. `x_red.txt:1`, `x_red.txt:2`, `x_red.txt:8`, `x_red.txt:10`, `x_red.txt:14`, `app/ponto/tests/test_carta_permuta.py:42`
-
-**FILA**
-
-1. O selo de ordem diz cobrir as guardas, mas só intercepta `_barreiras_da_permuta`. Passaria com a nova consulta antes das travas. `app/ponto/tests/test_o10d_permuta_reciproca.py:516`, `app/ponto/tests/test_o10d_permuta_reciproca.py:539`
-2. Rollback externo pode deixar o upload da carta. Chamador em produção [nao verificado]. `app/ponto/portas/carta_permuta.py:24`
-3. Regeneração sem cobrança viva pode gravar sobre célula editada após ler `origem='gerada'`. Ocorrência [nao verificado]. `app/ponto/portas/celula.py:267`, `app/ponto/portas/celula.py:346`
-4. P1 cobre o callback da troca. A edição avulsa segue sem esse selo. `app/colaboradores/tests/test_feriado_matriz_p1.py:205`, `app/ponto/portas/celula.py:770`
-5. O BACKLOG ainda diz `d1=d2 aceito` e omite a tela como fatia 2. `app/docs/BACKLOG.md:2780`, `x_aval_v2.txt:2`, `x_aval_v2.txt:4`
-
-A conferência foi estática. Duas janelas de leitura excederam o limite pedido. [nao verificado]
-
-## 16/12 23:05 · sessao a05fdb8ae319 · ORFAOS-DOS-CENSOS-DE-HOST · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 2 | proximo: atualizar a documentação do gate | onde: app/docs/JUIZES.md:118
-
-**BLOQUEIA — 0**
-
-- O bloqueio da c1 fechou. Antes da recusa e antes do veredito, os testes exigem pai vivo, guarda ativa pelo juiz e exatamente uma recusa do próprio pai na trilha. O mutante libera o gate sem gravar essa trilha. Os dois testes falharam na nova asserção, com a mensagem dela. `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:69`, `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:199`, `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:216`, `x_relatorio_c3.md:13`, `x_red.txt:8`, `x_red.txt:10`
-- A candidata passou 41 testes e a volta inteira passou 20.296, segundo o anexo. A docstring descreve a retenção inicial e os dois desfechos. `x_red.txt:2`, `x_red.txt:17`, `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:12`
-
-**FILA — 2**
-
-1. `JUIZES.md` ainda cita o contador removido. A abertura da docstring também pode nomear a função que o gate chama diretamente, `perguntas_que_seguram_csf`. `app/docs/JUIZES.md:118`, `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:3`, `app/chamados/models.py:741`
-2. O censo marcou **2 → 0** órfãos sem dono, restaurando as duas definições em memória para medir o antes. O selo completo ainda reprovaria pelos dois falsos escritores de `_vivas_entre`, ante a base de zero. `bin/esmeril_chamado_censo.py:191`, `bin/esmeril_chamado_censo_de_hoje.txt:2`, `bin/tests/test_esmeril_chamado_censo.sh:50`, `app/chamados/models.py:383`, `app/chamados/models.py:398`
-
-Hash da cópia, execução de M1/M2 e texto literal da troca no relato c1 [nao verificado].
-
-## 16/12 23:04 · sessao 0aabf8d41318 · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: identificar a marca vigente que vincula o aceite RED-CERTO ao SHA e à volta, ou autorizar esse vínculo na marca V6 da sessão | onde: app/docs/PROMPTS.md:3225
-
-**Decisão 6.** O formato obrigatório do aceite registra obra, teste e resultado. Duas voltas da mesma obra que exercitem o mesmo teste podem produzir a mesma linha de aceite. O exemplo arquivado que cita um commit o faz em texto livre e com SHA abreviado. A marca V6 que a colheita valida identifica obra, caminho e minuto do recibo. Falta uma publicação da sessão que permita ao juiz distinguir o aceite da volta atual de um aceite anterior. (`app/docs/PROMPTS.md:3224–3225`, `app/docs/RELATO-ARQUIVO.md:57278`, `bin/rc_sem_colher.py:190–198`, `bin/colher_rc.py:94–107`)
-
-**O vínculo do término cabe no escopo.** O titular envia `PID <n>` e depois `RC <n>`, com término por sinal representado por `128 + sinal`. O leitor destacado já sobrevive ao `--uma-vez` e hoje descarta esse RC. Esse leitor pode registrar o fim e a identidade do recibo pela trilha existente. O registro comprova o término para o relógio compartilhado pela ACORDA, pela colheita e pela espera. O aceite do motivo do RED e dos mutantes é um ato da sessão. (`bin/codex_admissao.py:135–136`, `bin/codex_admissao.py:303–308`, `bin/acorda.py:195–212`, `bin/acorda.py:232–245`, `bin/colher_rc.py:104–113`, `bin/disjuntor.py:3929–3932`, `app/docs/PROMPTS.md:3225`)
-
-Parei antes de editar conforme a regra de escopo. A atualização de `colher_rc.py` ficou pendente da validação compartilhada da leitura de triagem. A porta já publica o candidato e a marca V6 sob `lanca.lock`. Cura, REDs, mutantes, suíte, disparo real em mão única e medição posterior [nao verificado]. (`bin/colher_rc.py:137–168`)
-
-_3463 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3466 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
