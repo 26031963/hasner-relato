@@ -9199,6 +9199,18 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 15:54 a regua quase nao roda (ultimo carimbo 29/11): a medicao viva dos dois selos entra tambem no lancador de pouso, na raiz viva
 - 15:54 PUXADA SELOS-DE-HOST-VERMELHOS-NO-MAIN -> Codex construtor n2 (o atalho JA VERDE volta para antes do laco dos selos)
 - 15:55 colhido O317 construtor_b2/r.rc (15:55 rc=0): a REGEN publica a chave que lavrou e so ela perde o pedido repetido, 5 arquivos e 7 testes; commit cdf7ef1f1
+- 16:01 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_n2/r.rc (15:59 rc=0): commit 2260bf94b na copia; os dois selos verdes e os sete mutantes caem; verificador Codex no ar
+- 16:02 colhido BO-PILULA-DISSONANTE-FALLBACK inteira_j1/r.rc (16:00 rc=0): inteira verde, 20.439 testes; pouso_j1 no ar, mao dupla, sem migrate
+- 16:03 colhido BO-PILULA-DISSONANTE-FALLBACK pouso_j1/r.rc (16:02 rc=0): MARCO BO-PILULA + CAL-RODAPE no ar em 654962a5d, sem migrate, tres cascas recarregadas, health 200, 0 erro de import
+- 16:03 superado A4-HISTORICO-UMA-ESPERA inteira_k1: a main andou para 654962a5d; juncao e inteira refeitas como k2 (PRE-APROVADO-AMPLIA a)
+- 16:04 A4-HISTORICO-UMA-ESPERA: ensaio k2 b62cbc5cd, arvore 7ca7930e3 = merge de 9b52297b5 sobre 654962a5d; inteira_k2 e opus final k2 no ar
+- 16:04 superado A4-HISTORICO-UMA-ESPERA inteira_k1/r.rc (16:04 rc=71): cancelada por mim na fila, trocada pela inteira_k2
+- 16:05 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_n2/r.rc (16:03 rc=0): bloqueia 4, fila 1; os quatro procedem, com a corrida de duas reguas na fila por ser anterior; DESPACHO n3 -> Codex construtor
+- 16:05 superado A4-HISTORICO-UMA-ESPERA inteira_k2/r.rc (16:04 rc=125): pistas cheias, caiu na VM sem .env; a k2 tenta de novo a cada 2 min
+- 16:05 colhido RECALCULO-APAGA-APROVACAO volta_c1/r.rc (16:02 rc=1): 20 falhas e 7 erros na volta inteira; triagem antes da c2
+- 16:05 superado RECALCULO-APAGA-APROVACAO verif_c1/r.rc (16:02 rc=3): nao abriu, volta vermelha
+- 16:05 superado RECALCULO-APAGA-APROVACAO inteira_c1/r.rc (16:02 rc=3): nao rodou, volta vermelha
+- 16:05 DESPACHO RECALCULO-APAGA-APROVACAO: c2 -> Codex construtor; os 27 vermelhos apontam para dubles do mensal sem pk em quatro arquivos de teste, producao nao muda
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.

@@ -1,7 +1,162 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 15:55** · publicado em **17/12/2026 15:58** (UTC-3)
+> Ultima resposta processada: **17/12/2026 16:03** · publicado em **17/12/2026 16:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 16:03 · sessao f5f8badf2d2b · SELOS-DE-HOST-VERMELHOS-NO-MAIN · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 1 | proximo: exigir as duas medições e impedir carimbo OK após vermelho | onde: bin/regua.sh:88
+
+**BLOQUEIA**
+
+1. **Uma medição pode sumir.** Com carimbo `OK`, retirar só a declaração do selo de publicação deixa o ensaio satisfazer `_n_vivos > 0`. A régua pode sair `JA VERDE` sem medir publicação. O teste de lista vazia retira as duas declarações juntas. `bin/regua.sh:88–128` `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:168–174`
+2. **O `OK` pode sobreviver ao vermelho.** Se a abertura do carimbo para escrita falhar, a régua sai com `1` e o `OK` anterior pode continuar legível. Em paralelo, uma régua cuja medição passou antes pode terminar a suite depois do vermelho da outra e sobrescrever `FALHOU` com `OK`. O pre-push pode aceitar esse carimbo. `bin/regua.sh:106–135` `bin/regua.sh:227–239` `bin/pre-push.sh:65–70`
+3. **Erro no juiz do catálogo pode virar verde.** Com catálogo preenchido e erro no `grep` de `_proibidos` antes de produzir saída, `|| true` engole o erro, a contagem fica zero e `--viva` aprova. `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:40` `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:185–200`
+4. **A medição de publicação escreve no container vivo.** A exigência de só ler falha. A coleta copia o script para `saas_core` e grava o JSON de nomes em caminho fixo, agora também nas chamadas que saem `JA VERDE`. `x_2_brief.md:19` `bin/tests/test_publicacao_sem_nome.sh:118–131` `bin/regua.sh:85–128`
+
+**Conferido.** Sem argumento, ambos avisam que a parte viva ficou sem medição e exercitam o próprio juiz com sintéticos locais e dublês. O x_4 registra os dois verdes e os sete mutantes reprovados. `--viva` mantém o catálogo de `saas_db` e a varredura dos rastreados públicos com nomes de Juliani. Falha ou vazio na coleta barra, com a exceção do juiz acima. A ordem é espera → viva → `JA VERDE` → trava → laço. A declaração distingue rc 1 de erro e zero declarações barra. `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:59–84,185–202,243–254` `bin/tests/test_publicacao_sem_nome.sh:60–106,124–184,188–220` `bin/regua.sh:70–175` `x_4_red.txt:1–24`
+
+**FILA 1.** Conferir o lançador efetivo do pouso **[nao verificado]**. Qualquer chamada antiga sem argumento na raiz passa a julgar só a candidata. A bateria na jaula já usa esse modo, inclusive no caminho de pouso do wrapper. O pre-push consulta o carimbo e pode rodar Django. O deploy cobra sombra e reciclagem. Esses caminhos não fazem a medição viva dos dois selos. Os moldes de fatia e autocura chamam a régua e consultam o carimbo antes do push. Execução na jaula, contraprovas novas e estado de produção **[nao verificado]**. `bin/suite_impacto_host.sh:24,68` `bin/volta_intermediaria.sh:74–78` `bin/pre-push.sh:52–70,159–186` `bin/deploy.sh:144,284` `bin/molde_fatia/cadeia.sh:70–72` `bin/molde_autocura/cadeia.sh:67–69` `app/docs/RELATO.md:8918`
+
+## 17/12 15:59 · sessao 6324ae8e0ea3 · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
+
+RESUMO: verde | proximo: conferir o diff | onde: bin/regua.sh:84
+
+A régua agora roda o selo de espera por processo, mede os selos na raiz viva com `--viva` e só então consulta o carimbo. Com carimbo verde, sai em `JA VERDE` antes da trava e do laço. Sem carimbo, pede a trava e roda o laço depois da medição. Se um selo vivo falhar, a régua grava `FALHOU` e barra a execução mesmo com carimbo verde. [bin/regua.sh:70](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-155430/bin/regua.sh:70) [bin/regua.sh:84](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-155430/bin/regua.sh:84) [bin/regua.sh:110](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-155430/bin/regua.sh:110) [bin/regua.sh:118](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-155430/bin/regua.sh:118) [bin/regua.sh:173](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-155430/bin/regua.sh:173) [nao verificado]
+
+Os dois selos imprimem `medicao viva: nao medida aqui; quem mede e a raiz viva, com --viva (regua e pouso)` quando chamados sem argumento. Nos dublês, renomeei `docker.log` para `docker-chamadas` para que o teste escreva em um caminho que o Git não ignora. [ensaio:202](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-155430/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:202) [publicação:184](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-155430/bin/tests/test_publicacao_sem_nome.sh:184) [ensaio:72](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-155430/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:72) [publicação:90](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-155430/bin/tests/test_publicacao_sem_nome.sh:90) [nao verificado]
+
+Com dublês locais, o teste da régua deu rc 1 com a ordem da base e os dois selos deram rc 0 com a cura. Os sete diffs abaixo passaram por `git apply --check`, foram aplicados separadamente sobre a cura e deram rc 1 nos casos indicados. A suíte completa, a medição em produção e a certificação pelo Code e pelo opus ficam **[nao verificado]**. [ensaio:119](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-155430/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:119) [ensaio:154](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-155430/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:154) [publicação:93](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-155430/bin/tests/test_publicacao_sem_nome.sh:93) [nao verificado]
+
+### Mutantes independentes
+
+**1. Ensaio entra na medição viva sem argumento.** Cai o caso da candidata com Docker indisponível. O dublê registra uma chamada a Docker e o selo devolve rc 1 onde se esperava rc 0. [ensaio:74](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-155430/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:74)
+
+```diff
+--- a/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh
++++ b/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh
+@@ -182,5 +182,5 @@
+ 
+ # --- 1. o MUNDO: o cluster de prod nao hospeda banco de ensaio
+-if [ "$modo" = viva ]; then
++if true; then
+   if ! _lista="$(docker exec "$PG_PROD" psql -U saas_user -d postgres -Atc 'select datname from pg_database' 2>/dev/null)" \
+      || ! grep -q '[^[:space:]]' <<< "$_lista"; then
+```
+
+**2. Publicação entra na coleta viva sem argumento.** Cai o caso da candidata com coleta indisponível. O dublê registra uma chamada a Docker e o selo devolve rc 1 onde se esperava rc 0. [publicação:93](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-155430/bin/tests/test_publicacao_sem_nome.sh:93)
+
+```diff
+--- a/bin/tests/test_publicacao_sem_nome.sh
++++ b/bin/tests/test_publicacao_sem_nome.sh
+@@ -112,5 +112,5 @@
+ fi
+ 
+-if [ "$modo" = viva ]; then
++if true; then
+   DEST="${DEST_RELATO:-/home/ronald/hasner-relato}"
+   TMP=$(mktemp -d) || exit 1
+```
+
+**3. Catálogo com `juliani_ref_x` deixa de barrar.** Cai o caso `--viva` que exige rc 1 ao encontrar esse banco. A chamada mutada devolve rc 0. [ensaio:79](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-155430/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:79)
+
+```diff
+--- a/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh
++++ b/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh
+@@ -195,5 +195,5 @@
+     echo "     cura: bin/sombra_db.sh + bin/sombra.sh --refazer (sombra NOVA provada) e so depois"
+     echo "           docker exec $PG_PROD dropdb -U saas_user --force <banco>"
+-    exit 1
++    :
+   fi
+   echo "test_ensaio_fora_do_postgres_de_prod: OK -- medicao viva: ensaio fora do cluster do cliente"
+```
+
+**4. O `HOST` literal vira `saas_db`.** Cai o caso 3 da candidata, que exige `HOST=sombra_db`. [ensaio:83](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-155430/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:83)
+
+```diff
+--- a/app/config/settings/sombra.py
++++ b/app/config/settings/sombra.py
+@@ -45,5 +45,5 @@
+ # bin/recursos.sh), e este e o UNICO sitio onde o host do banco de ensaio mora: os
+ # seis `docker run` de ensaio da casa migram por aqui, sem flag nova em nenhum.
+-HOST_DO_BANCO = 'sombra_db'
++HOST_DO_BANCO = 'saas_db'
+ 
+ DATABASES['default']['NAME'] = NOME_DO_BANCO  # noqa: F405
+```
+
+**5. O juiz perde a detecção de CPF.** Cai o caso sintético `cpf` com `cpf=False(esperado True)`. [publicação:200](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-155430/bin/tests/test_publicacao_sem_nome.sh:200)
+
+```diff
+--- a/bin/nome_no_texto.py
++++ b/bin/nome_no_texto.py
+@@ -220,5 +220,3 @@
+             fora.append('%sTOKEN_DE_NOME (%d letras, forma %s)'
+                         % (pre, len(token), 'CAIXA ALTA' if alta else 'nao-minuscula'))
+-    for m in CPF.finditer(texto):
+-        fora.append('%sCPF %s' % (pre, m.group(0)))
+     return fora
+```
+
+**6. A régua perde a chamada com `--viva`.** Caem os casos com e sem carimbo porque faltam as duas chamadas vivas. Também caem os casos de falha viva com carimbo verde, pois a régua chega ao atalho e devolve rc 0. [ensaio:130](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-155430/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:130) [ensaio:150](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-155430/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:150) [ensaio:161](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-155430/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:161) [nao verificado]
+
+```diff
+--- a/bin/regua.sh
++++ b/bin/regua.sh
+@@ -89,5 +89,5 @@
+     [ -f "$_selo" ] || continue
+     if grep -Fxq '# SELO_HOST_VIVA' "$_selo"; then
+-      if ! _SAIDA_SELO="$(bash "$_selo" --viva 2>&1)"; then
++      if ! _SAIDA_SELO="$(true)"; then
+         echo "REGUA VERMELHA: selo de host $(basename "$_selo") -- medicao viva falhou, suite nem rodou." [nao verificado]
+         echo "$_SAIDA_SELO" | sed 's/^/   /'
+```
+
+**7. O atalho volta para depois do laço.** Cai o caso com carimbo verde. Depois das duas chamadas vivas, o dublê registra a trava e as duas chamadas da candidata antes de `JA VERDE`. [ensaio:119](/home/ronald/wt-codex-selos-de-host-vermelhos-no-main-155430/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:119) [nao verificado]
+
+```diff
+--- a/bin/regua.sh
++++ b/bin/regua.sh
+@@ -116,18 +116,4 @@
+ fi
+ 
+-# O carimbo verde dispensa a trava e a bateria depois da medicao viva. [nao verificado]
+-if [ -f "$STAMP" ] && [ "$FORCE" != "--force" ]; then
+-  . "$STAMP"
+-  if [ "$FP" = "${REGUA_FP:-}" ] && [ "${REGUA_STATUS:-}" = "OK" ]; then
+-    AGORA=$(date +%s)
+-    MIN=$(( (AGORA - ${REGUA_EPOCH:-0}) / 60 ))
+-    echo "JA VERDE — nada mudou no codigo desde a ultima regua." [nao verificado]
+-    echo "  quando: $REGUA_QUANDO (ha ${MIN} min)"
+-    echo "  resultado: $REGUA_RESUMO"
+-    echo "  (use --force para rodar mesmo assim)"
+-    exit 0
+-  fi
+-fi
+-
+ exec 9>"$LOCK"
+ # LICAO-PGREP: a cadeia que ja segura esta trava (do cp ao deploy) exporta REGUA_TRAVA_HERDADA=1 e a regua dela [nao verificado]
+@@ -179,4 +165,18 @@
+   fi
+ done
++
++# O carimbo verde dispensa a trava e a bateria depois da medicao viva. [nao verificado]
++if [ -f "$STAMP" ] && [ "$FORCE" != "--force" ]; then
++  . "$STAMP"
++  if [ "$FP" = "${REGUA_FP:-}" ] && [ "${REGUA_STATUS:-}" = "OK" ]; then
++    AGORA=$(date +%s)
++    MIN=$(( (AGORA - ${REGUA_EPOCH:-0}) / 60 ))
++    echo "JA VERDE — nada mudou no codigo desde a ultima regua." [nao verificado]
++    echo "  quando: $REGUA_QUANDO (ha ${MIN} min)"
++    echo "  resultado: $REGUA_RESUMO"
++    echo "  (use --force para rodar mesmo assim)"
++    exit 0
++  fi
++fi
+ 
+ if ! "$(dirname "${BASH_SOURCE[0]}")/node_check.sh"; then
+```
 
 ## 17/12 15:55 · sessao be8a3c88c7c8 · O317 · construtor · origem=Code
 
@@ -1243,151 +1398,4 @@ RESUMO: bloqueia 2 | fila 2 | proximo: cobrir pela rota a falha da partição e 
 1. Com cálculo vivo positivo e sem lavra, o título termina em “atualizado” sem idade. O teste confere apenas o trecho anterior. `app/core/context_processors.py:124`, `app/templates/base.html:175`, `app/chamados/tests/test_badge_topo_coerente.py:85`
 2. `app/msg_construtor_c1.txt`, pedido no brief, está ausente na cópia. `x_2_brief.md:32`
 
-## 17/12 15:25 · sessao 9af36d6d68f7 · PAUTA-09-TERCEIRO-LADO · construtor · origem=Code
-
-A B7 agora pede o devido em memória para a 09 guardada. O comando conta e identifica quem ficou sem apuração, segue para a próxima pessoa e propaga falhas técnicas antes da escrita. [Comando](/home/ronald/wt-codex-pauta-09-terceiro-lado-152011/app/pautas/management/commands/pauta_pago_x_devido_exportada.py:125)
-
-O teste via `call_command` cobra `123 → 0`, `com_diferenca=1`, a Pauta para o DP e a igualdade de todos os campos de `FechamentoMensal` e `DiaPago` após dry e escrita. [Teste da 09](/home/ronald/wt-codex-pauta-09-terceiro-lado-152011/app/pautas/tests/test_pauta_pago_x_devido_exportada.py:103) [nao verificado]
-
-Os quatro mutantes passaram individualmente em `git apply --check`. Eles omitem `calcular_devido`, contam a ausência como `sem_movimento`, suprimem a identificação e o motivo, ou omitem `propagar_falha`. A execução do RED, dos mutantes e da suíte fica com o Code [nao verificado]. [r.md](/home/ronald/wt-codex-pauta-09-terceiro-lado-152011/app/r.md:15) [nao verificado]
-
-## 17/12 15:22 · sessao 552e0088908b · O317 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar C1–C6 com commit real e conferir os mutantes | onde: app/chamados/tests/test_o317_b1_lavra_unica.py:141
-
-Diff pronto na cópia. O lote compartilha a chave `(empresa, colaborador, mês, ano)` entre a REGEN e os eventos pós-commit. A REGEN registra a chave quando o escritor confirma a lavra. Os eventos ainda podem lavrar as demais chaves, inclusive a competência vizinha. Cada ato tem seu próprio conjunto e o rollback descarta os callbacks que o capturaram. [passivo_validado.py](/home/ronald/wt-codex-o317-144755/app/chamados/services/passivo_validado.py:442) · [regen_exportada.py](/home/ronald/wt-codex-o317-144755/app/ponto/portas/regen_exportada.py:269) · [fechamento.py](/home/ronald/wt-codex-o317-144755/app/ponto/services/fechamento.py:2150) [nao verificado]
-
-Escrevi C1–C6 antes da cura. A tentativa de RED na base parou no import de `django.core`, antes de abrir o banco. Os testes contam `UPDATE` de cifras e gravações de `DiaPago motor`. C6 mede as escritas das duas conexões. Sintaxe, espaços e `git apply --check` dos seis blocos abaixo passaram. RED funcional, suíte e morte dos mutantes [nao verificado]. [manage.py](/home/ronald/wt-codex-o317-144755/app/manage.py:11) · [contagem das lavras](/home/ronald/wt-codex-o317-144755/app/chamados/tests/test_o317_b1_lavra_unica.py:98) · [C6](/home/ronald/wt-codex-o317-144755/app/chamados/tests/test_o317_b1_lavra_unica.py:252) [nao verificado]
-
-LEI-AKITA padrao=Single Writer Principle · [GLOSSÁRIO](/home/ronald/wt-codex-o317-144755/app/docs/GLOSSARIO.md:12)
-
-**Mutantes independentes, aplicáveis sobre a cura a partir da raiz do repositório**
-
-**(a) Retira a supressão.** C1 e C6 devem acusar a repetição após a REGEN, e C2 deve acusar a repetição entre batidas do grupo livre [nao verificado]. [C1 e C2](/home/ronald/wt-codex-o317-144755/app/chamados/tests/test_o317_b1_lavra_unica.py:141) · [C6](/home/ronald/wt-codex-o317-144755/app/chamados/tests/test_o317_b1_lavra_unica.py:252)
-
-```diff
-diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -2214,8 +2214,6 @@
-                         continue
-                     if lavras_do_ato is not None:
-                         chave_do_ato = (atual.empresa_id, colaborador_id, _m, _a)
--                        if chave_do_ato in lavras_do_ato:
--                            continue
-                     opcoes = {'pautas_dp': pautas_do_evento} if serializar or pautas_dp is not None else {}
-                     processados = recalcular_fechamento_mes(
-                         _m, _a, colaborador_ids=[colaborador_id], motivo_exportada=motivo, **opcoes)
-```
-
-**(b) Retira mês e ano da chave.** C5 deve acusar a falta da lavra vizinha [nao verificado]. [C5](/home/ronald/wt-codex-o317-144755/app/chamados/tests/test_o317_b1_lavra_unica.py:234)
-
-```diff
-diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -2213,7 +2213,7 @@
-                     if chave in competencias:
-                         continue
-                     if lavras_do_ato is not None:
--                        chave_do_ato = (atual.empresa_id, colaborador_id, _m, _a)
-+                        chave_do_ato = (atual.empresa_id, colaborador_id)
-                         if chave_do_ato in lavras_do_ato:
-                             continue
-                     opcoes = {'pautas_dp': pautas_do_evento} if serializar or pautas_dp is not None else {}
-diff --git a/app/ponto/portas/regen_exportada.py b/app/ponto/portas/regen_exportada.py
---- a/app/ponto/portas/regen_exportada.py
-+++ b/app/ponto/portas/regen_exportada.py
-@@ -313,7 +313,7 @@
-                                     'sem_cobertura': [_x.isoformat() for _x in _sem_cobertura],
-                                     'ambiguos': [_x.isoformat() for _x in _ambiguos]})
-     if lavras_do_ato is not None and lavrados:
--        lavras_do_ato.add((colaborador.empresa_id, colaborador.pk, mes, ano))
-+        lavras_do_ato.add((colaborador.empresa_id, colaborador.pk))
-     logger.warning('REGEN-EM-EXPORTADA colab=%s competencia=%02d/%s celulas=%s hash %s -> %s campos=%s '
-                    'autor=%s motivo=%s', colaborador.pk, mes, ano, _n, _h_antes, _h_depois, _mudaram,
-                    getattr(autor, 'username', '?'), motivo[:120])
-```
-
-**(c) Guarda a supressão na conexão e só a limpa no commit.** C4 deve acusar a falta de lavra no novo ato livre após o rollback [nao verificado]. [C4 rollback](/home/ronald/wt-codex-o317-144755/app/chamados/tests/test_o317_b1_lavra_unica.py:192) [nao verificado]
-
-```diff
-diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -2151,12 +2151,16 @@
-     """Os eventos do lote capturam as lavras da REGEN e dos callbacks do mesmo ato."""
-     # Cada atomic do lote tem seu conjunto. Um rollback descarta os callbacks
-     # que o capturaram, e o próximo ato cria seu próprio conjunto.
--    lavradas = set()
-+    from django.db import transaction
-+
-+    conexao = transaction.get_connection()
-+    lavradas = conexao.__dict__.setdefault('_lavras_pendentes_o317', set())
-     marca = _LAVRAS_DO_ATO.set((colaborador_id, lavradas))
-     try:
-         yield lavradas
-     finally:
-         _LAVRAS_DO_ATO.reset(marca)
-+        transaction.on_commit(lavradas.clear)
- 
- 
- def recalcular_por_evento(colaborador, quando, *, motivo, dias_da_jornada=None,
-```
-
-**(d) Usa o predicado de `mudou` para decidir a supressão.** C1 com hashes iguais deve acusar a segunda lavra [nao verificado]. [C1 com hash igual](/home/ronald/wt-codex-o317-144755/app/chamados/tests/test_o317_b1_lavra_unica.py:292)
-
-```diff
-diff --git a/app/ponto/portas/regen_exportada.py b/app/ponto/portas/regen_exportada.py
---- a/app/ponto/portas/regen_exportada.py
-+++ b/app/ponto/portas/regen_exportada.py
-@@ -312,7 +312,7 @@
-                                     'vinculos': [[_e.pk, _a.isoformat(), _z.isoformat()] for _e, _a, _z in _plano],
-                                     'sem_cobertura': [_x.isoformat() for _x in _sem_cobertura],
-                                     'ambiguos': [_x.isoformat() for _x in _ambiguos]})
--    if lavras_do_ato is not None and lavrados:
-+    if lavras_do_ato is not None and _h_antes != _h_depois:
-         lavras_do_ato.add((colaborador.empresa_id, colaborador.pk, mes, ano))
-     logger.warning('REGEN-EM-EXPORTADA colab=%s competencia=%02d/%s celulas=%s hash %s -> %s campos=%s '
-                    'autor=%s motivo=%s', colaborador.pk, mes, ano, _n, _h_antes, _h_depois, _mudaram,
-```
-
-**(e) Suprime só por ter passado pela REGEN.** C1 com retorno de zero lavras da REGEN deve acusar a falta da lavra pelo evento [nao verificado]. [C1 sem lavra da REGEN](/home/ronald/wt-codex-o317-144755/app/chamados/tests/test_o317_b1_lavra_unica.py:300)
-
-```diff
-diff --git a/app/ponto/portas/regen_exportada.py b/app/ponto/portas/regen_exportada.py
---- a/app/ponto/portas/regen_exportada.py
-+++ b/app/ponto/portas/regen_exportada.py
-@@ -312,7 +312,7 @@
-                                     'vinculos': [[_e.pk, _a.isoformat(), _z.isoformat()] for _e, _a, _z in _plano],
-                                     'sem_cobertura': [_x.isoformat() for _x in _sem_cobertura],
-                                     'ambiguos': [_x.isoformat() for _x in _ambiguos]})
--    if lavras_do_ato is not None and lavrados:
-+    if lavras_do_ato is not None:
-         lavras_do_ato.add((colaborador.empresa_id, colaborador.pk, mes, ano))
-     logger.warning('REGEN-EM-EXPORTADA colab=%s competencia=%02d/%s celulas=%s hash %s -> %s campos=%s '
-                    'autor=%s motivo=%s', colaborador.pk, mes, ano, _n, _h_antes, _h_depois, _mudaram,
-```
-
-**(f) Converte recusa da REGEN em retorno normal.** C4 deve acusar o plantio que escapou do rollback do par [nao verificado]. [C4 recusa](/home/ronald/wt-codex-o317-144755/app/chamados/tests/test_o317_b1_lavra_unica.py:215)
-
-```diff
-diff --git a/app/chamados/services/passivo_validado.py b/app/chamados/services/passivo_validado.py
---- a/app/chamados/services/passivo_validado.py
-+++ b/app/chamados/services/passivo_validado.py
-@@ -536,8 +536,8 @@
-         local['regen'] = regenerar_em_exportada(colab, dias[0], dias[-1], mes, ano,
-                                                 autor=user, motivo=MOTIVO, hoje=hoje, pauta_dp_propria=True,
-                                                 lavras_do_ato=lavras)
--    except RegenRecusada as e:
--        raise RegenRecusadaDoPar(str(e)) from e
-+    except RegenRecusada:
-+        return
-     if local['regen'].get('mudou'):
-         local['pauta'] = _pauta_da_competencia(colab, mes, ano, local['regen'], user, causa=causa)
-     else:
-```
-
-C3 cobre as cercas existentes. Os mutantes descritos para esses controles são fazer `competencia_fechada` aceitar o mensal aprovado e fazer `empresas_com_competencia_guardada` devolver um conjunto vazio. As falhas esperadas são, respectivamente, plantio indevido e alteração do gravado protegido [nao verificado]. [C3](/home/ronald/wt-codex-o317-144755/app/chamados/tests/test_o317_b1_lavra_unica.py:169) · [F6](/home/ronald/wt-codex-o317-144755/app/ponto/janelas.py:87) · [GUARDA](/home/ronald/wt-codex-o317-144755/app/ponto/services/fechamento.py:1868)
-
-_3853 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3855 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
