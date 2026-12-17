@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 17:21** · publicado em **17/12/2026 17:23** (UTC-3)
+> Ultima resposta processada: **17/12/2026 17:28** · publicado em **17/12/2026 17:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 17:28 · sessao e7d5aea01e38 · PAUTA-09-TERCEIRO-LADO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 5 | proximo: revisão final do Opus para a B8 | onde: CLAUDE.md:173
+
+## BLOQUEIO
+
+**O bloqueio de `x_10` está encerrado.** `x_11` registra o teste da B8 executado sobre a B7 pela porta real. O helper chama `call_command`, e o diff de produção entre B7 e B8 acrescenta apenas a guarda de `minutos_previstos`. A rodada executou 30 testes e registrou as quatro falhas esperadas. `x_11_red_na_base_b7.txt:1` · `x_11_red_na_base_b7.txt:60` · `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:79` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:132`
+
+- **A, falha da grade.** Cai no `assertIn` da linha 164, que exige a mensagem nominal para `col2`. A saída da B7 confirma o defeito de `x_7`: duas Pautas escritas, `sem_devido=0` e a filha de `col2` com `pago 60 -> devido None`. `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:164` · `x_11_red_na_base_b7.txt:24`
+- **B, grade sem células.** Os três `subTest`, com pago `60`, `None` e `0`, chegam ao mesmo `assertIn` da linha 191 e falham pela ausência da mensagem nominal. Com `60`, a B7 escreve a Pauta parcial. Com `None` e `0`, ainda aponta diferença em `inconsistencias` e reencontra a Pauta criada na primeira iteração. Os três pagamentos estão cobertos e cada rodada exige `sem_devido=1` e nenhuma Pauta. `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:185` · `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:191` · `x_11_red_na_base_b7.txt:33` · `x_11_red_na_base_b7.txt:42` · `x_11_red_na_base_b7.txt:51`
+- **C, previsto zero válido.** O controle passa na B7 e cai com o mutante que troca `is None` por teste de falsidade. A asserção exige a filha `pago 60 -> devido 0`. A candidata registra 179 testes verdes. `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:195` · `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:209` · `x_11_red_na_base_b7.txt:60` · `x_9_red.txt:1` · `x_9_red.txt:13`
+
+A guarda da B8 exclui a pessoa antes de montar o plano, tanto em dry quanto em escrita. O ramo de falha da grade põe os cinco campos em `None` juntos. Os outros campos comparados recebem valores da apuração. A antiga recusa integral por ausência constava do comando e do teste. Nos cortes e avais pertinentes, a exigência é proteger o gravado, respeitar a lista fechada e levar ao DP os dois números apuráveis. Ordem de recusar o lote inteiro por ausência de apuração [nao verificado]. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:125` · `app/ponto/services/fechamento.py:1188` · `app/ponto/services/fechamento.py:1333` · `app/ponto/services/fechamento.py:1346` · `x_1_diff.patch:1` · `app/docs/LEIS.md:127` · `app/docs/LEIS.md:188` · `app/docs/PROMPTS.md:1896` · `app/docs/CORTES.md:694`
+
+Os blobs locais do comando e do teste batem com os índices dos diffs fornecidos. A identidade Git integral da cópia e a cronologia da primeira execução do RED [nao verificado]. `x_1_diff.patch:1` · `x_11_red_na_base_b7.txt:3` [nao verificado]
+
+## FILA
+
+**5 itens**, conforme `x_10_laudo_b8.md:1`.
+
+## 17/12 17:24 · sessao 08b6d8a11005 · INTERVALO-TURNO-CURTO-1712-1710 · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar a regra no contrato e marcar a linha lei como RESPONDIDA | onde: x_aval_corrigido.txt:5 [nao verificado]
+
+1. **C2.** A precisão resolve a divergência sem ampliar o literal. O aval preserva os minutos trabalhados que o motor apura. O C2 calcula uma média diagnóstica dos dias fechados e alinhados, usando a entrada e a saída reconhecidas pelo juiz menos o intervalo devolvido por ele. Um dia elegível de 240 min com 60 min cadastrados contribui com 180 min para essa média. `x_aval.txt:1` · `x_aval_corrigido.txt:3` · `app/escala/services/cadastro_realidade.py:301` · `app/ponto/juiz_batida.py:407`
+
+   **Dinheiro e folha.** Nos leitores conferidos, o C2 gera um aviso de revisão do cadastro. O `DiaPago` recebe os períodos do motor, a exportação lê os fechamentos e a contagem de dias trabalhados para DSR usa o dia da jornada dos períodos apurados. `app/escala/services/cadastro_realidade.py:752` · `app/ponto/services/fechamento.py:1428` · `app/ponto/services/dia_pago.py:202` · `app/folha/export.py:898` · `app/ponto/motor_calculo_v2.py:2872`
+
+   **Contagem operacional.** Sim, por causa no vigia. A assinatura C2 vem sem data e fica fora de `dias_na_lista`, mas pode pôr o colaborador na lista geral. Para um dia elegível com célula, sem porta e sem pergunta viva, isso pode trocar a causa `e` pela `d`. O contador da causa muda. O total `fio_morto_alcance` soma o dia nos dois casos. `app/escala/services/cadastro_realidade.py:316` · `app/escala/services/cadastro_realidade.py:1297` · `app/chamados/services/vigia_fio.py:198` · `app/chamados/services/vigia_fio.py:686` · `app/chamados/services/vigia_fio.py:704`
+
+2. **Limiar.** Está claro. Somam-se os pares pelas pontas efetivas antes do desconto. Com 240 min, contam 240. Com 241 min e 60 min cadastrados, contam 181, com um só desconto no dia. Como nota para o contrato, explicitar que “mesmo dia” é o **dia da jornada** e escrever um caso de borda em que as batidas brutas passam de 240, mas as pontas efetivas dão 240. Vale fixar nesse caso que a comparação usa a duração sem truncar os segundos, como faz o motor. `x_aval_corrigido.txt:2` · `app/docs/LEIS.md:119` · `app/ponto/motor_calculo_v2.py:2742` · `app/ponto/motor_calculo_v2.py:3514` · `app/ponto/motor_calculo_v2.py:3530`
+
+3. **Regras vivas.** Não encontrei contradição no material conferido. O corte específico qualifica o “sempre” da L-032 para duração sem horário até 4 h sem pausa batida. A pausa com horário e a indenização seguem a L-032 e a L-031. O registro da obra documenta o `!` do motor no seu escopo, e a L-110 pede os casos pela regra antes do código. `app/docs/CORTES.md:700` (anexo) · `app/docs/LEIS.md:79` · `app/docs/LEIS.md:82` · `app/docs/LEIS.md:138` · `app/docs/BACKLOG.md:2900` · `CLAUDE.md:31` · `CLAUDE.md:119` · `.claude/skills/paradas-e-avais/SKILL.md:40`
+
+Produção, equivalência com a `main` e efetivação dos registros no contrato, na linha `lei:` e no BACKLOG [nao verificado].
 
 ## 17/12 17:21 · sessao a926f6c5009e · PAUTA-09-TERCEIRO-LADO · verificador · origem=Code
 
@@ -1082,301 +1118,4 @@ Os três diffs passaram em `git apply --check` e fizeram os selos correspondente
  
 ```
 
-## 17/12 16:48 · sessao 7d83b352dc73 · DESLIGADO-PORTA-DO-CHAMADO · censo · origem=Code
-
-RESUMO: fica o núcleo com a via própria de desligamento e as curas 1, 3 e 6 | proximo: construir o recorte e provar os REDs | onde: app/docs/BACKLOG.md:2344
-
-## Tabela 1
-
-O x_4 traz **101 caminhos nominais** e declara **102 arquivos** no rodapé. A tabela cobre os 101 caminhos escritos. O eventual 102º caminho e a identidade Git da cópia ficam [nao verificado]. O x_5 termina em `app/ponto/utils.py`. A partir desse ponto e nos testes ausentes do patch, a classificação usa o comportamento visível na cópia. A comparação exata dos hunks com a base fica [nao verificado].
-
-| # | Arquivo e linha | Decisão | Motivo |
-|---:|---|---|---|
-| 1 | `app/api/foto_recebida.py:71` | FICA | A foto relê sob a trava e preserva o episódio encerrado. |
-| 2 | `app/api/tests/test_desligado_recusa_chamado.py:32` | FICA | Cobre batida preservada e recusa de chamado e justificativa na API. |
-| 3 | `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:108` | FICA | Mantém a prova da cobrança da justificativa com os dublês da guarda nova. |
-| 4 | `app/api/views.py:759` | FICA | Traduz a recusa da disputa, da justificativa, do chamado e da correção nas quatro bordas. |
-| 5 | `app/api/views_core.py:747` | FICA | Preserva a resposta de batida gravada quando a disputa é recusada. |
-| 6 | `app/chamados/juizes.py:774` | FICA | A via encerra a cobrança sem testemunhar o fato e retira a pergunta da correção. |
-| 7 | `app/chamados/management/commands/auditar_invariantes_chamados.py:680` | FICA EM PARTE | Ficam a violação I5f e a contagem separada I5g exigidas para distinguir os vivos automáticos dos assinados, com a cronologia desconhecida no dry do passivo e a apresentação geral voltando à base. |
-| 8 | `app/chamados/management/commands/smoke_chamados.py:103` | FICA | O smoke acusa explicitamente a recusa das portas que exercita. |
-| 9 | `app/chamados/migrations/0061_via_desligamento.py:8` | FICA | Registra a escolha exigida no campo existente. |
-| 10 | `app/chamados/models.py:143` | FICA EM PARTE | Ficam nascimento e reuso sob C, reabertura e assinatura, ciência, fecho com corte, travas e proteções da via, com recusa da identidade encerrada em `3582` no contrato de recusa de `3470`, sem devolver a linha como reuso bem-sucedido. |
-| 11 | `app/chamados/services/abertura.py:164` | FICA | A abertura pelo DP julga antes do dedup e propaga a recusa antes de nota ou push. |
-| 12 | `app/chamados/services/acoes_chamado.py:298` | FICA EM PARTE | Ficam o motivo no ato de transição e o tratamento da corrida, com a mensagem gravada na ordem da base. |
-| 13 | `app/chamados/services/acoes_disputa.py:264` | FICA EM PARTE | Ficam reabertura administrativa atômica, tratamento de recusa da âncora, da correção e do repasse, com sucesso comunicado apenas para o efeito confirmado. |
-| 14 | `app/chamados/services/adesao.py:89` | FICA EM PARTE | Ficam o manejo de `None` e do retorno de `reabrir`, com o veto automático de `VIA_CASCADE` concentrado na porta comum. |
-| 15 | `app/chamados/services/declaracao_texto.py:293` | FICA | As duas declarações guardam a identidade sob trava e tratam o atendimento recusado. |
-| 16 | `app/chamados/services/disputa_emissao.py:678` | FICA EM PARTE | Ficam guardas sob C antes de estoque e escrita, ordem de travas e recusas individuais em emissão, repasse, âncora, resposta e correção, saindo `encerrados` por motivo e o sucesso do repasse esvaziado pela recusa. |
-| 17 | `app/chamados/services/fabrica_da_celula.py:167` | FICA | Compartilha a releitura sob a trava entre a relavra protegida e a emissão. |
-| 18 | `app/chamados/services/fecho_runtime.py:146` | FICA | A porta comum transporta o motivo até a transição assinada. |
-| 19 | `app/chamados/services/fio.py:981` | FICA EM PARTE | Ficam o motivo e a recusa no POST, com a ordem da base, e entram as guardas em `reapontar_resolvedora` e `rechavear_data_evento` para o B3. |
-| 20 | `app/chamados/services/materializacao.py:978` | FICA | A leitura de aplicação reconhece o encerramento por desligamento. |
-| 21 | `app/chamados/services/regularizacao_ext.py:240` | FICA | O lote novo depende do chamado e o reuso do lote consulta a situação antes do dedup. |
-| 22 | `app/chamados/services/relavra_via.py:178` | FICA | Exclui a via do descarimbo e relê os donos antes de religar a cobrança. |
-| 23 | `app/chamados/services/trava_do_colaborador.py:112` | FICA | A releitura de situação e empresa é compartilhada pela estampa da aquisição de C. |
-| 24 | `app/chamados/services/trilha_reabertura.py:18` | FICA | A recusa, a assinatura e a classificação do passivo têm consumidores no núcleo. |
-| 25 | `app/chamados/services/validacao.py:768` | FICA EM PARTE | Ficam o estado e as guardas sob trava em validar, recusar e conferir data, preservando as recusas antecipadas da base onde continuam válidas. |
-| 26 | `app/chamados/signals.py:143` | FICA EM PARTE | Ficam as supressões dos efeitos cobertos pela cascata e sai a supressão do receiver que retoma a regularização pós-commit. |
-| 27 | `app/chamados/tests/duble_pergunta.py:9` | FICA | O dublê sustenta testes das portas que passam a ler a via. |
-| 28 | `app/chamados/tests/e4b_c12_ast.py:248` | FICA EM PARTE | Fica o reconhecimento da porta e do `ato=` adiado exigido pelos sítios retidos. |
-| 29 | `app/chamados/tests/e4b_c12_sitios.json:159` | FICA EM PARTE | Ficam S20 e as entradas de transição humana, alinhadas às chamadas do recorte. |
-| 30 | `app/chamados/tests/test_a27_recusa_com_dono.py:475` | FICA | Preserva a prova da muda ao lado da resposta já julgada. |
-| 31 | `app/chamados/tests/test_c20_juiz3_outbox.py:118` | FICA EM PARTE | Ficam atomicidade do chamado com o evento e rollback do savepoint de `criar`. |
-| 32 | `app/chamados/tests/test_c7_red_minimos.py:221` | FICA | Cobra a via própria e o fecho da disputa com resposta sem veredito. |
-| 33 | `app/chamados/tests/test_carimbo_colisao_d2_sem_banco.py:45` | FICA | Adapta o dublê do carimbo que agora conhece a via própria. |
-| 34 | `app/chamados/tests/test_cef_c1_sem_banco.py:168` | FICA EM PARTE | Ficam os dublês das travas e da via e as provas de episódio, contexto e foto, ajustados à emissão sem veto por motivo. |
-| 35 | `app/chamados/tests/test_cef_c3_sem_banco.py:54` | FICA | O dublê acompanha a guarda de dono na resposta e mantém os casos de recepção e upload. |
-| 36 | `app/chamados/tests/test_desligado_porta_do_chamado.py:51` | FICA EM PARTE | Ficam portas, assinaturas, classificação, relavra e recusas de lote e repasse, sai a realocação ampla em `351` e a fixture de `282` fica com expectativa de recusa real e sem sucesso vazio. |
-| 37 | `app/chamados/tests/test_desligado_porta_do_chamado_corrida.py:91` | FICA | Prova as ordens de commit de `criar`, `abrir`, sinal web, emissão e ciência. |
-| 38 | `app/chamados/tests/test_e1_fila.py:200` | FICA | A declaração e o repasse retêm o contrato de ordem C → D → Chamado → Pergunta. |
-| 39 | `app/chamados/tests/test_e1_fila_v2_2_integracao.py:64` | FICA | Preserva a prova de ordem e recusa do repasse real. |
-| 40 | `app/chamados/tests/test_e1_fila_v2_2_recusa.py:146` | FICA EM PARTE | Ficam a recusa declarada, a trilha após savepoint e os dublês correspondentes ao contrato retido. |
-| 41 | `app/chamados/tests/test_e1_fila_v2_2_trava.py:128` | FICA | O dublê acompanha a reentrada sob as travas da cascata. |
-| 42 | `app/chamados/tests/test_e1_v15e_contrato_de_saida.py:130` | FICA EM PARTE | O selo admite a recusa explícita sem linha e continua exigindo dia do juiz para toda saída com linha. |
-| 43 | `app/chamados/tests/test_e1_v15g.py:199` | FICA | Preserva a prova de reuso de episódio comum e a ordem das travas. |
-| 44 | `app/chamados/tests/test_e1_v5_ordem_trava.py:100` | FICA | Protege a ordem de travas das portas mantidas. |
-| 45 | `app/chamados/tests/test_e1_volta2.py:181` | FICA | A guarda do repasse segue depois da trava e antes da escrita. |
-| 46 | `app/chamados/tests/test_e4_expand.py:120` | FICA EM PARTE | Ficam os dublês necessários às guardas de dono e via, à reabertura e ao escopo da cascata. |
-| 47 | `app/chamados/tests/test_e4b_c12_orm.py:152` | FICA | Exercita a cascata com resposta e compara o gravado da competência exportada. |
-| 48 | `app/chamados/tests/test_e4b_c4v7_memoria.py:110` | FICA | O harness de receivers acompanha o escopo mantido. |
-| 49 | `app/chamados/tests/test_e4b_classe_e_memoria.py:17` | FICA | O dublê compartilhado atende à leitura composta usada nos casos de reabertura e fecho. |
-| 50 | `app/chamados/tests/test_e4c_f5_h4_resposta_apos_absorcao.py:78` | FICA EM PARTE | Ficam os ajustes das âncoras dos mutantes das portas de resposta e declaração preservadas. |
-| 51 | `app/chamados/tests/test_emissao_reata_orfa.py:70` | FICA | Cobra recusa para desligado e reata legítima para ativo. |
-| 52 | `app/chamados/tests/test_estampa_nao_decide.py:143` | FICA | O memo retido precisa do selo de que a estampa indexa e o juiz decide. |
-| 53 | `app/chamados/tests/test_f2_ressuscitar_tarefa_igual.py:196` | FICA | Cobra que o chamado de desligado preserve a pergunta de outro dono. |
-| 54 | `app/chamados/tests/test_juiz_via.py:38` | FICA | Exige destino explícito da via na classificação de testemunha. |
-| 55 | `app/chamados/tests/test_o168_fechadores_fora_do_gate.py:28` | FICA | O inventário acompanha o fecho da cascata em `_efetivar`. |
-| 56 | `app/chamados/tests/test_o261e_f1_porta_encerramento.py:327` | FICA | Cobra o fecho da pergunta antes do chamado pelo executor retido. |
-| 57 | `app/chamados/tests/test_o261e_f2_porta_carimbo.py:674` | FICA | Sela o carimbo pela porta canônica com via própria. |
-| 58 | `app/chamados/tests/test_os6_relogio_memoria.py:197` | FICA EM PARTE | Ficam o caso do silêncio no corte e as adaptações do harness para carimbo e receivers retidos. |
-| 59 | `app/chamados/tests/test_porta_disputa_ciclo.py:114` | FICA | O contrato de correção de cartão passa a incluir a recusa `desligado`. |
-| 60 | `app/chamados/tests/test_raiz_disputa_costura.py:164` | FICA EM PARTE | Sai a expectativa de devolver a encerrada com dia corrente, fica a identidade intacta e entram os REDs da costura e do rechaveamento sob C. |
-| 61 | `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:314` | FICA EM PARTE | Ficam as adaptações dos dublês das duas portas de correção para ler dono e via. |
-| 62 | `app/chamados/tests/test_selo_dedup_premissa_viva.py:128` | FICA | Cobra o veto antes do reuso e preserva os controles para vivo e cascata. |
-| 63 | `app/chamados/tests/test_selo_ordem_de_trava_disputa_colaborador.py:149` | FICA | A ordem continua sendo regra da emissão, reabertura e cascata. |
-| 64 | `app/chamados/tests/test_via_resolucao.py:28` | FICA | Sela a escolha persistida exigida pelo núcleo. |
-| 65 | `app/chamados/views.py:132` | FICA | Traduz as recusas das aberturas e da correção, preservando a ciência condicionada ao resultado. |
-| 66 | `app/chamados/views_arquivar.py:56` | FICA | O resgate que reabre um chamado de desligado passa pela assinatura e pelo gate. |
-| 67 | `app/chamados/views_regularizacao.py:54` | FICA | A view reconhece a recusa de abrir ou reusar lote antes de redirecionar. |
-| 68 | `app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:33` | FICA | Seleciona intenções vencidas e consome pelo executor comum. |
-| 69 | `app/colaboradores/services/desligamento.py:137` | FICA EM PARTE | Ficam agendamento, efetivação, universo travado, cascata e trilha, com a liquidação reaproveitada no dry e o informativo integral ligado ao histórico. |
-| 70 | `app/colaboradores/services/vinculo.py:189` | FICA EM PARTE | Fica a releitura sob C antes da escrita no ramo de aceite, com recusa segura de `criar` e push pós-commit do aceite, e a mudança ampla do vínculo direto volta à base. |
-| 71 | `app/colaboradores/tests/test_desligamento_liquida_fio.py:188` | FICA EM PARTE | Ficam as provas de liquidação, informação ao DP, foto, residual, rollback e gravado, ajustando o retroativo de foto para a recusa por identidade e adicionando o histórico acima de 400. |
-| 72 | `app/colaboradores/tests/test_desligamento_liquida_fio_corrida.py:61` | FICA | Prova efetivação única, reagendamento vencedor e recomposição do universo. |
-| 73 | `app/colaboradores/tests/test_desligar_guards.py:37` | FICA EM PARTE | Ficam a idempotência do histórico e a data inválida, com asserção de zero S89 desde a primeira efetivação. |
-| 74 | `app/colaboradores/tests/test_escala_aceite.py:98` | FICA | O teste segue o push pós-commit da porta de aceite retida. |
-| 75 | `app/colaboradores/tests/test_lote3_desligado_sem_porta.py:219` | FICA | A trilha do cron e a proteção contra efetivação repetida continuam no núcleo. |
-| 76 | `app/colaboradores/tests/test_selo_bug95_vinculo_de_desligado.py:97` | FICA EM PARTE | Do caso novo fica a corrida de aceite, saindo a expectativa da guarda nova no vínculo direto. |
-| 77 | `app/colaboradores/tests/test_selo_bug96_demissao_no_futuro.py:122` | FICA | Cobre intenção, data efetiva e histórico sem chamado S89. |
-| 78 | `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:391` | FICA EM PARTE | Fica o censo do painel como destino do informativo e o restante segue o teste da base. |
-| 79 | `app/core/tests/testes_sem_relogio.txt:1` | VOLTA A BASE | A lista geral de relógio fica fora do recorte e as três remoções do x_4 estão [nao verificado]. |
-| 80 | `app/escala/regua_defesa.py:309` | FICA EM PARTE | Fica a captura da recusa do executor quando a realocação passa pelo aceite retido. |
-| 81 | `app/ponto/management/commands/detectar_ausencias.py:301` | FICA | O cron respeita a recusa de abertura antes de reabrir, anexar nota ou contar emissão. |
-| 82 | `app/ponto/services/geofence.py:357` | FICA | Guarda sob C a busca direta e a anexação ao chamado de geofence. |
-| 83 | `app/ponto/services/justificativa.py:489` | FICA | Preserva a rejeição da justificativa e condiciona o aviso ao chamado entregue. |
-| 84 | `app/ponto/services/triagem_batida.py:102` | FICA EM PARTE | Ficam a abertura do sinal de acesso, a guarda do sinal fora de horário e o reuso de anuência sob C, preservando as bordas da batida. |
-| 85 | `app/ponto/tests/test_atela_pergunta_sem_par.py:624` | FICA EM PARTE | Fica a adaptação do dublê que prova a origem factual chegando à porta do repasse. |
-| 86 | `app/ponto/tests/test_cadastro_futuro_c5e.py:347` | FICA EM PARTE | Fica o ajuste da contagem de relógio justificado pelo executor e pelo juiz retidos. |
-| 87 | `app/ponto/tests/test_cadastro_futuro_sem_banco.py:394` | VOLTA A BASE | O dublê da releitura ampla serve ao teste do vínculo direto, que volta à base. |
-| 88 | `app/ponto/tests/test_desligado_recusa_sinalizacao.py:42` | FICA EM PARTE | Ficam anuência, batida admitida, turno aberto e ping, e o veto forçado em `114` fica fora do RED de desligamento coberto pela corrida real. |
-| 89 | `app/ponto/tests/test_dia_batida_c1.py:56` | FICA | O dublê acompanha a guarda do sinal fora de horário e mantém a prova do dia factual. |
-| 90 | `app/ponto/tests/test_o169_legado_encerrado_por_idade.py:168` | FICA | Cobra que o cron de legado respeite a porta comum de reabertura. |
-| 91 | `app/ponto/tests/test_os6_turno_aberto_saida.py:203` | FICA | O dublê do fechamento acompanha o carimbo protegido. |
-| 92 | `app/ponto/tests/test_resolver_f1a.py:511` | FICA | O teste do fecho por silêncio acompanha a dependência do escopo da cascata. |
-| 93 | `app/ponto/tests/test_resolver_passa_na_frente.py:274` | FICA EM PARTE | Fica a adaptação do dublê para a via nas portas de carimbo e validação. |
-| 94 | `app/ponto/utils.py:33` | FICA | Sem posto e férias guardam o reuso diário e tratam o retorno de `criar`. |
-| 95 | `app/ponto/views.py:306` | FICA | O sinal web guarda busca e renovação sob C e o ping já gravado segue quando a abertura recusa. |
-| 96 | `app/templates/chamados/detalhe_local.html:397` | FICA EM PARTE | Fica o campo de motivo do ato de reabertura, com o fluxo combinado de mensagem e status conforme a base. |
-| 97 | `app/templates/chamados/fio_colaborador.html:277` | FICA EM PARTE | Fica o motivo para o resolvido reabrível no formulário que o fio já oferece. |
-| 98 | `app/templates/chamados/partials/_lista_chamados.html:123` | FICA | O resgate que reabre envia o motivo à porta assinada. |
-| 99 | `app/templates/chamados/partials/modal_fio.html:715` | FICA EM PARTE | Fica o motivo do chamado resolvido quando o cartão oferece transição. |
-| 100 | `app/templates/chamados/partials/painel_chamado_turno.html:82` | FICA EM PARTE | Fica o motivo no formulário de resolvido e o fechado continua acessível pelo link ao detalhe. |
-| 101 | `app/templates/ponto/triagem/fora_horario.html` | FICA | A triagem exibe a recusa de anuência produzida pela guarda. `app/ponto/services/triagem_batida.py:332` |
-
-## Via gravada e menor recorte
-
-**A via própria fica.** O pronto manda encerrar por desligamento a respondida sem veredito e a viva de disputa já fechada que segura o chamado-alvo. O corte LU-11 estende a via própria às mudas. A coluna `via_resolucao` já existe. A `0061` acrescenta uma escolha ao `CharField` existente. O menor recorte que atende à lei mantém o carimbo, a escolha, os leitores de cobrança e os guardas dos escritores. Remover a escolha também eliminaria a distinção que esses leitores e escritores usam para preservar o encerramento após readmissão. `app/docs/BACKLOG.md:740` `app/docs/BACKLOG.md:2344` `app/docs/CORTES.md:561` `app/chamados/migrations/0051_decisao_pergunta.py:110` `app/chamados/migrations/0061_via_desligamento.py:8` `app/chamados/models.py:3133` `app/chamados/models.py:4264`
-
-- **B1.** Voltar o receiver de retomada à base em `signals.py:143`. O callback pós-commit usa o materializador existente, que ainda confere disputa aberta e só retoma lote confirmado sem materialização. O RED precisa fechar a última disputa pela **cascata**, além do controle de fecho comum. `app/chamados/signals.py:133` `app/chamados/services/regularizacao_ext.py:118` `app/chamados/services/regularizacao_ext.py:214` `app/chamados/tests/test_reg_externa_disputa_beco.py:150`
-- **B3.** Relê a pergunta sob C e recusa pela via antes de alterar dia, destino, célula, lavra ou outbox. Na costura, a guarda alcança também o destino nulo e vem antes de preparar a data. Os comandos existentes de ida e volta passam pelos escritores e já consomem a recusa. `app/chamados/services/fio.py:1190` `app/chamados/services/fio.py:1340` `app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:135` `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:445` `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:559`
-- **B6.** Usar o JSON integral que a efetivação já grava. Vincular o evento ao PK da linha de histórico e fazer o painel de vínculo, destino do push, renderizar dia, pergunta e resposta desse ato. O resumo cabe no campo atual de 400 caracteres. A informação completa fica disponível no mesmo percurso do DP, inclusive para desligamento retroativo. Essa é a opção de implementação escolhida no censo. O x_2 projetou **15** colaboradores acima do limite em 09–11. `app/colaboradores/services/desligamento.py:264` `app/colaboradores/models.py:579` `app/colaboradores/views.py:325` `app/templates/colaboradores/partials/painel_vinculo.html:59` `x_2_medida.txt:3`
-- **Passivo.** Criar `reparar_passivo_desligamento` em dry por padrão, com candidatos, assinados, cronologia desconhecida e vínculos de pergunta/disputa/chamado. O corte escrito mantém **só dry** até haver reversão com trilha. O futuro apply relê o lote sob trava, usa as mesmas portas e exige foto anterior, trilha por ato e reversão compensatória que recusa alteração posterior ao lote. A reversão da `0061` trata a escolha do campo e os dados da liquidação exigem a porta própria. `app/docs/BACKLOG.md:2040` `app/docs/BACKLOG.md:2344` `app/docs/RELATO.md:8219` `app/chamados/services/trilha_reabertura.py:45` `app/chamados/migrations/0061_via_desligamento.py:8`
-- **B2, B4 e B5.** Retirar a devolução da canônica encerrada como reuso com dia de saída, o conjunto `encerrados` po
-
-[truncado em 20000 de 34134 caracteres]
-
-## 17/12 16:42 · sessao 9e32f14aa120 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: LACUNA no desconto por duração em jornada interrompida | proximo: medir as duas leituras nas comps 09, 10 e 11 e levar os deltas ao corte | onde: app/docs/LEIS.md:82
-
-## 1. O que a lei escrita decide
-
-**LACUNA.** A L-032 manda retirar o intervalo cadastrado da jornada. Falta a regra que diz quanto dessa duração pertence ao dia interrompido quando o cadastro fornece minutos sem posição e o trabalho fica abaixo da jornada prevista. A c54 escolhe consumir a duração até o limite dos minutos disponíveis, sem testar a faixa do trabalho efetivo. [app/docs/LEIS.md:82] [app/ponto/motor_calculo_v2.py:2117] [app/ponto/motor_calculo_v2.py:2132]
-
-| Candidata | O que responde |
-|---|---|
-| **L-032** | “O intervalo CADASTRADO sempre sai da jornada” sustenta a leitura **(a)** se a duração nominal for atribuída inteira ao dia interrompido. A linha manda retirar o intervalo, mas deixa essa atribuição em aberto. A decisão O62 reconhece a duração sem inventar horário e resolve o que o leitor declara. [app/docs/LEIS.md:82] [app/docs/PROMPTS.md:2808] [app/ponto/juiz_batida.py:454] |
-| **L-031 e complemento** | Com `False`, o intervalo sem batida é pré-assinalado, sem indenização. Com pausa batida a menor, o complemento manda indenizar o déficit nas duas flags. Ambas tratam da indenização. A variante SDF trata da parcela fixa. Nenhuma quantifica o desconto por duração no dia interrompido. [app/docs/LEIS.md:79] [app/docs/LEIS.md:80] [app/docs/LEIS.md:81] |
-| **CLT art. 71, conforme a cópia** | O piso é `0` até 240 min, `15` acima de 240 até 360 e `60` acima de 360. O § 4º trata da supressão. O piso permite formular o gatilho de **(b)**, mas deixa em aberto se a duração contratual deve ser debitada inteira quando o piso é menor. O caso 14 resolve **quanto é devido** no par efetivo de 540 min. [app/escala/models.py:6] [app/docs/LEIS.md:80] [app/docs/BACKLOG.md:2901] |
-| **CLT art. 74 § 2º, conforme a cópia** | Dá fundamento à pré-assinalação. A referência da L-032 trata da anotação e do reconhecimento da pausa, sem fórmula para valorar uma duração sem horário em dia interrompido. [app/docs/LEIS.md:82] [app/docs/LEIS.md:616] |
-| **Avais citados no x_3** | O caso 12 resolve `I=0` com pré-assinalação válida. O caso 15, acolhido pela L-131, resolve onde lançar a indenização já apurada. O corte mais recente delimita a obra e manda medir a comp. 11. Os exemplos de duração do x_3 usam jornada longa. O literal avulso de `x_1_aval.txt` está [nao verificado]. [app/docs/PROMPTS.md:3756] [app/docs/PROMPTS.md:3783] [app/docs/LEIS.md:154] [app/docs/CORTES.md:689] [app/ponto/tests/test_intervalo_pre_assinalado.py:66] |
-
-Em **(b)**, leio “só quando exige” como **gatilho**. Acima de 240 min, o gatilho permite debitar os 60 cadastrados. Limitar o débito a 15 min nessa faixa seria uma terceira decisão, sem texto localizado. A trava histórica de `>360` também dá uma resposta diferente de **(b)**. [app/escala/models.py:16] [app/docs/LEIS.md:82] [app/ponto/tests/test_o280_bateria_da_lei.py:3674]
-
-| Opção | B-I27c, 150 min brutos | I26-A3, 300 min brutos | F2, 360 min brutos |
-|---|---:|---:|---:|
-| **(a)** Duração inteira, limitada ao trabalho disponível | débito 60, **90** trabalhados | débito 60, **240** trabalhados | débito 60, **300** trabalhados |
-| **(b)** Duração inteira só se o art. 71 exigir pausa | débito 0, **150** trabalhados | débito 60, **240** trabalhados | débito 60, **300** trabalhados |
-| **Custo de (a) frente a (b)** | **60 min** | **0 min** | **0 min** |
-
-Os três insumos estão nas fixtures. Se o corte escolher **limitar ao piso**, I26-A3 fica em **285** e F2 em **345**. Se escolher a trava histórica de `>360`, ficam em **300** e **360**. Para janela com horário, vale a interseção. Uma janela que o par não alcança custa **0 min** na c54. [app/ponto/tests/test_o280_bateria_da_lei.py:4286] [app/ponto/tests/test_o280_bateria_da_lei.py:5715] [app/ponto/tests/test_o280_bateria_da_lei.py:3680] [app/escala/models.py:16] [app/ponto/motor_calculo_v2.py:2128]
-
-## 2. Vermelhos de x_1
-
-`T` é trabalho, `D` é desconto, `I` é indenização e `HE` é hora extra, em minutos. Nas fixtures B6, PL, D12F e N12S, a duração é omitida na criação. O modelo fornece `60` por padrão, o `save()` deriva o modo a partir dos horários e o leitor entrega o resultado como `duracao declarada`. Assim, o título “sem intervalo” ou “sem janela” pode descrever uma fixture que chega ao motor com 60 min. Se a premissa do teste é **cadastro de zero pausa**, o controle precisa declarar zero para provar essa premissa. [app/ponto/tests/test_o280_bateria_da_lei.py:1182] [app/ponto/tests/test_o280_bateria_da_lei.py:1197] [app/ponto/tests/test_o280_bateria_da_lei.py:1243] [app/escala/models.py:109] [app/escala/models.py:241] [app/escala/models.py:920] [app/ponto/juiz_batida.py:144] [nao verificado]
-
-**Duração sem horário.** Os valores abaixo são os de x_1 e a leitura das fixtures da cópia. Só B-I27c muda entre **(a)** e **(b)**. F2 e I26-A3 também mudariam se o corte limitasse o desconto ao piso ou restaurasse o gatilho histórico. [app/ponto/motor_calculo_v2.py:2117] [app/escala/models.py:16]
-
-| Teste ou subcaso | Valor e motivo | [nao verificado]
-|---|---|
-| F2, `V3Familia1Test` | **T 300, I 0** em (a)/(b). T 360 era a expectativa do gatilho antigo. [app/ponto/tests/test_o280_bateria_da_lei.py:3669] |
-| F2, `V3Familia4Test` | **T 300** em (a)/(b). Noturno de relógio/legal **300/342,86**. A diferença é o mesmo débito da B6. [app/ponto/tests/test_o280_bateria_da_lei.py:4397] |
-| B-I27c | **T 90 em (a), 150 em (b)**, atraso e antecipada **0**. Com zero pausa cadastrado, T 150 nas duas leituras. [app/ponto/tests/test_o280_bateria_da_lei.py:4277] [app/ponto/tests/test_o280_bateria_da_lei.py:1182] |
-| B-I27f, entrada 07:00 | **T 1.380**, atraso **0**, em (a)/(b). T 1.440 é a expectativa de presença integral da fixture PL. [app/ponto/tests/test_o280_bateria_da_lei.py:1197] [app/ponto/tests/test_o280_bateria_da_lei.py:4327] |
-| B-I27f, entrada 07:30 | **T 1.350**, atraso **30**, em (a)/(b). T 1.410 é a expectativa de presença integral. [app/ponto/tests/test_o280_bateria_da_lei.py:4333] |
-| I26-A1 | **T 620**, atraso **40**, em (a)/(b). T 680 era a expectativa sem débito da D12F. [app/ponto/tests/test_o280_bateria_da_lei.py:5688] |
-| I26-A3 | **T 240**, atraso **0**, em (a)/(b). T 300 exige leitura diferente do débito ou cadastro explícito de zero. [app/ponto/tests/test_o280_bateria_da_lei.py:5702] |
-| I26-A4 | **T 540**, antecipada **120**, em (a)/(b). T 600 era a expectativa sem débito da D12F. [app/ponto/tests/test_o280_bateria_da_lei.py:5724] |
-| I26-A6 | **T 670, HE 0**, em (a)/(b). T 730 era o controle de **10** min acima do previsto cheio. [app/ponto/tests/test_o280_bateria_da_lei.py:5743] |
-| I26-A7 | **T 671, HE 0**, em (a)/(b). O antigo **731/11** exercitava a fronteira de HE com pausa zero. [app/ponto/tests/test_o280_bateria_da_lei.py:5755] |
-| I26-F1 | **T 645**, atraso **15**, em (a)/(b). T 705 era a expectativa sem débito da N12S. [app/ponto/tests/test_o280_bateria_da_lei.py:5917] |
-| I26-F2 | **T 630**, antecipada **30**, em (a)/(b). T 690 era a expectativa sem débito da N12S. [app/ponto/tests/test_o280_bateria_da_lei.py:5924] |
-| I26-F3 | **T 636**, atraso/antecipada **12/12**, em (a)/(b). T 696 era a expectativa sem débito da N12S. [app/ponto/tests/test_o280_bateria_da_lei.py:5931] |
-| B-I28 | **T 675, I 0**, em (a)/(b). O gabarito anterior **735/60** usava a N12S e esperava HE 11. O x_1 elide a HE atual [nao verificado]. [app/ponto/tests/test_o280_bateria_da_lei.py:1247] [app/ponto/tests/test_o280_bateria_da_lei.py:5245] |
-
-**Janela posicionada.** Aqui os vermelhos de trabalho ou indenização cobram a expectativa antiga. A L-032 retira a interseção e a L-031 dá `I=0` para a pré-assinalação com flag `False`. Em D1, E2 e E5, o trabalho líquido também muda o teto da L-093. [app/docs/LEIS.md:79] [app/docs/LEIS.md:82] [app/docs/LEIS.md:113] [app/ponto/motor_calculo_v2.py:2128]
-
-| Teste ou subcaso | Valor e motivo | [nao verificado]
-|---|---|
-| A6, `V3Familia2Test` | **T/D/I/HE 960/60/0/300**, janela D12 dentro do par entregue. O debate sobre fechar o par de 17 h é anterior a essa conta. [app/ponto/tests/test_o280_bateria_da_lei.py:3937] [app/ponto/tests/test_o280_bateria_da_lei.py:497] |
-| A6b, `V3Familia2Test` | **780/60/0/300**, janela COM dentro do par. [app/ponto/tests/test_o280_bateria_da_lei.py:3943] |
-| F7e | **T/D/I/HE 570/60/0/90**. O par longo cruza 12–13 e o pareador entrega dois turnos. [app/ponto/tests/test_o280_bateria_da_lei.py:1162] [app/ponto/tests/test_o280_bateria_da_lei.py:3859] |
-| A10 | **T 660, HE 0**. A fixture entrega o vínculo COM ao motor diretamente, mesmo com previsto zero para o dia. O vermelho mede o desconto na janela 12–13 nesse caminho. [app/ponto/tests/test_o280_bateria_da_lei.py:3960] [app/ponto/tests/test_o280_bateria_da_lei.py:1279] |
-| F7f | **T 600**, noturno de relógio/legal **330/377,14**. A janela 01–02 está no primeiro par. [app/ponto/tests/test_o280_bateria_da_lei.py:1171] [app/ponto/tests/test_o280_bateria_da_lei.py:4491] |
-| F9c | **T 240, D 60, I 0**, atraso e antecipada **0**. O par de 300 cruza 12–13. [app/ponto/tests/test_o280_bateria_da_lei.py:4100] [app/ponto/tests/test_o280_bateria_da_lei.py:1167] |
-| A9 | **T 840, CxR 0** na caracterização. O desconto explica os 60 min do vermelho. O problema preexistente da batida no futuro está documentado no teste. [app/ponto/tests/test_o280_bateria_da_lei.py:4867] | [nao verificado]
-| A6, `V3AbsurdoTest` | **T/D/I/HE 960/60/0/300** no mesmo par D12. [app/ponto/tests/test_o280_bateria_da_lei.py:4759] |
-| A6b, `V3AbsurdoTest` | **780/60/0/300** no mesmo par COM. [app/ponto/tests/test_o280_bateria_da_lei.py:4762] |
-| A7, `V3AbsurdoTest` | **T 1.500** para o par entregue de 1.560 min, com janela D12. [app/ponto/tests/test_o280_bateria_da_lei.py:4765] [app/ponto/tests/test_o280_bateria_da_lei.py:1167] |
-| A15, `V3AbsurdoTest` | **T 1.379** para o par entregue de 1.439 min, com janela D12. [app/ponto/tests/test_o280_bateria_da_lei.py:4784] [app/ponto/tests/test_o280_bateria_da_lei.py:1167] |
-| F10e | **T 600, HE100 de feriado 0**. A janela 01–02 sai do primeiro par e a cauda continua atribuída pelo dia da jornada, L-085. [app/ponto/tests/test_o280_bateria_da_lei.py:4581] [app/docs/LEIS.md:119] |
-| I26-D1 | **T 366, atraso 294**. A janela 12–13 cabe a partir do `hii` e o teto passa a `660 − 366`. [app/ponto/tests/test_o280_bateria_da_lei.py:5826] [app/docs/LEIS.md:113] |
-| I26-E2 | **T 570, atraso 90**. A janela cabe e o teto passa a `660 − 570`. [app/ponto/tests/test_o280_bateria_da_lei.py:5882] [app/docs/LEIS.md:113] |
-| I26-E5 | **T 480, atraso 180**. A janela cabe e o teto passa a `660 − 480`. [app/ponto/tests/test_o280_bateria_da_lei.py:5910] [app/docs/LEIS.md:113] |
-| B-B27 | **18 ordens em T 540, seis em T 300**. O grupo antigo de quatro em T 600 cai para 540 quando a janela 12–13 cabe no par sobrevivente. O defeito de ordem já está descrito no teste. [app/ponto/tests/test_o280_bateria_da_lei.py:5284] [app/ponto/tests/test_o280_bateria_da_lei.py:5343] | [nao verificado]
-| B-P4b | **T 660, D 60** para o único turno que deve contribuir. O débito da janela é compatível com a asserção que elimina a cópia do par. [app/ponto/tests/test_o280_bateria_da_lei.py:5389] |
-| B17, incluindo a soma das duas comps | **T 660, I 0**, com total **660** entre as duas competências. A L-085/L-090 continua exigindo a atribuição inteira da jornada ao recorte de início. [app/ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:252] [app/docs/LEIS.md:119] [app/docs/LEIS.md:125] |
-| B21, incluindo a soma com abono | **T 660, I 0, abono 0**, total **660**. A janela é a mesma de B17 e o cancelamento do abono continua sendo a asserção própria. [app/ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:276] [app/ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:305] |
-| B19 | **T 660, I 0**. O par 23:59:59–11:59:59 alcança 01–02 mesmo com a recusa de pontualidade pela L-084. [app/ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:200] [app/ponto/tests/test_o280_bateria_da_lei.py:1171] |
-| B22 | **T 660, I 0, um aberto**. A fixture entrega um trecho 19–07 e uma E solta. A diferença de x_1 é de 60 min, compatível com um débito da janela 01–02. [app/ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:209] [app/ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:231] |
-| B32 | **FT 660**, uma folga trabalhada. A janela 01–02 cabe no par da folga. [app/ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:222] [app/ponto/tests/test_o280_bateria_da_lei.py:1171] |
-
-## 3. Os outros três vermelhos
-
-| Teste | Diagnóstico | [nao verificado]
-|---|---|
-| `RevisarParRelampagoTest` | **Defeito da cura no controle de integração.** A fixture c54 posiciona a pausa em 02–03 para deixar fora o par 23:58–00:02, mas esse cadastro também é usado pelo juiz que autoriza os verbos da lista. O teste exige dois botões antes do POST e um depois. Um botão já no primeiro GET viola esse controle. Qual sinal perdeu o verbo e por qual guarda específica [nao verificado]. [app/ponto/tests/test_revisar_par_relampago.py:47] [app/ponto/tests/test_revisar_par_relampago.py:72] [app/ponto/tests/test_revisar_par_relampago.py:226] [app/ponto/services/par_relampago_na_lista.py:318] | [nao verificado]
-| `FuroSoIntervaloNaoRetemTest` | **Expectativa antiga da carga de `intervalo`.** O teste exige que só essa chave seja diferente com e sem `TipoEscala`. O leitor agora encontra a janela no DNA nas duas chamadas. A classificação L-033 lê papéis, aberto, desalinhado e desconhecido. A consulta adicional ao tipo quando o DNA carimba um ID é um caminho real da nova leitura. Falha da classificação no x_1 [nao verificado]. [app/folha/tests/test_furo_so_intervalo_nao_retem.py:184] [app/folha/tests/test_furo_so_intervalo_nao_retem.py:201] [app/ponto/juiz_batida.py:176] [app/folha/export.py:1283] | [nao verificado]
-| `AtaLegadaTest` | **Expectativa antiga nos campos de cadastro.** O teste passa `tipo_escala=None`, mas o DNA declara 12–13. Isso dá **60, janela declarada**. As asserções de pontas ausentes, quatro estados desconhecidos e lista de pausas batidas vazia expressam a proteção da ata legada. O vermelho transcrito é na última asserção, a de minutos e fonte cadastrados. [app/ponto/tests/test_ata_legada_sem_acesa.py:12] [app/ponto/tests/test_ata_legada_sem_acesa.py:23] [app/ponto/juiz_batida.py:187] [app/ponto/juiz_batida.py:430] | [nao verificado]
-
-## 4. R3 pode debitar a mesma duração duas vezes?
-
-**Sim, o caminho permite.** O laço mensal monta um saldo por dia e distribui esse saldo entre os pares fechados. Depois de cada par, limpa `_intervalo_preparado`. A segunda rota monta os trechos do dia aberto e chama `calcular_periodo` para cada um. Sua guarda pula a entrada já paga e o trecho invertido. Um trecho com outra entrada passa por `_aplicar_intervalo` sem medida preparada, que cria um cálculo de jornada com **um único par e um saldo novo**. O líquido desse trecho é somado ao crédito do aberto. [app/ponto/motor_calculo_v2.py:2840] [app/ponto/motor_calculo_v2.py:2853] [app/ponto/motor_calculo_v2.py:2930] [app/ponto/motor_calculo_v2.py:2956] [app/ponto/motor_calculo_v2.py:2156] [app/ponto/motor_calculo_v2.py:3174]
-
-Isso permite, por exemplo, **60 min no laço mensal + 60 min no trecho R3** se ambos tiverem pelo menos 60 min disponíveis, entradas distintas, a mesma duração lida, flag `False` e nenhuma pausa entregue a cada conta. O ramo posicional chega à chamada com `intervalos=()` mesmo quando identificou um vão pela L-115. O teste do caso 2 fornece a forma «par fechado mais cauda posicional», com **janela fixa**. A reprodução com duração e a incidência em produção estão [nao verificado]. [app/ponto/motor_calculo_v2.py:2117] [app/ponto/motor_calculo_v2.py:2132] [app/ponto/motor_calculo_v2.py:2940] [app/ponto/tests/test_bob_dia_pago_se_contradiz.py:157] [nao verificado]
-
-## 5. Sonda de leitura na sombra
-
-O x_4 mediu `b_desconto_pre` em **608/143/33.626,02**, **639/153/35.867,19** e **703/171/40.863,64** — jornadas, colaboradores e minutos nas comps. 09, 10 e 11. Esse balde agrega pré-assinalações e o x_5 aplica a hipótese de duração inteira. O subconjunto de duração sem posição com trabalho de até 360 min está **[nao verificado]**. [x_4_medida.txt:3] [x_4_medida.txt:4] [x_4_medida.txt:5] [app/ponto/motor_calculo_v2.py:2117]
-
-A sonda usa o universo da competência, roda um PK por chamada pela porta real e observa os insumos e débitos do motor. Usa como corte a **soma das janelas efetivas antes do débito**, com as duas faixas do art. 71 e os minutos das opções (a) e (b). Jornadas com pausa marcada abaixo do piso aparecem em classe própria. O código vai pela entrada padrão de `python -B`, a partir de `app/`, no ambiente leitor da sombra. Desativei em memória a criação do diretório de logs e a configuração dos handlers de arquivo herdados. Execução na sombra e hash Git da cópia **[nao verificado]**. [app/ponto/services/fechamento.py:505] [app/ponto/services/fechamento.py:627] [app/ponto/services/fechamento.py:965] [app/ponto/motor_calculo_v2.py:2182] [app/ponto/turnos.py:532] [app/config/settings/sombra.py:47] [app/config/settings/saas.py:118]
-
-```python
-import json
-import logging
-import os
-import sys
-from collections import Counter, defaultdict
-from contextlib import ExitStack
-from unittest.mock import patch
-
-sys.dont_write_bytecode = True
-os.environ["DJANGO_SETTINGS_MODULE"] = "config.settings.sombra"
-os.environ["PGOPTIONS"] = "-c default_transaction_read_only=on"
-logging.disable(logging.CRITICAL)
-
-ANO = 2026
-MESES = (9, 10, 11)
-EMPRESAS = (2, 3, 4)
-EPS = 1e-7
-
-
-def observar_apuracao(destino, apurar, turnos, localizar):
-    # app/ponto/services/fechamento.py:342,413
-    # app/ponto/motor_calculo_v2.py:2853,2932,2959
-    def observar(colab, ini, fim, batidas, escalas, celulas, montar_motor, **kw):
-        normais, creditos = {}, defaultdict(list)
-        borda, em_periodo = (None, False), False
-        borda_real = turnos._borda_posicional
-
-        def ler_borda(do_dia):
-            nonlocal borda
-            resposta = borda_real(do_dia)
-            if not em_periodo:
-                borda = (do_dia[0].data_turno if do_dia else None, resposta is not None)
-            return resposta
-
-        with ExitStack() as pilha:
-            pilha.enter_context(patch.object(turnos, "_borda_posicional", ler_borda))
-
-            def montar(*args, **kwargs):
-                motor = montar_motor(*args, **kwargs)
-                valorar = motor._intervalos_da_jornada
-                cadastrar = motor._cadastro_intervalo_da_jornada
-                calcular = motor.calcular_periodo
-                reguas = {}
-                ultima = None
-
-                def medir(dia, pares, reconhecidos, escala, vinculo):
-                    nonlocal ultima
-                    regua = None
-
-                    def ler(*args, **kwargs):
-                        nonlocal regua
-                        regua = cadastrar(*args, **kwargs)
-                        return regua
-
-                    with patch.object(motor, "_cadastro_intervalo_da_jornada", ler):
-                        medidas = valorar(dia, pares, reconhecidos, escala, vinculo)
-
-                    # Mesmo reconhecimento do motor, antes do recorte e do débito.
-                    # app/ponto/motor_calculo_v2.py:2111
-                    tem_pausa = any(intervalos for _, _, _, intervalos in pares)
-                    tem_pausa |= any(
-                        (localizar(a[1]), localizar(b[0])) in reconhecidos
-                        and a[1] < b[0]
-                        for a, b in zip(pares, pares[1:])
-                    )
-                    ultima = (regua[:2] + (regua[3],), tem_pausa)
-                    for medida in medidas:
-                        reguas[id(medida)] = ultima
-                    return medidas
-
-                def periodo(entrada, saida, intervalos=(), **kwargs):
-                    nonlocal em_periodo, ultima
-                    preparado = 
-
-[truncado em 20000 de 29176 caracteres]
-
-_3889 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3891 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
