@@ -8936,6 +8936,17 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 13:26 colhido ESMERIL-ANDA-1712-1320 r.rc (13:25 rc=0): conferencia 3 aceita o commit depois do pouso da O10-D e recusa a ordem nova valer antes dele; CORRIGE a linha anterior: ate o commit vale a ORDEM-VIVA-1212-1925, e as partes do aval abrem por ordem direta dele | contestavel; conferencia 4 no ar
 - 13:28 colhido ESMERIL-ANDA-1712-1320 r.rc (13:28 rc=0): conferencia 4 verde, recibo gravado; PUXADA ESMERIL-DA-FABRICA construtor_f2 e construtor_r1 -> 2 vagas Codex
 - 13:34 colhido O10-D-PERMUTA-RECIPROCA inteira_j17/r.rc (13:34 rc=0): Ran 20431 tests, arvore 563586b7f; pouso_j17 espera so a bateria de host
+- 13:40 colhido ESMERIL-DA-FABRICA construtor_r1/r.rc (13:38 rc=0): runner em sombra no commit baf2dc880, so 2 arquivos novos, sem chamador; a sessao rodou a matriz, 26 casos iguais, e os 26 mutantes, todos acusados. Limite declarado: o comparador executa trechos do wrapper, nao o wrapper inteiro
+- 13:40 colhido ESMERIL-DA-FABRICA recorte_r1/r.rc (13:40 rc=0): matriz e mutantes do runner
+- 13:40 DESPACHO ESMERIL-DA-FABRICA: verificador do runner em sombra (verif_r1) -> Codex
+- 13:41 colhido REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE volta_c2/r.rc (13:39 rc=1): 3 vermelhos em 20385, todos registro com o nome antigo da funcao; contagem de sitios igual
+- 13:41 colhido REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE verif_c2/r.rc (13:39 rc=3): nao abriu, a volta veio vermelha
+- 13:41 colhido REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE inteira_c2/r.rc (13:39 rc=3): nao rodou pelo mesmo motivo; c3 no ar, commit 9318b4228, so os dois registros
+- 13:41 colhido FILA-LIVRE sonda_1712x/r.rc (13:05 rc=0): BUGPAR103 tem 103 perguntas em 44 pessoas no universo, e o defeito so aparece se alguem muda a pergunta no meio do comando avulso: saida simples, rodar o comando sem decisao em curso e reler a Pauta. A4-PUSH: 25 avisos em 90 dias, 12 pessoas, 1 em 30 dias, com a frase errada: aviso simples na origem
+- 13:41 DECIDIDO PELA LEI ENTRADA-DE-OBRA-1112-1620: BUGPAR103 nao vira obra | contestavel
+- 13:42 colhido CAL-RODAPE-E-PDF-SEM-CERTIDAO recorte_c2/r.rc (13:41 rc=0): 5 linhas de mutante, 0 vivos; a volta segue sozinha
+- 13:42 colhido ESMERIL-DA-FABRICA construtor_f2/r.rc (13:42 rc=0): 3b, vez, falha e morte do elo, commit 2722a064e, 5 arquivos de bin/; o patch do selo fechado test_acorda.sh foi lido e aplicado pela sessao
+- 13:43 colhido BO-[nome]-DESTRAVA volta_c4/r.rc (13:42 rc=0): volta verde, Ran 20384 tests; verificador abre sozinho
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.

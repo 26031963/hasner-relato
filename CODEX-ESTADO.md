@@ -1,7 +1,236 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 13:38** · publicado em **17/12/2026 13:39** (UTC-3)
+> Ultima resposta processada: **17/12/2026 13:44** · publicado em **17/12/2026 13:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 13:44 · sessao a0b856233c13 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: bloqueia 5 | fila 4 | proximo: corrigir o oráculo e isolar as escritas em cópia | onde: bin/codex_runner_compara.py:82
+
+## BLOQUEIO
+
+1. **O oráculo deixa o construtor passar por uma origem que o wrapper recusaria.** A fixture cria um repositório bare, simula a resolução da ref e encerra o recorte de validação logo antes de `[ -n "$VAGA" ]`. No wrapper integral, esse common-dir deixa `VAGA` vazia e a chamada sai com `2 PRE_CHECK`, sem executor. Na projeção, casos como `timeout_acima_teto` chegam ao replay e podem sair `IGUAL`. Outro falso verde possível é combinar `--construtor` em papel de leitura com uma saída em `logs/<OBRA>/final/`. O wrapper recusa o destino antes do trap, sem marcador. A projeção e o runner pulam essa fronteira e podem concordar no `2 PRE_CHECK` **com** marcador pela flag. (`bin/codex_runner_compara.py:46`, `bin/codex_runner_compara.py:85-96`, `bin/codex_runner_compara.py:133-155`, `bin/codex_runner.py:288-297`, `bin/codex_pergunta.sh:130-138`, `bin/codex_pergunta.sh:167-189`, `bin/codex_pergunta.sh:253`, `bin/codex_pergunta.sh:547-553`)
+
+2. **A projeção substitui o estado e o fecho que determinam o resultado.** Ela fixa `_CPUSET=0`, usa a pergunta crua como `CAB`, abre JSONL e stderr por nome, roda o replay sem o titular e injeta `RECUSA` com `_PROMO=""`. O wrapper monta `CAB`, lê o cpuset da fonte, usa descritores validados, entrega `GO` ao titular e tenta promover a resposta antes de decidir lease, inventário e `LIMITE`. Com evidência de quota e promoção falha, o wrapper sai `3 FALHA_TRILHA`; a projeção pode concordar com o runner em `75 LIMITE`. O teste de rc bruto zero também faz os dois concordarem em `3 FALHA_OPERACIONAL` por corte de sombra. O wrapper pode publicar `.id` e terminar em `0 OK`, ou terminar em `3 FALHA_TRILHA` se o fecho falhar. O trap de sombra só imprime o marcador, e o observador coleta ocorrências sem exigir que o marcador seja a última linha, como faz o selo. (`bin/codex_runner_compara.py:94-128`, `bin/codex_runner_compara.py:239-243`, `bin/codex_runner.py:256-265`, `bin/codex_runner.py:298-313`, `bin/codex_pergunta.sh:800-831`, `bin/codex_pergunta.sh:888-913`, `bin/codex_pergunta.sh:995-1023`, `bin/codex_pergunta.sh:1070-1090`, `bin/codex_pergunta.sh:1094-1157`, `bin/codex_pergunta.sh:1175-1194`, `bin/tests/test_codex_n_vagas.sh:350-353`)
+
+3. **A matriz fixa o locale que determina se há `LIMITE`.** Com rc `7` e stderr contendo apenas `é429é`, o `\b429\b` pode casar em `LC_ALL=C` e deixar de casar num locale UTF-8 em que `é` seja letra. Os dois lados da matriz recebem `C`; o trecho integral usa o locale da chamada. Há também uma diferença de bytes: a substituição de comando em `MSG="$(…)"` descarta NUL, enquanto o runner preserva esse byte na trilha. Locale efetivo do vivo e ocorrência desses dados em produção [nao verificado]. (`bin/codex_runner_compara.py:158-174`, `bin/codex_pergunta.sh:1148-1157`, `bin/codex_runner.py:210-219`, `bin/codex_runner.py:245-250`)
+
+4. **O comparador pode escrever no `bin/` vivo.** `BIN` é a pasta do arquivo real do comparador. Se esse arquivo estiver no `bin/` vivo, a execução cria ali `sombra-runner-*`, com repositório, logs e as duas cópias da fixture. O gerenciador de contexto limpa na saída normal e nas exceções que desenrolam o contexto. Com `SIGKILL` no processo do comparador, a limpeza não roda e a pasta pode ficar. O diretório corrente e o caminho do wrapper passado por argumento não restringem esse destino. (`bin/codex_runner_compara.py:15-16`, `bin/codex_runner_compara.py:146-155`, `bin/codex_runner_compara.py:250-269`, `bin/codex_runner_compara.py:295-310`)
+
+5. **As entradas com executor injetado aceitam destinos fora da cópia.** No fluxo normal da matriz, `taskset` vira replay, o runner recebe o mesmo executor falso e o trecho de vaga fica de fora. O CLI direto do runner recusa antes da execução por falta do estado e do executor. Já `rodar()` aceita um executor sem verificar que seja falso, grava nos caminhos de `Preparado` e resolve `CODEX_LOGD` sem confiná-lo à raiz. Assim, até um executor falso pode causar escrita em `logs/` vivo se receber esses destinos. O modo interno `--replay` também abre a trilha ao lado de `SOMBRA_CASO` antes de conferir `-o`; o modo interno `--runner` carrega o arquivo indicado e deriva os destinos da fonte recebida. CLI real ou tomada de vaga pelos dois arquivos no fluxo entregue [nao verificado]; a chamada do executor real e a admissão estão nos trechos do wrapper que a matriz pula. (`bin/codex_runner.py:117-125`, `bin/codex_runner.py:232-235`, `bin/codex_runner.py:296-324`, `bin/codex_runner_compara.py:89-98`, `bin/codex_runner_compara.py:178-215`, `bin/codex_runner_compara.py:329-336`, `bin/codex_pergunta.sh:671-710`, `bin/codex_pergunta.sh:1070-1090`)
+
+## FILA
+
+1. **Precedência e RED.** Nas checagens compartilhadas, a ordem coincide: CLI → origem/ref → obra → papel → `--encadeia` → teto por papel → timeout → sonda → anexos → checagens iniciais do construtor. A fronteira de saída e a topologia do construtor quebram a equivalência descrita no bloqueio 1. Com estado injetado, o runner pula essas recusas e pode sair por `LIMITE` ou `INVENTARIO` antes de emitir `FORA_ESCOPO`. A lista nominal do brief aparece na matriz, mas os pares de inválidas cobrem só ref × obra, papel × timeout e `--encadeia` × timeout. Falta, por exemplo, **sonda inexistente + anexo inexistente**. Um mutante que verifica anexos antes da sonda sobreviveria aos 26 casos. O anexo registra 26 iguais e os 26 mutantes fornecidos detectados contra a projeção. (`bin/codex_pergunta.sh:112-189`, `bin/codex_pergunta.sh:253`, `bin/codex_pergunta.sh:547-553`, `bin/codex_runner.py:143-189`, `bin/codex_runner.py:256-265`, `bin/codex_runner.py:288-306`, `bin/codex_runner_compara.py:38-69`, `x_2_brief.md:33-35`, `x_4_mutantes.txt:1-27`)
+
+2. **A regex pode ler um teto errado em silêncio.** Se uma recalibração acrescentar `sonda) TETO_S=900;;` **antes** de `leitura|censo|sonda) TETO_S=1179;;` e esquecer de retirar `sonda` do grupo, o Bash aplica a primeira alternativa, `900`. O dicionário Python sobrescreve a chave com a última, `1179`, e aceita a tabela. A matriz atual não executa o papel `sonda`. (`bin/codex_pergunta.sh:158-161`, `bin/codex_runner.py:23-30`, `bin/codex_runner_compara.py:38-69`)
+
+3. **O zero do runner existe na ajuda.** Com o wrapper desta cópia, rc classificado `0` vira recusa `3`, com `FALHA_OPERACIONAL` quando há marcador. `--help` sai `0` pelo `argparse` antes de `rodar()` e imprime ajuda. Há ainda um zero possível pela API injetada se a fonte fornecida declarar `LIMITE=0`: a extração aceita `0` e a recusa por quota devolve esse valor diretamente. (`bin/codex_pergunta.sh:108`, `bin/codex_runner.py:31`, `bin/codex_runner.py:260-265`, `bin/codex_runner.py:305-324`)
+
+4. **Próxima fatia, guarda 3, em cópia e sombra.** Resolver pergunta e anexos uma vez, preservar a ordem, montar os bytes do prompt e usar lista de nomes e envelope locais de teste. Conferir que o wrapper passa um argumento ao envelope padrão e recusa sonda no construtor. (`bin/codex_pergunta.sh:123-126`, `bin/codex_pergunta.sh:162-166`, `bin/codex_pergunta.sh:551`, `bin/codex_pergunta.sh:832-913`, `bin/sonda_leitura.sh:55-71`, `x_6_aval.txt:1`)  
+   **CENSO FECHADO** — leitores: censo do construtor, raspagem da pergunta para `ini`, agregador de anexos e stdin do executor. Escritores: wrapper para bruto, recorte e `CAB`; `raspar_publico.py` para `SESSAO.md`. (`bin/codex_pergunta.sh:669`, `bin/codex_pergunta.sh:841-858`, `bin/codex_pergunta.sh:873-913`, `bin/codex_pergunta.sh:1074-1089`, `bin/raspar_publico.py:19-40`)  
+   **RED** — comparar bytes, ordem e argv; cruzar sonda e anexo inválidos; injetar falha de lista e de envelope, UTF-8 inválido e UTF-8 válido com NUL; medir 299.999, 300.000 e 300.001 bytes **após** a raspagem, inclusive corte multibyte. Exigir zero chamadas nos casos recusados e um mutante que cada caso derrube. A troca segue condicionada ao aval do Ronald. (`bin/codex_pergunta.sh:162-166`, `bin/codex_pergunta.sh:873-913`, `bin/raspar_publico.py:25-40`, `bin/tests/test_codex_sonda.sh:105-131`, `x_6_aval.txt:1`)
+
+**Selos.** A leitura estática não mostrou selo que fique vermelho só pela presença dos dois `.py`. Os censos `#G` e `#V` leem o wrapper e as fontes nomeadas; o `JUIZ-FECHADA` enumera os 12 caminhos e os selos de `bin/tests/` que os nomeiam. As varreduras de `bin/*.py` conferidas procuram recortes do topo do `RELATO` ou uma âncora específica, ausentes dos dois arquivos. Execução dos selos, equivalência com o wrapper integral e identidade Git da cópia no hash informado [nao verificado]. (`bin/tests/test_codex_pergunta.sh:1533-1534`, `bin/tests/test_codex_n_vagas.sh:1368-1372`, `bin/tests/test_wrapper2_lista_fechada.sh:18-45`, `bin/tests/test_parei_estaciona_so_a_obra.sh:426-459`, `bin/tests/test_vigia_arvore_delega_no_relato.sh:29`, `bin/tests/test_vigia_arvore_delega_no_relato.sh:62-71`)
+
+## 17/12 13:42 · sessao 546ac8368f5a · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir o RED-CERTO e Opus aplicar o patch do selo fechado | onde: bin/tests/test_colher_rc.sh:972
+
+O selo `test_colher_rc.sh` saiu com `rc=0` usando repositório, relógio e lançadores fictícios. Os seis REDs falharam na base e cada mutante abaixo fez seu caso sair com `rc=1` pela asserção esperada. A certificação do Code, o laudo do Opus, os selos fechados e o efeito em produção ficam [nao verificado]. (`bin/tests/test_colher_rc.sh:972`, `bin/tests/test_colher_rc.sh:1173`)
+
+| Decisão | Causa, cura e leitores |
+|---|---|
+| Motivo | O juiz recebia o código sem a prova da causa. O leitor do executor agora vincula o marcador da chamada ou o fim do log da volta ao `FIM`. O juiz confronta o código com o recibo e indica motivo ausente, ilegível ou contraditório. A colheita V6 reaproveita o diagnóstico. (`bin/acorda.py:292`, `bin/acorda.py:333`, `bin/rc_sem_colher.py:552`, `bin/rc_sem_colher.py:657`, `bin/colher_rc.py:121`) |
+| Vez | A recusa encerrava a oportunidade do elo. A recusa provada preserva o gatilho, mantém a etapa e reabre a janela a partir do registro. O disparo espera 120 s e a recusa da própria admissão usa o mesmo relógio. A espera e a colheita consultam o juiz. (`bin/acorda.py:234`, `bin/acorda.py:502`, `bin/rc_sem_colher.py:627`, `bin/rc_sem_colher.py:771`, `bin/rc_sem_colher.py:947`) |
+| Limite e falha | O motivo se perdia na devolução. `LIMITE` inclui o papel e encerra a rota automática. Os códigos 3, 71 e 124 devolvem a etapa com diagnóstico. O juiz mostra a pendência na trilha de colheita, e a marca V6 encerra a cobrança do recibo. (`bin/rc_sem_colher.py:552`, `bin/rc_sem_colher.py:657`, `bin/rc_sem_colher.py:1321`, `bin/tests/test_colher_rc.sh:1035`, `bin/tests/test_colher_rc.sh:1050`) |
+| Morte e incerteza | A morte dependia do `FIM` do leitor. A reconciliação confere os dois PIDs e seus instantes de início, a meta, a lease e o recibo antes de gravar um único `FIM` de supervisão. O juiz expõe a etapa em `OBRA PARADA`. A autoria de `r.rc` continua no lançador. A reserva incerta segura outro GO da mesma obra, inclusive quando o plano troca de par. (`bin/acorda.py:386`, `bin/acorda.py:402`, `bin/rc_sem_colher.py:610`, `bin/rc_sem_colher.py:1030`) |
+| Disparo | O julgamento do lançador continua na porta tipada. `RESERVADO` precede o GO e o juiz reaplica a prova do par antes da execução. (`bin/acorda.py:96`, `bin/acorda.py:497`, `bin/acorda.py:509`, `bin/rc_sem_colher.py:799`) |
+
+### Mutantes contra a candidata
+
+**SEM_VAGA perde a posição.** Apaga o reconhecimento da recusa provada. O selo volta a cobrar a sessão. (`bin/tests/test_colher_rc.sh:972`)
+
+```diff
+--- a/bin/rc_sem_colher.py
++++ b/bin/rc_sem_colher.py
+@@ -547,5 +547,5 @@
+     @staticmethod
+     def _sem_vez(t):
+-        return len(t.fim) >= 3 and t.fim[0] == '75' and t.fim[1].isdigit() and t.motivo in AC.SEM_VEZ
++        return False
+ 
+     @staticmethod
+```
+
+**Todo 75 vira LIMITE.** Apaga a exigência da prova do motivo. O 75 sem marcador sai como limite. (`bin/tests/test_colher_rc.sh:1035`)
+
+```diff
+--- a/bin/rc_sem_colher.py
++++ b/bin/rc_sem_colher.py
+@@ -551,5 +551,5 @@
+     @staticmethod
+     def _diagnostico(codigo, motivo='', papel=''):
+-        if motivo == 'LIMITE' and codigo == '75':
++        if codigo == '75':
+             return f'{papel}: LIMITE'
+         divergencia = {
+```
+
+**LIMITE perde a prova do verificador.** Descarta o marcador válido. A devolução perde o papel e o motivo esperados. (`bin/tests/test_colher_rc.sh:1050`)
+
+```diff
+--- a/bin/acorda.py
++++ b/bin/acorda.py
+@@ -303,5 +303,6 @@
+                 elif linha.startswith(b'codex: LIMITE'):
+                     m = re.fullmatch(rb'codex: LIMITE \(rc=75\)(?: -- [^\r\n]+)?\n', linha)
+-                    provas.add(('75', 'LIMITE') if m else ('', 'MOTIVO_ILEGIVEL'))
++                    if not m:
++                        provas.add(('', 'MOTIVO_ILEGIVEL'))
+     fim_volta = volta.with_suffix('.fim') if volta else None
+     if (volta and _arquivo(volta) and _arquivo(fim_volta)
+```
+
+**Morte exige `r.rc`.** Faz a ausência do recibo impedir a reconciliação. As duas passagens ficam sem `FIM`. (`bin/tests/test_colher_rc.sh:1079`)
+
+```diff
+--- a/bin/acorda.py
++++ b/bin/acorda.py
+@@ -420,5 +420,5 @@
+             if not ADM._tenta(lease) or not ADM._mesmo_inode(lease, etapa):
+                 continue
+-            if os.path.lexists(recibo) and (not t.saida_anterior or identidade(recibo) != t.saida_anterior):
++            if not os.path.lexists(recibo) or (not t.saida_anterior or identidade(recibo) != t.saida_anterior):
+                 continue
+             if t.estados() != ('morto', 'morto'):
+```
+
+**Lease viva vira morte.** Remove a prova de disponibilidade da trava da etapa. A reconciliação grava `FIM` com a lease presa. (`bin/tests/test_colher_rc.sh:1094`)
+
+```diff
+--- a/bin/acorda.py
++++ b/bin/acorda.py
+@@ -418,5 +418,5 @@
+                 continue
+             lease = ADM._abre_wt(etapa)
+-            if not ADM._tenta(lease) or not ADM._mesmo_inode(lease, etapa):
++            if not ADM._mesmo_inode(lease, etapa):
+                 continue
+             if os.path.lexists(recibo) and (not t.saida_anterior or identidade(recibo) != t.saida_anterior):
+```
+
+**PID reaproveitado vira execução viva.** Remove a comparação do instante de início. O juiz perde a indicação de reaproveitamento. (`bin/tests/test_colher_rc.sh:1122`)
+
+```diff
+--- a/bin/acorda.py
++++ b/bin/acorda.py
+@@ -395,6 +395,4 @@
+     except (OSError, ValueError, IndexError):
+         return 'incerto'
+-    if str(atual) != inicio:
+-        return 'reaproveitado'
+     return 'morto' if estado in ('Z', 'X') else 'vivo'
+ 
+ 
+```
+
+### Patch para o Opus
+
+O selo fechado precisa ler o detalhe novo da trilha, exercer a espera do novo par da mesma obra e esperar o diagnóstico no recibo vermelho. O controle de `SEM_GO` roda em fixture própria para isolar a reserva sem prova. Aplicação e execução deste patch [nao verificado]. (`bin/tests/test_acorda.sh:182`, `bin/tests/test_acorda.sh:328`, `bin/tests/test_acorda.sh:376`, `bin/tests/test_acorda.sh:938`)
+
+```diff
+--- a/bin/tests/test_acorda.sh
++++ b/bin/tests/test_acorda.sh
+@@ -182,5 +182,12 @@
+         if (n != 3 || d[2] !~ /^[0-9]+:[0-9a-f]{64}$/ || d[3] !~ /^(red|mutantes|inteira|verificador)$/) ruim(); next }
+-      $2 == "LANCADO" { if ($7 !~ /^[0-9]+$/) ruim(); pid[par] = $7; next }
++      $2 == "RECUSA" {
++        if (n != 6 || d[1] !~ /^[0-9a-f]{40}$/ || d[5] !~ /^(SEM_VAGA|META_OCUPADA|PAUSADO)$/ ||
++            d[6] !~ /^[0-9]+[.][0-9]+$/) ruim(); next }
++      $2 == "LANCADO" {
++        if (n != 5 || d[1] !~ /^[0-9]+$/ || d[2] !~ /^([0-9]+|[?])$/ || d[3] !~ /^[0-9]+$/ ||
++            d[4] !~ /^([0-9]+|[?])$/ || d[5] !~ /^(-|[0-9]+:[0-9a-f]{64})$/) ruim()
++        pid[par] = d[1]; next }
+       $2 == "FIM" {
+-        if ((n != 4 && n != 7) || d[1] != pid[par] || d[2] !~ /^[0-9]+$/ || d[3] !~ /^[0-9]{19}$/ ||
++        if (d[n] ~ /^motivo=[A-Z0-9_]+$/) --n
++        if ((n != 4 && n != 7) || d[1] != pid[par] || d[2] !~ /^([0-9]+|[?])$/ || d[3] !~ /^[0-9]{19}$/ ||
+             d[4] !~ /^(-|[0-9]+:[0-9a-f]{64})$/) ruim(); next }
+@@ -328,3 +335,3 @@
+   _rastro "$aberto"
+-  # Sem FIM, o par que divide o gatilho ou o lancador espera. O par independente anda.
++  # A lease do elo sem FIM segura o novo GO da mesma obra, inclusive com outro par.
+   mkdir -p "$O/red2"
+@@ -341,11 +348,13 @@
+   _passa
+-  _espera_contador 2
+-  _rastro "$aberto" "$(_par red2 inteira2)"
+-  # Com o FIM e o alvo livre, o par distinto anda. O mesmo par, com o mesmo gatilho, nao repete.
++  _rastro "$aberto"
++  _igual contador 1 "$(_linhas "$C")"
+   : > "$A/ctl/inteira.libera"
+   fim=$(_evento FIM red inteira)
+-  _rastro "$aberto" "$(_par red2 inteira2)" "$fim"
+-  _plano red inteira
+-  _passa
+-  _rastro "$aberto" "$(_par red2 inteira2)" "$fim"
++  _rastro "$aberto" "$fim"
++  _passa
++  _espera_contador 2
++  _rastro "$aberto" "$fim" "$(_par red2 inteira2)"
++  _plano red inteira
++  _passa
++  _rastro "$aberto" "$fim" "$(_par red2 inteira2)"
+   _quieto 2
+@@ -354,3 +363,3 @@
+   _espera_contador 3
+-  _rastro "$aberto" "$(_par red2 inteira2)" "$fim" "$(_par red2 inteira)"
++  _rastro "$aberto" "$fim" "$(_par red2 inteira2)" "$(_par red2 inteira)"
+   _quieto 3
+@@ -376,4 +385,4 @@
+   _passa
+-  _espera_contador 1
+-  _rastro "$(_evento RESERVADO red inteira)" "$(_par red2 inteira2)"
++  _rastro "$(_evento RESERVADO red inteira)"
++  _quieto 0
+   # Vencida e republicada, a reserva sem LANCADO nem SEM_GO continua sem prova de que o GO nao saiu.
+@@ -382,5 +391,6 @@
+   _passa
+-  _rastro "$(_evento RESERVADO red inteira)" "$(_par red2 inteira2)"
+-  _quieto 1
+-  # SEM_GO: o titular responde que o executor nao subiu (a saida dele e um diretorio). So essa prova libera, aos 180 s.
++  _rastro "$(_evento RESERVADO red inteira)"
++  _quieto 0
++  # Controle em outra fixture. SEM_GO comprova que o executor nao subiu.
++  _arvore 5-sem-go
+   mkdir -p "$O/red3" "$A/logs/acorda/OBRA-SELO.inteira3.out"
+@@ -391,3 +401,3 @@
+   sem_go=$(_evento RESERVADO red3 inteira3; _evento SEM_GO red3 inteira3)
+-  _rastro "$(_evento RESERVADO red inteira)" "$(_par red2 inteira2)" "$sem_go"
++  _rastro "$sem_go"
+   rmdir "$A/logs/acorda/OBRA-SELO.inteira3.out"
+@@ -396,8 +406,8 @@
+   _passa
+-  _rastro "$(_evento RESERVADO red inteira)" "$(_par red2 inteira2)" "$sem_go"
+-  _quieto 1
++  _rastro "$sem_go"
++  _quieto 0
+   _envelhece inteira3 180
+   _passa
+-  _espera_contador 2
+-  _rastro "$(_evento RESERVADO red inteira)" "$(_par red2 inteira2)" "$sem_go" "$(_par red3 inteira3)"
++  _espera_contador 1
++  _rastro "$sem_go" "$(_par red3 inteira3)"
+ )
+@@ -938,3 +948,5 @@
+   _orfao "$A/devolvido"
+-  _igual "devolvido ($1)" "RC SEM COLHER OBRA-SELO $fica/r.rc $(date -r "$O/$fica/r.rc" +%H:%M) rc=$4" \
++  local detalhe=''
++  if [[ "$4" == 1 ]]; then detalhe=' (divergencia: motivo ausente)'; fi
++  _igual "devolvido ($1)" "RC SEM COLHER OBRA-SELO $fica/r.rc $(date -r "$O/$fica/r.rc" +%H:%M) rc=$4$detalhe" \
+     "$(cat "$A/devolvido")"
+```
 
 ## 17/12 13:38 · sessao b0421a8cd7e4 · ESMERIL-DA-FABRICA · construtor · origem=Code
 
@@ -1924,87 +2153,4 @@ O `trabalha` reposto chega ao leitor de escala, ao cartório e à grade que forn
 
 Uma janela de um explorador excedeu a dieta de leitura: 142 linhas a partir de `app/colaboradores/management/commands/corrigir_escala_retroativa.py:83`. A correspondência da cópia com o hash informado e a execução dos REDs ficam [nao verificado].
 
-## 17/12 12:37 · sessao 59c3396913fe · ANEXO-ORFAO-REABRIR-SOB-ATOMIC · leitura · origem=Code
-
-RESUMO: achado | perguntas de lei 0 | proximo: medir pessoas e dias pela porta real antes de abrir a construcao | onde: app/ponto/signals.py:183
-
-## 1. Mapa do defeito
-
-**Confirmado na cópia.** As duas linhas da fila apontam para a mesma falha. O `post_save` de `Ausencia` chama `_julgar_dias` sem `usando_savepoint`. Nessa entrada, o helper usa `nullcontext()` e `engolir` registra e captura a exceção. Um erro SQL que chega a esse `engolir` pode deixar a transação do ato abortada. A próxima consulta pode expor a falha secundária, ou a saída do `atomic` pode desfazer o ato sem propagar o erro original. O repositório documenta esse segundo efeito no BUG 120. `x_1_linhas_backlog.md:901`, `x_1_linhas_backlog.md:906`, `app/ponto/signals.py:97–114`, `app/ponto/signals.py:179–188`, `app/core/observ.py:73–91`, `app/core/observ.py:128–137`.
-
-| Ato | Onde grava sob `atomic` e o que a pessoa vê hoje |
-|---|---|
-| **Reabrir rejeitada** | Reenvio pelo lançamento e reversão pelo DP convergem em `_reabrir`. O `atomic` de `_ato_com_anexo` abrange os saves de documento, descrição, estado e eventual prazo. Se a falha aparece na releitura do insumo, as cascas de reversão e reenvio deixam o erro técnico escapar das traduções de negócio. O ramo de sucesso da reversão diz “Rejeicao revertida: a ausencia voltou para …”. Se a falha ocorrer no último save e o rollback só aparecer na saída do bloco, há risco de resposta de sucesso com o estado anterior. `app/ponto/services/ausencia.py:301–317, 538–539, 1132–1139, 1480–1515`; `app/ponto/views.py:2820–2832`; `app/api/views.py:1792–1829`; `app/core/observ.py:128–136`. |
-| **Decidir ausência** | `decidir` abre `atomic`. A transição salva em `mudar_estado`. A edição do período de uma ausência já aprovada pode salvar direto em `_decidir_no_ato`. A cauda relê o insumo da folha. Aprovação e rejeição individuais, inclusive seus grupos de dias irmãos, traduzem o erro que escapa como `Erro: {e}`. Os lotes de decisões independentes tratam recusas de negócio por item. `app/ponto/services/ausencia.py:1090–1092, 1132–1142, 1194–1195, 1263–1286`; `app/ponto/views.py:2463–2515, 2857–2908, 2918–2924, 2945–2979`. |
-| **Cancelar férias** | Admin individual, massa e correção de concluída passam pela unidade que devolve o saldo, rejeita cada ausência viva pela FK de origem e salva o agendamento. O `post_save` roda no save da rejeição. Se a auditoria seguinte falha por causa da transação abortada, `evento` devolve `None` e a porta desfaz tudo com `TrilhaDaRejeicaoNaoGravada`. A tela aponta a falha no histórico, inclusive por agendamento no lote, embora o primeiro erro tenha sido no cartório. O cancelamento comum do DP salva o agendamento e pode alcançar o **`post_delete`** da ausência pelo espelho, que tem a mesma falta de isolamento. `app/ferias/services.py:661–708`; `app/ferias/models.py:388–394, 439–449`; `app/ponto/services/ausencia.py:1554–1563, 1667–1696`; `app/ferias/views.py:396–408, 452–455, 617–633`; `app/ponto/signals.py:186–188`. |
-| **Outros saves** | Nascimento normal e espelho de férias chegam ao INSERT sob `atomic`. Também passam pela borda a anexação, a edição de registro, a mudança de estado por tipo, a escalada de prazo e a rederivação de fim. O lançamento web de INSS ainda reúne a ausência e a alteração de situação sob um `atomic` externo. A mensagem efetivamente exibida em produção por cada uma dessas portas está **[nao verificado]**. `app/ponto/services/ausencia.py:437–448, 665–668, 726–727, 776–816, 1159–1173, 1374–1383, 1573–1579, 1928–1941`; `app/ponto/views.py:2629–2667`. |
-
-O anexo `x_1` identifica os achados da fila. Ocorrências reais, arquivos órfãos atribuíveis a este erro e mensagens recebidas em produção estão **[nao verificado]**. `x_1_linhas_backlog.md:901,906`.
-
-## 2. O isolamento que já existe
-
-**Serve para o SQL que passa pelo bloco.** `_julgar_dias` abre `atomic(using=...)` dentro de `engolir`, quando o alias foi informado e já está em transação. Assim, a exceção sai do `atomic` e desfaz o savepoint antes de ser capturada. O bloco já inclui a descoberta dos dias e o laço do cartório. Em `Ausencia`, `instance.colaborador` é avaliado antes da chamada e pode exigir leitura se a relação estiver sem cache. A proposta inclui essa leitura no mesmo perímetro protegido. `app/ponto/signals.py:97–114, 151–164, 179–188`; `app/ponto/models.py:747–749`.
-
-Hoje, **só a rejeição humana de `Justificativa` pelo DP** pede o savepoint. O receiver identifica `status='rejeitada'` junto de `motivo_rejeicao` em `update_fields`. Individual e lote chegam à porta que grava esses campos sob `atomic`. A rejeição automática grava `status` e `descricao`. Aprovação, demais saves de justificativa, os dois receivers de batida e os dois de ausência ficam com o padrão `None`. O motivo escrito para a seleção é distinguir a rejeição do DP da automática. Uma justificativa para deixar cada um dos demais caminhos sem proteção está **[nao verificado]**. `app/ponto/signals.py:167–204`; `app/ponto/services/justificativa.py:327–360, 422, 461`; `app/ponto/views.py:1979`.
-
-## 3. Censo fechado da borda em `ponto/signals.py`
-
-O módulo é registrado por `PontoConfig.ready`. O censo abaixo cobre os receivers ali registrados e seus consumidores diretos. O `pre_save` de batida é o único fora da coluna de captura: lê a foto anterior, usada no julgamento do salvamento, e deixa a exceção subir. `app/ponto/apps.py:7–8`; `app/ponto/signals.py:36–42`; `app/ponto/turnos.py:3282–3292`.
-
-| Receivers | Quem aciona, saída e quem a usa |
-|---|---|
-| **Cartório de ausência, save e delete** | A porta declarada é `services/ausencia.py`, com catraca de escrita. Os saves estão no mapa. Os deletes vêm do espelho, da remoção pela origem, da limpeza de ensaio e da relação de férias com `CASCADE`. O backfill nominal usa `update()` e altera apenas a origem, sem `post_save`. O receiver entrega os dias a `julgar_celula`. A saída gravada é a célula com ata, impressão e veredito. A reconciliação de silêncio, a fábrica de perguntas e o espelho têm leituras dessa saída. `app/core/portas.py:485–490`; `app/ponto/tests/test_chokepoint_ausencia_gate.py:23–37, 51–65`; `app/ponto/models.py:795–803`; `app/ponto/services/ausencia.py:1554–1563, 1583–1588, 1636–1649, 1784–1795, 1911–1924`; `app/ponto/signals.py:179–188`; `app/ponto/services/cartorio.py:1631–1642, 2183–2189`; `app/chamados/services/silencio_ausencia.py:29–41`; `app/chamados/services/fabrica_da_celula.py:92–123`; `app/ponto/services/espelho.py:492`. |
-| **Cartório de batida, save e delete, e cartório de justificativa, save** | Gravação, anotação e remoção de `Batida` vêm da porta de registro. O cartório de batida entrega os dias do evento e seus anteriores. `Justificativa` entrega `data_turno`, com o opt-in do DP descrito acima. Os três convergem na mesma saída de célula. O reconciliador de batida vem depois do cartório para consumir a lavra do evento. `app/core/portas.py:103`; `app/ponto/registro_batida.py:223, 315–365, 409–430`; `app/ponto/signals.py:129–138, 167–204, 208–230, 245–254`. |
-| **Núcleo de batida, save e delete, e núcleo de escala, save** | `Batida` e `EscalaColaborador` acionam `recompute_turnos`. Há `except Exception` nos helpers. A substituição de `TurnoMaterializado` tem `atomic` próprio, mas as leituras preparatórias vêm antes dele. Flip e reconciliação de chamados leem o materializado. `app/core/portas.py:103,473`; `app/ponto/signals.py:19–33, 45–48, 60–86`; `app/ponto/nucleo.py:40–70`; `app/ponto/services/flip_batida.py:56–58`; `app/chamados/reconciliador.py:98,172`. |
-| **Tempo real de batida, save** | Só na criação. `publicar_batida` captura falha do SQL `pg_notify` sem savepoint local. O servidor SSE escuta o canal agregado. `app/ponto/signals.py:51–57`; `app/ponto/realtime.py:22–46`; `app/sse_server.py:74–77`. |
-| **Reconciliador de batida, save** | Chama a reconciliação de chamados e o fechamento de adesão em dois `try/except` síncronos, sem savepoint nessa borda. A ordem do receiver o faz ler depois do cartório. `app/ponto/signals.py:208–230, 245–276`. |
-| **Consumidor de ausência, save e delete** | Os mesmos escritores de ausência agendam `on_commit`. Após o commit, um bloco tenta devolver perguntas absorvidas pela rejeitada e outro reconcilia a cobrança e fecha o chamado de ausência decidida. O leitor de silêncio consulta a lâmpada gravada. O callback fica fora da transação principal. `app/ponto/signals.py:280–323`; `app/chamados/services/materializacao.py:1325–1343`; `app/chamados/services/silencio_ausencia.py:29–41,123–131`; `app/ponto/services/ausencia.py:986–990`. |
-| **Geofence de posto, save** | A porta de posto grava o cadastro. O receiver agenda `on_commit` e a reavaliação best-effort lê os chamados vivos `gps_fora_geofence` daquele posto. `app/core/portas.py:456`; `app/colaboradores/services/estrutura.py:43–94`; `app/ponto/signals.py:326–346`. |
-
-## 4. Contrato de entrada e estado após falha
-
-- **O ato principal válido grava.** O savepoint do cartório começa antes de resolver o colaborador e descobrir os dias, na conexão `using` do sinal, quando há transação ativa. Ele abrange o julgamento daquela chamada do receiver. A falha que chega à borda desfaz as escritas desse julgamento e só então é registrada, com `ausencia_id`, operação e causa. O ato continua com as próprias consultas, trilhas e callbacks. A proposta cobre `post_save` e `post_delete` de `Ausencia` porque o cancelamento de férias percorre ambos. `app/ponto/signals.py:97–114, 151–188, 289–323`; `app/core/observ.py:73–91, 128–137`; `app/ferias/services.py:690–706`; `app/ponto/services/ausencia.py:1554–1563`.
-- **O estado de negócio segue a porta.** Reabertura com anexo vai para decisão do DP. Sem anexo, quando o tipo exige documento, volta para o colaborador com prazo. Decisão conserva seus carimbos e período. Cancelamento admin devolve saldo uma vez, grava a trilha exigida e remove os espelhos da própria origem. Falha no INSERT/UPDATE principal, no commit ou na trilha obrigatória de férias continua sendo falha do ato, com a limpeza de upload onde a porta já a prevê. `app/ponto/services/ausencia.py:301–317, 665–684, 1044–1062, 1250–1272, 1499–1515, 1683–1696`; `app/ferias/services.py:679–708`.
-- **O dia fica a cargo do cartório.** Sem outra lavra bem-sucedida, fica a ata anterior, ou segue sem carimbo. Outro fato pode chamar o mesmo juiz. Para dias passados elegíveis, `processar_cartorio --apply` usa esse juiz em lote e redescobre célula sem carimbo ou com impressão divergente. Há guardas de horizonte, turno e competência entregue. O vigia de ausência sinaliza uma classe de divergência, e `engolir` fornece o rastro técnico. Uma fila durável específica para essa exceção ou prazo garantido de recuperação em produção está **[nao verificado]**. `app/ponto/signals.py:90–114`; `app/ponto/services/cartorio.py:1631–1662, 2397–2456`; `app/ponto/management/commands/processar_cartorio.py:1–13, 46–70`; `app/config/crons.py:668–671`; `app/ponto/management/commands/vigiar_ausencia_x_veredito.py:10–11`; `app/core/observ.py:56–91`.
-
-## 5. Matriz de REDs
-
-**Injeção comum.** Usar a porta real em `TransactionTestCase` com PostgreSQL, com fixture que tenha célula passada elegível. Armar `connection.execute_wrapper` no alias do ato e executar **uma vez** `SELECT 1 / 0` no cursor real, limitado ao ponto do cartório escolhido. Registrar e conferir o SQLSTATE `22012`, que houve erro dentro do `atomic` e que a exceção original chegou ao log. Conferir o estado com queries após a saída do `atomic`, o retorno da porta e a execução dos callbacks efetivamente registrados. O selo de rejeição de justificativa já mostra a técnica. Execução dos REDs desta obra **[nao verificado]**. `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:430–465`; `app/ponto/tests/test_lost_update_ausencia_c10.py:35–53`; `CLAUDE.md:22–23`.
-
-| RED | Regra escrita antes do código | Onde provocar o erro e o que observar |
-|---|---|---|
-| **1. Reenvio com upload** | A mesma ausência reabre, aponta para o upload novo e vai ao DP. | Falhar no primeiro SELECT do cartório após o save de `documento`. Conferir PK, estado, arquivo legível, trilha e resposta da porta. `app/ponto/services/ausencia.py:538–539, 1499–1515`; `app/api/views.py:1820–1829`. |
-| **2. Reversão sem anexo** | Quando o tipo exige documento, o estado e o prazo ficam gravados juntos. | Falhar só no julgamento do último save, o de `prazo_documento`. Recarregar a linha e conferir estado e prazo, além do texto da reversão. `app/ponto/services/ausencia.py:1055–1062, 1507–1515`; `app/ponto/views.py:2828–2832`. |
-| **3. Decisão e edição de período** | Aprovação, rejeição e correção de período gravam os campos e carimbos exigidos. Um erro apenas do cartório em um irmão permite concluir a decisão válida do grupo. | Falhar no julgamento de um irmão e, em outro cenário, após o save que só grava carimbos/período. Conferir todos os irmãos, trilha, resposta e avisos pós-commit. `app/ponto/services/ausencia.py:1250–1286`; `app/ponto/views.py:2857–2908, 2918–2924, 2945–2979`. |
-| **4. Cancelamento admin de férias** | O cancelamento válido devolve saldo uma vez, registra a rejeição, remove os espelhos próprios e contabiliza sucesso. | Falhar no cartório do save de uma ausência antes de `_ev_rej`. Passar pelo individual e pelo lote, com outro agendamento no lote. Conferir saldo, status, trilhas e linhas da outra origem. `app/ferias/services.py:691–708`; `app/ponto/services/ausencia.py:1554–1563, 1673–1696`; `app/ferias/views.py:617–633`. |
-| **5. Remoção do espelho** | O cancelamento válido do DP confirma saldo, agendamento e remoção mesmo com falha no julgamento da remoção. | Armar a injeção no `post_delete`, dentro do cartório. Conferir commit do cancelamento e resposta de saldo devolvido. `app/ferias/services.py:661–676`; `app/ferias/models.py:444–449`; `app/ponto/signals.py:186–188`; `app/ferias/views.py:355–368`. |
-| **6. Intervalo e recuperação** | Se o segundo dia falha, a chamada do receiver desfaz também sua lavra do primeiro. O ato grava e o cartório existente pode recuperar os dias elegíveis. | Usar intervalo que passe pela consulta de `_dias_ausencia`. Falhar nessa consulta em um cenário. Em outro, deixar uma lavra real ocorrer e falhar no segundo dia. Comparar ata e impressão antes/depois e repetir pelo cartório sem injeção e sem `forcar`. `app/ponto/signals.py:106–114, 151–164`; `app/ponto/services/cartorio.py:1631–1659`; `app/ponto/management/commands/processar_cartorio.py:46–70`. |
-| **7. Falha obrigatória e custo da borda** | Ato recusado por SQL próprio dá rollback e limpa apenas o upload novo. Trilha obrigatória recusada desfaz férias. Em autocommit, o receiver faz o julgamento sem abrir savepoint. | Mover a injeção para o INSERT de ausência ou de `LogAuditoria` da rejeição de férias, fora do julgamento. No caso de autocommit, observar os comandos transacionais. São controles contra mutantes que engolem o ato inteiro ou abrem transação incondicionalmente. `app/ponto/services/ausencia.py:278–317, 665–684, 1683–1696`; `app/ponto/signals.py:106–114`; `app/ponto/tests/test_lost_update_ausencia_c7.py:95–123`. |
-
-Para o mutante principal, retirar o savepoint só da borda de `Ausencia` deve fazer os REDs de persistência morderem de novo. A rejeição humana de justificativa tem selo próprio para o mesmo contrato de isolamento. `app/ponto/signals.py:179–204`; `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:430–465`; `CLAUDE.md:171–174`.
-
-## 6. Leis, entrada de obra e arquivos
-
-- **Já faz?** O evento já leva o fato ao juiz correto. A garantia de que a escrita principal sobrevive à falha do cartório está incompleta nas duas entradas de `Ausencia`. O molde transacional está no próprio helper e em `core.observ.evento`. L-001 manda corrigir a origem. L-002, L-060 e L-061 mantêm o julgamento no cartório e a leitura da lâmpada nos consumidores. L-007 mantém a trilha do ato. `CLAUDE.md:11–25, 233–237`; `app/docs/LEIS.md:59–65, 96–97`; `app/ponto/signals.py:90–114, 179–204`; `app/core/observ.py:128–137`.
-- **Quanto afeta?** Pessoas, dias e dinheiro já exportado atingidos **[nao verificado]**. **Sonda de leitura exata:** para cada ocorrência comprovada de `ponto.signals.julgar_celula`, usar o `ausencia_id` e a foto do ato que disparou o sinal, inclusive a pré-exclusão. Rodar `_dias_ausencia(foto)` no relógio do evento. Contar `distinct(colaborador_id)` e `distinct(colaborador_id, data)`, por empresa e ato, deduplicando saves repetidos. Para medir o passivo ainda reproduzível, chamar `cartorio.julgar_celula(colaborador, data, agora=agora_da_sonda, apply_=False, forcar=False)` nesses pares e contar à parte os que retornam `julgadas > 0`. Sem as fotos dos atos falhos, o mesmo procedimento sobre as ausências existentes mede **alcance atual**, e o total histórico continua **[nao verificado]**. `CLAUDE.md:28–29, 233–237`; `app/core/observ.py:73–91`; `app/ponto/signals.py:102–114,151–164,179–188`; `app/ponto/services/cartorio.py:1754,2339–2342,2397–2420,2479–2503`.
-- **Cabe na origem?** Sim, tecnicamente, no isolamento da borda de `Ausencia`. A abertura segue pendente do número exigido pela entrada de obra, que prevê lista ao DP ou correção de cadastro abaixo de dez colaboradores e sem dinheiro errado já exportado. O corte do LOTE 7 também pede prova pela rota real da batida quando se mede o kernel, com consultas antes/depois, zero invalidação nova nessa rota e nenhuma escrita nova. O delta desta fatia está **[nao verificado]**. A guarda de competência entregue permanece a da L-092 e do cartório. `CLAUDE.md:158–178, 233–238`; `app/docs/CORTES.md:585,587,435`; `app/docs/LEIS.md:127`; `app/ponto/services/cartorio.py:1651–1655`.
-- **ARQUIVOS propostos.** `app/ponto/signals.py` e um selo PostgreSQL em `app/ponto/tests/test_cartorio_ausencia_sob_atomic.py`, nome proposto. Ambos estão fora da relação fornecida em `x_2`. Das dependências lidas, `services/ausencia.py` está em **AVISO-ABONO-EM-DIA-TRABALHADO** e **FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO**, que também inclui `services/cartorio.py`. A verificação de integração deve usar as versões desses arquivos presentes na base do construtor. O rito é **mão única** pelo caminho `ponto/`. `app/ponto/signals.py:97–114,179–188`; `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:430–465`; `x_2_arquivos_em_voo.md:1–235` (linhas contadas a partir do primeiro cabeçalho), `x_2_arquivos_em_voo.md:19–24,149–151`; `CLAUDE.md:158–174`.
-- **Padrão e perguntas de lei.** `padrao=Event-driven architecture / crons virando evento`, com o **juiz único** já registrado. O savepoint preserva o contrato do evento na origem. A forma está decidida pelo contrato best-effort do receiver e pelo molde do BUG 120. O alcance é uma medição pendente, portanto **0 perguntas de lei**. `app/docs/GLOSSARIO.md:11–17`; `app/docs/LEIS.md:146`; `CLAUDE.md:193–203`; `app/ponto/signals.py:90–114`; `app/core/observ.py:128–137`.
-
-## 17/12 12:35 · sessao 19e23833bcfe · - · - · origem=Ronald (tmux)
-
-**Achado confirmado.** `reverter_regeneracao_dia` deriva `trabalha` de `dna_anterior.marcos is not None`. A regeneração guarda só o DNA, que é idêntico para `False` e `None` no mesmo vínculo e dia. A trilha da ida guarda intervalo e contagens. A da volta guarda os dois DNAs. A edição humana registra o triestado na própria trilha, mas sua origem `editada` impede a reversão. `app/ponto/portas/celula.py:311–352,427–445,637–640,724–744,916–945,954–961` · `app/ponto/management/commands/gerar_celulas.py:73–132`
-
-**Escritores e leitores diretos.** O selo declara ambas as colunas na porta e confirma a presença das escritas. A varredura global desse selo testa somente os campos de edição humana. `gerar_celulas_periodo` cria `trabalha` e o relê ao preencher DNA ausente. `regenerar_celulas_vinculo` lê e escreve `trabalha`, grava `dna_anterior` nos dois ramos de reescrita e filtra folgas. `regenerar_celulas_dia` apenas delega. `editar_dia` lê e escreve `trabalha`, e `trocar_plantao` delega. A reversão lê, compara e limpa `dna_anterior` e escreve `trabalha`. Os outros leitores explícitos de `dna_anterior` são a prévia do comando e o contador de ensaio do passivo. `app/escala/tests/test_d3_guarda_da_linha_celula.py:33–50,187–204` · `app/ponto/portas/celula.py:303–378,711–744,810–828,872,916–945,1038–1054,1105–1111` · `app/ponto/management/commands/aplicar_col900.py:173–195` · `app/chamados/management/commands/materializar_passivo_validado.py:213–225`
-
-**Efeitos leitores de `trabalha`.** A volta emite evento com chaves e data, e o consumidor relê a célula. O cartório relê o triestado e o passa com a ata ao juiz de dia sem trabalho. A grade distingue o triestado. O consumidor seleciona folgas e casos para absolvição. O rabo reavalia falta espúria pela precedência, que lê o campo e considera o lançamento de folga. `app/ponto/portas/celula.py:948–971,517–534,554–566,594–611,1076–1087` · `app/ponto/services/cartorio.py:1375,1469,1609,2451,2510` · `app/chamados/juizes.py:507–522` · `app/escala/services/leitor_celula.py:526–557` · `app/chamados/reconciliador.py:1212–1229,1671–1679,1710–1712` · `app/chamados/services/feriado_reavaliar.py:69–89` · `app/ponto/precedencia.py:347–387`
-
-**Legado.** Marcos não nulos de DNA conforme demonstram `True`. Para DNA sem vínculo comprovadamente gerado pelo ramo especial, o escritor força `False`. Para DNA com vínculo e marcos nulos, o blob sozinho deixa indistinguíveis `False` e `None`. Os testes também mostram a forma legada `True` com `marcos:null`, portanto o estado expresso deve prevalecer sobre seu desenho. Sem prova da versão anterior, recusar decorre da soberania do dado e do corte que distingue indefinição de folga. A mesma porta já recusa por falta de vigência declarada, com motivo. `app/ponto/management/commands/gerar_celulas.py:73–113` · `app/ponto/portas/celula.py:173–188,315–320` · `app/escala/tests/test_t41_leitor_celula.py:15,40,62–63` · `app/docs/LEIS.md:65,71,124` · `app/docs/CORTES.md:519`
-
-**Sonda de leitura.** Iterar `CelulaDia.objects.filter(origem='gerada').values_list('colaborador_id', 'data', 'colaborador__empresa_id', 'dna_anterior').iterator()`, aplicar a guarda de verdade do alvo e separar DNA conforme com marcos, formato canônico sem vínculo, DNA ambíguo e formato inválido. Separar a lavra por `_competencias_exportadas(empresa_id, colaborador_id=cid)` e contar IDs distintos e pares distintos `(colaborador_id, data)` no total e em cada grupo. O número de `None` anteriores no grupo ambíguo e o impacto em produção são [nao verificado]. `app/ponto/portas/celula.py:915–925` · `app/escala/models.py:1972–1979` · `CLAUDE.md:233–237`
-
-**Arquivos da cura.** Captura do triestado e reversão pertencem à porta. A prévia e a saída do comando merecem ajuste se a recusa for exibida ali, pois atualmente ambas imprimem `FOLGA` pela ausência de `hi`. O selo C5 planta alvo de folga diretamente, e a guarda sem banco executa AST isolada e precisará receber eventual helper. `app/ponto/portas/celula.py:311,346,916–945` · `app/ponto/management/commands/aplicar_col900.py:173–195` · `app/ponto/tests/test_cadastro_futuro_c5.py:221–252` · `app/ponto/tests/test_reverter_exportada_sem_banco.py:495–527`
-
-Uma janela de `sed` foi de 142 linhas em `app/colaboradores/management/commands/corrigir_escala_retroativa.py:83`, além do tamanho pedido. Nesse trecho, a saída do comando imprime o estado anterior e a auditoria guarda o vínculo. A disponibilidade dessa saída em produção é [nao verificado]. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:118–136,198–219`
-
-_3771 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3773 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
