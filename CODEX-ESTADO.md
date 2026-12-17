@@ -1,7 +1,120 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 04:52** · publicado em **17/12/2026 04:54** (UTC-3)
+> Ultima resposta processada: **17/12/2026 04:59** · publicado em **17/12/2026 04:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 04:59 · sessao 4ab5a793f366 · - · - · origem=Ronald (tmux)
+
+O defeito estrutural de E2 persiste. `_abrir_chamado` consulta `fatos_do_dia` e veta `feriado`. Uma folga que vence na precedência pode escapar se a célula conservar `trabalha=True` e um veredito que permita a cobrança. Essa combinação é compatível com a folga manual registrada no vínculo anterior, pois ela pertence à pessoa, enquanto o gerador ainda consulta a foto do próprio vínculo. [detectar_ausencias.py:612-639](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/ponto/management/commands/detectar_ausencias.py:612) [marcos.py:202](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/ponto/marcos.py:202) [BACKLOG.md:1124](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/docs/BACKLOG.md:1124) [CORTES.md:520](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/docs/CORTES.md:520)
+
+A grade já incorpora a folga vigente pelo juiz em `_aplicar_folgas_foto`. O evento usa `feriado_reavaliar.espurios` para identificar e retratar `batida_ausente` vivo quando a faixa é feriado ou folga e a premissa morreu. O vigia só conta. O veto geral da porta de nascimento cobre a régua e a absolvição lavrada é restrita aos módulos de turno. [escala/utils.py:1228](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/escala/utils.py:1228) [feriado_reavaliar.py:24](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/chamados/services/feriado_reavaliar.py:24) [feriado_reavaliar.py:69](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/chamados/services/feriado_reavaliar.py:69) [reavaliar_ausencias_feriado.py:27](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/ponto/management/commands/reavaliar_ausencias_feriado.py:27) [chamados/models.py:1170](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/chamados/models.py:1170) [reconciliador.py:339](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/chamados/reconciliador.py:339)
+
+A sonda abaixo conta exposição atual pela divergência da célula e passivo vivo que o juiz classifica como folga, nos 30 dias civis completos anteriores à execução. Nascimento causal e histórico já retratado ficam [nao verificado]. O dry-run do detector sai antes de `_abrir_chamado`. [detectar_ausencias.py:435](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/ponto/management/commands/detectar_ausencias.py:435) [precedencia.py:242](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/ponto/precedencia.py:242) [feriado_reavaliar.py:15](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/chamados/services/feriado_reavaliar.py:15)
+
+```python
+from datetime import timedelta
+
+from django.utils import timezone
+from django_tenants.utils import schema_context
+
+from chamados.services.feriado_reavaliar import espurios, universo
+from colaboradores.queries import colaboradores_em_operacao
+from core.constants import isento_ponto
+from ponto.marcos import celula_veta_cobranca
+from ponto.precedencia import fatos_do_dia, fatos_do_periodo
+
+
+def imprimir(prefixo, pares):
+    print(f"{prefixo}_colaboradores={len({c for c, _ in pares})}", flush=True)
+    print(f"{prefixo}_dias={len({d for _, d in pares})}", flush=True)
+    print(f"{prefixo}_colaborador_dias={len(pares)}", flush=True)
+
+
+with schema_context("juliani"):
+    fim = timezone.localdate() - timedelta(days=1)
+    ini = fim - timedelta(days=29)
+    candidatos = set()
+    for c in colaboradores_em_operacao().iterator(chunk_size=500):
+        if isento_ponto(c):
+            continue
+        for d, fatos in fatos_do_periodo(c, ini, fim).items():
+            if (
+                fatos["faixa"] == "folga"
+                and fatos["era_dia_previsto"] is True
+                and not celula_veta_cobranca(c.pk, d)
+            ):
+                candidatos.add((c.pk, d))
+
+    passivo = {
+        (ch.colaborador_id, d)
+        for ch, d in espurios(universo().iterator(chunk_size=500))
+        if ini <= d <= fim and fatos_do_dia(ch.colaborador, d)["faixa"] == "folga"
+    }
+    imprimir("e2_divergencia_celula", candidatos)
+    imprimir("e2_passivo_vivo", passivo)
+```
+
+A menor fatia da linha nominal ajusta o veto do emissor a partir do juiz existente, preservando a cobertura de ausência e o posto pelo vínculo do dia. Cadastro e aviso não corrigem uma folga válida que o código já conhece. Para fechar também as entradas legadas da classe, reutilizar a mesma leitura no nascimento de `batida_ausente` de `reconciliar_grade` e `reemitir_chamado_do_dia`, mantendo o escritor `ChamadoColaborador.abrir` e o consumidor de retratação. A fila 2 depois do contrato 20 e a independência do rebaixamento estão em `BACKLOG.md:1220`. [detectar_ausencias.py:612](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/ponto/management/commands/detectar_ausencias.py:612) [reconciliar_grade.py:488](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/ponto/management/commands/reconciliar_grade.py:488) [reconciliador.py:1076](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/chamados/reconciliador.py:1076) [BACKLOG.md:1220](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/docs/BACKLOG.md:1220)
+
+RED previsto, sem execução [nao verificado]. Folga manual do vínculo antigo, célula com `trabalha=True` e `veredito='furo'`, posto aberto e régua válida devem impedir a chamada à porta. A folga de calendário de outro vínculo deve permitir a chamada. O teste de feriado que carimba `nunca_bateu` pode mascarar esse RED, e as ausências parciais precisam preservar a cobrança dos marcos descobertos. [test_furo_feriado_pelo_juiz.py:60](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/ponto/tests/test_furo_feriado_pelo_juiz.py:60) [test_grade_folga_juiz_sitios.py:159](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/ponto/tests/test_grade_folga_juiz_sitios.py:159) [cartorio.py:2099](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/ponto/services/cartorio.py:2099)
+
+## 17/12 04:58 · sessao 51e7f3c1fc34 · - · - · origem=Ronald (tmux)
+
+**TETO-NA-LISTA-DOIS-RELOGIOS ainda existe na borda do comando.** `handle` determina o dia com `localdate()`, `medir` lê `now()` novamente e repassa o segundo instante ao `InsumosDoDono`. A lavra conserva o primeiro dia em `data_ref`. Na virada, o espelho pode ser chamado com o dia D e um instante de D+1. A autoridade que produz `resultado.dias_cadastro_x_realidade` recebe a janela baseada em `hoje`, e o segundo instante entra na apresentação e na leitura da folha. Mudança nos itens do C9 em consequência da divergência [nao verificado]. [Comando](app/ponto/management/commands/lavrar_teto_do_dia.py:26) · [Medição](app/ponto/services/teto_na_lista.py:49) · [Insumos](app/ponto/management/commands/e6_oraculo.py:162) · [Espelho](app/ponto/services/espelho.py:1281)
+
+O C9 já chega à tela, ao PDF e ao vigia por uma única lavra, e a C12 já injeta um instante único em seu próprio caminho. O cron do C9 está configurado para 08:28. A execução real na virada e os números de produção ficam [nao verificado], pois a lavra não grava os instantes amostrados, e `calculado_em` marca a gravação. A sonda enviada ao agente principal mantém o dia de referência fixo, simula 20→21/11 no relógio de `medir` e compara itens por colaborador e dia numa foto de leitura da sombra. [Lista](app/escala/services/cadastro_realidade.py:431) · [Tela e PDF](app/escala/views.py:526) · [Vigia](app/chamados/services/vigia_fio.py:185) · [C12](app/ponto/management/commands/lavrar_cxr_do_motor.py:27) · [Cron](app/config/crons.py:561) · [Snapshot](app/inteligencia/models.py:90)
+
+A menor fatia é passar `agora` obrigatório do comando ao serviço, derivando ambos os dias dele. É uma correção de Clock Injection na origem, que cadastro e aviso não efetuam. Mantém o escritor `lavrar` da chave e os leitores existentes, ajusta o chamador direto no teste e acrescenta dois REDs, um com virada entre leituras e outro estrutural que cobre a borda e a assinatura. L-128 já decide o padrão. A fila `RELOGIO-FORA-DA-BORDA` trata do instrumento pós-20, e PAR-PELO-TURNO se sobrepõe ao C9 e ao escritor singular. Trava específica dessa fatia [nao verificado]. [L-128](app/docs/LEIS.md:152) · [ADR](app/docs/PLANO-PADROES.md:97) · [Fila própria](app/docs/BACKLOG.md:946) · [Instrumento](app/docs/BACKLOG.md:2628) · [PAR](app/docs/BACKLOG.md:2160) · [Escritor](app/ponto/services/teto_na_lista.py:110) · [Teste direto](app/ponto/tests/test_col129_teto_vira_lista.py:139) · [Modelo dos REDs](app/ponto/tests/test_cxr_tela_le_o_motor.py:438)
+
+## 17/12 04:58 · sessao 928018a92f65 · - · - · origem=Ronald (tmux)
+
+**C2 permanece na cópia.** `colabs_em_revisao` conserva a linha enquanto o colaborador registrado na lavra continuar no mesmo `posto_id` e passar pelo filtro de desligamento. A coordenada atual e `vinculo_diverge` ficam fora desse filtro. A lista usa o resultado para exibir C8. O geofence usa o mesmo resultado e também considera chamado legado vivo. Quando uma batida recebe a classificação `fora`, esse estado pode convertê-la em alerta de cadastro sem push. A programação semanal explica a janela de até sete dias em funcionamento normal. O leitor não tem expiração própria. `app/ponto/services/vinculo_na_lista.py:127-155`, `app/escala/services/cadastro_realidade.py:395-404`, `app/ponto/services/geofence.py:64-83`, `app/ponto/services/geofence.py:292-329`, `app/config/crons.py:646`.
+
+**Já faz em outro caminho.** O catálogo de chamados recebe `vinculo_diverge` no reconciliador, chamado pelo `post_save` de batida. Ele pode retratar o chamado vivo cuja premissa caducou. A nova lavra também pode eliminar a linha C8, porque reprocessa as evidências contra o cadastro atual. Há ainda carimbo de obsolescência por alerta individual. Nenhuma dessas operações atualiza imediatamente o filtro C8 após corrigir a coordenada. `app/ponto/signals.py:245-254`, `app/chamados/reconciliador.py:299-304`, `app/chamados/reconciliador.py:1772-1798`, `app/ponto/services/vinculo_na_lista.py:66-95`, `app/ponto/management/commands/detectar_vinculo_divergente.py:32-52`, `app/ponto/management/commands/reconciliar_alertas_geofence.py:30-52`.
+
+**Quanto afeta.** O impacto causal ficou [nao verificado]. A sombra zera latitude, longitude e precisão das batidas. Sem GPS, a régua retorna `None`. A própria lavra guarda o posto por ID, sem a coordenada que valia quando foi produzida. A sonda abaixo mede o estoque C8 e o cruzamento desse estoque atual com alertas gravados nos últimos sete dias de 24 horas, desde a lavra mais recente. Os dias são os dias civis locais de criação do alerta. Os números do cruzamento indicam alcance para investigar, e o contador `sem_veredito` evidencia a limitação da máscara. `bin/sombra_regras_pessoais.py:70-77`, `bin/sombra_mascara_pessoal.py:16-21`, `bin/sombra.sh:203-206`, `app/ponto/services/geofence.py:40-67`, `app/ponto/services/vinculo_na_lista.py:98-109`, `app/ponto/models.py:231-248`. Corpo para o arquivo aceito por `bin/sonda_leitura.sh --sombra` em `bin/sonda_leitura.sh:5,239-240`. Execução [nao verificado].
+
+```python
+from datetime import datetime, timedelta
+
+from django.utils import timezone
+from django_tenants.utils import schema_context
+
+from colaboradores.models import Colaborador
+from ponto.models import AlertaGeofence
+from ponto.services.geofence import vinculo_diverge
+from ponto.services.vinculo_na_lista import colabs_em_revisao, ultimo_lavrado
+
+with schema_context('juliani'):
+    agora = timezone.now()
+    lavra = ultimo_lavrado()
+    revisao = colabs_em_revisao()
+    regua = {
+        c.pk: vinculo_diverge(c)
+        for c in Colaborador.objects.filter(pk__in=revisao).select_related('posto').iterator()
+    }
+    pares = set()
+    if lavra.get('medido_em'):
+        inicio = max(agora - timedelta(days=7), datetime.fromisoformat(lavra['medido_em']))
+        alertas = AlertaGeofence.objects.filter(
+            colaborador_id__in=revisao,
+            tipo='vinculo_divergente',
+            criado_em__gte=inicio,
+            criado_em__lt=agora,
+        ).values_list('colaborador_id', 'criado_em')
+        pares = {(cid, timezone.localdate(em)) for cid, em in alertas.iterator()}
+    print('c2_lavras_disponiveis', int(bool(lavra.get('medido_em'))), flush=True)
+    print('c2_colabs_hoje', len(revisao), flush=True)
+    print('c2_colabs_regua_false', sum(v is False for v in regua.values()), flush=True)
+    print('c2_colabs_sem_veredito', sum(v is None for v in regua.values()), flush=True)
+    print('c2_colabs_com_alerta_no_cruzamento', len({cid for cid, _ in pares}), flush=True)
+    print('c2_dias_com_alerta_no_cruzamento', len({dia for _, dia in pares}), flush=True)
+    print('c2_pares_no_cruzamento', len(pares), flush=True)
+```
+
+**Origem, lei e menor fatia.** A tela já valida formato da coordenada e raio positivo e grava no mesmo `Posto`. A informação que falta é consumir o veredito de caducidade na fonte comum da revisão, sob L-001, L-002, L-099 e L-123. `BACKLOG` coloca a C2 na fila 1 para medir e abre a questão dos legados em linha própria, com contador e dono. Proposta: em `vinculo_na_lista.colabs_em_revisao`, usar a régua existente e retirar a linha somente com `False`, preservando `None` e a união por chamado vivo. O escritor da lavra permanece `detectar_vinculo_divergente` → `lavrar`. Fechar o comportamento nos leitores C8, geofence e fechador nominal. Medir o custo na via de acusação da batida antes do pouso. `app/colaboradores/views.py:803-829,898-917`, `app/colaboradores/services/estrutura.py:66-79`, `app/docs/LEIS.md:59-61,78,124,146`, `app/docs/CORTES.md:470`, `app/docs/BACKLOG.md:1875,1910,1915`, `app/ponto/management/commands/fechar_chamados_vinculo_na_lista.py:31-60`, `app/api/views_core.py:764`.
+
+**RED esperado.** Partir do teste que hoje cobre a troca de posto. Lavrar uma divergência, ajustar só a coordenada do mesmo posto para que a régua dê `False`, manter o caso sem chamado legado e exigir C8 ausente, `_cadastro_em_revisao` falso e alerta `ponto_fora` em uma batida precisa efetivamente fora. A posição de teste deve manter pelo menos 80% das dez batidas recentes dentro; controles preservam `None` e chamado legado vivo. Falha esperada por leitura, execução [nao verificado]. `app/ponto/tests/test_c2_vinculo_vira_lista.py:73-85`, `app/ponto/tests/test_c2fix_cadastro_em_revisao_uniao.py:61-82`, `app/ponto/services/geofence.py:33-67,308-329`.
 
 ## 17/12 04:52 · sessao da342c74af6c · O122-ETAPA-2 · leitura · origem=Code
 
@@ -644,59 +757,4 @@ Os dois invalidadores consultam `empresas_com_competencia_guardada` para cada co
 
 **Quem consome a mudança.** O sinal da escala chama o invalidador do previsto. Frota de células, ausências, justificativas e a view de aprovação em lote chamam o do derivado. A prontidão da folha lê `previsto_em`, a listagem de projeções vencidas e a ausência sem fim leem `derivado_em`, e o retrato da folha lê `atualizado_em`. A REGEN lê os três carimbos. `app/escala/signals.py:146` · `app/ponto/portas/celula.py:129` · `app/ponto/services/ausencia.py:185`, `:233` · `app/ponto/services/justificativa.py:242` · `app/ponto/views.py:1884` · `app/folha/export.py:1176` · `app/ponto/services/fechamento.py:2052` · `app/folha/retrato_folha.py:1429` · `app/ponto/portas/regen_exportada.py:173`
 
-## 17/12 04:20 · sessao 8f37ba2b1b23 · PREVISTO-ZERADO-SEM-GUARDA · leitura · origem=Code
-
-RESUMO: achado | proximo: continuar e usar o juiz por empresa nos dois invalidadores | onde: app/ponto/services/fechamento.py:1958
-
-### 1. Decisão pela lei viva
-
-**DECIDIDO PELA LEI L-113 e LEI-AKITA 1, 4–6 — continuar | contestavel.** O laço disparou porque os laudos apontaram o mesmo arquivo e a contagem subiu de 0 para 1. A lei manda corrigir o bug provado na fonte, consultar a autoridade existente e começar pelo RED. O Backlog põe a guarda na porta e exige selo com mutante. O corte K6 define a entrega pela tripla empresa, mês e ano, com TXT vigente. A L-113 rege o caminho fora da guarda. Cabe ao Code conferir e registrar a decisão antes de abrir a volta 7. `x_3_laudo_c4.md:1` · `x_1_laudo_c6.md:1` · `CLAUDE.md:11` · `CLAUDE.md:19` · `CLAUDE.md:212` · `app/docs/BACKLOG.md:1530` · `app/docs/CORTES.md:434` · `app/docs/LEIS.md:161`
-
-### 2. Empresa do mensal e transferência
-
-Vale **a empresa do cadastro atual do colaborador**. O mensal é único por `(colaborador, mês, ano)` e a montagem normal do TXT seleciona pela empresa atual desse colaborador. O recálculo e a invalidação mensal na porta de célula usam `empresas_com_competencia_guardada`, que exige chave cadastrada e delega ao K6 a vigência do TXT da empresa. A escrita da **célula em si** tem outra pergunta, respondida pelo K9, que também considera holerite publicado da própria pessoa. `app/ponto/models.py:409` · `app/ponto/models.py:489` · `app/folha/export.py:830` · `app/ponto/services/fechamento.py:745` · `app/ponto/services/fechamento.py:766` · `app/ponto/services/fechamento.py:1867` · `app/ponto/portas/celula.py:128` · `app/ponto/management/commands/gerar_celulas.py:182` · `app/folha/export.py:729`
-
-Numa transferência A→B já gravada, o mesmo mensal passa a ser julgado pela guarda de B. Para a mesma competência cadastrada, se apenas A tem TXT vigente, o juiz libera. Se B tem TXT vigente, veta. O TXT antigo segue registrado em A. Para um fato retroativo, até a competência pode mudar se o corte de B for diferente. Se a empresa muda durante o recálculo, a escrita é pulada com `empresa_alterada`. A frota mensal hoje agrupa pela instância recebida, que pode ser anterior à transferência. Transferências na sonda [nao verificado]. `app/colaboradores/views.py:1491` · `app/folha/models.py:75` · `app/ponto/services/dia_pago.py:748` · `app/ponto/services/fechamento.py:1106` · `app/ponto/portas/celula.py:124` · `app/ponto/portas/celula.py:622`
-
-### 3. Sonda de 09/2026
-
-**3 de 607 linhas mudam de veto**, todas da empresa 1. As outras 604 continuam protegidas. Das três liberadas, **2** têm `previsto_em` preenchido e **0** têm `derivado_em` preenchido. São candidatas pelos filtros dos respectivos invalidadores. Execução e efeito em produção [nao verificado]. Contagens do recorte fornecido de `sonda.py`, linha da fonte [nao verificado]. `app/ponto/services/fechamento.py:1875` · `app/ponto/services/fechamento.py:1957` · `app/ponto/services/fechamento.py:2004`
-
-### 4. Custo no `post_save`
-
-A volta 6 faz **1 `UPDATE`** no invalidador a cada chamada do sinal. Para a seleção proposta abaixo, com a única chave atual, o custo adicional deduzido do código é **+1 `SELECT`** se faltar mensal candidato, **+5** se houver candidato sem registro de TXT e **+6** se houver registro, inclusive revogado. A pré-seleção custa um `SELECT`. Por empresa e competência consultadas, o juiz faz três `EXISTS` de marcos e o K6 faz uma leitura do TXT, mais uma para anotar a vigência quando a lista vem preenchida. Com o cadastro de chaves vazio, são **+0**. Contagem executada e latência [nao verificado]. `app/escala/signals.py:137` · `app/ponto/services/fechamento.py:39` · `app/ponto/services/fechamento.py:1786` · `app/ponto/services/fechamento.py:1824` · `app/ponto/services/fechamento.py:1842` · `app/folha/export.py:700` · `app/folha/models.py:203`
-
-As catracas inspecionadas deixam o `save` de escala fora da captura. Uma mede batida, chamado e reconciliação. A outra conta `SELECT` de `CelulaDia` no gerador. Efeito na suíte inteira [nao verificado]. Qualquer aumento de teto exige justificativa escrita ao lado do número pelo C8. `app/ponto/tests/test_selo_chokepoint_escrita.py:325` · `app/ponto/tests/test_selo_chokepoint_escrita.py:343` · `app/ponto/tests/test_selo_chokepoint_escrita.py:380` · `app/escala/tests/test_gerador_lote.py:19` · `PLANO_PISCADA.md:8`
-
-### 5. Mínimo da volta 7
-
-- **`invalidar_previsto`.** Em `:1957`, selecione numa consulta os pares exatos cadastrados que já têm `previsto_em`, trazendo `(mes, ano, colaborador__empresa_id)`. Em `:1958`, substitua a exclusão por chave pela decisão de `empresas_com_competencia_guardada(mes, ano, empresa_ids=(empresa_id,))`. No `UPDATE`, admita as linhas fora das chaves e as liberadas no par e empresa consultados. Grave `previsto_em=None` e avance `atualizado_em` no mesmo `UPDATE`. `app/ponto/services/fechamento.py:1867` · `app/ponto/services/fechamento.py:1957` · `app/ponto/services/fechamento.py:1961`
-- **`invalidar_fechamento` e frota.** Em `:1998`, releia o colaborador com `select_related('empresa')` e use essa instância para obter as competências do fato. Mova o veto de `:2001` para dentro do savepoint de `:2003` e consulte o mesmo juiz com o ID da empresa relida. A seleção liberada alimenta tanto `count()` quanto `update()`. Na frota, agrupe com o cadastro relido e delegue a decisão ao invalidador, retirando o pré-veto de `celula.py:128`. Proteção contra entrega concorrente entre consulta e escrita [nao verificado]. `app/ponto/services/fechamento.py:1992` · `app/ponto/services/fechamento.py:1998` · `app/ponto/services/fechamento.py:2003` · `app/ponto/services/fechamento.py:1102` · `app/ponto/portas/celula.py:124`
-- **RED.** Na mesma competência cadastrada, crie dois mensais com os dois carimbos e TXT vigente só em A. Pelo `post_save` real, A conserva previsto e toque, B perde previsto e avança o toque. Para derivado, rode `somente_leitura` antes da escrita. Exija **A=0 e B=1** nos dois modos, os três carimbos intactos após a leitura e só o derivado e o toque de B alterados após a escrita. Cubra transferência A→B com instância antiga, TXT revogado sem substituta e o controle com TXT vigente fora do cadastro de chaves. Preserve o caso que move a chave para outubro. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:24` · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:44` · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:68` · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:81` · `app/folha/export.py:703`
-- **Mutantes.** Trocar o juiz por presença no dict em cada escritor deve falhar em B. Retirar a guarda deve falhar em A. Fixar setembro deve falhar com a chave em outubro. Contar a protegida só no modo leitura deve falhar na paridade. Aceitar TXT revogado deve falhar no caso de revogação. Usar a empresa antiga deve falhar na transferência. A morte dos mutantes na volta 7 [nao verificado]. `app/ponto/services/fechamento.py:1958` · `app/ponto/services/fechamento.py:2001` · `app/ponto/services/fechamento.py:2006` · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:81` · `app/folha/export.py:703`
-
-Os três blobs locais do diff conferem com os índices do anexo. O vínculo da cópia com o hash do commit inteiro [nao verificado]. `x_2_diff.patch:2` [nao verificado]
-
-## 17/12 04:20 · sessao 5e48b9686f70 · - · - · origem=Ronald (tmux)
-
-**Continuar a volta 7 pelos dois invalidadores**, com `empresas_com_competencia_guardada`. O mesmo `onde:` com a contagem de bloqueios de 0 para 1 aciona o rito de leitura. A origem, o juiz único e a cura do bug no caminho já são exigidos. O contrato da obra determina guarda na porta, escritor único e RED com mutante. [CLAUDE.md:11](/home/ronald/codex_ws/5d1440ed7680ad17fca5ed042e86ae3fc7e92fae/CLAUDE.md:11) · [CLAUDE.md:212](/home/ronald/codex_ws/5d1440ed7680ad17fca5ed042e86ae3fc7e92fae/CLAUDE.md:212) · [app/docs/BACKLOG.md:1530](/home/ronald/codex_ws/5d1440ed7680ad17fca5ed042e86ae3fc7e92fae/app/docs/BACKLOG.md:1530)
-
-A L-113 vale fora da guarda. O corte K6 define entrega pelo TXT vigente da empresa e competência. O juiz da guarda combina esse predicado com a chave. A cura mais restritiva é escolhida entre as que satisfazem o contrato. [app/docs/LEIS.md:110](/home/ronald/codex_ws/5d1440ed7680ad17fca5ed042e86ae3fc7e92fae/app/docs/LEIS.md:110) · [app/docs/LEIS.md:161](/home/ronald/codex_ws/5d1440ed7680ad17fca5ed042e86ae3fc7e92fae/app/docs/LEIS.md:161) · [app/docs/CORTES.md:434](/home/ronald/codex_ws/5d1440ed7680ad17fca5ed042e86ae3fc7e92fae/app/docs/CORTES.md:434) · [app/ponto/services/fechamento.py:1867](/home/ronald/codex_ws/5d1440ed7680ad17fca5ed042e86ae3fc7e92fae/app/ponto/services/fechamento.py:1867)
-
-O recálculo e a porta de frota consultam a empresa do cadastro carregado. O mensal tem identidade colaborador/mês/ano. Transferência anterior à carga faz a guarda seguir a empresa de destino. Se a empresa mudar entre a carga e a releitura protegida no recálculo, ele barra com `empresa_alterada`, caso exercitado pelo teste. [app/ponto/models.py:409](/home/ronald/codex_ws/5d1440ed7680ad17fca5ed042e86ae3fc7e92fae/app/ponto/models.py:409) · [app/ponto/models.py:489](/home/ronald/codex_ws/5d1440ed7680ad17fca5ed042e86ae3fc7e92fae/app/ponto/models.py:489) · [app/ponto/services/fechamento.py:767](/home/ronald/codex_ws/5d1440ed7680ad17fca5ed042e86ae3fc7e92fae/app/ponto/services/fechamento.py:767) · [app/ponto/services/fechamento.py:1084](/home/ronald/codex_ws/5d1440ed7680ad17fca5ed042e86ae3fc7e92fae/app/ponto/services/fechamento.py:1084) · [app/ponto/services/fechamento.py:1106](/home/ronald/codex_ws/5d1440ed7680ad17fca5ed042e86ae3fc7e92fae/app/ponto/services/fechamento.py:1106) · [app/ponto/portas/celula.py:126](/home/ronald/codex_ws/5d1440ed7680ad17fca5ed042e86ae3fc7e92fae/app/ponto/portas/celula.py:126) · [app/ponto/tests/test_feriado_guarda_c11n.py:267](/home/ronald/codex_ws/5d1440ed7680ad17fca5ed042e86ae3fc7e92fae/app/ponto/tests/test_feriado_guarda_c11n.py:267)
-
-Pelo caminho direto do juiz, com a única chave atual e busca da empresa do colaborador, o custo estático é **5 SELECTs adicionais sem registros de TXT ou 6 com registros**. São um do cadastro, três dos demais marcos, um do TXT e, se houver registros, um para anotar a vigência. O teste do save de escala cobre o efeito funcional. A catraca de escrita examinada mede batida, chamado e reconciliação. Resultado da volta integrada `[nao verificado]`. [app/ponto/services/fechamento.py:39](/home/ronald/codex_ws/5d1440ed7680ad17fca5ed042e86ae3fc7e92fae/app/ponto/services/fechamento.py:39) · [app/ponto/services/fechamento.py:1819](/home/ronald/codex_ws/5d1440ed7680ad17fca5ed042e86ae3fc7e92fae/app/ponto/services/fechamento.py:1819) · [app/ponto/services/fechamento.py:1842](/home/ronald/codex_ws/5d1440ed7680ad17fca5ed042e86ae3fc7e92fae/app/ponto/services/fechamento.py:1842) · [app/folha/export.py:700](/home/ronald/codex_ws/5d1440ed7680ad17fca5ed042e86ae3fc7e92fae/app/folha/export.py:700) · [app/folha/models.py:203](/home/ronald/codex_ws/5d1440ed7680ad17fca5ed042e86ae3fc7e92fae/app/folha/models.py:203) · [app/ponto/tests/test_nucleo_chokepoint_escala.py:42](/home/ronald/codex_ws/5d1440ed7680ad17fca5ed042e86ae3fc7e92fae/app/ponto/tests/test_nucleo_chokepoint_escala.py:42) · [app/ponto/tests/test_selo_chokepoint_escrita.py:380](/home/ronald/codex_ws/5d1440ed7680ad17fca5ed042e86ae3fc7e92fae/app/ponto/tests/test_selo_chokepoint_escrita.py:380)
-
-Os três blobs locais do diff coincidem com os índices de `x_2_diff.patch`. A associação ao commit inteiro `[nao verificado]`. [nao verificado]
-
-## 17/12 04:19 · sessao 4f0498fa1c19 · - · - · origem=Ronald (tmux)
-
-A volta 6 executa um `UPDATE` por chamada de `invalidar_previsto`, sem `SELECT`. O `post_save` passa somente `instance.colaborador_id`. Com a única chave atual, uma versão que primeiro leia a competência candidata e a empresa do mensal e então invoque `empresas_com_competencia_guardada` acrescenta **1 SELECT sem candidato, 5 sem registro TXT, 6 com registro TXT**. O juiz percorre `marcos_da_competencia`, que cobra 3 `EXISTS`, e o K6 cobra 1 `SELECT`, mais 1 quando há registros para anotar. `app/escala/signals.py:137` · `app/ponto/services/fechamento.py:39` · `app/ponto/services/fechamento.py:1954` · `app/ponto/services/fechamento.py:1824` · `app/ponto/services/fechamento.py:1842` · `app/ponto/services/fechamento.py:1786` · `app/folha/export.py:700` · `app/folha/models.py:203`
-
-Com o K6 alimentado como em `tarefa_do_dia` e seu resultado passado em `exportadas=` ao juiz da guarda, o orçamento estático cai para **+1/+2/+3 SELECTs** nos mesmos três casos. A latência e a contagem executada ficam [nao verificado]. `app/chamados/services/tarefa_do_dia.py:608` · `app/ponto/services/fechamento.py:1867` · `app/folha/export.py:694` · `app/folha/models.py:203`
-
-Nos selos inspecionados, o chokepoint cria a escala fora da captura e mede batida, chamado e reconciliação. O gerador de lote conta somente `SELECT` de `CelulaDia`. O teste dos invalidadores cobra os carimbos, o toque e o retorno. Nenhum desses sela diretamente o custo novo do sinal. Efeito na suíte inteira [nao verificado]. C8 exige justificativa ao lado de qualquer teto que subir. `app/ponto/tests/test_selo_chokepoint_escrita.py:325` · `app/ponto/tests/test_selo_chokepoint_escrita.py:380` · `app/escala/tests/test_gerador_lote.py:19` · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:50` · `PLANO_PISCADA.md:8`
-
-Em `invalidar_fechamento`, a consulta à guarda deve ficar no savepoint por competência, antes da bifurcação `count()`/`update()`. A frota hoje consulta o mesmo juiz antes de delegar, então remover ali o `if` externo evita leitura duplicada e deixa a decisão na porta do mensal. `app/ponto/services/fechamento.py:1992` · `app/ponto/services/fechamento.py:2003` · `app/ponto/portas/celula.py:115`
-
-_3596 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3599 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -8346,6 +8346,7 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 04:49 colhido FILA-LIVRE le_o314_o179/r.rc (03:54 rc=0): O314 nao e desconto em dobro (dia sai do previsto e vai so a 8792 em dias; horas_falta nao vira linha de TXT)
 - 04:51 colhido UI-PILULA-HE-CENTRAL-COMPETENCIA-EM-FECHAMENTO construtor_c3/r.rc (04:50 rc=0): c3 = 55cd75627, os dois bloqueios curados
 - 04:54 colhido O122-ETAPA-2 censo1/r.rc (04:52 rc=0): dossie fechado; na sombra 5 pessoas e 5 tipos mudam de contagem
+- 04:55 DESPACHO FILA-LIVRE le_1712m: 4 candidatas pela ENTRADA-DE-OBRA -> Codex; 20 destinos anotados no BACKLOG
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
