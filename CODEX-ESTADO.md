@@ -1,7 +1,47 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 23:28** · publicado em **16/12/2026 23:29** (UTC-3)
+> Ultima resposta processada: **16/12/2026 23:32** · publicado em **16/12/2026 23:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 23:32 · sessao 76b8db2a2418 · PAR-PELO-TURNO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: registrar no topo do RELATO o pedido de ! da dobra legada e completar os destinos dos itens 4–6 | onde: x_texto_corrigido.md:7
+
+**Itens 1–3. A cura do núcleo cabe na lista.** O item 1 reproduz os sítios do aval. O hash do arquivo do motor coincide com o blob de origem do patch. A identidade do commit completo está [nao verificado]. No item 2, a chave da cópia provisória deve receber `not autorizado`. As duas guardas podem lê-la com padrão `True`, preservando as assinaturas. Isso cala a medição provisória quando há autorização e conserva o alerta definitivo com recusa ou silêncio, quando passa do teto. A execução do R8 está [nao verificado]. `x_texto_corrigido.md:2` · `x_texto_corrigido.md:3` · `x_aval.txt:1` · `x_diff_motor_19a2.patch:2` · `app/ponto/motor_calculo_v2.py:2036` · `app/ponto/motor_calculo_v2.py:2094` · `app/ponto/motor_calculo_v2.py:3392` · `app/ponto/tests/test_ramo2b_turno_que_cruza.py:129`
+
+No item 3, a saída antecipada da passagem `he_por_jornada` tira a primeira escrita por par. A escrita consolidada cabe em `3152–3169`, sob o juiz positivo, inclusive com um só par ou sem janela noturna unida. Explicite que a unidade da dobra é o **dia julgado**. A chave atual do grupo inclui a identidade da jornada, de modo que uma chamada por grupo pode repetir a materialização se dois grupos tiverem o mesmo dia. A ocorrência desse caso na população dada está [nao verificado]. `x_texto_corrigido.md:4` · `x_aval_v2.txt:1` · `app/docs/LEIS.md:115` · `app/docs/LEIS.md:119` · `app/ponto/motor_calculo_v2.py:3151` · `app/ponto/motor_calculo_v2.py:3504`
+
+- **Item 4 — vermelho no destino.** Manter a guarda nesta volta cabe no aval. A sonda reporta zero pessoas com a cláusula ligada nas quatro datas e nos dois sindicatos consultados. Dinheiro errado já exportado e alcance fora desse recorte estão [nao verificado]. Corrija a baixa para registrar a saída no **RELATO e no BACKLOG**, com correção de cadastro ou lista ao DP se a condição sobre dinheiro exportado se confirmar. Se aparecer folga-feriado 12x36 com a cláusula ligada, a lacuna sobre o desbloqueio sobe ao Ronald com `motor_calculo_v2.py:1792–1795` e o motivo. `x_texto_corrigido.md:5` · `x_laudo_tres_trechos.md:3` · `x_laudo_tres_trechos.md:5` · `CLAUDE.md:233` · `CLAUDE.md:238` · `app/ponto/motor_calculo_v2.py:1792`
+- **Item 5 — vermelho por deixar parte do ponto sem destino.** Para o 12x36 sem C9 e com CCT ligada, vincule `regras.py:425–438` ao mesmo encaminhamento do item 4. Para os ciclos do item 6, inclua `regras.py:440–457` na conferência do leitor. Esse trecho ainda deriva a noturna da dobra nos caminhos sem C9, e trocar só `dia_pago.py:154–160` deixa essa derivação ativa. `x_texto_corrigido.md:6` · `app/ponto/calculador/regras.py:425` · `app/ponto/calculador/regras.py:440` · `app/ponto/services/dia_pago.py:154` · `app/docs/LEIS.md:115`
+- **Item 6 — vermelho. A linha fora da lista já é identificável.** No Comercial, `:3949` grava a dobra por par, e o fechamento do motor agrupa apenas `resultado.periodos`, deixando os pares de folga em `periodos_ft`. O caso de regra com 90 minutos diurnos num par e 420 noturnos com 60 de suprimido no outro dá **450 de dobra, dos quais 420 noturnos**. Somar as dobras gravadas separadamente dá 450, dos quais **360 noturnos**. Para fechar esse caminho com uma única conta de origem, é preciso suprimir a escrita em `:3949` para os pares que serão consolidados e incluir os pares de folga na consolidação. O texto já manda parar nesse ponto e entregar o restante. Falta nomear agora a dependência em `lei:` no topo do RELATO, com linha e motivo, e encaminhar a cura do outro motor a uma fatia da própria obra ou à obra dona já registrada, conforme o V2. Pagamento duplicado em produção [nao verificado]. `x_texto_corrigido.md:7` · `x_aval.txt:1` · `x_aval_v2.txt:1` · `app/ponto/motor_calculo_v2.py:3053` · `app/ponto/motor_calculo_v2.py:3949` · `app/ponto/motor_calculo_v2.py:4007` · `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:54`
+- **Item 7 — o núcleo independente pode seguir.** A vigência fica com a juíza existente, inclusive para a geradora encerrada. A segunda aprovação volta a levantar `ValueError`. A aceitação das rubricas novas depende da dobra corrigida e da conferência dos consumidores. A garantia até a lavra continua exigindo teste concorrente reproduzível. A cópia tem releitura sob trava e um teste com intercalação por mock. A prova em duas transações, a matriz de isolamento, ruff, mypy e o impacto nas competências 09 e 11 estão [nao verificado]. `x_texto_corrigido.md:8` · `x_aval_v2.txt:1` · `app/escala/alimentacao.py:284` · `app/ponto/services/fechamento.py:389` · `app/ponto/services/fechamento.py:1387` · `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:243` · `app/folha/tests/test_porta_folha.py:58` · `x_avais_motor.txt:7`
+
+## 16/12 23:30 · sessao bef14b971142 · AVISO-ABONO-EM-DIA-TRABALHADO · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code confere RED na base, cura e mutante | onde: app/ponto/services/vigia_ausencia.py:58
+
+Incluí `status` no `.only()` do vigia. Era o único campo lido que faltava. `efeito` é calculado a partir de `tipo`, que já era carregado. ([vigia_ausencia.py:58](/home/ronald/wt-codex-aviso-abono-em-dia-trabalhado-232444/app/ponto/services/vigia_ausencia.py:58), [ausencia.py:253](/home/ronald/wt-codex-aviso-abono-em-dia-trabalhado-232444/app/ponto/services/ausencia.py:253), [models.py:854](/home/ronald/wt-codex-aviso-abono-em-dia-trabalhado-232444/app/ponto/models.py:854))
+
+O teste usa data fixa, cria um abono aprovado com batidas, confirma a ocorrência e rejeita consultas que recarreguem a mesma ausência pela chave primária. Na base e com o mutante, a leitura de `status` adiado deve disparar essa recarga e fazer falhar a última asserção. ([test_a6_vigia_familia_ausencia.py:236](/home/ronald/wt-codex-aviso-abono-em-dia-trabalhado-232444/app/ponto/tests/test_a6_vigia_familia_ausencia.py:236), [test_a6_vigia_familia_ausencia.py:258](/home/ronald/wt-codex-aviso-abono-em-dia-trabalhado-232444/app/ponto/tests/test_a6_vigia_familia_ausencia.py:258), [ausencia.py:253](/home/ronald/wt-codex-aviso-abono-em-dia-trabalhado-232444/app/ponto/services/ausencia.py:253)) [nao verificado]
+
+A sintaxe dos dois arquivos e `git diff --check` passaram. RED na base, teste com a cura, mutante e suíte com banco ficaram [nao verificado]. [nao verificado]
+
+**Mutante**
+
+```diff
+diff --git a/app/ponto/services/vigia_ausencia.py b/app/ponto/services/vigia_ausencia.py
+--- a/app/ponto/services/vigia_ausencia.py
++++ b/app/ponto/services/vigia_ausencia.py
+@@ -55,7 +55,7 @@ def _contador_abonos_em_dias_trabalhados(hoje):
+     fim = inicio + datetime.timedelta(days=6)
+     aprovadas = (ausencias_vigentes(inicio, fim).filter(status='aprovada')
+                  .select_related('registrado_por')
+-                 .only('tipo', 'data', 'data_fim', 'colaborador_id', 'registrado_por__username', 'status')
++                 .only('tipo', 'data', 'data_fim', 'colaborador_id', 'registrado_por__username')
+                  .order_by('data', 'pk'))
+     ocorrencias = []
+     exemplo = ''
+```
 
 ## 16/12 23:28 · sessao 87936aa0e8ca · PAR-PELO-TURNO · sonda · origem=Code
 
@@ -867,68 +907,4 @@ RESUMO: o teste de fuso recria `Marcacoes` e o extrator do teste fica com a clas
 
 **RED / mutante.** Rodar `test_MORDE_o_espelho_acompanha_o_settings` seguido de `test_saida_02h_retratada_aparece_na_vespera_inclusive_na_borda`, com `--parallel 1`. O RED deve cair nas três origens. O mutante que repõe `reload(mod)` deve derrubar também a asserção de identidade. Execução Django [nao verificado]. `app/core/tests/test_contract_fuso_uma_fonte.py:76`, `app/ponto/tests/test_retratada_um_jeito.py:238`
 
-## 16/12 22:54 · sessao 4d49dabc9422 · ORFAOS-DOS-CENSOS-DE-HOST · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 1 | proximo: corrigir os dois falsos verdes e repetir os selos | onde: bin/esmeril_chamado_censo.py:101
-
-**BLOQUEIA**
-
-1. Os três censos ignoram uma chamada real no argumento padrão de um `def` homônimo. Em memória, `def com_dia_sem_celula(self, c=com_dia_sem_celula()): ...` deixou o dono sem vermelho nominal. O mesmo ocorreu com `pausas_de_celulas` em célula e turno. `bin/esmeril_chamado_censo.py:219`, `bin/esmeril_celula_censo.py:174`, `bin/esmeril_turno_censo.py:272`
-2. `_vivas_entre` ainda deixa passar escrita. Redefini o método sob `if True` na própria classe, com `update(**{"status_local": novo})`. O censo completo deu `rc=0`, **0 escritas vermelhas e 2 exceções**, ambas do corpo antigo. O mesmo `update` no corpo original revoga a exceção. `bin/esmeril_chamado_censo.py:101`, `bin/esmeril_chamado_censo.py:143`, `app/chamados/models.py:376`
-
-**FILA**
-
-- Na base da célula, falta a menção do selo de chamado a `com_dia_sem_celula`. Turno bate fora do **0 → 2 SEM DONO** previsto. Chamado bate integralmente. O leitor de `FAMILIA` rodou com **5/7**. `bin/esmeril_celula_censo_de_hoje.txt:31`, `bin/tests/test_esmeril_chamado_censo.sh:221`, `bin/esmeril_turno_censo_de_hoje.txt:6`, `bin/esmeril_chamado_censo_de_hoje.txt:2`, `bin/esmeril_familias.py:38`
-
-Os plantios simples de remoção, chamada e redefinição sob `if`, `try` ou decorador deram vermelho nominal nos três censos. Os donos atuais existem nos sítios declarados, com motivos sustentados pelo código e pelos testes da cópia. As duas portas antigas saíram, exceção sem escrita deu vermelho e o desligamento já usa `.fechar()`. `bin/esmeril_celula_censo.py:180`, `bin/esmeril_turno_censo.py:280`, `bin/esmeril_chamado_censo.py:159`, `bin/esmeril_chamado_censo.py:225`, `bin/esmeril_chamado_censo.py:290`, `app/chamados/models.py:861`, `app/chamados/models.py:3624`, `app/colaboradores/services/desligamento.py:205`
-
-Reexecução dos selos completos, confirmação do hash e comportamento em produção [nao verificado].
-
-## 16/12 22:53 · sessao f79a54dbbfb5 · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: bloqueia 2 | proximo: resolver a catraca do juiz batida e o verificador compartilhado de praça, depois certificar no Code e no opus | onde: app/ponto/tests/test_contract_juiz_batida.py:355 e app/core/contrato_feriado.py:66
-
-**Decisão 1 · L-086.** A guarda em `3168` consultava o valor já gravado. Agora consulta `_feriado_dobra_no_dia(dia)` para o dia do grupo. A primeira gravação consulta o mesmo juiz em `3506`. Os nove RED existentes passaram na execução local e voltaram a falhar com o mutante. A comparação em memória de dois pares fictícios no mesmo feriado manteve os minutos, tanto no ciclo com dobra quanto no ciclo simples. Gabarito completo do anexo [nao verificado]. A rubrica é lida pelo fechamento, pelo `DiaPago` e pelo calculador de período. [Regravação](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/motor_calculo_v2.py:3168) · [Primeira gravação](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/motor_calculo_v2.py:3506) · [Selo](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/tests/test_selo_l086_feriado_previsto_nao_dobra.py:385) · [Fechamento](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/services/fechamento.py:1486) · [DiaPago](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/services/dia_pago.py:230) · [Calculador](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/calculador/periodo.py:795)
-
-**Decisão 2 · R8.** `2001` e `2041` recebem a opção de publicar. `2036` e `2094` usam a opção só na emissão. `3394` documenta a distinção e `3395` a `3398` passam a decisão às duas pontas. Com `sim`, o recorte só mede a base e o alerta fica ausente. Com `não` ou silêncio, o recorte é aplicado e sai um alerta de 80 minutos. O RED conferiu **800 trabalhados, 420 noturnos, 80 HE50 no sim, 0 HE50 no não e no silêncio, e 0 HE100 em todos**. Os controles com `he_por_jornada=False` deram a mesma resposta na candidata e na `main`, inclusive no alerta. O fechamento agrega a lista publicada, que também é lida pelo espelho e por Cadastro x Realidade. [Entrada](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/motor_calculo_v2.py:2001) · [Saída](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/motor_calculo_v2.py:2094) · [Medição](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/motor_calculo_v2.py:3393) · [RED](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/tests/test_ramo2b_turno_que_cruza.py:172) · [Fechamento](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/services/fechamento.py:127) · [Espelho](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/services/espelho.py:752) · [Cadastro x Realidade](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/services/cxr_na_lista.py:79) [nao verificado]
-
-**Decisão 3 · Selos.**
-
-- **O93.** Antes cobrava `saida` ou `None` como fim anterior. Agora cobra a saída julgada, com a saída do par como alternativa e `None` para o aberto. O selo passou na execução local. [Selo](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/tests/test_o93_dia_da_jornada.py:109) · [Motor](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/motor_calculo_v2.py:2959) [nao verificado]
-- **Juiz batida.** A cobrança segue em **13** auxiliares privados com `dia` ou `jornada` no nome. O censo mede **14** porque inclui `_apurar_he_por_jornada`, que distribui HE pelos pares do dia recebido. Atualizar o número exigiria subir a catraca. [Censo](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/tests/test_contract_juiz_batida.py:145) · [Catraca](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/tests/test_contract_juiz_batida.py:355) · [Auxiliar](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/motor_calculo_v2.py:2173)
-- **Feriado com praça.** A cobrança segue em **zero** chamadas ao juiz sem lugar. O verificador compartilhado reconhece `self.eh_feriado`, mas acusa `motor.eh_feriado` no fechamento, onde `elegivel` identifica um `MotorBase` e a montagem injeta os feriados do colaborador. A correção do verificador compartilhado pede `app/core/contrato_feriado.py`, fora dos arquivos de escrita. [Selo](/home/ronald/wt-codex-par-pelo-turno-224101/app/core/tests/test_contract_feriado_com_praca.py:40) · [Verificador](/home/ronald/wt-codex-par-pelo-turno-224101/app/core/contrato_feriado.py:66) · [Tipo do motor](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/services/fechamento.py:472) · [Leitor](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/services/fechamento.py:616) · [Injeção](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/services/fechamento.py:1185)
-
-**Invariantes e verificação.** O diff reutiliza o juiz e o dia já resolvido. As mudanças do R8 controlam a emissão e preservam a medição da pausa, o cadastro que decide seu desconto e a indenização. A atribuição de `PeriodoCalculo.c9` segue no mesmo sítio. A comparação local usou a cópia e dados fictícios. Foram **46 de 48 testes** com adaptadores mínimos de Django em memória, com as duas falhas acima. Suíte Django, sombra integral do gabarito e certificação por Code e opus [nao verificado]. [Dia do grupo](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/motor_calculo_v2.py:3150) · [Cadastro da pausa](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/motor_calculo_v2.py:992) · [Medição da pausa](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/motor_calculo_v2.py:3439) · [C9](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/motor_calculo_v2.py:3385) [nao verificado]
-
-**Mutante 1 · Restaura a guarda pelo valor gravado.** [L-086](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/motor_calculo_v2.py:3168)
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -3166,5 +3166,5 @@
-                         for p in pares:
-                             self._escrever_noturnas(p, p.efetivo_entrada, p.efetivo_saida, janelas=janelas)
--                            if self._feriado_dobra_no_dia(dia):
-+                            if p.minutos_extra_100_feriado:
-                                 self._escrever_dobra_do_dia([p], janelas=janelas)
-                             elif p.minutos_extra:
-```
-
-**Mutante 2 · Restaura a emissão durante a medição da base.** Só o cenário elegível com `sim` voltou a falhar, pelo alerta de 80 minutos. [R8](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/tests/test_ramo2b_turno_que_cruza.py:207)
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -3394,7 +3394,7 @@
-             # Com o sim, o recorte mede a base. Sem o sim, ele também é a janela aplicada. [nao verificado]
-             e, _min_fora_janela = self._entrada_efetiva(
--                periodo.entrada, periodo.saida, _j=padrao, publicar_alerta=not autorizado)
-+                periodo.entrada, periodo.saida, _j=padrao)
-             s, _min_fora_saida, _s_he = self._saida_efetiva(
--                periodo.entrada, periodo.saida, _j=padrao, com_base_da_he=True, publicar_alerta=not autorizado)
-+                periodo.entrada, periodo.saida, _j=padrao, com_base_da_he=True)
-             marco_da_ponta = _s_he
-             if (periodo.c9 is not None and _s_he == periodo.saida
-```
-
-_3458 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3460 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
