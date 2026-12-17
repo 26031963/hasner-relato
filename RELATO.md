@@ -9548,6 +9548,7 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 20:48 colhido PAUTA-09-TERCEIRO-LADO verif_b10/r.rc (20:48 rc=0): bloqueia 0, fila 3 (item 3: mutante dias==2 e teto diario sem caso proprio) -- triagem descartado, fila ao BACKLOG no fecho; inteira_b10 (mutantes + inteira) segue
 - 20:49 colhido BO-ROTULO-TERCEIRO-VOCABULARIO volta_c8/r.rc (20:49 rc=0): volta verde; verif_c8 abre no Codex
 - 20:50 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA recorte_c10/r.rc (20:50 rc=0): candidata verde e RED morde; volta_c10 na cadeia
+- 20:54 colhido BO-ROTULO-TERCEIRO-VOCABULARIO verif_c8/r.rc (20:53 rc=0): bloqueia 0, fila 8 (API/PDF com codigo cru, filtro fora das 4 opcoes, vocabulario legado, gestor, creditos, POST GLPI pk x ticket_id, tooltip do calendario) -- triagem descartado, fila ao BACKLOG no fecho; inteira_c8 segue
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.

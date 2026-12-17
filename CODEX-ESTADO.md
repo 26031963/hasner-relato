@@ -1,7 +1,96 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 20:48** · publicado em **17/12/2026 20:51** (UTC-3)
+> Ultima resposta processada: **17/12/2026 20:53** · publicado em **17/12/2026 20:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 20:53 · sessao 46865bc00a67 · BO-ROTULO-TERCEIRO-VOCABULARIO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 8 | proximo: liberar c8 e registrar os passivos | onde: app/templates/chamados/meu_atendimento.html:202
+
+## BLOQUEIO
+
+**Os dois bloqueios da c7 fecharam.**
+
+1. A posição salva é consumida no `finally`, inclusive quando a URL determina a aba, quando falta posição salva ou quando a leitura do JSON falha. `app/templates/chamados/meu_atendimento.html:202`
+2. `trocarAba` verifica a existência do painel antes de alterar a visibilidade. Se Solicitações desapareceu, abre Justificativas, a primeira aba presente. `app/templates/chamados/meu_atendimento.html:152`
+
+| Caso solicitado | Resultado |
+|---|---|
+| Resposta clássica | O POST redireciona para Meu Atendimento sem query, permitindo restaurar a posição salva. `app/chamados/views.py:1304`, `app/core/respostas.py:167` |
+| Recarga com `aba` na URL | A URL prevalece e a posição salva é descartada. `app/templates/chamados/meu_atendimento.html:205` |
+| Visita seguinte | A posição anterior já foi removida. `app/templates/chamados/meu_atendimento.html:217` |
+| `cid` ausente ou cartão fora da página | A aba permanece visível, sem rolagem ao cartão. O caminho da sessão ainda admite restauração por `y`. `app/templates/chamados/meu_atendimento.html:212` |
+| POST recusado no detalhe | Quando a volta é ao detalhe local, o GET recalcula a pendência. O ramo HTMX devolve feedback ou fragmento. O defeito legado do POST GLPI permanece na fila 7. `app/chamados/views.py:414`, `app/chamados/views.py:439`, `app/chamados/views.py:574`, `app/core/respostas.py:154` |
+
+O dado fornecido registra **103 testes verdes e RED com exatamente duas falhas**, correspondentes aos dois bloqueios anteriores. `x_9_red.txt:1`, `x_9_red.txt:2`, `x_9_red.txt:3`, `x_9_red.txt:4` [nao verificado]
+
+Incidência e quantidade de pessoas em produção [nao verificado].
+
+## Verificação dos nove pontos
+
+**1. Escritores, leitores e significados.**
+
+- `status_local` registra o estado persistido. `abrir` e `criar` inicializam o campo. `transicionar` passa pelo núcleo `_gravar_estado`. `_vivas_entre` altera temporariamente a instância para julgamento. `app/chamados/models.py:141`, `app/chamados/models.py:242`, `app/chamados/models.py:383`, `app/chamados/models.py:398`, `app/chamados/models.py:1005`, `app/chamados/models.py:1162`
+- `ESPERA_COLAB` fornece a espera da pessoa. `ESTADO_TITLE` fornece o diagnóstico do estado, também consumido pela fila e pelo seletor de movimento. `app/chamados/services/verbos.py:100`, `app/chamados/services/verbos.py:114`, `app/chamados/services/verbos.py:140`, `app/chamados/services/verbos.py:149`
+- O seletor do histórico envia o código persistido, lido por igualdade no HTML e no PDF. A gestão também usa `status=historico` como nome de um recorte. `app/templates/relatorios/historico_chamados.html:55`, `app/relatorios/views.py:767`, `app/relatorios/views.py:799`, `app/relatorios/views.py:974`, `app/chamados/services/painel.py:302`
+
+**2. Exposição do estado cru.** Os leitores remanescentes estão nas filas 1, 2, 4 e 8. A investigação adicional encontrou o calendário administrativo, cujo tooltip imprime diretamente o código persistido. `app/colaboradores/services/calendario.py:553`, `app/templates/colaboradores/partials/_calendario_grade.html:115`
+
+**3. Público das telas.**
+
+- Meu Atendimento pertence ao colaborador vinculado. A pergunta viva ainda sem resposta determina a pílula, inclusive quando seu chamado está terminal e continua visível. `app/chamados/views.py:584`, `app/chamados/services/fio.py:602`, `app/chamados/tests/test_rotulo_do_estado_um_nome.py:366`
+- Os detalhes atendem também ao gestor. A mensagem pessoal e o link são reservados ao titular. `app/chamados/views.py:213`, `app/chamados/tests/test_rotulo_do_estado_um_nome.py:402`
+- Histórico e painel da justificativa exigem, respectivamente, `ver_relatorios` e `ver_justificativas`. Ambos exibem o desfecho terminal no texto. `app/relatorios/views.py:750`, `app/ponto/views.py:1741`, `app/chamados/services/verbos.py:170`
+
+**4. Histórico.** Os quatro filtros preservam seus conjuntos e a composição cumulativa.
+
+| Valor | Texto da opção e da linha |
+|---|---|
+| `aberto` | Com o DP |
+| `em_analise` | Em apuracao |
+| `resolvido` | Encerrado · Resolvido |
+| `fechado` | Encerrado · Fechado |
+
+`app/chamados/catalogo/motor.py:29`, `app/chamados/templatetags/chamados_tags.py:89`, `app/chamados/services/verbos.py:170`, `app/relatorios/views.py:799`
+
+Estados fora do seletor permanecem na fila 3.
+
+**5. Pauta tardia.** Mantém a porta `escrever`, a âncora, o destinatário e o marcador `[RESPOSTA-TARDIA]`. A API entrega o texto e o Copiloto o apresenta. As buscas semanais e as regex conferidas usam marcadores próprios. O selo antigo exige a âncora e o marcador. Dependência da frase anterior em outros consumidores [nao verificado]. `app/chamados/services/resposta_tardia.py:59`, `app/pautas/views.py:40`, `app/templates/core/_copiloto.html:406`, `app/pautas/semanal.py:199`, `app/chamados/services/fabrica_da_celula.py:326`, `app/chamados/tests/test_resposta_tardia.py:66`
+
+**6. Templates e leis.** As duas abas incluem o mesmo cartão, que carrega sua biblioteca e fecha seu `with`. Os dois detalhes, o histórico e o painel AJAX carregam suas próprias bibliotecas. L2, L4 e L7 estão atendidas na mudança conferida. Os botões PDF seguem L9. Os passivos de L6 e L10 permanecem na fila. `app/templates/chamados/meu_atendimento.html:127`, `app/templates/chamados/meu_atendimento.html:144`, `app/templates/chamados/partials/_card_atendimento.html:4`, `app/templates/chamados/detalhe.html:4`, `app/templates/chamados/detalhe_local.html:4`, `app/templates/relatorios/historico_chamados.html:2`, `app/templates/ponto/partials/painel_justificativa.html:1`, `app/docs/LEIS-UI.md:23`, `app/docs/LEIS-UI.md:39`, `app/docs/LEIS-UI.md:77`
+
+**7. Selos.**
+
+- O primeiro teste novo compartilha a sessão entre dois carregamentos e detecta a ressurreição da posição. O segundo detecta a área vazia quando Solicitações inexiste. Ambos mordem pela razão esperada. `app/chamados/tests/test_rotulo_do_estado_um_nome.py:111`, `app/chamados/tests/test_rotulo_do_estado_um_nome.py:125`, `x_9_red.txt:3`, `x_9_red.txt:4`
+- Os selos anteriores cobrem rótulo, desfecho, opções, pauta, quantidade de consultas, pergunta mista, destino, silêncio, materialização e gestor. Parte dos esperados usa a mesma fonte da tela. `app/chamados/tests/test_rotulo_do_estado_um_nome.py:134`, `app/chamados/tests/test_rotulo_do_estado_um_nome.py:182`, `app/chamados/tests/test_rotulo_do_estado_um_nome.py:224`, `app/chamados/tests/test_rotulo_do_estado_um_nome.py:235`, `app/chamados/tests/test_rotulo_do_estado_um_nome.py:287`, `app/chamados/tests/test_rotulo_do_estado_um_nome.py:349`
+- O DOM falso executa somente o carregamento, com sessão simulada. Faltam mutantes que quebrem a gravação no `submit`, a restauração quando o cartão desaparece e o retorno após POST recusado. Falta aferição HTTP dos conjuntos do histórico. `app/chamados/tests/test_rotulo_do_estado_um_nome.py:38`, `app/chamados/tests/test_rotulo_do_estado_um_nome.py:66`, `app/chamados/tests/test_rotulo_do_estado_um_nome.py:484`
+- Os testes antigos localizados continuam exigindo os textos corretos dos seletores administrativos e da pílula de espera. `app/chamados/tests/test_bo_rotulo_encerrado.py:99`, `app/chamados/tests/test_o137_esmeril_chamado.py:123`
+
+**8. Lote de créditos.** Cartão e detalhe usam o lote compartilhado e `aguarda_o_colaborador`. A fila administrativa conserva seu universo de crédito, com divergências preexistentes descritas na fila 6. `app/chamados/views.py:225`, `app/chamados/services/fio.py:226`, `app/chamados/services/fio.py:298`, `app/chamados/services/raiox.py:65`
+
+**9. Classes de regressão.** A obra reutiliza os juízes de aba, âncora e vitalidade, e conserva as portas de escrita. A derivação paralela permanece no crédito administrativo e nos filtros HTML/PDF. O campo homônimo `status` conserva os dois usos. Os dois selos novos mordem os bloqueios da c7. `app/chamados/views.py:228`, `app/chamados/views.py:638`, `app/chamados/services/fio.py:98`, `app/chamados/models.py:214`, `app/relatorios/views.py:799`, `app/relatorios/views.py:974`, `app/chamados/services/painel.py:302`, `x_9_red.txt:2`
+
+## FILA
+
+1. **API e app.** `/api/chamados/v2/` mantém o mapa manual e a chave `em_atendimento`. Para `em_analise`, `registrado`, `cancelado` e `superado`, retorna o código cru em `status_display`. A mensageria também transporta códigos. Renderização no APK [nao verificado]. `app/api/views.py:1113`, `app/api/views_mensageria.py:430`, `app/api/views_mensageria.py:1101`
+
+2. **PDF e L6.** O leitor administrativo recebe `status_local` cru no PDF. Os filtros HTML e PDF continuam implementados separadamente. `app/relatorios/pdf_chamados.py:116`, `app/relatorios/views.py:799`, `app/relatorios/views.py:974`
+
+3. **Filtro fora das quatro opções.** `registrado`, `cancelado` e `superado` filtram pela URL. Um literal desconhecido tende ao conjunto vazio. O seletor exibe Todos e um novo envio pode perder o recorte. `app/relatorios/views.py:767`, `app/relatorios/views.py:799`, `app/templates/relatorios/historico_chamados.html:55`
+
+4. **Vocabulário legado visível.** Os detalhes ainda dizem “Resolvido em” e “Este chamado está fechado”. Manual, SLA, mapa remoto GLPI e emojis preservam o passivo. No JS da fila, o código atende ao filtro e a célula apresenta o verbo. Os pushes conferidos levam mensagem ou motivo. Outros e-mails, pushes e JS [nao verificado]. `app/templates/chamados/detalhe.html:61`, `app/templates/chamados/detalhe_local.html:411`, `app/templates/core/manual.html:207`, `app/chamados/management/commands/alertar_chamados_sla.py:44`, `app/chamados/glpi_client.py:126`, `app/templates/chamados/painel_gestao.html:392`, `app/chamados/services/acoes_chamado.py:310`
+
+5. **Vocabulário do gestor.** O gestor ainda pode ler “Com o DP” no detalhe, fio, painel de turno e modal, embora a fila lhe atribua um verbo operacional. A espera já era exibida nesses detalhes na base. `app/chamados/views.py:215`, `app/templates/chamados/detalhe_local.html:45`, `app/templates/chamados/fio_colaborador.html:192`, `app/templates/chamados/partials/painel_chamado_turno.html:19`, `app/templates/chamados/partials/modal_fio.html:103`
+
+6. **Créditos divergentes.** Destino existente vence o pai no cartão. Na fila, o destino precisa pertencer ao universo vivo. Cancelamento pode transferir o crédito ao pai, silêncio pode retirar o cartão, e perguntas mistas podem resultar em Validar na fila enquanto o titular ainda precisa responder. `app/chamados/services/fio.py:98`, `app/chamados/services/raiox.py:166`, `app/chamados/services/janela_colab.py:70`, `app/chamados/catalogo/natureza.py:41`
+
+7. **POST GLPI.** O formulário passa `chamado.pk` à rota de `ticket_id`. Quando divergem, pode ocorrer 404 antes do retorno ao detalhe. `app/templates/chamados/detalhe.html:127`, `app/chamados/urls.py:13`, `app/chamados/views.py:305`
+
+8. **Calendário administrativo — achado adicional.** O tooltip do chamado imprime diretamente `dia.ticket_falta.status`, abastecido pelo `status_local` cru. É visível no calendário, drawer de diagnóstico e relatório de furos. Esse código está fora do diff da obra. A auditoria também exibe os códigos técnicos das transições. `app/colaboradores/services/calendario.py:553`, `app/templates/colaboradores/partials/_calendario_grade.html:115`, `app/templates/colaboradores/calendario_partial.html:72`, `app/templates/colaboradores/partials/_drawer_diagnostico.html:37`, `app/templates/relatorios/furos.html:44`, `app/chamados/models.py:307`, `app/templates/core/log_auditoria.html:73`
+
+---
+
+Os hashes dos 12 arquivos alterados coincidem com os blobs de `x_1_diff.patch`. Identidade do commit completo, execução independente da suíte, navegador real e contagens em produção [nao verificado]. [nao verificado]
 
 ## 17/12 20:48 · sessao 65778a2890cb · PAUTA-09-TERCEIRO-LADO · verificador · origem=Code
 
@@ -2683,115 +2772,4 @@ Os dez patches abaixo passaram em `git apply --check`, sobre a cura, a partir da
 
 A certificação permanece com o Code e o opus verificador.
 
-## 17/12 20:07 · sessao 10b6e6108c60 · O317 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 5 | proximo: corrigir a validade da cobertura financeira e provar a recuperação de lavra incompleta | onde: app/ponto/services/fechamento.py:723
-
-## BLOQUEIO
-
-**1. A chave continua válida quando os insumos do mensal mudaram depois da REGEN.**
-
-Há dois produtores reais desse problema.
-
-- **Mudança de corte.** A tela de empresa permite mudar o corte de 21 para 20. A porta grava a empresa sem pedir o mensal. Um evento de 10/07 continua pertencendo à competência 07, mas a janela muda de 21/06–20/07 para 20/06–19/07. O consumidor dá baixa pela igualdade da chave, deixando de apurar a janela alterada. `app/colaboradores/views.py:539` · `app/colaboradores/services/estrutura.py:18` · `app/ponto/janelas.py:67` · `app/ponto/services/fechamento.py:723`
-- **Feriado retroativo.** A tela permite cadastrar ou alterar um feriado passado. O sinal de regeneração recorta somente datas futuras. O outro sinal reavalia cobranças vivas de ausência. Um dia trabalhado sem essa cobrança pode ter sua rubrica de HE alterada pelo calendário sem receber pedido financeiro próprio. A base ainda recalcularia pelo pedido durável pendente. A b3 dá baixa nele. `app/core/views_config.py:70` · `app/ponto/services/cadastro_futuro.py:78` · `app/chamados/services/feriado_reavaliar.py:15` · `app/ponto/services/fechamento.py:868` · `app/ponto/services/fechamento.py:1202`
-
-A regressão está demonstrada pelo caminho do código. Ocorrência e valor em produção [nao verificado].
-
-**2. A chave aceita lavra parcial quando falha a versão oráculo.**
-
-A partir de 10/2026, o escritor tenta lavrar também `DiaPago` oráculo. Uma falha técnica nessa etapa é registrada, mas, com `propagar_falha=False`, o mensal ainda conta como processado. A REGEN usa esse modo e publica a chave se os três campos da grade estiverem preenchidos. `app/ponto/services/fechamento.py:1482` · `app/ponto/services/fechamento.py:1518` · `app/ponto/services/fechamento.py:1534` · `app/ponto/portas/regen_exportada.py:280` · `app/ponto/portas/regen_exportada.py:293`
-
-Na base, o pedido durável ainda passaria pelo escritor com `propagar_falha=True`, oferecendo recuperação ou mantendo o pedido pendente diante de falha técnica. Na b3, recebe baixa antecipada. É regressão na recuperação da lavratura adicional. `app/chamados/reconciliador.py:1650` · `app/ponto/services/fechamento.py:1527` · `app/ponto/services/fechamento.py:726`
-
-Ocorrência efetiva em produção [nao verificado].
-
-## 1. Os três bloqueios da b2
-
-| Bloqueio anterior | Veredito |
-|---|---|
-| B1 — grade ausente aceita como lavra | **Resolvido para a falha descrita.** Os três campos precisam estar preenchidos. R7 verifica a recuperação no commit. `app/ponto/portas/regen_exportada.py:293` · `app/chamados/tests/test_o317_b1_lavra_unica.py:293` |
-| B2 — desaparecimento do evento | **Resolvido quanto à emissão e aos efeitos não financeiros.** A mudança de competência também foi contemplada. Persiste o bloqueio 1 deste laudo para mudanças que conservam a chave. `app/ponto/portas/celula.py:1533` · `app/chamados/reconciliador.py:1608` · `app/chamados/tests/test_o317_b1_lavra_unica.py:334` |
-| B3 — motivo dos REDs | **Resolvido.** As pré-condições e as asserções do defeito receberam mensagens distintas. Os resultados fornecidos permitem identificar as falhas relevantes. `app/chamados/tests/test_o317_b1_lavra_unica.py:83` · `app/chamados/tests/test_o317_b1_lavra_unica.py:133` |
-
-## 2. Limites do aceite da lavra
-
-Além da falha do oráculo, três campos preenchidos admitem uma grade parcialmente composta por dias `sem_celula`. O escritor aceita expressamente essa cobertura parcial. É comportamento anterior à obra. `app/ponto/services/fechamento.py:1283` · `app/ponto/services/fechamento.py:1299`
-
-No sentido inverso, uma lavra concluída pelo motor pode gravar legitimamente `None` quando toda a grade dentro do vínculo está sem células. A chave fica ausente, permitindo repetir o mensal. Alcance desse caso pelo plantio real do passivo [nao verificado]. `app/ponto/services/fechamento.py:1300` · `app/ponto/services/fechamento.py:1349`
-
-Hash igual continua permitindo publicar a chave. `app/ponto/portas/regen_exportada.py:293` · `app/chamados/tests/test_o317_b1_lavra_unica.py:169`
-
-## 3–4. JSON, consumo, reentrega e ordem
-
-- **Leitores.** O escritor mensal lê `chave_lavrada`. O consumidor lê o retorno `(lavrados, vetos)` e grava `recalculado_em`. A reconciliação, a fábrica de perguntas e a decisão de HE seguem depois. `app/ponto/services/fechamento.py:717` · `app/chamados/reconciliador.py:1650` · `app/chamados/reconciliador.py:1608`
-- **Coalescência.** Cada emissão insere uma linha própria. O agrupamento por colaborador conserva cada evento na lista e executa individualmente seu pedido financeiro. Um pedido com chave não substitui outro sem chave. `app/ponto/portas/celula.py:1513` · `app/escala/models.py:1990` · `app/chamados/reconciliador.py:1584`
-- **Reentrega.** A etapa financeira trava a linha do evento e grava a baixa no mesmo atomic. Se a reconciliação posterior falhar, a tentativa seguinte preserva essa baixa e retoma os demais efeitos. O bloqueio 1 permite que essa baixa já nasça indevida. `app/chamados/reconciliador.py:1643` · `app/chamados/reconciliador.py:1615`
-- **Fora de ordem.** Um pedido independente sem chave permanece executável. O risco está no pedido coberto cujo insumo envelheceu, conforme o bloqueio 1. `app/chamados/reconciliador.py:1591` · `app/ponto/services/fechamento.py:720`
-- **Evento anterior ao deploy.** A ausência de `chave_lavrada` conserva a passagem pelo escritor habitual. `app/ponto/services/fechamento.py:720`
-
-## 5. Contratos do retorno antecipado
-
-O único chamador de produção localizado com `pedido_regen` usa `retornar_barrados=True` e `propagar_falha=True`. O retorno `(1, {})` satisfaz a condição de baixa desse chamador, com as ressalvas dos dois bloqueios. `app/chamados/reconciliador.py:1650`
-
-Uma combinação com `coletar_furos`, `pautas_dp`, `somente_leitura` ou `lavrar_dias_pagos` seria problemática. O retorno antecipado precede a coleta, as Pautas e a seleção do modo de escrita. Chamador de produção que combine essas opções com `pedido_regen` [nao verificado]. `app/ponto/services/fechamento.py:726` · `app/ponto/services/fechamento.py:1127` · `app/ponto/services/fechamento.py:1536` · `app/ponto/services/fechamento.py:1584`
-
-Os comandos existentes de coleta de furos e lavratura avulsa passam sem `pedido_regen`. `app/ponto/management/commands/apurar_furo_da_exportada.py:111` · `app/ponto/management/commands/lavrar_dias_pagos.py:108`
-
-## 6. Chamadores externos ao lote
-
-| Entrada | Conferência contra o diff da base |
-|---|---|
-| Batida de chão | Conserva o agendamento próprio. `app/api/views_core.py:649` · `app/ponto/registro_batida.py:228` |
-| HE | Conserva o recálculo da decisão e o da revogação. `app/ponto/portas/he.py:250` · `app/ponto/portas/he.py:549` |
-| Abono e ausência | Conservam o julgamento da célula. O pedido financeiro depende do caminho efetivamente alcançado por esse julgamento. `app/ponto/signals.py:179` · `app/ponto/portas/celula.py:1556` |
-| Escala e feriado | Entram com os parâmetros padrão da porta. A cobertura tardia do feriado tem a ressalva do bloqueio 1. `app/escala/signals.py:73` · `app/ponto/services/cadastro_futuro.py:95` |
-| Retratação | Passa por `anotar`, com `criada=False`, sem importar o conjunto do plantio. `app/ponto/registro_batida.py:274` · `app/ponto/registro_batida.py:398` |
-| POST de recálculo | Chama diretamente o escritor, sem `pedido_regen`. `app/ponto/views.py:1276` |
-
-## 7. Vida do atributo na instância
-
-O `ExitStack` restaura ou remove o atributo, inclusive na saída por exceção. Cada par recebe um conjunto novo. A outra instância do mesmo PK só participa se for explicitamente marcada. `app/ponto/registro_batida.py:257` · `app/chamados/services/passivo_validado.py:534`
-
-Os savepoints dos dias precedem a publicação da chave. Os callbacks revertidos acompanham o rollback. R6 cobra a reversão e a reaplicação, enquanto R9 usa a própria instância que saiu da REGEN. `app/chamados/services/passivo_validado.py:615` · `app/ponto/portas/regen_exportada.py:298` · `app/ponto/services/fechamento.py:2229` · `app/chamados/tests/test_o317_b1_lavra_unica.py:256` · `app/chamados/tests/test_o317_b1_lavra_unica.py:367`
-
-Vazamento remanescente por essa via [nao verificado].
-
-## 8. REDs e mutantes
-
-Pelos resultados fornecidos em `x_9` e `x_10`, as seguintes falhas mordem o defeito indicado.
-
-| RED | Evidência fornecida e asserção |
-|---|---|
-| R1 | a/b repetem a escrita. `app/chamados/tests/test_o317_b1_lavra_unica.py:133` |
-| R2 | a/b substituem `retrato`. `app/chamados/tests/test_o317_b1_lavra_unica.py:141` |
-| R3 | a abre Pauta adicional. `app/chamados/tests/test_o317_b1_lavra_unica.py:158` |
-| R4 | c repete a lavra com hash igual. `app/chamados/tests/test_o317_b1_lavra_unica.py:168` |
-| R5 | d perde a competência vizinha. `app/chamados/tests/test_o317_b1_lavra_unica.py:195` · `app/chamados/tests/test_o317_b1_lavra_unica.py:221` |
-| R6 | e cala a batida seguinte ao rollback. `app/chamados/tests/test_o317_b1_lavra_unica.py:256` |
-| R7 | f deixa os minutos ausentes. `app/chamados/tests/test_o317_b1_lavra_unica.py:293` |
-| R8 | g perde a pergunta e a lavra da competência relida. `app/chamados/tests/test_o317_b1_lavra_unica.py:334` · `app/chamados/tests/test_o317_b1_lavra_unica.py:349` |
-| R9 | h cala a próxima batida na própria instância. `app/chamados/tests/test_o317_b1_lavra_unica.py:367` |
-
-Duas ressalvas importantes sobre `m00_sem_a_cura`.
-
-- R7 cai por `KeyError: 'chave_lavrada'`. O vermelho semântico está no mutante f, que efetivamente impede a recuperação dos minutos. `app/chamados/tests/test_o317_b1_lavra_unica.py:293`
-- R9 passa na base, resultado coerente com a ausência anterior do atributo. O mutante h prova o defeito introduzido pela eventual falta de limpeza. `app/ponto/registro_batida.py:262` · `app/chamados/tests/test_o317_b1_lavra_unica.py:367`
-
-**Mutante que falta.** Dar por coberto um pedido após mudança do insumo que conserve empresa, colaborador, mês e ano. O R8 atual exige que a mudança de corte altere a competência. Falta o RED pela porta real que altere a janela e preserve a competência, além da recuperação da falha técnica do oráculo. `app/chamados/tests/test_o317_b1_lavra_unica.py:346` · `app/ponto/services/fechamento.py:723` · `app/ponto/services/fechamento.py:1527`
-
-## 9. FILA
-
-1. **Despachos anteriores fora do filtro.** Limpeza de julgamento futuro, cartório adiado e encerramento da disputa ainda podem disparar outra lavra. `app/ponto/portas/celula.py:357` · `app/ponto/portas/celula.py:1566` · `app/ponto/services/cartorio.py:2428`
-2. **Travas e relógio preexistentes.** Ordem Colaborador → Empresa no passivo e leituras independentes do relógio pelo cartório e mensal. `app/chamados/services/passivo_validado.py:432` · `app/ponto/portas/celula.py:274` · `app/ponto/services/fechamento.py:833`
-3. **Agrupamento preexistente.** A reconferência do par conserva o agrupamento por colaborador e competência, e a competência livre conserva os callbacks individuais. `app/chamados/services/passivo_validado.py:405` · `app/chamados/services/passivo_validado.py:444`
-4. **Contrato amplo do retorno antecipado.** Combinações incompatíveis de parâmetros e escopo poderiam receber retorno indevido. Produtor dessas combinações nas portas atuais [nao verificado]. `app/ponto/services/fechamento.py:717`
-5. **Grade parcial e ausência legítima de grade.** Conservam a semântica anterior do escritor, com os limites descritos no item 2. `app/ponto/services/fechamento.py:1299` · `app/ponto/services/fechamento.py:1349`
-
-O escritor financeiro e o juiz da competência continuam centralizados. A nova insuficiência está na confirmação do efeito financeiro pela identidade da chave e no aceite incompleto da lavra. `app/ponto/portas/regen_exportada.py:280` · `app/ponto/services/fechamento.py:723` · `app/ponto/services/fechamento.py:1935`
-
-**LEI-AKITA padrao=Single Writer Principle | selo insuficiente | onde: app/ponto/services/fechamento.py:723**
-
-Verificação restrita à leitura da cópia e aos anexos fornecidos. Identidade Git, execução independente dos testes e efeitos em produção [nao verificado]. [nao verificado]
-
-_3975 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3976 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
