@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 19:15** · publicado em **17/12/2026 19:15** (UTC-3)
+> Ultima resposta processada: **17/12/2026 19:18** · publicado em **17/12/2026 19:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 19:18 · sessao a60a1018bad3 · BO-[nome]-DESTRAVA · leitura · origem=Code
+
+RESUMO: verde | proximo: B reduzir ao aviso de cadastro e conferir a gaveta real antes de abrir construtor | onde: CLAUDE.md:212 [nao verificado]
+
+**DECIDIDO PELA LEI CLAUDE.md:212–219: B | contestável.** A c8 apontou 2 bloqueios e a c9 apontou 6 no mesmo arquivo. A c9 corrigiu, nos cenários originais em memória, a tranca e a entrega posterior, além da resposta devida na mesma data da folga. Os seis achados seguintes vêm da forma como a candidata integrou a orientação à gaveta, à sonda e à lavra. O pedido original é mais estreito: gravar o dono **CADASTRO** por dia com o juiz existente e fazer a gaveta apontar para o chamado de cadastro correspondente. `x_2_verif_c8.md:1` `x_1_verif_c9.md:1` `app/docs/BACKLOG.md:1157`
+
+**Lei que manda.** O PRINCÍPIO julga cada achado pela prova e pelo efeito. Regressão da volta, bug provado no caminho e supressão silenciosa de dado seguram o pouso. Reprodução em memória só segue como saldo quando se demonstra que as portas pertinentes não produzem o caso. MENOS-E-MAIS e ENTRADA-DE-OBRA mandam usar validação ou aviso simples na origem quando bastarem. A L-099 encaminha o acerto cadastral ao admin/DP, a L-129 preserva a resposta devida pelo colaborador e a L-095 veda recalcular na leitura. `CLAUDE.md:162–180` `CLAUDE.md:233–238` `app/docs/LEIS.md:115` `app/docs/LEIS.md:124` `app/docs/LEIS.md:151`
+
+**Quanto afeta.** O dado raspado registra 476 pessoa-dias de 76 pessoas, com a frase atribuída ao colaborador em 402 pessoa-dias de 64 pessoas **na leitura da foto**. A gaveta real passa os botões autorizados para o resumo. Quantos casos continuam errados por perfil e competência, se o Plano já aparece e qual é o impacto em minutos ficam [nao verificado]. O corte exige medir pela função real e conferir o filtro de causa no universo da competência e na anterior. A cópia local mantém o leitor anterior, por isso os comportamentos da c9 abaixo vêm do diff e dos laudos anexados. `x_4_dossie.md:3–4` `app/colaboradores/views.py:1076–1079` `app/folha/portas_retencao.py:247` `app/docs/CORTES.md:703` `app/docs/CORTES.md:710`
+
+- **Fica** o aviso por data para indefinida com folga do 6x1 comprovadamente sem definição, publicado na lavra pelo juiz cadastral existente. Se a gaveta real confirmar o erro, ela lê esse aviso e só oferece o link original quando o LIMBO vivo for do vínculo da data e a porta estiver autorizada e aberta. Resposta realmente devida continua sob o C19. Se a gaveta já oferece o destino correto, fecha a obra. `app/docs/BACKLOG.md:1157` `app/escala/models.py:1380` `app/ponto/management/commands/e6_oraculo.py:98` `app/chamados/services/limbo_folgas.py:214–223` `app/docs/LEIS.md:151` `x_4_dossie.md:4`
+- **Sai** o botão novo do Plano e a recomposição geral de resposta, resumo, entrega, competência e contadores. Os acertos cadastrais e os casos sem destino autorizado vão à **lista do DP**, por pessoa e data. A divergência da sonda e os problemas estruturais da base que persistirem após o recorte vão à **fila do ESMERIL**, com prova própria antes de virar fatia. Os efeitos exclusivos da c9 são retirados do diff. O próximo despacho é conferir o recorte e a medida pela gaveta existente antes de abrir construtor. `app/docs/BACKLOG.md:1157` `CLAUDE.md:168–170` `CLAUDE.md:212–217` `app/docs/CORTES.md:703`
+
+| Bloqueio da c9 | Escopo, reprodução e efeito no pouso | [nao verificado]
+|---|---|
+| **1. Resposta nova some em outra data** | **Acréscimo da gaveta e do resumo.** Reproduzido em memória, com dublês. Há porta real para o C19 publicar `RESPONDER`, mas a c9 só inclui na lista de respostas as datas com folga ou já gravadas como `colab`. É uma regressão da linha mista e segura a c9. Retirar a seleção nova e preservar a resposta por data no recorte. `app/folha/portas_retencao.py:259` e `:277` na c9, `app/chamados/services/tarefa_do_dia.py:814–847`, `app/docs/LEIS.md:151` |
+| **2. Entrega diverge entre sonda e gaveta** | **Acréscimo da sonda e da guarda de entrega.** Reproduzido em memória. O comando real omite a competência, e a gaveta da c9 resolve os botões comuns antes da guarda do Plano. A divergência do contador vai à fila. O botão remanescente demonstra uma oferta na tela, com alteração de exportada [nao verificado]. Retirar a composição nova. `app/folha/management/commands/sondar_botoes_do_retrato.py:69` `app/folha/portas_retencao.py:283–300` na c9 |
+| **3. Entrega consulta a competência errada após mudar o corte** | **Acréscimo da competência passada pela URL.** Reproduzido em memória. Com a troca de corte de 21 para 28, `25/10` passa de novembro para outubro pela janela vigente. A c9 consulta novembro, enquanto a prévia do Plano consulta outubro. Escrita ou efeito financeiro [nao verificado]. A dúvida segura a oferta da c9. No recorte, caso entregue ou com competência ambígua vai ao DP. `app/ponto/janelas.py:36–45` `app/chamados/juizes.py:1232–1236` `app/folha/portas_retencao.py:288` na c9, `app/escala/folgas.py:745–755` |
+| **4. Resumo só da foto perde verbo gravado** | **Acréscimo do resumo usado pela sonda do dossiê.** Reproduzido em memória, chamando o leitor sem botões. A gaveta local passa `portas_visiveis`. Reprodução dessa chamada pela porta de produção [nao verificado]. Saldo de diagnóstico, sem bloqueio próprio demonstrado. Retirar o ramo novo. `app/colaboradores/views.py:1076–1079` `app/folha/retrato_folha.py:1138–1153` na c9 |
+| **5. Abrir a gaveta pode alcançar o motor** | **Acréscimo da gaveta, com violação de um limite do pedido original.** O diff põe a data com folga e sem verbo na carga antes da guarda. O caminho de produção é rastreável pelo Resolver, calendário e espelho até o motor. A execução ponta a ponta e o custo em produção ficam [nao verificado]. Segura a c9 pelo contrato de leitura. Retirar essa chamada introduzida. `app/docs/BACKLOG.md:1157` `app/folha/portas_retencao.py:274` na c9, `app/chamados/services/tarefa_do_dia.py:758–767`, `app/colaboradores/services/calendario.py:685`, `app/ponto/services/espelho.py:394`, `app/ponto/services/fechamento.py:413` |
+| **6. Orientação contradiz o indicador e apaga testemunho** | **Acréscimo da gaveta e da lavra dos indicadores.** Contradição visual reproduzida em memória. O diff altera o produtor real: um dia com fio `nao_sei` e orientação deixa de entrar em `dias_sem_leitura`, que o `--apply` grava no Retrato e o vigia soma. Ocorrência gravada em produção [nao verificado]. A supressão silenciosa segura a c9. Retirar o acoplamento e preservar o testemunho do fio. `app/folha/fora_da_folha.py:270` na c9, `app/folha/management/commands/lavrar_retrato_folha.py:77–79`, `app/folha/vigia_retido_calado.py:84–87` |
 
 ## 17/12 19:15 · sessao b287a01388b0 · NOTURNO-NAO-APURADO · verificador · origem=Code
 
@@ -2100,250 +2122,4 @@ O apply alcança só a **12/2026 ainda aberta**, pela janela da empresa. Usar os
 
 [truncado em 20000 de 22605 caracteres]
 
-## 17/12 18:13 · sessao 685d07750723 · PAUTA-09-TERCEIRO-LADO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar RED-CERTO e suite, depois opus verificar | onde: app/pautas/tests/test_pauta_pago_x_devido_exportada.py:211
-
-A Pauta ganha uma filha antes das rubricas quando o previsto pago é positivo e o previsto devido é zero. A filha usa o realizado e a contagem de dias do mesmo cálculo. O dry, a escrita, a reversão e a comparação com a Pauta existente usam a lista completa. Atualizei o aviso de divergência para mencionar as filhas, pois uma Pauta antiga pode ter os mesmos números e só diferir no texto. [Comando](/home/ronald/wt-codex-pauta-09-terceiro-lado-180602/app/pautas/management/commands/pauta_pago_x_devido_exportada.py:169)
-
-Na execução em memória, a base falhou por falta da filha em **a** e **d** e por falta da frase em **b**. A cura passou nos quatro casos, e `git apply --check` aceitou os quatro mutantes. A execução dos testes por `call_command` e da suíte fica **[nao verificado]**. O Python da cópia falhou ao importar `django.core` e a configuração da suíte usa PostgreSQL. [Testes](/home/ronald/wt-codex-pauta-09-terceiro-lado-180602/app/pautas/tests/test_pauta_pago_x_devido_exportada.py:211) · [Configuração da suíte](/home/ronald/wt-codex-pauta-09-terceiro-lado-180602/app/config/settings_test.py:4) [nao verificado]
-
-### Diff da entrega
-
-```diff
-diff --git a/app/pautas/management/commands/pauta_pago_x_devido_exportada.py b/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
---- a/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
-+++ b/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
-@@ -166,8 +166,21 @@ class Command(BaseCommand):
-             ancora = '%s:%04d-%02d' % (c.empresa_id, ano, mes)
-             chave = _chave(c, mes, ano)
-             cab = _cabeca(c, mes, ano, len(ln['campos']))
--            itens = _ps.itens_pago_x_devido(ln['pago'], ln['devido'], campos=ln['campos'])
--            filhas = _ps.partir_em_pautas(itens, prefixo='%s > ' % chave)
-+            pago, devido = ln['pago'], ln['devido']
-+            prefixo = '%s > ' % chave
-+            itens = _ps.itens_pago_x_devido(pago, devido, campos=ln['campos'])
-+            filhas = _ps.partir_em_pautas(itens, prefixo=prefixo)
-+            if devido.get('minutos_previstos') == 0 and (pago.get('minutos_previstos') or 0) > 0:
-+                realizados = devido.get('minutos_realizados')
-+                texto_realizado = ('sem resposta para minutos realizados' if realizados is None
-+                                   else f'{realizados} minutos realizados')
-+                nota = (f'{mes:02d}/{ano:04d} entregue. Gravado da folha preservado. Na apuracao de hoje a grade soma '
-+                        f'0 minutos previstos e {texto_realizado}. A causa esta em conferencia. '
-+                        'Os dois valores seguem para conciliacao com o Dominio.')
-+                dias = devido.get('dias_previstos') or 0
-+                if dias > 0:
-+                    nota += f' {dias} dia(s) consta(m) como previsto(s), com 0 minutos.'
-+                filhas = _ps.partir_em_pautas([nota], prefixo=prefixo) + filhas
-             self.stdout.write('col%s: %d campo(s) diferem, %d filha(s)' % (pk, len(ln['campos']), len(filhas)))
-             self.stdout.write('  CABECA: %s' % cab)
-             for f in filhas:
-@@ -237,7 +250,7 @@ class Command(BaseCommand):
-                                                     texto__startswith=chave + ' ').first()
- 
-     def _diz_existente(self, ja, filhas, chave):
--        """A pauta do fato ja existe: nao se escreve outra -- mas, se os numeros de HOJE nao sao os dela, DIZ. -> 0|1
-+        """A pauta do fato ja existe. Avisa quando as filhas de hoje diferem das gravadas. -> 0|1
- 
-         As filhas sao as respostas da cabeca COM o prefixo da chave (a resposta do DP no mesmo fio nao entra).
-         """
-@@ -246,7 +259,7 @@ class Command(BaseCommand):
-         diverge = velhas != list(filhas)
-         self.stdout.write('  pauta #%s ja existe (%s; idempotente)%s' % (
-             ja.pk, 'feita' if ja.feito_em else 'viva',
--            ' -- ATENCAO: os numeros de HOJE diferem dos dela; --reverter e escrever de novo e ato do DP'
-+            ' -- ATENCAO: as filhas de HOJE diferem das gravadas; --reverter e escrever de novo e ato do DP'
-             if diverge else ''))
-         return 1 if diverge else 0
- 
-diff --git a/app/pautas/tests/test_pauta_pago_x_devido_exportada.py b/app/pautas/tests/test_pauta_pago_x_devido_exportada.py
---- a/app/pautas/tests/test_pauta_pago_x_devido_exportada.py
-+++ b/app/pautas/tests/test_pauta_pago_x_devido_exportada.py
-@@ -208,6 +208,114 @@ class PautaPagoXDevidoExportadaTest(_Cenario, TestCase):
-         cabeca = pautas.get(pai__isnull=True)
-         self.assertTrue(pautas.filter(pai=cabeca, texto__contains='minutos_previstos: pago 60 -> devido 0').exists())
- 
-+    def test_RED_o_zero_da_janela_em_folga_vai_antes_dos_numeros_no_dry_e_na_escrita(self):
-+        from escala.models import CelulaDia
-+        from folha.export import grade_do_fechamento, janela_competencia
-+        from ponto.models import FechamentoMensal
-+        from ponto.services.fechamento import recalcular_fechamento_mes
-+
-+        ini, fim = janela_competencia(self.emp, 9, 2026)
-+        dia = datetime.date(2026, 9, 5)
-+        CelulaDia.objects.bulk_create([
-+            CelulaDia(colaborador=self.muda, data=ini + datetime.timedelta(days=i), trabalha=False)
-+            for i in range((fim - ini).days + 1)
-+        ])
-+        trabalho = {'tipo_dia': 'trabalho', 'minutos_previstos': 60, 'minutos_realizados': 60}
-+        celula = CelulaDia.objects.filter(colaborador=self.muda, data=dia)
-+        celula.update(trabalha=True, ata=trabalho)
-+        recalcular_fechamento_mes(9, 2026, colaborador_ids=[self.muda.pk], propagar_falha=True)
-+        mensal = FechamentoMensal.objects.get(colaborador=self.muda, mes=9, ano=2026)
-+        self.assertEqual(mensal.minutos_previstos, 60)
-+        self._exporta(self.emp, mes=9)
-+        celula.update(trabalha=False, ata=None)
-+        grade = grade_do_fechamento(mensal)['dias']
-+        self.assertEqual(len(grade), (fim - ini).days + 1)
-+        self.assertEqual({d['tipo_dia'] for d in grade}, {'folga'})
-+
-+        # Os dois controles tambem tem diferenca, para exercitar a montagem das filhas.
-+        CelulaDia.objects.create(colaborador=self.igual, data=dia, trabalha=True,
-+                                 ata={**trabalho, 'minutos_previstos': 30, 'minutos_realizados': 0})
-+        self._celula_de_folga(self.sem_fm, mes=9)
-+        FechamentoMensal.objects.create(colaborador=self.igual, mes=9, ano=2026, minutos_previstos=60)
-+        FechamentoMensal.objects.create(colaborador=self.sem_fm, mes=9, ano=2026, minutos_previstos=0,
-+                                        horas_reflexo_dsr=123)
-+
-+        nota = ('09/2026 entregue. Gravado da folha preservado. Na apuracao de hoje a grade soma '
-+                '0 minutos previstos e 0 minutos realizados. A causa esta em conferencia. '
-+                'Os dois valores seguem para conciliacao com o Dominio.')
-+        ids = self._ids(self.muda, self.igual, self.sem_fm)
-+        dry = self._roda('--colabs', ids, '--dry', mes=9)
-+        self.assertEqual(dry.count(nota), 1)
-+        self.assertFalse(self._pautas(mes=9).exists())
-+        with tempfile.TemporaryDirectory() as tmp:
-+            rev, escrita = self._escreve(tmp, colabs=ids, mes=9)
-+            pautas = self._pautas(mes=9).order_by('pk')
-+            filhas = list(pautas.filter(pai__isnull=False).values_list('texto', flat=True))
-+            self.assertEqual(filhas[0], f'{MARCA} col{self.muda.pk} 2026-09 > {nota}')
-+            self.assertIn('minutos_previstos: pago 60 -> devido 0', ' '.join(filhas[1:]))
-+            self.assertIn('minutos_previstos: pago 60 -> devido 30', ' '.join(filhas[1:]))
-+            self.assertIn('horas_reflexo_dsr: pago 123 -> devido 0', ' '.join(filhas[1:]))
-+            self.assertEqual(sum('Gravado da folha preservado.' in f for f in filhas), 1)
-+            for saida in (dry, escrita):
-+                self.assertIn('sem_movimento=0 com_diferenca=3 sem_devido=0', saida)
-+                self.assertEqual([l.removeprefix('  FILHA : ') for l in saida.splitlines()
-+                                  if l.startswith('  FILHA : ')], filhas)
-+            with open(rev, encoding='utf-8') as f:
-+                self.assertEqual(json.load(f)['pautas'], list(pautas.values_list('pk', flat=True)))
-+            self._roda('--reverter', rev)
-+        self.assertFalse(self._pautas(mes=9).exists())
-+
-+    def test_RED_a_ausencia_prevista_com_zero_minutos_e_contada_na_filha(self):
-+        from escala.models import CelulaDia
-+        from ponto.models import FechamentoMensal
-+
-+        CelulaDia.objects.create(colaborador=self.muda, data=datetime.date(2026, 9, 5), trabalha=True,
-+                                 ata={'tipo_dia': 'ausencia', 'minutos_previstos': 0})
-+        FechamentoMensal.objects.create(colaborador=self.muda, mes=9, ano=2026, minutos_previstos=60)
-+        self._exporta(self.emp, mes=9)
-+
-+        with tempfile.TemporaryDirectory() as tmp:
-+            _rev, _saida = self._escreve(tmp, colabs=self._ids(self.muda), mes=9)
-+        filha = self._pautas(mes=9).filter(pai__isnull=False).order_by('pk').first()
-+        self.assertIn('1 dia(s) consta(m) como previsto(s), com 0 minutos.', filha.texto)
-+
-+    def test_RED_a_segunda_rodada_compara_a_filha_de_texto_com_a_pauta_gravada(self):
-+        from pautas.services import cancelar
-+        from ponto.models import FechamentoMensal
-+        from ponto.services.fechamento import recalcular_fechamento_mes
-+
-+        self._celula_de_folga(self.muda, mes=9)
-+        FechamentoMensal.objects.create(colaborador=self.muda, mes=9, ano=2026, minutos_previstos=60)
-+        self._exporta(self.emp, mes=9)
-+        ids = self._ids(self.muda)
-+
-+        def devido_sem_resposta_no_realizado(*args, **kwargs):
-+            devido = recalcular_fechamento_mes(*args, **kwargs)
-+            devido[self.muda.pk]['minutos_realizados'] = None
-+            return devido
-+
-+        with tempfile.TemporaryDirectory() as tmp:
-+            self._escreve(tmp, colabs=ids, mes=9)
-+            pautas = self._pautas(mes=9).order_by('pk')
-+            pks = list(pautas.values_list('pk', flat=True))
-+            _rev, segunda = self._escreve(tmp, 'rev2.json', colabs=ids, mes=9)
-+            self.assertIn('ja existe', segunda)
-+            self.assertIn('ja_existia=1 ja_divergente=0 escritas=0', segunda)
-+            self.assertEqual(list(pautas.values_list('pk', flat=True)), pks)
-+
-+            filha = pautas.filter(pai__isnull=False).first()
-+            self.assertIn('Gravado da folha preservado.', filha.texto)
-+            with mock.patch('ponto.services.fechamento.recalcular_fechamento_mes',
-+                            side_effect=devido_sem_resposta_no_realizado):
-+                dry = self._roda('--colabs', ids, '--dry', mes=9)
-+            self.assertIn('0 minutos previstos e sem resposta para minutos realizados.', dry)
-+            self.assertIn('ja_existia=1 ja_divergente=1 escritas=0', dry)
-+
-+            cancelar(filha, filha.autor_user)
-+            _rev, antiga = self._escreve(tmp, 'rev3.json', colabs=ids, mes=9)
-+            self.assertIn('ja_existia=1 ja_divergente=1 escritas=0', antiga)
-+            self.assertEqual(list(pautas.values_list('pk', flat=True)), [pk for pk in pks if pk != filha.pk])
-+
-     def test_RED_a_pauta_leva_os_dois_numeros_pela_autoridade(self):
-         with tempfile.TemporaryDirectory() as tmp:
-             _rev, saida = self._escreve(tmp)
-```
-
-### Mutantes independentes sobre a cura
-
-**1. Sem a filha.** Cai **a** pela falta da nota no dry, **b** pela falta da frase dos dias e **d** pela falta da nota gravada. [Asserções](/home/ronald/wt-codex-pauta-09-terceiro-lado-180602/app/pautas/tests/test_pauta_pago_x_devido_exportada.py:248)
-
-```diff
-diff --git a/app/pautas/management/commands/pauta_pago_x_devido_exportada.py b/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
---- a/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
-+++ b/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
-@@ -180,7 +180,6 @@
-                 dias = devido.get('dias_previstos') or 0
-                 if dias > 0:
-                     nota += f' {dias} dia(s) consta(m) como previsto(s), com 0 minutos.'
--                filhas = _ps.partir_em_pautas([nota], prefixo=prefixo) + filhas
-             self.stdout.write('col%s: %d campo(s) diferem, %d filha(s)' % (pk, len(ln['campos']), len(filhas)))
-             self.stdout.write('  CABECA: %s' % cab)
-             for f in filhas:
-```
-
-**2. Filha sempre.** Cai **c** porque os controles com devido positivo ou pago zero também ganham a filha. [Asserção](/home/ronald/wt-codex-pauta-09-terceiro-lado-180602/app/pautas/tests/test_pauta_pago_x_devido_exportada.py:258)
-
-```diff
-diff --git a/app/pautas/management/commands/pauta_pago_x_devido_exportada.py b/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
---- a/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
-+++ b/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
-@@ -170,7 +170,7 @@
-             prefixo = '%s > ' % chave
-             itens = _ps.itens_pago_x_devido(pago, devido, campos=ln['campos'])
-             filhas = _ps.partir_em_pautas(itens, prefixo=prefixo)
--            if devido.get('minutos_previstos') == 0 and (pago.get('minutos_previstos') or 0) > 0:
-+            if True:
-                 realizados = devido.get('minutos_realizados')
-                 texto_realizado = ('sem resposta para minutos realizados' if realizados is None
-                                    else f'{realizados} minutos realizados')
-```
-
-**3. Sem a frase dos dias.** Cai **b** porque a filha perde a contagem de um dia previsto. [Asserção](/home/ronald/wt-codex-pauta-09-terceiro-lado-180602/app/pautas/tests/test_pauta_pago_x_devido_exportada.py:280)
-
-```diff
-diff --git a/app/pautas/management/commands/pauta_pago_x_devido_exportada.py b/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
---- a/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
-+++ b/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
-@@ -177,9 +177,6 @@
-                 nota = (f'{mes:02d}/{ano:04d} entregue. Gravado da folha preservado. Na apuracao de hoje a grade soma '
-                         f'0 minutos previstos e {texto_realizado}. A causa esta em conferencia. '
-                         'Os dois valores seguem para conciliacao com o Dominio.')
--                dias = devido.get('dias_previstos') or 0
--                if dias > 0:
--                    nota += f' {dias} dia(s) consta(m) como previsto(s), com 0 minutos.'
-                 filhas = _ps.partir_em_pautas([nota], prefixo=prefixo) + filhas
-             self.stdout.write('col%s: %d campo(s) diferem, %d filha(s)' % (pk, len(ln['campos']), len(filhas)))
-             self.stdout.write('  CABECA: %s' % cab)
-```
-
-**4. Filha só no dry.** Cai **a** na comparação da primeira filha gravada. Também caem **b** e **d** pela falta do texto gravado. [Asserção](/home/ronald/wt-codex-pauta-09-terceiro-lado-180602/app/pautas/tests/test_pauta_pago_x_devido_exportada.py:254)
-
-```diff
-diff --git a/app/pautas/management/commands/pauta_pago_x_devido_exportada.py b/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
---- a/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
-+++ b/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
-@@ -170,7 +170,7 @@
-             prefixo = '%s > ' % chave
-             itens = _ps.itens_pago_x_devido(pago, devido, campos=ln['campos'])
-             filhas = _ps.partir_em_pautas(itens, prefixo=prefixo)
--            if devido.get('minutos_previstos') == 0 and (pago.get('minutos_previstos') or 0) > 0:
-+            if dry and devido.get('minutos_previstos') == 0 and (pago.get('minutos_previstos') or 0) > 0:
-                 realizados = devido.get('minutos_realizados')
-                 texto_realizado = ('sem resposta para minutos realizados' if realizados is None
-                                    else f'{realizados} minutos realizados')
-```
-
-_3931 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3932 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
