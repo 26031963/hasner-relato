@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 18:46** · publicado em **17/12/2026 18:46** (UTC-3)
+> Ultima resposta processada: **17/12/2026 18:51** · publicado em **17/12/2026 18:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 18:51 · sessao b3f6a00b1652 · MOTOR-LE-O-TURNO · verificador · origem=Code
+
+RESUMO: verde | proximo: corrigir x_7 e abrir o construtor do teto | onde: app/docs/PROMPTS.md:3979 (recorte x_6), app/ponto/turnos.py:1453
+
+**1. O aval confere com a lei vigente.** No recorte vivo, `RELATO.md:3` é a pergunta das 18:09, respondida pela emenda às 18:44. A pergunta das 17:30 citada no aval original está na linha **4**. A cópia termina em `PROMPTS.md:3978` e ainda mostra a pergunta da 11 pendente. O registro da resposta em `PROMPTS.md:3979` vem de x_6. A confirmação do hash Git da cópia fica [nao verificado]. `app/docs/RELATO.md:3`, `app/docs/RELATO.md:4`, `app/docs/PROMPTS.md:3975`, `app/docs/PROMPTS.md:3979` (x_6).
+
+A V6 substitui o corte diário da opção (c) pelo C9 do par válido. Seguem o corte de 26 h, os separadores Base 3 h, Partido 0 e Plantão 8 h, e a precedência da pausa da ata. A regra vale nos meses abertos. A 10 e a 11 recalculam por evento pela L-113, que conserva a versão anterior do TXT e prevê aviso ao DP quando o gravado exportado muda. O corte posterior da NOTURNO disciplina a valoração da ponta antecipada na obra dele. A estratificação posterior disciplina como medir impacto. Ambos são compatíveis com o aval do pareamento. `app/docs/PROMPTS.md:1599`, `app/docs/PROMPTS.md:2852`, `app/docs/LEIS.md:160`, `app/docs/LEIS.md:161`, `app/docs/CORTES.md:709`, `app/docs/CORTES.md:710`, `x_1_aval_novo.txt:1`.
+
+**2. Os dois motivos do vermelho estão respondidos.** O C9 está definido pela V6 citada no aval. A construção precisa mudar seu contrato porque hoje `pares_separados_pelo_teto` exige entrada aberta e saída órfã. O sítio `turnos.py:1453` confere para o fecho em fluxo, e os pós-passes também consultam o teto. Quanto ao segundo motivo, a emenda retira o veto à 11, inclusive por evento, e dispensa trava nova. `app/docs/PROMPTS.md:2852`, `app/ponto/turnos.py:190`, `app/ponto/turnos.py:1071`, `app/ponto/turnos.py:1162`, `app/ponto/turnos.py:1453`, `app/ponto/services/teto_na_lista.py:68`, `x_1_aval_novo.txt:1`.
+
+**3. A 09 segue protegida por evento.** Para empresas com TXT vigente na 09/2026, batida e decisão de HE chegam ao escritor mensal, que barra a relavra de `FechamentoMensal` e `DiaPago`. O retrato avulso de `DiaPago` consulta a mesma guarda. Há um teste existente que cobra o veto por evento. Ata e turno materializado têm escritores próprios. `app/folha/export.py:668`, `app/ponto/registro_batida.py:261`, `app/ponto/portas/he.py:250`, `app/ponto/services/fechamento.py:39`, `app/ponto/services/fechamento.py:719`, `app/ponto/services/fechamento.py:829`, `app/ponto/services/fechamento.py:2195`, `app/ponto/services/dia_pago.py:485`, `app/ponto/tests/test_bob_b2_abono_feriado_guarda.py:192`, `app/ponto/portas/celula.py:1531`, `app/ponto/nucleo.py:90`.
+
+**4. O brief mantém o motor fora do diff e adota o juiz único. Corrigir antes do despacho.** `x_7_brief_construtor.md:4`, `x_7_brief_construtor.md:31`, `x_7_brief_construtor.md:33`, `app/docs/GLOSSARIO.md:12`, `app/docs/LEIS.md:156`, `CLAUDE.md:119`.
+
+- **Anexos e métodos.** Corrigir para x_2 aval original, x_1 emenda, x_3 laudo vermelho, x_4 dossiê e tabela dos dez domingos, x_5 laudo anterior. Nos pós-passes, `1071` é O68b, que usa a saída posicional da L-115, e `1162` é O95. `x_7_brief_construtor.md:6`, `x_7_brief_construtor.md:22`, `x_7_brief_construtor.md:40`, `app/ponto/turnos.py:1052`, `app/ponto/turnos.py:1071`, `app/ponto/turnos.py:1162`.
+- **Duração e papel.** Escrever que 26 h exatas passam **pela guarda de duração**. Preservar o `cont_max_s` dos pós-passes sem teto declarado, os pisos e as condições de aceitação das bordas. No col879, provar o efeito do teto com papel válido na fixture e manter a decisão sobre a `E` suspeita no juiz e na conferência existentes. `app/ponto/turnos.py:979`, `app/ponto/turnos.py:1071`, `app/ponto/turnos.py:1162`, `app/ponto/turnos.py:1356`, `app/ponto/tests/test_h_portao_teto_do_dia.py:6`, `app/docs/LEIS.md:156`.
+- **C9 e histórico.** A chave e o formato podem continuar legíveis. A troca de texto precisa preservar o sentido dos snapshots antigos, que registram par separado. Nos novos, provar um aviso por par aceito no resultado final, inclusive na troca de vínculo, e manter o dono vindo do juiz para encaminhar CADASTRO e BATIDA ao admin. `app/ponto/services/teto_na_lista.py:25`, `app/ponto/services/teto_na_lista.py:68`, `app/ponto/services/teto_na_lista.py:86`, `app/ponto/turnos.py:1949`, `app/escala/services/cadastro_realidade.py:439`, `app/docs/LEIS.md:124`.
+- **Provas e pouso.** Cobrar pela porta real três resultados distintos nos domingos: par com C9, falsa falta removida no espelho e pendência visível na Gestão com zero HE automática pelas pontas na fixture. Declarar janela vigente, saída ativa, piso, extra declarada e ausência de decisão. Incluir o feriado como conferência na Gestão com zero HE automática pelo excesso. Se a prova exigir alteração no motor, cabe `PAREI !` com linha e efeito. Só os REDs da mudança precisam falhar na base. Os controles preservados precisam passar. Explicitar a lista por colab, dia e valor ao DP e seu registro no RELATO antes do pouso de mão única. `x_7_brief_construtor.md:32`, `x_7_brief_construtor.md:42`, `app/ponto/services/espelho.py:741`, `app/ponto/motor_calculo_v2.py:1562`, `app/ponto/motor_calculo_v2.py:1927`, `app/docs/PROMPTS.md:3619`, `app/docs/CORTES.md:707`, `CLAUDE.md:159`, `CLAUDE.md:189`.
+
+Os **2.404 min** são antecipação bruta dos dez domingos de dois colabs. Os **13/13/5 pares** em **9/7/3 colabs** são as contagens por competência na sombra. Cadastro e decisões de HE desses dias, efeito por rubrica, uso da folha pelo DP e execução dos REDs ficam [nao verificado]. `app/docs/RELATO.md:4`, `app/docs/CORTES.md:704`, `app/docs/CORTES.md:707`.
 
 ## 17/12 18:46 · sessao 4164f554f3a3 · TETO-VIRA-AVISO-1712-1805 · verificador · origem=Code
 
@@ -1991,87 +2012,4 @@ Os demais casos falham ao restringir a regra geral a um regime, alterar a impres
 
 LEI-AKITA: origem=app/core/services/carga_semanal.py:64, testemunha=app/core/regua_cct.py:313, RED=app/core/tests/test_carga_semanal.py:68, quem-mais-le=app/core/regua_cct.py:454 e app/folha/export.py:380, juizes novos=0, padrao=Single Writer Principle (`app/docs/GLOSSARIO.md:12`)
 
-## 17/12 18:03 · sessao 192f5e52b6ad · BO-[nome]-DESTRAVA · construtor · origem=Code
-
-RESUMO: verde | proximo: conferir o diff | onde: app/colaboradores/views.py:1076
-
-O diff está na cópia de trabalho. A gaveta usa a mesma leitura para o botão, o detalhe e o resumo. A tranca da carga vale também para a pessoa isenta. Com folga na foto, a entrega é consultada uma vez pela competência da gaveta. Em dia aberto, a folga e a resposta devida aparecem juntas. Chamadas sem estados vigentes continuam lendo a foto. `app/colaboradores/views.py:1076` `app/folha/portas_retencao.py:264` `app/folha/retrato_folha.py:1058` `app/folha/retrato_folha.py:1132`
-
-Os cinco cenários deram RED na base. Com a cura, passaram 124 testes de BO e OS6, incluindo o controle de folga sozinha. Quatro casos de JavaScript e renderização Django ficaram [nao verificado]. Os três testes do selo L-129 passaram com `unittest.TestCase` em memória. A execução do selo com Django e o comportamento em produção ficam [nao verificado]. `app/folha/tests/test_bo_deise_destrava.py:241` `app/folha/tests/test_bo_deise_destrava.py:357` `app/folha/tests/test_os6_botao_do_dia_c6.py:263` `app/folha/tests/test_os6_botao_do_dia_c6.py:346` `app/folha/tests/test_l129_fora_da_folha_so_le_a_tarefa.py:78`
-
-### Mutantes
-
-**1. Resumo volta à foto.** Reintroduz “Definir a folga” no dia trancado e acrescenta a orientação do dia trancado ao caso misto. `app/folha/tests/test_bo_deise_destrava.py:357` `app/folha/tests/test_bo_deise_destrava.py:394`
-
-```diff
---- a/app/colaboradores/views.py
-+++ b/app/colaboradores/views.py
-@@ -1077,6 +1077,5 @@
-                 retrato_linha, colab=colab, agora=hoje, usuario=request.user, competencia=(_mes, _ano),
-                 pode_abrir=lambda tela: _pode_abrir_porta_do_retrato(request.user, tela))
--            retrato_fazer = o_que_fazer(retrato_linha, hoje=hoje.date(), portas_visiveis=retrato_portas,
--                                       dias_vigentes=retrato_dias)
-+            retrato_fazer = o_que_fazer(retrato_linha, hoje=hoje.date(), portas_visiveis=retrato_portas)
-             retrato_legenda = legenda_dos_leds()
-             retrato_competencia = '%02d/%s' % (_mes, _ano)
-```
-
-**2. Isenção mascara a tranca.** O botão reaparece quando a pessoa se torna isenta depois da foto. `app/folha/tests/test_bo_deise_destrava.py:364`
-
-```diff
---- a/app/folha/portas_retencao.py
-+++ b/app/folha/portas_retencao.py
-@@ -288,5 +288,6 @@
- 
-         entregue = competencia_entregue(colab.empresa_id, *competencia)
--    trancadas = {dia for dia in candidatas_a_resposta if carga.dia_trancado(colab, dia)}
-+    trancadas = {dia for dia in candidatas_a_resposta
-+                 if (tarefas[dia] or {}).get('razao') == 'competencia_trancada'}
-     for dia, plano in planos.items():
-         if dia in trancadas:
-```
-
-**3. Entrega posterior perde efeito.** O botão reaparece após a entrega sem tranca. `app/folha/tests/test_bo_deise_destrava.py:371`
-
-```diff
---- a/app/folha/portas_retencao.py
-+++ b/app/folha/portas_retencao.py
-@@ -292,6 +292,4 @@
-         if dia in trancadas:
-             resultados[dia] = ((), 'competencia_trancada', False)
--        elif entregue:
--            resultados[dia] = ((), 'competencia_entregue', False)
-         elif pode_abrir(plano['tela']):
-             resultados[dia] = ((plano,), 'com_botao', False)
-```
-
-**4. Folga exclui a resposta da data.** Falha na conferência do rótulo do dia. `app/folha/tests/test_bo_deise_destrava.py:390`
-
-```diff
---- a/app/folha/retrato_folha.py
-+++ b/app/folha/retrato_folha.py
-@@ -1073,5 +1073,5 @@
-             from folha.fora_da_folha import DESTRAVA
- 
--            for data in sorted(respostas):
-+            for data in sorted(respostas - folgas.keys()):
-                 dia = dias.setdefault(data, estado_da_data(data, 'sem_acao_exigivel'))
-                 dia['rotulo'] = ' · '.join(filter(None, (dia['rotulo'], DESTRAVA['colab'])))
-```
-
-**5. Resumo omite a resposta.** O rótulo do dia passa e a conferência do resumo falha. `app/folha/tests/test_bo_deise_destrava.py:392`
-
-```diff
---- a/app/folha/retrato_folha.py
-+++ b/app/folha/retrato_folha.py
-@@ -1131,5 +1131,6 @@
-         raise ValueError('o_que_fazer: `hoje` vem da borda do ato (C4)')
-     if dias_vigentes is not None and any('orientacoes' in dia for dia in dias_vigentes.values()):
--        rotulos = [rotulo for dia in dias_vigentes.values() for rotulo in dia.get('orientacoes', ())]
-+        rotulos = [rotulo for dia in dias_vigentes.values() for rotulo in dia.get('orientacoes', ())
-+                   if rotulo != DESTRAVA['colab']]
-         rotulos.extend(porta['rotulo'] for porta in portas_visiveis or ()
-                        if not (porta['tela'] == 'plano_folgas'
-```
-
-_3925 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3926 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

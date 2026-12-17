@@ -9441,6 +9441,15 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 18:46 colhido PORTA-DO-EXPORT-SEM-BECO construtor_c3/r.rc (18:45 rc=0): duble com motivo, commit 92c31fa2f
 - 18:46 superado PORTA-DO-EXPORT-SEM-BECO inteira_c2/r.rc (18:43 rc=3): volta c2 nao verde
 - 18:46 colhido UI-SETAS-CLASSE verif_s9/r.rc (18:45 rc=0): bloqueia 2, procedente: padrao com fragmento no juiz e prova por percurso
+- 18:48 colhido COMP11-SEM-TRAVA-1712-1845 r.rc (18:46 rc=0): laudo verde, mas lancado com a obra errada no registro; recibo recusado e conferencia refeita com CODEX_OBRA=MOTOR-LE-O-TURNO
+- 18:48 superado MOTOR-LE-O-TURNO construtor_t1/r.rc (18:47 rc=2): recusado por falta do recibo, relanca com ele
+- 18:48 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA recorte_c9/r.rc (18:48 rc=0): 0 mutante vivo, cadeia segue
+- 18:48 colhido RECALCULO-APAGA-APROVACAO recorte_c4/r.rc (18:46 rc=0): RED mordeu, cadeia segue
+- 18:48 colhido REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE recorte_c6/r.rc (18:46 rc=0): RED mordeu, cadeia segue
+- 18:48 superado UI-SETAS-CLASSE inteira_s9/r.rc (18:46 rc=3): verificador com bloqueio
+- 18:49 fatia 3b pronta em aeebd31de; a frase do MUTANTE-SO-NO-FIM entra no CLAUDE.md depois da PETREA
+- 18:50 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO classe_1815/r.rc (18:49 rc=0): nenhuma das comps 10, 11 e 12 tem TXT vigente; comp 10 = 161 pessoas com minuto, e so 11 a 14 mudariam linha do TXT (codigos 0025, 0200, 0243 e 8069; maior 0200, 6 pessoas, 2.269 min); 45 diferem so nas horas trabalhadas; 41 so no recalculo e 31 so no gravado
+- 18:51 colhido COMP11-SEM-TRAVA-1712-1845 r.rc (18:51 rc=0): verde, recibo gravado; correcoes do laudo entraram no brief
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -12167,6 +12176,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 18:47:17 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:057145d3ea (42 car., na trilha privada)
 
 **17/12 18:41:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ca997b6ae4 (539 car., na trilha privada)
 
