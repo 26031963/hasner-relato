@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 13:23** · publicado em **17/12/2026 13:25** (UTC-3)
+> Ultima resposta processada: **17/12/2026 13:28** · publicado em **17/12/2026 13:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 13:28 · sessao c883d05d398d · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar os despachos e seguir as voltas autorizadas | onde: x_texto_corrigido.md:5 [nao verificado]
+
+1. **O item 4 resolve a divergência da conferência 3 e preserva o escopo do literal.** A ORDEM-VIVA-1212-1925 segue valendo até o commit que publica juntos a linha em `OBRAS`, o marcador e o bloco `RAIAS` com o mesmo carimbo. Antes disso, as voltas e os construtores andam por força do corte direto do Ronald, com a primeira vaga da PAR. `x_conferencia_3.md:5`, `x_texto_corrigido.md:5`, `x_aval.txt:1`, `app/docs/BACKLOG.md:8–9`, `CLAUDE.md:208–211`, `bin/rc_sem_colher.py:828–858`
+
+2. **Nenhum item contraria a regra viva.** A serialização se aplica ao commit na `main`: o roteiro fornecido recusa com `rc=9` uma mudança na árvore certificada ou um avanço do `HEAD` antes do passo seguinte. As frentes autorizadas seguem em cópia. A ordem de pouso da ESMERIL e da PETREA, o rito dos selos pétreos, o runner em sombra e a subida ao Ronald só por lacuna real cabem no corte e nas regras vigentes. `x_pouso_j17.txt:4–5`, `x_texto_corrigido.md:2–6`, `x_aval.txt:1`, `app/docs/PROMPTS.md:3940`, `CLAUDE.md:187–192`, `CLAUDE.md:218–225`, `CLAUDE.md:293–307`, `.claude/skills/raias-e-pouso/SKILL.md:36`, `app/docs/LEIS.md:139`
+
+**Nota de execução.** Registre os despachos no `RELATO` e publique a ordem no commit do marco, conforme a L-106. A prontidão do texto em cópia, o estado atual do pouso da O10-D, os dois `PROXIMO` posteriores às 13:20 e os três jobs vivos ficam [nao verificado]. `CLAUDE.md:275–276`, `app/docs/LEIS.md:134`, `app/docs/CORTES.md:51`, `x_texto_corrigido.md:5–7`, `x_vivo.txt:1`
+
+## 17/12 13:25 · sessao 339183bfcd66 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir o item 4 e reconferir | onde: x_texto_corrigido.md:5
+
+**1. A divergência da conferência 2 foi resolvida em parte.** O item 4 põe a preparação da ordem e as demais frentes em andamento. O roteiro fornecido justifica serializar o commit na `main` enquanto ele puder derrubar o pouso: a linha 36 compara a árvore inteira, inclusive `app/docs/`, e a linha 38 recusa avanço do `HEAD` antes do passo seguinte. A exclusão de `app/docs/` do `APROVA-DIFF` vale em outra checagem. O estado atual, a autorização e o desfecho do pouso ficam [nao verificado]. (`x_conferencia_2.md:3–5`, `x_texto_corrigido.md:5`, `logs/O10-D-PERMUTA-RECIPROCA/pouso_j17/lanca.sh:36–38`, `bin/disjuntor.py:2567–2589`, `.claude/skills/fila-e-dossie/SKILL.md:15–21`)
+
+**2. O item 4 antecipa a vigência da ORDEM VIVA ao declará-la válida para puxar vagas pelo registro no RELATO.** A regra de vagas aponta para o marcador do BACKLOG, e o juiz exige que o marcador e o bloco `RAIAS` coincidam com o `HEAD`. O literal manda publicar a reescrita inteira com o marcador no mesmo commit. A correção é registrar no RELATO os despachos autorizados pelo corte, inclusive a primeira vaga da PAR, e fazer a nova ORDEM VIVA valer no commit único do marco, com linha em `OBRAS`, marcador e `RAIAS` juntos. (`x_texto_corrigido.md:5`, `x_aval.txt:1`, `CLAUDE.md:208–211`, `.claude/skills/fila-e-dossie/SKILL.md:15–29`, `bin/rc_sem_colher.py:828–858`, `app/docs/LEIS.md:134`, `app/docs/CORTES.md:51`)
+
+Os demais itens cabem no literal e no rito vigente, incluindo a correção do retorno ao chat. O pronto posterior às 13:20 e os três jobs vivos ficam [nao verificado]. (`x_texto_corrigido.md:2–4`, `x_texto_corrigido.md:6–7`, `x_aval.txt:1`, `x_aval_3b_v3.txt:1`, `CLAUDE.md:218–225`, `CLAUDE.md:293–307`, `app/docs/LEIS.md:139`, `x_vivo.txt:1`)
 
 ## 17/12 13:23 · sessao b7740c4b6189 · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -1704,68 +1724,4 @@ Uma janela de `sed` foi de 142 linhas em `app/colaboradores/management/commands/
 
 **Forma da cura e cruzamentos.** A porta deve capturar DNA e triestado do mesmo ato e consumir ambos atomicamente na reversão. Ausência de captura precisa ser distinguível do `None` capturado. Revisar os dois ramos da regeneração, inclusive a reescrita passada/hoje sem cobrança que hoje pode deixar o `dna_anterior` do ato anterior. Se o modelo ganhar campo, o catálogo do selo deve reconhecer sua autoria. A porta cruza quatro obras no x_2, FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO, O10-D-PERMUTA-RECIPROCA, PAR-PELO-TURNO e PREVISTO-ZERADO-SEM-GUARDA. Se necessário, `app/escala/models.py` cruza FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO, O122-ETAPA-2 e WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA. A regra de coordenação é por arquivo. [app/ponto/portas/celula.py:309] [app/ponto/portas/celula.py:345] [app/ponto/portas/celula.py:939] [app/escala/tests/test_d3_guarda_da_linha_celula.py:38] [.claude/skills/raias-e-pouso/SKILL.md:35] [app/docs/CORTES.md:661] [x_2_arquivos_em_voo.md, anexo fornecido]
 
-## 17/12 12:34 · sessao c814b7e24de0 · - · - · origem=Ronald (tmux)
-
-Único chamador executável identificado na cópia é `aplicar_col900 --reverter` com `--aplicar`. O CLI exige `--colab`, datas ISO e motivo com pelo menos 20 caracteres. Resolve um vínculo por dia, pula dias sem vínculo e usa `timezone.localdate()` uma vez. A configuração registra o comando fora do pipeline, por ato manual. Não apareceu chamada em tela ou cron. Uso efetivo em produção [nao verificado]. `app/ponto/management/commands/aplicar_col900.py:129–195`, `app/config/crons.py:825`, `app/config/crons.py:999–1008`, `app/ponto/tests/test_reverter_exportada_sem_banco.py:31–63`.
-
-A porta exige `hoje` e levanta `ValueError` para `None`. Recebe uma pessoa via `ec`, busca um dia, exige origem gerada e DNA anterior não vazio. Aberta e apenas aprovada seguem as mesmas condições. Para a célula, a lavra decorre de TXT vigente ou lote de holerite publicado daquela pessoa. Sem `apesar_da_lavra` a porta retorna `False` em janela lavrada. Com a flag a célula pode voltar, sujeita às outras guardas. A guarda financeira continua independente e o recálculo de apenas aprovada preserva o carimbo de aprovação. `app/ponto/portas/celula.py:878`, `app/ponto/portas/celula.py:911–944`, `app/folha/export.py:692–740`, `app/ponto/management/commands/gerar_celulas.py:170–188`, `app/ponto/services/fechamento.py:694–697`, `app/ponto/services/fechamento.py:1867–1879`, `app/docs/LEIS.md:160–161`.
-
-O CLI manual com flag exige a foto prévia em janela lavrada. A foto contém DNA atual e valores/hash do gravado, e o fechamento registra resultado, hashes posteriores e pautas. O snapshot da ida copia o DNA, a trilha da ida guarda período/contagens e a trilha da volta guarda dois DNAs. O evento leva pessoa/dia e a trilha de edição humana, que grava `trabalha`, é de outra operação e marca origem editada. `app/ponto/management/commands/aplicar_col900.py:56–116`, `app/ponto/management/commands/aplicar_col900.py:169–203`, `app/ponto/portas/celula.py:303–352`, `app/ponto/portas/celula.py:427–445`, `app/ponto/portas/celula.py:633–640`, `app/ponto/portas/celula.py:725–734`, `app/ponto/portas/celula.py:954–961`, `app/ponto/portas/celula.py:1076–1087`.
-
-`marcos` nulo/ausente é ambíguo. O produtor serializa `None` e `False` igualmente e sempre põe um objeto `marcos` para `True` com vínculo, mesmo se os horários dentro dele forem nulos. A volta atual toma qualquer objeto não nulo como `True` e todo ausente/nulo como `False`. A matriz deve distinguir objeto ausente de horários ausentes dentro de objeto. `app/ponto/management/commands/gerar_celulas.py:73–113`, `app/ponto/portas/celula.py:923–925`.
-
-Selos existentes cobrem `True` com marcos, repetição sem segundo efeito, mão humana e ausência de snapshot, lavra com e sem flag, e preservação financeira em competência guardada. O update condicional reforça essas guardas contra edição, regeneração ou reversão concorrente. `app/ponto/tests/test_porta_celula_dia.py:181–252`, `app/ponto/tests/test_reverter_regen_recalcula_dinheiro.py:249–288`, `app/ponto/portas/celula.py:931–944`.
-
-Na sonda que reproduzir alcance do CLI, carregar o mesmo mapa por data que o comando entrega ao juiz. O juiz pede chave `(colaborador_id, data)`, portanto hoje a chamada do CLI usa o fallback de vigência. A incidência desse detalhe em produção está [nao verificado]. `app/ponto/management/commands/aplicar_col900.py:161–179`, `app/escala/alimentacao.py:252–259`, `app/escala/alimentacao.py:281–298`.
-
-## 17/12 12:32 · sessao c3733189bc48 · CAL-RODAPE-E-PDF-SEM-CERTIDAO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 2 | proximo: corrigir os rótulos genéricos da legenda | onde: app/relatorios/furos_pdf.py:101
-
-## BLOQUEIO
-
-**1. A legenda faz afirmações incorretas para três estados que o calendário pode produzir.** O corte preserva o início dos rótulos oficiais, mas o PDF usa esse início para todos os dias da mesma cor. [app/relatorios/furos_pdf.py:99]
-
-| Estado | O que a legenda imprime | Caso que a frase descreve incorretamente |
-|---|---|---|
-| `ok` | Marco cumprido com batida | A lavra retorna `ok` para isento sem batida. `app/ponto/status_dia.py:31`, `app/ponto/status_dia.py:147` |
-| `aberto` | Turno comecou e nao teve saida registrada | O D4 também retorna `aberto` quando as batidas já têm saída e o dia segue em andamento. `app/ponto/status_dia.py:40`, `app/ponto/status_dia.py:53`, `app/ponto/status_dia.py:283` |
-| `previsto` | Dia futuro, ainda sem batida | O D4 também retorna `previsto` para o próprio dia antes do encerramento. `app/ponto/status_dia.py:41`, `app/ponto/status_dia.py:57`, `app/ponto/status_dia.py:314` |
-
-Nos outros oito estados, o corte produz os seguintes textos, todos distintos: `irregular` → “Batida faltando, fora do horario previsto ou em ordem inesperada”, `folga_trabalhada` → “Trabalhou em dia sem jornada prevista”, `falta` → “Dia previsto de trabalho sem nenhuma batida”, `escala_suspeita` → “Sem batida, mas a ESCALA esta em duvida no cadastro”, `folga` → “Folga”, `ausencia` → “Ausencia registrada”, `sem_certidao` → “Situacao do dia nao certificada” e `sem_dados` → “Sem dados”. `app/ponto/status_dia.py:30`, `app/relatorios/furos_pdf.py:101`
-
-## FILA
-
-1. **Faltou o mutante que deixa a legenda monocromática.** Remover a cor e o fundo dos `<span>` preserva o texto que os testes da legenda cobram. O teste de cores mede o fundo e o número das células. Também ficaram sem caso dedicado o PDF vazio e a legenda com os 11 estados. `app/relatorios/furos_pdf.py:103`, `app/relatorios/tests/test_furos_pdf_vocabulario.py:43`, `app/relatorios/tests/test_furos_pdf_vocabulario.py:65`
-2. **O calendário tem pendências anteriores à c1.** Na célula da tela, `sem_certidao` e `sem_dados` caem no mesmo fundo. O rodapé já distingue e conta os dois. O serviço também conta `ausencias` e `previstos`, que seguem sem card nesse rodapé. O brief c1 delimitou a entrega ao PDF e ao teste, com o contador de `sem_certidao` dado como pronto. `app/templates/colaboradores/partials/_calendario_grade.html:79`, `app/templates/colaboradores/partials/_calendario_grade.html:173`, `app/templates/colaboradores/partials/_calendario_grade.html:208`, `app/colaboradores/services/calendario.py:913`, `x_2_brief.md:5`, `x_2_brief.md:7`, `x_2_brief.md:24`
-
-## Conferência da c1
-
-**Produção e leitura.** A porta de lavra grava o estado calculado pelo núcleo. O D4 lê essa coluna ou responde pelos ramos de relógio e natureza do dia. `contexto_calendario` publica o resultado em `card['cal']['dias']`. A view extrai data e estado, e `semanas_calendario` monta `(data, estado, domingo)`. A tela lê `dia.status`; no PDF, `_card_flow` lê a tupla para pintar, e o gerador reúne os estados para a legenda. As duas paletas cobrem exatamente as 11 chaves de `ROTULO_STATUS` e do modelo. Lacunas de preenchimento da semana são `None`. Valores gravados fora do vocabulário em produção [nao verificado]. `app/ponto/portas/celula.py:1179`, `app/ponto/portas/celula.py:1195`, `app/ponto/status_dia.py:280`, `app/ponto/status_dia.py:308`, `app/colaboradores/services/calendario.py:719`, `app/colaboradores/services/calendario.py:841`, `app/relatorios/views.py:1613`, `app/relatorios/furos.py:194`, `app/templates/colaboradores/partials/_calendario_grade.html:70`, `app/relatorios/furos_pdf.py:53`, `app/relatorios/furos_pdf.py:90`, `app/relatorios/furos_pdf.py:15`, `app/ponto/status_dia.py:30`, `app/escala/models.py:1954`
-
-**Cores novas.** O número do dia na tela usa `#0f172a`. O PDF aplica ao número as cores de estado do chip, do ícone ou do resumo, conforme a referência abaixo. `app/templates/colaboradores/partials/_calendario_grade.html:83`, `app/relatorios/furos_pdf.py:62`
-
-| Estado | Fundo / texto no PDF | Referência na tela |
-|---|---|---|
-| `ausencia` | `#f3e8ff` / `#6d28d9` | Fundo da célula e texto do chip de abono. `app/templates/colaboradores/partials/_calendario_grade.html:77`, `app/templates/colaboradores/partials/_calendario_grade.html:104` |
-| `escala_suspeita` | `#f5f3ff` / `#6d28d9` | Fundo da célula e cor do `?`. `app/templates/colaboradores/partials/_calendario_grade.html:74`, `app/templates/colaboradores/partials/_calendario_grade.html:110` |
-| `sem_certidao` | `#f1f5f9` / `#475569` | Fundo e número do card do rodapé. `app/templates/colaboradores/partials/_calendario_grade.html:208`, `app/templates/colaboradores/partials/_calendario_grade.html:209` |
-
-**PDF vazio e paginação.** Com empresa e zero cartões, a rota chama o gerador e o código monta o documento só com título e espaçador. Com cartões, a legenda entra antes da grade como um `Paragraph` que pode ocupar mais de uma linha, sem quebra de página explícita. A renderização de zero cartões e dos 11 estados, inclusive o efeito sobre a paginação, ficou [nao verificado]. `app/relatorios/views.py:1623`, `app/relatorios/furos_pdf.py:85`, `app/relatorios/furos_pdf.py:98`, `app/relatorios/furos_pdf.py:118`, `app/relatorios/tests/test_furos_pdf_vocabulario.py:65`
-
-**Consumidores e selos.** Na busca na cópia, o único chamador de produção do gerador foi a exportação da Auditoria de espelhos. As paletas são lidas pela grade e pela legenda do próprio PDF, além do teste novo. O índice e o atalho “Quem cobrar” levam à tela. Os selos encontrados cobram a rota, o D4, os furos e a legenda HTML. Dependência da forma ou do texto antigo deste PDF fora da árvore [nao verificado]. `app/relatorios/views.py:1623`, `app/templates/relatorios/furos.html:16`, `app/relatorios/furos_pdf.py:62`, `app/relatorios/furos_pdf.py:102`, `app/relatorios/tests/test_furos_pdf_vocabulario.py:38`, `app/relatorios/tests/test_index_enxuto.py:156`, `app/relatorios/tests/test_index_enxuto.py:161`, `app/relatorios/tests/test_e4_8_furos_le_a_lavra.py:148`, `app/colaboradores/tests/test_e4cal_l1_r8_rodape_le_o_nucleo.py:70`
-
-**RED e mutantes.** O anexo registra 256 testes verdes na candidata. As falhas dos mutantes batem com as asserções esperadas. `x_9_red.txt:1` [nao verificado]
-
-| Mutante | Motivo da falha |
-|---|---|
-| `m02` | Retira `ausencia` de `_C`. Falham a igualdade de chaves e o fundo da célula, que cai no branco. `x_9_red.txt:2`, `app/relatorios/furos_pdf.py:62`, `app/relatorios/tests/test_furos_pdf_vocabulario.py:38`, `app/relatorios/tests/test_furos_pdf_vocabulario.py:60` |
-| `m03` | Iguala `sem_certidao` a `sem_dados`. A asserção de fundo falha antes da asserção da cor do número. `x_9_red.txt:5`, `app/relatorios/tests/test_furos_pdf_vocabulario.py:60` |
-| `m04` | Acrescenta `ok` ausente dos cartões. A comparação dos itens da legenda acusa a sobra. `x_9_red.txt:7`, `app/relatorios/tests/test_furos_pdf_vocabulario.py:65` |
-| `m05` | Fixa o texto de `ausencia`. A sentinela do rótulo oficial deixa de aparecer. `x_9_red.txt:9`, `app/relatorios/tests/test_furos_pdf_vocabulario.py:75` |
-
-O RED executado contra a base inteira [nao verificado]. Pelo diff, a base tinha três chaves a menos e a sobra `sem_marcos`. `ausencia` e `sem_certidao` usavam fundo branco, `sem_dados` já usava `#f8fafc`, e os três usavam texto `#94a3b8`. `x_3_entrega.md:5`, `app/relatorios/tests/test_furos_pdf_vocabulario.py:41`
-
-**Escopo entregue.** A c1 acrescentou as três cores, a legenda dos estados presentes e quatro testes. O diff ficou nos dois arquivos do brief e preservou a seleção e a ordem dos cartões, os números dos dias e a lista de furos. A c1 não incluía mudança no rodapé. A identificação independente do hash Git da cópia [nao verificado]. `x_1_diff.patch:1`, `x_2_brief.md:5`, `x_2_brief.md:18`, `x_2_brief.md:24`, `app/relatorios/furos.py:164`, `app/relatorios/furos_pdf.py:59`, `app/relatorios/furos_pdf.py:72`
-
-_3768 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3770 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

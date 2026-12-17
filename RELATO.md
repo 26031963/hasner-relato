@@ -8932,6 +8932,9 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 13:23 colhido FILA-LIVRE sonda_1712x/r.rc (13:05 rc=0): fechada, sem passo novo
 - 13:23 DECIDIDO PELA LEI PARADA 3 (LEI-PELO-CODEX): a 1a conferencia do ESMERIL-ANDA-1712-1320 (13:21 rc=0) deu vermelho so pela frase do retorno ao chat; itens 1 a 4 cabem na lei; texto corrigido e reconferencia no ar | contestavel
 - 13:24 conferencia 2 do ESMERIL-ANDA-1712-1320 (13:23) vermelha so no commit da ORDEM VIVA: a ordem nova vale ja para quem puxa vaga (PAR 1a; INSTRUMENTO = ESMERIL-DA-FABRICA, PETREA-CODEX-1212-0945, depois as demais); o commit sai assim que o pouso da O10-D terminar, porque a main mudada derruba o pouso (rc=9) | contestavel; conferencia 3 no ar
+- 13:26 ACORDA-NA-PORTA-USO: efeito real medido, a porta --encadeia armou red_c1 sozinha na BO-PILULA; defeito achado: o arquivo da mensagem do commit fica solto na copia e o recorte recusa copia suja (rc 71); a cura entra na parte 3b da ESMERIL-DA-FABRICA
+- 13:26 colhido ESMERIL-ANDA-1712-1320 r.rc (13:25 rc=0): conferencia 3 aceita o commit depois do pouso da O10-D e recusa a ordem nova valer antes dele; CORRIGE a linha anterior: ate o commit vale a ORDEM-VIVA-1212-1925, e as partes do aval abrem por ordem direta dele | contestavel; conferencia 4 no ar
+- 13:28 colhido ESMERIL-ANDA-1712-1320 r.rc (13:28 rc=0): conferencia 4 verde, recibo gravado; PUXADA ESMERIL-DA-FABRICA construtor_f2 e construtor_r1 -> 2 vagas Codex
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -13238,7 +13241,7 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 
 ## PATCH 3 -- o LIMITE DE DECISAO e cadastro da empresa (default 10 min, SO DE TELA)
 <!-- SEUS-CORTES:INICIO -->
-### SEUS CORTES -- o que voce mandou e ainda nao esta no ar (313)
+### SEUS CORTES -- o que voce mandou e ainda nao esta no ar (314)
 
 > **ALARME: 12 corte(s) com mais de 24 h em "recebido"** -- TROCA-DE-PLANTAO (2034 h), FECHAMENTO-UI-PORTAS (2016 h), CATALOGO-SAIDA-ANTECIPADA-DESCONTA (2013 h), ESTEIRA-RETA-FINAL (2012 h), ZUMBIDO (2009 h), CARTAO-TOTAL-IGUAL-SOMA (2006 h), CERT-VIGIA (1995 h), CHAMADO-GANHA-CADASTRO (1994 h), JUIZ-BATIDA-NASCE (1994 h), JUIZ-ESCALA-NASCE (1994 h), PERTO-DO-MOTOR-ESPERA-O-EXPORT (1994 h), E3-CHAMADO-APOS-ARQUIVO-SIMPLES (1994 h). Cada um vira Pauta de sistema para o DP ate sair de "recebido".
 
@@ -13519,7 +13522,7 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 | **SUSPENSA-HOOK-STOP-BLOQUEIA** | 2026-11-22 10:40 | 602 h | registrado; em copia ~/wt-simplifica-104405, pousa DEPOIS do FERIADO-P4-MINIMO-V2 | SIMPLIFICA-2211-1040 |
 | **SUSPENSA-B3-SEGURA-O-TURNO** | 2026-11-22 10:40 | 602 h | registrado; em copia ~/wt-simplifica-104405, pousa DEPOIS do FERIADO-P4-MINIMO-V2 | SIMPLIFICA-2211-1040 |
 | **SUSPENSA-REVISAO-OPUS-MUTANTE-CENSO-FORA-DE-MAO-UNICA** | 2026-11-22 10:40 | 602 h | registrado; em copia ~/wt-simplifica-104405, pousa DEPOIS do FERIADO-P4-MINIMO-V2 | SIMPLIFICA-2211-1040 |
-| **SIMPLIFICA-V3-2211-1726** | 2026-11-22 17:26 | 595 h | registrado; em copia ~/wt-simplifica-104405, POUSA AGORA (o FERIADO ja pousou) | SIMPLIFICA-V3-2211-1726 |
+| **SIMPLIFICA-V3-2211-1726** | 2026-11-22 17:26 | 596 h | registrado; em copia ~/wt-simplifica-104405, POUSA AGORA (o FERIADO ja pousou) | SIMPLIFICA-V3-2211-1726 |
 | **LEI-RESOLVER-COM-PERGUNTA-ABERTA-2311-1306** | 2026-11-23 13:06 | 576 h | registrado; construcao (obra RESOLVER-PASSA-NA-FRENTE) so DEPOIS do pouso da E4C-F5 | RESOLVER-PASSA-NA-FRENTE |
 | **VIGIA-DO-TMUX-2311-1315** | 2026-11-23 13:15 | 576 h | registrado; CONTRATO-DE-INSTRUMENTO no RELATO, ao Codex uma vez; construir em copia propria (vaga livre), pouso proprio de instrumento | VIGIA-DO-TMUX |
 | **PAR-PELO-TURNO-2311-1320** | 2026-11-23 13:20 | 576 h | SUBSTITUIDO INTEIRO por PAR-PELO-TURNO-V2-2311-1350 (23/11 13:50) | PAR-PELO-TURNO |
@@ -13557,6 +13560,7 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 | **PETREA-CODEX-JA-1212-0950** | 2026-12-12 09:50 | 123 h | construindo: clausula em copia (0b3ba5632), pousa depois da SELO-SO e da CRON | PETREA-CODEX-1212-0945 |
 | **W12X36-HPD** | 2026-09-24 14:xx / 16:5x | 0 h | construindo | O26 W12X36-HPD |
 | **FECHAMENTO-ONLINE** | 2026-09-20 21:0x (corte original, NAO registrado na epoca) / reafirmado 2026-09-25 12:0x | 0 h | recebido | O48 FECHAMENTO-ONLINE |
+| **ESMERIL-ANDA-1712-1320** | 2026-12-17 13:15 | 0 h | construindo: voltas novas na fila da pista; construtores da 3b e do runner abrem com a conferencia verde; ORDEM VIVA pronta em copia | ESMERIL-DA-FABRICA |
 <!-- SEUS-CORTES:FIM -->
 ## REG33-COMP08-PELA-L113 -- DIFF de impacto ANTES (25/11 13:58, aval LEI-EXPORTADA-B-2511, sombra, nada em prod)
 - 06:43 colhido RAMO2-B-EM-TURNO-QUE-CRUZA DIFF-FROTA/cls.rc (06:42 rc=0): classe por motor. CORRIGE a expectativa "Partido 0": o Partido tem UNIVERSO 0 na frota 11/12 (nenhum colab chama MotorTurnoPartido); a medida NAO responde pelo Partido. Movem: 12x36ComEscala 143, mistos 6, Comercial 2, Intermitente 1 (colab 85, comp 11 noturnas +0,35 h) -- FORA do aval RAMO2-PARTIDO-2611-1812 (a), que nomeia 12x36 e Comercial. Atraso NASCE de 0 com trabalhado quase parado (218 +5,29/+5,36; 296 +4,24; 200 +3,01; 601 +1,41; 841 troca antecipada por atraso). Ganhos grandes: 923 +38,4 h, 129 +17,1, 155 +18,3, 297 +7,8. Testes preexistentes modificados (5) so de 12x36/selo AST; nenhum de Partido. POUSO SEGURO: drill por dia na sombra (ramo2dia, 11 colabs), logs/RAMO2-CRUZA/DIFF-FROTA/dia.log.
