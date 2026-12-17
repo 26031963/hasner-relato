@@ -1,6 +1,6 @@
 AVISO: CLEAR devido desde 22:58
-ESPERANDO: conferencia do aval PAR-INTEGRADOR-V2-1612-2253 | pid=3201492 | arquivo=logs/avais/PAR-INTEGRADOR-V2-1612-2253/r.rc
-AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
+ESPERANDO: conferencia do aval PAR-INTEGRADOR-V2-1612-2253 | pid=3511900 | arquivo=logs/avais/PAR-INTEGRADOR-V2-1612-2253/r.rc
+AVISO: DISCO-VIGIA / em 78%, volume do Postgres de prod em 78% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
 RESPONDIDA por PAR-INTEGRADOR-1612-2250 (22:51): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (contexto cheio 16/12 22:46; jobs destacados com rc em arquivo: PAR construtor_v6_19a2, 19b, 19c e leitura_diag_v6_19; ACORDA laco_r3 (decide o escopo, sem construtor ate conferir); COBPARC construtor_c14; O10-D recorte_j7 (verde abre verif_j7); ORFAOS recorte_c3b e recorte_c4 (verde abre verif_c3 e verif_c4); AVISO-ABONO recorte_c6 (verde abre verif_c6); ESMERIL reconfere_1, construtor so com ela verde e recibo gravado; a 4a fatia da ESMERIL espera resposta do Ronald sobre o ANEXO-CORTADO-ESPERA-1412-0015; 1o despacho depois do clear: agente opus da CUSTO-DE-COORDENACAO item 2, brief pronto em construtor_item2/brief.md; retomar por app/docs/HANDOFF-SESSAO.md e pelo PROXIMO de cada obra)
 RESPONDIDA por clear_auto (22:44): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (contexto cheio 16/12 22:43; jobs destacados com rc em arquivo: PAR construtor_v6_19a, 19b, 19c (base 309f5bca4) e diag_v6_19; COBPARC construtor_c14; O10-D recorte_j7 (verde abre verif_j7); ACORDA verif_r3; ORFAOS recorte_c3b e recorte_c4 (verde abre verif_c3 e verif_c4); AVISO-ABONO recorte_c6 (verde abre verif_c6); ESMERIL reconferencia em logs/avais/ESMERIL-3B-V3-1612-2232/reconfere_1/r.rc, construtor so com ela verde e recibo gravado; a 4a fatia da ESMERIL espera resposta do Ronald sobre o ANEXO-CORTADO-ESPERA-1412-0015; proxima da fila: CUSTO-DE-COORDENACAO item 2; retomar por app/docs/HANDOFF-SESSAO.md e pelo PROXIMO de cada obra)
 RESPONDIDA por COLHE-AUTO (22:42): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (contexto cheio 16/12 22:25; jobs destacados com rc em arquivo: PAR triagem_v6_18, COBPARC laco_c13, O10-D construtor_j7, ACORDA construtor_r3, ORFAOS construtor_c4 e recorte_c3 (verde abre verif_c3), AVISO-ABONO recorte_c6 (verde abre verif_c6); conferencia do aval ESMERIL-3B-V3-1612-2232 em logs/avais/ESMERIL-3B-V3-1612-2232/r.rc, divergencia volta ao chat; vaga livre: CUSTO-DE-COORDENACAO item 2 (petrea, conferir quem constroi); retomar pelo PROXIMO.md de cada obra e rearmar a espera unica)
@@ -8077,6 +8077,14 @@ TOTAIS: bloqueios do opus pegos 5/14 vigentes (+3 parciais); falsos positivos de
 - 23:01 DECISAO TECNICA (PARADA 5) ESMERIL-DA-FABRICA: o leitor de bin/acorda.py:207 ja recebe o rc do processo lancado e o descarta; passa a registrar o fim na trilha, com PID e identidade do r.rc, pelo escritor unico. O recibo dos lancadores nao muda | contestavel
 - 23:01 DESPACHO ESMERIL-DA-FABRICA: construtor_f1b -> Codex construtor
 - 23:01 PUXADA ESMERIL-DA-FABRICA -> vaga livre
+- 23:04 colhido PAR-INTEGRADOR-V2-1612-2253 r.rc (23:03 rc=124): estourou os 657 s do verificador sem laudo; pedido grande demais, guardado em t1/
+- 23:04 DESPACHO PAR-PELO-TURNO: conferencia do V2 so com afirmacoes, leis e parada -> Codex verificador | corte_v6_19 (censo de corte) e classe_v6_19 (matriz e classificacao dos testes) -> Codex leitura
+- 23:04 colhido ORFAOS-DOS-CENSOS-DE-HOST recorte_c3b/r.rc (23:03 rc=0): volta inteira verde, 20296 testes; verif_c3 aberto pelo lancador
+- 23:04 colhido TESTE-RETRATADA-INTERMITENTE construtor_c1/r.rc (23:03 rc=0): so o teste de fuso mudou, com instancia isolada do modulo; diff conferido e em commit na copia; red_c1 no ar (base, candidata e mutante num processo so, depois a volta)
+- 23:05 colhido ESMERIL-DA-FABRICA construtor_f1b/r.rc (23:04 rc=0): bloqueia 1, parou antes de editar; o vinculo do fim da execucao cabe no escopo, faltava amarrar o aceite do RED ao SHA da volta
+- 23:05 DECISAO TECNICA (PARADA 5) ESMERIL-DA-FABRICA: o aceite e a linha V6 colhido do r.rc do RED com o RED-CERTO e o SHA completo na mesma linha; prova faltando devolve a sessao, sem parar a construcao | contestavel
+- 23:05 DESPACHO ESMERIL-DA-FABRICA: construtor_f1c -> Codex construtor
+- 23:05 PUXADA ESMERIL-DA-FABRICA -> vaga livre
 - 22:31 B3SOLTA-PRIMEIRO-0212-2228: (1) .ref ja regravado 22:06 (--escrever-linhas), 7 selos em b3solta/pouso_enxuto2 (copiados a pouso_enxuto/): 6 rc 0; test_disjuntor rc 2 = AMBIENTE -- cwd na copia com MERGE_HEAD faz --merge-obra recusar rc 5 (bin/disjuntor.py:2034); no main 3 falhas pre-existentes, na obra 0; reprova com cwd fora de git em pouso_enxuto2/disj_cwd.log. (2) opus final NOVO lancado sobre arvore 50f0b9e5 guardado=592aacb2 (final/pouso2.diff, arvore_pouso2.txt)
 - 22:25 colhido FIM-DE-SEMANA-JA-OS-6-DO-RETRATO red8/r.rc (22:24 rc 1): pista3 FAILED failures=9 (8 ponto test_os6_turno_aberto_saida SaidaDepoisDaVarreduraTest + 1 chamados a1c test_RED_devolucao_t2), red7 tinha 1 -> regressao da r8; r9 Codex construtor sobre c5e9696f2 (autopsia por classe + cura, contrato r8 mantido) -> r9/r.rc
 - 22:20 colhido TURNO-ABERTO-CLASSE apply_v8/r.rc (22:20 rc 0): guardado em logs/TURNO-ABERTO-CLASSE/apply_v8/ta_apply_v8.py (ast ok, 0 except generico, RECONCILIA pelo banco, sha256 ee96ad10...); NAO vai a sombra nem a prod ate a resposta da lei do topo
@@ -10759,6 +10767,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**16/12 23:06:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ca20a04b27 (695 car., na trilha privada)
 
 **16/12 22:55:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0569e5f289 (2792 car., na trilha privada)
 

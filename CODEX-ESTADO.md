@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 23:03** · publicado em **16/12/2026 23:03** (UTC-3)
+> Ultima resposta processada: **16/12/2026 23:05** · publicado em **16/12/2026 23:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 23:05 · sessao a05fdb8ae319 · ORFAOS-DOS-CENSOS-DE-HOST · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 2 | proximo: atualizar a documentação do gate | onde: app/docs/JUIZES.md:118
+
+**BLOQUEIA — 0**
+
+- O bloqueio da c1 fechou. Antes da recusa e antes do veredito, os testes exigem pai vivo, guarda ativa pelo juiz e exatamente uma recusa do próprio pai na trilha. O mutante libera o gate sem gravar essa trilha. Os dois testes falharam na nova asserção, com a mensagem dela. `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:69`, `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:199`, `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:216`, `x_relatorio_c3.md:13`, `x_red.txt:8`, `x_red.txt:10`
+- A candidata passou 41 testes e a volta inteira passou 20.296, segundo o anexo. A docstring descreve a retenção inicial e os dois desfechos. `x_red.txt:2`, `x_red.txt:17`, `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:12`
+
+**FILA — 2**
+
+1. `JUIZES.md` ainda cita o contador removido. A abertura da docstring também pode nomear a função que o gate chama diretamente, `perguntas_que_seguram_csf`. `app/docs/JUIZES.md:118`, `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:3`, `app/chamados/models.py:741`
+2. O censo marcou **2 → 0** órfãos sem dono, restaurando as duas definições em memória para medir o antes. O selo completo ainda reprovaria pelos dois falsos escritores de `_vivas_entre`, ante a base de zero. `bin/esmeril_chamado_censo.py:191`, `bin/esmeril_chamado_censo_de_hoje.txt:2`, `bin/tests/test_esmeril_chamado_censo.sh:50`, `app/chamados/models.py:383`, `app/chamados/models.py:398`
+
+Hash da cópia, execução de M1/M2 e texto literal da troca no relato c1 [nao verificado].
+
+## 16/12 23:04 · sessao 0aabf8d41318 · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: identificar a marca vigente que vincula o aceite RED-CERTO ao SHA e à volta, ou autorizar esse vínculo na marca V6 da sessão | onde: app/docs/PROMPTS.md:3225
+
+**Decisão 6.** O formato obrigatório do aceite registra obra, teste e resultado. Duas voltas da mesma obra que exercitem o mesmo teste podem produzir a mesma linha de aceite. O exemplo arquivado que cita um commit o faz em texto livre e com SHA abreviado. A marca V6 que a colheita valida identifica obra, caminho e minuto do recibo. Falta uma publicação da sessão que permita ao juiz distinguir o aceite da volta atual de um aceite anterior. (`app/docs/PROMPTS.md:3224–3225`, `app/docs/RELATO-ARQUIVO.md:57278`, `bin/rc_sem_colher.py:190–198`, `bin/colher_rc.py:94–107`)
+
+**O vínculo do término cabe no escopo.** O titular envia `PID <n>` e depois `RC <n>`, com término por sinal representado por `128 + sinal`. O leitor destacado já sobrevive ao `--uma-vez` e hoje descarta esse RC. Esse leitor pode registrar o fim e a identidade do recibo pela trilha existente. O registro comprova o término para o relógio compartilhado pela ACORDA, pela colheita e pela espera. O aceite do motivo do RED e dos mutantes é um ato da sessão. (`bin/codex_admissao.py:135–136`, `bin/codex_admissao.py:303–308`, `bin/acorda.py:195–212`, `bin/acorda.py:232–245`, `bin/colher_rc.py:104–113`, `bin/disjuntor.py:3929–3932`, `app/docs/PROMPTS.md:3225`)
+
+Parei antes de editar conforme a regra de escopo. A atualização de `colher_rc.py` ficou pendente da validação compartilhada da leitura de triagem. A porta já publica o candidato e a marca V6 sob `lanca.lock`. Cura, REDs, mutantes, suíte, disparo real em mão única e medição posterior [nao verificado]. (`bin/colher_rc.py:137–168`)
 
 ## 16/12 23:03 · sessao 178ad3766d8e · TESTE-RETRATADA-INTERMITENTE · construtor · origem=Code
 
@@ -971,107 +997,4 @@ escritores:
 
 **O que falta além do código.** Na vez da fila, a sessão precisa escolher uma volta real de mão única, preparar os lançadores conferidos e publicar com `--encadeia` um plano que chegue a `armada`. Precisa haver rc gatilho verde, cron ativo dentro dos 180 s, vaga e `/health/` aptos, sem pausa nem reserva impeditiva. O pronto exige a linha real `LANCADO` com obra, etapa e hora na trilha, conferida com o SHA e registrada no RELATO, além do depois em janela comparável de `veraval`. Cron instalado, plano real, lançadores, efeito e medida depois ficam [nao verificado]. `app/docs/BACKLOG.md:9`, `bin/codex_pergunta.sh:1054`, `bin/codex_pergunta.sh:1187`, `bin/rc_sem_colher.py:157`, `bin/rc_sem_colher.py:355`, `bin/acorda.py:175`, `bin/acorda.py:242`, `app/config/crons.py:346`, `.claude/skills/raias-e-pouso/SKILL.md:68`, `x_aval_2012_corrigido.txt:5`
 
-## 16/12 22:29 · sessao f074e6d7c323 · PAR-PELO-TURNO · leitura · origem=Code
-
-RESUMO: vermelho 118 | proximo: isolar a suíte e corrigir os selos confirmados | onde: app/ponto/motor_calculo_v2.py:3169
-
-## Triagem
-
-O x_1 fecha em **74 erros + 44 falhas, 33 módulos**. Os nomes abaixo omitem `test_`. A classificação tem **83 (a), 17 (b), 1 (c), 11 (d) e 6 com causa final [nao verificado]**.
-
-| N | Tipo e causa | Módulos e origem na candidata |
-|---:|---|---|
-| 21 | **a** `entregas_travadas` ausente | `o66_classe_c_memoria` 9, `e3_nb_impressao_memoria` 12. `app/ponto/services/cartorio.py:1319`; dublês em `app/chamados/tests/test_o66_classe_c_memoria.py:95` e `app/ponto/tests/test_e3_nb_impressao_memoria.py:156`. |
-| 26 | **a** Dublê de trava incompleto | `atela_pergunta_sem_par_lote` 8, `cartorio_adiamento` 1, `cartorio_c13_sem_banco` 3, `e4b_c5_sem_banco` 6, `os6_turno_aberto_saida` 8. Imports em `app/ponto/services/cartorio.py:1080` e `app/ponto/services/cartorio.py:2471`. No OS6 e na frota E4b a falha é capturada e a célula fica sem nova lavra. `app/ponto/tests/test_os6_turno_aberto_saida.py:481` · `app/ponto/signals.py:99` · `app/ponto/tests/test_e4b_c5_sem_banco.py:1193` · `app/escala/services/cadastro_tipo.py:325`. |
-| 13 | **a** `versao_he_por_jornada` ausente | `atela_pergunta_sem_par_lote` 1, `e4b_c5_sem_banco` 12. `app/ponto/services/fechamento.py:2209` · `app/ponto/tests/test_e4b_c5_sem_banco.py:1248`. |
-| 4 | **a** Extração AST incompleta | `c7_razao_sobra_sem_banco`. A tabela agora depende de `VERSAO_HE_POR_JORNADA`. `app/ponto/services/cartorio.py:162` · `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:58`. |
-| 3 | **a** Empresa fictícia chega à trava real | `e3_r3_c15_sem_banco`. `app/folha/management/commands/lavrar_retrato_folha.py:81` · `app/folha/export.py:631` · `app/chamados/tests/test_e3_r3_c15_sem_banco.py:55`. |
-| 6 | **a** Dublê de medição incompleto | `feriado_sem_limite_do_suprimido` 2, falta `motivo`; `ramo2b_c2l_red_motor` 1, `ramo2b_c2u_export` 2, `ramo2b_porta_7a_testemunha` 1, elegibilidade real consulta o banco em `SimpleTestCase`. `app/folha/porta_export.py:444` · `app/folha/porta_export.py:577` · `app/ponto/janelas.py:123` · `app/ponto/tests/test_ramo2b_porta_7a_testemunha.py:27`. |
-| 6 | **a** Forma nova da autoridade da virada | `ramo2_heranca_vao`: 5 sem `empresa`, 1 com argumento posicional antigo. `app/ponto/services/espelho.py:1068` · `app/ponto/services/fechamento.py:161` · `app/ponto/tests/test_ramo2_heranca_vao.py:872`. |
-| 4 | **a** Leitores estruturais antigos | `contract_juiz_batida`: 14º auxiliar privado, `app/ponto/motor_calculo_v2.py:2173`. `contract_feriado_com_praca`: `motor.eh_feriado` lê feriados com praça já injetados, `app/ponto/services/fechamento.py:616` e `app/core/contrato_feriado.py:66`. `e5_fechamento_como_leitura`: `dict.update` contado como escrita, `app/ponto/services/fechamento.py:1400`. `o93_dia_da_jornada`: a expressão mudou e o aberto continua com fim `None`, `app/ponto/motor_calculo_v2.py:2959`. |
-| 9 | **b** L-086 estrutural | `selo_l086_feriado_previsto_nao_dobra`. O escritor é chamado de novo sob guarda de valor já calculado, sem juízo positivo explícito para o dia. A primeira gravação consulta o juiz. Dobra indevida [nao verificado]. `app/ponto/motor_calculo_v2.py:3169` · `app/ponto/motor_calculo_v2.py:3504` · `app/ponto/tests/test_selo_l086_feriado_previsto_nao_dobra.py:163`. |
-| 4 | **b** Teto de escrita excedido | `selo_chokepoint_escrita`: **+1 query** em cada cenário, com 1 ou 3 chamados. A trava da Empresa é candidata ao delta. SQL incremental [nao verificado]. `app/ponto/tests/test_selo_chokepoint_escrita.py:349` · `app/ponto/services/cartorio.py:1094` · `app/folha/export.py:628` · `PLANO_PISCADA.md:10`. |
-| 2 | **b** Decisão de vigência por fora da juíza | `contract_juiz_escala` e `e4_parte5_dinheiro`. Dois achados do censo apenas alimentam o juiz. O terceiro compara geradora e fim de vigência para decidir a troca. `app/ponto/services/fechamento.py:254` · `app/ponto/services/fechamento.py:389` · `app/escala/alimentacao.py:240`. |
-| 1 | **b** Setup congelado emprestado | `selo_freeze_setup_nao_emprestado`. `app/folha/tests/test_porta_do_export.py:912` · `app/core/tests/test_selo_freeze_setup_nao_emprestado.py:1`. |
-| 1 | **b** Resposta da segunda aprovação mudou | `porta_folha`. O contrato anterior exige `ValueError`. Hoje retorna sucesso sem nova escrita. O carimbo fica idempotente nos dois casos. Aval para mudar a resposta [nao verificado]. `app/folha/tests/test_porta_folha.py:58` · `app/ponto/services/fechamento.py:1923` · `app/ponto/views.py:1539`. |
-| 1 | **c** R8 publica alerta durante cálculo da base | `ramo2b_turno_que_cruza`. A janela provisória força `autorizado=False` e acusa antes de reaplicar o sim. `app/ponto/motor_calculo_v2.py:3393` · `app/ponto/motor_calculo_v2.py:2094`. |
-| 11 | **d** Relógio, serialização e fronteira de transação | `smoke_feriado_chromium_encerramento` 4, relógios incompatíveis nos subprocessos de teste, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:98`; `o66_classe_c_memoria` 3 e `regen_previsto_exato` 1, pickle do paralelo encobre a exceção interna, `app/chamados/tests/test_o66_classe_c_memoria.py:388` · `app/ponto/tests/test_regen_previsto_exato.py:314`; `cadastro_futuro_c5b` 1, identidade de classe `date` sob freeze, `app/ponto/tests/test_cadastro_futuro_c5b.py:228`; `furo_parcial_sem_cobranca` e `veto_que_cai_rejulga`, 1 cada, atos sucessivos no mesmo `TestCase` retêm sentinelas até o commit, `app/chamados/services/trava_do_colaborador.py:58` · `app/ponto/services/cartorio.py:1085`. Contaminação de cada worker [nao verificado]. |
-| 6 | **c/d [nao verificado]** | `inventario_escala` 1 e `o10b_editar_dia_troca` 2, lavra ausente, veto efetivo desconhecido (`app/ponto/services/fechamento.py:1207` e `app/ponto/services/fechamento.py:1355`). `ramo2b_turno_que_cruza` 1, RED7 ignora o retorno de `lavrar`, que pode devolver zero (`app/ponto/tests/test_ramo2b_turno_que_cruza.py:299` · `app/ponto/services/dia_pago.py:417`). `regen_previsto_exato_orm` 2, projeção e leitura usam `repr` de datetime, sensível à representação. Causa da diferença [nao verificado]. `app/ponto/portas/regen_exportada.py:166` · `app/ponto/management/commands/lavrar_dias_pagos.py:79`. |
-
-**Imports.** Atualizar `folha.export.entregas_travadas` nos dublês O66/NB, `_TravaDoColaborador` e `entrega_travada_antes` nos dublês da ordem, e `ponto.services.cartorio.versao_he_por_jornada` com `versao_para` no E4b. `sys.modules` já entrega os substitutos. Trocar o estilo do import mantém a dependência; um fallback inventaria ausência de trava ou de elegibilidade. No C7, extrair também as declarações usadas por `versao_para`. `app/chamados/tests/test_o66_classe_c_memoria.py:95` · `app/ponto/tests/test_cartorio_c13_sem_banco.py:32` · `app/ponto/tests/test_e4b_c5_sem_banco.py:1248` · `app/ponto/services/cartorio.py:162` · `app/ponto/services/cartorio.py:309`.
-
-**SQL.** `7:2026-09-10` é injetado pelo teste BUG120 no `IntegerField`. A porta de célula usa `cel.pk`. Para `varchar(20)`, há teste que injeta `Justificativa(tipo='x' * 40)` para provar rollback. O x_1 não identifica a coluna ou a porta do aviso. Escrita inválida da obra [nao verificado]. `app/core/tests/test_bug120_trilha_nao_derruba_escrita.py:48` · `app/core/models.py:298` · `app/ponto/portas/celula.py:1276` · `app/ponto/tests/test_justificativa_encerra_origem.py:244` · `app/ponto/models.py:150`.
-
-**Gabaritos.** R8 já passa com **800 trabalhados, 420 noturnos de relógio, 80 HE50 e 0 HE100**. Preservar a expectativa anterior de ausência do alerta após o sim. Aval para mudar o alerta [nao verificado]. RED7 conserva **1.041 min trabalhados e 0 HE**. No feriado do teste, o correto é **480 HE100 + 60 de intra**, com 540 trabalhados. A dobra segue o ciclo e o dia de início, conforme a emenda da L-086. ESC_03 conserva **480/660/0 previstos** pela vigência e pela grade, e a troca conserva cedente em folga sem desconto e substituto em dia normal com adicional noturno. Na REGEN o gabarito é **dry = projeção = gravado**. `app/ponto/tests/test_ramo2b_turno_que_cruza.py:137` · `app/ponto/tests/test_ramo2b_turno_que_cruza.py:291` · `app/docs/PROMPTS.md:3052` · `app/docs/LEIS.md:79` · `app/docs/LEIS.md:120` · `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:370` · `app/ponto/tests/test_inventario_escala.py:244` · `app/ponto/tests/test_o10b_editar_dia_troca.py:181` · `app/ponto/tests/test_regen_previsto_exato_orm.py:85`.
-
-## Brief da próxima volta
-
-**CENSO FECHADO — pontos de mudança e diagnóstico**
-
-leitores:
-- app/ponto/services/fechamento.py:389
-- app/core/contrato_feriado.py:66
-- app/folha/porta_export.py:444
-- app/ponto/services/espelho.py:1068
-- app/ponto/management/commands/lavrar_dias_pagos.py:79
-
-escritores:
-- app/ponto/motor_calculo_v2.py:3169
-- app/ponto/motor_calculo_v2.py:3393
-- app/ponto/services/cartorio.py:1085
-- app/ponto/services/fechamento.py:1923
-- app/ponto/services/dia_pago.py:417
-
-**DECISÕES**
-
-1. Extrair a fixture compartilhada sem freeze. Completar os dublês da tabela e dar fronteiras reais aos dois testes de trava. Rodar serial para expor o erro interno dos quatro pickles e identificar os vetos das quatro lavras ausentes, usando `retornar_barrados` e o retorno de `lavrar`. `app/folha/tests/test_porta_do_export.py:912` · `app/ponto/services/fechamento.py:882` · `app/ponto/services/dia_pago.py:417`.
-2. **Toca `app/ponto/motor_calculo_v2.py`.** Guardar a regravação da dobra pelo juízo do mesmo dia e separar a medição da base do alerta R8. Centralizar a exceção da troca na juíza de escala e preservar a resposta anterior da segunda aprovação até aval. Medir o SQL extra antes de decidir C8. `app/ponto/motor_calculo_v2.py:3169` · `app/ponto/motor_calculo_v2.py:3393` · `app/escala/alimentacao.py:240` · `app/folha/tests/test_porta_folha.py:64` · `PLANO_PISCADA.md:10`.
-3. Repetir a REGEN após isolar o freeze. Se persistir, igualar a representação projetada à lida do ORM e provar compatibilidade com o hash histórico. `app/ponto/portas/regen_exportada.py:164` · `app/docs/BACKLOG.md:1531`.
-
-**ARQUIVOS.** Cabem cópias disjuntas para **motor** e seus selos L-086/R8/O93/Juiz Batida, **fechamento e escala** com `fechamento.py`, `alimentacao.py` e seus selos, **fixtures/cartório** com os dublês e o freeze da tabela, e **REGEN** com `regen_exportada.py`, `lavrar_dias_pagos.py` e seus testes. A divisão do ajuste de performance depende do SQL identificado. `app/ponto/motor_calculo_v2.py:3169` · `app/ponto/services/fechamento.py:389` · `app/folha/tests/test_porta_do_export.py:912` · `app/ponto/portas/regen_exportada.py:166` · `PLANO_PISCADA.md:10`.
-
-**RED.** Manter os mutantes da dobra, o sim/não/silêncio do R8, os quatro tetos C8, a segunda aprovação e `dry = gravado`. A volta 9 ainda prova a contagem por PK/dia/competência em janelas reais, e a volta 18 prova os mesmos PKs creditados uma vez, **240 min**, nas duas ordens de vigência. Cobertura exclusiva do dublê removido [nao verificado]. `app/ponto/tests/test_selo_l086_feriado_previsto_nao_dobra.py:412` · `app/ponto/tests/test_ramo2b_turno_que_cruza.py:129` · `app/ponto/tests/test_selo_chokepoint_escrita.py:494` · `app/folha/tests/test_porta_folha.py:64` · `app/ponto/tests/test_regen_previsto_exato_orm.py:87` · `app/ponto/tests/test_par_pelo_turno_v6_volta9.py:135` · `app/ponto/tests/test_par_pelo_turno_v6_volta18.py:76`.
-
-## 16/12 22:29 · sessao bb052ef5f6b0 · ACORDA-NA-PORTA-USO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar suíte, RED e mutantes e encaminhar ao opus | onde: bin/suite_impacto_host.sh:24
-
-O diff está na cópia. `timeout -v` grava seu próprio `stderr` em um temporário. A combinação de `124` ou `137` com arquivo preenchido dá `71`. Com arquivo vazio, ambos dão `1`. O executor limpa o temporário após cada selo e diagnostica falha de `mktemp` com `71`. `bin/suite_impacto_host.sh:18–37`
-
-Na base, os selos que saíram sozinhos com `124` e `137` após 301 segundos simulados deram `71`. A linha forjada também deu `71`. O timeout real com teto de um segundo deu `1`, e a falha de `mktemp` deu `0`. Com a cura, os quatro testes passaram. O caso real também conferiu o caminho em `$0` e a saída dos dois fluxos no diagnóstico. `bin/tests/test_suite_impacto.py:996–1041`
-
-Os 87 testes do módulo passaram a partir de `app/`, com `stdin` em `/dev/null` e temporários na cópia. A primeira execução, a partir de `bin/`, falhou no teste de publicação do ESTADO. `bash -n` e `git diff --check` passaram. `bin/tests/test_suite_impacto.py:1214–1232` `bin/suite_impacto_host.sh:1`
-
-**Mutante 2.** Remover o redirecionamento interno deixou a linha forjada entrar no arquivo de prova. O teste recebeu `71` em vez de `1`. `bin/tests/test_suite_impacto.py:1020`
-
-```diff
---- a/bin/suite_impacto_host.sh
-+++ b/bin/suite_impacto_host.sh
-@@ -23,5 +23,5 @@
-     # Só o stderr do timeout entra no arquivo usado como prova de disparo.
-     saida="$(PYTHONDONTWRITEBYTECODE=1 timeout -v --foreground -k 5 "$teto" \
--      bash -c 'exec bash "$1" 2>&1' selo-host "$selo" 2>"$stderr_timeout")" || rc=$?
-+      bash -c 'exec bash "$1"' selo-host "$selo" 2>"$stderr_timeout")" || rc=$?
-     if [ "$rc" != 0 ]; then
-       if { [ "$rc" = 124 ] || [ "$rc" = 137 ]; } && [ -s "$stderr_timeout" ]; then
-```
-
-**Mutante 3.** Remover a checagem de arquivo preenchido fez os quatro subcasos de saída espontânea receberem `71` em vez de `1`. `bin/tests/test_suite_impacto.py:996–1007`
-
-```diff
---- a/bin/suite_impacto_host.sh
-+++ b/bin/suite_impacto_host.sh
-@@ -25,5 +25,5 @@
-       bash -c 'exec bash "$1" 2>&1' selo-host "$selo" 2>"$stderr_timeout")" || rc=$?
-     if [ "$rc" != 0 ]; then
--      if { [ "$rc" = 124 ] || [ "$rc" = 137 ]; } && [ -s "$stderr_timeout" ]; then
-+      if { [ "$rc" = 124 ] || [ "$rc" = 137 ]; }; then
-         printf 'VOLTA_INFRA: selo %s atingiu o teto de %ss (rc %s)\n%s\n' "${selo##*/}" "$teto" "$rc" "$saida" >&2
-         rc=71
-```
-
-As sondas adicionais também falharam ao retirar `-v`, a guarda de `mktemp` ou a limpeza. `bin/tests/test_suite_impacto.py:1023–1041`
-
-A função exportada foi exercitada com dublê de `bwrap`. `bwrap` real, produção e certificação pelo Code e pelo opus ficam [nao verificado]. `bin/suite_impacto_host.sh:70` `bin/tests/test_suite_impacto.py:96`
-
-_3443 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3445 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
