@@ -8503,6 +8503,9 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 07:42 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA construtor_c3/r.rc (07:38 rc=0): c3 = 1d4460afe, o piso recebe o dia de quem chama
 - 07:42 colhido HJ-071 construtor_c1/r.rc (07:38 rc=0): c1 = 4dc3cfdd8, horario da declaracao no espelho e no PDF; mao unica pelo caminho
 - 07:42 colhido UI-SETAS-CLASSE verif_s4/r.rc (07:38 rc=0): bloqueia 2 triado descartado, os dois viram fila pela EMENDA-V3. (1) so ocorre sem Referer e o SecurityMiddleware manda same-origin, sem produtor em producao; (2) o JS da Folha ja recompunha a URL na base e nao piorou. Fila 6 ao BACKLOG no marco
+- 07:47 colhido FILA-LIVRE sondas_1712r/r.rc (07:46 rc=0): RAIZ 744 perguntas, 441 dias, 163 pessoas com materializacao invalida, 672 delas com tarefa apontando validar; LASTRO 1.268 dias de 234 pessoas com bateu sem batida e 135 batidas de meia-noite de 17 pessoas
+- 07:47 DESPACHO FILA-LIVRE decide_1712r: ENTRADA-DE-OBRA de RAIZ-DA-DISPUTA-FILA e LASTRO-PARTE-2-FILA-OPUS -> Codex leitura
+- 07:50 colhido ESPURIA-TELA-RETRATADA-UM-JEITO inteira_j2/r.rc (07:49 rc=0): comboio com a UI-PILULA verde, 20.315 testes na pista3, job 1217073311_66dd1737
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
