@@ -206,7 +206,7 @@ lista — ela e o que esta EM PE._
 | **O195** | A GUARDA L-085 MANDA O TURNO PARA O DIA DE FOLGA, E O SELO DA O76 NAO MORDE | espera `!` |
 | **O196** | A FOTO DA PORTA DE RELAVRATURA COBRE UMA TABELA DE DUAS, E A CASA JA TINHA ESCRITO ISSO | **registrado, nao construido** -- a orde |
 | **O197** | FUTURO-NAO-E-EM-ABERTO | espera `!` |
-| **O198** | FALTA-EM-DIA-SEM-JORNADA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O198** | FECHADA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O200** | PINO-GEO-LE-O-JUIZ | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O201** | A REGRA 2 DO CONTRATO NAO PODE PASSAR A VARRER COMENTARIO | **fila 2** -- e INSTRUMENTO (selo), e a  |
 | **O202** | O TERCEIRO CALCULO DE GEO -- OS PINGS | **fila 2**. O aval dos 4 BOs o declarou  |
