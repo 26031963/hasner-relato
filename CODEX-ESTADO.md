@@ -1,7 +1,41 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 00:04** · publicado em **17/12/2026 00:08** (UTC-3)
+> Ultima resposta processada: **17/12/2026 00:15** · publicado em **17/12/2026 00:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 00:15 · sessao 58670763d711 · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 3 | proximo: corrigir o B1 e fechar a cobertura dos dois selos | onde: bin/disjuntor.py:582
+
+**BLOQUEIA**
+
+1. **Opacidade descartada por idade.** Um PID do mesmo UID com FD ilegível vira `False` se nasceu antes do corte. Ele pode ter aberto a saída depois de nascer. O B1 pode disparar com o processo vivo, contrariando a decisão 5. A docstring chama a idade de prova. `bin/disjuntor.py:558`, `bin/disjuntor.py:582`, `x_brief.md:22`.
+2. **Uma parte sozinha pode dar verde.** Cada execução confere o inventário inteiro de nomes, mas exige veredito só da própria parte. O comando do brief roda só a parte 1. Se o irmão faltar, a parte 1 falha. Se o principal faltar, o irmão falha no `exec`. Com ambos presentes, rodar só um deixa a outra metade sem veredito. A bateria de host e a régua chamam ambos pelo glob. `x_brief.md:33`, `bin/tests/test_disjuntor.sh:34`, `bin/tests/test_disjuntor.sh:2594`, `bin/tests/test_disjuntor_b3cx.sh:4`, `bin/suite_impacto_host.sh:7`, `bin/regua.sh:138`.
+3. **O selo novo fica fora do JUIZ-FECHADA.** O irmão cita `disjuntor.py`. O novo cita `test_disjuntor.sh`, que fica fora da regex pela fronteira antes de `disjuntor`. O teste da lista fechada exige o irmão pelo nome e omite o novo. `bin/codex_pergunta.sh:297`, `bin/tests/test_disjuntor.sh:39`, `bin/tests/test_disjuntor_b3cx.sh:2`, `bin/tests/test_wrapper2_lista_fechada.sh:42`.
+4. **Dois tetos foram afrouxados no patch.** FIFO de 10 para 20 s e RELATO travado de 6 para 20 s. O caso com filho ganhou a exigência do PID exato. A comparação integral com `35ae89c42` ficou [nao verificado]. `bin/tests/test_disjuntor.sh:787`, `bin/tests/test_disjuntor.sh:867`, `bin/tests/test_disjuntor.sh:386`.
+
+**FILA**
+
+1. **Vínculo.** O B1 cruza o `backgroundTaskId` do registro com `/tasks/<id>.output` no texto e procura esse caminho nos FDs 1/2 do mesmo UID. A sonda mostra 2.874 resultados com ID e um caminho, só 523 com o campo antigo. Um bloco adicional sem caminho deixa `sem_saida` marcado mesmo se outro bloco casar. Um FD cuja saída foi removida pode continuar aberto com o sufixo ` (deleted)` e perder o vínculo. Ocorrência real desses formatos e origem da amostra em subagente [nao verificado]. `x_forma_real.txt:2`, `bin/disjuntor.py:569`, `bin/disjuntor.py:623`, `bin/disjuntor.py:662`, `bin/disjuntor.py:693`.
+2. **Paralelismo.** CWD, HOME, TMPDIR e travas dos fixtures são por job. `/proc` é compartilhado e a faixa serial do B1 vale só dentro da execução. No teste da trava da resposta, esgotar a espera sem `na_trava` ainda permite soltar a trava e passar se o wrapper atrasar. Efeito na jaula [nao verificado]. `bin/tests/test_disjuntor.sh:52`, `bin/tests/test_disjuntor.sh:1910`, `bin/tests/test_disjuntor.sh:2114`.
+3. **Mutantes.** Campo antigo, lista ignorada e ID sem caminho têm asserções específicas. A morte pela regra fica [nao verificado]: o recorte só dá o agregado, a montagem pode devolver `6` e contar como morte, e o mutante de citação também muda o corte de idade para `ini`. `x_mutantes_b1.txt:3`, `bin/tests/test_disjuntor.sh:401`, `bin/tests/test_disjuntor.sh:2190`, `bin/tests/test_disjuntor.sh:2276`.
+
+## 17/12 00:12 · sessao 9f707fe6fa8d · ACORDA-NA-PORTA-USO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir a cláusula de retorno ao chat e seguir com as entregas | onde: CLAUDE.md:222
+
+1. **Entrega e espera.** A RAIAS item 3 manda o agente entregar o que construiu, com o comando e o caminho do log da suite ou do selo, e encerrar. A medida roda destacada. A sessão principal usa a `ESPERA_UNICA`, que consulta `bin/rc_sem_colher.py`, e ao acordar colhe os resultados e despacha as vagas livres. Espera em subagente ou por um resultado isolado é vedada. `CLAUDE.md:241–265` · `.claude/skills/raias-e-pouso/SKILL.md:59–62`
+
+2. **Divergência escrita.** A ordem genérica «divergência volta ao chat» contraria a PARADA 3. Se a lei escrita resolve a divergência, a sessão corrige e registra sem voltar ao chat. Pergunta de lei sobe quando há lacuna demonstrada. Os atos que exigem `!` e as liberações de B3 seguem suas portas próprias. A entrega imediata com medida destacada está de acordo com a RAIAS item 3. `x_aval.txt:1` (anexo transcrito) · `CLAUDE.md:189–203,218–226,243–251` · `.claude/skills/paradas-e-avais/SKILL.md:21–29`
+
+3. **Proibido e pronto.** O aval proíbe perder o que foi construído ou mudar escopo, teto ou selo. A entrega é o commit na cópia ou o diff ainda sem commit. O pronto desse despacho é nenhum agente esperando suite e cada `PROXIMO.md` apontando para o `.rc` da sua medida. Para a espera reconhecer esse ponteiro, `- travada por:` deve citar o caminho do arquivo `.rc`. O juiz verifica a existência desse arquivo. A entrega é viável pelo texto. Se «entregam agora» for usado para interromper um agente que ainda espera um job próprio, a skill exige job destacado **e** uma obra da fila 1 precisando da vaga. `x_aval.txt:1` · `bin/rc_sem_colher.py:613–618,637–652` · `.claude/skills/paradas-e-avais/SKILL.md:52–57`
+
+4. **Antes do pouso.** [nao verificado]
+   - **ACORDA-NA-PORTA-USO s1.** Cumprir o contrato v2 no SHA limpo, com RED, mutantes, volta intermediária verde e triagem do verificador. O contrato mantém F2 congelada e deixa despacho de opus e pouso com a sessão. `app/docs/BACKLOG.md:2539` · `app/docs/PROMPTS.md:3883` · `CLAUDE.md:146–149`
+   - **CUSTO-DE-COORDENACAO-TURNOS, item 2.** Respeitar o pouso prévio da `AVAL-CONFERIDO-NO-CENSO` e provar o caso o7, em que o B1 deve preservar o agente com filho vivo, mantendo a regra de parada nos demais casos. `app/docs/BACKLOG.md:2947` · `app/docs/PROMPTS.md:3641–3642`
+   - **Para as duas.** Diff em `bin/` aciona a bateria de host na volta. No pouso, a bateria completa roda uma vez na candidata, com 300 s por selo e 420 s apenas para `test_censo_antes_da_vaga.sh` no código da cópia. Exigir inteira verde da árvore que vai pousar e `APROVA-DIFF` do opus final para o merge em `bin/`, com B3 resolvido quando aplicável. Instrumento pousa em ato próprio, depois do produto, com merge e deploy no mesmo ato. O fechamento da obra de instrumento exige o primeiro efeito real registrado. `CLAUDE.md:146–149,171–174` · `app/docs/CORTES.md:678` · `bin/suite_impacto_host.sh:5–20` · `.claude/skills/codex-e-agentes/SKILL.md:28–35` · `.claude/skills/paradas-e-avais/SKILL.md:21–29` · `app/docs/LEIS.md:133,135` · `.claude/skills/raias-e-pouso/SKILL.md:41–49,67–72`
+
+Os ~46 min, os ~353 mil tokens, o estado dos agentes, os commits ou diffs entregues, os processos, os `.rc` e os vereditos das medidas ficam [nao verificado]. O vermelho decorre da cláusula de retorno ao chat. `CLAUDE.md:221–226` [nao verificado]
 
 ## 17/12 00:04 · sessao b02158f8322c · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
 
@@ -951,80 +985,4 @@ RESUMO: bloqueia 2 | fila 3 | proximo: confirmar o registro real do subagente e 
 2. **Mutantes.** O sem-filho caiu pelas duas bordas (`rc=3`). O de qualquer agente tem controle pertinente, mas `rc=4` também pode vir de opacidade. O de citação altera junto o corte para `ini`, o que já torna elegível o opaco da própria prova. O segundo controle sobrescreve `rc=3` com `rc=4`, e a repetição depende do momento em que nasce o opaco alheio. `x_mutantes.txt:6`, `x_mutantes.txt:8`, `bin/tests/test_disjuntor.sh:370`, `bin/tests/test_disjuntor.sh:381`, `bin/tests/test_disjuntor.sh:387`, `bin/tests/test_disjuntor.sh:393`, `bin/tests/test_disjuntor.sh:2165`.
 3. **Docstring.** O corte descrito como hora do primeiro lançamento pode vir da primeira linha datada, com um segundo de folga. A afirmação de que todo processo em saída fica ilegível está [nao verificado]. `bin/disjuntor.py:560`, `bin/disjuntor.py:594`, `bin/disjuntor.py:599`, `bin/disjuntor.py:658`.
 
-## 16/12 23:23 · sessao a15466c4ccb3 · PAR-PELO-TURNO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: devolver o diff 19a2 e encaminhar o núcleo independente ao integrador | onde: app/ponto/motor_calculo_v2.py:3169
-
-### 1. Aval, base e lei
-
-Os três sítios conferem na cópia. O alerta tem as guardas da entrada e da saída em `:2036` e `:2094`, chamadas com a janela provisória em `:3393–3396`. O fechamento do grupo está em `:3152–3169`, com uma chamada de dobra por par em `:3169`. A primeira dobra por par está em `:3504–3507`. O blob do motor coincide com a origem declarada no patch. A identidade do commit completo `309f5bca4` está [nao verificado]. `app/ponto/motor_calculo_v2.py:2036` · `app/ponto/motor_calculo_v2.py:2094` · `app/ponto/motor_calculo_v2.py:3393` · `app/ponto/motor_calculo_v2.py:3152` · `app/ponto/motor_calculo_v2.py:3504` · `x_diff_motor_19a2.patch:2`
-
-O aval novo resolve a ambiguidade apontada na conferência anterior. Para esta cura, vale a lista fechada da cópia indicada, com o restante do V2 preservado. No recorte, a L-085 dá o dia de início julgado, a L-086 emendada e a L-097 dão a dobra pelo ciclo, e a L-095 sustenta uma única materialização do resultado. O V2 manda calar a medição provisória e fechar a dobra depois de consolidar. A regra de domingo previsto da L-086 segue vigente. `x_conferencia_v2.md:1` · `x_avais_motor.txt:9` · `x_aval.txt:1` · `x_aval_v2.txt:1` · `LEIS.md:115` · `LEIS.md:117` · `LEIS.md:119` · `LEIS.md:120`
-
-### 2. R8 nas duas pontas
-
-**Cabe inteiro na lista.** Em `:3393`, o dicionário `padrao` pode carregar a permissão de publicar, derivada de `autorizado`. As guardas de `:2036` e `:2094` leem essa chave com publicação habilitada por padrão para os outros chamadores. Assim, o recorte usado só para medir fica mudo quando há autorização. Com `não` ou silêncio, o recorte é definitivo e acusa quando passa do teto. As assinaturas atuais já recebem o dicionário por `_j`. `app/ponto/motor_calculo_v2.py:2001` · `app/ponto/motor_calculo_v2.py:2036` · `app/ponto/motor_calculo_v2.py:2041` · `app/ponto/motor_calculo_v2.py:2094` · `app/ponto/motor_calculo_v2.py:3392` · `app/ponto/motor_calculo_v2.py:3412`
-
-**Fora da lista no desenho da 19a2:** `:2001` acrescenta o parâmetro à entrada e `:2041` acrescenta o mesmo parâmetro à saída. As duas mudanças são dispensáveis pelo caminho acima. A releitura da entrada para pontualidade em `:4234` é outra passagem. O R8 existente verifica o alerta da **saída**, com 800 min trabalhados, 420 noturnos, HE50 de 80 min e HE100 zero no autorizado. Execução do R8 e cobertura equivalente da entrada [nao verificado]. `app/ponto/motor_calculo_v2.py:2001` · `app/ponto/motor_calculo_v2.py:2041` · `app/ponto/motor_calculo_v2.py:4234` · `app/ponto/tests/test_ramo2b_turno_que_cruza.py:129` · `app/ponto/tests/test_ramo2b_turno_que_cruza.py:232`
-
-### 3. Dobra no fechamento do grupo
-
-**A mudança no motor da passagem `he_por_jornada` cabe na lista.** Em `:3504–3507`, devolver o par elegível em dia de dobra com a partição já medida, antes do escritor por par e do anúncio de pagamento. Em `:3152–3169`, preparar a janela noturna e chamar `_escrever_dobra_do_dia(pares, janelas=janelas)` uma vez, sob o `if` positivo do juiz existente e antes do banco. O anúncio, se emitido, usa o total devolvido pelo escritor do grupo. A saída antecipada no ramo elegível deixa `:3508–3511` no caminho anterior. A guarda do laço em `:3168–3169` pode reservar o split de `:3170–3171` para o feriado simples. O selo exige a chamada sob o juízo positivo do dia. `app/ponto/motor_calculo_v2.py:3152` · `app/ponto/motor_calculo_v2.py:3170` · `app/ponto/motor_calculo_v2.py:3182` · `app/ponto/motor_calculo_v2.py:3474` · `app/ponto/motor_calculo_v2.py:3504` · `app/ponto/tests/test_selo_l086_feriado_previsto_nao_dobra.py:164`
-
-| Passagem | Resultado exigido |
-|---|---|
-| Um par, com ou sem prorrogação | Uma chamada no grupo. Com `janelas=None`, o split usa a regra noturna do próprio par. `app/ponto/motor_calculo_v2.py:3155` · `app/ponto/motor_calculo_v2.py:1248` |
-| Dois pares, sem prorrogação | Uma chamada com ambos. O suprimido pode alcançar o diurno do outro par, por isso duas chamadas com `[p]` são insuficientes. `app/ponto/motor_calculo_v2.py:835` · `app/ponto/motor_calculo_v2.py:2213` |
-| Dois pares, com prorrogação | Unir as janelas quando houver trechos, atualizar o noturno trabalhado e usar a janela unida na única dobra do grupo. A chamada de dobra também precisa alcançar o caso em que não se formou janela unida. `app/ponto/motor_calculo_v2.py:3155` · `app/ponto/motor_calculo_v2.py:3167` |
-| Feriado sem C9 | Um par pago do caminho elegível entra na dobra pelo juiz do feriado. O escritor exclui `he_retida_c9` e bases sem minutos. O feriado simples conserva seus ramos próprios. A folga-feriado tem a ressalva abaixo. `app/ponto/motor_calculo_v2.py:2200` · `app/ponto/motor_calculo_v2.py:3173` · `app/ponto/motor_calculo_v2.py:3496` |
-| Fora de `he_por_jornada` | A saída antecipada deve ser condicionada à versão elegível. O 12x36 anterior e os reutilizadores do cálculo por par chegam a `:3507`. Partido e Comercial têm chamadas próprias, fora deste aval. `app/ponto/motor_calculo_v2.py:905` · `app/ponto/motor_calculo_v2.py:3507` · `app/ponto/motor_calculo_v2.py:3772` · `app/ponto/motor_calculo_v2.py:3949` · `app/ponto/motor_calculo_v2.py:4035` · `app/ponto/motor_calculo_v2.py:4216` |
-
-**Fora da lista, para fechar também a folga-feriado sem C9:**
-
-- `app/ponto/calculador/regras.py:425–438` usa C9 ou a regra genérica do ciclo para classificar a folga. No 12x36 sem C9, essa regra genérica é simples mesmo quando a CCT habilitou a dobra no motor. Nos caminhos sem C9 que chegam à rubrica, `:440–457` ainda deriva o noturno. `app/ponto/calculador/regras.py:321` · `app/ponto/calculador/regras.py:425` · `app/ponto/calculador/regras.py:440` · `app/ponto/motor_calculo_v2.py:4308` · `app/core/regua_cct.py:481`
-- `app/ponto/services/dia_pago.py:154–160` lê a dobra publicada quando há C9 e deriva a dobra dos demais. Mensal e diária chamam esse helper. Isso prova a derivação residual onde o ramo é alcançado. Pagamento duplicado em produção [nao verificado]. `app/ponto/services/fechamento.py:1497` · `app/ponto/services/dia_pago.py:154` · `app/ponto/services/dia_pago.py:284`
-- `app/ponto/motor_calculo_v2.py:1792–1795` também exclui o ciclo 12x36 da exceção ao bloqueio de dia sem previsto, inclusive quando a CCT liga a dobra. Se a folga elegível sem C9 cai nessa guarda, o par pode chegar zerado à consolidação. A ocorrência na população dada está [nao verificado]. `app/ponto/motor_calculo_v2.py:1764` · `app/ponto/motor_calculo_v2.py:1787` · `app/ponto/motor_calculo_v2.py:1792` · `app/ponto/motor_calculo_v2.py:3016`
-
-**Lei para Ronald.** A L-086 emendada e a L-097 respondem pelo ciclo, e a L-095 responde pela leitura da dobra já materializada. O que volta ao chat é a autorização dos sítios adicionais. Frase para decidir **“Autoriza nesta volta ajustar `motor_calculo_v2.py:1792–1795`, `calculador/regras.py:425–457` e `services/dia_pago.py:154–160` para a folga-feriado elegível sem C9 consumir a dobra consolidada do ciclo/CCT, preservando a recusa vigente e o caminho legado?”** `LEIS.md:115` · `LEIS.md:117` · `LEIS.md:120` · `app/docs/PROMPTS.md:3251` · `x_aval.txt:1`
-
-### 4. Blocos do diff 19a2, numerados pela base
-
-| Bloco | Conferência |
-|---|---|
-| `:1995–2007` | **Fora.** Altera a assinatura em `app/ponto/motor_calculo_v2.py:2001`. |
-| `:2030–2047` | **Misto.** Guarda de `:2036` dentro, assinatura de `:2041` fora. `app/ponto/motor_calculo_v2.py:2036` · `app/ponto/motor_calculo_v2.py:2041` |
-| `:2088–2100` | **Dentro.** Altera a guarda em `app/ponto/motor_calculo_v2.py:2094`. |
-| `:3162–3174` | **Dentro.** Altera `:3168`, mas `:3169` ainda escreve por par e `:3507` continua sendo a primeira chamada. `app/ponto/motor_calculo_v2.py:3168` · `app/ponto/motor_calculo_v2.py:3507` |
-| `:3388–3402` | **Dentro.** Altera as chamadas em `:3394–3396`; o parâmetro depende das duas assinaturas fora da lista. `app/ponto/motor_calculo_v2.py:3394` · `app/ponto/motor_calculo_v2.py:2001` · `app/ponto/motor_calculo_v2.py:2041` |
-
-### 5. O que pode seguir ao integrador
-
-- **Vínculo canônico, par certificado, jornada dona e crédito único pelos mesmos PKs.** Seguem os trechos de alimentação e composição. A comparação própria de `data_fim` em `fechamento.py:389` tem resposta escrita: a juíza resolve a vigência, inclusive a da geradora encerrada. O teste dos mesmos PKs confere 240 min nas duas ordens de vínculos. `x_aval_v2.txt:1` · `app/escala/alimentacao.py:240` · `app/escala/alimentacao.py:294` · `app/ponto/services/fechamento.py:385` · `app/ponto/services/fechamento.py:389` · `app/ponto/tests/test_par_pelo_turno_v6_volta18.py:101` · `app/ponto/tests/test_par_pelo_turno_v6_volta18.py:118`
-- **Apuração definitiva e validade da decisão até a lavra.** Seguem a trava do colaborador, a releitura e a reapuração quando a foto muda, mais o teste concorrente exigido pelo V2. O teste localizado intercala a mudança por mock. A prova em duas transações está [nao verificado]. `x_aval_v2.txt:1` · `app/ponto/portas/he.py:219` · `app/ponto/services/fechamento.py:1380` · `app/ponto/services/fechamento.py:1387` · `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:243`
-- **Lavra e leitura do resultado, versão de HE da comp. 11, transporte e leitura do C9 já julgado, bloqueio mínimo do export sem certificação e segunda aprovação com `ValueError`.** Essas frentes podem ser integradas contra os contratos existentes. A aceitação das rubricas novas de feriado depende da correção do motor e da conferência dos consumidores. A segunda aprovação tem resposta expressa no V2 e teste do contrato anterior. `x_aval_v2.txt:1` · `app/ponto/services/cartorio.py:162` · `app/ponto/turnos.py:73` · `app/ponto/services/teto_na_lista.py:93` · `app/ponto/services/fechamento.py:1719` · `app/folha/porta_export.py:1641` · `app/ponto/services/fechamento.py:1923` · `app/folha/tests/test_porta_folha.py:58`
-
-A triagem dos testes e a preparação da matriz de isolamento também podem seguir. Resultado da matriz, teste concorrente, ruff, mypy, impacto nas competências 09 e 11 e efeito em produção [nao verificado]. `x_aval_v2.txt:1` · `x_avais_motor.txt:7` · `x_avais_motor.txt:8` [nao verificado]
-
-## 16/12 23:23 · sessao 36a0f4d45065 · AVISO-ABONO-EM-DIA-TRABALHADO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 4 | proximo: exigir status aprovado na consulta e testar a reabertura nas duas portas | onde: app/ponto/services/ausencia.py:258
-
-**BLOQUEIO**
-
-1. **Ausência pendente recebe aviso de abono.** Um atestado rejeitado no mesmo dia pode passar pela prévia e ser reaberto como `aguardando_documento` ou `aguardando_decisao`. As duas portas chamam a consulta sobre essa linha. A consulta lê o efeito do tipo e, havendo batida, mostra um aviso reservado a abono aprovado. O defeito novo é o aviso na reabertura. Ocorrência em produção [nao verificado]. `app/ponto/turnos.py:2972` `app/ponto/services/ausencia.py:563` `app/ponto/services/ausencia.py:1524` `app/ponto/services/ausencia.py:1080` `app/ponto/services/ausencia.py:258` `app/ponto/services/veredito_celula.py:538` `app/core/views_ia.py:1009`
-
-**FILA**
-
-1. **Custo e leitores.** O contador mede a semana ISO anterior. Os demais têm recortes próprios e o teto da pauta usa a semana da execução. Soma um SELECT de aprovadas e até sete releituras do histórico de batidas por abono, com cargas adicionais de células e vínculos. A API do DP ganha uma linha e pode subir `total_aceso`. A revisão geral e o command ganham uma linha e somam em `acesos` quando ela acende. Custo aceitável em produção [nao verificado]. `app/ponto/services/vigia_ausencia.py:54` `app/ponto/services/vigia_ausencia.py:88` `app/ponto/turnos.py:3167` `app/ponto/turnos.py:3211` `app/pautas/semanal.py:213` `app/api/views_mensageria.py:1427` `app/api/views_mensageria.py:2229` `app/ponto/management/commands/vigiar_familia_ausencia.py:24`
-2. **Pauta recorrente.** Pode nascer toda semana com “sem mudança”, mesmo com outros casos. O resumo pode omitir a linha, a frase cita só o primeiro registrador e as APIs descartam `ocorrencias`. Mantém-se na fila da revisão semanal. `x_brief_c4.md:7` `app/pautas/semanal.py:174` `app/pautas/semanal.py:245` `app/ponto/services/vigia_ausencia.py:67` `app/api/views_mensageria.py:1428` `app/api/views_mensageria.py:2232`
-3. **Relógio e mutantes.** As asserções antigas ficaram. A data fixa deixa de passar pelo ajuste de `d_rec` junto ao corte do dia 21. O recorte registra a queda dos mutantes nos testes esperados. M2 mistura retratação e dia civil, mas cai também no caso de só retratadas. `app/ponto/tests/test_veredito_view.py:16` `app/ponto/tests/test_veredito_view.py:38` `app/colaboradores/models.py:46` `x_red.txt:6` `x_red.txt:14`
-4. **Rótulos.** Vigia e command dizem oito e 08:42, conforme o cron. Ainda há cinco ou sete nas APIs, na ferramenta e no teste. A API do DP ainda anuncia 07:30. `app/ponto/services/vigia_ausencia.py:3` `app/ponto/management/commands/vigiar_familia_ausencia.py:3` `app/config/crons.py:790` `app/api/views_mensageria.py:1411` `app/api/views_mensageria.py:1432` `app/api/views_mensageria.py:2209` `mensageria/nucleo/ferramentas.py:1680` `app/ponto/tests/test_a6_vigia_familia_ausencia.py:15`
-
-**Portas, c4 e c6**
-
-- Os cinco casos têm testes HTTP e a candidata do anexo passou. Na leitura das variantes, sem fim vale um dia para tipo comum e vai até hoje para tipo aberto. Minutos e a flag de parcial seguem o critério de batida no dia do turno. Marca de outro posto ou empresa entra se for do mesmo colaborador e o juiz a atribuir ao turno. A consulta reutiliza os juízes de dia, batida e efeito vigente. Execução das variantes [nao verificado]. `x_red.txt:1` `app/ponto/tests/test_veredito_view.py:83` `app/ponto/tests/test_veredito_view.py:110` `app/ponto/tests/test_aviso_abono_dia_trabalhado.py:36` `app/core/tests/test_haiku_cirurgico.py:107` `app/ponto/services/ausencia.py:258` `app/ponto/turnos.py:2931` `app/ponto/turnos.py:3167` `app/ponto/models.py:854`
-- A c4 fecha o bloqueio transacional da c3. A exceção sobe e desfaz o dia no `atomic` do Resolver, depois do fecho do fio e do log. No Haiku, desfaz lançamento e auditoria no novo `atomic`. Em sucesso, o aviso só chega à cópia de `acoes` usada na resposta e ao texto do JSON. O comparador lê a chave na auditoria, e a trilha do Haiku lê `motivo`. `app/ponto/services/veredito_celula.py:365` `app/ponto/services/veredito_celula.py:524` `app/ponto/services/veredito_celula.py:532` `app/core/views_ia.py:998` `app/core/views_ia.py:887` `app/chamados/juizes.py:1513`
-- No Haiku, o `on_commit` da ausência passa a rodar depois da consulta e é descartado no rollback. A invalidação de folha continua síncrona, sem recálculo. O cartório tem caminho de push síncrono antes do commit. Disparo desse ramo no cenário de falha [nao verificado]. `app/ponto/signals.py:179` `app/ponto/signals.py:311` `app/ponto/services/ausencia.py:729` `app/ponto/services/fechamento.py:1963` `app/ponto/services/cartorio.py:2154` `app/ponto/management/commands/detectar_ausencias.py:790`
-- **C6 pega o segundo e o terceiro dia.** Qualquer trilha nova de veredito nas duas células derruba o teste. No primeiro, exige uma linha do Resolver pela chave `acoes`. O anexo registra a queda do mutante por tirar a consulta do `atomic`. O lote ainda consulta por dia, e o texto do aviso no lote segue para a fatia 2. `app/ponto/tests/test_veredito_view.py:187` `app/ponto/tests/test_veredito_view.py:193` `x_red.txt:11` `app/ponto/views.py:3653` `app/ponto/views.py:3679` `x_brief_c4.md:7`
-
-_3472 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3474 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
