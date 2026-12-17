@@ -1,7 +1,494 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 13:03** · publicado em **17/12/2026 13:06** (UTC-3)
+> Ultima resposta processada: **17/12/2026 13:12** · publicado em **17/12/2026 13:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 13:12 · sessao 009578e35c4a · BO-PILULA-DISSONANTE-FALLBACK · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar render, RED e mutantes | onde: app/chamados/tests/test_badge_topo_coerente.py:49
+
+O fallback do badge devolve `None` e registra a exceção com `exc_info=True`. O menu exibe “Chamados — Contagem indisponível” sem bolinha. A Central exibe “Contagem indisponível” ao lado da contagem de registrados. [context_processors.py:92](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/core/context_processors.py:92) · [base.html:175](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/templates/base.html:175) · [painel_gestao.html:203](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/templates/chamados/painel_gestao.html:203)
+
+A mensagem da cadeia está em [msg_construtor_c1.txt:1](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/msg_construtor_c1.txt:1). O tripwire continua cobrindo `navbar_context` pelas chamadas à fila em registrados e no badge do colaborador. [test_tripwire_contagem_de_pendencia.py:61](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/core/tests/test_tripwire_contagem_de_pendencia.py:61) · [context_processors.py:149](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/core/context_processors.py:149) · [context_processors.py:185](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/core/context_processors.py:185)
+
+| Item | Arquivo:linha | Teste que cobra | Quem mais lê | [nao verificado]
+|---|---|---|---|
+| Falha ao vivo devolve `None` e registra a exceção | `app/core/context_processors.py:92` | `test_falha_do_vivo_deixa_badge_sem_valor_e_registra_excecao`, `app/chamados/tests/test_badge_topo_coerente.py:49` | Menu e Central, `app/templates/base.html:175` e `app/templates/chamados/painel_gestao.html:202` |
+| Título e bolinha distinguem falha, zero e 5 | `app/templates/base.html:175` | `test_templates_distinguem_falha_zero_e_soma_dos_verbos`, `app/chamados/tests/test_badge_topo_coerente.py:61` | A Central herda o menu, `app/templates/chamados/painel_gestao.html:1` |
+| Central troca a manchete na falha e exibe 17 registrados | `app/templates/chamados/painel_gestao.html:202` | Mesmo teste de render, `app/chamados/tests/test_badge_topo_coerente.py:92` | A view da Central renderiza o painel, `app/chamados/views.py:768` |
+
+O RED esperado na base é `17` no lugar de `None` no teste do processor e um título numérico no lugar da mensagem de indisponibilidade no teste de render. As contraprovas usam `0` e `2 + 3`. [test_badge_topo_coerente.py:34](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/chamados/tests/test_badge_topo_coerente.py:34) · [test_badge_topo_coerente.py:49](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/chamados/tests/test_badge_topo_coerente.py:49) · [test_badge_topo_coerente.py:61](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/chamados/tests/test_badge_topo_coerente.py:61) [nao verificado]
+
+O teste renderiza o template da Central com o contexto do badge. A view também tem uma chamada própria a `particionar_verbos` antes do render. Render, suíte, banco, RED e execução dos mutantes [nao verificado]. [test_badge_topo_coerente.py:69](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/chamados/tests/test_badge_topo_coerente.py:69) · [views.py:728](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/chamados/views.py:728) · [painel.py:230](/home/ronald/wt-codex-bo-pilula-dissonante-fallback-130721/app/chamados/services/painel.py:230) [nao verificado]
+
+### Mutantes sobre a árvore final
+
+**1. Voltar `qs_na_fila`** — a asserção de `None` recebe `17`. `app/chamados/tests/test_badge_topo_coerente.py:52` [nao verificado].
+
+```diff
+--- a/app/core/context_processors.py
++++ b/app/core/context_processors.py
+@@ -90,7 +90,8 @@
+                 return exige_o_admin(particionar_verbos(qs_vivos())['contagens'])
+             except Exception:
+                 logger.warning('navbar: contagem de chamados para decidir indisponível', exc_info=True)
+-                return None
++                from chamados.services.painel import qs_na_fila
++                return qs_na_fila().count()
+ 
+         # UMA LEITURA DA LAVRA POR REQUEST (06/09, ITEM 6d). O badge e a
+         # idade saem da MESMA linha; duas lazies com dois SELECTs custariam uma
+```
+
+**2. Devolver `0`** — a asserção de `None` recebe `0`. `app/chamados/tests/test_badge_topo_coerente.py:52` [nao verificado].
+
+```diff
+--- a/app/core/context_processors.py
++++ b/app/core/context_processors.py
+@@ -90,7 +90,7 @@
+                 return exige_o_admin(particionar_verbos(qs_vivos())['contagens'])
+             except Exception:
+                 logger.warning('navbar: contagem de chamados para decidir indisponível', exc_info=True)
+-                return None
++                return 0
+ 
+         # UMA LEITURA DA LAVRA POR REQUEST (06/09, ITEM 6d). O badge e a
+         # idade saem da MESMA linha; duas lazies com dois SELECTs custariam uma
+```
+
+**3. Tirar o log** — `assertLogs` não captura o aviso esperado. `app/chamados/tests/test_badge_topo_coerente.py:51` [nao verificado].
+
+```diff
+--- a/app/core/context_processors.py
++++ b/app/core/context_processors.py
+@@ -89,7 +89,6 @@
+                 from chamados.services.verbos import exige_o_admin, particionar_verbos
+                 return exige_o_admin(particionar_verbos(qs_vivos())['contagens'])
+             except Exception:
+-                logger.warning('navbar: contagem de chamados para decidir indisponível', exc_info=True)
+                 return None
+ 
+         # UMA LEITURA DA LAVRA POR REQUEST (06/09, ITEM 6d). O badge e a
+```
+
+**4. Tratar zero como indisponível no menu** — a contraprova de zero encontra a frase de indisponibilidade. `app/chamados/tests/test_badge_topo_coerente.py:81` [nao verificado].
+
+```diff
+--- a/app/templates/base.html
++++ b/app/templates/base.html
+@@ -172,7 +172,7 @@
+         <li>
+           {% with contagem=badge_chamados %}
+           <a href="{% url 'chamados:painel_gestao' %}" class="hx-item" style="position:relative;"
+-             title="Chamados{% if contagem == None %} — Contagem indisponível{% elif contagem %} — {{badge_chamados}} pra decidir · {{badge_registrados}} registrados, atualizado {{badge_lavrado_texto}}{% endif %}">
++             title="Chamados{% if contagem == None or contagem == 0 %} — Contagem indisponível{% elif contagem %} — {{badge_chamados}} pra decidir · {{badge_registrados}} registrados, atualizado {{badge_lavrado_texto}}{% endif %}">
+             {% if contagem %}<span style="position:absolute;top:2px;right:2px;background:#ef4444;color:white;border-radius:999px;font-size:9px;font-weight:700;padding:1px 4px;min-width:14px;text-align:center;">{{badge_chamados}}</span>{% endif %}
+             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+               <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+```
+
+**5. Mostrar `None` no painel** — a manchete esperada ao lado de `17 registrados` desaparece. `app/chamados/tests/test_badge_topo_coerente.py:92` [nao verificado].
+
+```diff
+--- a/app/templates/chamados/painel_gestao.html
++++ b/app/templates/chamados/painel_gestao.html
+@@ -200,7 +200,7 @@
+     {% with contagem=badge_chamados %}
+     <span style="font-size:11px;color:var(--hx-slate-500);white-space:nowrap;">
+       {% if contagem == None %}
+-        Contagem indisponível
++        {{ badge_chamados }}
+       {% else %}
+         <strong style="font-size:13px;color:var(--hx-slate-700);">{{ badge_chamados }}</strong> pra decidir <span style="opacity:.75;">(validar + decidir)</span>
+       {% endif %}
+```
+
+## 17/12 13:11 · sessao b7f687ff16f7 · UI-SETAS-CLASSE · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO e suíte, depois Opus verificar | onde: app/core/respostas.py:115
+
+Folha e Exportar abrem com empresa em branco e mês e ano civis. A Folha volta do Fechamento para a rota inicial. Com empresa escolhida na tela, o clique envia a empresa e o período exibido na ida. O visualizador do Holerite recusa a volta quando o último `partial` da query mesclada tem valor não vazio, inclusive `0`, e usa o padrão do perfil. `app/folha/views.py:93` · `app/folha/views.py:445` · `app/templates/folha/index.html:17` · `app/templates/folha/index.html:35` · `app/core/respostas.py:114` · `app/holerite/views.py:1350`
+
+Usei uma leitura do relógio por tela e parti do `href` original a cada clique, de modo que limpar a empresa também descarte o recorte de um clique anterior. Em Prévia e Raio-X, a volta preserva a query que já estava na URL da página pai. Os seletores abrem com os valores civis. `app/folha/views.py:92` · `app/folha/views.py:444` · `app/templates/folha/index.html:38` · `app/folha/views.py:365` · `app/folha/views.py:692` · `app/folha/tests/test_volta_do_fechamento.py:164`
+
+Conferi estaticamente a sintaxe Python, a sintaxe do JS no V8, o diff e a aplicação isolada dos 22 patches abaixo sobre a árvore final. A suíte, o Chromium, o RED observado, a morte dos mutantes e o comportamento em produção ficam [nao verificado]. [nao verificado]
+
+| Item | Arquivo:linha | Teste que cobra | Quem mais lê | [nao verificado]
+|---|---|---|---|
+| Seletores do TXT em 25/12/2026, com mês solto, ano solto, só empresa e par completo no GET | `app/folha/views.py:93`, `app/folha/views.py:445` | Campos renderizados nas duas telas em `app/folha/tests/test_volta_do_fechamento.py:101` | Formulário da Folha em `app/templates/folha/index.html:76`, Prévia em `app/templates/folha/exportar.html:26`, campos ocultos e POST em `app/folha/views.py:419` e `app/folha/views.py:104` |
+| Ida sem JS, escolha no clique, limpeza e reabertura | `app/templates/folha/index.html:17`, `app/templates/folha/index.html:35` | Ida e volta sem JS em `app/core/tests/test_setas_voltar_origem.py:149`, clique no Chromium em `app/core/tests/test_setas_voltar_origem.py:206` | Janela do Fechamento em `app/ponto/views.py:1128`, seta em `app/templates/ponto/fechamento.html:8` |
+| Prévia e Raio-X levam o trio na ida e voltam à página pai | `app/folha/views.py:365`, `app/folha/views.py:692` | Prévia com e sem `Referer` e Raio-X nas duas telas em `app/folha/tests/test_volta_do_fechamento.py:164`, `app/folha/tests/test_volta_do_fechamento.py:186`, `app/folha/tests/test_volta_do_fechamento.py:194` | `next_para` em `app/core/templatetags/nav_extras.py:91`, seta em `app/templates/ponto/fechamento.html:8` |
+| Recusa de fragmento e volta por perfil | `app/core/respostas.py:80`, `app/core/respostas.py:114`, `app/holerite/views.py:1345` | Gestor sem `editar_folha`, `partial` efetivo, titular e casca app simulada em `app/core/tests/test_setas_voltar_origem.py:351`, `app/core/tests/test_setas_voltar_origem.py:369`, `app/core/tests/test_setas_voltar_origem.py:394`, `app/core/tests/test_setas_voltar_origem.py:418` | Busca em `app/holerite/views.py:1136`, seta em `app/templates/holerite/ver.html:56`. A tag comum e as respostas de ação usam o padrão da opção em `app/core/templatetags/nav_extras.py:42` e `app/core/respostas.py:174` |
+| Rota DP serve a matriz. Template legado usa `{% url %}` novamente | `app/holerite/urls.py:7`, `app/holerite/views.py:95`, `app/templates/holerite/lista_dp.html:66` | Volta da busca e da célula servida em `app/core/tests/test_setas_voltar_origem.py:323` e `app/core/tests/test_setas_voltar_origem.py:334`. Selo de PDF em `app/holerite/tests/test_selo_ha_download_attachment.py:139` | Links da busca e da célula em `app/templates/holerite/_busca_resultado.html:29` e `app/templates/holerite/_celula_lista.html:148` |
+| Retrato inteiro e OOB, com contagem do atalho pela rota no HTML inteiro | `app/folha/views_retrato.py:343`, `app/templates/folha/_retrato_barra.html:93`, `app/templates/folha/_retrato_parcial.html:8` | Volta e troca de barra em `app/folha/tests/test_volta_do_fechamento.py:131` e `app/folha/tests/test_volta_do_fechamento.py:136`. O48 em `app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:361` | Fechamento e setas de competência em `app/templates/ponto/fechamento.html:8` e `app/templates/ponto/fechamento.html:36` |
+| Âncora K8 da main, pendente aberto | `app/core/juizes.py:837` | Valores civis em `app/folha/tests/test_volta_do_fechamento.py:101`. Prova específica da âncora [nao verificado] | Render de Exportar em `app/folha/views.py:93` |
+
+## Seis mutantes novos
+
+Cada bloco é um patch independente. Os motivos de RED abaixo são os esperados pela leitura das asserções. A execução está [nao verificado].
+
+**N1 · Empresa no `href` inicial.** O teste sem JS encontra `empresa` na query de ida. `app/core/tests/test_setas_voltar_origem.py:149`
+
+```diff
+--- a/app/templates/folha/index.html
++++ b/app/templates/folha/index.html
+@@ -15,7 +15,11 @@
+       <a id="folha-rescisao" href="{{ rescisao_url }}" class="hx-btn" style="font-size:11px;padding:4px 12px;"
+          onclick="if (window.abrirDrawer) { event.preventDefault(); window.abrirDrawer('Rescisão', this.href, 920); }">Rescisão</a>
+       {% url 'folha:index' as folha_url %}
+-      {% next_para 'ponto:fechamento' origem=folha_url as fechamento_url %}
++      {% if request.GET.empresa %}
++        {% next_para 'ponto:fechamento' origem=folha_url empresa=request.GET.empresa as fechamento_url %}
++      {% else %}
++        {% next_para 'ponto:fechamento' origem=folha_url as fechamento_url %}
++      {% endif %}
+       <a id="btn-fechamento-nav" href="{{ fechamento_url }}" class="hx-btn" style="font-size:11px;padding:4px 12px;">Fechamento</a>
+       <button type="button" class="hx-btn hx-btn-primary" style="font-size:11px;padding:4px 12px;"
+               onclick="folhaAbrirRaiox()">🔎 Raio-X</button>
+```
+
+**N2 · Empresa selecionada pelo GET.** Os campos renderizados deixam de ter a empresa em branco nas duas telas. `app/folha/tests/test_volta_do_fechamento.py:101`
+
+```diff
+--- a/app/templates/folha/index.html
++++ b/app/templates/folha/index.html
+@@ -87,7 +87,7 @@
+             hx-include="#sel-empresa,#sel-mes,#sel-ano">
+             <option value="">Selecione a empresa...</option>
+             {% for e in empresas %}
+-            <option value="{{ e.pk }}">{{ e.razao_social }}</option>
++            <option value="{{ e.pk }}"{% if e.pk|stringformat:"s" == request.GET.empresa %} selected{% endif %}>{{ e.razao_social }}</option>
+             {% endfor %}
+           </select>
+         </div>
+--- a/app/templates/folha/exportar.html
++++ b/app/templates/folha/exportar.html
+@@ -26,7 +26,7 @@
+         <select name="empresa" required hx-get="{% url 'folha:preview_exportacao' %}" hx-target="#preview-box" hx-include="[name='mes'],[name='ano']" hx-trigger="change" class="w-full">
+           <option value="">Selecione...</option>
+           {% for e in empresas %}
+-          <option value="{{ e.pk }}">{{ e.razao_social }}</option>
++          <option value="{{ e.pk }}"{% if e.pk|stringformat:"s" == request.GET.empresa %} selected{% endif %}>{{ e.razao_social }}</option>
+           {% endfor %}
+         </select>
+       </div>
+```
+
+**N3 · Metade do período pelo GET e metade civil.** `mes=8` renderiza `08/2026` e `ano=2025` renderiza `12/2025`, em vez do `12/2026` cobrado pelo teste. Este é também o `m03_mes_ou_ano` do x_3 reescrito sobre os seletores. `app/folha/tests/test_volta_do_fechamento.py:101`
+
+```diff
+--- a/app/folha/views.py
++++ b/app/folha/views.py
+@@ -7,6 +7,7 @@
+ from .export import codigo_no_sistema_dominio, validar_layout_dominio, janela_competencia
+ from colaboradores.models import Empresa
+ from colaboradores.queries import empresas_visiveis
++from core.sanitiza import ano_ou, mes_ou
+ from core.templatetags.nav_extras import next_para
+ 
+ 
+@@ -92,8 +93,8 @@
+     agora = timezone.now()
+     return render(request, 'folha/exportar.html', {
+         'empresas': empresas_visiveis(),
+-        'mes_atual': agora.month,
+-        'ano_atual': agora.year,
++        'mes_atual': mes_ou(request.GET.get('mes'), agora.month) if not request.GET.get('ano') else agora.month,
++        'ano_atual': ano_ou(request.GET.get('ano'), agora.year) if not request.GET.get('mes') else agora.year,
+         'meses': range(1, 13),
+         'anos': range(2024, agora.year + 2),
+     })
+@@ -445,8 +446,8 @@
+     return render(request, 'folha/index.html', {
+         'empresas': empresas_visiveis(),
+         'exportacoes_recentes': exportacoes_recentes,
+-        'mes_atual': agora.month,
+-        'ano_atual': agora.year,
++        'mes_atual': mes_ou(request.GET.get('mes'), agora.month) if not request.GET.get('ano') else agora.month,
++        'ano_atual': ano_ou(request.GET.get('ano'), agora.year) if not request.GET.get('mes') else agora.year,
+         'meses': range(1, 13),
+         'anos': range(2024, agora.year + 2),
+     })
+```
+
+**N4 · Julgar `partial` antes da mesclagem.** `partial=1` vindo só de `filtros` passa, e `partial=1` sobrescrito por um último valor vazio é recusado. `app/core/tests/test_setas_voltar_origem.py:369`
+
+```diff
+--- a/app/core/respostas.py
++++ b/app/core/respostas.py
+@@ -95,6 +95,8 @@
+         return destino
+ 
+     url = urlsplit(destino)
++    if recusar_fragmento and _parametros_url(url.query).get('partial', [''])[-1]:
++        return padrao if _destino_permitido(request, padrao) else '/'
+     query = dict(parametros or {}) if not permitida else {}
+     query.update(_parametros_url(url.query))
+     query.update(_parametros_url(dados.get('filtros', '')))
+@@ -112,8 +114,6 @@
+     if dados.get('posicao'):
+         query[_POSICAO_VOLTA] = dados['posicao']
+     query_final = url.query if sem_mescla else urlencode(query, doseq=True)
+-    if recusar_fragmento and _parametros_url(query_final).get('partial', [''])[-1]:
+-        return padrao if _destino_permitido(request, padrao) else '/'
+     if sem_mescla:
+         return destino
+     return urlunsplit(url._replace(query=query_final, fragment=dados.get('ancora') or url.fragment))
+```
+
+**N5 · Aceitar `partial` no visualizador.** O gestor volta ao fragmento da busca. O titular com `ver_folha` perde a volta para Meus. `app/core/tests/test_setas_voltar_origem.py:369` · `app/core/tests/test_setas_voltar_origem.py:394`
+
+```diff
+--- a/app/holerite/views.py
++++ b/app/holerite/views.py
+@@ -1347,7 +1347,7 @@
+         lista_dp: pode_ver_folha,
+         reverse('holerite:buscar_colab'): pode_ver_folha,
+     }
+-    voltar_url = destino_volta(request, recusar_fragmento=True)
++    voltar_url = destino_volta(request)
+     if not destinos_permitidos.get(urlsplit(voltar_url).path):
+         voltar_url = meus if titular else lista_dp
+     return render(request, 'holerite/ver.html', {
+```
+
+**N6 · Readmitir Exportar.** A seta do gestor sem `editar_folha` leva ao redirecionamento de Exportar, e a prova exige a matriz com resposta 200. `app/core/tests/test_setas_voltar_origem.py:351`
+
+```diff
+--- a/app/holerite/views.py
++++ b/app/holerite/views.py
+@@ -1346,6 +1346,7 @@
+         meus: colaborador is not None,
+         lista_dp: pode_ver_folha,
+         reverse('holerite:buscar_colab'): pode_ver_folha,
++        reverse('folha:exportar'): pode_ver_folha,
+     }
+     voltar_url = destino_volta(request, recusar_fragmento=True)
+     if not destinos_permitidos.get(urlsplit(voltar_url).path):
+```
+
+## Mutantes do x_3 reescritos
+
+`m03` corresponde ao patch N3. `m05_empresa_inexistente` perde o alvo com a retirada da leitura e da validação de empresa do GET. `m09_js_ignora_servidor` perde o alvo com a retirada de `data-periodo-escolhido`. `m11_js_null` perde o alvo com a retirada da leitura de `filtros` pelo JS. `m04` passa a suprimir a empresa escolhida no ponto em que ela efetivamente entra na ida. `app/folha/views.py:93` · `app/folha/views.py:445` · `app/templates/folha/index.html:19` · `app/templates/folha/index.html:35`
+
+**m01 · Injetar o período civil na ida inicial.** A query ganha recorte e o Fechamento perde o uso da janela no caso sem seleção. `app/core/tests/test_setas_voltar_origem.py:128`
+
+```diff
+--- a/app/templates/folha/index.html
++++ b/app/templates/folha/index.html
+@@ -15,7 +15,7 @@
+       <a id="folha-rescisao" href="{{ rescisao_url }}" class="hx-btn" style="font-size:11px;padding:4px 12px;"
+          onclick="if (window.abrirDrawer) { event.preventDefault(); window.abrirDrawer('Rescisão', this.href, 920); }">Rescisão</a>
+       {% url 'folha:index' as folha_url %}
+-      {% next_para 'ponto:fechamento' origem=folha_url as fechamento_url %}
++      {% next_para 'ponto:fechamento' origem=folha_url mes=mes_atual ano=ano_atual as fechamento_url %}
+       <a id="btn-fechamento-nav" href="{{ fechamento_url }}" class="hx-btn" style="font-size:11px;padding:4px 12px;">Fechamento</a>
+       <button type="button" class="hx-btn hx-btn-primary" style="font-size:11px;padding:4px 12px;"
+               onclick="folhaAbrirRaiox()">🔎 Raio-X</button>
+```
+
+**m02 · Injetar o período civil no envelope.** A prova exige que o envelope da Folha contenha apenas `destino`. `app/core/tests/test_setas_voltar_origem.py:111` · `app/core/tests/test_setas_voltar_origem.py:128`
+
+```diff
+--- a/app/templates/folha/index.html
++++ b/app/templates/folha/index.html
+@@ -15,7 +15,8 @@
+       <a id="folha-rescisao" href="{{ rescisao_url }}" class="hx-btn" style="font-size:11px;padding:4px 12px;"
+          onclick="if (window.abrirDrawer) { event.preventDefault(); window.abrirDrawer('Rescisão', this.href, 920); }">Rescisão</a>
+       {% url 'folha:index' as folha_url %}
+-      {% next_para 'ponto:fechamento' origem=folha_url as fechamento_url %}
++      {% envelope_volta folha_url mes=mes_atual ano=ano_atual as volta_civil %}
++      {% next_para 'ponto:fechamento' envelope=volta_civil as fechamento_url %}
+       <a id="btn-fechamento-nav" href="{{ fechamento_url }}" class="hx-btn" style="font-size:11px;padding:4px 12px;">Fechamento</a>
+       <button type="button" class="hx-btn hx-btn-primary" style="font-size:11px;padding:4px 12px;"
+               onclick="folhaAbrirRaiox()">🔎 Raio-X</button>
+```
+
+**m04 · Omitir a empresa escolhida.** O clique produz só mês e ano, e a prova exige os três pares de ida. `app/core/tests/test_setas_voltar_origem.py:206`
+
+```diff
+--- a/app/templates/folha/index.html
++++ b/app/templates/folha/index.html
+@@ -40,7 +40,6 @@
+       var v=folhaSel();
+       var url=new URL(hrefInicial);
+       if(v.e){
+-        url.searchParams.set('empresa', v.e);
+         url.searchParams.set('mes', v.m);
+         url.searchParams.set('ano', v.a);
+       }
+```
+
+**m06 · Recolocar a URL bruta como origem.** A tag volta a adotar o caminho completo da requisição, que contém a query recebida. `app/core/templatetags/nav_extras.py:60` · `app/core/tests/test_setas_voltar_origem.py:149`
+
+```diff
+--- a/app/templates/folha/index.html
++++ b/app/templates/folha/index.html
+@@ -15,7 +15,7 @@
+       <a id="folha-rescisao" href="{{ rescisao_url }}" class="hx-btn" style="font-size:11px;padding:4px 12px;"
+          onclick="if (window.abrirDrawer) { event.preventDefault(); window.abrirDrawer('Rescisão', this.href, 920); }">Rescisão</a>
+       {% url 'folha:index' as folha_url %}
+-      {% next_para 'ponto:fechamento' origem=folha_url as fechamento_url %}
++      {% next_para 'ponto:fechamento' as fechamento_url %}
+       <a id="btn-fechamento-nav" href="{{ fechamento_url }}" class="hx-btn" style="font-size:11px;padding:4px 12px;">Fechamento</a>
+       <button type="button" class="hx-btn hx-btn-primary" style="font-size:11px;padding:4px 12px;"
+               onclick="folhaAbrirRaiox()">🔎 Raio-X</button>
+```
+
+**m07 · Ignorar a guarda de empresa.** O clique sem empresa passa a publicar um recorte. `app/core/tests/test_setas_voltar_origem.py:206`
+
+```diff
+--- a/app/templates/folha/index.html
++++ b/app/templates/folha/index.html
+@@ -39,7 +39,7 @@
+     b.addEventListener('click', function(){
+       var v=folhaSel();
+       var url=new URL(hrefInicial);
+-      if(v.e){
++      if(true){
+         url.searchParams.set('empresa', v.e);
+         url.searchParams.set('mes', v.m);
+         url.searchParams.set('ano', v.a);
+```
+
+**m08 · Ignorar mudanças no período exibido.** O teste troca `12/2026` por `08/2025` com empresa escolhida e cobra os novos valores na ida. `app/core/tests/test_setas_voltar_origem.py:206`
+
+```diff
+--- a/app/templates/folha/index.html
++++ b/app/templates/folha/index.html
+@@ -36,13 +36,14 @@
+     var b=document.getElementById('btn-fechamento-nav');
+     if(!b) return;
+     var hrefInicial=b.href;
++    var periodoInicial=folhaSel();
+     b.addEventListener('click', function(){
+       var v=folhaSel();
+       var url=new URL(hrefInicial);
+       if(v.e){
+         url.searchParams.set('empresa', v.e);
+-        url.searchParams.set('mes', v.m);
+-        url.searchParams.set('ano', v.a);
++        url.searchParams.set('mes', periodoInicial.m);
++        url.searchParams.set('ano', periodoInicial.a);
+       }
+       b.href=url.href;
+     });
+```
+
+**m10 · Reusar o `href` do clique anterior.** Depois de limpar a empresa, o próximo clique conserva os três parâmetros da ida anterior. `app/core/tests/test_setas_voltar_origem.py:206`
+
+```diff
+--- a/app/templates/folha/index.html
++++ b/app/templates/folha/index.html
+@@ -38,7 +38,7 @@
+     var hrefInicial=b.href;
+     b.addEventListener('click', function(){
+       var v=folhaSel();
+-      var url=new URL(hrefInicial);
++      var url=new URL(b.href);
+       if(v.e){
+         url.searchParams.set('empresa', v.e);
+         url.searchParams.set('mes', v.m);
+```
+
+**s7_01 · Só empresa no GET força o período civil na ida.** A prova sem JS cobra ida sem recorte e abertura em janeiro de 2027. `app/core/tests/test_setas_voltar_origem.py:149`
+
+```diff
+--- a/app/templates/folha/index.html
++++ b/app/templates/folha/index.html
+@@ -15,7 +15,11 @@
+       <a id="folha-rescisao" href="{{ rescisao_url }}" class="hx-btn" style="font-size:11px;padding:4px 12px;"
+          onclick="if (window.abrirDrawer) { event.preventDefault(); window.abrirDrawer('Rescisão', this.href, 920); }">Rescisão</a>
+       {% url 'folha:index' as folha_url %}
+-      {% next_para 'ponto:fechamento' origem=folha_url as fechamento_url %}
++      {% if request.GET.empresa and not request.GET.mes and not request.GET.ano %}
++        {% next_para 'ponto:fechamento' origem=folha_url empresa=request.GET.empresa mes=mes_atual ano=ano_atual as fechamento_url %}
++      {% else %}
++        {% next_para 'ponto:fechamento' origem=folha_url as fechamento_url %}
++      {% endif %}
+       <a id="btn-fechamento-nav" href="{{ fechamento_url }}" class="hx-btn" style="font-size:11px;padding:4px 12px;">Fechamento</a>
+       <button type="button" class="hx-btn hx-btn-primary" style="font-size:11px;padding:4px 12px;"
+               onclick="folhaAbrirRaiox()">🔎 Raio-X</button>
+```
+
+**s7_02 · Manter o período depois de limpar a empresa.** A ida passa a levar `empresa=` e o período exibido depois da limpeza. `app/core/tests/test_setas_voltar_origem.py:206`
+
+```diff
+--- a/app/templates/folha/index.html
++++ b/app/templates/folha/index.html
+@@ -36,10 +36,12 @@
+     var b=document.getElementById('btn-fechamento-nav');
+     if(!b) return;
+     var hrefInicial=b.href;
++    var periodoEscolhido=false;
+     b.addEventListener('click', function(){
+       var v=folhaSel();
+       var url=new URL(hrefInicial);
+-      if(v.e){
++      if(v.e) periodoEscolhido=true;
++      if(periodoEscolhido){
+         url.searchParams.set('empresa', v.e);
+         url.searchParams.set('mes', v.m);
+         url.searchParams.set('ano', v.a);
+```
+
+**s7_03 · Empresa e meio período no GET criam recorte híbrido no `href`.** Os casos de mês solto e ano solto com empresa passam a produzir query de ida. `app/core/tests/test_setas_voltar_origem.py:149`
+
+```diff
+--- a/app/templates/folha/index.html
++++ b/app/templates/folha/index.html
+@@ -15,7 +15,13 @@
+       <a id="folha-rescisao" href="{{ res
+
+[truncado em 20000 de 26605 caracteres]
+
+## 17/12 13:10 · sessao e07ba462ad8f · WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 5 | proximo: provar o zero contra a cobertura gravada e alinhar os meses da foto entre as duas ações do painel | onde: app/escala/services/fase_na_tela.py:241, app/colaboradores/services/vinculo.py:181
+
+## BLOQUEIO
+
+1. **O zero ainda pode esconder um plantão criado pelo Salvar.** Cenário deduzido da árvore. Em 20/10, considere um único 12x36 ativo, com início em 10/10, fim em 15/10 e âncora em 12/10, sem células, fotos ou calendário padrão. A árvore admite um ativo com fim preenchido. Se o usuário declarar `D = âncora = 10/10`, o lote do ativo projeta plantão em 16/10 pela paridade, embora o juiz de cobertura diga que o vínculo terminou em 15/10. A proposta tem a mesma paridade, a diferença dá zero e a tela afirma que nenhum dia muda. O POST encontra o vínculo pela data de início, escolhe `atualizar` porque a âncora mudou, limpa `data_fim` e, em competência aberta, pode gravar 16/10 como plantão. As três novas guardas passam nesse cenário. A diferença de cobertura já existia na grade da main. A afirmação categórica de zero entrou nesta obra e o bloqueio 2 da c5 continua por esse caminho. Ocorrência em produção [nao verificado]. `app/colaboradores/services/vinculo.py:119`, `app/colaboradores/services/vinculo.py:136`, `app/colaboradores/services/vinculo.py:293`, `app/colaboradores/services/vinculo.py:344`, `app/colaboradores/services/vinculo.py:738`, `app/escala/alimentacao.py:213`, `app/escala/models.py:1431`, `app/escala/services/fase_na_tela.py:202`, `app/escala/services/fase_na_tela.py:240`, `app/colaboradores/views_fase.py:118`, `app/ponto/portas/celula.py:337`
+
+2. **A c6 separou os meses da foto entre dois caminhos do mesmo painel.** Às 22h de 31/12 em São Paulo, com o processo em 01/01 UTC, o bloco «Folgas do calendário padrão» mostra janeiro e fevereiro. **Salvar folgas** com a caixa vazia materializa o padrão nesses dois meses. **Salvar** uma nova vigência do mesmo tipo, quando herda esse padrão, materializa dezembro e janeiro. Na c5, os dois escritores usavam a data do processo. O novo teste prova dezembro e janeiro para a cópia isolada. Ele não confronta os meses que o painel mostra nem o que o outro botão grava. Fuso do processo em produção [nao verificado]. `app/colaboradores/views.py:238`, `app/colaboradores/views.py:251`, `app/colaboradores/views.py:288`, `app/colaboradores/views.py:310`, `app/templates/colaboradores/partials/painel_vinculo.html:205`, `app/colaboradores/services/vinculo.py:175`, `app/colaboradores/services/vinculo.py:181`, `app/colaboradores/services/vinculo.py:319`, `app/colaboradores/tests/test_fase_12x36_tela.py:431`
+
+## FILA
+
+1. **Exportada, célula editada e foto de folgas.** Nos três rádios, de D em diante, grade e furos mostram a fase aritmética proposta. O vínculo pode ser gravado e a regeneração pular dias por TXT vigente ou holerite publicado, preservar uma célula editada e seguir a foto de folgas nos dias regeneráveis. A contagem de dias barrados sai depois do clique. O selo O207 comprova o caso exportado com a célula preservada. Essa diferença da projeção já vinha da base. `app/escala/services/fase_na_tela.py:223`, `app/escala/services/fase_na_tela.py:236`, `app/folha/export.py:709`, `app/ponto/portas/celula.py:332`, `app/escala/models.py:1438`, `app/colaboradores/services/vinculo.py:347`, `app/colaboradores/tests/test_o207_vinculo_inicio_declarado.py:330`
+
+2. **Outras recusas, ausência de ativo e histórico.** A antecipação cobre o piso do tipo proposto 12x36. Permissão de edição, posto, desligamento e âncora ainda podem barrar o POST. Sem ativo, o GET pode propor criação e omite o zero. A grade anterior a D fica sem plantões se faltar o ativo, mesmo quando havia um encerrado. Com ativo, a grade e os furos também podem consultar o vínculo errado para dias históricos. `app/colaboradores/views.py:425`, `app/colaboradores/services/vinculo.py:92`, `app/colaboradores/services/vinculo.py:109`, `app/colaboradores/services/vinculo.py:144`, `app/colaboradores/views_fase.py:47`, `app/escala/services/fase_na_tela.py:185`, `app/escala/services/fase_na_tela.py:228`, `app/escala/services/fase_na_tela.py:240`
+
+3. **O botão chega ao drawer, mas o POST ainda depende da linha da lista.** Em página sem `#row-<cid>`, o HTMX emite `htmx:targetError` antes do envio. O alvo do POST já era esse na base. O smoke antigo nas duas cascas exercita a caixa de folgas. Swap e submit de escala no navegador em todos os carregadores [nao verificado]. `app/templates/colaboradores/partials/painel_vinculo.html:136`, `app/templates/colaboradores/partials/vinculo_row.html:2`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`, `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:363`
+
+4. **Tipo proposto fora do 12x36.** O 24x48 continua com `% 2` na projeção e `% 3` no vínculo. Tem os três rádios, sem o novo resumo, piso antecipado, zero e legenda. Ciclo sem fase devolve Salvar e deixa D editável, com o piso no POST. Se apenas o vínculo atual for de outro tipo e a proposta for 12x36, a grade usa o previsto atual antes de D e cala o zero pela diferença de tipo. Quantidade atual de vínculos 24x48 em produção [nao verificado]. `app/escala/services/fase_na_tela.py:20`, `app/escala/services/propositor.py:218`, `app/escala/models.py:1432`, `app/colaboradores/views_fase.py:52`, `app/colaboradores/views_fase.py:98`, `app/escala/services/fase_na_tela.py:240`, `app/templates/colaboradores/partials/_fase_12x36.html:55`
+
+5. **Leituras independentes do relógio dentro do ato.** Piso, validação da âncora, executor e cópia da foto ainda leem o relógio em momentos distintos. Um POST que atravessa a meia-noite local pode usar duas datas civis no mesmo ato. Essas leituras já existiam e estão no inventário da L-128. No editor de tipo, a view usa a data local e a borda de «hoje» da grade ainda usa a data do processo. `app/colaboradores/services/vinculo.py:88`, `app/colaboradores/services/vinculo.py:151`, `app/colaboradores/services/vinculo.py:181`, `app/colaboradores/services/vinculo.py:213`, `app/escala/models.py:1104`, `app/ponto/tests/test_cadastro_futuro_c5e.py:328`, `app/docs/PLANO-PADROES.md:97`, `app/colaboradores/views_fase.py:146`, `app/escala/services/fase_na_tela.py:282`
+
+## Contratos conferidos
+
+- **Quem escreve e lê.** O painel inicial preenche D e âncora com o cadastro. O GET lê `data_inicio` para limitar a marcação e devolve a proposta. **Mudança** envia a vigência inferida das batidas, limitada a hoje, com a âncora marcada. **Vínculo** envia o início da vigência que cobre o plantão contraditório, com a mesma âncora. Sem vigência cobrindo o dia, tenta o menor início cadastrado e por fim usa D da mudança. **Declarada** envia a data informada nos dois campos. O parcial coloca D no `input` do formulário e a âncora no campo oculto. O juiz do POST lê ambos. O executor grava D na criação e a âncora explícita em `data_ancora_colaborador` na criação ou atualização. A vigência limita a cobertura do dia e a âncora calibra o ciclo. `app/templates/colaboradores/partials/painel_vinculo.html:155`, `app/templates/colaboradores/partials/painel_vinculo.html:167`, `app/colaboradores/views_fase.py:56`, `app/colaboradores/views_fase.py:69`, `app/colaboradores/views_fase.py:83`, `app/escala/services/fase_na_tela.py:157`, `app/templates/colaboradores/partials/_fase_12x36.html:19`, `app/templates/colaboradores/partials/_fase_12x36.html:54`, `app/colaboradores/services/vinculo.py:79`, `app/colaboradores/services/vinculo.py:299`, `app/colaboradores/services/vinculo.py:306`, `app/escala/alimentacao.py:222`, `app/escala/models.py:1431`
+
+- **Piso, recusa e zero.** GET e POST chamam o mesmo cálculo do início da janela anterior pelo corte da empresa e o mesmo formatador de recusa. A ordem continua parse → piso → posto → desligamento → escolha da ação → validação de âncora. O `<` é estrito, a igualdade passa pelo piso e a mensagem é a mesma. A data usada pode mudar a decisão na virada. `calendario_de_fase` produz `dias_que_mudam` pela diferença simétrica dos conjuntos, com as guardas de ativo, tipo, D, foto, cópia e reaproveitamento. A view lê o valor só da opção selecionada e dá prioridade ao aviso de mês anterior a D. Uma recusa pelo piso conserva D, grade e furos hipotéticos e remove o Salvar do fragmento. `app/ponto/janelas.py:62`, `app/ponto/janelas.py:78`, `app/colaboradores/services/vinculo.py:53`, `app/colaboradores/services/vinculo.py:72`, `app/colaboradores/services/vinculo.py:79`, `app/colaboradores/services/vinculo.py:118`, `app/colaboradores/services/vinculo.py:144`, `app/escala/services/fase_na_tela.py:237`, `app/colaboradores/views_fase.py:104`, `app/templates/colaboradores/partials/_salvar_vinculo.html:1`
+
+- **Relógio do piso, bloqueio 1 da c5.** Corrigido para GET e POST no mesmo instante e fuso Django. Com corte 15 e D em 14/09, às 22h locais de 14/10 o processo UTC já está em 15/10, mas o piso agora é **15/08 nos dois lados**. À 1h local de 15/10, o piso é **15/09 nos dois lados**. A primeira metade do teste prova chegada a `no_op`. A segunda prova recusa no POST, mensagem igual à do GET e executor sem chamada. O caso dos meses da foto é o bloqueio 2 deste laudo. `app/config/settings/base.py:94`, `app/ponto/janelas.py:36`, `app/ponto/janelas.py:78`, `app/colaboradores/views_fase.py:56`, `app/colaboradores/views_fase.py:106`, `app/colaboradores/services/vinculo.py:88`, `app/colaboradores/tests/test_fase_12x36_tela.py:392`, `x_9_red.txt:2`
+
+- **Lote e leitura diária.** Para a mesma instância e uma janela completa, ambos leem primeiro `CelulaDia`. Com foto no mês, uma referência do próprio mês está a até 30 dias. As vizinhas podem vencer, inclusive 30/09 para 01/10, 01/11 para 31/10 e nos dois saltos janeiro–março. A 31 dias, uma vizinha já perde para alguma referência do próprio mês. O desempate escolhe a mais antiga. Sem foto no mês, só a foto vizinha não decide. Vale a âncora quando válida. O contraexemplo é trocar o vínculo consultado. Em 03/10, sem célula, o encerrado de 01 a 09/10 ancorado em 01/10 dá plantão. O lote do ativo desde 10/10, ancorado nos pares, dá folga. O teste confirma o dono histórico isoladamente. `app/escala/services/fase_na_tela.py:185`, `app/escala/alimentacao.py:83`, `app/escala/alimentacao.py:297`, `app/escala/models.py:1226`, `app/escala/models.py:1422`, `app/escala/models.py:1493`, `app/colaboradores/tests/test_fase_12x36_tela.py:498`, `app/colaboradores/tests/test_fase_12x36_tela.py:516`
+
+- **Feriado, bloqueio 3 da c5.** Corrigido. O lote passa o conjunto do município do posto do vínculo para a instância original. No 5x2, em dia em que o ciclo trabalharia, sem célula e com `trabalha_em_feriado=False`, o feriado vira folga. Com `True`, vale o ciclo. Célula gravada `True` ou `False` vence nos dois caminhos. O 12x36 está fora dos ciclos elegíveis. Para os chamadores sem `feriados=`, o default `None` continua consultando o dia com o mesmo predicado e lugar. Um conjunto vazio fornecido representa ausência já apurada. `app/escala/models.py:31`, `app/escala/models.py:1208`, `app/escala/models.py:1233`, `app/escala/models.py:1508`, `app/escala/models.py:1515`, `app/escala/models.py:1540`, `app/escala/services/fase_na_tela.py:198`, `app/core/feriados.py:101`, `app/core/feriados.py:124`
+
+- **Consultas por GET de fase.** Contra a c5, **+1** quando a proposta é 12x36 e o ativo também é 12x36 sem foto no mês, para buscar outros inícios. **+0** nos demais casos. O lote compartilhado tem zero consultas sem ativo. Com ativo, são duas consultas, de células e folgas, mais uma de feriados se o ativo for elegível **ou** uma de outros inícios nas condições acima. Contra a main, a variação líquida depende dos dias antes de D em cada opção, que antes eram consultados dia a dia na grade. A janela de furos continua com as leituras diárias. SQL total e latência medidos [nao verificado]. `app/colaboradores/views_fase.py:46`, `app/colaboradores/views_fase.py:98`, `app/escala/services/fase_na_tela.py:185`, `app/escala/services/fase_na_tela.py:223`, `app/escala/alimentacao.py:75`, `app/escala/alimentacao.py:94`, `app/core/feriados.py:27`
+
+- **Botão, Enter e dependências.** Lista e drawer chegam ao mesmo painel, também usado por Retrato, Retenção e Tarefa do Dia. As duas cascas web incluem o drawer. Por painel montado, o HTML inicial traz um Salvar de escala. A recusa devolve o alvo OOB vazio. Aceite ou ciclo sem fase devolve um botão com o mesmo `onclick` de trilha. Com o alvo vazio aplicado, o formulário fica sem submit de escala e tem múltiplos campos que bloqueiam o Enter implícito. Um POST que chegue com D abaixo do piso é recusado mesmo sem `modo`, que assume `direto`. O selo antigo de um botão segue aplicável. O teste da frase «Rejulga todos os dias» passou a selecionar vínculo aceito. O editor de tipo compartilha a grade sem receber a legenda, e a API nativa segue caminho próprio. Enter, swap e cliente nativo em execução [nao verificado]. `app/templates/colaboradores/vincular.html:145`, `app/templates/core/_drawer_generico.html:26`, `app/templates/base.html:399`, `app/templates/base_app.html:154`, `app/folha/retrato_folha.py:1003`, `app/folha/portas_retencao.py:38`, `app/chamados/services/tarefa_do_dia.py:941`, `app/templates/colaboradores/partials/painel_vinculo.html:142`, `app/templates/colaboradores/partials/painel_vinculo.html:167`, `app/templates/colaboradores/partials/_fase_12x36.html:60`, `app/templates/colaboradores/partials/_salvar_vinculo.html:1`, `app/colaboradores/services/vinculo.py:86`, `app/colaboradores/tests/test_o207_vinculo_inicio_declarado.py:236`, `app/colaboradores/tests/test_fase_12x36_tela.py:144`, `app/colaboradores/tests/test_fase_12x36_tela.py:224`, `app/templates/colaboradores/partials/_fase_ciclo.html:4`, `app/api/views.py:888`
+
+## Selos e leis de UI
+
+- **O que mordeu.** O anexo registra **1.819 testes verdes** na candidata. `m01–m02` pegam a volta ao relógio do processo no piso e na foto. `m03–m06` pegam a retirada das guardas de foto, cópia e reaproveitamento e a supressão geral do zero. Isso fecha o contraexemplo do calendário padrão da c5. `m07–m09` pegam feriado ignorado e precedência de célula `True` e `False`. `m10–m13` pegam perda de margem nas duas pontas. `m14–m15` pegam retirada do limite de início e da igualdade de tipo. Os nomes das falhas batem com as asserções da árvore. Patch executável e traceback completo por mutante [nao verificado]. `x_9_red.txt:1`, `x_9_red.txt:2`, `x_9_red.txt:6`, `x_9_red.txt:17`, `x_9_red.txt:24`, `x_9_red.txt:34`, `app/colaboradores/tests/test_fase_12x36_tela.py:546`, `app/colaboradores/tests/test_fase_12x36_tela.py:617`
+
+- **O que falta selar.** Os testes de `hoje` obrigatório, igualdade no piso, D e âncora por rádio, conjuntos com totais iguais, mês anterior, legenda e HTML do botão têm asserções específicas. Vermelho isolado para cada uma delas [nao verificado]. Os falsos reaproveitam o ativo em consultas diferentes, substituem o executor no teste de virada, testam a foto por chamadas e usam posto sem município na prova de feriado. Faltam dois mutantes com percurso completo. Um deve ignorar `data_fim` na comparação do zero e ser derrubado por **GET → POST → célula ou cobertura recarregada**. O outro deve deixar um dos caminhos da foto no relógio do processo e ser derrubado pela comparação entre **meses renderizados e meses materializados** na virada. Também faltam município do vínculo diferente do município do cadastro e swap seguido de submit real. O selo geral de relógio aceita a presença textual de `freeze_time` no arquivo inteiro. `app/colaboradores/tests/test_fase_12x36_tela.py:293`, `app/colaboradores/tests/test_fase_12x36_tela.py:355`, `app/colaboradores/tests/test_fase_12x36_tela.py:392`, `app/colaboradores/tests/test_fase_12x36_tela.py:431`, `app/colaboradores/tests/test_fase_12x36_tela.py:447`, `app/colaboradores/tests/test_fase_12x36_tela.py:594`, `app/colaboradores/tests/test_fase_12x36_tela.py:630`, `app/colaboradores/tests/test_fase_12x36_tela.py:671`, `app/core/tests/test_selo_teste_sem_relogio.py:28`
+
+- **Classes de reprovação.** Piso e feriado têm juiz compartilhado. O POST continua delegando a escrita ao executor e os campos conservam seus papéis. A derivação paralela que ainda bloqueia é comparar paridade sem cobertura antes de afirmar zero, atingindo L1 e L2. L4 funciona para a recusa pelo piso após o swap. No HTML inicial e nas demais recusas persistem os limites da fila. Os novos textos de estado saem da view e a legenda fica no componente, conforme L7. A confirmação permanece inline, conforme L8. L5 depende da latência real [nao verificado]. `app/docs/LEIS-UI.md:12`, `app/docs/LEIS-UI.md:23`, `app/docs/LEIS-UI.md:39`, `app/docs/LEIS-UI.md:56`, `app/docs/LEIS-UI.md:77`, `app/docs/LEIS-UI.md:87`, `app/colaboradores/views.py:454`, `app/colaboradores/views_fase.py:109`, `app/escala/services/fase_na_tela.py:240`, `app/templates/colaboradores/partials/_calendario_fase.html:24`, `app/templates/colaboradores/partials/_salvar_vinculo.html:1`
+
+O dado fornecido relata **360 pessoas em 12x36, 83 candidatas anteriores à janela corrente e 63 abaixo do piso**. Entre as 20 restantes, aceite efetivo, célula regenerável e efeito em valores [nao verificado]. A conferência foi estática, em série e só por leitura. Hash via Git, execução local da suíte e navegador [nao verificado]. `x_1_medidas.txt:3`, conforme citado no laudo c5. [nao verificado]
 
 ## 17/12 13:03 · sessao d5be07924f18 · FILA-LIVRE · leitura · origem=Code
 
@@ -1416,511 +1903,4 @@ Os seis patches têm três linhas de contexto de cada lado e passaram em `git ap
 
 O bloqueio de entrega de `x_6` está fechado. O recorte registra 118 testes com `rc=0` na candidata. Reexecução local da suíte, identidade Git da cópia pelo hash e comportamento em produção ficam [nao verificado]. `x_6_laudo_s3.txt:1–3`, `x_2_brief.txt:26–32`, `x_3_brief_s2.txt:22–26`, `x_5_patches_red.txt:1–71`, `x_9_red.txt:1`. [nao verificado]
 
-## 17/12 12:05 · sessao 600e5cb5d629 · FILA-LIVRE · leitura · origem=Code
-
-RESUMO: achado | sondas 4 | proximo: medir na sombra antes de abrir vaga | onde: app/chamados/management/commands/backfill_fio_morto_e4b.py:94
-
-A cópia está no diretório do hash informado. A identidade do commit, a execução das sondas na sombra e a existência de dinheiro errado já exportado ficam [nao verificado]. A entrada pede colaboradores e dias afetados. Abaixo de 10 colaboradores e sem dinheiro errado já exportado, a saída é cadastro ou lista ao DP. O BACKLOG já registra o mapa de furos como obra, com `~750` consultas adicionais ainda por medir. `CLAUDE.md:233–238` · `app/docs/BACKLOG.md:1186`
-
-### 1. BACKFILL-ATO-DO-DIA-REABRIR
-
-**Confirmado.** `ato_do_dia` lê a tarefa no `agora` da rodada, mas chama a porta de reabertura só com `hoje`. Põe toda resposta diferente de `None` em `reabrir_credor`, inclusive recusa, e monta esse plano sem consultar a oferta de Responder da mesma pergunta. O executor também omite `agora`. A porta usa esse argumento na leitura composta e no juízo de vitalidade. As 911 ofertas de Responder e as 716 recusas registradas no BACKLOG ainda não dão o total de pessoas nem de dias-pessoa [nao verificado]. `app/chamados/management/commands/backfill_fio_morto_e4b.py:85–117,213–226` · `app/chamados/services/disputa_emissao.py:1961–1988,2021–2023` · `app/chamados/services/tarefa_do_dia.py:808–835` · `app/docs/BACKLOG.md:786`
-
-**Em voo.** O x_2 lista o comando em **API-RETIDOS-ROTULO** e **FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO**. Também lista a tarefa na primeira e a porta de reabertura em **FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO** e **DESLIGADO-PORTA-DO-CHAMADO**. O BACKLOG registra API-RETIDOS-ROTULO como fechada, com a parte do backfill sem pouso. A reserva efetiva desse arquivo pela API fica [nao verificado]. `x_2_em_voo.md:17–19,46–60,101–109` · `app/docs/BACKLOG.md:809`
-
-**Universo da sonda.** Alvos do plano de `--aplicar` na competência corrente de cada empresa visível, usando a guarda, o censo e o complemento do comando. Conta dias-pessoa com pelo menos uma pergunta que seria reaberta e que tem Responder no app, recusas do plano e divergências ao passar o instante da rodada. `bloqueados_no_plano` conta dias barrados antes do executor. `app/chamados/management/commands/backfill_fio_morto_e4b.py:79–82,241–285,386–399,407–448` · `app/chamados/services/tarefa_do_dia.py:672–684,814–815`
-
-BACKFILL-ATO-DO-DIA-REABRIR
-```python
-import logging
-import signal
-from collections import Counter, defaultdict
-from datetime import date
-from unittest.mock import patch
-
-from django.db import connection, transaction
-from django.utils import timezone
-from chamados.management.commands import backfill_fio_morto_e4b as B
-from chamados.services import disputa_emissao as D, tarefa_do_dia as T
-from chamados.services.vigia_fio import PAPEL_LISTA_SEM_RESPOSTA
-from colaboradores.models import Colaborador
-from colaboradores.queries import empresas_visiveis
-from ponto.janelas import janela_atual
-from ponto.services.fechamento import empresas_com_competencia_guardada
-
-class Prazo(BaseException):
-    pass
-
-def expirar(*_):
-    raise Prazo()
-
-n = Counter(consultas=0, erros_sql=0, erros_caso=0, erros_universo=0, prazo=0)
-pares = defaultdict(set)
-
-def contar(execute, sql, params, many, context):
-    if sql.lstrip().upper().startswith(("SAVEPOINT ", "RELEASE ", "ROLLBACK TO ")):
-        return execute(sql, params, many, context)
-    n["consultas"] += 1
-    try:
-        return execute(sql, params, many, context)
-    except Exception:
-        n["erros_sql"] += 1
-        raise
-
-def medir_dia(colab, dia, papel, agora, hoje):
-    julgar_porta = T._portas_da_tarefa
-    reabrir = D.reabrir_credor_de_pergunta_viva
-    tarefas, respostas = {}, {}
-
-    def ler_porta(saida, alimentacao, *args, **kw):
-        julgar_porta(saida, alimentacao, *args, **kw)
-        tarefas[saida["colaborador_id"], saida["dia_do_turno"]] = (
-            saida, kw["pendentes_app"]
-        )
-
-    def ler_reabertura(pergunta, **kw):
-        resposta = reabrir(pergunta, **kw)
-        respostas[pergunta.pk] = resposta, reabrir(pergunta, **dict(kw, agora=agora))
-        return resposta
-
-    with patch.object(T, "_portas_da_tarefa", ler_porta), \
-         patch.object(D, "reabrir_credor_de_pergunta_viva", ler_reabertura):
-        _, pids, _ = B.ato_do_dia(colab, dia, agora, hoje=hoje, pela_guarda=True)
-
-    tarefa, pendentes = tarefas[colab.pk, dia]
-    porta = T.porta_da_tarefa(tarefa) or {}
-    planejadas = set(pids.get("reabrir_credor", ()))
-    com_responder = {
-        i["pergunta_id"] for i in tarefa["instancias"]
-        if i["pergunta_id"] in pendentes
-        and any(a["acao"] == T.RESPONDER and a["de"] == T.COLABORADOR for a in i["acoes"])
-    } if porta.get("rota") == "porta_app" else set()
-    bloqueado = bool(pids.get("limbo") or pids.get("bang")
-                     or papel == PAPEL_LISTA_SEM_RESPOSTA)
-    recusas = sum((respostas[p][0] or "").startswith("recusa:") for p in planejadas)
-    reabriria = any(respostas[p][0] == "reabriria" for p in planejadas & com_responder)
-    return recusas, {
-        "medidos": True,
-        "tarefa_nao_sei": tarefa["nao_sei"],
-        "bloqueados_no_plano": bloqueado,
-        "recusa_no_plano": recusas > 0,
-        "reabriria_com_responder": reabriria and not bloqueado,
-        "diverge_com_agora": any(a != b for a, b in respostas.values()),
-    }
-
-anterior = signal.signal(signal.SIGALRM, expirar)
-nivel = logging.root.manager.disable
-logging.disable(logging.CRITICAL)
-signal.setitimer(signal.ITIMER_REAL, 1100)
-try:
-    agora = timezone.localtime()
-    hoje = agora.date()
-    with transaction.atomic(durable=True), connection.cursor() as cursor:
-        cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
-        cursor.execute("SET LOCAL statement_timeout = '30s'")
-        with connection.execute_wrapper(contar):
-            for empresa in empresas_visiveis():
-                falhas = n["erros_sql"]
-                try:
-                    with transaction.atomic():
-                        _, fim = janela_atual(hoje, empresa)
-                        comp = (fim.month, fim.year)
-                        if empresas_com_competencia_guardada(*comp, empresa_id=empresa.pk):
-                            n["empresas_guardadas"] += 1
-                            continue
-                        rel, linhas = B._alcance([empresa.pk], hoje, agora, competencia=comp)
-                        no_censo = {tuple(x[1:3]) for x in rel["alcance_dias"]}
-                        complemento = B._complemento_classe_e([empresa.pk], hoje, competencia=comp)
-                        linhas += [x for x in complemento if tuple(x[1:3]) not in no_censo]
-                        alvos = {(x[1], date.fromisoformat(x[2])): x[7] for x in linhas}
-                        colabs = Colaborador.objects.in_bulk({cid for cid, _ in alvos})
-                        if n["erros_sql"] != falhas:
-                            raise RuntimeError()
-                except Exception:
-                    n["erros_universo"] += 1
-                    continue
-                for (cid, dia), papel in sorted(alvos.items()):
-                    pares["universo"].add((cid, dia))
-                    falhas = n["erros_sql"]
-                    try:
-                        with transaction.atomic():
-                            recusas, resultado = medir_dia(colabs[cid], dia, papel, agora, hoje)
-                            if n["erros_sql"] != falhas:
-                                raise RuntimeError()
-                    except Exception:
-                        n["erros_caso"] += 1
-                        continue
-                    n["perguntas_recusadas"] += recusas
-                    for chave, vale in resultado.items():
-                        if vale:
-                            pares[chave].add((cid, dia))
-except Prazo:
-    n["prazo"] = 1
-except Exception:
-    n["erros_universo"] += 1
-finally:
-    signal.setitimer(signal.ITIMER_REAL, 0)
-    signal.signal(signal.SIGALRM, anterior)
-    logging.disable(nivel)
-
-for chave in ("universo", "medidos", "tarefa_nao_sei", "bloqueados_no_plano",
-              "recusa_no_plano", "reabriria_com_responder", "diverge_com_agora"):
-    n[chave + "_colaboradores"] = len({cid for cid, _ in pares[chave]})
-    n[chave + "_dias"] = len(pares[chave])
-print(dict(n))
-```
-
-### 2. ANEXO-ORFAO-REABRIR-SOB-ATOMIC / LOTE7-ATOMIC-ENGOLIR-SEM-SAVEPOINT
-
-**Confirmado o defeito transacional.** A reabertura salva dentro de `_ato_com_anexo`, a decisão roda sob `atomic` e a rejeição de ausências de férias também salva dentro de `atomic`. Os três caminhos chegam ao `post_save` que chama `_julgar_dias` sem `usando_savepoint`. Assim, uma falha SQL antes do isolamento interno do cartório pode abortar a transação do ato e ser capturada por `engolir`. O nome “anexo órfão” exige prova adicional. `_ato_com_anexo` já tenta apagar o arquivo recém-gravado se uma exceção escapar, e a existência de órfão real fica [nao verificado]. `app/ponto/services/ausencia.py:301–317,1132,1194–1198,1266,1484–1512,1669–1683` · `app/ponto/signals.py:97–114,179–183` · `app/ponto/services/cartorio.py:2397–2416` · `app/core/observ.py:86–91`
-
-**Em voo.** O receiver em `app/ponto/signals.py` está livre na lista fornecida. As portas chamadoras em `app/ponto/services/ausencia.py` cruzam **AVISO-ABONO-EM-DIA-TRABALHADO** e **FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO**, que também lista o cartório. `x_2_em_voo.md:1–250`, especialmente `x_2_em_voo.md:20–25,149–153`
-
-**Menor prova.** Leitura de linhas atuais não recupera o erro SQL de um ato desfeito. Em teste descartável com PostgreSQL, injetar um `SELECT 1/0` antes do primeiro isolamento do julgamento, fazer um ato por cada uma das três portas reais e conferir o estado persistido após sair do `atomic`. Na reabertura, usar um anexo novo e conferir também o storage. A incidência histórica exigiria o registro da falha correlacionado ao ato e aos respectivos dias-pessoa [nao verificado]. `app/ponto/signals.py:102–114,151–164,179–183` · `app/ponto/services/ausencia.py:286–317,1484–1512` · `app/core/observ.py:73–91`
-
-### 3. LOTE7-RELOGIO-LINHA-SEM-FIM
-
-**Confirmado o custo.** `_acordar_projecao` lê o relógio e pergunta pelo último fechamento derivado quando encontra insumo alterado com `data_fim=None`. Só depois chama `dias_da_ausencia`, que devolve um único dia para tipos sem alcance em aberto. O conjunto de dias sai certo nesse caso. `app/ponto/services/ausencia.py:180–189,215–233` · `app/ponto/turnos.py:2922–2935`
-
-**Em voo.** `ausencia.py` cruza **AVISO-ABONO-EM-DIA-TRABALHADO** e **FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO**. O juiz de alcance em `turnos.py` cruza **ACORDA-NA-PORTA-USO**. `x_2_em_voo.md:4–5,20–25,149–153`
-
-**Universo da sonda.** Ausências sem fim explícito iniciadas nos últimos 45 dias, incluindo hoje, em empresas visíveis. A sonda usa o insumo real da folha, testa o alcance pelo juiz real e simula a retirada de uma linha por vez. Executa `_acordar_projecao` e o teto real. Intercepta só a escrita final, registrando o intervalo que receberia a invalidação. As consultas do teto são as dispensáveis nessa simulação de uma linha, e a frequência de atos reais fica [nao verificado]. `app/ponto/services/ausencia.py:164–189,215–233,1283–1286,1693–1695`
-
-LOTE7-RELOGIO-LINHA-SEM-FIM
-```python
-import logging
-import signal
-from collections import Counter
-from datetime import timedelta
-from unittest.mock import patch
-
-from django.db import connection, transaction
-from django.utils import timezone
-from colaboradores.queries import empresas_visiveis
-from ponto.models import Ausencia
-from ponto.services import ausencia as A, fechamento as F
-from ponto.turnos import dias_da_ausencia
-
-class Prazo(BaseException):
-    pass
-
-def expirar(*_):
-    raise Prazo()
-
-n = Counter(consultas=0, consultas_teto=0, erros_sql=0, erros_caso=0, erros_universo=0, prazo=0)
-medidos, afetados = set(), set()
-teto_real = A._teto_da_linha_aberta
-em_teto = False
-
-def contar(execute, sql, params, many, context):
-    if sql.lstrip().upper().startswith(("SAVEPOINT ", "RELEASE ", "ROLLBACK TO ")):
-        return execute(sql, params, many, context)
-    n["consultas"] += 1
-    n["consultas_teto"] += int(em_teto)
-    try:
-        return execute(sql, params, many, context)
-    except Exception:
-        n["erros_sql"] += 1
-        raise
-
-def teto(*args, **kw):
-    global em_teto
-    em_teto = True
-    try:
-        return teto_real(*args, **kw)
-    finally:
-        em_teto = False
-
-def medir(a):
-    insumo = A._insumo_da_folha([a.pk])
-    if a.pk not in insumo:
-        return False, False
-    tipo, dia, fim, *_ = insumo[a.pk]
-    if dias_da_ausencia(tipo, dia, fim, dia, dia + timedelta(days=1)) != [dia]:
-        return True, False
-    trechos = []
-
-    def observar(_colab, inicio, *, ate, motivo):
-        trechos.append((inicio, ate))
-        return 0
-
-    antes = n["consultas_teto"]
-    with patch.object(A, "_teto_da_linha_aberta", teto), \
-         patch.object(F, "invalidar_fechamento", observar):
-        A._acordar_projecao(a.colaborador, insumo, {}, motivo="sonda")
-    if trechos != [(dia, dia)]:
-        raise RuntimeError()
-    return True, n["consultas_teto"] > antes
-
-anterior = signal.signal(signal.SIGALRM, expirar)
-nivel = logging.root.manager.disable
-logging.disable(logging.CRITICAL)
-signal.setitimer(signal.ITIMER_REAL, 1100)
-try:
-    hoje = timezone.localdate()
-    with transaction.atomic(durable=True), connection.cursor() as cursor:
-        cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
-        cursor.execute("SET LOCAL statement_timeout = '20s'")
-        with connection.execute_wrapper(contar):
-            qs = Ausencia.objects.filter(
-                colaborador__empresa__in=empresas_visiveis(), data_fim__isnull=True,
-                data__range=(hoje - timedelta(days=44), hoje),
-            ).select_related("colaborador__empresa").order_by("pk")
-            for a in qs.iterator(chunk_size=200):
-                n["linhas_visitadas"] += 1
-                falhas = n["erros_sql"]
-                try:
-                    with transaction.atomic():
-                        entra_na_folha, custo = medir(a)
-                        if n["erros_sql"] != falhas:
-                            raise RuntimeError()
-                except Exception:
-                    n["erros_caso"] += 1
-                    continue
-                par = (a.colaborador_id, a.data)
-                if entra_na_folha:
-                    medidos.add(par)
-                if custo:
-                    afetados.add(par)
-                    n["linhas_afetadas"] += 1
-except Prazo:
-    n["prazo"] = 1
-except Exception:
-    n["erros_universo"] += 1
-finally:
-    signal.setitimer(signal.ITIMER_REAL, 0)
-    signal.signal(signal.SIGALRM, anterior)
-    logging.disable(nivel)
-
-n.update(colaboradores_medidos=len({c for c, _ in medidos}), dias_medidos=len(medidos),
-         colaboradores_afetados=len({c for c, _ in afetados}), dias_afetados=len(afetados))
-print(dict(n))
-```
-
-### 4. VETO-IMPRESSAO-NUNCA-BATEU
-
-**Confirmada a omissão no hash.** No ramo sem adesão, a impressão é montada sem veto e a igualdade com a impressão gravada bloqueia a lavra. O ramo normal passa o motivo do veto. Uma mudança só nesse insumo passa despercebida pela guarda do primeiro ramo. Mudança efetiva de veredito, cobrança ou valor exportado fica [nao verificado]. `app/ponto/services/cartorio.py:500–518,1417–1429,1474–1488,1498–1521,1549–1557,1631–1637`
-
-**Em voo.** `cartorio.py` cruza **FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO**. A régua consultada pelo juiz de veto está em **DESLIGADO-PORTA-DO-CHAMADO**. `x_2_em_voo.md:46–78,149–153` · `app/ponto/services/furos_vetados.py:30–47`
-
-**Universo da sonda.** Células dos 30 dias anteriores a hoje, em empresas visíveis, com carimbo e veredito gravado `nunca_bateu`, na competência que o juiz de entrega declara não entregue. Mede a exposição atual: a rodada comum pula, o controle forçado entra no ramo e acrescentar o veto atual aos mesmos argumentos muda o hash real. A menor prova histórica é um par de fotos do mesmo dia com mudança isolada de veto e os demais insumos preservados. Se a questão for o efeito no veredito, comparar também duas lavras reais em teste descartável, com competência aberta. `app/chamados/services/vigia_fio.py:839–860` · `app/ponto/services/cartorio.py:1474–1495,1513–1521,2397–2403,2488–2501`
-
-VETO-IMPRESSAO-NUNCA-BATEU
-```python
-import logging
-import signal
-from collections import Counter
-from datetime import timedelta
-from unittest.mock import patch
-
-from django.db import connection, transaction
-from django.utils import timezone
-from chamados.services.vigia_fio import competencia_do_dia_entregue
-from colaboradores.queries import empresas_visiveis
-from escala.models import CelulaDia
-from ponto.services import cartorio as C
-from ponto.services.furos_vetados import motivo_do_veto, vinculo_do_emissor
-
-class Prazo(BaseException):
-    pass
-
-def expirar(*_):
-    raise Prazo()
-
-n = Counter(consultas=0, erros_sql=0, erros_caso=0, erros_universo=0, prazo=0)
-medidos, expostos = set(), set()
-imprimir = C.impressao_insumos
-entregues = {}
-
-def contar(execute, sql, params, many, context):
-    if sql.lstrip().upper().startswith(("SAVEPOINT ", "RELEASE ", "ROLLBACK TO ")):
-        return execute(sql, params, many, context)
-    n["consultas"] += 1
-    try:
-        return execute(sql, params, many, context)
-    except Exception:
-        n["erros_sql"] += 1
-        raise
-
-def medir(cel, agora):
-    colab, dia = cel.colaborador, cel.data
-    if competencia_do_dia_entregue(dia, colab.empresa, memo=entregues) is not False:
-        return False, False
-    chamadas = []
-
-    def observar(*args, **kw):
-        imp = imprimir(*args, **kw)
-        chamadas.append((args, kw, imp))
-        return imp
-
-    with patch.object(C, "impressao_insumos", observar):
-        normal = C.julgar_celula(colab, dia, agora=agora, apply_=False)
-    if normal is None:
-        raise RuntimeError()
-    if not normal["pulados"] or normal["nunca_bateu"]:
-        return True, False
-    motivo = motivo_do_veto(colab, vinculo_do_emissor(colab, dia), dia)
-    if not motivo:
-        return True, False
-    controle = C.julgar_celula(colab, dia, agora=agora, apply_=False, forcar=True)
-    if controle is None:
-        raise RuntimeError()
-    if not controle["nunca_bateu"]:
-        return True, False
-    (args, kw, imp), = chamadas
-    return True, imprimir(*args, **dict(kw, veto=motivo)) != imp
-
-anterior = signal.signal(signal.SIGALRM, expirar)
-nivel = logging.root.manager.disable
-logging.disable(logging.CRITICAL)
-signal.setitimer(signal.ITIMER_REAL, 1100)
-try:
-    agora = timezone.now()
-    hoje = timezone.localdate(agora)
-    with transaction.atomic(durable=True), connection.cursor() as cursor:
-        cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
-        cursor.execute("SET LOCAL statement_timeout = '20s'")
-        with connection.execute_wrapper(contar):
-            qs = CelulaDia.objects.filter(
-                colaborador__empresa__in=empresas_visiveis(),
-                data__gte=hoje - timedelta(days=30), data__lt=hoje,
-                julgada_em__isnull=False, veredito="nunca_bateu",
-            ).select_related("colaborador__empresa").order_by("pk")
-            for cel in qs.iterator(chunk_size=200):
-                n["dias_visitados"] += 1
-                falhas = n["erros_sql"]
-                try:
-                    with transaction.atomic():
-                        medido, exposto = medir(cel, agora)
-                        if n["erros_sql"] != falhas:
-                            raise RuntimeError()
-                except Exception:
-                    n["erros_caso"] += 1
-                    continue
-                par = (cel.colaborador_id, cel.data)
-                if medido:
-                    medidos.add(par)
-                if exposto:
-                    expostos.add(par)
-except Prazo:
-    n["prazo"] = 1
-except Exception:
-    n["erros_universo"] += 1
-finally:
-    
-
-[truncado em 20000 de 27434 caracteres]
-
-## 17/12 12:03 · sessao d7d76912e3e4 · REGUA-DO-PERIODO · leitura · origem=Code
-
-RESUMO: achado | perguntas de lei 0 | proximo: abrir os REDs do Esmeril e preparar o pouso próprio do vigia | onde: app/docs/BACKLOG.md:1809
-
-## 1. Mapa
-
-- **Esmeril. Defeito confirmado.** `assinaturas_do_colab` resolve o vínculo em `fim`, fabrica o motor CCT na data `ini` com o tipo desse vínculo e entrega o mesmo vínculo à janela inteira. A1 sinaliza atraso ou saída antecipada acima de 180 minutos em pelo menos três datas distintas. A6 pega o maior grupo de períodos com HE de pelo menos 10 minutos, agrupados por `round(minutos_extra / 10)`, e exige três ocorrências. A6 pode repetir uma data. Ambos usam a data civil local da entrada para listar a ocorrência. Uma exceção do motor deixa A1 e A6 ausentes do retrato. `app/ponto/services/esmeril_espelho.py:165`, `app/ponto/services/esmeril_espelho.py:172`, `app/ponto/services/esmeril_espelho.py:178`.
-- **Quem lê A1 e A6.** O copiloto com pessoa calcula na hora. Para a frota, lê o agregado da lavra. O cron diário das 08:52, depois do cartório, roda `esmeril_espelho --apply` e grava os sinais no `MetricaSnapshot`, com cópia JSON para inspeção. A tela e o PDF **Cadastro x Realidade** leem a lavra, apresentam as assinaturas e suas contagens. A prévia de validação do DP mostra os códigos no bloco **sem marco**, quando há vínculo e a linha chega a esse ramo. O placar de operação lê o agregado pelo comando do Esmeril. `mensageria/nucleo/ferramentas.py:1043`, `app/api/views_mensageria.py:1808`, `app/config/crons.py:694`, `app/ponto/services/esmeril_espelho.py:323`, `app/ponto/services/esmeril_espelho.py:344`, `app/escala/views.py:526`, `app/escala/services/cadastro_realidade.py:1141`, `app/chamados/views_cobrar.py:386`, `app/chamados/services/validacao.py:1356`, `bin/placar_code.sh:381`.
-- **Efeitos do Esmeril.** A1 e A6 são sinais de `juiz`, guardados na foto. As duas rotas de pauta da supervisão selecionam assinaturas de cadastro. O cron das 09:05 está em DRY. No caminho de dinheiro da folga trabalhada, `so_escala=True` retorna A2/A8 antes do motor de A1/A6. Há um efeito indireto de tela: qualquer assinatura pode colocar a pessoa na foto e disparar o cálculo de uma proposta de escala. Aplicar a proposta exige um POST de gestor pela porta do vínculo. `app/ponto/services/esmeril_espelho.py:14`, `app/ponto/services/esmeril_espelho.py:107`, `app/ponto/services/esmeril_espelho.py:241`, `app/ponto/services/esmeril_espelho.py:383`, `app/ponto/services/pautas_do_esmeril.py:14`, `app/config/crons.py:695`, `app/escala/services/escala_certa.py:27`, `app/escala/views.py:495`, `app/escala/regua_defesa.py:283`.
-- **Vigia. Defeito confirmado nos dois lados da comparação.** Resolve o vínculo em `hoje`, usa `get_motor` com o tipo dele para toda a janela e reaproveita esse motor para parametrizar `turnos_via_autoridade`. Compara a soma dos minutos trabalhados em `periodos` e `periodos_ft` com a união da cobertura dos turnos fechados, descontados os intervalos reconhecidos. O cron de domingo às 08:35, após `reconciliar_vinculo`, encaminha o total e os 15 piores para `vigia_motor.log`. Acima do teto, o comando escreve o alerta e sai com **RC 2**, apesar da docstring antiga dizer 1. O placar lê o RC do envelope e marca `ALARME`. Esse RC não abre pauta de cron quebrado. O corpo do vigia só emite saída e código de retorno. Leitor do **total numérico** em tela, copiloto, lista DP ou no “cron de alertas” citado pela docstring [nao verificado]. `app/ponto/management/commands/vigiar_motor_autoridade.py:1`, `app/ponto/management/commands/vigiar_motor_autoridade.py:46`, `app/ponto/management/commands/vigiar_motor_autoridade.py:75`, `app/ponto/management/commands/vigiar_motor_autoridade.py:98`, `app/config/crons.py:643`, `bin/cron_run.sh:11`, `bin/cron_run.sh:27`, `app/core/management/commands/pipeline_placar.py:78`, `app/core/management/commands/pipeline_placar.py:132`.
-
-## 2. A porta existente
-
-**`apurar_por_fatia(colab, ini, fim, batidas, escalas, celulas, montar_motor, *, competencia=None, celulas_da_geometria=None, batidas_da_geometria=None, carregar_bordas_da_geometria=False)`**. É a extração do escritor que os dois leitores podem consumir em memória. A porta resolve os dias por vínculo, chama `montar_motor(esc, fatia_ini, fatia_fim)` e compõe o resultado. Entrega `dias_cobertos`, `regua_por_dia`, `regua_por_fatia`, `dia_da_jornada` no resultado e contexto por período FT. O `motor` devolvido é o da última fatia executada. `app/ponto/services/fechamento.py:85`, `app/ponto/services/fechamento.py:167`, `app/ponto/services/fechamento.py:201`, `app/ponto/services/fechamento.py:278`, `app/ponto/services/fechamento.py:413`, `app/ponto/services/fechamento.py:440`.
-
-- **Alimentação e custo.** Batidas, células e vínculos chegam carregados. A carga ordinária custa uma consulta de batidas, uma de células e uma de vínculos, com uma segunda se faltar geradora pedida em `mais=`. O mapa de células evita a consulta por dia dentro da fatia. Com `carregar_bordas_da_geometria=True`, a porta pode consultar as duas pontas externas sob demanda e memoriza o dono encontrado. Feriados, ausências e memos pertencem à montagem do chamador. `dias_falta` é **saída somada** e `datas_falta` é **saída concatenada**. Faltas por dia previsto exigem alimentar previsto e justificativas. O total de SQL e a duração dos dois leitores após a troca [nao verificado]. `app/ponto/turnos.py:3014`, `app/escala/alimentacao.py:54`, `app/escala/alimentacao.py:150`, `app/ponto/services/fechamento.py:120`, `app/ponto/services/fechamento.py:266`, `app/ponto/services/fechamento.py:335`, `app/ponto/motor_calculo_v2.py:2886`.
-- **Montagem pronta para espelho.** `autoridade_do_periodo(colaborador, ini, fim, *, competencia=None)` já chama a porta e carrega feriados pelo vínculo de cada dia, inclusive no dia de margem de cada lado, folgas, previstos, justificativas, ausências que suprimem previsto e abonos de dia inteiro. Alimenta `_previsto_min` e `_intervalo_desc_min` para a janela toda, com uma consulta de folgas e uma carga adicional de todos os vínculos por pessoa, fora do laço. Feriados e ausências têm cargas próprias, e `get_motor_cct` consulta o switch a cada montagem. O ramo do espelho sem nenhuma vigência também tem comportamento próprio. `app/ponto/services/espelho.py:1021`, `app/ponto/services/espelho.py:1070`, `app/ponto/services/espelho.py:1115`, `app/ponto/services/espelho.py:1140`, `app/ponto/services/espelho.py:1179`, `app/ponto/services/espelho.py:1212`, `app/ponto/services/efeito_ausencia.py:28`, `app/escala/alimentacao.py:83`, `app/core/regua_cct.py:442`.
-- **Encaixe proposto.** Os dois chamam `apurar_por_fatia` com a alimentação do próprio leitor. No Esmeril, a data da CCT passa a ser `fatia_ini`, com o vínculo da fatia e a cobertura de ausência inteira já usada pelo sinal. No vigia, fica `get_motor`, e a comparação usa os mesmos vínculos e a mesma geometria de cada lado, com consolidação por colaborador. Passar o motor final devolvido pela porta à janela inteira repetiria o defeito no lado da autoridade do vigia. `app/ponto/services/esmeril_espelho.py:167`, `app/ponto/services/espelho.py:1150`, `app/ponto/services/fechamento.py:201`, `app/ponto/services/fechamento.py:208`, `app/ponto/management/commands/vigiar_motor_autoridade.py:57`, `app/ponto/motor_calculo_v2.py:501`, `app/docs/BACKLOG.md:1809`.
-
-## 3. Censo fechado das chamadas na cópia
-
-| Classe | Resultado do censo |
-|---|---|
-| Escritor | `recalcular_fechamento_mes` chama a porta por vigência, com vínculo por fatia. O segundo `calcular_mes` do escritor é o ramo O85 sem vínculo, cuja soma fica restrita aos dias órfãos. `app/ponto/services/fechamento.py:413`, `app/ponto/services/fechamento.py:965`, `app/ponto/services/fechamento.py:1039`. |
-| Leitor de rotina | Os dois alvos são os chamadores que passam um vínculo para uma janela que pode ter mais de um. O espelho já fatia quando há vigência e só chama direto no ramo sem vigência. O PDF lê o espelho. O `folha/export.py` ainda escolhe um ciclo pelo fim da competência para eventos do TXT e está fora do recorte. Esse sítio lê o ciclo diretamente, sem chamada a `calcular_mes`. `app/ponto/services/esmeril_espelho.py:165`, `app/ponto/management/commands/vigiar_motor_autoridade.py:51`, `app/ponto/services/espelho.py:1212`, `app/relatorios/pdf_espelho.py:240`, `app/folha/export.py:341`, `app/folha/export.py:388`. |
-| Comando de obra | `diff_espelho_alimentacao` tem braços A/B com um vínculo, como controle do DIFF. Seu braço C amplia a lista usada na alimentação, mas `_motor` ainda faz uma chamada única com `esc`/`te`. `diff_extrato_parcial` reproduz o lado histórico, com a escala ativa, para comparar com `DiaPago`. São comandos por ato. `diff_reclassificar_partido`, `plano_b_no_dinheiro`, `folga_que_sumiu` e `desvio_o68b` instrumentam as chamadas do escritor. `app/ponto/management/commands/diff_espelho_alimentacao.py:41`, `app/ponto/management/commands/diff_espelho_alimentacao.py:107`, `app/relatorios/management/commands/diff_extrato_parcial.py:68`, `app/config/crons.py:1009`, `app/config/crons.py:1110`, `app/ponto/management/commands/diff_reclassificar_partido.py:139`, `app/ponto/management/commands/plano_b_no_dinheiro.py:80`, `app/ponto/management/commands/folga_que_sumiu.py:55`, `app/ponto/management/commands/desvio_o68b.py:79`. |
-| Teste | Há chamadas diretas com vínculo único em fixtures de motor, como a de virada e a de intermitente. O selo atual do Esmeril tem assertivas para A4/A8, e a bateria de herança já tem casos por fatia e de vínculo único. `app/ponto/tests/test_ramo2b_turno_que_cruza.py:213`, `app/ponto/tests/test_intermitente.py:44`, `app/ponto/tests/test_esmeril_espelho.py:48`, `app/ponto/tests/test_ramo2_heranca_vao.py:326`. |
-
-## 4. Contrato de entrada
-
-| | Esmeril | Vigia |
-|---|---|---|
-| Fonte, janela e unidade | Células e turnos do colaborador. Para A1/A6, batidas apuráveis com um dia de margem de cada lado e motor CCT. Janela da competência mais antiga ainda aberta com lastro de célula até ontem. Saída por **colaborador × assinatura**, em ocorrências e datas. `app/ponto/services/esmeril_espelho.py:38`, `app/ponto/services/esmeril_espelho.py:79`, `app/ponto/services/esmeril_espelho.py:101`, `app/ponto/services/esmeril_espelho.py:165`. | Batidas apuráveis de `hoje - --dias` até hoje, datas inclusivas. O padrão `31` alcança 32 datas civis. Motor de classe escolhida pelo vínculo, sem injeção CCT. Unidade do DIF é **minuto líquido por colaborador**, com classificação por classe do motor e um colaborador por entrada do total. `app/ponto/management/commands/vigiar_motor_autoridade.py:25`, `app/ponto/management/commands/vigiar_motor_autoridade.py:40`, `app/ponto/management/commands/vigiar_motor_autoridade.py:90`. |
-| Universo e exclusões atuais | Na frota, ativos em empresa ativa e em rollout, com login no formato exigido e vigência hoje, excluídos os isentos. A consulta individual passa direto ao serviço e não reaplica esse filtro de frota. A1/A6 exigem célula na janela e vínculo com tipo no fim. Não há filtro de intermitente. Um buraco interno não tem guarda de vínculo por dia no cálculo antigo. Quem já está desligado fica fora da varredura de frota. `app/colaboradores/queries.py:24`, `app/colaboradores/queries.py:50`, `app/ponto/services/esmeril_espelho.py:101`, `app/ponto/services/esmeril_espelho.py:165`, `app/ponto/services/esmeril_espelho.py:231`, `app/api/views_mensageria.py:1815`. | `situacao='ativo'` e `isento_ponto=False`, sem o filtro de rollout do Esmeril. Pula se no fim falta vínculo ou tipo, se o `tipo_ciclo` final é intermitente ou se faltam batidas. Quem já está desligado fica fora, mesmo se trabalhou no começo da janela. Buracos internos e intermitência histórica ficam sujeitos à escala final no cálculo atual. `app/ponto/management/commands/vigiar_motor_autoridade.py:40`, `app/ponto/management/commands/vigiar_motor_autoridade.py:46`, `app/ponto/management/commands/vigiar_motor_autoridade.py:58`. |
-| Escala da sonda | **538 medidos**, **122 colaboradores / 4.581 dias** com outro vínculo, **84 / 3.278** com outro tipo. `x_medida.txt:3`. | **497 medidos**, **41 colaboradores / 610 dias** com outro vínculo, **26 / 385** com outro tipo. `x_medida.txt:3`. |
-
-A fonte de batidas apuráveis exclui as retratadas e inclui as pendentes de DP. A sonda conta exposição à escolha de vínculo ou tipo. Delta real de A1/A6, novo total DIF e efeito monetário da troca [nao verificado]. `app/ponto/turnos.py:2992`, `x_medida.txt:3`.
-
-## 5. Matriz de REDs
-
-São casos para o construtor escrever pela regra antes da mudança, exercitando a entrada dos dois leitores. Execução e resultado dos novos REDs [nao verificado]. `app/docs/LEIS.md:138`, `app/docs/CORTES.md:52`.
-
-| Caso | Resposta da regra e assertiva do RED |
-|---|---|
-| **Troca no meio, tipos diferentes** | Cada jornada usa vínculo, tipo e marcos vigentes no seu dia. No Esmeril, apurar as duas fatias e só depois aplicar os limiares de recorrência à janela. No vigia, somar os minutos dos dois lados por colaborador após comparar a mesma cobertura por fatia. O RED precisa pegar o tipo final emprestado aos primeiros dias, inclusive se o contador agregado coincidir. `app/docs/BACKLOG.md:1809`, `app/ponto/services/fechamento.py:278`, `app/ponto/services/fechamento.py:413`, `app/ponto/services/esmeril_espelho.py:181`, `app/ponto/management/commands/vigiar_motor_autoridade.py:60`. |
-| **Troca no meio, mesmo tipo** | Dois vínculos com o mesmo tipo e fases diferentes continuam respondendo por seus próprios dias. Monte um dia que é trabalho na fase antiga e folga na nova. O RED confere o vínculo por identidade e preserva a classificação desse dia pela fase antiga, mesmo com a mesma classe de motor. `app/ponto/services/fechamento.py:237`, `app/ponto/services/fechamento.py:330`, `app/ponto/services/fechamento.py:358`, `app/ponto/motor_calculo_v2.py:2613`. |
-| **Turno cruza meia-noite na troca** | Pela L-085, `19:00–04:30` e `05:30–07:00`, com uma hora de pausa, dão **660 min na jornada iniciada na véspera**, uma vez. A volta da pausa fica nessa jornada mesmo se coincidir com o início do vínculo novo. O RED confere o dia publicado, a cobertura líquida do vigia e a ausência de duplicação nos períodos que alimentam A1/A6. `app/docs/LEIS.md:119`, `app/ponto/services/fechamento.py:350`, `app/ponto/tests/test_ramo2_heranca_vao.py:559`. |
-| **Buraco entre vínculos** | Um par isolado de duas horas dentro do buraco fica fora de A1/A6 e de ambos os lados da comparação do vigia. O dia fica fora de `dias_cobertos` e sem falta prevista criada pelos leitores. As **120 min** continuam no tratamento O85 do escritor, em `horas_trabalhadas`. O RED inclui batida no buraco para distinguir a regra de uma janela simplesmente vazia. `app/ponto/services/fechamento.py:213`, `app/ponto/services/fechamento.py:330`, `app/ponto/services/fechamento.py:979`. |
-| **Vínculo único** | Com vigência cobrindo a janela e a mesma alimentação, a composição de uma única fatia conserva A1/A6, minutos, DIF e RC. Um turno `08:00–17:00` com pausa `12:00–13:00` dá **480 min** em ambos os lados do vigia e **DIF 0**. Este é o controle de invariância da matriz. `app/ponto/services/fechamento.py:413`, `app/ponto/services/fechamento.py:421`, `app/ponto/management/commands/vigiar_motor_autoridade.py:65`, `app/ponto/management/commands/vigiar_motor_autoridade.py:75`, `app/ponto/tests/test_ramo2_heranca_vao.py:326`. |
-| **Uma fatia intermitente** | No Esmeril, a fatia usa `MotorIntermitente`. Trabalho realizado continua apurável sem virar folga trabalhada pela ausência de previsão. Para o vigia, a decisão técnica proposta preserva o filtro de entrada pelo vínculo final. Se ele for regular, a fatia intermitente anterior fica fora **dos dois lados** da comparação e a regular permanece. Se o vínculo final for intermitente, a pessoa segue fora da rodada. O RED cobre os dois sentidos. `app/ponto/services/esmeril_espelho.py:165`, `app/ponto/motor_calculo_v2.py:2613`, `app/ponto/motor_calculo_v2.py:3949`, `app/ponto/management/commands/vigiar_motor_autoridade.py:46`, `.claude/skills/paradas-e-avais/SKILL.md:40`. |
-
-## 6. Leis herdadas, pouso e teto [nao verificado]
-
-- **Forma da cura.** L-001/L-002 e LEI-AKITA mandam consumir a autoridade existente. L-099 põe a divergência estrutural no Code e o cadastro faltante na lista do admin. L-085/O85 respondem às bordas. L-095 protege a lavra de dinheiro e L-110/L-114 separam RED pela regra da medida de exposição. A obra é mão única pelo caminho `ponto/`, com motor em zona inviolável e `!` para tocar o gravado de exportada. `app/docs/LEIS.md:59`, `app/docs/LEIS.md:115`, `app/docs/LEIS.md:119`, `app/docs/LEIS.md:124`, `app/docs/LEIS.md:138`, `app/docs/LEIS.md:159`, `app/docs/CORTES.md:646`, `CLAUDE.md:118`, `CLAUDE.md:158`, `CLAUDE.md:189`.
-- **Vigia tem pouso próprio.** A linha da obra o classifica expressamente como instrumento. L-105 e o corte `RAIA-VERDE-POUSA` põem o produto primeiro e o instrumento em outro pouso. L-107 rege merge e deploy no mesmo ato. `app/docs/BACKLOG.md:1809`, `app/docs/LEIS.md:133`, `app/docs/LEIS.md:135`, `app/docs/CORTES.md:50`.
-- **Teto 20.** A cura abre com `--limiar-min=15` e `--max-dif=20`. O limite é **mais de 20 colaboradores** com **`abs(DIF) > 15 min`**. Os 41 da sonda contam vínculos divergentes e não respondem a esse alarme. Manter o limiar e o teto é a decisão técnica proposta. Se a medição pela função real trouxer motivo para recalibrar o instrumento, o Code decide o ajuste técnico com a medida registrada. Regra nova exige corte literal do Ronald. `app/ponto/management/commands/vigiar_motor_autoridade.py:28`, `app/ponto/management/commands/vigiar_motor_autoridade.py:90`, `x_medida.txt:3`, `.claude/skills/paradas-e-avais/SKILL.md:40`, `app/docs/LEIS.md:140`.
-
-## 7. Arquivos e obras em voo
-
-**Duas fatias, dois pousos.** A primeira toca `app/ponto/services/esmeril_espelho.py` e os REDs de A1/A6, aproveitando `app/ponto/tests/test_esmeril_espelho.py`. A segunda toca `app/ponto/management/commands/vigiar_motor_autoridade.py` e os REDs do comando. Os dois alvos diretos estão livres no mapa fornecido. A porta de fechamento é dependência de leitura e consta em **FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO**, **PAR-PELO-TURNO** e **PREVISTO-ZERADO-SEM-GUARDA**. O adaptador do espelho está em **HJ-071**. `folha/export.py` cruza **FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO** e sua pergunta de lei pertence ao recorte do TXT. A decisão de desenho deste dossiê é concentrar o diff nos consumidores e seus REDs. `app/ponto/services/esmeril_espelho.py:79`, `app/ponto/tests/test_esmeril_espelho.py:48`, `app/ponto/management/commands/vigiar_motor_autoridade.py:25`, `app/docs/BACKLOG.md:1809`, `x_arquivos_em_voo.md:1`, `x_arquivos_em_voo.md:137`, `x_arquivos_em_voo.md:157`, `x_arquivos_em_voo.md:164`, `x_arquivos_em_voo.md:206`, `x_arquivos_em_voo.md:224`.
-
-## 8. Perguntas de lei
-
-**0. Abre.** A autoridade da fatia, a jornada na virada, o buraco e o pouso têm resposta escrita. O encaixe do vigia e a manutenção do teto são decisões técnicas no recorte atual. A pergunta do TXT fica na linha que já a registra. `app/docs/LEIS.md:60`, `app/docs/LEIS.md:119`, `app/ponto/services/fechamento.py:979`, `app/docs/LEIS.md:133`, `CLAUDE.md:199`, `.claude/skills/paradas-e-avais/SKILL.md:40`, `app/docs/BACKLOG.md:1809`.
-
-## 9. Padrão
-
-`padrao=single source of truth / um juiz por pergunta`. O mesmo laço de vigências que serve ao escritor responde pela régua do período para os dois consumidores. Cada leitor mantém a finalidade da sua saída. **Zero juízes novos.** `app/docs/PLANO-PADROES.md:53`, `app/docs/LEIS.md:146`, `app/ponto/services/fechamento.py:182`, `app/ponto/services/fechamento.py:201`.
-
-O dossiê é de leitura estática. Hash Git da cópia, execução dos REDs e resultados pós-cura [nao verificado].
-
-## 17/12 12:01 · sessao 163fb964ac0f · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 1 | proximo: anexar os patches RED com três linhas de contexto | onde: x_3_brief_s2.txt:22
-
-**O bloqueio de código foi corrigido.** `m5` e `m6` registram os vermelhos pedidos em s2. O bloqueio de entrega continua: o recorte traz as saídas dos testes, e os patches unificados exigidos em s1 e s2 ficam [nao verificado]. `x_4_laudo_anterior.txt:3–4`, `x_2_brief.txt:26–32`, `x_3_brief_s2.txt:22–26`, `x_9_red.txt:16–25`. [nao verificado]
-
-### 1. O que a varredura colhe hoje
-
-Colhe as **16 causas distintas** do classificador. As constantes produzidas no parcial também aparecem no legado, então a igualdade com `TIPO_POR_CAUSA`, sozinha, passa mesmo se a coleta das atribuições locais for retirada. `app/folha/causas.py:13–19`, `app/folha/causas.py:70–115`, `app/folha/causas.py:148–162`, `app/folha/tests/test_retrato_folha_quadros.py:369–379`.
-
-| Forma | Sítios |
-|---|---|
-| Dicionário literal | `app/folha/causas.py:33` `indeterminado`, `app/folha/causas.py:36` `sem_furo`. |
-| Keyword com literal | `app/folha/causas.py:70` `sem_previsao_escala`, `:73` `sem_escala`, `:85` `orfa_isolada`, `:89` `indeterminado`, `:95` `realizado_zero`, `:98` `sem_furo`, `:102` `adesao_zero`, `:105` `escala_fase_nao_declarada`, `:112` `dias_trocados`, `:115` `falta_real`. |
-| Valores de `DA_REGUA` | `app/folha/causas.py:14` `escala_sem_folga_definida`, `:15` `escala_fase_deslocada`, `:16` `escala_horario_errado`, `:17` `escala_ciclo_errado`, `:18` `escala_intervalo_errado`, `:19` `escala_template_degenerado`. |
-| Atribuição local com ternário | `app/folha/causas.py:148` `sem_previsao_escala` e `sem_escala`. |
-| Atribuição local com literal | `app/folha/causas.py:152` `escala_fase_nao_declarada`, `:154` `indeterminado`, `:156` `orfa_isolada`, `:160` `sem_furo`, `:162` `indeterminado`. |
-| Repasses | `app/folha/causas.py:79` keyword com `DA_REGUA[cls]`, `:150` atribuição com `DA_REGUA[cls]`, `:183` dicionário com o nome `causa`. |
-
-Ficam fora da coleta a docstring, os textos de evidência, a comparação de `causa` e a condição `orfas` do ternário. A atribuição anotada é coberta com fonte sintética. `app/folha/causas.py:29–37`, `app/folha/causas.py:148`, `app/folha/causas.py:164–183`, `app/folha/tests/test_retrato_folha_quadros.py:327–329`.
-
-### 2. Isenções e outras portas
-
-- **As duas isenções são seguras na cópia.** O nome `causa` devolvido no dicionário vem dos ramos locais já colhidos. Os dois acessos a `DA_REGUA[cls]` têm guarda de pertinência e repassam os seis valores do literal. `app/folha/causas.py:13–19`, `app/folha/causas.py:77–80`, `app/folha/causas.py:147–162`, `app/folha/causas.py:183`.
-- **O fechamento persiste e a lista exibe.** O fechamento atribui ao atributo `causa_espelho` o retorno do classificador ou `None` em caso de exceção, com persistência por `save()` ou `update()`. A lista repassa o JSON na chave `'causa'`, e o template lê `r.causa.causa`. O selo deve cobrar os valores no classificador. `app/ponto/services/fechamento.py:1323–1328`, `app/ponto/services/fechamento.py:1370`, `app/ponto/services/fechamento.py:1386`, `app/ponto/services/fechamento.py:1413`, `app/ponto/services/fechamento_lista.py:126`, `app/templates/ponto/_fech_linha.html:29–31`.
-- **O retrato lê por tupla e escreve por chave.** Desempacota `(colaborador_id, causa_espelho)`, lê `.get('causa')`, grava por colaborador em `_out[_cid]` e usa o valor em `_tipo_cru`, que consulta `TIPO_POR_CAUSA`. As tuplas de previsto cego e faltas do dia e a chave `'causa'` do chamado de régua degenerada pertencem a outros diagnósticos, fora desse selo. `app/folha/retrato_folha.py:1171–1174`, `app/folha/retrato_folha.py:1254`, `app/folha/retrato_folha.py:425–427`, `app/escala/services/previsto_cego.py:114`, `app/escala/services/previsto_cego.py:236–253`, `app/ponto/services/faltas_de_hoje.py:67–70`, `app/escala/regua_defesa.py:72–76`.
-- **Fila 1.** Se o classificador passar a criar valores por atributo, desempacotamento ou escrita em chave, inclusive mutação de `DA_REGUA`, o filtro de alvos `ast.Name` pode deixar essa escrita passar. São formas fora do escopo de s2. `app/folha/tests/test_retrato_folha_quadros.py:259–269`, `x_3_brief_s2.txt:19–20`.
-
-### 3. Testes, ordem de visita e RED [nao verificado]
-
-| Teste ou regra | O que o recorte e o código demonstram | [nao verificado]
-|---|---|
-| Atribuição simples e anotada | `m6` derruba o teste de `nova_simples`. `m2` derruba o de `nova_anotada` e o caso anotado de valor desconhecido. `app/folha/tests/test_retrato_folha_quadros.py:324–329`, `app/folha/tests/test_retrato_folha_quadros.py:353–358`, `x_9_red.txt:6–8`, `x_9_red.txt:19–25`. |
-| Duas pontas e exclusão da condição | `m1` derruba a coleta da segunda ponta e as duas variantes do teste aninhado, que exige as três pontas. `m5` derruba as variantes de dict e keyword. O mesmo teste exige dict e keyword colhidos em ternário fora de valor de causa. `app/folha/tests/test_retrato_folha_quadros.py:331–350`, `x_9_red.txt:2–5`, `x_9_red.txt:16–18`. |
-| Texto solto na condição | Esse teste isolado passa com a visita indevida à condição, pois a visita geral já ignora um literal solto. Seu vermelho em `m6` vem da perda da atribuição. O teste com dict e keyword é o que demonstra a correção de s2. `app/folha/tests/test_retrato_folha_quadros.py:253–269`, `app/folha/tests/test_retrato_folha_quadros.py:335–350`, `x_9_red.txt:16–25`. |
-| Erro com linha e selo fonte → mapa | `m3` derruba os quatro casos que exigem `linha 2: Call`. `m4` derruba o selo que exige mapear a causa nova do parcial. O recorte registra 118 testes e `rc=0` na candidata. `app/folha/tests/test_retrato_folha_quadros.py:353–358`, `app/folha/tests/test_retrato_folha_quadros.py:369–374`, `x_9_red.txt:1`, `x_9_red.txt:9–15`. |
-
-**A ordem preserva a visita fora das condições excluídas.** A fila começa na raiz e acrescenta todos os filhos na ordem de `ast.iter_child_nodes`. Ao processar a atribuição, o dict ou a keyword, `_colher` marca a raiz da condição e percorre recursivamente as duas pontas antes de a fila avançar. A condição, inclusive a de ternário aninhado, é descendente do nó que dispara a coleta e fica marcada antes de sair da fila. O `continue` impede enfileirar seus filhos. Fora dessas subárvores, a visita segue em largura como antes, até eventual erro de valor desconhecido previsto pelo contrato. `app/folha/tests/test_retrato_folha_quadros.py:230–269`, `x_2_brief.txt:18–19`, `x_3_brief_s2.txt:16`.
-
-Reexecução local, identidade da cópia pelo hash e comportamento em produção [nao verificado].
-
-_3761 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3764 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
