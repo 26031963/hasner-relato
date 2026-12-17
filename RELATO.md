@@ -8625,6 +8625,11 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 09:08 colhido COBPARC-FUROS-LEITOR-PARCIAL pouso_j18/r.rc (09:08 rc=0): NO AR, commit 8946b97d6, sem migrate, health 200; efeito em prod so no proximo recalculo de competencia aberta, ainda nao medido
 - 09:09 selo test_inventario_pessoal_no_commit.sh verde e mordendo sobre 24ca4d7b5 (selo_j14/log2.txt 09:09); a 1a rodada (09:08) caiu porque a copia nao tem .env, o checador nem abriu; a juncao com a main 8946b97d6 da a mesma arvore 4b04a78f4
 - 09:09 colhido FILA-LIVRE le_1712u/r.rc (09:08 rc=0): nenhuma obra pronta; 8 candidatas travadas por arquivo em voo, 4 ja fazem (BACKLOG 1965, 2624, 1787, 1789); 4 do Retrato pedem medida antes
+- 09:09 PUXADA COBPARC-FUROS-LEITOR-PARCIAL -> vaga 1: construtor_s1, o selo das causas passa a ler a forma causa='x' (item 13 do laudo_j18); so teste
+- 09:09 sonda_1712v na sombra: Retrato sem foto, janela de todas e empresa fora do seletor (BACKLOG 2626, 2631, 2632, 2633)
+- 09:10 colhido O10-D-PERMUTA-RECIPROCA inteira_j14b/r.rc (09:09 rc=0): inteira verde em 24ca4d7b5, wt igual; opus final j14 no ar
+- 09:10 colhido FILA-LIVRE sonda_1712v/r.rc (09:09 rc=0): 0 empresa sem retrato e 0 dia em 365 com janela divergente entre as 4 empresas; BACKLOG 2626, 2631 e 2632 sem alcance hoje, nao abrem obra; 2633 remedida na sonda_1712w
+- 09:11 colhido FILA-LIVRE sonda_1712w/r.rc (09:10 rc=0): 0 preferencia e 0 retrato de empresa fora do seletor; as 4 do Retrato ficam na fila SEM ALCANCE, nao abrem obra (ENTRADA-DE-OBRA item 2)
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -11351,6 +11356,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 09:10:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3db73fc22e (1350 car., na trilha privada)
 
 **17/12 08:59:53 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:04bd1687a0 (56 car., na trilha privada)
 
