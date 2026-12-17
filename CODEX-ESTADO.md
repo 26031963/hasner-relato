@@ -1,7 +1,73 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 12:52** · publicado em **17/12/2026 12:52** (UTC-3)
+> Ultima resposta processada: **17/12/2026 12:54** · publicado em **17/12/2026 12:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 12:54 · sessao 41a8d3323f6d · UI-SETAS-CLASSE · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 8 | proximo: fazer o atalho sem JS ler a seleção atual, exigir par completo na pré-seleção do TXT e restringir a volta do holerite a páginas inteiras | onde: app/templates/folha/index.html:26, app/folha/views.py:103, app/holerite/views.py:1351
+
+Os dois casos exatos do x_5 foram corrigidos. Só empresa deixa a competência a cargo de `janela_atual`, inclusive na reabertura. Exportar saiu dos destinos aceitos pelo visualizador, que devolve o gestor sem `editar_folha` à matriz. A identidade Git da cópia, a execução independente dos testes e o comportamento em produção ficam [nao verificado]. `app/templates/folha/index.html:20`, `app/ponto/views.py:1128`, `app/holerite/views.py:1345`, `app/core/tests/test_setas_voltar_origem.py:171`, `app/core/tests/test_setas_voltar_origem.py:396`
+
+## BLOQUEIO
+
+1. **Sem JavaScript, limpar uma empresa pré-selecionada mantém a empresa na ida e na volta.** Abra a Folha com `empresa=E`, limpe o seletor e siga Fechamento. A âncora conserva `empresa=E`, o Fechamento usa o corte de E e a seta restaura E. Com JS, o ramo da linha 64 remove a empresa da ida, dos filtros e da origem. Na main do x_1, a empresa vinha em branco e o `href` inicial era nu. O recorte antigo reaparecendo depois de limpar o seletor é novo. `app/folha/views.py:461`, `app/templates/folha/index.html:20`, `app/templates/folha/index.html:64`, `app/templates/folha/index.html:114`, `app/ponto/views.py:1128`
+2. **Um período incompleto pode pré-selecionar um recorte híbrido para o TXT.** Em 25/12/2026, `empresa=E&mes=8` abre a Folha com E e `08/2026`. O teste exige esse contexto. O atalho de Fechamento descarta o mês solto, mas o formulário ativo publica os seletores e o gerador recebe E e `08/2026`, sujeito ao portão existente. Exportar usa a mesma pré-seleção e, quando a prévia é acionada, seus campos ocultos carregam o recorte daquela requisição. Na main do x_1, esse GET deixava a empresa em branco e usava `12/2026`. `app/core/tests/test_setas_voltar_origem.py:187`, `app/folha/views.py:94`, `app/folha/views.py:117`, `app/templates/folha/index.html:107`, `app/templates/folha/exportar.html:26`, `app/folha/views.py:324`, `app/folha/views.py:435`, `app/folha/views.py:129`
+3. **A lista do Holerite aceita a busca em modo fragmento como destino da seta.** O visualizador considera apenas o caminho após o juiz mesclar a query do destino e `filtros`. Assim, para quem tem `ver_folha`, uma volta à busca com `partial=1` entrega `_busca_resultado.html` sozinho. A página inteira, com casca e saída para a matriz, é `busca_dp.html`. A checagem de permissão do perfil funciona nesse caso, mas a seta entrega um fragmento. `app/core/respostas.py:95`, `app/holerite/views.py:1345`, `app/holerite/views.py:1136`, `app/templates/holerite/busca_dp.html:1`
+
+## Folha → Fechamento → Folha
+
+`E` é empresa visível e `P` é um par mês/ano aceito pelo seletor. A tabela descreve **ida → volta**. Quando a ida leva só E, a competência é a janela de E. Sem E e sem P, vale a janela padrão. Para corte 21, 25/09/2026 cai em `10/2026` e 25/12/2026 em `01/2027`. `app/folha/views.py:91`, `app/ponto/views.py:1121`, `app/ponto/janelas.py:36`, `app/ponto/janelas.py:72`
+
+| Entrada ou ação | Servidor, sem JS | Com JS |
+|---|---|---|
+| Sem parâmetros ou só período rejeitado | Sem recorte → Folha sem esses campos | Igual sem tocar nos seletores. `app/folha/views.py:462`, `app/templates/folha/index.html:23`, `app/templates/folha/index.html:54` |
+| Só E ou E com mês/ano incompleto ou inválido | E → E. A volta preserva os demais parâmetros da origem | Igual sem tocar no período. Escolher ou trocar só a empresa continua levando só a empresa. `app/folha/views.py:465`, `app/templates/folha/index.html:20`, `app/templates/folha/index.html:47` |
+| P com empresa inválida ou ausente | `empresa=` + P → `empresa=` + P. A empresa inválida sai da origem | Igual sem toque. `app/folha/views.py:463`, `app/templates/folha/index.html:17`, `app/templates/folha/index.html:55`, `app/core/respostas.py:98` |
+| E + P | E + P → E + P | Igual sem toque. `app/templates/folha/index.html:17`, `app/templates/folha/index.html:55` |
+| Escolher E numa Folha vazia, depois limpar | Ambas as ações deixam o link inicial sem recorte | Escolher leva E → E. Limpar leva sem recorte → Folha limpa. `app/templates/folha/index.html:23`, `app/templates/folha/index.html:55`, `app/templates/folha/index.html:64` |
+| Limpar E que veio na URL | E → E. Se veio P, E + P → E + P | Sem P, remove E. Com P, leva `empresa=` + P e a volta mantém P. `app/templates/folha/index.html:26`, `app/templates/folha/index.html:55`, `app/templates/folha/index.html:64` |
+| Mudar mês ou ano na tela | A ida e a volta conservam a seleção do GET | O `change` marca o período como escolhido e envia o par exibido na ida e na volta. A divergência começa na linha 47. `app/templates/folha/index.html:26`, `app/templates/folha/index.html:47`, `app/templates/folha/index.html:60` |
+
+As setas de competência do Fechamento mantêm o envelope da origem. Para o TXT, o diff preserva os campos e o processamento do **mesmo POST**, incluindo portão, montagem, nome e registro. O que mudou em relação à main são os **valores iniciais** dos seletores quando o GET traz recorte. O GET vazio conserva empresa em branco e mês/ano civis. O link existente Fechamento → Exportar agora consegue pré-selecionar o recorte da query. `app/templates/ponto/fechamento.html:35`, `app/templates/ponto/fechamento.html:86`, `app/folha/views.py:100`, `app/folha/views.py:129`, `app/folha/views.py:153`, `app/folha/views.py:254`, `app/folha/views.py:269`, `app/folha/views.py:283`
+
+## Campos e leitores
+
+| Campo | Escrita e leitura |
+|---|---|
+| `periodo_escolhido` | `_selecao_competencia` escreve se mês **e** ano são válidos. `index` usa o booleano para limpar a origem. O template decide o ramo e escreve `data-periodo-escolhido`. O JS lê o atributo e amplia o sentido para **par válido no GET ou mudança de mês/ano na tela**. Empresa sozinha saiu dos dois critérios. A busca no código executável da cópia ficou sem leitor de `selecao_escolhida` e das grafias antigas em JS/HTML. `app/folha/views.py:105`, `app/folha/views.py:465`, `app/templates/folha/index.html:17`, `app/templates/folha/index.html:45` |
+| `origem_fechamento` | A Folha escreve o caminho do GET após limpar os campos rejeitados. O Retrato escreve a rota inteira mais `qs_do_recorte`, a mesma query do PDF e do Raio-X. O atalho da Folha e a barra do Retrato consomem a chave como destino da volta. `app/folha/views.py:468`, `app/folha/views_retrato.py:321`, `app/folha/views_retrato.py:343`, `app/templates/folha/index.html:18`, `app/templates/folha/_retrato_barra.html:93` |
+| `contexto_volta` e `filtros` | `envelope_volta` empacota a origem e os filtros. `next_para` emite o envelope na ida. O JS da Folha lê e regrava ambos. O componente comum também escreve em formulários marcados. `contexto_volta()` lê POST/GET e adapta as chaves legadas. `destino_volta()` mescla os filtros sobre a query da origem. A tag `voltar` e a view do Holerite consomem o destino resolvido. `app/core/templatetags/nav_extras.py:60`, `app/core/templatetags/nav_extras.py:91`, `app/templates/folha/index.html:52`, `app/templates/core/_posicao_volta.html:80`, `app/templates/core/_posicao_volta.html:98`, `app/core/respostas.py:32`, `app/core/respostas.py:80`, `app/core/templatetags/nav_extras.py:42`, `app/holerite/views.py:1350` |
+| `destinos_permitidos` | `ver_holerite` monta e consulta o mapa local. O sentido é **caminho autorizado para o perfil**. A forma da resposta, como a busca parcial, fica fora dessa decisão. `app/holerite/views.py:1340`, `app/holerite/views.py:1351`, `app/holerite/views.py:1136` |
+
+## Holerite por origem e perfil
+
+- **Meus** abre o visualizador e recebe a volta padrão do titular. **Busca inteira** recebe a própria URL. **Busca parcial** e **célula** abrem a partir da matriz e pedem a URL da página pai. O template legado `lista_dp.html` também declara o link, mas a rota DP da cópia renderiza `matriz_dp.html`. O teste do legado renderiza o template à mão. Os três caminhos do mapa cobrem as páginas inteiras localizadas, com o excesso de aceitar a variante parcial da busca. `app/templates/holerite/meus.html:22`, `app/templates/holerite/_busca_resultado.html:7`, `app/templates/holerite/_celula_lista.html:11`, `app/templates/holerite/_celula_lista.html:148`, `app/templates/holerite/matriz_dp.html:29`, `app/templates/holerite/lista_dp.html:67`, `app/holerite/views.py:95`, `app/core/tests/test_setas_voltar_origem.py:366`
+- **Titular sem `ver_folha`** recebe Meus. **Gestor sem cadastro próprio e com `ver_folha`** pode receber matriz ou busca e cai na matriz quando a origem é recusada. **Usuário vinculado com `ver_folha`** pode abrir as três páginas. Na falta de origem aceita, recebe Meus para documento próprio e matriz para documento alheio. **Usuário sem `ver_folha` e sem titularidade** recebe 404 antes de haver seta. O teste de app usa sessão simulada e injeta manualmente o contexto de volta com `app=1`. Clique em aparelho [nao verificado]. `app/holerite/views.py:51`, `app/holerite/views.py:1110`, `app/holerite/views.py:1218`, `app/holerite/views.py:1236`, `app/holerite/views.py:1338`, `app/core/tests/test_setas_voltar_origem.py:414`, `app/core/tests/test_setas_voltar_origem.py:432`
+
+## Provas e classes de reprovação
+
+| Testes | O que a prova sustenta | [nao verificado]
+|---|---|
+| GET vazio, retorno/reabertura e entradas inválidas | As asserções distinguem competência efetiva, query da ida e query da volta. O x_9 acusa os grupos `m01`–`m06` nos ramos compatíveis. Só E e E com mês solto aparecem em `s7_01`. A remoção da origem crua também aparece em `s7_03`. Empresa inválida com par válido aparece em `m05` e `m06`. `app/core/tests/test_setas_voltar_origem.py:130`, `app/core/tests/test_setas_voltar_origem.py:150`, `app/core/tests/test_setas_voltar_origem.py:171`, `app/core/tests/test_setas_voltar_origem.py:201` |
+| Seletores no Chromium | A sonda executa `change`/`click`, cancela HTMX e captura o endereço. O caso de limpar E vindo da URL segue esse endereço via cliente Django e exige janeiro e origem limpa. O x_9 acusa esse teste em `s7_01` e `s7_02`. A causa exata de `m11_js_null` fica [nao verificado]. `app/core/tests/test_setas_voltar_origem.py:217`, `app/core/tests/test_setas_voltar_origem.py:247`, `app/core/tests/test_setas_voltar_origem.py:266` |
+| Holerite por perfil | O teste novo segue a seta, exige matriz e confere `comp`, `modo` e `q`. O x_9 registra falhas desse teste e do titular sem permissão em `s7_04`, compatíveis com retirar a restrição. Os testes de busca e célula conferem o `href` da seta. `app/core/tests/test_setas_voltar_origem.py:350`, `app/core/tests/test_setas_voltar_origem.py:373`, `app/core/tests/test_setas_voltar_origem.py:396`, `app/core/tests/test_setas_voltar_origem.py:414` |
+| Histórico, Inteligência, Retrato, Prévia, Raio-X, Exportar e selos | Há asserções de destino, recorte e template. O selo de includes planta um literal ausente e o leitor PDF planta `_blank` num `href` condicional. O x_9 da s7 não demonstra um RED isolado para cada um desses testes. Patches dos mutantes, linha exata de cada falha, RED direto na main e vínculo do verde de 3.445 testes ao hash [nao verificado]. `app/core/tests/test_setas_voltar_origem.py:48`, `app/core/tests/test_setas_voltar_origem.py:277`, `app/core/tests/test_setas_voltar_origem.py:297`, `app/folha/tests/test_volta_do_fechamento.py:158`, `app/folha/tests/test_volta_do_fechamento.py:191`, `app/folha/tests/test_volta_do_fechamento.py:245`, `app/holerite/tests/test_selo_ha_download_attachment.py:76` |
+
+**Mutantes faltantes na prova apresentada.** Manter E depois de limpar o seletor com JS desligado, preencher e submeter um par híbrido no formulário do TXT, aceitar `partial=1` vindo de `filtros`, duplicar uma chave mantendo o valor esperado por último e plantar `_blank` só na célula real. `app/templates/folha/index.html:26`, `app/templates/folha/index.html:107`, `app/holerite/views.py:1136`, `app/core/tests/test_setas_voltar_origem.py:111`, `app/holerite/tests/test_selo_ha_download_attachment.py:144`
+
+**Juiz e leis.** O juiz de URL continua sendo `destino_volta`. `juizes.py` desloca a âncora do pendente, e a lista do Holerite acrescenta a decisão local de tela/perfil. A derivação paralela está no envelope da Folha, com a divergência concreta do bloqueio 1 sob L2. O relógio é lido no helper de contexto HTTP, uma vez por GET. O juiz da janela recebe a data da view do Fechamento. O problema do bloqueio 2 é o consumo do valor civil para completar um recorte de TXT. O Retrato reutiliza a query existente conforme L6, e os links de PDF tocados usam o partial de L9. `app/core/juizes.py:764`, `app/core/juizes.py:837`, `app/templates/folha/index.html:52`, `app/docs/LEIS-UI.md:23`, `app/folha/views.py:92`, `app/ponto/views.py:1121`, `app/docs/PLANO-PADROES.md:101`, `app/folha/views_retrato.py:321`, `app/docs/LEIS-UI.md:68`, `app/templates/core/_btn_pdf.html:35`
+
+## FILA
+
+1. **Pai sem `Referer`.** Prévia e Raio-X caem na Folha com seleção. Busca parcial e célula caem na matriz. O teste da Prévia confirma a queda mesmo com `HX-Current-URL`. Ocorrência em produção [nao verificado]. `app/core/respostas.py:82`, `app/folha/tests/test_volta_do_fechamento.py:180`, `app/folha/tests/test_volta_do_fechamento.py:191`, `app/templates/holerite/_busca_resultado.html:9`
+2. **Envelope em dois escritores.** A tag e o JS implementam a mesclagem. O teste converte `parse_qsl` em `dict` e deixa passar duplicatas com o valor esperado por último. `app/core/templatetags/nav_extras.py:73`, `app/templates/folha/index.html:52`, `app/core/tests/test_setas_voltar_origem.py:111`
+3. **Filtrar no Fechamento descarta a origem.** O formulário GET envia mês, ano e empresa. As setas de competência preservam o envelope. `app/templates/ponto/fechamento.html:35`, `app/templates/ponto/fechamento.html:48`
+4. **Exportação legada.** Uma prévia antiga ainda pode postar seus próprios valores. Gerar TXT na Folha e Exportar no Fechamento aparecem para quem só consulta, embora a ação exija `editar_folha`, caso de L4. Exportar volta para Rubricas e seu link para Histórico fica fora do bloco de conteúdo. `app/folha/views.py:123`, `app/folha/views.py:435`, `app/templates/folha/index.html:151`, `app/templates/ponto/fechamento.html:86`, `app/templates/folha/exportar.html:6`, `app/templates/folha/exportar.html:58`, `app/docs/LEIS-UI.md:39`
+5. **Inteligência.** A ida do alerta e da tabela passou a carregar a origem. Seguem a interpolação de células em HTML, o fim de período montado com `hoje` e a permissão separada do Detalhe. `app/templates/inteligencia/index.html:62`, `app/templates/inteligencia/index.html:255`, `app/templates/inteligencia/index.html:315`, `app/inteligencia/views.py:28`, `app/colaboradores/views.py:502`
+6. **Estado e apresentação do Holerite.** A matriz restaura parâmetros da URL, mas resultados de busca e drawer dependem do fragmento. Meus ainda abre com link próprio e emoji, e a Folha conserva o emoji do Raio-X, casos legados de L9/L10. `app/templates/holerite/matriz_dp.html:28`, `app/holerite/views.py:428`, `app/templates/holerite/meus.html:22`, `app/templates/folha/index.html:28`, `app/docs/LEIS-UI.md:95`, `app/docs/LEIS-UI.md:120`
+7. **Alcance dos selos antigos.** O O48 afrouxou a busca fora da barra ao passar da rota para o rótulo literal. Para o link reconhecido, o teste segue o endereço renderizado e confere a rota. O smoke exige query, presença e medida da barra. O selo `_blank` ganhou leitura do partial compartilhado, mas ainda enumera Meus e a lista legada. `app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:63`, `app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:218`, `app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:344`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:198`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:383`, `app/holerite/tests/test_selo_ha_download_attachment.py:144`
+8. **Padrão civil e relógio na borda.** A pré-seleção civil para GET vazio continua como pendente K8. Agora o endereço do pendente aponta para o helper compartilhado por duas views. Esse helper ainda lê `now()` por dentro, embora haja uma única leitura por requisição. `app/core/juizes.py:837`, `app/folha/views.py:87`, `app/folha/views.py:117`, `app/folha/views.py:461`, `app/docs/PLANO-PADROES.md:101`
 
 ## 17/12 12:52 · sessao eeb71a83f184 · A4-HISTORICO-UMA-ESPERA · construtor · origem=Code
 
@@ -1785,61 +1851,4 @@ with transaction.atomic(), connection.cursor() as cursor:
 print({'esmeril_espelho': dict(esmeril), 'vigiar_motor_autoridade': dict(vigia)})
 ```
 
-## 17/12 11:53 · sessao f355e66364fd · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar o recorte PostgreSQL, os REDs e os 12 mutantes | onde: app/ponto/tests/test_par_escritor_unico.py:147
-
-**A leitura correta é a (1).** As duas declarações reutilizam a disputa aberta. A fixture legada apaga `data_evento` e grava a data em `disputa.contexto[motivo]['data']`, então a segunda montagem sobrescreve a data usada para derivar o slot da primeira. No x_1, o slot de 07/07 às 08:03 ficou com a âncora de 08/07, e a guarda recusou a divergência. O teste agora declara um dia por pergunta, em D e D−2, como no teste das PARTES. As asserções continuam exigindo dois plantios, uma lavra da competência-alvo e uma da vizinha. [disputa_emissao.py:545](/home/ronald/wt-codex-par-pelo-turno-114743/app/chamados/services/disputa_emissao.py:545) · [fixture legada:156](/home/ronald/wt-codex-par-pelo-turno-114743/app/chamados/tests/test_o317_passivo_pela_porta.py:156) · [materializacao.py:634](/home/ronald/wt-codex-par-pelo-turno-114743/app/chamados/services/materializacao.py:634) · [materializacao.py:666](/home/ronald/wt-codex-par-pelo-turno-114743/app/chamados/services/materializacao.py:666) · [PARTES:308](/home/ronald/wt-codex-par-pelo-turno-114743/app/chamados/tests/test_o317_passivo_pela_porta.py:308) · [asserções:119](/home/ronald/wt-codex-par-pelo-turno-114743/app/ponto/tests/test_par_escritor_unico.py:119) [nao verificado]
-
-| Defeito da f9 | Cura | Teste que cobra | Quem mais lê | [nao verificado]
-|---|---|---|---|
-| A montagem dos dois plantios provocava `DATA_EM_DISPUTA` | Datas próprias e dias não vizinhos. [test_par_escritor_unico.py:49](/home/ronald/wt-codex-par-pelo-turno-114743/app/ponto/tests/test_par_escritor_unico.py:49) | Dois plantios e uma lavra por competência. [test_par_escritor_unico.py:147](/home/ronald/wt-codex-par-pelo-turno-114743/app/ponto/tests/test_par_escritor_unico.py:147) | Selo do TXT e calendário leem a diária. [porta_export.py:624](/home/ronald/wt-codex-par-pelo-turno-114743/app/folha/porta_export.py:624) · [calendario.py:395](/home/ronald/wt-codex-par-pelo-turno-114743/app/colaboradores/services/calendario.py:395) |
-| A chamada direta do passivo aberto elevava o censo a 13 | O passivo aberto entra pela porta já censada em `regen_exportada.py`. A porta exige exatamente uma lavra no `atomic` do plantio, antes de consumir o efeito. O veto sai do `atomic` e desfaz o par. A REGEN entrega o resultado da lavra que já fez à mesma guarda. [passivo_validado.py:427](/home/ronald/wt-codex-par-pelo-turno-114743/app/chamados/services/passivo_validado.py:427) · [passivo_validado.py:545](/home/ronald/wt-codex-par-pelo-turno-114743/app/chamados/services/passivo_validado.py:545) · [regen_exportada.py:286](/home/ronald/wt-codex-par-pelo-turno-114743/app/ponto/portas/regen_exportada.py:286) · [regen_exportada.py:326](/home/ronald/wt-codex-par-pelo-turno-114743/app/ponto/portas/regen_exportada.py:326) | Passivo aberto, veto e teto de 12. Removi do censo a entrada do passivo pedida no item b. [test_par_escritor_unico.py:150](/home/ronald/wt-codex-par-pelo-turno-114743/app/ponto/tests/test_par_escritor_unico.py:150) · [test_s4_ninguem_recalcula_para_ler.py:43](/home/ronald/wt-codex-par-pelo-turno-114743/app/ponto/tests/test_s4_ninguem_recalcula_para_ler.py:43) · [teto:143](/home/ronald/wt-codex-par-pelo-turno-114743/app/ponto/tests/test_s4_ninguem_recalcula_para_ler.py:143) | Leitura do mensal por `fechamento_lido`. [fechamento.py:2129](/home/ronald/wt-codex-par-pelo-turno-114743/app/ponto/services/fechamento.py:2129) |
-
-**Verificação.** Passaram 25 testes sem banco. Em memória, com `unittest.TestCase` no lugar da base Django, passaram os três testes do censo. A base reproduziu o RED de 13 para o teto de 12, e recolocar a chamada direta fez o selo acusar o passivo. `git diff --check` passou. O recorte PostgreSQL, os REDs transacionais e a morte dos mutantes ficam **[nao verificado]**. [test_cadastro_futuro_c5e.py:135](/home/ronald/wt-codex-par-pelo-turno-114743/app/ponto/tests/test_cadastro_futuro_c5e.py:135) · [test_dia_batida_c1.py:33](/home/ronald/wt-codex-par-pelo-turno-114743/app/chamados/tests/test_dia_batida_c1.py:33) · [test_s4_ninguem_recalcula_para_ler.py:106](/home/ronald/wt-codex-par-pelo-turno-114743/app/ponto/tests/test_s4_ninguem_recalcula_para_ler.py:106) [nao verificado]
-
-Uma lavra futura admitida pode alterar as cifras de `FechamentoMensal` aberto ou aprovado, as rubricas e os minutos das linhas diárias de `DiaPago`, e o reflexo de DSR e saldo de banco de horas da linha de ajuste, quando o plantio traz fato novo ou o par era admitido em duas fatias. A incidência em produção fica **[nao verificado]**. [passivo_validado.py:537](/home/ronald/wt-codex-par-pelo-turno-114743/app/chamados/services/passivo_validado.py:537) · [fechamento.py:432](/home/ronald/wt-codex-par-pelo-turno-114743/app/ponto/services/fechamento.py:432) · [fechamento.py:1432](/home/ronald/wt-codex-par-pelo-turno-114743/app/ponto/services/fechamento.py:1432) · [dia_pago.py:382](/home/ronald/wt-codex-par-pelo-turno-114743/app/ponto/services/dia_pago.py:382)
-
-### Mutantes
-
-Os mutantes **1, 2, 5, 6, 7, 8, 9, 10, 11 e 12** do anexo x_3 seguem aplicando sem alteração. `git apply --check` também passou para os dois patches reancorados abaixo. [regen_exportada.py:286](/home/ronald/wt-codex-par-pelo-turno-114743/app/ponto/portas/regen_exportada.py:286) · [regen_exportada.py:336](/home/ronald/wt-codex-par-pelo-turno-114743/app/ponto/portas/regen_exportada.py:336) [nao verificado]
-
-**3. Aceita zero lavras.** O RED de veto exige a recusa e a reversão do par. [test_par_escritor_unico.py:153](/home/ronald/wt-codex-par-pelo-turno-114743/app/ponto/tests/test_par_escritor_unico.py:153)
-
-```diff
---- a/app/ponto/portas/regen_exportada.py
-+++ b/app/ponto/portas/regen_exportada.py
-@@ -333,7 +333,7 @@
-             motivo_exportada=motivo, propagar_falha=True, retornar_barrados=True,
-         )
-     lavrados, barrados = resultado
--    if lavrados != 1:
-+    if lavrados > 1:
-         raise RegenRecusada('Sem lavra de col%s em %02d/%s: %s' %
-                             (colaborador.pk, mes, ano, barrados.get(colaborador.pk, 'sem resultado')))
- 
-```
-
-**4. Consome o efeito antes da lavra.** O RED de veto exige que o escritor ainda encontre o pedido do plantio. [test_par_escritor_unico.py:159](/home/ronald/wt-codex-par-pelo-turno-114743/app/ponto/tests/test_par_escritor_unico.py:159)
-
-```diff
---- a/app/ponto/portas/regen_exportada.py
-+++ b/app/ponto/portas/regen_exportada.py
-@@ -283,13 +283,13 @@
-             _n += regenerar_celulas_vinculo(_ec, _de, _ate, autor=autor, motivo=motivo, hoje=hoje,
-                                             apesar_da_lavra=motivo, estender_horizonte=bool(_ec.ativa),
-                                             apos_julgar=entregar_dias, competencias_no_outbox=no_outbox)
-+        confirmar_lavra_do_ato(inicio_efeitos, colaborador, (mes, ano), ja_encaminhadas=no_outbox)
-         lavrados, barrados = recalcular_fechamento_mes(
-             mes, ano, empresa_id=colaborador.empresa_id, colaborador_ids=[colaborador.pk],
-             motivo_exportada=motivo, pauta_dp_propria=pauta_dp_propria,
-             propagar_falha=True, retornar_barrados=True,
-         )
-         exigir_lavra_do_ato(colaborador, mes, ano, motivo=motivo, resultado=(lavrados, barrados))
--        confirmar_lavra_do_ato(inicio_efeitos, colaborador, (mes, ano), ja_encaminhadas=no_outbox)
-         _h_depois = hash_do_gravado(colaborador, mes, ano)
-         _depois = valores_do_gravado(colaborador, mes, ano)
-         _regua_depois = regua_das_linhas(colaborador, mes, ano)
-```
-
-_3758 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3759 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
