@@ -1,7 +1,11 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 05:56** · publicado em **17/12/2026 05:58** (UTC-3)
+> Ultima resposta processada: **17/12/2026 06:01** · publicado em **17/12/2026 06:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 06:01 · sessao daa39651e7bf · ACORDA-NA-PORTA-USO · leitura · origem=Code
+
+[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
 
 ## 17/12 05:56 · sessao 8beb26fc8b23 · WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA · construtor · origem=Code
 
@@ -1048,12 +1052,4 @@ A menor fatia da linha nominal ajusta o veto do emissor a partir do juiz existen
 
 RED previsto, sem execução [nao verificado]. Folga manual do vínculo antigo, célula com `trabalha=True` e `veredito='furo'`, posto aberto e régua válida devem impedir a chamada à porta. A folga de calendário de outro vínculo deve permitir a chamada. O teste de feriado que carimba `nunca_bateu` pode mascarar esse RED, e as ausências parciais precisam preservar a cobrança dos marcos descobertos. [test_furo_feriado_pelo_juiz.py:60](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/ponto/tests/test_furo_feriado_pelo_juiz.py:60) [test_grade_folga_juiz_sitios.py:159](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/ponto/tests/test_grade_folga_juiz_sitios.py:159) [cartorio.py:2099](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/ponto/services/cartorio.py:2099)
 
-## 17/12 04:58 · sessao 51e7f3c1fc34 · - · - · origem=Ronald (tmux)
-
-**TETO-NA-LISTA-DOIS-RELOGIOS ainda existe na borda do comando.** `handle` determina o dia com `localdate()`, `medir` lê `now()` novamente e repassa o segundo instante ao `InsumosDoDono`. A lavra conserva o primeiro dia em `data_ref`. Na virada, o espelho pode ser chamado com o dia D e um instante de D+1. A autoridade que produz `resultado.dias_cadastro_x_realidade` recebe a janela baseada em `hoje`, e o segundo instante entra na apresentação e na leitura da folha. Mudança nos itens do C9 em consequência da divergência [nao verificado]. [Comando](app/ponto/management/commands/lavrar_teto_do_dia.py:26) · [Medição](app/ponto/services/teto_na_lista.py:49) · [Insumos](app/ponto/management/commands/e6_oraculo.py:162) · [Espelho](app/ponto/services/espelho.py:1281)
-
-O C9 já chega à tela, ao PDF e ao vigia por uma única lavra, e a C12 já injeta um instante único em seu próprio caminho. O cron do C9 está configurado para 08:28. A execução real na virada e os números de produção ficam [nao verificado], pois a lavra não grava os instantes amostrados, e `calculado_em` marca a gravação. A sonda enviada ao agente principal mantém o dia de referência fixo, simula 20→21/11 no relógio de `medir` e compara itens por colaborador e dia numa foto de leitura da sombra. [Lista](app/escala/services/cadastro_realidade.py:431) · [Tela e PDF](app/escala/views.py:526) · [Vigia](app/chamados/services/vigia_fio.py:185) · [C12](app/ponto/management/commands/lavrar_cxr_do_motor.py:27) · [Cron](app/config/crons.py:561) · [Snapshot](app/inteligencia/models.py:90)
-
-A menor fatia é passar `agora` obrigatório do comando ao serviço, derivando ambos os dias dele. É uma correção de Clock Injection na origem, que cadastro e aviso não efetuam. Mantém o escritor `lavrar` da chave e os leitores existentes, ajusta o chamador direto no teste e acrescenta dois REDs, um com virada entre leituras e outro estrutural que cobre a borda e a assinatura. L-128 já decide o padrão. A fila `RELOGIO-FORA-DA-BORDA` trata do instrumento pós-20, e PAR-PELO-TURNO se sobrepõe ao C9 e ao escritor singular. Trava específica dessa fatia [nao verificado]. [L-128](app/docs/LEIS.md:152) · [ADR](app/docs/PLANO-PADROES.md:97) · [Fila própria](app/docs/BACKLOG.md:946) · [Instrumento](app/docs/BACKLOG.md:2628) · [PAR](app/docs/BACKLOG.md:2160) · [Escritor](app/ponto/services/teto_na_lista.py:110) · [Teste direto](app/ponto/tests/test_col129_teto_vira_lista.py:139) · [Modelo dos REDs](app/ponto/tests/test_cxr_tela_le_o_motor.py:438)
-
-_3617 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3618 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
