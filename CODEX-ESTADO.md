@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 00:53** · publicado em **17/12/2026 00:53** (UTC-3)
+> Ultima resposta processada: **17/12/2026 00:58** · publicado em **17/12/2026 00:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 00:58 · sessao cebea75430a4 · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir o aval e registrar a divergência no RELATO | onde: CLAUDE.md:222
+
+1. **Os fatos de código conferem.** Em `bin/disjuntor.py:2427`, o B3 compara a árvore que o merge grava com a aprovada quando a soltura está vinculada a uma árvore. Diferença fora de `app/docs/` dá rc 3, e comparação inconclusiva dá rc 4. Em `bin/commit_msg.sh:33`, basta existir `MERGE_HEAD` para chamar o disjuntor com a árvore do índice, inclusive em cópia. As duas linhas citadas estão corretas. `bin/disjuntor.py:1428–1440,2424–2434` · `bin/commit_msg.sh:19–24,33–41`
+
+   **“APROVA-DIFF segue exigido” é condicional.** O gatilho mecânico olha o diff `HEAD → árvore do merge`, fora de `app/docs/`. Se ele toca `bin/` ou `migrations/`, cada obra declarada precisa do recibo com o digest correspondente. Sem caminhos guardados, a porta dispensa o recibo. Se o diff toca a cláusula pétrea fora desse gatilho, o recibo é exigido por conduta. O opus final para a soltura por ACHADO tem regra própria. `bin/disjuntor.py:2470–2499,2559–2578` · `CLAUDE.md:301–302` · `.claude/skills/codex-e-agentes/SKILL.md:28–35` · `.claude/skills/paradas-e-avais/SKILL.md:20–28`
+
+2. **A ordem “divergência volta ao chat” contraria a regra escrita.** A opção **(a)** cabe como encaixe técnico. A L-107 prevê preparar a junção em cópia, e a skill exige que a árvore certificada seja a que pousa, com `cmp` arquivo a arquivo antes do commit de pouso e menção no corpo da mensagem. A inteira verde precede o opus final. Para certificar o pouso, vale o rito `--motivo "pouso <OBRA>"` da própria cópia. O caso de squash da CATRACA foi nominal. `CLAUDE.md:218–225` · `app/docs/LEIS.md:135` · `.claude/skills/paradas-e-avais/SKILL.md:40–45` · `.claude/skills/raias-e-pouso/SKILL.md:41–49` · `.claude/skills/cura-e-selos/SKILL.md:50–51` · `.claude/skills/suite-e-pistas/SKILL.md:18` · `app/docs/PROMPTS.md:3539`
+
+3. **O commit de ensaio precisa provar vínculo e conteúdo.** O handback `APROVADO` do opus final deve trazer `ERRO-BOBO COBPARC-FUROS-LEITOR-PARCIAL: <motivo> arvore=<OID>`, com o OID **inteiro da árvore**. `git log --all` tem de encontrar o commit de ensaio, e **cada** commit alcançável com aquele mesmo OID de árvore deve declarar exatamente uma vez `OBRA: COBPARC-FUROS-LEITOR-PARCIAL`. A mesma prova vale para as árvores das reprovações ACHADO ativas. Um commit inalcançável não serve de prova. Um commit alcançável com a mesma árvore e sem `OBRA:`, com outra obra ou com declaração duplicada invalida o vínculo. Isso inclui uma foto da suite se ela estiver alcançável e tiver a mesma árvore. `bin/disjuntor.py:710–729,1503–1529,1547–1559,2218` · `bin/suite.sh:629–636`
+
+   Para a soltura automática por ACHADO, as reprovações ativas precisam ser ACHADO de opus com selo legível. O opus aprovador precisa ser independente, aberto e aprovado depois da última reprovação. Histórico incompleto, falha na leitura Git ou igualdade com uma árvore reprovada ainda verificável fora de `app/docs/` impedem a soltura. DESENHO segue o rito próprio da PARADA 4. No merge, o disjuntor refaz a prova do vínculo e da árvore. `bin/disjuntor.py:1487–1514,1968–2027,2424–2455` · `.claude/skills/paradas-e-avais/SKILL.md:20–34`
+
+4. **A cura do item 1 falta na cópia.** `LEIS-DA-TARDE-2911-1450` item 1 decidiu **APROVA-DIFF só com primeiro pai `refs/heads/main`**, com cura na W2. O item não estende esse recorte ao B3. O hook chama `--merge-obra` sempre que há `MERGE_HEAD`, e o disjuntor verifica o recibo antes de classificar mão única ou dupla, sem testar o primeiro pai. A cura deve mirar a cobrança do recibo. Condicionar a chamada inteira ao primeiro pai também retiraria o julgamento do B3 em cópia. `app/docs/PROMPTS.md:3302` · `bin/commit_msg.sh:21–24,33–41` · `bin/disjuntor.py:2392–2417,2549–2561`
+
+5. **A fatia cabe em `PETREA-CODEX-1212-0945`, `app/docs/BACKLOG.md:3348`.** É a obra aberta cujo escopo abrange `commit_msg.sh` e `disjuntor.py`. O BACKLOG registra a W2 e `HOOK-DE-MENSAGEM-EM-TODA-COPIA` como pousadas. A cura de instrumento tem pouso próprio, separado do produto. `app/docs/CORTES.md:681–682` · `app/docs/BACKLOG.md:788,2041,3348` · `app/docs/LEIS.md:133`
+
+6. **O Code corrige e registra o que a lei escrita já responde.** Quando couber decisão pela lei, o registro é `DECIDIDO PELA LEI <L-NNN ou seção>: <opção> | contestável`. Só lacuna real de lei sobe ao Ronald, com duas opções e seus custos. Quando `AVAL-CONFERIDO` for exigível, o texto corrigido passa por reconferência verde antes de abrir construtor, salvo dispensa literal. A fila independente segue. `CLAUDE.md:204–211,218–232` · `app/docs/PROMPTS.md:3719,3730`
+
+O rc 3 e a reprovação ACHADO de 14/12 foram relatados no anexo. A execução, o relógio, o diff efetivo, o `cmp`, a suite, o handback e a alcançabilidade das árvores neste caso ficam **[nao verificado]**. `x_pergunta_de_lei.txt:1` · `x_aval.txt:1` [nao verificado]
+
+**Texto que deve valer**
+
+> Adotar a opção (a) para a COBPARC. Materializar em cópia limpa um commit de ensaio de um pai com a linha `OBRA: COBPARC-FUROS-LEITOR-PARCIAL`, provando por `cmp` que reproduz a junção com a main. Rodar a inteira pre-opus nessa árvore e, com verde, colher o opus final novo e independente. Para a soltura por ACHADO, o handback deve apontar o OID completo da árvore, com vínculo exclusivo à obra nos commits alcançáveis. Aplicar o mesmo encaixe aos casos que satisfaçam essas condições, pela PARADA 4. `app/docs/LEIS.md:135` · `.claude/skills/raias-e-pouso/SKILL.md:41–47` · `.claude/skills/cura-e-selos/SKILL.md:50–51` · `.claude/skills/paradas-e-avais/SKILL.md:20–34` · `bin/disjuntor.py:1523–1559,1968–2027`
+>
+> No pouso, exigir a certificação da árvore e conferir por `cmp` antes do commit. O B3 julga a árvore gravada fora de `app/docs/`. Exigir `APROVA-DIFF` quando houver caminho guardado ou quando a cláusula pétrea o exigir por conduta. Registrar na `PETREA-CODEX-1212-0945` a fatia do item 1 de 29/11, limitada ao recorte do `APROVA-DIFF` pelo primeiro pai `refs/heads/main`. `bin/suite.sh:790–795` · `.claude/skills/raias-e-pouso/SKILL.md:41–49` · `bin/disjuntor.py:2424–2434,2488–2499` · `CLAUDE.md:301–302` · `app/docs/PROMPTS.md:3302` · `app/docs/BACKLOG.md:3348`
+>
+> Corrigir pela regra escrita e registrar no RELATO. Reconferir quando `AVAL-CONFERIDO` for exigível. Subir ao Ronald só lacuna real de lei, com duas opções e custos. Segue a fila independente. PAREI só em lei ou `!`. `CLAUDE.md:218–232`
 
 ## 17/12 00:53 · sessao 0e85e0547b5e · PETREA-CODEX-1212-0945 · verificador · origem=Code
 
@@ -428,15 +458,4 @@ Os seis arquivos conferidos na cópia batem com os blobs do diff fornecido. O HE
 
 4. **Fechar o aceite operacional.** O dado traz a régua anterior de 276 turnos e 1,208 ponto de `%COTA` em 99 min. `LANCADO > 0` real no `vercode` em mão única, com hora, SHA e PID, ausência de pouso ou `!` disparado e medida posterior comparável ficam [nao verificado]. [x_1_conferencia_verde.md:53] [x_2_texto_corrigido.md:12] [x_red.txt:15] [nao verificado]
 
-## 16/12 23:54 · sessao 73a903ff7e80 · O10-D-PERMUTA-RECIPROCA · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 1 | proximo: registrar a fatia 2 no BACKLOG e corrigir a regra de datas | onde: app/docs/BACKLOG.md:2780
-
-- **BLOQUEIA.** O aval exige registrar a tela admin como fatia 2. Na cópia, o BACKLOG omite esse registro e ainda diz `d1=d2 aceito`, embora a porta recuse datas iguais. A implementação da tela fica para a fatia 2. `x_aval_v2.txt:4`, `app/docs/BACKLOG.md:2780`, `app/ponto/portas/celula.py:1131`
-- **FILA.** A j8 remove a ampliação da corrida da j7 ao repor a consulta por lado. A janela entre a consulta e a gravação da trilha segue em `O10-D-FERIAS-NO-MEIO-DA-PERMUTA`. O espelho pula a trava dos donos. Corrida e dano em produção [nao verificado]. `app/ponto/portas/celula.py:1036`, `app/ponto/portas/celula.py:1214`, `app/ponto/services/ausencia.py:441`, `app/ponto/services/ausencia.py:1574`
-
-**Conferência da porta.** Com vínculo vencido e lavra juntos, prevalece o vínculo, como na j6, e a recusa inclui as ausências. Uma suspensão viva de 02 a 05/11 para cada dono cobre as quatro células de 03 e 04/11. Após cartas válidas, `igual`, aplicação e recusa consultam cada célula uma vez. Dois registros sobrepostos do mesmo tipo e status podem gerar texto idêntico para a mesma célula. Esse dado em produção [nao verificado]. `app/ponto/portas/celula.py:993`, `app/ponto/portas/celula.py:1014`, `app/ponto/portas/celula.py:1197`, `app/ponto/turnos.py:2976`, `app/ponto/models.py:843`
-
-**Travas e RED.** A consulta roda no mesmo `atomic`, depois de donos, cartas e células. O selo intercepta as quatro consultas na aplicação, inclusive com célula faltante, e na repetição. As docstrings alteradas descrevem essa ordem. O recorte registra oito falhas na base, nos testes de acúmulo e de ordem, e os 19 mutantes falham em testes pertinentes. A asserção exata de cada morte, o traceback de M10 e o vínculo ao hash completo ficam [nao verificado]. `app/ponto/portas/celula.py:1098`, `app/ponto/portas/celula.py:1128`, `app/ponto/tests/test_o10d_permuta_reciproca.py:565`, `app/ponto/tests/test_o10d_permuta_reciproca.py:619`, `x_red.txt:2`, `x_red.txt:9`, `x_red.txt:17`, `x_red.txt:36`
-
-_3489 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3490 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
