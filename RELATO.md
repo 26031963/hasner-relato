@@ -1,4 +1,4 @@
-PAREI: censo-ESMERIL-DA-FABRICA | espera Codex
+RESPONDIDA por julga_f3b (14:42): PAREI: censo-ESMERIL-DA-FABRICA | espera Codex
 
 DIVERGENCIA AO CHAT PAR-ENCERRA-1712-1430 item 3 (14:35; laudo logs/avais/PAR-ENCERRA-1712-1430/r.md): o aval manda A1, B3 e B7 para as donas citadas no laudo, e o laudo nao cita dona certa para os tres. B3 (o botao de gerar o TXT aprova a folha antes de validar a matricula): a linha citada e CDV-CODIGO-11-DIGITOS, outra mudanca, ja fechada sem obra. A1 (mesmas batidas contadas em dois vinculos sobrepostos): a linha citada cai na O68, o tema e o da O69, fechada. B7 (Pauta da 09 mostra o gravado como se fosse o calculo de hoje): a linha viva e PAUTA-09-TERCEIRO-LADO. Recomendo: B7 na PAUTA-09-TERCEIRO-LADO; A1 como fatia nova da O69; B3 como obra propria, APROVA-ANTES-DE-VALIDAR. Nao segura B8, B1, a medida nem o resto da fila.
 
@@ -9047,6 +9047,17 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 14:42 colhido ESMERIL-DA-FABRICA construtor_r3/r.rc (14:40 rc=0): runner r3 verde, commit 64a783b51 na copia; matriz e RED completos no ar
 - 14:42 colhido REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE verif_c3/r.rc (14:41 rc=0): bloqueia 3, regressoes da propria volta na carga; construtor c4 alimenta como a folha
 - 14:42 superado REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE inteira_c3/r.rc (14:41 rc=3): nao rodou, verificador bloqueou
+- 14:44 colhido BO-[nome]-DESTRAVA recorte_c6/r.rc (14:41 rc=1): a c6 leu a tranca pelo juiz dos chamados e o selo da L-129 recusou (3 casos); c7 le pela carga da tarefa
+- 14:44 superado BO-[nome]-DESTRAVA verif_c6/r.rc (14:41 rc=3): recorte vermelho
+- 14:44 superado BO-[nome]-DESTRAVA inteira_c6/r.rc (14:41 rc=3): recorte vermelho
+- 14:44 colhido INTERVALO-PRE-ASSINALADO-CONTRATO escopo_sem_par/r.rc (14:41 rc=0): escopo sobre a main pronto, 0 perguntas de lei; controle 540/0/540 rodando
+- 14:44 DESPACHO HE-RETEM-SO-O-COLAB-1712-1445: conferencia do aval e dossie da PORTA-DO-EXPORT-SEM-BECO -> Codex
+- 14:44 PUXADA PORTA-DO-EXPORT-SEM-BECO -> vaga de Codex leitura (dossie)
+- 14:47 colhido RECALCULO-APAGA-APROVACAO DOSSIE/r.rc (14:43 rc=0): defeito confirmado nos dois sentidos, 0 pergunta de lei; construtor_c1 no Codex e medida_expo na sombra
+- 14:47 colhido ESMERIL-DA-FABRICA julga_f3b/r.rc (14:42 rc=0): 3 bloqueios julgados; 2 entram na f4; o da pasta trocada e devolvida vai ao saldo (77 sessoes e os scripts sem quem devolva pasta ao nome)
+- 14:47 colhido INTERVALO-PRE-ASSINALADO-CONTRATO ctrl540/r.rc (14:44 rc=0): 540/0/540 pela porta real na main, nos dois sentidos da virada; nada a levar ao DP por esse item
+- 14:47 colhido O317 DOSSIE/r.rc (14:42 rc=0): o ato do passivo lavra duas vezes em competencia entregue; 0 pergunta de lei; construtor_b1 pedido
+- 14:48 INTERVALO-PRE-ASSINALADO-CONTRATO: brief c51 escrito e construtor_c51 na fila da vaga (motor so nos sitios do escopo, pelo aval V2)
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -11773,6 +11784,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 14:47:59 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:36fa3fca91 (30 car., na trilha privada)
 
 **17/12 14:26:04 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:6019e7e2ed (44 car., na trilha privada)
 
