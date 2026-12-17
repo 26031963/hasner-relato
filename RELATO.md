@@ -9041,6 +9041,12 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 14:35 colhido FILA-LIVRE le_1712ae/r.rc (14:33 rc=0): 0 obras prontas; sonda_ae conta a O169-CONTADOR-NAO-MEDIDO; le_1712af no ar
 - 14:36 colhido FILA-LIVRE sonda_ae/r.rc (14:35 rc=0): 4 vivos, 0 com fato sem medicao; O169-CONTADOR fechada sem obra
 - 14:36 colhido REAPONTA-SEM-PAR-1712-1435 r.rc (14:35 rc=0): verde nos 5 itens; recibo gravado
+- 14:38 colhido TOLERANCIA-SEM-LEITOR escopo_sem_par/r.rc (14:38 rc=0): REDs 1, 2, 3 e 13 ficam; 4 e 5 mudam a prova; 6 vira controle da INTERVALO; lista ao DP so sai com o lado candidato, porque a main sozinha nao mostra o impacto
+- 14:40 colhido PAR-PELO-TURNO medida_comp11/sonda/r.rc (14:39 rc=0): 2.548 jornadas de 195 colabs; HE50 e DSR sem diferenca nas medidas; noturno +8.160 e -65 min em 117 jornadas; HE100 -81; 13 jornadas cortadas pelo teto sem medida; julga_dif no Codex separa defeito, lei e erro da sonda
+- 14:41 colhido PETREA-CODEX-1212-0945 volta_w5/r.rc (14:40 rc=71): infra, o selo test_codex_n_vagas.sh passou de 300 s com a VM em carga 12; volta_w6 repete depois da volta_s8 com carga abaixo de 5
+- 14:42 colhido ESMERIL-DA-FABRICA construtor_r3/r.rc (14:40 rc=0): runner r3 verde, commit 64a783b51 na copia; matriz e RED completos no ar
+- 14:42 colhido REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE verif_c3/r.rc (14:41 rc=0): bloqueia 3, regressoes da propria volta na carga; construtor c4 alimenta como a folha
+- 14:42 superado REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE inteira_c3/r.rc (14:41 rc=3): nao rodou, verificador bloqueou
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
