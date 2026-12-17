@@ -1,7 +1,77 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 06:13** · publicado em **17/12/2026 06:14** (UTC-3)
+> Ultima resposta processada: **17/12/2026 06:32** · publicado em **17/12/2026 06:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 06:32 · sessao 8bc1c4e6052f · ORFAOS-DOS-CENSOS-DE-HOST · construtor · origem=Code
+
+RESUMO: verde | proximo: certificação pelo Code e pelo opus verificador | onde: app/ponto/turnos.py:1882
+
+- Removi `contador_pk_multipla_reivindicacao` e `_dia_encerrado_puro`, com uma lápide de uma linha no sítio de cada função. A janela segue chamando `_dia_encerrado_motivo_puro`, e a medida do cutover segue em `sequencia_relogio_x_jornada`. `app/ponto/turnos.py:1882`, `app/ponto/turnos.py:2071`, `app/ponto/turnos.py:2139`, `app/ponto/turnos.py:2466`.
+- Retirei apenas a atribuição e as duas asserções do contador. As assinaturas continuam mostrando a mesma PK de saída nos dois turnos publicados. `app/ponto/tests/test_juiz_unico_eventos.py:303`.
+- Atualizei a docstring do C1 para citar `_dia_encerrado_motivo_puro`. `app/ponto/tests/test_c1_dias_encerrados.py:4`.
+
+**Busca de chamadores.** A busca estática em `app/` e `bin/` encontrou zero chamadores de produção por import direto ou com apelido, atributo, `getattr` literal ou referência textual. Antes da baixa, as referências eram dos testes e do histórico. Despacho por nome montado em runtime [nao verificado]. `app/ponto/tests/test_juiz_unico_eventos.py:307` (antes), `app/ponto/tests/test_c1_dias_encerrados.py:4` (antes), `app/docs/RELATO.md:2672`, `app/docs/RELATO-ARQUIVO.md:50336`, `bin/esmeril_comum.py:49`.
+
+**RED e mutante.** Os dois nomes apareciam nos dois censos antes da baixa e sumiram depois. O turno caiu de 6 para 4 órfãos e a célula de 8 para 6. O mutante restaurou em memória os dois `def` originais no lugar das lápides, mantendo as edições dos testes. Ambos os nomes reapareceram nos dois censos. A base do turno registra 3 órfãos. Suíte [nao verificado]. `bin/esmeril_turno_censo.py:302`, `bin/esmeril_celula_censo.py:194`, `bin/esmeril_turno_censo_de_hoje.txt:5`.
+
+## 17/12 06:28 · sessao fbae90c70c53 · FILA-LIVRE · leitura · origem=Code
+
+RESUMO: achado | obras 0 | fecha 5 | dp 2 | falta medir 15 | proximo: contar recusas reais da lavra do oráculo | onde: app/ponto/services/dia_pago.py:344
+
+Usei o número da sonda como referência e a linha do BACKLOG desta cópia como destino. Os 22 nomes fecham com a leitura e a função chamada, inclusive onde a numeração mudou. O identificador da cópia foi fornecido no pedido. A confirmação independente do hash e a existência de dinheiro errado já exportado ficam [nao verificado]. Apliquei o piso de 10 pessoas ao defeito medido e usei cadastro ou aviso quando resolvem na origem. `CLAUDE.md:175`, `CLAUDE.md:233`, `app/docs/LEIS.md:124`.
+
+### Sonda i
+
+**1903 → 1903 · ORACULO-RECUSA-LINHA-SO-FOLGA.** Pede contar quem perde a lavra do oráculo por recusa de procedência. **Universo:** 171 mapas vazios em 684 pessoas visitadas. O DIFF observa `rubricas_por_dia`. A lavra já recebe os dias bloqueados e decide a recusa por dia e campo sem dono. Pessoas e dias recusados [nao verificado]. **FALTA MEDIR.** Na menor sonda, capturar `RecusaDeProcedencia` da chamada real a `dia_pago.lavrar`, antes da escrita, e agregar pessoas, dias e campos da primeira recusa de cada lavra. O resultado localiza se cabe corrigir a alimentação na origem. `app/docs/BACKLOG.md:1903`, `x_1_saida_i.txt:3`, `app/ponto/management/commands/diff_calculador.py:416`, `app/ponto/calculador/alimentacao.py:541`, `app/ponto/services/dia_pago.py:344`, `app/ponto/services/dia_pago.py:394`, `app/ponto/services/fechamento.py:1489`.
+
+**1908 → 1908 · ESMERIL-EXIGE-MEMOS-NO-TRY.** Pede impedir que a falta de memo faça A1/A6 sumirem em silêncio. **Defeito medido:** a sonda contou `MotorSemMemo` real, com 0 pessoas afetadas e 0 dias desse defeito entre 555 pessoas avaliadas. O `except` ainda permite a omissão. A origem seria o esmeril, caso haja ocorrência. **FECHA.** “Sonda do esmeril em 555 pessoas encontrou zero `MotorSemMemo`. Baixa sem mudança. Reavaliar com ocorrência real de A1/A6 suprimidas por falta de memo.” `app/docs/BACKLOG.md:1908`, `x_1_saida_i.txt:4`, `app/ponto/calculador/nucleo.py:478`, `app/ponto/services/esmeril_espelho.py:169`.
+
+**1915 → 1915 · C2-OS-19-SEM-PRAZO.** Pede contar e dar dono aos chamados vivos que ficaram fora da C8. **Classe medida:** 6 chamados em 6 pessoas, todos sem dia do fato resolvido. Duração e casos de permanência indevida [nao verificado]. O geofence já preserva a união dos vivos com a C8, e o vigia consulta todos os vivos dessa subcategoria. **DP.** Lista interna dos seis para conferir posto, itinerância e premissa com o vigia em leitura. Dias desconhecidos ficam sem data na lista. `app/docs/BACKLOG.md:1915`, `x_1_saida_i.txt:5`, `app/ponto/services/geofence.py:70`, `app/ponto/services/vinculo_na_lista.py:140`, `app/ponto/management/commands/reconciliar_vinculo.py:29`, `app/config/crons.py:531`.
+
+**1964 → 1964 · R1-ESTRUTURA-91.** Pede abrir o residual do E6 por assinatura, separar o ponto cego do oráculo e provar a cura por família. **Divergência medida:** 17 pessoas, 28 dias-colaborador e 97,6 h de delta absoluto em ESTRUTURA. O E6 já atribui dono e conserva o delta por linha. O total reúne as classes que ainda precisam de juízo pela regra. Pessoas, dias e dinheiro do defeito por assinatura [nao verificado]. **FALTA MEDIR.** Abrir as 28 linhas do próprio `e6_oraculo` por assinatura, com um caso pela regra por grupo e contagem só dos bugs confirmados. Saldo de cadastro vai ao DP. Se sobrar A-i no motor, cruza PAR-PELO-TURNO e exige `!`. `app/docs/BACKLOG.md:1964`, `x_1_saida_i.txt:6`, `app/ponto/management/commands/e6_oraculo.py:368`, `app/ponto/management/commands/e6_oraculo.py:402`, `app/docs/LEIS.md:138`, `app/docs/BACKLOG.md:2160`, `CLAUDE.md:194`.
+
+**1974 → 1974 · V-FASE-FILA-LAVRA-TODAS-AS-COMPS.** Pede saber se lavrar todas as competências cabe no cron. **Custo parcial:** 33,03 s no padrão em leitura e 211,26 s em leitura para 37 competências. O cron usa `--min-plantoes 6 --lavrar`, inclui reaberturas no padrão e o comando recusa `--lavrar` com `--mes`. Custo da gravação, folga real do cron e pessoas ou dias que ganhariam cobertura [nao verificado]. **FALTA MEDIR.** Cronometrar, em banco lateral, o mesmo censo com os parâmetros do cron e a chamada real de `fase_12x36.lavrar`, comparando o padrão com a opção de todas as competências. Cabe no censo e na sua lavra. `app/docs/BACKLOG.md:1974`, `x_1_saida_i.txt:7`, `app/ponto/management/commands/censo_fase_12x36.py:72`, `app/ponto/management/commands/censo_fase_12x36.py:270`, `app/escala/services/fase_12x36.py:85`, `app/config/crons.py:692`.
+
+### Sonda j
+
+**2680 → 2679 · SONDA3-METODO-CORRECAO.** Pede repetir a medida com perfil real de supervisor e separar transição técnica de regularização do fato. **Universo:** 5 supervisores e 5.190 chamados locais. O grupo com perfil, alcance e transição preliminar aceitos, mas sem fato regularizado, tem 418 pessoas, 150 dias e 3.801 dias-colaborador. O código já separa `pode_transicionar` de `premissa_regularizada`, e `transicionar` tem guardas adicionais. Fechamentos indevidos e recorte histórico [nao verificado]. **FALTA MEDIR.** Repetir o recorte histórico pela porta real `transicionar` em banco lateral com rollback, mantendo a regularização em coluna separada. Uma eventual cura cabe na guarda da porta que aceitar o caso indevido. `app/docs/BACKLOG.md:2679`, `x_2_saida_j.txt:3`, `app/chamados/utils.py:68`, `app/chamados/models.py:132`, `app/chamados/models.py:141`, `app/chamados/models.py:1319`.
+
+**3295 → 3293 · PASSADO-EM-ABERTO-DA-10-NAO-FOI-COMPARADO-COM-O-MESMO-PREDICADO.** Pede refazer a comparação de outubro com a mesma pergunta nas duas árvores. **Um lado do DIFF:** 186 pessoas, 29 dias e 709 dias-colaborador com `em_aberto` passado. O calendário já entrega `veredito_dia`. Regressão e alcance do defeito [nao verificado]. **FALTA MEDIR.** Rodar `contexto_calendario` nas duas árvores, na mesma sombra, com os mesmos ativos, janela e instante, e comparar os conjuntos de dia-colaborador. A saída imediata cabe no relato, mantendo a comparação histórica em aberto. `app/docs/BACKLOG.md:3293`, `x_2_saida_j.txt:4`, `app/colaboradores/services/calendario.py:290`, `app/colaboradores/services/calendario.py:836`.
+
+**3299 → 3297 · CASO-07-10-VALIDADA-…-X-ESPELHO-…** Pede rastrear a validação do caso de campo até a marca exibida, como complemento da O261/O306. **Classe medida:** 699 batidas ligadas a perguntas de hora com diferença de hora local ou tipo, em 182 pessoas, 131 dias e 560 dias-colaborador. O comparador já existe e o plantio tem diferenças previstas por corte. A sonda não separa essas diferenças, não exige batida viva e não localiza o relato. Alcance do defeito específico [nao verificado]. **FALTA MEDIR.** Rastrear a pergunta do relato, em ambiente autorizado, por `DecisaoPergunta.composta`, `divergencia_declarado_x_gravado` e pelo espelho. Contar em seguida só a mesma assinatura, já separada das diferenças previstas. A origem depende do primeiro elo divergente. `app/docs/BACKLOG.md:3297`, `app/docs/BACKLOG.md:2605`, `x_2_saida_j.txt:5`, `app/chamados/models.py:5003`, `app/chamados/services/materializacao.py:824`, `app/chamados/services/materializacao.py:836`, `app/ponto/services/espelho.py:1246`.
+
+**3303 → 3301 · PORTA-DO-PASSIVO-CONTA-O-QUE-NAO-ESCREVEU-E-NAO-E-NO-OP-NA-2a-CORRIDA.** Pede separar reuso de escrita nova e provar que a segunda corrida fica sem efeito. **Universo:** `classificar` mede o estoque de registro e slot. As 150 perguntas fora do slot e as 751 sem plantio pertencem a outras classes de defeito. A porta ainda pode contar reuso em `plantada`. Pessoas e dias com contador inflado ou segunda escrita [nao verificado]. **FALTA MEDIR.** Repetir `passivo_validado.reparar` duas vezes sobre o mesmo lote em banco lateral, reverter ao fim e comparar `plantada`, reusos e batidas efetivamente novas por dia-colaborador. Cabe no contador e no escritor do lote conforme o resultado. `app/docs/BACKLOG.md:3301`, `x_2_saida_j.txt:6`, `app/chamados/services/vigia_carimbo.py:65`, `app/chamados/services/passivo_validado.py:316`, `app/chamados/services/passivo_validado.py:617`, `app/chamados/services/materializacao.py:2274`.
+
+**3304 → 3302 · PRE-VETO-DA-TELA-DO-COLAB-NAO-LE-A-ABSOLVICAO-DO-BUG-107.** Pede medir o atestado barrado na web que a porta de ausência aceitaria. **Universo:** 185 pessoas, 152 dias e 577 dias-colaborador em início de falta potencialmente divergente. A web ainda pré-veta por sobreposição, e a porta já decide por `linha_que_veta`. Tentativas barradas de fato [nao verificado]. **FALTA MEDIR.** Se houver trilha das tentativas web, reaplicar os dois predicados reais aos tipos e intervalos pedidos e contar só o veto exclusivo da web. Cabe na origem da rota, que pode delegar à porta já existente. `app/docs/BACKLOG.md:3302`, `x_2_saida_j.txt:7`, `app/ponto/views.py:2762`, `app/ponto/services/ausencia.py:569`.
+
+**3309 → 3307 · BEST-EFFORT-DA-PORTA-ENGOLE-DIVERGENCIA-DE-MARCO.** Pede contar por operação e motivo o que a derivação do marco engole. **Classe medida:** 761 emissões do diagnóstico de divergência, em 190 pessoas, 144 dias e 708 dias-colaborador. Nesse mesmo recorte, houve zero exceções na leitura da ata. O código fabrica o diagnóstico quando os tipos discordam, preserva o marco cobrado e já conta por operação em `engolidos()`. Alcance de erro de ponto decorrente da divergência [nao verificado]. Cabe no diagnóstico existente. **FECHA.** “Censo pela porta real: 761 divergências de marco e zero exceções na leitura da ata. O contador por operação já existe. Baixa sem nova obra.” `app/docs/BACKLOG.md:3307`, `app/docs/BACKLOG.md:1142`, `x_2_saida_j.txt:8`, `app/chamados/services/materializacao.py:581`, `app/chamados/services/materializacao.py:603`, `app/core/observ.py:60`.
+
+**3318 → 3316 · FOTO-DA-REABERTURA-MEIOS-PARES.** Pede medir autor ou instante que só existe no ato e pode sumir da foto da reabertura comum. **Defeito medido no recorte literal:** zero perguntas, pessoas e dias nos três campos com valor no ato e coluna vazia. A ressuscitação já lê a trilha. A reabertura comum ainda copia campos projetados, com uma exceção para o instante de validação. Valores diferentes com as duas fontes preenchidas [nao verificado]. A origem seria o escritor da foto. **FECHA.** “Zero casos de resposta, validação ou autor presentes só no ato no recorte medido. Baixa sem mudança. Reabrir com produtor real e perda de foto demonstrada.” `app/docs/BACKLOG.md:3316`, `x_2_saida_j.txt:9`, `app/chamados/services/disputa_emissao.py:1718`, `app/chamados/services/disputa_emissao.py:1731`, `app/chamados/models.py:4782`.
+
+**3326 → 3324 · TROCA-DE-POSTO-SALDO.** A sonda trata do saldo 4, em que uma edição concorrente pode repor o posto antigo após uma transferência. **Universo:** 107 pessoas, 64 dias e 138 dias-colaborador com transferências registradas. A edição ainda usa `salvar_inteiro`. Sobrescritas reais e seu alcance [nao verificado]. **FALTA MEDIR.** Cruzar a trilha de `HistoricoVinculo` com alterações posteriores que repuseram o posto anterior, descartando transferências e reversões intencionais. Confirmar o encadeamento pelas duas portas em teste concorrente. Cabe no escritor da edição, preservando os campos que ela não recebeu para mudar. `app/docs/BACKLOG.md:3324`, `x_2_saida_j.txt:10`, `app/colaboradores/models.py:548`, `app/colaboradores/views.py:1448`, `app/colaboradores/views.py:1504`, `app/colaboradores/services/colaborador.py:152`.
+
+**3327 → 3325 · RETRATADA-UM-JEITO-SALDO.** Pede conferir a apresentação das retratadas nas telas e no papel. **Cobertura por leitor:** das 26 combinações dia-colaborador de 18 pessoas em 17 dias, calendário e PDF retornaram as 26, e furos retornou 25, faltando uma combinação no conjunto comparado. O zero do espelho é do serviço antes de `montar_semanas`, que já acrescenta as marcas e as entrega ao template. Omissão no espelho exibido, motivo do caso ausente em furos e prévia [nao verificado]. **FALTA MEDIR.** Repetir só essas 26 combinações na janela de cada tela, com `montar_semanas`, `dataset_furos` e a prévia real de rescisão. A eventual cura é de apresentação e cruza os leitores da PAR. `app/docs/BACKLOG.md:3325`, `x_2_saida_j.txt:11`, `app/ponto/services/espelho.py:182`, `app/ponto/views.py:202`, `app/templates/ponto/espelho.html:267`, `app/relatorios/furos.py:122`, `app/folha/services/rescisao.py:104`, `app/docs/BACKLOG.md:3329`.
+
+**3328 → 3326 · O143-SALDO.** Pede medir custo e volume da O143 e conferir saldos da lavra, da lista e da pauta. **Classe de cadastro medida:** 8 pessoas e 33 dias segundo o medidor de batida sem vínculo, além de 1 pessoa sem previsto e total 1 na foto. Foram 28,774 s em `medir` e 0,019 s na leitura da foto sem o nominal. Tempo de gravação, custo da tela completa e corrida de duas lavras [nao verificado]. A lista C14 e o encaminhamento ao DP já existem. **DP.** Usar a lista C14 para verificar a vigência que cobre cada dia. Para a pessoa sem previsto, conferir a causa na C3 antes de corrigir cadastro. `app/docs/BACKLOG.md:1592`, `app/docs/BACKLOG.md:3326`, `x_2_saida_j.txt:12`, `app/escala/services/previsto_cego.py:170`, `app/escala/services/cadastro_realidade.py:719`, `app/escala/management/commands/lavrar_previsto_cego.py:45`.
+
+**3336 → 3333 · ENCERRAR-PERGUNTAS-FORA-DA-TRAVA.** Pede medir o uso do comando manual que grava a via fora da trava do colaborador. **Uso histórico medido:** 325 atos com trilha, em 113 pessoas, 20 dias e 325 dias-colaborador, mais 1 pessoa elegível hoje em 1 dia. O comando já usa `atomic` e a porta de encerramento, mas a escrita da via não adquiriu a trava do colaborador. Colisão, escrita perdida e execuções sem trilha [nao verificado]. **FALTA MEDIR.** Cruzar atos registrados com outras mudanças nas mesmas perguntas e reproduzir só a colisão candidata pelas portas reais em banco lateral. Uma correção na porta central cruza DESLIGADO-PORTA-DO-CHAMADO. `app/docs/BACKLOG.md:3333`, `app/docs/BACKLOG.md:2344`, `x_2_saida_j.txt:13`, `app/chamados/management/commands/encerrar_perguntas_com_fato.py:66`, `app/chamados/models.py:3968`.
+
+**3337 → 3334 · ANCORA-GUARDA-E-DIA-FILA.** Pede medir âncora duplicada e recálculo no dia errado. **Estoque e projeção:** zero destinos com mais de uma pergunta no filtro, zero cruzamentos de competência projetados e 24 instantes inválidos, sem alcance por pessoa ou dia para esses 24. A emissão ainda verifica antes da trava. A validação já agenda por `data_evento`, e o plantio recebe o instante confirmado. A projeção de `_dia_do_plantio` pode devolver primeiro o dia da pergunta ou da célula. Lavra errada e duplicata concorrente [nao verificado]. **FALTA MEDIR.** Confrontar a batida realmente plantada e seu dia apurável com o dia entregue a `recalcular_por_evento`. Para duplicata, contar emissões pela trilha do mesmo destino e testar sob concorrência só a guarda da origem. Escrita central cruza DESLIGADO-PORTA-DO-CHAMADO. `app/docs/BACKLOG.md:3334`, `app/docs/BACKLOG.md:2344`, `x_2_saida_j.txt:14`, `app/chamados/services/disputa_emissao.py:1362`, `app/chamados/services/validacao.py:816`, `app/chamados/services/materializacao.py:643`, `app/chamados/services/materializacao.py:1827`, `app/ponto/turnos.py:3066`.
+
+**3419 → 3412 · HJ-066.** Pede retirar os cards Férias e Benefícios dos dois dashboards do colaborador. **Universo:** 719 pessoas elegíveis ao ramo V2. A rota já renderiza V2, e os cards continuam nos dois templates. Pessoas e dias de exibição efetiva, e acessos ao V1 [nao verificado]. **FALTA MEDIR.** Se a trilha de acesso identificar renderizações, agregar pessoas e dias dos renders do `dashboard` por template. A origem é o próprio template. `app/docs/BACKLOG.md:3412`, `x_2_saida_j.txt:15`, `app/core/views.py:179`, `app/core/views.py:269`, `app/templates/core/dashboard_colaborador.html:154`, `app/templates/core/dashboard_colaborador_v2.html:104`.
+
+**3421 → 3414 · HJ-071.** Pede mostrar o período da declaração no espelho e no PDF no dia do turno, começando por conferir se está gravado. **Disponibilidade do dado medida:** 15 pessoas, 17 dias e 21 dias-colaborador com os dois horários, e 53 pessoas, 63 dias e 101 dias-colaborador sem o par. O DP já dispõe do escritor do período. O espelho mostra o rótulo da ausência, e o PDF consome a palavra do dia. A sonda não verifica qual ausência chegou a cada leitor. Identidade do relato e alcance da omissão [nao verificado]. **FALTA MEDIR.** Comparar as declarações com período com a ausência efetivamente selecionada por `cobertura_ausencia_periodo` e com as linhas dos dois leitores. Dado ausente cabe no cadastro. Omissão de período gravado cabe na apresentação, que cruza os leitores da PAR. `app/docs/BACKLOG.md:3414`, `x_2_saida_j.txt:16`, `app/ponto/services/ausencia.py:1176`, `app/ponto/services/ausencia.py:1188`, `app/ponto/turnos.py:2876`, `app/templates/ponto/espelho.html:206`, `app/relatorios/pdf_espelho.py:625`, `app/docs/BACKLOG.md:3329`.
+
+**3425 → 3418 · HJ-075-EC-FIRST.** Pede que a API use o vínculo de cada dia da escala exibida. **Defeito de seleção medido:** 6 pessoas, 14 dias e 46 dias-colaborador com vínculo distinto do juiz. A API ainda reutiliza uma única escala ativa nos 14 dias. `vinculos_dos_dias` já responde pela vigência de cada par. Diferença no conteúdo renderizado, uso e cache do aparelho [nao verificado]. A origem é o leitor da API. **FECHA.** “Em 14 dias, a API selecionou vínculo diferente do juiz para 6 pessoas e 46 dias-colaborador. Baixa sem obra neste recorte. Em caso de dúvida, conferir a escala pelo vínculo do dia.” `app/docs/BACKLOG.md:3418`, `x_2_saida_j.txt:17`, `app/api/views.py:897`, `app/api/views.py:910`, `app/escala/alimentacao.py:346`, `CLAUDE.md:233`.
+
+**3427 → 3420 · HJ-058-MEDIA-AUSENCIAS.** Pede inventariar os arquivos e descobrir a origem dos tipos inesperados. **Universo:** 858 referências em 287 pessoas, 179 dias e 848 dias-colaborador. O campo guarda a referência, e a porta já tem `tipo_real_documento` para classificar conteúdo. A mídia da sonda está em tmpfs. Bytes, arquivos órfãos, origem e pessoas ou dias com anexo defeituoso [nao verificado]. **FALTA MEDIR.** Cruzar `Ausencia.documento` com um inventário somente leitura do acervo de mídia, classificar com `tipo_real_documento` e contar referência sem arquivo, arquivo sem referência e tipo incompatível. O resultado aponta se cabe corrigir na entrada do anexo. `app/docs/BACKLOG.md:3420`, `x_2_saida_j.txt:18`, `app/ponto/models.py:782`, `app/ponto/services/ausencia.py:827`, `bin/sonda_leitura.sh:203`.
+
+**3448 → 3441 · ORIGEM-DISPUTA-ANCORA-FORA-DAS-OPCOES.** Pede conferir o rótulo da batida produzida por disputa de âncora. **Defeito medido:** zero batidas com rótulo cru, zero pessoas e zero dias na origem consultada. O escritor ainda usa `disputa_ancora`, a opção está ausente e o leitor devolveria o código cru. A saída cabe na origem do rótulo se surgir caso real. **FECHA.** “Zero batidas, pessoas e dias com rótulo cru de `disputa_ancora` na sonda. Baixa sem mudança. Reavaliar ao aparecer a primeira batida dessa origem.” `app/docs/BACKLOG.md:3441`, `x_2_saida_j.txt:19`, `app/chamados/services/materializacao.py:1827`, `app/ponto/models.py:16`, `app/ponto/services/procedencia_batida.py:28`.
+
+### Obras para abrir hoje
+
+Nenhuma das 22 linhas demonstrou, no dado entregue, um defeito elegível para abrir obra hoje. `CLAUDE.md:233`, `app/docs/BACKLOG.md:1964`, `app/docs/BACKLOG.md:3297`, `app/docs/BACKLOG.md:3307`, `app/docs/BACKLOG.md:3325`.
 
 ## 17/12 06:13 · sessao 95aeb0b2048a · UI-PILULA-HE-CENTRAL-COMPETENCIA-EM-FECHAMENTO · leitura · origem=Code
 
@@ -692,186 +762,4 @@ A foto E4B lê os três campos. A REGEN nominal exige guarda sob trava, e a rest
 
 O anexo registra **75 testes verdes e oito mutantes mortos**. Faltou o mutante específico que **aceita TXT revogado**, previsto na decisão. Também faltam provas para entrega entre consulta e escrita, erro SQL do juiz dentro do ato e transferência com cortes diferentes. O anexo traz totais de falhas, sem identificar as asserções que mataram cada mutante. Esta revisão foi estática. Os três blobs conferem com o diff fornecido. Vínculo com o commit inteiro e suíte completa [nao verificado]. `x_4_decisao.md:28` · `x_5_red.txt:1`, `:2`, `:9` · `x_1_diff.patch:2` · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:101`, `:115`
 
-## 17/12 05:05 · sessao 60e9d5a028d0 · O122-ETAPA-2 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar os REDs e os mutantes | onde: app/escala/views.py:151
-
-Diff entregue na cópia, sem commit. `git diff --check` passou. Conferi a sintaxe Python, os pares de tags de bloco dos templates, a expansão textual padrão do filtro compartilhado e a aplicação isolada dos nove patches com `git apply --check`. RED na base, execução dos mutantes, consultas HTTP, tetos medidos e clique em Chromium [nao verificado]. [nao verificado]
-
-Uma busca por dependências enumerou caminhos fora da cópia, inclusive na árvore viva. A busca foi de nomes de arquivos. [nao verificado]
-
-### O que mudou
-
-- `app/escala/views.py:100` carrega os vínculos de hoje em lote pela juíza e recorta pelo posto do vínculo decidido. A lista, o fragmento e o JSON usam os mesmos grupos. A árvore é montada em memória e a lixeira consulta referências de qualquer data. O quadro do DP usa a mesma data da carga. `app/escala/views.py:129`, `app/escala/views.py:151`, `app/escala/views.py:225`, `app/escala/views.py:239`
-- `app/templates/escala/tipos_lista.html:69` instala o filtro universal de praça, posto e `q` e o controle **Só em uso**, inicialmente desligado. A barra de gestão e o quadro de intervalos ficam na página completa. `app/templates/escala/tipos_lista.html:20`, `app/templates/escala/tipos_lista.html:30`
-- `app/templates/escala/_tipos_resultado.html:7` renderiza grupos expansíveis, escalas zeradas esmaecidas, destaques e contadores que abrem o painel pela própria rota do Plano. Na busca por escala, inclusive sem uso, o grupo abre e a escala fica destacada. Na busca por pessoa, o painel abre agrupado e mostra nome, matrícula, posto e empresa. `app/escala/views.py:164`, `app/templates/escala/_tipos_resultado.html:23`, `app/templates/escala/_tipos_resultado.html:73`
-- `app/templates/core/_filtro_campos.html:56` permite ocultar faixa alfabética e seletor de escala e configurar o rótulo de `q`. Os padrões reproduzem textualmente a saída anterior. `app/templates/core/_filtro_campos.html:91`, `app/templates/core/_filtro_campos.html:101`
-- `app/escala/tests/test_escala_roster.py:49` cobre vigência e autoridade da célula. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:91` cobre paridade, toggle, buscas, lixeira, orçamento de consultas, autorização e clique.
-
-### Mensagens dos REDs
-
-| Mutante | Teste e mensagem esperada na base | [nao verificado]
-|---|---|
-| M1 | `test_uso_de_hoje_respeita_vigencia_e_geradora` — “Hoje conta uma pessoa na geradora da célula e zera a concorrente, a futura e a encerrada.” `app/escala/tests/test_escala_roster.py:49` |
-| M2 | `test_mesmo_recorte_na_lista_no_fragmento_e_no_json` — “Praça, posto do vínculo decidido e q devem recortar as mesmas pessoas nas três leituras.” `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:91` |
-| M3 | `test_so_em_uso_preserva_raiz_com_uso_proprio_ou_de_filha` — “Só em uso retira os zeros e conserva as raízes com uso direto ou de uma filha.” `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:121` |
-| M4 | `test_q_de_pessoa_abre_painel_agrupado_e_destaca_na_primeira_carga` — “A primeira carga por nome abre o painel com todas as escalas encontradas.” `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:144` |
-| M5 | `test_q_busca_nome_e_codigo_de_escala_mesmo_sem_uso` — “Nome e código da escala conservam o uso e destacam o resultado de q.” `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:163` |
-| M6 | `test_lixeira_depende_das_referencias_e_das_filhas` — “A lixeira exige zero vínculos em qualquer data ou posto e zero filhas cadastradas.” `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:179` |
-| M7 | `test_consultas_de_dados_constantes_com_frota_maior` — “As consultas de dados não podem crescer com tipos e colaboradores.” `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:196` |
-| M8 | `test_rotas_da_ui_e_as_tres_leituras_exigem_ver_escalas` — “A terceira leitura deve entregar o fragmento na rota autorizada.” O mutante deve cair em “Sem ver_escalas, lista, fragmento e JSON precisam recusar a leitura.” `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:245` |
-| M9 | `test_contador_entrega_url_resolvida_e_abre_o_painel` — “O contador precisa fornecer um endereço navegável para seu painel.” O mutante deve cair em “O contador deve pedir o fragmento na própria rota do Plano.” `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:263` |
-
-### Mutantes independentes
-
-**M1 · `test_uso_de_hoje_respeita_vigencia_e_geradora`** — volta a exigir `ativa=True` do vínculo decidido. `app/escala/views.py:110`
-
-```diff
---- a/app/escala/views.py
-+++ b/app/escala/views.py
-@@ -109,3 +109,3 @@
-         vinculo = vinculos[colab.pk]
--        if vinculo is not None:
-+        if vinculo is not None and vinculo.ativa:
-             posto = postos[vinculo.posto_id]
-```
-
-**M2 · `test_mesmo_recorte_na_lista_no_fragmento_e_no_json`** — apaga o recorte no JSON. `app/escala/views.py:241`
-
-```diff
---- a/app/escala/views.py
-+++ b/app/escala/views.py
-@@ -240,3 +240,3 @@
-     """Retorna as pessoas do dia na escala, com o mesmo filtro aplicado ao Plano.""" [nao verificado]
--    pessoas, _ = _pessoas_por_tipo(_filtro_tipos(request.GET), timezone.localdate())
-+    pessoas, _ = _pessoas_por_tipo({}, timezone.localdate())
-     colabs = [{
-```
-
-**M3 · `test_so_em_uso_preserva_raiz_com_uso_proprio_ou_de_filha`** — retira a exceção da raiz com uso direto. `app/escala/views.py:142`
-
-```diff
---- a/app/escala/views.py
-+++ b/app/escala/views.py
-@@ -141,3 +141,3 @@
-         filhas = [f for f in descendentes(raiz) if not so_em_uso or uso[f.pk]]
--        if not so_em_uso or uso[raiz.pk] or filhas:
-+        if not so_em_uso or filhas:
-             arvore.append({'tipo': raiz, 'filhas': filhas,
-```
-
-**M4 · `test_q_de_pessoa_abre_painel_agrupado_e_destaca_na_primeira_carga`** — exige seleção explícita para abrir o painel. `app/escala/views.py:168`
-
-```diff
---- a/app/escala/views.py
-+++ b/app/escala/views.py
-@@ -167,3 +167,3 @@
-         for pk, grupo in pessoas.items()
--        if (str(pk) == painel if painel else pk in dados['tipos_de_pessoas'])
-+        if str(pk) == painel
-     ]
-```
-
-**M5 · `test_q_busca_nome_e_codigo_de_escala_mesmo_sem_uso`** — tira nome e código da escala da busca aplicada às pessoas. `app/escala/views.py:115`
-
-```diff
---- a/app/escala/views.py
-+++ b/app/escala/views.py
-@@ -114,5 +114,3 @@
- 
--    recorte = cfiltro.aplicar(populacao, filtro, leitor={
--        'nome': lambda p: p['colab'].nome + '\n' + _texto_busca_tipo(p['escala']),
--    })
-+    recorte = cfiltro.aplicar(populacao, filtro)
-     busca = filtro.get('q')
-```
-
-**M6 · `test_lixeira_depende_das_referencias_e_das_filhas`** — deixa o histórico inativo fora da guarda visual. `app/escala/views.py:157`
-
-```diff
---- a/app/escala/views.py
-+++ b/app/escala/views.py
-@@ -156,3 +156,3 @@
-     tipos = list(TipoEscala.objects.annotate(
--        tem_vinculo=Exists(EscalaColaborador.objects.filter(tipo_escala_id=OuterRef('pk'))),
-+        tem_vinculo=Exists(EscalaColaborador.objects.filter(tipo_escala_id=OuterRef('pk'), ativa=True)),
-         tem_filha=Exists(TipoEscala.objects.filter(template_pai_id=OuterRef('pk'))),
-```
-
-**M7 · `test_consultas_de_dados_constantes_com_frota_maior`** — apaga a carga em lote dos blocos usados pelos rótulos personalizados. `app/escala/views.py:159`
-
-```diff
---- a/app/escala/views.py
-+++ b/app/escala/views.py
-@@ -158,3 +158,3 @@
-         tem_filha=Exists(TipoEscala.objects.filter(template_pai_id=OuterRef('pk'))),
--    ).prefetch_related('blocos_ciclo').order_by('tipo_ciclo', 'codigo'))
-+    ).order_by('tipo_ciclo', 'codigo'))
-     por_id = {tipo.pk: tipo for tipo in tipos}
-```
-
-**M8 · `test_rotas_da_ui_e_as_tres_leituras_exigem_ver_escalas`** — remove `ver_escalas` da lista e do fragmento servido por ela. `app/escala/views.py:149`
-
-```diff
---- a/app/escala/views.py
-+++ b/app/escala/views.py
-@@ -148,3 +148,2 @@
- @login_required
--@acao_required('ver_escalas')  # J3 rbac 20/07: juiz por acao (leitura)
- @vary_on_headers('HX-Request')
-```
-
-**M9 · `test_contador_entrega_url_resolvida_e_abre_o_painel`** — restaura o endereço antigo `/painel/` no contador da filha. `app/templates/escala/_tipos_resultado.html:44`
-
-```diff
---- a/app/templates/escala/_tipos_resultado.html
-+++ b/app/templates/escala/_tipos_resultado.html
-@@ -43,4 +43,4 @@
-             {% if n %}
--            <a id="uso-{{ f.pk }}" href="{{ url_tipos }}?{% if recorte %}{{ recorte }}&amp;{% endif %}painel={{ f.pk }}"
--               hx-get="{{ url_tipos }}?{% if recorte %}{{ recorte }}&amp;{% endif %}painel={{ f.pk }}" hx-target="#tipos-resultado" hx-swap="innerHTML"
-+            <a id="uso-{{ f.pk }}" href="{{ url_tipos }}{{ f.pk }}/painel/"
-+               hx-get="{{ url_tipos }}{{ f.pk }}/painel/" hx-target="#tipos-resultado" hx-swap="innerHTML"
-                title="Ver pessoas nesta escala" style="font-size:10px;color:#0078d4;margin-right:8px;font-weight:600;">{{ n }}</a>
-```
-
-## 17/12 05:03 · sessao 21deb0b922f1 · UI-SETAS-CLASSE · construtor · origem=Code
-
-RESUMO: selo corrigido para `url` e `next_para` | proximo: certificação pelo Code e pelo opus verificador | onde: app/holerite/tests/test_selo_ha_download_attachment.py:104
-
-O diff na cópia reconhece `holerite:ver` e `holerite:download` nas duas formas. Quando o include recebe a URL resolvida em `pdf_href`, o selo verifica o `target` da âncora correspondente em `_btn_pdf.html`. [Selo](/home/ronald/wt-codex-ui-setas-classe-045930/app/holerite/tests/test_selo_ha_download_attachment.py:104) · [Chamada do include](/home/ronald/wt-codex-ui-setas-classe-045930/app/templates/holerite/lista_dp.html:67) · [Âncora do botão](/home/ronald/wt-codex-ui-setas-classe-045930/app/templates/core/_btn_pdf.html:35)
-
-O ensaio isolado reproduziu `link de abertura sumiu de lista_dp.html` antes da correção, passou depois e falhou com os dois mutantes abaixo. Também falhou com `target="_blank"` na âncora do botão. O ensaio usou `shlex.split` em lugar de `smart_split`. Suite Django [nao verificado]. [Asserções do selo](/home/ronald/wt-codex-ui-setas-classe-045930/app/holerite/tests/test_selo_ha_download_attachment.py:124) [nao verificado]
-
-**Mutante 1 — apaga o link e dispara `link de abertura sumiu de lista_dp.html`.** [Asserção](/home/ronald/wt-codex-ui-setas-classe-045930/app/holerite/tests/test_selo_ha_download_attachment.py:129)
-
-```diff
---- a/app/templates/holerite/lista_dp.html
-+++ b/app/templates/holerite/lista_dp.html
-@@ -64,7 +64,6 @@
-           {% else %}—{% endif %}
-         </td>
-         <td>
--          {% next_para 'holerite:ver' h.pk as url_ver %}{% include 'core/_btn_pdf.html' with pdf_href=url_ver pdf_title='Abre o holerite desta competência' %}
-         </td>
-       </tr>
-       {% empty %}
-```
-
-**Mutante 2 — troca o include por uma âncora que pede janela nova e dispara `lista_dp.html ainda abre o PDF em janela nova`.** [Asserção](/home/ronald/wt-codex-ui-setas-classe-045930/app/holerite/tests/test_selo_ha_download_attachment.py:131)
-
-```diff
---- a/app/templates/holerite/lista_dp.html
-+++ b/app/templates/holerite/lista_dp.html
-@@ -64,7 +64,7 @@
-           {% else %}—{% endif %}
-         </td>
-         <td>
--          {% next_para 'holerite:ver' h.pk as url_ver %}{% include 'core/_btn_pdf.html' with pdf_href=url_ver pdf_title='Abre o holerite desta competência' %}
-+          <a href="{% next_para 'holerite:ver' h.pk %}" target="_blank">PDF</a>
-         </td>
-       </tr>
-       {% empty %}
-```
-
-_3620 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3622 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
