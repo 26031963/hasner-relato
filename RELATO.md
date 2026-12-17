@@ -8347,6 +8347,14 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 04:51 colhido UI-PILULA-HE-CENTRAL-COMPETENCIA-EM-FECHAMENTO construtor_c3/r.rc (04:50 rc=0): c3 = 55cd75627, os dois bloqueios curados
 - 04:54 colhido O122-ETAPA-2 censo1/r.rc (04:52 rc=0): dossie fechado; na sombra 5 pessoas e 5 tipos mudam de contagem
 - 04:55 DESPACHO FILA-LIVRE le_1712m: 4 candidatas pela ENTRADA-DE-OBRA -> Codex; 20 destinos anotados no BACKLOG
+- 04:59 colhido UI-SETAS-CLASSE recorte_s1/r.rc (04:59 rc=1): 16 de 16 mutantes mortos; 1 vermelho em 3440, selo que so reconhece a forma antiga do link
+- 04:59 superado UI-SETAS-CLASSE verif_s1/r.rc (04:59 rc=3): nao abriu
+- 04:59 superado UI-SETAS-CLASSE inteira_s1/r.rc (04:59 rc=3): nao rodou
+- 05:02 colhido FILA-LIVRE le_1712m/r.rc (05:01 rc=0): os 4 defeitos existem; 1 sem efeito real, 1 fica na O-OUTBOX, 2 em medida
+- 05:02 colhido O10-D-PERMUTA-RECIPROCA volta_j13/r.rc (05:01 rc=0): volta verde
+- 05:02 superado O10-D-PERMUTA-RECIPROCA inteira_j13/r.rc (05:01 rc=3): vale a inteira_j13b
+- 05:03 colhido FILA-LIVRE sondas_1712m/r.rc (05:02 rc=0): C2 2 de 80 pessoas em producao; E2 4 pessoas e 8 faltas na sombra; nenhuma vira obra, as 8 faltas vao a lista do DP
+- 05:04 colhido UI-SETAS-CLASSE construtor_s2/r.rc (05:03 rc=0): s2 = 72099833e, so o selo
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.

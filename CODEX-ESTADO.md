@@ -1,7 +1,229 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 04:59** · publicado em **17/12/2026 04:59** (UTC-3)
+> Ultima resposta processada: **17/12/2026 05:03** · publicado em **17/12/2026 05:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 05:03 · sessao 21deb0b922f1 · UI-SETAS-CLASSE · construtor · origem=Code
+
+RESUMO: selo corrigido para `url` e `next_para` | proximo: certificação pelo Code e pelo opus verificador | onde: app/holerite/tests/test_selo_ha_download_attachment.py:104
+
+O diff na cópia reconhece `holerite:ver` e `holerite:download` nas duas formas. Quando o include recebe a URL resolvida em `pdf_href`, o selo verifica o `target` da âncora correspondente em `_btn_pdf.html`. [Selo](/home/ronald/wt-codex-ui-setas-classe-045930/app/holerite/tests/test_selo_ha_download_attachment.py:104) · [Chamada do include](/home/ronald/wt-codex-ui-setas-classe-045930/app/templates/holerite/lista_dp.html:67) · [Âncora do botão](/home/ronald/wt-codex-ui-setas-classe-045930/app/templates/core/_btn_pdf.html:35)
+
+O ensaio isolado reproduziu `link de abertura sumiu de lista_dp.html` antes da correção, passou depois e falhou com os dois mutantes abaixo. Também falhou com `target="_blank"` na âncora do botão. O ensaio usou `shlex.split` em lugar de `smart_split`. Suite Django [nao verificado]. [Asserções do selo](/home/ronald/wt-codex-ui-setas-classe-045930/app/holerite/tests/test_selo_ha_download_attachment.py:124) [nao verificado]
+
+**Mutante 1 — apaga o link e dispara `link de abertura sumiu de lista_dp.html`.** [Asserção](/home/ronald/wt-codex-ui-setas-classe-045930/app/holerite/tests/test_selo_ha_download_attachment.py:129)
+
+```diff
+--- a/app/templates/holerite/lista_dp.html
++++ b/app/templates/holerite/lista_dp.html
+@@ -64,7 +64,6 @@
+           {% else %}—{% endif %}
+         </td>
+         <td>
+-          {% next_para 'holerite:ver' h.pk as url_ver %}{% include 'core/_btn_pdf.html' with pdf_href=url_ver pdf_title='Abre o holerite desta competência' %}
+         </td>
+       </tr>
+       {% empty %}
+```
+
+**Mutante 2 — troca o include por uma âncora que pede janela nova e dispara `lista_dp.html ainda abre o PDF em janela nova`.** [Asserção](/home/ronald/wt-codex-ui-setas-classe-045930/app/holerite/tests/test_selo_ha_download_attachment.py:131)
+
+```diff
+--- a/app/templates/holerite/lista_dp.html
++++ b/app/templates/holerite/lista_dp.html
+@@ -64,7 +64,7 @@
+           {% else %}—{% endif %}
+         </td>
+         <td>
+-          {% next_para 'holerite:ver' h.pk as url_ver %}{% include 'core/_btn_pdf.html' with pdf_href=url_ver pdf_title='Abre o holerite desta competência' %}
++          <a href="{% next_para 'holerite:ver' h.pk %}" target="_blank">PDF</a>
+         </td>
+       </tr>
+       {% empty %}
+```
+
+## 17/12 05:01 · sessao d4dd3a07b94e · FILA-LIVRE · leitura · origem=Code
+
+RESUMO: os quatro defeitos estruturais persistem na cópia | proximo: medir o diferencial e o estoque na sombra, e reproduzir o rollback do push em teste | onde: app/ponto/services/teto_na_lista.py:49, app/ponto/management/commands/detectar_ausencias.py:622, app/ponto/services/vinculo_na_lista.py:155, app/chamados/services/disputa_emissao.py:1335
+
+O hash Git `1536c9e51603cfbd9c2122dbba53df58f650044e` ficou [nao verificado], pois `git rev-parse HEAD` encontrou a pasta sem repositório Git. Os três scripts passaram na compilação Python em memória. Execução das sondas, testes, banco e logs de produção [nao verificado]. Entrego os corpos para `bin/sonda_leitura.sh --sombra <arquivo.py>`. O wrapper inicializa o shell Django e escreve sua trilha de execução, por isso ficou fora desta leitura. Duas leituras excederam a dieta solicitada, uma busca trouxe o wrapper inteiro e uma janela do detector teve 139 linhas. `bin/sonda_leitura.sh:67–89,235–250`, `app/ponto/management/commands/detectar_ausencias.py:227–365`.
+
+## TETO-NA-LISTA-DOIS-RELOGIOS
+
+**Existe e já faz em parte.** O comando lê `localdate()` para o dia da lavra. `medir` lê `now()` de novo, mantém o primeiro dia para a janela e envia o segundo instante a `InsumosDoDono`. Na virada, o espelho pode receber D e um instante de D+1. Nesta cópia, o resultado do motor que o dono lê vem da janela baseada em `hoje`. O segundo instante entra na montagem do espelho. Uma mudança de dono ou de item C9 por essa diferença ficou [nao verificado]. C9 já é publicado a partir da lavra. C12 já lê um instante na borda e deriva dele o dia gravado. `app/ponto/management/commands/lavrar_teto_do_dia.py:26–34`, `app/ponto/services/teto_na_lista.py:39–54,68–86`, `app/ponto/management/commands/e6_oraculo.py:162–195`, `app/ponto/services/espelho.py:1281–1314,1377–1380`, `app/escala/services/cadastro_realidade.py:431–444`, `app/ponto/management/commands/lavrar_cxr_do_motor.py:27–40`, `app/ponto/services/cxr_na_lista.py:47–60`.
+
+**Quanto afeta.** A lavra guarda `data_ref` e o instante de gravação. Os dois instantes amostrados ficaram [nao verificado]. O cron está configurado para 08h28. A sonda compara duas medições reais sobre a mesma foto da sombra, simulando a virada de **16 para 17/12/2026** apenas na leitura interna de `medir`. A janela é a competência de 16/12 e as duas anteriores de cada empresa, até 16/12 inclusive. Ela conta o universo C9 retornado e os colaboradores, datas e pares com alteração no resultado. Frequência histórica da corrida [nao verificado]. `app/config/crons.py:556–562`, `app/ponto/services/teto_na_lista.py:25–54,78–99,110–130`.
+
+```python
+from collections import Counter, defaultdict
+from datetime import date, datetime, time, timedelta
+from sys import _getframe
+from unittest.mock import patch
+
+from django.db import connection, transaction
+from django.utils import timezone
+from django_tenants.utils import schema_context
+
+from ponto.services.teto_na_lista import medir
+
+dia = date(2026, 12, 16)
+antes = timezone.make_aware(datetime.combine(dia, time(23, 59, 59)))
+depois = antes + timedelta(seconds=1)
+relogio_real = timezone.now
+
+def medir_com(instante):
+    def relogio():
+        if _getframe(1).f_code is medir.__code__:
+            return instante
+        return relogio_real()
+
+    with patch.object(timezone, 'now', new=relogio):
+        return medir(hoje=dia, competencias=3)
+
+def por_par(resultado):
+    grupos = defaultdict(Counter)
+    for item in resultado['itens']:
+        grupos[item['colab'], item['data']][tuple(sorted(item.items()))] += 1
+    return grupos
+
+with schema_context('juliani'), transaction.atomic(), connection.cursor() as cursor:
+    cursor.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY')
+    coerente = medir_com(antes)
+    partido = medir_com(depois)
+
+print('erros_coerente', coerente['erros'], flush=True)
+print('erros_partido', partido['erros'], flush=True)
+if coerente['erros'] or partido['erros']:
+    raise SystemExit(2)
+a, b = por_par(coerente), por_par(partido)
+mudou = {par for par in a.keys() | b.keys() if a.get(par) != b.get(par)}
+print('colaboradores_c9', len({c for c, _ in a}), flush=True)
+print('dias_c9', len({d for _, d in a}), flush=True)
+print('colaboradores_com_diff', len({c for c, _ in mudou}), flush=True)
+print('dias_com_diff', len({d for _, d in mudou}), flush=True)
+print('pares_com_diff', len(mudou), flush=True)
+```
+
+**Origem, ordem e menor fatia.** A correção cabe na borda do comando, com `agora` obrigatório em `medir` e o dia da lavra derivado da mesma amostra. Validação de cadastro ou aviso deixa as duas amostras em uso. L-128 e o ADR já decidem Clock Injection. O backlog põe o item na fila 2, registra `RELOGIO-FORA-DA-BORDA` como instrumento pós-20 e registra `PAR-PELO-TURNO` no entorno do C9. Trava específica sobre a injeção do relógio [nao verificado]. A fatia toca `lavrar_teto_do_dia.py`, `teto_na_lista.py` e o teste C9. `lavrar` é o escritor do snapshot. `ultimo_lavrado` abastece Cadastro × Realidade e, pela lista, tela, PDF e vigia. RED esperado: forçar a virada e exigir que `data_ref` e o instante recebido por `InsumosDoDono` venham da primeira amostra. Um segundo RED exige uma leitura na borda e `agora` obrigatório no serviço. Execução [nao verificado]. `app/docs/LEIS.md:152`, `app/docs/PLANO-PADROES.md:97–103`, `app/docs/BACKLOG.md:946,2160,2628`, `app/ponto/services/teto_na_lista.py:110–130`, `app/escala/services/cadastro_realidade.py:431–444`, `app/escala/views.py:526–546`, `app/chamados/services/vigia_fio.py:185–216`, `app/ponto/tests/test_col129_teto_vira_lista.py:139–165`, `app/ponto/tests/test_cxr_tela_le_o_motor.py:438–486`.
+
+## E2-EMISSORES-FATOS-DO-DIA
+
+**Existe e já faz em parte.** `_abrir_chamado` veta o `feriado` de `fatos_do_dia`, depois consulta o posto do vínculo do dia e a célula. A folga avulsa válida de um vínculo anterior pode vencer no juiz enquanto a célula segue `trabalha=True` e com veredito que deixa passar. O caso está previsto na lei da folga da pessoa e na lacuna registrada do gerador. Quando a célula já reflete a folga, seu veto funciona. A montagem da grade já pergunta ao juiz da folga. Depois do nascimento, o evento E2 pode retratar a falta viva, e o vigia usa a mesma leitura. `app/ponto/management/commands/detectar_ausencias.py:612–639`, `app/ponto/marcos.py:166,202–210`, `app/ponto/precedencia.py:347–363,379–407`, `app/docs/CORTES.md:520`, `app/docs/BACKLOG.md:1124`, `app/escala/utils.py:1228–1252`, `app/ponto/portas/celula.py:608–611`, `app/chamados/services/feriado_reavaliar.py:24–41,69–90`, `app/config/crons.py:2202–2208`.
+
+**Quanto afeta.** Janela de **30 dias civis completos até ontem**, pela data do fato. `passivo` conta faltas vivas que o leitor real de retratação aponta hoje como folga. `exposicao` conta, entre colaboradores hoje em operação, células existentes cujo dia era previsto, cuja faixa vencedora é folga e que passam pelo veto da célula. A exposição mede a divergência antes dos demais portões de emissão. O `--dry-run` do detector sai antes do funil. Saber se a folga já existia no nascimento de cada chamado, inclusive dos já retratados, fica [nao verificado]. `app/ponto/management/commands/detectar_ausencias.py:97–106,435–442,612–639`, `app/chamados/services/feriado_reavaliar.py:15–41`, `app/escala/alimentacao.py:54–79`, `app/ponto/precedencia.py:242–268,347–363`.
+
+```python
+from datetime import timedelta
+
+from django.utils import timezone
+from django_tenants.utils import schema_context
+
+from chamados.services.feriado_reavaliar import espurios, universo
+from colaboradores.queries import colaboradores_em_operacao
+from core.constants import isento_ponto
+from escala.alimentacao import celulas_do_periodo
+from ponto.marcos import celula_veta_cobranca
+from ponto.precedencia import fatos_do_dia, fatos_do_periodo
+
+with schema_context('juliani'):
+    fim = timezone.localdate() - timedelta(days=1)
+    inicio = fim - timedelta(days=29)
+    passivo = {
+        (ch.colaborador_id, dia)
+        for ch, dia in espurios(universo().iterator(chunk_size=500))
+        if inicio <= dia <= fim and fatos_do_dia(ch.colaborador, dia)['faixa'] == 'folga'
+    }
+
+    exposicao = set()
+    colabs = colaboradores_em_operacao().select_related('empresa', 'posto')
+    for colab in colabs.iterator(chunk_size=500):
+        if isento_ponto(colab):
+            continue
+        celulas = celulas_do_periodo([colab.pk], inicio, fim)
+        if not celulas:
+            continue
+        fatos = fatos_do_periodo(colab, inicio, fim, celulas_geradoras=celulas)
+        for dia, fato in fatos.items():
+            if (
+                fato['faixa'] == 'folga'
+                and (colab.pk, dia) in celulas
+                and fato['era_dia_previsto'] is True
+                and not celula_veta_cobranca(colab.pk, dia)
+            ):
+                exposicao.add((colab.pk, dia))
+
+for nome, pares in (('passivo', passivo), ('exposicao', exposicao)):
+    print(f'{nome}_colaboradores', len({c for c, _ in pares}), flush=True)
+    print(f'{nome}_dias', len({d for _, d in pares}), flush=True)
+    print(f'{nome}_pares', len(pares), flush=True)
+```
+
+**Origem, ordem e menor fatia.** O cadastro já pode conter a folga válida. A cura da linha nominal é aplicar no funil o veto para folga reconhecida pela precedência, usando o juiz existente e mantendo a avaliação de cobertura parcial, do posto do dia e de limbo. L-001/L-002 orientam a origem e a autoridade única. `BACKLOG:1220` põe a obra na fila 2 depois do contrato 20 e libera o rebaixamento. `GRADE-FOLGA-GERADOR` trata da célula que alimenta o funil. A fatia nominal fecha detector, retroativo e cartório no mesmo `_abrir_chamado`, com `ChamadoColaborador.abrir` como escritor e o evento E2 como leitor de retratação. Para fechar a classe em todos os nascimentos, a mesma leitura precisa alcançar também `reconciliar_grade._emitir_furo` e `reemitir_chamado_do_dia`, que chegam à porta por fora do funil nominal. `app/docs/LEIS.md:59–61,69`, `app/docs/BACKLOG.md:1124,1220`, `app/core/juizes.py:194–199`, `app/ponto/management/commands/detectar_ausencias.py:612–639,703–723`, `app/ponto/tests/test_t31_gate_celula.py:71–76`, `app/ponto/management/commands/reconciliar_grade.py:488–519`, `app/chamados/reconciliador.py:1091–1110`.
+
+**RED esperado.** Folga avulsa do vínculo antigo, célula `trabalha=True` com `veredito='furo'`, régua válida e posto aberto devem vetar antes de `ChamadoColaborador.abrir`. A folga de calendário do vínculo alheio deve permitir chegar à porta. Controles cobrem feriado, folga já lavrada na célula e ausência parcial com marco descoberto. O caso com `nunca_bateu` já sai pelo veto da célula e esconderia o RED. Execução [nao verificado]. `app/ponto/precedencia.py:347–363`, `app/ponto/marcos.py:166,202–210`, `app/ponto/tests/test_t31_gate_celula.py:55–68`, `app/ponto/tests/test_grade_folga_juiz_sitios.py:159–171`, `app/ponto/services/cartorio.py:2099–2112`.
+
+## C2-REVISAO-SO-PELO-POSTO
+
+**Existe e já faz em parte.** `colabs_em_revisao` lê a última lavra, filtra desligados e compara `posto_id`. A correção da coordenada no mesmo posto pode deixar o C8 na lista. O geofence consulta esse filtro e também o chamado legado vivo. No ramo `fora`, a revisão converte a acusação em alerta de cadastro sem push. O cron semanal explica os sete dias do anexo em operação normal. O leitor tem duração determinada pela próxima lavra efetiva. O reconciliador já usa `vinculo_diverge` para retratar chamado vivo por evento da batida, e a próxima lavra pode retirar a linha. `app/ponto/services/vinculo_na_lista.py:66–95,127–155`, `app/escala/services/cadastro_realidade.py:395–404`, `app/ponto/services/geofence.py:64–83,308–334`, `app/config/crons.py:644–646`, `app/ponto/signals.py:245–254`, `app/chamados/reconciliador.py:299–304,1772–1798`.
+
+**Quanto afeta.** A sombra apaga latitude, longitude e precisão das batidas. A régua devolve `None` sem GPS, e a lavra guarda o ID do posto. O impacto causal da correção de coordenada fica [nao verificado]. A sonda conta C8 atual, aplica a régua real e cruza a coorte atual com alertas gravados da última lavra em diante, limitados aos **últimos 7 × 24h**. Os dias são as datas civis de criação dos alertas. O cruzamento mede alcance observável, e `sem_veredito` quantifica a falta de evidência para julgar. `bin/sombra_regras_pessoais.py:70–77`, `bin/sombra_mascara_pessoal.py:16–21`, `app/ponto/services/geofence.py:40–67`, `app/ponto/services/vinculo_na_lista.py:98–109,127–155`, `app/ponto/models.py:231–248`.
+
+```python
+from datetime import datetime, timedelta
+
+from django.utils import timezone
+from django_tenants.utils import schema_context
+
+from colaboradores.models import Colaborador
+from ponto.models import AlertaGeofence
+from ponto.services.geofence import vinculo_diverge
+from ponto.services.vinculo_na_lista import colabs_em_revisao, ultimo_lavrado
+
+with schema_context('juliani'):
+    agora = timezone.now()
+    lavra = ultimo_lavrado()
+    revisao = colabs_em_revisao()
+    regua = {
+        c.pk: vinculo_diverge(c)
+        for c in Colaborador.objects.filter(pk__in=revisao).select_related('posto').iterator()
+    }
+    pares = set()
+    if lavra.get('medido_em'):
+        inicio = max(agora - timedelta(days=7), datetime.fromisoformat(lavra['medido_em']))
+        alertas = AlertaGeofence.objects.filter(
+            colaborador_id__in=revisao,
+            tipo='vinculo_divergente',
+            criado_em__gte=inicio,
+            criado_em__lt=agora,
+        ).values_list('colaborador_id', 'criado_em')
+        pares = {(cid, timezone.localdate(em)) for cid, em in alertas.iterator()}
+
+print('lavra_disponivel', int(bool(lavra.get('medido_em'))), flush=True)
+print('colaboradores_c8', len(revisao), flush=True)
+print('colaboradores_regua_false', sum(v is False for v in regua.values()), flush=True)
+print('colaboradores_sem_veredito', sum(v is None for v in regua.values()), flush=True)
+print('colaboradores_no_cruzamento', len({c for c, _ in pares}), flush=True)
+print('dias_no_cruzamento', len({d for _, d in pares}), flush=True)
+print('pares_no_cruzamento', len(pares), flush=True)
+```
+
+**Origem, ordem e menor fatia.** A tela já valida e grava coordenada e raio no mesmo posto. O aviso C8 já existe. Para retirar a revisão vencida, a menor fatia usa `vinculo_diverge` no filtro comum, retirando a linha quando a régua retorna `False` e preservando `None`. O escritor da lavra é `detectar_vinculo_divergente` → `lavrar`. Os leitores da mudança são C8, geofence e o fechador por prova nominal. L-001/L-002/L-099 sustentam a decisão comum. O backlog põe C2 na fila 1 para medir, exige prova nominal para o fechamento pela lista e trata os legados vivos em item próprio, com contador e dono. A união do geofence com esses chamados continua aplicável. `app/colaboradores/views.py:803–829,887–917`, `app/ponto/management/commands/detectar_vinculo_divergente.py:32–52`, `app/ponto/services/vinculo_na_lista.py:113–124,140–155`, `app/ponto/services/geofence.py:70–83`, `app/ponto/management/commands/fechar_chamados_vinculo_na_lista.py:31–60`, `app/docs/LEIS.md:59–61,124`, `app/docs/BACKLOG.md:1875,1910,1915`.
+
+**RED esperado.** Depois de lavrar, mudar só a coordenada e usar GPS suficiente para a régua dar `False`. Sem chamado legado, C8 e `_cadastro_em_revisao` devem cair, e uma nova batida precisa efetivamente fora deve produzir `ponto_fora`, com a amostra ainda suficiente para a régua dar `False`. Controles cobrem `None`, troca de posto e legado vivo. Medição de custo no ramo de acusação da batida e execução dos REDs [nao verificado]. `app/ponto/tests/test_c2_vinculo_vira_lista.py:73–85`, `app/ponto/tests/test_c2fix_cadastro_em_revisao_uniao.py:61–82`, `app/ponto/services/geofence.py:33–67,308–334`, `app/api/views_core.py:764`.
+
+## O-OUTBOX-PUSH-ANTES-DO-COMMIT [nao verificado]
+
+**Existe.** O repasse de órfãos chama `_enviar_push_disputa_colab` dentro do próprio `atomic`, e a âncora usa o mesmo emissor dentro de outro `atomic`. O emissor tenta Web Push e FCM ali mesmo. A recobrança também chama FCM diretamente, dentro do `atomic` da view. O aviso à supervisão vem depois de `ChamadoColaborador.abrir`. Na passagem pelo cartório sob a transação da lavra, esse aviso ainda roda antes do commit externo. A existência de uma transação envolvente na chamada direta do cron ficou [nao verificado]. `app/chamados/services/disputa_emissao.py:1072,1334–1336,1367,1424–1427,1882–1894,1913–1945`, `app/chamados/views.py:1425–1447`, `app/ponto/management/commands/detectar_ausencias.py:442,703–723,784–797`, `app/ponto/services/cartorio.py:1064–1086,1113,2109–2112,2206–2220,2479–2494`.
+
+**Já faz em outro caminho.** O O-OUTBOX grava `EventoCelula` como fato de domínio e o consumidor agendado por minuto processa fora do ato original. A fila atual carimba o processamento da célula. A fábrica da célula silencia push. Há ainda um exemplo de Web Push e FCM após commit na aprovação de ausência. Os três fluxos listados acima continuam tentando entregar inline. `app/ponto/portas/celula.py:1076–1087`, `app/escala/models.py:1987–2009`, `app/chamados/reconciliador.py:1545–1556,1594–1623`, `app/config/crons.py:428–429`, `app/chamados/services/fabrica_da_celula.py:179–187,218`, `app/ponto/views.py:2888–2900`.
+
+**Quanto afeta.** Colaboradores e dias com push enviado antes de um rollback em produção [nao verificado]. Uma leitura de chamados e eventos persistidos perde justamente o ato desfeito. `EventoCelula` guarda processamento da célula, Web Push devolve contagens à chamada, e FCM escreve o retorno no logger. A função real que demonstra o efeito passa por escrita transacional e envio externo. A prévia do feriado também grava dentro de um savepoint desfeito. Com a porta de leitura, uma sonda desses caminhos não mede o efeito pedido. A janela de produção ficou [nao verificado]. `app/escala/models.py:2000–2009`, `app/chamados/push_utils.py:38–61`, `app/chamados/fcm_utils.py:85–94`, `app/chamados/services/disputa_emissao.py:1072,1334–1336`, `app/colaboradores/services/feriado_do_posto.py:390–426`, `bin/sonda_leitura.sh:7–16`.
+
+**Origem, ordem e menor fatia.** Cadastro e aviso de tela deixam a ordem entre envio e commit como está. A origem é a fronteira do efeito externo. O corte do O-OUTBOX já decide que o fato entra no mesmo `atomic` e que o consumidor trabalha fora da pilha. A linha do push registra a classe e reserva a prévia de produção para a fatia da tela. A decisão específica de chave e persistência para push ficou [nao verificado]. A menor fatia proposta é um registro de saída de notificação por ato e canal, escrito no `atomic` da disputa, da recobrança ou da emissão de ausência, com um consumidor pós-commit lendo o pedido e chamando os transportes existentes. Arquivos de entrada são `disputa_emissao.py` e `detectar_ausencias.py`; o modelo e a migração guardam intenção e baixa, e `reconciliador.py` é a integração proposta com o consumidor. A view e a trilha da recobrança devem ler o significado correto do retorno, pois hoje dizem que o aviso já foi reenviado. A chave precisa distinguir uma recobrança legítima nova de um retry do mesmo ato. `app/docs/CORTES.md:510`, `app/docs/BACKLOG.md:817,2209,2229`, `app/docs/PLANO-PADROES.md:15–22`, `app/chamados/reconciliador.py:1545–1556`, `app/chamados/views.py:1445–1452`, `app/chamados/services/disputa_emissao.py:1872–1894`.
+
+**REDs esperados.** Cobrir repasse, âncora, recobrança e supervisão pelo cartório, com transportes substituídos por dublês. Antes do commit, exigir zero chamadas ao transporte. Com rollback externo, exigir zero entregas e zero pedidos persistidos. Com commit, exigir um pedido por chave e uma entrega após drenar. Um segundo dreno de pedido já baixado deve produzir zero chamadas adicionais, e uma nova recobrança deve gerar outro pedido. O teste atual da recobrança espera a chamada já no retorno do POST e precisa passar a observar o consumo. Execução [nao verificado]. `app/chamados/services/disputa_emissao.py:1334–1336,1424–1427,1882–1894`, `app/ponto/services/
+
+[truncado em 20000 de 20125 caracteres]
 
 ## 17/12 04:59 · sessao 4ab5a793f366 · - · - · origem=Ronald (tmux)
 
@@ -714,47 +936,4 @@ RESUMO: bloqueia 1 | fila 3 | proximo: barrar superusuário inativo nas duas por
 2. O recorte relata 1.253 testes OK. **a/d** caem nos mesmos dois REDs da permuta, **b** nos dois subcasos da decisão e **c** no positivo e em um subcaso. A causa exata de cada morte e o vínculo da execução com o hash ficam [nao verificado]. O RED da decisão verifica estado final e ausência de trilha, sem capturar SQL. O selo da permuta observa só a primeira trava por tabela. `x_red.txt:1`, `app/ponto/tests/test_carta_permuta.py:52`, `app/ponto/tests/test_o10d_permuta_reciproca.py:181`, `app/ponto/tests/test_o10d_permuta_reciproca.py:608`
 3. A docstring agora acerta `pedido_id` opcional. Ainda generaliza a recusa em `barrados`, que depende de lista e não cobre os `ValueError` de entrada. No pós-commit, o cartório ainda pode reler o relógio. `app/ponto/portas/celula.py:1106`, `app/ponto/portas/celula.py:1127`, `app/ponto/portas/celula.py:1243`, `app/ponto/portas/celula.py:536`, `app/ponto/services/cartorio.py:2405`
 
-## 17/12 04:27 · sessao 99b9f1f4660e · UI-SETAS-CLASSE · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar RED, mutantes e suíte, depois Opus verificar | onde: app/core/tests/test_setas_voltar_origem.py:45
-
-- **Histórico.** Corrigi o include e a seta aponta para **Exportar**. O componente compartilhado renderiza o link. `app/templates/folha/historico_exportacoes.html:4`, `app/templates/core/_voltar.html:6`
-- **Inteligência.** O alerta e a tabela levam a URL de origem com os filtros. A tabela codifica o envelope para a URL e aplica `escapejs`. A seta do Detalhe usa a tag existente, que consulta o juiz de destino. `app/templates/inteligencia/index.html:62`, `app/templates/inteligencia/index.html:315`, `app/templates/colaboradores/detalhe.html:9`, `app/core/templatetags/nav_extras.py:42`
-- **Holerite.** O botão PDF recebe a origem da lista, da busca ou da célula. Os fragmentos usam a página pai e adotam a lista do DP quando o cabeçalho não fornece uma origem válida. O visualizador consulta `destino_volta` e usa **Meus holerites** como padrão do titular e **Holerites do DP** como padrão do gestor. A âncora conserva a classe e aparece no modo app. A rota atual da lista renderiza a matriz, por isso o teste da lista antiga renderiza seu template diretamente. `app/templates/holerite/lista_dp.html:67`, `app/templates/holerite/_busca_resultado.html:9`, `app/templates/holerite/_busca_resultado.html:29`, `app/templates/holerite/_celula_lista.html:11`, `app/templates/holerite/_celula_lista.html:148`, `app/templates/core/_btn_pdf.html:35`, `app/core/respostas.py:80`, `app/holerite/views.py:90`, `app/holerite/views.py:1338`, `app/templates/holerite/ver.html:56`, `app/core/tests/test_setas_voltar_origem.py:165`
-
-**RED e mutantes**
-
-| Caso | Mutante e falha esperada |
-|---|---|
-| Histórico e selo de includes | Restaurar `_voltar.html` faz o GET falhar na renderização e o selo apontar o arquivo ausente. Suprimir a acusação do selo faz falhar a prova com o include inexistente. `app/core/tests/test_setas_voltar_origem.py:45`, `app/core/tests/test_setas_voltar_origem.py:99` |
-| Inteligência | Restaurar `next=inteligencia` em cada link faz a volta cair no Painel. Retirar a codificação do envelope na tabela perde os filtros. Aceitar a origem externa troca indevidamente o destino esperado do Detalhe. `app/core/tests/test_setas_voltar_origem.py:104` |
-| Idas do DP | Restaurar o `url` simples em cada um dos três links perde a origem. Usar a URL do fragmento em vez da página pai faz a busca parcial e a célula devolverem o endpoint do fragmento. `app/core/tests/test_setas_voltar_origem.py:165`, `app/core/tests/test_setas_voltar_origem.py:172`, `app/core/tests/test_setas_voltar_origem.py:183` |
-| Visualizador | Fixar **Meus holerites** quebra o padrão do gestor. Ignorar o juiz perde a origem explícita do titular no app. Ocultar a âncora no app quebra a asserção do botão. `app/core/tests/test_setas_voltar_origem.py:190`, `app/core/tests/test_setas_voltar_origem.py:195` |
-
-Os dois selos existentes de navegação passaram. Em memória, a varredura acusou o include antigo e o include de prova, a expressão JavaScript perdeu os filtros na base e no mutante sem codificação, e a view isolada rejeitou a origem externa e distinguiu os padrões do gestor e do titular. `app/core/tests/test_selo_volta_ao_contexto.py:330`, `app/core/tests/test_selo_volta_ao_contexto.py:412`, `app/templates/folha/historico_exportacoes.html:4`, `app/templates/inteligencia/index.html:315`, `app/holerite/views.py:1341`
-
-A suíte nova e seus mutantes nas rotas reais seguem **[nao verificado]**. A execução exige banco de teste, vedado nesta cópia, e o ambiente não disponibilizou Django nem Node. `app/core/tests/test_setas_voltar_origem.py:10`, `app/core/tests/test_setas_voltar_origem.py:70`, `app/core/tests/test_setas_voltar_origem.py:139`
-
-## 17/12 04:27 · sessao c3a41ac27f7d · PREVISTO-ZERADO-SEM-GUARDA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar a suíte Django e certificar o RED | onde: app/ponto/tests/test_previsto_zerado_sem_guarda.py:4
-
-Os dois invalidadores consultam `empresas_com_competencia_guardada` para cada competência cadastrada com mensal candidato. A guarda usa `colaborador__empresa_id` lido do mensal. Em `invalidar_fechamento`, a consulta fica dentro do savepoint e a mesma seleção alimenta `somente_leitura` e a escrita. Os updates avançam `atualizado_em` nas linhas invalidadas. [app/ponto/services/fechamento.py:1954](/home/ronald/wt-codex-previsto-zerado-sem-guarda-042200/app/ponto/services/fechamento.py:1954) · `app/ponto/services/fechamento.py:1995`
-
-**RED-CERTO.** Com ORM e sinais simulados em memória, a base falhou em quatro dos oito testes. A candidata passou nos oito, e cada um dos 13 mutantes provocou falha. Na base, B conservou o previsto, a leitura retornou `(0, 0)` em vez de `(0, 1)`, e os mensais dos casos de transferência e revogação ficaram protegidos. A execução com Django parou na importação de `django.contrib`. A suíte Django e a certificação pelo Code e pelo Opus ficam [nao verificado]. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:4`, `:71`, `:85`, `:101`, `:115`
-
-| Teste | Mutantes que fizeram o teste falhar em memória | [nao verificado]
-|---|---|
-| `post_save` de A e B · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:71` | Vetar pelo dict no previsto preserva B. Retirar a guarda do previsto invalida A. |
-| Derivado de setembro · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:78` | Retirar a guarda do fechamento invalida setembro. Proteger pelo TXT sem chave também veta outubro e muda a contagem. |
-| Leitura e escrita de A e B · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:85` | Vetar pelo dict conta zero em B. Retirar a guarda ou contar a protegida só em leitura conta um em A. |
-| Transferência · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:101` | Vetar pelo dict em qualquer escritor preserva a linha transferida. Consultar a empresa da instância antiga no fechamento mantém o veto de A. |
-| TXT revogado · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:115` | Vetar pelo dict em qualquer escritor ou aceitar TXT revogado preserva o carimbo. Consultar o juiz sem carimbo candidato em qualquer escritor falha na segunda chamada. |
-| TXT fora do dict · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:137` | Aceitar TXT vigente como guarda sem chave, em qualquer escritor, preserva outubro. |
-| Chave movida para outubro · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:151`, `:160` | Fixar setembro ou retirar a guarda no escritor correspondente invalida outubro. Aceitar TXT sem chave preserva setembro. |
-
-**Consultas adicionais, por leitura do código.** `invalidar_previsto` faz uma pré-seleção por chamada quando o dict tem chaves. `invalidar_fechamento` faz uma pré-seleção por competência do fato com chave. Cada candidato acrescenta quatro `SELECT`s do juiz sem registro de TXT ou cinco com registro, inclusive revogado. No fechamento, a competência liberada ainda executa o `COUNT` ou `UPDATE` antes pulado. A medição SQL fica [nao verificado]. `app/ponto/services/fechamento.py:1827`, `:1965`, `:1995` · `app/folha/export.py:700` · `app/folha/models.py:203`
-
-**Quem consome a mudança.** O sinal da escala chama o invalidador do previsto. Frota de células, ausências, justificativas e a view de aprovação em lote chamam o do derivado. A prontidão da folha lê `previsto_em`, a listagem de projeções vencidas e a ausência sem fim leem `derivado_em`, e o retrato da folha lê `atualizado_em`. A REGEN lê os três carimbos. `app/escala/signals.py:146` · `app/ponto/portas/celula.py:129` · `app/ponto/services/ausencia.py:185`, `:233` · `app/ponto/services/justificativa.py:242` · `app/ponto/views.py:1884` · `app/folha/export.py:1176` · `app/ponto/services/fechamento.py:2052` · `app/folha/retrato_folha.py:1429` · `app/ponto/portas/regen_exportada.py:173`
-
-_3599 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3601 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
