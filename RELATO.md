@@ -8224,6 +8224,9 @@ TOTAIS: bloqueios do opus pegos 5/14 vigentes (+3 parciais); falsos positivos de
 - 02:18 colhido COBPARC-FUROS-LEITOR-PARCIAL recorte_c16/r.rc (02:16 rc=0): 216 testes OK, 2 mutantes mortos (7 e 13 falhas), volta intermediaria verde; verif_c16 no Codex verificador.
 - 02:19 colhido ESMERIL-DA-FABRICA volta_s3/r.rc (02:18 rc=1): vermelho so em test_censo_antes_da_vaga.sh, sem texto de falha; carga foi de 3 a 11 na rodada. O mesmo selo levou 542 s em 01:14 com carga 10 e saiu rc 0; teto 420 s. Causa provavel: tempo [nao verificado na s3]. volta_s4 na fila depois da volta_s6 da ACORDA; chamadas Codex em voo com prioridade baixa.
 - 02:19 SELOS-LENTOS-CENSO-300: o prazo "sem vez ate 16/12 18:00" venceu e ela trava ESMERIL, ACORDA e PETREA. Construtor e o Codex por aval, e o wrapper no ar recusa selo que nomeia a lista fechada: entra logo depois do pouso da PETREA (patches em logs/SELOS-LENTOS/ab_git).
+- 02:21 colhido ESPURIA-TELA-RETRATADA-UM-JEITO construtor_f2b/r.rc (02:20 rc=0): parou sem mudar nada; o selo sem banco simula modulo a modulo e nao conhece marcacao_exibida. DECISAO TECNICA (PARADA 5): acrescentar o modulo simulado, com afirmacao de uma chamada, sem mexer em asercao existente; construtor_f2c no ar.
+- 02:23 colhido PAR-PELO-TURNO integrador_v6_21/r.rc (02:22 rc=0): corte aplicado (45 arquivos, +528 -2292); porta de HE igual a base, motor sem diferenca para a v20; recorte_v6_21 no ar com 8 mutantes.
+- 02:23 colhido PILHA-DA-BATIDA-RECALCULO-INLINE entrada_c1/r.rc (02:22 rc=0): pediu medida. MEDIDA (access-core.log, 10 a 17/12, 7.197 batidas pelo app com 200): p50 1,7 s, p95 20,9 s, 1.627 (23%) acima de 5 s, maximo 71 s; com 11 ou mais batidas no minuto p50 4,1 s e p95 32,6 s; outras rotas no mesmo minuto p95 ate 1,7 s. Passa no piso da ENTRADA-DE-OBRA; causa_c1 (Codex leitura) no ar. logs/PILHA-DA-BATIDA-RECALCULO-INLINE/medida_post.
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -10950,6 +10953,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 02:24:31 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6b969463e2 (1217 car., na trilha privada)
 
 **17/12 02:08:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d04ce3f3aa (654 car., na trilha privada)
 
