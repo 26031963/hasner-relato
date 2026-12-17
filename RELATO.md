@@ -8413,6 +8413,8 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 06:00 colhido PREVISTO-ZERADO-SEM-GUARDA recorte_c8/r.rc (05:59 rc=0): 84 testes verdes, 12 mutantes mortos, 0 vivos
 - 06:02 colhido ACORDA-NA-PORTA-USO le_jaula/r.rc (06:01 rc=0): achado; 5 selos falam com o docker vivo e a jaula nao o tem
 - 06:02 DECIDIDO PELA LEI DESENHO SELOS-DE-HOST-VERMELHOS-NO-MAIN (respondida em 13/12) e decisao das 04:53: selo de maquina viva se prova na raiz viva, os demais na jaula, sem codigo novo; vermelho fora da lista fechada de 8 bloqueia. Vale para ESMERIL e PETREA | contestavel
+- 06:06 colhido UI-PILULA-HE-CENTRAL-COMPETENCIA-EM-FECHAMENTO volta_c4/r.rc (06:06 rc=0): volta intermediaria verde
+- 06:06 colhido O122-ETAPA-2 recorte_c2/r.rc (06:06 rc=0): 3313 testes verdes, 9 mutantes mortos, 0 vivos
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
