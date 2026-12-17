@@ -1,6 +1,7 @@
+PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (contexto cheio 17/12 08:08; jobs destacados com rc em arquivo: UI-SETAS construtor_s5 (cura do opus final, copia wt-codex-ui-setas-classe-080600; depois commit, cadeia, opus final novo), RAIZ-DA-DISPUTA-FILA DOSSIE, LASTRO recorte_c1 (cadeia c1), DESLIGADO recorte_c19i, PREVISTO volta_c10, O122 volta_c4, WIZARD volta_c3, HJ-071 volta_c1, ORFAOS prova_viva_p2b e medida_p2b_rep, ACORDA censos_ensaio, PILHA medida_trava; scripts de colheita e cadeia em /tmp/claude-1001/s/204834583257/scratchpad: novo.sh, marca.py, cadeia.sh; juncoes de COBPARC e O10-D se refazem quando vier a resposta)
 PAREI: ! B3 COBPARC-FUROS-LEITOR-PARCIAL | espera Ronald -- liberar o merge so da arvore 00bc4263064b331d5fa40f39d6b683f0a6be7440: opus final novo APROVADO, 0 bloqueio (logs/COBPARC-FUROS-LEITOR-PARCIAL/final/laudo_j17.md), inteira verde; a solta automatica nao enxerga a reprovacao de 14/12, gravada em outra sessao. A fila segue.
-PAREI: ! O10-D-PERMUTA-RECIPROCA | espera Ronald -- pousar a fonte da permuta de plantao (4 celulas, migration 0081_cartapermuta, sem tela e sem chamador em producao), arvore 268387c857c9c7de58aa424fdfa0774cb91acc3e: opus final APROVADO, 0 bloqueio (logs/O10-D-PERMUTA-RECIPROCA/final/laudo_j13.md), inteira verde com 20349 testes, selo do inventario pessoal verde (selo_j13/log2.txt). A fila segue.
 AVISO: DISCO-VIGIA / em 78%, volume do Postgres de prod em 78% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 78% antes, 78% depois; detalhe na secao Disco do ESTADO
+PAREI: ! O10-D-PERMUTA-RECIPROCA | espera Ronald -- pousar a fonte da permuta de plantao (4 celulas, migration 0081_cartapermuta, sem tela e sem chamador em producao), arvore 268387c857c9c7de58aa424fdfa0774cb91acc3e: opus final APROVADO, 0 bloqueio (logs/O10-D-PERMUTA-RECIPROCA/final/laudo_j13.md), inteira verde com 20349 testes, selo do inventario pessoal verde (selo_j13/log2.txt). A fila segue.
 
 lei: PAR-PELO-TURNO | a volta 21 caiu na PARADA do aval PAR-INTEGRADOR-V2-1612-2253, fim do item 4 (falha causal repetida e cura que quebra outra invariante); so o Ronald reabre construtor. Numeros: 685 testes, 32 falhas novas (volta 20: 1 nova), 7/7 mutantes mortos; causas em logs/PAR-PELO-TURNO/causa_v6_21/r.md: 29 de teste ou rotulo (23 do cartorio em memoria, 3 do fato novo na 11, consulta sem resposta, plano B e o modulo que saiu) e 3 de produto -- HE indevida no vao C9 so na diaria de conferencia (`oraculo`), com o mensal e a diaria oficial certos; regen da 11 que ignora a recusa da lavra; publicacao do TXT novo sem garantir a pasta. Leitura estatica acha mais: escolha do TXT vigente, aprovacao que regrava a linha inteira, validacao de formato do TXT. Leis lidas: o proprio aval (manda parar), L-113 e DINHEIRO 2 (decidem o recalculo da 11, nao a reabertura), L-110 (portao, nao reabertura). (a) volta 22, um construtor: repor so o que o corte tirou demais; custo uma volta completa; a HE da diaria de conferencia fica na obra O-DIA-PAGO S5. (b) voltar a 20 e cortar de novo, menor; custo duas voltas, e a expansao que o aval mandou sair fica ate la. Recomendo (a).
 AVISO: CLEAR devido desde 07:55
@@ -8521,6 +8522,12 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 08:07 DESPACHO RAIZ-DA-DISPUTA-FILA: dossie e porta de entrada -> Codex leitura
 - 08:07 RAIZ-DA-DISPUTA-FILA: dossie no ar sobre a main
 - 08:07 colhido HJ-071 recorte_c1/r.rc (08:07 rc=0): 414 verdes, 10 de 10 mutantes mortos
+- 08:08 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA recorte_c3/r.rc (08:06 rc=0): 135 verdes, 7 de 7 mutantes mortos
+- 08:08 colhido ORFAOS-DOS-CENSOS-DE-HOST medida_p2b/r.rc (08:07 rc=0): 138 selos na jaula, 8 vermelhos: 5 da lista da raiz viva (prova_viva_p2b no ar) e 3 no teto de 300 s com a maquina cheia (codex_pergunta, disjuntor, suite_motivo), que se repetem sozinhos em medida_p2b_rep. Os tres censos do esmeril estao verdes
+- 08:09 LASTRO-PARTE-2-FILA-OPUS cadeia c1: a 1a corrida caiu so por nome de modulo inexistente no pedido (ponto.tests.test_lastro), os outros 1499 verdes; relancada com os nomes certos
+- 08:09 colhido ORFAOS-DOS-CENSOS-DE-HOST prova_viva_p2b/r.rc (08:09 rc=1): os 8 selos da raiz viva verdes, nenhum vermelho; o rc 1 e so dos 3 selos no teto de 300 s, em repeticao
+- 08:10 colhido ACORDA-NA-PORTA-USO censos_ensaio/r.rc (08:10 rc=0): 5 selos, 0 vermelhos, no ensaio com a ORFAOS p2b; a prova definitiva se repete na juncao nova depois do pouso da ORFAOS
+- 08:13 colhido UI-SETAS-CLASSE construtor_s5/r.rc (08:11 rc=0): diff de 3 arquivos lido; sem escolha, mes e ano nao viajam ao Fechamento; pendente de core/juizes.py acompanha o texto novo
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -11247,6 +11254,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 08:10:15 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e2b59b6400 (642 car., na trilha privada)
 
 **17/12 06:35:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:987f78e7a8 (4889 car., na trilha privada)
 
