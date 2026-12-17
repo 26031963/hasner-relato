@@ -9234,6 +9234,14 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 16:19 espera o pouso do selo do inventario (SELOS n4)
 - 16:24 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_n4/r.rc (16:23 rc=0): carimbo sai antes de medir; somado o selo do inventario (19ff1f27f), 3 selos verdes e 14 de 14 mutantes caem
 - 16:25 colhido DESLIGADO-PORTA-DO-CHAMADO quanto_afeta_k4/r.rc (16:24 rc=0): nucleo menor tira os bloqueios 2, 4 e 5; 1, 3 e 6 ficam; falta o numero
+- 16:27 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_n4/r.rc (16:26 rc=0): bloqueia 4 no mesmo bin/regua.sh, antes 3; LACO, decisao no Codex com o quanto afeta
+- 16:27 DESPACHO SELOS-DE-HOST-VERMELHOS-NO-MAIN: decisao do laco -> Codex
+- 16:27 colhido PAUTA-09-TERCEIRO-LADO volta_b7/r.rc (16:27 rc=0): volta verde; verificador e inteira seguem na cadeia
+- 16:28 colhido PORTA-DO-EXPORT-SEM-BECO construtor_c2/r.rc (16:28 rc=0): 73 blocos eram duble sem campo, 3 defeitos reais curados; cadeia c2 no ar
+- 16:29 colhido REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE volta_c4/r.rc (16:29 rc=1): 1 vermelho em 20.388, o except sem aviso em esmeril_espelho.py:211; construtor c5 no ar
+- 16:29 colhido REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE verif_c4/r.rc (16:29 rc=3): nao abriu
+- 16:29 colhido REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE inteira_c4/r.rc (16:29 rc=3): nao abriu
+- 16:29 segue esperando o selo do inventario, que esta na decisao do laco da SELOS
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
