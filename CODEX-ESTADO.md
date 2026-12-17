@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 09:14** · publicado em **17/12/2026 09:17** (UTC-3)
+> Ultima resposta processada: **17/12/2026 09:29** · publicado em **17/12/2026 09:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 09:29 · sessao 682e31e5222b · LASTRO-PARTE-2-FILA-OPUS · construtor · origem=Code
+
+RESUMO: verde | proximo: certificação pelo Code e pelo Opus verificador | onde: app/core/tests/testes_sem_relogio.txt:15
+
+O diff remove apenas as entradas `api/tests/test_dia_do_colab.py` e `api/tests/test_diagnostico_escala.py`. O contador acompanha o tamanho da lista, conforme o cabeçalho. [app/core/tests/testes_sem_relogio.txt:15](/home/ronald/wt-codex-lastro-parte-2-fila-opus-092815/app/core/tests/testes_sem_relogio.txt:15) · [app/core/tests/testes_sem_relogio.txt:3](/home/ronald/wt-codex-lastro-parte-2-fila-opus-092815/app/core/tests/testes_sem_relogio.txt:3)
+
+Na prova em memória, `lista − soltos` retornou os dois arquivos antes da edição e `[]` depois. `soltos − lista` retornou `[]` nos dois casos. [app/core/tests/test_selo_teste_sem_relogio.py:67](/home/ronald/wt-codex-lastro-parte-2-fila-opus-092815/app/core/tests/test_selo_teste_sem_relogio.py:67)
+
+O mutante recolocou as duas entradas em memória. `test_a_lista_so_encolhe` voltou a falhar com os dois caminhos. [app/core/tests/test_selo_teste_sem_relogio.py:74](/home/ronald/wt-codex-lastro-parte-2-fila-opus-092815/app/core/tests/test_selo_teste_sem_relogio.py:74)
+
+A prova executou os métodos do selo com `unittest.TestCase` no lugar da classe base do Django. Suíte completa após a edição [nao verificado]. [nao verificado]
 
 ## 17/12 09:14 · sessao adc63145dfd0 · COBPARC-FUROS-LEITOR-PARCIAL · construtor · origem=Code
 
@@ -1166,31 +1178,4 @@ RESUMO: bloqueia 4 | fila 2 | proximo: publicar no espelho o periodo da mesma au
 
 Hash Git da cópia, frequência dos casos em produção e distribuição efetiva do horário por perfil [nao verificado].
 
-## 17/12 08:30 · sessao 3b222d4f6823 · PAR-PELO-TURNO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir e reconferir o recorte antes de abrir a volta 22 | onde: app/docs/BACKLOG.md:2160
-
-A opção **(a)** corresponde à decisão registrada no topo do RELATO. O vermelho vem da incorporação da lista inteira ao mandato de um único construtor da PAR. Lida assim, a lista inclui trabalho de outras obras e uma certificação de TXT que o próprio anexo descreve como pendente. `x_aval.txt:1` · `app/docs/RELATO.md:5` · `app/docs/BACKLOG.md:2160` · `CLAUDE.md:31`
-
-### Divergências
-
-- **HE do `oraculo`.** O aval entrega essa cura à O-DIA-PAGO S5, e a própria lista diz «na S5». Portanto, transportar as rubricas e a partição para a sombra é trabalho da S5. Na volta 22 da PAR ficam as provas do mensal, da diária oficial `motor`, do indicador C9 e dos PKs/dias. A cobrança do stdout segue para MOTOR-LE-O-TURNO-DIA-DO-PAR conforme o encaminhamento do anexo. `x_aval.txt:1` · `app/docs/RELATO.md:5` · `app/docs/BACKLOG.md:1288` · `app/docs/BACKLOG.md:2128` · `app/docs/PROMPTS.md:3619`
-- **TXT.** Cabe recuperar a escolha do anterior pelo K6, a barreira de formato e a publicação após o commit com substituição atômica, nos limites das garantias retiradas pelo corte. A certificação semântica nova dos bytes no registro, proposta no mínimo, amplia esse recorte. Na cópia, `registrar` guarda o conteúdo recebido e calcula seu hash. A conferência da emissão pela lavra pousada tem fatia própria no BACKLOG. `x_aval.txt:1` · `app/docs/CORTES.md:434` · `app/docs/BACKLOG.md:3332` · `app/folha/models.py:174`
-- **O140.** A última entrada da lista manda mudar o backfill de furo e sua reversão. O código confirma o risco estático descrito: a reversão é montada com o resultado do dry, o apply faz outra passagem e a porta atualiza pelos PKs selecionados antes da escrita. A correção pertence ao O140. O `!` histórico registrado ali cobre o backfill de `furo_apurado` da 09 e tem escopo próprio. `app/docs/BACKLOG.md:1398` · `app/ponto/management/commands/apurar_furo_da_exportada.py:182` · `app/ponto/management/commands/apurar_furo_da_exportada.py:194` · `app/ponto/services/dia_pago.py:688` · `app/ponto/services/dia_pago.py:708`
-- **«Divergência volta ao chat».** Como instrução geral, a frase diverge do rito vivo. Divergência decidida pela regra escrita se corrige e se registra. Volta ao chat a lacuna real ou a ampliação que exige decisão do Ronald. `x_aval.txt:2` · `CLAUDE.md:219` · `CLAUDE.md:222` · `app/docs/PROMPTS.md:3719`
-
-A cópia confirma o defeito do K6: o regerador escolhe o anterior por `so_vigentes`, enquanto o juiz exclui o revogado. Confirma também o `save()` inteiro na aprovação individual, com o `ValueError` no modelo, e a chamada da regen que descarta o retorno do recálculo. Já o estado específico da volta 21 fica **[nao verificado]** onde a cópia difere do anexo. Aqui o regerador abre `NOVO` diretamente, antes do cotejo, e o teste em memória já contém os dublês citados. A referência `RELATO:6` aponta para um aviso nesta cópia. A decisão correspondente está na linha 5, e a numeração no momento do aval fica **[nao verificado]**. `app/folha/management/commands/regerar_txt_dominio.py:74` · `app/folha/management/commands/regerar_txt_dominio.py:105` · `app/folha/export.py:703` · `app/ponto/services/fechamento.py:1602` · `app/ponto/models.py:496` · `app/ponto/portas/regen_exportada.py:274` · `app/ponto/tests/test_e3_nb_impressao_memoria.py:155` · `app/docs/RELATO.md:5` · `app/docs/RELATO.md:6`
-
-### Limite literal e próximo passo
-
-O aval reabre **um construtor para uma volta**, a 22, para repor só o que a 21 cortou a mais. Proíbe expansão nova, motor fora dos três sítios autorizados e regravação do gravado de competência exportada ou paga **no pouso**. Os sítios são os da base `309f5bca4`: alerta provisório nas linhas `2036`, `2094` e `3393–3396`, e os dois trechos da dobra única em `3152–3169` e `3504–3507`. O pronto da volta é recorte sem falha nova frente à 20 e mutantes mortos. Repetiu a causa, para de novo. A fila independente segue. `x_aval.txt:1` · `x_aval.txt:2` · `app/docs/PROMPTS.md:3938` · `app/docs/RELATO.md:10` · `app/docs/RELATO.md:8112` · `CLAUDE.md:187`
-
-O próximo passo é reconferir um recorte que explicite as restaurações do núcleo e os itens encaminhados aos respectivos donos. Depois do verde, cabe despachar **um** construtor em cópia. Abrir já com toda a lista como ordem de execução, ampliar a certificação do TXT, rodar o backfill ou passar do recorte direto ao pouso sai do limite. `x_aval.txt:1` · `CLAUDE.md:189` · `CLAUDE.md:223` · `app/docs/BACKLOG.md:2160` · `.claude/skills/cura-e-selos/SKILL.md:50`
-
-### Regras vivas que continuam valendo
-
-- A PAR segue reduzida ao 12x36 atual desde 11/2026. O V2 mantém população e ambiente fixos, classificação prévia dos testes, prova concorrente da decisão na lavra e parada também se a cura quebrar outra invariante. Ajustar dublês ou rótulos preserva as provas obrigatórias. A origem do rótulo `retrato` está **[nao verificado]**. `app/docs/PROMPTS.md:3903` · `app/docs/PROMPTS.md:3937` · `app/docs/RELATO.md:8062` · `app/docs/RELATO.md:8105`
-- A proibição **no pouso** convive com a L-113 para fato novo fora da guarda, com trilha e preservação do TXT anterior. A 09 é a única competência configurada na guarda da cópia. A fixture da 11 pode provar a regen elegível sem autorizar escrita em produção. `app/docs/LEIS.md:160` · `app/docs/LEIS.md:161` · `app/ponto/services/fechamento.py:39` · `.claude/skills/dinheiro-e-exportacao/SKILL.md:30`
-- O recorte contra a 20 é o aceite da volta. Continuam exigíveis a prova pela regra, o RED, a verificação, a inteira verde e o opus final no rito de mão única, com B3 quando aplicável. Recibo, estado da fila, relógio, árvore das voltas, execução concorrente e efeitos em banco ou produção ficam **[nao verificado]**. `app/docs/LEIS.md:138` · `app/docs/LEIS.md:159` · `CLAUDE.md:22` · `CLAUDE.md:159` · `.claude/skills/cura-e-selos/SKILL.md:50`
-
-_3673 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3674 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
