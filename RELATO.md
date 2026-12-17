@@ -9506,6 +9506,10 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 19:51 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA volta_c9/r.rc (19:50 rc=0): volta verde; verificador c9 segue na cadeia
 - 19:55 colhido MOTOR-LE-O-TURNO recorte_t1/r.rc (19:54 rc=1) e verif_t1/r.rc (19:54 rc=3): candidata vermelha, 3 falhas: fixture Comercial cruzando a meia-noite recusada pelo cadastro (test_teto_vira_aviso:121), hash do dry do regen_previsto e carimbo do o140; construtor t2 cura e prova base x candidata
 - 19:55 colhido MOTOR-LE-O-TURNO construtor_t2/r.rc (19:55 rc=2): wrapper recusou brief sem CENSO; CENSO e DECISOES da t1 herdados no brief; relancado na mesma wt
+- 19:56 colhido REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE mede_b/r.rc (19:56 rc=0): roteiro de 988 linhas extraido, py_compile ok, sem escrita; rodando na sombra
+- 19:57 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA verif_c9/r.rc (19:57 rc=0): bloqueia 2 fila 6 em fase_na_tela.py:218 (c8: 1 em :249), triagem procedente; LACO (c) disparado: laco_c9 decide A/B/C, sem construtor ate aplicar
+- 20:00 colhido MOTOR-LE-O-TURNO construtor_t2/r.rc (19:59 rc=0): fixture em Turno partido e freeze_time por enterClassContext; regen_previsto e o140 eram vitimas do relogio vazado; commit 8229962dd; cadeia t2 (8 mutantes da t1, lista inteira) no ar
+- 20:01 colhido O317 volta_b3/r.rc (20:01 rc=0): volta verde; verificador b3 segue na cadeia
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
