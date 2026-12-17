@@ -1,7 +1,35 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 21:50** · publicado em **16/12/2026 21:51** (UTC-3)
+> Ultima resposta processada: **16/12/2026 21:56** · publicado em **16/12/2026 21:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 21:56 · sessao 42bdfeb45eed · ACORDA-NA-PORTA-USO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: refazer a volta com a fixture sem arquivo ignorado | onde: bin/tests/test_volta_intermediaria_rc.sh:49
+
+**Volta descartada, rc 3.** Ao rodar a matriz Bash, usei um dublê de Git e troquei o sufixo `.log` nas cópias temporárias. Deixei passar o `porque.bak`, que a fixture criou e removeu ao sair. O padrão `*.bak` é ignorado pelo Git. `bin/tests/test_volta_intermediaria_rc.sh:12` `bin/tests/test_volta_intermediaria_rc.sh:49` `.gitignore:35`
+
+O diff ficou na cópia para inspeção. A volta chama a suíte com cópia válida mesmo quando Ruff retorna 71. O host mede com `SECONDS` e só converte 124 ou 137 em 71 quando o contador alcança o teto de 300 ou 420 s. `bin/volta_intermediaria.sh:45–68` `bin/suite_impacto_host.sh:9–26`
+
+**Sondas locais da tentativa descartada.** Os 12 testes Python direcionados passaram. As mutações produziram os seguintes REDs: [nao verificado]
+
+- Repor `suite.sh` da main ou forçar `exit 1` fez o timeout sair 1 nas duas rotas da suíte real. Pular a bateria de `pre-opus` fez o selo vermelho sair 0. `bin/suite.sh:265–277` `bin/tests/test_suite_impacto.py:1050–1082`
+- Rebaixar o 71 do host para 1 derrubou o teste próprio do impacto. `bin/suite_impacto.py:303–306` `bin/tests/test_suite_impacto.py:698–706`
+- Apagar a comparação de tempo fez 124 e 137 antecipados saírem 71. Exigir tempo maior que o teto fez os dois casos no limite saírem 1. `bin/suite_impacto_host.sh:20–28` `bin/tests/test_suite_impacto.py:961–992`
+- Restaurar a condição por `ruff_rc` fez `71:1:1` sair 71 e `71:0:71` pular a suíte, o que o marcador detectou. `bin/volta_intermediaria.sh:68` `bin/tests/test_volta_intermediaria_rc.sh:123–131`
+
+Selo Bash sem adaptação, suíte inteira e certificação pelo Code e pelo verificador [nao verificado]. [nao verificado]
+
+## 16/12 21:55 · sessao f9c11b47df0d · ORFAOS-DOS-CENSOS-DE-HOST · construtor · origem=Code
+
+RESUMO: verde | proximo: fatia 3 após PAR-PELO-TURNO | onde: bin/tests/test_esmeril_celula_censo.sh:7
+
+- A célula declara `sequencia_relogio_x_jornada` em `INTOCAVEIS` com o mesmo motivo do turno. O cabeçalho do selo registra 2 SEM DONO. `bin/esmeril_celula_censo.py:96`, `bin/esmeril_turno_censo.py:100`, `bin/tests/test_esmeril_celula_censo.sh:7`
+- **Censo (`rc=0`).** Sem chamador: `8 → 8`. SEM DONO: `3 → 2`. A base regravada preserva o teto `0`. Restam `_dia_encerrado_puro` e `contador_pk_multipla_reivindicacao`. `bin/esmeril_celula_censo.py:220`, `bin/esmeril_celula_censo_de_hoje.txt:5`, `bin/esmeril_celula_censo_de_hoje.txt:9`, `bin/esmeril_celula_censo_de_hoje.txt:33`
+- **Selo (`rc=1` esperado).** O vermelho listou apenas os dois nomes da fatia 3. Os plantios elevaram SEM DONO de `2 → 4` e a checagem rejeitou nominalmente os dois donos inválidos (`rc=1`). Filtrei os caminhos protegidos na cópia temporária do selo, cuja saída antes dos plantios bateu com a da raiz. `bin/tests/test_esmeril_celula_censo.sh:38`, `bin/tests/test_esmeril_celula_censo.sh:97`, `bin/tests/test_esmeril_celula_censo.sh:129`, `bin/tests/test_esmeril_celula_censo.sh:148`
+- **RED-CERTO.** A checagem exigiu `2` e a marca `DECLARADO` com o motivo do turno. Falhou na base (`rc=1`) e passou com a cura (`rc=0`). O mutante removeu em memória apenas a entrada de `sequencia_relogio_x_jornada` em `INTOCAVEIS`. O censo voltou a `3`, marcou a função SEM DONO e a checagem falhou (`rc=1`). `bin/esmeril_celula_censo.py:96`, `bin/esmeril_celula_censo.py:221`, `bin/esmeril_celula_censo.py:226`
+
+Certificação pelo Code e pelo opus e origem do `SyntaxWarning` de `\d` [nao verificado].
 
 ## 16/12 21:50 · sessao b593844097e8 · ORFAOS-DOS-CENSOS-DE-HOST · construtor · origem=Code
 
@@ -781,24 +809,4 @@ ARQUIVOS
 - Nenhuma separação de construção entre 1 e 2–3 sem arquivo em comum.
 ```
 
-## 16/12 20:56 · sessao 4e29fa6c158e · - · - · origem=Ronald (tmux)
-
-**Células da geometria — FILA da PAR 1/5, Fechamento.** Com ata válida, a meia-noite é `S`. No mesmo vínculo, o vão de 5 h leva `05–09` ao feriado de 01/10. Com corte 2, o devido desse par na 11 é **0 min**. O carregador já passa as células de borda ao juiz. Falta selar pelo POST Recalcular o zero na 11, os PKs e a atribuição a 01/10, com mutante que retire só `celulas_da_geometria`. A main usa a ata e a seleção legadas, sem a passagem nova de geometria. Número da main pela porta e ocorrência em produção [nao verificado]. `app/docs/LEIS.md:119` · `app/docs/CORTES.md:666` · `app/ponto/janelas.py:84` · `app/ponto/turnos.py:1715` · `app/ponto/services/fechamento.py:1019,1194` · `app/ponto/motor_calculo_v2.py:639,2940` · `app/ponto/views.py:1276` · `CLAUDE.md:162`
-
-**Âncora.** O hunk de `x_diff_producao.txt` põe a admissão por ordem depois das guardas de competência, após **2716 da main**, hoje `motor_calculo_v2.py:2977–2980`. A tabela 2 libera **2707** para identidade, troca e herança. Use `vinculo_do_dia` para formar os dias donos da fatia elegível no fechamento e passe a resposta pela guarda existente na âncora liberada, preservando os turnos vizinhos para o juiz. Isso resolve o vetor dos mesmos PKs candidatos no mesmo dia e retira a disputa de quem chega primeiro. PKs com dias divergentes entre juízos exigem controle próprio [nao verificado]. `x_gabarito_e_limites_do_motor.md:52` · `app/ponto/services/fechamento.py:376,564` · `app/escala/alimentacao.py:281,297` · `app/ponto/motor_calculo_v2.py:2959` · `CLAUDE.md:175,189`
-
-**Produtor adicional do cadastro.** `corrigir_escala_retroativa --novo-trecho --apply` pode criar o encerrado sobreposto ao ativo. O piso de regeneração pode ficar depois do dia alvo, e as duas regenerações por signal pulam o nascimento. Assim pode persistir sobreposição em dia histórico sem geradora. Ocorrência exata [nao verificado]. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:194,225` · `app/colaboradores/services/vinculo.py:972` · `app/escala/signals.py:54,111`
-
-## 16/12 20:56 · sessao dfc27e867e15 · - · - · origem=Ronald (tmux)
-
-**2 — BLOQUEIA** quando dois vínculos elegíveis cobrem um dia de trabalho sem geradora, o encerrado de início anterior processa o par primeiro e o vínculo ativo é o dono. A precedência do ativo está em `app/escala/alimentacao.py:282–298`. Com `05–09` no dia do ativo e janela vigente, o devido é **um par, 240 min, HE 0/0**. O fechamento só pré-atribui o dono quando há geradora, mantém o dia em ambas as fatias sem células e faz a antiga rodar primeiro pela data de início. O motor credita nela **60 min** sob `08–12` e impede os **240 min** da dona pelos mesmos PKs. A main não tinha esse bloqueio. Se ambos os juízos legados fecharem a figura e nenhuma célula retirar o dia de uma fatia, a leitura prevê **60 + 240 = 300 min**. Valor da main pela porta [nao verificado]. `app/ponto/services/fechamento.py:341–351,397–452,1090–1098,1194–1197` · `app/ponto/motor_calculo_v2.py:1887–1899,2016–2039,2386–2404,2962–2980` · `x_diff_producao.txt` [nao verificado quanto à linha do anexo].
-
-**Produtor.** A tela normal Vincular fecha a inativa mais antiga sobreposta em D−1. Se a inativa começar depois do novo ativo retrodatado, ela pode sobreviver, mas nessa ordem o ativo roda primeiro. O comando `corrigir_escala_retroativa --apply --novo-trecho --ate` cria um fechado mais antigo ao lado do ativo. O piso `--regenerar-desde` pode excluir o dia em questão, e os signals de vínculo novo pulam regeneração. Uma batida em dia sem célula também não faz o cartório criá-la. O botão Recalcular e `recalcular_fechamento --apply` alcançam o cálculo. `app/colaboradores/urls.py:13` · `app/colaboradores/services/vinculo.py:213–259,786–797,972–979` · `app/colaboradores/management/commands/corrigir_escala_retroativa.py:35–45,158–162,192–197,223–245` · `app/escala/signals.py:54–59,111–116` · `app/ponto/services/cartorio.py:2463–2468` · `app/ponto/urls.py:31` · `app/ponto/views.py:1276` · `app/ponto/management/commands/recalcular_fechamento.py:121–132`.
-
-O censo precisa contar, por empresa e competência aberta desde 11, **colaborador-dia** com ativa e encerrada vigentes, início da encerrada anterior, sem geradora, duas fatias elegíveis, janela vigente e **mesmos dois PKs** julgados pelos dois vínculos. Para cada positivo, comparar dono, dia financeiro, minutos de ambas as fatias, mensal e DiaPago e cruzar a origem na trilha. Ocorrências e lavra real [nao verificado]. `app/escala/alimentacao.py:213–224,282–298` · `app/ponto/services/fechamento.py:848,1097,1194,1656,1672,1711` · `app/ponto/turnos.py:46–51`.
-
-**Cura 2+3.** Use `carregar_dono` para alimentar `_dias_donos_dos_pares` com o vencedor inclusive em dia sem geradora, e deixe o recorte elegível conservar esse dia se houver células em outras datas da fatia. Preserve o contexto dos dois juízos. A rejeição financeira já cabe em `motor:2962–2967`, correspondente à âncora **2707 da main**, tabela 2 linha 52. Retire a reserva por primeira fatia em `motor:2977–2980` e sua alimentação. RED do comando de cadastro até o POST Recalcular com **um par pelos dois PKs, 240 min, HE 0/0, mensal e diária 4 h**. Mutante devolve às duas fatias o dia coberto como se ambas fossem donas e restaura a primeira admissão, fazendo reaparecer **60 min**. Controle com ordem invertida, troca real e geradora vigente. `app/ponto/services/fechamento.py:376–395,403–430,569–574` · `app/ponto/motor_calculo_v2.py:2892,2962–2980` · `x_gabarito_e_limites_do_motor.md:52`. O `!` tem fonte em `CLAUDE.md:189–192`. O `x_decisao_da_lei.md` fornecido trata de acervo, selos e rotina. A atribuição literal desse `!` ao anexo permanece [nao verificado].
-
-**Fila — dono da troca, PAR 1/5 / Fechamento.** L-132 põe a troca confirmada antes da herança da L-085. O controle com feriado e dois juízos confirma o devido **240/240** e morde a retirada conjunta em memória. O veto isolado na geometria sobreposta tem sonda **480→300**, pela porta Recalcular ainda [nao verificado]. A main confirma troca pelo veredito dos dois lados e, sem confirmação, pode herdar antes de 6 h. Na variante isolada, total pela main [nao verificado]. `app/docs/LEIS.md:119,155` · `app/docs/CORTES.md:666` · `app/ponto/services/fechamento.py:174–192,489–535` · `app/ponto/tests/test_par_pelo_turno_fronteira.py:426–445` · `app/ponto/motor_calculo_v2.py:2930–2967` · `x_01_laudo_v6_17a.md:13`.
-
-_3409 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3411 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
