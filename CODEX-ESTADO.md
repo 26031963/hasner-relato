@@ -1,7 +1,116 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 22:36** · publicado em **16/12/2026 22:38** (UTC-3)
+> Ultima resposta processada: **16/12/2026 22:43** · publicado em **16/12/2026 22:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 22:43 · sessao 0ee8cc96c93b · ACORDA-NA-PORTA-USO · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 4 | proximo: isolar a prova do selo e tratar falhas do temporário | onde: bin/suite_impacto_host.sh:18
+
+**BLOQUEIA**
+
+1. O falso `71` por `SECONDS` foi corrigido. O redirecionamento tira o stderr original do selo e dos filhos que o herdam, mas o temporário fica no `/tmp` gravável compartilhado com eles. Um selo com o mesmo UID pode preencher ou apagar a prova. Isso permite `1 → 71` na classificação de uma saída espontânea `124/137`, ou `71 → 1` num disparo real. `bin/suite_impacto_host.sh:18–32,68–75`
+2. Se a abertura do temporário falhar após `mktemp`, o selo nem roda e a falha cai no ramo vermelho `1`. A falha do próprio `mktemp` tem diagnóstico e retorna `71`. `bin/suite_impacto_host.sh:18–34`
+3. A falha de `rm` é ignorada e pode deixar o temporário para trás com retorno `0`. Também falta limpeza na interrupção após a criação. `bin/suite_impacto_host.sh:18–44`
+
+A função exportada recebe a pasta por argumento e o `bwrap` fornece `/tmp` e `TMPDIR`. O anexo registra timeout real com `124`, mas só cobre a falsificação pelo stderr comum. Outros diagnósticos do GNU `timeout -v` junto de `124/137`, inclusive por sinal externo encaminhado, ficam [nao verificado]. `bin/suite_impacto_host.sh:6–7,68–75` `bin/tests/test_suite_impacto.py:1009–1033` `x_red.txt:1–4`
+
+**FILA**
+
+- Filho em segundo plano pode manter aberto o pipe de `saida` além do teto. `bin/suite_impacto_host.sh:24–25`
+- `timeout` indisponível vira vermelho. `bin/suite_impacto_host.sh:24–32`
+- A rota remota converte `75` em `1`. `bin/suite.sh:807`
+- Falha ao gravar `.fim` pode preservar `0`. `bin/volta_intermediaria.sh:107–109`
+
+Reexecução das sondas, `bwrap` real, hash e produção [nao verificado].
+
+## 16/12 22:42 · sessao e2b493ea5636 · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: bloqueia 2 | proximo: liberar na tabela 2 a guarda da dobra e os pontos da medição provisória de R8 | onde: app/ponto/motor_calculo_v2.py:3168 e app/ponto/motor_calculo_v2.py:3393
+
+- **L-086.** A faixa `3147–3167` da tabela 2 termina antes da guarda por `minutos_extra_100_feriado`. A cura exige liberar a linha `3168` para usar o mesmo juízo do dia que a primeira gravação já consulta na linha `3504`. [Guarda da regravação](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/motor_calculo_v2.py:3168) · [Primeira gravação](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/motor_calculo_v2.py:3504)
+- **R8.** A janela provisória força `autorizado=False` antes de medir a saída. Essa medição pode publicar o alerta antes de o motor reaplicar o `sim`. A cura exige liberar o trecho da medição em `3393–3396` e o controle da emissão em `2094`, fora da tabela 2. [Medição provisória](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/motor_calculo_v2.py:3393) · [Emissão](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/motor_calculo_v2.py:2094) · [Reaplicação do sim](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/motor_calculo_v2.py:3412)
+
+Parei antes da primeira edição. Candidata, ajustes dos selos, testes e patches dos mutantes ficaram pendentes. Execução e preservação dos minutos [nao verificado]. [nao verificado]
+
+## 16/12 22:41 · sessao 936594b9019e · ESMERIL-3B-V3-1612-2232 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir o brief da fatia 1 e resolver a ordem do corte | onde: bin/acorda.py:103
+
+## 1. O que confere no V3
+
+| Afirmação | Conferência |
+|---|---|
+| Só o verificador para por mão única | **Confere entre os tipos mecânicos admitidos.** `red`, `mutantes` e `inteira` passam sem consultar o diff. `verificador` exige mão dupla. `triagem` ainda fica fora em qualquer mão. A cabeça do plano geral passa sem julgamento de tipo, então “construtor, opus, pouso, deploy, apply, export e `!` continuam parando” ainda tem um furo na cópia. [bin/acorda.py:85](/home/ronald/codex_ws/35ae89c4287f9d4d77ae372b850938aa341160bd/bin/acorda.py:85), `bin/acorda.py:93–105`, `bin/mao_unica.py:220–229`. |
+| `rito.py` abre sem `--encadeia` | **Confere.** `abertura` prepara e imprime o comando, e o parser carece dessa opção. A decisão QUATRO manda a sessão chamar o wrapper direto. Se o `lanca.sh` próprio já chama o wrapper, mudar só `rito.py` deixa essa chamada sem o flag. O lugar obrigatório é o comando efetivamente executado pela sessão. Quais lançadores reais usam cada caminho fica [nao verificado]. [bin/rito.py:50](/home/ronald/codex_ws/35ae89c4287f9d4d77ae372b850938aa341160bd/bin/rito.py:50), `bin/rito.py:70–83,115–125`, `app/docs/PROMPTS.md:3659`, `bin/codex_pergunta.sh:95–105,1185–1194`. |
+| O plano vence em 180 s e há passos de 270 a 704 s | **Confere com uma ressalva de medida.** O limite é estrito, `< 180 s` desde a publicação da versão do plano, inclusive para elos tardios. A própria ACORDA consulta esse predicado. O RELATO registra selos de **270 s** e **348 s**, e **704 s** como maior medição usada no despacho seguinte. Isso prova durações acima do teto. A execução desses três tempos em uma cadeia real armada e a causa de cada falta de `LANCADO` ficam [nao verificado]. `bin/rc_sem_colher.py:157,399–404`, `bin/acorda.py:232–245`, `app/docs/RELATO.md:5797,5809`. |
+| Os dois acréscimos estavam mapeados e fora das fatias | **Confere.** O mapa já identifica a abertura sem flag, a devolução do verificador em mão única e a triagem pela sessão. A seção 6 original não manda corrigir a entrada nem automatizar esses dois passos em mão única. `x_contrato_3b.md:9,12,55–58`, `x_aval.txt:1`, `app/docs/BACKLOG.md:2616`. |
+
+## 2. Contrato, ordem e corte do envelope
+
+O contrato vale naquilo que o V3 incorpora. A frase que faz a construção esperar a **ACORDA-NA-PORTA-USO** foi superada expressamente. Nos passos das três primeiras fatias, a dependência de código é a porta `--encadeia`, que já existe na cópia, mais seus lançadores e recibos. A referência ao fluxo da ACORDA-NA-PORTA-USO fornece a ordem dos aceites. Nenhum passo descrito exige, por si, o merge daquela obra. A disponibilidade da rota real no host fica [nao verificado]. `x_aval.txt:1`, `x_contrato_3b.md:3,26,38,55–57`, `bin/codex_pergunta.sh:95–105,117,1185–1194`, `app/docs/BACKLOG.md:2539`.
+
+A sequência **1 → 2 → 3** é executável com a fatia 1 ampliada e os portões da sessão preservados desde o início. Há uma correção de escopo no contrato: a linha que permite à ACORDA abrir uma tentativa de correção só cabe para um passo mecânico já autorizado. Se a tentativa abre **construtor**, a ACORDA devolve à sessão, mesmo com autorização prévia para a cura. O aceite de RED novo, o julgamento de achado e o LAÇO também continuam com a sessão. `x_aval.txt:1`, `x_contrato_3b.md:31–32,38,55–57`, `CLAUDE.md:212–218`, `.claude/skills/codex-e-agentes/SKILL.md:21–23`, `.claude/skills/cura-e-selos/SKILL.md:42–53`.
+
+**Fatia 4 tem choque de autorização.** O V3 põe as quatro fatias em ordem e manda a quarta pelo rito pétreo. O `ANEXO-CORTADO-ESPERA-1412-0015` é um aval próprio de **14/12** e deixa aquele corte só registrado, sem construtor e sem data. A substituição expressa do V3 alcança os avais ESMERIL-3B de **16/12**. Pela regra de escopo literal, as três primeiras concluídas estabelecem a vez no contrato, mas deixam em aberto se caiu a espera específica do corte. Eu manteria a fatia 4 sem despacho até essa ordem ser resolvida. O congelamento da troca em sete etapas é outro ponto e é compatível com uma futura cura localizada do `head -c 300000`. `x_aval.txt:1`, `x_aval_2012_corrigido.txt:6`, `x_contrato_3b.md:58,62–64`, [app/docs/PROMPTS.md:3915](/home/ronald/codex_ws/35ae89c4287f9d4d77ae372b850938aa341160bd/app/docs/PROMPTS.md:3915), `app/docs/BACKLOG.md:3332,3359`, `CLAUDE.md:31`, `app/docs/LEIS.md:62`, `bin/codex_pergunta.sh:873–884`.
+
+## 3. O teto e as divergências de 19:53
+
+Os 180 s limitam quanto tempo um zero fica tratado como “a ACORDA vai consumir” sem lançamento. Vencida a pendência, voltam a valer os critérios de escrita, marca e fim da obra. A decisão posterior fixou o relógio na **publicação do plano** para que um recibo antigo pudesse ser encaminhado por uma publicação nova e para que um recibo novo, sozinho, não reativasse um plano velho. Também mandou execução, colheita e espera lerem o mesmo juiz. O mapa antigo descreve uma cópia em que o executor podia lançar depois do teto. Nesta cópia, a ACORDA já chama `vai_consumir`. `app/docs/PROMPTS.md:3453,3600`, `app/docs/RELATO.md:275,847`, `bin/rc_sem_colher.py:76–86,386–410,487–500`, `bin/acorda.py:232–245`.
+
+A mudança mínima mantém o relógio da publicação para admitir a **cabeça** e dá ao **elo tardio** 180 s desde um recibo elegível da execução já iniciada. Para isso, a trilha tem de provar o lançamento anterior da mesma obra, volta, SHA e geração, e o recibo tem de pertencer àquele lançamento. A trilha atual grava SHA e geração, mas o leitor descarta esses campos ao indexar os eventos. Plano velho sem início provado, plano substituído ou abandonado, recibo reaproveitado e obra pausada devolvem o passo. A pausa global já é lida pelos dois lados. Para `lei:` ou `PAREI !` da obra, a fonte existente é `_estacionadas`. A mesma decisão de elegibilidade serve ao cron, à colheita e ao vigia. Vaga, saúde e PID ainda determinam se houve lançamento efetivo. A espera recebe a devolução quando consulta o juiz, com o gatilho de `ctime` e o teto próprios dela. `x_contrato_3b.md:30,42,55`, `bin/rc_sem_colher.py:287–310,351–410,808`, `bin/acorda.py:218–245`, `bin/pausar.sh:74–85`, `bin/hook_stop_fila1.py:1732–1755`, `bin/disjuntor.py:3918–3932`, `app/docs/LEIS.md:59–65`.
+
+1. **RED, mutantes e inteira já passam em mão única.** O V3 corrige a premissa anterior. `bin/acorda.py:85–90`, `x_aval.txt:1`.
+2. **Triagem ainda falta como tipo.** A lei permite preparar a leitura do laudo e do `.id`. Conferir cada achado, decidir procedência e destino e gravar a triagem continuam com a sessão. `--triagem` é o escritor do veredito e do estado, portanto fica fora do lançador de leitura. Pré-verificador Codex em mão única cabe no rito. Opus final completo e `APROVA-DIFF` continuam exigidos onde a lei manda. `bin/codex_pergunta.sh:579–582,1171–1183`, `bin/disjuntor.py:1580–1628`, `.claude/skills/cura-e-selos/SKILL.md:38–57`, `CLAUDE.md:171–174,301–307`, `app/docs/LEIS.md:149`.
+3. **A cabeça fora da guarda segue de pé.** A porta `--encadeia` exige RED na cabeça, mas o leitor geral aceita o caminho de um lançador sem verificar seu papel. A cura precisa cobrir também planos legados admitidos pela colheita. `bin/acorda.py:64–78,93–105`, `bin/codex_pergunta.sh:576–595`, `bin/colher_rc.py:104–125`.
+4. **O rótulo sozinho ainda permite efeito proibido.** O executor passa o lançador ao Bash. A sonda padrão pode alterar papel ou privilégios no PostgreSQL de produção antes de o CLI entrar em leitura. A lei já decide a vedação. A fatia precisa vincular cada papel à execução admitida e excluir a sonda desse despacho automático. Uso concreto dessa rota pela ACORDA fica [nao verificado]. `bin/acorda.py:195–205`, `bin/codex_pergunta.sh:875–884,1088`, `bin/sonda_leitura.sh:93–97,137–164`, `CLAUDE.md:152–155,190–192`, `app/docs/LEIS.md:67`.
+
+A **tf1 `568e1ba29`** entrega outra parte da família: uma leitura de pouso vigente no HEAD para `FIM DA OBRA` e `OBRA PARADA` nos ramos de pouso e prosa, com `Revert` reabrindo. O diff dado não cobre relógio, entrada `--encadeia`, verificador ou triagem. Na cópia lida, `encerradas` ainda consulta pousos e o ramo de trava por pouso em `paradas` ainda consulta o BACKLOG. Integração da tf1 ao hash fica [nao verificado]. `x_tf1.txt:3–15`, `app/docs/RELATO.md:423`, `bin/rc_sem_colher.py:431–455,630–645,899–903`.
+
+## 4. Quem constrói
+
+| Arquivo | Mão de construção |
+|---|---|
+| `bin/acorda.py`, `bin/rc_sem_colher.py`, `bin/rito.py` | **Codex.** Fora da JUIZ-FECHADA. `bin/codex_pergunta.sh:297–303`, `CLAUDE.md:278–284`. |
+| `bin/tests/test_rito.sh` e `bin/tests/test_colher_rc.sh`, se usados | **Codex** enquanto base e candidata ficarem fora do predicado da lista. O selo de `rito` já testa a separação entre preparar e executar. `bin/tests/test_rito.sh:124–159`, `bin/tests/test_colher_rc.sh:254–282,352–373`, `bin/codex_pergunta.sh:297–303,347–357`. |
+| `bin/tests/test_acorda.sh` nas fatias 1 e 3, `bin/tests/test_rc_sem_colher.sh` na 2, e `bin/codex_pergunta.sh` com `bin/tests/test_codex_sonda.sh` na 4 | **Pétrea.** Os selos nomeiam itens fechados na base. Em obra nova, a cláusula entrega esses arquivos ao Codex após o pouso que efetiva a mudança da guarda. A guarda desta cópia ainda recusa. Para o selo da fatia 1, cabe à sessão escolher a via pétrea autorizada, com Opus enquanto a guarda recusa, conforme a saída expressa do V3. Todo diff pétreo exige Opus final completo e `APROVA-DIFF`. `bin/tests/test_acorda.sh:60–69`, `bin/tests/test_rc_sem_colher.sh:3–14,82–90`, `bin/tests/test_codex_sonda.sh:2–14`, `bin/codex_pergunta.sh:297–303,347–357`, `CLAUDE.md:293–305`, `app/docs/CORTES.md:681–682`, `app/docs/LEIS.md:528–529`, `x_aval.txt:1`. |
+
+**O flag em si dispensa mudança no wrapper.** Para `triagem` ser um elo autônomo da **mesma cadeia publicada por `--encadeia`**, a porta atual exige uma alteração pontual na lista de tipos, pelo rito pétreo. Com o wrapper atual, cabe preparar a leitura dentro do despacho admitido do verificador, ou publicar um passo separado pela colheita existente. Essas opções entregam formatos operacionais diferentes. Para o brief abaixo, adotei a interpretação de **elo autônomo no plano original**. `bin/codex_pergunta.sh:117,576–595`, `bin/colher_rc.py:104–125,146–168`, `x_aval.txt:1`.
+
+## 5. Brief condicional da fatia 1 ampliada
+
+**CENSO FECHADO** para o despacho, o relógio e seus recibos na cópia. Os comandos reais gerados no host e a instalação dos consumidores externos ficam [nao verificado]. `bin/codex_pergunta.sh:95–105`, `app/config/crons.py:345–347`, `bin/rito.py:86–91`.
+
+leitores:
+
+- `bin/acorda.py:93–105,215–245` — seleção, trava, admissão e GO.
+- `bin/rc_sem_colher.py:287–410,547–558,576–593,630–653` — trilha, plano, `colheu`, `sem_proxima` e parada por caminho. `sem_colher` herda a seleção em `bin/rc_sem_colher.py:273–277,487–500`.
+- `bin/colher_rc.py:104–125` — candidato, plano instalado e substituição. `bin/disjuntor.py:3918–3932` e `bin/rito.py:86–101` — espera e consulta. `vercodex` é chamado pelo rito em `bin/rito.py:87`. Sua implementação no host fica [nao verificado].
+- `bin/tests/test_acorda.sh:724–813`, `bin/tests/test_colher_rc.sh:254–282,352–373`, `bin/tests/test_rc_sem_colher.sh:1042–1079`, `bin/tests/test_rito.sh:124–159` — leitores de prova.
+
+escritores:
+
+- `bin/codex_pergunta.sh:587–615,1185–1194` — plano da porta. `bin/colher_rc.py:66–81,137–168` — plano e marca V6 da colheita, sob a mesma trava.
+- `bin/codex_pergunta.sh:95–105` — atribui o `r.rc` ao lançador da sessão. O produtor concreto de cada `r.rc` real fica [nao verificado].
+- `bin/acorda.py:109–113,242–245` — trilha de disparo. `bin/pausar.sh:34–40,74–85` — pausa e geração. `bin/codex_pergunta.sh:1171–1183` — laudo e `.id`. `bin/disjuntor.py:1580–1628` — veredito de triagem da sessão.
+
+**ARQUIVOS** — `bin/acorda.py`, `bin/rc_sem_colher.py`, `bin/rito.py` se a sessão usa o preparador, o `lanca.sh` efetivamente despachado e seus lançadores mecânicos sob a obra, a alteração pontual de `bin/codex_pergunta.sh` para o elo `triagem`, e os selos existentes `bin/tests/test_acorda.sh`, `bin/tests/test_codex_pergunta.sh` e, para o preparador, `bin/tests/test_rito.sh`. Diff sem `app/`, sem juiz ou instrumento novo. `colher_rc` e `ESPERA_UNICA` exercitados como consumidores existentes. `x_aval.txt:1`, `bin/rito.py:70–83`, `bin/codex_pergunta.sh:576–582`, `bin/tests/test_acorda.sh:813`, `bin/tests/test_codex_pergunta.sh:1169`, `bin/tests/test_rito.sh:129`.
+
+**DECISÕES, RED e mutantes**
+
+| # | Decisão | RED e um mutante |
+|---|---|---|
+| 1 | A sessão passa `--encadeia` na chamada real, inclusive no lançador direto. O wrapper continua publicando. | **RED** O lançador direto arma com o SHA da volta e o `r.rc` certo. **Mutante** Retirar o flag só da chamada direta. `app/docs/PROMPTS.md:3659`, `bin/codex_pergunta.sh:587–615,1185–1194`. |
+| 2 | Cabeça na janela da publicação. Elo em voo na janela do recibo elegível, pelo mesmo predicado nos dois leitores. | **RED** Recorte lançado em tempo termina aos 270 s e o próximo abre uma vez. Pendência aos 179 s ainda vale e aos 180 s devolve. **Mutante** Usar o mtime original do plano para todo elo. `bin/acorda.py:232–245`, `bin/rc_sem_colher.py:399–410`. |
+| 3 | Exigir continuidade comprovada e respeitar pausa, geração e plano atual. | **RED** Plano abandonado com zero novo, recibo antigo ou de outro SHA, e obra pausada ficam sem GO e sem pendência automática. **Mutante** Aceitar o zero recente como prova suficiente de continuidade. `bin/rc_sem_colher.py:287–310,351–369`, `bin/acorda.py:218–245`, `bin/hook_stop_fila1.py:1732`. |
+| 4 | Reservar e deduplicar por gatilho, lançador e identidade da volta sob a trava existente. Reserva inconclusiva não autoriza repetição. | **RED** Duas passagens concorrentes produzem um GO e um `LANCADO`. Retry com o par errado ou só reserva não prova consumo. **Mutante** Deduplicar sem o gatilho. `bin/acorda.py:218–245`, `bin/rc_sem_colher.py:386–397`. |
+| 5 | Julgar papel e execução também na cabeça. | **RED** Casos separados para **construtor**, **opus**, **pouso**, **deploy**, **apply**, **export** e **`!`**, na cabeça e como próximo elo, em ambas as mãos. Em todos, zero GO. Acrescentar o caso de rótulo permitido com execução vedada. **Mutante** Restaurar a exceção da cabeça. `bin/acorda.py:64–78,93–105,195–205`, `bin/codex_pergunta.sh:579–582`. |
+| 6 | Admitir o pré-verificador Codex em mão única pela rota de leitura admitida. Preservar aceite do RED e finais na sessão. | **RED** Com aceite da mesma volta, mão única lança o pré-verificador. Aceite ausente, rota com sonda e pedido de Opus final devolvem. **Mutante** Restaurar a exigência de mão dupla para o pré-verificador. `bin/acorda.py:85–90`, `bin/codex_pergunta.sh:875–884`, `.claude/skills/cura-e-selos/SKILL.md:38–57`. |
+| 7 | Admitir triagem de leitura vinculada ao laudo da chamada. Julgamento e gravação seguem na sessão. | **RED** Laudo e `.id` correspondentes geram a leitura, sem alterar a trilha de triagem. Laudo trocado ou achado novo devolve sem promover a inteira. **Mutante** Promover pelo zero do verificador sem conferir a prova da chamada. `bin/codex_pergunta.sh:1171–1183`, `bin/disjuntor.py:1580–1628`, `.claude/skills/cura-e-selos/SKILL.md:42–53`. |
+
+Para **`LANCADO > 0` em mão única**, além do código é preciso uma obra real admitida pela sessão, com a prioridade da PAR-PELO-TURNO respeitada, lançadores prontos, plano efetivamente armado, recibo elegível e os portões de execução disponíveis. O aceite é achar no vercode e na trilha o par real com hora, SHA e PID, ligar a obra ao veredito de mão única e registrar a prova no RELATO, sem disparo de pouso ou `!`. As 14 linhas `LANCADO` somadas no anexo são de 03–05/12 e não trazem a identidade ou a mão das obras. A base da seção 5 registra **276 turnos e 1,208 ponto de cota de COLHE-AUTO**, ou **72,8%** de 1,659, em 99 min. Ela mede todo o trabalho nas janelas atribuídas. O depois comparável e o `LANCADO` exigido pelo V3 ficam [nao verificado]. `x_aval.txt:1`, `x_disparos.txt:1–9`, `x_contrato_3b.md:47–51`, `app/docs/RELATO.md:5834`, `bin/acorda.py:232–245`.
+
+A conferência foi só em leitura. Algumas janelas de código e de skills se sobrepuseram. Os selos, o hash da `main` e o estado do host ficam [nao verificado].
 
 ## 16/12 22:36 · sessao 44f0513ac7aa · - · - · origem=Ronald (tmux)
 
@@ -795,69 +904,4 @@ RESUMO: bloqueia 3 | fila 1 | proximo: corrigir os falsos verdes e repetir os se
 Os donos de célula e turno deram vermelho nominal quando removidos ou chamados nos plantios. Os censos rodaram com **2 / 2 / 0 SEM DONO** e **12** literais no turno, conforme os vermelhos esperados da fatia 3. `bin/esmeril_celula_censo.py:174`, `bin/esmeril_turno_censo.py:274`, `bin/tests/test_esmeril_celula_censo.sh:7`, `bin/tests/test_esmeril_turno_censo.sh:7`, `bin/esmeril_chamado_censo_de_hoje.txt:33`  
 Reexecução dos selos completos e confirmação do hash [nao verificado].
 
-## 16/12 22:09 · sessao 6566b15950f0 · AVISO-ABONO-EM-DIA-TRABALHADO · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: Code executar o lote e o mutante | onde: app/ponto/tests/test_veredito_view.py:190
-
-- O lote exige exatamente uma linha nova do Resolver no primeiro dia, identificada pela chave `acoes` em `valor_depois`, e zero linhas novas de qualquer escritor no segundo e no terceiro. [app/ponto/tests/test_veredito_view.py:190] [app/ponto/services/veredito_celula.py:532]
-- No avulso, corrigi o comentário. A preparação do próprio dia pode lavrar a célula antes do POST. [app/ponto/tests/test_veredito_view.py:146] [app/ponto/signals.py:168]
-- No Haiku, mantive a exclusão de antigas. A prévia do próprio teste grava um `ia_acao_turno` para o colaborador antes da confirmação, e esse filtro exclui a linha da contagem. [app/core/tests/test_haiku_cirurgico.py:153] [app/core/views_ia.py:490] [app/core/intake_conversa.py:83] [nao verificado]
-
-Validei a sintaxe dos dois testes e a aplicabilidade do diff abaixo com `git apply --check`. Execução com banco e resultado do RED [nao verificado]. [nao verificado]
-
-**Mutante RED.** A consulta do aviso sai do `atomic` do Resolver. A falha esperada é na asserção de ausências, pois o abono do segundo dia já terá sido gravado quando a consulta lançar a exceção. [app/ponto/services/veredito_celula.py:365] [app/ponto/services/veredito_celula.py:538] [app/ponto/tests/test_veredito_view.py:189]
-
-```diff
-diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -532,11 +532,11 @@
-         registrar_log(request or _req_para_trilha(autor), 'veredito_celula', 'CelulaDia', cel.pk if cel else 0,
-                       'veredito %s do colab #%s em %s: %s' % (veredito, colaborador.pk, data, '; '.join(acoes)),
-                       valor_depois={'veredito': veredito, 'acoes': acoes, 'erros': erros})
--        if veredito == 'justificado' and not erros:
--            from ponto.services.ausencia import datas_de_abono_com_batidas, texto_aviso_abono_com_batidas
--
--            aviso = texto_aviso_abono_com_batidas(datas_de_abono_com_batidas(aus))
--            if aviso:
--                # O toast do Resolver avulso coloca o ponto final ao montar a mensagem.
--                acoes = [*acoes, aviso.removesuffix('.')]
-+    if veredito == 'justificado' and not erros:
-+        from ponto.services.ausencia import datas_de_abono_com_batidas, texto_aviso_abono_com_batidas
-+
-+        aviso = texto_aviso_abono_com_batidas(datas_de_abono_com_batidas(aus))
-+        if aviso:
-+            # O toast do Resolver avulso coloca o ponto final ao montar a mensagem.
-+            acoes = [*acoes, aviso.removesuffix('.')]
-     return {'ok': not erros, 'veredito': veredito, 'acoes': acoes, 'erros': erros}
-```
-
-## 16/12 21:56 · sessao 42bdfeb45eed · ACORDA-NA-PORTA-USO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: refazer a volta com a fixture sem arquivo ignorado | onde: bin/tests/test_volta_intermediaria_rc.sh:49
-
-**Volta descartada, rc 3.** Ao rodar a matriz Bash, usei um dublê de Git e troquei o sufixo `.log` nas cópias temporárias. Deixei passar o `porque.bak`, que a fixture criou e removeu ao sair. O padrão `*.bak` é ignorado pelo Git. `bin/tests/test_volta_intermediaria_rc.sh:12` `bin/tests/test_volta_intermediaria_rc.sh:49` `.gitignore:35`
-
-O diff ficou na cópia para inspeção. A volta chama a suíte com cópia válida mesmo quando Ruff retorna 71. O host mede com `SECONDS` e só converte 124 ou 137 em 71 quando o contador alcança o teto de 300 ou 420 s. `bin/volta_intermediaria.sh:45–68` `bin/suite_impacto_host.sh:9–26`
-
-**Sondas locais da tentativa descartada.** Os 12 testes Python direcionados passaram. As mutações produziram os seguintes REDs: [nao verificado]
-
-- Repor `suite.sh` da main ou forçar `exit 1` fez o timeout sair 1 nas duas rotas da suíte real. Pular a bateria de `pre-opus` fez o selo vermelho sair 0. `bin/suite.sh:265–277` `bin/tests/test_suite_impacto.py:1050–1082`
-- Rebaixar o 71 do host para 1 derrubou o teste próprio do impacto. `bin/suite_impacto.py:303–306` `bin/tests/test_suite_impacto.py:698–706`
-- Apagar a comparação de tempo fez 124 e 137 antecipados saírem 71. Exigir tempo maior que o teto fez os dois casos no limite saírem 1. `bin/suite_impacto_host.sh:20–28` `bin/tests/test_suite_impacto.py:961–992`
-- Restaurar a condição por `ruff_rc` fez `71:1:1` sair 71 e `71:0:71` pular a suíte, o que o marcador detectou. `bin/volta_intermediaria.sh:68` `bin/tests/test_volta_intermediaria_rc.sh:123–131`
-
-Selo Bash sem adaptação, suíte inteira e certificação pelo Code e pelo verificador [nao verificado]. [nao verificado]
-
-## 16/12 21:55 · sessao f9c11b47df0d · ORFAOS-DOS-CENSOS-DE-HOST · construtor · origem=Code
-
-RESUMO: verde | proximo: fatia 3 após PAR-PELO-TURNO | onde: bin/tests/test_esmeril_celula_censo.sh:7
-
-- A célula declara `sequencia_relogio_x_jornada` em `INTOCAVEIS` com o mesmo motivo do turno. O cabeçalho do selo registra 2 SEM DONO. `bin/esmeril_celula_censo.py:96`, `bin/esmeril_turno_censo.py:100`, `bin/tests/test_esmeril_celula_censo.sh:7`
-- **Censo (`rc=0`).** Sem chamador: `8 → 8`. SEM DONO: `3 → 2`. A base regravada preserva o teto `0`. Restam `_dia_encerrado_puro` e `contador_pk_multipla_reivindicacao`. `bin/esmeril_celula_censo.py:220`, `bin/esmeril_celula_censo_de_hoje.txt:5`, `bin/esmeril_celula_censo_de_hoje.txt:9`, `bin/esmeril_celula_censo_de_hoje.txt:33`
-- **Selo (`rc=1` esperado).** O vermelho listou apenas os dois nomes da fatia 3. Os plantios elevaram SEM DONO de `2 → 4` e a checagem rejeitou nominalmente os dois donos inválidos (`rc=1`). Filtrei os caminhos protegidos na cópia temporária do selo, cuja saída antes dos plantios bateu com a da raiz. `bin/tests/test_esmeril_celula_censo.sh:38`, `bin/tests/test_esmeril_celula_censo.sh:97`, `bin/tests/test_esmeril_celula_censo.sh:129`, `bin/tests/test_esmeril_celula_censo.sh:148`
-- **RED-CERTO.** A checagem exigiu `2` e a marca `DECLARADO` com o motivo do turno. Falhou na base (`rc=1`) e passou com a cura (`rc=0`). O mutante removeu em memória apenas a entrada de `sequencia_relogio_x_jornada` em `INTOCAVEIS`. O censo voltou a `3`, marcou a função SEM DONO e a checagem falhou (`rc=1`). `bin/esmeril_celula_censo.py:96`, `bin/esmeril_celula_censo.py:221`, `bin/esmeril_celula_censo.py:226`
-
-Certificação pelo Code e pelo opus e origem do `SyntaxWarning` de `\d` [nao verificado].
-
-_3429 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3432 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
