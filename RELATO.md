@@ -8499,6 +8499,7 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 07:33 PUXADA WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA -> vaga 4
 - 07:34 colhido FILA-LIVRE decide_1712k/r.rc (07:33 rc=0): FERIADO-FILA-OPUS-FINAL, FERIADO-GUARDA-11 e C6-RELOGIO-BORDA fecham; O168-FILA-OPUS vai a lista do DP; RAIZ e LASTRO pedem medida, sondas_1712r na sombra
 - 07:37 colhido PREVISTO-ZERADO-SEM-GUARDA construtor_c10/r.rc (07:36 rc=0): c10 e771ce95a sem a trava nova; achado do construtor: na corrida com o TXT o toque pode ficar depois do gerado_em, vai como pergunta ao verificador; 11 mutantes
+- 07:38 colhido DESLIGADO-PORTA-DO-CHAMADO construtor_c19i/r.rc (07:36 rc=0): 2025486a5 com os bloqueios 1, 2, 5, 6 e 8; o bloqueia 1 dele e so a medida dos tetos 148 e 224, que sai no recorte
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
