@@ -1,7 +1,250 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 15:15** · publicado em **17/12/2026 15:15** (UTC-3)
+> Ultima resposta processada: **17/12/2026 15:19** · publicado em **17/12/2026 15:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 15:19 · sessao e0b05cd53d23 · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: verde | proximo: rodar a matriz e o RED completos | onde: bin/codex_runner_compara.py:216
+
+A fixture agora inicializa o Git com `--initial-branch=main`, a mesma branch em que grava o commit de teste. Retirar essa opção em uma sonda com `master` como branch padrão reproduziu `HEAD_DA_COPIA_INDETERMINADO`: o HEAD apontava para `master`, que estava sem commit. O diff está na cópia. [Inicialização da fixture](/home/ronald/wt-codex-esmeril-da-fabrica-151352/bin/codex_runner_compara.py:216) · [Leitura do HEAD](/home/ronald/wt-codex-esmeril-da-fabrica-151352/bin/codex_runner_compara.py:652) [nao verificado]
+
+- `comparador_na_viva`: o controle retornou `ARVORE_VIVA`. Ao remover a primeira conferência da política, o mutante chegou a `FIXTURE_INICIADA`. [bin/codex_runner_compara.py:1045](/home/ronald/wt-codex-esmeril-da-fabrica-151352/bin/codex_runner_compara.py:1045)
+- `pasta_fora_do_git`: ao remover a conferência da pasta, o mutante chegou a `FIXTURE_INICIADA` nas duas variantes, com e sem `--caso`. [bin/codex_runner_compara.py:1067](/home/ronald/wt-codex-esmeril-da-fabrica-151352/bin/codex_runner_compara.py:1067)
+- `tipo_de_artefato`: passou pela entrada interna `--runner`, que retorna antes da leitura do HEAD. O controle deu `DIVERGENTE`; o mutante que trata o diretório como ausente deu `IGUAL`. [Chamada interna](/home/ronald/wt-codex-esmeril-da-fabrica-151352/bin/codex_runner_compara.py:569) · [Mutante](/home/ronald/wt-codex-esmeril-da-fabrica-151352/bin/codex_runner_compara.py:1070) [nao verificado]
+
+As sondas focadas usaram Git bare descartável e adaptaram a criação da worktree e a chamada interna. Matriz e RED completos [nao verificado]. A partir de `app/`, use uma pasta descartável vazia em `PASTA_DESCARTAVEL_VAZIA`. [Argumentos do comparador](/home/ronald/wt-codex-esmeril-da-fabrica-151352/bin/codex_runner_compara.py:632)
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 -B ../bin/codex_runner_compara.py \
+  --pasta "$PASTA_DESCARTAVEL_VAZIA" --wrapper ../bin/codex_pergunta.sh \
+  --runner ../bin/codex_runner.py
+
+PYTHONDONTWRITEBYTECODE=1 python3 -B ../bin/codex_runner_compara.py \
+  --pasta "$PASTA_DESCARTAVEL_VAZIA" --wrapper ../bin/codex_pergunta.sh \
+  --runner ../bin/codex_runner.py --red
+```
+
+## 17/12 15:17 · sessao 41d8b86f9dae · PAUTA-09-TERCEIRO-LADO · censo · origem=Code
+
+RESUMO: achado | proximo: RED da 09 pela porta real do comando | onde: app/pautas/management/commands/pauta_pago_x_devido_exportada.py:126
+
+## 1. ENTRADA-DE-OBRA
+
+**Já faz?** O comando consulta a entrega e lê o mensal gravado, mas, na 09 guardada, a chamada que deveria calcular o devido recebe esse mesmo mensal. O laudo relata `123/123`, `sem_movimento` e nenhuma Pauta de diferença na fixture. A cópia confirma o caminho causal. A execução da fixture nesta cópia e a emissão desse resultado ao DP estão [nao verificado]. `x_laudo_b7.md:1` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:114–132` · `app/ponto/services/fechamento.py:766–783`
+
+**Quanto afeta?** O dado raspado registra **3 colaboradores, col570, col820 e col876, com +18,03 h de HE no ensaio antigo pela função real**, com o gravado intacto. Esse total é do ensaio da variante. O número de colaboradores e dias atingidos pelo B7 na cópia, os dois deltas por rubrica, as ausências de resposta e a diferença perante o TXT vigente ou o efetivamente pago no Domínio estão [nao verificado]. Os 64 citados na saída da guarda pertencem ao corte histórico da 09. `x_aval_pauta09.txt:1` · `x_pauta_09.md:5,13` · `app/ponto/services/fechamento.py:37–44` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:54–57`
+
+**Cabe na origem?** Sim. B7 é fatia da **PAUTA-09-TERCEIRO-LADO**, confirmada pelo item 3. O comando já é a origem da comparação e o fechamento já oferece a leitura do devido. A valoração por jornada pertence ao motor. O aval fornecido resolve a divergência de destino ainda aberta na cópia e pede o RED pela porta real antes da cura, em mão única. `x_aval.txt:1` · `x_backlog.txt:1` · `app/docs/RELATO.md:3` · `app/docs/BACKLOG.md:3346` · `app/ponto/services/fechamento.py:627–651` · `CLAUDE.md:159–165`
+
+**Sonda de leitura pronta para a sombra.** Rodar o bloco no `tenant_command shell` do schema da sombra. Ele mede **gravado → apurado pela regra da 09**, imprime as rubricas divergentes por `colNN` e conta as saídas, incluindo mensal fora do universo e pessoa elegível sem mensal. Usa o universo, o K6, a comparação e o recálculo reais. O rumo **apurado → simulado por jornada** depende da entrada em memória descrita na seção 5. Na mesma foto, colher os dias pelo `resultado.dia_da_jornada` do motor e comparar HE50/100, parcelas noturnas, DSR e saldo mensal de banco. Execução e resultados da sombra [nao verificado]. `app/ponto/services/fechamento.py:505,627–651,434–439` · `app/folha/export.py:668–706` · `app/ponto/portas/regen_exportada.py:77–84,342–346` · `app/ponto/motor_calculo_v2.py:3011` · `app/ponto/management/commands/aplicar_09_corte_b.py:71–78`
+
+```python
+from collections import Counter
+
+from django.db import connection, transaction
+from django.utils import timezone
+
+from colaboradores.models import Colaborador
+from folha.export import competencia_entregue
+from ponto.models import FechamentoMensal
+from ponto.portas.regen_exportada import _diferente, valores_do_gravado
+from ponto.services.fechamento import recalcular_fechamento_mes, universo_da_competencia
+
+mes, ano = 9, 2026
+with transaction.atomic():
+    with connection.cursor() as cursor:
+        cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+
+    agora = timezone.now()
+    elegiveis = set(universo_da_competencia(mes, ano).values_list("pk", flat=True))
+    com_mensal = set(FechamentoMensal.objects.filter(
+        mes=mes, ano=ano,
+    ).values_list("colaborador_id", flat=True))
+    entrega, contagem = {}, Counter()
+
+    for colab in Colaborador.objects.filter(pk__in=elegiveis | com_mensal).order_by("pk"):
+        empresa = colab.empresa_id
+        if empresa not in entrega:
+            entrega[empresa] = competencia_entregue(empresa, mes, ano)
+        pago = valores_do_gravado(colab, mes, ano) if entrega[empresa] else None
+        if not entrega[empresa] or pago is None or colab.pk not in elegiveis:
+            motivo = ("nao_entregue" if not entrega[empresa] else
+                      "sem_gravado" if pago is None else "fora_do_universo")
+            contagem[motivo] += 1
+            print(f"col{colab.pk}", motivo)
+            continue
+
+        devido = recalcular_fechamento_mes(
+            mes, ano, colaborador_ids=[colab.pk], somente_leitura=True,
+            calcular_devido=True, propagar_falha=True, agora=agora,
+        ).get(colab.pk)
+        if devido is None:
+            contagem["sem_devido"] += 1
+            print(f"col{colab.pk}", "sem_devido")
+            continue
+
+        dif = {k: (v, devido[k]) for k, v in pago.items()
+               if k not in ("mes", "ano") and _diferente(v, devido[k])}
+        contagem["com_diferenca" if dif else "sem_movimento"] += 1
+        if dif:
+            print(f"col{colab.pk}", dif)
+
+    print(dict(contagem), "universo", len(elegiveis | com_mensal))
+```
+
+## 2. Caminho inteiro do comando
+
+1. `handle` valida a competência e a lista fechada de PKs, deduplica os IDs e mede a lista inteira antes da escrita. `_medir` resolve os colaboradores, tira o hash e chama uma vez por empresa `competencia_entregue`, o K6. O K6 exige `ExportacaoDominio` vigente e sem invalidação para a empresa e a competência. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:65–119` · `app/folha/export.py:668–706`
+2. **Pago** vem de `valores_do_gravado`, que busca `FechamentoMensal` por colaborador, mês e ano e recorta o `CAMPOS` canônico. O cabeçalho descreve o gravado conferido **neste ato** e orienta conferir o pago no Domínio. `app/ponto/portas/regen_exportada.py:62–84` · `app/ponto/management/commands/aplicar_09_corte_b.py:71–78` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:54–57,121–125`
+3. **Devido atual do comando** vem de `recalcular_fechamento_mes(..., somente_leitura=True).get(pk)`. `calcular_devido` fica no padrão `False`. A guarda da 09 intersecta o universo com as empresas entregues pelo mesmo K6, lê o próprio mensal, destaca a instância e devolve o mesmo `CAMPOS`. O comando compara os campos com `_diferente` e classifica como `sem_movimento`, fora do laço que gera a Pauta. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:126–132,160–167` · `app/ponto/services/fechamento.py:627–632,718–720,766–783,1841–1846,1867–1879,2088–2101` · `app/ponto/portas/regen_exportada.py:342–346`
+4. **Com `calcular_devido=True`**, o caminho passa pela janela da empresa, pelas batidas e células, pelas fatias de vínculo e por `get_motor_cct(colab, fatia_ini, ...)`. Na cópia, a fábrica escolhe classe e régua pelo cadastro e pela CCT. Para `Motor12x36ComEscala`, a HE normal vem do ramo histórico **por par** de `Motor12x36.calcular_periodo`. O Cartório responde **versão 1** para a 09, mas esse seletor versiona a regra do Cartório. A fábrica desta cópia carece do seletor de versão de HE descrito no laudo da candidata. `app/ponto/services/fechamento.py:828–843,935–968,413–418` · `app/core/regua_cct.py:428–479` · `app/ponto/motor_calculo_v2.py:3141–3167,3839–3846,3928–3960` · `app/ponto/services/cartorio.py:161–166,284–303` · `x_laudo_b7.md:1,3`
+5. O fechamento devolve a apuração em memória. Para diferenças, o comando monta cabeça e filhas. Em `--escrever`, reserva antes o JSON de reversão, trava pessoa e mensal, reconfere o hash e deduplica pela chave de colaborador e competência. `--reverter` cancela pela porta da Pauta e pula as já feitas pelo DP. `app/ponto/services/fechamento.py:1139–1156,1356–1362` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:143–227,230–242,249–294`
+
+## 3. O devido da 09 e o terceiro lado
+
+- **Regra vigente da 09.** A L-092 e a emenda da L-113 preservam o gravado da exportada guardada e mandam levar ao DP os dois números. O devido é a apuração dos fatos da competência, com a janela da empresa, cadastro, batidas, pausas e decisões aplicáveis. A L-097 mantém pendente a HE fora da janela sem autorização. Na saída, preserva o trecho trabalhado e o noturno conforme a emenda, enquanto classifica a HE desse trecho. A L-110 exige gabarito pela regra escrita. O resultado histórico do motor serve como referência para medir a divergência. `app/docs/LEIS.md:117,127,138,160–161` · `app/ponto/services/fechamento.py:832–843,935–968`
+- **Terceiro lado.** Continua fazendo sentido como comparação em memória sobre os mesmos pares, dias e decisões. A L-085 fixa o dia da jornada, o corte de HE manda descontar o previsto uma vez por jornada e o V3-HE-ANCORA define o transbordo da última ponta em ordem reversa. A declaração da regra nova previa horizonte oficial desde a 11 e simulação da 09. O encerramento da PAR deixou a HE por jornada à espera de medida e o aval do item 3 confirmou a dona do B7. Assim, a Pauta distingue **gravado → apuração histórica da 09 → simulação com HE por jornada**. A candidata encerrada carece de efeito oficial. `app/docs/LEIS.md:119` · `app/docs/PROMPTS.md:1744,3837,3840–3841,3913,3966` · `x_pauta_09.md:5` · `x_aval.txt:1` · `x_backlog.txt:1`
+
+## 4. CENSO FECHADO
+
+Fronteira do B7, da leitura de entrega e cifras até a escrita da Pauta, com as portas vizinhas que usam as mesmas autoridades. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:98–139,143–227` · `app/ponto/services/fechamento.py:627–657`
+
+- `app/folha/export.py:668` (lê a entrega vigente, usada pelo comando e pela guarda).
+- `app/ponto/services/fechamento.py:1802` (lê empresas exportadas pelos marcos e pelo K6).
+- `app/ponto/portas/regen_exportada.py:62` (lê a impressão do mensal).
+- `app/ponto/portas/regen_exportada.py:77` (lê as cifras gravadas pelo recorte canônico).
+- `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:98` (lê a lista, a entrega, o pago e o devido).
+- `app/ponto/services/fechamento.py:766` (leitor padrão da guardada, devolve o mensal).
+- `app/ponto/services/fechamento.py:935` (monta o motor por fatia).
+- `app/core/regua_cct.py:428` (fábrica de escala e régua CCT).
+- `app/ponto/services/cartorio.py:284` (lê a versão da regra do Cartório pelo horizonte).
+- `app/ponto/motor_calculo_v2.py:2742` (lê pares julgados e registra o dia da jornada).
+- `app/ponto/motor_calculo_v2.py:3146` (apura a HE histórica por par).
+- `app/ponto/motor_calculo_v2.py:2922` (lê as HEs dos pares para o DSR semanal).
+- `app/ponto/services/fechamento.py:1356` (devolve as cifras em memória).
+- `app/escala/folgas.py:838` (outro consumidor explícito de `calcular_devido`, com Pauta própria em `app/escala/folgas.py:858`).
+- `app/ponto/services/fechamento.py:2104` (leitura padrão do mensal usada por espelho e cartão).
+- `app/folha/views.py:182` (lê o fechamento padrão para classificar e montar o TXT).
+- `app/folha/management/commands/simular_folha.py:130` (lê o fechamento padrão na simulação da folha).
+- `app/ponto/services/diff_frota.py:84` (lê o recálculo em memória para DIFF).
+- `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:230` (lê a Pauta existente para deduplicar).
+- `app/pautas/services.py:113` (formata as cifras na Pauta).
+- `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:157` (escreve a reversão, com atualização em `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:207`).
+- `app/pautas/services.py:203` (escreve cabeça e filhas pela porta de Pauta).
+- `app/pautas/services.py:317` (escreve cancelamento pela mesma autoridade de Pauta).
+- `app/pautas/views.py:33` (lê a caixa de Pautas pelo serviço).
+- `app/ponto/services/fechamento.py:1363` (escreve cifras do mensal, com `update` para o outro ramo em `app/ponto/services/fechamento.py:1386`).
+- `app/ponto/services/dia_pago.py:394` (escreve a lavra de `DiaPago`, chamada quando `grava` em `app/ponto/services/fechamento.py:1417`).
+- `app/ponto/services/fechamento.py:1522` (emite aviso automático de exportada no ramo escritor).
+- `app/ponto/portas/regen_exportada.py:274` (porta vizinha que chama o recálculo escritor e retrata `DiaPago`).
+- `app/ponto/services/fechamento.py:1645` (restaura mensal conhecido, com veto pela linha da guarda em `app/ponto/services/fechamento.py:1675`).
+- `app/ponto/services/fechamento.py:1590` (escreve aprovação em lote, com aprovação individual em `app/ponto/services/fechamento.py:1602`).
+
+## 5. Menor desenho, RED, controles e mutantes
+
+**Desenho.** No comando, pedir `somente_leitura=True, calcular_devido=True` para a apuração histórica. Para a terceira cifra, transportar uma opção de chamada restrita à Pauta da 09 e à leitura pura. Na origem, aplicar a valoração por jornada após fixar os pares e antes do DSR, só na classe exata `Motor12x36ComEscala` com ciclo `12x36`. Reusar a base líquida da HE, o limite já julgado, a decisão da janela, o tratamento do suprimido e a autoridade do split noturno. A opção cabe como argumento transitório. O comando recebe e apresenta as cifras, com motivo quando faltarem insumos da simulação. O registro do Cartório continua respondendo pelo horizonte oficial. A menor entrega que já cabe na cópia é a comparação histórica de dois lados. O terceiro requer alteração no motor, sujeita ao `!` específico dessa zona. `app/ponto/services/fechamento.py:627–651,935–968` · `app/ponto/motor_calculo_v2.py:1127–1147,1975–1992,2018–2040,2742–2745,2859,3053–3094,3141–3167,3959–3960` · `app/ponto/services/cartorio.py:162–166` · `app/docs/LEIS.md:59–62` · `CLAUDE.md:118–119` · `x_aval_pauta09.txt:1` · `x_pauta_09.md:5,9–11`
+
+**Respostas esperadas, antes do código.** Usar `call_command` com entrega vigente real, mensal semeado e batidas da fixture, no padrão do teste do próprio comando. Execução dos REDs e mutantes [nao verificado]. `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:55–94` · `app/docs/LEIS.md:138` · `x_aval.txt:1`
+
+| Caso pela porta real | Resposta esperada |
+|---|---|
+| **R1. 09 guardada, mensal com `horas_reflexo_dsr=123`, nenhuma HE apurável.** | `123 → 0` no reflexo, `com_diferenca=1`, cabeça e filha em `--escrever`. No defeito atual, o laudo observa o autoespelho. `app/ponto/motor_calculo_v2.py:2922–2946` · `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:103–122` · `x_laudo_b7.md:1` |
+| **R2. 09 guardada, duas bases elegíveis de 360 e 450 min na mesma jornada, limite líquido de 660 min, sem suprimido, com gravado igual à apuração histórica.** | **HE50/HE100 em minutos `0/0 → 0/0 → 120/30`**. A diferença exclusiva do terceiro lado gera Pauta. Com uma semana completa, um dia trabalhado, DSR devido e nenhuma outra HE, o reflexo é `0 → 0 → 15 h`. Gabarito sintético. `app/docs/LEIS.md:119` · `app/docs/PROMPTS.md:3837` · `app/ponto/motor_calculo_v2.py:3146–3167,2922–2946` |
+| **R3. Mesmas pontas da fixture, com o excedente fora da janela e sem autorização, e um segundo colaborador apurável.** | O trecho pendente acrescenta **0 min de HE** à simulação. Se faltarem insumos para produzir o terceiro lado, a saída registra o motivo e o segundo colaborador segue. `app/docs/LEIS.md:117` · `app/ponto/motor_calculo_v2.py:1950–1973,3053–3058` · `x_pauta_09.md:5,11` |
+
+**Controles.** Um só par, dois dias de jornada distintos, virada de meia-noite, outra classe ou ciclo, folga/feriado, empresa sem TXT vigente, sem mensal e fora do universo. Preservar os contratos de dry, reversão e deduplicação, inclusive Pauta já feita. Conferir antes/depois todos os campos de `FechamentoMensal` e `DiaPago`, além do TXT vigente. O hash atual do comando tem exclusões. `app/docs/LEIS.md:117,119` · `app/ponto/motor_calculo_v2.py:2742–2778,3121–3139,3948–3960` · `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:134–202,223–248,387` · `app/ponto/portas/regen_exportada.py:56–74` · `x_pauta_09.md:5`
+
+**Mutantes a matar.** Omitir `calcular_devido` com R1. Descontar o previsto por par, deixar a Pauta depender só de `pago ≠ histórico` ou aplicar a HE depois do DSR com R2. Contar a cauda pendente ou perder a linha de ausência com R3. Afrouxar o recorte por classe/ciclo, ligar a lavra em leitura ou perder a deduplicação com os controles. `app/ponto/services/fechamento.py:720,766,1417` · `app/ponto/motor_calculo_v2.py:2859,2929–2946,3151–3167` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:130–132,160,183–196`
+
+## 6. Arquivos previstos × obras em voo
+
+Para os dois lados, o menor diff é **comando e teste do comando**. A simulação acrescenta a passagem explícita em `app/ponto/services/fechamento.py` e a valoração em `app/ponto/motor_calculo_v2.py`, condicionada ao aval de motor. O registro pedido para a sequência é `logs/PAUTA-09-TERCEIRO-LADO/PROXIMO.md`. Diff das outras árvores e identidade Git da cópia no hash informado [nao verificado]. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:126` · `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:103` · `app/ponto/services/fechamento.py:935` · `app/ponto/motor_calculo_v2.py:2859` · `CLAUDE.md:119` · `x_aval.txt:1`
+
+| Obra | Cruzamento na cópia |
+|---|---|
+| **RECALCULO-APAGA-APROVACAO** | Arquivo comum `fechamento.py`. B8 é o escritor concorrente, na leitura do mensal, `save()` e aprovação. B7 usa o caminho de leitura. B8 tem prioridade registrada. `app/docs/BACKLOG.md:3344` · `app/ponto/services/fechamento.py:1139–1173,1356–1370,1602–1607` |
+| **FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO** | Contrato comum de fechamento lido e proteção da 09. A cadeia c95 segue e a aplicação do passivo espera B1. B7 opta pelo devido no próprio comando, deixando os leitores normais sob o contrato padrão. `app/docs/BACKLOG.md:2618` · `app/docs/PROMPTS.md:3967` · `app/ponto/services/fechamento.py:2104–2112` · `app/folha/views.py:181–188` |
+| **O317 B1** | A REGEN e o evento da batida alcançam o recálculo escritor. A lavra duplicada pertence à O317. O B7 usa somente a porta de leitura. `app/docs/BACKLOG.md:3345` · `app/chamados/services/passivo_validado.py:534` · `app/ponto/portas/regen_exportada.py:264–283` · `app/ponto/registro_batida.py:254–261` |
+| **PORTA-DO-EXPORT-SEM-BECO** | B7 consome o K6. B3 trata a ordem de aprovação e validação do layout do POST, depois da fatia que retém só o colaborador com HE pendente. `app/folha/export.py:668` · `app/folha/views.py:187–221,237–248` · `app/docs/BACKLOG.md:2513` · `x_aval.txt:1` |
+
+## 7. Perguntas de lei
+
+**Zero para o recorte B7.** A lei e os cortes escritos respondem a proteção da 09, a janela e a decisão de HE, o dia da jornada, o desconto único e o destino da terceira cifra. A pendência é de **medida** e de **aval explícito para tocar o motor nesta fatia**. O aval de destino manda abrir o registro e fazer o RED. O corte anterior sobre a Pauta veda a volta de motor por aquela pergunta. `app/docs/LEIS.md:117,119,127,138,160–161` · `app/docs/PROMPTS.md:1744,3837,3840–3841` · `CLAUDE.md:119` · `x_aval_pauta09.txt:1` · `x_aval.txt:1`
+
+## 17/12 15:17 · sessao f318f20ec341 · LASTRO-PARTE-2-FILA-OPUS · construtor · origem=Code
+
+RESUMO: verde | proximo: Code rodar a suíte e conferir os REDs e os mutantes | onde: app/ponto/services/dia_do_colab.py:156
+
+A frase passou a dizer “A ata registra 1 batida(s) guardada(s) como sobra.” A contagem vem de `sobras_da_ata(cel.ata)`. Padrão literal **Single Source of Truth / Aggregate Root**. `app/ponto/services/dia_do_colab.py:156`, `app/escala/services/leitor_celula.py:247`, `app/docs/GLOSSARIO.md:11`
+
+| Defeito | Arquivo e linha da cura | Teste que cobra | Quem mais lê | [nao verificado]
+|---|---|---|---|
+| A luz `19:10` acende o marco `19:30` e também consta em `orfas`. A frase publica uma sobra lavrada. | `app/ponto/services/dia_do_colab.py:158` | Duas marcas batidas, uma sobra e ausência da afirmação de que a batida ficou sem marco. `app/api/tests/test_dia_do_colab.py:257` | API do dia e ficha do colaborador. `app/api/views_mensageria.py:1993`, `app/colaboradores/services/ficha.py:282` |
+| A ata legada com `n_orfas=1` perdia a contagem. Ata sem campos de sobra e ata com `orfas=[]` pedem silêncio. | `app/ponto/services/dia_do_colab.py:156` | Cobra uma sobra na ata legada e silêncio nos dois casos vazios. `app/api/tests/test_dia_do_colab.py:275` | A grade usa o mesmo leitor. `app/escala/services/leitor_celula.py:546` |
+
+Os dois testes novos rodaram em memória com a função da cópia e os leitores reais. Na base, o primeiro falhou porque a frase dizia que a batida não casou com marco nenhum, e o segundo falhou porque a frase calava com `n_orfas=1`. Na cura, os dois passaram, incluindo os subcasos de silêncio. A suíte Django e os testes da API ficam [nao verificado]. `app/api/tests/test_dia_do_colab.py:272`, `app/api/tests/test_dia_do_colab.py:287`
+
+### Mutantes
+
+Os quatro patches independentes passaram em `git apply --check` sobre a cura. `app/ponto/services/dia_do_colab.py:156`
+
+**M1 — Voltar a ler `orfas` direto.** Cai no caso legado, que perde a contagem. `app/api/tests/test_dia_do_colab.py:287`
+
+```diff
+--- a/app/ponto/services/dia_do_colab.py
++++ b/app/ponto/services/dia_do_colab.py
+@@ -154,5 +154,5 @@
+     if apagados:
+         partes.append('Faltou: %s.' % ', '.join(m['marco'] for m in apagados))
+-    n_sobras = len(sobras_da_ata(cel.ata))
++    n_sobras = len((cel.ata or {}).get('orfas') or ())
+     if n_sobras:
+         partes.append('A ata registra %d batida(s) guardada(s) como sobra.' % n_sobras)
+```
+
+**M2 — Voltar ao texto antigo.** Caem os casos da luz `19:10` e da ata legada, ambos pela redação. `app/api/tests/test_dia_do_colab.py:272`, `app/api/tests/test_dia_do_colab.py:287`
+
+```diff
+--- a/app/ponto/services/dia_do_colab.py
++++ b/app/ponto/services/dia_do_colab.py
+@@ -156,5 +156,5 @@
+     n_sobras = len(sobras_da_ata(cel.ata))
+     if n_sobras:
+-        partes.append('A ata registra %d batida(s) guardada(s) como sobra.' % n_sobras)
++        partes.append('Ha %d batida(s) no dia que nao casaram com marco nenhum.' % n_sobras)
+     vivas = [p for p in perguntas if p['ainda_viva']]
+     if vivas:
+```
+
+**M3 — Calar sempre.** Caem os dois casos que exigem a publicação de uma sobra. `app/api/tests/test_dia_do_colab.py:272`, `app/api/tests/test_dia_do_colab.py:287`
+
+```diff
+--- a/app/ponto/services/dia_do_colab.py
++++ b/app/ponto/services/dia_do_colab.py
+@@ -154,7 +154,4 @@
+     if apagados:
+         partes.append('Faltou: %s.' % ', '.join(m['marco'] for m in apagados))
+-    n_sobras = len(sobras_da_ata(cel.ata))
+-    if n_sobras:
+-        partes.append('A ata registra %d batida(s) guardada(s) como sobra.' % n_sobras)
+     vivas = [p for p in perguntas if p['ainda_viva']]
+     if vivas:
+```
+
+**M4 — Contar só quando nenhum marco acendeu.** Cai no caso da luz `19:10`, que perde a sobra. `app/api/tests/test_dia_do_colab.py:272`
+
+```diff
+--- a/app/ponto/services/dia_do_colab.py
++++ b/app/ponto/services/dia_do_colab.py
+@@ -155,5 +155,5 @@
+         partes.append('Faltou: %s.' % ', '.join(m['marco'] for m in apagados))
+     n_sobras = len(sobras_da_ata(cel.ata))
+-    if n_sobras:
++    if n_sobras and not any(m['acendeu_por'] for m in marcos):
+         partes.append('A ata registra %d batida(s) guardada(s) como sobra.' % n_sobras)
+     vivas = [p for p in perguntas if p['ainda_viva']]
+```
 
 ## 17/12 15:15 · sessao ad82924cd1f6 · PORTA-DO-EXPORT-SEM-BECO · construtor · origem=Code
 
@@ -1016,447 +1259,4 @@ Use o POST `folha:gerar_txt`, o bloco `folha:estado_da_porta` e o preview da mes
 
 [truncado em 20000 de 31960 caracteres]
 
-## 17/12 14:50 · sessao efaf12ce822b · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: achado | proximo: receber a medição da competência 11 na sombra | onde: app/docs/BACKLOG.md:2900
-
-O aval `REAPONTA-SEM-PAR-1712-1435` liberou a obra da dependência da PAR e manteve a medição do item 2 como condição para o construtor começar. A cópia registra a medição em andamento. Resultado da competência 11 [nao verificado]. [x_4_aval.txt:1] [app/docs/RELATO.md:13682]
-
-O controle `540/0/540` também está [nao verificado]. Ele exige a porta real com banco de teste, e esta volta veda acesso a banco. Nenhum arquivo foi alterado, nenhuma linha do motor foi tocada e a cura, o RED e os mutantes ficam pendentes. [x_1_escopo.md:1] [app/docs/PROMPTS.md:3916] [nao verificado]
-
-LEI-AKITA padrao=Single Writer Principle. Uma função apura o intervalo do dia e publica o déficit inteiro no período após o último vão reconhecido. [app/docs/LEIS.md:154]
-
-## 17/12 14:49 · sessao 8017cefb00fd · BO-[nome]-DESTRAVA · construtor · origem=Code
-
-RESUMO: verde | proximo: certificação pelo Code e verificação pelo opus | onde: app/folha/fora_da_folha.py:266
-
-A lavra lê a tranca do dia na carga `_cg` já aberta para os retidos. O leitor consulta `_trancado` em memória e levanta `ValueError` para um par fora da carga. Dia trancado e competência entregue seguem sem orientação gravada. [Lavra](/home/ronald/wt-codex-bo-deise-destrava-144417/app/folha/fora_da_folha.py:224) · [Carga](/home/ronald/wt-codex-bo-deise-destrava-144417/app/chamados/services/tarefa_do_dia.py:708) · [Casos da lavra](/home/ronald/wt-codex-bo-deise-destrava-144417/app/folha/tests/test_bo_deise_destrava.py:302)
-
-- **RED na cópia inicial.** O teste novo encontrou `AttributeError` pela ausência de `dia_trancado`. No selo L-129, dois casos falharam pelo import direto e o caso que verifica o uso da carga e da porta passou. [Teste novo](/home/ronald/wt-codex-bo-deise-destrava-144417/app/folha/tests/test_bo_deise_destrava.py:313) · [Selo L-129](/home/ronald/wt-codex-bo-deise-destrava-144417/app/folha/tests/test_l129_fora_da_folha_so_le_a_tarefa.py:79) [nao verificado]
-- **Execução local.** Passaram os 16 testes do BO, os 39 casos de E3 e OS6 e os três casos do selo L-129. Executei o selo com `unittest.TestCase` como dublê de `django.test.SimpleTestCase`. Suíte integral com Django [nao verificado]. [BO](/home/ronald/wt-codex-bo-deise-destrava-144417/app/folha/tests/test_bo_deise_destrava.py:81) · [E3](/home/ronald/wt-codex-bo-deise-destrava-144417/app/chamados/tests/test_e3_r3_c6_sem_banco.py:61) · [OS6](/home/ronald/wt-codex-bo-deise-destrava-144417/app/folha/tests/test_os6_botao_do_dia_c2.py:240) · [Selo L-129](/home/ronald/wt-codex-bo-deise-destrava-144417/app/folha/tests/test_l129_fora_da_folha_so_le_a_tarefa.py:77) [nao verificado]
-
-### Diff da cura
-
-```diff
-diff --git a/app/chamados/services/tarefa_do_dia.py b/app/chamados/services/tarefa_do_dia.py
---- a/app/chamados/services/tarefa_do_dia.py
-+++ b/app/chamados/services/tarefa_do_dia.py
-@@ -704,6 +704,13 @@
-             if (cid, dia) not in self._inst:
-                 self._inst[(cid, dia)] = instancias_do_turno(self.grade(cid)[0].get(dia), self._marcos_do_dia(cid, dia))
-             return self._inst[(cid, dia)]
-+
-+        def dia_trancado(self, colab, dia):
-+            """Devolve a tranca lida no lote para este colaborador e dia."""
-+            cid = getattr(colab, 'pk', colab)
-+            if cid not in self._cadastro or not (self.ini <= dia <= self.fim):
-+                raise ValueError('CargaDaTarefa: tranca do colaborador %s no dia %s fora da carga' % (cid, dia))
-+            return (cid, dia) in self._trancado
- 
-         def tarefa(self, colab, dia):
-             """LU-03: memo da janela por colaborador; zero ou uma chamada plural ao calendario.
-diff --git a/app/folha/fora_da_folha.py b/app/folha/fora_da_folha.py
---- a/app/folha/fora_da_folha.py
-+++ b/app/folha/fora_da_folha.py
-@@ -217,20 +217,16 @@
-     _u = dias_que_seguram(empresa, mes, ano, hoje=timezone.localdate(agora))
-     itens, _entram, _fora_motivo, _ids_furo = _u['itens'], _u['entram'], _u['fora_por_motivo'], _u['furo']
-     _colabs, _por_colab = _u['colabs'], _u['dias']
--    donos_folga, trancados = {}, set()
-+    donos_folga = {}
-     if com_motivos_por_dia:
-         from escala.services.cadastro_realidade import folgas_indefinidas_do_mes
- 
-         donos_folga = folgas_indefinidas_do_mes(_colabs, _por_colab)
-         if donos_folga:
--            from chamados.juizes import dias_trancados
-             from folha.export import competencia_entregue
- 
-             if competencia_entregue(empresa.pk, mes, ano):
-                 donos_folga = {}
--            else:
--                pares = [(_colabs[cid], dia) for cid, dias in donos_folga.items() for dia in dias]
--                trancados = {(c.pk, dia) for (c, dia), trancado in zip(pares, dias_trancados(pares)) if trancado}
-     turnos_ferias = {}
-     if com_itens and com_motivos_por_dia:
-         turnos_ferias = {it['colaborador_id']: it['dias_do_turno_ferias_com_batida']
-@@ -267,7 +263,7 @@
-             _datas.append(_data)
-             dono_folga = donos_folga.get(cid, {}).get(d['data'])
-             if com_motivos_por_dia:
--                if dono_folga is not None and (cid, d['data']) not in trancados:
-+                if dono_folga is not None and not _cg.dia_trancado(c, d['data']):
-                     _publicacao['folga_do_mes'] = publicacao_da_folga_do_mes(dono_folga, empresa.pk, _data)
-                 _motivos_por_dia.append({'data': _data, 'motivo': d['motivo']})
-                 _publicacoes.append(_publicacao)
-diff --git a/app/folha/tests/test_bo_deise_destrava.py b/app/folha/tests/test_bo_deise_destrava.py
---- a/app/folha/tests/test_bo_deise_destrava.py
-+++ b/app/folha/tests/test_bo_deise_destrava.py
-@@ -150,6 +150,7 @@
-                 return tarefa_do_dia(c, dia)
- 
-             carga.return_value.tarefa = tarefa
-+            carga.return_value.dia_trancado = lambda c, dia: dia in trancadas
-             tem_acao = funcao('colaboradores/mixins.py', 'tem_acao')
-             relogio = N(now=lambda: AGORA, localtime=lambda a: a, localdate=lambda a: a.date())
-             consulta = Mock()
-@@ -229,8 +230,6 @@
- 
-             with patch.dict(sys.modules, mods), \
-                     patch.object(sys.modules['chamados.juizes'], 'ausencia_parcial_cobra_o_resto', create=True), \
--                    patch.object(sys.modules['chamados.juizes'], 'dias_trancados',
--                                 lambda pares: [dia in trancadas for _, dia in pares], create=True), \
-                     patch.object(folha, 'dias_que_seguram', return_value=universo), \
-                     patch.object(rf, '_causas_gravadas', return_value={}), \
-                     patch.object(rf, '_informativo_rescisao', return_value={}):
-@@ -311,6 +310,38 @@
-             registro, = c.lavrar()['tarefas_retencao']
-         self.assertNotIn('folga_do_mes', registro)
- 
-+    def test_tranca_da_carga_recusa_par_nao_lido(self):
-+        class Janela:
-+            def __init__(self, colaboradores, ini, fim):
-+                self.ini, self.fim = ini, fim
-+                self._colabs = {c.pk: c for c in colaboradores}
-+
-+        colab, sem_cadastro = N(pk=71), N(pk=72)
-+        colaboradores = Mock()
-+        colaboradores.select_related.return_value.in_bulk.return_value = {colab.pk: colab}
-+        perguntas = Mock()
-+        consulta = perguntas.filter.return_value.select_related.return_value.prefetch_related.return_value
-+        consulta.order_by.return_value = []
-+        juiz = Mock(return_value=[True, False])
-+        tarefa = em_memoria('tarefa', 'chamados/services/tarefa_do_dia.py')
-+        fatos = dict.fromkeys(('dec', 'retratada_depois', 'passivo', 'leituras', 'lavra', 'efeitos', 'fila'))
-+        mods = {
-+            'ponto.turnos': modulo('ponto.turnos', CargaDaJanela=Janela),
-+            'django.db.models': modulo('django.db.models', Prefetch=Mock()),
-+            'chamados.models': modulo('chamados.models', PerguntaDisputa=N(objects=perguntas),
-+                                      DecisaoPergunta=N(objects=Mock())),
-+            'colaboradores.models': modulo('colaboradores.models', Colaborador=N(objects=colaboradores)),
-+            'chamados.juizes': modulo('chamados.juizes', dias_trancados=juiz),
-+        }
-+        with patch.dict(sys.modules, mods), patch.object(tarefa, '_fatos_das_perguntas', return_value=fatos):
-+            carga = tarefa.carga_da_tarefa([colab, sem_cadastro], FOLGA, PARCIAL, AGORA)
-+            for pessoa, dia in ((colab, FOLGA - dt.timedelta(days=1)), (colab, RESPOSTA), (sem_cadastro, FOLGA)):
-+                with self.subTest(colab=pessoa.pk, dia=dia), self.assertRaises(ValueError):
-+                    carga.dia_trancado(pessoa, dia)
-+            self.assertIs(carga.dia_trancado(colab, FOLGA), True)
-+            self.assertIs(carga.dia_trancado(colab, PARCIAL), False)
-+        juiz.assert_called_once_with([(colab, FOLGA), (colab, PARCIAL)])
-+
-     def test_trancada_depois_da_lavra_perde_o_botao(self):
-         with self.cena(FOLGA) as c:
-             c.lavrar()
-```
-
-### Mutante A — gravar a orientação ignorando a tranca
-
-`test_trancada_na_lavra_nao_ganha_orientacao` falhou porque `folga_do_mes` apareceu no registro do dia trancado. [Asserção](/home/ronald/wt-codex-bo-deise-destrava-144417/app/folha/tests/test_bo_deise_destrava.py:306)
-
-```diff
-diff --git a/app/folha/fora_da_folha.py b/app/folha/fora_da_folha.py
---- a/app/folha/fora_da_folha.py
-+++ b/app/folha/fora_da_folha.py
-@@ -263,7 +263,7 @@
-             _datas.append(_data)
-             dono_folga = donos_folga.get(cid, {}).get(d['data'])
-             if com_motivos_por_dia:
--                if dono_folga is not None and not _cg.dia_trancado(c, d['data']):
-+                if dono_folga is not None:
-                     _publicacao['folga_do_mes'] = publicacao_da_folga_do_mes(dono_folga, empresa.pk, _data)
-                 _motivos_por_dia.append({'data': _data, 'motivo': d['motivo']})
-                 _publicacoes.append(_publicacao)
-```
-
-### Mutante B — tratar par não lido como livre
-
-`test_tranca_da_carga_recusa_par_nao_lido` falhou nos três subcasos pela ausência de `ValueError`: antes da janela, depois da janela e colaborador sem cadastro na carga. [Asserção](/home/ronald/wt-codex-bo-deise-destrava-144417/app/folha/tests/test_bo_deise_destrava.py:338)
-
-```diff
-diff --git a/app/chamados/services/tarefa_do_dia.py b/app/chamados/services/tarefa_do_dia.py
---- a/app/chamados/services/tarefa_do_dia.py
-+++ b/app/chamados/services/tarefa_do_dia.py
-@@ -708,8 +708,6 @@
-         def dia_trancado(self, colab, dia):
-             """Devolve a tranca lida no lote para este colaborador e dia."""
-             cid = getattr(colab, 'pk', colab)
--            if cid not in self._cadastro or not (self.ini <= dia <= self.fim):
--                raise ValueError('CargaDaTarefa: tranca do colaborador %s no dia %s fora da carga' % (cid, dia))
-             return (cid, dia) in self._trancado
- 
-         def tarefa(self, colab, dia):
-```
-
-## 17/12 14:49 · sessao 4b565b792056 · REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE · construtor · origem=Code
-
-RESUMO: verde | proximo: Code rodar os REDs e a suíte com Django | onde: app/ponto/services/esmeril_espelho.py:190
-
-Os dez testes do arquivo passaram em memória, com a infraestrutura Django simulada e o motor, a composição e a regra de folgas da cópia. Na base e nos mutantes, os casos falharam pelos motivos abaixo. A suíte com Django real e a certificação por Code e Opus ficam [nao verificado]. `app/ponto/tests/test_esmeril_regua_por_dia.py:214`
-
-- **A.** A base e M1 apuraram 120 minutos pelo vínculo desativado citado apenas no pad. A correção devolveu zero períodos. `app/ponto/tests/test_esmeril_regua_por_dia.py:223`
-- **B.** A base e M2 classificaram 03, 05 e 07/12 como folga trabalhada. A correção classificou os três dias como trabalho, conforme a consulta sob demanda usada pela folha. `app/ponto/tests/test_esmeril_regua_por_dia.py:237` e `app/ponto/services/fechamento.py:944`
-- **C.** A base e M3 engoliram as duas exceções de carga. A correção propagou ambas. A exceção no motor suprimiu A1 e A6 e preservou A5. `app/ponto/tests/test_esmeril_regua_por_dia.py:259`
-
-## Diff da cópia
-
-```diff
-diff --git a/app/ponto/services/esmeril_espelho.py b/app/ponto/services/esmeril_espelho.py
-index 65436e2f8..85c5d344a 100644
---- a/app/ponto/services/esmeril_espelho.py
-+++ b/app/ponto/services/esmeril_espelho.py
-@@ -184,8 +184,9 @@ def assinaturas_do_colab(c, ini, fim, so_escala=False, medida=None):
-     from core.regua_cct import get_motor_cct
--    from escala.alimentacao import escalas_do_periodo, folgas_do_periodo
-+    from escala.alimentacao import escalas_do_periodo
-+    from ponto.calculador.nucleo import exige_memos
-+    from ponto.services.fechamento import apurar_por_fatia
-     from ponto.turnos import batidas_apuraveis, dias_com_ausencia_inteira_do_periodo
- 
--    escalas = sorted(escalas_do_periodo(
--        c.pk, pad_ini, pad_fim, mais={cel.escala_geradora_id for cel in celulas_da_geometria.values()}),
--        key=lambda esc: esc.data_inicio)
-+    geradoras = {cel.escala_geradora_id for cel in celulas.values() if cel.escala_geradora_id}
-+    escalas = sorted(escalas_do_periodo(c.pk, ini, fim, mais=geradoras), key=lambda esc: esc.data_inicio)
-     if escalas:
-@@ -195,25 +196,20 @@ def assinaturas_do_colab(c, ini, fim, so_escala=False, medida=None):
-             timezone.make_aware(datetime.datetime.combine(pad_fim, datetime.time.max))))
-+        feriados = feriados_do_colab(c, primeiro_dia_batidas, pad_fim, celulas=celulas_da_geometria)
-+        ausencias_inteiras = dias_com_ausencia_inteira_do_periodo(c, ini, fim)
-+
-+        def montar_motor(esc, fatia_ini, _fatia_fim):
-+            motor = get_motor_cct(c, fatia_ini, tipo_escala=esc.tipo_escala, feriados=feriados)
-+            exige_memos(motor)
-+            motor.celulas_alimentadas = celulas_da_geometria
-+            motor.dias_com_ausencia_inteira = ausencias_inteiras
-+            return motor
-+
-         try:
--            from ponto.calculador.nucleo import exige_memos
--            from ponto.services.fechamento import apurar_por_fatia
--
--            feriados = feriados_do_colab(c, primeiro_dia_batidas, pad_fim,
--                                         vinculos=escalas, celulas=celulas_da_geometria)
--            folgas = folgas_do_periodo([esc.pk for esc in escalas], pad_ini, pad_fim)
--            ausencias_inteiras = dias_com_ausencia_inteira_do_periodo(c, ini, fim)
--
--            def montar_motor(esc, fatia_ini, _fatia_fim):
--                motor = get_motor_cct(c, fatia_ini, tipo_escala=esc.tipo_escala, feriados=feriados)
--                exige_memos(motor)
--                motor.celulas_alimentadas = celulas_da_geometria
--                motor.folgas_alimentadas = folgas
--                motor.dias_com_ausencia_inteira = ausencias_inteiras
--                return motor
--
--            r = apurar_por_fatia(c, ini, fim, bs, escalas, celulas, montar_motor,
--                                celulas_da_geometria=celulas_da_geometria).resultado
-+            apuracao = apurar_por_fatia(c, ini, fim, bs, escalas, celulas, montar_motor,
-+                                       celulas_da_geometria=celulas_da_geometria,
-+                                       carregar_bordas_da_geometria=True)
-         except Exception:   # noqa: BLE001 -- o motor que cai nao derruba o retrato; a assinatura fica sem A1/A6
--            r = None
--        if r is not None:
--            sig.update(_sinais_do_motor(r.periodos))
-+            pass
-+        else:
-+            sig.update(_sinais_do_motor(apuracao.resultado.periodos))
-     rep10 = collections.defaultdict(set)
-diff --git a/app/ponto/tests/test_esmeril_regua_por_dia.py b/app/ponto/tests/test_esmeril_regua_por_dia.py
-index 81b8a4448..e8d8b5cc7 100644
---- a/app/ponto/tests/test_esmeril_regua_por_dia.py
-+++ b/app/ponto/tests/test_esmeril_regua_por_dia.py
-@@ -35,2 +35,4 @@ class ReguaPorDiaTest(TestCase):
-         self.cct = []
-+        self.folgas = {}
-+        self.enterContext(mock.patch('escala.models.FolgaDia.objects.filter', side_effect=self.consultar_folgas))
- 
-@@ -60,6 +62,6 @@ class ReguaPorDiaTest(TestCase):
-         self.celulas[dia(n)] = SimpleNamespace(data=dia(n), colaborador_id=self.colab.pk, trabalha=True,
--                                               escala_geradora_id=ec.pk, escala_geradora=ec,
-+                                               escala_geradora_id=ec.pk if ec is not None else None, escala_geradora=ec,
-                                                ausencia_id=None, dna=None, ata=None)
- 
--    def retrato(self, fim, **kw):
-+    def retrato(self, fim, *, ini=INI, erro_feriados=None, erro_ausencias=None, **kw):
-         from escala.alimentacao import vinculo_cobre_a_data
-@@ -95,3 +97,2 @@ class ReguaPorDiaTest(TestCase):
-             mock.patch('escala.alimentacao.escalas_do_periodo_por_colab', side_effect=carregar_vinculos),
--            mock.patch('escala.alimentacao.folgas_do_periodo', return_value={}),
-             mock.patch('escala.models.CelulaDia.objects.filter') as celulas,
-@@ -101,5 +102,6 @@ class ReguaPorDiaTest(TestCase):
-             mock.patch('ponto.turnos.batidas_apuraveis', side_effect=carregar_batidas),
--            mock.patch('ponto.turnos.dias_com_ausencia_inteira_do_periodo', return_value={}),
-+            mock.patch('ponto.turnos.dias_com_ausencia_inteira_do_periodo', return_value={},
-+                       side_effect=erro_ausencias),
-             mock.patch('ponto.turnos.ausencias_do_periodo', return_value=[]),
--            mock.patch('core.feriados._qs', return_value=[]),
-+            mock.patch('core.feriados._qs', return_value=[], side_effect=erro_feriados),
-             mock.patch('core.regua_cct.get_motor_cct', side_effect=montar),
-@@ -110,3 +112,26 @@ class ReguaPorDiaTest(TestCase):
-             colabs.return_value.first.return_value = self.colab
--            return assinaturas_do_colab(self.colab, INI, dia(fim), **kw)
-+            colabs.return_value.select_related.return_value.first.return_value = self.colab
-+            return assinaturas_do_colab(self.colab, ini, dia(fim), **kw)
-+
-+    def consultar_folgas(self, *, escala_colaborador=None, escala_colaborador_id__in=(), **filtros):
-+        # Simula as linhas e o alcance da consulta, sem decidir se o dia e de trabalho.
-+        ids = (escala_colaborador.pk,) if escala_colaborador is not None else escala_colaborador_id__in
-+        linhas = [(pk, d) for pk in ids for d in self.folgas.get(pk, ())
-+                  if filtros.get('data__gte', date.min) <= d <= filtros.get('data__lte', date.max)
-+                  and d > filtros.get('data__gt', date.min)
-+                  and d == filtros.get('data', d)
-+                  and d.month == filtros.get('data__month', d.month)
-+                  and d.year == filtros.get('data__year', d.year)]
-+        consulta = mock.Mock()
-+        consulta.exists.return_value = bool(linhas)
-+        consulta.values_list.return_value = linhas
-+
-+        def ordenar(campo):
-+            ordenadas = sorted((d for _, d in linhas), reverse=campo == '-data')
-+            ordenada = mock.Mock()
-+            ordenada.values_list.return_value.first.return_value = next(iter(ordenadas), None)
-+            return ordenada
-+
-+        consulta.order_by.side_effect = ordenar
-+        return consulta
- 
-@@ -188,2 +213,57 @@ class ReguaPorDiaTest(TestCase):
- 
-+    def test_geradora_apenas_no_pad_nao_apura_batidas_da_janela(self):
-+        desativado = self.vinculo(tipo(), -2)
-+        desativado.ativa = False
-+        self.celula(-1, desativado)
-+        self.celula(0, None)
-+        self.marcar(0, '08:00', '10:00')
-+
-+        self.retrato(0)
-+
-+        self.assertEqual([], self.periodos())
-+
-+    def test_folga_mais_proxima_fora_do_pad_classifica_como_na_folha(self):
-+        from escala.models import EscalaColaborador, TipoEscala
-+
-+        te = TipoEscala(**vars(tipo()))
-+        ec = EscalaColaborador(pk=1, colaborador_id=self.colab.pk, tipo_escala=te, data_inicio=dia(0), ativa=True)
-+        self.vinculos.append(ec)
-+        self.folgas[ec.pk] = [date(2026, 11, 30), date(2026, 12, 29)]
-+        self.celula(25, ec)  # 04/12. Os tres dias com batidas estao sem celula.
-+        dias = [dia(n) for n in (24, 26, 28)]
-+        for n in (24, 26, 28):
-+            self.marcar(n, '08:00', '17:30')
-+
-+        # A folha pergunta ao mesmo vinculo sem alimentar um mapa de folgas.
-+        esperado = {d: ec.eh_dia_trabalho(d, celulas={}) for d in dias}
-+        self.retrato(28, ini=date(2026, 12, 3))
-+
-+        apurado = {}
-+        for _, resultado in self.apuracoes:
-+            apurado.update((resultado.dia_da_jornada[id(p)], True) for p in resultado.periodos)
-+            apurado.update((resultado.dia_da_jornada[id(p)], False) for p in resultado.periodos_ft)
-+        self.assertEqual(esperado, apurado)
-+
-+    def test_erros_de_carga_propagam_e_erro_do_motor_so_tira_a1_a6(self):
-+        from ponto.motor_calculo_v2 import Motor12x36ComEscala
-+
-+        ec = self.vinculo(tipo(), 0)
-+        self.celula(0, ec)
-+        self.celulas[dia(0)].ata = {'orfas': ['06:00', '06:05', '06:10']}
-+        for n in (0, 1, 2):
-+            self.marcar(n, '08:00', '13:40')
-+        for n in (3, 4, 5):
-+            self.marcar(n, '08:00', '17:30')
-+
-+        normal = self.retrato(5)
-+        self.assertEqual({'A1', 'A5', 'A6'}, set(normal))
-+        with mock.patch.object(Motor12x36ComEscala, 'calcular_mes', side_effect=RuntimeError('motor')) as motor:
-+            sem_motor = self.retrato(5)
-+        motor.assert_called_once()
-+        self.assertEqual({'A5': normal['A5']}, sem_motor)
-+
-+        for carga in ('feriados', 'ausencias'):
-+            with self.subTest(carga=carga), self.assertRaisesRegex(RuntimeError, carga):
-+                self.retrato(5, **{f'erro_{carga}': RuntimeError(carga)})
-+
-     def test_vinculo_unico_mantem_a6_e_os_480_minutos_do_turno_com_pausa(self):
-```
-
-## Mutantes
-
-Cada bloco passou em `git apply --check` contra a cópia corrigida. `app/ponto/services/esmeril_espelho.py:184`
-
-**M1** repõe as geradoras do pad na lista de candidatos da apuração. Derruba o caso A. `app/ponto/tests/test_esmeril_regua_por_dia.py:223`
-
-```diff
-diff --git a/app/ponto/services/esmeril_espelho.py b/app/ponto/services/esmeril_espelho.py
---- a/app/ponto/services/esmeril_espelho.py
-+++ b/app/ponto/services/esmeril_espelho.py
-@@ -187,7 +187,7 @@
-     from ponto.services.fechamento import apurar_por_fatia
-     from ponto.turnos import batidas_apuraveis, dias_com_ausencia_inteira_do_periodo
- 
--    geradoras = {cel.escala_geradora_id for cel in celulas.values() if cel.escala_geradora_id}
-+    geradoras = {cel.escala_geradora_id for cel in celulas_da_geometria.values() if cel.escala_geradora_id}
-     escalas = sorted(escalas_do_periodo(c.pk, ini, fim, mais=geradoras), key=lambda esc: esc.data_inicio)
-     if escalas:
-         primeiro_dia_batidas = ini - datetime.timedelta(days=1)
-```
-
-**M2** repõe o mapa mensal de folgas no motor. Derruba o caso B. `app/ponto/tests/test_esmeril_regua_por_dia.py:245`
-
-```diff
-diff --git a/app/ponto/services/esmeril_espelho.py b/app/ponto/services/esmeril_espelho.py
---- a/app/ponto/services/esmeril_espelho.py
-+++ b/app/ponto/services/esmeril_espelho.py
-@@ -182,7 +182,7 @@
-         sig['A9'] = a9
-     from core.feriados import feriados_do_colab
-     from core.regua_cct import get_motor_cct
--    from escala.alimentacao import escalas_do_periodo
-+    from escala.alimentacao import escalas_do_periodo, folgas_do_periodo
-     from ponto.calculador.nucleo import exige_memos
-     from ponto.services.fechamento import apurar_por_fatia
-     from ponto.turnos import batidas_apuraveis, dias_com_ausencia_inteira_do_periodo
-@@ -196,11 +196,13 @@
-             timezone.make_aware(datetime.datetime.combine(pad_fim, datetime.time.max))))
-         feriados = feriados_do_colab(c, primeiro_dia_batidas, pad_fim, celulas=celulas_da_geometria)
-         ausencias_inteiras = dias_com_ausencia_inteira_do_periodo(c, ini, fim)
-+        folgas = folgas_do_periodo([esc.pk for esc in escalas], pad_ini, pad_fim)
- 
-         def montar_motor(esc, fatia_ini, _fatia_fim):
-             motor = get_motor_cct(c, fatia_ini, tipo_escala=esc.tipo_escala, feriados=feriados)
-             exige_memos(motor)
-             motor.celulas_alimentadas = celulas_da_geometria
-+            motor.folgas_alimentadas = folgas
-             motor.dias_com_ausencia_inteira = ausencias_inteiras
-             return motor
- 
-```
-
-**M3** move as cargas de feriados e ausências para dentro do `try`. Derruba os dois subcasos de carga do caso C. `app/ponto/tests/test_esmeril_regua_por_dia.py:266`
-
-```diff
-diff --git a/app/ponto/services/esmeril_espelho.py b/app/ponto/services/esmeril_espelho.py
---- a/app/ponto/services/esmeril_espelho.py
-+++ b/app/ponto/services/esmeril_espelho.py
-@@ -194,9 +194,6 @@
-         bs = list(batidas_apuraveis(
-             c, timezone.make_aware(datetime.datetime.combine(primeiro_dia_batidas, datetime.time.min)),
-             timezone.make_aware(datetime.datetime.combine(pad_fim, datetime.time.max))))
--        feriados = feriados_do_colab(c, primeiro_dia_batidas, pad_fim, celulas=celulas_da_geometria)
--        ausencias_inteiras = dias_com_ausencia_inteira_do_periodo(c, ini, fim)
--
-         def montar_motor(esc, fatia_ini, _fatia_fim):
-             motor = get_motor_cct(c, fatia_ini, tipo_escala=esc.tipo_escala, feriados=feriados)
-             exige_memos(motor)
-@@ -205,6 +202,8 @@
-             return motor
- 
-         try:
-+            feriados = feriados_do_colab(c, primeiro_dia_batidas, pad_fim, celulas=celulas_da_geometria)
-+            ausencias_inteiras = dias_com_ausencia_inteira_do_periodo(c, ini, fim)
-             apuracao = apurar_por_fatia(c, ini, fim, bs, escalas, celulas, montar_motor,
-                                        celulas_da_geometria=celulas_da_geometria,
-                                        carregar_bordas_da_geometria=True)
-```
-
-_3829 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3832 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
