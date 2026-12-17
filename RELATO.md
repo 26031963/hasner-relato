@@ -9290,6 +9290,12 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 17:07 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO quanto_c95/r.rc (17:04 rc=0): pousar por partes, E (prova), A (entrega), B (fatos que acordam o mensal), C e D depois; fecha a escolha com a medida das comps 09, 10 e 11 na sombra, no ar
 - 17:07 colhido MOTOR-LE-O-TURNO hj026_sonda/r.rc (17:06 rc=0): sitio do corte HJ026 = ponto/turnos.py:1452 (teto do dia, previsto + 4 h = 732 min, contra 778 a 782 reais), FORA do motor; os 10 domingos batem (5 por colab) e ha um 11o, col129 02/11
 - 17:07 LISTA DO ADMIN (L-099, aval HJ026): col451 23/10, entrada 06:52 contra marco 19:00 e saida 24/10 07:00; col302 06/12, entrada 06:01 sem saida e duas saidas em 07/12, 00:24 e 06:02; col992 01/12, hoje fecha 22:55 a 07:00 no pareador, conferir no cadastro
+- 17:11 colhido DESLIGADO-PORTA-DO-CHAMADO construtor_k5/r.rc (17:07 rc=0): diff conferido contra o nucleo, commit a3e5bcc04, nove mutantes; recorte, volta, verificador e inteira k5 no ar
+- 17:11 colhido HJ026-DOMINGO-1712-1705 r.rc (17:09 rc=0): vermelho, o aval cita a V3 e a lei viva e a V6 (PROMPTS.md:2852), com o mesmo resultado para os dez casos
+- 17:11 DECIDIDO PELA LEI PAR-PELO-TURNO-V6-2311-1958: texto corrigido em logs/avais/HJ026-DOMINGO-1712-1705/x_aval_corrigido.txt | contestavel; reconferencia no ar
+- 17:11 colhido INTERVALO-TURNO-CURTO-1712-1710 r.rc (17:09 rc=0): vermelho, o aviso C2 de Cadastro x Realidade desconta o intervalo na media; nao conta dia nem dinheiro
+- 17:11 DECIDIDO PELA LEI-AKITA 9: a obra nao toca o C2, que vira linha de fila; texto precisado no x_aval_corrigido.txt | contestavel; reconferencia no ar
+- 17:12 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c55/r.rc (17:08 rc=0): 40 dos 41 vermelhos tratados, comitado na copia; a regra das 4 horas entra na c56 depois da reconferencia
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
