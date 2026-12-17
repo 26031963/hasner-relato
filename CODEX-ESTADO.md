@@ -1,7 +1,127 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 09:08** · publicado em **17/12/2026 09:08** (UTC-3)
+> Ultima resposta processada: **17/12/2026 09:14** · publicado em **17/12/2026 09:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 09:14 · sessao adc63145dfd0 · COBPARC-FUROS-LEITOR-PARCIAL · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir a suíte e os REDs | onde: app/folha/tests/test_retrato_folha_quadros.py:214
+
+A varredura agora lê atribuições simples e anotadas a `causa`, colhe os dois resultados do ternário e ignora o texto da condição. Expressões desconhecidas falham com a linha e o tipo do nó da AST. A fonte de teste é opcional. O diff ficou restrito a [app/folha/tests/test_retrato_folha_quadros.py:214](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:214). [nao verificado]
+
+Rodei os testes de `CausaExaustivaTest` e `MotivoExaustivoTest` em memória, sem banco, com `unittest.TestCase` no lugar de `SimpleTestCase` e o mapa real. Antes da cura, com a entrada opcional já disponível, falharam os cinco testes novos, com oito falhas contando os subtestes. Depois da cura, os 11 testes passaram. Cada um dos seis mutantes produziu as falhas esperadas. A execução do módulo completo pelo Django e a certificação estão [nao verificado]. [CausaExaustivaTest:307](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:307) · [MotivoExaustivoTest:360](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:360) [nao verificado]
+
+| Item | Arquivo:linha | Teste que cobra | Quem mais lê | [nao verificado]
+|---|---|---|---|
+| Atribuição simples | [test_retrato_folha_quadros.py:256](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:256) | [`test_colhe_causa_de_atribuicao_simples`:315](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:315) | [Selo de cobertura do mapa:346](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:346) |
+| Atribuição anotada | [test_retrato_folha_quadros.py:251](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:251) | [`test_colhe_causa_de_atribuicao_anotada`:318](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:318) | [Selo de cobertura do mapa:346](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:346) |
+| Segunda ponta do ternário | [test_retrato_folha_quadros.py:233](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:233) | [`test_colhe_causa_da_segunda_ponta_do_ternario`:322](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:322) | [Selo de cobertura do mapa:346](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:346) |
+| Condição do ternário | [test_retrato_folha_quadros.py:231](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:231) | [`test_texto_da_condicao_do_ternario_nao_e_causa`:326](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:326) | [Selo de cobertura do mapa:346](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:346) |
+| Expressão desconhecida | [test_retrato_folha_quadros.py:241](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:241) | [`test_valor_de_causa_desconhecido_acusa_a_linha`:330](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:330) | [Selo de cobertura:346](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:346) e [selo de chaves excedentes:353](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:353) |
+| Causa nova só na parcial | [causas.py:156](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/causas.py:156) | [`test_toda_causa_da_fonte_esta_no_mapa`:346](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:346) | [`_tipo_cru` consulta `TIPO_POR_CAUSA`:427](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/retrato_folha.py:427) |
+
+### Patches dos mutantes
+
+**M1. Remove a leitura de atribuições a `causa`.** O teste de atribuição simples falhou porque `nova_simples` sumiu do conjunto. [test_retrato_folha_quadros.py:315](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:315) [nao verificado]
+
+```diff
+--- a/app/folha/tests/test_retrato_folha_quadros.py
++++ b/app/folha/tests/test_retrato_folha_quadros.py
+@@ -253,9 +253,7 @@
+             for _alvo in _alvos:
+                 if not isinstance(_alvo, ast.Name):
+                     continue
+-                if _alvo.id == 'causa':
+-                    _colher(_no.value)
+-                elif _alvo.id == 'DA_REGUA' and isinstance(_no.value, ast.Dict):
++                if _alvo.id == 'DA_REGUA' and isinstance(_no.value, ast.Dict):
+                     for _valor in _no.value.values:
+                         _colher(_valor)
+     return _out
+```
+
+**M2. Lê só a primeira ponta do ternário.** O teste da segunda ponta falhou pela falta de `nova_segunda`. [test_retrato_folha_quadros.py:322](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:322) [nao verificado]
+
+```diff
+--- a/app/folha/tests/test_retrato_folha_quadros.py
++++ b/app/folha/tests/test_retrato_folha_quadros.py
+@@ -230,7 +230,6 @@
+             return
+         if isinstance(_valor, ast.IfExp):
+             _colher(_valor.body)
+-            _colher(_valor.orelse)
+             return
+         if isinstance(_valor, ast.Name) and _valor.id == 'causa':
+             return
+```
+
+**M3. Descarta silenciosamente expressões desconhecidas.** Os quatro subtestes falharam pela ausência do `AssertionError` esperado com `linha 2: Call`. [test_retrato_folha_quadros.py:330](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:330)
+
+```diff
+--- a/app/folha/tests/test_retrato_folha_quadros.py
++++ b/app/folha/tests/test_retrato_folha_quadros.py
+@@ -238,8 +238,7 @@
+                 and isinstance(_valor.value, ast.Name) and _valor.value.id == 'DA_REGUA'
+                 and isinstance(_valor.slice, ast.Name) and _valor.slice.id == 'cls'):
+             return
+-        raise AssertionError(f'Valor de causa desconhecido na linha {_valor.lineno}: '
+-                             f'{type(_valor).__name__}')
++        return
+ 
+     for _no in ast.walk(ast.parse(fonte)):
+         if isinstance(_no, ast.keyword) and _no.arg == 'causa':
+```
+
+**M4. Cria uma causa só em `_classificar_com_parcial`.** Injetei a fonte mutada em memória. O selo da base passou. Com a cura, o mesmo selo falhou e listou `causa_nova_so_na_parcial` entre as causas sem tipo. [causas.py:156](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/causas.py:156) · [test_retrato_folha_quadros.py:346](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:346) [nao verificado]
+
+```diff
+--- a/app/folha/causas.py
++++ b/app/folha/causas.py
+@@ -153,7 +153,7 @@
+     elif not furos and (cadastro_apagado or sem_apuracao_previstos):
+         causa = 'indeterminado'  # (v)
+     elif not furos and 1 <= len(orfas) <= 2:
+-        causa = 'orfa_isolada'  # (vi)
++        causa = 'causa_nova_so_na_parcial'  # (vi)
+     elif not furos and not orfas and any(
+         (dias[data].get('minutos_realizados') or 0) > 0 for data in previstos
+     ):
+```
+
+**M5. Colhe o literal da condição como causa.** O teste da condição falhou pela presença indevida de `texto_da_condicao`. [test_retrato_folha_quadros.py:326](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:326) [nao verificado]
+
+```diff
+--- a/app/folha/tests/test_retrato_folha_quadros.py
++++ b/app/folha/tests/test_retrato_folha_quadros.py
+@@ -229,6 +229,8 @@
+             _out.add(_valor.value)
+             return
+         if isinstance(_valor, ast.IfExp):
++            if isinstance(_valor.test, ast.Constant) and isinstance(_valor.test.value, str):
++                _colher(_valor.test)
+             _colher(_valor.body)
+             _colher(_valor.orelse)
+             return
+```
+
+**M6. Remove só a leitura de atribuições anotadas.** O teste de atribuição anotada falhou pela falta de `nova_anotada`. O subteste da expressão desconhecida em atribuição anotada também falhou. [test_retrato_folha_quadros.py:318](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:318) · [test_retrato_folha_quadros.py:330](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-090949/app/folha/tests/test_retrato_folha_quadros.py:330) [nao verificado]
+
+```diff
+--- a/app/folha/tests/test_retrato_folha_quadros.py
++++ b/app/folha/tests/test_retrato_folha_quadros.py
+@@ -248,9 +248,8 @@
+             for _chave, _valor in zip(_no.keys, _no.values):
+                 if isinstance(_chave, ast.Constant) and _chave.value == 'causa':
+                     _colher(_valor)
+-        elif isinstance(_no, (ast.Assign, ast.AnnAssign)) and _no.value is not None:
+-            _alvos = _no.targets if isinstance(_no, ast.Assign) else (_no.target,)
+-            for _alvo in _alvos:
++        elif isinstance(_no, ast.Assign):
++            for _alvo in _no.targets:
+                 if not isinstance(_alvo, ast.Name):
+                     continue
+                 if _alvo.id == 'causa':
+```
 
 ## 17/12 09:08 · sessao 114c9b7e841b · FILA-LIVRE · leitura · origem=Code
 
@@ -1073,19 +1193,4 @@ O próximo passo é reconferir um recorte que explicite as restaurações do nú
 - A proibição **no pouso** convive com a L-113 para fato novo fora da guarda, com trilha e preservação do TXT anterior. A 09 é a única competência configurada na guarda da cópia. A fixture da 11 pode provar a regen elegível sem autorizar escrita em produção. `app/docs/LEIS.md:160` · `app/docs/LEIS.md:161` · `app/ponto/services/fechamento.py:39` · `.claude/skills/dinheiro-e-exportacao/SKILL.md:30`
 - O recorte contra a 20 é o aceite da volta. Continuam exigíveis a prova pela regra, o RED, a verificação, a inteira verde e o opus final no rito de mão única, com B3 quando aplicável. Recibo, estado da fila, relógio, árvore das voltas, execução concorrente e efeitos em banco ou produção ficam **[nao verificado]**. `app/docs/LEIS.md:138` · `app/docs/LEIS.md:159` · `CLAUDE.md:22` · `CLAUDE.md:159` · `.claude/skills/cura-e-selos/SKILL.md:50`
 
-## 17/12 08:30 · sessao 867f70bcc59d · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
-
-RESUMO: vermelho | proximo: devolver as divergencias ao chat e pedir aval nominal da arvore refeita apos inteira verde e opus final APROVADO | onde: app/folha/causas.py:41
-
-**Duas divergências verificáveis na cópia**
-
-1. O `sim` do aval vale para o leitor de furos do Raio-X, que consulta `ausencia_parcial_cobra_o_resto` e lê os marcos apagados na ata. O leitor de causas, chamado pelo fechamento, só conta como previstos os dias com `tipo_dia == 'trabalho'`. Assim, exclui a ausência parcial da contagem de previstos e de furos. O juiz citado existe e o leitor da célula transporta o carimbo lavrado. O desvio está no consumidor, em desacordo com a LEI-AKITA 2 e a L-061, e já consta no recorte do BACKLOG. (`x_aval.txt:2`, `app/relatorios/furos.py:218`, `app/relatorios/furos.py:231`, `app/folha/causas.py:39`, `app/ponto/services/fechamento.py:1326`, `app/chamados/juizes.py:494`, `app/escala/services/leitor_celula.py:562`, `CLAUDE.md:15`, `app/docs/LEIS.md:97`, `app/docs/BACKLOG.md:929`)
-2. A linha `DESENHO`, se transcrita literalmente, traz `chamados/juizes.py:494`. O B3 resolve a referência a partir da raiz do repositório e descarta a linha inteira se o sítio for inválido. Na cópia, o caminho válido é `app/chamados/juizes.py:494`. (`x_aval.txt:2`, `bin/disjuntor.py:138`, `bin/disjuntor.py:982`, `bin/disjuntor.py:1051`, `app/chamados/juizes.py:494`)
-
-**Limite literal do aval.** Ele autoriza a soltura do B3 para o merge da árvore `00bc4263064b331d5fa40f39d6b683f0a6be7440`, manda seguir a fila e devolver divergências ao chat. Se a main andar, manda refazer a junção, rodar a inteira e só então passar pelo opus final. **Mesmo depois desses dois verdes, o texto exclui o merge de `93b8abec21995cdf98876d56503500bb4a152d29`.** O passo fora do limite seria executar esse merge com o aval antigo. A sequência cabe no rito de ensaio já registrado. O merge da árvore refeita exige autorização que a alcance expressamente. (`x_aval.txt:1`, `x_aval.txt:2`, `x_aval.txt:3`, `CLAUDE.md:31`, `app/docs/PROMPTS.md:3941`)
-
-**Notas de regras vigentes.** O B3 segura só o merge da obra de mão única. A linha `DESENHO` do Ronald vai ao topo do RELATO e a pergunta desce `RESPONDIDA` no mesmo ato. O código pode soltar por `DESENHO` sem amarrar árvore, por isso a passagem mecânica do B3 é insuficiente para provar o alcance do aval. Seguem valendo `OBRA:` no merge, inteira verde da árvore que pousa antes do opus final, as exigências de `!` e o rito de `APROVA-DIFF` quando houver diff guardado. (`app/docs/CORTES.md:644`, `.claude/skills/paradas-e-avais/SKILL.md:20`, `.claude/skills/paradas-e-avais/SKILL.md:35`, `bin/disjuntor.py:1917`, `.claude/skills/raias-e-pouso/SKILL.md:41`, `.claude/skills/cura-e-selos/SKILL.md:50`, `CLAUDE.md:189`, `CLAUDE.md:301`)
-
-Na cópia, o `PAREI` da COBPARC está em `app/docs/RELATO.md:1`; a linha 2 é da O10-D. A posição no topo vivo, o estado do B3, o avanço da main, o conteúdo das duas árvores, os resultados das rodadas e o impacto em produção ficam **[nao verificado]**, sem contar como divergências. O BACKLOG registra a limitação de leitura entre sessões, e o código coleta os agentes a partir do transcript recebido. (`x_aval.txt:1`, `app/docs/RELATO.md:1`, `app/docs/RELATO.md:2`, `app/docs/BACKLOG.md:3341`, `bin/disjuntor.py:1360`)
-
-_3672 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3673 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

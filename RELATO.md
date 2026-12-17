@@ -1,3 +1,4 @@
+PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (contexto cheio 17/12 09:16; nenhum agente vivo; jobs destacados com rc em arquivo: O10-D host_j14 e pouso_j14, COBPARC cadeia s1, BO-ROTULO cadeia c1, PAR recorte_v6_22, O122 c5, WIZARD c5, HJ-071 c2, UI-SETAS s6, LASTRO c1, PREVISTO c11, DESLIGADO recorte_c19i, ACORDA/CUSTO/ORFAOS medida_k1 e prova_viva_k1, PILHA medida_dono). Na retomada: colher o pouso_j14 da O10-D primeiro e NAO commitar na main ate ele fechar
 DESENHO COBPARC-FUROS-LEITOR-PARCIAL: lei=juiz unico pergunta=o leitor de causas do fechamento passa a contar o dia de ausencia parcial pelo juiz unico do resto cobrado, como o leitor de furos ja faz, sem regra propria de tipo_dia? sim app/chamados/juizes.py:494, solta o merge? sim, so a juncao da main com a candidata ff1ed198d que tiver inteira verde e opus final APROVADO -- aval LIBERA-B3-COBPARC-V2-1712-0840
 RESPONDIDA por RETOMA pos-clear (09:03): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (contexto cheio 17/12 09:01; jobs destacados com rc em arquivo: PAR recorte_v6_22, COBPARC inteira_j18, O10-D inteira_j14b, O122 cadeia c5, WIZARD cadeia c5, BO-ROTULO-TERCEIRO-VOCABULARIO construtor_c1, FILA-LIVRE le_1712u, HJ-071 cadeia c2, UI-SETAS cadeia s6, LASTRO cadeia c1, DESLIGADO recorte_c19i, PREVISTO recorte_c11, ACORDA medida_k1 e prova_viva_k1, PILHA medida_dono; o proximo passo de cada uma esta no PROXIMO.md dela)
 AVISO: DISCO-VIGIA / em 79%, volume do Postgres de prod em 79% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 79% antes, 79% depois; detalhe na secao Disco do ESTADO
@@ -8630,6 +8631,8 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 09:10 colhido O10-D-PERMUTA-RECIPROCA inteira_j14b/r.rc (09:09 rc=0): inteira verde em 24ca4d7b5, wt igual; opus final j14 no ar
 - 09:10 colhido FILA-LIVRE sonda_1712v/r.rc (09:09 rc=0): 0 empresa sem retrato e 0 dia em 365 com janela divergente entre as 4 empresas; BACKLOG 2626, 2631 e 2632 sem alcance hoje, nao abrem obra; 2633 remedida na sonda_1712w
 - 09:11 colhido FILA-LIVRE sonda_1712w/r.rc (09:10 rc=0): 0 preferencia e 0 retrato de empresa fora do seletor; as 4 do Retrato ficam na fila SEM ALCANCE, nao abrem obra (ENTRADA-DE-OBRA item 2)
+- 09:16 colhido COBPARC-FUROS-LEITOR-PARCIAL construtor_s1/r.rc (09:14 rc=0): fatia do selo commitada em 8f1392682, so teste; cadeia s1 no ar (4 mutantes, volta, verificador, inteira)
+- 09:16 O10-D: opus final j14 APROVADO (0 bloqueio, 10 de fila, logs/O10-D-PERMUTA-RECIPROCA/final/laudo_j14.md); bateria de selos de host da arvore 4b04a78f4 no ar (host_j14), pouso_j14 destacado espera por ela
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -11356,6 +11359,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 09:16:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b87276f2b7 (4607 car., na trilha privada)
 
 **17/12 09:10:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3db73fc22e (1350 car., na trilha privada)
 
