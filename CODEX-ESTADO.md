@@ -1,7 +1,82 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 19:29** · publicado em **17/12/2026 19:29** (UTC-3)
+> Ultima resposta processada: **17/12/2026 19:32** · publicado em **17/12/2026 19:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 19:32 · sessao 1af55829cf75 · BO-[nome]-DESTRAVA · leitura · origem=Code
+
+RESUMO: a gaveta não entrega o aviso cadastral por data da opção B | proximo: C refazer a medida com conta real de DP e validação do LIMBO da data | onde: app/folha/portas_retencao.py:247
+
+**Já faz? Não.** A gaveta monta os botões a partir dos verbos gravados por data. A lavra publica o dono do fio do C19, e o resumo pode exibir “o colaborador responder” para a linha mensal inteira. O recorte B pede o aviso do juiz cadastral no dia `indefinida` com folga 6x1 sem definição. No editor, os `a` foram **2/1** e os `b` **1/6** em novembro/dezembro. O roteiro aceita Plano de Folgas em `a` e atribui a frase mensal à data em `b`. Quantos dias já têm o link exato do LIMBO e quantos têm defeito do recorte B ficam [nao verificado]. `app/docs/BACKLOG.md:1157` `app/folha/portas_retencao.py:247` `app/folha/portas_retencao.py:287` `app/folha/retrato_folha.py:1100` `x_3_roteiro.py:200` `x_3_roteiro.py:250` `x_4_saida.txt:3`
+
+| Rótulo de `outros` | Nov/Dez | Julgamento |
+|---|---:|---|
+| Resposta devida no C19 | 163/250 | **Correto hoje.** A resposta continua com o colaborador naquela data, mesmo que o admin já possa validar. `app/docs/LEIS.md:151` `app/chamados/services/tarefa_do_dia.py:814` `x_4_saida.txt:3` |
+| Sem permissão para agir no chamado da data | 3/6 | **Fora da obra — DP.** Respeitar o portão e encaminhar pessoa e data ao DP para tratar com o departamento autorizado. O alvo recusado ser o LIMBO do vínculo fica [nao verificado]. `app/chamados/services/tarefa_do_dia.py:1047` `app/chamados/utils.py:68` `x_4_saida.txt:3` |
+| O formulário da ação não está disponível no cartão da data | 0/2 | **Fora da obra — ESMERIL.** A gaveta respeita a guarda do formulário. A causa concreta da indisponibilidade e eventual defeito do cartão ficam [nao verificado]. `app/chamados/services/fio.py:405` `app/chamados/services/tarefa_do_dia.py:1047` `CLAUDE.md:168` `x_4_saida.txt:3` |
+| sem ação exigível | 25/5 | **Correto hoje como estado da foto.** A classe inclui dias gravados sem porta ou sem leitura. A falta do aviso B nesses dias precisa de confirmação pela causa cadastral e pelo C19 da data. `app/folha/portas_retencao.py:174` `app/folha/retrato_folha.py:1046` `x_4_saida.txt:3` |
+| Falha de leitura em Conta elegível ausente | 200/276 | **Fora da obra — ESMERIL, na sonda.** O seletor deixou todo o perfil DP sem leitura. `x_3_roteiro.py:93` `x_4_saida.txt:3` |
+| Falha de leitura em gaveta.registrar_engolido.Aviso | 6/6 | **Fora da obra — ESMERIL, na sonda.** O roteiro descartou a leitura da pessoa e contou todos os seus dias quando capturou o aviso. `x_3_roteiro.py:69` `x_3_roteiro.py:80` `x_3_roteiro.py:273` `x_4_saida.txt:3` |
+
+**DP e o aviso.** A falta de conta impede concluir a cobertura do DP e fechar a obra pela medida. Use o PK de uma conta DP ativa que já abre o Retrato, seguindo o parâmetro `--usuario` da sonda existente. No roteiro, carregue essa conta e valide `_pode_ver_retratos_na_gaveta` e os portões reais, sem exigir que o DP falhe no portão do Plano. Rode `portas_e_dias_da_linha` com os botões habilitados e passe-os a `o_que_fazer`, como a view faz. O PK e a existência dessa conta na sombra ficam [nao verificado]. `app/folha/management/commands/sondar_botoes_do_retrato.py:15` `app/colaboradores/views.py:969` `app/colaboradores/views.py:982` `app/colaboradores/views.py:1076` `x_3_roteiro.py:93`
+
+`registrar_engolido` registra um evento de *best effort* com `exc_info=True`. O `.Aviso` é o nome que o roteiro dá quando o registro chega sem classe de exceção. O erro demonstrado é promover esse evento a falha da leitura inteira. A operação que disparou o aviso e o efeito em produção ficam [nao verificado]. `app/core/observ.py:73` `x_3_roteiro.py:69` `x_3_roteiro.py:80`
+
+**C — correção exata da medida**
+
+1. Na mesma transação `READ ONLY` e no mesmo instante, use a conta DP explícita e a conta editora. Preserve o retorno da gaveta quando houver aviso, conte os avisos à parte por operação e registre como falha a exceção que interrompe a chamada. Quando o C19 devolver `nao_sei`, conte a data como inconclusiva. `x_3_roteiro.py:69` `x_3_roteiro.py:80` `app/chamados/services/tarefa_do_dia.py:798` `bin/sonda_leitura.sh:239`
+2. Forme o universo pelo juiz de retenção e pela causa no vínculo da data. Mantenha no denominador os dias sem LIMBO. Confira divergência de competência, tranca e entrega **antes** de classificar `a` ou `b`. Em `a`, exija URL do LIMBO vivo do mesmo vínculo e permissão na tela e no chamado. Conte Plano à parte. Em `b`, confronte a frase da linha com `RESPONDER` no C19 da data e registre separadamente o estado diário da gaveta. `app/folha/export.py:1311` `app/escala/alimentacao.py:346` `app/chamados/services/limbo_folgas.py:214` `app/ponto/management/commands/detectar_ausencias.py:224` `app/ponto/services/fechamento.py:1770` `app/ponto/services/fechamento.py:1926` `app/folha/export.py:668` `x_3_roteiro.py:135` `x_3_roteiro.py:240`
+3. **Quanto afeta?** Os 476 pessoa-dias são o total recomposto pela sonda. A identidade com os pares do dossiê, os colaboradores afetados por causa, os minutos e o efeito no export ficam [nao verificado]. Publique os agregados por perfil e competência e valide o filtro causal no universo inteiro e na competência anterior. **Cabe na origem?** Sim. O juiz já devolve `CADASTRO` para a folga 6x1 sem definição. Confirmada a lacuna, cabe aviso simples na lavra e leitura pela gaveta. O acerto cadastral e os casos sem porta autorizada vão à lista do DP. `x_3_roteiro.py:4` `x_4_saida.txt:3` `app/docs/CORTES.md:703` `app/docs/CORTES.md:710` `CLAUDE.md:233` `app/escala/models.py:1380` `app/ponto/management/commands/e6_oraculo.py:98` `app/docs/LEIS.md:115` `app/docs/LEIS.md:124`
+
+## 17/12 19:31 · sessao 4ed350a43cae · BO-ROTULO-TERCEIRO-VOCABULARIO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar a suíte Django/Node e os mutantes | onde: app/templates/chamados/meu_atendimento.html:152
+
+A URL continua determinando a chegada, e `meuAtendPos` é removido ao fim de cada carregamento. Quando `aba=sol` aponta para um painel ausente, a troca abre a primeira aba presente. `app/templates/chamados/meu_atendimento.html:152` · `app/templates/chamados/meu_atendimento.html:202`
+
+**RED local.** No recorte em V8, com DOM e sessão simulados e marcação extraída da cópia, os dois casos falharam na base, passaram com a cura e voltaram a falhar cada um com seu mutante. Os cenários de navegação da c7 também passaram nesse recorte. Suíte Django/Node completa e renderização pelo Django [nao verificado]. `app/chamados/tests/test_rotulo_do_estado_um_nome.py:69` · `app/chamados/tests/test_rotulo_do_estado_um_nome.py:111` · `app/chamados/tests/test_rotulo_do_estado_um_nome.py:125` · `app/chamados/tests/test_rotulo_do_estado_um_nome.py:484`
+
+**Diff da entrega.** As alterações estão na cópia, nos dois arquivos indicados. `git diff --check` passou. [meu_atendimento.html](/home/ronald/wt-codex-bo-rotulo-terceiro-vocabulario-192552/app/templates/chamados/meu_atendimento.html:152) · [test_rotulo_do_estado_um_nome.py](/home/ronald/wt-codex-bo-rotulo-terceiro-vocabulario-192552/app/chamados/tests/test_rotulo_do_estado_um_nome.py:111) [nao verificado]
+
+```sh
+git diff -- templates/chamados/meu_atendimento.html chamados/tests/test_rotulo_do_estado_um_nome.py
+```
+
+**Mutante 1.** Remove a posição só quando a URL vem sem `aba`. A primeira visita abre o cartão 12 e a segunda ainda abre Solicitações e rola até o cartão 22. Cai `test_url_consume_posicao_salva_para_a_proxima_visita`. `app/chamados/tests/test_rotulo_do_estado_um_nome.py:111`
+
+```diff
+diff --git a/app/templates/chamados/meu_atendimento.html b/app/templates/chamados/meu_atendimento.html
+--- a/app/templates/chamados/meu_atendimento.html
++++ b/app/templates/chamados/meu_atendimento.html
+@@ -214,7 +214,7 @@
+       if (alvo) alvo.scrollIntoView({block: 'center'});
+       else if (pos.y) window.scrollTo(0, pos.y);
+     } finally {
+-      sessionStorage.removeItem('meuAtendPos');
++      if (q.get('aba') === null) sessionStorage.removeItem('meuAtendPos');
+     }
+   } catch(_e) {}
+ });
+```
+
+**Mutante 2.** Retira a conferência da existência do painel. Com `?aba=sol` e o painel ausente, nenhum painel fica visível. Cai `test_url_para_aba_ausente_abre_a_primeira_aba_presente`. `app/chamados/tests/test_rotulo_do_estado_um_nome.py:125`
+
+```diff
+diff --git a/app/templates/chamados/meu_atendimento.html b/app/templates/chamados/meu_atendimento.html
+--- a/app/templates/chamados/meu_atendimento.html
++++ b/app/templates/chamados/meu_atendimento.html
+@@ -151,10 +151,6 @@
+ <script>
+ function trocarAba(aba) {
+   var abas = ['just', 'cham', 'sol'];
+-  if (!document.getElementById('aba-' + aba)) {
+-    aba = abas.find(function(n) { return document.getElementById('aba-' + n); });
+-    if (!aba) return;
+-  }
+   if (aba === 'cham' || aba === 'sol') {
+     try {
+       var _vistos = new Set(JSON.parse(localStorage.getItem('chamLidos')||'[]'));
+```
 
 ## 17/12 19:29 · sessao 35d98eceba95 · NOTURNO-NAO-APURADO · construtor · origem=Code
 
@@ -2427,349 +2502,4 @@ main()
 - `liquido_data_fechamento` inclui o crédito da parcial sem horário. Nessa etapa, o atraso segue a data civil da entrada usada pelo fechamento, que pode cair em D+1. `x_3` cruza o colaborador e a data de cada etapa com os pares do anexo. `sem_marcos` indica que faltou um turno previsto classificável. `app/ponto/services/credito_parcial.py:35`, `app/ponto/services/credito_parcial.py:73`, `app/ponto/services/fechamento.py:1234`, `app/escala/servico_jornada.py:104`, `x_3_jornadas.txt:7`
 - O cenário aplica a exclusão em todos os turnos do universo de cada competência. A execução na sombra, os totais de impacto e qualquer efeito em `DiaPago`, TXT ou pagamento seguem [nao verificado]. `app/ponto/services/fechamento.py:505`, `app/ponto/services/fechamento.py:627`
 
-## 17/12 18:30 · sessao 6a4589dfa614 · RECALCULO-APAGA-APROVACAO · construtor · origem=Code
-
-Corrigi o dublê da c4. Cada combinação de colaborador, mês e ano tem uma linha própria, e o teste original continua exigindo `2`. [Dublê](/home/ronald/wt-codex-recalculo-apaga-aprovacao-182647/app/ponto/tests/test_feriado_um_juiz.py:290) · [Asserção original](/home/ronald/wt-codex-recalculo-apaga-aprovacao-182647/app/ponto/tests/test_feriado_um_juiz.py:646) [nao verificado]
-
-Na sonda isolada, o teste novo passou e confirmou que usar o PK de outra pessoa retorna `0` e preserva a linha. O teste falhou na c3 e matou dois mutantes: fixar a chave na primeira linha e omitir a identidade ao chamar o filtro. [Prova e RED-CERTO em r.md](/home/ronald/wt-codex-recalculo-apaga-aprovacao-182647/app/r.md:5) [nao verificado]
-
-O `x_1` e a suíte na c4 ficam [nao verificado]. A execução direta parou ao importar `django.conf`. [r.md](/home/ronald/wt-codex-recalculo-apaga-aprovacao-182647/app/r.md:9) [nao verificado]
-
-## 17/12 18:30 · sessao 3f00f79bbdf3 · FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO · censo · origem=Code
-
-RESUMO: achado | proximo: rodar o censo na sombra | onde: app/folha/export.py:802
-
-```python
-import io
-import json
-import logging
-import sys
-from collections import Counter, defaultdict
-from contextlib import redirect_stderr, redirect_stdout
-from datetime import datetime
-from decimal import Decimal
-
-sys.dont_write_bytecode = True
-
-ANO = 2026
-MESES = (10, 11, 12)
-AGORA = datetime.fromisoformat("2026-12-17T02:21:04.520076-03:00")
-CENTESIMO_EM_MINUTOS = Decimal("0.6")
-
-
-def numero(valor):
-    return None if valor is None else Decimal(str(valor))
-
-
-def lado(delta):
-    return "gravado_maior" if delta > 0 else "calculo_maior"
-
-
-def ordem(instante, gerado):
-    if instante is None:
-        return "sem_carimbo"
-    return "antes" if instante < gerado else "depois" if instante > gerado else "igual"
-
-
-def acumulador():
-    return defaultdict(lambda: (set(), set(), Counter()))
-
-
-def contar(grupos, grupo, pessoa, matricula=None, **minutos):
-    pessoas, sem_vinculo, somas = grupos[grupo]
-    if pessoa is not None:
-        pessoas.add(pessoa)
-    elif matricula is not None:
-        sem_vinculo.add(matricula)
-    somas.update(minutos)
-
-
-def publicar(grupos):
-    return {
-        grupo: dict(pessoas=len(pessoas), matriculas_sem_vinculo_unico=len(sem_vinculo), **somas)
-        for grupo, (pessoas, sem_vinculo, somas) in grupos.items()
-    }
-
-
-def por_empresa(fechamentos):
-    grupos = defaultdict(dict)
-    for cid, fech in fechamentos.items():
-        grupos[fech.colaborador.empresa_id][cid] = fech
-    return grupos
-
-
-def medir_empresa(empresa, mes, gravados, calculados, matriculas, fx, vigia, campos, fatores):
-    vigente = fx.competencia_entregue(empresa.pk, mes, ANO, registro=True)
-    comuns = gravados.keys() & calculados.keys()
-    so_gravado = gravados.keys() - calculados.keys()
-    so_calculo = calculados.keys() - gravados.keys()
-
-    com_minuto = nulos = 0
-    campos_com_delta, carimbos = defaultdict(acumulador), defaultdict(acumulador)
-    apenas_trabalhadas = Counter(menos_de_1=0, igual_a_1=0, mais_de_1=0)
-    for cid in comuns:
-        gravado, calculado = gravados[cid], calculados[cid]
-        alterados = set()
-        deltas = {}
-        for campo in campos:
-            g = numero(getattr(gravado, campo))
-            c = numero(getattr(calculado, campo))
-            if g == c:
-                continue
-            alterados.add(campo)
-            if campo in fatores:
-                if g is None or c is None:
-                    nulos += 1
-                else:
-                    delta = (g - c) * fatores[campo]
-                    deltas[campo] = delta
-                    contar(campos_com_delta[campo], lado(delta), cid, minutos=delta)
-        if deltas:
-            com_minuto += 1
-            if vigente is not None:
-                minutos = sum(map(abs, deltas.values()))
-                for campo in ("derivado_em", "atualizado_em"):
-                    contar(carimbos[campo], ordem(getattr(gravado, campo), vigente.gerado_em),
-                           cid, minutos_absolutos_por_campo=minutos)
-        if mes == 10 and alterados == {"horas_trabalhadas"} and deltas:
-            delta = abs(deltas["horas_trabalhadas"])
-            faixa = "menos_de_1" if delta < 1 else "mais_de_1" if delta > 1 else "igual_a_1"
-            apenas_trabalhadas[faixa] += 1
-
-    mapa = fx._rubricas_map(empresa)
-    tipos = defaultdict(set)
-    for rubrica in mapa.values():
-        tipos[rubrica.codigo_fopag.zfill(4)].add(rubrica.tipo)
-
-    por_rubrica_txt = defaultdict(acumulador)
-    exclusivo_mapeado = {}
-    feriado = fx._feriado_no_mensal(mes, ANO, empresa.pk) if so_gravado or so_calculo else None
-    for nome, ids, fechamentos in (
-        ("so_gravado", so_gravado, gravados), ("so_calculo", so_calculo, calculados)
-    ):
-        grupos = acumulador()
-        for cid in ids:
-            por_codigo = Counter()
-            for evento, horas in fx.eventos_do_fechamento_da_competencia(
-                fechamentos[cid], feriado_no_mensal=feriado
-            ):
-                rubrica = mapa.get(evento)
-                if rubrica is not None and rubrica.tipo == "horas":
-                    codigo = rubrica.codigo_fopag.zfill(4)
-                    if len(codigo) != 4 or not codigo.isascii() or not codigo.isdigit():
-                        raise ValueError("Código de rubrica inválido")
-                    por_codigo[codigo] += numero(horas) * 60
-            for codigo, minutos in por_codigo.items():
-                minutos = round(minutos, 4)
-                if minutos:
-                    contar(grupos, codigo, cid, minutos=minutos)
-        exclusivo_mapeado[nome] = publicar(grupos)
-
-    def montar(fechamentos):
-        if not fechamentos:
-            return []
-        objetos = list(fechamentos.values())
-        itens = fx.classificar_export(
-            empresa, mes, ANO, fechamentos=objetos,
-            abertos_gravados={cid: f.turnos_abertos for cid, f in gravados.items()},
-        )
-        linhas, _ = fx.montar_linhas_export(empresa, mes, ANO, itens=itens, fechamentos=objetos)
-        if fx.validar_layout_dominio(linhas):
-            raise ValueError("Layout da projeção inválido")
-        return linhas
-
-    def pessoa_da_matricula(matricula):
-        candidatos = matriculas.get(matricula, ())
-        return next(iter(candidatos)) if len(candidatos) == 1 else None
-
-    linhas_g, linhas_c = montar(gravados), montar(calculados)
-    conteudo_g = fx.conteudo_do_txt(linhas_g)
-    for item in vigia.diff_de_linhas(conteudo_g, linhas_c)["por_chave"]:
-        mat, codigo = item["matricula"], item["rubrica"]
-        delta = item["valor_vigente"] - item["valor_hoje"]
-        cid = pessoa_da_matricula(mat)
-        minutos = {"minutos": delta * CENTESIMO_EM_MINUTOS} if tipos[codigo] == {"horas"} else {}
-        contar(por_rubrica_txt[codigo], lado(delta), cid, mat, **minutos)
-
-    exclusivo_montado = {}
-    for nome, ids, linhas in (
-        ("so_gravado", so_gravado, linhas_g), ("so_calculo", so_calculo, linhas_c)
-    ):
-        grupos = acumulador()
-        for mat, rubricas in fx.agregar_export_dominio(linhas).items():
-            cid = pessoa_da_matricula(mat)
-            if cid not in ids:
-                continue
-            for codigo, valor in rubricas.items():
-                if valor and tipos[codigo] == {"horas"}:
-                    contar(grupos, codigo, cid, minutos=valor * CENTESIMO_EM_MINUTOS)
-        exclusivo_montado[nome] = publicar(grupos)
-
-    txt_com_copia = 0
-    por_concordancia = defaultdict(acumulador)
-    if vigente is not None:
-        copia = vigente.conteudo
-        if copia or (vigente.total_linhas == 0 and vigente.hash_sha256 == fx.hash_do_txt("")):
-            linhas_txt = copia.splitlines()
-            if (len(linhas_txt) != vigente.total_linhas
-                    or fx.validar_layout_dominio(linhas_txt)
-                    or (vigente.hash_sha256 and fx.hash_do_txt(copia) != vigente.hash_sha256)):
-                raise ValueError("Cópia do vigente inconsistente")
-            txt_com_copia = 1
-            valores = []
-            for linhas in (linhas_txt, linhas_g, linhas_c):
-                totais, _, desconhecidas, datas_sem_dono = vigia._desmontar(linhas)
-                if desconhecidas or datas_sem_dono:
-                    raise ValueError("Linha sem interpretação")
-                valores.append(totais)
-            txt, g, c = valores
-            for chave in txt.keys() | g.keys() | c.keys():
-                mat, codigo = chave
-                vg, vc = g[chave], c[chave]
-                vt = txt.get(chave)
-                if vt is None:
-                    classe = "sem_linha_no_vigente"
-                elif vt == vg == vc:
-                    classe = "bate_ambos"
-                elif vt == vg:
-                    classe = "bate_gravado"
-                elif vt == vc:
-                    classe = "bate_calculo"
-                else:
-                    classe = "bate_nenhum"
-                minutos = {}
-                if tipos[codigo] == {"horas"}:
-                    minutos = {
-                        "minutos_gravado": vg * CENTESIMO_EM_MINUTOS,
-                        "minutos_calculo": vc * CENTESIMO_EM_MINUTOS,
-                    }
-                    if vt is not None:
-                        minutos["minutos_txt"] = vt * CENTESIMO_EM_MINUTOS
-                cid = pessoa_da_matricula(mat)
-                for grupo in (codigo, "todas_as_rubricas"):
-                    contar(por_concordancia[grupo], classe, cid, mat, **minutos)
-
-    resultado = {
-        "txt_vigente": int(vigente is not None),
-        "pessoas_com_minuto_diferente": com_minuto,
-        "pessoas_com_minuto_diferente_e_txt_vigente": com_minuto if vigente else 0,
-        "campos_com_minuto_incomparavel": nulos,
-        "campos_com_delta": {campo: publicar(g) for campo, g in campos_com_delta.items()},
-        "rubricas_txt_delta": {codigo: publicar(g) for codigo, g in por_rubrica_txt.items()},
-        "carimbos_vs_txt": {campo: publicar(g) for campo, g in carimbos.items()},
-        "txt_com_copia_comparavel": txt_com_copia,
-        "valores_vs_txt_vigente": {codigo: publicar(g) for codigo, g in por_concordancia.items()},
-        "so_gravado": len(so_gravado),
-        "so_calculo": len(so_calculo),
-        "exclusivos_minutos_por_rubrica_mapeada": exclusivo_mapeado,
-        "exclusivos_minutos_por_rubrica_montada": exclusivo_montado,
-    }
-    if mes == 10:
-        resultado["so_horas_trabalhadas"] = dict(apenas_trabalhadas)
-    return resultado
-
-
-def censo():
-    from django.db import connection, connections, transaction
-
-    banco = connection.settings_dict
-    if (set(connections) != {"default"} or connection.vendor != "postgresql"
-            or (banco["NAME"], banco["HOST"], banco["USER"]) != ("sombra", "sombra_db", "leitor")
-            or not connection.get_autocommit() or connection.in_atomic_block):
-        raise RuntimeError("Conexão fora da configuração da sonda")
-
-    with transaction.atomic(durable=True):
-        with connection.cursor() as cursor:
-            cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
-            cursor.execute("SELECT current_database(), session_user, current_user, "
-                           "current_setting('transaction_read_only')")
-            if cursor.fetchone() != ("sombra", "leitor", "leitor", "on"):
-                raise RuntimeError("Banco, usuário ou transação inesperados")
-        connection.set_schema("juliani")
-        with connection.cursor() as cursor:
-            cursor.execute("SELECT current_schema()")
-            if cursor.fetchone() != ("juliani",):
-                raise RuntimeError("Schema inesperado")
-
-        from colaboradores.models import Colaborador, Empresa
-        from folha import export as fx
-        from folha.services import vigia_txt
-        from ponto.management.commands.aplicar_09_corte_b import CAMPOS
-        from ponto.models import FechamentoMensal
-        from ponto.services.fechamento import recalcular_fechamento_mes, universo_da_competencia
-
-        campos = tuple(c for c in CAMPOS if c not in {"mes", "ano"})
-        fatores = {
-            c: 1 if c.startswith("minutos_") else 60
-            for c in campos if c.startswith(("minutos_", "horas_")) or c == "saldo_banco_horas"
-        }
-        empresas = list(Empresa.objects.order_by("pk"))
-        matriculas = defaultdict(lambda: defaultdict(set))
-        for cid, emp, codigo in Colaborador.objects.values_list("pk", "empresa_id", "codigo_dominio"):
-            if codigo and codigo.strip():
-                matriculas[emp][codigo.strip().zfill(10)].add(cid)
-
-        saida = {}
-        for mes in MESES:
-            gravados = {
-                f.colaborador_id: f for f in FechamentoMensal.objects
-                .filter(mes=mes, ano=ANO).select_related("colaborador__empresa")
-            }
-            universo = set(universo_da_competencia(mes, ANO).values_list("pk", flat=True))
-            calculados = recalcular_fechamento_mes(
-                mes, ANO, somente_leitura=True, calcular_devido=True,
-                retornar_objeto=True, propagar_falha=True, agora=AGORA,
-            )
-            if calculados.keys() != universo:
-                raise RuntimeError("Apuração incompleta")
-            por_empresa_g, por_empresa_c = por_empresa(gravados), por_empresa(calculados)
-            linhas = {
-                empresa.pk: medir_empresa(
-                    empresa, mes, por_empresa_g[empresa.pk], por_empresa_c[empresa.pk],
-                    matriculas[empresa.pk], fx, vigia_txt, campos, fatores,
-                )
-                for empresa in empresas
-            }
-            totais = {
-                campo: sum(l[campo] for l in linhas.values()) for campo in (
-                    "txt_vigente", "pessoas_com_minuto_diferente",
-                    "pessoas_com_minuto_diferente_e_txt_vigente", "so_gravado", "so_calculo",
-                )
-            }
-            if mes == 10:
-                totais["so_horas_trabalhadas"] = {
-                    faixa: sum(l["so_horas_trabalhadas"][faixa] for l in linhas.values())
-                    for faixa in ("menos_de_1", "igual_a_1", "mais_de_1")
-                }
-            saida[f"{ANO}-{mes:02d}"] = {"total": totais, "empresas": linhas}
-        return json.dumps(saida, default=str, sort_keys=True)
-
-
-try:
-    nivel_anterior = logging.root.manager.disable
-    logging.disable(logging.CRITICAL)
-    try:
-        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
-            saida = censo()
-    finally:
-        logging.disable(nivel_anterior)
-except (Exception, SystemExit, KeyboardInterrupt) as erro:
-    tipos = [type(erro).__name__]
-    causa = erro.__cause__
-    while causa is not None:
-        tipos.append(type(causa).__name__)
-        causa = causa.__cause__
-    raise SystemExit("ABORTADO (" + " / ".join(tipos) + ")") from None
-
-print(saida)
-```
-
-1. **Vigência.** O anexo mediu **161 / 0 / 4** pessoas com diferença de minuto ou hora nos dois lados, em 10 / 11 / 12. Em 11, o cruzamento entre essas pessoas e empresas com TXT vigente é zero pelo próprio total. A vigência por empresa e o cruzamento em 10 e 12 ficam [nao verificado]. `x_2_saida.txt:4` · `x_2_saida.txt:22` · `x_2_saida.txt:25` · `app/folha/export.py:668`
-2. **Rubricas.** O comparador que a porta chama serve em leitura para cartão × gravado. Para este censo, sua tolerância de 0,02 h, o recorte de quem entra e a falta de leitura do arquivo histórico deixam casos de fora. O script usa o montador e o comparador de linhas do sistema. O sinal é **gravado − cálculo**. O código liga adicional noturno, intra, HE 100% e atraso mais saída antecipada aos eventos do TXT. Os códigos efetivos e os totais por empresa dependem da tabela ativa [nao verificado]. `app/folha/porta_export.py:703` · `app/relatorios/management/commands/cartao_x_txt_divergentes.py:50` · `app/relatorios/cartao_pela_celula.py:237` · `app/folha/export.py:437` · `app/folha/export.py:455` · `app/folha/export.py:1109` · `app/folha/services/vigia_txt.py:120`
-3. **Data e conteúdo.** `carimbos_vs_txt` cruza a geração do vigente com a derivação e com o último toque do gravado. `valores_vs_txt_vigente` mede igualdade dos valores por rubrica, com minutos somente para códigos identificados como horas na tabela atual. A igualdade usa o vínculo único por matrícula no cadastro da empresa e deixa a identidade histórica e o pagamento [nao verificado]. Datas, conteúdo e concordâncias por empresa [nao verificado]. `app/ponto/models.py:459` · `app/ponto/models.py:484` · `app/folha/models.py:80` · `app/folha/export.py:224` · `app/folha/services/vigia_txt.py:98`
-4. **Exclusivos.** O anexo mostra **31/41**, **11/36** e **15/8** só no gravado/só no cálculo, respectivamente. Os dois contadores novos medem os eventos em horas mapeados pela tabela e os minutos que passam pela montagem. Totais por rubrica e empresa [nao verificado]. `x_2_saida.txt:4` · `x_2_saida.txt:22` · `x_2_saida.txt:25` · `app/folha/export.py:388` · `app/folha/export.py:825`
-5. **Comp. 10.** Das **142** pessoas com `horas_trabalhadas` diferente, o anexo não permite isolar quem mudou só nesse campo nem contar as faixas de 1 minuto [nao verificado]. O script testa exclusividade em todos os `CAMPOS` e usa o instante da apuração anexada. `x_2_saida.txt:3` · `x_2_saida.txt:16` · `app/ponto/management/commands/aplicar_09_corte_b.py:71`
-
-Validação com dados em memória. Execução na sombra [nao verificado]. Houve sobreposição nas janelas de leitura do parser e do carimbo. `app/folha/export.py:224` · `app/ponto/services/fechamento.py:1369`
-
-_3939 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3941 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
