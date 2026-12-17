@@ -8744,6 +8744,15 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 10:52 PUXA TOLERANCIA-SEM-LEITOR -> PAR-PELO-TURNO fatia 1/7: le o dia julgado e as pontas publicadas
 - 10:52 PUXA PREVISTO-ZERADO-SEM-GUARDA -> PAR-PELO-TURNO fatia 7/7: a guarda entra no escritor que ela deixar
 - 10:53 PUXADA FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO -> construtor_c93: a main e a c92 (14db3d59c) batem em 11 arquivos; resolve a juncao e renumera ponto 0079 para 0081; andaime 0181d8ddf nunca pousa
+- 10:54 construtor_c93 AINDA NAO ABRIU: o disjuntor recusou as 10:53 porque a conferencia do aval PAR-RECORTE-B-V2-1712-1050 nao terminou; gatilho armado no mesmo sinal da PAR (corrige a linha PUXADA de 10:53)
+- 10:55 colhido BO-[nome]-DESTRAVA construtor_c1/r.rc (10:55 rc=0): cura conferida e commitada 37c5c68fa, 5 mutantes aplicam; 8 casos de dois testes antigos com duble incompleto
+- 10:55 PUXADA BO-[nome]-DESTRAVA -> construtor_c2: so os dubles desses dois testes
+- 10:55 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA volta_c5/r.rc (10:55 rc=0): volta verde, o verificador c5 abre sozinho pela cadeia
+- 10:56 colhido PAR-RECORTE-B-V2-1712-1050 r.rc (10:55 rc=0): conferencia VERDE, 3 correcoes registradas: a chamada da REGEN e regen_exportada.py:274 (a 276 e comentario); a pauta da 09 (B7) entra nesta fatia, devido em memoria e gravado da 09 intacto; 7/7 e rotulo, com a ordem escritor unico primeiro, HE por jornada e C9 depois
+- 10:56 PUXADA PAR-PELO-TURNO -> construtor_f7 no ar desde 10:55 sobre bf4bc1a3a
+- 10:56 PUXADA FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO -> construtor_c93 no ar desde 10:55 (aval conferido verde)
+- 10:57 colhido O122-ETAPA-2 construtor_c6/r.rc (10:56 rc=0): cura conferida 4df7431c9, catalogo lido depois dos vinculos; juntada com a main em f255402b7, 17 mutantes; cadeia c6 no ar
+- 10:58 ACORDA-NA-PORTA-USO espera a inteira k3 do comboio (job 1217104051_da906a6d na pista3, vivo as 10:58); OBRA OCIOSA conferida, nada a despachar antes dela
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -11470,6 +11479,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 10:55:25 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:47ebf4fbdc (704 car., na trilha privada)
 
 **17/12 10:53:13 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:1b7cfba6b7 (59 car., na trilha privada)
 
