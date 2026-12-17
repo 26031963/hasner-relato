@@ -1,7 +1,66 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 17:13** · publicado em **17/12/2026 17:13** (UTC-3)
+> Ultima resposta processada: **17/12/2026 17:16** · publicado em **17/12/2026 17:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 17:16 · sessao e85b64957a75 · O317 · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 3 | proximo: corrigir o aceite da lavra e preservar o evento de célula, depois comprovar o RED | onde: app/ponto/portas/regen_exportada.py:291
+
+A b2 cumpre parte do redesenho. A coordenação começa em `_trabalhar_o_par`, a chave tem empresa, colaborador, mês e ano, `mudou` continua decidindo a Pauta, e a REGEN conserva a escolha entre despacho direto e pedido durável. A árvore examinada está no diretório do hash informado. A identidade Git da árvore, a comparação com a ref `main` e o efeito em produção ficam [nao verificado]. `app/chamados/services/passivo_validado.py:528` · `app/chamados/services/passivo_validado.py:547` · `app/ponto/portas/regen_exportada.py:266` · `app/ponto/portas/regen_exportada.py:291` · `app/ponto/portas/celula.py:406`
+
+## BLOQUEIO
+
+1. **O contador aceita uma lavra com a grade incompleta e a b2 suprime a recuperação.** Se `grade_do_fechamento` falhar só na primeira leitura, o escritor grava `None` em previstos, abonados e realizados. Com a diária gravada, ele ainda soma um em `processados`. O retrato consulta a grade de novo e pode preencher o `DiaPago`, enquanto o mensal fica com `None`. A b2 publica a chave e pula o evento que, na base, podia recompor o mensal após a falha transitória. A Pauta própria também fotografa esse mensal incompleto. R3 injeta a falha no evento de batida, justamente depois dessa primeira leitura. `app/ponto/services/fechamento.py:1259` · `app/ponto/services/fechamento.py:1333` · `app/ponto/services/fechamento.py:1524` · `app/ponto/services/dia_pago.py:494` · `app/ponto/portas/regen_exportada.py:289` · `app/ponto/portas/regen_exportada.py:296` · `app/ponto/services/fechamento.py:2196` · `app/chamados/tests/test_o317_b1_lavra_unica.py:135`
+
+2. **O filtro durável suprime o evento inteiro.** A base emitia um `EventoCelula` com pedido financeiro. O consumidor também usa essa linha para rejuntar, retratar e, pelas datas do lote, fabricar perguntas e decidir HE. A b2 pula o `INSERT` da chave coberta. A criação de uma célula de trabalho tem caminho que só grava a célula e inclui o dia em `_tocadas`. Se esse dia era o representante e nenhum outro emissor o publicou, os efeitos do consumidor para esse dia se perdem. Há ainda uma diferença na troca de CNPJ ou de corte. O consumidor relê a empresa e deriva a competência na hora de consumir. Um pedido eliminado antes do commit perde essa releitura, mesmo se o dia cair em outra chave quando a fila rodar. A ocorrência desses casos em produção está [nao verificado]. `app/ponto/portas/celula.py:343` · `app/ponto/portas/celula.py:381` · `app/ponto/portas/celula.py:1516` · `app/chamados/reconciliador.py:1608` · `app/chamados/reconciliador.py:1648` · `app/chamados/reconciliador.py:1671` · `app/chamados/services/fabrica_da_celula.py:297` · `app/ponto/services/ponta_pequena.py:110` · `app/colaboradores/views.py:1501`
+
+3. **O RED exigido pelo aval tem resultado, mas o motivo de cada falha segue [nao verificado].** O anexo registra 1.085 testes verdes na candidata, sete falhas ao retirar a cura e falhas nos cinco mutantes. A saída raspada traz os nomes dos testes, sem a asserção atingida, os valores observados ou a identificação da base executada. O teste exige primeiro um plantio e uma batida ligada à pergunta. Uma falha nessas pré-condições também sairia como `FAIL`. O aval exige o RED pela porta real e a decisão do laço exige que ele morda a segunda escrita ou a perda do retrato. `x_9_red.txt:1` · `x_9_red.txt:2` · `x_9_red.txt:10` · `x_9_red.txt:25` · `app/chamados/tests/test_o317_b1_lavra_unica.py:71` · `app/chamados/tests/test_o317_b1_lavra_unica.py:116` · `app/docs/CORTES.md:690` · `app/docs/BACKLOG.md:1808`
+
+## Conferência do laço
+
+**1. Chamadores e efeito fora do lote.** O único chamador de produção localizado de `regenerar_em_exportada` é o passivo. Para uma chamada sem o atributo, a REGEN usa o despacho padrão. As entradas de `recalcular_por_evento` ficam assim. `app/chamados/services/passivo_validado.py:543` · `app/ponto/portas/regen_exportada.py:266` · `app/ponto/services/fechamento.py:2145`
+
+| Caminho | Prova na cópia |
+|---|---|
+| Batida de chão, registro humano e regularização | Usam `registrar_batida`. O evento continua serializado. A mudança só alcança a criação que recebe uma instância marcada pelo passivo. `app/api/views_core.py:649` · `app/ponto/services/triagem_batida.py:699` · `app/chamados/services/regularizacao_ext.py:67` · `app/ponto/registro_batida.py:228` · `app/ponto/registro_batida.py:274` |
+| HE e validação de chamado | Decisão de HE, revogação, folga aceita e resposta validada chamam sem o conjunto. A revogação conserva o recálculo no próprio `atomic`. O consumidor de célula pode perder seu disparo de HE, conforme o bloqueio 2. `app/ponto/portas/he.py:250` · `app/ponto/portas/he.py:549` · `app/chamados/services/validacao.py:635` · `app/chamados/services/validacao.py:816` · `app/ponto/services/fechamento.py:2164` |
+| Escala, feriado e lavra avulsa de célula | Escala e feriado chegam pelas portas existentes com os valores padrão. A lavra avulsa chama o mensal sem o conjunto. A reavaliação de falta espúria de feriado conserva seu gancho. `app/escala/signals.py:73` · `app/core/signals.py:35` · `app/ponto/services/cadastro_futuro.py:95` · `app/ponto/portas/celula.py:142` · `app/ponto/portas/celula.py:1563` · `app/chamados/signals.py:348` |
+| Retratação, exclusão e restauração de batida | Retratação entra por `anotar`, com `criada=False`. Exclusão agenda diretamente. Restauração usa a porta de revisão síncrona. `app/ponto/registro_batida.py:267` · `app/ponto/registro_batida.py:387` · `app/ponto/registro_batida.py:398` · `app/ponto/registro_batida.py:419` · `app/ponto/registro_batida.py:446` |
+
+**2–3. Escritas depois da REGEN e despacho da célula.** Entre a lavra e o commit do par, o caminho mostrado grava retrato, pedidos remanescentes, auditoria, Pauta e contador da Pauta. Outro escritor de Batida, Célula, Pergunta, Chamado ou HE nessa faixa, no `--apply` ordinário, fica [nao verificado]. A cauda da disputa roda fora do `atomic` do par. Com `atomic` externo ela pode rodar antes do commit externo e fechar o chamado-pai, cujo sinal pode rejulgar a célula. O cartório também pode adiar a escrita da ata para depois do commit. Esse é o insumo que a REGEN pode deixar de ver. Quando a nova ata muda e `salvar_e_emitir` agenda sua lavra, o mensal é atualizado por esse outro disparo, que pode apagar o retrato. Mensal permanentemente velho por calar o evento nesse caminho específico fica [nao verificado]. `app/ponto/portas/regen_exportada.py:280` · `app/chamados/services/passivo_validado.py:426` · `app/chamados/services/passivo_validado.py:478` · `app/chamados/services/passivo_validado.py:547` · `app/pautas/services.py:203` · `app/pautas/services.py:382` · `app/chamados/signals.py:44` · `app/chamados/signals.py:222` · `app/ponto/services/cartorio.py:2428` · `app/ponto/portas/celula.py:1543` · `app/ponto/services/dia_pago.py:393`
+
+Na b2, `apos_julgar` segue `None` na REGEN. Antes, a célula já agendava o mensal pelos dias tocados ou inseria o pedido durável quando havia cobrança viva. Agora o direto recebe o conjunto e o durável adia o mesmo emissor até haver o retorno do escritor, dentro do mesmo `atomic`. As aquisições explícitas mantêm a ordem do diff. O `INSERT` durável passou para depois da lavra. Rejuntar e reavaliar falta espúria continuam no gancho pós-commit. `x_1_diff.patch:1` · `app/ponto/portas/regen_exportada.py:269` · `app/ponto/portas/regen_exportada.py:294` · `app/ponto/portas/celula.py:270` · `app/ponto/portas/celula.py:406` · `app/ponto/portas/celula.py:577` · `app/ponto/portas/celula.py:608` · `app/ponto/services/fechamento.py:2258`
+
+**4–5. Chave, instâncias e rollback.** O direto relê empresa e competência sob trava. Empresa diferente ou competência vizinha escapam do filtro quando o despacho chega ao callback. Dois vínculos em trechos distintos recebem o mesmo conjunto e precedem uma única chamada ao escritor; dias com dois donos são contados como ambíguos. O lote separa colaboradores e competências por par. A rota durável tem a ressalva do bloqueio 2. `app/ponto/services/fechamento.py:2187` · `app/ponto/services/fechamento.py:2254` · `app/ponto/portas/regen_exportada.py:243` · `app/ponto/portas/regen_exportada.py:272` · `app/chamados/services/passivo_validado.py:405` · `app/chamados/services/passivo_validado.py:534`
+
+O atributo vale por identidade Python. O lote marca as instâncias relidas e os titulares que passa à unidade. Os ramos `hora` e `data_hora` usam `disputa.colaborador`; a irmã reconsultada recebe a mesma `disputa` do chamador. Uma instância nova do mesmo PK fica sem o atributo. Uma recarga que conserva a própria instância conserva o canal. O callback guarda a referência ao conjunto mesmo após o `ExitStack` remover o atributo. Em escopos marcados aninhados, a saída restaura o atributo anterior; cada par recebe seu conjunto. Exceção e recusa desfazem o `atomic` do par, e callbacks de savepoints revertidos caem com eles. A repetição usa outro conjunto e o classificador pula o que já tem registro. R6 cobre transação externa revertida e reaplicação, com a batida seguinte em `self.colab`, uma instância diferente da marcada pelo lote. Prova dinâmica com a **mesma** instância reutilizada ou com dois atos bem-sucedidos aninhados [nao verificado]. `app/chamados/services/passivo_validado.py:354` · `app/chamados/services/passivo_validado.py:433` · `app/chamados/services/passivo_validado.py:449` · `app/chamados/services/passivo_validado.py:533` · `app/chamados/services/passivo_validado.py:615` · `app/chamados/services/materializacao.py:1703` · `app/chamados/services/materializacao.py:1827` · `app/chamados/services/materializacao.py:1989` · `app/ponto/registro_batida.py:255` · `app/ponto/services/fechamento.py:2180` · `app/ponto/services/fechamento.py:2220` · `app/chamados/tests/test_o317_b1_lavra_unica.py:208`
+
+**6. Sem lavra e dependentes.** Na 09 entregue, a GUARDA veta o escritor e o retrato. Com zero processados, inclusive falha da diária que reverte sua escrita, a chave fica vazia e os pedidos que já existiam seguem suas rotas. Se a exceção sobe pela REGEN, o par volta. Mensal aprovado ou exportado barra o plantio novo pela F6. Um evento independente ainda pode recalcular cifras preservando o carimbo. O `continue` do filtro pula o escritor, a coleta de `pautas_dp` e `apos_lavra`. A revogação de HE usa `apos_lavra` no ramo síncrono, antes desse filtro. A reversão de célula do `aplicar_col900` usa `pautas_dp` e chega sem o conjunto. O efeito que a b2 remove na chave é a possível Pauta financeira do evento. A Pauta própria do passivo continua no par. `app/ponto/services/fechamento.py:1084` · `app/ponto/services/fechamento.py:1386` · `app/ponto/services/fechamento.py:1463` · `app/ponto/services/fechamento.py:1524` · `app/ponto/services/dia_pago.py:485` · `app/ponto/janelas.py:101` · `app/ponto/registro_batida.py:205` · `app/ponto/portas/regen_exportada.py:291` · `app/ponto/services/fechamento.py:2164` · `app/ponto/services/fechamento.py:2196` · `app/ponto/portas/he.py:549` · `app/ponto/management/commands/aplicar_col900.py:187` · `app/chamados/services/passivo_validado.py:547`
+
+**7. O que cada RED deve acusar.** R1 conta escritas no mensal e na diária até depois do consumidor. R2 cobra o rótulo `retrato` e minutos previstos. R3 cobra a única Pauta após induzir a falha de grade na segunda passagem. R4 conta escritas antes de conferir a chave, com hashes iguais. R5 distingue a lavra vizinha no commit da lavra pelo consumidor e verifica a baixa do pedido durável. R6 cobra rollback, próxima batida e reaplicação, em três etapas. O anexo confirma quais testes ficaram vermelhos, com a asserção exata de cada falha [nao verificado]. Faltaram sobretudo a falha transitória **na primeira** leitura da grade e um mutante que preserve a contagem financeira mas elimine a entrega não financeira do evento. Também falta um mutante que vaze o atributo apenas na instância marcada. O mutante global de R6 alcança até a instância da fixture. `app/chamados/tests/test_o317_b1_lavra_unica.py:84` · `app/chamados/tests/test_o317_b1_lavra_unica.py:116` · `app/chamados/tests/test_o317_b1_lavra_unica.py:131` · `app/chamados/tests/test_o317_b1_lavra_unica.py:148` · `app/chamados/tests/test_o317_b1_lavra_unica.py:165` · `app/chamados/tests/test_o317_b1_lavra_unica.py:185` · `app/chamados/tests/test_o317_b1_lavra_unica.py:208` · `x_9_red.txt:2` · `x_9_red.txt:18`
+
+## FILA
+
+1. **Despachos preexistentes fora do filtro.** A limpeza de julgamento de célula futura pode passar por `salvar_e_emitir` e agendar sem o conjunto. Se o dia pertencer à mesma janela, ainda há caminho para relavrar depois da REGEN. Também há relavra independente pelo cartório adiado e retomada de regularização após fechar disputa. Esses caminhos já existiam. Frequência e efeito no recorte fornecido [nao verificado]. `app/ponto/portas/celula.py:357` · `app/ponto/portas/celula.py:1553` · `app/ponto/portas/celula.py:1789` · `app/ponto/services/cartorio.py:2428` · `app/chamados/signals.py:138`
+2. **Travas e relógio preexistentes.** O passivo toma Colaborador no topo. O ramo de cobrança viva pode pedir Empresa depois. O evento serializado e o TXT tomam Empresa primeiro. O `hoje` da regeneração vem do comando, enquanto cartório e escritor mensal ainda têm leituras próprias de tempo. O diff mantém esses pontos. Reprodução de espera circular e virada do dia com efeito no gravado [nao verificado]. `app/chamados/services/passivo_validado.py:432` · `app/chamados/services/materializacao.py:2370` · `app/ponto/portas/celula.py:270` · `app/ponto/services/fechamento.py:2258` · `app/folha/views.py:135` · `app/chamados/management/commands/materializar_passivo_validado.py:86` · `app/ponto/services/cartorio.py:2405` · `app/ponto/services/fechamento.py:824`
+3. **Agrupamento preexistente.** A seleção agrupa por colaborador e competência. Sob trava ela reconfirma a janela e a condição de entrega, mas a foto comparada prescinde do ID da empresa. Uma transferência que preserve essas duas respostas pode passar pela reconferência. Na competência livre, cada batida nova segue com o próprio callback. São limites anteriores ao redesenho. `app/chamados/services/passivo_validado.py:393` · `app/chamados/services/passivo_validado.py:405` · `app/chamados/services/passivo_validado.py:437` · `app/chamados/services/passivo_validado.py:490` · `app/chamados/services/passivo_validado.py:537` · `app/ponto/registro_batida.py:228`
+
+O diff reaproveita o juiz da janela e o escritor financeiro existentes. O `Single Writer Principle` fica comprovado apenas para os despachos cobertos no caminho feliz. A fatia B1 segue pré-requisito do apply, que também depende de aval. `app/ponto/services/fechamento.py:1918` · `app/ponto/services/fechamento.py:2196` · `app/ponto/portas/regen_exportada.py:280` · `app/docs/BACKLOG.md:2009`
+
+## 17/12 17:14 · sessao 825f9962dc8a · INTERVALO-TURNO-CURTO-1712-1710 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: devolver ao chat a afirmação de que o C2 não conta dia | onde: app/chamados/services/vigia_fio.py:686
+
+1. **O recorte do cálculo cabe no literal.** A preservação dos minutos trabalhados até 240 min e a manutenção do C2 fora da obra são compatíveis com o aval. O C2 desconta a duração cadastrada na média que compara com a jornada declarada. Em um dia elegível de 240 min com 60 min cadastrados, entram 180 min nessa média. Os caminhos conferidos de pagamento, exportação e dias trabalhados usam, respectivamente, os minutos do motor, a classificação da folha e os períodos apurados. `x_aval.txt:1` · `x_aval_corrigido.txt:3` · `app/ponto/juiz_batida.py:407` · `app/escala/services/cadastro_realidade.py:304` · `app/ponto/services/dia_pago.py:202` · `app/folha/fora_da_folha.py:151` · `app/ponto/motor_calculo_v2.py:2872`
+
+   **A divergência está na contagem operacional.** O C2 gera uma assinatura sem data. Ela fica fora de `dias_na_lista`, mas pode ser a única razão de o colaborador aparecer na lista geral. Para um dia elegível sem porta e sem pergunta viva, essa presença pode trocar a causa `e` pela `d` no censo. O total `fio_morto_alcance` soma o dia nos dois casos. A precisão é dizer que o C2 fica fora da apuração de horas e da folha e pode influenciar a contagem de dias por causa no vigia. `x_aval_corrigido.txt:3` · `app/escala/services/cadastro_realidade.py:316` · `app/escala/services/cadastro_realidade.py:1297` · `app/chamados/services/vigia_fio.py:198` · `app/chamados/services/vigia_fio.py:686` · `app/chamados/services/vigia_fio.py:705`
+
+2. **O limiar está claro. A base de medição precisa ser explícita.** Sem pausa batida, 240 min antes do desconto contam como 240. Com 241 min e 60 min cadastrados, contam 181. Falta dizer que o limiar usa o tempo que o motor reconhece pelas pontas efetivas antes do desconto, inclusive quando as batidas brutas e as pontas efetivas ficam em lados diferentes dos 240 min. Vale explicitar a soma dos pares do mesmo dia e um único desconto da duração cadastrada. É nota de implementação. `x_aval_corrigido.txt:2` · `app/docs/LEIS.md:117` · `app/ponto/motor_calculo_v2.py:1950` · `app/ponto/motor_calculo_v2.py:2742` · `app/ponto/motor_calculo_v2.py:3514` · `app/ponto/motor_calculo_v2.py:3530`
+
+3. **Além da frase sobre o C2, não encontrei outra contradição normativa no material conferido.** O corte específico qualifica o “sempre” da L-032 para duração sem horário em jornada de até 4 h sem pausa batida. O intervalo com horário segue a L-032, e a indenização segue a L-031. Explicitar a exceção no contrato dá ao construtor o caso esperado antes do código e preserva o escopo literal. `app/docs/CORTES.md:700` (anexo) · `app/docs/LEIS.md:79` · `app/docs/LEIS.md:82` · `x_aval_corrigido.txt:4` · `CLAUDE.md:31` · `CLAUDE.md:39` · `.claude/skills/paradas-e-avais/SKILL.md:40`
+
+Ocorrências em produção, equivalência da cópia com a `main`, registro no contrato e marcação `RESPONDIDA` [nao verificado].
 
 ## 17/12 17:13 · sessao f0336cbccaca · HJ026-DOMINGO-1712-1705 · verificador · origem=Code
 
@@ -1411,208 +1470,4 @@ Aceitar lista vazia derruba os casos de coleta vazia e marca ausente. Reintroduz
  
 ```
 
-## 17/12 16:37 · sessao 32022ddddad6 · PAUTA-09-TERCEIRO-LADO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar RED-CERTO e suite | onde: app/pautas/management/commands/pauta_pago_x_devido_exportada.py:132
-
-A cura conta a pessoa em `sem_devido` quando a apuração devolve `minutos_previstos=None`, escreve `col<pk>: a grade nao respondeu o previsto de MM/AAAA` e segue o lote. O critério usa o devido independentemente do pago. O previsto zero segue para a comparação. [Comando](/home/ronald/wt-codex-pauta-09-terceiro-lado-163210/app/pautas/management/commands/pauta_pago_x_devido_exportada.py:125)
-
-Os testes usam `call_command` com datas fixas. O caso A cobre a falha na segunda pessoa, a preservação do gravado das duas e a continuação quando a ordem é invertida. O caso B cobre dias sem célula com pago `60`, `None` e `0`. O caso C exige a rubrica `minutos_previstos: pago 60 -> devido 0`. Acrescentei células de folga às fixtures que esperam uma resposta válida da grade, preservando as asserções existentes. [Fixtures](/home/ronald/wt-codex-pauta-09-terceiro-lado-163210/app/pautas/tests/test_pauta_pago_x_devido_exportada.py:59) · [Casos A, B e C](/home/ronald/wt-codex-pauta-09-terceiro-lado-163210/app/pautas/tests/test_pauta_pago_x_devido_exportada.py:138) [nao verificado]
-
-Na checagem isolada de `_medir`, A e B falharam na base e passaram com a cura. C passou nas duas versões e falhou com o mutante 2. `git diff --check` e `git apply --check` dos quatro mutantes passaram. O RED-CERTO via `call_command`, a suíte e a preservação do gravado em execução ORM ficam **[nao verificado]**. O runner parou no import de `django.core`. [Medição](/home/ronald/wt-codex-pauta-09-terceiro-lado-163210/app/pautas/management/commands/pauta_pago_x_devido_exportada.py:97) · [Runner](/home/ronald/wt-codex-pauta-09-terceiro-lado-163210/app/manage.py:11) [nao verificado]
-
-### Diff da cópia
-
-`git diff -- pautas/management/commands/pauta_pago_x_devido_exportada.py pautas/tests/test_pauta_pago_x_devido_exportada.py` mostra a entrega nos dois arquivos autorizados, a partir de `app/`. [Comando](/home/ronald/wt-codex-pauta-09-terceiro-lado-163210/app/pautas/management/commands/pauta_pago_x_devido_exportada.py:132) · [Testes](/home/ronald/wt-codex-pauta-09-terceiro-lado-163210/app/pautas/tests/test_pauta_pago_x_devido_exportada.py:59)
-
-### Mutantes independentes sobre a cura
-
-**1. Tirar a guarda.** A e B perdem a linha nominal e o devido parcial com pago `60` volta a `com_diferenca` na checagem isolada. [A](/home/ronald/wt-codex-pauta-09-terceiro-lado-163210/app/pautas/tests/test_pauta_pago_x_devido_exportada.py:164) · [B](/home/ronald/wt-codex-pauta-09-terceiro-lado-163210/app/pautas/tests/test_pauta_pago_x_devido_exportada.py:191)
-
-```diff
-diff --git a/app/pautas/management/commands/pauta_pago_x_devido_exportada.py b/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
---- a/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
-+++ b/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
-@@ -129,10 +129,6 @@
-                 baldes['sem_devido'].append(pk)
-                 self.stdout.write('col%s: sem apuracao do devido em %02d/%d' % (pk, mes, ano))
-                 continue
--            if dev.get('minutos_previstos') is None:
--                baldes['sem_devido'].append(pk)
--                self.stdout.write('col%s: a grade nao respondeu o previsto de %02d/%d' % (pk, mes, ano))
--                continue
-             campos = sorted(k for k in pago if k not in _NAO_NUMERO and _diferente(pago.get(k), dev.get(k)))
-             linhas[pk] = {'colab': c, 'pago': pago, 'devido': dev, 'campos': campos, 'hash': hashes[pk]}
-             baldes['com_diferenca' if campos else 'sem_movimento'].append(pk)
-```
-
-**2. Trocar a guarda por teste de falso.** C cai porque o previsto zero entra em `sem_devido`. [C](/home/ronald/wt-codex-pauta-09-terceiro-lado-163210/app/pautas/tests/test_pauta_pago_x_devido_exportada.py:195) [nao verificado]
-
-```diff
-diff --git a/app/pautas/management/commands/pauta_pago_x_devido_exportada.py b/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
---- a/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
-+++ b/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
-@@ -129,7 +129,7 @@
-                 baldes['sem_devido'].append(pk)
-                 self.stdout.write('col%s: sem apuracao do devido em %02d/%d' % (pk, mes, ano))
-                 continue
--            if dev.get('minutos_previstos') is None:
-+            if not dev.get('minutos_previstos'):
-                 baldes['sem_devido'].append(pk)
-                 self.stdout.write('col%s: a grade nao respondeu o previsto de %02d/%d' % (pk, mes, ano))
-                 continue
-```
-
-**3. Retirar `somente_leitura=True`.** A cai no `.get(pk)` com `AttributeError` na checagem isolada. O modo escritor devolve a contagem inteira de processados. [Chamada](/home/ronald/wt-codex-pauta-09-terceiro-lado-163210/app/pautas/management/commands/pauta_pago_x_devido_exportada.py:125) · [Retorno](/home/ronald/wt-codex-pauta-09-terceiro-lado-163210/app/ponto/services/fechamento.py:1575) · [A](/home/ronald/wt-codex-pauta-09-terceiro-lado-163210/app/pautas/tests/test_pauta_pago_x_devido_exportada.py:159)
-
-```diff
-diff --git a/app/pautas/management/commands/pauta_pago_x_devido_exportada.py b/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
---- a/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
-+++ b/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
-@@ -123,7 +123,7 @@
-                 self.stdout.write('col%s: sem FechamentoMensal de %02d/%d -- nao ha PAGO para comparar' % (pk, mes, ano))
-                 continue
-             dev = recalcular_fechamento_mes(
--                mes, ano, colaborador_ids=[pk], somente_leitura=True, calcular_devido=True, propagar_falha=True,
-+                mes, ano, colaborador_ids=[pk], calcular_devido=True, propagar_falha=True,
-             ).get(pk)
-             if dev is None:
-                 baldes['sem_devido'].append(pk)
-```
-
-**4. Contar a pessoa como `sem_movimento`.** B cai na contagem. A linha do plano permite que a rotina de Pauta antiga percorra esse caso e chegue ao resumo. [B](/home/ronald/wt-codex-pauta-09-terceiro-lado-163210/app/pautas/tests/test_pauta_pago_x_devido_exportada.py:192) · [Rotina de Pauta antiga](/home/ronald/wt-codex-pauta-09-terceiro-lado-163210/app/pautas/management/commands/pauta_pago_x_devido_exportada.py:213)
-
-```diff
-diff --git a/app/pautas/management/commands/pauta_pago_x_devido_exportada.py b/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
---- a/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
-+++ b/app/pautas/management/commands/pauta_pago_x_devido_exportada.py
-@@ -130,7 +130,8 @@
-                 self.stdout.write('col%s: sem apuracao do devido em %02d/%d' % (pk, mes, ano))
-                 continue
-             if dev.get('minutos_previstos') is None:
--                baldes['sem_devido'].append(pk)
-+                linhas[pk] = {'colab': c, 'pago': pago, 'devido': dev, 'campos': [], 'hash': hashes[pk]}
-+                baldes['sem_movimento'].append(pk)
-                 self.stdout.write('col%s: a grade nao respondeu o previsto de %02d/%d' % (pk, mes, ano))
-                 continue
-             campos = sorted(k for k in pago if k not in _NAO_NUMERO and _diferente(pago.get(k), dev.get(k)))
-```
-
-## 17/12 16:32 · sessao 2c71bf396623 · REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar o recorte e os mutantes com Django | onde: app/ponto/tests/test_esmeril_regua_por_dia.py:247
-
-A falha da apuração emite um `WARNING` em `ponto` por chamada para o colaborador e o período. O aviso contém o ID, as duas datas e a classe da exceção. O teste exige um único aviso, exclui nome, CPF e mensagem da exceção, e preserva as verificações de que a falha tira só A1 e A6 e de que erros de carga propagam. `app/ponto/services/esmeril_espelho.py:207`, `app/ponto/tests/test_esmeril_regua_por_dia.py:247`
-
-A checagem em memória passou com a cura e reproduziu os dois REDs abaixo com dublês de dependências. A tentativa direta parou antes das asserções porque o ambiente não tem `django.test`. O recorte com Django e a suíte inteira ficam [nao verificado]. `app/ponto/tests/test_esmeril_regua_por_dia.py:265`, `app/ponto/tests/test_contract_no_except_pass.py:73`
-
-### Diff da cura
-
-```diff
-diff --git a/app/ponto/services/esmeril_espelho.py b/app/ponto/services/esmeril_espelho.py
---- a/app/ponto/services/esmeril_espelho.py
-+++ b/app/ponto/services/esmeril_espelho.py
-@@ -208,8 +208,13 @@ def assinaturas_do_colab(c, ini, fim, so_escala=False, medida=None):
-             apuracao = apurar_por_fatia(c, ini, fim, bs, escalas, celulas, montar_motor,
-                                        celulas_da_geometria=celulas_da_geometria,
-                                        carregar_bordas_da_geometria=True)
--        except Exception:   # noqa: BLE001 -- o motor que cai nao derruba o retrato; a assinatura fica sem A1/A6
--            pass
-+        except Exception as erro:   # noqa: BLE001 -- o motor que cai nao derruba o retrato; a assinatura fica sem A1/A6
-+            import logging
-+
-+            logging.getLogger('ponto').warning(
-+                'esmeril: falha no motor colaborador_id=%s periodo=%s..%s erro=%s',
-+                c.pk, ini, fim, type(erro).__name__,
-+            )
-         else:
-             sig.update(_sinais_do_motor(apuracao.resultado.periodos))
-     rep10 = collections.defaultdict(set)
-diff --git a/app/ponto/tests/test_esmeril_regua_por_dia.py b/app/ponto/tests/test_esmeril_regua_por_dia.py
---- a/app/ponto/tests/test_esmeril_regua_por_dia.py
-+++ b/app/ponto/tests/test_esmeril_regua_por_dia.py
-@@ -247,6 +247,8 @@ class ReguaPorDiaTest(TestCase):
-     def test_erros_de_carga_propagam_e_erro_do_motor_so_tira_a1_a6(self):
-         from ponto.motor_calculo_v2 import Motor12x36ComEscala
- 
-+        self.colab.nome = 'Colaborador da fixture'
-+        self.colab.cpf = '[cpf]'
-         ec = self.vinculo(tipo(), 0)
-         self.celula(0, ec)
-         self.celulas[dia(0)].ata = {'orfas': ['06:00', '06:05', '06:10']}
-@@ -257,10 +259,24 @@ class ReguaPorDiaTest(TestCase):
- 
-         normal = self.retrato(5)
-         self.assertEqual({'A1', 'A5', 'A6'}, set(normal))
--        with mock.patch.object(Motor12x36ComEscala, 'calcular_mes', side_effect=RuntimeError('motor')) as motor:
-+        erro = RuntimeError('detalhe reservado da falha')
-+        with (
-+            mock.patch.object(Motor12x36ComEscala, 'calcular_mes', side_effect=erro) as motor,
-+            self.assertLogs('ponto', level='WARNING') as avisos,
-+        ):
-             sem_motor = self.retrato(5)
-         motor.assert_called_once()
-         self.assertEqual({'A5': normal['A5']}, sem_motor)
-+        self.assertEqual(len(avisos.records), 1)
-+        self.assertEqual(avisos.records[0].name, 'ponto')
-+        self.assertEqual(avisos.records[0].levelname, 'WARNING')
-+        aviso = avisos.output[0]
-+        self.assertIn(f'colaborador_id={self.colab.pk}', aviso)
-+        self.assertIn(f'periodo={INI}..{dia(5)}', aviso)
-+        self.assertIn('RuntimeError', aviso)
-+        self.assertNotIn(self.colab.nome, aviso)
-+        self.assertNotIn(self.colab.cpf, aviso)
-+        self.assertNotIn(str(erro), aviso)
- 
-         for carga in ('feriados', 'ausencias'):
-             with self.subTest(carga=carga), self.assertRaisesRegex(RuntimeError, carga):
-```
-
-### Mutante 1 — sem aviso
-
-Restaura o `pass` da base. O caso de erro do motor cai no `assertLogs` pela ausência de `WARNING`. O selo também aponta `ponto/services/esmeril_espelho.py`. `app/ponto/tests/test_esmeril_regua_por_dia.py:265`, `app/ponto/tests/test_contract_no_except_pass.py:73`
-
-```diff
-diff --git a/app/ponto/services/esmeril_espelho.py b/app/ponto/services/esmeril_espelho.py
---- a/app/ponto/services/esmeril_espelho.py
-+++ b/app/ponto/services/esmeril_espelho.py
-@@ -208,13 +208,8 @@
-             apuracao = apurar_por_fatia(c, ini, fim, bs, escalas, celulas, montar_motor,
-                                        celulas_da_geometria=celulas_da_geometria,
-                                        carregar_bordas_da_geometria=True)
--        except Exception as erro:   # noqa: BLE001 -- o motor que cai nao derruba o retrato; a assinatura fica sem A1/A6
--            import logging
--
--            logging.getLogger('ponto').warning(
--                'esmeril: falha no motor colaborador_id=%s periodo=%s..%s erro=%s',
--                c.pk, ini, fim, type(erro).__name__,
--            )
-+        except Exception:   # noqa: BLE001 -- o motor que cai nao derruba o retrato; a assinatura fica sem A1/A6
-+            pass
-         else:
-             sig.update(_sinais_do_motor(apuracao.resultado.periodos))
-     rep10 = collections.defaultdict(set)
-```
-
-### Mutante 2 — com nome no aviso
-
-Acrescenta `c.nome` à mensagem. O mesmo caso cai no `assertNotIn` porque o aviso contém o nome da fixture. `app/ponto/tests/test_esmeril_regua_por_dia.py:277`
-
-```diff
-diff --git a/app/ponto/services/esmeril_espelho.py b/app/ponto/services/esmeril_espelho.py
---- a/app/ponto/services/esmeril_espelho.py
-+++ b/app/ponto/services/esmeril_espelho.py
-@@ -212,8 +212,8 @@
-             import logging
- 
-             logging.getLogger('ponto').warning(
--                'esmeril: falha no motor colaborador_id=%s periodo=%s..%s erro=%s',
--                c.pk, ini, fim, type(erro).__name__,
-+                'esmeril: falha no motor colaborador_id=%s periodo=%s..%s erro=%s nome=%s',
-+                c.pk, ini, fim, type(erro).__name__, c.nome,
-             )
-         else:
-             sig.update(_sinais_do_motor(apuracao.resultado.periodos))
-```
-
-_3886 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3888 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
