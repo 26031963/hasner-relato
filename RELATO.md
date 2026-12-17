@@ -3,7 +3,7 @@ PAREI: ! O10-D-PERMUTA-RECIPROCA | espera Ronald -- pousar a fonte da permuta de
 AVISO: DISCO-VIGIA / em 78%, volume do Postgres de prod em 78% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 78% antes, 78% depois; detalhe na secao Disco do ESTADO
 
 lei: PAR-PELO-TURNO | a volta 21 caiu na PARADA do aval PAR-INTEGRADOR-V2-1612-2253, fim do item 4 (falha causal repetida e cura que quebra outra invariante); so o Ronald reabre construtor. Numeros: 685 testes, 32 falhas novas (volta 20: 1 nova), 7/7 mutantes mortos; causas em logs/PAR-PELO-TURNO/causa_v6_21/r.md: 29 de teste ou rotulo (23 do cartorio em memoria, 3 do fato novo na 11, consulta sem resposta, plano B e o modulo que saiu) e 3 de produto -- HE indevida no vao C9 so na diaria de conferencia (`oraculo`), com o mensal e a diaria oficial certos; regen da 11 que ignora a recusa da lavra; publicacao do TXT novo sem garantir a pasta. Leitura estatica acha mais: escolha do TXT vigente, aprovacao que regrava a linha inteira, validacao de formato do TXT. Leis lidas: o proprio aval (manda parar), L-113 e DINHEIRO 2 (decidem o recalculo da 11, nao a reabertura), L-110 (portao, nao reabertura). (a) volta 22, um construtor: repor so o que o corte tirou demais; custo uma volta completa; a HE da diaria de conferencia fica na obra O-DIA-PAGO S5. (b) voltar a 20 e cortar de novo, menor; custo duas voltas, e a expansao que o aval mandou sair fica ate la. Recomendo (a).
-AVISO: CLEAR devido desde 07:27
+AVISO: CLEAR devido desde 07:32
 AVISO: ACORDA-NA-PORTA-USO reprovada no opus final por falta da bateria de selos de host; a area isolada da bateria nao tem docker, medida e leitura em curso; ESMERIL e PETREA esperam a mesma cura
 
 lei: COBPARC-FUROS-LEITOR-PARCIAL | RESPONDIDA por COBPARC-ARVORE-ENSAIO-1712-0057 (opcao a) -- como montar a arvore de prova com o B3 armado. O portao recusa a juncao com a main tambem em copia (rc 3, 1 reprovacao ACHADO de 14/12), e a soltura pelo opus final pede um commit `OBRA:` com essa mesma arvore ja existente (bin/disjuntor.py::_tree_da_obra). Lidas e nao respondem: L-107 (manda juntar em copia, nao diz a forma), LEIS-DA-TARDE-2911-1450 item 1 (so APROVA-DIFF), LIBERA-B3-CATRACA-0512-1515 (squash, nominal da CATRACA). (a) commit de ensaio de um pai em copia, `cmp` igual a juncao, e o merge na main segue julgado; custo: a copia fica sem o portao do merge. (b) voce solta com `DESENHO COBPARC-FUROS-LEITOR-PARCIAL`; custo: 1 resposta sua por obra armada. Recomendo (a). Prova: logs/COBPARC-FUROS-LEITOR-PARCIAL/lei_juncao/r.md
@@ -8490,6 +8490,15 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 07:28 DESPACHO HJ-071: construtor_c1 -> Codex construtor
 - 07:28 PUXADA HJ-071 -> vaga 3
 - 07:28 HJ-071: horario da declaracao no espelho e no PDF; so exibicao, 14 pessoas
+- 07:32 colhido ORFAOS-DOS-CENSOS-DE-HOST inteira_p2b/r.rc (07:31 rc=0): 20296 testes, verde; verif_p2b sem bloqueio, fila 2; falta a bateria de host, 33 de 140
+- 07:33 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA volta_c2/r.rc (07:32 rc=1): vermelha de verdade; a funcao nova do piso le o relogio por dentro, teto 0 (test_cadastro_futuro_c5e); volta c3
+- 07:33 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA verif_c2/r.rc (07:32 rc=3): nao rodou, volta vermelha
+- 07:33 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA inteira_c2/r.rc (07:32 rc=3): nao rodou, volta vermelha
+- 07:33 DESPACHO comboio UI-PILULA + RETRATADA f2: copia wt-comboio-pilula-retratada-0733, 66dd1737f, uma inteira so (inteira_j2); ORFAOS p2b fora, espera a bateria de host
+- 07:33 DESPACHO WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA: construtor_c3 -> Codex construtor
+- 07:33 PUXADA WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA -> vaga 4
+- 07:34 colhido FILA-LIVRE decide_1712k/r.rc (07:33 rc=0): FERIADO-FILA-OPUS-FINAL, FERIADO-GUARDA-11 e C6-RELOGIO-BORDA fecham; O168-FILA-OPUS vai a lista do DP; RAIZ e LASTRO pedem medida, sondas_1712r na sombra
+- 07:37 colhido PREVISTO-ZERADO-SEM-GUARDA construtor_c10/r.rc (07:36 rc=0): c10 e771ce95a sem a trava nova; achado do construtor: na corrida com o TXT o toque pode ficar depois do gerado_em, vai como pergunta ao verificador; 11 mutantes
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
