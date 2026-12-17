@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 00:15** · publicado em **17/12/2026 00:16** (UTC-3)
+> Ultima resposta processada: **17/12/2026 00:17** · publicado em **17/12/2026 00:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 00:17 · sessao 9a3d23642ea4 · ACORDA-NA-PORTA-USO · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 3
+
+**BLOQUEIA**
+
+1. **A bateria pode rodar os mutantes duas vezes e pular os 4 papéis e 171 casos contra o original.** Com `CODEX_SELO_PARTE=mutantes` exportado, os dois arquivos entram no mesmo ramo e podem sair 0. Sem essa variável, apagar a irmã dá vermelho, mas manter a linha esperada depois de um `exit 0` passa na checagem de presença e deixa os mutantes sem execução. `bin/tests/test_codex_pergunta.sh:1538`, `bin/tests/test_codex_pergunta_mutantes.sh:8`, `bin/suite_impacto_host.sh:24`
+2. **O selo de motivo pode registrar `OK` para um item que nunca rodou.** Se a função de um `_item` estiver ausente, a chamada retorna 127, `falhou` fica em zero e o fecho aceita o `.ver`. A morte do filho antes de gravar o arquivo dá vermelho nos dois selos. `bin/tests/test_suite_motivo.sh:42`, `bin/tests/test_suite_motivo.sh:387`, `bin/tests/test_codex_pergunta.sh:1594`, `bin/tests/test_codex_pergunta.sh:1609`
+3. **`p_link` mudou de entrada.** No pai, os casos anteriores criavam a sentinela antes de `p_link`. Agora, se cair num filho que ainda não a criou, o caso testa um link pendente. A cobertura do link com alvo existente passou a depender da distribuição da fila. `bin/tests/test_codex_pergunta.sh:219`, `bin/tests/test_codex_pergunta.sh:1028`, `bin/tests/test_codex_pergunta.sh:1301`, `bin/tests/test_codex_pergunta.sh:1575`
+
+**FILA**
+
+1. O inventário aceita apagar um papel de `PAPEIS` ou apagar juntos um mutante de motivo e sua chamada. A expectativa encolhe junto com a execução. `bin/tests/test_codex_pergunta.sh:1314`, `bin/tests/test_codex_pergunta.sh:1541`, `bin/tests/test_suite_motivo.sh:28`, `bin/tests/test_suite_motivo.sh:388`
+2. As pastas e `HOME` são separados. A afinidade segue com aviso se `taskset` falhar, e a limpeza alcança só os filhos diretos. Um filho morto antes de `touch "$T/solta"` pode deixar o processo que segura a trava esperando. Contenção em execução e disputa por porta ou variável externa [nao verificado]. `bin/tests/test_codex_pergunta.sh:25`, `bin/tests/test_codex_pergunta.sh:85`, `bin/tests/test_codex_pergunta.sh:301`, `bin/tests/test_codex_pergunta.sh:307`, `bin/tests/test_codex_pergunta.sh:1591`, `bin/tests/test_suite_motivo.sh:39`
+3. O JUIZ-FECHADA inclui a irmã pelo comentário que nomeia `bin/codex_pergunta.sh`. O selo de lista fechada exige nominalmente só o original e chama seu `SO_CASOS`. A bateria e a régua descobrem ambas por glob. `bin/tests/test_codex_pergunta_mutantes.sh:2`, `bin/codex_pergunta.sh:297`, `bin/tests/test_wrapper2_lista_fechada.sh:41`, `bin/tests/test_wrapper2_lista_fechada.sh:69`, `bin/suite_impacto_host.sh:8`, `bin/regua.sh:138`
+
+Contra `2fd1c6d02`, conferi os mesmos 4 papéis, 171 casos e 178 mutantes do Codex, e os mesmos dois controles e 42 mutantes de motivo. O `40` do pai foi corrigido pela contagem atual. O prazo da meta passou de 5 para 60 s, e as esperas por sinal passaram de 200 para 1.200 sondagens. Os sinais continuam obrigatórios e as asserções sobre o `timeout` aplicado foram preservadas. As sondagens somam 60 s só de `sleep`. Tempo verde na jaula [nao verificado]. `bin/tests/test_codex_pergunta.sh:124`, `bin/tests/test_codex_pergunta.sh:192`, `bin/tests/test_codex_pergunta.sh:304`, `bin/tests/test_codex_pergunta.sh:348`, `bin/tests/test_codex_pergunta.sh:1144`, `bin/tests/test_codex_pergunta.sh:1301`, `bin/tests/test_codex_pergunta.sh:1350`, `bin/tests/test_suite_motivo.sh:399`
+
+| proximo: fechar a seleção das duas partes e corrigir os vereditos e a sentinela antes de medir na jaula | onde: bin/tests/test_codex_pergunta.sh:1538
 
 ## 17/12 00:15 · sessao 58670763d711 · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · verificador · origem=Code
 
@@ -970,19 +990,4 @@ O caso 25 complementa a decisão 3. Usa o titular real sobre uma fixture para co
    if (( rc == 0 )); then
 ```
 
-## 16/12 23:24 · sessao 7327b9dd7962 · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 3 | proximo: confirmar o registro real do subagente e corrigir a excecao por idade | onde: bin/disjuntor.py:652
-
-**BLOQUEIA**
-
-1. **Falta a confirmação exigida no subagente real.** O escritor demonstrado é `_lanca`, do teste. O B1 espera `toolUseResult.backgroundOutputPath` no mesmo registro que um `tool_result`. Retomar com o mesmo JSONL preserva o vínculo. Se o fork copiar o resultado, o B1 aceita o caminho herdado. Se o resultado ficar fora do arquivo, perde o vínculo e pode cortar com filho vivo. Formato do harness, retomada e fork reais [nao verificado]. O B1 lê o JSONL inteiro do agente. A cauda é do transcript da sessão e, se truncada, deixa o Stop sem candidato a `TaskStop`. `x_brief.md:19`, `bin/tests/test_disjuntor.sh:314`, `bin/disjuntor.py:628`, `bin/disjuntor.py:652`, `bin/disjuntor.py:689`, `bin/disjuntor.py:516`, `bin/hook_stop_fila1.py:1714`.
-2. **Idade descarta opacidade contra a decisão 5.** Zumbi e PID que sumiu podem ser descartados. Nascer antes do lançamento deixa aberta a possibilidade de receber o FD depois. Mesmo assim, o código descarta o PID ilegível. As três releituras respeitam a decisão enquanto o erro persistente continuar em `nao sei`. Um filho permanente com FD correspondente segura o B1 enquanto o mantiver aberto. Um opaco persistente do mesmo UID, inclusive um `sshd` novo que caia depois do corte temporal, pode segurar também agentes alheios indefinidamente. O brief aceita a proteção pelo vínculo e pelo `nao sei`. Ocorrência em SSH real [nao verificado]. `x_brief.md:20`, `x_brief.md:22`, `bin/disjuntor.py:565`, `bin/disjuntor.py:581`, `bin/disjuntor.py:599`, `bin/disjuntor.py:617`, `bin/disjuntor.py:679`.
-
-**FILA**
-
-1. **Prazo.** O PreToolUse reavalia por agente a cada 60 s, sob a trava do estado. Só varre no limiar do disparo e com saídas registradas. Repete só os PIDs opacos, com 150 ms de espera programada e sem teto para o trabalho total. Mediana comum 82,1 → 83,3 ms. Maior varredura medida 169,7 ms. Prazo efetivo e estouro [nao verificado]. `bin/disjuntor.py:150`, `bin/disjuntor.py:396`, `bin/disjuntor.py:604`, `bin/disjuntor.py:667`, `bin/disjuntor.py:698`, `.claude/settings.json:68`, `x_duracao.txt:4`, `x_taxa.txt:3`.
-2. **Mutantes.** O sem-filho caiu pelas duas bordas (`rc=3`). O de qualquer agente tem controle pertinente, mas `rc=4` também pode vir de opacidade. O de citação altera junto o corte para `ini`, o que já torna elegível o opaco da própria prova. O segundo controle sobrescreve `rc=3` com `rc=4`, e a repetição depende do momento em que nasce o opaco alheio. `x_mutantes.txt:6`, `x_mutantes.txt:8`, `bin/tests/test_disjuntor.sh:370`, `bin/tests/test_disjuntor.sh:381`, `bin/tests/test_disjuntor.sh:387`, `bin/tests/test_disjuntor.sh:393`, `bin/tests/test_disjuntor.sh:2165`.
-3. **Docstring.** O corte descrito como hora do primeiro lançamento pode vir da primeira linha datada, com um segundo de folga. A afirmação de que todo processo em saída fica ilegível está [nao verificado]. `bin/disjuntor.py:560`, `bin/disjuntor.py:594`, `bin/disjuntor.py:599`, `bin/disjuntor.py:658`.
-
-_3474 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3475 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
