@@ -9499,6 +9499,9 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 19:45 colhido FOLHA-ESTRATIFICA-1712-1845 estrat_2/r.rc (19:44 rc=0): saida 184 KB na sombra; leitura Codex le_estrat_2 monta a tabela por comp e decide rodada 3 ou fecho
 - 19:46 colhido RECALCULO-APAGA-APROVACAO verif_c4/r.rc (19:46 rc=0): bloqueia 1 fila 4: unico bloqueio e prova -- RED de C2-C4 contra o servico integral da base [nao verificado]; rodo red_base_c4 (base 10fead14d44a84174bd01fdeccc3b285d876542c, sem a cura inteira); triagem depois do RED
 - 19:47 colhido REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE laco_c6/r.rc (19:46 rc=0): DECIDIDO PELA LEI L-001/L-002/L-099: B (reduzir ao Esmeril como leitor; folha fora; geradora vencida ao admin) | contestavel; sem construtor ate medir o passivo (LACO-MEDE-IMPACTO); roteiro mede_b no Codex
+- 19:48 colhido BO-[nome]-DESTRAVA brief_c10/r.rc (19:48 rc=0): brief da opcao B conferido (escala/models.py:1380 defeito_folga_nao_definida e retrato_folha.py:1215 lavra conferidos); PUXADA BO-[nome]-DESTRAVA -> construtor c10 Codex sobre a main
+- 19:49 colhido FOLHA-ESTRATIFICA-1712-1845 le_estrat_2/r.rc (19:49 rc=0): rodada 2 uniao FP/FN 09 4/144, 10 11/11, 11 0/0, 12 0/4; pronto nao fecha; rodada 3 (predicado por dia e versao do ramo, hipotese jornada curta) no Codex
+- 19:51 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA volta_c9/r.rc (19:50 rc=0): volta verde; verificador c9 segue na cadeia
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -12225,6 +12228,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 19:49:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2dce2ac341 (125 car., na trilha privada)
 
 **17/12 19:17:10 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:b4cf136c7e (45 car., na trilha privada)
 

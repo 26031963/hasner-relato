@@ -6,10 +6,20 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 17/12/2026 19:47:24.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (25.9 MB). Acoes na janela: **480**.
+**Medido em 17/12/2026 19:50:47.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (26.0 MB). Acoes na janela: **490**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 19:49:52 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 bin/rc_sem_colher.py; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
+| 19:49:49 | Bash |  | `cd /home/ronald/saas-hasner; O=FOLHA-ESTRATIFICA-1712-1845; F=logs/$O; Q=$F/estrat_3; mkdir -p $Q; cp $F/estrat_2/x_1_aval.txt $Q/x_1_aval.txt; cp $F/estrat_2/roteiro.py $Q/x_2_roteiro_estrat2.py; cp $F/le_estrat_2/r.md $Q/x_3_leitura_estrat2.md; python3 - $F/estrat_2/saida.txt $Q/x_4_saida_estrat2_resumo.json <<'E' import json,sys out={} for l in open(sys.argv[1]): if l.startswith('{'): d=json.lo ...` |
+| 19:49:37 | Bash |  | `cd /home/ronald/saas-hasner; O=FOLHA-ESTRATIFICA-1712-1845; F=logs/$O; ls $F/estrat_2; wc -c $F/estrat_2/roteiro.py` |
+| 19:49:35 | Read |  | `/home/ronald/saas-hasner/logs/FOLHA-ESTRATIFICA-1712-1845/le_estrat_2/r.md` |
+| 19:49:34 | Bash |  | `cd /home/ronald/saas-hasner; Q=logs/FOLHA-ESTRATIFICA-1712-1845/le_estrat_2; cat $Q/r.rc; wc -c $Q/r.md; head -c 7000 $Q/r.md` |
+| 19:48:57 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 bin/rc_sem_colher.py; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
+| 19:48:52 | Bash |  | `cd /home/ronald/saas-hasner; O=BO-[nome]-DESTRAVA; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/constr.sh $O c10 $(git rev-parse HEAD); sleep 2; python3 $S/marca.py $O "colhido $O brief_c10/r.rc (19:48 rc=0): brief da opcao B conferido (escala/models.py:1380 defeito_folga_nao_definida e retrato_folha.py:1215 lavra conferidos); PUXADA $O -> construtor c10 Codex sobre a main" "- travada por: ...` |
+| 19:48:48 | Bash |  | `cd /home/ronald/saas-hasner; O=BO-[nome]-DESTRAVA; B=logs/$O; head -3 $B/construtor_c9/brief.md \| cut -c1-200; D=$B/construtor_c10; mkdir -p $D; { echo "PAPEL: construir"; echo "OBRA: $O (c10, opcao B do LACO)"; echo; awk '/^```markdown/{f=1;next} f&&/^```$/{exit} f' $B/brief_c10/r.md; } > $D/brief.md; wc -l $D/brief.md; tail -3 $D/brief.md \| cut -c1-120; cp $B/brief_c10/x_1_laco.md $D/x_1_laco.m ...` |
+| 19:48:43 | Bash |  | `cd /home/ronald/saas-hasner; sed -n 1378,1390p app/escala/models.py; sed -n 1213,1218p app/folha/retrato_folha.py; sed -n 1,30p /tmp/claude-1001/s/846293020352/scratchpad/constr.sh` |
+| 19:48:41 | Bash |  | `cd /home/ronald/saas-hasner; Q=logs/BO-[nome]-DESTRAVA/brief_c10; cat $Q/r.rc; wc -c $Q/r.md; head -c 9000 $Q/r.md` |
 | 19:47:13 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 bin/rc_sem_colher.py; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 19:47:09 | Bash |  | `cd /home/ronald/saas-hasner; O=REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE; R=logs/$O; Q=$R/mede_b; mkdir -p $Q; cp $R/laco_c6/r.md $Q/x_1_laco_c6.md; cp $R/DOSSIE/r.md $Q/x_2_dossie.md; ls logs/BO-[nome]-DESTRAVA/recorte_mede2/roteiro.py >/dev/null && head -60 logs/BO-[nome]-DESTRAVA/recorte_mede2/roteiro.py > $Q/x_3_molde_de_roteiro_sombra.py; cat > $Q/q.md <<'E' PAPEL: leitura. OBRA: REGUA-DO-PERIODO- ...` |
 | 19:46:55 | Bash |  | `cd /home/ronald/saas-hasner; sed -n 700,711p app/docs/CORTES.md \| cut -c1-300; sed -n 1551p app/docs/BACKLOG.md \| cut -c1-300` |
