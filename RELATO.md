@@ -9469,6 +9469,10 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 19:18 colhido ENTRADA-IGUAL-SAIDA-V2-1712-1915 r.rc (19:15 rc=0): conferencia verde, recibo gravado; construtor_e1 no ar
 - 19:18 mutantes por dia as 19:18 em mutantes_por_dia_1918.txt; 1/3b espera o pouso da SELOS n9 (volta refeita 19:18)
 - 19:19 colhido BO-[nome]-DESTRAVA laco_c9/r.rc (19:18 rc=0): DECIDIDO PELA LEI CLAUDE.md PRINCIPIO + MENOS-E-MAIS: B reduzir ao aviso por data do juiz cadastral; sai botao do Plano, resumo, entrega e contadores; acertos cadastrais a lista do DP; sonda e estrutura a fila do ESMERIL | contestavel; recorte_mede (gaveta existente na sombra) antes de qualquer construtor
+- 19:20 colhido PAUTA-09-TERCEIRO-LADO verif_b9/r.rc (19:19 rc=0): bloqueia 1 fila 3 (frase 'a grade soma' omite que folga fica fora e o teto diario; LEI-AKITA 8), triagem procedente; inteira_b9 nao rodou (rc=3); construtor_b10 no ar sobre b84f4f366 com a fila item 3
+- 19:20 colhido BO-ROTULO-TERCEIRO-VOCABULARIO volta_c7/r.rc (19:19 rc=0): volta verde; verif_c7 segue na cadeia
+- 19:22 colhido EC141-JORNADA-42H-1012-1110 construtor_cad3/r.rc (19:21 rc=0): achado 7 = as 7 falhas curadas na origem (regua_para le a aplicacao, E0 45, mypy por anotacao, MAPA regenerado), 7 mutantes; commit d8fbddd1b na copia 191039; volta_cad3 no ar
+- 19:23 colhido LASTRO-PARTE-2-FILA-OPUS recorte_c4/r.rc (19:23 rc=0): recorte verde (candidata + RED); volta e verificador seguem na cadeia
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
