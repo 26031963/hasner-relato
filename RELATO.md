@@ -8915,6 +8915,15 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 13:11 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO verif_c94/r.rc (13:10 rc=3): nao abriu, volta vermelha
 - 13:11 DESPACHO FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO: construtor c95 (14 vermelhos, causa antes da cura) -> Codex
 - 13:11 PUXADA FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c95 -> vaga livre
+- 13:13 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA verif_c6/r.rc (13:10 rc=0): bloqueia 2 (eram 3): o zero ignora vinculo ativo com fim preenchido; as duas fotos de folga usam relogios diferentes
+- 13:13 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA inteira_c6/r.rc (13:10 rc=3): nao rodou, verificador com bloqueio
+- 13:13 DESPACHO WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA: construtor c7 -> Codex
+- 13:13 PUXADA WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA construtor_c7 -> vaga livre
+- 13:13 colhido UI-SETAS-CLASSE construtor_s8/r.rc (13:11 rc=0): commit ade557c74, escopo reduzido; cadeia s8 no ar com 22 mutantes
+- 13:13 colhido REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE recorte_c2/r.rc (13:11 rc=0): candidata verde, 6 mutantes pegos; volta do meio na sequencia
+- 13:13 colhido BO-PILULA-DISSONANTE-FALLBACK construtor_c1/r.rc (13:12 rc=0): commit 042b0f56e, aviso de contagem indisponivel no lugar do numero errado
+- 13:13 colhido BO-PILULA-DISSONANTE-FALLBACK red_c1/r.rc (13:13 rc=71): a ACORDA armou sozinha, mas recusou a copia por sobra do arquivo de mensagem app/msg_construtor_c1.txt; tirado, cadeia c1 relancada com 5 mutantes
+- 13:13 colhido BO-[nome]-DESTRAVA recorte_c4/r.rc (13:13 rc=0): candidata verde, nenhum mutante vivo; volta do meio na sequencia
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
