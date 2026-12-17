@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 07:54** · publicado em **17/12/2026 07:56** (UTC-3)
+> Ultima resposta processada: **17/12/2026 08:03** · publicado em **17/12/2026 08:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 08:03 · sessao 83fd67abab0f · LASTRO-PARTE-2-FILA-OPUS · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar suíte, RED e mutantes, com verificação do Opus | onde: app/api/tests/test_diagnostico_escala.py:146
+
+O diff ficou nos quatro arquivos do brief. Os dois leitores usam `como_acendeu`. Dispensa e isenção saem com `bateu=false`, o motivo em `acendeu_por` e `marcou_as=null`. A frase do dia contabiliza as duas separadamente e as exclui de `Faltou`. O diagnóstico só procura uma marcação para sugerir **Corrigir tipo** quando `bateu=true`. [Dia do colaborador](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/ponto/services/dia_do_colab.py:40) · [Frase do dia](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/ponto/services/dia_do_colab.py:129) · [Diagnóstico](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/ponto/services/diagnostico_escala.py:163) · [Busca da marcação](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/ponto/services/diagnostico_escala.py:177)
+
+Os cinco testes têm relógio fixo. Com o ORM simulado em memória, os cinco falharam na base e passaram com a correção. A suíte Django com PostgreSQL ficou [nao verificado] pelo veto a banco nesta volta. [Testes do dia](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/api/tests/test_dia_do_colab.py:39) · [Testes do diagnóstico](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/api/tests/test_diagnostico_escala.py:27) · [Configuração da suíte](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/config/settings/ci.py:6) [nao verificado]
+
+| Teste | Motivo do RED na base | Mutantes detectados em memória | [nao verificado]
+|---|---|---|
+| [Dia com dispensa, batida comum e marco apagado](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/api/tests/test_dia_do_colab.py:137) | A dispensa sai com `bateu=true`. | Voltar `bateu` à `bool` do estado, esquecer a classificação ou a contagem da dispensa, pôr dispensa em `Faltou`, aceitar `luz` sem `acesa` lavrado ou copiá-la para `marcou_as`. |
+| [Dia com isenção e batida de outro tipo](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/api/tests/test_dia_do_colab.py:169) | A isenção sai com `bateu=true`. | Voltar `bateu` à `bool` do estado, esquecer a classificação ou a contagem da isenção, pôr isento em `Faltou` ou copiar a hora planejada para `marcou_as`. |
+| [Dia com batida às 00:00](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/api/tests/test_dia_do_colab.py:187) | Falta `acendeu_por`. | Descartar a luz `00:00`. |
+| [Diagnóstico com isenção e dispensa](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/api/tests/test_diagnostico_escala.py:146) | A isenção gera **Corrigir tipo** pela saída real das 17:00. | Voltar `bateu` à `bool` do estado, esquecer dispensa ou isenção, aceitar `luz` sem `acesa` lavrado ou copiar a hora planejada para `marcou_as`. |
+| [Diagnóstico com batida comum e batida às 00:00](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/api/tests/test_diagnostico_escala.py:167) | Falta `acendeu_por`. | Descartar a luz `00:00` ou retirar **Corrigir tipo** da batida real de tipo trocado. |
+
+Omitir `acendeu_por` também fez os cinco testes falharem em memória. As duas rotas entregam os campos ao copiloto, e a ficha inclui o dia em `hoje`. O censo fornecido também aponta `mensageria/nucleo/ferramentas.py:1062` como consumidor da API, com leitura direta [nao verificado]. [Rota do dia](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/api/views_mensageria.py:1993) · [Rota do diagnóstico](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/api/views_mensageria.py:2025) · [Ficha do copiloto](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/colaboradores/services/ficha.py:282)
 
 ## 17/12 07:54 · sessao 5a2deffaa4aa · FILA-LIVRE · leitura · origem=Code
 
@@ -904,16 +922,4 @@ RESUMO: bloqueia 2 | fila 4 | proximo: recuperar a navegação da lista e provar
 - **Mutante que falta prender:** retirar só `praca` de `_filtro_tipos`. O teste manda praça e posto compatíveis, então o posto sozinho ainda produz o resultado esperado. Um caso com praça e posto incompatíveis isolaria esse erro. Também falta prender a virada do dia local, pois os dois relógios congelados estão ao meio-dia, e testar o clique que conserva o estado dos demais grupos. `app/escala/views.py:90` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:43` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:100` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:267` · `app/escala/tests/test_escala_roster.py:13`.
 - O diff toca dois arquivos fora da lista do pedido para retirar entradas que os próprios selos exigem remover depois da cura. A sonda informa apenas **5 pessoas e 5 tipos** com contagem alterada. Identidades, direção das mudanças e motivo de cada delta [nao verificado]. A cópia não trouxe `.git` para confirmar o HEAD, e a verificação foi estática, sem rodar a suíte. `app/core/tests/test_selo_teste_sem_relogio.py:72` · `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:348` · `x_4_medida.txt` [nao verificado].
 
-## 17/12 06:32 · sessao 8bc1c4e6052f · ORFAOS-DOS-CENSOS-DE-HOST · construtor · origem=Code
-
-RESUMO: verde | proximo: certificação pelo Code e pelo opus verificador | onde: app/ponto/turnos.py:1882
-
-- Removi `contador_pk_multipla_reivindicacao` e `_dia_encerrado_puro`, com uma lápide de uma linha no sítio de cada função. A janela segue chamando `_dia_encerrado_motivo_puro`, e a medida do cutover segue em `sequencia_relogio_x_jornada`. `app/ponto/turnos.py:1882`, `app/ponto/turnos.py:2071`, `app/ponto/turnos.py:2139`, `app/ponto/turnos.py:2466`.
-- Retirei apenas a atribuição e as duas asserções do contador. As assinaturas continuam mostrando a mesma PK de saída nos dois turnos publicados. `app/ponto/tests/test_juiz_unico_eventos.py:303`.
-- Atualizei a docstring do C1 para citar `_dia_encerrado_motivo_puro`. `app/ponto/tests/test_c1_dias_encerrados.py:4`.
-
-**Busca de chamadores.** A busca estática em `app/` e `bin/` encontrou zero chamadores de produção por import direto ou com apelido, atributo, `getattr` literal ou referência textual. Antes da baixa, as referências eram dos testes e do histórico. Despacho por nome montado em runtime [nao verificado]. `app/ponto/tests/test_juiz_unico_eventos.py:307` (antes), `app/ponto/tests/test_c1_dias_encerrados.py:4` (antes), `app/docs/RELATO.md:2672`, `app/docs/RELATO-ARQUIVO.md:50336`, `bin/esmeril_comum.py:49`.
-
-**RED e mutante.** Os dois nomes apareciam nos dois censos antes da baixa e sumiram depois. O turno caiu de 6 para 4 órfãos e a célula de 8 para 6. O mutante restaurou em memória os dois `def` originais no lugar das lápides, mantendo as edições dos testes. Ambos os nomes reapareceram nos dois censos. A base do turno registra 3 órfãos. Suíte [nao verificado]. `bin/esmeril_turno_censo.py:302`, `bin/esmeril_celula_censo.py:194`, `bin/esmeril_turno_censo_de_hoje.txt:5`.
-
-_3641 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3642 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
