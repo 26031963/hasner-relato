@@ -8358,6 +8358,8 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 05:06 colhido ESMERIL-DA-FABRICA volta_s5/r.rc (05:05 rc=1): so o selo do wrapper, 357 s sozinho contra teto de 300
 - 05:06 PUXA ESMERIL-DA-FABRICA -> ACORDA-NA-PORTA-USO: a ACORDA ja divide esse selo em dois arquivos; pousa primeiro
 - 05:07 colhido O122-ETAPA-2 construtor_c1/r.rc (05:05 rc=0): c1 = f3afec085, diff conferido, 9 mutantes
+- 05:14 DESPACHO FILA-LIVRE: le_1712n (questionario reaberto, ancora, HJ-071, HJ-075, orfa por proximidade) -> Codex leitura
+- 05:15 colhido PREVISTO-ZERADO-SEM-GUARDA volta_c7/r.rc (05:15 rc=0): volta verde, verificador aberto
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
