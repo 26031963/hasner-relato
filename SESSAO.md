@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 17/12/2026 13:28:46.** Transcript: `530c6cd5-d770-4880-9e8f-3ea2c89410d1.jsonl` (4.7 MB). Acoes na janela: **68**.
+**Medido em 17/12/2026 13:34:16.** Transcript: `530c6cd5-d770-4880-9e8f-3ea2c89410d1.jsonl` (4.8 MB). Acoes na janela: **71**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 13:34:03 | Skill |  | `suite-e-pistas` |
+| 13:34:03 | Bash |  | `cd /home/ronald/saas-hasner; tail -4 logs/PAR-PELO-TURNO/recorte_f9/m11*.log \| cut -c1-300; ls logs/PAR-PELO-TURNO/recorte_f9/mutantes \| wc -l; ls logs/PAR-PELO-TURNO/recorte_f9/*.log \| wc -l; for p in pista3; do echo "== $p"; ssh $p estado 2>&1 </dev/null \| grep -v fim \| head; done; for o in UI-SETAS-CLASSE/recorte_s8 A4-HISTORICO-UMA-ESPERA/recorte_c2 DESLIGADO-PORTA-DO-CHAMADO/volta_k3 WIZ ...` |
+| 13:28:48 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date; u ...` |
 | 13:28:44 | Bash |  | `cd /home/ronald/saas-hasner; head -6 logs/FILA-LIVRE/PROXIMO.md \| cut -c1-700; ls -la --time-style=+%H:%M logs/FILA-LIVRE/{sonda_1712x,entrada_1712x,le_1712ac,sonda_1712ac} ; for f in logs/FILA-LIVRE/entrada_1712x/{q.md,r.md} logs/FILA-LIVRE/le_1712ac/{q.md,r.md}; do echo "#### $f"; head -c 3800 $f; done; head -3 logs/PREVISTO-ZERADO-SEM-GUARDA/PROXIMO.md \| cut -c1-400` |
 | 13:28:40 | Bash |  | `cd /home/ronald/saas-hasner; sed -i 's/,PERGUNTA-DUPLICATA-1110,EC141/,EC141/; s/NASCE-EM-ENTREGUE (0 elegiveis), /NASCE-EM-ENTREGUE (0 elegiveis), PERGUNTA-DUPLICATA-1110 (0 grupos repetidos), /' logs/ORDEM-VIVA-1712-1320/aplica.py; grep -c 'PERGUNTA-DUPLICATA' logs/ORDEM-VIVA-1712-1320/aplica.py ls -t logs/FILA-LIVRE \| head -5; head -c 2500 logs/FILA-LIVRE/sonda_1712x/q.md; echo; echo ==; head  ...` |
 | 13:28:33 | Bash |  | `cd /home/ronald/saas-hasner; echo "== briefs sem construtor rodado"; for b in $(ls -t logs/*/construtor_*/brief.md \| head -60); do d=$(dirname $b); [ -e $d/r.rc ] \|\| [ -e $d/codex.out ] \|\| echo "$(date -r $b +%d/%m_%H:%M) $d $(grep -c '@BASE@' $b)"; done echo "== proximos sem trava viva"; for i in INTERVALO-PRE-ASSINALADO-CONTRATO MOTOR-LE-O-TURNO COMPETENCIA-PAGA-UM-JUIZ VAO-DA-JORNADA-JUIZ  ...` |
