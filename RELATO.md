@@ -1,4 +1,4 @@
-PAREI: censo-SELOS-DE-HOST-VERMELHOS-NO-MAIN | espera Codex
+PAREI: censo-SELOS-DE-HOST-VERMELHOS-NO-MAIN | espera Codex -- RESPONDIDA por verif_n2 16:03 (bloqueia 4; construtor n3 no ar 16:05)
 
 RESPONDIDA por brief com arquivo:linha (15:24, construtor aceito na vaga): PAREI: censo-BO-ROTULO-TERCEIRO-VOCABULARIO | espera Codex
 
@@ -9211,6 +9211,7 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 16:05 superado RECALCULO-APAGA-APROVACAO verif_c1/r.rc (16:02 rc=3): nao abriu, volta vermelha
 - 16:05 superado RECALCULO-APAGA-APROVACAO inteira_c1/r.rc (16:02 rc=3): nao rodou, volta vermelha
 - 16:05 DESPACHO RECALCULO-APAGA-APROVACAO: c2 -> Codex construtor; os 27 vermelhos apontam para dubles do mensal sem pk em quatro arquivos de teste, producao nao muda
+- 16:06 PUXA ESMERIL-DA-FABRICA -> SELOS-DE-HOST-VERMELHOS-NO-MAIN: as fatias 1 e 3b so fecham a volta com a jaula dos selos curada
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
