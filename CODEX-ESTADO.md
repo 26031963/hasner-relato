@@ -1,7 +1,186 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 04:42** · publicado em **17/12/2026 04:43** (UTC-3)
+> Ultima resposta processada: **17/12/2026 04:50** · publicado em **17/12/2026 04:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 04:50 · sessao 53234c55bdaf · UI-PILULA-HE-CENTRAL-COMPETENCIA-EM-FECHAMENTO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar a suíte e os mutantes, depois Opus verificar | onde: app/ponto/services/gestao_he.py:477
+
+- `app/ponto/services/gestao_he.py` consulta o K6 pela corrente. A anterior usa o veredito que o seletor já obteve. `app/ponto/services/gestao_he.py:475` `app/ponto/services/he_pendente_lavrado.py:342`
+- `app/templates/chamados/painel_gestao.html` exibe o link genérico quando o contador respondeu e a lista de atalhos está vazia. Com `he_central = None`, o quadro fica sem atalho de HE. `app/templates/chamados/painel_gestao.html:108` `app/templates/chamados/painel_gestao.html:114` `app/chamados/views.py:767`
+- `app/chamados/tests/test_atalho_he_na_central.py` cobre a falha do contador para `staff`, mede SQL por tabela com uma e duas empresas e atualiza o selo da anterior para exigir uma única chamada ao K6. `app/chamados/tests/test_atalho_he_na_central.py:190` `app/chamados/tests/test_atalho_he_na_central.py:263` `app/chamados/tests/test_atalho_he_na_central.py:275`
+
+**Mensagens dos REDs**
+
+- Seleção da anterior — `1 != 2 : a anterior deve passar pelo K6 apenas na seleção`. Falhou na base, passou com a correção e voltou a falhar com o mutante em memória. Os 12 casos estruturais e de recortes passaram na execução isolada. `app/chamados/tests/test_atalho_he_na_central.py:66` `app/chamados/tests/test_atalho_he_na_central.py:197`
+- Teto SQL — `o teto SQL por empresa é fixo (K6, fotos, decisões)`. Por empresa, as triplas esperadas são `(2, 2, 2)` sem registro, `(3, 1, 1)` com a corrente entregue e `(4, 1, 1)` com a corrente entregue e registro revogado na anterior. O mutante deve acrescentar respectivamente 1, 1 e 2 SQL do K6 por empresa. `app/chamados/tests/test_atalho_he_na_central.py:288` `app/folha/export.py:700` `app/folha/models.py:203` [nao verificado]
+- Falha do contador — `a Central deve ocultar os atalhos de HE se o contador falhar`. O teste exige HTTP 200 e lista de links vazia. O mutante deve produzir o link genérico. `app/chamados/tests/test_atalho_he_na_central.py:254` `app/chamados/tests/test_atalho_he_na_central.py:263` [nao verificado]
+
+**Mutante que repete a pergunta pela anterior** `app/ponto/services/gestao_he.py:477`
+
+```diff
+--- a/app/ponto/services/gestao_he.py
++++ b/app/ponto/services/gestao_he.py
+@@ -475,5 +475,4 @@
+         for indice, (mes, ano) in enumerate(L.competencias_a_lavrar(empresa, hoje)):
+-            # O lavrador já consulta o K6 pela anterior.
+-            if indice == 0 and competencia_entregue(empresa.pk, mes, ano):
++            if competencia_entregue(empresa.pk, mes, ano):
+                 continue
+             chave = (ano, mes)
+```
+
+**Mutante que publica o link quando o contador falha** `app/templates/chamados/painel_gestao.html:114`
+
+```diff
+--- a/app/templates/chamados/painel_gestao.html
++++ b/app/templates/chamados/painel_gestao.html
+@@ -113,7 +113,5 @@
+       {% empty %}
+-        {% if he_central is not None %}
+-        <a href="{% url 'ponto:gestao_he' %}" class="card-filtro hx-stat hx-stat-fx"
+-           style="display:inline-flex;align-items:center;gap:5px;border-radius:999px;background:#ffedd5;border:1px solid #fed7aa;color:#c2410c;text-decoration:none;">
+-          <svg width="12" height="12"><use href="#icon-clock"/></svg> Gestão de HE</a>
+-        {% endif %}
++      <a href="{% url 'ponto:gestao_he' %}" class="card-filtro hx-stat hx-stat-fx"
++         style="display:inline-flex;align-items:center;gap:5px;border-radius:999px;background:#ffedd5;border:1px solid #fed7aa;color:#c2410c;text-decoration:none;">
++        <svg width="12" height="12"><use href="#icon-clock"/></svg> Gestão de HE</a>
+       {% endfor %}
+```
+
+SQL real, resposta HTTP, Chromium, suíte completa e comportamento em produção [nao verificado]. [nao verificado]
+
+## 17/12 04:48 · sessao 7728d84b3903 · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar o recorte com PostgreSQL e aplicar o mutante do savepoint | onde: chamados/fcm_utils.py:93
+
+**Arquivos alterados**
+
+- Corrigi somente as nove coordenadas do censo C12. Comparei cada chamada com a revisão que registrou as linhas antigas. A função, a chamada e os argumentos coincidem nos nove casos. [e4b_c12_ast.py](/home/ronald/wt-codex-desligado-porta-do-chamado-044318/app/chamados/tests/e4b_c12_ast.py:20)
+- Removi o import sem uso de `PerguntaDisputa`. [test_emissao_reata_orfa.py](/home/ronald/wt-codex-desligado-porta-do-chamado-044318/app/chamados/tests/test_emissao_reata_orfa.py:13)
+- Reescrevi o teste do outbox. Após capturar a falha do evento, ele exige que o chamado esteja ausente, que a transação siga utilizável e que a célula gravada pelo chamador ainda exista. [test_c20_juiz3_outbox.py](/home/ronald/wt-codex-desligado-porta-do-chamado-044318/app/chamados/tests/test_c20_juiz3_outbox.py:131) [nao verificado]
+- Escolhi a leitura interna compartilhada. A função pública e o memo usam o mesmo leitor privado do registro, com a mesma quantidade de leituras. A lista do selo continua restrita a `chamados/juizes.py`. [trava_do_colaborador.py](/home/ronald/wt-codex-desligado-porta-do-chamado-044318/app/chamados/services/trava_do_colaborador.py:65) · [test_estampa_nao_decide.py](/home/ronald/wt-codex-desligado-porta-do-chamado-044318/app/chamados/tests/test_estampa_nao_decide.py:151)
+
+**RED e execução**
+
+- **Outbox.** Remover `@transaction.atomic` de `criar` deve fazer falhar a asserção de chamado ausente. Trocar por `@transaction.atomic(savepoint=False)` deve fazer falhar a asserção de que a transação do chamador segue limpa. Ambas as mordidas ficam [nao verificado] no PostgreSQL. [models.py](/home/ronald/wt-codex-desligado-porta-do-chamado-044318/app/chamados/models.py:1168) · [test_c20_juiz3_outbox.py](/home/ronald/wt-codex-desligado-porta-do-chamado-044318/app/chamados/tests/test_c20_juiz3_outbox.py:140)
+- **Estampa.** Trocar `_aquisicoes_registradas()` por `estampa_das_travas()` em qualquer um dos dois pontos do memo fez o censo falhar por asserção. Executei cada mutante em memória, isoladamente. [Primeira chamada](/home/ronald/wt-codex-desligado-porta-do-chamado-044318/app/chamados/services/trava_do_colaborador.py:122) · [Segunda chamada](/home/ronald/wt-codex-desligado-porta-do-chamado-044318/app/chamados/services/trava_do_colaborador.py:135) · [Asserção do selo](/home/ronald/wt-codex-desligado-porta-do-chamado-044318/app/chamados/tests/test_estampa_nao_decide.py:151) [nao verificado]
+- **Sem banco.** Passaram 16 testes do C12 e os cinco testes AST da estampa executados sem Django. A checagem AST confirmou a remoção do import morto. O Ruff integral e o recorte com PostgreSQL ficam [nao verificado]. [C12](/home/ronald/wt-codex-desligado-porta-do-chamado-044318/app/chamados/tests/test_e4b_c12_selo.py:22) · [Identidade C12](/home/ronald/wt-codex-desligado-porta-do-chamado-044318/app/chamados/tests/test_e4b_c12_base_sitio_mudou.py:54) · [Estampa](/home/ronald/wt-codex-desligado-porta-do-chamado-044318/app/chamados/tests/test_estampa_nao_decide.py:121) · [Ruff](/home/ronald/wt-codex-desligado-porta-do-chamado-044318/app/core/tests/test_contract_esmeril.py:22) [nao verificado]
+
+**Memo de donos.** Sim. A emissão atômica carrega o dono no memo antes do push. Se o FCM rejeitar o token como inválido, o próprio ato atualiza os campos de token por `QuerySet.update()`. A instância no memo ainda guarda os valores anteriores. A ocorrência em produção fica [nao verificado]. [Escopo atômico](/home/ronald/wt-codex-desligado-porta-do-chamado-044318/app/chamados/services/disputa_emissao.py:684) · [Leitura antes do push](/home/ronald/wt-codex-desligado-porta-do-chamado-044318/app/chamados/services/disputa_emissao.py:724) · [Instância no memo](/home/ronald/wt-codex-desligado-porta-do-chamado-044318/app/chamados/services/trava_do_colaborador.py:126) · [Limpeza do token](/home/ronald/wt-codex-desligado-porta-do-chamado-044318/app/chamados/fcm_utils.py:93) · [Campos gravados](/home/ronald/wt-codex-desligado-porta-do-chamado-044318/app/colaboradores/fcm.py:61) · [Escrita em lote](/home/ronald/wt-codex-desligado-porta-do-chamado-044318/app/colaboradores/services/colaborador.py:173) [nao verificado]
+
+## 17/12 04:46 · sessao 6041fb77cfe7 · UI-PILULA-HE-CENTRAL-COMPETENCIA-EM-FECHAMENTO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 3 | proximo: cumprir o teto de consultas e corrigir o atalho quando o contador falha | onde: app/ponto/services/gestao_he.py:475
+
+## BLOQUEIA
+
+1. **A c2 aumenta as consultas.** No painel completo e no índice, antes eram 1 SQL para empresas, 1 foto por empresa e 1 consulta de decisões por foto com colaboradores. Agora são 1 para empresas, 2 chamadas K6 por empresa mais uma se a anterior passar na seleção, 1 foto por tripla aprovada e 1 consulta de decisões por foto com colaboradores. Cada K6 custa 1 SQL sem registro ou 2 com registro. Com ambas as competências sem entrega, são **+4 a +8 SQL por empresa**, **+16 a +32** nas quatro da sonda. O parcial HTMX faz 0 SQL de HE. Totais integrais e latência [nao verificado]. `x_6_pedido_c2.md:21` `x_7_laudo_c1.md:12` `app/chamados/views.py:743` `app/chamados/views.py:763` `app/relatorios/views.py:49` `app/ponto/services/he_pendente_lavrado.py:311` `app/ponto/services/he_pendente_lavrado.py:342` `app/ponto/services/gestao_he.py:92` `app/ponto/services/gestao_he.py:475` `app/folha/export.py:700` `app/folha/models.py:203` `x_3_medida.txt:3`
+2. **A falha do contador agora pode publicar um atalho que dá 404.** Um `staff` sem `ver_folha` nem `autorizar_he` entra no painel. Se o contador falha, a view publica `None`. O template antigo ocultava o atalho nesse caso. O `{% empty %}` novo publica o link genérico e o destino recusa esse perfil. A diferença de permissões já existia nas cargas bem-sucedidas. `x_1_diff.txt` [nao verificado quanto à linha do anexo] `app/chamados/views.py:37` `app/chamados/views.py:764` `app/templates/chamados/painel_gestao.html:108` `app/ponto/views.py:923`
+
+## FILA
+
+1. A derivação paralela é anterior ao diff. A Central conta chave ausente com `get(...) is None`; a Gestão resolve `estado_do_dia` e soma `sem_decisao`. As duas leem o mesmo mapa de vigentes. A c2 reutiliza o seletor e o K6 e resolve uma data local por carga. `app/ponto/services/gestao_he.py:92` `app/ponto/services/gestao_he.py:98` `app/ponto/services/gestao_he.py:302` `app/ponto/services/gestao_he.py:468` `app/ponto/services/gestao_he.py:493`
+2. Os substitutos preservam as guardas de decisão viva, ausência por empresa e cor no Chromium. O teste do travessão confere o `href` e o título. Falta seguir esse link no próprio teste e cobrir reemissão após invalidação na UI. `app/chamados/tests/test_atalho_he_na_central.py:260` `app/chamados/tests/test_atalho_he_na_central.py:282` `app/chamados/tests/test_atalho_he_na_central.py:375` `app/ponto/tests/test_tela_gestao_he_filtros.py:349`
+3. **Limite de ano do destino.** Com relógio em 22/12/2101 e corte 21, uma pílula da anterior `12/2101` abre `12/2102`: o mês passa e `ano_ou` troca o ano pelo da corrente. A virada `12/2026 → 01/2027` está coberta no serviço. `app/ponto/janelas.py:36` `app/ponto/views.py:937` `app/core/sanitiza.py:34` `app/chamados/tests/test_atalho_he_na_central.py:201`
+
+## Contrato e laudo c1
+
+- **Dicionário.** `pendentes_na_central` escreve tudo. A Central lê `atalhos[].empresa/mes/ano` no link, `rotulo/nome/pendentes` no texto e título, e `mostrar_empresa` na legenda. Relatórios lê `pendentes` no selo, `recortes[].rotulo/pendentes` nas linhas, `sem_retrato` no aviso e `tem_retrato/todas_entregues` no vazio. A busca na cópia encontrou essas duas views, os templates e os testes como consumidores. A remoção de `competencias` segue a decisão c2 para chaves sem leitor de produção. Outros consumidores em execução [nao verificado]. `app/ponto/services/gestao_he.py:494` `app/ponto/services/gestao_he.py:506` `app/chamados/views.py:763` `app/templates/chamados/painel_gestao.html:108` `app/relatorios/views.py:49` `app/templates/relatorios/index.html:117` `x_6_pedido_c2.md:15`
+- **Foto.** O lote apura e grava `data_ini/data_ref`, `colabs[].colab` e `dias[].data`; a relavra individual pode atualizar as linhas. Central e Gestão leem a foto da mesma empresa e janela, usam o dia da jornada do Espelho e consultam decisão vigente por colaborador × dia, com ambas as pontas inclusivas. Os totais e estados congelados da foto ficam fora dessa conta. `app/ponto/services/he_pendente_lavrado.py:74` `app/ponto/services/he_pendente_lavrado.py:96` `app/ponto/services/he_pendente_lavrado.py:179` `app/ponto/services/he_pendente_lavrado.py:223` `app/ponto/services/he_pendente_lavrado.py:285` `app/ponto/services/he_pendente_lavrado.py:311` `app/ponto/services/espelho.py:356` `app/ponto/services/gestao_he.py:92` `app/ponto/services/gestao_he.py:267` `app/ponto/services/gestao_he.py:487`
+- **C1.1 resolvido no cenário do laudo.** Em 22/11, A com corte 21 e B com corte 25 abrem novembro com `1` cada. Uma decisão entre a foto e a carga é descontada nos dois lados. Se a decisão entrar depois de renderizar o painel, o `1` já exibido pode abrir `0`. B sem foto recebe `—` no próprio link e o destino mostra “Nada lavrado”. `app/chamados/tests/test_atalho_he_na_central.py:260` `app/chamados/tests/test_atalho_he_na_central.py:282` `app/chamados/tests/test_atalho_he_na_central.py:325` `app/ponto/views.py:943` `app/templates/ponto/gestao_he.html:42`
+- **C1.2 e C1.3 resolvidos nos casos do laudo.** Relatórios limita o zero aos retratos ainda não entregues e mantém um link. Sem recortes, o `staff` com `ver_folha` tem o link genérico e abre a corrente entregue com o dia lavrado. O dia deixa de contar na Central e em Relatórios, e segue na Gestão e no PDF pela seleção de empresa, mês e ano. O título agora diz “sem decisão”. `app/templates/relatorios/index.html:113` `app/templates/relatorios/index.html:124` `app/templates/chamados/painel_gestao.html:110` `app/chamados/tests/test_atalho_he_na_central.py:354` `app/ponto/views.py:808` `app/ponto/views.py:938`
+- **Bordas.** Em 22/11, corte 21 abre dezembro e corte 25 mantém novembro. Inativas ficam fora. A corrente sem entrega admite um zero quando todas as suas fotos estão presentes e zeradas. A anterior zerada e completa some. TXT vigente exclui a tripla, invalidação sem substituta volta a torná-la elegível e reemissão vigente a exclui de novo. `FechamentoMensal` aberto deixa a fila igual. `app/ponto/janelas.py:36` `app/colaboradores/queries.py:78` `app/ponto/services/gestao_he.py:475` `app/ponto/services/gestao_he.py:501` `app/folha/export.py:700` `app/folha/models.py:174` `app/ponto/tests/test_tela_gestao_he_filtros.py:345`
+
+O anexo registra 2.100 testes verdes e cinco mutantes rejeitados. Hash Git da cópia, reexecução, patches exatos dos mutantes e números renderizados em produção [nao verificado]. `x_5_red.txt:1` [nao verificado]
+
+## 17/12 04:45 · sessao 43d4da08b9ee · FILA-LIVRE · leitura · origem=Code
+
+RESUMO: achado | proximo: abrir o contador de correntes vazias e rodar a sonda dos casos sem medida | onde: bin/encadeado.sh:43
+
+Os números da primeira coluna são os do anexo. As provas usam as linhas da cópia, que têm deslocamentos. Por exemplo, PAUTA-09-TERCEIRO-LADO está em `app/docs/BACKLOG.md:3331`. Usei o diretório indicado para a leitura. A confirmação independente do hash, o estado atual da produção e a execução da sonda ficam [nao verificado].
+
+## Triagem
+
+| Linha | Cabe? | Prova | Destino |
+|---|---|---|---|
+| 2605 RESPOSTAS | parte | Corte pousado. O teto está no wrapper e o vigia consulta vínculo do dia. `bin/codex_pergunta.sh:147`, `app/ponto/management/commands/tripwire_celulas.py:81`, `app/docs/BACKLOG.md:2604` | fechar o pacote. Os 4 vínculos do dado vão para cadastro |
+| 2608 RELAVRA-10 | não | O lote da comp. 11 registrou 8 mudanças e a prova posterior deu 10/10 sem movimento. A porta é `recalcular_fechamento_mes`. `app/docs/BACKLOG.md:2607`, `app/ponto/services/fechamento.py:627` | fechar |
+| 2612 FOLHA-ONLINE | sim | O evento invalida o fechamento e o TXT lê números já gravados. FOLHA e PAR cruzam `export.py`. `app/ponto/services/fechamento.py:1963`, `app/folha/export.py:802`, `app/docs/RELATO.md:4318`, `app/docs/RELATO.md:5172` | espera PAR-PELO-TURNO e a própria FOLHA-ONLINE |
+| 2613 FERIADO-TESTE | não | O teste congela a data do caso. `app/ponto/tests/test_reavaliar_feriado_pelo_juiz.py:27`, `app/docs/BACKLOG.md:2612` | fechar |
+| 2615 TOLERÂNCIA E NÚCLEO | não | O corte foi substituído pelo BLOCO-1012-1942. A sequência vigente põe TOLERÂNCIA depois de PAR, no motor e na porta do TXT. `app/docs/BACKLOG.md:2614`, `app/docs/BACKLOG.md:2615`, `app/docs/BACKLOG.md:3352` | fechar a linha substituída |
+| 2617 ACORDA MÃO ÚNICA | parte | O executor encadeia os passos mecânicos configurados. O saldo entrou na 3b da ESMERIL, conforme o corte do anexo. `bin/acorda.py:85`, `app/docs/BACKLOG.md:2616`, `app/docs/BACKLOG.md:3359` | espera ESMERIL-3B e a sequência da ACORDA |
+| 2642 BUG-PAR-163 | não | A validação aplica a guarda de declarado × gravado e o cartão consulta o mesmo estado. A linha foi absorvida pela BUG-PAR-VOLTA-AGORA. `app/chamados/services/validacao.py:786`, `app/templates/chamados/partials/_pergunta_card.html:51`, `app/docs/BACKLOG.md:2641` | fechar |
+| 2648 PAR RELÂMPAGO | não | O detector aposentou `--retratar` e C​RONS declara o caminho de lista. O crontab efetivamente instalado fica [nao verificado]. `app/ponto/management/commands/detectar_par_relampago.py:215`, `app/config/crons.py:656`, `app/docs/BACKLOG.md:2647` | fechar |
+| 2649 O168 | não | O gate do pai consulta `pode_executar_csf`. `app/chamados/models.py:714`, `app/chamados/models.py:731`, `app/ponto/supra_juiz.py:777`, `app/docs/CORTES.md:531` | fechar |
+| 2663 PROGRAMA-ATESTADOS | parte | Histórico e identificação de HEIC existem. O programa foi registrado com fases e lançamento explícito. `app/ponto/views.py:3091`, `app/ponto/services/ausencia.py:827`, `app/docs/BACKLOG.md:2662` | espera aval `LANCA PROGRAMA-ATESTADOS-O30` |
+| 2680 SONDA3 | parte | Há leitores distintos para perfil, transição e regularização. O recorte histórico da sonda não veio no dado. `app/chamados/models.py:132`, `app/chamados/models.py:1319`, `app/docs/BACKLOG.md:2679` | sonda |
+| 2682 PERGUNTA DUPLICATA | não | Os índices condicionais cobrem as famílias declaradas. O dado registra zero grupos repetidos. `app/chamados/models.py:4288`, `app/docs/BACKLOG.md:2681` | fechar |
+| 2687 APP MENSAGENS | parte | Já há fio web e API. MSG-1 continua ordenada depois de E4C D05 e RAIZ F1. `app/chamados/views.py:560`, `app/api/views.py:2068`, `app/docs/BACKLOG.md:2686` | espera E4C D05 e RAIZ F1 |
+| 2689 MODO VALIDADOR | não | Virada registrada e roteiro presente. `app/docs/BACKLOG.md:2688`, `app/docs/MODO-CHAT-CODEX.md:1` | fechar |
+| 2714 ADMIN FECHA SEM MOTIVO | parte | A C7 exige motivo na disputa. O POST genérico de chamado ainda aceita branco numa transição terminal permitida. `app/chamados/models.py:2343`, `app/chamados/services/acoes_chamado.py:295`, `app/chamados/services/acoes_chamado.py:322`, `app/docs/BACKLOG.md:1693` | fechar com validação na origem do POST |
+| 2715 BRIEF COM PROCEDÊNCIA | não | Absorvida pela AUDITORIA-DE-TRAVAS-2111. `app/docs/BACKLOG.md:2714`, `app/docs/BACKLOG.md:2055` | fechar |
+| 2731 PLACAR PNA POR DONO | sim | O placar ainda agrega causas. O corte retirou a linha, sem mexida. `bin/placar_code.sh:319`, `app/chamados/services/pergunta_no_app.py:221`, `app/docs/BACKLOG.md:2730` | fechar por corte |
+| 2734 REVERTER SEM TRAVA | parte | A leitura antecede o `atomic`. O `UPDATE` dentro dele é condicionado. A medida do dado encontrou zero VOLTAs. `app/ponto/portas/celula.py:918`, `app/ponto/portas/celula.py:942`, `app/docs/BACKLOG.md:2733` | fechar até a primeira VOLTA |
+| 2748 JANELA POR EMPRESA | sim | O comando chama `janela_atual` sem empresa. A diferença medida foi zero omitidos e zero excedentes. `app/chamados/management/commands/disparar_perguntas_competencia.py:91`, `app/ponto/janelas.py:62`, `app/docs/BACKLOG.md:2747` | fechar pela medida |
+| 2754 PAUTA POR PREFIXO | sim | A identidade ainda depende de prefixo e corte de texto. A conciliação encerrou a linha. `app/core/management/commands/alarme_esteira.py:13`, `app/core/management/commands/alarme_esteira.py:56`, `app/docs/BACKLOG.md:2753` | fechar por corte |
+| 2760 BUG-PAR ESTADO | não | A espera pelo par é derivada. O estado gravado proposto foi superado. `app/chamados/services/materializacao.py:962`, `app/docs/BACKLOG.md:2759` | fechar |
+| 2776 G6 PÁGINA | parte | As listas carregam a página e o painel restaura o filtro nessa navegação. Existe refresh condicional. Efeito desse refresh em clique [nao verificado]. `app/templates/chamados/partials/_lista_chamados.html:2`, `app/templates/chamados/partials/_lista_chamados.html:164`, `app/templates/chamados/painel_gestao.html:659`, `app/docs/BACKLOG.md:2775` | fechar por corte |
+| 2792 G3G4 RESÍDUO | parte | A conciliação encerrou a linha e um caso já pertencia ao FIO-LE-O-JUIZ. Os outros três na cópia atual [nao verificado]. `app/docs/BACKLOG.md:2790` | fechar por corte |
+| 2808 SW RESPOND UNDEFINED | não | O fallback sem cache devolve `Response.error()`. A batida real de PWA continua [nao verificado]. `app/static/sw.js:29`, `app/docs/BACKLOG.md:2806` | fechar |
+| 2831 TIPO LÂMPADA | sim | O escritor ainda serializa o instante sem fuso. TIPO-DNA-9-CHAVES absorveu o item. `app/ponto/management/commands/gerar_celulas.py:68`, `app/docs/BACKLOG.md:2835` | fechar a duplicata |
+| 2844 TIPO CONTRACT | parte | O leitor ainda tem caminhos de legado. A função de censo nomeada no registro e o zero na frota ficam [nao verificado]. `app/escala/services/leitor_celula.py:522`, `app/docs/BACKLOG.md:2842` | espera EXPAND, zero no contador e corte aplicável |
+| 2869 ESPELHO HE RÓTULO | não | O espelho já lê a decisão vigente na montagem dos itens. `app/ponto/services/espelho.py:943`, `app/docs/BACKLOG.md:2867` | fechar |
+| 2891 ESCOPO POR BASE | sim | Cobertura e KPIs ainda leem postos diretamente. O juiz de visibilidade já é chamado por outro caminho. `app/core/views.py:349`, `app/core/views.py:644`, `app/core/views.py:828`, `app/docs/BACKLOG.md:2889` | espera ACORDA fatia 2 pelo corte |
+| 2944 SMOKE PRAZO | não | O teste já distingue prazo de criação e execução, com o caso de prazo vencido. `app/core/tests/test_smoke_feriado_chromium_encerramento.py:65`, `app/core/tests/test_smoke_feriado_chromium_encerramento.py:100` | fechar |
+| 3012 TELA-40 | não | É cartão de smoke do total do holerite. Resultado do clique [nao verificado]. `app/templates/holerite/confirmacao.html:17` | fechar como obra |
+| 3014 TELA-42 | não | É cartão de smoke da prontidão. Resultado do clique [nao verificado]. `app/templates/ponto/_fech_linha.html:5` | fechar como obra |
+| 3015 TELA-43 | não | É cartão de smoke da linha de fechamento. Resultado do clique [nao verificado]. `app/templates/ponto/_fech_linha.html:2` | fechar como obra |
+| 3040 TELA-68 | não | É cartão de smoke do painel de vínculo. Resultado do clique [nao verificado]. `app/templates/colaboradores/partials/painel_vinculo.html:34` | fechar como obra |
+| 3042 TELA-70 | não | É cartão de smoke da duração da ausência. Resultado do clique [nao verificado]. `app/templates/ponto/ausencias.html:162` | fechar como obra |
+| 3089 TELA-117 | não | É cartão de smoke do número de dias do plano. Resultado do clique [nao verificado]. `app/templates/escala/plano_folgas.html:272` | fechar como obra |
+| 3288 ÓRFÃOS L-111 | parte | `montar_semanas` e `resumo_escala` têm chamador. `marco_da_competencia` é o saldo a conferir antes da remoção. `app/ponto/views.py:202`, `app/ponto/services/fechamento.py:1862`, `app/docs/BACKLOG.md:3286` | espera próximo marco de fechamento |
+| 3289 PAREI DE SUBPARTE | sim | O hook ainda testa a célula inteira. O rótulo `RETIDO no !` resolveu o caso registrado. `bin/hook_stop_fila1.py:103`, `bin/hook_stop_fila1.py:179`, `app/docs/BACKLOG.md:3287` | espera corte para mudar o contrato do hook |
+| 3290 CORRENTE DAS 07h | parte | A grade atual mudou os horários citados. Elo `ENC` espera carimbo, enquanto os horários fixos remanescentes ainda dependem de duração. Colisão atual [nao verificado]. `app/config/crons.py:42`, `app/config/crons.py:717`, `app/config/crons.py:803`, `app/docs/BACKLOG.md:3288` | espera corte de desenho da grade |
+| 3292 O261-b | sim | O juiz ainda absolve `chamado_encerrado` fora da janela. O dado traz 3.923 perguntas, 413 colabs, 2.319 na comp. 09 e 1.444 na 08. Dias distintos [nao verificado]. `app/chamados/juizes.py:756`, `app/chamados/juizes.py:789`, `app/docs/BACKLOG.md:3290` | espera complemento O261/C7 e `!` para tocar acervo exportado |
+| 3295 PASSADO EM ABERTO | parte | O calendário expõe o veredito por dia. A igualdade de predicado, universo e foto entre 1.170 e 16 segue [nao verificado]. `app/colaboradores/services/calendario.py:290`, `app/colaboradores/services/calendario.py:836`, `app/docs/BACKLOG.md:3293` | sonda em duas árvores na mesma sombra |
+| 3297 MOTOR TURNO ABERTO | parte | O motor e o teste atual já têm guarda de crédito sem par reconhecido. O replay do único dia-colab do dado segue [nao verificado]. `app/ponto/motor_calculo_v2.py:2780`, `app/ponto/tests/test_bob_dia_pago_se_contradiz.py:183`, `app/docs/BACKLOG.md:3295` | espera PAR-PELO-TURNO, arquivo comum `app/ponto/motor_calculo_v2.py`, e `!` do motor |
+| 3299 VALIDADA × ESPELHO | parte | Há derivador e comparador declarado × gravado. O dado não identifica a pergunta para provar a cadeia daquele caso. `app/chamados/juizes.py:372`, `app/chamados/services/materializacao.py:824`, `app/docs/BACKLOG.md:3297` | sonda da classe, complemento O261/O306 |
+| 3300 REABRIR DESTRUTIVO | não | A reabertura guarda a resposta na trilha. A recobrança filtra as pendentes. REABRIR-NAO-DESTROI fechou, com saldo da foto em 3318. `app/chamados/services/disputa_emissao.py:1718`, `app/chamados/services/disputa_emissao.py:1846`, `app/docs/BACKLOG.md:1250` | fechar |
+| 3302 COMENTÁRIO RECALCULAR | sim | O help e o comentário prometem recusa geral. A porta distingue as guardadas e o recálculo com trilha. `app/ponto/management/commands/recalcular_fechamento.py:82`, `app/ponto/services/fechamento.py:732`, `app/docs/LEIS.md:160` | espera marco no mesmo arquivo, conforme o corte registrado |
+| 3303 CONTADOR DO PASSIVO | parte | Reuso pode retornar verdadeiro e entrar em `plantada`. Repetição atual do plantio da segunda corrida [nao verificado]. `app/chamados/services/materializacao.py:2253`, `app/chamados/services/passivo_validado.py:617`, `app/docs/BACKLOG.md:3301` | sonda sem apply |
+| 3304 PRÉ-VETO WEB | sim | A web consulta sobreposição antes da porta. A porta aplica a absolvição por linha. `app/ponto/views.py:2762`, `app/ponto/services/ausencia.py:569`, `app/ponto/precedencia.py:136` | sonda do alcance potencial. Uso da web [nao verificado] |
+| 3305 LOGGING | não | A raiz já tem handlers e `ponto` tem configuração própria. `app/config/settings/saas.py:181`, `app/config/settings/saas.py:183`, `app/docs/BACKLOG.md:1244` | fechar |
+| 3306 ANEXOS ÓRFÃOS | parte | A porta limpa o arquivo de nova recusa. O dado nomeia quatro órfãos antigos. Existência atual [nao verificado]. `app/ponto/services/ausencia.py:645`, `app/ponto/services/ausencia.py:684`, `app/docs/BACKLOG.md:3304` | espera `!` do Ronald para o destino dos quatro |
+| 3308 CORRENTE VAZIA | parte | A derivação já foi isolada. O ramo vazio ainda sai antes de carimbar e o placar só conta o diff do crontab. `app/config/crons.py:99`, `bin/encadeado.sh:43`, `bin/placar_code.sh:35`, `app/docs/BACKLOG.md:3306` | **obra** |
+| 3309 BEST-EFFORT | parte | A divergência fabrica um evento de diagnóstico. A exceção da leitura da ata tem chave própria. Há contador em memória por processo. `app/chamados/services/materializacao.py:581`, `app/chamados/services/materializacao.py:603`, `app/core/observ.py:60` | sonda |
+| 3313 LIMPEZA-1 | parte | A fatia 1 pousou. A 2 tem doze scripts e conferência antes da execução. `app/docs/BACKLOG.md:3311`, `app/docs/LAPIDES.md:1010`, `app/docs/RELATO.md:4654` | espera fatia 2 e conferência do censo |
+| 3318 FOTO DA REABERTURA | parte | A reabertura comum copia campos projetados. A foto da ressuscitação já consulta ato e autor vigentes. `app/chamados/services/disputa_emissao.py:1718`, `app/chamados/services/disputa_emissao.py:1731`, `app/chamados/models.py:4782` | sonda |
+| 3319 SAÍDA D3 | parte | D3 foi retirada do escopo. O patch guardado e seu efeito [nao verificado]. `app/docs/BACKLOG.md:3317`, `app/docs/BACKLOG.md:2012`, `app/docs/CORTES.md:589` | espera COMPETENCIA-PAGA-UM-JUIZ, atrás de PREVISTO-ZERADO-SEM-GUARDA |
+| 3322 AUSÊNCIA PEÇA NA RAIZ | sim | A tela conhece a raiz. A fila consulta a irmã pelo estado e prazo. O dado traz zero atuais, dois intervalos, dois colabs e quatro dias no histórico. `app/ponto/views.py:2170`, `app/ponto/services/ausencia.py:1358`, `app/docs/BACKLOG.md:3320` | cadastro, lista ao DP |
+| 3323 AUSÊNCIA REENVIO | sim | A API separa a criação e o anexo. A segunda porta relê por PK e pode anexar sem conferir tipo e início esperados. Dos 53 anexos em 40 colabs, edição entre as etapas [nao verificado]. `app/api/views.py:1773`, `app/api/views.py:1805`, `app/ponto/services/ausencia.py:1149`, `app/docs/BACKLOG.md:3321` | cadastro, lista ao DP. Se houver caso entre etapas, conferir identidade na origem |
+| 3324 ABANDONO APPLY | sim | O comando mantém o lote no mesmo `atomic`, inclusive no caminho que termina em rollback. O dado traz 152 linhas, nove colabs e leitura de 21,7 s. Espera do TXT [nao verificado]. `app/ponto/management/commands/marcar_abandono_provisorio.py:39`, `app/ponto/management/commands/marcar_abandono_provisorio.py:81`, `app/docs/BACKLOG.md:3322` | fechar com aviso ao DP sobre a janela do TXT. Mudar a unidade de rollback espera corte |
+| 3326 TROCA DE POSTO SALDO | sim | HTMX pode renderizar depois de gravar e a edição integral pode salvar posto lido antes de uma transferência. O caso concorrente em produção [nao verificado]. `app/colaboradores/views.py:393`, `app/colaboradores/views.py:1448`, `app/colaboradores/views.py:1504`, `app/colaboradores/services/colaborador.py:152` | sonda de exposição para o saldo 4. Aviso e smoke para os demais casos registrados |
+| 3327 RETRATADA SALDO | parte | Web e PDF já leem a apresentação comum. Legenda, corte de data e ratificação têm saldo. Fatia 2 depende da API. `app/colaboradores/legenda_calendario.py:48`, `app/ponto/services/retratar_humano.py:97`, `app/relatorios/pdf_espelho.py:271`, `app/docs/BACKLOG.md:2268` | sonda do saldo de exibição. Espera ESPURIA-TELA-RETRATADA-UM-JEITO na API, arquivo comum `app/api/views.py`, e corte sobre ratificação |
+| 3328 O143 SALDO | sim | A lavra atualiza pelo instante, a seleção exclui pessoas sem contador próprio e há leitor separado do retrato. `app/escala/management/commands/lavrar_previsto_cego.py:45`, `app/escala/services/previsto_cego.py:135`, `app/escala/services/previsto_cego.py:282`, `app/docs/BACKLOG.md:3326` | sonda de custo e volume |
+| 3334 PAUTA-09 TERCEIRO LADO | sim | O comando chama o modo leitura sem `calcular_devido=True`. Na guarda, ele pode usar o gravado no lado “devido”. A terceira coluna foi retirada da fatia. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:126`, `app/ponto/services/fechamento.py:766`, `app/docs/BACKLOG.md:3331` | espera PAR-PELO-TURNO 1/5, que compartilha o fechamento. Os três casos seguem a lista ao DP do corte |
+| 3336 ENCERRAR FORA DA TRAVA | sim | O comando usa `atomic`, chama a porta e grava a via sem a trava do colaborador. É manual. `app/chamados/management/commands/encerrar_perguntas_com_fato.py:41`, `app/chamados/management/commands/encerrar_perguntas_com_fato.py:68`, `app/chamados/models.py:3968`, `app/config/crons.py:1445` | sonda de uso e estoque. Cura em `models.py` cruza DESLIGADO-PORTA-DO-CHAMADO |
+| 3337 ÂNCORA GUARDA E DIA | sim | Guarda de terminal e duplicata antecede a trava. A conversa nasce com data do pedido e a validação agenda por essa data. O plantio usa o instante confirmado. `app/chamados/services/disputa_emissao.py:1362`, `app/chamados/services/disputa_emissao.py:1376`, `app/chamados/models.py:3331`, `app/chamados/services/validacao.py:816`, `app/chamados/services/materializacao.py:1822` | sonda antes de abrir. Escrita central em `models.py` cruza DESLIGADO-PORTA-DO-CHAMADO |
+| 3339 TESTE RETRATADA | não | O teste de fuso carrega um módulo isolado e verifica que a classe compartilhada ficou intacta. Selo em execução [nao verificado]. `app/core/tests/test_contract_fuso_uma_fonte.py:80`, `app/core/tests/test_contract_fuso_uma_fonte.py:87` | fechar a intermitência. Saldo de teste no próximo toque |
+| 3343 EMENDA 2015 | não | O princípio vigente julga bloqueio por achado. O registro dá o pouso. `CLAUDE.md:157`, `app/docs/BACKLOG.md:3337` | fechar |
+| 3344 EMENDA 1950 | não | Substituída pela 2015. `app/docs/BACKLOG.md:3338`, `CLAUDE.md:157` | fechar |
+| 3346 EMENDA 1850 | não | Substituída pela 2015. `app/docs/BACKLOG.md:3340`, `CLAUDE.md:157` | fechar |
+| 3347 EMENDA 1845 | não | Retirada antes da execução. `app/docs/BACKLOG.md:3341`, `app/docs/LAPIDES.md:819` | fechar |
+| 3348 BLOQUEIO POR ACHADO 1840 | não | Retirada. O princípio vigente está na 2015. `app/docs/BACKLOG.md:3342`, `CLAUDE.md:162` | fechar |
+| 3350 TRIAGEM TOPO 1820 | não | Substituída pela 1826 e depois pela 1951, fechada com dez marcas. `app/docs/BACKLOG.md:3344`, `app/docs/BACKLOG.md:3343`, `app/docs/BACKLOG.md:3339` | fechar |
+| 3351 LIMPEZA ORIGEM | parte | Os atos de disco estão registrados. O corte também pede a linha da skill e o selo. O PUBLICADOR já tem registro de pouso. `app/docs/BACKLOG.md:3345`, `app/docs/RELATO.md:5175`, `.claude/skills/raias-e-pouso/SKILL.md:69` | espera a fatia da skin de trabalho, pelo Opus previsto no aval |
+| 3352 LIMPEZA DISCO 1318 | parte | O plano da cópia já seleciona por idade e uso do hash, worktree e processo. A conferência verde foi registrada. Resultado do seco e do apply daquela versão [nao verificado]. `bin/retencao_disco.py:204`, `bin/retencao_disco.py:221`, `app/docs/RELATO.md:5181`, `app/docs/BACKLOG.md:3346` | espera atos do corte SO-O-HASH |
+| 3353 LIMPEZA DISCO 0935 | não | Substituída integralmente pela 1318. `app/docs/BACKLOG.md:3347`, `bin/retencao_disco.py:204` | fechar |
+| 3359 PAR TXT O10D RUNNER | parte | Corte de ordem. Catraca, porta de medida do TXT e teto têm código. Estado da execução [nao verificado]. `app/docs/BACKLOG.md:3352`, `app/ponto/tests/test_contract_no_batida_date.py:445`, `app/folha/porta_export.py:374`, `bin/codex_vagas.conf:1` | espera PAR prioritária, ACORDA e vaga de sobra para O10-D/ESMERIL conforme o corte |
+| 3362 O10D RESPOSTAS | parte | A fonte atual tem a porta da troca simples. A tela depende da fonte recíproca e o corte seguinte desloca as cartas para registro próprio. `app/ponto/portas/celula.py:763`, 
+
+[truncado em 20000 de 51107 caracteres]
 
 ## 17/12 04:42 · sessao 4cfdcf0e7688 · FILA-LIVRE · leitura · origem=Code
 
@@ -406,303 +585,4 @@ Numa transferência A→B já gravada, o mesmo mensal é avaliado pela guarda de
 
 Com o juiz atual e uma empresa previamente resolvida, cada tripla consultada custa quatro `SELECT`s se faltar qualquer registro de TXT e cinco se houver algum registro, mesmo revogado. O caminho mais curto por `colaborador_ids` relê a empresa por chave, elevando a cinco ou seis. Uma pré-seleção dos mensais candidatos restringe o custo a uma consulta para os pares cadastrados mais quatro ou cinco por candidato. Isso é custo deduzido do código. Execução em banco [nao verificado]. `app/ponto/services/fechamento.py:1815` · `app/ponto/services/fechamento.py:1842` · `app/folha/export.py:700` · `app/folha/models.py:203`
 
-## 17/12 04:15 · sessao e5e6cc50fb05 · PREVISTO-ZERADO-SEM-GUARDA · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 2 | proximo: usar o juiz por empresa nos dois invalidadores e provar o caso com e sem TXT vigente | onde: app/ponto/services/fechamento.py:1958
-
-## BLOQUEIO
-
-**1. Os dois invalidadores introduzem uma segunda resposta para a guarda.** `empresas_com_competencia_guardada` exige a chave `(mês, ano)` e exportação vigente da empresa, consultada pelo K6. A c6 pula qualquer chave cadastrada, inclusive para uma empresa sem TXT vigente. A diferença é demonstrável na própria fixture: setembro está no dict, o único TXT criado é de outubro e os dois testes exigem preservar setembro. Na porta de célula de frota, o juiz pode liberar a chamada e `invalidar_fechamento` pode vetá-la pelo dict. O anexo não contém resultado por empresa em produção. Empresa atingida, quantidade de linhas e efeito observado em produção ficam **[nao verificado]**. `app/ponto/services/fechamento.py:1846`, `:1867`, `:1958`, `:2001` · `app/folha/export.py:700` · `app/ponto/portas/celula.py:128` · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:36`, `:44`, `:47`, `:55`, `:61`
-
-**Efeito possível.** Se a escala mudou e a linha ainda tem `previsto_em` e `minutos_previstos`, `prontidao` aceita os minutos gravados pelo simples preenchimento do carimbo. A lista de fechamento com empresa selecionada pode exibir horas previstas, percentual ou motivo de cegueira antigos. `simular_folha` também pode publicar o percentual e o motivo dos retidos quando lê o gravado. Se o veto conserva `derivado_em`, a projeção fica fora do contador de vencidas. A coluna de prontidão e o veredito de entrada no TXT são calculados por chamadas distintas. `app/folha/export.py:1176`, `:1181`, `:1210`, `:1226` · `app/ponto/services/fechamento_lista.py:77`, `:89`, `:104` · `app/templates/ponto/_fech_linha.html:5` · `app/folha/management/commands/simular_folha.py:74`, `:87` · `app/ponto/services/fechamento.py:2052`
-
-## FILA
-
-1. **Aprovação individual.** `aprovar` faz `save()` inteiro, regrava os dois carimbos carregados na instância e avança `atualizado_em` via `auto_now`. A view consulta a leitura do fechamento e as travas de aprovação, mas estas não vetam a escrita pela guarda. O caminho já constava na base e ficou fora do diff da obra. `app/ponto/services/fechamento.py:1602` · `app/ponto/models.py:483`, `:496` · `app/ponto/views.py:1504`, `:1529`, `:1539` · `x_2_laudo_c4.md:12`
-2. **Reabertura da competência.** `reabrir_periodo` muda os mensais `aprovado` para `aberto` e avança `atualizado_em` sem consultar a guarda. O caminho já constava na base e ficou fora do diff da obra. `app/ponto/services/fechamento.py:1738`, `:1755` · `app/ponto/views.py:1564` · `x_2_laudo_c4.md:13`
-
-## Censo dos carimbos
-
-| Campo | Quem escreve | Quem lê |
-|---|---|---|
-| `previsto_em` | Recálculo, pelos ramos `save` e `update`. `invalidar_previsto`, acionado pelo `post_save` da escala. Restauração se o campo vier nomeado. REGEN nominal e a aprovação individual acima. `app/ponto/services/fechamento.py:1332`, `:1345`, `:1370`, `:1414`, `:1642`, `:1672`, `:1696`, `:1961` · `app/escala/signals.py:137` | Prontidão, filtro do invalidador e conferência do valor anterior na REGEN. `app/folha/export.py:1176` · `app/ponto/services/fechamento.py:1957` · `app/ponto/portas/regen_exportada.py:158` |
-| `derivado_em` | Os dois ramos do recálculo, `invalidar_fechamento`, restauração que zera por padrão e o `save` inteiro da aprovação. `app/ponto/services/fechamento.py:1369`, `:1415`, `:1607`, `:1685`, `:2010` | Filtro do invalidador, contador/listagem de vencidas, teto da ausência sem fim e snapshot da REGEN. `app/ponto/services/fechamento.py:2005`, `:2052` · `app/ponto/management/commands/projecoes_vencidas.py:64` · `app/ponto/services/ausencia.py:180` · `app/ponto/portas/regen_exportada.py:173` |
-| `atualizado_em` | `auto_now` nos saves completos, além dos updates explícitos do recálculo, REGEN, restauração, reabertura da competência e dois invalidadores. `app/ponto/models.py:483` · `app/ponto/services/fechamento.py:1387`, `:1642`, `:1696`, `:1758`, `:1961`, `:2010` | Frescor do retrato, por `Max(atualizado_em)` contra `lavrado_em`, e REGEN, para fuso e snapshot. `app/folha/retrato_folha.py:1427` · `app/ponto/portas/regen_exportada.py:166`, `:173` |
-
-A foto E4B lê os três campos concretos e o hash de `lavrar_dias_pagos` inclui `previsto_em` e `derivado_em`. A REGEN nominal já existia na base e **exige** a guarda sob trava antes de gravar `previsto_em` e `atualizado_em`. A restauração genérica já tem veto explícito por chave cadastrada. `app/chamados/services/foto_e4b.py:258`, `:301` · `app/ponto/management/commands/lavrar_dias_pagos.py:68` · `app/ponto/portas/regen_exportada.py:146`, `:156`, `:177` · `app/ponto/services/fechamento.py:1638`, `:1675` · `x_2_laudo_c4.md:14`
-
-## Integração e escopo
-
-A conclusão da c4 sobre a remoção do setembro fixo continua valendo. O verde integral cai pelo veto mais amplo que o juiz por empresa. Nos deltas fornecidos, criação, edição e decisão de ausência continuam chegando ao mesmo invalidador por `_acordar_projecao`, inclusive quando a edição muda o estado. A rejeição de justificativa grava a própria justificativa. No recálculo, a main mudou o trecho que adquire a trava do mensal no ramo com aviso ao DP, depois da guarda por empresa. Nenhum desses deltas abre outro escritor dos carimbos. Os cinco blobs locais conferem com os índices dos anexos. O vínculo com o hash do commit inteiro fica **[nao verificado]**. `app/ponto/services/ausencia.py:233`, `:704`, `:777`, `:1137`, `:1285` · `app/ponto/services/justificativa.py:329` · `app/ponto/services/fechamento.py:1085`, `:1102`, `:1164` · `x_1_diff.patch:2` · `x_3_main_desde_a_c4.patch:2`
-
-A 09/2026 inteira fica fora dos dois updates, inclusive o toque. A escrita diminui e o veto se amplia para empresas sem TXT vigente. Os trechos alterados só escrevem carimbos e usam o relógio que já estava nos updates da base. A competência do fato continua delegada, e a mudança não acrescenta trava explícita nem reaproveita `atualizado_em` como carimbo de derivação. Estado efetivo da 09 em produção **[nao verificado]**. `app/ponto/services/fechamento.py:39`, `:1918`, `:1957`, `:1998` · `app/ponto/models.py:457`, `:468`, `:483` · `x_1_diff.patch:5`
-
-## Mordida dos testes [nao verificado]
-
-| Teste | Resultado esperado ao retirar a cura | [nao verificado]
-|---|---|
-| `:55` | Falha porque o sinal zera `previsto_em` de setembro e move o toque. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:55` · `x_1_diff.patch:5` |
-| `:61` | Falha porque setembro perde `derivado_em` e muda o toque. A seleção antiga também alcança duas linhas, contra a contagem esperada de uma. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:61` · `x_1_diff.patch:32` |
-| `:68` | Passa na base. É o controle que exige invalidar a exportada sem chave no dict, com um toque para cada operação. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:68` · `x_1_diff.patch:5`, `:32` |
-| `:82` e `:91` | Sem o filtro, falham pela perda dos carimbos de outubro. Com setembro fixo, falham já em setembro, que deveria ser invalidado. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:81`, `:90` · `x_2_laudo_c4.md:5` |
-
-O teste anterior da falta movida passou a usar outubro, novembro e dezembro e continua cobrando a preservação do mês intermediário. O RED fornecido registra 72 verdes na candidata e quatro mutantes mortos, com 2/2/1/2 falhas. Fiz conferência estática em leitura. A atribuição das falhas a cada teste na c6 e a suíte inteira da c6 ficam **[nao verificado]**. `app/ponto/tests/test_lote7_fato_de_ausencia_acorda_projecao.py:403` · `x_5_red.txt:1`
-
-**Mutante que falta para o bloqueio:** trocar o juiz por empresa por presença no dict. O selo precisa de duas empresas na mesma competência cadastrada, com TXT vigente em apenas uma, e deve exigir a invalidação dos dois carimbos só na outra. Falta também exercitar `somente_leitura` contra um mutante que conte a protegida, com a contagem igual à da escrita e os carimbos intactos na sonda. `app/ponto/services/fechamento.py:1867`, `:2001`, `:2006` · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:24`, `:44`, `:61`, `:91`
-
-## 17/12 04:14 · sessao 90bf939724b9 · UI-SETAS-CLASSE · censo · origem=Code
-
-RESUMO: achado | proximo: decidir o pai de Ponto e devolver UI-09/10/11 ao dono da volta | onde: app/templates/base.html:244
-
-## 1. Censo da cópia
-
-**90 sítios em 89 templates**, contando 72 chamadas a include, 12 chamadas à tag `voltar` e 6 links em HTML à mão. O universo são os 284 arquivos HTML sob diretórios `templates/` de `app/`, todos em `app/templates/`. A contagem inclui declarações sem entrada encontrada e o include quebrado do Histórico. As duas chamadas condicionais do Fechamento contam como dois sítios. O número 79 é o registro da cópia de novembro. A identidade Git da cópia fornecida é `[nao verificado]`. `app/config/settings/base.py:71`, `app/templates/ponto/fechamento.html:6`, `app/templates/folha/historico_exportacoes.html:4`, `app/docs/BACKLOG.md:3363`
-
-O recorte é o cabeçalho ou o primeiro bloco de ações da página. A seta de competência, “Tela anterior” do Retrato, os controles de etapa e as voltas depois do conteúdo ficam fora. O partial compartilhado conta nos sítios de chamada. O `detalhe_local.html` legado fora de `app/templates/` é fixture de teste. `app/templates/ponto/fechamento.html:35`, `app/templates/folha/_retrato_barra.html:95`, `app/templates/escala/wizard_tipo_escala.html:209`, `app/templates/ponto/historico_atestados.html:52`, `app/templates/holerite/busca_dp.html:7`, `app/templates/ferias/saldo.html:92`, `app/templates/ferias/solicitacoes.html:42`, `app/templates/holerite/confirmacao.html:37`, `app/templates/core/_voltar.html:6`, `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:27`
-
-Na tabela, os caminhos da primeira e da quarta coluna são relativos a `app/templates/`, salvo quando começam por `app/`. **Include** é `core/_voltar.html`, salvo indicação. **Origem → padrão** descreve a seleção feita pelo juiz. O include compartilhado esconde o controle quando `request.GET.app` tem valor. As entradas são as que consegui localizar no código. `app/core/respostas.py:38`, `app/core/respostas.py:80`, `app/core/templatetags/nav_extras.py:41`, `app/templates/core/_voltar.html:6`
-
-| Sítio | Destino de hoje | Forma | Entradas localizadas | Classe e motivo |
-|---|---|---|---|---|
-| `chamados/detalhe.html:11` | Origem → Central por perfil | Tag | `chamados/fio_colaborador.html:288`, `chamados/partials/tabela_chamados.html:46`, `chamados/partials/modal_fio.html:726` | Back, com padrão por perfil em `app/core/templatetags/url_perfil.py:13` |
-| `chamados/detalhe_local.html:13` | Origem → Central por perfil | Tag | `chamados/partials/_busca_arquivados.html:43`, `chamados/partials/_meus_arquivados.html:29`, `chamados/partials/painel_chamado_turno.html:89`, `colaboradores/partials/_calendario_grade.html:115` | Back, entradas passam origem |
-| `chamados/disputa_admin.html:6` | Fio do colaborador | HTML | `chamados/fio_colaborador.html:13` | Up, ficha dona das disputas |
-| `chamados/fio_colaborador.html:11` | Origem → Central de gestão | Include | `chamados/painel_gestao.html:504`, `chamados/disputa_admin.html:6`, `chamados/regularizacao_painel.html:45` | Back pelo juiz na view, `app/chamados/views.py:689` |
-| `chamados/form_abertura.html:7` | Central de gestão ou Meu Atendimento conforme `is_staff` | Include | `chamados/painel_gestao.html:17`, `chamados/meu_atendimento.html:48`, `chamados/partials/tabela_chamados.html:64`, `core/dashboard_colaborador.html:97`, `core/dashboard_colaborador_v2.html:82`, `core/dashboard2.html:137`, `ponto/partials/painel_justificativa.html:102`, `ponto/bater_ponto.html:167` e `:197`, `app/ponto/views.py:1588` | Up, Central fixa por perfil |
-| `chamados/painel_gestao.html:13` | Origem → Central de gestão, se houver contexto | Tag | `base.html:173`, `core/_painel_card.html:45` e `:70`, `core/_d2_alertas.html:13`, `core/_copiloto.html:565`, `ponto/espelho.html:249`, `ponto/partials/painel_justificativa.html:80` | Back, aparece na entrada contextual |
-| `colaboradores/admitir.html:12` | Colaboradores | Include | `colaboradores/lista.html:22` | Up, lista do cadastro |
-| `colaboradores/beneficio_form.html:6` | Benefícios | Include | `colaboradores/beneficios_lista.html:10` | Up, lista do cadastro |
-| `colaboradores/beneficio_lote.html:6` | Benefícios | Include | `colaboradores/beneficios_lista.html:9` | Up, lista do cadastro |
-| `colaboradores/beneficios_colaborador.html:11` | Dashboard `/` | Include | `core/dashboard_colaborador.html:166`, `core/dashboard_colaborador_v2.html:104` | Up, painel com o cartão |
-| `colaboradores/configuracao_va.html:4` | Configurações | Include | `core/config/hub.html:52` | Up, hub com a entrada |
-| `colaboradores/conta_bancaria.html:6` | Edição do colaborador | Include | `colaboradores/editar.html:206`, `colaboradores/conta_bancaria_historico.html:11` | Up, cadastro dono da conta |
-| `colaboradores/conta_bancaria_historico.html:11` | Conta bancária do colaborador | Include | `colaboradores/conta_bancaria.html:83` | Up, tela dona do histórico |
-| `colaboradores/detalhe.html:9` | Origem → Painel Operacional | Tag | `inteligencia/index.html:61` e `:313`, `chamados/fio_colaborador.html:44`, `holerite/_celula_lista.html:148`, `relatorios/ranking_furos.html:69`, `ponto/partials/painel_fechamento.html:20`, `colaboradores/partials/painel_colaborador.html:147`, `colaboradores/partials/painel_vinculo.html:8` e `:53`, `folha/_retrato_o_que_fazer.html:73` | Back, depende da origem que chega |
-| `colaboradores/editar.html:14` | Origem → Colaboradores | Tag | `colaboradores/partials/painel_colaborador.html:155`, `colaboradores/conta_bancaria.html:6`, `colaboradores/linhas_transporte.html:10` | Back, lista como padrão |
-| `colaboradores/empresa_form.html:4` | Empresas | Include | `colaboradores/empresas.html:8` e `:42` | Up, lista do formulário |
-| `colaboradores/empresas.html:4` | Configurações | Include | `base.html:229`, `colaboradores/empresa_form.html:4` e `:59` | Duvidoso, abre em Cadastros e a seta sobe para Configurações |
-| `colaboradores/fila_solicitacoes_beneficio.html:4` | Benefícios | Include | `base.html:251`, `colaboradores/beneficios_lista.html:8` | Up, lista do mesmo benefício também abre a fila |
-| `colaboradores/gestao_usuarios.html:4` | Configurações | Include | Rota em `app/colaboradores/urls.py:56`, menu de entrada `[nao verificado]` | Up aparente, pai clicável para esta rota `[nao verificado]` |
-| `colaboradores/linhas_transporte.html:10` | Edição do colaborador | Include | Rota em `app/colaboradores/urls.py:78`, tela de entrada `[nao verificado]` | Up, cadastro do mesmo colaborador |
-| `colaboradores/passe_livre.html:4` | Configurações | Include | `core/config/hub.html:14` | Up, hub com a entrada |
-| `colaboradores/posto_form.html:8` | Postos | Include | `colaboradores/postos.html:26`, `colaboradores/partials/painel_posto.html:63` | Up, lista do cadastro |
-| `colaboradores/praca_form.html:4` | Praças | Include | `colaboradores/pracas.html:8` e `:32` | Up, lista do cadastro |
-| `colaboradores/pracas.html:4` | Configurações | Include | `base.html:230`, `colaboradores/praca_form.html:4` e `:42` | Duvidoso, abre em Cadastros e a seta sobe para Configurações |
-| `colaboradores/solicitar_beneficio.html:4` | Dashboard | Include | Rota em `app/colaboradores/urls.py:74`, tela de entrada `[nao verificado]` | Up aparente, pai clicável `[nao verificado]` |
-| `colaboradores/vincular.html:23` | Origem → Dashboard, se houver contexto | Tag | `base.html:163`, `colaboradores/partials/painel_colaborador.html:170` | Back, aparece na entrada contextual |
-| `comunicados/console.html:5` | Central com `voltar=chamados`; destino interno fornecido; ou Configurações | HTML | `chamados/painel_gestao.html:97`, `base.html:253`, `app/colaboradores/views.py:2686` | Duvidoso como classe única, tem retorno contextual e padrão fixo na view em `app/comunicados/views.py:94` |
-| `core/config/aplicacao_form.html:4` | Aplicações de convenção | Include | `core/config/aplicacoes.html:8` e `:97` | Up, lista do formulário |
-| `core/config/aplicacoes.html:4` | Configurações | Include | `core/config/hub.html:44`, `core/config/aplicacao_form.html:4` e `:59` | Up, hub |
-| `core/config/feriado_form.html:4` | Feriados | Include | `core/config/feriados.html:12` e `:38` | Up, lista do formulário |
-| `core/config/feriados.html:4` | Configurações | Include | `core/config/hub.html:25`, `core/config/feriado_form.html:4` e `:49` | Up, hub |
-| `core/config/parametros.html:4` | Configurações | Include | `core/config/hub.html:60` | Up, hub |
-| `core/config/saude.html:4` | Configurações | Include | `core/config/hub.html:61` | Up, hub |
-| `core/config/sindicato_form.html:5` | Sindicatos | Include | `core/config/sindicatos.html:8` e `:31` | Up, lista do formulário |
-| `core/config/sindicatos.html:4` | Configurações | Include | `core/config/hub.html:33`, `core/config/sindicato_form.html:5` e `:122` | Up, hub |
-| `core/config/usuarios_ad.html:4` | Configurações | Include | `core/config/hub.html:13` | Up, hub |
-| `core/exclusao_dados.html:3` | Dashboard | Include | `base.html:397`, `base_app.html:152` | Up, saída fixa da página acessada pela casca |
-| `core/glossario.html:5` | Dashboard | Include | `base.html:274`, `core/manual.html:352` | Up, saída fixa da Ajuda |
-| `core/manual.html:4` | Dashboard | Include | `base.html:275` | Up, saída fixa da Ajuda |
-| `core/painel_operacional.html:120` | Dashboard | HTML | Atalho do painel situacional em `app/colaboradores/views.py:2680`, retorno de `colaboradores/detalhe.html:9` | Up, atalho de entrada também aponta a volta para `/` |
-| `core/painel_tv.html:98` | Dashboard `/` | HTML | `core/painel_operacional.html:140`, atalho direto em `app/colaboradores/views.py:2682` | Up plausível, saída para o painel com atalho direto. Pai imediato único `[nao verificado]` |
-| `core/qrcode_empresa.html:4` | Configurações | Include | `core/config/hub.html:62` | Up, hub |
-| `core/trocar_senha.html:7` | Dashboard | Include | `base.html:320`, `base_app.html:148` | Up, saída fixa da tela de conta |
-| `escala/folga_calendarios_lista.html:4` | Configurações | Include | `core/config/hub.html:50`, `escala/folga_calendario_editar.html:67` | Up, hub |
-| `escala/minha_escala.html:5` | Dashboard | Include | `core/dashboard_colaborador.html:64`, `core/dashboard_colaborador_v2.html:60`, `core/dashboard2.html:123` | Up, painel com o cartão |
-| `escala/plano_folgas.html:4` | Configurações | Include | `core/config/hub.html:49` | Up, hub |
-| `escala/tipos_lista.html:5` | Configurações | Include | `core/config/hub.html:45`, `escala/wizard_tipo_escala.html:6` | Up, hub |
-| `escala/wizard_tipo_escala.html:6` | Escalas, na página cheia | Include | `escala/tipos_lista.html:55`, `:98`, `:100` e `:125` | Up, lista do formulário |
-| `ferias/agendar.html:4` | Férias | Include | `ferias/saldo.html:47`, `ferias/_secao_colab.html:60` | Up para o módulo. O cancelamento específico volta ao saldo em `ferias/agendar.html:31` |
-| `ferias/agendar_lote.html:7` | Origem → Férias | Tag | `ferias/cancelar_admin_massa.html:10` | Back implementado com padrão de módulo. O atalho irmão hoje cai no padrão |
-| `ferias/cancelar_admin_massa.html:7` | Origem → Férias | Tag | `ferias/lista.html:8`, `ferias/agendar_lote.html:10` | Back implementado com padrão de módulo. O atalho irmão hoje cai no padrão |
-| `ferias/criar_periodo.html:4` | Férias | Include | `ferias/saldo.html:10` e `:88`, `ferias/_secao_colab.html:6` | Up para o módulo. O cancelamento específico volta ao saldo em `ferias/criar_periodo.html:28` |
-| `ferias/solicitar.html:4` | Férias | Include | Ligação com view ou tela de entrada `[nao verificado]` | Up aparente pelo destino; uso `[nao verificado]` |
-| `folha/exportar.html:6` | Rubricas | Include | `ponto/fechamento.html:79` | Duvidoso, ida comprovada do Fechamento e saída para Rubricas |
-| `folha/historico_exportacoes.html:4` | Sem destino resolvido | Include `_voltar.html` | `folha/exportar.html:59`, `app/folha/views.py:535` | Duvidoso, nome do include não resolve na cópia; o partial está em `core/_voltar.html:6` |
-| `folha/index.html:5` | Origem → Dashboard | Tag | `base.html:255`, `folha/rubricas_quadro.html:4`, `folha/integracoes_lista.html:4`, `ponto/fechamento.html:8` na volta de `folha/index.html:38` | Back implementado, mas entrada normal do menu cai no padrão. Decisão VI-02 pendente |
-| `folha/integracao_editar.html:6` | Integrações | Include | `folha/integracoes_lista.html:33` | Up, lista do formulário |
-| `folha/integracao_nova.html:6` | Integrações | Include | `folha/integracoes_lista.html:11` | Up, lista do formulário |
-| `folha/integracoes_lista.html:4` | Folha | Include | `folha/rubricas_quadro.html:11`, `folha/integracao_nova.html:6`, `folha/integracao_editar.html:6` | Up para o módulo |
-| `folha/rubricas_quadro.html:4` | Folha | Include | `folha/index.html:135`, `folha/exportar.html:6` | Up para o módulo |
-| `holerite/meus.html:4` | Dashboard | Include | `core/dashboard_colaborador.html:138`, `core/dashboard_colaborador_v2.html:100`, `core/exclusao_dados.html:13`, `holerite/ver.html:56` | Up, painel do colaborador |
-| `holerite/upload.html:4` | Holerites do DP | Include | `holerite/lista_dp.html:11`, `holerite/_drawer_modo_avulso.html:11` pelo POST | Up, lista dona do envio |
-| `holerite/ver.html:56` | Meus holerites | HTML | `holerite/meus.html:22`, `holerite/lista_dp.html:66`, `holerite/_busca_resultado.html:22`, `holerite/_celula_lista.html:145` | Back necessário para as entradas do DP. O destino atual só coincide com a entrada do titular |
-| `inteligencia/index.html:3` | Dashboard | Include | `base.html:193` | Up aparente de tela principal. O erro UI-11 está nas saídas desta tela |
-| `ponto/ausencias.html:33` | Origem → lista de Ausências, se houver contexto | Tag | `base.html:246`, `colaboradores/partials/_calendario_grade.html:104`, `ponto/lancar_ausencia.html:4`, `ponto/historico_atestados.html:52` | Back, a entrada de menu sem contexto fica sem seta |
-| `ponto/batidas_offline_pendentes.html:12` | Dashboard | HTML | `base.html:248` | Duvidoso, Up pedido e pai de Ponto indefinido |
-| `ponto/espelho_bloqueado.html:4` | Dashboard | Include | Tela de entrada `[nao verificado]` | Up aparente pelo destino; uso `[nao verificado]` |
-| `ponto/fechamento.html:8` | Origem válida → Dashboard | Tag | `folha/index.html:38`, atalho situacional em `app/colaboradores/views.py:2684` | Back, ramo com contexto |
-| `ponto/fechamento.html:10` | Dashboard, rótulo “Painel de Gestão” | Tag | `folha/_retrato_barra.html:95`, `folha/index.html:17`, links gerados em `app/folha/views.py:365` e `:679`, mudança de competência em `ponto/fechamento.html:35` e `:38` | Duvidoso como Up da entrada direta. Nos percursos comprovados é a queda indevida do Back |
-| `ponto/importar_aej.html:4` | Configurações na declaração | Include | A rota dá HTTP 410 em `app/ponto/views.py:58` e `:65` | Up declarado em template fora da rota ativa |
-| `ponto/justificativa_form.html:5` | Dashboard | Include | Porta do colaborador em `app/core/templatetags/url_perfil.py:20`, GET com pendência em `app/ponto/views.py:1586` | Up aparente, tela de origem clicável `[nao verificado]` |
-| `ponto/lancar_ausencia.html:4` | Ausências | Include | `ponto/ausencias.html:45` | Up, lista do formulário |
-| `ponto/materializar_saida_retroativa.html:7` | Fila de justificativas | Include | Rota em `app/ponto/urls.py:44` e render em `app/ponto/views.py:3387`, tela de entrada `[nao verificado]` | Up aparente para a fila |
-| `ponto/regularizar_retorno.html:4` | Dashboard | Include | Rota em `app/ponto/urls.py:45` e render em `app/ponto/views.py:3498`, tela de entrada `[nao verificado]` | Duvidoso, vínculo com um pai de menu `[nao verificado]` |
-| `ponto/submeter_ausencia.html:4` | Dashboard | Include | `core/dashboard_colaborador.html:109`, `core/dashboard_colaborador_v2.html:88` | Up, painel com o cartão |
-| `relatorios/absenteismo.html:7` | Relatórios | Include | `relatorios/index.html:163` | Up, hub |
-| `relatorios/afastados.html:7` | Relatórios | Include | `relatorios/index.html:193` | Up, hub |
-| `relatorios/atestados.html:7` | Relatórios | Include | `relatorios/index.html:173`, `relatorios/atestados_lote.html:5` | Up, hub |
-| `relatorios/atestados_lote.html:6` | Atestados acumulados | Include | `relatorios/atestados.html:12` | Up, relatório dono do lote |
-| `relatorios/beneficios_consolidado.html:9` | Relatórios | Include | Rota em `app/relatorios/urls.py:19`, tela de entrada `[nao verificado]` | Up aparente para o hub |
-| `relatorios/builder.html:6` | Relatórios | Include | `relatorios/index.html:215` | Up, hub |
-| `relatorios/espelho_lote.html:6` | Relatórios | Include | `relatorios/index.html:134`, `relatorios/_lote_espelho_progresso.html:86`, redirecionamento em `app/relatorios/urls.py:40` | Up, hub |
-| `relatorios/espelho_lote_job.html:14` | Relatórios | Include | `relatorios/espelho_lote.html:17`, estado do lote em `app/relatorios/views.py:1352` | Up para o módulo. O retorno ao formulário é outro controle em `relatorios/_lote_espelho_progresso.html:86` |
-| `relatorios/espelho_pdf_avulso.html:7` | Relatórios | Include | Rota em `app/relatorios/urls.py:29`, tela de entrada `[nao verificado]` | Up aparente para o hub |
-| `relatorios/extrato_parcial.html:8` | Relatórios | Include | `relatorios/index.html:203` | Up, hub |
-| `relatorios/ferias_vencendo.html:7` | Relatórios | Include | `relatorios/index.html:183` | Up, hub |
-| `relatorios/furos.html:4` | Relatórios | Include | `relatorios/index.html:102`, `ponto/fechamento.html:81` | Up, relatório tem entrada pelo hub |
-| `relatorios/historico_chamados.html:8` | Relatórios | Include | `relatorios/index.html:225` | Up, hub |
-| `relatorios/horas_mes.html:8` | Relatórios | Include | `relatorios/index.html:143` | Up, hub |
-| `relatorios/inconsistencias.html:7` | `/relatorios/` | Include | `relatorios/index.html:153` | Up, hub |
-
-## 2. Quais mudam
-
-| Tela afetada | Percurso que falha na cópia |
-|---|---|
-| **Fechamento antigo — UI-09/10** | **Retrato → Tela anterior → Fechamento → Painel.** O `href` do Retrato chega sem origem. **Folha sem empresa selecionada → Fechamento → Painel.** O `href` puro continua ativo nesse ramo. Com empresa selecionada, a seta já chega a `/folha/`, mas perde empresa, mês e ano selecionados. Prévia e Raio-X também emitem links para o Fechamento com competência e empresa, sem origem. Trocar a competência dentro do Fechamento também descarta o contexto recebido. `app/docs/BACKLOG.md:3361`, `app/templates/folha/_retrato_barra.html:95`, `app/templates/folha/index.html:17`, `app/templates/folha/index.html:33`, `app/templates/folha/index.html:74`, `app/folha/views.py:440`, `app/folha/views.py:365`, `app/folha/views.py:679`, `app/templates/ponto/fechamento.html:6`, `app/templates/ponto/fechamento.html:35` |
-| **Detalhe do colaborador — UI-11** | **Inteligência → Ver perfil ou link do resultado tabular → Detalhe → Painel Operacional.** Ambos passam `next=inteligencia`. O juiz rejeita o nome solto e a tag usa o padrão do Detalhe. A correção é na ida e vale para os dois links. `app/docs/BACKLOG.md:3361`, `app/templates/inteligencia/index.html:61`, `app/templates/inteligencia/index.html:313`, `app/core/respostas.py:51`, `app/core/respostas.py:80`, `app/templates/colaboradores/detalhe.html:9` |
-| **Visualizador de holerite** | **Holerites do DP → visualizador → Meus holerites de quem está operando.** A busca e a célula também abrem o visualizador. O acesso admite gestor com `ver_folha`, mas `Meus` consulta o cadastro do próprio usuário ou redireciona ao Dashboard se ele não tiver cadastro. O percurso **Meus → visualizador → Meus** já dá o destino esperado para o titular. `app/templates/holerite/lista_dp.html:66`, `app/templates/holerite/_busca_resultado.html:22`, `app/templates/holerite/_celula_lista.html:145`, `app/templates/holerite/ver.html:56`, `app/holerite/views.py:1216`, `app/holerite/views.py:1234` |
-| **Histórico de exportações** | **Exportar → Histórico de exportações → falha de render antes de haver seta.** A view renderiza o template, que pede `_voltar.html`. O arquivo disponível
-
-[truncado em 20000 de 32967 caracteres]
-
-## 17/12 04:14 · sessao 03b71e36bd5d · O10-D-PERMUTA-RECIPROCA · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: autorizar ajuste do fixture de isolamento e rodar RED-CERTO no Code | onde: app/tenants/test_isolamento.py:52
-
-As duas portas conferem a permissão antes da primeira escrita. `permutar_plantoes` exige `editar_escalas` antes de consultar a trilha, inclusive na repetição, e devolve `recusada` com o motivo em `barrados`. `carta_permuta.decidir` exige `editar_ausencias` e recusa com `ValueError`. A docstring da permuta registra `pedido_id` como opcional. `app/ponto/portas/celula.py:1111`, `app/ponto/portas/celula.py:1136`, `app/ponto/portas/celula.py:1245`, `app/ponto/portas/carta_permuta.py:53`
-
-**Pendência para a suíte.** O `self.admin` herdado era apenas `is_staff` e recebeu `is_superuser` no fixture compartilhado pelos dois arquivos autorizados. O teste de isolamento, fora desse recorte, também cria seu autor apenas com `is_staff`. Pela regra nova, a chamada desse teste a `decidir` deve receber `ValueError`. A execução desse teste fica [nao verificado]. `app/ponto/tests/test_o10b_editar_dia_troca.py:74`, `app/ponto/tests/test_o10d_permuta_reciproca.py:55`, `app/tenants/test_isolamento.py:52`, `app/tenants/test_isolamento.py:59`, `app/colaboradores/mixins.py:322`
-
-**Catracas.** O import local segue o molde de `he.py`. A checagem de bolha e as duas regras de direção A16 passaram sem banco. `CLASSIFICAR` reproduziu o registro publicado e `CartaPermuta` segue registrada na mesma porta. `app/ponto/portas/he.py:191`, `app/core/tests/test_selo_bolha_nao_importa.py:27`, `app/core/tests/test_contract_direcao_a16.py:112`, `app/core/tests/test_contract_direcao_a16.py:123`, `app/core/tests/test_medida_turno_do_par.py:634`, `app/core/portas.py:484`
-
-Os testes cobrem a recusa antes da trilha, o estado de células, cartas e auditoria, a recusa na repetição e os dois caminhos autorizados com uma única ação RBAC. As funções das portas reproduziram os REDs da base e os efeitos dos quatro mutantes com dublês em memória. A suíte Django e a morte dos mutantes nela ficam [nao verificado], para o Code e o opus verificador. `app/ponto/tests/test_o10d_permuta_reciproca.py:181`, `app/ponto/tests/test_o10d_permuta_reciproca.py:204`, `app/ponto/tests/test_o10d_permuta_reciproca.py:214`, `app/ponto/tests/test_carta_permuta.py:27`, `app/ponto/tests/test_carta_permuta.py:52`
-
-### Mutantes independentes
-
-Cada diff passou em `git apply --check` contra a candidata. Os quatro alteram o tamanho do arquivo. `app/ponto/portas/celula.py:1136`, `app/ponto/portas/carta_permuta.py:53`, `app/ponto/portas/celula.py:1210`
-
-**A · −141 bytes.** A primeira chamada sem ação retorna `permutada`. `app/ponto/tests/test_o10d_permuta_reciproca.py:181`
-
-```diff
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -1133,6 +1133,4 @@
-     _locais = []
-     try:
--        if not tem_acao(autor, 'editar_escalas'):
--            raise _PermutaRecusada('permuta: o autor precisa da permissao editar_escalas')
-         with transaction.atomic():
-             if colab_a is None or colab_b is None or colab_a.pk == colab_b.pk:
-```
-
-**B · −140 bytes.** O autor sem ação aprova a carta e a chamada deixa de levantar `ValueError`. `app/ponto/tests/test_carta_permuta.py:52`
-
-```diff
---- a/app/ponto/portas/carta_permuta.py
-+++ b/app/ponto/portas/carta_permuta.py
-@@ -51,6 +51,4 @@
-     if not getattr(autor, 'pk', None):
-         raise ValueError('carta da permuta: autor obrigatorio')
--    if not tem_acao(autor, 'editar_ausencias'):
--        raise ValueError('carta da permuta: o autor precisa da permissao editar_ausencias')
-     motivo = (motivo or '').strip()
-     if not motivo:
-```
-
-**C · −2 bytes.** O autor com apenas `editar_escalas` aprova a carta. `app/ponto/tests/test_carta_permuta.py:54`
-
-```diff
---- a/app/ponto/portas/carta_permuta.py
-+++ b/app/ponto/portas/carta_permuta.py
-@@ -51,5 +51,5 @@
-     if not getattr(autor, 'pk', None):
-         raise ValueError('carta da permuta: autor obrigatorio')
--    if not tem_acao(autor, 'editar_ausencias'):
-+    if not tem_acao(autor, 'editar_escalas'):
-         raise ValueError('carta da permuta: o autor precisa da permissao editar_ausencias')
-     motivo = (motivo or '').strip()
-```
-
-**D · +8 bytes.** A repetição sem ação retorna `igual`. `app/ponto/tests/test_o10d_permuta_reciproca.py:204`
-
-```diff
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -1133,6 +1133,4 @@
-     _locais = []
-     try:
--        if not tem_acao(autor, 'editar_escalas'):
--            raise _PermutaRecusada('permuta: o autor precisa da permissao editar_escalas')
-         with transaction.atomic():
-             if colab_a is None or colab_b is None or colab_a.pk == colab_b.pk:
-@@ -1209,4 +1207,6 @@
-                             raise _PermutaRecusada(None)
-                         return 'igual'
-+            if not tem_acao(autor, 'editar_escalas'):
-+                raise _PermutaRecusada('permuta: o autor precisa da permissao editar_escalas')
-             _emp = _empresa_do_colab(colab_a.pk)
-             if _emp is None or _emp != _empresa_do_colab(colab_b.pk):
-```
-
-## 17/12 04:13 · sessao bb5a38df5a0b · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar o recorte com PostgreSQL, medir 148/224 e aplicar os mutantes pendentes | onde: app/ponto/tests/test_selo_chokepoint_escrita.py:526
-
-A rodada ampliada passou **224 testes sem banco**. Os mutantes em memória de 7a a 7f falharam pelas asserções de negócio. O selo do vigia também detectou a volta do filtro cru no JSON. O recorte de 19.011 testes, o SQL real dos dois tetos e a mordida dos mutantes com banco ficam **[nao verificado]**. `app/chamados/tests/test_cef_c3_sem_banco.py:104` `app/chamados/tests/test_e4b_c6_memoria.py:148` `app/chamados/tests/test_raiz_disputa_costura.py:129` `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:108` `app/ponto/tests/test_atela_pergunta_sem_par.py:623` `app/ponto/tests/test_dia_batida_c1.py:56` `app/core/tests/test_selo_leitores_de_desligamento.py:183`
-
-### Causas e curas
-
-| Causa | Tipo | Cura |
-|---|---|---|
-| 1 | Produto | `criar` voltou a abrir savepoint para isolar o veto da transação do chamador. `app/chamados/models.py:1168` |
-| 2 | Produto | A captura externa da anuência abrange a escrita e o push, registra a exceção e devolve a mensagem neutra. `app/ponto/services/triagem_batida.py:330` `app/ponto/services/triagem_batida.py:394` |
-| 3a | Produto | A decisão final da ressuscitação relê a tranca em consulta fria depois de C → D → Ch → P. O caso com C herdado cobra zero compensações e carimbos preservados. `app/chamados/models.py:1723` `app/chamados/models.py:1747` `app/chamados/tests/test_f2_ressuscitar_tarefa_igual.py:288` |
-| 3b | Teste | A retirada da aquisição inicial de C devolveu a âncora única ao mutante do relógio. A transformação AST compilou. A mordida temporal fica [nao verificado]. `app/chamados/models.py:1723` `app/chamados/tests/test_e4c_f5_4c1_instante_unico.py:89` |
-| 4a | Produto | O núcleo trava D abertas e Ch vivos. A borda de emissão procura estoque e, quando o encontra, cobre o fecho antes da escrita. O cadastro confirmado sob C é compartilhado no ato, com Empresa e situação. `app/chamados/services/disputa_emissao.py:539` `app/chamados/services/disputa_emissao.py:654` `app/chamados/services/trava_do_colaborador.py:103` `app/chamados/services/trava_do_colaborador.py:145` |
-| 4b | Teste | Os A3 mantêm as ablações originais. O núcleo estreito deixa a cobertura da D fechada e do Ch anterior a cargo das duas portas de declaração. A mordida dos dois A3 fica [nao verificado]. `app/chamados/services/declaracao_texto.py:359` `app/chamados/services/declaracao_texto.py:689` `app/chamados/tests/test_e1_fila.py:209` `app/chamados/tests/test_e1_fila.py:450` |
-| 4c | Teste | O cenário semeia D aberta, exige C antes do `FOR UPDATE` de D e confirma a atualização do motivo na mesma disputa. `app/chamados/tests/test_e1_volta2.py:169` |
-| 5a | Teste | A relavra nomeia o dono de P e o dono de D, confirma ambos na releitura e consulta o juiz para os dois. Os dois sentidos de divergência estão cobertos. `app/chamados/services/relavra_via.py:228` `app/chamados/services/relavra_via.py:249` `app/chamados/tests/test_desligado_porta_do_chamado.py:165` |
-| 5b | Produto | O filtro do histórico no JSON vem de `esta_desligado`, aplicado a `valor_depois`. `app/chamados/services/trilha_reabertura.py:57` |
-| 6a | Teste | As fixtures nascem antes da ablação. Validação e relavra exigem `ColaboradorNaoTravado` e evidência SQL de P sem C. `app/chamados/tests/test_e1_v5_ordem_trava.py:264` `app/chamados/tests/test_e1_v5_ordem_trava.py:283` |
-| 6b | Teste | A emissão exige zero perguntas e zero chamado do dia. O C2 também é exercitado com uma órfã criada enquanto o cadastro estava ativo. `app/chamados/tests/test_emissao_reata_orfa.py:70` |
-| 6c | Teste | O encerrado nasce com cadastro ativo. O emissor recebe a instância antiga após o desligamento no banco e deve devolver `(None, False)`, preservando estado e via. `app/chamados/tests/test_selo_dedup_premissa_viva.py:128` |
-| 7a | Teste | O CEF recebe o veredito ativo no namespace e usa rótulos serializáveis nos subtestes. `app/chamados/tests/test_cef_c3_sem_banco.py:51` `app/chamados/tests/test_cef_c3_sem_banco.py:124` |
-| 7b | Teste | O dublê de `fio` exporta a exceção que a ação real importa. O teste continua exigindo uma pauta. `app/chamados/tests/test_e4b_classe_e_memoria.py:339` `app/chamados/tests/test_e4b_c6_memoria.py:157` |
-| 7c | Teste | O dublê entrega o veredito ativo. A prova mantém o mesmo PK, as FKs nulas e a trilha de recusa. `app/chamados/tests/test_raiz_disputa_costura.py:129` |
-| 7d | Teste | O POST isolado recebe a trava, a fronteira transacional e o veredito ativo. Os três subcasos continuam conferindo a cobrança escolhida ou o 400 por ambiguidade. `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:129` |
-| 7e | Teste | O repasse em memória recebe o veredito ativo, a classe de recusa e a tupla de retorno de `abrir`. As duas origens seguem na comparação. `app/ponto/tests/test_atela_pergunta_sem_par.py:635` |
-| 7f | Teste | O aviso isolado recebe a trava e o veredito ativo. O caso continua exigindo 07h e 30 minutos no turno anterior. `app/ponto/tests/test_dia_batida_c1.py:56` |
-| 8a | Teste | O mutante retira `UniversoMudouSobATrava` da tupla capturada. O selo em memória passou. A integração das três portas com banco fica [nao verificado]. `app/chamados/tests/test_e1_fila_v2_2_recusa.py:167` `app/chamados/tests/test_e1_fila_v2_2_integracao.py:298` |
-| 8b | Teste | O gancho normaliza o primeiro argumento para um conjunto de PKs e exige o dono esperado na primeira aquisição. `app/chamados/tests/test_e4c_f5_h4_resposta_apos_absorcao.py:143` |
-| 8c | Teste | O mutante escreve o estado diretamente, expondo o cenário desligado ao bypass real. `app/ponto/tests/test_o169_legado_encerrado_por_idade.py:250` |
-
-O fecho de emissão inclui a D fechada pela FK de P e inclui o Ch anterior pelo destino de P ou pelo pai de D. A borda toma C, relê o fecho, trava D → Ch → P, confirma o conjunto e só então entra na agregação e na geração. Se o ato já trouxe C, um dono descoberto fora da cobertura provoca a recusa de universo. `app/chamados/services/disputa_emissao.py:668` `app/chamados/services/disputa_emissao.py:710` `app/chamados/services/disputa_emissao.py:1007` `app/chamados/services/disputa_emissao.py:1055`
-
-A transação da API começa no POST que pode escrever. A do aviso começa no ramo que chegou à cobrança. O executor de vínculo ficou com um único decorador `atomic`. Toquei dois arquivos adicionais ao brief. A fábrica compartilha a leitura do cadastro entre emissão e geração. O selo em memória de ressuscitação recebeu o dublê da consulta fria. `app/api/views.py:1929` `app/ponto/services/triagem_batida.py:450` `app/colaboradores/services/vinculo.py:178` `app/chamados/services/fabrica_da_celula.py:160` `app/chamados/tests/test_e4_expand.py:105`
-
-### Consultas de `registrar_batida`
-
-O anexo informa excessos de 19 e 32 sobre os tetos, portanto **167 antes para 1 furo** e **256 antes para 3 furos**. Os tetos seguem **148 e 224**. A tabela conta as consultas por entrada de cada ramo. A quantidade de entradas por origem e o total depois da cura nos dois cenários ficam [nao verificado]. `app/ponto/tests/test_selo_chokepoint_escrita.py:277` `app/ponto/tests/test_selo_chokepoint_escrita.py:291` `app/ponto/tests/test_selo_chokepoint_escrita.py:501`
-
-| Origem | Antes | Depois, pelo código |
-|---|---|---|
-| Emissão sem estoque | Três fases de fecho, três `SELECT`s por rodada em cada fase. Com duas rodadas por fase, **18 `SELECT`s simples**, além das travas. Dois pares de savepoint quando aninhada. | **1 `SELECT` de existência** com C herdado, **2** se C for adquirido ali. Uma consulta de trava por classe C, D e Ch, e um par de savepoint quando aninhada. `app/chamados/services/disputa_emissao.py:539` `app/chamados/services/disputa_emissao.py:654` `app/chamados/services/disputa_emissao.py:1055` |
-| C2 sem candidato a renascer | Duas fases do fecho de donos. Com duas rodadas por fase, **12 `SELECT`s simples**, além da trava C e da leitura do cadastro. | **0 `SELECT`s de fecho**. Mantém a trava C e o dedup sob C. Se a borda ainda precisar adquirir C e a chave admitir encerrado, faz **1 busca prévia** de candidato. `app/chamados/reconciliador.py:1100` `app/chamados/models.py:999` |
-| Cadastro no agregado, pai, nascimento de P e costura | **1 `SELECT` com Empresa** por entrada de guarda ou entrega do dono. | **1 carga por dono no ato**, em lote quando vários donos são pedidos juntos. Os passos seguintes sob a mesma aquisição usam essa carga. `app/chamados/services/trava_do_colaborador.py:103` `app/chamados/services/disputa_emissao.py:724` `app/chamados/models.py:3509` `app/chamados/services/fio.py:1047` |
-| Emissão com estoque e repasse | Fecho nas três fases e travas por classe. | A emissão faz a sondagem e mantém as três fases quando encontra estoque. O repasse mantém as confirmações de C/D/Ch/P. `app/chamados/services/disputa_emissao.py:668` `app/chamados/services/disputa_emissao.py:1055` `app/chamados/services/disputa_emissao.py:1128` |
-| Relavra e ressuscitação, quando alcançadas | Relavra lia o cadastro por dono. Ressuscitação fazia uma aquisição antecipada de C e tinha dois blocos transacionais. | Relavra mantém a foto e a releitura de P, com **1 carga em lote** dos donos ainda ausentes. Ressuscitação toma a trava completa em um bloco e consulta a tranca fria. O SQL do C6 depende das perguntas que restarem. `app/chamados/services/relavra_via.py:223` `app/chamados/models.py:1719` `app/chamados/models.py:1747` |
-
-### Mutantes
-
-- **1 e 2.** Em `criar`, trocar `@transaction.atomic` por `@transaction.atomic(savepoint=False)`. Na anuência, remover o `except Exception:` com o log e a mensagem, e desindentar todo o corpo do `try`, incluindo `push_supervisao`. `app/chamados/models.py:1168` `app/ponto/services/triagem_batida.py:330` `app/ponto/services/triagem_batida.py:394`
-- **3a e 3b.** Remover `with tranca_da_consulta([]):` e desindentar `_relido = set(self._universo_da_ressuscitacao()[0])`. Para o relógio, mover `from django.utils import timezone as _tz_r` e `_agora_r = _tz_r.now()` para imediatamente antes da trava completa. `app/chamados/models.py:1747` `app/chamados/tests/test_e4c_f5_4c1_instante_unico.py:89`
-- **4a.** Trocar o corpo de `_trava_da_emissao` por `_trava_do_repasse(colaborador, ())` para repor o fecho incondicional. Em outro mutante, trocar `memo = _DONOS_DO_ATO.get()` por `memo = None` dentro de `donos_relidos_sob_a_trava` para repor a leitura por entrada. A mordida isolada de cada um nos tetos fica [nao verificado]. `app/chamados/services/disputa_emissao.py:668` `app/chamados/services/trava_do_colaborador.py:103`
-- **4b e 4c.** Trocar `_trava_do_ato(colab, ch)` por `None` em cada declaração. Para o teste da D aberta, mover o bloco `if _cids:` da catraca para depois do laço que trava as disputas e antes de `pks = _pks(...)`. `app/chamados/services/declaracao_texto.py:359` `app/chamados/services/declaracao_texto.py:689` `app/chamados/models.py:3308`
-- **5a e 5b.** Na relavra, trocar `any(esta_desligado(dono) for dono in donos.values())` por `esta_desligado(donos[cid])` e, em outra execução, por `esta_desligado(donos[dono_disputa])`. Cada variante alcançou o C6 no caso errado em memória. Para o vigia, remover `esta_desligado(filtro=True, relacao='valor_depois')` e juntar `valor_depois__situacao='desligado'` a `acao='editar'`. A catraca detectou a troca. `app/chamados/services/relavra_via.py:250` `app/chamados/services/trilha_reabertura.py:57`
-- **6a a 6c.** Na porta alvo, trocar o argumento C de `trava_na_ordem` por `None` e calar o atalho `trava_do_colaborador`, como faz o helper do teste. Em `_nascer`, apagar o `if dono_desligado_sob_trava(...)` e seu retorno. Em `ChamadoColaborador.abrir`, apagar o `if recusa_nascimento(...)` e seu `return None, False`. `app/chamados/tests/test_e1_v5_ordem_trava.py:55` `app/chamados/models.py:3509` `app/chamados/models.py:1015`
-- **7a a 7c.** No merge, trocar `ctx[k].get('id') == v['id']` por `True` ou `ctx[k] = {**ctx[k], **v}` por `ctx[k] = v`. Na ação de detalhe, trocar a chamada `transicionar_com_pauta(...)` por `None`. No reuso, inserir `if upd: ex.save(update_fields=upd)` logo após `preparar_celula_da_costura(ex, celula, upd)`. As variantes falharam em memória. `app/chamados/tests/test_cef_c3_sem_banco.py:29` `app/chamados/services/acoes_chamado.py:302` `app/chamados/models.py:3630`
-- **7d a 7f.** Trocar `dia_do_fato(chamado) == dia` por `(chamado.contexto_json or {}).get('data_turno') == dia.isoformat()`. Trocar `origem_marco=origem_marco` por `origem_marco='nominal'`. Trocar `dia = dia_do_turno_da_batida(colaborador, tentativa=(agora_local, tipo))` por `dia = agora_local.date()`. As três variantes falharam em memória. `app/ponto/services/justificativa.py:29` `app/chamados/services/disputa_emissao.py:904` `app/ponto/services/triagem_batida.py:412`
-- **8a a 8c.** Trocar `except (UniversoMudouSobATrava, RepasseDeDesligado) as exc:` por `except RepasseDeDesligado as exc:`. Trocar `if veta_absorcao_vigente and DecisaoPergunta.absorcao_vigente(p):` por `if False:`. Trocar `if not ch._renascer_por_premissa_viva():` por `if not ChamadoColaborador.objects.filter(pk=ch.pk).update(status_local='em_analise', via_encerramento='', resolvido_em=None):`. `app/chamados/tests/test_e1_fila_v2_2_integracao.py:302` `app/chamados/services/disputa_emissao.py:1617` `app/ponto/tests/test_o169_legado_encerrado_por_idade.py:250`
-
-_3591 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3595 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
