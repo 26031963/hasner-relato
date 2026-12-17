@@ -9147,6 +9147,11 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 15:32 superado O317 inteira_b1/r.rc (15:30 rc=3): idem
 - 15:32 DESPACHO O317: a (a dupla lavra muda numero? quantos pares?) -> Codex leitura; sem construtor b2 ate o numero
 - 15:32 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN jaula_docker/r.rc (15:30 rc=2): na jaula caem 4 de 18 medidos: ensaio_fora_do_postgres_de_prod, inventario_pessoal_no_commit, publicacao_sem_nome e rm_com_guarda
+- 15:33 colhido BO-PILULA-DISSONANTE-FALLBACK verif_c1/r.rc (15:29 rc=0): os 2 achados vao a fila: falha da particao derruba a pagina desde antes e falha alto; gestor sem staff = 0 usuarios em prod (logs/BO-PILULA-DISSONANTE-FALLBACK/sonda_gestor/saida.txt)
+- 15:33 superado BO-PILULA-DISSONANTE-FALLBACK inteira_c1/r.rc (15:29 rc=3): trocada pela inteira_j1 do comboio com a CAL-RODAPE, 539633015
+- 15:33 no comboio com a BO-PILULA, inteira_j1 no ar
+- 15:35 pouso_j2 recusado pelo B3 (15:33, rc=3 no commit, nada pousou): o ensaio f6fc40210 declara duas obras e bin/disjuntor.py::_tree_da_obra so solta arvore de uma dona
+- 15:35 DECIDIDO PELA LEI COBPARC-ARVORE-ENSAIO-1712-0057: ensaio de um pai so da A4 (a15bc8b0f), inteira_k1 e opus final proprio; a COBPARC pousa logo depois, sobre a arvore conjunta ja certificada e aprovada | contestavel
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
