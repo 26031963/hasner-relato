@@ -1,7 +1,83 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 20:38** · publicado em **17/12/2026 20:38** (UTC-3)
+> Ultima resposta processada: **17/12/2026 20:48** · publicado em **17/12/2026 20:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 20:48 · sessao 65778a2890cb · PAUTA-09-TERCEIRO-LADO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 3 | proximo: certificar os mutantes restantes | onde: app/pautas/tests/test_pauta_pago_x_devido_exportada.py:297
+
+## BLOQUEIO
+
+**Zero. O bloqueio da b9 foi sanado.** A nova filha descreve corretamente o universo da conta e o teto diário do realizado. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:177` · `app/ponto/services/dia_pago.py:421`
+
+### 1. Conferência da frase
+
+| Caso | Comportamento confirmado |
+|---|---|
+| Folga com realizado positivo | Excluída da soma. `app/ponto/services/dia_pago.py:421` |
+| Ausência | Entra no previsto e no realizado limitado ao previsto diário. `app/ponto/services/dia_pago.py:428` |
+| Férias e afastamento | Entram quando lavrados como `ausencia`. `app/escala/utils.py:1275` |
+| Dia incerto | `sem_ancora` entra na contagem de incertos quando classificado como trabalho ou ausência. `app/ponto/services/fechamento.py:1292` |
+| Demissão | Fora do universo, resulta em `sem_devido`. Dias classificados como `fora_vinculo` ficam fora da soma. `app/ponto/services/fechamento.py:556` · `app/escala/services/leitor_celula.py:520` |
+| Competência sem células dentro do vínculo | Resulta em `sem_devido`, sem filha. `app/ponto/services/fechamento.py:1289` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:132` |
+| Dias previstos maiores que zero | A frase usa a contagem devolvida pela apuração, com singular e plural. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:181` |
+
+O contraexemplo da b9 agora está exercitado com 240 minutos na grade de folga e zero na rubrica de realizado. `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:232` · `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:259`
+
+Nos quatro colaboradores descritos pelo anexo x_6, a redação é compatível com as classificações relatadas, inclusive o dia previsto com zero minutos de col212. Causa individual e pagamento efetivo no Domínio [nao verificado].
+
+### 2. Leitores das filhas
+
+| Leitor | Efeito |
+|---|---|
+| Dry e escrita | Usam a mesma lista ordenada. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:186` |
+| Reversão | Percorre PKs registrados e cancela individualmente as elegíveis. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:283` |
+| `_diz_existente` | Compara os textos completos em ordem de PK. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:260` |
+| Tela DP | Mostra filhas como pautas individuais e como respostas no fio. `app/pautas/services.py:345` · `app/pautas/views.py:46` |
+| Copiloto | Renderiza os textos. `app/templates/core/_copiloto.html:406` · `app/templates/core/_copiloto.html:417` |
+| Mensageria | Conta pautas vivas e transmite seus textos. `app/api/views_mensageria.py:1348` · `mensageria/nucleo/ferramentas.py:2245` |
+| Contadores | Cada filha nova acrescenta uma pauta viva e não lida. `app/pautas/services.py:357` · `app/pautas/services.py:382` |
+
+A nota com prefixo, para col212 e um dia previsto, ocupa 433 dos 500 caracteres permitidos. O empacotador também verifica o teto antes da escrita. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:177` · `app/pautas/services.py:146`
+
+Leitor que interprete a primeira filha como número [nao verificado].
+
+### 3. Pauta antiga divergente apenas no texto
+
+A diferença textual produz `ja_existia=1`, `ja_divergente=1` e `escritas=0`. O balde permanece igual e a divergência, isoladamente, termina normalmente. O aviso agora descreve a diferença entre filhas. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:211` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:262`
+
+O teste confirma a preservação dos PKs e textos antigos, além da lista de reversão vazia. Ato posterior do DP em decorrência do aviso [nao verificado]. `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:358`
+
+### 4. Gravado da 09 e consultas
+
+- A b10 altera a montagem textual em memória. Zero consulta nova nessa volta. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:173`
+- Contra a main, `calcular_devido=True` passa a percorrer a apuração da competência guardada. A chamada mantém `somente_leitura=True` e a lavratura de `DiaPago` desativada. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:125` · `app/ponto/services/fechamento.py:720` · `app/ponto/services/fechamento.py:766`
+- O teste compara todas as colunas de `FechamentoMensal` e `DiaPago` antes e depois do dry e da escrita. Igualdade byte a byte em produção [nao verificado]. `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:118`
+
+### 5. REDs e mutantes
+
+O anexo x_9 informa 184 testes verdes e cinco falhas entre os 35 testes sem a cura da volta. As primeiras asserções esperadas pela leitura da árvore são estas. [nao verificado]
+
+| Caso | Asserção que deve cair sem a b10 |
+|---|---|
+| Folga com 240 minutos | Frase nova ausente. `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:251` |
+| Um dia previsto | Singular novo ausente. `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:284` |
+| Dois dias previstos | Plural novo ausente. `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:297` |
+| Realizado sem resposta | Frase nova ausente. `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:328` |
+| Pauta b9 | `ja_divergente=0` quando o teste exige `1`. `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:359` |
+
+Os quatro mutantes entregues têm asserções correspondentes. Os tracebacks e os resultados individuais pelo `call_command` estão [nao verificado].
+
+## FILA
+
+1. **Limites dos leitores.** Permanecem as 50 posições da aba, 20 respostas do fio, inclusive canceladas, e 30 posições da mensageria. A filha ocupa uma posição nesses leitores. `app/pautas/views.py:46` · `app/pautas/views.py:61` · `app/api/views_mensageria.py:1344`
+
+2. **Alcance da prova do gravado.** O hash existente é truncado, exclui carimbos e cobre o mensal. A prova envolvendo todas as colunas de `DiaPago` está no cenário de teste. `app/ponto/portas/regen_exportada.py:35` · `app/ponto/portas/regen_exportada.py:56` · `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:118`
+
+3. **Mutantes faltantes.** Trocar `elif dias > 1` por `elif dias == 2` preservaria os casos de um e dois dias. Falta provar três ou mais. Também falta, no teste da Pauta, um dia de trabalho ou ausência com previsto zero e realizado positivo para exercitar diretamente o teto diário. A autoridade já possui teste próprio desse teto. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:184` · `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:286` · `app/ponto/tests/test_retrato_exportada.py:47`
+
+**Identidade da cópia.** Os blobs locais do comando e do teste coincidem com `d7ff8ec15` e `f5f2ce5eb` dos anexos. Identidade integral com o hash solicitado [nao verificado], por ausência de metadados Git. Nenhum arquivo foi alterado.
 
 ## 17/12 20:38 · sessao 221552c12edd · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
 
@@ -2718,347 +2794,4 @@ O escritor financeiro e o juiz da competência continuam centralizados. A nova i
 
 Verificação restrita à leitura da cópia e aos anexos fornecidos. Identidade Git, execução independente dos testes e efeitos em produção [nao verificado]. [nao verificado]
 
-## 17/12 20:03 · sessao e8444878ce81 · BO-[nome]-DESTRAVA · construtor · origem=Code
-
-RESUMO: achado | proximo: conferir o diff | onde: app/folha/retrato_folha.py:1184
-
-A cura foi construída nos pontos de lavra, união e apresentação diária. `app/folha/retrato_folha.py:982` `app/folha/retrato_folha.py:1052` `app/folha/retrato_folha.py:1258`
-
-**Resultado das verificações**
-
-| Verificação | Resultado |
-|---|---|
-| RED na base | Bloqueado pela ausência de `django.core`. RED causal [nao verificado]. `app/manage.py:11` |
-| Testes integrados após a cura | Mesmo bloqueio. [nao verificado]. `app/manage.py:11` |
-| Regressão sem banco | 47 testes executados, 43 passaram e 4 foram ignorados pela suíte existente. `app/folha/tests/test_os6_fio_unico_sem_banco.py` `app/folha/tests/test_os6_botao_do_dia.py` `app/folha/tests/test_os6_botao_do_dia_c6.py` |
-| Sintaxe | Cinco arquivos compilados em memória. |
-| Mutantes | Sintaxe conferida. Execução dos testes integrados contra os mutantes [nao verificado]. | [nao verificado]
-
-Além dos dois arquivos previstos, ajustei três bancadas existentes para alimentar o carregador cadastral introduzido pela lavra. `app/folha/tests/test_os6_botao_do_dia.py:80` `app/folha/tests/test_os6_fio_unico_sem_banco.py:490` `app/folha/tests/test_retrato_porta_pelo_motivo.py:141`
-
-## Patch
-
-```diff
-diff --git a/app/folha/retrato_folha.py b/app/folha/retrato_folha.py
---- a/app/folha/retrato_folha.py
-+++ b/app/folha/retrato_folha.py
-@@ -978,7 +978,8 @@
- 
- def _unir_linhas_do_colab(linhas):
-     unida = dict(linhas[0], linhas_gravadas=linhas)
--    for campo in ('datas', 'dias_sem_leitura', 'dias_sem_porta', 'motivos_por_dia', 'tarefas_retencao'):
-+    for campo in ('datas', 'dias_sem_leitura', 'dias_sem_porta', 'motivos_por_dia', 'tarefas_retencao',
-+                  'avisos_cadastrais'):
-         if any(campo in linha for linha in linhas):
-             unida[campo] = [valor for linha in linhas for valor in linha.get(campo) or ()]
-     return unida
-@@ -1047,6 +1048,11 @@
-             dias[data] = estado_da_data(data, 'sem_acao_exigivel')
-         if somente_estados:
-             return [], dias
-+
-+        avisos = {aviso['data']: aviso['texto'] for aviso in linha.get('avisos_cadastrais') or ()}
-+        for data, texto in avisos.items():
-+            dia = dias.setdefault(data, estado_da_data(data, 'sem_acao_exigivel'))
-+            dia['rotulo'] = f"{dia['rotulo']} · {texto}" if dia['rotulo'] else texto
- 
-         agregadas = portas_da_retencao(linha, somente_agregadas=True) if legado and tem_fio else _destinos_publicados(
-             [r for r in publicacoes if not r.get('data')])
-@@ -1175,6 +1181,41 @@
-     return _out
- 
- 
-+def _avisos_cadastrais(por_colab):
-+    """Lê a causa cadastral dos dias indefinidos publicados, na lavra.""" [nao verificado]
-+    from datetime import date
-+
-+    pares = [(cid, date.fromisoformat(par['data']))
-+             for cid, linha in por_colab.items() for par in linha.get('motivos_por_dia') or ()
-+             if par['motivo'] == 'espelho_indefinida']
-+    if not pares:
-+        return {}
-+
-+    from escala.alimentacao import vinculos_dos_dias
-+
-+    vinculos = vinculos_dos_dias(pares)
-+    defeitos = {}
-+    avisos = {}
-+    for cid, data in pares:
-+        vinculo = vinculos[(cid, data)]
-+        if vinculo is None:
-+            continue
-+        chave = (vinculo.pk, data.year, data.month)
-+        if chave not in defeitos:
-+            defeitos[chave] = vinculo.defeito_folga_nao_definida(data)
-+        if not defeitos[chave]:
-+            continue
-+        from ponto.management.commands.e6_oraculo import dono_da_divergencia
-+        dono = dono_da_divergencia((), False, folga_nao_definida=True)
-+        if dono == 'CADASTRO':
-+            avisos.setdefault(cid, []).append({
-+                'data': data.isoformat(), 'dono': dono,
-+                'texto': 'Cadastro de folga pendente. Defina a folga do 6x1 no Plano de Folgas, '
-+                         'para o vínculo desta data e seu mês civil.',
-+            })
-+    return avisos
-+
-+
- def montar_linhas(empresa, mes, ano, *, agora, hoje=None):
-     """A UNICA DERIVACAO: o universo da competencia, uma linha por pessoa. -> list[dict]
- 
-@@ -1214,6 +1255,7 @@
-     # o `agora` e o do LAVRADOR (borda): o fio do dia e a porta que a `tarefa_do_dia` publica naquele instante
-     _r = fora_da_folha(empresa, mes, ano, com_itens=True, agora=agora, com_motivos_por_dia=True)
-     _por_colab = {c['colab']: c for c in _r.get('colabs') or []}
-+    _avisos = _avisos_cadastrais(_por_colab)
-     _itens = _r.get('itens') or []
-     publicacoes_dos_turnos = _r.get('publicacoes_dos_turnos', {})
-     _causa = _causas_gravadas([i.get('colaborador_id') for i in _itens], mes, ano)
-@@ -1260,6 +1302,8 @@
-         }
-         if _c.get('motivos_por_dia'):
-             _linha['motivos_por_dia'] = _c['motivos_por_dia']
-+        if _cid in _avisos:
-+            _linha['avisos_cadastrais'] = _avisos[_cid]
-         if _mo == 'ferias_com_batida' and 'dias_do_turno_ferias_com_batida' in _i:
-             _linha['dias_do_turno_ferias_com_batida'] = [str(dia) for dia in _i['dias_do_turno_ferias_com_batida']]
-         _linhas.append(_linha)
-diff --git a/app/folha/tests/test_bo_deise_destrava.py b/app/folha/tests/test_bo_deise_destrava.py
-new file mode 100644
---- /dev/null
-+++ b/app/folha/tests/test_bo_deise_destrava.py
-@@ -0,0 +1,191 @@
-+from collections import Counter
-+from datetime import date, time
-+from io import StringIO
-+from types import SimpleNamespace
-+from unittest.mock import patch
-+
-+from django.contrib.auth.models import Permission, User
-+from django.core.management import call_command
-+from django.test import TestCase
-+from django.urls import reverse
-+from django.utils import timezone
-+from freezegun import freeze_time
-+
-+from chamados.services.limbo_folgas import pai_limbo_vivo
-+from colaboradores.models import Colaborador, Empresa, Posto, Praca, Setor
-+from colaboradores.views import _pode_abrir_porta_do_retrato
-+from escala.alimentacao import vinculos_dos_dias
-+from escala.models import CelulaDia, EscalaColaborador, FolgaDia, TipoEscala
-+from folha.models import RetratoFolha
-+from folha.retrato_folha import linha_do_colab, portas_e_dias_da_linha
-+from ponto.management.commands.e6_oraculo import dono_da_divergencia
-+from ponto.models import FechamentoMensal
-+
-+
-+AVISO = ('Cadastro de folga pendente. Defina a folga do 6x1 no Plano de Folgas, '
-+         'para o vínculo desta data e seu mês civil.')
-+DATAS_AVISO = ['2026-10-22', '2026-10-23', '2026-10-24']
-+
-+
-+@freeze_time('2026-11-25 15:00:00')
-+class BoDeiseDestravaTest(TestCase):
-+    @classmethod
-+    def setUpTestData(cls):
-+        cls.empresa = Empresa.objects.create(razao_social='BO FOLGA', cnpj='00000000000272',
-+                                             ativa=True, dia_inicio_competencia=21)
-+        praca = Praca.objects.create(nome='BO PRACA', cidade='Londrina', estado='PR', ativa=True)
-+        posto = Posto.objects.create(nome='BO POSTO', empresa=cls.empresa, praca=praca, ativo=True)
-+        cls.colab, cls.sem_vinculo = [Colaborador.objects.create(
-+            nome=f'col{n}', cpf=f'9000000000{n}', codigo_dominio=str(n), empresa=cls.empresa,
-+            posto=posto, situacao='ativo', data_admissao=date(2026, 10, 21)) for n in (1, 2)]
-+        for colab in (cls.colab, cls.sem_vinculo):
-+            FechamentoMensal.objects.create(colaborador=colab, mes=11, ano=2026, status='aprovado',
-+                                           turnos_abertos=0, inconsistencias=0, horas_trabalhadas=8)
-+        sem_folga, fixa = [TipoEscala.objects.create(
-+            codigo=codigo, descricao=codigo, tipo_ciclo=TipoEscala.CICLO_6x1,
-+            hora_inicio=time(8), hora_fim=time(17), folga_dia_semana=folga)
-+            for codigo, folga in (('BO-SEM', ''), ('BO-FIXA', '6'))]
-+        # Acervo histórico: sem disparar a geração de células da porta de cadastro.
-+        cls.antigo, cls.atual = EscalaColaborador.objects.bulk_create([
-+            EscalaColaborador(colaborador=cls.colab, posto=posto, tipo_escala=sem_folga,
-+                               data_inicio=date(2026, 10, 21), data_fim=date(2026, 11, 5), ativa=False),
-+            EscalaColaborador(colaborador=cls.colab, posto=posto, tipo_escala=fixa,
-+                               data_inicio=date(2026, 11, 6), ativa=True),
-+        ])
-+        FolgaDia.objects.create(escala_colaborador=cls.antigo, data=date(2026, 11, 2))
-+        casos = [(iso, 'indefinida', cls.antigo, cls.colab) for iso in DATAS_AVISO] + [
-+            ('2026-10-25', 'concorde', cls.antigo, cls.colab),
-+            ('2026-10-26', 'furo', cls.antigo, cls.colab),
-+            ('2026-11-03', 'indefinida', cls.antigo, cls.colab),
-+            ('2026-11-07', 'indefinida', cls.atual, cls.colab),
-+            ('2026-11-08', 'indefinida', None, cls.sem_vinculo),
-+        ]
-+        protestos = {'indefinida': ['PREVISTO_COM_DIA_INDEFINIDO'], 'furo': ['FURO_SEM_COBRANCA']}
-+        for iso, veredito, vinculo, colab in casos:
-+            CelulaDia.objects.create(colaborador=colab, data=date.fromisoformat(iso), trabalha=True,
-+                                     escala_geradora=vinculo, veredito=veredito,
-+                                     protestos=protestos.get(veredito, []))
-+        dp = Setor.objects.create(empresa=cls.empresa, nome='BO DP', competencia='dp')
-+        dp.refresh_from_db()
-+        cls.dp = User.objects.create_user('bo_dp', is_staff=True)
-+        cls.dp.groups.add(dp.group)
-+        cls.editor = User.objects.create_user('bo_editor', is_staff=True)
-+        cls.editor.user_permissions.add(*Permission.objects.filter(
-+            content_type__app_label='colaboradores', codename__in=[
-+                'rbac_ver_cadastro', 'rbac_ver_folha', 'rbac_ver_escalas', 'rbac_editar_escalas']))
-+
-+    def _lavrar(self):
-+        call_command('lavrar_retrato_folha', empresa=self.empresa.pk, mes=11, ano=2026,
-+                     apply=True, stdout=StringIO())
-+        return RetratoFolha.objects.get(empresa=self.empresa, mes=11, ano=2026)
-+
-+    def _gaveta(self, usuario, colab):
-+        self.client.force_login(usuario)
-+        resposta = self.client.get(reverse('colaboradores:painel_colaborador', args=[colab.pk]),
-+                                   {'mes': 11, 'ano': 2026})
-+        self.assertEqual(200, resposta.status_code)
-+        self.assertContains(resposta, 'O que fazer')
-+        return resposta
-+
-+    def _aviso_no_dia(self, resposta, iso, rotulo=''):
-+        texto = f'{rotulo} · {AVISO}' if rotulo else AVISO
-+        self.assertContains(resposta, f'{iso} · {texto}</p>', count=1)
-+
-+    def test_lavra_e_gaveta_so_avisam_a_causa_no_vinculo_e_mes_do_dia(self):
-+        self.assertIsNone(pai_limbo_vivo(self.colab.pk))
-+        self.assertEqual('CADASTRO', dono_da_divergencia((), False, sem_vinculo_no_dia=True))
-+        # C19 sem porta: o aviso independe do fio. O retentor e os juízes cadastrais são reais.
-+        real = EscalaColaborador.defeito_folga_nao_definida
-+        with patch('chamados.services.tarefa_do_dia.carga_da_tarefa',
-+                   return_value=SimpleNamespace(tarefa=lambda colab, dia: None)), \
-+                patch('escala.alimentacao.vinculos_dos_dias', wraps=vinculos_dos_dias) as carga, \
-+                patch.object(EscalaColaborador, 'defeito_folga_nao_definida', autospec=True,
-+                             side_effect=real) as juiz, \
-+                patch('ponto.management.commands.e6_oraculo.dono_da_divergencia',
-+                      wraps=dono_da_divergencia) as dono:
-+            retrato = self._lavrar()
-+            linha = linha_do_colab(retrato, self.colab.pk)
-+            pares = {p['data']: p['motivo'] for p in linha['motivos_por_dia']}
-+            for iso in DATAS_AVISO + ['2026-11-03', '2026-11-07']:
-+                self.assertEqual('espelho_indefinida', pares[iso])
-+            self.assertEqual('espelho_furo', pares['2026-10-26'])
-+            self.assertNotIn('2026-10-25', pares)
-+            sem = linha_do_colab(retrato, self.sem_vinculo.pk)
-+            self.assertEqual([{'data': '2026-11-08', 'motivo': 'espelho_indefinida'}], sem['motivos_por_dia'])
-+            self.assertEqual([{'data': iso, 'dono': 'CADASTRO', 'texto': AVISO} for iso in DATAS_AVISO],
-+                             sorted(linha.get('avisos_cadastrais', []), key=lambda aviso: aviso['data']))
-+            self.assertFalse(sem.get('avisos_cadastrais'))
-+            carga.assert_called_once()
-+            self.assertEqual(len(DATAS_AVISO), dono.call_count)
-+            self.assertEqual(Counter({(self.antigo.pk, 2026, 10): 1, (self.antigo.pk, 2026, 11): 1,
-+                                      (self.atual.pk, 2026, 11): 1}),
-+                             Counter((v.pk, d.year, d.month) for (v, d), _ in juiz.call_args_list))
-+            juiz.reset_mock()
-+            dono.reset_mock()
-+            carga.reset_mock()
-+            resposta = self._gaveta(self.dp, self.colab)
-+            for iso in DATAS_AVISO:
-+                self._aviso_no_dia(resposta, iso)
-+            self.assertContains(resposta, AVISO, count=len(DATAS_AVISO))
-+            self.assertNotContains(self._gaveta(self.dp, self.sem_vinculo), AVISO)
-+            juiz.assert_not_called()
-+            dono.assert_not_called()
-+            carga.assert_not_called()
-+            # Se o juiz do dono mudar de resposta, a lavra deve respeitar a resposta dele.
-+            dono.return_value = 'ESTRUTURA'
-+            nova = linha_do_colab(self._lavrar(), self.colab.pk)
-+            self.assertFalse(nova.get('avisos_cadastrais'))
-+            self.assertNotContains(self._gaveta(self.dp, self.colab), AVISO)
-+
-+    def test_foto_unida_dp_e_editor_preservam_fio_rotulo_e_sonda(self):
-+        self.assertFalse(_pode_abrir_porta_do_retrato(self.dp, 'plano_folgas'))
-+        self.assertTrue(_pode_abrir_porta_do_retrato(self.editor, 'plano_folgas'))
-+
-+        def tarefa(colab, dia):
-+            # Respostas distintas da autoridade C19 na mesma janela. O leitor dos portões é real.
-+            if colab.pk == self.colab.pk and dia.isoformat() == DATAS_AVISO[1]:
-+                return {'fio': 'colab', 'rota': 'porta_app', 'acao': None, 'verbos': {}}
-+            if colab.pk == self.colab.pk and dia.isoformat() == DATAS_AVISO[2]:
-+                return {'fio': 'admin', 'rota': 'porta_acao', 'acao': 'plano_folgas', 'verbos': {}}
-+            return None
-+
-+        with patch('chamados.services.tarefa_do_dia.carga_da_tarefa',
-+                   return_value=SimpleNamespace(tarefa=tarefa)):
-+            retrato = self._lavrar()
-+            linha = linha_do_colab(retrato, self.colab.pk)
-+            publicacoes = {p['data']: p for p in linha['tarefas_retencao']}
-+            self.assertEqual('colab', publicacoes[DATAS_AVISO[1]]['fio'])
-+            self.assertEqual('plano_folgas', publicacoes[DATAS_AVISO[2]]['acao']['acao'])
-+            # Primeira linha legada, segunda lavrada: a união precisa ler o aviso da segunda.
-+            with patch.object(EscalaColaborador, 'defeito_folga_nao_definida') as juiz, \
-+                    patch('ponto.management.commands.e6_oraculo.dono_da_divergencia') as dono:
-+                dp_original = self._gaveta(self.dp, self.colab)
-+                self._aviso_no_dia(dp_original, DATAS_AVISO[1])
-+                self.assertContains(dp_original, 'o colaborador responder a pergunta; depois o admin valida')
-+                retrato.linhas.insert(0, {'colab': self.colab.pk, 'status': 'fora', 'motivo': 'ferias_com_batida',
-+                                         'dias': 1, 'datas': ['2026-11-10'], 'tarefas_retencao': []})
-+                retrato.save(update_fields=['linhas'])
-+                dp = self._gaveta(self.dp, self.colab)
-+                editor = self._gaveta(self.editor, self.colab)
-+                for resposta in (dp, editor):
-+                    for iso in DATAS_AVISO[:2]:
-+                        self._aviso_no_dia(resposta, iso)
-+                    self.assertContains(resposta, AVISO, count=len(DATAS_AVISO))
-+                self._aviso_no_dia(dp, DATAS_AVISO[2], 'Sem acesso à tela da ação')
-+                self._aviso_no_dia(editor, DATAS_AVISO[2])
-+                self.assertNotContains(dp, '/escala/plano-folgas/?empresa=')
-+                self.assertContains(editor, '/escala/plano-folgas/?empresa=')
-+                argumentos = dict(colab=self.colab, agora=timezone.now(), usuario=self.dp,
-+                                  pode_abrir=lambda tela: _pode_abrir_porta_do_retrato(self.dp, tela),
-+                                  somente_estados=True)
-+                estados = portas_e_dias_da_linha(linha_do_colab(retrato, self.colab.pk), **argumentos)
-+                for parte in retrato.linhas:
-+                    parte.pop('avisos_cadastrais', None)
-+                retrato.save(update_fields=['linhas'])
-+                legado = self._gaveta(self.dp, self.colab)
-+                self.assertNotContains(legado, AVISO)
-+                self.assertContains(legado, f'{DATAS_AVISO[2]} · Sem acesso à tela da ação</p>')
-+                self.assertEqual(estados, portas_e_dias_da_linha(linha_do_colab(retrato, self.colab.pk),
-+                                                                **argumentos))
-+                juiz.assert_not_called()
-+                dono.assert_not_called()
-diff --git a/app/folha/tests/test_os6_botao_do_dia.py b/app/folha/tests/test_os6_botao_do_dia.py
---- a/app/folha/tests/test_os6_botao_do_dia.py
-+++ b/app/folha/tests/test_os6_botao_do_dia.py
-@@ -77,6 +77,8 @@
-             'django.utils': modulo('django.utils', timezone=N(localdate=lambda a: a.date())),
-             'ponto.janelas': modulo('ponto.janelas', janela_fechamento=lambda *a: (min(tarefas), max(tarefas))),
-             'folha.fora_da_folha': folha,
-+            'escala.alimentacao': modulo('escala.alimentacao',
-+                                         vinculos_dos_dias=lambda pares: dict.fromkeys(pares)),
-         }
-         with leitura(portas={str(d): t for d, t in tarefas.items()}, chamados=chamados,
-                      perguntas_por_chamado=perguntas_do_fio) as (rf, _, _, pode), \
-diff --git a/app/folha/tests/test_os6_fio_unico_sem_banco.py b/app/folha/tests/test_os6_fio_unico_sem_banco.py
---- a/app/folha/tests/test_os6_fio_unico_sem_banco.py
-+++ b/app/folha/tests/test_os6_fio_unico_sem_banco.py
-@@ -477,6 +477,7 @@
-                            dna={'tipo_ciclo': '6x1'})
-                 cel_model = N(VEREDITOS_ACUSAM={veredito})
-                 tipo = N(CICLO_6x1='6x1', CICLO_12x36='12x36', CICLO_24x48='24x48')
-+                vinculo = N(pk=1, defeito_folga_nao_definida=lambda data: False)
-                 def formularios(colab_id, ofertas, *, agora):
-                     return {chave: (N(pk=consulta['chamado_id']), True) for chave, consulta, _ in ofertas}
- 
-@@ -486,6 +487,8 @@
-                     'ponto.turnos': modulo('ponto.turnos', CargaDaJanela=object),
-                     'ponto.janelas': modulo('ponto.janelas', janela_fechamento=lambda *a, dia=dia: (dia, dia)),
-                     'escala.models': modulo('escala.models', CelulaDia=cel_model, TipoEscala=tipo),
-+                    'escala.alimentacao': modulo('escala.alimentacao',
-+                                                 vinculos_dos_dias=lambda pares: dict.fromkeys(pares, vinculo)),
-                     'ponto.supra_juiz': modulo('ponto.supra_juiz', NAO_COBRAVEIS_DO_COLABORADOR=frozenset()),
-                     'chamados.juizes': modulo('chamados.juizes', FIO_SEM_PORTA='nada'),
-                     'chamados.services.fio': modulo('chamados.services.fio', alvos_disponiveis_no_fio=formularios),
-@@ -504,7 +507,7 @@
-                     carga._ler_vida = lambda: None
-                     carga._cels = {COLAB.pk: {dia: celula}}
-                     carga.celula = funcao('ponto/turnos.py', 'celula').__get__(carga)
--                    carga.vinculo = lambda *a: N(pk=1)
-+                    carga.vinculo = lambda *a: vinculo
-                     carga._resolver_lidos =
-
-[truncado em 20000 de 31602 caracteres]
-
-_3974 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3975 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
