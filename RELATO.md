@@ -8949,6 +8949,23 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 13:43 colhido BO-[nome]-DESTRAVA volta_c4/r.rc (13:42 rc=0): volta verde, Ran 20384 tests; verificador abre sozinho
 - 13:45 colhido ESMERIL-DA-FABRICA verif_r1/r.rc (13:44 rc=0): runner em sombra, bloqueia 5, fila 4; causa comum: o comparador recorta o wrapper em vez de roda-lo inteiro
 - 13:45 DESPACHO ESMERIL-DA-FABRICA: runner volta 2 -> Codex construtor (construtor_r2), oraculo = wrapper inteiro em arvore falsa, destino recusado na arvore viva
+- 13:52 colhido ESMERIL-DA-FABRICA recorte_f2/r.rc (13:47 rc=1): 6 de 6 mutantes acusados, 2 selos verdes; o 3o tinha 5 ancoras velhas, atualizadas em 0bc6ec240, e sobra o rotulo do rc 1 comum para a volta f3
+- 13:52 colhido ESMERIL-DA-FABRICA verif_f2/r.rc (13:47 rc=3): nao abriu pelo recorte vermelho; reaberto no hash novo com o achado declarado
+- 13:55 colhido UI-SETAS-CLASSE recorte_s8/r.rc (13:49 rc=1): 6 falhas de 3439, dois testes rodam em dezembro com sessao de setembro (302 para o login)
+- 13:55 colhido UI-SETAS-CLASSE verif_s8/r.rc (13:49 rc=3): nao abriu pelo recorte
+- 13:55 colhido UI-SETAS-CLASSE inteira_s8/r.rc (13:49 rc=3): nao rodou
+- 13:55 DESPACHO UI-SETAS-CLASSE: s9, so teste -> Codex construtor
+- 13:55 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA recorte_c7/r.rc (13:48 rc=1): 1 falha de 1821, a guarda nova escreve a janela de vigencia por fora da juiza
+- 13:55 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA verif_c7/r.rc (13:48 rc=3): nao abriu pelo recorte
+- 13:55 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA inteira_c7/r.rc (13:48 rc=3): nao rodou
+- 13:55 DECIDIDO PELA LEI Q1 de 25/10 (vinculo_cobre_a_data, resposta unica): a guarda pergunta a juiza, sem excecao no censo | contestavel
+- 13:55 DESPACHO WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA: c8 -> Codex construtor
+- 13:55 colhido DESLIGADO-PORTA-DO-CHAMADO volta_k3/r.rc (13:49 rc=1): 57 vermelhos de 20355, dubles sem o metodo novo, saida sem o dia do ponto e estado fora do vocabulario
+- 13:55 colhido DESLIGADO-PORTA-DO-CHAMADO verif_k3/r.rc (13:49 rc=3): nao abriu pela volta
+- 13:55 DESPACHO DESLIGADO-PORTA-DO-CHAMADO: k4 -> Codex construtor
+- 13:55 colhido BO-[nome]-DESTRAVA verif_c4/r.rc (13:48 rc=0): bloqueia 5, fila 2; oferta em dia trancado, linha mista, limbo sem leitor, consulta por pessoa e duble amplo
+- 13:55 colhido BO-[nome]-DESTRAVA inteira_c4/r.rc (13:48 rc=3): nao rodou pelo verificador
+- 13:55 DESPACHO BO-[nome]-DESTRAVA: c5 com 5 decisoes -> Codex construtor
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
