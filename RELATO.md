@@ -8809,6 +8809,21 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 11:35 Os 7 itens de fila do verif_c2 (API com mapa proprio e em_analise cru, PDF com codigo cru, erro de transicao com codigo) vao ao ESMERIL da obra
 - 11:36 colhido PAR-PELO-TURNO construtor_f8/r.rc (11:35 rc=0): das 50 falhas, 2 causas no codigo (import em aprovar, atomic da exportada) e o resto em teste antigo; f8 commitada 2e9f75b27, cadeia no ar
 - 11:36 colhido DESLIGADO-PORTA-DO-CHAMADO recorte_c19i/r.rc (11:36 rc=0): recorte e mutantes verdes; volta do meio e verificador seguem na cadeia
+- 11:37 correcao da linha anterior: o recorte_c19i teve 2 mutantes vivos em 33 (c_06 push sem chamado; i_14 pergunta encerrada no desligamento contada como criada)
+- 11:37 colhido DESLIGADO-PORTA-DO-CHAMADO verif_c19i/r.rc (11:36 rc=3): verificador nao abriu por causa dos 2 mutantes vivos
+- 11:37 passo K commitado cba2daba7 (mata o c_06); teste do i_14 -> construtor Codex k2
+- 11:38 colhido O50-CELULA-APOS-DESLIGAMENTO decisao_lei/r.rc (11:36 rc=0): origem abre sem pergunta de lei; censo na sombra 2.580 dias de trabalho depois da demissao (09: 340, 10: 1.109, 11: 1.131)
+- 11:38 DECIDIDO PELA LEI O155-B-1712-1120: a origem do O50 vem antes; competencia_ja_paga so pesa no passivo | contestavel
+- 11:38 PUXA O50-CELULA-APOS-DESLIGAMENTO -> PAR-PELO-TURNO: as duas mexem em app/ponto/portas/celula.py; brief da c1 pronto
+- 11:38 colhido BO-[nome]-DESTRAVA recorte_c3/r.rc (11:37 rc=0): 2956 testes OK e 7 de 7 mutantes mortos; volta, verificador e inteira seguem na cadeia
+- 11:38 colhido O10-D-PERMUTA-RECIPROCA triagem_selos/r.rc (11:38 rc=0): 9 selos vermelhos, 6 de ambiente da copia, 3 herdados da main que a ORFAOS cura, 0 do diff
+- 11:39 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO recorte_c93/r.rc (11:38 rc=1): 941 testes, 2 vermelhos, os dois de teste (segunda aprovacao que a main recusa; contagem de asserts 123 x 127)
+- 11:39 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO verif_c93/r.rc (11:38 rc=3): nao abriu por causa do recorte vermelho
+- 11:39 construtor Codex c94 no ar, so teste
+- 11:40 ACORDA-NA-PORTA-USO: opus final k4 vivo, rodando os selos de host
+- 11:41 colhido AVAIS-1712 triagem_obras/r.rc (11:40 rc=0): 15 linhas do BACKLOG ja feitas, 9 ja diziam isso e 6 ganharam FECHADA com arquivo e linha; 10 candidatas novas
+- 11:41 ENTRADA-DE-OBRA CAL-RODAPE-E-PDF-SEM-CERTIDAO: (1) nao faz, o PDF de furos nao tem cor para ausencia, escala suspeita e sem certidao; (2) todo cartao com atestado na janela; (3) cabe na origem, a tabela do proprio PDF = obra de mao dupla
+- 11:41 PUXADA CAL-RODAPE-E-PDF-SEM-CERTIDAO -> vaga 4
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
