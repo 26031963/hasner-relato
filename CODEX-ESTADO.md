@@ -1,7 +1,45 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 05:28** · publicado em **17/12/2026 05:28** (UTC-3)
+> Ultima resposta processada: **17/12/2026 05:34** · publicado em **17/12/2026 05:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 05:34 · sessao 247b258f3626 · PREVISTO-ZERADO-SEM-GUARDA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar a suíte e os mutantes, depois verificação Opus | onde: app/ponto/services/fechamento.py:1954
+
+O diff está nos quatro arquivos do brief. A compilação de sintaxe e o `git diff --check` passaram. A regra da obra veda acesso a banco, então a execução dos testes PostgreSQL, dos REDs, dos mutantes e da suíte fica [nao verificado]. `app/folha/export.py:599` · `app/ponto/services/fechamento.py:1954` · `app/ponto/portas/celula.py:115` · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:128`
+
+Os dois invalidadores consultam o mesmo juiz. Se a primeira resposta libera a competência, a escrita tenta travar a Empresa sem espera e só prossegue após uma segunda resposta livre. `somente_leitura` usa a primeira resposta. O previsto abre o savepoint antes da primeira leitura. O derivado relê a empresa, registra a falha de cada competência e soma as escritas concluídas. A frota agrupa pelo corte gravado e delega o veto ao invalidador. `app/ponto/services/fechamento.py:1954` · `app/ponto/services/fechamento.py:1976` · `app/ponto/services/fechamento.py:2024` · `app/ponto/portas/celula.py:125`
+
+### REDs e mutantes-alvo
+
+| Caso | Mutante que a asserção deve derrubar |
+|---|---|
+| Empresa ocupada e controle livre | Remover a trava, trocar `SKIP LOCKED` pela espera ou aplicar a trava em `somente_leitura`. Sob disputa, os três carimbos devem permanecer intactos e a sonda deve contar uma candidata. Depois da liberação, os dois escritores devem invalidar. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:296` |
+| TXT confirmado entre a primeira resposta e a trava | Remover a segunda pergunta em qualquer um dos dois escritores. Cada teste exige os três carimbos e o hash do mensal preservados. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:321` · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:346` · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:350` |
+| Erro SQL pelo encerramento real do vínculo | Mover a primeira pergunta ao juiz ou a pré-seleção para fora do savepoint. Cada injeção exige aviso, vínculo e trilha confirmados e carimbos intactos. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:354` · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:368` · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:377` |
+| Erro na primeira competência do derivado | Fazer a exceção encerrar o laço. Outubro deve invalidar e o retorno deve ser `1`. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:392` |
+| Transferência de A, corte 21, para B, corte 25 | Calcular o recorte pela instância antiga ou restaurar o pré-veto da frota. O fato de 22/09 deve atingir setembro e a frota deve delegar também a competência guardada. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:128` · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:138` |
+| Último TXT revogado e anterior sem marca de revogação | Aceitar o último revogado como vigente ou trocar a regra por existência de qualquer TXT sem revogação. Os dois escritores devem invalidar. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:153` |
+| Contrato da porta de Empresa | Fazer o modo padrão pular a espera ou omitir o sentinela, ou fazer o modo sem espera registrar o sentinela. O teste usa `lock_timeout` para observar a espera do modo padrão. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:414` |
+
+### Consultas a mais por chamada
+
+Delta de `SELECT`s sobre a base, para uma competência com chave e empresa já carregada na entrada. Na frota, a linha considera uma chamada com um grupo. A contagem é estática. `app/ponto/services/fechamento.py:1827` · `app/ponto/services/fechamento.py:1954` · `app/ponto/services/fechamento.py:1976` · `app/ponto/services/fechamento.py:2024` · `app/folha/export.py:700` · `app/folha/models.py:203` · `app/ponto/portas/celula.py:125`
+
+| Porta | Sem candidata | Guardada | Livre e sem disputa |
+|---|---:|---:|---:|
+| Previsto | 0 | 0 | +5 sem TXT, +6 com histórico revogado |
+| Derivado | +1 | +1 | +6 sem TXT, +7 com histórico revogado |
+| Frota, um grupo | −2, ou −3 com histórico revogado | +3 | +3 |
+
+O previsto também acrescenta `SAVEPOINT` e `RELEASE` no caminho normal dentro da transação do ato. A frota faz uma releitura por chamada com dias tocados e delega uma vez por grupo. `app/ponto/services/fechamento.py:1976` · `app/ponto/portas/celula.py:123`
+
+### Leitores e ordem das travas
+
+O registro da ordem é lido por `entregas_travadas` e `exigir_entrega_travada`, inclusive na decisão de perguntas. Os carimbos chegam à prontidão, ao hash dos mensais, à listagem de projeções vencidas e ao frescor do retrato. A regeneração de células continua consultando K9 pela porta existente. `app/folha/export.py:624` · `app/folha/export.py:653` · `app/chamados/models.py:5284` · `app/folha/export.py:1179` · `app/ponto/management/commands/lavrar_dias_pagos.py:54` · `app/ponto/management/commands/projecoes_vencidas.py:64` · `app/folha/retrato_folha.py:1429` · `app/ponto/management/commands/gerar_celulas.py:182`
+
+Recálculo e REGEN tomam Empresa antes de Colaborador. O Plano de Folgas toma Empresa, Colaborador e Vínculo. O ciclo direto com o invalidador fica cortado: se um desses atos já segura a mesma Empresa, a tentativa sem espera pula a escrita. Se o invalidador toma a Empresa, seu trecho protegido consulta o juiz e atualiza o mensal. Ciclos envolvendo outras travas do ato externo ficam [nao verificado]. `app/ponto/services/fechamento.py:1099` · `app/ponto/portas/regen_exportada.py:146` · `app/escala/views_plano_folgas.py:115` · `app/folha/export.py:612` · `app/ponto/services/fechamento.py:1961` · `app/ponto/services/fechamento.py:1986` · `app/ponto/services/fechamento.py:2048`
 
 ## 17/12 05:28 · sessao d7facd901ecd · FILA-LIVRE · leitura · origem=Code
 
@@ -1244,107 +1282,4 @@ Na tabela, **cabe?** responde pelo código ou pelo saldo técnico. **Fechar** se
 
 [truncado em 20000 de 39631 caracteres]
 
-## 17/12 04:40 · sessao be30e8089089 · FILA-LIVRE · leitura · origem=Code
-
-RESUMO: achado | proximo: rodar a sonda na sombra | onde: app/docs/BACKLOG.md:1293
-
-**Nenhuma candidata a obra imediata.** Os resíduos com caminho livre pedem medição, cadastro ou validação na origem. Os demais têm baixa registrada, obra dona ou decisão pendente. `app/docs/BACKLOG.md:929`, `:1293`, `:1373`, `:1594`, `:1661`, `:1722`, `:2344`, `:2934`, `:3329`.
-
-Li as 99 linhas do anexo em modo somente leitura. A cópia veio sem metadados Git acessíveis, então a correspondência com o hash informado é [nao verificado]. Os números históricos abaixo vêm do anexo. A situação atual da frota é [nao verificado].
-
-### Funil
-
-A coluna **Linha** dá a referência em `app/docs/BACKLOG.md`. **Cabe?** descreve o mecanismo na cópia. **Fechar** também cobre baixa administrativa ou absorção, com o resíduo indicado na prova quando existe.
-
-| Linha | Cabe? | Prova | Destino |
-|---|---|---|---|
-| 750 OTIMIZA-1 carga | sim | O vigia ainda retém os censos e o carimbo não mede RSS. `app/chamados/management/commands/vigiar_fio_morto.py:152`, `:187` | espera contrato e aval de instrumento |
-| 760 HJ-091 | parte | Pouso histórico registrado. A porta atual monta a LISTA-DP por motivo. Exclusão nominal hoje [nao verificado]. `app/ponto/management/commands/vincular_ausencias_ferias.py:54`, `:61`, `app/docs/CORTES.md:541` | fechar |
-| 770 FRACAO-14 | não | O texto exige uma fração de 14 dias. O piso das demais segue na FRAC5. `app/templates/ferias/agendar.html:10`, `app/ferias/test_frac5_texto_agendar.py:42`, `app/docs/CORTES.md:544` | fechar |
-| 822 ADR-NAS-LEIS | não | Formato já declarado no plano e retroativo baixado. `app/docs/PLANO-PADROES.md:36`, `app/docs/CORTES.md:98` | fechar |
-| 823 O-BITEMPORAL-2 | parte | Há histórico de reescrita da célula. O programa geral foi baixado. `app/escala/models.py:1853`, `app/docs/PLANO-PADROES.md:13` | fechar |
-| 828 JORNADA-EXCEPCIONAL | parte | O cadastro oferece override semanal. A extensão por data era proposta de funcionalidade, baixada. `app/escala/models.py:335`, `app/docs/BACKLOG.md:1216` | fechar |
-| 861 REPETIR-CONFIRMA | não | Confirmação e quebra de linha já implementadas. `app/templates/escala/folga_calendario_editar.html:131`, `app/templates/core/_dialogo.html:123` | fechar |
-| 866 VALIDADO-POR | parte | Cartão genérico. O histórico do fio já mostra o validador. `app/templates/chamados/partials/_card_atendimento.html:225`, `app/templates/chamados/partials/modal_fio.html:215` | fechar pelo histórico |
-| 873 LAUDO-COL94 | parte | A paridade ainda lê tipo gravado e há escrita de timestamp. O vigia já conta pergunta viva em disputa fechada. O corte posterior manda preservar a escolha e não repetir o censo. `app/chamados/services/materializacao.py:124`, `app/chamados/services/regularizacao_ext.py:157`, `app/chamados/services/vigia_fio.py:752`, `app/docs/CORTES.md:457` | espera PERGUNTA-SEM-SELO pós-[5] e PAR-PELO-TURNO no `app/ponto/turnos.py:942`. A fatia de exibição da ESPURIA já pousou, `app/docs/BACKLOG.md:2268` |
-| 897 POUSOS-CONDICIONAIS | parte | F1 B1 e LOTE3 constam como pousados. Pouso LOTE7 c7 [nao verificado]. `app/docs/CORTES.md:229`, `app/docs/LEIS.md:460` | fechar o registro histórico |
-| 915 TENTATIVA-DO-ADMIN | sim | Salvar vigência ainda regenera e sinaliza o cartório. A decisão posterior fecha sem obra. Frota [nao verificado]. `app/escala/signals.py:57`, `:73`, `app/ponto/portas/celula.py:302`, `app/docs/CORTES.md:469` | fechar |
-| 962 DOIS-CONTRATOS | parte | As duas formas de chave seguem nas portas de turno. O calendário migrou e a E4 absorveu a linha. `app/ponto/turnos.py:1873`, `:2115`, `app/colaboradores/services/calendario.py:714`, `app/docs/BACKLOG.md:994` | fechar |
-| 963 E4-CONTRATO-20 | parte | Os quatro crons já saíram da lista de juízes. Há vigia que lê a porta de domínio. `app/config/crons.py:2181`, `:2189`, `:2202`, `:2205`, `app/ponto/management/commands/reavaliar_ausencias_feriado.py:27` | fechar como plano superado |
-| 964 GRADE-FOLGA | não | Grade consulta a precedência da folga e do vínculo. `app/escala/utils.py:1240`, `:1249`, `app/docs/CORTES.md:164` | fechar |
-| 973 ADR-0003 | não | ADR corrigida, reescrita do DNA e foto do TXT nas fontes designadas. `app/docs/ADR/0003-celula-tres-naturezas.md:31`, `app/escala/models.py:1857`, `app/folha/models.py:86` | fechar |
-| 989 B3 tardio | sim | Reprovação ainda alimenta o disparo. Recorrência do caso histórico [nao verificado]. `bin/disjuntor.py:1828`, `:1864` | espera aval explícito para tocar o disjuntor |
-| 995 PARCIAL-NA-PORTA | sim | Filtro no cartório. A porta de veto do chamado continua sendo outro ponto. `app/ponto/services/cartorio.py:424`, `:2076`, `app/chamados/models.py:1193` | espera E4, medida da impressão e alinhamento com COBPARC no cartório, `app/docs/BACKLOG.md:929`, `:995` |
-| 1025 CONTENCAO | não | Substituída pela v2, depois baixada. `app/docs/BACKLOG.md:1027` | fechar |
-| 1043 AS-OF-SEM-CELULA | parte | Save normal leva origem, destino e D-1. O carimbo da fase ainda depende de célula existente. `app/ponto/turnos.py:3265`, `app/ponto/signals.py:136`, `app/escala/services/fase_12x36.py:188` | fechar por baixa |
-| 1066 AS-OF-ATRASO | sim | Censo ainda depende só de `reconciliar_vinculo`. `app/config/crons.py:690` | fechar por baixa |
-| 1068 AS-OF-SOBREPOSTA | sim | Cobertura por dia e reabertura por tripla continuam distintas. `app/escala/services/fase_12x36.py:113`, `:179` | fechar por baixa |
-| 1069 AS-OF-INTRADIA | sim | `update_or_create` diário continua sobrescrevendo a referência. `app/escala/services/fase_12x36.py:91` | fechar por baixa |
-| 1070 PROPOSITOR-JANELA | sim | Janela livre do proponente lê a última lavra de duas competências. `app/escala/services/propositor.py:416`, `:493`, `app/ponto/management/commands/censo_fase_12x36.py:74` | fechar por baixa |
-| 1071 FILA-POR-CAUSA | sim | Chamado passado lê `colabs_de_desvio` da última lavra. `app/chamados/services/fila_por_causa.py:184` | fechar por baixa |
-| 1102 ENCADEADO | parte | A dependência existe. A causa identificada no anexo foi corrigida. Demais carimbos [nao verificado]. `app/config/crons.py:1645`, `:1657`, `app/pautas/services.py:469` | fechar |
-| 1106 NOREVERSE | não | Link corrigido e coberto sob `urls_core`. `app/pautas/services.py:469`, `app/pautas/tests/test_pauta_do_dia.py:83` | fechar |
-| 1107 ISENTO-INSUMOS | não | ISENTO-H10 entrou com horizonte. `app/ponto/services/cartorio.py:576`, `app/docs/CORTES.md:165`, `app/docs/BACKLOG.md:1097` | fechar |
-| 1119 V3-PERIODOS | parte | Alimentação já usa períodos e a HE noturna ancora por período. O saldo P4/P5 segue no corte. `app/ponto/calculador/alimentacao.py:5`, `app/ponto/calculador/regras.py:923` | espera corte e `!` do motor, junto da PAR em grade/ata/espelho, `app/docs/BACKLOG.md:1119`, `:3329` |
-| 1123 GRADE-FOLGA-C5 | sim | C5 ainda pode aceitar folga de outro vínculo que cobre a data. `app/chamados/management/commands/auditar_invariantes_chamados.py:1557` | fechar por baixa |
-| 1141 RESPONDIDA-SEM-TEXTO | não | O vigia importa o predicado único. `app/chamados/services/vigia_fio.py:786`, `app/chamados/juizes.py:1767` | fechar |
-| 1153 JUIZ-DA-ANCORA | parte | Ainda há caminhos de sugestão. Equivalência dos quatro sítios [nao verificado]. `app/escala/services/fase_12x36.py:27`, `app/escala/services/fase_na_tela.py:50`, `app/ponto/management/commands/censo_fase_12x36.py:204` | fechar por baixa |
-| 1171 TESTE-DESLIGADO | sim | A célula da preparação é de outro colaborador. Mutante [nao verificado]. `app/chamados/tests/test_emissao_reata_orfa.py:37`, `:67` | fechar a linha. Se reaberta, espera DESLIGADO na porta `app/chamados/models.py:1193`, `app/docs/BACKLOG.md:2344` |
-| 1176 CXR-FALHA | parte | Exceção tem log e a lista segue parcial. Um aviso de leitura incompleta é a saída simples se voltar. `app/escala/services/cadastro_realidade.py:955`, `:977`, `app/escala/views.py:526` | fechar por baixa |
-| 1184 PALAVRA-BANDAID | não | O ramo citado migrou ao leitor D4. Commit histórico [nao verificado]. `app/colaboradores/services/calendario.py:709` | fechar |
-| 1188 HOJE-SEM-PREVISTO | parte | Sem batida ou lavra ainda pode sair `previsto`. Há teste com batida. Teste do subramo exato [nao verificado]. `app/ponto/status_dia.py:277`, `:316`, `app/ponto/tests/test_e4cal_l1_d4_natureza.py:409` | fechar por baixa |
-| 1206 POSICAO-FERIAS | sim | `situacao_de_ferias` recebe hoje e lista períodos, sem recorte proporcional pelo dia. `app/ferias/situacao.py:156` | fechar por baixa |
-| 1214 BO2910 | parte | Módulos do reconciliador restritos. Parcial sem período pode chegar ao cadastro. Transferência simples ainda difere da transferência de empresa. Veredito humano é preservado por decisão. `app/chamados/reconciliador.py:339`, `app/ponto/services/ausencia.py:1199`, `app/ponto/services/cartorio.py:435`, `app/colaboradores/views.py:365`, `:1504`, `app/ponto/portas/celula.py:1328` | fechar por baixa. Eventual retomada cruza DESLIGADO no desligamento e O10-D na porta da célula, `app/colaboradores/services/desligamento.py:186`, `app/ponto/portas/celula.py:763`, `app/docs/BACKLOG.md:2344`, `:2780` |
-| 1222 RELATO-CUSTO | sim | Etapas passam pelo shell sem o recorte de medição pedido. Duração atual [nao verificado]. `bin/relato.sh:39`, `:53`, `:167` | fechar por baixa |
-| 1223 GRADE-JANELA | parte | A montagem ainda recebe janela. Divergência atual do mesmo dia [nao verificado]. `app/escala/utils.py:1444`, `:1596`, `:2245` | fechar por baixa. Se reaberta, espera PAR na grade, `app/docs/BACKLOG.md:3329` |
-| 1225 PREFILTRO-REPETIDO | sim | O comando ainda pré-filtra e pergunta ao dono outra vez. O oráculo já aceita borda de um dia. `app/ponto/management/commands/pautas_discordantes.py:102`, `:118`, `app/ponto/e6_oraculo.py:159` | fechar por baixa |
-| 1226 OUTBOX-DUPLO | sim | A porta aceita eventos repetidos. O consumidor agrupa e um dos chamadores já deduplica. `app/ponto/portas/celula.py:1087`, `app/chamados/reconciliador.py:1545`, `app/chamados/services/fio.py:1260` | fechar por baixa |
-| 1228 E2-QUAL-ATO | parte | O cron virou vigia e compartilha o juiz com os eventos. Um emissor lê precedência, outros leem a célula. `app/config/crons.py:2202`, `app/chamados/services/feriado_reavaliar.py:24`, `app/ponto/management/commands/detectar_ausencias.py:622`, `app/chamados/reconciliador.py:1001` | sonda do resíduo vivo. A causa de cada um dos 22 históricos é [nao verificado] |
-| 1235 DESLIGAMENTO-RESPONDIDA | não | Corte anterior revogado e absorvido. `app/colaboradores/services/desligamento.py:120`, `app/chamados/models.py:2081`, `app/docs/BACKLOG.md:2344` | fechar a linha antiga. A execução do substituto espera DESLIGADO |
-| 1286 HAIKU-INVESTIGA | parte | Fase e proposta existem. O conjunto de ferramentas proposto é [nao verificado]. `app/config/crons.py:674`, `app/escala/views.py:493` | fechar por baixa |
-| 1288 DIA-PAGO S5 | parte | Escrita das duas versões existe e já teve baixa. A troca segue pendente. `app/ponto/services/fechamento.py:1452`, `:1506`, `app/docs/BACKLOG.md:1297` | espera `!` da troca e PAR no motor, `app/docs/BACKLOG.md:2160` |
-| 1293 NASCE-EM-EXPORTADA | sim | A porta admite emissão e renascimento. NASCE-EM-ENTREGUE mediu zero elegível em 1.701 numa janela. `app/chamados/models.py:1063`, `:1127`, `app/docs/BACKLOG.md:2911` | sonda no instante do nascimento |
-| 1296 VINCULO-X-CELULA | parte | A guarda da competência existe. O anexo prova 84 dias em sete colaboradores e deixa a causa do padrão B em aberto. `app/ponto/portas/celula.py:331` | espera `!` da 09 guardada |
-| 1298 COL882 | sim | Vínculo fora da vigência é recusado. O anexo separa 44 dias sem sucessor e cinco no vão entre vínculos. `app/escala/alimentacao.py:294`, `app/docs/LEIS.md:67` | espera `!` de cadastro |
-| 1300 S84 PASSIVO | parte | Guarda da origem já entrou. O passivo tem classificador próprio. `app/chamados/services/materializacao.py:1492`, `:1566`, `app/ponto/services/passivo_s84.py:62`, `app/docs/CORTES.md:578` | sonda. Apply segue no escopo do `!` e na porta de exportada. Exibição cruza ESPURIA no espelho, `app/docs/BACKLOG.md:2268`, `:3325` |
-| 1309 REGULARIZAR-UI | sim | Jargão e ID ainda aparecem. O aviso de disputa vem no escritor depois da ação de tela. `app/templates/chamados/regularizacao_painel.html:13`, `app/templates/chamados/regularizacao_editar.html:56`, `app/chamados/services/regularizacao_ext.py:61` | espera POS-20 e aval de tela |
-| 1319 FOLGA-DIA-ERRADO | parte | O 6x1 já encaminha ao Plano de Folgas. A rota geral segue em corte. `app/escala/services/cadastro_realidade.py:809`, `app/docs/CORTES.md:613`, `app/docs/BACKLOG.md:2866` | cadastro no recorte existente. Generalização espera Ronald |
-| 1337 ORFAOS-MOTOR | parte | A função de feriado ganhou leitores. `horas_extra_100_normal` segue só com a definição no código de produção encontrado. `app/ponto/calculador/regras.py:425`, `:787`, `app/ponto/motor_calculo_v2.py:355` | espera PAR no mesmo motor, `app/docs/BACKLOG.md:2160` |
-| 1366 PAR-NAO-ADJACENTE | sim | A extração do papel ainda exige adjacência. `app/escala/utils.py:480` | espera PAR na grade/ata/espelho e o corte do par aninhado, `app/docs/BACKLOG.md:1366`, `:3329` |
-| 1369 REABERTURA-DEDUP | parte | Veto principal deduplica. Outro ramo ainda grava evento direto. `app/chamados/models.py:1223`, `:1239`, `:1488` | fechar por cancelamento |
-| 1373 ADMIN-EMPRESA | sim | O admin restringe o regime, e a outra porta escreve com trilha. Motor e export leem configurações de HE. `app/colaboradores/admin.py:8`, `:19`, `app/colaboradores/services/estrutura.py:18`, `app/ponto/motor_calculo_v2.py:1562`, `app/folha/porta_export.py:721` | espera classificação e aval pós-contratos |
-| 1380 O239 | parte | A trava geral mudou e a guarda específica da 09 está no escritor. Autor das duas escritas [nao verificado]. `app/docs/LEIS.md:160`, `app/ponto/services/fechamento.py:39`, `:1079` | fechar diagnóstico. Ato sobre paga espera `!` |
-| 1386 ROTULO-EFEITO | sim | Avisos escritos no HTML e tag disponível. `app/templates/core/config/sindicato_form.html:57`, `:113`, `app/core/templatetags/core_extras.py:35` | fechar por baixa |
-| 1388 BATERIA-LAVRATURA | não | Bateria presente e pouso registrado. `app/ponto/tests/test_bateria_lavratura.py:1489` | fechar |
-| 1390 DIETA-DE-CARGA | não | Entrega registrada e histórico movido. `app/docs/LAPIDES.md:3`, `app/docs/LEIS.md:33` | fechar |
-| 1393 O128 | não | A view passa `quadros` e o template os consome. `app/escala/views.py:120`, `app/templates/escala/tipos_lista.html:21` | fechar |
-| 1404 N+1 DISPUTA | parte | Coleta tem prefetch e memo, ainda classifica por disputa. As 318 consultas hoje são [nao verificado]. `app/chamados/relatorios_disputa.py:47`, `:53`, `app/docs/BACKLOG.md:908` | fechar por baixa |
-| 1408 O117 | sim | O caminho sem marcos ainda usa template e o teste fixa 480. O anexo mediu zero dias de trabalho nas 20.317 células sem marcos. `app/escala/utils.py:2461`, `app/escala/tests/test_leitor_celula_minutos_pela_autoridade.py:41` | espera corte e `!` se a colisão for retomada |
-| 1417 ESPELHO-ZERO-FURO | não | A chamada já passa `datas_previstas_trabalho`. Número atual da frota [nao verificado]. `app/ponto/services/espelho.py:1161` | fechar a causa descrita |
-| 1445 HE-COMO-LINHA | sim | A linha existente guarda decisão. A janela ainda apura a pendência na corrida. `app/ponto/models.py:1290`, `app/ponto/services/espelho.py:428` | espera `!` da S5b |
-| 1456 FOLGA-TRES-NUMEROS | parte | O mensal grava e o TXT lê a rubrica de 100%. A divergência tripla atual é [nao verificado]. `app/ponto/services/fechamento.py:1216`, `app/folha/export.py:460` | espera `!` e PAR no motor/espelho, `app/docs/BACKLOG.md:2160`, `:3329` |
-| 1459 ZERO-COM-BATIDA | parte | A porta atual pode reter cadastro sem previsto. O anexo separa quatro sem vínculo e três sem par, sete colaboradores e 107 batidas. `app/folha/export.py:1083`, `app/escala/services/previsto_cego.py:170`, `app/docs/BACKLOG.md:1592` | cadastro pela porta `app/colaboradores/services/vinculo.py:972`, com `!` da L-009 |
-| 1531 REGEN-09 | não | Apply histórico encerrado com prova registrada. Porta de restauração presente. `app/ponto/portas/regen_exportada.py:111` | fechar |
-| 1533 B3-POR-DELTA | não | Desenho fechado sem pouso. Mão dupla passa pelo ramo atual. `bin/disjuntor.py:2405` | fechar |
-| 1577 O131 | não | Carregador plural já é chamado pelo turno e pelo singular. `app/ponto/turnos.py:2394`, `app/escala/alimentacao.py:188` | fechar |
-| 1585 O138 | sim | Rodapé continua gravado e o instrumento o compara com Git. `app/docs/TICKETS.md:801`, `bin/tickets_rodape.sh:38`, `:78` | fechar por baixa |
-| 1587 CHAMADO-EM-RAIA | parte | Programa pousado. Há porta de arquivo e guarda central. O desligamento residual tem dono. `app/chamados/services/arquivo.py:167`, `app/chamados/models.py:962`, `app/docs/BACKLOG.md:2344` | fechar programa. Saldo espera DESLIGADO em `chamados/models.py` |
-| 1594 O147 | parte | Mensal grava atraso e a folha emite a 8069. O anexo prova três colaboradores da 09 exportada. Dias e R$ [nao verificado]. `app/ponto/services/fechamento.py:1241`, `app/folha/export.py:400`, `:465` | sonda. Ato sobre a 09 espera `!` |
-| 1598 O151 | parte | `--forcar` existe. O placar já separa nove desse caminho, quatro do cron e sete nascidos resolvidos. Lastro atual [nao verificado]. `app/ponto/management/commands/processar_cartorio.py:29`, `app/core/placar_estrutural.py:430` | fechar por baixa |
-| 1600 O154 | não | Busca nome canônico e tenta nome quando o termo numérico não casa horário. `app/escala/views.py:235`, `:242` | fechar |
-| 1605 O159 | parte | H06 já deriva o previsto na origem. Legado positivo de 720 pode persistir. O anexo prova 90 casos, 53 pessoas e 25 descontos históricos. `app/chamados/services/materializacao.py:1146`, `app/ponto/models.py:893`, `app/docs/BACKLOG.md:2102`, `:2104` | fechar recorte absorvido |
-| 1606 O153 | parte | O exemplo é rota declarada pública e devolve estado da sessão. Cobertura de autorização das demais rotas [nao verificado]. `app/core/rotas_publicas.py:57`, `app/api/views.py:2625` | fechar por baixa |
-| 1608 O161 | parte | Editar pai entrou. Copiar ainda aparece na filha. `app/templates/escala/tipos_lista.html:98`, `:132`, `app/docs/BACKLOG.md:2159` | fechar por baixa |
-| 1609 O162 | sim | Rótulo concatena tipo. A data nula pode representar dois sentidos na origem. `app/colaboradores/views.py:966`, `app/templates/ponto/partials/painel_ausencia.html:124`, `app/ponto/services/ausencia.py:236` | espera aval do programa O30, `app/docs/BACKLOG.md:2662` |
-| 1610 O163 | parte | Agente registrado depois da falha. Família e mapa presentes, quatro entregáveis completos [nao verificado]. `app/core/contratos_estruturais.py:250`, `app/docs/MAPA.md:135`, `app/docs/BACKLOG.md:1583` | fechar |
-| 1611 O164 | parte | Arquivo escreve pela porta com idempotência. Estoque antigo [nao verificado]. `app/chamados/services/arquivo.py:162`, `:167`, `app/docs/BACKLOG.md:1587` | fechar recorte absorvido. Ato sobre estoque espera `!` e saldo da porta espera DESLIGADO |
-| 1613 O166 | não | Papel de prazo e migrações estão declarados. `app/config/crons.py:2141`, `:2169`, `:2496`, `app/docs/LEIS.md:129` | fechar |
-| 1631 O183 | parte | A origem passou a normalizar urgência. Estoque atual [nao verificado], com 494 registros fora das opções no anexo. `app/chamados/models.py:963`, `:1152`, `app/chamados/juizes.py:2755` | fechar a origem por baixa. Ato sobre estoque espera `!` |
-| 1632 O184 | não | Função removida na CASA-ESCALA-E4. `app/escala/utils.py:2287`, `app/docs/BACKLOG.md:1878` | fechar |
-| 1641 O193 | não | Pausa com dono barra o alarme e a autocura e resolve o alarme velho. `app/core/esteira_vigia.py:589`, `:598` | fechar |
-| 1649 O201 | sim | Um selo ainda lê impressão crua. Outro já tira comentário. O anexo rejeita a cura simétrica. `app/ponto/tests/test_contract_juiz_celula.py:74`, `app/escala/tests/test_contract_juiz_escala.py:215` | espera decisão sobre a regra 2 e vez de instrumento |
-| 
-
-[truncado em 20000 de 34374 caracteres]
-
-_3609 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3610 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
