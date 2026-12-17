@@ -1,7 +1,994 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 20:31** · publicado em **17/12/2026 20:32** (UTC-3)
+> Ultima resposta processada: **17/12/2026 20:38** · publicado em **17/12/2026 20:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 20:38 · sessao 221552c12edd · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
+
+RESUMO: achado | proximo: executar a decomposicao na sombra | onde: app/ponto/services/fechamento.py:2185
+
+### Desenho da medida
+
+Há duas particularidades importantes na cópia.
+
+- `registrar_batida` dispensa request, mas devolve uma batida existente antes de alcançar o mensal. Repetir diretamente as batidas gravadas de 16/12 mediria predominantemente a deduplicação. (`app/ponto/registro_batida.py:171-205`)
+- O mensal é agendado por `on_commit`. Uma transação desfeita descartaria o callback. O roteiro precisa executar explicitamente o callback real enquanto a transação de ensaio ainda está aberta. (`app/ponto/services/fechamento.py:2178-2219`)
+
+Por isso, o roteiro contém duas medidas por batida gravada.
+
+| Medida | Caminho real |
+|---|---|
+| `registrar` | Remoção preparatória pela porta autorizada de ensaio, seguida de `registrar_batida`, cronometrado integralmente. (`app/ponto/registro_batida.py:171-230,483-489`) |
+| `reapresentar` | Reapresentação do `post_save` da batida existente, seguida da porta original do mensal, conservando os dias lavrados pelos sinais. (`app/ponto/signals.py:45-58,167-171,245-279`, `app/ponto/registro_batida.py:30-52,254-262`) |
+
+A primeira mede inclusive o plantio. A segunda permite conferir os custos dos efeitos sobre a fotografia existente. A equivalência de ambas com a fotografia imediatamente anterior ao POST original permanece [nao verificado].
+
+### Roteiro completo
+
+```python
+# PILHA-DA-BATIDA-RECALCULO-INLINE
+# Execucao exclusivamente na sombra.
+# Roteiro proposto por leitura da copia; executabilidade [nao verificado].
+#
+# 16/12: medida. 15/12: conferencia sem ajuste.
+# app/docs/CORTES.md:710
+
+import io
+import os
+import sys
+import json
+import logging
+
+from collections import Counter, defaultdict
+from contextlib import contextmanager, ExitStack, redirect_stdout, redirect_stderr
+from datetime import date, datetime, time, timedelta
+from functools import wraps, lru_cache
+from time import perf_counter
+from unittest.mock import patch
+from zoneinfo import ZoneInfo
+
+from django.conf import settings
+from django.db import connection, transaction
+from django.db.models.signals import post_save
+
+from colaboradores.models import Colaborador
+from ponto.models import Batida, FechamentoMensal
+from escala.models import CelulaDia, EventoCelula
+from chamados.models import ChamadoColaborador, PerguntaDisputa
+
+from ponto import registro_batida as registro
+from ponto.services import fechamento, dia_pago, cartorio
+from ponto.services.efeito_mensal import EfeitoMensalDeUmDia
+from ponto.portas import celula
+from ponto.janelas import janela_fechamento
+from ponto.management.commands.detectar_ausencias import Command
+from folha import export
+from chamados.services import disputa_emissao
+from chamados.services.trava_do_colaborador import _TravaDoColaborador
+from chamados import push_utils, fcm_utils [nao verificado]
+
+
+DIAS = [date(2026, 12, 16), date(2026, 12, 15)]
+FUSO = ZoneInfo("America/Sao_Paulo")
+LIMIAR_S = 5.0
+MODOS = ("reapresentar", "registrar")
+
+FASES = (
+    "trava_empresa",
+    "mensal",
+    "dia_pago",
+    "cartorio_celula",
+    "emissao",
+    "push_mock", [nao verificado]
+    "resto",
+)
+
+NV = "[nao verificado]"
+SAIDA = sys.stdout
+ATUAL = None
+
+
+def emitir(tipo, **dados):
+    print(json.dumps(
+        {"registro": tipo, **dados},
+        ensure_ascii=True,
+        default=str,
+    ), file=SAIDA, flush=True)
+
+
+def exigir_sombra():
+    # bin/sombra.sh:80,183-191
+    # app/config/settings/sombra.py:29,47-60
+    assert os.environ.get("DJANGO_SETTINGS_MODULE") == "config.settings.sombra"
+    assert settings.HASNER_SOMBRA
+    assert settings.BANCO_DE_ENSAIO
+    assert connection.settings_dict["NAME"] == "sombra"
+    assert connection.settings_dict["HOST"] == "sombra_db"
+    assert connection.schema_name == "juliani"
+    assert not connection.in_atomic_block
+
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT current_database(), current_schema()")
+        assert cursor.fetchone() == ("sombra", "juliani")
+
+
+class Descarte(io.TextIOBase):
+    def write(self, texto):
+        return len(texto)
+
+
+class Medidor:
+    def __init__(self):
+        self.segundos = Counter()
+        self.queries = Counter()
+        self.chamadas = Counter()
+        self.pilha = []
+        self.competencia = None
+        self.competencias = []
+        self.eventos = []
+        self.travas = []
+        self.sql_trava = []
+        self.inicio_posse = {}
+        self.escopos_mensais = []
+        self.push = Counter() [nao verificado]
+        self.erros = 0
+        self.avisos = 0
+        self.callbacks_mensais = 0
+        self.callbacks_restantes = 0
+
+    @contextmanager
+    def fase(self, nome):
+        # Tempo exclusivo: uma fase filha desconta seu tempo da mae.
+        inicio = perf_counter()
+        quadro = [nome, 0.0]
+        competencia = self.competencia
+
+        self.pilha.append(quadro)
+        self.chamadas[nome] += 1
+        try:
+            yield
+        finally:
+            duracao = perf_counter() - inicio
+            exclusivo = duracao - quadro[1]
+
+            self.pilha.pop()
+            self.segundos[nome] += exclusivo
+
+            if competencia is not None:
+                competencia["segundos_fases"][nome] += exclusivo
+
+            if self.pilha:
+                self.pilha[-1][1] += duracao
+
+    def executar_sql(self, execute, sql, params, many, context):
+        fase = self.pilha[-1][0] if self.pilha else "resto"
+        self.queries[fase] += 1
+
+        if self.competencia is not None:
+            self.competencia["queries_fases"][fase] += 1
+
+        # app/folha/export.py:612-613
+        # Tempo do SELECT de aquisicao, incluindo a ida ao banco.
+        # Espera pura do PostgreSQL: [nao verificado].
+        aquisicao = (
+            fase == "trava_empresa"
+            and "FOR NO KEY UPDATE" in str(sql).upper()
+        )
+
+        inicio = perf_counter()
+        try:
+            resultado = execute(sql, params, many, context)
+        except Exception:
+            self.erros += 1
+            raise
+        else:
+            if aquisicao:
+                fim = perf_counter()
+                self.sql_trava.append((fim - inicio, fim))
+            return resultado
+
+    def resultado(self):
+        return {
+            "total_s": sum(self.segundos.values()),
+            "segundos_fases": {
+                f: self.segundos[f] for f in FASES
+            },
+            "queries_fases": {
+                f: self.queries[f] for f in FASES
+            },
+            "queries_total": sum(self.queries.values()),
+            "chamadas_fases": dict(self.chamadas),
+            "competencias": self.competencias,
+            "eventos_mensais": self.eventos,
+            "travas": self.travas,
+            "escopos_mensais": self.escopos_mensais,
+            "aquisicao_sql_empresa_s": sum(
+                segundos for segundos, _ in self.sql_trava
+            ),
+            "push_mock": dict(self.push), [nao verificado]
+            "erros": self.erros,
+            "avisos": self.avisos,
+            "callbacks_mensais": self.callbacks_mensais,
+            "callbacks_restantes": self.callbacks_restantes,
+        }
+
+
+def cronometrar(funcao, fase):
+    @wraps(funcao)
+    def executar(*args, **kwargs):
+        medidor = ATUAL
+        if medidor is None:
+            return funcao(*args, **kwargs)
+
+        with medidor.fase(fase):
+            return funcao(*args, **kwargs)
+    return executar
+
+
+def instalar_wraps(patches):
+    def instalar(objeto, atributo, fase):
+        original = getattr(objeto, atributo)
+        patches.enter_context(patch.object(
+            objeto, atributo, cronometrar(original, fase)
+        ))
+
+    # app/folha/export.py:599-618
+    trava_original = export.travar_entrega
+
+    @wraps(trava_original)
+    def travar_empresa(empresa_id):
+        m = ATUAL
+        if m is None:
+            return trava_original(empresa_id)
+
+        ja_travada = empresa_id in export.entregas_travadas()
+        primeira_sql = len(m.sql_trava)
+        inicio = perf_counter()
+
+        with m.fase("trava_empresa"):
+            resultado = trava_original(empresa_id)
+
+        fim = perf_counter()
+        sqls = m.sql_trava[primeira_sql:]
+
+        if not ja_travada:
+            m.inicio_posse[empresa_id] = (
+                sqls[-1][1] if sqls else fim
+            )
+
+        m.travas.append({
+            "empresa_id": empresa_id,
+            "reentrada": ja_travada,
+            "aquisicao_s": fim - inicio,
+            "select_for_update_s": sum(s for s, _ in sqls),
+            "selects": len(sqls),
+        })
+        return resultado
+
+    patches.enter_context(patch.object(
+        export, "travar_entrega", travar_empresa
+    ))
+
+    # app/ponto/services/fechamento.py:2243-2263
+    escopo_original = fechamento._colaborador_do_evento_travado
+
+    @contextmanager
+    def escopo_mensal(colaborador_id):
+        m = ATUAL
+        inicio = perf_counter()
+        indice_sql = len(m.sql_trava) if m is not None else 0
+        aquisicao_fim = None
+
+        try:
+            with escopo_original(colaborador_id) as colaborador:
+                aquisicao_fim = perf_counter()
+                yield colaborador
+        finally:
+            if m is not None:
+                fim = perf_counter()
+                sqls = m.sql_trava[indice_sql:]
+                m.escopos_mensais.append({
+                    "colaborador_id": colaborador_id,
+                    "escopo_total_s": fim - inicio,
+                    "posse_ate_sair_escopo_s": (
+                        fim - sqls[0][1] if sqls else NV
+                    ),
+                    "depois_entrada_contexto_s": (
+                        fim - aquisicao_fim
+                        if aquisicao_fim is not None else NV
+                    ),
+                })
+
+    patches.enter_context(patch.object(
+        fechamento, "_colaborador_do_evento_travado", escopo_mensal
+    ))
+
+    # app/ponto/services/fechamento.py:627-635,2195-2197
+    mensal_original = fechamento.recalcular_fechamento_mes
+
+    @wraps(mensal_original)
+    def mensal(mes, ano, *args, **kwargs):
+        m = ATUAL
+        if m is None:
+            return mensal_original(mes, ano, *args, **kwargs)
+
+        anterior = m.competencia
+        item = {
+            "mes": mes,
+            "ano": ano,
+            "colaborador_ids": list(kwargs.get("colaborador_ids") or []),
+            "processados": NV,
+            "segundos_fases": Counter(),
+            "queries_fases": Counter(),
+        }
+        m.competencias.append(item)
+        m.competencia = item
+        inicio = perf_counter()
+
+        try:
+            with m.fase("mensal"):
+                resultado = mensal_original(mes, ano, *args, **kwargs)
+
+            if isinstance(resultado, int):
+                item["processados"] = resultado
+            elif isinstance(resultado, tuple) and isinstance(resultado[0], int):
+                item["processados"] = resultado[0]
+
+            return resultado
+        finally:
+            item["total_inclusivo_s"] = perf_counter() - inicio
+            m.competencia = anterior
+
+    patches.enter_context(patch.object(
+        fechamento, "recalcular_fechamento_mes", mensal
+    ))
+
+    # Captura os argumentos produzidos pela propria porta.
+    # app/ponto/registro_batida.py:254-262
+    evento_original = fechamento.recalcular_por_evento
+
+    @wraps(evento_original)
+    def evento(colaborador, quando, **kwargs):
+        if ATUAL is not None:
+            dias = kwargs.get("dias_da_jornada")
+            ATUAL.eventos.append({
+                "colaborador_id": getattr(colaborador, "pk", colaborador),
+                "dias": [
+                    fechamento._so_a_data(d)
+                    for d in ((quando,) if dias is None else dias)
+                ],
+                "motivo_batida": kwargs.get("motivo") in (
+                    "batida", "batida com conflito revisado"
+                ),
+                "serializar": bool(kwargs.get("serializar")),
+            })
+
+        return evento_original(colaborador, quando, **kwargs)
+
+    patches.enter_context(patch.object(
+        fechamento, "recalcular_por_evento", evento
+    ))
+
+    # As duas lavras, motor e oraculo, usam a mesma funcao.
+    # app/ponto/services/fechamento.py:1421-1466,1477-1508
+    instalar(dia_pago, "lavrar", "dia_pago")
+
+    # app/ponto/services/cartorio.py:2397-2503
+    instalar(cartorio, "julgar_celula", "cartorio_celula")
+    instalar(cartorio, "julgar_colab", "cartorio_celula")
+
+    # app/ponto/portas/celula.py:1488-1547,1615,1786-1821
+    for nome in (
+        "lavrar_veredito", "carimbar", "carimbar_precedencia",
+        "salvar_e_emitir", "emitir_evento_celula",
+    ):
+        instalar(celula, nome, "cartorio_celula")
+
+    # Alias importados anteriormente pelo cartorio.
+    # app/ponto/services/cartorio.py:32
+    instalar(cartorio, "carimbar", "cartorio_celula")
+    instalar(cartorio, "carimbar_precedencia", "cartorio_celula")
+
+    # app/ponto/management/commands/detectar_ausencias.py:574,822
+    instalar(Command, "_abrir_chamado", "emissao")
+    instalar(Command, "_repassar_sem_par", "emissao")
+
+    # app/chamados/services/disputa_emissao.py:301,649,1046,1347
+    for nome in (
+        "gerar_perguntas_disputa",
+        "criar_ou_atualizar_disputa",
+        "criar_disputa_a_partir_de_chamados_orfaos",
+        "criar_disputa_ancora_de_chamado",
+    ):
+        instalar(disputa_emissao, nome, "emissao")
+
+    # Preserva o descritor classmethod.
+    # app/chamados/models.py:899-900,1120-1121,3313
+    for classe, nome in (
+        (ChamadoColaborador, "abrir"),
+        (ChamadoColaborador, "criar"),
+        (PerguntaDisputa, "abrir"),
+    ):
+        original = classe.__dict__[nome].__func__
+        patches.enter_context(patch.object(
+            classe, nome, classmethod(cronometrar(original, "emissao"))
+        ))
+
+    # Mock exclusivamente contador.
+    # app/chamados/push_utils.py:12-120
+    # app/chamados/fcm_utils.py:49-106
+    def mock_push(nome, retorno):
+        def executar(*args, **kwargs):
+            if ATUAL is not None:
+                with ATUAL.fase("push_mock"): [nao verificado]
+                    ATUAL.push[nome] += 1 [nao verificado]
+            return retorno
+        return executar
+
+    for nome in ("push_dp", "push_supervisao"): [nao verificado]
+        patches.enter_context(patch.object(
+            push_utils, nome, mock_push(nome, None) [nao verificado]
+        ))
+
+    for nome in ("push_colaborador", "_enviar_push_usuario"): [nao verificado]
+        patches.enter_context(patch.object(
+            push_utils, nome, mock_push(nome, { [nao verificado]
+                "ok": False, "motivo": "sombra",
+                "enviadas": 0, "expiradas": 0, "falhas": 0,
+            })
+        ))
+
+    for nome in ("push_fcm", "push_fcm_colaborador"): [nao verificado]
+        patches.enter_context(patch.object(
+            fcm_utils, nome, mock_push(nome, {
+                "ok": False, "motivo": "sombra",
+                "token_invalido": False,
+            })
+        ))
+
+    # O mensal pode engolir falhas e registrar texto com nome.
+    # app/ponto/services/fechamento.py:1534-1540,2206-2219
+    # app/core/observ.py:75-92
+    def log_numerico(logger, record):
+        m = ATUAL
+        if m is None:
+            return
+
+        if record.levelno >= logging.WARNING:
+            m.avisos += 1
+
+        mensagem = str(record.msg)
+        if (
+            record.levelno >= logging.ERROR
+            or record.exc_info
+            or mensagem.startswith("fechamento por evento falhou")
+            or mensagem.startswith("fechamento por evento: nao consegui agendar")
+            or mensagem.startswith("fechamento por evento: porta indisponivel")
+        ):
+            m.erros += 1
+
+    patches.enter_context(patch.object(
+        logging.Logger, "handle", log_numerico
+    ))
+
+
+SENTINELAS = (export._TravaDaEntrega, _TravaDoColaborador)
+
+
+def callback_mensal(fn):
+    # app/ponto/services/fechamento.py:2178-2216
+    # app/ponto/services/efeito_mensal.py:6-12
+    return (
+        isinstance(fn, EfeitoMensalDeUmDia)
+        or (
+            getattr(fn, "__module__", None) == fechamento.__name__
+            and getattr(fn, "__qualname__", "").endswith(
+                "recalcular_por_evento.<locals>._rodar"
+            )
+        )
+    )
+
+
+def executar_mensais(m, fila_anterior):
+    # Preserva o registro transacional de Empresa e Colaborador.
+    # app/folha/export.py:582-627
+    # app/chamados/services/trava_do_colaborador.py:16-68
+    executadas = list(fila_anterior)
+
+    def nova(entrada):
+        return not any(entrada is antiga for antiga in executadas)
+
+    while True:
+        pendentes = [
+            e for e in connection.run_on_commit
+            if nova(e) and callback_mensal(e[1])
+        ]
+
+        if not pendentes:
+            break
+
+        entrada = pendentes[0]
+        executadas.append(entrada)
+        m.callbacks_mensais += 1
+
+        # O limite aborta uma eventual cadeia anormal de callbacks.
+        if m.callbacks_mensais > 100:
+            raise RuntimeError("limite_callbacks")
+
+        # Funcao real agendada pelo sistema.
+        entrada[1]()
+
+    m.callbacks_restantes = sum(
+        nova(e) and not isinstance(e[1], SENTINELAS)
+        for e in connection.run_on_commit
+    )
+
+
+def reapresentar(b):
+    # Os receivers reais reutilizam julgamento_do_salvamento.
+    # app/ponto/signals.py:19-58,167-171,245-279
+    # app/ponto/turnos.py:3281-3293
+    with registro._batida_que_agenda_mensal(
+        b.colaborador, b.timestamp
+    ) as dias_lavrados:
+        post_save.send(
+            sender=Batida,
+            instance=b,
+            created=True,
+            raw=False,
+            using=connection.alias,
+            update_fields=None,
+        )
+
+    # A propria porta monta os argumentos de recalcular_por_evento.
+    # app/ponto/registro_batida.py:254-262
+    registro._fechamento_por_evento(
+        b.colaborador,
+        b.timestamp,
+        "batida",
+        batida=b,
+        criada=True,
+        data_turno=None,
+        dias_lavrados=dias_lavrados,
+    )
+
+
+def plantar(b):
+    # Argumentos disponiveis na fotografia da batida.
+    # app/api/views.py:565-570,660-674
+    # app/ponto/models.py:26-96
+    return registro.registrar_batida(
+        b.colaborador,
+        b.timestamp,
+        b.tipo,
+        "app",
+        autoridade_humana=False,
+        canal=b.canal,
+        sequencia=b.sequencia,
+        latitude=b.latitude,
+        longitude=b.longitude,
+        gps_accuracy=b.gps_accuracy,
+        timestamp_dispositivo=b.timestamp_dispositivo,
+        ordem_substituicao_id=b.ordem_substituicao_id,
+        posto_efetivo_id=b.posto_efetivo_id,
+    )
+
+
+def medir_batida(pk, modo):
+    global ATUAL
+
+    m = Medidor()
+    preparacao = Medidor()
+    estado = "ok"
+    posse_final = set()
+    pre_travas = []
+    pre_callbacks = 0
+    rollback_fim = None
+
+    try:
+        with transaction.atomic():
+            try:
+                b = Batida.objects.get(pk=pk)
+
+                # Prepara a variante que entra pela porta completa.
+                # A delecao e suas cascatas ficam no mesmo rollback.
+                # app/ponto/registro_batida.py:458-489
+                if modo == "registrar":
+                    if b.retratada_em is not None:
+                        estado = "retratada"
+                    else:
+                        ATUAL = preparacao
+                        with connection.execute_wrapper(
+                            preparacao.executar_sql
+                        ), preparacao.fase("resto"):
+                            registro.apagar_em_ensaio(
+                                Batida.objects.filter(pk=pk),
+                                comando="pilha_batida_sonda",
+                            )
+                        ATUAL = None
+
+                        if preparacao.erros:
+                            estado = "falha_preparacao"
+
+                fila_anterior = list(connection.run_on_commit)
+                pre_travas = sorted(export.entregas_travadas())
+             
+
+[truncado em 20000 de 36721 caracteres]
+
+## 17/12 20:34 · sessao 9c5b9659ed2d · FOLHA-ESTRATIFICA-1712-1845 · leitura · origem=Code
+
+RESUMO: vermelho | proximo: RODADA 4 na sombra, com contraprova mensal do motor e recuperação da trilha disponível | onde: app/docs/BACKLOG.md:2618
+
+## 1. De onde vêm os FN e FP
+
+A rodada 3 manteve o mesmo predicado nas quatro competências, mas ainda descumpre o aval em três delas. Os quatro resultados constam de `x_4_saida_estrat3_resumo.json:1`, chave `uniao`.
+
+| Comp. | Universo comparável | VP | FN | FP | VN |
+|---|---:|---:|---:|---:|---:|
+| 09 | 579 | 8 | 413 | 0 | 158 |
+| 10 | 653 | 149 | 12 | 11 | 481 |
+| 11 | 614 | 0 | 0 | 0 | 614 |
+| 12 | 591 | 0 | 4 | 0 | 587 |
+
+### Competência 09
+
+**412 dos 413 FN ficaram sem referência temporal mensal.** O roteiro exige `derivado_em` ou, para as causas de motor, um TXT com bloco conferido. Encontrou zero blocos conferidos. Dos 412, 399 também carregam `dia_pago_sem_elo_com_derivacao_mensal`. `x_2_roteiro_estrat3.py:275`, `:306`, `:1699`; `x_4_saida_estrat3_resumo.json:1`.
+
+| Atributo nos FN | Pessoas | Leitor do roteiro |
+|---|---:|---|
+| `referencia_ausente_cauda_...` | 143 | x_2_roteiro_estrat3.py:1479 |
+| `referencia_ausente_pontualidade_...` | 115 | x_2_roteiro_estrat3.py:1523 |
+| `referencia_ausente_folga_...` | 44 | x_2_roteiro_estrat3.py:1446 |
+| `referencia_ausente_janela_he_...` | 12 | x_2_roteiro_estrat3.py:1356 |
+| `referencia_ausente_dobra_...` | 8 | x_2_roteiro_estrat3.py:1567 |
+| `referencia_ausente_feriado_herdado_...` | 2 | x_2_roteiro_estrat3.py:1428 |
+| `referencia_ausente_liberacao_l097_...` | 2 | x_2_roteiro_estrat3.py:1415 |
+| `referencia_ausente_noturno_...` | 2 | x_2_roteiro_estrat3.py:1500 |
+| `referencia_ausente_pausa_...` | 2 | x_2_roteiro_estrat3.py:1607 |
+
+Contagens de `atributos_dos_falsos_negativos`, em `x_4_saida_estrat3_resumo.json:1`.
+
+São 330 incidências, cobrindo entre 143 e 330 pessoas distintas. A quantidade efetivamente explicada por cada mudança do motor permanece **[nao verificado]**, pois falta a referência que permitiria atribuir a mudança à época da lavra.
+
+O FN restante tem derivação mensal e apresenta `vinculo_sem_par_de_fotos`. O leitor de vínculo só chega a produzir esse atributo quando existe referência. Há possibilidade de recuperação da contraprova. `x_2_roteiro_estrat3.py:906`, `:956`; `x_4_saida_estrat3_resumo.json:1`.
+
+### Competências 10 e 12
+
+| Comp. | Erro | Pessoas | Constatação |
+|---|---|---:|---|
+| 10 | FP | 8 | Predicado da cauda aceitou exposição ao ramo |
+| 10 | FP | 3 | Predicado da dobra aceitou exposição ao ramo |
+| 10 | FN | 1 | Cauda sem referência histórica mensal |
+| 10 | FN | 8 | `vinculo_sem_par_de_fotos`, com referência disponível |
+| 10 | FN | 3 | Causa ainda indeterminada |
+| 12 | FN | 4 | `vinculo_sem_par_de_fotos`, todos com referência disponível |
+
+Fontes dos números e da decomposição em `x_4_saida_estrat3_resumo.json:1`, atributos dos FP e FN. Os leitores estão em `x_2_roteiro_estrat3.py:306`, `:906`, `:956`, `:1479`, `:1567`.
+
+Os onze FP da 10 estão integralmente distribuídos entre cauda e dobra, sem sobreposição entre eles. A correção do predicado é necessária. Quantos desaparecerão com a contraprova corrigida permanece **[nao verificado]**.
+
+Nos FN da 10 existem ainda oito exposições à pontualidade e três à folga trabalhada. Na 12 existem três exposições à folga, uma à L-097 e uma à pontualidade. Esses ramos foram observados, mas suas referências temporais não satisfizeram a condição de pouso posterior do roteiro. A atribuição causal permanece **[nao verificado]**. `x_2_roteiro_estrat3.py:306`; `x_4_saida_estrat3_resumo.json:1`. [nao verificado]
+
+### A hipótese da jornada curta
+
+| Comp. | Hipótese no universo | Hipótese entre os FN |
+|---|---:|---:|
+| 09 | 24 | 21 |
+| 10 | 19 | 0 |
+| 11 | 18 | 0 |
+| 12 | 20 | 0 |
+
+A igualdade entre a hipótese e o marcador `desconto_pre_assinalado_do_contrato_historico` decorre da própria construção do roteiro. `x_2_roteiro_estrat3.py:570`, `:583`, `:607`; `x_4_saida_estrat3_resumo.json:1`.
+
+Promover essa hipótese a filtro introduziria necessariamente 18 FP na 11 e 20 na 12. Na 09, sete dos 21 FN possuem `intervalo_indenizavel=False`, campo que o motor explicitamente não consome nesse cálculo. `app/ponto/motor_calculo_v2.py:925`; `x_4_saida_estrat3_resumo.json:1`.
+
+A causa histórica dos 21 continua **[nao verificado]**.
+
+## 2. Predicados que precisam de correção
+
+### CAUDA e DOBRA
+
+O erro está em `Evidencias.pouso`, que transforma exposição temporal a um ramo em seleção da pessoa. A observação local pode não corresponder a uma alteração do resultado mensal após bloqueios, agregações e arredondamentos. `x_2_roteiro_estrat3.py:306`; `app/ponto/services/fechamento.py:1188`.
+
+Há também um caminho da dobra que o observador da rodada 3 deixa de abranger. A promoção mensal da folga-feriado chama a mesma função pura `dobra_sem_o_suprimido`. `app/ponto/services/fechamento.py:1201`; `app/ponto/services/dia_pago.py:147`.
+
+**Predicado corrigido a testar nas quatro competências:**
+
+```python
+referencia_comprovada_anterior_ao_pouso and any(
+    valor_devido_atual[campo] != valor_devido_com_ato_revertido[campo]
+    for campo in fatores
+)
+```
+
+As duas derivações usam os mesmos insumos atuais e o mesmo corte temporal. A contraprova da cauda desativa `CAUDA_DO_TURNO_QUE_CRUZA_NO_TRABALHADO`. A da dobra devolve a dobra cheia, revertendo isoladamente a supressão da intrajornada. `app/ponto/motor_calculo_v2.py:833`, `:1945`, `:774`.
+
+Trocar a seleção dessas duas causas em `x_2_roteiro_estrat3.py:333` e executar as contraprovas mensais antes da criação do rótulo do juiz, em `x_2_roteiro_estrat3.py:2220`.
+
+A identidade da versão histórica completa executada na produção permanece **[nao verificado]**. A contraprova proposta mede o efeito isolado das duas mudanças no código disponível.
+
+### Vínculo
+
+`contraprova` retorna `None` tanto quando os campos relevantes não mudaram quanto quando a foto posterior não corresponde ao objeto atual. Edições sucessivas podem provocar a segunda condição mesmo com fotos válidas de cada ato. `x_2_roteiro_estrat3.py:352`, `:369`, `:955`.
+
+Corrigir `ler_vinculos` para retroceder os atos em ordem inversa, validando cada foto contra o estado intermediário. A seleção exige alteração comprovada do insumo do dia dentro da vigência. A foto da célula precisa ser compatível com o vínculo reconstruído. `app/colaboradores/services/vinculo.py:29`, `:366`; `app/escala/alimentacao.py:281`.
+
+Na 12, o atributo `vinculo_sem_par_de_fotos` está em quatro FN **e 17 VN**. Usá-lo diretamente como predicado produziria 17 FP. `x_4_saida_estrat3_resumo.json:1`.
+
+### Template
+
+Retirar o descarte integral de dias com `dna.marcos`. O DNA congela os marcos, mas o motor ainda consulta componentes vivos do template, inclusive a duração cadastrada do intervalo. `x_2_roteiro_estrat3.py:1029`; `app/escala/models.py:1237`; `app/ponto/motor_calculo_v2.py:917`.
+
+Quantidade recuperável por essas duas correções de cadastro **[nao verificado]**.
+
+## 3. Fontes inexistentes e cobertura parcial
+
+**Achado importante:** os quatro atributos universais de `fonte_incompleta_pessoas` são adicionados incondicionalmente pelo próprio roteiro. `x_2_roteiro_estrat3.py:199`, `:255`.
+
+| Atributo universal | 09 | 10 | 11 | 12 |
+|---|---:|---:|---:|---:|
+| `contrato_intervalo_historico_completo_do_template` | 579 | 653 | 614 | 591 |
+| `feriado_data_de_importacao_sem_trilha` | 579 | 653 | 614 | 591 |
+| `rubrica_data_da_alteracao` | 579 | 653 | 614 | 591 |
+| `restauracao_direta_do_mensal_data_da_derivacao_original` | 579 | 653 | 614 | 591 |
+
+Fonte `x_4_saida_estrat3_resumo.json:1`, chave `fonte_incompleta_pessoas`.
+
+As quantidades de pessoas cuja divergência foi realmente causada por cada uma dessas quatro lacunas permanecem **[nao verificado]**.
+
+| Fonte | Trilha necessária | Situação do aval |
+|---|---|---|
+| Derivação mensal original | `FechamentoMensal.derivado_em` original, versão do motor e elo com a restauração | Impossível atribuir temporalmente pela referência disponível para 412 FN da 09 e 1 da 10 |
+| Vínculo | `LogAuditoria.criado_em`, `valor_antes`, `valor_depois`, sequência dos atos e geradora histórica da célula | Cobertura parcial. Investigar 1 FN da 09, 8 da 10 e 4 da 12 |
+| Template | Versões datadas de `TipoEscala`, incluindo `intervalo_duracao_min`, modo e demais parâmetros vivos usados na lavra | Cobertura parcial pelo DNA e pelas fotos existentes. Aval impossível para alterações históricas sem foto recuperável |
+| Feriado importado | Data do ato de inclusão e alcance anterior/posterior em `Feriado` ou auditoria da importação | Aval impossível para importação sem trilha. Edição manual possui cobertura parcial |
+| Rubrica | Histórico datado de `RubricaDominio.evento`, `codigo_fopag`, `empresa`, `ativo` | Aval impossível para alterações de rubrica sem histórico. Seu efeito mensurável está na projeção do TXT |
+| Jornada curta | Contrato de intervalo efetivamente consumido na lavra e versão da regra histórica | 21 FN candidatos na 09. Causalidade [nao verificado] |
+
+Fundamentação das fontes:
+
+- `derivado_em` pode ser apagado pela restauração ou invalidação. `atualizado_em` registra toque. `DiaPago.versao_motor` registra a impressão da régua, e `lavrado_em` pode ser de backfill. `app/ponto/models.py:458`, `:379`; `app/ponto/services/fechamento.py:1685`, `:2007`, `:1457`.
+- Existem operações de vínculo com fotos parciais e operações sem fotos estruturadas. O histórico legado também contém ambiguidades na identificação do objeto auditado. `app/colaboradores/services/vinculo.py:636`, `:734`, `:982`; `app/escala/services/vigencia_sem_trilha.py:10`.
+- O DNA não contém uma versão completa do contrato de intervalo. `app/escala/models.py:102`; `app/ponto/management/commands/gerar_celulas.py:104`.
+- A importação de feriados usa `get_or_create`, enquanto a edição manual registra fotos. `app/core/views_config.py:75`, `:126`.
+- A rubrica não dispõe de trilha datada completa no modelo e no escritor consultados. `app/folha/models.py:46`; `app/folha/rubricas.py:17`.
+
+**A faixa de 412 FN da 09 é impossível de certificar com as referências efetivamente utilizadas na rodada 3.** Há 565 pessoas sem derivação no universo de 579, três hashes de TXT inválidos e zero blocos conferidos. O acervo de exportações anteriores ainda pode ser consultado com a prova de hash exigida pelo juiz da casa. A existência de uma referência alternativa válida permanece **[nao verificado]**. `x_4_saida_estrat3_resumo.json:1`; `app/folha/services/vigia_txt.py:287`.
+
+## 4. Tabela para o Pronto
+
+A rodada já produz a tabela quantitativa dos grupos selecionados. O fechamento causal ainda depende do aval de FP/FN zero. Os FN calculados individualmente por `comparar_causa` usam o conjunto global de afetados, sem rótulo causal individual independente. `x_2_roteiro_estrat3.py:2322`; `x_1_aval.txt:1`.
+
+**Minutos absolutos observados por campo**, conforme `por_causa` de `x_4_saida_estrat3_resumo.json:1`.
+
+Legenda de campos: T = trabalhadas, N = noturnas, I = intra indenizada, E = extras, E100 = extras 100%, EF = extras 100% feriado, EN = extras 100% noturnas, P = previstos, R = realizados, BH = saldo banco de horas, A = atraso.
+
+| Comp. | Causa selecionada | Colabs afetados | FP | Minutos absolutos |
+|---|---|---:|---:|---|
+| 09 | Batida criada | 3 | 0 | T 1.339,8; N 420; I 120; E/E100/EF 439,8 cada; P 420; R 1.340; BH 180 |
+| 09 | Cauda | 4 | 0 | T 4.087,2; N 12.311,4; I 1.260; E/E100/EF 60 cada; EN 0,6; P 14.580; R 14.572 |
+| 09 | Dobra | 3 | 0 | T 545,4; I 60; E/E100/EF 559,8 cada; EN 0,6; R 440 |
+| 09 | Vínculo alterado | 1 | 0 | E/E100/EF 60 cada |
+| 10 | Cauda | 133 | 8 | T 7.350; N 2.534,4; E/E100/EF 11,4 cada; EN 124,2; A 57,6; P 420; DSR 11,028 |
+| 10 | Dobra | 9 | 3 | T 1.699,8; N 102,6; I 120; E/E100/EF 1.296,6 cada; EN 90 |
+| 10 | L-097 | 11 | 0 | T 1.639,2; N 102,6; I 60; E/E100/EF 4.375,8 cada; EN 90 |
+| 11 | Todos os filtros | 0 | 0 | 0 |
+| 12 | Todos os filtros | 0 | 0 | 0 |
+
+Todos os demais filtros têm zero pessoas selecionadas na rodada 3. Os grupos se sobrepõem, pois a soma das capturas por causa é 11 na 09 e 153 na 10, enquanto as uniões são 8 e 149. A sobreposição por par e os minutos exclusivamente atribuíveis a cada causa permanecem **[nao verificado]**. `x_4_saida_estrat3_resumo.json:1`.
+
+A faixa residual também pode ser quantificada pela diferença entre `total` e `minutos_e_txt_da_uniao`.
+
+| Comp. | FN sem causa fechada | Minutos de trabalhadas | Minutos de intra indenizada | Demais minutos relevantes |
+|---|---:|---:|---:|---|
+| 09 | 413 | 164.184,6 | 4.091,4 | 147.765 N; 111.639,6 folga trabalhada; 108.856 realizados; 56.268 previstos; 56.264 abonados |
+| 10 | 12 | 1.134 | 0 | 1.014 abonados; 610,2 BH; 570,6 saída antecipada; 236,4 extras; 60,6 atraso; 0,6 N |
+| 11 | 0 | 0 | 0 | 0 |
+| 12 | 4 | 3.259,2 | 14,4 | 0 |
+
+Valores derivados dos agregados de `x_4_saida_estrat3_resumo.json:1`. Na 09 há ainda 14 pessoas sem minuto comparável em cada um dos três campos `minutos_abonados`, `minutos_previstos` e `minutos_realizados`.
+
+Um limite adicional do censo é que o universo avaliado possui gravado e recalculado em comum. Há respectivamente 154, 41, 36 e 8 pessoas com somente recálculo. O rótulo comparativo dessas pessoas permanece **[nao verificado]**. `x_2_roteiro_estrat3.py:2212`; `x_4_saida_estrat3_resumo.json:1`.
+
+## 5. Destinos pelo aval
+
+O destino depende da causa comprovada e da entrega efetiva. `x_1_aval.txt:1`; `app/docs/BACKLOG.md:2618`.
+
+| Causa | Destino quando comprovada |
+|---|---|
+| Batida, ausência, justificativa, decisão HE, vínculo, célula, template, ajuste automático, cadastro de feriado e rubrica | Lista do admin, L-099 |
+| Diferença em TXT efetivamente entregue | Lista ao DP, L-113 |
+| Cauda | RAMO2-B-EM-TURNO-QUE-CRUZA, `60b7c7c0a`, app/docs/BACKLOG.md:2326 |
+| Dobra | FERIADO-SEM-LIMITE-DO-SUPRIMIDO, `03e430f59`, app/docs/BACKLOG.md:2141 |
+| Liberação L-097 | FERIADO-L097-MOTOR, `b81fa076e`, app/docs/BACKLOG.md:2333 |
+| Âncora HE | NOTURNO-A-JANELA-NO-DIA-DO-TURNO, `0d1e5ddf5`, app/docs/BACKLOG.md:2129 |
+| Herança do feriado | RAMO2-HERANCA-VAO, `54f9b267e`, app/docs/BACKLOG.md:2351 |
+| Noturno | O263, NOTURNO-NO-SITIO-UNICO, `5d157d1f`, app/docs/BACKLOG.md:1743 |
+| Folga trabalhada | O263-FT, `8c851906`, app/docs/RELATO-ARQUIVO.md:42625 |
+| Pontualidade | O271, BUG-COMERCIAL-SEM-PONTUALIDADE, `7ea7d4028`, app/docs/BACKLOG.md:1752 |
+| Pausa | O272, BUG-INTRA-FORA-DA-JANELA, `aad64415`, app/docs/BACKLOG.md:1753 |
+| Hipótese de jornada curta | INTERVALO-PRE-ASSINALADO-CONTRATO, app/docs/BACKLOG.md:2902. Commit causal **[nao verificado]** |
+
+### Faixa da L-113
+
+| Comp. | Afetados que mudariam projeção TXT | Capturados pela união | TXT vigentes |
+|---|---:|---:|---:|
+| 09 | 133 | 1 | 3 |
+| 10 | 12 | 9 | 0 |
+| 11 | 0 | 0 | 0 |
+| 12 | 0 | 0 | 0 |
+
+`x_4_saida_estrat3_resumo.json:1`, chaves `total`, `minutos_e_txt_da_uniao` e `avisos_txt`.
+
+Na 09, os três hashes inválidos impedem a confirmação do conteúdo efetivamente entregue por essa sonda. A quantidade definitiva da lista da L-113 permanece **[nao verificado]**. A projeção da 10 tem zero TXT vigentes registrados. A eventual entrega histórica deve ser confirmada pelo acervo. `x_2_roteiro_estrat3.py:2041`, `:2092`; `app/folha/services/vigia_txt.py:287`.
+
+## 6. Decisão pela lei do aval
+
+**RODADA 4.**
+
+O fecho agora seria prematuro. Existem duas correções testáveis nos predicados de motor, uma recuperação possível de fotos encadeadas de vínculo e uma fonte alternativa de referência TXT ainda consultável. A extensão da faixa definitivamente impossível continua **[nao verificado]**. `x_1_aval.txt:1`; `x_2_roteiro_estrat3.py:352`, `:1479`, `:1567`, `:2018`.
+
+A rodada 4 deve preservar a guarda temporal, publicar os cruzamentos que vieram cortados, testar os mesmos atributos nas quatro competências e medir quanto da faixa sem trilha continua inacessível.
+
+A leitura foi feita sem criar, editar ou apagar arquivos. Os números da rodada 4 permanecem **[nao verificado]**.
+
+## Roteiro integral de lançamento da RODADA 4
+
+O texto abaixo utiliza o anexo `x_2_roteiro_estrat3.py` existente como entrada, monta a rodada 4 integralmente em memória e executa o envelope original. A dependência do x2 permite conservar os leitores, o juiz real e as proteções da sonda anterior. O código verifica as âncoras das substituições e o hash do predicado-base. Nenhum identificador individual integra a saída. Execução **[nao verificado]**.
+
+```python
+# OBRA: FOLHA-ESTRATIFICA-1712-1845
+# RODADA 4
+# HASH DA COPIA DE LEITURA:
+# 8ec7d974db9f62a39f0dad0b8f0ef8c446100ced
+# AVAL: x_1_aval.txt:1
+# BASE: x_2_roteiro_estrat3.py
+# Execucao na sombra: [nao verificado].
+
+import sys
+
+sys.dont_write_bytecode = True
+
+import ast
+import hashlib
+import json
+from pathlib import Path
+
+# Localizacao do anexo original, ja existente no ambiente.
+X2 = Path("x_2_roteiro_estrat3.py")
+
+SHA_R3 = (
+    "31fb8fb08b33b72b001c039f06d31052429ad535a5ae85a53ddac850b7403b35"
+)
+
+
+def trocar(texto, antes, depois):
+    if texto.count(antes) != 1:
+        raise RuntimeError("Ancora da rodada 4 divergente")
+    return texto.replace(antes, depois, 1)
+
+
+def substituir_funcao(texto, nome, seguinte, fonte):
+    inicio = texto.index("\ndef " + nome + "(")
+    fim = texto.index("\ndef " + seguinte + "(", inicio)
+    return texto[:inicio] + "\n" + fonte.strip() + "\n\n" + texto[fim:]
+
+
+# x_2_roteiro_estrat3.py:906
+# app/colaboradores/services/vinculo.py:29
+# app/escala/alimentacao.py:281
+
+VINCULOS_R4 = r'''
+def ler_vinculos(e, vinculos, celulas, feriados, logs, historicos, leituras):
+    from escala.services.escala_auto_executor import MARCA, MARCA_DESFEITO
+
+    campos = {
+        "tipo_escala", "posto", "ativa", "data_inicio", "data_fim",
+        "data_ancora_colaborador", "origem_ancora",
+        "folga_calendario", "trabalha_em_feriado",
+    }
+    campos_foto_criacao = campos - {"trabalha_em_feriado"}
+
+    for chave, lista in vinculos.items():
+        ini, fim = e.janelas[chave]
+        ref, _ = e.referencia(chave)
+
+        if ref is None:
+            continue
+
+        anteriores = []
+        instantes = []
+        cadeia_incompleta = False
+
+        for ec in lista:
+            estado = ec
+            atos = sorted(
+                (
+                    log for log in logs.get(
+                        ("EscalaColaborador", ec.pk), ()
+                    )
+                    if posterior(log.criado_em, ref)
+                    and log.acao != "regenerar_celulas_vinculo"
+                ),
+                key=lambda log: (log.criado_em, log.pk),
+                reverse=True,
+            )
+
+            def retroceder():
+                atual = estado
+                carimbos = []
+
+                for pos, log in enumerate(atos):
+                    a, z = fotos(log)
+
+                    if (
+                        log.acao == "criar"
+                        and log.valor_antes is None
+                        and isinstance(z, dict)
+                        and campos_foto_criacao <= z.keys()
+                        and pos == len(atos) - 1
+                    ):
+                        confere = all(
+                            getattr(
+                                atual, atual._meta.get_field(c).attname
+                            ) == valor_de_campo(atual, c, z[c])
+                            for c in campos & z.keys()
+                        )
+                        if not confere:
+                            return Ellipsis, []
+
+                        carimbos.append(log.criado_em)
+                        return None, carimbos
+
+                    if not isinstance(a, dict) or not isinstance(z, dict):
+                        return Ellipsis, []
+
+                    presentes = (a.keys() | z.keys()) & campos
+
+                    if not presentes:
+                        if a and z and a.keys() == z.keys():
+                            e.atributos[chave].add(
+                                "foto_de_vinculo_fora_dos_campos_comparados"
+                            )
+
+                            # A regua LIMBO participa da escala certa.
+
+
+[truncado em 20000 de 36662 caracteres]
+
+## 17/12 20:34 · sessao a6963f9719ef · NOTURNO-NAO-APURADO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir suíte Django, RED e mutantes | onde: app/ponto/tests/test_o280_bateria_da_lei.py:5053
+
+Corrigi os sete testes vizinhos conforme o aval **ENTRADA-IGUAL-SAIDA-V2-1712-1915**, com as contas escritas a partir das fixtures. [nao verificado]
+
+| Caso | Resposta da regra | Referência |
+|---|---|---|
+| Noturno comum | 720 + 5 = **725 min** | `test_noturno_v4_janela_dia_do_turno.py:188` |
+| Noturno col1010 | 720 + 26 + 2 = **748 min** | `test_noturno_v4_janela_dia_do_turno.py:197` |
+| I28 | 733 − 60 + 11 = **684 min** | `test_o280_bateria_da_lei.py:5255` |
+| P4c | D12, 05h30–06h30, efetivo invertido 07h00–06h30 | `test_o280_bateria_da_lei.py:5053` |
+| RED6 | 710 + 10 = **720 min** | `test_ramo2b_turno_que_cruza.py:266` |
+| RED7 | 746 + 2 = **748 min** | `test_ramo2b_turno_que_cruza.py:271` |
+| RED7 DiaPago | (748 + 295)/60 = **17,3833 h** | `test_ramo2b_turno_que_cruza.py:299` |
+
+**Quarto campo.** É `minutos_fora_janela`, complemento do trabalhado usado pelo teto da L-093. A cobertura permanece idêntica quando o minuto recuperado passa da sobra ao trabalhado. A base da HE e o desconto da pausa conservam seus limites anteriores. A candidata atende ao V2 nesse recorte, dispensando alteração no motor. `app/ponto/motor_calculo_v2.py:1297`, `:1936`, `:2167`, `app/ponto/calculador/alimentacao.py:109`, `:159`, `:578`, `app/ponto/calculador/periodo.py:810`
+
+**I28.** A entrada 18h51 pertence ao turno 19h–07h. A cauda independente de 07h32–07h43 continua com seus 11 minutos pela regra anterior. Mantive as asserções de HE, pontualidade e CxR. `app/ponto/tests/test_o280_bateria_da_lei.py:5163`, `:5224`, `:5255`
+
+**RED-CERTO em memória.** As sete asserções passaram com as entradas fornecidas em memória, incluindo a releitura e a lavratura simulada do DiaPago. Os dois mutantes produziram falhas de asserção:
+
+- Substituir a atribuição condicional de `e` por `e = e_anterior` derrubou os seis casos de recuperação da entrada. `app/ponto/motor_calculo_v2.py:1917`
+- Retirar `turno_cruza_meia_noite(j['hi'], j['hf'])` do predicado derrubou o P4c, pois o par diurno perdeu a inversão. `app/ponto/motor_calculo_v2.py:1913`
+
+A suíte Django integral, a execução pelo ORM e o impacto em competências exportadas ficam [nao verificado]. A certificação cabe ao Code e ao Opus. [nao verificado]
+
+O commit fica pendente em respeito à proibição expressa de executar `git commit` no cabeçalho da tarefa. [nao verificado]
+
+Linha para o corpo do commit: [nao verificado]
+
+`LEI-AKITA: Single Source of Truth — preservar a autoridade da janela do motor e conferir os gabaritos pelo aval V2.`
 
 ## 17/12 20:31 · sessao 77115e1ca902 · - · - · origem=Ronald (tmux)
 
@@ -2074,690 +3061,4 @@ diff --git a/app/folha/tests/test_os6_fio_unico_sem_banco.py b/app/folha/tests/t
 
 [truncado em 20000 de 31602 caracteres]
 
-## 17/12 20:02 · sessao f73673e61a69 · FOLHA-ESTRATIFICA-1712-1845 · leitura · origem=Code
-
-RESUMO: a rodada 2 deixou FP/FN de 4/144 na 09, 11/11 na 10 e 0/4 na 12; resultado da rodada 3 [nao verificado] | proximo: rodar a rodada 3 na sombra | onde: x_4_saida_estrat2_resumo.json:1
-
-```python
-# OBRA: FOLHA-ESTRATIFICA-1712-1845
-# RODADA 3
-# HASH DA COPIA: 21d230c64dffc61d92b26975bf6021d61c1352cc
-# AVAL: x_1_aval.txt:1
-# ESCOPO: app/docs/BACKLOG.md:2618
-# Execucao e resultado na sombra: [nao verificado].
-
-import io
-import json
-import hashlib
-import logging
-import signal
-import sys
-from collections import Counter, defaultdict
-from contextlib import ExitStack, contextmanager, redirect_stderr, redirect_stdout
-from copy import copy
-from datetime import date, datetime, time, timedelta
-from decimal import Decimal
-from itertools import combinations
-from types import SimpleNamespace
-from unittest.mock import patch
-
-sys.dont_write_bytecode = True
-
-ANO = 2026
-MESES = (9, 10, 11, 12)
-AGORA = datetime.fromisoformat("2026-12-17T02:21:04.520076-03:00")
-DIA = timedelta(days=1)
-EPS = Decimal("0.000001")
-ZERO = Decimal(0)
-ESPERADO = {10: 161, 11: 0, 12: 4}
-
-
-class PrazoDaSonda(BaseException):
-    pass
-
-
-class DescartarSaida(io.TextIOBase):
-    def write(self, texto):
-        return len(texto)
-
-
-class Leituras:
-    def __init__(self, transacao):
-        self.transacao = transacao
-        self.falhas = defaultdict(Counter)
-        self.incertos = set()
-
-    def obter(self, fonte, consulta, padrao, chaves=()):
-        try:
-            with self.transacao.atomic():
-                return consulta()
-        except Exception as exc:
-            self.falhas[fonte][type(exc).__name__] += 1
-            self.incertos.update(chaves)
-            return padrao
-
-
-def dec(valor):
-    return None if valor is None else Decimal(str(valor))
-
-
-def publicar(somas):
-    return {
-        campo: float(round(valor, 6))
-        for campo, valor in sorted(somas.items())
-    }
-
-
-def agrupar(linhas, chave):
-    grupos = defaultdict(list)
-    for linha in linhas:
-        grupos[chave(linha)].append(linha)
-    return grupos
-
-
-def por_pessoa(linhas):
-    return agrupar(linhas, lambda linha: linha.colaborador_id)
-
-
-def dias_de(ini, fim):
-    return (ini + n * DIA for n in range((fim - ini).days + 1))
-
-
-def blocos_txt(linhas):
-    from folha.export import partes_da_linha
-
-    # app/folha/export.py:224
-    blocos = defaultdict(Counter)
-    dono = rubrica = None
-
-    for linha in linhas:
-        p = partes_da_linha(linha)
-        if p is None:
-            raise ValueError("Linha TXT ilegivel")
-        if p["reg"] == "10":
-            dono, rubrica = p["matricula"], p["rubrica"]
-        elif dono is None or rubrica != "8792":
-            raise ValueError("Bloco TXT sem dono")
-        blocos[dono][linha] += 1
-
-    return blocos
-
-
-def projetar_txt(emp, mes, fechamentos, abertos):
-    from folha import export as fx
-
-    # app/folha/export.py:802
-    objetos = list(fechamentos.values())
-    if not objetos:
-        return {}, False
-
-    itens = fx.classificar_export(
-        emp, mes, ANO,
-        fechamentos=objetos,
-        abertos_gravados=abertos,
-    )
-    linhas, _ = fx.montar_linhas_export(
-        emp, mes, ANO,
-        itens=itens,
-        fechamentos=objetos,
-    )
-    return blocos_txt(linhas), bool(fx.validar_layout_dominio(linhas))
-
-
-# O texto abaixo contem os predicados, suas constantes e a leitura
-# de suas evidencias. Sera compilado uma vez e utilizado nas quatro
-# competencias. Nenhum rotulo do juiz mensal entra neste bloco.
-# app/docs/BACKLOG.md:2618
-
-TEXTO_PREDICADO = r'''
-CRIADA = "batida_criada"
-MANUAL = "ajuste_manual_de_batida"
-RETRATADA = "batida_retratada_ou_reapresentada"
-AUSENCIA = "ausencia_lancada_decidida_ou_editada"
-VINCULO = "vinculo_alterado"
-HE = "decisao_he_alterada"
-GERADA = "celula_gerada"
-REGENERADA = "celula_regenerada"
-EDITADA = "celula_editada"
-ESCALA_DNA = "escala_mudou_no_dna"
-CONTRATO_DNA = "contrato_intervalo_mudou_no_dna"
-JUSTIFICATIVA = "justificativa_aprovada"
-AUTO = "ajuste_automatico_de_escala"
-TEMPLATE = "template_editado_no_admin"
-FERIADO = "feriado_alterou_alcance"
-
-ANCORA_HE = "janela_he_ancorada_no_dia_do_turno"
-L097 = "liberacao_l097_da_folga_no_feriado"
-HERANCA = "feriado_herdado_pelo_dia_do_turno"
-CAUDA = "cauda_do_turno_que_cruza_na_janela_he"
-DOBRA = "dobra_de_feriado_sem_intrajornada_suprimida"
-NOTURNO = "noturno_sem_a_pausa_batida"
-FOLGA = "folga_trabalhada_sem_marco_da_janela"
-PONTUALIDADE = "pontualidade_no_motor_comercial"
-PAUSA = "pausa_batida_recortada_na_janela_efetiva"
-
-CURTA = "jornada_fechada_ate_4h_sem_pausa_batida"
-SEM_HORARIO = "intervalo_sem_horario"
-HIPOTESE = "turno_curto_sem_pausa_batida_com_intervalo_sem_horario"
-CONTRATO_CURTO = "turno_curto_com_duracao_de_intervalo_cadastrada"
-PREVISTO_CURTO = "turno_curto_com_intervalo_descontado_no_previsto"
-FLAG_CURTO = "turno_curto_com_flag_indenizavel_falsa"
-DESCONTO_CURTO = "turno_curto_com_desconto_sem_pausa_observado_no_motor"
-
-DADOS = (
-    CRIADA, RETRATADA, MANUAL, GERADA, REGENERADA, EDITADA,
-    ESCALA_DNA, CONTRATO_DNA, JUSTIFICATIVA, AUSENCIA, HE,
-    VINCULO, AUTO, TEMPLATE, FERIADO,
-)
-
-# Limites temporais de pouso herdados da rodada 2. [nao verificado]
-# x_2_roteiro_estrat2.py:53
-# Identidade Git da versao historica executada em producao:
-# [nao verificado].
-POUSOS = {
-    ANCORA_HE: ("0d1e5ddf5", "2026-11-25T06:30:00", "2026-11-25T06:40:00"),
-    L097: ("b81fa076e", "2026-11-29T20:30:00", "2026-11-29T21:02:00"),
-    HERANCA: ("54f9b267e", "2026-12-04T19:33:00", "2026-12-04T20:26:00"),
-    CAUDA: ("60b7c7c0a", "2026-12-05T11:40:41", "2026-12-05T11:40:41"),
-    DOBRA: ("03e430f59", "2026-11-29T09:20:00", "2026-11-29T09:22:00"),
-    NOTURNO: ("5d157d1f", "2026-10-13T15:30:00", "2026-10-13T15:40:00"),
-    FOLGA: ("8c851906", "2026-10-14T18:20:00", "2026-10-14T18:30:00"),
-    PONTUALIDADE: ("7ea7d4028", "2026-10-15T12:20:00", "2026-10-15T12:30:00"),
-    PAUSA: ("aad64415", "2026-10-14T00:00:00", "2026-10-15T00:00:00"),
-}
-
-POUSOS = {
-    causa: (
-        commit, [nao verificado]
-        datetime.fromisoformat(inicio + "-03:00"),
-        datetime.fromisoformat(fim + "-03:00"),
-    )
-    for causa, (commit, inicio, fim) in POUSOS.items() [nao verificado]
-}
-
-FILTROS = DADOS + tuple(POUSOS)
-
-FONTES_INCOMPLETAS = (
-    "contrato_intervalo_historico_completo_do_template",
-    "rubrica_data_da_alteracao",
-    "feriado_data_de_importacao_sem_trilha",
-    "restauracao_direta_do_mensal_data_da_derivacao_original",
-)
-
-
-def posterior(instante, referencia):
-    return bool(referencia and instante and referencia < instante <= AGORA)
-
-
-def fotos(log):
-    return (
-        log.valor_antes if isinstance(log.valor_antes, dict) else None,
-        log.valor_depois if isinstance(log.valor_depois, dict) else None,
-    )
-
-
-def campos_mudados(antes, depois, campos):
-    return {
-        c for c in campos
-        if c in antes and c in depois and antes[c] != depois[c]
-    }
-
-
-def data_foto(valor):
-    if valor in (None, "", "None"):
-        return None
-    return valor if isinstance(valor, date) else date.fromisoformat(valor)
-
-
-def contrato_dna(dna):
-    marcos = dna.get("marcos") or {}
-    return (
-        dna.get("intervalo_livre"),
-        *(marcos.get(c) for c in ("hii", "hfi", "hii2", "hfi2")),
-    )
-
-
-class Evidencias:
-    def __init__(self, gravados, janelas, entregas, referencias_txt):
-        self.gravados = gravados
-        self.janelas = janelas
-        self.entregas = entregas
-        self.referencias_txt = referencias_txt
-        self.dias_lavrados = {}
-        self.fatos = defaultdict(lambda: defaultdict(set))
-        self.atributos = defaultdict(set)
-        self.incompletas = defaultdict(set)
-        self.estados_he = defaultdict(list)
-        self.referencias_utilizadas = defaultdict(set)
-        self.turnos_curtos = set()
-        self.dias_curtos = set()
-        self.hipotese_incerta = set()
-
-        for chave, f in gravados.items():
-            for fonte in FONTES_INCOMPLETAS:
-                self.lacuna(chave, fonte)
-
-            if f.derivado_em is None:
-                self.atributos[chave].add("derivado_em_ausente")
-                self.lacuna(chave, "referencia_historica_mensal_ausente")
-            elif f.derivado_em > AGORA:
-                self.lacuna(chave, "derivado_em_posterior_ao_corte")
-
-    def dentro(self, chave, dia):
-        return (
-            chave in self.janelas
-            and self.janelas[chave][0] <= dia <= self.janelas[chave][1]
-        )
-
-    def lacuna(self, chave, fonte):
-        self.incompletas[fonte].add(chave)
-        self.atributos[chave].add(fonte)
-
-    def referencia(self, chave, *, motor=False):
-        # app/ponto/models.py:459
-        # app/ponto/services/fechamento.py:1685
-        # app/ponto/services/fechamento.py:2007
-        f = self.gravados[chave]
-
-        if f.derivado_em and f.derivado_em <= AGORA:
-            return f.derivado_em, "derivacao_mensal"
-
-        # Referencia do TXT exige bloco efetivamente entregue,
-        # atribuicao interna unica e correspondencia com o gravado.
-        # app/folha/models.py:75
-        # app/folha/export.py:668
-        if motor and chave in self.referencias_txt:
-            return self.referencias_txt[chave], "txt_conferido"
-
-        return None, None
-
-    def marcar(self, chave, dia, instante, causa, mudou):
-        if not self.dentro(chave, dia) or not mudou:
-            return
-
-        referencia, origem = self.referencia(chave)
-        if referencia is None:
-            self.lacuna(chave, "referencia_ausente_" + causa)
-            return
-
-        if posterior(instante, referencia):
-            self.fatos[chave][causa].add(dia)
-            self.referencias_utilizadas[origem].add(chave)
-
-    def pouso(self, chave, dia, causa, ramo_alterado): [nao verificado]
-        if not self.dentro(chave, dia) or not ramo_alterado:
-            return
-
-        self.atributos[chave].add("ramo_executado_" + causa)
-        referencia, origem = self.referencia(chave, motor=True)
-        if referencia is None:
-            self.lacuna(chave, "referencia_ausente_" + causa)
-            return
-
-        _, inicio, fim = POUSOS[causa]
-
-        # Prova temporal pelo limite inferior do pouso. [nao verificado]
-        # Versao Git exata da lavra/TXT: [nao verificado].
-        if inicio <= referencia <= fim:
-            self.lacuna(chave, "referencia_na_faixa_do_pouso_" + causa)
-            return
-
-        if referencia < inicio and fim <= AGORA:
-            if origem == "txt_conferido":
-                self.atributos[chave].add(
-                    "referencia_txt_sem_derivacao_mensal"
-                )
-            self.referencias_utilizadas[origem].add(chave)
-            self.atributos[chave].add("exposicao_" + causa)
-            self.fatos[chave][causa].add(dia)
-
-    def selecionar(self, universo):
-        return {
-            causa: {
-                chave for chave in universo
-                if self.fatos[chave].get(causa)
-            }
-            for causa in FILTROS
-        }
-
-
-def valor_de_campo(objeto, campo, valor):
-    campo_modelo = objeto._meta.get_field(campo)
-    if campo_modelo.is_relation:
-        return valor.get("id") if isinstance(valor, dict) else valor
-    if valor in ("", "None") and campo_modelo.null:
-        valor = None
-    return campo_modelo.to_python(valor)
-
-
-def contraprova(objeto, antes, depois, campos):
-    # Fotos parciais de edicao sao emitidas com os campos alterados.
-    # app/colaboradores/services/vinculo.py:29
-    # app/colaboradores/services/vinculo.py:47
-    if not isinstance(antes, dict) or not isinstance(depois, dict):
-        return None
-
-    alterados = campos_mudados(antes, depois, campos)
-    if not alterados:
-        return None
-
-    anterior = copy(objeto)
-    anterior._state = copy(objeto._state)
-    anterior._state.fields_cache = dict(objeto._state.fields_cache)
-
-    for campo in alterados:
-        f = objeto._meta.get_field(campo)
-        atributo = f.attname
-        esperado = valor_de_campo(objeto, campo, depois[campo])
-
-        if getattr(objeto, atributo) != esperado:
-            return None
-
-        setattr(
-            anterior, atributo,
-            valor_de_campo(objeto, campo, antes[campo]),
-        )
-
-    return anterior
-
-
-def geometria(turnos):
-    from ponto.turnos import intervalos_do_turno
-
-    por_dia = defaultdict(Counter)
-    for t in turnos:
-        if t.entrada and t.saida and not t.aberto:
-            por_dia[t.data_turno][(
-                t.entrada.timestamp,
-                t.saida.timestamp,
-                tuple(intervalos_do_turno(t)),
-            )] += 1
-    return por_dia
-
-
-def ler_batidas(e, lotes, celulas, vinculos, logs, leituras):
-    from escala.alimentacao import vinculo_do_dia
-    from escala.servico_jornada import turno_cruza_meia_noite
-    from escala.utils import intervalo_declarado_do_dia
-    from ponto.juiz_batida import intervalo_cadastrado
-    from ponto.models import Batida
-    from ponto.turnos import _carregar_dias_das_batidas, intervalos_do_turno
-
-    # app/ponto/turnos.py:2992
-    # app/ponto/turnos.py:3140
-    # A consulta crua inclui retratadas. Cada alternativa passa
-    # novamente pelo juiz de turno, com a mesma alimentacao viva.
-    for (ini, fim), chaves in lotes.items():
-        for n in range(0, len(chaves), 32):
-            lote = chaves[n:n + 32]
-
-            bruto = leituras.obter(
-                "historico_cru_de_batidas",
-                lambda: por_pessoa(list(Batida.objects.filter(
-                    colaborador_id__in=lote,
-                    timestamp__lte=AGORA,
-                    criado_em__lte=AGORA,
-                ).order_by("colaborador_id", "timestamp", "pk"))),
-                None, lote,
-            )
-            if bruto is None:
-                e.hipotese_incerta.update(lote)
-                continue
-
-            def julgar(chave, linhas):
-                copias = [copy(b) for b in linhas]
-                copias.sort(key=lambda b: (b.timestamp, b.pk))
-                return _carregar_dias_das_batidas(
-                    [chave], ini, fim, batidas_exibicao=copias,
-                ).get(chave, ((), {}))[0]
-
-            for chave in lote:
-                todas = bruto.get(chave, ())
-                ref, _ = e.referencia(chave)
-                atuais = [
-                    b for b in todas
-                    if b.retratada_em is None
-                ]
-
-                if any(
-                    b.retratada_em and b.retratada_em > AGORA
-                    for b in todas
-                ):
-                    e.lacuna(chave, "batida_retratada_apos_o_corte")
-
-                turnos = leituras.obter(
-                    "turno_julgado",
-                    lambda: julgar(chave, atuais),
-                    None, (chave,),
-                )
-                if turnos is None:
-                    e.hipotese_incerta.add(chave)
-                    continue
-
-                agora = geometria(turnos)
-
-                def comparar_alternativa(causa, instante, alternativa):
-                    velhos = leituras.obter(
-                        "contraprova_" + causa,
-                        lambda: julgar(chave, alternativa),
-                        None, (chave,),
-                    )
-                    if velhos is None:
-                        e.lacuna(chave, "geometria_historica_" + causa)
-                        return
-
-                    anterior = geometria(velhos)
-                    for dia in agora.keys() | anterior.keys():
-                        e.marcar(
-                            chave, dia, instante, causa,
-                            agora[dia] != anterior[dia],
-                        )
-
-                if ref:
-                    novas = [
-                        b for b in atuais
-                        if posterior(b.criado_em, ref)
-                    ]
-
-                    for causa, removidas in (
-                        (CRIADA, novas),
-                        (MANUAL, [b for b in novas if b.origem == "manual"]),
-                    ):
-                        if removidas:
-                            remover = {b.pk for b in removidas}
-                            comparar_alternativa(
-                                causa,
-                                max(b.criado_em for b in removidas),
-                                [b for b in atuais if b.pk not in remover],
-                            )
-
-                    for b in todas:
-                        if (
-                            b.criado_em <= ref
-                            and posterior(b.retratada_em, ref)
-                        ):
-                            # app/ponto/models.py:70
-                            anterior = copy(b)
-                            anterior.retratada_em = None
-                            comparar_alternativa(
-                                RETRATADA, b.retratada_em,
-                                atuais + [anterior],
-                            )
-
-                        # Reapresentacao: foto auditada da retratacao
-                        # revertida, com confronto do estado atual.
-                        for log in logs.get(("Batida", b.pk), ()):
-                            if not posterior(log.criado_em, ref):
-                                continue
-                            a, z = fotos(log)
-                            if not a or not z:
-                                continue
-
-                            if (
-                                a.get("retratada_em")
-                                and "retratada_em" in z
-                                and z["retratada_em"] is None
-                                and b.retratada_em is None
-                            ):
-                                comparar_alternativa(
-                                    RETRATADA, log.criado_em,
-                                    [v for v in atuais if v.pk != b.pk],
-                                )
-
-                for t in turnos:
-                    dia = t.data_turno
-                    if (
-                        not e.dentro(chave, dia)
-                        or not t.entrada or not t.saida or t.aberto
-                    ):
-                        continue
-
-                    duracao = t.saida.timestamp - t.entrada.timestamp
-                    pausas = tuple(intervalos_do_turno(t))
-                    curta = timedelta(0) < duracao <= timedelta(minutes=240)
-                    curta = curta and not pausas
-
-                    atributos = e.atributos[chave]
-                    if curta:
-                        atributos.add(CURTA)
-
-                    ec = vinculo_do_dia(
-                        chave, dia, vinculos[chave], celulas,
-                    )
-                    if ec is None:
-                        if curta:
-                            e.hipotese_incerta.add(chave)
-                            e.lacuna(chave, "turno_curto_sem_contrato_do_dia")
-                        continue
-
-                    # app/escala/models.py:252
-                    # app/escala/models.py:1237
-                    cel = celulas.get((chave, dia))
-                    dna = (cel.dna or {}) if cel else {}
-                    te = ec.tipo_escala
-                    hi, hf, hii, hfi = ec.marcos_do_dia(
-                        dia, celulas=celulas,
-                    )
-                    ciclo = dna.get("tipo_ciclo") or te.tipo_ciclo
-                    cruza = turno_cruza_meia_noite(hi, hf)
-
-                    if ciclo == "12x36":
-                        atributos.add("dia_12x36")
-                    if cruza:
-                        atributos.add("turno_cruza_meia_noite")
-                    if te.noturno or cruza:
-                        atributos.add("dia_noturno")
-
-                    livre = dna.get("intervalo_livre", te._intervalo_livre())
-                    sem_horario = (
-                        livre
-                        and not (hii or hfi)
-                        and not ec.pausas_do_dia(dia, celulas=celulas)
-                    )
-
-                    if sem_horario:
-                        atributos.add(SEM_HORARIO)
-
-                    if not (curta 
-
-[truncado em 20000 de 87981 caracteres]
-
-## 17/12 20:01 · sessao 3c3a5139ba00 · WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA · leitura · origem=Code
-
-RESUMO: achado | proximo: B reduzir ao início proposto, piso e aviso factual | onde: app/docs/BACKLOG.md:1277
-
-**DECIDIDO PELA LEI L-001, L-002, L-022 e L-112: B — reduzir escopo | contestavel.** A porta já realiza o alcance retroativo. A dificuldade restante está nas promessas da tela sobre o resultado da gravação. `app/docs/LEIS.md:59`, `:60`, `:73`, `:162`, `app/docs/BACKLOG.md:1277`.
-
-## 1. Por que reduzir
-
-- **c8:** igualdade dos plantões escondia mudanças de cobertura, geradora e `trabalha=None`. `app/escala/services/fase_na_tela.py:249` (x_1).
-- **c9, bloqueio 1:** igualdade aritmética entre âncoras admite uma data de 1940 que o motor considera fase desconhecida. Acrescentar outra guarda na prévia reproduziria o critério do motor. `app/escala/services/fase_na_tela.py:218` (x_2), `app/escala/models.py:1428`, `app/escala/tests/test_escala_models.py:300`.
-- **c9, bloqueio 2:** fechar a vigência anterior em D−1 pode ampliar sua cobertura e regenerar células anteriores a D. `app/colaboradores/services/vinculo.py:214`, `:639`, `:659`.
-
-Mesmo com âncoras válidas, a foto pode determinar outra fase pela L-022. Portanto, corrigir apenas os dois bloqueios atuais ainda deixa a expressão «mesma da escala atual» sujeita a divergência semântica. `app/docs/LEIS.md:73`, `app/escala/models.py:1428`, `:1448`.
-
-O desenho reduzido elimina essa classe de afirmação. A tela apresenta a intenção do usuário e a recusa conhecida da porta. `CLAUDE.md:175`, `app/docs/LEIS.md:60`.
-
-## 2. O que fica
-
-| Entrega | Padrão realizado | Autoridade |
-|---|---|---|
-| Três opções, D e âncora efetivamente enviados | Single Writer Principle | `app/docs/GLOSSARIO.md:12`, `app/colaboradores/views_fase.py:93` |
-| Piso compartilhado, mesma recusa e Salvar condicionado ao piso | Single Source of Truth | `app/docs/PLANO-PADROES.md:49`, `app/colaboradores/services/vinculo.py:53` (x_4) |
-| Data civil local e alinhamento dos meses da foto já corrigidos | Clock Injection na borda | `app/docs/GLOSSARIO.md:21`, `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:249` (x_4) |
-| Selos de GET → POST → releitura | Fitness Functions | `app/docs/GLOSSARIO.md:14`, `app/colaboradores/tests/test_fase_12x36_tela.py:163` (x_4) |
-
-Texto proposto para a tela:
-
-- «Início proposto: DD/MM/AAAA.»
-- «Início do turno proposto: DD/MM/AAAA.»
-- «Plantão projetado antes do início proposto» na legenda cinza.
-- «Este mês é anterior ao início proposto.» quando aplicável.
-
-Esses textos descrevem os parâmetros e o recorte da projeção. `app/colaboradores/views_fase.py:93`, `app/escala/services/fase_na_tela.py:197`.
-
-## 3. O que sai, com dono
-
-| Retirada da obra | Destino e dono |
-|---|---|
-| Comparação `mesma_fase`, aviso de igualdade e promessas de dias preservados | **ESTRUTURA — tela.** Retirar também os equivalentes herdados nos rádios. `app/colaboradores/views_fase.py:114` (x_2), `app/templates/colaboradores/partials/_fase_12x36.html:36` |
-| Otimização do lote mensal e alteração da API de feriados | **ESTRUTURA — escala.** Fila de desempenho, condicionada à medição. Latência [nao verificado]. `app/escala/services/fase_na_tela.py:168` (x_4) |
-| Âncora inválida e geradora vencida | **CADASTRO — DP.** Medir o estoque e listar os casos. `app/escala/models.py:1428`, `app/escala/alimentacao.py:283` |
-| Histórico anterior a D, furos, submit do drawer, relógios restantes | **ESTRUTURA — respectivos consumidores.** Fila independente pela ENTRADA-DE-OBRA. `app/escala/services/fase_na_tela.py:187`, `app/templates/colaboradores/partials/painel_vinculo.html:138`, `app/escala/services/impacto_troca.py:28` |
-| Projeção 24x48 | **ESTRUTURA — propositor.** BACKLOG registra zero vínculos ativos desse ciclo. `app/docs/BACKLOG.md:1277` |
-
-Os calendários e totais existentes passam a ser apresentados explicitamente como projeção. Sua aritmética está em `app/escala/services/fase_na_tela.py:182`.
-
-## 4. ENTRADA-DE-OBRA e MENOS-E-MAIS
-
-**JA FAZ? SIM.** A L-112 autoriza a declaração, o wizard entrega os campos e a porta executa a intenção. O alcance original consta como fechado no BACKLOG. `app/docs/LEIS.md:162`, `app/docs/CORTES.md:415`, `app/docs/BACKLOG.md:1277`.
-
-**QUANTO AFETA?** O anexo informa 360 pessoas em 12x36, 83 candidatas anteriores à janela corrente, 63 abaixo do piso e 20 restantes. São candidatas, segundo `x_1_medidas.txt:3`, citado pelo laudo c8. Colaboradores efetivamente prejudicados, dias e minutos por competência [nao verificado].
-
-Roteiro de contagem:
-
-1. Usar o censo existente, em modo leitura, nas janelas corrente e anterior, pelo corte da empresa. `app/ponto/management/commands/censo_fase_12x36.py:34`, `:86`.
-2. Submeter as propostas ao `julgar_vinculo` e contar recusas, `no_op`, atualizações e criações por colaborador. `app/colaboradores/services/vinculo.py:119`.
-3. Em sombra, comparar antes e depois da porta real, inclusive cobertura, geradora, DNA e `trabalha` trivalente. Contar dias anteriores a D atingidos. `app/escala/alimentacao.py:240`, `app/ponto/portas/celula.py:340`.
-4. Comparar `DiaPago`, `FechamentoMensal` e exportação por competência, contabilizando colaboradores e minutos efetivamente afetados. `app/ponto/models.py:286`, `:403`, `app/ponto/services/fechamento.py:627`.
-
-O corte vigente determina saída simples abaixo de dez colaboradores e sem dinheiro exportado errado. O enquadramento quantitativo ainda está [nao verificado]. `app/docs/CORTES.md:703`, `CLAUDE.md:233`.
-
-**CABE NA ORIGEM? SIM.** O piso já possui validação na origem. Eventual prevenção de novas âncoras inválidas pertence à porta de cadastro, após medir seus produtores e distinguir datas legadas. O aviso simples resolve a entrega de tela. `app/colaboradores/services/vinculo.py:53`, `:134`, `app/escala/models.py:1077`, `CLAUDE.md:175`.
-
-## 5. Próxima volta
-
-Conservar os cenários da c8 e acrescentar aos selos de intenção e recusa os dois contraexemplos da c9. Verificar o conteúdo renderizado, inclusive as frases equivalentes nos rádios e na legenda. O selo literal atual deixou escapar essa classe de promessa. `app/colaboradores/tests/test_fase_12x36_tela.py:163`, `:683` (x_2).
-
-**Pronto da fatia reduzida:** D e âncora conferem com o formulário, piso confere com a porta, legenda descreve a projeção e os contraexemplos continuam demonstráveis pela releitura. `app/docs/LEIS-UI.md:23`, `:39`.
-
-A cópia disponível contém a implementação anterior à c9 em `app/colaboradores/views_fase.py:101` e `app/escala/services/fase_na_tela.py:168`. A análise da c9 usa o diff e os laudos fornecidos. Identidade Git do hash, execução dos selos e incidência em produção [nao verificado]. Nenhum arquivo foi alterado.
-
-## 17/12 19:59 · sessao 5835f3ba5571 · MOTOR-LE-O-TURNO · construtor · origem=Code
-
-RESUMO: achado | proximo: cadeia t2 | onde: app/ponto/tests/test_teto_vira_aviso.py:107
-
-**Diff t2 entregue** em [test_teto_vira_aviso.py](./ponto/tests/test_teto_vira_aviso.py), com sete inserções e duas remoções.
-
-- **Fixture:** cadastro corrigido para `TIPO_BASE_TURNO_PARTIDO`, conforme a validação do horário noturno. (`escala/models.py:370`)
-- **Relógio:** descongelamento registrado na limpeza da classe, inclusive quando `setUpTestData` falha. (`ponto/tests/test_teto_vira_aviso.py:109`)
-
-### Rodadas comparativas
-
-| Teste | Base | t1 | t2 | [nao verificado]
-|---|---|---|---|
-| Hash do dry (`test_regen_previsto_exato.py:321`) | OK | OK | OK |
-| Carimbo do furo (`test_o140_apurar_furo_da_exportada.py:123`) | ImportError | ImportError | ImportError |
-
-O segundo teste foi bloqueado pela ausência de `django.core` no ambiente. [nao verificado]
-
-A sonda com uma subclasse `FakeDatetime` reproduziu exatamente os hashes do x_1, `beb35c856d64` e `8fa7f63482f2`. Isso sustenta a hipótese de vazamento do relógio congelado como origem das falhas herdadas. (`ponto/management/commands/lavrar_dias_pagos.py:82`)
-
-### Mutantes
-
-- Restaurar `tipo_base='comercial'` reproduz a recusa registrada no x_1. (`ponto/tests/test_teto_vira_aviso.py:127`)
-- Abrir o contexto de congelamento sem registrar sua limpeza. Na sonda de setup recusado, o relógio permaneceu congelado com o mutante e foi liberado na t2. (`ponto/tests/test_teto_vira_aviso.py:109`)
-
-`git diff --check` passou. Os dez domingos, o feriado e o carimbo do furo em execução integrada permanecem [nao verificado], por ausência do Django. [nao verificado]
-
-_3971 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3974 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
