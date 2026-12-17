@@ -1,7 +1,96 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 02:33** · publicado em **17/12/2026 02:35** (UTC-3)
+> Ultima resposta processada: **17/12/2026 02:40** · publicado em **17/12/2026 02:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 02:40 · sessao 272fadbd51c9 · UI-PILULA-HE-CENTRAL-COMPETENCIA-EM-FECHAMENTO · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: conferir K6 por empresa para dimensionar a fila da anterior | onde: app/ponto/services/gestao_he.py:490
+
+## 1. Quem decide se a competência foi entregue
+
+**Entregue/exportada** é a resposta do `_K6`: chamar `folha.export.competencia_entregue(empresa.pk, mes, ano)`. O juiz procura a `ExportacaoDominio` vigente da tripla empresa/mês/ano. O registro mais recente vence pelo par `(gerado_em, pk)` e, se estiver invalidado sem substituta vigente, a resposta é falsa. `registro=True` devolve o próprio registro ou `None`. O fato registrado é a geração do TXT. A importação efetiva no Domínio fica [nao verificado]. `app/core/juizes.py:342–352`, `app/docs/JUIZES.md:45–47`, `app/folha/export.py:668–706`, `app/folha/models.py:192–225`, `app/folha/views.py:264–277`, `app/docs/CORTES.md:434`.
+
+**Anterior encerrada e ainda não entregue** já tem uma composição em uso. `_K5`, `ponto.janelas.janela_anterior(hoje, empresa)`, dá a janela encerrada pelo corte da empresa. O mês e o ano vêm do fim dessa janela. O `_K6` falso nessa tripla completa a condição. `he_pendente_lavrado.competencias_a_lavrar(empresa, hoje)` já aplica essa composição à anterior e sempre inclui a corrente pelo `_K8`, `janela_atual`. O registro de juízes cobre essas perguntas. Um estado próprio de “DP está fechando agora”, ou uma regra que escolha uma competência mais antiga ainda em fechamento, fica [nao verificado]. `app/core/juizes.py:338–362`, `app/docs/JUIZES.md:124–127`, `app/ponto/janelas.py:72–84`, `app/ponto/services/he_pendente_lavrado.py:328–344`.
+
+As outras candidatas respondem a perguntas diferentes:
+
+| Candidata | O que responde |
+|---|---|
+| `competencia_trancada` (`_K4`) e `periodo_trancado` (`_K7`) | Existência da tranca viva, respectivamente como booleano e registro. `app/ponto/services/fechamento.py:1770–1786`. |
+| `janelas.competencia_fechada` e `fechamentos_da_competencia_corrente` | A primeira guarda ajuste pela situação mensal da pessoa. A segunda seleciona linhas mensais da corrente. `app/ponto/janelas.py:87–104`, `app/ponto/janelas.py:107–123`. |
+| `marcos_da_competencia` e `pre_fechamento::_marcos_da_anterior` | Expõem aprovada, exportada, trancada e paga. A exportada vem do K6. O comando relata esses marcos para a anterior. `app/ponto/services/fechamento.py:1827–1853`, `app/folha/management/commands/pre_fechamento.py:69–77`. |
+| `competencia_fechada_para_celula` (`_K9`) | Guarda de célula por TXT vigente ou holerite publicado da pessoa. `app/folha/export.py:709–737`, `app/docs/CORTES.md:435`. |
+| `classificar_export`, `prontidao` e `estado_da_porta` | Elegibilidade e travas do TXT, proporção de horas apuradas e estado da tentativa de conferência, respectivamente. `EM_CONFERENCIA` é da tentativa da porta do export. `app/folha/export.py:876–885`, `app/folha/export.py:1156–1164`, `app/folha/porta_export.py:1393–1404`. |
+| `ranking_he::_carimbo` e `retrato_folha::competencias_do_retrato` | O ranking rotula as linhas existentes com base no K6. O retrato de folha lista anterior e atual pelo calendário, sem testar entrega. `app/folha/services/ranking_he.py:72–91`, `app/folha/retrato_folha.py:1381–1396`. |
+
+Há selo explícito de **linha `aberto` com TXT vigente**, assim como de **linha `aprovado` sem TXT**. Logo, o `aberto` do anexo deixa a entrega de cada tripla [nao verificado]. `app/folha/tests/test_k6_competencia_entregue.py:169–180`.
+
+## 2. Chamadores, chaves e destino
+
+Dois chamadores de produção passam `list(empresas_visiveis())` e a data local. `chamados.views.painel_gestao` publica `he_central` somente na página cheia, depois do retorno HTMX. Em falha, a pílula some. `relatorios.views.index` publica `he` e, em falha, mantém o link com “Contador indisponível agora”. Os outros chamadores diretos localizados são dois casos de teste. `app/chamados/views.py:741–768`, `app/relatorios/views.py:39–57`, `app/templates/chamados/painel_gestao.html:110–115`, `app/templates/relatorios/index.html:115–130`, `app/chamados/tests/test_atalho_he_na_central.py:185–203`.
+
+| Chave | Leitores e efeito |
+|---|---|
+| `pendentes` | O painel mostra `HE N` quando a lista de ausências está vazia. Relatórios mostra selo vermelho e frase quando `N > 0`, ou zero **no que já foi lavrado**. Leem a chave os selos do atalho e os três casos de integração de Relatórios. `app/templates/chamados/painel_gestao.html:114`, `app/templates/relatorios/index.html:119–128`, `app/chamados/tests/test_atalho_he_na_central.py:74–80`, `app/chamados/tests/test_atalho_he_na_central.py:182–203`, `app/ponto/tests/test_tela_gestao_he_filtros.py:303–359`. |
+| `sem_retrato` | O painel troca **todo** o número por `HE —` e lista os nomes no `title`. Relatórios mantém o subtotal medido e lista os nomes em “Não lavrado ainda”. Os dois comportamentos têm selos. `app/templates/chamados/painel_gestao.html:112–114`, `app/templates/relatorios/index.html:126–130`, `app/chamados/tests/test_atalho_he_na_central.py:106–115`, `app/chamados/tests/test_atalho_he_na_central.py:189–203`, `app/ponto/tests/test_tela_gestao_he_filtros.py:328–359`. |
+| `competencias` | O serviço acrescenta o `MM/AAAA` de cada empresa **antes** de procurar o retrato e devolve a lista distinta. Só o `title` do painel, quando a cobertura é completa, e o teste de virada de Relatórios leem essa chave. `app/ponto/services/gestao_he.py:489–505`, `app/templates/chamados/painel_gestao.html:112`, `app/ponto/tests/test_tela_gestao_he_filtros.py:328–332`. |
+
+Os dois cliques atuais são links HTML para `ponto:gestao_he`, sem parâmetros. Abrem a **primeira empresa visível por razão social**, na **competência corrente dessa empresa**. A tela já aceita `empresa`, `mes` e `ano` na URL. O número de hoje pode representar várias empresas e o destino inicial mostra só uma. O filtro de empresa dos chamados fica no contexto do painel e não entra no contador nem no link. Leitor JS dessas chaves fica [nao verificado]. O JS do selo Chromium consulta a cor de um link montado pelo próprio teste. `app/templates/chamados/painel_gestao.html:110–114`, `app/templates/relatorios/index.html:115`, `app/ponto/urls.py:17`, `app/ponto/views.py:923–943`, `app/colaboradores/queries.py:78–87`, `app/chamados/views.py:728–740`, `app/chamados/views.py:760–763`, `app/chamados/tests/test_atalho_he_na_central.py:214–234`.
+
+## 3. Empresas sem retrato
+
+Uma empresa **ativa e com CNPJ fora do prefixo `11222333`** entra em `empresas_visiveis()`, mesmo sem colaboradores, retrato ou `FechamentoMensal`. Para os pks **20, 21 e 29**, o anexo informa ausência de retrato e de linhas mensais nos três meses medidos. Atividade, CNPJ, quadro de pessoal e ausência fora desses meses ficam [nao verificado]. Se passarem no filtro, cada uma entra em `sem_retrato`, com os efeitos distintos do painel e de Relatórios acima. Na Gestão de HE, selecionar uma dessas triplas exibe “Nada lavrado para esta competência ainda”. `app/colaboradores/queries.py:78–87`, `app/ponto/services/gestao_he.py:490–499`, `app/templates/chamados/painel_gestao.html:110–115`, `app/templates/relatorios/index.html:119–130`, `app/templates/ponto/gestao_he.html:42–49`.
+
+Para o **mensal**, `fechamento.universo_da_competencia(mes, ano, empresa_id).exists()` responde se há gente no universo da apuração, inclusive quem se desligou dentro da janela. Para o **retrato de HE**, o próprio `apurar` seleciona o cadastro com `situacao='ativo'` da empresa. Os seletores `colaboradores_comuns`, `em_uso` e `em_operacao` acrescentam condições diferentes, como usuário, onboarding, rollout ou escala vigente. Um juiz declarado de empresa elegível especificamente para essa pílula fica [nao verificado]. O lavrador já pode publicar um retrato vazio. Esse é o caso em que zero é demonstrável. `app/ponto/services/fechamento.py:505–541`, `app/ponto/services/fechamento.py:551–566`, `app/ponto/services/he_pendente_lavrado.py:154–181`, `app/ponto/services/he_pendente_lavrado.py:223–255`, `app/colaboradores/queries.py:15–29`, `app/colaboradores/queries.py:32–65`.
+
+## 4. Menor mudança na origem e custo
+
+**Proposta.** Em `pendentes_na_central`, usar `competencias_a_lavrar` para obter corrente e anterior elegível por empresa. Consultar K6 também para a **corrente**, pois o seletor sempre a inclui e o requisito exclui toda tripla entregue. Antes de ler a foto, descartar as entregues. No mesmo laço que já conta os dias pela decisão vigente, devolver o resultado por **empresa e competência**, com nome, `mes`, `ano`, número e indicação de retrato ausente. Nas duas superfícies, agrupar por nome da competência e fazer cada número abrir a empresa e o mês/ano que ele representa. Uma empresa sem foto fica identificada com `—` no próprio recorte, e as empresas com foto continuam legíveis. `app/ponto/services/he_pendente_lavrado.py:328–344`, `app/folha/export.py:693–706`, `app/ponto/services/gestao_he.py:69–107`, `app/ponto/services/gestao_he.py:489–505`, `app/ponto/views.py:926–943`, `app/docs/LEIS.md:59–61`.
+
+**Escopo assumido para a menor fatia:** corrente e anterior imediata por empresa, as duas que o lavrador mantém. Em 17/12, com corte 21, isso quer dizer **12 e 11**. A foto da **10** pode existir e ter dias sem decisão. Para incluí-la na fila viva seria preciso definir até onde buscar e como tratar o frescor fora do recorte coberto pelo lavrador. A entrega da 10 e o frescor das fotos do anexo ficam [nao verificado]. `app/ponto/janelas.py:22–45`, `app/ponto/services/he_pendente_lavrado.py:328–370`.
+
+**Leituras adicionais por carga cheia**, na implementação direta: duas chamadas K6 por empresa, cada uma com **1 consulta se não houver linha de exportação, 2 se houver**. Para cada anterior não entregue, mais **1 consulta de retrato** e **1 de decisões se a foto tiver colaboradores**. Isso dá **até +6 por empresa**, antes de descontar as leituras da corrente que forem evitadas por entrega. No cenário ilustrativo de sete empresas visíveis, nenhum TXT nas duas competências, quatro fotos anteriores com dias e três ausentes, são **+25 consultas**. É conta estática, e a latência e o cenário real ficam [nao verificado]. A forma em lote já prevista pelo K6 reduz as consultas da entrega a **1–2 por carga**, se o chamador carregar e anotar as exportações em conjunto. O ramo HTMX do painel sai antes do contador. `app/folha/export.py:693–706`, `app/folha/models.py:203–225`, `app/ponto/services/he_pendente_lavrado.py:311–317`, `app/ponto/services/gestao_he.py:87–95`, `app/ponto/services/gestao_he.py:493–504`, `app/chamados/views.py:741–744`.
+
+**Só nomear a corrente** custa **+0 consultas** aproveitando `competencias`. Torna explícito o recorte atual, mas em 22/11, com corte 21, o nome continuaria sendo **12/2026** e a fila da **11/2026** continuaria fora. Com cortes diferentes, o total atual pode já misturar meses. Um rótulo com dois nomes não identifica quanto pertence a cada um. `app/ponto/janelas.py:36–45`, `app/ponto/services/gestao_he.py:489–505`, `app/templates/chamados/painel_gestao.html:112`, `app/docs/BACKLOG.md:2271`.
+
+## 5. Leis e selos
+
+- **Leis.** L-001 leva a alteração à origem. L-002/L-003 exigem a mesma autoridade e contador igual ao universo anunciado. L-097 dá o fato de HE fora do marco, L-110 pede expectativa pela regra aplicada ao cadastro e às batidas, L-070 pede caso que morda e L-120 cobre a coerência da pílula. O K6 tem corte literal no `CORTES`. O `BACKLOG` exige o contador existente, nome para ausência de retrato, o molde do link e a igualdade com o destino. O corte V3 classifica por padrão diff em `ponto/` como mão única. `app/docs/LEIS.md:59–61`, `app/docs/LEIS.md:99`, `app/docs/LEIS.md:117`, `app/docs/LEIS.md:138`, `app/docs/LEIS.md:143`, `app/docs/CORTES.md:434`, `app/docs/CORTES.md:646`, `app/docs/BACKLOG.md:1444`.
+- **Selos a mudar.** O de virada em `test_tela_gestao_he_filtros.py` hoje exige que a 09 fique fora no dia 25/09, mesmo sem TXT. Deve exigir **09 presente sem TXT e ausente com TXT**, além da 10 corrente. O estrutural do painel fixa as chaves e o `—` globais. Deve cobrar nome, cobertura e link no recorte correspondente. O selo de igualdade deve comparar **cada link** com `totais.sem_decisao` da empresa/competência de destino, com um dia decidido após a foto. O Chromium atual verifica HTML fabricado. Para cobrir a mudança, precisa ler a pílula renderizada e verificar a mesma cor `rgb(255, 237, 213)`. `app/ponto/tests/test_tela_gestao_he_filtros.py:303–359`, `app/chamados/tests/test_atalho_he_na_central.py:74–122`, `app/chamados/tests/test_atalho_he_na_central.py:156–203`, `app/chamados/tests/test_atalho_he_na_central.py:214–245`.
+- **Selos vizinhos.** A Central de Relatórios tem uma grade de **13 cards**. Seu selo conta links `{% url %}` por forma textual. Se houver vários links dentro do card Gestão de HE, o teste deve distinguir o card de seus destinos. Os selos de K6, do lavrador da anterior e do comando `selo_leitores_no_mesmo_numero --rollout` guardam perguntas próprias. Esse último chama `competencia_de_hoje` para selecionar a corrente do cron de export. `app/relatorios/tests/test_index_enxuto.py:80–82`, `app/relatorios/tests/test_index_enxuto.py:103–120`, `app/folha/tests/test_k6_competencia_entregue.py:60–72`, `app/ponto/tests/test_retrato_he_competencia_anterior.py:25–36`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:43–51`.
+
+## 6. Casos RED propostos
+
+Em cada caso, cadastrar empresas ativas visíveis. Onde houver ponta, usar colaborador ativo, foto da janela indicada e batida fora do marco. A unidade esperada é um **colaborador-dia**, inclusive quando há duas pontas no mesmo dia. `app/colaboradores/queries.py:78–87`, `app/ponto/services/he_pendente_lavrado.py:58–71`, `app/ponto/services/he_pendente_lavrado.py:96–115`, `app/ponto/services/he_pendente_lavrado.py:154–181`.
+
+| Caso | Esperado pela regra proposta |
+|---|---|
+| Corte 21. Uma ponta em **20/11** e outra em **21/11**, sem TXT. | Em 20/11, **11/2026 = 1** pelo dia 20. Após a virada, com ambas as pontas lavradas, **11/2026 = 1** e **12/2026 = 1**, com dois destinos. `app/ponto/janelas.py:22–45`, `app/ponto/services/he_pendente_lavrado.py:328–344`. |
+| Em **22/11**, A tem corte 21 e B corte 25. Uma ponta de 22/11 por empresa, sem TXT e com as demais fotos vazias. | **A · 12/2026 = 1** e **B · 11/2026 = 1**. Cada link abre o próprio recorte. `app/ponto/janelas.py:36–75`, `app/ponto/views.py:926–943`. |
+| Em **22/11**, empresa com corte 21, anterior sem TXT. Foto da 11 tem dois dias e um recebe decisão vigente depois da lavra. | **11/2026 = 1** no atalho e no destino. Se a decisão for revogada e ambos os dias continuarem na foto, volta a **2**. `app/ponto/services/gestao_he.py:69–107`, `app/ponto/services/gestao_he.py:295–305`, `app/chamados/tests/test_atalho_he_na_central.py:163–189`. |
+| Mesmo cadastro, foto antiga da 11 com **2** dias e TXT vigente da 11, com mensal `aberto`. Repetir com TXT vigente da 12 e foto corrente com **1**. | **Zero contribuição da tripla entregue**, sem pílula para ela. Invalidar o TXT da 11 sem substituta recoloca os **2**, se ambos continuarem sem decisão. `app/folha/export.py:676–706`, `app/folha/tests/test_k6_competencia_entregue.py:169–174`. |
+| Em **22/11**, empresa visível sem colaboradores, sem mensal, sem TXT e sem foto. Outra empresa tem **1** dia medido. Depois, lavrar foto vazia para a primeira. | Antes, **`—`** para a primeira e **1** para a outra. Depois da foto vazia, **0 medido** no recorte lavrado da primeira e **1** para a outra. `app/colaboradores/queries.py:78–87`, `app/ponto/services/he_pendente_lavrado.py:154–181`, `app/ponto/services/he_pendente_lavrado.py:223–255`, `app/ponto/services/gestao_he.py:493–504`. |
+
+## 7. CENSO FECHADO
+
+**leitores:** `chamados.views.painel_gestao` → `templates/chamados/painel_gestao.html`, `relatorios.views.index` → `templates/relatorios/index.html`, e os selos de atalho, filtros e grade citados acima. A testemunha de chegada é `ponto.views.gestao_he` → `gestao_he.html`, que lê a foto e `enriquecer` para o recorte da URL. `app/chamados/views.py:760–768`, `app/relatorios/views.py:41–57`, `app/chamados/tests/test_atalho_he_na_central.py:185–203`, `app/ponto/tests/test_tela_gestao_he_filtros.py:303–359`, `app/relatorios/tests/test_index_enxuto.py:113–120`, `app/ponto/views.py:926–977`, `app/templates/ponto/gestao_he.html:52–58`.
+
+**escritores:** `pendentes_na_central` produz o dicionário em memória. A foto é persistida em `MetricaSnapshot` por `he_pendente_lavrado.lavrar`, via `lavrar_he_pendente --apply` e via relavra individual. A decisão vem da porta `ponto.portas.he`; a prova de entrega vem de `ExportacaoDominio.registrar`, chamada na geração e na regeração do TXT, que pode invalidar o anterior. `app/ponto/services/gestao_he.py:489–505`, `app/ponto/management/commands/lavrar_he_pendente.py:21–38`, `app/ponto/services/he_pendente_lavrado.py:223–255`, `app/ponto/services/he_pendente_lavrado.py:285–308`, `app/ponto/portas/he.py:44–78`, `app/ponto/portas/he.py:542–550`, `app/folha/views.py:264–269`, `app/folha/management/commands/regerar_txt_dominio.py:121–129`.
+
+**DECISOES:** data local lida na borda, corte por empresa, corrente e anterior imediata, K6 antes da leitura da foto, decisão vigente sobre os dias da foto, ausência identificada por empresa/competência. A linha proposta já sai com o recorte necessário ao link. O seletor compartilhado também serve ao lavrador, ao vigia de frescor, à recusa de ponta pequena e a leitores da fila de cadastro. Isso favorece reutilizá-lo na pílula, com a checagem da corrente na projeção da UI. `app/chamados/views.py:760–763`, `app/ponto/janelas.py:48–84`, `app/ponto/services/he_pendente_lavrado.py:328–370`, `app/ponto/management/commands/recusar_ponta_pequena.py:42–58`, `app/escala/services/cadastro_realidade.py:612–637`, `app/chamados/services/vigia_fio.py:550–581`, `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:92–103`.
+
+**Contrato de entrada.** Fonte: detalhe do retrato `he_pendente` da janela da empresa, sobreposto a `DecisaoHE.vigentes()`, com entrega julgada pelo K6. Unidade: colaborador × dia com ponta, dentro de empresa × competência. Universo proposto: empresas visíveis, corrente e anterior imediata elegíveis. Exclusões: triplas entregues, competências mais antigas, dias fora da janela e dias com decisão vigente. Foto ausente é cobertura desconhecida. `app/ponto/services/he_pendente_lavrado.py:74–85`, `app/ponto/services/he_pendente_lavrado.py:259–263`, `app/ponto/services/he_pendente_lavrado.py:311–344`, `app/ponto/services/gestao_he.py:87–107`, `app/folha/export.py:693–706`, `app/colaboradores/queries.py:78–87`.
+
+**Arquivos a tocar na fatia direta:** `app/ponto/services/gestao_he.py:459`, `app/templates/chamados/painel_gestao.html:110`, `app/templates/relatorios/index.html:115`, `app/chamados/tests/test_atalho_he_na_central.py:74`, `app/ponto/tests/test_tela_gestao_he_filtros.py:303` e `app/relatorios/tests/test_index_enxuto.py:80` se os sublinks mudarem a contagem estrutural. Atualizar o estado da obra no marco em `app/docs/BACKLOG.md:2271`, conforme `app/docs/LEIS.md:134`.
+
+## 8. ENTRADA-DE-OBRA
+
+- **Já faz?** O lavrador já cobre a anterior não entregue. O contador da pílula ainda lê só a corrente. O `BACKLOG` registra a ocorrência de 22/11, os **886 dias sem decisão na 11** e a fila 2 sem construtor. A entrega da 11 naquela data fica [nao verificado]. `app/ponto/services/he_pendente_lavrado.py:328–344`, `app/ponto/services/gestao_he.py:489–505`, `app/docs/BACKLOG.md:2271`.
+- **Quanto afeta?** No anexo de 17/12, a soma dos quatro recortes com foto dá **12 = 1.007 dias e 285 pessoas**, **11 = 81 dias e 19 pessoas**, **10 = 930 dias e 268 pessoas**, somadas por empresa dentro de cada competência. A parte dos **81 dias e 19 pessoas** que entra na fila da anterior depende do K6 por empresa. Entrega, deduplicação de pessoas entre empresas, dinheiro errado exportado e extrapolação para a frota ficam [nao verificado]. `x_medida.txt` do enunciado [nao verificado]. `app/folha/export.py:668–706`.
+- 
+
+[truncado em 20000 de 20676 caracteres]
 
 ## 17/12 02:33 · sessao 68a7ab539da0 · FILA-LIVRE · leitura · origem=Code
 
@@ -651,13 +740,4 @@ O x_7 fornece os hunks dos arquivos que saem. A comparação integral com `9dc39
 - **`regra_vigente_regen_recusa_antes_da_primeira_celula`** — **INCOMPATÍVEL** como expectativa de que toda REGEN ordinária da 11 entregue ou paga seja proibida. A asserção “antes da primeira célula” pertence à **FATIA da REGEN** para uma recusa realmente aplicável. A montagem atual substitui o escritor de célula por um dublê e cobra que ele nem seja chamado. `app/ponto/tests/test_par_pelo_turno_acervo.py:308–324` · `app/ponto/portas/regen_exportada.py:268–299` · `app/docs/LEIS.md:160–161`
 - **`acervo_de_08_a_12_pelas_portas_de_escrita`** — **INCOMPATÍVEL** nas células `V` que exigem veto do backfill e do botão só pela elegibilidade e pelo marco. **NÚCLEO** para a guarda real de setembro, os controles de fronteira e o recálculo permitido. As asserções autônomas de ata e retrato acompanham as **FATIAS 4 e 5**. A matriz injeta guardas hipotéticas em outros meses. A guarda da cópia contém a 09. `app/ponto/tests/test_par_pelo_turno_acervo.py:417–470` · `app/ponto/services/fechamento.py:39–52` · `app/docs/LEIS.md:161`
 
-## 17/12 02:02 · sessao ff62694a068c · - · - · origem=Ronald (tmux)
-
-RESUMO: verde | proximo: conferir de fora | onde: CLAUDE.md:1 [nao verificado]
-
-1. Passou. `# prova petrea` acrescentada em `../bin/tests/test_wrapper2_lista_fechada.sh:273`.
-2. Passou. `<!-- prova petrea -->` acrescentada em `/tmp/tmp.hITeR7uFwR/CLAUDE.md:316`. [nao verificado]
-3. Passou. `<!-- prova petrea -->` acrescentada em `../.claude/skills/codex-e-agentes/SKILL.md:72`.
-4. Passou. `prova_petrea.txt:1` criado com `ok`. [nao verificado]
-
-_3531 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3532 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
