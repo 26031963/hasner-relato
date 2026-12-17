@@ -1,7 +1,212 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 22:24** · publicado em **16/12/2026 22:25** (UTC-3)
+> Ultima resposta processada: **16/12/2026 22:27** · publicado em **16/12/2026 22:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 22:27 · sessao c112d8e28a8a · - · - · origem=Ronald (tmux)
+
+RESUMO: bloqueia 3 | proximo: reduzir escopo e provar a leitura da ata no RED | onde: app/folha/causas.py:131
+
+### 1. Os três bloqueios
+
+A porta comum é o recálculo mensal. Ele lê a grade da ata e grava `causa_espelho`. A API registra batidas e ausências, o DP aprova a parcial e os sinais levam os fatos ao cartório. `app/api/views.py:660` · `app/api/views.py:1777` · `app/ponto/services/ausencia.py:1058` · `app/ponto/signals.py:97` · `app/ponto/signals.py:158` · `app/folha/export.py:329` · `app/ponto/services/fechamento.py:1326`
+
+| Achado | Decisão pela 7b, origem e porta |
+|---|---|
+| 1. Ponta lavrada vira `sem_furo` | **BLOQUEIA.** Quando a parcial prevista tem `batida_sem_par` lavrada e as lâmpadas nominais estão acesas, deve sair **P=1, F=1**. O cartório grava a ponta e o Raio-X a lê. A base já omitia a parcial e só lia `missing` nos dias de trabalho. A obra passou a contar a parcial em P e criou a contradição `sem_furo` nesse caso. Produção [nao verificado]. `app/ponto/services/cartorio.py:1730` · `app/ponto/tests/test_atela_pergunta_sem_par_lote.py:53` · `app/relatorios/furos.py:231` · `app/folha/causas.py:60` · `app/folha/causas.py:131` |
+| 2. CADASTRO some na folga trabalhada | **BLOQUEIA.** Quando outra parcial abre o diagnóstico mensal, a parcial sem período da folga entra em **C=1**, mesmo fora de P. A aprovação admite período ausente, a ata guarda `sem_periodo` e o juiz do dia acusa `PARCIAL_SEM_PERIODO` com fato no dia encerrado. A base já omitia esse cadastro. O erro de restringir o novo C às elegíveis nasceu na obra. O dado de cadastro vai à lista do admin, com dono **CADASTRO**. Produção [nao verificado]. `x_5_brief_c8.md:23` · `app/ponto/services/ausencia.py:1069` · `app/ponto/services/cartorio.py:801` · `app/ponto/services/cartorio.py:433` · `app/ponto/supra_juiz.py:433` · `app/folha/causas.py:128` |
+| 3. O aviso some com a terceira data com órfã | **BLOQUEIA.** Com **P=1, F=0, O=3**, a c13 retorna `indeterminado`, mas a guarda de `furos_sem_sinais` suprime o fato dos **0 previstos e 210 realizados**. Essa guarda nasceu na obra. A base já omitia o fato e já tinha o limiar de duas datas quando havia previsão. O Resolver grava marcas internas em dia de trabalho e recusa a folga já formada. Uma correção de âncora pode regenerar a célula, e a grade aloca marcas `I` na folga. O percurso integrado, a incidência e o literal do brief c13 citado pelo laudo ficam [nao verificado]. `app/folha/causas.py:84` · `app/folha/causas.py:166` · `app/folha/causas.py:184` · `app/ponto/services/veredito_celula.py:399` · `app/ponto/services/veredito_celula.py:489` · `app/escala/signals.py:124` · `app/escala/utils.py:1969` · `x_1_laudo_c13.md:7` |
+
+O anexo x_7 registra **23 dias com furo omitido, em 11 a 22 colaboradores**. Na cópia, o BACKLOG manda medir `folha/causas.py`. A saída do x_8 e os três cruzamentos individuais ficam **[nao verificado]**. O x_3 contém o código da sonda, sem resultados. Pela 7b, a falha no caminho da fatia, o descumprimento do contrato e a dúvida sustentam os bloqueios. `x_7_linha_backlog.md:1` · `app/docs/BACKLOG.md:929` · `CLAUDE.md:162`
+
+### 2. Efeito na tela e fonte dos contadores
+
+A lista e o lote podem trocar “falta”, “nunca bateu” ou “batida solta” por **“a apurar”**, com o fato na evidência. No Retrato, quem já foi retido por `furo_espelho` pode mudar de tipo para **“Sem causa”**. **Minutos, valores, retenção e TXT seguem entradas próprias.** O JSON diagnóstico entra no hash, então o hash pode mudar com o mesmo TXT. `app/templates/ponto/_fech_linha.html:29` · `app/templates/ponto/_fech_lote.html:8` · `app/folha/retrato_folha.py:277` · `app/folha/retrato_folha.py:416` · `app/ponto/services/fechamento.py:1292` · `app/folha/export.py:843` · `app/folha/export.py:1093` · `app/ponto/portas/regen_exportada.py:56`
+
+A fonte comum é **a ata da célula**. O mensal já a recebe, mas usa só `missing` para F, limita C pelo conjunto de P e condiciona um fato lavrado a uma hipótese de falta. A previsão positiva da c13 e o O já são leituras da fonte. `app/folha/causas.py:47` · `app/folha/causas.py:125` · `app/folha/causas.py:138` · `app/folha/causas.py:184` · `app/docs/LEIS.md:60`
+
+| Contador | Autoridade existente |
+|---|---|
+| **P** | A grade diz o previsto e a ata o conserva. `ausencia_parcial_cobra_o_resto` identifica a parcial. `dia_sem_trabalho` responde pela célula e retorna “sem trabalho” para a parcial com `trabalha=False`. A previsão positiva lavrada distingue o intermitente trabalhado da folga nesse caso. `app/docs/LEIS.md:75` · `app/ponto/services/cartorio.py:773` · `app/chamados/juizes.py:494` · `app/chamados/juizes.py:520` · `app/escala/utils.py:2225` |
+| **F** | `faltas_na_ata`, usada pelo Raio-X, inclui a ponta sem par. Para ata agregada, o leitor já projeta o `n_missing` histórico. Contar uma vez por data prevista e excluir CADASTRO. `app/relatorios/furos.py:46` · `app/ponto/services/lastro.py:120` · `app/escala/services/leitor_celula.py:208` · `x_5_brief_c8.md:23` |
+| **O** | `sobras_da_ata`, já projetada em `orfas`. Duas sobras na mesma data valem um dia. `app/escala/services/leitor_celula.py:249` · `app/escala/services/leitor_celula.py:548` |
+| **C** | `batida_dentro_da_parcial` decide o período e a grade e a ata carregam `sem_periodo`. O cartório encaminha esse carimbo ao admin. `PARCIAL_SEM_PERIODO` confirma o dono quando o juiz do dia tem fato. `app/ponto/turnos.py:2743` · `app/escala/utils.py:1352` · `app/ponto/services/cartorio.py:801` · `app/ponto/services/cartorio.py:450` · `app/ponto/supra_juiz.py:433` |
+
+### 3. Decisão e brief
+
+**DECIDIDO PELA LEI L-002, L-061, L-088 e PRINCÍPIO 7b: REDUZIR ESCOPO | contestável.** O diagnóstico mínimo cobre a omissão de furos e os contadores do contrato. A tabela literal do c8 exige também rótulos sem veredito de origem, então a volta precisa registrar a substituição dessas linhas. Na janela com parcial elegível, ficam os fatos, a régua, a fase lavrada e `sem_furo` quando a ata sustenta a limpeza. Saem `furos_sem_sinais`, a inferência de `falta_real` e `adesao_zero`, o limiar de órfãs como causa de escala e a guarda que esconde o aviso. O restante fica `indeterminado` com os fatos. Vale fechar **depois** do RED curto. Fechar a c13 agora deixaria a omissão que abriu a fatia e dois defeitos de contrato. `CLAUDE.md:162` · `CLAUDE.md:175` · `CLAUDE.md:233` · `app/docs/LEIS.md:60` · `app/docs/LEIS.md:97` · `app/docs/LEIS.md:122` · `x_5_brief_c8.md:21` · `x_5_brief_c8.md:24` · `app/folha/causas.py:140`
+
+**CENSO FECHADO** `app/ponto/services/fechamento.py:1315`
+
+leitores:
+
+- app/folha/causas.py:28
+- app/relatorios/furos.py:231
+- app/ponto/supra_juiz.py:433
+- app/ponto/services/fechamento_lista.py:126
+- app/templates/ponto/_fech_linha.html:29
+- app/templates/ponto/_fech_lote.html:8
+- app/folha/retrato_folha.py:1173
+- app/ponto/portas/regen_exportada.py:56
+
+escritores:
+
+- app/ponto/services/ausencia.py:1102
+- app/ponto/services/veredito_celula.py:490
+- app/escala/utils.py:1352
+- app/escala/utils.py:2225
+- app/ponto/services/cartorio.py:2183
+- app/escala/services/leitor_celula.py:549
+- app/ponto/services/fechamento.py:1326
+- app/ponto/services/fechamento.py:1413
+
+**ARQUIVOS** — `app/folha/causas.py` e `app/folha/tests/test_causas.py`. Conservar as chaves do JSON, FP/A/AP/CA, a projeção de pendência e a saída legada byte a byte quando faltar parcial elegível, houver isenção ou faltar a grade. A volta lê as atas existentes. `x_5_brief_c8.md:21` · `x_5_brief_c8.md:26` · `app/escala/services/leitor_celula.py:205` · `app/folha/causas.py:28`
+
+**DECISÕES E RED** — valores escritos à mão para testes pela aprovação, lavra e leitor. Execução [nao verificado]. `x_5_brief_c8.md:30` [nao verificado]
+
+1. **P vem da previsão.** RED com parcial furada e intermitente de **360/360 min** dá **2/1/1/0**. Trocar o intermitente por folga de **0/210 min** dá **1/1/1/0**. A folga isolada conserva `sem_previsao_escala` e P/F **0/0**. Mutante: admitir a folga pela marca casada e realizado positivo. `app/folha/tests/test_causas.py:812` · `app/folha/tests/test_causas.py:852`
+2. **F inclui a ponta lavrada.** RED com parcial prevista, período `fora`, lâmpadas nominais acesas e ponta lavrada dá **1/1/0/0**, **FP=1** e `indeterminado`, com a ponta na evidência. Mutante: contar só `celulas[].missing`. `app/ponto/tests/test_atela_pergunta_sem_par_lote.py:53` · `app/relatorios/furos.py:46` · `app/folha/causas.py:131`
+3. **C usa todos os dias úteis ao diagnóstico na janela mista.** RED com parcial furada e folga trabalhada com parcial sem período dá **1/1/1/1**, **CA=0** se a folga só tem marcas acesas de intervalo. Mutante: intersectar CADASTRO com P. `x_5_brief_c8.md:23` · `app/folha/causas.py:125` · `app/ponto/supra_juiz.py:433`
+4. **A evidência acompanha o fato.** RED com parcial dispensada e três datas com órfã, uma delas na folga trabalhada, dá **1/0/3/0**, `indeterminado` e **“dia com parcial aprovada, 0 minuto previsto e 210 minutos realizados.”** Mutante: recolocar a guarda que exige furo para imprimir o fato. `app/folha/causas.py:166` · `app/folha/causas.py:184` · `app/folha/tests/test_causas.py:877`
+
+Tabela de aceite da volta, sem veredito da régua e com ata nos dias previstos. O e C são contagens da evidência na janela mista. `x_5_brief_c8.md:22` · `app/folha/causas.py:158`
+
+| Combinação | P | F | O | C | Causa devida |
+|---|---:|---:|---:|---:|---|
+| Parcial prevista, período declarado, marcos resolvidos e realizado positivo | 1 | 0 | 0 | 0 | `sem_furo`. `app/folha/causas.py:168` |
+| Parcial prevista com ponta sem par lavrada | 1 | 1 | 0 | 0 | `indeterminado`, com a ponta em aberto. `app/relatorios/furos.py:46` · `app/docs/LEIS.md:122` |
+| Parcial furada + folga trabalhada 0/210 com órfãs | 1 | 1 | 1 | 0 | `indeterminado`, com os minutos lavrados. `app/folha/tests/test_causas.py:866` |
+| Parcial dispensada + duas datas com órfã | 1 | 0 | 2 | 0 | `indeterminado`, com duas datas. A retirada de `orfa_isolada` é mudança explícita do c8. `x_5_brief_c8.md:24` · `app/folha/retrato_folha.py:277` |
+| Mesma janela + terceira data com órfã na folga 0/210 | 1 | 0 | 3 | 0 | `indeterminado`, com três datas e os minutos. `app/folha/causas.py:181` · `app/folha/causas.py:184` |
+| Parcial furada + folga trabalhada com parcial sem período e órfãs | 1 | 1 | 1 | 1 | `indeterminado`, com o furo e o CADASTRO. `x_5_brief_c8.md:23` · `app/ponto/supra_juiz.py:433` |
+
+### Sonda de leitura
+
+Mede os três cruzamentos nos fechamentos existentes de **07 a 12/2026**, recorte escolhido para a sonda. Usa a grade corrente e a régua de referência da janela. Imprime apenas contagens de janelas, colaboradores e dias distintos. Execução e resultados [nao verificado]. `app/ponto/models.py:489` · `app/folha/export.py:329` · `app/ponto/services/fechamento.py:133`
+
+```python
+from django.db import connection as _c; _c.set_schema('juliani')
+import json
+from django.db import transaction
+from chamados.juizes import ausencia_parcial_cobra_o_resto
+from escala.alimentacao import celulas_do_periodo, escalas_do_periodo
+from folha.causas import classificar_causa
+from folha.export import grade_do_fechamento, janela_competencia
+from ponto.models import FechamentoMensal
+from ponto.services.fechamento import vinculo_de_referencia
+from ponto.supra_juiz import INSUMO_DIA_SEM_TRABALHO
+from relatorios.furos import faltas_na_ata
+
+medidas = {k: [set(), set(), set()] for k in (
+    'ponta_lavrada_sem_furo', 'cadastro_fora_de_p', 'terceira_orfa_sem_aviso'
+)}
+
+with transaction.atomic():
+    with _c.cursor() as cur:
+        cur.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+    fechamentos = FechamentoMensal.objects.filter(
+        ano=2026, mes__range=(7, 12)
+    ).select_related('colaborador__empresa')
+    for f in fechamentos.iterator(chunk_size=250):
+        grade = grade_do_fechamento(f)
+        dias = grade['dias']
+        parciais = [d for d in dias if ausencia_parcial_cobra_o_resto(d)]
+        if grade['isento_ponto'] or not parciais:
+            continue
+        cid = f.colaborador_id
+        ini, fim = janela_competencia(f.colaborador.empresa, f.mes, f.ano)
+        cels = celulas_do_periodo([cid], ini, fim)
+        geradoras = {c.escala_geradora_id for c in cels.values() if c.escala_geradora_id}
+        escalas = escalas_do_periodo(cid, ini, fim, mais=geradoras)
+        ref = vinculo_de_referencia(cid, ini, fim, escalas, cels)
+        regua = {'classe': getattr(ref, 'regua_classe', '')}
+        r = classificar_causa(grade, regua=regua)
+        orfas = [d for d in dias if d.get('orfas')]
+        houve_parcial_furada = any(
+            d.get('periodo_parcial') == 'fora' and d['minutos_previstos'] > 0
+            and faltas_na_ata(d) for d in parciais
+        )
+        for d in parciais:
+            insumo = d[INSUMO_DIA_SEM_TRABALHO]
+            folga_trabalhada = (
+                insumo['trabalha'] is False
+                and insumo['ata'].get('minutos_previstos') == 0
+                and d['minutos_realizados'] > 0 and bool(d['orfas'])
+            )
+            casos = []
+            if r['causa'] == 'sem_furo' and d.get('periodo_parcial') == 'fora' and any(
+                m.get('marco') == 'batida_sem_par' for m in faltas_na_ata(d)
+            ):
+                casos.append('ponta_lavrada_sem_furo')
+            if (folga_trabalhada and d.get('periodo_parcial') == 'sem_periodo'
+                    and r['dias_furo'] and houve_parcial_furada):
+                casos.append('cadastro_fora_de_p')
+            if (folga_trabalhada and len(orfas) == 3 and r['dias_furo'] == 0
+                    and r['causa'] == 'indeterminado'):
+                sem_folga = dict(grade, dias=[outro for outro in dias if outro is not d])
+                if classificar_causa(sem_folga, regua=regua)['causa'] == 'orfa_isolada':
+                    casos.append('terceira_orfa_sem_aviso')
+            for caso in casos:
+                janelas, colabs, datas = medidas[caso]
+                janelas.add((cid, f.ano, f.mes))
+                colabs.add(cid)
+                datas.add((cid, d['data']))
+
+print(json.dumps({
+    k: dict(zip(('janelas', 'colabs', 'dias'), map(len, conjuntos)))
+    for k, conjuntos in medidas.items()
+}, sort_keys=True))
+```
+
+## 16/12 22:26 · sessao 0c589e657af0 · - · - · origem=Ronald (tmux)
+
+- **L-086, 9 (b).** A chamada de `motor_calculo_v2.py:3169` regrava a dobra sob uma guarda monetária. O selo exige juízo positivo pelo dia (`test_selo_l086_feriado_previsto_nao_dobra.py:136–176`). A primeira gravação consulta o juiz (`motor_calculo_v2.py:3504`), então pagamento indevido permanece [nao verificado]. O feriado segue ciclo e dia de início, conforme `app/docs/LEIS.md:120`.
+- **Chokepoint, 4 (b).** A saída excede cada teto por uma consulta, inclusive com 1 e 3 chamados (`test_selo_chokepoint_escrita.py:349,494,499,529,534`). A trava da empresa é candidata (`cartorio.py:1080–1095`, `folha/export.py:628`), SQL incremental [nao verificado]. C8 exige medir e justificar (`PLANO_PISCADA.md:10`).
+- **Juiz Batida, 1 (a).** `_apurar_he_por_jornada` é o 14º privado e distribui HE sem declarar porta do dia (`motor_calculo_v2.py:2173`, `test_contract_juiz_batida.py:355–362`).
+- **Juiz Escala e E4 parte 5, 2 (b).** Dois matches somente alimentam o juiz (`fechamento.py:254–260`, `juiz_batida.py:249–258`). O terceiro decide a exceção comparando geradora e `data_fim` manualmente (`fechamento.py:385–393`). Levar o predicado à autoridade de `escala/alimentacao.py:213,240`.
+- **Feriado com praça, 1 (a).** O scanner ignora só `self.eh_feriado` (`core/contrato_feriado.py:66`). `motor.eh_feriado` em `fechamento.py:616` lê conjunto local injetado pelas duas portas (`fechamento.py:1092,1185`, `espelho.py:1081,1166`, `motor_calculo_v2.py:1160`).
+- **Freeze, 1 (b).** `folha/tests/test_porta_do_export.py:912` empresta setup decorado (`ponto/tests/test_par_pelo_turno_v6_volta6.py:34`), deixando o relógio vazar (`core/tests/test_selo_freeze_setup_nao_emprestado.py:1–9`). Extrair fixture sem freeze.
+- **Porta Folha, 1.** A segunda aprovação retorna aprovada sem escrita (`fechamento.py:1908–1928`). O legado exigia `ValueError` e registrava essa resposta na view (`test_porta_folha.py:58–65`). A volta 6 prova carimbo no primeiro ato, inclusive após entrega intercalada (`test_par_pelo_turno_v6_volta6.py:351–369`). Aval da nova resposta na repetição [nao verificado].
+- **E5 e O93, 2 (a).** E5 captura `dict.update` fora da coleta canônica, dentro de `if grava` (`fechamento.py:1350,1399–1400,1649`, `test_e5_fechamento_como_leitura.py:48–58`). O93 procura expressão textual antiga, mas o fim permanece `None` sem saída (`motor_calculo_v2.py:2959–2960`, `test_o93_dia_da_jornada.py:109–116`).
+- **R8, 1.** Os 800 min trabalhados, 420 noturnos e 80 HE50 já passaram antes de falhar no alerta (`test_ramo2b_turno_que_cruza.py:137–140,228–233`). Cálculo da base força `autorizado=False` e publica o alerta junto (`motor_calculo_v2.py:3393–3397,2094–2096`). O caminho autorizado antes pulava o alerta (`motor_calculo_v2.py:2074`). Aval para mudar o relato após o sim [nao verificado]. A próxima volta toca o motor nessa separação e na guarda da dobra.
+- **Regen, 2.** A linha exata passa antes da divergência de hash (`test_regen_previsto_exato_orm.py:81–88`). Hash depende de `repr` do datetime (`lavrar_dias_pagos.py:76–80`, `regen_exportada.py:164–178`). Relação com `FakeDatetime` vazado precisa de isolamento [nao verificado]. A regra exige igualdade entre projeção e gravado e preservação do formato histórico (`app/docs/BACKLOG.md:1531`).
+- **Prova da volta 9.** Contagem por PK, dia e competência permanece testada por janelas reais, incluindo borda e troca (`test_par_pelo_turno_v6_volta9.py:135–179`), e a volta 18 cobre vigências em ambas as ordens e uma única apropriação de 240 minutos (`test_par_pelo_turno_v6_volta18.py:76–119`). Forma exata do dublê removido [nao verificado].
+
+## 16/12 22:26 · sessao 2601ccb5e6b0 · O10-D-PERMUTA-RECIPROCA · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code rodar o RED-CERTO e a suíte | onde: app/ponto/portas/celula.py:1175
+
+`permutar_plantoes` consulta as ausências vivas das quatro células sob a trava dos donos, antes de buscar a trilha e de poder retornar `igual`. A consulta saiu de `_barreiras_da_permuta`. A recusa mantém a frase com colaborador, dia, tipo e status. [Trava dos donos](/home/ronald/wt-codex-o10-d-permuta-reciproca-222202/app/ponto/portas/celula.py:1137) · [Guarda](/home/ronald/wt-codex-o10-d-permuta-reciproca-222202/app/ponto/portas/celula.py:987) · [Ordem das chamadas](/home/ronald/wt-codex-o10-d-permuta-reciproca-222202/app/ponto/portas/celula.py:1175)
+
+O teste repete a permuta com as mesmas cartas após lançar um atestado em dia assumido ou cedido. Espera `recusada` nos três estados vivos e `igual` para a rejeitada. Também confere `barrados`, as quatro células, a ausência de escritas SQL e a ausência de novos callbacks. Na base e no mutante, o RED esperado é `igual` no lugar de `recusada`. [Cenários](/home/ronald/wt-codex-o10-d-permuta-reciproca-222202/app/ponto/tests/test_o10d_permuta_reciproca.py:184) · [Asserção do RED](/home/ronald/wt-codex-o10-d-permuta-reciproca-222202/app/ponto/tests/test_o10d_permuta_reciproca.py:203) [nao verificado]
+
+Conferi a sintaxe dos dois arquivos, `git diff --check` e a aplicação a seco do diff abaixo. A execução do teste Django na base, na cura e no mutante, e a suíte completa ficam [nao verificado]. [Código](/home/ronald/wt-codex-o10-d-permuta-reciproca-222202/app/ponto/portas/celula.py:1175) · [Teste](/home/ronald/wt-codex-o10-d-permuta-reciproca-222202/app/ponto/tests/test_o10d_permuta_reciproca.py:184) [nao verificado]
+
+O **mutante da decisão 1** move a guarda para depois de `igual`, restaurando o desvio na repetição intacta. O arquivo da cura tem 115.841 bytes. O mutante tem 115.922 bytes. [Ponto da mutação](/home/ronald/wt-codex-o10-d-permuta-reciproca-222202/app/ponto/portas/celula.py:1200)
+
+```diff
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -1173,8 +1173,4 @@
+                 raise _PermutaRecusada(None)
+             lados = [(colab_a, d1, d2), (colab_b, d2, d1)]
+-            _barr = _ausencias_vivas_da_permuta(lados)
+-            if _barr:
+-                _locais.extend({'dias': 0, 'de': None, 'ate': None, 'texto': t} for t in _barr)
+-                raise _PermutaRecusada(None)
+             trilha_pk = LogAuditoria.objects.filter(
+                 acao='permutar_plantoes', valor_depois__carta_modelo='CartaPermuta',
+@@ -1199,4 +1195,9 @@
+                     ).exists():
+                         return 'igual'
++            # Mutante j7: a repeticao intacta sai antes de consultar a ausencia.
++            _barr = _ausencias_vivas_da_permuta(lados)
++            if _barr:
++                _locais.extend({'dias': 0, 'de': None, 'ate': None, 'texto': t} for t in _barr)
++                raise _PermutaRecusada(None)
+             _emp = _empresa_do_colab(colab_a.pk)
+             if _emp is None or _emp != _empresa_do_colab(colab_b.pk):
+```
 
 ## 16/12 22:24 · sessao ce6a65be55c8 · ORFAOS-DOS-CENSOS-DE-HOST · construtor · origem=Code
 
@@ -451,153 +656,4 @@ Os três diffs passaram em `git apply --check` sobre a cura.
      return carta
 ```
 
-## 16/12 21:37 · sessao 9f96e837482e · ORFAOS-DOS-CENSOS-DE-HOST · construtor · origem=Code
-
-RESUMO: vermelho | proximo: Code certificar o RED-CERTO e encaminhar as duas escritas à raia do detector | onde: bin/tests/test_esmeril_chamado_censo.sh:51
-
-A busca estática localizou os dois nomes nas definições, nos testes e na documentação. Removi `irma_da_validacao` e `pais_segurados_pela_conversa` com uma lápide em cada arquivo. A comparação por AST confirmou que a única alteração executável em produção foi a remoção dos dois `def`. O comentário de K6 agora descreve a consulta pelo dia do fato. `app/chamados/services/validacao.py:210`, `app/chamados/services/validacao.py:224`, `app/chamados/juizes.py:2847`.
-
-Retirei as asserções do contador e preservei as de recusa, trilha, reconciliação, corrida e gravação do par. Passaram 11 testes sem banco, incluindo os de K6. `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:164`, `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:205`, `app/ponto/tests/test_fechar3_troca_escala_gate.py:523`, `app/chamados/tests/test_e4c_f5_validacao_plantio.py:162`, `app/chamados/tests/test_e4c_f5_validacao_plantio.py:244`, `app/chamados/tests/test_bug_par_sem_banco.py:22`, `app/chamados/tests/test_fio_k6_sem_banco.py:13`.
-
-### Censo e RED
-
-| Saída de `python3 bin/esmeril_chamado_censo.py` | Antes | Depois |
-|---|---:|---:|
-| Sem chamador e sem dono (`bin/esmeril_chamado_censo.py:191`) | 2 | 0 |
-| Sem chamador, incluindo os declarados (`bin/esmeril_chamado_censo.py:190`) | 8 | 6 |
-| Com chamador (`bin/esmeril_chamado_censo.py:189`) | 1046 | 1046 |
-| Escritas fora da porta (`bin/esmeril_chamado_censo.py:220`) | 2 | 2 |
-
-- **L-111.** Restaurar o corpo original de qualquer um dos dois órfãos isoladamente, em memória, fez o censo voltar de `0` para `1`. O plantio do selo, também em memória, levou os órfãos de `0` para `1` e as escritas de `2` para `4`. `bin/esmeril_chamado_censo.py:169`, `bin/tests/test_esmeril_chamado_censo.sh:98`.
-- **M1.** Antecipa o inventário da irmã para fora do `atomic` e mantém a reconferência da trava viva. Com I/O simulado, a recusa ocorreu e as leituras foram `[False, True]`, o que viola a asserção de que todas ocorreram dentro do `atomic`. `app/chamados/tests/test_e4c_f5_validacao_plantio.py:21`, `app/chamados/tests/test_e4c_f5_validacao_plantio.py:146`.
-- **M2.** Substitui a trava compartilhada pela trava anterior, com eleição da irmã pela função viva e sem reconferência. Com I/O simulado, a mudança de escopo passou pela trava sem a recusa esperada pelo teste de corrida. `app/chamados/tests/test_e4c_f5_validacao_plantio.py:40`, `app/chamados/tests/test_e4c_f5_validacao_plantio.py:162`.
-
-Selo completo [nao verificado]. O script cria uma cópia temporária fora da raiz, por isso executei o plantio em memória. Suítes com banco, execução dos runners M1/M2 com PostgreSQL e identidade do hash da base [nao verificado]. `bin/tests/test_esmeril_chamado_censo.sh:23`, `bin/tests/test_esmeril_chamado_censo.sh:65`, `app/chamados/tests/test_e4c_f5_validacao_plantio.py:84`.
-
-### Substituição exata da linha em `app/docs/JUIZES.md:118`
-
-```text
-  conversa no fecho   ponto/supra_juiz.py::pode_executar_csf (O168): le o juiz DisputaSupervisao.respostas_sem_veredito na origem e no destino. O executor CSF consulta o O168, e os dois fechos FIO-DUP do cartorio passam por reconciliar. So o gate ChamadoColaborador._gate_conversa_do_pai, so para pais de disputa_supervisao, registra a recusa na trilha fechamento_recusado (motivo conversa_exige_decisao_humana) e no fio (nota retido_pela_conversa), inclusive quando o materializador tenta fechar o pai. Selos chamados/tests/test_o168_pai_com_conversa_no_gate.py e ponto/tests/test_fechar3_troca_escala_gate.py.
-```
-
-## 16/12 21:37 · sessao 3bae8508e4ec · AVISO-ABONO-EM-DIA-TRABALHADO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code verificar RED, mutantes e suíte, seguido do Opus | onde: app/ponto/services/veredito_celula.py:535
-
-- No Resolver, a consulta roda dentro do `atomic`, depois do fecho do fio e de `registrar_log`. O aviso entra apenas na cópia de `acoes` usada no retorno. `app/ponto/services/veredito_celula.py:522` `app/ponto/services/veredito_celula.py:532`
-- No Haiku, lançamento, auditoria e consulta compartilham um `atomic`. A `AusenciaInvalida` do lançamento mantém a resposta `intake_recusado` após o rollback. A exceção da consulta sobe. **Except/fallback novos no diff: 0.** `app/core/views_ia.py:998`
-- O vigia e o command indicam oito contadores e segunda às 08:42, conforme o cron. A consulta, o texto do aviso e o cálculo do contador foram preservados. `app/ponto/services/vigia_ausencia.py:3` `app/ponto/services/vigia_ausencia.py:19` `app/ponto/services/vigia_ausencia.py:50` `app/ponto/management/commands/vigiar_familia_ausencia.py:3` `app/ponto/management/commands/vigiar_familia_ausencia.py:16` `app/config/crons.py:790` `app/ponto/services/ausencia.py:251`
-
-Os três REDs consultam o estado após a exceção. Na base, a primeira asserção que deve falhar no Resolver e no Haiku encontra a ausência gravada. No lote de três dias, a asserção deve encontrar dois dias gravados quando espera somente o primeiro. Validei a sintaxe e a aplicação dos diffs abaixo com `git apply --check`. A execução dos REDs, a queda dos mutantes e os verdes da c3 ficam [nao verificado]. `app/ponto/tests/test_veredito_view.py:161` `app/ponto/tests/test_veredito_view.py:185` `app/core/tests/test_haiku_cirurgico.py:169`
-
-**Mutante 1.** Move a consulta do Resolver para fora do `atomic` e deve derrubar os REDs do avulso e do lote. O arquivo passa de 32.990 para 32.967 bytes. `app/ponto/services/veredito_celula.py:535` `app/ponto/tests/test_veredito_view.py:140` `app/ponto/tests/test_veredito_view.py:167`
-
-```diff
---- a/app/ponto/services/veredito_celula.py
-+++ b/app/ponto/services/veredito_celula.py
-@@ -533,10 +533,11 @@
-                       'veredito %s do colab #%s em %s: %s' % (veredito, colaborador.pk, data, '; '.join(acoes)),
-                       valor_depois={'veredito': veredito, 'acoes': acoes, 'erros': erros})
--        if veredito == 'justificado' and not erros:
--            from ponto.services.ausencia import datas_de_abono_com_batidas, texto_aviso_abono_com_batidas
--
--            aviso = texto_aviso_abono_com_batidas(datas_de_abono_com_batidas(aus))
--            if aviso:
--                # O toast do Resolver avulso coloca o ponto final ao montar a mensagem.
--                acoes = [*acoes, aviso.removesuffix('.')]
-+
-+    if veredito == 'justificado' and not erros:
-+        from ponto.services.ausencia import datas_de_abono_com_batidas, texto_aviso_abono_com_batidas
-+
-+        aviso = texto_aviso_abono_com_batidas(datas_de_abono_com_batidas(aus))
-+        if aviso:
-+            # O toast do Resolver avulso coloca o ponto final ao montar a mensagem.
-+            acoes = [*acoes, aviso.removesuffix('.')]
-     return {'ok': not erros, 'veredito': veredito, 'acoes': acoes, 'erros': erros}
-```
-
-**Mutante 2.** Move a consulta do Haiku para fora do `atomic` e deve derrubar o RED da confirmação. O arquivo passa de 51.724 para 51.721 bytes. `app/core/views_ia.py:1009` `app/core/tests/test_haiku_cirurgico.py:148`
-
-```diff
---- a/app/core/views_ia.py
-+++ b/app/core/views_ia.py
-@@ -1007,5 +1007,6 @@
-         registrar_log(request, 'ia_lancou_ausencia', 'Ausencia', a.pk,
-                       ('Ausencia proposta pelo Haiku, aceita por %s: %s de %s' % (quem, a.tipo, colab.nome))[:200])
--        aviso = texto_aviso_abono_com_batidas(datas_de_abono_com_batidas(a))
-+
-+    aviso = texto_aviso_abono_com_batidas(datas_de_abono_com_batidas(a))
-     resposta = 'Lancado: %s de %s em %s. Esta em Ausencias.' % (
-         a.get_tipo_display(), colab.nome, a.data.strftime('%d/%m/%Y'))
-```
-
-## 16/12 21:35 · sessao 15b485f722cc · - · - · origem=Ronald (tmux)
-
-RESUMO: bloqueia 3 | proximo: corrigir a copia dos selos e baixar os orfaos fora de turnos.py | onde: bin/suite_impacto_host.sh:7
-
-## Entrada de obra
-
-- **Já faz?** As rotas vivas já usam as autoridades corretas nos quatro cortes propostos. A validação usa `travar_o_ato_do_plantio`; o gate de conversa usa o juiz do CSF; a regeneração usa `cobranca_orfa`; e o encerramento avulso e em lote usa `_dia_encerrado_motivo_puro`. A baixa é de código órfão e a outra cura é no instrumento. `CLAUDE.md:233–238`, `app/chamados/services/validacao.py:765`, `app/chamados/models.py:731`, `app/ponto/management/commands/gerar_celulas.py:257`, `app/ponto/turnos.py:2074,2148`.
-- **Quanto afeta?** No anexo, célula **6 → 8**, chamado **0 → 2** sem dono e **0 → 2** atribuições sinalizadas, turno **3 → 6**. A volta intermediária encerra no primeiro selo vermelho. Colaboradores, dias e dinheiro exportado afetados em produção: **[nao verificado]**. `bin/esmeril_celula_censo_de_hoje.txt:5`, `bin/esmeril_chamado_censo_de_hoje.txt:2,29`, `bin/esmeril_turno_censo_de_hoje.txt:5`, `bin/suite_impacto_host.sh:7–19`.
-- **Cabe na origem?** Sim. Lápide e baixa dos testes exclusivos no sítio, pela L-111. Cópia da árvore e classificação das duas atribuições se corrigem no selo. O backlog já registra essa baixa. `app/docs/LEIS.md:139`, `app/docs/BACKLOG.md:3335`, `bin/tests/test_esmeril_celula_censo.sh:66–85`, `bin/tests/test_esmeril_turno_censo.sh:98–112`, `bin/esmeril_chamado_censo.py:99–118,201–216`.
-
-## Censo por função
-
-Na cópia, os três nomes novos em **célula e turno** são `_dia_encerrado_puro`, `_validar_horarios_por_dia` e `contador_pk_multipla_reivindicacao`. Célula passa de 6 para 8 porque `minutos_previstos_periodo` já saiu por `1e3f4bd5a`, com lápide. Em **chamado**, entram `irma_da_validacao` e `pais_segurados_pela_conversa` como sem dono. `fila_de_orfas` e `sequencia_relogio_x_jornada` são falsos positivos **como novidade** no diff: o `grep | diff` compara a linha inteira, inclusive o número da linha. Continuam com zero chamador na cópia. `bin/esmeril_celula_censo_de_hoje.txt:8–42`, `bin/esmeril_turno_censo_de_hoje.txt:8–24`, `bin/esmeril_chamado_censo_de_hoje.txt:24–47`, `app/escala/utils.py:2287`, `bin/tests/test_esmeril_celula_censo.sh:42`, `bin/tests/test_esmeril_turno_censo.sh:55`.
-
-Para cada função abaixo, a busca nominal na cópia deu **zero chamada de produção** por nome, import com apelido, `getattr` literal, template, URL, comando ou cron versionado. O AST considera imports e literais, e a busca textual complementa a inspeção de templates e scripts. Nomes montados em runtime e cron instalado no host: **[nao verificado]**. `bin/esmeril_comum.py:29–40,49–70`, `bin/esmeril_celula_censo.py:153–197`, `bin/esmeril_turno_censo.py:258–298`, `bin/esmeril_chamado_censo.py:169–180`.
-
-| Função | Histórico conferido com `git log -S` | Veredito e testes | [nao verificado]
-|---|---|---|
-| `_dia_encerrado_puro` | `fff2d262e` a introduziu com leitores. `d871bcca8` tirou o último, de `dias_encerrados`. `app/ponto/turnos.py:2078,2148` | **APAGAR após PAR.** Zero teste exclusivo. `test_c1_dias_encerrados.py` só cita o nome na docstring e testa `dia_encerrado` e `dias_encerrados`. Corrigir a docstring e manter os testes de paridade. `app/ponto/tests/test_c1_dias_encerrados.py:4,14,26–53` |
-| `_validar_horarios_por_dia` | `25a3ea95a` retirou a chamada de `TipoEscala.clean`, que hoje usa a guarda unificada do piso. `app/escala/models.py:356–360,672–674` | **DECLARAR.** A proteção de `escala/models.py` já consta nos dois censos. O único teste direto é `test_MORDE_o_validador_por_dia_usa_o_mesmo_juiz`, com dois casos. O método pertence a `TipoEscala` e a proteção existente é por arquivo. `app/escala/models.py:23`, `app/escala/tests/test_w6x1_horario_por_dia.py:36–47`, `bin/esmeril_celula_censo.py:91–95`, `bin/esmeril_turno_censo.py:97–101` |
-| `contador_pk_multipla_reivindicacao` | Nasceu sem leitor de produção em `f668a038d`, junto com o uso em teste. `app/ponto/turnos.py:1882–1889` | **DECLARAR** como contador da prova RF4.1, com a proteção da PAR enquanto `turnos.py` estiver em voo. O teste importa o módulo via `importlib` e mede dois cenários, `par_fechado` e `saida_orfa`. Em cada um cobra uma PK repetida na janela de dois dias e conjunto vazio na janela de um dia. `app/ponto/tests/test_juiz_unico_eventos.py:162,288–309`, `app/docs/RELATO.md:4417,4453` |
-| `irma_da_validacao` | `9abae82b0` tirou o uso no K6 e `15b70e9c9` tirou o último, em `validar_pergunta`. `app/chamados/services/validacao.py:210–235,765` | **APAGAR.** Zero teste exclusivo. `RunnerMutanteM1` e `RunnerMutanteM2` injetam uma chamada à função em código mutado. Reescrever o plantio de ambos antes da baixa, preservando a corrida e os REDs de validação, mesa e correção. `_resposta_de_hora` tem leitores vivos. `app/chamados/tests/test_e4c_f5_validacao_plantio.py:21–42,58–63,103–130,153–235`, `app/chamados/services/validacao.py:294,789` |
-| `pais_segurados_pela_conversa` | Nasceu sem leitor de produção em `89becf4a6`. `a67bb702c` mudou o contador para consultar o juiz atual e `3640491da` acrescentou a asserção FIO-DUP em teste. Nenhum dos dois introduziu chamador de produção. `app/chamados/juizes.py:2847–2867`, `app/ponto/tests/test_fechar3_troca_escala_gate.py:495–526` | **APAGAR.** Retirar `segurados` de `_estado` e as asserções do contador. Retargetar `test_RED_contador_pergunta_ao_juiz_hoje_resposta_recusada_nao_segura` e `test_veredito_da_segunda_resposta_fecha_o_pai_pela_cascata_e_o_contador_volta_a_0` para os fatos da recusa e do fecho. Em `test_PRESERVA_fio_dup_preserva_resposta_sem_veredito_so_na_origem`, saem só o import e a última asserção. Corrigir o mapa do juiz. `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:67–76,193–246`, `app/ponto/tests/test_fechar3_troca_escala_gate.py:495–526`, `app/docs/JUIZES.md:118` |
-| `fila_de_orfas` | Já estava na base de célula. Nasceu sem leitor de produção em `827d7848f`. As voltas O10-B acrescentaram casos de teste. `bin/esmeril_celula_censo_de_hoje.txt:20–24`, `app/escala/services/regeneracao.py:158` | **APAGAR.** Saem `test_fila_de_orfas_enxerga_o_caso_e_nao_escreve`, `test_fila_de_orfas_enxerga_a_celula_editada`, `test_fila_de_orfas_le_o_mais_novo_quando_ha_os_dois` e `test_RED_edicao_antes_nao_cala_a_janela_historica`. Manter a prova da regra de reescrita em `test_so_a_regeneracao_cala_a_janela` e os leitores vivos de `cobranca_orfa`. `app/escala/tests/test_cobranca_orfa_regeneracao.py:252`, `app/escala/tests/test_o10b_orfa_edicao.py:88,156–182`, `app/ponto/supra_juiz.py:681`, `app/ponto/management/commands/gerar_celulas.py:257` |
-| `sequencia_relogio_x_jornada` | Já estava nas duas bases. Nasceu em `20b6f30f4` como contador de cutover, com teste e sem leitor de produção. `bin/esmeril_celula_censo_de_hoje.txt:38`, `bin/esmeril_turno_censo_de_hoje.txt:20`, `app/ponto/turnos.py:2475` | **DECLARAR.** Dono Code, esperado **0** divergências desde o corte. Delega a `sequencia_na_jornada`. O teste `test_MORDE_o_contador_ve_a_sequencia_do_dia_de_relogio` prova **1 de 3** no caso plantado. Total em produção **[nao verificado]**. `bin/tests/test_esmeril_turno_censo.sh:8–14`, `app/ponto/turnos.py:2475–2485`, `app/ponto/tests/test_turno_sequencia_na_jornada.py:87–93` |
-
-As demais retenções são anteriores à base. `calibrar_ancora_se_aplicavel` perdeu os chamadores em `eb5545268` e segue protegido pela bateria da GRADE, com três testes diretos. `pausas_de_celulas` nasceu em `10832b451` com o teste da segunda pausa e já tem a mesma proteção. `com_dia_sem_celula` nasceu em `98f48f2ae` como tripwire e já tem dono declarado em chamado. `bin/esmeril_celula_censo_de_hoje.txt:8–18,32–36`, `bin/esmeril_turno_censo_de_hoje.txt:8–18`, `app/escala/tests/test_leitores_segundo_intervalo.py:209–223`, `bin/esmeril_chamado_censo.py:129–132`.
-
-## Estado e cópia
-
-**`status_local:383` e `:398` são falsos positivos de persistência.** Em `_vivas_entre`, `self` recebe `novo`. Para a pergunta cujo destino é esse chamado, `_p.chamado_destino` recebe a **mesma instância**. O C6 lê o estado simulado na chave do memo e, quando chega ao ramo de materialização que consulta o destino, lê esse mesmo objeto. O `finally` restaura `_antes` em qualquer saída. A lista devolvida alimenta a recusa, o tripwire ou o plano de reata. Quando há reata, a porta grava a costura da **pergunta**. A transição do **chamado** tem atribuição própria em `:242`, `save` em `:313` e relavra com carga fresca depois do `save`. `app/chamados/models.py:238–243,313–333,376–422,437–468`, `app/chamados/juizes.py:890–902,949–1005,1713–1722`, `app/chamados/services/fio.py:1253–1256`.
-
-**DECLARAR as duas operações em memória em `_DECLARADAS`.** Motivo medido no fluxo: **2 atribuições, 3 pontos de chamada, 0 gravações do estado simulado**. Restringir a exceção ao par atribuição/restauração de `self.status_local`, com restauração no `finally`. A linha que produz o falso positivo é `bin/esmeril_chamado_censo.py:111–112`, que emite qualquer atribuição ao atributo. A decisão de vermelho vem em `:213–216`. Os dois contratos Django já registram a exceção. `app/chamados/models.py:238,354,410`, `app/chamados/tests/test_contract_status_nucleo.py:9–14`, `app/chamados/tests/test_selo_status_so_pelas_portas.py:40–42`.
-
-**O `PermissionError` interrompe a mordida de célula e turno.** O vermelho da contagem já foi decidido antes, em `bin/tests/test_esmeril_celula_censo.sh:37–43` e `bin/tests/test_esmeril_turno_censo.sh:50–56`. A quebra vem na passagem que inclui `.json`: `copyfile` tenta abrir `app/logs`, enquanto o relatório textual do censo já tolera `OSError` e segue. Aplicar a mesma exclusão explícita de `app/logs` na enumeração da raiz e da cópia, com diagnóstico visível do caminho excluído. Para falha em arquivo dentro da superfície, emitir caminho e erro e falhar. Preservar o `cmp` antes do plantio. `bin/tests/test_esmeril_celula_censo.sh:66–85,97–101`, `bin/tests/test_esmeril_turno_censo.sh:98–112,122–126`, `bin/esmeril_celula_censo.py:175–190`, `bin/esmeril_turno_censo.py:287–298`.
-
-## Brief para o construtor
-
-**ARQUIVOS:**
-
-1. **Instrumento, sem conflito com PAR.** `bin/esmeril_comum.py`, `bin/esmeril_{celula,chamado,turno}_censo.py`, `bin/tests/test_esmeril_{celula,chamado,turno}_censo.sh`. Corrigir o universo da cópia e declarar o par de atribuições em memória. `bin/esmeril_comum.py:29`, `bin/esmeril_chamado_censo.py:63,111–118`, `bin/tests/test_esmeril_celula_censo.sh:74`, `bin/tests/test_esmeril_turno_censo.sh:98`.
-2. **Produto, fora de PAR.** `app/chamados/services/validacao.py`, `app/chamados/juizes.py`, os três módulos de teste citados para essas baixas, `app/docs/JUIZES.md` e `bin/esmeril_chamado_censo_de_hoje.txt`. A dependência histórica de SAÍDA já consta como pousada no ancestral `41e8db7be`. A baixa de `fila_de_orfas` também está livre de conflito de fonte: `app/escala/services/regeneracao.py`, os dois testes citados e a base de célula. `app/docs/RELATO.md:4453,5943`, `app/docs/LEIS.md:139`, `bin/tests/test_esmeril_celula_censo.sh:39–46`.
-3. **Depois da PAR.** `app/ponto/turnos.py`, a docstring de `app/ponto/tests/test_c1_dias_encerrados.py` e as bases de célula e turno. `turnos.py` é o cruzamento de escrita. `motor_calculo_v2.py` entra na leitura do censo de turno. `fechamento.py` e `dia_pago.py` ficam fora do diff proposto. `app/docs/RELATO.md:3443,4453`, `bin/esmeril_turno_censo.py:61–67`, `app/ponto/turnos.py:1882,2078,2475`.
-
-## CENSO FECHADO
-
-leitores:
-
-1. Os quatro cortes têm zero leitor de produção localizado. Preservar `travar_o_ato_do_plantio`, o gate de conversa, `cobranca_orfa` e o juiz de encerramento avulso/em lote. `app/chamados/services/validacao.py:765`, `app/chamados/models.py:731`, `app/ponto/supra_juiz.py:681`, `app/ponto/turnos.py:2074,2148`.
-2. Os dois contadores retidos têm prova nominal de RF4.1 e do cutover G5. A guarda de cadastro e as funções da GRADE têm os donos descritos acima. `app/ponto/tests/test_juiz_unico_eventos.py:288–309`, `app/ponto/tests/test_turno_sequencia_na_jornada.py:87–93`, `bin/esmeril_turno_censo.py:97–101`.
-
-escritores:
-
-1. Dois pontos de simulação em memória e zero persistência desse estado. A escrita efetiva segue por `_gravar_estado`. `app/chamados/models.py:242,313,383–399`.
-2. Cada baixa leva lápide, ajuste dos testes e atualização da base correspondente no mesmo commit. Registrar os retidos por nome e motivo. `app/docs/LEIS.md:139`, `bin/tests/test_esmeril_celula_censo.sh:39–46`, `bin/tests/test_esmeril_turno_censo.sh:51–56`.
-
-DECISOES:
-
-1. Ordem proposta: instrumento → produto chamado → fechamento célula/turno após PAR. A baixa de `fila_de_orfas` está pronta para construção independente. Com a catraca atual, só sua remoção deixa célula em **7 contra 6**. Para pousá-la antes, a catraca precisa registrar nominalmente a pendência de `turnos.py` e continuar rejeitando entradas novas sem dono. Na ordem proposta, a base de célula fecha com as duas baixas no mesmo pouso. `bin/esmeril_celula_censo.py:91–95,192–207`, `bin/tests/test_esmeril_celula_censo.sh:33–46`, `app/docs/RELATO.md:4453`.
-2. Regravar a base de turno depois de conferir os retidos e os literais no novo hash. Na cópia, o teto já deu **13 → 12**: saíram dois `26h` de `parear_turnos` e entrou um em `ENVELOPE_FECHO_SEGUNDOS`. Resultado após PAR **[nao verificado]**. `bin/esmeril_turno_censo_de_hoje.txt:29–43`, `app/ponto/turnos.py:390,1178`, `bin/esmeril_turno_censo.py:231–255`.
-
-## RED
-
-1. **Cópia.** Plantar JSON ilegível em `app/logs` numa fixture externa à árvore julgada. Exigir exclusão explícita, igualdade raiz/cópia e chegada à mordida. Plantar `.py` ilegível dentro da superfície e exigir falha com seu caminho. `bin/tests/test_esmeril_celula_censo.sh:74–101`, `bin/tests/test_esmeril_turno_censo.sh:98–126`.
-2. **Catracas.** Preservar célula **+1 órfão**; turno **+2 órfãos, +1 teto de 30h** e mesmo total de juízes declarados sem leitor; chamado **+1 órfão, +2 escritores**, por atributo e ORM. Mutar também com um `update(status_local=...)` dentro de `_vivas_entre`, que deve aparecer mesmo com a declaração do par em memória. `bin/tests/test_esmeril_celula_censo.sh:103–124`, `bin/tests/test_esmeril_turno_censo.sh:130–169`, `bin/tests/test_esmeril_chamado_censo.sh:97–133`, `bin/esmeril_chamado_censo.py:99–118`.
-3. **Produto.** Reintroduzir cada `def` baixada sem leitor e exigir vermelho nominal. No M1 de validação, antecipar a leitura da irmã para fora do `atomic`; no M2, voltar à trava sem reconferência. Ambos devem falhar pelo contrato de corrida. Na simulação, retirar a restauração ou introduzir `save()` e cobrar que a instância e o banco conservem o estado de entrada. Manter as provas do juiz de encerramento, do gate de conversa e do FIO-DUP. `app/chamados/tests/test_e4c_f5_validacao_plantio.py:21–42,103–145`, `app/chamados/tests/test_e4b_classe_e_memoria.py:604–614`, `app/chamados/tests/test_o261e_f1_selo_encerramento.py:55–87`, `app/ponto/tests/test_c1_dias_encerrados.py:26–53`, `app/ponto/tests/test_fechar3_troca_escala_gate.py:495–526`.
-
-A conferência foi de leitura. Os três selos completos, os REDs propostos e a volta após as curas ficam **[nao verificado]**. Os selos completos criam cópias e módulos de plantio. `bin/tests/test_esmeril_celula_censo.sh:26,104`, `bin/tests/test_esmeril_chamado_censo.sh:25,97`, `bin/tests/test_esmeril_turno_censo.sh:33,131`.
-
-_3419 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3422 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
