@@ -8947,6 +8947,8 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 13:42 colhido CAL-RODAPE-E-PDF-SEM-CERTIDAO recorte_c2/r.rc (13:41 rc=0): 5 linhas de mutante, 0 vivos; a volta segue sozinha
 - 13:42 colhido ESMERIL-DA-FABRICA construtor_f2/r.rc (13:42 rc=0): 3b, vez, falha e morte do elo, commit 2722a064e, 5 arquivos de bin/; o patch do selo fechado test_acorda.sh foi lido e aplicado pela sessao
 - 13:43 colhido BO-[nome]-DESTRAVA volta_c4/r.rc (13:42 rc=0): volta verde, Ran 20384 tests; verificador abre sozinho
+- 13:45 colhido ESMERIL-DA-FABRICA verif_r1/r.rc (13:44 rc=0): runner em sombra, bloqueia 5, fila 4; causa comum: o comparador recorta o wrapper em vez de roda-lo inteiro
+- 13:45 DESPACHO ESMERIL-DA-FABRICA: runner volta 2 -> Codex construtor (construtor_r2), oraculo = wrapper inteiro em arvore falsa, destino recusado na arvore viva
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
