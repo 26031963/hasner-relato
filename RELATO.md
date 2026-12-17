@@ -9473,6 +9473,13 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 19:20 colhido BO-ROTULO-TERCEIRO-VOCABULARIO volta_c7/r.rc (19:19 rc=0): volta verde; verif_c7 segue na cadeia
 - 19:22 colhido EC141-JORNADA-42H-1012-1110 construtor_cad3/r.rc (19:21 rc=0): achado 7 = as 7 falhas curadas na origem (regua_para le a aplicacao, E0 45, mypy por anotacao, MAPA regenerado), 7 mutantes; commit d8fbddd1b na copia 191039; volta_cad3 no ar
 - 19:23 colhido LASTRO-PARTE-2-FILA-OPUS recorte_c4/r.rc (19:23 rc=0): recorte verde (candidata + RED); volta e verificador seguem na cadeia
+- 19:24 colhido BO-[nome]-DESTRAVA recorte_mede/r.rc (19:24 rc=1): Codex rc=0, so a extracao quebrou (crase); roteiro extraido e rodando na sombra
+- 19:24 colhido FOLHA-ESTRATIFICA-1712-1845 estrat_2/r.rc (19:24 rc=1): Codex rc=0, extracao quebrou (crase); roteiro extraido, roda na sombra depois do recorte_mede da BO-[nome]
+- 19:25 colhido BO-ROTULO-TERCEIRO-VOCABULARIO verif_c7/r.rc (19:25 rc=0) e inteira_c7/r.rc (19:25 rc=3): bloqueia 2 fila 7 (posicao salva sobrevive a URL; aba inexistente esvazia a area), triagem procedente; construtor_c8 no ar; fila 7 vai ao BACKLOG no fecho
+- 19:27 colhido PAUTA-09-TERCEIRO-LADO construtor_b10/r.rc (19:26 rc=0): frase cura (folga fora, teto por dia), 2 dias, Pauta b9 divergente so no texto; commit f89a91d2d; mutantes 17 (b9 regenerados no texto novo); cadeia b10 no ar
+- 19:28 colhido BO-[nome]-DESTRAVA recorte_mede/r.rc (19:27 rc=0): sombra 11: editor a=2 b=1, C19 163, sem acao 25, falha de leitura 6; DP 200/200 sem conta elegivel; inconclusivo no DP; le_mede (Codex leitura) decide A/B/C
+- 19:28 colhido EC141-JORNADA-42H-1012-1110 volta_cad3/r.rc (19:28 rc=71): VOLTA_INFRA, o selo test_b3_solta_sozinho.sh bateu o teto de 300 s (entrou pela MAPA.md em app/docs; selo instavel ja na fila B3-SOLTA-INSTAVEL); volta relancada, a anterior em volta_cad3/infra_1928
+- 19:29 ESMERIL-DA-FABRICA segue esperando a SELOS n9 (volta + verificador relancados 19:18, pid 3585339); contagem de mutantes por dia em 18/12 17:45
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
