@@ -1,7 +1,50 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 02:56** · publicado em **17/12/2026 02:56** (UTC-3)
+> Ultima resposta processada: **17/12/2026 03:00** · publicado em **17/12/2026 03:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 03:00 · sessao 46b73e8ae831 · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar o RED-CERTO com banco de teste | onde: app/ponto/views.py:322
+
+| Arquivo::função | Regra e casos cobertos | Mutante e motivo do RED |
+|---|---|---|
+| [ponto/views.py::bater_ponto](/home/ronald/wt-codex-desligado-porta-do-chamado-025444/app/ponto/views.py:310) | Com turno aberto, a nova entrada grava e responde 200. Para o desligado, `criar` recusa e `push_dp` fica sem chamada. Para o ativo, nasce um chamado e sai um push. [Teste](/home/ronald/wt-codex-desligado-porta-do-chamado-025444/app/ponto/tests/test_desligado_recusa_sinalizacao.py:90) | Forçar `_criado_agora = True` faz `push_dp` disparar mesmo quando `criar` devolve `None`. [Guarda](/home/ronald/wt-codex-desligado-porta-do-chamado-025444/app/ponto/views.py:322) | [nao verificado]
+| [ponto/views.py::ping_geo](/home/ronald/wt-codex-desligado-porta-do-chamado-025444/app/ponto/views.py:3275) | Os dois pings fora gravam e respondem 200. Para o desligado, a porta recusa e `push_supervisao` fica sem chamada. Para o ativo, o segundo ping abre o chamado e avisa, e o terceiro reutiliza o mesmo chamado e avisa de novo. [Teste](/home/ronald/wt-codex-desligado-porta-do-chamado-025444/app/ponto/tests/test_desligado_recusa_sinalizacao.py:114) | Tornar a guarda incondicional faz `push_supervisao` disparar no segundo ping mesmo quando `abrir` devolve `(None, False)`. [Guarda](/home/ronald/wt-codex-desligado-porta-do-chamado-025444/app/ponto/views.py:3287) | [nao verificado]
+
+O ping com a situação já atualizada retorna `sem_turno_ativo` antes de gravar. O teste carrega o vínculo ativo na requisição autenticada e então troca só `situacao` no cadastro. Assim, a requisição alcança `abrir`, que relê o dono sob trava. O teste também cobre uma requisição nova após a efetivação. [Guarda do turno](/home/ronald/wt-codex-desligado-porta-do-chamado-025444/app/ponto/turnos.py:2347), [retorno HTTP](/home/ronald/wt-codex-desligado-porta-do-chamado-025444/app/ponto/views.py:3211), [releitura](/home/ronald/wt-codex-desligado-porta-do-chamado-025444/app/chamados/services/trilha_reabertura.py:8), [teste](/home/ronald/wt-codex-desligado-porta-do-chamado-025444/app/ponto/tests/test_desligado_recusa_sinalizacao.py:123) [nao verificado]
+
+O censo encontrou essas duas chamadas de abertura. A chamada a `reabrir` da view opera sobre `FechamentoMensal`. [Entrada](/home/ronald/wt-codex-desligado-porta-do-chamado-025444/app/ponto/views.py:310), [ping](/home/ronald/wt-codex-desligado-porta-do-chamado-025444/app/ponto/views.py:3275), [fechamento](/home/ronald/wt-codex-desligado-porta-do-chamado-025444/app/ponto/views.py:1475)
+
+**Mutante da entrada**
+
+```diff
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -320,5 +320,5 @@
+                     contexto_json=_ctx,
+                 )
+-                _criado_agora = chamado is not None
++                _criado_agora = True
+             # Push para DP apenas na primeira vez que o chamado é criado [nao verificado]
+             if _criado_agora:
+```
+
+**Mutante do ping**
+
+```diff
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -3285,5 +3285,5 @@
+                 )
+             )
+-            if chamado is not None:
++            if True:
+                 push_supervisao( [nao verificado]
+                     empresa=colaborador.empresa,
+```
+
+Antes da edição, a execução dos corpos das views com dependências simuladas registrou os dois pushes indevidos. Com a correção, ambos ficaram em zero no caso recusado. Cada mutante, aplicado em memória, trouxe de volta apenas o push correspondente. A suíte Django e o RED com gravação real ficaram sem execução pela restrição de acesso a banco. [Entrada](/home/ronald/wt-codex-desligado-porta-do-chamado-025444/app/ponto/views.py:322), [ping](/home/ronald/wt-codex-desligado-porta-do-chamado-025444/app/ponto/views.py:3287), [nao verificado] [nao verificado]
 
 ## 17/12 02:56 · sessao fbf3cf95b69c · PETREA-CODEX-1212-0945 · verificador · origem=Code
 
@@ -747,12 +790,4 @@ RESUMO: achado | proximo: medir a latência real dos POSTs de batida nas duas ca
 
 Sobram duas perguntas. **Que atraso vale para o mensal gravado após o POST?** L-113 e ESPELHO-ONLINE mandam atualizar e respeitar a guarda, sem fixar prazo. **Como garantir o pedido se faltar célula ou falhar o INSERT?** L-030 protege a batida, e o corte O-OUTBOX cobre o atomic do veredito/ata. L-117 manda levar a lacuna como pergunta com números. `app/docs/LEIS.md:78,140,160,161` · `app/docs/CORTES.md:510,671`
 
-## 17/12 02:21 · sessao c045025c7af9 · - · - · origem=Ronald (tmux)
-
-A batida comum pode emitir `EventoCelula` para disputa e cobrança, mas não preenche `pedido_recalculo`. O consumidor roda a cada minuto e já chama `recalcular_fechamento_mes` para eventos com esse pedido, hoje emitidos pela regeneração com cobrança, após lavrar a ata. Trabalha em lotes de 500, com teto de 45 s por rodada e cinco tentativas por evento. Prazo real [nao verificado]. app/ponto/portas/celula.py:262–277,403–409,1076–1134; app/config/crons.py:428–430; app/chamados/reconciliador.py:1431–1435,1470–1479,1545–1556,1590–1660.
-
-Se o mensal falhar, a batida fica gravada, o callback registra aviso e não deixa pedido de repetição. Outro evento da competência ou o DP pode relavrar. O gerador das 05:50 recalcula para células tocadas pela geração, mas a manutenção de existentes de hoje passa `recalculo=False`. O cartório diário cobre células passadas elegíveis, e o vigia de dez minutos cobre o prazo da célula de hoje. O vigia do mensal só conta `derivado_em IS NULL`. Nenhum prazo garantido de reparo do mensal foi verificado. app/ponto/services/fechamento.py:2021–2049,2181–2219; app/config/crons.py:400–403,467,671,1234–1257; app/ponto/management/commands/gerar_celulas.py:290–323; app/ponto/portas/celula.py:1065; app/ponto/management/commands/processar_cartorio.py:1–13,46–68.
-
-O POST responde com batida, aviso e dados de disputa. A PWA usa essa confirmação. O espelho do app e da tela recalcula rubricas em leitura se existe mensal e aplica a guarda, mas lê `turnos_abertos` do mensal gravado. Disputa inline usa contexto da batida e, quando cabível, ata/veredito, e o push Web/FCM usa os motivos da disputa. A fábrica no outbox relê a célula atual e silencia seu push. app/api/views.py:748–759,801–813,1333–1343,1612–1637; app/api/views_core.py:792–804; app/templates/ponto/bater_ponto_v2.html:169–176; app/relatorios/cartao_pela_celula.py:48–70,349–375; app/ponto/services/espelho.py:1351–1366; app/chamados/services/disputa_emissao.py:684–702,906–931,1913–1943; app/chamados/services/fabrica_da_celula.py:52–64,217–220,288–301.
-
-_3541 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3542 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
