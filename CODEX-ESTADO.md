@@ -1,7 +1,118 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 14:29** · publicado em **17/12/2026 14:28** (UTC-3)
+> Ultima resposta processada: **17/12/2026 14:32** · publicado em **17/12/2026 14:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 14:32 · sessao 732b221f0bf9 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 5 | proximo: preservar a deduplicação do recibo legado e vincular morte e baixa à lease realmente adquirida | onde: bin/rc_sem_colher.py:487
+
+## Cinco bloqueios de `x_6`, na ordem do laudo
+
+1. **Disparo duplo — parcialmente curado. BLOQUEIO 1.** O `75` do verificador deixou de autorizar retry. Para o mesmo par e recibo, `RECUSA` ocorre antes do GO, uma reserva sem `FIM` continua segurando o par se o leitor morrer, e o relógio recuado adia a tentativa pela comparação de idade. A republicação por si só preserva esses freios. O furo novo é republicar **o mesmo recibo** apontando para outro `lanca.sh` que execute o mesmo elo. Um `LANCADO` legado sem `FIM` sai do índice da obra, e a deduplicação só consulta o novo par. Com a admissão livre, sai outro GO. O selo do legado troca o recibo e deixa esse caso descoberto. O mesmo tratamento pode calar um recibo verde novo no caminho antigo se o relógio recuar: `consumiu()` aceita a hora do `LANCADO` legado sem comprovar a identidade do recibo. `bin/acorda.py:574`, `bin/acorda.py:600`, `bin/rc_sem_colher.py:337`, `bin/rc_sem_colher.py:487`, `bin/rc_sem_colher.py:572`, `bin/rc_sem_colher.py:637`, `bin/rc_sem_colher.py:787`, `bin/rc_sem_colher.py:798`, `bin/tests/test_colher_rc.sh:1291`
+
+2. **Reserva órfã — há saída operacional, com a falha de segurança do item 3.** O leitor fecha com `FIM`. Se ele morrer, o cron configurado para rodar a cada minuto reconcilia na primeira passagem com prova suficiente. A sessão pode pedir a baixa sob `lanca.lock`, sem prazo automático. `SEM_GO` libera o mesmo par a partir de 180 s, se houver plano elegível. A cauda sem quebra de linha impede inclusive a baixa e depende de reparo da trilha. Dos 16 pares de produção descritos, o formato PID único por si só deixa de travar *outros* pares. Quais obras e recibos estão envolvidos e o que ficou preso depois do pouso [nao verificado]. `bin/acorda.py:373`, `bin/acorda.py:419`, `bin/acorda.py:468`, `bin/rc_sem_colher.py:337`, `bin/rc_sem_colher.py:637`, `bin/rc_sem_colher.py:737`, `app/config/crons.py:346`, `x_2_brief.md:34`
+
+3. **Morte por suposição — parcialmente curada. BLOQUEIOS 2 e 3.** Com a pasta original registrada corretamente, a lease herdada barra `MORTE_SEM_RECIBO`. PID `0`, início ausente e erro de leitura como `EACCES` ficam incertos. `ENOENT` conta como morte do PID, e reserva antiga sem inode fica fora da reconciliação automática. `bin/acorda.py:403`, `bin/acorda.py:427`, `bin/acorda.py:436`, `bin/rc_sem_colher.py:340`, `bin/codex_admissao.py:265`, `bin/codex_admissao.py:294`
+
+   - **BLOQUEIO 2 — o inode registrado pode ser o da pasta errada.** A ACORDA fotografa a pasta A. Antes da admissão, B ocupa o caminho e o titular toma e confere a lease de B. A volta ao caminho depois de `CONFERE` e antes do segundo `lstat`. A ACORDA grava A e dá GO com a lease de B, pois o titular abre o executor sem revalidar a pasta no GO. Se executor e leitor morrerem, um descendente ainda pode segurar B enquanto a reconciliação trava A e grava `MORTE_SEM_RECIBO`. `bin/acorda.py:563`, `bin/acorda.py:275`, `bin/acorda.py:582`, `bin/acorda.py:588`, `bin/acorda.py:436`, `bin/acorda.py:446`, `bin/codex_admissao.py:276`, `bin/codex_admissao.py:288`
+   - **BLOQUEIO 3 — a baixa pode fechar uma reserva antiga com descendente vivo.** Numa reserva da f2 com três campos e `LANCADO` com executor e leitor, ambos podem ter saído enquanto um descendente mantém a lease da pasta movida. A baixa toma a lease da pasta substituta e só consulta `/proc/locks` para reservas de quatro campos. A sessão chama `--baixa-manual GATILHO LANCADOR MOTIVO`; a porta usa `lanca.lock` exclusivo e grava `FIM` com código `?`, recibo `-`, `origem=manual` e justificativa em hexadecimal. Para o mesmo par e a mesma identidade de recibo, esse `FIM` continua barrando outro GO. Presença do formato misto no host [nao verificado]. `bin/acorda.py:476`, `bin/acorda.py:484`, `bin/acorda.py:495`, `bin/acorda.py:498`, `bin/acorda.py:501`, `bin/acorda.py:622`, `bin/rc_sem_colher.py:407`, `bin/rc_sem_colher.py:637`
+
+4. **Recusas reais de vez — curado para o verificador; suíte real ainda sem cobertura.** O único papel que a ACORDA lança pelo wrapper é `verificador`. O gate bloqueante e a espera de slot desse papel ficam fora de `_prazo_espera`, que só recusa por prazo no construtor. É coerente devolver o `75` do verificador à sessão, com `LIMITE` ou divergência. A suíte direta é outra porta. O selo comprova a classificação de um `75` simulado, mas a suíte da cópia traduz o `75` remoto em `1` e, com `ACORDA_GERACAO` preenchida, devolve `71` antes de chegar à trava local. Essa perda na rota já existia na base. `bin/acorda.py:162`, `bin/acorda.py:177`, `bin/acorda.py:569`, `bin/codex_pergunta.sh:938`, `bin/codex_pergunta.sh:955`, `bin/rc_sem_colher.py:572`, `bin/suite.sh:390`, `bin/suite.sh:807`, `bin/suite.sh:829`, `bin/tests/test_colher_rc.sh:1181`
+
+5. **Republicação durante os 120 s — curado para a recusa registrada do mesmo par e recibo.** `_vez()` conserva a espera pela identidade do recibo, inclusive após republicar o plano. O cron exige idade de pelo menos 120 s e janela inferior a 180 s. O selo cobre a republicação tanto após `RECUSA` quanto após `FIM` sem vez. `bin/rc_sem_colher.py:158`, `bin/rc_sem_colher.py:651`, `bin/rc_sem_colher.py:798`, `bin/tests/test_colher_rc.sh:1194`
+
+## Prova, censo, selo, custo e mutante
+
+**Prova da chamada.** `SEM_VAGA` de admissão sai da sondagem de vagas ou da resposta do titular e é gravado antes do GO. Para `LIMITE`, inode, offset e tamanho observado eliminam o prefixo de uma chamada anterior e rejeitam a troca do arquivo. O titular ainda abre o `.out` pelo nome, em append, e o leitor mede o fim quando recebe o RC. Um append de outro escritor no mesmo inode dentro desse intervalo entra na leitura. O laudo `.md` vai para arquivo próprio, mas o stderr do CLI é recopiado e pode fornecer a frase literal antes de o wrapper decidir `LIMITE`. A classificação por essa frase já existia na f2. Ocorrência no host [nao verificado]. `bin/acorda.py:252`, `bin/acorda.py:275`, `bin/acorda.py:301`, `bin/acorda.py:352`, `bin/acorda.py:576`, `bin/acorda.py:590`, `bin/codex_admissao.py:294`, `bin/codex_pergunta.sh:1088`, `bin/codex_pergunta.sh:1099`, `bin/codex_pergunta.sh:1142`, `bin/codex_pergunta.sh:1194`, `x_6_laudo_f2.md:5`
+
+**6. Censo.** Em execução, o parser de `rc_sem_colher.py` lê os dois formatos de reserva e `LANCADO`, `RECUSA`, `FIM` comum e `FIM` manual. `colher_rc.py` usa o mesmo parser. A ACORDA o usa na passagem, no fechamento pelo leitor e na baixa, além de conferir a última quebra de linha. Nos selos, `test_colher_rc.sh` lê eventos e detalhes de fixtures. `test_rc_sem_colher.sh` escreve formatos de fixture e lê o veredito. Em `test_acorda.sh`, os leitores por coluna aceitam o envelope de sete colunas, mas `_rastro` exige quatro campos em `RESERVADO`/`SEM_GO` e cinco em `LANCADO`; rejeita o PID único e o `FIM` manual. Consumidores externos [nao verificado]. `bin/rc_sem_colher.py:356`, `bin/colher_rc.py:113`, `bin/acorda.py:375`, `bin/acorda.py:478`, `bin/acorda.py:553`, `bin/tests/test_colher_rc.sh:474`, `bin/tests/test_colher_rc.sh:1347`, `bin/tests/test_rc_sem_colher.sh:1139`, `bin/tests/test_acorda.sh:162`, `bin/tests/test_acorda.sh:175`, `bin/tests/test_acorda.sh:181`, `bin/tests/test_acorda.sh:207`, `bin/tests/test_acorda.sh:251`, `bin/tests/test_acorda.sh:841`
+
+**7. Selo.** A f3 mantém a garantia da f2 de segurar o par independente enquanto a reserva estiver incerta. O caso 5 agora cobra trilha vazia se a saída falhar antes da reserva e força a falha depois da reserva para continuar exigindo `SEM_GO`, espera antes de 180 s e um único GO depois. A saída por baixa do par independente é coberta em `test_colher_rc.sh`. Retirar o sufixo de `rc=1` mantém a exigência de devolver o recibo e confere com a decisão de rótulo. O dado registra falhas iniciais nos dois selos protegidos e `rc=0` nas últimas linhas. Reexecução nesta verificação [nao verificado]. `bin/tests/test_acorda.sh:373`, `bin/tests/test_acorda.sh:399`, `bin/tests/test_acorda.sh:956`, `bin/tests/test_colher_rc.sh:1243`, `x_2_brief.md:33`, `x_2_brief.md:35`, `x_4_contrato.md:56`, `x_9_red.txt:1`, `x_9_red.txt:18`
+
+**8. Custo por pergunta.** Sobre a leitura integral já existente, o diff acrescenta classificação do legado, parsing do `FIM` manual e indexação da última tentativa aberta de cada par por obra. A consulta pode voltar a percorrer obras com mais de 24 h se tiverem reserva aberta e fazer até duas leituras de `/proc/<pid>/stat` por reserva examinada no diagnóstico. A nova varredura integral da trilha para validar um `FIM`, a leitura do `.out` e a sondagem de `/proc/locks` ficam fora da pergunta ao juiz. Tempo medido [nao verificado]. `bin/rc_sem_colher.py:246`, `bin/rc_sem_colher.py:390`, `bin/rc_sem_colher.py:407`, `bin/rc_sem_colher.py:487`, `bin/rc_sem_colher.py:1065`, `bin/acorda.py:362`, `bin/acorda.py:377`, `bin/acorda.py:459`
+
+**9. Mutante provável.** Retirar só a checagem do PID do **leitor** na baixa manual. A fixture põe o PID vivo no campo do executor e grava `0 ?` para o leitor. Falta o controle inverso, com executor morto, leitor vivo e lease já solta, que é possível entre o fechamento do descritor e a tomada de `lanca.lock` para gravar `FIM`. Sobrevivência por execução [nao verificado]. `bin/acorda.py:367`, `bin/acorda.py:373`, `bin/acorda.py:485`, `bin/tests/test_colher_rc.sh:1282`
+
+## FILA
+
+1. **Suíte real.** A tradução de `75` remoto em `1` antecede a candidata. O selo com `suite.sh` substituída deixa essa rota sem prova. `bin/suite.sh:390`, `bin/suite.sh:807`, `bin/tests/test_colher_rc.sh:1181`
+2. **Origem de `LIMITE`.** A janela de bytes melhorou, mas o stderr compartilhado ainda pode fornecer o marcador literal. `bin/acorda.py:306`, `bin/acorda.py:317`, `bin/codex_pergunta.sh:1142`, `x_6_laudo_f2.md:5`
+3. **Cauda incompleta.** O escritor termina a linha ou a manutenção da trilha a recompõe sob `lanca.lock`. Cron, leitor de `FIM` e baixa param até lá, sem teto automático. `bin/acorda.py:373`, `bin/acorda.py:382`, `bin/acorda.py:476`, `bin/acorda.py:544`
+4. **Espera já aberta.** O laço repete o filtro a cada 5 s. Só chama o juiz de novo se houver `.rc` com ctime suficiente. Um `FIM` de morte sozinho pode deixar a espera ir até o teto de 300 s. `bin/disjuntor.py:4008`, `bin/disjuntor.py:4019`, `bin/acorda.py:446`
+5. **Recusa de recibo novo no mesmo par.** Uma recusa de A em T pode impedir o registro da recusa de B em T+60, pois o limitador de escrita olha só o par. Se a vaga abrir em T+120, B pode lançar 60 s depois da sua própria recusa. O limitador é da base. `bin/acorda.py:576`, `bin/rc_sem_colher.py:663`, `bin/rc_sem_colher.py:803`, `x_6_laudo_f2.md:13`
+
+Os cinco blobs conferem com os destinos do diff fornecido. A identidade Git da árvore no hash pedido e os efeitos no host [nao verificado]. `x_1_diff_f3.patch:2`, `x_9_red.txt:1`
+
+## 17/12 14:30 · sessao c6861121ab10 · PAR-PELO-TURNO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: nomear a dona do B3 na porta do TXT e confirmar os destinos de A1 e B7 | onde: app/docs/BACKLOG.md:2185
+
+## 1. Aval e ordem viva
+
+A divergência está no item 3. Ele manda encaminhar os cinco defeitos às donas citadas no laudo, mas a única dona inequívoca entre A1, B1, B3 e B7 é a O317. No B3, o laudo cita uma dona para **limitar a matrícula no cadastro**, uma mudança separada da correção do **POST que aprova antes de validar**. A linha do cadastro também está fechada sem obra. A distinção muda o destino do RED e o cumprimento do `PRONTO`. `x_aval.txt:1` · `x_laudo.md:33` · `x_laudo.md:41` · `app/docs/BACKLOG.md:2185`
+
+- **ORDEM-VIVA-1712-1320.** O novo corte retira a primeira vaga de Codex e de pista reservada à PAR e substitui, para a PAR, o `PRONTO` de estar no ar pelo encerramento sem pouso. Seguem a ordem das demais obras, as dependências reais e os portões de pouso. A vaga volta à primeira obra apta pela ordem vigente. `x_aval.txt:1` · `app/docs/BACKLOG.md:8` · `app/docs/BACKLOG.md:2009` · `.claude/skills/fila-e-dossie/SKILL.md:25` · `.claude/skills/fila-e-dossie/SKILL.md:35`
+- **PAR-TXT-O10D-RUNNER-1612-1825.** Cai a prioridade total da PAR. Seguem a catraca `DIVIDA_DIA_DA_BATIDA` só descer, o teto medido e O10-D em vaga de sobra. A reserva da ACORDA já perdeu objeto na ordem das 13:20, que a registra entre as obras que saíram. A permissão para **construir** o runner em cópia e sombra já veio do corte das 13:20. A troca exige novo aval, com a sequência de pouso ESMERIL, PETREA wrapper e depois o restante. `app/docs/BACKLOG.md:3366` · `app/docs/BACKLOG.md:2009` · `app/docs/CORTES.md:684` · `x_aval.txt:1`
+- **PAR-RECORTE-B-V2-1712-1050.** Segue a guarda de `f7b7d8cc0` e o tratamento das dependências pela fatia efetiva. Caem o recomeço da 1/7 depois da 7/7 e a concentração dos cinco defeitos na PAR. O passivo continua proibido neste aval. B1 antes de qualquer aplicação é pré-requisito para um ato futuro, cujo aval segue exigível. `app/docs/PROMPTS.md:3958` · `app/docs/BACKLOG.md:2164` · `app/docs/BACKLOG.md:3337` · `CLAUDE.md:189` · `x_aval.txt:1`
+- **Lei e prova.** A sonda de leitura e o RED pela porta real cabem no rito. A medida usa as batidas apuráveis **antes do pareamento** da 11, cobre os quatro recortes do aval e apura HE, noturno e DSR por colaborador e jornada, com positivos e negativos em separado. Com diferença, volta ao chat para decidir o apurador isolado. Com zero, os casos vão à bateria v3 e à lista mensal do DP. A medida encerra uma entrega de leitura, enquanto a certificação de cálculo segue pela bateria. A lei de 23/11 e a regra da troca de vínculo continuam vigentes. A abertura de B8 como obra própria passa pela `ENTRADA-DE-OBRA` e pelo dossiê antes de construtor. Exposição de B8 e resultado da medida [nao verificado]. `x_aval.txt:1` · `CLAUDE.md:165` · `CLAUDE.md:233` · `.claude/skills/fila-e-dossie/SKILL.md:32` · `app/docs/CORTES.md:654` · `app/docs/LEIS.md:155` · `app/docs/LEIS.md:159`
+
+## 2. Donas dos cinco defeitos
+
+| Caso | O que o laudo cita e o que consta na cópia |
+|---|---|
+| **A1** | Cita `BACKLOG.md:1549` ao falar de admissão dos mesmos PKs e põe a prova na volta 22. Dona nominal ausente. A referência literal cai na O68 nesta cópia. A **O69 — VÍNCULO-DO-DIA**, que trata de dobra por sobreposição e está fechada, é a correspondência temática a confirmar. `x_laudo.md:11` · `app/docs/BACKLOG.md:1549` · `app/docs/BACKLOG.md:1551` |
+| **B1** | **O317 — O306-PASSIVO-ENTRA-PELA-PORTA**, expressamente nomeada. A referência `:1806` do laudo corresponde à obra que está na linha `:1808` da cópia. `x_laudo.md:33` · `app/docs/BACKLOG.md:1808` |
+| **B3** | Cita `BACKLOG.md:2176` para a mudança **separada** de cadastro. A linha correspondente é **CDV-CODIGO-11-DIGITOS**, fechada sem obra. Dona do defeito de aprovação antes da validação ausente no laudo. `x_laudo.md:41` · `app/docs/BACKLOG.md:2185` |
+| **B7** | Cita `BACKLOG.md:2147` e `:2432` como referências da finalidade já avalizada. Dona nominal ausente no laudo. **PAUTA-09-TERCEIRO-LADO** é a linha viva que identifica B7 expressamente e ainda remete a cura à 7/7. É o destino a confirmar no encerramento. `x_laudo.md:53` · `app/docs/BACKLOG.md:2151` · `app/docs/BACKLOG.md:2438` · `app/docs/BACKLOG.md:3343` |
+| **B8** | Sem dona citada. Já existe a **mesma classe geral** de perda de atualização por `save()` integral de instância antiga em **LOST-UPDATE-AUSENCIA**. **PREVISTO-ZERADO-SEM-GUARDA** também registra `save()` integral na aprovação do mensal. As duas linhas tratam de outros caminhos. A corrida específica em que o recálculo apaga a aprovação está sem linha própria identificada. `x_laudo.md:55` · `x_laudo.md:57` · `app/docs/BACKLOG.md:1532` · `app/docs/BACKLOG.md:2671` |
+
+## 3. Fatias que encerram
+
+| Numeração do aval | Numeração viva | Fatia |
+|---|---|---|
+| 2/6 | 2/7 | Partido e Comercial. `app/docs/BACKLOG.md:3338` |
+| 3/6 | 3/7 | TXT. `app/docs/BACKLOG.md:3340` |
+| 4/6 | 4/7 | Grade, ata e espelho. `app/docs/BACKLOG.md:3341` |
+| 5/6 | 5/7 | Retrato e PDF. `app/docs/BACKLOG.md:3342` |
+| 6/6 | 6/7 | Dobra legada, já registrada como fechada pela medida. `app/docs/BACKLOG.md:3339` |
+
+**A 7/7 encerra junto**, por efeito dos itens 1 e 3. Ela foi aberta para curar os cinco casos e perdeu esse escopo com a transferência. A 1/7 encerra como candidata sem pouso. HE por jornada, lei de 23/11 e noturno ficam no encaminhamento condicionado à medida. O `PRONTO` exige o `PROXIMO` com `encerrada sem pouso`, as cinco linhas de destino no BACKLOG e a entrega da medida. `x_aval.txt:1` · `app/docs/BACKLOG.md:2164` · `app/docs/BACKLOG.md:3337`
+
+## 4. Existência no código e porta real do RED
+
+Os cinco caminhos são alcançáveis no código da cópia. A execução dos REDs, a incidência em produção e o SHA da `main` remota ficam [nao verificado].
+
+| Caso | Caminho conferido e RED pela porta real |
+|---|---|
+| **A1** | **POST `/ponto/fechamento/recalcular/`**. Com dois vínculos sobrepostos e ambas as fatias sem dia atribuído por célula, cada fatia usa a faixa inteira, admite as mesmas batidas e concatena os períodos no resultado que alimenta a lavra. O RED usa um par de 240 min que ambas as fatias apuram e exige um único crédito de 240 min no mensal e na diária. `app/ponto/urls.py:31` · `app/ponto/views.py:1276` · `app/ponto/services/fechamento.py:330` · `app/ponto/services/fechamento.py:394` · `app/ponto/services/fechamento.py:429` · `app/ponto/services/fechamento.py:965` · `app/ponto/services/fechamento.py:1426` |
+| **B1** | **`materializar_passivo_validado --apply`**, em banco de teste, com complemento avulso validado, mensal aberto em competência entregue fora da GUARDA e plantio real admitido. A batida agenda recálculo pós-commit. O mesmo ato chama a REGEN, que recalcula dentro da transação. O RED observa o commit e exige **uma lavra** para a mesma pessoa e competência. `app/chamados/management/commands/materializar_passivo_validado.py:113` · `app/chamados/services/passivo_validado.py:426` · `app/chamados/services/passivo_validado.py:534` · `app/chamados/services/materializacao.py:1703` · `app/ponto/janelas.py:102` · `app/ponto/registro_batida.py:254` · `app/ponto/portas/regen_exportada.py:274` · `app/ponto/services/fechamento.py:2195` · `app/ponto/services/fechamento.py:2216` |
+| **B3** | **POST `/folha/exportar/gerar/`**, com a porta de emissão liberada, rubrica emitível e matrícula de 11 dígitos. O cadastro aceita dígitos sem limitar a dez, `zfill(10)` preserva o excedente, a view aprova e audita antes de montar e recusar a linha de 44 caracteres. O RED exige que a recusa preserve status, carimbos e trilha de aprovação do lote. `app/folha/urls.py:21` · `app/colaboradores/services/cadastro.py:53` · `app/folha/export.py:35` · `app/folha/export.py:273` · `app/folha/views.py:136` · `app/folha/views.py:221` · `app/folha/views.py:244` |
+| **B7** | **`pauta_pago_x_devido_exportada` em dry**, com competência 09 entregue e guardada e um devido de referência diferente do pago. A chamada usa `somente_leitura=True` e deixa `calcular_devido=False`. A GUARDA devolve o próprio gravado e o comando cai em `sem_movimento`. O RED exige a diferença no plano da Pauta e o hash do gravado intacto. A prova do devido pela regra nova inclui conferir a régua usada pela fábrica. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:65` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:126` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:132` · `app/ponto/services/fechamento.py:631` · `app/ponto/services/fechamento.py:766` · `app/ponto/services/fechamento.py:946` |
+| **B8** | **Dois POSTs reais**, `/ponto/fechamento/recalcular/` e `/ponto/fechamento/aprovar-colaborador/`, com transações distintas em banco de teste. Intercalar a leitura do mensal aberto no recálculo, o commit da aprovação e o `save()` integral da instância antiga. O modelo veta `aprovado → aprovado`, deixando passar a instância antiga como `aberto`. O RED exige cifras novas **e** aprovação preservada. Nesta cópia, a aprovação individual lê por `get_object_or_404` e chama `aprovar` com a mesma instância, sem a releitura sob trava descrita no laudo. `app/ponto/urls.py:31` · `app/ponto/urls.py:33` · `app/ponto/views.py:1493` · `app/ponto/views.py:1539` · `app/ponto/services/fechamento.py:1171` · `app/ponto/services/fechamento.py:1370` · `app/ponto/services/fechamento.py:1602` · `app/ponto/models.py:502` · `x_laudo.md:55` |
+
+## 5. Obras com espera pela PAR no BACKLOG
+
+Com o encerramento, sai a espera pela **vaga ou pelos arquivos em disputa**. Quando a linha exige um resultado que viria do pouso, esse resultado precisa ser conferido na main ou reapontado para a obra que o entregará. O encerramento sem pouso por si só deixa esse requisito em aberto. `x_aval.txt:1` · `app/docs/PROMPTS.md:3958` · `.claude/skills/fila-e-dossie/SKILL.md:35`
+
+| Obra | Efeito do encerramento |
+|---|---|
+| **RC1-4-TOLERANCIA-58** | Sai a disputa pela raia do motor e calculador. Seguem o DIFF da 11 e o `!` do motor. `app/docs/BACKLOG.md:801` · `CLAUDE.md:189` |
+| **RC1-6-EXPORT-FILTRO-NO-JUIZ** | Sai a disputa por `folha/export.py` e `folha/views.py`. A linha ainda exige TXT idêntico e 09/10 intactas. `app/docs/BACKLOG.md:803` |
+| **GESTAO-HE-FATIA-2-LOTE-E-LIMITE** | Cai a trava PAR. Persiste a ordem de esperar a troca da S5b antes de construir. `app/docs/BACKLOG.md:1445` |
+| **PREVISTO-ZERADO-SEM-GUARDA** | A referência à 7/7 precisa apontar para os escritores e defeitos efetivamente transferidos. Seguem DESLIGADO e FOLHA-ONLINE. `app/docs/BACKLOG.md:1532` |
+| **TOLERANCIA-SEM-LEITOR** | Dia julgado e pontas publicadas precisam de prova na main ou de nova dependência. A valoração da pausa segue ligada a INTERVALO. A linha de preparação também precisa abandonar a espera pelo pouso da PAR. `app/docs/BACKLOG.md:1845` · `app/docs/BACKLOG.md:3367` |
+| **EC141-JORNADA-42H-1012-1110** | Sai a espera pelo pouso da PAR. Seguem INTERVALO e as condições próprias de motor e exportação. `app/docs/BACKLOG.md:2009` · `app/docs/BACKLOG.md:2010` |
+| **V3-AUTORIDADE2-DIVERGE** | Sai a espera nominal. A divergência entre as autoridades precisa ser conferida na main antes do encaminhamento. `app/docs/BACKLOG.md:2077` |
+| **MOTOR-LE-O-TURNO / MOTOR-LE-O-TURNO-DIA-DO-PAR** | O plano da fatia seguinte e a cura de `_vespera` precisam de conferência na main, pois a linha previa verificá-la no pouso da PAR. `app/docs/BACKLOG.md:2537` · `app/docs/BACKLOG.md:2131` |
+| **INTERMITENTE-MARCO-19H-PERDE-30MIN** | Sai a espera pelo pouso da PAR. O encaminhamento continua em LEIS-2711-1610 / S6-DOBRA. `app/docs/BACKLOG.md:2165` |
+| **A-TELA-PARTE-2** | Sai a trava PAR registrada. A obra segue pela fila com o próprio escopo de juiz único para `Em aberto`. `app/docs/BACKLOG.md:2171` |
+| **COMPETENCIA-PAGA-UM-JUIZ** | Sai a espera pela PAR nos arquivos compartilhados. Segue a dependência da FOLHA. `app/docs/BACKLOG.md:2530` |
+| **FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO** | A construção já podia andar na main. A referência à 7/7 era para o passivo, que segue proibido neste aval e tem B1 como pré-requisito futuro. `app/docs/BACKLOG.md:2617` · `x_aval.txt:1` |
+| **INTERVALO-PRE-ASSINALADO-CONTRATO** | A trava escrita é de resultado da 1/7. Reavaliar na main o gabarito `540/0/540`, o `!` do motor e o DIFF da 11 antes de considerar a construção apta. `app/docs/BACKLOG.md:2900` |
+| **APOSENTA-ORACULO / SDF-CADASTRO / CODEX-UPDATE** | As linhas ainda nomeiam o comboio antigo. Retira-se a espera pelo pouso da PAR. Seguem INTERVALO e, nas duas primeiras, TOLERANCIA, conforme as respectivas linhas. `app/docs/BACKLOG.md:2902` · `app/docs/BACKLOG.md:2903` · `app/docs/BACKLOG.md:2944` |
+| **BUG-ORFAO-COM-PAR** | Sai a trava PAR. Segue DESLIGADO. `app/docs/BACKLOG.md:3423` |
+| **JUSTIFICATIVA-K2-MOTOR-X-ATA** | Sai a trava PAR. Segue o `!` de motor. `app/docs/BACKLOG.md:3445` |
 
 ## 17/12 14:29 · sessao a0293b3fa188 · - · - · origem=Ronald (tmux)
 
@@ -1587,496 +1698,4 @@ RESUMO: bloqueia 5 | fila 4 | proximo: corrigir o oráculo e isolar as escritas 
 
 **Selos.** A leitura estática não mostrou selo que fique vermelho só pela presença dos dois `.py`. Os censos `#G` e `#V` leem o wrapper e as fontes nomeadas; o `JUIZ-FECHADA` enumera os 12 caminhos e os selos de `bin/tests/` que os nomeiam. As varreduras de `bin/*.py` conferidas procuram recortes do topo do `RELATO` ou uma âncora específica, ausentes dos dois arquivos. Execução dos selos, equivalência com o wrapper integral e identidade Git da cópia no hash informado [nao verificado]. (`bin/tests/test_codex_pergunta.sh:1533-1534`, `bin/tests/test_codex_n_vagas.sh:1368-1372`, `bin/tests/test_wrapper2_lista_fechada.sh:18-45`, `bin/tests/test_parei_estaciona_so_a_obra.sh:426-459`, `bin/tests/test_vigia_arvore_delega_no_relato.sh:29`, `bin/tests/test_vigia_arvore_delega_no_relato.sh:62-71`)
 
-## 17/12 13:42 · sessao 546ac8368f5a · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir o RED-CERTO e Opus aplicar o patch do selo fechado | onde: bin/tests/test_colher_rc.sh:972
-
-O selo `test_colher_rc.sh` saiu com `rc=0` usando repositório, relógio e lançadores fictícios. Os seis REDs falharam na base e cada mutante abaixo fez seu caso sair com `rc=1` pela asserção esperada. A certificação do Code, o laudo do Opus, os selos fechados e o efeito em produção ficam [nao verificado]. (`bin/tests/test_colher_rc.sh:972`, `bin/tests/test_colher_rc.sh:1173`)
-
-| Decisão | Causa, cura e leitores |
-|---|---|
-| Motivo | O juiz recebia o código sem a prova da causa. O leitor do executor agora vincula o marcador da chamada ou o fim do log da volta ao `FIM`. O juiz confronta o código com o recibo e indica motivo ausente, ilegível ou contraditório. A colheita V6 reaproveita o diagnóstico. (`bin/acorda.py:292`, `bin/acorda.py:333`, `bin/rc_sem_colher.py:552`, `bin/rc_sem_colher.py:657`, `bin/colher_rc.py:121`) |
-| Vez | A recusa encerrava a oportunidade do elo. A recusa provada preserva o gatilho, mantém a etapa e reabre a janela a partir do registro. O disparo espera 120 s e a recusa da própria admissão usa o mesmo relógio. A espera e a colheita consultam o juiz. (`bin/acorda.py:234`, `bin/acorda.py:502`, `bin/rc_sem_colher.py:627`, `bin/rc_sem_colher.py:771`, `bin/rc_sem_colher.py:947`) |
-| Limite e falha | O motivo se perdia na devolução. `LIMITE` inclui o papel e encerra a rota automática. Os códigos 3, 71 e 124 devolvem a etapa com diagnóstico. O juiz mostra a pendência na trilha de colheita, e a marca V6 encerra a cobrança do recibo. (`bin/rc_sem_colher.py:552`, `bin/rc_sem_colher.py:657`, `bin/rc_sem_colher.py:1321`, `bin/tests/test_colher_rc.sh:1035`, `bin/tests/test_colher_rc.sh:1050`) |
-| Morte e incerteza | A morte dependia do `FIM` do leitor. A reconciliação confere os dois PIDs e seus instantes de início, a meta, a lease e o recibo antes de gravar um único `FIM` de supervisão. O juiz expõe a etapa em `OBRA PARADA`. A autoria de `r.rc` continua no lançador. A reserva incerta segura outro GO da mesma obra, inclusive quando o plano troca de par. (`bin/acorda.py:386`, `bin/acorda.py:402`, `bin/rc_sem_colher.py:610`, `bin/rc_sem_colher.py:1030`) |
-| Disparo | O julgamento do lançador continua na porta tipada. `RESERVADO` precede o GO e o juiz reaplica a prova do par antes da execução. (`bin/acorda.py:96`, `bin/acorda.py:497`, `bin/acorda.py:509`, `bin/rc_sem_colher.py:799`) |
-
-### Mutantes contra a candidata
-
-**SEM_VAGA perde a posição.** Apaga o reconhecimento da recusa provada. O selo volta a cobrar a sessão. (`bin/tests/test_colher_rc.sh:972`)
-
-```diff
---- a/bin/rc_sem_colher.py
-+++ b/bin/rc_sem_colher.py
-@@ -547,5 +547,5 @@
-     @staticmethod
-     def _sem_vez(t):
--        return len(t.fim) >= 3 and t.fim[0] == '75' and t.fim[1].isdigit() and t.motivo in AC.SEM_VEZ
-+        return False
- 
-     @staticmethod
-```
-
-**Todo 75 vira LIMITE.** Apaga a exigência da prova do motivo. O 75 sem marcador sai como limite. (`bin/tests/test_colher_rc.sh:1035`)
-
-```diff
---- a/bin/rc_sem_colher.py
-+++ b/bin/rc_sem_colher.py
-@@ -551,5 +551,5 @@
-     @staticmethod
-     def _diagnostico(codigo, motivo='', papel=''):
--        if motivo == 'LIMITE' and codigo == '75':
-+        if codigo == '75':
-             return f'{papel}: LIMITE'
-         divergencia = {
-```
-
-**LIMITE perde a prova do verificador.** Descarta o marcador válido. A devolução perde o papel e o motivo esperados. (`bin/tests/test_colher_rc.sh:1050`)
-
-```diff
---- a/bin/acorda.py
-+++ b/bin/acorda.py
-@@ -303,5 +303,6 @@
-                 elif linha.startswith(b'codex: LIMITE'):
-                     m = re.fullmatch(rb'codex: LIMITE \(rc=75\)(?: -- [^\r\n]+)?\n', linha)
--                    provas.add(('75', 'LIMITE') if m else ('', 'MOTIVO_ILEGIVEL'))
-+                    if not m:
-+                        provas.add(('', 'MOTIVO_ILEGIVEL'))
-     fim_volta = volta.with_suffix('.fim') if volta else None
-     if (volta and _arquivo(volta) and _arquivo(fim_volta)
-```
-
-**Morte exige `r.rc`.** Faz a ausência do recibo impedir a reconciliação. As duas passagens ficam sem `FIM`. (`bin/tests/test_colher_rc.sh:1079`)
-
-```diff
---- a/bin/acorda.py
-+++ b/bin/acorda.py
-@@ -420,5 +420,5 @@
-             if not ADM._tenta(lease) or not ADM._mesmo_inode(lease, etapa):
-                 continue
--            if os.path.lexists(recibo) and (not t.saida_anterior or identidade(recibo) != t.saida_anterior):
-+            if not os.path.lexists(recibo) or (not t.saida_anterior or identidade(recibo) != t.saida_anterior):
-                 continue
-             if t.estados() != ('morto', 'morto'):
-```
-
-**Lease viva vira morte.** Remove a prova de disponibilidade da trava da etapa. A reconciliação grava `FIM` com a lease presa. (`bin/tests/test_colher_rc.sh:1094`)
-
-```diff
---- a/bin/acorda.py
-+++ b/bin/acorda.py
-@@ -418,5 +418,5 @@
-                 continue
-             lease = ADM._abre_wt(etapa)
--            if not ADM._tenta(lease) or not ADM._mesmo_inode(lease, etapa):
-+            if not ADM._mesmo_inode(lease, etapa):
-                 continue
-             if os.path.lexists(recibo) and (not t.saida_anterior or identidade(recibo) != t.saida_anterior):
-```
-
-**PID reaproveitado vira execução viva.** Remove a comparação do instante de início. O juiz perde a indicação de reaproveitamento. (`bin/tests/test_colher_rc.sh:1122`)
-
-```diff
---- a/bin/acorda.py
-+++ b/bin/acorda.py
-@@ -395,6 +395,4 @@
-     except (OSError, ValueError, IndexError):
-         return 'incerto'
--    if str(atual) != inicio:
--        return 'reaproveitado'
-     return 'morto' if estado in ('Z', 'X') else 'vivo'
- 
- 
-```
-
-### Patch para o Opus
-
-O selo fechado precisa ler o detalhe novo da trilha, exercer a espera do novo par da mesma obra e esperar o diagnóstico no recibo vermelho. O controle de `SEM_GO` roda em fixture própria para isolar a reserva sem prova. Aplicação e execução deste patch [nao verificado]. (`bin/tests/test_acorda.sh:182`, `bin/tests/test_acorda.sh:328`, `bin/tests/test_acorda.sh:376`, `bin/tests/test_acorda.sh:938`)
-
-```diff
---- a/bin/tests/test_acorda.sh
-+++ b/bin/tests/test_acorda.sh
-@@ -182,5 +182,12 @@
-         if (n != 3 || d[2] !~ /^[0-9]+:[0-9a-f]{64}$/ || d[3] !~ /^(red|mutantes|inteira|verificador)$/) ruim(); next }
--      $2 == "LANCADO" { if ($7 !~ /^[0-9]+$/) ruim(); pid[par] = $7; next }
-+      $2 == "RECUSA" {
-+        if (n != 6 || d[1] !~ /^[0-9a-f]{40}$/ || d[5] !~ /^(SEM_VAGA|META_OCUPADA|PAUSADO)$/ ||
-+            d[6] !~ /^[0-9]+[.][0-9]+$/) ruim(); next }
-+      $2 == "LANCADO" {
-+        if (n != 5 || d[1] !~ /^[0-9]+$/ || d[2] !~ /^([0-9]+|[?])$/ || d[3] !~ /^[0-9]+$/ ||
-+            d[4] !~ /^([0-9]+|[?])$/ || d[5] !~ /^(-|[0-9]+:[0-9a-f]{64})$/) ruim()
-+        pid[par] = d[1]; next }
-       $2 == "FIM" {
--        if ((n != 4 && n != 7) || d[1] != pid[par] || d[2] !~ /^[0-9]+$/ || d[3] !~ /^[0-9]{19}$/ ||
-+        if (d[n] ~ /^motivo=[A-Z0-9_]+$/) --n
-+        if ((n != 4 && n != 7) || d[1] != pid[par] || d[2] !~ /^([0-9]+|[?])$/ || d[3] !~ /^[0-9]{19}$/ ||
-             d[4] !~ /^(-|[0-9]+:[0-9a-f]{64})$/) ruim(); next }
-@@ -328,3 +335,3 @@
-   _rastro "$aberto"
--  # Sem FIM, o par que divide o gatilho ou o lancador espera. O par independente anda.
-+  # A lease do elo sem FIM segura o novo GO da mesma obra, inclusive com outro par.
-   mkdir -p "$O/red2"
-@@ -341,11 +348,13 @@
-   _passa
--  _espera_contador 2
--  _rastro "$aberto" "$(_par red2 inteira2)"
--  # Com o FIM e o alvo livre, o par distinto anda. O mesmo par, com o mesmo gatilho, nao repete.
-+  _rastro "$aberto"
-+  _igual contador 1 "$(_linhas "$C")"
-   : > "$A/ctl/inteira.libera"
-   fim=$(_evento FIM red inteira)
--  _rastro "$aberto" "$(_par red2 inteira2)" "$fim"
--  _plano red inteira
--  _passa
--  _rastro "$aberto" "$(_par red2 inteira2)" "$fim"
-+  _rastro "$aberto" "$fim"
-+  _passa
-+  _espera_contador 2
-+  _rastro "$aberto" "$fim" "$(_par red2 inteira2)"
-+  _plano red inteira
-+  _passa
-+  _rastro "$aberto" "$fim" "$(_par red2 inteira2)"
-   _quieto 2
-@@ -354,3 +363,3 @@
-   _espera_contador 3
--  _rastro "$aberto" "$(_par red2 inteira2)" "$fim" "$(_par red2 inteira)"
-+  _rastro "$aberto" "$fim" "$(_par red2 inteira2)" "$(_par red2 inteira)"
-   _quieto 3
-@@ -376,4 +385,4 @@
-   _passa
--  _espera_contador 1
--  _rastro "$(_evento RESERVADO red inteira)" "$(_par red2 inteira2)"
-+  _rastro "$(_evento RESERVADO red inteira)"
-+  _quieto 0
-   # Vencida e republicada, a reserva sem LANCADO nem SEM_GO continua sem prova de que o GO nao saiu.
-@@ -382,5 +391,6 @@
-   _passa
--  _rastro "$(_evento RESERVADO red inteira)" "$(_par red2 inteira2)"
--  _quieto 1
--  # SEM_GO: o titular responde que o executor nao subiu (a saida dele e um diretorio). So essa prova libera, aos 180 s.
-+  _rastro "$(_evento RESERVADO red inteira)"
-+  _quieto 0
-+  # Controle em outra fixture. SEM_GO comprova que o executor nao subiu.
-+  _arvore 5-sem-go
-   mkdir -p "$O/red3" "$A/logs/acorda/OBRA-SELO.inteira3.out"
-@@ -391,3 +401,3 @@
-   sem_go=$(_evento RESERVADO red3 inteira3; _evento SEM_GO red3 inteira3)
--  _rastro "$(_evento RESERVADO red inteira)" "$(_par red2 inteira2)" "$sem_go"
-+  _rastro "$sem_go"
-   rmdir "$A/logs/acorda/OBRA-SELO.inteira3.out"
-@@ -396,8 +406,8 @@
-   _passa
--  _rastro "$(_evento RESERVADO red inteira)" "$(_par red2 inteira2)" "$sem_go"
--  _quieto 1
-+  _rastro "$sem_go"
-+  _quieto 0
-   _envelhece inteira3 180
-   _passa
--  _espera_contador 2
--  _rastro "$(_evento RESERVADO red inteira)" "$(_par red2 inteira2)" "$sem_go" "$(_par red3 inteira3)"
-+  _espera_contador 1
-+  _rastro "$sem_go" "$(_par red3 inteira3)"
- )
-@@ -938,3 +948,5 @@
-   _orfao "$A/devolvido"
--  _igual "devolvido ($1)" "RC SEM COLHER OBRA-SELO $fica/r.rc $(date -r "$O/$fica/r.rc" +%H:%M) rc=$4" \
-+  local detalhe=''
-+  if [[ "$4" == 1 ]]; then detalhe=' (divergencia: motivo ausente)'; fi
-+  _igual "devolvido ($1)" "RC SEM COLHER OBRA-SELO $fica/r.rc $(date -r "$O/$fica/r.rc" +%H:%M) rc=$4$detalhe" \
-     "$(cat "$A/devolvido")"
-```
-
-## 17/12 13:38 · sessao b0421a8cd7e4 · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: verde 26 | proximo: Code conferir a matriz e os mutantes na copia | onde: bin/codex_runner_compara.py:38
-
-A matriz em sombra saiu com **26 iguais, 0 divergentes e 0 sem execução**. Cada um dos **26 mutantes** foi executado isoladamente no caso correspondente e produziu **0 iguais, 1 divergente e 0 sem execução**, com rc `1`. Uma entrada sem trechos reconhecíveis do wrapper produziu zero casos executados e rc `3`. A certificação fica com o Code e o Opus. [bin/codex_runner_compara.py:38](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner_compara.py:38) [bin/codex_runner_compara.py:288](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner_compara.py:288)
-
-| Decisão | Entrega |
-|---|---|
-| 1 | O runner valida CLI, origem, obrigatórias, papel e timeout. Ao alcançar a fatia seguinte, emite `FORA_ESCOPO`. Um `0` classificado sai com rc `3` e motivo `FALHA_OPERACIONAL`. [bin/codex_runner.py:90](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner.py:90) [bin/codex_runner.py:280](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner.py:280) |
-| 2 | O comparador passa o executor falso como argumento do runner. A chamada direta sem executor e estado preparado recusa com `FORA_ESCOPO`. [bin/codex_runner.py:296](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner.py:296) [bin/codex_runner_compara.py:178](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner_compara.py:178) |
-| 3 | O comparador recebe os dois caminhos e cria duas cópias independentes do mesmo estado inicial, com repositório local, logs, temporários e relógio fixo. O oráculo executa trechos Bash do wrapper com a resolução da ref, o prompt e o veredito de inventário fornecidos pela fixture. A execução integral do wrapper e das fases intercaladas fica [nao verificado]. [bin/codex_runner_compara.py:82](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner_compara.py:82) [bin/codex_runner_compara.py:146](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner_compara.py:146) [bin/codex_runner_compara.py:250](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner_compara.py:250) |
-| 4 | A comparação inclui rc, stderr, stdout, marcador, argv, stdin, contagem de execuções, presença e conteúdo dos arquivos e linhas de `limite.log`. A única normalização troca o prefixo de cada cópia por `<COPIA>`. [bin/codex_runner_compara.py:219](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner_compara.py:219) |
-| 5 | Divergência imprime caso, campo e os dois valores, com rc `1`. Caso sem execução ou matriz sem casos executados sai com rc `3`. [bin/codex_runner_compara.py:274](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner_compara.py:274) [bin/codex_runner_compara.py:309](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner_compara.py:309) |
-| 6 | Tetos, motivos, padrão de `LIMITE` e remapeamento vêm do texto recebido. As mensagens de diagnóstico e a montagem do argv foram traduzidas para Python e são comparadas com o Bash. [bin/codex_runner.py:21](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner.py:21) [bin/codex_runner.py:143](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner.py:143) [bin/codex_runner.py:192](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner.py:192) |
-| 7 | A primeira rodada teve duas divergências em `limite.log`. O wrapper transforma a quebra de linha da evidência em um espaço. O runner passou a preservar esse byte. [bin/codex_pergunta.sh:1150](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_pergunta.sh:1150) [bin/codex_runner.py:215](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner.py:215) | [nao verificado]
-
-### Mutantes RED
-
-Cada patch parte da mesma versão entregue de `bin/codex_runner.py`. Os nomes correspondem às entradas da matriz e podem ser selecionados com `--caso`. [bin/codex_runner_compara.py:38](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner_compara.py:38) [bin/codex_runner_compara.py:292](/home/ronald/wt-codex-esmeril-da-fabrica-132819/bin/codex_runner_compara.py:292)
-
-**`flag_sem_valor`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -98 +98 @@
--            raise Recusa(2, f"{flag} pede <{valores[flag]}>")
-+            break
-```
-
-**`obra_ausente`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -144 +144 @@
--    if not obra:
-+    if False:
-```
-
-**`papel_ausente`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -146 +146 @@
--    if papel not in regras.papeis:
-+    if papel and papel not in regras.papeis:
-```
-
-**`papel_desconhecido`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -146 +146 @@
--    if papel not in regras.papeis:
-+    if not papel:
-```
-
-**`ref_invalida`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -139 +139 @@
--    if not git(vivo, "rev-parse", "--verify", f"{ref}^{{commit}}"): [nao verificado]
-+    if False:
-```
-
-**`timeout_zero`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -157 +157 @@
--    if not re.fullmatch(r"[0-9]+", timeout) or timeout == "0" or zero_inicial:
-+    if not re.fullmatch(r"[0-9]+", timeout) or zero_inicial:
-```
-
-**`timeout_zero_inicial`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -157 +157 @@
--    if not re.fullmatch(r"[0-9]+", timeout) or timeout == "0" or zero_inicial:
-+    if not re.fullmatch(r"[0-9]+", timeout) or timeout == "0":
-```
-
-**`timeout_acima_teto`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -160 +160 @@
--    if pedido is None or pedido > teto:
-+    if pedido is None:
-```
-
-**`timeout_sete_digitos`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -160 +160 @@
--    if pedido is None or pedido > teto:
-+    if pedido is not None and pedido > teto:
-```
-
-**`ref_antes_obra`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -288,0 +289 @@
-+        timeout = configurar(regras, flags, obra, papel, env.get("CODEX_TIMEOUT"))
-@@ -290 +290,0 @@
--        timeout = configurar(regras, flags, obra, papel, env.get("CODEX_TIMEOUT"))
-```
-
-**`papel_antes_timeout`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -145,0 +146,4 @@
-+    timeout = override or "1"
-+    zero_inicial = timeout.startswith("0") and len(timeout) > 1
-+    if not re.fullmatch(r"[0-9]+", timeout) or timeout == "0" or zero_inicial:
-+        raise Recusa(2, f"CODEX_TIMEOUT tem de ser inteiro positivo de segundos (veio: '{timeout}')")
-@@ -156,3 +159,0 @@
--    zero_inicial = timeout.startswith("0") and len(timeout) > 1
--    if not re.fullmatch(r"[0-9]+", timeout) or timeout == "0" or zero_inicial:
--        raise Recusa(2, f"CODEX_TIMEOUT tem de ser inteiro positivo de segundos (veio: '{timeout}')")
-```
-
-**`flags_antes_timeout`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -149,3 +148,0 @@
--    if "--encadeia" in flags and (papel != "construtor" or "--construtor" not in flags):
--        raise Recusa(2, "--encadeia so existe no papel construtor com --construtor <wt> "
--                        f"(veio papel '{papel}'): rc 2, Codex nao chamado")
-@@ -158,0 +156,3 @@
-+    if "--encadeia" in flags and (papel != "construtor" or "--construtor" not in flags):
-+        raise Recusa(2, "--encadeia so existe no papel construtor com --construtor <wt> "
-+                        f"(veio papel '{papel}'): rc 2, Codex nao chamado")
-```
-
-**`construtor_sem_flag`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -182 +182 @@
--    elif "--construtor" not in flags:
-+    elif False:
-```
-
-**`rc_0`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -260 +260 @@
--    if rc not in regras.rc_ignora_limite:
-+    if rc not in regras.rc_ignora_limite - {0}:
-```
-
-**`rc_0_corte`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -306 +306 @@
--        raise Recusa(rc or 3, f"sombra: FORA_ESCOPO depois do classificador (rc classificado={rc})", motivo)
-+        raise Recusa(rc, f"sombra: FORA_ESCOPO depois do classificador (rc classificado={rc})", motivo)
-```
-
-**`rc_124`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -260 +260 @@
--    if rc not in regras.rc_ignora_limite:
-+    if rc not in regras.rc_ignora_limite - {124}:
-```
-
-**`rc_2`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -267 +267 @@
--    if papel == "construtor" and rc in regras.remapeia:
-+    if papel == "construtor" and rc in regras.remapeia - {2}:
-```
-
-**`rc_75`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -267 +267 @@
--    if papel == "construtor" and rc in regras.remapeia:
-+    if papel == "construtor" and rc in regras.remapeia - {75}:
-```
-
-**`rc_generico`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -272 +272 @@
--        return rc, regras.motivos_executor.get(str(rc), regras.motivos_executor["*"])
-+        return 1, regras.motivos_executor.get(str(rc), regras.motivos_executor["*"])
-```
-
-**`rc_3_bruto`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -272 +272 @@
--        return rc, regras.motivos_executor.get(str(rc), regras.motivos_executor["*"])
-+        return rc, None
-```
-
-**`limite_jsonl`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -217 +217 @@
--    sinais = grep(eventos + resultado.stderr, "-i", "-E", regras.padrao_limite)
-+    sinais = grep(resultado.stderr, "-i", "-E", regras.padrao_limite)
-```
-
-**`limite_stderr`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -217 +217 @@
--    sinais = grep(eventos + resultado.stderr, "-i", "-E", regras.padrao_limite)
-+    sinais = grep(eventos, "-i", "-E", regras.padrao_limite)
-```
-
-**`quota_so_resposta`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -261 +261 @@
--        msg = evidencia(regras, resultado)
-+        msg = evidencia(regras, Execucao(rc, resultado.jsonl, resultado.stderr + preparado.nova.read_bytes()))
-```
-
-**`falha_grava_limite`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -250,2 +250 @@
--            raise Recusa(3, "codex: limite.log nao gravado (a falha nao vira LIMITE) (rc 3)",
--                         regras.trilha) from None
-+            pass
-```
-
-**`inventario_antes_limite`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -258,2 +257,0 @@
--    if preparado.inventario_recusado:
--        raise Recusa(3, motivo=regras.inventario)
-```
-
-**`leitura_rc_75`**
-
-```diff
---- a/bin/codex_runner.py
-+++ b/bin/codex_runner.py
-@@ -267 +267 @@
--    if papel == "construtor" and rc in regras.remapeia:
-+    if rc in regras.remapeia:
-```
-
-_3790 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3792 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
