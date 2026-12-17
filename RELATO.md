@@ -1,3 +1,4 @@
+PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (contexto cheio 17/12 09:01; jobs destacados com rc em arquivo: PAR recorte_v6_22, COBPARC inteira_j18, O10-D inteira_j14b, O122 cadeia c5, WIZARD cadeia c5, BO-ROTULO-TERCEIRO-VOCABULARIO construtor_c1, FILA-LIVRE le_1712u, HJ-071 cadeia c2, UI-SETAS cadeia s6, LASTRO cadeia c1, DESLIGADO recorte_c19i, PREVISTO recorte_c11, ACORDA medida_k1 e prova_viva_k1, PILHA medida_dono; o proximo passo de cada uma esta no PROXIMO.md dela)
 DESENHO COBPARC-FUROS-LEITOR-PARCIAL: lei=juiz unico pergunta=o leitor de causas do fechamento passa a contar o dia de ausencia parcial pelo juiz unico do resto cobrado, como o leitor de furos ja faz, sem regra propria de tipo_dia? sim app/chamados/juizes.py:494, solta o merge? sim, so a juncao da main com a candidata ff1ed198d que tiver inteira verde e opus final APROVADO -- aval LIBERA-B3-COBPARC-V2-1712-0840
 RESPONDIDA por clear_auto (08:42): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (contexto cheio 17/12 08:40; jobs destacados com rc em arquivo: PAR reconfere_1 (verde abre sozinha o integrador_v6_22), UI-SETAS construtor_s6, HJ-071 construtor_c2, A4-HISTORICO-UMA-ESPERA DOSSIE, DESLIGADO recorte_c19i (teste K pronto em wt-desligado-k-0823), PREVISTO recorte_c11, O122 volta_c4b, WIZARD volta_c3, LASTRO recorte_c1, COBPARC inteira_j18, O10-D inteira_j14, ACORDA medida_k1 e prova_viva_k1, PILHA medida_dono; scripts novo.sh, marca.py, cadeia.sh e constr.sh em /tmp/claude-1001/s/725986489634/scratchpad; proximo passo no PROXIMO.md de cada obra)
 AVISO: DISCO-VIGIA / em 79%, volume do Postgres de prod em 79% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 78% antes, 78% depois; detalhe na secao Disco do ESTADO
@@ -8600,6 +8601,20 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 08:54 DESPACHO O10D-MASCARA-JUNTO-1712-0855: conferencia -> Codex
 - 08:54 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA construtor_c4/r.rc (08:52 rc=0): tres bloqueios curados e gravados em eb0fc6d37; sobrou um caso provado, folga a 29 dias no mes retrasado; c5 amplia a margem para 31 dias
 - 08:54 PUXADA WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA -> a mesma vaga: construtor_c5
+- 08:56 colhido FILA-LIVRE le_1712t/r.rc (08:56 rc=0): tres candidatas (rotulos de chamado em 3 telas, trilha do cancelamento de ferias, legenda da marcacao riscada); a ENTRADA-DE-OBRA item 2 pede quantas pessoas antes de abrir, sonda_1712t no ar na sombra
+- 08:57 colhido O10D-MASCARA-JUNTO-1712-0855 r.rc (08:56 rc=0): conferencia VERDE, nenhuma divergencia a corrigir; a candidata e o ensaio j14, so muda a prova que falta: inteira, selo do inventario, opus final com APROVA-DIFF
+- 08:57 colhido LASTRO-PARTE-2-FILA-OPUS recorte_c1/r.rc (08:56 rc=0): candidata verde, mutantes mortos, volta do meio no ar
+- 09:00 colhido PAR-PELO-TURNO integrador_v6_22/r.rc (08:57 rc=0)
+- 09:00 PAR-PELO-TURNO volta 22 commitada na copia (f7b7d8cc0): regen com uma lavra por competencia, TXT anterior pelo juiz K6, publicacao atomica, carimbo sem save inteiro; zero linha no motor. O rotulo volta17_retrato vinha da minha lista de testes, o modulo saiu na 21. Recorte contra a volta 20 no ar com 14 mutantes.
+- 09:00 colhido O122-ETAPA-2 construtor_c5/r.rc (08:57 rc=0)
+- 09:00 O122-ETAPA-2 c5 na copia (dcf42a09c): o cadastro de escala recusa dia da semana fora de 0 a 6 ou nao numerico; em prod, 0 de 407 tipos nessa condicao. Recorte (15 mutantes), volta, verificador e inteira encadeados.
+- 09:00 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA construtor_c5/r.rc (08:57 rc=0)
+- 09:00 WIZARD c5 na copia (ec22a8e30): a previa olha folga a ate 31 dias do mes. Recorte (14 mutantes), volta, verificador e inteira encadeados.
+- 09:00 colhido FILA-LIVRE sonda_1712t/r.rc (08:57 rc=0)
+- 09:00 DESPACHO FILA-LIVRE: a -> Codex construtor (rotulos de chamado) | b, c -> saida simples
+- 09:00 ENTRADA-DE-OBRA: marcacao riscada sem ato humano = 16 marcas, 9 pessoas, sem dinheiro: SAIDA-SIMPLES, lista ao DP. Foto errada do cancelamento de ferias = 0 trilhas: SAIDA-SIMPLES, fecha.
+- 09:00 PUXADA BO-ROTULO-TERCEIRO-VOCABULARIO -> vaga de construtor: 22.261 chamados em 90 dias, 689 pessoas leem nomes diferentes para o mesmo estado. DECIDIDO (tecnica): as telas usam a palavra do fio; no filtro do historico, Encerrado leva o estado ao lado.
+- 09:01 DESPACHO FILA-LIVRE: proximas obras de produto -> Codex leitura (le_1712u); das 3 vagas de construtor livres nenhuma tem obra com dossie pronto e sem trava (A4 espera HJ-071)
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -11326,6 +11341,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 08:59:53 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:04bd1687a0 (56 car., na trilha privada)
+
+**17/12 08:59:39 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:04bd1687a0 (56 car., na trilha privada)
 
 **17/12 08:46:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:106b04ef4e (248 car., na trilha privada)
 
