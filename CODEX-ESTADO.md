@@ -1,7 +1,79 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 22:11** · publicado em **16/12/2026 22:11** (UTC-3)
+> Ultima resposta processada: **16/12/2026 22:16** · publicado em **16/12/2026 22:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 22:16 · sessao 748c6eb2e522 · ORFAOS-DOS-CENSOS-DE-HOST · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 3 | proximo: restaurar a prova de retenção antes da recusa e do veredito | onde: app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:195
+
+**BLOQUEIA**
+
+- O168 perdeu a pré-condição nos dois testes. Antes da recusa e antes do veredito, prove que o pai está vivo, que o juiz o segura e que a recusa já foi trilhada. Hoje o primeiro teste só checa a trilha depois da recusa, e o segundo aceita um pai que já estivesse fechado antes do veredito. `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:195`, `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:209`
+
+**FILA**
+
+- A docstring do teste ainda promete “contador 1” e “contador 0”. `app/chamados/tests/test_o168_pai_com_conversa_no_gate.py:12`
+- A tabela de consulta ainda aponta para a função removida. A troca pedida está no relato. `app/docs/JUIZES.md:118`, `x_relatorio.md:22`
+- O censo da cópia marcou **0 órfãos sem dono**. O selo completo ainda reprovaria pelos dois falsos positivos do detector: `_vivas_entre` atribui o estado em memória e o restaura no `finally`. Base original e execução integral do selo [nao verificado]. `bin/esmeril_chamado_censo.py:191`, `bin/tests/test_esmeril_chamado_censo.sh:50`, `app/chamados/models.py:383`, `app/chamados/models.py:398`
+
+Na cópia, não encontrei chamador de produção nem import ou constante que tenha ficado órfão pela remoção. O comentário de K6 confere: a eleição usa a mesma disputa e o mesmo `data_evento`, e a guarda usa o dia do fato. `app/chamados/juizes.py:2847`, `app/chamados/services/validacao.py:207`, `app/chamados/services/validacao.py:224`, `app/chamados/services/materializacao.py:151`, `app/chamados/services/materializacao.py:907`
+
+**M1 pega a leitura real da irmã.** O inventário antecipado chama `metade_irma_do_intervalo`, e o teste registra se essa chamada ocorreu dentro do `atomic`. M2 ainda tira a reconferência, e as asserções de corrida, gravação do par e K6 seguem presentes. Execução dos mutantes com PostgreSQL [nao verificado]. `app/chamados/services/materializacao.py:2341`, `app/chamados/services/materializacao.py:2356`, `app/chamados/tests/test_e4c_f5_validacao_plantio.py:117`, `app/chamados/tests/test_e4c_f5_validacao_plantio.py:146`, `app/chamados/tests/test_e4c_f5_validacao_plantio.py:40`, `app/chamados/tests/test_e4c_f5_validacao_plantio.py:244`, `app/chamados/tests/test_bug_par_sem_banco.py:145`
+
+## 16/12 22:13 · sessao 8d3163c30808 · O10-D-PERMUTA-RECIPROCA · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 4 | proximo: cobrir ausência lançada após a permuta e corrigir a ordem da guarda | onde: app/ponto/portas/celula.py:1186
+
+**BLOQUEIA**
+
+1. **O `igual` contorna o aval V2.** Aplique a permuta, lance um atestado aprovado em um dos dias assumidos e repita com as mesmas cartas. O lançamento pode atualizar o carimbo da célula sem tocar origem, `trabalha`, DNA ou escala geradora. A repetição devolve `igual` antes de consultar a ausência, embora o aval mande recusar com colaborador, dia, tipo e status. `app/ponto/views.py:2638`, `app/ponto/signals.py:180`, `app/ponto/portas/celula.py:1778`, `app/ponto/portas/celula.py:1025`, `app/ponto/portas/celula.py:1186`, `x_aval_v2.txt:3`
+
+**Conferido**
+
+- **J4 nº 1.** A troca pública recusa `CartaPermuta` em qualquer lado, inclusive num par misto, antes de escrever ou agendar. A O10-B mantém o caminho de `Ausencia` e sua trilha. Na cópia, só a permuta passa `permuta_id` ao corpo interno. `app/ponto/portas/celula.py:799`, `app/ponto/portas/celula.py:823`, `app/ponto/portas/celula.py:897`, `app/ponto/portas/celula.py:1195`
+- **J4 nº 2.** As duas portas usam o mesmo comparador. A permuta acrescenta a checagem de edição posterior pela trilha. Uma repetição intacta dá `igual` sem escrita. Se só o template mudar, as linhas podem continuar intactas e a permuta voltar às guardas, como exige a comparação com o DNA atual. `app/ponto/portas/celula.py:644`, `app/ponto/portas/celula.py:726`, `app/ponto/portas/celula.py:1173`, `app/ponto/tests/test_o10d_permuta_reciproca.py:170`, `app/ponto/tests/test_o10d_permuta_reciproca.py:184`
+- **J4 nº 3.** Falha no INSERT ou na trilha recolhe o upload novo e preserva o caminho já referenciado no cenário testado. Se a exclusão falhar, o helper registra a falha e o erro original sobe. `app/ponto/portas/carta_permuta.py:21`, `app/ponto/services/ausencia.py:288`, `app/ponto/tests/test_carta_permuta.py:80`
+- **RED e selos.** O recorte registra as três mortes da j5 e M1–M10 nos testes das regras correspondentes. M6/M7 agora isolam os subcasos. A01 segue cobrando as travas no corpo movido, o selo SQL aceita `ORDER BY 1` e o comentário do rollback confere com 03/12. O recorte informa 1.136 testes, com 15 skips e 9 falhas esperadas. Vínculo da execução ao hash completo, isolamento e `makemigrations --check` [nao verificado]. `x_red.txt:1`, `x_red.txt:2`, `x_red.txt:8`, `app/ponto/tests/test_o10d_permuta_reciproca.py:361`, `app/ponto/tests/test_o10d_permuta_reciproca.py:478`, `app/ponto/tests/test_o10d_permuta_reciproca.py:643`, `app/ponto/tests/test_o10b_editar_dia_troca.py:316`
+
+**FILA**
+
+1. Rollback externo depois de `registrar` desfaz carta e trilha e deixa o arquivo. Chamador de produção [nao verificado]. `app/ponto/portas/carta_permuta.py:24`
+2. Sem cobrança viva, uma regeneração pode ler a célula ainda `gerada` e gravar depois da permuta sem reconferir a origem. Se os quatro campos comparados coincidirem, o `igual` ignora a reescrita. A reversão tem a proteção no `WHERE`. Ocorrência [nao verificado]. `app/ponto/portas/celula.py:267`, `app/ponto/portas/celula.py:346`, `app/ponto/portas/celula.py:1182`, `app/ponto/portas/celula.py:1325`
+3. O mutante P1 cobre o callback da troca. A chamada avulsa de `editar_dia` ficou sem essa cobrança. `app/colaboradores/tests/test_feriado_matriz_p1.py:70`, `app/colaboradores/tests/test_feriado_matriz_p1.py:205`, `app/ponto/portas/celula.py:770`
+4. O BACKLOG ainda diz `d1=d2 aceito` e omite o registro da tela como fatia 2. `app/docs/BACKLOG.md:2780`
+
+## 16/12 22:12 · sessao ca9ccbd76fef · ORDEM-VIVA-1212-1925 · leitura · origem=Code
+
+RESUMO: achado | proximo: retomar CUSTO item 2 na primeira vaga de sobra | onde: bin/disjuntor.py:558
+
+Confirmei o código da cópia e os pousos registrados. A ancestralidade dos commits no hash informado e o corpo dos merges estão [nao verificado]. [nao verificado]
+
+### JULGA-B3-INCREMENTAL — FECHA
+
+A trava da inteira deixou de segurar a obra. O pouso `6f2df8585` registrou deploy OK e tratou `Fatia2RegistroTest` como vermelho de base. O juiz já salva posição e resumo por JSONL de agente e reinicia do byte zero se a identidade, o tamanho ou o cursor invalidarem a retomada. A cura ficou na origem. O censo localizou 256 arquivos, 229 MB, e a entrega registrou PreToolUse de 2,80 s para 1,22 s. A construção está encerrada. Efeito pós-deploy e alcance em colabs ou dias [nao verificado]. app/docs/RELATO.md:877, :934, :1037, :1361; bin/disjuntor.py:881–966.
+
+### PIRAMIDE-DOS-JUIZES — ESPERA corte literal do Ronald para P1
+
+A trava mudou. A c7 expirou, mas a c19 fechou P0 com 1.031 faces da classe b, diferença zero e 124 fichas com dinheiro cobrindo 216 faces. `f2bee8bcc` registrou a leitura inicial. A cópia já tem cadastro de juízes e matriz estrutural. O programa ainda exige P1 para decidir as leis de camada e P2 para fechar desenho e matriz antes da construção. O mapa justifica manter a obra. Colabs, dias e dinheiro errado exportado [nao verificado]. A lacuna é o conteúdo das leis de camada, reservado ao corte literal do Ronald pela L-117. app/docs/RELATO.md:249, :964, :1073; app/core/juizes.py:190; app/core/contratos_estruturais.py:90; app/docs/PROMPTS.md:3602; app/docs/LEIS.md:140.
+
+### AVAL-CONFERIDO-NO-CENSO-0712-1345 — ESPERA a primeira negativa real da própria obra
+
+As travas de pouso foram superadas. A porta do laudo pousou em `cf96c8a8f`, a fatia A+B1 em `983d7c874` e a fatia 2 em `e53f6d4ed`. O código já julga o aval posterior à fotografia do pouso e lê o veredito do recibo pela primeira linha. A marca literal no corpo do merge está [nao verificado]. Para fechar, falta registrar a primeira negativa em produção de uma obra com aval exigível posterior ao marco, com arquivo e hora. O recibo da própria fatia entra na fotografia. Alcance em obras, colabs e dias [nao verificado]. A mensagem do wrapper pertence ao CUSTO item 4. app/docs/RELATO.md:1513, :1898, :2344, :6056; bin/disjuntor.py:3362–3385, :3589, :3774–3777; app/docs/PROMPTS.md:3642; .claude/skills/raias-e-pouso/SKILL.md:67–72.
+
+### CUSTO-DE-COORDENACAO-TURNOS-1012-0235 — ABRE JA item 2, na primeira vaga de sobra
+
+O pouso do AVAL-CONFERIDO liberou o item 2. O item 1 pousou em `cbb30a957` com `rito.py`, ainda sem prova de primeiro uso no registro. O item 3 ganhou dispensa da bateria por escopo em `e2132d093`, mas, quando a bateria entra, ainda percorre todos os selos. O item 4 tem entregas em cópia e o falso `PAREI censo` continua no wrapper, arquivo compartilhado com ACORDA-NA-PORTA-USO, primeira na ordem das ferramentas. A base medida foi 26.294 turnos do Code e 1.585 sessões Codex em sete dias, com cerca de 98 mil de contexto médio do construtor. Ganho posterior, colabs e dias [nao verificado]. app/docs/PROMPTS.md:3641, :3649, :3883; app/docs/RELATO.md:1521, :2344, :2882, :2895, :5065; app/docs/BACKLOG.md:2006, :3310; bin/suite_impacto.py:199–217; bin/suite_impacto_host.sh:5–22; bin/codex_pergunta.sh:669.
+
+**Censo fechado do item 2**
+
+- **Construtor e arquivos.** Opus em cópia própria, com opus final, mão única e `APROVA-DIFF`. Editar `bin/disjuntor.py` e `bin/tests/test_disjuntor.sh`. Esses dois caminhos ficam fora de `suite.sh`, `suite_impacto.py`, `suite_impacto_host.sh`, `volta_intermediaria.sh`, `esmeril_*_censo*` e dos sítios de produto da PAR citados na cópia. A lista integral da cópia de trabalho da PAR está [nao verificado]. CLAUDE.md:293–305; bin/codex_pergunta.sh:293–302; app/docs/PROMPTS.md:3641; app/docs/RELATO.md:5796, :5931, :5939.
+- **Leitores e escritores.** `medir_b1` lê metadados, JSONL, tokens e mtimes da cópia. `b1_do_agente` decide e escreve o estado e a trilha. O PreToolUse consome o veredito para negar ferramentas. O Stop lê `b1_disparados` e pede `TaskStop` para agentes sem entrega. O vínculo verificável entre agente e PID filho está [nao verificado]. bin/disjuntor.py:401, :558–635, :4251–4253; bin/hook_stop_fila1.py:1714–1718.
+- **Decisão vigente e RED.** A exceção já decidida é preservar o agente com filho vivo, na origem do B1. Reproduzir o7 com 30 min, tokens, nenhum arquivo novo e filho vivo do próprio agente. Na base, o B1 dispara. Com a cura, as ferramentas passam e o Stop omite `TaskStop` para esse agente. Controlar filho encerrado e filho de outro agente, casos em que o B1 continua disparando nas mesmas condições. app/docs/PROMPTS.md:3641; app/docs/RELATO.md:3051; bin/disjuntor.py:574–630; bin/tests/test_disjuntor.sh:250–309.
+
+### ACORDA-FATIA2-0612 — ESPERA a prova do PRONTO da própria obra
+
+Ronald resolveu o DESENHO pela RAIAS 3. `PROXIMO.md` e lançadores contam como colheita. A c8 pousou em `4f68724a8`, com quatro selos verdes e deploy OK. A cópia já publica a colheita na porta existente e usa `rc_sem_colher` para julgar se o próximo passo está armado, terminal ou travado com motivo nomeado. O RELATO tratou a construção como fechada. Há disparo registrado para UI-RESCISAO, mas o zero de `RC SEM PROXIMA` fora de lei, `!` e B3 exigido para esta fatia está [nao verificado]. Falta a medida de aceite na origem. Alcance em colabs ou dias [nao verificado]. app/docs/PROMPTS.md:3626; app/docs/RELATO.md:512, :715, :1226, :1237–1238, :1361; bin/colher_rc.py:137–168; bin/rc_sem_colher.py:547–573.
 
 ## 16/12 22:11 · sessao 63734a329ff3 · ACORDA-NA-PORTA-USO · verificador · origem=Code
 
@@ -546,143 +618,4 @@ RESUMO: bloqueia 3 | fila 3 | proximo: isolar a falha do aviso, limitar ao avuls
 
 Em sucesso, o aviso fica fora do chamado e do `LogAuditoria`. O comparador de toque lê a presença de `acoes` na auditoria, antes da cópia usada no toast. O Haiku fecha a trilha pelo `motivo` do JSON. `app/ponto/services/veredito_celula.py:524` `app/ponto/services/veredito_celula.py:532` `app/chamados/juizes.py:1513` `app/core/views_ia.py:887`
 
-## 16/12 21:29 · sessao 76b07f0ec429 · O10-D-PERMUTA-RECIPROCA · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 5 | proximo: fechar as guardas na origem e repetir o RED da revisao exata | onde: app/ponto/portas/celula.py:837
-
-**BLOQUEIO**
-
-1. `trocar_plantao` aceita duas `CartaPermuta` aprovadas com qualquer `permuta_id` preenchido. Pela chamada direta, um par de grupos diferentes pode editar duas células sem validar grupo, papel, contraparte ou as quatro células. A porta da permuta faz essas verificações, mas a porta da troca pode contorná-las. `app/ponto/portas/celula.py:834`, `app/ponto/portas/celula.py:864`, `app/ponto/portas/celula.py:1118`
-2. O `igual` da permuta pode esconder uma edição posterior. Se outra pessoa trocar o DNA mantendo `trabalha`, bastam `origem='editada'` e uma trilha histórica para devolver `igual`. Se o booleano mudar, a chamada volta às guardas. Na O10-B, `editar_dia` também compara DNA e vínculo. `app/ponto/portas/celula.py:718`, `app/ponto/portas/celula.py:1147`
-3. Um upload da carta pode ficar órfão se o `INSERT` ou a trilha falhar. `registrar` faz rollback no banco, mas não limpa o storage. A porta de `Ausencia` já trata essa falha. `app/ponto/portas/carta_permuta.py:9`, `app/ponto/models.py:942`, `app/ponto/services/ausencia.py:278`
-4. A asserção de trava da j3 exige `ORDER BY ...id ASC`. O arquivo disponível tem o blob da j4, que aceita `ORDER BY 1 ASC`. O verde anexado não certifica a j3 exata [nao verificado]. `app/ponto/tests/test_o10d_permuta_reciproca.py:436`
-
-**Conferido na origem**
-
-- Mesmo dia recusa com a frase do aval. Na validação para escrever, ausência viva barra qualquer das quatro células, inclusive a iniciada antes com fim em aberto e a parcial em minutos na data registrada. Rejeitada passa. A parcial noturna pertence à data de início. `app/ponto/portas/celula.py:1008`, `app/ponto/portas/celula.py:1103`, `app/ponto/turnos.py:2972`, `app/ponto/models.py:772`
-- A permuta relê a decisão sob trava. A ordem da lista é indiferente. PK duplicado ou carta de outro grupo recusa, e os avisos saem na ordem espera, documento, rejeição. `app/ponto/portas/celula.py:1110`, `app/ponto/portas/celula.py:1134`, `app/ponto/tests/test_o10d_permuta_reciproca.py:168`
-- A O10-B continua usando `Ausencia`. Contra a main, ganhou travas e passou a julgar e recalcular após o commit do par. Os caminhos isolados das duas trocas travam colaborador → carta → célula. `decidir()` só trava a carta e, isoladamente, não fecha ciclo. `app/ponto/portas/celula.py:789`, `app/ponto/portas/celula.py:842`, `app/ponto/portas/celula.py:897`, `app/ponto/portas/carta_permuta.py:41`
-- A porta é a única escrita explícita de `CartaPermuta` encontrada. Registrar e decidir só gravam documento e trilha. O efeito em jornada, célula e fechamento vem da troca aplicada. A decisão guarda autor, antes, depois e motivo no mesmo atomic. A troca guarda também o nome do arquivo, como a O10-B. A sombra mascara o campo e o texto da auditoria. `app/core/tests/test_censo_escritas.py:361`, `app/ponto/portas/carta_permuta.py:16`, `app/ponto/portas/carta_permuta.py:41`, `app/ponto/portas/celula.py:883`, `bin/sombra_regras_pessoais.py:64`, `bin/sombra_regras_pessoais.py:94`, `bin/sombra_regras_pessoais.py:148`
-
-**FILA**
-
-1. O BACKLOG ainda diz `d1=d2 aceito` e não registra a tela como fatia 2. `app/docs/BACKLOG.md:2780`
-2. Compor `decidir()` e permutar no mesmo atomic externo permite ciclo carta → colaborador contra colaborador → carta. `decidir()` exige autor com PK, sem checar papel de DP. Chamador de produção e concorrência real [nao verificado]. `app/ponto/portas/carta_permuta.py:27`, `app/ponto/portas/celula.py:1100`
-3. A consulta de competência não compartilha a trava de empresa do TXT. A exportação pode ocorrer entre a última checagem e o commit da troca. Ocorrência em produção [nao verificado]. `app/ponto/portas/celula.py:692`, `app/folha/views.py:135`, `app/folha/views.py:266`
-4. A 0081 tem um `CreateModel`, compatível por inspeção e reversível no esquema. A carta fica fora do ZIP de ausências. `makemigrations --check`, reversão executada, retenção após gravação bem-sucedida e isolamento em PostgreSQL [nao verificado]. `app/ponto/migrations/0081_cartapermuta.py:14`, `app/ponto/models.py:937`, `app/ponto/services/atestados_lote.py:135`, `app/tenants/test_isolamento.py:35`
-5. No recorte, M1–M5 atingem espera, dias cedido/assumido, espera de documento e anexo. M6/M7 atingem grupo e papel, mas o primeiro aceite deixa trilha e contamina subcasos seguintes. M8 sela a frase, M9 a redecisão e M10 a trilha. O P1 passou a cobrir o callback da troca e perdeu o alvo em `editar_dia` avulso. O comentário do rollback diz 21/11, enquanto o teste usa 03/12. RED na base literal [nao verificado]. `app/ponto/tests/test_o10d_permuta_reciproca.py:104`, `app/ponto/tests/test_o10d_permuta_reciproca.py:221`, `app/ponto/tests/test_o10d_permuta_reciproca.py:321`, `app/ponto/tests/test_o10d_permuta_reciproca.py:383`, `app/ponto/tests/test_o10d_permuta_reciproca.py:572`, `app/ponto/tests/test_carta_permuta.py:40`, `app/colaboradores/tests/test_feriado_matriz_p1.py:70`
-
-## 16/12 21:22 · sessao cbfccd9ea728 · COBPARC-FUROS-LEITOR-PARCIAL · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: medir e reduzir o recorte ao previsto lavrado | onde: app/folha/causas.py:49
-
-**1. O que separa os dias.** A ata já grava `minutos_previstos`. No intermitente convocado de x_2, a grade leva **360 previstos e 360 realizados** mesmo após a parcial trocar o rótulo para `ausencia`. Na folga comum de x_1, são **0 previstos e 210 realizados**. O leitor já entrega os dois valores, as lâmpadas posicionais `·I1/·I2` do intermitente, as marcas `I` da folga e o insumo `trabalha + ata`. O vínculo gerador e o `dna.tipo_ciclo` identificam o ciclo, sem registrar uma convocação formal. `app/escala/utils.py:1524,1716,1944,1969,2224` · `app/ponto/services/cartorio.py:749,773` · `app/escala/services/leitor_celula.py:179,549` · `app/ponto/management/commands/gerar_celulas.py:104` · `x_1_laudo_c12.md:5` · `x_2_laudo_c10.md:5`
-
-`eh_dia_trabalho` lê a célula e `dia_sem_trabalho` responde **sim** para ambas as parciais com `trabalha=False`. Até `ata.precedencia.era_dia_previsto` vem desse `False`. Nenhum desses juízes distingue os dois casos. A grade já faz a distinção operacional e a lavra em `minutos_previstos`. A razão histórica de uma ata sem esse campo fica [nao verificado]. `app/escala/models.py:1208,1233` · `app/chamados/juizes.py:520` · `app/ponto/precedencia.py:358,407` · `app/ponto/services/cartorio.py:2386` · `app/escala/utils.py:2224`
-
-**2. Portas de produção.** PWA e API chegam a `criar_ausencia`. O veto admite parcial em folga de template ou em dia intermitente sem previsão. Folga já lançada e sobreposição são vetadas, e a exigência de jornada é específica de `falta`. O DP aprova com ou sem período, e os sinais de ausência e batida chegam ao cartório. O app grava batidas que alimentam tanto o intermitente posicional quanto a folga trabalhada. A incidência das combinações na Juliani fica [nao verificado]. `app/ponto/views.py:2766,2838,2874` · `app/api/views.py:660,1777` · `app/ponto/services/ausencia.py:521,1069,1102` · `app/ponto/precedencia.py:430,461,510,536` · `app/ponto/signals.py:97,158,170` · `app/escala/utils.py:1689,1944,2215`
-
-O **Resolver** grava `is_intervalo` com hora quando materializa uma das duas pontas internas de uma grade de trabalho com quatro marcos. Ele recusa a folga já formada e a grade já rotulada `ausencia`. Há caminho de cadastro para uma célula antes prevista virar folga depois da gravação, por correção de âncora, preservando as batidas. Na relavra, a marca ganha lâmpada `I` se houver slot livre na régua de intervalo livre. A sequência completa de x_1 pela porta e sua ocorrência em produção ficam [nao verificado]. `app/ponto/urls.py:58` · `app/ponto/services/veredito_celula.py:399,448,489` · `app/ponto/registro_batida.py:223` · `app/colaboradores/services/vinculo.py:282` · `app/escala/signals.py:124` · `app/ponto/portas/celula.py:345` · `app/escala/utils.py:1498,1517,1969`
-
-**3. DECIDIDO PELA LEI 7b, L-061 e L-088: REDUZIR ESCOPO | contestável.** No diagnóstico mensal, substituir *casada + realizado* pela previsão positiva já lavrada para a parcial com `trabalha=False`. A c12 promove a folga de x_1 a previsto usando lâmpadas de intervalo. Excluir ambos e escrever `indeterminado` com o fato é honesto sobre a incerteza, mas subconta o intermitente de x_2 se `P` se apresenta como total previsto. No legado mostrado pelo diff, ambas as parciais já ficavam fora de `P`. Na folga isolada, trocar `sem_previsao_escala` **0/0** por `indeterminado` perde especificidade sem corrigir o placar. A equivalência exata do diff com `1379f63ee` fica [nao verificado]. `CLAUDE.md:175,218` · `app/docs/LEIS.md:97,122` · `app/folha/causas.py:49,60,70` · `x_7_diff_obra.txt:45` · `x_1_laudo_c12.md:5` · `x_2_laudo_c10.md:5`
-
-**4. Sonda.** `c_*` subdivide **a**, e `b_*` dá o cruzamento pedido para decidir o brief. `d` conta a flag gravada numa batida apurável e `d_I_lavrado` conta a lâmpada `I` com hora entregue pelo leitor. A sintaxe foi conferida. Execução Django e contagens [nao verificado]. `app/ponto/turnos.py:2682,3001,3036` · `app/escala/servico_jornada.py:15` · `app/escala/services/leitor_celula.py:179,489` · `app/ponto/models.py:30`
-
-```python
-from django.db import connection as _c; _c.set_schema('juliani')
-from datetime import date
-from itertools import groupby
-from operator import attrgetter
-import json
-
-from django.db import transaction
-from django.utils import timezone
-from chamados.juizes import ausencia_parcial_cobra_o_resto
-from escala.models import CelulaDia, TipoEscala
-from escala.services.leitor_celula import grade_da_celula
-from escala.servico_jornada import escala_vigente
-from ponto.catalogo.ausencias import parciais_vigentes
-from ponto.models import Ausencia
-from ponto.supra_juiz import _celulas_com_hora
-from ponto.turnos import batidas_apuraveis, cobre_parte_do_dia, dia_das_batidas
-
-ini, fim = date(2026, 7, 1), timezone.localdate()
-grupos = ("intermitente", "comum", "sem_vinculo")
-n = dict.fromkeys(("a", "a_lavrada", "b", "d", "d_I_lavrado"), 0)
-n.update({f"{k}_{g}": 0 for k in ("b", "c") for g in grupos})
-
-with transaction.atomic():
-    with _c.cursor() as cur:
-        cur.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
-    tipos = parciais_vigentes()
-    aprovadas = (Ausencia.objects.filter(data__range=(ini, fim), status="aprovada", tipo__in=tipos)
-                 .select_related("colaborador").order_by("colaborador_id"))
-    for _, linhas in groupby(aprovadas.iterator(chunk_size=500), attrgetter("colaborador_id")):
-        parciais = [a for a in linhas if cobre_parte_do_dia(a, parciais=tipos)]
-        if not parciais:
-            continue
-        colab = parciais[0].colaborador
-        datas = {a.data for a in parciais}
-        cels = {c.data: c for c in CelulaDia.objects.filter(
-            colaborador=colab, data__in=datas, trabalha=False
-        ).select_related("escala_geradora__tipo_escala")}
-        if not cels:
-            continue
-        mapa = dia_das_batidas(colab, min(cels), max(cels))
-        pks = [pk for pk, dia in mapa.items() if dia in cels]
-        batidos = {mapa[pk] for pk in pks}
-        intervalos = {mapa[pk] for pk in batidas_apuraveis(colab).filter(
-            pk__in=pks, is_intervalo=True
-        ).values_list("pk", flat=True)}
-        for data, cel in cels.items():
-            ec = escala_vigente(colab, data, celulas={(colab.pk, data): cel})
-            grupo = "sem_vinculo" if ec is None else (
-                "intermitente" if ec.tipo_escala.tipo_ciclo == TipoEscala.CICLO_INTERMITENTE else "comum"
-            )
-            dia, = grade_da_celula(colab, data, data, celulas={data: cel})["dias"]
-            n["a"] += 1
-            n["a_lavrada"] += ausencia_parcial_cobra_o_resto(dia)
-            n[f"c_{grupo}"] += 1
-            n["b"] += data in batidos
-            n[f"b_{grupo}"] += data in batidos
-            n["d"] += data in intervalos
-            n["d_I_lavrado"] += any(c.get("tipo") == "I" for c in _celulas_com_hora(dia["celulas"]))
-
-print(json.dumps(n, sort_keys=True))
-```
-
-**5. Brief da volta curta**
-
-**CENSO FECHADO** — célula e DNA vêm do gerador, o ajuste escreve a batida, a grade escreve previsão e cobertura, o cartório lavra e o leitor projeta. O único chamador mensal de `classificar_causa` grava `causa_espelho`, lida pela lista, pelo lote, pelo Retrato e pelo hash. A volta altera só `causas.py` e seus testes. `app/ponto/portas/celula.py:1038` · `app/ponto/services/veredito_celula.py:489` · `app/escala/utils.py:1310,2224` · `app/ponto/services/cartorio.py:773,2183` · `app/escala/services/leitor_celula.py:549` · `app/ponto/services/fechamento.py:1323,1413` · `app/ponto/services/fechamento_lista.py:126` · `app/templates/ponto/_fech_lote.html:8` · `app/folha/retrato_folha.py:416` · `app/ponto/portas/regen_exportada.py:56`
-
-**DECISÕES**
-
-1. **Ler a previsão lavrada.** RED pela grade, lavra e leitura. Intermitente de x_2 com parcial furada ao lado deve dar **P=2, F=1, O=1, `falta_real`**. Folga de x_1 no mesmo arranjo deve dar **P=1, F=1, O=1, `indeterminado`**. Folga isolada deve dar **0/0, `sem_previsao_escala`**. Mutante único volta à guarda de casada com realizado. `app/folha/causas.py:49,70,153,172` · `app/folha/tests/test_causas.py:811` · `x_1_laudo_c12.md:5`
-2. **Escrever o fato no aviso do misto indeterminado.** RED de x_1 com **“dia com parcial aprovada, 0 minuto previsto e 210 minutos realizados”**, mantendo **P=1, F=1, O=1**. Mutante único omite o fato da evidência. `app/folha/causas.py:175,177` · `app/templates/ponto/_fech_linha.html:31` · `x_1_laudo_c12.md:5`
-
-Se **`b_intermitente=0`**, sai do aceite a recuperação medida desse grupo e fica o RED do contrato lavrado. Se **`b_comum=0`**, fica o negativo de previsão e o aviso específico de x_1 sai do aceite em produção. Se **ambos forem zero**, fica só a decisão 1, com a parcial em dia previsto como alvo da obra. Zero mede a amostra, e a porta continua sendo a prova do caso. `CLAUDE.md:163,175,233` · `app/docs/BACKLOG.md:929` · `app/folha/tests/test_causas.py:811,833`
-
-## 16/12 21:15 · sessao 0903f3a590dd · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 6 | proximo: preservar a folga com batidas de intervalo no recorte de previstos | onde: app/folha/causas.py:49
-
-**BLOQUEIA**
-
-1. **A c11 transforma folga trabalhada em dia previsto.** Reproduzi em memória uma folga de escala com parcial aprovada, batidas 08h–12h e intervalo marcado 10h–10h30. A ata leva **zero previsto, 210 min realizados, duas marcas de intervalo e duas órfãs**. As marcas de intervalo satisfazem a guarda da c11. Com outra parcial furada, sai `falta_real`, **P=2/F=1/O=1**. Mantida a folga fora de P, sai `indeterminado`, **P=1/F=1/O=1**. Só com essa folga na janela, a c11 também troca o legado `sem_previsao_escala` 0/0 por `orfa_isolada` 1/0. A porta de ajuste grava `is_intervalo` e o montador aloca essas marcas mesmo em folga. Execução integrada [nao verificado]. `app/ponto/services/veredito_celula.py:448` · `app/ponto/services/veredito_celula.py:489` · `app/escala/utils.py:1944` · `app/escala/utils.py:1969` · `app/folha/causas.py:49` · `app/folha/causas.py:153`
-
-**Conferência**
-
-- As linhas (i)–(ix) estão na ordem. Quando a seleção fica vazia, causa, contagens e evidência seguem a base. A c11 cura o caso 02h–08h do laudo e a c12 cobre a entrada sem par. `app/folha/causas.py:54` · `app/folha/causas.py:156` · `x_diff_obra.txt:45` · `app/folha/tests/test_causas.py:811` · `app/folha/tests/test_causas.py:833`
-- `sem_celula` chega sem a chave e entra em A por curto-circuito. Todo dia com célula leva o insumo, inclusive com ata vazia. Se uma grade defeituosa gerar `KeyError`, o fechamento segue e grava `causa_espelho=None`. `app/escala/services/leitor_celula.py:517` · `app/escala/services/leitor_celula.py:559` · `app/folha/causas.py:133` · `app/ponto/services/fechamento.py:1323` · `app/ponto/services/fechamento.py:1413`
-- Lista e lote exibem causa e evidência. O Retrato usa a causa dos já retidos e mantém `dias_trocados` para o legado. Os contadores do JSON entram no hash e ficaram sem leitor funcional localizado. Minutos, valores, retenção e TXT usam entradas próprias. `app/ponto/services/fechamento_lista.py:126` · `app/templates/ponto/_fech_linha.html:29` · `app/templates/ponto/_fech_lote.html:8` · `app/folha/retrato_folha.py:279` · `app/folha/retrato_folha.py:1173` · `app/ponto/portas/regen_exportada.py:56` · `app/ponto/services/fechamento.py:1292` · `app/folha/export.py:838` · `app/folha/export.py:1093`
-
-**FILA**
-
-1. Exportada fora da guarda pode mudar JSON e hash, com trilha. `app/ponto/portas/regen_exportada.py:289`
-2. Órfã sem ata ou na borda da demissão pode ficar fora de O. `app/escala/services/leitor_celula.py:58` · `app/ponto/services/espelho.py:508`
-3. Ata antiga sem `minutos_realizados`. Produtor histórico [nao verificado]. `app/ponto/services/cartorio.py:773`
-4. O juiz ainda responde “sem trabalho” para intermitente trabalhado com `trabalha=False`. A c11 contorna a resposta no mensal. `app/chamados/juizes.py:520` · `app/folha/causas.py:49`
-5. O comentário promete chaves iguais, embora `pendente` seja condicional. O ramo `P` vazio repete uma condição que a entrada já exclui. `app/escala/services/leitor_celula.py:203` · `app/escala/services/leitor_celula.py:212` · `app/folha/causas.py:54` · `app/folha/causas.py:156`
-6. O anexo registra 214 verdes e os quatro mutantes c10/c11 falhando nos testes esperados. (ix) segue sem mutante direto. O `c8_2` acusa casos com O=0, nos quais só omitir O não altera o resultado. A mutação literal caiu em memória no caso com O=1. As expectativas antigas conferidas foram preservadas. Patches antigos completos, suíte integrada, commits e recuperação em produção [nao verificado]. `x_red.txt:1` · `x_red_c11.txt:19` · `app/folha/tests/test_causas.py:49` · `app/folha/tests/test_causas.py:134` · `app/folha/tests/test_causas.py:146`
-
-_3414 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3417 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
