@@ -1,7 +1,180 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 16:41** · publicado em **17/12/2026 16:41** (UTC-3)
+> Ultima resposta processada: **17/12/2026 16:42** · publicado em **17/12/2026 16:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 16:42 · sessao 9e32f14aa120 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: LACUNA no desconto por duração em jornada interrompida | proximo: medir as duas leituras nas comps 09, 10 e 11 e levar os deltas ao corte | onde: app/docs/LEIS.md:82
+
+## 1. O que a lei escrita decide
+
+**LACUNA.** A L-032 manda retirar o intervalo cadastrado da jornada. Falta a regra que diz quanto dessa duração pertence ao dia interrompido quando o cadastro fornece minutos sem posição e o trabalho fica abaixo da jornada prevista. A c54 escolhe consumir a duração até o limite dos minutos disponíveis, sem testar a faixa do trabalho efetivo. [app/docs/LEIS.md:82] [app/ponto/motor_calculo_v2.py:2117] [app/ponto/motor_calculo_v2.py:2132]
+
+| Candidata | O que responde |
+|---|---|
+| **L-032** | “O intervalo CADASTRADO sempre sai da jornada” sustenta a leitura **(a)** se a duração nominal for atribuída inteira ao dia interrompido. A linha manda retirar o intervalo, mas deixa essa atribuição em aberto. A decisão O62 reconhece a duração sem inventar horário e resolve o que o leitor declara. [app/docs/LEIS.md:82] [app/docs/PROMPTS.md:2808] [app/ponto/juiz_batida.py:454] |
+| **L-031 e complemento** | Com `False`, o intervalo sem batida é pré-assinalado, sem indenização. Com pausa batida a menor, o complemento manda indenizar o déficit nas duas flags. Ambas tratam da indenização. A variante SDF trata da parcela fixa. Nenhuma quantifica o desconto por duração no dia interrompido. [app/docs/LEIS.md:79] [app/docs/LEIS.md:80] [app/docs/LEIS.md:81] |
+| **CLT art. 71, conforme a cópia** | O piso é `0` até 240 min, `15` acima de 240 até 360 e `60` acima de 360. O § 4º trata da supressão. O piso permite formular o gatilho de **(b)**, mas deixa em aberto se a duração contratual deve ser debitada inteira quando o piso é menor. O caso 14 resolve **quanto é devido** no par efetivo de 540 min. [app/escala/models.py:6] [app/docs/LEIS.md:80] [app/docs/BACKLOG.md:2901] |
+| **CLT art. 74 § 2º, conforme a cópia** | Dá fundamento à pré-assinalação. A referência da L-032 trata da anotação e do reconhecimento da pausa, sem fórmula para valorar uma duração sem horário em dia interrompido. [app/docs/LEIS.md:82] [app/docs/LEIS.md:616] |
+| **Avais citados no x_3** | O caso 12 resolve `I=0` com pré-assinalação válida. O caso 15, acolhido pela L-131, resolve onde lançar a indenização já apurada. O corte mais recente delimita a obra e manda medir a comp. 11. Os exemplos de duração do x_3 usam jornada longa. O literal avulso de `x_1_aval.txt` está [nao verificado]. [app/docs/PROMPTS.md:3756] [app/docs/PROMPTS.md:3783] [app/docs/LEIS.md:154] [app/docs/CORTES.md:689] [app/ponto/tests/test_intervalo_pre_assinalado.py:66] |
+
+Em **(b)**, leio “só quando exige” como **gatilho**. Acima de 240 min, o gatilho permite debitar os 60 cadastrados. Limitar o débito a 15 min nessa faixa seria uma terceira decisão, sem texto localizado. A trava histórica de `>360` também dá uma resposta diferente de **(b)**. [app/escala/models.py:16] [app/docs/LEIS.md:82] [app/ponto/tests/test_o280_bateria_da_lei.py:3674]
+
+| Opção | B-I27c, 150 min brutos | I26-A3, 300 min brutos | F2, 360 min brutos |
+|---|---:|---:|---:|
+| **(a)** Duração inteira, limitada ao trabalho disponível | débito 60, **90** trabalhados | débito 60, **240** trabalhados | débito 60, **300** trabalhados |
+| **(b)** Duração inteira só se o art. 71 exigir pausa | débito 0, **150** trabalhados | débito 60, **240** trabalhados | débito 60, **300** trabalhados |
+| **Custo de (a) frente a (b)** | **60 min** | **0 min** | **0 min** |
+
+Os três insumos estão nas fixtures. Se o corte escolher **limitar ao piso**, I26-A3 fica em **285** e F2 em **345**. Se escolher a trava histórica de `>360`, ficam em **300** e **360**. Para janela com horário, vale a interseção. Uma janela que o par não alcança custa **0 min** na c54. [app/ponto/tests/test_o280_bateria_da_lei.py:4286] [app/ponto/tests/test_o280_bateria_da_lei.py:5715] [app/ponto/tests/test_o280_bateria_da_lei.py:3680] [app/escala/models.py:16] [app/ponto/motor_calculo_v2.py:2128]
+
+## 2. Vermelhos de x_1
+
+`T` é trabalho, `D` é desconto, `I` é indenização e `HE` é hora extra, em minutos. Nas fixtures B6, PL, D12F e N12S, a duração é omitida na criação. O modelo fornece `60` por padrão, o `save()` deriva o modo a partir dos horários e o leitor entrega o resultado como `duracao declarada`. Assim, o título “sem intervalo” ou “sem janela” pode descrever uma fixture que chega ao motor com 60 min. Se a premissa do teste é **cadastro de zero pausa**, o controle precisa declarar zero para provar essa premissa. [app/ponto/tests/test_o280_bateria_da_lei.py:1182] [app/ponto/tests/test_o280_bateria_da_lei.py:1197] [app/ponto/tests/test_o280_bateria_da_lei.py:1243] [app/escala/models.py:109] [app/escala/models.py:241] [app/escala/models.py:920] [app/ponto/juiz_batida.py:144] [nao verificado]
+
+**Duração sem horário.** Os valores abaixo são os de x_1 e a leitura das fixtures da cópia. Só B-I27c muda entre **(a)** e **(b)**. F2 e I26-A3 também mudariam se o corte limitasse o desconto ao piso ou restaurasse o gatilho histórico. [app/ponto/motor_calculo_v2.py:2117] [app/escala/models.py:16]
+
+| Teste ou subcaso | Valor e motivo | [nao verificado]
+|---|---|
+| F2, `V3Familia1Test` | **T 300, I 0** em (a)/(b). T 360 era a expectativa do gatilho antigo. [app/ponto/tests/test_o280_bateria_da_lei.py:3669] |
+| F2, `V3Familia4Test` | **T 300** em (a)/(b). Noturno de relógio/legal **300/342,86**. A diferença é o mesmo débito da B6. [app/ponto/tests/test_o280_bateria_da_lei.py:4397] |
+| B-I27c | **T 90 em (a), 150 em (b)**, atraso e antecipada **0**. Com zero pausa cadastrado, T 150 nas duas leituras. [app/ponto/tests/test_o280_bateria_da_lei.py:4277] [app/ponto/tests/test_o280_bateria_da_lei.py:1182] |
+| B-I27f, entrada 07:00 | **T 1.380**, atraso **0**, em (a)/(b). T 1.440 é a expectativa de presença integral da fixture PL. [app/ponto/tests/test_o280_bateria_da_lei.py:1197] [app/ponto/tests/test_o280_bateria_da_lei.py:4327] |
+| B-I27f, entrada 07:30 | **T 1.350**, atraso **30**, em (a)/(b). T 1.410 é a expectativa de presença integral. [app/ponto/tests/test_o280_bateria_da_lei.py:4333] |
+| I26-A1 | **T 620**, atraso **40**, em (a)/(b). T 680 era a expectativa sem débito da D12F. [app/ponto/tests/test_o280_bateria_da_lei.py:5688] |
+| I26-A3 | **T 240**, atraso **0**, em (a)/(b). T 300 exige leitura diferente do débito ou cadastro explícito de zero. [app/ponto/tests/test_o280_bateria_da_lei.py:5702] |
+| I26-A4 | **T 540**, antecipada **120**, em (a)/(b). T 600 era a expectativa sem débito da D12F. [app/ponto/tests/test_o280_bateria_da_lei.py:5724] |
+| I26-A6 | **T 670, HE 0**, em (a)/(b). T 730 era o controle de **10** min acima do previsto cheio. [app/ponto/tests/test_o280_bateria_da_lei.py:5743] |
+| I26-A7 | **T 671, HE 0**, em (a)/(b). O antigo **731/11** exercitava a fronteira de HE com pausa zero. [app/ponto/tests/test_o280_bateria_da_lei.py:5755] |
+| I26-F1 | **T 645**, atraso **15**, em (a)/(b). T 705 era a expectativa sem débito da N12S. [app/ponto/tests/test_o280_bateria_da_lei.py:5917] |
+| I26-F2 | **T 630**, antecipada **30**, em (a)/(b). T 690 era a expectativa sem débito da N12S. [app/ponto/tests/test_o280_bateria_da_lei.py:5924] |
+| I26-F3 | **T 636**, atraso/antecipada **12/12**, em (a)/(b). T 696 era a expectativa sem débito da N12S. [app/ponto/tests/test_o280_bateria_da_lei.py:5931] |
+| B-I28 | **T 675, I 0**, em (a)/(b). O gabarito anterior **735/60** usava a N12S e esperava HE 11. O x_1 elide a HE atual [nao verificado]. [app/ponto/tests/test_o280_bateria_da_lei.py:1247] [app/ponto/tests/test_o280_bateria_da_lei.py:5245] |
+
+**Janela posicionada.** Aqui os vermelhos de trabalho ou indenização cobram a expectativa antiga. A L-032 retira a interseção e a L-031 dá `I=0` para a pré-assinalação com flag `False`. Em D1, E2 e E5, o trabalho líquido também muda o teto da L-093. [app/docs/LEIS.md:79] [app/docs/LEIS.md:82] [app/docs/LEIS.md:113] [app/ponto/motor_calculo_v2.py:2128]
+
+| Teste ou subcaso | Valor e motivo | [nao verificado]
+|---|---|
+| A6, `V3Familia2Test` | **T/D/I/HE 960/60/0/300**, janela D12 dentro do par entregue. O debate sobre fechar o par de 17 h é anterior a essa conta. [app/ponto/tests/test_o280_bateria_da_lei.py:3937] [app/ponto/tests/test_o280_bateria_da_lei.py:497] |
+| A6b, `V3Familia2Test` | **780/60/0/300**, janela COM dentro do par. [app/ponto/tests/test_o280_bateria_da_lei.py:3943] |
+| F7e | **T/D/I/HE 570/60/0/90**. O par longo cruza 12–13 e o pareador entrega dois turnos. [app/ponto/tests/test_o280_bateria_da_lei.py:1162] [app/ponto/tests/test_o280_bateria_da_lei.py:3859] |
+| A10 | **T 660, HE 0**. A fixture entrega o vínculo COM ao motor diretamente, mesmo com previsto zero para o dia. O vermelho mede o desconto na janela 12–13 nesse caminho. [app/ponto/tests/test_o280_bateria_da_lei.py:3960] [app/ponto/tests/test_o280_bateria_da_lei.py:1279] |
+| F7f | **T 600**, noturno de relógio/legal **330/377,14**. A janela 01–02 está no primeiro par. [app/ponto/tests/test_o280_bateria_da_lei.py:1171] [app/ponto/tests/test_o280_bateria_da_lei.py:4491] |
+| F9c | **T 240, D 60, I 0**, atraso e antecipada **0**. O par de 300 cruza 12–13. [app/ponto/tests/test_o280_bateria_da_lei.py:4100] [app/ponto/tests/test_o280_bateria_da_lei.py:1167] |
+| A9 | **T 840, CxR 0** na caracterização. O desconto explica os 60 min do vermelho. O problema preexistente da batida no futuro está documentado no teste. [app/ponto/tests/test_o280_bateria_da_lei.py:4867] | [nao verificado]
+| A6, `V3AbsurdoTest` | **T/D/I/HE 960/60/0/300** no mesmo par D12. [app/ponto/tests/test_o280_bateria_da_lei.py:4759] |
+| A6b, `V3AbsurdoTest` | **780/60/0/300** no mesmo par COM. [app/ponto/tests/test_o280_bateria_da_lei.py:4762] |
+| A7, `V3AbsurdoTest` | **T 1.500** para o par entregue de 1.560 min, com janela D12. [app/ponto/tests/test_o280_bateria_da_lei.py:4765] [app/ponto/tests/test_o280_bateria_da_lei.py:1167] |
+| A15, `V3AbsurdoTest` | **T 1.379** para o par entregue de 1.439 min, com janela D12. [app/ponto/tests/test_o280_bateria_da_lei.py:4784] [app/ponto/tests/test_o280_bateria_da_lei.py:1167] |
+| F10e | **T 600, HE100 de feriado 0**. A janela 01–02 sai do primeiro par e a cauda continua atribuída pelo dia da jornada, L-085. [app/ponto/tests/test_o280_bateria_da_lei.py:4581] [app/docs/LEIS.md:119] |
+| I26-D1 | **T 366, atraso 294**. A janela 12–13 cabe a partir do `hii` e o teto passa a `660 − 366`. [app/ponto/tests/test_o280_bateria_da_lei.py:5826] [app/docs/LEIS.md:113] |
+| I26-E2 | **T 570, atraso 90**. A janela cabe e o teto passa a `660 − 570`. [app/ponto/tests/test_o280_bateria_da_lei.py:5882] [app/docs/LEIS.md:113] |
+| I26-E5 | **T 480, atraso 180**. A janela cabe e o teto passa a `660 − 480`. [app/ponto/tests/test_o280_bateria_da_lei.py:5910] [app/docs/LEIS.md:113] |
+| B-B27 | **18 ordens em T 540, seis em T 300**. O grupo antigo de quatro em T 600 cai para 540 quando a janela 12–13 cabe no par sobrevivente. O defeito de ordem já está descrito no teste. [app/ponto/tests/test_o280_bateria_da_lei.py:5284] [app/ponto/tests/test_o280_bateria_da_lei.py:5343] | [nao verificado]
+| B-P4b | **T 660, D 60** para o único turno que deve contribuir. O débito da janela é compatível com a asserção que elimina a cópia do par. [app/ponto/tests/test_o280_bateria_da_lei.py:5389] |
+| B17, incluindo a soma das duas comps | **T 660, I 0**, com total **660** entre as duas competências. A L-085/L-090 continua exigindo a atribuição inteira da jornada ao recorte de início. [app/ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:252] [app/docs/LEIS.md:119] [app/docs/LEIS.md:125] |
+| B21, incluindo a soma com abono | **T 660, I 0, abono 0**, total **660**. A janela é a mesma de B17 e o cancelamento do abono continua sendo a asserção própria. [app/ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:276] [app/ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:305] |
+| B19 | **T 660, I 0**. O par 23:59:59–11:59:59 alcança 01–02 mesmo com a recusa de pontualidade pela L-084. [app/ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:200] [app/ponto/tests/test_o280_bateria_da_lei.py:1171] |
+| B22 | **T 660, I 0, um aberto**. A fixture entrega um trecho 19–07 e uma E solta. A diferença de x_1 é de 60 min, compatível com um débito da janela 01–02. [app/ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:209] [app/ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:231] |
+| B32 | **FT 660**, uma folga trabalhada. A janela 01–02 cabe no par da folga. [app/ponto/tests/test_o287_leg2_absurdos_do_esmeril.py:222] [app/ponto/tests/test_o280_bateria_da_lei.py:1171] |
+
+## 3. Os outros três vermelhos
+
+| Teste | Diagnóstico | [nao verificado]
+|---|---|
+| `RevisarParRelampagoTest` | **Defeito da cura no controle de integração.** A fixture c54 posiciona a pausa em 02–03 para deixar fora o par 23:58–00:02, mas esse cadastro também é usado pelo juiz que autoriza os verbos da lista. O teste exige dois botões antes do POST e um depois. Um botão já no primeiro GET viola esse controle. Qual sinal perdeu o verbo e por qual guarda específica [nao verificado]. [app/ponto/tests/test_revisar_par_relampago.py:47] [app/ponto/tests/test_revisar_par_relampago.py:72] [app/ponto/tests/test_revisar_par_relampago.py:226] [app/ponto/services/par_relampago_na_lista.py:318] | [nao verificado]
+| `FuroSoIntervaloNaoRetemTest` | **Expectativa antiga da carga de `intervalo`.** O teste exige que só essa chave seja diferente com e sem `TipoEscala`. O leitor agora encontra a janela no DNA nas duas chamadas. A classificação L-033 lê papéis, aberto, desalinhado e desconhecido. A consulta adicional ao tipo quando o DNA carimba um ID é um caminho real da nova leitura. Falha da classificação no x_1 [nao verificado]. [app/folha/tests/test_furo_so_intervalo_nao_retem.py:184] [app/folha/tests/test_furo_so_intervalo_nao_retem.py:201] [app/ponto/juiz_batida.py:176] [app/folha/export.py:1283] | [nao verificado]
+| `AtaLegadaTest` | **Expectativa antiga nos campos de cadastro.** O teste passa `tipo_escala=None`, mas o DNA declara 12–13. Isso dá **60, janela declarada**. As asserções de pontas ausentes, quatro estados desconhecidos e lista de pausas batidas vazia expressam a proteção da ata legada. O vermelho transcrito é na última asserção, a de minutos e fonte cadastrados. [app/ponto/tests/test_ata_legada_sem_acesa.py:12] [app/ponto/tests/test_ata_legada_sem_acesa.py:23] [app/ponto/juiz_batida.py:187] [app/ponto/juiz_batida.py:430] | [nao verificado]
+
+## 4. R3 pode debitar a mesma duração duas vezes?
+
+**Sim, o caminho permite.** O laço mensal monta um saldo por dia e distribui esse saldo entre os pares fechados. Depois de cada par, limpa `_intervalo_preparado`. A segunda rota monta os trechos do dia aberto e chama `calcular_periodo` para cada um. Sua guarda pula a entrada já paga e o trecho invertido. Um trecho com outra entrada passa por `_aplicar_intervalo` sem medida preparada, que cria um cálculo de jornada com **um único par e um saldo novo**. O líquido desse trecho é somado ao crédito do aberto. [app/ponto/motor_calculo_v2.py:2840] [app/ponto/motor_calculo_v2.py:2853] [app/ponto/motor_calculo_v2.py:2930] [app/ponto/motor_calculo_v2.py:2956] [app/ponto/motor_calculo_v2.py:2156] [app/ponto/motor_calculo_v2.py:3174]
+
+Isso permite, por exemplo, **60 min no laço mensal + 60 min no trecho R3** se ambos tiverem pelo menos 60 min disponíveis, entradas distintas, a mesma duração lida, flag `False` e nenhuma pausa entregue a cada conta. O ramo posicional chega à chamada com `intervalos=()` mesmo quando identificou um vão pela L-115. O teste do caso 2 fornece a forma «par fechado mais cauda posicional», com **janela fixa**. A reprodução com duração e a incidência em produção estão [nao verificado]. [app/ponto/motor_calculo_v2.py:2117] [app/ponto/motor_calculo_v2.py:2132] [app/ponto/motor_calculo_v2.py:2940] [app/ponto/tests/test_bob_dia_pago_se_contradiz.py:157] [nao verificado]
+
+## 5. Sonda de leitura na sombra
+
+O x_4 mediu `b_desconto_pre` em **608/143/33.626,02**, **639/153/35.867,19** e **703/171/40.863,64** — jornadas, colaboradores e minutos nas comps. 09, 10 e 11. Esse balde agrega pré-assinalações e o x_5 aplica a hipótese de duração inteira. O subconjunto de duração sem posição com trabalho de até 360 min está **[nao verificado]**. [x_4_medida.txt:3] [x_4_medida.txt:4] [x_4_medida.txt:5] [app/ponto/motor_calculo_v2.py:2117]
+
+A sonda usa o universo da competência, roda um PK por chamada pela porta real e observa os insumos e débitos do motor. Usa como corte a **soma das janelas efetivas antes do débito**, com as duas faixas do art. 71 e os minutos das opções (a) e (b). Jornadas com pausa marcada abaixo do piso aparecem em classe própria. O código vai pela entrada padrão de `python -B`, a partir de `app/`, no ambiente leitor da sombra. Desativei em memória a criação do diretório de logs e a configuração dos handlers de arquivo herdados. Execução na sombra e hash Git da cópia **[nao verificado]**. [app/ponto/services/fechamento.py:505] [app/ponto/services/fechamento.py:627] [app/ponto/services/fechamento.py:965] [app/ponto/motor_calculo_v2.py:2182] [app/ponto/turnos.py:532] [app/config/settings/sombra.py:47] [app/config/settings/saas.py:118]
+
+```python
+import json
+import logging
+import os
+import sys
+from collections import Counter, defaultdict
+from contextlib import ExitStack
+from unittest.mock import patch
+
+sys.dont_write_bytecode = True
+os.environ["DJANGO_SETTINGS_MODULE"] = "config.settings.sombra"
+os.environ["PGOPTIONS"] = "-c default_transaction_read_only=on"
+logging.disable(logging.CRITICAL)
+
+ANO = 2026
+MESES = (9, 10, 11)
+EMPRESAS = (2, 3, 4)
+EPS = 1e-7
+
+
+def observar_apuracao(destino, apurar, turnos, localizar):
+    # app/ponto/services/fechamento.py:342,413
+    # app/ponto/motor_calculo_v2.py:2853,2932,2959
+    def observar(colab, ini, fim, batidas, escalas, celulas, montar_motor, **kw):
+        normais, creditos = {}, defaultdict(list)
+        borda, em_periodo = (None, False), False
+        borda_real = turnos._borda_posicional
+
+        def ler_borda(do_dia):
+            nonlocal borda
+            resposta = borda_real(do_dia)
+            if not em_periodo:
+                borda = (do_dia[0].data_turno if do_dia else None, resposta is not None)
+            return resposta
+
+        with ExitStack() as pilha:
+            pilha.enter_context(patch.object(turnos, "_borda_posicional", ler_borda))
+
+            def montar(*args, **kwargs):
+                motor = montar_motor(*args, **kwargs)
+                valorar = motor._intervalos_da_jornada
+                cadastrar = motor._cadastro_intervalo_da_jornada
+                calcular = motor.calcular_periodo
+                reguas = {}
+                ultima = None
+
+                def medir(dia, pares, reconhecidos, escala, vinculo):
+                    nonlocal ultima
+                    regua = None
+
+                    def ler(*args, **kwargs):
+                        nonlocal regua
+                        regua = cadastrar(*args, **kwargs)
+                        return regua
+
+                    with patch.object(motor, "_cadastro_intervalo_da_jornada", ler):
+                        medidas = valorar(dia, pares, reconhecidos, escala, vinculo)
+
+                    # Mesmo reconhecimento do motor, antes do recorte e do débito.
+                    # app/ponto/motor_calculo_v2.py:2111
+                    tem_pausa = any(intervalos for _, _, _, intervalos in pares)
+                    tem_pausa |= any(
+                        (localizar(a[1]), localizar(b[0])) in reconhecidos
+                        and a[1] < b[0]
+                        for a, b in zip(pares, pares[1:])
+                    )
+                    ultima = (regua[:2] + (regua[3],), tem_pausa)
+                    for medida in medidas:
+                        reguas[id(medida)] = ultima
+                    return medidas
+
+                def periodo(entrada, saida, intervalos=(), **kwargs):
+                    nonlocal em_periodo, ultima
+                    preparado = 
+
+[truncado em 20000 de 29176 caracteres]
 
 ## 17/12 16:41 · sessao ce247d0b8dcc · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
 
@@ -2145,29 +2318,4 @@ diff --git a/app/escala/views.py b/app/escala/views.py
  
 ```
 
-## 17/12 15:47 · sessao e257558a86b8 · BO-[nome]-DESTRAVA · construtor · origem=Code
-
-RESUMO: achado | proximo: conferir o diff | onde: app/folha/tests/test_raiz_disputa_col476.py:128
-
-O diff contém só o teste do col476. O dublê `Carga` agora devolve o resultado de `dias_trancados([(colab, dia)])`. O teste também exige que a lavra grave `folga_do_mes`, de modo que falhe se o juiz indicar que o dia está trancado. [test_raiz_disputa_col476.py:128](/home/ronald/wt-codex-bo-deise-destrava-154306/app/folha/tests/test_raiz_disputa_col476.py:128) [Assertiva da orientação](/home/ronald/wt-codex-bo-deise-destrava-154306/app/folha/tests/test_raiz_disputa_col476.py:146) [nao verificado]
-
-**Censo dos dublês**
-
-| Dublê | Alcança `dia_trancado`? |
-|---|---|
-| `folha/tests/test_raiz_disputa_col476.py:123` | Sim. É o dublê corrigido, entregue pela relavra em `chamados/tests/test_raiz_disputa_acervo.py:122`. |
-| `folha/tests/test_bo_deise_destrava.py:153` | Sim. Já responde pelo conjunto de dias trancados. Os cenários de tranca e competência entregue estão em `:302` e `:308`. |
-| `folha/tests/test_haiku_fora_da_folha.py:157` | Não. O dublê vai direto a `_fio_do_dia` em `:162`. |
-| `_Carga` e `_CargaSentinela` em `folha/tests/test_retrato_porta_pelo_motivo.py:52` e `:360` | Não. A lavra usa cadastro com folga definida em `:139`. |
-| `_Carga()` em `folha/tests/test_retrato_por_que_por_dia.py:353` | Não. Os dias da fixture são `sem_celula`, `espelho_furo` ou `espelho_cobrado` em `:67`. |
-| `folha/tests/test_os6_botao_do_dia.py:95` | Não. A lavra usa cadastro com folga definida em `:93`. |
-| `folha/tests/test_os6_botao_do_dia_c6.py:55` e `:82` | Não. Os dois cenários usam `espelho_furo` em `:40` e `:69`. |
-| `folha/tests/test_os6_fio_unico_sem_banco.py:199`, `:399` e `:529` | Não. Os cenários usam cadastro com folga definida em `:110` e `:527`, ou férias com batida em `:389`. |
-| `chamados/tests/test_e3_r3_c5_sem_banco.py:40` e `:138` | Não. As chamadas em `:41` e `:139` usam o modo sem motivos por dia. |
-| `chamados/tests/test_e3_r3_c6_sem_banco.py:55` | Não. As chamadas com motivos por dia usam `espelho_furo` ou `sem_celula`. `folha/tests/test_os6_botao_do_dia_c5.py:155`, `chamados/tests/test_e3_r3_c11_sem_banco.py:50` e `chamados/tests/test_e3_r3_c14_sem_banco.py:155`. |
-
-**RED e mutante.** O anexo `x_2_vermelho.txt` registra quatro `AttributeError` na chamada de `dia_trancado`. A sonda em memória reproduziu o erro na base e ao remover o método do dublê corrigido. Com o método presente, o dia livre passou pela assertiva e o dia trancado falhou pela ausência de `folga_do_mes`. `git diff --check` passou. [Leitura da tranca](/home/ronald/wt-codex-bo-deise-destrava-154306/app/folha/fora_da_folha.py:266) [Assertiva da orientação](/home/ronald/wt-codex-bo-deise-destrava-154306/app/folha/tests/test_raiz_disputa_col476.py:146) [nao verificado]
-
-Django, os quatro casos completos do col476, os testes da c6 e o recorte de 3.085 testes ficaram sem execução nesta volta. Resultado da suíte [nao verificado]. [nao verificado]
-
-_3869 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3870 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

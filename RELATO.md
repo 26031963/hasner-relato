@@ -9255,6 +9255,10 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 16:39 LACO DESLIGADO-PORTA-DO-CHAMADO: 130 colabs passam do limite de 10, e nenhum dinheiro exportado errado foi provado; a obra se reduz ao nucleo (portas de nascimento e reuso, reabertura, efetivacao, passivo); saem os mecanismos dos bloqueios 2, 4 e 5
 - 16:39 DESPACHO DESLIGADO-PORTA-DO-CHAMADO: recorte arquivo a arquivo e censo fechado -> Codex censo
 - 16:40 fatias 1 e 3b da ESMERIL-DA-FABRICA seguem guardadas; a cura da jaula (SELOS n5) esta com deploy.sh pronto e construtor no ar
+- 16:41 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_n5/r.rc (16:41 rc=3): a guarda recusou porque o selo do inventario nomeia o deploy.sh; copia removida sem aproveitar nada. O Codex refaz os outros dois (n6) e o opus escreve o do inventario
+- 16:42 selo do inventario feito pelo opus: 8 mutantes caem e a medida viva deu verde (96 modelos, 0 coluna fora)
+- 16:43 colhido INTERVALO-PRE-ASSINALADO-CONTRATO lei_turno_curto/r.rc (16:42 rc=0): dos 41 vermelhos, quase todos sao expectativa antiga; a lei so nao diz quanto da duracao sem horario sai de dia interrompido (trabalho de ate 360 min); sonda da contagem no ar na sombra, com o codigo da c54
+- 16:44 superado INTERVALO-PRE-ASSINALADO-CONTRATO sonda_turno_curto/r.rc (16:43 rc=125): a copia nao tinha app/media; pasta criada e sonda relancada
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
