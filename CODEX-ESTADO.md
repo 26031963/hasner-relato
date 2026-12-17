@@ -1,7 +1,139 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 03:00** · publicado em **17/12/2026 03:02** (UTC-3)
+> Ultima resposta processada: **17/12/2026 03:04** · publicado em **17/12/2026 03:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 03:04 · sessao 3c77059bdfea · APP-LE-PROXIMA-BATIDA · leitura · origem=Code
+
+RESUMO: achado | proximo: usar proxima_batida no botão da próxima versão Android e iOS | onde: app/docs/BACKLOG.md:2500
+
+## 1. Já faz?
+
+`GET /api/me/` devolve **`turno_aberto` como booleano de jornada viva** e **`proxima_batida` como `"E"` ou `"S"`**. As duas versões da API calculam os campos no mesmo instante, com `turno_aberto_de` e `proximo_tipo_de`, respectivamente. O Caddy encaminha a rota para o kernel Core. `Caddyfile:8` · `app/api/views_core.py:286` · `app/api/views_core.py:298` · `app/api/views_core.py:346` · `app/api/views.py:312` · `app/api/views.py:360`
+
+| Superfície | Quem lê ou escreve |
+|---|---|
+| API de gravação | `POST /api/ponto/bater/` recebe `tipo` do cliente. Se o horário efetivo está a até 5 minutos do servidor, recalcula pelo mesmo `proximo_tipo_de` e passa o resultado a `registrar_batida`, que grava `Batida.tipo` quando cria uma linha. Deduplicação pode devolver uma batida existente e colisão pode impedir uma nova linha. `app/api/urls_core.py:14` · `app/api/views_core.py:410` · `app/api/views_core.py:518` · `app/api/views_core.py:559` · `app/api/views_core.py:649` · `app/api/views.py:575` · `app/ponto/registro_batida.py:193` · `app/ponto/registro_batida.py:215` |
+| Android e iOS | O backlog registra que o botão deriva o tipo de `turno_aberto` e manda migrar para `proxima_batida`. O relato do repositório aponta o código Android para um repo separado. Leitura do campo e renderização da confirmação nos binários instalados **[nao verificado]**. `app/docs/BACKLOG.md:2500` · `app/docs/APP-ATESTADO.md:3` |
+| Templates e PWA | O painel web calcula `turno_aberto` no contexto e mostra **Bater saída** ou **Bater ponto**. A tela `/ponto/bater-v2/` usa `tipo_sugerido`, vindo de `proximo_tipo_de`, para o botão e o POST. A rota legada `/ponto/bater/` usa o `turno_aberto` do contexto para ambos. O JS do PWA guarda o tipo recebido da tela e o reenvia na sincronização. Esses fluxos usam contexto HTML e formulário. `app/core/views.py:244` · `app/templates/core/dashboard_colaborador_v2.html:31` · `app/ponto/services/triagem_batida.py:198` · `app/templates/ponto/bater_ponto_v2.html:104` · `app/templates/ponto/bater_ponto_v2.html:366` · `app/templates/ponto/triagem/apto.html:88` · `app/static/pwa.js:107` · `app/static/pwa.js:141` |
+| WebView | O bridge emite uma URL, abre sessão Django e redireciona para a página web pedida. Nessa página vale o template de destino. O bridge usa `url` e `next`. `app/api/views.py:2998` · `app/api/views.py:3023` · `app/core/views.py:1241` · `app/core/views.py:1255` |
+| Testes | O teste de `/api/me/` lê `turno_aberto` no JSON e cobra `false` no noturno expirado. Os testes de tipo chamam `proximo_tipo_de` diretamente. Há teste de paridade dos kernels e teste de POST com `S` na volta do intervalo, que confere o status e a ausência de `orfao_14h`. Asserção direta de `proxima_batida` no JSON **[nao verificado]**. `app/ponto/tests/test_api_me_turno_aberto_nucleo.py:44` · `app/ponto/tests/test_proximo_tipo_marco_aware.py:42` · `app/api/tests/test_contract_paridade_kernels.py:26` · `app/api/tests/test_motivo_pos_autoridade.py:25` |
+
+Na tabela, a última coluna vale para **uma nova batida pelo POST da API ao vivo**, com o mesmo estado no momento do toque. `app/api/views_core.py:559` · `app/api/views_core.py:649`
+
+| Estado antes do toque | `turno_aberto` → botão que usa o booleano | `proxima_batida` → tipo gravado ao vivo | Efeito visível |
+|---|---|---|---|
+| Sem turno vivo | `false` → Entrada | `E` | Coincidem. `app/ponto/turnos.py:2571` |
+| Trabalhando | `true` → Saída | `S` | Coincidem, inclusive no toque de saída para o intervalo. `app/ponto/turnos.py:2574` · `app/ponto/turnos.py:2595` |
+| Em intervalo, perto da volta | `true` → Saída | **`E`** | O botão anuncia **Saída** e a API grava **Entrada**. Se a pessoa pulou a volta e o fim do turno está mais perto, o juiz sugere `S` e os dois coincidem. `app/ponto/turnos.py:2576` · `app/ponto/turnos.py:2585` · `app/ponto/tests/test_proximo_tipo_marco_aware.py:42` |
+| Após registrar a volta | `true` → Saída | `S` | Coincidem. A jornada segue ancorada na entrada original. `app/ponto/turnos.py:2574` · `app/ponto/turnos.py:2595` · `app/ponto/tests/test_turno_aberto_de_marcos.py:62` |
+| 12x36 de madrugada | `true` → Saída | `S` em trabalho, **`E`** na volta da pausa | A meia-noite preserva o turno da véspera. Perto da volta da pausa, aparece a mesma **Saída** indevida. `app/ponto/tests/test_turno_aberto_de_marcos.py:76` · `app/ponto/turnos.py:333` · `app/ponto/turnos.py:2574` |
+| Turno esquecido | Ainda vivo: `true` → Saída. Expirado: `false` → Entrada. | Ainda vivo e fora de pausa: `S`. Expirado: `E`. | O esquecimento por si só dá o mesmo tipo nos dois caminhos. Se o turno esquecido ficou em pausa, vale a regra dos marcos. Em escala com fim previsto, a expiração é após o fim previsto mais 4 horas. `app/ponto/turnos.py:1973` · `app/ponto/turnos.py:1989` · `app/ponto/turnos.py:2571` |
+
+O intermitente tem um ramo próprio. `proxima_batida` alterna pela última batida não retratada em 14 horas, enquanto `turno_aberto` segue a geometria da jornada. Se essas leituras divergirem, o botão que usa o booleano mostra o tipo oposto ao que a API grava ao vivo. `app/ponto/turnos.py:2336` · `app/ponto/turnos.py:2557` · `app/api/views_core.py:559`
+
+## 2. Quanto afeta?
+
+**No POST ao vivo, a divergência é no botão.** Na volta do intervalo, a API grava `E` e o recibo da nova batida traz o tipo final e a mensagem **Entrada registrada**. No **POST web legado**, o formulário manda `S` e a porta passa esse `S` à gravação, então o erro pode chegar ao banco. Na **sincronização retroativa** fora dos 5 minutos, a API corrige pelo tipo do marco quando há um único tipo compatível. Sem esse casamento, pode prevalecer o `S` enviado pelo cliente. `app/api/views_core.py:559` · `app/api/views_core.py:793` · `app/templates/ponto/triagem/apto.html:88` · `app/ponto/views.py:288` · `app/ponto/services/triagem_batida.py:699` · `app/api/views_core.py:568` · `app/ponto/turnos.py:2521`
+
+**Sonda em texto, execução [nao verificado].** Conta 14 dias civis incluindo hoje, pelo dia de `criado_em`. Para cada batida usa o horário efetivo `timestamp` e limita as leituras de `Batida` às linhas anteriores à gravação, inclusive no ramo intermitente. A terceira contagem indica divergências cujo **tipo atual no banco** difere do juiz reexecutado. `origem='app'` inclui PWA e nativo. A reconstrução usa o cadastro e as retratações disponíveis hoje, então estima exposição e não comprova o rótulo que cada aparelho exibiu. `app/config/settings/base.py:94` · `app/ponto/models.py:26` · `app/ponto/models.py:49` · `app/ponto/models.py:71` · `app/ponto/models.py:83` · `app/ponto/turnos.py:2263` · `app/ponto/turnos.py:2565` · `app/chamados/tests/cef_c3_sonda.py:21`
+
+```python
+from collections import Counter, defaultdict
+from datetime import datetime, time, timedelta
+from unittest.mock import patch
+
+from django.db import connection, transaction
+from django.db.models import Q
+from django.utils import timezone
+from django_tenants.utils import schema_context
+
+from ponto.models import Batida
+from ponto.turnos import proximo_tipo_de, turno_aberto_de
+
+with schema_context('juliani'), transaction.atomic():
+    with connection.cursor() as cursor:
+        cursor.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY')
+
+    agora = timezone.now()
+    primeiro_dia = timezone.localdate(agora) - timedelta(days=13)
+    inicio = timezone.make_aware(datetime.combine(primeiro_dia, time.min))
+    divergentes = Counter()
+    colaboradores = defaultdict(set)
+    tipo_atual_diferente = Counter()
+
+    batidas = Batida.objects.filter(
+        origem='app', criado_em__gte=inicio, criado_em__lt=agora,
+    ).select_related('colaborador').order_by('criado_em', 'pk')
+
+    for batida in batidas.iterator(chunk_size=500):
+        anteriores = Batida.objects.filter(
+            Q(criado_em__lt=batida.criado_em)
+            | Q(criado_em=batida.criado_em, pk__lt=batida.pk),
+            colaborador_id=batida.colaborador_id,
+        )
+        with patch.object(Batida.objects, 'get_queryset', return_value=anteriores):
+            aberto = bool(turno_aberto_de(batida.colaborador, batida.timestamp))
+            proximo = proximo_tipo_de(batida.colaborador, batida.timestamp)
+
+        if ('S' if aberto else 'E') != proximo:
+            dia = timezone.localdate(batida.criado_em)
+            divergentes[dia] += 1
+            colaboradores[dia].add(batida.colaborador_id)
+            tipo_atual_diferente[dia] += int(batida.tipo != proximo)
+
+    print('dia batidas_divergentes colaboradores_distintos tipo_atual_diferente')
+    for deslocamento in range(14):
+        dia = primeiro_dia + timedelta(days=deslocamento)
+        print(dia, divergentes[dia], len(colaboradores[dia]), tipo_atual_diferente[dia])
+```
+
+## 3. Cabe na origem?
+
+**A API já publica o tipo que o botão precisa. A correção compatível cabe no leitor do app.** Trocar o booleano por `"E"`/`"S"` muda o tipo JSON. Manter o booleano e fazê-lo valer `proxima_batida == 'S'` muda o significado: na pausa passaria a declarar jornada fechada e também zeraria `hora_entrada` quando ela estivesse disponível. A reação de cada binário instalado a essas mudanças **[nao verificado]**. O backlog prevê ler `proxima_batida` na próxima versão regular de Android e iOS, sem build exclusivo. `app/api/views_core.py:346` · `app/ponto/turnos.py:2336` · `app/docs/BACKLOG.md:2500`
+
+O documento é **`app/docs/HANDOFF.md`**, *contratos da API para o app*. Ele já documenta `/api/me/` para `precisa_trocar_senha` e descreve o handshake do WebView. Falta a seção de batida com os tipos e a semântica dos dois campos, a regra de que o botão lê `proxima_batida`, exemplos de intervalo e madrugada, e a diferença entre o POST ao vivo e o retroativo. Falta vincular essa seção a um teste que confira os dois campos no mesmo JSON durante a divergência. `app/docs/HANDOFF.md:1` · `app/docs/HANDOFF.md:133` · `app/docs/HANDOFF.md:215` · `app/docs/BACKLOG.md:2500` · `app/ponto/tests/test_api_me_turno_aberto_nucleo.py:65`
+
+## 17/12 03:03 · sessao 6dc0d9c6ce89 · PETREA-CODEX-1212-0945 · verificador · origem=Code
+
+RESUMO: bloqueia 5 | fila 1 | proximo: corrigir a devolução e fechar o rito do primeiro merge | onde: bin/codex_pergunta.sh:310
+
+### 1. Executor rc 0, chamada rc 0 e sem cópia de volta
+
+- **Arquivo ausente dos dois lados.** `leva` registra `AUSENTE` e `traz` sai com 0 se o arquivo continuar ausente na pasta da chamada e na cópia. Não há entrega pendente. `bin/codex_pergunta.sh:297`, `bin/codex_pergunta.sh:303`
+- **Bytes iguais aos entregues.** `traz` conserva o arquivo da cópia sem regravá-lo. Aqui cabe a perda silenciosa de uma mudança só de permissão, como `0644` para `0600`, pois a comparação de modo só cobre `0o111`. Se os bytes também mudarem, eles voltam, mas a gravação usa o modo lido da cópia e descarta a mudança de permissão feita na pasta. `bin/codex_pergunta.sh:307`, `bin/codex_pergunta.sh:310`
+- **Para bytes novos, não há outro caminho de rc 0 no fluxo do wrapper.** Se a primeira prova falhar, `_MDRC=1` força `_IRC=3`. Se `traz` falhar, seu rc produz a mesma recusa. A última prova escolhe entre `LEASE_PERDIDA` e `INVENTARIO`, ambos com rc 3. Interferência externa entre a validação e a troca ou depois dela em produção [nao verificado]. `bin/codex_pergunta.sh:307`, `bin/codex_pergunta.sh:1196`, `bin/codex_pergunta.sh:1205`, `bin/codex_pergunta.sh:1220`
+
+### 2. `md_prova_cai` e o mutante
+
+**Mordem no cenário pretendido, com dependência do relógio.** O `mv` falso congela o titular na promoção da resposta, depois de o wrapper colher o rc do executor. O caso exige o marcador do congelamento, a edição em `app/`, rc 3 sem `LEASE_PERDIDA` e o `CLAUDE.md` da cópia intacto. O mutante troca só `_MDRC=1` por `_MDRC=0` e preserva a linha `PROIBIDO`. Se a primeira prova expirar, a última receber `SIM` e o restante estiver limpo, o mutante deixa sair rc 0 e o caso o mata. `bin/codex_pergunta.sh:1153`, `bin/codex_pergunta.sh:1168`, `bin/codex_pergunta.sh:1198`, `bin/tests/test_codex_pergunta.sh:537`, `bin/tests/test_codex_pergunta.sh:572`, `bin/tests/test_codex_pergunta.sh:1638`
+
+**O caso pode ficar verde ou vermelho pelo tempo da máquina.** O `CONT` está previsto para 22 s após o `STOP`, mas o prazo de 20 s começa quando o wrapper lê a primeira resposta. Um atraso de cerca de 2 s antes dessa leitura pode fazer a primeira prova passar. Um `CONT` suficientemente atrasado pode fazer a última prova também expirar. Os `SIM` não têm identificador, então a última prova pode consumir a resposta atrasada da primeira. O teste aceita qualquer rc 3 sem `LEASE_PERDIDA` e o executor de mutantes conta qualquer `FALHA` como morte. Assim, a morte registrada pode vir de outro motivo. Execução do caso e do mutante nesta volta [nao verificado]. `bin/codex_pergunta.sh:555`, `bin/codex_admissao.py:167`, `bin/tests/test_codex_pergunta.sh:573`, `bin/tests/test_codex_pergunta.sh:577`, `bin/tests/test_codex_pergunta.sh:1744`
+
+### 3. Escritores, leitores e significado
+
+| Campo | Quem escreve e quem lê |
+|---|---|
+| `_MDRC` | O Bash do construtor inicializa em 0, captura o rc de `traz` ou grava 1 quando a primeira prova falha após rc 0. O próprio Bash lê o campo para forçar `_IRC=3`. Zero significa ausência de veto dessa etapa, inclusive quando ela foi pulada por rc do executor diferente de zero. `bin/codex_pergunta.sh:1196`, `bin/codex_pergunta.sh:1200` |
+| `_IRC` | O Bash captura o rc de `_INVENTARIO_PY` e pode sobrescrevê-lo com 3 por falha de devolução ou mudança no `.git`. O ramo final o lê para decidir `INVENTARIO` depois da prova de vida e para compor a `.recusa`. É o rc agregado das verificações da cópia. `bin/codex_pergunta.sh:1199`, `bin/codex_pergunta.sh:1208`, `bin/codex_pergunta.sh:1214` |
+| `.inventario` | O wrapper abre o sidecar e recebe nele a saída de `traz`, da varredura e dos diagnósticos de lease e `.git`. `_grava_recusa` copia as linhas sem prefixo `TOCADO`. `_enc_commit` exige linhas `TOCADO` e seleciona caminhos para o commit. Os selos também leem essas linhas. O arquivo é diagnóstico e lista de caminhos. Uma linha `PROIBIDO` sozinha não determina o rc final, como mostra o mutante. `bin/codex_pergunta.sh:682`, `bin/codex_pergunta.sh:1187`, `bin/codex_pergunta.sh:1194`, `bin/tests/test_codex_pergunta.sh:466`, `bin/tests/test_codex_pergunta.sh:1638` |
+
+### 4. Os seis itens do laudo w3
+
+| Item | Veredito |
+|---|---|
+| 1. Virada do hook | **BLOQUEIA.** Na transição, o commit com o lançador antigo ainda executa o script da árvore de trabalho. O selo demonstra que essa porta aceita o merge sem recibo quando a candidata altera o julgador. A conferência extraída cobre a lacuna quando executada, mas o roteiro versionado ainda segue direto ao commit. `bin/tests/test_wrapper2_lista_fechada.sh:264`, `bin/tests/test_wrapper2_lista_fechada.sh:271`, `app/docs/MODO-CHAT-CODEX.md:62` |
+| 2. Despacho de selo | **BLOQUEIA.** O wrapper barra symlink novo, mas um merge guardado com recibo pode introduzir o modo `120000`. O despacho `PreToolUse` lê o blob do link no HEAD da cópia como texto do selo. O inventário exclui esse modo. Isso permite atribuir a construção ao Opus por uma menção que só existe no alvo do link, contrariando a divisão de papéis. Ocorrência na base informada [nao verificado]. `bin/disjuntor.py:2584`, `bin/disjuntor.py:2672`, `.claude/settings.json:68`, `bin/disjuntor.py:4201`, `bin/mao_unica.py:173`, `bin/codex_pergunta.sh:406`, `CLAUDE.md:297` |
+| 3. CLI com selo vazio | **FILA.** O construtor pode entregar um selo vazio. A CLI confunde vazio com ausência e retorna `NAO SEI` quando ambos os textos são falsos. É uma classificação conservadora da CLI. O ramo com a árvore do merge não usa esse critério, e a porta cobra recibo para `bin/` independentemente dele. `bin/tests/test_codex_pergunta.sh:620`, `bin/mao_unica.py:274`, `bin/mao_unica.py:347`, `bin/disjuntor.py:2487`, `bin/disjuntor.py:2568` |
+| 4. Devolução de `CLAUDE.md` | **BLOQUEIA.** A w4 fecha a perda de bytes pela primeira prova expirada. O construtor ainda pode sair rc 0 descartando silenciosamente uma mudança de permissão na pasta gravável. O fato de o Git não registrar esses bits não elimina a promessa de recusar a mudança na devolução. `bin/codex_pergunta.sh:1139`, `bin/codex_pergunta.sh:1198`, `bin/codex_pergunta.sh:310`, `.claude/skills/codex-e-agentes/SKILL.md:44` |
+| 5. Encadeada | **BLOQUEIA.** A varredura marca uma pasta vazia nova sob `.claude/` como `TOCADO`. `_enc_commit` pula o caminho terminado em `/` antes de conferir a raiz. Com uma edição válida em `app/`, a cadeia pode armar e o status final não acusa a pasta vazia. O efeito é armar a cadeia contra a regra anunciada pelo wrapper. `bin/codex_pergunta.sh:395`, `bin/codex_pergunta.sh:684`, `bin/codex_pergunta.sh:696`, `bin/codex_pergunta.sh:964`, `bin/codex_pergunta.sh:1262` |
+| 6. Textos | **BLOQUEIA.** A w4 corrige o exemplo de ignore no manual e o comentário sobre `do_opus`. A cláusula ainda promete vigência desde o pouso, e o roteiro de pouso omite tanto a conferência pelo HEAD aprovado antes do primeiro commit quanto a instalação e a checagem do hook novo. `app/docs/MODO-CHAT-CODEX.md:35`, `bin/codex_pergunta.sh:1137`, `CLAUDE.md:301`, `app/docs/MODO-CHAT-CODEX.md:61`, `bin/hooks.sh:48` |
+
+### 5. O que falta provar no primeiro pouso real [nao verificado]
+
+O ensaio relata a recusa sem recibo e o aceite com recibo pelo juiz extraído, o commit com o pai e a árvore julgados, a instalação e a recusa no merge seguinte. Relata o uso da mesma mensagem, mas não mostra a comparação da mensagem **gravada** nem uma recusa por `LEI-AKITA` inválida durante a virada. O hook pode aceitar um commit sem linha `LEI-AKITA`, então o sucesso do commit sozinho não prova essa conferência. `x_ensaio_virada.md:2`, `x_ensaio_virada.md:3`, `x_ensaio_virada.md:4`, `x_ensaio_virada.md:5`, `bin/commit_msg.sh:19`, `bin/tests/test_lei_akita.sh:359`
+
+No pouso real, seguem [nao verificado] a conferência do B3 e do opus final para a árvore efetiva, a validação da `LEI-AKITA` durante a transição, a igualdade de pai, árvore e mensagem gravados e a instalação com `check`. O próprio anexo manda conferir B3 e opus à mão porque o juiz antigo classificou o diff como mão dupla. `x_ensaio_virada.md:6`, `bin/hooks.sh:48`, `bin/hooks.sh:87`
 
 ## 17/12 03:00 · sessao 46b73e8ae831 · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
 
@@ -731,63 +863,4 @@ RESUMO: verde | fila 11 | proximo: registrar o laudo no marco | onde: app/folha/
 
 **FILA 11.** Realizado positivo com saída pendente ou CADASTRO sem marco apagado ainda pode dar `sem_furo` e aparecer como traço. Minutos, valores, retenção e TXT seguem entradas próprias. O JSON e seu hash podem mudar no recálculo de exportada fora da guarda, conforme a L-113. `x_laudo_opus_j16.md:1` · `x_laudo_c15.md:11` · `app/folha/causas.py:153` · `app/templates/ponto/_fech_linha.html:30` · `app/ponto/services/fechamento.py:1306` · `app/folha/export.py:843` · `app/folha/export.py:1093` · `app/docs/LEIS.md:161`
 
-## 17/12 02:22 · sessao d6820c376f03 · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar a suíte e os REDs com PostgreSQL | onde: ponto/services/fechamento.py:1373
-
-A rotina voltou a recalcular a competência 11 entregue ou paga quando entra fato novo. A guarda da 09 conserva a recusa e a trilha. A lavra elegível relê a decisão de HE sob a trava do Colaborador e reapura se a foto mudou. O caso de Acervo cobra mensal, diária e preservação dos bytes e do hash do TXT anterior. `docs/LEIS.md:160` · `ponto/services/fechamento.py:1340` · `ponto/services/fechamento.py:1373` · `ponto/services/fechamento.py:1832` · `ponto/tests/test_par_pelo_turno_acervo.py:140` · `ponto/tests/test_par_pelo_turno_acervo.py:157`
-
-### Corte por arquivo misto
-
-| Arquivo | Ficou | Voltou à base | Dependência preservada |
-|---|---|---|---|
-| `ponto/services/cartorio.py` | Versão de HE por jornada, com seleção por assunto | Guarda PAR de acervo e ampliação das travas | Guarda histórica da célula fora de vínculo. `ponto/services/cartorio.py:159` · `ponto/services/cartorio.py:288` · `ponto/services/cartorio.py:1073` · `ponto/services/cartorio.py:1305` |
-| `ponto/services/dia_pago.py` | Rubricas já publicadas pelo motor para C9 | Veto avulso, bypass do mensal e contrato expandido do backfill | A diária recebe o resultado da mesma transação do mensal. `ponto/services/dia_pago.py:139` · `ponto/services/dia_pago.py:164` · `ponto/services/fechamento.py:1700` |
-| `ponto/services/espelho.py` | Apuração compartilhada por competência e leitura das pontas e da pendência publicadas | Os hunks da volta 20 pertencem à alimentação e à leitura do núcleo | Foto e períodos de HE alimentam a medição do TXT. `ponto/services/espelho.py:421` · `ponto/services/espelho.py:973` · `ponto/services/espelho.py:1016` · `folha/porta_export.py:594` |
-| `ponto/services/fechamento.py` | Apuração definitiva, crédito por jornada, recusa por consulta indisponível, guarda da 09 e trilha da L-113 | Aprovação individual, vetos por marco e publicação de avisos | Foto relida sob Colaborador, reapuração e ordem de PKs na escrita elegível, compartilhada com a leitura do TXT. A vigência passa pela juíza. `ponto/services/fechamento.py:431` · `ponto/services/fechamento.py:982` · `ponto/services/fechamento.py:1208` · `ponto/services/fechamento.py:1373` · `ponto/services/fechamento.py:1896` |
-| `ponto/services/he_pendente_lavrado.py` | Minutos publicados e distinção entre zero e indisponibilidade | Vetos e trava adicionais do retrato e metadado novo da linha | A revisão automática exige que a consulta tenha respondido. `ponto/services/he_pendente_lavrado.py:68` · `ponto/services/he_pendente_lavrado.py:90` · `ponto/services/he_pendente_lavrado.py:165` · `ponto/services/he_pendente_lavrado.py:227` |
-| `ponto/portas/he.py` | Trava do Colaborador e relavra canônica | Arquivo igual a `9dc391ff3`, com a retirada do veto e da trava adicional da revogação | A decisão e a lavra usam a mesma linha de Colaborador. `ponto/portas/he.py:151` · `ponto/portas/he.py:219` · `ponto/portas/he.py:461` |
-| `folha/export.py` | Impedimento cadastral e trava de entrega | O delta da volta 20 extrai a regra cadastral usada pelo portão | O portão consulta a mesma regra quando falta mensal. `folha/export.py:63` · `folha/export.py:615` · `folha/porta_export.py:575` |
-| `folha/porta_export.py` | Testemunha de HE, recusa por falta de resposta e conferência final do carimbo | Avisos, veto por marco e verificações adicionais de formato | Mantive o cotejo entre apurado e gravado para barrar rubrica desatualizada. Mantive o teto diagnóstico cobrado pelo teste de núcleo. `folha/porta_export.py:685` · `folha/porta_export.py:1533` · `folha/porta_export.py:1562` · `folha/porta_export.py:1585` · `folha/tests/test_porta_do_export.py:936` |
-| `folha/views.py` | Bloqueio do POST e rollback da autoaprovação em recusa tardia | Fluxo atômico original e retirada de avisos e veto por marco | A leitura ao vivo ocorre sob Colaborador e passa pelo cotejo antes de aprovar. `folha/views.py:104` · `folha/views.py:181` · `folha/views.py:243` · `folha/views.py:287` |
-| `folha/management/commands/regerar_txt_dominio.py` | Portão no `--aplicar`, substituição com trilha e publicação do arquivo após o commit | Ensaio e seleção do vigente da base, com retirada da recuperação automática, dos avisos e do veto por marco | O `--aplicar` relê sob Colaborador e coteja as rubricas com o gravado. `folha/management/commands/regerar_txt_dominio.py:43` · `folha/management/commands/regerar_txt_dominio.py:101` · `folha/management/commands/regerar_txt_dominio.py:172` |
-
-O [inventário](/home/ronald/wt-codex-par-pelo-turno-000920/app/docs/par-pelo-turno-volta21/inventario.md:1) lista os 59 rótulos retirados ou recortados, um por linha, com a fatia e a posição na BASE. Também registra as adaptações preservadas dos testes preexistentes. As dez classes agora chamam a preparação comum sem emprestar `setUp`. `docs/par-pelo-turno-volta21/inventario.md:106` · `ponto/tests/test_par_pelo_turno_v6_volta6.py:30` · `core/tests/test_selo_freeze_setup_nao_emprestado.py:140`
-
-### REDs
-
-| Patch unificado | Mutação e cobrança |
-|---|---|
-| [01 · Cartório](/home/ronald/wt-codex-par-pelo-turno-000920/app/docs/par-pelo-turno-volta21/01-cartorio.patch:1) | Recoloca a guarda de acervo e sua disciplina de travas. G01 e G03 cobram a relavra, e o chokepoint cobra os tetos **254, 148, 318 e 224**. Execução [nao verificado]. `ponto/tests/test_o10b_editar_dia_troca.py:170` · `ponto/tests/test_o10b_editar_dia_troca.py:194` · `ponto/tests/test_selo_chokepoint_escrita.py:218` |
-| [02 · Releitura de HE](/home/ronald/wt-codex-par-pelo-turno-000920/app/docs/par-pelo-turno-volta21/02-releitura-he.patch:1) | Pula a releitura sob trava. A volta 20 cobra a reapuração para **0/0** e a espera da outra transação quando a lavra vence a corrida. Execução [nao verificado]. `ponto/tests/test_par_pelo_turno_v6_volta20.py:189` · `ponto/tests/test_par_pelo_turno_v6_volta20.py:227` |
-| [03 · Segunda aprovação](/home/ronald/wt-codex-par-pelo-turno-000920/app/docs/par-pelo-turno-volta21/03-segunda-aprovacao.patch:1) | Engole `ValueError`. O teste exige a exceção e uma única linha. Execução [nao verificado]. `folha/tests/test_porta_folha.py:58` |
-| [04 · Freeze por atribuição](/home/ronald/wt-codex-par-pelo-turno-000920/app/docs/par-pelo-turno-volta21/04-freeze-atribuicao.patch:1) | Retira a detecção da atribuição. O teste falhou em memória porque os dois elos da cadeia sumiram do resultado. `core/tests/test_selo_freeze_setup_nao_emprestado.py:163` |
-| [05 · Feriado pelo nome](/home/ronald/wt-codex-par-pelo-turno-000920/app/docs/par-pelo-turno-volta21/05-feriado-nome.patch:1) | Aceita `motor` pelo nome. O teste falhou em memória porque o apelido de `core.feriados` passou e o receptor sob a guarda foi acusado. `core/tests/test_contract_feriado_com_praca.py:86` |
-| [06 · Veto por marco](/home/ronald/wt-codex-par-pelo-turno-000920/app/docs/par-pelo-turno-volta21/06-veto-por-marco.patch:1) | Restaura a recusa por entrega ou pagamento na fatia elegível. O Acervo exige recálculo da 11 com fato novo e TXT anterior intacto. Execução [nao verificado]. `ponto/tests/test_par_pelo_turno_acervo.py:157` |
-| [07 · HE na impressão](/home/ronald/wt-codex-par-pelo-turno-000920/app/docs/par-pelo-turno-volta21/07-he-na-impressao.patch:1) | Inclui as versões exclusivas de HE na seleção do Cartório. O teste falhou em memória pela mudança do hash da ata. `ponto/tests/test_o219_versao_da_regra.py:84` |
-| [08 · Guarda da 09](/home/ronald/wt-codex-par-pelo-turno-000920/app/docs/par-pelo-turno-volta21/08-sem-guarda-setembro.patch:1) | Retira setembro de `GUARDA_COMPETENCIA`. O teste exige recusa, trilha e preservação do gravado. Execução [nao verificado]. `ponto/tests/test_par_pelo_turno_acervo.py:140` |
-
-Passaram os 15 casos dos selos de feriado e freeze, o censo exato de 14 auxiliares do motor, o censo de vigência e as provas selecionadas de TXT e fechamento com dublês. Os oito patches passaram em `git apply --check`. O motor e os tetos têm diff zero contra a BASE. `core/tests/test_contract_feriado_com_praca.py:38` · `core/tests/test_selo_freeze_setup_nao_emprestado.py:134` · `ponto/tests/test_contract_juiz_batida.py:355` · `escala/tests/test_contract_juiz_escala.py:398` · `folha/tests/test_par_pelo_turno_v6_volta17_txt.py:336` · `ponto/tests/test_razao_sobra_fechamento.py:135` · `ponto/motor_calculo_v2.py:2173` · `ponto/tests/test_selo_chokepoint_escrita.py:218`
-
-A bateria de memória do Cartório encontrou dependências de Django ausentes no ambiente. Suíte com banco, contagens efetivas do chokepoint, Ruff e mypy [nao verificado]. A chamada direta de `registrar` confere o carimbo. A identidade entre o conteúdo recebido diretamente e o resultado certificado [nao verificado]. `ponto/tests/test_e3_nb_impressao_memoria.py:191` · `folha/models.py:175` · `folha/porta_export.py:1585`
-
-## 17/12 02:22 · sessao 13d90684265e · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
-
-RESUMO: achado | proximo: medir a latência real dos POSTs de batida nas duas cascas | onde: app/docs/BACKLOG.md:818
-
-**1. O que roda hoje.** Nas duas APIs, validações, anomalias, hora efetiva e dedup precedem `registrar_batida`. Na criação, a ordem é `pre_save` sem captura de anterior → INSERT → `post_save` de onboarding condicional → núcleo de turnos → `pg_notify` → cartório da célula → reconciliação de chamados e adesão. A porta junta os dias afetados e agenda `_rodar`, que recalcula por competência. Em autocommit ele roda ali mesmo. Com `atomic` externo, roda no commit, ainda antes da resposta quando a transação termina no POST. De volta à API vêm ordem de substituição, desvio de escala, disputa e eventual push, foto, geofence, fechamento de cobrança de entrada e aviso. Duplicata ou colisão pode responder sem INSERT. `app/api/views.py:394,534,660,692,757,803` · `app/api/views_core.py:378,649,681,746,792` · `app/config/settings/saas.py:37` · `app/colaboradores/signals.py:86` · `app/ponto/signals.py:36,45,51,167,245` · `app/ponto/registro_batida.py:185,222,254` · `app/ponto/services/fechamento.py:2181,2216`
-
-- Na cascata, conforme o save, há callbacks de cartório adiado, beco da pergunta, retomada de regularização ao fechar disputa, silêncio de isentos e reconciliação do pai. Valem as mesmas fronteiras de commit. Desde 28/10, a emissão do `EventoCelula` virou INSERT no atomic da lavra, e a retratação de **chamados** absolvidos saiu para o consumidor. Rejunção também vai pelo consumidor. A reconciliação de **perguntas** e o mensal da batida seguem no request. `app/ponto/services/cartorio.py:2435` · `app/chamados/signals.py:150,252,297,324,387` · `app/docs/CORTES.md:510` · `app/chamados/reconciliador.py:1172,1664,1759`
-- O PWA direto usa triagem e a mesma porta, depois disputa, ordem, foto, geofence, autoresolução e aviso. A rota offline antiga devolve 410. Justificativa, veredito, chamado, regularização e materialização também criam pela porta. Anotação dispara sinais e agenda mensal conforme os campos ou motivo. Exclusão dispara núcleo/cartório e agenda mensal. A restauração de revisão recalcula dentro do atomic. `app/ponto/services/triagem_batida.py:699,727,761` · `app/ponto/views.py:430,482,1894` · `app/ponto/services/justificativa.py:215,542` · `app/ponto/services/veredito_celula.py:490` · `app/chamados/services/acoes_chamado.py:44` · `app/chamados/services/regularizacao_ext.py:67` · `app/chamados/services/materializacao.py:1703,1827` · `app/ponto/registro_batida.py:331,358,389,418,438`
-
-**2. Já faz?** O cartório julga a célula elegível no ato. O consumidor de 1 min já sabe recalcular o **mensal**, mas exige `pedido_recalculo`, emitido pela regeneração. O evento comum da batida vai sem esse pedido. Se `_rodar` falhar, fica o aviso e a batida gravada. Outro fato da competência, geração que toque a célula ou DP podem relavrar. Prazo de reparo [nao verificado]. O POST devolve batida, aviso e disputa. Disputa e push usam o fato, a ata ou os motivos. Tela e app, no espelho com `folha_manda`, leem rubricas em linha e `turnos_abertos` do mensal gravado, que pode ficar defasado. `app/ponto/portas/celula.py:403,1114` · `app/config/crons.py:429,1234` · `app/chamados/reconciliador.py:1590,1635` · `app/ponto/services/fechamento.py:2206` · `app/api/views.py:803,1612` · `app/chamados/services/disputa_emissao.py:684,1913` · `app/relatorios/cartao_pela_celula.py:48`
-
-**3. Quanto afeta?** Em 28/10, **234–258 SQL e ~250–320 ms só no callback**, pelo anexo reproduzido no backlog. O corte cita **233–263 SQL**. Série bruta [nao verificado]. Outra sonda do mensal deu p50 122 ms e p95 243 ms em 12 amostras. O selo conta 1–4 registros de callback nos cenários cobertos, sem executar seus corpos. `app/docs/BACKLOG.md:818` · `app/docs/CORTES.md:510` · `app/ponto/services/fechamento.py:2137` · `app/ponto/tests/test_selo_chokepoint_escrita.py:301`
-
-- **Medida exata proposta.** Sete dias completos em `/app/logs/access-core.log`, filtro `POST /api/ponto/bater/`, e `access-ui.log`, filtros `POST /ponto/bater/` e `POST /ponto/bater-v2/`. Por dia, casca, rota, `cli` e status HTTP, contar POSTs e `colab` distintos preenchidos e calcular p50/p95/p99/máximo de `%(L)s × 1000` em ms. Para atribuir custo, medir tempo e SQL do POST e de `_rodar` na mesma amostra, identificando criação e reuso. O access log agrega ambos e o `ponto.log` dá motivo, `processados` e falha. SQL, tempo do callback e volume atual em produção [nao verificado]. `Caddyfile:8` · `app/gunicorn.core.conf.py:40,90` · `app/gunicorn.conf.py:48,98` · `app/api/views_core.py:681,792` · `app/config/settings/saas.py:163` · `app/ponto/services/fechamento.py:2202`
-
-**4–5. Cabe na origem? Veredito: espera de medida.** Se o custo justificar, a menor candidata é levar o pedido mensal durável por colaborador/competência ao consumidor existente, preservando a lavra síncrona. O evento atual exige uma célula, e há revisão que precisa do mensal no mesmo atomic. FOLHA-ONLINE já trabalha nessa porta e no fechamento. PAR cruza `turnos.py` e o fechamento. DESLIGADO cruza `api/views.py`, `ponto/views.py`, `triagem_batida.py` e `chamados/models.py`. Diff final das candidatas [nao verificado]. `CLAUDE.md:233` · `app/ponto/portas/celula.py:1086` · `app/ponto/registro_batida.py:389` · `app/docs/BACKLOG.md:2160,2344,2611` · `app/docs/RELATO.md:2350,2424,4126`
-
-Sobram duas perguntas. **Que atraso vale para o mensal gravado após o POST?** L-113 e ESPELHO-ONLINE mandam atualizar e respeitar a guarda, sem fixar prazo. **Como garantir o pedido se faltar célula ou falhar o INSERT?** L-030 protege a batida, e o corte O-OUTBOX cobre o atomic do veredito/ata. L-117 manda levar a lacuna como pergunta com números. `app/docs/LEIS.md:78,140,160,161` · `app/docs/CORTES.md:510,671`
-
-_3542 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3544 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
