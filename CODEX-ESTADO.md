@@ -1,7 +1,198 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 23:12** · publicado em **16/12/2026 23:16** (UTC-3)
+> Ultima resposta processada: **16/12/2026 23:20** · publicado em **16/12/2026 23:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 23:20 · sessao 27728af08432 · ACORDA-NA-PORTA-USO · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: medir os dois selos por fase e devolver a cura ao opus construtor | onde: bin/suite_impacto_host.sh:28
+
+### 1. Vigência em 16/12
+
+A volta r3 parou em `test_codex_pergunta.sh`. O executor cortou o selo aos 300 s com rc `124` e devolveu `71/VOLTA_INFRA`. O `FALHA IMPACTO` do anexo é a mensagem do agregador. O resultado integral do selo no SHA r3 é [nao verificado]. A inteira `pre-opus` e a de `pouso` também exigem rc `0` da bateria de host para começar. `x_volta_r3.txt:2`, `x_volta_r3.txt:6`, `bin/suite_impacto_host.sh:24–37`, `bin/suite_impacto.py:301–306`, `bin/volta_intermediaria.sh:74–82`.
+
+| Corte | Vigência e condição literal |
+|---|---|
+| **SELOS-LENTOS-TETO-1312-1115** | Vigente na cópia. Só `test_censo_antes_da_vaga.sh` tem **420 s**. `test_codex_n_vagas.sh`, `test_b3_solta_sozinho.sh` e os demais têm **300 s**. A fatia 2/2 fica sem vez até 16/12 às 18h e deve trazer os 168 mutantes de volta aos 300 s. Esse horário é o fim da espera da fatia. A remoção do teto de 420 s depende da entrega dela. `app/docs/BACKLOG.md:1524–1525`, `bin/suite_impacto_host.sh:8–17`. |
+| **TETO-HOST-1212-0715** | Encerrado com SELOS-LENTOS no comboio de 13/12 às 14h22. O limite externo era 15/12 às 07h15. Só cobria `test_codex_n_vagas.sh`, `test_censo_antes_da_vaga.sh` e `test_b3_solta_sozinho.sh`, na volta e na inteira do comboio, com **rc 124 e zero `FALHA` até o corte**. Exigia prova integral verde dos três, sem teto, uma vez em separado no SHA de cada pouso. `app/docs/CORTES.md:317`, `app/docs/CORTES.md:674`, `app/docs/BACKLOG.md:1524`, `app/docs/RELATO.md:4444–4445`. |
+| **COMBOIO-POUSA-JA-V2-1312-1306** | Consumido no mesmo pouso. Acrescentava `test_codex_pergunta.sh`, `test_suite_motivo.sh` e `test_disjuntor.sh` à regra anterior **só naquele pouso**, com corte em 300 s, zero `FALHA` do selo e prova integral verde sem teto no SHA que pousasse. Mantinha bateria, inteira verde, opus final completo por obra e `APROVA-DIFF`. Substituiu inteiro o 1300. `x_aval_comboio_v2.txt:1`, `app/docs/PROMPTS.md:3880`, `app/docs/BACKLOG.md:3313–3314`, `app/docs/RELATO.md:4444–4445`. |
+| **VERMELHO-DE-BASE-HOST-1312-0010** | Venceu, no máximo, em 15/12 às 07h15. Valia na bateria **de pouso**, para vermelho real com mesmo selo, montagem, rc e saída byte a byte na main que era base do pouso. Exigia gravar os dois SHAs, rc e saídas, e mostrar por arquivo que o diff poupava tudo o que o selo lia ou testava. Excluía `124` expressamente. O pai `0612-2210` era nominal para `Fatia2RegistroTest` e `test_alarme_vigia_a_sessao.sh`, com expiração por item no pouso da dona. A remoção do alarme pousou. Para `Fatia2RegistroTest`, a comparação é pelo mesmo teste e assert. `app/docs/PROMPTS.md:3613–3614`, `app/docs/PROMPTS.md:3617`, `app/docs/BACKLOG.md:2897`, `app/docs/BACKLOG.md:3312`. |
+
+**Nenhum aval vigente libera esta volta ou dá passagem geral a uma obra que toque `bin/`.** `SELO-SO-QUANDO-MUDA` delimita a volta. Toque em `bin/`, `.claude/`, `CLAUDE.md` ou `app/docs/` aciona a bateria. No anexo, o próprio executor anunciou `app/docs/BACKLOG.md`. O rito desta obra exige volta verde, inteira verde, opus final completo para a pétrea e `APROVA-DIFF` do diff guardado por obra antes do merge. O digest cobre o diff inteiro, exceto `app/docs/`. `x_volta_r3.txt:1`, `app/docs/CORTES.md:678`, `CLAUDE.md:146–150`, `CLAUDE.md:301–307`, `.claude/skills/cura-e-selos/SKILL.md:38–54`, `bin/disjuntor.py:2488–2499`, `bin/disjuntor.py:2549–2589`.
+
+### 2. Encurtar ou repartir, e quem constrói
+
+**É permitido como cura técnica**, com cada caso, controle e mutante preservado e com veredito obrigatório pela bateria normal. Ela descobre cada `test_*.sh` e aplica o teto por arquivo. `SO_CASOS` é uma sonda de RED/GREEN que sai `3` quando verde e omite a bateria de mutantes. O selo irmão usa esse modo e exige os dois nomes atuais na lista fechada. Uma repartição precisa preservar esses contratos. `CLAUDE.md:22–32`, `CLAUDE.md:189–192`, `.claude/skills/paradas-e-avais/SKILL.md:40–49`, `bin/suite_impacto_host.sh:8–37`, `bin/tests/test_codex_pergunta.sh:1325–1330`, `bin/tests/test_wrapper2_lista_fechada.sh:39–43`, `bin/tests/test_wrapper2_lista_fechada.sh:65–70`.
+
+**Nesta obra, constrói o opus, em `wt-*`.** A obra abriu em 05/12, antes do corte 0950 de 12/12, e os dois selos são pétreos pela `JUIZ-FECHADA`. O despacho anterior para repartir o selo B3 na mesma obra aplicou esse rito. Em obra pétrea aberta depois do 0950, os itens entregues e seus selos, inclusive mistos, passam ao Codex após o pouso da adaptação do wrapper e do disjuntor. O opus constrói `deploy.sh`, `raspar_publico.py`, seus selos exclusivos e `.git*`. A guarda desta cópia ainda recusa caminhos da lista fechada no inventário do Codex. `app/docs/BACKLOG.md:2539`, `app/docs/CORTES.md:681–682`, `app/docs/RELATO.md:5427`, `CLAUDE.md:280–284`, `CLAUDE.md:293–305`, `bin/codex_pergunta.sh:293–302`, `bin/codex_pergunta.sh:347–357`.
+
+### 3. Onde vai o tempo e qual é o menor desenho
+
+- **`test_codex_pergunta.sh`.** A forma relê o wrapper por ocorrência de `python3 -I`. O corpo roda quatro papéis de leitura e **171 casos** contra o original. `_nova_wt` faz `git worktree add` e `_roda` abre o wrapper em outro processo, com Codex falso. `c_lista_grande` cria 900 entradas Git. Revalidação e pausa sondam a cada 50 ms, com até 200 iterações nas esperas limitadas. Os testes de FIFO usam `timeout 20` como limite de guarda. Depois, cada uma das **178 linhas de mutação** abre um Python, relê o original, regrava o wrapper e repete o caso associado. A r3 imprimiu a prova de forma e cortou antes do placar final de mutantes. `bin/tests/test_codex_pergunta.sh:58–76`, `bin/tests/test_codex_pergunta.sh:124–161`, `bin/tests/test_codex_pergunta.sh:287–295`, `bin/tests/test_codex_pergunta.sh:328–342`, `bin/tests/test_codex_pergunta.sh:622–631`, `bin/tests/test_codex_pergunta.sh:1005–1011`, `bin/tests/test_codex_pergunta.sh:1290–1338`, `bin/tests/test_codex_pergunta.sh:1514–1545`, `x_volta_r3.txt:2–5`.
+- **`test_disjuntor.sh`.** Há provas iniciais de espelho e cópia fiel, **47 casos normais, 44 controles e 200 mutantes declarados**. Cada controle e mutante prepara uma raiz gravável, copia os instrumentos e consulta a base do checador. Cada mutante ainda lança Python para aplicar a edição e repete o caso inteiro. Casos como `b3_codex` repetem triagens e merges Git reais. Entre as esperas, `trilha_relato` exercita o prazo do escritor sob trava, `b3cx_trava` o prazo do estado, e `b3cx_resposta_trava` espera **4 s** sondando que a resposta ainda não apareceu, além de duas pausas de 0,3 s. Os `sleep 15/30` dos detentores de trava são interrompidos nos caminhos normais desses casos. `bin/tests/test_disjuntor.sh:741–750`, `bin/tests/test_disjuntor.sh:1223–1233`, `bin/tests/test_disjuntor.sh:1349–1368`, `bin/tests/test_disjuntor.sh:1537–1546`, `bin/tests/test_disjuntor.sh:1780–1793`, `bin/tests/test_disjuntor.sh:1855–1870`, `bin/tests/test_disjuntor.sh:1925–2006`, `bin/tests/test_disjuntor.sh:2319–2326`, `bin/disjuntor.py:375–386`, `app/core/esteira_vigia.py:850–863`.
+
+**Menor repartição a ensaiar, sem contar com ganho de otimização.** Dois selos para `codex_pergunta`, frente aos 348–363 s históricos. Três para `disjuntor`, frente aos 613–661 s históricos, porque dois de 300 s sequer comportam essa carga serial. Distribuir por **tempo medido**, mantendo cada cenário inteiro, fixture gravável própria e um inventário que confira a união de casos, controles e mutantes. Preservar os nomes atuais e a interface `SO_CASOS`. Para tentar reduzir antes de repartir, os primeiros pontos a medir são a geração em lote das mutações do wrapper e a preparação de uma cópia fiel reutilizável como molde para as raízes descartáveis do disjuntor. `app/docs/RELATO.md:5325`, `app/docs/RELATO.md:5556`, `app/docs/RELATO.md:5796`, `x_aval_comboio_v2.txt:1`, `bin/tests/test_codex_pergunta.sh:1520–1539`, `bin/tests/test_disjuntor.sh:1925–1943`, `bin/tests/test_disjuntor.sh:1979–2006`.
+
+**Caber com folga no r3 está [nao verificado].** Falta cronometrar, na mesma montagem de host e sem bateria concorrente, preparação, casos originais, controles, cópia/aplicação por mutante e execução de cada caso associado. Depois, medir cada arquivo proposto no SHA da cura, pela bateria normal, com o inventário completo e rc `0`. Usaria **270 s por arquivo** como meta de engenharia para deixar 30 s de margem. `app/docs/PROMPTS.md:3870`, `bin/suite_impacto_host.sh:8–37`, `bin/suite_impacto_host.sh:57–75`.
+
+### 4. Outros selos acima de 300 s nos anexos
+
+- `test_suite_motivo.sh`: **368 s**, verde sem teto na árvore anterior do comboio. `x_aval_comboio_v2.txt:1`, `app/docs/PROMPTS.md:3880`.
+- `test_censo_antes_da_vaga.sh`: **362,8 s** na o10, com 168 mutantes mortos. Tem teto próprio de 420 s. `x_aval_selos_lentos.txt:1`, `app/docs/BACKLOG.md:1524`.
+- `test_b3_solta_sozinho.sh`: **332 s** na medida j7, dos quais **208 s** antes do primeiro mutante. Também há medidas abaixo do teto, **296 s** na base anterior e **270 s** na j19. `app/docs/RELATO.md:5325`, `app/docs/RELATO.md:5427`, `app/docs/RELATO.md:5796`.
+
+Tempo integral desses três no SHA r3 e medida anexa acima de 300 s para `test_codex_n_vagas.sh` [nao verificado]. O `test_ensaio_fora_do_postgres_de_prod` aparece como vermelho de montagem na vp2, sem duração acima do teto demonstrada. `app/docs/RELATO.md:5850`.
+
+### 5. O que exigiria decisão nova
+
+A lei escrita resolve o **rito atual**. A lacuna só surge se a pergunta for **autorizar passagem excepcional com o timeout ainda presente**. O PRINCÍPIO e a L-105 exigem suite verde. A L-074 define o veredito pelo rc. `SELO-SO-QUANDO-MUDA` define quando a bateria entra. `TETO-HOST-ESCOPO` liberava alterações do executor fora do teto. `SELOS-LENTOS-TETO` só cobre o censo. `0715` e `1306` encerraram. `0010` venceu e excluía `124`, e `2210` tem outros nomes. O contrato v2 exige a volta verde antes da inteira. Nenhum desses textos dá o novo `!`. `CLAUDE.md:162–174`, `app/docs/LEIS.md:103`, `app/docs/LEIS.md:133`, `app/docs/CORTES.md:674–678`, `app/docs/BACKLOG.md:1524–1525`, `app/docs/BACKLOG.md:2539`, `app/docs/PROMPTS.md:3613–3614`, `app/docs/PROMPTS.md:3880`.
+
+- **A. Curar os selos sob o teto vigente.** Custo de perfil, construção pétrea e nova prova no SHA da cura, seguida de volta, inteira e opus final. É o caminho já autorizado. `CLAUDE.md:293–307`, `.claude/skills/paradas-e-avais/SKILL.md:40–49`, `.claude/skills/cura-e-selos/SKILL.md:49–54`.
+- **B. Pedir `!` literal e temporário para os nomes comprovados.** Fixar escopo, dono, expiração, `124` com zero `FALHA` até o corte e prova integral verde sem teto no SHA de cada pouso, mantendo os demais portões. Custo de conferência e prova adicional por SHA. Só `codex_pergunta` e `disjuntor` já somavam **15 min 46 s** na árvore anterior do comboio. O custo na r3 é [nao verificado]. `CLAUDE.md:189–203`, `CLAUDE.md:219–226`, `app/docs/CORTES.md:674`, `x_aval_comboio_v2.txt:1`.
+
+## 16/12 23:20 · sessao 4376278da023 · O10-D-PERMUTA-RECIPROCA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar RED-CERTO e suíte, depois opus verificar | onde: app/ponto/portas/celula.py:1197
+
+A consulta de ausência roda imediatamente antes de `igual` na repetição. Na aplicação, roda por lado e acumula os impedimentos. As recusas por CNPJ, vínculo, desligamento e lavra incluem a ausência com o mesmo texto. Só os dois arquivos do brief foram alterados. [celula.py:1001](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/portas/celula.py:1001), [celula.py:1197](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/portas/celula.py:1197), [test_o10d_permuta_reciproca.py:266](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:266)
+
+Os dois arquivos compilaram em memória, `git diff --check` passou e os seis diffs abaixo passaram em `git apply --check` contra a candidata. Suíte, RED na base e execução dos mutantes [nao verificado]. Na leitura inicial, uma janela de 131 linhas excedeu a referência de ~120. [celula.py:987](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/portas/celula.py:987), [test_o10d_permuta_reciproca.py:445](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:445) [nao verificado]
+
+### RED esperado
+
+| Caso | Asserção esperada |
+|---|---|
+| Ausência com falta de plantão, CNPJ diferente, vínculo vencido ou lavra | A base j7 perde o outro motivo. O teste de vínculo exige ambos os avisos também após uma permuta aplicada. [test_o10d_permuta_reciproca.py:287](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:287) | [nao verificado]
+| Repetição intacta nas quatro células | Os três estados vivos dão `recusada` com o aviso completo. `rejeitada` dá `igual`. O teste verifica escritas, callbacks e estado das células. [test_o10d_permuta_reciproca.py:184](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:184) | [nao verificado]
+| Ordem das travas | Donos, cartas, células e consulta. A j7 consulta antes de entrar nas barreiras na aplicação e antes de conferir a ausência de reedição na repetição. A aplicação também cobre a célula faltante. [test_o10d_permuta_reciproca.py:565](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:565), [test_o10d_permuta_reciproca.py:619](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:619) |
+
+### Mutantes independentes
+
+Cada diff parte da candidata de 116.285 bytes. [celula.py:987](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/portas/celula.py:987)
+
+**(a)** Pula a guarda de `igual`. A repetição com ausência viva retornaria `igual`. 116.019 bytes. [test_o10d_permuta_reciproca.py:184](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:184)
+
+```diff
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -1196,6 +1196,2 @@
+                     ).exists():
+-                        _barr = _ausencias_vivas_da_permuta(lados)
+-                        if _barr:
+-                            _locais.extend({'dias': 0, 'de': None, 'ate': None, 'texto': t} for t in _barr)
+-                            raise _PermutaRecusada(None)
+                         return 'igual'
+```
+
+**(b1)** Omite o aviso de ausência na recusa por CNPJ. 116.129 bytes. [test_o10d_permuta_reciproca.py:291](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:291)
+
+```diff
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -1203,4 +1203,2 @@
+             if _emp is None or _emp != _empresa_do_colab(colab_b.pk):
+-                _locais.extend({'dias': 0, 'de': None, 'ate': None, 'texto': t}
+-                               for t in _ausencias_vivas_da_permuta(lados))
+                 raise _PermutaRecusada('permuta entre EMPRESAS diferentes (CNPJ) nao existe (regra 3)')
+```
+
+**(b2)** Omite o aviso de ausência na recusa por vínculo ou desligamento. 116.248 bytes. [test_o10d_permuta_reciproca.py:295](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:295)
+
+```diff
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -1021,3 +1021,3 @@
+     if out:
+-        return out + _ausencias_vivas_da_permuta(lados)
++        return out
+     # (4) competencia LAVRADA (TXT emitido ou holerite publicado): a guarda da regeneracao, nas quatro celulas. [nao verificado]
+```
+
+**(b3)** Omite o aviso de ausência na recusa por lavra. 116.253 bytes. [test_o10d_permuta_reciproca.py:307](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:307)
+
+```diff
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -1034,3 +1034,3 @@
+     if out:
+-        return out + _ausencias_vivas_da_permuta(lados)
++        return out + []
+     for c, cede, assume in lados:
+```
+
+**(c)** Restaura a recusa exclusiva da j7. O caso com falta de plantão perderia esse aviso. 115.937 bytes. [test_o10d_permuta_reciproca.py:287](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:287)
+
+```diff
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -1021,3 +1021,3 @@
+     if out:
+-        return out + _ausencias_vivas_da_permuta(lados)
++        return out
+     # (4) competencia LAVRADA (TXT emitido ou holerite publicado): a guarda da regeneracao, nas quatro celulas. [nao verificado]
+@@ -1034,5 +1034,4 @@
+     if out:
+-        return out + _ausencias_vivas_da_permuta(lados)
++        return out
+     for c, cede, assume in lados:
+-        out.extend(_ausencias_vivas_da_permuta(((c, cede, assume),)))
+         try:
+@@ -1175,2 +1174,6 @@
+             lados = [(colab_a, d1, d2), (colab_b, d2, d1)]
++            _barr = _ausencias_vivas_da_permuta(lados)
++            if _barr:
++                _locais.extend({'dias': 0, 'de': None, 'ate': None, 'texto': t} for t in _barr)
++                raise _PermutaRecusada(None)
+             trilha_pk = LogAuditoria.objects.filter(
+@@ -1196,6 +1199,2 @@
+                     ).exists():
+-                        _barr = _ausencias_vivas_da_permuta(lados)
+-                        if _barr:
+-                            _locais.extend({'dias': 0, 'de': None, 'ate': None, 'texto': t} for t in _barr)
+-                            raise _PermutaRecusada(None)
+                         return 'igual'
+@@ -1203,4 +1202,2 @@
+             if _emp is None or _emp != _empresa_do_colab(colab_b.pk):
+-                _locais.extend({'dias': 0, 'de': None, 'ate': None, 'texto': t}
+-                               for t in _ausencias_vivas_da_permuta(lados))
+                 raise _PermutaRecusada('permuta entre EMPRESAS diferentes (CNPJ) nao existe (regra 3)')
+```
+
+**(d)** Consulta as quatro células antes da trava dos donos e reaproveita os avisos. Os dois selos encontrariam a consulta antes das travas. 116.199 bytes. [test_o10d_permuta_reciproca.py:565](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:565), [test_o10d_permuta_reciproca.py:619](/home/ronald/wt-codex-o10-d-permuta-reciproca-231356/app/ponto/tests/test_o10d_permuta_reciproca.py:619)
+
+```diff
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -1021,3 +1021,3 @@
+     if out:
+-        return out + _ausencias_vivas_da_permuta(lados)
++        return out
+     # (4) competencia LAVRADA (TXT emitido ou holerite publicado): a guarda da regeneracao, nas quatro celulas. [nao verificado]
+@@ -1034,5 +1034,4 @@
+     if out:
+-        return out + _ausencias_vivas_da_permuta(lados)
++        return out
+     for c, cede, assume in lados:
+-        out.extend(_ausencias_vivas_da_permuta(((c, cede, assume),)))
+         try:
+@@ -1136,2 +1135,3 @@
+             # A trava dos dois donos cobre também células ausentes e precede as guardas de interjornada e DSR.
++            _ausencias = _ausencias_vivas_da_permuta([(colab_a, d1, d2), (colab_b, d2, d1)])
+             _donos = (colab_a.pk, colab_b.pk)
+@@ -1196,3 +1196,3 @@
+                     ).exists():
+-                        _barr = _ausencias_vivas_da_permuta(lados)
++                        _barr = _ausencias
+                         if _barr:
+@@ -1204,5 +1204,5 @@
+                 _locais.extend({'dias': 0, 'de': None, 'ate': None, 'texto': t}
+-                               for t in _ausencias_vivas_da_permuta(lados))
++                               for t in _ausencias)
+                 raise _PermutaRecusada('permuta entre EMPRESAS diferentes (CNPJ) nao existe (regra 3)')
+-            _barr = _barreiras_da_permuta(lados, _emp)
++            _barr = _barreiras_da_permuta(lados, _emp) + _ausencias
+             if _barr:
+```
 
 ## 16/12 23:12 · sessao 31f5c60c7a26 · O10-D-PERMUTA-RECIPROCA · leitura · origem=Code
 
@@ -841,34 +1032,4 @@ As divergências da fatia 1 têm resposta no V3 ou na lei escrita. A abertura pa
 
 **Pronto** exige `LANCADO > 0` no `vercode` para uma volta real de mão única, com hora, SHA e PID conferidos na trilha, sem pouso nem `!` disparado. Os 14 `LANCADO` do anexo são agregados de 03–05/12 e a mão das obras fica [nao verificado]. A régua antes/depois usa janelas comparáveis de 99 min. O antes registrado é de 276 turnos e 1,208 ponto de `%COTA` em `COLHE-AUTO`, contando todo o trabalho atribuído às janelas. O depois, o lançamento de aceite e os resultados dos REDs ficam [nao verificado]. `x_aval.txt:1`, `x_disparos.txt:2–9`, `x_contrato_3b.md:47–51`, `app/docs/RELATO.md:5843–5845`, `bin/acorda.py:242–245`
 
-## 16/12 22:43 · sessao 0ee8cc96c93b · ACORDA-NA-PORTA-USO · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 4 | proximo: isolar a prova do selo e tratar falhas do temporário | onde: bin/suite_impacto_host.sh:18
-
-**BLOQUEIA**
-
-1. O falso `71` por `SECONDS` foi corrigido. O redirecionamento tira o stderr original do selo e dos filhos que o herdam, mas o temporário fica no `/tmp` gravável compartilhado com eles. Um selo com o mesmo UID pode preencher ou apagar a prova. Isso permite `1 → 71` na classificação de uma saída espontânea `124/137`, ou `71 → 1` num disparo real. `bin/suite_impacto_host.sh:18–32,68–75`
-2. Se a abertura do temporário falhar após `mktemp`, o selo nem roda e a falha cai no ramo vermelho `1`. A falha do próprio `mktemp` tem diagnóstico e retorna `71`. `bin/suite_impacto_host.sh:18–34`
-3. A falha de `rm` é ignorada e pode deixar o temporário para trás com retorno `0`. Também falta limpeza na interrupção após a criação. `bin/suite_impacto_host.sh:18–44`
-
-A função exportada recebe a pasta por argumento e o `bwrap` fornece `/tmp` e `TMPDIR`. O anexo registra timeout real com `124`, mas só cobre a falsificação pelo stderr comum. Outros diagnósticos do GNU `timeout -v` junto de `124/137`, inclusive por sinal externo encaminhado, ficam [nao verificado]. `bin/suite_impacto_host.sh:6–7,68–75` `bin/tests/test_suite_impacto.py:1009–1033` `x_red.txt:1–4`
-
-**FILA**
-
-- Filho em segundo plano pode manter aberto o pipe de `saida` além do teto. `bin/suite_impacto_host.sh:24–25`
-- `timeout` indisponível vira vermelho. `bin/suite_impacto_host.sh:24–32`
-- A rota remota converte `75` em `1`. `bin/suite.sh:807`
-- Falha ao gravar `.fim` pode preservar `0`. `bin/volta_intermediaria.sh:107–109`
-
-Reexecução das sondas, `bwrap` real, hash e produção [nao verificado].
-
-## 16/12 22:42 · sessao e2b493ea5636 · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: bloqueia 2 | proximo: liberar na tabela 2 a guarda da dobra e os pontos da medição provisória de R8 | onde: app/ponto/motor_calculo_v2.py:3168 e app/ponto/motor_calculo_v2.py:3393
-
-- **L-086.** A faixa `3147–3167` da tabela 2 termina antes da guarda por `minutos_extra_100_feriado`. A cura exige liberar a linha `3168` para usar o mesmo juízo do dia que a primeira gravação já consulta na linha `3504`. [Guarda da regravação](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/motor_calculo_v2.py:3168) · [Primeira gravação](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/motor_calculo_v2.py:3504)
-- **R8.** A janela provisória força `autorizado=False` antes de medir a saída. Essa medição pode publicar o alerta antes de o motor reaplicar o `sim`. A cura exige liberar o trecho da medição em `3393–3396` e o controle da emissão em `2094`, fora da tabela 2. [Medição provisória](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/motor_calculo_v2.py:3393) · [Emissão](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/motor_calculo_v2.py:2094) · [Reaplicação do sim](/home/ronald/wt-codex-par-pelo-turno-224101/app/ponto/motor_calculo_v2.py:3412)
-
-Parei antes da primeira edição. Candidata, ajustes dos selos, testes e patches dos mutantes ficaram pendentes. Execução e preservação dos minutos [nao verificado]. [nao verificado]
-
-_3450 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3452 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
