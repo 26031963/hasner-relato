@@ -8753,6 +8753,14 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 10:56 PUXADA FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO -> construtor_c93 no ar desde 10:55 (aval conferido verde)
 - 10:57 colhido O122-ETAPA-2 construtor_c6/r.rc (10:56 rc=0): cura conferida 4df7431c9, catalogo lido depois dos vinculos; juntada com a main em f255402b7, 17 mutantes; cadeia c6 no ar
 - 10:58 ACORDA-NA-PORTA-USO espera a inteira k3 do comboio (job 1217104051_da906a6d na pista3, vivo as 10:58); OBRA OCIOSA conferida, nada a despachar antes dela
+- 11:00 colhido COBPARC-FUROS-LEITOR-PARCIAL verif_s2/r.rc (10:59 rc=3): volta s2 vermelha so em test_codex_n_vagas.sh, rodado porque a base era 1536c9e51 e o diff trouxe app/docs de outros pousos; a obra so muda um teste
+- 11:00 colhido COBPARC-FUROS-LEITOR-PARCIAL inteira_s2/r.rc (10:59 rc=3): nao rodou, a volta nao foi verde
+- 11:00 colhido COBPARC-FUROS-LEITOR-PARCIAL volta_s2/r.rc (10:59 rc=1): refeita como s3 sobre bf4bc1a3a (90d51f7ea); causa do selo n_vagas em logs/COBPARC-FUROS-LEITOR-PARCIAL/selo_n_vagas
+- 11:00 colhido BO-[nome]-DESTRAVA construtor_c2/r.rc (11:00 rc=0): so dubles e 1 cobranca nova, commit 0ca71e996; cadeia c2 no ar com 6 mutantes
+- 11:01 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA inteira_c5/r.rc (11:00 rc=3): inteira nao rodou, o verificador c5 trouxe 3 bloqueios (eram 4): relogio do GET e da porta, zero com calendario do tipo, feriado decidido duas vezes
+- 11:01 DECISAO TECNICA WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA: o aviso de zero pedido em 26/10 so aparece quando nenhuma foto de folga pode mudar o dia; na duvida a tela cala (mais restritiva). construtor_c6 no ar
+- 11:02 colhido O155 sonda_devido/r.rc (11:02 rc=0): sombra, 1.906 mensais de 09 a 11; regra de hoje x celula difere em 507 (179, 155, 173); 0 empresa com TXT simulado diferente; prontidao muda em 26
+- 11:02 DESPACHO O155: o que a lei viva ja decide por parcela, inclusive celula de trabalho depois da demissao -> Codex
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
