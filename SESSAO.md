@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 17/12/2026 04:32:25.** Transcript: `7906bb0b-c449-4d0f-b7e8-a6afee98b56b.jsonl` (42.7 MB). Acoes na janela: **713**.
+**Medido em 17/12/2026 04:37:53.** Transcript: `7906bb0b-c449-4d0f-b7e8-a6afee98b56b.jsonl` (42.7 MB). Acoes na janela: **715**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 04:35:38 | Bash | Espera única: acorda quando sair resultado novo | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 04:35:34 | Bash |  | `cd /home/ronald/saas-hasner; cat /tmp/claude-1001/-home-ronald-saas-hasner/c7cd0f90-dd3b-4fbb-9019-09870fdec121/tasks/bm1ufz2xu.output; python3 bin/rc_sem_colher.py > /tmp/claude-1001/s/204834583257/scratchpad/rc.txt; cat /tmp/claude-1001/s/204834583257/scratchpad/rc.txt; grep 'RC SEM' /tmp/claude-1001/s/204834583257/scratchpad/rc.txt \| awk '{for(i=1;i<=NF;i++) if($i ~ /r\.rc$/) print $(i-1)"/"$i ...` |
 | 04:31:27 | Bash |  | `cd /home/ronald/saas-hasner; head -8 app/docs/RELATO.md \| cut -c1-160; n=$(grep -c '^- AVISO: CLEAR devido desde\\|^AVISO: CLEAR devido desde' <(head -12 app/docs/RELATO.md)); echo n=$n; sed -i '1,12s/AVISO: CLEAR devido desde [0-9:]*/AVISO: CLEAR devido desde 04:29/' app/docs/RELATO.md; head -8 app/docs/RELATO.md \| grep -n CLEAR \| cut -c1-120; python3 bin/rc_sem_colher.py; for f in PREVISTO-ZE ...` |
 | 04:30:58 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/204834583257/scratchpad; D=$PWD/logs/FILA-LIVRE; mkdir -p $D/le_1712{g,h,i} python3 - <<'E' import re,glob D='logs/FILA-LIVRE/' t=''.join(open(f).read() for f in glob.glob(D+'le_*/x_*') ) L=open('app/docs/BACKLOG.md').read().split('\n') fe=re.compile(r'FECHAD\|SUPERAD\|POUSAD\|NO AR\|FEITO\|FEITA\|RESPONDID\|CONGELAD\|ENCERRAD\|SUBSTITU\|CUMPRID\|M ...` |
 | 04:30:40 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'E' import re,glob t=''.join(open(f).read() for f in glob.glob('logs/FILA-LIVRE/le_*/x_*') ) L=open('app/docs/BACKLOG.md').read().split('\n') fe=re.compile(r'FECHAD\|SUPERAD\|POUSAD\|NO AR\|FEITO\|FEITA\|RESPONDID\|CONGELAD\|ENCERRAD\|SUBSTITU\|CUMPRID\|MORTA\|APLICAD\|travada\|espera PAR\|espera a PAR\|suspens',re.I) n=0 for i,l in enumerate(L,1): if not l ...` |
