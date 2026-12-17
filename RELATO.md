@@ -8966,6 +8966,14 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 13:55 colhido BO-[nome]-DESTRAVA verif_c4/r.rc (13:48 rc=0): bloqueia 5, fila 2; oferta em dia trancado, linha mista, limbo sem leitor, consulta por pessoa e duble amplo
 - 13:55 colhido BO-[nome]-DESTRAVA inteira_c4/r.rc (13:48 rc=3): nao rodou pelo verificador
 - 13:55 DESPACHO BO-[nome]-DESTRAVA: c5 com 5 decisoes -> Codex construtor
+- 13:58 colhido ESMERIL-DA-FABRICA verif_f2/r.rc (13:56 rc=0): bloqueia 5, fila 3; prova da recusa no texto do .out, reserva orfa sem saida, pasta trocada, vez da suite e recusa presa a publicacao
+- 13:58 DECIDIDO PELA LEI contrato da 3b, secao 4 (prova incerta segura GO) e PARADA 5: a reserva incerta segue presa, agora exposta e com baixa manual; os 16 disparos no formato antigo da trilha viva nao prendem obra | contestavel
+- 13:58 DESPACHO ESMERIL-DA-FABRICA: 3b f3 com 9 decisoes -> Codex construtor
+- 13:58 colhido UI-SETAS-CLASSE construtor_s9/r.rc (13:57 rc=0): login renovado em dois testes de dezembro, conferido e commitado 3dc4b4472; o recorte com 24 mutantes prova a causa
+- 13:59 colhido O10-D-PERMUTA-RECIPROCA host_j17/r.rc (13:58 rc=0): selos de host verdes no hash 563586b7f
+- 13:59 colhido O10-D-PERMUTA-RECIPROCA pouso_j17/r.rc (13:58 rc=0): NO AR 450d93e77, migrate em dia, health 200, 0 cartas, sonda sem linha
+- 13:59 ESMERIL-ANDA-1712-1320 item 4 cumprido: ORDEM-VIVA-1712-1320 no BACKLOG com o marcador e as RAIAS no mesmo commit
+- 14:00 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA construtor_c8/r.rc (13:59 rc=0): a guarda pergunta a vigencia a juiza; conferido e commitado dbd438e43; a funcao separada da copia do calendario vai a julgamento do verificador
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -11692,6 +11700,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 13:59:33 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:3e1e0910a5 (2170 car., na trilha privada)
 
 **17/12 13:25:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fbea3fbedf (2237 car., na trilha privada)
 

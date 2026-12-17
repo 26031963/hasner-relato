@@ -1,7 +1,145 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 13:56** · publicado em **17/12/2026 13:57** (UTC-3)
+> Ultima resposta processada: **17/12/2026 13:59** · publicado em **17/12/2026 14:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 13:59 · sessao 4a2d900de87e · WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar a suíte Django e os quatro REDs, Opus verificar | onde: app/escala/services/fase_na_tela.py:251
+
+- **Vigência.** A guarda de `dias_que_mudam` chama `vinculo_cobre_a_data(ec_atual, desde)`. O censo apontou `calendario_de_fase` na base e passou nas quatro asserções na cópia, em execução isolada. A view lê a contagem para exibir a frase de que nada muda. `app/escala/services/fase_na_tela.py:251` · `app/escala/alimentacao.py:213` · `app/escala/tests/test_contract_juiz_escala.py:370` · `app/colaboradores/views_fase.py:118`
+- **Guarda do zero.** A contagem continua exigindo vínculo ativo, do mesmo tipo e sem fim. Extraí a igualdade que decide a cópia do calendário padrão para `_dispensa_copia_do_calendario_padrao`, pois o censo conta comparações de início e fim feitas na mesma função. Os testes existentes cobram o fim preenchido, a troca de tipo, o zero no vínculo ativo e a cópia do calendário. `app/escala/services/fase_na_tela.py:206` · `app/escala/services/fase_na_tela.py:249` · `app/core/censo_pergunta2.py:86` · `app/colaboradores/tests/test_fase_12x36_tela.py:119` · `app/colaboradores/tests/test_fase_12x36_tela.py:572` · `app/colaboradores/tests/test_fase_12x36_tela.py:579` · `app/colaboradores/tests/test_fase_12x36_tela.py:599`
+- **Docstring.** Registra que o vínculo ativo precisa cobrir `desde` e explica por que Salvar pode estender um vínculo com fim. O teste cobra o fim limpo e o plantão de 16/10 gravado. O template renderiza o aviso produzido pela view. `app/escala/services/fase_na_tela.py:219` · `app/colaboradores/tests/test_fase_12x36_tela.py:151` · `app/templates/colaboradores/partials/_fase_12x36.html:52`
+
+A compilação em memória, `git diff --check` e os quatro `git apply --check` passaram. As sondas isoladas reproduziram os quatro REDs. Suíte Django, testes da c7 e REDs de ponta a ponta [nao verificado]. `app/escala/services/fase_na_tela.py:211` · `app/colaboradores/views.py:248` · `app/colaboradores/views.py:287`
+
+### Mutantes independentes
+
+**Sem a guarda do fim.** A sonda devolveu zero com `data_fim` preenchida. O teste cobra que a prévia omita a frase e verifica que Salvar grava o plantão de 16/10. `app/colaboradores/tests/test_fase_12x36_tela.py:153`
+
+```diff
+--- a/app/escala/services/fase_na_tela.py
++++ b/app/escala/services/fase_na_tela.py
+@@ -247,7 +247,6 @@
+         lote = plantoes_atuais if plantoes_atuais is not None else plantoes_do_vinculo_no_mes(ec_atual, mes, ano)
+         plantao = {d for d in dias_mes if d in (lote if desde and d < desde else novo_mes)}
+         if (ec_atual is not None and ec_atual.ativa and te.pk == ec_atual.tipo_escala_id
+-                and ec_atual.data_fim is None
+                 and desde is not None and vinculo_cobre_a_data(ec_atual, desde)
+                 and not lote.tem_foto
+                 and _dispensa_copia_do_calendario_padrao(te, ec_atual, desde)
+```
+
+**Salvar folgas volta ao relógio do processo.** A sonda selecionou janeiro e fevereiro. O teste compara as fotos de Salvar folgas com as da cópia, que exige dezembro de 2026 e janeiro de 2027. `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:288`
+
+```diff
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -245,7 +245,8 @@
+     from colaboradores.services.vinculo import trocar_calendario_de_folga
+     trocar_calendario_de_folga(ec, cal, autor=request.user, motivo='tela do vinculo (escala-folgas)')
+     from colaboradores.services.historico_vinculo import registrar_mudanca  # HX-HISTORICO-ESCALA
+-    hoje = timezone.localdate()
++    from datetime import date
++    hoje = date.today()
+     registrar_mudanca(ec.colaborador, 'folgas', _folga_antes, str(cal) if cal else 'padrao do template',
+                       hoje, autor=request.user)
+     prox_ano, prox_mes = (hoje.year + 1, 1) if hoje.month == 12 else (hoje.year, hoje.month + 1)
+```
+
+**Painel volta ao relógio do processo.** A sonda projetou janeiro e fevereiro. O teste compara as datas renderizadas com as fotos da cópia. `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:290`
+
+```diff
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -284,7 +284,7 @@
+     # Zero persistencia: eh_dia_trabalho() usa ancora do colab quando disponivel.
+     import datetime as _dt
+     from escala.models import AgendaDia as _AgendaDia
+-    hoje = timezone.localdate()
++    hoje = _dt.date.today()
+     agenda_14d = []
+     if escala_ativa:
+         # AgendaDia tem precedencia. Indexa por data pra evitar N+1.
+```
+
+**Sem a chamada da juíza.** A sonda de outubro devolveu `0` para `desde=02/10`, com vínculo ativo a partir de `10/10`. A cópia devolveu `None`. O teste existente cobra a ausência do aviso nessa prévia. `app/colaboradores/tests/test_fase_12x36_tela.py:556` · `app/colaboradores/tests/test_fase_12x36_tela.py:570`
+
+```diff
+--- a/app/escala/services/fase_na_tela.py
++++ b/app/escala/services/fase_na_tela.py
+@@ -248,7 +248,7 @@
+         plantao = {d for d in dias_mes if d in (lote if desde and d < desde else novo_mes)}
+         if (ec_atual is not None and ec_atual.ativa and te.pk == ec_atual.tipo_escala_id
+                 and ec_atual.data_fim is None
+-                and desde is not None and vinculo_cobre_a_data(ec_atual, desde)
++                and desde is not None
+                 and not lote.tem_foto
+                 and _dispensa_copia_do_calendario_padrao(te, ec_atual, desde)
+                 and desde not in lote.outros_inicios):
+```
+
+## 17/12 13:57 · sessao d892cf150790 · UI-SETAS-CLASSE · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: obter do Code o Location dos dois 302 na base | onde: app/core/tests/test_setas_voltar_origem.py:105
+
+O anexo registra `302 != 200` na primeira requisição à Folha dos dois testes (`app/core/tests/test_setas_voltar_origem.py:160` e `:216`). A view exige autenticação e o destino configurado para uma sessão inválida é `/login/` (`app/folha/views.py:432`, `app/config/settings/base.py:107`). O `Location` dos 302 reportados está [nao verificado]. A edição ficou pendente dessa confirmação.
+
+- **Cura preparada.** Os dois métodos de dezembro fariam `force_login` antes do primeiro GET, seguindo os dois leitores que já renovam a sessão ao trocar a data (`app/core/tests/test_setas_voltar_origem.py:132`, `:141`, `:149` e `:206`). A proposta passou em `git apply --check`. RED reexecutado, GREEN e execução dos mutantes [nao verificado]. Os testes usam um banco PostgreSQL na configuração de CI (`app/config/settings/ci.py:6`).
+- **Outro achado no censo.** `VoltaDoFechamentoTest` faz login só no `setUp` e tem cinco métodos que congelam outra data sem novo login. O efeito depende do relógio da suíte no `setUp` e está [nao verificado] (`app/folha/tests/test_volta_do_fechamento.py:62`, `:100`, `:163`, `:185`, `:193`, `:201`, `app/core/runner_quarentena.py:98`).
+
+**Proposta de cura, pendente de confirmação**
+
+```diff
+--- a/app/core/tests/test_setas_voltar_origem.py
++++ b/app/core/tests/test_setas_voltar_origem.py
+@@ -147,6 +147,7 @@
+ 
+     @freeze_time('2026-12-25 12:00:00')
+     def test_href_sem_js_ignora_o_recorte_da_url_e_volta_a_folha(self):
++        self.client.force_login(self.gestor)
+         origem = reverse('folha:index')
+         empresa = self.empresa.pk
+         for entrada in (
+@@ -204,6 +205,7 @@
+ 
+     @freeze_time('2026-12-25 12:00:00')
+     def test_clique_em_fechamento_respeita_a_escolha_nos_seletores(self):
++        self.client.force_login(self.gestor)
+         origem = reverse('folha:index')
+         empresa = str(self.empresa.pk)
+         casos = (
+```
+
+**Mutante 1.** Remove o login de dezembro do teste sem JS. A asserção que deve derrubá-lo é a do primeiro GET à Folha (`app/core/tests/test_setas_voltar_origem.py:105` e `:160` na base). Aplicável sobre a proposta.
+
+```diff
+--- a/app/core/tests/test_setas_voltar_origem.py
++++ b/app/core/tests/test_setas_voltar_origem.py
+@@ -147,7 +147,6 @@
+ 
+     @freeze_time('2026-12-25 12:00:00')
+     def test_href_sem_js_ignora_o_recorte_da_url_e_volta_a_folha(self):
+-        self.client.force_login(self.gestor)
+         origem = reverse('folha:index')
+         empresa = self.empresa.pk
+         for entrada in (
+```
+
+**Mutante 2.** Remove o login de dezembro do teste de clique nos seletores. A asserção que deve derrubá-lo é a do primeiro GET à Folha, antes do Chromium (`app/core/tests/test_setas_voltar_origem.py:105` e `:216` na base). Aplicável sobre a proposta.
+
+```diff
+--- a/app/core/tests/test_setas_voltar_origem.py
++++ b/app/core/tests/test_setas_voltar_origem.py
+@@ -205,7 +205,6 @@
+ 
+     @freeze_time('2026-12-25 12:00:00')
+     def test_clique_em_fechamento_respeita_a_escolha_nos_seletores(self):
+-        self.client.force_login(self.gestor)
+         origem = reverse('folha:index')
+         empresa = str(self.empresa.pk)
+         casos = (
+```
 
 ## 17/12 13:56 · sessao b56b12239f9e · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -1657,419 +1795,4 @@ diff --git a/app/ponto/services/dia_decidido.py b/app/ponto/services/dia_decidid
              cartao,
 ```
 
-## 17/12 12:48 · sessao c52a7f7321e5 · REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE · construtor · origem=Code
-
-RESUMO: verde | proximo: certificação pelo Code e pelo verificador | onde: app/ponto/tests/test_s3_leitor_nao_chama_motor.py:51
-
-Retirei o Esmeril de `FORA_PORQUE_NAO_LEEM_DINHEIRO` e registrei a saída em 17/12. O Esmeril e o fechamento da folha apuram por `apurar_por_fatia`. [test_s3_leitor_nao_chama_motor.py:51](/home/ronald/wt-codex-regua-do-periodo-vem-da-escala-de-hoje-124627/app/ponto/tests/test_s3_leitor_nao_chama_motor.py:51) · [esmeril_espelho.py:213](/home/ronald/wt-codex-regua-do-periodo-vem-da-escala-de-hoje-124627/app/ponto/services/esmeril_espelho.py:213) · [fechamento.py:965](/home/ronald/wt-codex-regua-do-periodo-vem-da-escala-de-hoje-124627/app/ponto/services/fechamento.py:965)
-
-**RED → verde → mutante.** Na base, `test_MORDE_a_lista_SO_ENCOLHE` falhou citando apenas `ponto/services/esmeril_espelho.py`, como no anexo x_2. Com a cura, passaram os quatro casos do selo. O mutante passou em `git apply --check` e, ao recolocar apenas a entrada no censo em memória, reproduziu a mesma falha. Rodei os casos sem banco, usando `unittest.TestCase` no lugar de `django.test.SimpleTestCase`, indisponível no Python local. Suíte Django completa [nao verificado]. [test_s3_leitor_nao_chama_motor.py:270](/home/ronald/wt-codex-regua-do-periodo-vem-da-escala-de-hoje-124627/app/ponto/tests/test_s3_leitor_nao_chama_motor.py:270)
-
-**Outro selo encontrado.** `PEDEM_AO_JUIZ` inclui `assinaturas_do_colab` entre os leitores que entregam a régua ao motor. O Esmeril ainda chama `get_motor_cct` dentro de `montar_motor`. Execução desse selo [nao verificado]. [test_regua_do_periodo_vem_da_janela.py:211](/home/ronald/wt-codex-regua-do-periodo-vem-da-escala-de-hoje-124627/app/ponto/tests/test_regua_do_periodo_vem_da_janela.py:211) · [esmeril_espelho.py:206](/home/ronald/wt-codex-regua-do-periodo-vem-da-escala-de-hoje-124627/app/ponto/services/esmeril_espelho.py:206)
-
-**Diff da cura**
-
-```diff
-diff --git a/app/ponto/tests/test_s3_leitor_nao_chama_motor.py b/app/ponto/tests/test_s3_leitor_nao_chama_motor.py
---- a/app/ponto/tests/test_s3_leitor_nao_chama_motor.py
-+++ b/app/ponto/tests/test_s3_leitor_nao_chama_motor.py
-@@ -48,6 +48,7 @@ DONOS = (
- # 29/09 01:xx (**2**, a troca do `colaboradores/services/calendario.py`). Dois dos sitios
- # (`ponto/selecao_periodo.py` e `ponto/services/esmeril_espelho.py`) o meu `grep` NAO tinha visto e a AST viu,
- # que e por que a varredura e por AST: censo de leitor por texto deixa leitor de fora.
-+# Em 17/12, `ponto/services/esmeril_espelho.py` sai do censo porque apura por `apurar_por_fatia`, o mesmo caminho da folha.
- #
- # A COBERTURA DO FALLBACK E MEDIDA, E A MEDICAO TEM DATA: em 30/09 17:2x, **530 de 530** ativos com
- # fechamento nas duas competencias -- o fallback nao alcancava ninguem. Isso NAO esta no nome de proposito:
-@@ -106,11 +107,6 @@ FORA_PORQUE_NAO_LEEM_DINHEIRO = {
-     # progresso, seria CRIAR o selo vazio -- contador que le o `DiaPago` nos dois lados compara a lavratura
-     # consigo mesma. Necessario, nao permitido.
-     'folha/porta_export.py': 'porta_export.py:44 -- le o espelho para comparar com o DiaPago',
--    # VIGIA de anomalia: A1 le `p.minutos_saida_antecipada > 180` / `p.minutos_atraso > 180` como MAGNITUDE de
--    # deslocamento, para achar cadastro errado. `DiaPago.horas_atraso` e POS-credito-parcial
--    # (`dia_pago.lavrar`: `max((m or 0) - usa, 0)`), entao ler dali MASCARARIA a anomalia que ele existe para
--    # ver. Vigia que le o numero pago para de ser vigia.
--    'ponto/services/esmeril_espelho.py': 'esmeril_espelho.py:121 -- magnitude de deslocamento, nao pagamento',
-     # JA LE O GRAVADO: o dinheiro dele e `resumo['total_trabalhadas']`, que
-     # `relatorios/cartao_pela_celula.py:167` SOBRESCREVE com `totais_da_folha` (e rotula "sem apuracao ainda"
-     # quando nao ha fechamento). Ele nao recalcula -- le a folha. O espelho entra por geometria e pelo rotulo.
-```
-
-**Mutante para aplicar sobre a cura**
-
-```diff
-diff --git a/app/ponto/tests/test_s3_leitor_nao_chama_motor.py b/app/ponto/tests/test_s3_leitor_nao_chama_motor.py
---- a/app/ponto/tests/test_s3_leitor_nao_chama_motor.py
-+++ b/app/ponto/tests/test_s3_leitor_nao_chama_motor.py
-@@ -107,6 +107,7 @@
-     # progresso, seria CRIAR o selo vazio -- contador que le o `DiaPago` nos dois lados compara a lavratura
-     # consigo mesma. Necessario, nao permitido.
-     'folha/porta_export.py': 'porta_export.py:44 -- le o espelho para comparar com o DiaPago',
-+    'ponto/services/esmeril_espelho.py': 'esmeril_espelho.py:121 -- magnitude de deslocamento, nao pagamento',
-     # JA LE O GRAVADO: o dinheiro dele e `resumo['total_trabalhadas']`, que
-     # `relatorios/cartao_pela_celula.py:167` SOBRESCREVE com `totais_da_folha` (e rotula "sem apuracao ainda"
-     # quando nao ha fechamento). Ele nao recalcula -- le a folha. O espelho entra por geometria e pelo rotulo.
-```
-
-## 17/12 12:40 · sessao 14113901d41d · CAL-RODAPE-E-PDF-SEM-CERTIDAO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar a suíte e os cinco mutantes com Django, ReportLab e pypdf | onde: app/relatorios/tests/test_furos_pdf_vocabulario.py:7
-
-A única chamada de produção do gerador está na exportação da Auditoria de espelhos. A view agora passa o estado e o `status_rotulo` do mesmo dia, sem consulta adicional. O PDF imprime os pares distintos na ordem do vocabulário e, dentro de cada estado, na ordem do texto. Cada item usa o rótulo inteiro e as cores do estado. `app/relatorios/views.py:1611` · `app/relatorios/views.py:1628` · `app/relatorios/furos_pdf.py:89` · `app/relatorios/furos_pdf.py:105`
-
-Pelo contrato da porta, cada dia retornado tem rótulo. Os ramos do D4 fornecem a frase do caso ou do vocabulário, inclusive quando a lavra tem rótulo vazio. A grade publica esse valor como `status_rotulo` e a view lê a chave diretamente. Dados fora desse contrato em produção [nao verificado]. `app/ponto/status_dia.py:195` · `app/ponto/status_dia.py:287` · `app/colaboradores/services/calendario.py:842` · `app/relatorios/views.py:1613`
-
-Na execução em memória, com Django e a renderização simulados, a base produziu as três frases genéricas do laudo. A candidata entregou os rótulos esperados e os cinco mutantes falharam nas regras correspondentes. Os três arquivos compilaram e os cinco blocos passaram em `git apply --check`. A suíte real parou na importação de `django.test`. A renderização, as cores no PDF, a paginação e o RED da suíte real na base e nos mutantes ficam [nao verificado]. O teste da view fixa a data e simula o dataset, exercitando o encaminhamento dos rótulos ao gerador. `app/relatorios/tests/test_furos_pdf_vocabulario.py:7` · `app/relatorios/tests/test_furos_pdf_vocabulario.py:92` · `app/relatorios/tests/test_furos_pdf_vocabulario.py:106` · `app/relatorios/tests/test_furos_pdf_vocabulario.py:126`
-
-## Diff da cura e dos testes [nao verificado]
-
-```diff
-diff --git a/app/relatorios/furos_pdf.py b/app/relatorios/furos_pdf.py
-index 143567539..a2dc0febb 100644
---- a/app/relatorios/furos_pdf.py
-+++ b/app/relatorios/furos_pdf.py
-@@ -1,2 +1,3 @@
- """PDF do mapa de furos — 4 mini-calendarios por A4 (grid 2x2)."""
-+from collections import defaultdict
- from io import BytesIO
-@@ -11,3 +12,3 @@ from reportlab.lib.styles import ParagraphStyle
- 
--from ponto.status_dia import ROTULO_STATUS
-+from ponto.status_dia import STATUS_DO_DIA
- 
-@@ -58,5 +59,6 @@ def _card_flow(card, data_ini, data_fim):
-                 continue
--            d, estado, dom = cel
-+            d, estado_rotulo, dom = cel
-             row.append(str(d.day))
--            if estado:
-+            if estado_rotulo:
-+                estado, _ = estado_rotulo
-                 estilos.append(('BACKGROUND', (ci, si), (ci, si), _C.get(estado, _FB_BG)))
-@@ -86,6 +88,10 @@ def gerar_pdf_furos_bytes(cards, empresa, data_ini, data_fim):
-         empresa.razao_social, data_ini.strftime('%d/%m/%Y'), data_fim.strftime('%d/%m/%Y')), st_h)]
--    estados = set()
-+    rotulos = defaultdict(set)
-     celulas, linha = [], []
-     for card in cards:
--        estados.update(cel[1] for semana in card['semanas'] for cel in semana if cel and cel[0])
-+        for semana in card['semanas']:
-+            for cel in semana:
-+                if cel and cel[0] and cel[1]:
-+                    estado, rotulo = cel[1]
-+                    rotulos[estado].add(rotulo)
-         linha.append(_card_flow(card, data_ini, data_fim))
-@@ -98,7 +104,6 @@ def gerar_pdf_furos_bytes(cards, empresa, data_ini, data_fim):
-     legenda = []
--    for estado, rotulo in ROTULO_STATUS.items():
--        if estado in estados:
--            curto = rotulo.partition(' — ')[0].partition(': ')[0]
-+    for estado in STATUS_DO_DIA:
-+        for rotulo in sorted(rotulos.get(estado, ())):
-             fundo, texto = _C.get(estado, _FB_BG), _T.get(estado, _FB_TX)
--            legenda.append(f'<span backColor="{fundo.hexval()}" color="{texto.hexval()}">{escape(curto)}</span>')
-+            legenda.append(f'<span backColor="{fundo.hexval()}" color="{texto.hexval()}">{escape(rotulo)}</span>')
-     if legenda:
-diff --git a/app/relatorios/tests/test_furos_pdf_vocabulario.py b/app/relatorios/tests/test_furos_pdf_vocabulario.py
-index 79aa1aef7..d66add142 100644
---- a/app/relatorios/tests/test_furos_pdf_vocabulario.py
-+++ b/app/relatorios/tests/test_furos_pdf_vocabulario.py
-@@ -1,2 +1,2 @@
--from datetime import date, timedelta
-+from datetime import date, datetime, timedelta, timezone
- from io import BytesIO
-@@ -6,2 +6,3 @@ from unittest.mock import patch
- 
-+from django.test import RequestFactory, SimpleTestCase
- from pypdf import PdfReader
-@@ -9,3 +10,5 @@ from reportlab.lib.units import mm
- 
--from ponto.status_dia import ROTULO_STATUS, STATUS_DO_DIA
-+from ponto.status_dia import (
-+    ROTULO_EM_ANDAMENTO, ROTULO_EM_CURSO, ROTULO_ISENTO, ROTULO_STATUS, STATUS_DO_DIA,
-+)
- from relatorios.furos_pdf import _C, _T, gerar_pdf_furos_bytes
-@@ -15,21 +18,42 @@ _INICIO = date(2026, 9, 7)
- _FIM = _INICIO + timedelta(days=6)
-+_EMPRESA = SimpleNamespace(razao_social='Empresa teste') [nao verificado]
- 
- 
--def _pagina(*cartoes):
-+def _cartao(indice):
-+    return {
-+        'colab': SimpleNamespace(nome=f'col{indice:02}', matricula_hasner=None, posto_id=None),
-+        'telefone': None,
-+        'nfuro': 0,
-+        'furos': [],
-+    }
-+
-+
-+def _pdf(*cartoes):
-     cards = [
--        {
--            'colab': SimpleNamespace(nome=f'col{indice:02}', matricula_hasner=None, posto_id=None),
--            'telefone': None,
--            'semanas': [[
--                (_INICIO + timedelta(days=dia), estado, dia == 6)
--                for dia, estado in enumerate(estados)
--            ] + [None] * (7 - len(estados))],
--            'nfuro': 0,
--            'furos': [],
--        }
--        for indice, estados in enumerate(cartoes, start=1)
-+        dict(_cartao(indice), semanas=[[
-+            (_INICIO + timedelta(days=dia), par, dia == 6)
-+            for dia, par in enumerate(pares)
-+        ] + [None] * (7 - len(pares))])
-+        for indice, pares in enumerate(cartoes, start=1)
-     ]
--    empresa = SimpleNamespace(razao_social='Empresa teste') [nao verificado]
--    pdf = gerar_pdf_furos_bytes(cards, empresa, _INICIO, _FIM)
--    return PdfReader(BytesIO(pdf)).pages[0]
-+    return PdfReader(BytesIO(gerar_pdf_furos_bytes(cards, _EMPRESA, _INICIO, _FIM)))
-+
-+
-+def _itens_da_legenda(pagina):
-+    topo = ' '.join(pagina.extract_text().split()).partition('col01')[0]
-+    itens = topo.partition('Legenda ·')[2]
-+    return [item.strip() for item in itens.split('·')] if itens else []
-+
-+
-+def _operacoes_com_cor(pagina):
-+    # rg define a cor de preenchimento usada pelo retângulo (re) e pelo texto (Tj).
-+    cores = ['000000']
-+    for valores, operador in pagina.get_contents().operations:
-+        if operador == b'q':
-+            cores.append(cores[-1])
-+        elif operador == b'Q':
-+            cores.pop()
-+        elif operador == b'rg':
-+            cores[-1] = ''.join(f'{round(float(canal) * 255):02x}' for canal in valores)
-+        yield valores, operador, cores[-1]
- 
-@@ -43,17 +67,10 @@ class FurosPdfVocabularioTest(TestCase):
-     def test_pdf_pinta_fundo_e_numero_dos_dias_com_as_cores_da_grade(self):
--        pagina = _pagina(('ausencia', 'sem_certidao', 'sem_dados', 'escala_suspeita', 'previsto'))
--        # No PDF, rg define a cor de preenchimento usada pelo retângulo (re) e pelo texto (Tj).
-+        estados = ('ausencia', 'sem_certidao', 'sem_dados', 'escala_suspeita', 'previsto')
-+        pagina = _pdf([(estado, ROTULO_STATUS[estado]) for estado in estados]).pages[0]
-         fundos, numeros = [], {}
--        cores = ['000000']
--        for valores, operador in pagina.get_contents().operations:
--            if operador == b'q':
--                cores.append(cores[-1])
--            elif operador == b'Q':
--                cores.pop()
--            elif operador == b'rg':
--                cores[-1] = ''.join(f'{round(float(canal) * 255):02x}' for canal in valores)
--            elif operador == b're' and abs(float(valores[2]) - 11.5 * mm) < 0.001:
--                fundos.append(cores[-1])
-+        for valores, operador, cor in _operacoes_com_cor(pagina):
-+            if operador == b're' and abs(float(valores[2]) - 11.5 * mm) < 0.001:
-+                fundos.append(cor)
-             elif operador == b'Tj' and str(valores[0]) in {'7', '8', '9', '10', '11'}:
--                numeros[str(valores[0])] = cores[-1]
-+                numeros[str(valores[0])] = cor
- 
-@@ -64,15 +81,75 @@ class FurosPdfVocabularioTest(TestCase):
- 
--    def test_legenda_reune_so_os_estados_presentes_no_topo(self):
--        pagina = _pagina(('ausencia', 'ausencia', 'sem_dados', None), ('sem_certidao',))
--        topo, primeiro_cartao, _ = ' '.join(pagina.extract_text().split()).partition('col01')
--        self.assertTrue(primeiro_cartao)
--        _, legenda, itens = topo.partition('Legenda ·')
--        self.assertTrue(legenda)
--        self.assertCountEqual([item.strip() for item in itens.split('·')], [
--            'Ausencia registrada', 'Situacao do dia nao certificada', 'Sem dados',
-+    def test_legenda_reune_so_os_pares_presentes_no_topo_em_ordem(self):
-+        ausencia = ('ausencia', 'Revisão & registro — dia: completo')
-+        outra_ausencia = ('ausencia', 'Abono parcial')
-+        sem_dados = ('sem_dados', ROTULO_STATUS['sem_dados'])
-+        pagina = _pdf((sem_dados, ausencia, None), (outra_ausencia, ausencia)).pages[0]
-+        self.assertIn('col01', pagina.extract_text())
-+        self.assertEqual(_itens_da_legenda(pagina), [
-+            outra_ausencia[1], ausencia[1], sem_dados[1],
-         ])
- 
--    def test_legenda_le_a_versao_atual_do_rotulo_do_dono(self):
--        with patch.dict(ROTULO_STATUS, {'ausencia': 'Rótulo de teste & revisão — explicação'}): [nao verificado]
--            texto = _pagina(('ausencia',)).extract_text()
--        self.assertIn('Rótulo de teste & revisão', texto) [nao verificado]
-+    def test_legenda_pinta_fundo_e_texto_dos_dois_rotulos_do_mesmo_estado(self):
-+        rotulos = ('Abono integral', 'Abono parcial')
-+        pagina = _pdf([('ausencia', rotulo) for rotulo in rotulos]).pages[0]
-+        fundos, textos = [], {}
-+        for valores, operador, cor in _operacoes_com_cor(pagina):
-+            if operador == b'Tj' and str(valores[0]) == 'col01':
-+                break
-+            if operador == b're':
-+                fundos.append(cor)
-+            elif operador == b'Tj' and str(valores[0]).strip() in rotulos:
-+                textos[str(valores[0]).strip()] = cor
-+        self.assertEqual(textos, dict.fromkeys(rotulos, '6d28d9'))
-+        self.assertEqual(fundos, ['f3e8ff', 'f3e8ff'])
-+
-+    def test_pdf_cabe_em_uma_pagina_sem_cartoes_e_com_os_11_estados(self):
-+        vazio = _pdf()
-+        self.assertEqual(len(vazio.pages), 1)
-+        texto = vazio.pages[0].extract_text()
-+        self.assertIn('Auditoria de espelhos', texto)
-+        self.assertNotIn('Legenda', texto)
-+
-+        pares = [
-+            (estado, ROTULO_ISENTO if estado == 'ok' else rotulo)
-+            for estado, rotulo in ROTULO_STATUS.items()
-+        ]
-+        self.assertEqual(len(pares), 11)
-+        completo = _pdf(pares[:7], pares[7:])
-+        self.assertEqual(len(completo.pages), 1)
-+        pagina = completo.pages[0]
-+        self.assertEqual(_itens_da_legenda(pagina), [rotulo for _, rotulo in pares])
-+        self.assertIn('col02', pagina.extract_text())
-+
-+
-+class FurosPdfViewTest(SimpleTestCase):
-+    def test_view_exporta_os_rotulos_dos_tres_dias_do_calendario(self):
-+        from colaboradores.models import Colaborador, Empresa
-+        from relatorios.views import furos_espelho
-+
-+        pares = [('ok', ROTULO_ISENTO), ('aberto', ROTULO_EM_ANDAMENTO), ('previsto', ROTULO_EM_CURSO)]
-+        card = dict(_cartao(1), cal={'dias': [
-+            {'data': _INICIO + timedelta(days=i), 'status': estado, 'status_rotulo': rotulo}
-+            for i, (estado, rotulo) in enumerate(pares)
-+        ]})
-+        request = RequestFactory().get('/relatorios/furos/', {
-+            'empresa_id': '1', 'formato': 'pdf', 'todos': '1',
-+            'data_ini': _INICIO.isoformat(), 'data_fim': _FIM.isoformat(),
-+        })
-+        request.user = SimpleNamespace(is_staff=True, is_authenticated=True)
-+        agora = datetime(2026, 9, 9, 9, tzinfo=timezone.utc)
-+        with (
-+            patch('django.utils.timezone.now', return_value=agora),
-+            patch.object(Empresa.objects, 'filter') as empresas,
-+            patch.object(Colaborador.objects, 'filter') as colaboradores,
-+            patch('colaboradores.queries.empresas_visiveis', return_value=[_EMPRESA]),
-+            patch('relatorios.furos.dataset_furos', return_value=[card]),
-+            patch('relatorios.furos.escalas_em_limbo', return_value=[]),
-+        ):
-+            empresas.return_value.first.return_value = _EMPRESA
-+            colaboradores.return_value.count.return_value = 1
-+            resposta = furos_espelho(request)
-+
-+        self.assertEqual(resposta['Content-Type'], 'application/pdf')
-+        pagina = PdfReader(BytesIO(resposta.content)).pages[0]
-+        self.assertEqual(_itens_da_legenda(pagina), [rotulo for _, rotulo in pares])
-diff --git a/app/relatorios/views.py b/app/relatorios/views.py
-index c7148f9f7..dcb3500d8 100644
---- a/app/relatorios/views.py
-+++ b/app/relatorios/views.py
-@@ -1611,5 +1611,5 @@ def furos_espelho(request):
-     for card in cards:
--        # UI unica: o mapa do PDF usa o MESMO status do calendario de ponto.
--        _st = {d['data']: d['status'] for d in card['cal']['dias']}
--        card['semanas'] = semanas_calendario(data_ini, data_fim, _st)
-+        # UI unica: o mapa do PDF usa o status e o rotulo do calendario de ponto.
-+        dias = {d['data']: (d['status'], d['status_rotulo']) for d in card['cal']['dias']}
-+        card['semanas'] = semanas_calendario(data_ini, data_fim, dias)
-     limbo = escalas_em_limbo(empresa, hoje=hoje) if empresa else []
-```
-
-## Mutantes sobre a cura
-
-**1. Rótulo genérico.** Substitui o texto do dia pelo texto do estado. A comparação da view acusa as três trocas e a dos 11 estados acusa a troca do rótulo de `ok`. `app/relatorios/tests/test_furos_pdf_vocabulario.py:121` · `app/relatorios/tests/test_furos_pdf_vocabulario.py:155`
-
-```diff
-diff --git a/app/relatorios/furos_pdf.py b/app/relatorios/furos_pdf.py
---- a/app/relatorios/furos_pdf.py
-+++ b/app/relatorios/furos_pdf.py
-@@ -10,7 +10,7 @@
-                                 Paragraph, Spacer)
- from reportlab.lib.styles import ParagraphStyle
- 
--from ponto.status_dia import STATUS_DO_DIA
-+from ponto.status_dia import ROTULO_STATUS, STATUS_DO_DIA
- 
- # Cores da grade e do resumo em _calendario_grade.html.
- _C = {'ok': colors.HexColor('#f0fdf4'), 'irregular': colors.HexColor('#fffbeb'),
-@@ -105,7 +105,7 @@
-     for estado in STATUS_DO_DIA:
-         for rotulo in sorted(rotulos.get(estado, ())):
-             fundo, texto = _C.get(estado, _FB_BG), _T.get(estado, _FB_TX)
--            legenda.append(f'<span backColor="{fundo.hexval()}" color="{texto.hexval()}">{escape(rotulo)}</span>')
-+            legenda.append(f'<span backColor="{fundo.hexval()}" color="{texto.hexval()}">{escape(ROTULO_STATUS[estado])}</span>')
-     if legenda:
-         st_legenda = ParagraphStyle('legenda', fontSize=7, leading=9)
-         flow.append(Paragraph('<b>Legenda</b> · ' + ' · '.join(legenda), st_legenda))
-```
-
-**2. Rótulo de outro dia.** Associa cada estado ao rótulo do dia anterior da lista, usando o último rótulo no primeiro dia. A ordem da legenda expõe as associações trocadas. `app/relatorios/tests/test_furos_pdf_vocabulario.py:155`
-
-```diff
-diff --git a/app/relatorios/views.py b/app/relatorios/views.py
---- a/app/relatorios/views.py
-+++ b/app/relatorios/views.py
-@@ -1610,7 +1610,9 @@
-     n_limpos = n_universo - n_com_furo
-     for card in cards:
-         # UI unica: o mapa do PDF usa o status e o rotulo do calendario de ponto.
--        dias = {d['data']: (d['status'], d['status_rotulo']) for d in card['cal']['dias']}
-+        dias_cal = card['cal']['dias']
-+        dias = {d['data']: (d['status'], dias_cal[i - 1]['status_rotulo'])
-+                for i, d in enumerate(dias_cal)}
-         card['semanas'] = semanas_calendario(data_ini, data_fim, dias)
-     limbo = escalas_em_limbo(empresa, hoje=hoje) if empresa else []
-     ctx = {
-```
-
-**3. Um rótulo por estado.** Conserva só o primeiro rótulo em ordem alfabética. A comparação acusa a perda do segundo item de `ausencia`. `app/relatorios/tests/test_furos_pdf_vocabulario.py:88`
-
-```diff
-diff --git a/app/relatorios/furos_pdf.py b/app/relatorios/furos_pdf.py
---- a/app/relatorios/furos_pdf.py
-+++ b/app/relatorios/furos_pdf.py
-@@ -103,7 +103,7 @@
-         celulas.append(linha)
-     legenda = []
-     for estado in STATUS_DO_DIA:
--        for rotulo in sorted(rotulos.get(estado, ())):
-+        for rotulo in sorted(rotulos.get(estado, ()))[:1]:
-             fundo, texto = _C.get(estado, _FB_BG), _T.get(estado, _FB_TX)
-             legenda.append(f'<span backColor="{fundo.hexval()}" color="{texto.hexval()}">{escape(rotulo)}</span>')
-     if legenda:
-```
-
-**4. Legenda sem cor.** Remove a cor do texto e o fundo dos itens. O teste compara as duas cores para os dois rótulos de `ausencia`. `app/relatorios/tests/test_furos_pdf_vocabulario.py:92`
-
-```diff
-diff --git a/app/relatorios/furos_pdf.py b/app/relatorios/furos_pdf.py
---- a/app/relatorios/furos_pdf.py
-+++ b/app/relatorios/furos_pdf.py
-@@ -104,8 +104,7 @@
-     legenda = []
-     for estado in STATUS_DO_DIA:
-         for rotulo in sorted(rotulos.get(estado, ())):
--            fundo, texto = _C.get(estado, _FB_BG), _T.get(estado, _FB_TX)
--            legenda.append(f'<span backColor="{fundo.hexval()}" color="{texto.hexval()}">{escape(rotulo)}</span>')
-+            legenda.append(escape(rotulo))
-     if legenda:
-         st_legenda = ParagraphStyle('legenda', fontSize=7, leading=9)
-         flow.append(Paragraph('<b>Legenda</b> · ' + ' · '.join(legenda), st_legenda))
-```
-
-**5. Estado ausente dos cartões.** Acrescenta `ok` quando o estado não aparece. A lista esperada acusa o item excedente e o caso vazio exige ausência de legenda. `app/relatorios/tests/test_furos_pdf_vocabulario.py:88` · `app/relatorios/tests/test_furos_pdf_vocabulario.py:111`
-
-```diff
-diff --git a/app/relatorios/furos_pdf.py b/app/relatorios/furos_pdf.py
---- a/app/relatorios/furos_pdf.py
-+++ b/app/relatorios/furos_pdf.py
-@@ -101,6 +101,7 @@
-     if linha:
-         linha.append('')
-         celulas.append(linha)
-+    rotulos.setdefault('ok', {'isento de ponto'})
-     legenda = []
-     for estado in STATUS_DO_DIA:
-         for rotulo in sorted(rotulos.get(estado, ())):
-```
-
-_3775 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3777 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
