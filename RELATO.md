@@ -9217,6 +9217,21 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 16:10 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA recorte_c8/r.rc (16:10 rc=0): nenhum mutante vivo
 - 16:13 opus final k2 APROVADO (16:05, arvore 7ca7930e3); B3 segue preso, a reprovacao e de sessao anterior ao clear: pergunta no topo; COBPARC sai sozinha, sem esperar a A4
 - 16:13 COBPARC-FUROS-LEITOR-PARCIAL: fatia do selo (6bc7ceed3, um arquivo de teste, B3 livre) deixa de esperar a A4 e entra na juncao do proximo pouso de produto, para nao gastar uma inteira so dela
+- 16:14 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_n3/r.rc (16:12 rc=0): commit 2161462de, os dois selos verdes na copia e 11 de 11 mutantes caem; DESPACHO verif_n3 -> Codex
+- 16:15 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA volta_c8/r.rc (16:10 rc=1): ruff verde e testes rc=125, pistas cheias e copia sem .env, nenhum teste rodou
+- 16:15 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA verif_c8/r.rc (16:10 rc=3): nao abriu por causa da volta
+- 16:15 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA inteira_c8/r.rc (16:10 rc=3): nao abriu por causa do verificador; volta relancada com nova tentativa quando falta vaga
+- 16:15 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c54/r.rc (16:12 rc=0): commit 572d8184e, 33 arquivos, a releitura usa os minutos publicados; recorte c54 no ar, volta, verificador e inteira encadeados
+- 16:16 colhido RECALCULO-APAGA-APROVACAO construtor_c2/r.rc (16:14 rc=0): commit a92606ad8, so testes; cadeia c2 no ar
+- 16:17 colhido PORTA-DO-EXPORT-SEM-BECO recorte_c1/r.rc (16:13 rc=1): 9.833 testes, 82 blocos vermelhos, 73 por duble de teste sem campo novo; construtor c2 no ar
+- 16:17 colhido PORTA-DO-EXPORT-SEM-BECO verif_c1/r.rc (16:14 rc=3): nao abriu
+- 16:17 colhido PORTA-DO-EXPORT-SEM-BECO inteira_c1/r.rc (16:14 rc=3): nao abriu
+- 16:17 colhido DESLIGADO-PORTA-DO-CHAMADO verif_k4/r.rc (16:15 rc=0): bloqueia 6; o primeiro e regressao, a regularizacao confirmada fica sem batida
+- 16:17 colhido DESLIGADO-PORTA-DO-CHAMADO inteira_k4/r.rc (16:15 rc=3): nao abriu
+- 16:17 DESPACHO DESLIGADO-PORTA-DO-CHAMADO: quanto afeta, antes de nova volta (aval LACO-MEDE-IMPACTO item 3) -> Codex
+- 16:18 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_n3/r.rc (16:16 rc=0): bloqueia 3, antes 4; um e desta volta (carimbo OK sobrevive a falha dupla) e vai na n4; log do manage.py no container e nome de arquivo no diagnostico ja existiam, vao a fila
+- 16:19 espera a cura da jaula: selo do inventario pessoal curado em copia, mede sem .env e sem rede; pousa junto com a n4 da SELOS
+- 16:19 espera o pouso do selo do inventario (SELOS n4)
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
