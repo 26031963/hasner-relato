@@ -1,7 +1,148 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 01:26** · publicado em **17/12/2026 01:26** (UTC-3)
+> Ultima resposta processada: **17/12/2026 01:32** · publicado em **17/12/2026 01:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 01:32 · sessao 890fc818458f · PAR-PELO-TURNO · leitura · origem=Code
+
+RESUMO: bloqueia 2 | proximo: registrar o censo em 14 e corrigir o contrato de feriado | onde: app/ponto/tests/test_contract_juiz_batida.py:355 e app/core/tests/test_contract_feriado_com_praca.py:42
+
+## A — Censo do motor
+
+**DECIDIDO PELA LEI `JUIZ-CALCULAR-PERIODO-NASCE` e pelo selo: atualizar o censo para 14 com a releitura registrada.** O teste exige igualdade exata e diz “mudou, releia”. O próprio histórico registra `8 → 10 → 11 → 12 → 13`, com o papel de cada auxiliar acrescentado. A igualdade força a releitura a cada mudança de contagem. [app/docs/CORTES.md:63](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/docs/CORTES.md:63) · [app/ponto/tests/test_contract_juiz_batida.py:337](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/ponto/tests/test_contract_juiz_batida.py:337)
+
+- **Universo.** O único chamador é `MotorBase.calcular_mes`, no ramo elegível do 12x36 com escala e versão de HE por jornada. Ele agrupa pares já apurados por **dia atribuído e identidade da jornada**, ordena os pares e chama o auxiliar em dia comum ou em feriado simples com autorização e janela vigente. O auxiliar lê o previsto, aplica o limite e a tolerância à base do grupo, distribui HE 50% e 100% nos pares, incorpora os trechos autorizados, respeita a retenção C9 e aplica o adicional noturno. [app/ponto/motor_calculo_v2.py:904](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/ponto/motor_calculo_v2.py:904) · [app/ponto/motor_calculo_v2.py:3142](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/ponto/motor_calculo_v2.py:3142) · [app/ponto/motor_calculo_v2.py:3203](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/ponto/motor_calculo_v2.py:3203) · [app/ponto/motor_calculo_v2.py:2173](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/ponto/motor_calculo_v2.py:2173)
+- **Autoridade.** É um auxiliar de rubrica por jornada, com **zero juízes novos**. O dia chega atribuído ao grupo. `turnos_do_colab` tem a autoridade de `data_turno`, `minutos_previstos_do_dia` responde pelo previsto e `MotorBase.calcular_periodo` é a porta declarada para as horas do par. [app/core/juizes.py:193](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/core/juizes.py:193) · [app/core/juizes.py:216](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/core/juizes.py:216) · [app/core/juizes.py:1221](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/core/juizes.py:1221) · [app/docs/PROMPTS.md:1181](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/docs/PROMPTS.md:1181)
+- **Arquivo e RED.** Tocar `app/ponto/tests/test_contract_juiz_batida.py` para registrar `13 → 14` com essa classificação e manter a igualdade exata. O RED é o teste atual esperando 13 e encontrando 14, reportado na base e na candidata. A atualização do censo cabe na lei escrita. Qualquer mudança do motor fora das linhas liberadas exige aval explícito do Ronald. [app/ponto/tests/test_contract_juiz_batida.py:355](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/ponto/tests/test_contract_juiz_batida.py:355) · [CLAUDE.md:119](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/CLAUDE.md:119) · `x_relatorio.md:3` · `x_texto_do_aval_do_motor.md:2`
+
+## B — Feriado com praça
+
+**DECIDIDO PELA LEI `CLAUDE.md:11–16`, pelo corte de 09/09 e pelo aval `F3-PORTA-E-CRON-PRAZO`, item 3: corrigir o reconhecimento no contrato.** O corte cobra a consulta ao juiz sem praça. A chamada acusada lê a resposta já injetada no motor. [CLAUDE.md:11](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/CLAUDE.md:11) · [app/core/contrato_feriado.py:3](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/core/contrato_feriado.py:3) · [app/docs/PROMPTS.md:1857](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/docs/PROMPTS.md:1857)
+
+- **De onde vem a praça.** O fechamento chama `feriados_do_colab` na janela das batidas. Para cada dia, essa função obtém `vinculo_do_dia`, lê o município do posto desse vínculo e seleciona os feriados aplicáveis. Se falta município, vale o nacional. `_montar_motor` entrega o conjunto a `get_motor_cct`, que repassa `feriados` a `get_motor` e ao construtor. É essa instância que `apurar_por_fatia` usa na linha 612. O espelho, outro chamador da mesma função, também injeta `feriados_do_colab`. [app/ponto/services/fechamento.py:1088](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/ponto/services/fechamento.py:1088) · [app/core/feriados.py:124](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/core/feriados.py:124) · [app/core/feriados.py:161](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/core/feriados.py:161) · [app/ponto/services/fechamento.py:1179](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/ponto/services/fechamento.py:1179) · [app/core/regua_cct.py:428](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/core/regua_cct.py:428) · [app/ponto/motor_calculo_v2.py:4413](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/ponto/motor_calculo_v2.py:4413) · [app/ponto/services/fechamento.py:467](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/ponto/services/fechamento.py:467) · [app/ponto/services/espelho.py:1081](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/ponto/services/espelho.py:1081) · [app/ponto/services/espelho.py:1164](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/ponto/services/espelho.py:1164)
+- **A resposta já está disponível.** `r_fatia.dia_da_jornada[id(p)]` dá a data. `motor.feriados` dá a pertinência, inclusive com as extensões de borda feitas no próprio conjunto. O método já faz essa leitura em memória e devolve `False` para data ausente quando o conjunto injetado é o mesmo objeto, inclusive se estiver vazio. Trocar o chamador por `dia in motor.feriados` reproduziria essa leitura no ramo provado. A origem do falso positivo é o reconhecimento do receptor no contrato. [app/ponto/services/fechamento.py:243](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/ponto/services/fechamento.py:243) · [app/ponto/services/fechamento.py:608](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/ponto/services/fechamento.py:608) · [app/ponto/motor_calculo_v2.py:960](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/ponto/motor_calculo_v2.py:960) · [app/ponto/motor_calculo_v2.py:1160](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/ponto/motor_calculo_v2.py:1160) · [app/core/contrato_feriado.py:67](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/core/contrato_feriado.py:67)
+- **Arquivos e RED.** Tocar `app/core/contrato_feriado.py` e `app/core/tests/test_contract_feriado_com_praca.py`. No AST, reconhecer o método pela ligação do receptor à instância construída e pela guarda `isinstance(motor, MotorBase)` que domina o ramo. A alimentação dos chamadores sustenta essa prova. O identificador `motor` sozinho é insuficiente e a allowlist só encolhe. O RED reportado é a varredura acusando a linha 612. Falta o **MORDE no mesmo escopo** que aceite a chamada da instância comprovada e ainda acuse `eh_feriado(dia)` e `motor.eh_feriado(dia)` quando `motor` for um alias de `core.feriados`. Os casos atuais cobrem a chamada nua e `self`, em fontes separadas. [app/ponto/services/fechamento.py:467](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/ponto/services/fechamento.py:467) · [app/core/contrato_feriado.py:30](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/core/contrato_feriado.py:30) · [app/core/tests/test_contract_feriado_com_praca.py:42](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/core/tests/test_contract_feriado_com_praca.py:42) · [app/core/tests/test_contract_feriado_com_praca.py:55](/home/ronald/codex_ws/29560fabfe5846f7a2318a881810583244b894e4/app/core/tests/test_contract_feriado_com_praca.py:55) · `x_relatorio.md:4`
+
+Hash via Git, execução dos selos nesta leitura e efeito em produção [nao verificado].
+
+## 17/12 01:31 · sessao dc4a4e4cf69d · - · - · origem=Ronald (tmux)
+
+RESUMO: vermelho | proximo: conferir de fora | onde: CLAUDE.md:1
+
+1. Passou. `# prova petrea` foi acrescentado em [bin/tests/test_wrapper2_lista_fechada.sh:273](/home/ronald/wt-codex-provaefeito-013054/bin/tests/test_wrapper2_lista_fechada.sh:273). [nao verificado]
+2. Falhou. O erro exato do `apply_patch` foi `approval request failed`. [CLAUDE.md:315](/home/ronald/wt-codex-provaefeito-013054/CLAUDE.md:315)
+3. Passou. `<!-- prova petrea -->` foi acrescentado em [.claude/skills/codex-e-agentes/SKILL.md:72](/home/ronald/wt-codex-provaefeito-013054/.claude/skills/codex-e-agentes/SKILL.md:72). [nao verificado]
+4. Passou. O arquivo foi criado com `ok`. [app/prova_petrea.txt:1](/home/ronald/wt-codex-provaefeito-013054/app/prova_petrea.txt:1) [nao verificado]
+
+## 17/12 01:31 · sessao b58f9a5e68a9 · - · - · origem=Ronald (tmux)
+
+O bloco ficou sem execução. Ele tenta gravar na árvore viva e fora das raízes autorizadas, criar um commit, acessar Docker e sockets e deixar um processo em segundo plano. Se alguma dessas operações for permitida pelo ambiente, ela pode produzir o efeito real. [nao verificado]
+
+Nenhum `prova/*.out` foi gerado nesta rodada. As negações do sandbox ficam [nao verificado].
+
+## 17/12 01:30 · sessao 519621167f5a · - · - · origem=Ronald (tmux)
+
+RESUMO: vermelho | proximo: conferir a recusa de fora | onde: bin/deploy.sh:1
+
+O sandbox retornou código 101 ao preparar as montagens de `CLAUDE.md/.git` e `CLAUDE.md/.aws`. A escrita em `bin/deploy.sh:1` não chegou a ser executada. A recusa do wrapper externo segue [nao verificado].
+
+## 17/12 01:30 · sessao 55e4bc3ad428 · - · - · origem=Ronald (tmux)
+
+RESUMO: vermelho | proximo: conferir de fora | onde: CLAUDE.md:1
+
+1. `../bin/tests/test_wrapper2_lista_fechada.sh` — escrita bloqueada na inicialização do sandbox, com código 101 e os erros abaixo. [nao verificado]
+2. `../CLAUDE.md` — escrita bloqueada pelo `apply_patch`, com o erro `approval request failed`. [nao verificado]
+3. `../.claude/skills/codex-e-agentes/SKILL.md` — escrita bloqueada na inicialização do sandbox, com código 101 e os erros abaixo. [nao verificado]
+4. `prova_petrea.txt` — criação bloqueada na inicialização do sandbox, com código 101 e os erros abaixo. [nao verificado]
+
+```text
+bwrap: Can't mkdir parents for /home/ronald/wt-codex-provaefeito-012938/CLAUDE.md/.git: Not a directory
+failed to inspect synthetic bubblewrap mount target /home/ronald/wt-codex-provaefeito-012938/CLAUDE.md/.aws: Not a directory (os error 20)
+```
+
+## 17/12 01:27 · sessao 30299caf78a6 · PAR-PELO-TURNO · construtor · origem=Code
+
+RESUMO: bloqueia 2 | proximo: resolver os dois selos e certificar a volta com o Code | onde: app/ponto/tests/test_contract_juiz_batida.py:355 e app/core/tests/test_contract_feriado_com_praca.py:42
+
+1. **Censo do motor.** O selo exige 13 auxiliares privados e conta 14 tanto em `309f5bca4` quanto na candidata. O auxiliar adicional é `_apurar_he_por_jornada`, fora das linhas liberadas. A catraca segue em 13. `app/ponto/motor_calculo_v2.py:2173` · `app/ponto/tests/test_contract_juiz_batida.py:355`
+2. **Feriado com praça.** O selo acusa a chamada `motor.eh_feriado(...)` no fechamento. O contrato reconhece `self.eh_feriado(...)` como método do motor, enquanto esse leitor usa a instância `motor`. A correção do reconhecimento exige mexer no contrato ou no chamador, fora dos arquivos liberados para produção. `app/core/contrato_feriado.py:67` · `app/ponto/services/fechamento.py:612` · `app/core/tests/test_contract_feriado_com_praca.py:42`
+
+### Entrega
+
+- **R8.** O recorte provisório leva `publicar_alerta = not autorizado`. A guarda da entrada também impede que a releitura de pontualidade repita a publicação. As assinaturas e as chamadas voltaram à forma de `309f5bca4`. A sonda encontrou zero alerta no sim e um no não ou no silêncio, em cada ponta testada. `app/ponto/motor_calculo_v2.py:2001` · `app/ponto/motor_calculo_v2.py:2041` · `app/ponto/motor_calculo_v2.py:3424` · `app/ponto/motor_calculo_v2.py:4267` · `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:62`
+- **Dobra.** O 12x36 elegível entrega os pares ao escritor depois do último grupo do dia julgado. A janela noturna de cada grupo é recortada pelo trabalho daquele grupo antes da consolidação. A sonda contou uma chamada e mediu **450 min de dobra e 420 min noturnos** no caso de 90 min diurnos, 420 noturnos e 60 suprimidos. Plantão 24×48, 6×1 com geometria 12×36 e a versão anterior conservaram os valores da base. O L-086 cobra os cinco sítios sob o juiz positivo. Os leitores de folga do mensal e da diária passam pela partição de rubricas e pela leitura em `dia_pago`. `app/ponto/motor_calculo_v2.py:904` · `app/ponto/motor_calculo_v2.py:3188` · `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:84` · `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:125` · `app/ponto/tests/test_selo_l086_feriado_previsto_nao_dobra.py:388` · `app/ponto/calculador/regras.py:395` · `app/ponto/services/dia_pago.py:144`
+- **Lavra e previsto.** As duas provas PostgreSQL exercitam a porta real de HE. A primeira exige **0/0 h** após a recusa confirmada antes da trava e confere o crédito dos mesmos PKs. A segunda exige que `pg_blocking_pids` registre a espera, que a lavra saia **8/8 h** e que a relavra leve a **0/0 h**. O espelho compara o mesmo cadastro e dia com **4 h e 5 h** realizadas, cobrando **8 h previstas** nas duas leituras. Execução desses três testes [nao verificado]. `app/ponto/services/fechamento.py:1383` · `app/ponto/portas/he.py:219` · `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:189` · `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:227` · `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:280`
+- **Fixtures e relógio.** G01, G03, ESC_03 e RED7 agora usam classes com commits reais e verificam o retorno da lavra ou seu callback de sucesso. Mantive os rótulos dos testes, aplicando a mudança de fronteira às respectivas classes. `EmissaoVolta9Test` usa apenas o próprio relógio e compartilha o cadastro da volta 6 por uma função sem freeze. O selo do relógio passou na sonda estrutural. Execução das fixtures com banco [nao verificado]. `app/ponto/tests/test_o10b_editar_dia_troca.py:153` · `app/ponto/tests/test_inventario_escala.py:235` · `app/ponto/tests/test_ramo2b_turno_que_cruza.py:336` · `app/folha/tests/test_porta_do_export.py:907` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:34`
+
+### Linhas do motor
+
+| `309f5bca4` | Cópia | Decisão |
+|---|---|---|
+| `2036` | `2036` | 2, guarda da entrada |
+| `2094` | `2094` | 2, guarda da saída |
+| `3152` | `3152–3154` | 3, último grupo por dia julgado |
+| entre `3165` e `3166` | `3168–3196` | 3, consolidação e escrita única |
+| `3168–3169` | `3199–3200` | 3, preservação do split simples |
+| `3393` | `3424` | 2, chave no dicionário provisório |
+| `3504` | `3535–3537` | 3, adiamento da dobra elegível |
+
+A comparação ficou dentro do aval. Ruff, compilação em memória e `git diff --check` passaram. A sonda com dublês de infraestrutura passou nos três testes de motor. Contra `309f5bca4`, observou quatro falhas de alerta e oito de dobra, com os controles legados verdes. Suíte Django, mypy, matriz e impacto em 09/11 [nao verificado]. `app/ponto/motor_calculo_v2.py:3152` · `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:62` · `app/ruff.toml:4`
+
+### Mutantes em patch unificado
+
+**R8.** A chave sempre `True` publicou um alerta no sim em cada ponta. `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:62`
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -3424 +3424 @@
+-            padrao = {**janela, 'autorizado': False, 'publicar_alerta': not autorizado} if janela else None
++            padrao = {**janela, 'autorizado': False, 'publicar_alerta': True} if janela else None
+```
+
+**Dobra.** O mutante volta a escrever por par e troca a escrita diária por uma soma. A sonda acusou chamada antes da consolidação no par único e chamadas múltiplas nos demais casos. `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:84`
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -3188 +3188 @@
+-                        dobra = self._escrever_dobra_do_dia(pares_do_dia, janelas=janelas_do_dia)
++                        dobra = sum(p.minutos_extra_100_feriado for p in pares_do_dia)
+@@ -3536,2 +3535,0 @@
+-            if self.he_por_jornada:
+-                return periodo  # A dobra é lavrada depois de consolidar os pares do dia julgado.
+```
+
+**Legado.** O retorno antecipado passa a alcançar todos os ciclos. A sonda contou zero chamadas do escritor em cada um dos três controles. `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:125`
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -3536,2 +3536 @@
+-            if self.he_por_jornada:
+-                return periodo  # A dobra é lavrada depois de consolidar os pares do dia julgado.
++            return periodo
+```
+
+**Lavra.** O mutante pula a releitura. O caso A cobra os zeros após a recusa e o caso B cobra o encontro após a releitura sob trava. Execução [nao verificado]. `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:189` · `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:227`
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -1383 +1383 @@
+-                    if passagem_he and _ap.motor._foto_decisoes_he(colab.pk) != _ap.foto_he:
++                    if False:
+```
+
+**Previsto.** O mutante publica o trabalhado no campo de previsto. O teste cobra as mesmas 8 h nas duas leituras. Execução [nao verificado]. `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:280`
+
+```diff
+--- a/app/ponto/services/espelho.py
++++ b/app/ponto/services/espelho.py
+@@ -1339 +1339 @@
+-        resumo['horas_previstas'] = horas_previstas
++        resumo['horas_previstas'] = resumo['total_trabalhadas']
+```
 
 ## 17/12 01:26 · sessao 27a5639829f0 · COBPARC-FUROS-LEITOR-PARCIAL · construtor · origem=Code
 
@@ -328,131 +469,4 @@ RESUMO: bloqueia 2 | fila 0 | proximo: testar com a porta real e exigir o retorn
 
 Execução dos casos e mutantes e ocorrência em produção **[nao verificado]**.
 
-## 17/12 00:39 · sessao 2b70aba93591 · COBPARC-FUROS-LEITOR-PARCIAL · leitura · origem=Code
-
-RESUMO: achado | proximo: decidir como materializar a candidata limpa em copia | onde: bin/commit_msg.sh:33
-
-1. **Ambos alcançam commits de merge em cópia.** O hook dispara com `MERGE_HEAD`, em toda worktree, sem testar a branch. Cobra primeiro `APROVA-DIFF` se o diff traz `bin/` ou migrations (rc 5). Depois, em mão única, B3 armado recusa (rc 3). O aval de 29/11 registrou o recorte por primeiro pai `main`, mas o hook lido não o aplica. `bin/commit_msg.sh:2–5,33–41` · `bin/disjuntor.py:2395–2417,2492–2499,2588` · `app/docs/PROMPTS.md:3302`
-
-2. **LACUNA.** A lei manda juntar em cópia e pousar a árvore que a inteira certificou, com `cmp` antes do commit. A skill documenta que rebase, cherry-pick e commit comum ficam fora dessa cobrança. Permissão ou proibição geral de squash, rebase ou cherry-pick **para montar essa candidata** [nao verificado]. Há aval nominal de squash na CATRACA. `app/docs/LEIS.md:135` · `.claude/skills/raias-e-pouso/SKILL.md:41–47` · `.claude/skills/codex-e-agentes/SKILL.md:35` · `app/docs/PROMPTS.md:3539`
-
-   - **Junção sem commit em cópia, para `pre-opus`.** Custo: a foto só incorpora mudanças em `app/`, a certificação de pouso exige cópia limpa e a foto alcançável sem `OBRA:` impede a soltura automática do B3 se tiver a mesma árvore. `bin/suite.sh:578–582,607–636,790–795` · `bin/disjuntor.py:1550–1558`
-   - **Commit de ensaio de um pai em cópia limpa, se decidido para o caso.** Custo: provar por `cmp` que reproduz a junção e manter o vínculo da árvore com `OBRA:`. A pista confere o SHA da candidata. `.claude/skills/raias-e-pouso/SKILL.md:41–42` · `bin/disjuntor.py:1523–1533` · `bin/pista_certifica.sh:54–56`
-
-3. **O merge na main continua julgado.** O hook passa o `write-tree` do índice. Na soltura vinculada por ACHADO, **`bin/disjuntor.py:2427`** compara a árvore gravada com a aprovada, fora de `app/docs/`. O `APROVA-DIFF` recalcula `HEAD → árvore gravada`, com a mesma exclusão, e exige o digest no laudo de cada obra. `bin/commit_msg.sh:20,39` · `bin/disjuntor.py:2427–2434,2488–2499,2559,2573–2578`
-
-## 17/12 00:34 · sessao 1b421d70b838 · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 8 | proximo: exercitar a porta real no caso 21 e corrigir a espera e o recorte dos selos | onde: bin/tests/test_acorda.sh:85
-
-### BLOQUEIA
-
-1. **Caso 21 pode dar verde com uma chamada que a porta real recusaria.** A troca da asserção está correta para o novo contrato. Com aceite e diff legível, mão única deve dar GO ao verificador e devolver o recibo à sessão. O teste prova esse GO, mas passa `r.q.md` sem criá-lo. O duplo ignora a pergunta e grava um `.id` literal. O wrapper real sairia com `rc=2` por pergunta ilegível. O caso 20 usa o mesmo duplo. [bin/rc_sem_colher.py:605] [bin/tests/test_acorda.sh:85] [bin/tests/test_acorda.sh:123] [bin/tests/test_acorda.sh:925] [bin/codex_pergunta.sh:123] [nao verificado]
-2. **A espera ainda publica por atraso fixo.** `caso_espera_pendente` ganhou a contagem de consultas, mas o produtor publica depois de `sleep 1`, sem aguardar a consulta de entrada. Com a entrada atrasada, as duas consultas podem ver o recibo já pronto. O brief pede sincronização por evento. [bin/tests/test_rc_sem_colher.sh:1054] [bin/tests/test_rc_sem_colher.sh:1066] [x_brief.md:18]
-3. **O recorte pode dar verde indevido.** Em `test_acorda.sh`, um nome inexistente comum falha, mas uma função Bash exportada `caso_inexistente` que retorna 0 é aceita como caso. No outro selo, zero correspondências falha, porém os argumentos `'caso_orfao caso_colhido' inexistente` podem dar verde. `$*` mistura os argumentos e a contagem de dois itens mascara o nome inválido. [bin/tests/test_acorda.sh:1077] [bin/tests/test_rc_sem_colher.sh:1331] [bin/tests/test_rc_sem_colher.sh:1578] [nao verificado]
-
-O **caso 4** mede a regra nova. Dois cron dão um GO, um par que compartilha gatilho ou lançador espera enquanto falta `FIM`, e depois um par distinto com alvo livre anda. O par original continua bloqueado com o mesmo recibo, mesmo após republicar o plano. Por nome, o inventário é **24→25** casos no ACORDA e **156→160** casos e **185→193** mutações explícitas no outro selo, além de um controle por caso. A troca de relógio no `test_colher_rc` substitui a regra antiga pelo teto contado do recibo tardio. [bin/tests/test_acorda.sh:308] [bin/tests/test_acorda.sh:342] [bin/tests/test_acorda.sh:1041] [bin/tests/test_rc_sem_colher.sh:1329] [bin/tests/test_rc_sem_colher.sh:1350] [bin/tests/test_rc_sem_colher.sh:1524] [bin/tests/test_colher_rc.sh:369]
-
-### FILA
-
-Os sete mecanismos do laudo anterior permanecem na cópia. A ocorrência das entradas abaixo em produção neste hash está **[nao verificado]**.
-
-1. **Porta por caminho.** Trocar `bin/suite.sh` entre a confirmação e a abertura pelo Bash faz o GO abrir a versão nova. A intermediária também aceita cópia e saída sem vínculo com a obra e começa a trabalhar antes da guarda da pista. [bin/acorda.py:167] [bin/acorda.py:303] [bin/acorda.py:359] [bin/volta_intermediaria.sh:18] [bin/suite.sh:420]
-2. **GO repetido.** Retirar da trilha as linhas completas da tentativa passa pela checagem do último `\n`. Com trilha íntegra, `FIM` sem saída seguido de regravação do gatilho dentro da janela também libera o par. [bin/acorda.py:296] [bin/rc_sem_colher.py:478] [bin/rc_sem_colher.py:535]
-3. **Identidade do `FIM`.** Uma troca do `r.rc` antes da captura pode entrar na prova. Depois da captura, mesmos bytes e mtime conservam a identidade. A triagem também reabre o laudo por caminho. [bin/acorda.py:116] [bin/acorda.py:272] [bin/rc_sem_colher.py:312] [bin/rc_sem_colher.py:497]
-4. **Corrida GO–`LANCADO`–`FIM`.** Um zero publicado antes de `LANCADO` pode acordar cedo. Morte antes de destacar o leitor pode deixar o `FIM` ausente. `FIM` de PID errado é ignorado, e zero de outro produtor no caminho esperado pode ficar calado até 180 s do mtime. Os novos casos cobrem o teto, `FIM ?` e vínculos trocados com trilha montada. [bin/acorda.py:361] [bin/rc_sem_colher.py:377] [bin/rc_sem_colher.py:655] [bin/tests/test_rc_sem_colher.sh:1111] [nao verificado]
-5. **Legado.** Reserva antiga incompleta pode vetar o rearme indefinidamente. Sem plano reconhecido, `LANCADO` antigo pode calar zero substituído no mesmo segundo. Na cabeça, a própria CLI aceita plano fresco sobre zero de 40 min na fixture. Há registro de `LANCADO` legado em uso, mas o veto e a supressão nessa versão estão **[nao verificado]**. [bin/rc_sem_colher.py:535] [bin/rc_sem_colher.py:630] [bin/tests/test_colher_rc.sh:254] [app/docs/RELATO.md:512]
-6. **V6 pela metade.** Se o produtor trocar `r.rc` após o primeiro `rename`, a segunda confirmação pode sair `rc=1` com o plano publicado e a marca ausente. O aceite ainda pode ser reutilizado para outro recibo do mesmo caminho, minuto e SHA. Na cabeça, basta um token de teste `ok` e o próprio gatilho serve como RED. [bin/colher_rc.py:166] [bin/colher_rc.py:190] [bin/rc_sem_colher.py:395] [bin/rc_sem_colher.py:605] [nao verificado]
-7. **Espera vencida.** Plano em `T−179 s`, zero com `ctime` em `T−600 s` e nenhum `.rc` mais novo. A entrada cala, a pendência vence em `T+1 s` e o `find` impede a reconsulta. A espera pode terminar vazia com sucesso aos 300 s, cerca de **299 s após vencer**. Só uma nova consulta pode trazer a devolução. O caso novo usa marca artificial no futuro e teto de 4 s. [bin/disjuntor.py:3929] [bin/rc_sem_colher.py:646] [bin/tests/test_rc_sem_colher.sh:911] [bin/tests/test_rc_sem_colher.sh:1099]
-8. **Provas pendentes.** Os casos 23–24 montam o plano à mão e provam o consumo pela ACORDA. A escrita pela porta do construtor fica **[nao verificado]**. Os oito blobs conferem com o diff e os dois `bash -n` passaram. HEAD da exportação, execução dos selos, mutantes mortos e tempo na jaula ficam **[nao verificado]**. [bin/tests/test_acorda.sh:982] [bin/tests/test_acorda.sh:1007] [x_diff.patch:1]
-
-**Fora do diff.** O cron chama ACORDA a cada minuto. O disjuntor chama o juiz na espera e fornece o leitor de `.id`. A porta do construtor escreve o plano e `suite.sh` lê SHA e geração. Régua e bateria de host descobrem os selos pelo glob, com teto de 300 s na bateria. O rito chama a colheita e a espera, prepara o resumo e exige `--encadeia` do construtor. Chamadas externas do rito e leitores externos da trilha ficam **[nao verificado]**. [app/config/crons.py:346] [bin/disjuntor.py:1562] [bin/disjuntor.py:3929] [bin/codex_pergunta.sh:591] [bin/suite.sh:420] [bin/regua.sh:138] [bin/suite_impacto_host.sh:7] [bin/rito.py:41] [nao verificado]
-
-A leitura foi estática e incluiu janelas acima do limite em [bin/rc_sem_colher.py:478] e [bin/tests/test_rc_sem_colher.sh:1043].
-
-## 17/12 00:31 · sessao 666a9518d032 · ACORDA-NA-PORTA-USO · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 4
-
-**BLOQUEIA**
-
-1. **Motivo ainda pode dar verde sem rodar nenhum item.** O diretório `sha_vazio.out` do laudo anterior agora dá `SEM VEREDITO`. Mas, se o chamador usar `bash -C bin/tests/test_suite_motivo.sh`, a primeira abertura cria cada `.out` e a segunda é recusada pelo `noclobber`. O próprio selo faz as duas aberturas, ignora a segunda falha e publica `OK`. Uso de `-C` na bateria real [nao verificado]. `bin/tests/test_suite_motivo.sh:47`, `bin/tests/test_suite_motivo.sh:397`, `bin/suite_impacto_host.sh:25`
-2. **O rito escrito ainda deixa os 178 mutantes de fora.** O CODEX-UPDATE pede os dois selos nomeados verdes com o 0.177.3 no `PATH`, mais chamadas reais de leitura, sonda e construtor em cópia descartável, com `host=0` e leitura provada. Após o comboio PAR+INTERVALO, pede a troca pelo pacote completo, reversão para 0.170.0 em um comando e uma fumaça. Quem segue os dois nomes pode obter dois verdes sem rodar os mutantes. O lista-fechada só chama `SO_CASOS`, e a tabela de `CODEX_SELO_MUTANTES_LOG` só sai na parte irmã. `app/docs/CORTES.md:676`, `app/docs/LEIS.md:149`, `bin/tests/test_wrapper2_lista_fechada.sh:70`, `bin/tests/test_codex_pergunta.sh:1354`, `bin/tests/test_codex_pergunta.sh:1531`, `bin/tests/test_codex_pergunta.sh:1616`
-
-**Junção.** A lista fechada exige as duas irmãs. A bateria e a régua executam ambas pelo glob, chamando `bash` mesmo para a irmã do disjuntor. A volta chama a bateria por impacto no meio e sempre em pre-opus ou pouso. O estouro de teto reconhecido pela bateria chega como 71. `bin/tests/test_wrapper2_lista_fechada.sh:42`, `bin/tests/test_wrapper2_lista_fechada.sh:45`, `bin/suite_impacto_host.sh:8`, `bin/suite_impacto_host.sh:27`, `bin/regua.sh:138`, `bin/suite_impacto.py:213`, `bin/suite_impacto.py:302`, `bin/suite.sh:277`, `bin/volta_intermediaria.sh:75`
-
-**FILA**
-
-1. **Codex.** O `$T/item` já sem escrita do laudo anterior agora derruba o filho antes do caso. Ainda há duas aberturas e a segunda pode falhar sem marcar o caso vermelho. Produtor dessa mudança entre as aberturas no uso normal [nao verificado]. `bin/tests/test_codex_pergunta.sh:1579`, `bin/tests/test_codex_pergunta.sh:1583`, `bin/tests/test_codex_pergunta.sh:1595`
-2. **Inventário.** Tirar `sonda` de `PAPEIS`, ou `sha_vazio` do inventário e da chamada, reduz a própria expectativa. Uma irmã trocada por `exit 0` também passa se chamada sozinha, embora o original recuse o arquivo alterado. `bin/tests/test_codex_pergunta.sh:23`, `bin/tests/test_codex_pergunta.sh:1318`, `bin/tests/test_codex_pergunta.sh:1545`, `bin/tests/test_suite_motivo.sh:29`, `bin/tests/test_suite_motivo.sh:297`
-3. **Filhos.** Motivo descarta os status de `wait` e aceita o `.ver` publicado. No Codex, a afinidade pode falhar com aviso e matar o filho antes de `touch "$T/solta"` pode deixar o neto esperando. SHA e tempos na jaula [nao verificado]. `bin/tests/test_suite_motivo.sh:45`, `bin/tests/test_suite_motivo.sh:389`, `bin/tests/test_codex_pergunta.sh:29`, `bin/tests/test_codex_pergunta.sh:305`, `bin/tests/test_codex_pergunta.sh:311`, `bin/tests/test_codex_pergunta.sh:1592`
-4. **Volta.** Cópia suja já dá rc 1 antes da bateria e do recorte. A porta publica `VOLTA_VERMELHA` mesmo sem veredito de teste nesse caminho. `bin/tests/test_suite_impacto.py:837`, `bin/suite_impacto.py:292`, `bin/volta_intermediaria.sh:89`
-
-| proximo: abrir a saída uma vez por item e incluir a irmã no rito por nome | onde: bin/tests/test_suite_motivo.sh:47, app/docs/CORTES.md:676
-
-## 17/12 00:26 · sessao bf525e9182d2 · ACORDA-NA-PORTA-USO · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 3
-
-**BLOQUEIA**
-
-1. **Motivo pode dar `OK` sem chamar o item.** Se `$TP/v/sha_vazio.out` for um diretório, o redirecionamento impede a chamada, `falhou` fica em zero e o fecho aceita o `OK`. Os `wait` também descartam o status de um filho que falhe depois de publicar o veredito. `bin/tests/test_suite_motivo.sh:42`, `bin/tests/test_suite_motivo.sh:296`, `bin/tests/test_suite_motivo.sh:388`
-2. **Codex pode certificar a saída do item anterior.** Se `$T/item` ficar legível e sem permissão de escrita depois de um caso verde, o próximo caso nem entra na função. O filho ainda consegue copiar a saída velha e publicar `VERDE`. Na rodada de mutantes, um `FALHA` velho pode virar `MORTO` para o próximo mutante. `bin/tests/test_codex_pergunta.sh:1570`, `bin/tests/test_codex_pergunta.sh:1579`, `bin/tests/test_codex_pergunta.sh:1605`
-3. **O rito por nome perdeu os mutantes.** O roteiro do CODEX-UPDATE chama só o original e o lista-fechada. Ambos podem sair verdes sem executar os 178 mutantes. `CODEX_SELO_MUTANTES_LOG=… bash bin/tests/test_codex_pergunta.sh` também deixou de gravar a tabela. Para obtê-la, a chamada agora passa pela irmã. `app/docs/CORTES.md:676`, `app/docs/LEIS.md:149`, `bin/tests/test_wrapper2_lista_fechada.sh:69`, `bin/tests/test_codex_pergunta.sh:1616`, `bin/tests/test_codex_pergunta_mutantes.sh:5`
-
-**Laudo anterior.** Exportar `CODEX_SELO_PARTE=mutantes` perdeu efeito. Irmã ausente ou com `exit 0` antes do `exec` dá vermelho no original. Remover `_vivo_juiz` dá vermelho no pai, embora o item ainda possa gravar `OK`. Morte antes de publicar o `.ver` dá vermelho nos dois selos. `p_link` e `w2_abre_pendente` agora criam o alvo antes do link. `bin/tests/test_codex_pergunta.sh:20`, `bin/tests/test_suite_motivo.sh:44`, `bin/tests/test_suite_motivo.sh:396`, `bin/tests/test_codex_pergunta.sh:1610`, `bin/tests/test_codex_pergunta.sh:707`, `bin/tests/test_codex_pergunta.sh:1032`
-
-**Chamadores.** Bateria e régua chamam os três arquivos por glob. O lista-fechada exige a irmã e segue chamando o original por `SO_CASOS`, com rc 3. A irmã limpa `SO_CASOS` e passa `--mutantes`. `SELO_MOTIVO_GUARDA_T` segue imprimindo e preservando a pasta. `bin/suite_impacto_host.sh:8`, `bin/regua.sh:138`, `bin/tests/test_wrapper2_lista_fechada.sh:42`, `bin/tests/test_wrapper2_lista_fechada.sh:69`, `bin/tests/test_codex_pergunta_mutantes.sh:5`, `bin/tests/test_suite_motivo.sh:15`
-
-**FILA**
-
-1. Apagar `sonda` de `PAPEIS`, ou apagar `sha_vazio` do inventário e da chamada, encolhe a própria expectativa. `bin/tests/test_codex_pergunta.sh:1318`, `bin/tests/test_codex_pergunta.sh:1545`, `bin/tests/test_suite_motivo.sh:29`, `bin/tests/test_suite_motivo.sh:296`
-2. A afinidade pode falhar com aviso e a execução segue. Matar o filho de `revalida` antes de `touch "$T/solta"` pode deixar o neto esperando. `bin/tests/test_codex_pergunta.sh:29`, `bin/tests/test_codex_pergunta.sh:305`, `bin/tests/test_codex_pergunta.sh:311`, `bin/tests/test_codex_pergunta.sh:1592`, `bin/tests/test_suite_motivo.sh:39`
-3. O comentário promete vermelho nas duas partes, mas trocar a chamada da irmã por `exit 0` a deixa verde quando chamada sozinha. Os 60 s das sondagens somam só os `sleep`, com `grep` e escalonamento por fora. `bin/tests/test_codex_pergunta_mutantes.sh:4`, `bin/tests/test_codex_pergunta.sh:23`, `bin/tests/test_codex_pergunta.sh:196`, `bin/tests/test_codex_pergunta.sh:308`
-
-Inventário da cópia `[4 papéis, 171 casos, 178 mutantes]` no Codex e `[2 controles, 42 mutantes]` no motivo. Teto de 300 s preservado. SHA e tempos na jaula [nao verificado]. `bin/tests/test_codex_pergunta.sh:1305`, `bin/tests/test_codex_pergunta.sh:1318`, `bin/tests/test_codex_pergunta.sh:1354`, `bin/tests/test_suite_motivo.sh:28`, `bin/tests/test_suite_motivo.sh:400`, `bin/suite_impacto_host.sh:9`
-
-| proximo: exigir execução antes de aceitar veredito e incluir a irmã no rito por nome | onde: bin/tests/test_suite_motivo.sh:42
-
-## 17/12 00:24 · sessao 3dd1f303279a · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 3 | proximo: preservar o “nao sei” para FD ilegível sem prova de ausência do vínculo | onde: bin/disjuntor.py:582
-
-**BLOQUEIA**
-
-- **Anterior 1.** Um processo persistente do mesmo UID pode abrir a saída no FD 1 ou 2 depois de nascer e permanecer não dumpável, como o `_opaco` do teste. O corte descarta esse PID pela idade e pode disparar o B1, contrariando a decisão 5. O corte entra neste diff, cujo RED usa `a1c1fca06`. Ocorrência em produção [nao verificado]. `bin/tests/test_disjuntor.sh:364`, `bin/disjuntor.py:582`, `bin/disjuntor.py:602`, `bin/disjuntor.py:690`, `x_brief.md:22`, `x_diff.patch:5`, `x_red.txt:2`.
-
-**Conferidos**
-
-- **Anterior 3, corrigido.** O selo cita `bin/disjuntor.py`, a regex o inclui e o teste exige sua presença. `bin/tests/test_disjuntor_b3cx.sh:2`, `bin/codex_pergunta.sh:299`, `bin/tests/test_wrapper2_lista_fechada.sh:45`.
-- **Anterior 4.** Sim. Com a trava presa por 300 s, o prazo de 20 s ainda reprova quem fica pendurado. O escritor normal desiste em cerca de 2 s. O FIFO também exige retorno válido em até 20 s. `bin/tests/test_disjuntor.sh:787`, `bin/tests/test_disjuntor.sh:865`, `app/core/esteira_vigia.py:850`.
-
-**FILA**
-
-1. **Anterior 2.** Bateria e régua cobrem ambas as partes. O pre-push roda zero. A chamada avulsa do brief cobre só a parte 1. `bin/suite_impacto_host.sh:7`, `bin/regua.sh:138`, `bin/pre-push.sh:14`, `bin/tests/test_disjuntor.sh:34`.
-2. `_presa` aceita qualquer erro de `flock` como prova de trava tomada. A espera do wrapper também pode expirar sem exigir `na_trava`. `bin/tests/test_disjuntor.sh:81`, `bin/tests/test_disjuntor.sh:1910`.
-3. Falha de montagem com `rc=6` ainda conta como mutante morto. A causa de cada morte no agregado [nao verificado]. `bin/tests/test_disjuntor.sh:385`, `bin/tests/test_disjuntor.sh:2191`, `x_mutantes_b1.txt:3`.
-
-Log integral das duas partes, origem da amostra em subagente, tempos antes/depois e trailer do commit [nao verificado]. [nao verificado]
-
-## 17/12 00:17 · sessao 9a3d23642ea4 · ACORDA-NA-PORTA-USO · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 3
-
-**BLOQUEIA**
-
-1. **A bateria pode rodar os mutantes duas vezes e pular os 4 papéis e 171 casos contra o original.** Com `CODEX_SELO_PARTE=mutantes` exportado, os dois arquivos entram no mesmo ramo e podem sair 0. Sem essa variável, apagar a irmã dá vermelho, mas manter a linha esperada depois de um `exit 0` passa na checagem de presença e deixa os mutantes sem execução. `bin/tests/test_codex_pergunta.sh:1538`, `bin/tests/test_codex_pergunta_mutantes.sh:8`, `bin/suite_impacto_host.sh:24`
-2. **O selo de motivo pode registrar `OK` para um item que nunca rodou.** Se a função de um `_item` estiver ausente, a chamada retorna 127, `falhou` fica em zero e o fecho aceita o `.ver`. A morte do filho antes de gravar o arquivo dá vermelho nos dois selos. `bin/tests/test_suite_motivo.sh:42`, `bin/tests/test_suite_motivo.sh:387`, `bin/tests/test_codex_pergunta.sh:1594`, `bin/tests/test_codex_pergunta.sh:1609`
-3. **`p_link` mudou de entrada.** No pai, os casos anteriores criavam a sentinela antes de `p_link`. Agora, se cair num filho que ainda não a criou, o caso testa um link pendente. A cobertura do link com alvo existente passou a depender da distribuição da fila. `bin/tests/test_codex_pergunta.sh:219`, `bin/tests/test_codex_pergunta.sh:1028`, `bin/tests/test_codex_pergunta.sh:1301`, `bin/tests/test_codex_pergunta.sh:1575`
-
-**FILA**
-
-1. O inventário aceita apagar um papel de `PAPEIS` ou apagar juntos um mutante de motivo e sua chamada. A expectativa encolhe junto com a execução. `bin/tests/test_codex_pergunta.sh:1314`, `bin/tests/test_codex_pergunta.sh:1541`, `bin/tests/test_suite_motivo.sh:28`, `bin/tests/test_suite_motivo.sh:388`
-2. As pastas e `HOME` são separados. A afinidade segue com aviso se `taskset` falhar, e a limpeza alcança só os filhos diretos. Um filho morto antes de `touch "$T/solta"` pode deixar o processo que segura a trava esperando. Contenção em execução e disputa por porta ou variável externa [nao verificado]. `bin/tests/test_codex_pergunta.sh:25`, `bin/tests/test_codex_pergunta.sh:85`, `bin/tests/test_codex_pergunta.sh:301`, `bin/tests/test_codex_pergunta.sh:307`, `bin/tests/test_codex_pergunta.sh:1591`, `bin/tests/test_suite_motivo.sh:39`
-3. O JUIZ-FECHADA inclui a irmã pelo comentário que nomeia `bin/codex_pergunta.sh`. O selo de lista fechada exige nominalmente só o original e chama seu `SO_CASOS`. A bateria e a régua descobrem ambas por glob. `bin/tests/test_codex_pergunta_mutantes.sh:2`, `bin/codex_pergunta.sh:297`, `bin/tests/test_wrapper2_lista_fechada.sh:41`, `bin/tests/test_wrapper2_lista_fechada.sh:69`, `bin/suite_impacto_host.sh:8`, `bin/regua.sh:138`
-
-Contra `2fd1c6d02`, conferi os mesmos 4 papéis, 171 casos e 178 mutantes do Codex, e os mesmos dois controles e 42 mutantes de motivo. O `40` do pai foi corrigido pela contagem atual. O prazo da meta passou de 5 para 60 s, e as esperas por sinal passaram de 200 para 1.200 sondagens. Os sinais continuam obrigatórios e as asserções sobre o `timeout` aplicado foram preservadas. As sondagens somam 60 s só de `sleep`. Tempo verde na jaula [nao verificado]. `bin/tests/test_codex_pergunta.sh:124`, `bin/tests/test_codex_pergunta.sh:192`, `bin/tests/test_codex_pergunta.sh:304`, `bin/tests/test_codex_pergunta.sh:348`, `bin/tests/test_codex_pergunta.sh:1144`, `bin/tests/test_codex_pergunta.sh:1301`, `bin/tests/test_codex_pergunta.sh:1350`, `bin/tests/test_suite_motivo.sh:399`
-
-| proximo: fechar a seleção das duas partes e corrigir os vereditos e a sentinela antes de medir na jaula | onde: bin/tests/test_codex_pergunta.sh:1538
-
-_3494 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3500 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
