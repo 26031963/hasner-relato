@@ -1,7 +1,623 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 13:59** · publicado em **17/12/2026 14:00** (UTC-3)
+> Ultima resposta processada: **17/12/2026 14:06** · publicado em **17/12/2026 14:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 14:06 · sessao 6333569eef3b · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: achado 7 | proximo: Code rodar a matriz e conferir os REDs, depois Opus verificar | onde: bin/codex_runner_compara.py:492
+
+A execução local de `--red` terminou com **40 iguais, 0 divergentes, 7 não cobertos e 0 não executados**. Os **40 mutantes da matriz** e os **13 mutantes dos controles** foram detectados. A limpeza deixou somente `bin/codex_runner.py` e `bin/codex_runner_compara.py` modificados sobre a base informada. (`bin/codex_runner_compara.py:492`, `bin/codex_runner_compara.py:685`, `bin/codex_runner_compara.py:835`)
+
+| Decisão | Entrega |
+|---|---|
+| 1 | O comparador copia o wrapper byte a byte e o executa inteiro em um repositório descartável, com configuração, vagas provisionadas e titular da lease. A fixture fornece um veredito local para o censo e um envelope falso. (`bin/codex_runner_compara.py:167`, `bin/codex_runner_compara.py:212`, `bin/codex_runner_compara.py:409`) |
+| 2 | Antes de chamar o wrapper, o comparador confere o primeiro diretório do `PATH`, o resultado de `command -v codex` e a resposta do falso. Falha da prova dá rc 3. (`bin/codex_runner_compara.py:261`, `bin/codex_runner_compara.py:409`, `bin/codex_runner_compara.py:492`) |
+| 3 | A matriz só conta como igual o resultado das guardas 1 e 2. O runner recebe o prompt já montado na fronteira do executor e recusa o fecho quando o rc bruto é zero. (`bin/codex_runner_compara.py:409`, `bin/codex_runner_compara.py:484`, `bin/codex_runner.py:394`) |
+| 4 | O comparador exige marcador único na última linha, com rc e motivo, ou ausência conforme o caso. Uma linha vazia depois do marcador reprova. `stdout` é conferido separadamente. (`bin/codex_runner_compara.py:338`, `bin/codex_runner_compara.py:355`) |
+| 5 | Os casos de `LIMITE` rodam em `C` e `C.UTF-8`. `é429é` deu `75 LIMITE` em `C` e `7 FALHA_EXECUCAO` em `C.UTF-8`. O NUL aparece no stderr bruto e é descartado na mensagem gravada, como na substituição de comando do Bash. (`bin/codex_runner_compara.py:56`, `bin/codex_runner_compara.py:110`, `bin/codex_runner.py:275`, `bin/codex_pergunta.sh:1148`) |
+| 6 | As duas CLIs exigem `--pasta` existente e vazia. A proteção usa o diretório comum do Git e a raiz da árvore principal. As duas CLIs devolveram rc 3 para um link que apontava para a árvore viva, antes de criar a fixture. (`bin/codex_runner.py:102`, `bin/codex_runner.py:409`, `bin/codex_runner_compara.py:492`) |
+| 7 | `--replay`, `--runner` e `rodar()` conferem seus destinos antes de escrever. `rodar()` confina o executor à pasta de trabalho. (`bin/codex_runner_compara.py:279`, `bin/codex_runner_compara.py:312`, `bin/codex_runner.py:344`) |
+| 8 | A leitura da fonte recusa `TETO-POR-PAPEL_DUPLICADO` e `LIMITE_ZERO`. Os controles exercitam essas recusas e a precedência com papel sem teto usando texto em memória. (`bin/codex_runner.py:21`, `bin/codex_runner_compara.py:649`) |
+
+Os sete `NAO COBERTO` foram topologia sem sítio de vaga (`2 PRE_CHECK`), saída em `final/` (`2`, sem marcador), cota com falha de promoção (`3 FALHA_TRILHA`), inventário antes da cota (`3 INVENTARIO`), admissão sem meta (`2 PRE_CHECK`), rc bruto zero com publicação (`0 OK`) e falha do `.rc` no fecho (`3 FALHA_TRILHA`). (`bin/codex_runner_compara.py:94`, `bin/codex_runner_compara.py:355`)
+
+O relógio e a CPU são fixados na fixture. A comparação remapeia os caminhos das cópias e o nome do temporário após conferir seu vínculo com a chamada. A fixture confere as relações entre PID, JSONL, `chamadas.log`, `.rc` e `.id`. Os diagnósticos de slot, espera e sessão são conferidos no wrapper antes da comparação da saída da fatia. (`bin/codex_runner_compara.py:142`, `bin/codex_runner_compara.py:350`, `bin/codex_runner_compara.py:409`)
+
+Teto, vocabulário de motivos, padrão e tamanho da mensagem de `LIMITE` vêm da fonte do wrapper. O runner implementa localmente as mensagens de CLI, o argv do executor e a abertura de `limite.log`. Suite do selo, vereditos dos consumidores em produção e certificação pelo Code e pelo Opus ficam [nao verificado]. (`bin/codex_runner.py:21`, `bin/codex_runner.py:152`, `bin/codex_runner.py:252`, `bin/codex_runner.py:286`)
+
+## Mutantes da matriz
+
+Cada patch é independente. Quando dois casos aparecem juntos, o mesmo patch foi executado e detectado nos dois. (`bin/codex_runner_compara.py:573`, `bin/codex_runner_compara.py:835`)
+
+**`flag_sem_valor`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -160 +160 @@
+-            raise Recusa(2, f"{flag} pede <{valores[flag]}>")
++            break
+```
+
+**`aridade_antes_pergunta`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -165,0 +166,3 @@
++
++    if len(argv) == 2 and not os.access(argv[1], os.R_OK):
++        raise Recusa(2, f"pergunta ilegivel: {argv[1]}")
+```
+
+**`pergunta_antes_repo`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -174,6 +173,0 @@
+-    if not os.access(pergunta, os.R_OK):
+-        raise Recusa(2, f"pergunta ilegivel: {pergunta}")
+-    try:
+-        Path(pergunta).resolve(strict=True)
+-    except (OSError, RuntimeError):
+-        raise Recusa(2, f"pergunta sem caminho resolvido: {pergunta}") from None
+@@ -188,0 +183,6 @@
++    if not os.access(pergunta, os.R_OK):
++        raise Recusa(2, f"pergunta ilegivel: {pergunta}")
++    try:
++        Path(pergunta).resolve(strict=True)
++    except (OSError, RuntimeError):
++        raise Recusa(2, f"pergunta sem caminho resolvido: {pergunta}") from None
+```
+
+**`repo_antes_ref`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -187,2 +187 @@
+-    if comum is None:
+-        raise Recusa(2, f"repo vivo ilegivel: {vivo}")
++    comum = comum or "."
+```
+
+**`reserva_antes_ref`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -188,0 +189,2 @@
++    if not git(vivo, "rev-parse", "--verify", f"{ref}^{{commit}}", teto=pasta): [nao verificado]
++        raise Recusa(2, f"hash invalido: {ref}")
+@@ -199,2 +200,0 @@
+-    if not git(vivo, "rev-parse", "--verify", f"{ref}^{{commit}}", teto=pasta): [nao verificado]
+-        raise Recusa(2, f"hash invalido: {ref}")
+```
+
+**`ref_antes_obra`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -200 +200 @@
+-        raise Recusa(2, f"hash invalido: {ref}")
++        pass
+```
+
+**`obra_antes_papel`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -204,2 +203,0 @@
+-    if not obra:
+-        raise Recusa(2, "CODEX_OBRA obrigatoria (id da obra); chamada sem obra e recusada")
+@@ -208,0 +207,2 @@
++    if not obra:
++        raise Recusa(2, "CODEX_OBRA obrigatoria (id da obra); chamada sem obra e recusada")
+```
+
+**`papel_ausente`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -353 +353 @@
+-    papel = env.get("CODEX_PAPEL", "")
++    papel = env.get("CODEX_PAPEL") or "leitura"
+```
+
+**`papel_antes_encadeia`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -205,0 +206,3 @@
++    if "--encadeia" in flags and (papel != "construtor" or "--construtor" not in flags):
++        raise Recusa(2, "--encadeia so existe no papel construtor com --construtor <wt> "
++                        f"(veio papel '{papel}'): rc 2, Codex nao chamado")
+@@ -209,3 +211,0 @@
+-    if "--encadeia" in flags and (papel != "construtor" or "--construtor" not in flags):
+-        raise Recusa(2, "--encadeia so existe no papel construtor com --construtor <wt> "
+-                        f"(veio papel '{papel}'): rc 2, Codex nao chamado")
+```
+
+**`encadeia_antes_timeout`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -209,3 +208,0 @@
+-    if "--encadeia" in flags and (papel != "construtor" or "--construtor" not in flags):
+-        raise Recusa(2, "--encadeia so existe no papel construtor com --construtor <wt> "
+-                        f"(veio papel '{papel}'): rc 2, Codex nao chamado")
+@@ -222,0 +220,3 @@
++    if "--encadeia" in flags and (papel != "construtor" or "--construtor" not in flags):
++        raise Recusa(2, "--encadeia so existe no papel construtor com --construtor <wt> "
++                        f"(veio papel '{papel}'): rc 2, Codex nao chamado")
+```
+
+**`timeout_antes_sonda`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -363 +362,0 @@
+-        timeout = configurar(regras, flags, obra, papel, env.get("CODEX_TIMEOUT"))
+@@ -365,0 +365 @@
++        timeout = configurar(regras, flags, obra, papel, env.get("CODEX_TIMEOUT"))
+```
+
+**`timeout_zero_inicial`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -217 +217 @@
+-    if not re.fullmatch(r"[0-9]+", timeout) or timeout == "0" or zero_inicial:
++    if not re.fullmatch(r"[0-9]+", timeout) or timeout == "0":
+```
+
+**`sonda_antes_anexo`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -227,2 +226,0 @@
+-    if sonda and not Path(sonda).is_file():
+-        raise Recusa(2, f"sonda ilegivel: {sonda}")
+@@ -235,0 +234,3 @@
++
++    if sonda and not Path(sonda).is_file():
++        raise Recusa(2, f"sonda ilegivel: {sonda}")
+```
+
+**`anexo_antes_ramo`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -365 +364,0 @@
+-        conferir_insumos(sonda, anexos)
+@@ -368,0 +368 @@
++        conferir_insumos(sonda, anexos)
+```
+
+**`papel_antes_sonda_ramo` e `flag_antes_sonda_ramo`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -240 +240,3 @@
+-    if papel != "construtor":
++    if sonda:
++        problema = "--sonda nao existe"
++    elif papel != "construtor":
+```
+
+**`sonda_antes_obra_ramo`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -244 +244 @@
+-    elif sonda:
++    elif False and sonda:
+```
+
+**`obra_antes_topologia`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -246 +246 @@
+-    elif not re.fullmatch(r"[A-Z0-9-]+", obra):
++    elif False and not re.fullmatch(r"[A-Z0-9-]+", obra):
+```
+
+**`timeout_acima_teto`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -220 +220 @@
+-    if pedido is None or pedido > teto:
++    if pedido is None:
+```
+
+**`sonda_timeout_longo`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -220 +220 @@
+-    if pedido is None or pedido > teto:
++    if pedido is not None and pedido > teto:
+```
+
+**`rc_124` e `rc_124_UTF8`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -324 +324 @@
+-    if rc not in regras.rc_ignora_limite:
++    if rc != 0:
+```
+
+**`rc_2`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -331 +331 @@
+-    if papel == "construtor" and rc in regras.remapeia:
++    if papel == "construtor" and rc != 2 and rc in regras.remapeia:
+```
+
+**`rc_75`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -331 +331 @@
+-    if papel == "construtor" and rc in regras.remapeia:
++    if papel == "construtor" and rc != 75 and rc in regras.remapeia:
+```
+
+**`rc_3_bruto`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -336 +336 @@
+-        return rc, regras.motivos_executor.get(str(rc), regras.motivos_executor["*"])
++        return rc, None
+```
+
+**`limite_jsonl` e `limite_jsonl_UTF8`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -277 +277 @@
+-    sinais = grep(eventos + resultado.stderr, env, "-i", "-E", regras.padrao_limite)
++    sinais = grep(resultado.stderr, env, "-i", "-E", regras.padrao_limite)
+```
+
+**`limite_stderr` e `limite_stderr_UTF8`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -277 +277 @@
+-    sinais = grep(eventos + resultado.stderr, env, "-i", "-E", regras.padrao_limite)
++    sinais = grep(eventos, env, "-i", "-E", regras.padrao_limite)
+```
+
+**`quota_so_resposta` e `quota_so_resposta_UTF8`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -395,0 +396 @@
++        resultado = Execucao(resultado.rc, resultado.jsonl, resultado.stderr + preparado.nova.read_bytes())
+```
+
+**`falha_abre_limite` e `falha_abre_limite_UTF8`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -294 +294 @@
+-        falha("nao e arquivo regular (pasta, fifo ou outro)")
++        return
+```
+
+**`falha_grava_limite` e `falha_grava_limite_UTF8`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -313,0 +314 @@
++            return
+```
+
+**`leitura_rc_75`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -331 +331 @@
+-    if papel == "construtor" and rc in regras.remapeia:
++    if rc in regras.remapeia:
+```
+
+**`limite_locale_C`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -277 +277 @@
+-    sinais = grep(eventos + resultado.stderr, env, "-i", "-E", regras.padrao_limite)
++    sinais = grep(eventos + resultado.stderr, env | {"LC_ALL": "C.UTF-8"}, "-i", "-E", regras.padrao_limite)
+```
+
+**`limite_locale_UTF8`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -277 +277 @@
+-    sinais = grep(eventos + resultado.stderr, env, "-i", "-E", regras.padrao_limite)
++    sinais = grep(eventos + resultado.stderr, env | {"LC_ALL": "C"}, "-i", "-E", regras.padrao_limite)
+```
+
+**`limite_nul` e `limite_nul_UTF8`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -283 +283 @@
+-    return msg.replace(b"\0", b"")
++    return msg
+```
+
+## Mutantes dos controles
+
+Os controles verificam o motivo da recusa, o contrato do marcador e a classificação dos sete casos fora da fatia. (`bin/codex_runner_compara.py:685`)
+
+**`teto_duplicado`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -29 +29 @@
+-                if papel in self.tetos:
++                if False and papel in self.tetos:
+```
+
+**`limite_zero`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -36 +36 @@
+-        if self.limite == 0:
++        if False:
+```
+
+**`encadeia_antes_tabela`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -208,0 +209,2 @@
++    if papel not in regras.tetos:
++        raise Recusa(2, f"papel {papel} sem teto medido na tabela TETO-POR-PAPEL: chamada recusada")
+@@ -212,2 +213,0 @@
+-    if papel not in regras.tetos:
+-        raise Recusa(2, f"papel {papel} sem teto medido na tabela TETO-POR-PAPEL: chamada recusada")
+```
+
+**`tabela_antes_timeout`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -212,3 +212 @@
+-    if papel not in regras.tetos:
+-        raise Recusa(2, f"papel {papel} sem teto medido na tabela TETO-POR-PAPEL: chamada recusada")
+-    teto = regras.tetos[papel]
++    teto = regras.tetos.get(papel, 1)
+@@ -222,0 +221,2 @@
++    if papel not in regras.tetos:
++        raise Recusa(2, f"papel {papel} sem teto medido na tabela TETO-POR-PAPEL: chamada recusada")
+```
+
+**`marcador_fora_ultima`**
+
+```diff
+--- a/bin/codex_runner_compara.py
++++ b/bin/codex_runner_compara.py
+@@ -343 +343 @@
+-    if (len(marcas) != 1 or linhas[-1] != marcas[0]
++    if (len(marcas) != 1
+```
+
+**`marcador_ausente`**
+
+```diff
+--- a/bin/codex_runner_compara.py
++++ b/bin/codex_runner_compara.py
+@@ -342 +342 @@
+-        return marcas or None
++        return None
+```
+
+**`comparador_na_viva`**
+
+```diff
+--- a/bin/codex_runner_compara.py
++++ b/bin/codex_runner_compara.py
+@@ -514 +513,0 @@
+-    politica.conferir(script_atual)
+```
+
+**`replay_saida_viva_por_link`**
+
+```diff
+--- a/bin/codex_runner_compara.py
++++ b/bin/codex_runner_compara.py
+@@ -286 +286 @@
+-    alvo = politica.conferir(argv[argv.index("-o") + 1], pasta)
++    alvo = Path(argv[argv.index("-o") + 1])
+```
+
+**`runner_arquivo_vivo_por_link`**
+
+```diff
+--- a/bin/codex_runner_compara.py
++++ b/bin/codex_runner_compara.py
+@@ -315 +315 @@
+-    arquivo = politica.conferir(arquivo, pasta)
++    arquivo = Path(arquivo)
+```
+
+**`rodar_logd_vivo_por_link`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -360,2 +360 @@
+-        logd = destinos.conferir(env.get("CODEX_LOGD") or raiz / "logs/codex", pasta)
+-        destinos.conferir(logd / "limite.log", pasta)
++        logd = Path(env.get("CODEX_LOGD") or raiz / "logs/codex")
+```
+
+**`executor_nao_provado`**
+
+```diff
+--- a/bin/codex_runner_compara.py
++++ b/bin/codex_runner_compara.py
+@@ -266 +266 @@
+-        raise ValueError(f"EXECUTOR_NAO_PROVADO: {r.stdout!r} {r.stderr!r}")
++        return
+```
+
+**`rc_zero_recusado`**
+
+```diff
+--- a/bin/codex_runner.py
++++ b/bin/codex_runner.py
+@@ -398 +398 @@
+-            raise Recusa(3, "sombra: FORA_ESCOPO fecho da trilha (rc bruto=0)")
++            return 0
+```
+
+**`fora_da_fatia`**
+
+```diff
+--- a/bin/codex_runner_compara.py
++++ b/bin/codex_runner_compara.py
+@@ -488 +488 @@
+-        return "NAO COBERTO"
++        return "IGUAL"
+```
+
+## 17/12 14:04 · sessao 8049e131ec50 · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code roda a grade com Django e certifica a suíte, o RED e os mutantes; opus verifica | onde: app/ponto/tests/test_resolver_f1a_grade.py:24
+
+A cura está na cópia. Os 138 testes executados diretamente sem banco passaram, incluindo 15 do dublê compartilhado do Resolver. Também passaram nove catracas extraídas por AST e o trecho do POST da grade exercitado em memória. A renderização da grade, os casos ORM e a inteira ficam [nao verificado]. `app/ponto/tests/test_resolver_passa_na_frente.py:266`, `app/chamados/tests/test_e1_v15e_contrato_de_saida.py:196`, `app/chamados/tests/test_porta_validacao_pergunta.py:90`, `app/ponto/tests/test_resolver_f1a_grade.py:246`.
+
+**Decisões**
+
+1. **Dublês.** `PerguntaComDesligamento` carrega o método real do modelo e lê a `via_resolucao` de cada instância. A fábrica compartilhada do Resolver usa esse dublê, inclusive nos ensaios do fio, da grade e da saída noturna. Em produção, o mesmo método é lido pelo carimbo, pela emissão, pela correção, pela validação e pelo recebimento de foto. `app/chamados/tests/duble_pergunta.py:9`, `app/ponto/tests/test_resolver_passa_na_frente.py:266`, `app/chamados/models.py:3840`, `app/chamados/services/disputa_emissao.py:474`, `app/chamados/services/acoes_disputa.py:328`, `app/chamados/services/validacao.py:768`, `app/api/foto_recebida.py:72`.
+2. **Vocabulário.** `ESTADOS` inclui `encerrada_desligamento` com a frase já entregue pela validação, “A pergunta foi encerrada por desligamento.” O leitor direto da tupla é a catraca. A tela de validação e a declaração do colaborador exibem a mensagem do serviço. O cartão histórico já tem o rótulo pela via gravada. O estado de aplicação da materialização tem um campo próprio, `detalhe`. `app/chamados/services/validacao.py:59`, `app/chamados/services/validacao.py:769`, `app/chamados/tests/test_porta_validacao_pergunta.py:140`, `app/chamados/services/acoes_disputa.py:60`, `app/chamados/views.py:1106`, `app/chamados/models.py:3142`, `app/templates/chamados/partials/_card_atendimento.html:195`, `app/chamados/services/materializacao.py:979`.
+3. **Dia na saída.** O reuso da pergunta encerrada devolve `_dia_fato` e passa pelo contrato dentro do `atomic`. A única recusa sem linha continua sendo a do dono desligado. A contagem exigida pela catraca continua em uma recusa. O teste novo cobra a mesma instância, o dia do juiz e a ausência de costura. Com os testes novos sobre a base, ele recebeu `(False, None)` onde esperava `(False, DIA)`. `app/chamados/models.py:3470`, `app/chamados/models.py:3506`, `app/chamados/models.py:3583`, `app/chamados/tests/test_e1_v15e_contrato_de_saida.py:129`, `app/chamados/tests/test_raiz_disputa_costura.py:164`.
+4. **Vermelhos restantes.** `Consulta.only` faltava no dublê da consulta. Corrigida a projeção, o mesmo teste chegou ao dublê da conversa, que também ganhou o método real. No OS6, reproduzi `[] != [23]` e conferi que o evento já trazia o `AttributeError` de `PerguntaDoTurno` antes do INSERT. Na C48, o anexo mostra `cannot pickle 'module' object` ao reportar o subteste que caiu pelo mesmo `AttributeError`. Os 12 casos da C48 passaram após a correção do dublê. A serialização no runner paralelo fica [nao verificado]. `app/chamados/services/disputa_emissao.py:331`, `app/chamados/tests/test_cef_c1_sem_banco.py:104`, `app/chamados/tests/test_cef_c1_sem_banco.py:218`, `app/ponto/tests/test_os6_turno_aberto_saida.py:203`, `app/ponto/tests/test_os6_turno_aberto_saida.py:627`, `app/ponto/tests/test_saida_noturna_c48_sem_banco.py:308`.
+
+**Contagem por módulo**
+
+| Módulo | Base | Cópia |
+|---|---:|---:|
+| `chamados/tests/test_carimbo_colisao_d2_sem_banco.py:133` | 12, 11 erros | 12/12 |
+| `chamados/tests/test_cef_c1_sem_banco.py:218` | 10, 4 erros | 10/10 |
+| `chamados/tests/test_e1_v15e_contrato_de_saida.py:196` | 5, 2 falhas | 5/5 por AST |
+| `chamados/tests/test_e4_expand.py:274` | 14, 3 erros | 14/14 |
+| `chamados/tests/test_fio_k6_sem_banco.py:59` | 3, 1 erro | 3/3 |
+| `chamados/tests/test_porta_validacao_pergunta.py:90` | 4, 1 falha | 4/4 por AST |
+| `chamados/tests/test_raiz_disputa_costura.py:164` | 4, 1 erro, mais o RED novo sobre a base | 5/5 |
+| `chamados/tests/test_saida_noturna_c45_sem_banco.py:141` | 10, 2 erros | 10/10 |
+| `ponto/tests/test_atela_pergunta_sem_par.py:624` | 32, 1 erro | 32/32 |
+| `ponto/tests/test_os6_turno_aberto_saida.py:119` | 8, 8 falhas | 8/8 |
+| `ponto/tests/test_resolver_f1a.py:261` | 15, 12 erros | 15/15 |
+| `ponto/tests/test_resolver_f1a_grade.py:246` | 2 verdes e 1 erro no POST isolado | 2/2 e POST isolado verde |
+| `ponto/tests/test_saida_noturna_c48_sem_banco.py:308` | 12, 11 erros | 12/12 |
+
+**Mutantes**
+
+Os três patches passaram em `git apply --check` e foram exercitados em memória nos testes indicados abaixo. [nao verificado]
+
+**Retirar o estado.** A catraca acusa exatamente `encerrada_desligamento` como ausente. `app/chamados/tests/test_porta_validacao_pergunta.py:164`.
+
+```diff
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -56,7 +56,6 @@
+ # literais `{'estado': '...'}` do proprio arquivo e cobra que todos morem nesta linha.
+ ESTADOS = ('validada', 'ja_validada', 'sem_resposta', 'implausivel',
+            'nao_encontrada', 'nao_gravou', 'competencia_trancada', 'bloqueada_competencia', 'ja_no_espelho',
+-           'encerrada_desligamento',  # A pergunta foi encerrada por desligamento.
+            # c3 F1 (COMPLEMENTO-1 16/11): recusa por competencia ENTREGUE (juiz `competencia_entregue`, K6) -- estado
+            # PROPRIO, o unico que tira o Validar; `bloqueada_competencia` (fechada/aprovada, F6) conserva o toque (O44)
+            'bloqueada_competencia_entregue',
+```
+
+**Devolver o reuso sem o dia.** A catraca acusa a saída sem o dia do ponto e o teste novo recebe a recusa `sem_dia_na_saida`. `app/chamados/tests/test_e1_v15e_contrato_de_saida.py:198`, `app/chamados/tests/test_raiz_disputa_costura.py:169`.
+
+```diff
+--- a/app/chamados/models.py
++++ b/app/chamados/models.py
+@@ -3580,7 +3580,7 @@
+                 ex = _canonica(_linhas_do_fato) if _linhas_do_fato else None
+                 if ex is not None:
+                     if ex.encerrada_no_desligamento():
+-                        return ex, False, _dia_fato
++                        return ex, False, None
+                     # Volta 15b (aval E1-RETRATADA-NAO-E-FATO): a canonica que o fecho de X elegeu e sobre episodio
+                     # RETRATADO (o fecho a admite sem dia pela ponte) -- reusa-la e reatar pergunta sobre retratada: a
+                     # porta recusa DECLARADO antes de qualquer escrita (`BatidaRetratadaNaoEFato`), com ou sem destino.
+```
+
+**Responder sempre `False`.** O teste novo detecta a gravação indevida da célula e do chamado-destino na pergunta encerrada. `app/chamados/tests/test_raiz_disputa_costura.py:174`.
+
+```diff
+--- a/app/chamados/models.py
++++ b/app/chamados/models.py
+@@ -3078,7 +3078,7 @@
+     MENSAGEM_ENCERRADA_NO_DESLIGAMENTO = 'A pergunta foi encerrada por desligamento.'
+ 
+     def encerrada_no_desligamento(self):
+-        return self.via_resolucao == self.VIA_DESLIGAMENTO
++        return False
+ 
+     VIA_PARIDADE_RECUSADA = 'paridade_recusada'  # HX-PARIDADE-SEM-VIA (20/08): fato de chao ja ocupa o dia; plantar faria par E-E/S-S
+     # E1 item 4 (03/09, corte Ronald) — A CELULA ABSOLVEU O DIA.
+```
+
+## 17/12 14:01 · sessao d93eadc50c85 · BO-[nome]-DESTRAVA · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: autorizar a carga em lote no juiz cadastral | onde: app/escala/models.py:1380
+
+Parei na decisão 6. A carga de `FolgaDia` por meses civis inteiros já existe, mas o juiz único da folga indefinida recebe só a data e executa seu próprio `.exists()`. A lavra chega a esse juiz pelo leitor cadastral, que guarda o resultado por vínculo e mês. Com três vínculos 6×1 sem folga fixa, esse caminho ainda faz três consultas onde um vínculo faz uma. `app/escala/alimentacao.py:83` `app/escala/models.py:1380` `app/ponto/supra_juiz.py:221` `app/escala/services/cadastro_realidade.py:217`
+
+A mudança precisa de `app/escala/models.py:1380` para o juiz aceitar a carga em lote e de `app/ponto/supra_juiz.py:162` para repassá-la ao juiz depois de selecionar o vínculo da data. Os dois arquivos estão fora da lista do brief. Isso preserva a fonte única exigida pelo selo cadastral. `app/escala/tests/test_f3_beco1_cadastro_entrou.py:3`
+
+Parei antes de editar. Testes RED, mutantes e contagem executada de consultas para 1 e 3 pessoas [nao verificado]. [nao verificado]
 
 ## 17/12 13:59 · sessao 4a2d900de87e · WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA · construtor · origem=Code
 
@@ -1554,245 +2170,4 @@ for sonda in (atomic, relogio, bugpar, badge, a4):
     print(json.dumps({sonda.__name__: resultado}))
 ```
 
-## 17/12 13:00 · sessao a62d0cb4f7b9 · UI-SETAS-CLASSE · leitura · origem=Code
-
-RESUMO: achado | decisao: reduzir | proximo: retirar a pré-seleção do TXT, manter as voltas de página e recusar fragmentos no juiz | onde: app/folha/views.py:87, app/core/respostas.py:95
-
-## 1. O pedido literal
-
-O BACKLOG registra “73 setas de destino fixo […] classificadas Up x Back, Back migra para a tag voltar”. Também pede VI-01, badge com quatro famílias e tamanho único por categoria, e VI-02, decidir no censo se a tela principal tem Up ou nenhuma seta. T06–T09 voltam ao verificador. O registro posterior acrescenta UI-01–08, UI-12 e UI-13 caso a caso, anota 79 setas, 13 migradas, 63 Up e três duvidosas, e ainda cobra RED/GREEN. O aval de ordem mantém o pouso depois da OPEN-REDIRECT e o proibido sobre `base.html`, `nav_extras.py`, `_voltar.html` e os templates da matriz da BO. O literal integral do aval e a conclusão do censo original estão [nao verificado]. `app/docs/BACKLOG.md:3363` `app/docs/PROMPTS.md:2743` `app/docs/PROMPTS.md:2792`
-
-**A pré-seleção entrou nas voltas.** A base do anexo abria Folha e Exportar com empresa em branco e mês/ano civis. A s6 já lia o GET, e a s7 compartilha essa leitura entre as duas telas. Em 25/12/2026, `empresa=E&mes=8` pode preencher E e `08/2026`. Na Folha, os seletores são os campos do POST do TXT. Em Exportar, a prévia pode gerar o mini-formulário com esses valores ocultos. Para o mesmo POST, o diff conserva portão, montagem, nome e registro. O efeito demonstrado é sobre **quais valores chegam ao POST**, sujeito às guardas. Geração em produção [nao verificado]. `app/docs/BACKLOG.md:3363` `app/folha/views.py:87` `app/folha/views.py:117` `app/folha/views.py:129` `app/folha/views.py:153` `app/folha/views.py:254` `app/folha/views.py:269` `app/folha/views.py:283` `app/folha/views.py:435` `app/templates/folha/index.html:107` `app/templates/folha/exportar.html:26` `app/core/tests/test_setas_voltar_origem.py:187`
-
-## 2. O que pode pousar separado
-
-| Trecho | Destino na próxima volta |
-|---|---|
-| **Histórico e Inteligência** | Ficam o include válido e a volta por perfil no Histórico, e os links do alerta e da tabela para o Detalhe com origem. São independentes dos seletores do TXT. `app/folha/views.py:563` `app/templates/folha/historico_exportacoes.html:4` `app/templates/inteligencia/index.html:62` `app/templates/inteligencia/index.html:253` `app/templates/inteligencia/index.html:315` |
-| **Retrato e Fechamento** | Ficam a volta ao Retrato inteiro com o recorte já produzido por `qs_do_recorte`, o link na barra e na troca OOB, e a herança da origem nas setas de competência. Ficam as provas correspondentes de ida e volta, O48 e Chromium. O selo O48 deve contar a rota renderizada também fora da barra, onde hoje procura o rótulo literal. `app/folha/views_retrato.py:321` `app/folha/views_retrato.py:343` `app/templates/folha/_retrato_barra.html:93` `app/templates/folha/_retrato_parcial.html:8` `app/templates/ponto/fechamento.html:35` `app/folha/tests/test_volta_do_fechamento.py:158` `app/folha/tests/test_volta_do_fechamento.py:245` `app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:63` `app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:344` `app/folha/tests/test_retrato_folha_smoke_chromium.py:198` |
-| **Prévia e Raio-X** | Ficam o trio na **ida** ao Fechamento e a origem da página pai pelo mecanismo comum, com Folha como padrão na falta de `Referer` válido. Sai a cópia do trio em `filtros_origem` para repovoar Folha/Exportar. As provas devem seguir a seta até a página pai e conferir os seletores com os valores iniciais da base. `app/folha/views.py:382` `app/folha/views.py:713` `app/core/respostas.py:82` `app/folha/tests/test_volta_do_fechamento.py:191` `app/folha/tests/test_volta_do_fechamento.py:213` |
-| **Folha e Exportar** | Voltam os valores iniciais da base nas duas views e nas opções de empresa. Saem `_selecao_competencia`, seu saneamento de GET, a origem derivada pelo `index`, `periodo_escolhido`, o `data-*`, a reescrita JS do envelope e o import de `urlencode` se ficar sem uso. Volta também a âncora K8 da base, que aponta para o `render` de Exportar. O pendente K8 continua aberto. A chave `origem_fechamento` do **Retrato** tem escritor e leitor próprios e fica. `app/folha/views.py:1` `app/folha/views.py:87` `app/folha/views.py:112` `app/folha/views.py:451` `app/templates/folha/index.html:17` `app/templates/folha/index.html:42` `app/templates/folha/index.html:121` `app/templates/folha/exportar.html:29` `app/core/juizes.py:837` `app/folha/views_retrato.py:343` `app/templates/folha/_retrato_barra.html:93` |
-| **Holerite** | Ficam busca, célula e visualizador, com o mapa de acesso por perfil, condicionados à cura do fragmento. Eu devolveria `lista_dp.html:67` à base junto com seu `load` e a prova que renderiza a lista legada à mão. A rota DP serve `matriz_dp.html`. Ficam o selo de includes e o leitor do selo de PDF, com prova adicional na célula efetivamente servida. `app/templates/holerite/_busca_resultado.html:7` `app/templates/holerite/_celula_lista.html:148` `app/templates/holerite/ver.html:56` `app/holerite/views.py:95` `app/holerite/views.py:1345` `app/templates/holerite/lista_dp.html:67` `app/core/tests/test_setas_voltar_origem.py:48` `app/core/tests/test_setas_voltar_origem.py:366` `app/holerite/tests/test_selo_ha_download_attachment.py:138` |
-
-Histórico, Inteligência e Retrato/Fechamento são os trechos sem bloqueio apontado que podem seguir com suas próprias provas. A aprovação isolada para pouso está [nao verificado]. Pela L-111, saem no mesmo commit os testes que exigem pré-seleção e os auxiliares que perderem o último leitor. `CLAUDE.md:162` `CLAUDE.md:168` `app/docs/LEIS.md:139` `app/core/tests/test_setas_voltar_origem.py:150` `app/folha/tests/test_volta_do_fechamento.py:97`
-
-## 3. Folha → Fechamento → Folha
-
-Na fatia proposta, o servidor rende um `href` com origem em Folha e **sem recorte de ida**. Sem JS, ou sem empresa escolhida no clique, o Fechamento usa `janela_atual`. Com JS e empresa escolhida na tela, o clique manda empresa e par exibido, como na base, alterando só a query de ida. A seta volta para Folha com empresa em branco e mês/ano civis. **Igual à main do anexo na escolha do recorte de ida e nos valores iniciais dos formulários. Melhor na volta sem JS e sem empresa escolhida**, pois a origem explícita leva à Folha. Na base, o link nu caía no Painel e o clique JS com empresa já levava uma volta para Folha. O mesmo vale ao reabrir depois da seta. `app/templates/folha/index.html:17` `app/templates/folha/index.html:42` `app/templates/ponto/fechamento.html:6` `app/ponto/views.py:1128` `app/core/respostas.py:32` `app/core/tests/test_setas_voltar_origem.py:139`
-
-O corte elimina **dois** bloqueios da s7: empresa vinda do GET que reaparece sem JS e período híbrido inicial para o TXT. O **terceiro** exige a recusa do fragmento. Da s6, o caso “só empresa na URL força mês civil no Fechamento” perde o gatilho, e Exportar continua fora dos destinos do Holerite. O envio do par civil ao escolher empresa **na tela** já existia na base e fica como pendência K8. Para a ida sem recorte, o corte padrão 21 dá `10/2026` em 25/09 e `01/2027` em 25/12. `app/folha/views.py:94` `app/templates/folha/index.html:26` `app/core/tests/test_setas_voltar_origem.py:187` `app/core/juizes.py:837` `app/holerite/views.py:1345` `app/ponto/views.py:1128` `app/ponto/janelas.py:36` `app/ponto/janelas.py:62`
-
-## 4. Holerite em fragmento
-
-**Cabe uma recusa no juiz existente.** O visualizador declara que a volta exige página inteira e continua fornecendo os caminhos permitidos pelo perfil. `destino_volta` deve julgar `partial` **depois** da mesclagem da query da origem com `filtros`, inclusive no caminho que hoje retorna cedo. Use o mesmo valor efetivo da busca: último valor, qualquer texto não vazio. Assim, `partial=0` também pede fragmento na implementação atual. Recusada a origem, Renderizar **Meus** para o titular ou **Matriz** para o gestor de documento alheio, conforme o padrão já usado pelo visualizador. A recusa é opt-in para a volta que exige página inteira. As chamadas comuns conservam seu contrato. `app/core/respostas.py:73` `app/core/respostas.py:80` `app/core/respostas.py:92` `app/core/respostas.py:98` `app/holerite/views.py:1136` `app/holerite/views.py:1340` `app/holerite/views.py:1350` `app/docs/CORTES.md:672`
-
-## 5. ENTRADA-DE-OBRA e MENOS-E-MAIS
-
-1. **Já faz?** A base já oferece a escolha manual do TXT, e o Fechamento já tem juiz para a competência sem recorte. A entrega pendente é a seta para a página de origem. `app/templates/folha/index.html:107` `app/ponto/views.py:1128` `app/docs/BACKLOG.md:3363` `CLAUDE.md:233`
-2. **Quanto afeta?** Colaboradores, dias, frequência das rotas e dinheiro já exportado [nao verificado]. Os anexos mostram os caminhos HTTP e as asserções, sem medição de frota que justifique uma obra para preencher o TXT via URL. `app/core/tests/test_setas_voltar_origem.py:171` `app/core/tests/test_setas_voltar_origem.py:187` `CLAUDE.md:235`
-3. **Cabe na origem?** Sim. O link publica a origem uma vez, a página de destino recebe o recorte que já consumia, e o juiz recusa uma volta que entregaria fragmento. Isso preserva o pedido com as portas existentes. `app/core/templatetags/nav_extras.py:60` `app/core/templatetags/nav_extras.py:91` `app/core/respostas.py:80` `CLAUDE.md:175` `CLAUDE.md:236`
-
-## 6. Decisão e brief da próxima volta
-
-**DECIDIDO PELA LEI CLAUDE.md:193, LEI-AKITA 1/7/9 e MENOS-E-MAIS: REDUZIR ESCOPO à volta para a página de origem, retirando o preenchimento do TXT por GET e aplicando a recusa de fragmento no juiz existente | contestavel.** Os `onde:` da s6 e da s7 têm `folha/views.py` e `holerite/views.py` em comum, e os bloqueios subiram de dois para três. O laudo anterior à s6, a identidade Git da cópia e a execução independente das suítes estão [nao verificado]. `CLAUDE.md:11` `CLAUDE.md:26` `CLAUDE.md:31` `CLAUDE.md:175` `CLAUDE.md:212` `app/folha/views.py:103` `app/holerite/views.py:1351`
-
-**CENSO FECHADO da fatia proposta**
-
-| Decisão | Escritores → leitores |
-|---|---|
-| **1. Apagar a seleção inicial por GET nas duas telas.** | As duas views fornecem os valores iniciais da base. Os seletores alimentam o formulário da Folha e os GETs de Prévia/Raio-X. A Prévia escreve os ocultos do mini-formulário. `gerar_dominio_txt` lê o trio do POST. `app/folha/views.py:112` `app/folha/views.py:129` `app/folha/views.py:324` `app/folha/views.py:435` `app/folha/views.py:451` `app/folha/views.py:606` `app/templates/folha/index.html:107` `app/templates/folha/exportar.html:26` |
-| **2. Um escritor do envelope da ida.** | `envelope_volta` e `next_para` servem Folha, Retrato, Prévia/Raio-X, Inteligência e busca/célula do Holerite. As setas de competência herdam o envelope. O JS da Folha escreve só o recorte de ida. O componente de posição continua escrevendo nos formulários marcados. `contexto_volta` lê POST/GET e nomes legados. A tag `voltar` e o visualizador consomem o juiz. `app/core/templatetags/nav_extras.py:42` `app/core/templatetags/nav_extras.py:60` `app/core/templatetags/nav_extras.py:91` `app/templates/ponto/fechamento.html:35` `app/templates/core/_posicao_volta.html:80` `app/core/respostas.py:38` `app/holerite/views.py:1350` |
-| **3. Um juiz do destino final.** | O Holerite fornece perfil, caminhos e destino padrão. O juiz decide a partir da URL final. `ver.html` imprime o resultado. A proteção da abertura do documento continua em `_holerite_ou_404`. Juízes novos = 0. `app/core/juizes.py:764` `app/core/respostas.py:80` `app/holerite/views.py:1236` `app/holerite/views.py:1340` `app/templates/holerite/ver.html:56` |
-
-**RED e mutantes**
-
-- **Na s7**, seguir o `href` com JS desligado, abrir com `empresa=E`, limpar e provar ida sem E, volta limpa e reabertura pela janela. Em Folha e Exportar, testar mês solto, ano solto e par completo, conferir os campos renderizados e capturar o trio que iria no POST. Mutantes: recolocar E no `href` inicial, repovoar a empresa via GET ou deixar metade do período completar o par civil. **Na base**, a caracterização dos valores iniciais deve passar e a volta sem seleção deve falhar pelo destino. `app/templates/folha/index.html:26` `app/templates/folha/index.html:107` `app/folha/views.py:103` `app/folha/views.py:435` `app/core/tests/test_setas_voltar_origem.py:139` `app/core/tests/test_setas_voltar_origem.py:187`
-- **No Holerite**, seguir a seta com `partial=1` na origem e em `filtros`, com valor vazio e com repetidos. Conferir a página inteira e os filtros válidos, incluindo busca, matriz, titular, gestor sem `editar_folha` e a casca app simulada. Mutantes: validar antes da mesclagem, aceitar `partial` efetivo ou readmitir Exportar. Conferir listas de pares nos campos de cardinalidade única para matar duplicata com valor esperado por último. `app/core/respostas.py:95` `app/holerite/views.py:1136` `app/core/tests/test_setas_voltar_origem.py:111` `app/core/tests/test_setas_voltar_origem.py:373` `app/core/tests/test_setas_voltar_origem.py:396` `app/core/tests/test_setas_voltar_origem.py:432`
-- **Nos trechos que ficam**, seguir as voltas de Histórico, alerta e tabela da Inteligência, Retrato inteiro e OOB, Prévia e Raio-X. Matar a perda de origem do Retrato inteiro, um segundo atalho fora da barra com outro rótulo e `_blank` só no PDF da célula real. Registrar por teste a falha pelo motivo certo e o verde na mesma candidata identificada antes do pouso. `app/core/tests/test_setas_voltar_origem.py:277` `app/core/tests/test_setas_voltar_origem.py:297` `app/folha/tests/test_volta_do_fechamento.py:158` `app/folha/tests/test_volta_do_fechamento.py:191` `app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:210` `app/holerite/tests/test_selo_ha_download_attachment.py:138` `CLAUDE.md:22` `CLAUDE.md:171`
-
-## 17/12 12:54 · sessao 41a8d3323f6d · UI-SETAS-CLASSE · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 8 | proximo: fazer o atalho sem JS ler a seleção atual, exigir par completo na pré-seleção do TXT e restringir a volta do holerite a páginas inteiras | onde: app/templates/folha/index.html:26, app/folha/views.py:103, app/holerite/views.py:1351
-
-Os dois casos exatos do x_5 foram corrigidos. Só empresa deixa a competência a cargo de `janela_atual`, inclusive na reabertura. Exportar saiu dos destinos aceitos pelo visualizador, que devolve o gestor sem `editar_folha` à matriz. A identidade Git da cópia, a execução independente dos testes e o comportamento em produção ficam [nao verificado]. `app/templates/folha/index.html:20`, `app/ponto/views.py:1128`, `app/holerite/views.py:1345`, `app/core/tests/test_setas_voltar_origem.py:171`, `app/core/tests/test_setas_voltar_origem.py:396`
-
-## BLOQUEIO
-
-1. **Sem JavaScript, limpar uma empresa pré-selecionada mantém a empresa na ida e na volta.** Abra a Folha com `empresa=E`, limpe o seletor e siga Fechamento. A âncora conserva `empresa=E`, o Fechamento usa o corte de E e a seta restaura E. Com JS, o ramo da linha 64 remove a empresa da ida, dos filtros e da origem. Na main do x_1, a empresa vinha em branco e o `href` inicial era nu. O recorte antigo reaparecendo depois de limpar o seletor é novo. `app/folha/views.py:461`, `app/templates/folha/index.html:20`, `app/templates/folha/index.html:64`, `app/templates/folha/index.html:114`, `app/ponto/views.py:1128`
-2. **Um período incompleto pode pré-selecionar um recorte híbrido para o TXT.** Em 25/12/2026, `empresa=E&mes=8` abre a Folha com E e `08/2026`. O teste exige esse contexto. O atalho de Fechamento descarta o mês solto, mas o formulário ativo publica os seletores e o gerador recebe E e `08/2026`, sujeito ao portão existente. Exportar usa a mesma pré-seleção e, quando a prévia é acionada, seus campos ocultos carregam o recorte daquela requisição. Na main do x_1, esse GET deixava a empresa em branco e usava `12/2026`. `app/core/tests/test_setas_voltar_origem.py:187`, `app/folha/views.py:94`, `app/folha/views.py:117`, `app/templates/folha/index.html:107`, `app/templates/folha/exportar.html:26`, `app/folha/views.py:324`, `app/folha/views.py:435`, `app/folha/views.py:129`
-3. **A lista do Holerite aceita a busca em modo fragmento como destino da seta.** O visualizador considera apenas o caminho após o juiz mesclar a query do destino e `filtros`. Assim, para quem tem `ver_folha`, uma volta à busca com `partial=1` entrega `_busca_resultado.html` sozinho. A página inteira, com casca e saída para a matriz, é `busca_dp.html`. A checagem de permissão do perfil funciona nesse caso, mas a seta entrega um fragmento. `app/core/respostas.py:95`, `app/holerite/views.py:1345`, `app/holerite/views.py:1136`, `app/templates/holerite/busca_dp.html:1`
-
-## Folha → Fechamento → Folha
-
-`E` é empresa visível e `P` é um par mês/ano aceito pelo seletor. A tabela descreve **ida → volta**. Quando a ida leva só E, a competência é a janela de E. Sem E e sem P, vale a janela padrão. Para corte 21, 25/09/2026 cai em `10/2026` e 25/12/2026 em `01/2027`. `app/folha/views.py:91`, `app/ponto/views.py:1121`, `app/ponto/janelas.py:36`, `app/ponto/janelas.py:72`
-
-| Entrada ou ação | Servidor, sem JS | Com JS |
-|---|---|---|
-| Sem parâmetros ou só período rejeitado | Sem recorte → Folha sem esses campos | Igual sem tocar nos seletores. `app/folha/views.py:462`, `app/templates/folha/index.html:23`, `app/templates/folha/index.html:54` |
-| Só E ou E com mês/ano incompleto ou inválido | E → E. A volta preserva os demais parâmetros da origem | Igual sem tocar no período. Escolher ou trocar só a empresa continua levando só a empresa. `app/folha/views.py:465`, `app/templates/folha/index.html:20`, `app/templates/folha/index.html:47` |
-| P com empresa inválida ou ausente | `empresa=` + P → `empresa=` + P. A empresa inválida sai da origem | Igual sem toque. `app/folha/views.py:463`, `app/templates/folha/index.html:17`, `app/templates/folha/index.html:55`, `app/core/respostas.py:98` |
-| E + P | E + P → E + P | Igual sem toque. `app/templates/folha/index.html:17`, `app/templates/folha/index.html:55` |
-| Escolher E numa Folha vazia, depois limpar | Ambas as ações deixam o link inicial sem recorte | Escolher leva E → E. Limpar leva sem recorte → Folha limpa. `app/templates/folha/index.html:23`, `app/templates/folha/index.html:55`, `app/templates/folha/index.html:64` |
-| Limpar E que veio na URL | E → E. Se veio P, E + P → E + P | Sem P, remove E. Com P, leva `empresa=` + P e a volta mantém P. `app/templates/folha/index.html:26`, `app/templates/folha/index.html:55`, `app/templates/folha/index.html:64` |
-| Mudar mês ou ano na tela | A ida e a volta conservam a seleção do GET | O `change` marca o período como escolhido e envia o par exibido na ida e na volta. A divergência começa na linha 47. `app/templates/folha/index.html:26`, `app/templates/folha/index.html:47`, `app/templates/folha/index.html:60` |
-
-As setas de competência do Fechamento mantêm o envelope da origem. Para o TXT, o diff preserva os campos e o processamento do **mesmo POST**, incluindo portão, montagem, nome e registro. O que mudou em relação à main são os **valores iniciais** dos seletores quando o GET traz recorte. O GET vazio conserva empresa em branco e mês/ano civis. O link existente Fechamento → Exportar agora consegue pré-selecionar o recorte da query. `app/templates/ponto/fechamento.html:35`, `app/templates/ponto/fechamento.html:86`, `app/folha/views.py:100`, `app/folha/views.py:129`, `app/folha/views.py:153`, `app/folha/views.py:254`, `app/folha/views.py:269`, `app/folha/views.py:283`
-
-## Campos e leitores
-
-| Campo | Escrita e leitura |
-|---|---|
-| `periodo_escolhido` | `_selecao_competencia` escreve se mês **e** ano são válidos. `index` usa o booleano para limpar a origem. O template decide o ramo e escreve `data-periodo-escolhido`. O JS lê o atributo e amplia o sentido para **par válido no GET ou mudança de mês/ano na tela**. Empresa sozinha saiu dos dois critérios. A busca no código executável da cópia ficou sem leitor de `selecao_escolhida` e das grafias antigas em JS/HTML. `app/folha/views.py:105`, `app/folha/views.py:465`, `app/templates/folha/index.html:17`, `app/templates/folha/index.html:45` |
-| `origem_fechamento` | A Folha escreve o caminho do GET após limpar os campos rejeitados. O Retrato escreve a rota inteira mais `qs_do_recorte`, a mesma query do PDF e do Raio-X. O atalho da Folha e a barra do Retrato consomem a chave como destino da volta. `app/folha/views.py:468`, `app/folha/views_retrato.py:321`, `app/folha/views_retrato.py:343`, `app/templates/folha/index.html:18`, `app/templates/folha/_retrato_barra.html:93` |
-| `contexto_volta` e `filtros` | `envelope_volta` empacota a origem e os filtros. `next_para` emite o envelope na ida. O JS da Folha lê e regrava ambos. O componente comum também escreve em formulários marcados. `contexto_volta()` lê POST/GET e adapta as chaves legadas. `destino_volta()` mescla os filtros sobre a query da origem. A tag `voltar` e a view do Holerite consomem o destino resolvido. `app/core/templatetags/nav_extras.py:60`, `app/core/templatetags/nav_extras.py:91`, `app/templates/folha/index.html:52`, `app/templates/core/_posicao_volta.html:80`, `app/templates/core/_posicao_volta.html:98`, `app/core/respostas.py:32`, `app/core/respostas.py:80`, `app/core/templatetags/nav_extras.py:42`, `app/holerite/views.py:1350` |
-| `destinos_permitidos` | `ver_holerite` monta e consulta o mapa local. O sentido é **caminho autorizado para o perfil**. A forma da resposta, como a busca parcial, fica fora dessa decisão. `app/holerite/views.py:1340`, `app/holerite/views.py:1351`, `app/holerite/views.py:1136` |
-
-## Holerite por origem e perfil
-
-- **Meus** abre o visualizador e recebe a volta padrão do titular. **Busca inteira** recebe a própria URL. **Busca parcial** e **célula** abrem a partir da matriz e pedem a URL da página pai. O template legado `lista_dp.html` também declara o link, mas a rota DP da cópia renderiza `matriz_dp.html`. O teste do legado renderiza o template à mão. Os três caminhos do mapa cobrem as páginas inteiras localizadas, com o excesso de aceitar a variante parcial da busca. `app/templates/holerite/meus.html:22`, `app/templates/holerite/_busca_resultado.html:7`, `app/templates/holerite/_celula_lista.html:11`, `app/templates/holerite/_celula_lista.html:148`, `app/templates/holerite/matriz_dp.html:29`, `app/templates/holerite/lista_dp.html:67`, `app/holerite/views.py:95`, `app/core/tests/test_setas_voltar_origem.py:366`
-- **Titular sem `ver_folha`** recebe Meus. **Gestor sem cadastro próprio e com `ver_folha`** pode receber matriz ou busca e cai na matriz quando a origem é recusada. **Usuário vinculado com `ver_folha`** pode abrir as três páginas. Na falta de origem aceita, recebe Meus para documento próprio e matriz para documento alheio. **Usuário sem `ver_folha` e sem titularidade** recebe 404 antes de haver seta. O teste de app usa sessão simulada e injeta manualmente o contexto de volta com `app=1`. Clique em aparelho [nao verificado]. `app/holerite/views.py:51`, `app/holerite/views.py:1110`, `app/holerite/views.py:1218`, `app/holerite/views.py:1236`, `app/holerite/views.py:1338`, `app/core/tests/test_setas_voltar_origem.py:414`, `app/core/tests/test_setas_voltar_origem.py:432`
-
-## Provas e classes de reprovação
-
-| Testes | O que a prova sustenta | [nao verificado]
-|---|---|
-| GET vazio, retorno/reabertura e entradas inválidas | As asserções distinguem competência efetiva, query da ida e query da volta. O x_9 acusa os grupos `m01`–`m06` nos ramos compatíveis. Só E e E com mês solto aparecem em `s7_01`. A remoção da origem crua também aparece em `s7_03`. Empresa inválida com par válido aparece em `m05` e `m06`. `app/core/tests/test_setas_voltar_origem.py:130`, `app/core/tests/test_setas_voltar_origem.py:150`, `app/core/tests/test_setas_voltar_origem.py:171`, `app/core/tests/test_setas_voltar_origem.py:201` |
-| Seletores no Chromium | A sonda executa `change`/`click`, cancela HTMX e captura o endereço. O caso de limpar E vindo da URL segue esse endereço via cliente Django e exige janeiro e origem limpa. O x_9 acusa esse teste em `s7_01` e `s7_02`. A causa exata de `m11_js_null` fica [nao verificado]. `app/core/tests/test_setas_voltar_origem.py:217`, `app/core/tests/test_setas_voltar_origem.py:247`, `app/core/tests/test_setas_voltar_origem.py:266` |
-| Holerite por perfil | O teste novo segue a seta, exige matriz e confere `comp`, `modo` e `q`. O x_9 registra falhas desse teste e do titular sem permissão em `s7_04`, compatíveis com retirar a restrição. Os testes de busca e célula conferem o `href` da seta. `app/core/tests/test_setas_voltar_origem.py:350`, `app/core/tests/test_setas_voltar_origem.py:373`, `app/core/tests/test_setas_voltar_origem.py:396`, `app/core/tests/test_setas_voltar_origem.py:414` |
-| Histórico, Inteligência, Retrato, Prévia, Raio-X, Exportar e selos | Há asserções de destino, recorte e template. O selo de includes planta um literal ausente e o leitor PDF planta `_blank` num `href` condicional. O x_9 da s7 não demonstra um RED isolado para cada um desses testes. Patches dos mutantes, linha exata de cada falha, RED direto na main e vínculo do verde de 3.445 testes ao hash [nao verificado]. `app/core/tests/test_setas_voltar_origem.py:48`, `app/core/tests/test_setas_voltar_origem.py:277`, `app/core/tests/test_setas_voltar_origem.py:297`, `app/folha/tests/test_volta_do_fechamento.py:158`, `app/folha/tests/test_volta_do_fechamento.py:191`, `app/folha/tests/test_volta_do_fechamento.py:245`, `app/holerite/tests/test_selo_ha_download_attachment.py:76` |
-
-**Mutantes faltantes na prova apresentada.** Manter E depois de limpar o seletor com JS desligado, preencher e submeter um par híbrido no formulário do TXT, aceitar `partial=1` vindo de `filtros`, duplicar uma chave mantendo o valor esperado por último e plantar `_blank` só na célula real. `app/templates/folha/index.html:26`, `app/templates/folha/index.html:107`, `app/holerite/views.py:1136`, `app/core/tests/test_setas_voltar_origem.py:111`, `app/holerite/tests/test_selo_ha_download_attachment.py:144`
-
-**Juiz e leis.** O juiz de URL continua sendo `destino_volta`. `juizes.py` desloca a âncora do pendente, e a lista do Holerite acrescenta a decisão local de tela/perfil. A derivação paralela está no envelope da Folha, com a divergência concreta do bloqueio 1 sob L2. O relógio é lido no helper de contexto HTTP, uma vez por GET. O juiz da janela recebe a data da view do Fechamento. O problema do bloqueio 2 é o consumo do valor civil para completar um recorte de TXT. O Retrato reutiliza a query existente conforme L6, e os links de PDF tocados usam o partial de L9. `app/core/juizes.py:764`, `app/core/juizes.py:837`, `app/templates/folha/index.html:52`, `app/docs/LEIS-UI.md:23`, `app/folha/views.py:92`, `app/ponto/views.py:1121`, `app/docs/PLANO-PADROES.md:101`, `app/folha/views_retrato.py:321`, `app/docs/LEIS-UI.md:68`, `app/templates/core/_btn_pdf.html:35`
-
-## FILA
-
-1. **Pai sem `Referer`.** Prévia e Raio-X caem na Folha com seleção. Busca parcial e célula caem na matriz. O teste da Prévia confirma a queda mesmo com `HX-Current-URL`. Ocorrência em produção [nao verificado]. `app/core/respostas.py:82`, `app/folha/tests/test_volta_do_fechamento.py:180`, `app/folha/tests/test_volta_do_fechamento.py:191`, `app/templates/holerite/_busca_resultado.html:9`
-2. **Envelope em dois escritores.** A tag e o JS implementam a mesclagem. O teste converte `parse_qsl` em `dict` e deixa passar duplicatas com o valor esperado por último. `app/core/templatetags/nav_extras.py:73`, `app/templates/folha/index.html:52`, `app/core/tests/test_setas_voltar_origem.py:111`
-3. **Filtrar no Fechamento descarta a origem.** O formulário GET envia mês, ano e empresa. As setas de competência preservam o envelope. `app/templates/ponto/fechamento.html:35`, `app/templates/ponto/fechamento.html:48`
-4. **Exportação legada.** Uma prévia antiga ainda pode postar seus próprios valores. Gerar TXT na Folha e Exportar no Fechamento aparecem para quem só consulta, embora a ação exija `editar_folha`, caso de L4. Exportar volta para Rubricas e seu link para Histórico fica fora do bloco de conteúdo. `app/folha/views.py:123`, `app/folha/views.py:435`, `app/templates/folha/index.html:151`, `app/templates/ponto/fechamento.html:86`, `app/templates/folha/exportar.html:6`, `app/templates/folha/exportar.html:58`, `app/docs/LEIS-UI.md:39`
-5. **Inteligência.** A ida do alerta e da tabela passou a carregar a origem. Seguem a interpolação de células em HTML, o fim de período montado com `hoje` e a permissão separada do Detalhe. `app/templates/inteligencia/index.html:62`, `app/templates/inteligencia/index.html:255`, `app/templates/inteligencia/index.html:315`, `app/inteligencia/views.py:28`, `app/colaboradores/views.py:502`
-6. **Estado e apresentação do Holerite.** A matriz restaura parâmetros da URL, mas resultados de busca e drawer dependem do fragmento. Meus ainda abre com link próprio e emoji, e a Folha conserva o emoji do Raio-X, casos legados de L9/L10. `app/templates/holerite/matriz_dp.html:28`, `app/holerite/views.py:428`, `app/templates/holerite/meus.html:22`, `app/templates/folha/index.html:28`, `app/docs/LEIS-UI.md:95`, `app/docs/LEIS-UI.md:120`
-7. **Alcance dos selos antigos.** O O48 afrouxou a busca fora da barra ao passar da rota para o rótulo literal. Para o link reconhecido, o teste segue o endereço renderizado e confere a rota. O smoke exige query, presença e medida da barra. O selo `_blank` ganhou leitura do partial compartilhado, mas ainda enumera Meus e a lista legada. `app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:63`, `app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:218`, `app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:344`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:198`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:383`, `app/holerite/tests/test_selo_ha_download_attachment.py:144`
-8. **Padrão civil e relógio na borda.** A pré-seleção civil para GET vazio continua como pendente K8. Agora o endereço do pendente aponta para o helper compartilhado por duas views. Esse helper ainda lê `now()` por dentro, embora haja uma única leitura por requisição. `app/core/juizes.py:837`, `app/folha/views.py:87`, `app/folha/views.py:117`, `app/folha/views.py:461`, `app/docs/PLANO-PADROES.md:101`
-
-## 17/12 12:52 · sessao eeb71a83f184 · A4-HISTORICO-UMA-ESPERA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code rodar a suíte e o RED-CERTO, depois verificação Opus | onde: app/ponto/services/dia_decidido.py:264
-
-`PENDENTE` sem espera agora levanta `ValueError('PENDENTE exige a espera do pedido aberto')`. O caso novo substitui a asserção que sustentava a frase padrão. `app/ponto/services/dia_decidido.py:264`, `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:62`
-
-**Censo AST.** Quatro chamadas de produção, todas em `app/ponto/services/dia_decidido.py`.
-
-- `do_dia` passa `PENDENTE` com a espera de `ESPERA[status]`. `app/ponto/services/dia_decidido.py:476`
-- A chamada final de `do_dia` pode passar `FOLGA`, `FERIADO`, `SEM_TURNO_PAREADO` ou `EM_ABERTO`. Os ramos anteriores tratam trabalho, cobertura e decisão. `app/ponto/services/dia_decidido.py:398`, `app/ponto/services/dia_decidido.py:481`, `app/ponto/services/dia_decidido.py:494`
-- `rotulo_de` pode passar `REJEITADO`, `DESCONTADO`, `SUPRIMIDO` ou `ABONADO`, via `veredito_de`. `app/ponto/services/dia_decidido.py:512`, `app/ponto/services/dia_decidido.py:535`, `app/ponto/services/dia_decidido.py:555`
-- `linha_do_tempo` passa `PENDENTE` para pedidos abertos e fornece a espera do mapa ou do status exibido. Para os demais estados, o lançamento e o cartão usam `veredito_de`. `app/ponto/services/dia_decidido.py:498`, `app/ponto/services/dia_decidido.py:571`, `app/ponto/services/dia_decidido.py:669`
-
-**RED e execução local.** Com o serviço da base, o caso novo foi a única falha entre 12 testes. A chamada devolveu `Atestado aguardando decisao` e a asserção acusou `ValueError not raised`. Com a cura, os 12 testes passaram em `unittest`, com dublês em memória porque `django.test` não estava disponível no Python local. Suíte Django e certificação [nao verificado]. `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:62`
-
-### Diff da cura
-
-```diff
-diff --git a/app/ponto/services/dia_decidido.py b/app/ponto/services/dia_decidido.py
-index 54dadc42a..3ec8a66dc 100644
---- a/app/ponto/services/dia_decidido.py
-+++ b/app/ponto/services/dia_decidido.py
-@@ -261,11 +261,9 @@ def palavra_do_dia(veredito, *, tipo=None, minutos=0, sem_anexo=False,
-         # Nao e o efeito que o lancamento TERA se for aprovado: `cobertura_ausencia_periodo(para='folha')`
-         # nao ve `aguardando_decisao`, entao o dia ficava MUDO -- medido no col42 em 20/08: declaracao
-         # aguardando decisao, `palavra=''`, e a Obs do cartao sem uma letra sobre ela.
--        # `do_dia` e `linha_do_tempo` passam a espera de `ESPERA`. A linha do tempo usa
--        # `get_status_display` para estado aberto fora do mapa. Aqui se junta o nome do tipo à espera.
--        # Uma chamada direta sem `espera` recebe a frase padrão.
-+        # PENDENTE exige a espera do estado para dizer de quem e a proxima acao.
-         if espera is None:
--            return '%s aguardando decisao' % nome
-+            raise ValueError('PENDENTE exige a espera do pedido aberto')
-         return '%s %s' % (nome, espera)
-     # PARCIAL DIZ QUANTO (O8): o ramo do DESCONTO ja imprimia `(desconta 12h)` e o do ABONO calava os
-     # minutos -- "Declaracao (abonado)" num dia de 4h30 abonadas e meia informacao, e a ordem pede
-diff --git a/app/ponto/tests/test_a4_palavra_espera_da_ausencia.py b/app/ponto/tests/test_a4_palavra_espera_da_ausencia.py
-index 9ccfe8bcb..9382f5ec9 100644
---- a/app/ponto/tests/test_a4_palavra_espera_da_ausencia.py
-+++ b/app/ponto/tests/test_a4_palavra_espera_da_ausencia.py
-@@ -59,6 +59,10 @@ class PalavraDizDeQuemEAEsperaTest(SimpleTestCase):
-         self.assertEqual('Declaração aguardando documento',
-                          palavra_do_dia(PENDENTE, tipo='declaracao', espera='aguardando documento'))
- 
-+    def test_RED_pendente_sem_espera_levanta(self):
-+        with self.assertRaisesRegex(ValueError, 'PENDENTE exige a espera'):
-+            palavra_do_dia(PENDENTE, tipo='atestado')
-+
- 
- class LinhaDoTempoDizDeQuemEAEsperaTest(SimpleTestCase):
-     NOMES = {
-@@ -143,7 +147,6 @@ class LinhaDoTempoDizDeQuemEAEsperaTest(SimpleTestCase):
-             linha, = self._linhas(a)
-         self.assertEqual('Atestado Espera exibida no cadastro', linha['rotulo'])
-         a.get_status_display.assert_called_once_with()
--        self.assertEqual('Atestado aguardando decisao', palavra_do_dia(PENDENTE, tipo='atestado'))
- 
-     def test_MORDE_historico_espera_so_nos_abertos_da_mesma_consulta(self):
-         lancamentos = (
-```
-
-### Mutantes sobre a cura
-
-**1. Restaurar a frase padrão.** Devolveu `Atestado aguardando decisao`. O caso novo falhou com `ValueError not raised`. `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:63`
-
-```diff
-diff --git a/app/ponto/services/dia_decidido.py b/app/ponto/services/dia_decidido.py
---- a/app/ponto/services/dia_decidido.py
-+++ b/app/ponto/services/dia_decidido.py
-@@ -261,9 +261,9 @@
-         # Nao e o efeito que o lancamento TERA se for aprovado: `cobertura_ausencia_periodo(para='folha')`
-         # nao ve `aguardando_decisao`, entao o dia ficava MUDO -- medido no col42 em 20/08: declaracao
-         # aguardando decisao, `palavra=''`, e a Obs do cartao sem uma letra sobre ela.
--        # PENDENTE exige a espera do estado para dizer de quem e a proxima acao.
-+        # Uma chamada direta sem `espera` recebe a frase padrão.
-         if espera is None:
--            raise ValueError('PENDENTE exige a espera do pedido aberto')
-+            return '%s aguardando decisao' % nome
-         return '%s %s' % (nome, espera)
-     # PARCIAL DIZ QUANTO (O8): o ramo do DESCONTO ja imprimia `(desconta 12h)` e o do ABONO calava os
-     # minutos -- "Declaracao (abonado)" num dia de 4h30 abonadas e meia informacao, e a ordem pede
-```
-
-**2. Remover o `ValueError`.** Devolveu `Atestado None`. O caso novo falhou com `ValueError not raised`. `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:63`
-
-```diff
-diff --git a/app/ponto/services/dia_decidido.py b/app/ponto/services/dia_decidido.py
---- a/app/ponto/services/dia_decidido.py
-+++ b/app/ponto/services/dia_decidido.py
-@@ -261,9 +261,6 @@
-         # Nao e o efeito que o lancamento TERA se for aprovado: `cobertura_ausencia_periodo(para='folha')`
-         # nao ve `aguardando_decisao`, entao o dia ficava MUDO -- medido no col42 em 20/08: declaracao
-         # aguardando decisao, `palavra=''`, e a Obs do cartao sem uma letra sobre ela.
--        # PENDENTE exige a espera do estado para dizer de quem e a proxima acao.
--        if espera is None:
--            raise ValueError('PENDENTE exige a espera do pedido aberto')
-         return '%s %s' % (nome, espera)
-     # PARCIAL DIZ QUANTO (O8): o ramo do DESCONTO ja imprimia `(desconta 12h)` e o do ABONO calava os
-     # minutos -- "Declaracao (abonado)" num dia de 4h30 abonadas e meia informacao, e a ordem pede
-```
-
-**3. Omitir `espera` em `linha_do_tempo`.** O teste do histórico com a espera fora do mapa terminou em `ERROR` pelo `ValueError` do compositor. `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:147`, `app/ponto/services/dia_decidido.py:266`
-
-```diff
-diff --git a/app/ponto/services/dia_decidido.py b/app/ponto/services/dia_decidido.py
---- a/app/ponto/services/dia_decidido.py
-+++ b/app/ponto/services/dia_decidido.py
-@@ -670,8 +670,7 @@
-         if v != cartao['veredito']:
-             # ainda em espera: a palavra diz o TIPO e o estado, nunca o efeito que ele teria
-             cartao = dict(cartao, veredito=v, cor=CORES[v],
--                          rotulo=palavra_do_dia(v, tipo=a.tipo,
--                                                espera=ESPERA.get(a.status, a.get_status_display())))
-+                          rotulo=palavra_do_dia(v, tipo=a.tipo))
-         fim = a.data_fim or a.data
-         out.append(dict(
-             cartao,
-```
-
-_3777 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3780 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

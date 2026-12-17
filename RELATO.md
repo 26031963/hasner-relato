@@ -8974,6 +8974,11 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 13:59 colhido O10-D-PERMUTA-RECIPROCA pouso_j17/r.rc (13:58 rc=0): NO AR 450d93e77, migrate em dia, health 200, 0 cartas, sonda sem linha
 - 13:59 ESMERIL-ANDA-1712-1320 item 4 cumprido: ORDEM-VIVA-1712-1320 no BACKLOG com o marcador e as RAIAS no mesmo commit
 - 14:00 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA construtor_c8/r.rc (13:59 rc=0): a guarda pergunta a vigencia a juiza; conferido e commitado dbd438e43; a funcao separada da copia do calendario vai a julgamento do verificador
+- 14:02 colhido BO-[nome]-DESTRAVA construtor_c5/r.rc (14:01 rc=0): parou sem editar, a carga em lote pede models.py e supra_juiz.py
+- 14:02 DECIDIDO (PARADA 5): o juiz da folga indefinida recebe a carga em lote pelo mesmo contrato opcional dos irmaos; quem chama sem ela nao muda de resposta | contestavel
+- 14:02 DESPACHO BO-[nome]-DESTRAVA: c6 com os dois arquivos na lista -> Codex construtor
+- 14:04 colhido DESLIGADO-PORTA-DO-CHAMADO construtor_k4/r.rc (14:04 rc=0): reuso da encerrada volta com o dia, estado no vocabulario, dubles leem o metodo real; commit 1c7a52555 na copia
+- 14:04 DESPACHO DESLIGADO-PORTA-DO-CHAMADO: verif_k4 -> Codex verificador, depois do recorte e da volta
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
