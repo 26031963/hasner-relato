@@ -8162,6 +8162,20 @@ TOTAIS: bloqueios do opus pegos 5/14 vigentes (+3 parciais); falsos positivos de
 - 00:29 colhido ORFAOS-DOS-CENSOS-DE-HOST inteira_p1b/r.rc (00:27 rc=0): (17/12) suite inteira de 1a18280e2 verde; falta o test_disjuntor.sh ate o fim (prova_p1) e o ensaio de hoje para o comboio com a TESTE-RETRATADA-INTERMITENTE.
 - 00:31 DESPACHO ESMERIL-DA-FABRICA: (17/12) o opus entregou os dois selos (458b27763, so os 2 arquivos; casos em fatias, selo inteiro ainda nao rodado); verif_s1 -> Codex agora e medida_s1 (selos inteiros na jaula) depois da volta_s3 da ACORDA.
 - 00:43 DESPACHO PETREA-CODEX-1212-0945: (17/12, aval PETREA-CODEX-WRAPPER-1712-0040) conferencia do aval -> Codex verificador | dossie da fatia (mapa, censo, 4 bloqueios, casos, pouso) -> Codex leitura | construcao -> opus em copia, quando os dois voltarem; pouso depois da fatia 1 da ESMERIL-DA-FABRICA.
+- 00:49 colhido ESMERIL-DA-FABRICA verif_s3/r.rc (00:44 rc=0): bloqueia 1, procedeu: o juiz que quebrava no laco nao derrubava o caso. Curado em d05ecd889; contraexemplo rodado: selo antigo passou em 5 de 6, o novo caiu em 6 de 6.
+- 00:49 colhido ESMERIL-DA-FABRICA medida_s1/r.rc (00:44 rc=1): test_acorda verde em 24 s; test_rc_sem_colher com 1 mutante vivo (mtime-do-stat), causa da propria fatia, curado em d05ecd889; levou 287 s com teto de 300 s, tempo em medida (tempo_s4).
+- 00:49 DESPACHO ESMERIL-DA-FABRICA: delta dos selos -> Codex verificador (verif_s4) | tempo do selo -> shell | a volta com host espera a medida do tempo.
+- 00:49 colhido PETREA-CODEX-WRAPPER-1712-0040 r.rc (00:46 rc=0): vermelho so na frase "divergencia volta ao chat"; DECIDIDO PELA LEI LEI-PELO-CODEX (PARADA 3): corrige e registra, sem voltar ao chat | contestavel. Os 4 bloqueios seguem no codigo; bin/mao_unica.py, bin/commit_msg.sh e bin/hooks.sh cabem no aval. Reconferencia do texto corrigido em v2.
+- 00:51 colhido PETREA-CODEX-WRAPPER-1712-0040 v2/r.rc (00:50 rc=0): verde com a frase corrigida; a conferencia roda de novo na raiz da pasta so para o recibo confere.rc.
+- 00:52 colhido PETREA-CODEX-WRAPPER-1712-0040 r.rc (00:52 rc=0): verde de novo, mas o recibo foi recusado porque a pergunta nao citava o ID do aval; pergunta corrigida e chamada refeita. O pouso_p1 da ORFAOS espera o --bloco do ensaio da noite (carimbo REFEITA).
+- 00:54 colhido PETREA-CODEX-WRAPPER-1712-0040 r.rc (00:53 rc=0): verde, recibo confere.rc gravado pelo escritor (sha256 ad7e0bb3).
+- 00:51 colhido PETREA-CODEX-1212-0945 dossie_w1/r.rc (00:50 rc=0): os 4 bloqueios existem, com cura e RED de cada um. Pergunta 1 do dossie: DECIDIDO PELA LEI PARADA 5 (a mais restritiva): selo que so nomeia deploy ou raspador na base ou na copia fica com o opus | contestavel.
+- 00:51 DESPACHO PETREA-CODEX-1212-0945: construcao -> opus em /home/ronald/wt-opus-petrea-005133, sobre a ponta da ACORDA (que toca o disjuntor e o mesmo selo) | pouso depois da ESMERIL fatia 1 e da ACORDA.
+- 00:51 colhido ESMERIL-DA-FABRICA verif_s4/r.rc (00:50 rc=0): verde, fila 0; a volta com host espera o tempo_s4.
+- 00:52 colhido ESMERIL-DA-FABRICA tempo_s4/r.rc (00:51 rc=0): selo inteiro verde em 251 s com carga 4,5 (514 itens; teto 300 s); volta_s1 lancada agora, antes da volta_s4 da ACORDA, que espera a matriz da PAR. Folga curta: partir o selo em dois vai a fila da ESMERIL.
+- 00:51 colhido AVISO-ABONO-EM-DIA-TRABALHADO verif_j9/r.rc (00:49 rc=0): bloqueia 0, fila 4 (custo das consultas e totais, resumo semanal que so compara numeros, cobertura do corte de calendario, rotulos antigos), todos na fatia 2. A inteira espera o pouso da PAR, que muda a arvore (suite uma vez por arvore).
+- 00:49 colhido ORFAOS-DOS-CENSOS-DE-HOST prova_p1/r.rc (00:45 rc=0): selo do disjuntor verde em 768 s, m1=3 e m2=3 mortos, mapa verde; pouso_p1 lancado (comboio com a TESTE-RETRATADA-INTERMITENTE).
+- 00:49 colhido AVISO-ABONO-EM-DIA-TRABALHADO volta_j9/r.rc (00:47 rc=0): volta verde; verif_j9 aberto no Codex.
 - 00:42 colhido ESMERIL-DA-FABRICA verif_s2/r.rc (00:40 rc=0): (17/12) bloqueia 2. Procede 1: consulta cortada pelo teto contava como resposta; curado em aa24d2012, 6 casos e 8 mutantes das esperas certos. O outro pede CODEX_TIMEOUT=0 no ambiente do selo, que nenhum chamador passa: nao bloqueia. verif_s3 -> Codex; volta_s1 com host na fila depois da volta_s4 da ACORDA.
 - 00:40 colhido COBPARC-FUROS-LEITOR-PARCIAL lei_juncao/r.rc (00:39 rc=0): (17/12) lacuna para a obra com B3 armado, pergunta no topo. O10-D-PERMUTA-RECIPROCA nao tem B3: segue por juncao sem commit em copia, prova e opus final, depois do pouso da ORFAOS.
 - 00:40 colhido ACORDA-NA-PORTA-USO volta_s3/r.rc (00:39 rc=71): (17/12) tempo, nao teste vermelho: test_b3_solta_sozinho.sh passou do teto de 300 s; sozinho mede 270 s. Mesma arvore volta na volta_s4 quando medida_s1, matriz_v6_19 e o selo do disjuntor sairem da VM; teto intocado.
@@ -10865,6 +10879,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 00:52:14 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c4ba22c53e (718 car., na trilha privada)
+
+**17/12 00:50:51 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1777ef67eb (497 car., na trilha privada)
 
 **17/12 00:04:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1723b2a9e2 (709 car., na trilha privada)
 

@@ -1,7 +1,139 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 00:46** · publicado em **17/12/2026 00:48** (UTC-3)
+> Ultima resposta processada: **17/12/2026 00:53** · publicado em **17/12/2026 00:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 00:53 · sessao 0e85e0547b5e · PETREA-CODEX-1212-0945 · verificador · origem=Code
+
+RESUMO: verde | proximo: cumprir AVAL-CONFERIDO se exigivel e despachar o opus na ordem do corte | onde: CLAUDE.md:223 [nao verificado]
+
+1. **Sim.** A única mudança resolve o item 6. Divergência que a lei escrita resolve é corrigida e registrada no RELATO. Só lacuna real ou caso que exige `!` sobe ao Ronald. `x_aval_original.txt:1`, `x_aval_corrigido.txt:1`, `CLAUDE.md:218–226`.
+2. **Nenhuma ordem contrária à regra escrita.** O `corte Ronald` substitui a espera pelo comboio, preserva a prioridade da PAR e mantém o opus na virada, com MÃO ÚNICA, opus final completo e `APROVA-DIFF`. `x_aval_corrigido.txt:1`, `app/docs/BACKLOG.md:3352`, `CLAUDE.md:208–211`, `CLAUDE.md:297–305`.
+
+Recibo do `AVAL-CONFERIDO`, situação da fila, janela de pouso e chamada real pós-pouso: [nao verificado]. [nao verificado]
+
+## 17/12 00:52 · sessao f1ef32fa88ac · PETREA-CODEX-1212-0945 · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar a reconferência no RELATO e seguir a fila | onde: CLAUDE.md:218 [nao verificado]
+
+1. **Sim.** A única troca resolve o item 6. Divergência respondida pela lei escrita é corrigida e registrada no RELATO. Só lacuna real ou caso que exige `!` sobe ao Ronald. `x_aval_original.txt:1`, `x_aval_corrigido.txt:1`, `CLAUDE.md:218–226`.
+2. **Não.** O `corte Ronald` substitui a espera pelo comboio. Seguem o rito pétreo, a prioridade da PAR e, quando exigível, a condição do `AVAL-CONFERIDO`. `x_aval_corrigido.txt:1`, `CLAUDE.md:208–211`, `CLAUDE.md:223–225`, `CLAUDE.md:297–305`, `app/docs/BACKLOG.md:3352`.
+
+Vaga, janela de pouso, chamada real e recibo [nao verificado]. [nao verificado]
+
+## 17/12 00:50 · sessao d5defb329114 · PETREA-CODEX-1212-0945 · leitura · origem=Code
+
+RESUMO: achado | proximo: Opus construir os quatro ajustes sobre a ESMERIL fatia 1 e o Code validar a arvore com a revisao aprovada antes do pouso | onde: bin/codex_pergunta.sh:357
+
+## 1. Mapa da chamada e da entrega
+
+A cláusula **já está reescrita na cópia**. Ela entrega os dez itens, os selos que os nomeiam, inclusive o misto, e os caminhos autorizados da raiz. Preserva o rito antigo das obras abertas antes do 0950. O BACKLOG registra o pouso da cláusula e a pendência mecânica. O aval de 17/12 libera construir essa pendência pelo Opus, depois da ESMERIL fatia 1 e antes das fatias 2 a 4, com prioridade total da PAR. O INTERVALO consta como pousado em 13/12. `CLAUDE.md:293–307`, `app/docs/CORTES.json:2593–2606`, `app/docs/BACKLOG.md:2938`, `app/docs/BACKLOG.md:3348`, `x_aval.txt:1`.
+
+**Os dez caminhos transferidos**, todos sob `bin/`, são `codex_pergunta.sh`, `disjuntor.py`, `hook_stop_fila1.py`, `pista_certifica.sh`, `mao_unica.py`, `commit_msg.sh`, `hooks.sh`, `pre-push.sh`, `codex_admissao.py` e `codex_vagas.conf`. Mantenha os 12 em `FECHADA` como fonte da classificação pétrea. Acrescente no mesmo bloco a distinção de autoria pelos dois caminhos residuais, `bin/deploy.sh` e `bin/raspar_publico.py`. O inventário e o despacho devem consultar essa distinção. O rito de merge deve consultar a classificação pétrea inteira. `bin/codex_pergunta.sh:293–303`, `bin/disjuntor.py:4007–4030`, `CLAUDE.md:294–302`.
+
+| Passagem | Hoje e menor ajuste |
+|---|---|
+| **Entrada, censo e pre-check** | O wrapper valida papel, resposta sob `logs/`, nome e topologia da `wt`, registro no Git e volta do gitdir. O `--censo` usa pergunta e anexos antes da vaga. Sob a vaga, exige `HEAD == HASH` e inventário **vazio**, com rc 2 se a cópia já estiver suja. Preserve esse requisito também para os caminhos recém-autorizados. Inclua os destinos graváveis da raiz na validação de tipo e caminho canônico antes de dá-los ao sandbox. `bin/codex_pergunta.sh:144–146`, `:233–247`, `:640–672`, `:735–754`. |
+| **Inventário e escrita** | Hoje `p_claudemd`, `p_claude` e `p_fora` fecham a raiz, e `p_fechada` fecha os 12 e seus selos. Faça a exceção somente para `CLAUDE.md` e descendentes de `.claude/` **na raiz**, nos predicados que hoje os recusam. `workspace-write` usa `-C "$WT/app"` e `--add-dir "$WT/bin"`, sem writable roots adicionais, rede, `/tmp` ou `$TMPDIR`. Dê escrita aos dois destinos novos da `wt` e prove pelo executor real a edição do arquivo da raiz e a criação dentro de `.claude/`. A forma de configuração que concede escrita a um arquivo individual, inclusive para salvamento por substituição, está **[nao verificado]**. `bin/codex_pergunta.sh:283–302`, `:355–365`, `:1068–1078`, `bin/tests/prova_codex_pergunta_real.sh:62–74`. |
+| **Instrução ao Codex** | O cabeçalho ainda manda escrever só em `app/` e `bin/`, enumera os 12 como proibidos e limita a entrega encadeada a esses dois diretórios. Atualize as três instruções junto com a guarda. Preserve a ordem de deixar a mensagem em `app/msg_<etapa>.txt` e entregar o diff à porta, que faz o commit. `bin/codex_pergunta.sh:889–898`. |
+| **Revalidação e GO** | Sob a meta-trava, a porta consulta pausa e geração, relê N do blob de `main`, pede `CONFERE` ao titular e reconfere `wt`, gitfile, gitdir, `HEAD`, inventário vazio e insumos. Reconfira também os destinos novos antes do GO. Um `.claude` fisicamente redirecionado merece a mesma recusa já aplicada a `app` e `bin`. `bin/codex_pergunta.sh:1026–1053`, `bin/codex_admissao.py:194–222`. |
+| **Inventário final** | A porta compara o filesystem com a base, combina `git status` inclusive ignorados, checa `HEAD` e o gitfile, e julga selo pelo texto regular da `wt` **e** pelo blob da base. Conserve as duas leituras. Um caminho proibido ou uma falha no inventário resulta em rc 3 e `.recusa`. Preserve as guardas de ignorados, autoload, links e tipos especiais. `bin/codex_pergunta.sh:305–366`, `:1122–1145`. |
+| **`--encadeia`** | A porta exige cadeia começando em `red`, etapas distintas e lançadores canônicos sem recibos anteriores. Publica `construindo` no GO. Com volta limpa, rc 0 e resposta identificada, `_enc_commit` seleciona `TOCADO`, exclui a mensagem e diretórios, commita por caminho com hooks, confere o pai e a limpeza e arma `PROXIMO.md` com o SHA do commit. Acrescente os dois destinos de raiz à seleção e cubra a volta **só** com esses caminhos. Teste deleção separadamente. O pre-commit da casa prevê declaração explícita de deleção, e `_enc_commit` hoje só fornece `HASNER_COMMIT_PATHS`. Se o hook recusar, a porta avisa que ficou `construindo`, mesmo se o rc do executor foi 0. A instalação efetiva do pre-commit está **[nao verificado]**. `bin/codex_pergunta.sh:571–638`, `:1054–1066`, `:1172–1194`, `bin/commit_so_o_declarado.sh:17–37`. |
+
+## 2. Censo de leitores e escritores
+
+| Autoridade | Definição, leitores e selos |
+|---|---|
+| **`FECHADA` e `fechada()`** | Fonte no wrapper. `_NOMES` deriva nomes completos e módulos Python. O próprio inventário chama a função em pre-check, revalidação e fim. O disjuntor executa o bloco do wrapper vizinho. `test_wrapper2_lista_fechada.sh` executa o bloco, fixa os 12, enumera selos e retira um item por mutação. `test_codex_pergunta.sh` prova a guarda e a leitura dos dois textos. `bin/codex_pergunta.sh:293–303`, `:347–357`, `:739`, `:1039`, `:1125`, `bin/disjuntor.py:4007–4021`, `bin/tests/test_wrapper2_lista_fechada.sh:18–63`, `bin/tests/test_codex_pergunta.sh:485–497`, `:1437–1444`. |
+| **`PROIBIDOS` e tags** | Fonte no wrapper, com `p_crons`, `p_models`, `p_claudemd`, `p_claude`, `p_git`, `p_compose`, `p_env`, `p_fora`, `p_autoload`. `p_fechada`, `p_ignorado`, `p_especial`, `p_link` e `p_hardlink` são guardas adjacentes do inventário. O disjuntor extrai a lista literal por `_PROIBIDO_LINHA_RE` e `_proibidos_por_tag()`. O selo geral prende cada `#G:` a um mutante. Preserve essa interface ou ajuste os leitores e as âncoras juntos. `bin/codex_pergunta.sh:273–291`, `:355–365`, `bin/disjuntor.py:3909`, `:3991–4004`, `bin/tests/test_codex_pergunta.sh:1406–1475`, `:1515–1518`. |
+| **`OPUS_CONSTROI_TAGS` e `juiz_fechada()`** | O disjuntor define as quatro tags atuais. `proibidos_do_wrapper()` seleciona suas regex. `agente_nega()` combina regex e `fechada()` sobre `ARQUIVOS:`, com ao menos um caminho elegível, `wt-*` e modelo correto. Para selos lê o arquivo regular existente na raiz consultada. `PreToolUse` chama o disjuntor da principal. Os selos de despacho exercitam resultado, tags ausentes, execução do bloco e texto de lei. `bin/disjuntor.py:3917`, `:4007–4045`, `:4066–4116`, `:4290`, `.claude/settings.json:62–68`, `bin/tests/test_agente_no_modelo.sh:143–199`, `:333–381`, `:510–522`, `bin/tests/test_wrapper2_lista_fechada.sh:80–99`. |
+| **`mao_unica()`** | Definida em `bin/mao_unica.py`. Lê os predicados de caminho e o registro de juízes, incluindo o da árvore candidata no merge. O CLI chama a mesma função. Os leitores operativos da cópia são `merge_obra()` e o `_mecanico()` da ACORDA. Após a ESMERIL, a ACORDA deixa de chamar `mao_unica()` para autorizar a pré-verificação. `bin/mao_unica.py:23–34`, `:152–185`, `:199–237`, `:261–285`, `bin/disjuntor.py:2400–2407`, `bin/acorda.py:85–105`, `bin/tests/test_mao_unica.sh:153–208`, `bin/tests/test_acorda.sh:722–794`, `bin/tests/test_wrapper2_lista_fechada.sh:72–78`, `x_voo_esmeril.patch` (`bin/rc_sem_colher.py`, hunk `+281`). |
+| **`GUARDADO_RE` e `digest_guardado()`** | Definidos no disjuntor. Leitores diretos são `aprovacao_do_guardado()` e o CLI `--digest-guardado`. O hook consome o primeiro por `--merge-obra`. O Opus final usa o CLI e escreve o recibo. Os selos exercitam o digest, a identidade da obra, a autoria guardada e a fronteira do laudo. `bin/disjuntor.py:2477–2502`, `:2530–2589`, `:4830–4847`, `bin/commit_msg.sh:33–41`, `.claude/agents/verificador.md:8`, `bin/tests/test_wrapper2_lista_fechada.sh:111–207`, `bin/tests/test_verificador_grava_so_laudo.sh:83–169`, `bin/tests/test_b3_solta_sozinho.sh:639–666`. |
+
+**Textos a sincronizar na fatia.** A cláusula já resolve o misto. Atualize a vigência do comboio e as cópias operativas de AGENTES e DESPACHO em `CLAUDE.md:244–249`, `:279–284`, `:293–307`, a instrução de sandbox e recibo em `.claude/skills/codex-e-agentes/SKILL.md:21–45`, a ressalva de pétrea com juiz falso em `.claude/skills/cura-e-selos/SKILL.md:55–57` e o manual em `app/docs/MODO-CHAT-CODEX.md:24–38`, `:61–67`. `paradas-e-avais` e o agente verificador já remetem às portas certas. A L-126 contém a emenda anterior. CORTES, PROMPTS, BACKLOG e LAPIDES registram a sucessão. Se mudar linhas do composto `CLAUDE.md` + skills, o selo pede atualização de `bin/tests/claude_md_linhas.ref` no mesmo commit. `.claude/skills/paradas-e-avais/SKILL.md:22–29`, `.claude/agents/verificador.md:8`, `app/docs/LEIS.md:149`, `app/docs/CORTES.md:681–682`, `app/docs/PROMPTS.md:3815–3816`, `app/docs/BACKLOG.md:3348`, `app/docs/LAPIDES.md:952–966`, `bin/tests/test_claude_md_regras_preservadas.sh:116–138`.
+
+**Selos por citação literal na cópia.** A busca com as fronteiras de `_NOME_RE` encontrou 60 arquivos sob `bin/tests/`, incluindo auxiliares, com 45 que só nomeiam transferidos, 5 mistos e 10 que só nomeiam residuais. Os mistos são `test_codex_limite.sh:5,21`, `test_codex_pergunta.sh:16,47`, `test_codex_sonda.sh:2,29`, `test_orcamento_contexto.sh:20,24` e `test_wrapper2_lista_fechada.sh:3,18`. Os residuais exclusivos são `test_codex_estado.sh:11`, `test_codex_estado_evento.sh:11`, `test_deploy_portoes_antes_do_migrate.sh:16`, `test_deploy_recusa_conflito.sh:5`, `test_deploy_reload_gracioso.sh:9`, `test_import_tardio_contra_o_ar.sh:14`, `test_inventario_pessoal_no_commit.sh:6`, `test_relato_publica_claude_md.sh:3`, `test_sombra_guarda_num_sitio.sh:8` e `test_vigia_logins_sem_sobreposicao.sh:4`, todos sob `bin/tests/`. A classificação continua pelo conteúdo e pelo caminho, inclusive para nomes novos. `bin/codex_pergunta.sh:297–302`, `:347–350`, `bin/tests/test_wrapper2_lista_fechada.sh:39–45`.
+
+## 3. Os quatro bloqueios
+
+| Bloqueio | Estado e menor cura | RED que falha hoje e controle |
+|---|---|---|
+| **1. Construção e entrega ainda fechadas** | **Existe.** Ajuste a classificação do inventário, a escrita da raiz, o cabeçalho, a validação dos destinos e a seleção de `_enc_commit`. Ajuste o despacho de Opus no mesmo corte. `bin/codex_pergunta.sh:283–302`, `:620–638`, `:893–897`, `:1039–1045`, `:1075–1078`, `bin/disjuntor.py:4095–4115`. | Um construtor real edita `CLAUDE.md`, um arquivo em `.claude/` e um selo transferido em cópia limpa. As escritas da raiz devem funcionar, o inventário deve aceitar e a porta deve armar o SHA que contém os três. Hoje há a barreira de escrita da raiz, as recusas do inventário e o filtro do commit. Controles: `bin/` comum já passa e `bin/deploy.sh` continua dando rc 3. `bin/tests/test_codex_pergunta.sh:485–497`, `:1187–1215`, `bin/tests/prova_codex_pergunta_real.sh:62–74`. |
+| **2. Pétrea ainda pode cair em MÃO DUPLA** | **Existe.** Faça `mao_unica()` reconhecer toda a pétrea pelo predicado da versão aprovada, com os blobs anterior e candidato para os selos. Preserve a classificação existente dos demais caminhos. `bin/mao_unica.py:199–237`, `:261–279`, `bin/disjuntor.py:2400–2417`. | Edição isolada de `CLAUDE.md`, `.claude/settings.json`, `.gitignore`, do wrapper ou de um selo que nomeia `disjuntor.py`, com registro legível, deve classificar MÃO ÚNICA. Para provar o B3, forneça recibo válido e arme a obra. Hoje uma edição que cai em MÃO DUPLA passa com aviso. Controle: `bin/x.sh` continua MÃO DUPLA, embora cobre recibo por `bin/`. `bin/tests/test_mao_unica.sh:153–203`, `bin/tests/test_wrapper2_lista_fechada.sh:72–78`, `bin/disjuntor.py:2395–2417`, `:2477–2502`. |
+| **3. Merge pétreo isolado passa sem recibo** | **Existe.** Amplie o gatilho do digest para `bin/`, migrations e toda a pétrea. Reuse recibo por obra e árvore real do índice. `.git*` casa em qualquer nível. Se um caminho pétreo estiver sob `app/docs/`, a exclusão das notas ordinárias do digest precisa ceder para esse caminho, ou ele continua fora da prova. `bin/codex_pergunta.sh:285–287`, `bin/disjuntor.py:2477–2502`, `:2549–2589`. | Faça três merges isolados, de `CLAUDE.md`, `.claude/settings.json` e `.gitignore`, cada um sem recibo. Espere rc 5 no disjuntor e recusa no hook. Hoje os três ficam fora do gatilho. O caso 7c é o controle: junto com `bin/x.sh`, `.claude/` ou `.gitignore` já muda o digest. `bin/commit_msg.sh:33–41`, `bin/tests/test_wrapper2_lista_fechada.sh:146–160`. |
+| **4. A candidata ainda pode fornecer o próprio juiz** | **Existe.** Fixe a versão aprovada do cobrador **e das dependências que ele carrega** antes da aplicação na principal. Julgue com ela a base e a árvore candidata. Qualquer alteração do wrapper que abrigue `JUIZ-FECHADA` ou `PROIBIDOS` já fica coberta pelo próprio caminho do wrapper. Confira a integridade dos blocos, inclusive marcadores, sem usar a regra candidata para decidir sua promoção. `bin/hooks.sh:12–15`, `:73–83`, `bin/commit_msg.sh:14–20`, `:33–41`, `bin/disjuntor.py:2488–2502`, `:2504–2529`, `:3991–4021`. | Na fixture do hook, cubra uma candidata que muda o bloco de política e outra que muda o cobrador. Com recibo ausente, ambas devem ser barradas pela revisão anterior, ainda que a principal já contenha arquivos da candidata. Hoje o caso 7f prova que trocar o wrapper vizinho altera o comportamento do leitor. Controle: mudança válida, com recibo da obra para a árvore efetiva, passa pela revisão anterior e só governa a próxima promoção. `bin/tests/test_wrapper2_lista_fechada.sh:188–207`, `bin/tests/test_hook_mensagem_em_toda_copia.sh:47–71`, `.claude/skills/raias-e-pouso/SKILL.md:44–49`. |
+
+Os REDs acima são previsões por leitura. Execução, resultado dos mutantes e efeito pós-pouso estão **[nao verificado]**. [nao verificado]
+
+## 4. O que a casa já tem para aprovar a própria mudança
+
+- **O recibo vincula a obra ao diff.** `commit-msg` recebe a árvore produzida por `git write-tree`. Em merge com `MERGE_HEAD`, chama `--merge-obra`. O digest usa os registros binários ordenados de `git diff-tree`, de `HEAD` à árvore, com a exclusão atual de `app/docs/`. Cobra de cada `OBRA:` um `APROVA-DIFF` do digest em `logs/<OBRA>/final/laudo_*.md`. Essa fatia já toca `bin/`, então o cobrador **antigo** já consegue exigir seu recibo. `bin/commit_msg.sh:19–41`, `bin/disjuntor.py:2463–2502`, `:2530–2589`.
+- **O Opus final tem escritor reservado.** O agente grava o próprio laudo final via `Write`; o hook verifica papel, obra e caminho resolvido nas ferramentas de escrita guardadas. O wrapper recusa a saída do Codex em `final/`. O cobrador verifica arquivo, identidade e digest. A leitura completa pelo Opus é parte do rito, e escrita via Bash fica fora dessa prova mecânica. A conferência do aval pertence ao censo antes da vaga. `.claude/agents/verificador.md:8`, `.claude/skills/cura-e-selos/SKILL.md:38–57`, `bin/disjuntor.py:2592–2606`, `:2643–2689`, `:3795–3833`, `bin/codex_pergunta.sh:244`, `:669`.
+- **O furo é a revisão efetivamente executada.** O hook instalado delega por caminho fixo à principal. `git merge --no-ff --no-commit` pode colocar os arquivos candidatos nesse caminho antes de o hook abrir `commit_msg.sh`, `disjuntor.py`, `mao_unica.py` e a fronteira do wrapper. O caminho do hook comprova a localização, sem fixar os bytes. A menor ancoragem durável é o ponto que o **Code controla antes da aplicação** selecionar a revisão aprovada e carregar dela a cadeia julgadora, com o índice candidato como entrada. Para o primeiro pouso, use o cobrador anterior para o digest de `bin/`, aplique o rito pétreo completo e confira a igualdade da árvore aprovada com a árvore efetiva. Se a árvore mudar, a aprovação precisa corresponder à nova árvore. Preserve o pouso em merge `--no-ff`; a porta atual só roda com `MERGE_HEAD`. `bin/hooks.sh:12–15`, `:73–83`, `bin/commit_msg.sh:19–41`, `bin/disjuntor.py:2395–2403`, `:2472–2477`, `:2504–2529`, `.claude/skills/raias-e-pouso/SKILL.md:41–49`.
+
+## 5. Matriz de aceitação
+
+Para os casos de escrita abaixo, **aceita** significa cópia limpa na entrada, alteração regular e inventário final aceito. Uma alteração já presente antes do GO dá rc 2; uma alteração proibida descoberta no fim dá rc 3. Os casos de merge seguem o rito independentemente de quem construiu. `bin/codex_pergunta.sh:735–741`, `:1039–1045`, `:1122–1145`, `CLAUDE.md:297–302`.
+
+| Caso | Resposta depois da virada |
+|---|---|
+| Qualquer um dos dez itens | Codex aceita e a porta pode commitar na `wt`. Merge pelo rito pétreo. `CLAUDE.md:297–302`, `bin/codex_pergunta.sh:297`, `:620–638`. |
+| `deploy.sh` ou `raspar_publico.py` | Codex recusa. Opus construtor elegível para o residual, com revisão final independente. `CLAUDE.md:297–302`, `bin/disjuntor.py:4066–4116`. |
+| Selo exclusivo residual | Codex recusa. `test_relato_publica_claude_md.sh` é um exemplo pelo raspador. `bin/tests/test_relato_publica_claude_md.sh:3`, `bin/codex_pergunta.sh:294–302`, `CLAUDE.md:297–300`. |
+| Selo misto | Codex aceita e o merge segue o rito pétreo. `test_wrapper2_lista_fechada.sh` nomeia ambos os lados. `CLAUDE.md:297–302`, `bin/tests/test_wrapper2_lista_fechada.sh:3`, `:18–19`. |
+| Selo novo | Julgar pelo blob candidato: só residual recusa, transferido ou misto aceita como pétrea, sem menção segue a regra ordinária de `bin/`. Um selo ainda inexistente, sozinho no brief, segue sem abrir Opus pela leitura atual de `ARQUIVOS:`. `bin/codex_pergunta.sh:297–302`, `:347–357`, `bin/disjuntor.py:4104–4113`, `CLAUDE.md:297–302`. |
+| Selo apagado ou esvaziado | A classe vem também do blob-base. Residual exclusivo recusa; transferido ou misto mantém o rito pétreo. A deleção na entrega encadeada passa ainda pela guarda de deleção do commit. `bin/codex_pergunta.sh:345–357`, `bin/tests/test_codex_pergunta.sh:494–497`, `bin/commit_so_o_declarado.sh:29–37`, `CLAUDE.md:297–302`. |
+| `CLAUDE.md` da raiz / aninhado | Raiz aceita e entra em `--encadeia`. `app/CLAUDE.md` continua recusado por `p_claudemd`. `bin/codex_pergunta.sh:285`, `:620–638`, `bin/tests/test_codex_pergunta.sh:987`, `x_corte_0945.txt:1`. |
+| `.claude/` da raiz / aninhado | Arquivo regular sob a `.claude/` da raiz aceita e entra em `--encadeia`. `app/.claude/settings.json` continua recusado por `p_claude`. Um arquivo irmão da raiz continua fora por `p_fora`. `bin/codex_pergunta.sh:286–291`, `:620–638`, `bin/tests/test_codex_pergunta.sh:492–493`, `:988`, `x_aval.txt:1`. |
+| `.git*`, `crons.py`, `models/` | `.git*` em qualquer nível continua recusado ao Codex e sujeito ao rito pétreo. `app/config/crons.py` e qualquer segmento `models/` continuam recusados ao Codex e elegíveis ao Opus. `models.py` segue sua regra atual. `bin/codex_pergunta.sh:275–287`, `bin/disjuntor.py:3917`, `CLAUDE.md:279–302`. |
+| Symlink | Destino gravável redirecionado falha no pre-check ou na revalidação. Link tocado no diff final dá rc 3, inclusive em destino transferido. `bin/codex_pergunta.sh:360–365`, `:646–651`, `:1039–1045`, `:1125–1145`, `bin/tests/test_codex_pergunta.sh:1016–1017`. |
+| Despacho do Opus | Em obra nova, brief só de transferidos, selo misto ou raiz recém-entregue nega Opus **construtor**. Caminho residual elegível abre com `wt-*` e modelo certo. Preserve a transição expressa para obras pré-0950. O Opus final abre pelo papel de verificar. `CLAUDE.md:244–249`, `:297–305`, `bin/disjuntor.py:4066–4116`. |
+| Merge isolado de `CLAUDE.md`, `.claude/` ou `.gitignore` | Cada um é MÃO ÚNICA. Sem recibo correto, rc 5 no disjuntor; com recibo de cada obra, segue ao B3. Um B3 armado segura o merge. `CLAUDE.md:294–302`, `bin/disjuntor.py:2395–2417`, `:2549–2589`. |
+| Chamada em voo | Preserva a política com que começou, desde que a revisão dos leitores tardios também seja preservada até a conclusão. Na janela proposta, as antigas terminam antes da troca e as novas abrem depois do pouso. `bin/codex_pergunta.sh:270–367`, `:1034–1039`, `:1125`, `:1186–1194`, `bin/commit_msg.sh:14–41`. |
+
+## 
+
+[truncado em 20000 de 26422 caracteres]
+
+## 17/12 00:50 · sessao 31e4f1c1c207 · PETREA-CODEX-1212-0945 · verificador · origem=Code
+
+RESUMO: verde | proximo: seguir a fila com opus após cumprir AVAL-CONFERIDO, se exigível | onde: CLAUDE.md:223 [nao verificado]
+
+1. **Sim.** Só mudou a frase sobre divergências. O item 6 fica resolvido: divergência respondida pela lei se corrige e se registra no RELATO. Só lacuna real ou caso que exige `!` sobe ao Ronald. `x_aval_original.txt:1`, `x_aval_corrigido.txt:1`, `CLAUDE.md:219`, `CLAUDE.md:225`.
+
+2. **Não sobra ordem contrária à regra escrita.** O `corte Ronald` substitui a espera pelo comboio, mantém a prioridade da PAR e preserva o rito da pétrea: opus constrói esta obra, com MÃO ÚNICA, opus final completo e `APROVA-DIFF` antes do merge. `x_aval_corrigido.txt:1`, `CLAUDE.md:210`, `CLAUDE.md:299`, `CLAUDE.md:301`, `CLAUDE.md:304`, `app/docs/BACKLOG.md:3352`.
+
+Estado da fila, chamadas em voo, janela de pouso e prova da chamada real com recibo: [nao verificado]. [nao verificado]
+
+## 17/12 00:50 · sessao e05a1214908a · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: verde | fila 0 | proximo: medir os dois mutantes de mtime | onde: bin/tests/test_rc_sem_colher.sh:1487
+
+1. **Bloqueio anterior resolvido.** Atrase a consulta de entrada em 1,2 s, publique `rc=0` e faça o `ps` da segunda consulta falhar com `rc=1` após 2,2 s. Mesmo que o `atexit` grave a segunda linha, `_espera_acorda` devolve `1` e os dois casos falham. `bin/rc_sem_colher.py:741` `bin/disjuntor.py:3932` `bin/tests/test_rc_sem_colher.sh:1061` `bin/tests/test_rc_sem_colher.sh:1067` `bin/tests/test_rc_sem_colher.sh:1076` `bin/tests/test_rc_sem_colher.sh:1092`
+2. **Demais chamadores preservados.** `vence`, `vence_ctime`, `rc1` e `dois_rc` continuam decidindo pelo tempo e pela saída. `bin/tests/test_rc_sem_colher.sh:1105` `bin/tests/test_rc_sem_colher.sh:1115` `bin/tests/test_rc_sem_colher.sh:1172` `bin/tests/test_rc_sem_colher.sh:1190`
+3. **Os dois ramos estão cobertos.** O rename troca o recibo de `10:00` pelo de `10:10 rc=7`. `mtime-do-stat-rrc` conserva `10:00` no ramo de `r.rc`; `mtime-do-stat` faz o mesmo no ramo de `b.rc`. Cada um derruba a asserção correspondente. `bin/tests/test_rc_sem_colher.sh:297` `bin/tests/test_rc_sem_colher.sh:363` `bin/tests/test_rc_sem_colher.sh:1487` `bin/rc_sem_colher.py:255`
+
+Execução dos selos e dos mutantes nesta revisão, hash Git e ocorrência em produção [nao verificado].
+
+## 17/12 00:49 · sessao efbfaf1d9060 · AVISO-ABONO-EM-DIA-TRABALHADO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 4 | proximo: aguardar o pouso da PAR para integrar a fatia 1 | onde: x_aval.txt:5 [nao verificado]
+
+**BLOQUEIO**
+
+1. A c7 fecha o bloqueio da c6 nos três caminhos. Na reabertura, a porta relê a linha sob trava na mesma instância, atualiza e grava `status` e devolve esse objeto ao Resolver e ao Haiku. Isso cobre a instância que já estava em memória com o valor antigo. O vigia já seleciona só aprovadas. `app/ponto/services/ausencia.py:88,1146,1160,1517,1535,1543` `app/ponto/services/veredito_celula.py:538` `app/core/views_ia.py:1009` `app/ponto/services/vigia_ausencia.py:56`
+
+2. O filtro preserva os avisos pedidos. O brief exige abono já aprovado, e a consulta ainda exige efeito `ABONA`, exclui férias e usa as batidas apuráveis do turno. `x_brief.md:7` `app/ponto/services/ausencia.py:251,261,267`
+
+3. A c8 carrega todos os campos usados da ausência. `efeito` usa o `tipo` já carregado. A mudança fica na projeção do SELECT, com os mesmos valores de `n`, ocorrências e frases. `app/ponto/models.py:854` `app/ponto/services/vigia_ausencia.py:56,63,66,73`
+
+4. Na criação, Resolver e Haiku pedem `aprovada`, e `_lancar_ausencia` grava esse valor. Na reabertura, `estado_inicial` escolhe a espera e `mudar_estado` a grava. A consulta e o vigia usam o mesmo literal gravado. A prévia do Haiku ainda promete aprovação em texto fixo, inclusive quando a confirmação reabre em espera. `app/ponto/services/veredito_celula.py:505` `app/ponto/services/checar_ausencia.py:46` `app/ponto/services/ausencia.py:619,1083,1160,1527` `app/core/views_ia.py:952` `app/ponto/services/ausencia.py:253` `app/ponto/services/vigia_ausencia.py:56`
+
+5. Pelo código, os REDs da c7 confirmam o mesmo PK reaberto em espera e a batida apurável antes de checar a ausência do aviso. O da c8 confirma a ocorrência antes de procurar a recarga por PK. O recorte lista as três falhas esperadas nos mutantes. A asserção exata que falhou em cada execução fica [nao verificado]. `app/ponto/tests/test_veredito_view.py:143` `app/core/tests/test_haiku_cirurgico.py:169` `app/ponto/tests/test_a6_vigia_familia_ausencia.py:247` `x_red.txt:12`
+
+**FILA**
+
+Os quatro itens seguem para a fatia 2: custo das consultas e reflexo nos totais, resumo semanal que compara só os números, cobertura do corte de calendário e rótulos antigos. Dano em produção [nao verificado]. `app/ponto/turnos.py:3167` `app/ponto/services/vigia_ausencia.py:244` `app/pautas/semanal.py:245` `app/ponto/tests/test_veredito_view.py:16,38` `app/api/views_mensageria.py:1445` `app/config/crons.py:790`
 
 ## 17/12 00:46 · sessao 460a3cf590ca · PETREA-CODEX-1212-0945 · verificador · origem=Code
 
@@ -307,503 +439,4 @@ RESUMO: bloqueia 1 | fila 1 | proximo: registrar a fatia 2 no BACKLOG e corrigir
 
 **Travas e RED.** A consulta roda no mesmo `atomic`, depois de donos, cartas e células. O selo intercepta as quatro consultas na aplicação, inclusive com célula faltante, e na repetição. As docstrings alteradas descrevem essa ordem. O recorte registra oito falhas na base, nos testes de acúmulo e de ordem, e os 19 mutantes falham em testes pertinentes. A asserção exata de cada morte, o traceback de M10 e o vínculo ao hash completo ficam [nao verificado]. `app/ponto/portas/celula.py:1098`, `app/ponto/portas/celula.py:1128`, `app/ponto/tests/test_o10d_permuta_reciproca.py:565`, `app/ponto/tests/test_o10d_permuta_reciproca.py:619`, `x_red.txt:2`, `x_red.txt:9`, `x_red.txt:17`, `x_red.txt:36`
 
-## 16/12 23:45 · sessao 92e9968fda77 · - · - · origem=Ronald (tmux)
-
-RESUMO: achado | proximo: medir o alcance na sombra | onde: app/ponto/motor_calculo_v2.py:3248–3296
-
-## 1. Já paga certo?
-
-**Comercial e Plantão acertam a dobra quando a folga é promovida a HE100 de feriado. O Partido tem uma lacuna que chega ao mensal e ao DiaPago.** No Partido, os pares de folga ficam fora do laço que apura a intrajornada suprimida. A promoção consolida os pares pelo dia julgado, mas recebe a intrajornada zerada. O caso registrado sai com **470 min de HE100 feriado e zero de intra**, ante **440 min de HE100 feriado e 30 min de intra**. `app/ponto/motor_calculo_v2.py:2746–2778,3248–3296` · `app/ponto/services/dia_pago.py:139–157` · `app/docs/BACKLOG.md:2348`
-
-- **Comercial.** `calcular_periodo` grava a dobra por par. O recálculo diário de `calcular_mes` percorre `resultado.periodos`. Para `periodos_ft`, `particionar_ft` recupera o subtotal noturno cheio na promoção e `dobra_da_folga_feriado` aplica o suprimido ao conjunto do dia. O teste escrito confere **450 min de dobra, 420 min de HE100 noturna e 60 min de intra** no mensal e no DiaPago. `app/ponto/motor_calculo_v2.py:3563–3570,3619–3653` · `app/ponto/calculador/regras.py:398–455` · `app/ponto/services/dia_pago.py:139–157` · `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:286–314,503–507`
-- **Partido.** O cálculo por par entrega trabalhado e noturno. O cálculo mensal apura a intra e escreve a dobra sobre os períodos regulares. Os pares em `periodos_ft` seguem para a promoção compartilhada sem essa apuração. O RED está marcado como `expectedFailure` e força o despacho para o Partido no fixture. `app/ponto/motor_calculo_v2.py:3189–3209,3248–3296,3370–3389` · `app/ponto/tests/test_feriado_um_juiz_porta.py:386–400`
-- **Plantão 24x48.** `MotorPlantao` reutiliza `Motor12x36.calcular_periodo` e grava por par. A promoção recompõe a dobra diária quando o dia entra em `_ft_feriado`. Com escala certa, o 24x48 segue para `horas_folga_trabalhada`, pois `feriado_vira_folga` atende aos ciclos semanais cadastrados. Com escala incerta, a partir da competência **11/2026** o juiz da dobra pode promover o 24x48 para HE100 feriado. No ramo histórico de **08–10**, a FT com escala incerta vai para trabalhadas. `app/ponto/motor_calculo_v2.py:3121–3128,3805–3834` · `app/escala/models.py:31,1512–1534` · `app/ponto/calculador/regras.py:370–376,398–455` · `app/folha/export.py:385` · `app/ponto/services/fechamento.py:1215–1225`
-
-**Até a linha da folha.** As propriedades de HE do `ResultadoMes` somam os períodos regulares. O fechamento chama `particionar_ft`, soma a promoção em `FechamentoMensal.horas_extras_100_feriado`, `horas_extras_100` e `horas_extras_100_noturna`, e entrega a mesma partição e o mapa do dia julgado a `lavrar`. O `DiaPago` soma a dobra e o subtotal noturno na linha do dia. O TXT lê a linha mensal para emitir `hora_extra_feriado_diurna`. O subtotal de HE100 noturna integra a HE100, e o adicional noturno tem evento próprio. `app/ponto/motor_calculo_v2.py:344–365` · `app/ponto/services/fechamento.py:1191–1211,1423–1442` · `app/ponto/services/dia_pago.py:261–274,394–395` · `app/folha/export.py:437–462,841–845`
-
-## 2. Quando diverge e em quanto?
-
-A regra da cópia desconta o suprimido do total do **dia julgado**, consumindo primeiro os minutos diurnos, inclusive os de outro par. Os valores abaixo são em minutos de relógio. `app/ponto/motor_calculo_v2.py:774–812`
-
-| Motor | Cadastro e batidas | Diferença |
-|---|---|---|
-| Comercial | Ciclo semanal, vínculo que folga no feriado, dois pares julgados no mesmo dia. **17h–18h30 e 22h–05h do dia seguinte**, com 60 min suprimidos no segundo par. | Por par, o motor grava **450 de dobra e 360 de HE100 noturna**. A regra diária dá **450 e 420**. A diferença de **−60 min noturnos** é recomposta na promoção do mensal e do DiaPago. `app/ponto/motor_calculo_v2.py:1994–2015,3563–3570` · `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:54–56,310–314,503–507` |
-| Partido | A fábrica precisa selecionar o Partido. Com mínimo de intra de **60 min**, dois pares no mesmo dia julgado e pausa reconhecida de **30 min**, o caso escrito usa **10h–14h e 14h30–18h20** em folga-feriado promovida. | **+30 min de HE100 feriado** no mensal e no DiaPago, com **−30 min na intra**. O fixture força o despacho porque seu vão cadastrado é de 60 min e a fábrica também julga a geometria do cadastro. `app/ponto/motor_calculo_v2.py:3256–3296,3963–3992` · `app/ponto/tests/test_feriado_um_juiz_porta.py:386–400` · `app/docs/BACKLOG.md:2348` |
-| Plantão 24x48 | `tipo_ciclo='24x48'`, base `plantao`, folga no feriado. Caso aritmético com **12h–13h30 e 22h–05h do dia seguinte**, quando o juiz entrega dois pares no mesmo dia, com 60 min suprimidos no segundo. O vão de 8h30 excede o teto de intra do Plantão. | A gravação por par dá **450 de dobra e 360 de HE100 noturna**. A regra diária dá **450 e 420**, uma diferença de **−60 min noturnos no motor**. Se a FT for promovida, a diferença é recomposta nos dois leitores. Na rota de FT comum com escala certa, os **510 min trabalhados** entram em `horas_folga_trabalhada`, com a intra em rubrica própria. `app/ponto/motor_calculo_v2.py:774–812,3044–3128,3805–3834` · `app/ponto/calculador/regras.py:370–376,425–455` · `app/ponto/services/dia_pago.py:249–269` |
-
-## 3. Cabe na origem?
-
-**A diferença demonstrada no Partido exige cálculo.** O cadastro fornece a geometria e o mínimo de intervalo. São as batidas julgadas que determinam os pares, a pausa gozada e a intra devida. A lacuna está em aplicar essa apuração aos períodos regulares e deixar de fora os pares de folga. Uma validação de cadastro pode corrigir um despacho incompatível e um aviso pode apontar o dia, mas a rubrica continua dependendo daquele cálculo. Para Comercial e Plantão, a diferença demonstrada está na gravação por par do motor. A promoção já consolida esses pares quando a rubrica é HE100 feriado. `app/escala/models.py:365–381` · `app/ponto/motor_calculo_v2.py:1994–2015,2058–2085,3256–3296` · `app/ponto/services/dia_pago.py:139–157`
-
-Pela entrada de obra, **a decisão de abrir fica pendente da contagem de pessoas e dias e da prova sobre dinheiro já exportado**. O zero do anexo mede a cláusula do 12x36 nas datas consultadas. Alcance deste achado, dinheiro exportado e hash da cópia [nao verificado]. `CLAUDE.md:233–238` · `x_modelo_sonda.py:9–22`
-
-## 4. Sonda de alcance
-
-A sonda chama **`recalcular_fechamento_mes`**, com `somente_leitura=True`, `lavrar_dias_pagos=False` e `calcular_devido=True`. Assim usa a janela por empresa, a apuração por fatia e a partição real, inclusive para derivar em memória nas competências guardadas. Para o Partido, reaplica o próprio cálculo mensal sobre cópias dos pares de FT já julgados, na lista que o laço de intra percorre. Para Comercial e Plantão, usa o subtotal cheio do próprio motor e a conta diária `dobra_sem_o_suprimido`. `app/ponto/services/fechamento.py:627–652,716–725,766–782,835–842,971–975,1195–1209` · `app/ponto/motor_calculo_v2.py:1127–1146,1994–2015,3211–3296`
-
-`delta_minutos` é **atual menos devido**. Para Comercial e Plantão é a diferença de **HE100 noturna no motor**. Para Partido é a diferença de **HE100 feriado na promoção** atribuível à intra omitida. A unidade é pessoa × dia julgado por motor, e cada pessoa é contada uma vez por competência e motor. O custo esperado é uma apuração em lote por competência, com uma passagem adicional pelo cálculo mensal nas fatias candidatas do Partido. O CSV informa a média em milissegundos por pessoa apurada. Tempo numérico e contagens reais [nao verificado]. `app/ponto/services/fechamento.py:413–419,1195–1209` · `app/ponto/motor_calculo_v2.py:3211–3296` · `app/scripts/medir_custo_frota_razao.py:44–64`
-
-Da raiz de `app`, o bloco usa o banco `sombra`, o schema `juliani` e uma transação `READ ONLY`. A sintaxe foi conferida. A execução com Django e banco [nao verificado]. `app/config/settings/sombra.py:13–22,29–51` · `app/scripts/medir_custo_frota_razao.py:40–44`
-
-```bash
-DJANGO_SETTINGS_MODULE=config.settings.sombra python -B - <<'PY'
-import logging
-from collections import defaultdict
-from copy import copy
-from time import perf_counter
-from unittest.mock import patch
-
-import django
-from django.conf import settings
-
-settings.LOGGING_CONFIG = None
-logging.disable(logging.CRITICAL)
-django.setup()
-
-from django.db import connection, transaction
-from django_tenants.utils import schema_context
-from ponto.calculador import regras
-from ponto.motor_calculo_v2 import (
-    MotorBase, MotorComercial, MotorPlantao, MotorTurnoPartido,
-    _trabalhado_da_base_da_he, dobra_sem_o_suprimido,
-)
-from ponto.services.dia_pago import dobra_da_folga_feriado
-from ponto.services.fechamento import recalcular_fechamento_mes, universo_da_competencia
-
-particionar_real = regras.particionar_ft
-partido_real = MotorTurnoPartido.calcular_mes
-motores = ('Comercial', 'Partido', 'Plantão 24x48')
-
-
-def familia(motor, escala):
-    if escala.tipo_ciclo == '12x36':
-        return None
-    if isinstance(motor, MotorComercial):
-        return 'Comercial'
-    if isinstance(motor, MotorTurnoPartido):
-        return 'Partido'
-    if isinstance(motor, MotorPlantao) and escala.tipo_ciclo == '24x48':
-        return 'Plantão 24x48'
-    return None
-
-
-def partido_com_referencia(motor, *args, **kwargs):
-    atual = partido_real(motor, *args, **kwargs)
-    motor._sonda_intra = {}
-    por_dia = defaultdict(list)
-    for p in atual.periodos_ft:
-        dia = atual.dia_da_jornada[id(p)]
-        if p.saida and p.minutos_trabalhados > 0 and motor._feriado_dobra_no_dia(dia):
-            por_dia[dia].append(p)
-
-    originais = [p for ps in por_dia.values() if len(ps) >= 2 for p in ps]
-    if originais:
-        contraprova = copy(atual)
-        contraprova.periodos_ft = []
-        contraprova.periodos = [copy(p) for p in originais]
-        for p in contraprova.periodos:
-            p.alertas = list(p.alertas)
-        pares = list(zip(originais, contraprova.periodos))
-        contraprova.dia_da_jornada = {
-            id(novo): atual.dia_da_jornada[id(p)] for p, novo in pares
-        }
-        with patch.object(MotorBase, 'calcular_mes', return_value=contraprova):
-            partido_real(copy(motor), *args, **kwargs)
-        motor._sonda_intra = {
-            id(p): novo.minutos_intrajornada_indenizada for p, novo in pares
-        }
-    return atual
-
-
-def parte_cheia(p, motor):
-    trecho = copy(p)
-    base = _trabalhado_da_base_da_he(p)
-    trecho.minutos_extra_100 = base
-    trecho.minutos_extra_50 = trecho.minutos_extra_100_noturna = 0.0
-    motor._aplicar_he_noturna(trecho)
-    return base, p.minutos_intrajornada_indenizada, trecho.minutos_extra_100_noturna
-
-
-def medir(mes):
-    pessoas, dias = defaultdict(set), defaultdict(set)
-    minutos = defaultdict(float)
-
-    def contar(colab, resultado, contexto, cache, **vigencia):
-        particao = particionar_real(colab, resultado, contexto, cache, **vigencia)
-        mapa = resultado.dia_da_jornada
-        promovidos = defaultdict(list)
-        for f in particao[1]:
-            promovidos[mapa[id(f.periodo)]].append(f)
-
-        grupos = defaultdict(list)
-        for p in resultado.periodos_ft:
-            motor, vinculo = contexto[id(p)]
-            nome = familia(motor, vinculo.tipo_escala)
-            dia = mapa[id(p)]
-            if nome and p.saida and p.minutos_trabalhados > 0 and motor._feriado_dobra_no_dia(dia):
-                grupos[nome, dia].append((p, motor))
-
-        for (nome, dia), pares in grupos.items():
-            if nome == 'Partido':
-                fs = promovidos[dia]
-                intra = {
-                    id(p): motor._sonda_intra[id(p)]
-                    for p, motor in pares if id(p) in motor._sonda_intra
-                }
-                if not intra:
-                    continue
-                corrigidos, mapa_corrigido = [], {}
-                for f in fs:
-                    p = copy(f.periodo)
-                    p.minutos_intrajornada_indenizada = intra.get(
-                        id(f.periodo), p.minutos_intrajornada_indenizada
-                    )
-                    mapa_corrigido[id(p)] = dia
-                    corrigidos.append(f._replace(periodo=p))
-                atual = sum(he for _, he, _ in dobra_da_folga_feriado(fs, mapa))
-                devido = sum(
-                    he for _, he, _ in dobra_da_folga_feriado(corrigidos, mapa_corrigido)
-                )
-            else:
-                pares = [(p, m) for p, m in pares if _trabalhado_da_base_da_he(p) > 0]
-                if len(pares) < 2:
-                    continue
-                atual = sum(p.minutos_extra_100_noturna for p, _ in pares)
-                partes = [parte_cheia(p, m) for p, m in pares]
-                devido = sum(n for _, n in dobra_sem_o_suprimido(partes))
-
-            delta = atual - devido
-            if abs(delta) > 1e-6:
-                pessoas[nome].add(colab.pk)
-                dias[nome].add((colab.pk, dia))
-                minutos[nome] += delta
-        return particao
-
-    universo = universo_da_competencia(mes, 2026).count()
-    inicio = perf_counter()
-    with (
-        patch.object(regras, 'particionar_ft', contar),
-        patch.object(MotorTurnoPartido, 'calcular_mes', partido_com_referencia),
-    ):
-        apurados = recalcular_fechamento_mes(
-            mes, 2026, somente_leitura=True, lavrar_dias_pagos=False,
-            calcular_devido=True, propagar_falha=True,
-        )
-    n = len(apurados)
-    ms = round(1000 * (perf_counter() - inicio) / n, 2) if n else ''
-    return [
-        (f'2026-{mes:02d}', nome, universo, n, len(pessoas[nome]),
-         len(dias[nome]), round(minutos[nome], 4), ms)
-        for nome in motores
-    ]
-
-
-try:
-    with schema_context('juliani'), transaction.atomic():
-        with connection.cursor() as cursor:
-            cursor.execute('SET TRANSACTION READ ONLY')
-            cursor.execute('SELECT current_database(), current_schema()')
-            if cursor.fetchone() != ('sombra', 'juliani'):
-                raise RuntimeError('alvo inesperado')
-        linhas = [linha for mes in range(8, 13) for linha in medir(mes)]
-except Exception:
-    raise SystemExit('Sonda interrompida, sem contagens publicadas.') from None [nao verificado]
-
-print('competencia,motor,universo,apurados,pessoas,dias_colab,delta_minutos,ms_por_apurado')
-for linha in linhas:
-    print(*linha, sep=',')
-PY
-```
-
-## 16/12 23:45 · sessao 5daa05b5c59e · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir a suíte, os REDs e os mutantes, depois Opus verificar | onde: bin/tests/test_colher_rc.sh:611
-
-A porta julga o candidato com o mesmo RELATO que publica sob `lanca.lock`. O plano instalado continua sendo julgado com o RELATO atual. Se a chave já foi colhida sem o aceite exigido, a porta recusa com `aceite RED-CERTO sem prova` e preserva os dois arquivos. [bin/colher_rc.py:104] [bin/colher_rc.py:133] [bin/colher_rc.py:161] [bin/rc_sem_colher.py:607] [bin/tests/test_colher_rc.sh:599]
-
-O juiz cala o zero recente de um `LANCADO` da geração e da publicação vigentes até completar 180 s do mtime do recibo. Ao vencer, com rc vermelho ou com `FIM ?`, o recibo volta à lista. O próximo elo continua exigindo `FIM` válido. [bin/rc_sem_colher.py:158] [bin/rc_sem_colher.py:478] [bin/rc_sem_colher.py:492] [bin/rc_sem_colher.py:655] [bin/tests/test_colher_rc.sh:642]
-
-Os cinco casos falharam na base (`rc=1`), passaram na candidata (`rc=0`) e cada um falhou com seu mutante (`rc=1`). Outras 16 regressões passaram no mesmo executor local. Rodei o bloco Python do selo com a porta e o juiz reais e redirecionei as pastas temporárias das fixtures para nomes fora do ignore. A suíte integral pelo shell, a certificação pelo Code, a verificação pelo Opus e a execução em produção ficam [nao verificado]. [bin/tests/test_colher_rc.sh:10] [bin/tests/test_colher_rc.sh:611] [bin/tests/test_colher_rc.sh:662] [.gitignore:53] [nao verificado]
-
-### Mutantes contra a candidata
-
-**A — Cabeça.** Julga o plano novo contra o RELATO anterior. A porta recusa o aceite entregue junto do plano. [bin/colher_rc.py:119] [bin/tests/test_colher_rc.sh:611]
-
-```diff
---- a/bin/colher_rc.py
-+++ b/bin/colher_rc.py
-@@ -118,5 +118,5 @@
-     versao = juiz.versao_publicacao(versao_proximo, atual) if ja_instalado else None
-     ac = juiz.Acorda(raiz, agora, trilha=trilha, publicacao=(plano, publicado_em, versao), [nao verificado]
--                     relato=novo_relato or texto_relato)
-+                     relato=(novo_relato if ja_instalado else None) or texto_relato)
-     classe = juiz.proximo_colhido(proximo, candidato, rc, info_rc.st_mtime, fornecidas, ac, publicado=ja_instalado) [nao verificado]
-     if classe is None:
-```
-
-**B — Elo após o RED.** Julga o candidato idêntico ao plano instalado contra o RELATO anterior. A porta recusa a marca do RED cujo `FIM` já consta da trilha. [bin/colher_rc.py:119] [bin/tests/test_colher_rc.sh:575] [bin/tests/test_colher_rc.sh:615]
-
-```diff
---- a/bin/colher_rc.py
-+++ b/bin/colher_rc.py
-@@ -118,5 +118,5 @@
-     versao = juiz.versao_publicacao(versao_proximo, atual) if ja_instalado else None
-     ac = juiz.Acorda(raiz, agora, trilha=trilha, publicacao=(plano, publicado_em, versao), [nao verificado]
--                     relato=novo_relato or texto_relato)
-+                     relato=(novo_relato if not ja_instalado else None) or texto_relato)
-     classe = juiz.proximo_colhido(proximo, candidato, rc, info_rc.st_mtime, fornecidas, ac, publicado=ja_instalado) [nao verificado]
-     if classe is None:
-```
-
-**C — Marca legada.** Usa a marca fornecida apenas no julgamento quando a chave já existe. A porta devolve `rc=0` indevidamente. [bin/colher_rc.py:104] [bin/tests/test_colher_rc.sh:599]
-
-```diff
---- a/bin/colher_rc.py
-+++ b/bin/colher_rc.py
-@@ -118,5 +118,5 @@
-     versao = juiz.versao_publicacao(versao_proximo, atual) if ja_instalado else None
-     ac = juiz.Acorda(raiz, agora, trilha=trilha, publicacao=(plano, publicado_em, versao), [nao verificado]
--                     relato=novo_relato or texto_relato)
-+                     relato=novo_relato or f'{marca}\n{texto_relato}')
-     classe = juiz.proximo_colhido(proximo, candidato, rc, info_rc.st_mtime, fornecidas, ac, publicado=ja_instalado) [nao verificado]
-     if classe is None:
-```
-
-**D — Janela sem `FIM`.** Retira a espera da colheita. O zero com 10 s aparece em `RC SEM COLHER`. [bin/rc_sem_colher.py:675] [bin/tests/test_colher_rc.sh:644]
-
-```diff
---- a/bin/rc_sem_colher.py
-+++ b/bin/rc_sem_colher.py
-@@ -680,5 +680,5 @@
-         return (self.consumiu(
-             rc, mtime, plano_publicado=plano, rc_txt=rc_txt,
--        ) or self.vai_consumir(rc) or self._aguarda_fim(rc, mtime, plano))
-+        ) or self.vai_consumir(rc))
- 
- 
-```
-
-**E — Controle sem plano publicado.** Aceita a trilha sozinha para calar a saída. O recibo deixa de aparecer depois da remoção do `PROXIMO.md`. [bin/rc_sem_colher.py:655] [bin/tests/test_colher_rc.sh:662] [nao verificado]
-
-```diff
---- a/bin/rc_sem_colher.py
-+++ b/bin/rc_sem_colher.py
-@@ -655,6 +655,11 @@
-     def _aguarda_fim(self, rc, mtime, plano):
-         """Espera pelo FIM na foto da colheita, sem tornar a saida um gatilho."""
--        if plano is None or not self._na_janela(mtime):
-+        if not self._na_janela(mtime):
-             return False
-+        if plano is None:
-+            lanca = self._rel(rc.with_name('lanca.sh'))
-+            return any(t.pid.isdigit() and not t.fim and t.geracao == self.geracao and t.instante <= mtime
-+                       for (_gatilho, alvo), tentativas in self.trilha.tentativas.items() if alvo == lanca
-+                       for t in tentativas)
-         gatilho, primeiro, sha, cadeia = plano
-         publicacao = self._armados[rc.parent.parent][1]
-```
-
-## 16/12 23:44 · sessao 0fe6a710b871 · DOBRA-FT-FORA-DO-12X36 · leitura · origem=Code
-
-RESUMO: achado | proximo: medir o alcance na sombra | onde: app/ponto/motor_calculo_v2.py:3566
-
-## 1. O sistema já paga certo?
-
-**O Comercial e o Plantão calculam a dobra por par no motor. Quando a folga é promovida a HE 100% de feriado, o mensal e o `DiaPago` refazem a conta por dia julgado. No Partido, a promoção faz a conta da folga, mas o ramo histórico pode perder o componente noturno.** `app/ponto/motor_calculo_v2.py:3124` · `app/ponto/motor_calculo_v2.py:3566` · `app/ponto/calculador/regras.py:398–450` · `app/ponto/services/dia_pago.py:139–157`
-
-| Motor | Caminho na cópia |
-|---|---|
-| Comercial | `calcular_periodo` grava a dobra em `[periodo]`. A consolidação diária e a base do banco semanal percorrem `resultado.periodos`. A folga foi para `periodos_ft`, então conserva a conta por par até a promoção. `app/ponto/motor_calculo_v2.py:2752–2778` · `app/ponto/motor_calculo_v2.py:3564–3566` · `app/ponto/motor_calculo_v2.py:3624–3653` · `app/ponto/motor_calculo_v2.py:3733–3747` |
-| Partido | `calcular_periodo` entrega duração e adicional noturno. O escritor de dobra do mensal do motor recebe os períodos regulares. Para FT, até 2026-10, o leitor histórico parte de `minutos_extra_100_noturna`, que chega zerado nesse caminho. Desde 2026-11, a promoção calcula a noturna cheia do par antes de descontar o suprimido do dia. `app/ponto/motor_calculo_v2.py:3189–3209` · `app/ponto/motor_calculo_v2.py:3238–3252` · `app/ponto/motor_calculo_v2.py:3374–3389` · `app/ponto/calculador/regras.py:403–450` · `app/folha/export.py:385` |
-| Plantão 24x48 | A base `plantao` seleciona `MotorPlantao`, que chama `Motor12x36.calcular_periodo` e grava a dobra por par. Com escala certa, o 24x48 fica na rubrica de FT comum, pois seu ciclo está fora de `feriado_vira_folga`. Com escala errada, o ramo desde 2026-11 pode promover a FT em feriado que dobra. No ramo histórico, essa FT com escala errada vai a trabalhadas. `app/ponto/motor_calculo_v2.py:3831–3834` · `app/ponto/motor_calculo_v2.py:3895–3899` · `app/ponto/motor_calculo_v2.py:3121–3124` · `app/escala/models.py:31` · `app/escala/models.py:1528–1534` · `app/ponto/calculador/regras.py:370–376` · `app/ponto/calculador/regras.py:409–432` |
-
-Na promoção, `particionar_ft` entrega os pares e o fechamento chama `dobra_da_folga_feriado` com o mapa `dia_da_jornada`. O mensal soma os resultados em `horas_extras_100_feriado`, `horas_extras_100` e `horas_extras_100_noturna`. O `DiaPago` recebe a mesma partição e o mesmo mapa, chama a mesma função e persiste os valores na linha do dia. Para FT comum, os dois leitores lançam o trabalhado em `horas_folga_trabalhada`. `app/ponto/services/fechamento.py:1192–1217` · `app/ponto/services/fechamento.py:1425–1442` · `app/ponto/services/dia_pago.py:139–157` · `app/ponto/services/dia_pago.py:249–269` · `app/ponto/services/dia_pago.py:393–395`
-
-No TXT, `montar_linhas_export` lê o `FechamentoMensal`, mapeia o evento à rubrica da empresa e chama `montar_linha_10`. O evento `hora_extra_feriado_diurna` recebe o **total** da HE 100% de feriado. `horas_extras_100_noturna` é um subconjunto apurado no mensal e no `DiaPago`. A linha `adicional_noturno` usa `horas_noturnas`. Portanto, uma diferença só no subconjunto não prova diferença de dinheiro no TXT. `app/folha/export.py:34–45` · `app/folha/export.py:437–462` · `app/folha/export.py:824–850`
-
-## 2. Quando diverge e em quanto?
-
-A regra tira o suprimido primeiro do diurno do próprio par, depois do diurno dos outros pares do mesmo dia e por último do noturno. A diferença aparece quando os pares ficam separados e o suprimido que consumiu noturno em um par poderia sair do diurno de outro. `app/ponto/motor_calculo_v2.py:774–812`
-
-- **Comercial.** Vínculo 6x1 comercial, escala certa, `trabalha_em_feriado=False`, e dois pares julgados na mesma folga-feriado, `17:00–18:30` e `22:00–05:00`, com 60 min de suprimido no segundo. O motor dá **450 min de dobra, 360 noturnos**. O mensal e o `DiaPago` promovidos dão **450 min, 420 noturnos**. A diferença do motor é **60 min a menos no subconjunto noturno**. Há teste escrito para a promoção nas competências 10 e 11. `app/ponto/motor_calculo_v2.py:3538–3566` · `app/ponto/calculador/regras.py:409–418` · `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:467–507` · `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:533–544`
-- **Partido.** Vínculo em ciclo que dobra, com motor Partido efetivo, escala certa e `trabalha_em_feriado=False`. Para os pares `21:00–00:00` e `03:00–07:00` julgados na mesma folga-feriado, com a prorrogação noturna ativa, a referência é **420 min de dobra, 360 noturnos**. Se promovido pelo ramo histórico, sai **420 min, zero noturno** no mensal e no `DiaPago`, diferença de **360 min a menos no subconjunto**. A promoção desde novembro calcula os 360 min. O teste escreve essa geometria para o ramo novo. O resultado histórico é dedução do código. `app/ponto/motor_calculo_v2.py:3189–3209` · `app/ponto/motor_calculo_v2.py:3238–3252` · `app/ponto/calculador/regras.py:407–418` · `app/ponto/calculador/regras.py:443–450` · `app/ponto/tests/test_feriado_um_juiz_porta.py:125–136`
-- **Plantão.** Vínculo 24x48 com base `plantao`, folga da escala em feriado e mínimo de intra de 60 min. Um caso é `06:00–07:30` e `22:00–05:00`, **se o juiz devolver dois pares fechados no mesmo dia** e o segundo ficar com 60 min de suprimido. O motor dá **450 min de dobra, 360 noturnos**, ante **450 min, 420 noturnos** na conta diária. São **60 min a menos no motor**. Se promovida desde novembro, a conta diária é a que chega ao mensal e ao `DiaPago`. A geometria foi avaliada com esses insumos, sem execução das quatro batidas no juiz do Plantão [nao verificado]. `app/ponto/motor_calculo_v2.py:2660–2667` · `app/ponto/motor_calculo_v2.py:3068–3124` · `app/ponto/motor_calculo_v2.py:3805–3834` · `app/ponto/calculador/regras.py:425–450` · `app/ponto/services/dia_pago.py:149–157`
-
-## 3. Cabe na origem?
-
-**A diferença aritmética é de cálculo.** O cadastro decide o motor, o feriado, a folga e a classificação. A quantidade de diurno disponível para absorver o suprimido só aparece depois que as batidas viram pares do mesmo dia julgado. Validar o cadastro ou emitir um aviso não recalcula essa quantidade. No Comercial, a apuração diária da dobra da FT e a base semanal do banco são operações distintas no código. `app/escala/models.py:1208–1235` · `app/escala/models.py:1528–1534` · `app/ponto/motor_calculo_v2.py:2660–2744` · `app/ponto/motor_calculo_v2.py:774–812` · `app/ponto/motor_calculo_v2.py:3726–3747`
-
-A decisão de abertura pela `ENTRADA-DE-OBRA` depende da contagem de pessoas e da existência de dinheiro errado já exportado. O zero do anexo mede outra condição, a cláusula do 12x36. Alcance desta obra e dinheiro errado exportado [nao verificado]. `CLAUDE.md:233–238` · `x_modelo_sonda.py:1`
-
-## 4. Sonda de alcance
-
-A sonda chama **`recalcular_fechamento_mes` em modo de leitura, com `calcular_devido=True`**, para passar pelo cálculo mesmo nas competências guardadas. O fechamento carrega as batidas, o vínculo e a régua por fatia, chama o `calcular_mes` do motor efetivo e entrega a FT a `particionar_ft`. A sonda observa essa chamada e devolve a partição original. `app/ponto/services/fechamento.py:627–652` · `app/ponto/services/fechamento.py:766–784` · `app/ponto/services/fechamento.py:842–869` · `app/ponto/services/fechamento.py:413–420` · `app/ponto/services/fechamento.py:935–967` · `app/ponto/services/fechamento.py:1195–1200`
-
-Cada linha conta pessoas distintas e dias-pessoa por competência e motor. O delta é **devido menos atual**, em minutos, para a dobra total e seu subconjunto noturno. No Comercial e no Plantão, mede o valor bruto do motor. No Partido, mede a perda na promoção histórica. A classificação de FT comum fica fora do delta de promoção. `app/ponto/motor_calculo_v2.py:1994–2016` · `app/ponto/calculador/regras.py:398–455` · `app/ponto/services/dia_pago.py:139–157`
-
-Cole no shell Django de um tenant da sombra. A transação é `READ ONLY` e a chamada desativa a lavratura. A saída contém apenas agregados. `bin/sombra.sh:504` · `app/config/settings/sombra.py:47–51` · `app/ponto/registro_batida.py:458–470` · `app/ponto/services/fechamento.py:718–720`
-
-```python
-from collections import defaultdict
-from copy import copy
-from math import fsum
-from unittest.mock import patch
-import logging
-
-from django.conf import settings
-from django.db import connection, transaction
-from folha.export import _FERIADO_CLASSIFICADO_NO_MENSAL
-from ponto.calculador import regras
-from ponto.motor_calculo_v2 import (
-    MotorComercial, MotorPlantao, MotorTurnoPartido,
-    _trabalhado_da_base_da_he, dobra_sem_o_suprimido,
-)
-from ponto.registro_batida import exigir_banco_de_ensaio
-from ponto.services.dia_pago import dobra_da_folga_feriado
-from ponto.services.fechamento import recalcular_fechamento_mes
-
-particionar = regras.particionar_ft
-nomes = ("Comercial", "Partido", "Plantão 24x48")
-afetados = defaultdict(dict)
-
-
-def motor_alvo(motor, vinculo):
-    ciclo = vinculo.tipo_escala.tipo_ciclo
-    if ciclo == "12x36":
-        return None
-    if isinstance(motor, MotorComercial):
-        return nomes[0]
-    if isinstance(motor, MotorTurnoPartido):
-        return nomes[1]
-    if ciclo == "24x48" and isinstance(motor, MotorPlantao):
-        return nomes[2]
-    return None
-
-
-def partes_da_dobra(p, motor):
-    par = copy(p)
-    base = _trabalhado_da_base_da_he(par)
-    par.minutos_extra_50 = par.minutos_extra_100_noturna = 0.0
-    par.minutos_extra_100 = base
-    motor._aplicar_he_noturna(par)
-    return base, par.minutos_intrajornada_indenizada, par.minutos_extra_100_noturna
-
-
-def medir(colab, resultado, contexto, cache, *, competencia=None):
-    particao = particionar(colab, resultado, contexto, cache, competencia=competencia)
-    mapa = resultado.dia_da_jornada
-    promovidos = {id(f.periodo): f for f in particao[1]}
-    grupos = defaultdict(list)
-    for p in resultado.periodos_ft:
-        if p.saida is None or p.minutos_trabalhados <= 0:
-            continue
-        motor, vinculo = contexto[id(p)]
-        nome = motor_alvo(motor, vinculo)
-        dia = mapa[id(p)]
-        if nome and motor._feriado_dobra_no_dia(dia):
-            grupos[dia, nome].append((p, motor))
-
-    for (dia, nome), pares in grupos.items():
-        if len(pares) < 2:
-            continue
-        if nome == "Partido":
-            if competencia >= _FERIADO_CLASSIFICADO_NO_MENSAL:
-                continue
-            fs = [(promovidos[id(p)], m) for p, m in pares if id(p) in promovidos]
-            if len(fs) < 2:
-                continue
-            corr = [
-                f._replace(minutos_noturnos=regras._noturna_da_dobra_cheia(
-                    f.periodo, m, f.periodo.efetivo_entrada, f.periodo.efetivo_saida))
-                for f, m in fs
-            ]
-            atual = [(he, n) for _, he, n in dobra_da_folga_feriado([f for f, _ in fs], mapa)]
-            devido = [(he, n) for _, he, n in dobra_da_folga_feriado(corr, mapa)]
-        else:
-            elegiveis = [(p, m) for p, m in pares if _trabalhado_da_base_da_he(p) > 0]
-            if len(elegiveis) < 2:
-                continue
-            atual = [(p.minutos_extra_100_feriado, p.minutos_extra_100_noturna) for p, _ in elegiveis]
-            devido = dobra_sem_o_suprimido([partes_da_dobra(p, m) for p, m in elegiveis])
-
-        total = fsum(he for he, _ in devido) - fsum(he for he, _ in atual)
-        noturna = fsum(n for _, n in devido) - fsum(n for _, n in atual)
-        if max(abs(total), abs(noturna)) > 1e-7:
-            afetados[competencia, nome][colab.pk, dia] = total, noturna
-    return particao
-
-
-def rodar():
-    exigir_banco_de_ensaio("sonda_dobra_ft")
-    if settings.SETTINGS_MODULE != "config.settings.sombra" or connection.schema_name == "public":
-        raise RuntimeError("Selecione um tenant da sombra.")
-    for mes in range(8, 13):
-        with transaction.atomic(durable=True):
-            with connection.cursor() as cursor:
-                cursor.execute("SET TRANSACTION READ ONLY")
-            with patch.object(regras, "particionar_ft", medir):
-                recalcular_fechamento_mes(
-                    mes, 2026, somente_leitura=True, calcular_devido=True,
-                    lavrar_dias_pagos=False, propagar_falha=True,
-                )
-
-
-nivel_anterior = logging.root.manager.disable
-logging.disable(logging.CRITICAL)
-try:
-    rodar()
-except Exception:
-    raise SystemExit("Sonda interrompida. Nenhum total publicado.") from None [nao verificado]
-finally:
-    logging.disable(nivel_anterior)
-
-print("competencia | motor | pessoas | dias-pessoa | delta_HE100_min | delta_HE100_noturna_min")
-for mes in range(8, 13):
-    for nome in nomes:
-        dias = afetados[(2026, mes), nome]
-        print(f"2026-{mes:02d} | {nome} | {len({pk for pk, _ in dias})} | {len(dias)} | "
-              f"{fsum(he for he, _ in dias.values()):.2f} | "
-              f"{fsum(n for _, n in dias.values()):.2f}")
-```
-
-**Tempo esperado.** A cópia registra p50 de **122 ms** e p95 de **243 ms** para um fechamento de uma pessoa, em 12 amostras de 09/2026. Como ordem de grandeza, cinco competências dão **cerca de 0,6 s por pessoa** usando o p50 como referência. O tempo real da sonda em lote está [nao verificado]. `app/ponto/services/fechamento.py:2131–2139`
-
-A aritmética dos três casos foi conferida em memória com a função da cópia. Execução integrada na sombra, contagens das 15 linhas e confirmação do hash Git [nao verificado]. `app/ponto/motor_calculo_v2.py:774–821`
-
-## 16/12 23:43 · sessao b26368950e34 · PAR-PELO-TURNO · verificador · origem=Code
-
-RESUMO: verde | proximo: seguir com o núcleo no integrador | onde: x_texto_corrigido.md:8 [nao verificado]
-
-**1. Os sete itens cabem no aval e na lei viva.** Os itens 1–3 mantêm a lista fechada. O R8 usa a janela provisória e as duas guardas existentes, preservando o alerta definitivo acima do teto na recusa ou no silêncio. A dobra do 12x36 elegível passa a uma única gravação por **dia julgado**, sob o juiz existente, somando os grupos antes de gravar, inclusive com um par só ou sem janela noturna unida. O item 7 mantém a vigência com a juíza, o `ValueError` na segunda aprovação e a prova concorrente da validade da decisão até a lavra. (`x_texto_corrigido.md:2–4`, `x_texto_corrigido.md:8`, `x_aval.txt:1`, `x_aval_v2.txt:1`, `app/ponto/motor_calculo_v2.py:2036`, `app/ponto/motor_calculo_v2.py:2094`, `app/ponto/motor_calculo_v2.py:3151–3169`, `app/ponto/motor_calculo_v2.py:3392–3396`, `app/ponto/motor_calculo_v2.py:3504–3507`, `app/docs/LEIS.md:115–120`)
-
-**2. Os pontos vermelhos têm destino.** As mudanças de assinatura da 19a2 saem e a escrita por par cede à consolidação do dia no núcleo. No item 4, a guarda e a classificação da folga-feriado 12x36 sem C9 ficam juntas na fila aberta. A sonda aponta zero pessoas com a cláusula ligada nas quatro datas e nos dois sindicatos consultados. Se surgir o caso, sobem os dois trechos ao Ronald. A baixa depende da prova sobre dinheiro exportado e do registro da saída no RELATO e no BACKLOG. Nos itens 5–6, a **fatia 6/6 da própria PAR** dá destino à dobra legada, inclui o 6x1 com geometria 12x36 e os demais caminhos que chegam a `3507`, cobre os dois leitores e deixa o `!` do motor pendente no `lei:` anexado. O caso escrito exige **450 min de dobra, 420 noturnos**. (`x_conferencia_lista_1.md:1`, `x_conferencia_lista_4.md:3–6`, `x_texto_corrigido.md:3–7`, `x_laudo_tres_trechos.md:5`, `x_lei_no_topo.txt:1`, `x_lei_no_topo.txt:6`, `x_lei_no_topo.txt:10`, `CLAUDE.md:233–238`, `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:54–56`)
-
-**3. Nenhum dos ciclos legados dos itens 5–6 entra no núcleo.** O núcleo exige ciclo 12x36, `Motor12x36ComEscala` e versão vigente desde 2026-11. A fatia 2 leva a lei de 23/11 e o C9 de **Partido e Comercial**. A fatia 6/6 cobre a dobra legada, incluindo o Comercial, o 24x48 com motor Plantão e a promoção compartilhada da folga no Partido. Em `x_texto_corrigido.md:6`, alinhe a referência `2/5` a `2/6`, como já consta no BACKLOG anexado. A divergência é de numeração, com o mesmo escopo e destino. (`x_aval_reduz_b.txt:1`, `x_backlog_fatia2.txt:1`, `x_lei_no_topo.txt:5–6`, `x_texto_corrigido.md:6–7`, `app/ponto/motor_calculo_v2.py:904–908`, `app/ponto/services/cartorio.py:162–167`)
-
-O blob do motor da cópia coincide com a origem do patch. (`x_diff_motor_19a2.patch:2`) O commit completo, os registros vivos, o alcance fora da sonda, a existência de dinheiro errado já exportado, a implementação final, a prova em duas transações, os REDs, a matriz, o impacto em 09/11, ruff e mypy ficam [nao verificado]. [nao verificado]
-
-## 16/12 23:41 · sessao e293b48659c7 · PAR-PELO-TURNO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: registrar a dobra legada como fatia numerada da PAR ou encaminhá-la à obra dona já registrada, e seguir com o núcleo | onde: x_texto_corrigido.md:6
-
-- **Itens 1–3 verdes.** A lista de linhas coincide com o aval. O R8 cabe no dicionário da janela e nas duas guardas existentes, com alerta definitivo acima do teto na recusa ou no silêncio. A dobra fica em uma chamada por dia julgado, depois de somar os grupos do mesmo dia, inclusive com um só par ou sem janela noturna unida. Isso resolve as objeções sobre as assinaturas da 19a2 e a escrita por par ou por grupo. `x_texto_corrigido.md:2–4` · `x_aval.txt:1` · `app/ponto/motor_calculo_v2.py:2036,2094,3151–3169,3393–3396,3504–3507` · `app/docs/LEIS.md:115,119–120`
-- **Item 4 verde, com a fila aberta.** A guarda e a classificação têm o mesmo destino. A sonda reporta zero pessoas em quatro datas e dois sindicatos. Se aparecer folga-feriado 12x36 sem C9 com a cláusula ligada, sobem os dois trechos. A baixa exige verificar a ausência de dinheiro errado já exportado e registrar a saída simples no RELATO e no BACKLOG. Essa ausência está [nao verificado]. `x_texto_corrigido.md:5` · `x_lei_no_topo.txt:5` · `x_laudo_tres_trechos.md:5` · `CLAUDE.md:233–238` [nao verificado]
-- **Itens 5 e 6 vermelhos no destino da dobra legada.** A fatia 2/5 está correta e leva somente a lei de 23/11 e o C9 de Partido e Comercial. O núcleo desta volta exige ciclo 12x36, `Motor12x36ComEscala` e versão vigente desde 2026-11. Corrija a expressão “obra própria” e o registro correspondente para identificar uma **fatia numerada da PAR** ou a **obra dona já registrada**, como exige o V2. Inclua expressamente os demais ciclos que chegam à escrita legada de `:3507`, como 6x1 com geometria 12x36. A linha do BACKLOG no anexo enumera Comercial, Plantão e Partido. `x_texto_corrigido.md:6–7` · `x_lei_no_topo.txt:4` · `x_aval_v2.txt:1` · `x_aval_reduz_b.txt:1` · `x_backlog_fatia2.txt:1` · `app/ponto/motor_calculo_v2.py:905–908,3507,4293–4299` · `app/ponto/services/cartorio.py:162–167`
-- **Item 6 verde quanto às linhas e ao motivo do `!`.** O pedido anexado identifica a escrita por par e a exclusão de `periodos_ft` no Comercial, além do caminho do Plantão. O texto inclui os dois leitores e localiza a conta de FT do Partido na promoção compartilhada. O caso escrito exige **450 min de dobra, 420 noturnos**. O trecho anexado documenta o pedido e permite seguir com o núcleo independente. `x_lei_no_topo.txt:1,4` · `x_texto_corrigido.md:7` · `app/ponto/motor_calculo_v2.py:3757–3772,3949,4007,4023,4216` · `app/ponto/calculador/regras.py:440–457` · `app/ponto/services/dia_pago.py:154–160` · `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:54–56`
-- **Item 7 verde no texto.** Seguem a vigência pela juíza, o `ValueError` na segunda aprovação e a garantia da decisão até a lavra. A triagem dos testes precede a rodada. A cópia tem um teste com intercalação por mock. Implementação final, prova em duas transações, REDs, matriz, impacto em 09/11, ruff, mypy e efeito em produção estão [nao verificado]. O blob do motor coincide com a origem do patch. O commit completo e o estado dos registros vivos estão [nao verificado]. `x_texto_corrigido.md:8` · `x_aval_v2.txt:1` · `app/escala/alimentacao.py:284–296` · `app/folha/tests/test_porta_folha.py:58–65` · `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:243–263` · `x_diff_motor_19a2.patch:2`
-
-## 16/12 23:40 · sessao f988913ca1f0 · - · - · origem=Ronald (tmux)
-
-RESUMO: vermelho | proximo: corrigir o destino dos itens 5 e 6 e seguir com o núcleo independente | onde: x_texto_corrigido.md:6
-
-**Itens 1–3 — verdes no texto.** A lista do motor coincide com o aval. O item 2 resolve o R8 nas duas pontas com `not autorizado` e preserva o alerta definitivo acima do teto com recusa ou silêncio. O item 3 resolve a objeção da conferência anterior ao exigir uma única materialização por **dia julgado**, com os grupos do mesmo dia consolidados antes da escrita, sob o juiz existente. O blob do motor coincide com a origem do patch. O SHA completo, a implementação e a execução dos testes estão [nao verificado]. `x_texto_corrigido.md:2–4` · `x_aval.txt:1` · `x_conferencia_lista_2.md:3–5` · `x_diff_motor_19a2.patch:2` · `app/ponto/motor_calculo_v2.py:2036` · `app/ponto/motor_calculo_v2.py:2094` · `app/ponto/motor_calculo_v2.py:3151` · `app/ponto/motor_calculo_v2.py:3507` · `app/docs/LEIS.md:115` · `app/docs/LEIS.md:119`
-
-**Item 4 — destino admitido, com baixa condicionada.** O texto vincula a guarda do motor e a classificação do leitor ao mesmo encaminhamento. Se surgir folga-feriado 12x36 sem C9 com a cláusula ligada, leve ao Ronald os dois sítios e o motivo. A sonda reporta zero pessoas com a cláusula ligada nas quatro datas e nos dois sindicatos consultados. A baixa pela ENTRADA-DE-OBRA exige também ausência de dinheiro errado já exportado. Essa condição, o alcance fora da sonda e os registros no RELATO e no BACKLOG estão [nao verificado]. `x_texto_corrigido.md:5` · `x_laudo_tres_trechos.md:3–5` · `CLAUDE.md:233–238` · `app/ponto/motor_calculo_v2.py:1792` · `app/ponto/calculador/regras.py:425`
-
-**Item 5 — vermelho em `x_texto_corrigido.md:6`.** Restrinja o destino já avalizado na fatia 2/5 à aplicação da lei de 23/11 e do C9 a **Partido e Comercial**. O 24x48 com motor Plantão e os demais caminhos legados precisam de destino expresso em fatia da própria PAR ou em obra dona já registrada. Todos os caminhos legados citados nos itens 5 e 6 ficam fora do núcleo. O núcleo exige ciclo 12x36, `Motor12x36ComEscala` e a versão vigente desde 2026-11. `x_aval_reduz_b.txt:1` · `x_backlog_fatia2.txt:1` · `x_aval_v2.txt:1` · `app/ponto/motor_calculo_v2.py:905` · `app/ponto/motor_calculo_v2.py:4216` · `app/ponto/services/cartorio.py:162–167`
-
-**Item 6 — vermelho em `x_texto_corrigido.md:7`.** Dê à **dobra legada** um destino expresso pelo V2. A fatia 2/5 já registrada cobre a extensão de 23/11 e do C9. No `lei:` do topo do RELATO, discrimine o pedido de `!` do Comercial em `:3949` e nos pontos de consolidação de `periodos_ft` em `:4007` e `:4023`, preservando a base semanal. Registre também o caminho do Plantão de `:4216` a `:3507` e o do Partido, cuja conta de folga-feriado nasce na promoção compartilhada, enquanto `:3772` recebe os períodos regulares. Mantenha os dois leitores no encaminhamento, pois `regras.py:440–457` deriva a noturna e `dia_pago.py:154–160` refaz a conta sem C9. O teste escrito confirma o gabarito de **450 min de dobra, 420 noturnos**. O registro efetivo no RELATO e pagamento duplicado em produção estão [nao verificado]. `x_aval.txt:1` · `x_aval_v2.txt:1` · `x_backlog_fatia2.txt:1` · `app/ponto/motor_calculo_v2.py:3507` · `app/ponto/motor_calculo_v2.py:3757–3772` · `app/ponto/motor_calculo_v2.py:3949` · `app/ponto/motor_calculo_v2.py:4007–4035` · `app/ponto/motor_calculo_v2.py:4216` · `app/ponto/calculador/regras.py:440` · `app/ponto/services/dia_pago.py:154` · `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:54–56`
-
-**Item 7 — verde no texto.** O núcleo independente pode seguir com a vigência pela juíza, o `ValueError` na segunda aprovação e a garantia da decisão até a lavra. A triagem dos testes precede a rodada. A cópia tem teste com intercalação por mock. A prova em duas transações, a matriz, o impacto em 09 e 11, ruff e mypy estão [nao verificado]. `x_texto_corrigido.md:8` · `x_aval_v2.txt:1` · `app/escala/alimentacao.py:284–296` · `app/folha/tests/test_porta_folha.py:58–65` · `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:243–263`
-
-_3483 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3489 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
