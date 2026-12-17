@@ -1,7 +1,56 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 00:26** · publicado em **17/12/2026 00:27** (UTC-3)
+> Ultima resposta processada: **17/12/2026 00:34** · publicado em **17/12/2026 00:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 00:34 · sessao 1b421d70b838 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 8 | proximo: exercitar a porta real no caso 21 e corrigir a espera e o recorte dos selos | onde: bin/tests/test_acorda.sh:85
+
+### BLOQUEIA
+
+1. **Caso 21 pode dar verde com uma chamada que a porta real recusaria.** A troca da asserção está correta para o novo contrato. Com aceite e diff legível, mão única deve dar GO ao verificador e devolver o recibo à sessão. O teste prova esse GO, mas passa `r.q.md` sem criá-lo. O duplo ignora a pergunta e grava um `.id` literal. O wrapper real sairia com `rc=2` por pergunta ilegível. O caso 20 usa o mesmo duplo. [bin/rc_sem_colher.py:605] [bin/tests/test_acorda.sh:85] [bin/tests/test_acorda.sh:123] [bin/tests/test_acorda.sh:925] [bin/codex_pergunta.sh:123] [nao verificado]
+2. **A espera ainda publica por atraso fixo.** `caso_espera_pendente` ganhou a contagem de consultas, mas o produtor publica depois de `sleep 1`, sem aguardar a consulta de entrada. Com a entrada atrasada, as duas consultas podem ver o recibo já pronto. O brief pede sincronização por evento. [bin/tests/test_rc_sem_colher.sh:1054] [bin/tests/test_rc_sem_colher.sh:1066] [x_brief.md:18]
+3. **O recorte pode dar verde indevido.** Em `test_acorda.sh`, um nome inexistente comum falha, mas uma função Bash exportada `caso_inexistente` que retorna 0 é aceita como caso. No outro selo, zero correspondências falha, porém os argumentos `'caso_orfao caso_colhido' inexistente` podem dar verde. `$*` mistura os argumentos e a contagem de dois itens mascara o nome inválido. [bin/tests/test_acorda.sh:1077] [bin/tests/test_rc_sem_colher.sh:1331] [bin/tests/test_rc_sem_colher.sh:1578] [nao verificado]
+
+O **caso 4** mede a regra nova. Dois cron dão um GO, um par que compartilha gatilho ou lançador espera enquanto falta `FIM`, e depois um par distinto com alvo livre anda. O par original continua bloqueado com o mesmo recibo, mesmo após republicar o plano. Por nome, o inventário é **24→25** casos no ACORDA e **156→160** casos e **185→193** mutações explícitas no outro selo, além de um controle por caso. A troca de relógio no `test_colher_rc` substitui a regra antiga pelo teto contado do recibo tardio. [bin/tests/test_acorda.sh:308] [bin/tests/test_acorda.sh:342] [bin/tests/test_acorda.sh:1041] [bin/tests/test_rc_sem_colher.sh:1329] [bin/tests/test_rc_sem_colher.sh:1350] [bin/tests/test_rc_sem_colher.sh:1524] [bin/tests/test_colher_rc.sh:369]
+
+### FILA
+
+Os sete mecanismos do laudo anterior permanecem na cópia. A ocorrência das entradas abaixo em produção neste hash está **[nao verificado]**.
+
+1. **Porta por caminho.** Trocar `bin/suite.sh` entre a confirmação e a abertura pelo Bash faz o GO abrir a versão nova. A intermediária também aceita cópia e saída sem vínculo com a obra e começa a trabalhar antes da guarda da pista. [bin/acorda.py:167] [bin/acorda.py:303] [bin/acorda.py:359] [bin/volta_intermediaria.sh:18] [bin/suite.sh:420]
+2. **GO repetido.** Retirar da trilha as linhas completas da tentativa passa pela checagem do último `\n`. Com trilha íntegra, `FIM` sem saída seguido de regravação do gatilho dentro da janela também libera o par. [bin/acorda.py:296] [bin/rc_sem_colher.py:478] [bin/rc_sem_colher.py:535]
+3. **Identidade do `FIM`.** Uma troca do `r.rc` antes da captura pode entrar na prova. Depois da captura, mesmos bytes e mtime conservam a identidade. A triagem também reabre o laudo por caminho. [bin/acorda.py:116] [bin/acorda.py:272] [bin/rc_sem_colher.py:312] [bin/rc_sem_colher.py:497]
+4. **Corrida GO–`LANCADO`–`FIM`.** Um zero publicado antes de `LANCADO` pode acordar cedo. Morte antes de destacar o leitor pode deixar o `FIM` ausente. `FIM` de PID errado é ignorado, e zero de outro produtor no caminho esperado pode ficar calado até 180 s do mtime. Os novos casos cobrem o teto, `FIM ?` e vínculos trocados com trilha montada. [bin/acorda.py:361] [bin/rc_sem_colher.py:377] [bin/rc_sem_colher.py:655] [bin/tests/test_rc_sem_colher.sh:1111] [nao verificado]
+5. **Legado.** Reserva antiga incompleta pode vetar o rearme indefinidamente. Sem plano reconhecido, `LANCADO` antigo pode calar zero substituído no mesmo segundo. Na cabeça, a própria CLI aceita plano fresco sobre zero de 40 min na fixture. Há registro de `LANCADO` legado em uso, mas o veto e a supressão nessa versão estão **[nao verificado]**. [bin/rc_sem_colher.py:535] [bin/rc_sem_colher.py:630] [bin/tests/test_colher_rc.sh:254] [app/docs/RELATO.md:512]
+6. **V6 pela metade.** Se o produtor trocar `r.rc` após o primeiro `rename`, a segunda confirmação pode sair `rc=1` com o plano publicado e a marca ausente. O aceite ainda pode ser reutilizado para outro recibo do mesmo caminho, minuto e SHA. Na cabeça, basta um token de teste `ok` e o próprio gatilho serve como RED. [bin/colher_rc.py:166] [bin/colher_rc.py:190] [bin/rc_sem_colher.py:395] [bin/rc_sem_colher.py:605] [nao verificado]
+7. **Espera vencida.** Plano em `T−179 s`, zero com `ctime` em `T−600 s` e nenhum `.rc` mais novo. A entrada cala, a pendência vence em `T+1 s` e o `find` impede a reconsulta. A espera pode terminar vazia com sucesso aos 300 s, cerca de **299 s após vencer**. Só uma nova consulta pode trazer a devolução. O caso novo usa marca artificial no futuro e teto de 4 s. [bin/disjuntor.py:3929] [bin/rc_sem_colher.py:646] [bin/tests/test_rc_sem_colher.sh:911] [bin/tests/test_rc_sem_colher.sh:1099]
+8. **Provas pendentes.** Os casos 23–24 montam o plano à mão e provam o consumo pela ACORDA. A escrita pela porta do construtor fica **[nao verificado]**. Os oito blobs conferem com o diff e os dois `bash -n` passaram. HEAD da exportação, execução dos selos, mutantes mortos e tempo na jaula ficam **[nao verificado]**. [bin/tests/test_acorda.sh:982] [bin/tests/test_acorda.sh:1007] [x_diff.patch:1]
+
+**Fora do diff.** O cron chama ACORDA a cada minuto. O disjuntor chama o juiz na espera e fornece o leitor de `.id`. A porta do construtor escreve o plano e `suite.sh` lê SHA e geração. Régua e bateria de host descobrem os selos pelo glob, com teto de 300 s na bateria. O rito chama a colheita e a espera, prepara o resumo e exige `--encadeia` do construtor. Chamadas externas do rito e leitores externos da trilha ficam **[nao verificado]**. [app/config/crons.py:346] [bin/disjuntor.py:1562] [bin/disjuntor.py:3929] [bin/codex_pergunta.sh:591] [bin/suite.sh:420] [bin/regua.sh:138] [bin/suite_impacto_host.sh:7] [bin/rito.py:41] [nao verificado]
+
+A leitura foi estática e incluiu janelas acima do limite em [bin/rc_sem_colher.py:478] e [bin/tests/test_rc_sem_colher.sh:1043].
+
+## 17/12 00:31 · sessao 666a9518d032 · ACORDA-NA-PORTA-USO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 4
+
+**BLOQUEIA**
+
+1. **Motivo ainda pode dar verde sem rodar nenhum item.** O diretório `sha_vazio.out` do laudo anterior agora dá `SEM VEREDITO`. Mas, se o chamador usar `bash -C bin/tests/test_suite_motivo.sh`, a primeira abertura cria cada `.out` e a segunda é recusada pelo `noclobber`. O próprio selo faz as duas aberturas, ignora a segunda falha e publica `OK`. Uso de `-C` na bateria real [nao verificado]. `bin/tests/test_suite_motivo.sh:47`, `bin/tests/test_suite_motivo.sh:397`, `bin/suite_impacto_host.sh:25`
+2. **O rito escrito ainda deixa os 178 mutantes de fora.** O CODEX-UPDATE pede os dois selos nomeados verdes com o 0.177.3 no `PATH`, mais chamadas reais de leitura, sonda e construtor em cópia descartável, com `host=0` e leitura provada. Após o comboio PAR+INTERVALO, pede a troca pelo pacote completo, reversão para 0.170.0 em um comando e uma fumaça. Quem segue os dois nomes pode obter dois verdes sem rodar os mutantes. O lista-fechada só chama `SO_CASOS`, e a tabela de `CODEX_SELO_MUTANTES_LOG` só sai na parte irmã. `app/docs/CORTES.md:676`, `app/docs/LEIS.md:149`, `bin/tests/test_wrapper2_lista_fechada.sh:70`, `bin/tests/test_codex_pergunta.sh:1354`, `bin/tests/test_codex_pergunta.sh:1531`, `bin/tests/test_codex_pergunta.sh:1616`
+
+**Junção.** A lista fechada exige as duas irmãs. A bateria e a régua executam ambas pelo glob, chamando `bash` mesmo para a irmã do disjuntor. A volta chama a bateria por impacto no meio e sempre em pre-opus ou pouso. O estouro de teto reconhecido pela bateria chega como 71. `bin/tests/test_wrapper2_lista_fechada.sh:42`, `bin/tests/test_wrapper2_lista_fechada.sh:45`, `bin/suite_impacto_host.sh:8`, `bin/suite_impacto_host.sh:27`, `bin/regua.sh:138`, `bin/suite_impacto.py:213`, `bin/suite_impacto.py:302`, `bin/suite.sh:277`, `bin/volta_intermediaria.sh:75`
+
+**FILA**
+
+1. **Codex.** O `$T/item` já sem escrita do laudo anterior agora derruba o filho antes do caso. Ainda há duas aberturas e a segunda pode falhar sem marcar o caso vermelho. Produtor dessa mudança entre as aberturas no uso normal [nao verificado]. `bin/tests/test_codex_pergunta.sh:1579`, `bin/tests/test_codex_pergunta.sh:1583`, `bin/tests/test_codex_pergunta.sh:1595`
+2. **Inventário.** Tirar `sonda` de `PAPEIS`, ou `sha_vazio` do inventário e da chamada, reduz a própria expectativa. Uma irmã trocada por `exit 0` também passa se chamada sozinha, embora o original recuse o arquivo alterado. `bin/tests/test_codex_pergunta.sh:23`, `bin/tests/test_codex_pergunta.sh:1318`, `bin/tests/test_codex_pergunta.sh:1545`, `bin/tests/test_suite_motivo.sh:29`, `bin/tests/test_suite_motivo.sh:297`
+3. **Filhos.** Motivo descarta os status de `wait` e aceita o `.ver` publicado. No Codex, a afinidade pode falhar com aviso e matar o filho antes de `touch "$T/solta"` pode deixar o neto esperando. SHA e tempos na jaula [nao verificado]. `bin/tests/test_suite_motivo.sh:45`, `bin/tests/test_suite_motivo.sh:389`, `bin/tests/test_codex_pergunta.sh:29`, `bin/tests/test_codex_pergunta.sh:305`, `bin/tests/test_codex_pergunta.sh:311`, `bin/tests/test_codex_pergunta.sh:1592`
+4. **Volta.** Cópia suja já dá rc 1 antes da bateria e do recorte. A porta publica `VOLTA_VERMELHA` mesmo sem veredito de teste nesse caminho. `bin/tests/test_suite_impacto.py:837`, `bin/suite_impacto.py:292`, `bin/volta_intermediaria.sh:89`
+
+| proximo: abrir a saída uma vez por item e incluir a irmã no rito por nome | onde: bin/tests/test_suite_motivo.sh:47, app/docs/CORTES.md:676
 
 ## 17/12 00:26 · sessao bf525e9182d2 · ACORDA-NA-PORTA-USO · verificador · origem=Code
 
@@ -782,48 +831,4 @@ No item 3, a saída antecipada da passagem `he_por_jornada` tira a primeira escr
 - **Item 6 — vermelho. A linha fora da lista já é identificável.** No Comercial, `:3949` grava a dobra por par, e o fechamento do motor agrupa apenas `resultado.periodos`, deixando os pares de folga em `periodos_ft`. O caso de regra com 90 minutos diurnos num par e 420 noturnos com 60 de suprimido no outro dá **450 de dobra, dos quais 420 noturnos**. Somar as dobras gravadas separadamente dá 450, dos quais **360 noturnos**. Para fechar esse caminho com uma única conta de origem, é preciso suprimir a escrita em `:3949` para os pares que serão consolidados e incluir os pares de folga na consolidação. O texto já manda parar nesse ponto e entregar o restante. Falta nomear agora a dependência em `lei:` no topo do RELATO, com linha e motivo, e encaminhar a cura do outro motor a uma fatia da própria obra ou à obra dona já registrada, conforme o V2. Pagamento duplicado em produção [nao verificado]. `x_texto_corrigido.md:7` · `x_aval.txt:1` · `x_aval_v2.txt:1` · `app/ponto/motor_calculo_v2.py:3053` · `app/ponto/motor_calculo_v2.py:3949` · `app/ponto/motor_calculo_v2.py:4007` · `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:54`
 - **Item 7 — o núcleo independente pode seguir.** A vigência fica com a juíza existente, inclusive para a geradora encerrada. A segunda aprovação volta a levantar `ValueError`. A aceitação das rubricas novas depende da dobra corrigida e da conferência dos consumidores. A garantia até a lavra continua exigindo teste concorrente reproduzível. A cópia tem releitura sob trava e um teste com intercalação por mock. A prova em duas transações, a matriz de isolamento, ruff, mypy e o impacto nas competências 09 e 11 estão [nao verificado]. `x_texto_corrigido.md:8` · `x_aval_v2.txt:1` · `app/escala/alimentacao.py:284` · `app/ponto/services/fechamento.py:389` · `app/ponto/services/fechamento.py:1387` · `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:243` · `app/folha/tests/test_porta_folha.py:58` · `x_avais_motor.txt:7`
 
-## 16/12 23:30 · sessao bef14b971142 · AVISO-ABONO-EM-DIA-TRABALHADO · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: Code confere RED na base, cura e mutante | onde: app/ponto/services/vigia_ausencia.py:58
-
-Incluí `status` no `.only()` do vigia. Era o único campo lido que faltava. `efeito` é calculado a partir de `tipo`, que já era carregado. ([vigia_ausencia.py:58](/home/ronald/wt-codex-aviso-abono-em-dia-trabalhado-232444/app/ponto/services/vigia_ausencia.py:58), [ausencia.py:253](/home/ronald/wt-codex-aviso-abono-em-dia-trabalhado-232444/app/ponto/services/ausencia.py:253), [models.py:854](/home/ronald/wt-codex-aviso-abono-em-dia-trabalhado-232444/app/ponto/models.py:854))
-
-O teste usa data fixa, cria um abono aprovado com batidas, confirma a ocorrência e rejeita consultas que recarreguem a mesma ausência pela chave primária. Na base e com o mutante, a leitura de `status` adiado deve disparar essa recarga e fazer falhar a última asserção. ([test_a6_vigia_familia_ausencia.py:236](/home/ronald/wt-codex-aviso-abono-em-dia-trabalhado-232444/app/ponto/tests/test_a6_vigia_familia_ausencia.py:236), [test_a6_vigia_familia_ausencia.py:258](/home/ronald/wt-codex-aviso-abono-em-dia-trabalhado-232444/app/ponto/tests/test_a6_vigia_familia_ausencia.py:258), [ausencia.py:253](/home/ronald/wt-codex-aviso-abono-em-dia-trabalhado-232444/app/ponto/services/ausencia.py:253)) [nao verificado]
-
-A sintaxe dos dois arquivos e `git diff --check` passaram. RED na base, teste com a cura, mutante e suíte com banco ficaram [nao verificado]. [nao verificado]
-
-**Mutante**
-
-```diff
-diff --git a/app/ponto/services/vigia_ausencia.py b/app/ponto/services/vigia_ausencia.py
---- a/app/ponto/services/vigia_ausencia.py
-+++ b/app/ponto/services/vigia_ausencia.py
-@@ -55,7 +55,7 @@ def _contador_abonos_em_dias_trabalhados(hoje):
-     fim = inicio + datetime.timedelta(days=6)
-     aprovadas = (ausencias_vigentes(inicio, fim).filter(status='aprovada')
-                  .select_related('registrado_por')
--                 .only('tipo', 'data', 'data_fim', 'colaborador_id', 'registrado_por__username', 'status')
-+                 .only('tipo', 'data', 'data_fim', 'colaborador_id', 'registrado_por__username')
-                  .order_by('data', 'pk'))
-     ocorrencias = []
-     exemplo = ''
-```
-
-## 16/12 23:28 · sessao 87936aa0e8ca · PAR-PELO-TURNO · sonda · origem=Code
-
-RESUMO: achado | proximo: seguir com R8 e levar a dobra legada ao integrador | onde: app/ponto/services/dia_pago.py:157
-
-**`app/ponto/motor_calculo_v2.py:1792–1795` — FORA DESTA VOLTA.** O comentário de `:1787` e o teste que força a CCT ligada registram a escolha do construtor de bloquear pelo ciclo. O aval de 27/11 remete aos cortes vigentes. Fica **LACUNA** para a CCT ligada. A L-085 e o RAMO2 fixam o dia da jornada. A L-086 emendada e o FERIADO-UM-JUIZ regem a dobra, e a CCT liga essa dobra no motor. A L-097 ressalva o 12x36. O corte do SDF trata do intermitente, os de recusa e consulta tratam da decisão de HE, e o de 12/12 fixa a vigência. Entre esses cortes, nenhum resolve expressamente o desbloqueio com CCT ligada. Opções: manter a guarda, com custo de revisão manual se surgir caso, ou pedir `!` para liberar pelo juiz existente, com teste de recusa e DIFF por rubrica. `app/ponto/tests/test_feriado_um_juiz_porta.py:652–664` · `app/docs/LEIS.md:117–120` · `app/docs/PROMPTS.md:1231,3143,3176,3251,3303,3474,3841` · `app/core/regua_cct.py:481–482` · `x_aval.txt:1`
-
-**Entrada de obra.** O raspado mostra **0 pessoas com a cláusula ligada em cada uma das quatro datas**, entre dois sindicatos consultados (`sonda.py`, linha [nao verificado]). Abaixo de 10 e sem dinheiro errado já exportado, o CLAUDE manda encaminhar cadastro ou lista ao DP, registrar no RELATO e no BACKLOG e fechar. Dinheiro errado já exportado e alcance fora dessas datas [nao verificado]. `CLAUDE.md:233–238`
-
-**`app/ponto/calculador/regras.py:425–457` — FORA DESTA VOLTA para o 12x36 da sonda.** A versão da comp. 11 ativa HE por jornada só no 12x36 com `Motor12x36ComEscala`. Sem C9, o filtro genérico exclui esse ciclo mesmo com CCT ligada. Se o par passa pela guarda e conserva minutos, segue para folga trabalhada com escala certa ou para horas trabalhadas com escala incerta. Com escala certa, `feriado_vira_folga` também é restrito a 6x1, 5x2 e semanal. `app/ponto/services/cartorio.py:162–167` · `app/ponto/motor_calculo_v2.py:905–908,1784–1804` · `app/ponto/calculador/regras.py:313–321,370–376,425–461` · `app/escala/models.py:31,1528–1534`
-
-**`app/ponto/services/dia_pago.py:154–160` — DECIDIDO pela L-095 e pelo V2.** Nos demais ciclos sem C9, o caminho é `periodos_ft` → juiz positivo → `_ft_feriado` → cálculo no mensal e na lavra diária. Com escala certa, o feriado precisa ser a causa da folga. Com escala incerta, basta o juízo positivo. Intermitente fica fora dessa rubrica. `app/ponto/motor_calculo_v2.py:3029–3055` · `app/ponto/calculador/regras.py:370–376,425–457` · `app/ponto/services/fechamento.py:1490–1504` · `app/ponto/services/dia_pago.py:154–160,284–291` · `app/docs/LEIS.md:115` · `x_aval_v2.txt:1`
-
-- **Partido** tem uma conta de origem na promoção da folga. O escritor mensal do motor percorre só `periodos`. Para esses pares, o requisito de uma única conta de origem já está satisfeito. `app/ponto/motor_calculo_v2.py:3572–3592,3755–3772` · `app/ponto/services/dia_pago.py:139–160`
-- **Comercial, 24x48 com motor Plantão e outros ciclos com base 12x36** podem gravar a dobra no par antes de ele virar FT. A promoção sem C9 recalcula o mesmo par. Os totais regulares excluem FT, portanto isso prova duas apurações, e pagamento duplicado em produção fica [nao verificado]. Consumir a dobra pronta resolve o caso de par único com resultado publicado. Para vários pares, só trocar o leitor é insuficiente, pois o suprimido pode sair de outro par e o motor já escreveu por par. `app/ponto/motor_calculo_v2.py:404–409,835–867,3504–3507,3947–3949,4007–4015,4214–4217,4293–4299` · `app/ponto/services/dia_pago.py:154–160,220–230,284–291`
-
-**R8 — DECIDIDO, cabe na lista.** Em `:3393`, a cópia `padrao` leva a chave de publicação com valor `not autorizado`. As guardas em `:2036` e `:2094` leem a chave com padrão `True`. As assinaturas ficam intactas, e `_janela_do_par` e a releitura de pontualidade continuam com o comportamento atual porque usam a janela sem essa chave. Execução [nao verificado]. `x_aval.txt:1` · `app/ponto/motor_calculo_v2.py:1972–1978,2001,2036,2041,2094,2118–2120,3392–3396,4234–4235`
-
-_3477 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3479 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
