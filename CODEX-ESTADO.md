@@ -1,7 +1,180 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 12:40** · publicado em **17/12/2026 12:40** (UTC-3)
+> Ultima resposta processada: **17/12/2026 12:52** · publicado em **17/12/2026 12:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 12:52 · sessao eeb71a83f184 · A4-HISTORICO-UMA-ESPERA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code rodar a suíte e o RED-CERTO, depois verificação Opus | onde: app/ponto/services/dia_decidido.py:264
+
+`PENDENTE` sem espera agora levanta `ValueError('PENDENTE exige a espera do pedido aberto')`. O caso novo substitui a asserção que sustentava a frase padrão. `app/ponto/services/dia_decidido.py:264`, `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:62`
+
+**Censo AST.** Quatro chamadas de produção, todas em `app/ponto/services/dia_decidido.py`.
+
+- `do_dia` passa `PENDENTE` com a espera de `ESPERA[status]`. `app/ponto/services/dia_decidido.py:476`
+- A chamada final de `do_dia` pode passar `FOLGA`, `FERIADO`, `SEM_TURNO_PAREADO` ou `EM_ABERTO`. Os ramos anteriores tratam trabalho, cobertura e decisão. `app/ponto/services/dia_decidido.py:398`, `app/ponto/services/dia_decidido.py:481`, `app/ponto/services/dia_decidido.py:494`
+- `rotulo_de` pode passar `REJEITADO`, `DESCONTADO`, `SUPRIMIDO` ou `ABONADO`, via `veredito_de`. `app/ponto/services/dia_decidido.py:512`, `app/ponto/services/dia_decidido.py:535`, `app/ponto/services/dia_decidido.py:555`
+- `linha_do_tempo` passa `PENDENTE` para pedidos abertos e fornece a espera do mapa ou do status exibido. Para os demais estados, o lançamento e o cartão usam `veredito_de`. `app/ponto/services/dia_decidido.py:498`, `app/ponto/services/dia_decidido.py:571`, `app/ponto/services/dia_decidido.py:669`
+
+**RED e execução local.** Com o serviço da base, o caso novo foi a única falha entre 12 testes. A chamada devolveu `Atestado aguardando decisao` e a asserção acusou `ValueError not raised`. Com a cura, os 12 testes passaram em `unittest`, com dublês em memória porque `django.test` não estava disponível no Python local. Suíte Django e certificação [nao verificado]. `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:62`
+
+### Diff da cura
+
+```diff
+diff --git a/app/ponto/services/dia_decidido.py b/app/ponto/services/dia_decidido.py
+index 54dadc42a..3ec8a66dc 100644
+--- a/app/ponto/services/dia_decidido.py
++++ b/app/ponto/services/dia_decidido.py
+@@ -261,11 +261,9 @@ def palavra_do_dia(veredito, *, tipo=None, minutos=0, sem_anexo=False,
+         # Nao e o efeito que o lancamento TERA se for aprovado: `cobertura_ausencia_periodo(para='folha')`
+         # nao ve `aguardando_decisao`, entao o dia ficava MUDO -- medido no col42 em 20/08: declaracao
+         # aguardando decisao, `palavra=''`, e a Obs do cartao sem uma letra sobre ela.
+-        # `do_dia` e `linha_do_tempo` passam a espera de `ESPERA`. A linha do tempo usa
+-        # `get_status_display` para estado aberto fora do mapa. Aqui se junta o nome do tipo à espera.
+-        # Uma chamada direta sem `espera` recebe a frase padrão.
++        # PENDENTE exige a espera do estado para dizer de quem e a proxima acao.
+         if espera is None:
+-            return '%s aguardando decisao' % nome
++            raise ValueError('PENDENTE exige a espera do pedido aberto')
+         return '%s %s' % (nome, espera)
+     # PARCIAL DIZ QUANTO (O8): o ramo do DESCONTO ja imprimia `(desconta 12h)` e o do ABONO calava os
+     # minutos -- "Declaracao (abonado)" num dia de 4h30 abonadas e meia informacao, e a ordem pede
+diff --git a/app/ponto/tests/test_a4_palavra_espera_da_ausencia.py b/app/ponto/tests/test_a4_palavra_espera_da_ausencia.py
+index 9ccfe8bcb..9382f5ec9 100644
+--- a/app/ponto/tests/test_a4_palavra_espera_da_ausencia.py
++++ b/app/ponto/tests/test_a4_palavra_espera_da_ausencia.py
+@@ -59,6 +59,10 @@ class PalavraDizDeQuemEAEsperaTest(SimpleTestCase):
+         self.assertEqual('Declaração aguardando documento',
+                          palavra_do_dia(PENDENTE, tipo='declaracao', espera='aguardando documento'))
+ 
++    def test_RED_pendente_sem_espera_levanta(self):
++        with self.assertRaisesRegex(ValueError, 'PENDENTE exige a espera'):
++            palavra_do_dia(PENDENTE, tipo='atestado')
++
+ 
+ class LinhaDoTempoDizDeQuemEAEsperaTest(SimpleTestCase):
+     NOMES = {
+@@ -143,7 +147,6 @@ class LinhaDoTempoDizDeQuemEAEsperaTest(SimpleTestCase):
+             linha, = self._linhas(a)
+         self.assertEqual('Atestado Espera exibida no cadastro', linha['rotulo'])
+         a.get_status_display.assert_called_once_with()
+-        self.assertEqual('Atestado aguardando decisao', palavra_do_dia(PENDENTE, tipo='atestado'))
+ 
+     def test_MORDE_historico_espera_so_nos_abertos_da_mesma_consulta(self):
+         lancamentos = (
+```
+
+### Mutantes sobre a cura
+
+**1. Restaurar a frase padrão.** Devolveu `Atestado aguardando decisao`. O caso novo falhou com `ValueError not raised`. `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:63`
+
+```diff
+diff --git a/app/ponto/services/dia_decidido.py b/app/ponto/services/dia_decidido.py
+--- a/app/ponto/services/dia_decidido.py
++++ b/app/ponto/services/dia_decidido.py
+@@ -261,9 +261,9 @@
+         # Nao e o efeito que o lancamento TERA se for aprovado: `cobertura_ausencia_periodo(para='folha')`
+         # nao ve `aguardando_decisao`, entao o dia ficava MUDO -- medido no col42 em 20/08: declaracao
+         # aguardando decisao, `palavra=''`, e a Obs do cartao sem uma letra sobre ela.
+-        # PENDENTE exige a espera do estado para dizer de quem e a proxima acao.
++        # Uma chamada direta sem `espera` recebe a frase padrão.
+         if espera is None:
+-            raise ValueError('PENDENTE exige a espera do pedido aberto')
++            return '%s aguardando decisao' % nome
+         return '%s %s' % (nome, espera)
+     # PARCIAL DIZ QUANTO (O8): o ramo do DESCONTO ja imprimia `(desconta 12h)` e o do ABONO calava os
+     # minutos -- "Declaracao (abonado)" num dia de 4h30 abonadas e meia informacao, e a ordem pede
+```
+
+**2. Remover o `ValueError`.** Devolveu `Atestado None`. O caso novo falhou com `ValueError not raised`. `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:63`
+
+```diff
+diff --git a/app/ponto/services/dia_decidido.py b/app/ponto/services/dia_decidido.py
+--- a/app/ponto/services/dia_decidido.py
++++ b/app/ponto/services/dia_decidido.py
+@@ -261,9 +261,6 @@
+         # Nao e o efeito que o lancamento TERA se for aprovado: `cobertura_ausencia_periodo(para='folha')`
+         # nao ve `aguardando_decisao`, entao o dia ficava MUDO -- medido no col42 em 20/08: declaracao
+         # aguardando decisao, `palavra=''`, e a Obs do cartao sem uma letra sobre ela.
+-        # PENDENTE exige a espera do estado para dizer de quem e a proxima acao.
+-        if espera is None:
+-            raise ValueError('PENDENTE exige a espera do pedido aberto')
+         return '%s %s' % (nome, espera)
+     # PARCIAL DIZ QUANTO (O8): o ramo do DESCONTO ja imprimia `(desconta 12h)` e o do ABONO calava os
+     # minutos -- "Declaracao (abonado)" num dia de 4h30 abonadas e meia informacao, e a ordem pede
+```
+
+**3. Omitir `espera` em `linha_do_tempo`.** O teste do histórico com a espera fora do mapa terminou em `ERROR` pelo `ValueError` do compositor. `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:147`, `app/ponto/services/dia_decidido.py:266`
+
+```diff
+diff --git a/app/ponto/services/dia_decidido.py b/app/ponto/services/dia_decidido.py
+--- a/app/ponto/services/dia_decidido.py
++++ b/app/ponto/services/dia_decidido.py
+@@ -670,8 +670,7 @@
+         if v != cartao['veredito']:
+             # ainda em espera: a palavra diz o TIPO e o estado, nunca o efeito que ele teria
+             cartao = dict(cartao, veredito=v, cor=CORES[v],
+-                          rotulo=palavra_do_dia(v, tipo=a.tipo,
+-                                                espera=ESPERA.get(a.status, a.get_status_display())))
++                          rotulo=palavra_do_dia(v, tipo=a.tipo))
+         fim = a.data_fim or a.data
+         out.append(dict(
+             cartao,
+```
+
+## 17/12 12:48 · sessao c52a7f7321e5 · REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE · construtor · origem=Code
+
+RESUMO: verde | proximo: certificação pelo Code e pelo verificador | onde: app/ponto/tests/test_s3_leitor_nao_chama_motor.py:51
+
+Retirei o Esmeril de `FORA_PORQUE_NAO_LEEM_DINHEIRO` e registrei a saída em 17/12. O Esmeril e o fechamento da folha apuram por `apurar_por_fatia`. [test_s3_leitor_nao_chama_motor.py:51](/home/ronald/wt-codex-regua-do-periodo-vem-da-escala-de-hoje-124627/app/ponto/tests/test_s3_leitor_nao_chama_motor.py:51) · [esmeril_espelho.py:213](/home/ronald/wt-codex-regua-do-periodo-vem-da-escala-de-hoje-124627/app/ponto/services/esmeril_espelho.py:213) · [fechamento.py:965](/home/ronald/wt-codex-regua-do-periodo-vem-da-escala-de-hoje-124627/app/ponto/services/fechamento.py:965)
+
+**RED → verde → mutante.** Na base, `test_MORDE_a_lista_SO_ENCOLHE` falhou citando apenas `ponto/services/esmeril_espelho.py`, como no anexo x_2. Com a cura, passaram os quatro casos do selo. O mutante passou em `git apply --check` e, ao recolocar apenas a entrada no censo em memória, reproduziu a mesma falha. Rodei os casos sem banco, usando `unittest.TestCase` no lugar de `django.test.SimpleTestCase`, indisponível no Python local. Suíte Django completa [nao verificado]. [test_s3_leitor_nao_chama_motor.py:270](/home/ronald/wt-codex-regua-do-periodo-vem-da-escala-de-hoje-124627/app/ponto/tests/test_s3_leitor_nao_chama_motor.py:270)
+
+**Outro selo encontrado.** `PEDEM_AO_JUIZ` inclui `assinaturas_do_colab` entre os leitores que entregam a régua ao motor. O Esmeril ainda chama `get_motor_cct` dentro de `montar_motor`. Execução desse selo [nao verificado]. [test_regua_do_periodo_vem_da_janela.py:211](/home/ronald/wt-codex-regua-do-periodo-vem-da-escala-de-hoje-124627/app/ponto/tests/test_regua_do_periodo_vem_da_janela.py:211) · [esmeril_espelho.py:206](/home/ronald/wt-codex-regua-do-periodo-vem-da-escala-de-hoje-124627/app/ponto/services/esmeril_espelho.py:206)
+
+**Diff da cura**
+
+```diff
+diff --git a/app/ponto/tests/test_s3_leitor_nao_chama_motor.py b/app/ponto/tests/test_s3_leitor_nao_chama_motor.py
+--- a/app/ponto/tests/test_s3_leitor_nao_chama_motor.py
++++ b/app/ponto/tests/test_s3_leitor_nao_chama_motor.py
+@@ -48,6 +48,7 @@ DONOS = (
+ # 29/09 01:xx (**2**, a troca do `colaboradores/services/calendario.py`). Dois dos sitios
+ # (`ponto/selecao_periodo.py` e `ponto/services/esmeril_espelho.py`) o meu `grep` NAO tinha visto e a AST viu,
+ # que e por que a varredura e por AST: censo de leitor por texto deixa leitor de fora.
++# Em 17/12, `ponto/services/esmeril_espelho.py` sai do censo porque apura por `apurar_por_fatia`, o mesmo caminho da folha.
+ #
+ # A COBERTURA DO FALLBACK E MEDIDA, E A MEDICAO TEM DATA: em 30/09 17:2x, **530 de 530** ativos com
+ # fechamento nas duas competencias -- o fallback nao alcancava ninguem. Isso NAO esta no nome de proposito:
+@@ -106,11 +107,6 @@ FORA_PORQUE_NAO_LEEM_DINHEIRO = {
+     # progresso, seria CRIAR o selo vazio -- contador que le o `DiaPago` nos dois lados compara a lavratura
+     # consigo mesma. Necessario, nao permitido.
+     'folha/porta_export.py': 'porta_export.py:44 -- le o espelho para comparar com o DiaPago',
+-    # VIGIA de anomalia: A1 le `p.minutos_saida_antecipada > 180` / `p.minutos_atraso > 180` como MAGNITUDE de
+-    # deslocamento, para achar cadastro errado. `DiaPago.horas_atraso` e POS-credito-parcial
+-    # (`dia_pago.lavrar`: `max((m or 0) - usa, 0)`), entao ler dali MASCARARIA a anomalia que ele existe para
+-    # ver. Vigia que le o numero pago para de ser vigia.
+-    'ponto/services/esmeril_espelho.py': 'esmeril_espelho.py:121 -- magnitude de deslocamento, nao pagamento',
+     # JA LE O GRAVADO: o dinheiro dele e `resumo['total_trabalhadas']`, que
+     # `relatorios/cartao_pela_celula.py:167` SOBRESCREVE com `totais_da_folha` (e rotula "sem apuracao ainda"
+     # quando nao ha fechamento). Ele nao recalcula -- le a folha. O espelho entra por geometria e pelo rotulo.
+```
+
+**Mutante para aplicar sobre a cura**
+
+```diff
+diff --git a/app/ponto/tests/test_s3_leitor_nao_chama_motor.py b/app/ponto/tests/test_s3_leitor_nao_chama_motor.py
+--- a/app/ponto/tests/test_s3_leitor_nao_chama_motor.py
++++ b/app/ponto/tests/test_s3_leitor_nao_chama_motor.py
+@@ -107,6 +107,7 @@
+     # progresso, seria CRIAR o selo vazio -- contador que le o `DiaPago` nos dois lados compara a lavratura
+     # consigo mesma. Necessario, nao permitido.
+     'folha/porta_export.py': 'porta_export.py:44 -- le o espelho para comparar com o DiaPago',
++    'ponto/services/esmeril_espelho.py': 'esmeril_espelho.py:121 -- magnitude de deslocamento, nao pagamento',
+     # JA LE O GRAVADO: o dinheiro dele e `resumo['total_trabalhadas']`, que
+     # `relatorios/cartao_pela_celula.py:167` SOBRESCREVE com `totais_da_folha` (e rotula "sem apuracao ainda"
+     # quando nao ha fechamento). Ele nao recalcula -- le a folha. O espelho entra por geometria e pelo rotulo.
+```
 
 ## 17/12 12:40 · sessao 14113901d41d · CAL-RODAPE-E-PDF-SEM-CERTIDAO · construtor · origem=Code
 
@@ -1669,456 +1842,4 @@ Os mutantes **1, 2, 5, 6, 7, 8, 9, 10, 11 e 12** do anexo x_3 seguem aplicando s
          _regua_depois = regua_das_linhas(colaborador, mes, ano)
 ```
 
-## 17/12 11:47 · sessao 745ab30b58b0 · CAL-RODAPE-E-PDF-SEM-CERTIDAO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar RED, suite e mutantes | onde: app/relatorios/tests/test_furos_pdf_vocabulario.py:7
-
-A cura está nos dois arquivos da cópia. As paletas passaram a cobrir os 11 estados do dono, com as cores da grade para `ausencia` e `escala_suspeita` e as do resumo da tela para `sem_certidao`. A legenda usa o trecho inicial dos rótulos oficiais, uma vez por estado presente nos cartões. Ela pode quebrar linha conforme a largura disponível. [Paletas](/home/ronald/wt-codex-cal-rodape-e-pdf-sem-certidao-114117/app/relatorios/furos_pdf.py:14) · [Legenda](/home/ronald/wt-codex-cal-rodape-e-pdf-sem-certidao-114117/app/relatorios/furos_pdf.py:98) · [Vocabulário](/home/ronald/wt-codex-cal-rodape-e-pdf-sem-certidao-114117/app/ponto/status_dia.py:30)
-
-A comparação estática confirmou as três chaves ausentes e a sobra `sem_marcos` nas duas paletas da base. Na base, `ausencia` e `sem_certidao` caem no fundo branco `#ffffff`, enquanto `sem_dados` tem fundo `#f8fafc`. Os três usam texto `#94a3b8`. `73f009e:app/relatorios/furos_pdf.py:10`, `:21`, `:56`.
-
-A tentativa com `unittest` parou na importação de `pypdf` tanto na base quanto na cura. Os dois arquivos compilaram e os quatro patches de mutação passaram em `git apply --check`. PDF renderizado, RED por asserção, resultado dos mutantes e suite [nao verificado]. [Importação](/home/ronald/wt-codex-cal-rodape-e-pdf-sem-certidao-114117/app/relatorios/tests/test_furos_pdf_vocabulario.py:7) [nao verificado]
-
-### Diff da cura sobre `73f009e`
-
-```diff
-diff --git a/app/relatorios/furos_pdf.py b/app/relatorios/furos_pdf.py
---- a/app/relatorios/furos_pdf.py
-+++ b/app/relatorios/furos_pdf.py
-@@ -1,5 +1,7 @@
- """PDF do mapa de furos — 4 mini-calendarios por A4 (grid 2x2)."""
- from io import BytesIO
-+from xml.sax.saxutils import escape
-+
- from reportlab.lib.pagesizes import A4
- from reportlab.lib.units import mm
- from reportlab.lib import colors
-@@ -7,17 +9,21 @@
-                                 Paragraph, Spacer)
- from reportlab.lib.styles import ParagraphStyle
- 
--# Espelha a legenda de _calendario_legenda.html (fonte unica de vocabulario).
-+from ponto.status_dia import ROTULO_STATUS
-+
-+# Cores da grade e do resumo em _calendario_grade.html.
- _C = {'ok': colors.HexColor('#f0fdf4'), 'irregular': colors.HexColor('#fffbeb'),
-       'folga_trabalhada': colors.HexColor('#fff7ed'), 'falta': colors.HexColor('#fef2f2'),
-       'aberto': colors.HexColor('#fefce8'), 'previsto': colors.HexColor('#eff6ff'),
--      'folga': colors.HexColor('#f8fafc'), 'sem_dados': colors.HexColor('#f8fafc'),
--      'sem_marcos': colors.HexColor('#f8fafc')}
-+      'ausencia': colors.HexColor('#f3e8ff'), 'escala_suspeita': colors.HexColor('#f5f3ff'),
-+      'sem_certidao': colors.HexColor('#f1f5f9'),
-+      'folga': colors.HexColor('#f8fafc'), 'sem_dados': colors.HexColor('#f8fafc')}
- _T = {'ok': colors.HexColor('#16a34a'), 'irregular': colors.HexColor('#d97706'),
-       'folga_trabalhada': colors.HexColor('#ea580c'), 'falta': colors.HexColor('#c2410c'),
-       'aberto': colors.HexColor('#ca8a04'), 'previsto': colors.HexColor('#2563eb'),
--      'folga': colors.HexColor('#64748b'), 'sem_dados': colors.HexColor('#94a3b8'),
--      'sem_marcos': colors.HexColor('#94a3b8')}
-+      'ausencia': colors.HexColor('#6d28d9'), 'escala_suspeita': colors.HexColor('#6d28d9'),
-+      'sem_certidao': colors.HexColor('#475569'),
-+      'folga': colors.HexColor('#64748b'), 'sem_dados': colors.HexColor('#94a3b8')}
- _FB_BG, _FB_TX = colors.HexColor('#ffffff'), colors.HexColor('#94a3b8')
- _DOM = colors.HexColor('#7c3aed')
- 
-@@ -77,10 +83,11 @@
-                             title='Auditoria de espelhos - %s' % empresa.razao_social)
-     st_h = ParagraphStyle('h', fontName='Helvetica-Bold', fontSize=11, leading=13)
-     flow = [Paragraph('Auditoria de espelhos - %s - %s a %s' % (
--        empresa.razao_social, data_ini.strftime('%d/%m/%Y'), data_fim.strftime('%d/%m/%Y')), st_h),
--        Spacer(1, 6)]
-+        empresa.razao_social, data_ini.strftime('%d/%m/%Y'), data_fim.strftime('%d/%m/%Y')), st_h)]
-+    estados = set()
-     celulas, linha = [], []
-     for card in cards:
-+        estados.update(cel[1] for semana in card['semanas'] for cel in semana if cel and cel[0])
-         linha.append(_card_flow(card, data_ini, data_fim))
-         if len(linha) == 2:
-             celulas.append(linha)
-@@ -88,6 +95,16 @@
-     if linha:
-         linha.append('')
-         celulas.append(linha)
-+    legenda = []
-+    for estado, rotulo in ROTULO_STATUS.items():
-+        if estado in estados:
-+            curto = rotulo.partition(' — ')[0].partition(': ')[0]
-+            fundo, texto = _C.get(estado, _FB_BG), _T.get(estado, _FB_TX)
-+            legenda.append(f'<span backColor="{fundo.hexval()}" color="{texto.hexval()}">{escape(curto)}</span>')
-+    if legenda:
-+        st_legenda = ParagraphStyle('legenda', fontSize=7, leading=9)
-+        flow.append(Paragraph('<b>Legenda</b> · ' + ' · '.join(legenda), st_legenda))
-+    flow.append(Spacer(1, 6))
-     if celulas:
-         grade = Table(celulas, colWidths=[91 * mm, 91 * mm])
-         grade.setStyle(TableStyle([
-diff --git a/app/relatorios/tests/test_furos_pdf_vocabulario.py b/app/relatorios/tests/test_furos_pdf_vocabulario.py
-new file mode 100644
---- /dev/null
-+++ b/app/relatorios/tests/test_furos_pdf_vocabulario.py
-@@ -0,0 +1,78 @@
-+from datetime import date, timedelta
-+from io import BytesIO
-+from types import SimpleNamespace
-+from unittest import TestCase
-+from unittest.mock import patch
-+
-+from pypdf import PdfReader
-+from reportlab.lib.units import mm
-+
-+from ponto.status_dia import ROTULO_STATUS, STATUS_DO_DIA
-+from relatorios.furos_pdf import _C, _T, gerar_pdf_furos_bytes
-+
-+
-+_INICIO = date(2026, 9, 7)
-+_FIM = _INICIO + timedelta(days=6)
-+
-+
-+def _pagina(*cartoes):
-+    cards = [
-+        {
-+            'colab': SimpleNamespace(nome=f'col{indice:02}', matricula_hasner=None, posto_id=None),
-+            'telefone': None,
-+            'semanas': [[
-+                (_INICIO + timedelta(days=dia), estado, dia == 6)
-+                for dia, estado in enumerate(estados)
-+            ] + [None] * (7 - len(estados))],
-+            'nfuro': 0,
-+            'furos': [],
-+        }
-+        for indice, estados in enumerate(cartoes, start=1)
-+    ]
-+    empresa = SimpleNamespace(razao_social='Empresa teste') [nao verificado]
-+    pdf = gerar_pdf_furos_bytes(cards, empresa, _INICIO, _FIM)
-+    return PdfReader(BytesIO(pdf)).pages[0]
-+
-+
-+class FurosPdfVocabularioTest(TestCase):
-+    def test_paletas_cobrem_o_vocabulario_do_dono(self):
-+        for nome, paleta in [('fundo', _C), ('texto', _T)]:
-+            with self.subTest(paleta=nome):
-+                self.assertSetEqual(set(STATUS_DO_DIA), set(paleta))
-+
-+    def test_pdf_pinta_fundo_e_numero_dos_dias_com_as_cores_da_grade(self):
-+        pagina = _pagina(('ausencia', 'sem_certidao', 'sem_dados', 'escala_suspeita', 'previsto'))
-+        # No PDF, rg define a cor de preenchimento usada pelo retângulo (re) e pelo texto (Tj).
-+        fundos, numeros = [], {}
-+        cores = ['000000']
-+        for valores, operador in pagina.get_contents().operations:
-+            if operador == b'q':
-+                cores.append(cores[-1])
-+            elif operador == b'Q':
-+                cores.pop()
-+            elif operador == b'rg':
-+                cores[-1] = ''.join(f'{round(float(canal) * 255):02x}' for canal in valores)
-+            elif operador == b're' and abs(float(valores[2]) - 11.5 * mm) < 0.001:
-+                fundos.append(cores[-1])
-+            elif operador == b'Tj' and str(valores[0]) in {'7', '8', '9', '10', '11'}:
-+                numeros[str(valores[0])] = cores[-1]
-+
-+        self.assertEqual(fundos, ['f3e8ff', 'f1f5f9', 'f8fafc', 'f5f3ff', 'eff6ff'])
-+        self.assertEqual(numeros, {
-+            '7': '6d28d9', '8': '475569', '9': '94a3b8', '10': '6d28d9', '11': '2563eb',
-+        })
-+
-+    def test_legenda_reune_so_os_estados_presentes_no_topo(self):
-+        pagina = _pagina(('ausencia', 'ausencia', 'sem_dados', None), ('sem_certidao',))
-+        topo, primeiro_cartao, _ = ' '.join(pagina.extract_text().split()).partition('col01')
-+        self.assertTrue(primeiro_cartao)
-+        _, legenda, itens = topo.partition('Legenda ·')
-+        self.assertTrue(legenda)
-+        self.assertCountEqual([item.strip() for item in itens.split('·')], [
-+            'Ausencia registrada', 'Situacao do dia nao certificada', 'Sem dados',
-+        ])
-+
-+    def test_legenda_le_a_versao_atual_do_rotulo_do_dono(self):
-+        with patch.dict(ROTULO_STATUS, {'ausencia': 'Rótulo de teste & revisão — explicação'}): [nao verificado]
-+            texto = _pagina(('ausencia',)).extract_text()
-+        self.assertIn('Rótulo de teste & revisão', texto) [nao verificado]
-```
-
-### Mutantes independentes sobre a cura
-
-**1. Remove `ausencia` da paleta de fundo.** Na base, a comparação encontra três chaves ausentes e uma excedente em cada paleta. No mutante, ela deve acusar `ausencia` no fundo. [Asserção](/home/ronald/wt-codex-cal-rodape-e-pdf-sem-certidao-114117/app/relatorios/tests/test_furos_pdf_vocabulario.py:38) · [nao verificado]
-
-```diff
---- a/app/relatorios/furos_pdf.py
-+++ b/app/relatorios/furos_pdf.py
-@@ -17,3 +17,3 @@
-       'aberto': colors.HexColor('#fefce8'), 'previsto': colors.HexColor('#eff6ff'),
--      'ausencia': colors.HexColor('#f3e8ff'), 'escala_suspeita': colors.HexColor('#f5f3ff'),
-+      'escala_suspeita': colors.HexColor('#f5f3ff'),
-       'sem_certidao': colors.HexColor('#f1f5f9'),
-```
-
-**2. Usa as cores de `sem_dados` em `sem_certidao`.** Na base, o teste de pintura deve encontrar os fundos brancos do fallback. No mutante, deve encontrar `#f8fafc` no dia 8, onde espera `#f1f5f9`. [Asserção](/home/ronald/wt-codex-cal-rodape-e-pdf-sem-certidao-114117/app/relatorios/tests/test_furos_pdf_vocabulario.py:60) · [nao verificado] [nao verificado]
-
-```diff
---- a/app/relatorios/furos_pdf.py
-+++ b/app/relatorios/furos_pdf.py
-@@ -18,3 +18,3 @@
-       'ausencia': colors.HexColor('#f3e8ff'), 'escala_suspeita': colors.HexColor('#f5f3ff'),
--      'sem_certidao': colors.HexColor('#f1f5f9'),
-+      'sem_certidao': colors.HexColor('#f8fafc'),
-       'folga': colors.HexColor('#f8fafc'), 'sem_dados': colors.HexColor('#f8fafc')}
-@@ -24,3 +24,3 @@
-       'ausencia': colors.HexColor('#6d28d9'), 'escala_suspeita': colors.HexColor('#6d28d9'),
--      'sem_certidao': colors.HexColor('#475569'),
-+      'sem_certidao': colors.HexColor('#94a3b8'),
-       'folga': colors.HexColor('#64748b'), 'sem_dados': colors.HexColor('#94a3b8')}
-```
-
-**3. Inclui `ok` na legenda com o estado ausente dos cartões.** Na base, o teste deve acusar a falta da legenda. No mutante, deve acusar o quarto rótulo. [Asserção](/home/ronald/wt-codex-cal-rodape-e-pdf-sem-certidao-114117/app/relatorios/tests/test_furos_pdf_vocabulario.py:65) · [nao verificado] [nao verificado]
-
-```diff
---- a/app/relatorios/furos_pdf.py
-+++ b/app/relatorios/furos_pdf.py
-@@ -99,3 +99,3 @@
-     for estado, rotulo in ROTULO_STATUS.items():
--        if estado in estados:
-+        if estado in estados or estado == 'ok':
-             curto = rotulo.partition(' — ')[0].partition(': ')[0]
-```
-
-**4. Fixa à mão o rótulo de `ausencia`.** Na base e no mutante, o teste deve falhar pela ausência de `Rótulo de teste & revisão` no PDF. [Asserção](/home/ronald/wt-codex-cal-rodape-e-pdf-sem-certidao-114117/app/relatorios/tests/test_furos_pdf_vocabulario.py:75) · [nao verificado] [nao verificado]
-
-```diff
---- a/app/relatorios/furos_pdf.py
-+++ b/app/relatorios/furos_pdf.py
-@@ -101,2 +101,4 @@
-             curto = rotulo.partition(' — ')[0].partition(': ')[0]
-+            if estado == 'ausencia':
-+                curto = 'Ausencia registrada'
-             fundo, texto = _C.get(estado, _FB_BG), _T.get(estado, _FB_TX)
-```
-
-## 17/12 11:45 · sessao 9741e5b0f51b · BO-ROTULO-TERCEIRO-VOCABULARIO · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: Code executar a suíte e os REDs | onde: app/chamados/tests/test_rotulo_do_estado_um_nome.py:177
-
-O cartão e os dois detalhes mostram **Falta a sua resposta** ao titular quando o juiz da fila atribui a pendência à pilha `colab`. O cartão reutiliza o lote de créditos que o fio já carregava. Os detalhes consultam os chamados vivos do titular em lote para preservar a atribuição entre o chamado pai e o destino da pergunta. `app/chamados/services/verbos.py:162` `app/chamados/services/fio.py:649` `app/chamados/views.py:212`
-
-Histórico, filtro, painel da justificativa e pauta tardia leem o desfecho da mesma função. A linha do histórico mostra **Encerrado em:** para a data gravada nos quatro estados terminais. O filtro conserva os quatro `value`s e a comparação por `status_local`. `app/chamados/services/verbos.py:177` `app/chamados/templatetags/chamados_tags.py:89` `app/templates/relatorios/historico_chamados.html:130` `app/chamados/models.py:258` `app/relatorios/views.py:800`
-
-| Item | Arquivo | Teste que cobra | Quem mais lê | [nao verificado]
-|---|---|---|---|
-| Cartão e créditos em lote | `app/templates/chamados/partials/_card_atendimento.html:18` `app/chamados/services/fio.py:649` | Rótulo e botão antes e depois da resposta, contagem de consultas com 1 e 5 chamados. `app/chamados/tests/test_rotulo_do_estado_um_nome.py:44` `:50` `:177` | Titular nas abas Pendências e Solicitações. A fila também usa `creditos_perguntas`. `app/templates/chamados/meu_atendimento.html:127` `:144` `app/chamados/services/verbos.py:35` |
-| Detalhe local | `app/templates/chamados/detalhe_local.html:45` | Compara o titular e o gestor com a mesma pergunta pendente. `app/chamados/tests/test_rotulo_do_estado_um_nome.py:201` | Titular e gestão, conforme a verificação de acesso da view. `app/chamados/views.py:370` |
-| Detalhe GLPI | `app/templates/chamados/detalhe.html:38` | Compara o titular e o gestor com GLPI simulado. `app/chamados/tests/test_rotulo_do_estado_um_nome.py:201` | Titular e gestão, conforme a verificação de acesso da view. `app/chamados/views.py:225` |
-| Fio do colaborador | `app/templates/chamados/fio_colaborador.html:192` | Cobertura anterior do filtro. `app/chamados/tests/test_o137_esmeril_chamado.py:115` | A view exige perfil gestor. O texto atual permanece nessa tela. `app/chamados/views.py:675` |
-| Modal do fio | `app/templates/chamados/partials/modal_fio.html:103` | Cobertura anterior do filtro. `app/chamados/tests/test_o137_esmeril_chamado.py:115` | O GET exige perfil gestor e o contexto do fragmento é administrativo. A resposta de recusa da reabertura também pode renderizar esse fragmento. Alcance desse ramo em produção [nao verificado]. `app/chamados/views.py:885` `:1421` `:1428` `app/chamados/services/fio.py:731` |
-| Painel de turno | `app/templates/chamados/partials/painel_chamado_turno.html:19` | Cobertura anterior do filtro. `app/chamados/tests/test_o137_esmeril_chamado.py:115` | A view exige perfil gestor. O texto atual permanece nessa tela. `app/chamados/views.py:358` |
-| Linha e data do histórico | `app/templates/relatorios/historico_chamados.html:122` `:130` | Rótulo e `title` em todos os estados, com desfecho e data nos quatro terminais. `app/chamados/tests/test_rotulo_do_estado_um_nome.py:79` `:87` | Público com `ver_relatorios`. `app/relatorios/views.py:750` |
-| Opções do histórico | `app/templates/relatorios/historico_chamados.html:57` `app/chamados/templatetags/chamados_tags.py:89` | Valores, seleção, distinção dos encerrados e delegação à fonte. `app/chamados/tests/test_rotulo_do_estado_um_nome.py:101` `:113` `:120` `:129` | A busca HTTP lê o código escolhido. `app/relatorios/views.py:800` |
-| Painel da justificativa | `app/templates/ponto/partials/painel_justificativa.html:79` | Texto e `title` em todos os estados. `app/chamados/tests/test_rotulo_do_estado_um_nome.py:72` | Público com `ver_justificativas`. `app/ponto/views.py:1741` |
-| Pauta tardia | `app/chamados/services/resposta_tardia.py:64` | Frase entregue à escrita da pauta em cada terminal. `app/chamados/tests/test_rotulo_do_estado_um_nome.py:140` | DP, destinatário explícito da pauta. `app/chamados/services/resposta_tardia.py:66` |
-
-O `rg` retornou zero usos de `get_status_local_display` fora dos testes. Entre os selos anteriores, a cobrança encontrada de `Fechado` pertence ao seletor de movimento, e a cobertura de `Com o DP` testa o filtro sem indicação de pendência. `app/chamados/tests/test_bo_rotulo_encerrado.py:95` `app/chamados/tests/test_o137_esmeril_chamado.py:122` `app/chamados/tests/test_rotulo_do_estado_um_nome.py:95`
-
-Conferi a base `978660ecebc649498aaaa3fa44f8573644f6ea6d`, a sintaxe dos seis arquivos Python, `git diff --check` e a aplicabilidade individual dos 15 patches. O contrato de status passou isolado e acusou M12 na linha esperada. O Python local retornou `ModuleNotFoundError: No module named 'django.test'`. Renderização Django, igualdade da contagem de consultas e demais REDs [nao verificado]. A certificação cabe ao Code e ao opus. `app/requirements.txt:13` `app/chamados/tests/test_contract_status_literal.py:50` `app/chamados/templatetags/chamados_tags.py:94`
-
-### Mutantes independentes sobre a candidata
-
-- **M1–M3** repõem o rótulo cru no cartão, no painel e na linha do histórico. O RED esperado é a divergência no texto do `span`, com o `title` preservado. `app/chamados/tests/test_rotulo_do_estado_um_nome.py:44` `:72` `:79`
-- **M4–M7** repõem as opções antigas, apagam o sufixo dos terminais, repõem o texto cru da pauta e retiram `fechado`. Os REDs esperados são texto de opção divergente, terminais indistintos, frase sem desfecho e lista incompleta. `app/chamados/tests/test_rotulo_do_estado_um_nome.py:101` `:113` `:120` `:140`
-- **M8–M10** ignoram a pendência no cartão, escondem o desfecho da linha e repõem `Resolvido:`. Os REDs esperados são o rótulo divergente junto de **Enviar resposta**, a ausência do sufixo e a ausência de **Encerrado em:**. `app/chamados/tests/test_rotulo_do_estado_um_nome.py:50` `:87`
-- **M11–M12** copiam as opções corretas e repõem a tupla literal. O primeiro perde a resposta simulada da fonte. O segundo foi detectado pelo contrato isolado. `app/chamados/tests/test_rotulo_do_estado_um_nome.py:129` `app/chamados/tests/test_contract_status_literal.py:50`
-- **M13–M15** consultam os créditos por cartão e ignoram a pendência em cada detalhe. Os REDs esperados são a diferença na contagem de consultas e o texto divergente para o titular em cada rota. `app/chamados/tests/test_rotulo_do_estado_um_nome.py:177` `:201`
-
-```diff
-# M1
---- a/app/templates/chamados/partials/_card_atendimento.html
-+++ b/app/templates/chamados/partials/_card_atendimento.html
-@@ -21,7 +21,7 @@
-         {% elif chamado.status_local == 'em_analise' %}background:#fef9c3;color:#854d0e;
-         {% elif chamado.status_local == 'resolvido' %}background:#dbeafe;color:#1e40af;
-         {% else %}background:#f1f5f9;color:#64748b;{% endif %}">
--        {{ esp.0 }}
-+        {{ chamado.get_status_local_display }}
-       </span>
-       {% endwith %}
-     </div>
-# M2
---- a/app/templates/ponto/partials/painel_justificativa.html
-+++ b/app/templates/ponto/partials/painel_justificativa.html
-@@ -77,7 +77,7 @@
-     <div style="background:#f0f6ff;border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:12px;">
-       <div style="font-weight:600;color:#0f172a;">Chamado #{{ chamado.pk }} — {{ chamado.assunto|default:chamado.titulo }}</div>
-       {% with esp=chamado.status_local|estado_no_registro %}
--      <div style="color:#64748b;font-size:11px;margin-top:2px;"><span title="{{ esp.1 }}">{{ esp.0 }}</span> · {{ chamado.get_urgencia_display }}</div>
-+      <div style="color:#64748b;font-size:11px;margin-top:2px;"><span title="{{ esp.1 }}">{{ chamado.get_status_local_display }}</span> · {{ chamado.get_urgencia_display }}</div>
-       {% endwith %}
-       <a href="{% url 'chamados:painel_gestao' %}?colab={{ colab.pk }}" target="_blank"
-          style="font-size:11px;color:#0078d4;text-decoration:none;display:inline-block;margin-top:6px;">
-# M3
---- a/app/templates/relatorios/historico_chamados.html
-+++ b/app/templates/relatorios/historico_chamados.html
-@@ -120,7 +120,7 @@
-             <div style="font-size:11px;color:#64748b;margin-top:3px;">
-               <span style="display:inline-block;padding:2px 8px;background:#eff6ff;color:#0078d4;border-radius:4px;font-weight:600;">{{ c.area|default:"—" }}</span>
-               {% with esp=c.status_local|estado_no_registro %}
--              <span title="{{ esp.1 }}" style="display:inline-block;padding:2px 8px;background:#f1f5f9;color:#475569;border-radius:4px;margin-left:4px;">{{ esp.0 }}</span>
-+              <span title="{{ esp.1 }}" style="display:inline-block;padding:2px 8px;background:#f1f5f9;color:#475569;border-radius:4px;margin-left:4px;">{{ c.get_status_local_display }}</span>
-               {% endwith %}
-               {% if c.modulo_origem %}<span style="margin-left:8px;color:var(--hx-slate-500);">{{ c.modulo_origem }}</span>{% endif %}
-             </div>
-# M4
---- a/app/templates/relatorios/historico_chamados.html
-+++ b/app/templates/relatorios/historico_chamados.html
-@@ -54,10 +54,10 @@
-         <label style="font-size:11px;color:#64748b;font-weight:600;display:block;margin-bottom:4px;">Status</label>
-         <select name="status" style="width:100%;padding:6px 10px;border-radius:8px;border:1px solid #e2e8f0;font-size:12px;background:white;">
-           <option value="">Todos</option>
--          {% opcoes_status_historico as opcoes_status %}
--          {% for status, texto in opcoes_status %}
--            <option value="{{ status }}" {% if f_status == status %}selected{% endif %}>{{ texto }}</option>
--          {% endfor %}
-+          <option value="aberto"     {% if f_status == 'aberto' %}selected{% endif %}>Aberto</option>
-+          <option value="em_analise" {% if f_status == 'em_analise' %}selected{% endif %}>Em análise</option>
-+          <option value="resolvido"  {% if f_status == 'resolvido' %}selected{% endif %}>Resolvido</option>
-+          <option value="fechado"    {% if f_status == 'fechado' %}selected{% endif %}>Fechado</option>
-         </select>
-       </div>
- 
-# M5
---- a/app/chamados/services/verbos.py
-+++ b/app/chamados/services/verbos.py
-@@ -178,8 +178,6 @@
-     """No registro, o desfecho terminal também aparece no texto visível."""
-     st = (status_local or '').strip()
-     texto, title = rotulo_para_pessoa(st)
--    if st in TERMINAIS:
--        texto = f'{texto} · {title.split(maxsplit=1)[0]}'
-     return texto, title
- 
- 
-# M6
---- a/app/chamados/services/resposta_tardia.py
-+++ b/app/chamados/services/resposta_tardia.py
-@@ -61,7 +61,7 @@
-         from chamados.services.verbos import rotulo_de_registro
-         from pautas.services import escrever
-         autor = User.objects.filter(is_superuser=True, is_active=True).order_by('pk').first()
--        rotulo, _ = rotulo_de_registro(chamado.status_local)
-+        rotulo = chamado.get_status_local_display()
-         rotulo = rotulo[:1].lower() + rotulo[1:]
-         pauta = escrever(
-             autor_user=autor, destinatario_departamento='dp', ancora_tipo='chamado', ancora_id=str(chamado.pk),
-# M7
---- a/app/chamados/templatetags/chamados_tags.py
-+++ b/app/chamados/templatetags/chamados_tags.py
-@@ -91,7 +91,7 @@
-     from chamados.catalogo.motor import COBRANCA, ENCERRADOS
-     from chamados.services.verbos import rotulo_de_registro
- 
--    return [(status, rotulo_de_registro(status)[0]) for status in COBRANCA + ENCERRADOS]
-+    return [(status, rotulo_de_registro(status)[0]) for status in COBRANCA + ENCERRADOS[:-1]]
- 
- 
- @register.simple_tag
-# M8
---- a/app/templates/chamados/partials/_card_atendimento.html
-+++ b/app/templates/chamados/partials/_card_atendimento.html
-@@ -15,7 +15,7 @@
-     {% if chamado.disputa_obj %}background:{% cor_disputa chamado.disputa_obj.pk cor_disputas_map 'fundo' chamado.disputa_obj.aberta %};{% endif %}">
-     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-       <span style="font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.03em;margin-right:4px;">{{ chamado|rotulo }}</span><span style="font-size:12px;font-weight:600;color:#0f172a;">{{ chamado.assunto|default:chamado.titulo|truncatechars:60 }}</span>
--      {% with esp=chamado|espera %}
-+      {% with esp=chamado.status_local|espera %}
-       <span title="{{ esp.1 }}" style="font-size:10px;padding:2px 8px;border-radius:999px;font-weight:600;
-         {% if chamado.status_local == 'aberto' %}background:#dcfce7;color:#166534;
-         {% elif chamado.status_local == 'em_analise' %}background:#fef9c3;color:#854d0e;
-# M9
---- a/app/templates/relatorios/historico_chamados.html
-+++ b/app/templates/relatorios/historico_chamados.html
-@@ -119,7 +119,7 @@
-             <div style="font-size:13px;font-weight:700;color:#0f172a;">#{{ c.pk }} — {{ c.assunto|default:c.titulo|default:"(sem assunto)" }}</div>
-             <div style="font-size:11px;color:#64748b;margin-top:3px;">
-               <span style="display:inline-block;padding:2px 8px;background:#eff6ff;color:#0078d4;border-radius:4px;font-weight:600;">{{ c.area|default:"—" }}</span>
--              {% with esp=c.status_local|estado_no_registro %}
-+              {% with esp=c.status_local|espera %}
-               <span title="{{ esp.1 }}" style="display:inline-block;padding:2px 8px;background:#f1f5f9;color:#475569;border-radius:4px;margin-left:4px;">{{ esp.0 }}</span>
-               {% endwith %}
-               {% if c.modulo_origem %}<span style="margin-left:8px;color:var(--hx-slate-500);">{{ c.modulo_origem }}</span>{% endif %}
-# M10
---- a/app/templates/relatorios/historico_chamados.html
-+++ b/app/templates/relatorios/historico_chamados.html
-@@ -127,7 +127,7 @@
-           </div>
-           <div style="font-size:11px;color:#64748b;text-align:right;">
-             Criado: {{ c.criado_em|date:"d/m/Y H:i" }}<br>
--            {% if c.resolvido_em %}Encerrado em: {{ c.resolvido_em|date:"d/m/Y H:i" }}{% endif %}
-+            {% if c.resolvido_em %}Resolvido: {{ c.resolvido_em|date:"d/m/Y H:i" }}{% endif %}
-           </div>
-         </div>
- 
-# M11
---- a/app/chamados/templatetags/chamados_tags.py
-+++ b/app/chamados/templatetags/chamados_tags.py
-@@ -88,10 +88,12 @@
- @register.simple_tag
- def opcoes_status_historico():
-     """Lista os filtros do histórico com os rótulos da própria listagem."""
--    from chamados.catalogo.motor import COBRANCA, ENCERRADOS
--    from chamados.services.verbos import rotulo_de_registro
--
--    return [(status, rotulo_de_registro(status)[0]) for status in COBRANCA + ENCERRADOS]
-+    return [
-+        ('aberto', 'Com o DP'),
-+        ('em_analise', 'Em apuracao'),
-+        ('resolvido', 'Encerrado · Resolvido'),
-+        ('fechado', 'Encerrado · Fechado'),
-+    ]
- 
- 
- @register.simple_tag
-# M12
---- a/app/chamados/templatetags/chamados_tags.py
-+++ b/app/chamados/templatetags/chamados_tags.py
-@@ -91,7 +91,7 @@
-     from chamados.catalogo.motor import COBRANCA, ENCERRADOS
-     from chamados.services.verbos import rotulo_de_registro
- 
--    return [(status, rotulo_de_registro(status)[0]) for status in COBRANCA + ENCERRADOS]
-+    return [(status, rotulo_de_registro(status)[0]) for status in ('aberto', 'em_analise', 'resolvido', 'fechado')]
- 
- 
- @register.simple_tag
-# M13
---- a/app/chamados/services/fio.py
-+++ b/app/chamados/services/fio.py
-@@ -649,7 +649,7 @@
-         _resp, _viva = _cred(_vivos)
-         if so_janela:
-             for ch in chamados:
--                ch.bola_com_a_pessoa = bola_com_a_pessoa(ch, _resp, _viva)
-+                ch.bola_com_a_pessoa = bola_com_a_pessoa(ch, *_cred(_vivos.filter(pk=ch.pk)))
-         # HX-PAI-MUDO: mapa pai-de-disputa -> filhos VIVOS que estao na lista.
-         from chamados.models import PerguntaDisputa as _PD
-         _vivo_ids = {c.id for c in _vivos}
-# M14
---- a/app/templates/chamados/detalhe_local.html
-+++ b/app/templates/chamados/detalhe_local.html
-@@ -42,7 +42,7 @@
-       {% endif %}
-     </div>
-     <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;">
--      {% with esp=chamado|espera %}
-+      {% with esp=chamado.status_local|espera %}
-       {% if chamado.status_local == "aberto" %}
-         <span title="{{ esp.1 }}" class="hx-badge" style="background:#dcfce7;color:#166534;">{{ esp.0 }}</span>
-       {% elif chamado.status_local == "em_analise" %}
-# M15
---- a/app/templates/chamados/detalhe.html
-+++ b/app/templates/chamados/detalhe.html
-@@ -35,7 +35,7 @@
-       {% endif %}
-     </div>
-     <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;">
--      {% with esp=chamado|espera %}
-+      {% with esp=chamado.status_local|espera %}
-       {% if chamado.status_local == "aberto" %}
-         <span title="{{ esp.1 }}" class="hx-badge" style="background:#dcfce7;color:#166534;">{{ esp.0 }}</span>
-       {% elif chamado.status_local == "em_analise" %}
-```
-
-_3756 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3758 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
