@@ -9334,6 +9334,13 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 17:33 opus final da b8 (17:31) REPROVADO, classe ACHADO: janela com dias sem celula vira Pauta com devido 0 (texto em logs/PAUTA-09-TERCEIRO-LADO/opus_b8/texto.md). O hook recusou gravar o laudo, porque o pedido nao dizia LEITURA FINAL: conta como reprovacao do opus final mesmo sem recibo
 - 17:33 DESPACHO PAUTA-09-TERCEIRO-LADO: causa por colab e script da sonda -> Codex leitura causa_b8 | sonda na sombra -> script | cura b9 -> Codex construtor
 - 17:33 DESPACHO EC141-JORNADA-42H-1012-1110: a regra vale desde 16/12 e a comp 12 esta aberta; brief da fatia 1 refeito sobre a main e sonda de impacto -> Codex leitura brief_1712
+- 17:35 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c56/r.rc (17:32 rc=0): jornada de ate 4 h com pausa so por duracao conta inteira; cadeia c56 no ar
+- 17:35 n8 entregue pelo opus: os tres selos medem e avisam depois da publicacao; volta, verificador e inteira no ar sobre a main
+- 17:35 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_c6/r.rc (17:33 rc=0): mutantes_vivos=0; segue volta e verificador da cadeia
+- 17:36 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN viva_n8/r.rc (17:35 rc=0): os tres selos --viva verdes contra a casa real (0, 4 e 3 s). A 1a juncao de ensaio saiu vazia (17:35), as cadeias dela foram paradas e refeitas sobre c4ad28350
+- 17:36 PUXA ESMERIL-DA-FABRICA -> SELOS-DE-HOST-VERMELHOS-NO-MAIN: as fatias 1 e 3b esperam o pouso da n8 (regua e volta)
+- 17:38 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO construtor_c96e/r.rc (17:37 rc=0): parte E, so a medicao; cadeia c96e no ar
+- 17:38 DESPACHO FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO: recorte e brief da parte A -> Codex leitura brief_c96a
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -12060,6 +12067,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 17:35:14 disjuntor (NEGOU B3-MERGE)** -- agente principal -- Bash -- alvo sha1:bf496ed98c (892 car., na trilha privada)
 
 **17/12 17:31:59 disjuntor (NEGOU LAUDO)** -- agente a5909565e6cb6cd37 -- Write -- alvo sha1:d3b7afd741 (70 car., na trilha privada)
 
