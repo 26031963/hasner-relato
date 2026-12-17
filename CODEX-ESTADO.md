@@ -1,7 +1,97 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 21:15** · publicado em **16/12/2026 21:20** (UTC-3)
+> Ultima resposta processada: **16/12/2026 21:22** · publicado em **16/12/2026 21:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 21:22 · sessao cbfccd9ea728 · COBPARC-FUROS-LEITOR-PARCIAL · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: medir e reduzir o recorte ao previsto lavrado | onde: app/folha/causas.py:49
+
+**1. O que separa os dias.** A ata já grava `minutos_previstos`. No intermitente convocado de x_2, a grade leva **360 previstos e 360 realizados** mesmo após a parcial trocar o rótulo para `ausencia`. Na folga comum de x_1, são **0 previstos e 210 realizados**. O leitor já entrega os dois valores, as lâmpadas posicionais `·I1/·I2` do intermitente, as marcas `I` da folga e o insumo `trabalha + ata`. O vínculo gerador e o `dna.tipo_ciclo` identificam o ciclo, sem registrar uma convocação formal. `app/escala/utils.py:1524,1716,1944,1969,2224` · `app/ponto/services/cartorio.py:749,773` · `app/escala/services/leitor_celula.py:179,549` · `app/ponto/management/commands/gerar_celulas.py:104` · `x_1_laudo_c12.md:5` · `x_2_laudo_c10.md:5`
+
+`eh_dia_trabalho` lê a célula e `dia_sem_trabalho` responde **sim** para ambas as parciais com `trabalha=False`. Até `ata.precedencia.era_dia_previsto` vem desse `False`. Nenhum desses juízes distingue os dois casos. A grade já faz a distinção operacional e a lavra em `minutos_previstos`. A razão histórica de uma ata sem esse campo fica [nao verificado]. `app/escala/models.py:1208,1233` · `app/chamados/juizes.py:520` · `app/ponto/precedencia.py:358,407` · `app/ponto/services/cartorio.py:2386` · `app/escala/utils.py:2224`
+
+**2. Portas de produção.** PWA e API chegam a `criar_ausencia`. O veto admite parcial em folga de template ou em dia intermitente sem previsão. Folga já lançada e sobreposição são vetadas, e a exigência de jornada é específica de `falta`. O DP aprova com ou sem período, e os sinais de ausência e batida chegam ao cartório. O app grava batidas que alimentam tanto o intermitente posicional quanto a folga trabalhada. A incidência das combinações na Juliani fica [nao verificado]. `app/ponto/views.py:2766,2838,2874` · `app/api/views.py:660,1777` · `app/ponto/services/ausencia.py:521,1069,1102` · `app/ponto/precedencia.py:430,461,510,536` · `app/ponto/signals.py:97,158,170` · `app/escala/utils.py:1689,1944,2215`
+
+O **Resolver** grava `is_intervalo` com hora quando materializa uma das duas pontas internas de uma grade de trabalho com quatro marcos. Ele recusa a folga já formada e a grade já rotulada `ausencia`. Há caminho de cadastro para uma célula antes prevista virar folga depois da gravação, por correção de âncora, preservando as batidas. Na relavra, a marca ganha lâmpada `I` se houver slot livre na régua de intervalo livre. A sequência completa de x_1 pela porta e sua ocorrência em produção ficam [nao verificado]. `app/ponto/urls.py:58` · `app/ponto/services/veredito_celula.py:399,448,489` · `app/ponto/registro_batida.py:223` · `app/colaboradores/services/vinculo.py:282` · `app/escala/signals.py:124` · `app/ponto/portas/celula.py:345` · `app/escala/utils.py:1498,1517,1969`
+
+**3. DECIDIDO PELA LEI 7b, L-061 e L-088: REDUZIR ESCOPO | contestável.** No diagnóstico mensal, substituir *casada + realizado* pela previsão positiva já lavrada para a parcial com `trabalha=False`. A c12 promove a folga de x_1 a previsto usando lâmpadas de intervalo. Excluir ambos e escrever `indeterminado` com o fato é honesto sobre a incerteza, mas subconta o intermitente de x_2 se `P` se apresenta como total previsto. No legado mostrado pelo diff, ambas as parciais já ficavam fora de `P`. Na folga isolada, trocar `sem_previsao_escala` **0/0** por `indeterminado` perde especificidade sem corrigir o placar. A equivalência exata do diff com `1379f63ee` fica [nao verificado]. `CLAUDE.md:175,218` · `app/docs/LEIS.md:97,122` · `app/folha/causas.py:49,60,70` · `x_7_diff_obra.txt:45` · `x_1_laudo_c12.md:5` · `x_2_laudo_c10.md:5`
+
+**4. Sonda.** `c_*` subdivide **a**, e `b_*` dá o cruzamento pedido para decidir o brief. `d` conta a flag gravada numa batida apurável e `d_I_lavrado` conta a lâmpada `I` com hora entregue pelo leitor. A sintaxe foi conferida. Execução Django e contagens [nao verificado]. `app/ponto/turnos.py:2682,3001,3036` · `app/escala/servico_jornada.py:15` · `app/escala/services/leitor_celula.py:179,489` · `app/ponto/models.py:30`
+
+```python
+from django.db import connection as _c; _c.set_schema('juliani')
+from datetime import date
+from itertools import groupby
+from operator import attrgetter
+import json
+
+from django.db import transaction
+from django.utils import timezone
+from chamados.juizes import ausencia_parcial_cobra_o_resto
+from escala.models import CelulaDia, TipoEscala
+from escala.services.leitor_celula import grade_da_celula
+from escala.servico_jornada import escala_vigente
+from ponto.catalogo.ausencias import parciais_vigentes
+from ponto.models import Ausencia
+from ponto.supra_juiz import _celulas_com_hora
+from ponto.turnos import batidas_apuraveis, cobre_parte_do_dia, dia_das_batidas
+
+ini, fim = date(2026, 7, 1), timezone.localdate()
+grupos = ("intermitente", "comum", "sem_vinculo")
+n = dict.fromkeys(("a", "a_lavrada", "b", "d", "d_I_lavrado"), 0)
+n.update({f"{k}_{g}": 0 for k in ("b", "c") for g in grupos})
+
+with transaction.atomic():
+    with _c.cursor() as cur:
+        cur.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+    tipos = parciais_vigentes()
+    aprovadas = (Ausencia.objects.filter(data__range=(ini, fim), status="aprovada", tipo__in=tipos)
+                 .select_related("colaborador").order_by("colaborador_id"))
+    for _, linhas in groupby(aprovadas.iterator(chunk_size=500), attrgetter("colaborador_id")):
+        parciais = [a for a in linhas if cobre_parte_do_dia(a, parciais=tipos)]
+        if not parciais:
+            continue
+        colab = parciais[0].colaborador
+        datas = {a.data for a in parciais}
+        cels = {c.data: c for c in CelulaDia.objects.filter(
+            colaborador=colab, data__in=datas, trabalha=False
+        ).select_related("escala_geradora__tipo_escala")}
+        if not cels:
+            continue
+        mapa = dia_das_batidas(colab, min(cels), max(cels))
+        pks = [pk for pk, dia in mapa.items() if dia in cels]
+        batidos = {mapa[pk] for pk in pks}
+        intervalos = {mapa[pk] for pk in batidas_apuraveis(colab).filter(
+            pk__in=pks, is_intervalo=True
+        ).values_list("pk", flat=True)}
+        for data, cel in cels.items():
+            ec = escala_vigente(colab, data, celulas={(colab.pk, data): cel})
+            grupo = "sem_vinculo" if ec is None else (
+                "intermitente" if ec.tipo_escala.tipo_ciclo == TipoEscala.CICLO_INTERMITENTE else "comum"
+            )
+            dia, = grade_da_celula(colab, data, data, celulas={data: cel})["dias"]
+            n["a"] += 1
+            n["a_lavrada"] += ausencia_parcial_cobra_o_resto(dia)
+            n[f"c_{grupo}"] += 1
+            n["b"] += data in batidos
+            n[f"b_{grupo}"] += data in batidos
+            n["d"] += data in intervalos
+            n["d_I_lavrado"] += any(c.get("tipo") == "I" for c in _celulas_com_hora(dia["celulas"]))
+
+print(json.dumps(n, sort_keys=True))
+```
+
+**5. Brief da volta curta**
+
+**CENSO FECHADO** — célula e DNA vêm do gerador, o ajuste escreve a batida, a grade escreve previsão e cobertura, o cartório lavra e o leitor projeta. O único chamador mensal de `classificar_causa` grava `causa_espelho`, lida pela lista, pelo lote, pelo Retrato e pelo hash. A volta altera só `causas.py` e seus testes. `app/ponto/portas/celula.py:1038` · `app/ponto/services/veredito_celula.py:489` · `app/escala/utils.py:1310,2224` · `app/ponto/services/cartorio.py:773,2183` · `app/escala/services/leitor_celula.py:549` · `app/ponto/services/fechamento.py:1323,1413` · `app/ponto/services/fechamento_lista.py:126` · `app/templates/ponto/_fech_lote.html:8` · `app/folha/retrato_folha.py:416` · `app/ponto/portas/regen_exportada.py:56`
+
+**DECISÕES**
+
+1. **Ler a previsão lavrada.** RED pela grade, lavra e leitura. Intermitente de x_2 com parcial furada ao lado deve dar **P=2, F=1, O=1, `falta_real`**. Folga de x_1 no mesmo arranjo deve dar **P=1, F=1, O=1, `indeterminado`**. Folga isolada deve dar **0/0, `sem_previsao_escala`**. Mutante único volta à guarda de casada com realizado. `app/folha/causas.py:49,70,153,172` · `app/folha/tests/test_causas.py:811` · `x_1_laudo_c12.md:5`
+2. **Escrever o fato no aviso do misto indeterminado.** RED de x_1 com **“dia com parcial aprovada, 0 minuto previsto e 210 minutos realizados”**, mantendo **P=1, F=1, O=1**. Mutante único omite o fato da evidência. `app/folha/causas.py:175,177` · `app/templates/ponto/_fech_linha.html:31` · `x_1_laudo_c12.md:5`
+
+Se **`b_intermitente=0`**, sai do aceite a recuperação medida desse grupo e fica o RED do contrato lavrado. Se **`b_comum=0`**, fica o negativo de previsão e o aviso específico de x_1 sai do aceite em produção. Se **ambos forem zero**, fica só a decisão 1, com a parcial em dia previsto como alvo da obra. Zero mede a amostra, e a porta continua sendo a prova do caso. `CLAUDE.md:163,175,233` · `app/docs/BACKLOG.md:929` · `app/folha/tests/test_causas.py:811,833`
 
 ## 16/12 21:15 · sessao 0903f3a590dd · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
 
@@ -724,35 +814,4 @@ Avaliei o código da cópia e os números da sonda fornecida. Correspondência c
 
 `| ABANDONO-FRONTEIRA-DO-APPLY | LISTA AO DP | 152 linhas em 9 colabs, 52 datas de criação. Leitura do laço: 21,7 s, 543 varridos, 259 candidatos. Conferir o passivo e avisar o RH |` `app/docs/BACKLOG.md:3322`
 
-## 16/12 20:27 · sessao 56ae04ff98e7 · O10D-CARTA-PROPRIA-1612-2024 · verificador · origem=Code
-
-RESUMO: verde | proximo: abrir a j3 pelo CENSO do V2 | onde: x_aval.txt:1 [nao verificado]
-
-1. **Lei viva.** O registro comprova o ato de permuta aprovado exigido em 09/11. A `CelulaDia` continua soberana sobre trabalho e folga, e a L-089 rege o abono e o desconto em dia previsto. A LEI-AKITA 7 pede um escritor do estado documental, com trilha e selo. A 12 trata de regra variável por cliente, praça ou empresa. A aprovação da carta é decisão sobre um documento. O V2 se cumpre lendo as quatro cartas aprovadas no registro próprio. (x_aval.txt:1, x_aval_v2.txt:3, app/docs/PROMPTS.md:2013,2015, app/docs/LEIS.md:71,123, CLAUDE.md:26,37)
-
-2. **Menor encaixe.** Proponho `CartaPermuta` em `app/ponto/models.py` e uma `0081_cartapermuta` após a `0080`. Uma carta por dono e dia dentro do mesmo identificador de permuta, com contraparte, papel de ceder ou assumir, documento, estado, decisor e instante da decisão. Uma porta documental em `app/ponto/portas/carta_permuta.py` registra e decide sob trava, com `LogAuditoria` no mesmo `atomic` e selo contra escrita por fora. Nesta fatia, um comando por tenant chama essa porta para registrar o anexo e aprovar por ato explícito do DP, com autor, permissão e motivo. A tela fica na fatia 2 do BACKLOG. (app/ponto/models.py:1320, app/ponto/migrations/0080_alter_tipoausencia_exige_documento.py:4, app/core/observ.py:156, app/ponto/views.py:2159, app/ponto/management/commands/rederivar_minutos_h06_comp11.py:31, app/docs/BACKLOG.md:2780, x_aval_v2.txt:4)
-
-3. **Leitores.** `permutar_plantoes` relê as quatro cartas sob trava e exige o mesmo par, os quatro papéis, documento e aprovação antes da primeira edição. `trocar_plantao` também relê a carta: na O10-D, usa o registro próprio, inclusive na trilha e na chave de idempotência. A troca isolada O10-B segue lendo `Ausencia`. A guarda da permuta consulta ausências nos quatro dias-colaborador e informa colaborador, dia, tipo e estado, sem excluir PKs de cartas documentais. Migram fábrica, recusas, trilha e teste de ordem das travas da O10-D. Nenhum leitor de jornada, folha ou dinheiro precisa mudar. (app/ponto/portas/celula.py:838,875,1015,1103,1130,1147,1161, app/ponto/turnos.py:2950, app/ponto/tests/test_o10d_permuta_reciproca.py:75,140,295,354, x_aval.txt:1, x_confere_efeito.md:5)
-
-4. **Selos.** Declarar modelo e porta em `FAMILIA_DE` e `PORTAS`, com teste que acusa escrita externa. Acrescentar a carta à prova de isolamento entre dois schemas, pois `ponto` já é app de tenant. Inventariar `documento` em `MARCADOR` da sombra. A `0081` entra nas guardas de migration por schema e de Mão Única. Hash Git, execução dos testes e comportamento em produção [nao verificado]. (app/core/portas.py:40,98, app/core/tests/test_censo_escritas.py:312,354, app/config/settings/saas.py:34, app/tenants/test_isolamento.py:22, bin/sombra_regras_pessoais.py:60,161, bin/inventario_pessoal_dos_modelos.py:65, bin/deploy.sh:166, bin/mao_unica.py:23)
-
-## CENSO FECHADO
-
-leitores:
-
-- app/ponto/portas/celula.py:838
-- app/ponto/portas/celula.py:1015
-- app/ponto/portas/celula.py:1104
-- app/ponto/portas/celula.py:1147
-- app/ponto/tests/test_o10d_permuta_reciproca.py:140
-- app/ponto/tests/test_o10d_permuta_reciproca.py:354
-
-escritores:
-
-- app/ponto/tests/test_o10b_editar_dia_troca.py:107
-- app/ponto/tests/test_o10d_permuta_reciproca.py:299
-- app/ponto/portas/celula.py:867
-- app/ponto/portas/celula.py:878
-- app/ponto/portas/celula.py:1168
-
-_3395 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3396 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
