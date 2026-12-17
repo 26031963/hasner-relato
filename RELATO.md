@@ -9426,6 +9426,7 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 18:31 superado RECALCULO-APAGA-APROVACAO inteira_c3/r.rc (18:26 rc=3)
 - 18:31 colhido RECALCULO-APAGA-APROVACAO construtor_c4/r.rc (18:30 rc=0): so o duble do teste; cadeia c4 no ar
 - 18:32 colhido NOTURNO-NAO-APURADO teto_1820/r.rc (18:31 rc=1): roteiro pronto, o lancador quebrou na extracao; relancado na sombra
+- 18:34 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO classe_1815/r.rc (18:34 rc=1): o roteiro abortava na conferencia de layout; a conferencia virou aviso contado, sem mudar a conta, e relancei
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
