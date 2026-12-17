@@ -8840,6 +8840,8 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 11:47 colhido BO-ROTULO-TERCEIRO-VOCABULARIO construtor_c3/r.rc (11:45 rc=0): os dois bloqueios do verif_c2 curados; commit fac7388fe e cadeia c3 no ar com 15 mutantes
 - 11:47 colhido PAR-PELO-TURNO recorte_f8/r.rc (11:46 rc=1): 3108 testes, so 2 falhas -- montagem do caso de dois plantios e o censo de quem recalcula, que passou de 12 para 13; construtor_f9 so para as duas
 - 11:48 colhido CAL-RODAPE-E-PDF-SEM-CERTIDAO construtor_c1/r.rc (11:47 rc=0): PDF com cor e legenda para os 11 estados; commit e007419cf e cadeia c1 no ar com 4 mutantes
+- 11:48 DESPACHO FILA-LIVRE le_1712ac: proxima obra que uma vaga pode abrir, da O298 em diante -> Codex leitura
+- 11:50 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_c3/r.rc (11:49 rc=1) e colhido BO-ROTULO-TERCEIRO-VOCABULARIO verif_c3/r.rc (11:49 rc=3): 95 testes, 2 erros, os dois do mesmo teste novo (o render simulado descarta o request); mutantes nao rodaram; construtor_c4 so para o teste. PRE-APROVADO cancelar volta superada: espera da inteira_c3, log logs/BO-ROTULO-TERCEIRO-VOCABULARIO/inteira_c3
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -11566,6 +11568,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 11:48:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:648a3232dd (2242 car., na trilha privada)
 
 **17/12 11:44:00 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:b127cc6b9d (2228 car., na trilha privada)
 
