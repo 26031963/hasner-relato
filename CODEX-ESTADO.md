@@ -1,7 +1,76 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **16/12/2026 21:45** · publicado em **16/12/2026 21:45** (UTC-3)
+> Ultima resposta processada: **16/12/2026 21:50** · publicado em **16/12/2026 21:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 16/12 21:50 · sessao b593844097e8 · ORFAOS-DOS-CENSOS-DE-HOST · construtor · origem=Code
+
+RESUMO: vermelho | proximo: fatia 3 após PAR-PELO-TURNO e decisão sobre o terceiro órfão da célula | onde: bin/tests/test_esmeril_celula_censo.sh:7
+
+| Censo | Medida antes → depois | Selo |
+|---|---|---|
+| Célula | Total sem chamador `8 → 8`. Contador novo **3 SEM DONO**, com teto `0`. | `rc=1`. O plantio subiu de `3 → 5`. `bin/esmeril_celula_censo_de_hoje.txt:5`, `bin/tests/test_esmeril_celula_censo.sh:129` |
+| Turno | Total sem chamador `6 → 6`. Contador novo **2 SEM DONO**, com teto `0`. Literais de teto `12 → 12`. | `rc=1`. O plantio subiu de `2 → 5` e o literal plantado levou o teto de `12 → 13`. `bin/esmeril_turno_censo_de_hoje.txt:5`, `bin/tests/test_esmeril_turno_censo.sh:158`, `bin/tests/test_esmeril_turno_censo.sh:166` |
+| Chamado | Total sem chamador `6 → 6`, SEM DONO `0 → 0`, escritas vermelhas `2 → 0`, portas `12 → 12`, exceções `0 → 2`. | `rc=0`. O plantio de escopo elevou as escritas vermelhas de `2 → 7`. Com `save()`, as duas atribuições voltaram ao vermelho, de `2 → 4`. `bin/esmeril_chamado_censo_de_hoje.txt:2`, `bin/esmeril_chamado_censo_de_hoje.txt:32`, `bin/tests/test_esmeril_chamado_censo.sh:182`, `bin/tests/test_esmeril_chamado_censo.sh:196` |
+
+`_dia_encerrado_puro` e `contador_pk_multipla_reivindicacao` aparecem nos dois selos e ficam para a fatia 3. O terceiro nome na célula é `sequencia_relogio_x_jornada`, cujo dono nominal está declarado no turno. Regravei e conferi as três bases com a saída medida e preservei o teto `0` no novo contador da célula e do turno. `bin/esmeril_celula_censo_de_hoje.txt:6`, `bin/esmeril_celula_censo_de_hoje.txt:51`, `bin/esmeril_turno_censo.py:100`, `bin/tests/test_esmeril_turno_censo.sh:7`.
+
+### RED-CERTO
+
+- **Decisão 2.** O mutante isentou arquivos inteiros. O plantio protegido desapareceu da contagem. Célula veio `4` com esperado `5`, e turno veio `2` com esperado `3`. `bin/esmeril_celula_censo.py:212`, `bin/esmeril_turno_censo.py:314`, `bin/tests/test_esmeril_celula_censo.sh:124`, `bin/tests/test_esmeril_turno_censo.sh:153`.
+
+```diff
+-    sem_dono = sum((arq, qualificado) not in INTOCAVEIS
++    arquivos_protegidos = {arq for arq, _ in INTOCAVEIS}
++    sem_dono = sum(arq not in arquivos_protegidos
+```
+
+- **Decisão 5.** O mutante retirou a saída de erro. Nos dois selos, o censo retornou `0` diante de um dono removido e outro com chamador. Os plantios exigiam `1` e os dois diagnósticos nominais. `bin/esmeril_celula_censo.py:178`, `bin/esmeril_turno_censo.py:280`, `bin/tests/test_esmeril_celula_censo.sh:141`, `bin/tests/test_esmeril_turno_censo.sh:182`.
+
+```diff
+-    if donos_invalidos:
+-        return 1
+```
+
+- **Decisão 6.** O mutante concedeu a exceção pelo nome do método. O plantio de escopo devolveu `3` vermelhos com esperado `7`, e o de `save()` devolveu `2` com esperado `4`. `bin/esmeril_chamado_censo.py:147`, `bin/tests/test_esmeril_chamado_censo.sh:173`, `bin/tests/test_esmeril_chamado_censo.sh:190`.
+
+```diff
+-                    declaracao = _VIVAS_ENTRE if no in temporarias else None
++                    declaracao = _VIVAS_ENTRE if mapa.get(no.lineno, (None, None))[1] == '_vivas_entre' else None
+```
+
+Identidade do checkout pelo hash, origem do `SyntaxWarning` de `\d` e certificação pelo Code e pelo opus [nao verificado].
+
+## 16/12 21:50 · sessao d818aef3a1fa · ACORDA-NA-PORTA-USO · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 8 | proximo: testar o 71 pela suite real e corrigir a classificacao na origem | onde: bin/suite.sh:277
+
+**BLOQUEIA**
+
+1. **RED da suíte não morde.** Repor `suite.sh` da main deixa as duas sondas verdes. Voltar a `exit 1` em `--volta` mascara o `71` e sobrevive às sondas fornecidas. A prova da volta usa uma suíte dublê. `x_red.txt:3` `bin/suite.sh:277` `bin/tests/test_suite_impacto.py:666`
+2. **Ruff 71 pula a suíte com base válida.** O wrapper usa o mesmo RC para falha da base e saída do Docker. Se o Docker devolve `71`, uma suíte que devolveria `1` fica sem rodar. A main a chamava. O caso `71:1` falta na matriz. `x_diff.patch` `bin/volta_intermediaria.sh:57–69` `bin/tests/test_volta_intermediaria_rc.sh:122`
+3. **O RC sozinho não prova timeout.** Um selo que termina por conta própria com `124` ou `137` vira `71` com mensagem de teto atingido. A main o marcava vermelho. O RED injeta esses números no dublê de `timeout`. Ocorrência real [nao verificado]. `bin/suite_impacto_host.sh:17–24` `bin/tests/test_suite_impacto.py:903–909`
+4. **O delta excede o recorte.** A volta também muda o `2` da suíte de vermelho para uso e reclassifica a falta de `app/`, a recusa de montagem e a falha de `.porque`. O executor mantém 300/420 s. `--somente-host` encaminha RC e a fixture copia esse wrapper. Os modos da versão maior e suas fixtures estão fora do patch fornecido. `x_decisao_laco.md:16–18` `bin/volta_intermediaria.sh:29–31,45–47,64–65,94–95` `bin/suite.sh:362,849` `bin/suite_impacto_host.sh:8–17` `bin/tests/test_suite_impacto.py:113`
+
+**RC e RED.** Host → wrapper → impacto → `vizinhos` → suíte repassa `71` e `1`. Na volta, `1` de Ruff ou suíte vence infra. A trava produz `75`, a suíte local repassa e a volta lê como `VOLTA_SEM_VEZ`. A rota remota ainda converte `3/75` em `1`. `bin/volta_intermediaria.sh:15–31,86–99` `bin/suite_impacto.py:296–306` `bin/vizinhos_da_volta.py:27–33` `bin/suite.sh:277,807,943` `bin/trava_teste.sh:35–38`
+
+O RED fornecido acusa wrapper, impacto e executor. As asserções cobrem, respectivamente, base inválida com suíte pulada, falhas de Git no escopo e timeout simulado. No impacto, rebaixar **só** o `71` vindo do host para `1` fica descoberto por inspeção. `x_red.txt:2–5` `bin/tests/test_volta_intermediaria_rc.sh:24–36` `bin/tests/test_suite_impacto.py:794–823,933–946` `bin/suite_impacto.py:302–306`
+
+**FILA (8).** Já vinham da main a execução direta sem árvore viva, o glob que perde selo, as consultas parciais, os dois REDs por texto, os atalhos das portas diretas, a infra que ainda vira `1` e o verde com falha de `.fim`. Os três censos têm fila própria. `x_decisao_laco.md:7–12,20` `bin/suite.sh:256–274,790–827` `bin/volta_intermediaria.sh:20–27,104–106` `app/docs/BACKLOG.md:3335`
+
+Histórico Git e LEI-AKITA, execução dos mutantes, pré-verificação, inteira `pre-opus`, recibo de pouso no mesmo SHA e dados de produção [nao verificado]. [nao verificado]
+
+## 16/12 21:47 · sessao 441a6272a18e · API-RETIDOS-ROTULO · leitura · origem=Code
+
+RESUMO: achado | FECHAR | proximo: fechar a parte 2 sem pouso e devolver a medição à fila | onde: app/docs/BACKLOG.md:786
+
+**Origem.** O backfill era item separado, ainda por medir na entrada original. Entrou no pacote depois da sonda seguinte, já no primeiro brief de construção. Os laudos foram de 2 para 3 bloqueios no mesmo arquivo, o que dispara o LAÇO. A ENTRADA-DE-OBRA pede volume em colaboradores e dias, ainda [nao verificado]. `x_entrada_1312n.md:13`, `app/docs/RELATO.md:5547,5746`, `x_brief_c1.md:24`, `x_laudo_c4.md:1`, `x_laudo_c8.md:1`, `CLAUDE.md:212–238`
+
+**Efeito.** O app já aceita resposta válida sem exigir credor reaberto. O backfill anterior ainda podia reabrir esse credor. É comando manual, fora do cron, com escrita via `--competencia --aplicar`. A reabertura muda estado, grava ocorrência e pode ressuscitar outras perguntas e disputas. O APPLY veta competência guardada e silencia o push de disputa. Dinheiro alterado e cobrança repetida em produção [nao verificado]. `app/api/views.py:2589–2608`, `x_diff_parte2.patch:5`, `app/config/crons.py:825,882–884`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:387–406,477`, `app/chamados/services/disputa_emissao.py:1913–1922,1995–2027`, `app/chamados/models.py:1727–1741`
+
+**Sonda.** O registro traz 911 perguntas com oferta e 716 recusas. Num retrato somente leitura, fixe `agora`, use o universo do APPLY (alcance mais complemento), cruze por pergunta a oferta da tarefa, a prévia `executar=False` e o veto `absorcao_vigente`. Conte colaboradores distintos e pares `(colaborador, dia_do_turno)` das reaberturas evitáveis. Separe recusas, ofertas vetadas pelo H4 e credores que ainda reabririam por outra pergunta. `app/docs/RELATO.md:5536`, `app/docs/BACKLOG.md:786`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:408–457`, `app/chamados/services/tarefa_do_dia.py:815–820`, `app/chamados/models.py:5046–5069`
+
+**Se a medida justificar reentrada.** Use a oferta por instância da própria carga e o H4 que o POST já usa. Inclua na reavaliação sob a trava do colaborador os dias excluídos só pela oferta, antes de fechar o conjunto de disputas e chamados e gravar a reversão. Preserve limbo, bang, o formato público da tarefa e os testes antigos. Isso cobre os três bloqueios com as portas existentes. `app/docs/LEIS.md:60`, `app/chamados/services/disputa_emissao.py:1542`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:331–359,457–497,532–547`, `x_brief_c6.md:23`, `x_laudo_c8.md:5–7`
 
 ## 16/12 21:45 · sessao d770093ce3d0 · ACORDA-NA-PORTA-USO · leitura · origem=Code
 
@@ -732,108 +801,4 @@ O censo precisa contar, por empresa e competência aberta desde 11, **colaborado
 
 **Fila — dono da troca, PAR 1/5 / Fechamento.** L-132 põe a troca confirmada antes da herança da L-085. O controle com feriado e dois juízos confirma o devido **240/240** e morde a retirada conjunta em memória. O veto isolado na geometria sobreposta tem sonda **480→300**, pela porta Recalcular ainda [nao verificado]. A main confirma troca pelo veredito dos dois lados e, sem confirmação, pode herdar antes de 6 h. Na variante isolada, total pela main [nao verificado]. `app/docs/LEIS.md:119,155` · `app/docs/CORTES.md:666` · `app/ponto/services/fechamento.py:174–192,489–535` · `app/ponto/tests/test_par_pelo_turno_fronteira.py:426–445` · `app/ponto/motor_calculo_v2.py:2930–2967` · `x_01_laudo_v6_17a.md:13`.
 
-## 16/12 20:56 · sessao 50050c61b7b8 · - · - · origem=Ronald (tmux)
-
-**1 — BLOQUEIA** se a Gestão oferece e aceita os 540 min na competência aberta. A L-084 afasta o recorte geométrico. A leitura ampla do corte de 28/09 também excluiria a oferta das 07h. Aplico o aval posterior do C9 à classificação da cauda, mantendo a L-084 na pontualidade e no trabalhado. Assim, o Espelho lê corretamente a ponta publicada de **540 min**, e o `sim` deve creditá-la como **120/420**. A candidata perde a ponta quando o `sim` tira a retenção do C9, pois ainda exige `janela` para `autorizado`. Com limite de 720, calcula só `1.020−720=300`, ou **120/180**. `app/docs/PROMPTS.md:250,2852,3668` · `app/docs/LEIS.md:117–118` · `app/ponto/services/espelho.py:729–731` · `app/ponto/motor_calculo_v2.py:1887–1899,2173–2188,3393–3415`
-
-- **Porta.** Batida, `lavrar_he_pendente --apply` pelo cron, Gestão e POST `gestao-he/decidir/`. O formulário anuncia e envia o mesmo número. A porta grava estado e foto dos minutos e dispara a relavra por evento. Execução e ocorrência real [nao verificado]. `app/ponto/urls.py:11,17,19` · `app/config/crons.py:1691` · `app/templates/ponto/gestao_he.html:261–264` · `app/ponto/views.py:528–541,941–943` · `app/ponto/portas/he.py:231–255`
-- **Main.** As duas pontas distam 240 e 540 min. A main usa 26 h pela L-084, fecha o par sem C9 e calcula **120/180** por par, com ou sem `sim`, sob os mesmos insumos. A oferta C9 de 540 e sua incompatibilidade com a relavra nasceram na PAR. A PAR melhora a fase pendente para **0/0**. `f14150f0b/app/ponto/turnos.py:1437–1453` · `f14150f0b/app/ponto/motor_calculo_v2.py:1746–1758,3053–3058,3146–3166` · `f14150f0b/app/ponto/janela_he.py:356–369`
-- **Cura e RED.** No particionamento existente, medir a cauda C9 pelo marco do juiz antes e depois do `sim`. Com janela empresarial vigente e resposta autorizada, mover o mesmo trecho para `autorizadas`, conservando o trabalhado bruto e a proteção L-084. O RED de Gestão e relavra exige C9 **960/1.020**, T **1.020**, base **480**, pendência **540→0**, HE **0/0→120/420** e diária/mensal **17 h, HE 2 h/7 h**. Mutante restaura `janela and janela['autorizado']` como única autorização. A mudança cabe na tabela 2 linha **51**, âncora main **3053–3063**. `app/ponto/motor_calculo_v2.py:2147–2170,3393–3415` · `x_gabarito_e_limites_do_motor.md:51`
-
-**Fila, feriado simples autorizado — PAR 1/5, HE.** Na figura com previsto 120 e dois pares creditados de 240, o `sim` com janela vigente leva o feriado simples ao escritor da jornada, que dá **120/240**; sem `sim` o controle legado dá **240/0**. Para os mesmos dois pares autorizados, a main desconta 120 em cada par e dá **240/0** por leitura. Batida, feriado cadastrado, Gestão e Recalcular alcançam a figura. O teste existente cobre os números. Para isolar o mutante do retorno por par, faça falhar apenas o previsto civil D+1 consultado indevidamente pelo par herdeiro e exija lavra sem veto. Execução desse mutante pelo fechamento [nao verificado]. `app/core/urls.py:42` · `app/ponto/urls.py:11,19,31` · `app/ponto/motor_calculo_v2.py:3176–3182,3498–3505,3531` · `app/ponto/services/fechamento.py:1204–1215` · `app/ponto/tests/test_par_pelo_turno_v6_volta15.py:274–301` · `f14150f0b/app/ponto/motor_calculo_v2.py:3134–3166`
-
-## 16/12 20:55 · sessao 6d141ddac90e · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir a suite, o RED e o mutante | onde: app/folha/management/commands/lavrar_retrato_folha.py:85
-
-**B2.** O `continue` da entregue pulava a gravação da empresa inteira quando havia um elegível. Agora, sob a trava da Empresa, a entregue usa a mesma mescla da paga sem TXT. A linha gravada do 12x36 elegível é preservada e as demais recebem as linhas apuradas. Empresa sem elegíveis segue direto para a gravação. `app/folha/management/commands/lavrar_retrato_folha.py:80–95`
-
-**Leitores.** A montagem consulta `fora_da_folha`. A janela do retrato atende ao comando, ao frescor e ao vigia. O cron chama `--apply`, a tela lê e ordena as linhas do retrato, e o placar do comando continua calculado antes da mescla. `app/folha/retrato_folha.py:1215,1381` · `app/config/crons.py:1769` · `app/folha/views_retrato.py:194,232` · `app/folha/management/commands/lavrar_retrato_folha.py:68–74`
-
-**RED-CERTO.** O teste em memória passou na candidata. Na base e com o mutante, os dois casos entregues falharam no mesmo ponto, com zero gravações onde se esperava uma. Na candidata, a primeira passada preservou o JSON de A byte a byte e gravou B com `furo_espelho`. A segunda passou sem gravar. A paga sem TXT teve o mesmo resultado. Só elegíveis deu zero gravações, e a entregue sem retrato anterior gravou apenas B. `app/folha/tests/test_par_pelo_turno_v6_volta17_retrato.py:18–23,89–116`
-
-Suíte inteira, persistência em banco, execução do cron e efeito em produção [nao verificado]. [nao verificado]
-
-**Mutante B2.** Repõe o `continue` da exportada. `app/folha/management/commands/lavrar_retrato_folha.py:85`
-
-```diff
-diff --git a/app/folha/management/commands/lavrar_retrato_folha.py b/app/folha/management/commands/lavrar_retrato_folha.py
---- a/app/folha/management/commands/lavrar_retrato_folha.py
-+++ b/app/folha/management/commands/lavrar_retrato_folha.py
-@@ -82,7 +82,10 @@ class Command(BaseCommand):
-                     _elegiveis = {str(cid) for cid in colaboradores_com_fatia_he_por_jornada(_emp, _m, _an)}
-                     if _elegiveis:
-                         _marcos = marcos_da_competencia(_emp.pk, _m, _an)
--                        if _marcos['exportada'] or _marcos['paga']:
-+                        if _marcos['exportada']:
-+                            self.stdout.write('emp%s %02d/%s: competência entregue ou paga' % (_emp.pk, _m, _an))
-+                            continue
-+                        if _marcos['paga']:
-                             _retrato = RetratoFolha.objects.filter(empresa=_emp, mes=_m, ano=_an).first()
-                             _gravadas = (_retrato.linhas or []) if _retrato is not None else []
-                             _novas = [linha for linha in _linhas if str(linha['colab']) not in _elegiveis]
-```
-
-## 16/12 20:52 · sessao 115b4cfc335d · PAR-PELO-TURNO · leitura · origem=Code
-
-RESUMO: reduzir | bloqueia 5 | fila 1 | proximo: fechar os REDs pelas portas e restringir os vetos à unidade escrita | onde: app/folha/porta_export.py:577
-
-Os cinco vetores têm caminho no código. O dado raspado traz sondas em memória e medidas de virada. Ocorrência desses vetores em produção, corrida em PostgreSQL e impacto completo de 11/12 [nao verificado]. `x_01_laudo_v6_17b.md:5–15` · `x_medida_da_virada.txt:3–27`
-
-1. **B1 — BLOQUEIA** se A está fora pelo cadastro e B está apto. A L-002 e o classificador mandam excluir A pelo código vazio, inclusive sem mensal. O cadastro admite código vazio, o DP vincula a escala, e cron, Gerar TXT e `regerar_txt_dominio --aplicar` alcançam o caso. A main pulava A na medição e na emissão. A PAR criou o veto ao contar o mensal ausente antes de decidir a exclusão. **Cura/RED:** aplicar o impedimento cadastral na fonte, inclusive sem mensal. Medir e passar pelas duas portas com **só B, `0150=50`, uma Pauta se a HE de A falhar**. Mutante volta a contar todo elegível sem mensal. `app/docs/LEIS.md:60` · `app/colaboradores/models.py:311` · `app/colaboradores/views.py:399` · `app/config/crons.py:1928` · `app/folha/urls.py:21` · `app/folha/export.py:986` · `app/folha/porta_export.py:574–579` · `f14150f0b/app/folha/porta_export.py:530–532`
-
-2. **B2 — BLOQUEIA** em 11 entregue fora da guarda, com A elegível e mudança no Comercial B. A matriz aplica **V a A e L a B**, também na paga sem TXT. Valem L-113, ESPELHO-ONLINE e o aval B. O cron `lavrar_retrato_folha --apply` pega a janela anterior e a atual. A main gravava o retrato inteiro. A PAR protegeu A e criou o veto a B na entregue. **Cura/RED:** usar a mescla da paga também na entregue, sob Empresa. Exigir **uma gravação, A idêntica e B com `furo_espelho`**. Mutante repõe o `continue` da exportada. **Manda a matriz:** corrigir a expectativa de zero gravações para a empresa mista. `x_decisao_da_lei.md:5–17` · `x_aval_b_2005.txt:1` · `app/docs/LEIS.md:161` · `app/docs/CORTES.md:671` · `app/config/crons.py:1769` · `app/folha/retrato_folha.py:1381–1396` · `app/folha/management/commands/lavrar_retrato_folha.py:80–98` · `app/folha/tests/test_par_pelo_turno_v6_volta17_retrato.py:103–112` · `f14150f0b/app/folha/management/commands/lavrar_retrato_folha.py:77–79`
-
-3. **B3 — BLOQUEIA** se há linha Comercial nula e furo apurado em 11 entregue fora da guarda. O backfill é manual e exige `--apply --motivo`; o retrato diário da main pode criar linha com `NULL`, pois omite o campo. A main preenchia a coluna. A PAR passou a vetar pelo vínculo de outro dia. **Cura/RED:** filtrar os dias na escrita, sob Empresa. Na mesma pessoa, exigir **uma escrita, Comercial `True`, 12x36 `NULL` com carimbo intacto**. Mutante omite `dia=`. **Manda a matriz:** o teste de veto continua correto para o dia elegível e precisa do controle Comercial. O `!` documentado do O140 foi para 09; uso em 11 [nao verificado]. `x_decisao_da_lei.md:5–17` · `app/docs/PROMPTS.md:1250` · `app/ponto/models.py:373` · `app/ponto/services/dia_pago.py:530–538,713–743` · `app/ponto/management/commands/apurar_furo_da_exportada.py:73–89,109–132` · `app/ponto/tests/test_par_pelo_turno_acervo.py:227–255` · `f14150f0b/app/ponto/services/dia_pago.py:708–712`
-
-4. **B4 — BLOQUEIA** se A pode entrar e o selo detecta consulta sem resposta. A lista única com motivo, batidas e escala é entrega obrigatória da PAR. O clique dispara o mesmo medidor do cron e retorna pelo selo antes de coletar a evidência. A main já carecia dessa Pauta. **Cura/RED:** passar a evidência da medição aceita ao escritor existente depois da transação do selo. No clique com selo vermelho e na repetição, exigir **zero TXT, mensal e diária de 8 h intactos, uma Pauta com motivo, duas batidas e uma escala**. Mutante mantém o selo vermelho e descarta o aviso. `x_leis.txt:1` · `app/folha/views.py:150–154,198–208` · `app/folha/porta_export.py:1663–1677` · `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:215–220` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:62–121` · `f14150f0b/app/folha/views.py:133–140,181–187`
-
-5. **B5 — BLOQUEIA** se a restauração puder cruzar a conferência e o registro elegível. A falta da trava Empresa é legada. A obrigação desta fatia é manter válida a conferência gravado × apurado até aprovar e registrar. `desvio_o68b --reverter` é manual, usa snapshot e aceita mês explícito. O ato documentado era 09, que a guarda recusa. A corrida **30 → 60 min** foi montada em memória. **Cura/RED:** na restauração, adquirir Empresa antes da linha mensal e reler o dono. Se a restauração vencer, **apurado 30 / gravado 60 → zero registros, mensal aberto**. Se o TXT vencer, **`0150=50`** e a restauração espera o commit. Mutante suprime a trava Empresa. `CLAUDE.md:162–174` · `app/ponto/management/commands/desvio_o68b.py:38–49,148–166,192–199` · `app/ponto/services/fechamento.py:1988–2011` · `app/folha/views.py:248–265,300–309` · `app/folha/models.py:185–196` · `f14150f0b/app/ponto/services/fechamento.py:1675–1698`
-
-**FILA — PAR 5/5, Retrato e PDF, dono Folha.** A main contava a lista que gravava. A mescla nova imprime **0 entram / 2 bloqueados** e pode gravar **1 / 1**. Tela e PDF ordenam na leitura. Em duplicatas, o detalhe usa a primeira linha do grupo, cuja ordem interna a mescla conserva. `x_01_laudo_v6_17b.md:11` · `f14150f0b/app/folha/management/commands/lavrar_retrato_folha.py:68–79` · `app/folha/management/commands/lavrar_retrato_folha.py:68–98` · `app/folha/views_retrato.py:232,407` · `app/folha/retrato_folha.py:970–983`
-
-**TXT.** `classificar_export` já decide quem entra. O selo parte do mensal gravado e acrescenta ausentes. O POST classifica o apurado. O regerador parte do gravado e confronta o apurado. As três portas devem ler do classificador o mesmo impedimento demonstrável antes da HE, inclusive sem mensal. A volta anterior filtrou tarde e esta só filtrou quem já tinha item. A cura do universo fecha B1. B4 exige também entregar a evidência da medição ao escritor de Pauta. `x_02_laudo_v6_16b.md:5` · `app/folha/export.py:876–903,980–995` · `app/folha/porta_export.py:574–607,1561–1580` · `app/folha/views.py:210–216` · `app/folha/management/commands/regerar_txt_dominio.py:158–182`
-
-**Acervo.** B2 e B3 ampliam o veto para além da unidade escrita. Reusar `tem_fatia_com_he_por_jornada` com `dia=` no backfill e na ata, por pessoa no retrato, e preservar o mensal, as diárias e o ajuste juntos quando Recalcular regrava o pacote da pessoa mista. Liberar o dia Comercial no backfill cabe porque essa porta escreve por linha. `app/ponto/services/fechamento.py:1340–1372,2191–2222` · `app/ponto/services/cartorio.py:1325` · `app/ponto/services/dia_pago.py:713–743` · `x_02_laudo_v6_16b.md:15`
-
-**Decisão — REDUZIR.** Continuar com os vetos atuais sacrifica o Comercial. Redesenhar troca autoridades que já existem. Retirar da **1/5, núcleo 12x36 atual, dono Ponto**, os vetos por empresa no retrato e por mês no backfill diário. A **5/5, dono Folha**, recebe o placar do retrato. A **4/5, dono Ponto**, fica com a evolução da grade, ata e espelho pela lavra. O núcleo conserva o mínimo do TXT, da Pauta e do acervo, com a escrita legada liberada onde a matriz dá L. MENOS-E-MAIS favorece as fontes existentes. `CLAUDE.md:162–179,212–223` · `x_decisao_da_lei.md:5–17` · `x_casos_e_itens.md:98–107`
-
-```text
-CENSO FECHADO
-leitores:
-- app/folha/export.py:876
-- app/folha/porta_export.py:574
-- app/folha/porta_export.py:1561
-- app/folha/porta_export.py:1610
-- app/folha/retrato_folha.py:1215
-- app/folha/views.py:150
-- app/folha/views.py:248
-- app/folha/management/commands/regerar_txt_dominio.py:158
-- app/ponto/services/fechamento.py:2191
-- app/ponto/management/commands/apurar_furo_da_exportada.py:109
-escritores:
-- app/folha/porta_export.py:1397
-- app/folha/porta_export.py:1552
-- app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:219
-- app/pautas/management/commands/pauta_pago_x_devido_exportada.py:118
-- app/folha/views.py:264
-- app/folha/models.py:178
-- app/folha/management/commands/lavrar_retrato_folha.py:96
-- app/ponto/services/dia_pago.py:737
-- app/ponto/management/commands/desvio_o68b.py:197
-- app/ponto/services/fechamento.py:2009
-
-DECISOES
-1. B1/B4. Unificar o impedimento na fonte e publicar a evidência do selo aceito.
-2. B2. Aplicar a mesma mescla por pessoa à entregue e à paga sem TXT.
-3. B3. Aplicar V ao dia elegível no backfill e devolver L ao dia Comercial.
-4. B5. Serializar a restauração pela trava Empresa antes da linha mensal.
-
-ARQUIVOS
-- Cópia A, B1/B4 — app/folha/{export.py,porta_export.py}, comando do selo e test_par_pelo_turno_v6_volta17_txt.py.
-- Cópia B, B2 — lavrar_retrato_folha.py e test_par_pelo_turno_v6_volta17_retrato.py.
-- Cópia C, B3/B5 — app/ponto/services/{dia_pago.py,fechamento.py}, test_par_pelo_turno_acervo.py e test_par_pelo_turno_v6_volta15_portas.py.
-- A, B e C podem editar em paralelo. Os arquivos de edição são distintos.
-```
-
-_3406 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3409 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
