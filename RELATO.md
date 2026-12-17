@@ -9232,6 +9232,8 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 16:18 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN verif_n3/r.rc (16:16 rc=0): bloqueia 3, antes 4; um e desta volta (carimbo OK sobrevive a falha dupla) e vai na n4; log do manage.py no container e nome de arquivo no diagnostico ja existiam, vao a fila
 - 16:19 espera a cura da jaula: selo do inventario pessoal curado em copia, mede sem .env e sem rede; pousa junto com a n4 da SELOS
 - 16:19 espera o pouso do selo do inventario (SELOS n4)
+- 16:24 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_n4/r.rc (16:23 rc=0): carimbo sai antes de medir; somado o selo do inventario (19ff1f27f), 3 selos verdes e 14 de 14 mutantes caem
+- 16:25 colhido DESLIGADO-PORTA-DO-CHAMADO quanto_afeta_k4/r.rc (16:24 rc=0): nucleo menor tira os bloqueios 2, 4 e 5; 1, 3 e 6 ficam; falta o numero
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
