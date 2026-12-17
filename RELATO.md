@@ -5907,6 +5907,15 @@ DESPACHO ACORDA-NA-PORTA-USO: dois selos em duas partes -> opus (petrea: commit_
 - 21:33 colhido COBPARC-FUROS-LEITOR-PARCIAL construtor_c13/r.rc (21:32 rc=0): a parcial em folga conta so com minutos_previstos lavrados; commit 766c4704b; recorte_c13 no ar, verde abre verif_c13
 - 21:38 colhido AVISO-ABONO-EM-DIA-TRABALHADO construtor_c4/r.rc (21:37 rc=0): a consulta entra no mesmo atomic nas duas portas; commit a5ff2bddb; recorte_c4 no ar (11 mutantes), verde abre verif_c4
 - 21:38 ACORDA-NA-PORTA-USO: dois selos em duas partes prontos (57cb8520e, 96 testes do impacto verdes, jaula real verde); verif_vp2 no ar; a bateria inteira espera os tres selos do esmeril, que param a volta no 1o vermelho
+- 21:42 colhido ORFAOS-DOS-CENSOS-DE-HOST construtor_c1/r.rc (21:37 rc=0): os dois orfaos de chamados saem (b14ef6990), censo 2 para 0; recorte_c1 no ar, verde abre verif_c1
+- 21:42 DESPACHO ORFAOS-DOS-CENSOS-DE-HOST fatia 2/3: detector de bin/ conta o que nao tem dono nominal -> Codex construtor_c2
+- 21:42 colhido O10-D-PERMUTA-RECIPROCA construtor_j5/r.rc (21:38 rc=0): troca simples recusa a carta, repetir so da igual com a celula intacta, anexo orfao recolhido; commit 8cfc63992; recorte_j5 no ar com 13 mutantes, verde abre verif_j5
+- 21:42 colhido API-RETIDOS-ROTULO recorte_c8/r.rc (21:38 rc=0): candidata verde, RED morde, mutantes caem, volta verde; verif_c8 no ar
+- 21:42 colhido ACORDA-NA-PORTA-USO verif_vp2/r.rc (21:40 rc=0): bloqueia 6, antes 4, em outro arquivo; a obra cresce, entao Codex leitura decide o escopo antes de novo construtor
+- 21:42 DESPACHO ACORDA-NA-PORTA-USO laco_vp2: continuar, reduzir ou redesenhar -> Codex leitura
+- 21:44 colhido AVISO-ABONO-EM-DIA-TRABALHADO recorte_c4/r.rc (21:43 rc=1): 2 falhas em 1032, so nos testes novos, que contavam trilha deixada por outro modulo; c5 ajusta os testes e recorte_c5 esta no ar
+- 21:44 colhido API-RETIDOS-ROTULO verif_c8/r.rc (21:43 rc=0): bloqueia 3, antes 2, no mesmo backfill_fio_morto_e4b.py:94; regra do laco dispara
+- 21:44 DESPACHO API-RETIDOS-ROTULO laco_c8: continuar, reduzir, redesenhar ou fechar a parte 2 -> Codex leitura
 - 20:02 colhido O10D-RESPOSTAS-V2-1612-2000 r.rc (20:02 rc=0): confere VERMELHO, 1 divergencia (efeito da carta permuta na folha) -> volta ao Ronald; construtor_j3 nao abre. O resto fechou: cartas fora da regra 2, tela do admin na fatia 2, ordem dos avisos espera, sem documento, rejeitada.
 - 20:01 colhido PAR-PELO-TURNO construtor_v6_17a/r.rc (20:01 rc=0): achado = falta rodar com banco; A1, A2 e A3 curados, commit b9ee5bbd4 (copia 195701); motor so no trecho liberado; 3 mutantes caem em memoria; espera a 17b.
 - 19:59 colhido PAR-PELO-TURNO construtor_v6_17c/r.rc (19:58 rc=0): verde, B2 curado em lavrar_retrato_folha.py:80, commit a23ce4046 (copia 195703); RED e mutante caem em memoria; com banco [nao verificado]; espera 17a e 17b para juntar.
