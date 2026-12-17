@@ -9343,6 +9343,21 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 17:38 DESPACHO FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO: recorte e brief da parte A -> Codex leitura brief_c96a
 - 17:42 fatia nova MUTANTE-SO-NO-FIM-1712-1745 (corte Ronald): mutante uma vez por obra, antes do opus final; ja vale nas cadeias que abrirem daqui em diante. Antes: 458 suites de mutante em 17/12; medir o depois em 18/12 17:45
 - 17:42 DESPACHO ESMERIL-DA-FABRICA: confere o aval MUTANTE-SO-NO-FIM-1712-1745 e propoe a frase e o lugar -> Codex leitura mutante_so_no_fim | frase -> Codex construtor ou opus, conforme o lugar
+- 17:46 colhido PAUTA-09-TERCEIRO-LADO causa_b8/r.rc (17:40 rc=0): o laudo aponta dia sem celula, mas a sonda_b8 parcial (111 colabs) mostra 0 dia sem celula; col155, col212 e col610 tem 30 ou 31 celulas de folga e 132 a 189 h trabalhadas. A guarda proposta nao pega esses casos: nao se constroi ate a sonda fechar
+- 17:46 colhido EC141-JORNADA-42H-1012-1110 brief_1712/r.rc (17:41 rc=0): o cadastro de carga por vigencia em app/core nao cruza com a INTERVALO; o calculo espera a INTERVALO. A semana 14-20/12 esta pela metade: sonda_1712 simula a regra na semana 30/11-06/12
+- 17:46 colhido ESMERIL-DA-FABRICA mutante_so_no_fim/r.rc (17:44 rc=0): vermelho, 2 divergencias do aval MUTANTE-SO-NO-FIM-1712-1745
+- 17:46 DECIDIDO PELA LEI skill codex-e-agentes:23 (RED-CERTO): a volta roda os testes com a cura retirada, que e o mutante da regra; a lista inteira roda uma vez, verificador -> mutantes -> inteira -> opus final | contestavel
+- 17:46 MUTANTE-SO-NO-FIM, volta ao chat: 'uma vez por obra' ou por arvore que vai ao opus? Se o opus reprova e a arvore muda, a lista roda de novo (cura-e-selos:50-51); ate a resposta vale isso, o mais restritivo
+- 17:46 a frase entra na VOLTA DO MEIO do CLAUDE.md, depois do pouso da PETREA-CODEX-1212-0945, com opus final e APROVA-DIFF
+- 17:47 PUXADA EC141-JORNADA-42H-1012-1110 -> vaga: construtor cad1 (cadastro da carga semanal por vigencia e leitor em regua_para, sem juiz novo). Pousa so junto do calculo, que espera a INTERVALO
+- 17:48 colhido EC141-JORNADA-42H-1012-1110 construtor_cad1/r.rc (17:47 rc=2): o portao pede a conferencia do aval EC141-PA9-PA10-1112-1250; Codex verificador no ar em logs/avais/EC141-PA9-PA10-1112-1250
+- 17:48 colhido FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO brief_c96a/r.rc (17:46 rc=0): a parte A cabe com o que ja existe; tres furos da c95 a fechar no brief: guarda da entregue antes de gravar no pedido de relavra, vigia de prazo que some com pedido sem celula, e RED proprio da trava da fila
+- 17:49 DECISAO tecnica (PARADA 5, RAIAS 1): a parte A toca arquivo de quatro obras em voo (fechamento.py da RECALCULO, lastro.py da LASTRO-PARTE-2, escala/models.py da BO-[nome], chamados/models.py e signals.py da DESLIGADO); abre construtor depois do pouso delas e da E. travada por: pousos
+- 17:49 FECHADA: no ar em 763d2aefc (17:15); a fila do opus foi para A4-HISTORICO-FILA-DO-OPUS no BACKLOG
+- 17:49 colhido PAUTA-09-TERCEIRO-LADO sonda_b8/r.rc (17:49 rc=0): 761 vinculados, 169 com diferenca, 0 por dia sem celula; 134 so nas horas realizadas, 35 com dia ou minuto previsto; col155, col212 e col610 com o mes todo em folga na celula e 132 a 189 h pagas. A guarda de dia sem celula nao pega nenhum: nao se constroi
+- 17:49 DESPACHO PAUTA-09-TERCEIRO-LADO causa_b9: por que a celula da 09 virou folga -> Codex
+- 17:50 colhido EC141-JORNADA-42H-1012-1110 sonda_1712/r.rc (17:50 rc=0): so 1 pessoa medida; 267 fora do controle semanal e 315 excluidas por filtro do roteiro (folga trabalhada 65, feriado ou ausencia 65, contraprova 104, vinculo misto 67, incompleta 13, medida 1). O numero nao serve como impacto
+- 17:50 DESPACHO EC141-JORNADA-42H-1012-1110 sonda_1712b: roteiro que mede todos e rotula em vez de excluir -> Codex
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -12069,6 +12084,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 17:47:25 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:56929d2aef (53 car., na trilha privada)
 
 **17/12 17:35:14 disjuntor (NEGOU B3-MERGE)** -- agente principal -- Bash -- alvo sha1:bf496ed98c (892 car., na trilha privada)
 
