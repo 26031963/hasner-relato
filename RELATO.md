@@ -9195,6 +9195,10 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 15:49 PUXADA INTERVALO-PRE-ASSINALADO-CONTRATO -> Codex construtor c54 (177 vermelhos da c53: 78 de uma variavel sem valor, 99 a decidir pela regra)
 - 15:50 colhido O122-ETAPA-2 construtor_c7/r.rc (15:50 rc=0): a populacao se filtra uma vez pelo catalogo, 5 linhas na view e 3 testes; commit 6880590e9
 - 15:52 PUXA ESMERIL-DA-FABRICA -> SELOS-DE-HOST-VERMELHOS-NO-MAIN: as voltas das fatias 1 e 3b so rodam com a jaula da bateria curada; construtor n1 aberto 15:44
+- 15:54 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN construtor_n1/r.rc (15:53 rc=0): candidata e medicao viva em portas separadas, commit 1aaf55280; na copia os dois selos passam sem argumento (rc=0, 0 s e 1 s)
+- 15:54 a regua quase nao roda (ultimo carimbo 29/11): a medicao viva dos dois selos entra tambem no lancador de pouso, na raiz viva
+- 15:54 PUXADA SELOS-DE-HOST-VERMELHOS-NO-MAIN -> Codex construtor n2 (o atalho JA VERDE volta para antes do laco dos selos)
+- 15:55 colhido O317 construtor_b2/r.rc (15:55 rc=0): a REGEN publica a chave que lavrou e so ela perde o pedido repetido, 5 arquivos e 7 testes; commit cdf7ef1f1
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
