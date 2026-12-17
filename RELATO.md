@@ -8433,6 +8433,7 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 06:30 DECISAO TECNICA (PARADA 5): a parte de turnos.py deixa de esperar a PAR, que esta parada em lei; as duas funcoes (linhas 1882 e 2078) ficam fora dos trechos que a volta 21 altera. O saldo do verif_c4 (2 plantios so em memoria, sem produtor) fica na fila pela EMENDA-V3
 - 06:30 DESPACHO ORFAOS-DOS-CENSOS-DE-HOST: baixa das duas funcoes -> Codex construtor_p2 | detector ja pronto (4f7f70d50) sobre a main -> copia wt-orfaos-p2-0630
 - 06:33 colhido ORFAOS-DOS-CENSOS-DE-HOST construtor_p2/r.rc (06:32 rc=0): as duas funcoes sairam com lapide, 0 chamador de producao; produto e detector em dois commits, fim em c25db24ac; cadeia recorte, volta, verificador e inteira no ar
+- 06:35 colhido O122-ETAPA-2 inteira_c2/r.rc (06:33 rc=3): nao rodou, o verificador c2 achou 2 bloqueios procedentes (grupos abertos e busca por horario perdidos; falta clique em navegador); 4 itens de fila ao BACKLOG no marco; construtor c3 no Codex
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -11159,6 +11160,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 06:35:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:987f78e7a8 (4889 car., na trilha privada)
 
 **17/12 05:56:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b6c941a2d5 (691 car., na trilha privada)
 
