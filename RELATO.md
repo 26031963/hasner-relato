@@ -9242,6 +9242,15 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 16:29 colhido REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE verif_c4/r.rc (16:29 rc=3): nao abriu
 - 16:29 colhido REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE inteira_c4/r.rc (16:29 rc=3): nao abriu
 - 16:29 segue esperando o selo do inventario, que esta na decisao do laco da SELOS
+- 16:32 colhido PAUTA-09-TERCEIRO-LADO verif_b7/r.rc (16:31 rc=0): bloqueia 1, fila 5; grade que falha virava Pauta com devido None; construtor b8 no ar
+- 16:32 colhido PAUTA-09-TERCEIRO-LADO inteira_b7/r.rc (16:31 rc=3): nao abriu
+- 16:33 LACO n4 decidido pelo Codex: REDUZIR (0 colabs, 0 minutos de folha). A regua volta ao texto da main, os tres selos vao com --viva ao portao do deploy.sh e o do inventario exige o rc exato | contestavel
+- 16:33 colhido SELOS-DE-HOST-VERMELHOS-NO-MAIN laco_n4/r.rc (16:31 rc=0): reduzir; construtor n5 no ar e deploy.sh com o opus em copia propria
+- 16:33 colhido REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE construtor_c5/r.rc (16:32 rc=0): aviso no lugar do silencio; cadeia c5 no ar
+- 16:35 colhido INTERVALO-PRE-ASSINALADO-CONTRATO inteira_c54/r.rc (16:32 rc=3): recorte com 8.011 testes e 41 vermelhos (eram 177); volta, verif e inteira nao abriram. Nao e laco: os vermelhos caem
+- 16:35 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: a duracao cadastrada sai de um dia interrompido antes da pausa (150 min viram 90)? -> Codex leitura (lei viva, L-031, L-032 e art. 71), com a conta de jornadas por comp
+- 16:37 deploy.sh da n5 pronto na copia (opus): tres selos com --viva antes do migrate, 30 casos verdes, vermelho no deploy da main e tres mutantes caem (logs/SELOS-DE-HOST-VERMELHOS-NO-MAIN/deploy_n5/red.txt)
+- 16:37 colhido PAUTA-09-TERCEIRO-LADO construtor_b8/r.rc (16:37 rc=0): previsto sem resposta vira sem_devido; cadeia b8 no ar
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
