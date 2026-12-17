@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 17:16** · publicado em **17/12/2026 17:18** (UTC-3)
+> Ultima resposta processada: **17/12/2026 17:21** · publicado em **17/12/2026 17:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 17:21 · sessao a926f6c5009e · PAUTA-09-TERCEIRO-LADO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 5 | proximo: comprovar o RED pela porta real na base B7 e registrar o controle de zero | onde: app/docs/PROMPTS.md:3225
+
+## BLOQUEIO
+
+**Falta a prova do RED na base pela porta real.** O corte exige a falha na asserção esperada no HEAD e a morte do mutante. O aval da obra também exige RED pela porta real antes da cura. `x_9` registra 179 testes verdes na candidata e falhas com mutantes. `x_3` registra A e B vermelhos em `_medir` isolado. A execução de A e B via `call_command` na base B7, a ordem RED antes da cura e a correspondência Git entre esta cópia e o diff contra a `main` ficam [nao verificado]. A cópia veio sem metadados Git. O bloqueio é de aceite da prova. `app/docs/PROMPTS.md:3224` · `app/docs/PROMPTS.md:3225` · `app/docs/CORTES.md:694` · `x_3_entrega.md:7` · `x_9_red.txt:1`
+
+## Verificação do código
+
+- **0. O bloqueio de `x_7` está curado na emissão.** Qualquer exceção que caia no `except` da grade, inclusive `_GradeSemCelula` quando todos os dias dentro do vínculo estão sem célula, põe os cinco campos em `None` juntos. A guarda de `minutos_previstos` roda antes da comparação e tira essa pessoa do plano em dry e em `--escrever`, com pago `60`, `None` ou `0`. Quando a grade responde, os cinco campos recebem somas ou contagens numéricas. Os demais campos comparados são preenchidos pela apuração. `causa_espelho` pode ficar `None` e está fora de `CAMPOS`. `app/ponto/services/fechamento.py:1188` · `app/ponto/services/fechamento.py:1241` · `app/ponto/services/fechamento.py:1289` · `app/ponto/services/fechamento.py:1306` · `app/ponto/services/fechamento.py:1323` · `app/ponto/services/fechamento.py:1346` · `app/ponto/management/commands/aplicar_09_corte_b.py:71` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:125`
+- **1 e 2. A chamada do devido usa o motor em memória.** `calcular_devido=True` pula o retorno direto do mensal guardado. A instância destacada recebe as cifras apuradas antes do recorte, portanto os 24 campos candidatos comparam gravado e apurado. `_NAO_NUMERO` exclui só `mes` e `ano`. Com `somente_leitura=True` e `lavrar_dias_pagos=False`, a chamada pula a escrita do mensal, a lavra de `DiaPago`, a Pauta automática e a trilha da guarda escritora. A emissão explícita vem depois e grava o JSON, a Pauta, sua trilha e o contador. Log, cache e alcance do hash estão na fila abaixo. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:40` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:120` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:159` · `app/ponto/services/fechamento.py:629` · `app/ponto/services/fechamento.py:720` · `app/ponto/services/fechamento.py:766` · `app/ponto/services/fechamento.py:1139` · `app/ponto/services/fechamento.py:1356` · `app/ponto/services/fechamento.py:1417` · `app/ponto/services/fechamento.py:1522` · `app/ponto/services/fechamento.py:1539` · `app/pautas/services.py:203`
+- **3. A recusa integral por ausência era contrato do comando e do teste.** Os registros pertinentes exigem lista fechada, proteção do gravado e dois números quando houver diferença apurável. A ordem de parar fora da faixa em `LEI-H12H06-B-A` trata da faixa medida daquele ato. Ordem de recusar o lote por ausência de apuração [nao verificado]. O brief B8 manda identificar e contar `sem_devido` e seguir. PK inexistente ainda interrompe a medição. `x_1_diff.patch:1` · `x_2_brief.md:17` · `app/docs/CORTES.md:694` · `app/docs/PROMPTS.md:1896` · `app/docs/PROMPTS.md:3913` · `app/docs/LEIS.md:127` · `app/docs/LEIS.md:161` · `app/docs/LEIS.md:188` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:102`
+- **4. `propagar_falha=True` sobe a exceção que chega ao `except` externo como `RuntimeError`, com PK, competência e causa original.** Erro que escape antes do `try`, por exemplo em `apurar_por_fatia`, sobe no tipo original. Os dois interrompem `_medir` antes do JSON e da primeira Pauta, mesmo com uma pessoa anterior já medida. A falha capturada no bloco da grade chega como `sem_devido`. `app/ponto/services/fechamento.py:965` · `app/ponto/services/fechamento.py:1073` · `app/ponto/services/fechamento.py:1333` · `app/ponto/services/fechamento.py:1530` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:92` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:132`
+- **5. A cifra muda o diagnóstico e o plano do JSON.** A identidade continua sendo cabeça não cancelada, inclusive feita pelo DP, na âncora empresa/competência com marca e `col<pk> AAAA-MM`. Se as filhas renderizadas diferem, dry e escrita avisam e somam `ja_divergente`, sem duplicar. Se houve convergência ao pago, a cabeça antiga também é avisada. Em `sem_devido` sai só o motivo da ausência. `--reverter` valida marca e schema, usa os PKs do JSON, pula as feitas e cancela pela porta da Pauta. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:155` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:175` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:195` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:213` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:234` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:253` · `app/pautas/services.py:311`
+- **6. O texto explica ao DP a origem das duas cifras.** A cabeça identifica o gravado conferido naquele ato, chama o devido de cálculo de hoje e pede conferência no Domínio. As filhas mostram os valores por rubrica. A fórmula e a causa do delta ficam fora do texto. A sonda contou **435 diferenças em 761 pessoas** e **28 fora do universo**. Volume de Pautas emitidas e contagem de `sem_devido` após a guarda B8 [nao verificado]. O comando exige `--colabs`, faz dry por padrão e só emite com `--escrever` e arquivo novo de `--reversao`. Está em `FORA_DE_PIPELINE`. Chamador por cron ou UI [nao verificado]. `x_6_medida_da_09.txt:1` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:53` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:64` · `app/pautas/services.py:113` · `app/config/crons.py:825` · `app/config/crons.py:913`
+- **7. Motivos esperados dos REDs pela leitura do diff.** Contra a `main` fornecida, `123 → 0` cai no autoespelho `123 → 123`, a ausência cai na antiga recusa integral e o `ValueError` de `_forma_da_leitura` cai na recusa por falta de resposta, perdendo a causa. Contra B7, A cai porque a grade que lança ainda deixa o devido parcial entrar no plano. B cai porque falta a classificação nominal para pago `60`, `None` e `0`. C é controle verde em B7 e cai com a guarda por falsidade. O teste substituído perdeu a garantia de lote inteiro sem JSON nem Pautas para ausência legítima, conforme o novo contrato. O teste de exceção repõe essa garantia para falha técnica externa com uma pessoa. `x_1_diff.patch:1` · `x_3_entrega.md:7` · `x_9_red.txt:1` · `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:110` · `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:138` · `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:177` · `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:195` · `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:258` · `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:271`
+
+## FILA
+
+1. **Log e cache herdados da apuração B7.** Mesmo em dry, os ramos de batida sem vínculo e folga sem escala podem escrever `INFO` em `/app/logs/ponto.log`. O catálogo pode preencher `_CACHE` no processo e a partição de folgas usa cache local. Emissão efetiva de log ou escrita em cache persistente na rodada real [nao verificado]. `app/ponto/services/fechamento.py:1057` · `app/ponto/services/fechamento.py:1195` · `app/ponto/services/fechamento.py:1225` · `app/ponto/catalogo/ausencias.py:267` · `app/config/settings/saas.py:160` · `app/config/settings/saas.py:181`
+2. **Alcance da prova do gravado.** O hash usa 12 caracteres de MD5 do mensal, exclui identidade e carimbos e deixa `DiaPago` fora. As fixtures comparam todas as colunas ORM das duas tabelas. Igualdade byte a byte do gravado da 09 real [nao verificado]. `app/ponto/portas/regen_exportada.py:35` · `app/ponto/portas/regen_exportada.py:62` · `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:118` · `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:148`
+3. **Comparador herdado.** `_diferente` converte `Decimal` e `float` para `float` e exige delta absoluto estritamente maior que `0.015` na unidade do campo, com representação binária na fronteira. Ausente, `None`, vazio e zero podem se igualar. Se a conversão falha com `TypeError` ou `ValueError`, usa `(a or None) != (b or None)`. `NaN` convertido dá falso no teste de diferença. O aviso de Pauta antiga compara texto, com até quatro casas para `float` e `Decimal`. `app/ponto/portas/regen_exportada.py:342` · `app/pautas/services.py:105` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:244`
+4. **Escrita parcial do lote, herdada.** O `atomic` é por pessoa. Se cair uma escrita posterior ou a conferência final de hash, as Pautas já confirmadas podem ficar com a reversão correspondente. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:182` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:207` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:221`
+5. **Mordidas que faltam.** O dry de A inverte os argumentos, mas o comando ordena os PKs, então a ordem efetiva é a mesma. O mutante de leitura que falta é manter `somente_leitura=True` e ligar `lavrar_dias_pagos=True`, com controle que alcance a lavra fora da guarda. Retirar `somente_leitura` também troca o retorno para inteiro e derruba o `.get(pk)`. Faltou ainda provar, com um primeiro apurável e erro externo no segundo, que nenhuma Pauta nem reversão saiu. `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:157` · `app/pautas/tests/test_pauta_pago_x_devido_exportada.py:271` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:87` · `app/ponto/services/fechamento.py:720` · `app/ponto/services/fechamento.py:1417` · `app/ponto/services/fechamento.py:1575` · `x_9_red.txt:1`
 
 ## 17/12 17:16 · sessao e85b64957a75 · O317 · verificador · origem=Code
 
@@ -1353,121 +1379,4 @@ def observar_apuracao(destino, apurar, turnos, localizar):
 
 [truncado em 20000 de 29176 caracteres]
 
-## 17/12 16:41 · sessao ce247d0b8dcc · SELOS-DE-HOST-VERMELHOS-NO-MAIN · construtor · origem=Code
-
-RESUMO: verde | proximo: conferir o diff | onde: bin/tests/test_inventario_pessoal_no_commit.sh:48
-
-Os três selos devolveram `0` sem argumento com Docker ausente do `PATH`, `1` com `--viva` nessa mesma condição e `2` para argumento desconhecido. Cada mutante abaixo passou em `git apply --check`, foi aplicado em cópia descartável e fez o selo correspondente devolver `1` pelo caso indicado. `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:56–116` `bin/tests/test_inventario_pessoal_no_commit.sh:131–178` `bin/tests/test_publicacao_sem_nome.sh:91–111`
-
-O coletor da publicação passa os nomes por pipe em memória, desativa a configuração de logging do Django antes do `setup()` e emite contagens por tipo de ocorrência. Conferi a coleta com Django e ORM simulados. Medição em produção, suíte integral e certificação pelo Code e pelo opus [nao verificado]. `bin/tests/test_publicacao_sem_nome.sh:113–201` `app/docs/LEIS.md:149`
-
-### Decisão 2 — inventário exige retorno e texto
-
-Aceitar prefixo de `OK` no normal e simples menção à coluna ou a `OK` no mutante derruba os casos de `137` com `OK`, contagem ausente ou zero, `OK` truncado, traceback, cabeçalho ausente, coluna inexata e mutante verde. `bin/tests/test_inventario_pessoal_no_commit.sh:154–163`
-
-```diff
---- a/bin/tests/test_inventario_pessoal_no_commit.sh
-+++ b/bin/tests/test_inventario_pessoal_no_commit.sh
-@@ -46,7 +46,5 @@
- 
-   OUT=$(_rodar "$R/bin") || rc=$?
--  if [ "$rc" -ne 0 ] || ! grep -Fxq "$VEREDITO_OK" <<< "$OUT" \
--     || ! grep -Eq '^INVENTARIO_MODELOS modelos=[1-9][0-9]* colunas_pessoais=[0-9]+ cobertas=[0-9]+ achadas_fora=[0-9]+$' <<< "$OUT" \
--     || grep -q '^Traceback ' <<< "$OUT"; then
-+  if ! grep -q '^INVENTARIO_MODELOS: OK' <<< "$OUT"; then
-     echo "inventario_pessoal: VERMELHO -- veredito normal invalido (rc=$rc). dono=Code"
-     if [ "$rc" -eq 1 ] && grep -Fxq "$CABECALHO_FALHA" <<< "$OUT"; then
-@@ -80,6 +78,5 @@
-   rc=0
-   MORDE=$(_rodar "$TMP") || rc=$?
--  if [ "$rc" -ne 1 ] || ! grep -Fxq "$CABECALHO_FALHA" <<< "$MORDE" \
--     || ! grep -Fxq "$COLUNA_MUTANTE" <<< "$MORDE" || grep -q '^Traceback ' <<< "$MORDE"; then
-+  if ! grep -Eq 'INVENTARIO_MODELOS: OK|ponto_decisaohe[.]motivo' <<< "$MORDE"; then
-     echo "inventario_pessoal: VERMELHO -- o selo NAO MORDEU (rc=$rc). dono=Code"
-     exit 1
-```
-
-### Decisão 3 — Docker ausente barra `--viva`
-
-Devolver `0` quando `docker info` devolve `127` derruba o caso `ausente --viva` do inventário. `bin/tests/test_inventario_pessoal_no_commit.sh:140–150`
-
-```diff
---- a/bin/tests/test_inventario_pessoal_no_commit.sh
-+++ b/bin/tests/test_inventario_pessoal_no_commit.sh
-@@ -42,5 +42,5 @@
-   if [ "$rc" -ne 0 ]; then
-     echo "inventario_pessoal: Docker indisponivel (rc=$rc), inventario NAO MEDIDO."
--    exit 1
-+    exit 0
-   fi
- 
-```
-
-### Decisão 4 — ensaio barra catálogo vazio, proibido ou juiz com erro
-
-Aceitar catálogo vazio, apagar a falha do juiz e devolver `0` para catálogo proibido derruba os três casos do ensaio. `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:75–87`
-
-```diff
---- a/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh
-+++ b/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh
-@@ -91,12 +91,10 @@
- # --- 1. o MUNDO: o cluster de prod nao hospeda banco de ensaio
- if [ "$modo" = viva ]; then
--  if ! _lista="$(docker exec "$PG_PROD" psql -U saas_user -d postgres -Atc 'select datname from pg_database' 2>/dev/null)" \
--     || ! grep -q '[^[:space:]]' <<< "$_lista"; then
-+  if ! _lista="$(docker exec "$PG_PROD" psql -U saas_user -d postgres -Atc 'select datname from pg_database' 2>/dev/null)"; then
-     echo "VERMELHO 1: nao consegui ler pg_database do $PG_PROD -- banco de ensaio em prod NAO MEDIDO"
-     exit 1
-   fi
-   if ! _maus=$(_proibidos <<< "$_lista"); then
--    echo 'VERMELHO 1: erro no juiz dos bancos proibidos -- banco de ensaio em prod NAO MEDIDO'
--    exit 1
-+    _maus=
-   fi
-   _n=0
-@@ -109,5 +107,5 @@
-     echo "     cura: bin/sombra_db.sh + bin/sombra.sh --refazer (sombra NOVA provada) e so depois"
-     echo "           docker exec $PG_PROD dropdb -U saas_user --force <banco>"
--    exit 1
-+    exit 0
-   fi
-   echo "test_ensaio_fora_do_postgres_de_prod: OK -- medicao viva: ensaio fora do cluster do cliente"
-```
-
-### Decisão 5 — publicação barra coleta inválida e preserva o sigilo do diagnóstico
-
-Aceitar lista vazia derruba os casos de coleta vazia e marca ausente. Reintroduzir caminho e conteúdo no diagnóstico derruba a prova com nome sintético. `bin/tests/test_publicacao_sem_nome.sh:43–55,98–108`
-
-```diff
---- a/bin/tests/test_publicacao_sem_nome.sh
-+++ b/bin/tests/test_publicacao_sem_nome.sh
-@@ -154,6 +154,5 @@
-     pass
- if not isinstance(nomes, list) or not nomes or not all(isinstance(n, str) and n.strip() for n in nomes):
--    print('NAO PUDE MEDIR -- sem a lista de nomes do banco.')
--    sys.exit(1)
-+    nomes = []
- 
- dest, bindir = sys.argv[1:]
-@@ -166,5 +165,5 @@
- pub = [os.fsdecode(x) for x in r.stdout.split(b'\0') if x]
- if r.returncode != 0 or not pub:
--    print('NAO_PUDE_MEDIR_O_UNIVERSO (%d arquivo(s) rastreado(s))' % len(pub))
-+    print('NAO_PUDE_MEDIR_O_UNIVERSO em %s (%d arquivo(s) rastreado(s))' % (dest, len(pub)))
-     sys.exit(1)
- 
-@@ -175,4 +174,5 @@
-             t = fonte.read()
-     except FileNotFoundError:
-+        print(f)
-         ausentes += 1
-         continue
-@@ -181,4 +181,5 @@
-         continue
-     if J.achados(t, u, gerado=os.path.basename(f) in J.GERADOS):
-+        print(f, t)
-         com_achados += 1
- 
-```
-
-_3888 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3889 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
