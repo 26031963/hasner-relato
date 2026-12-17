@@ -8386,6 +8386,8 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 05:36 colhido PREVISTO-ZERADO-SEM-GUARDA construtor_c8/r.rc (05:34 rc=0): diff conferido, dentro dos 4 arquivos; commit c8 7bbf48648, 12 mutantes; cadeia recorte, volta, verificador e inteira armada
 - 05:36 colhido FILA-LIVRE le_1712o/r.rc (05:28 rc=0): 16 medidas lidas; 13 sao de obra que ja tem dono (RAIZ-DA-DISPUTA, FOLHA-ONLINE, E1, O261); abrem por conta propria so ORIGEM-DISPUTA-ANCORA (251 batidas, 18 pessoas) e o aviso de tela da WIZARD-FASE (83 pessoas-dias)
 - 05:36 DESPACHO FILA-LIVRE: censo e decisoes das duas obras pequenas -> Codex leitura (le_1712r)
+- 05:40 colhido FILA-LIVRE sondas_1712f/r.rc (05:31 rc=0): 15 linhas medidas; nenhuma obra nova: PORTA-DO-ADMIN espera lei, GESTAO-HE espera PAR, OUTBOX e da O-OUTBOX, E2 vai a lista do DP; O311 sem prova na sombra (canal mascarado); as demais deram 0 ou 1 pessoa
+- 05:40 colhido UI-SETAS-CLASSE volta_s2/r.rc (05:39 rc=0): recorte com 0 mutante vivo e volta do meio verdes; verificador aberto
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
