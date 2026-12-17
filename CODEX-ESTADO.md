@@ -1,7 +1,218 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 08:44** · publicado em **17/12/2026 08:45** (UTC-3)
+> Ultima resposta processada: **17/12/2026 08:50** · publicado em **17/12/2026 08:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 08:50 · sessao efc7a144c82b · O122-ETAPA-2 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 5 | proximo: corrigir a busca textual e testar o clique antes do settle | onde: app/escala/views.py:146
+
+## BLOQUEIO
+
+1. **Uma raiz cadastrável pode derrubar a busca textual inteira.** Uma escala semanal raiz, com início e fim distintos e `dias_trabalho_semana='7'`, passa pela validação de preenchimento. Ao montar o nome canônico, `_fmt_dias` usa `7` como índice numa lista de sete dias e lança `IndexError`. A c3 passou a chamar esse método para **todo** o catálogo em qualquer `q` textual, inclusive se a raiz estiver sem uso ou fora do recorte. O rótulo da raiz já tratava essa exceção e mostrava o nome cadastrado. No JSON, a mesma falha alcança a busca quando o tipo defeituoso entra no recorte, mesmo que o `tid` pedido seja de outra escala. O teste que falta deve cadastrar essa raiz pela via normal e conferir que uma busca textual ainda entrega o resultado de outra escala. Presença desse cadastro em produção [nao verificado]. `app/escala/models.py:410` · `app/escala/models.py:426` · `app/escala/models.py:433` · `app/escala/models.py:470` · `app/escala/models.py:837` · `app/escala/models.py:926` · `app/escala/views.py:95` · `app/escala/views.py:136` · `app/escala/views.py:146` · `app/escala/views.py:271` · `app/core/templatetags/hasner_filters.py:79`.
+
+2. **O m01 tem efeito observável. Falta testar o contador da raiz antes de o HTMX instalar o novo handler.** O `innerHTML` insere o novo link, dispara `htmx:afterSwap` e só processa os novos controles no *settle*, com atraso padrão de 20 ms. Nesse intervalo, um clique no contador novo chega ao listener de `#tipos-resultado` com `defaultPrevented=false`. A condição atual reconhece o link e preserva a memória. Com o m01, se a raiz A estiver aberta e guardada, o clique remove A de `escala-plano-abertos`. Isso muda o que uma carga posterior sem destaque reabre. A sonda atual só clica de novo depois de `htmx:afterSettle`. O teste que falta deve abrir e guardar A, trocar o fragmento pelo contador da filha e clicar no **novo** contador de A em `htmx:afterSwap`. A sonda pode impedir a navegação no `document`, depois da delegação, e conferir que A continua aberta e guardada. Execução desse cenário em Chromium [nao verificado]. `x_8_mutante_m01.txt:7` · `app/core/tests/vendor/htmx-1.9.10.min.js:1` · `app/templates/escala/_tipos_resultado.html:23` · `app/templates/escala/tipos_lista.html:99` · `app/templates/escala/tipos_lista.html:108` · `app/escala/tests/test_o122_etapa2_clique.py:69` · `app/escala/tests/test_o122_etapa2_clique.py:77`.
+
+## FILA
+
+1. **L2 e L4 na lixeira e nos controles de escrita.** A oferta da lixeira usa dois `Exists`, além de `editavel`. A porta verifica editabilidade, raiz, vínculos ativos, histórico e filhas separadamente. A exigência de `editar_escalas` fica na porta, então quem só tem leitura ainda pode ver controles de escrita. O lápis da filha de sistema também continua visível e recebe 400. É a pendência 1 do laudo c2. `app/docs/LEIS-UI.md:23` · `app/docs/LEIS-UI.md:39` · `app/escala/views.py:188` · `app/escala/views.py:300` · `app/escala/views_wizard.py:63` · `app/templates/escala/_tipos_resultado.html:37` · `app/templates/escala/_tipos_resultado.html:49`.
+2. **Sem JS, `+` fica inerte e a lixeira vai direto ao GET de exclusão.** A confirmação depende de `hxConfirm`. A lixeira é da linha da filha, fora de `summary`. É a pendência 2 do laudo c2, herdada da base. `x_7_laudo_c2.md:12` · `app/templates/escala/_tipos_resultado.html:27` · `app/templates/escala/_tipos_resultado.html:50` · `app/escala/views.py:300` · `app/escala/services/cadastro_tipo.py:415`.
+3. **L7 e L10.** A legenda continua embutida e a linha da filha ainda usa emoji para lua, cópia e exclusão. O `hxConfirm` chama o diálogo da casa e atende L8. Latência acima de um segundo para julgar L5 [nao verificado]. É a pendência 3 do laudo c2. `app/docs/LEIS-UI.md:56` · `app/docs/LEIS-UI.md:77` · `app/docs/LEIS-UI.md:87` · `app/docs/LEIS-UI.md:120` · `app/templates/escala/_tipos_resultado.html:42` · `app/templates/escala/_tipos_resultado.html:48` · `app/templates/escala/_tipos_resultado.html:64` · `app/templates/core/_dialogo.html:223`.
+4. **Relógio legado do desvínculo.** A porta ainda usa `datetime.date.today()`. Lista, fragmento e JSON passam a data local lida na borda à mesma juíza. É a pendência 4 do laudo c2. `app/escala/views.py:185` · `app/escala/views.py:271` · `app/escala/views.py:415`.
+5. **Falta prender o custo do JSON com `q` textual.** O teste de orçamento roda sem `q`, e a prova de nome canônico tem um único tipo vinculado. Remover só `prefetch_related_objects` preservaria o resultado funcional e permitiria uma consulta por tipo personalizado. Falta medir o JSON textual com vários tipos personalizados, com teto de uma consulta adicional de blocos. Sobrevivência desse mutante em execução [nao verificado]. `app/escala/views.py:136` · `app/escala/models.py:449` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:236` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:322`.
+
+## Conferência da tela
+
+| Ponto | Veredito |
+|---|---|
+| **Quem produz e quem lê** | `_pessoas_por_tipo` agrupa em memória. A lista deriva `uso` com `len` e entrega os mesmos grupos ao painel. O fragmento passa pela mesma view e o JSON reaplica o carregador e conta as linhas que serializa. Árvore, contadores e painel consomem esses resultados. A única escrita de estado da tela é no `localStorage`. A exclusão efetiva chama `excluir_tipo` e grava pelo `delete()`. Sobram os dois `COUNT`s cadastrais da porta de exclusão e a consulta do quadro de intervalos do DP, que lê tipos com vínculo vigente. O contador diário tem uma fonte, conforme L1. `app/escala/views.py:153` · `app/escala/views.py:188` · `app/escala/views.py:229` · `app/escala/views.py:255` · `app/escala/views.py:269` · `app/escala/views.py:311` · `app/templates/escala/_tipos_resultado.html:23` · `app/templates/escala/_tipos_resultado.html:76` · `app/templates/escala/tipos_lista.html:115` · `app/escala/services/cadastro_tipo.py:415`. |
+| **Universo** | Entra uma pessoa por vínculo decidido, inclusive afastado ou desligado se a juíza ainda lhe der um vínculo no dia. O desligamento fecha os vínculos já começados na data da demissão, e o fim é inclusivo. Um vínculo futuro que ainda existir no cadastro continua sujeito à data de início, mesmo se a pessoa estiver desligada. Sem vínculo decidido, a pessoa fica fora. Com dois, a geradora da célula prevalece dentro da vigência. Sem geradora, vence o maior par `(ativa, data_inicio)` entre os candidatos. Geradora futura, encerrada antes do dia ou de outra pessoa resulta em `None`, sem escolha substituta. Uma geradora inativa sem fim ainda pode valer quando a célula a nomeia, pela regra já existente da juíza. `app/escala/views.py:114` · `app/escala/alimentacao.py:150` · `app/escala/alimentacao.py:213` · `app/escala/alimentacao.py:281` · `app/colaboradores/services/desligamento.py:185` · `app/colaboradores/services/vinculo.py:853` · `app/escala/tests/test_o142_morto_sem_fim_nao_e_dono.py:151`. |
+| **Praça, posto e `q`** | Praça **E** posto vêm do vínculo já decidido, antes de `q`. Um posto inexistente ou malformado zera o recorte e aparece no chip pelo valor recebido. Vazio ou `todos` desliga esse campo. `q` só de espaços é descartado. A busca textual usa substring em maiúsculas, preserva acentos e trata aspas literalmente. Casa nome **OU** CPF **OU** texto da escala. O JS antigo removia acentos e aceitava termos separados. A regra horária voltou com `q` de um ou dois dígitos ASCII até 23, só pela faixa do início. Escala com zero pode ser destacada por `q` enquanto “Só em uso” estiver desligado. O campo tem um caminho comum às três leituras, com a exceção horária especificada no pedido c3. `app/core/filtro.py:68` · `app/core/filtro.py:181` · `app/core/filtro.py:200` · `app/core/filtro.py:244` · `app/escala/views.py:95` · `app/escala/views.py:124` · `app/escala/views.py:162` · `app/static/js/hasner-filter.js:4` · `app/static/js/hasner-filter.js:36` · `x_2_brief.md:15`. |
+| **Partial compartilhado** | Usam `_filtro_campos.html`, via `_filtro_universal.html`, o Plano, o drawer do Holerite e o Retrato da Folha. Só o Plano envia as chaves novas. Nos outros dois, pela inspeção, continuam a faixa, o seletor Escala e os rótulos padrão. Comparação renderizada byte a byte [nao verificado]. `app/templates/core/_filtro_universal.html:22` · `app/templates/core/_filtro_campos.html:56` · `app/templates/core/_filtro_campos.html:91` · `app/templates/core/_filtro_campos.html:101` · `app/templates/escala/tipos_lista.html:71` · `app/escala/views.py:221` · `app/templates/holerite/_drawer_celula.html:49` · `app/holerite/views.py:457` · `app/templates/folha/retrato_folha.html:50` · `app/folha/views_retrato.py:298`. |
+| **JS e IDs removidos** | A busca na cópia não encontrou leitor executável das funções e IDs retirados no wizard, em static, nos testes ou em outra casca. Os selos antigos seguem lendo `form-raiz-*` e `filho-row-*`, ambos presentes. O clique genérico na linha e a busca dentro do grupo saíram. O `q` único alcança as filhas de todos os grupos. A memória voltou com a chave antiga, a busca por faixa voltou e o texto inclui dias e horários do nome canônico. `app/templates/escala/tipos_lista.html:70` (base no diff) · `app/escala/tests/test_o74_pilula_le_desenho.py:27` · `app/escala/tests/test_ui_editar_raiz.py:30` · `app/templates/escala/_tipos_resultado.html:31` · `app/templates/escala/tipos_lista.html:89` · `app/escala/views.py:95` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:1`. |
+| **Permissão e dados** | Sem `ver_escalas`, para usuário autenticado, lista e JSON comum retornam 302 e o fragmento retorna 204 com aviso. A rota existe na casca de UI e fica fora da casca core. O JSON acrescenta **o posto do vínculo**. O painel HTML entrega ID, nome, matrícula, empresa e posto. O CPF cadastrado serve à busca, sem campo próprio na saída. O CPF digitado em `q` pode voltar no input, no chip e nas URLs dos contadores. `app/escala/views.py:181` · `app/escala/views.py:267` · `app/core/respostas.py:159` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:344` · `app/templates/escala/_tipos_resultado.html:81` · `app/templates/core/_filtro_ativos.html:14` · `app/templates/core/_filtro_campos.html:106` · `app/templates/escala/_tipos_resultado.html:23`. |
+| **Custo e ciclo** | Até **7 consultas de dados** na lista ou fragmento, **8** na lista DP e **5** no JSON sem busca textual. São uma de colaboradores, até três da juíza, uma de postos, mais tipos e blocos na lista e tipos vigentes no DP. `q` textual acrescenta **0** à lista, ao fragmento e ao DP, e **0 ou 1** ao JSON, conforme haja personalizado no recorte. A busca horária acrescenta **0**. Mesmo o JSON de um único tipo carrega a frota inteira. A memória cresce com colaboradores, células do dia, vínculos e postos, além dos tipos, blocos e textos materializados. Pico em bytes e custo medido na frota inteira [nao verificado]. Um ciclo de `template_pai` fica fora da travessia iniciada em raízes com pai nulo. Seus tipos podem sumir da árvore e ainda entrar no total. `app/escala/views.py:114` · `app/escala/views.py:136` · `app/escala/views.py:162` · `app/escala/views.py:188` · `app/escala/views.py:225` · `app/escala/views.py:255` · `app/escala/alimentacao.py:150` · `app/escala/alimentacao.py:362`. |
+
+### Cada ação dentro de `summary`
+
+| Controle | Comportamento e efeito do m01 |
+|---|---|
+| **Lápis** | O `onclick` interrompe a propagação e abre o drawer. O HTMX pede a edição para `#wiz-drawer-body`. Sem JS, o `href` navega ao wizard inteiro. O clique fica fora do alcance do m01. `app/templates/escala/_tipos_resultado.html:20` · `app/templates/escala/tipos_lista.html:147` · `app/escala/views_wizard.py:88`. |
+| **Contador da raiz** | Com HTMX instalado, o handler cancela a navegação antes da delegação, e a troca repõe os estados abertos **e fechados**. Sem JS, o `href` carrega a página com o painel, e `details` continua nativo. Com o JS da página ativo e o novo link ainda sem o handler do HTMX, vale o bloqueio 2. O zero é texto e pode participar do clique normal do `summary`. `app/templates/escala/_tipos_resultado.html:23` · `app/templates/escala/_tipos_resultado.html:26` · `app/templates/escala/tipos_lista.html:119` · `app/core/tests/vendor/htmx-1.9.10.min.js:1`. |
+| **`+`** | O `onclick` interrompe a propagação e abre o drawer. O HTMX pede o wizard com `pai`. Sem JS, fica inerte. O clique fica fora do alcance do m01. A lixeira, a cópia e os controles da filha estão depois do fechamento de `summary`. O rótulo da escala gera texto, `div` e `span`. `app/templates/escala/_tipos_resultado.html:27` · `app/templates/escala/_tipos_resultado.html:30` · `app/templates/escala/_tipos_resultado.html:37` · `app/templates/escala/_tipos_resultado.html:48` · `app/escala/views_wizard.py:71` · `app/core/templatetags/hasner_filters.py:85` · `app/core/templatetags/hasner_filters.py:161`. |
+
+### Selos e passagem da c2 para a c4
+
+- **Bloqueio 1 da c2:** a memória e o recorte por faixa voltaram. Filtro novo abre guardados e destacados, e a troca de painel conserva também o grupo destacado que a pessoa fechou. A busca interna ficou fora por decisão expressa. A busca pelo rótulo canônico voltou com o defeito do bloqueio 1 acima. **Bloqueio 2 da c2:** agora há Chromium com HTML real das views e swap pelo HTMX. Cobre clique da filha e da raiz, estado fechado, recarga, filtro e painel ausente sem clique. A lacuna do m01 é mais estreita e está descrita acima. `x_2_brief.md:13` · `x_2_brief.md:17` · `app/templates/escala/tipos_lista.html:99` · `app/templates/escala/tipos_lista.html:119` · `app/escala/tests/test_o122_etapa2_clique.py:49` · `app/escala/tests/test_o122_etapa2_clique.py:176`.
+- **O que os mutantes demonstram.** O anexo relata 3.324 testes verdes na candidata. Nos 23 da bateria, m02–m04 caem nas provas de fechado, recarga e filtro. m05 cai na prova de painel ausente sem clique. m06–m08 atingem início em vez de fim, faixa em vez de hora exata e ausência de busca textual em `q` horário. m09 cai no dia e horário canônicos. m10 cai com praça e posto incompatíveis. m11 e m12 caem na virada local das 23h30, respectivamente na lista e no JSON. Os casos e asserts correspondem a essas regras por leitura. O anexo traz nomes de testes e resultados truncados. O assert exato que falhou em cada execução [nao verificado]. `x_5_red.txt:1` · `x_5_red.txt:4` · `x_5_red.txt:10` · `x_5_red.txt:17` · `x_5_red.txt:27` · `app/escala/tests/test_o122_etapa2_clique.py:183` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:186` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:236` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:253` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:263`.
+- **Demais testes novos do diff.** Os asserts distinguem vigência e geradora, recorte idêntico nas três leituras, retenção de raiz com uso direto ou de filha, busca por pessoa, busca por tipo sem uso, referências da lixeira e crescimento das consultas sem `q`. O selo de permissão também exige que a rota autorizada devolva o fragmento. O selo de URL prova o GET do contador e o painel devolvido, e o smoke prova o gesto. Os RED da c2 são relatados no laudo anterior. Falha isolada de cada teste contra a base, pelo assert esperado [nao verificado]. `app/escala/tests/test_escala_roster.py:49` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:98` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:128` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:151` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:170` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:275` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:292` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:344` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:362`.
+- **Classes de reprovação.** A leitura diária passa por uma só juíza, com o relógio na borda. O uso tem uma derivação e o filtro mantém o aplicador da casa, com a interpretação horária decidida no pedido c3. A duplicação da elegibilidade da lixeira fica na fila. O selo do m01 ainda precisa morder no intervalo descrito. `app/escala/alimentacao.py:362` · `app/escala/views.py:129` · `app/escala/views.py:185` · `app/escala/views.py:194` · `app/escala/views.py:271` · `app/escala/views.py:311` · `x_2_brief.md:15` · `x_5_red.txt:2`.
+
+A sonda da sombra informa **5 pessoas e 5 tipos com contagem alterada**. Identidades, direção, causa de cada delta e medida de memória ou SQL em produção [nao verificado]. `x_4_medida.txt:3`.
+
+A verificação ficou em leitura, sem alterações nem execução da suíte. A cópia veio sem `.git`, e o anexo de delta compara c2 a c4. HEAD e a afirmação de que só dois testes mudaram entre c3 e c4 [nao verificado]. Na leitura, usei uma janela de 147 linhas em `views.py`, acima do limite pedido. `x_6_delta_c4.txt:1` · `app/escala/views.py:181`.
+
+## 17/12 08:46 · sessao eea7f846a8c5 · HJ-071 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar a suíte e os mutantes | onde: app/ponto/services/espelho.py:333
+
+A correção dos bloqueios 1, 2 e 3 está na cópia. Uma função formata o par completo da declaração no dia inicial. O montador publica o período da ausência eleita para cobrança em `periodo_ausencia_cracha` e o período da cobertura de folha que deu a palavra em `periodo_ausencia_palavra`. Sem resposta da A2, os dois ficam vazios. [dia_decidido.py](/home/ronald/wt-codex-hj-071-083855/app/ponto/services/dia_decidido.py:439), [espelho.py](/home/ronald/wt-codex-hj-071-083855/app/ponto/services/espelho.py:322)
+
+O HTML lê o primeiro campo. O PDF lê o segundo e encaixa o horário junto à palavra depois de aplicar o corte de 120 caracteres ao texto anterior. A busca na cópia encontrou esses dois leitores de produção e as asserções do teste de A2. Os dois retornos da API continuam lendo `palavra_dia`. [espelho.html](/home/ronald/wt-codex-hj-071-083855/app/templates/ponto/espelho.html:207), [pdf_espelho.py](/home/ronald/wt-codex-hj-071-083855/app/relatorios/pdf_espelho.py:665), [teste A2](/home/ronald/wt-codex-hj-071-083855/app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:207), [views.py](/home/ronald/wt-codex-hj-071-083855/app/api/views.py:1500), [views.py](/home/ronald/wt-codex-hj-071-083855/app/api/views.py:1565) [nao verificado]
+
+Verifiquei a sintaxe Python, a aplicação dos patches com `git apply --check` e os sete mutantes da c2 em memória nos trechos de montagem e formatação. A execução integrada das duas cascas HTML, dos PDFs e dos REDs fica **[nao verificado]** porque os testes integrados usam banco. O teste de HE injeta os dois avisos na entrada do renderizador. O teste de meia-noite usa uma subclasse de `time` com valor booleano falso na leitura da fixture para distinguir o mutante, já que `time(0)` é verdadeiro no Python disponível. [teste de HE](/home/ronald/wt-codex-hj-071-083855/app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:152), [teste de meia-noite](/home/ronald/wt-codex-hj-071-083855/app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:178) [nao verificado]
+
+### Patches dos mutantes
+
+**1. PDF lê a ausência do crachá.** O RED esperado é o PDF perder `09:05-10:20` quando o atestado pendente vence no crachá. [teste de sobreposição](/home/ronald/wt-codex-hj-071-083855/app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:120) [nao verificado]
+
+```diff
+--- a/app/relatorios/pdf_espelho.py
++++ b/app/relatorios/pdf_espelho.py
+@@ -666,3 +666,3 @@
+         # O periodo acompanha a palavra de cobertura, que so a ausencia aprovada gera.
+-        periodo = dia.get('periodo_ausencia_palavra')
++        periodo = dia.get('periodo_ausencia_cracha')
+         if palavra and periodo:
+```
+
+**2. Horário em todos os dias.** O segundo dia repetiria `23:00-07:00` nas duas cascas e no PDF. [teste da noturna ampliada](/home/ronald/wt-codex-hj-071-083855/app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:134) [nao verificado]
+
+```diff
+--- a/app/ponto/services/dia_decidido.py
++++ b/app/ponto/services/dia_decidido.py
+@@ -440,3 +440,3 @@
+     """Formata o par de horas da declaração no dia inicial do período."""
+-    if ausencia is None or ausencia.tipo != 'declaracao' or dia != ausencia.data:
++    if ausencia is None or ausencia.tipo != 'declaracao':
+         return ''
+```
+
+**3. Horário dentro do corte.** O segundo aviso de HE perderia o trecho `37 min depois` que aparecia sem o horário. [teste do corte](/home/ronald/wt-codex-hj-071-083855/app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:152) [nao verificado]
+
+```diff
+--- a/app/relatorios/pdf_espelho.py
++++ b/app/relatorios/pdf_espelho.py
+@@ -664,3 +664,3 @@
+         obs_parts.extend(_observacoes_dos_turnos(dia['turnos'], dia['entradas_turno_aberto'], entradas_espurias))
+-        obs_str = ' | '.join(obs_parts)[:120]
++        obs_str = ' | '.join(obs_parts)
+         # O periodo acompanha a palavra de cobertura, que so a ausencia aprovada gera.
+@@ -671,2 +671,3 @@
+ 
++        obs_str = obs_str[:120]
+         rows.append([
+```
+
+**4. Teste de verdade no lugar de `is not None`.** As duas linhas com uma ponta à meia-noite perderiam o par. [teste de meia-noite](/home/ronald/wt-codex-hj-071-083855/app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:178) [nao verificado]
+
+```diff
+--- a/app/ponto/services/dia_decidido.py
++++ b/app/ponto/services/dia_decidido.py
+@@ -442,3 +442,3 @@
+         return ''
+-    if ausencia.hora_ini is not None and ausencia.hora_fim is not None:
++    if ausencia.hora_ini and ausencia.hora_fim:
+         return f'{ausencia.hora_ini:%H:%M}-{ausencia.hora_fim:%H:%M}'
+```
+
+**5. Só início.** O crachá e o PDF exibiriam `11:16`. [asserções da c1](/home/ronald/wt-codex-hj-071-083855/app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:95)
+
+```diff
+--- a/app/ponto/services/dia_decidido.py
++++ b/app/ponto/services/dia_decidido.py
+@@ -444,2 +444,4 @@
+         return f'{ausencia.hora_ini:%H:%M}-{ausencia.hora_fim:%H:%M}'
++    if ausencia.hora_ini is not None:
++        return f'{ausencia.hora_ini:%H:%M}'
+     return ''
+```
+
+**6. Só fim.** O crachá e o PDF exibiriam `12:27`. [asserções da c1](/home/ronald/wt-codex-hj-071-083855/app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:107)
+
+```diff
+--- a/app/ponto/services/dia_decidido.py
++++ b/app/ponto/services/dia_decidido.py
+@@ -444,2 +444,4 @@
+         return f'{ausencia.hora_ini:%H:%M}-{ausencia.hora_fim:%H:%M}'
++    if ausencia.hora_fim is not None:
++        return f'{ausencia.hora_fim:%H:%M}'
+     return ''
+```
+
+**7. Horário sem resposta da A2.** Os campos receberiam `09:00-10:00` num dia que deve ficar sem os dois períodos. [teste de A2](/home/ronald/wt-codex-hj-071-083855/app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:207) [nao verificado]
+
+```diff
+--- a/app/ponto/services/espelho.py
++++ b/app/ponto/services/espelho.py
+@@ -342,2 +342,5 @@
+             _d['classe_dia'] = icone_da_classe(_r['veredito'])
++        else:
++            _d['periodo_ausencia_cracha'] = periodo_da_declaracao_no_dia(_d.get('ausencia'), _d['data'])
++            _d['periodo_ausencia_palavra'] = periodo_da_declaracao_no_dia(_cob, _d['data'])
+         if limpar:
+```
+
+**8. Retirada da exibição da c1.** O crachá perderia os pares das declarações eleitas, inclusive o da pendente. O PDF perderia os pares das aprovadas. [testes da c1](/home/ronald/wt-codex-hj-071-083855/app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:95) [nao verificado]
+
+```diff
+--- a/app/templates/ponto/espelho.html
++++ b/app/templates/ponto/espelho.html
+@@ -207 +206,0 @@
+-          {% if dia.periodo_ausencia_cracha %} · {{ dia.periodo_ausencia_cracha }}{% endif %}
+--- a/app/relatorios/pdf_espelho.py
++++ b/app/relatorios/pdf_espelho.py
+@@ -668 +668 @@
+-        if palavra and periodo:
++        if False:
+```
+
+**9. Qualquer tipo ganha horário.** O atestado aprovado passaria a exibir `13:10-14:25` no crachá e no PDF. [fixture e asserções da c1](/home/ronald/wt-codex-hj-071-083855/app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:43), [asserções da c1](/home/ronald/wt-codex-hj-071-083855/app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:95)
+
+```diff
+--- a/app/ponto/services/dia_decidido.py
++++ b/app/ponto/services/dia_decidido.py
+@@ -441 +441 @@
+-    if ausencia is None or ausencia.tipo != 'declaracao' or dia != ausencia.data:
++    if ausencia is None or dia != ausencia.data:
+```
+
+## 17/12 08:46 · sessao b24589626115 · PAR-PELO-TURNO · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar a conferência e despachar um único construtor em cópia | onde: app/docs/RELATO.md:5
+
+O V2 cabe na opção (a) registrada no topo. As decisões **2, REGEN, e 6, APROVAÇÃO, são reposições de garantias quebradas pelo corte da 21**. A primeira corrige a composição que a retirada do veto tornou alcançável. A segunda recupera a separação entre carimbar a aprovação e escrever cifras. O critério «recorte sem falha nova contra a volta 20» cobre as duas, dentro dos limites abaixo. `x_aval.txt:1` · `x_causa_v6_21.md:15` · `x_causa_v6_21.md:61` · `app/docs/RELATO.md:5`
+
+### Conferência do aval
+
+- **A regra de conferência está correta no V2.** A divergência decidida pela lei escrita se corrige e se registra. Lacuna real ou ampliação sobe ao chat. A opção (a), os três sítios do motor e os quatro trabalhos encaminhados aos respectivos donos conferem com os registros. `x_aval.txt:1` · `x_aval.txt:2` · `CLAUDE.md:219` · `app/docs/PROMPTS.md:3719` · `app/docs/PROMPTS.md:3938` · `app/docs/BACKLOG.md:1288` · `app/docs/BACKLOG.md:1398` · `app/docs/BACKLOG.md:2128` · `app/docs/BACKLOG.md:3332`
+- **Corrigir a remissão na cópia de `RELATO:6` para `app/docs/RELATO.md:5`.** A linha 5 contém a pergunta e a opção (a). A linha 6 contém um aviso. A numeração no momento do aval e a identidade entre a base declarada no brief e a árvore da volta 21 ficam [nao verificado]. Para navegar nesta cópia, o K6 está em `app/folha/export.py:668`, a aprovação em `app/ponto/services/fechamento.py:1602` e a escrita de `NOVO` em `app/folha/management/commands/regerar_txt_dominio.py:104`. `x_aval.txt:1` · `x_recorte.md:5` · `x_recorte.md:12` · `x_recorte.md:18` · `x_recorte.md:20` · `app/docs/RELATO.md:5` · `app/docs/RELATO.md:6`
+
+### Limite literal
+
+O aval reabre **um construtor, para a volta 22**, para repor as provas do mensal, da diária oficial `motor`, do indicador C9 e dos PKs e dias donos. No TXT, autoriza recuperar a escolha do anterior pelo K6, a barreira de formato e a publicação pós-commit com substituição atômica. O pronto da volta é o recorte sem falha nova frente à 20, com os mutantes mortos. A fila independente segue. `x_aval.txt:1` · `x_aval.txt:2` · `CLAUDE.md:187` [nao verificado]
+
+Sai do limite abrir outra volta com esse aval, ampliar a regra, escrever no motor fora dos três sítios da lista ou regravar o gravado de competência exportada ou paga no pouso. O brief é mais estreito e manda **zero linha no motor**. Também saem do mandato a HE do `oraculo`, a cobrança do stdout, a certificação semântica do TXT e o backfill com sua reversão. Passar direto do recorte ao pouso pula os portões vivos. `x_aval.txt:1` · `x_recorte.md:33` · `app/docs/PROMPTS.md:3938` · `CLAUDE.md:159` · `.claude/skills/cura-e-selos/SKILL.md:50`
+
+### Decisões do construtor
+
+| Decisão | Cabe no aval? |
+|---|---|
+| **1. C9 e plano B** | **Sim.** Preserva mensal, diária `motor`, indicador e snapshot antes e depois do SIM, além dos PKs e dias donos. Saem as cobranças do `oraculo` e do stdout. O diagnóstico atribui o `9/2/3` à diária `oraculo`. A execução do SIM e do snapshot naquele teste fica [nao verificado]. `x_recorte.md:22` · `x_causa_v6_21.md:11` · `x_causa_v6_21.md:44` · `app/docs/PROMPTS.md:3619` |
+| **2. REGEN** | **Sim, reposição.** A 21 retirou o veto antecipado conforme a L-113. Com isso, ficou alcançável a combinação de agendamento pela célula e lavra nominal pela REGEN. A cópia confirma que a REGEN descarta o retorno e segue para retrato e trilha. A correção é manter a competência nominal e o alcance já existente, reunir os dias com `apos_julgar`, chamar o escritor uma vez por competência e recusar falha, veto ou ausência de lavra antes de devolver sucesso. Signatário de TI na fixture, diária e ajuste `motor`, Pauta e TXT anterior intacto provam esse caminho. Restaurar o veto genérico da 11 contrariaria a L-113. A exceção específica da REGEN e a dupla escrita efetiva ficam [nao verificado]. `x_recorte.md:23` · `x_causa_v6_21.md:17` · `x_causa_v6_21.md:19` · `x_causa_v6_21.md:21` · `app/docs/LEIS.md:161` · `app/docs/RELATO.md:8217` · `app/ponto/portas/celula.py:563` · `app/ponto/portas/regen_exportada.py:274` · `app/ponto/services/fechamento.py:1531` |
+| **3. Escolha do TXT** | **Sim.** Voltar a `competencia_entregue(..., registro=True)`. Na cópia, a seleção própria pode escolher o último revogado sem substituta, para o qual o K6 devolve `None`. `x_recorte.md:24` · `app/docs/CORTES.md:434` · `app/folha/management/commands/regerar_txt_dominio.py:74` · `app/folha/export.py:703` |
+| **4. Publicação do TXT** | **Sim.** Publicar depois do commit, garantir a pasta no callback e usar temporário no mesmo diretório com `replace`. A falha fornecida é da fase de sucesso, quando a pasta desaparece antes do callback. `x_recorte.md:25` · `x_causa_v6_21.md:40` · `app/folha/management/commands/regerar_txt_dominio.py:104` |
+| **5. Registro do TXT** | **Sim, com a barreira de formato inteira da 20.** A validação já usada deve barrar o POST antes da autoaprovação e barrar formato inválido também no registro direto pelo caminho canônico. Só antecipar a validação na view deixaria aberta a segunda entrada. Mantém-se a recusa por consulta sem resposta e sai só a expectativa do aviso administrativo. Certificar os bytes contra a lavra é trabalho da fatia 3/6. `x_recorte.md:26` · `x_causa_v6_21.md:34` · `x_causa_v6_21.md:62` · `app/folha/views.py:222` · `app/folha/views.py:244` · `app/folha/models.py:174` · `app/docs/BACKLOG.md:3332` |
+| **6. Aprovação** | **Sim, reposição.** O hunk da 21 devolveu o `ValueError` exigido na segunda aprovação e trouxe junto o `save()` inteiro. A view carrega a linha antes da conferência. Se uma relavra confirmar nesse intervalo, a aprovação pode repor cifras antigas. Reler a linha e gravar só o carimbo pelo `save` do modelo preserva tanto as cifras quanto o `ValueError`. A corrida efetiva fica [nao verificado]. `x_recorte.md:27` · `x_causa_v6_21.md:61` · `app/docs/RELATO.md:8037` · `app/ponto/views.py:1494` · `app/ponto/services/fechamento.py:1602` · `app/ponto/models.py:496` · `app/folha/tests/test_porta_folha.py:58` |
+| **7. O140** | **Sim, como exclusão.** O comando e a porta ficam fora. A igualdade com a `main` na 21 fica [nao verificado]. `x_recorte.md:28` · `app/docs/BACKLOG.md:1398` |
+| **8. Cartório em memória** | **Sim.** Repor os dublês das bordas ainda chamadas, com os gabaritos intactos e sem ressuscitar o veto retirado. A cópia já mostra dublês dessas bordas e o anexo descreve a retirada na 21. `x_recorte.md:29` · `x_causa_v6_21.md:48` · `app/ponto/tests/test_e3_nb_impressao_memoria.py:155` |
+| **9. Rótulo** | **Sim.** Cabe rastrear a seleção do teste. A busca na cópia pelo rótulo exato não encontrou referência. A origem do pedido fica [nao verificado]. O mandato manda registrar esse resultado e seguir sem criar o módulo. `x_recorte.md:30` · `x_causa_v6_21.md:56` | [nao verificado]
+
+### Regras vivas que seguem valendo
+
+- A PAR continua restrita ao **12x36 atual desde 11/2026**. O V2 mantém população e ambiente fixos, classificação prévia dos testes e prova concorrente da decisão na lavra. A PARADA vale se a causa repetir **ou se a cura quebrar outra invariante**. `app/docs/PROMPTS.md:3903` · `app/docs/PROMPTS.md:3937` · `app/docs/RELATO.md:8062`
+- A L-113 preserva o recálculo por fato novo fora da guarda, com TXT anterior intacto, trilha e aviso ao DP quando o gravado da exportada mudar. A 09 guardada e o `!` continuam nos seus termos. Segue o portão de pouso em dry na sombra para as competências 11 e 12, verificando se algum gravado entregue ou pago mudaria sem fato novo. `app/docs/LEIS.md:160` · `app/docs/LEIS.md:161` · `app/docs/RELATO.md:8217` · `.claude/skills/dinheiro-e-exportacao/SKILL.md:30`
+- O recorte frente à 20 mede regressão. A prova pela regra, o RED, a volta intermediária, a inteira verde, o opus final e o B3 quando aplicável seguem exigíveis. Antes do despacho, vale o recibo de conferência quando exigível. Recibo, execução dos testes e mutantes, estado da fila, relógio, banco e efeitos em produção ficam [nao verificado]. `app/docs/LEIS.md:138` · `app/docs/LEIS.md:159` · `CLAUDE.md:147` · `CLAUDE.md:223` · `.claude/skills/cura-e-selos/SKILL.md:50` · `.claude/skills/paradas-e-avais/SKILL.md:20`
 
 ## 17/12 08:44 · sessao 88edcd058c99 · O10-D-PERMUTA-RECIPROCA · verificador · origem=Code
 
@@ -554,85 +765,4 @@ RESUMO: achado | proximo: medir quem segura Empresa e por quanto tempo, com a fa
 
 [truncado em 20000 de 22311 caracteres]
 
-## 17/12 08:12 · sessao 7a3104477c9a · RAIZ-DA-DISPUTA-FILA · leitura · origem=Code
-
-RESUMO: vermelho | proximo: decidir qual ação a tarefa deve publicar por motivo de invalidez e acertar o rótulo na origem | onde: app/docs/BACKLOG.md:858
-
-A sonda provou **558 indicações para validar a pergunta exata cujo cartão fica sem formulário**, em **291 dias-colaborador de 118 pessoas**. A lacuna é qual ação a tarefa deve indicar em cada caso. A quantidade de botões efetivamente exibidos ao DP está **[nao verificado]**. SHA Git da cópia **[nao verificado]**. `x_2_medida.txt:3`, `x_3_script.py:211–226`, `app/chamados/services/fio.py:380–386`, `app/chamados/services/tarefa_do_dia.py:1034–1058`, `app/docs/CORTES.md:550`
-
-### A. O que a testemunha chamou de inválido
-
-| Motivo | Perguntas | O que o código prova |
-|---|---:|---|
-| **Valor sem hora** | **492** (467 + 14 + 11) | O parser recebeu um valor sem `:` e falhou ao separar hora e minuto. O texto interpola `_hora_fonte`, que normalmente é a resposta gravada. Para metade de intervalo sem vínculo com célula, a fonte pode ser a hora do marco do chamado. `x_2_medida.txt:3`, `app/chamados/services/materializacao.py:765–782`, `app/chamados/juizes.py:593–606` |
-| **Marco oposto** | **233** (184 + 32 + 17) | A hora declarada numa pergunta de saída ou volta do intervalo caiu no marco oposto ao cobrado. O detalhe orienta devolver a resposta para correção. A hora e a distribuição exata por marco estão **[nao verificado]**. `x_2_medida.txt:3`, `app/chamados/services/materializacao.py:137`, `app/chamados/services/materializacao.py:765–775` |
-| **Default do relógio** | **18** (14 + 4) | Os valores candidatos são `00:00` e `07:00`. Se há régua e o valor não casa com nenhum marco, o código trata como relógio não tocado e não planta. Sem régua, o crivo se abstém. A máscara não permite atribuir 14 ou 4 a um dos horários. `x_2_medida.txt:3`, `app/chamados/services/materializacao.py:526`, `app/chamados/services/materializacao.py:723–740` |
-| **Batida retratada** | **1** | Havia uma entrada `E` na busca bruta da janela, sem correspondente apurável. O marco segue sem lastro e o plantio não repõe a batida. `x_2_medida.txt:3`, `app/chamados/services/materializacao.py:1070–1079`, `app/chamados/services/materializacao.py:1583–1588` |
-
-**Nas 492, o valor original, quem o gravou e a tela usada estão [nao verificado].** A sonda mascara o detalhe do parser. O PWA oferece, em “Não trabalhou nesse dia?”, **Falta no dia** (`FALTA_DIA`), **Atestado médico** (`ATESTADO`) e **Dia de folga** (`FOLGA_CONTESTA`). O formulário envia o valor da opção e a API usa o mesmo núcleo de resposta. São respostas legítimas sem horário. Falta e atestado seguem a porta de ausência, e a contestação de folga pede decisão humana. Esses códigos em maiúsculas saem pelo ramo de escape **antes** do parser e produziriam outro detalhe. O anexo prova que as 492 não serviram como declaração de hora. Classificá-las como respostas legítimas mal encaminhadas ou como respostas incompletas fica **[nao verificado]**. `x_3_script.py:182–184`, `app/templates/chamados/partials/_card_atendimento.html:167–176`, `app/chamados/catalogo/perguntas.py:47–61`, `app/api/views.py:2601–2608`, `app/chamados/services/disputa_emissao.py:1480–1488`, `app/chamados/services/disputa_emissao.py:1562–1565`, `app/chamados/services/disputa_emissao.py:1581–1594`, `app/chamados/services/disputa_emissao.py:1629–1633`, `app/chamados/services/materializacao.py:713–722`
-
-### B. O que cada contagem mede e o que aparece
-
-| Perguntas / dias-colaborador / pessoas | O que entrou |
-|---|---|
-| **744 / 441 / 163** | Testemunha `invalida`, guarda do Fio falsa e chamado de listagem identificado. A sonda contou a âncora, sem renderizar o cartão por perfil. `x_2_medida.txt:3`, `x_3_script.py:167–187` |
-| **558 / 291 / 118** | A ação escolhida para o dia foi `validar` e algum alvo teve **a mesma pergunta e o mesmo chamado**. `x_2_medida.txt:3`, `x_3_script.py:211–224` |
-| **55 / 55 / 35** | A ação escolhida para o dia também foi `validar`, mas faltou a coincidência exata do alvo. O `elif` põe essas perguntas num contador separado. Das outras 131, 115 vieram com ação `None` e 16 com outros verbos. Os totais de pessoas e dias são deduplicados por contador. `x_2_medida.txt:3`, `x_3_script.py:47–63`, `x_3_script.py:211–226` |
-
-A discrepância nasce porque a tarefa oferece `VALIDAR` a partir do ato de resposta ou do estoque legível e monta os alvos pela âncora do chamado. O Fio consulta também a testemunha de aplicação. No cartão, o gestor vê a resposta e o motivo da invalidez, ou a pendência administrativa quando ela tem precedência. A guarda tira os dois formulários, **Validar** e **Validar assim mesmo**. Na retenção da Folha, **Validar no fio** só é publicado para um destino com formulário e acesso. Sem formulário, o alvo pode resultar em **ação indisponível no destino** ou a data pode receber outro alvo apto. A tela mostra esses resultados por data e perfil. As três contagens são da sonda. `app/chamados/services/tarefa_do_dia.py:159–183`, `app/chamados/services/tarefa_do_dia.py:818–826`, `app/chamados/services/tarefa_do_dia.py:869–898`, `app/chamados/services/tarefa_do_dia.py:1034–1058`, `app/templates/chamados/partials/modal_fio.html:220–242`, `app/templates/chamados/partials/modal_fio.html:265–321`, `app/folha/portas_retencao.py:95–111`, `app/templates/folha/_retrato_o_que_fazer.html:67–95`
-
-### C. Entrada de obra
-
-1. **Já faz?** Sim para barrar a aplicação inválida e, na retenção, filtrar a oferta sem formulário. A divergência provada está no alvo bruto da tarefa. Em disputa aberta, o cartão já oferece **Rejeitar resposta** com motivo e **Corrigir** com hora e motivo. O calendário já consulta a mesma guarda para a opção de validar horário. A cobertura dessas saídas nas 744 e o efeito de um POST alternativo ficam **[nao verificado]**. `app/chamados/services/materializacao.py:1572–1588`, `app/chamados/services/tarefa_do_dia.py:1034–1058`, `app/templates/chamados/partials/modal_fio.html:328–354`, `app/chamados/services/validacao.py:1020–1039`, `app/chamados/services/acoes_disputa.py:415–439`, `app/colaboradores/services/calendario.py:106–132`, `x_3_script.py:179–181`
-2. **Quanto afeta?** Os 291 dias e 118 pessoas medem a indicação exata da tarefa. Nas 744 inválidas, **742** são de disputa aberta e **2** de disputa fechada. A quebra de agosto a dezembro é **3 / 32 / 158 / 320 / 231 perguntas**, pelo mês civil de `data_evento`. **Competência entregue versus aberta, exposição em tela e dinheiro errado já exportado estão [nao verificado].** A competência real usa a janela da empresa e a entrega vigente pelo K6. Os **34 vetos K6 previstos**, em **23 dias de 16 pessoas**, pertencem ao recorte com formulário, fora das 744 inválidas. `x_2_medida.txt:3`, `x_3_script.py:182–187`, `app/chamados/services/materializacao.py:876–914`, `app/folha/export.py:668–697`, `app/docs/CORTES.md:434`
-3. **Cabe na origem?** Sim, para a promessa de validação. Na publicação do destino, reaproveitar a disponibilidade que o Fio já fornece. Onde houver acesso ao cartão e fizer sentido encaminhar para leitura, o rótulo pode dizer **Conferir resposta no Fio**. A atribuição de um próximo ato depende da lei abaixo. Esse ajuste de publicação cabe em MENOS-E-MAIS. `CLAUDE.md:175–180`, `CLAUDE.md:233–238`, `app/docs/LEIS.md:60`, `app/chamados/services/tarefa_do_dia.py:917–921`, `app/chamados/services/tarefa_do_dia.py:1034–1058`
-
-### D. Lei vigente e lacuna
-
-- **FIO-E0-V4** define o juiz único da tarefa. **DEGRAU-DONO-E-PORTA** exige ação alcançável e manda explicitar “sem porta” quando ninguém tem uma. Esses cortes respondem **se há porta e de quem é a vez**. A escolha do ato diante de cada motivo de `invalida` fica em aberto. `app/docs/CORTES.md:522`, `app/docs/CORTES.md:550`
-- **L-129, L-130 e F5-DSTL1** cobrem prioridade da resposta devida e o caso de resposta vazia. O **HX-CRIVO-RELOGIO** já dá a regra específica do default sem encaixe. A mensagem de **marco oposto** já orienta devolver. Essas regras cobrem seus casos, sem determinar o que a tarefa deve publicar para texto não parseável ou batida retratada. `app/docs/LEIS.md:151–153`, `app/docs/CORTES.md:621–622`, `app/chamados/services/materializacao.py:723–740`, `app/chamados/services/materializacao.py:770–775`
-- **RESSUSCITAR-TEM-DONO** separa aberta de entregue para pergunta ressuscitada. **RESOLVER-COM-PERGUNTA-ABERTA** autoriza o Resolver sob suas guardas. **RECUSA-FALA** devolve ao admin uma validação já tentada e recusada no plantio. Cada regra tem um gatilho próprio. Nenhuma escolhe o verbo da tarefa para as 558 indicações medidas. `app/docs/CORTES.md:606`, `app/docs/CORTES.md:647`, `app/docs/CORTES.md:670`, `app/chamados/services/validacao.py:242–264`
-
-**Pergunta de lei:** diante de resposta sem hora ou de batida retratada, qual ato a tarefa deve indicar ao gestor quando o cartão está acessível e o formulário de validação está indisponível? A decisão deve dizer quando cabe devolver, corrigir, resolver o dia ou apenas encaminhar para conferência, com a distinção entre competência aberta e entregue. `app/docs/LEIS.md:140`, `app/docs/CORTES.md:550`, `app/docs/BACKLOG.md:858`
-
-### E–F. Cruzamentos e saída
-
-- **DESLIGADO-PORTA-DO-CHAMADO** cruza o universo. Na cópia, o desligamento preserva disputas com resposta sem veredito. O BACKLOG manda a obra encerrar esse passivo pela porta de desligamento. Para casos de desligados, a ordem é **porta de desligamento → nova conferência da fila**. O total de desligados entre as 744 e a colisão de arquivo com o ajuste só de publicação ficam **[nao verificado]**. `app/colaboradores/services/desligamento.py:188–225`, `app/docs/BACKLOG.md:2344`, `x_3_script.py:182–187`
-- **O122-ETAPA-2** tem como escopo o filtro de `/escala/tipos/`; o ajuste de publicação está em `tarefa_do_dia.py`. **PAR-PELO-TURNO** cruza funcionalmente pela carga do turno e pela leitura da batida apurável. A ordem para conferir casos que a nova lavra alterar é **PAR → conferência desses casos**. Dependência do ajuste de rótulo em arquivo comum com essas obras **[nao verificado]**. `app/docs/BACKLOG.md:1913`, `app/docs/BACKLOG.md:2160`, `app/docs/BACKLOG.md:3327–3330`, `app/chamados/services/tarefa_do_dia.py:11–23`, `app/chamados/services/tarefa_do_dia.py:917–921`, `app/chamados/services/materializacao.py:1070–1079`
-
-**Saída simples para o BACKLOG:** manter o aviso no cartão, usar a disponibilidade real para publicar **Validar no fio** e usar **Conferir resposta no Fio** onde o destino de conferência estiver acessível. A mudança do ato exigido fica no corte de lei. As 558 indicações sustentam o achado de publicação; o dossiê de construção de um novo encaminhamento fica em aberto pela lacuna. `app/docs/BACKLOG.md:858`, `app/docs/CORTES.md:550`, `CLAUDE.md:233–238`, `app/chamados/services/fio.py:405–445`, `app/chamados/services/tarefa_do_dia.py:1034–1058`
-
-## 17/12 08:11 · sessao f90af432e72a · UI-SETAS-CLASSE · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar o RED-CERTO | onde: app/core/tests/test_setas_voltar_origem.py:128
-
-Corrigi o botão **Fechamento**. Sem seleção válida, mês e ano ficam fora da ida e do envelope da volta. Assim, o próprio Fechamento usa `janela_atual`. A empresa válida continua levando a competência exibida nos seletores. [folha/views.py](/home/ronald/wt-codex-ui-setas-classe-080600/app/folha/views.py:87), [folha/index.html](/home/ronald/wt-codex-ui-setas-classe-080600/app/templates/folha/index.html:17), [ponto/views.py](/home/ronald/wt-codex-ui-setas-classe-080600/app/ponto/views.py:1128)
-
-| Teste | Motivo do RED na base | Mutantes que o teste distingue | [nao verificado]
-|---|---|---|
-| [Ida sem parâmetros](/home/ronald/wt-codex-ui-setas-classe-080600/app/core/tests/test_setas_voltar_origem.py:128) | A base abre 09/2026 e 12/2026 nas duas datas fixadas. O esperado é 10/2026 e 01/2027. | Reintroduzir mês e ano civis só no link de ida. |
-| [Volta e segundo clique](/home/ronald/wt-codex-ui-setas-classe-080600/app/core/tests/test_setas_voltar_origem.py:136) | A seta devolve a Folha com o período civil na URL e o segundo clique repete o erro. | Reintroduzir mês e ano civis só no envelope. A primeira ida acerta e a segunda erra. |
-| [Seleção pela URL](/home/ronald/wt-codex-ui-setas-classe-080600/app/core/tests/test_setas_voltar_origem.py:146) | Entradas incompletas ou inválidas passam a transportar o período dos seletores. Os casos de escolha válida passam na base. | Aceitar mês ou ano isolado, contar empresa inexistente como escolha, retirar a escolha por par válido ou por empresa válida, ou deixar os parâmetros rejeitados no destino do envelope. |
-| [Clique pelo JavaScript](/home/ronald/wt-codex-ui-setas-classe-080600/app/core/tests/test_setas_voltar_origem.py:167) | O clique sem toque injeta o período civil. Desmarcar a empresa também deixa esse período no link. | Remover a guarda do clique, a condição de empresa, a restauração ao desmarcar, o reconhecimento da mudança de mês ou ano, a escolha do servidor, o listener do clique ou a atualização do envelope. |
-
-A checagem isolada reproduziu os REDs e distinguiu os mutantes em memória, com DOM simulado para o JavaScript. O teste de navegador reutiliza os helpers do smoke existente. **[nao verificado]** A execução dos testes Django, o clique no Chromium e a certificação RED-CERTO ficam com o Code e o opus verificador. [test_setas_voltar_origem.py](/home/ronald/wt-codex-ui-setas-classe-080600/app/core/tests/test_setas_voltar_origem.py:167), [test_smoke_chromium.py](/home/ronald/wt-codex-ui-setas-classe-080600/app/core/tests/test_smoke_chromium.py:76) [nao verificado]
-
-## 17/12 08:03 · sessao 83fd67abab0f · LASTRO-PARTE-2-FILA-OPUS · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar suíte, RED e mutantes, com verificação do Opus | onde: app/api/tests/test_diagnostico_escala.py:146
-
-O diff ficou nos quatro arquivos do brief. Os dois leitores usam `como_acendeu`. Dispensa e isenção saem com `bateu=false`, o motivo em `acendeu_por` e `marcou_as=null`. A frase do dia contabiliza as duas separadamente e as exclui de `Faltou`. O diagnóstico só procura uma marcação para sugerir **Corrigir tipo** quando `bateu=true`. [Dia do colaborador](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/ponto/services/dia_do_colab.py:40) · [Frase do dia](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/ponto/services/dia_do_colab.py:129) · [Diagnóstico](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/ponto/services/diagnostico_escala.py:163) · [Busca da marcação](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/ponto/services/diagnostico_escala.py:177)
-
-Os cinco testes têm relógio fixo. Com o ORM simulado em memória, os cinco falharam na base e passaram com a correção. A suíte Django com PostgreSQL ficou [nao verificado] pelo veto a banco nesta volta. [Testes do dia](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/api/tests/test_dia_do_colab.py:39) · [Testes do diagnóstico](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/api/tests/test_diagnostico_escala.py:27) · [Configuração da suíte](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/config/settings/ci.py:6) [nao verificado]
-
-| Teste | Motivo do RED na base | Mutantes detectados em memória | [nao verificado]
-|---|---|---|
-| [Dia com dispensa, batida comum e marco apagado](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/api/tests/test_dia_do_colab.py:137) | A dispensa sai com `bateu=true`. | Voltar `bateu` à `bool` do estado, esquecer a classificação ou a contagem da dispensa, pôr dispensa em `Faltou`, aceitar `luz` sem `acesa` lavrado ou copiá-la para `marcou_as`. |
-| [Dia com isenção e batida de outro tipo](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/api/tests/test_dia_do_colab.py:169) | A isenção sai com `bateu=true`. | Voltar `bateu` à `bool` do estado, esquecer a classificação ou a contagem da isenção, pôr isento em `Faltou` ou copiar a hora planejada para `marcou_as`. |
-| [Dia com batida às 00:00](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/api/tests/test_dia_do_colab.py:187) | Falta `acendeu_por`. | Descartar a luz `00:00`. |
-| [Diagnóstico com isenção e dispensa](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/api/tests/test_diagnostico_escala.py:146) | A isenção gera **Corrigir tipo** pela saída real das 17:00. | Voltar `bateu` à `bool` do estado, esquecer dispensa ou isenção, aceitar `luz` sem `acesa` lavrado ou copiar a hora planejada para `marcou_as`. |
-| [Diagnóstico com batida comum e batida às 00:00](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/api/tests/test_diagnostico_escala.py:167) | Falta `acendeu_por`. | Descartar a luz `00:00` ou retirar **Corrigir tipo** da batida real de tipo trocado. |
-
-Omitir `acendeu_por` também fez os cinco testes falharem em memória. As duas rotas entregam os campos ao copiloto, e a ficha inclui o dia em `hoje`. O censo fornecido também aponta `mensageria/nucleo/ferramentas.py:1062` como consumidor da API, com leitura direta [nao verificado]. [Rota do dia](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/api/views_mensageria.py:1993) · [Rota do diagnóstico](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/api/views_mensageria.py:2025) · [Ficha do copiloto](/home/ronald/wt-codex-lastro-parte-2-fila-opus-075548/app/colaboradores/services/ficha.py:282)
-
-_3661 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3664 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
