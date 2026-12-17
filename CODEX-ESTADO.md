@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 04:20** · publicado em **17/12/2026 04:23** (UTC-3)
+> Ultima resposta processada: **17/12/2026 04:27** · publicado em **17/12/2026 04:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 04:27 · sessao c3a41ac27f7d · PREVISTO-ZERADO-SEM-GUARDA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar a suíte Django e certificar o RED | onde: app/ponto/tests/test_previsto_zerado_sem_guarda.py:4
+
+Os dois invalidadores consultam `empresas_com_competencia_guardada` para cada competência cadastrada com mensal candidato. A guarda usa `colaborador__empresa_id` lido do mensal. Em `invalidar_fechamento`, a consulta fica dentro do savepoint e a mesma seleção alimenta `somente_leitura` e a escrita. Os updates avançam `atualizado_em` nas linhas invalidadas. [app/ponto/services/fechamento.py:1954](/home/ronald/wt-codex-previsto-zerado-sem-guarda-042200/app/ponto/services/fechamento.py:1954) · `app/ponto/services/fechamento.py:1995`
+
+**RED-CERTO.** Com ORM e sinais simulados em memória, a base falhou em quatro dos oito testes. A candidata passou nos oito, e cada um dos 13 mutantes provocou falha. Na base, B conservou o previsto, a leitura retornou `(0, 0)` em vez de `(0, 1)`, e os mensais dos casos de transferência e revogação ficaram protegidos. A execução com Django parou na importação de `django.contrib`. A suíte Django e a certificação pelo Code e pelo Opus ficam [nao verificado]. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:4`, `:71`, `:85`, `:101`, `:115`
+
+| Teste | Mutantes que fizeram o teste falhar em memória | [nao verificado]
+|---|---|
+| `post_save` de A e B · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:71` | Vetar pelo dict no previsto preserva B. Retirar a guarda do previsto invalida A. |
+| Derivado de setembro · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:78` | Retirar a guarda do fechamento invalida setembro. Proteger pelo TXT sem chave também veta outubro e muda a contagem. |
+| Leitura e escrita de A e B · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:85` | Vetar pelo dict conta zero em B. Retirar a guarda ou contar a protegida só em leitura conta um em A. |
+| Transferência · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:101` | Vetar pelo dict em qualquer escritor preserva a linha transferida. Consultar a empresa da instância antiga no fechamento mantém o veto de A. |
+| TXT revogado · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:115` | Vetar pelo dict em qualquer escritor ou aceitar TXT revogado preserva o carimbo. Consultar o juiz sem carimbo candidato em qualquer escritor falha na segunda chamada. |
+| TXT fora do dict · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:137` | Aceitar TXT vigente como guarda sem chave, em qualquer escritor, preserva outubro. |
+| Chave movida para outubro · `app/ponto/tests/test_previsto_zerado_sem_guarda.py:151`, `:160` | Fixar setembro ou retirar a guarda no escritor correspondente invalida outubro. Aceitar TXT sem chave preserva setembro. |
+
+**Consultas adicionais, por leitura do código.** `invalidar_previsto` faz uma pré-seleção por chamada quando o dict tem chaves. `invalidar_fechamento` faz uma pré-seleção por competência do fato com chave. Cada candidato acrescenta quatro `SELECT`s do juiz sem registro de TXT ou cinco com registro, inclusive revogado. No fechamento, a competência liberada ainda executa o `COUNT` ou `UPDATE` antes pulado. A medição SQL fica [nao verificado]. `app/ponto/services/fechamento.py:1827`, `:1965`, `:1995` · `app/folha/export.py:700` · `app/folha/models.py:203`
+
+**Quem consome a mudança.** O sinal da escala chama o invalidador do previsto. Frota de células, ausências, justificativas e a view de aprovação em lote chamam o do derivado. A prontidão da folha lê `previsto_em`, a listagem de projeções vencidas e a ausência sem fim leem `derivado_em`, e o retrato da folha lê `atualizado_em`. A REGEN lê os três carimbos. `app/escala/signals.py:146` · `app/ponto/portas/celula.py:129` · `app/ponto/services/ausencia.py:185`, `:233` · `app/ponto/services/justificativa.py:242` · `app/ponto/views.py:1884` · `app/folha/export.py:1176` · `app/ponto/services/fechamento.py:2052` · `app/folha/retrato_folha.py:1429` · `app/ponto/portas/regen_exportada.py:173`
 
 ## 17/12 04:20 · sessao 8f37ba2b1b23 · PREVISTO-ZERADO-SEM-GUARDA · leitura · origem=Code
 
@@ -1131,12 +1153,4 @@ A captura inclui a entrada das 07h e seus efeitos. Os 1 ou 3 chamados já existe
 
 [truncado em 20000 de 30570 caracteres]
 
-## 17/12 03:52 · sessao 76d798bbd1cd · - · - · origem=Ronald (tmux)
-
-A origem pode deixar célula futura com geradora vencida. Ao encerrar, o suplemento examina as futuras geradas existentes, mas a regeneração preserva a FK quando outro vínculo cobre o dia. O desligamento e a desvinculação chamam apenas o vínculo encerrado. Edições humanas e dias protegidos pela lavra também podem preservar a FK. [app/colaboradores/services/desligamento.py:185](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/colaboradores/services/desligamento.py:185) [app/escala/signals.py:80](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/escala/signals.py:80) [app/ponto/services/cadastro_futuro.py:23](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/ponto/services/cadastro_futuro.py:23) [app/ponto/portas/celula.py:303](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/ponto/portas/celula.py:303)
-
-Dois caminhos adicionais permitem FK vencida. O desfazer da regeneração restaura a FK do DNA anterior sem consultar a cobertura. O gerador usa a vigência carregada antes do `create`, de modo que um fechamento concorrente pode ocorrer depois da leitura do vínculo e antes da criação de uma célula ainda ausente do suplemento. Ocorrência ou reprodução em produção [nao verificado]. [app/ponto/portas/celula.py:923](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/ponto/portas/celula.py:923) [app/ponto/portas/celula.py:1008](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/ponto/portas/celula.py:1008) [app/ponto/portas/celula.py:1033](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/ponto/portas/celula.py:1033)
-
-Separe `gerada_em`, a criação da linha, do instante em que passou a apontar para a geradora atual. Para provar um recuo auditado, use data anterior e posterior estruturadas no `LogAuditoria` do vínculo, com `criado_em`. Ausência de trilha conclusiva fica indeterminada. A restauração de snapshot grava `data_fim` sem auditoria estruturada do vínculo. [app/escala/models.py:1841](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/escala/models.py:1841) [app/core/models.py:295](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/core/models.py:295) [app/colaboradores/services/vinculo.py:644](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/colaboradores/services/vinculo.py:644) [app/colaboradores/services/vinculo.py:1035](/home/ronald/codex_ws/1536c9e51603cfbd9c2122dbba53df58f650044e/app/colaboradores/services/vinculo.py:1035)
-
-_3579 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3580 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

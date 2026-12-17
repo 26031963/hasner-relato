@@ -8321,6 +8321,7 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 04:21 colhido PREVISTO-ZERADO-SEM-GUARDA laco_c6/r.rc (04:20 rc=0): DECIDIDO PELA LEI L-113 e LEI-AKITA 4: continuar com o juiz por empresa; 3 de 607 mensais de setembro mudam de veto, 2 com previsto, 0 com derivado | contestavel
 - 04:21 DESPACHO PREVISTO-ZERADO-SEM-GUARDA: volta 7 -> Codex construtor
 - 04:24 colhido UI-PILULA-HE-CENTRAL-COMPETENCIA-EM-FECHAMENTO recorte_c2/r.rc (04:24 rc=0): 2100 testes verdes, 5 mutantes mortos, 0 vivos
+- 04:25 colhido O10-D-PERMUTA-RECIPROCA recorte_j13/r.rc (04:25 rc=0): 1253 testes verdes, 4 mutantes mortos, 0 vivos; verif_j13 aberto; isolamento_j13 (tenants) no ar
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
