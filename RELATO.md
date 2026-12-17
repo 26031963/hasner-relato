@@ -1,3 +1,5 @@
+PAREI: ! A4-HISTORICO-UMA-ESPERA B3 | espera Ronald -- (16:13, 17/12) a obra foi reprovada uma vez pelo opus final (12:48, um ramo sem uso em palavra_do_dia, classe ACHADO, arvore a8be23b7a), o ramo saiu, e o opus final novo APROVOU com 0 bloqueio (16:05, arvore 7ca7930e3, logs/A4-HISTORICO-UMA-ESPERA/final/laudo_k2.md). A trava nao solta sozinha porque a reprovacao esta numa sessao anterior ao clear e bin/disjuntor.py::_reprovacoes_finais so le a sessao atual. Sao 4 arquivos, so texto de tela, sem dinheiro, gravado nem migration; a inteira desta arvore espera vaga na pista. Pergunta: o merge da A4 (9b52297b5) esta liberado com a inteira verde? Opcoes: (a) libera B3 da A4 para a arvore 7ca7930e3, e ela pousa quando a inteira fechar verde; (b) nao libera, e a obra fica fora do ar. Recomendo a (a).
+
 PAREI: censo-SELOS-DE-HOST-VERMELHOS-NO-MAIN | espera Codex -- RESPONDIDA por verif_n2 16:03 (bloqueia 4; construtor n3 no ar 16:05)
 
 RESPONDIDA por brief com arquivo:linha (15:24, construtor aceito na vaga): PAREI: censo-BO-ROTULO-TERCEIRO-VOCABULARIO | espera Codex
@@ -9212,6 +9214,9 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 16:05 superado RECALCULO-APAGA-APROVACAO inteira_c1/r.rc (16:02 rc=3): nao rodou, volta vermelha
 - 16:05 DESPACHO RECALCULO-APAGA-APROVACAO: c2 -> Codex construtor; os 27 vermelhos apontam para dubles do mensal sem pk em quatro arquivos de teste, producao nao muda
 - 16:06 PUXA ESMERIL-DA-FABRICA -> SELOS-DE-HOST-VERMELHOS-NO-MAIN: as fatias 1 e 3b so fecham a volta com a jaula dos selos curada
+- 16:10 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA recorte_c8/r.rc (16:10 rc=0): nenhum mutante vivo
+- 16:13 opus final k2 APROVADO (16:05, arvore 7ca7930e3); B3 segue preso, a reprovacao e de sessao anterior ao clear: pergunta no topo; COBPARC sai sozinha, sem esperar a A4
+- 16:13 COBPARC-FUROS-LEITOR-PARCIAL: fatia do selo (6bc7ceed3, um arquivo de teste, B3 livre) deixa de esperar a A4 e entra na juncao do proximo pouso de produto, para nao gastar uma inteira so dela
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
