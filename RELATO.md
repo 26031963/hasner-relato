@@ -8660,6 +8660,14 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 09:58 colhido PREVISTO-ZERADO-SEM-GUARDA fatia_c12/r.rc (09:58 rc=0): uma entrega so, com desenho limitado aos escritores
 - 09:58 PUXA PREVISTO-ZERADO-SEM-GUARDA -> PAR-PELO-TURNO, DESLIGADO-PORTA-DO-CHAMADO, O10-D, WIZARD, O122 e UI-SETAS: o brief da c12 (logs/PREVISTO-ZERADO-SEM-GUARDA/fatia_c12/r.md, secao 4) muda arquivos que elas tem em voo (RAIAS item 1). DECIDIDO PELA LEI PRINCIPIO 7b e PRONTO da obra: um pouso so, sem variante local | contestavel
 - 09:59 DESPACHO FILA-LIVRE: proxima obra sem arquivo em comum -> Codex leitura (le_1712y)
+- 10:00 colhido HJ-071 volta_c2/r.rc (10:00 rc=0): volta do meio verde
+- 10:00 colhido COBPARC-FUROS-LEITOR-PARCIAL verif_s1/r.rc (10:00 rc=0): 2 bloqueios procedentes, so de teste: a condicao do ternario podia virar causa e faltou o mutante sem a atribuicao simples; 1 item de fila (formas que causas.py nao usa hoje). PUXADA COBPARC-FUROS-LEITOR-PARCIAL -> construtor s2
+- 10:01 colhido COBPARC-FUROS-LEITOR-PARCIAL inteira_s1/r.rc (10:00 rc=3): a inteira nao rodou, porque o verificador s1 teve bloqueio; roda na s2
+- 10:02 colhido UI-SETAS-CLASSE verif_s6/r.rc (10:01 rc=0): 2 bloqueios procedentes. Empresa sozinha na URL leva o mes civil ao Fechamento, e o visualizador do holerite aceita volta a pagina que o perfil nao abre (sem tela que produza esse destino hoje, curado junto por ser do mesmo trecho). DECIDIDO PELA LEI CALENDARIO-UNICO: mes e ano so viajam quando escolhidos, inclusive ao escolher empresa na tela | contestavel. PUXADA UI-SETAS-CLASSE -> construtor s7
+- 10:02 colhido UI-SETAS-CLASSE inteira_s6/r.rc (10:01 rc=3): a inteira nao rodou, o verificador s6 teve bloqueio; roda na s7
+- 10:03 colhido HJ-071 verif_c2/r.rc (10:03 rc=0): os 3 bloqueios do espelho e do PDF fecharam; o 4o, espelho nativo, ja e obra propria (HJ-071-NO-APP-NATIVO) e o PRONTO desta pede espelho e PDF, entao nao segura
+- 10:03 colhido HJ-071 inteira_c2/r.rc (10:03 rc=3): a inteira nao rodou pelo aviso do verificador; roda na juncao com a main (inteira_j1)
+- 10:05 colhido PAR-PELO-TURNO recorte_v6_22/r.rc (10:04 rc=0): 690 testes sem falha, vizinhos verdes, 14 mutantes mortos; verificador em duas partes no ar (calculo; portas e TXT)
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.

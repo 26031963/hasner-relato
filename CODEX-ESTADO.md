@@ -1,7 +1,228 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 09:58** · publicado em **17/12/2026 09:59** (UTC-3)
+> Ultima resposta processada: **17/12/2026 10:04** · publicado em **17/12/2026 10:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 10:04 · sessao 461405ac4d2a · COBPARC-FUROS-LEITOR-PARCIAL · construtor · origem=Code
+
+RESUMO: verde | proximo: certificação pelo Code e pelo opus verificador | onde: app/folha/tests/test_retrato_folha_quadros.py:251
+
+A varredura pula toda a condição dos ternários que fornecem um valor de causa e colhe as duas pontas, inclusive em ternários aninhados. O teste novo cobra a exclusão de `so_condicao` quando vem de um dicionário ou de uma keyword. Também confirma que essas duas formas continuam sendo colhidas em condições fora de um valor de causa. A docstring descreve esse recorte. `app/folha/tests/test_retrato_folha_quadros.py:216`, `:234`, `:251`, `:339`.
+
+Os 9 testes de `CausaExaustivaTest` passaram em um recorte com `unittest`, usando a varredura e o mapa reais. Na base, com apenas o teste novo acrescentado, os dois subcasos falharam pela presença de `so_condicao`. Módulo completo e suíte [nao verificado]. A importação normal parou na dependência `django.test`. `app/folha/tests/test_retrato_folha_quadros.py:36`, `:316`, `:339`, `app/folha/retrato_folha.py:267`.
+
+| Item | Arquivo:linha | Teste que cobra | Quem mais lê | [nao verificado]
+|---|---|---|---|
+| Exclusão da condição do ternário | `app/folha/tests/test_retrato_folha_quadros.py:251` | `test_dict_e_keyword_na_condicao_do_ternario_nao_viram_causa` (`:339`) | Os selos fonte → mapa e mapa → fonte (`:369`, `:376`) |
+| Coleta da atribuição simples | `app/folha/tests/test_retrato_folha_quadros.py:264` | `test_colhe_causa_de_atribuicao_simples` (`:324`) | O selo de exaustividade (`:369`) usa `TIPO_POR_CAUSA`, também consultado por `_tipo_cru` em `app/folha/retrato_folha.py:427` |
+
+### Patches RED da s2
+
+Executei cada mutante em memória sobre a versão final e conferi a aplicação dos patches com `git apply --check`. Os dois subcasos da condição falharam quando `so_condicao` voltou à coleta. `app/folha/tests/test_retrato_folha_quadros.py:251`, `:339`.
+
+```diff
+--- a/app/folha/tests/test_retrato_folha_quadros.py
++++ b/app/folha/tests/test_retrato_folha_quadros.py
+@@ -248,8 +248,6 @@
+     _pendentes = deque([ast.parse(fonte)])
+     while _pendentes:
+         _no = _pendentes.popleft()
+-        if _no in _condicoes_de_causa:
+-            continue
+         if isinstance(_no, ast.keyword) and _no.arg == 'causa':
+             _colher(_no.value)
+         elif isinstance(_no, ast.Dict):
+```
+
+Restringir a coleta do nome `causa` à atribuição anotada fez o teste da atribuição simples falhar pela ausência de `nova_simples`. O teste da anotada passou. `app/folha/tests/test_retrato_folha_quadros.py:264`, `:324`, `:327`.
+
+```diff
+--- a/app/folha/tests/test_retrato_folha_quadros.py
++++ b/app/folha/tests/test_retrato_folha_quadros.py
+@@ -261,7 +261,7 @@
+             for _alvo in _alvos:
+                 if not isinstance(_alvo, ast.Name):
+                     continue
+-                if _alvo.id == 'causa':
++                if _alvo.id == 'causa' and isinstance(_no, ast.AnnAssign):
+                     _colher(_no.value)
+                 elif _alvo.id == 'DA_REGUA' and isinstance(_no.value, ast.Dict):
+                     for _valor in _no.value.values:
+```
+
+### Patches RED restantes da s1
+
+Ao remover a segunda ponta, o teste correspondente falhou pela ausência de `nova_segunda`. `app/folha/tests/test_retrato_folha_quadros.py:237`, `:331`.
+
+```diff
+--- a/app/folha/tests/test_retrato_folha_quadros.py
++++ b/app/folha/tests/test_retrato_folha_quadros.py
+@@ -234,7 +234,6 @@
+         if isinstance(_valor, ast.IfExp):
+             _condicoes_de_causa.add(_valor.test)
+             _colher(_valor.body)
+-            _colher(_valor.orelse)
+             return
+         if isinstance(_valor, ast.Name) and _valor.id == 'causa':
+             return
+```
+
+Ao suprimir o erro para um valor desconhecido, os quatro subcasos falharam pela ausência de `AssertionError`. `app/folha/tests/test_retrato_folha_quadros.py:245`, `:353`.
+
+```diff
+--- a/app/folha/tests/test_retrato_folha_quadros.py
++++ b/app/folha/tests/test_retrato_folha_quadros.py
+@@ -242,8 +242,6 @@
+                 and isinstance(_valor.value, ast.Name) and _valor.value.id == 'DA_REGUA'
+                 and isinstance(_valor.slice, ast.Name) and _valor.slice.id == 'cls'):
+             return
+-        raise AssertionError(f'Valor de causa desconhecido na linha {_valor.lineno}: '
+-                             f'{type(_valor).__name__}')
+ 
+     _pendentes = deque([ast.parse(fonte)])
+     while _pendentes:
+```
+
+Com `causa_nova_parcial` introduzida em memória na fonte do classificador parcial, o selo apontou essa causa como ausente do mapa. `app/folha/causas.py:160`, `app/folha/tests/test_retrato_folha_quadros.py:369`.
+
+```diff
+--- a/app/folha/causas.py
++++ b/app/folha/causas.py
+@@ -157,7 +157,7 @@
+     elif not furos and not orfas and any(
+         (dias[data].get('minutos_realizados') or 0) > 0 for data in previstos
+     ):
+-        causa = 'sem_furo'  # (vii)
++        causa = 'causa_nova_parcial'  # (vii)
+     else:
+         causa = 'indeterminado'  # (ix)
+ 
+```
+
+## 17/12 10:03 · sessao 261050c7709e · HJ-071 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 2 | proximo: entregar o par do crachá no espelho nativo e selar os dois retornos da API | onde: app/api/views.py:1372
+
+## BLOQUEIO — volta sobre a c1
+
+1. **c1.1 fechado — o PDF usa o horário da ausência que deu a palavra.** Crachá e papel usam o mesmo juiz de cobertura, com duas políticas. `cobranca` inclui pendentes, `folha` exige aprovação, e em cada política vence o maior `(data, pk)`. `do_dia` devolve a palavra e o ID da cobertura que a produziu. O espelho só publica o par do papel quando esse ID confere, e o PDF consome o par publicado. Na sobreposição do teste, o crachá mostra o atestado pendente e o PDF mostra `Declaração (abonado) | 09:05-10:20`. Pelo fluxo lido, quando há par no PDF, palavra e horário vêm da mesma ausência. `app/ponto/turnos.py:2608`, `app/ponto/turnos.py:2897`, `app/ponto/services/espelho.py:601`, `app/ponto/services/espelho.py:333`, `app/ponto/services/dia_decidido.py:488`, `app/relatorios/pdf_espelho.py:667`, `app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:120`
+2. **c1.2 fechado — o par sai uma vez, no dia inicial.** O formatador exige `dia == ausencia.data`. A noturna `23:00-07:00` fica no dia de início do turno, com o fim na madrugada seguinte. Se a declaração for ampliada, os dias seguintes que ela cobrir podem conservar o rótulo, sem repetir o horário. `app/ponto/services/dia_decidido.py:439`, `app/ponto/turnos.py:2727`, `app/ponto/turnos.py:2910`, `app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:134`
+3. **c1.3 fechado — o horário deixou de consumir o limite das observações.** O PDF recorta o texto anterior em 120 caracteres e depois insere ` | HH:MM-HH:MM` junto à palavra. O teste exige que, retirado esse acréscimo, o texto extraído seja igual ao da linha sem horário, inclusive o trecho `37 min depois` do segundo aviso de HE. `app/relatorios/pdf_espelho.py:665`, `app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:152`
+4. **c1.4 aberto — falta o espelho nativo.** Mantive o escopo da c1, com WebView e cliente nativo. A WebView usa `base_app.html` e recebe o mesmo crachá da web. `/api/espelho/v2/` omite o par tanto nos dias com cartão quanto nos dias sem batida. O teste de duas cascas renderiza o mesmo template HTML. A exibição no cliente instalado fica [nao verificado]. `app/core/utils.py:67`, `app/core/context_processors.py:194`, `app/templates/ponto/espelho.html:207`, `app/api/urls.py:81`, `app/api/views.py:1372`, `app/api/views.py:1493`, `app/api/views.py:1558`, `app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:65`, `app/docs/AVAIS.md:9`
+
+## FILA — dois pontos da base
+
+1. **Integridade do cadastro.** As pontas são anuláveis independentemente no modelo, o validador do serviço não checa fuso explicitamente e o painel decide se avisa «sem período» olhando só o início. A edição geral pode mudar tipo, data e duração conservando as horas. A c2 limita a exibição à data inicial gravada. Escrita operacional de uma ponta, de hora com fuso ou de `00:00` como vazio em produção [nao verificado]. `app/ponto/models.py:772`, `app/ponto/services/ausencia.py:765`, `app/ponto/services/ausencia.py:1176`, `app/templates/ponto/partials/painel_ausencia.html:313`, `app/ponto/services/dia_decidido.py:441`
+2. **Sobreposição na reabertura.** A edição geral veta sobreposição. A reversão de rejeição reabre a linha sem esse veto, e a unicidade por colaborador, tipo e data admite duas linhas vivas de tipos diferentes. A correção da c1.1 cobre a exibição quando as duas políticas elegem linhas diferentes. `app/ponto/services/ausencia.py:752`, `app/ponto/services/ausencia.py:1479`, `app/ponto/services/ausencia.py:1507`, `app/ponto/models.py:841`, `app/ponto/services/espelho.py:333`
+
+## Escrita, estados e acesso
+
+- **Quem grava e quem lê.** A aprovação do DP e a correção da aprovada leem `HH:MM` como hora local sem fuso e passam pela mesma porta, `decidir`. O lançamento inicial nasce sem horas. Se uma ponta for fornecida, a porta exige as duas, distintas, numa parcial de um dia, grava o par no mesmo ato e audita antes/depois. `00:00` é aceito como ponta. Leem o par o painel, o insumo da folha, a auditoria e o juiz de período usado pela grade e pelo crédito parcial. Crachá e PDF usam o mesmo formatador, que exibe o par completo à precisão de minuto. A data é a do início do turno em todas essas leituras de período. `app/ponto/views.py:2869`, `app/ponto/views.py:2919`, `app/ponto/services/ausencia.py:588`, `app/ponto/services/ausencia.py:1176`, `app/ponto/services/ausencia.py:1262`, `app/ponto/services/ausencia.py:157`, `app/templates/ponto/partials/painel_ausencia.html:314`, `app/ponto/turnos.py:2696`, `app/ponto/turnos.py:2724`, `app/escala/utils.py:1296`, `app/ponto/services/credito_parcial.py:58`, `app/ponto/services/dia_decidido.py:439`
+- **Pendente, folga, feriado, recusa e cancelamento.** A pendente eleita com par completo mostra espera e horário no crachá. Quando ela fornece a palavra do PDF, o papel mostra a espera, sem horário nem abono. Isso respeita o contrato de cobertura e a L-038. Em folga ou feriado, a declaração eleita ainda pode aparecer no crachá. A cobertura aprovada tem precedência na palavra do PDF, e o feriado conserva a estrela na data. Recusada e cancelada, que vira `rejeitada`, ficam fora das duas coberturas e sem crachá ou par próprios. Quando a recusa dá a palavra, o PDF exibe «rejeitado». O papel cobre até ontem. `app/ponto/services/dia_decidido.py:403`, `app/ponto/services/dia_decidido.py:479`, `app/ponto/services/dia_decidido.py:252`, `app/ponto/turnos.py:2613`, `app/ponto/views.py:2993`, `app/relatorios/pdf_espelho.py:562`, `app/relatorios/cartao_pela_celula.py:37`, `app/docs/LEIS.md:88`
+- **Dado pessoal acrescentado.** O par de horas já aparecia no painel de ausências. Agora aparece associado ao titular no espelho web e na WebView, inclusive em consultas por `staff` e pelos grupos `dp_rh`, `gestor` e `admin_ti`. Nos PDFs novos, chega a quem tem `ver_relatorios` no avulso ou lote, ao titular que baixa o anexo do chamado e a quem tem `ver_folha` e acesso à rescisão. O papel já identificava o colaborador. Distribuição efetiva por perfil em produção [nao verificado]. `app/templates/ponto/partials/painel_ausencia.html:310`, `app/ponto/views.py:114`, `app/chamados/views.py:26`, `app/chamados/views.py:37`, `app/relatorios/views.py:21`, `app/relatorios/views.py:1094`, `app/relatorios/views.py:1111`, `app/relatorios/views.py:1367`, `app/folha/views_rescisao.py:88`, `app/relatorios/pdf_espelho.py:411`
+
+## Largura, selos e classes
+
+- **Largura e UI.** O crachá tem largura automática, numa faixa `flex` sem `flex-wrap`, dentro de cartão com `overflow:hidden`. Corte em viewport estreito [nao verificado]. No PDF, **Motivo** usa `Paragraph` de 5,5 pt, com coluna de 64–109 mm. A célula admite quebra de linha. Paginação e corte visual [nao verificado]. A mudança acrescenta texto ao crachá existente e preserva ícone, tamanho e controles, em conformidade com as regras de UI aplicáveis ao diff. Os testes antigos localizados conferem tipo e espera no crachá ou `palavra_dia` antes da montagem do PDF. Dependência de outro template ou teste do texto renderizado completo [nao verificado]. `app/templates/ponto/espelho.html:182`, `app/templates/ponto/espelho.html:206`, `app/relatorios/pdf_espelho.py:374`, `app/relatorios/pdf_espelho.py:675`, `app/relatorios/pdf_espelho.py:681`, `app/docs/LEIS-UI.md:23`, `app/docs/LEIS-UI.md:77`, `app/docs/LEIS-UI.md:120`, `app/docs/LEIS-UI.md:174`, `app/ponto/tests/test_a4_espelho_ausencia_aberta.py:93`, `app/relatorios/tests/test_a4_pdf_espera_da_ausencia.py:32`
+- **Os sete testes têm RED registrado.** Os dois básicos perdem os pares com a retirada da exibição (`m8a`, `m8b`) e acusam ponta solta e atestado com hora (`m5`, `m6`, `m9`). A sobreposição acusa a fonte errada (`m1`), a noturna ampliada acusa repetição (`m2`), o teste de HE acusa a volta do corte (`m3`), meia-noite acusa o teste de verdade com a subclasse de `time` falsa (`m4`), e A2 acusa publicação sem fatos (`m7`). Os motivos correspondem às asserções lidas. A candidata tem 37 verdes no anexo. Tracebacks completos e execução independente [nao verificado]. `x_9_red.txt:1–41`, `app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:95`, `app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:120`, `app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:134`, `app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:152`, `app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:178`, `app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:207`
+- **Mutante faltante.** No nativo, retirar o par de cada ramo do JSON separadamente, com um dia com cartão e um sem batida. O teste também deve distinguir o par do crachá da cobertura de folha num dia com vencedoras diferentes. As fixtures atuais gravam `Ausencia` diretamente com `minutos` omitido e provam exibição. O caminho de uma parcial gravada pela porta fica [nao verificado]. `app/api/views.py:1493`, `app/api/views.py:1558`, `app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:42`, `app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:65`, `app/ponto/models.py:759`, `app/ponto/turnos.py:2696`
+- **Classes recorrentes.** O juiz de cobertura é único. O montador entrega o par já associado à palavra, e o render só o posiciona. A exibição usa a data e as horas gravadas e introduz zero escritores ou leituras novas de relógio. Os dois campos de saída distinguem crachá e palavra. O vínculo das horas gravadas com edições posteriores do cadastro segue na fila 1. Os selos mordem web, WebView e PDF informacional, com a lacuna nativa descrita acima. `app/ponto/turnos.py:2874`, `app/ponto/services/espelho.py:322`, `app/ponto/services/dia_decidido.py:439`, `app/ponto/services/ausencia.py:765`, `app/ponto/services/ausencia.py:1188`, `app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:65`, `app/ponto/tests/test_hj071_periodo_da_declaracao_no_espelho.py:86`
+
+A cópia está no diretório do hash solicitado, sem metadados Git. A identidade do commit, o vínculo dos REDs com ele e a frequência dos casos em produção ficam [nao verificado]. [nao verificado]
+
+## 17/12 10:01 · sessao 42cb206da3d4 · UI-SETAS-CLASSE · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 8 | proximo: separar empresa escolhida de período escolhido e validar a tela de volta do holerite por perfil | onde: app/folha/views.py:105, app/holerite/views.py:1348
+
+## BLOQUEIO
+
+1. **O mês civil ainda chega ao Fechamento quando só a empresa veio na URL.** Em 25/12/2026, para uma empresa com corte 21, a s6 envia `12/2026` no `href` inicial, com ou sem JavaScript. A janela da empresa é `01/2027`. Se a pessoa limpar a empresa, o JavaScript mantém `selecaoEscolhida=true` e continua enviando `12/2026`, agora para todas as empresas. A seta também grava o período inferido na URL de volta, de modo que a Folha passa a lê-lo como um par válido. Com empresa válida e período incompleto ou inválido, a s6 ainda pode combinar a metade válida da URL com a metade civil. É o mesmo defeito do x_4 por outra entrada. `app/folha/views.py:92`, `app/folha/views.py:105`, `app/templates/folha/index.html:17`, `app/templates/folha/index.html:43`, `app/templates/folha/index.html:56`, `app/core/respostas.py:97`, `app/ponto/views.py:1128`, `app/ponto/janelas.py:36`
+   
+   **Na main do x_1**, o GET da Folha ignorava `empresa`, `mes` e `ano`, abria com empresa em branco e mostrava o mês e o ano civis. O botão apontava para o Fechamento sem query. Só o clique com JavaScript e empresa selecionada na tela enviava o período dos seletores. Esse último comportamento já existia e fica em fila. A s6 estende o efeito ao GET com empresa, inclusive ao clique sem JavaScript e à desmarcação de uma empresa pré-selecionada. O teste da s6 espera `09/2026` para uma entrada só com empresa em 25/09. O teste de desmarcação começa com URL vazia e deixa passar o ramo que falha. `app/folha/views.py:426` e `app/templates/folha/index.html:17` e `:33` na base do x_1, `app/core/tests/test_setas_voltar_origem.py:148`, `app/core/tests/test_setas_voltar_origem.py:173`
+
+2. **O visualizador de Holerite pode renderizar uma seta que o perfil não pode seguir.** Para quem tem `ver_folha`, a nova seta aceita um destino interno fornecido no contexto. Um gestor com `ver_folha` e sem `editar_folha` pode receber **Voltar** apontando para Exportar. Ao clicar, a guarda de Exportar o envia ao Dashboard. O juiz comum verifica a URL e o visualizador só restringe o caminho no ramo do titular sem `ver_folha`. Na main do x_1, a seta apontava fixamente para Meus. A guarda de acesso ao documento continua sendo aplicada. É uma regressão de navegação da entrada com origem fornecida. `app/holerite/views.py:1236`, `app/holerite/views.py:1338`, `app/holerite/views.py:1343`, `app/core/respostas.py:62`, `app/folha/views.py:115`, `app/templates/holerite/ver.html:56`
+
+## Entradas, escritores e exportação
+
+| Entrada da Folha | Resultado pela leitura da s6 |
+|---|---|
+| Sem parâmetros, parâmetro incompleto ou inválido sem empresa válida | A ida fica sem empresa e sem período. O Fechamento consulta `janela_atual`. A origem perde os três campos rejeitados, conserva os outros parâmetros e a reabertura segue pelo juiz. O clique JS sem toque conserva o `href` inicial. `app/folha/views.py:461`, `app/templates/folha/index.html:21`, `app/templates/folha/index.html:49`, `app/ponto/views.py:1128` |
+| Par válido, com ou sem empresa válida | A ida e a volta preservam o par. Empresa inexistente ou fora do seletor vira vazia. O JS usa os valores atuais dos seletores quando há seleção. Sem JS, o link leva os valores renderizados pelo servidor. `app/folha/views.py:93`, `app/templates/folha/index.html:17`, `app/templates/folha/index.html:29`, `app/templates/folha/index.html:56` |
+| Mudança de mês ou ano no navegador | O `change` marca escolha explícita. A ida e os filtros da volta passam a carregar o par exibido. Escolher e limpar empresa numa página aberta sem parâmetros restaura o link inicial se mês e ano ficaram intocados. A empresa que já veio na URL cai no bloqueio 1. `app/templates/folha/index.html:43`, `app/templates/folha/index.html:64`, `app/core/tests/test_setas_voltar_origem.py:173` |
+
+- **`selecao_escolhida`** é escrita por `_selecao_competencia`, lida pela view para limpar a origem e pelo template para decidir o `href` e preencher o `data-*`. O JS lê esse valor e mantém sua própria variável, que também passa a representar um `change` de mês ou ano. **`origem_fechamento`** é escrita pela Folha a partir da URL do GET e pelo Retrato a partir de `qs_do_recorte`. Os consumidores são o link da Folha e a barra do Retrato. `app/folha/views.py:105`, `app/folha/views.py:461`, `app/templates/folha/index.html:17`, `app/templates/folha/index.html:43`, `app/folha/views_retrato.py:321`, `app/folha/views_retrato.py:343`, `app/templates/folha/_retrato_barra.html:93`
+- **`contexto_volta`** é montado por `envelope_volta` e gravado na URL por `next_para`. A Folha também regrava `filtros` e o envelope no JS. `contexto_volta()` lê POST ou GET e adapta os nomes legados. `destino_volta()` valida e recompõe a volta. Fechamento e Detalhe o consomem pela tag `voltar`, o visualizador o chama na view e as setas de competência herdam o envelope. `app/core/templatetags/nav_extras.py:41`, `app/core/templatetags/nav_extras.py:60`, `app/core/templatetags/nav_extras.py:91`, `app/core/respostas.py:38`, `app/core/respostas.py:80`, `app/templates/folha/index.html:53`, `app/templates/ponto/fechamento.html:6`, `app/templates/ponto/fechamento.html:35`, `app/templates/colaboradores/detalhe.html:9`, `app/holerite/views.py:1343`
+- **Empresa, mês e ano do TXT.** Folha e `tela_exportar_dominio` leem a mesma seleção inicial. O formulário principal da Folha posta os próprios seletores. Em Exportar, a prévia mostra o recorte do GET que a gerou e cria um formulário com esses mesmos valores em campos ocultos. O gerador lê o POST, aplica o portão e usa essa empresa e esse período no conteúdo, nome e registro do TXT. **Sim, uma prévia antiga ainda clicável pode postar o recorte anterior enquanto os seletores mostram outro.** Esse caminho já existia no diff fornecido. O seletor filtra empresas visíveis e o gerador busca a empresa pelo PK do POST. Exportação efetiva em produção [nao verificado]. `app/folha/views.py:87`, `app/folha/views.py:117`, `app/folha/views.py:129`, `app/folha/views.py:153`, `app/folha/views.py:254`, `app/folha/views.py:268`, `app/folha/views.py:283`, `app/folha/views.py:324`, `app/folha/views.py:375`, `app/folha/views.py:435`, `app/templates/folha/index.html:93`, `app/templates/folha/exportar.html:26`
+
+## Entradas hostis e demais links
+
+- O juiz recusa host externo, `//host`, `javascript:`, barras invertidas e controles no destino. URL absoluta do próprio host passa conforme o esquema da requisição. Nos `href` guardados em variável, `next_para` devolve texto comum e a interpolação aplica **um escape HTML**. Na tabela da Inteligência, `escape|escapejs` protege duas camadas distintas, o atributo HTML e a string JS. Prévia e Raio-X escapam explicitamente ao gerar HTML. A sonda da Inteligência verifica a volta com aspas, acento e `</script>` na query. `app/core/respostas.py:51`, `app/core/tests/test_destino_volta.py:16`, `app/core/templatetags/nav_extras.py:105`, `app/templates/folha/index.html:23`, `app/templates/core/_btn_pdf.html:35`, `app/templates/inteligencia/index.html:315`, `app/folha/views.py:389`, `app/folha/views.py:718`, `app/core/tests/test_setas_voltar_origem.py:234`
+- **Repetidos:** no GET da Folha, `.get()` usa o último valor. O envelope também reduz chaves externas repetidas ao último valor, inclusive `destino`. Dentro da query de origem e de `filtros`, o juiz mantém listas e os filtros substituem os valores da mesma chave na origem. O JS usa `.set()` para empresa, mês e ano. As asserções da s6 que convertem `parse_qsl` em `dict` deixam passar uma duplicata se o último valor for o esperado. `app/folha/views.py:94`, `app/core/respostas.py:44`, `app/core/respostas.py:73`, `app/core/respostas.py:86`, `app/core/respostas.py:97`, `app/core/respostas.py:112`, `app/templates/folha/index.html:56`, `app/core/tests/test_setas_voltar_origem.py:110`
+- O **Retrato** reaproveita a query do PDF e do Raio-X na página inteira e na barra OOB. As setas anterior e próxima do **Fechamento** preservam o envelope e trocam a competência da tela. **Prévia e Raio-X** passam os três campos do fragmento e pedem a origem da página pai ao mecanismo comum. Na **Inteligência**, o alerta recebe o endereço pronto e a tabela substitui somente o ID da rota já resolvida. O **Histórico** usa o include existente e escolhe Folha ou Exportar segundo a permissão. A busca inteira de **Holerite** leva a própria busca. Os fragmentos levam a URL do pai quando ela chega pelo `Referer`. `app/folha/views_retrato.py:321`, `app/folha/views_retrato.py:338`, `app/folha/views_retrato.py:351`, `app/templates/ponto/fechamento.html:35`, `app/folha/views.py:382`, `app/folha/views.py:713`, `app/templates/inteligencia/index.html:62`, `app/templates/inteligencia/index.html:315`, `app/folha/views.py:563`, `app/templates/holerite/_busca_resultado.html:7`, `app/templates/holerite/_celula_lista.html:11`
+
+## Provas e classes de reprovação
+
+| Teste novo da s6 | O que a asserção verifica | [nao verificado]
+|---|---|
+| Sem parâmetros | Segue o `href` em 25/09 e 25/12, exige `10/2026` e `01/2027` e verifica que a ida não manda seleção. O login ocorre dentro do relógio fixo. `app/core/tests/test_setas_voltar_origem.py:128` |
+| Volta e reabre | Segue a seta, exige a URL limpa da Folha e confere novamente a competência de destino. É a prova contra transformar o mês civil em escolha na volta sem seleção. `app/core/tests/test_setas_voltar_origem.py:137` |
+| Entradas válidas e inválidas | Compara ida, envelope e query da volta. O caso só com empresa consagra o período civil. Faltam empresa válida com apenas metade do período e empresa inválida junto de um par válido. `app/core/tests/test_setas_voltar_origem.py:148` |
+| Clique no Chromium | Executa `change` e `click`, captura o `href` e compara os campos. A sonda cancela a navegação e o HTMX. Falta começar com empresa pré-selecionada, limpá-la e seguir o link até conferir a competência. `app/core/tests/test_setas_voltar_origem.py:173`, `app/core/tests/test_setas_voltar_origem.py:189` |
+
+O x_9 registra 3.440 testes verdes na candidata e 11 mutantes mortos. Os nomes das falhas são compatíveis com as asserções de ida civil, envelope, validação do par e ramos do JS. Os patches dos mutantes, o traceback de cada falha, a causa exata de `m11_js_null`, a execução direta na main e a ligação dos resultados ao hash solicitado estão [nao verificado]. A verificação foi estática, em cópia sem metadados Git acessíveis. A identidade Git e o comportamento em produção ficam [nao verificado]. [nao verificado]
+
+Os mutantes faltantes mais importantes são **manter a seleção ligada depois de limpar uma empresa vinda da URL** e **aceitar como retorno do visualizador uma página interna negada ao papel**. Para os selos, faltam duplicar um campo mantendo o valor esperado por último, retirar só a origem do Retrato inteiro e trocar a abertura do PDF da célula real para `_blank`. O selo de includes tem controle com literal ausente. O O48 e o smoke verificam rota e presença da âncora, e o teste de ida e volta do Retrato verifica o recorte. `app/core/tests/test_setas_voltar_origem.py:48`, `app/core/tests/test_setas_voltar_origem.py:110`, `app/core/tests/test_setas_voltar_origem.py:173`, `app/core/tests/test_setas_voltar_origem.py:333`, `app/folha/tests/test_volta_do_fechamento.py:158`, `app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:344`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:383`, `app/holerite/tests/test_selo_ha_download_attachment.py:144`
+
+O juiz de destino continua único. A derivação paralela está na escrita do envelope pelo JS, e o campo com dois sentidos é `selecao_escolhida`, que mistura empresa válida com período válido e acaba tratando ambos como período escolhido. O relógio tem uma leitura por GET no helper de contexto HTTP, que ainda lê `now()` internamente. A regressão de L2 e do calendário está em promover esse mês civil a período efetivo no bloqueio 1. O registro em `juizes.py` apenas muda a âncora do pendente. O Retrato reutiliza o filtro existente, conforme L6, e os links de PDF alterados usam o partial comum de L9. As violações de L4 aparecem no bloqueio 2 e nos atalhos legados em fila. `app/core/juizes.py:757`, `app/core/juizes.py:764`, `app/core/juizes.py:837`, `app/folha/views.py:87`, `app/templates/folha/index.html:43`, `app/templates/folha/index.html:53`, `app/folha/views_retrato.py:321`, `app/docs/PLANO-PADROES.md:97`, `app/docs/LEIS.md:77`, `app/docs/LEIS-UI.md:23`, `app/docs/LEIS-UI.md:39`, `app/docs/LEIS-UI.md:68`, `app/docs/LEIS-UI.md:95`
+
+## FILA
+
+1. **Pai sem `Referer`.** Prévia e Raio-X caem na Folha com seleção. Busca parcial e célula caem na lista DP sem a query do pai. A Prévia testa e espera a queda mesmo com `HX-Current-URL`. Ausência do cabeçalho no uso real [nao verificado]. `app/core/respostas.py:82`, `app/folha/tests/test_volta_do_fechamento.py:180`, `app/folha/tests/test_volta_do_fechamento.py:191`, `app/templates/holerite/_busca_resultado.html:9`, `app/templates/holerite/_celula_lista.html:11`
+2. **Escrita local do envelope.** O JS da Folha passou a reempacotar os filtros em paralelo com a tag. A substituição de ID na Inteligência reutiliza a rota e o envelope renderizados pelo servidor. `app/templates/folha/index.html:53`, `app/core/templatetags/nav_extras.py:60`, `app/templates/inteligencia/index.html:315`
+3. **Filtrar no Fechamento.** O GET do formulário continua descartando a origem. As setas anterior e próxima preservam o envelope. `app/templates/ponto/fechamento.html:35`, `app/templates/ponto/fechamento.html:48`
+4. **Exportação legada.** Prévia anterior clicável, padrão civil ao escolher empresa na tela e **Gerar TXT** visível a quem só consulta. Falta a prova do seletor restaurado até o POST. `app/folha/views.py:123`, `app/folha/views.py:435`, `app/core/juizes.py:837`, `app/templates/folha/index.html:137`, `app/folha/tests/test_volta_do_fechamento.py:203`
+5. **Atalhos legados de Exportar.** Fechamento oferece Exportar a quem só tem `ver_folha`. Exportar volta para Rubricas e o link de entrada do Histórico segue fora de `content`. `app/templates/ponto/fechamento.html:86`, `app/folha/views.py:115`, `app/templates/folha/exportar.html:6`, `app/templates/folha/exportar.html:58`
+6. **Inteligência.** As células continuam interpoladas em `innerHTML`, o modal e o PDF usam `hoje` como fim do período e o Detalhe continua exigindo `ver_cadastro` separadamente da permissão da Inteligência. `app/templates/inteligencia/index.html:255`, `app/templates/inteligencia/index.html:313`, `app/inteligencia/views.py:28`, `app/inteligencia/views.py:45`, `app/colaboradores/views.py:502`
+7. **Estado e apresentação de Holerite.** A volta à matriz restaura a URL, enquanto busca digitada, filtros locais e drawer aberto ficam no fragmento. Meus mantém o botão próprio com emoji e a Folha mantém o emoji do Raio-X, casos legados de L9/L10. O teste da casca app envia o contexto manualmente. O clique em aparelho fica [nao verificado]. `app/templates/holerite/matriz_dp.html:28`, `app/holerite/views.py:428`, `app/templates/holerite/meus.html:22`, `app/templates/folha/index.html:24`, `app/core/tests/test_setas_voltar_origem.py:351`, `app/docs/LEIS-UI.md:95`, `app/docs/LEIS-UI.md:120`
+8. **Alcance dos selos antigos.** O O48 pode deixar passar um atalho extra com outro rótulo fora da barra. O selo `_blank` varre Meus e a lista legada, enquanto a rota DP serve a matriz. O teste da lista legada renderiza o template à mão e o da célula verifica a volta, sem conferir o `target`. `app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:93`, `app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:210`, `app/holerite/tests/test_selo_ha_download_attachment.py:144`, `app/holerite/views.py:95`, `app/core/tests/test_setas_voltar_origem.py:299`
+
+## 17/12 10:00 · sessao 014e1362d3ae · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 1 | proximo: excluir a condição do ternário da coleta e completar o RED | onde: app/folha/tests/test_retrato_folha_quadros.py:244
+
+1. **Bloqueia — um dicionário usado só na condição pode virar causa.** `_colher` visita as duas pontas do ternário, mas o `ast.walk` também chega à condição e aplica ali a regra geral de dicionário. Por leitura estática, `causa = 'resultado' if {'causa': 'so_condicao'} else 'resultado'` colhe também `so_condicao`. O contrato exclui o teste da condição, e o teste novo usa apenas uma string solta na condição, caso que já funciona. `x_2_brief.txt:18`, `app/folha/tests/test_retrato_folha_quadros.py:231–250`, `app/folha/tests/test_retrato_folha_quadros.py:326–328`.
+2. **Bloqueia — entrega RED incompleta.** O contrato pede o mutante sem a forma de atribuição e os patches unificados com três linhas de contexto. O recorte traz `m2_perde_a_anotada`, que demonstra a perda da anotada. A execução sem a atribuição simples e os quatro patches exigidos ficam [nao verificado]. Por leitura estática, retirar o tratamento da atribuição simples faria o teste de `nova_simples` falhar. `x_2_brief.txt:26–32`, `x_9_red.txt:4–6`, `app/folha/tests/test_retrato_folha_quadros.py:251–260`, `app/folha/tests/test_retrato_folha_quadros.py:315–316`.
+
+### 1. O que a varredura colhe hoje
+
+**Colhe as 16 causas distintas de `app/folha/causas.py`.** As cinco atribuições com literal e as duas pontas do ternário do parcial repetem valores do legado. Por isso, a igualdade com o mapa, sozinha, passa mesmo com a perda da forma de atribuição. `app/folha/causas.py:13–19`, `app/folha/causas.py:70–115`, `app/folha/causas.py:148–162`, `app/folha/retrato_folha.py:267–291`, `app/folha/tests/test_retrato_folha_quadros.py:346–355`.
+
+| Forma | Sítios em `app/folha/causas.py` |
+|---|---|
+| Dicionário literal com valor de texto | `app/folha/causas.py:33` `indeterminado`; `app/folha/causas.py:36` `sem_furo`. |
+| Keyword com valor de texto no legado | `app/folha/causas.py:70` `sem_previsao_escala`; `:73` `sem_escala`; `:85` `orfa_isolada`; `:89` `indeterminado`; `:95` `realizado_zero`; `:98` `sem_furo`; `:102` `adesao_zero`; `:105` `escala_fase_nao_declarada`; `:112` `dias_trocados`; `:115` `falta_real`. |
+| Valores do literal `DA_REGUA` | `app/folha/causas.py:14` `escala_sem_folga_definida`; `:15` `escala_fase_deslocada`; `:16` `escala_horario_errado`; `:17` `escala_ciclo_errado`; `:18` `escala_intervalo_errado`; `:19` `escala_template_degenerado`. |
+| Atribuição local com ternário | `app/folha/causas.py:148` `sem_previsao_escala` e `sem_escala`. |
+| Atribuição local com literal | `app/folha/causas.py:152` `escala_fase_nao_declarada`; `:154` `indeterminado`; `:156` `orfa_isolada`; `:160` `sem_furo`; `:162` `indeterminado`. |
+| Repasses | `app/folha/causas.py:79` keyword com `DA_REGUA[cls]`; `:150` atribuição com `DA_REGUA[cls]`; `:183` dicionário com o nome `causa`. |
+
+Ficam fora da coleta a docstring, os textos de evidência e a comparação de `causa` em `:171`. A atribuição anotada é coberta pela varredura e exercitada com fonte sintética. **Fila 1:** se a fonte passar a produzir causa por atributo, desempacotamento de tupla, escrita em chave ou mutação de `DA_REGUA`, o filtro de alvos pode deixar a escrita passar em silêncio. Nenhuma dessas formas produz causa no arquivo atual. `app/folha/causas.py:28–37`, `app/folha/causas.py:58–116`, `app/folha/causas.py:119–183`, `app/folha/tests/test_retrato_folha_quadros.py:244–260`, `app/folha/tests/test_retrato_folha_quadros.py:318–320`.
+
+### 2. As duas isenções
+
+**Nenhuma esconde uma causa hoje.** O `causa` devolvido em `:183` vem dos ramos de `:148–162`. Os dois `DA_REGUA[cls]` têm guarda de pertinência ao mapa e repassam os seis valores colhidos em `:14–19`. `app/folha/causas.py:14–19`, `app/folha/causas.py:77–80`, `app/folha/causas.py:148–162`, `app/folha/causas.py:182–183`.
+
+### 3. Quem mais escreve ou lê
+
+- O fechamento atribui a `causa_espelho` o resultado do classificador ou `None` em caso de exceção. Persiste pelo `save()` ou pelo `update()`. A lista repassa o JSON na chave `'causa'`, e o template lê `r.causa.causa`. São portas de persistência e apresentação do resultado que o selo já cobra na origem. `app/ponto/services/fechamento.py:1323–1328`, `app/ponto/services/fechamento.py:1370`, `app/ponto/services/fechamento.py:1413`, `app/ponto/services/fechamento_lista.py:126`, `app/templates/ponto/_fech_linha.html:29–31`.
+- O retrato desempacota `(colaborador_id, causa_espelho)`, lê a chave com `.get('causa')`, escreve no mapa por colaborador e passa o valor a `_tipo_cru`, que consulta `TIPO_POR_CAUSA`. O selo deve ver os valores na origem e cobrar sua correspondência nesse mapa. `app/folha/retrato_folha.py:1171–1174`, `app/folha/retrato_folha.py:1254`, `app/folha/retrato_folha.py:425–427`, `app/folha/tests/test_retrato_folha_quadros.py:346–355`.
+- A tupla do diagnóstico de previsto cego, a chave `'causa'` do chamado de régua degenerada e a tupla de faltas do dia carregam outros diagnósticos. Ficam fora do selo do classificador de espelho. `app/escala/services/previsto_cego.py:114`, `app/escala/services/previsto_cego.py:236–253`, `app/escala/regua_defesa.py:68–76`, `app/ponto/services/faltas_de_hoje.py:67–70`, `app/folha/retrato_folha.py:182–184`.
+
+### 4. O que os testes demonstram [nao verificado]
+
+O recorte registra **117 verdes na candidata**. `m1` derruba o teste da segunda ponta, `m2` derruba a coleta da anotada e o subcaso de erro da anotada, `m3` derruba os quatro subcasos que exigem `linha 2: Call`, e `m4` derruba o selo fonte → mapa. As falhas nomeadas correspondem às regras esperadas. `x_9_red.txt:1–13`, `app/folha/tests/test_retrato_folha_quadros.py:318–335`, `app/folha/tests/test_retrato_folha_quadros.py:346–351`.
+
+O teste da condição também passa em `m1`, pois as duas pontas têm o mesmo valor, e passa com o furo da condição estruturada descrito acima. O teste da segunda ponta cobre a primeira perda. A segunda fica sem teste. Reexecução local e identidade da cópia pelo hash [nao verificado]. `x_9_red.txt:2–3`, `app/folha/tests/test_retrato_folha_quadros.py:244–250`, `app/folha/tests/test_retrato_folha_quadros.py:322–328`.
 
 ## 17/12 09:58 · sessao bbc8b532818b · PREVISTO-ZERADO-SEM-GUARDA · leitura · origem=Code
 
@@ -1469,151 +1690,4 @@ Verifiquei a sintaxe Python, a aplicação dos patches com `git apply --check` e
 +    if ausencia is None or dia != ausencia.data:
 ```
 
-## 17/12 08:46 · sessao b24589626115 · PAR-PELO-TURNO · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar a conferência e despachar um único construtor em cópia | onde: app/docs/RELATO.md:5
-
-O V2 cabe na opção (a) registrada no topo. As decisões **2, REGEN, e 6, APROVAÇÃO, são reposições de garantias quebradas pelo corte da 21**. A primeira corrige a composição que a retirada do veto tornou alcançável. A segunda recupera a separação entre carimbar a aprovação e escrever cifras. O critério «recorte sem falha nova contra a volta 20» cobre as duas, dentro dos limites abaixo. `x_aval.txt:1` · `x_causa_v6_21.md:15` · `x_causa_v6_21.md:61` · `app/docs/RELATO.md:5`
-
-### Conferência do aval
-
-- **A regra de conferência está correta no V2.** A divergência decidida pela lei escrita se corrige e se registra. Lacuna real ou ampliação sobe ao chat. A opção (a), os três sítios do motor e os quatro trabalhos encaminhados aos respectivos donos conferem com os registros. `x_aval.txt:1` · `x_aval.txt:2` · `CLAUDE.md:219` · `app/docs/PROMPTS.md:3719` · `app/docs/PROMPTS.md:3938` · `app/docs/BACKLOG.md:1288` · `app/docs/BACKLOG.md:1398` · `app/docs/BACKLOG.md:2128` · `app/docs/BACKLOG.md:3332`
-- **Corrigir a remissão na cópia de `RELATO:6` para `app/docs/RELATO.md:5`.** A linha 5 contém a pergunta e a opção (a). A linha 6 contém um aviso. A numeração no momento do aval e a identidade entre a base declarada no brief e a árvore da volta 21 ficam [nao verificado]. Para navegar nesta cópia, o K6 está em `app/folha/export.py:668`, a aprovação em `app/ponto/services/fechamento.py:1602` e a escrita de `NOVO` em `app/folha/management/commands/regerar_txt_dominio.py:104`. `x_aval.txt:1` · `x_recorte.md:5` · `x_recorte.md:12` · `x_recorte.md:18` · `x_recorte.md:20` · `app/docs/RELATO.md:5` · `app/docs/RELATO.md:6`
-
-### Limite literal
-
-O aval reabre **um construtor, para a volta 22**, para repor as provas do mensal, da diária oficial `motor`, do indicador C9 e dos PKs e dias donos. No TXT, autoriza recuperar a escolha do anterior pelo K6, a barreira de formato e a publicação pós-commit com substituição atômica. O pronto da volta é o recorte sem falha nova frente à 20, com os mutantes mortos. A fila independente segue. `x_aval.txt:1` · `x_aval.txt:2` · `CLAUDE.md:187` [nao verificado]
-
-Sai do limite abrir outra volta com esse aval, ampliar a regra, escrever no motor fora dos três sítios da lista ou regravar o gravado de competência exportada ou paga no pouso. O brief é mais estreito e manda **zero linha no motor**. Também saem do mandato a HE do `oraculo`, a cobrança do stdout, a certificação semântica do TXT e o backfill com sua reversão. Passar direto do recorte ao pouso pula os portões vivos. `x_aval.txt:1` · `x_recorte.md:33` · `app/docs/PROMPTS.md:3938` · `CLAUDE.md:159` · `.claude/skills/cura-e-selos/SKILL.md:50`
-
-### Decisões do construtor
-
-| Decisão | Cabe no aval? |
-|---|---|
-| **1. C9 e plano B** | **Sim.** Preserva mensal, diária `motor`, indicador e snapshot antes e depois do SIM, além dos PKs e dias donos. Saem as cobranças do `oraculo` e do stdout. O diagnóstico atribui o `9/2/3` à diária `oraculo`. A execução do SIM e do snapshot naquele teste fica [nao verificado]. `x_recorte.md:22` · `x_causa_v6_21.md:11` · `x_causa_v6_21.md:44` · `app/docs/PROMPTS.md:3619` |
-| **2. REGEN** | **Sim, reposição.** A 21 retirou o veto antecipado conforme a L-113. Com isso, ficou alcançável a combinação de agendamento pela célula e lavra nominal pela REGEN. A cópia confirma que a REGEN descarta o retorno e segue para retrato e trilha. A correção é manter a competência nominal e o alcance já existente, reunir os dias com `apos_julgar`, chamar o escritor uma vez por competência e recusar falha, veto ou ausência de lavra antes de devolver sucesso. Signatário de TI na fixture, diária e ajuste `motor`, Pauta e TXT anterior intacto provam esse caminho. Restaurar o veto genérico da 11 contrariaria a L-113. A exceção específica da REGEN e a dupla escrita efetiva ficam [nao verificado]. `x_recorte.md:23` · `x_causa_v6_21.md:17` · `x_causa_v6_21.md:19` · `x_causa_v6_21.md:21` · `app/docs/LEIS.md:161` · `app/docs/RELATO.md:8217` · `app/ponto/portas/celula.py:563` · `app/ponto/portas/regen_exportada.py:274` · `app/ponto/services/fechamento.py:1531` |
-| **3. Escolha do TXT** | **Sim.** Voltar a `competencia_entregue(..., registro=True)`. Na cópia, a seleção própria pode escolher o último revogado sem substituta, para o qual o K6 devolve `None`. `x_recorte.md:24` · `app/docs/CORTES.md:434` · `app/folha/management/commands/regerar_txt_dominio.py:74` · `app/folha/export.py:703` |
-| **4. Publicação do TXT** | **Sim.** Publicar depois do commit, garantir a pasta no callback e usar temporário no mesmo diretório com `replace`. A falha fornecida é da fase de sucesso, quando a pasta desaparece antes do callback. `x_recorte.md:25` · `x_causa_v6_21.md:40` · `app/folha/management/commands/regerar_txt_dominio.py:104` |
-| **5. Registro do TXT** | **Sim, com a barreira de formato inteira da 20.** A validação já usada deve barrar o POST antes da autoaprovação e barrar formato inválido também no registro direto pelo caminho canônico. Só antecipar a validação na view deixaria aberta a segunda entrada. Mantém-se a recusa por consulta sem resposta e sai só a expectativa do aviso administrativo. Certificar os bytes contra a lavra é trabalho da fatia 3/6. `x_recorte.md:26` · `x_causa_v6_21.md:34` · `x_causa_v6_21.md:62` · `app/folha/views.py:222` · `app/folha/views.py:244` · `app/folha/models.py:174` · `app/docs/BACKLOG.md:3332` |
-| **6. Aprovação** | **Sim, reposição.** O hunk da 21 devolveu o `ValueError` exigido na segunda aprovação e trouxe junto o `save()` inteiro. A view carrega a linha antes da conferência. Se uma relavra confirmar nesse intervalo, a aprovação pode repor cifras antigas. Reler a linha e gravar só o carimbo pelo `save` do modelo preserva tanto as cifras quanto o `ValueError`. A corrida efetiva fica [nao verificado]. `x_recorte.md:27` · `x_causa_v6_21.md:61` · `app/docs/RELATO.md:8037` · `app/ponto/views.py:1494` · `app/ponto/services/fechamento.py:1602` · `app/ponto/models.py:496` · `app/folha/tests/test_porta_folha.py:58` |
-| **7. O140** | **Sim, como exclusão.** O comando e a porta ficam fora. A igualdade com a `main` na 21 fica [nao verificado]. `x_recorte.md:28` · `app/docs/BACKLOG.md:1398` |
-| **8. Cartório em memória** | **Sim.** Repor os dublês das bordas ainda chamadas, com os gabaritos intactos e sem ressuscitar o veto retirado. A cópia já mostra dublês dessas bordas e o anexo descreve a retirada na 21. `x_recorte.md:29` · `x_causa_v6_21.md:48` · `app/ponto/tests/test_e3_nb_impressao_memoria.py:155` |
-| **9. Rótulo** | **Sim.** Cabe rastrear a seleção do teste. A busca na cópia pelo rótulo exato não encontrou referência. A origem do pedido fica [nao verificado]. O mandato manda registrar esse resultado e seguir sem criar o módulo. `x_recorte.md:30` · `x_causa_v6_21.md:56` | [nao verificado]
-
-### Regras vivas que seguem valendo
-
-- A PAR continua restrita ao **12x36 atual desde 11/2026**. O V2 mantém população e ambiente fixos, classificação prévia dos testes e prova concorrente da decisão na lavra. A PARADA vale se a causa repetir **ou se a cura quebrar outra invariante**. `app/docs/PROMPTS.md:3903` · `app/docs/PROMPTS.md:3937` · `app/docs/RELATO.md:8062`
-- A L-113 preserva o recálculo por fato novo fora da guarda, com TXT anterior intacto, trilha e aviso ao DP quando o gravado da exportada mudar. A 09 guardada e o `!` continuam nos seus termos. Segue o portão de pouso em dry na sombra para as competências 11 e 12, verificando se algum gravado entregue ou pago mudaria sem fato novo. `app/docs/LEIS.md:160` · `app/docs/LEIS.md:161` · `app/docs/RELATO.md:8217` · `.claude/skills/dinheiro-e-exportacao/SKILL.md:30`
-- O recorte frente à 20 mede regressão. A prova pela regra, o RED, a volta intermediária, a inteira verde, o opus final e o B3 quando aplicável seguem exigíveis. Antes do despacho, vale o recibo de conferência quando exigível. Recibo, execução dos testes e mutantes, estado da fila, relógio, banco e efeitos em produção ficam [nao verificado]. `app/docs/LEIS.md:138` · `app/docs/LEIS.md:159` · `CLAUDE.md:147` · `CLAUDE.md:223` · `.claude/skills/cura-e-selos/SKILL.md:50` · `.claude/skills/paradas-e-avais/SKILL.md:20`
-
-## 17/12 08:44 · sessao 88edcd058c99 · O10-D-PERMUTA-RECIPROCA · verificador · origem=Code
-
-RESUMO: vermelho | proximo: barrar o primeiro merge e refazer o plano para certificar a árvore de produto com o inventário verde | onde: app/docs/CORTES.md:678, bin/tests/test_inventario_pessoal_no_commit.sh:23
-
-**1. Conferência do aval.** O V2 resolve os dois pontos do 0825. O `!` cobre qualquer hash da junção refeita sobre a main viva após a COBPARC, desde que a árvore que vai pousar tenha inteira verde e opus final `APROVADO`. O `bin/` sai antes do merge e tem pouso próprio. A L-004 aplica essas condições literalmente. Um novo hash, por si só, dispensa novo `!`. O vermelho está na execução proposta para o primeiro pouso, que falha numa condição já escrita no V2. `x_aval.txt:1` · `x_conferencia_anterior.md:3` · `x_conferencia_anterior.md:5` · `app/docs/LEIS.md:62` · `app/docs/LEIS.md:133`
-
-A carta documental própria bate com o corte vigente. O patch acrescenta `CartaPermuta.documento` ao `MARCADOR`, que substitui valores preenchidos na sombra por `sombra/mascarado`. Na cópia, a `0080` altera `TipoAusencia` e `trocar_plantao` ainda lê `Ausencia`. A implementação da `0081` e o isolamento da candidata ficam [nao verificado]. `app/docs/PROMPTS.md:3926` · `app/docs/BACKLOG.md:3365` · `x_diff_bin.patch:9` · `bin/sombra_regras_pessoais.py:59` · `bin/sombra_mascara_pessoal.py:22` · `app/ponto/migrations/0080_alter_tipoausencia_exige_documento.py:10` · `app/ponto/portas/celula.py:794`
-
-**2. Limite literal.** O `!` autoriza o pouso da fonte com migrate da `0081_cartapermuta` nas condições acima. Proíbe gravar célula, escala ou vínculo em produção, preencher a tabela nova e ligar tela ou chamador. O pronto exige deploy OK, migration aplicada, zero linhas na tabela nova e `sombra diverge=0`. Uma permuta de teste em produção, uma carga na tabela ou a ativação da fatia 2 já sairiam do limite. O deploy aplica as migrations pendentes dos tenants, então aplicar outra migration aproveitando esse `!` também sairia do escopo. `x_aval.txt:1` · `app/docs/BACKLOG.md:3363` · `app/docs/LEIS.md:62` · `bin/deploy.sh:187` · `bin/deploy.sh:295`
-
-**3. Ordem dos pousos.** A L-105 manda produto primeiro e instrumento depois. O plano concreto falha porque o vermelho aparece **antes do primeiro merge**. A bateria completa é obrigatória no pouso e o selo monta o `app/` e o `bin/` da própria candidata. Com o modelo e sem a regra, `documento` entra no inventário como coluna descoberta, mesmo com tabela vazia. Com a regra e sem o modelo, a resolução do modelo falha. Adiar o dump protege a próxima rodada da sombra, mas o selo de host lê os modelos antes do deploy. A dispensa para vermelho de base também exclui falha introduzida pela obra. `app/docs/LEIS.md:133` · `app/docs/CORTES.md:678` · `bin/suite_impacto_host.sh:5` · `bin/tests/test_inventario_pessoal_no_commit.sh:23` · `bin/inventario_pessoal_dos_modelos.py:53` · `bin/inventario_pessoal_dos_modelos.py:62` · `bin/sombra_regras_pessoais.py:161` · `app/docs/PROMPTS.md:3614`
-
-**Correção.** Registrar o bloqueio e manter os pousos separados. O primeiro merge só pode seguir quando a própria árvore de produto passar na bateria completa. Certificar a árvore com o patch e tirá-lo depois também viola o rito. Se o encaixe exigir mudar a ordem, juntar os pousos ou dispensar o selo, essa ampliação volta ao chat. A fila independente segue. `app/docs/LEIS.md:133` · `.claude/skills/raias-e-pouso/SKILL.md:41` · `CLAUDE.md:189` · `CLAUDE.md:193` · `x_aval.txt:2`
-
-**Notas de regras que seguem valendo.** Inteira antes do opus final, B3 quando aplicável, `APROVA-DIFF` do diff que pousa e `LEI-AKITA` no commit. Merge e deploy são um ato só. O portão da sombra lê o carimbo antes do migrate. Para atestar `diverge=0` com a `0081` aplicada, a comparação precisa abranger o esquema e as migrations após a aplicação. `.claude/skills/cura-e-selos/SKILL.md:50` · `.claude/skills/paradas-e-avais/SKILL.md:20` · `.claude/skills/codex-e-agentes/SKILL.md:28` · `CLAUDE.md:58` · `app/docs/LEIS.md:135` · `bin/deploy.sh:144` · `bin/sombra.sh:404`
-
-Pouso da COBPARC, árvore final, resultados de suite e opus, janela até o dump, deploy, aplicação da migration, contagem da tabela e estado da sombra em produção: [nao verificado]. [nao verificado]
-
-## 17/12 08:44 · sessao efac56a8caf5 · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
-
-RESUMO: verde | proximo: conferir a junção com ff1ed198d e provar a mesma árvore com inteira verde e opus final APROVADO antes do merge | onde: app/docs/PROMPTS.md:3941
-
-**Conferência do aval.** O `sim` responde à pergunta de desenho sobre o que o leitor deve passar a fazer. Na cópia, o fechamento ainda chama o classificador que só admite `tipo_dia == 'trabalho'` em `prev`. Como `furo` sai de `prev`, a ausência parcial fica fora das duas contagens. Esse é o desvio de código registrado na conferência anterior e no BACKLOG. (`x_aval.txt:2`, `x_conferencia_anterior.md:5`, `app/ponto/services/fechamento.py:1326`, `app/folha/causas.py:39`, `app/docs/BACKLOG.md:929`)
-
-**Correção decidida pela lei escrita.** Em `app/folha/causas.py:41`, manter os dias de trabalho e incluir entre os previstos os dias que `ausencia_parcial_cobra_o_resto(d)` reconhece. A contagem de furos deve ler os marcos em aberto lavrados na ata, como faz o Raio-X. A grade já transporta o carimbo que o juiz consome. A implementação em `ff1ed198d` fica [nao verificado]. (`CLAUDE.md:14`, `app/docs/LEIS.md:60`, `app/docs/LEIS.md:97`, `app/chamados/juizes.py:494`, `app/escala/services/leitor_celula.py:562`, `app/relatorios/furos.py:218`, `app/relatorios/furos.py:231`)
-
-**Limite literal.** O V2 substitui integralmente o 0825 e libera o B3 só para o merge da junção da **main viva com `ff1ed198d`**, seja qual for o hash resultante, desde que **essa mesma árvore** tenha inteira verde e opus final `APROVADO`. Proíbe outra árvore e merge sem `OBRA: COBPARC-FUROS-LEITOR-PARCIAL`. Manda corrigir e registrar o que a lei escrita resolve, devolver lacuna real ou ampliação ao chat e seguir a fila, com `PAREI` só em lei ou `!`. Sairia do limite executar o merge de uma junção refeita usando a inteira ou o laudo da árvore anterior. (`x_aval.txt:1`, `x_aval.txt:2`, `x_aval.txt:3`, `CLAUDE.md:31`, `CLAUDE.md:221`, `app/docs/LEIS.md:62`, `.claude/skills/paradas-e-avais/SKILL.md:22`)
-
-**Os dois pontos foram corrigidos no texto.**
-
-- **Árvore nominal.** O hash fixo do 0825 deu lugar à junção definida pela main viva e pela candidata fixa. Se a main avançar e a junção mudar de árvore, o V2 já alcança a nova árvore após a inteira verde e o opus final `APROVADO` dela. (`x_conferencia_anterior.md:8`, `x_aval.txt:1`, `x_aval.txt:2`, `app/docs/PROMPTS.md:3941`)
-- **Caminho com `app/`.** A linha agora cita `app/chamados/juizes.py:494`, onde o juiz está definido. O B3 resolve o caminho a partir da raiz do repositório e descarta a linha `DESENHO` inteira se houver referência inválida. (`x_aval.txt:2`, `app/chamados/juizes.py:494`, `bin/disjuntor.py:982`, `bin/disjuntor.py:1051`)
-
-**Regras que seguem valendo.** O B3 segura só o merge da obra de mão única e a fila segue. A linha `DESENHO` do Ronald vai ao topo do RELATO e a pergunta desce `RESPONDIDA` no mesmo ato. A soltura mecânica por essa linha deixa a árvore sem vínculo no B3, então as condições do aval precisam ser conferidas no pouso. O rito de ensaio pede commit de um pai em cópia limpa, com `OBRA:` e `cmp` igual à junção, seguido da inteira e do opus final novo. Seguem aplicáveis os atos que exigem `!` e o `APROVA-DIFF` quando houver diff guardado. (`app/docs/CORTES.md:644`, `.claude/skills/paradas-e-avais/SKILL.md:20`, `.claude/skills/paradas-e-avais/SKILL.md:35`, `bin/disjuntor.py:1917`, `app/docs/PROMPTS.md:3941`, `.claude/skills/raias-e-pouso/SKILL.md:41`, `.claude/skills/cura-e-selos/SKILL.md:50`, `CLAUDE.md:189`, `.claude/skills/codex-e-agentes/SKILL.md:28`)
-
-Na cópia, o `PAREI` da COBPARC está em `RELATO.md:1` e a linha 2 é da O10-D. A posição no topo vivo às 08:40, o estado do B3, a main viva, os bytes das árvores, os resultados da inteira e do opus e o efeito em produção ficam [nao verificado]. (`x_aval.txt:1`, `app/docs/RELATO.md:1`, `app/docs/RELATO.md:2`)
-
-## 17/12 08:43 · sessao c42b79f6e14d · A4-HISTORICO-UMA-ESPERA · leitura · origem=Code
-
-RESUMO: achado | proximo: coordenar dia_decidido.py com HJ-071 e abrir o RED do item 3 | onde: app/ponto/services/dia_decidido.py:669
-
-## 1. Entrada de obra
-
-**OBRA JÁ.** O Histórico ainda produz `Atestado aguardando decisao (aguardando documento)`. O selo atual exige essa frase inteira. O encaixe cabe no ramo de espera de `linha_do_tempo`: entregar a espera de `ESPERA` a `palavra_do_dia`, que já sabe compor a frase única. A guia e o lote recebem o rótulo pela montagem comum. `app/ponto/services/dia_decidido.py:259–272,665–670` · `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:90–96` · `app/ponto/views.py:2103–2104` · `app/ponto/services/atestados_lote.py:54–65`
-
-**Quanto afeta.** A sonda fornecida registra **21 lançamentos de 12 pessoas** em `aguardando_documento`, no tenant 7, em 17/12/2026. O JSON informa a janela 21/11–16/12. O filtro aplicado a esses dois contadores, a quantidade de raízes efetivamente exibidas, os tipos, os anexos, os minutos, o alcance no lote e o total em `aguardando_decisao` estão [nao verificado]. A guia mostra apenas raízes e o lote ainda recorta por janela, tipo e status. `x_3_medida.txt:3` (anexo fornecido) · `app/ponto/services/dia_decidido.py:640–650` · `app/ponto/services/atestados_lote.py:54–65`
-
-## 2. Censo da cópia
-
-| Sítio | Escrita ou leitura |
-|---|---|
-| Origem | `cartao_do_dia` escreve o `rotulo` inicial via `rotulo_de` → `palavra_do_dia`. `linha_do_tempo` sobrescreve o `rotulo` dos abertos. `veredito_do_lancamento` identifica os abertos por `ABERTAS`. As duas leituras de produção do mapa `ESPERA` são o ramo pendente de `do_dia` e a sobrescrita de `linha_do_tempo`. `app/ponto/services/dia_decidido.py:146–149,467–503,539–552,567–579,665–670` |
-| Histórico e JavaScript | `painel_ausencia` recebe as linhas de `_historico_do_colab`. O HTML imprime `h.rotulo` e o passa, escapado, como título do lightbox de imagem. O JS põe o título em `textContent`. O rodapé conta pelo veredito e pela presença do documento. `app/ponto/views.py:2103–2124,2176,2201` · `app/templates/ponto/partials/painel_ausencia.html:198,228,255–258` · `app/templates/core/_drawer_generico.html:46,65` · `app/ponto/services/dia_decidido.py:685–700` |
-| Lote | A prévia imprime `linha.rotulo` em **Situação** e em **Documentos faltando**. O CSV escreve o rótulo em `situacao` e o código em `status`. Por padrão, a rota filtra aprovadas. Com `status=todos`, entram abertas dos tipos médicos vigentes que cruzam a janela. O ZIP usa documento, matrícula, data e tipo para montar os arquivos. A rota oferece prévia, CSV e ZIP. `app/relatorios/views.py:347–397` · `app/templates/relatorios/atestados_lote.html:79–94` · `app/ponto/services/atestados_lote.py:54–65,88–100,120–155` |
-| PDFs | O botão da guia dito PDF aponta para `historico_atestados`, que filtra aprovadas e renderiza seu próprio HTML anual. O PDF anexado sai da rota do arquivo. O PDF do Espelho lê `palavra_dia` na coluna **Obs**, pelo caminho `espelho_do_colab` → `do_dia` → `palavra_do_dia`. `app/ponto/views.py:2121–2124,2221–2230,3091–3151` · `app/relatorios/pdf_espelho.py:176–180,240–243,618–626` · `app/ponto/services/espelho.py:313–331,1374` |
-| Espelho, calendário e rescisão | O Espelho web recebe os dias do serviço. Seu crachá de ausência lê `get_status_display`. O calendário chama `do_dia` com cobertura e cartão de decisão e publica `palavra_dia`. A posição da rescisão imprime `palavra_dia` da coleta do Espelho. O cartão de decisão por dia usa `cartao_do_dia` e pode fornecer `decisao['rotulo']` a `do_dia`. `app/ponto/views.py:161–163` · `app/templates/ponto/espelho.html:206` · `app/colaboradores/services/calendario.py:666–669,822–836` · `app/folha/services/rescisao.py:98–104` · `app/templates/folha/_rescisao_posicao.html:55` · `app/ponto/services/dia_decidido.py:483–485,584–616` |
-| API | O Espelho do app serializa `palavra_dia` do Espelho. A listagem de ausências serializa o código de status e `get_status_display()`. A oferta de anexo usa o estado e o documento por caminho próprio. Clientes nativos ou consumidores externos de CSV [nao verificado]. `app/api/views.py:1028–1039,1355–1378,1500,1568,1838–1849` · `app/api/tests/test_a4_ausencia_aberta_api.py:68–87` |
-| Testes | As duas igualdades com o **texto antigo inteiro** estão no selo A4 do Histórico. `test_linha_do_tempo` casa o pedaço `aguardando`. Os selos A4 de `do_dia` e do PDF comparam as frases curtas, e o de `do_dia` troca `ESPERA` em memória para provar a leitura do mapa. Os selos do drawer, do lote e do anexo cobrem a rota, a montagem compartilhada, o CSV e `tipo_doc`. `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:38–66,90–96` · `app/ponto/tests/test_linha_do_tempo.py:86–100,126–137` · `app/relatorios/tests/test_a4_pdf_espera_da_ausencia.py:36–47` · `app/ponto/tests/test_drawer_ausencia_no_molde.py:112–120` · `app/ponto/tests/test_atestados_lote.py:119–146` · `app/relatorios/tests/test_atestados_lote_tela.py:145–170` · `app/ponto/tests/test_anexo_pelo_conteudo.py:62–73` |
-
-Na cópia, os leitores de produção encontrados exibem ou transportam o rótulo. Os filtros do lote usam `tipo` e `status`. O único corte textual localizado nesse caminho está no próprio escritor do Histórico, que divide a frase no primeiro ` (`. `app/ponto/services/dia_decidido.py:668–670` · `app/ponto/services/atestados_lote.py:57–65,125–130` · `app/templates/ponto/partials/painel_ausencia.html:198,228` · `app/templates/relatorios/atestados_lote.html:79–94`
-
-## 3. Texto por estado, tipo, anexo e minutos
-
-Para cada nome abaixo, as quatro combinações **sem/com anexo × zero/minutos positivos** dão a mesma frase de espera. Documento e minutos viajam em campos próprios. O `sem anexo` visível na guia vem do HTML. O estado inicial usa anexo e exigência do tipo, com a exceção de férias, então a matriz descreve a leitura de cada combinação gravada. `app/ponto/services/dia_decidido.py:251–279,567–579,665–680` · `app/templates/ponto/partials/painel_ausencia.html:205–238` · `app/ponto/services/ausencia.py:1016,1044–1062`
-
-| Estado gravado | Histórico hoje, com o nome do tipo no início | Frase única já disponível em `palavra_do_dia` |
-|---|---|---|
-| `aguardando_documento` | `Atestado aguardando decisao (aguardando documento)` | `Atestado aguardando documento` |
-| `aguardando_decisao` | `Atestado aguardando decisao (aguardando decisao do DP)` | `Atestado aguardando decisao do DP` |
-
-Para os 17 tipos da árvore, substitua `Atestado` pelo nome abaixo. Para tipos cadastrados, vale o rótulo vigente antes de ` - `, limitado a 12 caracteres no caminho curto. Se esse nome contiver ` (`, o corte atual do Histórico também pode truncar o nome. Catálogo efetivo do tenant [nao verificado]. `app/ponto/catalogo/ausencias.py:86–106,134–175,240–281,298–300` · `app/ponto/services/dia_decidido.py:156–159,249–251,668–670`
-
-| Tipos | Nomes exatos na cópia |
-|---|---|
-| `atestado`, `atestado_inss`, `afastamento_inss`, `declaracao` | `Atestado`, `INSS 15+`, `INSS`, `Declaração` |
-| `licenca_maternidade`, `licenca_paternidade`, `licenca_luto`, `suspensao` | `Licença`, `Licença`, `Luto`, `Suspensão` |
-| `aviso_home_office`, `atraso`, `saida_antecipada`, `feriado_folga` | `Aviso prév.`, `Atraso`, `Saída ant.`, `Feriado` |
-| `abono`, `treinamento`, `falta`, `ferias`, `folga_compensatoria` | `Abono`, `Treino`, `Falta`, `Férias`, `Folga compensatoria` no catálogo congelado. Para `folga_compensatoria`, o cadastro vigente fornece o nome. |
-
-Fontes das duas tabelas: `app/ponto/catalogo/ausencias.py:86–106,114–119,134–175` · `app/ponto/services/dia_decidido.py:146–159,249–272,668–670`.
-
-**Corte aplicável.** `AUSENCIAS-DRAWER-E-LOTE` manda a guia ler `palavra_do_dia` pela montagem comum. O “byte a byte” era a guarda literal da obra anterior do Espelho. A revisão registrou que mexer ali alcançava também o CSV, e o aval posterior abriu em fila o prefixo de `aguardando_documento`. Esse é o alvo literal do item 3. O selo de `aguardando_decisao` fica como controle desse recorte. `app/docs/CORTES.json:267–272` · `app/docs/RELATO.md:9225–9226,9247` · `app/docs/BACKLOG.md:2140` · `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:90–96`
-
-## 4. Matriz RED proposta
-
-Cada RED abaixo deve falhar na base pelo texto ou pelo caminho especificado. Execução dos REDs e dos mutantes [nao verificado].
-
-| RED | Asserção e mutantes que deve matar |
-|---|---|
-| **R1 — Histórico, estado do documento** | Igualdade integral para os 17 tipos nas quatro combinações de anexo e minutos. Exigir a frase curta, `PENDENTE`, o amarelo e os metadados originais. Mata prefixo antigo, repetição da espera, troca pelo texto do DP e escolha de palavra por efeito, anexo ou minutos. `app/ponto/services/dia_decidido.py:45–58,249–272,665–680` · `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:80–93` |
-| **R2 — Autoridades da frase** | Trocar a entrada de `ESPERA` por uma sentinela e exigir sua passagem ao compositor. Usar também um tipo cadastrado cujo nome curto contenha ` (` e exigir que ele chegue inteiro. Mata mapa copiado, `get_status_display` usado como frase, concatenação local e resto do corte por parêntese. `app/ponto/services/dia_decidido.py:146–149,249–272,668–670` · `app/ponto/catalogo/ausencias.py:161–175` · `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:55–66` |
-| **R3 — Drawer e lightbox** | Abrir a guia com uma raiz em espera e imagem. Conferir a frase inteira na linha e no título do lightbox. Incluir uma filha de intervalo e conferir uma só linha. Mata remendo só no HTML visível, título preso ao texto anterior e montagem que repete filhas. `app/ponto/services/dia_decidido.py:640–650` · `app/templates/ponto/partials/painel_ausencia.html:188–198,205–231` · `app/ponto/tests/test_drawer_ausencia_no_molde.py:112–120` |
-| **R4 — Lote, prévia e CSV** | Com `status=todos`, exigir a frase inteira na prévia e na coluna CSV `situacao`, mantendo `aguardando_documento` em `status`. Cobrir um atestado sem anexo também em **Documentos faltando**. Mata cura restrita à guia, filtro por texto e troca de `situacao` com `status`. Usar o filtro padrão de aprovadas como controle. `app/relatorios/views.py:360–397` · `app/templates/relatorios/atestados_lote.html:79–94` · `app/ponto/services/atestados_lote.py:120–130` |
-| **R5 — Controle de escopo na mesma chamada** | Colocar lado a lado um lançamento de cada estado aberto, um aprovado e um rejeitado. Exigir a cura no primeiro e igualdade com a base nos demais. Mata mudança geral dos dois abertos, aplicação de `ESPERA` a fechados e perda do sufixo de rejeição sem anexo. O caso fica RED na base pela linha `aguardando_documento`. `app/ponto/services/dia_decidido.py:251–279,494–506,665–670` · `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:90–96` · `app/ponto/tests/test_rotulo_do_dia_decidido.py:79–82` |
-
-## 5. Arquivos e obras em voo
-
-- **Mão única, núcleo mínimo.** `app/ponto/services/dia_decidido.py` e `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py`. Os REDs de integração têm sede nos selos existentes do drawer e do lote caso sejam incluídos. A pasta `ponto/` já determina a mão. `bin/mao_unica.py:23,199–207` · `app/ponto/tests/test_drawer_ausencia_no_molde.py:112` · `app/relatorios/tests/test_atestados_lote_tela.py:145–170`
-- **HJ-071.** Pelo inventário fornecido, o cruzamento é `dia_decidido.py`. `espelho.py` fica fora da lista mínima da A4. O relato registra a c1 de HJ-071 para exibição no Espelho e no PDF. Coordenar a edição do arquivo comum e conferir o hunk na base do construtor. Diff e pouso atuais [nao verificado]. `app/docs/RELATO.md:8489–8492,8504` · `app/ponto/services/dia_decidido.py:665–670`
-- **DESLIGADO-PORTA-DO-CHAMADO e PAR-PELO-TURNO.** O registro da DESLIGADO aponta as bordas de `ponto/views.py`. O núcleo documentado da PAR aponta o motor e a fatia de grade/ata/espelho está listada à parte. Esses recortes ficam fora dos dois arquivos mínimos. Inventário dos diffs em voo [nao verificado]. `app/docs/RELATO.md:8257,8263,8198` · `app/docs/BACKLOG.md:2160,3333`
-
-## 6. Padrão e perguntas de lei
-
-**Padrão:** *Single Source of Truth / fonte única*. `ESPERA` fornece a espera curta, `palavra_do_dia` compõe a frase, e a linha do tempo a entrega à guia e ao lote. **Juízes novos: 0.** `app/docs/GLOSSARIO.md:11` · `app/docs/PLANO-PADROES.md:54–62` · `CLAUDE.md:11–16` · `app/ponto/services/dia_decidido.py:146–149,259–272,665–670`
-
-0. **Abre o item 3 com zero perguntas de lei.** O backlog nomeia `aguardando_documento`, o corte da montagem comum dá a origem da frase, e o selo existente dá a expectativa que precisa mudar. `app/docs/BACKLOG.md:2140` · `app/docs/CORTES.json:269` · `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:90–96`
-1. **Pergunta de escopo da extensão:** tirar também a repetição em `aguardando_decisao` no Histórico, na prévia e no CSV? A frase única já existe. Aval para estender o item 3 a esse estado [nao verificado]. `app/docs/BACKLOG.md:2140` · `app/ponto/services/dia_decidido.py:146–149,259–272` · `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:95–96`
-
-Hash Git da cópia e execução da suíte [nao verificado]. [nao verificado]
-
-_3678 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3682 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
