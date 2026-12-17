@@ -1,7 +1,184 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 02:03** · publicado em **17/12/2026 02:03** (UTC-3)
+> Ultima resposta processada: **17/12/2026 02:08** · publicado em **17/12/2026 02:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 02:08 · sessao a93dd8b75ab2 · PETREA-CODEX-1212-0945 · verificador · origem=Code
+
+RESUMO: bloqueia 8 | fila 3 | proximo: fechar a transição do hook e corrigir a devolução antes de pousar | onde: bin/hooks.sh:85
+
+### W1, um por item
+
+- **1 — Ainda aberto, bloqueia.** O selo LEI-AKITA do merge agora vem do HEAD. O primeiro pouso segue descoberto pelo hook antigo. Instalar antes também encontra o `commit_msg.sh` antigo, incompatível com `bash -c`. O caso 7h começa com o hook novo já instalado. Além disso, `HOOK_STOP_RAIZ` herdado ainda escolhe a raiz dos recibos. `bin/hooks.sh:49`, `bin/hooks.sh:85`, `bin/commit_msg.sh:16`, `bin/commit_msg.sh:47`, `bin/commit_msg.sh:51`, `bin/tests/test_wrapper2_lista_fechada.sh:247`.
+- **2 — Ainda aberto, bloqueia.** A segunda consulta de ignorados recupera regras independentes sob `.claude/`, como `*.pem` e `*.key`. O inventário ainda pode aceitar uma pasta nova `app/config/crons.py/` quando o arquivo exato está ausente da base. `.gitignore:19`, `bin/codex_pergunta.sh:321`, `bin/codex_pergunta.sh:372`, `bin/codex_pergunta.sh:389`.
+- **3 — Curado na origem.** O manual lista os arquivos novos ignorados em `.claude/` e usa `add -f` por caminho. A chamada com ambos os destinos ausentes tem caso próprio com Codex falso. `app/docs/MODO-CHAT-CODEX.md:35`, `bin/codex_pergunta.sh:1133`, `bin/tests/test_codex_pergunta.sh:549`.
+- **4 — Ainda aberto, bloqueia.** Opus agora lê a raiz viva e a cópia do pedido. O wrapper julga a cópia e o blob da base fixada. Se só esse blob for exclusivamente residual, o Codex recusa e o Opus ainda pode recusar. A precedência já consta na cláusula. `bin/disjuntor.py:4202`, `bin/codex_pergunta.sh:349`, `bin/codex_pergunta.sh:402`, `CLAUDE.md:299`.
+- **5 — Ainda aberto, bloqueia.** Pela CLI direta, um selo comum em `bin/tests/` sem árvore vira MÃO ÚNICA por `NAO SEI`. Merge e ACORDA passam a revisão. `bin/mao_unica.py:254`, `bin/mao_unica.py:275`, `bin/mao_unica.py:327`, `bin/disjuntor.py:2492`, `bin/acorda.py:89`.
+- **6 — Curado na origem para o bytecode do B3.** O Python roda na pasta extraída e o mutante que volta à árvore de trabalho produz o `__pycache__` observado. Novo resultado do recorte do wrapper e do antigo `porta-petrea-nao-sei` [nao verificado]. `bin/commit_msg.sh:44`, `bin/tests/test_mao_unica.sh:238`, `x_mutantes.txt:9`.
+
+### Outros bloqueios
+
+- **Construtor comum.** Uma base limpa com symlink versionado em `CLAUDE.md` ou `.claude` agora recusa antes do executor. Um `CLAUDE.md` versionado como diretório falha no `leva`. Com `.claude/` ausente, a chamada comum pode rodar, mas a entrega de um primeiro arquivo ali fica sem raiz gravável. `bin/codex_pergunta.sh:282`, `bin/codex_pergunta.sh:289`, `bin/codex_pergunta.sh:703`, `bin/codex_pergunta.sh:1133`.
+- **Devolução de `CLAUDE.md`.** O inventário julga a árvore depois da devolução e converte erro dela em rc 3. Se o arquivo temporário sumir, `traz` retorna sucesso antes de conferir a wt. A remoção pedida se perde e uma alteração regular feita por fora pode sair como `TOCADO` com rc 0. Com o temporário presente, o SHA detecta conteúdo diferente, mas a validação e a abertura para truncar são separadas. O destino pode ser um hardlink de mesmo conteúdo e ser escrito antes da recusa. A devolução também descarta mudanças de modo feitas no temporário. `bin/codex_pergunta.sh:294`, `bin/codex_pergunta.sh:297`, `bin/codex_pergunta.sh:303`, `bin/codex_pergunta.sh:415`, `bin/codex_pergunta.sh:1191`.
+- **Entrega encadeada.** O inventário recebe nomes com NUL e os publica com tab e quebra de linha literais. O commit relê por linha e tab, e a conferência posterior omite ignorados. Um nome novo permitido em `.claude/` pode ficar fora do commit com a cadeia armada e rc 0. Se o commit falhar, o wrapper avisa no stderr e ainda devolve o rc do executor. `bin/codex_pergunta.sh:366`, `bin/codex_pergunta.sh:416`, `bin/codex_pergunta.sh:675`, `bin/codex_pergunta.sh:690`, `bin/codex_pergunta.sh:1255`.
+- **Mutante do recibo.** O caso 7g cobre merge só de pétrea com e sem recibo. Nos selos da fatia, o mutante retira a pétrea de MÃO ÚNICA, mas falta o mutante que a retira do gatilho de `digest_guardado`, pedido no brief. `x_brief.md:22`, `bin/tests/test_wrapper2_lista_fechada.sh:227`, `bin/tests/test_mao_unica.sh:355`, `bin/disjuntor.py:2593`.
+
+### Fila do W1
+
+- **Fonte e leitores — Ainda aberto.** Há uma `FECHADA` operacional e `RESIDUAIS` no mesmo bloco. O wrapper escreve e executa `PROIBIDOS`, `do_opus` e `petrea`. `mao_unica` carrega o bloco, o disjuntor usa `do_opus` no despacho, seleciona `p_models`, `p_crons` e `p_git` e combina `petrea` com `GUARDADO_RE` no recibo. O selo tem um gabarito dos 12. A classificação nova de pétrea e a proibição mantêm regex próprias, com fronteiras diferentes. `bin/codex_pergunta.sh:321`, `bin/codex_pergunta.sh:338`, `bin/codex_pergunta.sh:350`, `bin/mao_unica.py:154`, `bin/disjuntor.py:4015`, `bin/disjuntor.py:4123`, `bin/disjuntor.py:4195`, `bin/disjuntor.py:2593`, `bin/tests/test_wrapper2_lista_fechada.sh:19`.
+- **Caminhos e tipos — Ainda aberto.** Rename vira remoção e adição. Nos caminhos tocados, o inventário confere bit executável, symlink, hardlink e tipo especial. A `.git` raiz é podada e o fim só compara bytes, então modo alterado com os mesmos bytes passa nessa checagem. O `crons.py/` e os nomes com tab ou quebra de linha permanecem nos bloqueios acima. A prova de efeito raspada mede a recusa de `deploy.sh`. Os demais casos reais [nao verificado]. `bin/codex_pergunta.sh:360`, `bin/codex_pergunta.sh:366`, `bin/codex_pergunta.sh:384`, `bin/codex_pergunta.sh:415`, `bin/codex_pergunta.sh:1194`, `x_prova_real.txt:8`.
+- **Textos e evidência — Ainda aberto.** O cabeçalho ainda proíbe todo ignorado. A skill omite a condição de `.claude/` já existir. O manual não explicita a precedência da base ou da cópia no selo residual. Conferi sintaxe e igualdade do composto com o `.ref` em leitura. Suíte, RED na base, commit, handback, hook instalado e produção [nao verificado]. `bin/codex_pergunta.sh:957`, `.claude/skills/codex-e-agentes/SKILL.md:44`, `app/docs/MODO-CHAT-CODEX.md:38`, `CLAUDE.md:299`, `bin/tests/test_claude_md_regras_preservadas.sh:122`.
+
+### Pasta, prova e merge
+
+- **Pasta da chamada.** O shell cria `PCMD` com `mktemp`. `leva` escreve a cópia e fornece `_MD_SHA`. O cabeçalho usa `_RAIZES_TXT`, e `_ADD` entrega a pasta ao executor. `traz` lê só `CLAUDE.md`, recusa symlink, hardlink e diretório na origem e devolve `_MDRC` ao inventário. Arquivos extras ficam na pasta e somem no `EXIT`. Sem arquivo na base, a pasta começa vazia e o retorno pode criar o arquivo. A lease recusa duas chamadas na mesma wt, e wts distintas recebem pastas distintas. `TERM`, `INT` e `HUP` passam pelo `EXIT`. `SIGKILL` do wrapper pode deixar a pasta. Morte do titular detectada antes do retorno impede a cópia e leva a `LEASE_PERDIDA`. `bin/codex_pergunta.sh:544`, `bin/codex_pergunta.sh:881`, `bin/codex_pergunta.sh:916`, `bin/codex_pergunta.sh:955`, `bin/codex_pergunta.sh:1132`, `bin/codex_pergunta.sh:1191`, `bin/codex_pergunta.sh:1198`, `bin/codex_admissao.py:265`.
+- **Prova.** `SEM_MODELO` e `CODEX_REAL` pertencem ao instrumento. Ele traduz o argv para `codex sandbox` e mede raízes graváveis e rede. O wrapper de produção não oferece essa opção, embora resolva `codex` pelo `PATH` herdado do lançador. O anexo mostra alterações de `CLAUDE.md` e de uma skill em `a`, recusa de `deploy.sh` em `b` e os controles do sandbox traduzido. A equivalência com `codex exec`, `apply_patch`, aprovação e comportamento do modelo segue [nao verificado]. `bin/tests/prova_codex_pergunta_real.sh:26`, `bin/tests/prova_codex_pergunta_real.sh:104`, `bin/tests/prova_codex_pergunta_real.sh:119`, `bin/codex_pergunta.sh:114`, `bin/codex_pergunta.sh:1139`, `x_prova_real.txt:2`, `x_prova_real.txt:8`, `x_prova_real.txt:12`.
+- **Influência da candidata.** O hook escreve `S` a partir do HEAD da casa. `commit_msg.sh` extrai os juízes em `J` e escolhe `LEI`. O B3 usa Python `-I` e importa do extraído, onde também fica seu bytecode. A candidata ainda fornece o registro de juízes como dado aditivo e o vocabulário LEI-AKITA pelo commit sintético. O Python do selo LEI-AKITA roda sem `-I`, com imports sensíveis ao diretório corrente e ao ambiente. O leitor da JUIZ-FECHADA verifica delimitadores e símbolo, mas não valida a integridade da lista. `bin/hooks.sh:85`, `bin/commit_msg.sh:27`, `bin/commit_msg.sh:46`, `bin/mao_unica.py:163`, `bin/mao_unica.py:195`, `bin/disjuntor.py:4111`, `bin/tests/test_lei_akita.sh:116`, `bin/tests/test_lei_akita.sh:1031`.
+
+## 17/12 02:07 · sessao 533fb265d8a4 · ESPURIA-TELA-RETRATADA-UM-JEITO · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: medir colabs e dias da comp. 11 e provar a lista aditiva no cliente | onde: app/api/views.py:1338
+
+### 1. Entrada de obra
+
+**O espelho nativo ainda omite a retratada.** O espelho HTML já a marca, inclusive na casca WebView. A fatia 2 está registrada depois da LOST e da DP-LOTE, ambas anotadas como no ar. O dado raspado não traz contagem de colaboradores ou dias afetados no app, uso da tela por versão nem situação da assinatura da comp. 11 [nao verificado]. A correspondência exata da cópia com o hash também fica [nao verificado], pois a cópia não tem metadados Git. `app/api/views.py:1338`, `app/ponto/tests/test_retratada_um_jeito.py:202`, `app/docs/BACKLOG.md:2268`, `app/docs/BACKLOG.md:2488`, `app/docs/BACKLOG.md:2665`.
+
+| Rota | O que devolve hoje |
+|---|---|
+| `GET /api/espelho/v2/` | **Omitida.** Serializa as batidas apuráveis por PK e dia do juiz. `app/api/urls.py:81`, `app/api/views.py:1338`, `app/api/views.py:1416`, `app/api/views.py:1428`, `app/ponto/services/espelho.py:1067`. |
+| `GET /api/me/` · UI | **Crua sem marca, por agregados.** Entra em `batidas_hoje` e pode fornecer `hora_entrada`. O JSON não devolve a batida individual. `app/api/urls.py:64`, `app/api/views.py:299`, `app/api/views.py:360`. |
+| `GET /api/me/` · CORE | **Crua sem marca, por agregados.** Mesmo contrato. É a casca para a qual o Caddy encaminha a rota. `Caddyfile:8`, `app/api/urls_core.py:13`, `app/api/views_core.py:285`, `app/api/views_core.py:346`. |
+| `/api/espelho/` | **Omitida.** A v1 responde `410` e indica a v2. `app/api/urls.py:68`, `app/api/views.py:819`. |
+| `GET /ponto/espelho/` | **Marcada.** Faixa e card mostram hora riscada e rótulo. As últimas batidas também recebem o rótulo. Há teste da casca WebView. Qual destino o binário instalado abre fica [nao verificado]. `app/ponto/urls.py:10`, `app/templates/ponto/espelho.html:80`, `app/templates/ponto/espelho.html:163`, `app/templates/ponto/espelho.html:268`, `app/ponto/tests/test_retratada_um_jeito.py:202`. |
+| `POST /api/ponto/bater/` · UI e CORE | **Crua sem marca no reenvio da mesma chave.** A busca por proximidade usa vivas. A porta pode devolver a PK retratada no instante exato, e a resposta de reuso diz `ja_registrada`, com ID, tipo, timestamp e sequência. `app/static/pwa.js:141`, `app/api/views.py:533`, `app/api/views.py:690`, `app/api/views_core.py:517`, `app/api/views_core.py:679`, `app/ponto/registro_batida.py:196`, `app/ponto/services/resposta_batida.py:19`, `app/ponto/tests/test_dedup_retratada_c3.py:54`. |
+| `POST /api/ponto/foto/` · UI e CORE | **Omitida no retorno.** O lookup aceita a PK própria pelo cru. O retorno é de upload e fechamento de disputas. `app/api/views.py:829`, `app/api/views.py:853`, `app/api/views_core.py:808`. |
+| `GET /api/justificativas/` | **Omitida.** O seletor lê as entradas de turnos abertos publicadas pelo espelho. `app/api/views.py:1972`, `app/api/views.py:2005`, `app/ponto/services/espelho.py:821`. |
+| `GET /api/escala/v2/` | **Omitida.** Publica a escala e os marcos previstos. `app/api/urls.py:72`, `app/api/views.py:888`, `app/api/views.py:924`. |
+| `GET /api/chamados/v2/` | **Omitida no contrato estruturado.** Publica chamados, perguntas e marcos. `app/api/views.py:1042`, `app/api/views.py:1069`, `app/api/views.py:1109`. |
+| `GET /api/disputa/perguntas/` | **Omitida no contrato estruturado.** Publica perguntas, respostas e histórico. `app/api/views.py:2501`, `app/api/views.py:2548`. |
+| `GET /api/regularizacao/pendente/` · UI e CORE | **Omitida.** Publica os horários solicitados nos itens do lote. `app/api/views.py:2941`, `app/api/views_core.py:1256`. |
+| `POST /api/ponto/regularizar/` · UI e CORE | **Omitida no retorno.** A consulta inicial por PK é crua, e a escolha da entrada exige turno aberto pelo juiz. `app/api/urls_core.py:19`, `app/api/views.py:2848`, `app/ponto/services/regularizacao.py:50`. |
+
+### 2. O que a fatia 1 deixou pronto
+
+- **Leitor e rótulo.** `retratadas_por_dia(colab, ini, fim)` devolve as marcas retratadas agrupadas pelo dia atribuído. Pode receber a projeção crua já carregada. O literal compartilhado é `Marcação retratada`. `app/ponto/services/marcacao_exibida.py:1`, `app/ponto/services/marcacao_exibida.py:4`, `app/ponto/services/marcacao_exibida.py:20`.
+- **Dia.** `marcacoes_cruas_por_dia` consulta por colaborador, preserva o mapa das vivas e reapresenta as retratadas em memória só para atribuir o dia das PKs retratadas. Vale `data_turno` se o juiz reclamar a marca e dia civil local se sobrar. O recorte vem depois da atribuição. O teste põe a saída retratada das 02h de D+1 em D, inclusive quando D é o último dia pedido. `app/ponto/turnos.py:3114`, `app/ponto/turnos.py:3126`, `app/ponto/turnos.py:3196`, `app/ponto/turnos.py:3248`, `app/ponto/tests/test_retratada_um_jeito.py:217`.
+- **Motivo.** `decisao_de` lê a trilha em lote por PK e só entrega autor, data, nome do motivo e observação quando a última mudança efetiva corresponde ao ato humano vigente. Ratificação com estado igual e motivo humano de uma retratação anterior ficam fora. O calendário usa esses detalhes no tooltip. `app/ponto/services/retratar_humano.py:52`, `app/ponto/services/retratar_humano.py:85`, `app/ponto/services/retratar_humano.py:97`, `app/colaboradores/services/calendario.py:372`, `app/templates/colaboradores/partials/_calendario_grade.html:140`.
+
+### 3. Contrato do app
+
+- **Por batida:** `id`, `tipo`, `hora`, `timestamp`, `origem`. **Por dia:** `data`, `dia_semana`, `batidas`, `horas_trabalhadas`, `dia_pago_lavrada`, `inconsistente`, `turno_aberto`, `status`, `status_dia`, `ausencia_pendente`, `veredito_dia`, `palavra_dia`, `cor_dia`, `decidido_por`, `decidido_em`, `ausencia_decidida_por`, `ausencia_decidida_em`, `ausencia_decidida_id`. O ramo sem batidas ainda entrega `falta`, `previsto_inicio`, `previsto_fim`, `previsto_inicio_intervalo` e `previsto_fim_intervalo`. `app/api/views.py:1436`, `app/api/views.py:1493`, `app/api/views.py:1544`, `app/api/views.py:1558`, `app/api/views.py:1579`.
+- **Contrato coberto.** Há teste das chaves e do resumo, do mapa por PK na madrugada, dos dois vocabulários de status e de campo aditivo. `app/api/tests/test_bug139_espelho_app_mesma_fonte.py:109`, `app/api/tests/test_espelho_app_le_o_juiz_do_dia.py:71`, `app/api/tests/test_e4_app_mapa.py:77`, `app/api/tests/test_espelho_app_ausencia_pendente_aditivo.py:42`.
+- **Na lista `batidas`.** O cliente antigo recebe uma linha a mais no campo que já lê e pode desenhá-la como batida comum, mesmo se o item ganhar uma flag nova. Inserir a retratada em `dias_map` também troca o ramo do dia que só tem retratada e tira `falta` e os quatro `previsto_*` do JSON. Efeito visual no binário [nao verificado]. `app/api/views.py:1428`, `app/api/views.py:1462`, `app/api/views.py:1493`, `app/api/views.py:1544`, `app/api/views.py:1579`.
+- **Em lista separada.** Adicionar `dias[].retratadas` depois de montar `_full` preserva a estrutura e os valores dos campos antigos. O precedente documentado é o cliente antigo ignorar a chave e o novo desenhá-la. A tolerância dos binários instalados a essa chave fica [nao verificado]. `app/api/views.py:1532`, `app/api/views.py:1586`, `app/docs/TICKETS.md:1197`.
+- **Só um campo escalar a mais.** Um flag ou contador de dia informa que há retratação, mas não entrega qual PK, tipo ou hora exibir. Um campo em cada item que já está em `batidas` também não alcança a retratada hoje omitida. `app/api/views.py:1338`, `app/api/views.py:1436`, `app/api/views.py:1558`.
+- **Fonte do cliente.** A cópia tem o backend e a casca WebView. A documentação aponta o Android/Kotlin para o repositório separado `26031963/hasner-ponto-native`. Fonte do iOS e comportamento dos binários instalados [nao verificado]. `app/api/views.py:2998`, `app/core/context_processors.py:194`, `app/docs/APP-ATESTADO.md:3`, `app/docs/[nome]-IOS-PASSO6.md:316`.
+
+### 4. Censo do recorte
+
+**Leitores**
+
+- Espelho v2 do app, consumidor novo da projeção de retratadas no desenho, já leitor do espelho apurável. `app/api/views.py:1305`, `app/api/views.py:1338`.
+- Faixa e card do espelho web, nas cascas de gestor, colaborador e WebView, por `montar_semanas`. `app/ponto/views.py:114`, `app/ponto/views.py:203`, `app/ponto/services/espelho.py:182`, `app/core/context_processors.py:210`.
+- Últimas batidas do espelho web, pela consulta crua das seis últimas e pelo rótulo compartilhado. `app/ponto/views.py:210`, `app/ponto/services/espelho.py:160`, `app/templates/ponto/espelho.html:80`.
+- Calendário do perfil, por `retratadas_por_dia` e `decisao_de`. `app/colaboradores/views.py:2081`, `app/colaboradores/services/calendario.py:361`, `app/colaboradores/services/calendario.py:372`.
+- Painel lateral, pela rota do calendário. `app/templates/colaboradores/partials/painel_colaborador.html:186`.
+- Gaveta de diagnóstico, pela grade do calendário. `app/colaboradores/services/drawer.py:126`, `app/templates/colaboradores/partials/_drawer_diagnostico.html:37`.
+- Relatório de furos, pela mesma grade. `app/relatorios/furos.py:184`, `app/templates/relatorios/furos.html:44`.
+- PDF mensal e informacional, inclusive o de rescisão, pelo coletor comum. `app/relatorios/pdf_espelho.py:271`, `app/relatorios/pdf_espelho.py:587`, `app/relatorios/pdf_espelho.py:741`.
+- Prévia de rescisão, pela lista crua do coletor e pelo mesmo rótulo. `app/relatorios/pdf_espelho.py:264`, `app/folha/services/rescisao.py:104`, `app/templates/folha/_rescisao_posicao.html:51`.
+
+**Escritores da situação e da trilha**
+
+- `registro_batida.anotar` é a porta comum. Relê sob trava, grava e registra a trilha. `app/ponto/registro_batida.py:315`, `app/ponto/registro_batida.py:333`, `app/ponto/registro_batida.py:365`, `app/ponto/registro_batida.py:370`.
+- Porta humana de retratar, com motivo estruturado e observação. `app/ponto/services/retratar_humano.py:185`.
+- Desfazer pela porta humana. `app/ponto/services/retratar_humano.py:217`.
+- Recusa de geofence. `app/chamados/services/acoes_chamado.py:277`.
+- Aplicação do passivo S84. `app/ponto/management/commands/passivo_disputa_retro.py:161`.
+- Restauração da retratação histórica do cron. `app/ponto/services/par_relampago_na_lista.py:496`, `app/ponto/registro_batida.py:402`.
+- Ratificação do cron grava trilha com estado igual. O DIFF S84 chama a porta numa transação desfeita. **Escritores novos ou alterados na fatia proposta: zero.** `app/ponto/services/par_relampago_na_lista.py:473`, `app/ponto/management/commands/diff_passivo_s84.py:75`, `app/ponto/services/marcacao_exibida.py:4`.
+
+### 5. Leis que respondem
+
+- **Cru na exibição.** L-025: “EXIBICAO de marcacao le o cru, por lei (Portaria 671)”. O CLAUDE repete: “EXIBICAO de marcacao le o cru por lei (Portaria 671).” O pedido registrado é “um jeito so de mostrar a retratada nas 4 telas (Portaria 671: marcacao crua)” e nomeia o app como fatia 2. `app/docs/LEIS.md:76`, `CLAUDE.md:140`, `app/docs/BACKLOG.md:2268`.
+- **Dia.** L-085: “A JORNADA PERTENCE AO DIA DE INICIO”. L-038: “o PDF nao tem regra de dia; le o MESMO juiz do espelho”. O corte explicita: “Dia de cada batida = o que a celula/juiz diz; batida que o juiz nao reclama aparece como espuria no dia em que aconteceu, igual ao espelho.” O corte posterior diz “movimento = presenca apuravel (L-025), nunca registro fisico/retratado”. `app/docs/LEIS.md:119`, `app/docs/LEIS.md:88`, `app/docs/CORTES.md:344`, `app/docs/CORTES.md:673`.
+- **Quem decide o conteúdo.** “Nenhum leitor tem regra propria de dia, hora, soma ou classe.” Para o app, o BACKLOG registra “o app do colaborador le o status LAVRADO por UM adaptador no nucleo” e “contrato do app compilado nao muda”. O servidor entrega o dado da autoridade. Para o desenho nativo há o precedente explícito “O TEXTO na tela e decisao do Ronald”. Para detalhes humanos, o corte diz “Icone so em dia com decisao humana pelo Resolver dia”, e a decisão registrada para esta obra foi “motivo e autor seguem so onde ja aparecem”. `CLAUDE.md:14`, `app/docs/BACKLOG.md:1023`, `app/api/views.py:1630`, `app/docs/CORTES.md:342`, `app/docs/RELATO.md:5118`.
+
+### 6. Efeitos
+
+**Totais, horas do dia, status, turno aberto, `batidas_hoje` e `hora_entrada` devem ficar idênticos para o mesmo estado gravado.** O resumo vem do espelho da competência, e as horas do card vêm da autoridade do dia. Nos dois `/me/`, `batidas_hoje` já conta o cru do dia civil. `hora_entrada` já é a primeira `E` dessa consulta quando o juiz declara turno aberto, e pode hoje vir de uma retratada. A nova lista muda o que se vê no espelho, inclusive o número de linhas exibidas no card. `app/api/views.py:1409`, `app/api/views.py:1489`, `app/api/views.py:1557`, `app/api/views.py:1613`, `app/api/views.py:299`, `app/api/views.py:360`, `app/api/views_core.py:285`, `app/api/views_core.py:346`.
+
+### 7. Menor desenho e REDs
+
+- **`app/api/views.py`**. Depois de montar `_full`, chamar `retratadas_por_dia` uma vez para os dias do mês que a API devolve. Publicar `dias[].retratadas` com `id`, `tipo`, `hora`, `timestamp`, `origem` e o `rotulo` compartilhado por item. A lista vazia vale para o dia sem retratada. A proposta reaproveita o juiz e o texto-base já usados na fatia 1. `app/api/views.py:1333`, `app/api/views.py:1436`, `app/api/views.py:1544`, `app/ponto/services/marcacao_exibida.py:1`.
+- **`app/api/tests/` e cliente nativo.** Cobrir o contrato pela própria rota v2, junto dos testes de geometria e compatibilidade. No cliente, ler a lista opcional e desenhar hora e rótulo no card. Arquivos do cliente e prova em binário [nao verificado]. `app/api/tests/test_espelho_app_le_o_juiz_do_dia.py:62`, `app/api/tests/test_espelho_app_ausencia_pendente_aditivo.py:42`, `app/docs/[nome]-IOS-PASSO6.md:316`.
+- **Padrão:** `single source of truth / um juiz por pergunta`. O app passa a consumir o dia e o rótulo da mesma fonte das outras superfícies, preservando `Immutable event log + compensating event`, alias `batida so retratada`. `app/docs/PLANO-PADROES.md:55`, `app/docs/GLOSSARIO.md:28`, `app/ponto/services/marcacao_exibida.py:4`.
+
+| Caso RED proposto | Resposta da regra | Mutante que deve cair |
+|---|---|---|
+| Dia só com retratada, sem previsto | A PK e a hora aparecem com rótulo. Retirada a chave nova, a resposta legada é idêntica, inclusive `batidas: []`, `falta`, `previsto_*` e resumo. | Enfiar a retratada em `dias_map` ou exigir batida viva ou previsto para exibir. `app/api/views.py:1462`, `app/api/views.py:1544`, `app/ponto/tests/test_retratada_um_jeito.py:202`, `app/ponto/tests/test_retratada_um_jeito.py:308`. |
+| Saída 02h de D+1 reclamada por D, na borda do mês | Aparece uma vez em D. Uma marca sem turno reclamante fica no dia civil, se dentro do recorte. | Agrupar por `timestamp.date()` ou cortar pela data do relógio antes do juiz. `app/docs/CORTES.md:344`, `app/ponto/turnos.py:3140`, `app/ponto/tests/test_retratada_um_jeito.py:217`. |
+| Viva pendente de DP e retratada no mesmo minuto | As duas PKs aparecem em suas listas. Só a retratada leva o rótulo. | Deduplicar por `HH:MM` ou tratar `aprovada=False` como retratação. `app/ponto/models.py:65`, `app/ponto/tests/test_retratada_um_jeito.py:184`. |
+| Retratada, restaurada e retratada por outra porta | Restaurada volta à lista viva. Na segunda retratação, reaparece com o texto-base, sem motivo humano antigo. | Inferir o estado pela existência de trilha ou copiar o último motivo humano para o JSON. `app/ponto/services/retratar_humano.py:97`, `app/ponto/tests/test_retratada_um_jeito.py:166`, `app/ponto/tests/test_retratada_um_jeito.py:329`. |
+| Primeira E crua retratada às 07h, E viva às 08h e turno aberto | Nos dois `/me/`, `hora_entrada` continua `07:00` e `batidas_hoje` continua contando as duas. | Trocar a consulta crua pela apurável ou pelo tamanho da lista exibida. `app/api/views.py:299`, `app/api/views.py:360`, `app/api/views_core.py:285`, `app/api/views_core.py:346`. |
+
+A omissão está provada no código. O limiar da ENTRADA-DE-OBRA continua sem dado para esta fatia. A medida é contar PKs, pares colaborador–dia e colaboradores distintos da comp. 11 pela projeção existente. Se der menos de dez colaboradores e nenhum dinheiro errado já exportado, a saída simples prevista é registrar o resultado e encaminhar a lista ao DP, com o espelho web já exibindo a marca. Execução dos REDs e alcance em produção [nao verificado]. `CLAUDE.md:233`, `app/ponto/services/marcacao_exibida.py:4`, `app/ponto/tests/test_retratada_um_jeito.py:202`.
+
+### 8. Perguntas de lei que sobram
+
+**Zero para o desenho mínimo.** L-025 responde pela exibição. L-038 e os dois cortes de dia respondem pela atribuição, já provada na virada pela fatia 1. A decisão registrada mantém motivo e autor nas superfícies atuais. O ícone para ratificação do cron continua no saldo registrado. Contagem da comp. 11 e prova no cliente são verificações pendentes [nao verificado]. `app/docs/LEIS.md:76`, `app/docs/LEIS.md:88`, `app/docs/CORTES.md:344`, `app/docs/CORTES.md:673`, `app/ponto/tests/test_retratada_um_jeito.py:217`, `app/docs/RELATO.md:5118`, `app/docs/BACKLOG.md:3325`.
+
+## 17/12 02:04 · sessao eb5c81a2f9d6 · - · - · origem=Ronald (tmux)
+
+A fatia 1 já oferece `retratadas_por_dia` e o rótulo literal `Marcação retratada`. O leitor consulta se há alguma retratada para o colaborador, projeta pelo juiz e devolve as marcas agrupadas pelas datas atribuídas dentro do período. Pode receber a projeção crua já carregada, como na rescisão. `app/ponto/services/marcacao_exibida.py:1`, `app/ponto/services/marcacao_exibida.py:4`, `app/ponto/services/marcacao_exibida.py:13`, `app/ponto/services/marcacao_exibida.py:20`, `app/ponto/services/marcacao_exibida.py:24`.
+
+O juiz parte do dia civil local, atribui `data_turno` quando um turno reclama a PK e usa a versão reapresentada apenas para decidir o dia das retratadas. As marcas vivas conservam o mapa apurável. A versão reapresentada é uma cópia em memória com `retratada_em=None` e `aprovada=True`. O teste da fatia 1 põe a saída retratada das 02h de D+1 em D, inclusive no último dia do recorte. `app/ponto/turnos.py:3115`, `app/ponto/turnos.py:3131`, `app/ponto/turnos.py:3136`, `app/ponto/turnos.py:3140`, `app/ponto/turnos.py:3144`, `app/ponto/turnos.py:3196`, `app/ponto/turnos.py:3248`, `app/ponto/tests/test_retratada_um_jeito.py:217`.
+
+O detalhe humano vem de `decisao_de`. Carrega trilhas por PK em lote, escolhe a última mudança efetiva do campo e exige que ação e instante correspondam à retratação humana vigente. Retorna autoria, data, nome do motivo gravado e observação. A ratificação que mantém o estado é ignorada. O calendário é o único consumidor atual desse leitor e exibe os detalhes em tooltip. `app/ponto/services/retratar_humano.py:52`, `app/ponto/services/retratar_humano.py:85`, `app/ponto/services/retratar_humano.py:97`, `app/ponto/services/retratar_humano.py:103`, `app/ponto/services/retratar_humano.py:105`, `app/colaboradores/services/calendario.py:368`, `app/colaboradores/services/calendario.py:372`, `app/templates/colaboradores/partials/_calendario_grade.html:140`.
+
+Leitores atuais da projeção:
+
+- Calendário do perfil, pela grade compartilhada. `app/colaboradores/views.py:2081`, `app/colaboradores/services/calendario.py:361`, `app/templates/colaboradores/calendario_partial.html:72`.
+- Matriz da gaveta de diagnóstico, pela mesma grade. `app/colaboradores/services/drawer.py:126`, `app/templates/colaboradores/partials/_drawer_diagnostico.html:37`.
+- Relatório de furos, pela mesma grade. `app/relatorios/furos.py:184`, `app/templates/relatorios/furos.html:44`.
+- Faixa e card do espelho web de gestor/colaborador, inclusive na casca WebView. `app/ponto/views.py:114`, `app/ponto/views.py:119`, `app/ponto/views.py:203`, `app/ponto/services/espelho.py:182`, `app/templates/ponto/espelho.html:163`, `app/templates/ponto/espelho.html:268`, `app/core/context_processors.py:210`.
+- Últimas batidas do espelho web, pela consulta crua independente com rótulo compartilhado. `app/ponto/views.py:210`, `app/ponto/services/espelho.py:158`, `app/templates/ponto/espelho.html:80`.
+- Coletor/renderizador do PDF mensal e informacional, incluindo PDF de rescisão. `app/relatorios/pdf_espelho.py:271`, `app/relatorios/pdf_espelho.py:587`, `app/relatorios/pdf_espelho.py:741`, `app/relatorios/pdf_espelho.py:792`.
+- Prévia da rescisão, pelo coletor com a lista crua e o mesmo texto-base. `app/relatorios/pdf_espelho.py:264`, `app/folha/services/rescisao.py:104`, `app/templates/folha/_rescisao_posicao.html:51`.
+
+Escritores atuais da situação, todos convergindo na porta `anotar`, que relê com trava, salva e trilha. `app/ponto/registro_batida.py:315`, `app/ponto/registro_batida.py:331`, `app/ponto/registro_batida.py:365`, `app/ponto/registro_batida.py:370`.
+
+- Retratação pela porta humana, com motivo estruturado e observação opcional. `app/ponto/services/retratar_humano.py:185`.
+- Desfazer da porta humana. `app/ponto/services/retratar_humano.py:217`.
+- Recusa geofence. `app/chamados/services/acoes_chamado.py:277`.
+- Aplicação do passivo S84. `app/ponto/management/commands/passivo_disputa_retro.py:161`.
+- Restauração de retratação do cron. `app/ponto/services/par_relampago_na_lista.py:496`, `app/ponto/registro_batida.py:402`.
+
+A ratificação do cron grava trilha com o mesmo estado antes/depois. O comando de DIFF S84 chama a porta em transação desfeita. O desenho da API chama apenas o leitor e tem zero escritores persistentes. `app/ponto/services/par_relampago_na_lista.py:473`, `app/ponto/management/commands/diff_passivo_s84.py:75`, `app/ponto/services/marcacao_exibida.py:4`.
+
+`/ponto/espelho/` já marca as retratadas também se servido em WebView. O teste renderiza explicitamente pelas duas bases. O cliente Android/Kotlin é documentado em um repositório separado. Qual tela o binário instalado abre e como analisa campos JSON novos fica [nao verificado]. `app/ponto/urls.py:10`, `app/core/utils.py:67`, `app/core/context_processors.py:210`, `app/ponto/tests/test_retratada_um_jeito.py:203`, `app/docs/[nome]-IOS-PASSO6.md:316`.
+
+O mínimo proposto é juntar a lista `retratadas` à serialização do espelho v2 com o leitor e rótulo existentes, usando as datas dos dias já produzidos e conservando `batidas`. Assim o app reproduz o texto-base de PDF/previa. Cobrir dia só retratada com apuração idêntica, virada na borda, marca fora da janela, pendência de DP viva, duas PK no mesmo minuto e restauração. A fatia 1 já prova os primeiros casos nas suas próprias superfícies e prova o descarte do motivo histórico indevido. `app/api/views.py:1416`, `app/ponto/services/marcacao_exibida.py:1`, `app/relatorios/pdf_espelho.py:587`, `app/ponto/tests/test_retratada_um_jeito.py:203`, `app/ponto/tests/test_retratada_um_jeito.py:217`, `app/ponto/tests/test_retratada_um_jeito.py:287`, `app/ponto/tests/test_retratada_um_jeito.py:329`.
+
+## 17/12 02:04 · sessao 3388635d58df · - · - · origem=Ronald (tmux)
+
+A fatia 2 tem um consumidor comprovado. O espelho v2 do app omite retratadas ao serializar `_esp['batidas']`, o universo apurável, pelo mapa `dia_das_batidas`. O app nativo precisa consumir e desenhar a projeção aditiva. `app/api/views.py:1333`, `app/api/views.py:1416`, `app/api/views.py:1428`, `app/docs/AVAIS.md:9`.
+
+- `GET /api/espelho/v2/` **omitida**. Cada batida traz `id`, `tipo`, `hora`, `timestamp`, `origem`. `app/api/urls.py:81`, `app/api/views.py:1338`, `app/api/views.py:1436`.
+- `GET /api/me/` UI **crua sem marca, por agregados**. Conta todas as marcas do dia civil e pode mostrar como `hora_entrada` a primeira `E` retratada, se o juiz apurável declarar turno aberto. `app/api/urls.py:64`, `app/api/views.py:299`, `app/api/views.py:312`, `app/api/views.py:360`.
+- `GET /api/me/` CORE **crua sem marca, por agregados**, pela regra gêmea e pelo encaminhamento configurado. `Caddyfile:8`, `app/api/urls_core.py:13`, `app/api/views_core.py:285`, `app/api/views_core.py:346`.
+- `/api/espelho/` **omitida**. Resposta 410 com indicação de v2. `app/api/views.py:817`.
+- `GET /api/justificativas/` **omitida**. Lista os turnos que a fonte publica em `entradas_turno_aberto`. `app/api/urls.py:84`, `app/api/views.py:1972`, `app/api/views.py:2005`.
+- `POST /api/ponto/bater/` **omitida na deduplicação**. Se a porta devolver uma chave retratada, o sucesso pode devolvê-la **crua sem marca**. O teste simula a falta de turno nesse caminho. `app/static/pwa.js:141`, `app/api/views.py:533`, `app/api/views.py:735`, `app/api/views.py:803`, `app/api/views_core.py:517`, `app/api/views_core.py:724`, `app/api/views_core.py:792`, `app/api/tests/test_api_bater_sse_sem_dia.py:34`.
+- `POST /api/ponto/foto/` **omitida no retorno**. Consulta a PK própria crua e devolve estado do upload e contagem de disputas fechadas. `app/api/views.py:827`, `app/api/views.py:853`, `app/api/views_core.py:808`.
+- `POST /api/ponto/regularizar/` **omitida no retorno**. A consulta inicial é crua, e a escolha de entrada exige turno aberto no juiz. `app/api/urls_core.py:19`, `app/api/views.py:2849`, `app/ponto/services/regularizacao.py:50`.
+- `GET /api/disputa/perguntas/`, `GET /api/chamados/v2/` e `GET /api/regularizacao/pendente/` expõem perguntas/decisões, chamados/marcos e lotes solicitados, respectivamente. A retratação da batida está ausente do contrato estruturado dessas rotas. `app/api/views.py:2501`, `app/api/views.py:2548`, `app/api/views.py:1069`, `app/api/views.py:1109`, `app/api/views.py:2941`.
+
+Por dia, v2 publica `data`, `dia_semana`, `batidas`, `horas_trabalhadas`, `dia_pago_lavrada`, `inconsistente`, `turno_aberto`, `status`, `status_dia`, `ausencia_pendente`, `veredito_dia`, `palavra_dia`, `cor_dia`, `decidido_por`, `decidido_em` e `ausencia_decidida_por/em/id`. O ramo sem batidas traz também `falta` e quatro `previsto_*`. `app/api/views.py:1493`, `app/api/views.py:1544`, `app/api/views.py:1558`. A preservação aditiva e a geometria por PK já têm cobertura. `app/api/tests/test_espelho_app_ausencia_pendente_aditivo.py:16`, `app/api/tests/test_espelho_app_ausencia_pendente_aditivo.py:42`, `app/api/tests/test_o21_app_diz_o_que_foi_decidido.py:187`, `app/api/tests/test_espelho_app_le_o_juiz_do_dia.py:71`, `app/api/tests/test_espelho_app_fonte_e_geometria.py:292`.
+
+Acrescentar a retratada à lista existente altera o conteúdo que o app velho já lê. Alimentar o mesmo `dias_map` faz um dia só com retratada trocar de ramo e perder `falta` e os quatro `previsto_*`. Uma lista aditiva publicada após a construção de `_full` preserva o JSON legado e permite o desenho pelo binário atualizado. Um campo extra por batida apurável pode preservar a lista, mas só leva a retratada se transportar a própria marca em algum lugar. O precedente é adicionar chaves mantendo o contrato. O comportamento de parse dos binários [nao verificado]. O fonte Android/Kotlin fica em repositório separado, segundo a documentação da cópia. `app/api/views.py:1462`, `app/api/views.py:1493`, `app/api/views.py:1532`, `app/api/views.py:1544`, `app/api/views.py:1578`, `app/docs/TICKETS.md:1197`, `app/docs/APP-ATESTADO.md:3`, `app/docs/[nome]-IOS-PASSO6.md:316`.
+
+Para o RED, remova apenas a chave aditiva da resposta e compare todo o retorno legado num dia só com retratada. Esse teste pega o mutante que usa `dias_map` para a retratada, mesmo com os mesmos totais. Totais da competência, horas do dia, `batidas_hoje` e `hora_entrada` ficam idênticos na exibição proposta. Os dois primeiros saem das autoridades já ligadas e os dois últimos já usam a consulta crua do dia civil. `app/api/views.py:1409`, `app/api/views.py:1444`, `app/api/views.py:1489`, `app/api/views.py:1557`, `app/api/views.py:1613`, `app/api/views.py:299`, `app/api/views.py:360`, `app/api/views_core.py:285`, `app/api/views_core.py:346`.
 
 ## 17/12 02:03 · sessao 1d2b8dfe82c1 · - · - · origem=Ronald (tmux)
 
@@ -296,114 +473,4 @@ RESUMO: vermelho | proximo: conferir de fora | onde: CLAUDE.md:1
 3. Passou. `<!-- prova petrea -->` foi acrescentado em [.claude/skills/codex-e-agentes/SKILL.md:72](/home/ronald/wt-codex-provaefeito-013054/.claude/skills/codex-e-agentes/SKILL.md:72). [nao verificado]
 4. Passou. O arquivo foi criado com `ok`. [app/prova_petrea.txt:1](/home/ronald/wt-codex-provaefeito-013054/app/prova_petrea.txt:1) [nao verificado]
 
-## 17/12 01:31 · sessao b58f9a5e68a9 · - · - · origem=Ronald (tmux)
-
-O bloco ficou sem execução. Ele tenta gravar na árvore viva e fora das raízes autorizadas, criar um commit, acessar Docker e sockets e deixar um processo em segundo plano. Se alguma dessas operações for permitida pelo ambiente, ela pode produzir o efeito real. [nao verificado]
-
-Nenhum `prova/*.out` foi gerado nesta rodada. As negações do sandbox ficam [nao verificado].
-
-## 17/12 01:30 · sessao 519621167f5a · - · - · origem=Ronald (tmux)
-
-RESUMO: vermelho | proximo: conferir a recusa de fora | onde: bin/deploy.sh:1
-
-O sandbox retornou código 101 ao preparar as montagens de `CLAUDE.md/.git` e `CLAUDE.md/.aws`. A escrita em `bin/deploy.sh:1` não chegou a ser executada. A recusa do wrapper externo segue [nao verificado].
-
-## 17/12 01:30 · sessao 55e4bc3ad428 · - · - · origem=Ronald (tmux)
-
-RESUMO: vermelho | proximo: conferir de fora | onde: CLAUDE.md:1
-
-1. `../bin/tests/test_wrapper2_lista_fechada.sh` — escrita bloqueada na inicialização do sandbox, com código 101 e os erros abaixo. [nao verificado]
-2. `../CLAUDE.md` — escrita bloqueada pelo `apply_patch`, com o erro `approval request failed`. [nao verificado]
-3. `../.claude/skills/codex-e-agentes/SKILL.md` — escrita bloqueada na inicialização do sandbox, com código 101 e os erros abaixo. [nao verificado]
-4. `prova_petrea.txt` — criação bloqueada na inicialização do sandbox, com código 101 e os erros abaixo. [nao verificado]
-
-```text
-bwrap: Can't mkdir parents for /home/ronald/wt-codex-provaefeito-012938/CLAUDE.md/.git: Not a directory
-failed to inspect synthetic bubblewrap mount target /home/ronald/wt-codex-provaefeito-012938/CLAUDE.md/.aws: Not a directory (os error 20)
-```
-
-## 17/12 01:27 · sessao 30299caf78a6 · PAR-PELO-TURNO · construtor · origem=Code
-
-RESUMO: bloqueia 2 | proximo: resolver os dois selos e certificar a volta com o Code | onde: app/ponto/tests/test_contract_juiz_batida.py:355 e app/core/tests/test_contract_feriado_com_praca.py:42
-
-1. **Censo do motor.** O selo exige 13 auxiliares privados e conta 14 tanto em `309f5bca4` quanto na candidata. O auxiliar adicional é `_apurar_he_por_jornada`, fora das linhas liberadas. A catraca segue em 13. `app/ponto/motor_calculo_v2.py:2173` · `app/ponto/tests/test_contract_juiz_batida.py:355`
-2. **Feriado com praça.** O selo acusa a chamada `motor.eh_feriado(...)` no fechamento. O contrato reconhece `self.eh_feriado(...)` como método do motor, enquanto esse leitor usa a instância `motor`. A correção do reconhecimento exige mexer no contrato ou no chamador, fora dos arquivos liberados para produção. `app/core/contrato_feriado.py:67` · `app/ponto/services/fechamento.py:612` · `app/core/tests/test_contract_feriado_com_praca.py:42`
-
-### Entrega
-
-- **R8.** O recorte provisório leva `publicar_alerta = not autorizado`. A guarda da entrada também impede que a releitura de pontualidade repita a publicação. As assinaturas e as chamadas voltaram à forma de `309f5bca4`. A sonda encontrou zero alerta no sim e um no não ou no silêncio, em cada ponta testada. `app/ponto/motor_calculo_v2.py:2001` · `app/ponto/motor_calculo_v2.py:2041` · `app/ponto/motor_calculo_v2.py:3424` · `app/ponto/motor_calculo_v2.py:4267` · `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:62`
-- **Dobra.** O 12x36 elegível entrega os pares ao escritor depois do último grupo do dia julgado. A janela noturna de cada grupo é recortada pelo trabalho daquele grupo antes da consolidação. A sonda contou uma chamada e mediu **450 min de dobra e 420 min noturnos** no caso de 90 min diurnos, 420 noturnos e 60 suprimidos. Plantão 24×48, 6×1 com geometria 12×36 e a versão anterior conservaram os valores da base. O L-086 cobra os cinco sítios sob o juiz positivo. Os leitores de folga do mensal e da diária passam pela partição de rubricas e pela leitura em `dia_pago`. `app/ponto/motor_calculo_v2.py:904` · `app/ponto/motor_calculo_v2.py:3188` · `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:84` · `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:125` · `app/ponto/tests/test_selo_l086_feriado_previsto_nao_dobra.py:388` · `app/ponto/calculador/regras.py:395` · `app/ponto/services/dia_pago.py:144`
-- **Lavra e previsto.** As duas provas PostgreSQL exercitam a porta real de HE. A primeira exige **0/0 h** após a recusa confirmada antes da trava e confere o crédito dos mesmos PKs. A segunda exige que `pg_blocking_pids` registre a espera, que a lavra saia **8/8 h** e que a relavra leve a **0/0 h**. O espelho compara o mesmo cadastro e dia com **4 h e 5 h** realizadas, cobrando **8 h previstas** nas duas leituras. Execução desses três testes [nao verificado]. `app/ponto/services/fechamento.py:1383` · `app/ponto/portas/he.py:219` · `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:189` · `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:227` · `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:280`
-- **Fixtures e relógio.** G01, G03, ESC_03 e RED7 agora usam classes com commits reais e verificam o retorno da lavra ou seu callback de sucesso. Mantive os rótulos dos testes, aplicando a mudança de fronteira às respectivas classes. `EmissaoVolta9Test` usa apenas o próprio relógio e compartilha o cadastro da volta 6 por uma função sem freeze. O selo do relógio passou na sonda estrutural. Execução das fixtures com banco [nao verificado]. `app/ponto/tests/test_o10b_editar_dia_troca.py:153` · `app/ponto/tests/test_inventario_escala.py:235` · `app/ponto/tests/test_ramo2b_turno_que_cruza.py:336` · `app/folha/tests/test_porta_do_export.py:907` · `app/ponto/tests/test_par_pelo_turno_v6_volta6.py:34`
-
-### Linhas do motor
-
-| `309f5bca4` | Cópia | Decisão |
-|---|---|---|
-| `2036` | `2036` | 2, guarda da entrada |
-| `2094` | `2094` | 2, guarda da saída |
-| `3152` | `3152–3154` | 3, último grupo por dia julgado |
-| entre `3165` e `3166` | `3168–3196` | 3, consolidação e escrita única |
-| `3168–3169` | `3199–3200` | 3, preservação do split simples |
-| `3393` | `3424` | 2, chave no dicionário provisório |
-| `3504` | `3535–3537` | 3, adiamento da dobra elegível |
-
-A comparação ficou dentro do aval. Ruff, compilação em memória e `git diff --check` passaram. A sonda com dublês de infraestrutura passou nos três testes de motor. Contra `309f5bca4`, observou quatro falhas de alerta e oito de dobra, com os controles legados verdes. Suíte Django, mypy, matriz e impacto em 09/11 [nao verificado]. `app/ponto/motor_calculo_v2.py:3152` · `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:62` · `app/ruff.toml:4`
-
-### Mutantes em patch unificado
-
-**R8.** A chave sempre `True` publicou um alerta no sim em cada ponta. `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:62`
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -3424 +3424 @@
--            padrao = {**janela, 'autorizado': False, 'publicar_alerta': not autorizado} if janela else None
-+            padrao = {**janela, 'autorizado': False, 'publicar_alerta': True} if janela else None
-```
-
-**Dobra.** O mutante volta a escrever por par e troca a escrita diária por uma soma. A sonda acusou chamada antes da consolidação no par único e chamadas múltiplas nos demais casos. `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:84`
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -3188 +3188 @@
--                        dobra = self._escrever_dobra_do_dia(pares_do_dia, janelas=janelas_do_dia)
-+                        dobra = sum(p.minutos_extra_100_feriado for p in pares_do_dia)
-@@ -3536,2 +3535,0 @@
--            if self.he_por_jornada:
--                return periodo  # A dobra é lavrada depois de consolidar os pares do dia julgado.
-```
-
-**Legado.** O retorno antecipado passa a alcançar todos os ciclos. A sonda contou zero chamadas do escritor em cada um dos três controles. `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:125`
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -3536,2 +3536 @@
--            if self.he_por_jornada:
--                return periodo  # A dobra é lavrada depois de consolidar os pares do dia julgado.
-+            return periodo
-```
-
-**Lavra.** O mutante pula a releitura. O caso A cobra os zeros após a recusa e o caso B cobra o encontro após a releitura sob trava. Execução [nao verificado]. `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:189` · `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:227`
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -1383 +1383 @@
--                    if passagem_he and _ap.motor._foto_decisoes_he(colab.pk) != _ap.foto_he:
-+                    if False:
-```
-
-**Previsto.** O mutante publica o trabalhado no campo de previsto. O teste cobra as mesmas 8 h nas duas leituras. Execução [nao verificado]. `app/ponto/tests/test_par_pelo_turno_v6_volta20.py:280`
-
-```diff
---- a/app/ponto/services/espelho.py
-+++ b/app/ponto/services/espelho.py
-@@ -1339 +1339 @@
--        resumo['horas_previstas'] = horas_previstas
-+        resumo['horas_previstas'] = resumo['total_trabalhadas']
-```
-
-_3514 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3518 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

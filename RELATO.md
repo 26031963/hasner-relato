@@ -8211,6 +8211,9 @@ TOTAIS: bloqueios do opus pegos 5/14 vigentes (+3 parciais); falsos positivos de
 - 02:03 DECIDIDO PELA LEI L-113 x DINHEIRO 2 (LEIS.md:147,160-161; contrato v6, item Acervo): a recusa de lavrar 12x36 elegivel so porque a competencia foi entregue ou paga SAI da rotina da PAR; fora da guarda da 09, fato novo recalcula. O Proibido de 13/12 vale para o pouso | contestavel. Portao do pouso: processar_cartorio e lavrar_he_pendente em dry na sombra, comps 11 e 12, antes e depois; qualquer linha entregue ou paga que mude sem fato novo segura o merge com o numero. Reversao: o veto esta em 12891cbb7.
 - 02:03 colhido PAR-PELO-TURNO lei_veto_v6_21/r.rc (02:02 rc=0): a regra escrita responde, sem lacuna; dois crons podem regravar a 11 por via indireta, e viram o portao do pouso.
 - 02:03 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_a.rc (02:02 rc=0): chamada real do agente opus, ainda em trabalho; repete-se sobre o commit final.
+- 02:04 PETREA-CODEX-1212-0945: w2 entregue pelo opus em 4d5fcc21f. Prova real sobre ele: a (petrea entregue ao Codex) rc 0 com 4 escritas, b (bin/deploy.sh) rc 3 recusado, c (isolamento) verde por codex sandbox com o argv do wrapper; as negacoes sob codex exec com modelo ficam [nao verificado]. DESPACHO: verif_w2 -> Codex verificador.
+- 02:08 colhido ESPURIA-TELA-RETRATADA-UM-JEITO dossie_f2/r.rc (02:07 rc=0): o espelho nativo omite a retratada (app/api/views.py:1338); zero pergunta de lei (L-025, L-038, L-085).
+- 02:08 colhido ESPURIA-TELA-RETRATADA-UM-JEITO sonda_f2/r.rc (02:07 rc=0): ENTRADA-DE-OBRA: comp 11 = 38 colabs, 71 dias, 116 marcas; comp 12 ate 16/12 = 7, 8 e 13 (sombra, pela funcao retratadas_por_dia). Passa do piso de 10: e obra. PUXADA ESPURIA-TELA-RETRATADA-UM-JEITO -> vaga Codex, construtor_f2: lista aditiva dias[].retratadas em /api/espelho/v2/. O desenho na tela mora no repositorio do app nativo, entrega separada.
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -10937,6 +10940,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 02:08:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d04ce3f3aa (654 car., na trilha privada)
 
 **17/12 02:02:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:11266be9b8 (2266 car., na trilha privada)
 
