@@ -6,10 +6,17 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 17/12/2026 00:08:33.** Transcript: `8b711f6b-6031-4ea7-8399-a8081093aaba.jsonl` (13.2 MB). Acoes na janela: **228**.
+**Medido em 17/12/2026 00:10:59.** Transcript: `8b711f6b-6031-4ea7-8399-a8081093aaba.jsonl` (13.4 MB). Acoes na janela: **235**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 00:10:18 | Bash | Prepara as medidas dos selos das duas obras | `cd /home/ronald/saas-hasner; R=$PWD mk(){ # obra pasta wt selos... D=$R/logs/$1/$2; W=$3; shift 3; mkdir -p $D; cat > $D/lanca.sh <<EOF #!/bin/bash # um selo por vez, na jaula, no commit da copia; meta 270 s por selo, teto da bateria 300 s D=$D; W=$W; : > \$D/medida.txt; v=0 for s in $*; do SELO_SO=\$s bash $R/logs/ACORDA-NA-PORTA-USO/medida_selos_teto/host_um_selo.sh \$W > \$D/\$s.out 2>&1 </dev/ ...` |
+| 00:10:05 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/ACORDA-NA-PORTA-USO/medida_selos_teto; ls -la $D; cat $D/host_um_selo.sh; cat $D/lanca.sh 2>/dev/null; python3 bin/rc_sem_colher.py; uptime; date` |
+| 00:09:51 | Bash | Registra o aval e abre a conferência do Codex | `cd /home/ronald/saas-hasner; A=AGENTE-ENTREGA-JA-1712-0010; D=$PWD/logs/avais/$A; mkdir -p $D logs/AVAIS-1712 cat > logs/AVAIS-1712/agente_entrega_ja_1712_0010.txt <<'EOF' aval Ronald: AGENTE-ENTREGA-JA-1712-0010 -- cumpre a RAIAS item 3 do CLAUDE.md (entrega dependente de suite = comando + caminho do log; espera em subagente nunca): os dois agentes opus da sessao (ACORDA-NA-PORTA-USO s1, em /home ...` |
+| 00:09:37 | SendMessage |  | `-` |
+| 00:09:33 | SendMessage |  | `-` |
+| 00:09:24 | Bash |  | `cd /home/ronald/saas-hasner; for w in /home/ronald/wt-opus-acorda-na-porta-uso-232126 /home/ronald/wt-opus-custo-item2-225305; do echo "== $w"; git -C $w log --oneline -4; git -C $w status --short \| head; done; echo "== aval modelo"; ls -la logs/avais/PAR-MOTOR-LISTA-1612-2319 \| head -20; cat logs/avais/PAR-MOTOR-LISTA-1612-2319/lanca.sh; head -c 3500 logs/avais/PAR-MOTOR-LISTA-1612-2319/pergunt ...` |
+| 00:09:21 | ToolSearch |  | `-` |
 | 00:05:43 | Bash | Espera o próximo resultado das obras no ar | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 00:05:41 | Bash | Registra a inteira verde e confere a matriz | `cd /home/ronald/saas-hasner; python3 - <<'EOF' import subprocess h=subprocess.check_output(['date','+%H:%M'],text=True).strip() p='app/docs/RELATO.md'; L=open(p).read().split('\n') i=[k for k,l in enumerate(L) if 'colhido COBPARC-FUROS-LEITOR-PARCIAL verif_c14/r.rc' in l]; assert len(i)==1,i L.insert(i[0],f"- {h} colhido TESTE-RETRATADA-INTERMITENTE inteira_c1/r.rc (00:05 rc=0): (17/12) verde, cer ...` |
 | 00:05:30 | Bash | Tria a COBPARC e lê a inteira da TESTE-RETRATADA | `cd /home/ronald/saas-hasner; T=logs/TESTE-RETRATADA-INTERMITENTE; cat $T/inteira_c1/r.rc; grep -nE '^(Ran \|OK\|FAILED\|FAIL:\|ERROR:)\|VEREDITO\|certific\|CERTIFIC' $T/inteira_c1/suite.log \| tail -12 \| cut -c1-220; head -2 $T/PROXIMO.md \| cut -c1-300 python3 bin/disjuntor.py --triagem logs/COBPARC-FUROS-LEITOR-PARCIAL/verif_c14/r.md descartado \| tail -1 python3 - <<'EOF' import subprocess h=s ...` |
