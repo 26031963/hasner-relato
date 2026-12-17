@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 08:33** · publicado em **17/12/2026 08:37** (UTC-3)
+> Ultima resposta processada: **17/12/2026 08:40** · publicado em **17/12/2026 08:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 08:40 · sessao a589f54049a5 · UI-SETAS-CLASSE · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar a suite e o mutante | onde: app/templates/folha/index.html:54
+
+- As leituras de `contexto_volta` e `filtros` agora passam `''` ao `URLSearchParams` quando o parâmetro está ausente. [index.html](/home/ronald/wt-codex-ui-setas-classe-083853/app/templates/folha/index.html:54)
+- Os dois testes de relógio fixo fazem login dentro de cada `freeze_time`. As asserções existentes foram preservadas. [Primeiro teste](/home/ronald/wt-codex-ui-setas-classe-083853/app/core/tests/test_setas_voltar_origem.py:132) · [Segundo teste](/home/ronald/wt-codex-ui-setas-classe-083853/app/core/tests/test_setas_voltar_origem.py:141) [nao verificado]
+- **RED registrado no anexo.** O teste do clique chama a verificação na linha 212. A igualdade exata dos filtros na linha 116 rejeita `null=''` nos casos de empresa escolhida, mês mudado e ano mudado. [Chamada](/home/ronald/wt-codex-ui-setas-classe-083853/app/core/tests/test_setas_voltar_origem.py:212) · [Asserção](/home/ronald/wt-codex-ui-setas-classe-083853/app/core/tests/test_setas_voltar_origem.py:116) [nao verificado]
+
+**Mutante de `app/templates/folha/index.html:54`** — remove os dois fallbacks e restaura as leituras cruas.
+
+```diff
+diff --git a/app/templates/folha/index.html b/app/templates/folha/index.html
+--- a/app/templates/folha/index.html
++++ b/app/templates/folha/index.html
+@@ -51,8 +51,8 @@
+         return;
+       }
+       var url=new URL(b.href);
+-      var envelope=new URLSearchParams(url.searchParams.get('contexto_volta') || '');
+-      var filtros=new URLSearchParams(envelope.get('filtros') || '');
++      var envelope=new URLSearchParams(url.searchParams.get('contexto_volta'));
++      var filtros=new URLSearchParams(envelope.get('filtros'));
+       Object.entries({empresa:v.e, mes:v.m, ano:v.a}).forEach(function(par){
+         url.searchParams.set(par[0], par[1]);
+         filtros.set(par[0], par[1]);
+```
+
+`git diff --check`, análise sintática do arquivo Python e `git apply --check` do mutante passaram. Suite Django, execução do mutante no Chromium e resultado dos logins em dezembro [nao verificado]. [nao verificado]
 
 ## 17/12 08:33 · sessao a0e44db52665 · HJ-071 · verificador · origem=Code
 
@@ -613,29 +642,4 @@ Atualizei somente os números das quatro chamadas deslocadas no censo. Sem banco
 
 **Ciclo com um único colaborador.** Há uma porta de manutenção que adquire travas implícitas de pergunta sem C. `backfill_veredito_lavrado --apply` chama `bulk_update` em lote. Na reentrada do S143, o fecho adquire perguntas por PK. Se o `UPDATE` do lote adquirir duas perguntas do mesmo dono na ordem inversa, cada transação pode segurar uma e esperar pela outra. Isso permite um ciclo **P↔P** com um único dono. A catraca de `select_for_update` passou, e a ordem efetiva do `UPDATE` e a ocorrência do ciclo ficam [nao verificado]. `app/chamados/management/commands/backfill_veredito_lavrado.py:143` `app/chamados/veredito_lavrado.py:250` `app/chamados/services/disputa_emissao.py:2264` `app/chamados/models.py:1560` `app/chamados/models.py:3336`
 
-## 17/12 07:36 · sessao eef2969802e9 · PREVISTO-ZERADO-SEM-GUARDA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar RED-CERTO e suíte, depois opus verificar | onde: app/ponto/services/fechamento.py:1974
-
-Implementei a c10 nos três arquivos do brief. `travar_entrega` ficou idêntica à `main` byte a byte. Cada invalidador consulta a guarda uma vez por competência candidata, pela empresa gravada, e invalida as livres na mesma chamada. O derivado mantém o filtro pela empresa consultada, `somente_leitura` e o savepoint por competência. `app/folha/export.py:599`, `app/ponto/services/fechamento.py:1954`, `app/ponto/services/fechamento.py:2011`
-
-A view chama `aprovar` sem alterar a instância. A aprovação agora grava só `status`, `aprovado_por`, `aprovado_em` e `atualizado_em`. `app/ponto/views.py:1494`, `app/ponto/views.py:1539`, `app/ponto/services/fechamento.py:1602`
-
-**Achado na corrida.** Com relógio crescente, se o primeiro TXT confirma entre a consulta e a tomada do horário para o `UPDATE`, o estado final pode ter o carimbo zerado e `atualizado_em > gerado_em`. Na ordem edição primeiro, o toque antecederia `gerado_em`. Na ordem TXT primeiro, a guarda preservaria o carimbo. A equivalência vale para o carimbo zerado na primeira ordem, mas falha para o estado final dos timestamps. Reprodução em banco [nao verificado]. `app/folha/models.py:80`, `app/folha/management/commands/regerar_txt_dominio.py:123`, `app/ponto/services/fechamento.py:1970`, `app/ponto/services/fechamento.py:2036`
-
-**RED e mutantes esperados**
-
-| Caso | Falha esperada |
-|---|---|
-| Empresa livre ocupada, `post_save` real | Reintroduzir o salto por contenção ou vetar pela chave inteira conserva `previsto_em` e o toque antigos. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:310` |
-| Empresa livre ocupada, derivado | Os mesmos mutantes fazem a escrita afetar `0` em vez de `1`. A sonda precisa contar `1` e preservar os carimbos. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:317` |
-| Empresa guardada ocupada | Remover o veto por empresa deixa um dos invalidadores alterar os carimbos. É o controle de preservação, com passagem esperada na base. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:326` |
-| Aprovação com instância antiga | Restaurar o `save()` inteiro sobrescreve os carimbos e o valor atualizados. Retirar `atualizado_em` de `update_fields` deixa o toque anterior. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:211` |
-| Isolamento de falhas SQL | Remover o savepoint do previsto compromete vínculo e trilha. Remover o do derivado impede a segunda competência de invalidar após a falha da primeira. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:354`, `:363`, `:378` |
-| Transferência e revogação | Usar a empresa ou o corte da instância antiga erra o recorte. Aceitar o último TXT revogado, retirando o filtro `invalidada_em is None` do K6, preserva carimbos que deveriam cair. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:113`, `:127`, `:137`, `:152`, `app/folha/export.py:703` |
-
-**Quem mais lê.** Prontidão, lista e simulação leem o previsto. O vigia e o teto da ausência leem o derivado. O retrato lê o toque. A REGEN e a foto E4B leem os três. O hash do lavrador inclui previsto e derivado. `app/folha/export.py:1176`, `app/ponto/services/fechamento_lista.py:89`, `app/folha/management/commands/simular_folha.py:87`, `app/ponto/services/fechamento.py:2077`, `app/ponto/services/ausencia.py:185`, `app/folha/retrato_folha.py:1429`, `app/ponto/portas/regen_exportada.py:173`, `app/chamados/services/foto_e4b.py:301`, `app/ponto/management/commands/lavrar_dias_pagos.py:68`
-
-Sintaxe e `git diff --check` passaram. O papel de construtor veda acesso ao banco, então a suíte, os REDs na base e a execução dos mutantes ficam [nao verificado]. `app/docs/LEIS.md:149`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:229`
-
-_3655 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3656 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
