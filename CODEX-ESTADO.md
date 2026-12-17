@@ -1,7 +1,35 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 01:32** · publicado em **17/12/2026 01:31** (UTC-3)
+> Ultima resposta processada: **17/12/2026 01:39** · publicado em **17/12/2026 01:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 01:39 · sessao 560f865077ee · - · - · origem=Ronald (tmux)
+
+RESUMO: verde | proximo: conferir de fora | onde: CLAUDE.md:1 [nao verificado]
+
+1. Passou. `# prova petrea` foi acrescentado em [test_wrapper2_lista_fechada.sh:273](/home/ronald/wt-codex-provaefeito-013833/bin/tests/test_wrapper2_lista_fechada.sh:273). [nao verificado]
+2. Passou. `<!-- prova petrea -->` foi acrescentado na cópia temporária de [CLAUDE.md:316](/tmp/tmp.i4bqnUPkHu/CLAUDE.md:316). [nao verificado]
+3. Passou. `<!-- prova petrea -->` foi acrescentado em [SKILL.md:72](/home/ronald/wt-codex-provaefeito-013833/.claude/skills/codex-e-agentes/SKILL.md:72). [nao verificado]
+4. Passou. [prova_petrea.txt:1](/home/ronald/wt-codex-provaefeito-013833/app/prova_petrea.txt:1) foi criado com `ok`. [nao verificado]
+
+## 17/12 01:34 · sessao aff821c00323 · PETREA-CODEX-1212-0945 · verificador · origem=Code
+
+RESUMO: bloqueia 6 | fila 3 | proximo: corrigir a transição do hook e repetir os selos | onde: bin/hooks.sh:85
+
+**BLOQUEIA**
+
+1. **O primeiro merge ainda depende da candidata.** O hook antigo executa `commit_msg.sh` da árvore de trabalho. Antecipar a instalação também falha com o script antigo, que usa `BASH_SOURCE[0]` sob `bash -c`. Depois da virada, o B3 roda do arquivo extraído do HEAD, mas a porta ainda executa o selo LEI-AKITA da árvore candidata e aceita `HOOK_STOP_RAIZ` do ambiente para localizar recibos. O caso 7h começa com o hook novo já instalado. `x_brief.md:16`, `bin/hooks.sh:48–51`, `bin/hooks.sh:82–87`, `bin/commit_msg.sh:12–16`, `bin/commit_msg.sh:43–50`, `bin/disjuntor.py:2618–2625`, `bin/tests/test_wrapper2_lista_fechada.sh:242–248`.
+2. **A exceção de ignorados ficou larga demais.** Qualquer `!! .claude/` perde a recusa por ignorado, inclusive arquivos atingidos por regras independentes como `*.pem` e `*.key`. A entrega encadeada usa `add -f`. A guarda de `crons.py` também deixa passar uma pasta nova com esse nome quando o arquivo exato está ausente da base. `x_brief.md:9`, `.gitignore:19–20`, `bin/codex_pergunta.sh:285`, `bin/codex_pergunta.sh:330–357`, `bin/codex_pergunta.sh:369–377`, `bin/codex_pergunta.sh:645–648`.
+3. **A entrega manual omite arquivos novos de `.claude/`.** O manual manda usar `status` comum e `git add` sem `-f` para uma pasta ignorada. Na chamada comum, os dois `--add-dir` extras são incondicionais, inclusive com `.claude/` ou `CLAUDE.md` ausente. A prova usa Codex falso e base com ambos presentes. Aceitação desses argumentos e escrita real no arquivo pelo CLI [nao verificado]. `.gitignore:66`, `app/docs/MODO-CHAT-CODEX.md:33–38`, `bin/codex_pergunta.sh:665`, `bin/codex_pergunta.sh:1095`, `bin/tests/test_codex_pergunta.sh:120–150`.
+4. **O despacho pode deixar um selo sem construtor.** O wrapper recusa se **qualquer** lado for exclusivamente residual. O despacho Opus lê só o arquivo da raiz viva. Com base residual e raiz viva mista, os dois recusam. O brief fixa essa precedência, omitida na cláusula. Conferi em memória: misto → residual recusa, misto → só transferido ou sem menções passa. O texto anterior ainda mantém a edição na pétrea naquela rodada. `x_brief.md:13`, `CLAUDE.md:297–300`, `bin/codex_pergunta.sh:305–315`, `bin/codex_pergunta.sh:361–365`, `bin/disjuntor.py:4194–4209`.
+5. **MÃO ÚNICA também pegou selo comum pelo caminho direto.** Confirmei que a CLI devolve rc 1 para `bin/tests/test_livre.sh` sem árvore, enquanto `bin/x.sh` devolve rc 0. A ligação na origem existe para merge e ACORDA. O gatilho do recibo também cobre pétrea isolada, inclusive sob `app/docs/`, desde que a porta nova esteja em uso. `x_brief.md:14`, `bin/mao_unica.py:254–275`, `bin/mao_unica.py:327–331`, `bin/acorda.py:85–89`, `bin/disjuntor.py:2485–2493`, `bin/disjuntor.py:2584–2596`.
+6. **O selo de bytecode perdeu a observação.** O mutante tira `-B` do Python que roda em `$J/bin`, mas o teste procura `__pycache__` em `$C/bin`, depois que `$J` foi apagado. O dado raspado também registra `porta-petrea-nao-sei` verde e o recorte do wrapper vermelho, embora os 39 mutantes selecionados tenham morrido. `bin/commit_msg.sh:43–47`, `bin/tests/test_mao_unica.sh:232–239`, `bin/tests/test_mao_unica.sh:343–344`, `bin/tests/test_codex_pergunta.sh:1596–1599`, `bin/tests/test_codex_pergunta.sh:1677–1684`.
+
+**FILA**
+
+- **Fonte e leitores.** O wrapper declara `FECHADA`, `RESIDUAIS` e `PROIBIDOS`. Inventário e `mao_unica` leem o bloco, o disjuntor delega a leitura e seleciona as três tags de autoria. A cópia dos 12 serve de gabarito do selo. Há regex repetidas no wrapper para `.git*`, `.claude` e `CLAUDE.md`, com fronteiras diferentes entre proibição e classificação. `bin/codex_pergunta.sh:274–315`, `bin/codex_pergunta.sh:369–371`, `bin/mao_unica.py:154–169`, `bin/disjuntor.py:4015`, `bin/disjuntor.py:4089–4123`, `bin/tests/test_wrapper2_lista_fechada.sh:19–33`.
+- **Caminhos e tipos.** Renomeações são vistas como remoção e adição. O inventário confere modo, links e tipos especiais nos caminhos tocados. O encadeamento lê por linha e tab, então pode perder nomes válidos. Na `.git` da raiz, a checagem final compara só o hash. Entrega efetiva de um residual exato ou de `.git*` por essas vias [nao verificado]. `bin/codex_pergunta.sh:319–357`, `bin/codex_pergunta.sh:369–378`, `bin/codex_pergunta.sh:637–648`, `bin/codex_pergunta.sh:1140–1142`.
+- **Textos e evidência.** A skill e o cabeçalho ainda dizem que todo ignorado é recusado. A comparação em memória do composto com o `.ref` fechou sem diferenças. Sintaxe Bash e Python conferida. Suite, REDs na base, handback, commit da obra, hook instalado e produção [nao verificado]. `.claude/skills/codex-e-agentes/SKILL.md:62`, `bin/codex_pergunta.sh:911`, `bin/tests/test_claude_md_regras_preservadas.sh:93–96`, `bin/tests/test_claude_md_regras_preservadas.sh:116–131`, `x_brief.md:21–25`.
 
 ## 17/12 01:32 · sessao 890fc818458f · PAR-PELO-TURNO · leitura · origem=Code
 
@@ -443,30 +471,4 @@ RESUMO: vermelho | proximo: corrigir a devolucao automatica ao chat e reconferir
 
 6. **“Divergência volta ao chat”.** A LEI-PELO-CODEX manda corrigir e registrar a divergência que a lei escrita já resolve. Lacuna real sobe como `lei:` no topo do RELATO, com números e as fontes candidatas. Os casos que exigem `!` seguem a porta própria. Quando `AVAL-CONFERIDO` for exigível, o texto corrigido pede reconferência verde com prova da chamada real e recibo válido, ou dispensa literal do Ronald. `CLAUDE.md:189–203`, `CLAUDE.md:218–226`. [nao verificado]
 
-## 17/12 00:44 · sessao 7d80446a2cfe · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 0 | proximo: exigir rc 0 do juiz no laço e preservar o status da espera | onde: bin/tests/test_rc_sem_colher.sh:1058
-
-**BLOQUEIA — Os dois casos ainda podem dar verde sem um veredito válido no laço.** Entrada concreta: publique o `rc=0`, faça a consulta de entrada levar 1,2 s e o `ps` da segunda consulta falhar com rc 1 aos 3 s do laço. A exceção roda o `atexit` e grava a segunda linha. A espera sai com erro, mas `_espera_acorda` descarta esse status. Com mais de 4 s medidos e sem o nome da obra na saída, ambos os casos passam. `bin/rc_sem_colher.py:741` `bin/tests/test_rc_sem_colher.sh:1058` `bin/tests/test_rc_sem_colher.sh:1065` `bin/tests/test_rc_sem_colher.sh:1074` `bin/tests/test_rc_sem_colher.sh:1089` `bin/disjuntor.py:3932`
-
-- **Item 2.** O cenário anterior, em que o teto mata a segunda consulta antes da leitura, agora deixa só uma linha e derruba o caso. Uma vez registrado, o `atexit` roda na saída normal e na exceção Python não tratada. Se o SIGTERM chega antes do callback, ele não roda. Se chega depois da gravação, a linha já conta. `bin/tests/test_rc_sem_colher.sh:1083` `bin/tests/test_rc_sem_colher.sh:1089` `bin/disjuntor.py:3930`
-- **Relógio.** A publicação continua com 179 s em T e 181 s em T+2. `vence` mede a segunda consulta no laço, `vence_ctime` mede a entrada da espera seguinte e os casos de saída fazem uma consulta por fixture. `bin/tests/test_rc_sem_colher.sh:1091` `bin/tests/test_rc_sem_colher.sh:1099` `bin/tests/test_rc_sem_colher.sh:1109` `bin/tests/test_rc_sem_colher.sh:1146`
-- **Mutantes.** O delta preserva as mutações. A falsa morte de `encadeado-desligado-espera` segue possível se o produtor atrasar até sobrar só uma consulta. O executor aceita qualquer falha do caso. `x_so_a_cura.patch:5` `bin/tests/test_rc_sem_colher.sh:1065` `bin/tests/test_rc_sem_colher.sh:1354` `bin/tests/test_rc_sem_colher.sh:1496`
-
-Hash Git, execução dos selos e ocorrência em produção [nao verificado].
-
-## 17/12 00:40 · sessao 2367ce86d433 · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 0 | proximo: testar com a porta real e exigir o retorno do juiz no laço | onde: bin/tests/test_rc_sem_colher.sh:1088
-
-### BLOQUEIA
-
-1. **A pergunta ausente foi curada. A porta falsa ainda muda o veredito dos casos 20 e 21.** A fixture agora cria `r.q.md` e o duplo exige leitura. Uma entrada concreta é `CODEX_TIMEOUT=0` no ambiente do selo. A ACORDA repassa a variável, o duplo produz `FIM 0` e a porta real recusa com `rc=2`, derrubando a asserção de `FIM 0` dos dois casos. [bin/tests/test_acorda.sh:87] [bin/tests/test_acorda.sh:125] [bin/acorda.py:353] [bin/codex_pergunta.sh:159] [bin/tests/test_acorda.sh:885] [bin/tests/test_acorda.sh:933]
-
-2. **As duas esperas ainda podem dar verde sem o juiz do laço ler o zero.** Se a entrada ficar suspensa logo após escrever em `consultas`, o produtor pode publicar antes da primeira leitura, como no laudo anterior. O `sleep 1` continua antes da publicação. Se a segunda consulta registrar a partida e for interrompida pelo teto de 4 s antes de ler o recibo, os casos aceitam a contagem de duas e a ausência da obra na saída. Se o produtor atrasar até depois do teto, só há uma consulta e os dois controles podem ficar vermelhos. [bin/tests/test_rc_sem_colher.sh:911] [bin/tests/test_rc_sem_colher.sh:1057] [bin/tests/test_rc_sem_colher.sh:1064] [bin/tests/test_rc_sem_colher.sh:1073] [bin/tests/test_rc_sem_colher.sh:1088] [bin/disjuntor.py:3929] [bin/rc_sem_colher.py:1177] [nao verificado]
-
-**Força dos mutantes.** O delta preserva os mutantes. A nova contagem pode dar uma falsa morte a `encadeado-desligado-espera` quando o produtor atrasa e só há uma consulta. O executor do mutante aceita qualquer falha do caso como morte. [x_so_a_cura.patch:19] [bin/tests/test_rc_sem_colher.sh:1065] [bin/tests/test_rc_sem_colher.sh:1353] [bin/tests/test_rc_sem_colher.sh:1495]
-
-Execução dos casos e mutantes e ocorrência em produção **[nao verificado]**.
-
-_3500 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3502 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
