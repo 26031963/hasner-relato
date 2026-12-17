@@ -1,7 +1,52 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 00:17** · publicado em **17/12/2026 00:21** (UTC-3)
+> Ultima resposta processada: **17/12/2026 00:26** · publicado em **17/12/2026 00:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 00:26 · sessao bf525e9182d2 · ACORDA-NA-PORTA-USO · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 3
+
+**BLOQUEIA**
+
+1. **Motivo pode dar `OK` sem chamar o item.** Se `$TP/v/sha_vazio.out` for um diretório, o redirecionamento impede a chamada, `falhou` fica em zero e o fecho aceita o `OK`. Os `wait` também descartam o status de um filho que falhe depois de publicar o veredito. `bin/tests/test_suite_motivo.sh:42`, `bin/tests/test_suite_motivo.sh:296`, `bin/tests/test_suite_motivo.sh:388`
+2. **Codex pode certificar a saída do item anterior.** Se `$T/item` ficar legível e sem permissão de escrita depois de um caso verde, o próximo caso nem entra na função. O filho ainda consegue copiar a saída velha e publicar `VERDE`. Na rodada de mutantes, um `FALHA` velho pode virar `MORTO` para o próximo mutante. `bin/tests/test_codex_pergunta.sh:1570`, `bin/tests/test_codex_pergunta.sh:1579`, `bin/tests/test_codex_pergunta.sh:1605`
+3. **O rito por nome perdeu os mutantes.** O roteiro do CODEX-UPDATE chama só o original e o lista-fechada. Ambos podem sair verdes sem executar os 178 mutantes. `CODEX_SELO_MUTANTES_LOG=… bash bin/tests/test_codex_pergunta.sh` também deixou de gravar a tabela. Para obtê-la, a chamada agora passa pela irmã. `app/docs/CORTES.md:676`, `app/docs/LEIS.md:149`, `bin/tests/test_wrapper2_lista_fechada.sh:69`, `bin/tests/test_codex_pergunta.sh:1616`, `bin/tests/test_codex_pergunta_mutantes.sh:5`
+
+**Laudo anterior.** Exportar `CODEX_SELO_PARTE=mutantes` perdeu efeito. Irmã ausente ou com `exit 0` antes do `exec` dá vermelho no original. Remover `_vivo_juiz` dá vermelho no pai, embora o item ainda possa gravar `OK`. Morte antes de publicar o `.ver` dá vermelho nos dois selos. `p_link` e `w2_abre_pendente` agora criam o alvo antes do link. `bin/tests/test_codex_pergunta.sh:20`, `bin/tests/test_suite_motivo.sh:44`, `bin/tests/test_suite_motivo.sh:396`, `bin/tests/test_codex_pergunta.sh:1610`, `bin/tests/test_codex_pergunta.sh:707`, `bin/tests/test_codex_pergunta.sh:1032`
+
+**Chamadores.** Bateria e régua chamam os três arquivos por glob. O lista-fechada exige a irmã e segue chamando o original por `SO_CASOS`, com rc 3. A irmã limpa `SO_CASOS` e passa `--mutantes`. `SELO_MOTIVO_GUARDA_T` segue imprimindo e preservando a pasta. `bin/suite_impacto_host.sh:8`, `bin/regua.sh:138`, `bin/tests/test_wrapper2_lista_fechada.sh:42`, `bin/tests/test_wrapper2_lista_fechada.sh:69`, `bin/tests/test_codex_pergunta_mutantes.sh:5`, `bin/tests/test_suite_motivo.sh:15`
+
+**FILA**
+
+1. Apagar `sonda` de `PAPEIS`, ou apagar `sha_vazio` do inventário e da chamada, encolhe a própria expectativa. `bin/tests/test_codex_pergunta.sh:1318`, `bin/tests/test_codex_pergunta.sh:1545`, `bin/tests/test_suite_motivo.sh:29`, `bin/tests/test_suite_motivo.sh:296`
+2. A afinidade pode falhar com aviso e a execução segue. Matar o filho de `revalida` antes de `touch "$T/solta"` pode deixar o neto esperando. `bin/tests/test_codex_pergunta.sh:29`, `bin/tests/test_codex_pergunta.sh:305`, `bin/tests/test_codex_pergunta.sh:311`, `bin/tests/test_codex_pergunta.sh:1592`, `bin/tests/test_suite_motivo.sh:39`
+3. O comentário promete vermelho nas duas partes, mas trocar a chamada da irmã por `exit 0` a deixa verde quando chamada sozinha. Os 60 s das sondagens somam só os `sleep`, com `grep` e escalonamento por fora. `bin/tests/test_codex_pergunta_mutantes.sh:4`, `bin/tests/test_codex_pergunta.sh:23`, `bin/tests/test_codex_pergunta.sh:196`, `bin/tests/test_codex_pergunta.sh:308`
+
+Inventário da cópia `[4 papéis, 171 casos, 178 mutantes]` no Codex e `[2 controles, 42 mutantes]` no motivo. Teto de 300 s preservado. SHA e tempos na jaula [nao verificado]. `bin/tests/test_codex_pergunta.sh:1305`, `bin/tests/test_codex_pergunta.sh:1318`, `bin/tests/test_codex_pergunta.sh:1354`, `bin/tests/test_suite_motivo.sh:28`, `bin/tests/test_suite_motivo.sh:400`, `bin/suite_impacto_host.sh:9`
+
+| proximo: exigir execução antes de aceitar veredito e incluir a irmã no rito por nome | onde: bin/tests/test_suite_motivo.sh:42
+
+## 17/12 00:24 · sessao 3dd1f303279a · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 3 | proximo: preservar o “nao sei” para FD ilegível sem prova de ausência do vínculo | onde: bin/disjuntor.py:582
+
+**BLOQUEIA**
+
+- **Anterior 1.** Um processo persistente do mesmo UID pode abrir a saída no FD 1 ou 2 depois de nascer e permanecer não dumpável, como o `_opaco` do teste. O corte descarta esse PID pela idade e pode disparar o B1, contrariando a decisão 5. O corte entra neste diff, cujo RED usa `a1c1fca06`. Ocorrência em produção [nao verificado]. `bin/tests/test_disjuntor.sh:364`, `bin/disjuntor.py:582`, `bin/disjuntor.py:602`, `bin/disjuntor.py:690`, `x_brief.md:22`, `x_diff.patch:5`, `x_red.txt:2`.
+
+**Conferidos**
+
+- **Anterior 3, corrigido.** O selo cita `bin/disjuntor.py`, a regex o inclui e o teste exige sua presença. `bin/tests/test_disjuntor_b3cx.sh:2`, `bin/codex_pergunta.sh:299`, `bin/tests/test_wrapper2_lista_fechada.sh:45`.
+- **Anterior 4.** Sim. Com a trava presa por 300 s, o prazo de 20 s ainda reprova quem fica pendurado. O escritor normal desiste em cerca de 2 s. O FIFO também exige retorno válido em até 20 s. `bin/tests/test_disjuntor.sh:787`, `bin/tests/test_disjuntor.sh:865`, `app/core/esteira_vigia.py:850`.
+
+**FILA**
+
+1. **Anterior 2.** Bateria e régua cobrem ambas as partes. O pre-push roda zero. A chamada avulsa do brief cobre só a parte 1. `bin/suite_impacto_host.sh:7`, `bin/regua.sh:138`, `bin/pre-push.sh:14`, `bin/tests/test_disjuntor.sh:34`.
+2. `_presa` aceita qualquer erro de `flock` como prova de trava tomada. A espera do wrapper também pode expirar sem exigir `na_trava`. `bin/tests/test_disjuntor.sh:81`, `bin/tests/test_disjuntor.sh:1910`.
+3. Falha de montagem com `rc=6` ainda conta como mutante morto. A causa de cada morte no agregado [nao verificado]. `bin/tests/test_disjuntor.sh:385`, `bin/tests/test_disjuntor.sh:2191`, `x_mutantes_b1.txt:3`.
+
+Log integral das duas partes, origem da amostra em subagente, tempos antes/depois e trailer do commit [nao verificado]. [nao verificado]
 
 ## 17/12 00:17 · sessao 9a3d23642ea4 · ACORDA-NA-PORTA-USO · verificador · origem=Code
 
@@ -781,213 +826,4 @@ RESUMO: achado | proximo: seguir com R8 e levar a dobra legada ao integrador | o
 
 **R8 — DECIDIDO, cabe na lista.** Em `:3393`, a cópia `padrao` leva a chave de publicação com valor `not autorizado`. As guardas em `:2036` e `:2094` leem a chave com padrão `True`. As assinaturas ficam intactas, e `_janela_do_par` e a releitura de pontualidade continuam com o comportamento atual porque usam a janela sem essa chave. Execução [nao verificado]. `x_aval.txt:1` · `app/ponto/motor_calculo_v2.py:1972–1978,2001,2036,2041,2094,2118–2120,3392–3396,4234–4235`
 
-## 16/12 23:27 · sessao a94778a7c496 · AVISO-ABONO-EM-DIA-TRABALHADO · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: Code validar a suite, o RED e o mutante | onde: app/ponto/services/vigia_ausencia.py:58
-
-`datas_de_abono_com_batidas` agora devolve `[]` para qualquer status diferente de `aprovada`. Conferi que a reabertura atualiza e grava o status na mesma instância que o Resolver e o Haiku passam à consulta. [Filtro](/home/ronald/wt-codex-aviso-abono-em-dia-trabalhado-232444/app/ponto/services/ausencia.py:253) · [Gravação](/home/ronald/wt-codex-aviso-abono-em-dia-trabalhado-232444/app/ponto/services/ausencia.py:1160) · [Resolver](/home/ronald/wt-codex-aviso-abono-em-dia-trabalhado-232444/app/ponto/services/veredito_celula.py:538) · [Haiku](/home/ronald/wt-codex-aviso-abono-em-dia-trabalhado-232444/app/core/views_ia.py:1009)
-
-Os dois testes usam datas fixas e exigem que o mesmo atestado rejeitado volte como `aguardando_documento`, com batida apurável. O mutante remove apenas o `if` novo e seu `return []`. Na base e no mutante, a falha esperada é o aviso indevido no toast do Resolver e no JSON do Haiku. [Asserção do Resolver](/home/ronald/wt-codex-aviso-abono-em-dia-trabalhado-232444/app/ponto/tests/test_veredito_view.py:149) · [Asserção do Haiku](/home/ronald/wt-codex-aviso-abono-em-dia-trabalhado-232444/app/core/tests/test_haiku_cirurgico.py:175) [nao verificado]
-
-O Vigia filtra por `aprovada` no SELECT e deixa `status` fora do `.only()`. A nova leitura pode acrescentar uma consulta por linha. O custo real fica [nao verificado]. [Consulta do Vigia](/home/ronald/wt-codex-aviso-abono-em-dia-trabalhado-232444/app/ponto/services/vigia_ausencia.py:56)
-
-A sintaxe dos três arquivos e `git diff --check` passaram. Suite, RED e mutante com banco [nao verificado]. [nao verificado]
-
-## 16/12 23:27 · sessao df909511f3e5 · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: vermelho | proximo: Code retomar a verificação em uma volta válida | onde: .gitignore:53
-
-Os testes criaram `logs/` em fixtures temporárias sob `bin/tests/`, alcançadas pela regra de ignore. Removi as fixtures. Pela regra de escopo do brief, essa execução invalida a volta com rc 3. A candidata ficou nos seis arquivos autorizados para inspeção. `.gitignore:53`, `bin/tests/test_colher_rc.sh:6`, `bin/tests/test_rito.sh:32`
-
-| Decisão | Causa, alteração e leitores |
-|---|---|
-| **1. Armação** | A abertura do construtor agora exige a cadeia preparada pela sessão e imprime `--encadeia`. O selo executa o comando impresso e a chamada direta contra a mesma porta fictícia e confere plano, SHA e gatilho. A chamada direta real fica por conduta da sessão. `bin/rito.py:50`, `bin/rito.py:74`, `bin/codex_pergunta.sh:587`, `bin/tests/test_rito.sh:163` |
-| **2. Relógio** | O mtime do plano limitava também os elos tardios. O predicado compartilhado usa a publicação na cabeça e o recibo elegível no elo. Cron, colheita e espera passam pelo mesmo juiz. A fixture cobre o recorte aos 270 s e as bordas de 179 e 180 s. `bin/rc_sem_colher.py:563`, `bin/rc_sem_colher.py:644`, `bin/acorda.py:333`, `bin/colher_rc.py:104`, `bin/disjuntor.py:3929`, `bin/tests/test_colher_rc.sh:369` |
-| **3. Continuidade** | O leitor destacado descartava o rc do titular. Agora registra `FIM` sob `lanca.lock`, pelo escritor da trilha, com o mesmo par, geração, PID, rc e identidade do recibo ou sua ausência. O juiz cruza esses dados com a publicação, o SHA e o recibo vivo. Fim ainda ausente fica pendente. Reescrita, geração ou publicação divergente, pausa, estacionamento e morte por sinal devolvem à sessão. `bin/codex_admissao.py:135`, `bin/codex_admissao.py:301`, `bin/acorda.py:186`, `bin/acorda.py:272`, `bin/acorda.py:320`, `bin/rc_sem_colher.py:478`, `bin/rc_sem_colher.py:563`, `bin/rc_sem_colher.py:881`, `bin/tests/test_colher_rc.sh:421` |
-| **4. Reserva** | A deduplicação isolada por lançador confundia pares distintos. A reserva agora identifica par e recibo, e a retomada após o vencimento exige `SEM_GO`. A passagem grava a reserva antes do GO sob a trava existente. O selo cobre par distinto, reserva inconclusiva e duas passagens concorrentes. `bin/acorda.py:333`, `bin/rc_sem_colher.py:335`, `bin/rc_sem_colher.py:535`, `bin/tests/test_colher_rc.sh:449` |
-| **5. Papel e execução** | A cabeça legada passava sem julgamento da execução. Cabeça e elo agora passam pelo mesmo reconhecimento de chamadas literais às portas conhecidas. Essa foi uma escolha de implementação para devolver à sessão qualquer lançador cuja execução a cópia não permita provar, inclusive um rótulo mecânico com comando vedado. Cron, colheita e espera herdam o resultado. `bin/acorda.py:93`, `bin/rc_sem_colher.py:563`, `bin/tests/test_colher_rc.sh:494` |
-| **6. Pré-verificador** | O pré-verificador Codex de leitura pode sair em mão única com diff legível e aceite da volta. O juiz usa a V6 `colhido` do recibo vivo do RED e exige, na mesma linha, `RED-CERTO <obra> <teste> ok` e o SHA completo recebido pelo wrapper. Aceite ausente, abreviado, divergente ou contraditório, diff ilegível e rota com sonda devolvem à sessão. `app/docs/PROMPTS.md:3225`, `bin/acorda.py:145`, `bin/rc_sem_colher.py:395`, `bin/rc_sem_colher.py:607`, `bin/tests/test_colher_rc.sh:519` |
-| **7. Triagem** | A colheita precisava distinguir a publicação instalada do candidato para validar a cabeça separada de leitura. Por isso `colher_rc.py` passou a fornecer essa identidade ao juiz. A leitura exige recibo ligado ao verificador e laudo e `.id` da mesma execução. O selo confere que um achado chega à sessão sem promover a inteira nem gravar veredito. `bin/colher_rc.py:104`, `bin/colher_rc.py:139`, `bin/rc_sem_colher.py:497`, `bin/disjuntor.py:1603`, `bin/tests/test_colher_rc.sh:568` |
-
-Nas execuções locais, observei os sete casos falharem na base e sob os mutantes pelas asserções esperadas. A checagem final de sintaxe, `git diff --check` e a consulta à guarda dos seis arquivos passaram. A suíte completa da candidata final, a certificação pelo Code e pelo Opus, o disparo real em mão única no vercode e a medição posterior ficam [nao verificado]. A régua anterior fornecida foi de 276 turnos e 1,208 ponto de `%COTA` em 99 min. `bin/tests/test_rito.sh:163`, `bin/tests/test_colher_rc.sh:369`, `bin/tests/test_colher_rc.sh:893`, `bin/disjuntor.py:4007`, `x_3_contrato_3b.md:49`
-
-### Mutantes contra a candidata
-
-**1. Omitir `--encadeia` da chamada direta.** A porta fictícia fica sem plano armado. `bin/tests/test_rito.sh:163`
-
-```diff
---- a/bin/tests/test_rito.sh
-+++ b/bin/tests/test_rito.sh
-@@ -190,5 +190,5 @@
-         comando = saida.getvalue().partition(' comando=')[2]
-         direto = ['env', f'CODEX_OBRA={OBRA}', 'CODEX_PAPEL=construtor', self.produtor,
--                  '--construtor', self.copia, '--encadeia', CADEIA, HASH, self.pergunta, resposta]
-+                  '--construtor', self.copia, HASH, self.pergunta, resposta]
-         esperado = (f'- estado: armada\n- quem: pista\n- sha: {HASH}\n'
-                     '- travada por: construtor-v1/r.rc\n- lanca: red-v1/lanca.sh\n'
-```
-
-**2. Manter a publicação como origem do elo tardio.** O recorte de 270 s perde o próximo GO. `bin/tests/test_colher_rc.sh:369`
-
-```diff
---- a/bin/rc_sem_colher.py
-+++ b/bin/rc_sem_colher.py
-@@ -586,5 +586,5 @@
-                     self.devolvidos[obra] = saida, 'leitura e decisao da sessao'
-                     return None
--                rc, origem = saida, recibo[0] / 10**9
-+                rc = saida
-                 continue
-             if self.pausada or estacionada:
-```
-
-**3. Aceitar o zero vivo como prova de término.** O recibo reescrito volta a avançar. `bin/tests/test_colher_rc.sh:421`
-
-```diff
---- a/bin/rc_sem_colher.py
-+++ b/bin/rc_sem_colher.py
-@@ -491,7 +491,5 @@
- 
-     def _recibo_do_fim(self, t, foto):
--        return (foto is not None and _zero(foto[2]) and len(t.fim) >= 3 and t.fim[0] == '0'
--                and t.fim[1].isdigit() and t.fim[2] == self._chave_recibo(foto)
--                and t.lancado_em * 10**9 <= foto[0] <= int(t.fim[1]))
-+        return foto is not None and _zero(foto[2])
- 
-     def _laudo(self, rc, foto, laudo, sha, publicacao):
-```
-
-**4. Deduplicar pelo lançador.** O histórico de um par bloqueia outro gatilho. `bin/tests/test_colher_rc.sh:449`
-
-```diff
---- a/bin/rc_sem_colher.py
-+++ b/bin/rc_sem_colher.py
-@@ -535,4 +535,6 @@
-     def _reservado(self, rc, lanca, foto):
-         par = self._rel(rc), self._rel(lanca)
-+        if par[1] in self.trilha.lancas:
-+            return True
-         tentativas = self.trilha.tentativas.get(par, ())
-         chave = self._chave_recibo(foto)
-```
-
-**5. Restaurar a exceção da cabeça.** A cabeça com execução vedada fica elegível para GO. `bin/tests/test_colher_rc.sh:494`
-
-```diff
---- a/bin/rc_sem_colher.py
-+++ b/bin/rc_sem_colher.py
-@@ -599,4 +599,6 @@
-                 return None
-             execucao = AC._passo(self.raiz, lanca, sha, tipo)
-+            if i == 0 and execucao is None and AC._arquivo(lanca):
-+                execucao = AC.Execucao('red', lanca.read_text())
-             if execucao is None or (execucao.tipo == 'triagem' and (
-                 cadeia or not self._laudo(rc, foto, execucao.laudo, sha, versao)
-```
-
-**6. Voltar a exigir mão dupla.** O controle com diff identificado e aceite válido perde o GO. `bin/tests/test_colher_rc.sh:519`
-
-```diff
---- a/bin/rc_sem_colher.py
-+++ b/bin/rc_sem_colher.py
-@@ -607,5 +607,5 @@
-                 red = (rc, foto[0] / 10**9) if i == 0 else red
-                 if (red is None or not _aceite_red(self.relato, *red, sha, self.agora)
--                        or M._name_status(str(self.raiz), 'HEAD...' + sha) is None):
-+                        or M.mao_unica(M._name_status(str(self.raiz), 'HEAD...' + sha))[0]):
-                     self.devolvidos[obra] = rc, 'diff ou aceite RED-CERTO sem prova'
-                     return None
-```
-
-**7. Dispensar o vínculo do laudo.** A colheita aceita a leitura com laudo trocado. `bin/tests/test_colher_rc.sh:568`
-
-```diff
---- a/bin/rc_sem_colher.py
-+++ b/bin/rc_sem_colher.py
-@@ -599,7 +599,5 @@
-                 return None
-             execucao = AC._passo(self.raiz, lanca, sha, tipo)
--            if execucao is None or (execucao.tipo == 'triagem' and (
--                cadeia or not self._laudo(rc, foto, execucao.laudo, sha, versao)
--            )):
-+            if execucao is None or (execucao.tipo == 'triagem' and cadeia):
-                 self.devolvidos[obra] = rc, 'execucao ou laudo sem prova'
-                 return None
-```
-
-### Patch para o Opus
-
-O caso 25 complementa a decisão 3. Usa o titular real sobre uma fixture para conferir lease, PID, `RC 143` e identidade do recibo verde deixado pelo executor morto por sinal. O mutante 3 permite o segundo GO. O patch passou por `bash -n` em memória. A execução do caso fica [nao verificado]. Os casos legados que publicam o recibo à mão depois da saída do lançador precisam de revisão para o vínculo novo. `bin/tests/test_acorda.sh:78`, `bin/tests/test_acorda.sh:725`, `bin/tests/test_acorda.sh:869`, `bin/codex_admissao.py:135`
-
-```diff
---- a/bin/tests/test_acorda.sh
-+++ b/bin/tests/test_acorda.sh
-@@ -869,8 +869,64 @@
-   _para pouso 'mutantes=mut_c5/lanca.sh pouso=fim_c5/lanca.sh' mut_c5 0 "$(_par c5 red_c5)" "$(_par red_c5 mut_c5)" [nao verificado]
- )
- 
-+# F1c: o titular conserva a lease depois do --uma-vez. Um zero escrito antes
-+# de o executor morrer por sinal nao e prova para o proximo elo.
-+caso_25() (
-+  set -e
-+  _arvore 25
-+  mkdir -p "$A/app/docs" "$O/executor" "$O/candidato"
-+  printf '# RELATO — esteira saas-hasner\n' > "$A/app/docs/RELATO.md"
-+  cat > "$A/bin/suite.sh" <<'SUITE' [nao verificado]
-+#!/bin/bash
-+printf 'disparo\n' >> "$SELO_CONTADOR"
-+[[ "$4" != mutante ]] || exit 0
-+for _ in {1..150}; do
-+  if [[ -f "${SELO_CONTADOR%/*}/libera" ]]; then
-+    printf 'rc=0\n' > "$PWD/logs/OBRA-SELO/executor/r.rc"
-+    kill -TERM "$PPID"
-+    exit 0
-+  fi
-+  sleep 0.02
-+done
-+exit 70
-+SUITE [nao verificado]
-+  chmod +x "$A/bin/suite.sh" [nao verificado]
-+  cat > "$O/executor/lanca.sh" <<'LANCA'
-+bin/suite.sh --dir . --only core [nao verificado]
-+rc=$?
-+echo "rc=$rc" > logs/OBRA-SELO/executor/r.rc
-+exit "$rc"
-+LANCA
-+  printf 'exec bin/suite.sh --dir . --only mutante\n' > "$O/candidato/lanca.sh"
-+  _publica red 0
-+  _plano red executor "$SHA" 'mutantes=candidato/lanca.sh'
-+  _passa
-+  _espera_contador 1
-+  if flock -n "$A/logs/vagas/vaga.1" true; then
-+    printf 'lease saiu com o --uma-vez\n' >&2
-+    exit 1
-+  fi
-+  : > "$A/libera"
-+  prazo=$((SECONDS + 4))
-+  until grep -q $'\tFIM\t' "$D"; do
-+    (( SECONDS < prazo )) || { printf 'FIM ausente apos sinal\n' >&2; exit 1; }
-+    sleep 0.02
-+  done
-+  pid=$(awk -F '\t' '$2 == "LANCADO" {print $7}' "$D")
-+  hash=$(sha256sum "$O/executor/r.rc"); hash=${hash%% *}
-+  mtime=$(python3 -B -c 'import pathlib,sys; print(pathlib.Path(sys.argv[1]).stat().st_mtime_ns)' "$O/executor/r.rc")
-+  awk -F '\t' -v pid="$pid" -v id="$mtime:$hash" '
-+    $2 == "FIM" { split($7, d, " "); ok = NF == 7 && d[1] == pid && d[2] == 143 && d[4] == id }
-+    END { exit !ok }
-+  ' "$D"
-+  _passa
-+  _quieto 1
-+  _igual lancamentos 1 "$(awk -F '\t' '$2 == "LANCADO" {++n} END {print n+0}' "$D")"
-+)
-+
-+if (( $# == 0 )); then set -- {1..25}; fi
- falhou=0
--for n in {1..24}; do
-+for n in "$@"; do
-   "caso_$n"
-   rc=$?
-   if (( rc == 0 )); then
-```
-
-_3475 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3477 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
