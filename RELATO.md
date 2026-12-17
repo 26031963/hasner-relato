@@ -8307,6 +8307,14 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 04:08 superado O10-D-PERMUTA-RECIPROCA inteira_j12/r.rc (04:08 rc=3): cancelada, j13 substitui
 - 04:08 PRE-APROVADO (a): cancelado job 1217040220_64ba7130 na pista3, volta superada de O10-D-PERMUTA-RECIPROCA, log volta_j12
 - 04:08 superado O10-D-PERMUTA-RECIPROCA construtor_j13/r.rc (04:08 rc=2): lancador sem anexo, o Codex nao abriu; relancado com o laudo anexado
+- 04:12 colhido PREVISTO-ZERADO-SEM-GUARDA volta_c6/r.rc (04:12 rc=0): volta verde, verificador aberto
+- 04:15 colhido DESLIGADO-PORTA-DO-CHAMADO construtor_c19e/r.rc (04:13 rc=0): 224 testes sem banco verdes; diff lido; vai ao recorte com banco
+- 04:15 colhido O10-D-PERMUTA-RECIPROCA construtor_j13/r.rc (04:14 rc=0): permissao conferida nas duas portas; 4 mutantes descritos; o teste de isolamento (app/tenants/test_isolamento.py:52) usava autor sem permissao e foi ajustado pela sessao, 1 linha
+- 04:15 colhido UI-SETAS-CLASSE censo_1712/r.rc (04:14 rc=0): 90 setas em 89 telas; 3 telas com retorno errado, 1 com include quebrado; UI-03 (offline) sem pai unico
+- 04:16 superado O10-D-PERMUTA-RECIPROCA recorte_j13/r.rc (04:16 rc=2): tenants nao e label do recorte; relancado sem ele, o isolamento roda no control-plane a parte
+- 04:16 colhido PREVISTO-ZERADO-SEM-GUARDA verif_c6/r.rc (04:15 rc=0): bloqueia 1, os dois invalidadores vetam pela chave da guarda e nao por empresa; fila 2
+- 04:16 superado PREVISTO-ZERADO-SEM-GUARDA inteira_c6/r.rc (04:15 rc=3): nao rodou, verificador com bloqueio
+- 04:16 LACO PREVISTO-ZERADO-SEM-GUARDA: mesmo arquivo (fechamento.py) e contagem 0 para 1; Codex leitura decide (laco_c6); sem construtor ate la
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
