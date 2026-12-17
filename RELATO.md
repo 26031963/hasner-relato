@@ -8727,6 +8727,23 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 10:46 colhido O122-ETAPA-2 volta_c5/r.rc (10:45 rc=0): volta verde, verificador no ar
 - 10:47 aval PAR-RECORTE-B-V2-1712-1050 recebido, substitui inteiro o 1045: opcao (b); a pauta da 09 volta para a fatia do escritor unico, que cura os cinco casos (corrige a linha das 10:44); conferencia do 1045 parada por superada
 - 10:47 DESPACHO PAR-RECORTE-B-V2-1712-1050: conferencia do aval, mapa e matriz, reapontar a trava das quatro obras -> Codex
+- 10:48 superado PAR-RECORTE-B-1712-1045 r.rc (10:47 rc=0): a conferencia tinha terminado antes da parada; unica ressalva era o numero da fatia, que o aval nao fixa. Entra como correcao 3 na conferencia do V2, relancada
+- 10:48 colhido O10-D-PERMUTA-RECIPROCA host_j14_mede/r.rc (10:46 rc=1): 138 selos, 9 vermelhos e 3 fora do teto de tempo. Tres sao dos censos que o comboio ORFAOS corrige; quatro nao medem em copia isolada (sem banco, sem carimbo de deploy, hooks); inventario pessoal e guarda de rm ainda sem causa provada
+- 10:48 PUXA O10-D-PERMUTA-RECIPROCA -> comboio ORFAOS, ACORDA e CUSTO: traz os censos e o selo mais curto
+- 10:48 ACORDA-NA-PORTA-USO espera o comboio com a ORFAOS: o aprovado tem de ser a arvore da juncao k3
+- 10:50 colhido A4-HISTORICO-UMA-ESPERA construtor_c1/r.rc (10:47 rc=0): frase unica da espera; commit 28c72415b; cadeia c1 no ar
+- 10:50 PUXADA A4-HISTORICO-UMA-ESPERA -> recorte, volta, verificador e inteira c1
+- 10:50 colhido PAR-PELO-TURNO mapa_f7/r.rc (10:47 rc=0): mapa e matriz com 0 pergunta de lei; amostra de 10 sitios conferida na main
+- 10:50 PUXADA PAR-PELO-TURNO -> construtor_f7 (escritor unico, cinco defeitos); abre so com a conferencia do V2 verde
+- 10:51 colhido O155 leitura_causa/r.rc (10:49 rc=0): 522 de 1.772 mensais contam dias_previstos diferente da celula, 350 pessoas; o contador soma ausencia em folga e tira falta em dia de trabalho (fechamento.py:1292)
+- 10:51 O155 nao abre cura: a linha dela manda a divergencia ir a mesa antes; falta medir se o TXT muda (sonda_devido, so leitura, na sombra)
+- 10:51 colhido O122-ETAPA-2 inteira_c5/r.rc (10:51 rc=3): verificador c5 deixou 1 bloqueio (eram 2): tipo cadastrado no meio da leitura derruba a busca, views.py:149; a inteira nao rodou
+- 10:51 PUXADA O122-ETAPA-2 -> construtor_c6, so essa cura; laco nao dispara, a contagem caiu
+- 10:52 colhido PAR-PELO-TURNO reaponta_4/r.rc (10:51 rc=0): das quatro obras, FOLHA-ONLINE anda ja; INTERVALO e TOLERANCIA esperam a fatia 1/7 (HE por jornada); PREVISTO espera a 7/7 (escritor unico); BACKLOG e PROXIMO das quatro reapontados
+- 10:52 PUXA INTERVALO-PRE-ASSINALADO-CONTRATO -> PAR-PELO-TURNO fatia 1/7: usa o par julgado e o C9 que ela publica
+- 10:52 PUXA TOLERANCIA-SEM-LEITOR -> PAR-PELO-TURNO fatia 1/7: le o dia julgado e as pontas publicadas
+- 10:52 PUXA PREVISTO-ZERADO-SEM-GUARDA -> PAR-PELO-TURNO fatia 7/7: a guarda entra no escritor que ela deixar
+- 10:53 PUXADA FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO -> construtor_c93: a main e a c92 (14db3d59c) batem em 11 arquivos; resolve a juncao e renumera ponto 0079 para 0081; andaime 0181d8ddf nunca pousa
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -11453,6 +11470,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 10:53:13 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:1b7cfba6b7 (59 car., na trilha privada)
 
 **17/12 10:41:48 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:dc439b2f86 (738 car., na trilha privada)
 
