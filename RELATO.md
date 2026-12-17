@@ -8376,6 +8376,11 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 05:27 colhido PREVISTO-ZERADO-SEM-GUARDA laco_c7/r.rc (05:26 rc=0): LACO manda redesenhar
 - 05:27 DECIDIDO PELA LEI PARADA 3 (LACO) e MENOS-E-MAIS: redesenho na menor forma, trava de Empresa sem espera dentro do invalidador, em vez da trava na entrada de todos os atos (alcance medido: 3 linhas da empresa 1) | contestavel
 - 05:27 PUXADA PREVISTO-ZERADO-SEM-GUARDA -> vaga Codex, construtor_c8
+- 05:29 colhido UI-PILULA-HE-CENTRAL-COMPETENCIA-EM-FECHAMENTO recorte_c3/r.rc (05:27 rc=1): um teste chamava a revogacao do TXT com argumento errado
+- 05:29 colhido UI-PILULA-HE-CENTRAL-COMPETENCIA-EM-FECHAMENTO verif_c3/r.rc (05:27 rc=3): nao abriu
+- 05:29 colhido UI-PILULA-HE-CENTRAL-COMPETENCIA-EM-FECHAMENTO inteira_c3/r.rc (05:27 rc=3): nao rodou
+- 05:29 c4 f39c3a5fe corrige a chamada do teste; cadeia c4 armada
+- 05:29 colhido PETREA-CODEX-1212-0945 selo_w4c/r.rc (05:27 rc=0): os 3 selos verdes
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
