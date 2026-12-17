@@ -8187,6 +8187,7 @@ TOTAIS: bloqueios do opus pegos 5/14 vigentes (+3 parciais); falsos positivos de
 - 01:17 colhido COBPARC-FUROS-LEITOR-PARCIAL postmortem_j16/r.rc (01:17 rc=0): classe (b), viu e a triagem descartou. O verif_c14 trazia o orfao no item FILA 6 e a triagem das 00:05, minha, o deixou na fila contra a L-111; custou uma inteira e um opus final. Nao e falha do Codex nem MODO-COMUM.
 - 01:20 colhido COBPARC-ARVORE-ENSAIO-1712-0057 r.rc (01:19 rc=0): vermelho por omissao (motivo do pouso, forma do ERRO-BOBO, formula do registro); nenhum item contraria regra. Precisao aceita: o ensaio so se refaz se a arvore efetiva mudar. DECIDIDO PELA LEI PARADA 3 (LEI-PELO-CODEX): entra a redacao do Codex, literal | contestavel.
 - 01:20 DESPACHO COBPARC-ARVORE-ENSAIO-1712-0057: reconferencia 2 -> Codex verificador; verde grava o recibo e abre a c15.
+- 01:22 colhido COBPARC-ARVORE-ENSAIO-1712-0057 r.rc (01:21 rc=0): reconferencia 2 verde, recibo gravado pelo disjuntor; COBPARC-FUROS-LEITOR-PARCIAL construtor_c15 aberto as 01:21 (tira o orfao `pendente` de leitor_celula.py, L-111).
 - 00:56 COBPARC-FUROS-LEITOR-PARCIAL: commit de ensaio 184504317 de um pai em /home/ronald/wt-ensaio-cobparc-005606, arvore ca9dd0e60 igual a juncao de 1a18280e2 (ponta do comboio da ORFAOS) com 22787f7d2; cmp de 5013 arquivos, 0 diferentes; inteira pre-opus no ar. Se a ORFAOS nao pousar, a arvore se refaz.
 - 00:51 colhido PETREA-CODEX-1212-0945 dossie_w1/r.rc (00:50 rc=0): os 4 bloqueios existem, com cura e RED de cada um. Pergunta 1 do dossie: DECIDIDO PELA LEI PARADA 5 (a mais restritiva): selo que so nomeia deploy ou raspador na base ou na copia fica com o opus | contestavel.
 - 00:51 DESPACHO PETREA-CODEX-1212-0945: construcao -> opus em /home/ronald/wt-opus-petrea-005133, sobre a ponta da ACORDA (que toca o disjuntor e o mesmo selo) | pouso depois da ESMERIL fatia 1 e da ACORDA.
@@ -10898,6 +10899,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 01:22:01 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d4068d3db0 (680 car., na trilha privada)
 
 **17/12 01:16:25 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:4815dd4948 (54 car., na trilha privada)
 

@@ -1,7 +1,77 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 01:19** · publicado em **17/12/2026 01:20** (UTC-3)
+> Ultima resposta processada: **17/12/2026 01:26** · publicado em **17/12/2026 01:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 01:26 · sessao 27a5639829f0 · COBPARC-FUROS-LEITOR-PARCIAL · construtor · origem=Code
+
+RESUMO: verde | proximo: certificação pelo Code e revisão pelo opus | onde: app/escala/services/leitor_celula.py:203
+
+Retirei a cópia de `pendente` para a grade e o teste dessa projeção. Os dois arquivos de escala coincidem byte a byte com `1379f63ee611a6ae687e68c8d690a66e35c2ea29`. `git diff --check` passou. [leitor_celula.py:203](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-011623/app/escala/services/leitor_celula.py:203) · [test_t41_leitor_celula.py:273](/home/ronald/wt-codex-cobparc-furos-leitor-parcial-011623/app/escala/tests/test_t41_leitor_celula.py:273)
+
+| Linha na base em `app/folha/tests/test_causas.py` | O que provava na grade | O que prova agora na ata |
+|---|---|---|
+| 314 | A saída das 19h vinha carimbada. | Asserção repetida removida. `marcos_pendentes` aponta só a saída das 19h. `app/folha/tests/test_causas.py:311` |
+| 374 | O caso com realizado e sem hora conhecida vinha sem pendência. | Asserção repetida removida. A ata retorna lista vazia. `app/folha/tests/test_causas.py:372` |
+| 729 | A parcial furada vinha sem pendência. | A ata da parcial furada retorna lista vazia. `app/folha/tests/test_causas.py:729` |
+| 754 | Os dois dias com nominais acesas vinham sem pendência. | A ata de cada dia retorna lista vazia. `app/folha/tests/test_causas.py:756` |
+| 791 | A parcial furada ao lado da folga vinha sem pendência. | A ata da parcial furada retorna lista vazia nas duas variações de sobra na folga. `app/folha/tests/test_causas.py:795` |
+| 1004 | A parcial noturna vinha sem pendência. | Asserção repetida removida. A ata noturna retorna lista vazia. `app/folha/tests/test_causas.py:1000` |
+| 1038 | A saída vinha carimbada antes do teto. | Asserção repetida removida. A ata tem o carimbo e `marcos_pendentes` aponta só a saída das 17h. `app/folha/tests/test_causas.py:1032`, `:1035` |
+| 1050 | No instante do teto, nenhuma célula trazia a chave. | Asserção repetida removida. A ata retorna lista vazia no instante do teto. `app/folha/tests/test_causas.py:1047` |
+
+### RED
+
+A candidata passou nos 42 casos isolados de `test_causas.py`, executados com `unittest` e as funções da cópia carregadas em memória. Os dois patches passaram em `git apply --check`. Exercitei também as asserções de integração com atas montadas em memória. Execução das classes de integração e da suíte Django [nao verificado]. `app/folha/tests/test_causas.py:50`, `:117`, `:278`, `:428` · `app/ponto/services/lastro.py:150`
+
+**Mutante 1 — `marcos_pendentes` sempre retorna `[]`.** Derrubou três testes por omitir a saída carimbada `test_pendencia_lavrada_tem_a_mesma_contagem_do_juiz`, `test_so_pendencia_com_furo_tambem_aparece_quando_a_regua_ganha` e `test_fase_lavrada_da_parcial_com_realizado_e_sem_furo`. A asserção da saída das 17h antes do teto também falhou com a ata em memória. `app/folha/tests/test_causas.py:311`, `:323`, `:419`, `:1035`
+
+```diff
+--- a/app/ponto/services/lastro.py
++++ b/app/ponto/services/lastro.py
+@@ -157,9 +157,7 @@
+     TETO TEMPORAL: "exigir FATO ENCERRADO") pergunta aqui -- O261 E2: `celula_absolveu` carimbava a pergunta da saida
+     14:20 com o `concorde` das 14:40, que nao tinha julgado a saida (venceria 14:50, e as 14:50 a celula virou `furo`).
+     Lista vazia = nenhum marco em aberto na ata (dia passado, ou dia de hoje ja vencido)."""
+-    return [{'hora': lamp.get('hora'), 'tipo': lamp.get('tipo')}
+-            for lamp in ((getattr(cel, 'ata', None) or {}).get('lampadas') or [])
+-            if isinstance(lamp, dict) and lamp.get('pendente')]
++    return []
+ 
+ 
+ def _lastro_da_ponta(cel, sem_par):
+```
+
+**Mutante 2 — inclui toda lâmpada apagada ou sem hora real (`luz`), mesmo sem carimbo.** Derrubou quatro testes por incluir marcos sem pendência lavrada `test_lampada_antiga_de_estado_desconhecido_nao_e_pendente`, `test_pendencia_lavrada_tem_a_mesma_contagem_do_juiz`, `test_so_pendencia_com_furo_tambem_aparece_quando_a_regua_ganha` e `test_realizado_lavrado_sem_hora_conhecida_nao_sustenta_sem_batida`. Com atas em memória, derrubou também as três asserções substituídas, a da parcial noturna e as duas do teto. `app/folha/tests/test_causas.py:299`, `:311`, `:323`, `:372`, `:729`, `:756`, `:795`, `:1000`, `:1035`, `:1047`
+
+```diff
+--- a/app/ponto/services/lastro.py
++++ b/app/ponto/services/lastro.py
+@@ -159,7 +159,8 @@
+     Lista vazia = nenhum marco em aberto na ata (dia passado, ou dia de hoje ja vencido)."""
+     return [{'hora': lamp.get('hora'), 'tipo': lamp.get('tipo')}
+             for lamp in ((getattr(cel, 'ata', None) or {}).get('lampadas') or [])
+-            if isinstance(lamp, dict) and lamp.get('pendente')]
++            if isinstance(lamp, dict) and (lamp.get('pendente')
++                                          or lamp.get('acesa') is False or not lamp.get('luz'))]
+ 
+ 
+ def _lastro_da_ponta(cel, sem_par):
+```
+
+## 17/12 01:21 · sessao 6fcf667f9557 · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar a reconferência e seguir a fila | onde: x_texto_corrigido.md:9 [nao verificado]
+
+1. **Regra escrita e código — nenhuma divergência.** O item 2 descreve corretamente a soltura por ACHADO e a revalidação no merge de mão única. O item 3 mantém a cobrança vigente de `APROVA-DIFF` e manda registrar a cura como fatia de instrumento. Na cópia, o hook ainda chama o disjuntor quando há `MERGE_HEAD`, e o recibo é verificado antes da classificação de mão. O item 4 corrige a ordem original de voltar ao chat e preserva a reconferência verde ou a dispensa literal quando `AVAL-CONFERIDO` for exigível. `x_texto_corrigido.md:5,7,9` · `x_conferencia_1.md:7,13,17` · `x_conferencia_2.md:12` · `bin/disjuntor.py:1981–2027,2392–2448` · `bin/commit_msg.sh:33–41` · `CLAUDE.md:218–232`
+
+2. **Alcance do aval — nenhuma ampliação.** A opção (a) continua restrita à COBPARC e às obras com B3 armado na mesma situação. Se uma entrada mudar, o item 1 manda conferir a prova contra a junção atual e refazer o ensaio se a árvore efetiva mudar. Isso resolve o excesso apontado na conferência 2. A fatia em `PETREA-CODEX-1212-0945` se limita ao recorte de primeiro pai de `APROVA-DIFF` já decidido em 29/11 e tem pouso próprio. `x_aval.txt:1` · `x_texto_corrigido.md:3,7` · `x_conferencia_2.md:14` · `app/docs/PROMPTS.md:3302` · `app/docs/CORTES.md:681–682` · `app/docs/BACKLOG.md:3348` · `app/docs/LEIS.md:133`
+
+3. **Volta ao construtor — sim.** Com bloqueio confirmado, a obra pode voltar ao construtor para cura, cumprir a volta intermediária e a pré-verificação, refazer o ensaio com `cmp`, rodar a inteira `pre-opus` e abrir um opus final novo e independente após o verde. O B3 segura o merge de mão única durante a volta. A soltura por ACHADO depende da aprovação vinculada à árvore e das provas do item 2. `x_texto_corrigido.md:3,5,9` · `x_conferencia_2.md:16` · `CLAUDE.md:146–149,212–225` · `.claude/skills/cura-e-selos/SKILL.md:38–52` · `.claude/skills/paradas-e-avais/SKILL.md:20–34`
+
+**Notas de regra viva.** O LACO e os atos que exigem `!` continuam valendo. A L-111 exige retirar o órfão comprovado, seus testes e o pendente no mesmo commit. Na porta do merge, diferença de árvore fora de `app/docs/` dá rc 3 e comparação inconclusiva dá rc 4. O digest de `APROVA-DIFF` usa `HEAD → árvore gravada` e exclui `app/docs/`. `CLAUDE.md:189–192,212–226` · `app/docs/LEIS.md:139` · `bin/disjuntor.py:2424–2434,2477–2499`
+
+**[nao verificado]** A reprovação concreta e seu selo, os horários, a alcançabilidade das árvores, a execução do `cmp` e das suítes, a exigibilidade e o recibo de `AVAL-CONFERIDO` neste caso e o registro efetivo da fatia.
 
 ## 17/12 01:19 · sessao e633e6f874d6 · COBPARC-FUROS-LEITOR-PARCIAL · verificador · origem=Code
 
@@ -385,38 +455,4 @@ Contra `2fd1c6d02`, conferi os mesmos 4 papéis, 171 casos e 178 mutantes do Cod
 
 | proximo: fechar a seleção das duas partes e corrigir os vereditos e a sentinela antes de medir na jaula | onde: bin/tests/test_codex_pergunta.sh:1538
 
-## 17/12 00:15 · sessao 58670763d711 · CUSTO-DE-COORDENACAO-TURNOS-1012-0235 · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 3 | proximo: corrigir o B1 e fechar a cobertura dos dois selos | onde: bin/disjuntor.py:582
-
-**BLOQUEIA**
-
-1. **Opacidade descartada por idade.** Um PID do mesmo UID com FD ilegível vira `False` se nasceu antes do corte. Ele pode ter aberto a saída depois de nascer. O B1 pode disparar com o processo vivo, contrariando a decisão 5. A docstring chama a idade de prova. `bin/disjuntor.py:558`, `bin/disjuntor.py:582`, `x_brief.md:22`.
-2. **Uma parte sozinha pode dar verde.** Cada execução confere o inventário inteiro de nomes, mas exige veredito só da própria parte. O comando do brief roda só a parte 1. Se o irmão faltar, a parte 1 falha. Se o principal faltar, o irmão falha no `exec`. Com ambos presentes, rodar só um deixa a outra metade sem veredito. A bateria de host e a régua chamam ambos pelo glob. `x_brief.md:33`, `bin/tests/test_disjuntor.sh:34`, `bin/tests/test_disjuntor.sh:2594`, `bin/tests/test_disjuntor_b3cx.sh:4`, `bin/suite_impacto_host.sh:7`, `bin/regua.sh:138`.
-3. **O selo novo fica fora do JUIZ-FECHADA.** O irmão cita `disjuntor.py`. O novo cita `test_disjuntor.sh`, que fica fora da regex pela fronteira antes de `disjuntor`. O teste da lista fechada exige o irmão pelo nome e omite o novo. `bin/codex_pergunta.sh:297`, `bin/tests/test_disjuntor.sh:39`, `bin/tests/test_disjuntor_b3cx.sh:2`, `bin/tests/test_wrapper2_lista_fechada.sh:42`.
-4. **Dois tetos foram afrouxados no patch.** FIFO de 10 para 20 s e RELATO travado de 6 para 20 s. O caso com filho ganhou a exigência do PID exato. A comparação integral com `35ae89c42` ficou [nao verificado]. `bin/tests/test_disjuntor.sh:787`, `bin/tests/test_disjuntor.sh:867`, `bin/tests/test_disjuntor.sh:386`.
-
-**FILA**
-
-1. **Vínculo.** O B1 cruza o `backgroundTaskId` do registro com `/tasks/<id>.output` no texto e procura esse caminho nos FDs 1/2 do mesmo UID. A sonda mostra 2.874 resultados com ID e um caminho, só 523 com o campo antigo. Um bloco adicional sem caminho deixa `sem_saida` marcado mesmo se outro bloco casar. Um FD cuja saída foi removida pode continuar aberto com o sufixo ` (deleted)` e perder o vínculo. Ocorrência real desses formatos e origem da amostra em subagente [nao verificado]. `x_forma_real.txt:2`, `bin/disjuntor.py:569`, `bin/disjuntor.py:623`, `bin/disjuntor.py:662`, `bin/disjuntor.py:693`.
-2. **Paralelismo.** CWD, HOME, TMPDIR e travas dos fixtures são por job. `/proc` é compartilhado e a faixa serial do B1 vale só dentro da execução. No teste da trava da resposta, esgotar a espera sem `na_trava` ainda permite soltar a trava e passar se o wrapper atrasar. Efeito na jaula [nao verificado]. `bin/tests/test_disjuntor.sh:52`, `bin/tests/test_disjuntor.sh:1910`, `bin/tests/test_disjuntor.sh:2114`.
-3. **Mutantes.** Campo antigo, lista ignorada e ID sem caminho têm asserções específicas. A morte pela regra fica [nao verificado]: o recorte só dá o agregado, a montagem pode devolver `6` e contar como morte, e o mutante de citação também muda o corte de idade para `ini`. `x_mutantes_b1.txt:3`, `bin/tests/test_disjuntor.sh:401`, `bin/tests/test_disjuntor.sh:2190`, `bin/tests/test_disjuntor.sh:2276`.
-
-## 17/12 00:12 · sessao 9f707fe6fa8d · ACORDA-NA-PORTA-USO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir a cláusula de retorno ao chat e seguir com as entregas | onde: CLAUDE.md:222
-
-1. **Entrega e espera.** A RAIAS item 3 manda o agente entregar o que construiu, com o comando e o caminho do log da suite ou do selo, e encerrar. A medida roda destacada. A sessão principal usa a `ESPERA_UNICA`, que consulta `bin/rc_sem_colher.py`, e ao acordar colhe os resultados e despacha as vagas livres. Espera em subagente ou por um resultado isolado é vedada. `CLAUDE.md:241–265` · `.claude/skills/raias-e-pouso/SKILL.md:59–62`
-
-2. **Divergência escrita.** A ordem genérica «divergência volta ao chat» contraria a PARADA 3. Se a lei escrita resolve a divergência, a sessão corrige e registra sem voltar ao chat. Pergunta de lei sobe quando há lacuna demonstrada. Os atos que exigem `!` e as liberações de B3 seguem suas portas próprias. A entrega imediata com medida destacada está de acordo com a RAIAS item 3. `x_aval.txt:1` (anexo transcrito) · `CLAUDE.md:189–203,218–226,243–251` · `.claude/skills/paradas-e-avais/SKILL.md:21–29`
-
-3. **Proibido e pronto.** O aval proíbe perder o que foi construído ou mudar escopo, teto ou selo. A entrega é o commit na cópia ou o diff ainda sem commit. O pronto desse despacho é nenhum agente esperando suite e cada `PROXIMO.md` apontando para o `.rc` da sua medida. Para a espera reconhecer esse ponteiro, `- travada por:` deve citar o caminho do arquivo `.rc`. O juiz verifica a existência desse arquivo. A entrega é viável pelo texto. Se «entregam agora» for usado para interromper um agente que ainda espera um job próprio, a skill exige job destacado **e** uma obra da fila 1 precisando da vaga. `x_aval.txt:1` · `bin/rc_sem_colher.py:613–618,637–652` · `.claude/skills/paradas-e-avais/SKILL.md:52–57`
-
-4. **Antes do pouso.** [nao verificado]
-   - **ACORDA-NA-PORTA-USO s1.** Cumprir o contrato v2 no SHA limpo, com RED, mutantes, volta intermediária verde e triagem do verificador. O contrato mantém F2 congelada e deixa despacho de opus e pouso com a sessão. `app/docs/BACKLOG.md:2539` · `app/docs/PROMPTS.md:3883` · `CLAUDE.md:146–149`
-   - **CUSTO-DE-COORDENACAO-TURNOS, item 2.** Respeitar o pouso prévio da `AVAL-CONFERIDO-NO-CENSO` e provar o caso o7, em que o B1 deve preservar o agente com filho vivo, mantendo a regra de parada nos demais casos. `app/docs/BACKLOG.md:2947` · `app/docs/PROMPTS.md:3641–3642`
-   - **Para as duas.** Diff em `bin/` aciona a bateria de host na volta. No pouso, a bateria completa roda uma vez na candidata, com 300 s por selo e 420 s apenas para `test_censo_antes_da_vaga.sh` no código da cópia. Exigir inteira verde da árvore que vai pousar e `APROVA-DIFF` do opus final para o merge em `bin/`, com B3 resolvido quando aplicável. Instrumento pousa em ato próprio, depois do produto, com merge e deploy no mesmo ato. O fechamento da obra de instrumento exige o primeiro efeito real registrado. `CLAUDE.md:146–149,171–174` · `app/docs/CORTES.md:678` · `bin/suite_impacto_host.sh:5–20` · `.claude/skills/codex-e-agentes/SKILL.md:28–35` · `.claude/skills/paradas-e-avais/SKILL.md:21–29` · `app/docs/LEIS.md:133,135` · `.claude/skills/raias-e-pouso/SKILL.md:41–49,67–72`
-
-Os ~46 min, os ~353 mil tokens, o estado dos agentes, os commits ou diffs entregues, os processos, os `.rc` e os vereditos das medidas ficam [nao verificado]. O vermelho decorre da cláusula de retorno ao chat. `CLAUDE.md:221–226` [nao verificado]
-
-_3492 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3494 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

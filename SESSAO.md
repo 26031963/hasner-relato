@@ -6,10 +6,15 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 17/12/2026 01:20:56.** Transcript: `7906bb0b-c449-4d0f-b7e8-a6afee98b56b.jsonl` (7.4 MB). Acoes na janela: **130**.
+**Medido em 17/12/2026 01:26:46.** Transcript: `7906bb0b-c449-4d0f-b7e8-a6afee98b56b.jsonl` (7.5 MB). Acoes na janela: **135**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 01:22:14 | Bash | Espera única pelo juiz da colheita | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 01:22:11 | Bash |  | `cd /home/ronald/saas-hasner; ls -la logs/avais/COBPARC-ARVORE-ENSAIO-1712-0057/confere.rc; python3 - "$(date +%H:%M)" <<'P' import sys H=sys.argv[1]; OB='COBPARC-FUROS-LEITOR-PARCIAL'; ID='COBPARC-ARVORE-ENSAIO-1712-0057' p='app/docs/RELATO.md'; s=open(p).read(); k=f'DESPACHO {ID}: reconferencia 2 -> Codex verificador'; assert s.count(k)==1 i=s.index('\n',s.index(k))+1 s=s[:i]+f"- {H} colhido {ID} ...` |
+| 01:22:07 | Read |  | `/home/ronald/saas-hasner/logs/avais/COBPARC-ARVORE-ENSAIO-1712-0057/r.md` |
+| 01:22:04 | Bash |  | `cd /home/ronald/saas-hasner; date; python3 bin/rc_sem_colher.py 2>/dev/null; echo "juiz=$?"; uptime; git log -1 --format=%h; ls -t logs/codex/ \| head -3; pgrep -af 'encadeia.sh\|construtor_c15/lanca.sh\|integrador_v6_20/lanca.sh\|volta_s2/lanca.sh\|volta_s5/lanca.sh\|pouso_p1/lanca.sh' \| cut -c1-160` |
+| 01:22:00 | Bash |  | `cd /home/ronald/saas-hasner; date; python3 bin/rc_sem_colher.py 2>/dev/null; echo "juiz=$?"; V=logs/avais/COBPARC-ARVORE-ENSAIO-1712-0057; echo "== aval"; cat $V/r.rc $V/encadeia.txt $V/grava.out 2>/dev/null \| cut -c1-300; head -c 3000 $V/r.md 2>/dev/null; C=logs/COBPARC-FUROS-LEITOR-PARCIAL/construtor_c15; echo; echo "== c15"; cat $C/r.rc 2>/dev/null; tail -2 $C/codex.out 2>/dev/null \| cut -c1- ...` |
 | 01:20:06 | Bash | Espera única pelo juiz da colheita | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 01:20:04 | Bash |  | `cd /home/ronald/saas-hasner; ID=COBPARC-ARVORE-ENSAIO-1712-0057; V=$PWD/logs/avais/$ID for p in q.md:q_0119.md r.md:r_0119.md r.md.id:r_0119.id r.rc:rc_0119.txt codex.out:codex_0119.out encadeia.txt:encadeia_0119.txt; do mv $V/${p%%:*} $V/${p##*:}; done cp $V/x_texto_corrigido.md $V/texto_0117.md; cp $V/r_0119.md $V/x_conferencia_2.md python3 - "$V" "$ID" <<'P' import sys V,ID=sys.argv[1:] r=open( ...` |
 | 01:19:50 | Bash |  | `cd /home/ronald/saas-hasner; cat logs/avais/COBPARC-ARVORE-ENSAIO-1712-0057/r.md \| cut -c1-2500` |
