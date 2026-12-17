@@ -1,3 +1,5 @@
+RESPONDIDA por brief com arquivo:linha (14:55, construtor aceito na vaga): PAREI: censo-PORTA-DO-EXPORT-SEM-BECO | espera Codex
+
 RESPONDIDA por julga_f3b (14:42): PAREI: censo-ESMERIL-DA-FABRICA | espera Codex
 
 DIVERGENCIA AO CHAT PAR-ENCERRA-1712-1430 item 3 (14:35; laudo logs/avais/PAR-ENCERRA-1712-1430/r.md): o aval manda A1, B3 e B7 para as donas citadas no laudo, e o laudo nao cita dona certa para os tres. B3 (o botao de gerar o TXT aprova a folha antes de validar a matricula): a linha citada e CDV-CODIGO-11-DIGITOS, outra mudanca, ja fechada sem obra. A1 (mesmas batidas contadas em dois vinculos sobrepostos): a linha citada cai na O68, o tema e o da O69, fechada. B7 (Pauta da 09 mostra o gravado como se fosse o calculo de hoje): a linha viva e PAUTA-09-TERCEIRO-LADO. Recomendo: B7 na PAUTA-09-TERCEIRO-LADO; A1 como fatia nova da O69; B3 como obra propria, APROVA-ANTES-DE-VALIDAR. Segura a B1 (O317): a guarda do construtor so abre com a conferencia deste aval verde ou dispensa sua. B8 e o resto da fila seguem.
@@ -9072,6 +9074,14 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 14:51 colhido REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE construtor_c4/r.rc (14:49 rc=0): os tres bloqueios do laudo c3 viram carga igual a da folha; commit da93ce52b
 - 14:51 colhido BO-[nome]-DESTRAVA construtor_c7/r.rc (14:49 rc=0): a Folha le a tranca pela carga da tarefa, selo da L-129 intacto; commit c98b58803
 - 14:52 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c51/r.rc (14:50 rc=0): nao construiu, esperava a medida da comp 11 e o controle 540 que ja sairam; relancado como c52 com as provas
+- 14:55 colhido PORTA-DO-EXPORT-SEM-BECO DOSSIE/r.rc (14:51 rc=0): motivo novo no fim de classificar_export; minutos do retrato lavrado, conferidos pela medicao, e decisao lida viva; cadastro fica; construtor c1 lancado
+- 14:55 colhido ESMERIL-DA-FABRICA volta_s8/r.rc (14:54 rc=71): infra, o selo do censo passou do teto de 420 s com carga 10; volta_s9 armada atras da PETREA volta_w6, com carga abaixo de 4
+- 14:57 colhido ESMERIL-DA-FABRICA construtor_f4/r.rc (14:54 rc=0): dois bloqueios curados na origem; aeebd31de com recorte_f4 e verif_f4 no ar
+- 14:57 colhido ESMERIL-DA-FABRICA verif_r3/r.rc (14:52 rc=0): runner unico sem bloqueio em 40 casos iguais; fila 1 (evidencia da rodada); a troca segue so com aval do Ronald
+- 14:57 colhido RECALCULO-APAGA-APROVACAO construtor_c1/r.rc (14:56 rc=0): cada ato grava so as colunas dele; commit 1fc317373 e cadeia c1 no ar
+- 14:59 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c52/r.rc (14:58 rc=0): entregou so os 14 testes; a cura parou porque o laco mensal do motor estava fora do censo do brief; DECIDIDO PELO AVAL COMBOIO-PELA-REGRA-1012-2130 (motor livre no escopo da obra): trecho entra no censo e a c53 sai sobre o commit do teste
+- 14:59 construtor c1 no ar desde 14:55; a linha PAREI do censo no topo esta respondida pelo brief aceito na vaga
+- 15:01 colhido RECALCULO-APAGA-APROVACAO medida_expo/r.rc (15:01 rc=0): na sombra, 591 mensais da competencia corrente entram no recalculo noturno e podem perder a aprovacao; 348 deles tambem aceitam a aprovacao individual; quantas ja se perderam nao da para medir no gravado
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -11798,6 +11808,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 14:55:08 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:71899a0295 (50 car., na trilha privada)
 
 **17/12 14:47:59 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:36fa3fca91 (30 car., na trilha privada)
 
