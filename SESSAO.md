@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 17/12/2026 20:53:42.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (33.0 MB). Acoes na janela: **764**.
+**Medido em 17/12/2026 20:59:11.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (33.0 MB). Acoes na janela: **766**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 20:54:09 | Bash |  | `cd /home/ronald/saas-hasner; O=BO-ROTULO-TERCEIRO-VOCABULARIO; python3 bin/disjuntor.py --triagem logs/$O/verif_c8/r.md descartado; python3 /tmp/claude-1001/s/846293020352/scratchpad/marca.py $O "colhido $O verif_c8/r.rc (20:53 rc=0): bloqueia 0, fila 8 (API/PDF com codigo cru, filtro fora das 4 opcoes, vocabulario legado, gestor, creditos, POST GLPI pk x ticket_id, tooltip do calendario) -- triag ...` |
+| 20:54:04 | Bash |  | `cd /home/ronald/saas-hasner; O=BO-ROTULO-TERCEIRO-VOCABULARIO; head -1 logs/$O/verif_c8/r.md \| cut -c1-400; grep -n "^## \\|^[0-9]\+\. \*\*" logs/$O/verif_c8/r.md \| head -20 \| cut -c1-200` |
 | 20:50:29 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 bin/rc_sem_colher.py >/dev/null; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 20:50:27 | Bash |  | `cd /home/ronald/saas-hasner; O=WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA; cat logs/$O/recorte_c10/r.rc; cat logs/$O/recorte_c10/red.txt 2>/dev/null \| tail -2 \| cut -c1-200; python3 /tmp/claude-1001/s/846293020352/scratchpad/marca.py $O "colhido $O recorte_c10/r.rc (20:50 rc=0): candidata verde e RED morde; volta_c10 na cadeia" "- travada por: logs/$O/verif_c10/r.rc"` |
 | 20:49:26 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 bin/rc_sem_colher.py >/dev/null; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
