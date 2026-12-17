@@ -6,10 +6,17 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 17/12/2026 10:21:25.** Transcript: `536a9bb8-b4e9-4ad1-8df7-3a34149577c3.jsonl` (1.3 MB). Acoes na janela: **30**.
+**Medido em 17/12/2026 10:26:26.** Transcript: `536a9bb8-b4e9-4ad1-8df7-3a34149577c3.jsonl` (2.1 MB). Acoes na janela: **37**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 10:25:46 | Bash |  | `cd /home/ronald/saas-hasner; tail -c +16100 logs/PAR-PELO-TURNO/triagem_v6_22/r.md \| head -c 19500; echo; echo ==BO; sed -n 8776,8815p logs/BO-ROTULO-TERCEIRO-VOCABULARIO/volta_c1/volta.log \| cut -c1-400; git -C /home/ronald/wt-codex-bo-rotulo-terceiro-vocabulario-085938 diff c9ff1c38b HEAD -- app/chamados/templatetags/chamados_tags.py; sed -n 1,60p app/chamados/tests/test_contract_status_litera ...` |
+| 10:25:44 | Bash |  | `cd /home/ronald/saas-hasner; tail -c +1600 logs/PAR-PELO-TURNO/triagem_v6_22/r.md \| head -c 14500` |
+| 10:25:43 | Bash |  | `cd /home/ronald/saas-hasner; cat logs/PAR-PELO-TURNO/triagem_v6_22/r.rc; cat logs/PAR-PELO-TURNO/triagem_v6_22/r.md` |
+| 10:25:42 | Bash |  | `cd /home/ronald/saas-hasner; B=logs/BO-ROTULO-TERCEIRO-VOCABULARIO/volta_c1; cat $B/volta.porque \| head -40; grep -nE '^(FAIL\|ERROR): \|^Ran \|^FAILED\|AssertionError\|motivo\|rc=' $B/volta.log \| cut -c1-250 \| tail -25; cat logs/BO-ROTULO-TERCEIRO-VOCABULARIO/recorte_c1/lanca.sh \| sed -n 3p \| cut -c1-600` |
+| 10:25:38 | Bash |  | `cd /home/ronald/saas-hasner; echo "== le aa"; sed -n '1,12p' logs/FILA-LIVRE/le_1712aa/r.md \| cut -c1-1200; grep -n -A60 'onda única' logs/FILA-LIVRE/le_1712aa/r.md \| head -130; grep -nE 'O155\|só falta\|Só falta' logs/FILA-LIVRE/le_1712aa/r.md \| cut -c1-900 \| head; cat logs/FILA-LIVRE/sonda_1712z/raiz.txt logs/FILA-LIVRE/sonda_1712z/r.rc 2>&1 \| tail -4; tail -2 logs/PAR-PELO-TURNO/triagem_v6 ...` |
+| 10:25:35 | Bash |  | `cd /home/ronald/saas-hasner; B=logs/BO-ROTULO-TERCEIRO-VOCABULARIO; ls $B; for x in recorte volta verif inteira; do echo "== $x"; cat $B/${x}_c1/r.rc; done; [ -f $B/verif_c1/r.md ] && cat $B/verif_c1/r.md; tail -5 $B/volta_c1/volta.out; ls $B/volta_c1; cat $B/PROXIMO.md \| tail -3 echo "== [nome]"; cat logs/BO-[nome]-DESTRAVA/DOSSIE/r.md \| head -c 9000` |
+| 10:25:09 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/839368716448/scratchpad; date python3 - <<'E' import time p='app/docs/RELATO.md';s=open(p).read();h=time.strftime('%H:%M') assert s.startswith('PAREI: ! CLEAR') open(p,'w').write(f'RESPONDIDA por RETOMA-VAGA e COLHE-AUTO ({h}): '+s) E grep -nE 'RETOMA-VAGA\|COLHE-AUTO' app/docs/PROMPTS.md \| tail -4 \| cut -c1-400; head -12 app/docs/PROMPTS.md \| c ...` |
 | 10:17:47 | Bash |  | `cd /home/ronald/saas-hasner; python3 bin/rc_sem_colher.py; echo "juiz rc=$?" python3 - <<'E' import time p='app/docs/RELATO.md';s=open(p).read();h=time.strftime('%H:%M') t=(f"PAREI: ! CLEAR \| espera Ronald -- PRONTO PARA CLEAR (contexto cheio 17/12 {h}; nenhum agente vivo; main em 8946b97d6; jobs destacados com rc em arquivo: " "PAR triagem_v6_22 (14 bloqueios dos dois verificadores da volta 22;  ...` |
 | 10:17:42 | TaskStop |  | `-` |
 | 10:17:41 | ToolSearch |  | `-` |
