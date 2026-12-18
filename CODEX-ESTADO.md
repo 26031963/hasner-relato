@@ -1,7 +1,247 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 15:32** · publicado em **18/12/2026 15:32** (UTC-3)
+> Ultima resposta processada: **18/12/2026 15:33** · publicado em **18/12/2026 15:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 15:33 · sessao e5819505d729 · INVENTARIO-PELA-REGRA · censo · origem=Code
+
+RESUMO: bloqueia 1 | proximo: rodar sonda FOLGA e registrar impossibilidade de censo retroativo da P14 | onde: app/chamados/services/validacao.py:177, app/colaboradores/services/calendario.py:892.
+
+## 1. P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO
+
+**JÁ FAZ? Não.**
+
+- `validar_pergunta` recebe a confirmação booleana e prossegue sem exigir motivo escrito quando o juiz retorna implausibilidade. `app/chamados/services/validacao.py:705-707,794-809`.
+- O carimbo grava autor, instante e resposta validada. O registro `val_perg_disp` também omite o resultado do juiz, a confirmação e o motivo. `app/chamados/services/validacao.py:172-180,872-875`.
+
+Portas conferidas:
+
+| Porta | Permissão e confirmação |
+|---|---|
+| Detalhe do chamado | Gestor e permissão contextual antes da validação. `app/chamados/views.py:388-394,455,516`. |
+| Fio e modal | Gestor na view, `pode_agir_chamado` antes da ação. `app/chamados/views.py:697,907`, `app/chamados/services/fio.py:826,882`. |
+| Declaração em texto | Gestor na view. Confirmação passada como `True` fixo pelo serviço. `app/chamados/views.py:511-513`, `app/chamados/services/declaracao_texto.py:747-748`. |
+| Resolver horário | Permissão `regularizar_batida` na view e confirmação booleana encaminhada ao escritor. `app/ponto/views.py:3605,3638`, `app/ponto/services/veredito_celula.py:310-314`. |
+| Inline | Permissão `gerir_chamados` e guarda de área. Encaminha à mesma ação de validação. `app/chamados/views_cobrar.py:149-159,226`. |
+
+**QUANTO AFETA? Bloqueado.**
+
+A contagem histórica exata é irrecuperável pelos registros identificados no código:
+
+- `DecisaoPergunta.VALIDACAO` registra o texto validado, porém não registra o resultado da implausibilidade nem a porta que confirmou. `app/chamados/services/validacao.py:177-180`.
+- O juiz consulta o chamado de destino e, quando necessário, a escala ativa. Executá-lo retrospectivamente sobre o registro atual pode produzir classificação diferente daquela do ato original. `app/chamados/juizes.py:2303-2323,2128-2154`.
+- A trilha de auditoria da validação não recebe os atributos necessários para reconstruir esse julgamento. `app/chamados/services/validacao.py:872-875`, `app/core/auditoria.py:8-22`.
+
+| Competência | Colaboradores | Dias | Porta |
+|---|---|---|---|
+| 10/2026 | [nao verificado] | [nao verificado] | [nao verificado] |
+| 11/2026 | [nao verificado] | [nao verificado] | [nao verificado] |
+| 12/2026 | [nao verificado] | [nao verificado] | [nao verificado] |
+
+Sem sonda quantitativa para esta obra, pela impossibilidade de reconstruir fielmente a confirmação histórica. `app/chamados/services/validacao.py:794-809,872-875`.
+
+**CABE NA ORIGEM?** Sim. Exige ampliar o contrato da porta existente com motivo obrigatório quando houver implausibilidade confirmada, recusa antes do carimbo e trilha do ato. Um aviso isolado é insuficiente, pois a escrita já prossegue após a confirmação booleana. `app/chamados/services/validacao.py:794-809,872-875`.
+
+## 2. FOLGA-TRABALHADA-RESOLVE
+
+**JÁ FAZ? Não.**
+
+- O juiz da oferta admite `falta`, `irregular`, `aberto` e `sem_certidao`. O status `folga_trabalhada` fica fora dessa lista. `app/colaboradores/services/calendario.py:93-103`.
+- Mesmo alcançando diretamente o ramo `trabalhou`, a porta recusa dias cuja grade não indique trabalho. `app/ponto/services/veredito_celula.py:385-401`.
+- O escritor único de inversão já existe e registra autor, motivo e tipos anterior e posterior. `app/ponto/services/flip_batida.py:10-26,46-54`.
+
+**QUANTO AFETA?** [nao verificado]. Sonda abaixo.
+
+Critérios da medição:
+
+- Natureza do dia pela autoridade A2, com `folga` e `feriado` discriminados conforme a faixa vencedora. `app/ponto/precedencia.py:379-405`.
+- Batidas apuráveis atribuídas ao dia pelo mapa oficial, contando cada PK uma vez. `app/ponto/turnos.py:2992-3024,3380-3383`.
+- Oferta pelo próprio calendário, que chama `resolver_dia_oferecido`. Uma oferta desconhecida permanece desconhecida. `app/colaboradores/services/calendario.py:889-893`.
+- Competência conforme o corte empresarial e entrega pelo juiz K6. `app/ponto/janelas.py:66-75`, `app/chamados/services/vigia_fio.py:839-861`.
+
+```python
+# Sonda FOLGA-TRABALHADA-RESOLVE — Django shell.
+# Somente leitura. Saída de classes e contagens.
+
+from collections import defaultdict
+import logging
+
+from django.db import connection, transaction
+from django.db.models import Exists, OuterRef
+from django.utils import timezone
+
+from colaboradores.models import Colaborador
+from colaboradores.services.calendario import contexto_calendario
+from chamados.services.vigia_fio import competencia_do_dia_entregue
+from ponto.janelas import janela_fechamento
+from ponto.precedencia import fatos_do_periodo
+from ponto.turnos import CargaDaJanela, batidas_apuraveis
+
+
+def executar():
+    agora = timezone.now()
+    ano = 2026
+    meses = (10, 11, 12)
+    medidas = defaultdict(set)
+    memo_comp = {}
+
+    # Baldes principais, inclusive quando a contagem for zero.
+    for mes in meses:
+        for comp in ("aberta", "exportada"):
+            for natureza in ("folga", "feriado"):
+                for paridade in ("par", "impar"):
+                    medidas[
+                        (mes, comp, natureza, paridade, "sem_oferta")
+                    ]
+
+    # Universo apurável pelo juiz único.
+    # app/ponto/turnos.py:2992-3024
+    marcas = batidas_apuraveis(None).filter(
+        colaborador_id=OuterRef("pk"),
+        timestamp__lte=agora,
+    )
+    colabs = Colaborador.objects.filter(
+        Exists(marcas)
+    ).select_related("empresa").order_by("pk")
+
+    for colab in colabs.iterator(chunk_size=100):
+        # Competências da empresa.
+        # app/ponto/janelas.py:66-69
+        janelas = {
+            mes: janela_fechamento(mes, ano, colab.empresa)
+            for mes in meses
+        }
+        ini = janelas[10][0]
+        fim = janelas[12][1]
+
+        # Dia de cada batida apurável.
+        # app/ponto/turnos.py:3341-3361,3380-3383
+        carga = CargaDaJanela(
+            [colab], ini, fim, dias_anteriores=1
+        )
+        por_dia = defaultdict(set)
+
+        for pk, dia in carga.dia_das_batidas(
+            colab, ate=agora
+        ).items():
+            if ini <= dia <= fim:
+                por_dia[dia].add(pk)
+
+        if not por_dia:
+            continue
+
+        # Natureza pela A2.
+        # app/ponto/precedencia.py:328-416
+        fatos = fatos_do_periodo(
+            colab,
+            ini,
+            fim,
+            celulas_geradoras=carga.celulas_de(
+                colab.pk, ini, fim
+            ),
+        )
+
+        for mes, (inicio, termino) in janelas.items():
+            candidatos = {
+                dia: pks
+                for dia, pks in por_dia.items()
+                if inicio <= dia <= termino
+                and fatos[dia]["faixa"] in ("folga", "feriado", None)
+            }
+            if not candidatos:
+                continue
+
+            # Mesmo modo de competência do calendário.
+            # O serviço chama resolver_dia_oferecido internamente.
+            # app/colaboradores/services/calendario.py:308-313,889-893
+            contexto = contexto_calendario(
+                colab,
+                {
+                    "modo": "competencia",
+                    "mes": str(mes),
+                    "ano": str(ano),
+                },
+                agora=agora,
+            )
+            ofertas = {
+                d["data"]: d["resolver_dia_oferecido"]
+                for d in contexto["dias"]
+            }
+
+            for dia, pks in candidatos.items():
+                oferta = ofertas[dia]
+
+                if oferta is True:
+                    continue
+
+                natureza = fatos[dia]["faixa"]
+                if natureza is None:
+                    natureza = "natureza_nao_verificada"
+
+                classe = (
+                    "sem_oferta" if oferta is False
+                    else "oferta_nao_verificada"
+                )
+
+                # Autoridade de entrega da competência do dia.
+                # app/chamados/services/vigia_fio.py:839-861
+                entregue = competencia_do_dia_entregue(
+                    dia, colab.empresa, memo_comp
+                )
+                comp = {
+                    True: "exportada",
+                    False: "aberta",
+                    None: "competencia_nao_verificada",
+                }[entregue]
+
+                paridade = "par" if len(pks) % 2 == 0 else "impar"
+                medidas[
+                    (mes, comp, natureza, paridade, classe)
+                ].add((colab.pk, dia))
+
+    for chave, pares in sorted(medidas.items()):
+        mes, comp, natureza, paridade, classe = chave
+        print(
+            "%02d/%d" % (mes, ano),
+            comp,
+            natureza,
+            paridade,
+            classe,
+            {
+                "colaboradores": len({cid for cid, _ in pares}),
+                "dias": len(pares),
+            },
+        )
+
+
+nivel_anterior = logging.root.manager.disable
+logging.disable(logging.CRITICAL)
+
+try:
+    if connection.in_atomic_block:
+        print("ERRO", "transacao_externa_ativa")
+    elif connection.vendor != "postgresql":
+        print("ERRO", "conexao_nao_postgresql")
+    else:
+        with transaction.atomic():
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    "SET TRANSACTION ISOLATION LEVEL "
+                    "REPEATABLE READ, READ ONLY"
+                )
+            executar()
+
+except Exception as exc:
+    print("ERRO", type(exc).__name__)
+
+finally:
+    logging.disable(nivel_anterior)
+    print("FIM")
+```
+
+A classe `sem_oferta` corresponde à negativa do juiz, inclusive sua guarda temporal para o dia corrente. `app/colaboradores/services/calendario.py:102-103`. A execução em produção permanece [nao verificado].
+
+**CABE NA ORIGEM?** Exige uma nova capacidade da porta humana existente. O caminho é ampliar a oferta de Resolver dia e o ramo `trabalhou`, reutilizando `flip_tipo` para efetivar a decisão do administrador. Uma validação de cadastro ou aviso não efetiva essa decisão. `app/colaboradores/services/calendario.py:96-103`, `app/ponto/services/veredito_celula.py:385-401`, `app/ponto/services/flip_batida.py:10-26`.
 
 ## 18/12 15:32 · sessao 71008fc8f280 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1149,30 +1389,4 @@ Restaura a derivação civil exclusivamente em A6. Deve morrer nos testes R2 e R
 
 **LEI-AKITA:** origem=`assinaturas_do_colab`, testemunha=`dia_das_batidas`, RED=`ponto.tests.test_esmeril_espelho`, juízes novos=0. `app/ponto/services/esmeril_espelho.py:182-194`
 
-## 18/12 14:40 · sessao d8f2bcfd0e0d · CONFERENCIA-[nome]-1812-1420 · verificador · origem=Code
-
-RESUMO: verde | proximo: executar as fatias autorizadas | onde: app/folha/retrato_folha.py:1260
-
-**A. Conferência**
-
-- **Item 1.** Confere. O toggle ligado exclui tipos sem uso no recorte. Teste explícito em `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:314` e pedido em `app/docs/PROMPTS.md:1524`.
-- **Item 2.** Confere. O link envia os três parâmetros, mas ambas as views os ignoram. UI-SETAS-CLASSE é a dona adequada. `app/templates/ponto/fechamento.html:86`, `app/folha/views.py:87-100,458-477`, `app/docs/BACKLOG.md:3380`.
-- **Item 4.** x_2 esclarece corretamente a diferença entre o fio agregado da pessoa, o fio por dia e o defeito cadastral. A foto já guarda as publicações diárias e os avisos separadamente. `app/folha/fora_da_folha.py:252-284`, `app/folha/retrato_folha.py:1298-1311`.
-
-**B. Escopo.** x_2 cabe no aval literal, preservando as obras existentes, a retenção e as autoridades atuais. Os dois PROIBIDOS permanecem respeitados no plano. `CLAUDE.md:31-33`, `app/docs/LEIS.md:124,151`.
-
-**C. Leis.** Nenhuma oposição identificada. LEI-AKITA 2, L-099 e L-129 sustentam a solução. O complemento distingue corretamente sem porta de sem leitura. Deve ser preservado também o fio publicado `chamado` e a regra específica dos dias agrupados sob LIMBO. `CLAUDE.md:14`, `app/docs/LEIS.md:124,151`, `app/docs/CORTES.md:498,567-572`, `app/folha/fora_da_folha.py:90-95`, `app/chamados/services/tarefa_do_dia.py:838`.
-
-**D. PRONTO verificável.**
-
-- Item 1 — smoke conforme e teste de filtro citado. [nao verificado]
-- Item 2 — RED/GREEN do clique, conferindo empresa, mês e ano selecionados, incluindo entradas inválidas. `app/folha/tests/test_volta_do_fechamento.py:125-145,235-245`.
-- Item 4 — teste com dois dias de fios diferentes, igualdade por data nas duas partes, aviso CADASTRO separado e preservação de sem porta/sem leitura. `app/folha/retrato_folha.py:1057-1060,1294-1311`.
-
-**Produção:** horários, ocorrência de 11→12/2026, fios de 13/12 e 16/12, 290 dias, 78 colaboradores, 273/17 e confirmação dos itens 3, 5 e 7 [nao verificado]. Não alteram o enquadramento técnico. O item 6 continua aguardando contraprova [nao verificado].
-
-Testes executados e PRONTO alcançado [nao verificado]. [nao verificado]
-
-perguntas de lei: 0
-
-_4309 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4310 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
