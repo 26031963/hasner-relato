@@ -1,7 +1,600 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 18:02** · publicado em **18/12/2026 18:02** (UTC-3)
+> Ultima resposta processada: **18/12/2026 18:04** · publicado em **18/12/2026 18:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 18:04 · sessao 9d0b94b15111 · MOTOR-LE-O-TURNO · leitura · origem=Code
+
+RESUMO: bloqueia 2 | proximo: executar o DIFF integral nas duas arvores | onde: app/ponto/turnos.py:1955-1963, app/ponto/services/fechamento.py:1464-1498
+
+**Coleta.** Duas execuções pelo lançador x_5, com os SHAs efetivos da main e da próxima candidata, sob a mesma trava, carimbo e instante. A porta `--rodar` relavra a sombra antes de cada execução. `bin/sombra.sh:588-628`.
+
+O diário financeiro será capturado pela chamada real do mensal à lavra, interceptando em memória as duas operações de persistência. Esse modo de instrumentação tem precedente em `app/ponto/management/commands/diff_calculador.py:119-145`. As competências 10–12 estão fora da guarda da 09. `app/ponto/services/fechamento.py:39-53`, `app/ponto/services/dia_pago.py:377-395`.
+
+**Custo estimado por árvore.** Aproximadamente 6 minutos para os três mensais, mais 24 minutos para os espelhos, totalizando 30 minutos, acrescidos da leitura dos turnos e da lavra em memória. Extrapolação de medições históricas. Custo efetivo [nao verificado]. `app/ponto/services/fechamento.py:2041-2044,505-568`, `app/ponto/services/he_pendente_lavrado.py:4-7`.
+
+```python
+# coleta.py
+# Argumentos do lançador x_5: SHA CARIMBO_SHA256 INSTANTE_ISO
+# Executar com settings.sombra, PGOPTIONS read-only, -B e mounts read-only.
+
+import os
+import sys
+import json
+import hashlib
+import logging
+from datetime import date, datetime, timedelta
+from decimal import Decimal
+from pathlib import Path
+from collections import defaultdict
+from types import SimpleNamespace
+from unittest.mock import patch
+
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings.sombra")
+sys.dont_write_bytecode = True
+logging.disable(logging.CRITICAL)
+
+import django
+django.setup()
+
+from django.conf import settings
+from django.db import connection, transaction
+from django.utils import timezone
+from django_tenants.utils import schema_context
+from freezegun import freeze_time
+
+from colaboradores.models import Colaborador
+from escala.alimentacao import (
+    celulas_do_periodo, escalas_do_periodo, vinculo_do_dia,
+)
+from escala.servico_jornada import turno_cruza_meia_noite
+from ponto.models import DiaPago, DecisaoHE
+from ponto.turnos import (
+    turnos_do_colab, pares_separados_pelo_teto,
+    realizado_dos_turnos, batidas_apuraveis,
+)
+from ponto.janelas import janela_fechamento
+from ponto.motor_calculo_v2 import MotorBase
+from ponto.services import fechamento as F, dia_pago as DP
+from ponto.services import he_pendente_lavrado as HE
+from folha import export as EXPORT
+
+ANO = 2026
+MESES = (10, 11, 12)
+SHA, STAMP, INSTANTE = sys.argv[1:]
+AGORA = datetime.fromisoformat(INSTANTE.replace("Z", "+00:00"))
+ARQUIVO_STAMP = Path("/sombra_stamp")
+
+falhas = []
+emitidos = defaultdict(int)
+
+
+def json_default(valor):
+    if isinstance(valor, Decimal):
+        return str(valor)
+    return valor.isoformat()
+
+
+def canon(valor):
+    return json.dumps(
+        valor, default=json_default, sort_keys=True, allow_nan=False
+    )
+
+
+def emitir(tipo, **dados):
+    print(canon(dict(tipo=tipo, **dados)), flush=True)
+    emitidos[tipo] += 1
+
+
+def falha(porta, cid=None, mes=None, erro=None):
+    # Sem texto livre de exceções: pode conter nome.
+    # app/ponto/services/fechamento.py:1573-1580
+    falhas.append({
+        "porta": porta, "colab": cid, "mes": mes,
+        "erro": type(erro).__name__ if erro else "resposta_ausente",
+    })
+
+
+def datas(ini, fim):
+    return [
+        ini + timedelta(days=n)
+        for n in range((fim - ini).days + 1)
+    ]
+
+
+def conferir_carimbo():
+    # bin/sombra.sh:82-83,545-567
+    bruto = ARQUIVO_STAMP.read_bytes()
+    assert hashlib.sha256(bruto).hexdigest() == STAMP
+
+    selo = dict(
+        linha.split("=", 1)
+        for linha in bruto.decode().splitlines()
+        if "=" in linha
+    )
+    assert selo["SOMBRA_STATUS"] == "OK"
+    assert selo["SOMBRA_DIVERGE"] == "0"
+    assert selo["SOMBRA_DIA"] == timezone.localdate(AGORA).strftime("%Y%m%d")
+
+
+def pk(batida):
+    if batida is None:
+        return None
+    if batida.pk is None:
+        raise ValueError("batida sem identidade persistida")
+    return batida.pk
+
+
+def forma(t):
+    # app/ponto/turnos.py:43,1955-1963
+    return {
+        "dia": t.data_turno,
+        "e": pk(t.entrada),
+        "s": pk(t.saida),
+        "aberto": t.aberto,
+        "orfa": t.entrada is None and t.saida is not None,
+        "batidas": [pk(b) for b in t.batidas],
+    }
+
+
+def c9_do_par(p):
+    # app/ponto/turnos.py:190-220
+    # x_3: a candidata acrescenta situacao ao leitor histórico.
+    return {
+        "dia": p["data_turno"],
+        "e": pk(p["entrada"]),
+        "s": pk(p["saida"]),
+        "situacao": p.get("situacao", "separado"),
+        "hi": p["hi"],
+        "hf": p["hf"],
+        "teto": p["teto_min"],
+        "vao": p["vao_min"],
+        # app/escala/servico_jornada.py:104-111
+        "cruza": turno_cruza_meia_noite(p["hi"], p["hf"]),
+    }
+
+
+def minutos(campo, valor):
+    if valor is None:
+        return None
+    # Conversão de unidade, sem derivação de rubrica.
+    # app/ponto/services/dia_pago.py:34-46,197-210
+    n = Decimal(str(valor))
+    if not campo.startswith("minutos_"):
+        n *= 60
+    return str(n.quantize(Decimal("0.000001")))
+
+
+def colher_turnos(c, janelas, marcas):
+    # Julga o histórico completo antes do recorte de competências.
+    # app/ponto/turnos.py:1864-1882,1955-1963
+    ts = turnos_do_colab(c, None, None, ate=AGORA)
+    cs = [c9_do_par(p) for p in pares_separados_pelo_teto(ts)]
+
+    grupos = defaultdict(list)
+    for t in ts:
+        grupos[t.data_turno].append(t)
+
+    ds = set(grupos)
+    ds.update(p["dia"] for p in cs)
+    for ini, fim in janelas.values():
+        ds.update(datas(ini, fim))
+
+    # Alimentação da juíza do vínculo.
+    # app/escala/alimentacao.py:54,165,240-298
+    celulas = celulas_do_periodo([c.pk], min(ds), max(ds))
+    escalas = escalas_do_periodo(
+        c.pk, min(ds), max(ds),
+        mais={x.escala_geradora_id for x in celulas.values()
+              if x.escala_geradora_id},
+    )
+
+    contexto = {}
+    for d in sorted(ds):
+        ec = vinculo_do_dia(c.pk, d, escalas, celulas=celulas)
+        # Mesmos insumos de realizado_do_dia.
+        # app/ponto/turnos.py:690-711,757-777
+        livre = bool(ec and ec.tipo_escala
+                     and ec.tipo_escala._intervalo_livre())
+        pausa = ec.intervalo_do_dia(d, celulas=celulas) if ec else None
+
+        contexto[str(d)] = {
+            "vinculo": ec.pk if ec else None,
+            "template": ec.tipo_escala_id if ec else None,
+            "realizado": realizado_dos_turnos(
+                grupos[d], d, livre=livre, intervalo=pausa,
+            )._asdict(),
+            # app/escala/models.py:1357-1380
+            "extra_declarada": (
+                ec.extra_declarada_do_dia(d, celulas=celulas)
+                if ec else (0, 0)
+            ),
+        }
+
+    emitir(
+        "turnos", colab=c.pk,
+        marcas=marcas,
+        turnos=sorted(map(forma, ts), key=canon),
+        c9=sorted(cs, key=canon),
+        contexto=contexto,
+    )
+
+
+def periodo(p):
+    # Carimbos do período produzidos pelo motor.
+    # app/ponto/motor_calculo_v2.py:208-255
+    campos = (
+        "entrada", "saida", "efetivo_entrada", "efetivo_saida",
+        "minutos_trabalhados", "minutos_base_da_he",
+        "saida_da_base_da_he", "minutos_fora_janela",
+        "minutos_extra_50", "minutos_extra_100",
+        "minutos_extra_100_feriado",
+        "minutos_intrajornada_indenizada",
+    )
+    return {k: getattr(p, k) for k in campos}
+
+
+def colher_mensais(mes, universo):
+    capturados = {}
+    janelas_julgadas = defaultdict(set)
+    grade_falhou = set()
+
+    lavrar_real = DP.lavrar
+    janela_real = MotorBase._janela_do_dia
+    grade_real = EXPORT.grade_do_fechamento
+
+    def observar_grade(fech):
+        try:
+            return grade_real(fech)
+        except Exception:
+            grade_falhou.add(fech.colaborador_id)
+            raise
+
+    def observar_janela(motor, entrada, saida=None):
+        # Leitura do retorno do juiz, inclusive quando afastado pela L-084.
+        # app/ponto/motor_calculo_v2.py:1039-1054,1677-1837
+        resposta = janela_real(motor, entrada, saida)
+        cid = getattr(motor, "_colab_do_calculo", None)
+        if cid is not None and entrada is not None:
+            dia, _ = motor._dia_do_turno_do_par(entrada)
+            janelas_julgadas[(cid, dia)].add(canon({
+                "entrada": entrada,
+                "saida": saida,
+                "janela": resposta,
+                "l084": dia in getattr(motor, "_janela_fora_por_l084", ()),
+            }))
+        return resposta
+
+    def capturar(c, m, a, **kw):
+        # Chamada real do escritor mensal.
+        # app/ponto/services/fechamento.py:1464-1498,1525-1548
+        if kw["versao"] != "motor":
+            return 0
+        assert (m, a) == (mes, ANO)
+        assert c.pk not in capturados
+
+        novas = []
+
+        def guardar(objetos, **opcoes):
+            novas.extend(objetos)
+            return objetos
+
+        # Únicas operações de persistência da lavra.
+        # app/ponto/services/dia_pago.py:392-395
+        with patch.object(
+            DiaPago.objects, "filter",
+            return_value=SimpleNamespace(delete=lambda: None),
+        ), patch.object(DiaPago.objects, "bulk_create", side_effect=guardar):
+            lavrar_real(c, m, a, **kw)
+
+        linhas = {}
+        ajustes = []
+        for x in novas:
+            valores = {
+                k: minutos(k, getattr(x, k))
+                for k in DP.CAMPOS
+            }
+            if x.tipo == DiaPago.TIPO_AJUSTE:
+                ajustes.append(valores)
+                continue
+
+            assert x.data not in linhas
+            for campo, mapa in (
+                ("minutos_previstos", "previsto_por_dia"),
+                ("minutos_realizados", "realizado_por_dia"),
+                ("minutos_abonados", "abono_por_dia"),
+            ):
+                if x.data not in (kw[mapa] or {}):
+                    valores[campo] = None
+
+            linhas[x.data] = {
+                "rubricas": valores,
+                "furo_apurado": x.furo_apurado,
+                # Subconjunto de HE100, conforme a autoridade.
+                # app/ponto/services/dia_pago.py:204-208,259-266
+                "dobra_ciclo_min": valores["horas_extras_100_feriado"],
+            }
+
+        assert len(ajustes) == 1
+
+        periodos = defaultdict(list)
+        for grupo in ("periodos", "ft_certa", "ft_feriado", "ft_sem_escala"):
+            for item in kw.get(grupo, ()):
+                p = item[0] if grupo == "ft_feriado" else item
+                # Mesmo dia empregado por lavrar.
+                # app/ponto/services/dia_pago.py:109-134
+                d = DP._dia_de(p, kw["dia_da_jornada"])
+                periodos[d].append(dict(grupo=grupo, **periodo(p)))
+
+        capturados[c.pk] = linhas, ajustes[0], periodos
+        return len(novas)
+
+    # Precedente de captura sem persistir DiaPago:
+    # app/ponto/management/commands/diff_calculador.py:119-145
+    # A flag de lavra alcança o call site real, integralmente interceptado.
+    # app/ponto/services/fechamento.py:746,1383-1389,1453-1498
+    assert (mes, ANO) not in F.GUARDA_COMPETENCIA
+    with patch.object(DP, "lavrar", capturar), \
+         patch.object(MotorBase, "_janela_do_dia", observar_janela), \
+         patch.object(EXPORT, "grade_do_fechamento", observar_grade):
+
+        mensais = F.recalcular_fechamento_mes(
+            mes, ANO,
+            colaborador_ids=sorted(universo),
+            somente_leitura=True,
+            lavrar_dias_pagos=True,
+            retornar_objeto=True,
+            calcular_devido=True,
+            agora=AGORA,
+        )
+
+    return mensais, capturados, janelas_julgadas, grade_falhou
+
+
+def colher_financeiro(c, mes, ini, fim, captura, mensal, julgadas):
+    linhas, ajuste, periodos = captura
+
+    # Mesma porta e contador de apurar, sem seu filtro de somente ativos.
+    # app/ponto/services/he_pendente_lavrado.py:60-117,147-159
+    espelho = dict(HE.dias_na_janela(c, ini, fim, ANO, AGORA))
+    ds = set(datas(ini, fim)) | set(linhas)
+
+    # Mantém também eventual dia pago que escapou da janela.
+    for d in ds - set(datas(ini, fim)):
+        espelho.update(HE.dias_na_janela(c, d, d, ANO, AGORA))
+
+    if ds - espelho.keys():
+        raise ValueError("dia de espelho ausente")
+
+    # app/ponto/models.py:1315-1319,1335-1399
+    decisoes = {
+        x.data: {
+            "pk": x.pk, "estado": x.estado, "origem": x.origem,
+            "minutos_na_decisao": x.minutos_na_decisao,
+            "atualizada_em": x.atualizada_em,
+        }
+        for x in DecisaoHE.objects.vigentes().filter(
+            colaborador=c, data__range=(min(ds), max(ds)),
+        )
+    }
+
+    dias = {}
+    for d in sorted(ds):
+        e = espelho[d]
+        dias[str(d)] = {
+            "pago": linhas.get(d),
+            "periodos_motor": sorted(periodos.get(d, []), key=canon),
+            "janela_julgada": [
+                json.loads(s) for s in sorted(julgadas.get((c.pk, d), ()))
+            ],
+            "he_fora_min": HE.minutos_fora_do_dia(e),
+            "he_estado_espelho": e["he_estado"],
+            "pontas": [
+                {k: p.get(k) for k in ("hora", "marco", "minutos", "sentido")}
+                for p in e["he_fora_da_janela"]
+            ],
+            "decisao": decisoes.get(d),
+        }
+
+    emitir(
+        "financeiro", colab=c.pk, mes=mes, dias=dias,
+        ajuste=ajuste,
+        mensal={k: minutos(k, getattr(mensal, k))
+                for k in DP.CAMPOS},
+    )
+
+
+def coleta():
+    conferir_carimbo()
+
+    # app/config/settings/sombra.py:47-60
+    assert settings.HASNER_SOMBRA
+    assert connection.settings_dict["HOST"] == "sombra_db"
+
+    with connection.cursor() as cur:
+        cur.execute("""
+            SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY
+        """)
+        cur.execute("""
+            SELECT current_database(), current_schema(),
+                   current_setting('transaction_read_only')
+        """)
+        assert cur.fetchone() == ("sombra", "juliani", "on")
+        cur.execute("SELECT count(*) FROM juliani.django_migrations")
+        assert cur.fetchone()[0] > 0
+
+    # Pertença cobre inclusive pessoas fora do universo mensal.
+    frota = {
+        c.pk: c for c in Colaborador.objects.all().select_related("empresa")
+    }
+
+    # Universo oficial do dinheiro, independente de fechamento já gravado.
+    # app/ponto/services/fechamento.py:505-568
+    universos = {
+        m: set(F.universo_da_competencia(m, ANO)
+               .values_list("pk", flat=True))
+        for m in MESES
+    }
+
+    janelas = {
+        cid: {m: janela_fechamento(m, ANO, c.empresa) for m in MESES}
+        for cid, c in frota.items()
+    }
+
+    emitir(
+        "cabecalho", banco="sombra", schema="juliani", ano=ANO,
+        unidade="minutos", versao="motor",
+        sha=SHA, stamp=STAMP, instante=INSTANTE,
+        campos=list(DP.CAMPOS),
+        frota={
+            cid: {
+                "empresa": c.empresa_id,
+                "janelas": janelas[cid],
+                # app/colaboradores/models.py:58-117
+                "cadastro_he": {
+                    k: getattr(c.empresa, k)
+                    for k in (
+                        "janela_he_ativa", "janela_he_desde",
+                        "janela_he_piso_min", "janela_he_teto_min",
+                        "janela_he_saida_ativa", "janela_he_saida_teto_min",
+                    )
+                },
+            }
+            for cid, c in frota.items()
+        },
+        universos={m: sorted(u) for m, u in universos.items()},
+    )
+
+    # Universo das marcas antes do julgamento, inclusive não reivindicadas.
+    # app/ponto/turnos.py:2992-3026
+    marcas = defaultdict(dict)
+    for cid, bid, ts, tipo in batidas_apuraveis(
+        None, fim=AGORA,
+    ).values_list("colaborador_id", "pk", "timestamp", "tipo"):
+        marcas[cid][bid] = [ts, tipo]
+
+    for cid, c in sorted(frota.items()):
+        try:
+            colher_turnos(c, janelas[cid], marcas[cid])
+        except Exception as err:
+            falha("turnos/C9", cid, erro=err)
+
+    for mes, universo in universos.items():
+        try:
+            mensais, capturas, julgadas, grade_falhou = colher_mensais(
+                mes, universo,
+            )
+        except Exception as err:
+            for cid in universo:
+                falha("mensal", cid, mes, err)
+            continue
+
+        for cid in sorted(universo):
+            try:
+                if cid not in mensais or cid not in capturas:
+                    falha("mensal/DiaPago", cid, mes)
+                    continue
+                if cid in grade_falhou:
+                    falha("grade", cid, mes)
+                    continue
+                colher_financeiro(
+                    frota[cid], mes, *janelas[cid][mes],
+                    capturas[cid], mensais[cid], julgadas,
+                )
+            except Exception as err:
+                falha("financeiro", cid, mes, err)
+
+    conferir_carimbo()
+
+
+try:
+    with freeze_time(AGORA), schema_context("juliani"), transaction.atomic():
+        coleta()
+except Exception as err:
+    falha("coleta", erro=err)
+
+emitir(
+    "rodape", sha=SHA, stamp=STAMP, instante=INSTANTE,
+    nao_lidos=len(falhas), falhas=falhas, contagens=dict(emitidos),
+)
+sys.exit(2 if falhas else 0)
+```
+
+**Comparador.** A autorização exige a identidade exata do C9 separado na main e fechado com aviso na candidata, com sobrevivência das pontas e preservação da composição. `app/ponto/turnos.py:190-220`, x_3.
+
+O saldo residual é calculado individualmente por colaborador e competência. A exclusão da dobra acontece uma vez, pois HE100 feriado integra HE100. Também ficam discriminados os dias sem decisão vigente e os dias com recusa vigente. `app/ponto/services/dia_pago.py:204-208,259-266`, `app/ponto/models.py:1335-1342`.
+
+```python
+# compara.py
+# Uso: compara.py ANTES OBRA SHA_ANTES SHA_OBRA STAMP INSTANTE
+# Controle fabricado: compara.py --morde
+
+import sys
+import io
+import json
+import copy
+from datetime import date, timedelta
+from decimal import Decimal
+from collections import Counter, defaultdict
+
+MESES = ("10", "11", "12")
+ZERO = Decimal(0)
+
+
+def exigir(condicao, mensagem):
+    if not condicao:
+        raise ValueError(mensagem)
+
+
+def canon(x):
+    return json.dumps(x, sort_keys=True, default=str, allow_nan=False)
+
+
+def dias_da_janela(janela):
+    ini, fim = map(date.fromisoformat, janela)
+    return {
+        str(ini + timedelta(days=n))
+        for n in range((fim - ini).days + 1)
+    }
+
+
+def ler(entrada, sha, stamp, instante):
+    registros = [json.loads(l) for l in entrada]
+    h, r = registros[0], registros[-1]
+
+    exigir(h["tipo"] == "cabecalho" and r["tipo"] == "rodape",
+           "dump incompleto")
+    exigir((h["banco"], h["schema"], h["ano"], h["versao"], h["unidade"])
+           == ("sombra", "juliani", 2026, "motor", "minutos"), "origem")
+    for x in (h, r):
+        exigir((x["sha"], x["stamp"], x["instante"])
+               == (sha, stamp, instante), "carimbo/arvore/instante divergente")
+
+    exigir(r["nao_lidos"] == 0 and not r["falhas"], "houve nao lido")
+    exigir(r["contagens"] == dict(Counter(x["tipo"] for x in registros[:-1])),
+           "contagens divergentes")
+    exigir(set(h["universos"]) == set(MESES), "competencias incompletas")
+
+    ts, fs = {}, {}
+    for x in registros[1:-1]:
+        cid = str(x["colab"])
+        exigir(cid in h["frota"], "colab desconhecido")
+
+        if x["tipo"] == "turnos":
+            exigir(cid not in ts, "turnos duplicados")
+            ts[cid] = x
+        elif x["tipo"] == "financeiro":
+            k = (str(x["mes"]), cid)
+            exigir(k not in fs, "financeiro duplicado")
+            fs[k] = x
+            janela = h["frota"][cid]["janelas"][k[0]]
+            exigir(dias_da_janela(janela) <= x["dias"].keys(),
+                   "dia sem leitura financeira")
+            for linha in x["dias"].values():
+                pago = linha["pago"]
+                if pago
+
+[truncado em 20000 de 33200 caracteres]
 
 ## 18/12 18:02 · sessao 46f932a64786 · AUDITA-REGISTROS · leitura · origem=Code
 
@@ -2793,57 +3386,4 @@ O Retrato ainda afirma que fica fora do menu, embora seja o destino do botão Fe
 
 Verificação exclusivamente por leitura da cópia e dos anexos. Identidade Git, execução independente dos testes e efeitos reais em produção [nao verificado]. [nao verificado]
 
-## 18/12 17:49 · sessao 8d7106f8b06a · INTERVALO-REFATORA-NO-JUIZ-1812-1615 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: medir impacto efetivo da fatia 1 | onde: app/docs/CORTES.md:706
-
-**A. Conferência do aval**
-
-- Conferem o juiz declarado, o leitor cadastral único, a LEI-AKITA 4, a L-031, a L-084, a L-099 e o corte TURNO-CURTO. (`app/core/juizes.py:1220`, `app/ponto/juiz_batida.py:136`, `CLAUDE.md:17`, `app/docs/LEIS.md:79,118,124`, `app/docs/CORTES.md:708`)
-- Os seis verificadores, bloqueios 4,1,0,3,2,4, sete controles da c71 e o caso col1023 de 06/11 permanecem [nao verificado]. x_2 reconhece a primeira limitação. O hash também permanece [nao verificado].
-- Os 59.213 dias, zero não lidos e partição completa são coerentes aritmeticamente com x_3. Execução na sombra [nao verificado]. A cobertura não resolve o portão de impacto. (`app/docs/CORTES.md:706`)
-- O mapa de oito sítios está ausente do x_2 fornecido. A contagem 8 → 0 permanece [nao verificado].
-
-**B. Escopo**
-
-A migração da decisão para o juiz existente cabe no aval. O toque no motor está limitado à leitura dessa decisão. (`CLAUDE.md:28,119,190-192`)
-
-A dispensa das sondas c71/c73 encolhe o item 1 literal. A equivalência da medida substituta permanece [nao verificado]. O congelamento adicional no DNA, proposto em x_5, exige fundamentação própria de escopo. (`CLAUDE.md:28-29`)
-
-**C. Leis vivas**
-
-O redesenho é compatível com a LEI-AKITA. A abertura imediata do construtor contraria a ENTRADA-DE-OBRA e o LACO-MEDE-IMPACTO. (`CLAUDE.md:233-238`, `app/docs/CORTES.md:706`)
-
-As decisões anteriores de 18/12 invocadas em x_5 permanecem [nao verificado]. Os anexos x_3 e x_4 fornecidos são a medida e seu script, respectivamente.
-
-**D. PRONTO**
-
-Verificável mediante bateria pela regra, quatro propriedades fixas, censo antes/depois, DIFF das três competências por dono e proteção das exportadas. O censo deve incluir a dedução noturna ainda existente. (`app/docs/LEIS.md:124,159`, `app/ponto/motor_calculo_v2.py:1105`, `CLAUDE.md:171-174`)
-
-**E. ENTRADA-DE-OBRA**
-
-1. **JÁ FAZ?** Não. F7c cobra 270 trabalhados e 60 descontados. A guarda `_liq > 360` conserva os 330 minutos integrais na main. O `expectedFailure` confirma o defeito documentado. Execução do teste [nao verificado]. (`app/ponto/tests/test_o280_bateria_da_lei.py:2086-2110`, `app/ponto/motor_calculo_v2.py:3068-3093`)
-
-2. **QUANTO AFETA?** x_3 relata candidatos da família 12x36, com os seguintes minutos de pausa carimbada e colaboradores distintos.
-
-   | Comp. | Colabs | Minutos |
-   |---|---:|---:|
-   | 10 | 2 | 162,99 |
-   | 11 | 2 | 38,46 |
-   | 12 | 1 | 60,86 |
-
-   Todos [nao verificado]. Há inclusive um candidato L-084 e outro com bruto zero, compatível com o colapso posterior da janela. (`app/ponto/motor_calculo_v2.py:1660-1670`)
-
-   **Falta medir**, por competência, colaboradores e dias distintos com delta efetivo, somando os minutos alterados por rubrica. O predicado inicial é a execução de `Motor12x36.calcular_periodo`, inclusive delegações, com par fechado, `0 < (s-e) ≤ 360 min` após `_janela_do_par`, e `_intra_real(_intervalos_na_janela(e,s,intervalos)) > 0`. Aplicar a classificação L-084 real, as exclusões contratuais e conferir o efeito no resultado mensal, inclusive créditos admitidos. (`app/ponto/motor_calculo_v2.py:1950-1975,2186-2201,2838-2857,3057-3097,3831-3868`)
-
-   A decisão depende dessa medida e da condição de dinheiro exportado errado. (`app/docs/CORTES.md:706`)
-
-3. **CABE NA ORIGEM?** O cadastro válido de F7c já descreve a pausa. O defeito nasce na valoração financeira. Cadastro ou aviso simples não corrigem essa conta. (`app/ponto/tests/test_o280_bateria_da_lei.py:2090-2098`, `app/ponto/motor_calculo_v2.py:3068-3083`)
-
-**Conclusão:** mede antes. O corte manda refatorar, sem dispensar nenhuma das três perguntas. Abaixo do limite legal de entrada, aplica-se a saída simples. (`CLAUDE.md:233-238`, `app/docs/CORTES.md:706`)
-
-As pendências desta decisão são de medição e comprovação documental. (`CLAUDE.md:199-203`)
-
-perguntas de lei: 0
-
-_4436 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4437 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
