@@ -10330,6 +10330,8 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
   falha/limite = registro que falha nao muda rc nem derruba o job; prazo de 2 s por operacao; a tentativa conta como DESCOBERTA
   medida = parte dos vermelhos com causa acima de 42% em 3 dias, e DESCOBERTOS em zero
   quem desliga = a sessao, por git revert e bin/deploy.sh, se mudar rc, atrasar job ou seguir sem efeito real por 3 dias
+- 18:20 colhido B3-SOLTA-INSTAVEL mede_o2/r.rc (18:17 rc=0): selo verde nas duas rodadas, mas 404 s e 376 s com a VM carregada (15 e 23,5); a meta era ficar abaixo de 300 s, nao cumpriu
+- 18:20 MOTOR-LE-O-TURNO n1f: controle do recorte vermelho por escala invalida no teste novo (12 h com 30 min de pausa); teste corrigido sem mudar assercao, 26 verdes; recorte repetido do zero
 - 18:16 colhido AUDITA-REGISTROS consolida/r.rc (18:14 rc=0): cemiterio, 592 linhas = 178 feitas, 110 absorvidas, 33 mortas, 229 dividas (74 de dinheiro), 42 sem prova; contagem refeita aqui pelo script, sem duplicada nem conflito; abri 4 das dividas no codigo (1402, 1787, 2475, 2782) e as 4 batem com o laudo
 - 18:16 AUDITA-REGISTROS, os 278 de core/juizes.py: 242 hoje (108 tela, 123 portas, 11 feriado e prazo), 36 ja baixados; 105 validos, 26 superados, 111 sem conclusao; nenhum entra na conta do 20/20, que espera so a DIA-DA-BATIDA-JUIZ-UNICO
 - 18:16 colhido PETREA-CODEX-1212-0945 volta_w13b/r.rc (18:14 rc=0): os dois selos lentos verdes (516 s e 347 s); a main andou com o dial 2 e a arvore nova e a w14, com o selo do teto curado (aceita dial de 1 ate o teto); falta rodar os 9 selos que leem o dial
@@ -13340,6 +13342,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 18:20:14 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a1ba68ea01 (1247 car., na trilha privada)
 
 **18/12 18:13:34 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:a13b240ea8 (2574 car., na trilha privada)
 
