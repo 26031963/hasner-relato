@@ -1,7 +1,123 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 14:37** · publicado em **18/12/2026 14:37** (UTC-3)
+> Ultima resposta processada: **18/12/2026 14:40** · publicado em **18/12/2026 14:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 14:40 · sessao 7354989fa091 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: vermelho 46 | proximo: Code executar os REDs na BASE, suite e mutantes F1 | onde: app/ponto/services/esmeril_espelho.py:184
+
+## Entrega F1
+
+- A1 e A6 consultam um único mapa de `dia_das_batidas` por colaborador, usando as PKs das batidas de `bs`. `app/ponto/services/esmeril_espelho.py:182-191`
+- Removida exclusivamente a linha J que registrava os dois sítios. Restam 46 ocorrências J, contadas estaticamente. `app/ponto/tests/test_contract_no_batida_date.py:363,444`
+- Quatro testes RED escritos pela porta real, com batidas gravadas, vínculo, células e motor real. `app/ponto/tests/test_esmeril_espelho.py:83-192`
+
+Sintaxe dos três arquivos conferida por AST. Execução Django, RED na BASE, suite e morte dos mutantes [nao verificado]. [nao verificado]
+
+## D1 — Prova da identidade
+
+1. O motor recebe `bs`, selecionadas pelo universo apurável, com pad de um dia. `app/ponto/services/esmeril_espelho.py:167-177`
+2. O motor copia as batidas e remove duplicatas, conservando os objetos sobreviventes. A entrada do turno é uma dessas batidas. `app/ponto/motor_calculo_v2.py:1000-1015,2516,2604-2607`, `app/ponto/turnos.py:1426`
+3. O adaptador extrai `t.entrada.timestamp`. Quando há substituição pela ata, o motor exige localizar a batida correspondente antes de acrescentar o período. `app/ponto/adaptador_motor.py:71-80`, `app/ponto/motor_calculo_v2.py:650-659,687-694,736`
+4. As classes de motor constroem `PeriodoCalculo.entrada` localizando aquele instante. O resultado recebe esse período. `app/ponto/motor_calculo_v2.py:73-79,2742-2744,2778,3045,3190,3501,3833`
+5. A unicidade de `(colaborador, timestamp)` impede duas batidas gravadas do mesmo colaborador no mesmo instante. A restrição está declarada no modelo e na migration. `app/ponto/models.py:111`, `app/ponto/migrations/0007_batida_aprovada_em_justificativa_saida_informada_and_more.py:67`
+6. O mapa do juiz abrange o pad de dois dias à esquerda e um à direita, cobrindo integralmente a janela de `bs`. `app/ponto/turnos.py:1861,3187,3229-3231`
+
+Assim, o instante permite recuperar inequivocamente a PK de entrada dentro do universo gravado. A consulta usa indexação direta, sem valor reserva. `app/ponto/services/esmeril_espelho.py:182-191`
+
+## REDs esperados
+
+Datas dos turnos das fixtures em agosto de 2026.
+
+| Caso | Resposta pela regra | Esperado na BASE |
+|---|---|---|
+| R1 — A1 | 03, 05 e 07/08 | 04, 06 e 08/08. Falha na comparação dos dias. `app/ponto/tests/test_esmeril_espelho.py:151` |
+| R2 — A6 | 03, 05 e 07/08, com 60 min de HE por período | 04, 06 e 08/08. Falha na comparação dos dias. `app/ponto/tests/test_esmeril_espelho.py:166-167` |
+| R3 — Diurno | 03, 05 e 07/08 | Mesmos dias. Controle incorporado aos testes R1 e R2. `app/ponto/tests/test_esmeril_espelho.py:142,159` |
+| R4 — A1 | Dois dias distintos. A1 ausente | Três datas civis distintas produzem A1 indevidamente. `app/ponto/tests/test_esmeril_espelho.py:179` |
+| R4 — A6 | 03, 03 e 05/08 | 03, 04 e 06/08. Falha na comparação dos dias. `app/ponto/tests/test_esmeril_espelho.py:192` |
+
+R4 conserva as três ocorrências de A6, inclusive a repetição do dia 03/08. A1 continua contando dias distintos. `app/ponto/services/esmeril_espelho.py:184-194`
+
+As fixtures de A1 e R4 utilizam DNA específico na célula seguinte para obter os minutos exigidos pelo motor vigente, que ainda consulta os marcos pela data civil da entrada. `app/ponto/motor_calculo_v2.py:2306,3146`, `app/ponto/tests/test_esmeril_espelho.py:147-148,175-176,187-188`
+
+Todos os resultados esperados acima têm execução [nao verificado].
+
+## Quem mais lê
+
+- `anomalias_do_colab` publica dias e contagens, consumidos pela ponte do copiloto. `app/ponto/services/esmeril_espelho.py:206-215`, `app/api/views_mensageria.py:1825`
+- `anomalias_da_frota` agrega as ocorrências para a lavra consumida pelo comando `esmeril_espelho`. `app/ponto/services/esmeril_espelho.py:240-256,334`, `app/ponto/management/commands/esmeril_espelho.py:17`
+- `pautas_do_esmeril` lê a lavra e seleciona as assinaturas de cadastro. `app/ponto/services/pautas_do_esmeril.py:15-19,27-40`
+- `escala_certa` utiliza a porta `so_escala=True`, cujo retorno antecede A1 e A6. `app/escala/services/escala_certa.py:42`, `app/ponto/services/esmeril_espelho.py:107-111`
+
+## Mutantes
+
+Patches relativos à raiz `app/`, com três linhas de contexto.
+
+### f1_a1_le_entrada
+
+Restaura a derivação civil exclusivamente em A1. Deve morrer nos testes R1 e R4-A1. `app/ponto/tests/test_esmeril_espelho.py:136,169` [nao verificado].
+
+```diff
+--- a/ponto/services/esmeril_espelho.py
++++ b/ponto/services/esmeril_espelho.py
+@@ -181,7 +181,7 @@
+             # O periodo conserva o instante da batida de entrada; a PK identifica a resposta do juiz.
+             pk_por_instante = {b.timestamp: b.pk for b in bs}
+             dia_por_pk = dia_das_batidas(c, ini, fim)
+-            grandes = sorted({dia_por_pk[pk_por_instante[p.entrada]] for p in r.periodos
++            grandes = sorted({timezone.localtime(p.entrada).date() for p in r.periodos
+                               if (p.minutos_saida_antecipada or 0) > 180 or (p.minutos_atraso or 0) > 180})
+             if len(grandes) >= 3:
+                 sig['A1'] = grandes
+```
+
+### f1_a6_le_entrada
+
+Restaura a derivação civil exclusivamente em A6. Deve morrer nos testes R2 e R4-A6. `app/ponto/tests/test_esmeril_espelho.py:153,181` [nao verificado].
+
+```diff
+--- a/ponto/services/esmeril_espelho.py
++++ b/ponto/services/esmeril_espelho.py
+@@ -188,7 +188,7 @@
+             he = collections.defaultdict(list)
+             for p in r.periodos:
+                 if (p.minutos_extra or 0) >= 10:
+-                    he[round(p.minutos_extra / 10)].append(dia_por_pk[pk_por_instante[p.entrada]])
++                    he[round(p.minutos_extra / 10)].append(timezone.localtime(p.entrada).date())
+             maior = max(he.values(), key=len) if he else []
+             if len(maior) >= 3:
+                 sig['A6'] = sorted(maior)
+```
+
+**LEI-AKITA:** origem=`assinaturas_do_colab`, testemunha=`dia_das_batidas`, RED=`ponto.tests.test_esmeril_espelho`, juízes novos=0. `app/ponto/services/esmeril_espelho.py:182-194`
+
+## 18/12 14:40 · sessao d8f2bcfd0e0d · CONFERENCIA-[nome]-1812-1420 · verificador · origem=Code
+
+RESUMO: verde | proximo: executar as fatias autorizadas | onde: app/folha/retrato_folha.py:1260
+
+**A. Conferência**
+
+- **Item 1.** Confere. O toggle ligado exclui tipos sem uso no recorte. Teste explícito em `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:314` e pedido em `app/docs/PROMPTS.md:1524`.
+- **Item 2.** Confere. O link envia os três parâmetros, mas ambas as views os ignoram. UI-SETAS-CLASSE é a dona adequada. `app/templates/ponto/fechamento.html:86`, `app/folha/views.py:87-100,458-477`, `app/docs/BACKLOG.md:3380`.
+- **Item 4.** x_2 esclarece corretamente a diferença entre o fio agregado da pessoa, o fio por dia e o defeito cadastral. A foto já guarda as publicações diárias e os avisos separadamente. `app/folha/fora_da_folha.py:252-284`, `app/folha/retrato_folha.py:1298-1311`.
+
+**B. Escopo.** x_2 cabe no aval literal, preservando as obras existentes, a retenção e as autoridades atuais. Os dois PROIBIDOS permanecem respeitados no plano. `CLAUDE.md:31-33`, `app/docs/LEIS.md:124,151`.
+
+**C. Leis.** Nenhuma oposição identificada. LEI-AKITA 2, L-099 e L-129 sustentam a solução. O complemento distingue corretamente sem porta de sem leitura. Deve ser preservado também o fio publicado `chamado` e a regra específica dos dias agrupados sob LIMBO. `CLAUDE.md:14`, `app/docs/LEIS.md:124,151`, `app/docs/CORTES.md:498,567-572`, `app/folha/fora_da_folha.py:90-95`, `app/chamados/services/tarefa_do_dia.py:838`.
+
+**D. PRONTO verificável.**
+
+- Item 1 — smoke conforme e teste de filtro citado. [nao verificado]
+- Item 2 — RED/GREEN do clique, conferindo empresa, mês e ano selecionados, incluindo entradas inválidas. `app/folha/tests/test_volta_do_fechamento.py:125-145,235-245`.
+- Item 4 — teste com dois dias de fios diferentes, igualdade por data nas duas partes, aviso CADASTRO separado e preservação de sem porta/sem leitura. `app/folha/retrato_folha.py:1057-1060,1294-1311`.
+
+**Produção:** horários, ocorrência de 11→12/2026, fios de 13/12 e 16/12, 290 dias, 78 colaboradores, 273/17 e confirmação dos itens 3, 5 e 7 [nao verificado]. Não alteram o enquadramento técnico. O item 6 continua aguardando contraprova [nao verificado].
+
+Testes executados e PRONTO alcançado [nao verificado]. [nao verificado]
+
+perguntas de lei: 0
 
 ## 18/12 14:37 · sessao 525c957ea8bd · ESMERIL-DA-FABRICA · construtor · origem=Code
 
@@ -1302,42 +1418,4 @@ A lei do dono alcançável impede classificar o dia como dívida do colaborador 
 
 Quantidades por combinação e cobertura efetiva das portas permanecem [nao verificado].
 
-## 18/12 14:27 · sessao 256b49ee360a · - · - · origem=Ronald (tmux)
-
-- **17 — saída viável.** E 20/10 22h, S 21/10 02h, jornada do dia 20. Com competência 10 aberta e 11 aprovada, a guarda atual barra a correção. Usar exclusivamente o dia da jornada liberaria a correção. Preservar as duas competências, obtendo a data civil pela função existente `core/filtro.py::dia_de`, e manter a resposta de `data_turno`. A regra de competência vem da L-026, L-090 e do corte K8. `app/ponto/janelas.py:87-104`, `app/core/filtro.py:118-138`, `app/docs/LEIS.md:77`, `app/docs/LEIS.md:125`, `app/docs/CORTES.md:392`.
-
-- **30 — saída viável por recorte de instantes.** Fatia de 21/10, pad 20–22, E 19/10 22h e S 20/10 02h pertencentes à jornada de 19/10. Atualmente a S entra na borda física. Trocando por dia julgado, sai da carga, inclusive da seleção geométrica quando inexiste lote geométrico separado. Remover a conversão por batida nos dois conjuntos e filtrar diretamente pelas janelas de instantes dos dias donos, bordas e viradas. Preservar o julgamento dos pares pelo juiz existente. O precedente usa comparação com meias-noites, inclusive com a justificativa explícita da catraca. `app/ponto/services/fechamento.py:252-261`, `app/ponto/services/fechamento.py:317-325`, `app/ponto/services/fechamento.py:349-418`, `app/ponto/services/vigia_pareador_celula.py:32-33`, `app/ponto/services/vigia_pareador_celula.py:84-89`, `app/docs/LEIS.md:119`, `app/docs/LEIS.md:155`. Impacto financeiro [nao verificado].
-
-- **33 — saída viável.** E 20/10 22h, S 21/10 02h local, timestamp aware. A revisão reúne os dias 20 e 21, recalculando competências distintas se permitido pelo K6. Substituir pela jornada elimina a competência 11. Compartilhar a normalização existente `dia_de` para datetimes válidos, preservando a união dos dias. `app/ponto/services/fechamento.py:1947-1959`, `app/ponto/services/fechamento.py:2345-2360`, `app/core/filtro.py:118-138`, `app/docs/LEIS.md:109`, `app/docs/LEIS.md:125`, `app/docs/CORTES.md:392`.
-
-- **34 — saída viável.** A mesma saída apresentada como datetime naive de 21/10 02h conserva o dia 21. Converter à jornada 20 mudaria a competência; passar diretamente esse instante ao juiz pode falhar, pois ele usa `localtime`. Um intervalo naive de 20/10 22h até 21/10 02h deve atravessar as duas competências. Compartilhar `dia_de` com o caso anterior, mantendo o retorno intacto para entradas que não sejam datetime. Chamador de produção que entregue especificamente batida naive [nao verificado]. Equivalência para datetimes com fuso inválido [nao verificado]. `app/ponto/turnos.py:52-55`, `app/ponto/turnos.py:3070-3096`, `app/ponto/services/fechamento.py:1947-1988`, `app/ponto/services/dia_pago.py:748-765`, `app/core/filtro.py:118-138`, `app/docs/LEIS.md:77`, `app/docs/LEIS.md:125`.
-
-L-111: as funções possuem chamadores. `app/ponto/registro_batida.py:208`, `app/ponto/registro_batida.py:419-420`, `app/ponto/services/fechamento.py:991`, `app/ponto/services/fechamento.py:1984-1985`, `app/ponto/services/fechamento.py:2251`, `app/ponto/services/fechamento.py:2355`, `app/docs/LEIS.md:139`. Nenhuma retirada integral comprovada. Execução dos exemplos e DIFF [nao verificado].
-
-## 18/12 14:27 · sessao def32d763afe · - · - · origem=Ronald (tmux)
-
-**Origem.** As quatro perguntas pertencem ao cartão do pai 45261 pelo juiz `chamado_que_lista`. O cartão do furo de 11/12 não as recebe. `app/chamados/services/fio.py:98–118,331–347`
-
-| Entrada administrativa | Resultado |
-|---|---|
-| Central, lista | Crédito ao pai pelo leitor de respostas. Se verbo VALIDAR, oferece validação inline. `app/chamados/services/raiox.py:150–175`; `app/templates/chamados/partials/_lista_chamados.html:82–84` |
-| Central, resumo | Abre modal do fio pelo chamado. `app/templates/chamados/partials/_lista_resumo.html:55–62` |
-| Modal do pai | Apresenta a validação se a disputa 8979 foi eleita e as guardas permitem. Eleição e testemunha efetivas [nao verificado]. `app/chamados/services/fio.py:137–183,260–276,380–386`; `app/templates/chamados/partials/modal_fio.html:125–126,163–166,285–322` |
-| Detalhe local do pai | Tem cartão e formulário existentes, condicionado à disputa eleita e guardas. `app/chamados/services/acoes_chamado.py:341–381`; `app/templates/chamados/detalhe_local.html:277–290` |
-| Fio completo do colaborador | **Sumiço comprovável.** A view carrega perguntas e possui POST canônico, mas o template renderiza thread, texto e status sem formulário das perguntas. `app/chamados/views.py:694–715`; `app/templates/chamados/fio_colaborador.html:171–298` |
-| Disputas administrativas | Mostra perguntas da disputa aberta. Oferece encerramento motivado, sem validação de resposta. `app/chamados/views_disputa_admin.py:43–77`; `app/templates/chamados/disputa_admin.html:16–35` |
-| Calendário | Se as quatro forem as únicas perguntas vivas, desaparece Resolver dia. Respondidas não alimentam `_perg_aberta` e impedem último recurso. Existência de outras perguntas [nao verificado]. `app/colaboradores/services/calendario.py:96–103,177–182,570–611,854,892` |
-| Fora da Folha | C19 pode apontar ao pai, mas reconfere formulário, dia, vida e permissão. Retenção e oferta efetivas [nao verificado]. `app/chamados/services/tarefa_do_dia.py:150–183,997–1061`; `app/chamados/services/fio.py:405–445`; `app/folha/portas_retencao.py:280–303` |
-| Lote global | Classe A, teto de 200, recebe formulário; demais classes agrupadas. Classificação e posição das quatro [nao verificado]. `app/chamados/services/validacao.py:1308–1344,1382–1407`; `app/templates/chamados/partials/_lote_preview.html:13–28` |
-
-**Menor cura proposta.** Expor as respostas vivas ancoradas no pai pela carga administrativa do fio, inclusive quando a disputa delas perde a eleição do cabeçalho. O POST já identifica a disputa pela própria pergunta, verifica âncora e dono sob trava e encaminha à autoridade existente. Acrescentar na ficha acesso ao cartão correspondente. Independente da cura do nascimento. RED com disputa concorrente, GET apresentando os quatro IDs e POST legítimo. `app/chamados/services/fio.py:260–276,331–349,845–882`; `app/chamados/views.py:694–715`; `app/templates/chamados/fio_colaborador.html:171–298`
-
-**Batida.** A escrita ocorre antes da emissão no PWA, API e kernel gêmeo. A recusa deve usar o retorno normal `(None, False)` do nascimento, alimentar `identidades_recusadas` e chegar ao rollback da transação própria de `criar_ou_atualizar_disputa`. PWA ignora o retorno; API determina `em_disputa` pelo resultado. `app/ponto/services/triagem_batida.py:715–773`; `app/api/views.py:661–763`; `app/api/views_core.py:648–751`; `app/chamados/models.py:3424–3470`; `app/chamados/services/disputa_emissao.py:480–483,698–763`
-
-O perfil SaaS declara banco sem `ATOMIC_REQUESTS`. O registro ocorre antes do atomic da emissão. O fechamento é agendado após commit e tem tratamento de falhas. `app/config/settings/saas.py:83–92`; `app/ponto/registro_batida.py:210–235,244–278`; `app/ponto/services/fechamento.py:2210–2289`
-
-Também há emissão no julgamento disparado pelo próprio registro. O signal chama cartório sob `engolir`; cartório chama a fábrica; fábrica chama emissão atômica. A recusa de nascimento precisa ficar restrita ao atomic da emissão, preservando a batida e a lavra. `app/ponto/signals.py:97–116,167–172`; `app/ponto/services/cartorio.py:1159–1173`; `app/chamados/services/fabrica_da_celula.py:161–177,206–225`
-
-RED pela entrada PWA, API, kernel gêmeo e signal da célula, exigindo batida persistida, resposta de sucesso, ausência de pergunta recusada e de disputa vazia. Execução [nao verificado].
-
-_4289 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4291 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
