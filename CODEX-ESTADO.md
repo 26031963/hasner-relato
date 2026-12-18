@@ -1,7 +1,102 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 15:29** · publicado em **18/12/2026 15:30** (UTC-3)
+> Ultima resposta processada: **18/12/2026 15:32** · publicado em **18/12/2026 15:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 15:32 · sessao 71008fc8f280 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+F4 implementada. A leitura estática do registro indica a redução de **46 para 44 sítios J**. [Catraca](ponto/tests/test_contract_no_batida_date.py:436)
+
+O [r.md](r.md:1) contém os três REDs esperados, duas caracterizações, custos de consulta e os mutantes aplicáveis:
+
+- `f4_diff_civil` — restaura a data civil no DIFF.
+- `f4_autopsia_civil` — restaura a data civil na autópsia.
+- `f4_sem_dia_calado` — elimina os contadores da parcela omitida.
+
+**Bloqueio identificado:** o selo `CLASSIFICAR` ainda exige os dois sítios retirados. Foi preservado conforme solicitado. [Selo](core/tests/test_medida_turno_do_par.py:635)
+
+Execução Django, RED-CERTO e certificação pelo Code e pelo opus permanecem [nao verificado].
+
+## 18/12 15:31 · sessao 8be452abcdb9 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: achado | proximo: aplicar diff e repetir controle e mutantes | onde: app/api/tests/test_dia_da_batida_f2.py:142
+
+## 1. Origem da primeira chamada
+
+A emissão com `origem='julgamento_celula'` ocorre **antes da retratação**.
+
+O caminho é:
+
+- As duas rotas chamam `registrar_batida` (`app/api/views.py:660`, `app/api/views_core.py:648`).
+- `registrar_batida` executa `Batida.objects.create` (`app/ponto/registro_batida.py:223`).
+- O `post_save` aciona `_julgar_dias`, que chama `cartorio.julgar_celula` (`app/ponto/signals.py:167`, `app/ponto/signals.py:114`).
+- O cartório chama `perguntar_pela_celula`, que emite com `origem='julgamento_celula'` (`app/ponto/services/cartorio.py:1171`, `app/chamados/services/fabrica_da_celula.py:221`, `app/chamados/services/fabrica_da_celula.py:174`).
+- Depois da gravação, a rota chama o detector interceptado pelo teste. Nesse momento ocorre a retratação (`app/api/views.py:701`, `app/api/views_core.py:689`, `app/api/tests/test_dia_da_batida_f2.py:125-129`).
+
+A emissão da célula é legítima naquele instante. A saída ainda é apurável e falta o marco de entrada vencido. A fábrica lê os marcos faltantes da ata, conforme `app/chamados/services/fabrica_da_celula.py:35-74` e `app/chamados/services/declaracao_texto.py:44`.
+
+**A chamada já existe no controle**, conforme `x_1_falha_controle.txt:13-15`. Sua presença independe da mutação da F2. A correspondência exata do controle com o commit `4f401acdf` é [nao verificado], pois a cópia veio sem histórico Git.
+
+A retratação artificial do teste usa `QuerySet.update`. A porta real de retratação passa por `save(update_fields=...)`, acionando novamente o julgamento. Portanto, o teste não permite concluir que exista um defeito do produto na reconciliação após a retratação real (`app/api/tests/test_dia_da_batida_f2.py:128`, `app/ponto/registro_batida.py:380`, `app/ponto/registro_batida.py:392-401`).
+
+## 2. O que R5 deve exigir
+
+HTTP 200, batida preservada no banco e ausência da emissão de `saida_sem_entrada` pela rota após a retratação. Esse comportamento está expresso em `app/api/tests/test_dia_da_batida_f2.py:78-87`, `app/api/views.py:733-746` e `app/api/views_core.py:721-734`.
+
+Conferência das afirmações:
+
+| Linha do teste | Veredito | Fundamentação | [nao verificado]
+|---|---|---|
+| 142 | Corrigir | Contar somente chamadas da rota, cuja origem é explícita (`app/api/views.py:759`). |
+| 143 | Manter | A rota continua emitindo `foto_ausente` (`app/api/views.py:459`). |
+| 144 | Manter | O contexto da rota deve excluir `saida_sem_entrada` (`app/api/views.py:742`). |
+| 145 | Manter | `_postar` relê a batida no banco após o POST (`app/api/tests/test_dia_da_batida_f2.py:81`). |
+| 146 | Manter | O juiz exclui marcas retratadas (`app/ponto/turnos.py:3017`). |
+| 147 | Manter | A resposta utiliza os motivos locais da rota (`app/api/views.py:812`, `app/api/views_core.py:800`). |
+| 148-149 | Corrigir | O emissor agrega contextos na disputa aberta, preservando chaves das emissões anteriores (`app/chamados/services/disputa_emissao.py:560-600`). |
+
+O último assert merece atenção especial. A emissão da célula contém `saida_sem_entrada` com `data`. A emissão posterior da rota acrescenta `ultima_batida` ao contexto agregado. Filtrar também pelo ID da batida continuaria sujeito à mesma contaminação. O campo `hora_tentativa` identifica o contexto de saída sem entrada produzido pelas rotas neste cenário (`app/chamados/services/fabrica_da_celula.py:174`, `app/api/views.py:631-633`, `app/api/views_core.py:619-621`).
+
+O conteúdo efetivamente persistido no controle permanece [nao verificado]. O anexo termina na falha da linha 142.
+
+## 3. Patch
+
+```diff
+diff --git a/app/api/tests/test_dia_da_batida_f2.py b/app/api/tests/test_dia_da_batida_f2.py
+--- a/app/api/tests/test_dia_da_batida_f2.py
++++ b/app/api/tests/test_dia_da_batida_f2.py
+@@ -139,11 +139,20 @@
+                     batida, resposta = self._postar(kernel, colab, instante(D + UM, 6, 50))
+                 intercalamento.assert_called_once()
+                 # A foto ausente do PWA ainda leva o contexto ao emissor real.
+-                emissor.assert_called_once()
+-                self.assertIn('foto_ausente', emissor.call_args.args[1])
+-                self.assertNotIn('saida_sem_entrada', emissor.call_args.args[2])
++                chamadas_rota = [
++                    chamada for chamada in emissor.call_args_list
++                    if chamada.kwargs.get('origem') == 'api_bater_ponto'
++                ]
++                self.assertEqual(len(chamadas_rota), 1)
++                motivos, contexto = chamadas_rota[0].args[1:]
++                self.assertIn('foto_ausente', motivos)
++                self.assertNotIn('orfao_14h', motivos)
++                self.assertNotIn('saida_sem_entrada', motivos)
++                self.assertNotIn('saida_sem_entrada', contexto)
+                 self.assertEqual(batida.retratada_em, recebimento)
+                 self.assertNotIn(batida.pk, dia_das_batidas(colab, D, D + UM))
+                 self.assertNotIn('orfao_14h', resposta.data['motivos_disputa'])
++                # A celula grava a data; a rota acrescenta hora_tentativa.
+                 self.assertFalse(DisputaSupervisao.objects.filter(
+-                    colaborador=colab, contexto__has_key='saida_sem_entrada').exists())
++                    colaborador=colab,
++                    contexto__saida_sem_entrada__has_key='hora_tentativa').exists())
+```
+
+**Qual afirmação morde:** `self.assertNotIn('saida_sem_entrada', contexto)` captura diretamente a regressão da emissão pela rota. A afirmação sobre `orfao_14h` também captura a permanência do motivo correspondente (`app/api/views.py:738-746`, `app/api/views_core.py:726-734`).
+
+R1 a R4 permanecem íntegros (`app/api/tests/test_dia_da_batida_f2.py:78-119`).
+
+`git apply --check` do diff retornou código 0. Nenhum arquivo foi alterado. Resultado dos testes após o patch [nao verificado]. [nao verificado]
 
 ## 18/12 15:29 · sessao ba4e2db530ff · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1080,81 +1175,4 @@ Testes executados e PRONTO alcançado [nao verificado]. [nao verificado]
 
 perguntas de lei: 0
 
-## 18/12 14:37 · sessao 525c957ea8bd · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão executar RED-CERTO e resolver incompatibilidade do selo legado da volta | onde: bin/tests/test_volta_intermediaria_rc.sh:63
-
-## Entrega
-
-Os sete arquivos autorizados estão na cópia.
-
-- `bin/registro_job.py::reserva, rodando, termina, recupera, executa, medida` — escritor único, trava por ID, transições e medição. (`bin/registro_job.py:245`)
-- `bin/suite.sh::_job_fecha, _rp_executa` — registro das rotas VM e pista, com conservação do ID no `--na-vez`. (`bin/suite.sh:41`, `bin/suite.sh:211`, `bin/suite.sh:698`)
-- `bin/volta_intermediaria.sh::_job_fecha, _roda_host` — registro da decisão e preservação do RC. (`bin/volta_intermediaria.sh:19-38`)
-- `bin/acorda.py::_executa, _passagem, main` — lançamento registrado e vínculo entre pai e filho. (`bin/acorda.py:195`, `bin/acorda.py:257`)
-- `bin/sombra.sh::_job_fecha` — registro na chamada direta. (`bin/sombra.sh:68`)
-- `bin/suite_impacto_host.sh::_job_fecha` — registro da bateria e causa da indisponibilidade de bwrap. (`bin/suite_impacto_host.sh:18`, `bin/suite_impacto_host.sh:312`)
-- `bin/tests/test_registro_job.sh` — casos R1 a R10, escritos antes da cura. (`bin/tests/test_registro_job.sh:59`)
-
-A publicação das atualizações reutiliza `colher_rc._publica` por import. A reserva utiliza link exclusivo. (`bin/registro_job.py:175-218`, `bin/colher_rc.py:66`)
-
-## RED-CERTO
-
-Mutantes propostos. A morte de cada mutante permanece **[nao verificado]**.
-
-| Caso | Mutante de uma linha |
-|---|---|
-| R1 | Devolver `0` ao final de `executa`, perdendo o RC original. (`bin/registro_job.py:404`) |
-| R2 | Substituir `os.link` por `os.replace` na reserva exclusiva. (`bin/registro_job.py:183`) |
-| R3 | Desativar a condição que protege um registro terminado. (`bin/registro_job.py:328`) |
-| R4 | Retirar o temporizador do prazo de operação. (`bin/registro_job.py:37`) |
-| R5 | Permitir recuperação apenas pela morte do dono, ignorando o executor. (`bin/registro_job.py:340`) |
-| R6 | Gravar `id_pai=None`. Contraprova adicional: abrir outro ID no `--na-vez`. (`bin/registro_job.py:256`, `bin/suite.sh:62`) |
-| R7 | Tornar falsa a condição de abertura do registro em cada porta, individualmente. Na ACORDA, retirar a entrada `executa` do lançamento. (`bin/tests/test_registro_job.sh:199`, `bin/acorda.py:200`) |
-| R8 | Acrescentar o vetor `comando` à publicação do registro em `executa`. (`bin/registro_job.py:404`) |
-| R9 | Introduzir uma escrita direta em `logs/registro_jobs` por outro arquivo da fixture descartável. (`bin/tests/test_registro_job.sh:306`) |
-| R10 | Incluir `SEM CAUSA` no numerador. Contraprova adicional: ignorar o `r.rc` descoberto. (`bin/registro_job.py:586`, `bin/registro_job.py:519`) |
-
-## Pendências
-
-- O selo legado da volta copia o script sem o módulo e exige igualdade exata da saída de diagnóstico. O aviso obrigatório de ausência do registro cria incompatibilidade com essa expectativa. O selo está fora dos sete arquivos autorizados. (`bin/tests/test_volta_intermediaria_rc.sh:16`, `bin/tests/test_volta_intermediaria_rc.sh:63-64`)
-- A identidade do container permanece ausente. A recuperação conserva aberto o registro quando a morte do executor externo está indeterminada. (`bin/registro_job.py:287`, `bin/registro_job.py:340`)
-- A medida reconcilia a vida dos processos por leitura. A recuperação persistente ocorre na abertura seguinte. (`bin/registro_job.py:366`, `bin/registro_job.py:556`)
-- Nenhuma exclusão de porta por necessidade comprovada de alterar selo pétreo. A compatibilidade funcional desses selos permanece **[nao verificado]**.
-
-## Conferência
-
-- `bash -n`, compilação Python em memória e `git diff --check` passaram.
-- `/tmp` retornou sistema de arquivos somente leitura. R1–R10, mutantes e duração do selo **[nao verificado]**.
-- `python3 -m py_compile` não foi executado devido à proibição de criar bytecode.
-- A varredura final retornou somente `app/.git` e `bin/.git`. Os únicos arquivos novos são `bin/registro_job.py` e `bin/tests/test_registro_job.sh`.
-
-LEI-AKITA: origem=portas de lancamento, testemunha=registro do job, RED=bin/tests/test_registro_job.sh, quem-mais-le=ninguem na fatia a, juizes novos=0, padrao=n/a (instrumento).
-
-Certificação pendente pelo Code e pelo opus verificador.
-
-## 18/12 14:36 · sessao 8e6e0360dabb · UI-SETAS-CLASSE · verificador · origem=Code
-
-RESUMO: verde | proximo: construir as fatias autorizadas | onde: app/folha/views.py:87
-
-**A. Conferência**
-
-- Item 1 confere. Tipos com uso zero aparecem quando o toggle está desligado (`app/docs/PROMPTS.md:1524`, `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:314`).
-- Item 2 confere. O link envia os três parâmetros e as duas views os ignoram. A dona é UI-SETAS-CLASSE (`app/templates/ponto/fechamento.html:86`, `app/folha/views.py:87-100,458-475`, `app/docs/BACKLOG.md:3380`).
-- Item 4: x_2 corrige a interpretação. O resumo agrega o fio por pessoa e o detalhe registra o defeito cadastral por dia (`app/folha/fora_da_folha.py:98-116`, `app/folha/retrato_folha.py:1189-1221`).
-
-**B. Escopo:** cabe no aval. As duas obras já existem. A cura proposta reutiliza os juízes publicados e respeita L-099 e L-129 (`app/docs/BACKLOG.md:2715,3380`, `app/docs/LEIS.md:124,151`).
-
-**C. Lei:** compatível. Aplicar “sem porta” ao fio `nada` e preservar `nao_sei` como “sem leitura”, conforme LU-05 e DESENHOS-DA-NOITE (`app/docs/CORTES.md:572`, `app/docs/PROMPTS.md:2315`, `app/folha/fora_da_folha.py:90-95`).
-
-**D. PRONTO:** verificável mediante:
-
-- Item 1: smoke do toggle (`app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:314`).
-- Item 2: inverter o contrato atual e testar o clique com empresa e competência preservadas (`app/folha/tests/test_volta_do_fechamento.py:125`).
-- Item 4: testar dias com fios distintos e aviso cadastral, conferindo resumo e detalhe contra `tarefas_retencao` (`app/folha/portas_retencao.py:328-355`).
-
-**Produção:** 290 dias, 78 colaboradores, 273 colab, 17 admin, os fios de 13/12 e 16/12 e as confirmações visuais [nao verificado]. A soma 273 + 17 = 290 confere no dado fornecido. Esses números não alteram a decisão estrutural (`app/docs/LEIS.md:60,124,151`).
-
-perguntas de lei: 0
-
-_4307 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4309 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
