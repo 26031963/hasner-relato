@@ -1,7 +1,324 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 11:14** · publicado em **18/12/2026 11:14** (UTC-3)
+> Ultima resposta processada: **18/12/2026 11:19** · publicado em **18/12/2026 11:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 11:19 · sessao 260d83bdd0f8 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: sessão executar a prova real no host | onde: bin/tests/test_suite_impacto_host_mundo.sh:591
+
+Cura entregue em [app/r.md](/home/ronald/wt-codex-selos-lentos-censo-300-110438/app/r.md:1), com diff integral, resultados por caso e descrição dos mutantes.
+
+- Contrato sintético passou. [nao verificado]
+- A base e os 10 mutantes produziram RED pelos motivos registrados em `app/r.md:34`.
+- Prova com bwrap real e certificação pelo Code/opus [nao verificado].
+
+## 18/12 11:19 · sessao ff060ab7e5da · O317 · leitura · origem=Code
+
+RESUMO: achado | proximo: centralizar a prova e a publicacao da lavra no escritor mensal, com escopo transacional do ato | onde: app/ponto/services/fechamento.py:648
+
+# O317 — Dossiê para o construtor, fatia 2/2
+
+**DECIDIDO PELA LEI do escritor único: desenho A, mapa do ato consultado e publicado pelo escritor mensal.** Reaproveitar a estrutura da 1/2, ampliar a prova dos insumos e transmitir o contexto do ato pelas portas financeiras comuns. `app/docs/GLOSSARIO.md:12` · `app/core/portas.py:505` · `app/ponto/services/fechamento.py:636-653,1563-1568`
+
+A fila exclusivamente pós-commit tem incompatibilidades com a REGEN síncrona, a revisão administrativa, a revogação de HE e o consumidor durável. `app/ponto/portas/regen_exportada.py:286-307` · `app/ponto/services/fechamento.py:2229-2242,2337-2360` · `app/chamados/reconciliador.py:1644-1659`
+
+A análise utiliza os anexos fornecidos e a cópia. Hash independente, execução dos RED, concorrência real e resultados do desenho proposto [nao verificado].
+
+## 1. Comparação dos desenhos
+
+### A. Consulta e publicação dentro de `recalcular_fechamento_mes`
+
+Reúne no escritor a decisão hoje dividida entre a REGEN e o callback financeiro. Reutiliza a chave `(empresa_id, colaborador_id, mes, ano)`, `_insumos_da_lavra_conferem` e `lavras_completas`. `app/ponto/portas/regen_exportada.py:299-305` · `app/ponto/services/fechamento.py:636-645,1563-1568,2261-2267`
+
+O mapa acompanha o ato e seus efeitos financeiros. Uma lavra posterior aproveita a chave quando existe prova de lavra completa, sobrevivente à transação e ainda válida diante dos insumos atuais. A implementação dessa prova integral está [nao verificado].
+
+### B. Fila por transação externa
+
+Os produtores registrariam solicitações financeiras e o processamento seria concentrado no fim do ato. Reutilizaria `on_commit`, `EfeitoMensalDeUmDia` e o agrupamento por competência já presente em `recalcular_por_evento`. `app/ponto/services/efechamento.py:2244-2287` · `app/ponto/services/efeito_mensal.py:6-12`
+
+Esse desenho resolve a multiplicidade de solicitações diferidas quando todos os fatos antecedem o processamento. A premissa deixa de valer diante de callbacks que modificam fatos, como a reavaliação de células e o julgamento adiado. `app/ponto/portas/celula.py:612-627` · `app/ponto/services/cartorio.py:2428-2435`
+
+### Comparação dos contratos
+
+As soluções da tabela são propostas para construção. Sua execução está [nao verificado].
+
+| Situação | A — Mapa no escritor | B — Fila ao fim da transação |
+|---|---|---|
+| Savepoint revertido | Descartar a publicação pertencente ao savepoint. | Descartar as solicitações dele. |
+| Rollback externo | Descartar provas provisórias e callbacks. | Descartar todas as solicitações. |
+| Atomic aninhado | Compartilhar o contexto do ato, respeitando a vida transacional de cada publicação. | Acumular até o commit externo. | [nao verificado]
+| `on_commit` dentro de `on_commit` | Reativar o contexto capturado, reavaliar a validade da prova. | Pode haver nova solicitação depois da drenagem inicial. |
+| Autocommit | Cada ato independente tem seu próprio contexto. | A solicitação pode ser executada imediatamente, sem oportunidade de agrupamento posterior. |
+| Callback modifica insumo | Nova lavra quando a prova anterior envelheceu. | Exige nova drenagem ou conhecimento prévio de todos os callbacks. |
+| Falha da lavra | Chave permanece disponível para recuperação. | A fila precisa preservar a possibilidade de nova tentativa. |
+| Dois atos concorrentes | Mapas independentes, travas existentes. | Filas independentes, travas existentes. |
+
+Existe precedente vivo para associar registros em memória à vida dos savepoints por meio de `connection.run_on_commit`, incluindo descarte por rollback. `app/chamados/services/trava_do_colaborador.py:16-29,39-68` · `app/folha/export.py:618-636`
+
+| Contrato específico | A | B |
+|---|---|---|
+| `apos_lavra` | A cobertura financeira precisa entregar a obrigação do solicitante no atomic correspondente. | Adiar a lavra desloca a obrigação para fora do ato. `app/ponto/portas/he.py:544-550` |
+| `pautas_dp` | Reutilizar os IDs das pautas realmente produzidas, conservando a coleta e sua ordem. | A drenagem precisa terminar antes do consumidor desses IDs. `app/ponto/services/fechamento.py:2254-2272` · `app/ponto/management/commands/aplicar_col900.py:187-210` |
+| `lavras_regen` | Evolui para o mapa geral do ato. | A prova da REGEN síncrona continua necessária. `app/ponto/portas/regen_exportada.py:286-305` |
+| PEDIDO financeiro | Baixa exige cobertura demonstrada daquele pedido ou veto definitivo. | Adiar a lavra interfere na baixa transacional do consumidor. `app/chamados/reconciliador.py:1644-1659` |
+| Evento de célula | Preserva as demais obrigações da entrega. | Requer coordenação entre a drenagem financeira e a entrega. `app/ponto/portas/celula.py:1517-1545` |
+| E4B | Execução síncrona usa o mesmo escritor e a mesma cobertura. | A fotografia posterior ficaria anterior à lavra diferida. `app/chamados/services/foto_e4b.py:70-95` |
+| REGEN síncrona | Preserva mensal, retrato, confirmação e emissão dos pedidos. | Exigiria alterar a sequência síncrona. `app/ponto/portas/regen_exportada.py:286-307` |
+| `no_atomic_do_ato` | Conserva propagação de falha, tratamento de veto e `apos_lavra`. | A falha pós-commit já não pode desfazer a decisão. `app/ponto/services/fechamento.py:2229-2242` |
+| `recalcular_na_revisao` | Conserva a revisão e a lavra no mesmo ato. | Deslocaria a possibilidade de falha para depois da revisão. `app/ponto/services/fechamento.py:2337-2360` |
+| `TestCase.captureOnCommitCallbacks` | Exercita contexto e efeitos, com teste complementar de commit real. | A captura artificial pode simular uma drenagem diferente da real. `app/chamados/tests/_ato_da_fixture.py:7-27` |
+
+**Recomendação:** A. A lei literal determina publicação da chave pelo escritor. O código oferece a estrutura correspondente e possui obrigações síncronas que impedem a adoção uniforme de B. O agrupamento de fatos antes da lavra, quando permitido pelo contrato da porta, complementa A. `app/ponto/services/fechamento.py:648,1563-1568,2229-2242` · `app/docs/LEIS.md:65`
+
+## 2. Desenho recomendado
+
+### 2.1. Função dona e assinatura
+
+Dona da decisão: `recalcular_fechamento_mes`. O escritor já devolve contagem, vetos e a prova das lavras completas. `app/ponto/services/fechamento.py:648-682,1563-1568,1609-1612`
+
+Proposta de assinatura [nao verificado]:
+
+```python
+recalcular_fechamento_mes(
+    mes, ano, empresa_id=None, colaborador_ids=None,
+    # demais argumentos atuais
+    *,
+    # demais argumentos nomeados atuais
+    lavras_completas=None,
+)
+```
+
+A assinatura conserva os argumentos atuais. Evoluir `lavras_completas` para informar a prova obtida por lavra efetiva ou cobertura válida, distinguindo ambas. Preservar a semântica dos contadores e dos vetos. A REGEN e os consumidores síncronos precisam conseguir distinguir sucesso efetivo, cobertura e ausência de cobertura. `app/ponto/services/fechamento.py:682,1562-1568,1609-1612`
+
+A porta `recalcular_por_evento` continua sendo o despacho comum, com captura automática do contexto. A decisão financeira atualmente situada em `:2261-2264` migra para o escritor. `app/ponto/services/fechamento.py:2210-2287`
+
+### 2.2. Vida do mapa
+
+Proposta para construção [nao verificado], baseada nos registros transacionais e contextos já existentes. `app/chamados/services/trava_do_colaborador.py:16-68` · `app/ponto/juiz_batida.py:191-208`
+
+1. **Nascimento.** Nas entradas compostas, o proprietário do ato abre o contexto junto à sua fronteira transacional. No passivo, essa fronteira já existe por par. `app/chamados/services/passivo_validado.py:431-449,534-540`
+
+2. **Descoberta.** Para os despachos exclusivamente diferidos, localizar o contexto sobrevivente da transação pela própria fila de callbacks, seguindo o padrão de `_TravaDoColaborador`. As solicitações da mesma transação capturam a mesma referência. `app/chamados/services/trava_do_colaborador.py:39-68`
+
+3. **Propagação.** Cada callback financeiro reativa o contexto capturado durante sua execução e restaura o anterior em `finally`. Os callbacks que modificam fatos e podem produzir novos mensais também precisam dessa captura. `app/ponto/services/fechamento.py:2283-2287` · `app/ponto/portas/celula.py:612-627` · `app/ponto/services/cartorio.py:2428-2435`
+
+4. **Publicação provisória.** Uma lavra síncrona registra o comprovante associado ao savepoint que a contém. Enquanto a transação está aberta, a cobertura depende de o registro continuar sobrevivente na fila transacional. `app/chamados/services/trava_do_colaborador.py:19-24,46-68`
+
+5. **Confirmação.** Antes de entregar os callbacks ao commit do ato composto, consolidar somente os comprovantes sobreviventes. O sucesso da REGEN exige também o retrato. Um callback executado após commit recebe a referência já consolidada. `app/ponto/portas/regen_exportada.py:286-305`
+
+6. **Morte.** Na saída do ato, restaurar o contexto anterior. Os callbacks sobreviventes conservam apenas a referência necessária à sua execução. Rollback ou descarte do callback elimina sua possibilidade de propagação. `app/ponto/registro_batida.py:255-277` · `app/ponto/juiz_batida.py:201-208`
+
+**Armadilha que o construtor precisa fechar:** publicar num dicionário Python dentro de um savepoint revertido deixa a chave viva em memória. Além disso, registrar a confirmação da REGEN como callback posterior aos callbacks das batidas confirma tarde demais. A implementação precisa respeitar ambos os casos, usando o escopo proprietário e registros sujeitos ao rollback. `app/ponto/portas/regen_exportada.py:299-305` · `app/chamados/services/trava_do_colaborador.py:19-24` · [nao verificado]
+
+Evitar reordenar `run_on_commit`: existe leitor que utiliza a própria ordem dos registros de trava. `app/folha/export.py:627-636`
+
+### 2.3. Prova de insumos
+
+A prova atual possui janela e feriados. Isso explica os bloqueios apontados no anexo b11. `app/ponto/services/fechamento.py:627-645,1563-1568`
+
+A prova ampliada deve decorrer das mesmas autoridades lidas pelo escritor.
+
+| Insumo | Fonte a conferir |
+|---|---|
+| Empresa atual e competência | `app/ponto/services/fechamento.py:2254-2262,2314-2333` |
+| Janela e feriados | `app/ponto/services/fechamento.py:627-645` |
+| Batidas, cobertura de ausências, justificativas e vínculos | `app/ponto/services/fechamento.py:869-900` |
+| CCT efetivamente consumida | `app/ponto/services/fechamento.py:972-978` · `app/core/views_config.py:309-324` |
+| Ata, DNA, decisões HE e dados da apuração | `app/ponto/services/fechamento.py:831-871,972-989` |
+| Teto temporal e encerramento do dia | `app/ponto/services/fechamento.py:850,1142-1145` |
+| Invalidação da projeção | `app/ponto/services/fechamento.py:2028-2072` |
+
+O carimbo `derivado_em` é particularmente útil para detectar a ausência aprovada sem célula. Sua suficiência para todos os insumos permanece [nao verificado]. `app/ponto/services/ausencia.py:1285-1286` · `app/ponto/services/fechamento.py:2067-2072`
+
+Também seria insuficiente tomar `impressao_da_regua` como prova integral da CCT. A função possui escopo próprio. `app/core/regua_cct.py:383-425`
+
+O construtor deve compartilhar a coleta dos insumos efetivamente consumidos pelo escritor e provar sua igualdade sob as travas pertinentes. Uma impressão feita somente depois da lavra poderia representar fatos que a lavra jamais leu. O fechamento transitivo de todas essas dependências está [nao verificado]. `app/ponto/services/fechamento.py:831-900,972-989,1104-1139`
+
+Importante: parte da pré-carga atual antecede as travas internas da GUARDA. A prova operacional de uma pessoa deve ser obtida após reler o dono sob a ordem de travas já utilizada pelo evento. `app/ponto/services/fechamento.py:831-871,1104-1139,2314-2333`
+
+### 2.4. Condições da publicação
+
+| Resultado | Cobertura proposta |
+|---|---|
+| Mensal, diária motor, oráculo aplicável e grade completos | Publicar. |
+| Grade incompleta | Deixar chave disponível para recuperação. |
+| Falha do motor diário | Descartar publicação. |
+| Falha do oráculo | Deixar chave disponível. |
+| Rollback | Descartar comprovante. |
+| Veto da GUARDA | Preservar veto e sua trilha. |
+| Insumo alterado | Lavrar novamente quando permitido. |
+
+Referências: `app/ponto/services/fechamento.py:1106-1139,1367-1373,1502-1503,1546-1568,1585-1602` · `app/ponto/portas/regen_exportada.py:300-305`. Implementação [nao verificado].
+
+`processados` sozinho é insuficiente como confirmação de lavra completa, pois a falha do oráculo pode coexistir com o mensal motor. `app/ponto/services/fechamento.py:1546-1568`
+
+### 2.5. Efeitos obrigatórios
+
+- **`apos_lavra`:** a revogação de HE atualiza a decisão e solicita a relavratura de seu retrato no mesmo atomic. Se houver cobertura válida, a obrigação ainda pendente precisa ser cumprida, conservando a propagação das falhas. `app/ponto/portas/he.py:544-550` · `app/ponto/services/he_pendente_lavrado.py:287-310`
+
+- **Pautas DP:** entregar ao coletor os IDs efetivamente produzidos pela lavra correspondente. Preservar `pauta_dp_propria` e a ordem de coleta. `app/ponto/services/fechamento.py:1569-1570,2254-2272` · `app/ponto/portas/regen_exportada.py:307-330`
+
+- **Baixa durável:** pedidos nascidos cobertos pela lavra do ato podem receber baixa antes do commit. Pedidos anteriores e pedidos nascidos após alteração de insumo conservam a obrigação financeira própria. O R13 já fixa essa distinção. `app/chamados/tests/test_o317_b1_lavra_unica.py:651-712` · `app/ponto/portas/celula.py:1539-1545`
+
+- **Consumidor:** cada pedido possui transação durável própria. A baixa financeira deve acompanhar a lavra completa ou o veto definitivo. A entrega do evento de célula tem suas demais condições. `app/chamados/reconciliador.py:1590-1626,1644-1659`
+
+- **E4B:** conservar o tipo reconhecido `EfeitoMensalDeUmDia`, a execução antecipada e a fotografia subsequente. `app/chamados/services/foto_e4b.py:70-95` · `app/ponto/services/fechamento.py:2293-2311`
+
+- **Savepoint manual do E4B:** o command descarta explicitamente a cauda de callbacks quando recusa uma unidade, inclusive depois da fotografia. O comprovante da unidade recusada precisa morrer junto. `app/chamados/management/commands/backfill_fio_morto_e4b.py:538-576`
+
+- **Concorrência:** cada ato mantém contexto próprio. As travas existentes serializam os caminhos que passam pela porta de evento. A cobertura dessas travas sobre todos os escritores de cadastro e CCT está [nao verificado]. `app/ponto/services/fechamento.py:2314-2333`
+
+## 3. Produtores que mudam e produtores que herdam
+
+### 3.1. Mudança direta proposta
+
+| Sítio | Mudança necessária |
+|---|---|
+| `app/ponto/services/fechamento.py:648,2210,2293,2337` | Centralizar consulta/publicação e tratar os contratos síncronos. |
+| `app/ponto/services/efeito_mensal.py:6-12` | Transportar o contexto, preservando a representação reconhecida pelo E4B. |
+| `app/ponto/registro_batida.py:255-277,404-420` | Retirar o transporte por atributo da instância, integrar a revisão síncrona. |
+| `app/chamados/services/passivo_validado.py:534-549` | Abrir o contexto por par, em aberta e exportada. |
+| `app/ponto/portas/regen_exportada.py:271-307` | Usar publicação central, condicionada ao retrato completo. |
+| `app/ponto/portas/celula.py:570-572,1400-1411` | Retirar o transporte manual do mapa. |
+| `app/ponto/portas/celula.py:612-627,791-810` | Propagar o contexto pelos callbacks que podem produzir novos fatos. |
+| `app/ponto/services/cartorio.py:2428-2435` | Capturar contexto no julgamento adiado. |
+| `app/chamados/signals.py:127-171` | Conferir propagação nas retomadas e materializações diferidas. |
+| `app/ponto/portas/he.py:544-550` | Preservar retrato, `apos_lavra` e atomic da revogação. |
+| `app/chamados/services/foto_e4b.py:70-95` | Manter execução antecipada pela decisão central. |
+| `app/chamados/management/commands/backfill_fio_morto_e4b.py:538-576` | Vincular a vida da cobertura à unidade fotografada. |
+| `app/chamados/reconciliador.py:1644-1659` | Consumir confirmação completa na baixa financeira. |
+| `app/escala/folgas.py:794-843` | Participar do contexto na conclusão financeira síncrona. |
+| `app/ponto/management/commands/celula_veredito_velho.py:172-177` | Contexto da composição julgamento seguido de lavra explícita. |
+
+Delta proposto [nao verificado].
+
+### 3.2. Passam a obedecer pela porta comum
+
+Estes produtores podem continuar chamando suas portas habituais, desde que a propagação central do contexto esteja selada.
+
+| Família | Sítios |
+|---|---|
+| Batidas novas, alteração, retratação e exclusão | `app/ponto/registro_batida.py:222-229,330-400,424-447` |
+| Aceite de folga e validação | `app/chamados/services/validacao.py:634-635,808-817` |
+| Decisão ordinária de HE | `app/ponto/portas/he.py:177-250` |
+| Autorização HE por período | `app/ponto/services/autorizacao_he_periodo.py:249-301,343-359` |
+| Edição de célula, ata, troca, permuta, reversão e geração | `app/ponto/portas/celula.py:784-810,930-932,1253-1255,1393-1395,1493,1558-1577` |
+| Reversões de vínculo e escala | `app/colaboradores/services/vinculo.py:1058-1060,1144-1164` |
+| Signals de batida, ausência e justificativa | `app/ponto/signals.py:97-114,167-188,197-207` |
+| Signal de chamado | `app/chamados/signals.py:195-230` |
+| Vigência, âncora e feriado | `app/escala/signals.py:35-135` · `app/core/signals.py:29-42` · `app/ponto/services/cadastro_futuro.py:70-96` |
+| Veredito e julgamentos decorrentes de cadastro | `app/ponto/services/veredito_celula.py:236` · `app/colaboradores/services/pos_vinculo.py:80` · `app/escala/regua_defesa.py:690` |
+| Reconciliação e cobrança | `app/chamados/services/cobrar_dia.py:41` · `app/chamados/reconciliador.py:892` · `app/ponto/services/furos_sem_cobranca.py:128` |
+| Gerador, cartório e vigia | `app/ponto/management/commands/gerar_celulas.py:323-349` · `app/ponto/management/commands/processar_cartorio.py:68` · `app/ponto/services/vigia_de_hora.py:183` |
+| Rejulgamentos corretivos | `app/ponto/management/commands/rejulgar_ausencia_em_folga.py:78` · `app/ponto/management/commands/curar_residuo_bug115.py:146` |
+
+A herança automática desses produtores é resultado esperado do desenho [nao verificado].
+
+### 3.3. Poda pela L-111
+
+Após a migração, retirar:
+
+- `acompanhar_lavra_da_regen` e `_lavras_regen_do_plantio`. `app/ponto/registro_batida.py:255-277`
+- Os parâmetros e repasses de `lavras_regen` que perderem seus consumidores. `app/ponto/portas/celula.py:570-572,1400-1411` · `app/ponto/services/fechamento.py:2212,2261-2264`
+- A publicação direta do mapa pela REGEN e a consulta descentralizada no callback. `app/ponto/portas/regen_exportada.py:299-305` · `app/ponto/services/fechamento.py:2261-2264`
+
+A confirmação pós-retrato continua tendo função. A proteção local `_BATIDA_QUE_AGENDA_MENSAL` também possui consumidores próprios e deve ter seu contrato conferido antes de eventual retirada. `app/ponto/portas/regen_exportada.py:290-307` · `app/ponto/registro_batida.py:27-51` · `app/ponto/portas/celula.py:1576`
+
+A L-111 exige retirada da função que perdeu o último chamador de produção, de seus testes exclusivos e do pendente correspondente. `app/docs/LEIS.md:139`
+
+## 4. Alcance de “todos os caminhos”
+
+A unidade exigida na O317 é a lavra financeira decorrente do mesmo ato, por pessoa e competência, em aberta e exportada. Mudança posterior dos fatos exige nova apreciação, conforme L-113. `app/docs/LEIS.md:160-161` · `app/ponto/services/fechamento.py:636-645,2261-2267`
+
+### Caminhos que devem ficar fora da supressão automática
+
+| Família | Motivo e sítios |
+|---|---|
+| Leitura do devido | Precisa entregar a derivação atual em memória. `app/ponto/services/fechamento.py:2169-2177` · `app/folha/views.py:181-183` · `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:125-126` |
+| DIFF e medição | Precisam executar a apuração solicitada pelo instrumento. `app/ponto/services/diff_frota.py:84-87` · `app/ponto/management/comm
+
+[truncado em 20000 de 36050 caracteres]
+
+## 18/12 11:19 · sessao b4ff7ea04680 · MOTOR-LE-O-TURNO · construtor · origem=Code
+
+**t13b entregue para conferência do Code.**
+
+- Cura dos bloqueios 1–5 e do crédito R3. `app/ponto/motor_calculo_v2.py:3779`
+- Casos H1–H9, controles e verificações da publicação. `app/ponto/tests/test_he_jornada_longa_pendente.py:340`
+- [r.md](</home/ronald/wt-codex-motor-le-o-turno-105907/app/r.md:1>) com as contas, motivos previstos do RED e 34 mutantes nomeados em blocos diff.
+
+**Dois pontos registrados no relato**
+
+- H3 do x_5 tem uma variante cuja HE paga é zero devido aos 60 minutos de intrajornada suprimida. A conta foi explicitada. `app/r.md:21`
+- O rótulo de CXR permanece pendente pela restrição expressa de somente leitura. `app/ponto/services/cxr_na_lista.py:134`
+
+Sintaxe AST e `git diff --check` conferidos. RED, suíte inteira e morte dos mutantes [nao verificado], conforme o rito de certificação pelo Code. [nao verificado]
+
+## 18/12 11:15 · sessao f4717ab57a72 · - · - · origem=Ronald (tmux)
+
+**Recomendo o mapa por ato, com consulta e publicação no escritor mensal.** A fila exclusivamente pós-commit conflita com três contratos síncronos: REGEN, revogação de HE e pedidos duráveis. `app/ponto/portas/regen_exportada.py:271-307` · `app/ponto/portas/he.py:544-550` · `app/chamados/reconciliador.py:1644-1659`
+
+- **Escopo automático:** há precedente para descobrir registros pertencentes à transação corrente pela fila `run_on_commit`. Django elimina registros do savepoint revertido. `app/chamados/services/trava_do_colaborador.py:16-29,41-68`. O registro não está disponível depois do commit, exigindo captura explícita pelo callback. Compartilhar um dicionário mutável sozinho não resolve a publicação síncrona seguida de rollback. A implementação completa dessa solução está [nao verificado].
+- **REGEN:** manter a confirmação após mensal, `retratar_exportada`, grade completa e emissão do pedido. A cobertura do mensal depende dessa sequência. `app/ponto/portas/regen_exportada.py:286-307`.
+- **HE:** a revogação exige lavra e atualização do retrato no mesmo atomic, propagando falhas. `app/ponto/services/fechamento.py:2229-2242` · `app/ponto/portas/he.py:544-550` · `app/ponto/services/he_pendente_lavrado.py:287-310`. Alteração de decisão invalida prova anterior. Se houver cobertura válida, cumprir a obrigação de retrato ainda pendente sem inventar contagem de lavra.
+- **R23:** testar `autorizacao_he_periodo.confirmar`, que envolve a autorização em transação externa. Dois dias autorizados na mesma competência produzem hoje dois despachos, devendo convergir para uma lavra. O ensaio `previa` deve permanecer com zero. `app/ponto/services/autorizacao_he_periodo.py:249-301,306-359`. Já `recusar_em_lote` declara cada DIA como ato independente. Dois dias significam dois atos e duas lavras. `app/ponto/portas/he.py:254-285`.
+- **Pautas DP:** guardar somente IDs efetivamente gravados e transferir ao coletor depois da saída da trava. `app/ponto/services/fechamento.py:1569-1570,2254-2272`. O command de reversão depende da FIFO dos callbacks para fotografar o resultado e registrar as pautas. `app/ponto/management/commands/aplicar_col900.py:187-210`.
+- **Pedido durável:** cada pedido atual possui atomic `durable=True` e trava própria, baixa financeira no commit da lavra ou veto definitivo. O evento de célula permanece pendente até cumprir as demais etapas. `app/chamados/reconciliador.py:1590-1626,1644-1659` · `app/ponto/portas/celula.py:1517-1545`. Dois pedidos independentes não compartilham automaticamente um ato. Agrupá-los exige preservar a baixa transacional e a falha.
+- **E4B:** manter execução imediatamente síncrona de `lavrar_efeito_mensal_no_ato`, com suas guardas atuais, usando escopo de cobertura exclusivo da unidade fotografada. `app/chamados/services/foto_e4b.py:70-95` · `app/ponto/services/fechamento.py:2293-2311`. O backfill usa savepoint manual, invisível a `savepoint_ids`, e apaga explicitamente callbacks após recusa, inclusive recusa posterior à lavra. O mapa também precisa morrer com a unidade recusada. `app/chamados/management/commands/backfill_fio_morto_e4b.py:538-576`.
+- **Callbacks:** `EfeitoMensalDeUmDia` é um tipo exato reconhecido pelo E4B. Eventos multi-dia usam outra representação; preservar essa distinção. `app/ponto/services/efeito_mensal.py:6-12` · `app/ponto/services/fechamento.py:2283-2287`. Callbacks genéricos que agendam novo mensal após commit precisam herdar expressamente o escopo pela captura no ponto onde são registrados. `app/ponto/portas/celula.py:612-627,791-810`.
+- **Frota:** preservar `invalidar_mensal_da_frota`, que agrupa datas por competência e invalida a projeção em vez de despachar mensal. `app/ponto/portas/celula.py:117-135,1569-1577`.
+
+**Delta e poda.** Centralização elimina `acompanhar_lavra_da_regen`, `_lavras_regen_do_plantio` nas instâncias, e a passagem manual pelos parâmetros de batida e célula. `app/ponto/registro_batida.py:255-277` · `app/chamados/services/passivo_validado.py:534-540` · `app/ponto/portas/celula.py:143,470,482,570-572,1400-1411`. A emissão de pedidos e a confirmação pós-retrato da REGEN permanecem necessárias. `app/ponto/portas/regen_exportada.py:271-307`.
+
+Reprodução, desempenho e implementação do desenho proposto [nao verificado]. Somente leitura.
+
+## 18/12 11:15 · sessao 10585a9b5717 · - · - · origem=Ronald (tmux)
+
+### Matriz RED revista
+
+Contagens previstas para uma pessoa, competência e fixture com os despachos indicados. A execução dos RED está [nao verificado]. A cópia possui instrumentação para contar atualizações mensais e lavras diárias separadamente. `app/chamados/tests/test_o317_b1_lavra_unica.py:92-108`
+
+| RED | Porta e cenário | Hoje → cura | Mutante |
+|---|---|---|---|
+| R14 | Passivo aberto, três batidas. `app/chamados/services/passivo_validado.py:534-540` | 3 → 1 | Mapa somente exportada |
+| R15 | Três batidas, primeira falha no motor diário. `app/ponto/services/fechamento.py:1490-1494` | 3 tentativas, 2 completas → 2 tentativas, 1 completa | Publicação sem lavra |
+| R16 | Feriado alterado entre callbacks. `app/ponto/services/fechamento.py:636-645` | 2 → 2 | Ausência de conferência do insumo |
+| R17 | Dois atos independentes, uma batida cada. `app/ponto/registro_batida.py:255-277` | 2 → 2 | Mapa sobrevive ao ato |
+| R18 | Duas batidas em cada uma de duas competências. `app/ponto/services/fechamento.py:2261-2267` | 2+2 → 1+1 | Chave omite competência |
+| R19 | Passivo exportado e julgamento por mudança de chamado. `app/chamados/signals.py:195-230` | 2/3/2 → 1/1/1, conforme e2 | Célula desconhece cobertura |
+| R20 | Passivo aberto com três batidas. `app/chamados/services/passivo_validado.py:534-540` | 3, mais eventuais efeitos de célula → 1 | Cobertura só exportada |
+| R21 | `validar_pergunta`, uma resposta e duas marcas novas no mesmo atomic. `app/chamados/services/validacao.py:755-850` | 3, mais eventuais efeitos de célula → 1 | Despacho da validação independente |
+| R22 | Aceite de folga com um efeito de célula. `app/chamados/services/validacao.py:588-635,797-798` | 2 → 1 | Exclusão do aceite |
+| R23 | `confirmar` HE em dois dias. `app/ponto/services/autorizacao_he_periodo.py:277,343` | 2 → 1 | Despacho independente por decisão |
+| R24 | Revogação HE com outro efeito da mesma competência. `app/ponto/portas/he.py:549-550` | 2 → 1, preservando `apos_lavra` | Efeito obrigatório perdido no reaproveitamento |
+| R25 | Save de vínculo sob atomic, dois trechos da mesma competência efetivamente despachados. `app/escala/signals.py:73-83,125-135` | 2 → 1 | Mapa limitado à batida |
+| R26 | Gerador hoje e criação de outra célula. `app/ponto/management/commands/gerar_celulas.py:323-349` | 1 → 1 diretamente. Variante com reavaliação que efetivamente despacha 2 → 1 | Propagação perdida na reavaliação |
+| R27 | Três efeitos financeiros equivalentes capturados pelo E4B. `app/chamados/services/foto_e4b.py:70-95` | 3 → 1 | Execução manual contorna cobertura |
+| R28 | Pedido emitido coberto pela REGEN. `app/ponto/portas/celula.py:1539-1545` | 1 → 1, consumidor com zero lavras financeiras | Baixa indevida ou entrega repetindo mensal |
+| R29 | Primeiro ato e pedido independente após alterar CCT. `app/core/views_config.py:309-324` | 2 → 2 | Baixa por mera identidade da chave |
+| R30 | Restaurar marca com efeito financeiro de célula. `app/ponto/registro_batida.py:404-420` | 2 → 1 | Revisão síncrona desconhece cobertura |
+| R31 | Plano de Folgas confirmado com conclusão direta e efeito de célula. `app/escala/views_plano_folgas.py:167-175,239-252` | 2 → 1 | Cobertura não preserva Pauta ou foto financeira |
+| R32 | `celula_veredito_velho --aplicar` com uma lavra explícita de frota e um callback equivalente. `app/ponto/management/commands/celula_veredito_velho.py:155-195` | 2 → 1 na composição coberta. Ensaio padrão, uma tentativa e zero commits | Supressão da lavra explícita ou repetição do efeito coberto |
+| R33 | Primeira grade indisponível, outras duas disponíveis. `app/ponto/services/fechamento.py:1367-1373` | 3 tentativas, 2 completas → 2 tentativas, 1 completa | Publicação de chave com grade incompleta |
+| R34 | Aprovar ausência sem célula entre callbacks. `app/ponto/views.py:2877-2879` | 2 → 2 | Prova omite ausência |
+| R35 | `form_sindicato` altera CCT entre callbacks. `app/core/views_config.py:261,309-324` | 2 → 2 | Prova omite CCT |
+| R36 | Julgamento adiado altera ata. `app/ponto/services/cartorio.py:2428-2435` | 2 → 2 | Prova omite ata |
+| R37 | Julgamento adiado preserva insumo e efetivamente agenda outro mensal. `app/ponto/services/cartorio.py:2428-2435` | 2 → 1. Controle sem novo despacho 1 → 1 | Callback adiado perde contexto |
+| R38 | Competência entregue pela GUARDA. `app/ponto/services/fechamento.py:1106-1139` | 0 → 0 | Desvio da guarda |
+
+### Ressalvas de desenho
+
+- A validação chama a materialização adicional depois da saída de seu atomic principal. Uma fila exclusivamente transacional não cobre automaticamente essa composição. `app/chamados/services/validacao.py:850-858`
+- A prévia de HE utiliza o mesmo ato da confirmação e reverte deliberadamente a transação, inclusive os despachos. `app/ponto/services/autorizacao_he_periodo.py:306-327`
+- O gerador utiliza `recalculo=False` para a regeneração de hoje. R26 precisa provar que a reavaliação efetivamente produz outro efeito. `app/ponto/management/commands/gerar_celulas.py:323-325`
+- As telas do Plano de Folgas são atômicas. A fotografia anterior e a conclusão guardada são leituras e precisam continuar funcionando. `app/escala/views_plano_folgas.py:134-135,181-182`, `app/escala/folgas.py:776-790,839-843`
+- O cartório deliberadamente não executa o julgamento adiado durante uma captura manual enquanto existe atomic aberto. R36 e R37 exigem commit real. `app/ponto/services/cartorio.py:2428-2435`
+- O registro transacional de travas já utiliza sentinelas em `run_on_commit`, com a vida dos savepoints. É molde reutilizável, porém o contexto pós-commit deve ser capturado antes que a fila seja esvaziada. `app/chamados/services/trava_do_colaborador.py:19-24,46-68`
+- O E4B reverte savepoints manuais e remove explicitamente os callbacks da tentativa. A nova representação precisa participar do mesmo descarte. `app/chamados/management/commands/backfill_fio_morto_e4b.py:574-576`
+- `TestCase` não comita. As fixtures existentes simulam o fim do ato retirando exclusivamente os sentinelas de travas. O R17 precisa confirmar independência real mediante `TransactionTestCase`. `app/chamados/tests/_ato_da_fixture.py:7-9,22-27`, `app/chamados/tests/test_f5_v3_guarda_sob_trava.py:29-34`
+
+R14–R18 constam do anexo b11. A implementação deles nesta cópia permanece [nao verificado]. Os mutantes descritos na matriz representam os defeitos que os testes devem detectar. Sua morte por asserção permanece [nao verificado]. [nao verificado]
 
 ## 18/12 11:14 · sessao 85af6e47b202 · - · - · origem=Ronald (tmux)
 
@@ -1240,118 +1557,4 @@ Rubrica usual **0025 — adicional noturno**. O TXT exporta horas legais centesi
 - A conversão em relógio depende da régua CCT da fatia, que considera regime da empresa, praça do posto e ciclo. Minutos legais × 7/8 na hora reduzida, ou × 1 na CCT que afasta a redução no 12x36. `app/core/regua_cct.py:255-276`, `:329-375`, `:458-472`, `app/ponto/services/fechamento.py:935-952`.
 - `delta_min_legal` está na grandeza anterior à divisão por 60 e ao arredondamento. Um centésimo de hora corresponde a 0,6 minuto legal. Não cabe excluir automaticamente diferenças inferiores a um minuto. O valor monetário efetivamente devido por essas linhas permanece [nao verificado]. `x_2_roteiro.txt`, `app/folha/export.py:34-44`.
 
-## 18/12 10:24 · sessao c2eda3b5cc1d · - · - · origem=Ronald (tmux)
-
-- Folga comum comprovada com HE recusada ou pendente deve receber o adicional noturno pelo aval 1505. Os 100% da folga permanecem condicionados à autorização. A lista desta obra contém exclusivamente a diferença da rubrica 25. `app/docs/PROMPTS.md:299,3969`; `app/ponto/motor_calculo_v2.py:1612-1675`.
-- Quando autorizada, a folga comum com escala certa alimenta `horas_folga_trabalhada`, rubrica 200. As HE50/100 comuns excluem os períodos de FT. Adicional noturno e FT100 remuneram componentes distintos. `app/ponto/calculador/regras.py:370-376,398-453`; `app/ponto/services/fechamento.py:1216-1217`; `app/ponto/motor_calculo_v2.py:324-364`; `app/folha/export.py:451-461`.
-- DSR sobre HE e adicional noturno é calculado pelo Domínio, sem evento próprio no TXT. A intrajornada suprimida também é indenizável pela regra de 30/09. Sua existência nessas jornadas está [nao verificado]. `app/folha/export.py:462,467-473`; `app/docs/PROMPTS.md:299`.
-- Há risco de pagar novamente o adicional noturno lançado manualmente caso aprovação posterior faça o DP usar valores recalculados cumulativamente. A decisão aprovada libera o par e relavra a competência do fato. A guarda atual cobre a competência 09 e as alterações de competência exportada geram pauta DP pelo antes/depois do gravado. O DP deve conciliar a rubrica 25 e seus reflexos com o que efetivamente lançou. `app/ponto/motor_calculo_v2.py:1624-1626,324-342`; `app/ponto/portas/he.py:231-250`; `app/ponto/services/fechamento.py:39-54,613-624,1187,1531-1532,2210-2235`. A ocorrência efetiva de duplicação está [nao verificado].
-
-## 18/12 10:24 · sessao fe1dcc75fd41 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: corrigir a classificacao da HE liquida e sua publicacao | onde: app/ponto/motor_calculo_v2.py:1935
-
-### 1. Por que os 40 minutos são pagos?
-
-O predicado da **L-084 por jornada deslocada** é verdadeiro nas duas datas.
-
-- Entrada aproximadamente 280 minutos antes das 14:40.
-- Saída aproximadamente 278–279 minutos antes das 23:00.
-- Ambas ultrapassam os 180 minutos exigidos pelo predicado. (`x_1_caso.txt:1-2,6-7`; `app/ponto/motor_calculo_v2.py:2184-2202`).
-
-O ramo em `app/ponto/motor_calculo_v2.py:1746-1758` retorna `None`. As duas pontas efetivas preservam as batidas, com zero minutos fora da janela. O teto da janela sequer chega a ser examinado. (`app/ponto/motor_calculo_v2.py:1875-1877,1927-1929`).
-
-A base da HE fica `None`, portanto o cálculo mensal usa todo o trabalhado líquido e subtrai o previsto de 440 minutos. Nasce a HE50 de 39,9 minutos. (`app/ponto/motor_calculo_v2.py:1987-1992,281-285,3625,3695-3710`).
-
-**Ressalva:** o ramo é determinístico se a janela estiver ativa e vigente. Essas configurações e o caminho efetivamente executado em produção estão [nao verificado]. (`app/ponto/motor_calculo_v2.py:1561-1567,1719-1733`).
-
-### 2. A t10 resolve?
-
-**Não.** A t10 mantém a janela no dia L-084, mas desloca o marco de saída pela duração **bruta** cadastrada de 500 minutos. (`x_3_diff_t10_motor.patch`, hunk de `app/ponto/motor_calculo_v2.py:1919`).
-
-O marco deslocado fica aproximadamente às 18:20:07 no dia 06 e às 18:20:05 no dia 12. Toda a cauda posterior ao marco está dentro da pausa de 18:00–19:00. A c64 desconta essa pausa tanto do trabalhado quanto da base da HE. (`x_1_caso.txt:1-2`; `x_4_diff_c64_motor.patch`, hunk de `app/ponto/motor_calculo_v2.py:2055`).
-
-Resultado calculado da composição c64+t10:
-
-| Data | Trabalhado | Base líquida HE | HE50 paga | Pendência possível |
-|---|---:|---:|---:|---:|
-| 06/11 | 479,8769 | 479,8769 | 39,8769 | 0–1 |
-| 12/11 | 479,9003 | 479,9003 | 39,9003 | 0–2 |
-
-Derivação pelos anexos x_1, x_3 e x_4 e pelo recálculo mensal em `app/ponto/motor_calculo_v2.py:3625,3695-3710`.
-
-Com piso zero, sem extra declarada, saída ativa e célula de saída faltante, a t10 pode publicar apenas 1 e 2 minutos, respectivamente, correspondentes à cauda **bruta** arredondada. A publicação efetiva depende dessas configurações [nao verificado]. (`app/ponto/motor_calculo_v2.py:1853-1856`; `app/ponto/janela_he.py:368-409`; `app/ponto/services/espelho.py:741-762`).
-
-### 3. Menor cura e autorização
-
-A cura de origem deve integrar a pausa já apurada à classificação da HE da L-084, antes de `_gravar_base_da_he`. O ponto de intervenção é o marco deslocado introduzido pela t10, em conjunto com a medida líquida introduzida pela c64. (`app/ponto/motor_calculo_v2.py:1935-1948,1987-1992,3509-3553`).
-
-Para o caso dado, o marco líquido fica aproximadamente às 17:20. A base deve ser **440**, o trabalhado **479,9**, a HE paga **0** e a pendência publicada **40 minutos**, arredondados. A publicação deve consumir o excedente líquido da mesma apuração. (`x_2_aval.txt:3`; `app/docs/LEIS.md:117`; `app/ponto/motor_calculo_v2.py:1853-1856`).
-
-Quanto ao `!`:
-
-- A integração restrita à consequência da pausa parcial está coberta pelo COMBOIO-PELA-REGRA e pelo aval x_2, item 2. (`app/docs/PROMPTS.md:3700`; `app/docs/BACKLOG.md:2903`).
-- A correção geral do classificador de HE da L-084 exige ampliação expressa do `!`, pois o escopo vigente da INTERVALO exclui HE por jornada. (`app/docs/CORTES.md:702`; `CLAUDE.md:189-192`).
-
-A dependência deve apontar para a **cura completa** da MOTOR, caso ela seja feita nessa obra. O pouso da t10 apresentada é insuficiente para destravar a INTERVALO. (`.claude/skills/fila-e-dossie/SKILL.md:35`; diff x_3).
-
-### 4. Pode pousar a c64 antes?
-
-**Não. A c64 introduz HE50 indevida que a main não gera.**
-
-Na main, a ausência de pausa batida produz indenização de 60 minutos. `_limite_com_suprimido` recompõe o limite diário de 440 para 500 minutos. O excedente residual fica abaixo da tolerância de 10 minutos. (`app/ponto/motor_calculo_v2.py:3530-3551,2038-2056,3695-3710,51`).
-
-| Data | Trabalhado main | HE50 main | Intra indenizada main | HE50 c64 |
-|---|---:|---:|---:|---:|
-| 06/11 | 500,8402 | 0 | 60 | 39,8769 |
-| 12/11 | 501,9694 | 0 | 60 | 39,9003 |
-
-Valores da main derivados do código acima e das batidas de `x_1_caso.txt:1-2`, considerando o mínimo cadastrado de 60 minutos.
-
-São **79,7772 minutos novos de HE50 indevida** nos dois dias. O valor financeiro em reais e o gravado de produção estão [nao verificado].
-
-## 18/12 10:23 · sessao 106740f625dd · - · - · origem=Ronald (tmux)
-
-O predicado da L-084 é verdadeiro para as duas datas, pois ambas as pontas distam mais de 180 minutos dos marcos cadastrados. A main retorna `None` antes de examinar os tetos da janela, mantém as pontas reais e não distingue a base da HE. A configuração efetiva de ativação e vigência da janela está [nao verificado]. `app/ponto/motor_calculo_v2.py:1746-1758,1875-1877,1927-1929,1987-1992,2199-2202`.
-
-A composição x3+x4 mantém o problema. O marco traduzido pela L-084 usa 500 minutos brutos. A pequena cauda que ultrapassa esses 500 minutos está inteiramente dentro da pausa descontada pela c64. Assim:
-
-| Data | Trabalhado | Base líquida HE | HE50 |
-|---|---:|---:|---:|
-| 06/11 | 479,8769 | 479,8769 | 39,8769 |
-| 12/11 | 479,9003 | 479,9003 | 39,9003 |
-
-Derivação dos anexos x1, x3 e x4 e da recomposição mensal em `app/ponto/motor_calculo_v2.py:3625,3695-3710`. Com piso zero e sem autorização ou extra declarada, x3 poderia acusar somente 1 e 2 minutos brutos, respectivamente. Publicação efetiva [nao verificado], pois depende da configuração e da célula da grade. `app/ponto/janela_he.py:72-82,359-395`.
-
-A cura restrita deve calcular o saldo líquido de 440 minutos dentro da apuração da pausa, antes da escrita da base, preservando o trabalhado e publicando o excedente líquido de aproximadamente 40 minutos na via existente. O `!` COMBOIO-PELA-REGRA-1012-2130 permite alterações no motor dentro desse escopo, com suas quatro invariantes. `app/ponto/motor_calculo_v2.py:2058,3509-3553`, `app/docs/PROMPTS.md:3700`, `app/docs/BACKLOG.md:2903`, aval x2 item 2.
-
-A main calcula aproximadamente 501/502 minutos trabalhados, 60 minutos de intra indenizada e zero HE50/100. O limite diário recebe de volta os 60 minutos indenizados, tornando-se 500, e o excedente residual cai na tolerância de 10 minutos. A c64 cria, portanto, uma rubrica nova de HE50 indevida nas duas datas. `app/ponto/motor_calculo_v2.py:2018-2056,3530-3553,3695-3710`.
-
-## 18/12 10:23 · sessao 03b6f4d55c4f · - · - · origem=Ronald (tmux)
-
-**A t10 fornecida não cura os 39,9 minutos.** Ela desloca a saída pelo intervalo bruto de 500 minutos. O trecho posterior ao marco deslocado permanece inteiramente dentro da pausa declarada, logo o desconto da c64 deixa a base líquida igual ao trabalhado. (x_3, hunk `motor_calculo_v2.py:1919`; x_4, hunk `motor_calculo_v2.py:2055`.)
-
-| Data | Trabalhado c64+t10 | Base líquida | HE50 paga | Pendente possível |
-|---|---:|---:|---:|---:|
-| 06/11 | 479,8769 | 479,8769 | 39,8769 | 0 ou 1 |
-| 12/11 | 479,9003 | 479,9003 | 39,9003 | 0 ou 2 |
-
-O motor soma a base em `motor_calculo_v2.py:3625`, aplica o limite de 440 em `:3695–3701` e paga a HE50 em `:3706–3710`.
-
-A publicação depende da configuração de saída, piso, autorização e atribuição da grade. A t10 pode registrar apenas 0,8402 e 1,9694 minutos brutos, arredondados para 1 e 2. O leitor exige saída ativa, célula faltante e marco coincidente. (`janela_he.py:368–409`, `services/espelho.py:741–768`.) Valores efetivos desses cadastros na produção [nao verificado].
-
-Na main, sem pausa batida, o trabalhado calculado é 500,8402 e 501,9694 minutos. Com mínimo de 60 minutos, a indenização é de 60 minutos e o limite da HE sobe de 440 para 500. Os excedentes ficam abaixo da tolerância diária de dez minutos, portanto HE50/100 zero. (`motor_calculo_v2.py:3533–3551`, `:2038–2056`, `:3695–3710`, `:51`.)
-
-A c64 introduz cerca de 40 minutos de HE50 paga em cada dia. A cura precisa limitar a base líquida ao previsto, preservar o trabalhado e publicar o excedente líquido pelo motor. O marco necessário seria aproximadamente 17:20, com a pausa posterior reduzindo a cauda bruta para 39,9 minutos líquidos. (`motor_calculo_v2.py:1987–1992`, `:3695–3701`; x_2, item 2.)
-
-## 18/12 10:22 · sessao f9cca2b65e67 · - · - · origem=Ronald (tmux)
-
-**O t10 não resolve integralmente.** A saída deslocada pela L-084 usa os 500 minutos brutos cadastrados. A c64 desconta a pausa alcançada também da base da HE, mantendo-a em 479,8769/479,9003 minutos. A HE50 continua em 39,8769/39,9003. A sobra bruta de aproximadamente 1/2 minutos pode chegar à pendência, condicionada ao cadastro e às células da grade. (`x_3`, `x_4`, `app/ponto/motor_calculo_v2.py:1853-1855`, `app/ponto/janela_he.py:366-396`).
-
-A cura requer limitar a base líquida da HE a 440 minutos e publicar o excedente líquido pelo escritor existente. O marco correspondente seria aproximadamente 17:20, antes da pausa, mas publicar sua cauda bruta incluiria minutos descontados da pausa. (`app/ponto/motor_calculo_v2.py:1976-1992`, `x_4`, `LEIS.md:117`).
-
-**O `!` precisa ser ampliado.** O COMBOIO-PELA-REGRA libera o motor dentro do escopo de cada obra (`app/docs/PROMPTS.md:3700`). O REAPONTA-SEM-PAR redefine a INTERVALO sem HE por jornada (`app/docs/CORTES.md:702`, `app/docs/BACKLOG.md:2903`). O `!` precedente da pontualidade também tem escopo delimitado (`app/docs/PROMPTS.md:3672`). A PARADA 2 exige aval literal para modificar o motor (`CLAUDE.md:189-192`). A dependência deve apontar para a cura completa, conforme `.claude/skills/fila-e-dossie/SKILL.md:35`.
-
-**A main não paga esses 40 minutos de HE50.** Com a pausa ausente, indeniza 60 minutos e recompõe o limite de HE de 440 para 500. A sobra inferior a 10 minutos é zerada no recálculo diário (`app/ponto/motor_calculo_v2.py:2038-2056`, `:3531-3549`, `:3701-3707`). A c64 altera as rubricas, portanto não pode alegar ausência de dinheiro errado novo. Valores monetários em reais e configurações empresariais da janela [nao verificado].
-
-_4177 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4182 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
