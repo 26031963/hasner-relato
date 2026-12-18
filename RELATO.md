@@ -10341,6 +10341,9 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 14:02 colhido MOTOR-LE-O-TURNO construtor_n1/r.rc (13:59 rc=0): bloqueia 1, teste do limite de 26 h contra o O68b preservado como na main; em decisao tecnica
 - 14:03 MOTOR-LE-O-TURNO: decisao tecnica (PARADA 5) pelo contrato da fatia e pelo aval MOTOR-1N-ALCANCE-E-DOBRA-1812-1320: o limite de 26 h e os pos-passes ficam como na main, e o teste suplementar passa a afirmar isso; medido em prod, leitura: 0 de 40165 celulas de trabalho desde 01/09 com previsto acima de 22 h (sonda_23h/saida.txt)
 - 14:03 DESPACHO MOTOR-LE-O-TURNO: volta_n1 e recorte_n1 -> pista | verif_n1 -> Codex, so com os dois verdes
+- 14:09 colhido FERIADO-BOTAO-FAIXA inteira_c2/r.rc (14:06 rc=2): mutantes todos mortos, suite recusada pelo motivo escrito `pre-pouso`; relancada em inteira_c2b com `pouso`
+- 14:09 medida ORFAS-VOLTOU em prod, so leitura: 4758 sem destino em 215 colabs, 353 respondidas e 4 validadas, 44 pais encerrados com disputa aberta; as 4 do caso de origem estao respondidas e sem destino
+- 14:08 corte DIA-DA-BATIDA-DIVIDA-A-ZERO-1812-1410: substitui inteiro o DIA-DA-BATIDA-ENCERRA-1812-1405; a divida volta a andar ate zero, sitio por sitio; DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: censo dos sitios da catraca -> Codex censo
 - 14:06 corte ORFAS-VOLTOU-REABRE-1812-1410: ORFAS-VOLTOU reabre; PUXADA para dossie (sem vaga de construtor: c72 e reg_a nas duas)
 - 14:06 DESPACHO ORFAS-VOLTOU: medida pela funcao do vigia -> sonda de leitura em prod | dossie e censo de escritores e leitores -> Codex leitura
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
@@ -13071,6 +13074,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**18/12 14:08:40 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c486c05980 (2636 car., na trilha privada)
+
 **18/12 13:41:14 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:6019e7e2ed (44 car., na trilha privada)
 
 **18/12 13:04:28 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3436bd9582 (5495 car., na trilha privada)
@@ -14798,7 +14803,7 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 
 ## PATCH 3 -- o LIMITE DE DECISAO e cadastro da empresa (default 10 min, SO DE TELA)
 <!-- SEUS-CORTES:INICIO -->
-### SEUS CORTES -- o que voce mandou e ainda nao esta no ar (335)
+### SEUS CORTES -- o que voce mandou e ainda nao esta no ar (337)
 
 > **ALARME: 12 corte(s) com mais de 24 h em "recebido"** -- TROCA-DE-PLANTAO (2059 h), FECHAMENTO-UI-PORTAS (2041 h), CATALOGO-SAIDA-ANTECIPADA-DESCONTA (2038 h), ESTEIRA-RETA-FINAL (2037 h), ZUMBIDO (2034 h), CARTAO-TOTAL-IGUAL-SOMA (2031 h), CERT-VIGIA (2020 h), CHAMADO-GANHA-CADASTRO (2019 h), JUIZ-BATIDA-NASCE (2019 h), JUIZ-ESCALA-NASCE (2019 h), PERTO-DO-MOTOR-ESPERA-O-EXPORT (2019 h), E3-CHAMADO-APOS-ARQUIVO-SIMPLES (2019 h). Cada um vira Pauta de sistema para o DP ate sair de "recebido".
 
@@ -15123,7 +15128,7 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 | **PAR-ENCERRA-ITEM3-1712-1510** | 2026-12-17 15:10 | 22 h | registrado: tres linhas no BACKLOG; conferencia e dossie da B7 no Codex | PAUTA-09-TERCEIRO-LADO |
 | **LACO-MEDE-IMPACTO-1712-1530** | 2026-12-17 15:30 | 22 h | registrado: conferencia no Codex; a frase espera o pouso da PETREA-CODEX-1212-0945 | ENTRADA-DE-OBRA-1112-1620 |
 | **HJ026-DOMINGO-1712-1705** | 2026-12-17 17:05 | 21 h | construindo: conferencia, sonda do sitio e casos RED no Codex | MOTOR-LE-O-TURNO |
-| **INTERVALO-TURNO-CURTO-1712-1710** | 2026-12-17 17:07 | 20 h | construindo: conferencia no Codex; a regra entra no contrato e na volta seguinte da c55 | INTERVALO-PRE-ASSINALADO-CONTRATO |
+| **INTERVALO-TURNO-CURTO-1712-1710** | 2026-12-17 17:07 | 21 h | construindo: conferencia no Codex; a regra entra no contrato e na volta seguinte da c55 | INTERVALO-PRE-ASSINALADO-CONTRATO |
 | **MUTANTE-SO-NO-FIM-1712-1745** | 2026-12-17 17:45 | 20 h | construindo: ja vale nas cadeias novas; conferencia no Codex; a frase entra onde mora o rito do recorte | ESMERIL-DA-FABRICA |
 | **TETO-VIRA-AVISO-1712-1805** | 2026-12-17 18:05 | 20 h | construindo: conferencia e dossie no Codex; cura em app/ponto/turnos.py, fora do motor | MOTOR-LE-O-TURNO |
 | **FOLHA-ONLINE-MEDE-ANTES-1712-1815** | 2026-12-17 18:15 | 19 h | substituido por FOLHA-ESTRATIFICA-1712-1845 | FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO |
@@ -15138,7 +15143,9 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 | **FECHAMENTO-ONLINE** | 2026-09-20 21:0x (corte original, NAO registrado na epoca) / reafirmado 2026-09-25 12:0x | 0 h | recebido | O48 FECHAMENTO-ONLINE |
 | **MOTOR-1N-ALCANCE-E-DOBRA-1812-1320** | 2026-12-18 13:20 | 0 h | construindo: conferencia no Codex, depois o construtor da 1/N | MOTOR-LE-O-TURNO |
 | **RUNNER-ORQUESTRADOR-1812-1345** | 2026-12-18 13:45 | 0 h | construindo: fatia seguinte da ESMERIL, travada pelo pouso do registro do job | ESMERIL-DA-FABRICA |
+| **DIA-DA-BATIDA-ENCERRA-1812-1405** | 2026-12-18 14:05 | 0 h | substituido inteiro por DIA-DA-BATIDA-DIVIDA-A-ZERO-1812-1410 | DIA-DA-BATIDA-JUIZ-UNICO |
 | **ORFAS-VOLTOU-REABRE-1812-1410** | 2026-12-18 14:10 | 0 h | construindo: dossie | ORFAS-VOLTOU |
+| **DIA-DA-BATIDA-DIVIDA-A-ZERO-1812-1410** | 2026-12-18 14:10 | 0 h | construindo: dossie | DIA-DA-BATIDA-JUIZ-UNICO |
 <!-- SEUS-CORTES:FIM -->
 ## REG33-COMP08-PELA-L113 -- DIFF de impacto ANTES (25/11 13:58, aval LEI-EXPORTADA-B-2511, sombra, nada em prod)
 - 06:43 colhido RAMO2-B-EM-TURNO-QUE-CRUZA DIFF-FROTA/cls.rc (06:42 rc=0): classe por motor. CORRIGE a expectativa "Partido 0": o Partido tem UNIVERSO 0 na frota 11/12 (nenhum colab chama MotorTurnoPartido); a medida NAO responde pelo Partido. Movem: 12x36ComEscala 143, mistos 6, Comercial 2, Intermitente 1 (colab 85, comp 11 noturnas +0,35 h) -- FORA do aval RAMO2-PARTIDO-2611-1812 (a), que nomeia 12x36 e Comercial. Atraso NASCE de 0 com trabalhado quase parado (218 +5,29/+5,36; 296 +4,24; 200 +3,01; 601 +1,41; 841 troca antecipada por atraso). Ganhos grandes: 923 +38,4 h, 129 +17,1, 155 +18,3, 297 +7,8. Testes preexistentes modificados (5) so de 12x36/selo AST; nenhum de Partido. POUSO SEGURO: drill por dia na sombra (ramo2dia, 11 colabs), logs/RAMO2-CRUZA/DIFF-FROTA/dia.log.

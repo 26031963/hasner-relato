@@ -1,7 +1,153 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 14:04** · publicado em **18/12/2026 14:04** (UTC-3)
+> Ultima resposta processada: **18/12/2026 14:12** · publicado em **18/12/2026 14:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 14:12 · sessao 46a94e1ccb3c · O317 · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 2 | proximo: fechar a prova dos insumos, a baixa duravel e a ordem de travas | onde: app/ponto/services/fechamento.py:700
+
+## BLOQUEIO
+
+### B1 — A fotografia ainda omite insumos financeiros
+
+Há duas divergências comprovadas entre a fotografia e os leitores da lavra.
+
+- **HE revogada.** A fotografia registra somente decisões vigentes. O motor também carrega recusas do sistema revogadas e usa a presença de `estado='nao'` para decidir o pagamento da folga em feriado. Uma recusa revogada pode, portanto, distinguir dois estados financeiros que possuem a mesma fotografia. Produtores de produção em `recusar_ponta_pequena` e `revogar_recusa_do_sistema`. `app/ponto/services/fechamento.py:700` · `app/ponto/motor_calculo_v2.py:1585–1589,1652` · `app/ponto/portas/he.py:410,542`
+- **D11 — certeza da escala.** A partição financeira da folga consulta A2/A8, calculadas pelo pareamento histórico completo. A fotografia recorta batidas, células e vínculos. A conferência posterior compara furos e sobras, mas deixa de conferir a certeza da escala utilizada na partição financeira. Os produtores de alterações desse universo incluem anotação, retratação e restauração de batidas. `app/ponto/calculador/regras.py:398–429` · `app/escala/services/escala_certa.py:38–45` · `app/ponto/services/esmeril_espelho.py:66–75,104–111` · `app/ponto/turnos.py:3158–3225` · `app/ponto/services/fechamento.py:744–755` · `app/ponto/registro_batida.py:315,377,389`
+
+A omissão dos leitores está demonstrada pelo código. Uma reprodução com perda financeira no mesmo ato, pelas entradas de produção, permanece **[nao verificado]**.
+
+### B2 — O consumidor durável mudou de comportamento entre atos independentes
+
+Na main apresentada no x_1, o consumidor baixava o pedido quando havia `lavrados` ou veto definitivo. A candidata exige uma entrada em `lavras_completas`, cuja publicação agora depende também de grade completa e sucesso do oráculo aplicável. `x_1_diff.patch` · `app/chamados/reconciliador.py:1652–1663` · `app/ponto/services/fechamento.py:1777–1798`
+
+Uma grade indisponível pode deixar o mensal e a diária motor gravados. Uma recusa de procedência do oráculo também permite esse resultado. Em ambos os casos, o pedido fica disponível para nova tentativa, inclusive quando a deficiência é permanente. O consumidor admite cinco tentativas. Isso abre caminho para lavras adicionais entre atos independentes, inclusive em exportadas fora da GUARDA_COMPETENCIA. `app/ponto/services/fechamento.py:1577–1588,1761–1798` · `app/chamados/reconciliador.py:1433,1473,1617,1663`
+
+Ocorrência e quantidade em produção **[nao verificado]**.
+
+### B3 — A correção retroativa introduz inversão de travas
+
+O novo atomic externo prolonga a trava decorrente do `UPDATE` de EscalaColaborador. A regeneração subsequente pode adquirir Empresa e Colaborador enquanto conserva essa trava. A correção pelo Plano de Folgas adquire Empresa, Colaborador e EscalaColaborador nessa ordem. Existe, portanto, um ciclo possível de espera entre as duas entradas de produção. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:165,212–245` · `app/colaboradores/services/vinculo.py:1012–1019` · `app/ponto/portas/celula.py:269–281` · `app/escala/views_plano_folgas.py:115–124`
+
+O atomic também abrange julgamentos capazes de enviar push real à supervisão. Uma exceção posterior na regeneração futura pode reverter a correção depois do envio. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:240–248` · `app/colaboradores/services/pos_vinculo.py:80` · `app/ponto/services/cartorio.py:2110,2154` · `app/ponto/management/commands/detectar_ausencias.py:790–799` · `app/chamados/push_utils.py:40,110`
+
+Deadlock e notificações sobre correções revertidas em produção **[nao verificado]**.
+
+## FILA
+
+- **F1 — Fronteiras anteriores de autocommit.** O `aplicar_col900 --reverter` continua percorrendo dias individualmente, sem atomic externo. Dois dias alterados da mesma competência podem produzir duas lavras. Os julgamentos avulsos de cartório, vigia e correções por dia também permanecem sujeitos às respectivas fronteiras transacionais. Essa multiplicidade antecede a O317. `app/ponto/management/commands/aplicar_col900.py:174–189` · `app/ponto/portas/celula.py:1395` · `app/ponto/management/commands/processar_cartorio.py:68` · `app/ponto/management/commands/rejulgar_ausencia_em_folga.py:78` · `app/ponto/services/vigia_de_hora.py:183`
+- **F2 — Empresa desatualizada nos despachos sem serialização.** A determinação da competência pode usar a instância capturada no agendamento. Isso já ocorria na main fornecida. A chave da cobertura contém a empresa, porém o problema anterior de escolha da competência permanece possível após transferência. `app/ponto/services/fechamento.py:2480–2488` · `app/chamados/services/validacao.py:817` · `app/ponto/portas/he.py:250`
+
+## 1. Lavra perdida
+
+| Situação | Verificação |
+|---|---|
+| Savepoint revertido | A publicação provisória pertence à fila transacional. A confirmação usa referências fracas aos registros sobreviventes. `app/ponto/services/efeito_mensal.py:55–65,83–92,105–113` |
+| Falha da diária motor | O atomic financeiro é revertido e a cobertura fica indisponível. `app/ponto/services/fechamento.py:1715–1719,1777` |
+| Falha do oráculo ou da grade | Impede a publicação da prova completa. `app/ponto/services/fechamento.py:1761–1784` |
+| Dia futuro e passagem do tempo | A fotografia inclui hoje, marcas até agora, fim previsto, expiração, furos e sobras. A suficiência para todos os turnos históricos permanece [nao verificado]. `app/ponto/services/fechamento.py:679–717,739–755` |
+| Troca de empresa | Chave composta e conferência da empresa sob a GUARDA. Ressalva F2. `app/ponto/services/fechamento.py:1054,1345–1353` |
+| Ausência entre callbacks | A fotografia inclui ausências que intersectam a janela ampliada, inclusive pendentes. As aprovadas consumidas pelo mensal pertencem a esse universo. `app/ponto/services/fechamento.py:698,1088` · `app/ponto/turnos.py:2599–2623` |
+| Cadastro e CCT | A fotografia inclui colaborador, empresa, vínculos, tipos, postos, parâmetros, convenções e sindicatos. `app/ponto/services/fechamento.py:691–713` |
+| HE entre callbacks | A omissão das recusas revogadas constitui B1. `app/ponto/services/fechamento.py:700` |
+
+Há ainda uma janela de falha acrescentada pelo diff. O contador `processados` aumenta antes da leitura do gravado, baixa dos pedidos e publicação. Uma falha nessas operações pode atingir o tratamento genérico de exceção depois do incremento. O retorno e o rollback efetivos nesse cenário permanecem **[nao verificado]**. `app/ponto/services/fechamento.py:1777–1810`
+
+## 2. Censo dos produtores
+
+| Família do x_6 | Cobertura observada |
+|---|---|
+| Batida, anotação, retratação e exclusão | Despacho comum capturado. `app/ponto/registro_batida.py:261,372,431` |
+| Restauração | Contexto ativado na revisão síncrona. `app/ponto/services/fechamento.py:2594–2595` |
+| Validação, aceite de folga e HE | Despacho comum, inclusive revogação síncrona. `app/chamados/services/validacao.py:636,817` · `app/ponto/portas/he.py:250,549` |
+| Célula, troca, permuta, precedência e veredito | Despacho comum e captura dos rabos pós-commit. `app/ponto/portas/celula.py:626,812,1411,1586` |
+| Vigência, âncora, ajuste automático, trabalho em feriado, município e cadastro futuro | Herdam a porta regeneradora. `app/escala/signals.py:73,125` · `app/escala/services/escala_auto_executor.py:101–107,144–147` · `app/colaboradores/services/vinculo.py:943,992,996` · `app/ponto/services/cadastro_futuro.py:65` |
+| Gerador, passivo, REGEN e Plano de Folgas | Atomic do produtor ou passagem explícita do contexto. `app/ponto/management/commands/gerar_celulas.py:345–349` · `app/chamados/services/passivo_validado.py:431–447` · `app/ponto/portas/regen_exportada.py:284–286` · `app/escala/folgas.py:841–844` |
+| E4B, ausência, geofence e julgamento adiado | Integração do contexto nas respectivas entradas. `app/chamados/services/foto_e4b.py:74–93` · `app/ponto/signals.py:313,350` · `app/ponto/services/cartorio.py:2437` |
+| Pedido durável | Participa da cobertura, com a ressalva B2. `app/chamados/reconciliador.py:1653–1659` |
+
+Ficam fora da cobertura as lavras explícitas de frota, chamadas diretas sem contexto, leituras, backfills exclusivamente diários e chamadas com relógio explícito. Essa exclusão está programada em `app/ponto/services/fechamento.py:808–811,937–941`.
+
+A entrada `celula_veredito_velho --aplicar` desliga o recálculo explícito de frota. O teste R32 exercita os despachos do julgamento. `app/ponto/management/commands/celula_veredito_velho.py:119–122,164–177` · `app/chamados/tests/test_o317_b1_lavra_unica.py:1321`
+
+O aval integral de uma única lavra em todos os caminhos ainda fica impedido por B1, B2 e F1.
+
+## 3. ContextVar e rollback
+
+O token é restaurado em `finally`. A descoberta do contexto usa a fila da conexão, incluindo os efeitos mensais capturados. A confirmação ocorre quando a sentinela encontra os registros que sobreviveram à transação. `app/ponto/services/efeito_mensal.py:55–65,76–81,116–153`
+
+Os caminhos síncronos examinados preservam esse ciclo de vida. Há testes de atos consecutivos, savepoint revertido, callbacks encadeados, autocommit e concorrência em duas threads. `app/chamados/tests/test_o317_b1_lavra_unica.py:797,922,939,962,1258`
+
+Não encontrei vazamento entre atos nesses caminhos. Propagação para tarefas assíncronas externas e todas as configurações de request **[nao verificado]**.
+
+## 4. Exportada
+
+- **GUARDA_COMPETENCIA.** A prova é localizada antes do portão, mas a conferência que autoriza a supressão ocorre depois dos vetos, da ordem Empresa–Colaborador e da releitura da empresa. `app/ponto/services/fechamento.py:1050–1061,1317–1354`
+- **REGEN.** Conserva o retrato posterior à lavra e a baixa pela chave confirmada. O retorno passa a trazer `chave_lavrada` incondicionalmente. `app/ponto/portas/regen_exportada.py:284–305,335`
+- **`apos_lavra`.** A cobertura válida passa a satisfazer a obrigação síncrona e a diferida. `app/ponto/services/fechamento.py:2462–2467,2496–2504`
+- **`pautas_dp`.** A cobertura reaproveita a pauta gravada na prova. O coletor passa a eliminar IDs repetidos. Consequência observável entre atos independentes **[nao verificado]**. `app/ponto/services/fechamento.py:787–793,2501`
+- **Baixa durável.** A mudança entre atos independentes constitui B2. `app/chamados/reconciliador.py:1652–1663`
+
+Igualdade financeira com a main e ausência de escrituras adicionais nas exportadas em produção **[nao verificado]**.
+
+## 5. Atomic da correção retroativa
+
+Além de B3, a promessa de rollback integral é condicionada à propagação da exceção. O pós-vínculo captura falhas individuais de julgamento e de apuração de furos. A própria correção registra dias barrados e prossegue. `app/colaboradores/services/pos_vinculo.py:83–98` · `app/colaboradores/management/commands/corrigir_escala_retroativa.py:233–245`
+
+O D12 verifica rollback quando a reconciliação lança uma exceção. Não demonstra rollback diante das falhas absorvidas internamente. `app/chamados/tests/test_o317_b1_lavra_unica.py:1617–1655`
+
+## 6. Custo
+
+| Caminho | Custo adicional estático |
+|---|---|
+| Sem contexto | Zero consultas de fotografia e conferência. `app/ponto/services/fechamento.py:937–941,1055–1069` |
+| Primeira lavra com contexto | Aproximadamente 28–30 consultas previstas na fotografia, mais três recargas, duas leituras do gravado, savepoints e eventuais travas e baixas. `app/ponto/services/fechamento.py:658–730,766,1063–1069,1792–1796` |
+| Efeito coberto | Nova fotografia, leitura do gravado e nova conferência de furos e sobras. O custo depende também da história do colaborador. `app/ponto/services/fechamento.py:739–755` |
+
+A frota direta permanece fora da fotografia individual. Um lote de despachos operacionais por pessoa paga esse custo por chave e novamente por solicitação coberta. A conferência de furos pode consultar o histórico por dia de falta. `app/ponto/services/fechamento.py:937–941,490–503,754`
+
+O D11 fixa teto adicional de 60 consultas numa fixture de primeira lavra e testa a inserção de histórico antigo. O custo da conferência e o p95 da frota **[nao verificado]**. `app/chamados/tests/test_o317_b1_lavra_unica.py:1457–1506`
+
+## 7. Testes antigos e RED [nao verificado]
+
+Pelo diff fornecido, os quatro testes antigos nomeados conservam suas asserções essenciais. [nao verificado]
+
+- `test_dia_batida_c1` adapta a condição de entrada e o dublê do pedido, conservando as recusas e a exigência do instante da baixa. `app/chamados/tests/test_dia_batida_c1.py:109–160`
+- `test_e4b_c5_sem_banco` acrescenta PK ao evento simulado. `app/ponto/tests/test_e4b_c5_sem_banco.py:975`
+- `test_juiz_unico_eventos` conserva a chamada única e o efeito posterior, aceitando o novo argumento `ato` com `ANY`. `app/ponto/tests/test_juiz_unico_eventos.py:650–656`
+- `test_feriado_previa_da_marca` acrescenta teste passando pela porta real e pela diária real. `app/colaboradores/tests/test_feriado_previa_da_marca.py:210–228`
+
+A classe O317 usa relógio congelado, transações reais e observação do UPDATE mensal e da porta de diária. `app/chamados/tests/test_o317_b1_lavra_unica.py:42–43,94–111`
+
+A pendência R37 continua sem testemunha específica. O teste denominado R36/R37 exige alteração de ata, recusa da prova e duas lavras. Falta demonstrar o julgamento efetivamente adiado com insumos conservados e dois despachos reduzidos a uma lavra. `app/chamados/tests/test_o317_b1_lavra_unica.py:1226–1255`
+
+## 8. Volta f4
+
+O pedido tardio dispara quando existe prova para a chave completa. A regeneração ordinária já recorria ao outbox quando havia cobrança e `mensal_no_outbox`. A ausência de despacho tardio para uma chave ainda sem prova conserva esse encaminhamento. `app/ponto/services/efeito_mensal.py:95–99` · `app/ponto/portas/celula.py:281,407–420,1545–1553`
+
+Pedido que antes recebia baixa no próprio ato e agora passou a esperar exclusivamente a reconciliação **[nao verificado]**, ressalvada a mudança comprovada no consumidor, B2. [nao verificado]
+
+As duas fixtures modificadas exercitam os caminhos pretendidos.
+
+- Cerca do posto: edição real, chamado resolvido, ata restaurada para 540 minutos, dois despachos e uma lavra. O zero inicial e a impressão nula forçam a releitura. `app/chamados/tests/test_o317_b1_lavra_unica.py:1702–1731`
+- Dublê E4B: executa o contexto real na fila simulada, exige identidade do ato entregue ao escritor e conserva a ordem das travas. A transação do dublê é simulada. `app/chamados/tests/test_e4b_c4v7_memoria.py:207–215,233,245–251`
+
+## 9. Volta f5
+
+| Causa | Verificação |
+|---|---|
+| Batida crua | Corrigida no universo local. Fotografia e escritor chamam `batidas_apuraveis` com os mesmos limites. Persiste a lacuna histórica B1. `app/ponto/services/fechamento.py:671–672,1080–1082` |
+| Catálogo cru | A fotografia usa `vigente()`. Os leitores financeiros examinados usam efeitos e conjuntos desse catálogo. As outras consultas diretas encontradas pertencem ao cadastro e ao vigia. `app/ponto/catalogo/ausencias.py:249–279,293–336` · `app/ponto/models.py:855–857` · `app/folha/export.py:140` · `app/ponto/services/credito_parcial.py:23–31` · `app/ponto/services/vigia_ausencia.py:143` |
+| B023 | `_cels_lote` preso pelo default keyword-only, com carga individual no ato e carga comum na frota. `_motor_orfa` recebe o lote corrente. `app/ponto/services/fechamento.py:1035,1067–1069,1177,1199–1204,1275` |
+| CLASSIFICAR | Acrescentada a entrada `_insumos_da_lavra`. A igualdade do censo permanece exigida. `app/core/tests/test_medida_turno_do_par.py:440,637` |
+| 72 → 73 | Uma asserção nova de tipo do contexto e ampliação dos argumentos da chamada única, conforme o diff apresentado. `app/chamados/tests/test_e4b_c4v7_memoria.py:249–251` · `app/chamados/tests/test_e4c_f5_duble_conforme.py:35,62` |
+
+Os três casos f5 verificam a exclusão das retratadas, o catálogo efetivo e a identidade do lote por colaborador. `app/chamados/tests/test_o317_b1_lavra_unica.py:1508,1542,1562`
+
+O x_9 informa **1.008 testes verdes e seis falhas no RED agregado**, incluindo as três testemunhas f5. Suíte inteira, morte individual dos cinco mutantes, igualdade financeira e hash Git independente **[nao verificado]**. [nao verificado]
+
+**Aval da fatia 2/2 retido pelos três bloqueios acima.**
 
 ## 18/12 14:04 · sessao 6c8d79f03583 · FERIADO-BOTAO-FAIXA · verificador · origem=Code
 
@@ -1256,32 +1402,4 @@ Os 14 blocos restantes de x_2, a suíte, a morte dos mutantes e a igualdade fina
 
 Certificação pendente pelo Code e pelo verificador.
 
-## 18/12 13:19 · sessao 660d167ced05 · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir o universo, completar o contrato e condicionar a fatia a à pétrea | onde: x_6_texto_corrigido.md:7-17
-
-**A. Vermelho anterior — parcialmente respondido.** A régua, o primeiro efeito real, o leitor escolhido e a dependência da pétrea foram explicitados. Sobram a comparabilidade histórica, a cobertura dos lançadores avulsos, o contrato incompleto e os selos pétreos da fatia a. A divergência do mapa sobre `bwrap` permanece (`bin/suite_impacto_host.sh:293`). Identidade Git da cópia [nao verificado].
-
-**B. PRONTO 2 — conta correta.** 393/942 = 41,72%. Numerador, denominador e limite estritamente superior a 42% em três dias conferem. Os 45 são diferença líquida entre as contagens. A identificação de exatamente 45 registros ausentes [nao verificado]. A comparação histórica por tentativa continua sem comprovação. (`x_2_mapa_parte_a.md:21-40`, `x_1_aval.txt:4`, `CLAUDE.md:29-30`).
-
-**C. PRONTO 1 — encolheu.** O aval exige todo job da esteira. Faltam os `lanca.sh` avulsos, suas esperas e vereditos compostos, além da cobertura das candidatas com lançadores anteriores ao pouso. Implantar os quatro lançadores é condição necessária, ainda insuficiente. (`x_1_aval.txt:2-4`, `.claude/skills/relato-e-pendentes/SKILL.md:37`, `bin/suite.sh:815-819`).
-
-**D. Contrato — incompleto.**
-
-- Faltam tratamento de timeout, limite do Codex e condição de desligamento. A reversão precisa contemplar o leitor dependente da fatia b. (`app/docs/PISTA.md:174-180`, `x_6_texto_corrigido.md:15-17`).
-- Primeiro efeito real corretamente exigido. O estado `NO AR SEM EFEITO` deve constar no PROXIMO e no verpouso. (`.claude/skills/raias-e-pouso/SKILL.md:68-72`).
-- Escritor único é declarado, mas falta definir reserva atômica, autoridade por transição, recuperação de órfãos e tripwire concorrente. A ACORDA hoje descarta o RC terminal. A chamada interna `suite --na-vez` precisa conservar o mesmo ID. (`app/docs/LEIS.md:65`, `bin/acorda.py:207-212`, `bin/suite.sh:886-895`).
-
-**E. Pétrea — fatia a condicionada.** Suite, volta e ACORDA são arquivos comuns. Porém: [nao verificado]
-
-- `test_acorda.sh` nomeia itens protegidos (`bin/tests/test_acorda.sh:60-61`).
-- `test_suite_rota_pista.sh` nomeia o certificador (`bin/tests/test_suite_rota_pista.sh:44`).
-- Qualquer selo novo que nomeie um item fechado também será pétreo (`bin/codex_pergunta.sh:294-302`).
-
-Se precisar alterar esses selos, a parte dependente deve esperar e puxar a PETREA, com mão única, opus final e APROVA-DIFF. Falta essa condição em x_6. A fatia b prevê o rito correto. Preservação do fluxo e da política na implementação [nao verificado]. (`CLAUDE.md:293-307`, `.claude/skills/fila-e-dossie/SKILL.md:35`).
-
-**F. `_prova_censo` — candidato válido.** Deve consultar o registro preservando obra exata, papel leitura/censo, raiz, UID, identidade e vida do wrapper, inclusive durante as esperas anteriores à execução. Registro órfão ou PID reciclado não pode provar espera. A equivalência depende dos REDs existentes e da recuperação terminal. (`bin/hook_stop_fila1.py:715-749`, `867-922`, `bin/tests/test_hook_esperando_com_prova.sh:211-217`, `232-236`).
-
-perguntas de lei: 0
-
-_4241 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4242 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
