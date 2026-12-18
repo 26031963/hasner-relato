@@ -1,9 +1,9 @@
 AVISO: CLEAR devido desde 02:30 (janela sem operador; main em a2f671609, BO-[nome] no ar; proximo pouso RECALCULO -> BO-ROTULO -> PAUTA-09)
 
 RESPONDIDA por confere.rc (01:24 rc=0 verde, grava-confere ok): ESPERANDO: bin/codex_pergunta.sh | pid=2522026 | arquivo=logs/avais/CURAS-PELO-OPUS-1812-0120/confere.rc
+AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
 
 RESPONDIDA por censo_1 (01:21 rc=0, brief em logs/B3-SOLTA-INSTAVEL/construtor_opus1/brief.md): PAREI: censo-B3-SOLTA-INSTAVEL | espera Codex
-AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
 
 RESPONDIDA por censo_1 (01:22 rc=0, brief em logs/SELOS-LENTOS-CENSO-300/construtor_opus1/brief.md): PAREI: censo-SELOS-LENTOS-CENSO-300 | espera Codex
 
@@ -9768,6 +9768,16 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 02:32 pouso do comboio lancado (logs/RECALCULO-APAGA-APROVACAO/pouso_comboio/lanca.sh): RECALCULO -> BO-ROTULO -> PAUTA-09 em 3 merges sobre a main (= ensaio BO-[nome] fora de app/docs), cada arvore igual ao passo do ensaio 1b6bc59ee/402994453/46ebd9932, cmp com a copia certificada, inteira 46ebd9932 certificada na pista, um deploy no fim
 - 02:32 BO-ROTULO-TERCEIRO-VOCABULARIO: no pouso do comboio (logs/RECALCULO-APAGA-APROVACAO/pouso_comboio)
 - 02:32 PAUTA-09-TERCEIRO-LADO: no pouso do comboio (logs/RECALCULO-APAGA-APROVACAO/pouso_comboio)
+- 02:34 colhido O122-ETAPA-2 verif_c10/r.rc (02:30 rc=0) e inteira_c10/r.rc (02:31 rc=3): bloqueia 1 (B1 residual: SemanalEquipe, STRAẞE, 2 filhos), fila 9; triagem procedente; LACO (c) nao dispara (onde mudou de arquivo); ESCALONAMENTO 5(d) (10a volta, 3a do B1): REDESENHAR o leitor da busca -- o texto pesquisavel e o que a tela desenha (fragmento renderizado, textContent + data-nome, fold do JS), sai o derivador paralelo _texto_busca_tipo (logs/O122-ETAPA-2/escalona_c11/decisao.md); construtor c11 lancado sobre a c10
+- 02:34 colhido RECALCULO-APAGA-APROVACAO pouso_comboio/r.rc (02:32 rc=0): RECALCULO-APAGA-APROVACAO POUSADA no comboio (2c9760f9b RECALCULO, 5331668a1 BO-ROTULO, 21805b1a9 PAUTA-09), cada arvore igual ao passo do ensaio, 20 arquivos iguais a copia certificada, deploy OK; fila do opus final vai ao BACKLOG no fecho
+- 02:34 colhido RECALCULO-APAGA-APROVACAO pouso_comboio/r.rc (02:32 rc=0): BO-ROTULO-TERCEIRO-VOCABULARIO POUSADA no comboio (2c9760f9b RECALCULO, 5331668a1 BO-ROTULO, 21805b1a9 PAUTA-09), cada arvore igual ao passo do ensaio, 20 arquivos iguais a copia certificada, deploy OK; fila do opus final vai ao BACKLOG no fecho
+- 02:34 colhido RECALCULO-APAGA-APROVACAO pouso_comboio/r.rc (02:32 rc=0): PAUTA-09-TERCEIRO-LADO POUSADA no comboio (2c9760f9b RECALCULO, 5331668a1 BO-ROTULO, 21805b1a9 PAUTA-09), cada arvore igual ao passo do ensaio, 20 arquivos iguais a copia certificada, deploy OK; fila do opus final vai ao BACKLOG no fecho
+- 02:35 WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA: comboio no ar; re-ensaio e2 f1fffd7a5 = merge de e97a8f59f sobre a main 21805b1a9 (wt-ensaio-wizard-0236); os 12 arquivos da obra iguais ao ensaio e1 aprovado pelo opus final (arvore b6aae82ad), interseccao zero com os 26 do comboio+BO-[nome]; inteira_e2 (pouso) lancada; depois pouso e smoke do Ronald
+- 02:36 ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS (curas CENSO e B3 nas voltas)
+- 02:39 colhido SELOS-LENTOS-CENSO-300 volta_o1/r.rc (02:38 rc=1) e verif_o1/r.rc (02:38 rc=3): DIAGNOSTICO (18/12 02:4x, bug no caminho, LEI-AKITA 6): a volta de TODA obra que toca bin/ cai em bin/tests/test_ensaio_fora_do_postgres_de_prod.sh por causa deterministica, nao carga: bin/suite_impacto_host.sh:68 roda a bateria em bwrap com --tmpfs /run (desde b0062d69c, 04/12), que esconde /run/docker.sock; o selo (item 1 MUNDO, :38) faz docker exec saas_db e cai com 'nao consegui ler pg_database'. Prova: bwrap com os mesmos flags -> 'dial unix /var/run/docker.sock: no such file' rc=1; fora do bwrap 0,09 s. Mesmo vermelho em ACORDA volta_s6 (17/12 03:15), ESMERIL volta_s7, PETREA volta_w6, B3 volta_o1 e CENSO volta_o1. A volta 2 da B3 (b3_volta2.sh) foi parada: cairia igual. DESPACHO SELOS-LENTOS-CENSO-300: sitio da cura (o selo de MUNDO sai da bateria da candidata para o host vivo, ou o bwrap expoe o socket) -> Codex leitura pela lei viva, depois construtor
+- 02:39 B3-SOLTA-INSTAVEL: a falha da volta_o1 NAO era carga: mesmo diagnostico da SELOS-LENTOS-CENSO-300 (bwrap --tmpfs /run esconde o docker.sock do selo de mundo); volta 2 parada; espera a cura do caminho
+- 02:39 DESPACHO SELOS-LENTOS-CENSO-300: sitio da cura do selo de mundo no bwrap -> Codex leitura (logs/SELOS-LENTOS-CENSO-300/sitio_bwrap)
+- 02:39 B3-SOLTA-INSTAVEL: espera o sitio da cura do bwrap (DESPACHO na SELOS-LENTOS-CENSO-300)
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -12494,6 +12504,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 02:32:53 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:92c6a5981a (416 car., na trilha privada)
 
 **18/12 01:27:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:30f5d7615b (142 car., na trilha privada)
 
