@@ -1,7 +1,660 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 18:01** · publicado em **18/12/2026 18:01** (UTC-3)
+> Ultima resposta processada: **18/12/2026 18:02** · publicado em **18/12/2026 18:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 18:02 · sessao 46f932a64786 · AUDITA-REGISTROS · leitura · origem=Code
+
+RESUMO: verde 11 | proximo: executar a sonda de leitura | onde: bin/sonda_leitura.sh:235-240.
+
+```python
+import io
+import logging
+import re
+import signal
+from collections import Counter, defaultdict
+from contextlib import redirect_stdout, redirect_stderr
+from datetime import date, timedelta
+from time import monotonic
+
+from django.db import connection, transaction
+from django.utils import timezone
+
+
+# Orcamento: 20 segundos por obra, 220 segundos para as 11.
+# Duracao efetiva em producao [nao verificado].
+# FIM contabiliza obras integralmente lidas.
+# Nos casos nominais, universo inclui os casos esperados.
+
+
+class LimiteTempo(BaseException):
+    pass
+
+
+class LimiteConsultas(BaseException):
+    pass
+
+
+class SQLProibido(BaseException):
+    pass
+
+
+class PortaIncorreta(Exception):
+    pass
+
+
+class JuizIncompleto(Exception):
+    pass
+
+
+class SaidaReservada(io.TextIOBase):
+    def write(self, texto):
+        return len(texto)
+
+
+def executar(numero, funcao):
+    consultas = 0
+    falha_sql = None
+    nivel_log = logging.root.manager.disable
+    anterior = signal.getsignal(signal.SIGALRM)
+
+    def expirar(signum, frame):
+        raise LimiteTempo()
+
+    def limitar(execute, sql, params, many, context):
+        nonlocal consultas, falha_sql
+        consultas += 1
+
+        try:
+            teto = 2000 if numero == 1837 else 500
+            if consultas > teto:
+                raise LimiteConsultas()
+
+            # Complementa o guard oficial contra travas SQL.
+            if re.search(
+                r"\bFOR\s+(?:UPDATE|NO\s+KEY\s+UPDATE|SHARE|KEY\s+SHARE)\b"
+                r"|\bPG_(?:TRY_)?ADVISORY_\w+\b",
+                str(sql),
+                re.IGNORECASE,
+            ):
+                raise SQLProibido()
+
+            # app/chamados/management/commands/diff_e3_sombra.py:30-38
+            return somente_leitura(execute, sql, params, many, context)
+
+        except BaseException as erro:
+            falha_sql = erro
+            raise
+
+    try:
+        signal.signal(signal.SIGALRM, expirar)
+        signal.setitimer(signal.ITIMER_REAL, 20)
+        logging.disable(logging.CRITICAL)
+
+        with redirect_stdout(SaidaReservada()), \
+             redirect_stderr(SaidaReservada()):
+
+            from core.observ import engolidos
+            from chamados.management.commands.diff_e3_sombra import (
+                somente_leitura,
+            )
+
+            antes = engolidos()["total"]
+
+            # bin/sonda_leitura.sh:136-164,235-240
+            if connection.schema_name != "juliani" or connection.in_atomic_block:
+                raise PortaIncorreta()
+
+            with transaction.atomic():
+                with connection.cursor() as cursor:
+                    cursor.execute(
+                        "SET TRANSACTION ISOLATION LEVEL "
+                        "REPEATABLE READ, READ ONLY"
+                    )
+                    cursor.execute("SET LOCAL statement_timeout = '5s'")
+                    cursor.execute("SET LOCAL lock_timeout = '1s'")
+                    cursor.execute(
+                        "SELECT current_user, "
+                        "current_setting('transaction_read_only')"
+                    )
+                    if cursor.fetchone() != ("leitor", "on"):
+                        raise PortaIncorreta()
+
+                with connection.execute_wrapper(limitar):
+                    universo, nao_lidos, resultado, criterio = funcao(
+                        timezone.now()
+                    )
+
+                if falha_sql is not None:
+                    raise falha_sql
+
+                # app/core/observ.py:60-79
+                if engolidos()["total"] != antes:
+                    raise JuizIncompleto()
+
+                transaction.set_rollback(True)
+
+        print(
+            f"LINHA {numero} | universo={universo} "
+            f"| nao_lidos={nao_lidos} | resultado={resultado} "
+            f"| criterio={criterio}"
+        )
+        return int(nao_lidos == 0)
+
+    except (Exception, LimiteTempo, LimiteConsultas, SQLProibido) as erro:
+        print(f"LINHA {numero} | NAO LIDA | {type(erro).__name__}")
+        return 0
+
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, anterior)
+        logging.disable(nivel_log)
+
+
+def obra1462(agora):
+    from colaboradores.models import Colaborador
+    from ponto.models import FechamentoMensal
+    from ponto.janelas import janela_fechamento
+    from ponto.turnos import CargaDaJanela, _fim_fechado
+
+    # app/docs/BACKLOG.md:1462
+    ids = (43, 924, 882, 968, 947, 30, 643)
+    pessoas = list(
+        Colaborador.objects.filter(pk__in=ids).select_related("empresa")
+    )
+    mensais = {
+        f.colaborador_id: f
+        for f in FechamentoMensal.objects.filter(
+            colaborador_id__in=ids, mes=10, ano=2026
+        )
+    }
+
+    grupos = defaultdict(list)
+    for p in pessoas:
+        grupos[janela_fechamento(10, 2026, p.empresa)].append(p)
+
+    zero = ausente = sem_vinculo = zero_trabalhadas = com_par = 0
+
+    for (ini, fim), grupo in grupos.items():
+        # Pareador real: app/ponto/turnos.py:3295-3389
+        carga = CargaDaJanela(grupo, ini, fim)
+
+        for p in grupo:
+            # app/ponto/turnos.py:592-607
+            pares = [
+                t for t in carga.turnos(p)
+                if ini <= t.data_turno <= fim
+                and _fim_fechado(t) is not None
+            ]
+            if not pares:
+                continue
+
+            com_par += 1
+            f = mensais.get(p.pk)
+
+            if f is None:
+                ausente += 1
+            else:
+                # app/ponto/models.py:417-430
+                # app/docs/RELATO-ARQUIVO.md:26848-26879
+                zero_trabalhadas += int(f.horas_trabalhadas == 0)
+                zero += int(not any((
+                    f.horas_trabalhadas,
+                    f.horas_folga_trabalhada,
+                    f.horas_extras_50,
+                    f.horas_extras_100,
+                    f.horas_extras_100_feriado,
+                )))
+
+            sem_vinculo += int(any(
+                carga.vinculo(p, t.data_turno) is None
+                for t in pares
+            ))
+
+    return (
+        7, 7 - len(pessoas),
+        (zero, ausente, sem_vinculo, zero_trabalhadas, com_par),
+        "zero,ausente,sem_vinculo,zero_trabalhadas,com_par; "
+        "primeiros 3 zerados e leitura completa=MORTA nominal; "
+        "positivo=SEM PROVA do dono",
+    )
+
+
+def obra1622(agora):
+    from ponto.models import FechamentoMensal
+    from folha.export import grade_do_fechamento
+    from ponto.services.dia_pago import por_dia_da_grade
+
+    criterio = "delta_min; delta=0 FEITA atual; delta!=0 DIVIDA"
+
+    # app/docs/BACKLOG.md:1622
+    f = (
+        FechamentoMensal.objects.filter(
+            colaborador_id=369, mes=10, ano=2026
+        )
+        .select_related("colaborador__empresa")
+        .first()
+    )
+    if f is None or f.minutos_realizados is None:
+        return 1, 1, (), criterio
+
+    # app/folha/export.py:329-339
+    grade = grade_do_fechamento(f)
+    dias = grade.get("dias") or []
+
+    # Guarda de cobertura: app/ponto/services/fechamento.py:1293-1323
+    if not dias or any(d.get("tipo_dia") == "sem_celula" for d in dias):
+        return 1, 1, (), criterio
+
+    # Derivacao usada pelo escritor.
+    # app/ponto/services/dia_pago.py:399-436
+    # app/ponto/services/fechamento.py:1334-1337
+    _, _, realizado = por_dia_da_grade(grade)
+    esperado = f._meta.get_field("minutos_realizados").get_prep_value(
+        sum(realizado.values())
+    )
+
+    return 1, 0, (esperado - f.minutos_realizados,), criterio
+
+
+def obra1674(agora):
+    from chamados.models import PerguntaDisputa
+    from chamados.services.validacao import _e_aceite_de_folga
+    from escala.alimentacao import vinculos_dos_dias
+    from escala.models import FolgaDia
+    from ponto.precedencia import folga_lancada_do_dia
+
+    # Validacao vigente: app/chamados/models.py:4164-4202
+    perguntas = PerguntaDisputa.objects.filter(
+        PerguntaDisputa.q_validada_pelo_ato()
+    ).only("colaborador_id", "data_evento", "resposta_colab")
+
+    dias = set()
+    sem_data = 0
+
+    for p in perguntas.iterator(chunk_size=1000):
+        # app/chamados/services/validacao.py:509-511
+        if _e_aceite_de_folga(p):
+            if p.data_evento is None:
+                sem_data += 1
+            else:
+                dias.add((p.colaborador_id, p.data_evento))
+
+    folgas = defaultdict(list)
+    faltam = 0
+
+    if dias:
+        # app/escala/alimentacao.py:346-371
+        vinculos = vinculos_dos_dias(dias)
+
+        # Alimentacao em lote das candidatas do juiz.
+        # app/ponto/precedencia.py:194-209
+        for f in FolgaDia.objects.filter(
+            escala_colaborador__colaborador_id__in={cid for cid, _ in dias},
+            data__in={d for _, d in dias},
+        ).select_related("escala_colaborador").order_by("pk"):
+            chave = (f.escala_colaborador.colaborador_id, f.data)
+            if chave in dias:
+                folgas[chave].append(f)
+
+        # Juiz real: app/ponto/precedencia.py:212-237
+        faltam = sum(
+            folga_lancada_do_dia(folgas.get(ch), vinculos[ch]) is None
+            for ch in dias
+        )
+
+    # Universo: dias distintos e registros sem data.
+    return (
+        len(dias) + sem_data, sem_data, (faltam,),
+        "aceites_sem_folga; universo>0 e zero completo=MORTA atual; "
+        "positivo=SEM PROVA da precedencia e competencia",
+    )
+
+
+def obra1795(agora):
+    from colaboradores.models import Colaborador
+    from ponto.services.he_pendente_lavrado import competencias_a_lavrar, ler
+    from ponto.services.gestao_he import enriquecer
+    from folha.export import competencia_entregue
+
+    criterio = "autorizaveis; positivo=FEITA insumo; zero=SEM PROVA"
+
+    # app/docs/BACKLOG.md:1789,1795
+    p = (
+        Colaborador.objects.select_related("empresa")
+        .filter(matricula_hasner=1805)
+        .first()
+    )
+    if p is None:
+        return 1, 1, (), criterio
+
+    # app/ponto/services/he_pendente_lavrado.py:330-345
+    # app/folha/export.py:668-705
+    comps = [
+        (m, a)
+        for m, a in competencias_a_lavrar(p.empresa, timezone.localdate(agora))
+        if not competencia_entregue(p.empresa_id, m, a)
+    ]
+
+    nao_lidos = autorizaveis = 0
+
+    for m, a in comps:
+        # Retrato lavrado: app/ponto/services/he_pendente_lavrado.py:313-320
+        foto, _ = ler(p.empresa, m, a)
+        if foto is None:
+            nao_lidos += 1
+            continue
+
+        recorte = dict(
+            foto,
+            colabs=[
+                c for c in (foto.get("colabs") or [])
+                if c["colab"] == p.pk
+            ],
+        )
+
+        # Juiz interno real da Gestao de HE.
+        # app/ponto/services/gestao_he.py:234-301,379-395,429-434
+        vis = enriquecer(
+            recorte,
+            limite=int(p.empresa.limite_decisao_he_min or 0),
+            colab=p.pk,
+        )
+        autorizaveis += vis["totais"]["acima_sem_decisao"]
+
+    return len(comps), nao_lidos, (autorizaveis,), criterio
+
+
+def obra1837(agora):
+    from ponto.models import DiaPago
+    from folha.porta_export import regua_das_linhas
+
+    # app/docs/BACKLOG.md:1837
+    # app/ponto/models.py:379
+    qs = DiaPago.objects.filter(
+        colaborador__empresa_id=2,
+        mes=9, ano=2026,
+        versao="motor", tipo=DiaPago.TIPO_DIA,
+    )
+    universo = qs.count()
+
+    # Selecao das candidatas ao carimbo vazio.
+    ids = list(
+        qs.filter(versao_motor="")
+        .order_by()
+        .values_list("colaborador_id", flat=True)
+        .distinct()
+    )
+    if not ids and universo:
+        ids = [qs.order_by("pk").values_list("colaborador_id", flat=True).first()]
+
+    # Contagem pelo leitor oficial: app/folha/porta_export.py:286-294
+    vazio = sum(
+        regua_das_linhas(cid, 9, 2026)["lavra_regua"].get("", 0)
+        for cid in ids
+    )
+
+    return (
+        universo, 0, (vazio,),
+        "dias_sem_carimbo; universo>0 e zero=MORTA atual; "
+        "positivo=SEM PROVA do dono",
+    )
+
+
+def obra1914(agora):
+    from chamados.models import ChamadoColaborador
+    from chamados.catalogo.motor import TERMINAIS, COBRANCA
+    from chamados.services.cobranca_folha import dia_do_chamado
+    from ponto.services.lastro import marcos_inexistentes, marcos_acesos
+    from escala.models import CelulaDia
+
+    # app/docs/BACKLOG.md:1914
+    casos = {
+        34548: date(2026, 10, 24),
+        29292: date(2026, 10, 6),
+    }
+    chamados = {
+        c.pk: c for c in ChamadoColaborador.objects.filter(
+            pk__in=casos, colaborador_id=868
+        )
+    }
+
+    terminais = vizinhos = outros = nao_lidos = 0
+
+    for pk, dia in casos.items():
+        ch = chamados.get(pk)
+
+        # app/chamados/services/cobranca_folha.py:29-36
+        if ch is None or dia_do_chamado(ch) != dia:
+            nao_lidos += 1
+            continue
+
+        # app/chamados/catalogo/motor.py:24-29
+        if ch.status_local in TERMINAIS:
+            terminais += 1
+            continue
+        if ch.status_local not in COBRANCA:
+            outros += 1
+            continue
+
+        vespera = dia - timedelta(days=1)
+        celulas = {
+            c.data: c for c in CelulaDia.objects.filter(
+                colaborador_id=868, data__in=(dia, vespera)
+            )
+        }
+        atual, anterior = celulas.get(dia), celulas.get(vespera)
+
+        if atual is None or anterior is None or not atual.ata or not anterior.ata:
+            nao_lidos += 1
+            continue
+
+        # Juizes reais: app/ponto/services/lastro.py:100-117,180-211
+        if marcos_inexistentes(ch, atual) and marcos_acesos(ch, anterior) is True:
+            vizinhos += 1
+        else:
+            outros += 1
+
+    return (
+        2, nao_lidos, (terminais, vizinhos, outros),
+        "terminais,vizinhos_em_cobranca,outros; "
+        "terminais=2 MORTA atual; vizinhos>0 DIVIDA; demais SEM PROVA",
+    )
+
+
+def obra1923(agora):
+    from colaboradores.models import Colaborador
+    from ponto.models import DiaPago
+    from escala.models import CelulaDia
+    from ponto.janelas import janela_fechamento
+    from folha.export import minutos_de_falta_por_dia
+    from ponto.services.cxr_na_lista import cxr_lavrado
+    from ponto.management.commands.e6_oraculo import InsumosDoDono
+
+    # Os 18 nominais originais: app/docs/BACKLOG.md:1726,1923
+    ids = (
+        200, 248, 307, 373, 427, 444, 569, 666, 697,
+        699, 736, 769, 857, 889, 924, 944, 950, 954,
+    )
+    pessoas = {
+        p.pk: p for p in Colaborador.objects.filter(pk__in=ids)
+        .select_related("empresa")
+    }
+    pagos = defaultdict(list)
+    for p in DiaPago.objects.filter(
+        colaborador_id__in=ids, mes=10, ano=2026,
+        versao="motor", tipo=DiaPago.TIPO_DIA,
+    ):
+        pagos[p.colaborador_id].append(p)
+
+    # app/ponto/services/cxr_na_lista.py:165-189
+    cxr = cxr_lavrado()
+    cont = Counter()
+    nao_lidos = 0
+
+    for cid in ids:
+        c = pessoas.get(cid)
+        if c is None or not pagos[cid]:
+            nao_lidos += 1
+            continue
+
+        ini, fim = janela_fechamento(10, 2026, c.empresa)
+        atas = dict(
+            CelulaDia.objects.filter(
+                colaborador_id=cid, data__range=(ini, fim)
+            ).values_list("data", "ata")
+        )
+
+        juiz = None
+        incompleto = False
+
+        for p in pagos[cid]:
+            if not p.horas_falta:
+                cont["dias"] += 1
+                continue
+
+            ata = atas.get(p.data) or {}
+            if ata.get("minutos_previstos") is None:
+                incompleto = True
+                continue
+
+            cont["dias"] += 1
+            previsto = float(ata["minutos_previstos"])
+
+            # Comparacao literal entre os gravados do BACKLOG:1923.
+            # Conversao de unidade: app/ponto/services/dia_pago.py:305-308
+            if p.horas_falta <= previsto / 60.0:
+                continue
+
+            cont["excesso"] += 1
+
+            if juiz is None:
+                # Leitor do escritor: app/folha/export.py:125-143
+                # app/ponto/services/fechamento.py:1159-1165
+                declaradas = minutos_de_falta_por_dia(c, ini, fim)
+
+                # Juiz real sem motor.
+                # app/ponto/management/commands/e6_oraculo.py:139-195
+                juiz = InsumosDoDono(
+                    c, ini, fim, timezone.localdate(agora),
+                    agora=agora, sem_motor=True, cxr=cxr(cid, ini),
+                )
+
+            cont["excesso_declarado"] += int(
+                declaradas.get(p.data, 0) > previsto
+            )
+            dono = juiz.dono(p.data)
+            cont[dono] += 1
+            incompleto |= dono is None
+
+        nao_lidos += int(incompleto)
+
+    return (
+        len(ids), nao_lidos,
+        tuple(cont[k] for k in (
+            "dias", "excesso", "excesso_declarado",
+            "ESTRUTURA", "CADASTRO", "BATIDA", None,
+        )),
+        "dias,excessos,declarados_entre_excessos,estrutura,cadastro,"
+        "batida,indeterminados; zero completo=MORTA no recorte; "
+        "estrutura>0 DIVIDA; demais SEM PROVA",
+    )
+
+
+def obra2118(agora):
+    from escala.alimentacao import celulas_do_periodo, vinculos_dos_dias
+    from escala.services.escala_certa import escala_certa_no_dia
+    from core.feriados import carregar, feriados_de, lugar_do_vinculo
+    from ponto.calculador.regras import (
+        dobra_de_feriado_do_dia,
+        feriado_em_dobra_do_ciclo,
+        intermitente_do_tipo,
+        rubrica_da_folga,
+    )
+    from ponto.models import DiaPago
+
+    # app/docs/BACKLOG.md:2118
+    casos = [
+        (1036, date(2026, 11, 20)),
+        (968, date(2026, 11, 2)),
+        (968, date(2026, 11, 15)),
+        (334, date(2026, 11, 2)),
+    ]
+    ids = {cid for cid, _ in casos}
+    ini = min(d for _, d in casos)
+    fim = max(d for _, d in casos)
+
+    celulas = celulas_do_periodo(ids, ini, fim)
+    # app/escala/alimentacao.py:346-371
+    vinculos = vinculos_dos_dias(casos)
+    feriados = carregar(ini, fim)
+
+    pagos = {
+        (p.colaborador_id, p.data): p
+        for p in DiaPago.objects.filter(
+            colaborador_id__in=ids, mes=11, ano=2026,
+            versao="motor", tipo=DiaPago.TIPO_DIA,
+        )
+    }
+
+    rubricas = (
+        "horas_trabalhadas",
+        "horas_folga_trabalhada",
+        "horas_extras_100_feriado",
+    )
+    resultados = []
+    cache = {}
+    nao_lidos = 0
+
+    for cid, dia in casos:
+        chave = (cid, dia)
+        c, p, v = celulas.get(chave), pagos.get(chave), vinculos.get(chave)
+        r = concorda = cadastro = diverge = alterada = 0
+
+        if (
+            c is None or c.trabalha is None or not c.ata
+            or c.ata.get("minutos_realizados") is None
+        ):
+            nao_lidos += 1
+
+        elif (
+            c.origem != "gerada" or c.trabalha
+            or c.ata["minutos_realizados"] <= 0
+        ):
+            alterada = 1
+
+        elif v is None or v.tipo_escala is None:
+            cadastro = 1
+            nao_lidos += 1
+
+        elif p is None:
+            nao_lidos += 1
+
+        else:
+            # app/core/feriados.py:70-83,96-98,124-133
+            calendario = feriados_de(
+                lugar_do_vinculo(v), ini, fim, carregados=feriados
+            )
+
+            # app/escala/services/escala_certa.py:49-51
+            certa = escala_certa_no_dia(cid, dia, cache)
+            tipo = v.tipo_escala
+
+            # Autoridades usadas por particionar_ft.
+            # app/ponto/calculador/regras.py:313-377,398-431
+            dobra = bool(dobra_de_feriado_do_dia(
+                dia, c.ata["minutos_realizados"],
+                feriados=calendario,
+                feriado_em_dobra=feriado_em_dobra_do_ciclo(tipo.tipo_ciclo),
+                calendario_injetado=True,
+            ))
+            rubrica = rubrica_da_folga(
+                escala_certa=certa,
+                folga_e_feriado=bool(
+                    certa and dobra
+                    and v.feriado_vira_folga(dia, feriados=cal
+
+[truncado em 20000 de 28678 caracteres]
 
 ## 18/12 18:01 · sessao 218e70e06b6f · PREVISTO-ZERADO-SEM-GUARDA · leitura · origem=Code
 
@@ -2193,24 +2846,4 @@ As pendências desta decisão são de medição e comprovação documental. (`CL
 
 perguntas de lei: 0
 
-## 18/12 17:48 · sessao d611b4f63f03 · ESTOQUE-PARADO-1812-1700 · verificador · origem=Code
-
-RESUMO: verde | proximo: concluir os registros apos a auditoria | onde: app/docs/BACKLOG.md:9
-
-**A. Conferencia**
-
-1. **REMEDE:** encerrada conforme RELATO.md:817. **ACORDA:** divergencia corrigida por x_2, com aprovacao da c8 e pouso `4f68724a8` (RELATO.md:1331-1332). A prova do efeito permanece pendente (RELATO.md:6036). A retirada da fila vale pelo corte literal.
-2. **EV:** PAR encerrada e medida de 36/242 tipos, 41 colaboradores registrada (BACKLOG.md:2165, RELATO.md:4767). Medicao em producao [nao verificado]. Dono adequado (BACKLOG.md:2950). As ressalvas do cadastro conferem (cadastro_tipo.py:110,166-173,231; test_jm_derivado.py:77; limbo_folgas.py:92).
-3. **CUSTO:** item 2 confirmado (bin/disjuntor.py:589,692). O efeito das 13:13 pertence à ACORDA-NA-PORTA-USO (BACKLOG.md:2546). Zero ocorrencias em 885 agentes [nao verificado]. Esse numero determina o encerramento.
-4. **PREVISTO:** x_3 sustenta a independencia tecnica. Guarda e travas existem (fechamento.py:1106,1932; folha/export.py:599,668). Serie com O317 correta (PISTA.md:48). Censo de arquivos em voo e medida 697/653/602 pares com zero alteracoes [nao verificado]. A disponibilidade dos arquivos determina a liberacao.
-5. **LIMPEZA:** maquina e guardas historicamente registradas (RELATO.md:4794,5171). Inventario de 886/490 copias e scripts do seco4 [nao verificado]. Os numeros alteram a lista, permanecendo necessario o `!` (CLAUDE.md:188-191).
-
-**B.** A execucao cabe no aval. O destino do aviso atende MENOS-E-MAIS (CLAUDE.md:175-180). A subida do inventario preserva a ordem de construcao (BACKLOG.md:2967).
-
-**C.** Nenhuma oposicao de lei identificada (LEIS.md:62,67,140; CLAUDE.md:207-209). Em x_6, «Segue a fila» e «a obra de reorganizar e limpar nasce depois» permitem continuar as obras preexistentes. A cronologia dos commits e dos despachos permanece [nao verificado]. [nao verificado]
-
-**D.** PRONTO verificavel pela linha RAIAS (BACKLOG.md:9; bin/tests/test_raias_viva.sh:2), lista nominal das copias, destino do aviso e despacho da PREVISTO no RELATO. Cumprimento posterior à copia fornecida [nao verificado].
-
-perguntas de lei: 0
-
-_4435 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4436 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
