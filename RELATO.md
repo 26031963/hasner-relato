@@ -10232,6 +10232,14 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 12:27 colhido MOTOR-LE-O-TURNO lei_criterio/r.rc (12:21 rc=0)
 - 12:28 colhido SELOS-LENTOS-CENSO-300 volta_e4b/r.rc (12:26 rc=0)
 - 12:28 SELOS-LENTOS-CENSO-300 bateria fechada (86 de 86, 1 vermelho herdado); ensaio e5 e8a9756d56752127dc2c99e105fe27a0d408a9d2 sobre a main 161af1299; inteira_e5 e opus final abertos
+- 12:31 colhido O317 recorte_f3/r.rc (12:31 rc=1)
+- 12:31 colhido O317 verif_f3/r.rc (12:31 rc=3)
+- 12:31 O317 f3 com 3 vermelhos em 950 (eram 37): R5 e regressao de producao, 2 sao de teste
+- 12:31 PUXADA O317 f4 -> vaga 2
+- 12:32 superado O317 inteira_f3/r.rc (12:31 rc=3)
+- 12:34 colhido MOTOR-LE-O-TURNO sonda_origem/r.rc (12:32 rc=0): sonda dos 11 pares escrita e conferida pela sessao (so leitura, READ ONLY e rollback; sitios batem com a copia b4ba47a7c)
+- 12:34 MOTOR-LE-O-TURNO 1/N: medida mede_origem na fila da sombra, atras do diff_c69; mede as opcoes A e B de alcance nas comps 10 e 11 (dado: logs/motor_origem.out)
+- 12:34 PUXA ESMERIL-DA-FABRICA -> SELOS-LENTOS-CENSO-300: espera o pouso da e5 (inteira e opus final em voo)
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
