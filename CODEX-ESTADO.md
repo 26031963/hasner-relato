@@ -1,7 +1,228 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 23:56** · publicado em **18/12/2026 00:03** (UTC-3)
+> Ultima resposta processada: **18/12/2026 00:07** · publicado em **18/12/2026 00:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 00:07 · sessao a7b01ad9d05b · PORTA-DO-EXPORT-SEM-BECO · verificador · origem=Code
+
+RESUMO: bloqueia 8 | fila 4 | proximo: corrigir as portas reais e repetir os mutantes individualmente | onde: app/folha/views.py:136
+
+## Bloqueios
+
+**B1. Uma decisão posterior à medição pode liberar quem não passou pelas testemunhas estruturais.** [nao verificado]
+
+A c4 repete a medição quando a relavra altera o universo durante o comando. Entretanto, depois do carimbo, uma decisão de HE libera imediatamente o colaborador. O POST continua aceitando o carimbo anterior, embora aquela pessoa tenha sido excluída das testemunhas estruturais.
+
+O contraexemplo combina dois testes existentes. O primeiro estabelece uma divergência de builder que fecha a porta caso o colaborador entre. O segundo demonstra que uma decisão posterior ao carimbo permite incluí-lo no TXT. `app/folha/porta_export.py:533`, `app/folha/porta_export.py:569`, `app/folha/views.py:136`, `app/folha/export.py:1134`, `app/folha/tests/test_he_retem_so_o_colab.py:168`, `app/folha/tests/test_he_retem_so_o_colab.py:199`.
+
+Reprodução executada dessa combinação [nao verificado].
+
+**B2. Existe uma corrida entre a batida e o POST, mesmo com a cura da c4.**
+
+A batida agenda o recálculo em `on_commit`. A relavra de HE ocorre **depois de sair do contexto que serializa Empresa e Colaborador**. O POST pode adquirir a trava nesse intervalo, ler o retrato anterior e incluir o colaborador cuja batida criou HE pendente. `app/ponto/services/fechamento.py:2185`, `app/ponto/services/fechamento.py:2197`, `app/ponto/services/fechamento.py:2200`, `app/ponto/services/fechamento.py:2216`, `app/folha/views.py:136`.
+
+O teste da c4 executa todos os callbacks antes de gerar o TXT. A concorrência permanece descoberta. A porta de exclusão de batida também continua chamando o recálculo sem fornecer a relavra. `app/folha/tests/test_he_retem_so_o_colab.py:399`, `app/ponto/registro_batida.py:433`.
+
+**B3. O novo callback pode gravar retrato de competência exportada.**
+
+A batida fornece `relavrar_colaborador` sem verificar entrega, cadastro de retenção ou janela ativa. A função chamada também não verifica entrega. Existindo retrato e linha de HE, grava novamente o snapshot. A guarda especial do fechamento alcança setembro de 2026, enquanto o recálculo das demais competências exportadas continua permitido pela L-113. `app/ponto/registro_batida.py:264`, `app/ponto/services/fechamento.py:39`, `app/ponto/services/fechamento.py:2200`, `app/ponto/services/he_pendente_lavrado.py:285`, `app/ponto/services/he_pendente_lavrado.py:306`.
+
+É uma escrita adicional introduzida pela c4 em competência exportada, contrariando o aval. `app/docs/CORTES.md:690`.
+
+**B4. O comando de regeração pode deixar passar HE quando o retrato está ausente ou desatualizado.**
+
+`regerar_txt_dominio` monta o TXT diretamente pelo juiz, sem exigir a medição que garante o retrato conferido. Retrato ausente produz lista vazia de pendências. O comando pode inclusive registrar o novo TXT com `--aplicar`. `app/folha/management/commands/regerar_txt_dominio.py:90`, `app/folha/management/commands/regerar_txt_dominio.py:123`, `app/folha/export.py:1127`.
+
+Além disso, depois da primeira entrega parcial, o comando de medição deixa de atualizar o retrato de toda a competência, inclusive dos colaboradores que ficaram fora. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:40`.
+
+**B5. A dispensa por matrícula pode atingir outra pessoa da mesma empresa.**
+
+O modelo permite códigos Domínio repetidos. Dois colaboradores com códigos `127` e `000127` compartilham a mesma matrícula normalizada. Se um deles estiver no TXT vigente, o outro pode escapar da retenção de HE pela comparação da c4. `app/colaboradores/models.py:311`, `app/folha/export.py:841`, `app/folha/export.py:1120`.
+
+A ocorrência desses cadastros em produção [nao verificado].
+
+**B6. O Retrato da Folha pode apresentar retenção antiga como atualizada.**
+
+A tela lê `RetratoFolha.linhas` gravadas. Seu indicador de frescor confere somente a última atualização de `FechamentoMensal`. A medição agora altera o snapshot de HE sem atualizar necessariamente o mensal. Assim, o TXT e a prévia podem reclassificar uma pessoa enquanto o retrato continua mostrando o veredito anterior como atualizado. `app/folha/views_retrato.py:194`, `app/folha/retrato_folha.py:1434`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:50`.
+
+O teste dos leitores chama `montar_linhas` diretamente, deixando a leitura do retrato persistido descoberta. `app/folha/tests/test_he_retem_so_o_colab.py:510`.
+
+**B7. O PDF do ranking permanece sem os destinos de HE.**
+
+O HTML recebeu o link exigido. O ramo `pdf=1` continua levando somente `folha_motivo` à coluna Folha, descartando os dias, minutos e destinos publicados pela própria view. `app/relatorios/views.py:1738`, `app/relatorios/views.py:1744`, `app/templates/relatorios/ranking_furos.html:79`.
+
+O teste verifica o HTML do ranking e o PDF dos retidos, deixando o PDF do ranking descoberto. `app/folha/tests/test_he_retem_so_o_colab.py:530`.
+
+**B8. Uma asserção independente foi removida do teste B1.** [nao verificado]
+
+O diff fornecido elimina a exigência de existência da docstring de `conferir`. A substituição da recusa empresarial por retenção individual autoriza mudar as asserções sobre HE. A retirada da asserção sobre documentação permanece sem regra que a autorize. `app/folha/tests/test_b1_portao_he_nasce_desligado.py:64`, `app/folha/porta_export.py:828`, `app/docs/CORTES.md:690`.
+
+A classificação dos oito achados segue o PRINCÍPIO e a exigência expressa de preservar os testes alheios à mudança de regra. `CLAUDE.md:162`. [nao verificado]
+
+## Conferência das perguntas
+
+### 1. Portas de geração
+
+| Porta | Leitura encontrada |
+|---|---|
+| POST `gerar_txt` | Juiz e montagem pelos mesmos itens. Vulnerável aos B1–B2. `app/folha/views.py:188`, `app/folha/views.py:239`. |
+| Prévia do export | Consome o juiz pelo universo dos retidos. `app/folha/views.py:338`, `app/folha/fora_da_folha.py:151`. |
+| PDF de validação | Juiz e montador comuns. `app/folha/validacao_pdf.py:65`. |
+| `simular_folha` | Juiz e montador comuns. `app/folha/management/commands/simular_folha.py:133`. |
+| `regerar_txt_dominio` | Montador comum, com o problema de frescor do B4. `app/folha/management/commands/regerar_txt_dominio.py:90`. |
+| TXT parcial de retificação | Montador comum sobre os fechamentos selecionados. `app/chamados/management/commands/materializar_passivo_validado.py:293`. |
+| Download histórico | Entrega o conteúdo anteriormente registrado. `app/folha/views.py:576`. |
+
+O montador efetivamente exclui todos os IDs classificados como `fora`. O problema está na validade do veredito que recebe. `app/folha/export.py:828`, `app/folha/export.py:839`.
+
+### 2. Recusas estruturais
+
+As cinco testemunhas continuam na soma, assim como `cartao_x_txt`. Permanecem as recusas por falha de medição, tentativa inválida e divergência. Carimbos antigos que somavam HE exigem nova conferência. `app/folha/porta_export.py:717`, `app/folha/porta_export.py:1248`, `app/folha/porta_export.py:1396`, `app/folha/porta_export.py:1405`.
+
+A cobertura efetiva dessas testemunhas fica comprometida pelo B1.
+
+### 3. Decisão viva e retrato
+
+Os minutos vêm do retrato. O estado vem de `DecisaoHE.objects.vigentes()`. Sim e não liberam. Uma decisão revogada deixa de valer. O limite continua estrito. `app/folha/export.py:1127`, `app/ponto/services/gestao_he.py:90`, `app/folha/porta_export.py:234`.
+
+As corridas identificadas estão nos B1–B2.
+
+### 4. Leitores
+
+| Leitor | Veredito |
+|---|---|
+| Prévia principal | Consome motivo e destino publicados. `app/folha/views.py:411`. |
+| PDF dos retidos | Publica dias, minutos e links. `app/folha/retidos_pdf.py:96`. |
+| Retrato | Mapeamento correto na montagem, com defeito de frescor B6. `app/folha/retrato_folha.py:1235`. |
+| Lista do fechamento | Consome o juiz e apresenta links. `app/ponto/services/fechamento_lista.py:84`, `app/templates/ponto/_fech_linha.html:27`. |
+| Ranking | HTML curado. PDF com B7. `app/templates/relatorios/ranking_furos.html:79`, `app/relatorios/views.py:1744`. |
+| Tarefa do dia | `publicacao_do_bloqueio` transporta os dias, dono, minutos e destino do item. `app/chamados/services/tarefa_do_dia.py:1241`. |
+| Prévia da proposta | Inclui o retido por HE mesmo com jornada completa. `app/folha/previa.py:117`. |
+
+Nas projeções acima, o cálculo da retenção permanece concentrado em `classificar_export` e no predicado existente. `app/folha/export.py:1134`, `app/folha/portas_retencao.py:81`.
+
+### 5. Cadastro desligado
+
+**O comportamento integral difere da main.**
+
+A classificação anterior é preservada quando o cadastro está desligado. A medição agora exclui desligados da coleta de HE, o comando pode atualizar o retrato mesmo com o cadastro desligado e a batida fornece o callback independentemente dele. `app/folha/export.py:1109`, `app/folha/porta_export.py:541`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:40`, `app/ponto/registro_batida.py:264`.
+
+### 6. Escritas
+
+Com todos retidos, a lista de aprovação fica vazia. A resposta específica antecede a trilha de exportação e `ExportacaoDominio.registrar`. `app/folha/views.py:217`, `app/folha/views.py:244`, `app/folha/views.py:270`, `app/folha/views.py:279`.
+
+A nova escrita em competência exportada está no B3.
+
+### 7. Teste `test_b1_portao_he_nasce_desligado` [nao verificado]
+
+| Caso anterior | Conferência |
+|---|---|
+| Cadastro nasce desligado e tem descrição | Preservado. `app/folha/tests/test_b1_portao_he_nasce_desligado.py:11`. |
+| Desligado soma zero | Coberto pela matriz de geração. `app/folha/tests/test_he_retem_so_o_colab.py:234`. |
+| Ligado soma um | Inversão autorizada. A matriz exige zero falha empresarial e retenção individual. `app/docs/CORTES.md:690`, `app/folha/tests/test_he_retem_so_o_colab.py:168`. |
+| Dia pequeno libera | Preservado. `app/folha/tests/test_o214_item3_trava_export.py:84`. |
+| Decisão `nao` libera | Preservado. `app/folha/tests/test_o214_item3_trava_export.py:76`. |
+| Fonte da medição | Preservada. `app/folha/tests/test_b1_portao_he_nasce_desligado.py:34`. |
+| Identificação das pontas | Preservada. `app/folha/tests/test_b1_portao_he_nasce_desligado.py:74`. |
+| Mensagem empresarial de HE | Inversão autorizada, com cobertura da mensagem individual. `app/folha/tests/test_he_retem_so_o_colab.py:154`. |
+| Existência da docstring | Removida, B8. `app/folha/tests/test_b1_portao_he_nasce_desligado.py:64`. |
+
+### 8. Multiempresa, dado pessoal e N+1
+
+- O TXT vigente e o retrato de HE são consultados pela empresa e competência. As decisões são limitadas aos IDs candidatos. `app/folha/export.py:698`, `app/ponto/services/he_pendente_lavrado.py:262`, `app/ponto/services/gestao_he.py:94`.
+- Os nomes são exibidos conforme o aval, com escape no HTML. O aviso novo do download informa quantidade de retidos. `app/folha/views.py:247`, `app/folha/views.py:290`.
+- A lista de fechamento continua fazendo uma chamada ao juiz por empresa selecionada. A projeção de HE utiliza os itens carregados, sem consulta individual de HE. `app/ponto/services/fechamento_lista.py:81`, `app/folha/portas_retencao.py:96`.
+
+### 9. Dublês e vocabulário
+
+`nome` e `motivo` são inicializados na criação de cada item, antes das saídas antecipadas. O rótulo de HE é constante do módulo real. Os dublês corrigidos reproduzem esse contrato. `app/folha/export.py:876`, `app/folha/export.py:954`.
+
+A c3 acrescenta o motivo coerente com a batida sem par. A c6 passa a cobrar o callback recebido nas duas chamadas. `app/ponto/tests/test_atela_pergunta_sem_par.py:329`, `app/ponto/tests/test_resolver_passa_na_frente.py:476`.
+
+A mudança de oito para nove tipos é autorizada pela inclusão de Hora extra. A igualdade da soma de bloqueados continua exigida. `app/docs/CORTES.md:690`, `app/folha/tests/test_retrato_folha_quadros.py:1085`.
+
+### 10. Os cinco bloqueios do laudo c3
+
+| Bloqueio anterior | Cura na cópia | Teste que morde | Resultado | [nao verificado]
+|---|---|---|---|
+| B1 — Segunda geração | `app/folha/export.py:1119` | `test_segundo_txt_e_previa_ainda_retem_a_he_da_primeira_geracao`, linha 318 | Cura o caso nominal, sujeita aos atuais B4–B5. |
+| B2 — Medição × retrato | `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:260` | `test_medicao_confere_o_builder_de_quem_sai_da_retencao_na_relavra`, linha 328 | Cura durante a medição. Permanece o atual B1. |
+| B3 — Batida × POST | `app/ponto/registro_batida.py:264` | `test_relavra_por_evento_entre_medicao_e_post_retem_sem_novo_carimbo`, linha 372 | Cura sequencial. Permanece a corrida do atual B2. |
+| B4 — Ranking sem link | `app/templates/relatorios/ranking_furos.html:79` | `test_leitores_publicam_titulo_dono_e_destino_da_gestao`, linha 530 | HTML curado. PDF com atual B7. |
+| B5 — Prévia vazia | `app/folha/previa.py:117` | `test_previa_da_proposta_mostra_he_com_jornada_completa`, linha 409 | Cura presente no HTML e CSV. |
+
+Os cinco testes estão em `app/folha/tests/test_he_retem_so_o_colab.py`. Morte individual dos mutantes [nao verificado].
+
+### 11. Chave do registro 10
+
+A normalização é a mesma. O juiz faz `strip()` e `zfill(10)`, o gerador escreve esse código e o parser devolve as posições 2 a 12. `app/folha/export.py:957`, `app/folha/export.py:1125`, `app/folha/export.py:841`, `app/folha/export.py:251`.
+
+- Código vazio sai antes da HE por `sem_codigo_dominio`. `app/folha/export.py:989`.
+- Matrícula repetida entre empresas fica isolada pela consulta do TXT vigente da empresa. `app/folha/export.py:698`.
+- Repetição ou reutilização dentro da mesma empresa produz o B5.
+
+### 12. Exceção e custo da relavra na batida
+
+Uma exceção comum da relavra é capturada dentro do callback e convertida em warning. Falhas de importação, assinatura ou agendamento também são capturadas. Por esse caminho, a batida permanece gravada. `app/ponto/registro_batida.py:223`, `app/ponto/registro_batida.py:244`, `app/ponto/services/fechamento.py:2205`, `app/ponto/services/fechamento.py:2217`.
+
+O acréscimo de custo inclui trava do snapshot, consulta das decisões, montagem de um espelho completo e atualização da coleção do retrato por competência efetivamente recalculada. `app/ponto/services/he_pendente_lavrado.py:292`, `app/ponto/services/he_pendente_lavrado.py:298`, `app/ponto/services/he_pendente_lavrado.py:82`.
+
+Latência adicional medida e comportamento sob contenção [nao verificado].
+
+### 13. Segunda mudança do retrato
+
+O `RuntimeError` é capturado pelo comando. A tentativa passa a `FALHOU`, com o motivo registrado. Na tela, o usuário recebe a mensagem genérica de falha, com orientação de nova tentativa e suporte se repetir. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:270`, `app/folha/porta_export.py:1091`, `app/folha/porta_export.py:939`.
+
+As duas atualizações do retrato podem ter sido efetivadas, pois cada `continue` sai normalmente do `atomic`. O novo carimbo não é gravado, porque `concluir` não é alcançado. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:262`.
+
+### 14. Dublê da c5
+
+O selo da c5 testa a agregação da saída do comando. A simulação de `atomic` e `_atualizar_retrato_he=False` evita a fronteira de escrita naquele `SimpleTestCase`. `app/relatorios/tests/test_selo_leitores_no_mesmo_numero.py:111`, `app/relatorios/tests/test_selo_leitores_no_mesmo_numero.py:134`.
+
+Há cobertura com banco, comando, transação, medição e escritores reais nos testes das linhas 328, 348 e 364. Os fornecedores da apuração são simulados. `app/folha/tests/test_he_retem_so_o_colab.py:106`.
+
+A c5 não constitui bloqueio independente. A falha de cobertura relevante está na liberação posterior ao carimbo, B1.
+
+## Extra c6 — Censo de `recalcular_por_evento`
+
+Encontrei uma definição de produção. Ela aceita `apos_lavra=None`. `app/ponto/services/fechamento.py:2145`.
+
+Chamadores e wrappers de produção:
+
+| Caminho | Local |
+|---|---|
+| Batida e alteração de batida, `_fechamento_por_evento` | `app/ponto/registro_batida.py:254` |
+| Exclusão de batida | `app/ponto/registro_batida.py:433` |
+| Decisão de HE | `app/ponto/portas/he.py:250` |
+| Revogação da recusa do sistema | `app/ponto/portas/he.py:549` |
+| Agenda mensal das células | `app/ponto/portas/celula.py:1387` |
+| Lavra de célula | `app/ponto/portas/celula.py:1546` |
+| Aceite de folga | `app/chamados/services/validacao.py:635` |
+| Validação da pergunta | `app/chamados/services/validacao.py:816` |
+| Wrapper do callback mensal | `app/ponto/services/fechamento.py:2214`, `app/ponto/services/efeito_mensal.py:6` |
+
+Dublês e wrappers específicos encontrados:
+
+- `app/ponto/tests/test_resolver_passa_na_frente.py:461` aceita `apos_lavra` e verifica o valor recebido.
+- `app/ponto/tests/test_feriado_l097_c11.py:376` aceita `apos_lavra` no cenário específico de revogação.
+- `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:80` carrega a função real.
+- `app/ponto/tests/test_e5_evento_mantem_o_gravado.py:178` carrega a função real.
+- `app/chamados/tests/test_e4b_c4v7_memoria.py:212` carrega a função real.
+- `app/ponto/tests/test_f4e_ordem_batida.py:483` utiliza `wraps` da função real.
+- `app/ponto/tests/test_resolver_f1a.py:141` utiliza `Mock`, com efeito que aceita argumentos arbitrários na linha 268.
+
+Nenhum incompatível de produção encontrado no censo da cópia. A assinatura nova da c6 está correta. Execução da inteira [nao verificado].
+
+## Fila
+
+1. Medir o custo adicional por batida, inclusive com o cadastro desligado. `app/ponto/services/he_pendente_lavrado.py:298`.
+2. Conferir transferência concorrente entre empresas durante a relavra. A busca dos colaboradores desatualizados utiliza IDs sem confirmar novamente a empresa original. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:57`.
+3. Conferir o DIFF da medição com cadastro desligado, especialmente a exclusão de colaboradores desligados. `app/folha/porta_export.py:541`.
+4. Certificar a inteira, os mutantes individualmente e o PRONTO das três empresas com os 18 dias exigidos pelo aval. `app/docs/CORTES.md:690`. [nao verificado].
+
+O recorte fornecido registra 101 testes verdes e RED combinado de 7 falhas e 24 erros. Esse resultado não individualiza a morte dos mutantes. A comprovação da suíte inteira e da sonda nominal de produção permanece [nao verificado]. [nao verificado]
+
+**Veredito: devolver ao construtor pelos oito bloqueios.** `CLAUDE.md:162`.
 
 ## 17/12 23:56 · sessao 174a164dfa41 · MOTOR-LE-O-TURNO · construtor · origem=Code
 
@@ -1648,18 +1869,4 @@ def instalar_wraps(patches):
 
 [truncado em 20000 de 71224 caracteres]
 
-## 17/12 23:02 · sessao cdee66fa2987 · O122-ETAPA-2 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED, m15 e suite | onde: app/escala/views.py:98
-
-- **Cura aplicada.** A busca lê `rotulo_escala_texto(tipo)`. `app/escala/views.py:98`
-- **RED escrito primeiro**, cobrindo lista, fragmento e JSON. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:413`
-- **Mutante m15** restaura `tipo.nome_canonico()`. A sonda em memória reproduziu o `IndexError`. `app/escala/models.py:434`
-- A busca preserva dias e horários. O trecho contínuo `Equipe · Semanal` deixa de casar quando o rótulo passa a `Semanal · Equipe`. `app/core/templatetags/hasner_filters.py:218`
-- A filha já utiliza o rótulo protegido na cópia c7. `app/templates/escala/_tipos_resultado.html:36`
-
-O [r.md](./r.md) contém os diffs dos mutantes m15 e m09, a conferência textual e a mensagem de commit com LEI-AKITA.
-
-Suíte Django e reaplicação integral de m01–m14 [nao verificado]. Commit reservado ao Code, conforme o brief. [nao verificado]
-
-_4021 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4022 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
