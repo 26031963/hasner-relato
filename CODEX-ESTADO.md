@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 15:18** · publicado em **18/12/2026 15:20** (UTC-3)
+> Ultima resposta processada: **18/12/2026 15:21** · publicado em **18/12/2026 15:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 15:21 · sessao 50b8dca55690 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+**F2 construída. Dívida reduzida de 46 para 44 sítios J.** `app/ponto/tests/test_contract_no_batida_date.py:442`
+
+- As duas APIs passaram a escrever a data exclusivamente pela resposta do juiz após a gravação. `app/api/views.py:746`, `app/api/views_core.py:734`
+- R1–R5 foram cobertos pelas duas rotas reais, incluindo a retratação efetiva da batida. `app/api/tests/test_dia_da_batida_f2.py:99`
+- Os quatro mutantes solicitados restauram o relógio provisório ou apagam a atribuição do juiz. Dois mutantes complementares verificam a retirada da suspeita em R5. `app/r.md:50`
+
+[Relato completo — r.md](r.md)
+
+Sintaxe Python, contagem estática e contexto dos diffs conferidos. Execução da suite, RED e morte dos mutantes **[nao verificado]**, conforme o rito de certificação solicitado. [nao verificado]
 
 ## 18/12 15:18 · sessao e24211ce2194 · ESMERIL-DA-FABRICA · construtor · origem=Code
 
@@ -1265,18 +1277,4 @@ Laudo visual, competências e datas em produção, confirmação dos itens 3/5/7
 
 perguntas de lei: 0
 
-## 18/12 14:32 · sessao 2c5566951434 · - · - · origem=Ronald (tmux)
-
-**C65 é defeito preexistente da main.** A c72 restaura corretamente a precedência na publicação dos papéis, mas o leitor posterior da ata permite que a segunda ata silenciosa pela L-084 tome o período da primeira. `app/ponto/turnos.py:1711-1714,1811-1819`, `app/ponto/motor_calculo_v2.py:639-640,672-677,745-760`.
-
-- Na c72, a geometria atribui 15/11 ao período 04–08, e o mapa recebe essa resposta antes do adaptador. O dia muda para 16/11 em **`motor_calculo_v2.py:750`**, ao aceitar a segunda ata. A main chegava a 16 por ausência da entrada S no mapa e consequente data civil. `turnos.py:292-316`, `motor_calculo_v2.py:582-590,981-992,2865`, anexo x_5, hunks de `motor_calculo_v2.py:571,729,985,2655`.
-- L-084 deixa a primeira ata (300/120) publicar e silencia a segunda (240/240). L-085 conserva a jornada de 15/11. L-132 exige novo par após troca de vínculo, enquanto o caso tem um único par reivindicado pela ata da véspera. `app/docs/LEIS.md:118-119,155`, `turnos.py:1811-1819`, `test_intervalo_pre_assinalado.py:1170-1195`, `motor_calculo_v2.py:2826-2827,2871-2901`.
-- A chamada direta abrange 15–16/11 com o motor do primeiro vínculo. A escolha já feita do dia controla a seleção do DNA e da geradora. Os limites da chamada admitem os dois dias. `test_intervalo_pre_assinalado.py:971-985,1190-1191`, `motor_calculo_v2.py:2065-2088,2926-2929`, `escala/models.py:1234-1243,1264-1280`.
-
-A correção estrita é transportar, separadamente das recusas por colisão, as datas silenciadas pela L-084 que tentavam reivindicar minuto publicado por uma ata aceita. O leitor `_periodos_pelo_marco` deve respeitar essa resposta existente. Isso preserva o controle de ata aceita prevalecendo sobre a geometria, inclusive com mapa vazio, e conserva a asserção de `atas_recusadas` vazio. `turnos.py:1711-1714,1811-1844`, `motor_calculo_v2.py:592,672-677`, `test_intervalo_pre_assinalado.py:987-1054,1193-1206`. [nao verificado]
-
-O RED é o próprio c65 em `test_intervalo_pre_assinalado.py:1193`; os 240 minutos esperados decorrem do par fechado de quatro horas sem pausa batida, com duração declarada e desconto/indenização zerados. `motor_calculo_v2.py:2174-2186,2211-2221,3344-3351`.
-
-A execução da proposta permanece [nao verificado].
-
-_4301 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4302 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
