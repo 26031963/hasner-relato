@@ -1,7 +1,176 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 20:35** · publicado em **18/12/2026 20:35** (UTC-3)
+> Ultima resposta processada: **18/12/2026 20:36** · publicado em **18/12/2026 20:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 20:36 · sessao 140995dd9db4 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: bloqueia 2 | proximo: limitar o alcance de B4 e reproduzir a regressão diagnóstica de B3 | onde: app/ponto/management/commands/marcar_abandono_provisorio.py:56
+
+## B4 — Abandono provisório
+
+### 1. Quais faltas passam a nascer e quando?
+
+O comando exige simultaneamente:
+
+- Entrada de turno aberto ocorrida há **pelo menos 72 horas**.
+- Diferença de **pelo menos quatro dias** entre hoje e o dia de referência.
+- Lançamento dos dias seguintes à referência até ontem, inclusive.
+
+A F3 altera a referência para `data_turno`. As duas condições temporais continuam existindo. `app/ponto/management/commands/marcar_abandono_provisorio.py:46-81`.
+
+No cenário R5, a entrada física é em 20/10 às 00h50 e pertence ao turno de 19/10.
+
+| Execução | BASE | F3 |
+|---|---|---|
+| 23/10, 00h49 | Nenhuma | Nenhuma |
+| 23/10, 00h50 | Nenhuma | 20, 21 e 22/10 |
+| 24/10, 00h00 | 21, 22 e 23/10 | 20, 21, 22 e 23/10 |
+
+Fonte: `app/ponto/tests/test_abandono_nucleo.py:83-94`, `app/ponto/management/commands/marcar_abandono_provisorio.py:49-81`, x_2 fornecido.
+
+Portanto, há duas ampliações: antecipação da elegibilidade em um dia civil e inclusão permanente de uma data adicional. Quando a entrada pertence ao próprio dia civil, os resultados permanecem iguais. `app/ponto/turnos.py:293-317`, `app/ponto/tests/test_abandono_nucleo.py:96-105`.
+
+Com corte 21, a falta adicional de 20/10 pertence à competência 10. A BASE começaria seus lançamentos na competência 11. A entrada física também pertence à competência 10. `app/ponto/janelas.py:22-45`.
+
+### 2. Alcança FechamentoMensal, DiaPago e TXT?
+
+**Pode alcançar o gravado do fechamento e de DiaPago. A diferença monetária causada pela falta provisória está [nao verificado].**
+
+O caminho de escrita é:
+
+| Etapa | Comportamento |
+|---|---|
+| `garantir_ausencia` | A porta admite o lançamento em exportada e grava a ausência. `app/ponto/services/ausencia.py:421-444,666,714-723` |
+| `post_save` | Dispara o julgamento da célula. `app/ponto/signals.py:97-113,180-183` |
+| Cartório | A proteção de competência fechada depende de vínculo e das condições específicas de batida sem par. Uma célula vigente sem essas condições pode seguir para lavra. `app/ponto/services/cartorio.py:1287-1304,1648-1657` |
+| `carimbar` | Grava `CelulaDia.ausencia`. Quando ata ou veredito mudam, agenda o recálculo mensal. `app/ponto/portas/celula.py:1500,1557-1577,1817-1840` |
+| Recálculo | Executa `recalcular_fechamento_mes` após o commit, na competência do fato. `app/ponto/services/fechamento.py:2245-2288` |
+
+A falta nasce em `aguardando_decisao`. A folha considera ausências aprovadas, enquanto a cobrança considera também as abertas. O nascimento da falta pode suspender cobranças, mas não acrescenta diretamente minutos de desconto. `app/ponto/services/ausencia.py:1044-1063`, `app/ponto/turnos.py:2599-2609`.
+
+A guarda financeira efetiva depende da competência:
+
+- **09/2026 exportada:** `GUARDA_COMPETENCIA` barra o recálculo antes da escrita mensal e de DiaPago. `app/ponto/services/fechamento.py:39-54,854-857,1106-1131,1932-1944`.
+- **Demais competências exportadas:** o recálculo pode atualizar `FechamentoMensal`, substituir linhas de `DiaPago` e publicar Pauta DP quando houver diferença. `app/ponto/services/fechamento.py:1397-1448,1461-1462,1559-1560`, `app/ponto/services/dia_pago.py:394-395`.
+- **TXT entregue:** conserva conteúdo e hash. A gravação de uma nova versão ocorre na porta de exportação. `app/folha/models.py:174-188`, `app/folha/views.py:260-281`.
+
+**A BASE já podia alcançar competências exportadas.** A porta de ausência registra expressamente que o comando já possuía dispensa da antiga recusa. O que a F3 amplia é o conjunto de dias alcançados e o momento do lançamento. `app/ponto/services/ausencia.py:421-444`, `app/ponto/management/commands/marcar_abandono_provisorio.py:53-81`, x_2.
+
+Exportação efetiva da competência 10 no cenário R5, diferenças monetárias e alteração de projeções em produção [nao verificado].
+
+### 3. Quem executa em produção?
+
+**Comando de RH executado sob ordem**, conforme a classificação oficial `FORA_DE_PIPELINE`. `app/config/crons.py:825,1520`.
+
+O comando exige `--apply` para efetivar as escritas. `app/ponto/management/commands/marcar_abandono_provisorio.py:18-20,93-99`.
+
+Identidade do executor, frequência efetiva e eventual disparo externo em produção [nao verificado].
+
+### 4. O que dizem as leis vivas?
+
+| Lei ou corte | Resposta |
+|---|---|
+| L-085 | A jornada pertence ao dia de início. Fundamenta contar pelo dia julgado. `app/docs/LEIS.md:119` |
+| LEIS-AGRUPA-87-0612-1900, item 7 | Quando parou no meio, os dois lados usam o dia do turno. `app/docs/CORTES.md:690` |
+| L-073 | Exige respeito ao instante do corte temporal. Não especifica 72 horas ou quatro dias de abandono. `app/docs/LEIS.md:102` |
+| L-092, L-052 e L-113 | A L-113 altera as proteções anteriores. Fora da guarda temporária, admite recálculo de exportada, preservado o TXT anterior. `app/docs/LEIS.md:95,127,160-161` |
+| ESPELHO-ONLINE-0312-1810 | Determina atualização da folha online e comunicação das diferenças ao DP, sem TXT automático de reposição. `app/docs/CORTES.md:688` |
+| PRINCÍPIO 7b e PARADA 2 | Bloqueiam ampliação de alcance sobre exportada e exigem aval para tocar seu gravado. `CLAUDE.md:162-167,189-197` |
+
+**DECIDIDO PELA LEI L-085, L-113 e seção 7b:** contar pelo dia do juiz, respeitar os cortes temporais existentes e preservar o alcance anteriormente autorizado sobre competências exportadas.
+
+Os limiares específicos de 72 horas e quatro dias estão no comando. Lei específica que autorize ampliá-los sobre exportadas [nao verificado]. `app/ponto/management/commands/marcar_abandono_provisorio.py:49-61`.
+
+### 5. Menor mudança e RED
+
+Manter a contagem e a geração de faltas pelo `data_turno`. Antes de `garantir_ausencia`, aplicar um filtro exclusivamente aos lançamentos adicionais em relação à BASE.
+
+O predicado de alcance anterior é:
+
+```python
+alcancado_antes = (hoje - civil).days >= 4 and dia > civil
+```
+
+Para cada dia adicional, consultar `competencia_do_fato` e o juiz existente `competencia_entregue`. Se estiver entregue, pular o lançamento. A referência civil serve ao cotejo com o alcance da BASE. `app/ponto/management/commands/marcar_abandono_provisorio.py:49-81`, `app/ponto/services/fechamento.py:1991-1994`, `app/folha/export.py:668-707`.
+
+A decisão deve compartilhar a trava de entrega utilizada na escrita da ausência. O encaixe com a ordem das travas do comando está [nao verificado]. `app/folha/export.py:599-619`, `app/ponto/services/ausencia.py:75-85`.
+
+**RED proposto:** repetir R5 com corte 21 e TXT vigente na competência 10.
+
+| Execução | Esperado |
+|---|---|
+| Aos 71h59 | Nenhuma falta |
+| Aos 72h | 21 e 22/10 |
+| Em 24/10 | 21, 22 e 23/10 |
+
+Segundo controle, com competência 11 também exportada: aos 72h nenhuma falta. Em 24/10, as três faltas já alcançadas pela BASE.
+
+O R5 original, em competência aberta, deve conservar 20, 21 e 22/10. `app/ponto/tests/test_abandono_nucleo.py:83-105`, `app/folha/models.py:174-188`.
+
+Execução dos REDs propostos [nao verificado].
+
+## B3 — `_completude`
+
+### 6. Preexistência, regressão e classificação
+
+**O pareamento com marcos fixos de `d0` já existia na BASE**, conforme x_2. O juiz histórico recebe adicionalmente marcos por dia, papéis da ata e segmentação por vínculo. `app/ponto/management/commands/reconciliar_fantasmas.py:82-108`, `app/ponto/turnos.py:1898-1961`.
+
+O contraexemplo original do x_1 demonstra um defeito preexistente. Com `d0` terça-feira e atribuição local equivocada à segunda-feira, a condição `t.data_turno == d0` excluía aquele turno nas duas versões. `app/ponto/management/commands/reconciliar_fantasmas.py:107-110`.
+
+**Existe, entretanto, um contraexemplo estático de piora introduzida pela F3.**
+
+| Dia | Escala | Intervalo |
+|---|---|---|
+| Segunda | 23h–07h | 03h–04h |
+| Terça | 13h–22h | 17h–18h |
+| Quarta | 04h–10h30 | 07h–08h |
+
+Batidas: E23h segunda, S07h terça, E00h50 quarta, S10h30 quarta.
+
+Ao consultar `_completude` da segunda, o pareador local usa seus marcos fixos. Atribui o segundo par à terça, pois a saída cabe no limite de 11h daquele turno. O histórico atribui à quarta porque a escala de terça não cruza a meia-noite. `app/ponto/turnos.py:73-89,223-238,293-317,1283-1290`.
+
+- **BASE:** `_eh_abertura` consulta quarta-feira. As distâncias da entrada aos marcos de abertura e volta são 190 e 430 minutos. Reconhece nova abertura.
+- **F3:** consulta a terça-feira indevidamente julgada. As distâncias são 710 e 410 minutos. A abertura deixa de ser reconhecida.
+- **Resultado:** a completude de segunda absorve S10h30 e passa de `ok` para incompleta por morfologia, com desvio de 210 minutos do fim previsto.
+
+`app/escala/utils.py:174-205`, `app/ponto/management/commands/reconciliar_fantasmas.py:44,98-132`.
+
+Reprodução independente desse cenário pela porta e ocorrência na frota [nao verificado].
+
+**O efeito é diagnóstico.** A decisão de reconciliar usa núcleo e premissa separadamente. O diagnóstico pode mudar a saída do cron e o texto persistido na ocorrência e na auditoria do `--apply`. `app/ponto/management/commands/reconciliar_fantasmas.py:186-195,228-305`, `app/config/crons.py:427`.
+
+**Parecer pelo PRINCÍPIO 7b:** o defeito preexistente isolado seria elegível à fila. B3 permanece bloqueante pela dúvida concreta de regressão introduzida e pelo contrato de autoridade da própria obra. O RED precisa percorrer a porta real do reconciliador. `CLAUDE.md:162-170`, `app/docs/BACKLOG.md:1925`.
+
+A confirmação em produção, a execução dos testes e a identidade criptográfica da cópia estão [nao verificado]. [nao verificado]
+
+## 18/12 20:35 · sessao e4cc8d49e996 · PISTA-PESO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: separar o pouso dos servidores do pouso do cliente | onde: bin/suite.sh:815
+
+**A. Conferência**
+
+- Confirmados o teto 8, as duas vagas fixas, a varredura integral de `runs` e o custo de dois processos por entrada rodando ou terminada e um por entrada na fila. `bin/suite.sh:201-204,514-547`, `x_4_servidor.sh:34-40`, `x_5_roda.sh:25-35`.
+- As correções do peso padrão, dos cinco pontos de simulação do ping e dos selos pétreos procedem. `bin/suite.sh:665`, `bin/codex_pergunta.sh:345-358`, `x_2_texto_da_sessao.md:7-8,19`.
+
+**B. Escopo**
+
+Os dois avais cobrem admissão, retenção, versionamento e painéis. A FIFO estrita cabe na condição literal de admissão. `x_7_os_dois_avais.txt:1-2`, `x_3_brief.md:20-24`. A entrega dos painéis continua pendente [nao verificado].
+
+**C. Dois bloqueios**
+
+1. **Pouso circular.** O cliente candidato recusa servidores antigos e pistas fechadas. O brief só reabre as pistas depois do deploy do cliente. Porém, o pouso exige certificação prévia pelo cliente da própria cópia, sem VM. A sequência é inexequível. Pousar os servidores primeiro, instalá-los, reabrir e então certificar o cliente candidato. `x_3_brief.md:23,27`, `bin/suite.sh:401-410,815-819`, `CLAUDE.md:171-174`, `app/docs/PROMPTS.md:3453`.
+2. **Falha no fechamento.** Se o primeiro rename falhar, o servidor anterior continua aceitando pedidos, contrariando o caso que exige pista fechada. Distinguir falha anterior e posterior ao fechamento efetivo. `x_3_brief.md:23,52`, `x_4_servidor.sh:11-27`.
+
+A cláusula pétrea e o contrato do cancela conferem com o brief atualizado. `CLAUDE.md:293-307`, `app/docs/RELATO-ARQUIVO.md:45752`.
+
+**D. Pronto**
+
+Verificável pelo selo de admissão e seus mutantes, certificação real, hashes das duas instalações, teste de painel com timeout e quatro medidas por pista durante 2 h antes e depois. `x_3_brief.md:64-65`, `x_1_aval.txt:1`. [nao verificado]
+
+Carga, CPU, memória, swap, tempos de 32/13 s, falso zero, 5566 entradas, 1,7 GB e tamanhos/identidade dos scripts [nao verificado]. Essas medidas não alteram os bloqueios identificados pelo código.
+
+perguntas de lei: 0
 
 ## 18/12 20:35 · sessao 2fd82f38aad2 · PISTA-PESO · verificador · origem=Code
 
@@ -1191,66 +1360,4 @@ O censo final permanece [nao verificado]. É condição de conclusão da obra.
 
 perguntas de lei: 0
 
-## 18/12 20:16 · sessao f9ff67052374 · PISTA-PESO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir a drenagem dos pedidos e esperas antigos | onde: x_3_brief.md:23
-
-**A. Conferência**
-
-- Os 2632 e 3461 bytes conferem com os textos de x_4 e x_5. A igualdade entre as duas instalações, o `diff` e a origem dos quatro arquivos ficam [nao verificado].
-- O estado percorre todo `runs`, com duas chamadas externas por entrada terminada ou rodando e uma por entrada na fila. A retenção está autorizada. `x_4_servidor.sh:34-40`.
-- Há uma imprecisão restante. A roda pode interromper a varredura no primeiro antecessor vivo e depois esperar exclusivamente pelas travas. `x_5_roda.sh:13-35`, `x_3_brief.md:24`.
-- Os cinco sítios de simulação e a classificação dos quatro selos conferem. A segunda volta pelo Codex é permitida pelo wrapper atual. `bin/tests/test_suite_rota_pista.sh:59,477`, `bin/tests/test_acorda.sh:386`, `bin/tests/test_suite_pista_c16.sh:89,365`, `bin/tests/test_suite_pouso_na_pista.sh:133`, `bin/codex_pergunta.sh:345-359`.
-- A PETREA consta pousada em `da8da484c`. A indicação de `4ea9994d6` como commit do pouso diverge do registro, sem alterar a decisão sobre a segunda volta. `app/docs/RELATO.md:5111`, `x_2_texto_da_sessao.md:17`.
-
-**B. Escopo**
-
-A admissão por peso, FIFO estrita, retenção, versionamento e entrega separada dos painéis cabem nos dois avais. O contrato do cancela também está contemplado. `x_7_os_dois_avais.txt:1-2`, `app/docs/RELATO-ARQUIVO.md:45752`.
-
-**Bloqueante técnico:** um `pede` antigo pode estar antes do `mkdir` durante a drenagem e lançar o executor novo depois da troca, sem peso gravado. Uma `espera` antiga também pode ficar bloqueada indefinidamente se a retenção mover sua pasta durante o `sleep`. A decisão 4 precisa contemplar ambas as chamadas antigas. `x_4_servidor.sh:11-33`, `x_3_brief.md:23-24`.
-
-**C. Lei**
-
-A cura dessa corrida é exigida pela LEI-AKITA 6. A decisão técnica cabe à sessão. O rito pétreo permanece obrigatório. `CLAUDE.md:24-25,293-307`, `.claude/skills/paradas-e-avais/SKILL.md:40-45`.
-
-**D. Pronto**
-
-Verificável pelos REDs, mutantes, prova de admissão concorrente, troca drenada, reversão, versão instalada e pelas quatro medidas por pista, 2 h antes e 2 h depois, registradas no RELATO. `x_3_brief.md:30,34-57`, `x_8_contrato_e_corte.txt:4`.
-
-Os 5566 registros, 1,7 GB, dez núcleos, carga, memória, ociosidade, tempos de estado e falha do NOC ficam [nao verificado]. Nenhum altera a autorização da retenção, pois a varredura integral está comprovada. `x_4_servidor.sh:34-40`.
-
-Os 24 REDs anexos e as medições completas ficam [nao verificado].
-
-perguntas de lei: 0
-
-## 18/12 20:15 · sessao 8f630cefe867 · PISTA-PESO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: fechar a janela da troca drenada | onde: x_3_brief.md:23
-
-**A. Conferência**
-
-- Confere o diagnóstico estrutural. Há duas vagas fixas, teto individual de 8, varredura integral de `runs` e custo de dois processos por entrada terminada ou em voo, um por entrada na fila. As correções de x_2 procedem. `x_4_servidor.sh:34-40`, `x_5_roda.sh:11-35`, `bin/suite.sh:201-204,514-547`.
-- As cinco simulações do ping antigo e o mutante conferem. `bin/tests/test_suite_pista_c16.sh:89,365`, `bin/tests/test_suite_pouso_na_pista.sh:133`, `bin/tests/test_suite_rota_pista.sh:59,477`, `bin/tests/test_acorda.sh:386`.
-- Núcleos efetivos, carga, memória, fila de CPU, tempos, falso zero do NOC, 5.566 entradas, 1,7 GB, tamanhos e identidade dos scripts [nao verificado]. Isso não invalida o diagnóstico estrutural.
-
-**B. Escopo**
-
-Os três itens do aval e a retenção permanecem contemplados. FIFO estrita é decisão técnica compatível com o aval. `x_7_os_dois_avais.txt:1-2`, `.claude/skills/paradas-e-avais/SKILL.md:40-46`.
-
-Restam duas falhas no desenho:
-
-1. Um `pede` antigo iniciado antes do rename pode criar sua pasta depois da conferência de drenagem. Na reversão, o servidor anterior também ignora `fechada`. A troca precisa cobrir pedidos antigos ainda em andamento. `x_3_brief.md:23`, `x_4_servidor.sh:11-27`.
-2. A reserva do ID precisa consultar também `runs_antigos`. O formato sem ano permite colisão com recibo arquivado. `x_3_brief.md:24,29`, `x_4_servidor.sh:24-25`.
-
-**C. Lei**
-
-- A afirmação de que o wrapper recusaria os dois selos fechados está superada. O código atual permite sua construção pelo Codex, mediante rito pétreo. x_2 item 16 resolve a espera. `bin/codex_pergunta.sh:338-358,416`, `CLAUDE.md:293-305`.
-- O contrato do cancela confere. O contrato e o corte novos foram fornecidos em x_8, cuja presença na árvore viva permanece [nao verificado]. `app/docs/RELATO-ARQUIVO.md:45752`, `app/docs/PISTA.md:174-180`.
-
-**D. Pronto**
-
-Verificável pelo selo de admissão, REDs e mutantes, bateria completa com os selos fechados ajustados, teste de timeout independente dos painéis, comparação dos hashes instalados e quatro medidas por pista nas duas janelas de 2 h. Resultados e os 24 casos do anexo mencionado [nao verificado]. `x_1_aval.txt:1`, `x_3_brief.md:56-58`, `CLAUDE.md:22-23,172-174,301-305`. [nao verificado]
-
-perguntas de lei: 0
-
-_4512 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4514 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
