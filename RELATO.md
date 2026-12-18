@@ -10195,6 +10195,12 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 11:57 DECISAO TECNICA O317 f3 (PARADA 5): entram nos ARQUIVOS corrigir_escala_retroativa.py e ponto/signals.py, porque o PRONTO do aval e todos os caminhos; a foto dos insumos se limita a janela da competencia e o custo por lavra se mede
 - 11:57 colhido INTERVALO-PERGUNTA-A-L084-1812-1145 r.rc (11:56 rc=0): conferencia VERDE gravada em confere.rc; construtor c69 aberto pela cadeia na vaga 1
 - 11:57 PUXA ESMERIL-DA-FABRICA -> SELOS-LENTOS-CENSO-300: a bateria dos selos retomada em volta_e4b
+- 12:03 colhido O156 diff_e1/r.rc (12:02 rc=0): 1917 cartoes main x juncao, 0 divergencias, 0 erros, 108 com a linha de folga incluida (comp 09: 72, comp 11: 36)
+- 12:03 colhido O156 pdf_e2/r.rc (12:02 rc=1): erro do meu script (amostra por DiaPago.horas_folga_trabalhada na comp 11 veio vazia); refeito em pdf_e3 com dois cartoes da comp 11 que tem a linha
+- 12:03 PUXADA O317 -> vaga 2: construtor f3 aberto sobre 0e568a550
+- 12:03 O317 recorte_f2 candidata 12:01: 942 testes, 37 vermelhos: maioria afirma o argumento retirado; 2 travas vivas (fechamento.py:678 sem vigentes, 2o on_commit em registrar_batida); grupo com suspeita de lavra perdida vai a f3 para provar pela porta real
+- 12:08 colhido O317 recorte_f2/r.rc (12:03 rc=1): candidata 942 testes, 37 vermelhos ja no x_7 da f3; RED sem a cura 34 vermelhos em 92, copia igual no fim
+- 12:08 PUXA ESMERIL-DA-FABRICA -> SELOS-LENTOS-CENSO-300: volta_e4b com 31 de 86 selos rodados e nenhum vermelho
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
