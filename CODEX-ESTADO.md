@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 19:08** · publicado em **18/12/2026 19:08** (UTC-3)
+> Ultima resposta processada: **18/12/2026 19:10** · publicado em **18/12/2026 19:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 19:10 · sessao 456863e62358 · APP-MENSAGENS-MSG-0 · construtor · origem=Code
+
+Cura da fixture entregue em [test_envio_justificativa_unico.py](ponto/tests/test_envio_justificativa_unico.py:111).
+
+- Confirmada a causa comum de E6, E7 e R9.
+- Cadastro de escala centralizado.
+- 60 asserções preservadas, verificadas por AST.
+
+A cadeia e o censo estão em [r.md](r.md:1).
+
+O mutante reconstruído passou em `git apply --check`. O patch original da c3 e o resultado dos testes Django permanecem [nao verificado]. [nao verificado]
+
+## 18/12 19:09 · sessao 753db3936228 · - · - · origem=Ronald (tmux)
+
+- **Fonte** — proposta `bin/pista.sh`, nome já registrado em `app/docs/BACKLOG.md:2663`. O caminho é decisão técnica de encaixe, conforme `.claude/skills/paradas-e-avais/SKILL.md:40-42`.
+- **Versão** — acrescentar `versao=<sha256-do-servidor>` ao `ping`, imediatamente antes da data/hora. `bin/suite.sh:501-504` tolera campos intermediários e exige a data/hora no final. `estado` rejeita linhas extras (`bin/suite.sh:506-512`).
+- **Conferência** — comparar o campo dos dois `ping` com `git show <revisão-implantada>:bin/pista.sh | sha256sum`. Reusar a consulta existente. A rota pode parar na primeira pista disponível (`bin/suite.sh:594-605`), portanto sua execução isolada não comprova as duas instalações. O certificador mantém suas três provas previstas em `.claude/skills/suite-e-pistas/SKILL.md:46`. Instalação remota atual [nao verificado].
+
+**Casos antes do código**, derivados do aval `x_3_aval.txt:1` e de `CLAUDE.md:39-45`:
+
+- 8 sozinho em 10 → admite.
+- 8 em voo + 8 → aguarda.
+- 8 em voo + 2 → elegível, respeitada a ordem.
+- Peso maior que capacidade → recusar sem ID, pois jamais cabe. A rota existente tenta outra pista após pedido sem ID (`bin/suite.sh:637-650`).
+- Pesado à frente e leves atrás → lacuna da lei. O aval estabelece capacidade e o contrato anterior estabelece fila própria (`app/docs/BACKLOG.md:2662`). Nenhum fixa ultrapassagem ou duração. Opção A, FIFO estrita, zero ultrapassagem. Opção B, permitir ultrapassagem limitada, reservando capacidade ao pesado depois do limite acordado. O limite exige decisão.
+- Job morto sem recibo → liberar o peso mediante comprovação da extinção dos executores, registrar falha terminal pelo escritor canônico (`CLAUDE.md:26-28`). Recibo ausente ou contraditório resulta em infra 71 no cliente (`bin/suite.sh:741-743`). Mecanismo de detecção e recuperação do servidor [nao verificado].
+
+`perguntas de lei: 1` — política de ultrapassagem e prazo máximo antes de reservar capacidade ao pesado. A recuperação de morte é decisão técnica, preservado o contrato de falha.
+
+A mudança segue o contrato de instrumento (`app/docs/PISTA.md:174-180`) e exige primeiro efeito medido no RELATO (`.claude/skills/raias-e-pouso/SKILL.md:67-72`), inclusive a medição de duas horas antes e depois do aval.
 
 ## 18/12 19:08 · sessao f7e71914b5e1 · - · - · origem=Ronald (tmux)
 
@@ -2523,147 +2554,4 @@ def main():
 
 [truncado em 20000 de 23535 caracteres]
 
-## 18/12 18:30 · sessao 1379f56790ec · PREVISTO-ZERADO-SEM-GUARDA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar REDs e mutantes | onde: app/ponto/tests/test_previsto_zerado_sem_guarda.py:128
-
-**C13 construída na cópia**, sobre o HEAD `f5abf8fe83a6fbbd1a098621a601764ea54f5dbd`. Diff de 24 arquivos, com 772 inserções e 83 remoções.
-
-- 69 testes sem banco executados com sucesso. [nao verificado]
-- Validação sintática dos 24 arquivos e `git diff --check` concluídas.
-- Suíte PostgreSQL, execução dos REDs concorrentes, mutantes e hash da 09 em produção [nao verificado]. [nao verificado]
-
-### 1. Ordem das travas — tabela da seção 3 refeita
-
-E = Empresa. C = Colaborador.
-
-| Chamador | Ordem construída | Arquivo e função |
-|---|---|---|
-| Justificativa individual e lote | E → C → Chamados → Justificativa | `app/ponto/services/justificativa.py:155` |
-| Materialização de saída e Resolver | E → C → demais donos | `app/ponto/services/veredito_celula.py:259` |
-| Ausência e INSS | E → C → Ausência | `app/ponto/services/ausencia.py:75` |
-| Regularização de retorno | E → C → Justificativa | `app/ponto/services/regularizacao.py:89` — `regularizar_turno_orfao` |
-| Férias, serviços diretos | E → C → Agendamento/Período | `app/ferias/services.py:700` |
-| Edição administrativa de férias | E → C → Agendamento/Período | `app/ferias/views.py:537` — `editar_datas_admin` |
-| Avaliação de solicitação | E → C → Solicitação | `app/ferias/views.py:805` — `avaliar_solicitacao` |
-| Validação inline | E → C → plantio | `app/chamados/views_cobrar.py:218` — `validar_inline` |
-| Fio | E → C → plantio, inclusive irmã `declara_falta` | `app/chamados/services/fio.py:876` — `processar_post_fio` |
-| Validação em lote e direta | E → C → plantio | `app/chamados/services/validacao.py:761` e `:1205` |
-| Materialização da disputa | E → C → demais donos do plantio | `app/chamados/services/materializacao.py:2498` — `materializar_perguntas_validadas_da_disputa` |
-| Comando de validação classe A | E → C → plantio | `app/chamados/management/commands/validar_classe_a.py:125` — `handle` |
-| Vínculo direto | E → C → veredito relido → escrita | `app/colaboradores/services/vinculo.py:208` — `executar_vinculo` |
-| Wizard/Limbo | E do conjunto → C do conjunto → template | `app/escala/services/cadastro_tipo.py:158` — `salvar_tipo` |
-| Callback da frota | Novo atomic → E → C | `app/ponto/portas/celula.py:128` |
-| Escala automática | E → C → cálculo do início → template | `app/escala/services/escala_auto_executor.py:101` — `aplicar_no_vinculo` |
-| Propagação de feriado | E → C → Posto | `app/colaboradores/services/feriado_do_posto.py:369` |
-| Retratação de feriado | E → C → Posto → Chamado | `app/colaboradores/services/feriado_do_posto.py:349` — `aplicar_marca` |
-| Alteração de posto e município | E → C → Posto | `app/colaboradores/services/estrutura.py:52` — `_travar_posto_e_donos`, `atualizar_posto`, `definir_municipio_posto` |
-| Plano de Folgas | E e C confirmados → vínculo | `app/escala/views_plano_folgas.py:120` — `_travar_correcao` |
-| Edição de FK e transferência | E origem/destino → C → Posto relido | `app/colaboradores/views.py:1518` — `transferir_posto` |
-| Empresa/Admin | E | `app/colaboradores/services/estrutura.py:19` |
-| Aprovação/reabertura mensal | E → C → mensal | `app/ponto/services/fechamento.py:1644`, `:1681`, `:1848` |
-| POST TXT | E → C da aprovação automática | `app/folha/views.py:135`, `:223` |
-| Comando TXT | E → registro TXT | `app/folha/management/commands/regerar_txt_dominio.py:67` |
-
-A ordem acima foi conferida pelo código. Execução concorrente do grafo completo [nao verificado].
-
-### 2. Demais funções modificadas
-
-| Arquivo::função | Cura |
-|---|---|
-| `app/colaboradores/services/vinculo.py:88` — `julgar_vinculo` | Recebe o dia da borda para o novo julgamento sob trava. |
-| `app/colaboradores/services/vinculo.py:986` — `reavaliar_pela_troca_de_municipio` | Opera com os donos confirmados pela estrutura. |
-| `app/colaboradores/services/estrutura.py:69` — `_evento_do_municipio` | Encaminha o conjunto confirmado. |
-| `app/escala/services/cadastro_tipo.py:343`, `:375` — `_propagar_regeneracao_template`, `_propagar_futuras_template` | Limitam a propagação aos vínculos confirmados. |
-| `app/escala/views.py:645` — `aplicar_folga_calendario` | Limita a aplicação aos donos confirmados. |
-| `app/ponto/portas/celula.py:127` — `invalidar_mensal_da_frota` | Aquisição condicionada à escrita. |
-| `app/ponto/services/fechamento.py:2110` — `invalidar_fechamento` | A delegação da sonda também pode executar em READ ONLY. |
-| `app/chamados/services/competencia_trancada.py:334` — `disparar_no_ato` | Processo externo registrado em `on_commit`. Ramo pequeno executado no ato em `:310`. |
-
-### 3. RED-CERTO e mutantes
-
-Os números abaixo são linhas de `app/ponto/tests/test_previsto_zerado_sem_guarda.py`, salvo indicação expressa. Motivos esperados dos REDs e execução dos mutantes [nao verificado].
-
-| Item | RED | Mutante e motivo da falha |
-|---|---|---|
-| 1 — Chamados | `:914`, `:924`, `:939`, `:948`, `:964`, `:976` | Restaurar C antes de E em cada porta. A validação ou a materialização chega à aquisição de Empresa com C registrado, ou deixa de demonstrar a espera exigida. |
-| 1 — Férias | `:1074`, `:1092` | Retirar a aquisição da borda administrativa. Agendamento ou Solicitação aparece travado antes da Empresa. |
-| 1 — Regularização | `:1111` | Recolocar a trava após a Justificativa. O primeiro escritor antecede E. |
-| 1 — Posto e feriado | `:589`, `:592`, `:595` | Restaurar Posto antes de E/C. A espera ocorre em ordem incorreta ou deixa de ocorrer. |
-| 1/2 — Escala automática | `:556`, `:559` | Calcular o início e derivar o template antes da aquisição. Com a mudança de corte na frente, o início resulta em 21/11 em vez de 25/10. |
-| 2 — Transferência | `:491` | Consumir a Empresa antiga do Posto de destino. A FK persistida diverge da Empresa relida. |
-| 2 — Vínculo | `:514` | Consumir o veredito anterior à espera. A vigência que passou a estar abaixo do piso seria escrita. | [nao verificado]
-| 2 — Wizard/calendário | `:751`, `:758` | Retirar os filtros do conjunto confirmado. Um vínculo de PK inferior, que entrou depois da confirmação, passa a ser alcançado. |
-| 3 — Sonda | `:258` | Restaurar a aquisição incondicional na frota ou no derivado. A transação READ ONLY recusa o bloqueio ou a contagem resulta incorreta. |
-| 4 — Tranca | `:1454` | Executar `iniciar_processo()` imediatamente. `Popen` ocorre antes do commit ou durante o ato revertido. | [nao verificado]
-| 5 — Teste sem banco | `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:332` | Retirar `travar_colaboradores_do_evento` do módulo simulado. Falha pelo import ausente, antes das asserções originais. |
-
-**Falsos verdes da c12 enfrentados**
-
-- Callback com fatos em 22/09 e 15/10, nas duas precedências, exigindo invalidação efetiva, encerramento e trilha. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:849`, `:855`, `:862`.
-- Reentrega exige novo registro vigente, autoria, `reexportacao`, trilha `export_txt` e preservação integral do mensal. Mutante de retorno antecipado com HTTP 200 deve cair. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:1510`.
-- Plano cruza transferência nas duas precedências e confere a lavra persistida. Mutante que restaura a aquisição pela FK antiga deve cair. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:1398`, `:1401`.
-- Primeiro ato com `statement_timeout` conferido, segundo backend com limite próprio e encerramento da thread antes do teardown. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:128`.
-
-### 4. Compatibilidade e consumidores
-
-A execução sem banco encontrou módulos simulados que precisavam conhecer a nova aquisição. Foram ajustados preservando as asserções existentes.
-
-| Teste executado | Referência | [nao verificado]
-|---|---|
-| Razão da sobra | `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:96` |
-| Cadastro futuro | `app/ponto/tests/test_cadastro_futuro_sem_banco.py:393` |
-| Fio K6 | `app/chamados/tests/test_fio_k6_sem_banco.py:29` |
-| Saída noturna | `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:136` |
-
-Também foi adaptado o teste preexistente de competência grande para conferir o disparo pós-commit. `app/chamados/tests/test_competencia_trancada.py:85`. Execução com banco [nao verificado].
-
-**Quem mais lê o que mudou**
-
-- Wizard e Limbo consomem `salvar_tipo`. `app/escala/views_wizard.py:108`, `app/chamados/services/limbo_folgas.py:92`.
-- Regularização de retorno tem consumidores HTML e API. `app/ponto/views.py:3523`, `app/api/views.py:2878`, `app/api/views_core.py:1164`.
-- A sonda READ ONLY consome `invalidar_mensal_da_frota`. `app/scripts/medir_custo_frota_razao.py:44`, `:55`.
-- Prontidão, projeções vencidas, ausência sem fim, retrato e REGEN consomem os carimbos protegidos. `app/folha/export.py:1221`, `app/ponto/services/fechamento.py:2151`, `app/ponto/services/ausencia.py:177`, `app/folha/retrato_folha.py:1480`, `app/ponto/portas/regen_exportada.py:158`.
-
-### 5. PRONTO
-
-A edição real do vínculo tem prova preparada de preservação da linha inteira e do hash da 09, com alteração efetiva do vínculo e invalidação da competência livre. Mutante: remover o veto de `invalidar_previsto`. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:230`, `app/ponto/services/fechamento.py:2071`.
-
-**Certificação do PRONTO pendente do Code e do opus verificador.** PostgreSQL, REDs concorrentes, mutantes e hash real da 09 [nao verificado].
-
-**LEI-AKITA** — Single Writer Principle (escritor único), Policy Enforcement Point (porta do pai) e Clock Injection (hoje da borda). `app/docs/GLOSSARIO.md:12`, `:20`, `:33`.
-
-## 18/12 18:29 · sessao 9d4ff0bf67e2 · REGISTRO-LIMPO-1812-1825 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: ajustar o arquivo e comprovar as 26 baixas pela L-118 | onde: app/docs/LEIS.md:141
-
-**A. Conferência**
-
-- Os números 592, 178, 110, 33, 229, 74 e 42 coincidem com x_3. A recontagem original permanece [nao verificado]. A soma dos quatro baldes fecha em 363.
-- Confirmados na cópia os 242 pendentes, sendo 108 de tela, 123 de portas e 11 de feriado/prazo. `app/core/juizes.py:387,494,770,1073`.
-- A tabela histórica contém 278. A diferença de 36 confere. Os 105 válidos, 26 superados e 111 inconclusivos permanecem classificações do laudo [nao verificado]. `app/docs/BACKLOG.md:2978`.
-
-**B. Escopo**
-
-- A interpretação sobre o construtor da O31 cabe no aval. A baixa foi expressamente autorizada no terceiro pedaço, sujeita à L-118. A proibição de construtores das dívidas continua valendo. `app/docs/LEIS.md:141`.
-- A peneira deve medir pela função real, por competência, incluindo exatamente 10 colaboradores e casos com exportação errada na decisão. `CLAUDE.md:233–239`, `app/docs/CORTES.md:717`.
-- O prefixo terminal proposto funciona. `ARQUIVADA` isoladamente não é reconhecida. `bin/hook_stop_fila1.py:66,157–177`.
-
-**C. Divergências com a lei viva**
-
-- **L-109:** prefixar preservando integralmente o estado antigo viola o teto de 300 caracteres em linhas como `app/docs/BACKLOG.md:2357`. Preservar a história no RELATO resolve. `app/docs/LEIS.md:137`.
-- **L-118:** os 26 ainda carecem de comprovação individual. TELA-55, classificado como superado em x_4, está expressamente registrado como tela ainda não curada. `app/core/juizes.py:898–900`.
-- Encontrar smoke no código também é insuficiente. A condição exige clique efetivo, e o censo aceita correspondência textual de rota. `app/core/juizes.py:1065–1071`, `app/core/portas_da_tela.py:151`.
-- x_2 acerta ao conservar os pendentes sem prova de saída. Deve também registrar a pergunta no topo do RELATO quando ocorrer condição ambígua, universo vazio ou número fora da condição. `app/docs/LEIS.md:141`.
-
-**D. PRONTO verificável**
-
-- 363 marcas terminais com balde e prova, preservando a história. `bin/hook_stop_fila1.py:157–177`.
-- 229 decisões individuais medidas e registradas, respeitando o teto de 25 linhas por marco. `CLAUDE.md:233–239`, `app/docs/LEIS.md:157`.
-- 111 conclusões e 26 baixas comprovadas, saldo esperado de 216 na base atual. Conferência por arquivo e impressão, contador de saída, teste que morde e reversão. `app/core/registro_baixa.py:84–104`, `app/core/juizes.py:1516`, `app/docs/LEIS.md:141`.
-
-Impacto financeiro e medições de frota [nao verificado]. Isso impede declarar o PRONTO, conforme `app/docs/LEIS.md:141` e `CLAUDE.md:233–239`.
-
-**perguntas de lei: 0** — a L-118 resolve o procedimento e determina quando uma pergunta individual deve subir. `app/docs/LEIS.md:141`.
-
-_4466 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4468 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
