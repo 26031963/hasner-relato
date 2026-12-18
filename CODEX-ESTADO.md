@@ -1,7 +1,108 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 01:50** · publicado em **18/12/2026 01:50** (UTC-3)
+> Ultima resposta processada: **18/12/2026 01:50** · publicado em **18/12/2026 01:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 01:50 · sessao 6179e07d5495 · O122-ETAPA-2 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 9 | proximo: preservar os termos pesquisáveis restantes | onde: app/core/templatetags/hasner_filters.py:212
+
+## 1. B1 — Cura parcial
+
+A c9 recuperou as duas composições canônicas, o descritor do desenho e os horários das duas pausas. Lista, fragmento e JSON compartilham esse leitor. `app/core/templatetags/hasner_filters.py:219-242` · `app/escala/views.py:152-157` · `:284`
+
+**Ainda existem regressões contra a main.**
+
+| Contraexemplo | Resultado na c9 |
+|---|---|
+| Apelido de 12 caracteres `ABCDEFGHIJKL` | A raiz exibe `ABCDEFGHIJK…`, mas pesquisar esse texto literal falha. O leitor textual conserva os 12 caracteres originais. |
+| `sistema` | Continua visível na raiz de sistema, mas deixou de integrar o texto pesquisável. |
+| `Equipe Semanal` | A main aceitava os dois termos separados. A c9 exige uma substring contínua, embora o nome canônico contenha `Equipe · Semanal`. |
+
+Fontes: `app/escala/models.py:113` · `app/core/templatetags/hasner_filters.py:93-94` · `:227` · `app/templates/escala/_tipos_resultado.html:20` · `app/static/js/hasner-filter.js:37-39` · `app/escala/views.py:96-98` · `app/core/filtro.py:200-203`.
+
+O último contraexemplo alcança também as filhas. A mudança da busca textual para comparação contínua e sensível a acentos já estava identificada na c8. Os dois primeiros contraexemplos independem dessa diferença de semântica. `x_7_laudo_c8.md:1` · `app/static/js/hasner-filter.js:4-5` · `:39`
+
+**O legado também conserva uma perda específica de busca.** Uma raiz semanal com dia `7` e jornada contínua ainda exibe o descritor do desenho na pílula do cabeçalho. Entretanto, `rotulo_escala_texto()` retorna antecipadamente o nome cadastrado ao capturar o erro do dia, sem chegar ao desenho. A consulta `Jornada continua` pode perder essa raiz e suas pessoas nas três leituras. `app/escala/models.py:434` · `app/core/templatetags/hasner_filters.py:219-223` · `:239` · `app/templates/escala/_tipos_resultado.html:17`
+
+### Legado e 500
+
+- **Plano, fragmento e JSON:** o acesso inválido a `_WD[7]` permanece protegido. O quadro DP também utiliza um caminho que trata erros de interpretação do CSV. `app/core/templatetags/hasner_filters.py:79-82` · `:219-223` · `app/relatorios/pendencias.py:144-162`
+- **Fora do Plano:** `buscar_escalas()` ainda chama `nome_canonico_dropdown()` diretamente. Um template semanal legado com dia `7` pode provocar `IndexError` nessa rota. `app/escala/views.py:387` · `app/escala/models.py:544` · `:434` · `app/escala/urls.py:32`
+- A chamada desprotegida em `TipoEscala.__str__()` também permanece. `app/escala/models.py:937-940`
+
+A sonda fornecida registra 408 tipos, 573 colaboradores no universo e zero ocorrências cadastrais investigadas. Incidência dos demais contraexemplos na frota [nao verificado]. `x_4_sonda_c8.md:3-11`
+
+## 2. B2 — Curado quanto à L1
+
+O contador fecha para qualquer combinação de praça, posto, `q` e `so_em_uso`, considerando o universo de pessoas distintas.
+
+- Praça, posto e `q` recortam a população antes do agrupamento. `app/escala/views.py:135-161`
+- `uso` é o tamanho desses grupos e `fu.n` é sua soma. `app/escala/views.py:199-201` · `:232`
+- Todo tipo com uso positivo ausente da árvore entra no aviso, inclusive com `so_em_uso` ligado. `app/escala/views.py:236-241`
+- O contador do aviso é o comprimento da própria lista de pessoas que ele renderiza. `app/templates/escala/_tipos_resultado.html:72-76`
+
+Assim, a soma dos contadores da árvore e do aviso corresponde a `fu.n`. `fu.total` conserva o universo anterior aos filtros. `app/escala/views.py:163` · `:232`
+
+**Ressalva de apresentação:** quando `q` encontra uma pessoa de tipo inalcançável, ela aparece tanto no aviso quanto no painel automático. As duas apresentações usam a mesma pessoa e preservam os respectivos contadores. Fica em fila a duplicação visual. `app/escala/views.py:157` · `:204-208` · `:238` · `app/templates/escala/_tipos_resultado.html:75` · `:100`
+
+## 3. Censo de `rotulo_escala_texto`
+
+| Leitor localizado | Efeito do novo default |
+|---|---|
+| `app/escala/views.py:17` · `:98` | Importa e utiliza o texto expandido na busca das três leituras. |
+| `app/templates/escala/_wizard_preview.html:12` | Passa explicitamente `para_busca=False`. Conserva a descrição compacta. |
+| `app/escala/views_wizard.py:229` · `:266` | Menciona a função no docstring e renderiza o preview acima. |
+| `app/escala/tests/test_leitores_segundo_intervalo.py:229` · `:236` | Recebe o texto expandido, mas verifica somente que o retorno é verdadeiro. |
+
+**Nenhuma passagem do texto expandido para a tela foi identificada.** As fichas do Plano continuam utilizando `rotulo_escala`, e o preview mantém a opção compacta. `app/templates/escala/_tipos_resultado.html:11` · `:36` · `app/templates/escala/_wizard_preview.html:4` · `:12`
+
+## 4. MENOS-E-MAIS
+
+Atendido pelo aviso. Ele lê a árvore pronta, identifica os IDs ausentes e recupera suas pessoas do agrupamento existente. Existe uma repetição da condição de visibilidade de `so_em_uso`, necessária para distinguir os zeros suprimidos. A decisão de alcançabilidade continua concentrada na árvore, sem segunda travessia da hierarquia. `app/escala/views.py:168-184` · `:236-241` · `CLAUDE.md:175-180`
+
+## 5. RED e mutantes
+
+| RED | O que efetivamente prende |
+|---|---|
+| `test_o122_etapa2_filtro_em_tipos.py:398` | Cinco consultas nas três leituras. O m18 elimina os termos acrescentados pela c9, fazendo falhar o destaque ou o recorte de pessoas. |
+| `test_o122_etapa2_filtro_em_tipos.py:251` | Aviso, pessoa, contador individual e soma global. O m19 elimina o aviso conservando o total, provocando falha na primeira asserção de presença do aviso. |
+
+`app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:411-428` · `:259-271` · `app/core/templatetags/hasner_filters.py:235-242` · `app/escala/views.py:237-241`
+
+O recorte fornecido registra **49 testes verdes na candidata e 19 falhas sem a cura**, distribuídas em 15 do primeiro teste e quatro do segundo. Isso corresponde aos cenários esperados. `x_9_red.txt:1-21` [nao verificado]
+
+Os mutantes devem morrer pelos motivos indicados na leitura do código. Execuções individuais de m18/m19 e mensagens completas das asserções [nao verificado].
+
+Limitações dos selos:
+
+- O RED de busca usa somente raízes. Ademais, `painel=` pode produzir o destaque por si próprio quando existe pessoa no grupo. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:399-428` · `app/escala/views.py:209`
+- O RED de hierarquia cobre ausência de filtro e posto com `so_em_uso`. Praça, `q` e o caso de zero pessoas inalcançáveis ficaram sem exercício nesse selo. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:260`
+
+## Bloqueios (1)
+
+1. **B1 residual.** Preservação incompleta do texto anteriormente pesquisável, inclusive termos literalmente exibidos na raiz e o descritor do legado inválido. `app/core/templatetags/hasner_filters.py:93-94` · `:219-242` · `app/templates/escala/_tipos_resultado.html:17-20`
+
+## Fila (9)
+
+Os sete itens da c8 permanecem em fila.
+
+1. Juiz duplicado da lixeira e controles sem elegibilidade de ação. `app/escala/views.py:195-198` · `:319-334` · `app/templates/escala/_tipos_resultado.html:37-50`
+2. Comportamento sem JS do `+` e da exclusão. `app/templates/escala/_tipos_resultado.html:27` · `:50`
+3. Legenda embarcada e emojis. `app/templates/escala/_tipos_resultado.html:42-50` · `:83-88`
+4. Relógio legado no desvínculo. `app/escala/views.py:428`
+5. Leitores divergentes do CSV, correção cadastral difícil pelo wizard e leitor externo vulnerável ao dia legado. `app/escala/models.py:410-415` · `:969` · `app/templates/escala/wizard_tipo_escala.html:21` · `app/escala/views.py:387`
+6. Derivação paralela dos nomes canônicos. A c9 passou a consumir ambas as versões, cuja divergência permanece. `app/escala/models.py:449-452` · `:515-518` · `app/core/templatetags/hasner_filters.py:220-221`
+7. Opções de praça e posto sobrevivem à exclusão concorrente do último tipo que lhes fornecia pessoa. `app/escala/views.py:118-133`
+
+Dois itens adicionais:
+
+8. Trava cadastral contra hierarquia autorreferente, destinada ao cadastro conforme a redução de escopo. `app/escala/models.py:383-400` · `CLAUDE.md:168-177`
+9. Pessoa de tipo inalcançável repetida visualmente no aviso e no painel, quando a busca abre ambos. `app/templates/escala/_tipos_resultado.html:75` · `:100`
+
+---
+
+Verificação em série, somente leitura. Identidade criptográfica do HEAD, execução independente dos testes e incidência real dos contraexemplos adicionais [nao verificado]. [nao verificado]
 
 ## 18/12 01:50 · sessao efc3a0a9361a · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -2025,34 +2126,4 @@ O recorte fornecido registra 101 testes verdes e RED combinado de 7 falhas e 24 
 
 **Veredito: devolver ao construtor pelos oito bloqueios.** `CLAUDE.md:162`.
 
-## 17/12 23:56 · sessao 174a164dfa41 · MOTOR-LE-O-TURNO · construtor · origem=Code
-
-RESUMO: achado | proximo: cadeia t6 | onde: app/ponto/tests/test_contract_no_batida_date.py:401
-
-Removida exclusivamente a entrada obsoleta do contrato.
-
-**Causa:** a expressão desapareceu de `parear_turnos`. As chamadas restantes estão em `ponto/turnos.py:1221`, `:1229` e `:1253`. O índice depende da expressão AST, conforme `ponto/tests/test_contract_no_batida_date.py:121-128`.
-
-**RED:** `test_registro_por_sitio` reproduziu a falha antes da remoção e passou depois dela, usando `unittest.TestCase` em memória. Execução com Django [nao verificado]. [nao verificado]
-
-**Mutante aplicável:** restaura o registro obsoleto e derruba o mesmo teste. [nao verificado]
-
-```diff
---- a/app/ponto/tests/test_contract_no_batida_date.py
-+++ b/app/ponto/tests/test_contract_no_batida_date.py
-@@ -400,2 +400,3 @@
- P | parear_turnos._vespera | 1 | data_local(t.saida.timestamp) | Geometria, elegibilidade de marcos ou tetos internos do pareador.
-+P | parear_turnos | 1 | timezone.localdate(cur['entrada'].timestamp) | Geometria, elegibilidade de marcos ou tetos internos do pareador.
- P | papel_por_minuto_da_ata | 1 | timestamp__date__range=(ini, fim) | Carga de ata, batidas ou turnos com borda, dentro da autoridade.
-```
-
-Mensagem preparada para o commit único, cuja execução está proibida pelo brief. [nao verificado]
-
-```text
-Retira registro obsoleto do contrato de data da batida
-
-LEI-AKITA: padrao=n/a (instrumento)
-OBRA: MOTOR-LE-O-TURNO
-```
-
-_4040 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4041 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
