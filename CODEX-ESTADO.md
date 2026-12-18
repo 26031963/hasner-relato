@@ -1,7 +1,712 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 19:11** · publicado em **18/12/2026 19:11** (UTC-3)
+> Ultima resposta processada: **18/12/2026 19:12** · publicado em **18/12/2026 19:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 19:12 · sessao 3fae24b31737 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: rodar o DIFF das fatias 2 e 3 na sombra e resolver o credito da fatia 4 | onde: app/ponto/motor_calculo_v2.py:2836-2857
+
+- **Fatia 2.** Troca financeira nos ramos contínuos, alimentada pelo juiz de batida, leitor cadastral e geometria reais. (`app/ponto/motor_calculo_v2.py:3068-3093,3530-3550`; `app/ponto/juiz_batida.py:136,225`)
+- **Fatia 3.** Troca no desconto intraperíodo e na agregação do déficit entre períodos do Partido. (`app/ponto/motor_calculo_v2.py:3198-3208,3253-3297`; `app/docs/LEIS.md:154`)
+- **Fatia 4.** O juiz atual ainda carece da resposta financeira necessária à migração. A main já admite o crédito pela geometria real e transporta trabalhado e base HE. O efeito financeiro independente depende das decisões numeradas abaixo. O script entrega o censo desse caminho. (`app/ponto/juiz_batida.py:431-441`; `app/ponto/motor_calculo_v2.py:2796-2857`)
+
+O script mede as rubricas através do fechamento real, da projeção do escritor de DiaPago e dos eventos do exportador. As classes sem julgamento suficiente ficam identificadas no resultado. A equivalência exata da classificação com o instrumento original de x₂ e a execução dos REDs na sombra permanecem [nao verificado].
+
+**Perguntas de lei**
+
+1. Fatia 4. Quando a pausa do par creditado produz déficit indenizável em jornada ainda aberta, como distribuir esse déficit considerando períodos já indenizados? E qual resposta financeira prevalece quando a pausa reconhecida está dentro de um par anteriormente pago? (`app/ponto/motor_calculo_v2.py:2813-2825,2847-2857`; `app/docs/LEIS.md:80,154,158`)
+2. Fatia 2. Quando a pausa é exclusivamente por duração e existe cauda depois da base HE, quanto da dedução escalar pertence à base? (`app/ponto/motor_calculo_v2.py:1950-1975,3065-3083`)
+3. Fatia 3. Quando o último gozo reconhecido está dentro de um período fundido, qual é o destinatário do déficit pela L-131? (`app/ponto/motor_calculo_v2.py:3198-3208`; `app/docs/LEIS.md:154`)
+
+```python
+import sys
+sys.dont_write_bytecode = True
+
+import datetime as dt
+import inspect
+import logging
+import textwrap
+
+from collections import Counter, defaultdict
+from contextlib import ExitStack
+from decimal import Decimal
+from unittest.mock import patch
+
+from django.conf import settings
+from django.db import connection, transaction
+from django.utils import timezone
+
+from chamados.models import DecisaoPergunta, PerguntaDisputa
+from escala.alimentacao import celulas_do_ato
+from escala.models import (
+    CelulaDia,
+    EscalaColaborador,
+    TipoEscala,
+    piso_intervalo_art71,
+)
+from folha.models import ExportacaoDominio
+from folha.export import eventos_do_fechamento_da_competencia
+from ponto.models import Batida, DiaPago, FechamentoMensal, PeriodoFechado
+from ponto.services import dia_pago
+from ponto.services.fechamento import (
+    apurar_por_fatia,
+    empresas_exportadas_no_escopo,
+    empresas_com_competencia_guardada,
+    recalcular_fechamento_mes,
+    universo_da_competencia,
+)
+from ponto.janelas import janela_fechamento
+from ponto.janela_he import marco_de_saida, minutos_ate_o_marco
+from ponto.juiz_batida import intervalo_cadastrado, periodos_do_dia
+from ponto.management.commands.gerar_celulas import montar_lampadas
+from ponto.turnos import (
+    _borda_posicional,
+    _pares_marcados,
+    intervalos_do_turno,
+    PISO_INTERVALO_SEGUNDOS,
+)
+
+import ponto.motor_calculo_v2 as m
+
+
+# ================================================================
+# ENVELOPE X_3
+# app/ponto/services/fechamento.py:648-676,1389
+# app/ponto/services/dia_pago.py:393-396
+# ================================================================
+
+db = connection.settings_dict
+
+if (settings.SETTINGS_MODULE, db['HOST'], db['NAME']) != (
+    'config.settings.sombra', 'sombra_db', 'sombra'
+):
+    raise RuntimeError('fora da sombra')
+
+if connection.in_atomic_block:
+    raise RuntimeError('exige transacao propria')
+
+ANO = 2026
+COMPS = (10, 11, 12)
+FATIAS = (2, 3)
+EPS = Decimal('0.0000001')
+
+MB = m.MotorBase
+
+REAL_MES = MB.calcular_mes
+REAL_12 = m.Motor12x36.calcular_periodo
+REAL_COM = m.MotorComercial.calcular_periodo
+REAL_PART_P = m.MotorTurnoPartido.calcular_periodo
+REAL_PART_M = m.MotorTurnoPartido.calcular_mes
+REAL_P = m._periodos_pelo_marco
+REAL_F = recalcular_fechamento_mes
+REAL_LAVRA = dia_pago.lavrar
+
+MODELOS = (
+    Batida,
+    CelulaDia,
+    EscalaColaborador,
+    TipoEscala,
+    DiaPago,
+    FechamentoMensal,
+    PeriodoFechado,
+    ExportacaoDominio,
+    PerguntaDisputa,
+    DecisaoPergunta,
+)
+
+CAMPOS_DIA = tuple(dia_pago.CAMPOS_DIA)
+CAMPOS_GRADE = set(dia_pago.CAMPOS_GRADE)
+CAMPOS_MENSAL = tuple(dia_pago.CAMPOS) + ('horas_extras',)
+
+
+class FimSonda(Exception):
+    pass
+
+
+class FimProjecao(BaseException):
+    pass
+
+
+class ErroSonda(BaseException):
+    pass
+
+
+class EstadoIncomparavel(Exception):
+    pass
+
+
+class Pendente(Exception):
+    """Classe para a qual faltam dados ou julgamento aplicavel."""
+    pass
+
+
+def conferir(funcao, numero, trecho):
+    linhas, inicio = inspect.getsourcelines(funcao)
+    i = numero - inicio
+
+    if not (0 <= i < len(linhas) and trecho in linhas[i]):
+        raise RuntimeError(
+            'sitio divergente %s:%d' % (funcao.__name__, numero)
+        )
+
+
+conferir(REAL_12, 3068, 'if _liq > 360:')
+conferir(REAL_12, 3093, 'periodo.minutos_trabalhados')
+conferir(REAL_COM, 3530, 'if _liq > 240:')
+conferir(REAL_COM, 3550, 'periodo.minutos_trabalhados')
+conferir(REAL_PART_P, 3205, 'periodo.minutos_trabalhados')
+conferir(REAL_PART_M, 3268, 'import intervalos_do_turno')
+conferir(REAL_PART_M, 3286, '_min2 = self._intra_minima')
+conferir(REAL_PART_M, 3298, '# Zona 5:')
+conferir(REAL_MES, 2839, '_pc.minutos_trabalhados')
+conferir(REAL_MES, 2847, '_abs[0].minutos_trabalhados')
+conferir(REAL_P, 664, 'periodos_do_dia')
+conferir(REAL_F, 1389, 'leitura[colab.pk]')
+conferir(REAL_LAVRA, 393, 'with transaction.atomic()')
+
+for nome in (
+    'somente_leitura', 'calcular_devido', 'propagar_falha',
+    'lavrar_dias_pagos', 'retornar_objeto', 'agora',
+):
+    if nome not in inspect.signature(REAL_F).parameters:
+        raise RuntimeError('assinatura divergente: ' + nome)
+
+
+def contagens():
+    return {model._meta.label: model.objects.count() for model in MODELOS}
+
+
+def negar_lavra(*args, **kwargs):
+    raise ErroSonda('tentativa de lavra')
+
+
+def datas(ini, fim):
+    return tuple(
+        ini + dt.timedelta(days=i)
+        for i in range((fim - ini).days + 1)
+    )
+
+
+def dec(valor):
+    return Decimal(str(valor))
+
+
+def minutos(a, z):
+    return (z - a).total_seconds() / 60
+
+
+def em_minutos(campo, valor):
+    if valor is None:
+        return None
+
+    fator = (
+        60 if campo.startswith('horas_')
+        or campo == 'saldo_banco_horas' else 1
+    )
+    return dec(valor) * fator
+
+
+def ler_campos(obj, campos):
+    return {
+        campo: em_minutos(campo, getattr(obj, campo))
+        for campo in campos
+    }
+
+
+def delta(a, b):
+    out = {}
+
+    for campo in a.keys() | b.keys():
+        x, y = a.get(campo), b.get(campo)
+
+        if x is None or y is None:
+            if x != y:
+                raise EstadoIncomparavel()
+            continue
+
+        if abs(y - x) > EPS:
+            out[campo] = y - x
+
+    return out
+
+
+def publicado(valores): [nao verificado]
+    return {
+        k: round(float(v), 4)
+        for k, v in sorted(valores.items())
+    }
+
+
+# ================================================================
+# ESTADO DA INSTRUMENTACAO
+# Cada passada recebe objetos e estado novos.
+# app/ponto/services/fechamento.py:1035-1045
+# ================================================================
+
+ATUAL = None
+
+
+def novo_estado(modo):
+    return {
+        'modo': modo,
+        'classes': defaultdict(set),
+        'pendencias': defaultdict(set),
+        'aplicados': defaultdict(set), [nao verificado]
+        'credito4': defaultdict(set),
+        'erro': False,
+    }
+
+
+def marcar(fatia, dia, *classes):
+    if dia is not None:
+        ATUAL['classes'][fatia, dia].update(classes)
+
+
+def pendencia(fatia, dia, classe):
+    marcar(fatia, dia, classe)
+    ATUAL['pendencias'][fatia, dia].add(classe)
+
+
+def ativa(fatia):
+    return ATUAL['modo'] == fatia
+
+
+def contexto(motor, entrada, dia_jornada=None):
+    """
+    app/ponto/services/fechamento.py:266-276,413-418
+    app/ponto/motor_calculo_v2.py:2663-2743,2838
+    """
+    geo, origem = motor._dia_do_turno_do_par(entrada)
+    pagamento = dia_jornada or geo
+
+    frame = sys._getframe(1)
+    dono = None
+    laco = None
+    credito = False
+
+    while frame is not None:
+        if frame.f_code is REAL_MES.__code__:
+            laco = frame.f_locals
+
+            if frame.f_lineno == 2838:
+                credito = True
+                pagamento = laco['_d_a']
+
+        if frame.f_code is apurar_por_fatia.__code__:
+            dono = frame.f_locals.get('carregar_dono')
+            break
+
+        frame = frame.f_back
+
+    return geo, origem, pagamento, dono, laco, credito
+
+
+# ================================================================
+# EXCLUSOES COMUNS
+# x_4 A.1/A.2
+# L-084: app/docs/LEIS.md:118
+# L-099: app/docs/LEIS.md:124
+# app/ponto/motor_calculo_v2.py:1719-1790,2186-2201
+# ================================================================
+
+def classificar_l084(motor, entrada, saida):
+    entrada, saida = m.localizar(entrada), m.localizar(saida)
+    dia, origem = motor._dia_do_turno_do_par(entrada)
+
+    if getattr(motor, '_folga_do_par', {}).get(entrada):
+        return 'FOLGA_SEM_MARCO'
+
+    md = getattr(motor, '_marcos_do_dia_fn', None)
+
+    if not callable(md):
+        return 'L084_SEM_MARCOS'
+
+    def julgar(a, z, d, referencia):
+        if a is None or z is None:
+            return None
+
+        hi, hf = (md(d) or (None, None))[:2]
+
+        if hi is None or hf is None:
+            return None
+
+        ms = marco_de_saida(z, hi, hf, a, referencia)
+
+        if ms is None:
+            return None
+
+        return motor._cadastro_nao_descreve(
+            -minutos_ate_o_marco(a, hi, referencia),
+            minutos(z, ms),
+        )
+
+    resposta_par = julgar(entrada, saida, dia, origem)
+
+    if resposta_par is True:
+        return 'L084'
+
+    turnos = sorted(
+        (
+            t for t in (
+                getattr(motor, '_turnos_juiz_calc', None) or ()
+            )
+            if origem is not None
+            and t.data_turno == origem
+            and t.entrada is not None
+        ),
+        key=lambda t: t.entrada.timestamp,
+    )
+
+    resposta_dia = None
+
+    if turnos:
+        pos = _borda_posicional(turnos)
+        ultimo = turnos[-1]
+
+        a = m.localizar(turnos[0].entrada.timestamp)
+        z = (
+            m.localizar(pos[1].timestamp) if pos is not None
+            else m.localizar(ultimo.saida.timestamp)
+            if ultimo.saida is not None else None
+        )
+
+        resposta_dia = julgar(a, z, origem, origem)
+
+    if resposta_dia is True:
+        return 'L084'
+
+    if resposta_par is False or resposta_dia is False:
+        return 'L084_NEGATIVA'
+
+    return 'L084_SEM_MARCOS'
+
+
+def elegibilidade(fatia, motor, entrada, saida, ctx, bruto):
+    geo, origem, dia, dono, laco, credito = ctx
+
+    if credito:
+        marcar(fatia, dia, 'CREDITO_FATIA_4')
+        return False
+
+    ec = getattr(motor, '_ec', None)
+
+    if ec is None:
+        marcar(
+            fatia, dia,
+            'SEM_VINCULO_MAIS_240' if bruto > 240 else 'SEM_VINCULO',
+        )
+        return False
+
+    if callable(dono):
+        vinculo = dono(geo)
+
+        if vinculo is None:
+            marcar(fatia, dia, 'SEM_VINCULO')
+            return False
+
+        if vinculo.pk != ec.pk:
+            pendencia(fatia, dia, 'VINCULO_DA_GEOMETRIA_DIVERGENTE')
+            return False
+
+    classe = classificar_l084(motor, entrada, saida)
+
+    if classe == 'L084':
+        marcar(fatia, dia, 'L084_COM_PAUSA')
+        return False
+
+    if classe != 'L084_NEGATIVA':
+        pendencia(fatia, dia, classe)
+        return False
+
+    return True
+
+
+# ================================================================
+# CADASTRO E MINIMO
+# app/ponto/juiz_batida.py:136-188
+# app/escala/models.py:6-21,594-625,713-720,1313-1355
+# app/docs/LEIS.md:80
+# app/docs/PROMPTS.md:3744-3759
+# x_4 A.3, D
+# ================================================================
+
+def cadastro_do_dia(motor, geo):
+    ec = motor._ec
+    te = ec.tipo_escala
+    cels = getattr(motor, 'celulas_alimentadas', None)
+
+    if cels is None:
+        raise Pendente('CELULAS_SEM_ALIMENTACAO')
+
+    cel = cels.get((ec.colaborador_id, geo))
+    pausas = tuple(ec.pausas_do_dia(geo, celulas=cels) or ())
+    hi, hf = ec.marcos_do_dia(geo, celulas=cels)[:2]
+
+    if not hi or not hf:
+        raise Pendente('CADASTRO_SEM_BORDAS')
+
+    if cel is None:
+        livre = te._intervalo_livre()
+    else:
+        dna = cel.dna or {}
+
+        if dna.get('intervalo_livre') not in (True, False):
+            raise Pendente('DNA_SEM_MODO_DE_INTERVALO')
+
+        livre = dna['intervalo_livre']
+
+    if livre and pausas:
+        raise Pendente('MODO_DURACAO_COM_MARCOS_FIXOS')
+
+    nominal, fonte = intervalo_cadastrado(
+        te,
+        dia=geo,
+        cadastro=True,
+        pausas=None if livre else pausas,
+    )
+
+    bruto_cad = te._jornada_bruta_cadastro(hi, hf)
+
+    if nominal <= 0:
+        raise Pendente('SEM_PAUSA_POSITIVA_DECLARADA')
+
+    janelas = []
+
+    if not livre:
+        marcos = {
+            p['chave']: m.localizar(
+                dt.datetime.fromisoformat(p['instante'])
+            )
+            for p in montar_lampadas(geo, hi, hf, pausas=pausas)
+        }
+
+        inicio = marcos['hi']
+        fim = inicio + dt.timedelta(minutes=bruto_cad)
+
+        if len(pausas) > len(CelulaDia.PARES_PAUSA_DNA):
+            raise Pendente('PAUSAS_SEM_CHAVE_CANONICA')
+
+        for chave, pausa in zip(CelulaDia.PARES_PAUSA_DNA, pausas):
+            a, z = (marcos[k] for k in chave)
+
+            if not inicio <= a < z <= fim:
+                raise Pendente('PAUSA_FORA_DO_CADASTRO')
+
+            n, _ = intervalo_cadastrado(
+                te, dia=geo, cadastro=True, pausas=(pausa,),
+            )
+
+            janelas.append((chave, n, a, z))
+
+        if janelas and any(
+            anterior[3] > posterior[2]
+            for anterior, posterior in zip(janelas, janelas[1:])
+        ):
+            raise Pendente('PAUSAS_CADASTRADAS_SOBREPOSTAS')
+
+    return {
+        'ec': ec,
+        'te': te,
+        'cel': cel,
+        'livre': livre,
+        'nominal': nominal,
+        'fonte': fonte,
+        'bruto_cad': bruto_cad,
+        'janelas': janelas,
+    }
+
+
+def devido_do_cadastro(motor, cad):
+    nominal = cad['nominal']
+    te = cad['te']
+    bruto = cad['bruto_cad']
+    piso = piso_intervalo_art71(bruto)
+
+    perfil = getattr(motor, '_intra_do_perfil', None)
+
+    if perfil is not None and perfil != nominal:
+        raise Pendente('PERFIL_DIVERGE_DO_NOMINAL')
+
+    if nominal >= piso:
+        return nominal
+
+    violacao = te._validar_intervalo_piso_legal(bruto, nominal)
+
+    # Cadastro abaixo de 30, piso de 60 e violacao reconhecida
+    # pela propria validacao da origem.
+    # app/docs/PROMPTS.md:3744-3759
+    if piso == 60 and nominal < 30 and violacao == 60:
+        return 60
+
+    # L-031 admite devido de 30 por ajuste. O dado fornecido
+    # nao prova a existencia desse ajuste para cada vinculo.
+    # app/docs/LEIS.md:80
+    raise Pendente('MINIMO_SUBLEGAL_AJUSTE_NAO_COMPROVADO')
+
+
+# ================================================================
+# EVIDENCIA REAL DA PAUSA
+# app/ponto/juiz_batida.py:109-122,225-441
+# app/ponto/motor_calculo_v2.py:683-769
+# app/ponto/turnos.py:485-550,781
+# app/chamados/models.py:5149-5163
+# app/docs/CORTES.md:460
+# ================================================================
+
+def ao_minuto(instante):
+    return m.localizar(instante).replace(second=0, microsecond=0)
+
+
+def instante_real(instante, raw):
+    encontrados = [
+        x for x in raw
+        if ao_minuto(x) == ao_minuto(instante)
+    ]
+
+    if len(encontrados) != 1:
+        raise Pendente('LUZ_SEM_BATIDA_UNIVOCA')
+
+    return encontrados[0]
+
+
+def turnos_do_dia(motor, geo):
+    return [
+        t for t in (getattr(motor, '_turnos_juiz_calc', None) or ())
+        if t.data_turno == geo and t.entrada is not None
+    ]
+
+
+def validar_par_unico(motor, entrada, saida, geo, laco):
+    if laco is None:
+        raise Pendente('SEM_CONTEXTO_DO_PAR')
+
+    pares = [
+        (m.localizar(a), m.localizar(z))
+        for a, z in laco.get('periodos', ())
+        if motor._dia_do_turno_do_par(a)[0] == geo
+    ]
+
+    if pares != [(m.localizar(entrada), m.localizar(saida))]:
+        raise Pendente('SEM_DESTINATARIO_UNICO_DA_PAUSA')
+
+
+def raw_do_par(entrada, saida, laco):
+    entrada, saida = m.localizar(entrada), m.localizar(saida)
+
+    raw = sorted(
+        m.localizar(b.timestamp)
+        for b in laco['batidas_limpas']
+        if getattr(b, 'timestamp', None) is not None
+        and getattr(b, 'retratada_em', None) is None
+        and entrada <= m.localizar(b.timestamp) <= saida
+    )
+
+    if not raw or raw[0] != entrada or raw[-1] != saida:
+        raise Pendente('BORDAS_SEM_TESTEMUNHA_CRUA')
+
+    if len(set(raw)) != len(raw):
+        raise Pendente('BATIDAS_CRUAS_AMBIGUAS')
+
+    return raw
+
+
+def resposta_validada_sem_par(cad, geo, motivo):
+    cid = cad['ec'].colaborador_id
+
+    if cid is None:
+        return False
+
+    perguntas = PerguntaDisputa.objects.filter(
+        colaborador_id=cid,
+        data_evento=geo,
+        motivo=motivo,
+        conversa=False,
+    )
+
+    # A RECUSA desfaz a validacao na leitura vigente do ato.
+    # app/chamados/models.py:5003-5006,5149-5163
+    return any(
+        DecisaoPergunta.composta(q).validada_em is not None
+        for q in perguntas
+    )
+
+
+def evidencia_fixa_pela_ata(cad, geo, entrada, saida, raw):
+    cel = cad['cel']
+
+    r = periodos_do_dia(
+        cel,
+        cad['te'],
+        vinculos_por_id={cad['ec'].pk: cad['ec']},
+    )
+
+    if r['desalinhado'] or r['em_aberto'] or r['orfas']:
+        raise Pendente('ATA_SEM_RESPOSTA_FINANCEIRA_SEGURA')
+
+    if (
+        instante_real(r['entrada'], raw) != m.localizar(entrada)
+        or instante_real(r['saida'], raw) != m.localizar(saida)
+    ):
+        raise Pendente('ATA_E_PAR_DIVERGENTES')
+
+    papeis = {p['chave']: p for p in r['papeis']}
+
+    testemunhas = [
+        instante_real(p['instante_luz'], raw)
+        for p in papeis.values()
+        if p['acesa'] is True and p['instante_luz'] is not None
+    ]
+
+    if sorted(testemunhas) != raw:
+        raise Pendente('BATIDAS_NAO_EXPLICADAS_PELA_ATA')
+
+    evidencias = []
+
+    for chaves, nominal, a, z in cad['janelas']:
+        pi, pf = (papeis.get(k) for k in chaves)
+
+        if pi is None or pf is None:
+            raise Pendente('PAUSA_SEM_LAMPADAS')
+
+        li, lf = pi['acesa'], pf['acesa']
+
+        if li not in (True, False) or lf not in (True, False):
+            raise Pendente('LAMPADA_SEM_ESTADO_LAVRADO')
+
+        if not li and not lf:
+            evidencias.append(('B1', nominal, ((a, z),)))
+            continue
+
+        if li != lf:
+            motivo = 'intervalo_volta' if li else 'intervalo_saida'
+
+            if resposta_validada_sem_par(cad, geo, motivo):
+                # Duas pausas ainda compartilham a identidade
+                # nominal da pergunta.
+                # chamados/services/declaracao_texto.py:49-58
+                raise Pendente(
+                    'VALIDADA_SEM_PAR_APURAVEL' if len(cad['janelas']) == 1
+                    else 'VALIDADA_SEM_IDENTIDADE_DA_PAUSA'
+                )
+
+            evidencias.append(('UMA_PONTA', nominal, ()))
+            continue
+
+        ri = instante_real(pi['instante_luz'], raw)
+        rf = instante_real(pf['instante_luz'], raw)
+
+        if rf < ri:
+            raise Pendente('PONTAS_DA_PAUSA_INVERTIDAS')
+
+        # O piso e o da autoridade de turno.
+        # app/ponto/turnos.py:482,527-530
+        if (rf - ri).total_seconds() < PISO_INTERVALO_SEGUNDOS:
+            evidencias.append(('ABAIXO_PISO', nominal, ()))
+        else:
+            evidencias.a
+
+[truncado em 20000 de 66076 caracteres]
 
 ## 18/12 19:11 · sessao 0df06c3c46cd · PISTA-PESO · leitura · origem=Code
 
@@ -2022,36 +2727,4 @@ A correção mínima proposta é criar vínculo vigente desde `DIA`, com escala 
 
 Com cadastro consistente e vínculo válido, o ramo que acusa trabalho sem vínculo é impossível (`app/ponto/supra_juiz.py:217-224`). Com cadastro materializado incoerente, basta a célula nomear geradora fora da vigência para reproduzi-lo, mesmo existindo outro vínculo vigente (`app/escala/alimentacao.py:281-298`). Ocorrência real em produção [nao verificado].
 
-## 18/12 18:34 · sessao 84718c0881ef · REGISTRO-LIMPO-1812-1830 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir a peneira pela estratificacao | onde: app/docs/CORTES.md:724
-
-**A. Conferência dos fatos**
-
-- Confirmados os 278 históricos e 242 atuais: 108 de tela, 123 de portas e 11 de feriado/prazo. Diferença de 36. `app/docs/BACKLOG.md:2970–3296`, `app/core/juizes.py:494,770,1073`.
-- As contas 592 = 178 + 110 + 33 + 229 + 42, arquivo 363 e 242 = 105 + 26 + 111 fecham nos anexos. Classificações individuais, 74 dívidas de dinheiro e execução do consolidador [nao verificado]. Isso condiciona a execução, sem invalidar o escopo.
-- ENTRADA-DE-OBRA e LACO-MEDE-IMPACTO conferem. A frase do segundo ainda aguarda pouso. `CLAUDE.md:233–239`, `app/docs/CORTES.md:332,717`.
-
-**B. Escopo**
-
-- O construtor da baixa cabe no pedaço 3. A restrição aos construtores está no pedaço 2 de x_1. A baixa exige contador no mesmo commit pela L-118. `app/docs/LEIS.md:141`.
-- O pedaço 4 permanece leitura, com contrato submetido ao chat. [nao verificado] quanto à execução futura.
-
-**C. Leis e correções**
-
-- **L-109:** x_2 resolve o teto de 300 caracteres e a preservação do estado antigo. A marca FECHADA é reconhecida na coluna `[3]`. `app/docs/LEIS.md:137`, `bin/hook_stop_fila1.py:66,173–176`.
-- **L-118:** x_2 corrige o rito. Os 26 são candidatos, sujeitos às quatro condições. TELA-55 permanece expressamente sem cura. O contador precisa medir a condição real, além da redução do tamanho do registro. `app/core/juizes.py:898–900,1511–1516`, `app/docs/LEIS.md:141`.
-- **Divergência restante:** FOLHA-ESTRATIFICA exige filtro causal, universo inteiro, falso positivo e negativo zero e conferência na competência anterior. x_2 omite essas exigências. Além disso, somente dívida estrutural vira fatia, pela L-099. `app/docs/CORTES.md:724`, `app/docs/LEIS.md:124,534`.
-- Antes de abrir eventual obra nova, vale também a quarta pergunta da ENTRADA-DE-OBRA, sobre peça padrão de mercado. `app/docs/PROMPTS.md:3906`.
-
-**D. PRONTO**
-
-Verificável mediante 363 marcas com provas preservadas, 229 vereditos medidos, 111 conclusões, baixas certificadas individualmente e contrato entregue ao chat. O resumo com ponteiro atende ao teto do RELATO. Baixar menos de 26 exige declarar o saldo incompleto. `app/docs/LEIS.md:137,141,157`, `app/core/tests/test_selo_baixa_diferida.py:50–71`.
-
-**Fonte única**
-
-Os três registros existem. A conciliação de 11/12 está documentada. O INVENTARIO-GERADOR consome a GRADE-MESTRA, enquanto `gerar_backlog.py` deriva a tabela de sítios de PENDENTES e preserva o bloco manual de obras. A lei exige autoridade única, mas a escolha da fonte comum ainda pertence ao contrato do pedaço 4. `app/docs/RELATO.md:2385,2398`, `bin/gerar_inventario.py:73,717–718`, `bin/gerar_backlog.py:63–100,109–148`, `CLAUDE.md:14–17,27–28`.
-
-perguntas de lei: 0
-
-_4469 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4470 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
