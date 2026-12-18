@@ -9818,6 +9818,8 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 03:37 ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS, que espera a CENSO (bateria de host pela candidata, volta_bw3b)
 - 03:39 colhido O317 verif_b8/r.rc (03:39 rc=0): bloqueia 1 | fila 1 (celula.py:1544 fallback agora->evento.criado_em; LEI-AKITA 1), triagem procedente; sem laudo anterior, LACO nao dispara; construtor b9 lancado (fallback sai, baixa sem agora recusada antes de plantar)
 - 03:47 colhido O317 construtor_b9/r.rc (03:46 rc=0): commits 114342e3d (RED: 3 testes o317_* + instante fixo nas fixtures de apply) e 5bb5b7ada (cura: sai o fallback de celula.py:1544; apply, REGEN com lavras e o escritor recusam agora=None antes do atomic); recorte_b9 com 23 mutantes (4 b9_*) e 3 que nao aplicam (b6_r13, b6_r5, b7_relogio_interior: o verif responde); cadeia b9 lancada
+- 03:47 ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS, que espera a bateria de host da CENSO pela candidata (volta_bw3b)
+- 03:52 colhido O122-ETAPA-2 volta_c11 (03:52 rc=1) e verif_c11/r.rc (03:52 rc=3): Ran 20414, 4 FAIL de selo causados pela c11 (vulture para_busca sem uso em hasner_filters.py:239; impressao de rotulo_escala em core/juizes.py:1025; docs/MAPA.md divergiu); volta c10 era verde, LACO nao dispara; construtor c12 lancado (itens 1-2), o diagrama o Code regenera na copia
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -12544,6 +12546,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 03:52:51 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f2a18a8c24 (260 car., na trilha privada)
 
 **18/12 03:19:01 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fbca1a72e3 (399 car., na trilha privada)
 
