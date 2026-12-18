@@ -1,7 +1,83 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 00:54** · publicado em **18/12/2026 00:53** (UTC-3)
+> Ultima resposta processada: **18/12/2026 00:58** · publicado em **18/12/2026 00:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 00:58 · sessao f6d70098e92d · PORTA-DO-EXPORT-SEM-BECO · construtor · origem=Code
+
+**c8b concluída.** Os três arquivos foram restaurados integralmente e conferidos byte a byte contra `a6537934b`.
+
+- `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:232`
+- `app/ponto/tests/test_e5_evento_mantem_o_gravado.py:118`
+- `app/ponto/tests/test_juiz_unico_eventos.py:142`
+
+Somente esses três arquivos apresentam alterações.
+
+**Grep final**
+
+Nenhum teste restante exige `relavrar_colaborador` pela batida (`app/ponto/registro_batida.py:261`).
+
+Referências remanescentes nos testes: [nao verificado]
+
+- `app/ponto/tests/test_juiz_unico_eventos.py:650`
+- `app/ponto/tests/test_feriado_l097_c11.py:159,376,379,395`
+- `app/ponto/tests/test_feriado_um_juiz_porta.py:995`
+- `app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:451,453`
+- `app/ponto/tests/test_carimbo_acompanha_a_escrita.py:253`
+- `app/ponto/tests/test_os6_ordem_trava_he_memoria.py:100`
+
+**RED e mutante:** permanece o mutante c7, que retira o callback da batida (`app/ponto/registro_batida.py:254-262`). Execução dos testes [nao verificado].
+
+**Mensagem proposta para o commit único**, cuja execução fica pendente pela proibição expressa de `git commit` ao construtor. [nao verificado]
+
+```text
+PORTA-DO-EXPORT-SEM-BECO c8b: retira os três órfãos do callback da batida
+
+OBRA: PORTA-DO-EXPORT-SEM-BECO
+L-111.
+LEI-AKITA: origem=app/ponto/registro_batida.py::_fechamento_por_evento, testemunha=três testes restaurados à main a6537934b, RED=x_1_candidata.txt (mutante c7), quem-mais-le=recalcular_por_evento, juizes novos=0, padrao=Single Writer Principle
+```
+
+## 18/12 00:56 · sessao 3796a72e8e55 · PORTA-DO-EXPORT-SEM-BECO · construtor · origem=Code
+
+**c8 interrompida conforme solicitado.**
+
+Arquivo restaurado integralmente ao conteúdo de `a6537934b`. O diff confirma exatamente três exclusões. (`app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:85,252-253`, linhas da c7.)
+
+Encontrei outras referências ao callback da batida.
+
+- `app/ponto/tests/test_e5_evento_mantem_o_gravado.py:121` — ainda exige `apos_lavra=relavrar_colaborador`.
+- `app/ponto/tests/test_juiz_unico_eventos.py:143` — mantém o dublê no ambiente de testes de `registro_batida`.
+
+O callback foi retirado em `app/ponto/registro_batida.py:261-262`.
+
+Alteração restrita ao arquivo autorizado. Testes [não verificado]. Sem commit, conforme a ordem de parar. [nao verificado]
+
+## 18/12 00:55 · sessao 7a048e9661f0 · - · - · origem=Ronald (tmux)
+
+- Na comp. 10, **um FN tem efeito contrafactual da cauda comprovado, mas carece de referência temporal**. É o único caso sem `derivado_em`, necessariamente fora dos nove candidatos à alteração da régua, porque o leitor R4 pula vínculos sem referência. Dados `x_4_saida_estrat4.txt:3` e `x_2_roteiro_estrat4.py`, funções `ler_vinculos` e `confirmar_motor_mensal`.
+
+- Dois FN têm referência, mas carecem de par de fotos aplicável. Sua interseção com os nove candidatos à régua permanece [nao verificado]. `HistoricoVinculo` guarda textos de/para e vigência, sem snapshots integrais. `app/colaboradores/models.py:548-587`. Existe uma fonte alternativa parcial através de `snapshot_ecs`, exclusivamente para atos com aceite, cuja ocorrência nesses casos é [nao verificado]. `app/colaboradores/services/vinculo.py:106-116`, `:408-424`.
+
+- A régua isolada muda o tratamento da folga. Não explica diretamente os quatro FN com diferença de banco, os dois com saída antecipada ou os dois com abono. `app/ponto/motor_calculo_v2.py:1637-1653`, `:2725-2778`, `:368-382`, `:3620-3625`, `:3710-3749`; `app/ponto/services/dia_pago.py:425-435`. A correspondência desses campos com os quatro FN restantes é [nao verificado].
+
+- Outros atributos causais testáveis incluem mudança efetiva das parciais pagas, contemplando todas as ausências consumidas pelo motor, e mudança de dia previsto na semana limítrofe para banco. `app/ponto/turnos.py:2611-2623`, `:2901-2918`; `app/ponto/services/credito_parcial.py:15-68`; `app/ponto/motor_calculo_v2.py:1283-1306`, `:1356-1372`, `:3710-3749`.
+
+- A impressão histórica da CCT contém quatro insumos identificáveis do motor. A contraprova pode compará-los com os atuais, desde que o vínculo entre o DiaPago e a lavra mensal seja demonstrado. `app/core/regua_cct.py:396-425`; `app/ponto/services/fechamento.py:341-348`, `:1454-1462`. O carimbo `lavrado_em` também pode mudar por backfill de furo e não comprova isoladamente essa vinculação. `app/ponto/services/dia_pago.py:699-712`.
+
+A distribuição do resíduo impede identificar individualmente os quatro colaboradores e provar a inexistência definitiva de fontes alternativas. [nao verificado]
+
+## 18/12 00:54 · sessao cfddea1ef130 · - · - · origem=Ronald (tmux)
+
+A contraprova correta da régua exige transição efetiva do booleano de `escala_certa_no_dia`, no vínculo que responde pelo dia, com fotos posteriores à derivação e efeito mensal demonstrado pela execução do motor. `app/colaboradores/services/vinculo.py:1074-1089`, `app/escala/alimentacao.py:281-298`, `app/escala/services/escala_certa.py:19-51`.
+
+O efeito de `LIMBO` pode ser neutralizado pelas assinaturas A2/A8. A mera troca de classe permanece insuficiente. `app/ponto/services/esmeril_espelho.py:66-76,101-111`.
+
+Outros caminhos causais para investigação dos quatro restantes da 10 são a mudança dos insumos da ata da célula usados no abono e a mudança da jornada proporcional semanal usada pelo banco de horas. `app/ponto/services/cartorio.py:763-797`, `app/ponto/services/dia_pago.py:399-431`, `app/ponto/motor_calculo_v2.py:3717-3749`. A incidência individual é [nao verificado].
+
+A ata anterior não integra a trilha produzida nessa porta. O registro de julgamento guarda veredito, via, protestos e status. `app/ponto/portas/celula.py:1635-1669,1693-1707`. O outbox guarda identidade e carimbos, sem a fotografia histórica da ata. `app/escala/models.py:1987-2009`.
+
+A sonda deve ser autossuficiente, dado que o executor monta somente a cópia do aplicativo e o roteiro escolhido. `bin/sonda_leitura.sh:235-240`. As orientações detalhadas de implementação e as fontes foram enviadas ao agente principal.
 
 ## 18/12 00:54 · sessao a74954e1d452 · - · - · origem=Ronald (tmux)
 
@@ -1001,273 +1077,4 @@ O padrão candidato é **Transactional Outbox — O-OUTBOX**, previsto expressam
 
 Somente leitura. Hash Git da cópia [nao verificado]. As linhas dos anexos foram contadas a partir do conteúdo fornecido.
 
-## 17/12 23:21 · sessao f41fa95cf4b2 · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED e suite larga | onde: chamados/tests/test_selo_f3_celula_soberana.py:128
-
-**K9 entregue.** O selo exige a guarda `if esta_desligado(disputa.colaborador):` no código sem comentários. A segunda asserção foi preservada. [Teste:128](/home/ronald/wt-codex-desligado-porta-do-chamado-231804/app/chamados/tests/test_selo_f3_celula_soberana.py:128) [nao verificado]
-
-- Selo corrigido passou. [nao verificado]
-- `k9_m_sem_guarda_desligado` morreu na primeira asserção.
-- **13 testes passaram** nas verificações locais, detalhadas no [r.md:30](/home/ronald/wt-codex-desligado-porta-do-chamado-231804/app/r.md:30). [nao verificado]
-
-O [r.md](/home/ronald/wt-codex-desligado-porta-do-chamado-231804/app/r.md) contém o diff do mutante, o censo dos demais selos e os resultados.
-
-Suite Django integral k9 [nao verificado]. [nao verificado]
-
-## 17/12 23:20 · sessao 599f0f0cc1f5 · - · - · origem=Ronald (tmux)
-
-RESUMO: achado | proximo: medida v4 com identificação do bloqueador SQL | onde: app/folha/export.py:612
-
-**Limite da leitura:** o x_2 recebido termina no início de `caminho_fonte`. A implementação dos cronômetros e os anexos x_3 e x_4 estão [nao verificado]. As linhas de x_1 abaixo são numeradas relativamente ao conteúdo colado, começando por `100 objects imported`.
-
-## 1. O que `trava_empresa` mede
-
-A trava de produção está em `travar_entrega`. Ela executa um `select_for_update(no_key=True)` sobre a linha da Empresa, dentro da transação do chamador. A função termina após registrar a aquisição na conexão. (`app/folha/export.py:599-627`)
-
-Os próprios números da v3 localizam o custo:
-
-| Batida ID | Fase trava | SQL de aquisição | Posse até rollback |
-|---|---:|---:|---:|
-| 183841 | 97,220 s | 97,219 s | 0,825 s |
-| 183827 | 94,990 s | 94,989 s | 1,114 s |
-| 184093 | 71,745 s | 71,744 s | 1,925 s |
-| 184135 | 68,068 s | 68,067 s | 1,121 s |
-
-Fonte: `x_1_saida_c3.md:48-49,67,70`.
-
-Na soma, **99,985% do tempo atribuído à fase trava corresponde ao tempo declarado de aquisição SQL**. A interpretação de que os 97 segundos correspondem ao trabalho posterior dentro da seção travada é incompatível com esses números e com o corpo de `travar_entrega`. (`x_1_saida_c3.md:74-75`, `app/folha/export.py:611-618`)
-
-### Quem provocou a espera?
-
-| Hipótese | Veredito |
-|---|---|
-| Trabalho do mensal contado como aquisição | Descartado pelo corpo da função. `app/folha/export.py:599-618` |
-| Concorrência com produção | Banco da sombra configurado em servidor próprio. `app/config/settings/sombra.py:47-51` |
-| Cron normal da sombra | `--bloco`, `--refazer` e `--rodar` disputam o mesmo flock. `bin/sombra.sh:573,586,622`, `bin/sombra_trava.sh:28` |
-| Preparo ou transação anterior | O JSON registra rollback confirmado e nenhuma Empresa previamente travada no preparo. `x_1_saida_c3.md:49,70` |
-| Outra conexão, outro bloqueador ou latência de execução SQL | [nao verificado] |
-
-**O tempo do `SELECT FOR UPDATE` está localizado. A natureza da espera e o processo bloqueador permanecem [nao verificado].** O cronômetro exato do roteiro também está [nao verificado].
-
-## 2. Validade da v3
-
-A v3 vale como decomposição do caminho exercitado na sombra, com as seguintes limitações.
-
-| Fase | Segundos | Queries |
-|---|---:|---:|
-| Trava Empresa | 452,83 | 136 |
-| Mensal | 47,05 | 14.007 |
-| Cartório | 30,51 | 7.451 |
-| DiaPago | 0,86 | 590 |
-| Demais | 34,12 | 23.256 |
-
-Fonte: `x_1_saida_c3.md:74-75`.
-
-**O que vale**
-
-- A porta real agenda um mensal serializado pelos dias afetados. O mensal resolve a competência e chama `recalcular_fechamento_mes`. (`app/ponto/registro_batida.py:221-230,254-262`, `app/ponto/services/fechamento.py:2178-2216`)
-- Foram observadas 68 execuções mensais, uma por batida, todas em dezembro, sem repetição. A hipótese de multiplicação de competências perdeu sustentação nesta amostra. (`x_1_saida_c3.md:75`)
-- A prova de drenagem confirma quatro callbacks executados e a recomposição das tuplas após savepoint. (`x_1_saida_c3.md:3`)
-
-**Limitações do instrumento**
-
-- O estacionamento retratado reconstrói uma situação posterior ao fato. A fotografia anterior exata continua [nao verificado]. (`x_1_saida_c3.md:5-73`)
-- A transação externa com drenagem manual prolonga a posse da Empresa até o rollback. No caminho normal, o cartório abre seu contexto transacional e o mensal abre outro. A duração e a quantidade efetiva de aquisições em produção permanecem [nao verificado]. (`app/ponto/services/cartorio.py:1064-1068,2479-2494`, `app/ponto/services/fechamento.py:2254-2263`)
-- Apenas 3 das 70 lentas anteriores foram recuperadas. As outras 65 medidas são controles sistemáticos cuja rapidez anterior está [nao verificado]. Foram cobertas 68 de 931 batidas, 7,3% do universo. (`x_1_saida_c3.md:4,8,79`)
-- O `melhor_filtro` tem TP=0, FP=1, FN=10 e TN=57. Recupera zero lentas e produz um falso positivo. Não serve para selecionar a cura. (`x_1_saida_c3.md:78`)
-
-A atribuição dos 80% ao custo da trava **em produção** permanece [nao verificado].
-
-## 3. As 18 recusas do oráculo
-
-A recusa é de **procedência de `horas_trabalhadas`**. `lavrar` exige um dono declarado para cada campo do dia antes de persistir as rubricas. (`app/ponto/services/dia_pago.py:50-76,344-353`)
-
-O mensal lavra primeiro a versão motor. A versão oráculo roda em savepoint próprio, e a `RecusaDeProcedencia` é capturada, contabilizada e registrada. (`app/ponto/services/fechamento.py:1424-1476,1489-1525`)
-
-As 18 batidas tiveram porta bem-sucedida e mensal processado, com recusa da lavratura aditiva. (`x_1_saida_c3.md:5-73`)
-
-Reagrupando os registros individuais:
-
-| Estado | Batidas | Total | Trava | Mensal |
-|---|---:|---:|---:|---:|
-| `ok` | 50 | 345,14 s | 270,45 s | 33,21 s |
-| `recusa_oraculo` | 18 | 220,22 s | 182,38 s | 13,84 s |
-
-Fonte: cálculo sobre `x_1_saida_c3.md:5-73`.
-
-As recusas alteram a quantidade de trabalho concluído pelo oráculo e, portanto, enviesam a comparação do mensal completo. Mesmo considerando somente as 50 `ok`, a trava responde por **78,4% do tempo observado**. A causa específica da ausência de procedência nesses dias permanece [nao verificado].
-
-## 4. Fonte do custo e próximo passo
-
-Há três sítios comprovados.
-
-- **Trava:** aquisição SQL da Empresa, responsável pela cauda extrema da v3. (`app/folha/export.py:612-613`, `x_1_saida_c3.md:75`)
-- **Mensal:** recalcula uma competência inteira do colaborador por batida, incluindo leitura das batidas, apuração e lavraturas. Foram 47,05 s, aproximadamente 0,69 s por batida. (`app/ponto/services/fechamento.py:833-850,965-968,2195-2196`, `x_1_saida_c3.md:75`)
-- **Cartório:** julgamento síncrono no `post_save` da batida. Grade prevista e dias encerrados respondem juntos por 71,4% do tempo exclusivo dessa fase. (`app/ponto/signals.py:112-114,167-171`, `app/ponto/services/cartorio.py:1326-1330,1370`, `x_1_saida_c3.md:75`)
-
-Descontada a fase de aquisição, sobram 112,53 s observados. O mensal representa 41,8% desse saldo e o cartório 27,1%. A distribuição correspondente em produção está [nao verificado]. (`x_1_saida_c3.md:75`)
-
-### Próxima medida — v4
-
-- Registrar PID da conexão, `pg_blocking_pids`, `wait_event_type` e `wait_event` durante cada aquisição lenta. Sítio: `app/folha/export.py:612`.
-- Reproduzir os limites reais das transações e separar aquisição, posse, commit e callback. Sítios: `app/ponto/services/cartorio.py:1064-1068`, `app/ponto/services/fechamento.py:2254-2263`.
-- Recuperar o estrato das 70 lentas e usar fotografia anterior verificável. (`x_1_saida_c3.md:4,79`)
-- Publicar agregados por estado, fase e empresa, com percentis e recusas discriminadas. (`x_1_saida_c3.md:74-78`)
-
-### ENTRADA-DE-OBRA
-
-| Pergunta | Parecer |
-|---|---|
-| **Já faz?** | Calcula e deduplica por competência. O mensal continua na pilha síncrona do `on_commit`. `app/ponto/services/fechamento.py:2178-2216` |
-| **Quanto afeta?** | Universo de 355 colaboradores em um dia, com 68 batidas medidas de 65 colaboradores distintos e 10 lentas na reprodução. Alcance em produção [nao verificado]. `x_1_saida_c3.md:4-75` |
-| **Cabe na origem?** | O desacoplamento cabe na porta do evento mensal. O problema é estrutural, de execução e serialização. `app/ponto/registro_batida.py:254-262`, `CLAUDE.md:233-238` |
-
-**Cura candidata:** Transactional Outbox (`O-OUTBOX`), já prevista especificamente para esta obra no `app/docs/BACKLOG.md:819` e no `app/docs/GLOSSARIO.md:17`.
-
-Existe infraestrutura reaproveitável, inclusive um pedido de recálculo persistente para regeneração e sua execução pelo consumidor. (`app/escala/models.py:2008-2009`, `app/chamados/reconciliador.py:1635-1660`)
-
-A cura deve passar pelo contrato de entrada do padrão, com custo antes/depois e prova de vazão. (`app/docs/PLANO-PADROES.md:15-22`)
-
-**Decisão: medir novamente antes de abrir construtor.** O mensal inline é comprovado, mas ainda falta identificar quem ou o que consome os segundos da aquisição SQL. (`app/folha/export.py:612`, `x_1_saida_c3.md:75`)
-
-## 17/12 23:20 · sessao e3565db52940 · UI-SETAS-CLASSE · construtor · origem=Code
-
-**s11 entregue.** O [novo teste](folha/tests/test_volta_do_fechamento.py:275) percorre ambas as setas sem empresa selecionada e confere a volta ao Retrato com os filtros originais.
-
-| Mutante | RED esperado |
-|---|---|
-| [s11_m_seta_ant.diff](s11_m_seta_ant.diff:7) | Seta anterior, 08/2025 |
-| [s11_m_seta_prox.diff](s11_m_seta_prox.diff:7) | Seta próxima, 10/2025 |
-
-Ambos devem falhar na asserção `len(hrefs) == 1`, pela ausência do link `Voltar`. `app/folha/tests/test_volta_do_fechamento.py:89`.
-
-O [r.md](r.md:1) contém a justificativa dos REDs e registra os dois itens mantidos na fila.
-
-Sintaxe e diffs conferidos. Suíte e execução dos mutantes **[nao verificado]**, pendentes de certificação pelo Code. [nao verificado]
-
-## 17/12 23:17 · sessao 90b11c9bbd6c · UI-SETAS-CLASSE · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 6 | proximo: completar a prova da heranca nas setas sem empresa | onde: app/templates/ponto/fechamento.html:39
-
-## BLOQUEIO
-
-1. **A herança da origem nas setas de competência ainda tem um ramo sem prova.** O teste troca competência com empresa selecionada. O caso de todas as empresas confere a volta imediata do Retrato, sem trocar competência. Um mutante que retire `herdar=True` exclusivamente das linhas 39 ou 40 perderá a origem nesse percurso, sem atingir as asserções atuais. Falta percorrer ambas as setas sem empresa e seguir a volta. Resultado integrado desse mutante [nao verificado]. `app/templates/ponto/fechamento.html:35-40`, `app/folha/tests/test_volta_do_fechamento.py:164`, `app/folha/tests/test_volta_do_fechamento.py:250`
-
-O primeiro bloqueio da s9 está curado. O segundo avançou com as provas do trio do POST e os mutantes descritos, mas permanece incompleto pelo ramo acima. `app/core/respostas.py:115`, `app/folha/tests/test_volta_do_fechamento.py:116`
-
-## 1. Redução e restos
-
-A redução determinada no x_4 foi cumprida no código.
-
-- `_selecao_competencia`, `periodo_escolhido` e o contexto de pré-seleção das duas telas desapareceram. `app/folha/views.py:86`, `app/folha/views.py:433`, `app/templates/folha/index.html:19`
-- `origem_fechamento` permanece legitimamente no Retrato, com escritor e leitor. `app/folha/views_retrato.py:343`, `app/templates/folha/_retrato_barra.html:93`
-- O `empresa_id` conferido no teste pertence ao Fechamento. O trio da Prévia pertence à ida e ao formulário do TXT. Os filtros já presentes na URL do pai são preservados na volta. `app/folha/tests/test_volta_do_fechamento.py:204`, `app/folha/tests/test_volta_do_fechamento.py:208`, `app/folha/tests/test_volta_do_fechamento.py:271`
-- A lista legada do DP ficou fora do diff. A rota efetivamente utilizada renderiza `matriz_dp.html`. `app/holerite/views.py:95`
-
-## 2. Folha, Exportar e TXT
-
-**Equivalência com a main do x_1 confirmada por leitura estática**, considerando 25/12/2026.
-
-| GET de entrada | Empresa inicial | Mês/ano inicial |
-|---|---|---|
-| Vazio | Vazia | 12/2026 |
-| Só empresa | Vazia | 12/2026 |
-| Só mês ou só ano | Vazia | 12/2026 |
-| Empresa e metade do período | Vazia | 12/2026 |
-| Par completo, com ou sem empresa | Vazia | 12/2026 |
-| Empresa inválida | Vazia | 12/2026 |
-
-As duas views ignoram o GET para o preenchimento inicial. Os templates consomem o mês e ano civis. `app/folha/views.py:92`, `app/folha/views.py:444`, `app/templates/folha/index.html:75`, `app/templates/folha/exportar.html:26`
-
-O formulário da Folha conserva o trio dos seletores. A Prévia conserva os três campos ocultos derivados do GET efetivamente recebido. Para um mesmo POST, permanecem os saneadores, a recusa de campos inválidos, a consulta da empresa e o portão de exportação. `app/templates/folha/index.html:76`, `app/folha/views.py:306`, `app/folha/views.py:419`, `app/folha/views.py:104`
-
-A s10 passou a conferir os valores dentro dos formulários por cardinalidade. A geração efetiva do TXT em produção fica [nao verificado]. `app/folha/tests/test_volta_do_fechamento.py:116`, `app/folha/tests/test_volta_do_fechamento.py:204`
-
-## 3. Folha → Fechamento → Folha
-
-Em 25/12/2026, com E representando uma empresa visível, a tabela resulta da leitura do atalho e do juiz da competência. Toda ida leva o envelope com destino `/folha/`. `app/templates/folha/index.html:17`, `app/templates/folha/index.html:38`, `app/ponto/views.py:1128`, `app/ponto/janelas.py:36`
-
-| Entrada ou ação | Ida sem JS | Ida com JS | Volta |
-|---|---|---|---|
-| Qualquer GET da tabela anterior, sem alterar seletores | 01/2027 | 01/2027 | Folha limpa |
-| Escolhe E | 01/2027 | E, 12/2026 | Folha limpa |
-| Altera período com E | 01/2027 | E, 08/2025 | Folha limpa |
-| Limpa E | 01/2027 | 01/2027 | Folha limpa |
-| Altera período sem E | 01/2027 | 01/2027 | Folha limpa |
-| Reescolhe E | 01/2027 | E, 07/2024 | Folha limpa |
-
-A volta limpa significa empresa vazia e período civil 12/2026. A sequência JS agora inclui a reescolha e confere a seta e a página reaberta em cada etapa. Sem JS, o servidor fornece sempre o mesmo `href` inicial. `app/core/tests/test_setas_voltar_origem.py:149`, `app/core/tests/test_setas_voltar_origem.py:207`, `app/core/tests/test_setas_voltar_origem.py:226`
-
-## 4. Juiz do destino
-
-**O defeito funcional da s9 está curado.** A checagem alcança a query efetiva depois da mescla e o caminho sem mescla. O padrão devolvido também passa pela mesma condição. `app/core/respostas.py:93-119`
-
-| Último `partial` efetivo | Resultado |
-|---|---|
-| Ausente ou vazio | Preserva destino |
-| `0`, `1` ou outro texto preenchido | Usa padrão permitido |
-| Padrão também com valor preenchido | `/` |
-| Repetido | Decide pelo último valor |
-
-A precedência de `filtros` sobre a query original coincide com o consumo da Busca. As chamadas sem `recusar_fragmento` conservam o retorno cedo e a mescla da main. `app/core/respostas.py:73`, `app/core/respostas.py:94`, `app/core/respostas.py:100`, `app/holerite/views.py:1136`
-
-Destino externo direto é recusado pelo juiz existente. Autorretorno interno continua possível no juiz genérico. O mapa do Holerite exclui o próprio visualizador. Laço automático nos percursos fornecidos [nao verificado]. `app/core/respostas.py:51`, `app/holerite/views.py:1345`
-
-## 5. Holerite por perfil
-
-| Perfil admitido | Destinos acessíveis |
-|---|---|
-| Titular sem `ver_folha` | Meus |
-| Titular com `ver_folha` | Meus, Matriz, Busca inteira |
-| Gestor sem cadastro de colaborador | Matriz, Busca inteira |
-| Gestor com cadastro de colaborador | Meus, Matriz, Busca inteira |
-
-As condições do mapa correspondem às guardas das três views. A abertura sem titularidade e sem `ver_folha` recebe 404. A origem inválida cai em Meus para documento próprio e Matriz para documento alheio. `app/holerite/views.py:51`, `app/holerite/views.py:1110`, `app/holerite/views.py:1218`, `app/holerite/views.py:1236`, `app/holerite/views.py:1340`
-
-Busca inteira, busca parcial e célula têm provas de `href` de volta. Há provas adicionais que seguem os destinos, conferem filtros, permissões e a casca app simulada. Aparelho real [nao verificado]. `app/core/tests/test_setas_voltar_origem.py:326`, `app/core/tests/test_setas_voltar_origem.py:354`, `app/core/tests/test_setas_voltar_origem.py:397`, `app/core/tests/test_setas_voltar_origem.py:421`
-
-## 6. Asserções, REDs e mutantes
-
-| Percurso | Asserção que acusa a perda |
-|---|---|
-| Padrão com fragmento | Igualdade com `/` ou padrão inteiro. `app/core/tests/test_destino_volta.py:47` |
-| Folha sem JS e com JS | Envelope, competência, seta e reabertura. `app/core/tests/test_setas_voltar_origem.py:149`, `:226` |
-| Histórico | Destino, HTTP 200 e template por permissão. `app/core/tests/test_setas_voltar_origem.py:237` |
-| Inteligência, alerta e tabela | URL filtrada exata em cada subcaso. `app/core/tests/test_setas_voltar_origem.py:266`, `:281` |
-| Retrato inteiro e OOB | Volta ao template inteiro e filtros exatos. `app/folha/tests/test_volta_do_fechamento.py:148`, `:164` |
-| Prévia e Raio-X | Trio na ida e URL do pai na volta. `app/folha/tests/test_volta_do_fechamento.py:195`, `:219`, `:227` |
-| Holerite | `href` exato, acesso ao destino e `partial` efetivo. `app/core/tests/test_setas_voltar_origem.py:310`, `:372` |
-
-O x_9 fornecido registra 3.440 testes verdes e quatro falhas no teste do padrão. A causa detalhada dessas falhas, a execução dos demais mutantes do x_7 e a vinculação da suíte ao hash solicitado ficam [nao verificado]. [nao verificado]
-
-**Mutantes adicionais que faltam conferir:**
-
-- Retirar herança de cada seta exclusivamente no ramo sem empresa. É o bloqueio acima. `app/templates/ponto/fechamento.html:39`
-- Acrescentar um campo de texto com `name="mes"` ao formulário do TXT. O leitor novo captura somente `select` e `input hidden`, permitindo que esse controle adicional escape da comparação de cardinalidade. `app/folha/tests/test_volta_do_fechamento.py:36`, `app/folha/tests/test_volta_do_fechamento.py:116`
-- Acrescentar um segundo atalho ao Fechamento, com outro rótulo, apenas no parcial do Retrato. A contagem de rotas renderizadas cobre a página inicial. O parcial verifica o atalho por rótulo. `app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:369`, `app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:374`
-
-**Houve estreitamento além da pré-seleção.** O leitor estrutural O48 passou de rota para rótulo. A checagem renderizada compensa essa mudança no caso completo exercitado. No parcial falta a contagem equivalente. `app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:94`, `:219`, `:369`, `:374`
-
-A caracterização dos seletores civis deve passar também na main. O selo de includes e o leitor de PDF têm contraexemplos próprios. `app/folha/tests/test_volta_do_fechamento.py:125`, `app/core/tests/test_setas_voltar_origem.py:48`, `app/holerite/tests/test_selo_ha_download_attachment.py:77`
-
-## 7. Classes de regressão e leis de UI
-
-- **Juiz duplicado.** A validação de destino continua concentrada em `destino_volta`. O Holerite consome o juiz e declara as permissões dos destinos. `app/core/respostas.py:80`, `app/holerite/views.py:1345`
-- **Derivação paralela.** O Retrato reutiliza a mesma query do recorte para PDF, Raio-X e volta. A Folha reutiliza os valores dos seletores. `app/folha/views_retrato.py:321`, `app/templates/folha/index.html:25`
-- **Relógio.** As duas views passaram a ler o instante civil uma vez cada, na borda. `app/folha/views.py:92`, `app/folha/views.py:444`
-- **Selo sem mordida.** Existe a lacuna concreta descrita no bloqueio. `app/folha/tests/test_volta_do_fechamento.py:250`
-- **Leis de UI.** Os PDFs tocados continuam consumindo o componente único de L9. A Busca repete a leitura de `partial` no template e na view, com semântica coincidente. Outra violação nova de L2 demonstrada [nao verificado]. `app/templates/holerite/_busca_resultado.html:7`, `:29`, `app/holerite/views.py:1136`, `app/templates/holerite/_celula_lista.html:148`
-
-## FILA
-
-1. Ausência de `Referer` válido cai no padrão Folha ou Matriz. `app/core/respostas.py:82`, `app/templates/holerite/_celula_lista.html:11`
-2. O formulário Filtrar do Fechamento perde o envelope. `app/templates/ponto/fechamento.html:48`
-3. L4 na exportação legada. Gerar TXT e Exportar aparecem para perfil de consulta. Exportar mantém a volta para Rubricas. `app/templates/folha/index.html:120`, `app/templates/ponto/fechamento.html:86`, `app/templates/folha/exportar.html:6`
-4. Inteligência mantém interpolação de células em HTML, filtro de fim do período e permissão de Detalhe separada. `app/templates/inteligencia/index.html:255`, `:315`, `app/colaboradores/views.py:502`
-5. Holerite recompõe a página pai. A reabertura do drawer, o PDF legado de Meus e os emojis permanecem na fila. `app/templates/holerite/matriz_dp.html:29`, `app/templates/holerite/meus.html:22`, `app/templates/folha/index.html:21`
-6. K8 permanece aberto. A escolha manual da empresa envia o período civil exibido, conforme a main. `app/core/juizes.py:837`, `app/folha/views.py:92`, `app/templates/folha/index.html:38`
-
-**Identidade e limite da verificação.** Os 18 hashes de conteúdo dos arquivos alterados coincidem com os identificadores finais do x_1. A identidade Git do commit fica [nao verificado]. A verificação foi em somente leitura. Três janelas de leitura excederam aproximadamente 120 linhas, em `app/folha/tests/test_volta_do_fechamento.py:1`, `:143` e `app/core/tests/test_setas_voltar_origem.py:100`.
-
-_4026 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4030 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
