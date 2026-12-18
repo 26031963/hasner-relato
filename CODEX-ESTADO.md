@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 20:36** · publicado em **18/12/2026 20:36** (UTC-3)
+> Ultima resposta processada: **18/12/2026 20:36** · publicado em **18/12/2026 20:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 20:36 · sessao 99b0a1322557 · ESCADA-PELA-COTA-1312-1825 · construtor · origem=Code
+
+RESUMO: verde | bloqueia 0 | proximo: certificacao Code e opus final | onde: bin/disjuntor.py:2909
+
+A escada automática arma em 98%, desarma abaixo desse limite e avisa quando a cota está ilegível. [Implementação](../bin/disjuntor.py#L2909)
+
+**Resultados locais**
+
+| Teste | Resultado | [nao verificado]
+|---|---|
+| RED contra a base | rc 4, negativa ausente a 98% |
+| Disjuntor, parte 1 | rc 0, 178 jobs |
+| Disjuntor, parte 2 | rc 0, 136 jobs |
+| Orçamento de contexto | rc 0 |
+
+Os quatro mutantes novos caíram: limite em 99%, comparação `>`, armamento com cota ilegível e remoção do ramo da cota. `bin/tests/test_disjuntor.sh:2263-2271`
+
+A chamada sem raiz foi isolada no seu local efetivo, `bin/tests/test_orcamento_contexto.sh:798`.
+
+**[r.md completo](/tmp/tmp.yW5Y1nLVNi/r.md)** — diff por função, RED, inventário dos mutantes, textos pendentes e verificações restantes.
+
+Sem commit. Certificação independente pelo Code e opus final pendentes. Produção [nao verificado]. [nao verificado]
 
 ## 18/12 20:36 · sessao 140995dd9db4 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -1334,30 +1357,4 @@ Verificável por RED, mutantes, teste concorrente da instalação e volta, certi
 
 perguntas de lei: 0. As pendências são de encaixe técnico. `.claude/skills/paradas-e-avais/SKILL.md:40-46`.
 
-## 18/12 20:18 · sessao 43ee57d9cdda · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
-
-RESUMO: verde | proximo: gravar recibo e abrir construtor_s1 | onde: app/docs/RELATO.md:10339
-
-**A. Números.** Conferem 387 saídas (371 + 9 + 7), 50 restantes, 37,12 GiB liberados, 413 refs e 227 arquivos de patch. Das refs, 412 pertencem às cópias removidas e uma à cópia retida. [x_5_auditoria.txt:45-51; app/docs/RELATO.md:10339]
-
-O destino da unidade restante de 494 − 56 − 437 é [nao verificado]. Está fora do lote autorizado neste aval.
-
-**B. Execução.**
-
-- Ref gravada e relida, patch guardado e guarda repetida antes da remoção. Auditoria com zero refs divergentes, objetos ruins ou patches faltantes. [ato5/ato.py:221-245; x_5_auditoria.txt:46-50]
-- As 46 cópias de obras vivas e as quatro vetadas por propriedade do cache estão justificadas pela guarda exigida no aval. [app/docs/RELATO.md:10340]
-- O recibo final contém motivos, refs, patches e disco antes/depois. [app/docs/RELATO.md:10339]
-
-A equivalência integral com a guarda do ato4, o lançamento exato do ato7, a natureza de cada processo vivo e a correspondência integral dos patches com os arquivos originais estão [nao verificado]. A auditoria fornecida sustenta a decisão.
-
-**C. Lei.** Sem oposição. O `!` autoriza o ato nos seus limites. A petreidade entrega a construção ao Codex, com opus final e APROVA-DIFF. [CLAUDE.md:210; CLAUDE.md:297-304; app/docs/CORTES.md:768]
-
-**D. Brief.** Compatível. A regra permanente segue o aval de origem, com ref prévia, remoção sem `--force`, proteção das cópias sujas e selo. [x_4_brief.md:16-20; x_6_aval_de_origem_1212_2010.txt:1]
-
-**E. Pronto.** Faltam linha na skill, selo verde, rito da petreidade e censo por obra comprovando até duas cópias por obra viva e zero por obra pousada. [x_6_aval_de_origem_1212_2010.txt:1; app/docs/BACKLOG.md:2970]
-
-O censo final permanece [nao verificado]. É condição de conclusão da obra.
-
-perguntas de lei: 0
-
-_4514 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4515 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
