@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 17:41** · publicado em **18/12/2026 17:41** (UTC-3)
+> Ultima resposta processada: **18/12/2026 17:42** · publicado em **18/12/2026 17:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 17:42 · sessao 82b50483185a · BO-ROTULO-TERCEIRO-VOCABULARIO · construtor · origem=Code
+
+Entreguei a cura no escopo fechado e o [r.md](r.md:1).
+
+- C19 preservado, com aviso cadastral datado. `app/folha/portas_retencao.py:359`
+- A11 datada, C15 removida e desempate F6 restaurado. `app/escala/services/cadastro_realidade.py:644,1267`
+- REDs documentados e cinco mutantes aplicáveis, cobrindo dono, ausência parcial, leitura comum, desempate e apresentação da data. `app/r.md:18,40`
+
+O resíduo textual do leitor individual permanece registrado por estar fora do escopo autorizado. `app/folha/fora_da_folha.py:355`
+
+Sintaxe Python e aplicabilidade dos patches conferidas. Execução Django, REDs e morte dos mutantes **[nao verificado]**. Certificação pendente com o Code e o Opus.
 
 ## 18/12 17:41 · sessao 5fc7c726f0ac · ESTOQUE-PARADO-1812-1700 · verificador · origem=Code
 
@@ -957,135 +969,4 @@ Contagem de 29 obras: FEITA 7, ABSORVIDA 10, DIVIDA 6 (dinheiro 2), MORTA 0, SEM
 - 1962 — permitir geração do diagrama na cópia (`bin/gerar_diagrama.py:15`).
 - 1975 — tratar as propostas sequenciais e a aplicabilidade desatualizada (`proposta_no_fio.py:70`, `cadastro_realidade.py:480`).
 
-## 18/12 17:25 · sessao 9c2dcd4465ca · BO-ROTULO-TERCEIRO-VOCABULARIO · leitura · origem=Code
-
-RESUMO: achado | proximo: devolver ao construtor com escopo reduzido, preservar o C19 e datar a A11 | onde: app/folha/portas_retencao.py:364
-
-## 1. Decidido pela lei L-129 e L-099
-
-**Não há lacuna de lei.** As duas leis respondem a perguntas distintas sobre o mesmo dia.
-
-- **L-129:** quem tem a próxima ação exigível no fio do dia. Colaborador com pergunta devida e alcançável no app tem precedência sobre o admin. `app/docs/LEIS.md:151`
-- **L-099:** quem responde pela divergência entre cadastro e realidade. Folga não definida é CADASTRO, inclusive com batidas ímpares, e vai à lista do admin. `app/docs/LEIS.md:124`, `app/ponto/management/commands/e6_oraculo.py:77-110`
-
-A sequência dos cortes confirma essa leitura.
-
-| Corte | Consequência vigente |
-|---|---|
-| CONCORDE-CLASSE-B | Folga indefinida é CADASTRO antes da paridade. `app/docs/BACKLOG.md:1713` |
-| FIO-LE-O-JUIZ-EFEITOS, OS-19 e FIO-EXPORTADA-X-O44 | O agrupamento sob LIMBO deixou de decidir o dono. A mudança geral de encaminhamento das perguntas ficou para JUIZ-DE-DONO-DO-DIA. `app/docs/CORTES.md:498-503` |
-| BO-[nome] | Exige oferecer a correção cadastral pelo juiz existente. `app/docs/PROMPTS.md:1662`, `app/docs/BACKLOG.md:1157` |
-| F3-MES-MANDA-E-REATA-NA-FILA | O defeito é julgado por vínculo e mês, pela autoridade existente. O reatamento tem universo próprio. `app/docs/PROMPTS.md:1864` |
-| E3-FIO-PELA-ESCADA-DO-C17 | Proíbe transformar em admin o dia com pergunta devida pelo colaborador. `app/docs/BACKLOG.md:2658`, `app/docs/CORTES.md:560` |
-| E3-V10-QUAL-MAIN e DEGRAU-DONO-E-PORTA | Consolidam a precedência dentro da tarefa do dia. Colab com porta precede admin com porta, seguido de sem porta. `app/docs/CORTES.md:565-567` |
-| CORTE-CADERNO-1330-3-DONO-DO-DIA | Mantém a classificação L-099 pelo cadastro e pelas batidas do próprio dia. `app/docs/CORTES.md:648` |
-
-A L-129 substitui a precedência anterior do fio, enquanto a L-099 continua determinando o encaminhamento da divergência cadastral. O corte de 20/11 preserva essa classificação sem revogar a L-129. `app/docs/LEIS.md:124,151`, `app/docs/CORTES.md:648`
-
-### Os dois dias do pedido
-
-| Data | Folha — resumo | Folha — detalhe | Lista do admin |
-|---|---|---|---|
-| 13/12 | Admin | Admin · Validar no fio | CADASTRO · 13/12 · Plano de Folgas |
-| 16/12 | Colab | Colab · Responder no app | CADASTRO · 16/12 · Plano de Folgas |
-
-Fundamento: fios publicados informados em `x_4_medida.txt:1-5` e autoridades de `app/chamados/services/tarefa_do_dia.py:815-846`, `app/docs/LEIS.md:124,151`.
-
-O PRONTO significa que cada data tem o mesmo dono operacional no resumo e no detalhe. Ambas carregam também o aviso cadastral. Essa interpretação cumpre o pedido literal de `x_3_aval.txt:1-3` e a L-129.
-
-**Bloqueio 1 procedente.** O diff fabrica uma porta administrativa depois da resposta do C19 e o teste exige expressamente a divergência entre os dois leitores. `app/folha/portas_retencao.py:364-376`, `app/folha/tests/test_dono_cadastral_do_dia.py:151-164`
-
-## 2. Menor desenho
-
-O fio mora em **`tarefa_do_dia`**, com sua precedência interna em `_portas_da_tarefa` e sua saída publicada por `porta_da_tarefa`. `app/chamados/services/tarefa_do_dia.py:790-846,1198-1222,1264`
-
-A próxima volta precisa de três operações de leitura.
-
-1. **Folha:** `publicacao_da_retencao` conserva o fio, dono e ação recebidos do C19. Acrescenta o aviso cadastral datado pela L-099, usando o defeito do vínculo histórico no mês civil do dia. `app/folha/portas_retencao.py:353-400`, `app/escala/models.py:1388-1397`
-2. **Resumo e detalhe:** leem os mesmos registros de `tarefas_retencao`. Para o caso medido, o resumo pode apresentar Admin (1) e Colab (1), com as respectivas ações, e o detalhe identifica o dono de cada data junto ao aviso de cadastro. `app/folha/retrato_folha.py:1074-1127,1173-1197`
-3. **Lista admin:** incorpora as datas cadastrais à assinatura de folga existente, com o vínculo, posto e mês civil corretos. O desempate continua em `um_dono_por_dia`, pela L-099. `app/escala/services/cadastro_realidade.py:859-861,1246-1309`
-
-A ação cadastral pode coexistir com a ação exigível do fio. A origem da oferta operacional de Plano de Folgas já existe no C19. `app/chamados/services/tarefa_do_dia.py:775-785,945-950`
-
-## 3. Triagem dos bloqueios 2 a 7
-
-O PRINCÍPIO 7b julga cada achado pela regressão, pelo bug provado no caminho da fatia e pelo cumprimento da entrega obrigatória. `CLAUDE.md:158-170`
-
-| Bloqueio | Procedência e origem | Pouso | [nao verificado]
-|---|---|---|
-| **2 — Data escondida** | Procedente. A ausência de data já existe na A11 da main. O diff cria C15 com data interna, mas deixa a apresentação sem data e falha no PRONTO. `app/escala/services/cadastro_realidade.py:676-679,1189-1192,1402-1405`, `app/templates/escala/cadastro_x_realidade.html:31` | **Bloqueia.** |
-| **3 — C14 + C15** | Procedente. Regressão criada pelo ramo `if publicado`, que pode chegar à remoção da C14 com `dia` ausente ou pertencente à iteração anterior. Há produtor real da C14 e selo de remoção seletiva. `app/escala/services/cadastro_realidade.py:1285-1307`, `app/escala/services/previsto_cego.py:149-156`, `app/escala/tests/test_o143_batida_sem_vinculo.py:485-508` | **Bloqueia.** |
-| **4 — Foto antiga vence juiz atual** | Procedente. Regressão do diff. A F6 manda resolver discordâncias temporais consultando o juiz atual. O novo ramo dá preferência à C15 antiga. `app/escala/services/cadastro_realidade.py:1250-1258,1285-1304`, `app/docs/PROMPTS.md:1858` | **Bloqueia.** |
-| **5 — Relavra de entregue** | Improcedente como violação do gravado financeiro. A relavra periódica do Retrato já existe na main. `app/config/crons.py:1774-1776`, `app/folha/management/commands/lavrar_retrato_folha.py:60-79` | **Não bloqueia por L-092.** |
-| **6 — Substituição de outra causa** | Procedente. O predicado amplo de `espelho_indefinida` já existia no aviso da main. A regressão nova é substituir a ação causal, inclusive a conferência de ausência parcial. `x_2_diff.patch` [anexo], `app/folha/portas_retencao.py:14-30,339-376`, `app/ponto/supra_juiz.py:437-441` | **Bloqueia.** |
-| **7 — Ausência de publicação** | Procedente em parte. A falta de encaminhamento datado é preexistente e está medida. O consumidor novo também ignora fotografias antigas que já contêm `avisos_cadastrais`. `x_4_medida.txt:1-5`, `app/escala/services/cadastro_realidade.py:666-683` | **Bloqueia pelo PRONTO** nos dias abrangidos pela entrega. A ocorrência de fotografia inexistente em produção está [nao verificado]. |
-
-### O que a lei protege no bloqueio 5
-
-`RetratoFolha` é uma projeção persistida para permitir a leitura da tela sem recalcular a frota. Seu escritor substitui periodicamente `linhas` e `lavrado_em`, abrangendo as competências anterior e atual. `app/folha/models.py:283-302`, `app/folha/retrato_folha.py:1464-1479`, `app/folha/management/commands/lavrar_retrato_folha.py:77-79`
-
-O gravado financeiro tem disciplina própria. A L-113 altera a L-092, e a regra consolidada protege o `FechamentoMensal` da competência guardada e preserva o conteúdo e hash dos TXT anteriores. `app/docs/LEIS.md:127,160`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:23-45`
-
-A cura pode alterar a apresentação na relavra normal. A igualdade monetária e de hashes após a implantação está [nao verificado].
-
-**Triagem final do diff apresentado: seis bloqueios mantidos, um descartado como bloqueio.** `CLAUDE.md:163-170`
-
-## 4. Contrato da próxima volta
-
-### Sítios
-
-| Sítio | Entrega |
-|---|---|
-| `app/chamados/services/tarefa_do_dia.py:790-846` | Preservar a precedência L-129 e as ações alcançáveis. |
-| `app/folha/portas_retencao.py:316-400` | Publicar a porta recebida e o aviso cadastral correspondente à causa efetiva. |
-| `app/folha/retrato_folha.py:580-604,1013-1024,1074-1197` | Resumo, detalhe e união coerentes pelas publicações datadas. |
-| `app/escala/services/cadastro_realidade.py:859-861,1188-1192,1246-1350` | A11 datada, cobertura dos dias pertinentes e preservação da F6. |
-| `app/templates/escala/cadastro_x_realidade.html:31`, `app/escala/services/cadastro_realidade.py:1402-1405` | Data legível na tela e no PDF. |
-
-### Casos RED pela regra
-
-- **Pergunta pendente no app:** C19, Folha e detalhe dizem Colab. Lista datada diz CADASTRO. Pergunta continua exigível. `app/docs/LEIS.md:124,151`
-- **Resposta aguardando validação:** Admin / Validar no fio, com aviso cadastral separado e Plano de Folgas na lista. `app/docs/CORTES.md:567`
-- **Terminal, sem âncora ou sem porta:** conservar a resposta publicada pelo C19, inclusive Sem porta ou Sem leitura. `app/chamados/services/tarefa_do_dia.py:775-785,1198-1222`
-- **Ímpar com defeito de folga:** CADASTRO na lista. Folga regularizada no mês do vínculo encerra o aviso. `app/ponto/management/commands/e6_oraculo.py:77-110`, `app/escala/models.py:1388-1397`
-- **Parcial sem período:** preservar a ação de conferência da ausência. `app/folha/portas_retencao.py:14-18`
-- **Vínculo histórico e competência atravessando meses:** datas visíveis no HTML e PDF, com o Plano de Folgas do vínculo e mês corretos. `app/chamados/services/tarefa_do_dia.py:945-950`, `app/escala/views_plano_folgas.py:41-45`
-- **C14 corrigida e lavras discordantes:** remoção seletiva da C14 e desempate F6 pelo juiz atual. `app/escala/services/cadastro_realidade.py:1246-1309`
-- **Retrato anterior, união e usuário sem edição:** leitura coerente dos campos já publicados e indicação da indisponibilidade da ação. Executar também o lavrador para comprovar a relavra sem alteração dos TXT arquivados e do gravado protegido. `app/folha/retrato_folha.py:1013-1024,1085-1127`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-45`
-- **C11:** os candidatos de reatamento continuam obedecendo ao predicado específico do beco. `app/escala/services/cadastro_realidade.py:538-609`, `app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:51-72`
-
-Os casos devem passar pelas portas reais de produção no banco de teste. O selo atual precisa deixar de certificar dois donos operacionais para o mesmo dia. `CLAUDE.md:165-167`, `app/folha/tests/test_dono_cadastral_do_dia.py:151-164`
-
-### Destino do saldo
-
-| Achado da fila de x_1 | Destino |
-|---|---|
-| F1 — Endereço ausente | O leitor C15 pode sair nesta redução. Produtor de publicação singular incompleta [nao verificado]. `app/escala/services/cadastro_realidade.py:671-679` |
-| F2 — C11 + C15 | A retirada da C15 elimina a duplicação introduzida. Preservar o universo próprio da C11. `app/escala/services/cadastro_realidade.py:538-609,1076-1082` |
-| F3 — Contagens | Contagens novas do dono devem fechar com o universo declarado nesta fatia. Saldo anterior de união de `dias` e `saldo` vai ao ESMERIL, dono ESTRUTURA. `app/folha/retrato_folha.py:1013-1024,1392-1440` |
-| F4 — Permissões | Guarda da oferta nova entra no RED. A divergência preexistente entre permissões da lista e do Plano de Folgas fica no ESMERIL, dono ESTRUTURA. `app/escala/views.py:747-767`, `app/escala/views_plano_folgas.py:133-135,180-182` |
-| F5 — Entrega parcial | Defeito de folga permanece CADASTRO, com destino administrativo. Efeito financeiro segue K6 e a porta existente da L-113. O saldo de encaminhamento dos retidos fora do TXT fica para medição, dono ESTRUTURA. `app/folha/export.py:668-705`, `app/docs/CORTES.md:686-688` |
-
-A questão geral de encaminhamento de perguntas pela classificação L-099 continua com **JUIZ-DE-DONO-DO-DIA**, obra já registrada. `app/docs/BACKLOG.md:1239`
-
-## 5. MENOS-E-MAIS — A11 basta?
-
-**Sim, ampliada para representar os dias da pendência.** A classe já descreve a escala sem folga cadastrada e oferece o Plano de Folgas. `app/ponto/services/esmeril_espelho.py:26,96-100`, `app/escala/services/cadastro_realidade.py:859-861`
-
-| Competência | Dias com aviso | Dias cuja pessoa já tem A11 | Saldo de cobertura |
-|---|---:|---:|---:|
-| 12 | 290 | 251 | 39 |
-| 11 | 210 | 150 | 60 |
-| Total | 500 | 401 | 99 |
-
-Dados e diferenças aritméticas de `x_4_medida.txt:1-5`.
-
-Acrescentar datas apenas às A11 já presentes deixaria 99 dias descobertos. O produtor atual verifica o vínculo do fim da janela e a lavra conserva somente a quantidade de ocorrências. Para representar esses dias, a A11 precisa consumir também os avisos cadastrais datados pertinentes, inclusive de vínculo histórico, e fornecer `data` e `dono_do_dia` à lista existente. `app/ponto/services/esmeril_espelho.py:96-101,234-257`, `app/escala/services/cadastro_realidade.py:1327-1350`
-
-A C15 é dispensável pela MENOS-E-MAIS. O saldo é uma deficiência de encaminhamento e apresentação da classe de cadastro existente. `CLAUDE.md:175-180`
-
-**Próxima volta:** reduzir o diff a esse contrato dentro de BO-ROTULO-TERCEIRO-VOCABULARIO, com zero juiz novo e revisão pelos casos acima. `x_3_aval.txt:1-3`, `CLAUDE.md:169-174`
-
-Leitura estática, sem alteração de arquivos. Execução dos RED, cobertura efetiva depois do deploy e situação de entrega das competências do caso permanecem [nao verificado]. [nao verificado]
-
-_4406 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4407 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
