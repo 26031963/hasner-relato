@@ -1,7 +1,227 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 01:59** · publicado em **18/12/2026 02:00** (UTC-3)
+> Ultima resposta processada: **18/12/2026 02:09** · publicado em **18/12/2026 02:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 02:09 · sessao ab083e99fff9 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: achado | proximo: cadeia c59 | onde: app/ponto/motor_calculo_v2.py:2777
+
+**Cura C1–C4 entregue na cópia.** No ensaio em memória, os seis REDs falharam por asserção sobre a c58, os 27 testes da classe passaram na candidata e os sete mutantes morreram por asserção. `app/ponto/tests/test_intervalo_pre_assinalado.py:83`
+
+A execução com Django permanece **[nao verificado]**. O Python disponível devolveu `ModuleNotFoundError: No module named 'django.test'`. `app/ponto/tests/test_intervalo_pre_assinalado.py:7`
+
+## Cura e RED
+
+| Caso | HEAD c58 | Candidata | Evidência |
+|---|---|---|---|
+| C1 | 420 trabalhados, 60 descontados | 480 trabalhados, desconto zero, contador 1 | `app/ponto/tests/test_intervalo_pre_assinalado.py:83` |
+| C2a | `ValueError` | 480 trabalhados, desconto zero, contador 1 | `app/ponto/tests/test_intervalo_pre_assinalado.py:108` |
+| C2b | `ValueError` | `(0, 'tipo do DNA indisponivel', (), False)` | `app/ponto/tests/test_intervalo_pre_assinalado.py:137` |
+| C2c | Duração 60, flag False | Duração 30, flag True | `app/ponto/tests/test_intervalo_pre_assinalado.py:150` |
+| C3 | Indenização 1,0 h | `SEM_ENTRADA` | `app/ponto/tests/test_intervalo_pre_assinalado.py:166` |
+| C4 | Suprimido e indenizado zero | Ambos 10 minutos | `app/ponto/tests/test_intervalo_pre_assinalado.py:174` |
+
+C4 recolhe os cinco campos da pausa antes dos descartes do período aberto. O núcleo ignora o par cuja saída é `None`, portanto os dois campos de duração sem horário daquele período recebem zero no transporte para a subtração aritmética. O controle de rateio verifica essa propriedade. `app/ponto/calculador/nucleo.py:143`, `app/ponto/calculador/alimentacao.py:101`, `app/ponto/tests/test_intervalo_pre_assinalado.py:312`
+
+A catraca conservou 9 pareadores, 54 derivações, composição e ocorrências registradas. `app/core/tests/test_medida_turno_do_par.py:504`, `app/core/tests/test_medida_turno_do_par.py:558`
+
+## Diff
+
+Disponível na cópia, com `git diff --check` verde. [nao verificado]
+
+```text
+ app/ponto/calculador/alimentacao.py              |  17
+ app/ponto/calculador/regras.py                   |  12
+ app/ponto/juiz_batida.py                         |   4
+ app/ponto/motor_calculo_v2.py                    |  49
+ app/ponto/tests/test_intervalo_pre_assinalado.py | 186
+ 5 files changed, 219 insertions(+), 49 deletions(-)
+```
+
+O controle anterior que exigia `ValueError` para a geradora indisponível agora exige a resposta `sem cadastro`, conforme C2. Os controles numéricos receberam candidatos de vínculo para exercer a regra julgada. `app/ponto/tests/test_intervalo_pre_assinalado.py:61`, `app/ponto/tests/test_intervalo_pre_assinalado.py:475`
+
+## Mutantes
+
+Os sete blocos abaixo passaram em `git apply --check --verbose` sobre a candidata. Cada resultado corresponde à execução do respectivo teste em memória. [nao verificado]
+
+**m59_c1_civil** — cai C1, 480 contra 420. `app/ponto/tests/test_intervalo_pre_assinalado.py:91`
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2776,7 +2776,7 @@
+ 
+         def chave_da_pausa(entrada):
+             entrada_local = localizar(entrada)
+-            dia = _dia_turno_juiz.get(entrada_local)
++            dia = _dia_turno_juiz.get(entrada_local, entrada_local.date())
+             # Cada par sem dia julgado tem sua própria apuração, como o avulso.
+             return dia, entrada_local if dia is None else None
+ 
+```
+
+**m59_c2_raise_motor** — cai C2a pela asserção que acusa o `ValueError`. `app/ponto/tests/test_intervalo_pre_assinalado.py:123`
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2089,6 +2089,8 @@
+                     para_dna=True,
+                     celulas={(cid, dia): celula},
+                 )
++                if vinculo_julgado is None and not (getattr(celula, 'dna', None) or {}).get('tipo_escala_id'):
++                    raise ValueError(f'Vínculo gerador indisponível para a pausa de {cid} em {dia}.')
+             else:
+                 vinculos = list(EscalaColaborador.objects.filter(colaborador_id=cid).select_related('tipo_escala'))
+                 if vinculo is not None:
+```
+
+**m59_c2_raise_juiz** — cai C2b pela asserção que acusa o `ValueError`. `app/ponto/tests/test_intervalo_pre_assinalado.py:147`
+
+```diff
+--- a/app/ponto/juiz_batida.py
++++ b/app/ponto/juiz_batida.py
+@@ -183,7 +183,7 @@
+ 
+             tipo_escala = TipoEscala.objects.filter(pk=tipo_id).first()
+             if tipo_escala is None:
+-                return 0, 'tipo do DNA indisponivel', (), False
++                raise ValueError(f'Tipo de escala indisponível para a pausa em {dia}.')
+         if tipo_escala is None:
+             return 0, 'sem cadastro', (), False
+         marcos = dna.get('marcos') or {}
+```
+
+**m59_c2_vinculo_passado** — cai C2c, duração 30 contra 60. `app/ponto/tests/test_intervalo_pre_assinalado.py:163`
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2089,6 +2089,8 @@
+                     para_dna=True,
+                     celulas={(cid, dia): celula},
+                 )
++            elif vinculo is not None:
++                vinculo_julgado = vinculo
+             else:
+                 vinculos = list(EscalaColaborador.objects.filter(colaborador_id=cid).select_related('tipo_escala'))
+                 if vinculo is not None:
+```
+
+**m59_c2_tipo_reserva** — cai C2a, 480 contra 420. `app/ponto/tests/test_intervalo_pre_assinalado.py:125`
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2094,7 +2094,7 @@
+                 if vinculo is not None:
+                     vinculos = [vinculo] + [v for v in vinculos if v.pk != getattr(vinculo, 'pk', None)]
+                 vinculo_julgado = vinculo_do_dia(cid, dia, vinculos, celulas={(cid, dia): celula})
+-        tipo = getattr(vinculo_julgado, 'tipo_escala', None)
++        tipo = getattr(vinculo_julgado, 'tipo_escala', escala)
+         cadastro = cadastro_intervalo_do_dia(tipo, dia, celula=celula, vinculo=vinculo_julgado, posicionar=True)
+         if cadastro[1] in ('sem cadastro', 'tipo do DNA indisponivel'):
+             self._intervalos_sem_cadastro += 1
+```
+
+**m59_c3_default_true** — cai C3, indenização indevidamente presente em `valores` com 1,0 h. `app/ponto/tests/test_intervalo_pre_assinalado.py:171`
+
+```diff
+--- a/app/ponto/calculador/regras.py
++++ b/app/ponto/calculador/regras.py
+@@ -690,7 +690,7 @@
+            ausencia_inteira=None, parciais=None, rubricas_ft=None, tipo_ciclo=None,
+            dobra_normal_min=None, feriado_classificado=True,
+            minutos_base_da_he=None, pausa_base_da_he_min=None,
+-           intervalo_apurado=None, intervalo_indenizavel=None, pares_noturnos=None):
++           intervalo_apurado=None, intervalo_indenizavel=True, pares_noturnos=None):
+     """As rubricas de UM dia. -> Rubricas
+ 
+     OS SEIS ARGUMENTOS NOVOS (S5b-4-REGRAS, 01/10) SAO OPCIONAIS, e a opcionalidade e o contrato:
+```
+
+**m59_c4_continue_antes** — cai C4, 10 minutos indenizados contra zero. `app/ponto/tests/test_intervalo_pre_assinalado.py:188`
+
+```diff
+--- a/app/ponto/calculador/alimentacao.py
++++ b/app/ponto/calculador/alimentacao.py
+@@ -95,16 +95,6 @@
+             _mais('sem_dia_da_jornada')
+             continue
+         e, s = getattr(p, 'efetivo_entrada', None), getattr(p, 'efetivo_saida', None)
+-        if getattr(p, 'intra_devida', None) is not None:
+-            # O núcleo soma os pares fechados. O aberto transporta a pausa
+-            # apurada, mas a sua duração sem horário não reduz esses pares.
+-            desconta_duracao = e is not None and s is not None and s > e
+-            out['intervalo_apurado_por_dia'].setdefault(_dia, []).append((
+-                p.intra_devida, p.intra_gozada, p.intra_descontada_sem_batida, p.intra_suprimida,
+-                p.minutos_intrajornada_indenizada,
+-                p.intra_sem_horario if desconta_duracao else 0,
+-                p.intra_sem_horario_na_base if desconta_duracao else 0,
+-            ))
+         if e is None:
+             # periodo que o motor nao carimbou (aberto antes da janela, ou ramo sem segmento)
+             if getattr(p, 'turno_aberto', False) or getattr(p, 'saida', None) is None:
+@@ -139,6 +129,16 @@
+             out['pares'].append((e, None, _dia))
+             _mais('turno_aberto')
+             continue
++        if getattr(p, 'intra_devida', None) is not None:
++            # O núcleo soma os pares fechados. O aberto transporta a pausa
++            # apurada, mas a sua duração sem horário não reduz esses pares.
++            desconta_duracao = e is not None and s is not None and s > e
++            out['intervalo_apurado_por_dia'].setdefault(_dia, []).append((
++                p.intra_devida, p.intra_gozada, p.intra_descontada_sem_batida, p.intra_suprimida,
++                p.minutos_intrajornada_indenizada,
++                p.intra_sem_horario if desconta_duracao else 0,
++                p.intra_sem_horario_na_base if desconta_duracao else 0,
++            ))
+         if s <= e:
+             # O PAR COLAPSADO PELO BLOQUEIO DO HE100 NAO E INVERTIDO PELA JANELA: o motor o publica em
+             # `dias_sem_previsto_fora_da_janela` (dia + hora da entrada), e o contador diz o que a conta faz
+```
+
+**Os 16 mutantes anteriores da c58 estão [nao verificado].** Seus blocos e nomes individuais não vieram nos anexos nem foram localizados nos arquivos versionados da cópia.
+
+## Comandos
+
+A tentativa de execução direta, sobre a c58 e sobre a candidata, devolveu seis erros de importação em ambos os casos. `app/ponto/tests/test_intervalo_pre_assinalado.py:7`
+
+```bash
+classe=ponto.tests.test_intervalo_pre_assinalado.IntervaloPreAssinaladoTest
+casos=(
+  test_c1_sem_dia_julgado_nao_desconta_cadastro
+  test_c2a_geradora_de_outro_colaborador_sem_tipo_no_dna
+  test_c2b_tipo_do_dna_inexistente
+  test_c2c_juiza_escolhe_vinculo_vigente_sem_celula
+  test_c3_sem_flag_e_sem_apurado_nao_decide_indenizacao
+  test_c4_calculador_recolhe_indenizacao_da_cauda_aberta
+)
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest "${casos[@]/#/$classe.}"
+```
+
+O ensaio em memória executou os métodos reais da obra e os testes acima, com as dependências Django substituídas por dublês e os métodos relevantes dos modelos extraídos por AST. Os comandos foram executados mediante here-doc com `PYTHONDONTWRITEBYTECODE=1 python3 -B - head` e `PYTHONDONTWRITEBYTECODE=1 python3 -B - candidate`. No modo `head`, o carregador leu os quatro módulos diretamente com `git show HEAD:app/<arquivo>`. Resultado da suite oficial **[nao verificado]**. [nao verificado]
+
+## Corpos dos commits [nao verificado]
+
+O HEAD permanece `8baf75e64`. A criação dos commits cabe à sessão pela proibição expressa de `git commit`. O primeiro recorte contém os auxiliares e seis REDs em `app/ponto/tests/test_intervalo_pre_assinalado.py:54`. O segundo contém as curas e a adaptação dos controles existentes.
+
+**RED**
+
+```text
+OBRA: INTERVALO-PRE-ASSINALADO-CONTRATO
+LEI-AKITA: origem=app/ponto/tests/test_intervalo_pre_assinalado.py, testemunha=dia e vinculo julgados e pausa apurada pelo motor, RED=C1 C2a C2b C2c C3 C4, quem-mais-le=motor e calculador, juizes novos=0, padrao=Single Source of Truth
+```
+
+**Cura**
+
+```text
+OBRA: INTERVALO-PRE-ASSINALADO-CONTRATO
+LEI-AKITA: origem=app/ponto/motor_calculo_v2.py::_cadastro_intervalo_da_jornada e calcular_mes, testemunha=vinculo_do_dia e cadastro_intervalo_do_dia, RED=C1 C2a C2b C2c C3 C4, quem-mais-le=calculador.regras.do_dia e calculador.alimentacao.segmentos_do_motor, juizes novos=0, padrao=Single Source of Truth
+```
+
+Certificação RED-CERTO, suite inteira e DIFF de produção **[nao verificado]**, pendentes da cadeia c59. [nao verificado]
 
 ## 18/12 01:59 · sessao a3cbf1ddf077 · O122-ETAPA-2 · construtor · origem=Code
 
@@ -1993,23 +2213,4 @@ A sintaxe dos nove arquivos Python e a aplicabilidade dos seis diffs foram confe
 
 O commit fica a cargo do fluxo autorizado, conforme a proibição expressa do construtor. [nao verificado]
 
-## 18/12 00:14 · sessao 6ef1b42b20b6 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-### c58 — cura construída
-
-Na `main`, o dia órfão recebe cadastro nominal de zero minutos e aplica o piso pela jornada efetiva. (`ponto/services/fechamento.py:1030`, `ponto/motor_calculo_v2.py:2077`, na main.)
-
-A L-020 determina que a pausa siga o DNA congelado da célula. A cura consulta a geradora histórica pela própria juíza de vínculo. (`docs/LEIS.md:71`, `escala/alimentacao.py:298`.)
-
-O `ValueError` fica reservado à ausência simultânea da geradora e do tipo identificado pelo DNA. (`ponto/motor_calculo_v2.py:2089`.)
-
-### RED-CERTO
-
-- Dois testes próprios passaram com modelos simulados. Na c57 e sob o mutante, ambos reproduziram o `ValueError`. (`ponto/tests/test_intervalo_pre_assinalado.py:295`, `:338`.)
-- Aplicabilidade dos 16 mutantes anteriores e suíte Django **[nao verificado]**. [nao verificado]
-
-O [r.md](r.md) contém os quatro casos D1, o mutante `c58_sem_autoridade_da_celula`, o diff de compatibilidade e a mensagem LEI-AKITA para o commit único pelo Code. [nao verificado]
-
-Certificação pendente do Code e do opus **[nao verificado]**.
-
-_4042 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4043 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
