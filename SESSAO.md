@@ -6,10 +6,16 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 17/12/2026 23:44:28.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (43.6 MB). Acoes na janela: **1185**.
+**Medido em 17/12/2026 23:49:50.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (43.7 MB). Acoes na janela: **1191**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 23:49:37 | Bash |  | `cd /home/ronald/saas-hasner; O=PILHA-DA-BATIDA-RECALCULO-INLINE; R=$PWD/logs/$O; V=$R/leitura_c4; mkdir -p $V; python3 - > $V/x_1_bloqueadores_v4.md <<'E' import json from collections import Counter,defaultdict L=[json.loads(l) for l in open('logs/PILHA-DA-BATIDA-RECALCULO-INLINE/decomp_c4_sombra/saida.out') if l.startswith('{')] b=[x for x in L if x.get('registro')=='batida'] print("# v4: bloquea ...` |
+| 23:49:21 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'E' import json L=[json.loads(l) for l in open('logs/PILHA-DA-BATIDA-RECALCULO-INLINE/decomp_c4_sombra/saida.out') if l.startswith('{')] b=[x for x in L if x.get('registro')=='batida'] x=b[0] print(json.dumps(x['aquisicoes_trava'])[:3000]) E` |
+| 23:49:19 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/PILHA-DA-BATIDA-RECALCULO-INLINE/decomp_c4_sombra; python3 - <<'E' import json L=[json.loads(l) for l in open('logs/PILHA-DA-BATIDA-RECALCULO-INLINE/decomp_c4_sombra/saida.out') if l.startswith('{')] from collections import Counter print(Counter(x.get('registro') for x in L)) b=[x for x in L if x.get('registro')=='batida'][:1] def keys(d,p=''): for k,v in d.item ...` |
+| 23:49:14 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/PILHA-DA-BATIDA-RECALCULO-INLINE/decomp_c4_sombra; cat $D/r.rc; ls -la $D; tail -5 $D/rodar.out \| cut -c1-300; wc -l $D/saida.out 2>/dev/null; tail -2 $D/saida.out \| cut -c1-1500` |
+| 23:44:37 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; O=O122-ETAPA-2; python3 $S/marca.py $O "colhido $O sonda_c8/r.rc (23:44 rc=0): frota 408 tipos, 573 colabs: 0 ciclo, 0 inalcancavel, 0 dia fora de 0..6, 0 CSV ilegivel; lista do admin vazia; trava na origem (PK em _validar_hierarquia) vai ao BACKLOG no fecho; construtor_c9 segue" "- travada por: logs/$O/construtor_c9/r.rc"; ...` |
+| 23:44:33 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/O122-ETAPA-2/sonda_c8; head -1 $D/r.md \| cut -c1-300; grep -v "^$" $D/r.md \| sed -n '2,25p' \| cut -c1-300` |
 | 23:44:12 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 23:44:09 | Bash |  | `cd /home/ronald/saas-hasner; ls logs/O122-ETAPA-2/inteira_c8/ 2>/dev/null; cat logs/O122-ETAPA-2/inteira_c8/r.rc 2>/dev/null; pgrep -af "cadeia.*O122\|inteira_c8" \| grep -v pgrep \| head` |
 | 23:44:01 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; O=O122-ETAPA-2; sleep 5; tail -2 logs/$O/construtor_c9/codex.out 2>/dev/null \| cut -c1-200; python3 $S/marca.py $O "colhido $O laco_c8/r.rc (23:43 rc=0): DECIDIDO PELA LEI 7b: reduzir \| contestavel -- B1 (busca perde texto exibido) fica, B2 cadastral (ciclo, _validar_hierarquia sem PK) vai a lista do admin e BACKLOG pela  ...` |
