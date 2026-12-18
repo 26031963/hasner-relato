@@ -1,6 +1,6 @@
 PAREI: ! LIMPEZA-3-ORIGEM-1212-2010 | RESPONDIDA por Ronald (17:56, ATO-DAS-COPIAS-WT-1812-1756) -- apagar as 494 da lista seco4; fica a vetada pela guarda e a que tem commit fora de branch e da main
 PAREI: censo-AVISO-ABONO-EM-DIA-TRABALHADO | RESPONDIDA por brief corrigido (18/12 17:25, a linha de perguntas de lei foi separada do resto)
-AVISO: DISCO-VIGIA / em 79%, volume do Postgres de prod em 79% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 81% antes, 81% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 80%, volume do Postgres de prod em 80% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 81% antes, 81% depois; detalhe na secao Disco do ESTADO
 
 PAREI: censo-PREVISTO-ZERADO-SEM-GUARDA | RESPONDIDA por brief corrigido (18/12 17:13, leitores, escritores e decisoes no HEAD)
 
@@ -10336,6 +10336,10 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 18:26 superado UI-SETAS-CLASSE inteira_s13/r.rc (18:24 rc=0): 20722 testes OK em d14124a04, mas a arvore do pouso e a s14; vale a inteira dela
 - 18:31 colhido PREVISTO-ZERADO-SEM-GUARDA construtor_c13/r.rc (18:30 rc=0): c13 na copia, 24 arquivos; controle e RED nas pistas (recorte_c13); faltam mutantes, volta, verificador, inteira e opus final
 - 18:31 superado PREVISTO-ZERADO-SEM-GUARDA recorte_c12/r.rc (18:30 rc=1): controle com 3 falhas e 7 erros; a c13 parte da c12 e roda os mesmos testes
+- 18:32 colhido APP-MENSAGENS-MSG-0 diag_r9b/r.rc (18:31 rc=0): celula sem marcos NAO e a causa; com e sem marcos, com e sem saida, o dia fica indefinida com a entrada das 19:00 orfa e o chamado encerra
+- 18:32 DESPACHO APP-MENSAGENS-MSG-0: causa do R9 (fixture, produto ou diff) -> Codex leitura
+- 18:35 colhido REGISTRO-LIMPO-1812-1830 r.rc (18:34 rc=0): RESUMO: vermelho / proximo: corrigir a peneira pela estratificacao / onde: app/docs/CORTES.md:724
+- 18:35 colhido REGISTRO-LIMPO arquivo/r.rc (18:33 rc=0): script lido; o ensaio parou sem gravar (linha com menos colunas) e ele pula as ja fechadas; volta ao Codex com a lista completa dos casos
 - 18:31 aval REGISTRO-LIMPO-1812-1830 recebido (PROMPTS, CORTES, BACKLOG REGISTRO-LIMPO): substitui inteiro o REGISTRO-LIMPO-1812-1825 e acrescenta a FONTE UNICA; literal em logs/AVAIS-1812/registro_limpo_1812_1830.txt
 - 18:31 colhido REGISTRO-LIMPO-1812-1825 r.rc (18:29 rc=0): conferencia VERMELHA, aval ja substituido; as divergencias entram no plano do 1830: teto de 300 caracteres no estado (L-109) e prova individual de cada um dos 26 (L-118; TELA-55 consta como nao curada)
 - 18:31 DESPACHO REGISTRO-LIMPO-1812-1830: conferencia do aval, peneira e fonte unica -> Codex | script do arquivo -> Codex | ensaio e gravacao no BACKLOG -> sessao

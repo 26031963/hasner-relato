@@ -1,7 +1,67 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 18:33** · publicado em **18/12/2026 18:34** (UTC-3)
+> Ultima resposta processada: **18/12/2026 18:36** · publicado em **18/12/2026 18:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 18:36 · sessao 2713136f96ec · - · - · origem=Ronald (tmux)
+
+**Causa da sonda: FIXTURE.** O cadastro criado pelo teste deixa a célula de trabalho sem vínculo válido. O classificador acusa `PREVISTO_COM_DIA_INDEFINIDO` mesmo sem minutos previstos e com turno ainda aberto, conforme `app/ponto/supra_juiz.py:211-224,505-507`.
+
+- `_protesta` considera a ata de folga suficiente para retirar o protesto do chamado. `app/ponto/services/cartorio.py:1713-1714`; `app/chamados/juizes.py:507-522`.
+- O fecho imediato `_porm` acontece antes da lavra definitiva, quando não há fio vivo nem outras guardas impeditivas. `app/ponto/services/cartorio.py:1828-1859`.
+- Para `turno_aberto`, a premissa consulta a célula da véspera quando a ata indica folga. A ausência dessa célula resulta em premissa regularizada. `app/chamados/models.py:1381-1402`; `app/chamados/juizes.py:555-568`.
+- A justificativa já foi criada pendente com `chamado_origem` antes do julgamento síncrono disparado pelo `post_save`. `app/ponto/services/justificativa.py:163-178`; `app/ponto/signals.py:197-204,97-114`.
+- A rejeição automática escreve status e descrição em `_gravar_rejeicao`, após o fechamento e a consulta das retenções. `app/ponto/services/justificativa.py:474-487,555-572`.
+
+O mesmo resultado é possível com registros persistidos cuja célula geradora esteja fora da vigência do vínculo, mesmo existindo outro vínculo válido. `app/escala/alimentacao.py:281-298`; `app/ponto/tests/test_fnd_pergunta_a_juiza.py:38-76`. Entretanto, uma pergunta viva impede o fechamento enquanto o veredito `indefinida` continuar acusando. `app/escala/models.py:1927-1928`; `app/chamados/juizes.py:1687-1691`; `app/chamados/models.py:469-483`.
+
+Ocorrência efetiva em produção e comparação histórica do diff [nao verificado].
+
+## 18/12 18:35 · sessao e4f185d8a3b5 · - · - · origem=Ronald (tmux)
+
+**Raiz na fixture.** `PortasEnvio.setUp` não cria `TipoEscala` nem `EscalaColaborador`. A função `cobranca` fabrica células de trabalho sem vínculo gerador (`app/ponto/tests/test_envio_justificativa_unico.py:34-59`). O escritor real recusa explicitamente `montar_dna(None, data, True)` (`app/ponto/management/commands/gerar_celulas.py:73-84`).
+
+A cadeia é:
+
+- A grade consulta todos os vínculos, encontra nenhum, pula a montagem dos marcos antes de consultar o DNA e classifica a linha como folga. A batida remanescente vira órfã da data civil (`app/escala/utils.py:1434-1448`, `1746-1755`, `1923-1946`, `1961-1983`).
+- `_insumos_do_vinculo` reconhece trabalho sem vínculo válido (`app/ponto/supra_juiz.py:211-224`). Como inexiste escala para afirmar encerramento do turno, dispara o ramo especial por data civil, sem previsto, pós-adesão, sem fio vivo e sem cobertura integral (`app/ponto/turnos.py:2074-2091`, `app/ponto/supra_juiz.py:505-507`). O código `PREVISTO_COM_DIA_INDEFINIDO` mapeia para `indefinida` (`app/escala/models.py:1769-1789`).
+- O cartório considera a cobrança sem protesto mediante `ata.tipo_dia='folga'`, transiciona o chamado para resolvido e rejeita as justificativas pendentes associadas (`app/chamados/juizes.py:507-522`, `app/ponto/services/cartorio.py:1711-1717`, `1821-1859`).
+
+A correção mínima proposta é criar vínculo vigente desde `DIA`, com escala 12x36 19h–07h, âncora em `DIA`, célula de trabalho nesse dia e folga no seguinte, utilizando `escala_geradora` e `montar_dna`. Há fixture semelhante em `app/ponto/tests/test_x1_folga_sem_adesao.py:410-427`. O resultado verde após o ajuste permanece [nao verificado].
+
+Com cadastro consistente e vínculo válido, o ramo que acusa trabalho sem vínculo é impossível (`app/ponto/supra_juiz.py:217-224`). Com cadastro materializado incoerente, basta a célula nomear geradora fora da vigência para reproduzi-lo, mesmo existindo outro vínculo vigente (`app/escala/alimentacao.py:281-298`). Ocorrência real em produção [nao verificado].
+
+## 18/12 18:34 · sessao 84718c0881ef · REGISTRO-LIMPO-1812-1830 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir a peneira pela estratificacao | onde: app/docs/CORTES.md:724
+
+**A. Conferência dos fatos**
+
+- Confirmados os 278 históricos e 242 atuais: 108 de tela, 123 de portas e 11 de feriado/prazo. Diferença de 36. `app/docs/BACKLOG.md:2970–3296`, `app/core/juizes.py:494,770,1073`.
+- As contas 592 = 178 + 110 + 33 + 229 + 42, arquivo 363 e 242 = 105 + 26 + 111 fecham nos anexos. Classificações individuais, 74 dívidas de dinheiro e execução do consolidador [nao verificado]. Isso condiciona a execução, sem invalidar o escopo.
+- ENTRADA-DE-OBRA e LACO-MEDE-IMPACTO conferem. A frase do segundo ainda aguarda pouso. `CLAUDE.md:233–239`, `app/docs/CORTES.md:332,717`.
+
+**B. Escopo**
+
+- O construtor da baixa cabe no pedaço 3. A restrição aos construtores está no pedaço 2 de x_1. A baixa exige contador no mesmo commit pela L-118. `app/docs/LEIS.md:141`.
+- O pedaço 4 permanece leitura, com contrato submetido ao chat. [nao verificado] quanto à execução futura.
+
+**C. Leis e correções**
+
+- **L-109:** x_2 resolve o teto de 300 caracteres e a preservação do estado antigo. A marca FECHADA é reconhecida na coluna `[3]`. `app/docs/LEIS.md:137`, `bin/hook_stop_fila1.py:66,173–176`.
+- **L-118:** x_2 corrige o rito. Os 26 são candidatos, sujeitos às quatro condições. TELA-55 permanece expressamente sem cura. O contador precisa medir a condição real, além da redução do tamanho do registro. `app/core/juizes.py:898–900,1511–1516`, `app/docs/LEIS.md:141`.
+- **Divergência restante:** FOLHA-ESTRATIFICA exige filtro causal, universo inteiro, falso positivo e negativo zero e conferência na competência anterior. x_2 omite essas exigências. Além disso, somente dívida estrutural vira fatia, pela L-099. `app/docs/CORTES.md:724`, `app/docs/LEIS.md:124,534`.
+- Antes de abrir eventual obra nova, vale também a quarta pergunta da ENTRADA-DE-OBRA, sobre peça padrão de mercado. `app/docs/PROMPTS.md:3906`.
+
+**D. PRONTO**
+
+Verificável mediante 363 marcas com provas preservadas, 229 vereditos medidos, 111 conclusões, baixas certificadas individualmente e contrato entregue ao chat. O resumo com ponteiro atende ao teto do RELATO. Baixar menos de 26 exige declarar o saldo incompleto. `app/docs/LEIS.md:137,141,157`, `app/core/tests/test_selo_baixa_diferida.py:50–71`.
+
+**Fonte única**
+
+Os três registros existem. A conciliação de 11/12 está documentada. O INVENTARIO-GERADOR consome a GRADE-MESTRA, enquanto `gerar_backlog.py` deriva a tabela de sítios de PENDENTES e preserva o bloco manual de obras. A lei exige autoridade única, mas a escolha da fonte comum ainda pertence ao contrato do pedaço 4. `app/docs/RELATO.md:2385,2398`, `bin/gerar_inventario.py:73,717–718`, `bin/gerar_backlog.py:63–100,109–148`, `CLAUDE.md:14–17,27–28`.
+
+perguntas de lei: 0
 
 ## 18/12 18:33 · sessao f0f3bddc3580 · REGISTRO-LIMPO · leitura · origem=Code
 
@@ -4162,36 +4222,4 @@ def rodar(mes, cid, ini, fim, agora):
 
 [truncado em 20000 de 32022 caracteres]
 
-## 18/12 17:59 · sessao 935e6a569de8 · - · - · origem=Ronald (tmux)
-
-As quatro sondas têm autoridades de leitura disponíveis, e os corpos das funções foram encaminhados ao agente principal.
-
-- **1837** — leitor oficial `regua_das_linhas`, app/folha/porta_export.py:286-294.
-- **1914** — juízes `marcos_inexistentes` e `marcos_acesos`, app/ponto/services/lastro.py:100-117,180-211.
-- **1923** — os 18 colaboradores estão identificados em app/docs/BACKLOG.md:1726. Julgamento pelo `InsumosDoDono`, com `sem_motor=True`, app/ponto/management/commands/e6_oraculo.py:139-195.
-- **2118** — classificação pela autoridade `rubrica_da_folga`, app/ponto/calculador/regras.py:370-377.
-
-Execução, duração e resultados em produção [nao verificado].
-
-## 18/12 17:58 · sessao f753583c8091 · - · - · origem=Ronald (tmux)
-
-- Universo mensal pela função `universo_da_competencia(mes, ano)`, independente de fechamento gravado e respeitando o corte de cada empresa. `app/ponto/services/fechamento.py:505-568`.
-- Pendências pela leitura do espelho usando `data_do_dia` e `minutos_fora_do_dia`. A porta `apurar` restringe colaboradores ativos, portanto a varredura completa deve chamar o espelho individualmente. `app/ponto/services/he_pendente_lavrado.py:32-85,125-184`.
-- Decisões vigentes por `DecisaoHE.objects.vigentes()`. `minutos_na_decisao` é histórico forense e a autorização é por dia. `app/ponto/models.py:1315-1342`.
-- Custo histórico mensal de 117 s por competência de frota, aproximadamente 5,85 minutos para as três competências por árvore. Espelho, aproximadamente 24 minutos por árvore, extrapolando 532 colaboradores em sete minutos. Custo atual [nao verificado]. `app/ponto/services/fechamento.py:2041-2044`, `app/ponto/services/he_pendente_lavrado.py:4-7`.
-- As rubricas diárias exatas podem ser observadas na função mensal em modo leitura e projetadas pela função real `dia_pago.lavrar`, interceptando exclusivamente o `delete` e `bulk_create` para manter seus objetos em memória. `app/ponto/services/fechamento.py:1383-1389,1464-1498`, `app/ponto/services/dia_pago.py:394-397`.
-- A dobra já integra `horas_extras_100_feriado`, subconjunto de HE100, inclusive a folga-feriado pertinente. Descontar uma vez da soma HE50+HE100. `app/ponto/services/dia_pago.py:197-210,259-277`, `app/ponto/motor_calculo_v2.py:1994-2015`.
-
-Nenhum arquivo alterado. Execução na sombra [nao verificado].
-
-## 18/12 17:58 · sessao 9f268f9e10d0 · - · - · origem=Ronald (tmux)
-
-As três linhas são sondáveis pela cópia.
-
-- **2573**: `particionar_verbos` é leitor do comando de arquivamento. O ramo escritor começa após a saída do modo DRY. `app/chamados/services/verbos.py:30-62`, `app/chamados/management/commands/arquivar_prescritos.py:47-101`.
-- **2578**: C6, lâmpada e tranca podem ser consultados em leitura. `app/chamados/juizes.py:974-1110,1130-1152,1346-1384`.
-- **2753**: a tarefa do dia possui precedente de instrumentação explicitamente somente leitura, com o PK do usuário de sistema fornecido previamente ao memo. Isso evita `get_or_create`. `app/chamados/management/commands/diff_e3_sombra.py:109-145`, `app/core/utils.py:6-18`.
-
-Corpos das três funções e ressalvas sobre o guard SQL enviados ao agente principal. Execuções em produção [nao verificado].
-
-_4449 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4452 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
