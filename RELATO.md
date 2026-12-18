@@ -9809,6 +9809,9 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 03:21 colhido O122-ETAPA-2 recorte_c11 (03:20 rc=0 red_mordeu=0) e verif_c11/r.rc (03:20 rc=3): o red.patch da sessao levava o teste junto (53 testes, sem o RED); refeito so com a cura 321243895 (rc antigos em recorte_c11/rc_red_errado); cadeia c11 relancada
 - 03:24 colhido DESLIGADO-PORTA-DO-CHAMADO construtor_k13/r.rc (03:24 rc=0): k13 so de teste (duble le VIA_DESLIGAMENTO do modelo real por AST; fixture do RED de complemento) commitada 724ada2c1 na wt-codex-desligado-porta-do-chamado-031830; red.patch = cura k12; cadeia k13 lancada
 - 03:25 colhido MOTOR-LE-O-TURNO recorte_t9/r.rc (03:25 rc=0): candidata verde, RED morde; volta, verificador e inteira t9 seguem
+- 03:27 ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS (volta_bw3 da CENSO em curso)
+- 03:27 colhido O122-ETAPA-2 recorte_c11/r.rc (03:27 rc=0): com o red.patch certo o RED morde (sem a cura: 263 falhas de subTest da propriedade); volta, verificador e inteira c11 seguem
+- 03:27 colhido DESLIGADO-PORTA-DO-CHAMADO recorte_k13/r.rc (03:27 rc=0): candidata verde (284), RED morde (6 falhas sem a cura k12); volta, verificador e inteira k13 seguem
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
