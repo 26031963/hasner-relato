@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 13:00** · publicado em **18/12/2026 13:00** (UTC-3)
+> Ultima resposta processada: **18/12/2026 13:01** · publicado em **18/12/2026 13:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 13:01 · sessao 5de7ca5ddc21 · - · - · origem=Ronald (tmux)
+
+**Candidata condicional:** DETECTOR-SO-A-1A-PAUSA (BACKLOG:1227), com origem corrigível em `app/chamados/detector_anomalias.py:185-206`, utilizando a cadeia existente em `app/escala/utils.py:354-364`. Impacto atual [nao verificado]. Sonda e censo enviados ao agente principal. Entrada sujeita à medida de dez colaboradores (`CLAUDE.md:233-238`).
+
+**Segunda candidata condicional:** CDV-D2-ROTULO-MENSAGERIA (BACKLOG:1357,2183), divergência de vocabulário confirmada em `mensageria/nucleo/ferramentas.py:1198-1203,1250`. A fonte única existe em `app/folha/retrato_folha.py:78-88`. Impacto atual [nao verificado]. Sonda e censo enviados.
+
+**JA FEITAS:** V-FASE-AS-OF-UNIVERSO (`app/ponto/management/commands/censo_fase_12x36.py:109-118`), O261-V-FASE-NA-LISTA (`app/escala/services/cadastro_realidade.py:475-480`), DONO-NAO-VE-FASE-DESLOCADA (`app/ponto/management/commands/e6_oraculo.py:108-110,174-186`), POSICAO-TOTAL-ATE-A-DATA (`app/relatorios/cartao_pela_celula.py:323-375`, `app/relatorios/pdf_espelho.py:239-245`), POSICAO-PORTA-POR-MOTIVO (`app/folha/fora_da_folha.py:326-351`, `app/chamados/services/tarefa_do_dia.py:890-893,1164-1185`), BO-[nome]-DESTRAVA (`app/folha/retrato_folha.py:1189-1222,1311,1057-1060`).
 
 ## 18/12 13:00 · sessao 1574e0e3597b · - · - · origem=Ronald (tmux)
 
@@ -1545,14 +1553,4 @@ Duas opções de alcance para devolver ao aval, sem instituir lei nova.
 
 **Veredito:** a sonda encontrou 11/11 na origem e cinco pares externos aprovados também pelo tipo estrito. Falta resolver a seleção da fatia e demonstrar o PRONTO financeiro. `x_1_pares.txt:36-38`.
 
-## 18/12 12:21 · sessao d04a80580352 · - · - · origem=Ronald (tmux)
-
-**Q3 — Dobra de feriado compatível com hora devida dentro do marco, ainda sem comprovação por par.**
-
-- Os quatro aumentos de 432 min pertencem integralmente ao subconjunto `he100_feriado`. A janela recorta a entrada em 21:30 e limita a base da HE a 05:42. A dobra de 492 min menos 60 min de intrajornada indenizada explica os 432 min. A intrajornada mínima de 60 min pode existir mesmo sem pausa declarada. `x_1_pares.txt:19-21,24` (anexo fornecido), `app/ponto/motor_calculo_v2.py:3053-3094`, `:1994-2016`, `:774-812`, `:2058-2084`, `app/escala/models.py:6-20`. O perfil, a intra efetiva e a origem específica dos 432 min ficam [nao verificado].
-- A presença da janela exclui folga para o par observado. Domingo previsto segue trabalho normal. A dobra de feriado depende do dia da jornada, ciclo e CCT. Em 08/11, a existência de feriado aplicável fica [nao verificado]. `app/ponto/motor_calculo_v2.py:1713-1714`, `:1056-1087`, `:1017-1037`, `:3928-3996`, `app/core/feriados.py:57-83`.
-- A main calcula zero HE50 e HE100 nos quatro dias. O turno aberto pode creditar trabalhadas dos pares fechados sem transportar HE. Folga comum e folga sem escala certa também têm outras rubricas. O dado deixa [nao verificado] se a main já pagava esses minutos por essas vias ou em outro dia. `app/ponto/motor_calculo_v2.py:3044-3049`, `:2833-2857`, `app/ponto/services/fechamento.py:1217-1251`, `x_1_pares.txt:19-21,24`.
-- A sonda suspende o teto para todos os pares do colaborador na competência, soma HE por dia de períodos normais e FT-feriado e compara com o próprio mensal recalculado. O teste final exclui exatamente a dobra de feriado e verifica somente as 11 origens. O PRONTO permanece sem prova. `x_2_sonda.py:59-62`, `:315-329`, `:335-369`, `:560-569` (numeração contada do anexo). [nao verificado]
-- Medida faltante na sombra: identificar cada período pelos pares e dia do juiz, comparar main e alteração restrita, ler previsto, folga, feriado aplicável, ciclo/CCT, decisão, base HE, intra e rubrica que recebe cada minuto. Reconciliar todas as rubricas e dias com os totais mensais de todos os colaboradores das competências 10 e 11. A dobra de feriado tem evento próprio no TXT, portanto exige comprovação da sua causa. `app/folha/export.py:437-460`, `app/ponto/services/fechamento.py:1217-1251`, `x_4_avais.txt:3995`.
-
-_4214 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4215 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
