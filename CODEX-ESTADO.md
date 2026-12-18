@@ -1,7 +1,153 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 01:41** · publicado em **18/12/2026 01:45** (UTC-3)
+> Ultima resposta processada: **18/12/2026 01:50** · publicado em **18/12/2026 01:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 01:50 · sessao efc3a0a9361a · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 3 | proximo: corrigir os bloqueios e repetir o RED | onde: app/ponto/motor_calculo_v2.py:2773
+
+## 1. Os quatro invariantes do aval
+
+**(a) PASSA na alteração da c58.** Existe uma única seleção da geradora pelo carimbo. `para_dna=True` permite consultar sua proveniência histórica antes da verificação de vigência. Nenhum segundo predicado de vigência foi implementado. `app/escala/alimentacao.py:285-305`
+
+**(b) BLOQUEIA.**
+
+- **B1 — Data civil alimentando a pausa.** O cálculo mensal usa `entrada_local.date()` quando o mapa do juiz não contém a entrada. Esse resultado alimenta a nova apuração diária de intervalo, contrariando o aval de que sem dia julgado a resposta é desconhecida. `app/ponto/motor_calculo_v2.py:2773,2855,2920`
+- **B2 — Default de indenização fora do juiz.** `do_dia` declara `intervalo_indenizavel=True` e utiliza essa entrada para calcular indenização quando falta a apuração do motor. A releitura dos períodos legados também calcula indenização sem consultar a flag. `app/ponto/calculador/regras.py:691,773-781` e `app/ponto/calculador/periodo.py:307-331,747-764`
+
+**(c) PASSA parcialmente.**
+
+- A pré-assinalação sem batida depende da flag. O déficit da pausa batida é indenizado independentemente dela, conforme o complemento da L-031. `app/ponto/motor_calculo_v2.py:2052-2057,2128-2158` e `app/docs/LEIS.md:79-82`
+- A tolerância de HE conserva a fronteira de 10 minutos. O teste atualizado exige zero aos 10 e 11 minutos integrais aos 11. `app/ponto/calculador/regras.py:852` e `app/ponto/tests/test_o280_bateria_da_lei.py:5724-5741`
+- O corte do turno curto está implementado sobre a soma das pontas efetivas, incluindo exatamente quatro horas. Existem testes de fronteira, soma dos pares e recorte das pontas. `app/ponto/motor_calculo_v2.py:2124-2129` e `app/ponto/tests/test_intervalo_pre_assinalado.py:85-134`
+
+**(d) PENDENTE DE POUSO — F1.** O anexo `x_9_red.txt:1-2` informa o resultado de 207 testes da candidata e do RED. DIFF final na sombra e opus final [nao verificado]. [nao verificado]
+
+## 2. Quem mais chama `vinculo_do_dia`
+
+Tomadores diretos encontrados fora dos testes: [nao verificado]
+
+| Arquivo | Linhas das chamadas |
+|---|---|
+| `app/escala/alimentacao.py` | 376 |
+| `app/escala/servico_jornada.py` | 63, 66 |
+| `app/escala/utils.py` | 1084, 1442, 2355 |
+| `app/escala/services/cadastro_realidade.py` | 595, 861 |
+| `app/escala/services/propositor.py` | 448 |
+| `app/ponto/motor_calculo_v2.py` | 2080, 2093 |
+| `app/ponto/calculador/alimentacao.py` | 201, 487 |
+| `app/ponto/services/fechamento.py` | 147, 239, 274 |
+| `app/ponto/services/espelho.py` | 281, 743, 1115 |
+| `app/ponto/services/cadastro_futuro.py` | 88 |
+| `app/ponto/services/vigia_cadastro_futuro.py` | 67 |
+| `app/ponto/turnos.py` | 1926, 2139, 2448, 3390 |
+| `app/ponto/supra_juiz.py` | 185 |
+| `app/ponto/juiz_batida.py` | 304 |
+| `app/ponto/precedencia.py` | 349 |
+| `app/ponto/portas/celula.py` | 1448 |
+| `app/colaboradores/services/ficha.py` | 129 |
+| `app/colaboradores/services/feriado_do_posto.py` | 106 |
+| `app/colaboradores/services/calendario.py` | 509 |
+| `app/chamados/juizes.py` | 2265 |
+| `app/core/feriados.py` | 161 |
+| `app/relatorios/pdf_espelho.py` | 249 |
+
+Chamadas em comandos:
+
+| Arquivo | Linhas |
+|---|---|
+| `app/ponto/management/commands/censo_fase_12x36.py` | 161 |
+| `app/ponto/management/commands/censo_col900.py` | 111 |
+| `app/ponto/management/commands/diff_col900.py` | 69 |
+| `app/ponto/management/commands/diff_calculador.py` | 386 |
+| `app/ponto/management/commands/dna_x_batida_real.py` | 77 |
+| `app/ponto/management/commands/aplicar_col900.py` | 177, 231 |
+| `app/ponto/management/commands/tripwire_celulas.py` | 107 |
+| `app/ponto/management/commands/reconciliar_grade.py` | 196 |
+| `app/chamados/management/commands/auditar_invariantes_chamados.py` | 393 |
+| `app/relatorios/management/commands/vinculo_do_dia_divergentes.py` | 115 |
+
+**Somente a chamada do motor passa `para_dna=True`.** Os demais conservam a recusa da geradora com `data_fim` anterior ao dia ou `data_inicio` posterior. Os carregadores singular e plural também conservam essa semântica. `app/ponto/motor_calculo_v2.py:2086` e `app/escala/alimentacao.py:240,298-305,338-376`
+
+O selo E1 permanece e a c58 acrescenta o controle que exige `None` para a geradora vencida na consulta normal. `app/ponto/tests/test_vinculo_do_dia_pela_celula.py:324-333` e `app/ponto/tests/test_intervalo_pre_assinalado.py:322-325`
+
+## 3. Geradora ausente e tipo presente no DNA
+
+| Informação | Fonte efetivamente lida |
+|---|---|
+| Identificador do tipo | DNA da célula. `app/ponto/juiz_batida.py:180` |
+| Janelas | Marcos congelados do DNA. `app/ponto/juiz_batida.py:186-188` |
+| Modo duração | `dna['intervalo_livre']`. `app/ponto/juiz_batida.py:189` |
+| Flag de indenização | Cadastro atual do tipo identificado. `app/ponto/juiz_batida.py:184,222` |
+| Minutos por duração | `intervalo_duracao_min` do cadastro atual. `app/ponto/juiz_batida.py:145-147,225-227` |
+
+**F2 — Soberania parcial.** A célula governa a geometria. A flag e os minutos por duração permanecem sujeitos ao cadastro consultado na reapuração. O produtor do DNA congela identificador, modalidade e marcos, porém não inclui esses dois valores. `app/ponto/management/commands/gerar_celulas.py:104-113`
+
+A consulta usa a autoridade central de intervalo. A possibilidade de modificar retroativamente o valor da pausa por duração existe porque o cadastro permite alterar `intervalo_duracao_min`. A L-020 protege expressamente dia e marcos. O congelamento histórico dos demais valores precisa de esclarecimento. `app/escala/services/cadastro_tipo.py:240-248,309` e `app/docs/LEIS.md:71`
+
+Há ainda uma reserva pelo tipo do chamador quando a consulta de vínculo devolve `None`. Esse caminho merece atenção particular em células legadas sem identificador do tipo. `app/ponto/motor_calculo_v2.py:2091-2095` e `app/ponto/calculador/alimentacao.py:544-562`
+
+## 4. B3 — O raise restante pode interromper a frota
+
+Dispara quando coexistem estas condições:
+
+- Existe uma célula com `escala_geradora_id` preenchido.
+- A candidata carimbada está indisponível para a consulta de proveniência.
+- O DNA também não contém identificador verdadeiro de tipo.
+
+`app/ponto/motor_calculo_v2.py:2076-2090`
+
+Existe um segundo `ValueError` quando o tipo nomeado pelo DNA precisa ser consultado e não existe no cadastro. `app/ponto/juiz_batida.py:180-185`
+
+A exclusão normal da geradora usa `SET_NULL`, portanto o primeiro erro exige uma referência ainda presente cuja candidata esteja indisponível. Existência desse cenário em produção [nao verificado]. `app/escala/models.py:1831-1835`
+
+**Sim, a exceção pode interromper o fechamento do mês da frota**, inclusive com `propagar_falha=False`.
+
+A apuração por fatia e a passada órfã são executadas antes do `try` por colaborador. O tratamento que deveria registrar a falha e continuar o laço começa depois delas. `app/ponto/services/fechamento.py:965,1039-1041,1073,1530-1540`
+
+O fechamento da frota chama o mensal sem capturar essa exceção entre empresas. `app/ponto/services/fechamento.py:569-584`
+
+## 5. RED e porta real
+
+**Os dois testes próprios mordem pelo motivo correto, por inspeção estática.** [nao verificado]
+
+- `test_cadastro_da_pausa_obedece_ao_vinculo_julgado` exercita três subcasos fora da vigência. Reverter a c58 faz a juíza devolver `None` e o motor levantar o `ValueError` da c57 antes da asserção. Também cobra a chamada à juíza. `app/ponto/tests/test_intervalo_pre_assinalado.py:312-336`
+- `test_desligado_com_celula_le_pausa_congelada_no_dia_orfao` exercita dois subcasos, com a geradora vencida presente e ausente. Ambos chegam ao mesmo erro ao retirar a cura. `app/ponto/tests/test_intervalo_pre_assinalado.py:338-366`
+
+**Os quatro D1 passam pela porta real.** As quatro subclasses herdam o mesmo teste, variando o kernel e a janela. `app/ponto/tests/test_bateria_bo0611_05_ferias_desligado.py:753-801`
+
+O percurso é `_confere_barrado` → `_caso` → `_medir` → `_apurar` → `recalcular_fechamento_mes`, com leitura de `DiaPago` e `FechamentoMensal`. `app/ponto/tests/test_bateria_bo0611_05_ferias_desligado.py:669-678,660-663,614-647,597-605`
+
+O anexo `x_9_red.txt:1-11` confirma 207 verdes na candidata e nove erros no RED, correspondentes aos quatro D1 e aos cinco subcasos próprios. O traceback individual dos nove erros [nao verificado].
+
+## 6. Escritores e leitores dos campos
+
+| Campo | Quem escreve | Quem lê |
+|---|---|---|
+| `escala_geradora_id` | Geração, regeneração, edição e reversão. `app/ponto/portas/celula.py:320,344,350,737,741,1353,1455` | Juíza, motor e julgamento da ata. `app/escala/alimentacao.py:286`, `app/ponto/motor_calculo_v2.py:2076`, `app/ponto/juiz_batida.py:266,297` |
+| `dna['tipo_escala_id']` | `montar_dna`. `app/ponto/management/commands/gerar_celulas.py:83,107` | Guarda do motor e leitor do cadastro diário. `app/ponto/motor_calculo_v2.py:2089`, `app/ponto/juiz_batida.py:180-185` |
+| `data_inicio`, `data_fim`, `ativa` | Abertura e reabertura, fechamento, absorção, encerramento, retroatividade e reversão. `app/colaboradores/services/vinculo.py:278-294,639,728,797,841-843,977-988,1038,1119,1144,1153-1154` | Predicados de vigência em memória e SQL e seleção da geradora. `app/escala/alimentacao.py:197-237,300-305` |
+
+Os leitores indiretos da seleção da geradora estão enumerados no item 2. A c58 lê os três campos e altera o caminho de consulta, sem acrescentar escrita neles. `app/escala/alimentacao.py:285-305` e `app/ponto/motor_calculo_v2.py:2076-2095`
+
+## 7. Achado adicional no diff inteiro
+
+**B4 — A apuração de intervalo do R3 se perde no calculador.**
+
+O motor grava os campos da pausa inclusive no período aberto creditado. `app/ponto/motor_calculo_v2.py:2983-2988`
+
+`segmentos_do_motor` descarta o período aberto antes de recolher `intra_devida`, `intra_suprimida` e a indenização. `app/ponto/calculador/alimentacao.py:95-104,127-135`
+
+Existe um caso próprio que espera precisamente dez minutos indenizados no período aberto. O transporte desse valor até o calculador fica sem cobertura nesse teste. `app/ponto/tests/test_intervalo_pre_assinalado.py:174-190`
+
+**F3 — Indenização da jornada órfã.** Mesmo quando a nova leitura do DNA permite calcular indenização, a passada órfã transporta somente minutos trabalhados. A eventual indenização fica fora do mapa entregue ao `DiaPago` e da soma mensal. Cabe conferir o alcance da L-031 sobre essa jornada. `app/ponto/services/fechamento.py:1050-1055,1244` e `app/ponto/services/dia_pago.py:300-303`
+
+Impacto em colaboradores ou dinheiro de produção [nao verificado].
+
+---
+
+Conferência entregue em leitura. Houve janelas acima do limite solicitado e sobreposição de leitura. Nenhum arquivo foi gravado.
 
 ## 18/12 01:41 · sessao 2b070b47800b · UI-SETAS-CLASSE · verificador · origem=Code
 
@@ -1909,72 +2055,4 @@ LEI-AKITA: padrao=n/a (instrumento)
 OBRA: MOTOR-LE-O-TURNO
 ```
 
-## 17/12 23:53 · sessao 167b7f3ef603 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
-
-RESUMO: achado | proximo: identificar o dono da trava e medir com commit real | onde: app/folha/export.py:612
-
-## 1. Quem é o PID 810576?
-
-**É uma sessão bloqueadora externa ao conjunto conhecido do roteiro.** Seu programa de origem permanece [nao verificado]. Foram 527,1 s estimados de bloqueio em 16 aquisições, com `application_name` vazio. Os PIDs conhecidos do roteiro são 811670 e 811673. (`x_1_bloqueadores_v4.md:9,82-93`)
-
-### Pela porta da batida
-
-| Caminho | Constatação |
-|---|---|
-| `registrar_batida` | Criação ORM seguida do agendamento do fechamento. `app/ponto/registro_batida.py:222-262` |
-| Cartório | Executado sincronamente pelo `post_save`. `app/ponto/signals.py:97-114,167-171` |
-| Mensal | `on_commit(_rodar)` chama diretamente o recálculo. `app/ponto/services/fechamento.py:2178-2216` |
-| Travas | Empresa → colaborador, na conexão transacional corrente. `app/ponto/services/cartorio.py:1064-1091`, `app/ponto/services/fechamento.py:2243-2263` |
-
-Nenhuma abertura de outra conexão escritora foi encontrada nesses caminhos. O `threading.local()` do cartório guarda contexto local. O `atomic(using=...)` do signal contempla savepoint na conexão existente. A configuração SaaS declara apenas o alias `default`. (`app/ponto/services/cartorio.py:37`, `app/ponto/signals.py:97-114`, `app/config/settings/saas.py:83-93`)
-
-### Pelo envelope e instrumento
-
-- `--rodar` executa sequencialmente a guarda, a importação da lavra e o roteiro. (`bin/sombra.sh:136-167,618-628`)
-- Preparo, porta e drenagem manual dos callbacks compartilham o atomic exterior, encerrado por rollback. (`decomp_c4.py:2143-2232`)
-- O observador possui conexão independente, declarada somente leitura, com seu PID registrado no conjunto conhecido do roteiro. (`x_2`, função `Observador.abrir`, linha [nao verificado]; `x_1_bloqueadores_v4.md:9`)
-
-**Há um candidato concreto a concorrência na sombra.** `bin/r5_idempotencia_frota.sh:7-27` abre diretamente um container sem adquirir o `flock` da sombra e executa cartório e fechamento mensal, alcançando a trava da Empresa. Sua execução durante a v4 e sua identidade com 810576 são [nao verificado]. (`bin/r5_idempotencia_frota.py:104-119`, `app/ponto/services/cartorio.py:1064-1091`)
-
-**Os `xact_start` coincidem com o início das batidas?** [nao verificado]. O extrato agrega seis timestamps distintos em 16 aquisições, sem associação temporal absoluta por batida. O roteiro utiliza relógio monotônico e tempos relativos. (`x_1_bloqueadores_v4.md:13-93`, `decomp_c4.py:2112,2352`)
-
-## 2. A espera acontece em PROD?
-
-A v4 demonstra bloqueio **na sombra**.
-
-| Fase | Segundos |
-|---|---:|
-| Aquisição da trava da Empresa | 529,38 |
-| Bloqueio estimado pelo PID 810576 | 527,1 |
-| Mensal | 47,15 |
-| Cartório | 30,19 |
-
-Fonte: `x_1_bloqueadores_v4.md:7,82-93`.
-
-O SQL registrado do bloqueador é recortado. A identidade do escritor, o comando que originalmente adquiriu a trava e sua cadeia de bloqueio permanecem [nao verificado].
-
-O mecanismo de disputa existe no código vivo, pois cartório e mensal adquirem a mesma trava da Empresa. Sua contribuição causal à latência em PROD permanece [nao verificado]. (`app/ponto/services/cartorio.py:1067`, `app/ponto/services/fechamento.py:2256`, `app/folha/export.py:612-613`, `x_1_bloqueadores_v4.md:9`)
-
-**Faltam três passos:**
-
-1. Repetir em sombra isolada, com fotografia anterior e commit efetivo. Identificar todas as conexões, registrar início absoluto de cada batida e capturar a posse e a espera em `pg_locks`. (`decomp_c4.py:2143-2232`) [nao verificado]
-2. Correlacionar em PROD, por sonda de leitura, PID, empresa, request ou comando, aquisição e liberação da trava. Causa em PROD [nao verificado]. (`app/folha/export.py:599-627`)
-3. Estratificar o alcance causal por colaborador e dia no universo integral, conferindo a competência anterior. O estrato lento continua incompleto. (`x_1_bloqueadores_v4.md:5,9`, `app/docs/CORTES.md:713`)
-
-## 3. ENTRADA-DE-OBRA
-
-**Obra registrada, abertura da cura pendente.** (`app/docs/BACKLOG.md:819`, `CLAUDE.md:233-239`)
-
-| Pergunta | Resposta |
-|---|---|
-| **JÁ FAZ?** | O mensal recalcula e deduplica competências. A execução fora da pilha é candidata. `app/ponto/services/fechamento.py:2178-2216` |
-| **QUANTO AFETA?** | Houve 68 batidas medidas entre 931 do universo. Alcance causal em PROD [nao verificado]. `x_1_bloqueadores_v4.md:5,9` |
-| **CABE NA ORIGEM?** | Sítio candidato no agendamento de `recalcular_por_evento`, chamado pela porta da batida. Sua eficácia sobre a contenção depende da identificação do bloqueador. `app/ponto/registro_batida.py:254-262` |
-
-O padrão candidato é **Transactional Outbox — O-OUTBOX**. Já existem `EventoCelula`, `pedido_recalculo`, `recalculado_em` e consumidor financeiro para regenerações. O reaproveitamento deve ser avaliado no contrato de entrada do padrão. (`app/docs/GLOSSARIO.md:17`, `app/docs/PLANO-PADROES.md:10-22`, `app/escala/models.py:1987-2017`, `app/chamados/reconciliador.py:1635-1660`)
-
-**Decisão pela lei viva:** medir a identidade e a posse do bloqueador antes de abrir a cura. (`CLAUDE.md:233-239`, `app/docs/CORTES.md:713`)
-
-Somente leitura. Linhas do roteiro contadas a partir do anexo. Hash Git da cópia [nao verificado].
-
-_4039 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4040 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
