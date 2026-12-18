@@ -1,7 +1,325 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 13:41** · publicado em **18/12/2026 13:41** (UTC-3)
+> Ultima resposta processada: **18/12/2026 13:43** · publicado em **18/12/2026 13:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 13:43 · sessao 582cba4aa017 · MOTOR-LE-O-TURNO · verificador · origem=Code
+
+RESUMO: verde | proximo: construir os RED da 1/N e medir o DIFF seletivo das comps 10, 11 e 12 | onde: app/ponto/turnos.py:1453
+
+## A. Conferência do aval
+
+**AVAL CONFERIDO — MOTOR-1N-ALCANCE-E-DOBRA-1812-1320.** O corte Ronald resolve as duas questões que ficaram abertas no MOTOR-REDUZ, respeitando a LEI-AKITA 9 e a L-123. A cura passa a abranger a classe autorizada, e a dobra devida pelo ciclo recebe a exceção expressa no PRONTO financeiro. `x_1_aval.txt:1-4`, `CLAUDE.md:31-32`, `app/docs/LEIS.md:117`, `app/docs/LEIS.md:146`.
+
+| Referência | Conferência |
+|---|---|
+| HJ026-DOMINGO-1712-1705 | Existe, de 17/12, com os dez domingos e 2.404 min. `app/docs/CORTES.md:707`. |
+| TETO-VIRA-AVISO-1712-1805 | Existe, autoriza a cura pela regra e conserva as 26 h. `app/docs/CORTES.md:710`. |
+| PAR-PELO-TURNO-V6 | Existe, de 23/11, com o teto diário convertido em aviso. `app/docs/PROMPTS.md:2852`. |
+| COMP11-SEM-TRAVA-1712-1845 | Existe, autoriza o recálculo da 10 e 11 pela L-113. `app/docs/CORTES.md:714`. |
+| MOTOR-REDUZ-1812-1135 | Confirmado pelo recorte fornecido. `x_8_recorte_vivo.md`, PROMPTS:3995. |
+| MOTOR-1N-ALCANCE-E-DOBRA-1812-1320 | Confirmado pelo recorte fornecido, com registro às 13:35 do aval das 13:20. `x_8_recorte_vivo.md`, PROMPTS:4001. |
+| BACKLOG:2538 | Existe na cópia e contém a MOTOR-LE-O-TURNO. A atualização dos dois avais de 18/12 consta do x_8. `app/docs/BACKLOG.md:2538`. |
+| DOIS-DAS-OITO, col988, 472 min | Consta do aval x_2. Confirmação independente [nao verificado]. |
+
+A cópia contém os registros anteriores de 17/12. Os registros posteriores são comprovados pelo x_8 fornecido. A identidade Git do hash permanece [nao verificado].
+
+### Competência 10
+
+O rótulo **exportada** de x_5 está incorreto perante o dado mais recente. A sonda das 12:44 informou zero TXT, pagamento manual e holerite publicado. O próprio cadastro da guarda documenta a mesma situação e a retirada da competência 10. `x_8_recorte_vivo.md`, RELATO:5, `app/ponto/services/fechamento.py:39-53`.
+
+Pela L-113, o mensal pode recalcular. A diferença entre devido e pago manualmente vai ao DP. Permanecem a trilha, a preservação dos TXT anteriores quando existirem e o DIFF exigido pelo aval antes do opus final. `app/docs/LEIS.md:160-161`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:25-36`, `x_1_aval.txt:4`.
+
+A única competência guardada é 09/2026. `app/ponto/services/fechamento.py:39-53`.
+
+## B. Critério e encaixe
+
+**Juiz existente confirmado.** `turno_cruza_meia_noite(hi, hf)` responde à pergunta sobre a escala prevista. Retorna verdadeiro quando os dois marcos existem e `hf <= hi`. Também contempla a jornada de 24 h com marcos iguais. `app/escala/servico_jornada.py:104-111`.
+
+O encaixe autorizado é o ramo de fechamento E→S de `parear_turnos`, depois do julgamento vigente da L-084 e antes do corte do teto diário. `app/ponto/turnos.py:1437-1463`.
+
+- Ler a classe sobre os marcos do dia da jornada, recorrendo a `_data_do_turno`, que `_mk` já utiliza. Atenção ao fato de que `_m_fecho` atualmente consulta a data civil da entrada. Preservar o juiz de pertença e suas guardas, sem antecipar a fatia DIA. `app/ponto/turnos.py:255-331`, `app/ponto/turnos.py:1437`.
+- Importar `turno_cruza_meia_noite` localmente, seguindo exatamente o precedente de `_data_do_turno`. A função recebe dois horários, é pura e dispensa consulta ao banco. `app/ponto/turnos.py:296-298`, `app/escala/servico_jornada.py:104-111`.
+- Quando o par válido exceder o teto diário, mas couber nas 26 h, a classe autorizada segue pelo fecho normal e recebe o carimbo de excesso. As demais classes seguem pela separação vigente e pelo C9. `app/ponto/turnos.py:1453-1463`, `app/ponto/turnos.py:1495-1502`.
+- Preservar a autoridade da L-084, a absorção de pausa, os pares degenerados e a posição da saída. `app/ponto/turnos.py:1356-1362`, `app/ponto/turnos.py:1441-1452`, `app/ponto/turnos.py:1464-1499`.
+
+**Dia sem marcos:** o juiz da classe responde falso e `_teto_da_jornada` devolve o envelope do chamador, que no fecho em fluxo é de 26 h. Marcos iguais também devolvem esse envelope, sem teto diário a converter em aviso. `app/escala/servico_jornada.py:111`, `app/ponto/turnos.py:73-86`, `app/ponto/turnos.py:1440`.
+
+O limite absoluto é **1.560 min**. A cura deve conservar o corte acima dele, inclusive quando o previsto somado às quatro horas exceder esse número. `app/ponto/turnos.py:390`, `app/docs/CORTES.md:710`.
+
+O dono de cada ocorrência continua sendo o juiz da L-099, lido pela lavra. `app/ponto/services/teto_na_lista.py:68-83`, `app/ponto/management/commands/e6_oraculo.py:53`, `app/docs/LEIS.md:124`.
+
+## C. Efeito na classe
+
+### Medido
+
+| Competência | C9 main | Selecionados A | Restantes do corte |
+|---|---:|---:|---:|
+| 10/2026 | 13 | 3 | 10 |
+| 11/2026 | 13 | 8 | 5 |
+| 12/2026 | 5 | [nao verificado] | [nao verificado] |
+
+Fontes: `x_5_numeros.md:17-20`, `app/docs/CORTES.md:710`.
+
+O universo consolidado de x_5 tem 12 colaboradores medidos, zero incompletos. Os únicos colaboradores com aumento informado são col129 e col155. `x_5_numeros.md:17-19`.
+
+Na competência 10, os três domingos adicionais geram os seguintes deltas:
+
+- Trabalhado +1.626,6 min.
+- Noturno +1.755,6 min.
+- Intrajornada +180 min.
+- Ausência de aumento de HE sem decisão no consolidado dessa competência.
+
+`x_5_numeros.md:17-18`.
+
+Na medida consolidada, a HE sem decisão aumenta de 4.238,2894801 para 5.966,2894801 min. A diferença de **1.728 min** corresponde às quatro dobras informadas. Descontada a exceção autorizada, o delta líquido medido é zero. `x_5_numeros.md:5-17`, `x_1_aval.txt:3`.
+
+### Outros pares da frota
+
+**Nenhum outro par nominal está demonstrado como novo fechamento** além dos identificados no raspado. [nao verificado].
+
+Há controles antigos que precisam ser reconsiderados pelo alcance novo:
+
+- **col879:** o teste tem escala 20:00–05:00 e par candidato de 1.287 min, inferior às 26 h. A classe cruza meia-noite. O teste documenta botão errado, mas x_5 registra resultado indeterminado para 17/10. A validade das bordas reais permanece [nao verificado]. `app/ponto/tests/test_h_portao_teto_do_dia.py:6-36`, `x_5_numeros.md:3`.
+- **col451:** com a geometria fornecida de 19:00–07:00, pertence à classe geométrica. Se as bordas forem válidas pelo juiz e o par chegar ao ramo autorizado, o novo corte o alcança. A classificação real permanece [nao verificado]. `x_6_conferencia_reduz.md`, seção B, `app/escala/servico_jornada.py:104`.
+- **col788:** os marcos 14:00–22:00 citados no laudo são diurnos. Seus pares excedentes conservam o corte. Horários completos das batidas [nao verificado]. `x_3_lei_criterio.md:16`, `app/ponto/turnos.py:1453`.
+
+### Medida que falta
+
+O próprio x_5 contém uma inconsistência de contagem. Declara nove dos onze pares de origem medidos e três adicionais na opção A, mas publica onze pares selecionados na A. A opção B declara nove selecionados, com oito na competência 11. `x_5_numeros.md:3`, `x_5_numeros.md:17-20`.
+
+Além disso, os dois pares de 29/11 estão expressamente fora da medida, e o corte HJ026 também situa 22/11 na competência 12. A competência efetiva de cada identidade precisa sair da janela da respectiva empresa. `x_1_aval.txt:4`, `app/docs/CORTES.md:707`, `app/ponto/services/teto_na_lista.py:70`.
+
+O DIFF final precisa publicar, nas três competências:
+
+- Universo completo, pares identificados pelas duas batidas, dia do turno, marcos, classe, duração, teto e resultado final.
+- Validade dos papéis E/S, dono L-099 e ocorrências C9 sem duplicação.
+- Janela de HE ativa ou desligada, vigência, extras declaradas, decisões e pendências.
+- Trabalhadas, noturnas, intrajornada, HE50, HE100, componente feriado e cada aumento sem decisão por colaborador e dia.
+- Dobra efetivamente devida pelo ciclo, com base e suprimido discriminados.
+- Diferença do gravado para o DP da competência 10.
+
+`app/docs/CORTES.md:710`, `app/docs/CORTES.md:713`, `app/docs/LEIS.md:117`, `app/docs/LEIS.md:161`, `x_1_aval.txt:4`.
+
+O PRONTO definitivo da frota permanece [nao verificado]. Isso não altera a cor da conferência do aval.
+
+## D. Minutos antes do marco
+
+### Caminho até o gravado
+
+Com a janela vigente e aplicável, o caminho existente é suficiente.
+
+| Etapa | Autoridade |
+|---|---|
+| Par fechado pelo juiz | `app/ponto/turnos.py:1500` |
+| Motor recebe o pareamento | `app/ponto/motor_calculo_v2.py:551` |
+| Conversão em período | `app/ponto/motor_calculo_v2.py:578` |
+| Consulta das duas pontas | `app/ponto/motor_calculo_v2.py:3053` |
+| Cadastro, vigência, L-084 e decisão | `app/ponto/motor_calculo_v2.py:1677` |
+| Recorte da entrada | `app/ponto/janela_he.py:127` |
+| Publicação do excesso da entrada | `app/ponto/motor_calculo_v2.py:1895` |
+| Base efetiva de cálculo da HE | `app/ponto/motor_calculo_v2.py:3058` |
+| Cálculo do excedente | `app/ponto/motor_calculo_v2.py:3147` |
+| Pendência que sobrevive à célula missing | `app/ponto/services/espelho.py:760` |
+| Publicação de `he_fora_da_janela` | `app/ponto/services/espelho.py:817` |
+| Atribuição de `sem_decisao` | `app/ponto/services/he_pendente_lavrado.py:104` |
+| Gravação do retrato | `app/ponto/services/he_pendente_lavrado.py:238` |
+| Gestão de HE lê o retrato | `app/ponto/views.py:942` |
+
+O dinheiro segue pelo `FechamentoMensal` e pelo `DiaPago`, provenientes do resultado do motor. O recorte antecede a escrita das rubricas. `app/ponto/services/fechamento.py:1217-1222`, `app/ponto/services/fechamento.py:1420`, `app/ponto/services/dia_pago.py:204-207`, `app/ponto/services/dia_pago.py:395`.
+
+### Janela desligada
+
+**A garantia universal de HE pendente não existe com a janela desligada.** A leitura do cadastro devolve `None`, a entrada continua crua, a saída também continua crua e o espelho deixa de produzir pendências da janela. `app/ponto/motor_calculo_v2.py:1562-1567`, `app/ponto/motor_calculo_v2.py:1720-1722`, `app/ponto/motor_calculo_v2.py:1876-1878`, `app/ponto/motor_calculo_v2.py:1928-1930`, `app/ponto/services/espelho.py:743-768`.
+
+Existe inclusive selo exigindo a preservação do cálculo com a janela desligada. `app/ponto/tests/test_janela_he_regra.py:161-168`.
+
+Contraexemplo de fixture, em dia comum, com o par de 780 min, previsto líquido de 432 min e 60 min suprimidos:
+
+- Janela ligada, piso zero, extra declarada zero: base 492 min. HE = 492 − (432 + 60) = **0 min**.
+- Janela desligada: base 780 min. HE = 780 − (432 + 60) = **288 min**, sendo 120 HE50 e 168 HE100.
+
+`app/ponto/janela_he.py:127-136`, `app/ponto/motor_calculo_v2.py:3053-3059`, `app/ponto/motor_calculo_v2.py:3147-3162`.
+
+Para impor pendência mesmo com o cadastro desligado, seria necessário alterar a guarda da janela em `app/ponto/motor_calculo_v2.py:1562` e seu leitor no espelho em `app/ponto/services/espelho.py:743`. Isso mudaria expressamente o comportamento cadastral da L-097. A autorização dessa alteração está [nao verificado].
+
+**Motor intocado na cura autorizada.** O DIFF precisa exercitar a condição desligada. Se aparecer aumento de HE crua, a condição financeira do aval impede o pouso. A configuração efetiva dos demais pares da frota está [nao verificado]. `app/docs/LEIS.md:117`, `CLAUDE.md:31-32`, `x_1_aval.txt:3`.
+
+## E. Volta da t9
+
+| Arquivo e função | Destino para a 1/N |
+|---|---|
+| `app/ponto/turnos.py:1453` — `parear_turnos` | Manter a recuperação seletiva do fecho, limitada à classe autorizada. |
+| `app/ponto/turnos.py:172` — carimbo | Aproveitar o conceito de excesso da t9. Carimbar os fatos no ramo que decidiu, com situação por par. |
+| `app/ponto/turnos.py:190` — leitor | Ler separados e fechados com aviso, confirmando a situação no resultado final. |
+| `app/ponto/turnos.py:390` — envelope | Preservar as 26 h. |
+| `app/ponto/turnos.py:1014` — O68b | Voltar integralmente à main. |
+| `app/ponto/turnos.py:1091` — O95 | Voltar integralmente à main. |
+| `app/ponto/turnos.py:1245` — `_vespera` | Voltar à main, incluindo a guarda de ocupação. |
+| `app/ponto/turnos.py:1356` — absorção | Voltar à main, retirando `separadas_na_absorcao`. |
+| `app/ponto/turnos.py:1507` — pós-passes | Voltar às chamadas da main. Retirar o julgamento tardio generalizado do excesso. |
+| `app/ponto/services/teto_na_lista.py:39` — `medir` | Aproveitar a leitura do aviso, mantendo também os separados. |
+| `app/ponto/services/teto_na_lista.py:110` — `lavrar` | Preservar chave histórica e idempotência. |
+| `app/escala/services/cadastro_realidade.py:105` — assinatura C9 | Texto compatível com as duas situações e dono vindo do juiz. |
+| `app/escala/services/cadastro_realidade.py:431` — `_teto_do_dia` | Aproveitar a formatação, com situação por item. |
+| `app/ponto/management/commands/lavrar_teto_do_dia.py:26` — `handle` | Resumir o universo misto. |
+
+### Lista do admin
+
+A t9, como fornecida, é insuficiente. Seu leitor contempla somente fechados, e o snapshot inteiro recebe `pares_fechados=True`. A main contempla somente separados. `x_7_diff_t9_sem_testes.patch`, `app/ponto/turnos.py:190-219`.
+
+O contrato da 1/N exige:
+
+- Uma linha por identidade das duas batidas, por PK e identidade de instância quando não houver PK.
+- Situação individual, **par separado** ou **jornada fechada, conferir excesso**.
+- Validação do resultado final para descartar carimbos de candidatas posteriormente absorvidas.
+- Compatibilidade com snapshots históricos, que representam pares separados.
+- Contador igual ao universo lavrado, preservando horário cadastrado, horário real, vínculo do dia e dono.
+
+`app/ponto/turnos.py:190-219`, `app/ponto/services/teto_na_lista.py:75-105`, `app/escala/services/cadastro_realidade.py:431-444`, `CLAUDE.md:28-30`.
+
+A ausência de duplicação na futura implementação precisa do RED de troca de segmentos. [nao verificado].
+
+## F. Censo fechado
+
+Censo estático dos leitores diretos do teto, carimbo, pareamento e suas portas, incluindo os destinos de publicação e escrita relevantes à fatia. A integração executada dos consumidores transitivos permanece [nao verificado].
+
+### leitores:
+
+- `app/escala/servico_jornada.py:104` — juiz da classe.
+- `app/ponto/turnos.py:190` — leitor do carimbo.
+- `app/ponto/turnos.py:237` — envelope da véspera.
+- `app/ponto/turnos.py:1071` — O68b.
+- `app/ponto/turnos.py:1162` — O95.
+- `app/ponto/turnos.py:1440` — teto do fecho.
+- `app/ponto/turnos.py:1544` — batidas carregadas.
+- `app/ponto/turnos.py:1958` — pareamento por segmentos.
+- `app/ponto/turnos.py:2067` — encerramento do dia.
+- `app/ponto/turnos.py:2123` — dias encerrados.
+- `app/ponto/turnos.py:2155` — leitura de turnos.
+- `app/ponto/turnos.py:2194` — leitura de turnos.
+- `app/ponto/turnos.py:2310` — turno aberto vivo.
+- `app/ponto/turnos.py:3224` — carga em lote.
+- `app/ponto/turnos.py:3358` — `CargaDaJanela.turnos`.
+- `app/ponto/turnos.py:3363` — turnos para grade.
+- `app/ponto/turnos.py:3436` — leitura por dia.
+- `app/ponto/motor_calculo_v2.py:551` — pareamento do motor.
+- `app/ponto/motor_calculo_v2.py:985` — turnos do juiz.
+- `app/ponto/adaptador_motor.py:36` — conversão em períodos.
+- `app/ponto/motor_calculo_v2.py:3053` — janela do par.
+- `app/ponto/motor_calculo_v2.py:3198` — janela no Partido.
+- `app/ponto/motor_calculo_v2.py:3509` — janela no Comercial.
+- `app/ponto/services/teto_na_lista.py:68` — lavra C9.
+- `app/ponto/services/teto_na_lista.py:120` — leitura do snapshot.
+- `app/escala/services/cadastro_realidade.py:431` — lista C9.
+- `app/escala/services/cadastro_realidade.py:1022` — incorporação à lista.
+- `app/chamados/services/vigia_fio.py:192` — fio do admin.
+- `app/ponto/management/commands/lavrar_teto_do_dia.py:26` — comando da lavra.
+- `app/ponto/management/commands/e6_oraculo.py:159` — turnos para julgamento do dono.
+- `app/escala/utils.py:1141` — turnos pela carga.
+- `app/escala/utils.py:1587` — alimentação da grade.
+- `app/escala/utils.py:2050` — grade consome o juiz.
+- `app/escala/servico_jornada.py:249` — turno noturno completo.
+- `app/escala/servico_jornada.py:403` — classificação de falta.
+- `app/escala/regua_defesa.py:153` — observado.
+- `app/escala/regua_defesa.py:353` — realizado.
+- `app/escala/services/semana_do_posto.py:120` — semana.
+- `app/escala/services/meio_periodo.py:168` — meio período.
+- `app/escala/services/propositor.py:117` — proposta.
+- `app/escala/services/propositor.py:152` — pares fechados da proposta.
+- `app/escala/services/propositor.py:522` — proposta por escala.
+- `app/escala/services/impacto_troca.py:18` — impacto da troca.
+- `app/escala/services/escala_auto.py:87` — escala automática.
+- `app/escala/detector_proposta.py:65` — detector de proposta.
+- `app/ponto/services/espelho.py:632` — espelho.
+- `app/ponto/services/he_pendente_lavrado.py:101` — pendências de HE.
+- `app/ponto/services/gestao_he.py:428` — Gestão de HE.
+- `app/ponto/services/gestao_he.py:483` — Central.
+- `app/folha/porta_export.py:205` — predicado de retenção por HE.
+- `app/folha/export.py:1136` — retenção do colaborador.
+- `app/ponto/nucleo.py:48` — materialização.
+- `app/ponto/utils_turno_orfao.py:31` — órfãos.
+- `app/ponto/services/diagnostico_escala.py:143` — diagnóstico.
+- `app/ponto/services/piso_intervalo.py:48` — intervalo.
+- `app/ponto/services/lastro.py:317` — lastro.
+- `app/ponto/services/triagem_batida.py:176` — triagem.
+- `app/ponto/services/passivo_s84.py:82` — passivo.
+- `app/ponto/services/esmeril_espelho.py:104` — esmeril.
+- `app/ponto/services/vigia_pareador_celula.py:99` — vigia.
+- `app/ponto/services/bordas_realizado.py:66` — realizado.
+- `app/ponto/status_dia.py:273` — estado do dia.
+- `app/ponto/views.py:1603` — leitura de turnos.
+- `app/ponto/views.py:1648` — entrada indexada por PK.
+- `app/ponto/views.py:3440` — leitura histórica.
+- `app/ponto/turno_leitura.py:89` — janela larga.
+- `app/ponto/turno_leitura.py:95` — janela estreita.
+- `app/chamados/juizes.py:464` — disputa.
+- `app/chamados/juizes.py:2458` — cruzamento.
+- `app/chamados/models.py:1413` — fato turno aberto.
+- `app/chamados/services/disputa_emissao.py:783` — emissão.
+- `app/chamados/services/materializacao.py:403` — materialização.
+- `app/chamados/services/materializacao.py:522` — contagem.
+- `app/chamados/services/fila_por_causa.py:197` — fila.
+- `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:146` — migração.
+- `app/colaboradores/services/feriado_do_posto.py:474` — feriado.
+- `app/colaboradores/services/drawer.py:50` — presença.
+- `app/colaboradores/services/calendario.py:355` — calendário.
+- `app/relatorios/pdf_espelho.py:252` — PDF.
+- `app/relatorios/management/commands/vinculo_do_dia_divergentes.py:124` — divergências.
+- `app/ponto/management/commands/reconciliar_fantasmas.py:96` — reconciliação.
+- `app/ponto/management/commands/censo_fase_12x36.py:180` — censo de fase.
+- `app/ponto/management/commands/verificar_nucleo.py:29` — conferência do núcleo.
+- `app/ponto/management/commands/vigia_plantio_overnight.py:38` — vigia.
+- `app/ponto/management/commands/detectar_par_relampago.py:56` — par relâmpago.
+- `app/ponto/management/commands/detectar_ausencias.py:339` — ausências.
+- `app/ponto/management/commands/marcar_abandono_provisorio.py:46` — abandono.
+- `app/ponto/management/commands/emitir_turno_aberto_retroativo.py:88` — emissão retroativa.
+- `app/ponto/management/commands/dna_x_batida_real.py:69` — DNA x realizado.
+
+### escritores:
+
+- `app/ponto/turnos.py:187` — carimbo em memória.
+- `app/ponto/turnos.py:1453` — decisão do fecho em fluxo.
+- `app/ponto/turnos.py:1500` — turno fechado.
+- `app/ponto/turnos.py:1080` — fecho O68b.
+- `app/ponto/turnos.py:1168` — fecho O95.
+- `app/ponto/services/teto_na_lista.py:113` — snapshot C9.
+- `app/config/crons.py:561` — disparo da lavra C9.
+- `app/ponto/nucleo.py:63` — `TurnoMaterializado`.
+- `app/ponto/motor_calculo_v2.py:2012` — rubrica da dobra.
+- `app/ponto/motor_calculo_v2.py:3013` — relato Cadastro x Realidade do motor.
+- `app/ponto/services/espelho.py:817` — publicação da pendência.
+- `app/ponto/services/he_pendente_lavrado.py:252` — snapshot de HE.
+- `app/ponto/management/commands/lavrar_he_pendente.py:38` — disparo da lavra.
+- `app/ponto/portas/he.py:66` — decisão humana grava
+
+[truncado em 20000 de 26922 caracteres]
+
+## 18/12 13:43 · sessao fe72ccd9190a · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar conferencia e seguir construtor da fatia a | onde: bin/disjuntor.py:3388
+
+**A. Aval confere.**
+
+- O objetivo da 3b e o congelamento estão comprovados pelos anexos x_2 e x_3. O corte posterior redefine a ordem autorizada, conforme `CLAUDE.md:208-211` e `app/docs/CORTES.md:700`.
+- Os 276 turnos e 1,208 ponto de cota constam em `app/docs/BACKLOG.md:2965`. São totais de 99 minutos, equivalentes a 0,732 ponto/hora (`x_5_recorte_vivo.md:17`). Medição bruta e posterior [nao verificado].
+- Sem conflito com a lei viva. A separação entre mecânica e política respeita L-002, L-004 e L-117 (`app/docs/LEIS.md:60,62,140`). A prioridade decorre do corte literal.
+
+**B. Ordem.**
+
+- A fatia a pode seguir com o contrato conferido, inclusive a separação dos selos pétreos. O orquestrador permanece sem construtor até o registro pousar (`x_4_contrato_registro.md:13-17`, `x_1_aval.txt:2-4`, `CLAUDE.md:293-305`).
+- Atenção ao portão existente. Para nova abertura, o disjuntor exige o recibo do aval mais recente vinculado à obra. A existência desse recibo [nao verificado]. (`bin/disjuntor.py:3388-3390,3568-3577`).
+
+**C. Dossiê futuro.**
+
+- Quem publica o próximo passo e quem decide acordar a sessão, preservando os juízes existentes (`bin/acorda.py:85-106`, `CLAUDE.md:251-260`).
+- Migração da ACORDA e do PROXIMO, com reserva única e prevenção de despacho duplicado (`bin/acorda.py:215-245`).
+- Encaixe da fatia b por dependência técnica, preservando o portão da pétrea e a cobertura integral do registro (`x_4_contrato_registro.md:11-17`).
+- Janelas comparáveis de 99 minutos, mesma unidade de medida e zero ociosidade entre passos efetivamente despacháveis (`x_5_recorte_vivo.md:17`, `.claude/skills/fila-e-dossie/SKILL.md:16-35`).
+
+São definições técnicas do dossiê, regidas pela PARADA 5 (`.claude/skills/paradas-e-avais/SKILL.md:40-46`).
+
+perguntas de lei: 0
 
 ## 18/12 13:41 · sessao 3af221f76355 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -1057,20 +1375,4 @@ Contar células cortadas e colaboradores distintos por layout. Resultado [nao ve
 
 **Decisão de despacho:** priorizar as sondas 1 e 2. Liberar construção conforme o resultado da entrada. A terceira fica como reserva. As três medidas atuais estão [nao verificado]. `CLAUDE.md:233-238`.
 
-## 18/12 13:01 · sessao 5de7ca5ddc21 · - · - · origem=Ronald (tmux)
-
-**Candidata condicional:** DETECTOR-SO-A-1A-PAUSA (BACKLOG:1227), com origem corrigível em `app/chamados/detector_anomalias.py:185-206`, utilizando a cadeia existente em `app/escala/utils.py:354-364`. Impacto atual [nao verificado]. Sonda e censo enviados ao agente principal. Entrada sujeita à medida de dez colaboradores (`CLAUDE.md:233-238`).
-
-**Segunda candidata condicional:** CDV-D2-ROTULO-MENSAGERIA (BACKLOG:1357,2183), divergência de vocabulário confirmada em `mensageria/nucleo/ferramentas.py:1198-1203,1250`. A fonte única existe em `app/folha/retrato_folha.py:78-88`. Impacto atual [nao verificado]. Sonda e censo enviados.
-
-**JA FEITAS:** V-FASE-AS-OF-UNIVERSO (`app/ponto/management/commands/censo_fase_12x36.py:109-118`), O261-V-FASE-NA-LISTA (`app/escala/services/cadastro_realidade.py:475-480`), DONO-NAO-VE-FASE-DESLOCADA (`app/ponto/management/commands/e6_oraculo.py:108-110,174-186`), POSICAO-TOTAL-ATE-A-DATA (`app/relatorios/cartao_pela_celula.py:323-375`, `app/relatorios/pdf_espelho.py:239-245`), POSICAO-PORTA-POR-MOTIVO (`app/folha/fora_da_folha.py:326-351`, `app/chamados/services/tarefa_do_dia.py:890-893,1164-1185`), BO-[nome]-DESTRAVA (`app/folha/retrato_folha.py:1189-1222,1311,1057-1060`).
-
-## 18/12 13:00 · sessao 1574e0e3597b · - · - · origem=Ronald (tmux)
-
-**Nenhuma obra anterior à FERIADO-BOTAO-FAIXA ficou comprovada como candidata livre no recorte 1488–2176.** O51b está absorvida pela B1, O162 depende do escritor em voo e O311 depende da cobrança e do FCM em voo. `app/docs/BACKLOG.md:1313,1612,1794`.
-
-**FERIADO-BOTAO-FAIXA** permanece candidata condicionada à sonda visual enviada ao agente principal. O corte autoriza a fila do Codex, o produtor publica a faixa roxa e o template mantém restrições de altura e overflow. Impacto atual [nao verificado]. `app/docs/PROMPTS.md:3250`, `app/colaboradores/services/calendario.py:795-797`, `app/templates/colaboradores/partials/_calendario_grade.html:69,100,159-160`.
-
-**JÁ FEITAS — baixáveis:** O51b (`app/docs/BACKLOG.md:1313`, `app/relatorios/pdf_espelho.py:468-469,547-548`) · O47 (`app/core/middleware.py:76-82`, `app/core/observ.py:112-152`) · O87 (`app/escala/models.py:625-670`) · O167 (`app/core/admin.py:59-76`, `app/colaboradores/admin.py:33,48`, `app/ponto/admin.py:38`, `app/escala/admin.py:32`) · O137-ESTA-EXPORTADA-K6 (`app/chamados/services/passivo_validado.py:132-146`) · GEOFENCE-PERGUNTA-AO-JUIZ (`app/ponto/services/geofence.py:418-444`) · ORIGEM-DISPUTA-S84-RETRO (`app/ponto/models.py:24`) · SELFIE-RETRO-SEM-ULTIMA-BATIDA (`app/ponto/management/commands/marcar_foto_ausente_retro.py:96-104`) · EMPRESA-ID-ISDIGIT (`app/relatorios/views.py:1592`) · BUILDER-POR-POSTO (`app/relatorios/views.py:1499-1557`) · FERIADO-BOTAO-CORTADO (`app/templates/colaboradores/partials/_calendario_grade.html:97-100`).
-
-_4233 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4235 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
