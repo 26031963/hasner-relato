@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 18:28** · publicado em **18/12/2026 18:29** (UTC-3)
+> Ultima resposta processada: **18/12/2026 18:29** · publicado em **18/12/2026 18:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 18:29 · sessao 9d4ff0bf67e2 · REGISTRO-LIMPO-1812-1825 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: ajustar o arquivo e comprovar as 26 baixas pela L-118 | onde: app/docs/LEIS.md:141
+
+**A. Conferência**
+
+- Os números 592, 178, 110, 33, 229, 74 e 42 coincidem com x_3. A recontagem original permanece [nao verificado]. A soma dos quatro baldes fecha em 363.
+- Confirmados na cópia os 242 pendentes, sendo 108 de tela, 123 de portas e 11 de feriado/prazo. `app/core/juizes.py:387,494,770,1073`.
+- A tabela histórica contém 278. A diferença de 36 confere. Os 105 válidos, 26 superados e 111 inconclusivos permanecem classificações do laudo [nao verificado]. `app/docs/BACKLOG.md:2978`.
+
+**B. Escopo**
+
+- A interpretação sobre o construtor da O31 cabe no aval. A baixa foi expressamente autorizada no terceiro pedaço, sujeita à L-118. A proibição de construtores das dívidas continua valendo. `app/docs/LEIS.md:141`.
+- A peneira deve medir pela função real, por competência, incluindo exatamente 10 colaboradores e casos com exportação errada na decisão. `CLAUDE.md:233–239`, `app/docs/CORTES.md:717`.
+- O prefixo terminal proposto funciona. `ARQUIVADA` isoladamente não é reconhecida. `bin/hook_stop_fila1.py:66,157–177`.
+
+**C. Divergências com a lei viva**
+
+- **L-109:** prefixar preservando integralmente o estado antigo viola o teto de 300 caracteres em linhas como `app/docs/BACKLOG.md:2357`. Preservar a história no RELATO resolve. `app/docs/LEIS.md:137`.
+- **L-118:** os 26 ainda carecem de comprovação individual. TELA-55, classificado como superado em x_4, está expressamente registrado como tela ainda não curada. `app/core/juizes.py:898–900`.
+- Encontrar smoke no código também é insuficiente. A condição exige clique efetivo, e o censo aceita correspondência textual de rota. `app/core/juizes.py:1065–1071`, `app/core/portas_da_tela.py:151`.
+- x_2 acerta ao conservar os pendentes sem prova de saída. Deve também registrar a pergunta no topo do RELATO quando ocorrer condição ambígua, universo vazio ou número fora da condição. `app/docs/LEIS.md:141`.
+
+**D. PRONTO verificável**
+
+- 363 marcas terminais com balde e prova, preservando a história. `bin/hook_stop_fila1.py:157–177`.
+- 229 decisões individuais medidas e registradas, respeitando o teto de 25 linhas por marco. `CLAUDE.md:233–239`, `app/docs/LEIS.md:157`.
+- 111 conclusões e 26 baixas comprovadas, saldo esperado de 216 na base atual. Conferência por arquivo e impressão, contador de saída, teste que morde e reversão. `app/core/registro_baixa.py:84–104`, `app/core/juizes.py:1516`, `app/docs/LEIS.md:141`.
+
+Impacto financeiro e medições de frota [nao verificado]. Isso impede declarar o PRONTO, conforme `app/docs/LEIS.md:141` e `CLAUDE.md:233–239`.
+
+**perguntas de lei: 0** — a L-118 resolve o procedimento e determina quando uma pergunta individual deve subir. `app/docs/LEIS.md:141`.
 
 ## 18/12 18:28 · sessao 26074191036f · - · - · origem=Ronald (tmux)
 
@@ -3444,15 +3477,4 @@ A forma exata de colher o diário é interceptar `_forma_da_leitura` durante `re
 
 Detalhes encaminhados ao agente principal. Nenhuma execução do banco [nao verificado].
 
-## 18/12 17:57 · sessao a8008a3f8ea3 · - · - · origem=Ronald (tmux)
-
-As quatro sondas são viáveis por leitura dos juízes reais. Encaminhei ao agente principal os corpos das funções, os critérios e as referências.
-
-- 1462 — Pareador e autoridade do vínculo. `app/ponto/turnos.py:592-607,3295-3389`
-- 1622 — Derivação do realizado usada pelo escritor. `app/ponto/services/fechamento.py:1334-1337`
-- 1674 — Validação vigente e juiz da folga lançada. `app/chamados/models.py:4164-4202`, `app/ponto/precedencia.py:212-237`
-- 1795 — Retrato recortado à matrícula sintética, enriquecido pelo juiz da Gestão de HE. `app/ponto/services/gestao_he.py:234-395`
-
-Resultados e duração em produção [nao verificado].
-
-_4446 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4447 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
