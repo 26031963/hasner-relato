@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 17:37** · publicado em **18/12/2026 17:37** (UTC-3)
+> Ultima resposta processada: **18/12/2026 17:41** · publicado em **18/12/2026 17:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 17:41 · sessao 5fc7c726f0ac · ESTOQUE-PARADO-1812-1700 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir contrato do wizard e explicitar espera da auditoria | onde: app/escala/services/cadastro_tipo.py:173
+
+**A. Conferência**
+
+- **REMEDE:** encerramento confirmado. **ACORDA:** x_2 corrige corretamente a premissa de x_1. Reprovada na c4, pousada na c8 em `4f68724a8`. `app/docs/RELATO.md:817,1032,1332`. Cron atualmente ativo [nao verificado].
+- **EV:** os 36/242 tipos e 41 colaboradores conferem com os registros, mas a medição de produção é [nao verificado]. Isso não altera o destino. PAR encerrada e dona escolhida compatível. `app/docs/RELATO.md:4767`, `app/docs/BACKLOG.md:834,2165,2950`.
+- **Wizard:** conferem a porta POST, o apagamento da pausa e os consumidores diretos. **Divergência:** na personalizada sob pai, a base vem de `tipo_base_ref` do POST. A herança citada por x_2 ocorre no outro ramo. Corrigir o contrato e acrescentar esse caso ao RED. `app/escala/services/cadastro_tipo.py:166-175,231`, `app/escala/views_wizard.py:98-108`, `app/escala/tests/test_jm_derivado.py:77`, `app/chamados/services/limbo_folgas.py:92`.
+- **CUSTO:** manter aberta procede. O efeito registrado pertence à ACORDA-NA-PORTA-USO. Zero ocorrências em 885 agentes [nao verificado], portanto falta prova para encerrar. `bin/disjuntor.py:589,692`, `app/docs/RELATO.md:8926,8976`.
+- **PREVISTO:** a classificação de INTERVALO como ordem e O317 como arquivo comum é sustentada pelo código. `app/ponto/services/fechamento.py:994,1106,2019`, `app/ponto/portas/celula.py:118,617`. Medida 697/653/602 pares, zero alterações e censo em voo [nao verificado]. Não impedem a decisão de sequência, condicionada ao censo atualizado.
+- **LIMPEZA:** 886/490 e execução do seco4 [nao verificado]. O inventário precisa confirmar a lista. `app/docs/BACKLOG.md:2967`.
+
+**B. Escopo**
+
+O aviso cabe no aval, preservadas as validações existentes inclusive após confirmação. `app/escala/services/cadastro_tipo.py:302-309`. A abertura do construtor PREVISTO deve esperar o resumo da auditoria, conforme a proibição literal de x_6. A cronologia do commit `5f5967071` está [nao verificado].
+
+**C. Leis**
+
+MENOS-E-MAIS, L-001, L-002, L-004 e RAIA-NAO-FICA-PARADA sustentam o encaminhamento, observadas as correções acima. `CLAUDE.md:175-192`, `app/docs/LEIS.md:59-62`, `app/docs/PISTA.md:48`. O fechamento da O317 segue seu rito próprio. `app/docs/CORTES.md:706`.
+
+**D. PRONTO**
+
+Verificável por RAIAS atualizada, destinos registrados, inventário nominal no RELATO e PREVISTO reapontada. `app/docs/BACKLOG.md:9,1533,2010`. A execução posterior do aviso exige os REDs de x_2 corrigidos. CUSTO exige primeiro efeito real registrado.
+
+perguntas de lei: 0
 
 ## 18/12 17:37 · sessao 4601edf40308 · AUDITA-REGISTROS · leitura · origem=Code
 
@@ -1061,16 +1088,4 @@ A C15 é dispensável pela MENOS-E-MAIS. O saldo é uma deficiência de encaminh
 
 Leitura estática, sem alteração de arquivos. Execução dos RED, cobertura efetiva depois do deploy e situação de entrega das competências do caso permanecem [nao verificado]. [nao verificado]
 
-## 18/12 17:25 · sessao d45eaf81a594 · - · - · origem=Ronald (tmux)
-
-Faixa 2613–2659 auditada, com 27 obras.
-
-- FEITA: 10
-- ABSORVIDA: 5
-- DIVIDA: 5, dinheiro 0
-- MORTA: 2
-- SEM PROVA: 5
-
-Tabela, referências e correções enviadas ao agente principal.
-
-_4405 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4406 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
