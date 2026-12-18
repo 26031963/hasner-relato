@@ -1,7 +1,218 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 14:34** · publicado em **18/12/2026 14:34** (UTC-3)
+> Ultima resposta processada: **18/12/2026 14:35** · publicado em **18/12/2026 14:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 14:35 · sessao c559b9036b38 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: achado 2 | proximo: aplicar os diffs e repetir os REDs | onde: app/ponto/motor_calculo_v2.py:750
+
+- **c65:** defeito preexistente na main. A expectativa de 15/11 está correta. (`app/ponto/motor_calculo_v2.py:750`, `app/docs/LEIS.md:119`).
+- **c72 D16:** erro na comparação das chaves do teste. As demais asserções se sustentam pela leitura do código. (`app/ponto/turnos.py:1616`, `app/ponto/tests/test_intervalo_pre_assinalado.py:1551`).
+
+## 1. Caminho do c65
+
+### Atas e reivindicação
+
+Os dois registros são S gravadas em 16/11, às 04h e 08h. Ambas as atas reconhecem essas batidas como entrada e saída. (`app/ponto/tests/test_intervalo_pre_assinalado.py:1187–1189,957–969`).
+
+| Ata | Marcos | Distâncias em minutos | L-084 |
+|---|---|---:|---|
+| 15/11 | 23:00–10:00 | 300 / 120 | Mantém os papéis |
+| 16/11 | 00:00–12:00 | 240 / 240 | Cala os papéis |
+
+Fonte: `app/ponto/tests/test_intervalo_pre_assinalado.py:1170–1189`, `app/ponto/motor_calculo_v2.py:2371–2375`.
+
+A segunda ata sai no PASSO 1. A primeira publica `{16/11 04:00: E, 16/11 08:00: S}`. O conjunto `atas_recusadas` fica vazio, pois nenhuma segunda ata chegou a disputar aqueles minutos. (`app/ponto/turnos.py:1711–1723,1742–1746,1812–1819`).
+
+### Pareamento e mudança do dia
+
+| Etapa | Resposta |
+|---|---|
+| Juiz inicial | Mapa vazio. `_dia_do_turno` publica entradas gravadas E, e o lote contém duas S. (`app/ponto/motor_calculo_v2.py:981–994`) |
+| Pareamento alimentado pela ata | E04–S08, período fechado de 240 minutos. (`app/ponto/turnos.py:873–894,1390,1428,1497`) |
+| Dia geométrico | 15/11. A entrada 04h é anterior a 10h e a distância modular até 23h é 1.140 minutos, superior a 90. A saída 08h cabe no envelope da véspera, encerrado às 14h de 16/11. (`app/ponto/turnos.py:78–88,234–237,308–315`) |
+| Alimentação do mapa | `04:00 → 15/11`, publicada pela cura. (`app/ponto/motor_calculo_v2.py:582–590`) |
+| Releitura da ata | `_periodos_pelo_marco` enumera as datas civis das batidas. Examina somente 16/11. (`app/ponto/motor_calculo_v2.py:639–640,672`) |
+| Aceitação indevida | A consulta informa somente as recusas por colisão. A segunda ata está fora desse conjunto e o leitor devolve seu período completo. (`app/ponto/motor_calculo_v2.py:677`, `app/ponto/juiz_batida.py:415–425`) |
+
+**O dia vira 16/11 exatamente na linha 750:**
+
+```python
+_dmap[ent] = dia
+```
+
+A linha 755 também registra o aceite integral do par como pertencente ao dia 16. O laço mensal lê essa atribuição na linha 2865, grava-a na linha 3069 e entrega o mapa na linha 3301. (`app/ponto/motor_calculo_v2.py:745–760,2865,3069,3301`).
+
+### Vínculo e limites da chamada
+
+- O teste instancia o motor do primeiro vínculo, encerrado em 15/11, e chama `calcular_mes` abrangendo 15–16/11. Ambos os dias passam pelos limites inclusivos da chamada. (`app/ponto/tests/test_intervalo_pre_assinalado.py:1176–1178,971–985,1190–1191`, `app/ponto/motor_calculo_v2.py:2926–2929`).
+- A releitura da segunda ata seleciona sua geradora. Além disso, `eh_dia_trabalho` e `marcos_do_dia` consultam a célula do colaborador pela data solicitada, inclusive quando o vínculo recebido pelo motor é o primeiro. (`app/ponto/juiz_batida.py:319–329`, `app/escala/alimentacao.py:285–301`, `app/escala/models.py:1234–1243,1264–1282`).
+- Com o dia errado já atribuído, a L-084 diária julga os marcos de 16/11. Os 240 minutos passam pelo ramo legado, abaixo do gatilho de 360 minutos, com desconto e indenização zerados. (`app/ponto/motor_calculo_v2.py:2961–2985,2120–2146,3344–3351`).
+
+### O que faria a main
+
+A main também entregaria **16/11, 240 trabalhados, desconto zero e indenização zero**, por um caminho ligeiramente diferente.
+
+O lado removido de x_5 mostra que ela já descartava a segunda ata pela L-084 antes da disputa. Porém, a alimentação do mapa com a entrada gravada S ainda não existia. A releitura da ata de 16/11 conservava o período e a atribuição mensal recaía na data civil pela ausência da entrada no mapa. (`x_5`, lado removido, `app/ponto/turnos.py:1708–1718`, `app/ponto/motor_calculo_v2.py:571–580,729–736,2655–2666,3050–3096`).
+
+Execução independente da main [nao verificado].
+
+### A resposta pela regra
+
+- **L-084:** 300/120 mantém a primeira ata apta a publicar papéis. 240/240 silencia a segunda. (`app/docs/LEIS.md:118`, `app/ponto/turnos.py:1703–1714`).
+- **L-085:** o período pertence ao plantão reconhecido de 15/11. (`app/docs/LEIS.md:119`, `app/ponto/turnos.py:308–315`).
+- **L-132:** protege o novo par após a troca de vínculo. Nesta fixture existe um único par. O ramo de virada exige um par anterior fechado e a confirmação dos dois juízos. (`app/docs/LEIS.md:155`, `app/ponto/motor_calculo_v2.py:2826–2827,2871–2901`).
+- **Reivindicação:** a primeira ata que publica conserva os minutos que reivindicou. (`app/ponto/turnos.py:1803–1819`).
+
+**Veredito: 15/11, 240 minutos, desconto zero, indenização zero.** A falha expõe o defeito da main que permaneceu na releitura da ata. A correção de D16 na publicação dos papéis está certa. (`app/ponto/tests/test_intervalo_pre_assinalado.py:1193–1206`, `app/ponto/motor_calculo_v2.py:2182–2221`).
+
+## 2. Falha c72 D16
+
+`papel_por_minuto_da_ata` publica chaves `datetime` locais, sem fuso, truncadas ao minuto. O teste compara timestamps com fuso, produzidos por `instante()` e `localizar()`. (`app/ponto/turnos.py:1616–1617`, `app/ponto/tests/test_intervalo_pre_assinalado.py:17–18,1551`, `app/ponto/motor_calculo_v2.py:73–79`).
+
+Corrigida a chave, a leitura sustenta todas as asserções seguintes:
+
+| Asserção | Fundamentação |
+|---|---|
+| `atas_recusadas == set()` | A primeira ata tem distâncias 300/210 e sai pela L-084. A segunda, 60/0, publica os papéis. (`app/ponto/tests/test_intervalo_pre_assinalado.py:1530–1552`, `app/ponto/turnos.py:1711–1714,1812–1819`) |
+| Um período 04–08 | A ata de 16 recupera os instantes das batidas e aceita o par integral. (`app/ponto/motor_calculo_v2.py:663–760`) |
+| Dia 16/11 | A entrada gravada S recebe a data da ata efetivamente aceita. (`app/ponto/motor_calculo_v2.py:745–755,2865,3069`) |
+| Medidas `(240, 0, 0)` | Janela desligada. Duração declarada, ausência de pausa batida e bruto de exatamente 240 minutos acionam a guarda de jornada curta. (`app/ponto/tests/test_intervalo_pre_assinalado.py:915–918`, `app/ponto/motor_calculo_v2.py:2182–2221,3344–3351`) |
+| Lista CxR vazia | A lista reinicia vazia. O julgamento diário 60/0 é negativo e a pontualidade conserva essa resposta. (`app/ponto/motor_calculo_v2.py:2719,1686–1694,2488,2652,2414–2444,3303`) |
+| Partição | Previsto de 300 minutos, trabalhado de 240, HE zero e pendente zero. `240 + 0 + 0 = 240`. (`app/escala/utils.py:2421–2435`, `app/ponto/motor_calculo_v2.py:3401–3420`, `app/ponto/tests/test_intervalo_pre_assinalado.py:1383–1388`) |
+
+Execução das asserções posteriores à falha da chave [nao verificado].
+
+## 3. Correções mínimas
+
+### Teste — D16 [nao verificado]
+
+Normalizar a chave esperada conforme o contrato do publicador. (`app/ponto/turnos.py:1616–1617`).
+
+```diff
+diff --git a/app/ponto/tests/test_intervalo_pre_assinalado.py b/app/ponto/tests/test_intervalo_pre_assinalado.py
+--- a/app/ponto/tests/test_intervalo_pre_assinalado.py
++++ b/app/ponto/tests/test_intervalo_pre_assinalado.py
+@@ -1548,7 +1548,9 @@
+         # D-1: |04-23|=300 e |08-11:30|=210. D: |04-03|=60 e 0.
+         papeis = papel_por_minuto_da_ata(self.colab, vespera, DIA,
+                                        celulas={vespera: ata1, DIA: ata2}, batidas=lote)
+-        self.assertEqual({lote[0].timestamp: 'E', lote[1].timestamp: 'S'}, papeis)
++        self.assertEqual({
++            localizar(b.timestamp).replace(tzinfo=None, second=0, microsecond=0): papel
++            for b, papel in zip(lote, ('E', 'S'))}, papeis)
+         self.assertEqual(set(), papeis.atas_recusadas)
+         motor = self.motor(segundo)
+         # 240 minutos fechados, duração declarada de 60, sem batida de pausa:
+```
+
+### Produção — c65
+
+Transportar a autoria dos minutos no próprio resultado da publicação dos papéis. O leitor posterior consulta essa resposta antes de substituir o período. Isso também permite que uma ata de 16/11 efetivamente aceita corrija a geometria da véspera, conforme o controle c64 e D16. (`app/ponto/turnos.py:1812–1819`, `app/ponto/tests/test_intervalo_pre_assinalado.py:987–1022,1523–1563`).
+
+```diff
+diff --git a/app/ponto/turnos.py b/app/ponto/turnos.py
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -46,8 +46,9 @@
+ class _TurnosComAta(list):
+-    def __init__(self, turnos, recusadas, batidas):
++    def __init__(self, turnos, recusadas, batidas, dia_por_minuto=None):
+         super().__init__(turnos)
+         self.atas_recusadas = recusadas
+         self.batidas = batidas
++        self.dia_por_minuto = dia_por_minuto or {}
+ 
+ def data_local(ts):
+     """Data LOCAL (TZ do projeto) de um ts aware; None-safe. Publico:
+@@ -1508,7 +1509,8 @@
+     turnos = _fechar_aberto_na_pausa_sem_volta(turnos, bs, marcos_por_dia, cont_max_s, ultima_batida)
+     # O partido (intra_max_s=0) usa os marcos internos como bordas de blocos.
+     recusadas = getattr(papel_por_minuto, 'atas_recusadas', ()) if intra_max_s else ()
+-    return _TurnosComAta(turnos, recusadas, batidas)
++    dia_por_minuto = getattr(papel_por_minuto, 'dia_por_minuto', None)
++    return _TurnosComAta(turnos, recusadas, batidas, dia_por_minuto)
+ 
+ def marcos_do_template(te):
+     """(marcos_intervalo, marcos_borda) com que o juiz pareia os turnos de um TipoEscala: o par de intervalo
+@@ -1556,6 +1558,7 @@
+ class _PapeisDaAta(dict):
+     def __init__(self):
+         super().__init__()
+         self.atas_recusadas = set()
++        self.dia_por_minuto = {}
+ 
+ 
+@@ -1816,6 +1819,8 @@
+             continue
+         for _m in _orfas:
+             out[_m] = 'X'
++            out.dia_por_minuto[_m] = _d
+         out.update(_reiv)
++        out.dia_por_minuto.update(dict.fromkeys(_reiv, _d))
+         # A ATA DECLARA A PAUSA (R2b, aval Ronald 27/09 21:2x; LEI-AKITA 2 -- celula soberana).
+         # Ate aqui as luzes de INTERVALO (`hii`/`hfi`) sairam deste mapa MUDAS: o juiz as devolve sem
+@@ -1841,6 +1846,7 @@
+         if len(_iv_distintas) >= 2:
+             for _m in _iv_distintas:
+                 out[_m] = 'Xi'
++                out.dia_por_minuto[_m] = _d
+     return out
+ 
+ 
+diff --git a/app/ponto/motor_calculo_v2.py b/app/ponto/motor_calculo_v2.py
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -589,10 +589,11 @@
+                     and (getattr(entrada, 'tipo', '') or '').upper()[:1] != 'E'):
+                 mapa.setdefault(localizar(entrada.timestamp), turno.data_turno)
+     trio = periodos_de_turnos(turnos)
+-    return _periodos_pelo_marco(motor, batidas, trio)
++    return _periodos_pelo_marco(motor, batidas, trio,
++                               dia_por_minuto=getattr(turnos, 'dia_por_minuto', None))
+ 
+ 
+-def _periodos_pelo_marco(motor, batidas, trio):
++def _periodos_pelo_marco(motor, batidas, trio, *, dia_por_minuto=None):
+     """O MARCO manda, nunca o tipo gravado (E3 completa, ordem Ronald 26/09).
+ 
+     O PROBLEMA, com nome e numero: em 23/09 o col369 bateu 07:01 E, 13:00 S, 13:59 S e 14:59 E. A
+@@ -694,6 +695,12 @@
+         ent, sai = resp.get('entrada'), resp.get('saida')
+         if not ent or not sai:
+             continue
++        # A releitura não pode tomar minutos já publicados por outra ata. [nao verificado]
++        if dia_por_minuto and any(
++            dia_por_minuto.get(_minuto(p['instante_luz']).replace(tzinfo=None), dia) != dia
++            for p in resp.get('papeis', ()) if p.get('acesa') and p.get('instante_luz')
++        ):
++            continue
+         ent, _ok_e = _instante_real(ent)
+         sai, _ok_s = _instante_real(sai)
+         if not (_ok_e and _ok_s):
+```
+
+A correção conserva a distinção entre silêncio pela L-084 e recusa por colisão. Essa distinção importa porque o adaptador exclui períodos associados às recusas publicadas. (`app/ponto/turnos.py:1713,1812–1819`, `app/ponto/adaptador_motor.py:54–78`).
+
+### Quem mais lê o sítio
+
+- Montagem dos períodos nos motores (`app/ponto/motor_calculo_v2.py:3333,3442,3699,3993`).
+- Pareamento do colaborador e turno vivo (`app/ponto/turnos.py:1904,1957–1960,2303–2310`).
+- Fechamento por fatia e reaproveitamento dos papéis no ato (`app/ponto/services/fechamento.py:394–418`, `app/ponto/juiz_batida.py:270–279`).
+- Vigia da autoridade (`app/ponto/management/commands/vigiar_motor_autoridade.py:65`).
+
+### RED e controles
+
+| Caso | Resultado exigido |
+|---|---|
+| RED c65 | 15/11, 240/0/0, recusadas vazias e mapa da entrada em 15. (`app/ponto/tests/test_intervalo_pre_assinalado.py:1193–1206`) |
+| D16 | 16/11, 240/0/0, CxR vazia. (`app/ponto/tests/test_intervalo_pre_assinalado.py:1551–1563`) |
+| c64 — ata prevalece sobre geometria | Ata aceita de 16 conserva seu dia. (`app/ponto/tests/test_intervalo_pre_assinalado.py:987–1022`) |
+| c64 — mapa vazio | Ata completa recupera o período mesmo sem entrada reconhecida pelo pareador. (`app/ponto/tests/test_intervalo_pre_assinalado.py:1031–1054`) |
+| c65 — duas atas aceitas | Cada par conserva seu próprio dia. (`app/ponto/tests/test_intervalo_pre_assinalado.py:1131–1163`) |
+
+**Validação:** ambos os blocos passaram por `git apply --check` na cópia, sem aplicação dos patches. Execução Django, suíte pós-correção e impacto em produção [nao verificado]. [nao verificado]
 
 ## 18/12 14:34 · sessao ee979034f442 · ORFAS-VOLTOU · verificador · origem=Code
 
@@ -1088,10 +1299,4 @@ Saída real pela utilização das datas de férias já fornecidas em `faixas`, c
 
 Se a interpretação do corte exigir exclusivamente a resposta de jornada para todas as perguntas civis, há conflito de significado. O mapa de jornadas não responde à existência física na janela nem ao cruzamento civil com férias. A autoridade de jornada documenta expressamente essas duas situações em `app/ponto/turnos.py:3027-3034`. A solução por instantes elimina as derivações sem reclassificação. A execução das propostas e a equivalência integral dos resultados permanecem [nao verificado].
 
-## 18/12 14:26 · sessao 683f6e435b7e · - · - · origem=Ronald (tmux)
-
-Sonda completa enviada ao agente principal, com leitura do retrato gravado e derivação atual em memória, comparação diária de dono e ação, censo por competência e mês civil, consulta à lista Cadastro × Realidade e identificação por matrícula. A proteção da transação PostgreSQL é somente leitura. `app/folha/retrato_folha.py:1027`, `app/folha/retrato_folha.py:1079`, `app/folha/retrato_folha.py:1224`, `app/escala/services/cadastro_realidade.py:1278`, `app/colaboradores/models.py:301`.
-
-A execução contra dados de produção permanece [nao verificado].
-
-_4286 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4287 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
