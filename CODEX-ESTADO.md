@@ -1,7 +1,113 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 16:16** · publicado em **18/12/2026 16:16** (UTC-3)
+> Ultima resposta processada: **18/12/2026 16:17** · publicado em **18/12/2026 16:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 16:17 · sessao 1523617a5c69 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: achado | proximo: retirar o ramo sem pergunta pela L-111 | onde: app/chamados/services/materializacao.py:453
+
+## 1. Chamadores de produção
+
+**Zero chamadores sem pergunta identificados na árvore.** Os três chamadores encontrados passam `pergunta=p`.
+
+- `par_do_intervalo` — `app/chamados/services/materializacao.py:236`.
+- `estado_aplicacao_pergunta` — `app/chamados/services/materializacao.py:1032`.
+- `_materializar_resposta_hora` — `app/chamados/services/materializacao.py:1607`.
+
+O reexport em `app/chamados/models.py:5589` tem chamadas diretas nos testes de `app/ponto/tests/test_plantio_adapter.py:45-65`.
+
+O censo incluiu commands, scripts e referências parciais ao nome. O carregador dinâmico de intenções tampouco declara essa função entre seus alvos (`app/core/intake.py:34-122`, `:482-494`). Chamadas externas à árvore ou por nomes construídos dinamicamente [nao verificado].
+
+## 2. Destino pela lei viva
+
+**DECIDIDO PELA LEI L-111: retirar o ramo órfão, com lápide, tornando `pergunta` obrigatória.** `app/docs/LEIS.md:139`.
+
+| Lei candidata | Aplicação ao caso |
+|---|---|
+| **L-111** — `app/docs/LEIS.md:139` | Determina apagar o sítio sem chamador de produção, seus testes exclusivos e seu pendente. |
+| `app/docs/BACKLOG.md:1080` e `:2711` | Confirmam expressamente a aplicação da L-111 a **ramos** órfãos dentro de funções vivas. |
+| **TRAVA-E-SITIO-1911** — `app/docs/CORTES.md:599` | Prescreve o dia civil para plantio sem pergunta enquanto esse caminho existir. A existência do caminho órfão é regida pela L-111. A exigência dos selos O261 e O317 continua aplicável. |
+| **LEIS-AGRUPA-87-0612-1900** — `app/docs/CORTES.md:690` | O item 2 manda recusar com `DATA_EM_DISPUTA` quando faltam célula e dia forte. Seu escopo são os 14 sítios C.1, registrados como pousados em `app/docs/BACKLOG.md:1928`. |
+| **DIA-DA-BATIDA-DIVIDA-A-ZERO-1812-1410** | Literal específico [nao verificado]. O corte de 16/12 determina que a catraca `DIVIDA_DIA_DA_BATIDA` só desça (`app/docs/BACKLOG.md:3370`). |
+
+A migração para `ponto/turnos.py` conservaria um caminho sem consumidor de produção. A L-111 determina sua retirada. Os chamadores vivos já selecionam a célula da pergunta ou seu dia forte (`app/chamados/services/materializacao.py:455-461`, `:643-662`).
+
+## 3. Testes [nao verificado]
+
+### Cobertura exclusiva do comportamento civil extinto
+
+- `test_MEDIDA_noturno_a_chave_civil_nao_e_observavel_o_propositor_abstem` — medida histórica da chave civil, `app/chamados/tests/test_bug_par_projetado.py:1357`.
+- As duas asserções sem pergunta de `test_5644_celula_dona_furo_21_plantio_22` — `app/chamados/tests/test_bug_par_sem_banco.py:77-78`. As demais asserções desse teste continuam necessárias.
+
+### Testes sem pergunta atualmente, cujo comportamento deve ser preservado com pergunta [nao verificado]
+
+| Arquivo:linha | Teste | [nao verificado]
+|---|---|
+| `app/chamados/tests/test_o261_vespera_nao_absolve.py:76` | `test_RED_vespera_em_furo_NAO_absolve_plantio_de_hoje` |
+| Mesmo arquivo `:85` | `test_MORDE_furo_do_PROPRIO_dia_segue_absolvendo` |
+| `app/ponto/tests/test_plantio_adapter.py:44` | `test_caso_32_vizinha_mentirosa_libera` |
+| Mesmo arquivo `:52` | `test_par_real_recusa` |
+| Mesmo arquivo `:61` | `test_sem_escala_recusa` |
+| `app/chamados/tests/test_hx_plantio_celula.py:33` | `test_plantio_ocupa_o_slot_em_furo` |
+| Mesmo arquivo `:36` | `test_nao_toca_batida` |
+| `app/chamados/tests/test_f1c4_3_emissores.py:100` | `test_RED_materializacao_limbo_furo_absolve_o_plantio` |
+| Mesmo arquivo `:103` | `test_materializacao_folga_nao_absolve` |
+| Mesmo arquivo `:106` | `test_MORDE_materializacao_dia_de_trabalho_absolve` |
+| Mesmo arquivo `:109` | `test_RED_materializacao_ausencia_lavrada_com_trabalha_true_nao_absolve` |
+| `app/chamados/tests/test_o261_paridade_respeita_a_lampada.py:148` | `test_a_fixture_muda_SO_a_lampada` |
+
+Esses testes protegem regras executadas também com pergunta. A adaptação deve conservar as asserções e os dados das fixtures, conforme `app/chamados/services/materializacao.py:463-483` e `app/docs/CORTES.md:599`.
+
+### Selos que já exercitam o caminho com pergunta
+
+| Arquivo:linha | Teste | [nao verificado]
+|---|---|
+| `app/chamados/tests/test_bug_par_sem_banco.py:42` | `test_5644_celula_dona_furo_21_plantio_22` |
+| Mesmo arquivo `:83` | `test_5644_eixo_do_turno_pela_data_real_nao_pela_hora` |
+| `app/chamados/tests/test_bug_par_volta.py:437` | `test_5644_plantio_real_par_completa_celula_21` |
+| `app/chamados/tests/test_dia_batida_c1.py:364` | `test_furo_le_o_dia_forte_do_chamado_sem_celula_na_pergunta` |
+| `app/chamados/tests/test_o261_paridade_respeita_a_lampada.py:174` | `test_RED_lampada_APAGADA_nao_ganha_a_via_que_ABSOLVE` |
+| Mesmo arquivo `:183` | `test_MORDE_lampada_ACESA_segue_absolvendo_como_hoje` |
+| Mesmo arquivo `:192` | `test_MORDE_lampada_NONE_tambem_nao_absolve` |
+| `app/chamados/tests/test_o317_passivo_pela_porta.py:376` | `test_a_RECUSA_DA_UNIDADE_conta_como_recusa_e_nunca_como_plantio` |
+
+O mutante `dia_civil` precisa ser readequado para continuar mordendo a escolha indevida da célula civil. Seu alvo textual desaparece com o ramo (`app/chamados/tests/bug_par_mutantes.py:29-30`).
+
+## 4. Ocorrência 2, classe P
+
+**A expressão permanece. Seu ordinal muda de 2 para 1.**
+
+- `loc.date() - cel.data` projeta o instante no eixo da célula já escolhida (`app/chamados/services/materializacao.py:475-482`).
+- O selo distingue essa projeção P do julgamento J (`app/ponto/tests/test_contract_no_batida_date.py:182-183`).
+- Ao retirar J, deve-se renumerar P pelo ordinal AST. A dívida baixa uma ocorrência, pois somente J integra `DIVIDA_DIA_DA_BATIDA` (`app/ponto/tests/test_contract_no_batida_date.py:125-128`, `:422`).
+- A catraca B1 também deve passar de duas ocorrências para uma (`app/core/tests/test_medida_turno_do_par.py:268`).
+
+Resultado dos testes após a retirada [nao verificado]. Leitura exclusivamente estática. [nao verificado]
+
+## 18/12 16:16 · sessao 8ae5566f1489 · - · - · origem=Ronald (tmux)
+
+**Testes que chamam exclusivamente sem pergunta:** [nao verificado]
+
+- `test_o261_vespera_nao_absolve.py:76` — `test_RED_vespera_em_furo_NAO_absolve_plantio_de_hoje`; :85 — `test_MORDE_furo_do_PROPRIO_dia_segue_absolvendo`. Ambos devem preservar a regra da célula própria, exercitada com pergunta.
+- `app/chamados/tests/test_bug_par_projetado.py:1357` — `test_MEDIDA_noturno_a_chave_civil_nao_e_observavel_o_propositor_abstem`. Medida específica da antiga chave civil.
+- `app/ponto/tests/test_plantio_adapter.py:44` — `test_caso_32_vizinha_mentirosa_libera`; :52 — `test_par_real_recusa`; :61 — `test_sem_escala_recusa`. Comportamentos comuns a preservar.
+- `app/chamados/tests/test_hx_plantio_celula.py:33` — `test_plantio_ocupa_o_slot_em_furo`; :36 — `test_nao_toca_batida`. Preservam leitura da ata e ausência de consultas a batidas.
+- `app/chamados/tests/test_f1c4_3_emissores.py:100` — `test_RED_materializacao_limbo_furo_absolve_o_plantio`; :103 — `test_materializacao_folga_nao_absolve`; :106 — `test_MORDE_materializacao_dia_de_trabalho_absolve`; :109 — `test_RED_materializacao_ausencia_lavrada_com_trabalha_true_nao_absolve`. Preservam o juiz de dia sem trabalho.
+- `app/chamados/tests/test_o261_paridade_respeita_a_lampada.py:148` — `test_a_fixture_muda_SO_a_lampada`. A chamada direta de :159 deve exercitar o caminho com pergunta.
+
+**Testes com pergunta:** [nao verificado]
+
+- `app/chamados/tests/test_bug_par_sem_banco.py:42` — `test_5644_celula_dona_furo_21_plantio_22`. Preserva FK soberana, fallback e precedência da FK. Somente :77-78 exigem especificamente o ramo civil sem pergunta.
+- `app/chamados/tests/test_bug_par_sem_banco.py:83` — `test_5644_eixo_do_turno_pela_data_real_nao_pela_hora`.
+- `app/chamados/tests/test_bug_par_volta.py:437` — `test_5644_plantio_real_par_completa_celula_21`.
+- `app/chamados/tests/test_dia_batida_c1.py:364` — `test_furo_le_o_dia_forte_do_chamado_sem_celula_na_pergunta`.
+- `app/chamados/tests/test_o261_paridade_respeita_a_lampada.py:174`, :183 e :192 — controles de lâmpada apagada, acesa e `None`.
+- `app/chamados/tests/test_o317_passivo_pela_porta.py:376` — `test_a_RECUSA_DA_UNIDADE_conta_como_recusa_e_nunca_como_plantio`.
+
+**Ocorrência P:** permanece semanticamente intacta. É a projeção sobre o eixo da célula previamente escolhida (`app/chamados/services/materializacao.py:475-482`, `app/ponto/propositor.py:87-91`). Seu ordinal muda de 2 para 1 após a retirada de J, conforme a contagem AST em `app/ponto/tests/test_contract_no_batida_date.py:125-128` e o registro de :182-183. O contador B1 também passa de duas para uma ocorrência (`app/core/tests/test_medida_turno_do_par.py:268`).
+
+O mutante `dia_civil` precisaria acompanhar a retirada do ramo textual; os mutantes `eixo_civil` e `eixo_pela_hora` continuam pertinentes (`app/chamados/tests/bug_par_mutantes.py:29-30`, :127-132).
 
 ## 18/12 16:16 · sessao ca10b7ed2376 · - · - · origem=Ronald (tmux)
 
@@ -1428,58 +1534,4 @@ RESUMO: achado | proximo: nenhuma obra liberada | onde: CLAUDE.md:233
 
 Contagem por motivo principal, sem duplicar obras com múltiplas travas. Houve releitura pontual de três linhas do BACKLOG no cruzamento das dependências.
 
-## 18/12 15:16 · sessao 8346fa7a121c · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: verde | proximo: colher a4 e atualizar o quadro com a prova | onde: x_4_PROXIMO.md:1 [nao verificado]
-
-**A. Referências conferidas.**
-
-- **276 turnos e 1,208 ponto de cota:** correspondem a 99 min, equivalentes a 167,27 turnos/h e 0,732 ponto/h. Comparar pela mesma janela. `fatia3b_contrato/r.md:51`, `app/docs/BACKLOG.md:2965`.
-- **341 e 166 min:** referências de perdas por ambiente em sete dias. O contrato do rc71 confere. `mapa_runner/r.md:67-68`, `bin/volta_intermediaria.sh:10-13`, `bin/suite.sh:377-391`.
-- **1.236 linhas X:** soma do inventário histórico. A cópia atual tem oito linhas adicionais no disjuntor. `mapa_runner/r.md:313`, `bin/disjuntor.py:4955`.
-- **42%:** 393 de 942 registros classificados com causa. O universo agregado de 987 permanece inconciliado. `mapa_runner/r.md:75`.
-
-As medidas originais de produção ficam [nao verificado]. Isso não muda o aval, pois x_2:2 as identifica corretamente como referências históricas.
-
-**B.** A execução cabe no escopo literal. O quadro contém as sete etapas e a última linha, com atualização manual e prova junto ao estado. Nenhum PROIBIDO é contrariado pelo plano. `x_1_aval.txt:2-4`, `x_2_texto_da_sessao.md:1-5`, `x_3_RUNNER.md:5-12`.
-
-**C.** Nenhuma oposição encontrada. Aplicam-se a leitura da autoridade, a medição na fonte, o escopo literal e a continuidade da fila. `app/docs/LEIS.md:60-62`, `CLAUDE.md:193-204`. A fatia pétrea permanece sujeita ao rito próprio. `CLAUDE.md:293-307`.
-
-**D.** PRONTO verificável por conferência do quadro a cada colheita. Para ✅, exigir efeito real medido e caminho da prova. Após o pouso da etapa 1, calcular o percentual pelas causas registradas no próprio registro do job, declarando janela e universo. `x_1_aval.txt:2-3`, `.claude/skills/raias-e-pouso/SKILL.md:67-72`. A execução efetiva dessa atualização permanece [nao verificado].
-
-perguntas de lei: 0
-
-## 18/12 15:15 · sessao 58b51744a81f · ORFAS-VOLTOU-REABRE-1812-1410 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir a medicao de dono e lista do residual | onde: app/chamados/services/vigia_fio.py:252
-
-**A. Conferência**
-
-- BACKLOG.md:2247 confirma a obra. O universo do vigia confere com `reconciliador.py:1842–1863`.
-- Os 44 foram corretamente reinterpretados em x_2. `disputa_emissao.py:2223–2228`; `catalogo/motor.py:30–31`.
-- A correção de 353 para 269 respondidas, posteriormente 293, respeita L-130. `juizes.py:1783`; `LEIS.md:153`.
-- Os números de produção, inclusive 4.758, 215, 1.454, 964, 4 validadas, 209 e 99, são [nao verificado]. Os anexos sustentam a necessidade da obra.
-- **Divergência restante:** `dono_fora_do_fio` classifica residuais. Seu retorno vazio pode incluir dia publicado com dono ESTRUTURA. Portanto, as contagens de “nenhuma lista” e os quatro casos com suposto dono fora da lista carecem de prova. Conferir `dia_na_lista` e a tarefa com todas as perguntas do dia. `vigia_fio.py:252–278,662–711`. [nao verificado]
-- O PROXIMO consta em x_6. Sua existência no caminho declarado está [nao verificado].
-
-**B. Escopo**
-
-As quatro fatias cabem no aval, inclusive a instrumentação do nascimento, desde que reutilizem as autoridades existentes. `models.py:3455–3469`; `disputa_emissao.py:480–501`.
-
-O encaminhamento das 54 mudas depende do dono efetivamente reconhecido, conforme o próprio item 14 de x_2. `LEIS.md:124,151`.
-
-**C. Leis**
-
-L-030, L-051, L-099, L-129, L-130 e C7 são respeitadas pelo desenho. L-033 exige preservar a pergunta de intervalo aberta no mesmo pouso. A proteção da competência guardada permanece obrigatória. `LEIS.md:78,83,94,124,151,153,161`; `CORTES.md:448`. [nao verificado]
-
-**D. PRONTO**
-
-Verificável mediante:
-
-- RED do nascimento, preservando a batida, a ação exigível e C11. `models.py:3674–3685`; `tarefa_do_dia.py:347`; `cadastro_realidade.py:549`.
-- GET real das quatro perguntas e POST administrativo em teste. `views.py:904–924`; `fio.py:845–882`. `fio.py:405` é o leitor de disponibilidade. [nao verificado]
-- Remedição do mesmo universo do vigia e DIFF financeiro antes do pouso. `reconciliar_chamados.py:113–142`; `diff_frota.py:45`; `LEIS.md:159`. [nao verificado]
-
-perguntas de lei: 0 — para o plano conferido. A divergência restante é de medição, conforme CLAUDE.md:196–204.
-
-_4317 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4319 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
