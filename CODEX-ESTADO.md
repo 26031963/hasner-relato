@@ -1,7 +1,62 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 06:18** · publicado em **18/12/2026 06:22** (UTC-3)
+> Ultima resposta processada: **18/12/2026 06:42** · publicado em **18/12/2026 06:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 06:42 · sessao b2130e0c2e29 · DESLIGADO-PORTA-DO-CHAMADO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 1 | proximo: certificar RED de k7_m6 | onde: app/ponto/tests/test_f4e_ordem_batida.py:319
+
+## BLOQUEIO — 0
+
+**1. k7_m6 — morte por asserção demonstrada estaticamente.**
+
+- O teste executa `_Sessao._rastrear` e `_espera_ou_insert` reais. Registra a trava concluída, inicia o UPDATE e fornece ao observador o SQL anterior (`app/ponto/tests/test_f4e_ordem_batida.py:299-317`).
+- GREEN retorna `('UPDATE', BATIDA)`. O mutante retorna `('trava', CHAMADO)`. Ambos chegam à asserção da linha 319, que falha no mutante (`app/ponto/tests/test_f4e_ordem_batida.py:90-97,139-154,270-282,319`).
+- O relógio monotônico e a espera do evento estão controlados pelo teste (`app/ponto/tests/test_f4e_ordem_batida.py:315-317`).
+
+A execução efetiva do mutante k7_m6 e sua inclusão na certificação PostgreSQL permanecem [nao verificado].
+
+**2. k7_m3 — equivalente.**
+
+A relação reversa `disputas` corresponde ao FK `colaborador`, com `fechada_em` anulável (`app/chamados/models.py:1970-1991`). Na variante descrita, as duas condições sobre `disputas` incidem sobre a mesma linha relacionada.
+
+Para colaborador desligado, sem chamado em `NAO_FECHADOS`, a comparação resulta em:
+
+| Disputas | Subconsulta | Join reverso |
+|---|---|---|
+| Nenhuma | Exclui | Exclui |
+| Somente fechadas | Exclui | Exclui |
+| Somente abertas | Inclui | Inclui |
+| Aberta e fechada | Inclui | Inclui |
+
+O `OR` inclui também quem possui chamado não fechado. `distinct()` elimina a multiplicação de linhas e `order_by('pk')` garante a mesma ordem dos donos (`app/chamados/management/commands/reparar_passivo_desligamento.py:32-38`). O filtro de desligamento é idêntico (`app/colaboradores/services/desligamento.py:39-50`).
+
+Equivalência demonstrada para um estado fixo dos dados. Custo das consultas [nao verificado].
+
+**3. k7_m2 — órfão removido, via preservada.**
+
+- Todos os retornos do juiz estão enumerados explicitamente e nenhum devolve `cascade`. A guarda consumidora agora verifica somente `desligado` (`app/chamados/models.py:1440-1464,1492-1495`).
+- O repasse acrescenta apenas os motivos próprios de limbo, exportação e `porta_nao_reabriu` ao vocabulário do juiz (`app/chamados/services/disputa_emissao.py:2134-2155`).
+- O backfill consome esses resultados. Suas recusas adicionais dizem respeito à empresa, ao universo sob trava e à classe da exceção (`app/chamados/management/commands/backfill_fio_morto_e4b.py:94-101,219-226,281,343-351,500-501,530-532,567-570`).
+
+Nenhum caminho produtor de `cascade` como motivo de recusa da reabertura foi encontrado nesses fluxos.
+
+A via `VIA_CASCADE` continua cadastrada, gravada por `encerrar` e tratada no renascimento e na adesão (`app/chamados/catalogo/motor.py:88-96`, `app/chamados/models.py:1108-1110,1839-1846`, `app/chamados/services/adesao.py:93-98`). Os testes preservam a reabertura direta após readmissão e com premissa viva (`app/chamados/tests/test_desligado_porta_do_chamado.py:135-165`).
+
+**4. AST — contrato estrutural adequado para L-111.**
+
+Inspeciona comparações da porta real e rejeita a reintrodução do literal `cascade` na guarda mutada (`app/chamados/tests/test_contract_recusa_reabertura.py:8-23`). O RED fornecido registra uma falha nesse teste (`x_9_red.txt:2-3`).
+
+Seu alcance é específico. Comparações invertidas ou motivos introduzidos por constantes indiretas escapariam ao filtro AST. A prova do vocabulário continua fundamentada nos retornos do juiz (`app/chamados/tests/test_contract_recusa_reabertura.py:15-23`, `app/chamados/models.py:1440-1464`).
+
+## FILA — 1
+
+- A docstring do juiz omite `desligado` da enumeração dos motivos, embora ele seja o primeiro retorno possível. Divergência anterior à cura k16 (`app/chamados/models.py:1422-1423,1440-1441`, `x_2_delta_k15_k16.patch`).
+
+## Limites da verificação
+
+Hash e diff integral contra a main [nao verificado]. A cópia está sem metadados Git. O parecer fundamenta-se nos arquivos disponíveis e nos anexos fornecidos. Nenhum arquivo foi alterado.
 
 ## 18/12 06:18 · sessao 35960d302eb0 · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
 
@@ -1137,51 +1192,4 @@ Sonda em memória retornou RED `rc=1`, cura `rc=0` e mutante `rc=1`. Teste Djang
 
 [Relatório completo — app/r.md](/home/ronald/wt-codex-o122-etapa-2-051741/app/r.md:1).
 
-## 18/12 05:16 · sessao a7b2f7523648 · O122-ETAPA-2 · leitura · origem=Code
-
-RESUMO: achado | proximo: reduzir | onde: app/escala/views.py:226
-
-## 1. Julgamento dos bloqueios
-
-| Achado | Decisão pela lei viva |
-|---|---|
-| B1 — Pesquisa por 📋 em tipo autorreferente | **Saldo.** O contraexemplo depende de cadastro cíclico produzido por `update()` direto na fixture. A equivalência textual do aviso excede o contrato da obra. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:292-298` · `app/docs/BACKLOG.md:1913` |
-| B novo — Pessoa encontrada sem destaque nem painel | **Bloqueia.** O casamento normalizado inclui a pessoa no recorte, porém `tipos_de_pessoas` ignora essa correspondência, descumprindo uma entrega expressa. `app/escala/views.py:226-231` · `app/docs/PROMPTS.md:1524` |
-
-**Reprodução por porta de produção ou dado real dos dois achados:** [nao verificado].
-
-Os dois contraexemplos dizem respeito à apresentação e ao recorte de leitura. Dinheiro errado, alteração de competência exportada ou corrupção irreversível [nao verificado]. `app/escala/views.py:265-315,354-364`
-
-O PRINCIPIO exige julgar o bloqueio por achado. O corte posterior de mão dupla também preserva o bloqueio por entrega obrigatória faltante. `CLAUDE.md:162-170` · `app/docs/CORTES.md:646` · `app/docs/BACKLOG.md:3358`
-
-## 2. PRONTO literal
-
-Nesta cópia, a O122-ETAPA-2 está em `app/docs/BACKLOG.md:1913`. A linha 1916 trata da PASSADO-SEM-MARCOS-SEM-TETO.
-
-O contrato literal contém:
-
-> filtro universal em /escala/tipos/ (praca, posto, q)
-
-> toggle "so em uso"; q abre o painel
-
-`app/docs/BACKLOG.md:1913`
-
-O aval original reforça:
-
-> q destaca a escala do colab e abre o painel
-
-`app/docs/PROMPTS.md:1524`
-
-A **equivalência integral entre o texto pesquisável e cada apresentação HTML é critério adicional do verificador**. A obrigação expressa é o filtro universal, seu universo e a abertura do painel com destaque. `app/docs/BACKLOG.md:1913` · `app/docs/PROMPTS.md:1524`
-
-## 3. Decisão — reduzir escopo
-
-- **B1 vai para a fila.** Encerrar a cobrança de equivalência textual integral do aviso de hierarquia. O cadastro cíclico conserva o tratamento de aviso simples e segue ao seu dono, pela L-099. `app/docs/LEIS.md:124` · `CLAUDE.md:175-180`
-- **B novo permanece na obra.** Em `_pessoas_por_tipo`, incorporar o casamento normalizado do nome à identificação das pessoas encontradas, reaproveitando essa identificação para o recorte e `tipos_de_pessoas`. Isso atende ao destaque e à abertura do painel. `app/escala/views.py:217-231,276-281`
-- Após essa cura mínima, pousar com o saldo registrado, mediante suite verde e smoke exigido pelo aval. `CLAUDE.md:170-174` · `app/docs/BACKLOG.md:1913`
-
-A MENOS-E-MAIS fundamenta o corte da exigência excedente neste quarto laço. `CLAUDE.md:175-178`
-
-**DECIDIDO PELA LEI 7b: reduzir | contestavel** (`CLAUDE.md:212-219`).
-
-_4106 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4107 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

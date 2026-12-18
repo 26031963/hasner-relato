@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 18/12/2026 06:41:45.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (18.7 MB). Acoes na janela: **908**.
+**Medido em 18/12/2026 06:47:16.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (18.7 MB). Acoes na janela: **910**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 06:43:08 | Bash | Record verif, wait | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 $S/marca.py DESLIGADO-PORTA-DO-CHAMADO "colhido DESLIGADO-PORTA-DO-CHAMADO verif_k16/r.rc (06:42 rc=0): achado \| bloqueia 0 \| fila 1 (k7_m6 morte por assercao a certificar na inteira); k7_m3 equivalente confirmado; orfao cascade removido com a via preservada; inteira_k16 (mutantes + suite) segue pela cadeia" "- tr ...` |
+| 06:43:03 | Bash |  | `cd /home/ronald/saas-hasner; head -c 2500 logs/DESLIGADO-PORTA-DO-CHAMADO/verif_k16/r.md` |
 | 06:40:24 | Bash | Record volta, wait | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 $S/marca.py DESLIGADO-PORTA-DO-CHAMADO "colhido DESLIGADO-PORTA-DO-CHAMADO volta_k16/r.rc (06:40 rc=0): volta do meio verde; verif_k16 aberto pela cadeia" "- travada por: logs/DESLIGADO-PORTA-DO-CHAMADO/verif_k16/r.rc"; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e. ...` |
 | 06:39:44 | Bash | Refresh ESMERIL, wait | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 $S/marca.py ESMERIL-DA-FABRICA "ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS, que espera a CENSO (inteira_bw7)" "- travada por: logs/SELOS-LENTOS-CENSO-300/inteira_bw7/r.rc"; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 06:34:38 | Bash | Wait for next result | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
