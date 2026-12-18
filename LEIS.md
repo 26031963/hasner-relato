@@ -543,6 +543,23 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `REAPONTA-SEM-PAR-1712-1435` (corte de obra de 17/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `SELOS-LENTOS-JA-1712-2020` (corte de obra de 17/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `TETO-VIRA-AVISO-1712-1805` (corte de obra de 17/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `AUDITA-REGISTROS-1812-1710` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `CASO-DE-ORIGEM-1812-0825` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `DIA-DA-BATIDA-DIVIDA-A-ZERO-1812-1410` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `DIA-DA-BATIDA-ENCERRA-1812-1405` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `DIAL-CODEX-2-1812-1805` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `DIAL-CODEX-4-1812-1510` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `ESTOQUE-PARADO-1812-1700` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `HAIKU-OPERADOR-1812-1735` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `INTERVALO-REFATORA-NO-JUIZ-1812-1615` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `MOTOR-1N-ALCANCE-E-DOBRA-1812-1320` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `ORFAS-VOLTOU-REABRE-1812-1410` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `PISTA-PESO-1812-1905` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `REGISTRO-LIMPO-1812-1825` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `REGISTRO-LIMPO-1812-1830` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `RUNNER-ORQUESTRADOR-1812-1345` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `RUNNER-QUADRO-1812-1505` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `RUNNER-REGISTRO-DO-JOB-1812-1305` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 
 ## CORTES que viraram lei
 
