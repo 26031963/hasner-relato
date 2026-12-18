@@ -10043,6 +10043,10 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 09:41 PUXA ESMERIL-DA-FABRICA -> SELOS-LENTOS-CENSO-300: a fatia MUTANTE-SO-NO-FIM espera o pouso dela, e a bateria volta_e2 ainda roda
 - 09:42 colhido BACKLOG-LINHAS-FEITAS confere_0936/r.rc (09:41 rc=0): 14 feitas, 9 em parte, 1 aberta
 - 09:42 das 14 linhas feitas, 11 ja diziam fechada ou aguardam conferencia e 3 receberam a BAIXA (LEI-DESLIGADO-NAO-TRAVA, LANCAR-AUSENCIA-AFASTA-DESLIGADO, E4CAL-CARD-LE-NUCLEO); 9 em parte e 1 aberta ficam na fila
+- 09:47 FASE-12X36-SEM-PAPEL-DA-ATA provada na main e baixada: 4 baixas no total
+- 09:47 colhido O156 volta_c2/r.rc (09:47 rc=0): recorte e volta verdes na c2
+- 09:47 colhido O317 construtor_b11/r.rc (09:47 rc=0): achado 1, cura e R14 a R18 escritos
+- 09:48 b11 commitada na copia wt-codex-o317-093856 (1836008f5b5019c6a81de186ddaac3dba16d13ee); 27 mutantes aplicam; cadeia recorte, volta, verificador, mutantes e inteira no ar
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -12769,6 +12773,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 09:47:29 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a0daa2c8f1 (1660 car., na trilha privada)
 
 **18/12 09:39:29 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:fb15bec5cd (59 car., na trilha privada)
 

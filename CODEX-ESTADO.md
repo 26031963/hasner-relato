@@ -1,7 +1,122 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 09:41** · publicado em **18/12/2026 09:43** (UTC-3)
+> Ultima resposta processada: **18/12/2026 09:47** · publicado em **18/12/2026 09:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 09:47 · sessao 7c0195f5b2d6 · O317 · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: certificar R14-R18 e os quatro mutantes | onde: app/ponto/services/fechamento.py:2233
+
+## Cura entregue
+
+- D1–D2. O mapa nasce também na competência aberta e recebe a prova produzida pelo escritor no pós-commit. `app/chamados/services/passivo_validado.py:536` · `app/ponto/services/fechamento.py:2239`
+- D3. A reutilização exige a conferência dos insumos sob trava. A publicação continua condicionada à lavra completa. `app/ponto/services/fechamento.py:636,1554,2234`
+- D4. O mapa permanece restrito ao ato, com restauração dos atributos ao sair do contexto. `app/ponto/registro_batida.py:255-264`
+- D5. Renomeação para `lavras_do_ato`, incluindo os repasses da célula, da REGEN e o teste correspondente. `app/ponto/portas/celula.py:1400` · `app/ponto/portas/regen_exportada.py:211` · `app/chamados/tests/test_dia_batida_c1.py:110`
+
+LEI-AKITA: origem=app/chamados/services/passivo_validado.py:536, testemunha=app/ponto/services/fechamento.py:1554, RED=app/chamados/tests/test_o317_b1_lavra_unica.py:747-868, quem-mais-le=app/ponto/registro_batida.py:274 e app/ponto/services/fechamento.py:2234, juizes novos=0, padrao=Single Writer Principle (app/docs/GLOSSARIO.md:12).
+
+## RED-CERTO
+
+| RED | Expectativa | Onde |
+|---|---|---|
+| R14 | Uma lavra e mensal igual ao recálculo completo | `test_o317_b1_lavra_unica.py:747` |
+| R15 | Segunda tentativa recupera a falha e cobre a terceira batida | `test_o317_b1_lavra_unica.py:763` |
+| R16 | Feriado alterado exige nova lavra | `test_o317_b1_lavra_unica.py:786` |
+| R17 | Uma lavra por ato e nova lavra fora dele | `test_o317_b1_lavra_unica.py:819` |
+| R18 | Uma lavra por competência, inclusive compartilhando o mapa | `test_o317_b1_lavra_unica.py:840` |
+
+Sintaxe Python e `git diff --check` conferidos. Os quatro patches passaram em `git apply --check`. Suite, RED e morte efetiva dos mutantes [nao verificado]. [nao verificado]
+
+## Mutantes
+
+**b11_mapa_so_exportada** — R14 deve falhar por duas lavras efetivas. `app/chamados/tests/test_o317_b1_lavra_unica.py:755`
+
+```diff
+--- a/app/chamados/services/passivo_validado.py
++++ b/app/chamados/services/passivo_validado.py
+@@ -533,7 +533,7 @@
+ 
+     dias_do_par = _dias_do_par(itens)
+     titulares = [p.disputa.colaborador for _dia, grupo in dias_do_par for p, _ts, _ in grupo]
+-    with acompanhar_lavras_do_ato([colab, *titulares], {}):
++    with acompanhar_lavras_do_ato([colab, *titulares] if exportada else (), {}):
+         for dia, grupo in dias_do_par:
+             _plantar_o_dia(colab, dia, grupo, user, local, disputas, n_por_disputa)
+         if not exportada or not local['plantada']:
+```
+
+**b11_chave_sem_lavra** — R15 deve falhar porque a publicação indevida impede a segunda tentativa. `app/chamados/tests/test_o317_b1_lavra_unica.py:779`
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -1549,14 +1549,14 @@
+                                         falha_lavra = _e_or
+                 if falha_lavra is None and not somente_leitura and avisar_dp:
+                     pauta = _publicar_movimento_exportado(colab, mes, ano, motivo_exportada, hash_antes, antes)
++            if lavras_completas is not None and not somente_leitura and not falhou_oraculo:
++                janela = (_data_ini, _data_fim)
++                lavras_completas[(colab.empresa_id, colab.pk, mes, ano)] = {
++                    'janela': [d.isoformat() for d in janela],
++                    'feriados': _feriados_da_lavra(janela, _feriados_lote),
++                }
+             if falha_lavra is None:
+                 processados += 1
+-                if lavras_completas is not None and not somente_leitura and not falhou_oraculo:
+-                    janela = (_data_ini, _data_fim)
+-                    lavras_completas[(colab.empresa_id, colab.pk, mes, ano)] = {
+-                        'janela': [d.isoformat() for d in janela],
+-                        'feriados': _feriados_da_lavra(janela, _feriados_lote),
+-                    }
+                 if pauta is not None and pautas_dp is not None:
+                     pautas_dp.append({'mes': mes, 'ano': ano, 'pauta_id': pauta.pk})
+             elif propagar_falha:
+```
+
+**b11_sem_conferencia_insumos** — R16 deve falhar pela ausência da segunda lavra após a alteração do feriado. `app/chamados/tests/test_o317_b1_lavra_unica.py:814`
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -2231,8 +2231,7 @@
+                     opcoes = {'pautas_dp': pautas_do_evento} if serializar or pautas_dp is not None else {}
+                     if lavras_do_ato is not None:
+                         chave_da_lavra = (atual.empresa_id, colaborador_id, _m, _a)
+-                        if lavras_do_ato and _insumos_da_lavra_conferem(
+-                                atual, _m, _a, lavras_do_ato.get(chave_da_lavra)):
++                        if lavras_do_ato and chave_da_lavra in lavras_do_ato:
+                             competencias.add(chave)
+                             continue
+                         lavras_do_ato.pop(chave_da_lavra, None)
+```
+
+**b11_mapa_sobrevive_ato** — R17 deve falhar porque a prova do primeiro ato impede a lavra do segundo. `app/chamados/tests/test_o317_b1_lavra_unica.py:829`
+
+```diff
+--- a/app/chamados/services/passivo_validado.py
++++ b/app/chamados/services/passivo_validado.py
+@@ -519,7 +519,7 @@
+ 
+ 
+ def _trabalhar_o_par(colab, mes, ano, itens, exportada, user, local, disputas, n_por_disputa,
+-                     causa=None, *, hoje, agora=None):
++                     causa=None, *, hoje, agora=None, lavras_do_ato={}):
+     """UM par (colaborador, competencia) dentro de UM atomic: plantio -> regen -> pauta.
+ 
+     Os tres juntos ou nenhum. Consertar o `FechamentoMensal` e deixar a Pauta de fora e a
+@@ -533,7 +533,7 @@
+ 
+     dias_do_par = _dias_do_par(itens)
+     titulares = [p.disputa.colaborador for _dia, grupo in dias_do_par for p, _ts, _ in grupo]
+-    with acompanhar_lavras_do_ato([colab, *titulares], {}):
++    with acompanhar_lavras_do_ato([colab, *titulares], lavras_do_ato):
+         for dia, grupo in dias_do_par:
+             _plantar_o_dia(colab, dia, grupo, user, local, disputas, n_por_disputa)
+         if not exportada or not local['plantada']:
+```
+
+Construção entregue na cópia, sem commit e sem execução do Django. Certificação pendente pela sessão. [nao verificado]
 
 ## 18/12 09:41 · sessao b31e6915df46 · BACKLOG-LINHAS-FEITAS · censo · origem=Code
 
@@ -2264,36 +2379,4 @@ Os leitores potencialmente afetados incluem filtro de substituição da ata, jan
 
 **Limitação da sonda anterior.** O x4 agrupa todas as chamadas sem dia por competência e colaborador. Consequentemente, o mesmo par aparece repetidamente sob diferentes datas-alvo, como pk922. A sonda seguinte precisa associar cada chamada sem dia à `data_jornada` efetivamente atribuída em `pares_atribuidos` ou `trechos_abertos_por_dia`, registrar `entradas_com_dia_civil` e comparar os turnos produzidos pelos dois caminhos. `app/ponto/motor_calculo_v2.py:2829-2830,2884-2885,2940-2944`. A correspondência individual dos 22 alvos permanece [nao verificado].
 
-## 18/12 08:38 · sessao e76d341399d1 · - · - · origem=Ronald (tmux)
-
-## Cura na origem
-
-A cópia contém as decisões c1 e c62, expressamente testadas em `app/ponto/tests/test_intervalo_pre_assinalado.py:83-134`.
-
-O mapa nasce de turnos pareados sem a alimentação dos papéis da ata, enquanto o motor monta seus períodos por meio da autoridade alimentada com esses papéis. O adaptador recebe `Turno.data_turno`, mas entrega apenas os instantes dos pares. A substituição pelo juiz da ata também entrega o par sem publicar seu dia no mapa. `app/ponto/motor_calculo_v2.py:505-561,734-745,944-971`, `app/ponto/adaptador_motor.py:36-75`.
-
-A cura deve publicar no mapa existente a procedência da entrada efetivamente julgada:
-
-- Para os pares emitidos pelo adaptador, transportar o `data_turno` já declarado pela autoridade. `app/ponto/adaptador_motor.py:36-75`.
-- Para os pares substituídos pelo juiz da ata, publicar a entrada real e o dia da célula conjuntamente à substituição. `app/ponto/motor_calculo_v2.py:642-697,734-745`.
-- Preservar as entradas internas julgadas, utilizadas inclusive na cauda R3, e a guarda contra procedência civil de c62. `app/ponto/motor_calculo_v2.py:965-971,2783-2787,2924-2941`.
-
-Arquivos candidatos são `motor_calculo_v2.py`, `adaptador_motor.py` e `tests/test_intervalo_pre_assinalado.py`. A necessidade de tocar o adaptador depende da causa observada pela sonda [nao verificado].
-
-A correção repercute potencialmente no filtro pelo marco, janela de HE, L-084 individual e do dia, feriado, atribuição à competência, classificação da folga, DSR e diagnóstico cadastro × realidade. `app/ponto/motor_calculo_v2.py:734-737,1013-1028,1693-1760,2367,2795-2830,2879-2961,3040-3054,3249,3610`.
-
-## Contrato c63
-
-1. **Procedência julgada da entrada.** RED pelo caminho real de montagem dos períodos, com a ata atribuindo papel E a uma batida gravada S. A data julgada deve chegar à pausa, descontando os 60 minutos integralmente alcançados, com zero HE atribuível à própria pausa. Conferir o mesmo dia no motor e DiaPago. `app/ponto/motor_calculo_v2.py:505-561,642-697,944-971`, `app/docs/LEIS.md:79-82`, `app/ponto/tests/test_intervalo_pre_assinalado.py:648-705`.
-
-2. **Ausência genuína de dia julgado.** Preservar c1 e c62, incluindo a herança de data civil que não autoriza cadastro. Os respectivos testes já são as guardas. `app/ponto/tests/test_intervalo_pre_assinalado.py:83-134`.
-
-3. **Turno curto sem oportunidade de pausa.** RED com pausa fixa 12–13, flag True, turno de 34, 180 ou 240 minutos terminado antes das 12, resultado devido/desconto/indenização zero. Repetir com flag False e início após a pausa. `app/docs/CORTES.md:708`, `app/docs/LEIS.md:79-82`.
-
-4. **Pausa realmente batida.** Preservar os déficits 60/20→40 e 30/20→10 em ambas as flags e a distribuição 0/0/30 após o último vão. `app/docs/LEIS.md:80,154`, `app/ponto/tests/test_intervalo_pre_assinalado.py:427-444,480-500`.
-
-5. **Pausa parcialmente alcançada.** A proporcionalidade permanece dependente de decisão de alcance. O teste atual impõe desconto de 30 para janela de 75 com cruzamento de 30, em `app/ponto/tests/test_intervalo_pre_assinalado.py:599-616`. A L-032 e o corte de turno curto estabelecem as duas restrições, sem resolver expressamente essa geometria. `app/docs/LEIS.md:82`, `app/docs/CORTES.md:708`.
-
-Não há mudança numérica determinada nos testes c1/c62. A integralidade de pausa False inclusive em jornada curta está testada em `app/ponto/tests/test_intervalo_pre_assinalado.py:267-281`. Acrescentar REDs de procedência e turno curto com janela fixa. O caso parcial de `:599-616` continua sujeito à lacuna, sem substituir seu gabarito por um desconto integral sem decisão. Nenhum teste executado [nao verificado].
-
-_4146 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4147 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
