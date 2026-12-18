@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 18/12/2026 02:00:33.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (5.5 MB). Acoes na janela: **242**.
+**Medido em 18/12/2026 02:08:01.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (5.5 MB). Acoes na janela: **244**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 02:07:47 | Bash | Wait for next result | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
+| 02:02:37 | Bash | Re-mark ESMERIL and wait | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; tail -3 logs/B3-SOLTA-INSTAVEL/volta_o1/volta.log \| cut -c1-200; python3 $S/marca.py ESMERIL-DA-FABRICA "ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS; curas na volta do meio" "- travada por: logs/SELOS-LENTOS-CENSO-300/verif_o1/r.rc"; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM  ...` |
 | 02:00:26 | Bash | Record O122 and RECALCULO, then wait | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 $S/marca.py O122-ETAPA-2 "colhido O122-ETAPA-2 construtor_c10/r.rc (01:59 rc=0): B1 residual curado no leitor protegido (apelido integral+exibido, sistema, termos separados sem acento, legado ate o desenho); 4 RED novos; commit 0e01858b0; mutantes 22 da c9 + 4 m20 (m18 nao aplica sobre o sitio novo, pergunta ao veri ...` |
 | 02:00:18 | Bash | Prepare O122 c10 verifier and launch chain | `cd /home/ronald/saas-hasner; D=logs/O122-ETAPA-2; V=$D/verif_c10; mkdir -p $V; W=/home/ronald/wt-codex-o122-etapa-2-015138; git -C $W diff $(git -C $W merge-base HEAD main) HEAD > $V/x_1_diff.patch; git -C $W diff da1325122 HEAD > $V/x_2_delta_c10.patch; cp $D/verif_c9/r.md $V/x_3_laudo_c9.md; cp $D/construtor_c10/r.md $V/x_4_construtor_c10.md; cp $D/laco_c8/r.md $V/x_5_laco_c8.md; cat > $V/q.md < ...` |
 | 02:00:07 | Bash | Recheck mutants with absolute paths | `cd /home/ronald/saas-hasner; D=$PWD/logs/O122-ETAPA-2; W=/home/ronald/wt-codex-o122-etapa-2-015138; R=$D/recorte_c10; for p in $D/recorte_c9/mutantes/*.patch; do git -C $W apply --check $p 2>/dev/null && cp $p $R/mutantes/ \|\| echo "nao aplica: $(basename $p)"; done; for p in $R/mutantes/m20_*.patch; do git -C $W apply --check $p \|\| echo "m20 nao aplica: $p"; done; ls $R/mutantes \| wc -l` |
