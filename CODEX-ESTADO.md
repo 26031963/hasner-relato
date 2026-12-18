@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 17:26** · publicado em **18/12/2026 17:26** (UTC-3)
+> Ultima resposta processada: **18/12/2026 17:27** · publicado em **18/12/2026 17:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 17:27 · sessao f65b677270cb · ESTOQUE-PARADO-1812-1700 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: ajustar o alcance literal do item 2 | onde: CLAUDE.md:176
+
+**A. Conferência**
+
+- **REMEDE e ACORDA:** REMEDE encerrada em 06/12. ACORDA pousada na c8, merge `4f68724a8`. Divergência histórica corrigida por x_2. O cron permanece definido. `app/docs/RELATO.md:817`, `:1332`, `app/config/crons.py:346`.
+- **EV:** 36/242 tipos e 41 colaboradores conferem com a medida registrada. Produção [nao verificado]. PAR encerrada. O cadastro possui juiz reutilizável e ainda permite salvar o noturno contínuo. `app/docs/RELATO.md:4767`, `app/docs/BACKLOG.md:2165`, `app/escala/services/cadastro_tipo.py:88`, `:302`.
+- **CUSTO:** `_filho_vivo` existe e impede o disparo. O efeito das 13:13 pertence à ACORDA. Zero ocorrências em 885 agentes [nao verificado]. Manter aberta é correto. `bin/disjuntor.py:589`, `:692`, `app/docs/BACKLOG.md:2546`.
+- **PREVISTO:** x_3 sustenta INTERVALO como ordem e O317 como arquivo comum. As interfaces necessárias existem. Censo em voo e medida O317 de 697/653/602 pares, com delta zero, [nao verificado]. A liberação depende da validade do censo. `app/ponto/services/fechamento.py:1106`, `:2019`, `app/folha/export.py:599`, `app/ponto/portas/celula.py:118`.
+- **LIMPEZA:** 886 cópias, 490 antigas e execução dos scripts [nao verificado]. Isso altera o tamanho da lista, cuja publicação continua autorizada. `app/docs/RELATO.md:4808`, `app/docs/BACKLOG.md:2967`.
+
+**B/C. Escopo e lei**
+
+O item 2 encolhe o aval. x_1 exige trava na origem com aviso. x_2 prevê somente aviso não impeditivo. MENOS-E-MAIS define trava como validação de cadastro, enquanto o corte anterior protege o cadastro do noturno contínuo. É necessário reconciliar expressamente esses requisitos, preservando o teste existente. `CLAUDE.md:175–177`, `app/docs/LEIS.md:62`, `:126`, `app/escala/tests/test_jm_derivado.py:77`.
+
+Os demais itens cabem no aval, condicionados à construção em série nos arquivos comuns, à preservação do gravado exportado e ao `!` para remoção de cópias. `app/docs/PISTA.md:48–52`, `app/docs/LEIS.md:127`, `CLAUDE.md:190–192`.
+
+**D. PRONTO verificável**
+
+- RAIAS atualizadas e saldos registrados na ESMERIL. `app/docs/BACKLOG.md:9`, `:2965`.
+- Destino do aviso definido, com RED da divergência e teste positivo de salvamento. `app/escala/tests/test_jm_derivado.py:77`.
+- C12 reapontada, com RED, mutante e hash da 09 estável. `app/docs/BACKLOG.md:1533`.
+- Lista seca das cópias elegíveis publicada no RELATO, respeitando os vetos existentes. `app/docs/RELATO.md:4808`.
+
+PRONTO executado [nao verificado].
+
+perguntas de lei: 0
 
 ## 18/12 17:26 · sessao c51c6cbaabd1 · - · - · origem=Ronald (tmux)
 
@@ -1156,18 +1185,4 @@ Há lacunas relevantes nos selos:
 
 Verificação restrita à leitura da cópia e dos anexos. A identidade Git do hash não pôde ser certificada por inexistência dos metadados Git acessíveis [nao verificado]. Nenhuma execução Django, acesso a banco, alteração de arquivo ou subagente nesta verificação.
 
-## 18/12 17:16 · sessao 3870857bd0ba · - · - · origem=Ronald (tmux)
-
-36 obras auditadas. 
-
-- FEITA 20
-- ABSORVIDA 3
-- DÍVIDA 9, sendo 2 com impacto em dinheiro
-- MORTA 0
-- SEM PROVA 4
-
-O156 tem passo posterior a 30/11 comprovado pelos commits de 18/12 e pelo código em `app/relatorios/pdf_espelho.py:616-620,699-703`.
-
-A tabela completa e as referências foram encaminhadas ao agente principal. Nenhum arquivo foi alterado.
-
-_4391 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4392 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
