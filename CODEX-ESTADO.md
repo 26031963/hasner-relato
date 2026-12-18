@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 13:05** · publicado em **18/12/2026 13:05** (UTC-3)
+> Ultima resposta processada: **18/12/2026 13:06** · publicado em **18/12/2026 13:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 13:06 · sessao 65e1955569da · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code certificar RED-CERTO e suite | onde: app/ponto/tests/test_flip_auto_relogio.py:62
+
+## Cura c71
+
+- Ambos os dublês carregam o método e a constante reais por `funcao` e `fonte_real`, através do ajudante compartilhado (`app/ponto/tests/dia_batida_c1_apoio.py:41,149` e `app/ponto/tests/test_flip_auto_relogio.py:48`).
+- As asserções anteriores foram preservadas (`app/ponto/tests/test_flip_auto_relogio.py:59,60`).
+- O novo teste cobre duas pontas distantes, somente a entrada distante e somente a saída distante (`app/ponto/tests/test_flip_auto_relogio.py:62`).
+
+## RED-CERTO
+
+Os três testes isolados passaram em `unittest`, sem Django. O mutante abaixo falhou por `AssertionError` na asserção do mapa vazio (`app/ponto/tests/test_flip_auto_relogio.py:67`).
+
+A troca de `and` por `or`, ensaiada em memória, também falhou na asserção de uma ponta distante (`app/ponto/tests/test_flip_auto_relogio.py:68`).
+
+Certificação pelo Code e inteira: [nao verificado].
+
+### Mutante `c71_sem_guarda_l084`
+
+Remove a consulta ao juiz único, permitindo que o dia deslocado receba os papéis da ata.
+
+```diff
+diff --git a/app/ponto/turnos.py b/app/ponto/turnos.py
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1816,8 +1816,6 @@
+         # A exclusividade pertence ao aceite integral. A L-084 decide depois
+         # se esse aceite também pode mudar o papel gravado nas batidas.
+         reivindicadas.update(_reiv)
+-        if len(_dd) == 2 and _MB._cadastro_nao_descreve(_MB, *_dd):
+-            continue
+         for _m in _orfas:
+             out[_m] = 'X'
+         out.update(_reiv)
+```
+
+## Censo complementar
+
+Nenhum outro dublê de `MotorBase` alcançando o leitor foi identificado na busca estática.
+
+- `app/ponto/tests/test_atela_pergunta_sem_par.py:253` usa `MotorBase=object`, mas substitui o módulo de turnos na linha 250.
+- `app/core/tests/test_medida_turno_do_par.py:480,986` e `app/ponto/tests/test_noturno_sitio_unico.py:172` contêm fontes sintéticas para censos estruturais.
+
+**LEI-AKITA:** juiz único, zero juízes novos (`app/ponto/motor_calculo_v2.py:2357`).
 
 ## 18/12 13:05 · sessao ce9857b29eec · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -1703,12 +1749,4 @@ Casos de batida, anotação e marca de feriado pela porta real. `app/chamados/te
 - A contagem administrativa deve executar novamente `pares_separados_pelo_teto` sob cada cenário. `app/ponto/services/teto_na_lista.py:39-84`.
 - O desempenho e a execução na sombra permanecem [nao verificado].
 
-## 18/12 12:25 · sessao 8988d39341c3 · - · - · origem=Ronald (tmux)
-
-- O calendário deve usar `core.feriados.feriados_do_colab`, com `lugar_do_vinculo` e `alcanca`, e conferir a decisão efetiva de `MotorBase.eh_feriado`. `app/core/feriados.py:57-83`, `:124-169`, `app/ponto/motor_calculo_v2.py:1076`.
-- A origem da HE100 pode ser observada interceptando `PeriodoCalculo.__setattr__` em memória. Os escritores reais são `_escrever_dobra_do_dia` e os quatro ramos de excedente. `app/ponto/motor_calculo_v2.py:2012`, `:3165`, `:3443`, `:3587`, `:3713`.
-- A dobra de folga tem escritor próprio e deve ser atribuída separadamente. `app/ponto/services/dia_pago.py:139-157`.
-- As rubricas diárias podem ser obtidas pela própria `lavrar`, interrompida por sentinela antes de alcançar a transação de escrita, capturando os objetos ainda em memória. `app/ponto/services/dia_pago.py:372-395`.
-- A execução e os resultados na sombra permanecem [nao verificado].
-
-_4217 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4218 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
