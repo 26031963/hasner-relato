@@ -1,7 +1,355 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 14:24** · publicado em **18/12/2026 14:24** (UTC-3)
+> Ultima resposta processada: **18/12/2026 14:26** · publicado em **18/12/2026 14:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 14:26 · sessao 683f6e435b7e · - · - · origem=Ronald (tmux)
+
+Sonda completa enviada ao agente principal, com leitura do retrato gravado e derivação atual em memória, comparação diária de dono e ação, censo por competência e mês civil, consulta à lista Cadastro × Realidade e identificação por matrícula. A proteção da transação PostgreSQL é somente leitura. `app/folha/retrato_folha.py:1027`, `app/folha/retrato_folha.py:1079`, `app/folha/retrato_folha.py:1224`, `app/escala/services/cadastro_realidade.py:1278`, `app/colaboradores/models.py:301`.
+
+A execução contra dados de produção permanece [nao verificado].
+
+## 18/12 14:25 · sessao 119928a84773 · UI-SETAS-CLASSE · leitura · origem=Code
+
+RESUMO: achado | proximo: RED da preservacao de empresa e competencia na ida e na volta | onde: app/folha/views.py:87-100
+
+**O defeito principal está comprovado no código de chegada.** O atalho do Fechamento envia empresa e competência corretamente. A tela de Exportar descarta os parâmetros e inicializa os seletores pelo mês civil atual. Existe inclusive um teste que exige esse descarte. (`app/templates/ponto/fechamento.html:86`, `app/folha/views.py:87-100`, `app/folha/tests/test_volta_do_fechamento.py:125-146`)
+
+## 1. Censo das saídas
+
+Considerando empresa `E` e competência 11/2026, foram identificadas quatro saídas explícitas para o namespace Folha, além da seta de retorno contextual. (`app/templates/ponto/fechamento.html:6-11,86-87`, `app/templates/base.html:153,259`)
+
+| Local | URL gerada | Resultado |
+|---|---|---|
+| Fechamento, **Folha / Exportar** | `/folha/exportar/?empresa=E&mes=11&ano=2026` | **Perde ambos na chegada.** `app/templates/ponto/fechamento.html:86`, `app/folha/views.py:87-100` |
+| Fechamento, **Raio-X da competência** | `/folha/exportar/raiox/?empresa=E&mes=11&ano=2026` | Preserva ambos quando válidos. `app/templates/ponto/fechamento.html:87`, `app/folha/views.py:594-610` |
+| Navbar, **Fechamento** | `/folha/exportar/retrato/` | Perde o contexto explícito. Recupera empresa pela preferência e calcula competência corrente. `app/templates/base.html:153`, `app/folha/views_retrato.py:149-184` |
+| Menu Gestão, **Folha/Exportação** | `/folha/` | **Perde ambos.** `app/templates/base.html:259`, `app/folha/views.py:458-475` |
+| **Voltar**, no Fechamento | Destino variável do `contexto_volta` ou dos parâmetros legados | Preserva a URL de origem quando devidamente informada. Folha e Exportar descartam o recorte recebido. `app/templates/ponto/fechamento.html:6-11`, `app/core/respostas.py:38-48,80-114` |
+
+### Barra do Fechamento novo — Retrato
+
+| Controle | Destino e parâmetros |
+|---|---|
+| PDF | `/folha/exportar/retrato.pdf?empresa=E&mes=11&ano=2026`, mais filtros do recorte. Preserva ambos. `app/templates/folha/_retrato_barra.html:51`, `app/folha/views_retrato.py:321,341` |
+| Raio-X | `/folha/exportar/retrato-raiox/?empresa=E&mes=11&ano=2026`, mais filtros. Preserva ambos, inclusive na abertura por JS. `app/templates/folha/_retrato_barra.html:72-75`, `app/folha/views_retrato.py:349` |
+| Pílulas e LEDs | Query relativa ao Retrato, com empresa, competência e filtros. `app/folha/views_retrato.py:237-239`, `app/folha/retrato_folha.py:609,886` |
+| Setas de competência | Retrato com empresa e filtros, substituindo mês/ano pela competência solicitada. `app/templates/folha/_retrato_barra.html:15-19`, `app/folha/views_retrato.py:272-278` |
+
+A barra genérica renderiza os `href` e `onclick` recebidos de seus produtores. O JS do Fechamento antigo abre o painel de Ponto, e os links dinâmicos das linhas levam à Gestão de HE. (`app/templates/core/_barra_gestao.html:67`, `app/templates/ponto/fechamento.html:361`, `app/templates/ponto/_fech_linha.html:27-29`, `app/ponto/services/fechamento_lista.py:45-48`)
+
+Há também dois destinos associados:
+
+- **Holerites**, no menu, abre `/holerite/` sem parâmetros. Possui contrato próprio de competência. (`app/templates/base.html:258`, `app/holerite/urls.py:7`, `app/holerite/views.py:55-75`)
+- **Quadro de rubricas**, alcançável pela ação de retenção no painel individual, recebe empresa. (`app/folha/portas_retencao.py:70-71`, `app/templates/colaboradores/partials/painel_colaborador.html:26`, `app/templates/folha/_retrato_o_que_fazer.html:73-79`)
+
+## 2. Como cada chegada resolve o contexto
+
+| Tela | Empresa | Competência | Referência |
+|---|---|---|---|
+| Folha | Seletor vazio | Mês e ano civis atuais | `app/folha/views.py:458-475`, `app/templates/folha/index.html:83-116` |
+| Exportar | Seletor vazio | Mês e ano civis atuais | `app/folha/views.py:87-100`, `app/templates/folha/exportar.html:26-46` |
+| Retrato, PDF e Raio-X do Retrato | GET `empresa`, preferência persistida ou primeira empresa visível. Aceita `todas` | GET `mes`, `ano`, com default da competência corrente pelo corte da empresa | `app/folha/views_retrato.py:149-184,260,397-398,520-524` |
+| Raio-X da exportação | GET `empresa` | GET `mes`, `ano`, sem default | `app/folha/views.py:594-610` |
+| Prévia da exportação | GET `empresa` | GET `mes`, `ano`, sem default | `app/folha/views.py:319-338` |
+| Holerites | Todas as empresas visíveis | GET `comp=AAAA-MM`, padrão última competência fechada | `app/holerite/views.py:55-75` |
+
+### Persistência e nomes
+
+- Folha e Exportar ignoram os parâmetros GET e não consultam sessão, cookie ou preferência para inicializar esses seletores. (`app/folha/views.py:87-100,458-475`)
+- O Retrato utiliza `PreferenciaUI`, persistida em banco por usuário. O parâmetro explícito prevalece sobre a preferência. (`app/folha/views_retrato.py:153-166`, `app/colaboradores/models.py:197-216`)
+- Fechamento e Folha compartilham os nomes GET `empresa`, `mes`, `ano`. `empresa_id` é usado internamente no contexto do Fechamento. (`app/ponto/views.py:1122-1133,1203-1212`, `app/folha/views.py:329-335`)
+- Holerites utiliza `comp`. O envelope de retorno admite também `competencia`. (`app/holerite/views.py:64-69`, `app/core/respostas.py:33,109-111`)
+
+## 3. Origem do defeito e sentido inverso
+
+**Há dois pontos de perda na classe.**
+
+1. O menu gera URLs sem o recorte. (`app/templates/base.html:153,259`)
+2. As views principais de Folha descartam o recorte, inclusive quando o emissor o envia corretamente. (`app/folha/views.py:87-100,458-475`)
+
+### Mecanismo existente
+
+Já existe `next_para`, que recebe os parâmetros da tela de destino e monta o `contexto_volta`. `envelope_volta` empacota origem e filtros. `destino_volta` valida e resolve o retorno. (`app/core/templatetags/nav_extras.py:60-107`, `app/core/respostas.py:80-114`)
+
+Esse mecanismo já é utilizado pelas setas de competência do Fechamento, pelo atalho do Retrato e pelos links de aprovação da Prévia e Raio-X da Folha. (`app/templates/ponto/fechamento.html:36-40`, `app/templates/folha/_retrato_barra.html:93`, `app/folha/views.py:386-391,724-728`)
+
+O envelope não inicializa automaticamente os seletores da tela receptora. (`app/core/templatetags/nav_extras.py:91-107`, `app/folha/views.py:87-100`)
+
+### Folha → Fechamento → Folha
+
+| Origem | Ida ao Fechamento | Retorno |
+|---|---|---|
+| Folha principal | JS acrescenta empresa, mês e ano quando há empresa selecionada | Origem `/folha/` sem seleção. `app/templates/folha/index.html:17-48` |
+| Prévia e Raio-X | Enviam o trio por `next_para` | Origem recuperada pelo referer, possivelmente sem os seletores atuais. `app/folha/views.py:386-391,724-728`, `app/core/respostas.py:83-90` |
+| Retrato, **Tela anterior** | Envia empresa, mês e ano | Envelope contém o recorte do Retrato. `app/templates/folha/_retrato_barra.html:93`, `app/folha/views_retrato.py:343` |
+
+Logo, também existe perda no percurso inverso completo, principalmente no retorno à Folha principal e ao Exportar. (`app/folha/tests/test_volta_do_fechamento.py:195-244`, `app/core/tests/test_setas_voltar_origem.py:207-235`)
+
+## 4. A qual obra pertence
+
+**UI-SETAS-CLASSE.**
+
+A evidência histórica é particularmente direta. A decisão da obra registrada em `app/docs/RELATO.md:8953` reduziu seu escopo e retirou expressamente o preenchimento de Folha e Exportar pela URL.
+
+| Obra | Evidência documental e arquivos |
+|---|---|
+| **UI-SETAS-CLASSE** | Classificação Up/Back e migração para a tag `voltar`. `app/docs/BACKLOG.md:3380` |
+| **UI-SETAS-CLASSE** | Fechamento e Retrato incluídos na fatia. `app/docs/RELATO.md:8400-8411` |
+| **UI-SETAS-CLASSE** | Alterações de navegação em `app/templates/ponto/fechamento.html:39-40` e teste `app/folha/tests/test_volta_do_fechamento.py:275-288`, atribuídos à obra em `app/docs/RELATO.md:9637-9640` |
+| **WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA** | Alcance da fase do vínculo, data inicial e piso permitido. `app/docs/BACKLOG.md:1278`, `app/colaboradores/views_fase.py:69-115`, `app/escala/services/fase_na_tela.py:125-166`, `app/colaboradores/services/vinculo.py:64-102`, `app/templates/colaboradores/partials/_fase_12x36.html:51-52` |
+
+O requisito atual reabre exatamente o comportamento retirado da UI-SETAS-CLASSE. (`app/docs/RELATO.md:8953`, `app/folha/tests/test_volta_do_fechamento.py:125-146`)
+
+O diff integral dos commits de cada obra ficou [nao verificado]. [nao verificado]
+
+## 5. Contrato de cura da classe inteira
+
+### Sítios a mudar e consumidores
+
+| Sítio | Cura proposta e consumidores |
+|---|---|
+| `app/folha/views.py:87-100,458-475` | Resolver o trio GET autorizado nas duas telas principais. |
+| `app/templates/folha/index.html:76-125`, `app/templates/folha/exportar.html:26-56` | Refletir a seleção nos campos e alimentar a prévia existente. |
+| `app/templates/base.html:153,259` | Transportar o recorte efetivo quando a navegação partir do Fechamento. |
+| `app/templates/ponto/fechamento.html:6-11,86-87` | Aplicar o mecanismo existente de origem e retorno aos atalhos pertinentes. |
+| `app/templates/folha/index.html:17-48`, `app/folha/views.py:386-391,724-728` | Preservar no envelope o recorte efetivamente escolhido. |
+| `app/folha/views_retrato.py:149-184` | Validar empresa antes de selecioná-la e persistir a preferência. Afeta Retrato, PDF e Raio-X. |
+| `app/api/views_mensageria.py:50-67` | Atualizar o catálogo de navegação, que atualmente declara Exportar sem parâmetros. |
+
+O trio validado deve alimentar também a prévia, Raio-X e eventual POST explícito de geração do TXT. Esses consumidores recebem os mesmos campos. (`app/templates/folha/index.html:76-125`, `app/folha/views.py:105-133,429-452,594-610`)
+
+### Permissão e parâmetros inválidos
+
+`empresas_visiveis()` filtra empresas ativas e exclui cadastros de diagnóstico. `tem_acao()` verifica permissão global da ação. A visibilidade individual dos colaboradores possui regras por perfil, setor e posto. (`app/colaboradores/queries.py:78-87`, `app/colaboradores/mixins.py:238-266,322-331`)
+
+A cura deve reutilizar essas autoridades de acesso conforme o escopo aplicável à Folha. Uma autorização única específica por empresa e ação de Folha ficou [nao verificado].
+
+Já existem sanitizadores para inteiro, mês e ano, incluindo limites do PostgreSQL. (`app/core/sanitiza.py:11-35`)
+
+Há pontos adicionais a cobrir porque Retrato e Raio-X consultam diretamente a empresa recebida, e o Retrato grava a preferência antes de validá-la. (`app/folha/views_retrato.py:155-166`, `app/folha/views.py:606-610`)
+
+### Casos RED obrigatórios
+
+| Cenário | Resultado exigido e referência |
+|---|---|
+| Fechamento com E, 11/2026, relógio em dezembro | Chegar em Folha/Exportar com E, 11/2026 selecionados. `app/templates/ponto/fechamento.html:86`, `app/folha/tests/test_volta_do_fechamento.py:125-146` |
+| Menu e navbar partindo do Fechamento | Mesmo recorte efetivo. `app/templates/base.html:153,259` |
+| Ida e volta pela Folha, Prévia e Raio-X | Restaurar origem e seleção efetiva. `app/folha/tests/test_volta_do_fechamento.py:195-244`, `app/core/tests/test_setas_voltar_origem.py:207-235` |
+| Trocar filtros via HTMX e depois navegar | Transportar os valores novos. `app/folha/tests/test_volta_do_fechamento.py:164-172` |
+| Acesso direto sem parâmetros, trio parcial e seleção de todas as empresas | Degradação coerente com o contrato de cada tela. `app/folha/views.py:87-100`, `app/folha/views_retrato.py:153-184` |
+| Empresa inexistente, inativa, diagnóstica ou ID inválido | Recusa controlada, sem 500 ou seleção indevida. `app/core/sanitiza.py:11-35`, `app/colaboradores/queries.py:78-87` |
+| Pessoa autorizada à empresa A tenta acessar B pela URL | Recusar acesso aos dados, prévia e exportação de B. `app/colaboradores/mixins.py:238-266,322-331` |
+| Pessoa sem permissão de visualizar ou editar Folha | Respeitar os respectivos portões das views. `app/folha/views.py:90-91,106-107,459-460` |
+| Mês 0/13, ano inválido, inteiro gigantesco e virada dezembro/janeiro | Sanitização e navegação coerentes. `app/core/sanitiza.py:11-35`, `app/ponto/views.py:1150-1153` |
+| GET de navegação com trio válido | Selecionar os campos, mantendo a geração do TXT condicionada ao POST autorizado. `app/folha/views.py:105-133` |
+
+**Atenção aos testes existentes:** as asserções que exigem ignorar o GET e voltar com os seletores civis precisam ser revistas junto com a cura. (`app/folha/tests/test_volta_do_fechamento.py:125-146,195-244`, `app/core/tests/test_setas_voltar_origem.py:149-235`)
+
+### As duas cascas
+
+- **saas_ui:** executar RED e smoke dos cliques reais. Contém as rotas de Ponto e Folha. (`app/config/urls.py:29,34`, `Caddyfile:8-10`)
+- **saas_core:** verificar a integridade do URLConf restrito a health e API. (`app/config/urls_core.py:4-7`, `bin/prova_de_casca.py:68`)
+
+**Veredito:** o contrato requerido pode ser atendido reutilizando `next_para`, `envelope_volta`, `destino_volta` e os sanitizadores existentes. A correção precisa alcançar emissores, receptores e os testes que hoje exigem a perda do contexto. (`app/core/templatetags/nav_extras.py:60-107`, `app/core/respostas.py:80-114`, `app/core/sanitiza.py:11-35`, `app/folha/tests/test_volta_do_fechamento.py:125-146`)
+
+---
+
+Auditoria somente de leitura. Execução dos RED, reprodução no ambiente de produção e confirmação independente do hash [nao verificado].
+
+Limitação da dieta de leitura: duas janelas excederam aproximadamente 120 linhas (`app/ponto/views.py:1115-1248`, `app/folha/tests/test_volta_do_fechamento.py:120-249`).
+
+## 18/12 14:25 · sessao 209740d74d82 · O317 · leitura · origem=Code
+
+RESUMO: bloqueia 2 | proximo: medir impacto e fechar a fronteira entre lavra sincrona e fato novo silencioso | onde: app/docs/CORTES.md:706
+
+# CONTRATO — O317, fatia 2/2
+
+**MAO UNICA. REDESENHAR.** Reunir os pedidos pendentes do mensal antes de chamar seu escritor, mantendo a entrega financeira da fatia 1/2 e estendendo a composição à competência aberta e à lavra da célula. O PRONTO atualizado está no registro fornecido, posterior ao BACKLOG da cópia. `x_3_registro.txt:1`, `app/docs/BACKLOG.md:1809`, `CLAUDE.md:157-170`.
+
+Há dois impedimentos para abrir o construtor: a medida de impacto exigida pelo corte de 17/12 e a garantia universal de lavra única diante de alterações silenciosas posteriores a uma lavra síncrona. A contagem de colaboradores efetivamente afetados e os minutos errados por competência estão [nao verificado]. `app/docs/CORTES.md:706`, `app/chamados/tests/test_o317_b1_lavra_unica.py:471-564`.
+
+## 1. Desenho
+
+### 1.1. Unidade de composição
+
+A chave é **(empresa_id, colaborador_id, mes, ano)**, relativa à competência do fato, determinada por `competencia_do_fato`. A origem deve declarar todos os dias da jornada atingidos, inclusive a competência vizinha. `app/ponto/services/fechamento.py:2175-2221`, `app/ponto/registro_batida.py:254-261`, `app/docs/LEIS.md:77,125`.
+
+A unidade de entrega é o conjunto de pedidos pendentes dessa chave que pertence à mesma fronteira causal. O construtor deve conservar os motivos, os pedidos duráveis, os coletores de pauta e as obrigações `apos_lavra` de cada participante. `app/ponto/services/fechamento.py:863-872,2438-2507`, `app/ponto/portas/celula.py:1525-1553`.
+
+### 1.2. Nascimento e entrega
+
+| Momento | Contrato |
+|---|---|
+| Declaração | O grupo nasce na origem do despacho, em `recalcular_por_evento`, usando `EfeitoMensalDeUmDia` e a fila já utilizada por ele. As declarações de batida com vários dias precisam participar da mesma composição. `app/ponto/services/efeito_mensal.py:12-18`, `app/ponto/services/fechamento.py:2475-2517`. |
+| Savepoint | Cada pedido pertence ao savepoint que o registrou. A fila transacional determina quais declarações sobreviveram. Um pedido revertido desaparece, inclusive quando o grupo nasceu antes do savepoint. O mesmo vale para uma entrega síncrona revertida. `app/ponto/services/efeito_mensal.py:43-65,105-113`. |
+| Commit | Entregar os pedidos sobreviventes, agrupados, antes de qualquer consumidor que dependa do mensal. Chamar `recalcular_fechamento_mes` uma vez para cada chave efetivamente reunida. `app/ponto/services/fechamento.py:833-838`, `app/ponto/management/commands/aplicar_col900.py:199-203`. |
+| Autocommit | A propriedade do grupo pertence à operação produtora explicitamente delimitada. O `on_commit` em autocommit executa imediatamente, portanto registrar outro callback para tentar formar uma cauda é insuficiente. `app/ponto/portas/celula.py:523-525`. |
+| Travas | Resolver a empresa atual e a competência sob a ordem Empresa → Colaborador. Preservar os vetos e a releitura da empresa da GUARDA. `app/ponto/services/fechamento.py:1318-1350,2546-2567`. |
+| Encerramento | Entregar o resultado às obrigações daquele grupo e descartá-lo. Um ato independente, outra conexão ou outra transação recebe suas próprias declarações. `app/ponto/services/efeito_mensal.py:76-81,116-153`, `app/chamados/tests/test_o317_b1_lavra_unica.py:797-806,962-969,1258-1302`. |
+
+O aproveitamento das sentinelas existentes deve servir à propriedade e à composição dos pedidos sobreviventes. A confirmação armazenada das lavras passadas deixa de decidir se uma solicitação posterior merece cálculo. `app/ponto/services/efeito_mensal.py:55-113`, `app/docs/LEIS.md:59,65`.
+
+### 1.3. Efeitos encadeados e ordem
+
+A fila contém também produtores de novos fatos e consumidores do gravado. A composição precisa respeitar essa ordem.
+
+- Os rabos conhecidos que produzem pedidos financeiros devem completar suas declarações antes da entrega do grupo, sempre que a ordem operacional permitir. Exemplos são o julgamento, a reavaliação de faltas e os rabos de troca e permuta. `app/ponto/portas/celula.py:610-626,791-812`, `app/ponto/services/cartorio.py:2429-2437`.
+- Quando um callback seguinte pode observar o mensal ou executar uma alteração independente, deve existir uma fronteira de entrega antes dele. Pedidos posteriores pertencem à próxima composição. R35 exige expressamente observar **10,29 h antes** da alteração e **8 h depois**. `app/chamados/tests/test_o317_b1_lavra_unica.py:1111-1130`.
+- Callbacks desconhecidos conservam suas fronteiras e sua posição na fila. A autorização para executar callbacks dentro da E4B continua sendo a lista censada da própria cerca. `app/chamados/services/foto_e4b.py:30-95`.
+- Na E4B, reunir os pedidos admitidos e entregá-los dentro do atomic, sob a cerca e antes da foto. Consumir também a cauda produzida pelos efeitos admitidos. Preservar as recusas de efeito fora do colaborador, competência alvo ou condições permitidas. `app/chamados/services/foto_e4b.py:54-95`, `app/ponto/services/fechamento.py:2523-2542`.
+- Em comandos com vários commits, a composição integral exige fronteira explícita na operação produtora e tratamento dos fatos já efetivados caso uma etapa posterior falhe. A segurança dessa composição permanece [nao verificado] para a correção retroativa e `aplicar_col900 --reverter`. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:212-248`, `app/ponto/management/commands/aplicar_col900.py:174-203`.
+
+### 1.4. Entrega síncrona obrigatória
+
+A chamada síncrona encerra e entrega o grupo de pedidos anteriores que pode legitimamente absorver. O escritor deve terminar dentro da transação exigida pelo chamador.
+
+| Porta | Obrigação |
+|---|---|
+| Revogação de recusa HE | Recalcular e executar `relavrar_colaborador` antes de retornar, com propagação de falha. `app/ponto/portas/he.py:549-550`, `app/ponto/services/fechamento.py:2454-2469`. |
+| Restauração de batida | Recalcular no atomic da revisão, sob Empresa → Colaborador → Batida, antes de pedir nova medição à porta do export. `app/ponto/registro_batida.py:389-405`, `app/ponto/services/fechamento.py:2569-2595`, `app/ponto/services/par_relampago_na_lista.py:434-453`. |
+| E4B | Lavrar antes da foto e dentro da cerca transacional. `app/chamados/services/foto_e4b.py:71-95`. |
+| Plano de Folgas | Entregar o resultado antes da comparação e publicação de pauta. Preservar o cálculo devido em memória quando guardada. `app/escala/folgas.py:833-862`. |
+| REGEN | Lavrar antes do retrato, do fechamento da régua e da comparação antes/depois. `app/ponto/portas/regen_exportada.py:269-335`. |
+
+O grupo só pode retirar da fila os pedidos efetivamente satisfeitos por essa entrega. `apos_lavra` deve executar para cada obrigação satisfeita, ainda que vários pedidos tenham participado da mesma escritura financeira. `app/ponto/services/fechamento.py:2462-2467,2496-2507`.
+
+### 1.5. REGEN e pedido durável
+
+O par do passivo é a fronteira natural de composição da fatia exportada, pois o plantio e a REGEN já pertencem ao mesmo atomic. `app/chamados/services/passivo_validado.py:431-447,521-552`.
+
+A ordem contratada é:
+
+1. Plantar pelas portas oficiais e concluir os fatos que a lavra precisa ler. `app/chamados/services/passivo_validado.py:533-541`.
+2. Reunir as demandas da chave alvo, incluindo as originadas pela batida e pela célula. Preservar separadamente as competências vizinhas. `app/ponto/registro_batida.py:254-261`, `app/ponto/portas/celula.py:1402-1411`.
+3. Executar a REGEN síncrona pelo escritor existente, com suas condições de autorização e pauta própria. `app/ponto/portas/regen_exportada.py:186-211,269-286`.
+4. Publicar a conclusão integral da chave somente com grade completa, diária motor bem-sucedida e oráculo aplicável bem-sucedido. Hash financeiro igual continua sendo lavra. `app/ponto/services/fechamento.py:1715-1719,1761-1798`, `app/chamados/tests/test_o317_b1_lavra_unica.py:172-190`.
+5. Baixar apenas os IDs de pedidos pertencentes à entrega integral daquele grupo, no atomic correspondente. A entrega da célula ao consumidor continua pendente. Pedidos anteriores independentes e pedidos vizinhos conservam sua obrigação financeira. `app/ponto/portas/celula.py:1517-1553`, `app/ponto/portas/regen_exportada.py:297-305`.
+6. Preservar retrato, hash, régua, pauta, autoria, motivo e relógio da borda. `app/ponto/portas/regen_exportada.py:269-335`.
+
+O retorno de conclusão deve distinguir lavra efetiva, entrega integral, veto e falha. O contador `processados` continua contando escrituras efetivas. Grade incompleta deixa aberta a recuperação do grupo. O consumidor durável independente conserva o contrato da main, conforme B2. `app/ponto/services/fechamento.py:867-872,1777-1807`, `app/chamados/reconciliador.py:1640-1664`.
+
+### 1.6. Limite demonstrado do PRONTO
+
+| Caso | Cabe no redesenho? |
+|---|---|
+| Dois pedidos conhecidos, ambos pendentes antes da primeira lavra | Sim, composição pela chave. `app/chamados/tests/test_o317_b1_lavra_unica.py:755-766`. |
+| Ausência, feriado ou CCT alterados por callback interposto entre dois pedidos | Sim, por fronteira entre as entregas. São duas lavras necessárias. `app/chamados/tests/test_o317_b1_lavra_unica.py:786-796,1061-1130`. |
+| Julgamento adiado altera a ata | Sim, o fato posterior demanda sua própria entrega. R36 espera duas lavras. `app/chamados/tests/test_o317_b1_lavra_unica.py:1226-1255`. |
+| Julgamento adiado conserva a ata | Cabe quando os pedidos ainda podem ser reunidos antes da lavra ou a porta produz evidência de que nenhum novo efeito foi declarado. R37 precisa de testemunha própria. `app/ponto/portas/celula.py:1826-1863`, `app/chamados/tests/test_o317_b1_lavra_unica.py:1226-1255`. |
+| REGEN síncrona concluída, seguida de alteração independente sem novo pedido financeiro | A garantia universal está [nao verificado]. `app/chamados/tests/test_o317_b1_lavra_unica.py:471-564`. |
+
+**O último caso é a lacuna estrutural.** R10/R11 inserem uma callback de teste entre a REGEN e o despacho da batida. Ela representa uma escrita concorrente que venceu a corrida após o commit e usa produtores reais de feriado e alteração do corte. A barreira visível dessa fixture permite preservar duas lavras. `app/chamados/tests/test_o317_b1_lavra_unica.py:471-564`, `app/colaboradores/services/estrutura.py:18-22`.
+
+Uma escrita equivalente realizada por outra transação, sem declaração financeira observável pelo grupo, pode deixar a mesma sequência de pedidos tanto quando houve alteração quanto quando nada mudou. A origem já dispõe de portas que apenas invalidam projeções, e essa invalidação admite falha absorvida. `app/ponto/services/fechamento.py:2256-2311`.
+
+Nesse caso, suprimir a segunda lavra arrisca perder atualização financeira. Conservá-la incondicionalmente pode descumprir a lavra única da fatia 1/2. A existência de um sinal universal que resolva essa distinção está [nao verificado].
+
+## 2. Destino do diff x_2
+
+### 2.1. Sai
+
+| Mudança | Destino |
+|---|---|
+| **B2** | Restaurar a condição da main `lavrados or veto == 'competencia_entregue'` no consumidor durável independente. Retirar seus argumentos `ato` e `lavras_completas`. `app/chamados/reconciliador.py:1640-1664`. |
+| **B3** | Retirar o import de `transaction` e o `@transaction.atomic` externo de `_aplicar`. Preservar as fronteiras anteriores da correção retroativa. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:23,165-166,212-248`. |
+| Fotografia de autoridades | Retirar `_feriados_da_lavra`, `_insumos_da_lavra`, `_gravado_da_lavra`, `_insumos_da_lavra_conferem` e `_fotografar_insumos_da_lavra`. Inclui a fotografia estreita herdada da fatia 1/2. `app/ponto/services/fechamento.py:627-770`. |
+| Supressão dentro do escritor | Retirar `_entregar_cobertura`, `_sob_trava_da_lavra`, ativação de contexto, conferências e recargas exclusivas da fotografia. Adquirir as travas na entrada operacional do grupo. `app/ponto/services/fechamento.py:787-832,935-941,1053-1069,1351-1354`. |
+| Publicação da prova | Retirar as cópias de entrada, gravado, furos e sobras associadas à prova. Preservar as leituras financeiras efetivamente utilizadas pelo escritor. `app/ponto/services/fechamento.py:1489-1494,1785-1796`. |
+| Despacho condicionado a lavra passada | Retirar o gatilho `registrar_pedido` baseado em prova anterior. O pedido passa a integrar a composição antes da entrega. `app/ponto/portas/celula.py:1529,1549-1553`. |
+
+A retirada de B3 também elimina a inversão potencial Vínculo → Empresa/Colaborador. O Plano de Folgas adquire Empresa → Colaborador → Vínculo. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:212-248`, `app/escala/views_plano_folgas.py:115-124`.
+
+### 2.2. Fica
+
+| Sítio | Contrato preservado |
+|---|---|
+| `app/ponto/services/efeito_mensal.py:12-18` | Declaração `EfeitoMensalDeUmDia`. |
+| `app/chamados/services/passivo_validado.py:521-552` | Plantio, REGEN e pauta por par. |
+| `app/ponto/registro_batida.py:254-261` | Todos os dias atingidos pela batida e retirada do mapa anexado às instâncias do colaborador. |
+| `app/chamados/services/validacao.py:809-827` | Evento da resposta validada, inclusive quando não cria batida, na data do fato. |
+| `app/ponto/portas/celula.py:407-420,467-482,1402-1411,1517-1547` | Pedido durável, agrupamento de dias e retirada do parâmetro `lavras_regen`. |
+| `app/ponto/portas/regen_exportada.py:186-211,269-335` | REGEN síncrona, chave integral no retorno, retrato, motivo, hash, pauta própria e relógio da borda. |
+| `app/ponto/services/fechamento.py:1777-1798` | Critério de completude, contador efetivo e entrega da pauta. |
+| `app/ponto/services/fechamento.py:2438-2595` | Portas existentes, entrega síncrona e diferida, propagação ou absorção de falha conforme o chamador. |
+| `app/escala/folgas.py:833-862` | Conclusão financeira e leitura devida guardada. |
+| `app/chamados/services/foto_e4b.py:30-95` | Cerca, whitelist, recusa de desconhecido, consumo de cauda e sentinela da trava. |
+
+Conservar o encadeamento dos callbacks em `app/chamados/signals.py:158,269,319,348,379,415`, `app/ponto/signals.py:313,350`, `app/ponto/portas/celula.py:626,812` e `app/ponto/services/cartorio.py:2437`. Os wrappers ficam somente quando servirem à composição real, preservando a identidade dos callbacks e o `robust=True` existente.
+
+### 2.3. Órfãos que saem no mesmo commit — L-111 [nao verificado]
+
+- `_RegistroDaLavra`, `confirmadas`, `prova`, `publicar` e os componentes exclusivos do cache de lavras. Revisar `_PedidoDoAto`, `_AtoNaTransacao`, `callback_do_ato`, `contexto_da_lavra`, `em_callback_da_lavra`, `SENTINELAS_DA_LAVRA`, `weakref` e `unwrap` conforme os leitores que restarem da composição. `app/ponto/services/efeito_mensal.py:23-155`, `app/chamados/services/foto_e4b.py:51-94`.
+- `_baixar_pedidos_da_lavra`, se a baixa dos IDs integrantes do grupo passar diretamente pela porta existente. `app/ponto/services/fechamento.py:773-785`, `app/ponto/portas/celula.py:1517-1522`.
+- Testes exclusivos da fotografia D11 e f5. As provas financeiras de retratação, catálogo e lote por colaborador devem sobreviver pelos caminhos reais. `app/chamados/tests/test_o317_b1_lavra_unica.py:1457-1616`.
+- Asserções sobre `ato.prova`, igualdade de dicionários de insumos e chamadas de conferência. Reformular os REDs para observar pedidos sobreviventes, lavras, grade, ata e rubricas. `app/chamados/tests/test_o317_b1_lavra_unica.py:471-564,733-737,922-938,1226-1255,1433-1455`.
+- A promessa de rollback integral acrescentada pelo D12, conservando a prova de contagem e a segurança das fronteiras anteriores. `app/chamados/tests/test_o317_b1_lavra_unica.py:1617-1654`.
+- A entrada `_insumos_da_lavra` em `CLASSIFICAR`, preservando o selo de igualdade do censo. `app/core/tests/test_medida_turno_do_par.py:440,637`.
+- Os dublês e argumentos exclusivos do contexto antigo. `app/chamados/tests/test_e4b_c4v7_memoria.py:207-251`, `app/chamados/tests/test_e4c_f5_duble_conforme.py:35,62`, `app/chamados/tests/test_dia_batida_c1.py:146`, `app/ponto/tests/test_juiz_unico_eventos.py:653`.
+
+A condição de saída é zero chamador ou leitor órfão, com lápide e remoção dos testes que certificavam exclusivamente o sítio retirado, conforme `app/docs/LEIS.md:139`.
+
+## 3. Censo fechado da cópia
+
+Censo estático por nomes, aliases e encaminhamentos do mensal, incluindo comandos e scripts fora de `app`. A cobertura de invocações externas à cópia está [nao verificado].
+
+### 3.1. Agendadores imediatos
+
+| Origem | Sítio |
+|---|---|
+| Validação e aceite de folga | `app/chamados/services/validacao.py:636,817` |
+| Decisão de HE e revogação síncrona | `app/ponto/portas/he.py:250,549-550` |
+| Registro e anotação de batida | `app/ponto/registro_batida.py:228,254-261,372` |
+| Retratação, restauração e exclusão | `app/ponto/registro_batida.py:377-405,431` |
+| Células agrupadas por competência | `app/ponto/portas/celula.py:570,1402-1411,1493` |
+| Pedido tardio da candidata | `app/ponto/portas/celula.py:1553` |
+| Lavra de veredito ou ata | `app/ponto/portas/celula.py:1566-1586` |
+| Restauração de vínculo e referências | `app/colaboradores/services/vinculo.py:1073,1176` |
+| Pedido durável de regeneração | `app/ponto/portas/celula.py:407-422,1525-1553` |
+
+A composição antecipada já existente entre batida e célula está em `app/ponto/registro_batida.py:30-51` e `app/ponto/portas/celula.py:1585`. Ela recolhe os dias que precisarão integrar o pedido da batida.
+
+### 3.2. Produtores que chegam aos agendadores
+
+| Família | Sítios |
+|---|---|
+| Passivo validado | `app/chamados/services/passivo_validado.py:431-447,533-541` |
+| Escrita de célula, edição e reversão | `app/ponto/portas/celula.py:379,410-422,465-470,784,1299,1395` |
+| Troca e permuta | `app/ponto/portas/celula.py:808,932,1255` |
+| Veredito, limpeza e carimbos | `app/ponto/portas/celula.py:1709,1726,1741,1812,1846,1861` |
+| Vigência e âncora | `app/escala/signals.py:73,125` |
+| Cadastro futuro | `app/ponto/services/cadastro_futuro.py:65` |
+| Ajuste automático e reversão | `app/escala/services/escala_auto_executor.py:107,147` |
+| Plano de Folgas e regenerações | `app/escala/folgas.py:308,408,414,841`, `app/escala/views_plano_folgas.py:175,252` |
+| Vínculo, trabalho em feriado e alteração de cadastro | `app/colaboradores/services/vinculo.py:943,992,996` |
+| Gerador | `app/ponto/management/commands/gerar_celulas.py:323` |
+| Correção retroativa | `app/colaboradores/management/commands/corrigir_escala_retroativa.py:233-248` |
+| Col900 | `app/ponto/management/commands/aplicar_col900.py:188` |
+| Cartório e vigia | `app/ponto/management/commands/processar_cartorio.py:68`, `app/ponto/management/commands/rejulgar_ausencia_em_folga.py:78`, `app/ponto/services/vigia_de_hora.py:183` |
+
+### 3.3. Callbacks que podem produzir novos pedidos
+
+| Callback | Sítio |
+|---|---|
+| Retomada de regularização | `app/chamados/signals.py:146-158`, `app/chamados/services/regularizacao_ext.py:67,228` |
+| Fechamento de beco | `app/chamados/signals.py:264-269`, `app/chamados/services/becos.py:80` |
+| Silêncio dos isentos | `app/chamados/signals.py:314-319,343-348`, `app/chamados/services/silencio_isentos.py:52` |
+| Feriado | `app/chamados/signals.py:374-379`, `app/chamados/services/feriado_reavaliar.py:66,88` |
+| Filho encerrado acorda pai | `app/chamados/signals.py:409-415`, `app/chamados/reconciliador.py:1742` |
+| Ausência | `app/ponto/signals.py:293-313`, `app/ponto/services/silencio_ausencia.py:123`, `app/ponto/services/ausencia.py:986` |
+| Cerca do posto | `app/ponto/signals.py:338-350`, `app/ponto/services/geofence.py:417` |
+| Rabos de célula | `app/ponto/portas/celula.py:610-626,805-812` |
+| Julgamento adiado | `app/ponto/services/cartorio.py:2429-2437` |
+| Consumo dentro da E4B | `app/chamados/services/foto_e4b.py:71-95`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:547` |
+
+### 3.4. Entradas diretas do escritor mensal
+
+| Natureza | Sítio |
+|---|---|
+| Frota | `app/ponto/services/fechamento.py:573,580` |
+| Evento sínc
+
+[truncado em 20000 de 45250 caracteres]
 
 ## 18/12 14:24 · sessao 3dc790eb048b · - · - · origem=Ronald (tmux)
 
@@ -1227,54 +1575,4 @@ Existem sinais para **redesenhar a composição dos efeitos**:
 
 REDs exigidos pela regra incluem HE revogada com alteração da rubrica financeira, mudança histórica de A2/A8 com foto local conservada, julgamento adiado que mantém a ata, falha transitória de grade e alterações de CCT ou ausência entre efeitos. Execução e ocorrência em produção [nao verificado]. `app/chamados/tests/test_o317_b1_lavra_unica.py:903-921,1061-1130,1167-1185,1226-1255,1488-1506`
 
-## 18/12 14:15 · sessao 91235329b61c · - · - · origem=Ronald (tmux)
-
-**REDESENHAR**, pela L-001, L-007 e MENOS-E-MAIS. O PRONTO exige uma lavra por pessoa e competência em todos os caminhos, conforme o registro atualizado fornecido (`x_6_backlog.txt:1`). A fotografia manual já falhou em sucessivas voltas. A menor cura estrutural é reunir as demandas do ato na origem, antes da lavra, preservando o escritor canônico e as obrigações duráveis. `app/docs/LEIS.md:59,65` · `CLAUDE.md:175-180`.
-
-- O bloqueio por regressão e PRONTO incompleto decorre de `CLAUDE.md:162-170`.
-- O laço está caracterizado pela regra de `CLAUDE.md:211-220`.
-- A redução por impacto inferior a dez colaboradores exige medição efetiva e ausência de dinheiro exportado errado. Os 43 expostos de x_4 não demonstram quantos foram efetivamente afetados. Impacto atual [nao verificado]. `app/docs/CORTES.md:706`.
-- O carimbo `derivado_em` já indica projeção invalidada, porém sua cobertura universal permanece [nao verificado]. `app/ponto/services/fechamento.py:2255-2274,2295-2314,2325`.
-- `EventoCelula` possui autoria e baixa financeira, mas representa o fato da célula. O modelo documenta o risco de perder fato novo mediante deduplicação indevida. `app/escala/models.py:2006-2030`.
-- INTERVALO cruza o mesmo escritor, que materializa intrajornada e grade. A obra deve respeitar L-031/L-032 e o corte dos turnos de até quatro horas, com RED combinado pela regra e coordenação conforme a ordem vigente. `app/ponto/services/fechamento.py:1487,1502-1538` · `app/docs/LEIS.md:79-82` · `app/docs/CORTES.md:708` · `app/docs/BACKLOG.md:2010,2903`.
-
-A cópia contém o registro anterior da O317 em `app/docs/BACKLOG.md:1809`. A ampliação de 18/12 consta do anexo x_6. A identidade independente da versão Git está [nao verificado].
-
-DECIDIDO PELA LEI L-001, L-007 e CLAUDE.md PRINCIPIO: REDESENHAR | contestavel
-
-## 18/12 14:14 · sessao 0900282e4dab · - · - · origem=Ronald (tmux)
-
-**B2 — regressão da volta.** A grade incompleta e a recusa de procedência do oráculo anteriormente podiam resultar em baixa pelo contador de lavras. Agora exigem uma chave em `lavras_completas`, gerando novas tentativas em atos independentes. Restaurar a condição anterior no consumidor durável, preservando a comprovação de cobertura para pedidos do mesmo ato. A insuficiência anterior da grade permanece saldo. `app/chamados/reconciliador.py:1645-1664` · `app/ponto/services/fechamento.py:1577-1588,1761-1798` · `x_2_verif_b11.md:1` (FILA 2).
-
-RED pela fila real com grade indisponível ou recusa de procedência persistente, verificando baixa e ausência de novas lavras. Controles de veto definitivo, transitório, falha da diária motor e falha técnica do oráculo. O R12 já exercita esta última, que continuaria propagando exceção mesmo restaurando a condição anterior. `app/chamados/tests/test_o317_b1_lavra_unica.py:565-608` · `app/ponto/services/fechamento.py:1715-1719,1772-1774,1799-1800`
-
-**B3 — regressão da volta.** O atomic externo retém a trava do vínculo durante a aquisição posterior de Empresa e Colaborador, invertendo a ordem do Plano de Folgas. Também amplia a janela de rollback depois de envio de push irreversível. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:165-166,212-245` · `app/colaboradores/services/vinculo.py:1012-1019` · `app/ponto/portas/celula.py:269-281` · `app/escala/views_plano_folgas.py:115-124` · `app/ponto/management/commands/detectar_ausencias.py:790-799`
-
-Retirar o atomic acrescentado restaura as fronteiras anteriores. O rollback integral exigido pelo D12 excede o PRONTO escrito. A contagem de lavras do comando precisa continuar certificada, sobretudo se a definição de ato abranger commits sucessivos. `x_6_backlog.txt:1` · `app/chamados/tests/test_o317_b1_lavra_unica.py:1617-1654`
-
-Se a atomicidade integral for indispensável ao desenho, a cura exige aquisição na ordem Empresa–Colaborador–Vínculo antes das escritas e envio de push após commit. RED concorrente pelo comando e POST do Plano, com exceção injetada entre julgamento e regeneração futura. Ocorrência em produção [nao verificado]. [nao verificado]
-
-**DECIDIDO PELA LEI CLAUDE.md LEI-AKITA 1, 7, 9 e PRINCIPIO, PARADA 3(c): REDESENHAR | contestavel.** Reduzir os deltas B2/B3 restaura contratos anteriores, mas a obrigação da aberta, inclusive mudança dos insumos entre callbacks, permanece. `CLAUDE.md:11-12,26-29,162-179,212-220` · `app/docs/LEIS.md:115-116,159` · `x_6_backlog.txt:1`.
-
-## 18/12 14:14 · sessao 93cc90c16ff0 · - · - · origem=Ronald (tmux)
-
-**5. Pai e disputa**
-
-O fechamento de `DisputaSupervisao.fechada_em` tem uma única porta persistente, `DisputaSupervisao.fechar`. As portas `reabrir_admin` e `reabrir_sistema` devolvem o campo a `None`. O status do chamado tem outro escritor, `_gravar_estado`. O selo estrutural cobre atribuição direta, ORM, `bulk_update`, `setattr` e SQL cru. Nenhuma escrita externa foi encontrada na busca. Execução dos selos [nao verificado]. `app/chamados/models.py:233–261,2389–2407,2655–2689`, `app/chamados/tests/test_selo_status_so_pelas_portas.py:1–54,340–368,411–464`
-
-Existem dois juízes. C7 exige ausência de viva C6 e ausência de resposta sem veredito. O chamado consulta o motor, a premissa, a conversa e as perguntas ancoradas. As duas transições são sincronizadas por signals best-effort. Disputa fechada pode deixar o pai aberto se `reconciliar` recusar ou falhar. Pai encerrado pode deixar disputa aberta se S128 encontrar pergunta viva ou C7 recusar. `app/chamados/models.py:695–751,2137–2146`, `app/chamados/signals.py:20–55,91–128`, `app/chamados/services/disputa_emissao.py:2360–2436`
-
-**Ressalva dos 44:** `chamado_pai_da_defesa_1` devolve `None` para pai inexistente e também para pai já encerrado. A sonda agrupou ambos em `sem_pai`. Número efetivo de pais resolvidos e causa histórica do desacoplamento [nao verificado]. `app/chamados/services/disputa_emissao.py:2223–2228`, dado x_2/x_3.
-
-**6. Leitores e dinheiro**
-
-- O fio ancora a pergunta no destino e usa o pai quando falta destino. O app entrega o FK nulo no item e admite fallback para o pai no cabeçalho. A ampliação da janela de chamados do colaborador considera destinos existentes. `app/chamados/services/fio.py:98–118,298–350`, `app/api/views.py:2535,2564–2578`, `app/chamados/services/janela_colab.py:53–73`.
-- Disputa aberta alimenta contador do fio, LED, relatórios e banner do espelho web/app. O motor do espelho continua calculando. PDF e determinadas ações POST consultam a disputa e podem recusar. `app/chamados/views.py:937–947`, `app/colaboradores/painel_cell.py:31–32,68`, `app/chamados/relatorios_disputa.py:48–50`, `app/ponto/views.py:142–162,196–223`, `app/api/views.py:1317–1344,1651–1653`, `app/relatorios/pdf_espelho.py:820–830,851`, `app/colaboradores/mixins.py:292–315`.
-- O vigia soma o universo `perguntas_orfas_reatavies` e imprime a medida a cada 15 minutos. O número não entra na soma que dispara `ALARME`. Nenhum leitor posterior desse número foi encontrado no código de `bin` ou da aplicação. Consumidores externos [nao verificado]. `app/chamados/reconciliador.py:1842–1864`, `app/chamados/management/commands/reconciliar_chamados.py:113–114,132–142`, `app/config/crons.py:430`.
-- I8/I8o têm outro universo, definido por C6, situação ativa e motivos atendíveis. I7 cobre pai ausente/cancelado. I21 cobre resposta invisível sem destino nem pai vivos. F2 cobre pergunta viva em disputa fechada. `app/chamados/management/commands/auditar_invariantes_chamados.py:814–875,1612–1618,1799–1804`.
-- A folha decide retenção pela célula, vínculo e protestos. A prévia lê respostas e a lista Fora da Folha lê o dono e a porta do dia para orientar a ação. O efeito financeiro decorre da validação humana, materialização da batida e recálculo por evento. `app/folha/export.py:1096–1102,1356–1394,1422–1492`, `app/folha/previa.py:66–95,148–156`, `app/folha/fora_da_folha.py:60–127`, `app/chamados/services/validacao.py:777–842`, `app/chamados/services/materializacao.py:1703–1713`, `app/ponto/registro_batida.py:210–240,267–278`, `app/ponto/services/fechamento.py:2210–2289`.
-- O universo medido admite competência entregue. Sua quantidade efetiva está [nao verificado], pois a sonda não cruza empresa, janela da competência e TXT vigente. O alcance C do reconciliador exclui entregue/trancada. A validação consulta K6 para as metades do intervalo. O fechamento tem guarda expressa para 09/2026 nas empresas exportadas. `app/chamados/services/vigia_fio.py:839–863`, `app/chamados/reconciliador.py:906–947`, `app/chamados/services/materializacao.py:876–956`, `app/ponto/services/fechamento.py:30–53,773–805,854–857,1932–1943`.
-
-A L-051 atualmente tem a implementação que faltava na auditoria documental de outubro. A tranca retira a pergunta por leitura do C6, encerra chamado e disputa pelas suas portas e envia resposta sem veredito à Pauta DP. O próprio serviço declara vazia a coleção de perguntas a carimbar. `app/docs/LEIS.md:94`, `app/chamados/services/competencia_trancada.py:119–184,188–261`, `app/chamados/juizes.py:1130–1152`
-
-_4264 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4267 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
