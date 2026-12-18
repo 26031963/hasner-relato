@@ -1,7 +1,69 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 16:35** · publicado em **18/12/2026 16:36** (UTC-3)
+> Ultima resposta processada: **18/12/2026 16:37** · publicado em **18/12/2026 16:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 16:37 · sessao eab4ec3b28bc · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: verde | proximo: medir as seis classes na main depois da O317, dispensar c71 e c73 | onde: app/docs/CORTES.md:706,713.
+
+## 1. c71 — NÃO precisa rodar novamente
+
+A repetição serviria para tentar completar a cobertura dos seis contrastes da candidata encerrada. São contrastes diferentes das seis classes do roteiro da refatoração. `x_2_roteiro.md:17-28,59-71`.
+
+A saída disponível já fornece:
+
+| Classe | Comp. 10 | Comp. 11 | Comp. 12 |
+|---|---:|---:|---:|
+| B1_pont — colabs expostos | 18 | 17 | 14 |
+| B1_pont — dias com delta | 14 | 13 | 10 |
+| B2 — dias expostos | 7.331 | 7.554 | 6.323 |
+| B2 — dias com delta | 0 | 0 | 0 |
+| B3 — dias expostos | 0 | 1 | 0 |
+
+Fonte: `x_3_saida_c71.txt:3-22`.
+
+Os deltas observados de B1_pont concentram-se em atraso e saída antecipada. B1_nominal, B4 e B4_recusa_vazia tiveram exposição zero na população lida. `x_3_saida_c71.txt:3-22`.
+
+**Efeito na decisão da obra:** a c71 permanece como evidência histórica da candidata. Seus números não determinam quantos colaboradores precisam da refatoração da main. O roteiro mede também o desconto efetivo, por meio de `intra_descontada`, e a indenização atual por classe. `x_2_roteiro.md:30,59-71`, `app/ponto/motor_calculo_v2.py:3083,3537`.
+
+## 2. c73 — NÃO precisa rodar
+
+Ela responderia uma pergunta adicional específica: quantos pares mudam de presença ou atribuição de dia quando a releitura da ata recebe `dia_por_minuto`, e quais os deltas resultantes nas oito rubricas. Esse contraste permanece [nao verificado]. `x_4_sonda_c73.py:21-25,55-65`.
+
+Há ainda dois limites:
+
+- A main desta cópia já transmite o mapa por atributo do motor. A assinatura utilizada pela c73, com argumento adicional, é incompatível com a função desta cópia. `app/ponto/motor_calculo_v2.py:582,732-736,2605-2609`.
+- Sua coleta antecede a composição final do fechamento, cuja apuração inclui tratamento próprio dos períodos órfãos. `x_4_sonda_c73.py:36-40`, `app/ponto/services/fechamento.py:413-440,1065-1081`.
+
+**Efeito na decisão da obra:** um resultado positivo documentaria o problema de atribuição na candidata encerrada. A refatoração deve ser dimensionada pela autoridade declarada do intervalo e pela apuração vigente da main. `x_1_aval.txt:1`, `app/core/juizes.py:1220`, `app/docs/CORTES.md:706,713`.
+
+## 3. O que os 9.985 dias não lidos impedem de concluir
+
+| Competência | Não lidos | Percentual do universo |
+|---|---:|---:|
+| 10 | 4.950 | 23,67% |
+| 11 | 3.629 | 17,93% |
+| 12 | 1.406 | 7,79% |
+| **Total** | **9.985** | **16,86%** |
+
+Fonte: `x_3_saida_c71.txt:9,16,23-24`.
+
+Essa falta de cobertura impede concluir:
+
+- Que as classes com zero observado tenham zero ocorrência no universo inteiro.
+- Que B2 e B3 tenham delta zero em toda a frota.
+- Que o total de colaboradores efetivamente prejudicados esteja abaixo ou acima do limite de dez por competência.
+
+`x_3_saida_c71.txt:3-24`, `CLAUDE.md:233-238`.
+
+A causa dos dias não lidos permanece [nao verificado], mesmo com `falhas_pk=[]`. Dinheiro errado exportado também permanece [nao verificado].
+
+## 4. Decisão do item (2)
+
+**Nenhuma das duas sondas antigas volta à fila.** Depois da O317, executar a sonda única proposta em x₂, pela main, conferindo cobertura, classificação e minutos por competência. A decisão de reduzir ou prosseguir com a refatoração depende dessa medida e da ENTRADA-DE-OBRA. `x_1_aval.txt:1`, `app/docs/CORTES.md:706,713`, `CLAUDE.md:233-238`.
+
+A dispensa das sondas antigas está decidida. O resultado quantitativo da refatoração permanece [nao verificado].
 
 ## 18/12 16:35 · sessao 1faece297c77 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -1617,14 +1679,4 @@ A resposta deve incluir as janelas efetivamente descontadas, por trecho e na bas
 
 Nenhum arquivo alterado.
 
-## 18/12 16:19 · sessao edfa8375399a · - · - · origem=Ronald (tmux)
-
-**Mapa externo entregue ao agente principal.** Identificados 10 sítios candidatos de cálculo próprio fora do motor, com uma fronteira de contagem explícita para `segmentos_do_par`, e o juiz declarado, que possui resposta parcial. As referências e distinções entre cálculo, geometria, cadastro, aplicação e diagnóstico foram remetidas.
-
-O principal achado é que `periodos_do_dia` fornece minutos nominais ou batidos e a flag `indenizavel`, mas ainda carece do desconto efetivo e do valor indenizável. (`app/ponto/juiz_batida.py:375-441`)
-
-No caso col1023, a testemunha `realizado_dos_turnos` pode descontar precisamente os 20 minutos alcançados, enquanto o juiz retorna os 60 minutos nominais, dadas as lâmpadas internas apagadas. (`app/ponto/turnos.py:743-747`, `app/ponto/juiz_batida.py:403-406`)
-
-Nenhum arquivo criado, editado ou apagado. Uma janela de leitura excedeu a dieta, conforme comunicado ao agente principal.
-
-_4342 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4343 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
