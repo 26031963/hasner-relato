@@ -6,10 +6,14 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 17/12/2026 22:13:52.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (38.1 MB). Acoes na janela: **963**.
+**Medido em 17/12/2026 22:18:40.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (38.2 MB). Acoes na janela: **967**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 22:15:54 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
+| 22:15:52 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; O=PILHA-DA-BATIDA-RECALCULO-INLINE; R=logs/$O; D=$R/decomp_c2; mkdir -p $D; cp $R/decomp_c1/r.md $D/x_1_roteiro_c1.md; cp $R/leitura_decomp/r.md $D/x_2_leitura_decomp.md; cat > $D/q.md <<'E' PAPEL: leitura. OBRA: PILHA-DA-BATIDA-RECALCULO-INLINE. O roteiro de decomposicao (x_1) rodou na sombra e a leitura (x_2) achou que TO ...` |
+| 22:15:36 | Bash |  | `cd /home/ronald/saas-hasner; R=logs/PILHA-DA-BATIDA-RECALCULO-INLINE/leitura_decomp; sed -n '60,140p' $R/r.md \| cut -c1-600` |
+| 22:15:34 | Bash |  | `cd /home/ronald/saas-hasner; R=logs/PILHA-DA-BATIDA-RECALCULO-INLINE/leitura_decomp; wc -c $R/r.md; sed -n '1,60p' $R/r.md \| cut -c1-600` |
 | 22:12:24 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; O=NOTURNO-NAO-APURADO; W=/home/ronald/wt-codex-noturno-nao-apurado-220354; rm -f $W/app/r.md; git -C $W diff > logs/$O/construtor_e4/e4_inteiro.patch; wc -l logs/$O/construtor_e4/e4_inteiro.patch; python3 $S/marca.py $O "colhido $O construtor_e4/r.rc (22:11 rc=0): bloqueia 1 (censo do juiz de escala: tomador da geradora em  ...` |
 | 22:12:10 | Bash |  | `cd /home/ronald/saas-hasner; W=/home/ronald/wt-codex-noturno-nao-apurado-220354; for s in "pares_por_dia = {}" "trechos_abertos_por_dia = {}" "self._intervalo_preparado = janela"; do echo "== $s: $(git -C $W log -S"$s" --format=%h 0610cd2c8..af9d01a2c -- app/ponto/motor_calculo_v2.py \| tr '\n' ' ')"; done; git -C $W diff --stat app/core/tests/test_medida_turno_do_par.py app/api app/colaboradores  ...` |
 | 22:12:06 | Bash |  | `cd /home/ronald/saas-hasner; W=/home/ronald/wt-codex-noturno-nao-apurado-220354; git -C $W log -1 --format=%B af9d01a2c \| head -20; ls logs/NOTURNO-NAO-APURADO/msg_* 2>/dev/null; git -C $W diff app/ponto/motor_calculo_v2.py` |

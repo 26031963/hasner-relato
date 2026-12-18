@@ -1,7 +1,164 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 22:14** · publicado em **17/12/2026 22:13** (UTC-3)
+> Ultima resposta processada: **17/12/2026 22:15** · publicado em **17/12/2026 22:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 22:15 · sessao dc952c1bf03b · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
+
+RESUMO: achado | proximo: corrigir a drenagem dos callbacks e repetir a medida estratificada | onde: app/ponto/services/fechamento.py:1477
+
+**O mensal responde por 96,94% do tempo lento medido. Entretanto, todas as medições lentas atingiram o limite artificial de callbacks do instrumento.** Isso compromete a atribuição causal dos 527 POSTs lentos de produção. (`x_1_fases.tsv:4-426`, x_2, função `executar_mensais`, linha original [nao verificado]).
+
+## 1. Distribuição dos tempos
+
+O TSV entregue contém **423 medições de 212 batidas distintas**, envolvendo 158 colaboradores. São 212 reapresentações e 211 registros. Todas pertencem à recepção de 16/12. A conferência de 15/12 ficou pendente. (`x_1_fases.tsv:1-426`, numeração do anexo recebido).
+
+Percentis calculados por interpolação linear, em segundos, sobre as 423 linhas, inclusive falhas. A participação usa exclusivamente as 70 linhas com `total_s > 5`. (`x_1_fases.tsv:4-426`).
+
+| Fase | p50 | p90 | p99 | Max | Segundos nas lentas | Participação |
+|---|---:|---:|---:|---:|---:|---:|
+| Total | 1,240 | 50,853 | 104,981 | 126,022 | 4.602,257 | 100% |
+| Mensal | 0,488 | 49,185 | 102,312 | 123,040 | 4.461,408 | **96,94%** |
+| Trava Empresa | 0,001 | 0,061 | 0,067 | 0,073 | 4,362 | 0,09% |
+| DiaPago | 0,013 | 0,693 | 0,949 | 1,035 | 53,385 | 1,16% |
+| Cartório/célula | 0,433 | 0,890 | 1,324 | 1,916 | 38,639 | 0,84% |
+| Emissão | 0 | 0 | 0,047 | 0,731 | 0 | 0% |
+| Push mock | 0 | 0 | 0 | 0 | 0 | 0% | [nao verificado]
+| Resto | 0,110 | 0,624 | 1,260 | 1,796 | 44,462 | 0,97% |
+
+Há uma diferença residual de arredondamento entre a soma das fases e o total. O tempo foi contabilizado de maneira exclusiva pelo `Medidor.fase` do x_2.
+
+### Estratificação
+
+As 70 medições lentas correspondem a 37 batidas e 28 colaboradores distintos. Todas apresentam `estado=falha`, 101 callbacks mensais contabilizados, 100 avisos e 500 queries de DiaPago. (`x_1_fases.tsv:4-426`).
+
+| Marcador diagnóstico | TP | FP | FN | TN |
+|---|---:|---:|---:|---:|
+| `q_mensal >= 1000` | 70 | 0 | 0 | 353 |
+| `callbacks_mensais >= 100` | 70 | 0 | 0 | 353 |
+| `q_mensal >= 1000`, reapresentar | 37 | 0 | 0 | 175 |
+| `q_mensal >= 1000`, registrar | 33 | 0 | 0 | 178 |
+
+Fonte da matriz: `x_1_fases.tsv:4-426`.
+
+As rápidas têm até 486 queries mensais e as lentas começam em 15.501. Há uma separação perfeita pelo **volume de trabalho executado**, cuja causa ainda precisa ser identificada.
+
+- `competencias_abertas_empresa` apresenta os mesmos valores de 3, 4 e 30 em rápidas e lentas. (`x_1_fases.tsv:4-426`).
+- As listas de `competencias`, `eventos_mensais` e `escopos_mensais` estão truncadas. Suas cardinalidades completas e os atributos de pendências por colaborador permanecem [nao verificado].
+- IDs foram utilizados exclusivamente para contar batidas e colaboradores.
+
+**FOLHA-ESTRATIFICA ainda aberta.** Queries e callbacks são marcadores do trabalho realizado. O atributo antecedente que explica esse trabalho permanece [nao verificado]. Faltam também o universo integral e a conferência sem ajuste da competência anterior. (`app/docs/CORTES.md:710`).
+
+## 2. O que roda dentro do mensal
+
+### Disparo e custo
+
+1. A API chama `registrar_batida`, que cria a batida e chama `_fechamento_por_evento`. (`app/api/views.py:660`, `app/ponto/registro_batida.py:222-229`).
+2. A porta reúne os dias julgados e lavrados, acrescidos da data do turno quando disponível, e chama `recalcular_por_evento(serializar=True)`. (`app/ponto/registro_batida.py:254-262`).
+3. `_rodar` determina as competências pela janela da empresa, deduplica as chaves empresa/competência e chama `recalcular_fechamento_mes` para aquele colaborador. (`app/ponto/services/fechamento.py:1926-1929,2178-2216`).
+4. O escritor carrega os insumos da janela inteira, processa as fatias do período, atualiza o fechamento e lavra DiaPago motor e oráculo. (`app/ponto/services/fechamento.py:828-855,935-967,1386,1425-1508`).
+
+A unidade de reconstrução é a competência do colaborador. Dois dias pertencentes a janelas distintas podem provocar dois recálculos. (`app/ponto/services/fechamento.py:2185-2205`).
+
+A razão histórica está documentada na própria porta. O gravado ficava defasado em relação ao cálculo ao vivo. A escolha do mensal inline apoiou-se numa medida antiga de p50 de 122 ms e p95 de 243 ms. (`app/ponto/registro_batida.py:232-241`, `app/ponto/services/fechamento.py:2134-2140`).
+
+### Achado central — as 100 passagens
+
+| Batida de ensaio | Mensal acumulado | Primeiro escopo mensal | Queries mensal | Callbacks |
+|---|---:|---:|---:|---:|
+| 183393, registrar | 42,358 s | 0,427 s | 15.801 | 101 |
+| 183395, registrar | 123,040 s | 1,309 s | 22.802 | 101 |
+| 183456, reapresentar | 33,332 s | 0,350 s | 16.401 | 101 |
+
+Fonte: `x_1_fases.tsv:283,287,408`.
+
+A primeira competência visível nesses registros é 12/2026. A quantidade de competências distintas permanece [nao verificado].
+
+O x_2 mantém as entradas executadas em `run_on_commit` e identifica uma entrada nova pela identidade da tupla, `entrada is antiga`. Seu contador chega a 101 e aborta antes de executar a 101ª entrada. O código também contém savepoints no processamento mensal e captura falhas do oráculo. (`app/ponto/services/fechamento.py:1477-1519`, x_2, função `executar_mensais`, linha original [nao verificado]).
+
+**Hipótese prioritária:** o rollback de um savepoint recompõe as tuplas sobreviventes, fazendo o instrumento reconhecer novamente a mesma função como pendente. A implementação do Django responsável por essa recomposição e a exceção concreta de cada passagem permanecem [nao verificado].
+
+Os 500 acessos de DiaPago, os 100 avisos e o primeiro escopo inferior a 1,4 s sustentam investigar essa hipótese antes de interpretar os 42 s como custo de uma única lavratura. (`x_1_fases.tsv:10-11,283,287,408`).
+
+## 3. O que a sombra reproduz da produção
+
+A trava de Empresa usa `select_for_update(no_key=True)` e permanece até o fim da transação. O mensal serializado adquire Empresa e Colaborador antes de carregar os insumos. (`app/folha/export.py:599-627`, `app/ponto/services/fechamento.py:2243-2263`).
+
+Na sombra, `travar_entrega` consumiu apenas 4,362 s somados nas 70 medições lentas. A transação externa de ensaio prolonga a posse até o rollback e favorece reentradas. (`x_1_fases.tsv:4-426`, `app/folha/export.py:599-627`).
+
+Em produção, POSTs de colaboradores da mesma empresa podem disputar a trava enquanto outra transação executa o mensal. A duração dessa fila permanece [nao verificado].
+
+O x_3 registra:
+
+| Recepção | POSTs > 5 s | POSTs rápidos com mensal |
+|---|---:|---:|
+| 16/12 | 260 | 678/883 (76,78%) |
+| 15/12 | 267 | 716/852 (84,04%) |
+| Total | 527 | 1.394/1.735 |
+
+Fonte: `x_3_sonda_c1.md:7-29`.
+
+**O custo intrínseco de uma execução mensal ainda não explica comprovadamente os 527 POSTs.** A repetição observada na sombra poderia inflar o custo medido, enquanto a concorrência de produção poderia inflar a espera. A atribuição dos 8.029,737 s de produção permanece [nao verificado]. (`x_3_sonda_c1.md:43-49`).
+
+## 4. ENTRADA-DE-OBRA
+
+### (1) Já faz?
+
+**Parcialmente.** A obra já está registrada no BACKLOG. A arquitetura de consumidor financeiro existe para regenerações, com pedido persistido, execução idempotente e baixa após lavra ou veto reconhecido. A batida continua agendando o mensal inline. (`app/docs/BACKLOG.md:819`, `app/chamados/reconciliador.py:1635-1661`, `app/ponto/registro_batida.py:261-262`).
+
+### (2) Quanto afeta?
+
+| Unidade | Medida |
+|---|---:|
+| Colaboradores medidos | 158 |
+| Colaboradores com medição lenta | 28 |
+| Batidas distintas medidas | 212 |
+| Batidas distintas lentas | 37 |
+| Dia de recepção e fato | 16/12 |
+| POSTs lentos em produção, 15 e 16/12 | 527 |
+
+Fontes: `x_1_fases.tsv:4-426`, `x_3_sonda_c1.md:7-29`.
+
+Os 28 colaboradores ultrapassam o limiar quantitativo da ENTRADA-DE-OBRA, mas a classe causal ainda precisa ser confirmada pelo instrumento corrigido. (`CLAUDE.md:233-239`, `app/docs/CORTES.md:710`).
+
+### (3) Cabe na origem?
+
+**A menor cura candidata no aplicativo é o Transactional Outbox**, já previsto para esta obra. (`app/docs/BACKLOG.md:819`, `app/docs/GLOSSARIO.md:17`, `app/docs/PLANO-PADROES.md:10,15-22`).
+
+Confirmado o custo relevante do mensal real, a porta da batida deve persistir o pedido de recálculo por competência afetada no atomic do fato. O consumidor financeiro existente executa o mesmo escritor mensal, com identidade do fato, idempotência e guardas transacionais.
+
+Há infraestrutura aproveitável em `emitir_evento_celula`, `_emitir_pedido_recalculo` e `_consumir_recalculo_da_regen`. A representação deve cobrir também batidas sem célula materializada ou sem mudança de ata. (`app/ponto/portas/celula.py:1488-1546`, `app/escala/models.py:1987-2017`, `app/chamados/reconciliador.py:1635-1661`).
+
+**Leitores afetados pelo momento da atualização:**
+
+- Exportação e suas guardas (`app/folha/export.py:832,900`, `app/folha/porta_export.py:290,624`).
+- Tela de fechamento e retrato da folha (`app/ponto/views.py:1158-1159`, `app/folha/retrato_folha.py:1171,1427`).
+- DiaPago, espelho e calendário do aplicativo (`app/ponto/services/dia_pago.py:831-853`, `app/api/views.py:1508,1637`).
+
+O RED proposto é uma batida pela porta real, com commit efetivo, que prove: [nao verificado]
+
+- Pedido financeiro durável por competência atingida e zero recálculo mensal executado na pilha do POST.
+- Após consumo, igualdade das lavras com o escritor mensal atual.
+- Rollback sem pedido persistido, idempotência, preservação do pedido em falha e respeito às guardas financeiras.
+
+Existe precedente para o RED do consumidor em `app/ponto/tests/test_e4b_c42_recalculo_regen.py:87-121`. O selo atual conta o agendamento do callback. (`app/ponto/tests/test_selo_chokepoint_escrita.py:301-319,344-347`).
+
+**Leis lidas:** L-030, L-095, L-113, o corte do O-OUTBOX e ESPELHO-ONLINE. Trabalho longo deve ir para job. O prazo máximo admissível de defasagem financeira da batida permanece [nao verificado]. O contrato do consumidor de célula estabelece um minuto, e a norma de frescor exige atualização quando muda o cálculo. (`app/docs/LEIS.md:78,115,160`, `app/docs/INFRA.md:40`, `app/docs/CORTES.md:524,685`).
+
+## 5. Recorte para decidir em menos de 30 minutos
+
+A próxima sombra deve resolver **a origem das 100 passagens**.
+
+1. Corrigir `executar_mensais` para identificar a função agendada por identidade estável, preservando sentinelas e distinguindo callbacks do preparo. Há precedente em `app/chamados/tests/_ato_da_fixture.py:22-26` e `app/chamados/services/foto_e4b.py:70-92`.
+2. Selecionar três casos do estrato lento, um por empresa observada, e três controles rápidos. Executar os dois modos do x_2.
+3. Imprimir as competências completas, a identidade ordinal de cada função, novos agendamentos, duração por execução e classe sanitizada da exceção.
+4. Comparar a primeira execução com o acumulado, verificando se as 100 passagens desaparecem.
+
+Com o máximo observado de 126,022 s, as 12 medições caberiam em aproximadamente 25,2 minutos antes do preparo. Tempo efetivo [nao verificado]. Aplicar teto de 1.800 s. (`x_1_fases.tsv:287`).
+
+**Decisão de entrada: medida pendente.** Confirmar a repetição instrumental precede a escolha da cura do aplicativo. O contrato O-OUTBOX oferece a candidata estrutural para trabalho mensal comprovadamente longo. A estratificação causal e seu impacto em produção ainda estão abertos. (`app/docs/CORTES.md:710`, `app/ponto/services/fechamento.py:2137-2139`).
+
+Leitura somente. Nenhum arquivo criado, editado ou apagado. Hash Git da cópia [nao verificado].
 
 ## 17/12 22:14 · sessao 8eab3baaefc5 · - · - · origem=Ronald (tmux)
 
@@ -2032,15 +2189,4 @@ Ambos os testes devem falhar na exigência do par fechado e do C9 (`app/ponto/te
 - `ler_templates` descarta dias com DNA de marcos (`x_2_roteiro_estrat3.py:1029`), embora o motor leia duração do template vivo (`app/ponto/motor_calculo_v2.py:934`). Existe correção de cobertura a investigar. `AUTO` igualmente nunca marca fato (`x_2_roteiro_estrat3.py:993`), apesar de existir vínculo velho/novo datado no histórico (`app/escala/services/escala_auto_executor.py:110`).
 - Na hipótese curta, 21 FN09 apresentam a interseção e sete têm flag falsa. A flag não era lida pelo motor (`app/ponto/motor_calculo_v2.py:925`). `PREVISTO_CURTO` tende a zero pela própria definição de ausência de marcos (`x_2_roteiro_estrat3.py:571`, `:597`, `app/escala/utils.py:2380`). A obra destinatária potencial é INTERVALO-PRE-ASSINALADO-CONTRATO, aberta com corte sobre turno curto (`app/docs/BACKLOG.md:2902`). Commit causal e quantidades confirmadas [nao verificado].
 
-## 17/12 20:28 · sessao cd62ddcc58a8 · - · - · origem=Ronald (tmux)
-
-- 09: 412 dos 413 FN carecem de `derivado_em`. O predicado perde a referência temporal exigida, e os atributos de ramo não provam a causa isoladamente. `x_2_roteiro_estrat3.py:397`.
-- 10: 8 dos 12 FN e 3 dos 11 FP possuem `vinculo_sem_par_de_fotos`. A classificação causal desses oito permanece [nao verificado]. `x_2_roteiro_estrat3.py:352`, `:955`.
-- 12: os quatro FN têm `vinculo_sem_par_de_fotos`, assim como 17 VN. Usar a lacuna como predicado introduziria 17 FP. `x_4_saida_estrat3_resumo.json:1`.
-- O roteiro confunde ausência de fotos com alteração de campos irrelevantes e fotos intermediárias incompatíveis com o estado atual. A correção deve distinguir esses casos e reconstruir os eventos em ordem inversa onde existam fotos aplicáveis. `x_2_roteiro_estrat3.py:352`, `:906`. A trilha legada efetivamente tinha ações incorretas e fotos vazias, conforme `app/docs/BACKLOG.md:915` e a cura em `app/colaboradores/services/vinculo.py:359`.
-- A hipótese de jornada curta encontra 21 FN da 09, nenhum da 10/12, mas incluiria 18 FP da 11 e 20 FP da 12. `x_4_saida_estrat3_resumo.json:1`. O corte correspondente pertence à obra INTERVALO-PRE-ASSINALADO-CONTRATO, ainda aberta. `app/docs/BACKLOG.md:2902`.
-- Há campos diários persistidos de trabalhadas e intrajornada em `app/ponto/models.py:337`. A ausência no resultado deve-se ao leitor limitado da sonda, que usa `CAMPOS_GRADE` (`app/ponto/services/dia_pago.py:47`). A reprodução diária em memória exige os argumentos da lavra real de `app/ponto/services/fechamento.py:1424`, mantendo a escrita desabilitada.
-
-Rodada 4 é justificável para corrigir os confundidores e medir a cobertura recuperável. O quantitativo causal recuperável permanece [nao verificado].
-
-_3987 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3988 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
