@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 09:07** · publicado em **18/12/2026 09:11** (UTC-3)
+> Ultima resposta processada: **18/12/2026 09:16** · publicado em **18/12/2026 09:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 09:16 · sessao b614b0eaf4ef · O156 · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code executar teste e mutantes c2 | onde: app/chamados/veredito_lavrado.py:90
+
+- D1 cumprida. O teste exige cabeçalho, uma linha por data publicada em ordem e uma linha `Total Trabalhado`. (`app/ponto/tests/test_razao_sobra_c11_sem_banco.py:364-370`)
+- D2 cumprida. Alteração restrita ao teste indicado. (`app/ponto/tests/test_razao_sobra_c11_sem_banco.py:364-370`)
+- Execução local interrompida por ausência de `django.db`. Resultado verde e morte dos mutantes [nao verificado]. [nao verificado]
+- Ambos os diffs passaram em `git apply --check`. (`app/relatorios/pdf_espelho.py:695-702`)
+
+### c2_duplica_dia
+
+RED esperado pela repetição da primeira data (`app/ponto/tests/test_razao_sobra_c11_sem_banco.py:369`).
+
+```diff
+diff --git a/app/relatorios/pdf_espelho.py b/app/relatorios/pdf_espelho.py
+--- a/app/relatorios/pdf_espelho.py
++++ b/app/relatorios/pdf_espelho.py
+@@ -695,6 +695,7 @@
+     if len(rows) == 1:
+         rows.append(['—', '', 'Sem batidas no mes', ''] + ['']*len(_rub_on) + [''])
+     else:
++        rows.insert(2, rows[1][:])
+         # O156: soma dos minutos de cada dia que a coluna imprime. A folga e uma parcela do total.
+         totais = [('Total Trabalhado', total_min)]
+         if folga_min:
+```
+
+### c2_omite_total
+
+RED esperado pela ausência do rótulo final (`app/ponto/tests/test_razao_sobra_c11_sem_banco.py:368`).
+
+```diff
+diff --git a/app/relatorios/pdf_espelho.py b/app/relatorios/pdf_espelho.py
+--- a/app/relatorios/pdf_espelho.py
++++ b/app/relatorios/pdf_espelho.py
+@@ -696,7 +696,7 @@
+         rows.append(['—', '', 'Sem batidas no mes', ''] + ['']*len(_rub_on) + [''])
+     else:
+         # O156: soma dos minutos de cada dia que a coluna imprime. A folga e uma parcela do total.
+-        totais = [('Total Trabalhado', total_min)]
++        totais = []
+         if folga_min:
+             totais.append(('Folga trabalhada (incluída no total)', folga_min))
+         for rotulo, minutos in totais:
+```
 
 ## 18/12 09:07 · sessao 7d79d4796003 · O156 · construtor · origem=Code
 
@@ -1789,126 +1835,4 @@ Na faixa 924–1249, nenhuma obra de produto demonstrou simultaneamente defeito 
 
 **JA FEITAS:** JUSTIFICATIVA-ADMIN-FORA-DA-PORTA (`app/ponto/admin.py:19`, `app/core/admin.py:59-65`); E4CAL-CARD-LE-NUCLEO (`app/templates/colaboradores/partials/_calendario_grade.html:176-212`); V-FASE-AS-OF-UNIVERSO (`app/ponto/management/commands/censo_fase_12x36.py:109-111`); FASE-12X36-SEM-PAPEL-DA-ATA (`app/escala/services/fase_12x36.py:68-75`, `app/ponto/management/commands/censo_fase_12x36.py:180`); GRUPO-1-DATA-SAIDA-ESPERADA (`app/escala/utils.py:1001-1004`, `app/escala/servico_jornada.py:508-509`); API-NAO-TEM-PORTA-DE-ANEXAR-EM-AUSENCIA-EXISTENTE (`app/api/urls.py:83`, `app/api/views.py:3109-3117`).
 
-## 18/12 08:25 · sessao 0b7a6d0da3bc · MOTOR-LE-O-TURNO · leitura · origem=Code
-
-RESUMO: bloqueia 2 | proximo: obter ! complementar para B e D | onde: CLAUDE.md:189-192
-
-## 1. Alcance do aval
-
-O trecho decisivo do aval é **“HE de jornada longa nasce pendente pela janela da HE (motor_calculo_v2.py:1748 e :1927, janela_he.py:173)”**. (`x_1_aval_literal.txt:1`)
-
-| Sítio da t10 | Autorizado? | Fundamento |
-|---|---|---|
-| B — `janela_he.py:375` | **Não** | O aval nomeia `janela_he.py:173`. |
-| D — Comercial `motor_calculo_v2.py:3636` | **Não** | O aval nomeia `:1748` e `:1927`. |
-| D — Comercial `motor_calculo_v2.py:3712` | **Não** | Mesma delimitação literal. |
-| D — Partido `motor_calculo_v2.py:3263` | **Não** | Mesma delimitação literal. |
-| D — Partido `motor_calculo_v2.py:3440` | **Não** | Mesma delimitação literal. |
-
-A LEI-AKITA 9 determina alcance literal. A PARADA 2 exige `!` para intervenção no motor e regra de negócio fora do pedido. (`CLAUDE.md:31-32`, `:119`, `:189-192`)
-
-A expressão “(B) proibida” do aval refere-se à opção apresentada ao Ronald. O caso de teste B tem sua própria questão contratual. (`x_1_aval_literal.txt:1`, `x_2_diff_t10.txt`, teste `test_B_saida_desligada`) [nao verificado]
-
-## 2. B — Saída desligada
-
-**A ausência de pendência é o contrato escrito do cadastro.**
-
-- O cadastro prevê ativação independente da janela de saída. (`app/colaboradores/models.py:94-107`)
-- O leitor da célula atribuída e `pontas_do_relato` respeitam a saída desligada. (`app/ponto/janela_he.py:252-253`, `:284`, `:343-344`, `:368-369`)
-- O teste existente exige ausência de pendência de saída quando desligada. (`app/ponto/tests/test_janela_he_saida.py:377-384`)
-
-A L-097 estabelece que nenhuma HE nasce sozinha e corrige o padrão cadastral para piso zero e saída ligada. Registra expressamente o problema histórico dos 9 minutos de antecipação somados aos 6 de prorrogação. A janela continua sendo cadastro por empresa. (`app/docs/LEIS.md:117`)
-
-A t10 cria uma incompatibilidade entre cálculo e publicação.
-
-| Minutos | Caso B da t10 |
-|---|---:|
-| Trabalhados | 780 |
-| Base da HE | 660 |
-| HE paga | 0 |
-| Pendência publicada | 0 | [nao verificado]
-| **Excedente indisponível para decisão** | **120** |
-
-Fonte: `x_3_r_construtor_t10.md:11`.
-
-**Sim, os 120 minutos somem da vista do admin como HE decidível.** O trabalhado permanece registrado. O aviso CADASTRO x REALIDADE é insuficiente para alimentar os consumidores da pendência. (`app/ponto/services/espelho.py:746-762`, `:810`, `app/folha/porta_export.py:543-556`)
-
-Também perdem essa informação:
-
-- Retrato lavrado da HE pendente e Gestão de HE. (`app/ponto/services/he_pendente_lavrado.py:71`, `:96-115`, `app/ponto/services/gestao_he.py:9`)
-- Contador `he_pendente`, classificação dos dias acima do limite sem decisão e portão do export, conforme seu cadastro. (`app/folha/porta_export.py:190-201`, `:556`, `:717-727`, `:781-788`, `:894-905`)
-
-O x_5 informa zero minutos simulados pela causa janela desligada. A incidência efetiva dessa regressão na frota permanece [nao verificado].
-
-## 3. D — Agregação diária do Comercial
-
-**Sim. O Comercial compara a soma das bases dos dois pares com o previsto de um único dia.** (`app/ponto/motor_calculo_v2.py:3625`, `:3676-3701`)
-
-A herança já atribui os dois pares ao dia 16. A candidata corrige a data consultada para autorização, mas cada par continua recebendo sua própria base de jornada. A classificação mensal recalcula a HE sobre a soma. (`app/ponto/motor_calculo_v2.py:2663-2691`, `:2742-2744`, `:3619-3633`)
-
-Na fixture do x_3:
-
-| Operação | Minutos |
-|---|---:|
-| Base do primeiro par | 480 |
-| Base do segundo par | 480 |
-| Soma das bases | 960 |
-| Limite diário | 480 |
-| **HE paga indevidamente** | **480** |
-
-A divisão resultante é 120 HE50 e 360 HE100. (`x_3_r_construtor_t10.md:12`, `app/ponto/motor_calculo_v2.py:3701-3715`)
-
-**Col879 passa pelo Comercial?** [nao verificado]. O x_5 descreve 480 + 1.287 = 1.767 minutos trabalhados, enquanto a fixture tem 1.707. O dado fornecido omite o `tipo_base` e a classe efetivamente instanciada. A fábrica determina o motor pelo cadastro e pela geometria. (`x_1_sonda.jsonl:1`, conforme x_5 fornecido, `app/ponto/motor_calculo_v2.py:3928-3994`)
-
-### Cura mínima
-
-A origem da duplicação está no acumulador diário e na comparação com o limite único, respectivamente `:3636` e `:3712` da t10 (`:3625` e `:3701` na cópia).
-
-Com janela vigente e sem autorização do dia pago, a contribuição da base herdada deve consumir somente o saldo disponível da jornada diária. No exemplo, a primeira base já consumiu os 480 minutos. O saldo para a segunda é zero. (`app/ponto/motor_calculo_v2.py:3625`, `:3701`)
-
-A cura precisa publicar também os 480 minutos excluídos adicionalmente. A pendência total da fixture passa de 747 para 1.227 minutos. Deve manter coerentes os minutos e o instante da base, pois existem leitores além das rubricas mensais, inclusive o banco de horas. (`app/ponto/motor_calculo_v2.py:1976-1992`, `:3734-3747`)
-
-**Muda dias sem par herdado?** O predicado restrito à diferença entre dia do juiz e dia pago exclui esses dias da intervenção direta. Reflexos em totais semanais, DSR e banco precisam ser conferidos [nao verificado].
-
-O Partido exige conferência própria, pois soma trabalhado integral e tem ramo semanal que também consome essa soma. (`app/ponto/motor_calculo_v2.py:3252`, `:3429`, `:3446-3476`)
-
-## 4. D cabe integralmente nos sítios autorizados?
-
-**Não**, preservando os contratos atuais.
-
-A janela classifica cada par contra seus marcos. A duplicação nasce posteriormente, quando o Comercial agrega as bases pelo dia remunerado. (`app/ponto/motor_calculo_v2.py:1715-1737`, `:3625`, `:3701`)
-
-Três alterações aparentemente pequenas seriam insuficientes:
-
-- Trocar o marco geométrico pelo dia pago violaria a L-097, que fixa o marco no dia do turno do juiz. (`app/docs/LEIS.md:117`)
-- Zerar toda base herdada poderia excluir minutos necessários para completar uma jornada cujo primeiro par foi parcial. (`app/ponto/motor_calculo_v2.py:3625`, `:3701`)
-- Acumular a jornada dentro do clipador duplicaria o cálculo diário existente. (`CLAUDE.md:11-16`)
-
-É necessário ampliar o `!` para alcançar a agregação na origem. (`CLAUDE.md:189-192`)
-
-## 5. A, C, E e F podem pousar sozinhos?
-
-**Não há fundamento para liberar o pouso parcial da t10.** [nao verificado]
-
-O diff compartilhado cria a regressão demonstrada em B. Retira 120 minutos da HE paga sem disponibilizá-los para decisão. D continua pagando 480 minutos na fixture mensal. (`x_3_r_construtor_t10.md:11-12`)
-
-Mesmo restaurando especificamente a guarda da saída desligada, há um contraexemplo de C a conferir:
-
-- Marco às 23h50, saída às 01h30, janela ligada, teto cadastrado de 180 minutos. A cauda tem 100 minutos, abaixo do teto de jornada longa.
-- A candidata recorta a base, preserva o trabalhado e pode deixar de emitir o relato necessário à publicação caso a célula de saída esteja fora do raio da grade.
-
-Isso decorre do predicado de aviso da t10 e da exigência de uma célula ou relato para publicar a pendência. (`x_2_diff_t10.txt`, `motor_calculo_v2.py:1950-1957` da candidata, `app/escala/utils.py:660-668`, `:692-696`, `app/ponto/janela_he.py:279-280`, `:355-369`). Execução desse contraexemplo e sua incidência na frota [nao verificado].
-
-O diagnóstico verde de A, C, E e F isoladamente não satisfaz o portão de pouso. O princípio bloqueia regressão criada pela volta, dinheiro errado e dúvida pendente. (`CLAUDE.md:162-174`) [nao verificado]
-
-## 6. Pergunta ao Ronald
-
-Ronald, B e D exigem ampliação do !. (`CLAUDE.md:189-192`)  
-Opção 1 — Autoriza mudar o contrato da saída desligada, seus leitores e as agregações Comercial/Partido? Custo de novos REDs, censo e medição de impacto.  
-Opção 2 — Mantém o aval literal e estaciona a t10 sem pouso? Custo de adiar a cura dos casos pendentes. [nao verificado]
-
----
-
-**Conferência:** referências da cópia lida, com os deslocamentos da t10 identificados quando pertinentes. Hash Git da cópia, inteira, impacto em produção e competências exportadas [nao verificado].
-
-_4136 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4137 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
