@@ -1,7 +1,134 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 03:24** · publicado em **18/12/2026 03:25** (UTC-3)
+> Ultima resposta processada: **18/12/2026 03:33** · publicado em **18/12/2026 03:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 03:33 · sessao 036bbff2cc84 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+# c61 — INTERVALO-PRE-ASSINALADO-CONTRATO
+
+**Cura entregue na cópia.** Ensaio em memória com 190 testes, zero falhas e zero erros, abrangendo os casos do x_1. O controle adicional L-031 também passou. `ponto/tests/test_intervalo_pre_assinalado.py:182`, `ponto/tests/test_e3_metade_intervalo_cadastrado.py:152`
+
+A execução oficial dos 13 módulos ficou bloqueada pela ausência de `django.core` no ambiente. Suite oficial e certificação **[nao verificado]**. [nao verificado]
+
+## Decisões aplicadas [nao verificado]
+
+- Dublês com identidade passaram a declarar vigência conforme o modelo real. A seleção continua em `vinculo_do_dia`. `escala/alimentacao.py:303`, `ponto/tests/test_motor_pareia_pelo_dna.py:48`, `ponto/tests/test_feriado_um_juiz.py:396`
+- Chamadores sem identidade podem declarar o cadastro mesmo quando fornecem vínculo. `ponto/motor_calculo_v2.py:2099`
+- A pausa acompanha o dia atribuído após a herança da jornada. `ponto/motor_calculo_v2.py:2781`
+- A ata legada preserva a janela congelada. A apuração financeira exige a origem da flag. `ponto/juiz_batida.py:193`, `ponto/juiz_batida.py:426`
+- O contador de intervalos sem cadastro integra a soma das fatias. `ponto/services/fechamento.py:123`
+- A10 confere 720 minutos sem cadastro vigente e preserva a asserção de 660 minutos quando existe janela congelada. Ambos exigem previsto zero e o mesmo censo. `ponto/tests/test_o280_bateria_da_lei.py:3982`
+
+## Mutantes c61
+
+Todos os mutantes abaixo falharam por asserção no ensaio em memória.
+
+**c61_tipo_sem_identidade_com_vinculo** — restaura a regressão do vínculo sem identidade. RED em `ponto/tests/test_intervalo_pre_assinalado.py:201`.
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2097,7 +2097,5 @@
+         # L-031: sem identidade de colaborador, o cadastro é o tipo declarado
+         # pelo chamador. Com identidade, a juíza escolhe a origem do dia.
+-        if cid is None:
+-            vinculo_julgado = vinculo
+-        tipo = escala if cid is None else getattr(vinculo_julgado, 'tipo_escala', None)
++        tipo = escala if cid is None and vinculo is None else getattr(vinculo_julgado, 'tipo_escala', None)
+         cadastro = cadastro_intervalo_do_dia(tipo, dia, celula=celula, vinculo=vinculo_julgado, posicionar=True)
+         if cadastro[1] in ('sem cadastro', 'tipo do DNA indisponivel'):
+```
+
+**c61_heranca_da_pausa** — reapura a pausa pela data anterior à herança. Gera 285 minutos na cauda em vez de 300. `ponto/tests/test_ramo2_heranca_vao.py:156`
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2782,5 +2782,5 @@
+             entrada_local = localizar(entrada)
+             # A data atribuída no laço já incorporou a herança e a virada.
+-            dia = dia_atribuido if entrada_local in _dia_turno_juiz else None
++            dia = _dia_turno_juiz.get(entrada_local)
+             # Cada par sem dia julgado tem sua própria apuração, como o avulso.
+             return dia, entrada_local if dia is None else None
+```
+
+**c61_dia_sem_juiz** — perde a guarda C1. Produz 420 minutos trabalhados e 60 descontados. `ponto/tests/test_intervalo_pre_assinalado.py:91`
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2782,5 +2782,5 @@
+             entrada_local = localizar(entrada)
+             # A data atribuída no laço já incorporou a herança e a virada.
+-            dia = dia_atribuido if entrada_local in _dia_turno_juiz else None
++            dia = dia_atribuido
+             # Cada par sem dia julgado tem sua própria apuração, como o avulso.
+             return dia, entrada_local if dia is None else None
+```
+
+**c61_ata_sem_tipo** — faz desaparecer a janela legada. RED em `ponto/tests/test_intervalo_pre_assinalado.py:178`.
+
+```diff
+--- a/app/ponto/juiz_batida.py
++++ b/app/ponto/juiz_batida.py
+@@ -424,4 +424,4 @@
+     # INTERVALO: batido quando os DOIS marcos acenderam; senao o CADASTRADO.
+     cad_min, cad_fonte, _, indenizavel = cadastro_intervalo_do_dia(
+-        tipo_escala, celula.data, celula=celula, exigir_tipo=False,
++        tipo_escala, celula.data, celula=celula,
+     )
+```
+
+**c61_flag_ausente_desconta** — autoriza desconto sem origem da flag. RED em `ponto/tests/test_intervalo_pre_assinalado.py:179`.
+
+```diff
+--- a/app/ponto/juiz_batida.py
++++ b/app/ponto/juiz_batida.py
+@@ -191,5 +191,5 @@
+         # A ata legada pode declarar a janela sem identificar o tipo. A apuração
+         # exige a origem da flag; a leitura dos papéis pode expor a janela congelada.
+-        if tipo_escala is None and (exigir_tipo or not pausas):
++        if tipo_escala is None and not pausas:
+             return 0, 'sem cadastro', (), False
+         duracao = dna.get('intervalo_livre') is True
+```
+
+**c61_composicao_sem_contador** — perde os cinco registros das duas fatias. RED em `ponto/tests/test_composicao_de_fatias_e_total.py:98`.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -121,4 +121,4 @@
+                     'dias_cadastro_x_realidade', 'dias_sem_previsto_fora_da_janela')
+ COMPOR_SOMA = ('semanas_dsr_ok', 'semanas_dsr_perdido', 'horas_reflexo_dsr', 'saldo_banco_horas',
+-               'dias_falta', 'horas_falta', 'dias_abono', 'horas_abono', 'intervalos_sem_cadastro')
++               'dias_falta', 'horas_falta', 'dias_abono', 'horas_abono')
+ COMPOR_MESCLA = ('dia_da_jornada',)
+```
+
+Os três mutantes anteriores fornecidos também morderam, com substituições adaptadas a `ponto/motor_calculo_v2.py:2101`.
+
+- **m59_c2_tipo_reserva** — substituir o default `None` por `escala`. Derruba C2a e A10.
+- **m60_cadastro_sem_identidade** — restaurar `tipo = getattr(vinculo_julgado, 'tipo_escala', None)`.
+- **m60_tipo_sem_vinculo** — substituir a condição `cid is None` por `vinculo is None`.
+
+## Entrega
+
+Base conferida, 12 arquivos alterados, AST e `git diff --check` verdes. Commit reservado ao procedimento autorizado, conforme a proibição expressa do brief. [nao verificado]
+
+Corpo preparado:
+
+```text
+OBRA: INTERVALO-PRE-ASSINALADO-CONTRATO
+LEI-AKITA: origem=vinculo_do_dia e cadastro_intervalo_do_dia,
+testemunha=motor e composicao do ResultadoMes,
+RED=c61, juizes novos=0,
+padrao=juiz unico (Single Source of Truth)
+```
+
+**Certificação pendente do Code e do Opus. [nao verificado]**
 
 ## 18/12 03:24 · sessao ff313803f631 · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
 
@@ -1477,64 +1604,4 @@ Padrão conforme `app/docs/GLOSSARIO.md:11`.
 
 Suite oficial Django, certificação RED-CERTO, 16 mutantes da c58 e DIFF de produção **[nao verificado]**. A execução direta encontrou `ModuleNotFoundError: No module named 'django.test'`. A certificação cabe ao Code e ao Opus. [nao verificado]
 
-## 18/12 02:19 · sessao a72c960a9d6a · PORTA-DO-EXPORT-SEM-BECO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED, mutante e suite | onde: app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:43
-
-**Cura c9 aplicada.** A medição adquire `travar_entrega` antes de consultar a competência entregue, mantendo a trava até a conclusão da transação. `app/folha/export.py:599-618`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:43-60,255-257`.
-
-**Diff da cura**
-
-```diff
--    from folha.export import competencia_entregue
-+    from folha.export import competencia_entregue, travar_entrega
-@@
--    if ('_colabs_he_medidos' not in medicao or not empresa.janela_he_ativa
--            or competencia_entregue(empresa.pk, mes, ano)):
-+    if '_colabs_he_medidos' not in medicao or not empresa.janela_he_ativa:
-         return
--    vivos = {cid: {} for cid in medicao['_colabs_he_medidos']}
--    for ponta in medicao['he_pendente']:
--        vivos[ponta['colab']][ponta['dia']] = ponta['minutos_do_dia']
-     with transaction.atomic():
-+        travar_entrega(empresa.pk)
-+        if competencia_entregue(empresa.pk, mes, ano):
-+            return
-+        vivos = {cid: {} for cid in medicao['_colabs_he_medidos']}
-+        for ponta in medicao['he_pendente']:
-+            vivos[ponta['colab']][ponta['dia']] = ponta['minutos_do_dia']
-         snapshot = travar_retrato(empresa, mes, ano)
-```
-
-**RED**
-
-Escrito antes da cura em [test_he_retem_so_o_colab.py](folha/tests/test_he_retem_so_o_colab.py:411). Exercita o comando real com entrega registrada durante a consulta, cobrindo retrato existente e ausente.
-
-A falha esperada na c8b é a desigualdade do retrato na linha 449. Execução [nao verificado], pela proibição de acesso ao banco.
-
-**Mutante `m9_trava_depois`**
-
-```diff
-     with transaction.atomic():
--        travar_entrega(empresa.pk)
-         if competencia_entregue(empresa.pk, mes, ano):
-             return
-+        travar_entrega(empresa.pk)
-```
-
-Morte esperada pela mesma asserção em `app/folha/tests/test_he_retem_so_o_colab.py:449`. [nao verificado].
-
-**Entrega**
-
-- Sintaxe dos dois arquivos conferida e `git diff --check` limpo.
-- Diff limitado aos dois arquivos citados.
-- Commits separados pendentes pelo veto expresso ao construtor. [nao verificado]
-
-```text
-OBRA: PORTA-DO-EXPORT-SEM-BECO
-LEI-AKITA: origem=_atualizar_retrato_he, testemunha=test_medicao_preserva_retrato_quando_entrega_concorrente_vence, RED=m9_trava_depois, juizes novos=0, padrao=Single Writer Principle
-```
-
-Padrão registrado em `app/docs/GLOSSARIO.md:12`.
-
-_4065 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4066 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
