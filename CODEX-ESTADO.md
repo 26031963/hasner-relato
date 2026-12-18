@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 16:09** · publicado em **18/12/2026 16:10** (UTC-3)
+> Ultima resposta processada: **18/12/2026 16:16** · publicado em **18/12/2026 16:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 16:16 · sessao ca10b7ed2376 · - · - · origem=Ronald (tmux)
+
+**DECIDIDO PELA LEI L-111: retirar o ramo sem pergunta**, condicionada à comprovação de zero chamador de produção. A aplicação da L-111 a ramos órfãos também está documentada em `app/docs/BACKLOG.md:1080` e `:2711`.
+
+- `app/docs/LEIS.md:139` e `app/docs/CORTES.md:417` determinam a retirada do sítio órfão, com lápide, testes exclusivos e baixa da dívida.
+- `app/docs/CORTES.md:599` preserva expressamente o dia civil para plantios sem pergunta. Essa regra descreve o comportamento do caminho existente. Sua retirada por ausência de chamadores segue a L-111.
+- `app/docs/CORTES.md:690` determina recusa `DATA_EM_DISPUTA` sem célula nem dia forte. Seu escopo são os 14 sítios C.1, registrados como pousados em `app/docs/BACKLOG.md:1928`.
+- `app/docs/CORTES.md:445` e `:599` preservam a proibição de absolvição genérica pela véspera, inclusive para chamadas com pergunta.
+- `app/docs/BACKLOG.md:3370` determina que a catraca somente desça. O texto específico `DIA-DA-BATIDA-DIVIDA-A-ZERO-1812-1410` está [nao verificado].
+
+`CLAUDE.md:206–221` autoriza decidir pela lei viva, enquanto `CLAUDE.md:168` determina retirar órfãos deixados pela volta no mesmo commit. [nao verificado]
+
+## 18/12 16:15 · sessao 5163b39c8867 · - · - · origem=Ronald (tmux)
+
+Na árvore pesquisada, existem três chamadas de produção, todas passando `pergunta=p`.
+
+- `par_do_intervalo` — `app/chamados/services/materializacao.py:236`.
+- `estado_aplicacao_pergunta` — `app/chamados/services/materializacao.py:1032`.
+- `_materializar_resposta_hora` — `app/chamados/services/materializacao.py:1607`.
+
+O reexport de compatibilidade em `app/chamados/models.py:5587-5589` tem chamadas diretas nos testes `app/ponto/tests/test_plantio_adapter.py:45-65`.
+
+A busca incluiu commands, scripts, referências parciais ao nome e mecanismos de importação dinâmica. O carregador em `app/core/intake.py:482-494` resolve os caminhos declarados na tabela de intenções, cujos alvos não incluem esse helper (`app/core/intake.py:34-122`).
+
+Chamadas externas à árvore ou com nomes construídos dinamicamente [nao verificado].
 
 ## 18/12 16:09 · sessao 03200a34e235 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1456,164 +1482,4 @@ Verificável mediante:
 
 perguntas de lei: 0 — para o plano conferido. A divergência restante é de medição, conforme CLAUDE.md:196–204.
 
-## 18/12 15:13 · sessao f25bc1c396a8 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-**Bloqueia 1 — parada obrigatória por D2.**
-
-O juiz pode devolver `None` para uma batida gravada e retratada (`app/ponto/turnos.py:3094-3096`).
-
-D1 demonstrada. A BASE já corrige a data provisória antes da emissão (`app/api/views.py:747`, `app/api/views_core.py:735`).
-
-Entreguei o [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-150948/app/r.md) com as provas, os casos R1–R4 e o RED esperado. A dívida permanece em 46.
-
-Cura, testes e mutantes pendentes por D2. Execução da suíte [nao verificado]. [nao verificado]
-
-## 18/12 15:05 · sessao 1e5b63b543b9 · UI-SETAS-CLASSE · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED na BASE, suite e mutantes | onde: app/folha/views.py:88
-
-## Cura entregue
-
-- Folha e Exportar resolvem empresa, mês e ano pela função comum `_seletores_folha`, utilizando `empresas_visiveis`, `mes_ou` e `ano_ou`. (`app/folha/views.py:88-124,480-492`)
-- Os seletores refletem o recorte recebido e carregam a prévia existente via HTMX. (`app/templates/folha/index.html:93-128`, `app/templates/folha/exportar.html:26-46`)
-- O menu Folha/Exportação transporta o recorte do Fechamento, inclusive após mudança do filtro. (`app/templates/base.html:259`, `app/templates/ponto/fechamento.html:3,296-305`)
-- A ida e a volta preservam a seleção no envelope existente. (`app/templates/folha/index.html:17-57`, `app/folha/views.py:408-409,740-741`)
-
-Adotei a competência civil quando não há empresa válida e a degradação individual de mês e ano inválidos. (`app/folha/views.py:93-105`)
-
-## RED esperado na BASE
-
-Módulo `folha.tests.test_fechamento_para_folha`.
-
-| Teste | Motivo do RED esperado | Mutante | [nao verificado]
-|---|---|---|
-| `test_atalho_abre_previa_e_post_do_txt_no_recorte` | Empresa vazia e competência civil na chegada. N1, N3. (`app/folha/tests/test_fechamento_para_folha.py:65`) | `f2_chegada_ignora_empresa` |
-| `test_competencia_valida_e_fallback_em_ambas_as_chegadas` | Competência explícita descartada. N4, N5. (`app/folha/tests/test_fechamento_para_folha.py:101`) | `f2_chegada_ignora_mes` |
-| `test_empresa_visivel_e_empresas_invalidas` | A empresa visível recebida pelo GET também é descartada na BASE. N4. (`app/folha/tests/test_fechamento_para_folha.py:123`) | `f2_aceita_empresa_oculta` |
-| `test_menu_preserva_e_atualiza_recorte_so_no_fechamento` | O href do menu chega sem o trio. N2, N6, N7. (`app/folha/tests/test_fechamento_para_folha.py:136`) | `f2_menu_sem_recorte` |
-
-### Testes existentes revistos [nao verificado]
-
-- Seleção direta pelo GET. (`app/folha/tests/test_volta_do_fechamento.py:125`)
-- Retorno pela prévia e pelo Raio-X, com os filtros efetivos. (`app/folha/tests/test_volta_do_fechamento.py:196,220,228`)
-- Ida e volta pelo href e pelo clique executado no Chromium. (`app/core/tests/test_setas_voltar_origem.py:153,211`)
-- Mantida a prova de descarte da seleção inválida. (`app/folha/tests/test_volta_do_fechamento.py:236`)
-
-Todos os resultados de execução RED e verde permanecem [nao verificado]. [nao verificado]
-
-## Quem mais lê
-
-| Consumidor | Referência |
-|---|---|
-| Prévia | `app/folha/views.py:341-360` |
-| Raio-X | `app/folha/views.py:610-626` |
-| Formulário POST do TXT | `app/folha/views.py:465-471` |
-| Retrato, com regra própria | `app/templates/base.html:153`, `app/folha/views_retrato.py:149-184` |
-
-## Smoke de clique
-
-1. Fechamento em E, 11/2026 → Folha / Exportar → conferir trio, prévia e campos do TXT. (`app/templates/ponto/fechamento.html:87`)
-2. Fechamento → Gestão → Folha/Exportação → conferir o mesmo trio. (`app/templates/base.html:259`)
-3. Trocar empresa no filtro sem recarregar → abrir novamente pelo menu → conferir o novo recorte. (`app/templates/ponto/fechamento.html:296-305`)
-4. Folha → Fechamento → Voltar → conferir seleção preservada. (`app/templates/folha/index.html:17-57`)
-
-## Mutantes
-
-Os quatro diffs passaram em `git apply --check` sobre a cópia curada. A execução dos mutantes fica [nao verificado].
-
-### f2_chegada_ignora_empresa
-
-Descarta a empresa recebida pela URL.
-
-```diff
---- a/app/folha/views.py
-+++ b/app/folha/views.py
-@@ -93,9 +93,7 @@
-     agora = timezone.now()
-     empresas = empresas_visiveis()
-     empresa_id = int_ou(request.GET.get('empresa'), minimo=1)
--    empresa_selecionada = (
--        empresas.filter(pk=empresa_id).values_list('pk', flat=True).first() if empresa_id else None
--    )
-+    empresa_selecionada = None
-     anos = range(2024, agora.year + 2)
-     mes, ano = agora.month, agora.year
-     if empresa_selecionada:
-```
-
-### f2_chegada_ignora_mes
-
-Substitui o mês recebido pelo mês civil.
-
-```diff
---- a/app/folha/views.py
-+++ b/app/folha/views.py
-@@ -99,7 +99,7 @@
-     anos = range(2024, agora.year + 2)
-     mes, ano = agora.month, agora.year
-     if empresa_selecionada:
--        mes = mes_ou(request.GET.get('mes'), agora.month)
-+        mes = agora.month
-         ano = ano_ou(request.GET.get('ano'), agora.year)
-         if ano not in anos:
-             ano = agora.year
-```
-
-### f2_aceita_empresa_oculta
-
-Contorna o filtro de visibilidade na resolução da empresa.
-
-```diff
---- a/app/folha/views.py
-+++ b/app/folha/views.py
-@@ -94,7 +94,7 @@
-     empresas = empresas_visiveis()
-     empresa_id = int_ou(request.GET.get('empresa'), minimo=1)
-     empresa_selecionada = (
--        empresas.filter(pk=empresa_id).values_list('pk', flat=True).first() if empresa_id else None
-+        Empresa.objects.filter(pk=empresa_id).values_list('pk', flat=True).first() if empresa_id else None
-     )
-     anos = range(2024, agora.year + 2)
-     mes, ano = agora.month, agora.year
-```
-
-### f2_menu_sem_recorte
-
-Retira tanto o recorte inicial do menu quanto sua atualização ao trocar o filtro.
-
-```diff
---- a/app/templates/ponto/fechamento.html
-+++ b/app/templates/ponto/fechamento.html
-@@ -1,6 +1,5 @@
- {% extends 'base.html' %}
- {% block title %}Fechamento — {{ mes_nome }} {{ ano }}{% endblock %}
--{% block menu_folha_recorte %}?empresa={{ empresa_id|default:'' }}&amp;mes={{ mes }}&amp;ano={{ ano }}{% endblock %}
- {% block content %}
- {% load hasner_filters %}
- {% load nav_extras %}
-@@ -293,16 +292,6 @@
- </div>
- 
- <script>
--var menuFolha = document.getElementById('menu-folha-exportacao');
--if (menuFolha) {
--  var filtroCompetencia = document.getElementById('fc-filtro-competencia');
--  filtroCompetencia.addEventListener('change', function () {
--    var url = new URL(menuFolha.href);
--    url.search = new URLSearchParams(new FormData(filtroCompetencia)).toString();
--    menuFolha.href = url.href;
--  });
--}
--
- var MES = '{{ mes }}', ANO = '{{ ano }}', EMP = '{{ empresa_id|default:"" }}';
- var fcStatusAtivo = '';
- 
-```
-
-## Conferência pendente
-
-Análise sintática dos quatro arquivos Python e `git diff --check` concluídos. Certificação da suíte, dos RED, dos mutantes e das duas cascas [nao verificado]. [nao verificado]
-
-O Code recebe a cura e os testes na cópia, sem commit. [nao verificado]
-
-_4315 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4317 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
