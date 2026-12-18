@@ -1,7 +1,652 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 22:57** · publicado em **17/12/2026 22:58** (UTC-3)
+> Ultima resposta processada: **17/12/2026 23:04** · publicado em **17/12/2026 23:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 23:04 · sessao b12e1cff6883 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
+
+RESUMO: achado | proximo: rodar decomp_c3 na sombra | onde: app/ponto/registro_batida.py:185-230
+
+**Preparo:** a fotografia imediatamente anterior a cada batida está [nao verificado]. O `--rodar` utiliza a sombra existente (`bin/sombra.sh:618-628`). Os efeitos das batidas já estão materializados pelo núcleo, cartório e reconciliador (`app/ponto/signals.py:45-62,167-176,245-276`).
+
+O preparo alternativo estaciona temporariamente a batida original em outro instante e a marca como retratada, mediante `update()` dentro do atomic. Preserva sua PK e a FK protegida. A mudança do instante é necessária porque a porta também deduplica batidas retratadas pela chave exata (`app/chamados/models.py:2957-2962`, `app/ponto/models.py:107-113`, `app/ponto/registro_batida.py:185-201`). A equivalência histórica desse preparo permanece [nao verificado].
+
+**Porta real:** sim. O roteiro chama diretamente `registrar_batida`, a mesma função utilizada pela API (`app/api/views.py:658-674`, `app/ponto/registro_batida.py:171-230`). Os argumentos são recuperados da batida persistida. A correspondência integral com a requisição HTTP original está [nao verificado].
+
+**Amostra:** a v1 abrangeu 15 e 16/12 e encontrou 70 medições lentas (`app/docs/RELATO.md:9556,9590,9592`). A lista integral está [nao verificado]. O roteiro procura `/sombra/x_1_fases.tsv` e aceita também `/sombra/decomp_c3_lentas.json`, contendo uma lista de IDs internos ou um objeto com `lentas`, `medicoes_lentas` e, opcionalmente, `rapidas`. Na ausência desses dados, utiliza os três IDs recuperáveis e declara a cobertura incompleta. O diretório `/sombra` corresponde a `logs/sombra` (`bin/sombra.sh:182-192`).
+
+A execução do roteiro abaixo, seu custo efetivo e o hash Git da cópia estão [nao verificado].
+
+```python
+# PILHA-DA-BATIDA-RECALCULO-INLINE
+# decomp_c3.py
+#
+# Sombra exclusivamente. Uma transacao desfeita por medida.
+# Executabilidade e duracao efetiva: [nao verificado].
+#
+# bin/sombra.sh:618-628
+# bin/sombra.sh --rodar decomp_c3.py decomp_c3
+
+import ast
+import csv
+import io
+import os
+import sys
+import json
+import math
+import signal
+import inspect
+import logging
+import django
+
+from pathlib import Path
+from collections import Counter, defaultdict
+from contextlib import (
+    contextmanager, ExitStack, redirect_stdout, redirect_stderr,
+)
+from datetime import date, datetime, time, timedelta
+from functools import wraps, lru_cache
+from time import perf_counter
+from unittest.mock import patch
+from zoneinfo import ZoneInfo
+
+INICIO = perf_counter()
+TETO = 1500
+ATE_MEDIR = INICIO + 1470
+
+from django.conf import settings
+from django.db import connection, transaction
+
+from colaboradores.models import Colaborador
+from ponto.models import Batida, FechamentoMensal
+from escala.models import CelulaDia, EventoCelula
+from chamados.models import ChamadoColaborador, PerguntaDisputa
+
+from ponto import registro_batida as registro, turnos, supra_juiz
+from ponto.services import fechamento, dia_pago, cartorio, cluster_espurio
+from ponto.services.efeito_mensal import EfeitoMensalDeUmDia
+from ponto.portas import celula
+from ponto.janelas import janela_fechamento
+from ponto.management.commands.detectar_ausencias import Command
+from escala import utils as escala_utils
+from folha import export
+from chamados.services import disputa_emissao, fabrica_da_celula
+from chamados.services.trava_do_colaborador import _TravaDoColaborador
+from chamados import push_utils, fcm_utils [nao verificado]
+
+DIA = date(2026, 12, 16)
+FUSO = ZoneInfo("America/Sao_Paulo")
+NV = "[nao verificado]"
+LIMIAR_S = 5.0
+
+# app/docs/RELATO.md:9592
+ESPERADAS_LENTAS_V1 = 70
+
+# x_1 fornecido: x_1_fases.tsv:283,287,408.
+# Disponibilidade da lista integral: [nao verificado].
+CONHECIDAS_V1 = {183393, 183395, 183456}
+
+TSV_V1 = Path("/sombra/x_1_fases.tsv")
+MANIFESTO_V1 = Path("/sombra/decomp_c3_lentas.json")
+
+# Referencia conservadora inicial, antes das medidas do novo preparo.
+# x_1_saida_c2.md:78 (reproduzido no anexo x_3).
+CUSTO_INICIAL_S = 1470.0927230808884 / 43
+MAX_CONTROLES = 70
+
+FASES = (
+    "trava_empresa", "mensal", "dia_pago", "cartorio_celula",
+    "emissao", "push_mock", "resto", [nao verificado]
+)
+
+ESTADOS_VALIDOS = {"ok", "recusa_oraculo"}
+SENTINELAS = (export._TravaDaEntrega, _TravaDoColaborador)
+
+SAIDA = sys.stdout
+ATUAL = None
+EMPRESAS = {}
+
+TEMPLATE_RECUSA = (
+    "dia_pago oraculo: lavratura falhou colab=%s "
+    "%02d/%s total_recusas=%d motivo=%s"
+)
+
+
+class Prazo(BaseException):
+    pass
+
+
+class FalhaInstrumento(BaseException):
+    def __init__(self, mensagem, original=None):
+        super().__init__(mensagem)
+        self.original = original
+
+
+class ErroCallbackReal(Exception):
+    def __init__(self, original):
+        super().__init__("callback real propagou excecao")
+        self.original = original
+
+
+def expirar(*args):
+    raise Prazo()
+
+
+def conferir_prazo():
+    if perf_counter() >= ATE_MEDIR:
+        raise Prazo()
+
+
+@contextmanager
+def instrumentacao():
+    try:
+        yield
+    except Exception as exc:
+        raise FalhaInstrumento(
+            "falha na instrumentacao", exc
+        ) from exc
+
+
+def serializar(valor):
+    if isinstance(valor, (date, datetime)):
+        return valor.isoformat()
+    raise TypeError("tipo inesperado na saida JSON")
+
+
+def emitir(tipo, **dados):
+    print(json.dumps(
+        {"registro": tipo, **dados},
+        ensure_ascii=True,
+        default=serializar,
+    ), file=SAIDA, flush=True)
+
+
+class Descarte(io.TextIOBase):
+    def write(self, texto):
+        return len(texto)
+
+
+def caminho_fonte(arquivo):
+    if arquivo == "<string>":
+        return "decomp_c3.py"
+    if arquivo.startswith("/app/"):
+        return "app/" + arquivo[len("/app/"):]
+    if "/site-packages/" in arquivo:
+        return arquivo.split("/site-packages/", 1)[1]
+    if arquivo.startswith("app/"):
+        return arquivo
+    return os.path.basename(arquivo)
+
+
+def localizacao(exc):
+    tb = exc.__traceback__
+    ultimo = None
+
+    while tb is not None:
+        ultimo = tb
+        tb = tb.tb_next
+
+    if ultimo is None:
+        return NV
+
+    return (
+        caminho_fonte(ultimo.tb_frame.f_code.co_filename)
+        + ":" + str(ultimo.tb_lineno)
+    )
+
+
+def erro_seguro(exc):
+    # Texto livre de excecoes pode conter nomes, documentos,
+    # coordenadas ou representacoes de objetos do aplicativo.
+    # app/ponto/models.py:115-116
+    # app/ponto/services/fechamento.py:1533-1534
+
+    if isinstance(exc, (FalhaInstrumento, ErroCallbackReal)):
+        if exc.original is not None:
+            return erro_seguro(exc.original)
+
+    if isinstance(exc, FalhaInstrumento):
+        mensagem = str(exc)
+    elif isinstance(exc, Prazo):
+        mensagem = "orcamento temporal atingido"
+    elif type(exc).__name__ == "ProtectedError":
+        mensagem = "referencia protegida impediu operacao"
+    elif type(exc).__name__ == "IntegrityError":
+        mensagem = "restricao de integridade"
+    elif type(exc).__name__ == "OperationalError":
+        mensagem = "falha operacional do banco"
+    elif type(exc).__name__ == "TypeError":
+        mensagem = "argumento ou tipo incompativel"
+    else:
+        mensagem = "[texto livre suprimido por privacidade]"
+
+    return {
+        "classe": type(exc).__name__,
+        "mensagem": mensagem,
+        "arquivo_linha": localizacao(exc),
+    }
+
+
+def recusa_segura(exc):
+    # app/ponto/services/dia_pago.py:34-40,345-353
+    # Extrai apenas os nomes declarados no codigo.
+    # O texto livre original nunca sai na resposta.
+
+    permitidos = set(dia_pago.CAMPOS_DIA)
+    campos = None
+    dia = None
+    tb = exc.__traceback__
+
+    while tb is not None:
+        frame = tb.tb_frame
+
+        if (
+            frame.f_globals.get("__name__") == dia_pago.__name__
+            and frame.f_code.co_name == "lavrar"
+        ):
+            valores = frame.f_locals.get("_sem_dono")
+            data = frame.f_locals.get("_d")
+
+            if isinstance(valores, (set, frozenset)):
+                campos = sorted(valores & permitidos)
+
+            if type(data) is date:
+                dia = data.isoformat()
+
+        tb = tb.tb_next
+
+    # Alternativa para uma excecao sem traceback disponivel.
+    if campos is None:
+        marcador = " com campos sem dono declarado: "
+        texto = str(exc)
+
+        if texto.startswith("lavrar(rubricas=...): ") and marcador in texto:
+            try:
+                lista = ast.literal_eval(
+                    texto.split(marcador, 1)[1]
+                )
+                if isinstance(lista, list):
+                    campos = sorted(
+                        x for x in lista
+                        if isinstance(x, str) and x in permitidos
+                    )
+            except (ValueError, SyntaxError):
+                pass
+
+    return {
+        "classe": "RecusaDeProcedencia",
+        "mensagem": (
+            "lavrar(rubricas=...): "
+            + (dia or "[dia suprimido]")
+            + " com campos sem dono declarado: "
+            + (repr(campos) if campos is not None else NV)
+        ),
+        "campos_sem_dono": campos if campos is not None else NV,
+        "arquivo_linha": "app/ponto/services/dia_pago.py:352",
+        "captura": "app/ponto/services/fechamento.py:1510-1514",
+    }
+
+
+def exigir_sombra():
+    # app/config/settings/sombra.py:47-63
+    # app/ponto/registro_batida.py:458-470
+    registro.exigir_banco_de_ensaio("decomp_c3")
+
+    condicoes = (
+        os.environ.get("DJANGO_SETTINGS_MODULE") == "config.settings.sombra"
+        and settings.HASNER_SOMBRA
+        and settings.BANCO_DE_ENSAIO
+        and connection.settings_dict["NAME"] == "sombra"
+        and connection.settings_dict["HOST"] == "sombra_db"
+        and connection.schema_name == "juliani"
+        and not connection.in_atomic_block
+        and connection.get_autocommit()
+        and not connection.run_on_commit
+    )
+
+    if not condicoes:
+        raise FalhaInstrumento("guarda da sombra recusou o ensaio")
+
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT current_database(), current_schema()")
+        if cursor.fetchone() != ("sombra", "juliani"):
+            raise FalhaInstrumento("banco ou schema inesperado")
+
+
+def macro_fases(valores):
+    return {
+        "trava_empresa": valores.get("trava_empresa", 0),
+        "mensal": valores.get("mensal", 0),
+        "dia_pago": valores.get("dia_pago", 0),
+        "cartorio_celula": valores.get("cartorio_celula", 0),
+        "demais": sum(
+            valores.get(f, 0)
+            for f in ("emissao", "push_mock", "resto") [nao verificado]
+        ),
+    }
+
+
+class Medidor:
+    def __init__(self, cid=None):
+        self.cid = cid
+        self.segundos = Counter()
+        self.queries = Counter()
+        self.chamadas = Counter()
+        self.pilha = []
+
+        self.cartorio_exclusivo = Counter()
+        self.cartorio_inclusivo = Counter()
+        self.cartorio_queries = Counter()
+        self.cartorio_chamadas = Counter()
+
+        self.competencia = None
+        self.competencias = []
+        self.execucoes = Counter()
+        self.eventos = []
+        self.eventos_ato = []
+
+        self.dias_salvamento = set()
+        self.dias_cartorio = set()
+        self.dias_ato = set()
+        self.dias_cartorio_ato = set()
+
+        self.travas = []
+        self.sql_trava = []
+        self.inicio_posse = {}
+        self.escopos_mensais = []
+
+        self.push = Counter() [nao verificado]
+        self.erros = Counter()
+        self.erros_registrados = []
+        self.recusas = []
+        self.avisos = 0
+
+        self.callbacks = []
+        self.callback_atual = None
+        self.callbacks_restantes = 0
+        self.callbacks_guardados_atomic = 0
+        self.drenagem_completa = False
+
+    @contextmanager
+    def fase(self, nome, funcao=None):
+        with instrumentacao():
+            inicio = perf_counter()
+            quadro = [nome, funcao, 0.0]
+            competencia = self.competencia
+
+            self.pilha.append(quadro)
+            self.chamadas[nome] += 1
+
+            if nome == "cartorio_celula":
+                self.cartorio_chamadas[funcao] += 1
+
+        try:
+            yield
+        finally:
+            with instrumentacao():
+                duracao = perf_counter() - inicio
+                exclusivo = max(0.0, duracao - quadro[2])
+                self.pilha.pop()
+                self.segundos[nome] += exclusivo
+
+                if nome == "cartorio_celula":
+                    self.cartorio_exclusivo[funcao] += exclusivo
+                    self.cartorio_inclusivo[funcao] += duracao
+
+                if competencia is not None:
+                    competencia["segundos_fases"][nome] += exclusivo
+
+                if self.pilha:
+                    self.pilha[-1][2] += duracao
+
+    def executar_sql(self, execute, sql, params, many, context):
+        conferir_prazo()
+
+        with instrumentacao():
+            fase, funcao, _ = (
+                self.pilha[-1] if self.pilha
+                else ("resto", None, 0)
+            )
+
+            self.queries[fase] += 1
+
+            if fase == "cartorio_celula":
+                self.cartorio_queries[funcao] += 1
+
+            if self.competencia is not None:
+                self.competencia["queries_fases"][fase] += 1
+
+            # app/folha/export.py:612-613
+            aquisicao = (
+                fase == "trava_empresa"
+                and "FOR NO KEY UPDATE" in str(sql).upper()
+            )
+
+            inicio = perf_counter()
+
+        try:
+            resultado = execute(sql, params, many, context)
+        except Exception as exc:
+            self.erros[type(exc).__name__] += 1
+            raise
+
+        if aquisicao:
+            fim = perf_counter()
+            self.sql_trava.append((fim - inicio, fim))
+
+        return resultado
+
+    def repeticoes(self):
+        return [
+            {
+                "empresa_id": emp,
+                "ano": ano,
+                "mes": mes,
+                "colaborador_id": cid,
+                "execucoes": n,
+            }
+            for (emp, ano, mes, cid), n in self.execucoes.items()
+            if n > 1
+        ]
+
+    def funcoes_cartorio(self):
+        return [
+            {
+                "funcao": nome,
+                "exclusivo_s": segundos,
+                "inclusivo_s": self.cartorio_inclusivo[nome],
+                "queries": self.cartorio_queries[nome],
+                "chamadas": self.cartorio_chamadas[nome],
+            }
+            for nome, segundos in sorted(
+                self.cartorio_exclusivo.items(),
+                key=lambda item: (-item[1], item[0]),
+            )
+        ]
+
+    def resultado(self):
+        return {
+            "total_s": sum(self.segundos.values()),
+            "segundos_fases": {
+                f: self.segundos[f] for f in FASES
+            },
+            "queries_fases": {
+                f: self.queries[f] for f in FASES
+            },
+            "segundos_macro_fases": macro_fases(self.segundos),
+            "queries_macro_fases": macro_fases(self.queries),
+            "queries_total": sum(self.queries.values()),
+            "chamadas_fases": dict(self.chamadas),
+
+            "cartorio_funcoes": self.funcoes_cartorio(),
+            "cartorio_exclusivos_conferem": math.isclose(
+                sum(self.cartorio_exclusivo.values()),
+                self.segundos["cartorio_celula"],
+                abs_tol=0.000001,
+            ),
+            "cartorio_queries_conferem": (
+                sum(self.cartorio_queries.values())
+                == self.queries["cartorio_celula"]
+            ),
+
+            "competencias": self.competencias,
+            "execucoes_mensais_por_competencia": [
+                {
+                    "empresa_id": emp,
+                    "ano": ano,
+                    "mes": mes,
+                    "colaborador_id": cid,
+                    "execucoes": n,
+                }
+                for (emp, ano, mes, cid), n in self.execucoes.items()
+            ],
+            "repeticoes_mensais": self.repeticoes(),
+            "eventos_mensais": self.eventos,
+            "eventos_ato": self.eventos_ato,
+            "dias_julgados": len(self.dias_ato),
+            "dias_julgados_cartorio": len(self.dias_cartorio_ato),
+
+            "travas": self.travas,
+            "escopos_mensais": self.escopos_mensais,
+            "aquisicao_sql_empresa_s": sum(
+                s for s, _ in self.sql_trava
+            ),
+
+            "push_mock": dict(self.push), [nao verificado]
+            "erros": sum(self.erros.values()),
+            "classes_erro": dict(self.erros),
+            "erros_registrados": self.erros_registrados,
+            "recusas_oraculo": self.recusas,
+            "avisos": self.avisos,
+
+            "callbacks": self.callbacks,
+            "callbacks_total": len(self.callbacks),
+            "callbacks_mensais": sum(
+                c["mensal"] for c in self.callbacks
+            ),
+            "callbacks_restantes": self.callbacks_restantes,
+            "callbacks_guardados_atomic": self.callbacks_guardados_atomic,
+            "drenagem_completa": self.drenagem_completa,
+        }
+
+
+def cronometrar(funcao, fase, nome=None, somente_interno=False):
+    @wraps(funcao)
+    def executar(*args, **kwargs):
+        m = ATUAL
+
+        if m is None:
+            return funcao(*args, **kwargs)
+
+        if somente_interno and (
+            not m.pilha or m.pilha[-1][0] != "cartorio_celula"
+        ):
+            return funcao(*args, **kwargs)
+
+        with m.fase(fase, nome):
+            return funcao(*args, **kwargs)
+
+    return executar
+
+
+def instalar_wraps(patches):
+    def instalar(objeto, nome, fase, rotulo=None, interno=False):
+        original = getattr(objeto, nome)
+
+        patches.enter_context(patch.object(
+            objeto, nome,
+            cronometrar(original, fase, rotulo, interno),
+        ))
+
+    # app/folha/export.py:599-627
+    original_trava = export.travar_entrega
+
+    @wraps(original_trava)
+    def travar_empresa(empresa_id):
+        m = ATUAL
+        if m is None:
+            return original_trava(empresa_id)
+
+        with instrumentacao():
+            reentrada = empresa_id in export.entregas_travadas()
+            indice = len(m.sql_trava)
+            inicio = perf_counter()
+
+        with m.fase("trava_empresa"):
+            resultado = original_trava(empresa_id)
+
+        with instrumentacao():
+            fim = perf_counter()
+            sqls = m.sql_trava[indice:]
+
+            if not reentrada:
+                m.inicio_posse[empresa_id] = (
+                    sqls[-1][1] if sqls else fim
+                )
+
+            m.travas.append({
+                "empresa_id": empresa_id,
+                "reentrada": reentrada,
+                "aquisicao_s": fim - inicio,
+                "select_for_update_s": sum(s for s, _ in sqls),
+                "selects": len(sqls),
+            })
+
+        return resultado
+
+    patches.enter_context(patch.object(
+        export, "travar_entrega", travar_empresa
+    ))
+
+    # app/ponto/services/fechamento.py:2243-2263
+    original_escopo = fechamento._colaborador_do_evento_travado
+
+    @contextmanager
+    def escopo_mensal(cid):
+        m = ATUAL
+        inicio = perf_counter()
+        indice = len(m.sql_trava) if m is not None else 0
+        entrada = None
+
+        try:
+            with original_escopo(cid) as colab:
+                entrada = perf_counter()
+                EMPRESAS[colab.pk] = colab.empresa_id
+                yield colab
+        finally:
+            if m is not None:
+                fim = perf_counter()
+                sqls = m.sql_trava[indice:]
+
+                m.escopos_mensais.append({
+                    "colaborador_id": cid,
+                    "escopo_total_s": fim - inicio,
+                    "posse_ate_sair_escopo_s": (
+                        fim - sqls[0][1] if sqls else NV
+                    ),
+                    "depois_entrada_contexto_s": (
+                        fim - entrada if entrada is not None else NV
+                    ),
+                })
+
+    patches.enter_context(patch.object(
+        fec
+
+[truncado em 20000 de 71224 caracteres]
+
+## 17/12 23:02 · sessao cdee66fa2987 · O122-ETAPA-2 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED, m15 e suite | onde: app/escala/views.py:98
+
+- **Cura aplicada.** A busca lê `rotulo_escala_texto(tipo)`. `app/escala/views.py:98`
+- **RED escrito primeiro**, cobrindo lista, fragmento e JSON. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:413`
+- **Mutante m15** restaura `tipo.nome_canonico()`. A sonda em memória reproduziu o `IndexError`. `app/escala/models.py:434`
+- A busca preserva dias e horários. O trecho contínuo `Equipe · Semanal` deixa de casar quando o rótulo passa a `Semanal · Equipe`. `app/core/templatetags/hasner_filters.py:218`
+- A filha já utiliza o rótulo protegido na cópia c7. `app/templates/escala/_tipos_resultado.html:36`
+
+O [r.md](./r.md) contém os diffs dos mutantes m15 e m09, a conferência textual e a mensagem de commit com LEI-AKITA.
+
+Suíte Django e reaplicação integral de m01–m14 [nao verificado]. Commit reservado ao Code, conforme o brief. [nao verificado]
 
 ## 17/12 22:57 · sessao 2e3567b9d8c2 · O122-ETAPA-2 · leitura · origem=Code
 
@@ -1656,150 +2301,4 @@ Entrega em [r.md](r.md), com o diff sem commit. [nao verificado]
 
 Suíte integrada e certificação RED-CERTO [nao verificado]. [nao verificado]
 
-## 17/12 22:02 · sessao 18910633befb · WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 6 | proximo: bateria de mutantes e inteira | onde: app/colaboradores/views_fase.py:108
-
-## BLOQUEIO
-
-**Os dois bloqueios da c9 caíram.** A redução decidida pelo LAÇO foi implementada.
-
-- **Âncora inválida de 1940.** Saiu a comparação de igualdade entre fases. A tela apresenta a data proposta, independentemente da validade da âncora anterior. `app/escala/services/fase_na_tela.py:213`, `app/templates/colaboradores/partials/_fase_12x36.html:26`
-- **Alteração de dias anteriores a D.** Saíram as promessas de preservação do resumo, dos três rádios e da legenda. O cinza identifica exclusivamente plantões projetados antes do início proposto. `app/colaboradores/views_fase.py:108`, `app/templates/colaboradores/partials/_fase_12x36.html:36`, `:40`, `:50`, `app/templates/colaboradores/partials/_calendario_fase.html:24`
-
-## FILA
-
-1. **Furos e mensagem do POST.** O POST ainda acrescenta a estimativa calculada antes da gravação. Ela pode divergir das células efetivamente regeneradas. A trilha também conserva os totais da prévia. Comportamento herdado da base. `app/escala/services/impacto_troca.py:39`, `app/colaboradores/services/vinculo.py:160`, `:369`, `:375`, `app/templates/colaboradores/partials/_salvar_vinculo.html:5`
-
-2. **Outras recusas e histórico.** O botão inicial existe durante o carregamento do parcial. A antecipação da recusa funciona após a resposta HTMX. A porta continua responsável pelos demais vetos, e a projeção anterior a D continua baseada no vínculo ativo. `app/templates/colaboradores/partials/painel_vinculo.html:157`, `:173`, `app/colaboradores/services/vinculo.py:92`, `:109`, `:151`, `app/colaboradores/views_fase.py:47`
-
-3. **Submit no drawer.** Permanece o alvo herdado da lista, `#row-{{ colab.pk }}`. O percurso completo em navegador pelas duas cascas está [nao verificado]. `app/templates/colaboradores/partials/painel_vinculo.html:138`
-
-4. **24x48.** Continua a divergência herdada entre o projetor, que usa módulo 2, e o cálculo do vínculo, que usa módulo 3. `app/escala/services/propositor.py:221`, `app/escala/models.py:1436`
-
-5. **Relógios restantes.** Juiz, executor, cópia de folgas e reconciliação ainda possuem leituras independentes. O calendário do editor de tipo conserva `date.today()`. `app/colaboradores/services/vinculo.py:88`, `:181`, `:213`, `app/colaboradores/services/pos_vinculo.py:62`, `app/escala/services/fase_na_tela.py:250`
-
-6. **Cadastro legado.** Âncora inválida, geradora vencida e cobertura inconsistentes continuam sendo casos de cadastro. Os contraexemplos estão representados nos testes. Estoque em produção [nao verificado]. `app/escala/models.py:1431`, `app/escala/alimentacao.py:283`, `app/colaboradores/tests/test_fase_12x36_tela.py:168`, `:223`
-
-A sexta pendência específica do laudo c9, referente à comparação com âncora ausente, desapareceu com a retirada da própria comparação. `app/escala/services/fase_na_tela.py:229`, `app/colaboradores/tests/test_fase_12x36_tela.py:807`
-
-## 1. Datas apresentadas e enviadas
-
-| Opção | `data_inicio` | `data_ancora` |
-|---|---|---|
-| Mudança | `desde_mudanca` | `ancora_derivada` |
-| Vínculo | `desde_vinculo` | `ancora_derivada` |
-| Declarada | `declarada` | `declarada` |
-
-A origem dos três pares está em `app/colaboradores/views_fase.py:93`.
-
-O resumo usa `data_inicio`. O script escreve essa mesma variável no formulário. A data do turno e o campo oculto usam igualmente `cal.ancora`. O motivo da opção declarada também foi corrigido para «data declarada». `app/colaboradores/views_fase.py:92`, `:108`, `app/templates/colaboradores/partials/_fase_12x36.html:19`, `:26`, `:54`
-
-O POST lê os dois campos diretamente, preservando seus significados. `app/colaboradores/services/vinculo.py:81`, `:85`
-
-## 2. Piso e Salvar
-
-**Um único juiz do piso.** GET e POST chamam `piso_do_inicio_do_vinculo` e `recusa_do_piso_do_vinculo`. A comparação é estritamente `<`, admitindo a igualdade. O corte vem da empresa. `app/colaboradores/services/vinculo.py:53`, `:72`, `:88`, `app/colaboradores/views_fase.py:106`, `app/ponto/janelas.py:78`
-
-A view injeta o dia civil local uma vez. O POST também usa `timezone.localdate()`. O parcial consome `recusa_piso` para retirar ou recolocar o botão pelo mesmo componente OOB. `app/colaboradores/views_fase.py:55`, `:106`, `app/colaboradores/services/vinculo.py:88`, `app/templates/colaboradores/partials/_salvar_vinculo.html:1`
-
-O selo diferencia corretamente a véspera e o dia do corte 15, inclusive com processo em UTC e data local ainda no dia anterior. `app/colaboradores/tests/test_fase_12x36_tela.py:556`, `:578`
-
-## 3. Remoções e selos existentes
-
-- O censo por `rg` encontrou `mesma_fase` somente na asserção que exige a ausência da chave. Não encontrei consumidor de produção remanescente da comparação. `app/colaboradores/tests/test_fase_12x36_tela.py:807`
-- `contra` continua necessário para determinar o início da vigência que cobre o dia errado. A retirada da chave de contexto é correta. `app/colaboradores/views_fase.py:69`, `:75`
-- As asserções sobre ausência de vínculo ativo e âncora não informada permanecem cobertas pelo O308, apesar da retirada dos testes específicos da comparação. `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:94`, `:99`, `:106`
-- **O207 íntegro.** Conserva as três opções, a declaração anterior à sugestão, o POST extraído do HTML, a recusa direta, a idempotência e a proteção do DNA exportado. `app/colaboradores/tests/test_o207_vinculo_inicio_declarado.py:130`, `:146`, `:192`, `:236`, `:271`, `:330`
-- **`_fase_ciclo.html` íntegro.** Consome o calendário compartilhado com `com_batidas=False`, sem receber `mostrar_alcance`. O teste exige que a legenda nova fique exclusivamente no vínculo. `app/templates/colaboradores/partials/_fase_ciclo.html:4`, `app/colaboradores/views_fase.py:145`, `app/colaboradores/tests/test_fase_12x36_tela.py:883`
-
-## 4. Selos da c10
-
-Os contraexemplos mantêm as precondições, o GET, o POST com os parâmetros conferidos na prévia e as asserções de releitura.
-
-| Caso | Asserção de antes e depois | Selo |
-|---|---|---|
-| c8 — vínculo com fim | Plantão sem cobertura passa a possuir vínculo gerador. | `app/colaboradores/tests/test_fase_12x36_tela.py:127` |
-| c8 — geradora vencida | Geradora substituída e `trabalha=None` convertido em `False`. | `app/colaboradores/tests/test_fase_12x36_tela.py:168` |
-| c9 — âncora de 1940 | Fase desconhecida passa a plantão calculável com a âncora declarada. | `app/colaboradores/tests/test_fase_12x36_tela.py:223` |
-| c9 — fechamento em D−1 | Em 22/10, antes de D=24/10, a célula ganha cobertura e passa de `False` a `True`. | `app/colaboradores/tests/test_fase_12x36_tela.py:263` |
-
-Os dois testes novos falham estaticamente contra a c9 pelas asserções dos textos propostos. Ambos também verificam a ausência das antigas promessas no HTML. `app/colaboradores/tests/test_fase_12x36_tela.py:241`, `:285`, `:32`
-
-Os testes ajustados conservam as verificações de datas, âncoras e projeções. A expectativa retirada corresponde à comparação abandonada pelo LAÇO. `app/colaboradores/tests/test_fase_12x36_tela.py:416`, `:633`, `:728`, `:793`
-
-O recorte registra **1.824 testes verdes** na candidata e **29 falhas em 120 testes** sem a cura da volta, incluindo os dois contraexemplos novos. `x_9_red.txt:1`, `:2`, `:5`, `:6` [nao verificado]
-
-A linha exata de cada falha RED e a execução individual dos mutantes estão [nao verificado]. A bateria posterior permanece pendente conforme o corte informado.
-
-## 5. Quem escreve e quem lê
-
-| Campo ou dado | Escritor | Leitor |
-|---|---|---|
-| `modo_inicio`, `data_declarada`, `dia`, `ancora`, `mes`, `ano` | Controles em `app/templates/colaboradores/partials/_fase_12x36.html:22`, `:33`, `:46` e `_calendario_fase.html:8` | `app/colaboradores/views_fase.py:56`, `:83`, `:96` |
-| `template_id`, `data_inicio`, `data_ancora`, `modo`, `confirm_txt` | `app/templates/colaboradores/partials/painel_vinculo.html:155`, `_fase_12x36.html:19`, `:54`, `_salvar_vinculo.html:4` | `app/colaboradores/services/vinculo.py:79`, `:163` |
-| `EscalaColaborador.data_inicio`, `data_ancora_colaborador`, `origem_ancora`, `tipo_escala`, `posto`, `ativa`, `data_fim` | `app/colaboradores/services/vinculo.py:293`, `:307`, `:656`, `:989`, `:999` | `app/colaboradores/views_fase.py:47`, `app/escala/services/fase_na_tela.py:161`, `app/escala/alimentacao.py:283`, `app/escala/models.py:1414` |
-| `Colaborador.empresa_id`, `Empresa.dia_inicio_competencia` | `app/colaboradores/views.py:563`, `:574`, `:1288`, `:1418` | `app/colaboradores/services/vinculo.py:67`, `app/ponto/janelas.py:59` |
-| `TipoEscala.tipo_ciclo`, horários, `folga_calendario_padrao` | `app/escala/services/cadastro_tipo.py:179`, `:194`, `:220`, `:309` | `app/colaboradores/views_fase.py:53`, `app/escala/services/propositor.py:218`, `app/colaboradores/services/vinculo.py:175` |
-| `EscalaColaborador.folga_calendario` | `app/colaboradores/services/vinculo.py:179`, `:477` | `app/colaboradores/views.py:243`, `app/escala/folgas.py:175` |
-| `FolgaCalendario.modo`, `celulas`, tamanhos | `app/escala/folgas.py:634`, `:643`, `:693` | `app/escala/folgas.py:43`, `app/colaboradores/views.py:309` |
-| `FolgaDia.data`, vínculo e `calendario_origem` | `app/escala/folgas.py:210`, `:374`, `:380` | `app/escala/alimentacao.py:97`, `app/escala/models.py:1421` |
-| `CelulaDia.data`, `colaborador_id`, `trabalha`, `escala_geradora`, `origem`, `dna` | `app/ponto/portas/celula.py:341`, `:347`, `:725`, `:1041` | `app/escala/alimentacao.py:77`, `:283`, `app/escala/models.py:1233` |
-| `trabalha_em_feriado` | `app/colaboradores/services/vinculo.py:316`, `:916` | `app/escala/models.py:1515`, `:1540` |
-| `Posto.municipio` e dados do feriado | `app/colaboradores/services/estrutura.py:67`, `:103`, `app/core/views_config.py:65`, `:83` | `app/core/feriados.py:57`, `:70`, `:124` |
-| Batidas usadas na projeção | `app/ponto/registro_batida.py:223` | `app/ponto/turnos.py:2992`, `app/escala/services/fase_na_tela.py:40` |
-| `cal`, três prévias, `casa_pct`, totais, `mes_anterior_ao_inicio` | `app/escala/services/fase_na_tela.py:205`, `:228`, `app/colaboradores/views_fase.py:102` | `app/templates/colaboradores/partials/_fase_12x36.html:6`, `:26`, `:36`, `:40`, `:50` |
-| `resumo_inicio`, `aviso_mes`, `recusa_piso`, `mostrar_alcance` | `app/colaboradores/views_fase.py:108` | `app/templates/colaboradores/partials/_fase_12x36.html:51`, `_calendario_fase.html:24`, `_salvar_vinculo.html:3` |
-
-Os demais escritores e consumidores externos à cópia estão [nao verificado].
-
-## 6. Equivalência com a base
-
-**Porta.** O diff da c10 conserva o executor, fechamento, regeneração e guardas. Em relação à main fornecida, as alterações da porta são a extração do piso e a adoção da data civil local. `app/colaboradores/services/vinculo.py:53`, `:88`, `:181`, `x_1_diff.patch:1`
-
-**Grade.** Para dados estáveis, a leitura em lote conserva a precedência da célula, a foto do mês e o juiz de feriado. A margem de 31 dias inclui qualquer folga externa que possa ser mais próxima que uma folga existente no próprio mês. `app/escala/services/fase_na_tela.py:177`, `app/escala/alimentacao.py:83`, `app/escala/models.py:1233`, `:1495`, `:1540`
-
-**Relógio.** Existe a mudança intencional na virada civil entre processo UTC e data local. Painel e ambos os caminhos de gravação da foto passam a usar o mês local. `app/colaboradores/views.py:248`, `:287`, `app/colaboradores/services/vinculo.py:181`, `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:249`
-
-Ensaio comparativo executado contra a main [nao verificado].
-
-## 7. Classes de reprovação
-
-- **Juiz duplicado e derivação paralela:** o piso e o predicado de feriado possuem fonte compartilhada. A comparação adicional saiu. `app/colaboradores/services/vinculo.py:72`, `app/escala/models.py:1515`, `app/escala/services/fase_na_tela.py:229`
-- **Escritor fora da porta:** a prévia apenas lê; a gravação continua pelo juiz e executor existentes. `app/colaboradores/views_fase.py:130`, `app/colaboradores/views.py:454`, `:465`
-- **Campo com dois significados:** D e âncora possuem campos próprios. A igualdade na opção declarada decorre do O207. `app/colaboradores/views_fase.py:93`, `app/colaboradores/tests/test_o207_vinculo_inicio_declarado.py:150`
-- **Leis de UI:** a recusa e o botão do parcial compartilham a fonte do juiz (L2/L4), o resumo vem do contexto (L7) e a confirmação permanece inline (L8). `app/colaboradores/views_fase.py:107`, `app/templates/colaboradores/partials/_salvar_vinculo.html:3`
-- **Selo sem mordida:** o RED fornecido comprova a existência de falhas. A mordida individual ainda depende da bateria posterior. `x_9_red.txt:2`
-
-**Limites do laudo.** O dado fornecido indica 360 pessoas em 12x36, 83 candidatas, 63 abaixo do piso e 20 restantes. `x_1_medidas.txt:3`, conforme citado no anexo x_6. Dano financeiro efetivo, incidência dos cenários em produção, latência e identidade Git independente do hash [nao verificado].
-
-Conferência estática em série, somente leitura. Nenhum arquivo alterado.
-
-## 17/12 21:46 · sessao b105ffe422cd · PORTA-DO-EXPORT-SEM-BECO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar o recorte Django e os mutantes | onde: app/relatorios/tests/test_selo_leitores_no_mesmo_numero.py:134
-
-**Causa confirmada.** A transação do B2 era aberta antes da relavra, provocando os oito vermelhos no `SimpleTestCase`. O comando também é responsável pela lavratura do carimbo. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:262`, `app/folha/porta_export.py:1261`.
-
-**Cura:** completei os dublês da transação e da relavra na costura comum dos oito testes. Todas as asserções foram preservadas. `app/relatorios/tests/test_selo_leitores_no_mesmo_numero.py:129`.
-
-### RED e mutante
-
-Executei os 12 testes do arquivo em memória, com o comando real e adaptadores mínimos para Django. [nao verificado]
-
-| Versão | Passaram | Falharam |
-|---|---:|---:|
-| Base c4 | 4 | 8 |
-| Cura c5 | 12 | 0 |
-| Mutante | 4 | 8 |
-
-Mutante aplicado em memória: retirar o dublê de `transaction.atomic`. Os oito vermelhos reapareceram pelo motivo do anexo x_1. `app/relatorios/tests/test_selo_leitores_no_mesmo_numero.py:134`.
-
-### Entrega
-
-- Execução Django antes e depois bloqueada por `ModuleNotFoundError: No module named 'django.core'`. `app/manage.py:11`.
-- `git diff --check` retornou RC 0. Diff de um único arquivo, sem commit, sobre `dee75eac2`. `app/relatorios/tests/test_selo_leitores_no_mesmo_numero.py:111`.
-
-Certificação RED-CERTO e recorte Django completo: [nao verificado].
-
-_4001 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4003 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
