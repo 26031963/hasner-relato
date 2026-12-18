@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 14:20** · publicado em **18/12/2026 14:20** (UTC-3)
+> Ultima resposta processada: **18/12/2026 14:21** · publicado em **18/12/2026 14:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 14:21 · sessao ee0ce5b30f8b · - · - · origem=Ronald (tmux)
+
+A sonda deve simular cada commit lógico com um savepoint dentro de um `atomic` físico revertido ao final. A fila sobrevivente deve ser desanexada antes da execução e drenada integralmente, inclusive `_AtoNaTransacao` e `_RegistroDaLavra`. A primeira sentinela exige `in_atomic_block=False` e referências fortes aos registros ainda na fila. O julgamento adiado também exige essa fronteira. `app/ponto/services/efeito_mensal.py:43-65,105-153`, `app/ponto/services/cartorio.py:2424-2437`.
+
+A contagem mensal deve observar o `UPDATE` dos campos financeiros e seu `rowcount`. A contagem diária observa o retorno positivo de `lavrar`, que efetivamente substitui as linhas. Escritas revertidas por savepoints devem sair do contador. `app/chamados/tests/test_o317_b1_lavra_unica.py:94-111`, `app/ponto/services/fechamento.py:1633-1664`, `app/ponto/services/dia_pago.py:379-396`.
+
+Para minutos, use os campos canônicos do mensal, convertendo horas e saldo do banco por 60. Os três campos `minutos_*` já estão na unidade pedida. `app/ponto/management/commands/aplicar_09_corte_b.py:71-79`, `app/ponto/models.py:418-453`.
+
+Desabilitar a conferência da fotografia ainda preservaria mudanças da candidata no despacho tardio e na baixa do pedido. A igualdade com a main exigiria a main real ou permaneceria [nao verificado]. `app/ponto/portas/celula.py:1545-1553`, `app/chamados/reconciliador.py:1652-1663`.
+
+A execução, o impacto financeiro e o custo atual permanecem [nao verificado].
 
 ## 18/12 14:20 · sessao 7a5d352f0aaf · - · - · origem=Ronald (tmux)
 
@@ -1187,22 +1199,4 @@ def rodar(me
 
 [truncado em 20000 de 39968 caracteres]
 
-## 18/12 13:46 · sessao 44b23ef5f640 · - · - · origem=Ronald (tmux)
-
-**B1: três divergências procedentes, duas com alcance financeiro pela porta de produção.**
-
-- **Releitura v3:** main recalculava a pausa interna; c71 pula quando `intra_devida=0` (x_3, `app/ponto/calculador/periodo.py:747-763`). O caso `14:40–23:00`, E08/S10:30/E11/S13:30, dá 330 trabalhados no v2 e 300 na releitura antiga, com indenização zero (`app/ponto/tests/test_intervalo_pre_assinalado.py:744-758`, `app/ponto/calculador/periodo.py:307-358`). Censo estático encontra `reler` somente na bateria, enquanto a lavra do oráculo usa `rubricas_por_dia` (`app/ponto/services/fechamento.py:1513-1517`). Sem alcance financeiro da releitura demonstrado, saldo para O280/O287 (`app/docs/BACKLOG.md:1762,1770`), conforme `CLAUDE.md:161-174`.
-- **Pontualidade:** c71 introduziu retorno diário zero antes do julgamento do período (`app/ponto/motor_calculo_v2.py:2412-2416`). A Zona 5 fornece os marcos específicos de cada par (`app/ponto/motor_calculo_v2.py:3518-3573`). Se o teto L-093 permitir desconto, a candidata paga a mais por desconto omitido (`app/ponto/motor_calculo_v2.py:1320-1342`, `app/ponto/services/fechamento.py:1268-1269`). Bloqueia. O alcance preciso do contraexemplo abaixo pela ata real [nao verificado].
-- **Mínimo nominal:** main consultava `pausas_do_dia(date.today())` e somava somente quando havia duas pausas (x_3, lado removido). C71 soma as nominais (`app/ponto/juiz_batida.py:154-161`, `app/ponto/motor_calculo_v2.py:939-943,2123-2145`). O override não herda a segunda pausa (`app/escala/models.py:290-317`). Cadastro real passa pelo `save/full_clean` (`app/escala/models.py:920-934`). Pode indenizar a mais, ou reduzir HE pelo limite acrescido (`app/ponto/motor_calculo_v2.py:1975-2013`). Bloqueia, impacto real [nao verificado].
-
-**REDs**
-
-- V3, reproduzir o caso c69 e chamar `reler`, exigindo 300 trabalhados, 30 desconto e I0. Mutante recoloca a guarda de `intra_devida` no dia L-084 (`app/ponto/calculador/periodo.py:747-763`).
-- Partido, cadastro 08–12 +14–18, previsto 480, janela desligada. E03/S04/E09/S10/E14:30/S16/E20/S21:20. Bordas L-084, trabalho 290, Zona 5 main compara E09 e E14:30 com os marcos P1/P2, atraso bruto 90 e antecipada 240. Teto 190, rateio esperado atraso 51,82 e antecipada 138,18. Mutante reinstala guarda diária. Provar cadastro, ata e batidas pela porta real antes de afirmar o RED (`app/escala/utils.py:217-252,633-689`, `app/ponto/motor_calculo_v2.py:3518-3573,1320-1342`).
-- Comercial, cadastro 14–23, pausas escalares 16–16:30 e 19–20, override para weekday do relógio de execução com pausa 16–17. E06/S13, previsto ≥420. Main I60 por piso e campo nominal de 30; candidata I90. HE0 em ambos. Mutante soma nominal no leitor sem data. Restaurar a semântica antiga de consulta sem data em `app/ponto/juiz_batida.py::intervalo_cadastrado`, preservando consulta diária explícita (`app/ponto/juiz_batida.py:136-161`, `app/ponto/motor_calculo_v2.py:2130-2145`). Execução [nao verificado].
-
-**HE de 90 minutos:** decidida por x_6 item 2. O trecho de 30 minutos alcançado sai dos 480 da janela, previsto 360, HE50 de 90 e pendência de 60 (`app/ponto/tests/test_intervalo_pre_assinalado.py:780-791`). X_5 só exclui a pausa cadastrada em L-084, que exige ambas as pontas acima de 180 (`app/docs/LEIS.md:118`). O cadastro escalar já recusa pausa fora do turno (`app/escala/models.py:625-670`). HPD valida presença e piso, mas não geometria das pontas (`app/escala/models.py:594-623,676-703,762-770`). MENOS-E-MAIS manda trava na origem e aviso (`CLAUDE.md:175-180`), e x_6 manda lista do admin sem mecanismo novo.
-
-Nenhuma pergunta de lei.
-
-_4257 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4258 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
