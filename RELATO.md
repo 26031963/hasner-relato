@@ -10392,6 +10392,10 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 16:33 colhido PETREA-CODEX-1212-0945 volta_w9/r.rc (16:31 rc=1): SEM VEREDITO, os dois selos cortados pelo teto (420 s e 300 s), nenhuma asserção vermelha lida; volta_w10 roda os dois ate o fim com teto 2400 so na medida.
 - 16:34 colhido INTERVALO-PRE-ASSINALADO-CONTRATO roteiro_medida/r.rc (16:33 rc=0): falta medir colabs e minutos das seis classes; sonda_classes (main, so leitura, uma passada, ensaio com 15 pessoas antes) entra na sombra depois da O317.
 - 16:36 colhido INTERVALO-PRE-ASSINALADO-CONTRATO contrato_juiz/r.rc (16:35 rc=0): contrato novo com a decisao em periodos_do_dia, 23 casos, 4 fatias, sitios do motor 8 -> 7 -> 3 -> 1 -> 0, 0 pergunta de lei; amostra conferida (F7c, trava de 360 min, avais 2611 e 0115). Falta o alcance da fatia 1, que entra na sonda_classes.
+- 16:37 colhido ORFAS-VOLTOU recorte_f2/r.rc (16:36 rc=0): controle 25 OK, RED e 5 mutantes mordidos em 6f9362074.
+- 16:37 DESPACHO ORFAS-VOLTOU: volta_f2, e com ela verde verif_f2 -> Codex | inteira_f2 -> pista.
+- 16:37 colhido INTERVALO-PRE-ASSINALADO-CONTRATO decide_sondas/r.rc (16:37 rc=0): SOMBRA-O317-PASSA item 2 respondido pelo Codex, nem a c71 nem a c73 voltam a fila; so a sonda_classes roda, depois da O317.
+- 16:37 ORFAS-VOLTOU f2 e mao dupla (bin/mao_unica.py, 4 caminhos): verif_f2 vale como verificacao final, sem opus final (CODEX-ASSUME-0312-1205).
 - 15:50: RETOMA-VAGA e COLHE-AUTO (avais do Ronald, 18/12): colhido tudo, vagas cheias pela ORDEM VIVA. PUXADA MOTOR-LE-O-TURNO -> vaga (construtor_n1d, bloqueio 1 do verif_n1c); PUXADA DIA-DA-BATIDA-JUIZ-UNICO -> vaga (construtor_div_f5, sitios 20, 22 e 23; o 25 espera a O317, mesmo arquivo); PUXADA BO-ROTULO-TERCEIRO-VOCABULARIO -> vaga (construtor_f4e, cinco testes que fixavam o link antigo). A 4a vaga e da ORFAS-VOLTOU fatia 2, travada por: logs/ORFAS-VOLTOU/sonda_falso_negativo/r.rc.
 - 15:50: DIA-DA-BATIDA-JUIZ-UNICO: F1 a F4 numa arvore so, bae84ff47; recorte com controle e 9 mutantes rodando (recorte_f1234). colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_div_f3/r.rc (15:30 rc=0); colhido DIA-DA-BATIDA-JUIZ-UNICO leitura_r5/r.rc (15:31 rc=0); colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_div_f4/r.rc (15:32 rc=0).
 - 15:50: UI-SETAS-CLASSE: s12 vermelha por selos de registro, curados em c84d35944; a s12b caiu por pasta staticfiles vazia na copia (infra), pasta retirada e cadeia relancada. colhido UI-SETAS-CLASSE volta_s12/r.rc (15:29 rc=1); colhido UI-SETAS-CLASSE verif_s12/r.rc (15:29 rc=3); colhido UI-SETAS-CLASSE inteira_s12/r.rc (15:29 rc=3).
@@ -13209,6 +13213,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 16:37:21 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7e5a5c5cbd (512 car., na trilha privada)
 
 **18/12 15:57:45 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1cdc9d153a (1043 car., na trilha privada)
 
