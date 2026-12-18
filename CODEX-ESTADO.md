@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 17:29** · publicado em **18/12/2026 17:29** (UTC-3)
+> Ultima resposta processada: **18/12/2026 17:31** · publicado em **18/12/2026 17:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 17:31 · sessao 6a12f2103616 · ESTOQUE-PARADO-1812-1700 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: acertar o contrato da trava e seus REDs | onde: app/escala/tests/test_jm_derivado.py:77
+
+### A. Conferência
+
+- **REMEDE e ACORDA:** encerramento da primeira confirmado. A segunda teve a c4 reprovada, mas pousou em `4f68724a8`. x_2 corrige a premissa de x_1. `app/docs/RELATO.md:817,1032,1332`. Estado atual do cron e PROXIMOs [nao verificado].
+- **EV:** os 36 de 242 tipos e 41 colaboradores conferem com o registro histórico, medição original [nao verificado]. PAR encerrada. `app/docs/RELATO.md:4767`, `app/docs/BACKLOG.md:2165`.
+- **CUSTO:** aberto corretamente. `_filho_vivo` existe e impede o disparo. O efeito registrado às 13:13 pertence à ACORDA. `bin/disjuntor.py:589,692`, `app/docs/RELATO.md:8926,8976,8986`. Zero ocorrências em 885 agentes [nao verificado].
+- **PREVISTO:** a guarda e o escritor necessários já existem, sustentando a independência técnica da INTERVALO. `app/ponto/services/fechamento.py:994,1106,1932,2019`. Para O317, existe cruzamento de arquivos. `app/ponto/portas/celula.py:118,617`. Os 697/653/602 pares, deltas zero e estado das cópias [nao verificado]. Nenhum desses números prova sozinho o encerramento da O317.
+- **LIMPEZA:** 886 cópias, 490 antigas e execução do inventário seco [nao verificado]. O inventário anterior e suas guardas estão registrados. `app/docs/RELATO.md:4802,4808,5171`.
+
+### B. Escopo literal
+
+**Bloqueio no item 2.** O RED (a) exige impedir a gravação divergente sem confirmação. O RED (d) preserva um teste que chama diretamente `salvar_tipo`, com divergência e sem confirmação. É preciso explicitar como ambos coexistem na porta proposta. `app/escala/tests/test_jm_derivado.py:77-85`, `app/escala/services/cadastro_tipo.py:143,309`.
+
+O destino escolhido existe, mas precisa receber o item na fila efetiva. `app/docs/BACKLOG.md:2950,9`. Os demais itens cabem no corte, inclusive inventário sem ato e transferência do saldo ao orquestrador. `app/docs/BACKLOG.md:2965,2967`.
+
+### C. Leis vivas
+
+- A confirmação permite conciliar MENOS-E-MAIS com a condição de cadastrar o noturno contínuo. Deve preservar as validações existentes. `CLAUDE.md:175-177`, `app/docs/PROMPTS.md:166`, `app/escala/services/cadastro_tipo.py:146-171`.
+- O aviso precisa ser verdadeiro nos dois sentidos da divergência. L-091 está parcialmente implementada e o motor ainda escolhe pelo rótulo em outros ramos. `app/docs/LEIS.md:187`, `app/ponto/motor_calculo_v2.py:3961,3994`.
+- A série por arquivos comuns e a exigência do primeiro efeito real continuam vigentes. `app/docs/PISTA.md:48-52`, `.claude/skills/raias-e-pouso/SKILL.md:68-72`.
+
+### D. PRONTO
+
+Verificável documentalmente pela linha RAIAS, destino no BACKLOG, lista elegível no RELATO e reapontamento da PREVISTO. Para a futura trava, exigir RED de criação e edição sem confirmação, confirmação com gravação e controle sem divergência. `app/docs/BACKLOG.md:9,1533,2950,2967`, `CLAUDE.md:23-24`. Execução desses testes e registros finais [nao verificado].
+
+**perguntas de lei: 0** — o bloqueio é de contrato técnico, solucionável pela lei escrita. `CLAUDE.md:195-203`.
 
 ## 18/12 17:29 · sessao c204e3fe4010 · AUDITA-REGISTROS · leitura · origem=Code
 
@@ -1237,41 +1267,4 @@ A célula chamado × juiz já está verde mediante a CADEIA p4. `app/core/contra
 
 **Portões:** a regra literal do gerador é de setembro. O dinheiro atualmente segue a competência guardada, o ESPELHO-ONLINE e a zona inviolável do motor. O smoke depende do caminho de front realmente alterado. Nova obra exige as três perguntas da ENTRADA-DE-OBRA. `bin/gerar_backlog.py:29–61`; `.claude/skills/dinheiro-e-exportacao/SKILL.md:20–37`; `.claude/skills/front-ui/SKILL.md:15–17`; `CLAUDE.md:189–191,233–239`.
 
-## 18/12 17:17 · sessao 4a60d8313ead · - · - · origem=Ronald (tmux)
-
-| BACKLOG linha | obra | balde | prova | dinheiro | passo-depois |
-|---|---|---|---|---|---|
-| 2444 | ROTA-D-POR-TAMANHO | DIVIDA | bin/suite.sh:518-538 usa os últimos cinco recibos indistintamente. | não | não |
-| 2446 | SONDA-ESPURIAS-RAMO2 | SEM PROVA | BACKLOG.md:2446. Falta resultado comparativo dos 14 na sombra. Ensaio com rollback basta [não verificado]. | — | não |
-| 2447 | CUSTO-DE-COORDENACAO | DIVIDA | Merge ba5074c67 prova avanço. F4 ainda pendente em app/pautas/tests/test_contract_vocabulario.py:18-35, que varre os diários de máquina. | não | sim |
-| 2448 | CUSTO-DE-COORDENACAO-F5 | ABSORVIDA | CUSTO-DE-COORDENACAO, BACKLOG.md:2447-2448. | — | não |
-| 2454 | MAIS-CODEX-CUMPRE | ABSORVIDA | AGENTE-NO-MODELO-V5, BACKLOG.md:2322, e CODEX-FAZ-TUDO-WRAPPER-2, BACKLOG.md:2045. | — | não |
-| 2455 | VIGIA-LISTA-ESPACO | DIVIDA | bin/retencao_disco.py:324-335,533 apenas mede tmp_code. | não | não |
-| 2456 | E4C-F5-DUBLE | FEITA | app/chamados/tests/test_pergunta_viva.py:5 e test_e4c_f5_duble_conforme.py:50-64. | — | não |
-| 2457 | E4D-F5-CORRIDAS-REGISTRADAS | ABSORVIDA | E4D-PROJECAO-UM-ESCRITOR, BACKLOG.md:2414,2457. | — | não |
-| 2458 | E4D-F5-ANCORA-FORA-CONTADA | ABSORVIDA | E4D-PROJECAO-UM-ESCRITOR, BACKLOG.md:2414,2458. | — | não |
-| 2459 | E4D-F5-H4-CARIMBO-FORA-DA-TRAVA | ABSORVIDA | E4D-PROJECAO-UM-ESCRITOR, BACKLOG.md:2414,2459. | — | não |
-| 2460 | E4D-F5-ITEM-93-AUSENCIA-REJEITADA | ABSORVIDA | E4D-PROJECAO-UM-ESCRITOR, BACKLOG.md:2414,2460. | — | não |
-| 2461 | FALTA-APROVADA-MOVE-O-TXT-ENTREGUE | SEM PROVA | BACKLOG.md:2461. Comparar lavratura real e savepoint dos 19. Precisa ensaio em sombra com rollback [não verificado]. | — | não |
-| 2462 | F5-H4-CAMINHO-PELA-TELA | DIVIDA | app/chamados/tests/test_e4c_f5_h4_resposta_apos_absorcao.py:564-588 termina antes do POST subsequente do colaborador. | não | não |
-| 2463 | E4C-F5-CONTADOR-TEXTO | FEITA | app/chamados/services/vigia_texto_resposta.py:19-25 e bin/fio_estado.py:192-194. | — | não |
-| 2465 | E4C-F5-FILA-OPUS | FEITA | app/chamados/services/pergunta_no_app.py:109-114, chamados/models.py:4449-4455, fio.py:249-252; iterator em vigia_texto_resposta.py:21; selo de nomes em test_e4c_f5_selo_chamada.py:70-124; universo removido em test_e4c_f5_contador_texto.py:68-71. Casefold [não verificado]. | — | não |
-| 2466 | E4C-F5-FILA-OPUS-B0935-SELO | DIVIDA | app/chamados/tests/test_e4c_f5_selo_par_ato_coluna.py:327-330 aceita chamada com pk__in independentemente da operação, e 392-405 segue apenas um salto. | não | não |
-| 2467 | E4C-F5-FILA-OPUS-B0935-CATRACA | FEITA | app/chamados/tests/test_e4c_f5_selo_par_ato_coluna.py:126-140,823-842 cobre kwargs, append e extend. | — | não |
-| 2468 | E4C-F5-FILA-OPUS-B0935-RELOGIO | FEITA | app/chamados/models.py:4849,5229-5261 garante a ordem temporal do ato compensador, inclusive com relógio anterior ao instante da fixture. | — | não |
-| 2469 | E4C-F5-FILA-OPUS-B0935-COMENTARIO | DIVIDA | app/chamados/juizes.py:1617,1791 mantém comentários Transitório B/C. | não | não |
-| 2470 | BUG-PAR-103-MUTANTES-MAIN | DIVIDA | app/chamados/tests/test_bug_par_103.py:64-76,101-120; a lista é recomposta pelo contador em chamados/management/commands/bug_par_103.py:86,143-151. | não | não |
-| 2471 | T43-ORDEM-DE-QUERIES | DIVIDA | app/chamados/tests/test_e2_tarefa_do_dia.py:921-945 compara capturas sem aquecimento. Execução atual [não verificado]. | não | não |
-| 2472 | CRON-HOST-FORA-DO-CRONS-PY | FEITA | app/config/crons.py:345 registra o cron de acorda_code.sh. Crontab efetivo [não verificado]. | — | não |
-| 2473 | LOTE-MOTIVO-DO-SUCESSO | DIVIDA | app/chamados/services/validacao.py:1215-1224 reutiliza mensagem de sucesso no ramo recusado. | não | não |
-| 2474 | E4B-C12-BASE-ASSINATURA | DIVIDA | app/chamados/tests/e4b_c12_base.json:14, e4b_c12_verificar.py:178-199, test_e4b_c12_orm.py:114. Assinatura congelada sem hoje. | não | não |
-| 2475 | INVALIDAR-PREVISTO-ALCANCA-EXPORTADA | DIVIDA | app/escala/signals.py:145-146, ponto/services/fechamento.py:2019-2025 e folha/export.py:1218-1224. | sim | não |
-| 2476 | CODEX-MODELO-NO-WRAPPER | DIVIDA | bin/codex_pergunta.sh:1075-1078,1088-1089 executa sem modelo explícito e trilha em 796-815 não registra modelo. | não | não |
-| 2477 | B3-NAO-CONTOU-A-REPROVACAO-DA-F5 | DIVIDA | bin/disjuntor.py:753-764,1460-1468 mantém chave literal. B3-POR-DELTA foi encerrada sem pouso, BACKLOG.md:1536. | não | não |
-| 2478 | POSTMORTEM-POR-OBRA-SUMIU | SEM PROVA | .claude/skills/cura-e-selos/SKILL.md:58 exige linha. Cruzar série de pousos e postmortems por leitura basta [não verificado]. | — | não |
-
-Contagem 28 obras, 6 feitas, 6 absorvidas, 13 dívidas (1 dinheiro), 0 mortas, 3 sem prova.
-
-ESCADA não constitui dívida da CUSTO, pois sua permanência consta de bin/disjuntor.py:30-34 e o aval posterior reforça a decisão em BACKLOG.md:3367. O saldo da CUSTO decorre da F4.
-
-_4395 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4396 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
