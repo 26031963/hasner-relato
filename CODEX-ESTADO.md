@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 15:36** · publicado em **18/12/2026 15:37** (UTC-3)
+> Ultima resposta processada: **18/12/2026 15:55** · publicado em **18/12/2026 15:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 15:55 · sessao 1b4085ecd3d6 · BO-ROTULO-TERCEIRO-VOCABULARIO · construtor · origem=Code
+
+Cura entregue nos três arquivos de teste, com o relato completo em [r.md](./r.md).
+
+- As negativas do DP verificam a rota inteira.
+- O editor e a col476 exigem os cinco parâmetros por igualdade exata, independentemente da ordem.
+
+Os três mutantes estão documentados em `r.md:28-83` e passaram pela checagem de aplicabilidade com `git apply --check`.
+
+A view já consome `ec` e `posto` (`app/escala/views_plano_folgas.py:44-57`).
+
+**Certificação dos cinco verdes e morte dos mutantes:** [nao verificado]. Django não foi executado.
 
 ## 18/12 15:36 · sessao aeba72bdb707 · ORFAS-VOLTOU · censo · origem=Code
 
@@ -1805,52 +1818,4 @@ perguntas de lei: 0
 
 As divergências identificadas são de medição e aplicação de leis existentes. `CLAUDE.md:193`.
 
-## 18/12 14:48 · sessao 9b072a2f9caa · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão rodar selo e RED-CERTO, conferir demais selos | onde: bin/tests/test_suite_impacto.py:1021
-
-## Entrega
-
-- A raiz falsa recebe o `registro_job.py` real, com acesso às dependências da cópia julgada. (`bin/tests/test_volta_intermediaria_rc.sh:14-22`)
-- O registro é direcionado para a pasta temporária, com conferência do destino antes das chamadas. (`bin/tests/test_volta_intermediaria_rc.sh:31-35`)
-- A nova asserção exige os 40 registros terminados no destino temporário. (`bin/tests/test_volta_intermediaria_rc.sh:170-186`)
-- Preservados os RCs, a igualdade exata do diagnóstico e os mutantes existentes. (`bin/tests/test_volta_intermediaria_rc.sh:84-169`)
-
-## RED-CERTO
-
-Mutantes propostos para certificação pela sessão.
-
-| Mutante | Falha esperada |
-|---|---|
-| Substituir a abertura do registro por `if _JOB_ID=''; then` (`bin/volta_intermediaria.sh:31`) | Registros ausentes |
-| Retirar o desvio de `REGISTRO_JOB_RAIZ` (`bin/tests/test_volta_intermediaria_rc.sh:14`) | Guarda recusa antes da escrita |
-| Substituir o trap de fechamento por `:` (`bin/volta_intermediaria.sh:33`) | Registros sem estado terminado |
-
-Execução dos mutantes [nao verificado].
-
-## Censo dos demais selos
-
-| Selo | Cópia da porta | Julgamento |
-|---|---|---|
-| `bin/tests/test_suite_impacto.py` | 112-115, 1044, 1075 | 1021, igualdade integral do stderr |
-| `bin/tests/test_suite_motivo.sh` | 54 | 112, stderr |
-| `bin/tests/test_suite_rota_pista.sh` | 41 | 351, stderr |
-| `bin/tests/test_rm_com_guarda.sh` | 114 | 186, stderr |
-| `bin/tests/test_suite_impacto_host_mundo.sh` | 170 | 354-355, saída combinada |
-| `bin/tests/test_suite_pista_c16.sh` | 319 | 180, 200, saída combinada |
-| `bin/tests/test_acorda.sh` | 359 | 424, 476, saída combinada e linha exata |
-| `bin/tests/test_suite_pouso_na_pista.sh` | 1009 | 357, 635, trecho exato do stdout |
-
-O caso de `test_suite_impacto.py:1021` apresenta a mesma vulnerabilidade à mensagem adicional do registro. Resultado em execução [nao verificado].
-
-Há também cópias destinadas à extração de funções ou importação de código em `test_sombra_captura_teste.sh:15`, `test_sombra_bloco_falhou_rc.sh:15`, `test_pista_certifica.sh:66` e `test_rc_sem_colher.sh:90-91`.
-
-## Conferência
-
-- `bash -n`, compilação em memória dos blocos Python e `git diff --check` passaram. (`bin/tests/test_volta_intermediaria_rc.sh:1-188`)
-- `/tmp` retornou sistema de arquivos somente leitura. Execução do selo e isolamento efetivo [nao verificado].
-- A varredura final encontrou somente `app/.git` e `bin/.git`. O único arquivo modificado é `bin/tests/test_volta_intermediaria_rc.sh`.
-
-LEI-AKITA: origem=volta intermediaria, testemunha=registro do job, RED=bin/tests/test_volta_intermediaria_rc.sh, quem-mais-le=ninguem na fatia a, juizes novos=0, padrao=n/a (instrumento).
-
-_4311 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4312 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
