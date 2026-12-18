@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 03:17** · publicado em **18/12/2026 03:19** (UTC-3)
+> Ultima resposta processada: **18/12/2026 03:24** · publicado em **18/12/2026 03:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 03:24 · sessao ff313803f631 · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
+
+## DESLIGADO-PORTA-DO-CHAMADO — k13
+
+**Decisões 1 e 2 implementadas.** A cura produtiva da k12 foi preservada (`app/chamados/services/disputa_emissao.py:332,1219,1417`).
+
+- O dublê lê `VIA_DESLIGAMENTO` por AST diretamente do modelo real, respeitando Single Source of Truth (`app/chamados/tests/test_cef_c1_sem_banco.py:55,153`).
+- O RED do complemento preserva o chamado legado durante a montagem da fixture, evitando a emissão antecipada pelo cartório. Exige a identidade viva, a terminal e a tentativa de abertura da saída recusada (`app/chamados/tests/test_desligado_porta_do_chamado.py:541,555,566`).
+
+## Verificação local
+
+- CEF C1: **11/11 verdes**, após reproduzir os quatro erros (`app/chamados/tests/test_cef_c1_sem_banco.py:188`).
+- Total dos cinco módulos sem banco executados: **55 testes verdes**. [nao verificado]
+- As 25 labels da obra e o RED integrado permanecem [nao verificado], diante da proibição expressa de banco e Docker.
+
+## Mutantes
+
+O ensaio em memória dos corpos reais devolveu `None` na candidata e `REPASSE_RECUSADO` nas três retiradas independentes (`app/chamados/services/disputa_emissao.py:912,967,1219`).
+
+- `k12_sem_registro_dedup_repasse`
+- `k12_sem_vivas_no_complemento`
+- `k12_sem_vivas_condicao_retorno_filtrado`
+
+Certificação integrada pelo Code [nao verificado].
+
+## Commit proposto [nao verificado]
+
+O brief proíbe executar `git commit`. Mensagem única para o Code: [nao verificado]
+
+```text
+test(chamados): corrigir fixtures da porta do desligado
+
+LEI-AKITA: padrao=Single Source of Truth
+OBRA: DESLIGADO-PORTA-DO-CHAMADO
+```
 
 ## 18/12 03:17 · sessao aab8c9c1f27f · MOTOR-LE-O-TURNO · construtor · origem=Code
 
@@ -1501,299 +1537,4 @@ LEI-AKITA: origem=_atualizar_retrato_he, testemunha=test_medicao_preserva_retrat
 
 Padrão registrado em `app/docs/GLOSSARIO.md:12`.
 
-## 18/12 02:18 · sessao 3be8cb286407 · MOTOR-LE-O-TURNO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 5 | proximo: decidir e selar a migracao inversa D+1 -> D no O95 | onde: app/ponto/turnos.py:1163
-
-## BLOQUEIO
-
-### B1 — A retenção da data provisória foi curada, mas o alcance da mudança excede o previsto no x_2
-
-Há um contraexemplo adicional, derivado estaticamente.
-
-- Cadastro D: 21:30–05:42, teto de 732 minutos.
-- Cadastro D+1: 04:00–04:30, teto de 270 minutos.
-- Batidas em D+1: E 00:00, S 00:30 (`Xi`), E 04:00, S 09:30 (`Xi`).
-- Fato posterior: E às 12:00 de D+2.
-
-A derivação é a seguinte.
-
-1. O laço atribui provisoriamente o primeiro turno a D. O segundo recebe D+1 porque o primeiro ocupa D em aberto. `app/ponto/turnos.py:301`, `:1278`, `:1423`.
-2. O68b não recolhe o segundo turno, pois ele contém duas batidas. `app/ponto/turnos.py:974`, `:1052`.
-3. O95 fecha o primeiro turno em D. Sua saída efetiva cai em D+1, liberando a guarda de ocupação da véspera. `app/ponto/turnos.py:1168`, `:1278`.
-4. O95 julga o segundo turno sobre a lista já modificada. A saída às 09:30 cabe no envelope da véspera, que termina às 09:42. O segundo turno passa de D+1 para D. `app/ponto/turnos.py:225`, `:302`, `:1149`, `:1163`.
-
-| Segundo turno, 330 minutos | T6 | T7 |
-|---|---|---|
-| Dia atribuído | D+1 | D |
-| Teto | 270 min | 732 min |
-| C9 | Presente | Ausente |
-| `cross_meianoite` | False | True |
-
-Derivação pelo código da candidata e pelo inverso do delta x_1. `app/ponto/turnos.py:177-189`, `:312-324`, `:1163-1168`. Execução [nao verificado].
-
-A migração inversa decorre do próprio juiz existente. O custo declarado no x_2 contempla D → D+1. Esta sequência acrescenta D+1 → D e elimina um aviso C9. Bloqueio a certificação desse alcance até decisão sobre o comportamento e RED correspondente. `app/ponto/turnos.py:1149-1168`, `:1278-1281`.
-
-## 1. B1 original — Curado
-
-- O68b passa a saída efetiva `_sai` ao `_mk`. O95 faz o mesmo com `_last`. Ambos recebem a resposta de `_data_do_turno`. `app/ponto/turnos.py:1075`, `:1163`, `:319`.
-- A consulta à véspera exclui por identidade somente o turno em julgamento. Os demais permanecem sujeitos à guarda, considerando seu estado naquele momento. `app/ponto/turnos.py:1277-1281`.
-- `do_dia`, limite subsidiário e recusa pela absorção consultam os marcos de `fechado.data_turno`. `app/ponto/turnos.py:1076-1080`, `:1164-1166`.
-- Os dois pós-passes publicam o objeto reconstruído integralmente. Não identifiquei outro fecho nesses caminhos que conserve a data pelo antigo `_replace`. `app/ponto/turnos.py:1083`, `:1168`.
-
-A elegibilidade posicional da L-115 ainda consulta `t.data_turno` antes do fecho. Trata-se da seleção da candidata, anterior à atribuição definitiva. `app/ponto/turnos.py:982-1007`.
-
-## 2. RED exigidos pelo x_2
-
-Os seis casos estão presentes nos testes de O95 e O68b. `app/ponto/tests/test_teto_vira_aviso.py:100-144`.
-
-| Saída | Dia esperado | Teto | Aviso |
-|---|---|---:|---|
-| 13:00 | D+1 | 360 min | 780 min |
-| 11:00 | D+1 | 360 min | 660 min |
-| 09:30 | D | 732 min | Ausente |
-
-As expectativas são coerentes com a L-085 e com a fronteira da O195, anteriormente selada. O envelope termina às 09:42. `app/docs/LEIS.md:119`, `app/ponto/tests/test_o195_dia_do_turno_por_envelope.py:65-75`.
-
-Pelo inverso do x_1, a t6 conservaria D nos quatro casos de 11h e 13h, atingindo as asserções de dia e `cross_meianoite`. Os controles de 09h30 conservariam D. `app/ponto/tests/test_teto_vira_aviso.py:115`, `:140`, `app/ponto/turnos.py:302-307`.
-
-**RED sem erro de importação ou fixture no ambiente Django:** [nao verificado]. O resultado isolado relatado no x_4 carece dos arquivos de execução na cópia. O x_9 contém erros de carregamento e não certifica essa execução.
-
-## 3. Mutantes t7
-
-| Mutante | Conferência estática |
-|---|---|
-| **a** | Restaura a retenção provisória da t6 nos dois pós-passes. Os testes das linhas 100 e 121 atingem essa diferença. | [nao verificado]
-| **b** | Suprime exclusivamente a exceção L-084. O caso negativo exige par fechado sem aviso. `app/ponto/tests/test_col129_par_separado_pelo_teto.py:56` |
-| **c** | Suprime exclusivamente a recusa registrada pela absorção. `app/ponto/tests/test_col129_par_separado_pelo_teto.py:98` |
-| **d** | Os casos de 15h alcançam os pós-passes e excedem o subsidiário de 14h. Os de 12h são controles positivos. `app/ponto/tests/test_teto_vira_aviso.py:156-191` |
-| **e** | A igualdade de 732 minutos diferencia `<=` de `<`. O controle de 733 minutos exige aviso. `app/ponto/tests/test_teto_vira_aviso.py:193-199` |
-| **f** | A repetição `[turno, turno]` exige uma única publicação. `app/ponto/tests/test_teto_vira_aviso.py:201-206` |
-
-O mutante **a** restaura o comportamento histórico da t6. Os demais introduzem perturbações isoladas das respectivas proteções. Em particular, **e** e **f** alteram fronteira e deduplicação já protegidas pelo comportamento vigente. `app/ponto/turnos.py:180`, `:207`, `:1080`, `:1166`.
-
-As lacunas estáticas de B4 estão preenchidas. Morte individual dos mutantes [nao verificado].
-
-## 4. Sete patches rebaseados
-
-Os sete patches abaixo passaram individualmente em `git apply --check`, pela entrada padrão, sobre a cópia recebida. Nenhum arquivo foi alterado. Identidade independente do HEAD Git [nao verificado].
-
-Conservo os sete. Há sobreposição de cobertura, especialmente entre os dois mutantes de supressão do envelope O95 e os de retorno do veto diário. A morte de um mutante composto em outro sítio não certificaria a guarda isolada. `app/ponto/turnos.py:1080`, `:1166`, `:1429`.
-
-**t2_m03_teto_di_rio_volta_a_cortar_no_**
-
-Necessário para isolar o retorno do veto diário no O95. `app/ponto/tests/test_teto_vira_aviso.py:100`, `:256`.
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1163,7 +1163,7 @@
-         fechado = _mk(cur, _last, vespera(cur, turnos_atuais=out, excluir=t), cont_max_s)
-         marcos = (marcos_por_dia or {}).get(fechado.data_turno)
-         teto_s, do_dia = _teto_da_jornada(marcos, cont_max_s)
--        if _excede_envelope_de_fecho(dur_s) or (not do_dia and dur_s > teto_s):
-+        if _excede_envelope_de_fecho(dur_s) or dur_s > teto_s:
-             continue
-         out[i] = fechado
-     return out
-```
-
-**t4_m3_fecho_o68b_acima_das_26_h**
-
-Necessário para certificar o corte absoluto na via posicional O68b. `app/ponto/tests/test_teto_vira_aviso.py:69-82`.
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1077,7 +1077,7 @@
-         teto_s, do_dia = _teto_da_jornada(marcos, cont_max_s)
-         # A recusa já decidida na absorção conserva a guarda anterior para essa candidata.
-         recusada_na_absorcao = (id(t.entrada), id(_sai)) in separadas_na_absorcao
--        if _excede_envelope_de_fecho(dur_s) or ((not do_dia or recusada_na_absorcao) and dur_s > teto_s):
-+        if (_excede_envelope_de_fecho(dur_s) or not do_dia or recusada_na_absorcao) and dur_s > teto_s:
-             i += 1
-             continue
-         out[i] = fechado
-```
-
-**t4_m4_fecho_o95_acima_das_26_h**
-
-Necessário para certificar que o teto cadastrado maior não alarga o envelope absoluto do O95. `app/ponto/tests/test_teto_vira_aviso.py:84-98`.
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1163,7 +1163,7 @@
-         fechado = _mk(cur, _last, vespera(cur, turnos_atuais=out, excluir=t), cont_max_s)
-         marcos = (marcos_por_dia or {}).get(fechado.data_turno)
-         teto_s, do_dia = _teto_da_jornada(marcos, cont_max_s)
--        if _excede_envelope_de_fecho(dur_s) or (not do_dia and dur_s > teto_s):
-+        if (_excede_envelope_de_fecho(dur_s) or not do_dia) and dur_s > teto_s:
-             continue
-         out[i] = fechado
-     return out
-```
-
-**t4_m6_teto_di_rio_volta_a_cortar**
-
-Necessário para certificar a retirada do veto diário nas três vias, inclusive E→S com exceção L-084. `app/ponto/tests/test_col129_par_separado_pelo_teto.py:36`, `app/ponto/tests/test_teto_vira_aviso.py:100`, `:121`.
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1077,7 +1077,7 @@
-         teto_s, do_dia = _teto_da_jornada(marcos, cont_max_s)
-         # A recusa já decidida na absorção conserva a guarda anterior para essa candidata.
-         recusada_na_absorcao = (id(t.entrada), id(_sai)) in separadas_na_absorcao
--        if _excede_envelope_de_fecho(dur_s) or ((not do_dia or recusada_na_absorcao) and dur_s > teto_s):
-+        if _excede_envelope_de_fecho(dur_s) or dur_s > teto_s:
-             i += 1
-             continue
-         out[i] = fechado
-@@ -1163,7 +1163,7 @@
-         fechado = _mk(cur, _last, vespera(cur, turnos_atuais=out, excluir=t), cont_max_s)
-         marcos = (marcos_por_dia or {}).get(fechado.data_turno)
-         teto_s, do_dia = _teto_da_jornada(marcos, cont_max_s)
--        if _excede_envelope_de_fecho(dur_s) or (not do_dia and dur_s > teto_s):
-+        if _excede_envelope_de_fecho(dur_s) or dur_s > teto_s:
-             continue
-         out[i] = fechado
-     return out
-@@ -1426,7 +1426,16 @@
-         elif t == "S":
-             if cur is not None:
-                 dur_s = (b.timestamp - cur["entrada"].timestamp).total_seconds()
--                if _excede_envelope_de_fecho(dur_s):
-+                dia = _data_do_turno(cur["entrada"], _vespera(cur), b, cont_max_s)
-+                marcos = (marcos_por_dia or {}).get(dia)
-+                teto_s, do_dia = _teto_da_jornada(marcos, ENVELOPE_FECHO_SEGUNDOS)
-+                corta_pelo_teto = False
-+                if do_dia and dur_s > teto_s:
-+                    from ponto.motor_calculo_v2 import MotorBase
-+                    limite = MotorBase.CADASTRO_NAO_DESCREVE_MIN
-+                    corta_pelo_teto = (_dist_marco(cur["entrada"].timestamp, [marcos[0]]) <= limite
-+                                      or _dist_marco(b.timestamp, [marcos[1]]) <= limite)
-+                if _excede_envelope_de_fecho(dur_s) or corta_pelo_teto:
-                     turnos.append(_mk(cur, None, _vespera(cur), cont_max_s))
-                     turnos.append(_mk({"entrada": None, "batidas": [b]}, b, _vespera(None, b), cont_max_s))
-                     cur = None
-```
-
-**t5-comercial-corte-do-teto**
-
-Necessário conservar a prova na porta Comercial. Há sobreposição comportamental com t4_m6 nessa fixture. O mutante também reintroduz a consulta civil, portanto a certificação deve observar a falha do teste Comercial especificamente. `app/ponto/tests/test_teto_vira_aviso.py:419`, `app/ponto/tests/test_contract_no_batida_date.py:391-398`.
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1077,7 +1077,7 @@
-         teto_s, do_dia = _teto_da_jornada(marcos, cont_max_s)
-         # A recusa já decidida na absorção conserva a guarda anterior para essa candidata.
-         recusada_na_absorcao = (id(t.entrada), id(_sai)) in separadas_na_absorcao
--        if _excede_envelope_de_fecho(dur_s) or ((not do_dia or recusada_na_absorcao) and dur_s > teto_s):
-+        if _excede_envelope_de_fecho(dur_s) or dur_s > teto_s:
-             i += 1
-             continue
-         out[i] = fechado
-@@ -1163,7 +1163,7 @@
-         fechado = _mk(cur, _last, vespera(cur, turnos_atuais=out, excluir=t), cont_max_s)
-         marcos = (marcos_por_dia or {}).get(fechado.data_turno)
-         teto_s, do_dia = _teto_da_jornada(marcos, cont_max_s)
--        if _excede_envelope_de_fecho(dur_s) or (not do_dia and dur_s > teto_s):
-+        if _excede_envelope_de_fecho(dur_s) or dur_s > teto_s:
-             continue
-         out[i] = fechado
-     return out
-@@ -1426,7 +1426,10 @@
-         elif t == "S":
-             if cur is not None:
-                 dur_s = (b.timestamp - cur["entrada"].timestamp).total_seconds()
--                if _excede_envelope_de_fecho(dur_s):
-+                teto_s, do_dia = _teto_da_jornada(
-+                    (marcos_por_dia or {}).get(data_local(cur["entrada"].timestamp)),
-+                    ENVELOPE_FECHO_SEGUNDOS)
-+                if _excede_envelope_de_fecho(dur_s) or (do_dia and dur_s > teto_s):
-                     turnos.append(_mk(cur, None, _vespera(cur), cont_max_s))
-                     turnos.append(_mk({"entrada": None, "batidas": [b]}, b, _vespera(None, b), cont_max_s))
-                     cur = None
-```
-
-**t5-o95-26h-exclusivas**
-
-Necessário para isolar a inclusão das 26h exatas no O95. O M5 global descrito no x_3 tem cobertura sobreposta, mas seu patch vigente [nao verificado]. `app/ponto/tests/test_teto_vira_aviso.py:84-98`.
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1163,7 +1163,7 @@
-         fechado = _mk(cur, _last, vespera(cur, turnos_atuais=out, excluir=t), cont_max_s)
-         marcos = (marcos_por_dia or {}).get(fechado.data_turno)
-         teto_s, do_dia = _teto_da_jornada(marcos, cont_max_s)
--        if _excede_envelope_de_fecho(dur_s) or (not do_dia and dur_s > teto_s):
-+        if dur_s >= ENVELOPE_FECHO_SEGUNDOS or (not do_dia and dur_s > teto_s):
-             continue
-         out[i] = fechado
-     return out
-```
-
-**t5-o95-sem-26h**
-
-Necessário para certificar a supressão completa do limite absoluto. O teste de 26h01 também morde t4_m4, cuja perturbação admite apenas a faixa permitida pelo teto maior. `app/ponto/tests/test_teto_vira_aviso.py:84-98`.
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1163,7 +1163,7 @@
-         fechado = _mk(cur, _last, vespera(cur, turnos_atuais=out, excluir=t), cont_max_s)
-         marcos = (marcos_por_dia or {}).get(fechado.data_turno)
-         teto_s, do_dia = _teto_da_jornada(marcos, cont_max_s)
--        if _excede_envelope_de_fecho(dur_s) or (not do_dia and dur_s > teto_s):
-+        if not do_dia and dur_s > teto_s:
-             continue
-         out[i] = fechado
-     return out
-```
-
-## 5. Quem mais lê e quais valores podem mudar
-
-**Há mudança além da troca de dia.** Os próprios testes novos demonstram que uma candidata de 15h pode deixar de fechar quando o dia definitivo carece de teto cadastrado. `app/ponto/tests/test_teto_vira_aviso.py:169-191`.
-
-| Leitor | Efeito conferido |
-|---|---|
-| `pares_acima_do_teto` | Mudam o teto, os marcos e a presença do aviso. `app/ponto/turnos.py:177-189`, `:210-213` |
-| `teto_na_lista` | Podem mudar competência, vínculo, template e dono. `app/ponto/services/teto_na_lista.py:57-73` |
-| Cadastro x Realidade | Publica a mudança da lavra C9. `app/escala/services/cadastro_realidade.py:426-440` |
-| Espelho | Podem mudar minutos realizados, estado aberto e pendências. `app/ponto/services/espelho.py:696`, `:760`, `:821-825` |
-| Motor | Mudam o mapa do dia e, conforme o fecho aceito, os períodos e anomalias. `app/ponto/motor_calculo_v2.py:985-998`, `app/ponto/adaptador_motor.py:75-82` |
-
-**Competência 09.** Com corte 21, uma migração entre 20/09 e 21/09 desloca a atribuição entre competências 09 e 10. A direção inversa encontrada também permite essa travessia. `app/ponto/janelas.py:36-44`.
-
-A guarda de 09 permanece presente e reconfirma o bloqueio de escrita para as empresas que efetivamente exportaram. `app/ponto/services/fechamento.py:39`, `:1084-1087`, `:1875-1879`. Dias efetivamente atingidos em produção e valores financeiros [nao verificado].
-
-## 6. Comentário e ramo de véspera ocupada
-
-O comentário novo descreve corretamente o ramo alcançável. O teste `test_vespera_ocupada_por_outro_turno_aberto` cria E às 00h, E às 02h e S às 05h42. A primeira E vira turno aberto de D antes de o segundo par consultar a véspera. `app/ponto/tests/test_teto_vira_aviso.py:146-154`, `app/ponto/turnos.py:1423`.
-
-Retirada a condição `t.saida is None`, o segundo par herdaria D e derrubaria a asserção. A mordida é demonstrável estaticamente. A execução dessa mutação [nao verificado].
-
-## 7. Classes de reprovação
-
-| Classe | Laudo |
-|---|---|
-| Juiz duplicado | Curada nos dois pós-passes. `app/ponto/turnos.py:1075`, `:1163` |
-| Derivação paralela | Nenhuma nova derivação do dia identificada nesses fechos. `app/ponto/turnos.py:312-324` |
-| Relógio fora da borda | Envelope absoluto e prova por instante preservados. `app/ponto/turnos.py:225`, `:387`, `:1080`, `:1166` |
-| Selo sem mordida | Mordidas estáticas identificadas. Execução individual [nao verificado]. |
-| Dia do turno × dia civil | Carimbo e leitor convergem para `data_turno`. Permanece o bloqueio de alcance da migração inversa. `app/ponto/turnos.py:177`, `:210`, `:1278` |
-
-## FILA (5)
-
-1. Medir HE crua com janela desligada ou afastada pela L-084, conforme condição de pouso do x_2. `app/ponto/motor_calculo_v2.py:1748`, `:1877`, `:1927`. Incidência [nao verificado].
-2. Substituição de períodos pela ata, caminho preexistente. `app/ponto/motor_calculo_v2.py:678`, `:736`. Alcance integrado [nao verificado].
-3. Atualizar os comentários antigos do cron e a descrição do teto compartilhado na função de envelope da véspera. `app/config/crons.py:556-558`, `app/ponto/turnos.py:219-222`.
-4. RED-CERTO Django, GREEN oficial e rodada individual dos mutantes na cadeia final [nao verificado].
-5. Sonda de impacto e lista ao DP, incluindo as duas direções de migração e a fronteira de competência. Impacto nominal [nao verificado].
-
-**Veredito:** B1 original e B4 estão curados estaticamente. O novo bloqueio é a certificação da migração inversa demonstrada no O95. `app/ponto/turnos.py:1149-1168`.
-
-_4064 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4065 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
