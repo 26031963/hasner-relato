@@ -1,7 +1,518 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 11:42** · publicado em **18/12/2026 11:43** (UTC-3)
+> Ultima resposta processada: **18/12/2026 11:50** · publicado em **18/12/2026 11:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 11:50 · sessao 35758809a22f · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: verde | proximo: retirar a excecao de HE da c68, ligar a pausa ao juiz da L-084 e medir o impacto restante | onde: app/ponto/motor_calculo_v2.py:2186
+
+## A. Conferência do aval
+
+O aval x_1 confere com a lei viva dentro do seu alcance. A c68 ainda precisa de correção para realizá-lo.
+
+| Referência | Conferência |
+|---|---|
+| L-084 | Correta. As duas pontas precisam estar a mais de 3 h dos respectivos marcos. `app/docs/LEIS.md:118` |
+| Juiz único | Existe exatamente no sítio citado. `app/ponto/motor_calculo_v2.py:2186` |
+| Leitor da janela | A chamada existe na linha 1749. O segundo sítio, indispensável para o dia de pares partidos, está na linha 1790. `app/ponto/motor_calculo_v2.py:1749-1790` |
+| ATA-X-TURNO-PAUSA | Referência correta. Obra registrada e interrompida. `app/docs/BACKLOG.md:1930` |
+| L-031 e L-032 | Regem a indenização e o desconto da pausa. O corte literal x_1 estabelece a exceção para o dia L-084. `app/docs/LEIS.md:79-82`, `x_1:item 1` |
+| L-097 | Preserva a disciplina da HE pela janela, ressalvado o dia L-084. `app/docs/LEIS.md:117-118` |
+| L-131 | Continua regendo a atribuição do déficit após o último vão reconhecido na apuração normal. `app/docs/LEIS.md:154` |
+| L-099 | A divergência cadastral segue para a lista do admin. `app/docs/LEIS.md:124` |
+| CLAUDE | O aval respeita origem, juiz único, escopo literal, RED e proteção das exportadas. `CLAUDE.md:11-39,118,162-180,199-201` |
+| CORTES | A remontagem sem PAR e a regra do turno curto estão registradas. `app/docs/CORTES.md:702,708` |
+
+**Sem DIVERGE de lei aberta no aval.** A expressão «vale o resultado da main» determina expressamente o comportamento excepcional do dia L-084, inclusive onde a fórmula antiga difere da L-031 complemento. Fora desse dia, continua valendo a apuração nova. `x_1:item 1`, `app/docs/LEIS.md:80,118`, `CLAUDE.md:210-212`
+
+**Sim, x_1 supera x_6 item 2 somente nos dias L-084.** O recorte da pausa parcialmente alcançada continua devido nos demais dias. `x_1:itens 1-2`, `x_6:item 2`
+
+O registro independente dos avais de 18/12 no CORTES.md, a identidade Git da cópia e a confirmação produtiva dos números de col1023 estão [nao verificado]. Os avais foram conferidos pelo texto fornecido.
+
+## B. MAIN hoje — fórmula que deve ser preservada
+
+Definições em minutos:
+
+- `B` = duração bruta do par efetivo.
+- `G` = soma dos intervalos reconhecidos, recortados ao par.
+- `M` = mínimo do perfil, quando existente. Caso contrário, `max(cadastro nominal, piso_art71(previsto ou int(B)))`.
+- `T(x)` = zero quando `x <= 10`, e `x` integral acima de 10.
+
+Em dia L-084, a janela devolve as pontas reais e a base da HE coincide com o par integral. `app/ponto/motor_calculo_v2.py:1749-1758,1790-1814,1930-1933,2079-2084,2098-2158,69`
+
+| Motor | Sem pausa batida | Com pausa batida |
+|---|---|---|
+| 12x36 | Desconto 0. Se `B > 360`, devido `M`, suprimido e indenizado `T(M)`. Senão, ambos zero. | Desconto `G` se `B > 360`. Devido `M` sob o mesmo gatilho. Suprimido e indenizado `T(max(0,M-G))`. |
+| Comercial | Desconto 0. Se `B > 360`, devido `M`, suprimido e indenizado `T(M)`. | Desconto `G` se `B > 240`. Só calcula devido e déficit se `B-G > 360`. Indenização `T(max(0,M-G))`. |
+| Partido | Desconto cadastral 0. Par único, indenização 0. | Trabalhado é a soma dos pares fechados. Para cada vão entre pares do mesmo turno, aplica `M` sobre a soma trabalhada do dia e indeniza `T(max(0,M-gap))` no sucessor. |
+| Intermitente | Herda a fórmula do 12x36. | Herda a fórmula do 12x36. |
+
+Fontes: `app/ponto/motor_calculo_v2.py:3053-3094,3198-3208,3253-3297,3509-3551,3868-3884`.
+
+Ressalvas importantes:
+
+- No Partido, `intra_descontada` permanece zero. O vão já está ausente da soma dos pares. A main pode indenizar mais de um vão elegível, pois o laço calcula o déficit por vão. `app/ponto/motor_calculo_v2.py:3198-3208,3257-3297`
+- A main não possui campos persistidos em `PeriodoCalculo` para devido e suprimido. São resultados intermediários das fórmulas. `app/ponto/motor_calculo_v2.py:244-263,3074-3092`
+- O Intermitente normalmente carece dos marcos necessários para caracterizar L-084. Sua fórmula herdada precisa ser preservada quando aplicável. `app/ponto/motor_calculo_v2.py:1723-1749,3868-3884`
+- A flag `intervalo_indenizavel` não decide a indenização na main. Portanto, simplesmente zerar o desconto cadastral na c68, mantendo seu `_deficit_intervalo`, **não reproduz a main**. `app/ponto/motor_calculo_v2.py:911-950,3080-3092`, `x_2:motor_calculo_v2.py:2084-2090`
+
+A HE normal continua usando o limite acrescido de `min(indenizado, intervalo já descontado do previsto)`. `app/ponto/motor_calculo_v2.py:2038-2056,3151,3429,3701`
+
+## C. Menor encaixe no juiz existente
+
+A publicação de `l084` pelo dicionário da janela da c68 é insuficiente. A main pode sair antes de julgar a L-084 quando a empresa tem a janela desligada. A c68 acrescenta ainda dependência da janela de saída. `app/ponto/motor_calculo_v2.py:1544-1567,1720-1722`, `x_2:motor_calculo_v2.py:1753-1755`
+
+Proponho:
+
+1. Extrair a alimentação do julgamento diário que já existe em `:1769-1814`. Usar o dia atribuído, os marcos originais e as bordas reconhecidas pelo juiz de turno. A única comparação continua sendo `_cadastro_nao_descreve(_de_b, _ds_b)`. `app/ponto/motor_calculo_v2.py:1769-1814,2186-2202`
+2. Na montagem em duas passagens da obra, terminar a atribuição do dia antes de preparar a janela e a pausa. Transportar o resultado diário para ambas pelo agrupamento existente em `pares_por_dia`. O dia integralmente aceito pela ata tem precedência. `x_2:motor_calculo_v2.py:2852-2908,2954-2961,3020-3028`, `x_4:bloqueio 1`
+3. A janela lê esse resultado antes de aplicar sua própria vigência. A pausa lê a mesma resposta, inclusive com ambas as flags de janela desligadas. O julgamento de um par isolado atualmente existente na janela continua distinto da classificação do dia para a pausa. Há controle explícito dessa distinção na main. `app/ponto/motor_calculo_v2.py:1749-1790`, `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:95-109`
+4. Dia L-084 entra na fórmula da seção B dentro de `_intervalos_da_jornada`. Isso inclui desarmar o desconto pre-assinalado e preservar os gatilhos, o mínimo e a tolerância antigos. A c68 precisa também reproduzir a indenização por vão do Partido nessa exceção. `x_2:motor_calculo_v2.py:2166-2252`, `app/ponto/motor_calculo_v2.py:3067-3094,3253-3297,3530-3551`
+5. Reutilizar `_l084_do_dia_acusado` para a publicação única do dia, inclusive na passagem de `aplicar_tolerancia`. A segunda leitura da janela em `Motor12x36ComEscala` pode ler `periodo.efetivo_entrada`, já carimbada. `app/ponto/motor_calculo_v2.py:1797-1814,2094-2096,2241-2257,2658,3845-3855`
+
+**Falta saída.** A borda posicional reconhecida pela L-115 vale como saída do dia. Sem essa borda e sem saída final, o dia permanece aberto. Um fechamento intermediário usado no crédito R3 não prova, sozinho, a L-084 do dia. `app/docs/LEIS.md:158`, `app/ponto/motor_calculo_v2.py:1765-1790,2801-2855`
+
+Sítios do motor que o encaixe exige:
+
+- MAIN `:1677-1814`, `:2241-2257`, `:2656-2658`, `:3845-3855`.
+- Obra `x_2:2133`, `:2166-2252`, `:2254-2274`, `:2954-3028`, `:3070-3116`.
+
+O crédito R3 merece atenção adicional. A main transporta trabalhado, fora da janela e base da HE. A c68 transporta também os campos da pausa. É necessário preservar a resposta monetária da main no dia L-084. `x_2:motor_calculo_v2.py:3068-3116`
+
+## D. O que sai e o que fica da c68
+
+### Sai de x_3
+
+| Trecho da candidata | Destino |
+|---|---|
+| `motor_calculo_v2.py:1691,1739-1755,1768-1812,1835-1842` | Retirar a publicação de `l084` condicionada à janela e à saída ativa. |
+| `motor_calculo_v2.py:1875,1927` | Retirar os desvios dos clipadores associados à nova publicação. |
+| `motor_calculo_v2.py:1949-1968,2133-2140` | A injeção de `_j` e o sexto elemento da janela perdem sua finalidade original. O encaixe diário pode aproveitar a preparação comum. |
+| `motor_calculo_v2.py:2142-2150` | Retirar `_fim_da_base_liquida`. |
+| `motor_calculo_v2.py:2166-2169` | A localização antecipada das janelas fica redundante com a retirada da comparação especial, pois `_intervalos_na_janela` já localiza ambos os extremos. |
+| `motor_calculo_v2.py:2194,2207-2232,2271` | Retirar o sexto elemento, o cálculo `trabalhado-previsto`, a alteração do fim da base e a acusação especial de pausa parcial. |
+| `janela_he.py:342-345,370-418` | Retirar a substituição da ponta geométrica, a chave especial de deduplicação e a exceção de publicação por sentido. |
+| `services/espelho.py:760-764` | Restaurar a concatenação normal do relato. |
+| `tests/test_intervalo_pre_assinalado.py:1150-1249` | Substituir os dois testes de pausa parcial L-084 pelos gabaritos do aval novo. |
+
+Fontes dos trechos: `x_3_delta_c64_c68.patch`, `app/ponto/motor_calculo_v2.py:2135-2142`, `x_1:item 1`.
+
+### Fica de x_3
+
+- **D9, precedência da ata.** A chave temporária do par integralmente aceito, seu consumo após a montagem e a guarda contra a herança indevida. Corrigem o primeiro bloqueio da c64. `x_3:motor_calculo_v2.py:745-760,2798-2803,2894-2908`, `x_4:bloqueio 1`
+- **D9, exclusividade da reivindicação.** A recusa da segunda ata precisa ocorrer mesmo quando a L-084 impede a emissão dos papéis. Ficam `reivindicadas`, a ordem das guardas e a propagação por `atas_recusadas`. `x_3:turnos.py:1708-1724,1738-1743,1808-1823`, `x_4:bloqueio 2`
+- Ficam os dois REDs correspondentes à precedência e à reivindicação. `x_3:test_intervalo_pre_assinalado.py:1082-1149`
+
+**Alcance do PROIBIDO.** As duas curas D9 sustentam o dia que a pausa precisa ler e já pertencem à obra avalizada. Entretanto, a comparação `all(_x > _MB.CADASTRO_NAO_DESCREVE_MIN ...)` deslocada pela c68 ainda constitui uma regra própria de distância fora do método. Deve chamar o método existente, pela forma já empregada na main: `_MB._cadastro_nao_descreve(_MB, *_dd)`, com a guarda das duas distâncias. `x_7:invariantes`, `x_1:PROIBIDO`, `x_3:turnos.py:1818-1823`, `app/escala/utils.py:636-642`
+
+## E. Fora da L-084 — contraexemplo
+
+**O recorte restante resolve o desconto na janela efetiva. A HE resultante ainda merece conferência.** Existe contraexemplo estático em que a HE paga sem decisão aumenta. `x_2:motor_calculo_v2.py:2188-2207,2233-2240`, `app/ponto/motor_calculo_v2.py:3691-3706`
+
+Caso sintético de cadastro legado, Comercial, janela ativa, piso zero, sem autorização ou extra declarada:
+
+- Marcos 08:00–16:00.
+- Pausa fixa 15:30–17:30, flag falsa.
+- Batidas 08:00 E, 17:00 S.
+- Previsto `480-120 = 360`.
+- L-084 falsa, distâncias 0 e 60.
+- A janela efetiva termina às 16:00.
+
+A função de previsto subtrai a duração declarada da pausa. Existe validação cadastral contra pausa fora do turno. A presença desse cadastro na frota está [nao verificado]. `app/escala/utils.py:2466-2480`, `app/escala/models.py:625-671`
+
+| Rubrica em minutos | Main | Obra após retirar x_3 especial |
+|---|---:|---:|
+| Presença na janela efetiva | 480 | 480 |
+| Desconto da pausa | 0 | 30 |
+| Trabalhado | 480 | 450 |
+| Devido | 120 | 120 |
+| Indenizado | 120 | 0 |
+| Limite de HE | 480 | 360 |
+| HE50 paga | 0 | **90** |
+| Pendente geométrica | 60 | 60 |
+
+Dedução de `app/ponto/motor_calculo_v2.py:1935-1949,2038-2056,3530-3551,3691-3706`, `x_2:motor_calculo_v2.py:2084-2090,2188-2207,2233-2240`, `app/ponto/janela_he.py:192-198,278-309`.
+
+A pausa alcança 90 minutos da presença real, dos quais 60 já estão fora da janela efetiva. O desconto de 30 evita descontar esses 60 novamente. O excedente de 90 dentro da base nasce pago pelo limite diário, enquanto os 60 da ponta seguem pendentes. Portanto, **retirar o bloco especial da c68 não garante que toda sobra líquida nasça pendente**. Mesmas referências acima.
+
+O caso deve entrar na sombra solicitada por x_6, com o número de HE paga e a lista dos cadastros cuja pausa ultrapassa a escala. A L-099 dá o destino dos cadastros inconsistentes. Alterar a classificação geral da HE exigiria novo `!` de motor, caso se prove necessário. `app/docs/LEIS.md:117,124`, `CLAUDE.md:199-201`, `x_1:PROIBIDO`, `x_6:item 2`.
+
+## F. Censo
+
+**leitores:**
+
+- Motor, limite da HE e dobra — `app/ponto/motor_calculo_v2.py:2009,2038`; total mensal `:391`.
+- Calculador, segmentos e rubricas — `app/ponto/calculador/alimentacao.py:35,149,555`; `app/ponto/calculador/regras.py:825-867`; novos campos em `x_2:alimentacao.py:95-106,546-592`, `x_2:regras.py:775-797`.
+- DiaPago, fechamento, espelho e exportação — `app/ponto/services/dia_pago.py:155,210,240`, `app/ponto/services/fechamento.py:1271`, `app/ponto/services/espelho.py:106`, `app/folha/porta_export.py:351,361`, `app/folha/export.py:462`, `app/relatorios/pdf_espelho.py:540`.
+- Cadastro x Realidade e pendência — `app/ponto/services/fechamento.py:120-121`, `app/ponto/services/espelho.py:760-762,1310-1313`, `app/ponto/janela_he.py:313`, `app/ponto/services/cxr_na_lista.py:79`, `app/ponto/management/commands/e6_oraculo.py:170`, `app/ponto/services/he_pendente_lavrado.py:73`, `app/folha/porta_export.py:190-202`.
+
+**escritores:**
+
+- Main, desconto e indenização — `app/ponto/motor_calculo_v2.py:3083-3092,3291-3293,3537-3549`; zeramento por dia sem previsto `:1662`.
+- Releitura legada — `app/ponto/calculador/periodo.py:770-771`; na obra, passa a ler a apuração já publicada. `x_2:periodo.py:744-769`
+- Obra, apuração e escrita dos novos campos — `x_2:motor_calculo_v2.py:2166-2274`; transporte R3 `:3083-3093`.
+- Cadastro x Realidade — `app/ponto/motor_calculo_v2.py:1806-1813,1854-1856,2244-2257,2536,3013`; composição de fatias `app/ponto/services/fechamento.py:120-121`.
+
+## G. REDs pela regra
+
+Casos sintéticos, em minutos, para passagem pela porta real. Considero dias normais de trabalho, sem feriado, com pausa reconhecida pela autoridade quando batida. Execução dos testes [nao verificado]. [nao verificado]
+
+| Caso | Marcos, pausa e batidas | Resposta esperada |
+|---|---|---|
+| L-084, pausa em parte | 14:40–23:00, pausa 18–19. E10:00:06 S18:22:06 | Desconto 0, trabalhado 502, devido 60, suprimido 60, indenizado 60, HE 0, pendente 0. `x_1:item 1`, `app/ponto/motor_calculo_v2.py:3530-3551,3701-3706` |
+| L-084, pausa inteira alcançada | Mesmos marcos. E10 S19 | Desconto 0, trabalhado 540, devido 60, indenizado 60, HE50 40, pendente 0. `x_1:item 1`, `app/ponto/motor_calculo_v2.py:3530-3551,3701-3715` |
+| L-084, pares partidos | 07–15:20, pausa 13–14. E12:34 S17:01 E18:00 E20:51 | Trabalhado `267+171=438`, sem desconto cadastral nem corte da janela, HE 0, CxR uma vez. A última E é borda posicional reconhecida. `app/ponto/tests/test_bob_dia_pago_se_contradiz.py:61-67,158-164`, `app/docs/LEIS.md:158` |
+| Uma ponta longe, desconta | 07–19, pausa 14–15. E11 S19 | L-084 falsa, desconto 60, trabalhado 420, devido 60, indenizado 0, atraso 240. `app/docs/LEIS.md:82,113,118`, `x_2:motor_calculo_v2.py:2188-2240` |
+| Janela desligada | Repetir o primeiro caso com janela geral desligada e, em outra rodada, somente saída desligada | Mesmos 502/0/60 de trabalhado/desconto/indenizado, HE 0, pendente 0, CxR uma vez. `x_1:item 1`, `app/ponto/motor_calculo_v2.py:1544-1567,2186-2202` |
+| Fora da L-084, pausa em parte | 08–17, pausa 12–13. E08 S12:30 | Desconto 30, trabalhado 240, devido 60, suprimido e indenizado 0, HE 0. `x_6:item 2`, `x_2:motor_calculo_v2.py:2188-2240` |
+| Pausa batida em dia L-084 | 14:40–23:00, pausa cadastrada 18–19. E10 S14:30 E15:20 S18:30, pausa reconhecida de 50 | Desconto 50, trabalhado 460, devido 60. Déficit bruto 10, suprimido e indenizado da main zerados pela tolerância. HE50 20, pendente 0. `x_1:item 1`, `app/ponto/motor_calculo_v2.py:3530-3551,3701-3715` |
+| Falta saída | 14:40–23:00, pausa 18–19. Somente E10 | Turno aberto, trabalhado 0, desconto 0, nenhuma L-084 afirmada. `app/ponto/motor_calculo_v2.py:1765-1786,3501-3506` |
+
+Acrescentar ao RED o contraexemplo da seção E, os dois D9 preservados e a repetição do cálculo no mesmo motor. A publicação única do CxR precisa ser afirmada por igualdade a 1. `x_3:test_intervalo_pre_assinalado.py:1082-1149`, `app/ponto/motor_calculo_v2.py:1797-1814`, `CLAUDE.md:22-28,39-43`
+
+**Antes do pouso:** particionar os 15 dias/814 minutos entre L-084 e demais dias, medir os colaboradores e minutos das competências 10/11/12 e conferir a guarda das exportadas. A partição e o impacto efetivo estão [nao verificado]. `x_1:item 2`, `app/ponto/services/fechamento.py:1106-1130`
+
+**perguntas de lei: 0**
+
+
+
+## 18/12 11:50 · sessao 99078cef9a0b · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: verde | proximo: rodar a sonda na sombra | onde: app/ponto/motor_calculo_v2.py:2186
+
+```python
+import collections
+import io
+import json
+import logging
+import math
+from contextlib import redirect_stdout, redirect_stderr
+from unittest.mock import patch
+
+from django.conf import settings
+from django.db import connection, transaction
+from django.utils import timezone
+
+from ponto import janela_he
+from ponto.motor_calculo_v2 import MotorBase, localizar
+from ponto.services import dia_pago, fechamento
+
+db = connection.settings_dict
+if (settings.SETTINGS_MODULE, db['HOST'], db['NAME']) != (
+    'config.settings.sombra', 'sombra_db', 'sombra'
+):
+    raise RuntimeError('fora da sombra')
+
+if connection.in_atomic_block:
+    raise RuntimeError('transacao preexistente')
+
+ANO = 2026
+MESES = (10, 11, 12)
+
+# Assinaturas na arvore com x_4:
+# app/ponto/motor_calculo_v2.py:2089 e :2166.
+real_c = MotorBase._cadastro_intervalo_da_jornada
+real_i = MotorBase._intervalos_da_jornada
+
+# Assinaturas na main:
+# app/ponto/motor_calculo_v2.py:2518
+# app/ponto/services/fechamento.py:167
+real_m = MotorBase.calcular_mes
+real_a = fechamento.apurar_por_fatia
+
+cad = {}
+estado = {}
+falhas = []
+totais = collections.defaultdict(
+    lambda: {'dias': 0, 'colabs': set(), 'minutos': []}
+)
+universo = vistos = 0
+
+
+class FalhaSonda(Exception):
+    pass
+
+
+def iso(x):
+    return x.isoformat() if x is not None else None
+
+
+def c(self, dia, escala, vinculo):
+    r = real_c(self, dia, escala, vinculo)
+    cad[id(self)] = r
+    return r
+
+
+def i(self, dia, pares, reconhecidos, escala, vinculo,
+      pausas_posicionais=None):
+    cad.pop(id(self), None)
+    try:
+        r = real_i(
+            self, dia, pares, reconhecidos,
+            escala, vinculo, pausas_posicionais
+        )
+        mi, fonte, jan, flag = cad[id(self)]
+    finally:
+        cad.pop(id(self), None)
+
+    # x_4, app/ponto/motor_calculo_v2.py:2179, :2189, :2209:
+    # sem_batida positivo exige ausencia de pausa batida,
+    # incluindo vaos reconhecidos e pausas posicionais.
+    desconto = math.fsum(m.sem_batida for m in r)
+    if fonte != 'janela declarada' or desconto <= 0:
+        return r
+
+    cid = getattr(vinculo, 'colaborador_id', None) or self._colab_do_calculo
+    if cid != estado['cid']:
+        raise FalhaSonda('identidade_divergente')
+
+    # x_4, app/ponto/motor_calculo_v2.py:2954:
+    # p[0] e p[1] sao as pontas reais; p[2] contem a janela.
+    reais = sorted(
+        (localizar(p[0]), localizar(p[1])) for p in pares
+    )
+    entrada = min(e for e, s in reais)
+    saida = max(s for e, s in reais)
+
+    # app/ponto/motor_calculo_v2.py:1039, :1723, :2543 (main).
+    dia_marcos, dia_juiz = self._dia_do_turno_do_par(entrada)
+    data = dia if dia is not None else dia_marcos
+
+    linha = {
+        'comp': estado['comp'],
+        'colab': cid,
+        'data': iso(data),
+        'motor': type(self).__name__,
+        'marcos': [],
+        'pares_reais': [[iso(e), iso(s)] for e, s in reais],
+        'pausa': [[iso(localizar(a)), iso(localizar(z))]
+                  for a, z in jan],
+        'fonte': fonte,
+        'minutos_cadastro': mi,
+        'desconto_em_parte': desconto,
+        'dist_entrada': None,
+        'dist_saida': None,
+        'l084': None,
+        'motivo_null': None,
+    }
+
+    if dia != dia_marcos and dia is not None:
+        linha['motivo_null'] = 'dia_da_pausa_diverge_do_dia_dos_marcos'
+    else:
+        try:
+            md = getattr(self, '_marcos_do_dia_fn', None)
+            marcos = tuple(md(dia_marcos) or ()) if callable(md) else ()
+            linha['marcos'] = [iso(m) for m in marcos]
+
+            if len(marcos) < 2 or marcos[0] is None or marcos[1] is None:
+                linha['motivo_null'] = 'marcos_de_entrada_ou_saida_indisponiveis'
+            else:
+                hi, hf = marcos[:2]
+
+                # Mesmas assinaturas e sinais de _janela_do_dia.
+                # app/ponto/janela_he.py:41 e :64
+                # app/ponto/motor_calculo_v2.py:1735-1749 (main).
+                ms = janela_he.marco_de_saida(
+                    saida, hi, hf, entrada, dia_juiz
+                )
+                if ms is None:
+                    linha['motivo_null'] = 'marco_saida_indisponivel'
+                else:
+                    de = -janela_he.minutos_ate_o_marco(
+                        entrada, hi, dia_juiz
+                    )
+                    ds = (ms - saida).total_seconds() / 60
+
+                    linha['dist_entrada'] = de
+                    linha['dist_saida'] = ds
+
+                    # Juiz unico.
+                    # app/ponto/motor_calculo_v2.py:2186 (main).
+                    linha['l084'] = self._cadastro_nao_descreve(de, ds)
+        except Exception as exc:
+            linha['motivo_null'] = 'falha_classificacao_' + type(exc).__name__
+
+    estado['linhas'].append(linha)
+    return r
+
+
+def a(colab, ini, fim, batidas, escalas, *args, **kwargs):
+    # app/ponto/services/fechamento.py:991, :1032-1036.
+    estado['em_fatia'] = True
+    try:
+        ap = real_a(colab, ini, fim, batidas, escalas, *args, **kwargs)
+    finally:
+        estado['em_fatia'] = False
+
+    estado['orfaos'] = {
+        timezone.localtime(b.timestamp).date()
+        for b in batidas if getattr(b, 'timestamp', None) is not None
+    } if escalas else set()
+
+    estado['orfaos'] = {
+        d for d in estado['orfaos']
+        if ini <= d <= fim and d not in ap.dias_cobertos
+    }
+    return ap
+
+
+def m(self, batidas, data_ini, data_fim, tipo_escala=None,
+      escala_colaborador=None, colaborador_id=None):
+    inicio = len(estado['linhas'])
+    resultado = real_m(
+        self, batidas, data_ini, data_fim,
+        tipo_escala, escala_colaborador, colaborador_id
+    )
+
+    if not estado['em_fatia']:
+        # A passada orfa tambem calcula vizinhos.
+        # O fechamento aproveita somente os dias-alvo orfaos.
+        # app/ponto/services/fechamento.py:1065-1080.
+        novas = estado['linhas'][inicio:]
+        del estado['linhas'][inicio:]
+
+        descontos = collections.defaultdict(list)
+        for p in resultado.periodos + resultado.periodos_ft:
+            if localizar(p.entrada).date() in estado['orfaos']:
+                d = resultado.dia_da_jornada[id(p)]
+                descontos[iso(d)].append(p.intra_descontada_sem_batida)
+
+        for linha in novas:
+            aproveitado = math.fsum(descontos.get(linha['data'], ()))
+            if aproveitado > 0:
+                if not math.isclose(
+                    aproveitado, linha['desconto_em_parte'],
+                    rel_tol=0, abs_tol=1e-8
+                ):
+                    raise FalhaSonda('rateio_orfao_divergente')
+                estado['linhas'].append(linha)
+
+    return resultado
+
+
+def emitir(prefixo, objeto):
+    print(prefixo + ' ' + json.dumps(objeto, allow_nan=False))
+
+
+agora = timezone.now()
+nivel_log = logging.root.manager.disable
+logging.disable(logging.CRITICAL)
+
+try:
+    with transaction.atomic():
+        with connection.cursor() as cur:
+            cur.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
+            cur.execute('SET TRANSACTION READ ONLY')
+            cur.execute('SHOW transaction_read_only')
+            if cur.fetchone()[0] != 'on':
+                raise RuntimeError('transacao sem READ ONLY')
+
+        with (
+            patch.object(MotorBase, '_cadastro_intervalo_da_jornada', c),
+            patch.object(MotorBase, '_intervalos_da_jornada', i),
+            patch.object(MotorBase, 'calcular_mes', m),
+            patch.object(fechamento, 'apurar_por_fatia', a),
+            patch.object(dia_pago, 'lavrar', lambda *a, **k: 0),
+        ):
+            for comp in MESES:
+                # Autoridade do universo do fechamento.
+                # app/ponto/services/fechamento.py:505 e :750.
+                ids = list(
+                    fechamento.universo_da_competencia(comp, ANO)
+                    .order_by('pk').values_list('pk', flat=True)
+                )
+                universo += len(ids)
+
+                for cid in ids:
+                    estado.clear()
+                    estado.update(
+                        comp=comp, cid=cid, linhas=[],
+                        em_fatia=False, orfaos=set()
+                    )
+                    cad.clear()
+
+                    try:
+                        # Savepoint por colaborador, inclusive para erro SQL.
+                        with transaction.atomic():
+                            with redirect_stdout(io.StringIO()), \
+                                 redirect_stderr(io.StringIO()):
+                                # app/ponto/services/fechamento.py:648.
+                                ret = fechamento.recalcular_fechamento_mes(
+                                    comp, ANO,
+                                    colaborador_ids=[cid],
+                                    somente_leitura=True,
+                                    lavrar_dias_pagos=False,
+                                    retornar_objeto=True,
+                                    propagar_falha=True,
+                                    calcular_devido=True,
+                                    agora=agora,
+                                )
+
+                            if cid not in ret:
+                                raise FalhaSonda('sem_retorno_do_fechamento')
+
+                            por_dia = {}
+                            for linha in estado['linhas']:
+                                d = linha['data']
+                                anterior = por_dia.get(d)
+                                if anterior is not None and anterior != linha:
+                                    raise FalhaSonda(
+                                        'apuracoes_divergentes_no_mesmo_dia_' + d
+                                    )
+                                por_dia[d] = linha
+
+                            # Comparacao sobre a soma sem arredondamento.
+                            selecionadas = [
+                                linha for _, linha in sorted(por_dia.items())
+                                if 0 < linha['desconto_em_parte']
+                                < linha['minutos_cadastro']
+                            ]
+
+                    except Exception as exc:
+                        falhas.append({
+                            'comp': comp,
+                            'colab': cid,
+                            'motivo': str(exc) if isinstance(exc, FalhaSonda)
+                            else type(exc).__name__,
+                        })
+                        continue
+
+                    vistos += 1
+                    for linha in selecionadas:
+                        emitir('DIA', linha)
+                        t = totais[comp, linha['l084']]
+                        t['dias'] += 1
+                        t['colabs'].add(cid)
+                        t['minutos'].append(linha['desconto_em_parte'])
+
+    for comp in MESES:
+        for l084 in (True, False, None):
+            t = totais[comp, l084]
+            emitir('TOTAL', {
+                'comp': comp,
+                'l084': l084,
+                'dias': t['dias'],
+                'colabs': len(t['colabs']),
+                'minutos_descontados': math.fsum(t['minutos']),
+            })
+
+    print(
+        f'FIM universo={universo} vistos={vistos} '
+        f'falhas={json.dumps(falhas, ensure_ascii=True)}'
+    )
+finally:
+    logging.disable(nivel_log)
+```
+
+**Limites**
+
+- `universo` e `vistos` contam colaborador-competência, utilizando a seleção oficial. app/ponto/services/fechamento.py:505.
+- `calcular_devido=True` permite a derivação em memória em todo o universo. app/ponto/services/fechamento.py:669.
+- O desconto parcial é medido pela soma de `sem_batida` da jornada. app/ponto/motor_calculo_v2.py:2166 (x_4).
+- Apurações divergentes do mesmo dia são registradas em `falhas`.
+- Execução, cobertura efetiva e quantitativos da sombra [nao verificado].
+- Uma janela de leitura excedeu a dieta combinada. app/ponto/motor_calculo_v2.py:1677.
 
 ## 18/12 11:42 · sessao f70792981e38 · MOTOR-LE-O-TURNO · verificador · origem=Code
 
@@ -1665,112 +2176,4 @@ A cura mínima consiste em unificar o aceite integral e a exclusividade da reivi
 
 Retirar D9 deixa abertos os controles de 300 minutos trabalhados em D, uma única vez, e de 480 minutos com 60 descontados quando o mapa estava vazio. Ambos utilizam geração e cartório reais. `app/ponto/tests/test_intervalo_pre_assinalado.py:879-916,943-1008`. Isso mantém descumprido o contrato da intervenção sem dia civil substituindo a resposta do juiz. `app/docs/PROMPTS.md:3700`, `app/docs/LEIS.md:159`.
 
-## 18/12 10:39 · sessao d9fbaa212491 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 3 | proximo: fechar a precedencia do dia aceito pela ata ate a lavra | onde: app/ponto/motor_calculo_v2.py:2816
-
-## BLOQUEIO
-
-### 1. D9 — a herança pode desfazer o dia publicado pela ata [nao verificado]
-
-A c64 corrige a duplicação na montagem, mas o laço mensal pode atribuir novamente o par à véspera quando encontra um fechamento anterior a até seis horas. `app/ponto/motor_calculo_v2.py:750-755,2816-2847`
-
-Contraexemplo estático, considerando duas atas aceitas:
-
-- D−1 cadastrado 19h–07h, com par fechado 19h–01h.
-- D cadastrado 03h–08h, com par reconhecido 02h S–07h S.
-
-A geometria pode atribuir ambos à véspera, pois o primeiro termina depois da meia-noite. `app/ponto/turnos.py:308-315,1283-1290`
-
-| Leitor do segundo par | c63 | c64 |
-|---|---|---|
-| Dia publicado no mapa | D−1 | D | [nao verificado]
-| Dia da jornada após herança | D−1 | D−1 |
-| Cadastro da pausa | D−1 | D−1 |
-| Janela de HE | D−1 | D |
-
-Dedução por `app/ponto/motor_calculo_v2.py:590,750,1708-1726,2804-2847`.
-
-Com a janela ativa, sem autorização e com piso inferior a 60 minutos, a c64 pode cortar a entrada às 03h de D e contabilizar o trabalho em D−1. É uma divergência nova entre os consumidores do mesmo par. `app/ponto/motor_calculo_v2.py:1874-1887,2976-2980`, `app/ponto/janela_he.py:125-136`.
-
-Geração automática dessas duas atas e execução do contraexemplo [nao verificado].
-
-### 2. D9 — uma ata posterior pode tomar a entrada já aceita
-
-Quando ambas as atas publicam papéis, vence a primeira reivindicação cronológica. A segunda recebe recusa, propagada ao leitor do período. `app/ponto/turnos.py:1746,1813-1820`, `app/ponto/juiz_batida.py:398-400`.
-
-Existe outra possibilidade. A autoridade dos papéis pode rejeitar a emissão pela L-084, enquanto `_periodos_pelo_marco` ainda aceita o período pelas suas próprias guardas. `app/ponto/turnos.py:1710-1715`, `app/ponto/motor_calculo_v2.py:693-737`.
-
-Se a primeira ata publicou a entrada S para D−1 e a segunda aceita diretamente a mesma entrada para D, a c64 sobrescreve a chave, apaga o período anteriormente aceito e insere o segundo. **Vence a última ata processada.** A c63 conservava o primeiro período nesse cenário, embora pudesse duplicá-lo. A perda da primeira atribuição é nova. `app/ponto/motor_calculo_v2.py:672,745-755`, `x_1_delta_c63_c64.patch:4-18`.
-
-Alcance pela grade automática e incidência na frota [nao verificado].
-
-## FILA
-
-1. **Entrada gravada E com geometria divergente.** Permanece a condição da base. Pode haver duplicação ou remoção posterior dos dois exemplares pelo filtro do dia geométrico. A c64 deliberadamente conserva a publicação das E. `app/ponto/motor_calculo_v2.py:748-755,976-987`.
-2. **Geometria anterior à ata.** L-084, R3 e confirmação da virada continuam consultando os turnos anteriores à publicação. A divergência estrutural já existia na c63. `app/ponto/motor_calculo_v2.py:1758-1779,2775-2778,2832-2847,2922-2955`.
-3. **Quantidade da pausa parcialmente alcançada.** Permanece a pergunta de lei. O recorte quantitativo continua vigente. `x_8_lei_aberta.txt:1`, `app/ponto/motor_calculo_v2.py:2171-2181,2274-2280`.
-
-## Demais conferências
-
-**D9 — guardas.** A nova publicação ocorre depois das guardas de desalinhamento, abertura, correspondência das batidas reais e órfãs. O mapa vazio recebe a chave no próprio dicionário. Para uma entrada não-E e uma única ata aceita, o filtro remove o par geométrico e acrescenta uma única cópia. `app/ponto/motor_calculo_v2.py:654-670,693-755`.
-
-**Leitores após a publicação**
-
-| Leitor | Conferência |
-|---|---|
-| L-097 | Lê o mapa atualizado. `app/ponto/motor_calculo_v2.py:1708-1726` |
-| L-084 | Lê o mapa e os turnos anteriores à ata. `app/ponto/motor_calculo_v2.py:1758-1779` |
-| Folga e feriado | Leem o dia após a herança. `app/ponto/motor_calculo_v2.py:2890-2900,3270-3284` |
-| Cauda R3 | Usa o dia atribuído e os turnos anteriores. `app/ponto/motor_calculo_v2.py:2920-2962` |
-| DSR | Lê o dia resultante do período. `app/ponto/motor_calculo_v2.py:3068-3070,3127-3135` |
-| Partido | A substituição pela ata é excluída. `app/ponto/motor_calculo_v2.py:620-631` |
-| Comercial | Agrupa pelo dia publicado no resultado. `app/ponto/motor_calculo_v2.py:3691-3718` |
-| Lavra | Recebe esse mesmo dia. `app/ponto/services/dia_pago.py:126-132,197-210` |
-
-**D10 — aprovado estaticamente.** D3/D4 permanecem com o devido zero para janela positiva inteiramente fora de até quatro horas efetivas sem pausa batida. Na fonte mista, a pausa positiva mantém a classificação `janela declarada`. A degenerada contribui zero, e qualquer interseção positiva impede a exceção. `app/ponto/juiz_batida.py:149-150`, `app/ponto/motor_calculo_v2.py:2150-2159,2274-2280`.
-
-**D11 — aprovado para os mesmos pares e cadastro.** Conserva 375 brutos, 30 descontados, 345 trabalhados e indenização zero. A operação de recorte permanece idêntica à c63. `app/ponto/tests/test_intervalo_pre_assinalado.py:726-742,1073-1080`, `app/ponto/motor_calculo_v2.py:2171-2181`.
-
-**Sem mapa.** A montagem conserva o resultado anterior. A recuperação de `entrada_real` é garantida pela resolução do instante antes da aceitação. D10 também alcança o cálculo avulso quando este recebe explicitamente um dia com cadastro degenerado. `app/ponto/motor_calculo_v2.py:663-670,700-706,745-755,2199-2206`.
-
-## RED
-
-O anexo registra 625 testes verdes na candidata e três falhas na c63, nos três testes esperados. `x_9_red.txt:1-5`. [nao verificado]
-
-| RED | Primeira asserção esperada pela leitura estática |
-|---|---|
-| D9, duplicação | Quantidade de períodos igual a 1. `app/ponto/tests/test_intervalo_pre_assinalado.py:962` |
-| D9, mapa vazio | Medidas iguais a `(480, 60, 0)`. `app/ponto/tests/test_intervalo_pre_assinalado.py:1001` |
-| D10, janela zero | Devido, suprimido e indenizado iguais a 60. `app/ponto/tests/test_intervalo_pre_assinalado.py:1033-1036` |
-
-As expectativas decorrem das regras cadastradas e do piso existente. `app/docs/LEIS.md:71,79-82,121`, `app/escala/models.py:6-20`.
-
-A confirmação das asserções efetivamente atingidas e a morte dos mutantes [nao verificado].
-
-D11 monta manualmente as colunas, produz a ata pelo cartório e exercita o motor real. Prova o comportamento **dada a entrada reconhecida**. Deixa sem prova que a grade automática reconheceria aquela batida como entrada externa. `app/ponto/tests/test_intervalo_pre_assinalado.py:1052-1071`.
-
-## Escopo e sombra
-
-- O delta fornecido contém dois arquivos. A cura funcional altera o mapa em memória e o predicado da pausa. `x_1_delta_c63_c64.patch:1-24`.
-- A escrita existente pode receber os valores alterados. A `GUARDA_COMPETENCIA` continua sendo consultada antes da persistência. `app/ponto/services/fechamento.py:39-53,1079-1087,1425-1442`, `app/ponto/services/dia_pago.py:393-395`.
-- Os 55 registros fornecidos correspondem à sombra da c63. O impacto numérico da c64, inclusive em competências exportadas, permanece [nao verificado].
-- Identidade Git independente do hash, inventário integral das alterações, DIFF da c64 e opus final [nao verificado].
-
-
-
-## 18/12 10:37 · sessao 248ceec6d176 · MOTOR-LE-O-TURNO · construtor · origem=Code
-
-**Construção t11 entregue.** O diff da t10 foi reaplicado e os casos da t11 foram escritos antes da cura.
-
-- Comercial limita a base do segundo turno ao saldo da jornada diária. [Motor, linha 3728](ponto/motor_calculo_v2.py:3728)
-- Publicação distingue parcelas de turnos diferentes e deduplica repetições. [Janela HE, linha 380](ponto/janela_he.py:380)
-- B retorna ao contrato da BASE e C2 publica os 100 minutos pendentes. [Testes, linha 138](ponto/tests/test_he_jornada_longa_pendente.py:138)
-
-Os REDs esperados na BASE e na t10 estão discriminados no [r.md](r.md:13), acompanhado de **23 mutantes independentes**, com diffs e motivos esperados de falha. [Mutantes](r.md:52)
-
-Sintaxe Python e aplicabilidade dos patches conferidas. Execução Django, morte dos mutantes, impacto em produção e certificação pelo Code e opus [nao verificado].
-
-
-
-_4186 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4188 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

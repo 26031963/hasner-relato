@@ -10181,6 +10181,14 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 11:45 DESPACHO MOTOR-LE-O-TURNO 1/N: sonda do criterio (logs/MOTOR-LE-O-TURNO/sonda_criterio) -> Codex leitura | rodar na sombra -> sessao
 - 11:45 colhido DESLIGADO-PORTA-DO-CHAMADO inteira_m2/r.rc (11:44 rc=0): verde em 2d9c78993, wt=igual; pouso_m2 lancado (aval DESLIGADO-SOLTA-M2-1812-1115), fatia 1/2
 - 11:45 colhido O156 pdf_e1/r.rc (11:44 rc=1): sonda sem colab, horas_folga_trabalhada do DiaPago vazia na comp 10; nao e defeito da obra; refeita em pdf_e2 pela comp 11 na arvore f7d471869
+- 11:47 colhido DESLIGADO-PORTA-DO-CHAMADO pouso_m2/r.rc (11:45 rc=0): fatia 1/2 NO AR em b4ba47a7c, deploy com tres cascas; medida em prod so leitura em logs/DESLIGADO-PORTA-DO-CHAMADO/medida_prod/out.txt
+- 11:48 colhido DESLIGADO-PORTA-DO-CHAMADO medida_prod/r.rc (11:47 rc=0): em PROD 0 chamado de desligado nascido depois do pouso, mas 0 chamado de qualquer pessoa na mesma janela (2 min): ainda nao prova o PRONTO da 1/2, repetir no fim do dia
+- 11:48 DESLIGADO-PORTA-DO-CHAMADO PASSIVO REAL DA FROTA (prod 11:47, logs/DESLIGADO-PORTA-DO-CHAMADO/medida_prod/out_status.txt): 415 vivos de 202 desligados = 244 abertos ou em analise de 63 colabs + 171 registrados de desligamento_revisao; os 48 de 10 do aval 1115 eram so a empresa 2, comp 11 (recorte C5 do caso_m1). Nada aplicado; vale para a 2/2
+- 11:48 PUXA ESMERIL-DA-FABRICA -> SELOS-LENTOS-CENSO-300: bateria e4 em voo
+- 11:52 colhido INTERVALO-PRE-ASSINALADO-CONTRATO sonda_l084/r.rc (11:50 rc=0): sonda lida e na fila da sombra em mede_l084_c68 (arvore 5c4bd06b2, comps 10, 11 e 12)
+- 11:52 colhido INTERVALO-PERGUNTA-A-L084-1812-1145 r.rc (11:50 rc=0): conferencia verde, 0 pergunta de lei; a prova nao gravou porque a minha pergunta nao citava o ID; refeita 11:5x e o construtor c69 so abre com confere.rc gravado
+- 11:52 INTERVALO-PRE-ASSINALADO-CONTRATO RISCO A MEDIR antes do pouso: fora da L-084, pausa cadastrada alem do fim da escala pode pagar HE sem decisao (90 min no caso sintetico Comercial da conferencia, secao E)
+- 11:52 PUXADA INTERVALO-PRE-ASSINALADO-CONTRATO c69 -> vaga 1
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
