@@ -6,10 +6,18 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 17/12/2026 22:26:25.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (38.5 MB). Acoes na janela: **993**.
+**Medido em 17/12/2026 22:29:38.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (38.6 MB). Acoes na janela: **1001**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 22:29:36 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; O=BO-[nome]-DESTRAVA; python3 bin/disjuntor.py --triagem logs/$O/verif_c11/r.md descartado \| tail -1; python3 $S/marca.py $O "colhido $O verif_c11/r.rc (22:29 rc=0): bloqueia 0 fila 2 (relogio da classificacao fora_da_folha.py:147, revalidacao viva no GET portas_retencao.py:247; anteriores, sem chamada nova ao motor); triag ...` |
+| 22:29:32 | Bash |  | `cd /home/ronald/saas-hasner; R=logs/BO-[nome]-DESTRAVA; head -1 $R/verif_c11/r.md \| cut -c1-400; cat $R/inteira_c11/r.rc 2>/dev/null; grep -n "^### B\\|^## \\|^[0-9]\. \*\*" $R/verif_c11/r.md \| head -12 \| cut -c1-250` |
+| 22:27:17 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
+| 22:26:55 | Bash |  | `sleep 20; cd /home/ronald/saas-hasner; cat logs/MOTOR-LE-O-TURNO/construtor_t4/r.rc 2>/dev/null; tail -2 logs/MOTOR-LE-O-TURNO/construtor_t4/codex.out \| cut -c1-200` |
+| 22:26:52 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; O=MOTOR-LE-O-TURNO; R=logs/$O; D=$R/construtor_t4; mkdir -p $D; W=/home/ronald/wt-codex-motor-le-o-turno-195519; H=$(git -C $W rev-parse HEAD); echo $H; git -C $W status --porcelain \| wc -l; sed -n '1,38p' $R/construtor_t3/brief.md > $D/brief.md; cat >> $D/brief.md <<'E' ## PEDIDO (t4) PAPEL: construir. Obra MOTOR-LE-O-TUR ...` |
+| 22:26:39 | Bash |  | `cd /home/ronald/saas-hasner; R=logs/MOTOR-LE-O-TURNO; python3 bin/disjuntor.py --triagem $R/verif_t3/r.md procedente \| tail -1; ls -d $R/construtor_t* \| tail -2; grep -o "W=[^;]*" $R/recorte_t3/lanca.sh \| head -1; L=$(grep -n "^perguntas de lei" $R/construtor_t3/brief.md \| cut -d: -f1); echo L=$L; sed -n "1,${L}p" $R/construtor_t3/brief.md \| grep -n "^## \\|^DECISOES\\|^- [0-9]" \| head; ls $ ...` |
+| 22:26:32 | Bash |  | `cd /home/ronald/saas-hasner; sed -n '3,44p' logs/MOTOR-LE-O-TURNO/verif_t3/r.md \| cut -c1-700` |
+| 22:26:31 | Bash |  | `cd /home/ronald/saas-hasner; R=logs/MOTOR-LE-O-TURNO; cat $R/verif_t3/r.rc $R/inteira_t3/r.rc; head -1 $R/verif_t3/r.md \| cut -c1-400; grep -n "^[0-9]\.\\|^- \*\*\\|^## " $R/verif_t3/r.md \| head -14 \| cut -c1-260` |
 | 22:26:22 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 22:26:18 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; O=PILHA-DA-BATIDA-RECALCULO-INLINE; P=/home/ronald/saas-hasner/logs/$O/decomp_c2; D=/home/ronald/saas-hasner/logs/$O/decomp_c2_sombra; mkdir -p $D; grep -n "Rollback\\|atomic()" $P/pilha_c2.py \| head -4 \| cut -c1-120; cp $P/pilha_c2.py logs/sombra/pilha_batida_medida_v2.py; cat > $D/lanca.sh <<E #!/bin/bash cd /home/ronal ...` |
 | 22:26:12 | Bash |  | `cd /home/ronald/saas-hasner; ls -la logs/sombra/pilha_batida_medida*.py; P=logs/PILHA-DA-BATIDA-RECALCULO-INLINE/decomp_c2; grep -n "set_rollback\\|rollback\\|requests\.\\|urlopen\\|socket\\|subprocess\\|open(.*'w'\\|nome\b\\|cpf\\|matricula" $P/pilha_c2.py \| head -20 \| cut -c1-150` |

@@ -1,7 +1,118 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 22:26** · publicado em **17/12/2026 22:26** (UTC-3)
+> Ultima resposta processada: **17/12/2026 22:29** · publicado em **17/12/2026 22:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 22:29 · sessao 1b2669136722 · BO-[nome]-DESTRAVA · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 2 | proximo: bateria de mutantes e opus final | onde: app/folha/retrato_folha.py:1184
+
+**Parecer:** a c11 atende ao recorte B. O aviso nasce na lavra, usa os juízes existentes e chega à gaveta por data, preservando as portas do C19. Não identifiquei regressão bloqueante no diff. `app/folha/retrato_folha.py:1184–1216,1258,1306,1052–1055`
+
+### 1. Autoridade cadastral
+
+| Caso | Resultado na nova lavra |
+|---|---|
+| 6x1 indefinida, sem folga fixa nem `FolgaDia` no mês civil | Publica o aviso. `app/escala/models.py:1380–1389` |
+| Vínculo trocado durante o mês | Consulta o vínculo da data, respeitando a geradora e sua vigência. `app/escala/alimentacao.py:282–299` |
+| Desligado | Não produz dias de retenção para alimentar o aviso. `app/folha/export.py:1338–1344` |
+| Afastado | Continua sujeito ao retentor. Se houver indefinida retida e defeito cadastral confirmado, recebe o aviso. `app/folha/export.py:1333–1345,1377–1384` |
+| Dia sem vínculo | Não recebe o aviso de folga, embora a ausência de vínculo também possa ter dono CADASTRO. `app/folha/retrato_folha.py:1200–1202` `app/ponto/management/commands/e6_oraculo.py:98` |
+| Outra causa de retenção | Fica fora da seleção. `app/folha/retrato_folha.py:1188–1190` |
+
+Há uma particularidade preexistente: a geradora explicitamente nomeada pela célula pode vencer mesmo com vínculo inativo sem data final. Esse comportamento está selado na própria suíte da autoridade. `app/escala/alimentacao.py:282–299` `app/escala/tests/test_o142_morto_sem_fim_nao_e_dono.py:152–157`
+
+### 2. Dono da divergência
+
+Com os argumentos fornecidos, o juiz devolve necessariamente `CADASTRO` na implementação atual. A chamada consagra a classificação pela autoridade existente, e a condição seguinte respeita sua eventual mudança. O teste inclusive força outra resposta e exige a retirada do aviso. `app/ponto/management/commands/e6_oraculo.py:98–110` `app/folha/tests/test_bo_deise_destrava.py:134–138`
+
+A importação dentro do laço acrescenta acoplamento ao módulo do comando, mas o padrão já existe em serviços de produção. O ramo chamado termina antes de qualquer processamento do oráculo. Dependência indevida ou ciclo de importação demonstrado: zero. `app/escala/services/previsto_cego.py:121,155` `app/ponto/management/commands/e6_oraculo.py:98–99`
+
+### 3. Identidade da data
+
+**Compatível.** Os motivos e as publicações usam strings ISO. O aviso converte temporariamente para `date` ao consultar o cadastro e volta para ISO antes de gravar. As chaves diárias correspondentes continuam sendo strings na gaveta. `app/folha/portas_retencao.py:309,191–244` `app/folha/retrato_folha.py:1188,1212`
+
+O `setdefault` reaproveita o dia existente. Se faltar estado diário para aquela data, cria sua representação visual. O rótulo anterior, quando presente, é preservado. `app/folha/retrato_folha.py:1052–1055`
+
+### 4. Censo de escritores e leitores
+
+| Campo ou insumo | Escritor | Leitores pertinentes |
+|---|---|---|
+| `tipo_ciclo`, `folga_dia_semana` | `app/escala/services/cadastro_tipo.py:156–180,263,309` | `app/escala/models.py:1380–1389` |
+| `FolgaDia`, vínculo e data | `app/escala/folgas.py:210–213,356–357` | `app/escala/models.py:1388–1389` |
+| Vínculo, vigência, ativa | `app/colaboradores/services/vinculo.py:289,639,841–842` | `app/escala/alimentacao.py:150–162,282–299` |
+| `escala_geradora`, `veredito` | `app/ponto/portas/celula.py:344–350,1696` | `app/escala/alimentacao.py:282–299` `app/folha/export.py:1415–1441` |
+| `colab`, `datas`, `motivos_por_dia` | `app/folha/fora_da_folha.py:251–279` `app/folha/retrato_folha.py:1282–1304` | União, aviso, recorte, PDF, lista, raio-X e portas. `app/folha/retrato_folha.py:101–121,970–984,1188,1353` `app/folha/portas_retencao.py:136–159` |
+| `dias_sem_leitura`, `dias_sem_porta` | `app/folha/fora_da_folha.py:256–272` `app/folha/retrato_folha.py:1289–1290` | `app/folha/portas_retencao.py:174–188` `app/folha/vigia_retido_calado.py:84–87` |
+| `tarefas_retencao` | `app/folha/portas_retencao.py:285–314` `app/folha/retrato_folha.py:1295` | `app/folha/portas_retencao.py:130–244` `app/folha/retrato_folha.py:1033–1065,1113–1116` |
+| `avisos_cadastrais.{data,dono,texto}` | `app/folha/retrato_folha.py:1211–1215,1305–1306` | União e apresentação diária. `app/folha/retrato_folha.py:979–984,1052–1055` |
+| Rótulo diário | `app/folha/portas_retencao.py:266–269` `app/folha/retrato_folha.py:1055` | `app/colaboradores/views.py:1090` `app/templates/folha/_retrato_o_que_fazer.html:92–95` |
+
+O escritor persistente dos campos da foto continua sendo `app/folha/management/commands/lavrar_retrato_folha.py:77–79`.
+
+**Efeito nos demais leitores:**
+
+- PDF, lista e raio-X continuam lendo os motivos diários, sem incorporar o aviso. `app/folha/views_retrato.py:294,442–455,537`
+- O pacote de testes do PDF exercita essas mesmas portas HTTP. `app/folha/tests/test_retrato_pdf_pacote.py:160,169`
+- A sonda retorna antes da composição do aviso, preservando inclusive a comparação literal de rótulo. `app/folha/retrato_folha.py:1049–1055` `app/folha/management/commands/sondar_botoes_do_retrato.py:69–82`
+- Vigia, contador e legenda conservam suas fontes. `app/folha/vigia_retido_calado.py:77–87` `app/folha/retrato_folha.py:153–156,1141`
+- A API de prontidão da folha usa `classificar_export`. Consumo do aviso por aplicativo externo [nao verificado]. `app/api/views_mensageria.py:166–181`
+
+### 5. Dinheiro, TXT e foto
+
+A chave é acrescentada ao JSON do Retrato após a classificação. O TXT continua lendo `classificar_export` e os fechamentos. Seu hash é calculado sobre o conteúdo do arquivo. `app/folha/retrato_folha.py:1256–1306` `app/folha/export.py:802–851,568–579`
+
+A relavra atualiza a mesma foto, inclusive quando apenas o aviso muda. A unicidade permanece por empresa, mês e ano. Uma competência exportada pode ter sua foto informativa relavrada pela operação existente, sem alteração do registro financeiro pelo código novo. `app/folha/models.py:350–369` `app/folha/management/commands/lavrar_retrato_folha.py:77–79`
+
+Foto antiga sem a chave continua abrindo. O comparativo de fotos verifica a existência de mais de um retrato, sem comparar seu conteúdo. `app/folha/retrato_folha.py:1052,761–791`
+
+Igualdade efetiva dos hashes e valores exportados em produção [nao verificado].
+
+### 6. Frescor da gaveta
+
+O aviso permanece como publicado até a próxima relavra bem-sucedida daquela competência. Registrar uma folga corrige o cadastro e relavra células. A atualização do Retrato ocorre pelo lavrador próprio, encadeado após `vigiar_txt_dominio` e `processar_cartorio`. `app/escala/folgas.py:350–361` `app/config/crons.py:1769–1771`
+
+A rodada automática cobre a competência atual e a anterior. Competências mais antigas exigem lavra explícita. O intervalo efetivo de atualização em produção [nao verificado]. `app/folha/retrato_folha.py:1425–1440` `app/folha/management/commands/lavrar_retrato_folha.py:57–65`
+
+### 7. Custo
+
+Por empresa e competência:
+
+- Sem candidatas, zero consultas novas.
+- Com candidatas, duas consultas de carga em lote, mais uma eventual para geradoras faltantes.
+- Uma consulta `exists()` por vínculo e mês civil distintos que sejam 6x1 sem folga semanal.
+
+`app/folha/retrato_folha.py:1188–1207` `app/escala/alimentacao.py:75–79,150–162,364–370` `app/escala/models.py:1385–1389`
+
+Portanto, há custo proporcional aos vínculos-mês candidatos, com memoização eliminando a repetição por dia. Total de consultas e tempo adicional na frota inteira [nao verificado].
+
+### 8. RED, mutantes e delta c11
+
+O anexo x9 registra candidata verde com 1.378 testes e RED com duas falhas, ambas nos novos testes. As mensagens completas das asserções que falharam estão [nao verificado]. `x_9_red.txt:1–4` [nao verificado]
+
+| Teste | O que efetivamente exige | [nao verificado]
+|---|---|
+| Lavra e gaveta | Datas exatas, vínculo histórico, mês civil, exclusão de outro motivo e de ausência de vínculo, independência de LIMBO, memoização e leitura do aviso gravado. `app/folha/tests/test_bo_deise_destrava.py:92–138` |
+| Foto unida | Preservação da segunda linha, texto por perfil, resposta devida, portão, rótulo anterior, foto legada e estados da sonda. `app/folha/tests/test_bo_deise_destrava.py:140–191` |
+
+**Delta c11 aprovado.** O e3 extrai a função adicional para executar a lavra real em memória. Sua fixture não contém `motivos_por_dia`, portanto percorre a saída vazia do auxiliar e mantém as asserções originais de publicações e URLs. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:934–976` `app/folha/retrato_folha.py:1188–1192`
+
+Os lambdas passam a fixar o vínculo da iteração. As asserções de fio, destino, botão e alcance continuam presentes. `app/folha/tests/test_os6_fio_unico_sem_banco.py:480–510,534–560`
+
+**Mutante adicional a conferir:** reaproveitamento do cache cadastral entre lavras. O cenário necessário é lavrar, cadastrar uma `FolgaDia` no mês, abrir a foto antiga e relavrar. O teste atual altera a resposta do dono, sem alterar realmente a folga. `app/folha/tests/test_bo_deise_destrava.py:134–138` `app/folha/retrato_folha.py:1197–1207`
+
+Os dublês do C19 isolam a apresentação do aviso, mas limitam a prova sobre o caminho integral de revalidação das portas no GET. `app/folha/tests/test_bo_deise_destrava.py:97–105,145–154`
+
+### 9. Classes de reprovação e fila
+
+Juízes novos = 0. Derivação nova de retenção = 0. O dono cadastral ocupa campo próprio, enquanto o dono mensal conserva o significado de fio. O texto do aviso corresponde literalmente ao brief e é conferido no HTML. `app/folha/retrato_folha.py:1184–1216,1256–1258,1293,1306` `app/folha/tests/test_bo_deise_destrava.py:26–27,88–90`
+
+**Fila 2, ambas preexistentes:**
+
+1. **Relógio da classificação.** `dias_que_seguram` recebe o dia da borda, mas `classificar_export` ainda pode consultar outro instante próximo da meia-noite. A obra não acrescenta leitura de relógio. `app/folha/fora_da_folha.py:147–154,218`
+2. **Revalidação viva no GET.** O caminho anterior de destinos pode alcançar C19, Resolver e calendário. A leitura do aviso ocorre depois dessa revalidação e não acrescenta chamada ao motor. `app/folha/portas_retencao.py:247–263` `app/chamados/services/tarefa_do_dia.py:758–767` `app/colaboradores/services/calendario.py:685` `app/folha/retrato_folha.py:1037–1055`
+
+**Despacho:** liberar para a bateria de mutantes conforme MUTANTE-SO-NO-FIM-1712-1745, antes do opus final. Resultado dessa bateria [nao verificado]. `app/docs/CORTES.md:706`
 
 ## 17/12 22:26 · sessao 5aa8a932184f · MOTOR-LE-O-TURNO · verificador · origem=Code
 
@@ -2827,15 +2938,4 @@ Linha para o corpo do commit: [nao verificado]
 
 `LEI-AKITA: Single Source of Truth — preservar a autoridade da janela do motor e conferir os gabaritos pelo aval V2.`
 
-## 17/12 20:31 · sessao 77115e1ca902 · - · - · origem=Ronald (tmux)
-
-Achados motor enviados ao agente principal, com linhas exatas do x_2 contadas a partir da âncora 1002.
-
-- Comp 10: os 11 FP se dividem em oito da cauda e três da dobra. A correção proposta testa a consequência mensal de cada modificação mediante contraprova em memória, com alimentação idêntica. A eliminação dos FP permanece [nao verificado]. `x_2_roteiro_estrat3.py:1455`, `:1538`, `:2198`.
-- A leitura da dobra omite a promoção de folga-feriado no fechamento mensal. O contrafactual da função pura cobre ambos os caminhos. `app/ponto/motor_calculo_v2.py:774`, `app/ponto/services/fechamento.py:1201`, `app/ponto/services/dia_pago.py:147`.
-- A contraprova de vínculo pode recuperar fotos encadeadas, porém alterações sem trilha e células cuja geradora histórica não é reconstruível permanecem indeterminadas. `app/colaboradores/services/vinculo.py:29`, `:366`, `:982`, `app/escala/alimentacao.py:281`.
-- Jornada curta continua hipótese. O cadastro `intervalo_indenizavel` não é consumido pelo motor atual e a obra correspondente segue registrada. `app/ponto/motor_calculo_v2.py:925`, `app/docs/BACKLOG.md:2902`.
-
-Nenhum arquivo criado, alterado ou removido.
-
-_3990 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3991 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
