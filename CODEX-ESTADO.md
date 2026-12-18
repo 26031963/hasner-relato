@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 19:06** · publicado em **18/12/2026 19:06** (UTC-3)
+> Ultima resposta processada: **18/12/2026 19:08** · publicado em **18/12/2026 19:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 19:08 · sessao f7e71914b5e1 · - · - · origem=Ronald (tmux)
+
+- `ping`: rc 0, linha `pista ok <campos> AAAA-MM-DD HH:MM:SS`. Data obrigatoriamente no final, parseável. `nucleos=` pode aparecer no miolo, assim como `versao=<hash>`. Qualquer quebra elimina o host da rota. `bin/suite.sh:501-504`, `bin/tests/test_suite_rota_pista.sh:59`.
+- `estado`: rc 0 e linhas exclusivamente `<id> fim rc=N`, `<id> rodando desde AAAA-MM-DD HH:MM:SS`, `<id> na fila`, ou linhas brancas. ID com dez dígitos, `_`, oito hexadecimais minúsculos. Campo adicional invalida a consulta. Ordem dos terminados importa para a estimativa. `bin/suite.sh:505-524`.
+- `pede`: `pede <sha> [--parallel N] --only <labels...>`. Aceite é linha exata `<10 dígitos>_<primeiros 8 hex do sha>`, mesmo se rc 255. Sem ID, há recusa e tentativa da outra pista elegível. `bin/suite.sh:637-680`.
+- `espera`: rc da suíte, recibo com cabeçalho `id=<job> sha=<40> rc=N inicio=AAAA-MM-DD HH:MM:SS fim=AAAA-MM-DD HH:MM:SS`, corpo `imagem=... pg=... nucleos=N oom=N`. `Ran` e veredito opcionais, mas precisam coincidir com o log quando presentes. Contradições, recibo incompleto, rc divergente e OOM causam recusa. O tratamento especial de rc 255 preserva recibo de pouso rc 0 já recolhido, quando a releitura é vazia ou idêntica. `bin/suite.sh:685-755`, `bin/pista_certifica.sh:17-24,58-79`.
+- `log <id> 1000000`: rc 0 e stdout bruto do mesmo job/host. Verde do recorte exige `Ran N` positivo e `OK`. Vermelho real exige `FAILED (` e `Ran N` positivo e SHA correto. Pouso verde exige ainda as três provas do certificador, identidade do job, camadas da imagem, SHA, argv inteiro, contagem Found−podados=Ran, rc0 e oom0. `bin/suite.sh:756-809`, `bin/pista_certifica.sh:41-117`.
+- `cancela <id>`: contrato escrito de volta superada da mesma obra, ID deixa de aparecer em `estado`, `espera` retorna rc130, ID inexistente rc2, cancelamento em voo mata container e limpa banco de teste. `app/docs/RELATO-ARQUIVO.md:45752`. Rc0 de cancelamento registrado em `app/docs/RELATO.md:5482`. Texto exato da resposta do servidor [nao verificado].
+- Disjuntor analiza comandos, sem consumir respostas do servidor. `ssh pista espera` sem redirecionamento é negado, terceira consulta de `ssh pista estado` ao mesmo alvo em 600 s é negada. Reconhecimento literal de `pista` deixa `pista3` escapar. `bin/disjuntor.py:4002-4003,4035-4040,4234-4239,4260-4300`; `bin/tests/test_agente_no_modelo.sh:266,279-281,303-304`.
+- Impacto estado lê `logs/suites.log`, com cinco campos TSV por linha, `fim`, `executor`, `job`, `escopo`, `rc`. Executor `pista3|pista|vm`, escopo `inteira|recorte`, rc `0|1`. Recibo divergente ou inválido gera `nao sei`. `bin/suite_impacto_estado.py:26-59`, `bin/tests/test_suite_impacto.py:1172-1200`.
+- Impacto mapa roda no app materializado, exige `HASNER_SHA`, motivo `pre-opus <OBRA>`, `--parallel` 1–8, padrão 4. Publica somente execução verde íntegra com cobertura e descoberta completas. Integração concreta com servidor ausente [nao verificado]. `bin/suite_impacto_mapa.py:449-527`.
+- Obra concorrente SUITE-POR-IMPACTO pretende escrever `logs/suites.log` por `bin/suite.sh`, com nove campos. Alterações relatadas em `bin/suite.sh`, `bin/recursos.sh`, `bin/suite_impacto_estado.py` e `bin/tests/test_suite_impacto.py`. `app/docs/PROMPTS.md:3515`, `app/docs/RELATO.md:6801-6803,7346`. O leitor desta cópia ainda exige cinco campos, conforme `bin/suite_impacto_estado.py:46-52`.
+
+## 18/12 19:08 · sessao 1457da3b29e2 · - · - · origem=Ronald (tmux)
+
+- **Entrada de obra.** `CLAUDE.md:233-238` exige as três respostas. JA FAZ? O cliente ainda opera por quantidade de jobs, conforme item 1. QUANTO AFETA? Duas suites de 8 em dez núcleos, carga 30, CPU sem ociosidade, consultas de 32 s e 13 s, NOC com falso zero e timeout (`x_3_aval.txt:1`). Colaboradores, dias e impacto financeiro [nao verificado]. CABE NA ORIGEM? Sim, no servidor de admissão, conforme `CLAUDE.md:11-16,26-30`. O corte caracteriza bug no caminho de toda obra (`x_3_aval.txt:1`, `CLAUDE.md:24-25,163-165`).
+
+- **Arquivos e classificação.** `bin/suite.sh`, novo servidor e consumidores de estado ficam fora da lista fechada atual. `bin/pista_certifica.sh` e `bin/disjuntor.py` pertencem à lista. A classificação dos selos leva em conta os nomes dos arquivos fechados no conteúdo da cópia ou base (`bin/codex_pergunta.sh:293-303`). São fechados `bin/tests/test_suite_rota_pista.sh:15,44,92`, `bin/tests/test_pista_certifica.sh:2,12,63` e `bin/tests/test_disjuntor.sh:2,6,24`. A cláusula pétrea vigente exige Codex construtor, opus conferindo, mão única, opus final e APROVA-DIFF para esta obra (`CLAUDE.md:293-304`). Localização dos painéis na cópia [nao verificado].
+
+- **Obras concorrentes.** PETREA-CODEX-1212-0945 tem a fatia wrapper, disjuntor e selo aberta (`app/docs/BACKLOG.md:2966`). SELOS-LENTOS-CENSO-300 foi puxada e toca disjuntor e selos pétreos (`:1528`). ESMERIL-DA-FABRICA tem a fatia REGISTRO DO JOB aberta, afetando os lançadores atuais e um leitor (`:2965`, `app/docs/PROMPTS.md:3999`). ROTA-D-POR-TAMANHO está aberta para a mesma estimativa, destinada ao runner (`app/docs/BACKLOG.md:2444`). ROTA-PISTA-PRIMEIRO tem registro antigo de construção (`:2338`), mas pousou em `e4dc3c948` (`app/docs/PROMPTS.md:3480`). TRAVA-MENOS-FILA-COM-SELO registra os mesmos `suite.sh` e selo de motivo (`app/docs/BACKLOG.md:3322`), com conduta restaurada (`CLAUDE.md:146-150`). Execução efetiva atual das raias [nao verificado].
 
 ## 18/12 19:06 · sessao c56f38d08ad0 · REGISTRO-LIMPO · leitura · origem=Code
 
@@ -2645,24 +2666,4 @@ Impacto financeiro e medições de frota [nao verificado]. Isso impede declarar 
 
 **perguntas de lei: 0** — a L-118 resolve o procedimento e determina quando uma pergunta individual deve subir. `app/docs/LEIS.md:141`.
 
-## 18/12 18:28 · sessao 26074191036f · - · - · origem=Ronald (tmux)
-
-- A marca `**FECHADA** ARQUIVADA 18/12 ...` satisfaz o juiz e o regex usado pelo selo. `bin/hook_stop_fila1.py:59-67,174-188`, `bin/tests/test_hook_estado_e_a_coluna.sh:94-104`.
-- Obras marcadas deixam a lista andável, entram na lista das que não andam e saem da lista de travas. `bin/hook_stop_fila1.py:297-324,399-434`.
-- O disjuntor deixa de exigir censo para obras retiradas da fila viva. `bin/disjuntor.py:3273-3284,3888-3890`.
-- O vigia pode considerar satisfeita a dependência de outra obra mesmo fora de RAIAS. `bin/rc_sem_colher.py:643-645,663-675`.
-- O painel de interrompidas passa a considerar a obra encerrada, descontando-a das abertas ou antigas. Mover integralmente o estado anterior para descrição pode retirá-la também do universo histórico. `bin/interrompidas_estado.py:105-135`, `bin/gerar_estado.py:218-235`.
-- O handoff retira obras fechadas dos avais não cumpridos, da raia do contrato 20 e das travas. `bin/handoff_sessao.sh:180-188,224-231,309-314`.
-- O resumo BACKLOG-TOPO mantém predicado próprio e pode continuar exibindo obras arquivadas como abertas. `bin/gerar_backlog_topo.py:6,18-32`.
-- O fabricante tem filtro próprio que reconhece `fechad` somente no escalonamento de item sem `livre`. Preservar `livre` na célula pode conservar elegibilidade. `bin/fabricante_alvo.py:255-280`.
-- O teto de 300 está na L-109 e no escritor. `app/docs/LEIS.md:137`, `bin/backlog_estado.py:22,52-55`. Nenhum outro enforcement do teto encontrado na busca textual.
-
-## 18/12 18:28 · sessao 246286af36c7 · - · - · origem=Ronald (tmux)
-
-- RAIAS viva está no comentário com carimbo igual a ORDEM-VIVA-TOPO. O leitor divide as raias por `;`, `=` e `,`, preservando IDs inteiros. `app/docs/BACKLOG.md:8-17`, `bin/rc_sem_colher.py:166-170,679-699,828-857`.
-- A convenção de pasta é `logs/<OBRA>`, com janela de 24 horas. Recomendo verificar metadados da pasta e descendentes, inclusive arquivos alterados em diretórios antigos. A atividade atual permanece [nao verificado]. `bin/rc_sem_colher.py:229-285`.
-- Existem donos nomeados antes da seção alvo, como O-OUTBOX e E4D-CONTRATO-ROTA-B. `app/docs/BACKLOG.md:818,841,1364`.
-- Alguns donos são descritos por aliases ou destino administrativo, exigindo tratamento explícito. `app/docs/BACKLOG.md:995,2191,2244,2617`.
-- O campo fonte do anexo fornece a referência curta adequada, com validação estrita do padrão de nomes dos anexos. A correspondência integral dos vereditos permanece [nao verificado].
-
-_4464 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4466 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
