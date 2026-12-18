@@ -1,7 +1,762 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 19:03** · publicado em **18/12/2026 19:04** (UTC-3)
+> Ultima resposta processada: **18/12/2026 19:06** · publicado em **18/12/2026 19:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 19:06 · sessao c56f38d08ad0 · REGISTRO-LIMPO · leitura · origem=Code
+
+RESUMO: achado 78 | proximo: ensaio do script integral | onde: app/docs/LEIS.md:137
+
+| Grupo | N | Destino |
+|---|---:|---|
+| CURTA | 66 | Completar as células e preservar integralmente o texto antigo. `bin/backlog_estado.py:48-55` |
+| REPETIDA | 3 | Desempatar pela posição histórica e pela prova textual, inclusive após arquivamento. `app/docs/BACKLOG.md:2465,2724,2914` |
+| LOGS_24H | 4 | Aguardar `--libera ID`. [nao verificado] |
+| SEM_DONO | 3 | Aceitar cadastro para 2617 e aguardar `--dono` para 2167 e 2652. `app/docs/BACKLOG.md:2167,2617,2652` |
+| AUSENTE | 2 | Marcar nas linhas com o sufixo literal de substituição. `app/docs/BACKLOG.md:2205,2206` |
+
+Os 78 são os casos do diagnóstico fornecido em `x_4_pedido_2.md:2-6`. O total efetivamente liberado permanece [nao verificado].
+
+**Leitores do RELATO-ARQUIVO.md**
+
+| Leitor | Efeito da seção nova |
+|---|---|
+| `bin/retencao_disco.py:354-381,537-540` | Lê todos os documentos para proteger logs citados. As referências históricas continuam acessíveis. |
+| `bin/esmeril_celula_censo.py:207-234` | Lê Markdown para localizar menções textuais. Pode mudar a lista de arquivos que mencionam uma função. |
+| `bin/esmeril_turno_censo.py:307-336` | Mesmo efeito sobre as menções textuais. |
+| `bin/tests/test_esmeril_celula_censo.sh:30-47` e `bin/tests/test_esmeril_turno_censo.sh:40-58` | Julgam contadores derivados do código. A seção nova não interfere nesses contadores pela leitura estática. |
+| `bin/relato.sh:227-246` | Publica uma lista explícita de documentos que exclui o arquivo histórico. |
+| `bin/tests/test_relato_guarda_pedido_de_patch.sh:309` | Examina o RELATO vivo. |
+| `app/core/tests/test_no_relato_tem_secao_pinada.py:46-53` | Exercita o escritor sobre um RELATO de teste. |
+
+**Efeitos no BACKLOG**
+
+- O hook reconhece a marca terminal e as linhas completadas. `bin/hook_stop_fila1.py:157-176,295-310`
+- O painel de interrupções deixa de apresentar as interrupções arquivadas, pois procura essa informação na célula de estado. Isso pode atingir V3-E1 e OTIMIZA-1. `bin/interrompidas_estado.py:102-126`, `app/docs/BACKLOG.md:2836,2838`
+- Persiste o achado do gerador BACKLOG-TOPO, que pode apresentar uma obra O-NN arquivada entre as abertas. `bin/gerar_backlog_topo.py:19-26`
+
+O script reutiliza a trava de diretório adotada pelo escritor do RELATO. A coordenação com escritores que dispensam essa trava permanece [nao verificado]. `app/core/esteira_vigia.py:839-866`
+
+**Não verificado** — execução do script, atividade viva, acesso aos logs, resultado dos selos e segunda execução sobre os arquivos efetivamente alterados. Esta leitura não realizou gravações.
+
+```python
+#!/usr/bin/env python3
+import argparse
+from collections import Counter, defaultdict, namedtuple
+import fcntl
+import hashlib
+import os
+from pathlib import Path
+import re
+import stat
+import sys
+import tempfile
+import time
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path.cwd() / "bin"))
+import hook_stop_fila1 as H
+
+
+BACKLOG = Path("app/docs/BACKLOG.md")
+ARQUIVO = Path("app/docs/RELATO-ARQUIVO.md")
+LOGS = Path("logs")
+
+CORTE = "REGISTRO-LIMPO-1812-1830"
+
+SECAO = (
+    f"## {CORTE}: estados arquivados do BACKLOG"
+)
+
+FIM_ARQUIVO = f"<!-- {CORTE}:FIM -->"
+
+TETO = 300
+JANELA_NS = 24 * 60 * 60 * 1_000_000_000
+
+ALVOS = {"FEITA", "ABSORVIDA", "MORTA", "SEM PROVA"}
+
+ESPERADO = {
+    "FEITA": 178,
+    "ABSORVIDA": 110,
+    "MORTA": 33,
+    "SEM PROVA": 42,
+    "DIVIDA": 229,
+}
+
+TOTAL_ALVOS = sum(ESPERADO[b] for b in ALVOS)
+
+CABECALHO = "## OBRAS PEDIDAS POR PROMPT (fora do registro por sitio)"
+FIM = "<!-- OBRAS:FIM -->"
+
+MARCA = " **FECHADA** ARQUIVADA 18/12 REGISTRO-LIMPO"
+
+# app/docs/BACKLOG.md:1366
+LARGURA_TABELA = 7
+
+FONTE = re.compile(
+    r"logs/AUDITA-REGISTROS/consolida/"
+    r"(?:x_[1-6]_cemiterio_l[1-6]\.md"
+    r"|x_7_semprova_s1\.md"
+    r"|x_8_semprova_s2\.md"
+    r"|x_9_sonda\.txt):[1-9][0-9]*"
+)
+
+Veredito = namedtuple(
+    "Veredito", "numero obra balde dinheiro fonte prova"
+)
+
+Entrada = namedtuple(
+    "Entrada", "oid coluna estado"
+)
+
+Alteracao = namedtuple(
+    "Alteracao", "registro marca entrada nomes_logs"
+)
+
+Foto = namedtuple("Foto", "bruto st")
+
+ArquivoLido = namedtuple(
+    "ArquivoLido", "texto entradas posicao_insercao"
+)
+
+
+class ErroEntrada(ValueError):
+    pass
+
+
+class ErroConferencia(ValueError):
+    pass
+
+
+# Donos expressamente presentes nas provas de x_1.
+DONOS_X1 = """
+1464 O271
+1511 PREVISTO-ZERADO-SEM-GUARDA; REGEN-09-PREVISTO-612-935
+1512 O50-DESLIGAR-ENCERRA-TUDO; O50-CELULA-APOS-DESLIGAMENTO
+1564 ATA-X-TURNO; ESCALA-NAO-DESCREVE
+1621 O167; O-OUTBOX; VARREDURA-VIRA-EVENTO-24-CRONS
+1660 FOLHA-ESTRATIFICA-1712-1845
+1730 PERGUNTA-RESPONDIDA-E-MARCO-ACESO
+1737 C5-FALTA-MAIOR-QUE-PREVISTO
+1741 CRON-NAO-CABE-SOMBRA-65-MIN
+1758 MOTOR-LE-O-TURNO
+1800 FURO-APURADO-FALSO-EM-20378-LINHAS
+1829 PERGUNTA-SEM-SELO
+1863 V3-BATERIA-DE-CASOS-PELA-REGRA
+1890 PAR-RELAMPAGO-A-LISTA-DO-ADMIN
+1945 SELOS-DE-HOST-VERMELHOS-NO-MAIN
+1958 REABRIR-PERGUNTA-A-PREMISSA
+1959 REABRIR-PERGUNTA-A-PREMISSA
+1973 V-FASE-DONO-AS-OF
+1983 MANHA-0511
+1986 ORDEM-VIVA-2811-1310
+1987 ORDEM-VIVA-2811-1320
+1988 ORDEM-VIVA-2811-1350
+1989 ORDEM-VIVA-2811-1355
+1990 ORDEM-VIVA-2811-1400
+1991 ORDEM-VIVA-2811-1405
+1992 ORDEM-VIVA-2811-1450
+2051 CODEX-FECHA-A-VOLTA-VIVA; COLHEITA-NUM-BASH
+2057 FAXINA-E-N4
+2063 ORDEM-POS-E4A2
+2107 LEI-H12H06-B-A
+2120 P4-SYNC-FERIADO; MAPA-TRAVAS
+2121 SUITE-OOM-ESTADOS-ANTES-2211-1025; WATCHDOG-NOS-LANCADORES [nao verificado]
+2122 SIMPLIFICA-V3-2211-1726
+2147 SELOS-DE-HOST-VERMELHOS-NO-MAIN; ATOMICIDADE-PORTA-NO-MAIN; ORFAOS-DOS-CENSOS-DE-HOST; GRADE-FONTE-EM-DADOS
+2154 E1-PREVISAO-24H
+2178 FERIADO-UM-JUIZ
+2183 BO-TRI-R6-6-CDV-D2-ROTULO
+2190 E4C-F1-B2b
+2191 E4C no modelo da F8
+2203 FERIADO-P4-MINIMO-V2-2211-1105
+2205 SIMPLIFICA-V2-2211-1202
+2206 SIMPLIFICA-V3-2211-1726
+2209 CLAUDE-MD-ENXUTO-2
+2222 E4C-F5-CONSTROI; E4C-F5-SILENCIO-ADMIN; E4D-PROJECAO-UM-ESCRITOR
+2228 RAIZ-DA-DISPUTA
+2232 VINCULO-LINHA-DO-TEMPO; VIGENCIA-SOBREPOSTA-COL515
+2233 E4D-PROJECAO-UM-ESCRITOR
+2237 GRADE-FONTE-EM-DADOS; INVENTARIO-PELA-REGRA
+2243 TIPO-NA-FONTE
+2245 RAZAO-DA-SOBRA
+2286 DIA-DA-BATIDA-JUIZ-UNICO; MOTOR-LE-O-TURNO
+2296 BO-[nome]-0611-V2
+2317 ORACULO-E6-43-DEFEITOS; MOTOR-LE-O-TURNO-DIA-DO-PAR
+2320 N4-CONTRATO-V2
+2323 E4D-CONTRATO-ROTA-B
+2326 CUSTO-DE-COORDENACAO
+2346 SELOS-DE-HOST-VERMELHOS-NO-MAIN; SELOS-DE-HOST-SALDO-M10
+2347 FAXINA-E-N4
+2362 E4C-F5-82-FALTA
+2365 DESLIGADO-PORTA-DO-CHAMADO
+2369 INVENTARIO-PELA-REGRA; INVENTARIO-GERADOR
+2404 INVENTARIO-PELA-REGRA
+2413 E4D-PROJECAO-UM-ESCRITOR; E4D-CONTRATO-ROTA-B
+2415 E4D-PROJECAO-UM-ESCRITOR
+2425 E4C-F5-INSTANTE
+2448 CUSTO-DE-COORDENACAO; PISTA3-NA-ESTEIRA; CRON-15-FIM-0512-1100
+2454 AGENTE-NO-MODELO-V5; CODEX-FAZ-TUDO-WRAPPER-2
+2457 E4D-PROJECAO-UM-ESCRITOR
+2458 E4D-PROJECAO-UM-ESCRITOR
+2459 E4D-PROJECAO-UM-ESCRITOR
+2460 E4D-PROJECAO-UM-ESCRITOR
+2489 ESPURIA-TELA-C11-FILA
+2502 E3-RESTO-R3; E4C-F1-NOVA-JUIZ-RESPONDIDA
+2521 APOSENTA-ORACULO-1112-1645
+2533 COMPETENCIA-PAGA-UM-JUIZ
+2543 SELOS-DE-HOST-VERMELHOS-NO-MAIN; ATOMICIDADE-PORTA-NO-MAIN; ORFAOS-DOS-CENSOS-DE-HOST
+2577 CLASSE-D/LU2-07
+2582 INTERMITENTE-CONVOCACAO-CADASTRO; O10-TROCA-DE-PLANTAO-ENTRA
+2616 FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO
+2648 BUG-PAR-DO-INTERVALO-EM-DOIS-ATOS
+2653 E3-RESTO-R3-MATRIZ
+2658 E3-RESTO-R2
+2659 E3-POUSA-O-VERDE; E3-RESTO-R3 [nao verificado]
+2663 PISTA2-JA; ROTA-PISTA-PRIMEIRO; PISTA-CERTIFICA-POUSO [nao verificado]
+2670 UI-ANEXO-AUSENCIA; O30; O30-F3-CONSTRUIR; HJ-058
+2682 RAIZ-DA-DISPUTA
+2684 GRADE-MESTRA
+2685 GABARITO-FABLE-VIRA-SOMBRA
+2712 GRADE-MESTRA
+2740 F5-CONTRATO-V2
+2775 SELOS-HOST-VERMELHOS-HEAD; SELOS-DE-HOST-VERMELHOS-NO-MAIN
+2778 ESMERIL-V2
+2787 FERIADO-POR-POSTO
+2817 SELOS-HOST-VERMELHOS-HEAD; SELOS-DE-HOST-VERMELHOS-NO-MAIN
+2819 E4CAL-L1-P1
+2826 BACKFILL-UNICO
+2838 SUITE-POR-IMPACTO [nao verificado]
+2849 TIPO-ATA-12-CHAVES-A
+2859 EV-NA-BRECHA-1611; R1-SEM-DONO-2611
+2862 APOSENTA-ORACULO-1112-1645
+2866 O48; O252; O254; O257
+2867 PORTAO-FATURAMENTO-RESTO
+2870 MIUDOS-REABRE-O-ITEM-3
+"""
+
+
+# app/docs/BACKLOG.md:2205-2206
+SUBSTITUIDAS = {
+    (2205, "SIMPLIFICA-2211-1040"):
+        "SIMPLIFICA-V2-2211-1202",
+    (2206, "SIMPLIFICA-V2-2211-1202"):
+        "SIMPLIFICA-V3-2211-1726",
+}
+
+
+# app/docs/BACKLOG.md:2465,2724,2914
+DESEMPATES = {
+    (2465, "E4C-F5-FILA-OPUS"): (
+        ("Iterator", "Casefold"),
+        ("3 fontes de respondida", "iterator", "casefold"),
+    ),
+    (2724, "BUG-PLANTIO-NOTURNO-MAIS-1"): (
+        ("app/api/views.py:739",
+         "migrar_data_evento_dia_do_turno.py:445"),
+        ("COMPLEMENTO de FIO-E0-V4-E1-ENTRADAS",
+         "itens 13/14"),
+    ),
+    (2914, "DECLARADO-X-GRAVADO"): (
+        ("14 pares de 13 colaboradores", "guarda de 60 min"),
+        ("14 plantadas/13 pessoas", "janela 60"),
+    ),
+}
+
+
+def exige_entrada(condicao, mensagem):
+    if not condicao:
+        raise ErroEntrada(mensagem)
+
+
+def exige_conferencia(condicao, mensagem):
+    if not condicao:
+        raise ErroConferencia(mensagem)
+
+
+def le_vereditos(caminho):
+    registros = []
+
+    for n, linha in enumerate(
+        caminho.read_text(encoding="utf-8").splitlines(), 1
+    ):
+        if not re.match(r"^\s*\d+\s*\|", linha):
+            continue
+
+        partes = linha.strip().split(" | ", 5)
+
+        exige_entrada(
+            len(partes) == 6,
+            f"x_1:{n}: formato invalido",
+        )
+
+        numero, obra, balde, dinheiro, fonte, prova = (
+            campo.strip() for campo in partes
+        )
+
+        exige_entrada(
+            numero.isdecimal() and bool(obra),
+            f"x_1:{n}: identificacao invalida",
+        )
+
+        exige_entrada(
+            balde in ESPERADO,
+            f"x_1:{n}: balde invalido",
+        )
+
+        registros.append(
+            Veredito(int(numero), obra, balde, dinheiro, fonte, prova)
+        )
+
+    contagem = Counter(v.balde for v in registros)
+    print("BALDES X_1", dict(contagem))
+
+    exige_entrada(
+        contagem == Counter(ESPERADO),
+        f"Universo divergente: {dict(contagem)}",
+    )
+
+    return registros
+
+
+def assinatura(st):
+    return (
+        st.st_dev,
+        st.st_ino,
+        st.st_size,
+        st.st_mtime_ns,
+        st.st_ctime_ns,
+        st.st_mode,
+        st.st_uid,
+        st.st_gid,
+    )
+
+
+def foto(caminho):
+    antes = os.lstat(caminho)
+
+    exige_entrada(
+        stat.S_ISREG(antes.st_mode),
+        f"{caminho}: arquivo regular exigido",
+    )
+
+    with caminho.open("rb") as arquivo:
+        aberto = os.fstat(arquivo.fileno())
+        bruto = arquivo.read()
+        depois = os.fstat(arquivo.fileno())
+
+    exige_entrada(
+        assinatura(antes)
+        == assinatura(aberto)
+        == assinatura(depois)
+        == assinatura(os.lstat(caminho)),
+        f"{caminho}: mudou durante a leitura",
+    )
+
+    return Foto(bruto, antes)
+
+
+def confere_foto(caminho, anterior):
+    atual = foto(caminho)
+
+    exige_entrada(
+        atual.bruto == anterior.bruto
+        and assinatura(atual.st) == assinatura(anterior.st),
+        f"{caminho}: mudou desde a leitura",
+    )
+
+    return atual
+
+
+# L-109: app/docs/LEIS.md:137
+#
+# Cada entrada tem:
+# - numero da linha na base de x_1;
+# - ID literal da linha do BACKLOG;
+# - numero da celula antiga (2 ou 3);
+# - SHA256 do texto antigo;
+# - texto integral em bloco cercado, incluindo espacos.
+#
+# A cerca pode crescer conforme o conteudo.
+# O marcador FIM delimita a secao para retomadas posteriores.
+
+ENTRADA_RE = re.compile(
+    r"### BACKLOG base (?P<numero>[1-9][0-9]*)"
+    r" — (?P<oid>[^\r\n]+)\n\n"
+    r"<!-- celula=(?P<coluna>[23])"
+    r" sha256=(?P<hash>[0-9a-f]{64}) -->\n"
+    r"(?P<cerca>~{3,})\n"
+    r"(?P<estado>[^\r\n]*)\n"
+    r"(?P=cerca)\n\n"
+)
+
+
+def hash_texto(texto):
+    return hashlib.sha256(texto.encode("utf-8")).hexdigest()
+
+
+def formata_entrada(numero, entrada):
+    exige_conferencia(
+        bool(entrada.oid)
+        and not any(c in entrada.oid for c in "\r\n")
+        and not any(c in entrada.estado for c in "\r\n"),
+        f"Entrada invalida: base {numero}",
+    )
+
+    maior = max(
+        [2] + [len(m.group()) for m in re.finditer(r"~+", entrada.estado)]
+    )
+    cerca = "~" * (maior + 1)
+
+    return (
+        f"### BACKLOG base {numero} — {entrada.oid}\n\n"
+        f"<!-- celula={entrada.coluna} "
+        f"sha256={hash_texto(entrada.estado)} -->\n"
+        f"{cerca}\n"
+        f"{entrada.estado}\n"
+        f"{cerca}\n\n"
+    )
+
+
+def le_arquivo(bruto, exige=exige_entrada):
+    texto = bruto.decode("utf-8")
+
+    inicios = list(re.finditer(
+        r"(?m)^" + re.escape(SECAO) + r"\r?$", texto
+    ))
+
+    fins = list(re.finditer(
+        r"(?m)^" + re.escape(FIM_ARQUIVO) + r"\r?$", texto
+    ))
+
+    if not inicios:
+        exige(
+            not fins,
+            "RELATO-ARQUIVO: marcador final orfao",
+        )
+        return ArquivoLido(texto, {}, None)
+
+    exige(
+        len(inicios) == len(fins) == 1,
+        "RELATO-ARQUIVO: secao do corte ambigua ou incompleta",
+    )
+
+    inicio = inicios[0].end()
+    fim = fins[0].start()
+
+    exige(
+        inicio < fim and texto[inicio:inicio + 2] == "\n\n",
+        "RELATO-ARQUIVO: delimitadores invalidos",
+    )
+
+    pos = inicio + 2
+    entradas = {}
+
+    while pos < fim:
+        m = ENTRADA_RE.match(texto, pos, fim)
+
+        exige(
+            m is not None,
+            "RELATO-ARQUIVO: entrada malformada na secao",
+        )
+
+        numero = int(m["numero"])
+        estado = m["estado"]
+
+        exige(
+            numero not in entradas,
+            f"RELATO-ARQUIVO: entrada duplicada, base {numero}",
+        )
+
+        exige(
+            hash_texto(estado) == m["hash"],
+            f"RELATO-ARQUIVO: estado corrompido, base {numero}",
+        )
+
+        entradas[numero] = Entrada(
+            m["oid"], int(m["coluna"]), estado
+        )
+
+        pos = m.end()
+
+    exige(
+        pos == fim,
+        "RELATO-ARQUIVO: secao com texto residual",
+    )
+
+    return ArquivoLido(texto, entradas, fim)
+
+
+def acrescenta_entradas(arquivo, desejadas):
+    acrescentar = {}
+
+    for numero, entrada in desejadas.items():
+        anterior = arquivo.entradas.get(numero)
+
+        exige_conferencia(
+            anterior is None or anterior == entrada,
+            f"Arquivo divergente da origem: base {numero}",
+        )
+
+        if anterior is None:
+            acrescentar[numero] = entrada
+
+    if not acrescentar:
+        return arquivo.texto.encode("utf-8")
+
+    bloco = "".join(
+        formata_entrada(numero, entrada)
+        for numero, entrada in sorted(acrescentar.items())
+    )
+
+    if arquivo.posicao_insercao is None:
+        texto = (
+            arquivo.texto
+            + "\n\n"
+            + SECAO
+            + "\n\n"
+            + bloco
+            + FIM_ARQUIVO
+            + "\n"
+        )
+
+        exige_conferencia(
+            texto.startswith(arquivo.texto),
+            "Historico anterior alterado",
+        )
+
+    else:
+        pos = arquivo.posicao_insercao
+        texto = arquivo.texto[:pos] + bloco + arquivo.texto[pos:]
+
+        exige_conferencia(
+            texto[:pos] + texto[pos + len(bloco):] == arquivo.texto,
+            "Historico anterior alterado",
+        )
+
+    return texto.encode("utf-8")
+
+
+def ponteiro(oid):
+    return f"RELATO-ARQUIVO.md, secao {CORTE}, {oid}"
+
+
+def marcador_unico(linhas, marcador):
+    casas = [
+        i for i, linha in enumerate(linhas)
+        if linha.rstrip("\r\n") == marcador
+    ]
+
+    exige_entrada(
+        len(casas) == 1,
+        f"Marcador ambiguo ou ausente: {marcador}",
+    )
+
+    return casas[0]
+
+
+def limites(linhas):
+    comeco = marcador_unico(linhas, H.MARCA_OBRAS)
+    inicio = marcador_unico(linhas, CABECALHO)
+    fim = marcador_unico(linhas, FIM)
+
+    exige_entrada(
+        comeco < inicio < fim,
+        "Marcadores OBRAS fora de ordem",
+    )
+
+    return comeco + 1, inicio + 1, fim
+
+
+def id_da_linha(linha):
+    return linha.split("|")[1].strip()
+
+
+def indexa(linhas, inicio, fim):
+    indice = defaultdict(list)
+
+    for i in range(inicio, fim):
+        linha = linhas[i]
+
+        if not linha.startswith("|"):
+            continue
+
+        oid = id_da_linha(linha)
+
+        if oid in {"", "#", "id", "ID"}:
+            continue
+
+        if re.fullmatch(r":?-+:?", oid):
+            continue
+
+        indice[oid].append(i)
+
+    return indice
+
+
+def candidatas(oid, indice):
+    if "[nome]" not in oid:
+        return list(indice.get(oid, []))
+
+    padrao = re.compile(
+        re.escape(oid).replace(re.escape("[nome]"), r".+?")
+    )
+
+    return [
+        i
+        for candidato, posicoes in indice.items()
+        if padrao.fullmatch(candidato)
+        for i in posicoes
+    ]
+
+
+def todas_as_candidatas(v, indice):
+    casas = candidatas(v.obra, indice)
+    sucessora = SUBSTITUIDAS.get((v.numero, v.obra))
+
+    if (
+        sucessora
+        and v.balde == "ABSORVIDA"
+        and H._casa_id_inteiro(sucessora, v.prova)
+    ):
+        completo = f"{v.obra} (SUBSTITUIDO por {sucessora})"
+        casas.extend(indice.get(completo, []))
+
+    return sorted(set(casas))
+
+
+def contem_todos(texto, trechos):
+    texto = texto.casefold()
+    return all(t.casefold() in texto for t in trechos)
+
+
+def posicao_corroborada(numero, i, ancoras):
+    if i + 1 == numero:
+        return True
+
+    anteriores = [n for n in ancoras if n < numero]
+    posteriores = [n for n in ancoras if n > numero]
+
+    if not anteriores or not posteriores:
+        return False
+
+    anterior = max(anteriores)
+    posterior = min(posteriores)
+    deslocamento = i + 1 - numero
+
+    return (
+        ancoras[anterior] + 1 - anterior
+        == deslocamento
+        == ancoras[posterior] + 1 - posterior
+    )
+
+
+def marca_do_corte(celulas):
+    return (
+        len(celulas) >= 5
+        and celulas[3].lstrip().startswith(MARCA.strip())
+    )
+
+
+def marca_com_arquivo(celulas, oid):
+    return (
+        marca_do_corte(celulas)
+        and celulas[3].strip().endswith(ponteiro(oid))
+    )
+
+
+def linha_para_prova(v, linha, entradas):
+    # Reconstrucao exclusivamente em memoria para desempate.
+    # A entrada arquivada conserva o texto que saiu da celula 3.
+
+    celulas = linha.split("|")
+    oid = celulas[1].strip()
+    entrada = entradas.get(v.numero)
+
+    if (
+        entrada is not None
+        and entrada.oid == oid
+        and marca_com_arquivo(celulas, oid)
+        and entrada.coluna == 3
+    ):
+        celulas[3] = entrada.estado
+
+    return "|".join(celulas)
+
+
+def resolve_repetida(v, casas, linhas, ancoras, entradas):
+    regra = DESEMPATES.get((v.numero, v.obra))
+
+    if regra is None:
+        return None
+
+    prova_esperada, texto_esperado = regra
+
+    if not contem_todos(v.prova, prova_esperada):
+        return None
+
+    if v.numero == 2724:
+        # app/docs/BACKLOG.md:2296
+        trecho = "itens 13+14 = BUG-PLANTIO-NOTURNO-MAIS-1"
+
+        historiada = entradas.get(2296)
+
+        ancora_textual = (
+            any(trecho in ln for ln in linhas)
+            or (
+                historiada is not None
+                and trecho in historiada.estado
+            )
+        )
+
+        if not ancora_textual:
+            return None
+
+    textuais = [
+        i for i in casas
+        if contem_todos(
+            linha_para_prova(v, linhas[i], entradas),
+            texto_esperado,
+        )
+    ]
+
+    if len(textuais) != 1:
+        return None
+
+    i = textuais[0]
+
+    if not posicao_corroborada(v.numero, i, ancoras):
+        return None
+
+    return i
+
+
+def localiza_ausente(v, linhas, indice_total, permitido):
+    casas = set(candidatas(v.obra, indice_total))
+
+    for oid, posicoes in indice_total.items():
+        if "[nome]" not in v.obra and H._casa_id_inteiro(v.obra, oid):
+            casas.update(posicoes)
+
+    locais = []
+
+    for i in sorted(casas):
+        secao = "(sem cabecalho)"
+
+        for linha in reversed(linhas[:i]):
+            if linha.startswith("#"):
+                secao = linha.strip()
+                break
+
+        motivo = (
+            "ID ou variante sem prova suficiente"
+            if i in permitido
+            else "FORA DA TABELA AUTORIZADA"
+        )
+
+        locais.append(f"BACKLO
+
+[truncado em 20000 de 48558 caracteres]
 
 ## 18/12 19:03 · sessao 7127988f5815 · REGISTRO-LIMPO-1812-1830 · verificador · origem=Code
 
@@ -1910,13 +2665,4 @@ Impacto financeiro e medições de frota [nao verificado]. Isso impede declarar 
 - Alguns donos são descritos por aliases ou destino administrativo, exigindo tratamento explícito. `app/docs/BACKLOG.md:995,2191,2244,2617`.
 - O campo fonte do anexo fornece a referência curta adequada, com validação estrita do padrão de nomes dos anexos. A correspondência integral dos vereditos permanece [nao verificado].
 
-## 18/12 18:28 · sessao b54570d7714e · - · - · origem=Ronald (tmux)
-
-- **Teto:** `bin/backlog_estado.py:22,51-55` recusa estados acima de 300 caracteres, incluindo espaços externos. `app/docs/LEIS.md:137` registra que o escritor é opcional e que inexiste selo de comprimento sobre o BACKLOG. A busca no código confirmou apenas esse medidor.
-- **Preservação:** recomendo manter o estado antigo integral após a marca e contabilizar os excessos como exceções ao teto. Mover o estado para a descrição afeta os leitores de `bin/interrompidas_estado.py:105-125` e `bin/gerar_backlog_topo.py:22-31`.
-- **Tabela:** `app/docs/BACKLOG.md:1364-1367`, encerrada em `:2968`. A forma heterogênea das linhas está documentada em `:1824`.
-- **Raias e atividade:** `bin/rc_sem_colher.py:170,679-689` identifica a raia vigente. `:229-267` utiliza mtimes das pastas e arquivos de obras.
-- **Selo do fechamento:** `bin/tests/test_hook_stop_borda.sh:167-182,651` verifica o veredito canônico de fechamento e parada.
-- **Concorrência:** `bin/backlog_estado.py:59-60` escreve diretamente. Comparar o conteúdo imediatamente antes de `os.replace` reduz o risco de sobrescrever alterações concorrentes. A exclusão mútua com outros escritores está [nao verificado].
-
-_4463 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4464 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
