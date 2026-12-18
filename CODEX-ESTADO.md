@@ -1,7 +1,133 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 23:21** · publicado em **17/12/2026 23:23** (UTC-3)
+> Ultima resposta processada: **17/12/2026 23:27** · publicado em **17/12/2026 23:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 23:27 · sessao 02d2d4b3fd9f · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
+
+RESUMO: achado | proximo: medir novamente com identificacao do bloqueador e commit real | onde: app/folha/export.py:612
+
+## 1. O que a fase `trava_empresa` mede
+
+**Os 453 segundos estão na aquisição da trava, praticamente todos dentro da execução do SQL.** A função `travar_entrega` executa `Empresa.objects.select_for_update(no_key=True)`, registra a sentinela transacional e retorna. O trabalho do cartório e do fechamento ocorre depois desse retorno. (`app/folha/export.py:599-627`)
+
+O roteiro distingue três tempos:
+
+| Medida | O que cronometra | Referência no anexo x_2 |
+|---|---|---|
+| `trava_empresa` | Execução de `travar_entrega` | `decomp_c3.py:545-556` |
+| `select_for_update_s` | Execução do SQL `FOR NO KEY UPDATE` | `decomp_c3.py:400-415` |
+| `posse_empresa_ate_rollback_s` | Do retorno do SQL até o término da transação experimental | `decomp_c3.py:562-565,1430-1436` |
+
+A prova numérica está na batida **183841**:
+
+| Medida | Segundos |
+|---|---:|
+| Fase `trava_empresa` | 97,220 |
+| Primeiro `SELECT FOR NO KEY UPDATE` | 97,219 |
+| Reentrada | 0,000575 |
+| Posse até rollback | 0,825 |
+| Mensal | 0,398 |
+| Cartório | 0,262 |
+
+Fonte: `x_1_saida_c3.md:49`.
+
+No agregado, 452,765 dos 452,832 segundos atribuídos à trava estão dentro do executor SQL, correspondendo a **99,985% da fase**. (`x_1_saida_c3.md:74`)
+
+### Quem provocou a demora?
+
+- **Trabalho do cartório ou mensal contabilizado como aquisição:** hipótese descartada. O cronômetro da trava encerra antes desse trabalho e a medição das fases desconta as chamadas internas. (`decomp_c3.py:351-380,545-556`)
+- **Transação do próprio preparo:** o `UPDATE` da batida e a medição utilizam o mesmo atomic externo. A lista de travas registradas no preparo está vazia. A reentrada posterior na mesma transação é praticamente imediata. (`decomp_c3.py:1173-1177,1243-1275`, `x_1_saida_c3.md:49`)
+- **Cron concorrente da sombra:** [nao verificado]. A porta `--rodar` adquire o `flock` da sombra antes de executar o roteiro, serializando os processos que respeitam essa porta. (`bin/sombra.sh:618-627`, `bin/sombra_trava.sh:21-39`)
+- **Bloqueador identificado no PostgreSQL:** [nao verificado]. O cronômetro mede a duração da chamada SQL pelo cliente. Faltam PID bloqueador, `pg_blocking_pids`, `wait_event` e dados de execução do servidor. (`decomp_c3.py:382-417`)
+
+Portanto, a localização da demora está provada. Sua natureza exata, incluindo a hipótese de espera por outro escritor, permanece **[nao verificado]**.
+
+## 2. Validade da v3
+
+### O que vale
+
+- Usa a mesma porta de escrita utilizada pela API. (`decomp_c3.py:1186-1205`, `app/api/views.py:658-674`)
+- Corrigiu a repetição instrumental dos callbacks. A prova registra quatro execuções, recomposição das tuplas do Django e drenagem completa. Foram 68 execuções mensais em 68 batidas, sem repetição mensal. (`decomp_c3.py:987-1143`, `x_1_saida_c3.md:3,74`)
+- O preparo passou a consumir somente 0,36 s, aproximadamente 0,06% do custo integral. (`x_1_saida_c3.md:74`) [nao verificado]
+- As fases exclusivas permitem identificar onde o tempo foi gasto durante o ensaio. (`decomp_c3.py:351-380`)
+
+### Limitações do instrumento
+
+- **Preparo:** estaciona a batida original mediante `UPDATE`, preservando sua PK. Isso permite contornar a deduplicação e a FK protegida. As materializações anteriores continuam na fotografia utilizada pelo ensaio. A equivalência histórica permanece [nao verificado]. (`decomp_c3.py:1146-1183`, `app/ponto/registro_batida.py:185-201`, `app/chamados/models.py:2961`, `app/ponto/signals.py:45-48,167-171`)
+- **Transações:** a drenagem manual mantém as sentinelas e a trava da Empresa até o rollback externo. O mensal reentra na trava do cartório. Em autocommit, os dois escopos transacionais podem adquirir e liberar a trava independentemente. (`decomp_c3.py:987-1035,1243-1332`, `app/ponto/services/cartorio.py:1064-1093`, `app/ponto/services/fechamento.py:2243-2263`)
+- **Estados:** `tempo_classificavel` admite `ok` e `recusa_oraculo`. O critério verifica a drenagem e determinadas falhas instrumentais. A equivalência funcional com o resultado histórico de produção permanece [nao verificado]. (`decomp_c3.py:82,1382-1401`)
+- **Push e logs:** o roteiro substitui os envios e intercepta o logger. Seus custos reais em produção permanecem [nao verificado]. (`decomp_c3.py:850-963`) [nao verificado]
+- **Amostra:** 68 de 931 batidas, cobertura de 7,30%. Apenas três das 70 medições lentas da v1 foram recuperadas. Os outros 65 registros são controles sistemáticos, selecionados a cada 14 posições, sem confirmação prévia de rapidez. (`x_1_saida_c3.md:4,8,78`, `decomp_c3.py:1555-1583,1708-1742`)
+
+### `melhor_filtro`
+
+O filtro `dias_com_celula <= 7` apresenta TP=0, FP=1, FN=10 e TN=57. Sensibilidade de **0%**. Classificar todas as batidas como rápidas acertaria 58 casos, contra 57 desse filtro. (`x_1_saida_c3.md:77`)
+
+O algoritmo minimiza `FP + FN` sobre limiares dos atributos disponíveis, medidos na fotografia posterior. Sua seleção não demonstra causalidade. A validação integral e a conferência na competência anterior permanecem pendentes. (`decomp_c3.py:1450-1542,1910-1971`, `app/docs/CORTES.md:713`)
+
+## 3. As 18 recusas do oráculo
+
+`dia_pago.lavrar` exige procedência declarada para os campos de cada dia. Calcula `_sem_dono` pela diferença entre os campos exigidos e os campos cuja autoridade foi declarada. Se sobrar algum, levanta `RecusaDeProcedencia`. (`app/ponto/services/dia_pago.py:50-76,344-353`)
+
+Nas 18 ocorrências, o campo recusado foi `horas_trabalhadas`. A razão específica pela qual faltou sua declaração em cada dia permanece [nao verificado]. (`x_1_saida_c3.md:74`)
+
+A lavratura do oráculo acontece em savepoint próprio, após a lavratura do motor. O fechamento captura a recusa, contabiliza-a e prossegue, podendo incrementar `processados`. A porta da batida retornou `criada` nos 18 casos. (`app/ponto/services/fechamento.py:1468-1527`, `x_1_saida_c3.md:5-73`)
+
+**Existe viés potencial no custo do oráculo completo.** A recusa interrompe sua lavratura antes da persistência integral. O tempo necessário para concluir esses casos permanece [nao verificado]. (`app/ponto/services/dia_pago.py:344-354`)
+
+Somando os tempos das linhas fornecidas:
+
+| Estado | Batidas | Total | Trava |
+|---|---:|---:|---:|
+| `ok` | 50 | 345,14 s | 270,45 s |
+| `recusa_oraculo` | 18 | 220,22 s | 182,38 s |
+
+Fonte: cálculo sobre `x_1_saida_c3.md:5-74`.
+
+Mesmo considerando somente as 50 `ok`, a aquisição representa **78,36%** do tempo observado. O achado principal sobrevive à exclusão das recusas. (`x_1_saida_c3.md:5-74`)
+
+## 4. Fonte do custo e próximo passo
+
+| Fase | Total medido | Participação |
+|---|---:|---:|
+| Trava Empresa | 452,83 s | 80,10% |
+| Mensal | 47,05 s | 8,32% |
+| Cartório/célula | 30,51 s | 5,40% |
+| Demais | 34,98 s | 6,19% |
+
+Fonte: `x_1_saida_c3.md:74`.
+
+Subtraindo a aquisição, restam 112,53 s de execução medida. Nesse subtotal, o mensal representa 41,8% e o cartório 27,1%. Dentro do cartório, `montar_grade_prevista_periodo` consome 14,99 s exclusivos e `dias_encerrados`, 6,78 s. (`x_1_saida_c3.md:74`, `app/ponto/services/cartorio.py:1329,1370`)
+
+O código prova dois caminhos que disputam a mesma trava de Empresa:
+
+- Cartório, acionado pelo `post_save` da batida. (`app/ponto/signals.py:97-114,167-171`, `app/ponto/services/cartorio.py:1064-1093`)
+- Mensal, acionado por `recalcular_por_evento`, via `on_commit`, na própria pilha em autocommit. (`app/ponto/registro_batida.py:254-262`, `app/ponto/services/fechamento.py:2178-2216,2243-2263`)
+
+A participação causal de cada escritor na espera de produção permanece [nao verificado].
+
+### ENTRADA-DE-OBRA
+
+| Pergunta | Resposta |
+|---|---|
+| **Já faz?** | O mensal já recalcula e deduplica competências. A execução fora da pilha da batida continua pendente nesse caminho. (`app/ponto/services/fechamento.py:2178-2216`) |
+| **Quanto afeta?** | Dez batidas acima de 5 s, de dez colaboradores distintos, em um dia de recepção na amostra. Alcance causal em produção [nao verificado]. (`x_1_saida_c3.md:5-74`) |
+| **Cabe na origem?** | Há candidato estrutural no agendamento do fechamento. Causa específica que justifique a mudança [nao verificado]. (`app/ponto/registro_batida.py:254-262`, `app/docs/BACKLOG.md:819`) |
+
+O padrão candidato é **Transactional Outbox — O-OUTBOX**, previsto expressamente para essa obra. Já existem `EventoCelula`, `pedido_recalculo`, `recalculado_em` e um consumidor financeiro para regenerações. São os sítios a avaliar para reaproveitamento. (`app/docs/GLOSSARIO.md:17`, `app/docs/PLANO-PADROES.md:10-22`, `app/escala/models.py:2000-2017`, `app/chamados/reconciliador.py:1635-1660`)
+
+### Próxima medida (v4)
+
+1. Cronometrar cada aquisição com PID, bloqueadores, `wait_event` e duração da posse real. Identificar o sítio chamador. (`app/folha/export.py:612`)
+2. Executar em sombra descartável com fotografia anterior e commit efetivo, reproduzindo os limites transacionais dos callbacks. (`decomp_c3.py:1146-1183,1243-1332`) [nao verificado]
+3. Recuperar integralmente o estrato lento e os controles comprovadamente rápidos. Medir por empresa, colaborador e dia. (`decomp_c3.py:1555-1583`, `app/docs/CORTES.md:713`)
+4. Apurar a procedência das 18 recusas e comparar os tempos do oráculo completo. (`app/ponto/services/dia_pago.py:344-353`)
+5. Validar a causa no universo integral e na competência anterior, com FP=FN=0. (`app/docs/CORTES.md:713`)
+
+**Decisão pela ENTRADA-DE-OBRA:** repetir a medida. A abertura da cura aguarda a identificação da causa e do seu alcance, conforme `CLAUDE.md:233-239`.
+
+Somente leitura. Hash Git da cópia [nao verificado]. As linhas dos anexos foram contadas a partir do conteúdo fornecido.
 
 ## 17/12 23:21 · sessao f41fa95cf4b2 · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
 
@@ -1600,115 +1726,4 @@ Também falta caracterizar expressamente a recusa `RecusaDeProcedencia`, pois R1
 
 Verificação em série, somente leitura. A janela de `app/ponto/portas/celula.py:479` a `:626` excedeu o limite solicitado sem justificativa prévia. Identidade Git, execução independente dos testes, mutantes e efeitos em produção [nao verificado].
 
-## 17/12 22:29 · sessao 1b2669136722 · BO-[nome]-DESTRAVA · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 2 | proximo: bateria de mutantes e opus final | onde: app/folha/retrato_folha.py:1184
-
-**Parecer:** a c11 atende ao recorte B. O aviso nasce na lavra, usa os juízes existentes e chega à gaveta por data, preservando as portas do C19. Não identifiquei regressão bloqueante no diff. `app/folha/retrato_folha.py:1184–1216,1258,1306,1052–1055`
-
-### 1. Autoridade cadastral
-
-| Caso | Resultado na nova lavra |
-|---|---|
-| 6x1 indefinida, sem folga fixa nem `FolgaDia` no mês civil | Publica o aviso. `app/escala/models.py:1380–1389` |
-| Vínculo trocado durante o mês | Consulta o vínculo da data, respeitando a geradora e sua vigência. `app/escala/alimentacao.py:282–299` |
-| Desligado | Não produz dias de retenção para alimentar o aviso. `app/folha/export.py:1338–1344` |
-| Afastado | Continua sujeito ao retentor. Se houver indefinida retida e defeito cadastral confirmado, recebe o aviso. `app/folha/export.py:1333–1345,1377–1384` |
-| Dia sem vínculo | Não recebe o aviso de folga, embora a ausência de vínculo também possa ter dono CADASTRO. `app/folha/retrato_folha.py:1200–1202` `app/ponto/management/commands/e6_oraculo.py:98` |
-| Outra causa de retenção | Fica fora da seleção. `app/folha/retrato_folha.py:1188–1190` |
-
-Há uma particularidade preexistente: a geradora explicitamente nomeada pela célula pode vencer mesmo com vínculo inativo sem data final. Esse comportamento está selado na própria suíte da autoridade. `app/escala/alimentacao.py:282–299` `app/escala/tests/test_o142_morto_sem_fim_nao_e_dono.py:152–157`
-
-### 2. Dono da divergência
-
-Com os argumentos fornecidos, o juiz devolve necessariamente `CADASTRO` na implementação atual. A chamada consagra a classificação pela autoridade existente, e a condição seguinte respeita sua eventual mudança. O teste inclusive força outra resposta e exige a retirada do aviso. `app/ponto/management/commands/e6_oraculo.py:98–110` `app/folha/tests/test_bo_deise_destrava.py:134–138`
-
-A importação dentro do laço acrescenta acoplamento ao módulo do comando, mas o padrão já existe em serviços de produção. O ramo chamado termina antes de qualquer processamento do oráculo. Dependência indevida ou ciclo de importação demonstrado: zero. `app/escala/services/previsto_cego.py:121,155` `app/ponto/management/commands/e6_oraculo.py:98–99`
-
-### 3. Identidade da data
-
-**Compatível.** Os motivos e as publicações usam strings ISO. O aviso converte temporariamente para `date` ao consultar o cadastro e volta para ISO antes de gravar. As chaves diárias correspondentes continuam sendo strings na gaveta. `app/folha/portas_retencao.py:309,191–244` `app/folha/retrato_folha.py:1188,1212`
-
-O `setdefault` reaproveita o dia existente. Se faltar estado diário para aquela data, cria sua representação visual. O rótulo anterior, quando presente, é preservado. `app/folha/retrato_folha.py:1052–1055`
-
-### 4. Censo de escritores e leitores
-
-| Campo ou insumo | Escritor | Leitores pertinentes |
-|---|---|---|
-| `tipo_ciclo`, `folga_dia_semana` | `app/escala/services/cadastro_tipo.py:156–180,263,309` | `app/escala/models.py:1380–1389` |
-| `FolgaDia`, vínculo e data | `app/escala/folgas.py:210–213,356–357` | `app/escala/models.py:1388–1389` |
-| Vínculo, vigência, ativa | `app/colaboradores/services/vinculo.py:289,639,841–842` | `app/escala/alimentacao.py:150–162,282–299` |
-| `escala_geradora`, `veredito` | `app/ponto/portas/celula.py:344–350,1696` | `app/escala/alimentacao.py:282–299` `app/folha/export.py:1415–1441` |
-| `colab`, `datas`, `motivos_por_dia` | `app/folha/fora_da_folha.py:251–279` `app/folha/retrato_folha.py:1282–1304` | União, aviso, recorte, PDF, lista, raio-X e portas. `app/folha/retrato_folha.py:101–121,970–984,1188,1353` `app/folha/portas_retencao.py:136–159` |
-| `dias_sem_leitura`, `dias_sem_porta` | `app/folha/fora_da_folha.py:256–272` `app/folha/retrato_folha.py:1289–1290` | `app/folha/portas_retencao.py:174–188` `app/folha/vigia_retido_calado.py:84–87` |
-| `tarefas_retencao` | `app/folha/portas_retencao.py:285–314` `app/folha/retrato_folha.py:1295` | `app/folha/portas_retencao.py:130–244` `app/folha/retrato_folha.py:1033–1065,1113–1116` |
-| `avisos_cadastrais.{data,dono,texto}` | `app/folha/retrato_folha.py:1211–1215,1305–1306` | União e apresentação diária. `app/folha/retrato_folha.py:979–984,1052–1055` |
-| Rótulo diário | `app/folha/portas_retencao.py:266–269` `app/folha/retrato_folha.py:1055` | `app/colaboradores/views.py:1090` `app/templates/folha/_retrato_o_que_fazer.html:92–95` |
-
-O escritor persistente dos campos da foto continua sendo `app/folha/management/commands/lavrar_retrato_folha.py:77–79`.
-
-**Efeito nos demais leitores:**
-
-- PDF, lista e raio-X continuam lendo os motivos diários, sem incorporar o aviso. `app/folha/views_retrato.py:294,442–455,537`
-- O pacote de testes do PDF exercita essas mesmas portas HTTP. `app/folha/tests/test_retrato_pdf_pacote.py:160,169`
-- A sonda retorna antes da composição do aviso, preservando inclusive a comparação literal de rótulo. `app/folha/retrato_folha.py:1049–1055` `app/folha/management/commands/sondar_botoes_do_retrato.py:69–82`
-- Vigia, contador e legenda conservam suas fontes. `app/folha/vigia_retido_calado.py:77–87` `app/folha/retrato_folha.py:153–156,1141`
-- A API de prontidão da folha usa `classificar_export`. Consumo do aviso por aplicativo externo [nao verificado]. `app/api/views_mensageria.py:166–181`
-
-### 5. Dinheiro, TXT e foto
-
-A chave é acrescentada ao JSON do Retrato após a classificação. O TXT continua lendo `classificar_export` e os fechamentos. Seu hash é calculado sobre o conteúdo do arquivo. `app/folha/retrato_folha.py:1256–1306` `app/folha/export.py:802–851,568–579`
-
-A relavra atualiza a mesma foto, inclusive quando apenas o aviso muda. A unicidade permanece por empresa, mês e ano. Uma competência exportada pode ter sua foto informativa relavrada pela operação existente, sem alteração do registro financeiro pelo código novo. `app/folha/models.py:350–369` `app/folha/management/commands/lavrar_retrato_folha.py:77–79`
-
-Foto antiga sem a chave continua abrindo. O comparativo de fotos verifica a existência de mais de um retrato, sem comparar seu conteúdo. `app/folha/retrato_folha.py:1052,761–791`
-
-Igualdade efetiva dos hashes e valores exportados em produção [nao verificado].
-
-### 6. Frescor da gaveta
-
-O aviso permanece como publicado até a próxima relavra bem-sucedida daquela competência. Registrar uma folga corrige o cadastro e relavra células. A atualização do Retrato ocorre pelo lavrador próprio, encadeado após `vigiar_txt_dominio` e `processar_cartorio`. `app/escala/folgas.py:350–361` `app/config/crons.py:1769–1771`
-
-A rodada automática cobre a competência atual e a anterior. Competências mais antigas exigem lavra explícita. O intervalo efetivo de atualização em produção [nao verificado]. `app/folha/retrato_folha.py:1425–1440` `app/folha/management/commands/lavrar_retrato_folha.py:57–65`
-
-### 7. Custo
-
-Por empresa e competência:
-
-- Sem candidatas, zero consultas novas.
-- Com candidatas, duas consultas de carga em lote, mais uma eventual para geradoras faltantes.
-- Uma consulta `exists()` por vínculo e mês civil distintos que sejam 6x1 sem folga semanal.
-
-`app/folha/retrato_folha.py:1188–1207` `app/escala/alimentacao.py:75–79,150–162,364–370` `app/escala/models.py:1385–1389`
-
-Portanto, há custo proporcional aos vínculos-mês candidatos, com memoização eliminando a repetição por dia. Total de consultas e tempo adicional na frota inteira [nao verificado].
-
-### 8. RED, mutantes e delta c11
-
-O anexo x9 registra candidata verde com 1.378 testes e RED com duas falhas, ambas nos novos testes. As mensagens completas das asserções que falharam estão [nao verificado]. `x_9_red.txt:1–4` [nao verificado]
-
-| Teste | O que efetivamente exige | [nao verificado]
-|---|---|
-| Lavra e gaveta | Datas exatas, vínculo histórico, mês civil, exclusão de outro motivo e de ausência de vínculo, independência de LIMBO, memoização e leitura do aviso gravado. `app/folha/tests/test_bo_deise_destrava.py:92–138` |
-| Foto unida | Preservação da segunda linha, texto por perfil, resposta devida, portão, rótulo anterior, foto legada e estados da sonda. `app/folha/tests/test_bo_deise_destrava.py:140–191` |
-
-**Delta c11 aprovado.** O e3 extrai a função adicional para executar a lavra real em memória. Sua fixture não contém `motivos_por_dia`, portanto percorre a saída vazia do auxiliar e mantém as asserções originais de publicações e URLs. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:934–976` `app/folha/retrato_folha.py:1188–1192`
-
-Os lambdas passam a fixar o vínculo da iteração. As asserções de fio, destino, botão e alcance continuam presentes. `app/folha/tests/test_os6_fio_unico_sem_banco.py:480–510,534–560`
-
-**Mutante adicional a conferir:** reaproveitamento do cache cadastral entre lavras. O cenário necessário é lavrar, cadastrar uma `FolgaDia` no mês, abrir a foto antiga e relavrar. O teste atual altera a resposta do dono, sem alterar realmente a folga. `app/folha/tests/test_bo_deise_destrava.py:134–138` `app/folha/retrato_folha.py:1197–1207`
-
-Os dublês do C19 isolam a apresentação do aviso, mas limitam a prova sobre o caminho integral de revalidação das portas no GET. `app/folha/tests/test_bo_deise_destrava.py:97–105,145–154`
-
-### 9. Classes de reprovação e fila
-
-Juízes novos = 0. Derivação nova de retenção = 0. O dono cadastral ocupa campo próprio, enquanto o dono mensal conserva o significado de fio. O texto do aviso corresponde literalmente ao brief e é conferido no HTML. `app/folha/retrato_folha.py:1184–1216,1256–1258,1293,1306` `app/folha/tests/test_bo_deise_destrava.py:26–27,88–90`
-
-**Fila 2, ambas preexistentes:**
-
-1. **Relógio da classificação.** `dias_que_seguram` recebe o dia da borda, mas `classificar_export` ainda pode consultar outro instante próximo da meia-noite. A obra não acrescenta leitura de relógio. `app/folha/fora_da_folha.py:147–154,218`
-2. **Revalidação viva no GET.** O caminho anterior de destinos pode alcançar C19, Resolver e calendário. A leitura do aviso ocorre depois dessa revalidação e não acrescenta chamada ao motor. `app/folha/portas_retencao.py:247–263` `app/chamados/services/tarefa_do_dia.py:758–767` `app/colaboradores/services/calendario.py:685` `app/folha/retrato_folha.py:1037–1055`
-
-**Despacho:** liberar para a bateria de mutantes conforme MUTANTE-SO-NO-FIM-1712-1745, antes do opus final. Resultado dessa bateria [nao verificado]. `app/docs/CORTES.md:706`
-
-_4010 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4011 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

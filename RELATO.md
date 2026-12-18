@@ -9626,6 +9626,11 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 23:18 superado INTERVALO-PRE-ASSINALADO-CONTRATO verif_c57/r.rc (23:18 rc=3): recorte c57 caiu por rotulo errado meu (test_v3_dobra_split_noturno sem _porta, ImportError); cadeia c57 relancada com o N corrigido
 - 23:21 colhido UI-SETAS-CLASSE construtor_s11/r.rc (23:20 rc=0): teste das duas setas sem empresa (test_volta_do_fechamento.py:275), mutantes s11_m_seta_ant/prox; commit 2e5426689; cadeia s11 lancada (32 mutantes)
 - 23:22 colhido DESLIGADO-PORTA-DO-CHAMADO construtor_k9/r.rc (23:21 rc=0): selo f3 exige 'if esta_desligado(disputa.colaborador):' no codigo sem comentario; mutante k9 morde; commit 72313e643; cadeia k9 lancada (21 mutantes, recorte + selo f3)
+- 23:26 colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_c57/r.rc (23:25 rc=0): recorte verde com o N corrigido; volta, verif_c57 e inteira seguem
+- 23:27 colhido PILHA-DA-BATIDA-RECALCULO-INLINE leitura_c3/r.rc (23:27 rc=0): 99,98% da trava_empresa e o SELECT FOR NO KEY UPDATE da Empresa (export.py:612), bloqueador nao identificado; ENTRADA-DE-OBRA: medir de novo; decomp_c4 (roteiro v4 com pg_blocking_pids por amostragem) despachado
+- 23:29 colhido O317 recorte_b6/r.rc (23:29 rc=0): R5 e R13 verdes juntos, red mordeu; volta, verif_b6 e inteira seguem
+- 23:29 colhido UI-SETAS-CLASSE recorte_s11/r.rc (23:29 rc=0): recorte verde, red mordeu; volta, verif_s11 e inteira seguem
+- 23:30 superado UI-SETAS-CLASSE verif_s11/r.rc (23:29 rc=3): o RED com a obra inteira revertida quebrou no runner (PicklingError, sem veredito); cadeia s11 relancada com o RED so do fechamento.html, que o teste novo protege
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
