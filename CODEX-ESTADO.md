@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 00:14** · publicado em **18/12/2026 00:16** (UTC-3)
+> Ultima resposta processada: **18/12/2026 00:21** · publicado em **18/12/2026 00:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 00:21 · sessao dbe036986423 · PORTA-DO-EXPORT-SEM-BECO · construtor · origem=Code
+
+**C7 construída na cópia autorizada.**
+
+- B1: retidos por HE passam pelas testemunhas estruturais, inclusive cartão x TXT. `folha/porta_export.py:535`, `relatorios/management/commands/cartao_x_txt_divergentes.py:57`.
+- B3: removido o callback da batida. `ponto/registro_batida.py:254`.
+- Medição em passada única. `relatorios/management/commands/selo_leitores_no_mesmo_numero.py:252`.
+- B8: asserção da docstring restaurada. `folha/tests/test_b1_portao_he_nasce_desligado.py:70`.
+- L-111: documentação corrigida. `ponto/services/he_pendente_lavrado.py:14`.
+
+O [r.md](./r.md) contém os seis mutantes nomeados, seus RED esperados, as expectativas antigas retiradas pelo corte e a mensagem do commit com `LEI-AKITA` e `OBRA`.
+
+A sintaxe dos nove arquivos Python e a aplicabilidade dos seis diffs foram conferidas. Suíte, RED executado e morte dos mutantes: **[nao verificado]**, pendentes da certificação pelo Code. [nao verificado]
+
+O commit fica a cargo do fluxo autorizado, conforme a proibição expressa do construtor. [nao verificado]
 
 ## 18/12 00:14 · sessao 6ef1b42b20b6 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -1199,62 +1215,4 @@ Sintaxe e aplicabilidade dos diffs conferidas. Suite, RED efetivo e morte dos mu
 
 O commit fica para o Code, conforme a proibição expressa no brief. [nao verificado]
 
-## 17/12 23:10 · sessao e0c73b0a8781 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar recorte, mutantes e volta | onde: app/ponto/motor_calculo_v2.py:2059
-
-### Quatro curas entregues
-
-| Falha | Cura |
-|---|---|
-| Mypy | Dois dicionários anotados e `_intervalo_preparado` declarado `Optional`. `motor_calculo_v2.py:2767,2868,2922` |
-| Juíza da escala | A geradora alimenta `vinculo_do_dia`, que decide sua vigência. Censo externo medido em zero. `motor_calculo_v2.py:2080` |
-| Catraca | Registradas três funções legitimamente incorporadas pela c53. Composição de 54 para 57 funções, com contadores mantidos em 9 e 54. `core/tests/test_medida_turno_do_par.py:147` |
-| API | Foto gravada de 11,0 para 10,0. A célula respondeu 11,0 na volta c56 devido ao desconto de 60 minutos. Preservadas as duas asserções exatas. `api/tests/test_espelho_app_fonte_e_geometria.py:96,121,124` |
-
-A regra dos 240 minutos permanece idêntica à c56, conferida por AST. `ponto/motor_calculo_v2.py:2128`
-
-### RED-CERTO
-
-Sete testes passaram localmente com dublês, sem banco. O teste novo apresentou duas falhas na base e duas com o mutante que restaura a seleção direta da geradora, ambas por aceitar vínculo fora da vigência. `ponto/tests/test_intervalo_pre_assinalado.py:295`
-
-**Mutante `c57_geradora_sem_juiza`:**
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2074,17 +2074,10 @@
-             else:
-                 celula = celulas.get((cid, dia))
-             geradora = getattr(celula, 'escala_geradora_id', None)
-             if geradora is not None:
--                # Alimenta a candidata nomeada pela célula, reaproveitando a que já veio na mão.
--                # A juíza decide se o carimbo vale para o dia, inclusive em vínculo hoje encerrado.
--                vinculo = vinculo_do_dia(
--                    cid, dia,
--                    [vinculo] if geradora == getattr(vinculo, 'pk', None) else (
--                        EscalaColaborador.objects.filter(colaborador_id=cid, pk=geradora)
--                        .select_related('tipo_escala')
--                    ),
--                    celulas={(cid, dia): celula},
-+                vinculo = (
-+                    EscalaColaborador.objects.filter(colaborador_id=cid, pk=geradora)
-+                    .select_related('tipo_escala').first()
-                 )
-                 if vinculo is None:
-                     raise ValueError(f'Vínculo gerador indisponível para a pausa de {cid} em {dia}.')
-```
-
-Mypy, execução Django da API, volta inteira e correspondência com a lista m01–m14 [nao verificado]. Os hunks dessa lista não vieram no anexo.
-
-### Mensagem para o commit único pelo Code [nao verificado]
-
-```text
-INTERVALO-PRE-ASSINALADO-CONTRATO c57: cura os quatro vermelhos da volta c56
-
-LEI-AKITA: origem=app/ponto/motor_calculo_v2.py::_cadastro_intervalo_da_jornada, testemunha=escala/alimentacao.py::vinculo_do_dia, RED=test_cadastro_da_pausa_obedece_ao_vinculo_julgado, quem-mais-le=test_contract_juiz_escala e test_medida_turno_do_par, juizes novos=0, padrao=Single Writer Principle
-```
-
-Patch entregue na cópia, sujeito à certificação do Code e à verificação final do Opus. Nenhum commit executado, conforme a restrição do construtor. [nao verificado]
-
-_4023 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4024 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -6,10 +6,15 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 18/12/2026 00:16:35.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (45.5 MB). Acoes na janela: **1264**.
+**Medido em 18/12/2026 00:21:49.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (45.6 MB). Acoes na janela: **1269**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 00:21:48 | Bash |  | `cd /home/ronald/saas-hasner; O=PORTA-DO-EXPORT-SEM-BECO; R=$PWD/logs/$O; W=/home/ronald/wt-codex-porta-do-export-sem-beco-001046; grep -c "Single Writer Principle" app/docs/GLOSSARIO.md app/docs/PLANO-PADROES.md; git -C $W add app/folha/porta_export.py app/folha/tests/test_b1_portao_he_nasce_desligado.py app/folha/tests/test_he_retem_so_o_colab.py app/ponto/registro_batida.py app/ponto/services/he ...` |
+| 00:21:44 | Bash |  | `cd /home/ronald/saas-hasner; O=PORTA-DO-EXPORT-SEM-BECO; R=$PWD/logs/$O; W=/home/ronald/wt-codex-porta-do-export-sem-beco-001046; mv $W/app/r.md $R/construtor_c7/r_completo.md; python3 - $R <<'P' import sys,re R=sys.argv[1]; t=open(f"{R}/construtor_c7/r_completo.md").read() m=re.search(r"## Mensagem do commit.*?```text\n(.*?)```",t,re.S).group(1) open(f"{R}/construtor_c7/msg.txt","w").write(m.rstr ...` |
+| 00:21:39 | Bash |  | `cd /home/ronald/saas-hasner; W=/home/ronald/wt-codex-porta-do-export-sem-beco-001046; sed -n '5,27p;248,262p' $W/app/r.md \| cut -c1-400; ls logs/PORTA-DO-EXPORT-SEM-BECO/recorte_c6/mutantes/ \| head -40` |
+| 00:21:37 | Bash |  | `cd /home/ronald/saas-hasner; W=/home/ronald/wt-codex-porta-do-export-sem-beco-001046; git -C $W status --short; git -C $W diff --stat \| tail -3; grep -nE '^```diff\|^#+ ' $W/app/r.md \| head -30; grep -niE 'nao verificado\|mutantes? (antigos?\|que caem)' $W/app/r.md \| head -8 \| cut -c1-300` |
+| 00:20:04 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 00:14:59 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 00:14:56 | Bash |  | `cd /home/ronald/saas-hasner; ls logs/INTERVALO-PRE-ASSINALADO-CONTRATO/recorte_c58/; tail -3 logs/INTERVALO-PRE-ASSINALADO-CONTRATO/recorte_c58/setsid.out 2>/dev/null; tail -2 app/docs/RELATO.md \| cut -c1-150` |
 | 00:14:54 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; O=INTERVALO-PRE-ASSINALADO-CONTRATO; R=$PWD/logs/$O; W=/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-000625; C=$(git -C $W rev-parse HEAD); cat > $R/verif_c58/q.md <<'E' PAPEL: verificar. OBRA: INTERVALO-PRE-ASSINALADO-CONTRATO, volta c58, MAO UNICA. Voce nao viu a construcao: procure o que esta ERRADO. x_1 e o di ...` |
