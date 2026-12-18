@@ -6,10 +6,21 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 18/12/2026 02:41:52.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (8.8 MB). Acoes na janela: **383**.
+**Medido em 18/12/2026 02:47:35.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (8.9 MB). Acoes na janela: **394**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 02:47:29 | Bash |  | `cd /home/ronald/saas-hasner; W=/home/ronald/wt-codex-o122-etapa-2-023357; O=logs/O122-ETAPA-2; mv $W/app/r.md $O/construtor_c11/r_entrega.md; sed -n 186,191p $O/construtor_c11/r_entrega.md; sed -n 5,20p $O/construtor_c11/r_entrega.md \| cut -c1-300` |
+| 02:47:27 | Bash |  | `cd /home/ronald/wt-codex-o122-etapa-2-023357; grep -n '^#\\|^```' app/r.md \| head -40; wc -l app/r.md` |
+| 02:47:24 | Bash |  | `cd /home/ronald/saas-hasner; C=logs/O122-ETAPA-2/construtor_c11; head -c 2500 $C/r.md; echo; W=/home/ronald/wt-codex-o122-etapa-2-023357; git -C $W log --oneline -2; git -C $W status --short; git -C $W diff --stat \| tail -6; grep -c '^```diff' $C/r.md` |
+| 02:46:26 | Bash | Re-mark ESMERIL and wait | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 $S/marca.py ESMERIL-DA-FABRICA "ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS; a cura do bwrap (bw1) roda na CENSO" "- travada por: logs/SELOS-LENTOS-CENSO-300/construtor_bw1/r.rc"; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
+| 02:44:28 | Bash | Mark landed obras POUSADA in PROXIMO and wait | `cd /home/ronald/saas-hasner; for x in "BO-[nome]-DESTRAVA a2f671609" "RECALCULO-APAGA-APROVACAO 2c9760f9b" "BO-ROTULO-TERCEIRO-VOCABULARIO 5331668a1" "PAUTA-09-TERCEIRO-LADO 21805b1a9"; do set -- $x; p=logs/$1/PROXIMO.md; { echo "- estado: POUSADA $2 (18/12, deploy OK)"; cat $p; } > $p.n && mv $p.n $p; head -1 $p; done; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1 ...` |
+| 02:44:24 | Bash |  | `cd /home/ronald/saas-hasner; sed -n 410,420p bin/rc_sem_colher.py; head -4 logs/BO-[nome]-DESTRAVA/PROXIMO.md \| cut -c1-200` |
+| 02:44:22 | Bash |  | `cd /home/ronald/saas-hasner; grep -n "SEM-LINHA\\|def _obras_vivas\\|POUSADA\\|pousada" bin/rc_sem_colher.py \| head -12` |
+| 02:43:43 | Bash | Wait for next result | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
+| 02:43:37 | Bash | Launch Codex builder for bwrap world-measure cure, record | `cd /home/ronald/saas-hasner; O=logs/SELOS-LENTOS-CENSO-300; C=$O/construtor_bw1; mkdir -p $C; H=$(git -C /home/ronald/wt-censo300-0120 rev-parse HEAD); git -C /home/ronald/wt-censo300-0120 status --porcelain --untracked-files=no \| wc -l; cp $O/sitio_bwrap/r.md $C/x_1_sitio_bwrap.md; cp $O/sitio_bwrap/x_1_volta_censo.txt $C/x_2_volta_censo.txt cat > $C/brief.md <<X PAPEL: construir OBRA: SELOS-LEN ...` |
+| 02:43:13 | Bash |  | `cd /home/ronald/saas-hasner; tail -c 2600 logs/SELOS-LENTOS-CENSO-300/sitio_bwrap/r.md` |
+| 02:43:11 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/SELOS-LENTOS-CENSO-300/sitio_bwrap; wc -c $D/r.md; head -c 4500 $D/r.md` |
 | 02:39:38 | Bash | Wait for next result | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 02:39:23 | Bash | Dispatch Codex reading on bwrap selo site, record | `cd /home/ronald/saas-hasner; D=$PWD/logs/SELOS-LENTOS-CENSO-300/sitio_bwrap; mkdir -p $D; tail -30 logs/SELOS-LENTOS-CENSO-300/volta_o1/volta.log > $D/x_1_volta_censo.txt; cat > $D/q.md <<'X' PAPEL: leitura. Obra SELOS-LENTOS-CENSO-300 (vale tambem para B3-SOLTA-INSTAVEL). Bug no caminho (LEI-AKITA 6), causa medida pela sessao: bin/suite_impacto_host.sh:68 roda a bateria de selos de host da candid ...` |
 | 02:39:08 | Bash |  | `cd /home/ronald/saas-hasner; cat logs/O122-ETAPA-2/laco_c8/lanca.sh \| head -12` |
