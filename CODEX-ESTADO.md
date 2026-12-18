@@ -1,7 +1,59 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 13:35** · publicado em **18/12/2026 13:36** (UTC-3)
+> Ultima resposta processada: **18/12/2026 13:38** · publicado em **18/12/2026 13:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 13:38 · sessao 5f3d6a77b8b8 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar conferencia e abrir construtor da fatia a | onde: x_6_texto_corrigido.md:13 [nao verificado]
+
+### A. Item D do LAÇO
+
+Os quatro textos foram incorporados no sentido literal.
+
+- Linha 9 — cobertura das chamadas diretas, identidade única e vínculo ao pai.
+- Linha 11 — censo fechado, zero DESCOBERTO, zero ilegível e cobertura integral.
+- Linha 13 — inclusão das portas comuns, respeitando a pétrea.
+- Linha 23 — execução comprovadamente não nascida, identidade incerta, RC bruto e prova da decisão final.
+
+Nenhuma frase anterior contraria essas quatro correções. (`x_4_conferencia_4.md:30-35`, `x_6_texto_corrigido.md:9,11,13,23`)
+
+### B. Aval e lei
+
+Sem contradição remanescente. A cobertura integral, o escritor único, a política externa e a preservação do RC atendem ao aval e às leis aplicáveis. (`x_1_aval.txt:2-6`, `app/docs/LEIS.md:59-65,103`, `x_6_texto_corrigido.md:18-30`)
+
+A marca administrativa no BACKLOG continua exigida pelo aval, expressamente preservado em x_6. Sua aplicação está [nao verificado]. (`x_1_aval.txt:5`, `x_6_texto_corrigido.md:1`)
+
+**Construção e RED, sem bloquear o texto**
+
+- Atomicidade, recuperação de órfãos, identidade do executor e prazo de 2 s. (`x_6_texto_corrigido.md:19-23,30`)
+- Censo efetivo das nascentes e ausência de duplicação entre pai e filho. (`x_6_texto_corrigido.md:7-11,24`)
+- Preservação da lease e do protocolo da ACORDA. (`bin/acorda.py:195-245`)
+- Equivalência do leitor, exigida no RED da b. (`x_6_texto_corrigido.md:16`)
+
+### C. Fatia a
+
+**Pode abrir**, após registrar o contrato e colher o recibo válido da conferência. (`CLAUDE.md:223-225`, `.claude/skills/fila-e-dossie/SKILL.md:36`)
+
+Arquivos previstos:
+
+- `bin/registro_job.py` e selo próprio.
+- `bin/suite.sh`, `bin/volta_intermediaria.sh`, `bin/acorda.py`.
+- `bin/sombra.sh`, `bin/suite_impacto_host.sh`.
+
+Nenhuma dessas portas integra a JUIZ-FECHADA. (`x_6_texto_corrigido.md:13`, `bin/codex_pergunta.sh:297-302`)
+
+Selos pétreos identificados:
+
+- `bin/tests/test_acorda.sh:60-61`
+- `bin/tests/test_suite_rota_pista.sh:15,44`
+- `bin/tests/test_sombra_guarda_num_sitio.sh:8`
+
+A necessidade efetiva de alterá-los está [nao verificado]. Se necessária, aplica-se a separação e a dependência da PETREA previstas em `x_6_texto_corrigido.md:14`, conforme `CLAUDE.md:301-305`.
+
+Publicação do contrato e recibo da conferência [nao verificado].
+
+perguntas de lei: 0
 
 ## 18/12 13:35 · sessao 6f26470b338b · - · - · origem=Ronald (tmux)
 
@@ -782,8 +834,4 @@ Selo na base: 7 falhas. Cura: 8 testes verdes. [bin/tests/test_nome_numa_varredu
 
 Certificação independente [nao verificado].
 
-## 18/12 12:50 · sessao f9bd82d89a06 · ESMERIL-DA-FABRICA · leitura · origem=Code
-
-[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
-
-_4230 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4231 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
