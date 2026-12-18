@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 12:56** · publicado em **18/12/2026 12:56** (UTC-3)
+> Ultima resposta processada: **18/12/2026 13:00** · publicado em **18/12/2026 13:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 13:00 · sessao 1574e0e3597b · - · - · origem=Ronald (tmux)
+
+**Nenhuma obra anterior à FERIADO-BOTAO-FAIXA ficou comprovada como candidata livre no recorte 1488–2176.** O51b está absorvida pela B1, O162 depende do escritor em voo e O311 depende da cobrança e do FCM em voo. `app/docs/BACKLOG.md:1313,1612,1794`.
+
+**FERIADO-BOTAO-FAIXA** permanece candidata condicionada à sonda visual enviada ao agente principal. O corte autoriza a fila do Codex, o produtor publica a faixa roxa e o template mantém restrições de altura e overflow. Impacto atual [nao verificado]. `app/docs/PROMPTS.md:3250`, `app/colaboradores/services/calendario.py:795-797`, `app/templates/colaboradores/partials/_calendario_grade.html:69,100,159-160`.
+
+**JÁ FEITAS — baixáveis:** O51b (`app/docs/BACKLOG.md:1313`, `app/relatorios/pdf_espelho.py:468-469,547-548`) · O47 (`app/core/middleware.py:76-82`, `app/core/observ.py:112-152`) · O87 (`app/escala/models.py:625-670`) · O167 (`app/core/admin.py:59-76`, `app/colaboradores/admin.py:33,48`, `app/ponto/admin.py:38`, `app/escala/admin.py:32`) · O137-ESTA-EXPORTADA-K6 (`app/chamados/services/passivo_validado.py:132-146`) · GEOFENCE-PERGUNTA-AO-JUIZ (`app/ponto/services/geofence.py:418-444`) · ORIGEM-DISPUTA-S84-RETRO (`app/ponto/models.py:24`) · SELFIE-RETRO-SEM-ULTIMA-BATIDA (`app/ponto/management/commands/marcar_foto_ausente_retro.py:96-104`) · EMPRESA-ID-ISDIGIT (`app/relatorios/views.py:1592`) · BUILDER-POR-POSTO (`app/relatorios/views.py:1499-1557`) · FERIADO-BOTAO-CORTADO (`app/templates/colaboradores/partials/_calendario_grade.html:97-100`).
 
 ## 18/12 12:56 · sessao 5697d6fdeed6 · - · - · origem=Ronald (tmux)
 
@@ -1547,18 +1555,4 @@ Duas opções de alcance para devolver ao aval, sem instituir lei nova.
 - A sonda suspende o teto para todos os pares do colaborador na competência, soma HE por dia de períodos normais e FT-feriado e compara com o próprio mensal recalculado. O teste final exclui exatamente a dobra de feriado e verifica somente as 11 origens. O PRONTO permanece sem prova. `x_2_sonda.py:59-62`, `:315-329`, `:335-369`, `:560-569` (numeração contada do anexo). [nao verificado]
 - Medida faltante na sombra: identificar cada período pelos pares e dia do juiz, comparar main e alteração restrita, ler previsto, folga, feriado aplicável, ciclo/CCT, decisão, base HE, intra e rubrica que recebe cada minuto. Reconciliar todas as rubricas e dias com os totais mensais de todos os colaboradores das competências 10 e 11. A dobra de feriado tem evento próprio no TXT, portanto exige comprovação da sua causa. `app/folha/export.py:437-460`, `app/ponto/services/fechamento.py:1217-1251`, `x_4_avais.txt:3995`.
 
-## 18/12 12:19 · sessao 680190cc9d79 · - · - · origem=Ronald (tmux)
-
-**Q1 — LACUNA REAL na seleção do fecho.** Há predicados existentes que distinguem os casos, mas seu emprego como condição para fechar o par excedente não está estabelecido nos respectivos contratos.
-
-- **Pausa ausente:** pausa fixa declarada e não batida é reconhecida pelo próprio cálculo, com desconto da interseção da janela. A pausa livre não batida tem tratamento próprio. Isso não constitui L-084. O detector `furos_intervalo` exige também bordas acesas na ata, condição [nao verificado]. `app/ponto/turnos.py:694-703`, `:738-752`, `app/ponto/management/commands/detectar_intervalo_ausente.py:29-88`.
-- **L-084:** exige **ambas** as pontas a mais de 180 minutos dos respectivos marcos. Pela sonda, os dois grupos excedem na entrada, mas têm saída próxima. Selecionar pela magnitude da entrada isolada alteraria o predicado. `app/ponto/turnos.py:1441-1452`, `:1714`, `app/ponto/motor_calculo_v2.py:2184`.
-- **Janela de HE:** ambos excedem seu teto de entrada de 60 min e recebem recorte e sinalização. O raio de proximidade também admite ambos. `app/ponto/janela_he.py:112-136`, `app/escala/regua_defesa.py:387`, `:437-451`.
-- **Duração:** ambos excedem previsto+240 e cabem em 26h. O limite existente de 14h discriminaria os brutos observados, mas pertence à absorção de pausa e aos caminhos com `cont_max_s`. Aplicá-lo ao fecho E→S geral criaria novo uso da regra. `app/ponto/turnos.py:73-89`, `:390`, `:1178`, `:1356-1362`, `:1440-1457`.
-- **Dia/noite:** o predicado existente `turno_cruza_meia_noite` diferencia inequivocamente os marcos 21:30–05:42 de 14:00–22:00. A autoridade estabelece o encadeamento dos marcos. Usá-la como seletor da fatia depende de o aval efetivamente limitar esta cura à classe noturna. `app/escala/servico_jornada.py:104-111`, `app/ponto/janela_he.py:54-58`.
-- **Descanso:** a guarda de 11h da permuta mede o intervalo entre dois turnos. Os vizinhos dos pares de col788 estão [nao verificado]. `app/ponto/portas/celula.py:957`, `:1070-1097`.
-- **C9/C12:** C9 recebe todos os pares separados exclusivamente pelo teto e anexa o dono existente. A divisão entre repetição regular e saída esquecida foi expressamente retirada. C12 formata os sinais publicados pelo motor, incluindo chegada fora da janela, comum aos dois grupos. A sonda não comprova os insumos completos do dono. `app/ponto/services/teto_na_lista.py:12-21`, `:68-83`, `app/escala/services/cadastro_realidade.py:431-467`, `app/ponto/motor_calculo_v2.py:1896-1897`.
-
-Diante disso, a decisão necessária é entre reconhecer documentalmente a classe objetiva de turnos que cruza a meia-noite como alcance da fatia, com nova medida para provar os limites, ou encaminhar os pares cuja distinção segue indeterminada ao admin, com custo de manter trabalho potencialmente válido em aberto até a confirmação. `app/escala/servico_jornada.py:104-111`, `app/ponto/turnos.py:1453-1460`, `x_4_avais.txt:3995`.
-
-_4213 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4214 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
