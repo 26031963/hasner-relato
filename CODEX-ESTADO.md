@@ -1,7 +1,155 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 13:08** · publicado em **18/12/2026 13:08** (UTC-3)
+> Ultima resposta processada: **18/12/2026 13:11** · publicado em **18/12/2026 13:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 13:11 · sessao 0c09349c2c13 · ESMERIL-DA-FABRICA · censo · origem=Code
+
+RESUMO: achado | bloqueia 1 | proximo: fechar a cobertura dos lancadores avulsos e puxar o pre-requisito da petrea | onde: bin/acorda.py:195
+
+# ESMERIL-DA-FABRICA — Dossiê do registro do job
+
+**Bloqueio do PRONTO 1:** os quatro lançadores não constituem uma porta universal para os jobs. Existe lançamento avulso pela sessão, e a ACORDA delega a execução a scripts `lanca.sh` externos. Instrumentar somente as quatro portas deixa tentativas sem registro. (`.claude/skills/relato-e-pendentes/SKILL.md:37`, `bin/acorda.py:195-207`)
+
+A identidade Git da cópia e os diffs das worktrees em voo estão [nao verificado]. O censo abaixo usa o código presente e os dados dos anexos. Nenhum arquivo foi criado, editado ou apagado.
+
+## 1. Mapa curto dos lançadores
+
+| Lançador | Nascente | Saída ordinária | Recusa antes da execução |
+|---|---|---|---|
+| Codex | Argumentos, `CODEX_OBRA`, `CODEX_PAPEL`, hash e insumos | RC do executor, posteriormente julgado pela porta. Construtor via titular da lease, demais papéis via `timeout` | RC 2, 3, 4 ou 75, conforme a etapa. Há recusas anteriores aos dois traps de saída. (`bin/codex_pergunta.sh:112-191`, `483-548`, `664-750`, `874-883`, `1075-1194`) |
+| Suite | Argumentos, seleção, árvore, motivo e recursos | RC da rota pista ou do processo da VM, incluindo tradução de determinados RCs | RC 2 por uso, 3 por execução inviável, 71 por infraestrutura, 75 por vez da trava. (`bin/suite.sh:155-182`, `195-287`, `337-364`, `790-849`, `876-943`, `bin/trava_teste.sh:35-42`) |
+| Volta | Cópia, base, saída e motivo opcional | Decisão em memória sobre Ruff, suite e selos. RC 0, 1, 2, 3, 71 ou 75 | Uso inválido sai 2 antes da criação das trilhas. `--somente-host` tem caminho próprio. (`bin/volta_intermediaria.sh:16-42`, `43-109`) |
+| ACORDA | Plano armado, SHA, RC precedente e `lanca.sh` elegível | Titular lança o script e devolve PID. A ACORDA grava `LANCADO`, mas seu leitor auxiliar descarta o RC final | Pausa, plano inelegível, RC anterior vermelho ou admissão recusada impedem a abertura. (`bin/acorda.py:44-105`, `147-245`) |
+
+### Saídas excepcionais
+
+| Saída | Codex | Suite | Volta | ACORDA | [nao verificado]
+|---|---|---|---|---|
+| Timeout | Executor limitado em segundos. Construtor tem escalada KILL de 30 s. (`bin/codex_pergunta.sh:158-161`, `1070-1090`) | Prazos de SSH, Git, imagem e trava. Teto global da execução [nao verificado]. (`bin/suite.sh:429`, `501-523`, `559-568`, `876`, `bin/trava_teste.sh:35-38`) | Herdado dos filhos. Selos têm teto individual. (`bin/volta_intermediaria.sh:60-103`, `bin/suite_impacto_host.sh:18-60`) | Espera de resposta do titular de 5 s. Teto global do `lanca.sh` [nao verificado]. (`bin/acorda.py:134-137`, `195-212`) |
+| TERM, INT, HUP | Construtor trata os sinais e tenta encerrar o executor antes do fecho. Mesma garantia para os demais papéis [nao verificado]. (`bin/codex_pergunta.sh:489-508`, `1087-1090`) | Na VM, enfileira e repassa sinais, preservando o RC do processo. (`bin/suite.sh:898-943`) | Fecho depende de chegar ao final do script, sem tratador próprio comprovado. (`bin/volta_intermediaria.sh:42-109`) | Titular pode colher o RC do filho sinalizado. O leitor da ACORDA o descarta. (`bin/codex_admissao.py:135-164`, `301-307`, `bin/acorda.py:207-212`) |
+| Morte do executor | Titular recolhe RC. Perda do próprio titular pode produzir `LEASE_PERDIDA`. (`bin/codex_admissao.py:148-164`, `bin/codex_pergunta.sh:1083-1085`, `1129-1139`) | Pai usa arquivo temporário ou `wait` inteiro. (`bin/suite.sh:909-941`) | Se o pai sobreviver, decide pelo RC do filho. (`bin/volta_intermediaria.sh:62-103`) | Titular conhece o RC. Publicação de término pela ACORDA inexistente. (`bin/acorda.py:207-212`, `239-245`) |
+| Morte do lançador | EOF pode fazer o titular matar o grupo. Fecho durável pelo titular inexistente. (`bin/codex_admissao.py:148-175`, `301-307`) | Publicação final depende do pai sobreviver. (`bin/suite.sh:912-943`) | Pode sobrar `.log` parcial sem `.fim`. (`bin/volta_intermediaria.sh:42-109`) | Pode sobrar `RESERVADO` ou `LANCADO`. O executor tem sessão própria. (`bin/acorda.py:195-245`) |
+| Queda da máquina | Recuperador de veredito [nao verificado]. | Recuperador local ou remoto [nao verificado]. | Recuperador [nao verificado]. | Reserva envelhece, mas a trilha não estabelece o destino do executor. (`bin/rc_sem_colher.py:351-369`) |
+
+**Onde ninguém publica conclusão hoje:**
+
+- Codex, antes da instalação dos traps. Depois do primeiro trap, certas recusas emitem somente `CODEX_RESULTADO` no stderr. (`bin/codex_pergunta.sh:121-187`, `547-548`, `669-743`)
+- Codex, com `_INI` ausente ou falho, não publica a linha `fim` pelo trap. O sidecar `.rc` depende também do papel construtor e da trava da resposta. (`bin/codex_pergunta.sh:800-831`, `858`)
+- Suite, nas recusas iniciais e nos términos ordinários, depende do chamador para o recibo persistente. O arquivo de RC interno é temporário. (`bin/suite.sh:195-212`, `909-943`)
+- Volta, no uso inválido, morte do lançador ou falha de escrita antes do `.fim`. As escritas finais não têm confirmação de durabilidade. (`bin/volta_intermediaria.sh:33-42`, `105-109`)
+- ACORDA, em toda recusa anterior a `RESERVADO` e em todo término posterior a `LANCADO`. (`bin/acorda.py:227-245`)
+
+**`lanca.sh` solto:** o script externo fica fora da ACORDA quando a sessão o lança diretamente. As chamadas que ele faz ao wrapper, suite ou volta entram nas respectivas portas, mas o job externo, suas recusas, esperas e RC composto continuam sem cobertura própria. O conteúdo dos lançadores reais em `logs/` está [nao verificado]. (`.claude/skills/relato-e-pendentes/SKILL.md:37`, `bin/codex_pergunta.sh:95-101`, `bin/acorda.py:195-207`)
+
+Há ainda um problema de implantação. A inteira de pouso executa `suite.sh` da própria candidata. Uma candidata anterior ao pouso do registro pode continuar usando o lançador antigo. (`bin/suite.sh:815-819`)
+
+## 2. Leitores e escritores do estado atual
+
+### Leitores
+
+- `r.rc` — `acorda._zero/_passo`, `rc_sem_colher._obras_vivas`, `sem_colher_avais`, `colher_rc` e `rito`. (`bin/acorda.py:81-105`, `bin/rc_sem_colher.py:229-281`, `505-532`, `bin/colher_rc.py:35-49`, `bin/rito.py:41-47`)
+- `r.md.rc` — entra na varredura genérica de arquivos terminados em `.rc` de `rc_sem_colher`. Consumidores externos [nao verificado]. (`bin/rc_sem_colher.py:253-266`)
+- `r.md.id` e demais `<resposta>.id` — triagem B3 e conferência de aval, com verificação de identidade e digest. (`bin/disjuntor.py:1660-1707`, `3590-3668`)
+- `<saida>.fim` da volta — leitor de produção [nao verificado]. O contrato de publicação está em `bin/volta_intermediaria.sh:9-13`.
+- `<resposta>.lock` — wrapper em exclusão e triagem em trava compartilhada. (`bin/codex_pergunta.sh:973-993`, `bin/disjuntor.py:1678-1701`)
+- `chamadas.log` — `codex_limite_estado`, ESTADO, `gerar_codex_estado`, disjuntor e retenção. (`bin/codex_limite_estado.py:49-97`, `185-216`, `bin/gerar_estado.py:258-269`, `bin/gerar_codex_estado.py:176`, `bin/disjuntor.py:3646-3668`, `4675-4677`, `bin/retencao_disco.py:151-182`)
+- `limite.log` — `codex_limite_estado.ler`, publicado pelo ESTADO. (`bin/codex_limite_estado.py:21-47`, `bin/gerar_estado.py:258-261`)
+- `vagas.log` — `codex_vagas_estado.ler`, publicado pelo ESTADO. (`bin/codex_vagas_estado.py:18-56`, `bin/gerar_estado.py:262-269`)
+- `vaga.k.json` — projeção anterior lida pelo próprio wrapper, `rc_sem_colher._jsons_da_obra/_lease_viva`. (`bin/codex_pergunta.sh:382-442`, `bin/rc_sem_colher.py:735-765`)
+- `historico/<id>.json` — conferido pelo wrapper antes da publicação do histórico. Outros leitores [nao verificado]. (`bin/codex_pergunta.sh:406-424`)
+- `vaga.k`, `meta.lock`, lease da WT, slots — titular, wrapper, ACORDA e sondagem de vida por `rc_sem_colher`. (`bin/codex_admissao.py:93-101`, `179-269`, `bin/codex_pergunta.sh:915-993`, `bin/acorda.py:147-193`, `bin/rc_sem_colher.py:747-765`)
+- `disparos.tsv` — ACORDA confere integridade da trilha e `rc_sem_colher._trilha/Acorda` reconstrói reservas e lançamentos. (`bin/acorda.py:227-234`, `bin/rc_sem_colher.py:289-412`)
+- `PROXIMO.md` — ACORDA, wrapper, `rc_sem_colher` e colheita. (`bin/acorda.py:44-105`, `bin/codex_pergunta.sh:590-628`, `bin/rc_sem_colher.py:331-348`, `604-650`, `bin/colher_rc.py:86-125`)
+- `*.jsonl`, `.err`, `.inventario`, `.recusa` do wrapper — o próprio wrapper lê sessão, eventos, erros e inventário. O Stop também pode provar progresso pelo mtime do JSONL declarado em `ESPERANDO`. (`bin/codex_pergunta.sh:997-1018`, `1115-1167`, `bin/hook_stop_fila1.py:765-851`, `1015-1017`)
+- RC temporário da suite — `_espera_rc` e leitura final do `_RCF`. (`bin/suite.sh:925-943`)
+- Trava da VM e `.quem` — `trava_teste`, chamadores que consultam `--quem`. (`bin/trava_teste.sh:21-42`)
+- Log da suite, recibo da pista, `AMBIENTE`, imagem e SHA — cliente de rota, certificador e retenção de disco. (`bin/suite.sh:684-808`, `bin/pista_certifica.sh:15-25`, `55-75`, `bin/retencao_disco.py:370-409`)
+- `.porque` da volta — a própria volta incorpora o conteúdo ao log. (`bin/volta_intermediaria.sh:65-84`)
+- Recibos temporários dos selos de host — consumidor do `SELOS_MUNDO_DIR` e bateria correspondente. (`bin/suite_impacto_host.sh:4-14`, `378-437`)
+
+### Escritores
+
+- `r.rc` — `lanca.sh` da sessão, conforme o contrato do wrapper. Implementações reais [nao verificado]. (`bin/codex_pergunta.sh:95-101`)
+- `r.md.rc` — `_saida` do wrapper construtor, sob a trava da resposta, com temporário e rename. (`bin/codex_pergunta.sh:808-820`)
+- `r.md.id` — wrapper, em RC 0 e resposta promovida desta chamada. (`bin/codex_pergunta.sh:1171-1183`)
+- `<saida>.fim` — `volta_intermediaria.sh`, que retira o marcador anterior e cria o novo no fim. (`bin/volta_intermediaria.sh:42`, `108`)
+- `<resposta>.lock` — wrapper e triagem abrem o arquivo. O kernel mantém a exclusão. (`bin/codex_pergunta.sh:979-993`, `bin/disjuntor.py:1686-1693`)
+- `chamadas.log` — wrapper, linhas `ini` e `fim`. (`bin/codex_pergunta.sh:796-829`, `858`)
+- `limite.log` — wrapper, quando reconhece limite do executor. (`bin/codex_pergunta.sh:1148-1157`)
+- `vagas.log` — `_LOG_PY` do wrapper, eventos `abriu` e `fechou`. (`bin/codex_pergunta.sh:446-460`, `515`, `749-750`)
+- `vaga.k.json` e histórico — `_PROJ_PY`, modos `abre`, `inicia` e `fecha`. (`bin/codex_pergunta.sh:368-442`)
+- Leases e slots — kernel, por descritores tomados pelo titular, wrapper e chamadores atuais. (`bin/codex_admissao.py:224-295`, `bin/codex_pergunta.sh:915-993`)
+- `disparos.tsv` — ACORDA `_registra`, com flush e fsync, para `SHA_PLANO`, `RESERVADO` e `LANCADO`. (`bin/acorda.py:109-115`, `242-245`)
+- `PROXIMO.md` — wrapper `_enc_grava` e `colher_rc`. Outros escritores da sessão [nao verificado]. (`bin/codex_pergunta.sh:590-628`, `bin/colher_rc.py:137-170`)
+- JSONL, stderr e resposta nova — executor Codex; o wrapper promove a resposta e grava inventário e recusa. (`bin/codex_pergunta.sh:1075-1106`, `1115-1139`)
+- RC temporário da suite — subshell de `_run`; o pai o remove após colher. (`bin/suite.sh:909-941`)
+- `.quem` — `trava_teste`, na aquisição e no EXIT. (`bin/trava_teste.sh:39-42`)
+- `.log` e `.porque` da volta — volta, suite e seletor de impacto. (`bin/volta_intermediaria.sh:43-107`, `bin/suite.sh:259-277`, `bin/vizinhos_da_volta.py:27-34`)
+- Recibo e log remotos — escritor na pista [nao verificado]. A suite é cliente, imprime e, no pouso, guarda temporariamente as provas recebidas. (`bin/suite.sh:659-808`)
+- Linhas `AMBIENTE` — `AmbienteDoRunTest.test_imprime_o_ambiente_do_run`. (`app/core/tests/test_ambiente_do_run.py:40-59`)
+- Recibos de host — `medir_rc` e preparação temporária de `SELOS_MUNDO_DIR`. (`bin/suite_impacto_host.sh:82-86`, `378-429`)
+
+## 3. Contrato de entrada do registro
+
+Proposta de contrato para o construtor. Os campos são fatos entregues pelas portas atuais. O registro valida identidade e transição, enquanto o julgamento permanece no chamador, conforme `x_1_aval.txt:2-3`.
+
+### Declaração imutável
+
+| Campo | Fonte existente | Unidade e momento da escrita |
+|---|---|---|
+| `id_job` | `_ID` e identidade remota da pista. (`bin/codex_pergunta.sh:746`, `bin/suite.sh:669-678`) | Identificador exclusivo da tentativa, reservado antes de executar pelo lançador. Identidade comum a todos os tipos ainda precisa nascer. |
+| `id_pai` | Relação de chamada da ACORDA e da volta. (`bin/acorda.py:195-245`, `bin/volta_intermediaria.sh:65-81`) | Identificador opcional do job que chamou. Campo explícito atual [nao verificado]. |
+| `obra` | `CODEX_OBRA`, caminho do plano, motivo da inteira. (`bin/codex_pergunta.sh:141-144`, `bin/acorda.py:66-79`, `bin/suite.sh:337-345`) | ID textual entregue pelo chamador. Recortes avulsos sem obra declarada ficam com ausência explícita. |
+| `tipo` | `CODEX_PAPEL`, `--only`, `--volta`, motivo, tipo do passo da cadeia. (`bin/codex_pergunta.sh:144`, `bin/suite.sh:198-209`, `bin/acorda.py:70-105`) | Enum declarado pelo lançador. |
+| `comando` | Argumentos efetivos, `_ARGV`, pedido à pista, chamada do `lanca.sh`. (`bin/codex_pergunta.sh:1072-1082`, `bin/suite.sh:665-668`, `886-895`, `bin/acorda.py:198-202`) | Vetor de argumentos permitidos, preservando fronteiras entre argumentos. |
+| `insumos` | Pergunta, anexos, sonda, labels, base, mapa de impacto e script de lançamento. (`bin/codex_pergunta.sh:123-167`, `425-437`, `bin/suite.sh:259-289`, `bin/vizinhos_da_volta.py:27-34`, `bin/acorda.py:66-79`) | Referências autorizadas e digest SHA-256 quando disponível. |
+| `recurso_exigido` | CPUSET, memória, paralelismo, prazo, lease e rota solicitada. (`bin/recursos.sh:41-82`, `bin/codex_pergunta.sh:158-161`, `1019-1023`, `bin/suite.sh:193-209`, `601-605`) | CPUs por lista, memória na unidade declarada, paralelismo em processos, tempo em segundos. |
+| `arvore` | Hash completo, WT/git-dir, base da volta, medida da suite, SHA da ACORDA. (`bin/codex_pergunta.sh:139`, `425-429`, `641-662`, `bin/suite.sh:144-172`, `611-642`, `bin/acorda.py:62-79`, `bin/volta_intermediaria.sh:39`) | Identidade da árvore pedida, declarada antes da execução. |
+| `reservado_em` | Relógio usado nas projeções e na ACORDA. (`bin/codex_pergunta.sh:395-429`, `bin/acorda.py:109-115`) | Instante absoluto com fuso ou epoch. Gravado na reserva. |
+
+A árvore fotografada, imagem efetiva, host remoto e PID podem ser conhecidos somente depois da declaração. Devem entrar como fatos da execução, preservando a declaração original. (`bin/suite.sh:611-678`, `876-895`, `bin/codex_admissao.py:293-301`)
+
+### Estados e veredito
+
+| Campo | Fonte | Escrita |
+|---|---|---|
+| `reservado` | Reserva ACORDA ou abertura da projeção. (`bin/acorda.py:243`, `bin/codex_pergunta.sh:425-430`) | Uma vez, antes do efeito externo. |
+| `rodando` | PID devolvido pelo titular, nascimento do subshell da suite ou aceite remoto. (`bin/codex_admissao.py:301`, `bin/suite.sh:669-678`, `912-913`) | Uma vez, com identidade do executor. Aceite remoto exige distinguir enfileirado de execução comprovada. |
+| `executor` | PID, host, identidade remota, início do processo. (`bin/codex_admissao.py:150`, `301`, `bin/hook_stop_fila1.py:678-682`, `bin/suite.sh:678`) | PID inteiro, starttime em ticks, identificador de host e job remoto. Identificador persistente de boot [nao verificado]. |
+| `terminado` | Trap, `wait` inteiro, decisão da volta ou recibo remoto. (`bin/codex_pergunta.sh:800-831`, `bin/suite.sh:930-943`, `bin/volta_intermediaria.sh:85-109`) | Uma vez, com instante terminal. |
+| `rc_executor` | RC bruto retornado pelo processo, titular ou pista. (`bin/codex_admissao.py:135-164`, `bin/suite.sh:743-750`, `bin/codex_pergunta.sh:1083-1090`) | Inteiro, ou ausência declarada se a execução nunca nasceu. |
+| `rc_job` | RC que a porta entrega ao chamador depois das regras atuais. (`bin/codex_pergunta.sh:1146-1194`, `bin/suite.sh:800-808`, `943`, `bin/volta_intermediaria.sh:109`) | Inteiro, ou ausência explícita se o processo morreu sem recibo recuperável. |
+| `duracao_s` | Diferença de instantes, já usada pelo wrapper e volta. (`bin/codex_pergunta.sh:814-815`, `bin/volta_intermediaria.sh:107`) | Segundos. Separar espera da duração executada quando houver ambas as medidas. |
+| `veredito`, `motivo`, `evidencia` | Decisão do lançador, fato bruto do executor e caminho identificável da prova. (`bin/codex_pergunta.sh:470-475`, `bin/suite.sh:410`, `bin/volta_intermediaria.sh:85-103`) | Um resultado terminal com classe fechada `verde`, `CODIGO`, `AMBIENTE`, `SUPERADO` ou `SEM CAUSA`, motivo estruturado e referência à evidência. |
+
+Recusa anterior à execução admite `reservado → terminado`, sem fabricar PID ou início. O precedente já existe nas reservas publicadas antes do `GO`. (`bin/acorda.py:242-245`)
+
+**Fora do registro:** conteúdo de perguntas, anexos, sonda, prompt, ambiente inteiro, credenciais, tokens, senha de banco, nomes, CPF e argumentos livres que possam carregá-los. O wrapper possui raspagem própria, e a suite possui env-file de credenciais. A bateria de host também manipula dados pessoais temporários. O registro deve receber apenas referências e campos explicitamente permitidos. Digests de valores pessoais ou segredos de baixa entropia também ficam fora. (`bin/codex_pergunta.sh:832-884`, `bin/suite.sh:834-837`, `bin/suite_impacto_host.sh:389-392`, `app/docs/LEIS.md:105`)
+
+## 4. Mecânica M a reaproveitar
+
+| Necessidade | Peça existente | Lacuna |
+|---|---|---|
+| Identidade | `id_legivel` e `_ID`. (`bin/codex_admissao.py:59-62`, `bin/codex_pergunta.sh:746`) | O formato obra/data/hora/PID depende do relógio e permite colisão após reciclagem. Falta reserva exclusiva do identificador de tentativa. |
+| Reserva atômica | `_abre_vaga`, `_tenta`, `_mesmo_inode`, `_abre_wt`; trava de `_passagem`. (`bin/codex_admissao.py:74-101`, `179-192`, `219-269`, `bin/acorda.py:215-245`) | Extrair a primitiva genérica de exclusão. N, vaga, saúde e precedência pertencem às portas atuais. Falta tornar durável a associação reserva–job. |
+| Publicação durável | `colher_rc._publica`, com arquivo temporário, fsync, confirmação de versão, rename e fsync da pasta. (`bin/colher_rc.py:54-85`) | Reaproveitar essa publicação física, desacoplando-a da colheita. Para declaração e veredito, falta publicação exclusiva sem substituição. |
+| Escrita uma vez | `_PROJ_PY::desta`, conferência de dono e histórico. Como complemento, `retencao_disco.comprimir` usa `os.link` para publicar somente nome novo. (`bin/codex_pergunta.sh:397-442`, `bin/retencao_disco.py:420-458`) | Proibir segunda conclusão divergente, inclusive pelo mesmo dono. A projeção atual aceita novo `fecha` e usa `os.replace`. |
+| Prova de vida | `codex_admissao._executa` usa pidfd, `_segura` mantém o protocolo e `_vivo_tit` pede resposta ao titular. (`bin/codex_admissao.py:148-175`, `bin/codex_pergunta.sh:494-503`) | A vida do titular e a do executor são fatos distintos. Falta identidade persistente através de reinício, reconciliação de registros órfãos e prova remota do job aceito. |
+| RC observável | `_rc`, `_espera_rc` e arquivo de RC do subshell. (`bin/codex_admissao.py:135-136`, `bin/suite.sh:909-941`) | Guardar RC bruto, RC entregue e evento que motivou a saída antes de descartar qualquer deles. |
+
+A peça mais completa para persistência física já está em `colher_rc._publica`. A peça mais completa para acompanhar processo está em `codex_admissao._executa`. Ambas merecem reaproveitamento, respeitando a fronteira pétrea da segunda. (`bin/codex_pergunta.sh:297`, `bin/colher_rc.py:66-85`, `bin/codex_admissao.py:148-175`)
+
+## 5. Causa do vermelho
+
+O núcleo recebe o fato e publica o veredito. A porta que presenciou o acontecimento fornece a causa específica. (`x_1_aval.txt:2-3`)
+
+| Acontecimento | Causa demonstrável | Quem a conhece na origem |
+|---|---|---|
+| Codex entrega RC 0 | `verde` da execução, conforme a promoção e o resultado final da porta | Wrapper. (`bin/codex_pergunta.sh:1171-1194`) |
+| Codex sem vaga, meta ocupada ou espera de slot vencida | `AMBIENTE`, pelo predicado de recurso indisponível | Wrapper e titular. (`bin/codex_pergun
+
+[truncado em 20000 de 39695 caracteres]
 
 ## 18/12 13:08 · sessao 35b8bf399ccb · DETECTOR-SO-A-1A-PAUSA · sonda · origem=Code
 
@@ -1363,411 +1511,4 @@ def calcular(c, ano, mes, alvos):
 
 [truncado em 20000 de 44100 caracteres]
 
-## 18/12 12:26 · sessao 99711f382bf5 · O317 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar a suite candidata, RED-CERTO e mutantes | onde: app/ponto/services/fechamento.py:834
-
-## O317 f3 — construção
-
-Cura entregue na cópia, sobre a base `0e568a55086144f0d9336d16fbb017b9885c81fd`.
-
-- A consulta e a publicação da cobertura permanecem no escritor mensal, sob a trava do colaborador. `app/ponto/services/fechamento.py:796,1060,1792`
-- O callback financeiro passou a carregar a própria sentinela transacional, eliminando o registro adicional no `on_commit` da batida. `app/ponto/services/efeito_mensal.py:132`
-- A fotografia inicial foi recortada pela janela de apuração. A conferência ocorre na solicitação seguinte. `app/ponto/services/fechamento.py:636,734`
-- A correção retroativa recebeu atomic externo. A recusa de âncora precede as escritas. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:165`
-
-Verificação estática executada nos 16 arquivos alterados. AST e `git diff --check` passaram. Os 16 patches de mutação abaixo passaram individualmente em `git apply --check`.
-
-**Suite, RED por asserção, morte dos mutantes e igualdade financeira em banco [nao verificado].** A certificação pertence ao Code. [nao verificado]
-
-## 1. Vermelhos do x_7
-
-### A. Transporte de argumentos
-
-O escritor recebe `lavras_completas` quando existe obrigação de confirmação da lavra. As chamadas ordinárias recuperaram a assinatura esperada pelos testes anteriores. `app/ponto/services/fechamento.py:2492`
-
-| Teste em `app/ponto/tests/test_juiz_unico_eventos.py` | Linha |
-|---|---:|
-| `test_f4h_he_recalcula_e_relavra_dentro_do_ato` | 644 |
-| `test_f4l_conflito_revisado_lavra_o_dia_informado_e_o_dia_julgado` | 801 |
-| `test_f4n_regularizacao_que_move_saida_lavra_os_dois_meses` | 1011 |
-| `test_f4n_regularizacao_que_remove_saida_lavra_o_dia_do_turno` | 1027 |
-| `test_f4n_retratar_saida_com_instancia_obsoleta` | 849 |
-| `test_f4p_correcao_so_do_instante_lavra_as_duas_competencias` | 311 |
-| `test_f5_exclusao_preserva_as_duas_competencias_se_o_juiz_pos_delete_falhar` | 429 |
-| `test_r5b_evento` | 774 |
-| `test_r5b_mudanca_do_dono_agenda_duas_competencias` | 791 |
-| `test_r5b_retratacao_agenda_a_competencia_anterior` | 816 |
-| `test_rf4_3_apagar_agenda_competencia_do_dia_da_saida` | 365 |
-| `test_rf4b_a_controle_overnight` | 421 |
-| `test_rf4b_a_marca_viva_sem_dias_do_post_delete` | 497 |
-| `test_rf4b_a_uniao_no_corte` | 401 |
-| `test_rf4c_k2_apagar_julga_e_exclui_a_linha_relida` | 508 |
-| `test_rf4c_k3_outro_dia_retenta_quando_a_excecao_sobe_ao_callback` | 621 |
-| `test_rf4d_b3_info_registra_zero_processados` | 633 |
-
-No teste síncrono de HE, adaptei os argumentos esperados à confirmação da cobertura, preservando a sequência mensal e relavratura. Nas demais chamadas, as expectativas anteriores foram preservadas mediante a retirada do argumento desnecessário. `app/ponto/tests/test_juiz_unico_eventos.py:644` · `app/ponto/services/fechamento.py:2460,2492`
-
-Resultado dos 17 testes [nao verificado]. [nao verificado]
-
-### B. Travas vivas
-
-| Teste | Cura | [nao verificado]
-|---|---|
-| `test_MORDE_todo_leitor_de_decisao_passa_por_vigentes` | A fotografia consulta `DecisaoHE.objects.vigentes()`. `app/ponto/services/fechamento.py:700` |
-| `test_registrar_batida_sem_pergunta` | A própria função registrada transporta o contexto. A descoberta de contexto durante o agendamento dispensa uma sentinela adicional na fila. `app/ponto/services/efeito_mensal.py:117,132` |
-
-Os dois selos conservam suas asserções. `app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:556` · `app/ponto/tests/test_selo_chokepoint_escrita.py:387`
-
-### C. Suspeitas de lavra perdida
-
-Os dez vermelhos de `EventoDoMensalTest` possuem a mesma incompatibilidade de chamada. Seu escritor substituto aceita `pautas_dp`, enquanto a f2 acrescentava `lavras_completas`. A exceção era absorvida pelo tratamento do callback financeiro. `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:128` · `app/ponto/services/fechamento.py:2492,2509`
-
-| Teste em `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py` | Linha |
-|---|---:|
-| `test_entrada_depois_do_recalculo_publica_um_aberto` | 170 |
-| `test_saida_depois_de_gravado_tres_publica_zero` | 181 |
-| `test_batida_retroativa_em_exportada_sem_guarda_publica_um_aberto` | 196 |
-| `test_batida_retroativa_em_trancada_publica_e_a_guardada_conserva_o_gravado` | 204 |
-| `test_anotacao_que_destroca_tipo_publica_o_mensal` | 214 |
-| `test_batida_agrupa_a_lavra_dos_dias_que_seu_mensal_cobre` | 234 |
-| `test_lavra_isolada_agenda_pelo_id_sem_ler_a_fk` | 254 |
-| `test_geracao_publica_uma_vez_por_competencia` | 269 |
-| `test_regeneracao_em_frota_publica_mesmo_sem_julgamento_previo` | 305 |
-| `test_regeneracao_sem_julgamento_usa_um_evento_pos_commit` | 313 |
-
-Os demais casos do grupo C:
-
-- `test_c32_red_batida_serializa_a_competencia_dos_dias_julgados` possui a mesma incompatibilidade na assinatura do escritor substituto. `app/ponto/tests/test_e5_evento_mantem_o_gravado.py:156`
-- `test_PROVA_a_MORDE_a_porta_sem_savepoint_agenda_on_commit` verifica a chamada por mock com os argumentos anteriores. `app/colaboradores/tests/test_feriado_previa_da_marca.py:195`
-- `test_troca_municipio_do_posto_hoje_e_futuro` construía um vínculo cujo padrão é trabalhar em feriado. A fixture passou a estabelecer um vínculo que folga em feriado e exigir a mudança efetiva da célula, além da contagem financeira. `app/escala/models.py:1032` · `app/chamados/tests/test_o317_b1_lavra_unica.py:1384`
-
-Provas preparadas com escrituras reais de banco:
-
-- Batida e anotação, pelo escritor financeiro real. `app/chamados/tests/test_o317_b1_lavra_unica.py:1578`
-- Geração e julgamento. `app/chamados/tests/test_o317_b1_lavra_unica.py:1187`
-- Propagação da marca de feriado, contando a lavratura de `DiaPago`. `app/colaboradores/tests/test_feriado_previa_da_marca.py:210`
-- Troca de município com alteração efetiva do trabalho no dia. `app/chamados/tests/test_o317_b1_lavra_unica.py:1384`
-
-A caracterização definitiva desses vermelhos como artefatos de teste depende da execução dessas provas com banco. **Lavra perdida [nao verificado].** [nao verificado]
-
-### Erros de execução do x_7
-
-- `test_RED_c32_carimbo_nao_decide_despacho_da_folga`, suas duas ocorrências, `test_RED_c32_folga_com_decisao_humana_chega_ao_juiz` e `test_RED_com_recalculo_reescrita_lavra_antes_do_evento` receberam PK no evento durável da fixture. `app/ponto/tests/test_e4b_c5_sem_banco.py:975,1472,1479,1492`
-- `test_r28_pedido_ordinario_e_lavra_direta_no_mesmo_ato` recebeu o filtro correto `colaborador_id`, também corrigido no escritor da baixa. `app/chamados/tests/test_o317_b1_lavra_unica.py:1024` · `app/ponto/services/fechamento.py:774`
-
-Resultados [nao verificado].
-
-## 2. Pendências do x_6
-
-| Pendência | Construção e prova preparada |
-|---|---|
-| D10, correção retroativa | Atomic envolvendo o comando inteiro, com teste de rollback e unicidade por competência. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:165` · `app/chamados/tests/test_o317_b1_lavra_unica.py:1508` |
-| D10, ausência | Captura do contexto no consumidor. Teste de decisão, encerramento do chamado e julgamento da célula. `app/ponto/signals.py:313` · `app/chamados/tests/test_o317_b1_lavra_unica.py:1546` |
-| R32 | Conservado o caso de aplicação do command. `app/chamados/tests/test_o317_b1_lavra_unica.py:1325` |
-| R37 | Julgamento realmente adiado, mudança da ata, conferência recusada e duas lavras efetivas esperadas. `app/chamados/tests/test_o317_b1_lavra_unica.py:1226` |
-| D6 | Pedido durável emitido após a lavra equivalente, com baixa esperada no mesmo ato e uma única lavra. `app/ponto/portas/celula.py:1550` · `app/chamados/tests/test_o317_b1_lavra_unica.py:1411` |
-| D7 | Ensaio direto revertido antes e depois de uma publicação válida. O teste exige execução do ensaio e preservação da prova pertencente ao ato. `app/chamados/tests/test_o317_b1_lavra_unica.py:1433` |
-
-### Cerca do posto
-
-Recebeu contexto porque existe caminho financeiro pela retratação do chamado.
-
-A reavaliação chama `retratar_com_motivo`, que executa a transição e rejeita justificativas vinculadas. O save do chamado com dia forte e o save da justificativa podem reativar o cartório, chegando ao mensal pela porta da célula. `app/ponto/services/geofence.py:452` · `app/chamados/reconciliador.py:647` · `app/chamados/signals.py:243` · `app/ponto/signals.py:197` · `app/ponto/portas/celula.py:1586`
-
-O caso de teste utiliza chamado com dia identificável e ata que exige julgamento. `app/chamados/tests/test_o317_b1_lavra_unica.py:1593`
-
-A ocorrência desse caminho nos chamados geofence de produção [nao verificado].
-
-## 3. D11 — custo e prova dos insumos
-
-A fotografia recorta batidas, células, ausências, justificativas, HE e agendas. Folgas usam o carregador existente, cuja janela inclui os meses civis necessários à autoridade da foto mensal. `app/ponto/services/fechamento.py:662,670,697,703` · `app/escala/alimentacao.py:83`
-
-Há uma particularidade relevante para a D4. O pareador histórico pode atribuir marcas antigas a turnos apresentados na janela. Por isso, a conferência posterior também compara as saídas dos leitores de furos e sobras efetivamente consumidas pela lavra. Essas leituras complementares ocorrem quando há uma solicitação de cobertura. `app/ponto/turnos.py:3027` · `app/ponto/services/fechamento.py:734,1490,1795`
-
-O teste D11 exige: [nao verificado]
-
-- Uma fotografia na lavra com contexto.
-- Sobrecusto máximo de 60 consultas em relação ao caminho financeiro sem cobertura, sob as mesmas travas.
-- Sobrecusto igual antes e depois de acrescentar histórico fora da janela.
-- Igualdade da fotografia após inserir registros históricos das famílias recortadas.
-
-`app/chamados/tests/test_o317_b1_lavra_unica.py:1457`
-
-O caminho financeiro sem cobertura é o controle utilizado pelo teste, confrontado estaticamente com o corpo do escritor de `2d9c78993`. O número absoluto de consultas da base e a execução do teste [nao verificado].
-
-## 4. D2 — ContextVar
-
-Mantive o `ContextVar`. O proprietário do contexto é a fila transacional. O `ContextVar` transporta a referência durante a execução do callback, com restauração do token no `finally`. `app/ponto/services/efeito_mensal.py:76,117,132`
-
-A captura explícita do primeiro callback é insuficiente para o encadeamento em que ele chama uma porta que registra outro callback através de signals e serviços intermediários. O teste do callback encadeado exige uma lavra. Os testes de atos consecutivos exigem duas. `app/chamados/tests/test_o317_b1_lavra_unica.py:797,939,962`
-
-A conformidade comportamental da implementação com D2 e a ausência de vazamento entre atos [nao verificado].
-
-## 5. Mutantes RED-CERTO
-
-Cada patch é independente e aplicável à cópia final. Os casos indicados são as testemunhas de morte esperada. A morte por asserção será verificada pelo Code.
-
-### D1 — retirar a consulta central
-
-Caso R14/R20. `app/chamados/tests/test_o317_b1_lavra_unica.py:755`
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -1058,5 +1058,5 @@
-             # Em competência guardada a cobertura só pode ser usada depois
-             # de percorrer o portão e suas verificações de precedência.
--            if (mes, ano) not in GUARDA_COMPETENCIA and prova and _insumos_da_lavra_conferem(colab, mes, ano, prova):
-+            if False and (mes, ano) not in GUARDA_COMPETENCIA and prova and _insumos_da_lavra_conferem(colab, mes, ano, prova):
-                 _entregar_cobertura(ato, colab, mes, ano, prova, _agora_da_passada, lavras_completas, pautas_dp)
-                 continue
-```
-
-### D2 — retirar a propagação pelo callback
-
-Caso do callback encadeado. `app/chamados/tests/test_o317_b1_lavra_unica.py:939`
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -2512,5 +2512,5 @@
- 
-     try:
--        callback = callback_do_ato(_rodar)
-+        callback = _rodar
-         if serializar and dias_da_jornada is None:
-             _tx.on_commit(EfeitoMensalDeUmDia(colaborador_id, quando, callback))
-```
-
-### D3 — publicar fora da vida do savepoint
-
-Caso de savepoint revertido. A asserção adicional exige que a prova exista dentro do savepoint e desapareça após rollback. `app/chamados/tests/test_o317_b1_lavra_unica.py:922`
-
-```diff
---- a/app/ponto/services/efeito_mensal.py
-+++ b/app/ponto/services/efeito_mensal.py
-@@ -91,5 +91,5 @@
- 
-     def publicar(self, chave, insumos):
--        self._registrar(_RegistroDaLavra(chave, insumos))
-+        self.confirmadas[chave] = insumos
- 
-     def registrar_pedido(self, pk):
-```
-
-### D4 — aceitar prova sem conferir insumos
-
-Casos R16, R34, R35 e R36/R37. `app/chamados/tests/test_o317_b1_lavra_unica.py:786,1061,1081,1226`
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -739,4 +739,5 @@
-     try:
-         with transaction.atomic():
-+            return True
-             agora = timezone.now()
-             if (insumos['entrada'] != _insumos_da_lavra(colab, mes, ano, agora=agora)
-```
-
-### D5 — publicar com grade incompleta
-
-Caso R33. `app/chamados/tests/test_o317_b1_lavra_unica.py:903`
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -1781,7 +1781,5 @@
-                 if pauta_lavrada is not None and pautas_dp is not None:
-                     pautas_dp.append(pauta_lavrada)
--                if (not somente_leitura and not falhou_oraculo
--                        and all(getattr(fechamento, campo) is not None for campo in
--                                ('minutos_previstos', 'minutos_abonados', 'minutos_realizados'))):
-+                if not somente_leitura and not falhou_oraculo:
-                     completa = {'janela': [_data_ini.isoformat(), _data_fim.isoformat()],
-                                 'feriados': _feriados_da_lavra((_data_ini, _data_fim), _feriados_lote)}
-```
-
-### D6a — perder a baixa durável na cobertura
-
-Caso do pedido tardio. `app/chamados/tests/test_o317_b1_lavra_unica.py:1411`
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -787,5 +787,4 @@
- 
- def _entregar_cobertura(ato, colab, mes, ano, prova, agora, lavras_completas, pautas_dp):
--    _baixar_pedidos_da_lavra(ato, colab, mes, ano, agora)
-     if lavras_completas is not None:
-         lavras_completas[(colab.empresa_id, colab.pk, mes, ano)] = prova
-```
-
-### D6b — perder `apos_lavra` na cobertura
-
-Caso R24. `app/chamados/tests/test_o317_b1_lavra_unica.py:874`
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -2465,5 +2465,5 @@
-             raise RuntimeError('evento %s sem lavra: colab=%s competencia=%02d/%s veto=%s'
-                                % (motivo, colaborador.pk, _m, _a, barrados.get(colaborador.pk)))
--        if apos_lavra is not None and coberto:
-+        if apos_lavra is not None and lavrados:
-             apos_lavra(colaborador, _m, _a)
-         _log.getLogger(__name__).info(
-```
-
-### D6c — deixar o pedido tardio sem despacho
-
-Caso do pedido tardio. `app/chamados/tests/test_o317_b1_lavra_unica.py:1411`
-
-```diff
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -1548,5 +1548,5 @@
-         else:
-             eventos.append(evento)
--            if contexto_da_lavra().registrar_pedido(evento.pk):
-+            if contexto_da_lavra().registrar_pedido(evento.pk) and False:
-                 from ponto.services.fechamento import recalcular_por_evento
- 
-```
-
-### D7a — compartilhar confirmações entre atos independentes
-
-Caso R17. `app/chamados/tests/test_o317_b1_lavra_unica.py:797`
-
-```diff
---- a/app/ponto/services/efeito_mensal.py
-+++ b/app/ponto/services/efeito_mensal.py
-@@ -69,6 +69,7 @@
- 
- class ContextoDaLavra:
-+    confirmadas = {}
-+
-     def __init__(self):
--        self.confirmadas = {}
-         self.pedidos = set()
- 
-```
-
-### D7b — incluir o ensaio direto na cobertura
-
-Caso do ensaio revertido. `app/chamados/tests/test_o317_b1_lavra_unica.py:1433`
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -939,5 +939,5 @@
-             or not set(colaborador_ids) <= colaboradores_travados()):
-         ato = None
--    elif ato is None and em_callback_da_lavra():
-+    elif ato is None:
-         ato = contexto_da_lavra()
- 
-```
-
-### D11a — reintroduzir histórico inteiro na fotografia
-
-Caso D11, igualdade da fotografia após acrescentar histórico. `app/chamados/tests/test_o317_b1_lavra_unica.py:1457`
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -670,5 +670,5 @@
-     aplicacoes = colab.empresa.aplicacoes_convencao.all()
-     inicio_busca, fim_busca = limites_das_batidas_da_apuracao(ini, fim)
--    batidas = Batida.objects.filter(colaborador=colab, timestamp__range=(inicio_busca, fim_busca))
-+    batidas = Batida.objects.filter(colaborador=colab)
-     agendas = AgendaDia.objects.filter(colaborador=colab, data__range=(pad_ini, pad_fim))
-     entrega = competencia_entregue(colab.empresa_id, mes, ano, registro=True)
-```
-
-### D11b — cobrar a segunda fotografia na primeira lavra
-
-Caso D11, contagem de fotografias. `app/chamados/tests/test_o317_b1_lavra_unica.py:1482`
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -1789,5 +1789,6 @@
-                                       and entrada_lavra['janela'] == completa['janela']
-                                       and entrada_lavra['feriados'] == completa['feriados']
--                                      and bool(entrada_lavra['entrega']) == (colab.empresa_id in _exportadas))
-+                                      and bool(entrada_lavra['entrega']) == (colab.empresa_id in _exportadas)
-+                                      and entrada_lavra == _fotografar_insumos_da_lavra(colab, mes, ano, agora=timezone.now()))
-                     if prova_completa:
-                         completa.update(entrada=entrada_lavra, gravado=_gravado_da_lavra(colab, mes, ano),
-```
-
-### D12 — retirar o atomic externo
-
-Caso da correção retroativa com falha após regeneração. `app/chamados/tests/test_o317_b1_lavra_unica.py:1508`
-
-```diff
---- a/app/colaboradores/management/commands/corrigir_escala_retroativa.py
-+++ b/app/colaboradores/management/commands/corrigir_escala_retroativa.py
-@@ -163,5 +163,4 @@
-         self._aplicar(colab, ec, novo, desde, ate, o)
- 
--    @transaction.atomic
-     def _aplicar(self, colab, ec, novo, desde, ate, o):
-         import datetime as _dt
-```
-
-### D10a — perder o contexto do consumidor de ausência
-
-Caso de encerramento do chamado de ausência. `app/chamados/tests/test_o317_b1_lavra_unica.py:1546`
-
-```diff
---- a/app/ponto/signals.py
-+++ b/app/ponto/signals.py
-@@ -311,5 +311,5 @@
-     from ponto.services.efeito_mensal import callback_do_ato
- 
--    transaction.on_commit(callback_do_ato(_depois))
-+    transaction.on_commit(_depois)
- 
- 
-```
-
-### D10b — perder o contexto da cerca do posto
-
-Caso de retratação com julgamento. `app/chamados/tests/test_o317_b1_lavra_unica.py:1593`
-
-```diff
---- a/app/ponto/signals.py
-+++ b/app/ponto/signals.py
-@@ -348,3 +348,3 @@
-     from ponto.services.efeito_mensal import callback_do_ato
- 
--    transaction.on_commit(callback_do_ato(_reavaliar))
-+    transaction.on_commit(_reavaliar)
-```
-
-### Despacho — perder a lavra do fato
-
-Casos de batida, anotação e marca de feriado pela porta real. `app/chamados/tests/test_o317_b1_lavra_unica.py:1578` · `app/colaboradores/tests/test_feriado_previa_da_marca.py:210`
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -2512,5 +2512,5 @@
- 
-     try:
--        callback = callback_do_ato(_rodar)
-+        callback = callback_do_ato(lambda: None)
-         if serializar and dias_da_jornada is None:
-             _tx.on_commit(EfeitoMensalDeUmDia(colaborador_id, quando, callback))
-```
-
-## 6. Entrega ao Code
-
-`LEI-AKITA: origem=ponto/services/fechamento.py::recalcular_fechamento_mes, testemunha=lavra mensal e diaria completa, RED=D1-D7,
-
-[truncado em 20000 de 20306 caracteres]
-
-_4219 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4220 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
