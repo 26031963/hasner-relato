@@ -10347,6 +10347,11 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 14:56 dispensa do Ronald registrada; PUXADA UI-SETAS-CLASSE (s12) e BO-ROTULO-TERCEIRO-VOCABULARIO (f4d) -> vagas 1 e 2.
 - 14:56 colhido ORFAS-VOLTOU-REABRE-1812-1410 r.rc (14:50 rc=0): vermelho por medida: os 84 e os 4427 nao estao provados por pergunta; sonda_por_pergunta lancada 14:53.
 - 14:56 colhido ESMERIL-DA-FABRICA mut_a3/r.rc (14:54 rc=1): controle vermelho no R9, o selo da volta cita a pasta do registro; volta a4 so nesse teste.
+- 15:14 colhido ESMERIL-DA-FABRICA selos_a3/r.rc (15:13 rc=1) e colhido ESMERIL-DA-FABRICA construtor_reg_a4/r.rc (15:13 rc=2): 25 de 27 selos vizinhos verdes; test_rm_com_guarda acusa defeito do codigo novo (test_registro_job.sh:7) e test_inventario_pessoal e ambiente da copia. O a4 nao abriu: faltava conferir o aval RUNNER-QUADRO-1812-1505. Conferencia lancada, e o a4b (os dois consertos) entra sozinho se ela sair verde.
+- 15:18 colhido DIAL-CODEX-4-1812-1510 censo_andaveis/r.rc (15:16 rc=0): 275 linhas do BACKLOG lidas, nenhuma obra nova passa nos criterios (42 por pre-requisito, 20 por lei ou aval, 17 por arquivo ocupado ou motor). As vagas seguem com as fatias da DIA. PUXADA DIA-DA-BATIDA-JUIZ-UNICO F3 (3 sitios) e F4 (2 sitios) -> vaga 4 e fila.
+- 15:16 colhido RUNNER-QUADRO-1812-1505 r.rc (15:16 rc=0) e colhido ESMERIL-DA-FABRICA construtor_reg_a4b/r.rc (15:16 rc=2): conferencia verde, recibo gravado. O a4b nao chamou o Codex: cache de Python deixado pelos selos na copia. Cache tirado, relancado em construtor_reg_a4c.
+- 15:16 colhido ORFAS-VOLTOU-REABRE-1812-1410 r.rc (15:15 rc=0): 5a conferencia vermelha por um ponto de medicao, perguntas de lei 0. Procede: `dono_fora_do_fio` vazio nao prova "fora da lista", porque o dia pode estar publicado com dono ESTRUTURA. Sonda refeita com `ListaDoAdmin.dia_na_lista` e todas as perguntas do dia (logs/ORFAS-VOLTOU/sonda_na_lista).
+- 15:13 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_div_f2/r.rc (15:13 rc=0): parou por ordem do brief (D2), sem codigo. Conferido em `api/views.py:735-747` e `api/views_core.py:723-735`: o dia provisorio nunca e lido e a falta de resposta do juiz (marca retratada) ja tem tratamento nas duas rotas. Decisao tecnica: a linha provisoria sai, a guarda fica. Relancado em construtor_div_f2b.
 - 15:12 colhido UI-SETAS-CLASSE mut_s12/r.rc (15:11 rc=0): controle 27 verdes, RED 31 falhas e 3 erros na base, 4 de 4 mutantes mortos (`logs/UI-SETAS-CLASSE/mut_s12/placar.txt`). volta_s12 no ar; verde = verif_s12 e inteira_s12 sozinhos.
 - 15:12 colhido ORFAS-VOLTOU sonda_coluna_x_composta/r.rc (15:10 rc=0) e colhido ORFAS-VOLTOU sonda_respostas_novas/r.rc (15:11 rc=0): coluna e leitura composta dao os mesmos 293; o 269 das 14:32 mais 24 respostas chegadas entre 14:38 e 14:49 da 293. Universo em 4762 (era 4758). Corrigido o texto do aval: as 54 mudas de competencia aberta estao trancadas, nenhuma resolvida, e vao a lista do admin. 5a conferencia lancada.
 - 15:09 PUXADA DIA-DA-BATIDA-JUIZ-UNICO fatia F2 (sitios 01 e 02, as duas rotas de bater ponto) -> vaga livre, sobre a F1 (de7eb0c68): `logs/DIA-DA-BATIDA-JUIZ-UNICO/construtor_div_f2`. ESMERIL construtor_reg_a4 entra na outra quando os selos vizinhos acabarem; censo Codex das obras andaveis rodando em `logs/DIAL-CODEX-4-1812-1510/censo_andaveis`.
@@ -13142,6 +13147,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 15:16:49 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b98d5583af (251 car., na trilha privada)
+
+**18/12 15:14:00 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:6019e7e2ed (44 car., na trilha privada)
+
+**18/12 15:13:49 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:6019e7e2ed (44 car., na trilha privada)
 
 **18/12 14:52:21 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:be41c15741 (5831 car., na trilha privada)
 
