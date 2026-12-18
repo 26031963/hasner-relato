@@ -1,7 +1,21 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 03:46** · publicado em **18/12/2026 03:46** (UTC-3)
+> Ultima resposta processada: **18/12/2026 03:54** · publicado em **18/12/2026 03:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 03:54 · sessao 1ebdf86d2424 · O122-ETAPA-2 · construtor · origem=Code
+
+**c12 entregue** em [app/r.md](/home/ronald/wt-codex-o122-etapa-2-035247/app/r.md).
+
+- Removido `para_busca` da assinatura e do chamado do wizard (`app/core/templatetags/hasner_filters.py:239`, `app/templates/escala/_wizard_preview.html:12`).
+- Atualizada a impressão da pendência, preservando a classe C e seu motivo (`app/core/juizes.py:1025-1026`).
+
+**Mutantes propostos**
+
+- Restaurar `*, para_busca=False` na assinatura (`app/core/templatetags/hasner_filters.py:239`).
+- Restaurar a impressão antiga no registro (`app/core/juizes.py:1025`).
+
+Conferência pontual concluída (`app/r.md:16`). Suíte, mutantes e certificação [nao verificado]. Regeneração dos diagramas a cargo do Code (`app/r.md:18`).
 
 ## 18/12 03:46 · sessao 28c3b97357f5 · O317 · construtor · origem=Code
 
@@ -1475,107 +1489,4 @@ A redução de B2 permanece atendida. A árvore e o aviso continuam cobrindo tod
 
 Identidade criptográfica do hash, incidência em produção dos contraexemplos novos e certificação independente da suíte [nao verificado]. [nao verificado]
 
-## 18/12 02:25 · sessao 95af3c5fb8c1 · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar suite e RED-CERTO, opus verificar | onde: app/chamados/tests/e4b_c12_ast.py:26
-
-## Diagnóstico anterior à alteração
-
-| Falha | Classificação | Evidência na k10 |
-|---|---|---|
-| (a) 3 erros | Dublê desatualizado | `test_selo_lapide_legado.py:81` e `auditar_invariantes_chamados.py:51` |
-| (b) 3 falhas | Deslocamento de linha | `models.py:1547`, `:1845`, `:1865` |
-| (c) 1 falha | Consequência de (b) | `test_e4b_c12_base_sitio_mudou.py:59` |
-
-As três chamadas a `_gravar_estado` são idênticas às da k9 (`72313e643`, `models.py:1546`, `:1844`, `:1864`). O catálogo nominal foi atualizado nas respectivas linhas. `EXCECOES` permanece vazio e `CORPO` conserva nove entradas (`e4b_c12_ast.py:19-30`).
-
-## Diff entregue
-
-```diff
---- a/app/chamados/tests/e4b_c12_ast.py
-+++ b/app/chamados/tests/e4b_c12_ast.py
-@@ -26,3 +26,3 @@
--    ('chamados/models.py', 'ChamadoColaborador.reabrir', 1546, '_gravar_estado'),
--    ('chamados/models.py', 'ChamadoColaborador.encerrar', 1844, '_gravar_estado'),
--    ('chamados/models.py', 'ChamadoColaborador.encerrar_por_competencia_trancada', 1864, '_gravar_estado'),
-+    ('chamados/models.py', 'ChamadoColaborador.reabrir', 1547, '_gravar_estado'),
-+    ('chamados/models.py', 'ChamadoColaborador.encerrar', 1845, '_gravar_estado'),
-+    ('chamados/models.py', 'ChamadoColaborador.encerrar_por_competencia_trancada', 1865, '_gravar_estado'),
-```
-
-```diff
---- a/app/chamados/tests/test_selo_lapide_legado.py
-+++ b/app/chamados/tests/test_selo_lapide_legado.py
-@@ -71,2 +71,3 @@
-     def _classificar(self, pares, datas):
-+        import chamados.models as M
-         from chamados.management.commands import auditar_invariantes_chamados as A
-@@ -81,4 +82,4 @@
-         class _PD:
-             objects = _QS()
-+            VIA_DESLIGAMENTO = M.PerguntaDisputa.VIA_DESLIGAMENTO
-
--        import chamados.models as M
-```
-
-## Sete ocorrências da suite [nao verificado]
-
-| Caso | Antes | Depois |
-|---|---|---|
-| Acervo até o corte (`test_selo_lapide_legado.py:94`) | ERROR | OK¹ |
-| Carimbo posterior (`:103`) | ERROR | OK¹ |
-| Via sem corte (`:113`) | ERROR | OK¹ |
-| Sítio `reabrir` (`models.py:1547`) | FAIL | OK |
-| Sítio `encerrar` (`models.py:1845`) | FAIL | OK |
-| Sítio `encerrar_por_competencia_trancada` (`models.py:1865`) | FAIL | OK |
-| Identidade da árvore atual (`test_e4b_c12_base_sitio_mudou.py:54`) | FAIL | OK |
-
-¹ Executados em memória com as funções e constantes reais extraídas da cópia. Execução pelo Django completo [nao verificado].
-
-- **16 testes estruturais passaram**, incluindo os selos de botão direto, update e base congelada (`test_e4b_c12_selo.py:48-52`, `test_e4b_c12_base_sitio_mudou.py:36-44`). [nao verificado]
-- **55/55 mutantes existentes morreram no subTest correspondente**, pelo verificador `e4b_c12_verificar.py:244-265`.
-- Suite integral e certificação externa [nao verificado]. [nao verificado]
-
-## Mutantes adicionais exercitados em memória
-
-Cada mutação abaixo produziu `AssertionError` no teste correspondente. São mutações independentes sobre `auditar_invariantes_chamados.py`. [nao verificado]
-
-**Escritor posterior ao corte** — morto por `test_selo_lapide_legado.py:109`.
-
-```diff
-@@ -477 +477 @@
--        if via in _lei and via not in PISO_I6_COM_CORTE:
-+        if via in _lei:
-```
-
-**Exclusão do próprio dia do corte** — morto por `test_selo_lapide_legado.py:100`.
-
-```diff
-@@ -483 +483 @@
--            if _q is None or _q.date() <= PISO_I6_COM_CORTE[via]:
-+            if _q is None or _q.date() < PISO_I6_COM_CORTE[via]:
-```
-
-**Admissão indiscriminada de via sem corte** — morto por `test_selo_lapide_legado.py:115`.
-
-```diff
-@@ -477 +477 @@
--        if via in _lei and via not in PISO_I6_COM_CORTE:
-+        if via not in PISO_I6_COM_CORTE:
-```
-
-## Mensagem para commit pela sessão [nao verificado]
-
-Padrão `selo`, conforme `docs/GLOSSARIO.md:15`.
-
-```text
-DESLIGADO-PORTA-DO-CHAMADO k11: sincroniza selos com a k10
-
-OBRA: DESLIGADO-PORTA-DO-CHAMADO
-
-LEI-AKITA: origem=CORPO e PisoComCorteTest, testemunha=_gravar_estado e universo_i6, RED=55 mutantes nominais e tres mutantes do piso, quem-mais-le=test_e4b_c12_base_sitio_mudou.py:54, juizes novos=0, padrao=selo
-```
-
-Diff restrito aos dois arquivos de teste apresentados, com `git diff --check` aprovado. Commit pendente pela sessão, conforme o brief. [nao verificado]
-
-_4068 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4069 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
