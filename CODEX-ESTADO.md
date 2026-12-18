@@ -1,7 +1,218 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 08:41** · publicado em **18/12/2026 08:44** (UTC-3)
+> Ultima resposta processada: **18/12/2026 08:55** · publicado em **18/12/2026 08:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 08:55 · sessao fa8067cbf558 · O156 · leitura · origem=Code
+
+RESUMO: achado | proximo: RED do total exibido no PDF e sonda da causa c | onde: app/relatorios/pdf_espelho.py:677
+
+## 1. ENTRADA-DE-OBRA
+
+1. **Já faz?** Não. O PDF imprime a coluna diária e o badge, mas sua tabela termina sem linha própria de total. `app/relatorios/pdf_espelho.py:438,677-731`
+2. **Quanto afeta?** Comp. 10: 388/697 colaboradores, 11.640 dias nos cartões divergentes. Comp. 11: 345/653 colaboradores, 10.695 dias nos cartões divergentes. `x_2_medida.txt:1-4`
+3. **Cabe na origem?** Sim. A apresentação diária e a construção da tabela pertencem ao PDF, exatamente o sítio indicado pelo corte. `app/relatorios/pdf_espelho.py:327-338,674-677`, `app/docs/BACKLOG.md:1605`, `CLAUDE.md:233-238`
+
+## 2. Causa c na competência 10
+
+**A diferença está entre duas fontes anteriores ao desenho do cartão.**
+
+| Parcela | Fonte |
+|---|---|
+| Coluna Trabalhado | `DiaPago` por intervalo de datas → `pago_do_dia` → `pago_h` → `_h`. `app/ponto/services/dia_pago.py:879-944`, `app/ponto/services/espelho.py:836-843` |
+| Badge Trabalhadas | `_ler_folha` → `fechamento_lido` → `_totais_do_fechamento`. `app/relatorios/cartao_pela_celula.py:55-70,105-109` |
+
+Pela decomposição da sonda, quando a fonte é folha ou lavratura, **c = minutos das horas normais lavradas dos dias impressos − minutos do badge**. As parcelas de arredondamento e folga trabalhada já foram descontadas. `x_3_regra_da_sonda.md:82-98`
+
+| Competência | Causa a | Causa b | Causa c |
+|---|---:|---:|---:|
+| 10/2026 | 202 colabs / 487 min | 0 | 186 colabs / 11.115 min |
+| 11/2026 | 265 colabs / 496 min | 33 colabs / 26.518 min | 47 colabs / 47 min |
+
+Minutos em valor absoluto, conforme `x_2_medida.txt:1,3`.
+
+**Atenção à competência exportada.** A indicação `fonte=folha` da sonda também ocorre quando `fechamento_lido` deriva o fechamento online. A guarda vigente na cópia contém a competência 09. A retirada da guarda da 10 está registrada no código. `app/ponto/services/fechamento.py:39-53,767-781,2135-2143`
+
+O corte de 17/12 determina que as competências 10 e 11 seguem a L-113. O estado de entrega de cada empresa no instante da sonda é [nao verificado]. `app/docs/CORTES.md:714`
+
+**Dona:** a divergência de origem pertence à família BUG-LINHA-X-BADGE/O219. O contador da exportada tem tratamento próprio, atribuído à O269. A causa material dos 186 colaboradores atuais permanece [nao verificado]. `app/docs/BACKLOG.md:1374,1687`, `app/folha/porta_export.py:506-524,729-754`
+
+### Sonda de leitura que decide
+
+Para cada colaborador cuja causa é c, na mesma janela e com o mesmo `agora` de x₂:
+
+1. Consultar entrega e guarda pelos juízes existentes. `app/ponto/services/fechamento.py:1833-1875`, `app/folha/export.py:668-705`
+2. Colher o `FechamentoMensal` gravado, o objeto devolvido por `fechamento_lido` e o badge efetivamente coletado pelo PDF. `app/ponto/services/fechamento.py:2135-2143`, `app/relatorios/pdf_espelho.py:314-323`
+3. Comparar a soma normal dos `DiaPago` dos dias impressos com `soma_da_competencia`, incluindo identificação de tipos, datas, competências, versões, `lavrado_em` e `derivado_em`. `app/ponto/services/dia_pago.py:583-603,879-904`, `app/ponto/models.py:379-385,469`
+4. Cruzar o resultado com `linha_x_badge` e `regua_das_linhas`, preservando a diferença entre a comparação normal de x₃ e a comparação combinada normal+folga daquele contador. `app/folha/porta_export.py:247-293`
+
+Se divergir o recorte, investigar a seleção das linhas. Se divergir a lavratura do fechamento online, investigar a origem da lavratura. Se a diferença decorrer do gravado legitimamente protegido, conservar os dois números conforme a guarda. A atribuição final segue L-099 e o corte FOLHA-ESTRATIFICA. `app/docs/LEIS.md:124,161`, `app/docs/CORTES.md:713`
+
+A O156 pode fechar sua soma independentemente desse diagnóstico. Seu corte preserva coluna, badge e dinheiro. `app/docs/BACKLOG.md:1605`
+
+## 3. Censo de escritores e leitores
+
+### Escritores e projeções
+
+| Sítio | Responsabilidade |
+|---|---|
+| `app/ponto/services/dia_pago.py:160,913-944` | Lavratura e derivação do pago diário. |
+| `app/ponto/services/espelho.py:54-100,477` | Total do motor no fallback, incluindo folga. |
+| `app/ponto/services/espelho.py:836-844` | Projeção `pago_h` diária. |
+| `app/ponto/services/espelho.py:939-941,1299-1360` | Total do relógio, resumo, saldo e publicação da autoridade da folha. |
+| `app/relatorios/cartao_pela_celula.py:73-115,146-201,377-392` | Totais do fechamento ou lavratura, aplicação ao resumo e saldo. |
+| `app/relatorios/pdf_espelho.py:198-240,250-251,282-323` | Resumo e seleção dos dias que efetivamente entram no PDF. |
+| `app/relatorios/pdf_espelho.py:438,604,677` | Desenho do badge e da última coluna. |
+
+### Leitores
+
+| Leitor | Referência |
+|---|---|
+| PDF por competência, informacional e rescisão | `app/relatorios/pdf_espelho.py:739-816` |
+| Emissão avulsa, serviço e lote | `app/relatorios/services.py:51-72,101-110,263-282`, `app/relatorios/lote_espelho.py:206` |
+| Tela do espelho | `app/ponto/views.py:157-164,219`, `app/templates/ponto/espelho.html:39-55,290-314` |
+| Espelho do app | `app/api/views.py:1410,1422,1629` |
+| Ficha do colaborador | `app/colaboradores/services/ficha.py:200-210` |
+| Detalhamento diário | `app/relatorios/services.py:139-184` |
+| Rescisão | `app/folha/services/rescisao.py:104,124`, `app/templates/folha/_rescisao_posicao.html:30`, `app/folha/views_rescisao.py:100` |
+| TXT | `app/folha/export.py:419-464,802-846` |
+| Comparação cartão x TXT | `app/relatorios/cartao_pela_celula.py:204-266` |
+
+O TXT lê as rubricas do fechamento e os eventos próprios de exportação. A folga trabalhada possui rubrica própria. `app/folha/export.py:419-464,802-846`
+
+### Testes e selos consumidores [nao verificado]
+
+- Janela, total histórico e RED col37. `app/relatorios/tests/test_janela_exata.py:33-82`
+- Coluna paga, folga e travessão. `app/relatorios/tests/test_pdf_linha_do_dia_e_o_pago.py:85-129,163-186`, `app/relatorios/tests/test_pdf_realizado_do_dia.py:105-145`
+- Totais, decomposição, fallback, lavratura parcial e fonte. `app/relatorios/tests/test_cartao_auditavel.py:64-96`, `app/relatorios/tests/test_s3_cartao_le_dia_pago.py:215-264,379-395`, `app/relatorios/tests/test_cartao_pela_celula.py:53-109,191-234`, `app/relatorios/tests/test_lavratura_parcial.py:27-105`
+- Leitores da folga e fonte publicada. `app/relatorios/tests/test_chave_sem_leitor_nao_volta.py:82-93`, `app/relatorios/tests/test_fonte_dos_totais_tem_leitor.py:42-53,83-118`
+- Tela, app, ficha e rescisão. `app/core/tests/test_espelho_tela_le_a_folha.py:73,107,121`, `app/ponto/tests/test_e5_topo_soma_das_linhas.py:27-82`, `app/api/tests/test_bug139_espelho_app_mesma_fonte.py:103-117`, `app/colaboradores/tests/test_ficha_fonte_dos_totais.py:94-97`, `app/folha/tests/test_rescisao.py:228,259,478,699`
+- Contadores `linha_x_badge`, `tela_x_pdf`, `topo_x_coluna`, `cartao_x_txt`. `app/folha/porta_export.py:253-284,547-564,693-754`
+- Comandos de confronto. `app/relatorios/management/commands/diff_pdf_x_espelho.py:76-108`, `app/relatorios/management/commands/pdf_x_espelho_divergentes.py:76-104`, `app/relatorios/management/commands/vinculo_do_dia_divergentes.py:48-75`
+- Selo e placar R4. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:138-166`, `app/relatorios/tests/test_selo_leitores_no_mesmo_numero.py:37,56-61`, `app/core/placar_estrutural.py:214-231`
+
+**Lacuna importante:** os nomes `cartao_x_fechamento_total` e `cartao_rodape_x_fechamento` aparecem no registro histórico e no teste de referência. Implementação executável desses dois contadores [nao verificado]. `cortes.alarme.pausado:13-14`, `app/relatorios/tests/test_janela_exata.py:5`
+
+### Fonte única do minuto inteiro
+
+A autoridade da hora paga é `pago_do_dia`. A conversão para o minuto exibido está em `_h`. A função compartilhada que entrega o inteiro para a coluna e para o novo total ainda precisa nascer da extração dessa conversão. `app/ponto/services/dia_pago.py:913-944`, `app/relatorios/pdf_espelho.py:327-338`
+
+Preservar a projeção atual de `pago_h`, que já usa duas casas decimais. Arredondar diretamente o bruto pode alterar o minuto hoje impresso. Exemplo sintético, `0,006h` resulta em `0h01` pelo caminho atual e em zero minuto pelo arredondamento direto. `app/ponto/services/espelho.py:842-843`, `app/relatorios/pdf_espelho.py:327-338`
+
+## 4. Contrato e RED
+
+| Item | Contrato |
+|---|---|
+| Fonte | Os valores diários efetivamente desenhados pelo PDF. `app/relatorios/pdf_espelho.py:604,677` |
+| Unidade | Minuto inteiro por dia, acumulado em inteiro e formatado ao final. `app/docs/CORTES.md:386`, `app/docs/BACKLOG.md:1605` |
+| Universo | Todos os dias integrantes da tabela, na janela da competência ou do período solicitado, limitados a ontem. `app/relatorios/pdf_espelho.py:196,250-251,314-323` |
+| Folga | Parcelas lavradas de folga trabalhada e folga-feriado que compõem o pago diário. `app/ponto/services/dia_pago.py:913-944` |
+| Exclusões | Dias fora do período, linhas de ajuste, versões alternativas, ausência de lavratura e travessões. `app/ponto/services/dia_pago.py:879-944` |
+
+A linha de folga deve mostrar sua parcela, já contida no total Trabalhado. A decisão técnica proposta é somar seus minutos diários pela mesma conversão de apresentação, sem incorporar ao seu valor os resíduos a e c. `app/docs/BACKLOG.md:1605`, `app/ponto/services/dia_pago.py:940-944`
+
+### Casos RED
+
+| Caso | Badge preservado | Novo total esperado |
+|---|---:|---:|
+| col37, 09/2026, referência x₁ | 153h56 | **153h58** (9.238 min) |
+| col32, 10/2026, causa a | 148h49 | **148h50** (8.930 min) |
+| col43, 10/2026, causa c | 184h04 | **188h01** (11.281 min) |
+| Colaborador sintético, causa b, normal 10h + folga 3h30 | 10h00 | **13h30** (810 min), linha folga **3h30** |
+| Dia sem lavratura | Conforme fonte vigente | Travessão preservado e zero contribuição à soma |
+
+Referências respectivas: `app/relatorios/tests/test_janela_exata.py:33-82`, `x_2_medida.txt:7,12`, `app/relatorios/tests/test_s3_cartao_le_dia_pago.py:204-232`, `app/relatorios/tests/test_pdf_linha_do_dia_e_o_pago.py:180-186`.
+
+O anexo identifica 33 colaboradores de causa b, mas não individualiza nenhum deles. Um colNN real para esse RED está [nao verificado]. `x_2_medida.txt:3,15-24`
+
+O RED de col37 deve exercitar a construção real do PDF. O teste existente apenas conserva números históricos em uma constante. `app/relatorios/tests/test_janela_exata.py:33-82`
+
+**Invariantes de preservação exigidos pelo corte**
+
+- Coluna e demais rubricas impressas com os mesmos valores.
+- Badge Trabalhadas com a mesma autoridade e valor.
+- TXT, `DiaPago`, `FechamentoMensal` e rubricas monetárias preservados.
+
+`app/docs/PENDENTES_RONALD.json:68`, `app/docs/BACKLOG.md:1605`, `app/docs/LEIS.md:115`
+
+O selo novo `cartao_total_x_linhas` deve exigir igualdade exata em minutos. A igualdade histórica badge/fechamento conserva sua própria verificação. Obrigar o novo total da coluna a igualar o fechamento contrariaria o corte posterior da opção (c). `app/docs/CORTES.md:379,386`, `app/docs/PENDENTES_RONALD.json:68`
+
+## 5. Arquivos e cruzamentos
+
+Recorte proposto para o construtor:
+
+| Arquivo | Mudança |
+|---|---|
+| `app/relatorios/pdf_espelho.py:327-338,674-731` | Conversão única de apresentação, total e linha de folga. |
+| `app/relatorios/tests/test_janela_exata.py:63-82` | RED pela nova regra. |
+| `app/relatorios/tests/test_pdf_linha_do_dia_e_o_pago.py:100-129,163-186` | Casos de folga, equivalência da coluna e ausência. |
+
+**Mão dupla**, pela classificação do recorte PDF + testes de relatório. A inclusão de `ponto/services/espelho.py` ou de caminho da família célula mudaria a classificação para mão única. `bin/mao_unica.py:23-34,200-238`
+
+| Obra vizinha | Cruzamento |
+|---|---|
+| INTERVALO | A montante, pela apuração de pausas. `app/docs/BACKLOG.md:2903`, `app/docs/CORTES.md:702,708` |
+| MOTOR | A montante, por turno, pareamento e lavratura. `app/docs/BACKLOG.md:2538`, `app/docs/CORTES.md:704,710` |
+| O317 | A montante, por regeneração, evento e materialização. `app/docs/BACKLOG.md:1809`, `app/docs/CORTES.md:701` |
+| DESLIGADO | A montante, por vínculo e regeneração de células. O PDF também é usado pela rescisão. `app/docs/BACKLOG.md:1509-1512,1604`, `app/folha/views_rescisao.py:100` |
+
+O recorte proposto evita cruzamento direto com os arquivos nomeados nessas quatro obras. Os diffs efetivos concorrentes estão [nao verificado].
+
+## 6. Perguntas de lei
+
+**0.** A opção (c) resolve a escolha de apresentação. L-002 e L-095 determinam a leitura da autoridade existente. L-004 delimita o escopo. L-099 e L-113 resolvem a atribuição da divergência de origem e o tratamento da guarda. `app/docs/PENDENTES_RONALD.json:68`, `app/docs/LEIS.md:60,62,115,124,160-161`
+
+A identificação dos 186 colaboradores de causa c e de um caso individual b depende da sonda de leitura descrita acima [nao verificado].
+
+**LEI-AKITA:** origem=`pdf_espelho.py:327-338,677`, testemunha=`dia_pago.py:913-944`, RED=`test_janela_exata.py:70-82`, quem-mais-le=censo da seção 3, juízes novos=0, padrão=Single Source of Truth. `CLAUDE.md:59-65`, `app/docs/PLANO-PADROES.md:49`
+
+## 18/12 08:53 · sessao 02fe1b887d01 · - · - · origem=Ronald (tmux)
+
+Censo concluído e transmitido ao agente principal. O PDF atual tem badge de trabalhadas e coluna diária, sem linha de total no rodapé. `app/relatorios/pdf_espelho.py:438,557-559,674-729`.
+
+A origem do valor exibido é `pago_do_dia`, projetado em `pago_h` e formatado por `_h`. A conversão inteira diária ainda precisa ser compartilhada entre coluna e novo total. `app/ponto/services/dia_pago.py:913-944`, `app/ponto/services/espelho.py:836-843`, `app/relatorios/pdf_espelho.py:327-338`.
+
+A divergência monetária da competência exportada possui contador próprio e pertence à O269. Sua atribuição individual aos 186 colaboradores exige a sonda proposta. `app/folha/porta_export.py:506-524,729-754`.
+
+## 18/12 08:52 · sessao 94d5ebac36d3 · - · - · origem=Ronald (tmux)
+
+**Leis e escopo**
+
+- Entrada de obra aprovada pelos três critérios de `CLAUDE.md:233-238`. O PDF ainda imprime badge e coluna de fontes distintas, sem total próprio na tabela (`app/relatorios/pdf_espelho.py:438,677-731`). Impacto informado superior a dez colaboradores. A origem é o próprio PDF (`app/docs/BACKLOG.md:1605`).
+- DECIDIDO PELA LEI L-002 e pelo corte literal da O156. O novo total soma os minutos exibidos, e a apresentação do badge conserva seu significado (`app/docs/LEIS.md:60`, `app/docs/PENDENTES_RONALD.json:68`).
+- Comp. 10 sem guarda na cópia. O código registra a retirada da guarda da competência 10, paga manualmente e sem TXT (`app/ponto/services/fechamento.py:39-53`). O corte posterior declara 10/11 recalculáveis pela L-113 e preserva a guarda da 09 (`app/docs/CORTES.md:714`). A entrega atual deve ser confirmada por `marcos_da_competencia()['exportada']` (`app/ponto/services/fechamento.py:1833-1875`).
+- A causa c entre a lavratura e o fechamento online precisa ser estratificada antes de receber dona. A O219/BUG-LINHA-X-BADGE teve cura histórica dessa família (`app/docs/BACKLOG.md:1374,1687`), insuficiente para atribuir os resíduos atuais. A regra vigente destina o que chegou ao TXT ao DP, cadastro ao admin e motor à obra responsável (`app/docs/CORTES.md:713`, `app/docs/LEIS.md:124,160`).
+
+**Arquivos e mãos**
+
+- Recorte mínimo em `app/relatorios/pdf_espelho.py` e `app/relatorios/tests/test_janela_exata.py` = mão dupla, confirmado pela execução de `bin/mao_unica.py:200-238`.
+- Incluir `app/ponto/services/espelho.py` = mão única. Caminhos contendo `celula`, mesmo sob `relatorios/`, também são classificados como mão única (`bin/mao_unica.py:23-34,200-238`).
+- INTERVALO altera apuração de pausa/motor (`app/docs/BACKLOG.md:2903`, `app/docs/CORTES.md:702,708`).
+- MOTOR altera pareamento, atribuição do dia e DiaPago (`app/docs/BACKLOG.md:2538`, `app/docs/CORTES.md:704,710`).
+- O317 altera materialização, regeneração e evento da batida (`app/docs/BACKLOG.md:1809`, `app/docs/CORTES.md:701`).
+- DESLIGADO altera vínculo e geração/regeneração de células, condicionando O155 (`app/docs/BACKLOG.md:1509-1512,1604`).
+
+O recorte mínimo do PDF evita cruzamento com os arquivos nomeados nessas obras. As quatro podem alterar os insumos consumidos pelo cartão. Os diffs efetivos dos construtores concorrentes estão [nao verificado].
+
+**Perguntas de lei** — 0. L-002, L-004, L-095, L-099, L-092 e L-113, juntamente com o corte da O156, disciplinam a apresentação, a preservação do gravado e a atribuição por causa (`app/docs/LEIS.md:60,62,115,124,127,160`, `app/docs/PENDENTES_RONALD.json:68`). O resíduo da causa c exige diagnóstico de dados e encaixe técnico, conforme `CLAUDE.md:199-202`.
+
+## 18/12 08:52 · sessao d51a3195afa2 · - · - · origem=Ronald (tmux)
+
+- **Causa c** — para fonte `folha`, a expressão de x₃ equivale à diferença, em minutos, entre a soma das horas normais lavradas dos dias exibidos e o badge. A coluna lê `DiaPago` versão `motor`, tipo dia, por intervalo de datas, incluindo folga certa e folga-feriado. O badge lê `fechamento_lido`. `app/ponto/services/dia_pago.py:879-944`, `app/relatorios/cartao_pela_celula.py:55-70,105-109`.
+
+- **Competência 10** — `fechamento_lido` devolve o gravado nas competências guardadas e deriva as demais pelos fatos. A guarda vigente contém setembro. A lápide de outubro documenta pagamento manual sem TXT em 25/11. A presença de `fonte=folha` não comprova exportação nem leitura do gravado. Situação atual de exportação [nao verificado]. `app/ponto/services/fechamento.py:22-52,767-781,2135-2143`.
+
+- **Dona da diferença** — `BUG-LINHA-X-BADGE` já mede divergência entre lavratura e badge, com contador independente na exportada. A lavratura histórica da exportada pode preservar rubricas monetárias de outra idade, porque o retrato copia grade e ajustes. A causa material dos 186 colaboradores exige sonda. `app/folha/porta_export.py:247-293,458-529,735-757`, `app/ponto/services/dia_pago.py:440-476,496-535`.
+
+- **Sonda** — para os 186 casos c, consultar o K6 por empresa, a guarda, o mensal gravado, o objeto de `fechamento_lido`, a soma da competência e a soma dos dias efetivamente impressos. Comparar normais, folga, folga-feriado, versões, carimbos e pertencimento à competência. Reusar `linha_x_badge` e `regua_das_linhas`, observando que comparam um par diferente de c. `app/folha/export.py:668-705`, `app/ponto/services/fechamento.py:1833-1855,2135-2143`, `app/ponto/services/dia_pago.py:583-603`, `app/folha/porta_export.py:258-293`, `app/ponto/models.py:379-385,469`.
+
+- **Fonte única proposta** — projeção de minuto inteiro para a apresentação em `pdf_espelho.py`, preservando exatamente a equivalência de `_h(pago_h)` e reutilizada na coluna e na soma. Hoje `pago_h` é arredondado a duas casas, seguido do arredondamento para minuto dentro de `_h`. Arredondar diretamente o bruto pode mover números da coluna. `app/ponto/services/espelho.py:836-843`, `app/relatorios/pdf_espelho.py:327-338,604,677`.
+
+- **Rodapé** — a tabela termina no laço de dias e segue para a legenda. O total histórico é o badge. `app/relatorios/pdf_espelho.py:438,674-731`, `app/docs/BACKLOG.md:1491,1605`.
+
+- **RED b** — nenhum colNN individual de causa b no anexo [nao verificado]. A fixture existente traz normal zero e folga 3h30, com coluna 3h30 e relógio 12h20. Para um cartão de um dia com essa configuração, badge normal `—`, soma exibida 3h30 e linha folga trabalhada 3h30. `app/relatorios/tests/test_pdf_linha_do_dia_e_o_pago.py:101-128`, `app/relatorios/pdf_espelho.py:327-338`.
+
+- **Questão residual** — se a folga for apresentada como parcela aditiva do total, falta definir o tratamento do resíduo de arredondamento em dia que mistura trabalho normal e folga. A soma arredondada das parcelas pode diferir do minuto total exibido. O corte estabelece preservar a coluna, mas não define a atribuição do resíduo. `app/docs/BACKLOG.md:1605`, `app/ponto/services/dia_pago.py:940-944`.
 
 ## 18/12 08:41 · sessao fec00b3650d4 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -1485,76 +1696,4 @@ O t10 rompe esse contrato ao retirar 120 minutos da HE paga sem publicá-los com
 
 Mesmo restaurando a guarda da saída desligada, C pode ocultar pendência quando a cauda excede o raio da grade, mas fica abaixo do teto de saída cadastrado e do teto de jornada longa. O leitor também conserva uma única ponta por sentido, podendo descartar a segunda cauda de um dia com dois pares. `app/escala/utils.py:660-668,692-696`, `app/ponto/turnos.py:73-91`, `app/ponto/janela_he.py:397-410`, diff x_2, `motor_calculo_v2.py:1950-1957`. Execução desses casos adicionais [nao verificado].
 
-## 18/12 08:23 · sessao c9b5b64daf05 · - · - · origem=Ronald (tmux)
-
-- **D permanece vermelho.** O Comercial agrega 480 + 480 na mesma data remunerada, zera a HE individual e recalcula 960 − 480 = 480 min de HE, distribuídos em 120 HE50 e 360 HE100. `app/ponto/motor_calculo_v2.py:3619-3633,3676-3715`, `x_3_r_construtor_t10.md`, teste D mensal.
-- A cura começa no acumulador da base por dia e no limite diário, `app/ponto/motor_calculo_v2.py:3625,3701` (candidata `:3636,:3712`). Com janela vigente e decisão não autorizada, limitar a base herdada ao saldo da jornada ainda disponível. Preservar a autorização, a dobra e os demais dias. Os 480 min excedentes também precisam da testemunha e do recorte correspondente da base para evitar crédito indevido em banco e divergência com o oráculo. `app/ponto/motor_calculo_v2.py:1976-1992,3734-3747`, `app/ponto/calculador/alimentacao.py:169-175`.
-- **Não existe cura integral apenas nos sítios nomeados**, preservando a lei e os contratos atuais. A L-097 manda situar o marco no dia do juiz. A janela trabalha por par e o Comercial recalcula a HE sobre a soma diária. Transferir o marco para a véspera alteraria essa autoridade, enquanto acumular a jornada nos clipadores duplicaria o juiz diário. `app/docs/LEIS.md:117`, `app/ponto/motor_calculo_v2.py:1715-1737,2659-2691,2742-2744,3625,3701`, `CLAUDE.md:11-16,31-32,189-192`.
-- O Partido soma trabalhado integral e dispõe de classificação semanal que pula o limite diário. Uma alteração exclusivamente nas rubricas diárias deixaria esse caminho vivo. `app/ponto/motor_calculo_v2.py:3250-3252,3405-3429,3446-3476`.
-- Col879 tem 1.767 min na sonda, enquanto a fixture tem 1.707 min. A passagem do caso real pelo Comercial permanece [nao verificado]. A fábrica distingue geometria (`tipo_base`) de ciclo, inclusive redirecionando partidos contínuos que cruzam a meia-noite ao `Motor12x36ComEscala`. `x_1_sonda.jsonl:1` conforme x5 fornecido, `app/ponto/motor_calculo_v2.py:3928-3994`.
-
-## 18/12 08:23 · sessao a05110465aa4 · - · - · origem=Ronald (tmux)
-
-RESUMO: verde | proximo: examinar a fila a partir da linha 825 | onde: app/docs/BACKLOG.md:824
-
-**Nenhuma candidata livre entre as linhas 739 e 824.**
-
-- HJ-091-REJEITADA-SOBREVIVE-A-JANELA: defeito potencial persiste. A exclusão por FK ignora o estado da ausência. São 18 colaboradores candidatos, zero sequências provadas. Preservar rejeição exige lei. `app/ponto/services/ausencia.py:1641`, `app/ferias/services.py:742`, `app/docs/BACKLOG.md:743`.
-- CAL09-FILA: chaves sem consumidor de produção e comentário antigo. Impacto de produto [nao verificado]. `app/colaboradores/services/calendario.py:855`, `app/templates/colaboradores/partials/_calendario_grade.html:126`.
-- FRAC5-MINIMO-5 aguarda corte Ronald. `app/docs/BACKLOG.md:799`.
-- RC1-4, RC1-6 e JUSTIFICATIVA-COMPLETA-ATE-O-PREVISTO cruzam arquivos em voo, conforme x_2 e `app/docs/BACKLOG.md:801`, `app/docs/BACKLOG.md:803`, `app/docs/BACKLOG.md:784`.
-
-**JA FEITAS:** LEI-DESLIGADO-NAO-TRAVA (`app/folha/export.py:1341`); RC1-3-FRACAO-14, texto (`app/templates/ferias/agendar.html:10`); LANCAR-AUSENCIA-AFASTA-DESLIGADO (`app/ponto/views.py:2610`, `app/ponto/views.py:2637`, `app/colaboradores/services/colaborador.py:67`); O-OUTBOX (`app/ponto/portas/celula.py:1499`, `app/chamados/reconciliador.py:1545`, `app/config/crons.py:429`); CONTRATO-20-LASTRO-E-ORFAS (`app/config/crons.py:781`, `app/config/crons.py:1662`).
-
-PARIDADE-ABSOLVIDAS-168 tem comando de devolução pela porta (`app/chamados/management/commands/bug_par_103.py:53`, `app/chamados/management/commands/bug_par_103.py:106`). A execução efetiva do passivo permanece [nao verificado].
-
-## 18/12 08:19 · sessao 3ef99ca23570 · MOTOR-LE-O-TURNO · construtor · origem=Code
-
-**PAREI: ! MOTOR-LE-O-TURNO — t10**
-
-A candidata está parcial. Dois bloqueios exigem ampliação do aval:
-
-- **B:** HE paga zerada, mas o leitor descarta a pendência de 120 minutos com a janela de saída desligada (`app/ponto/janela_he.py:375`).
-- **D:** a classificação mensal do Comercial ainda gera 120 min de HE50 e 360 min de HE100 na linha herdada (`app/ponto/motor_calculo_v2.py:3636`, `:3712`).
-
-A herança de seis horas foi preservada (`app/ponto/motor_calculo_v2.py:2702`).
-
-### Resultado diagnóstico
-
-| Execução | Resultado |
-|---|---|
-| BASE | 10 falhas por asserção, controles E/F verdes |
-| Candidata | 9 testes verdes, 2 vermelhos | [nao verificado]
-| Mutantes | 16 falhas por asserção |
-| Selos vizinhos | Bloqueados pela ausência de Django |
-
-Evidências e diffs nomeados em [r.md](/home/ronald/wt-codex-motor-le-o-turno-080141/app/r.md:47).
-
-Os mutantes restauram o pagamento automático pela L-084, as pontas cruas, o corte do trabalhado, a ausência do aviso, a base crua após a meia-noite, a autorização de D+1 sobre D e a alteração indevida do feriado. Também exercitam a propagação do dia remunerado, a pendência e a vigência. [Lista completa](/home/ronald/wt-codex-motor-le-o-turno-080141/app/r.md:121).
-
-A proibição de `git commit` foi respeitada. Os hashes dos arquivos e a linha LEI-AKITA estão registrados em [r.md](/home/ronald/wt-codex-motor-le-o-turno-080141/app/r.md:26). [nao verificado]
-
-**Certificação pelo Code e impacto em produção:** [nao verificado].
-
-## 18/12 08:01 · sessao 17a838f9bc1c · FOLHA-ESTRATIFICA-1712-1845 · leitura · origem=Code
-
-RESUMO: vermelho | proximo: localizar saída individualizada já existente da rodada 4, se houver [nao verificado] | onde: x_1_saida_rodada4.txt:3
-
-**Bloqueio:** falta a chave individual `(competência, PK do colaborador)` nos objetos `2026-10.r4_residuo` e `2026-12.r4_residuo`. O JSON apresenta contagens, minutos e atributos agregados, sem identificação individual dos colaboradores ou respectivas empresas. (`x_1:3`)
-
-| Comp. | ID do colaborador | Empresa | Minutos absolutos por campo (agregados) | Atributos presentes | Causa |
-|---|---|---|---|---|---|
-| 2026-10 — 13 FN (`x_1:3`) | [nao verificado] | [nao verificado] | `horas_trabalhadas`: 1.565,4 · `minutos_abonados`: 1.014 · `saldo_banco_horas`: 610,2 · `horas_saida_antecipada`: 570,6 · `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado`: 236,4 cada · `horas_atraso`: 60,6 · `horas_intra_indenizada`: 60 · `horas_noturnas`: 0,6 | `regua_classe_do_vinculo_alterada`: 9 · `foto_de_vinculo_fora_dos_campos_comparados`: 9 · `ramo_executado_pontualidade_no_motor_comercial`: 9 · demais conforme contagens em `atributos_dos_falsos_negativos` | em aberto |
-| 2026-12 — 4 FN (`x_1:3`) | [nao verificado] | [nao verificado] | `horas_trabalhadas`: 3.259,2 · `horas_intra_indenizada`: 14,4 | `regua_classe_do_vinculo_alterada`: 4 · `foto_de_vinculo_fora_dos_campos_comparados`: 4 · `ramo_executado_folga_trabalhada_sem_marco_da_janela`: 3 · `jornada_fechada_ate_4h_sem_pausa_batida`: 2 · demais conforme contagens em `atributos_dos_falsos_negativos` | em aberto |
-
-**Conferência dos totais**
-
-| Comp. | FN confirmados | Individualizados | Pendentes de identificação |
-|---|---:|---:|---:|
-| 10 (`x_1:3`) | 13 | 0 | 13 |
-| 12 (`x_1:3`) | 4 | 0 | 4 |
-| **Total** | **17** | **0** | **17** |
-
-Os totais fecham quantitativamente. A lista individual ao DP permanece inviável com os anexos fornecidos, pois faltam as PKs e a associação dos minutos e atributos a cada pessoa-competência. (`x_1:3`, `x_2_le_estrat_4.md:8`, `x_2_le_estrat_4.md:10`)
-
-_4130 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4134 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
