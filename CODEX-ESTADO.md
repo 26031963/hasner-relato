@@ -1,7 +1,242 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 13:01** · publicado em **18/12/2026 13:01** (UTC-3)
+> Ultima resposta processada: **18/12/2026 13:03** · publicado em **18/12/2026 13:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 13:03 · sessao 53792f31bd9f · ORDEM-VIVA-1712-1320 · leitura · origem=Code
+
+RESUMO: achado | proximo: medir as tres candidatas na ordem do BACKLOG | onde: app/docs/BACKLOG.md:1227
+
+**Três candidatas de produto com arquivos livres pelo x_2 fornecido.** A liberação integral depende das sondas abaixo, conforme o limite de dez colaboradores da ENTRADA-DE-OBRA. Impacto atual [nao verificado]. `CLAUDE.md:233-238`.
+
+## 1. DETECTOR-SO-A-1A-PAUSA — BACKLOG:1227
+
+**(1) JÁ FAZ?** Defeito presente. O detector alimenta `_match_marcos` com `marcos_turno`, que representa somente a primeira pausa. A fonte das pausas completas já existe. `app/chamados/detector_anomalias.py:185-206`, `app/escala/servico_jornada.py:76-85`, `app/escala/models.py:1313-1355`.
+
+**(2) QUANTO AFETA?** A medida histórica da família O118 encontrou um colaborador com segundo intervalo. Impacto atual do detector [nao verificado]. `app/docs/BACKLOG.md:1410`.
+
+**(3) CABE NA ORIGEM?** Sim. Alimentar o detector pela cadeia completa existente, `cadeia_do_dia`, nos dias com duas ou mais pausas. `app/escala/utils.py:354-364`.
+
+**(4) ARQUIVOS:** livres pelo x_2, com este recorte.
+
+- app/chamados/detector_anomalias.py:187
+- app/chamados/tests/test_detector_orfa_pela_grade.py:66
+- app/chamados/tests/test_detector_marcos_do_dia.py:45
+
+**(5) ! OU LEI NOVA?** Dispensáveis para corrigir a alimentação do detector. O primeiro pouso do grupo já ocorreu e o detector está expressamente indicado como segundo pouso. `app/docs/BACKLOG.md:950`, `CLAUDE.md:189-198`.
+
+**(6) CENSO de produção:**
+
+- app/escala/models.py:1313 — fonte das pausas.
+- app/escala/utils.py:354 — composição da sequência.
+- app/chamados/detector_anomalias.py:187 — leitor incompleto.
+- app/chamados/detector_anomalias.py:200 — casamento dos marcos.
+- app/api/views.py:702 — consumidor.
+- app/api/views.py:711 — escritor do chamado leve.
+- app/api/views_core.py:690 — consumidor.
+- app/api/views_core.py:699 — escritor do chamado leve.
+
+Os consumidores permanecem com a interface existente. O casamento de papel do caso E16 constitui outro defeito registrado, relacionado ao turno aberto. `app/escala/utils.py:450-459`, `app/docs/BACKLOG.md:1227`.
+
+**RED:** jornada 07–19 com pausas 10–11 e 14:15–15:40, marcações das duas pausas reconhecidas como internas. Repetir em turno noturno cruzando meia-noite. Preservar os controles de uma pausa, folga e batida fora do envelope. `app/chamados/detector_anomalias.py:157-165,200-236`.
+
+**Sonda de leitura proposta, ainda não executada.** Universo das empresas ativas, competência 11/2026 pela janela de cada empresa, batidas apuráveis em dias com duas ou mais pausas. Comparar o detector real com a alimentação completa, isolada em memória. `app/ponto/turnos.py:2992,3070`, `app/escala/utils.py:354`.
+
+```python
+from datetime import datetime, time, timedelta
+from unittest.mock import patch
+from collections import Counter
+import sys
+from django.utils import timezone as tz
+from colaboradores.models import Empresa, Colaborador
+from ponto.janelas import janela_fechamento
+from ponto.turnos import batidas_apuraveis, dia_do_turno_da_batida
+from chamados.detector_anomalias import detectar_batida_fora_escala as det
+from escala import servico_jornada as sj
+from escala.utils import cadeia_do_dia
+
+original = sj.marcos_turno
+
+def completa(te, d, ec=None, celulas=None):
+    if sys._getframe(1).f_code is det.__code__ and ec is not None:
+        pausas = ec.pausas_do_dia(d, celulas=celulas)
+        if len(pausas) > 1:
+            return cadeia_do_dia(
+                d, ec.marcos_do_dia(d, celulas=celulas), pausas
+            )
+    return original(te, d, ec=ec, celulas=celulas)
+
+universo, mudam = set(), {}
+erros = 0
+for e in Empresa.objects.filter(ativa=True):
+    ini, fim = janela_fechamento(11, 2026, e)
+    a = tz.make_aware(datetime.combine(ini-timedelta(days=1), time.min))
+    z = tz.make_aware(datetime.combine(fim+timedelta(days=1), time.max))
+    for c in Colaborador.objects.filter(empresa=e):
+        for b in batidas_apuraveis(c, a, z):
+            try:
+                d = dia_do_turno_da_batida(c, b)
+                if d is None or not ini <= d <= fim:
+                    continue
+                ec = sj.escala_vigente(c, d)
+                if ec is None or len(ec.pausas_do_dia(d)) < 2:
+                    continue
+                universo.add((c.pk, d))
+                antes = det(c, b.timestamp, b.tipo, batida=b)
+                with patch.object(sj, 'marcos_turno', completa):
+                    depois = det(c, b.timestamp, b.tipo, batida=b)
+                if antes != depois:
+                    mudam[c.pk, d, b.pk] = (antes[0], depois[0])
+            except Exception:
+                erros += 1
+
+print(len(universo), len(mudam),
+      len({k[0] for k in mudam}),
+      len({k[:2] for k in mudam}),
+      Counter(mudam.values()), erros)
+```
+
+## 2. CDV-D2-ROTULO-MENSAGERIA — BACKLOG:1357 e 2183
+
+**(1) JÁ FAZ?** Defeito presente. O copiloto possui mapa próprio de quatro motivos. `codigo_dominio_invalido` chega como chave crua, embora exista rótulo na fonte oficial. `mensageria/nucleo/ferramentas.py:1198-1203,1250`, `app/folha/views.py:16-27`.
+
+**(2) QUANTO AFETA?** Um caso histórico registrado. Impacto atual [nao verificado]. `app/docs/BACKLOG.md:2181`.
+
+**(3) CABE NA ORIGEM?** Sim. A API publica o rótulo de `rotulo_do_motivo`, mantendo a chave estruturada para classificação e contagem. `app/folha/retrato_folha.py:78-88`, `app/api/views_mensageria.py:231-234`.
+
+**(4) ARQUIVOS:** livres pelo x_2.
+
+- app/api/views_mensageria.py:231
+- mensageria/nucleo/ferramentas.py:1250
+- app/api/tests/test_prontidao_folha_rotulos.py:58
+
+**(5) ! OU LEI NOVA?** Dispensáveis. A alteração é na apresentação do veredito existente, pela L-002. `app/docs/LEIS.md:60`.
+
+**(6) CENSO de produção:**
+
+- app/folha/export.py:879 — produtor do veredito.
+- app/inteligencia/calculadores.py:208-233 — produtor da medida.
+- app/folha/views.py:16 — fonte dos rótulos.
+- app/folha/views.py:407 — leitor da tela.
+- app/folha/views.py:909 — leitor do PDF.
+- app/folha/retrato_folha.py:87-88 — leitor da fonte.
+- app/folha/views_retrato.py:292,449,538 — leitores do retrato.
+- app/relatorios/views.py:1725 — leitor de relatório.
+- app/api/views_mensageria.py:231,282,300 — três ramos produtores do JSON.
+- mensageria/nucleo/core_client.py:123,137 — consumidores HTTP.
+- mensageria/nucleo/ferramentas.py:1250 — tradução paralela.
+- mensageria/nucleo/ferramentas.py:1270 — escritor do cache.
+- mensageria/nucleo/ferramentas.py:1297-1304 — agregação.
+- mensageria/nucleo/ferramentas.py:394 — contexto do chat.
+- mensageria/nucleo/views.py:101,146 — consumidores do contexto.
+- mensageria/nucleo/copiloto.py:379 — publicação no prompt.
+
+**RED:** foto da frota, foto individual e consulta ao vivo entregam o rótulo oficial de código inválido. Preservar contagens, ressalva de rescisão e coerência do cache. `app/api/tests/test_prontidao_folha_rotulos.py:64-105`, `mensageria/nucleo/ferramentas.py:1235,1270`.
+
+**Sonda de leitura proposta, ainda não executada.** Universo da última competência medida, último snapshot de cada empresa servido pelo endpoint real. `app/api/views_mensageria.py:190-234`. No ambiente Django da cópia com acesso autorizado à base de leitura:
+
+```python
+import ast, json, os
+from pathlib import Path
+from collections import Counter
+from django.test import RequestFactory
+from api.views_mensageria import api_mensageria_prontidao_folha
+from folha.retrato_folha import rotulo_do_motivo
+
+# raiz = caminho da cópia contendo app/ e mensageria/
+fonte = Path(raiz) / 'mensageria/nucleo/ferramentas.py'
+mapa = next(
+    ast.literal_eval(n.value)
+    for n in ast.parse(fonte.read_text()).body
+    if isinstance(n, ast.Assign)
+    and any(isinstance(t, ast.Name) and t.id == 'EM_PORTUGUES'
+            for t in n.targets)
+)
+
+req = RequestFactory().get(
+    '/api/mensageria/prontidao-folha/', {'todas': 1},
+    HTTP_X_MENSAGERIA_TOKEN=os.environ['MENSAGERIA_TOKEN']
+)
+r = api_mensageria_prontidao_folha(req)
+assert r.status_code == 200
+dados = json.loads(r.content)
+
+cruas = Counter()
+for e in dados['empresas']:
+    for b in e['bloqueios']:
+        m = b['motivo']
+        if m not in mapa and rotulo_do_motivo(m) != m:
+            cruas[m] += b['colaboradores']
+
+print(dados.get('competencia'), cruas, sum(cruas.values()))
+```
+
+## 3. FERIADO-BOTAO-FAIXA — BACKLOG:2177
+
+**(1) JÁ FAZ?** O botão foi corrigido. A faixa continua dentro de região sujeita a corte por altura e overflow. A reprodução visual atual está [nao verificado]. `app/templates/colaboradores/partials/_calendario_grade.html:69,97-100,159-160`.
+
+**(2) QUANTO AFETA?** Um achado no smoke de 28/11. Frota atual [nao verificado]. `app/docs/BACKLOG.md:2177`.
+
+**(3) CABE NA ORIGEM?** Sim, no layout compartilhado da grade. `app/templates/colaboradores/partials/_calendario_grade.html:159-160`.
+
+**(4) ARQUIVOS:** livres pelo x_2.
+
+- app/templates/colaboradores/partials/_calendario_grade.html:69
+- app/colaboradores/tests/test_feriado_botao_cortado.py:71
+
+**(5) ! OU LEI NOVA?** Dispensáveis. Acabamento expressamente autorizado. `app/docs/PROMPTS.md:3212,3250`.
+
+**(6) CENSO de produção:**
+
+- app/colaboradores/services/calendario.py:795-797 — produtor da faixa.
+- app/colaboradores/services/calendario.py:864 — publicação.
+- app/colaboradores/views.py:2096 — montagem do calendário.
+- app/colaboradores/views.py:3109 — montagem do drawer.
+- app/colaboradores/services/drawer.py:126 — contexto da fita.
+- app/templates/colaboradores/calendario_partial.html:72 — leitor mensal.
+- app/templates/colaboradores/partials/_drawer_diagnostico.html:37 — leitor em fita.
+- app/templates/relatorios/furos.html:44 — leitor compartilhado.
+- app/templates/colaboradores/partials/_calendario_grade.html:160 — renderização da faixa.
+
+**RED:** feriado com zero e quatro batidas, faixa inteiramente legível e botão alcançável no mês e na fita. Controle com dia comum. `app/colaboradores/tests/test_feriado_botao_cortado.py:71-103`.
+
+**Sonda de leitura proposta:** colaboradores ativos das empresas de `empresas_visiveis()`, meses civis 11 e 12/2026 até a data da medida. Renderizar as views reais `calendario_ponto` e `colab_diagnostico_drawer`, com usuário autorizado, em Chromium, viewport 1366×768. Usar a casca real da ficha e do drawer. `app/colaboradores/queries.py:78-87`, `app/colaboradores/views.py:2081-2116,3105-3110`, `app/templates/colaboradores/detalhe.html:87,215`.
+
+Após posicionar cada célula pelo scroll externo, medir em memória:
+
+```javascript
+function faixaCortada(celula) {
+  const b = celula.querySelector('div[title="Feriado"]');
+  if (!b) return null;
+  const r = b.getBoundingClientRect();
+  let l = r.left, t = r.top, x = r.right, y = r.bottom;
+
+  for (let p = b.parentElement; p; p = p.parentElement) {
+    const s = getComputedStyle(p);
+    const q = p.getBoundingClientRect();
+    if (s.overflowX !== 'visible') {
+      l = Math.max(l, q.left + p.clientLeft);
+      x = Math.min(x, q.left + p.clientLeft + p.clientWidth);
+    }
+    if (s.overflowY !== 'visible') {
+      t = Math.max(t, q.top + p.clientTop);
+      y = Math.min(y, q.top + p.clientTop + p.clientHeight);
+    }
+    if (p === celula) break;
+  }
+  return r.width - (x-l) > 1 ||
+         r.height - (y-t) > 1 ||
+         b.scrollHeight > b.clientHeight + 1;
+}
+```
+
+Contar células cortadas e colaboradores distintos por layout. Resultado [nao verificado].
+
+## Baixas
+
+**JA FEITAS — baixáveis:** FECHO-NAO-PROTESTA-UMA-UNIDADE (`app/ponto/services/cartorio.py:1128-1138,1849-1859`) · V-FASE-AS-OF-UNIVERSO (`app/ponto/management/commands/censo_fase_12x36.py:109-118`) · O261-V-FASE-NA-LISTA (`app/escala/services/cadastro_realidade.py:475-480`) · DONO-NAO-VE-FASE-DESLOCADA (`app/ponto/management/commands/e6_oraculo.py:108-110,174-186`) · O128 e O122 (`app/escala/views.py:333-343`, `app/templates/escala/tipos_lista.html:20`) · O47 (`app/core/middleware.py:76-82`, `app/core/observ.py:112-152`) · O51b (`app/relatorios/pdf_espelho.py:468-469,547-548`) · O87 (`app/escala/models.py:625-670`) · O167 (`app/core/admin.py:59-76`, `app/colaboradores/admin.py:33,48`, `app/ponto/admin.py:38`, `app/escala/admin.py:32`) · O137-ESTA-EXPORTADA-K6 (`app/chamados/services/passivo_validado.py:132-146`) · GEOFENCE-PERGUNTA-AO-JUIZ (`app/ponto/services/geofence.py:418-444`) · ORIGEM-DISPUTA-S84-RETRO (`app/ponto/models.py:24`) · SELFIE-RETRO-SEM-ULTIMA-BATIDA (`app/ponto/management/commands/marcar_foto_ausente_retro.py:96-104`) · EMPRESA-ID-ISDIGIT (`app/relatorios/views.py:1592`) · BUILDER-POR-POSTO (`app/relatorios/views.py:1499-1557`) · FERIADO-BOTAO-CORTADO (`app/templates/colaboradores/partials/_calendario_grade.html:97-100`).
+
+**Decisão de despacho:** priorizar as sondas 1 e 2. Liberar construção conforme o resultado da entrada. A terceira fica como reserva. As três medidas atuais estão [nao verificado]. `CLAUDE.md:233-238`.
 
 ## 18/12 13:01 · sessao 5de7ca5ddc21 · - · - · origem=Ronald (tmux)
 
@@ -1466,91 +1701,4 @@ def teto_seletivo(alvos):
 - A exige `turno_cruza_meia_noite(*mk[:2])` e `iii_estrito`, incluindo o critério I sobre o recálculo seletivo (`app/escala/servico_jornada.py:104-111`, anexo x2).
 - B abrange os 11 pares identificados no anexo, oito na competência 11 e três na competência 12. As publicações financeiras permanecem limitadas às competências 10 e 11 (anexo x1).
 
-## 18/12 12:21 · sessao 08e383659070 · MOTOR-LE-O-TURNO · leitura · origem=Code
-
-RESUMO: bloqueia 1/N | proximo: decidir alcance da classe e medir a origem da HE100 nas comps 10/11 | onde: app/ponto/turnos.py:1453
-
-Leitura da cópia fornecida. A identidade do hash permanece [nao verificado], pois a cópia não contém metadados Git. As linhas dos anexos correspondem à numeração do material fornecido.
-
-## 1. Predicado que separa col788 dos 11
-
-**LACUNA REAL.** Existem predicados que distinguem geometricamente os casos, mas nenhum dos examinados tem autorização escrita para selecionar quais pares excedentes devem fechar nesta fatia.
-
-| Candidato | Resposta pela regra e pelo código |
-|---|---|
-| **(a) Pausa declarada e não batida** | Distingue col788 dos 11 na amostra. A L-032 admite intervalo pré-assinalado. A L-031 disciplina indenização e pergunta por batida faltante. O pareador já trata pausa fixa não batida por interseção com a janela declarada. Transformar sua ausência em cadastro que não descreve o dia seria uma condição nova. `app/docs/LEIS.md:79-82`, `app/ponto/turnos.py:694-703`, `:738-752`. |
-| **(b) CADASTRO_NAO_DESCREVE_MIN** | A L-084 exige **ambas** as pontas a mais de 180 min dos respectivos marcos. Col788 e os 11 excedem somente na entrada. Aplicar a L-084 pela maior distância da entrada isolada alteraria a lei. `app/docs/LEIS.md:118`, `app/ponto/turnos.py:1441-1452`, `x_1_pares.txt:7-8`. |
-| **(c) Janela de HE** | Ambos os grupos excedem os 60 min da entrada e recebem recorte. A L-097 responde quais minutos ficam pendentes. O raio de proximidade da saída também admite ambos. `app/docs/LEIS.md:117`, `app/ponto/janela_he.py:112-136`, `app/escala/regua_defesa.py:437-451`. |
-| **Jornada máxima** | O limite existente de 14 h separaria os 11 dos dois casos de col788. Entretanto, `cont_max_s` governa a absorção de pausa. Promovê-lo a teto geral do par E→S seria uma aplicação nova. As 26 h preservadas pelo aval admitem ambos os grupos. `app/ponto/turnos.py:1178`, `:1356-1362`, `:1457`, `app/docs/CORTES.md:710`. |
-| **Descanso** | As 11 h medem a distância entre jornadas consecutivas. O descanso de col788 em relação aos turnos vizinhos permanece [nao verificado]. `app/ponto/portas/celula.py:1070-1097`. |
-| **Cruzamento da meia-noite** | É o discriminador objetivo já existente mais diretamente aplicável aos dados: `turno_cruza_meia_noite` distingue `21:30–05:42` de `14:00–22:00`. Seu uso como limite desta fatia exige decisão de alcance. O aval ENTRADA-IGUAL-SAIDA-V2 aplica essa distinção ao trabalhado e ao noturno. `app/escala/servico_jornada.py:104-111`, `app/ponto/janela_he.py:54-58`, `x_4_avais.txt:3980`. |
-
-A **L-099** determina o destino administrativo de CADASTRO e BATIDA. O juiz existente `dono_da_divergencia` utiliza informações de vínculo, folga, fase, paridade, batida fora do turno e Cadastro x Realidade. O raspado não apresenta todos esses insumos julgados para col788. Seu dono efetivo permanece [nao verificado]. `app/docs/LEIS.md:124`, `app/ponto/management/commands/e6_oraculo.py:53-111`.
-
-C9 também não resolve a seleção. Ele recebe os pares separados pelo teto e anexa o dono existente. A distinção entre jornada regular repetida e saída esquecida foi expressamente retirada desse leitor. `app/ponto/services/teto_na_lista.py:12-21`, `:68-83`.
-
-## 2. Os três domingos adicionais e a competência 10
-
-**Pela redação literal do MOTOR-REDUZ, vão à lista do admin**, pois estão fora dos 11 pares nomeados. Pela geometria e pelo tipo estrito, pertencem à mesma classe observada. Um filtro baseado nessa classe incluiria os três. `x_4_avais.txt:3995`, `x_1_pares.txt:1-3`, `:36-38`.
-
-**O gravado da competência 10 pode mudar.**
-
-- O COMP11-SEM-TRAVA retirou a restrição anterior e autorizou o recálculo das competências 10 e 11 pela L-113. A `GUARDA_COMPETENCIA` contém somente 09/2026. `app/docs/CORTES.md:714`, `app/docs/LEIS.md:160-161`, `app/ponto/services/fechamento.py:39-53`.
-- A sonda calcula em memória. A porta normal da batida chama `recalcular_por_evento`, que pode regravar `FechamentoMensal` e `DiaPago`. `x_2_sonda.py:315-329`, `app/ponto/registro_batida.py:267-277`, `app/ponto/services/fechamento.py:2266-2287`, `:1390-1427`, `:1453-1468`.
-- A L-113 exige guardar a versão anterior do TXT e publicar o DIFF antes de ato de frota, com aviso ao DP. `app/docs/LEIS.md:160-161`.
-
-Se já ocorreu regravação efetiva da competência 10 em produção, [nao verificado].
-
-## 3. Os 432 minutos de HE100
-
-### O que a sombra demonstrou
-
-| Colaborador | Dia | HE100 com teto | HE100 sem teto | HE100_feriado sem teto |
-|---|---|---:|---:|---:|
-| col129 | 02/11 | 0 | 432 | 432 |
-| col129 | 08/11 | 0 | 432 | 432 |
-| col129 | 15/11 | 0 | 432 | 432 |
-| col155 | 15/11 | 0 | 432 | 432 |
-
-Fonte: `x_1_pares.txt:19-21`, `:24`.
-
-A elevação ocorre integralmente na rubrica de feriado, que é componente da HE100. São **1.728 min adicionais**, contando cada minuto uma vez. `app/ponto/services/dia_pago.py:139`, `app/folha/export.py:383-397`, `x_1_pares.txt:19-21`, `:24`.
-
-### A main já os paga por outro caminho?
-
-O recálculo com teto encontrou **zero HE nos quatro dias**, somando os períodos e a dobra de folga em feriado. O período aberto possui caminho de crédito de trabalhado, sem gerar por si aquela HE100. Pagamento em horas normais, em outra rubrica, em outro dia ou no gravado permanece [nao verificado]. `x_2_sonda.py:335-369`, `app/ponto/motor_calculo_v2.py:2833-2857`, `:3044-3049`.
-
-### Qual é a natureza desses minutos pela lei?
-
-- **L-085:** feriado e domingo são julgados pelo dia de início da jornada. `app/docs/LEIS.md:119`.
-- **L-086:** domingo previsto na escala não gera dobra pelo mero fato de ser domingo. Feriado segue a regra vigente do ciclo. `app/docs/LEIS.md:120`, `app/ponto/motor_calculo_v2.py:1017-1074`.
-- **L-097:** o feriado trabalhado, quando devido pelo ciclo, paga diretamente. A HE das pontas segue sujeita à decisão. `app/docs/LEIS.md:117`.
-- **TETO-VIRA-AVISO:** autoriza fechar a jornada válida e sinalizar o excesso. A autorização de HE continua pela janela. `app/docs/CORTES.md:710`, `x_4_avais.txt:3985`.
-
-**Há uma explicação pelo código para os 432 min:** a base entre 21:30 e 05:42 tem 492 min. O cálculo atual pode descontar 60 min de intrajornada suprimida dessa base de dobra, chegando a **432 min**. A aplicação concreta do piso, a classificação do feriado e a regra do ciclo nesses quatro dias permanecem [nao verificado]. `app/escala/models.py:6-20`, `app/ponto/motor_calculo_v2.py:2058-2084`, `:3068-3094`, `:3121-3127`, `:774-812`.
-
-Se confirmada essa origem, são horas devidas de feriado dentro da base do marco, abrangidas pela exceção da L-097. O feriado efetivamente cadastrado em 08/11 e o ciclo aplicável precisam ser demonstrados. `app/docs/LEIS.md:117`, `app/ponto/motor_calculo_v2.py:1076-1087`, `app/core/feriados.py:57-83`.
-
-### Medida que fecha o PRONTO
-
-Na sombra, comparar os dois cenários por colab, dia e identidade do par, publicando:
-
-- Feriado julgado, ciclo, folga, decisão HE e base efetiva da dobra. `app/ponto/motor_calculo_v2.py:1017-1087`, `:3121-3127`.
-- Trabalhadas, normais, intrajornada, HE50, HE100, HE100_feriado e dobra de folga. `app/ponto/services/fechamento.py:1217-1251`, `app/ponto/services/dia_pago.py:139`.
-- Aumento de HE paga sem decisão em cada colaborador da frota 10/11, identificando expressamente as dobras devidas pela lei. `x_4_avais.txt:3995`.
-
-A sonda atual retira o teto para toda a apuração do colaborador e apresenta aumentos também nos controles col879 e col924. A origem de cada aumento precisa ser julgada. O PRONTO permanece [nao verificado]. `x_2_sonda.py:59-62`, `:315-369`, `x_1_pares.txt:11`, `:13-14`.
-
-Também falta provar a publicação do excesso como C9 após o fechamento, pois a sonda elimina a condição que produz o carimbo hoje lido pela lista. `app/ponto/turnos.py:190-213`, `app/ponto/services/teto_na_lista.py:68-83`.
-
-## 4. LACUNA REAL — decisão de alcance
-
-Duas opções de alcance para devolver ao aval, sem instituir lei nova.
-
-- **A — Reconhecer expressamente a classe dos turnos que cruzam a meia-noite.** Aproveita o predicado existente e, na amostra que passou no critério estrito, alcança os 11 mais os três domingos, deixando os dois de col788 para o admin. Custo: ampliar a fatia e medir novamente o impacto na competência 10 e os demais casos da frota. `app/escala/servico_jornada.py:104-111`, `x_1_pares.txt:1-8`, `:36-38`.
-
-- **B — Manter o alcance literal dos 11.** Aguardar evidência julgada por autoridade existente que permita estabelecer a distinção exigida pelo aval. Custo: a cura automática permanece bloqueada, inclusive para os 11, e os três domingos geometricamente equivalentes seguem para conferência administrativa. `x_4_avais.txt:3995`, `app/docs/LEIS.md:124`, `app/ponto/turnos.py:1453`.
-
-**Veredito:** a sonda encontrou 11/11 na origem e cinco pares externos aprovados também pelo tipo estrito. Falta resolver a seleção da fatia e demonstrar o PRONTO financeiro. `x_1_pares.txt:36-38`.
-
-_4215 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4216 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
