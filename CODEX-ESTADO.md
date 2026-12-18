@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 23:53** · publicado em **17/12/2026 23:55** (UTC-3)
+> Ultima resposta processada: **17/12/2026 23:56** · publicado em **18/12/2026 00:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 23:56 · sessao 174a164dfa41 · MOTOR-LE-O-TURNO · construtor · origem=Code
+
+RESUMO: achado | proximo: cadeia t6 | onde: app/ponto/tests/test_contract_no_batida_date.py:401
+
+Removida exclusivamente a entrada obsoleta do contrato.
+
+**Causa:** a expressão desapareceu de `parear_turnos`. As chamadas restantes estão em `ponto/turnos.py:1221`, `:1229` e `:1253`. O índice depende da expressão AST, conforme `ponto/tests/test_contract_no_batida_date.py:121-128`.
+
+**RED:** `test_registro_por_sitio` reproduziu a falha antes da remoção e passou depois dela, usando `unittest.TestCase` em memória. Execução com Django [nao verificado]. [nao verificado]
+
+**Mutante aplicável:** restaura o registro obsoleto e derruba o mesmo teste. [nao verificado]
+
+```diff
+--- a/app/ponto/tests/test_contract_no_batida_date.py
++++ b/app/ponto/tests/test_contract_no_batida_date.py
+@@ -400,2 +400,3 @@
+ P | parear_turnos._vespera | 1 | data_local(t.saida.timestamp) | Geometria, elegibilidade de marcos ou tetos internos do pareador.
++P | parear_turnos | 1 | timezone.localdate(cur['entrada'].timestamp) | Geometria, elegibilidade de marcos ou tetos internos do pareador.
+ P | papel_por_minuto_da_ata | 1 | timestamp__date__range=(ini, fim) | Carga de ata, batidas ou turnos com borda, dentro da autoridade.
+```
+
+Mensagem preparada para o commit único, cuja execução está proibida pelo brief. [nao verificado]
+
+```text
+Retira registro obsoleto do contrato de data da batida
+
+LEI-AKITA: padrao=n/a (instrumento)
+OBRA: MOTOR-LE-O-TURNO
+```
 
 ## 17/12 23:53 · sessao 167b7f3ef603 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
 
@@ -1632,109 +1662,4 @@ O [r.md](./r.md) contém os diffs dos mutantes m15 e m09, a conferência textual
 
 Suíte Django e reaplicação integral de m01–m14 [nao verificado]. Commit reservado ao Code, conforme o brief. [nao verificado]
 
-## 17/12 22:57 · sessao 2e3567b9d8c2 · O122-ETAPA-2 · leitura · origem=Code
-
-RESUMO: achado | proximo: continuar | onde: app/escala/views.py:95
-
-## 1. JÁ FAZ?
-
-**A main já quebra para uma filha inválida. A c7 amplia o defeito para raízes, busca textual e JSON.**
-
-- **Origem:** a main exige que o CSV semanal esteja preenchido, permitindo `'7'`. `nome_canonico()` chega a `_WD[7]` e lança `IndexError`. `app/escala/models.py:842` · `app/escala/models.py:434` · `app/escala/models.py:473`
-- **Main, raiz:** o rótulo visual captura a exceção e apresenta o nome cadastrado ou a descrição. `app/templates/escala/tipos_lista.html:89` · `app/core/templatetags/hasner_filters.py:79`
-- **Main, filha:** o atributo `data-nome` chama `f.nome_canonico` diretamente durante a renderização. O erro antecede o filtro `default` e o próprio gesto de busca. `app/templates/escala/tipos_lista.html:116`
-- **Main, JSON:** consulta vínculos diretamente, sem chamar o nome canônico. `app/escala/views.py:134`
-- **c7:** a busca textual chama o nome canônico de todo o catálogo, inclusive tipos sem uso. O JSON também passa pelo agrupador, avaliando os tipos presentes no recorte. Uma única raiz inválida pode derrubar a busca por outra escala válida. **Essa ampliação é regressão da obra.** `app/escala/views.py:95` · `app/escala/views.py:151` · `app/escala/views.py:277` (c7)
-
-## 2. QUANTO AFETA?
-
-**Quantidade atual de tipos com dias fora de 0..6: [nao verificado].** O x_4 registra cinco pessoas e cinco tipos com contagem alterada por outra medida da obra. `x_4_medida.txt:3`
-
-Efeito direto do GET sobre a folha e exportação: **zero minutos por competência e zero gravações de folha**. Existência de dinheiro anteriormente exportado errado por esse cadastro [nao verificado]. `app/escala/views.py:190` · `app/escala/views.py:277` (c7)
-
-**Sonda avulsa para o shell Django**, somente leitura. Conta separadamente o defeito cadastral e as exceções da função real, inclusive porque índices negativos podem produzir rótulos incorretos sem lançar exceção. Usa a mesma juíza diária da candidata para quantificar colaboradores vinculados. `app/escala/models.py:410` · `app/escala/models.py:434` · `app/escala/alimentacao.py:332`
-
-```python
-from django.utils import timezone
-from colaboradores.models import Colaborador
-from escala.models import TipoEscala
-from escala.alimentacao import vinculos_do_dia_carregado
-
-tipos = list(TipoEscala.objects.prefetch_related(
-    'blocos_ciclo'
-).order_by('pk'))
-
-fora = set()
-ilegiveis = set()
-indexerror = set()
-outros_erros = set()
-
-for tipo in tipos:
-    for trecho in (tipo.dias_trabalho_semana or '').split(','):
-        if not trecho.strip():
-            continue
-        try:
-            dia = int(trecho)
-        except ValueError:
-            ilegiveis.add(tipo.pk)
-            continue
-        if not 0 <= dia <= 6:
-            fora.add(tipo.pk)
-
-    try:
-        tipo.nome_canonico()
-    except IndexError:
-        indexerror.add(tipo.pk)
-    except Exception:
-        outros_erros.add(tipo.pk)
-
-vinculos = vinculos_do_dia_carregado(
-    Colaborador.objects.values_list('pk', flat=True),
-    timezone.localdate(),
-)
-
-erros = indexerror | outros_erros
-
-def resumo(ids):
-    return {
-        'total': len(ids),
-        'ids': sorted(ids),
-        'colabs_hoje': sum(
-            v is not None and v.tipo_escala_id in ids
-            for v in vinculos.values()
-        ),
-    }
-
-print({
-    'total_catalogo': len(tipos),
-    'dias_fora_0_6': resumo(fora),
-    'csv_ilegivel': resumo(ilegiveis),
-    'nome_canonico_indexerror': resumo(indexerror),
-    'nome_canonico_outros_erros': resumo(outros_erros),
-    'nome_canonico_erros_total': resumo(erros),
-    'erros_em_raizes': resumo({
-        t.pk for t in tipos
-        if t.pk in erros and t.template_pai_id is None
-    }),
-})
-```
-
-Resultado da execução [nao verificado].
-
-## 3. DECIDIDO PELA LEI 7b: continuar | contestavel
-
-O PRINCÍPIO bloqueia regressões criadas pela volta e determina que dúvida bloqueia. A MENOS-E-MAIS exige trava na origem e aviso simples. A c7 já acrescentou essa validação cadastral. `CLAUDE.md:162` · `CLAUDE.md:167` · `CLAUDE.md:175` · `app/escala/models.py:837` (c7)
-
-O aval LACO-MEDE-IMPACTO exige medida real antes de aplicar o corte de menos de dez colaboradores. A exposição específica continua [nao verificado]. Portanto, cabe a cura local na c8. `app/docs/CORTES.md:706` · `CLAUDE.md:233`
-
-**Se a sonda retornar zero**, e estiver demonstrada a ausência de produtor nas portas pertinentes da candidata, o caso cai em saldo pela exceção expressa do PRINCÍPIO. Zero isoladamente, com dúvida remanescente sobre a produção do cadastro inválido, ainda bloqueia. Os cadastros defeituosos eventualmente encontrados pertencem à lista do admin pela L-099. `CLAUDE.md:166` · `app/docs/LEIS.md:124`
-
-## 4. Cura de uma linha
-
-**Existe.** Substituir `tipo.nome_canonico()` por `rotulo_escala_texto(tipo)` em `_texto_busca_tipo`, com o respectivo import. Esse leitor existente já usa as mesmas partes do rótulo visual e captura a exceção, recorrendo ao nome cadastrado ou à descrição. A substituição alcança lista, fragmento e JSON pelo agrupador compartilhado. `app/core/templatetags/hasner_filters.py:209` · `app/escala/views.py:95` · `app/escala/views.py:151` · `app/escala/views.py:277` (c7)
-
-A cura conserva a validação na origem e dispensa mecanismo novo. Sua execução e os selos da c8 estão [nao verificado].
-
-Conferência exclusivamente em leitura. Identidade independente do HEAD [nao verificado].
-
-_4020 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4021 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
