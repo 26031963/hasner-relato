@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 18/12/2026 07:41:52.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (19.1 MB). Acoes na janela: **940**.
+**Medido em 18/12/2026 07:46:44.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (19.1 MB). Acoes na janela: **941**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 07:44:38 | Bash | Wait for next result | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 07:39:33 | Bash | Refresh ESMERIL, wait | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 $S/marca.py ESMERIL-DA-FABRICA "ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS, que espera a CENSO (varre_bw9)" "- travada por: logs/SELOS-LENTOS-CENSO-300/varre_bw9/r.rc"; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 07:37:26 | Bash | Cherry-pick to raia, record, wait | `cd /home/ronald/saas-hasner; W=/home/ronald/wt-codex-selos-lentos-censo-300-053857; git -C $W cherry-pick 3170b910f >/dev/null && git -C $W log -1 --oneline; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 $S/marca.py SELOS-LENTOS-CENSO-300 "colhido SELOS-LENTOS-CENSO-300 construtor_bw9/r.rc (07:37 rc=0): caso (j) le lampadas.[].hora, sem afrouxar (2 mutantes em memoria caem, selo rc 0 na co ...` |
 | 07:37:20 | Bash | Commit selo fix on main | `cd /home/ronald/saas-hasner; W=/home/ronald/wt-codex-selos-lentos-censo-300-073239; O=logs/SELOS-LENTOS-CENSO-300; M=/tmp/claude-1001/s/831112477667/scratchpad; cp $W/app/r.md $O/construtor_bw9/r.md; git status --short bin/tests/test_leitores_de_chave.sh; git -C $W diff > $M/ldc.patch; git apply $M/ldc.patch && echo aplicado cat > $M/ldc.txt <<'X' test_leitores_de_chave: o caso (j) pergunta pela l ...` |
