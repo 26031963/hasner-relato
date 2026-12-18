@@ -1,7 +1,101 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 09:01** · publicado em **18/12/2026 09:04** (UTC-3)
+> Ultima resposta processada: **18/12/2026 09:07** · publicado em **18/12/2026 09:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 09:07 · sessao 7d79d4796003 · O156 · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code executa suite real e confere RED/mutantes | onde: app/manage.py:11
+
+## O156 — cura entregue
+
+D1 a D6 implementadas nos cinco arquivos autorizados.
+
+- Total da coluna calculado pela soma dos minutos inteiros exibidos diariamente. `app/relatorios/pdf_espelho.py:327,618,699`
+- Parcela de folga trabalhada, incluindo folga-feriado, derivada na origem e publicada pelo espelho. `app/ponto/services/dia_pago.py:913,953`, `app/ponto/services/espelho.py:804,851`
+- Travessões contribuem zero. Tabela vazia conserva sua apresentação. `app/relatorios/pdf_espelho.py:617,695`
+- Badge Trabalhadas preservado. `app/relatorios/pdf_espelho.py:448`
+
+## RED e verificação local
+
+| Caso | Resultado esperado | Referência |
+|---|---|---|
+| col37, 09/2026 | Badge 153h56, total 153h58 | `test_janela_exata.py:80` |
+| Normal 10h + folga 3h30 | Total 13h30, folga 3h30 | `test_pdf_linha_do_dia_e_o_pago.py:191` |
+| Folga-feriado | Total 15h45, folga 5h45 | `test_pdf_linha_do_dia_e_o_pago.py:207` |
+| Dois dias de 0,006h | 0h01 por dia, total 0h02 | `test_pdf_linha_do_dia_e_o_pago.py:225` |
+
+Em execução suplementar da montagem e das derivações reais, com bordas de ORM e ReportLab simuladas em memória, os quatro casos falharam na base e passaram com a cura. Os quatro mutantes produziram falhas de asserção. Certificação pela suíte real [nao verificado]. [nao verificado]
+
+- `_h` apresentou resultados idênticos à base em 60.018 comparações. `app/relatorios/pdf_espelho.py:339`
+- `pago_do_dia` apresentou resultados idênticos à base em 20.003 comparações. A ordem original das somas foi preservada. `app/ponto/services/dia_pago.py:913,953`
+
+## Mutantes c1
+
+### c1_total_horas_cruas
+
+Derrubado pelos casos col37 e 0,006h na execução suplementar. `test_janela_exata.py:80`, `test_pdf_linha_do_dia_e_o_pago.py:225`
+
+```diff
+--- a/app/relatorios/pdf_espelho.py
++++ b/app/relatorios/pdf_espelho.py
+@@ -618,1 +618,1 @@
+-            total_min += _minutos_inteiros(_pago_h)
++            total_min += _pago_h
+@@ -699,1 +699,1 @@
+-        totais = [('Total Trabalhado', total_min)]
++        totais = [('Total Trabalhado', _minutos_inteiros(total_min))]
+```
+
+### c1_total_badge
+
+Derrubado pelos quatro casos na execução suplementar. `test_janela_exata.py:80`, `test_pdf_linha_do_dia_e_o_pago.py:191,207,225`
+
+```diff
+--- a/app/relatorios/pdf_espelho.py
++++ b/app/relatorios/pdf_espelho.py
+@@ -699,1 +699,1 @@
+-        totais = [('Total Trabalhado', total_min)]
++        totais = [('Total Trabalhado', _minutos_inteiros(r['total_trabalhadas']))]
+```
+
+### c1_folga_sem_feriado
+
+Derrubado pelo caso da folga-feriado na execução suplementar. `test_pdf_linha_do_dia_e_o_pago.py:207`
+
+```diff
+--- a/app/ponto/services/espelho.py
++++ b/app/ponto/services/espelho.py
+@@ -804,1 +804,1 @@
+-            _folga_paga_h = round(folga_paga_do_dia(_linha_paga), 2)
++            _folga_paga_h = round(float(_linha_paga.horas_folga_trabalhada or 0), 2)
+```
+
+### c1_folga_dupla
+
+Derrubado pelos dois casos de folga na execução suplementar. `test_pdf_linha_do_dia_e_o_pago.py:191,207`
+
+```diff
+--- a/app/relatorios/pdf_espelho.py
++++ b/app/relatorios/pdf_espelho.py
+@@ -699,1 +699,1 @@
+-        totais = [('Total Trabalhado', total_min)]
++        totais = [('Total Trabalhado', total_min + folga_min)]
+```
+
+## Pendência de execução
+
+A suíte `relatorios.tests` e os 11 módulos consumidores de ponto foram solicitados ao runner, mas faltou `django.core` na máquina. `app/manage.py:11`
+
+Na execução direta dos testes sem banco, 15 passaram e um foi impedido pela ausência de Django. A bateria `test_razao_sobra_c11_sem_banco` também apresentou erros por dependências ausentes. Certificação integral [nao verificado]. [nao verificado]
+
+## Entrega ao Code
+
+Os dois commits ficam pendentes, conforme a proibição expressa de `git commit` ao construtor. [nao verificado]
+
+**OBRA: O156**
+
+**LEI-AKITA:** origem=`app/ponto/services/dia_pago.py:913`, testemunha=`app/relatorios/pdf_espelho.py:618`, RED=`app/relatorios/tests/test_janela_exata.py:80`, juízes novos=0, padrão=Single Source of Truth.
 
 ## 18/12 09:01 · sessao 18784fcae098 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -1817,15 +1911,4 @@ Opção 2 — Mantém o aval literal e estaciona a t10 sem pouso? Custo de adiar
 
 **Conferência:** referências da cópia lida, com os deslocamentos da t10 identificados quando pertinentes. Hash Git da cópia, inteira, impacto em produção e competências exportadas [nao verificado].
 
-## 18/12 08:24 · sessao 8f61de127069 · - · - · origem=Ronald (tmux)
-
-Entre as linhas 825–923, nenhuma obra de produto comprovadamente livre para construção.
-
-- UI-EDITOR-CAL-L7-TEXTO-FIXO ainda existe em `app/templates/escala/folga_calendario_editar.html:48,131,153`. A L7 exige texto proveniente da fonte do juiz (`app/docs/LEIS-UI.md:77`), envolvendo `app/escala/folgas.py:43` e `app/escala/views.py:330`, ambos no x_2.
-- RECUSA-DO-ADMIN ainda devolve informação incompleta (`app/ponto/services/ausencia.py:573,756`), mas conflita com x_2 e aguarda outras obras (`app/docs/BACKLOG.md:826`).
-- COPIAR-TIPO ainda perde campos (`app/escala/services/cadastro_tipo.py:391`), porém tem zero perdas comprovadas em 11 cópias e está absorvida (`app/docs/BACKLOG.md:828`).
-- PENDENCIA-SEM-JUIZ-3 permanece parcialmente aberta (`app/chamados/services/painel.py:316,333`), dependente de QUARENTENA (`app/docs/BACKLOG.md:919-921`).
-
-**JÁ FEITAS:** TELA-6X1 (`app/templates/escala/wizard_tipo_escala.html:263,482`, `app/escala/views_wizard.py:80,108`); UI-EDITOR-CAL-REPETIR-CONFIRMA (`app/templates/escala/folga_calendario_editar.html:124`, `app/templates/core/_dialogo.html:123`); BUG-PAR-F6-EXPORTADO (`app/ponto/janelas.py:102`, `app/ponto/registro_batida.py:208`, `app/chamados/services/validacao.py:689`); UI-VINCULO-MOSTRA-O-CALENDARIO (`app/colaboradores/views.py:311`, `app/templates/colaboradores/partials/painel_vinculo.html:198`); AUSENCIA-EFEITO-PELO-ESTADO (`app/ponto/services/dia_decidido.py:520`, `app/ponto/views.py:2271,2379,2420`); TERMOMETRO-GRAVA-SEM-TRILHA (`app/colaboradores/services/vinculo.py:1094,1102`).
-
-_4135 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4136 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
