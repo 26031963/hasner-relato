@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 19:40** · publicado em **18/12/2026 19:40** (UTC-3)
+> Ultima resposta processada: **18/12/2026 19:41** · publicado em **18/12/2026 19:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 19:41 · sessao 139c1476bd11 · - · - · origem=Ronald (tmux)
+
+- **CCT, AplicaçãoConvenção, regime e corte da empresa:** portas de cadastro escrevem sem solicitar relavra própria. CCT e aplicação têm linhas próprias, enquanto a escrita da empresa disputa a trava de Empresa quando adquirida. `app/core/views_config.py:260-346,390-420`, `app/core/services/aplicacao_convencao.py:100-157`, `app/colaboradores/services/estrutura.py:18-22`.
+- **Ausência e justificativa:** travam o colaborador, invalidam a projeção e podem acordar recálculo pelo cartório/célula ou pela criação de batida. Sem mudança de célula ou batida, não há correção financeira garantida. `app/ponto/services/ausencia.py:75-102,192-233`, `app/ponto/services/justificativa.py:117-174,232-245`, `app/ponto/portas/celula.py:1567-1577`.
+- **Tipo de ausência:** cadastro global pode confirmar durante a REGEN. O cache local tem TTL de 60 segundos e sua invalidação não relavra o mensal. `app/ponto/views_tipos_ausencia.py:57-94`, `app/ponto/services/ausencia.py:1953-1959`, `app/ponto/catalogo/ausencias.py:241-281`, `app/ponto/models.py:1281-1284`.
+- **Template:** regeneração dos vínculos ativos e futuras, com invalidação do carimbo das competências abertas tocadas. O recálculo depende de evento posterior ou ação do DP. `app/escala/services/cadastro_tipo.py:309-373`, `app/ponto/portas/celula.py:118-132`.
+- **Vínculo:** regeneração e mensais dos dias efetivamente tocados, com guarda de exportadas na regeneração ordinária. A trava de Empresa/Colaborador dentro da REGEN de células depende de cobrança viva. `app/colaboradores/services/vinculo.py:198-204,355-374`, `app/ponto/portas/celula.py:151-158,267-282,567-581`.
+- **Folgas:** Plano de Folgas confirmado trava Empresa, Colaborador e vínculo, recalcula no próprio atomic. A competência guardada recebe cálculo devido em leitura e pauta. `app/escala/views_plano_folgas.py:115-175,181-252`, `app/escala/folgas.py:794-848`.
+- **HE:** decisão humana trava Colaborador e agenda recálculo independente. A revogação relavra no ato. A recusa automática de ponta pequena preserva os valores previstos. `app/ponto/portas/he.py:151-167,214-251,336-339,549-550`.
+- **Batida independente:** agenda callback próprio após gravar a marca, sem compartilhar o dicionário da REGEN de outro ato. `app/ponto/registro_batida.py:221-229,267-277`.
+- **Cadastro do posto:** mudança de município regenera hoje e futuras, com mensal dos dias tocados. Alteração de praça sem troca de município não dispara esse caminho. `app/colaboradores/services/estrutura.py:53-79`, `app/colaboradores/services/vinculo.py:962-999`.
+
+O cron de consumo durável está declarado a cada minuto. A efetiva latência de correção em produção está [nao verificado]. O comando de recálculo mensal não tem cron. O contador de projeções vencidas apenas alarma e recorta, por padrão, a competência corrente. `app/config/crons.py:429,1239-1269`.
+
+Nenhum arquivo foi alterado.
 
 ## 18/12 19:40 · sessao 4df8ce87d035 · - · - · origem=Ronald (tmux)
 
@@ -2719,98 +2735,4 @@ O `git apply --check` retornou 0. [r.md:40](/home/ronald/wt-codex-app-mensagens-
 
 Resultado do R9, suíte e morte do mutante [nao verificado]. [nao verificado]
 
-## 18/12 18:52 · sessao b9d6bb3dd985 · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 8 | fila 5 | proximo: corrigir e reconferir a guarda antes de aplicar | onde: x_2_ato5.py:19
-
-**O x_2 literal falha antes de remover qualquer copia.** Os oito bloqueios abaixo consideram os caminhos que ficariam acessiveis depois de corrigidos os erros de entrada. [x_2_ato5.py:19]
-
-### 1. Perda de dados e cobertura da guarda
-
-- **B1 — Falha de status permite apagar sem patch.** `sujeira()` devolve `None` quando Git falha. Na ultima consulta, `if sj` trata `None` como copia limpa e segue para `remove --force`. [x_2_ato5.py:108,232–240]
-- **B2 — Janela de corrida.** Uma alteracao rastreada, novo arquivo, commit ou processo pode surgir depois da conferencia e antes da remocao forcada. O `flock` protege somente contra participantes que respeitam esse mesmo lock. [x_2_ato5.py:214,221–240] [nao verificado]
-- **B3 — Perda de alteracao no indice.** Considere `git rm --cached arquivo`, mantendo o arquivo identico ao HEAD no disco. O indice temporario recebe novamente o caminho por `add -N`. O diff contra HEAD pode ficar vazio e o diff do indice real e descartado quando nao existe alteracao unstaged. Perde-se a exclusao staged. [x_2_ato5.py:145–150]
-- **B4 — Submodulos.** O patch do repositorio principal pode representar o gitlink sem guardar alteracoes internas do submodulo. O script nao faz resgate recursivo antes do `remove --force`. [x_2_ato5.py:107,126,146,240]
-- **B5 — Inventario incompleto.** Um link simbolico para diretorio dentro de diretorio ignorado pode aparecer em `ds` e nunca ser listado. Alem disso, `os.walk` pode omitir diretorios por erro de leitura. Arquivos novos `.pyc` dentro de `__pycache__` tambem sao excluidos da guarda. [x_2_ato5.py:113–118,138–142]
-
-A politica de perda deliberada funciona assim.
-
-| Arquivo | Guarda |
-|---|---|
-| Novo ate 5 MiB | Lista e tentativa de inclusao no diff. [x_2_ato5.py:135,145] |
-| Novo acima de 5 MiB | Nome e tamanho. [x_2_ato5.py:131–135] |
-| Ignorado comum | Nome e tamanho, sujeito a B5. [x_2_ato5.py:136–142] |
-| Cache autorizado | Excluido da guarda. [x_2_ato5.py:6,114] |
-
-O aval exige diff e lista dos novos. A perda deliberada dos respectivos conteudos acima do teto e dos ignorados comuns e compativel com essa guarda, desde que o inventario esteja completo. [x_1_aval.txt:1]
-
-### 2. Aplicabilidade do patch
-
-**F1 — Conferencia insuficiente.**
-
-- O corpo do patch e conferido com `git apply --check --cached` sobre um indice temporario carregado com HEAD. Isso verifica sua aplicabilidade naquele indice. [x_2_ato5.py:147–148]
-- O arquivo final com cabecalho e o patch do indice nao passam por essa mesma conferencia. Tambem nao ha comparacao entre a arvore resultante da aplicacao e o estado original. [x_2_ato5.py:146–150,235–237]
-- O `git apply` normalmente aceita comentarios anteriores ao primeiro diff. Um arquivo contendo somente cabecalho, porem, pode ser recusado por ausencia de diff. O comportamento na versao instalada e [nao verificado].
-
-### 3. Isolamento do indice
-
-`i1` recebe uma copia do indice real. `add -N` opera em `i1`, enquanto `read-tree` e `apply --check` operam em `i2`, mediante `GIT_INDEX_FILE`. Os comandos normais de conferencia usam `GIT_OPTIONAL_LOCKS=0`. Nao identifiquei escrita intencional no indice real nesse caminho. [x_2_ato5.py:7,121–125,143–149]
-
-As refs e os arquivos de guarda sao gravados antes da remocao. A localizacao destes depende de `AQUI`, calculado a partir da localizacao do script. A correspondencia com o diretorio exigido pelo aval e [nao verificado]. [x_2_ato5.py:5,151–158,226–240]
-
-### 4. Refs
-
-**B6 — Cobertura incompleta de commits.** [nao verificado]
-
-- HEAD e ORIG_HEAD sao considerados, juntamente com os SHAs devolvidos pelo reflog de HEAD. `merge-base --independent` elimina ancestrais redundantes, que permanecem alcancaveis pelas pontas preservadas. [x_2_ato5.py:91–104]
-- A leitura do reflog por `%H` nao garante capturar o SHA antigo da entrada mais antiga remanescente. Tambem nao enumera outros reflogs locais da worktree. [x_2_ato5.py:93–96]
-- Duas pontas independentes com os mesmos 12 caracteres iniciais recebem a mesma chave no dicionario. Uma sobrescreve a outra silenciosamente. [x_2_ato5.py:223–225]
-
-Os nomes adicionais sao irmaos da ref principal, evitando o conflito direto entre ela e seus sufixos. Contudo, nao existe validacao previa com `check-ref-format`, nem conferencia de conflitos de namespace para todas as refs. Uma falha de criacao interrompe a operacao, conforme B8. [x_2_ato5.py:190–191,223–231]
-
-A validade dos nomes concretos e [nao verificado].
-
-### 5. Excecoes do aval
-
-**B7 — Processo vivo e voo podem escapar.**
-
-- Processos ancestrais do limpador sao excluidos, mesmo que estejam dentro da copia. Falhas de leitura de `cmdline` tambem descartam o processo inteiro da verificacao. [x_2_ato5.py:26–30,38–41]
-- Construtor ou suite iniciado por outro mecanismo, sem nome da obra no `cmdline` ou ambiente, pode escapar. [x_2_ato5.py:71–90] [nao verificado]
-- Um lancador antigo, com mais de 24 horas, deixa de proteger a obra pelo criterio de ausencia de RC. Qualquer `*.rc` no mesmo diretorio tambem desativa esse criterio, ainda que pertença a outra execucao. [x_2_ato5.py:79–84]
-
-**F2 — Vetos excedentes.** Uma copia citada por lancador recente ja concluido, uma obra com lancador abandonado sem RC ou uma copia montada por conteiner parado pode ficar mesmo sem processo vivo ou suite em voo. [x_2_ato5.py:58–64,82–90] [nao verificado]
-
-Quais copias concretas cairiam nesses casos e [nao verificado].
-
-### 6. Erros, parada parcial e repeticao
-
-**F3 — Erros impeditivos de entrada.**
-
-- `[nome]=re.compile(...)` tenta desempacotar um objeto `re.Pattern`, causando `TypeError`. Alem disso, `[nome].match(...)` tenta chamar `match` em uma lista. [x_2_ato5.py:19,57]
-- `confere()` sobrescreve o parametro `v` com a saida de `rev-parse`. Depois entrega essa lista a `voo()`, que espera tres valores. No caminho normal, o `split('\n')` produz quatro elementos, causando `ValueError`. [x_2_ato5.py:87,174–186]
-
-**B8 — Parada parcial e retomada incompleta.** Depois dos reparos de entrada, permanecem caminhos de interrupcao durante o lote.
-
-- `docker inspect` com saida vazia ou invalida causa excecao em `json.loads`. [x_2_ato5.py:58,218]
-- `soltos()` pode devolver `None` na segunda consulta, causando `TypeError` na iteracao. A segunda consulta de sujeira durante a conferencia do patch tambem pode devolver `None` e causar excecao. [x_2_ato5.py:94–104,223–224,237–238]
-- Falha em criacao de ref, abertura do diretorio ou remocao pode interromper o lote depois de efeitos anteriores. [x_2_ato5.py:213,226–231,240–242]
-- A repeticao pula caminhos ausentes, inclusive quando ficou registro residual da worktree. A verificacao do registro tambem ignora o codigo de retorno de Git. [x_2_ato5.py:20–25,198,241]
-
-A repeticao reaproveita refs corretas e conserva patches anteriores divergentes mediante sufixos. Isso ajuda na retomada, mas nao recupera dados ja perdidos nem garante reconciliacao de uma remocao parcial. [x_2_ato5.py:151–158,227–242]
-
-**F4 — RELATO ausente.** O script imprime totais ao final. A gravacao da linha no RELATO exigida pelo aval e [nao verificado]. [x_2_ato5.py:245; x_1_aval.txt:1]
-
-### 7. Afrouxamento em relacao ao x_3
-
-**F5 — Guardas anteriores retiradas sem autorizacao expressa.**
-
-| Guarda anterior | Mudanca |
-|---|---|
-| Minimo de 10 copias e 1 GiB | Retirado. [x_3_ato4.py:120; x_2_ato5.py:208–209] |
-| Lote publicado integralmente elegivel | Agora pode sair apenas um subconjunto. [x_3_ato4.py:122; x_2_ato5.py:207–211] | [nao verificado]
-| Excecao de `__pycache__` limitada a ignorados | Estendida aos novos. [x_3_ato4.py:99–104; x_2_ato5.py:113–118] |
-| Remocao comum | Substituida por remocao forcada, perdendo a ultima barreira contra sujeira superveniente. [x_3_ato4.py:136; x_2_ato5.py:240] |
-
-O aval permite remover copias sujas desde que a guarda seja realizada antes de cada remocao. A autorizacao expressa para retirar o piso e a conferencia integral do lote e [nao verificado]. [x_1_aval.txt:1]
-
-_4474 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4475 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
