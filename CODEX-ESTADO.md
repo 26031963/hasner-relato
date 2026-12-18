@@ -1,7 +1,65 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 20:18** · publicado em **18/12/2026 20:18** (UTC-3)
+> Ultima resposta processada: **18/12/2026 20:19** · publicado em **18/12/2026 20:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 20:19 · sessao 8f4b3d7c6c30 · PISTA-PESO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir a reabertura na volta | onde: x_3_brief.md:23
+
+**A. Conferência**
+
+- Conferem o limite de parallel 8, as duas vagas atuais, o custo por entrada de `estado` e a ausência de admissão por peso. `bin/suite.sh:201-204,514-547`, `x_4_servidor.sh:38-43`, `x_5_roda.sh:26-36`.
+- Conferem os quatro selos e sua classificação corrigida. `bin/codex_pergunta.sh:338-359`, `CLAUDE.md:297-307`.
+- Carga, núcleos, memória, tempos, falso zero, tamanhos dos scripts, 5566 entradas e 1,7 GB: **[nao verificado]**. Isso não muda a necessidade da cura demonstrada pelo código.
+
+**B. Escopo**
+
+- A admissão, a retenção, a FIFO estrita e a entrega separada dos painéis cabem nos dois avais. `x_7_os_dois_avais.txt:1-2`, `.claude/skills/paradas-e-avais/SKILL.md:40-46`.
+- **Bloqueio:** na volta, o servidor antigo aceita `pede` imediatamente após seu rename, mesmo com `fechada` presente. Contraria o caso de teste que exige entrada fechada durante a troca. O rename final precisa constituir a reabertura, após a conferência dos arquivos. `x_3_brief.md:23,47`, `x_4_servidor.sh:12-27`. [nao verificado]
+
+**C. Lei**
+
+- O rito pétreo e o contrato do cancelamento conferem. `CLAUDE.md:297-307`, `app/docs/RELATO-ARQUIVO.md:45752`.
+- Falta explicitar a condição de desligamento exigida pelo contrato de instrumento. `app/docs/PISTA.md:174-179`, `x_3_brief.md:30`.
+
+**D. Pronto**
+
+Verificável por RED e mutantes, invariante de peso ≤ núcleos, hashes das duas instalações, timeout isolado dos painéis e quatro medidas por pista durante duas horas antes e depois. `x_1_aval.txt:1`, `x_3_brief.md:34-61`.
+
+Resultados efetivos, instalação, igualdade dos scripts e cobertura dos 24 casos: **[nao verificado]**.
+
+perguntas de lei: 0
+
+## 18/12 20:19 · sessao 1c1320f99972 · PISTA-PESO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir o fechamento durante instalação e volta | onde: x_3_brief.md:23
+
+**A. Conferência**
+
+- O estado percorre `runs` inteiro, com dois processos por entrada terminada ou rodando e um por entrada na fila. A condição do aval para incluir retenção foi satisfeita. `x_4_servidor.sh:34-40`.
+- Conferem o parallel padrão 8, as duas vagas atuais e a divisão fixa por dois. `x_4_servidor.sh:15-23`, `x_5_roda.sh:24-34`, `bin/suite.sh:514-547`.
+- O PAREI citado em `RELATO:3` aparece na linha 5 fornecida em x_8. O item 12 de x_2 esclarece a diferença entre cópia e árvore viva. `x_8_contrato_e_corte.txt:3`.
+- Cópia dos quatro arquivos, igualdade por diff, 2632/3461 bytes, 5566 entradas, 1,7 GB e demais medidas operacionais: [nao verificado]. Isso não muda a decisão de corrigir a admissão e a retenção, sustentada pelos scripts.
+
+**B. Escopo**
+
+A divisão do trabalho, incluindo os painéis como entrega separada da mesma obra, cabe nos dois avais. O cancela tem contrato próprio. `x_7_os_dois_avais.txt:1-2`, `app/docs/RELATO-ARQUIVO.md:45752`.
+
+Restam duas divergências técnicas:
+
+1. O servidor antigo ignora `fechada`. Entre sua reinstalação por rename e a conferência dos hashes, já aceita pedidos. O caso que exige entrada fechada durante a volta fica descoberto. `x_4_servidor.sh:11-27`, `x_3_brief.md:23,47`.
+2. O cliente antigo aceita o ping ampliado e o estado preservado. Logo, reverter somente o cliente pode deixar as pistas elegíveis. Os dois atos de desligamento continuam necessários. `bin/suite.sh:501-516`, `x_3_brief.md:26,30`.
+
+**C. Lei**
+
+A retenção, a admissão por peso e o rito dos selos cabem no corte e na cláusula pétrea. A classificação dos dois selos fechados confere. `app/docs/LEIS.md:557`, `CLAUDE.md:293-305`, `bin/codex_pergunta.sh:344-358`, `bin/tests/test_suite_rota_pista.sh:44`, `bin/tests/test_acorda.sh:60-61`.
+
+**D. Pronto**
+
+Verificável por RED, mutantes, teste concorrente da instalação e volta, certificação inteira, hashes instalados e comparação das quatro medidas por pista, durante duas horas antes e depois. `x_3_brief.md:58-61`, `app/docs/CORTES.md:780` (x_8). Resultados efetivos [nao verificado].
+
+perguntas de lei: 0. As pendências são de encaixe técnico. `.claude/skills/paradas-e-avais/SKILL.md:40-46`.
 
 ## 18/12 20:18 · sessao 43ee57d9cdda · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
 
@@ -734,212 +792,4 @@ RESUMO: vermelho | proximo: corrigir o brief e o rito dos selos fechados | onde:
 
 perguntas de lei: 0
 
-## 18/12 19:43 · sessao 82bf65446916 · O317 · leitura · origem=Code
-
-RESUMO: achado | proximo: medir o impacto causal na sombra pelas portas reais | onde: app/ponto/services/fechamento.py:2261
-
-## 1. ALCANCE
-
-**O risco apontado em x_1 é procedente pela leitura do código.** Uma alteração financeira da CCT pode confirmar entre a leitura dos insumos pela REGEN e a conferência do callback, mantendo iguais os dois insumos conferidos. `app/core/views_config.py:300-324`, `app/ponto/services/fechamento.py:636-645,963-993,2261-2264`.
-
-A ocorrência em produção, sua frequência e o impacto financeiro resultante estão [nao verificado].
-
-### 1.1. Caminho da supressão
-
-1. `materializar_passivo_validado` chama `reparar`, que abre um atomic por par colaborador/competência. `app/chamados/management/commands/materializar_passivo_validado.py:104-114`, `app/chamados/services/passivo_validado.py:431-449`.
-2. Para competência exportada, `_trabalhar_o_par` instala o mapa compartilhado de lavras nas instâncias dos colaboradores, planta as batidas e chama `regenerar_em_exportada`. `app/chamados/services/passivo_validado.py:534-550`.
-3. A batida criada agenda o mensal em `on_commit`, levando a referência desse mapa. `app/ponto/registro_batida.py:222-229,255-277`, `app/ponto/services/fechamento.py:2282-2287`.
-4. A REGEN recalcula o mensal e retrata a diária. Publica a chave somente quando houve lavra completa e os três campos da grade estão preenchidos. `app/ponto/portas/regen_exportada.py:284-306`.
-5. Após o commit, o callback adquire Empresa e Colaborador, relê o cadastro, deriva a competência e confere a lavra. Se conferir, pula o recálculo. `app/ponto/services/fechamento.py:2242-2267,2314-2334`.
-
-A chave contém exatamente estes fatos:
-
-| Componente | Conteúdo | Fonte |
-|---|---|---|
-| Identidade | Empresa, colaborador, mês, ano | `app/ponto/services/fechamento.py:1566` |
-| Janela | Datas inicial e final | `app/ponto/services/fechamento.py:640-642,1567` |
-| Feriados | Lista ordenada de data, abrangência, UF e município, incluindo um dia de margem em cada ponta | `app/ponto/services/fechamento.py:627-645`, `app/ponto/janelas.py:9` |
-
-A mesma REGEN baixa os pedidos duráveis que nasceram no seu próprio atomic e correspondem à chave lavrada. Pedidos independentes permanecem sujeitos ao consumidor financeiro. `app/ponto/portas/celula.py:1525-1545`, `app/chamados/reconciliador.py:1644-1659`.
-
-### 1.2. Fronteira das travas
-
-Há duas oportunidades distintas de interposição.
-
-- **A — Durante o atomic da REGEN.** O plantio trava Colaborador, Disputa, Chamado e Pergunta. A trava do colaborador é `FOR NO KEY UPDATE`. A REGEN das células adquire também Empresa quando há cobrança viva no recorte. `app/chamados/services/materializacao.py:2367-2376`, `app/chamados/models.py:3239-3306`, `app/ponto/portas/celula.py:267-282`.
-- **B — Depois do commit e antes da conferência.** As travas do ato já foram liberadas e o callback precisa adquiri-las novamente. Uma transação concorrente pode vencer essa aquisição. `app/chamados/models.py:3249`, `app/ponto/services/fechamento.py:2282-2287,2314-2334`.
-
-A aquisição de Empresa durante a REGEN depende do caminho percorrido. O mensal possui aquisição explícita dessa trava no ramo da competência guardada. O callback serializado sempre adquire Empresa e Colaborador. `app/ponto/portas/celula.py:267-282`, `app/ponto/services/fechamento.py:1106-1138,2314-2334`.
-
-### 1.3. Censo dos fatos e escritores
-
-| Fato financeiro | Escritor e porta de produção | Possibilidade de interposição |
-|---|---|---|
-| CCT, cláusulas e vigência | Administração, `form_sindicato`, grava `Sindicato` e trilha. `app/core/views_config.py:260-347` | A e B. A escrita ocorre em linha própria, sem aquisição das travas do plantio. |
-| Aplicação de CCT por empresa/praça | Administração, `form_aplicacao` → serviço de cadastro, ativação e desativação. `app/core/views_config.py:390-433`, `app/core/services/aplicacao_convencao.py:100-159` | A e B. O atomic trava a aplicação, permitindo concorrência com a lavra do colaborador. |
-| Regime CLT/CCT e corte | Administração, `form_empresa` → `atualizar_empresa`. `app/colaboradores/views.py:540-579`, `app/colaboradores/services/estrutura.py:18-22` | A quando Empresa estiver livre. B mesmo quando a REGEN a tiver travado. O corte está coberto pela chave. O regime pode passar. |
-| Janela de HE da empresa | Django admin e comando `aplicar_janela_he_total`. `app/colaboradores/admin.py:7-20`, `app/ponto/management/commands/aplicar_janela_he_total.py:115-146` | A condicional à trava da Empresa e B. |
-| Template de escala | Wizard → `cadastro_tipo`, com propagação de células. Admin de escala usa a porta de futuras. `app/escala/views_wizard.py:108`, `app/escala/services/cadastro_tipo.py:309-383`, `app/escala/admin.py:27-28` | A depende das células e cobranças alcançadas. B possível. |
-| Vínculo, vigência, tipo, posto e trabalho em feriado | Tela de vínculo → `executar_vinculo` e portas de alteração do vínculo. `app/colaboradores/views.py:428-478`, `app/colaboradores/services/vinculo.py:198-204,355-374,896-952` | A pode ocorrer nas escritas de vínculo sem trava comum, condicionado à propagação. B possível. |
-| Cadastro do colaborador, admissão, desligamento e isenção | Tela de cadastro e isenção → serviços de `colaborador`. `app/colaboradores/views.py:183-184,1431-1463`, `app/colaboradores/services/colaborador.py:72-91,126-161` | B pelas portas que travam Colaborador. Mudança de empresa também altera a identidade da chave. |
-| Praça e município do posto | `form_posto` → `atualizar_posto`, em atomic. `app/colaboradores/views.py:899-929`, `app/colaboradores/services/estrutura.py:53-79` | A possível quando a propagação não exige trava comum. B possível. |
-| Ausência individual, inclusive abono e crédito parcial | Portas de lançamento, edição, aprovação e cancelamento. `app/ponto/views.py:2566-2616,2836-2841,2909-3016` | B. O serviço comum trava Empresa, Colaborador e a linha da ausência. `app/ponto/services/ausencia.py:75-102,437-448`. |
-| Férias espelhadas em ausência | Agendamento, cancelamento e remarcação. `app/ferias/services.py:273-318,636-675`, `app/ponto/services/ausencia.py:1524-1591` | B possível. O espelho de férias tem exceção na aquisição das travas dos donos. A depende das travas tomadas pelas etapas seguintes. |
-| Justificativa aprovada | DP individual e lote, `aprovar_justificativa_dp`. `app/ponto/views.py:1870-1915,1999-2004`, `app/ponto/services/justificativa.py:117-174,232-245` | B, pois adquire a trava do colaborador. |
-| Catálogo de ausência, efeito, parcialidade e duração | `salvar_tipo_ausencia` → `gravar_tipo_ausencia`. `app/ponto/views_tipos_ausencia.py:57-98`, `app/ponto/services/ausencia.py:1946-1960` | A e B. Grava cadastro global em linha própria. |
-| Decisão de HE | Gestão de HE → `decidir_he` e revogação. `app/ponto/views.py:506-527`, `app/ponto/portas/he.py:151-250,460-550` | B, pois a porta trava o colaborador. |
-| Folga e edição de célula | Plano de Folgas e portas da célula. `app/escala/views_plano_folgas.py:115-175,181-252`, `app/ponto/portas/celula.py:726-737` | B no Plano, que trava Empresa e Colaborador. Outros caminhos dependem das travas da edição. |
-| Batida independente | API de batida → `registrar_batida`. `app/api/views.py:393-395,661-675`, `app/ponto/registro_batida.py:171-230` | A possível no INSERT em autocommit. B possível. A batida independente agenda seu próprio mensal. |
-
-O uso observado dessas portas durante uma REGEN em produção está [nao verificado].
-
-### 1.4. O que o mensal efetivamente lê
-
-A apuração carrega batidas, células, vínculos, justificativas aprovadas, ausências que intersectam a janela, efeitos do catálogo, créditos parciais e a régua do motor de cada fatia. `app/ponto/services/fechamento.py:839-939,963-993,1260-1268`.
-
-Há quatro distinções importantes:
-
-- **CCT.** A régua depende de `Empresa.regime_trabalhista`, aplicação ativa, praça do vínculo do dia e vigência da convenção. A fábrica injeta os parâmetros efetivos de excedente, prorrogação noturna, hora reduzida e dobra de feriado. `app/core/regua_cct.py:230-274,298-381,428-489`.
-- **Hora noturna.** A janela 22h–5h e o fator 60/52,5 são constantes. A prorrogação e o afastamento da hora reduzida são fatos efetivamente consumidos. O percentual cadastrado de adicional noturno integra a lista de campos sem leitor financeiro no motor. `app/ponto/motor_calculo_v2.py:44-46,1110-1112`, `app/core/regua_cct.py:73-88,460-479`.
-- **Parâmetro global.** `ParametroSistema.regua_cct_ativa` é lido pela fábrica. A tela antiga de parâmetros recusa POST. Uma porta vigente de escrita desse switch está [nao verificado]. `app/core/regua_cct.py:428-455`, `app/core/views_config.py:442-501`.
-- **Feriado local.** A lista global pode continuar idêntica e o feriado aplicável mudar pela alteração do município do posto do vínculo. O cálculo resolve esse alcance por dia. `app/core/feriados.py:124-167`, `app/ponto/services/fechamento.py:627-645,884-885`.
-
-O relógio também alimenta a apuração de furo encerrado e turnos abertos. A assinatura atual não o considera. O efeito de cruzar esse limite durante o ato está [nao verificado]. `app/ponto/services/fechamento.py:488-501,850,1143,1273-1277`.
-
-## 2. CONSEQUÊNCIA
-
-### 2.1. Recálculo próprio por fato
-
-| Fato que pode passar | Entrega financeira posterior |
-|---|---|
-| CCT e aplicação de convenção | As portas gravam cadastro e trilha, sem agendamento financeiro próprio. O gravado pode permanecer velho até um evento independente ou recálculo manual. `app/core/views_config.py:323-346`, `app/core/services/aplicacao_convencao.py:100-159` |
-| Regime de empresa, corte e janela de HE | A edição normal salva a empresa. O comando específico de janela HE chama o recálculo da competência indicada. Para a edição normal, prazo de correção [nao verificado]. `app/colaboradores/services/estrutura.py:18-22`, `app/ponto/management/commands/aplicar_janela_he_total.py:115-146` |
-| Template da escala | A propagação em frota invalida a projeção das competências tocadas. A invalidação escreve `derivado_em=NULL`, deixando os valores financeiros gravados. `app/escala/services/cadastro_tipo.py:334-373`, `app/ponto/portas/celula.py:118-132`, `app/ponto/services/fechamento.py:2028-2073` |
-| Vínculo | A regeneração normal agenda o mensal dos dias tocados, diretamente após commit ou por pedido durável. A competência exportada possui veto próprio na REGEN ordinária. `app/ponto/portas/celula.py:151-158,410-421,567-581,611-626` |
-| Município do posto | Regera o dia de hoje e futuras existentes. Os dias tocados podem provocar seu recálculo próprio. A troca somente de praça não aciona esse evento. `app/colaboradores/services/estrutura.py:53-79`, `app/colaboradores/services/vinculo.py:962-999`, `app/ponto/portas/celula.py:609-626` |
-| Cadastro pessoal e isenção | O escritor grava cadastro. O evento de isenção silencia chamados. Recálculo financeiro obrigatório dessas alterações [nao verificado]. `app/colaboradores/services/colaborador.py:126-161`, `app/chamados/signals.py:302-313` |
-| Ausência, férias e justificativa | Invalidam a projeção. A relavra da célula pode agendar o mensal quando os campos financeiros mudam. Uma nova batida materializada também entrega evento próprio. `app/ponto/services/ausencia.py:192-233,1285,1524-1591`, `app/ponto/services/justificativa.py:218-245`, `app/ponto/portas/celula.py:1563-1577` |
-| Catálogo de ausência | A escrita invalida o cache do processo. O cache tem TTL de 60 segundos. A expiração muda a leitura futura, enquanto o mensal gravado pode permanecer velho. `app/ponto/models.py:1281-1284`, `app/ponto/catalogo/ausencias.py:241-281` |
-| Decisão HE | Agenda mensal próprio em `on_commit`. A revogação possui recálculo no atomic do ato. `app/ponto/portas/he.py:249-251,547-550` |
-| Folga corrigida pelo Plano | A própria porta conclui o recálculo, com tratamento da competência guardada e Pauta DP. `app/escala/views_plano_folgas.py:175,252`, `app/escala/folgas.py:794-856` |
-| Batida independente | Agenda callback próprio, sem compartilhar a prova da REGEN de outro ato. `app/ponto/registro_batida.py:267-277` |
-
-O prazo dos callbacks é o próprio pós-commit. O consumidor durável está declarado para execução a cada minuto. O tempo real de espera, execução e recuperação de falhas está [nao verificado]. `app/ponto/services/fechamento.py:2282-2288`, `app/config/crons.py:429`, `app/chamados/reconciliador.py:1644-1659`.
-
-O recálculo integral da folha possui porta manual e comando. O pré-fechamento diário produz pauta de bloqueios, e o contador de projeções vencidas detecta invalidações. Nenhum deles garante uma relavra periódica de todo mensal desatualizado. `app/config/crons.py:1239-1269`, `app/folha/management/commands/pre_fechamento.py:3-14`.
-
-### 2.2. Consequência concreta da CCT
-
-O R13 do HEAD especifica o seguinte cenário:
-
-- Antes da alteração, 10,29 horas noturnas.
-- Depois da edição real da CCT, o motor já lê a regra nova e o mensal continua com 10,29 horas.
-- O consumidor do pedido já baixado entrega somente a etapa da célula.
-- Um novo pedido independente leva o mensal a 8 horas.
-
-Fonte: `app/chamados/tests/test_o317_b1_lavra_unica.py:669-712`.
-
-São aproximadamente **137 minutos de diferença na fixture**. O teste edita a CCT após o commit que executou a lavra única. A interposição precisa entre lavra e callback ainda carece de RED próprio. `app/chamados/tests/test_o317_b1_lavra_unica.py:651-690`.
-
-Por construção, essa mesma edição interposta antes do callback satisfaz a conferência de janela e feriados. A consequência dedutível é o mensal permanecer com a régua anterior. `app/core/views_config.py:323-324`, `app/ponto/services/fechamento.py:636-645,2261-2264`.
-
-**O erro pode ficar em silêncio financeiro.** A supressão executa `continue` antes da lavra e da sua geração de pauta. A edição da CCT registra trilha cadastral. `app/ponto/services/fechamento.py:2259-2279`, `app/core/views_config.py:323-324`.
-
-### 2.3. Aberta e exportada
-
-| Estado | Consequência |
-|---|---|
-| Aberta | O mapa da fatia 1/2 não é instalado nesse fluxo. Pode existir defasagem comum por alteração de cadastro sem recálculo próprio. `app/chamados/services/passivo_validado.py:534-545`, `app/ponto/services/fechamento.py:2028-2048` |
-| Exportada fora da guarda | A corrida estudada alcança esta classe. Uma relavra posterior pode corrigir o gravado e publicar Pauta DP se houver diferença. `app/ponto/services/fechamento.py:613-625,1186-1199,1559-1561` |
-| Exportada guardada | A guarda vigente no código é 09/2026, nas empresas que exportaram. Sem lavra efetiva, a REGEN não publica a prova que permite a supressão. `app/ponto/services/fechamento.py:39-54,855-856,1932-1944`, `app/ponto/portas/regen_exportada.py:300-306` |
-
-Há uma rede adicional no ato do TXT. A porta deriva as rubricas pela apuração em memória e usa o gravado para a informação de turnos abertos do carimbo. Assim, mensal desatualizado, TXT incorreto e pagamento incorreto exigem medidas distintas. A ocorrência destas duas últimas consequências está [nao verificado]. `app/folha/views.py:176-188,234-238`.
-
-## 3. FREQUÊNCIA
-
-**A trilha disponível é insuficiente para contar historicamente essa corrida.**
-
-| Modelo | Campo disponível | Limite da prova |
-|---|---|---|
-| `LogAuditoria` da REGEN | `acao='regen_em_exportada'`, `objeto_id` do colaborador, `criado_em`, competência na descrição, hashes, campos, régua e vínculos nos JSONs | Registra o ato após a lavra, dentro do atomic. Falta o instante da leitura de cada insumo, do commit e da conferência. `app/ponto/portas/regen_exportada.py:271-328`, `app/core/models.py:285-316` |
-| `LogAuditoria` de CCT e aplicação | Valores anteriores/posteriores e `criado_em` | Permite localizar alterações auditadas. O timestamp é o da criação da trilha. A auditoria é best-effort. `app/core/views_config.py:235-257,323-343`, `app/core/services/aplicacao_convencao.py:84-97,100-156`, `app/core/observ.py:128-153` |
-| Empresa | Cadastro atual | A porta normal salva a instância sem trilha própria dos campos anteriores. `app/colaboradores/services/estrutura.py:18-22` |
-| `EventoCelula` | `criado_em`, `recalculado_em`, `processado_em`, `pedido_recalculo`, colaborador e data | Há representante por competência. A baixa da REGEN usa o relógio da borda do ato. Eventos processados são eliminados após sete dias. `app/escala/models.py:2018-2035`, `app/ponto/portas/celula.py:1525-1545`, `app/chamados/reconciliador.py:1434,1631` |
-| `DiaPago` | `versao_motor`, `versao_dna`, `lavrado_em` | Foto substituída pela lavra seguinte. A trilha da REGEN guarda distribuição de réguas e máximo de `lavrado_em`. `app/ponto/models.py:378-385`, `app/ponto/services/dia_pago.py:394-395`, `app/folha/porta_export.py:286-293` |
-| `CelulaDia` e trilha de regeneração de vínculo | `regenerada_em`, `editada_em`, intervalo solicitado | O intervalo descreve dias do cadastro que o ato alcançou. Falta a janela temporal do callback financeiro. `app/escala/models.py:1876-1890`, `app/escala/services/regeneracao.py:37-127` |
-
-A decisão de suprimir o callback não gera registro individual. Portanto, uma junção de logs por proximidade de horário contaria candidatos, com falsos positivos e falsos negativos desconhecidos. `app/ponto/services/fechamento.py:2261-2264`.
-
-### Medida na sombra
-
-A medida responderia ao efeito causal e ao universo potencialmente atingido mediante:
-
-1. Reprodução da REGEN pela porta real, com relógio controlado e interposição de um commit pela porta real de cada alteração identificada. O helper de R10/R11 já oferece referência para interpor alterações antes do callback. `app/chamados/tests/test_o317_b1_lavra_unica.py:473-508`.
-2. Comparação do gravado após a supressão com a apuração devida pela função real `recalcular_fechamento_mes(somente_leitura=True, calcular_devido=True)`. Para as diárias, comparação das fotografias da lavra real em base descartável. `app/ponto/services/fechamento.py:649-679`.
-3. Resultado por competência, causa, colaboradores distintos, dias e minutos por rubrica. Validação do filtro causal no universo inteiro e na competência anterior. `app/docs/CORTES.md:717,724`.
-
-Para responder à **frequência histórica real**, ainda faltam os instantes correlacionados da leitura do fato, do commit da alteração e da conferência da mesma REGEN. Esses dados permanecem [nao verificado]. [nao verificado]
-
-Por essa razão, não cabe fornecer uma sonda Python que apresente contagens causais históricas.
-
-## 4. ENTRADA-DE-OBRA — PARADA 3
-
-### Já faz?
-
-**Parcialmente.** A conferência existente cobre alteração da janela e do calendário global. Existe uma lacuna demonstrável na conferência da régua financeira da CCT. `app/ponto/services/fechamento.py:627-645`, `app/chamados/tests/test_o317_b1_lavra_unica.py:509-558,669-712`.
-
-### Quanto afeta?
-
-| Competência | Pares da sonda fornecida | Colabs diferentes entre duas lavras consecutivas | Colabs afetados pela corrida |
-|---|---:|---:|---|
-| 10/2026 | 697 | 0 | [nao verificado] |
-| 11/2026 | 653 | 0 | [nao verificado] |
-| 12/2026 | 602 | 0 | [nao verificado] |
-
-Fonte dos pares: anexo `x_1_decide_f2.md`, seção 1, citando `x_1_medida.txt:4-7`.
-
-A sonda mede estabilidade consecutiva. Seus 1.952 pares não estabelecem o impacto da alteração concorrente.
-
-### Cabe na origem?
-
-**Sim, caso a medida autorize a cura.** O menor sítio é o contrato existente entre a publicação de `lavras_completas` e `_insumos_da_lavra_conferem`. `app/ponto/services/fechamento.py:636-645,1563-1568`.
-
-Para CCT, o escritor já produz a impressão dos quatro parâmetros efetivos por fatia e por dia. A conferência pode aproveitar essa representação e a mesma resolução de vínculo, fatia e motor, incluindo a fatia órfã. `app/core/regua_cct.py:396-425`, `app/ponto/services/fechamento.py:327-348,1000-1003,1055-1067`.
-
-O RED mínimo é combinar a fixture noturna de R13 com a interposição de R10/R11:
-
-- Executar `materializar_passivo_validado` pela porta real.
-- Após a leitura da régua pela REGEN, confirmar o POST de `editar_sindicato` antes da conferê
-
-[truncado em 20000 de 21348 caracteres]
-
-## 18/12 19:42 · sessao 5786c2880856 · PISTA-PESO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir o brief e reconferir | onde: bin/tests/test_suite_pista_c16.sh:89
-
-**A. Conferência**
-
-- Confirmados o limite individual 8, as duas vagas atuais, a divisão da espera por dois e a varredura integral de `runs`. `bin/suite.sh:201-204,514-546`, `x_5_roda.sh:11-35`.
-- O `estado` abre dois processos por entrada terminada ou iniciada e um por entrada na fila. O x_2 confirma corretamente a varredura integral. `x_4_servidor.sh:34-40`.
-- Carga 30, 10 núcleos, fila 29–32, memória, tempos de 32/13 s, falso zero, 5566 entradas, 1,7 GB, tamanhos 2632/3461 e igualdade dos arquivos instalados [nao verificado]. Isso não altera a necessidade da cura demonstrada pelo código.
-- O corte consta em `app/docs/LEIS.md:557`. Seu registro literal no CORTES e a coleta anterior [nao verificado].
-
-**B. Escopo**
-
-- FIFO, retenção, versionamento dos dois scripts e entrega separada dos painéis cabem nos dois avais. A FIFO preserva a intenção da fila existente. `x_7_os_dois_avais.txt:1-2`, `x_5_roda.sh:10-23`.
-- **Divergência:** o brief prevê corrigir somente um selo antigo. Há outros três simulando ping sem os campos obrigatórios. O C16 também contém um mutante ancorado na divisão por dois. `bin/tests/test_acorda.sh:386`, `bin/tests/test_suite_pouso_na_pista.sh:133`, `bin/tests/test_suite_pista_c16.sh:89,365`.
-- A liberação por morte do dono precisa garantir o encerramento efetivo da execução Docker. A morte do lançador, isoladamente, não comprova isso. `x_3_brief.md:19`, `x_5_roda.sh:58-73`.
-
-**C. Lei viva**
-
-- A obra cabe na LEI-AKITA 6. A cura na origem e o escopo estão amparados. `CLAUDE.md:11-25,30-31`.
-- O veto do wrapper confere. Para os selos fechados entregues ao Codex em obra nova, permanece o pré-requisito do pouso da PETREA. Corrigir o encaminhamento previsto no brief. `bin/codex_pergunta.sh:293-303`, `CLAUDE.md:297-305`.
-- O contrato do instrumento consta no brief. Seu registro obrigatório no RELATO está [nao verificado]. `app/docs/PISTA.md:174-179`.
-
-**D. Pronto**
-
-Verificável pelo selo de concorrência, FIFO, cancelamento, morte do executor, retenção e rota, pelos selos consumidores atualizados, pela conferência dos hashes instalados e pelo teste de timeout independente dos painéis. Fechamento com as quatro medidas por pista, duas horas antes e depois, registradas no RELATO. `x_3_brief.md:29-42`, `x_7_os_dois_avais.txt:1`. Resultados posteriores [nao verificado]. [nao verificado]
-
-**perguntas de lei: 0** — as pendências são técnicas, resolvíveis pela lei existente. `CLAUDE.md:199-203`, `.claude/skills/paradas-e-avais/SKILL.md:40-46`.
-
-_4495 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4497 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

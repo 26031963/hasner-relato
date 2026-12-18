@@ -10336,6 +10336,17 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
   falha/limite = registro que falha nao muda rc nem derruba o job; prazo de 2 s por operacao; a tentativa conta como DESCOBERTA
   medida = parte dos vermelhos com causa acima de 42% em 3 dias, e DESCOBERTOS em zero
   quem desliga = a sessao, por git revert e bin/deploy.sh, se mudar rc, atrasar job ou seguir sem efeito real por 3 dias
+- 20:20 colhido PISTA-PESO-1812-1905 r.rc (20:19 rc=0): conferencia VERMELHA, 0 pergunta de lei: na volta, o servidor anterior ignora a entrada fechada e reabre antes da conferencia dos arquivos; falta a condicao de desligamento
+- 20:20 colhido PISTA-PESO-SCRIPTS-1812-1920 r.rc (20:19 rc=0): conferencia VERMELHA, 0 pergunta de lei: mesmo ponto da volta, e reverter so o cliente deixa as pistas elegiveis
+- 20:20 colhido PISTA-PESO construtor_c3/r.rc (20:19 rc=3): nao abriu, as conferencias nao estavam verdes
+- 20:20 LACO PISTA-PESO: mesmo arquivo (x_3_brief.md) em duas rodadas seguidas e achados sem cair na 1920; decisao vai ao Codex leitura, sem construtor ate la
+- 20:19 colhido ATO-DAS-COPIAS-WT-1812-1850 r.rc (20:18 rc=0): conferencia VERDE, recibo gravado; construtor Codex da LIMPEZA-3-ORIGEM aberto 20:18
+- 20:18 PUXADA ESCADA-PELA-COTA-1312-1825 -> vaga de construtor Codex: conferencia verde com recibo, pre-requisito PETREA no ar; abre depois da medida do selo da B3-SOLTA
+- 20:18 colhido B3-SOLTA-INSTAVEL volta_o6/r.rc (20:16 rc=71): nenhum teste vermelho; o selo test_codex_n_vagas passou do teto de 300 s (sozinho tinha dado 281 s). Nao repito a volta: medindo o selo sozinho, com tempo por fase
+- 20:18 colhido B3-SOLTA-INSTAVEL verif_o6/r.rc (20:16 rc=3): nao abriu, a volta nao fechou verde
+- 20:16 colhido PISTA-PESO-SCRIPTS-1812-1920 r.rc (20:16 rc=0): conferencia VERMELHA, 0 pergunta de lei: mesma janela da troca, mais a espera antiga contra o arquivamento; corrigido, as duas conferencias relancadas
+- 20:16 colhido PISTA-PESO construtor_c3/r.rc (20:16 rc=3): nao abriu, as conferencias nao estavam verdes
+- 20:16 colhido PISTA-PESO-1812-1905 r.rc (20:15 rc=0): conferencia VERMELHA, 0 pergunta de lei: pedido antigo em andamento escapava da drenagem e o id podia repetir um arquivado; os dois corrigidos no brief, e os dois selos fechados entram nesta volta porque a PETREA pousou
 - 20:15 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_f5/r.rc (19:58 rc=0): controle OK (113 testes), RED com 14 falhas, 6 de 6 mutantes mortos; a F5 espera F6, F7 e F7b para a juncao
 - 20:15 RECIBO ATO-DAS-COPIAS-WT-1812-1850 (ato5, ato6 e ato7 juntos): das 437, sairam 387 (160 por commit fora de branch, 69 sujas, 158 pelos dois motivos); 413 refs criadas, 227 patches guardados; 37,12 GiB liberados (35,83 + 0,72 + 0,57); disco livre de 65,81 GiB antes a 106,11 GiB depois, com outros usos no meio. Auditoria (logs/LIMPEZA-3-ORIGEM-1212-2010/audita/r_final.txt): 0 ref faltando ou diferente, 0 objeto ruim, 0 patch faltando, todo diff aplica sobre o HEAD da copia
 - 20:15 ATO-DAS-COPIAS-WT-1812-1850, as 50 que ficam: 46 de obra com processo vivo (MOTOR, UI-SETAS, DIA, ABONO, PREVISTO, INTERVALO, BO-ROTULO) e 4 com cache de outro dono, vetadas pela guarda que o aval manda usar; nada foi contornado com root
